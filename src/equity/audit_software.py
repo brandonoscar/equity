@@ -56,7 +56,28 @@ def _encumbrance(e: Mapping[str, Any]) -> dict[str, Any]:
     return {"uid": e.get("instrument_uid"), "source_id": e.get("source_id"),
             "doc_type": e.get("doc_type"), "raw": e.get("doc_type_raw"),
             "recorded_on": str(e.get("recorded_on")), "released": bool(e.get("released")),
+            "release_status": e.get("release_status"),
             "holder": e.get("holder_of_record")}  # fmt: skip
+
+
+def verdict(misses: list[tuple[str, str]], checks: Mapping[str, Any] | None = None,
+            unknown: tuple[str, str] | None = None,
+            question: str | None = None) -> dict[str, Any]:  # fmt: skip
+    """One case's result from every miss found (not only the first): `misses` lists them all,
+    and `tag` / `cause` repeat the first. With no miss, `unknown` (outcome, cause) records an
+    answer the software does not give: `unknown` when it says so and the data it holds cannot
+    tell, `unknown_had_data` when the data it holds would have told. Otherwise a match."""
+    out: dict[str, Any] = {"question": question} if question else {}
+    if checks is not None:
+        out["checks"] = dict(checks)
+    if misses:
+        out.update(outcome="miss", tag=misses[0][0], cause=misses[0][1],
+                   misses=[{"tag": t, "cause": c} for t, c in misses])  # fmt: skip
+    elif unknown:
+        out.update(outcome=unknown[0], cause=unknown[1])
+    else:
+        out["outcome"] = "match"
+    return out
 
 
 def software_stack(con: duckdb.DuckDBPyConnection, parcel_uid: str) -> dict[str, Any]:
@@ -69,8 +90,11 @@ def software_stack(con: duckdb.DuckDBPyConnection, parcel_uid: str) -> dict[str,
     if not found:
         return {"parcel_uid": parcel_uid, "parcel_found": False}
     stack = priority_stack(con, parcel_uid)
+    docs = con.execute("SELECT DISTINCT instrument_uid FROM instrument_parcels "
+                       "WHERE parcel_uid = ?", [parcel_uid]).fetchall()  # fmt: skip
     return {"parcel_uid": parcel_uid, "parcel_found": True,
-            "encumbrances": [_encumbrance(e) for e in stack.get("encumbrances") or []]}  # fmt: skip
+            "encumbrances": [_encumbrance(e) for e in stack.get("encumbrances") or []],
+            "doc_ids": sorted({_doc_id(str(d[0])) for d in docs})}  # fmt: skip
 
 
 def software_parcel(con: duckdb.DuckDBPyConnection, parcel_uid: str) -> dict[str, Any]:
@@ -93,6 +117,9 @@ def software_parcel(con: duckdb.DuckDBPyConnection, parcel_uid: str) -> dict[str
         "encumbrances": [_encumbrance(e) for e in rep.get("encumbrances") or []],
         "tax_delinquency": len(rep.get("tax_delinquency") or []),
         "gaps": rep.get("gaps") or [],
+        "doc_ids": sorted({_doc_id(str(d[0])) for d in con.execute(
+            "SELECT DISTINCT instrument_uid FROM instrument_parcels WHERE parcel_uid = ?",
+            [parcel_uid]).fetchall()}),
     }  # fmt: skip
 
 
@@ -149,6 +176,8 @@ def compare_title(exp: Mapping[str, Any], sw: Mapping[str, Any], city: str) -> d
         "not_loaded": 0,
         "match": 0,
         "unverifiable": 0,
+        "unknown": 0,
+        "unknown_had_data": 0,
     }
     for m in exp.get("mortgages") or []:
         st = m.get("status")
@@ -158,7 +187,12 @@ def compare_title(exp: Mapping[str, Any], sw: Mapping[str, Any], city: str) -> d
         elif e is None:
             mism["not_loaded"] += 1
         elif st in ("satisfied", "satisfied_by_name") and not e["released"]:
-            mism["shown_open_but_satisfied"] += 1
+            if e.get("release_status") == "source_links_no_releases":
+                # the software says its source links no release: unknown, not wrong
+                held = str(m.get("satisfied_by") or "") in set(sw.get("doc_ids") or [])
+                mism["unknown_had_data" if held else "unknown"] += 1
+            else:
+                mism["shown_open_but_satisfied"] += 1
         elif st == "open" and e["released"]:
             mism["shown_released_but_open"] += 1
         else:
@@ -190,16 +224,12 @@ def compare_title(exp: Mapping[str, Any], sw: Mapping[str, Any], city: str) -> d
     if any(str(t.get("document_id")) not in sw_any for t in tls_open):
         misses.append(("wrong_rule", f"{city}: open sold tax lien (TLS) not in the report: "
                        "the document code is mapped to OTHER"))  # fmt: skip
-    if not misses:
-        return {"outcome": "match", "checks": checks}
-    tag, cause = misses[0]
-    return {
-        "outcome": "miss",
-        "tag": tag,
-        "cause": cause,
-        "checks": checks,
-        "other_misses": [c for _, c in misses[1:]],
-    }
+    unknown = None
+    if mism["unknown_had_data"] or mism["unknown"]:
+        unknown = ("unknown_had_data" if mism["unknown_had_data"] else "unknown",
+                   f"{city}: satisfied mortgage shown open, the software saying its source "
+                   "links no release")  # fmt: skip
+    return verdict(misses, checks, unknown)
 
 
 def _rows(con: duckdb.DuckDBPyConnection, sql: str, params: list[Any]) -> list[dict[str, Any]]:
@@ -275,7 +305,7 @@ def compare_judgment(
         return {"outcome": "miss", "tag": "missing_data", "cause": f"{what}: record not loaded"}
     misses: list[tuple[str, str]] = []
     st = exp.get("status")
-    if st in ("satisfied", "paid") and not sw["released"] and what == "NYS warrant":
+    if st in ("satisfied", "paid") and not sw["released"] and what != "OATH judgment":
         misses.append(("wrong_rule", f"{what}: satisfied but shown open"))
     if st == "open" and sw["released"]:
         misses.append(("wrong_rule", f"{what}: open but shown released"))
@@ -315,66 +345,56 @@ def compare_judgment(
         "claimed_ab": sorted(claimed)[:10],
         "expected_parcels": sorted(parcels),
     }
-    if not misses:
-        return {"outcome": "match", "checks": checks}
-    out = {
-        "outcome": "miss",
-        "tag": misses[0][0],
-        "cause": misses[0][1],
-        "checks": checks,
-        "other_misses": [c for _, c in misses[1:]],
-    }
-    if question:
-        out["question"] = question
-    return out
+    return verdict(misses, checks, question=question)
 
 
 def compare_mortgage(exp: Mapping[str, Any], sw: Mapping[str, Any], city: str) -> dict[str, Any]:
+    """Status (satisfied or open) and holder after assignments, each checked. A satisfied
+    mortgage the software shows open while saying its source links no release to any document
+    (release_status source_links_no_releases) is an unknown, not a miss: `unknown_had_data`
+    when the satisfying document is on the parcel in the index, else `unknown`."""
     if not sw.get("parcel_found"):
-        return {"outcome": "miss", "tag": "missing_data", "cause": f"{city}: parcel not in index"}
+        return verdict([("missing_data", f"{city}: parcel not in index")])
     e = _enc_by_doc(sw, {"MORTGAGE"}).get(str(exp.get("document_id")))
     st = exp.get("status")
     if st in ("unclear", "not_shown"):
         return {"outcome": "unverifiable", "cause": f"{city}: the public record does not show it"}
     if e is None:
-        return {
-            "outcome": "miss",
-            "tag": "missing_data",
-            "cause": f"{city}: mortgage not on parcel",
-        }
+        return verdict([("missing_data", f"{city}: mortgage not on parcel")])
     checks = {
         "status_expected": st,
         "software_released": e["released"],
+        "release_status": e.get("release_status"),
         "holder_expected": exp.get("holder"),
         "holder_software": e.get("holder"),
     }
+    misses: list[tuple[str, str]] = []
+    unknown: tuple[str, str] | None = None
+    question = None
     if st in ("satisfied", "satisfied_by_name") and not e["released"]:
-        cause = (
-            "satisfaction cites no mortgage in the source"
-            if city == "PHL"
-            else "satisfaction cites it by CRFN / reel-page (not linked)"
-            if not exp.get("consolidated_into")
-            else "satisfaction cites the consolidation, not this mortgage"
-        )
-        out = {
-            "outcome": "miss",
-            "tag": "missing_data" if city == "PHL" else "wrong_rule",
-            "cause": f"{city}: satisfied mortgage shown open: {cause}",
-            "checks": checks,
-        }
+        if e.get("release_status") == "source_links_no_releases":
+            held = str(exp.get("satisfied_by") or "") in set(sw.get("doc_ids") or [])
+            unknown = ("unknown_had_data" if held else "unknown",
+                       f"{city}: satisfied mortgage shown open, the software saying its source "
+                       "links no release" + (" (the satisfaction is on the parcel)" if held
+                                             else ""))  # fmt: skip
+        else:
+            cause = (
+                "satisfaction cites no mortgage in the source"
+                if city == "PHL"
+                else "satisfaction cites it by CRFN / reel-page (not linked)"
+                if not exp.get("consolidated_into")
+                else "satisfaction cites the consolidation, not this mortgage"
+            )
+            misses.append(("missing_data" if city == "PHL" else "wrong_rule",
+                           f"{city}: satisfied mortgage shown open: {cause}"))  # fmt: skip
         if city == "PHL":
-            out["question"] = (
+            question = (
                 "Philadelphia: may a satisfaction recorded on the parcel by the same lender, "
                 "naming no mortgage, be taken as releasing the earlier mortgage?"
             )
-        return out
     if st == "open" and e["released"]:
-        return {
-            "outcome": "miss",
-            "tag": "wrong_rule",
-            "cause": f"{city}: open mortgage shown released",
-            "checks": checks,
-        }
+        misses.append(("wrong_rule", f"{city}: open mortgage shown released"))
     want = _name_sets(list(exp.get("holder") or []))
     have = _name_sets(
         [str(h.get("name") if isinstance(h, Mapping) else h) for h in (e.get("holder") or [])]
@@ -389,26 +409,32 @@ def compare_mortgage(exp: Mapping[str, Any], sw: Mapping[str, Any], city: str) -
     ):
         cites = exp.get("holder_from_cites") or []
         unlinked = bool(cites) and "doc_id" not in cites
-        return {
-            "outcome": "miss",
-            "tag": "wrong_rule" if have or unlinked else "missing_data",
-            "cause": f"{city}: holder after assignment differs"
+        misses.append((
+            "wrong_rule" if have or unlinked else "missing_data",
+            f"{city}: holder after assignment differs"
             + (": latest assignment cites it by CRFN / reel-page (not linked)" if unlinked else ""),
-            "checks": checks,
-        }
-    return {"outcome": "match", "checks": checks}
+        ))  # fmt: skip
+    return verdict(misses, checks, unknown, question)
 
 
 def compare_lien_order(exp: Mapping[str, Any], sw: Mapping[str, Any], city: str) -> dict[str, Any]:
+    """Every difference: the order of what both list, open sold tax liens left out, other open
+    encumbrances missing or shown released, and mortgages still listed that the records show
+    satisfied. A mortgage the public record cannot settle (exp.cannot_know: recorded before
+    ACRIS cross-references with no satisfaction found, or a payoff that fits several loans) is
+    no miss when listed: if it is the only difference, the order cannot be known."""
     if not sw.get("parcel_found"):
-        return {"outcome": "miss", "tag": "missing_data", "cause": f"{city}: parcel not in index"}
+        return verdict([("missing_data", f"{city}: parcel not in index")])
     want = [str(x["document_id"]) for x in exp.get("order") or []]
+    cannot = {str(x) for x in exp.get("cannot_know") or []}
     opn = [e for e in sw.get("encumbrances", []) if not e["released"]]
     have = [_doc_id(e["uid"]) for e in opn]
+    unsettled = [d for d in have if d in cannot and d not in want]
     extra = [
         d
         for d in have
         if d not in want
+        and d not in cannot
         and any(
             _doc_id(e["uid"]) == d
             and e["doc_type"] in ("MORTGAGE", "TAX_LIEN_FEDERAL", "TAX_LIEN_STATE")
@@ -419,46 +445,37 @@ def compare_lien_order(exp: Mapping[str, Any], sw: Mapping[str, Any], city: str)
     common_w = [d for d in want if d in have]
     common_h = [d for d in have if d in want]
     checks = {"expected_open": len(want), "software_open": len(have), "extra_open": len(extra),
-              "missing": len(missing), "first_expected": want[:1],
-              "first_software": have[:1]}  # fmt: skip
+              "missing": len(missing), "unsettled_listed": len(unsettled),
+              "first_expected": want[:1], "first_software": have[:1]}  # fmt: skip
+    misses: list[tuple[str, str]] = []
+    question = None
     if common_w != common_h:
-        return {
-            "outcome": "miss",
-            "tag": "wrong_rule",
-            "cause": f"{city}: order differs",
-            "checks": checks,
-        }
+        misses.append(("wrong_rule", f"{city}: order differs"))
     kinds = {str(x["document_id"]): str(x.get("kind")) for x in exp.get("order") or []}
-    if missing and all(kinds.get(d) == "TLS" for d in missing):
-        return {
-            "outcome": "miss",
-            "tag": "wrong_rule",
-            "cause": f"{city}: open sold tax lien (TLS certificate) not in the stack: the "
-            "document code is mapped to OTHER",
-            "checks": checks,
-            "question": "Where does a sold NYC tax lien (TLS certificate) rank against "
-            "mortgages recorded before it (rules.yaml priority.property_tax_first is unset)?",
-        }
-    if missing:
-        return {
-            "outcome": "miss",
-            "tag": "missing_data",
-            "cause": f"{city}: open encumbrance missing or shown released",
-            "checks": checks,
-        }
+    tls = [d for d in missing if kinds.get(d) == "TLS"]
+    if tls:
+        misses.append(("wrong_rule", f"{city}: open sold tax lien (TLS certificate) not in the "
+                       "stack: the document code is mapped to OTHER"))  # fmt: skip
+        question = (
+            "Where does a sold NYC tax lien (TLS certificate) rank against mortgages "
+            "recorded before it (rules.yaml priority.property_tax_first is unset)?"
+        )
+    if len(tls) < len(missing):
+        misses.append(("missing_data", f"{city}: open encumbrance missing or shown released"))
     if extra:
+        misses.append((
+            "wrong_rule",
+            f"{city}: a mortgage the records show satisfied is still in the stack "
+            + ("(the satisfaction names no mortgage)" if city == "PHL"
+               else "(its satisfaction or consolidation is not linked)"),
+        ))  # fmt: skip
+    if not misses and unsettled:
         return {
-            "outcome": "miss",
-            "tag": "wrong_rule",
-            "cause": f"{city}: a mortgage the records show satisfied is still in the stack "
-            + (
-                "(the satisfaction names no mortgage)"
-                if city == "PHL"
-                else "(its satisfaction or consolidation is not linked)"
-            ),
+            "outcome": "unverifiable",
             "checks": checks,
+            "cause": f"{city}: the stack lists mortgages the public record cannot settle",
         }
-    return {"outcome": "match", "checks": checks}
+    return verdict(misses, checks, question=question)
 
 
 BK_SOURCES = ("us.courtlistener.bankruptcy_dockets", "us.nysb.rss", "us.nynb.rss", "us.nywb.rss",
@@ -473,11 +490,16 @@ def bk_case_uid(court: str, docket_number: str) -> str:
 
 
 def software_bankruptcy(con: duckdb.DuckDBPyConnection, court: str, docket: str) -> dict[str, Any]:
+    """The case as the index holds it (cases), with the outcome dates it states, if any
+    (bankruptcies: dismissed_on, discharge_on)."""
     uid = bk_case_uid(court, docket)
     rows = _rows(con, "SELECT * FROM cases WHERE case_uid = ?", [uid])
     if not rows:
         return {"case_uid": uid, "found": False}
     r = rows[0]
+    bk = _rows(con, "SELECT dismissed_on, discharge_on FROM bankruptcies WHERE case_uid = ? "
+               "ORDER BY ALL LIMIT 1", [uid])  # fmt: skip
+    b = bk[0] if bk else {}
     return {
         "case_uid": uid,
         "found": True,
@@ -486,41 +508,73 @@ def software_bankruptcy(con: duckdb.DuckDBPyConnection, court: str, docket: str)
         "closed_on": str(r.get("closed_on")),
         "status": r.get("status"),
         "case_type": r.get("case_type"),
+        "dismissed_on": None if b.get("dismissed_on") is None else str(b["dismissed_on"]),
+        "discharge_on": None if b.get("discharge_on") is None else str(b["discharge_on"]),
     }
 
 
 def compare_bankruptcy(exp: Mapping[str, Any], sw: Mapping[str, Any]) -> dict[str, Any]:
+    """Filed date, open or closed, and the outcome. A dismissal passes when the software states
+    it (a dismissal date, or a status naming it), is a miss when the software states a
+    discharge instead, and is an `unknown` when the software states no outcome. A closed case
+    whose record gives no dismissal: its discharge cannot be known from the record."""
     if not sw.get("found"):
-        return {"outcome": "miss", "tag": "missing_data", "cause": "bankruptcy case not loaded"}
-    misses = []
-    if str(exp.get("filed")) != sw["filed_on"][:10]:
+        return verdict([("missing_data", "bankruptcy case not loaded")])
+    misses: list[tuple[str, str]] = []
+    unknown: tuple[str, str] | None = None
+    if str(exp.get("filed")) != str(sw.get("filed_on"))[:10]:
         misses.append(("wrong_rule", "filed date differs"))
     term = exp.get("terminated")
-    if bool(term) != (sw["closed_on"] not in ("None", "")):
+    if bool(term) != (str(sw.get("closed_on")) not in ("None", "")):
         misses.append(("missing_data", "terminated date differs (open vs closed)"))
+    status = str(sw.get("status") or "").lower()
+    says_dismissed = bool(sw.get("dismissed_on")) or "dismiss" in status
+    says_discharged = bool(sw.get("discharge_on")) or "discharg" in status
     if exp.get("date_debtor_dismissed"):
-        misses.append(
-            ("missing_data", "dismissed case shown only as closed (no dismissal in source)")
-        )
-    elif exp.get("chapter") and term:
-        misses.append(
-            ("missing_data", "discharge not knowable: closed case, no discharge in source")
-        )
+        if says_discharged and not says_dismissed:
+            misses.append(("wrong_rule", "dismissed case shown as discharged"))
+        elif not says_dismissed:
+            unknown = ("unknown", "dismissed case shown only as closed: the software states no "
+                       "outcome")  # fmt: skip
     checks = {
         "expected": {
             k: exp.get(k) for k in ("filed", "terminated", "chapter", "date_debtor_dismissed")
         },
-        "software": {k: sw.get(k) for k in ("filed_on", "closed_on", "status")},
-    }
-    if not misses:
-        return {"outcome": "match", "checks": checks}
-    return {
-        "outcome": "miss",
-        "tag": misses[0][0],
-        "cause": misses[0][1],
-        "checks": checks,
-        "other_misses": [c for _, c in misses[1:]],
-    }
+        "software": {k: sw.get(k) for k in ("filed_on", "closed_on", "status", "dismissed_on",
+                                            "discharge_on")},
+    }  # fmt: skip
+    if (not misses and not unknown and exp.get("chapter") and term
+            and not exp.get("date_debtor_dismissed")):  # fmt: skip
+        return {
+            "outcome": "unverifiable",
+            "checks": checks,
+            "cause": "discharge not knowable: closed case, the record gives no outcome",
+        }
+    return verdict(misses, checks, unknown)
+
+
+def software_coverage(con: duckdb.DuckDBPyConnection, fips: str) -> dict[str, Any]:
+    """Does the index hold recorded mortgages or releases in this county (recorder_counties:
+    where senior debt can be known), and how many parcels."""
+    rec = con.execute("SELECT 1 FROM recorder_counties WHERE fips = ?", [fips]).fetchone()
+    n = con.execute("SELECT count(DISTINCT parcel_uid) FROM parcels WHERE left(parcel_uid, 5) "
+                    "= ?", [fips]).fetchone()  # fmt: skip
+    return {"fips": fips, "recorder_data": bool(rec), "parcels": int(n[0]) if n else 0}
+
+
+def compare_coverage(exp: Mapping[str, Any], sw: Mapping[str, Any]) -> dict[str, Any]:
+    """Do we have data here: the software must not claim recorded mortgages (so equity it could
+    know) where the public record shows we hold none, nor miss them where we do."""
+    want = exp.get("recorder_data")
+    if want is None:
+        return {"outcome": "unverifiable", "cause": "the record does not say"}
+    checks = {"expected": want, "software": sw.get("recorder_data")}
+    if bool(want) == bool(sw.get("recorder_data")):
+        return verdict([], checks)
+    return verdict([("wrong_rule" if sw.get("recorder_data") else "missing_data",
+                     "county shown with recorded mortgages it does not have"
+                     if sw.get("recorder_data") else
+                     "county with recorded mortgages shown as having none")], checks)  # fmt: skip
 
 
 def software_docs_on_parcel(
@@ -584,19 +638,13 @@ def compare_tax_sale(
             )
     checks["tls_expected"] = len(exp.get("tax_lien_certificates", []))
     if not misses:
-        return {
-            "outcome": "match",
-            "checks": checks,
-            "question": "Who is owed and by when after a NYC tax lien sale (the lien trust's "
+        return verdict(
+            [],
+            checks,
+            question="Who is owed and by when after a NYC tax lien sale (the lien trust's "
             "foreclosure, any surplus)? No approved rule.",
-        }
-    return {
-        "outcome": "miss",
-        "tag": misses[0][0],
-        "cause": misses[0][1],
-        "checks": checks,
-        "other_misses": [c for _, c in misses[1:]],
-    }
+        )
+    return verdict(misses, checks)
 
 
 def software_person(
@@ -820,6 +868,132 @@ def overlay_refs(con: duckdb.DuckDBPyConnection, files: list[Path]) -> None:
         UNION ALL SELECT * FROM audit_extra_refs""")  # noqa: S608
 
 
+class Reads:
+    """The software's answers for parcels, read once per run (several cases share a parcel)."""
+
+    def __init__(self, con: duckdb.DuckDBPyConnection) -> None:
+        self.con = con
+        self.parcels: dict[str, dict[str, Any]] = {}
+        self.stacks: dict[str, dict[str, Any]] = {}
+
+    def parcel(self, puid: str) -> dict[str, Any]:
+        if puid not in self.parcels:
+            self.parcels[puid] = software_parcel(self.con, puid)
+        return self.parcels[puid]
+
+    def stack(self, puid: str) -> dict[str, Any]:
+        if puid in self.parcels:
+            return self.parcels[puid]
+        if puid not in self.stacks:
+            self.stacks[puid] = software_stack(self.con, puid)
+        return self.stacks[puid]
+
+
+def answer(con: duckdb.DuckDBPyConnection, case: dict[str, Any],
+           reads: Reads | None = None) -> bool:  # fmt: skip
+    """Fill one case's `software` and `result` (the case file's shape: kind, subject,
+    expected); False for a kind it does not answer. run() calls it for each case, and the
+    fast accuracy set (tests/accuracy/) for each synthetic case."""
+    reads = reads or Reads(con)
+    exp = case.get("expected") or {}
+    subj = case.get("subject") or {}
+    kind = case.get("kind")
+    city = "NYC" if subj.get("bbl") else "PHL"
+    puid = (
+        nyc_parcel_uid(subj["bbl"])
+        if subj.get("bbl")
+        else phl_parcel_uid(subj["opa"])
+        if subj.get("opa")
+        else ""
+    )
+    if kind == "title" and puid:
+        case["software"] = reads.parcel(puid)
+        case["result"] = compare_title(exp, case["software"], city)
+    elif kind == "tax_sale" and puid:
+        docs = (
+            {
+                src: software_docs_on_parcel(con, puid, src)
+                for src in ("ny.nyc.acris.real", "ny.nyc.tax_lien_sale")
+            }
+            if city == "NYC"
+            else {}
+        )
+        case["software"] = {**reads.parcel(puid), "docs": docs}
+        case["result"] = compare_tax_sale(case, reads.parcel(puid), docs)
+    elif kind == "mortgage":
+        case["software"] = {
+            "parcel_uid": puid,
+            "parcel_found": reads.stack(puid).get("parcel_found"),
+        }
+        case["result"] = compare_mortgage(exp, reads.stack(puid), city)
+        e = _enc_by_doc(reads.stack(puid), {"MORTGAGE"}).get(str(exp.get("document_id")))
+        case["software"]["encumbrance"] = e
+    elif kind == "lien_order":
+        sw = reads.stack(puid)
+        case["software"] = {
+            "parcel_uid": puid,
+            "open": [
+                {
+                    "doc": _doc_id(e["uid"]),
+                    "doc_type": e["doc_type"],
+                    "recorded_on": e["recorded_on"],
+                }
+                for e in sw.get("encumbrances", [])
+                if not e["released"]
+            ],
+        }
+        case["result"] = compare_lien_order(exp, sw, city)
+    elif kind == "judgment":
+        if subj.get("instrument_uid"):
+            uid = str(subj["instrument_uid"])
+            what = "recorded judgment"
+            exp_parcels = {str(p) for p in exp.get("parcels") or []}
+        elif subj.get("warrant_id"):
+            uid = stable_id("ny.dtf.tax_warrants", "lien", str(subj["warrant_id"]))
+            what = "NYS warrant"
+            exp_parcels = {nyc_parcel_uid(x["bbl"]) for x in exp.get("lots", []) if x.get("owns")}
+        else:
+            uid = stable_id("ny.nyc.oath.judgments", "lien", str(subj["oath_ticket"]))
+            what = "OATH judgment"
+            exp_parcels = {nyc_parcel_uid(exp["lot"])} if exp.get("owns") else set()
+        sw = software_instrument(con, uid)
+        claimed: set[str] = set()
+        sw["claims"] = []
+        for d in sw.get("debtors", [])[:4]:
+            c = software_claims(con, d["ref"], d["name_key"], "NY")
+            sw["claims"].append({"debtor": d["ref"], **c})
+            claimed |= _claimed_parcels(c)
+        case["software"] = sw
+        case["result"] = compare_judgment(exp, sw, exp_parcels, claimed, what)
+    elif kind == "identity" and subj.get("llc"):
+        sw = software_llc(con, subj["llc"])
+        case["software"] = sw
+        case["result"] = compare_llc(exp, sw, subj["llc"])
+    elif kind == "identity":
+        g = grade_pair(con, subj["debtor_ref"], subj["owner_ref"])
+        case["software"] = {
+            "grade": g.get("grade"),
+            "rule": g.get("rule"),
+            "evidence": g.get("evidence"),
+        }
+        case["result"] = compare_same_name(exp, g)
+    elif kind == "clean":
+        sw = software_person(con, subj["person"], puid, "NY")
+        case["software"] = sw
+        case["result"] = compare_clean(exp, sw)
+    elif kind == "coverage":
+        sw = software_coverage(con, str(subj["fips"]))
+        case["software"] = sw
+        case["result"] = compare_coverage(exp, sw)
+    elif kind == "bankruptcy":
+        sw = software_bankruptcy(con, subj["court"], subj["docket_number"])
+        case["software"] = sw
+        case["result"] = compare_bankruptcy(exp, sw)
+    else:
+        return False
+    return True
+
+
 def run(path: Path, db: Path, again: bool = False, extra_refs: list[Path] | None = None) -> int:
     """Fill each case's `software` and `result` (saved every 10 cases). The opportunity
     categories and the judgments against past holders are not compared, and each takes
@@ -837,28 +1011,12 @@ def run(path: Path, db: Path, again: bool = False, extra_refs: list[Path] | None
     overlay_refs(con, extra_refs or [])
     data = load(path)
     n = 0
-    parcels: dict[str, dict[str, Any]] = {}
-
-    stacks: dict[str, dict[str, Any]] = {}
-
-    def parcel(puid: str) -> dict[str, Any]:
-        if puid not in parcels:
-            parcels[puid] = software_parcel(con, puid)
-        return parcels[puid]
-
-    def stack(puid: str) -> dict[str, Any]:
-        if puid in parcels:
-            return parcels[puid]
-        if puid not in stacks:
-            stacks[puid] = software_stack(con, puid)
-        return stacks[puid]
-
+    reads = Reads(con)
     for i, case in enumerate(data["cases"]):
         if i and i % 10 == 0:
             save(path, data)
             print(f"{i} of {len(data['cases'])}", flush=True)
         exp = case.get("expected") or {}
-        subj = case.get("subject") or {}
         kind = case.get("kind")
         if kind == "lot_source" or (case.get("result") and not again):
             continue
@@ -874,94 +1032,8 @@ def run(path: Path, db: Path, again: bool = False, extra_refs: list[Path] | None
                 "cause": "lot has 5,000 or more documents: the audit's read is capped",
             }
             continue
-        city = "NYC" if subj.get("bbl") else "PHL"
-        puid = (
-            nyc_parcel_uid(subj["bbl"])
-            if subj.get("bbl")
-            else phl_parcel_uid(subj["opa"])
-            if subj.get("opa")
-            else ""
-        )
-        if kind == "title" and puid:
-            case["software"] = parcel(puid)
-            case["result"] = compare_title(exp, case["software"], city)
-        elif kind == "tax_sale" and puid:
-            docs = (
-                {
-                    src: software_docs_on_parcel(con, puid, src)
-                    for src in ("ny.nyc.acris.real", "ny.nyc.tax_lien_sale")
-                }
-                if city == "NYC"
-                else {}
-            )
-            case["software"] = {**parcel(puid), "docs": docs}
-            case["result"] = compare_tax_sale(case, parcel(puid), docs)
-        elif kind == "mortgage":
-            case["software"] = {
-                "parcel_uid": puid,
-                "parcel_found": stack(puid).get("parcel_found"),
-            }
-            case["result"] = compare_mortgage(exp, stack(puid), city)
-            e = _enc_by_doc(stack(puid), {"MORTGAGE"}).get(str(exp.get("document_id")))
-            case["software"]["encumbrance"] = e
-        elif kind == "lien_order":
-            sw = stack(puid)
-            case["software"] = {
-                "parcel_uid": puid,
-                "open": [
-                    {
-                        "doc": _doc_id(e["uid"]),
-                        "doc_type": e["doc_type"],
-                        "recorded_on": e["recorded_on"],
-                    }
-                    for e in sw.get("encumbrances", [])
-                    if not e["released"]
-                ],
-            }
-            case["result"] = compare_lien_order(exp, sw, city)
-        elif kind == "judgment":
-            if subj.get("warrant_id"):
-                uid = stable_id("ny.dtf.tax_warrants", "lien", str(subj["warrant_id"]))
-                what = "NYS warrant"
-                exp_parcels = {
-                    nyc_parcel_uid(x["bbl"]) for x in exp.get("lots", []) if x.get("owns")
-                }
-            else:
-                uid = stable_id("ny.nyc.oath.judgments", "lien", str(subj["oath_ticket"]))
-                what = "OATH judgment"
-                exp_parcels = {nyc_parcel_uid(exp["lot"])} if exp.get("owns") else set()
-            sw = software_instrument(con, uid)
-            claimed: set[str] = set()
-            sw["claims"] = []
-            for d in sw.get("debtors", [])[:4]:
-                c = software_claims(con, d["ref"], d["name_key"], "NY")
-                sw["claims"].append({"debtor": d["ref"], **c})
-                claimed |= _claimed_parcels(c)
-            case["software"] = sw
-            case["result"] = compare_judgment(exp, sw, exp_parcels, claimed, what)
-        elif kind == "identity" and subj.get("llc"):
-            sw = software_llc(con, subj["llc"])
-            case["software"] = sw
-            case["result"] = compare_llc(exp, sw, subj["llc"])
-        elif kind == "identity":
-            g = grade_pair(con, subj["debtor_ref"], subj["owner_ref"])
-            case["software"] = {
-                "grade": g.get("grade"),
-                "rule": g.get("rule"),
-                "evidence": g.get("evidence"),
-            }
-            case["result"] = compare_same_name(exp, g)
-        elif kind == "clean":
-            sw = software_person(con, subj["person"], puid, "NY")
-            case["software"] = sw
-            case["result"] = compare_clean(exp, sw)
-        elif kind == "bankruptcy":
-            sw = software_bankruptcy(con, subj["court"], subj["docket_number"])
-            case["software"] = sw
-            case["result"] = compare_bankruptcy(exp, sw)
-        else:
-            continue
-        n += 1
+        if answer(con, case, reads):
+            n += 1
     save(path, data)
     return n
 

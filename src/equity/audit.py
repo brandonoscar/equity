@@ -69,10 +69,15 @@ KINDS: dict[str, int] = {
     "bankruptcy": 50,
     "tax_sale": 50,
     "clean": 50,
+    "coverage": 20,
 }
 TAGS = ("missing_data", "wrong_match", "wrong_rule")
-RESULTS = ("match", "miss", "unverifiable")
-AUDIT_RULES_VERSION = "1"
+# match: right. miss: wrong (every difference is listed in result.misses). unknown: the
+# software gives no answer and the data it holds cannot tell. unknown_had_data: it gives no
+# answer though the data it holds would tell. unverifiable: the public record itself cannot
+# tell ("cannot be known"), never counted as right.
+RESULTS = ("match", "miss", "unknown", "unknown_had_data", "unverifiable")
+AUDIT_RULES_VERSION = "2"
 
 NYC = "https://data.cityofnewyork.us/resource/"
 ACRIS = {
@@ -429,11 +434,15 @@ def nyc_warrant_expected(warrant_id: str, get: Getter, today: str) -> dict[str, 
 # audit rules, version 1.
 #   deed        document types containing DEED (DEED, MISCELLANEOUS DEED, SHERIFF'S DEED, DEED LAND
 #               BANK, DEED - DECEASED, ...); owners are the grantees of the latest by recording.
-#   mortgage    MORTGAGE. Satisfactions here cite no mortgage, so: satisfied_by_name when a
-#               SATISFACTION / SATISFACTION OF MORTGAGE / RELEASE OF MORTGAGE recorded on the
-#               parcel after it names as grantor the mortgage's lender or a later assignee (the
-#               words of one are all in the other); open when no satisfaction is recorded on the
-#               parcel after it; unclear otherwise. A rule of this audit, not a citation.
+#   mortgage    MORTGAGE. Satisfactions here cite no mortgage, so each SATISFACTION /
+#               SATISFACTION OF MORTGAGE / RELEASE OF MORTGAGE recorded on the parcel, in
+#               recording order, closes ONE mortgage: the one recorded on or before it, not yet
+#               closed, whose lender or a later assignee it names as grantor (the words of one
+#               are all in the other). That one is satisfied_by_name. When several fit, the
+#               satisfaction cannot say which it paid: each of them is unclear (version 2; in
+#               version 1 one satisfaction closed every loan of that lender). With no fitting
+#               satisfaction: open when no satisfaction is recorded on the parcel after it,
+#               unclear otherwise. A rule of this audit, not a citation.
 #   holder      the grantee of the latest ASSIGNMENT OF MORTGAGE on the parcel after it whose
 #               grantor's words match the lender's (or the previous assignee's); else the lender.
 #   opa_owner   owner_1 / owner_2 on the city's property file today.
@@ -482,19 +491,36 @@ def phl_expected(opa: str, get: Getter) -> dict[str, Any]:
         return str(r.get("recording_date") or "")[:10]
 
     deeds = [r for r in rows if "DEED" in kind(r)]
-    out_m = []
-    for m in [r for r in rows if kind(r) == "MORTGAGE"]:
-        later = [r for r in rows if day(r) >= day(m) and r is not m]
+    mortgages = [r for r in rows if kind(r) == "MORTGAGE"]
+    holders_of: dict[int, list[str]] = {}
+    for i, m in enumerate(mortgages):
         holders = _split(m.get("grantees"))
-        for a in [r for r in later if "ASSIGNMENT" in kind(r)]:
+        for a in [r for r in rows if day(r) >= day(m) and r is not m and "ASSIGNMENT" in kind(r)]:
             if any(_same(g, h) for g in _split(a.get("grantors")) for h in holders):
                 holders = _split(a.get("grantees")) or holders
-        names = set(_split(m.get("grantees"))) | set(holders)
-        sats = [r for r in later if kind(r) in SATS]
-        by_name = [
-            r for r in sats if any(_same(g, n) for g in _split(r.get("grantors")) for n in names)
-        ]
-        status = "satisfied_by_name" if by_name else "open" if not sats else "unclear"
+        holders_of[i] = holders
+    closed_by: dict[int, Any] = {}
+    unclear: set[int] = set()
+    for sat in [r for r in rows if kind(r) in SATS]:
+        fits = [i for i, m in enumerate(mortgages)
+                if i not in closed_by and day(m) <= day(sat)
+                and any(_same(g, n) for g in _split(sat.get("grantors"))
+                        for n in set(_split(m.get("grantees"))) | set(holders_of[i]))]  # fmt: skip
+        if len(fits) == 1:
+            closed_by[fits[0]] = sat.get("document_id")
+            unclear.discard(fits[0])
+        else:
+            unclear.update(fits)
+    out_m = []
+    for i, m in enumerate(mortgages):
+        sats_after = [r for r in rows if kind(r) in SATS and day(r) >= day(m)]
+        status = (
+            "satisfied_by_name"
+            if i in closed_by
+            else "unclear"
+            if i in unclear or sats_after
+            else "open"
+        )
         out_m.append(
             {
                 "document_id": m.get("document_id"),
@@ -502,9 +528,9 @@ def phl_expected(opa: str, get: Getter) -> dict[str, Any]:
                 "recorded": day(m),
                 "borrowers": _split(m.get("grantors")),
                 "lender": _split(m.get("grantees")),
-                "holder": holders,
+                "holder": holders_of[i],
                 "status": status,
-                "satisfied_by": by_name[0].get("document_id") if by_name else None,
+                "satisfied_by": closed_by.get(i),
             }
         )
     o = opa_rows[0] if opa_rows else {}
@@ -861,34 +887,65 @@ def derive_nyc(path: Path, get: Getter | None = None, again: bool = False) -> in
     return n
 
 
+def case_misses(res: Mapping[str, Any]) -> list[tuple[str, str]]:
+    """Every (tag, cause) of one result: `misses` when the result lists them, else its first
+    miss and the causes of `other_misses` (results written before every miss was listed)."""
+    if res.get("outcome") != "miss":
+        return []
+    if res.get("misses"):
+        return [(str(m.get("tag")), str(m.get("cause"))) for m in res["misses"]]
+    first = (str(res.get("tag")), str(res.get("cause") or "unstated"))
+    return [first] + [(first[0], str(c)) for c in res.get("other_misses") or []]
+
+
+def _blank(planned: int) -> dict[str, int]:
+    return {"planned": planned, "cases": 0, **dict.fromkeys(RESULTS, 0), **dict.fromkeys(TAGS, 0)}
+
+
+def accuracy(k: Mapping[str, int]) -> tuple[float | None, float | None]:
+    """(right share of the cases that can be known, share that cannot be known). Unknowns
+    count against the score; what cannot be known is left out of it and shown beside it."""
+    known = sum(k.get(r, 0) for r in RESULTS if r != "unverifiable")
+    total = known + k.get("unverifiable", 0)
+    return (k.get("match", 0) / known if known else None,
+            k.get("unverifiable", 0) / total if total else None)  # fmt: skip
+
+
+FLOORS = Path(__file__).resolve().parents[2] / "config" / "accuracy_floors.yaml"
+
+
+def below_floors(scores: Mapping[str, Any], floors: Mapping[str, Any]) -> list[str]:
+    """Each kind whose accuracy (right / knowable) is under its floor, as a line naming only
+    the kind and the two numbers (no case, name or address). A kind with a floor and no
+    knowable case is below it too: a floor must keep being measured."""
+    out = []
+    for kind, floor in sorted(floors.items()):
+        acc, _ = accuracy(scores["kinds"].get(kind) or {})
+        if acc is None or acc + 1e-9 < float(floor):
+            out.append(f"{kind}: {'none knowable' if acc is None else f'{acc:.3f}'} "
+                       f"< floor {float(floor):.3f}")  # fmt: skip
+    return out
+
+
+def floors_fallen(now: Mapping[str, Any], before: Mapping[str, Any]) -> list[str]:
+    """The floors lowered or dropped since `before` (a floor may rise, never fall)."""
+    out = []
+    for group, kinds in before.items():
+        for kind, floor in (kinds or {}).items():
+            new = (now.get(group) or {}).get(kind)
+            if new is None or float(new) + 1e-9 < float(floor):
+                out.append(f"{group}.{kind}: {floor} -> {new}")
+    return out
+
+
 def score(data: Mapping[str, Any]) -> dict[str, Any]:
-    """Per kind: cases, matches, misses by tag, unverifiable; leaks ranked by how many misses
-    share a kind, tag and cause."""
-    kinds: dict[str, dict[str, int]] = {
-        k: {
-            "planned": v,
-            "cases": 0,
-            "match": 0,
-            "miss": 0,
-            "unverifiable": 0,
-            **dict.fromkeys(TAGS, 0),
-        }
-        for k, v in KINDS.items()
-    }
+    """Per kind: cases, each result, misses by the tag of their first difference; leaks ranked
+    by how many cases share a kind, tag and cause, counting every difference of a case."""
+    kinds: dict[str, dict[str, int]] = {k: _blank(v) for k, v in KINDS.items()}
     leaks: dict[tuple[str, str, str], int] = defaultdict(int)
     questions: list[dict[str, Any]] = []
     for c in data.get("cases", []):
-        k = kinds.setdefault(
-            c.get("kind", "?"),
-            {
-                "planned": 0,
-                "cases": 0,
-                "match": 0,
-                "miss": 0,
-                "unverifiable": 0,
-                **dict.fromkeys(TAGS, 0),
-            },
-        )
+        k = kinds.setdefault(c.get("kind", "?"), _blank(0))
         res = c.get("result") or {}
         k["cases"] += 1
         outcome = str(res.get("outcome") or "")
@@ -897,7 +954,9 @@ def score(data: Mapping[str, Any]) -> dict[str, Any]:
         if outcome == "miss":
             tag = str(res.get("tag")) if res.get("tag") in TAGS else "untagged"
             k[tag] = k.get(tag, 0) + 1
-            leaks[(str(c.get("kind", "?")), tag, str(res.get("cause") or "unstated"))] += 1
+            for t, cause in dict.fromkeys(case_misses(res)):
+                tag_i = t if t in TAGS else "untagged"
+                leaks[(str(c.get("kind", "?")), tag_i, cause)] += 1
         if res.get("question"):
             questions.append(
                 {"case": c.get("id"), "kind": c.get("kind"), "question": res["question"]}
@@ -909,25 +968,30 @@ def score(data: Mapping[str, Any]) -> dict[str, Any]:
     return {"kinds": kinds, "leaks": ranked, "questions": questions}
 
 
+def _pct(x: float | None) -> str:
+    return "n/a" if x is None else f"{100 * x:.0f}%"
+
+
 def report(paths: list[Path]) -> str:
-    """Markdown: the score for each kind, the leaks ranked, the questions. Names no one (case
-    ids and causes only)."""
+    """Markdown: the score for each kind with the share that cannot be known beside it, the
+    leaks ranked (every difference of a case), the questions. Names no one (causes only)."""
     cases = [c for p in paths for c in load(p)["cases"] if c.get("kind") in KINDS]
     sc = score({"cases": cases})
     out = [
-        "| kind | planned | run | match | miss | missing data | wrong match | wrong rule "
-        "| unverifiable | accuracy (match / (match + miss)) |",
-        "|---|---|---|---|---|---|---|---|---|---|",
+        "| kind | planned | run | right | wrong | unknown | unknown, data held | cannot be "
+        "known | missing data | wrong match | wrong rule | score (right / knowable) | "
+        "cannot be known |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for k, v in sc["kinds"].items():
-        judged = v["match"] + v["miss"]
-        acc = f"{100 * v['match'] / judged:.0f}%" if judged else "n/a"
+        acc, cannot = accuracy(v)
         out.append(
             f"| {k} | {v['planned']} | {v['cases']} | {v['match']} | {v['miss']} | "
-            f"{v['missing_data']} | {v['wrong_match']} | {v['wrong_rule']} | "
-            f"{v['unverifiable']} | {acc} |"
+            f"{v['unknown']} | {v['unknown_had_data']} | {v['unverifiable']} | "
+            f"{v['missing_data']} | {v['wrong_match']} | {v['wrong_rule']} | {_pct(acc)} | "
+            f"{_pct(cannot)} |"
         )
-    out += ["", "| misses | kind | tag | cause |", "|---|---|---|---|"]
+    out += ["", "| cases | kind | tag | cause |", "|---|---|---|---|"]
     out += [f"| {x['misses']} | {x['kind']} | {x['tag']} | {x['cause']} |" for x in sc["leaks"]]
     qs: dict[str, list[str]] = {}
     for q in sc["questions"]:

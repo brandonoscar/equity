@@ -236,3 +236,96 @@ def test_extra_refs_are_read_as_loaded_without_changing_the_index(tmp_path: Path
     assert duckdb.connect(str(db)).execute("SELECT count(*) FROM instrument_refs").fetchone() == (
         1,
     )
+
+
+def test_philadelphia_one_satisfaction_closes_one_mortgage() -> None:
+    def row(n: int, kind: str, day: str, grantors: str, grantees: str) -> dict[str, Any]:
+        return {"document_id": n, "record_id": str(n), "document_type": kind,
+                "recording_date": day, "grantors": grantors, "grantees": grantees}  # fmt: skip
+
+    # two loans from one lender, then one payoff: it cannot say which it paid
+    sat = "SATISFACTION OF MORTGAGE"
+    rtt = [row(1, "MORTGAGE", "2010-01-01", "TESTOWNER ALPHA", "TESTBANK NA"),
+           row(2, "MORTGAGE", "2011-01-01", "TESTOWNER ALPHA", "TESTBANK NA"),
+           row(3, sat, "2015-01-01", "TESTBANK NA", "TESTOWNER ALPHA")]  # fmt: skip
+    e = audit.phl_expected("123456789", _carto_getter(rtt, [{}]))
+    assert {m["document_id"]: m["status"] for m in e["mortgages"]} == {1: "unclear",
+                                                                       2: "unclear"}  # fmt: skip
+    # a payoff between them closes the first only; the second has no payoff after it: open
+    rtt = [rtt[0], {**rtt[2], "recording_date": "2010-06-01"}, rtt[1]]
+    e = audit.phl_expected("123456789", _carto_getter(rtt, [{}]))
+    got = {m["document_id"]: (m["status"], m["satisfied_by"]) for m in e["mortgages"]}
+    assert got == {1: ("satisfied_by_name", 3), 2: ("open", None)}
+
+
+def test_score_leaves_out_what_cannot_be_known_and_counts_every_miss() -> None:
+    cases = [
+        {"kind": "mortgage", "result": {"outcome": "match"}},
+        {"kind": "mortgage", "result": {"outcome": "unknown"}},
+        {"kind": "mortgage", "result": {"outcome": "unknown_had_data"}},
+        {"kind": "mortgage", "result": {"outcome": "unverifiable"}},
+        {"kind": "mortgage", "result": {"outcome": "miss", "tag": "wrong_rule", "cause": "a",
+                                        "misses": [{"tag": "wrong_rule", "cause": "a"},
+                                                   {"tag": "missing_data", "cause": "b"}]}},
+        {"kind": "mortgage", "result": {"outcome": "miss", "tag": "wrong_rule", "cause": "a",
+                                        "other_misses": ["c"]}},
+    ]  # fmt: skip
+    s = audit.score({"cases": cases})
+    k = s["kinds"]["mortgage"]
+    assert (k["match"], k["unknown"], k["unknown_had_data"], k["unverifiable"]) == (1, 1, 1, 1)
+    acc, cannot = audit.accuracy(k)
+    assert acc == 1 / 5 and cannot == 1 / 6  # unknowns count against; cannot-be-known aside
+    leaks = {(x["tag"], x["cause"]): x["misses"] for x in s["leaks"]}
+    assert leaks == {("wrong_rule", "a"): 2, ("missing_data", "b"): 1, ("wrong_rule", "c"): 1}
+
+
+def test_mortgage_lists_every_miss_and_tells_unknown_from_wrong() -> None:
+    from equity.audit_software import compare_mortgage
+
+    enc = {"uid": "x:M1", "doc_type": "MORTGAGE", "released": False, "holder": "TESTBANK NA",
+           "release_status": "no_release_linked"}  # fmt: skip
+    sw = {"parcel_found": True, "encumbrances": [enc], "doc_ids": ["M1", "S1"]}
+    exp = {"document_id": "M1", "status": "satisfied", "holder": ["TESTASSIGNEE LLC"],
+           "holder_from": "A1", "holder_from_cites": ["crfn"]}  # fmt: skip
+    r = compare_mortgage(exp, sw, "NYC")
+    assert r["outcome"] == "miss" and [m["cause"] for m in r["misses"]] == [
+        "NYC: satisfied mortgage shown open: satisfaction cites it by CRFN / reel-page "
+        "(not linked)",
+        "NYC: holder after assignment differs: latest assignment cites it by CRFN / reel-page "
+        "(not linked)",
+    ]
+    # the software says its source links no release: an unknown, told apart by whether the
+    # satisfaction is among the parcel's documents
+    enc["release_status"] = "source_links_no_releases"
+    exp = {"document_id": "M1", "status": "satisfied_by_name", "satisfied_by": "S1"}
+    assert compare_mortgage(exp, sw, "PHL")["outcome"] == "unknown_had_data"
+    assert compare_mortgage({**exp, "satisfied_by": "S9"}, sw, "PHL")["outcome"] == "unknown"
+
+
+def test_a_dismissal_passes_when_the_software_states_it() -> None:
+    from equity.audit_software import compare_bankruptcy
+
+    exp = {"filed": "2020-01-02", "terminated": "2020-06-01", "chapter": "7",
+           "date_debtor_dismissed": "2020-05-01"}  # fmt: skip
+    sw = {"found": True, "filed_on": "2020-01-02", "closed_on": "2020-06-01", "status": None,
+          "dismissed_on": None, "discharge_on": None}  # fmt: skip
+    assert compare_bankruptcy(exp, sw)["outcome"] == "unknown"
+    assert compare_bankruptcy(exp, {**sw, "dismissed_on": "2020-05-01"})["outcome"] == "match"
+    wrong = compare_bankruptcy(exp, {**sw, "discharge_on": "2020-05-20"})
+    assert wrong["outcome"] == "miss" and wrong["cause"] == "dismissed case shown as discharged"
+    closed = {k: v for k, v in exp.items() if k != "date_debtor_dismissed"}
+    assert compare_bankruptcy(closed, sw)["outcome"] == "unverifiable"
+
+
+def test_lien_order_leaves_what_the_record_cannot_settle_unknown() -> None:
+    from equity.audit_software import compare_lien_order
+
+    def enc(d: str) -> dict[str, Any]:
+        return {"uid": f"x:{d}", "doc_type": "MORTGAGE", "released": False}
+
+    exp = {"order": [{"document_id": "M2", "kind": "MTGE"}], "cannot_know": ["M0"]}
+    sw = {"parcel_found": True, "encumbrances": [enc("M0"), enc("M2")]}
+    assert compare_lien_order(exp, sw, "NYC")["outcome"] == "unverifiable"
+    sw["encumbrances"].append(enc("M1"))  # a known extra is still a miss
+    assert compare_lien_order(exp, sw, "NYC")["outcome"] == "miss"
+    assert compare_lien_order({**exp, "cannot_know": []}, sw, "NYC")["checks"]["extra_open"] == 2

@@ -1,0 +1,16 @@
+# Accuracy floors: per kind, the share right of the cases that can be known (right / knowable;
+# an honest "unknown" counts against it, "cannot be known" is left out and printed beside it).
+# A floor may rise, never fall (tests/accuracy/test_fast.py::test_floors_never_fall).
+#
+# fast: the synthetic set in tests/accuracy (every pull request). It is a catalog of the known
+# leaks, one case each, not a sample, so its shares are low by design: they show how many of
+# the known leaks are still open, and every fix raises one.
+fast:
+  title: 0.133
+  mortgage: 0.272
+  lien_order: 0.166
+  tax_sale: 0.5
+  judgment: 0.4
+  identity: 0.5
+  bankruptcy: 0.333
+  coverage: 1.0
