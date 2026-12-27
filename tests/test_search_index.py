@@ -1216,15 +1216,22 @@ def test_priority_stack_ties_an_uncited_release_like_the_weekly_match(
                      [d] * 6)  # fmt: skip
     docs = {x["instrument_uid"]: x for x in priority_stack(forensic, parcel)["encumbrances"]}
     assert docs["m0"]["released"] and docs["m0"]["release_status"] == "released_by_parties"
-    assert docs["m0"]["release_link"] == {"status": "released_parties", "release_uid": "r1",
-                                          "basis": "lender", "candidates": 1, "releases": 1}
+    assert docs["m0"]["release_link"] == {
+        "status": "released_parties",
+        "release_uid": "r1",
+        "basis": "lender",
+        "candidates": 1,
+        "releases": 1,
+    }
     assert not docs["m2"]["released"] and docs["m2"]["release_link"] is None
     past = {x["instrument_uid"]: x for x in priority_stack(
         forensic, parcel, as_of=date(2026, 2, 1))["encumbrances"]}  # fmt: skip
     assert not past["m0"]["released"] and past["m0"]["release_link"] is None
     # the same lender on both loans: the release pays one of the two, which one is unknown
-    forensic.execute("UPDATE instrument_parties SET party_id = 'l1' "
-                     "WHERE instrument_uid = 'm2' AND role = 'lender'")
+    forensic.execute(
+        "UPDATE instrument_parties SET party_id = 'l1' "
+        "WHERE instrument_uid = 'm2' AND role = 'lender'"
+    )
     docs = {x["instrument_uid"]: x for x in priority_stack(forensic, parcel)["encumbrances"]}
     assert not docs["m0"]["released"] and not docs["m2"]["released"]
     assert docs["m0"]["release_link"]["status"] == "one_of_n"
