@@ -45,6 +45,7 @@ from typing import Any, TypeGuard
 import duckdb
 import yaml
 
+from equity import search_index
 from equity.forensic import org_records
 from equity.matching.names import owner_name_variants
 from equity.search import (
@@ -191,15 +192,25 @@ def _chunks(rows: list[dict[str, Any]], key: str) -> dict[Any, list[dict[str, An
     return out
 
 
+def _at(con: duckdb.DuckDBPyConnection, table: str, col: str, values: Iterable[str | None]) -> str:
+    """The SQL condition "col is one of values": by row position when the index stores locators
+    (search_index.by_key, pull request 320), else by literal keys, which is a scan unless the
+    table is sorted by col."""
+    keys = {str(v) for v in values if v is not None}
+    by_key = getattr(search_index, "by_key", None)
+    return str(by_key(con, table, col, keys)) if by_key and keys else f"{col} IN {_in(keys)}"
+
+
 def _fetch(
     con: duckdb.DuckDBPyConnection, table: str, cols: str, key: str, pairs: Iterable[Pair]
 ) -> list[dict[str, Any]]:
-    """Rows of `table` for these (source_id, key) pairs, by literal keys (so a sorted table is
-    read a few blocks at a time), without restricted sources."""
+    """Rows of `table` for these (source_id, key) pairs, without restricted sources."""
     want, hidden = set(pairs), restricted_sources()
     if not want or not _has(con, table):
         return []
-    sql = f"SELECT source_id, {cols} FROM {table} WHERE {key} IN {_in(i for _s, i in want)}"
+    sql = (
+        f"SELECT source_id, {cols} FROM {table} WHERE {_at(con, table, key, (i for _s, i in want))}"
+    )
     return [
         r
         for r in _rows(con, sql, [])
@@ -392,8 +403,8 @@ def _owners_of(
 ) -> dict[str, list[dict[str, Any]]]:
     uids, hidden = set(uids), restricted_sources()
     out: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    sql = "SELECT source_id, party_id, parcel_uid, observed_on FROM owners WHERE parcel_uid IN "
-    for r in _rows(con, sql + _in(uids), []) if uids else []:
+    sql = "SELECT source_id, party_id, parcel_uid, observed_on FROM owners WHERE "
+    for r in _rows(con, sql + _at(con, "owners", "parcel_uid", uids), []) if uids else []:
         if r["source_id"] not in hidden:
             out[r["parcel_uid"]].append(r)
     return out
@@ -402,10 +413,10 @@ def _owners_of(
 def _docs_on(con: duckdb.DuckDBPyConnection, uids: Iterable[str]) -> dict[str, set[Pair]]:
     uids, hidden = set(uids), restricted_sources()
     out: dict[str, set[Pair]] = defaultdict(set)
-    sql = (
-        "SELECT source_id, instrument_uid, parcel_uid FROM instrument_parcels WHERE parcel_uid IN "
-    )
-    for r in _rows(con, sql + _in(uids), []) if uids else []:
+    sql = "SELECT source_id, instrument_uid, parcel_uid FROM instrument_parcels WHERE "
+    for r in (
+        _rows(con, sql + _at(con, "instrument_parcels", "parcel_uid", uids), []) if uids else []
+    ):
         if r["source_id"] not in hidden:
             out[r["parcel_uid"]].add((r["source_id"], r["instrument_uid"]))
     return out
@@ -570,7 +581,11 @@ def _by_address(con: duckdb.DuckDBPyConnection, w: Walk, parties: set[str]) -> I
     place = (
         {
             r["address_id"]: (r["street_key"], r["zip5"])
-            for r in _rows(con, f"SELECT {cols} FROM addresses WHERE address_id IN {_in(ids)}", [])
+            for r in _rows(
+                con,
+                f"SELECT {cols} FROM addresses WHERE {_at(con, 'addresses', 'address_id', ids)}",
+                [],
+            )
             if r["street_key"] and r["zip5"]
         }
         if ids
@@ -579,17 +594,14 @@ def _by_address(con: duckdb.DuckDBPyConnection, w: Walk, parties: set[str]) -> I
     if not place:
         return
     same: dict[Pair, set[str]] = defaultdict(set)
-    streets = _in(s for s, _z in place.values())
-    for r in _rows(con, f"SELECT {cols} FROM addresses WHERE street_key IN {streets}", []):
+    streets = _at(con, "addresses", "street_key", (s for s, _z in place.values()))
+    for r in _rows(con, f"SELECT {cols} FROM addresses WHERE {streets}", []):
         same[(r["street_key"], r["zip5"])].add(r["address_id"])
     every = {a for k in set(place.values()) for a in same[k]}
     hidden = restricted_sources()
     people: dict[str, list[str]] = defaultdict(list)
-    for r in _rows(
-        con,
-        f"SELECT source_id, party_id, address_id FROM names WHERE address_id IN {_in(every)}",
-        [],
-    ):
+    there = _at(con, "names", "address_id", every)
+    for r in _rows(con, f"SELECT source_id, party_id, address_id FROM names WHERE {there}", []):
         if r["source_id"] not in hidden:
             people[r["address_id"]].append(_node("party", r["source_id"], r["party_id"]))
     firms: dict[str, list[str]] = defaultdict(list)
@@ -750,8 +762,8 @@ def _matcher_pairs(con: duckdb.DuckDBPyConnection, parties: set[str]) -> set[tup
     where: dict[str, list[str]] = defaultdict(list)
     for r in _rows(
         con,
-        "SELECT source_id, party_id FROM names WHERE party_id IN "
-        f"{_in(str(x) for pair in rows for x in pair)}",
+        "SELECT source_id, party_id FROM names WHERE "
+        + _at(con, "names", "party_id", (str(x) for pair in rows for x in pair)),
         [],
     ):
         where[r["party_id"]].append(_node("party", r["source_id"], r["party_id"]))

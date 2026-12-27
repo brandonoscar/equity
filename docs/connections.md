@@ -82,3 +82,23 @@ from equity import connections; print(connections.related(con, refs))
 step. The table says which names share a record. It has no party ref and does not say which address
 belongs to which name, so it cannot show that two records name one person. Two full steps need the
 index, or a `party` column on the table's name rows.
+
+## Measured (2026-12-27)
+
+On four stored sources (one Colorado recorder and roll, one Iowa roll, the Iowa company registry:
+845,000 names, 133,000 documents, 352,000 companies), read only:
+
+- 250 random documents: every named party found (826, less 10 blank or "unknown" names that are
+  left out on purpose), none that is not on the document. 200 random companies: every officer and
+  agent found.
+- 980 of 980 sampled links found again from their document. No shared name or address above 5.
+- Median 0.1 to 0.3 seconds an answer, slowest 2.8. The block's longest was 353 tokens.
+- The same rows copied to 35 million names: median 0.2 to 1.1 seconds with the row locators of PR
+  320, 0.4 to 0.9 without. `connections` uses the locators when the index has them.
+
+Not measured: the shared national index (273 million names).
+
+**What recorder data allows.** In that recorder source every document gives its people new party
+ids, with no address. So the debtor's other deeds and loans there come back as same-name leads (5),
+which are not followed: the person who got the land is one `connections` call away on that lead.
+"Got land near the debt" needs a source that keeps one id per person, or a grade A or B record.
