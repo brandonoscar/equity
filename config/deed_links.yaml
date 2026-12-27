@@ -8,6 +8,10 @@
 #   number, roll_book   (optional, together) for a clerk who numbers documents and prints no book
 #              and page: regexes on the whole instrument_number (two groups: book, page) and on
 #              the roll's whole deed_book (one group). Rule deed_link.deed_number.
+#   book       (optional) for a clerk who names the series in the book ('Deed 1559'): a regex on
+#              the recorder's whole book, one group: the roll's book
+#   sales      (optional) a sales source that prints book and page and the parcel sold for each
+#              sale (fl.dor.sdf). Rule deed_link.sale_book_page.
 # A link needs: the same county, the same book and the same page (leading zeros ignored), the
 # only document of the recorder source at that book and page, and a recording date on or before
 # the day the parcel roll was read.
@@ -38,8 +42,29 @@
 # books differently from the county clerk.
 # Dutchess: 97% to 99% agree for deeds of 2016 to 2024. For 2025 deeds 49% do, because the roll
 # prints the owner of spring 2025 beside a later deed: buyer or seller agrees on 97.7% of them.
-# Linked and stored, not listed yet: DeKalb AL (al.dekalb.parcels) and Gadsden FL
-# (fl.statewide.parcels); add them when their recorder adapters are merged.
+# Read 2026-12-27 (complete sources, or evenly spread recorded days where marked *):
+#   Volusia FL 12127 (roll; adapter not merged, not listed)    37,213  96.3%     1.5%
+#   Citrus FL 12017 (roll; adapter not merged, not listed)     20,622  94.7%     1.8%
+#   Highlands FL 12055                                         14,699  93.8%     2.4%
+#   Walton FL 12131                                            13,943  94.1%     2.6%
+#   Erie NY 36029 (build unfinished)                          114,528  98.0%     1.8%
+#   Newton GA 13217                                            23,861  97.4%     1.6%
+#   Meigs OH 39105                                             10,752  99.3%     2.2%
+#   Cass NE 31025                                               6,980  99.5%     1.7%
+#   Greenwood SC 45047 *                                        4,210  99.1%     2.5%
+#   Cerro Gordo IA 19033 (build unfinished)                     1,166  99.1%     1.5%
+# (In this table "agree" is buyer or seller.) Horry SC and DeKalb AL are measured in
+# docs/mortgage_links.md, with the share of deeds and mortgages tied in each county.
+# The sales file (fl.dor.sdf holds sales of 2025 and 2026 only) adds, beyond the roll: Duval
+# 20,925, Brevard 18,698, Volusia 16,411, Citrus 9,072, Santa Rosa 6,829, Walton 5,540,
+# Highlands 4,794, Wakulla 1,722, Gadsden 1,058. Many of those parcels have sold again since, so
+# the test is a shared name word with the parcel's owner or with another deed tied to the same
+# parcel: 97.1%, 94.5%, 96.5%, 98.0%, 92.9%, 93.8%, 95.4%, 94.3%, 90.2%; at random 4% to 12%.
+# 99.0% of Duval's deeds at a sale's book and page were recorded in the sale month or the three
+# after it; 2 of 56,477 came before it.
+# Not listed, no match possible yet: Westchester NY, Orleans NY and Rio Arriba NM (the clerk's
+# number is not on the roll); Orange and Johnston NC, Madison, Lowndes, Marion and Copiah MS (the
+# state's roll prints no deed there).
 # No two documents loaded for the North Carolina counties share a book and page. DeSoto numbers
 # each book type on its own, so 6,151 of its documents do (a deed book against another book);
 # those are not linked. Its roll is the state's August 2024 release: a parcel sold since then
@@ -48,18 +73,45 @@
 # Not listed: Yancey 37199 (5 pairs from 329 deeds), until enough of its deeds match to test;
 # Robeson 37155, whose roll prints the parcel id, not the deed.
 recorders:
+  al.dekalb.recorder_index:
+    parcels: al.dekalb.parcels
+    doc_types: [DEED]
   fl.brevard.recorder_index:
     parcels: fl.statewide.parcels
     doc_types: [DEED]
+    sales: fl.dor.sdf
   fl.duval.recorder_index:
     parcels: fl.statewide.parcels
     doc_types: [DEED]
+    sales: fl.dor.sdf
+  fl.gadsden.recorder_index:
+    parcels: fl.statewide.parcels
+    doc_types: [DEED]
+    sales: fl.dor.sdf
+  fl.highlands.recorder_index:
+    parcels: fl.statewide.parcels
+    doc_types: [DEED]
+    sales: fl.dor.sdf
   fl.santa_rosa.recorder_index:
     parcels: fl.statewide.parcels
     doc_types: [DEED]
+    sales: fl.dor.sdf
   fl.wakulla.recorder_index:
     parcels: fl.statewide.parcels
     doc_types: [DEED]
+    sales: fl.dor.sdf
+  fl.walton.recorder_index:
+    parcels: fl.statewide.parcels
+    doc_types: [DEED]
+    sales: fl.dor.sdf
+  ga.newton.recorder_index:
+    parcels: ga.newton.parcels
+    doc_types: [DEED]
+  ia.cerro_gordo.recorder_index:
+    parcels: ia.cerro_gordo.parcels
+    doc_types: [DEED]
+    number: '(20[0-9]{2})-([0-9]+)'   # deed '2024-3121'
+    roll_book: '(20[0-9]{2})'         # the roll's book '2024', page '3121'
   ms.desoto.recorder_index:
     parcels: ms.statewide.parcels
     doc_types: [DEED]
@@ -81,13 +133,31 @@ recorders:
   nc.transylvania.recorder_index:
     parcels: nc.statewide.parcels
     doc_types: [DEED]
+  ne.cass.recorder_index:
+    parcels: ne.cass.parcels
+    doc_types: [DEED]
+    number: '(20[0-9]{2})-([0-9]+)'   # deed '2024-01234'
+    roll_book: '(20[0-9]{2})'         # the roll's book '2024', page '1234'
   ny.dutchess.clerk_index:
     parcels: ny.local_rolls.parcels
     doc_types: [DEED]
     number: '(20[0-9]{2})-([0-9]+)'   # deed '2022-1234'; a mortgage may carry the same number
     roll_book: '2(20[0-9]{2})'        # the roll's book '22022', page '1234'
+  ny.erie.clerk_index:
+    parcels: ny.local_rolls.parcels
+    doc_types: [DEED]
+  oh.meigs.recorder_index:
+    parcels: oh.meigs.parcels
+    doc_types: [DEED]
   pa.chester.recorder_index:
     parcels: pa.chester.parcels
+    doc_types: [DEED]
+  sc.greenwood.recorder_index:
+    parcels: sc.greenwood.parcels
+    doc_types: [DEED]
+    book: 'Deed ([0-9]+)'             # the clerk's 'Deed 1559' is the roll's '1559'
+  sc.horry.recorder_index:
+    parcels: sc.horry.parcels
     doc_types: [DEED]
   wv.boone.recorder_index:
     parcels: wv.statewide.parcels

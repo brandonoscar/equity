@@ -114,6 +114,21 @@ def test_a_clerk_who_numbers_deeds_links_by_year_and_number(tmp_path: Path) -> N
     assert (rows[0]["evidence"]["book"], rows[0]["evidence"]["page"]) == ("2022", "1234")
 
 
+def test_a_clerk_who_names_the_book_series_links_within_it(tmp_path: Path) -> None:
+    lake = tmp_path / "lake"
+    _part(lake, REC, "instrument", [
+        _doc("d1", "Deed 1559", "4"), _doc("m1", "Mortgage 1559", "4", "MORTGAGE"),
+        _doc("d2", "Plat 1559", "5")])  # fmt: skip
+    _part(lake, ROLL, "owner_snapshot", [
+        _ref("99001-A", "1559", "4"), _ref("99001-B", "1559", "5")])  # fmt: skip
+    base = {"parcels": ROLL, "doc_types": ["DEED"]}
+    spec = deed_links.parse({"recorders": {REC: {**base, "book": "Deed ([0-9]+)"}}})[REC]
+    rows = deed_links.links(lake, REC, spec)
+    assert [(r["instrument_uid"], r["parcel_uid"]) for r in rows] == [("d1", "99001-A")]
+    assert (rows[0]["evidence"]["rule"], rows[0]["evidence"]["book"]) == (
+        "deed_link.book_page@1", "1559")  # fmt: skip
+
+
 def test_write_passes_the_schema_and_counts_a_finished_build(lake: Path) -> None:
     src = lake / REC
     rows = deed_links.links(lake, REC, SPEC)
@@ -159,6 +174,8 @@ def test_config_is_checked() -> None:
 
     for source_id, spec in deed_links.load().items():
         assert by_source_id(source_id) and by_source_id(spec.parcels)
+        assert spec.sales is None or by_source_id(spec.sales)
+    number = {"number": "(a)-(b)", "roll_book": "(a)"}
     for bad in (
         {},
         {"r": {"doc_types": ["DEED"]}},
@@ -166,6 +183,51 @@ def test_config_is_checked() -> None:
         {"r": {"parcels": "p", "doc_types": ["DEED"], "number": "(a)-(b)"}},
         {"r": {"parcels": "p", "doc_types": ["DEED"], "number": "(a", "roll_book": "(a)"}},
         {"r": {"parcels": "p", "doc_types": ["DEED"], "number": "(a)", "roll_book": "(a)"}},
+        {"r": {"parcels": "p", "doc_types": ["DEED"], "book": "a"}},
+        {"r": {"parcels": "p", "doc_types": ["DEED"], "book": "(a)", **number}},
+        {"r": {"parcels": "p", "doc_types": ["DEED"], "sales": "s", **number}},
+        {"r": {"parcels": "p", "doc_types": ["DEED"], "sales": 1}},
     ):
         with pytest.raises(ValueError, match=r"deed_links\.yaml"):
             deed_links.parse({"recorders": bad})
+
+
+def test_a_sales_file_ties_the_deeds_the_roll_does_not_print(lake: Path) -> None:
+    """A roll prints one deed per parcel; a sales file prints every sale's book and page, with
+    the month only. The deed is recorded in that month or soon after it."""
+    sales = "zz.sales"
+    _part(lake, REC, "instrument", [
+        _doc("d1", "3322", "44"),  # on the roll too: the roll's row stays, once
+        _doc("d2", "10", "1", on="2020-05-20"),  # two parcels in one sale
+        _doc("d3", "10", "2", on="2020-04-30"),  # recorded before the sale month
+        _doc("d4", "10", "3", on="2020-08-31"),  # the last day allowed
+        _doc("d5", "10", "4", on="2020-09-01"),  # a day too late
+        _doc("d6", "10", "5"), _doc("m6", "10", "5", "MORTGAGE"),  # two documents there
+        _doc("d7", "10", "6"),  # its sale has a made-up number and no book
+        _doc("d8", "10", "7"),  # its sale's parcel is in another county
+    ])  # fmt: skip
+    pages = {"s1": ("3322", "44"), "s2": ("010", "001"), "s3": ("10", "2"), "s4": ("10", "3"),
+             "s5": ("10", "4"), "s6": ("10", "5"), "s7": (None, None),
+             "s8": ("10", "7")}  # fmt: skip
+    _part(lake, sales, "instrument", [_doc(u, *bp) for u, bp in pages.items()])
+    lots = [(u, f"99001-{u}") for u in pages if u != "s8"] + [
+        ("s2", "99001-s2b"), ("s1", "99001-A"), ("s8", "99002-s8")]  # fmt: skip
+    _part(lake, sales, "instrument_parcel", [
+        {"instrument_uid": u, "parcel_uid": p, "superseded_at": None}
+        for u, p in lots])  # fmt: skip
+    spec = deed_links.parse({"recorders": {REC: {
+        "parcels": ROLL, "doc_types": ["DEED"], "sales": sales}}})[REC]  # fmt: skip
+    rows = deed_links.links(lake, REC, spec)
+    assert [(r["instrument_uid"], r["parcel_uid"], r["evidence"]["rule"].split(".")[1])
+            for r in rows] == [
+        ("d1", "99001-A", "book_page@1"), ("d1", "99001-s1", "sale_book_page@1"),
+        ("d2", "99001-s2", "sale_book_page@1"), ("d2", "99001-s2b", "sale_book_page@1"),
+        ("d4", "99001-s4", "sale_book_page@1")]  # fmt: skip
+    assert rows[2]["evidence"] == {
+        "rule": "deed_link.sale_book_page@1", "book": "10", "page": "1",
+        "sales_source_id": sales, "sale_source_record_id": "sr-s2",
+        "sale_month": "2020-05"}  # fmt: skip
+    assert deed_links.write(rows, lake / REC) == 5  # passes the schema
+    (lake / sales / "instrument_parcel/00000.parquet").unlink()
+    with pytest.raises(RuntimeError, match=r"zz\.sales"):
+        deed_links.links(lake, REC, spec)
