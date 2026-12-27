@@ -24,6 +24,7 @@ from pathlib import Path
 from typing import Any
 
 import duckdb
+import yaml
 
 from equity import title_report
 from equity.audit import load, save, words
@@ -106,6 +107,9 @@ def software_parcel(con: duckdb.DuckDBPyConnection, parcel_uid: str) -> dict[str
     chain = rep.get("chain") or []
     vest = rep.get("vesting") or {}
     chain_now = vest.get("chain_on_as_of") or []
+    on = {_doc_id(str(d.get("ref"))): str(d.get("recorded_on"))[:10] for d in chain}
+    gap = "deed_grantor_not_prior_grantee"
+    gaps = [f for f in rep.get("chain_facts") or [] if f.get("fact") == gap and f.get("value_bool")]
     return {
         "parcel_uid": parcel_uid,
         "parcel_found": True,
@@ -118,6 +122,8 @@ def software_parcel(con: duckdb.DuckDBPyConnection, parcel_uid: str) -> dict[str
                   for d in chain],
         "encumbrances": [_encumbrance(e) for e in rep.get("encumbrances") or []],
         "tax_delinquency": len(rep.get("tax_delinquency") or []),
+        "chain_gap_dates": sorted(on.get(str(f.get("subject_id")), "") for f in gaps),
+        "chain_gap_refs": sorted(str(f.get("subject_id")) for f in gaps),
         "values": [{k: (float(v) if k in ("appraised_total", "assessed_value") and v is not None
                         else v) for k, v in r.items()
                     if k in ("source_id", "tax_year", "appraised_total", "assessed_value",
@@ -626,6 +632,62 @@ def compare_county_roll(exp: Mapping[str, Any], sw: Mapping[str, Any]) -> dict[s
     return verdict(misses, checks, question=question)
 
 
+def compare_chain_gaps(exp: Mapping[str, Any], sw: Mapping[str, Any]) -> dict[str, Any]:
+    """Gaps in the chain of title: transfers whose grantors share no name with the previous
+    transfer's grantees, as the county's transfer file shows them, against the software's
+    deed_grantor_not_prior_grantee facts. Compared by count, and by date when the software's
+    facts carry one."""
+    if not sw.get("parcel_found"):
+        return verdict([("missing_data", "OH: parcel not in index")])
+    want = list(exp.get("gap_dates") or [])
+    refs = list(sw.get("chain_gap_refs") or [])
+    have = [d for d in sw.get("chain_gap_dates") or [] if d]
+    checks = {"expected_gaps": len(want), "software_gaps": len(refs), "deeds": len(sw.get("deeds")
+              or []), "transfers": exp.get("transfers")}  # fmt: skip
+    if len(refs) == len(want) and (not have or sorted(have) == sorted(want)):
+        return verdict([], checks)
+    if len(refs) < len(want):
+        loaded = len(sw.get("deeds") or []) >= int(exp.get("transfers") or 0)
+        return verdict([("wrong_rule" if loaded else "missing_data", "OH: chain gap not shown")],
+                       checks)  # fmt: skip
+    return verdict([("wrong_rule", "OH: chain gap shown where the transfers connect")], checks)
+
+
+CURRENT_DAYS = 45  # newest record within this many days of the publisher's last update
+
+
+def software_currency(con: duckdb.DuckDBPyConnection, source_id: str) -> dict[str, Any]:
+    """How current the index is for one source: its newest dated record (recorded_on), and
+    when the source was indexed."""
+    r = con.execute("SELECT max(recorded_on), count(*) FROM instruments WHERE source_id = ?",
+                    [source_id]).fetchone()  # fmt: skip
+    ix = con.execute("SELECT indexed_at FROM sources WHERE source_id = ?", [source_id]).fetchone()
+    return {"newest_record": None if not r or r[0] is None else str(r[0]),
+            "records": int(r[1]) if r else 0,
+            "indexed_at": None if not ix else str(ix[0])[:10]}  # fmt: skip
+
+
+def compare_currency(exp: Mapping[str, Any], sw: Mapping[str, Any]) -> dict[str, Any]:
+    """The publisher's last update (its catalog metadata) against the newest record the index
+    holds from it: right within CURRENT_DAYS, else behind by the days between."""
+    from datetime import date
+
+    pub, new = exp.get("rows_updated"), sw.get("newest_record")
+    checks = {"publisher_updated": pub, "newest_record": new, "indexed_at": sw.get("indexed_at")}
+    if not pub:
+        return {"outcome": "unverifiable", "checks": checks,
+                "cause": "the publisher's catalog gives no update time"}  # fmt: skip
+    if not new:
+        return {"outcome": "unverifiable", "checks": checks,
+                "cause": "the index holds no dated record from this source"}  # fmt: skip
+    lag = (date.fromisoformat(pub[:10]) - date.fromisoformat(new[:10])).days
+    checks["days_behind"] = lag
+    if lag <= CURRENT_DAYS:
+        return verdict([], checks)
+    return verdict([("missing_data", f"more than {CURRENT_DAYS} days behind the publisher")],
+                   checks)  # fmt: skip
+
+
 def software_coverage(con: duckdb.DuckDBPyConnection, fips: str) -> dict[str, Any]:
     """Does the index hold recorded mortgages or releases in this county (recorder_counties:
     where senior debt can be known), and how many parcels."""
@@ -1057,6 +1119,12 @@ def answer(con: duckdb.DuckDBPyConnection, case: dict[str, Any],
     elif kind == "county_roll":
         case["software"] = reads.parcel(str(subj["parcel_uid"]))
         case["result"] = compare_county_roll(exp, case["software"])
+    elif kind == "chain_gaps":
+        case["software"] = reads.parcel(str(subj["parcel_uid"]))
+        case["result"] = compare_chain_gaps(exp, case["software"])
+    elif kind == "currency":
+        case["software"] = software_currency(con, str(subj["source_id"]))
+        case["result"] = compare_currency(exp, case["software"])
     elif kind == "coverage":
         sw = software_coverage(con, str(subj["fips"]))
         case["software"] = sw
@@ -1235,7 +1303,7 @@ def write_slice(con: duckdb.DuckDBPyConnection, cases: list[dict[str, Any]], out
     db = con.execute("SELECT current_database()").fetchone()
     src = str(db[0]) if db else "main"
     out.unlink(missing_ok=True)
-    con.execute(f"ATTACH '{out}' AS sl")
+    con.execute(f"ATTACH '{out}' AS sl (READ_WRITE)")
     tables = con.execute("""SELECT t.table_name, t.estimated_size,
                                    list(c.column_name ORDER BY c.column_index)
                             FROM duckdb_tables() t JOIN duckdb_columns() c
@@ -1323,7 +1391,18 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     sl.add_argument("--db", type=Path, default=DEFAULT_DB)
     rep = sub.add_parser("report", help="counts-only report of the held-out cases")
     rep.add_argument("cases", type=Path, nargs="+")
+    fl = sub.add_parser("floors", help="exit 1 when a kind is under its accuracy floor")
+    fl.add_argument("cases", type=Path, nargs="+")
+    fl.add_argument("--group", default="full", help="the floors group (fast or full)")
     args = ap.parse_args(argv)
+    if args.cmd == "floors":
+        from equity.audit import FLOORS, below_floors, score
+
+        floors = (yaml.safe_load(FLOORS.read_text(encoding="utf-8")) or {}).get(args.group) or {}
+        low = below_floors(score({"cases": [c for p in args.cases for c in load(p)["cases"]]}),
+                           floors)  # fmt: skip
+        print("\n".join(low) or f"every kind meets its {args.group} floor")
+        return 1 if low else 0
     if args.cmd == "slice":
         con = connect(args.db, read_only=True)
         write_slice(con, [c for p in args.cases for c in load(p)["cases"]], args.out)

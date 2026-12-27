@@ -350,3 +350,25 @@ def test_county_roll_reads_joint_owners_and_the_delinquent_lien() -> None:
     r = compare_county_roll(exp, {**sw, "encumbrances": [], "deeds": []})
     assert [m["cause"] for m in r["misses"]] == ["OH: latest transfer not in the chain",
                                                  "OH: delinquent taxes not shown"]  # fmt: skip
+
+
+def test_chain_gaps_and_currency() -> None:
+    from equity.audit_software import compare_chain_gaps, compare_currency
+
+    sw = {"parcel_found": True, "deeds": [{}, {}], "chain_gap_refs": ["d2"],
+          "chain_gap_dates": ["2020-01-02"]}  # fmt: skip
+    assert compare_chain_gaps({"gap_dates": ["2020-01-02"], "transfers": 2}, sw)["outcome"] == (
+        "match"
+    )
+    assert compare_chain_gaps({"gap_dates": [], "transfers": 2}, sw)["cause"] == (
+        "OH: chain gap shown where the transfers connect"
+    )
+    none = {**sw, "chain_gap_refs": [], "chain_gap_dates": []}
+    assert compare_chain_gaps({"gap_dates": ["2020-01-02"], "transfers": 3}, none)["misses"] == [
+        {"tag": "missing_data", "cause": "OH: chain gap not shown"}
+    ]
+    assert compare_currency({"rows_updated": "2026-12-20"},
+                            {"newest_record": "2026-12-01"})["outcome"] == "match"  # fmt: skip
+    late = compare_currency({"rows_updated": "2026-12-20"}, {"newest_record": "2026-01-01"})
+    assert late["outcome"] == "miss" and late["checks"]["days_behind"] == 353
+    assert compare_currency({"rows_updated": None}, {})["outcome"] == "unverifiable"
