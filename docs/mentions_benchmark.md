@@ -59,10 +59,8 @@ up to 3,186 for a hub record, still from a single block.
 ### Targets
 
 - **Local, under 0.2 s:** met. Median 3–5 ms across every kind.
-- **From storage, under 2 s and under 20 MB:** the read is one 0.14 MB block (0.003 MB for
-  address), so the data budget is met with a wide margin; the time budget is met once network
-  latency (one HTTPS GET) is added. See the storage note below for what was and was not run end
-  to end.
+- **From storage, under 2 s and under 20 MB:** met, measured end to end (see below): 48/48
+  storage lookups under both, median 0.59 s / 0.14 MB.
 - The `_max` seconds column (~0.9 s, not shown) is the first lookup in each process paying
   DuckDB's one-time Parquet-reader warmup; every later lookup is at the median.
 
@@ -80,18 +78,26 @@ piece 6 needs. (Values redacted here: the repository is public.)
 ## Reading straight from storage
 
 The reader has a storage backend (`StoreBlocks`) that fetches a block over plain HTTPS; in the
-cloud session the proxy injects the bucket key. It was not timed end to end because that needs
-the blocks uploaded to the shared bucket, and publishing to shared storage is the owner's call
-(the piece's rule) — these blocks stay local for now.
+cloud session the proxy injects the bucket key. With the owner's go-ahead, the `oh1` build was
+uploaded once to a scratch `mentions/` prefix in the Supabase bucket (82.5 MB, 1,539 objects, 49
+s with 8 connections) and the same lookups were run against it:
+
+| | median | p90 | max | under 2 s | under 20 MB |
+|---|---|---|---|---|---|
+| 48 storage lookups | 0.59 s / 0.14 MB | 1.08 s | 1.37 s | 48/48 | 48/48 |
+
+So the storage targets hold end to end. A lookup is two HTTPS GETs — the group's `_map.json`,
+then one ~0.14 MB block — and the ~0.6 s is almost all round-trip latency, not data; the bytes
+read match the local figure exactly. (The test copy stays at `lake/mentions/oh1/`; it can be
+deleted anytime.)
 
 The piece asked whether storage can read part of a file. **Supabase storage honors HTTP byte
-ranges:** a `HEAD` on a lake object returns `accept-ranges: bytes`, and a ranged `GET` returns
-`206` with a `content-range`. R2 (the index backend option in `config/index_store.yaml`, S3-
-compatible) honors ranges the same way, though `r2_store.download` currently fetches whole
-objects. This design does not depend on ranged reads — each block is its own small file, so a
-block read is one whole-object GET of ~0.14 MB — but ranged reads are available if we later want
-Parquet row-group reads within a block. `remote_lookup.probe_range` performs this check against a
-build once its blocks are in storage.
+ranges:** `remote_lookup.probe_range` on a real uploaded block returned `206` with the requested
+16 bytes, and a `HEAD` on a lake object returns `accept-ranges: bytes`. R2 (the index backend
+option in `config/index_store.yaml`, S3-compatible) honors ranges the same way, though
+`r2_store.download` currently fetches whole objects. This design does not depend on ranged reads
+— each block is its own small file, so a block read is one whole-object GET of ~0.14 MB — but
+ranged reads are available if we later want Parquet row-group reads within a block.
 
 ## How to reproduce
 
