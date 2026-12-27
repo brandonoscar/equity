@@ -113,7 +113,10 @@ rules:
     listing_table: court_case
   # Sheriff sale lists that show upcoming sales only (a sale drops off once held): polled
   # weekly in append mode so each judgment stays in the lake after its sale.
-  - match: [in.grant.sheriff_sales, in.morgan.sheriff_sales, co.douglas.sheriff_sales]
+  - match: [in.grant.sheriff_sales, in.morgan.sheriff_sales, co.douglas.sheriff_sales,
+            oh.clermont.sheriff_sale_results, oh.marion.sheriff_sales, oh.hancock.sheriff_sales,
+            oh.tuscarawas.sheriff_sales, oh.clark.tax_sales,
+            tn.shelby.tax_sale_parcels]
     every_hours: 168
     mode: append
   # Hamilton County (IN) judgment books: a weekly poll reads the PDFs uploaded or changed in
@@ -157,6 +160,15 @@ rules:
             la.st_john_the_baptist.delinquent_taxes]
     every_hours: 168
     mode: append
+  # Berks County PA weekly deed reports (the page keeps the last four weeks), monthly sales
+  # workbooks, sheriff's sale results and tax sale sold lists, and Butler and Centre County PA tax
+  # claim lists: polled weekly in append mode so a list that leaves the page is kept.
+  - match: [pa.berks.deed_transactions, pa.berks.property_sales,
+            pa.berks.sheriff_sale_results, pa.berks.tax_sale_sold,
+            pa.butler.upset_sale, pa.butler.judicial_sales, pa.butler.repository_list,
+            pa.butler.tax_sale_surplus, pa.centre.upset_sale_results]
+    every_hours: 168
+    mode: append
   # Delinquent tax, tax sale and excess funds lists replaced in place on the same page or
   # address (Sedgwick KS real estate and personal property, North Bergen NJ, Gwinnett GA
   # excess funds, Dallas TX excess funds, a new file monthly, Fort Bend TX excess proceeds,
@@ -165,7 +177,11 @@ rules:
   # Young and Matagorda TX excess proceeds, a new file at each update; Osceola FL tax deed
   # surplus, regenerated daily, and Volusia FL tax deed surplus, replaced as balances change;
   # Frederick and Carroll MD tax sale surplus lists, updated a few times a year or yearly;
-  # Douglas, Elko, Eureka, Humboldt and Lander NV delinquent tax accounts, a live search):
+  # Douglas, Elko, Eureka, Humboldt and Lander NV delinquent tax accounts, a live search;
+  # Oklahoma County OK delinquent tax notice, resale excess ledger and county owned list;
+  # Juneau AK delinquency reports, a new file monthly; Yellowstone MT delinquent taxes, updated
+  # twice daily; Kootenai and Shoshone ID surplus funds, replaced after each sale;
+  # York PA delinquent tax claims, printed daily, and Lancaster PA's monthly report):
   # a weekly dated snapshot.
   - match: [ks.sedgwick.delinquent_real_estate, ks.sedgwick.delinquent_personal_property,
             ia.benton.delinquent_taxes,
@@ -227,6 +243,7 @@ rules:
             mn.vadnais_heights.unpaid_utility_charges,
             nj.north_bergen.tax_sale, ga.gwinnett.excess_funds, tx.dallas.excess_funds,
             tx.fort_bend.excess_proceeds, ga.clayton.excess_funds, md.worcester.excess_proceeds,
+            pa.cambria.tax_sale_surplus, pa.york.delinquent_taxes, pa.lancaster.delinquent_taxes,
             fl.pasco.excess_funds, ga.clarke.excess_funds, wa.kitsap.excess_proceeds,
             tx.tom_green.excess_funds, tx.young.excess_proceeds, tx.matagorda.excess_proceeds,
             fl.osceola.excess_funds, fl.volusia.excess_funds, md.frederick.excess_proceeds,
@@ -242,7 +259,19 @@ rules:
             ar.craighead.delinquent_real_estate, ar.craighead.delinquent_personal_property,
             ar.garland.delinquent_real_estate, ar.garland.delinquent_personal_property,
             ar.garland.delinquent_business_property,
-            ms.desoto.tax_sale_2026]
+            ms.desoto.tax_sale_2026,
+            tx.hopkins.excess_proceeds, tx.montague.excess_proceeds,
+            ok.oklahoma.tax_delinquent, ok.oklahoma.excess_proceeds, ok.oklahoma.county_owned,
+            ok.oklahoma.personal_tax, tx.orange.trust_property, tx.trinity.trust_property,
+            ok.tulsa.county_owned, ok.tulsa.excess_proceeds,
+            # Texas county websites' foreclosure notices: about 1,000 PDFs, one request each
+            tx.county_sites.sale_notices,
+            ak.juneau.delinquent_property_tax, ak.juneau.delinquent_mobile_home_tax,
+            ak.juneau.delinquent_business_property_tax, mt.yellowstone.delinquent_taxes,
+            id.kootenai.surplus_funds, id.shoshone.excess_funds,
+            oh.fairfield.tax_sale_excess_funds, oh.athens.tax_sale_excess_funds,
+            tn.davidson.excess_proceeds, tn.cumberland.delinquent_tax_properties,
+            de.superior_court.sheriff_sale_surplus]
     every_hours: 168
     mode: listing
     listing_table: instrument
@@ -255,12 +284,23 @@ rules:
     mode: listing
     listing_table: instrument
   # Government sale lists: daily dated snapshot of what is listed.
-  - match: [pa.washington.sheriff_sales, ms.harrison.tax_sale_parcels,
+  - match: [pa.washington.sheriff_sales, pa.northampton.sheriff_sales,
+            pa.centre.sheriff_sales, pa.cumberland.sheriff_sales,
+            pa.franklin.sheriff_sales, pa.lancaster.sheriff_sales, pa.lebanon.sheriff_sales,
+            pa.monroe.sheriff_sales, pa.perry.sheriff_sales, pa.chester.sheriff_sales,
+            pa.york.sheriff_sales, pa.mercer.sheriff_sales, pa.lawrence.sheriff_sales,
+            pa.carbon.repository_parcels, pa.cambria.unsold_tax_properties, pa.lycoming.judicial_sale,
+            pa.wayne.repository_list, pa.wayne.private_sale_list,
+            pa.warren.upset_sale, pa.warren.repository_list,
+            pa.armstrong.upset_sale, pa.bucks.upset_sale, pa.bucks.tax_sale_results, pa.indiana.upset_sale,
+            pa.scranton.delinquent_refuse_fees,
+            pa.franklin.upset_sale, ms.harrison.tax_sale_parcels,
             tx.bexar.mortgage_foreclosures, tx.bexar.tax_foreclosures, nm.ptd.tax_auctions,
             wi.milwaukee.foreclosure_sales, wi.racine.sheriff_sales, oh.lucas.forfeited_land_sale, co.lake.tax_lien_sale,
             in.st_joseph.tax_sale, ks.wyandotte.tax_sale, ca.sonoma.defaulted_tax,
             us.hud.fha_reo, az.cochise.tax_deed_auction, oh.lucas.land_bank,
             oh.mahoning.land_bank, oh.cuyahoga.forfeited_land_sale, oh.lorain.forfeited_land_sale,
+            oh.stark.forfeited_land_sale,
             oh.cleveland.land_bank, mi.kalamazoo.forfeited_parcels, mi.lenawee.tax_sale,
             mi.eaton.tax_foreclosure_sale, mi.detroit.dlba_auction_sales,
             az.navajo.back_tax_auction, az.yavapai.tax_sale, az.coconino.tax_liens,
@@ -302,6 +342,7 @@ rules:
             # sheriff and commissioner sale pages naming the judgment's parties
             ok.okcounties.sheriff_sales, ok.bryan.sheriff_sales, ky.jefferson.commissioner_sales,
             ia.county_sites.sheriff_sales, ia.more_county_sites.sheriff_sales, ia.johnson.sheriff_sales]
+    exclude: [pa.dauphin.sheriff_sales]   # not refreshed until the owner rules on Dauphin
     every_hours: 24
     mode: listing
     listing_table: instrument
@@ -496,7 +537,9 @@ rules:
     every_hours: 720
     mode: rebuild
   # Jefferson County KY commissioner sale results: a workbook per year or quarter, read weekly.
-  - match: [ky.jefferson.commissioner_sale_results]
+  - match: [ky.jefferson.commissioner_sale_results, oh.harrison.sheriff_sales,
+            oh.union.sheriff_sales, oh.clark.sheriff_sales, oh.henry.sheriff_sales,
+            oh.hancock.sheriff_sales_archive, tn.montgomery.tax_sale_results]
     every_hours: 168
     mode: rebuild
   # Fulton Superior Court pending civil cases: a case drops out when it closes, so the list is
@@ -600,7 +643,8 @@ rules:
             oh.columbus.code_enforcement, oh.cuyahoga.parcel_sales, oh.franklin.auditor_permits,
             oh.franklin.rental_contacts, oh.franklin.transfers_010,
             oh.franklin.transfers_020_277, oh.franklin.transfers_410_610,
-            oh.stark.property_sales, il.chicago.building_violations,
+            oh.stark.property_sales, pa.fayette.property_transfers,
+            il.chicago.building_violations,
             oh.cincinnati.code_enforcement, mo.atc.county_clerk_licenses,
             mo.atc.renewed_licenses, mo.atc.not_renewed_licenses,
             mo.atc.out_of_business_licenses, mo.atc.temporary_licenses,
@@ -711,10 +755,37 @@ rules:
   # New Jersey SR1A: the year-to-date file is replaced as counties report (the page said
   # 'Last Updated 11/05/26' on 2026-12-10), so monthly.
   - match: [mo.kansas_city.npd_violations, il.cook.tax_exempt_parcels, fl.dor.nal, fl.dor.sdf,
-            nj.treasury.sr1a, nj.treasury.modiv_lenders,
+            nj.treasury.sr1a, nj.treasury.modiv_lenders, wv.sao.certified_lands,
             fl.dor.nap, ca.alameda.latest_document, tx.dallas.cad_roll, tx.travis.cad_roll,
-            tx.harris.cad_roll, ny.dtf.top100_individuals,
+            tx.harris.cad_roll, tx.bell.cad_roll, tx.bell.sales,
+            tx.gregg.sales, tx.brazoria.sales, tx.fort_bend.deeds, tx.orange.deeds,
+            tx.hood.transfers,
+            tx.brazos.cad_roll, tx.angelina.cad_roll, tx.aransas.cad_roll, tx.hill.cad_roll,
+            tx.san_patricio.cad_roll, tx.washington.cad_roll, tx.hardin.cad_roll,
+            tx.medina.cad_roll, tx.waller.cad_roll,
+            tx.bee.cad_roll, tx.calhoun.cad_roll, tx.camp.cad_roll, tx.dimmit.cad_roll,
+            tx.gillespie.cad_roll, tx.howard.cad_roll, tx.kimble.cad_roll,
+            tx.kenedy.cad_roll,
+            tx.lavaca.cad_roll,
+            tx.mason.cad_roll,
+            tx.newton.cad_roll,
+            tx.shackelford.cad_roll,
+            tx.shelby.cad_roll,
+            tx.titus.cad_roll,
+            tx.upshur.cad_roll,
+            tx.yoakum.cad_roll,
+            tx.trinity.cad_roll, tx.walker.cad_roll,
+            tx.kaufman.cad_roll, tx.angelina.tax_roll_delinquent,
+            tx.gillespie.tax_roll_delinquent, tx.hood.tax_roll_delinquent,
+            tx.kendall.tax_roll_delinquent, tx.walker.tax_roll_delinquent,
+            tx.calhoun.tax_roll_delinquent, tx.trinity.tax_roll_delinquent,
+            tx.san_patricio.tax_roll_delinquent,
+            tx.kerr.tax_roll_delinquent, tx.red_river.tax_roll_delinquent,
+            tx.bell.tax_roll_delinquent, tx.brown.tax_roll_delinquent,
+            ny.dtf.top100_individuals,
             ny.dtf.top100_businesses,
+            ak.ketchikan_gateway.delinquent_sales_tax,
+            ak.juneau.delinquent_sales_tax, or.tillamook.tax_foreclosures,
             pa.allegheny.conservatorship_filings, ny.nyc.hpd_violations]
     every_hours: 720
     mode: rebuild
@@ -741,6 +812,25 @@ rules:
             oh.cincinnati.vendor_payments, ca.los_angeles.checkbook, tx.austin.echeckbook,
             md.montgomery.county_spending, la.baton_rouge.open_checkbook,
             ga.fulton.vendor_payments]
+    every_hours: 720
+    mode: rebuild
+  # Ohio auditors' full extracts (config/issg): one zip of 40 to 580 MB per county,
+  # rebuilt nightly and read whole, so monthly. Listed before the weekly "*delinquent*" rule.
+  - match: [oh.belmont.manufactured_home_delinquent, oh.brown.manufactured_home_delinquent,
+            oh.carroll.manufactured_home_delinquent, oh.clinton.manufactured_home_delinquent,
+            oh.erie.manufactured_home_delinquent, oh.fayette.manufactured_home_delinquent,
+            oh.geauga.manufactured_home_delinquent, oh.holmes.manufactured_home_delinquent,
+            oh.knox.manufactured_home_delinquent,
+            oh.lorain.manufactured_home_delinquent,
+            oh.morgan.manufactured_home_delinquent, oh.ottawa.manufactured_home_delinquent,
+            oh.shelby.manufactured_home_delinquent, oh.belmont.special_assessments,
+            oh.brown.special_assessments, oh.carroll.special_assessments,
+            oh.clinton.special_assessments, oh.erie.special_assessments,
+            oh.fayette.special_assessments, oh.geauga.special_assessments,
+            oh.holmes.special_assessments,
+            oh.knox.special_assessments,
+            oh.lorain.special_assessments, oh.morgan.special_assessments,
+            oh.ottawa.special_assessments, oh.shelby.special_assessments]
     every_hours: 720
     mode: rebuild
   # Special-assessment and utility-lien rolls (debt kinds special_assessment, utility_lien):
@@ -807,8 +897,11 @@ rules:
     # Augusta GA is read docket by docket (about 35 hours): never rebuilt on a schedule.
     # Nassau NY is paused: the county site's robots.txt disallows every path for all bots (read
     # 2026-12-23). The stored lists stay; drop the entry if the site opens again.
+    # tn.davidson.circuit_judgments reads ten years of dockets one by one (about 7 hours), so it
+    # is loaded once and refreshed by hand.
     exclude: ["*.parcels", "*.zoning", "*.business", "ny.nyc.acris.*", "us.fjc.*",
-              "ny.nassau.delinquent_*", "ga.richmond.civil_judgments",
+              "ny.nassau.delinquent_*", "tn.davidson.circuit_judgments",
+              "ga.richmond.civil_judgments",
               nv.clark.justice_civil_judgments, oh.auglaize.municipal_civil_judgments,
               oh.columbiana.judgment_liens, oh.columbiana.municipal_civil_judgments,
               oh.warren.county_civil_judgments, oh.warren.judgment_liens,
@@ -1093,8 +1186,13 @@ publisher_updates:
   tx.washington.recorder_index: null
   ms.copiah.recorder_index: null
   ms.lowndes.recorder_index: null
+  # Yearly county tax lists (AK, ID): each year's file is a new address, set by hand.
+  id.valley.pending_tax_deeds: null
+  ak.kodiak_island.delinquent_property_tax: null
   # Helion Digital Research Room (OR, NV): no cadence checked yet.
   nv.esmeralda.recorder_index: null
+  de.newcastle.recorder_index: null
+  pa.butler.recorder_index: null
   or.benton.recorder_index: null
   or.harney.recorder_index: null
   or.klamath.recorder_index: null
@@ -1144,8 +1242,12 @@ publisher_updates:
   wa.walla_walla.recorder_index: null
   wa.whitman.recorder_index: null
   wy.fremont.recorder_index: null
+  # Tyler EagleWeb result lists (Lubbock and Tom Green TX): no cadence checked yet.
+  tx.lubbock.recorder_index: null
+  tx.tom_green.recorder_index: null
   # Computer Arts Recorded Documents (ID): no cadence checked yet.
   id.washington.recorder_index: null
+  id.payette.recorder_index: null
   # BIS name-pick search (Forsyth NC): no cadence checked yet.
   nc.forsyth.recorder_index: null
   # mtcounty.com Document Search (Lincoln MT): no cadence checked yet.
@@ -1155,6 +1257,14 @@ publisher_updates:
   nm.otero.recorder_index: null
   # BIS The Lookup, Tennessee form (Shelby TN): no cadence checked yet.
   tn.shelby.recorder_index: null
+  # BIS The Lookup, Kentucky layout (Henderson KY): no cadence checked yet.
+  ky.henderson.recorder_index: null
+  # DTS PAXWorld recorders (OH): no cadence checked yet.
+  oh.adams.recorder_index: null
+  oh.delaware.recorder_index: null
+  oh.lucas.recorder_index: null
+  oh.trumbull.recorder_index: null
+  oh.union.recorder_index: null
   # Burlington County Clerk PRESS (NJ): monthly partitions; no cadence checked yet.
   nj.burlington.recorder_index: null
   # Dutchess County Clerk Document Search (NY): daily partitions; no cadence checked yet.

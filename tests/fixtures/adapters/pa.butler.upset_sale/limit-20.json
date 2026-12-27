@@ -1,0 +1,185 @@
+{
+ "rows": [
+  {
+   "map_number": "010-3F55-A20A-0000",
+   "owner": "TESTOWNER 8F9DAA",
+   "property_desc": "7.472 ACS HSE F BLDGS",
+   "revised_on": "2026-09-11",
+   "sale_date": "2026-09-14",
+   "situs": "TESTOWNER 08A826",
+   "upset_price": "13,066.90"
+  },
+  {
+   "map_number": "020-1F45-4A-0000",
+   "owner": "TESTOWNER BE8652",
+   "property_desc": "20 ACS WHSE",
+   "revised_on": "2026-09-11",
+   "sale_date": "2026-09-14",
+   "situs": "TESTOWNER 965A4A",
+   "upset_price": "33,279.23"
+  },
+  {
+   "map_number": "030-3F37-A1AL-0029",
+   "owner": "TESTOWNER 58C0C1",
+   "property_desc": "TRLR ON LOT 328 - BRADY HILLS MHP",
+   "revised_on": "2026-09-11",
+   "sale_date": "2026-09-14",
+   "situs": "TESTOWNER 6FBD16",
+   "upset_price": "1,967.81"
+  },
+  {
+   "map_number": "030-3F37-A1AL-0043",
+   "owner": "TESTOWNER A8ECA8",
+   "property_desc": "TRLR ON LOT 314",
+   "revised_on": "2026-09-11",
+   "sale_date": "2026-09-14",
+   "situs": "TESTOWNER B38720",
+   "upset_price": "1,702.22"
+  },
+  {
+   "map_number": "030-3F37-A1AL-0044",
+   "owner": "TESTOWNER 5305FB LLC",
+   "property_desc": "TRLR ON LOT 723",
+   "revised_on": "2026-09-11",
+   "sale_date": "2026-09-14",
+   "situs": "TESTOWNER 0C88D4",
+   "upset_price": "2,669.92"
+  },
+  {
+   "map_number": "030-3F37-A1AL-0069",
+   "owner": "TESTOWNER 755C41",
+   "property_desc": "TRLR ON LOT 713",
+   "revised_on": "2026-09-11",
+   "sale_date": "2026-09-14",
+   "situs": "TESTOWNER C0195F",
+   "upset_price": "1,261.16"
+  },
+  {
+   "map_number": "030-3F37-A1AL-0094",
+   "owner": "TESTOWNER C1A17C",
+   "property_desc": "TRLR ON LOT 724",
+   "revised_on": "2026-09-11",
+   "sale_date": "2026-09-14",
+   "situs": "TESTOWNER D2A058",
+   "upset_price": "1,628.03"
+  },
+  {
+   "map_number": "030-3F37-A1AL-0109",
+   "owner": "TESTOWNER AC1DDF",
+   "property_desc": "TRLR ON LOT 414",
+   "revised_on": "2026-09-11",
+   "sale_date": "2026-09-14",
+   "situs": "TESTOWNER CB3E46",
+   "upset_price": "2,156.91"
+  },
+  {
+   "map_number": "030-3F37-A1AL-0111",
+   "owner": "TESTOWNER 7B7126",
+   "property_desc": "TRLR ON LOT 708",
+   "revised_on": "2026-09-11",
+   "sale_date": "2026-09-14",
+   "situs": "TESTOWNER 289796",
+   "upset_price": "1,580.63"
+  },
+  {
+   "map_number": "030-3F37-A1AL-0118",
+   "owner": "TESTOWNER A9EF65",
+   "property_desc": "TRLR ON LOT 415",
+   "revised_on": "2026-09-11",
+   "sale_date": "2026-09-14",
+   "situs": "TESTOWNER 100C7E",
+   "upset_price": "2,166.82"
+  },
+  {
+   "map_number": "030-3F37-A1AL-0120",
+   "owner": "TESTOWNER F36E34",
+   "property_desc": "TRLR ON LOT 552",
+   "revised_on": "2026-09-11",
+   "sale_date": "2026-09-14",
+   "situs": "TESTOWNER 62C93C",
+   "upset_price": "1,829.19"
+  },
+  {
+   "map_number": "030-3F37-A1AL-0123",
+   "owner": "TESTOWNER 798267",
+   "property_desc": "TRLR ON LOT 714",
+   "revised_on": "2026-09-11",
+   "sale_date": "2026-09-14",
+   "situs": "TESTOWNER 31357D",
+   "upset_price": "2,090.27"
+  },
+  {
+   "map_number": "030-3F37-A1AL-0138",
+   "owner": "TESTOWNER 10CDCA",
+   "property_desc": "TRLR ON LOT 614",
+   "revised_on": "2026-09-11",
+   "sale_date": "2026-09-14",
+   "situs": "TESTOWNER 70C5EB",
+   "upset_price": "2,549.77"
+  },
+  {
+   "map_number": "030-3F37-A1AL-0148",
+   "owner": "TESTOWNER 587951",
+   "property_desc": "TRLR ON LOT 551",
+   "revised_on": "2026-09-11",
+   "sale_date": "2026-09-14",
+   "situs": "TESTOWNER 47D2CC",
+   "upset_price": "1,419.18"
+  },
+  {
+   "map_number": "030-3F37-A1AL-0624",
+   "owner": "TESTOWNER 837003",
+   "property_desc": "TRLR ON LOT 624",
+   "revised_on": "2026-09-11",
+   "sale_date": "2026-09-14",
+   "situs": "TESTOWNER 2607C1",
+   "upset_price": "1,326.74"
+  },
+  {
+   "map_number": "030-3F37-A1AL-522A",
+   "owner": "TESTOWNER AAD957",
+   "property_desc": "TRAILER ON LOT 522",
+   "revised_on": "2026-09-11",
+   "sale_date": "2026-09-14",
+   "situs": "TESTOWNER FA8586",
+   "upset_price": "3,207.56"
+  },
+  {
+   "map_number": "030-3F37-A1AL-A136",
+   "owner": "TESTOWNER AAD957",
+   "property_desc": "TRLR ON LOT 136",
+   "revised_on": "2026-09-11",
+   "sale_date": "2026-09-14",
+   "situs": "TESTOWNER D47288",
+   "upset_price": "3,207.56"
+  },
+  {
+   "map_number": "030-3F88-L107-0000",
+   "owner": "TESTOWNER A6F661",
+   "property_desc": "LOTS 107 - 108 CTTG",
+   "revised_on": "2026-09-11",
+   "sale_date": "2026-09-14",
+   "situs": "TESTOWNER EF6E62",
+   "upset_price": "2,357.82"
+  },
+  {
+   "map_number": "030-3F88-L109-0000",
+   "owner": "TESTOWNER 6D7F41",
+   "property_desc": "0.172 AC - LOT 109",
+   "revised_on": "2026-09-11",
+   "sale_date": "2026-09-14",
+   "situs": "TESTOWNER EF6E62",
+   "upset_price": "646.91"
+  },
+  {
+   "map_number": "040-1F03-2C-0019",
+   "owner": "TESTOWNER 74E813",
+   "property_desc": "DBL TRLR DEERPATH MH VLG",
+   "revised_on": "2026-09-11",
+   "sale_date": "2026-09-14",
+   "situs": "TESTOWNER A357A5",
+   "upset_price": "6,670.61"
+  }
+ ],
+ "url": "https://www.butlercountypa.gov/356/Tax-Claim-Bureau"
+}

@@ -1,0 +1,140 @@
+{
+ "rows": [
+  {
+   "account": "000000001",
+   "balance": "$201.50",
+   "entry": "2026-000000001",
+   "excess": "$201.50",
+   "listing_url": "https://docs.oklahomacounty.org/treasurer/ExcessMoney.asp",
+   "owner": "TESTOWNER A2BBF3",
+   "paid": "$0.00",
+   "parcel": "R000000001",
+   "resale_year": "2026"
+  },
+  {
+   "account": "000000002",
+   "balance": "$202.50",
+   "entry": "2026-000000002",
+   "excess": "$202.50",
+   "listing_url": "https://docs.oklahomacounty.org/treasurer/ExcessMoney.asp",
+   "owner": "TESTOWNER E104F8",
+   "paid": "$0.00",
+   "parcel": "R000000002",
+   "resale_year": "2026"
+  },
+  {
+   "account": "000000003",
+   "balance": "$203.50",
+   "entry": "2026-000000003",
+   "excess": "$203.50",
+   "listing_url": "https://docs.oklahomacounty.org/treasurer/ExcessMoney.asp",
+   "owner": "TESTOWNER 0CE0A8",
+   "paid": "$0.00",
+   "parcel": "R000000003",
+   "resale_year": "2026"
+  },
+  {
+   "account": "000000004",
+   "balance": "$204.50",
+   "entry": "2026-000000004",
+   "excess": "$204.50",
+   "listing_url": "https://docs.oklahomacounty.org/treasurer/ExcessMoney.asp",
+   "owner": "TESTOWNER 63C365 LLC",
+   "paid": "$0.00",
+   "parcel": "R000000004",
+   "resale_year": "2026"
+  },
+  {
+   "account": "000000005",
+   "balance": "$205.50",
+   "entry": "2026-000000005",
+   "excess": "$205.50",
+   "listing_url": "https://docs.oklahomacounty.org/treasurer/ExcessMoney.asp",
+   "owner": "TESTOWNER 20DFA2",
+   "paid": "$0.00",
+   "parcel": "R000000005",
+   "resale_year": "2026"
+  },
+  {
+   "account": "000000006",
+   "balance": "$206.50",
+   "entry": "2026-000000006",
+   "excess": "$206.50",
+   "listing_url": "https://docs.oklahomacounty.org/treasurer/ExcessMoney.asp",
+   "owner": "TESTOWNER 20779F",
+   "paid": "$0.00",
+   "parcel": "R000000006",
+   "resale_year": "2026"
+  },
+  {
+   "account": "000000007",
+   "balance": "$0.00",
+   "entry": "2026-000000007",
+   "excess": "$207.50",
+   "listing_url": "https://docs.oklahomacounty.org/treasurer/ExcessMoney.asp",
+   "owner": "TESTOWNER 7ACFE2 LLC",
+   "paid": "$207.50",
+   "parcel": "R000000007",
+   "resale_year": "2026"
+  },
+  {
+   "account": "000000008",
+   "balance": "$208.50",
+   "entry": "2026-000000008",
+   "excess": "$208.50",
+   "listing_url": "https://docs.oklahomacounty.org/treasurer/ExcessMoney.asp",
+   "owner": "TESTOWNER 801ACA",
+   "paid": "$0.00",
+   "parcel": "R000000008",
+   "resale_year": "2026"
+  },
+  {
+   "account": "000000009",
+   "balance": "$209.50",
+   "entry": "2026-000000009",
+   "excess": "$209.50",
+   "listing_url": "https://docs.oklahomacounty.org/treasurer/ExcessMoney.asp",
+   "owner": "TESTOWNER 841419",
+   "paid": "$0.00",
+   "parcel": "R000000009",
+   "resale_year": "2026"
+  },
+  {
+   "account": "000000010",
+   "balance": "$210.50",
+   "entry": "2026-000000010",
+   "excess": "$210.50",
+   "listing_url": "https://docs.oklahomacounty.org/treasurer/ExcessMoney.asp",
+   "owner": "TESTOWNER A8B051",
+   "paid": "$0.00",
+   "parcel": "R000000010",
+   "resale_year": "2026"
+  },
+  {
+   "account": "000000011",
+   "balance": "$211.50",
+   "entry": "2026-000000011",
+   "excess": "$211.50",
+   "listing_url": "https://docs.oklahomacounty.org/treasurer/ExcessMoney.asp",
+   "owner": "TESTOWNER C17208",
+   "paid": "$0.00",
+   "parcel": "R000000011",
+   "resale_year": "2026"
+  },
+  {
+   "account": "000000012",
+   "balance": "$212.50",
+   "entry": "2026-000000012",
+   "excess": "$212.50",
+   "listing_url": "https://docs.oklahomacounty.org/treasurer/ExcessMoney.asp",
+   "owner": "TESTOWNER C17208",
+   "paid": "$0.00",
+   "parcel": "R000000012",
+   "resale_year": "2026"
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://docs.oklahomacounty.org/treasurer/ExcessMoney.asp"
+ ]
+}

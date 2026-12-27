@@ -1,0 +1,403 @@
+# Delaware County, OH: Recorder index on DTS PAXWorld ("Public Access"), read by
+# src/equity/adapters/dts_paxworld.py.
+#
+# Checked 2026-12-23: loginRequired is 'False' ("While registering an account is not needed, it is
+# highly recommended"), robots.txt is 404, no CAPTCHA. One recording day is one search with no name.
+#
+# Mapped from the page's own type list (358 types) and 6,187 documents of 40 days, 2016-12 to 2026-09
+# (the rows read equal the site's count on every day). A release names the borrower first.
+#  documents cite each other by book and page ("OFF 1512 88") through 2025 and by number in 2026, so
+#  a document that prints a book and page is keyed by it (5,515 of 6,187; none shared one).
+#  Consideration on a deed is the conveyance fee (median $1,129 of 788), not the price: fee_codes.
+#  Prices are in oh.delaware.last_sale. On mortgages and liens it is the sum.
+#  CERT PR DUE is a workers compensation premium certificate (15 of 15 name the bureau).
+#  TAX CERTIF, JUSTICE LN and PUB FUND LN load as OTHER: too few rows to read the parties from.
+#  DURABLE PA and DUR POW ATT sit with the living wills: health papers, left out.
+platform: dts_paxworld
+source_id: oh.delaware.recorder_index
+name: "Delaware County OH recorder index (DTS PAXWorld)"
+state: OH
+county_name: Delaware
+county_fips: "39041"
+base_url: https://delaware.dts-central-oh.com/PaxWorld/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (a built day is not re-read).
+index_lag_days: 14
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://delaware.dts-central-oh.com/PaxWorld/
+  summary: "Entry page read 2026-12-23: Terms of Use Disclaimer (read in full): accuracy, liability, indemnity and criminal misuse of the site. No clause on automated access, scraping or bulk copying."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form posts and disclaimer click-throughs (no login, no CAPTCHA); 2026-12-22: free guest sessions with no account and no CAPTCHA are allowed"
+cited_codes: ["MTG", "MAMD", "MOD", "AR", "FED", "LIEN", "MLN", "ULN", "TAXC", "LC"]
+fee_codes: ["DEED", "NC/DEED", "SHERIFFS", "GRANT", "DEED 1978 - 1989"]
+book_page_key: true
+parcel:
+  label: Prcl  # 1,332 of 1,389 sampled numbers are in oh.delaware.parcels
+  pattern: '\d{14}'
+# Every sampled LIEN (23 of 23) names a homeowners or condominium association second.
+retype:
+  "LIEN": {pattern: "HOME ?OWNERS?\\b|CONDO|\\bOWNERS\\b|\\bASSN\\b|ASSOCIATION|\\bHOA\\b", code: "LIEN (ASSOCIATION)"}
+codes:
+  "ASSIGN LIEN": {doc_type: OTHER, grantors: other, grantees: other}
+  "DEED 1978 - 1989": {doc_type: DEED, grantors: grantor, grantees: grantee}
+  "AFFIDAVIT": {doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFVDT REL": {doc_type: OTHER, grantors: other, grantees: other}
+  "AFVDT TRUST": {doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AGMT TO SEL": {doc_type: OTHER, grantors: other, grantees: other}
+  "ART OF INC": {doc_type: OTHER, grantors: other, grantees: other}
+  "AS RE ASSIG": {doc_type: OTHER, grantors: other, grantees: other}
+  "ASSN CONSTR": {doc_type: OTHER, grantors: other, grantees: other}
+  "BILL SALE": {doc_type: OTHER, grantors: other, grantees: other}
+  "CERT TR EX": {doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIF": {doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATN": {doc_type: OTHER, grantors: other, grantees: other}
+  "CON INCL": {doc_type: OTHER, grantors: other, grantees: other}
+  "CORRU NOFEE": {doc_type: OTHER, grantors: other, grantees: other}
+  "DECLA NO CH": {doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "DECLAR AMEN": {doc_type: OTHER, grantors: other, grantees: other}
+  "DECLAR SUPP": {doc_type: OTHER, grantors: other, grantees: other}
+  "DECLARATION": {doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "DEED": {doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED RESTRI": {doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "EAS ASSG": {doc_type: OTHER, grantors: other, grantees: other}
+  "EAS PA RE": {doc_type: OTHER, grantors: other, grantees: other}
+  "EAS PR NFEE": {doc_type: OTHER, grantors: other, grantees: other}
+  "EAS R NO CH": {doc_type: OTHER, grantors: other, grantees: other}
+  "EAS REL": {doc_type: OTHER, grantors: other, grantees: other}
+  "EAS VACAT": {doc_type: OTHER, grantors: other, grantees: other}
+  "EASE AGMT": {doc_type: EASEMENT, grantors: grantor, grantees: grantee}
+  "EASE ASN NF": {doc_type: OTHER, grantors: other, grantees: other}
+  "EASE MODIF": {doc_type: OTHER, grantors: other, grantees: other}
+  "EASE NO FEE": {doc_type: EASEMENT, grantors: grantor, grantees: grantee}
+  "EASE SUBORD": {doc_type: SUBORDINATION, grantors: other, grantees: other}
+  "EASE SUPPL": {doc_type: OTHER, grantors: other, grantees: other}
+  "EASEM AMEND": {doc_type: OTHER, grantors: other, grantees: other}
+  "EASEMENT": {doc_type: EASEMENT, grantors: grantor, grantees: grantee}
+  "EASM MERGER": {doc_type: OTHER, grantors: other, grantees: other}
+  "EASM VACAT": {doc_type: OTHER, grantors: other, grantees: other}
+  "FED JUDG LI": {doc_type: JUDGMENT_LIEN, grantors: debtor, grantees: creditor}
+  "GRANT": {doc_type: DEED, grantors: grantor, grantees: grantee}
+  "JOINDER CON": {doc_type: OTHER, grantors: other, grantees: other}
+  "JOURN ENTRY": {doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "JUDG ENT NF": {doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "JUDG ENTRY": {doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "JUDGE ENTRY": {doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "landlor con": {doc_type: OTHER, grantors: other, grantees: other}
+  "LIFE ES AGM": {doc_type: OTHER, grantors: other, grantees: other}
+  "MASTER AMEN": {doc_type: OTHER, grantors: other, grantees: other}
+  "MEM OF TRUS": {doc_type: OTHER, grantors: other, grantees: other}
+  "MERGER": {doc_type: OTHER, grantors: other, grantees: other}
+  "MILITARY PA": {doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "N FEE CONTR": {doc_type: OTHER, grantors: other, grantees: other}
+  "NC AFFIDAVI": {doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "NC TRUST ME": {doc_type: OTHER, grantors: other, grantees: other}
+  "NC/DEED": {doc_type: DEED, grantors: grantor, grantees: grantee}
+  "NO CH EASPL": {doc_type: EASEMENT, grantors: grantor, grantees: grantee}
+  "NO CHG LIFE ESTATE RELEASE": {doc_type: OTHER, grantors: other, grantees: other}
+  "NO FEE FIXT": {doc_type: FIXTURE_FILING, grantors: debtor, grantees: creditor}
+  "NOT OF RECE": {doc_type: OTHER, grantors: other, grantees: other}
+  "NOTC AMEND": {doc_type: OTHER, grantors: other, grantees: other}
+  "ORDER FORF": {doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "PAR JUDG EN": {doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "RAT RES COV": {doc_type: OTHER, grantors: other, grantees: other}
+  "REENTRY REL": {doc_type: OTHER, grantors: other, grantees: other}
+  "REST ASSIGN": {doc_type: OTHER, grantors: other, grantees: other}
+  "RESTRIC SUP": {doc_type: OTHER, grantors: other, grantees: other}
+  "RESTRICT": {doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "SALES AGMT": {doc_type: OTHER, grantors: other, grantees: other}
+  "SHERIFFS": {doc_type: DEED, grantors: grantor, grantees: grantee}
+  "TR ON DEATH": {doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
+  "TRUST AMEND": {doc_type: OTHER, grantors: other, grantees: other}
+  "TRUST MEM": {doc_type: OTHER, grantors: other, grantees: other}
+  "WAIVER": {doc_type: OTHER, grantors: other, grantees: other}
+  "WORK AGMT": {doc_type: OTHER, grantors: other, grantees: other}
+  "A R PAR REL": {doc_type: PARTIAL_RELEASE, grantors: borrower, grantees: lender}
+  "AFFID MTG": {doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AGMT PRIOR": {doc_type: OTHER, grantors: other, grantees: other}
+  "AMEN PAR RE": {doc_type: OTHER, grantors: other, grantees: other}
+  "ASSI NO FEE": {doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIG REL": {doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGN AFDT": {doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "ASSN RTS RL": {doc_type: RELEASE, grantors: borrower, grantees: lender, ref: releases}
+  "ASSUMP REL": {doc_type: OTHER, grantors: other, grantees: other}
+  "CO PAR REL": {doc_type: PARTIAL_RELEASE, grantors: borrower, grantees: lender}
+  "CO REL MTG": {doc_type: RELEASE, grantors: borrower, grantees: lender, ref: releases}
+  "CPD RELEASE": {doc_type: RELEASE, grantors: debtor, grantees: creditor, ref: releases}
+  "CT RE MTG ASSN RE": {doc_type: OTHER, grantors: other, grantees: other}
+  "DISC NO FEE": {doc_type: RELEASE, grantors: borrower, grantees: lender, ref: releases}
+  "DISCH": {doc_type: RELEASE, grantors: borrower, grantees: lender, ref: releases}
+  "DISCH AFFID": {doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "DISCHARGE": {doc_type: RELEASE, grantors: borrower, grantees: lender, ref: releases}
+  "INDEN REL": {doc_type: OTHER, grantors: other, grantees: other}
+  "JUD ENT MTG": {doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "LA CONT REL": {doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "LAN CO REL": {doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "LAND CO SUB": {doc_type: OTHER, grantors: other, grantees: other}
+  "LAND CON AS": {doc_type: OTHER, grantors: other, grantees: other}
+  "LC PAR REL": {doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "LND CNT REL": {doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "LND CONT AS": {doc_type: OTHER, grantors: other, grantees: other}
+  "MTG ASSIGN": {doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "MTG ASSN RE": {doc_type: OTHER, grantors: other, grantees: other}
+  "MTG PAR REL": {doc_type: PARTIAL_RELEASE, grantors: borrower, grantees: lender}
+  "MTG SUBORD": {doc_type: SUBORDINATION, grantors: other, grantees: other}
+  "MTG WA PR": {doc_type: SUBORDINATION, grantors: other, grantees: other}
+  "N C SUBORD": {doc_type: SUBORDINATION, grantors: other, grantees: other}
+  "NC MTG ASSI": {doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "NC WAIV PRI": {doc_type: SUBORDINATION, grantors: other, grantees: other}
+  "NCHG PAR RE": {doc_type: PARTIAL_RELEASE, grantors: borrower, grantees: lender}
+  "NO CHG DSCH": {doc_type: RELEASE, grantors: borrower, grantees: lender, ref: releases}
+  "OPT PAR REL": {doc_type: OTHER, grantors: other, grantees: other}
+  "OPTION REL": {doc_type: OTHER, grantors: other, grantees: other}
+  "ORDER MTG": {doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "TAX CER REL": {doc_type: RELEASE, grantors: debtor, grantees: creditor, ref: releases}
+  "VEN LN ASSI": {doc_type: OTHER, grantors: other, grantees: other}
+  "VEND LN REL": {doc_type: OTHER, grantors: other, grantees: other}
+  "VEND LN SUB": {doc_type: OTHER, grantors: other, grantees: other}
+  "VEND PAR RE": {doc_type: OTHER, grantors: other, grantees: other}
+  "WAIV PRIORI": {doc_type: SUBORDINATION, grantors: other, grantees: other}
+  "WCOMP LN RL": {doc_type: RELEASE, grantors: debtor, grantees: creditor, ref: releases}
+  "WOR COM PAR": {doc_type: PARTIAL_RELEASE, grantors: debtor, grantees: creditor}
+  "AS LEA PTRE": {doc_type: OTHER, grantors: other, grantees: other}
+  "AS LEAS REL": {doc_type: OTHER, grantors: other, grantees: other}
+  "ASSI LS MOD": {doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIG LEASE": {doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIG RIGHT": {doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGN AS L": {doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGN LEAS": {doc_type: OTHER, grantors: other, grantees: other}
+  "EASE ASSIGN": {doc_type: OTHER, grantors: other, grantees: other}
+  "EASE REL": {doc_type: OTHER, grantors: other, grantees: other}
+  "LEAS FORT C": {doc_type: OTHER, grantors: other, grantees: other}
+  "LEAS JUDG E": {doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "LEAS PAR RL": {doc_type: OTHER, grantors: other, grantees: other}
+  "LEAS REST": {doc_type: OTHER, grantors: other, grantees: other}
+  "LEASE": {doc_type: LEASE, grantors: other, grantees: other}
+  "LEASE AFD": {doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "LEASE AGMT": {doc_type: LEASE, grantors: other, grantees: other}
+  "LEASE AMD": {doc_type: OTHER, grantors: other, grantees: other}
+  "LEASE ASSG": {doc_type: OTHER, grantors: other, grantees: other}
+  "LEASE COMME": {doc_type: OTHER, grantors: other, grantees: other}
+  "LEASE EXT": {doc_type: OTHER, grantors: other, grantees: other}
+  "LEASE EXTEN": {doc_type: OTHER, grantors: other, grantees: other}
+  "LEASE MODIF": {doc_type: OTHER, grantors: other, grantees: other}
+  "LEASE OPTIO": {doc_type: OTHER, grantors: other, grantees: other}
+  "LEASE REL": {doc_type: OTHER, grantors: other, grantees: other}
+  "LEASE SUBOR": {doc_type: SUBORDINATION, grantors: other, grantees: other}
+  "LEASE SUPP": {doc_type: OTHER, grantors: other, grantees: other}
+  "LICEAM NFEE": {doc_type: OTHER, grantors: other, grantees: other}
+  "LICEN AGMT": {doc_type: OTHER, grantors: other, grantees: other}
+  "LICEN ENCRO": {doc_type: OTHER, grantors: other, grantees: other}
+  "LICEN NO FE": {doc_type: OTHER, grantors: other, grantees: other}
+  "LICENSE REL": {doc_type: OTHER, grantors: other, grantees: other}
+  "NC/ASSN LEA": {doc_type: OTHER, grantors: other, grantees: other}
+  "NC/LEASE": {doc_type: LEASE, grantors: other, grantees: other}
+  "PAR REL LEA": {doc_type: OTHER, grantors: other, grantees: other}
+  "PAR RELEASE": {doc_type: OTHER, grantors: other, grantees: other}
+  "ROYALTY RL": {doc_type: OTHER, grantors: other, grantees: other}
+  "SERVICE AGM": {doc_type: OTHER, grantors: other, grantees: other}
+  "ABJUDGPARL": {doc_type: PARTIAL_RELEASE, grantors: debtor, grantees: creditor}
+  "ABJUDRELEAS": {doc_type: RELEASE, grantors: debtor, grantees: creditor, ref: releases}
+  "ABR JUDG": {doc_type: ABSTRACT_OF_JUDGMENT, grantors: debtor, grantees: creditor}
+  "AFFID LIENS": {doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AMEN MEC LN": {doc_type: OTHER, grantors: other, grantees: other}
+  "BOND": {doc_type: OTHER, grantors: other, grantees: other}
+  "CERT COMPLE": {doc_type: OTHER, grantors: other, grantees: other}
+  "COMMCE AFDV": {doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "COMMENC SAT": {doc_type: OTHER, grantors: other, grantees: other}
+  "CONTR ACKNO": {doc_type: OTHER, grantors: other, grantees: other}
+  "CORRUPT LN": {doc_type: OTHER, grantors: other, grantees: other}
+  "COURT REL": {doc_type: OTHER, grantors: other, grantees: other}
+  "CREL IRS": {doc_type: RELEASE, grantors: debtor, grantees: creditor, ref: releases}
+  "FED AB JURE": {doc_type: ABSTRACT_OF_JUDGMENT, grantors: debtor, grantees: creditor}
+  "FED ABT JUD": {doc_type: ABSTRACT_OF_JUDGMENT, grantors: debtor, grantees: creditor}
+  "FED REL REV": {doc_type: OTHER, grantors: other, grantees: other}
+  "FED TAX LN": {doc_type: TAX_LIEN_FEDERAL, grantors: debtor, grantees: creditor}
+  "FED TAX PTL": {doc_type: PARTIAL_RELEASE, grantors: debtor, grantees: creditor}
+  "FED TLN PT R": {doc_type: PARTIAL_RELEASE, grantors: debtor, grantees: creditor}
+  "FED TX LN R": {doc_type: RELEASE, grantors: debtor, grantees: creditor, ref: releases}
+  "FED WITHDRL": {doc_type: RELEASE, grantors: debtor, grantees: creditor, ref: releases}
+  "JUD ENT LIE": {doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "JUST LN PAR": {doc_type: OTHER, grantors: other, grantees: other}
+  "JUST LN REL": {doc_type: OTHER, grantors: other, grantees: other}
+  "JUSTICE LN": {doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  "LIEN AFFD": {doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "LIEN AGREMT": {doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN AMEND": {doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN CONT": {doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN CONTINUATION": {doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN PAR RL": {doc_type: PARTIAL_RELEASE, grantors: debtor, grantees: creditor}
+  "LIEN REL": {doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "LIEN SUBORD": {doc_type: SUBORDINATION, grantors: other, grantees: other}
+  "LIS PEN REL": {doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "LIS PENDENS": {doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "MECH LN": {doc_type: MECHANICS_LIEN, grantors: debtor, grantees: creditor}
+  "MECH LN AME": {doc_type: OTHER, grantors: other, grantees: other}
+  "MECH LN NFE": {doc_type: MECHANICS_LIEN, grantors: debtor, grantees: creditor}
+  "NC AFFIDAV": {doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "NCL": {doc_type: OTHER, grantors: other, grantees: other}
+  "NO CH FED T": {doc_type: TAX_LIEN_FEDERAL, grantors: debtor, grantees: creditor}
+  "NO CH LN RE": {doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "NO CHG NOTC": {doc_type: OTHER, grantors: other, grantees: other}
+  "NOT ACTION": {doc_type: OTHER, grantors: other, grantees: other}
+  "NOT CO SUIT": {doc_type: OTHER, grantors: other, grantees: other}
+  "NOT COM AFF": {doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "NOT OF COMM": {doc_type: OTHER, grantors: other, grantees: other}
+  "NOTC RELEAS": {doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE": {doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE FURN": {doc_type: OTHER, grantors: other, grantees: other}
+  "ORDER BOND": {doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "ORDER LIENS": {doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "OWNER AFDVT": {doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "PER PR LIEN": {doc_type: TAX_LIEN_STATE, grantors: debtor, grantees: creditor}
+  "PP LN REL": {doc_type: RELEASE, grantors: debtor, grantees: creditor, ref: releases}
+  "PUB FUND LN": {doc_type: OTHER, grantors: other, grantees: other}
+  "RCOG LN REL": {doc_type: OTHER, grantors: other, grantees: other}
+  "RECOG LIEN": {doc_type: OTHER, grantors: other, grantees: other}
+  "REL OF CLAI": {doc_type: OTHER, grantors: other, grantees: other}
+  "RL PRO GUAR": {doc_type: OTHER, grantors: other, grantees: other}
+  "UNEM REL LN": {doc_type: RELEASE, grantors: debtor, grantees: creditor, ref: releases}
+  "UNEMPL LN": {doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  "UNEMPLOYMENT PARTIAL RELEASE LIEN": {doc_type: PARTIAL_RELEASE, grantors: debtor, grantees: creditor}
+  "WAIVER LIEN": {doc_type: OTHER, grantors: other, grantees: other}
+  "AGMT AMEND": {doc_type: OTHER, grantors: other, grantees: other}
+  "AGMT MOD": {doc_type: OTHER, grantors: other, grantees: other}
+  "AGMT TERM": {doc_type: OTHER, grantors: other, grantees: other}
+  "AGMT WITHDR": {doc_type: OTHER, grantors: other, grantees: other}
+  "AGREE ASSIG": {doc_type: OTHER, grantors: other, grantees: other}
+  "AGREEMENT": {doc_type: OTHER, grantors: other, grantees: other}
+  "AMEN RECIND": {doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT": {doc_type: OTHER, grantors: other, grantees: other}
+  "ASSN DECLAR": {doc_type: OTHER, grantors: other, grantees: other}
+  "BYLAWS": {doc_type: OTHER, grantors: other, grantees: other}
+  "CEN SURVEY": {doc_type: OTHER, grantors: other, grantees: other}
+  "CONSENT": {doc_type: OTHER, grantors: other, grantees: other}
+  "CORP CANCL": {doc_type: OTHER, grantors: other, grantees: other}
+  "DISCLAIMER": {doc_type: OTHER, grantors: other, grantees: other}
+  "EASE VACA": {doc_type: OTHER, grantors: other, grantees: other}
+  "ENTRY": {doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "JUDGMISC": {doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "MISC": {doc_type: OTHER, grantors: other, grantees: other}
+  "MISC AFFDV": {doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "MISC INDEM": {doc_type: OTHER, grantors: other, grantees: other}
+  "MISC NO FEE": {doc_type: OTHER, grantors: other, grantees: other}
+  "MOD AGMT": {doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}
+  "NAME CHANGE": {doc_type: OTHER, grantors: other, grantees: other}
+  "NC/AGRE/POA": {doc_type: OTHER, grantors: other, grantees: other}
+  "NC/PARTNERS": {doc_type: OTHER, grantors: other, grantees: other}
+  "NO CH TRUST": {doc_type: OTHER, grantors: other, grantees: other}
+  "NO CH ZONIN": {doc_type: OTHER, grantors: other, grantees: other}
+  "NO CHG AGMT": {doc_type: OTHER, grantors: other, grantees: other}
+  "ORDER": {doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "PA REL REFU": {doc_type: OTHER, grantors: other, grantees: other}
+  "PARTN AFFID": {doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "PARTNERSHIP": {doc_type: OTHER, grantors: other, grantees: other}
+  "PARTSP DISS": {doc_type: OTHER, grantors: other, grantees: other}
+  "POA REV": {doc_type: OTHER, grantors: other, grantees: other}
+  "POW OF ATTY": {doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "POW OF ATY": {doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "RESOLUTION": {doc_type: OTHER, grantors: other, grantees: other}
+  "REST AMEN": {doc_type: OTHER, grantors: other, grantees: other}
+  "REST PAR RL": {doc_type: OTHER, grantors: other, grantees: other}
+  "RESTRIC AGT": {doc_type: OTHER, grantors: other, grantees: other}
+  "RESTRIC REL": {doc_type: OTHER, grantors: other, grantees: other}
+  "RT FIRST RE": {doc_type: OTHER, grantors: other, grantees: other}
+  "RT FT RE RE": {doc_type: OTHER, grantors: other, grantees: other}
+  "TRUST MEMOR": {doc_type: OTHER, grantors: other, grantees: other}
+  "TRUST REVOC": {doc_type: OTHER, grantors: other, grantees: other}
+  "VARIANCE": {doc_type: OTHER, grantors: other, grantees: other}
+  "ZONING AMEN": {doc_type: OTHER, grantors: other, grantees: other}
+  "ZONING REG": {doc_type: OTHER, grantors: other, grantees: other}
+  "MORT 1983 - 1989": {doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "ACKNOWLEDGE": {doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGN RTS": {doc_type: ASSIGNMENT_OF_RENTS, grantors: borrower, grantees: lender}
+  "ASSUMPTION": {doc_type: OTHER, grantors: other, grantees: other}
+  "BUR WK MISC": {doc_type: OTHER, grantors: other, grantees: other}
+  "CERT PD REN": {doc_type: OTHER, grantors: other, grantees: other}
+  "CERT PR DUE": {doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  "DOWER RELEA": {doc_type: OTHER, grantors: other, grantees: other}
+  "INDEMNITY": {doc_type: OTHER, grantors: other, grantees: other}
+  "INDENTURE": {doc_type: OTHER, grantors: other, grantees: other}
+  "JUDG ORDER": {doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "LAN CON PLE": {doc_type: OTHER, grantors: other, grantees: other}
+  "LAND C ADDM": {doc_type: OTHER, grantors: other, grantees: other}
+  "LAND CONT": {doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
+  "LIMIT IND": {doc_type: OTHER, grantors: other, grantees: other}
+  "MASTER MORT": {doc_type: OTHER, grantors: other, grantees: other}
+  "MODIFICATIO": {doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}
+  "MORT AGRMT": {doc_type: OTHER, grantors: other, grantees: other}
+  "MORT MASTER": {doc_type: OTHER, grantors: other, grantees: other}
+  "MORT SUPPLE": {doc_type: OTHER, grantors: other, grantees: other}
+  "MORTG AFVDT": {doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "MORTG AMEND": {doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}
+  "MORTG EXTEN": {doc_type: EXTENSION, grantors: other, grantees: other}
+  "MORTG MISC": {doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE": {doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "MTG AGR REL": {doc_type: OTHER, grantors: other, grantees: other}
+  "MTG NO FEE": {doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "N FEE MORAF": {doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "NC LAND CON": {doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
+  "NC NOT ENC": {doc_type: OTHER, grantors: other, grantees: other}
+  "NF MTG SUP": {doc_type: OTHER, grantors: other, grantees: other}
+  "NO CHG L IN": {doc_type: OTHER, grantors: other, grantees: other}
+  "NO FEE A R": {doc_type: ASSIGNMENT_OF_RENTS, grantors: borrower, grantees: lender}
+  "NO FEE INDE": {doc_type: OTHER, grantors: other, grantees: other}
+  "NO FEE MODI": {doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}
+  "NO FEE TERM": {doc_type: OTHER, grantors: other, grantees: other}
+  "NOT ENCUM": {doc_type: OTHER, grantors: other, grantees: other}
+  "PAR REL EAS": {doc_type: OTHER, grantors: other, grantees: other}
+  "PUR OPT REL": {doc_type: OTHER, grantors: other, grantees: other}
+  "PURCH OPT": {doc_type: OTHER, grantors: other, grantees: other}
+  "REFIN STATE": {doc_type: OTHER, grantors: other, grantees: other}
+  "REQUEST NOT": {doc_type: OTHER, grantors: other, grantees: other}
+  "TAX CERTIF": {doc_type: OTHER, grantors: other, grantees: other}
+  "TERM N/NAME": {doc_type: OTHER, grantors: other, grantees: other}
+  "TRUST": {doc_type: OTHER, grantors: other, grantees: other}
+  "W C CLA AFD": {doc_type: OTHER, grantors: other, grantees: other}
+  "WK COM LN": {doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  "WOR COMP CO": {doc_type: OTHER, grantors: other, grantees: other}
+  "OFFICIAL RECORDS": {doc_type: OTHER, grantors: other, grantees: other}
+  "ANNEX NO CH": {doc_type: OTHER, grantors: other, grantees: other}
+  "ANNEXATION": {doc_type: OTHER, grantors: other, grantees: other}
+  "DEDICATION": {doc_type: OTHER, grantors: other, grantees: other}
+  "NO CH ORDIN": {doc_type: OTHER, grantors: other, grantees: other}
+  "NO CH PL AF": {doc_type: OTHER, grantors: other, grantees: other}
+  "NO CH PLAT": {doc_type: OTHER, grantors: other, grantees: other}
+  "ORDINANCE": {doc_type: OTHER, grantors: other, grantees: other}
+  "PLAT": {doc_type: OTHER, grantors: other, grantees: other}
+  "PLAT AFFID": {doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "PLAT AFFIDA": {doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "PLAT EAS": {doc_type: OTHER, grantors: other, grantees: other}
+  "PLAT EAS VA": {doc_type: OTHER, grantors: other, grantees: other}
+  "RESOL NO CH": {doc_type: OTHER, grantors: other, grantees: other}
+  "VAC NO FEE": {doc_type: OTHER, grantors: other, grantees: other}
+  "VACATION": {doc_type: OTHER, grantors: other, grantees: other}
+  "PRE 1990 OFF RECS": {doc_type: OTHER, grantors: other, grantees: other}
+  "CO REL UCC": {doc_type: OTHER, grantors: other, grantees: other}
+  "FIN STATE": {doc_type: FIXTURE_FILING, grantors: debtor, grantees: creditor}
+  "FIXT AMEND": {doc_type: OTHER, grantors: other, grantees: other}
+  "FIXT ASSIGM": {doc_type: OTHER, grantors: other, grantees: other}
+  "FIXT CONT": {doc_type: OTHER, grantors: other, grantees: other}
+  "FIXT PAR RE": {doc_type: OTHER, grantors: other, grantees: other}
+  "FIXT SUBOR": {doc_type: OTHER, grantors: other, grantees: other}
+  "FIXTURE FIL": {doc_type: FIXTURE_FILING, grantors: debtor, grantees: creditor}
+  "NO CHG TERM": {doc_type: OTHER, grantors: other, grantees: other}
+  "TERM NO FEE": {doc_type: OTHER, grantors: other, grantees: other}
+  "UCC TERM": {doc_type: OTHER, grantors: other, grantees: other}
+  "F/FS": {doc_type: OTHER, grantors: other, grantees: other}
+  "TERM": {doc_type: OTHER, grantors: other, grantees: other}
+  "UCC": {doc_type: OTHER, grantors: other, grantees: other}
+  "UCC PRE 2005": {doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN (ASSOCIATION)": {name: "LIEN", doc_type: HOA_LIEN, grantors: debtor, grantees: creditor}
+exclude_codes:
+  - "CH SUPP LN"
+  - "CH SUPP REL"
+  - "CH SU NO FE"
+  - "LIVING WILL"
+  - "D POA/L WIL"
+  - "DURABLE PA"
+  - "DUR PA REV"
+  - "DUR POW ATT"

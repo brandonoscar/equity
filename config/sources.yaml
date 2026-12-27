@@ -231,6 +231,10 @@ pa.wayne.civil_judgments:
   min_interval_s: 1.5
 pa.wayne.journal_deeds:
   min_interval_s: 1.5
+# Nashville (Davidson County TN) Circuit Court Clerk CaseSearch (src/equity/adapters/tn/
+# davidson_circuit.py): one search per two weeks filed plus two requests per case. No rate is stated.
+tn.davidson.circuit_judgments:
+  min_interval_s: 2.0
 # Alaska Court System "General Civil Cases Filed" PDF (src/equity/adapters/ak/
 # courts_civil_filed.py): one small file, polled once a day (config/refresh.yaml, append).
 ak.courts.general_civil_filed:
@@ -659,6 +663,14 @@ nc.surry.recorder_index:
 # month (more when a month is over the site's maximum): one every 3 s.
 mn.statewide.ecrv:
   min_interval_s: 3.0
+
+# DTS PAXWorld recorder indexes (src/equity/adapters/dts_paxworld.py; DE, PA): one request a day.
+
+de.newcastle.recorder_index:
+  min_interval_s: 3.0
+
+pa.butler.recorder_index:
+  min_interval_s: 3.0
 # Dimensional Concepts county clerk index (src/equity/adapters/cogov_index.py; OK): 4 requests a
 # day, one of them the whole day's documents.
 
@@ -672,10 +684,26 @@ ok.canadian.recorder_index:
 tx.fayette.recorder_index:
   min_interval_s: 5.0
 
+# Tyler EagleWeb result lists (src/equity/adapters/eagleweb_list.py; Lubbock and Tom Green TX):
+# two to six requests a recording day.
+tx.lubbock.recorder_index:
+  min_interval_s: 2.5
+
+ok.county_treasurers.resale_excess:
+  min_interval_s: 2.5
+
+ok.county_treasurers.tax_resale:
+  min_interval_s: 2.5
+
+tx.tom_green.recorder_index:
+  min_interval_s: 2.5
+
 # Computer Arts Recorded Documents (src/equity/adapters/computer_arts.py; ID): one search and
 # one detail page per document a day, on a small county server: one request every 3 seconds.
 id.washington.recorder_index:
   min_interval_s: 3.0
+id.payette.recorder_index:
+  min_interval_s: 2.2
 
 # BIS name-pick register of deeds search (src/equity/adapters/bis_namepick.py; Forsyth NC): three
 # requests a day, the last about 1 MB; one request every 3 seconds.
@@ -704,6 +732,32 @@ tn.shelby.recorder_index:
 # document type is 36 searches a span plus a request per further 20 rows, and the site takes 3
 # to 10 seconds to answer each; one request at a time, 2 seconds apart.
 ma.bristol_north.recorder_liens:
+  min_interval_s: 2.0
+
+# BIS The Lookup, Kentucky layout (Henderson KY): one request a day after the menu.
+ky.henderson.recorder_index:
+  min_interval_s: 2.0
+
+# DTS PAXWorld recorder indexes (src/equity/adapters/dts_paxworld.py; OH): one request a day.
+
+oh.adams.recorder_index:
+  min_interval_s: 3.0
+
+oh.delaware.recorder_index:
+  min_interval_s: 3.0
+
+oh.lucas.recorder_index:
+  min_interval_s: 3.0
+
+oh.trumbull.recorder_index:
+  min_interval_s: 3.0
+
+oh.union.recorder_index:
+  min_interval_s: 3.0
+
+# Tyler EagleWeb with liber and page rows (src/equity/adapters/eagleweb_liber.py; Muskegon MI):
+# one request per 100 documents a day (held out: its document pages answered with a reCAPTCHA on 2026-12-23).
+mi.muskegon.recorder_index:
   min_interval_s: 2.0
 
 # Burlington County NJ Clerk PRESS (src/equity/adapters/burlington_press.py): a month is one
@@ -956,3 +1010,39 @@ wv.wirt.recorder_index:
 
 wv.wood.recorder_index:
   min_interval_s: 2.5
+
+ak.kodiak_island.delinquent_property_tax:
+  min_interval_s: 10.0
+
+id.valley.pending_tax_deeds:
+  min_interval_s: 2.5
+
+ak.juneau.delinquent_property_tax:
+  min_interval_s: 2.5
+
+ak.juneau.delinquent_mobile_home_tax:
+  min_interval_s: 2.5
+
+ak.juneau.delinquent_business_property_tax:
+  min_interval_s: 2.5
+
+mt.yellowstone.delinquent_taxes:
+  min_interval_s: 10.0
+
+id.kootenai.surplus_funds:
+  min_interval_s: 10.0
+
+mt.yellowstone.sheriff_sales:
+  min_interval_s: 10.0
+
+id.shoshone.excess_funds:
+  min_interval_s: 2.5
+
+ak.ketchikan_gateway.delinquent_sales_tax:
+  min_interval_s: 10.0
+
+ak.juneau.delinquent_sales_tax:
+  min_interval_s: 2.5
+
+or.tillamook.tax_foreclosures:
+  min_interval_s: 10.0

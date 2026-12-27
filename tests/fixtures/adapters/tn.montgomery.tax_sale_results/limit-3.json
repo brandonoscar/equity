@@ -1,0 +1,35 @@
+{
+ "rows": [
+  {
+   "amount_sold_for": "20100",
+   "base_tax": "113",
+   "deed_reference": "DB37, 196",
+   "map_parcel": "066E D 033.00",
+   "parcel_address": "7283 TEST ST",
+   "primary_owner": "TESTOWNER F904A1",
+   "tax_year_entity": "2023 County",
+   "who_purchased": "TESTOWNER E9349D LLC"
+  },
+  {
+   "amount_sold_for": "5100",
+   "base_tax": "105",
+   "deed_reference": "V185, 535",
+   "map_parcel": "011G B 031.00",
+   "parcel_address": "1849 TEST ST",
+   "primary_owner": "TESTOWNER F820A2",
+   "tax_year_entity": "2022 County",
+   "who_purchased": "TESTOWNER E9349D LLC"
+  },
+  {
+   "amount_sold_for": "14000",
+   "base_tax": "105",
+   "deed_reference": "V185, 537",
+   "map_parcel": "011G B 002.00",
+   "parcel_address": "4923 TEST ST",
+   "primary_owner": "TESTOWNER F820A2",
+   "tax_year_entity": "2023 County",
+   "who_purchased": "TESTOWNER 249D57"
+  }
+ ],
+ "url": "https://montgomerytn.gov/storage/departments/chancery/FINAL%20Tax%20List%20(1).xlsx"
+}

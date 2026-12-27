@@ -996,12 +996,7 @@ def test_obligor_class_reads_the_names_words() -> None:
         ('p3', 'SMITH FAMILY FOUNDATION INC', 'org'), ('p4', 'ACME HOLDINGS LLC', 'org'),
         ('p5', 'SHIRLEY TEMPLE', 'person'), ('p6', 'TEMPLE FOUNDATION', 'org'),
         ('owner-of:x', 'TOWN OF Y', 'org')""")
-    con.execute("CREATE TABLE df_obligor_pat (cls VARCHAR, pattern VARCHAR, ord INTEGER)")
-    con.executemany(
-        "INSERT INTO df_obligor_pat VALUES (?, ?, ?)",
-        [(c, p, i) for i, (c, p) in enumerate(derived_facts.obligor_classes())],
-    )
-    con.execute(derived_facts.OBLIGOR_SQL)
+    con.execute(derived_facts.obligor_sql(derived_facts.obligor_classes()))
     got = con.execute("SELECT subject_id, value_text FROM df_rows ORDER BY 1").fetchall()
     # A person is never classed; the first class in config order wins (religious before
     # nonprofit); an owner placeholder is not a debtor of record.
@@ -1941,7 +1936,7 @@ def test_filings_from_a_recorder_source_the_run_reads_count(
 
 
 def test_a_debtor_named_as_the_one_owed_is_a_receivable_lead(
-    lake: Path, tmp_path: Path, config: None
+    lake: Path, tmp_path: Path, config: None, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """PETER PAN owes a lien to a party named JOHN A SMITH (i4), gave a UCC financing
     statement to one named ACME HOLDINGS LLC (u4) and a mortgage to ACME HOLDINGS L.L.C.
@@ -1998,6 +1993,16 @@ def test_a_debtor_named_as_the_one_owed_is_a_receivable_lead(
     ]
     spec["params"] = {"include_released": False, "min_own_open_amount": 1}
     assert searches.run_search(spec, "out", tmp_path)["rows"] == 1
+    # A name with more pairs than the limit (a bank) has one row per debtor: how many records.
+    monkeypatch.setattr(derived_facts, "CREDITOR_PAIRS_MAX", 1)
+    _run(lake, out)
+    assert facts(out) == [
+        ("party", "cp1", None, None, "creditor_of_record", '["cp1","c4"]'),
+        ("party", "d1", None, None, "creditor_of_record", '["d1","c4"]'),
+        ("party", "d2", None, None, "creditor_of_record; lender", '["d2","LM9"]'),
+    ]
+    spec["params"] = {"include_released": False, "min_own_open_amount": 0}
+    assert searches.run_search(spec, "out", tmp_path)["rows"] == 0  # none of them a receivable
 
     # A run that does not count UCC filings as debts reads u4's secured party directly.
     out2 = tmp_path / "out2"

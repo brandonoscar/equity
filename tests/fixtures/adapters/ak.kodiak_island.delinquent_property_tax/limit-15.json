@@ -1,0 +1,140 @@
+{
+ "rows": [
+  {
+   "amount_due": "937.53",
+   "first_year": "2025",
+   "geo_id": "R9003070144",
+   "legal": "BELLS FLATS BK 7 LT 14D-1",
+   "owner": "TESTOWNER 29E1B2",
+   "property_id": "22378",
+   "section": "DELINQUENT REAL PROPERTY TAX ACCOUNTS"
+  },
+  {
+   "amount_due": "3,749.50",
+   "first_year": "2024",
+   "geo_id": "R1060020080",
+   "legal": "ALLMAN ADD BK 2 LT 8",
+   "owner": "TESTOWNER 037CC5",
+   "property_id": "14698",
+   "section": "DELINQUENT REAL PROPERTY TAX ACCOUNTS"
+  },
+  {
+   "amount_due": "604.84",
+   "first_year": "2025",
+   "geo_id": "R5755050801",
+   "legal": "OLD HARBOR TR F BK 5 LT 8A",
+   "owner": "TESTOWNER 92A7DD",
+   "property_id": "19739",
+   "section": "DELINQUENT REAL PROPERTY TAX ACCOUNTS"
+  },
+  {
+   "amount_due": "753.15",
+   "first_year": "2025",
+   "geo_id": "R5755030201",
+   "legal": "OLD HARBOR TR F BK 3A LT 2A",
+   "owner": "TESTOWNER 5E3214",
+   "property_id": "19709",
+   "section": "DELINQUENT REAL PROPERTY TAX ACCOUNTS"
+  },
+  {
+   "amount_due": "3,111.82",
+   "first_year": "2025",
+   "geo_id": "R1040120320",
+   "legal": "ALEUTIAN BK 12 LT 32",
+   "owner": "TESTOWNER 17BCEC",
+   "property_id": "14608",
+   "section": "DELINQUENT REAL PROPERTY TAX ACCOUNTS"
+  },
+  {
+   "amount_due": "258.30",
+   "first_year": "2024",
+   "geo_id": "R9004001150",
+   "legal": "RUSSIAN CRK LT 15",
+   "owner": "TESTOWNER 8BD80D",
+   "property_id": "22472",
+   "section": "DELINQUENT REAL PROPERTY TAX ACCOUNTS"
+  },
+  {
+   "amount_due": "6,958.19",
+   "first_year": "2025",
+   "geo_id": "R9004001160",
+   "legal": "RUSSIAN CRK LT 16",
+   "owner": "TESTOWNER 8BD80D",
+   "property_id": "22473",
+   "section": "DELINQUENT REAL PROPERTY TAX ACCOUNTS"
+  },
+  {
+   "amount_due": "439.28",
+   "first_year": "2025",
+   "geo_id": "R5755050100",
+   "legal": "OLD HARBOR TR F BK 5 LT 1A",
+   "owner": "TESTOWNER FFBCD0",
+   "property_id": "19732",
+   "section": "DELINQUENT REAL PROPERTY TAX ACCOUNTS"
+  },
+  {
+   "amount_due": "6,084.35",
+   "first_year": "2025",
+   "geo_id": "R1220030150",
+   "legal": "NEW KODIAK BK 3 LT 15",
+   "owner": "TESTOWNER 10C1B3",
+   "property_id": "15502",
+   "section": "DELINQUENT REAL PROPERTY TAX ACCOUNTS"
+  },
+  {
+   "amount_due": "327.84",
+   "first_year": "2025",
+   "geo_id": "R1422020001",
+   "legal": "ELDERBERRY HGTS 1ST BK 2 LT 1",
+   "owner": "TESTOWNER 00839F",
+   "property_id": "16010",
+   "section": "DELINQUENT REAL PROPERTY TAX ACCOUNTS"
+  },
+  {
+   "amount_due": "4,249.53",
+   "first_year": "2024",
+   "geo_id": "R1120380060",
+   "legal": "EAST ADD BK 38 LT 6",
+   "owner": "TESTOWNER 82D0AE",
+   "property_id": "14985",
+   "section": "DELINQUENT REAL PROPERTY TAX ACCOUNTS"
+  },
+  {
+   "amount_due": "4,614.02",
+   "first_year": "2024",
+   "geo_id": "R1040060190",
+   "legal": "ALEUTIAN BK 6 LT 19",
+   "owner": "TESTOWNER 88CF4E",
+   "property_id": "14439",
+   "section": "DELINQUENT REAL PROPERTY TAX ACCOUNTS"
+  },
+  {
+   "amount_due": "2,717.55",
+   "first_year": "2025",
+   "geo_id": "R1060010090",
+   "legal": "ALLMAN ADD BK 1 LT 9",
+   "owner": "TESTOWNER 4075B2 LLC",
+   "property_id": "14681",
+   "section": "DELINQUENT REAL PROPERTY TAX ACCOUNTS"
+  },
+  {
+   "amount_due": "754.92",
+   "first_year": "2025",
+   "geo_id": "R1340140020",
+   "legal": "KODIAK TWNST BK 14 LT 2",
+   "owner": "TESTOWNER 3813B0",
+   "property_id": "15714",
+   "section": "DELINQUENT REAL PROPERTY TAX ACCOUNTS"
+  },
+  {
+   "amount_due": "640.51",
+   "first_year": "2025",
+   "geo_id": "R1040120560",
+   "legal": "ALEUTIAN BK 12 LT 56",
+   "owner": "TESTOWNER FDA425",
+   "property_id": "14631",
+   "section": "DELINQUENT REAL PROPERTY TAX ACCOUNTS"
+  }
+ ],
+ "url": "https://kodiakak.us/DocumentCenter/View/11782/Tax-Year-2024-Newspaper-Publication"
+}
