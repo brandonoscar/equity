@@ -7,9 +7,13 @@
     uv run python -m equity.backup prune   --vault <where> [--yes]
 
 `<where>` is a folder, or s3://<bucket> for any S3-compatible store (Cloudflare R2, Backblaze
-B2) with BACKUP_S3_ENDPOINT, BACKUP_S3_KEY_ID and BACKUP_S3_SECRET in the environment.
+B2) with BACKUP_S3_ENDPOINT, BACKUP_S3_KEY_ID and BACKUP_S3_SECRET in the environment. The GitHub
+workflow `backup` runs this.
 
 The lake (equity.lake_sync) is only ever read: nothing here writes to it or deletes from it.
+Its downloads are billed: --max-gb stops a run before it reads more than that, and a run that was
+stopped goes on without reading again what the vault already holds. --shard 2/4 takes a quarter of
+the sources, so four machines can share the work.
 A restore writes to a new local folder, never to the lake.
 
 In the vault, per source (a top-level folder of the lake):
@@ -28,7 +32,7 @@ failed and keeps its last manifest.
 Kept versions (KEEP_DAYS): every manifest of the last 30 days, and the newest one older than that,
 so any day of the last 30 can be put back. The newest manifest of a source is never pruned, however
 old: a source that vanished from the lake is reported and stays in the vault until a person
-removes it. Only one run or prune may use a vault at a time.
+removes it. Only one run or prune may use a source's vault folder at a time.
 """
 
 from __future__ import annotations
@@ -40,9 +44,11 @@ import json
 import os
 import re
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
+import uuid
 import xml.etree.ElementTree as ET
 from collections.abc import Callable, Iterable
 from concurrent.futures import ThreadPoolExecutor
@@ -57,7 +63,7 @@ KEEP_DAYS = 30
 # The search index can be rebuilt from the lake and locks lapse: left out unless named.
 REBUILDABLE = ("_search_index", "_locks")
 TRIES = 3  # reads of a source that keeps changing
-WORKERS = 8
+WORKERS = 24
 BIG = 200_000_000  # files over this are copied one at a time: each is held in memory
 STAMP = "%Y-%m-%dT%H%M%SZ"
 MANIFEST = re.compile(r"\d{4}-\d\d-\d\dT\d{6}Z\.json")
@@ -70,6 +76,10 @@ Tags = dict[str, tuple[int, str]]  # key: (size, the lake's eTag, which changes 
 
 class BackupError(RuntimeError):
     """A copy that is missing, damaged or cannot be told apart from a good one."""
+
+
+class LimitError(BackupError):
+    """The run has read as much of the lake as it may."""
 
 
 class Vault(Protocol):
@@ -102,7 +112,7 @@ class FolderVault:
     def put(self, key: str, data: bytes) -> None:
         dest = self.root / key
         dest.parent.mkdir(parents=True, exist_ok=True)
-        tmp = dest.with_name(dest.name + ".tmp")
+        tmp = dest.with_name(f"{dest.name}.{uuid.uuid4().hex}.tmp")
         tmp.write_bytes(data)
         tmp.replace(dest)
 
@@ -261,6 +271,8 @@ class Manifest:
 
 @dataclass
 class Report:
+    max_bytes: int | None = None
+    read_bytes: int = 0  # downloaded from the lake, which bills them
     copied: int = 0
     copied_bytes: int = 0
     unchanged: list[str] = field(default_factory=list)
@@ -268,17 +280,26 @@ class Report:
     failed: dict[str, str] = field(default_factory=dict)
     vanished: list[str] = field(default_factory=list)  # in the vault, no longer in the lake
     lost_files: dict[str, int] = field(default_factory=dict)  # files gone since the last manifest
+    left: list[str] = field(default_factory=list)  # not reached before max_bytes
+    lock: threading.Lock = field(default_factory=threading.Lock)
+
+    def reading(self, size: int) -> None:
+        """Count a download before it starts."""
+        with self.lock:
+            if self.max_bytes is not None and self.read_bytes + size > self.max_bytes:
+                raise LimitError(f"the limit of {self.max_bytes:,} bytes read is reached")
+            self.read_bytes += size
 
 
 def lake_files(store: Store, source: str) -> Tags:
     """Every stored file of a source, by path inside it."""
     out: Tags = {}
     todo = [""]
-    while todo:
-        at = todo.pop()
-        files, dirs = store.list_tags(f"{source}/{at}")
-        out.update({at + name: meta for name, meta in files.items()})
-        todo += [f"{at}{d}/" for d in dirs]
+    with ThreadPoolExecutor(WORKERS) as pool:
+        while todo:
+            found = list(pool.map(lambda at: (at, *store.list_tags(f"{source}/{at}")), todo))
+            out.update({at + n: meta for at, files, _ in found for n, meta in files.items()})
+            todo = [f"{at}{d}/" for at, _, dirs in found for d in dirs]
     return out
 
 
@@ -333,23 +354,44 @@ def save_source(store: Store, vault: Vault, source: str, now: datetime, report: 
             report.unchanged.append(source)
             return
         have = vault.files(f"{source}/objects/")
+        # What the vault holds, by content: a file it has (from a run that stopped, or another
+        # file with the same bytes) is not downloaded again.
+        held = {(size, md5): key.rpartition("/")[2] for key, (size, md5) in have.items() if md5}
 
-        def copy(path: str, have: Listing = have, listing: Tags = listing) -> Entry:
+        def copy(
+            path: str,
+            have: Listing = have,
+            held: dict[tuple[int, str], str] = held,
+            listing: Tags = listing,
+        ) -> Entry:
+            size, tag = listing[path]
+            if MD5.fullmatch(tag) and (size, tag) in held:
+                return Entry(path, size, tag, held[size, tag], tag)
+            report.reading(size)
             data = store.download(f"{source}/{path}")
             f = Entry(path, len(data), _md5(data), _sha256(data), listing[path][1])
             key = f"{source}/objects/{f.sha256}"
             if have.get(key, (-1, None))[0] != f.size or have[key][1] not in (None, f.md5):
                 vault.put(key, data)
-                report.copied += 1
-                report.copied_bytes += f.size
+                with report.lock:
+                    report.copied += 1
+                    report.copied_bytes += f.size
             return f
 
+        first: dict[tuple[int, str], str] = {}  # of files with the same bytes, one is downloaded
+        for p in todo:
+            if MD5.fullmatch(listing[p][1]):
+                first.setdefault(listing[p], p)
+        twins = [p for p in todo if first.get(listing[p], p) != p]
+        todo = sorted(set(todo) - set(twins))
         small = [p for p in todo if listing[p][0] <= BIG]
         gone = False
         try:
             with ThreadPoolExecutor(WORKERS) as pool:
                 done = list(pool.map(copy, small))
             done += [copy(p) for p in todo if listing[p][0] > BIG]
+            held |= {(f.size, f.md5): f.sha256 for f in done}
+            done += [copy(p) for p in twins]  # held now, unless its twin changed as it was read
         except urllib.error.HTTPError as exc:
             if exc.code not in (400, 404):  # Supabase answers 400 for a file that is not there
                 raise
@@ -385,27 +427,39 @@ def save_source(store: Store, vault: Vault, source: str, now: datetime, report: 
     raise BackupError(f"the source kept changing over {TRIES} reads")
 
 
+def in_shard(source: str, shard: tuple[int, int]) -> bool:
+    part, of = shard
+    return int(_sha256(source.encode())[:8], 16) % of == part - 1
+
+
 def lake_sources(store: Store) -> list[str]:
     return sorted(store.list_dir("")[1])
 
 
 def run(
     store: Store, vault: Vault, now: datetime, only: Iterable[str] | None = None,
-    log: Callable[[str], None] = print,
+    log: Callable[[str], None] = print, shard: tuple[int, int] = (1, 1),
+    max_bytes: int | None = None,
 ) -> Report:  # fmt: skip
-    """Copy what is new or changed. One source's failure does not stop the others."""
-    report = Report()
+    """Copy what is new or changed. One source's failure does not stop the others; reaching
+    max_bytes does."""
+    report = Report(max_bytes=max_bytes)
     names = lake_sources(store)
     if not names:
         raise BackupError("the lake lists no sources: nothing was copied")
     wanted = sorted(set(only)) if only else [s for s in names if s not in REBUILDABLE]
     if absent := [s for s in wanted if s not in names]:
         raise BackupError(f"not in the lake: {' '.join(absent)}")
+    wanted = [s for s in wanted if in_shard(s, shard)]
     if not only:
         report.vanished = [s for s in vault.folders() if s not in names]
-    for s in wanted:
+    for n, s in enumerate(wanted):
         try:
             save_source(store, vault, s, now, report)
+        except LimitError as exc:
+            report.left = wanted[n:]
+            log(f"stopped: {exc}")
+            break
         except (BackupError, OSError) as exc:
             report.failed[s] = f"{type(exc).__name__}: {exc}"
             log(f"{s}: not saved ({report.failed[s]})")
@@ -485,6 +539,20 @@ def prunable(vault: Vault, source: str, now: datetime, keep_days: int = KEEP_DAY
     return [f"{source}/manifests/{s}.json" for s in drop] + sorted(spare)
 
 
+def region_of(endpoint: str) -> str:
+    """The region a signature names: in B2's and Amazon's host names (s3.us-west-004....), 'auto'
+    for R2."""
+    m = re.match(r"https://s3\.([a-z0-9-]+)\.", endpoint)
+    return m.group(1) if m else "auto"
+
+
+def _shard(text: str) -> tuple[int, int]:
+    part, of = (int(x) for x in text.split("/"))
+    if not 1 <= part <= of:
+        raise ValueError(text)
+    return part, of
+
+
 def open_vault(where: str) -> Vault:
     if where.startswith("s3://"):
         env = {k: os.environ.get(k, "") for k in ("BACKUP_S3_ENDPOINT", "BACKUP_S3_KEY_ID",
@@ -493,7 +561,7 @@ def open_vault(where: str) -> Vault:
             raise BackupError(f"set {', '.join(unset)}")
         return S3Vault(env["BACKUP_S3_ENDPOINT"], where.removeprefix("s3://").strip("/"),
                        env["BACKUP_S3_KEY_ID"], env["BACKUP_S3_SECRET"],
-                       os.environ.get("BACKUP_S3_REGION") or "auto")  # fmt: skip
+                       region_of(env["BACKUP_S3_ENDPOINT"]))  # fmt: skip
     return FolderVault(Path(where))
 
 
@@ -519,6 +587,9 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--vault", required=name != "plan", help="a folder, or s3://<bucket>")
         if name in ("plan", "run", "verify", "prune"):
             p.add_argument("--only", nargs="*", help="limit to these source ids")
+        if name == "run":
+            p.add_argument("--shard", type=_shard, default=(1, 1), help="e.g. 2/4")
+            p.add_argument("--max-gb", type=float, help="stop before reading more than this")
         if name == "verify":
             p.add_argument(
                 "--read", action="store_true", help="read every object, not only list it"
@@ -542,14 +613,18 @@ def main(argv: list[str] | None = None) -> int:
                 print(json.dumps(plan(store, vault, args.only)))
                 return 0
             assert vault is not None
-            r = run(store, vault, now, args.only)
+            limit = None if args.max_gb is None else int(args.max_gb * 1e9)
+            r = run(store, vault, now, args.only, shard=args.shard, max_bytes=limit)
+            print(f"read {r.read_bytes:,} bytes of the lake")
             print(f"copied {r.copied} files, {r.copied_bytes:,} bytes; saved {len(r.saved)}, "
                   f"unchanged {len(r.unchanged)}, failed {len(r.failed)}")  # fmt: skip
             for s, n in r.lost_files.items():
                 print(f"{s}: {n} files are gone since the last copy (kept for {KEEP_DAYS} days)")
             for s in r.vanished:
                 print(f"{s}: no longer in the lake (its last copy is kept)")
-            return 1 if r.failed else 0
+            if r.left:
+                print(f"{len(r.left)} sources left for another run: the read limit is reached")
+            return 1 if r.failed or r.left else 0
         assert vault is not None
         if args.cmd == "restore":
             m = restore(vault, args.source, args.to, args.on)

@@ -304,3 +304,38 @@ def test_a_file_sent_in_pieces_is_not_read_again(lake: Lake, tmp_path: Path) -> 
     tag[0] = ""  # no eTag at all: read each time, and found the same
     assert backup.run(s, vault, DAY + timedelta(days=3)).unchanged == [SRC]
     assert [u for m, u, _ in lake.calls if m == "GET"]
+
+
+def test_a_run_stops_at_its_read_limit_and_goes_on_without_reading_twice(
+    lake: Lake, tmp_path: Path
+) -> None:
+    vault = FolderVault(tmp_path / "v")
+    lake.objects[f"{SRC}/party/00001.parquet"] = b"PAR1 two"  # the same bytes as another file
+    total = sum(len(v) for v in of(lake).values())
+    lake.objects["zz.made_up.liens/party/0.parquet"] = b"later"
+    r = backup.run(store(lake), vault, DAY, max_bytes=20, log=lambda _: None)
+    assert r.left == [SRC, "zz.made_up.liens"] and r.saved == [] and r.read_bytes <= 20
+    first = {u for m, u, _ in lake.calls if m == "GET"}
+    assert not all("/party/0000" in u for u in first)
+    lake.calls.clear()
+    # The two files with the same bytes are read once.
+    r = backup.run(store(lake), vault, DAY, max_bytes=total + 5 - len(b"PAR1 two") - r.read_bytes)
+    assert r.saved == [SRC, "zz.made_up.liens"] and r.left == []
+    assert first and not first & {u for m, u, _ in lake.calls if m == "GET"}
+    backup.restore(vault, SRC, tmp_path / "back")
+    assert files(tmp_path / "back") == of(lake)
+
+
+def test_shards_share_every_source_once(lake: Lake, tmp_path: Path) -> None:
+    vault = FolderVault(tmp_path / "v")
+    names = {f"xx.county{n}.liens" for n in range(20)} | {SRC}
+    lake.objects |= {f"{n}/a.parquet": n.encode() for n in names}
+    saved = [backup.run(store(lake), vault, DAY, shard=(k, 4)).saved for k in (1, 2, 3, 4)]
+    assert all(saved) and sorted(s for part in saved for s in part) == sorted(names)
+    with pytest.raises(ValueError, match="5/4"):
+        backup._shard("5/4")
+
+
+def test_the_region_is_read_from_the_endpoint() -> None:
+    assert backup.region_of("https://s3.us-west-004.backblazeb2.com") == "us-west-004"
+    assert backup.region_of("https://abc.r2.cloudflarestorage.com") == "auto"
