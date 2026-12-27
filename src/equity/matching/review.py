@@ -111,15 +111,16 @@ WITH q AS (
 ), d AS (
     SELECT DISTINCT party_id, raw_name, split_part(addr_key, '|', 1) AS line1, zip5,
            instrument_uid, source_id, doc_type, recorded_on, principal_amount, released
-    FROM debtors
+    FROM debtors WHERE party_id IN (SELECT debtor_party_id FROM q)
 ), o AS (
     SELECT DISTINCT party_id, parcel_uid, raw_name, split_part(mail_key, '|', 1) AS mail_line1,
            mail_zip, split_part(situs_key, '|', 1) AS situs_line1, situs_zip
-    FROM owners
+    FROM owners WHERE party_id IN (SELECT owner_party_id FROM q)
 ), same_name AS (
     SELECT name_key, zip, count(DISTINCT party_id) AS n FROM (
         SELECT name_key, mail_zip AS zip, party_id FROM owners WHERE mail_zip IS NOT NULL
         UNION SELECT name_key, situs_zip, party_id FROM owners WHERE situs_zip IS NOT NULL)
+    WHERE name_key IN (SELECT key FROM q)
     GROUP BY ALL
 )
 SELECT q.debtor_party_id, d.raw_name AS debtor_name, d.line1 AS debtor_line1,

@@ -306,3 +306,35 @@ def test_registry_names_meet_with_and_or_ampersand(tmp_path: Path) -> None:
     assert q("SELECT parcel_uid, sos_id FROM 'OUT/owner_companies.parquet'") == [("p1", "B1")]
     assert q("SELECT debtor_party_id, sos_id, rule_id FROM 'OUT/debtor_companies.parquet'") == [
         ("d1", "B1", "org_name_registry_loose")]  # fmt: skip
+
+
+def test_a_name_listed_many_times_reaches_each_parcel_once(tmp_path: Path) -> None:
+    """A registry with one row per business location lists a utility 725 times in Florida:
+    every entry is kept, but the debtor's parcels are not repeated for each."""
+    lk = tmp_path / "lake"
+    d, o, r = lk / "s.debts", lk / "s.parcels", lk / "s.sos"
+    org = {"party_kind": "org", "org_name_norm": "CITY POWER", "address_id": None}
+    _write(d / "party" / "0.parquet", [{"party_id": "d1", "raw_name": "CITY POWER LLC", **org}])
+    _write(d / "instrument_party" / "0.parquet",
+           [{"instrument_uid": "i1", "party_id": "d1", "role": "debtor"}])  # fmt: skip
+    _write(d / "instrument" / "0.parquet", [
+        {"instrument_uid": "i1", "source_id": "s.debts", "doc_type": "TAX_LIEN_STATE",
+         "recorded_on": "2025-01-01", "principal_amount": 1.0}])  # fmt: skip
+    _write(o / "party" / "0.parquet", [{"party_id": "o1", "raw_name": "CITY POWER LLC", **org}])
+    lots = ["p1", "p2"]
+    _write(o / "owner_snapshot" / "0.parquet",
+           [{"parcel_uid": p, "party_id": "o1"} for p in lots])  # fmt: skip
+    _write(o / "parcel" / "0.parquet",
+           [{"parcel_uid": p, "situs_address_id": None} for p in lots])  # fmt: skip
+    _write(r / "business" / "0.parquet", [
+        {"sos_id": f"B{n}", "name": "City Power, LLC", "status": "Active"}
+        for n in (1, 2, 3)])  # fmt: skip
+    out = tmp_path / "out"
+    run(lk, out, ["s.debts"], ["s.parcels"], registry_sources=["s.sos"])
+    con = duckdb.connect()
+    q = lambda sql: con.execute(sql.replace("OUT", out.as_posix())).fetchall()  # noqa: E731
+    assert q("SELECT parcel_uid, sos_id FROM 'OUT/debtor_company_parcels.parquet' "
+             "ORDER BY ALL") == [("p1", "B1"), ("p2", "B1")]  # fmt: skip
+    assert q("SELECT sos_id, ambiguous FROM 'OUT/debtor_companies.parquet' ORDER BY 1") == [
+        ("B1", True), ("B2", True), ("B3", True)]  # fmt: skip
+    assert q("SELECT count(*) FROM 'OUT/owner_companies.parquet'") == [(6,)]
