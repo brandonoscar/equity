@@ -1,0 +1,41 @@
+{
+ "rows": [
+  {
+   "amount_due": "104,843",
+   "business_name": "TESTOWNER 8870DA CORP",
+   "listed": "2026-09-30",
+   "section": "Active Businesses"
+  },
+  {
+   "amount_due": "63,777",
+   "business_name": "TESTOWNER 63DA1C LTD",
+   "listed": "2026-09-30",
+   "section": "Active Businesses"
+  },
+  {
+   "amount_due": "13,695",
+   "business_name": "TESTOWNER 872079 LLC",
+   "listed": "2026-09-30",
+   "section": "Active Businesses"
+  },
+  {
+   "amount_due": "10,840",
+   "business_name": "TESTOWNER 745652 LLC",
+   "listed": "2026-09-30",
+   "section": "Active Businesses"
+  },
+  {
+   "amount_due": "9,068",
+   "business_name": "TESTOWNER 7ACBB2",
+   "listed": "2026-09-30",
+   "section": "Active Businesses"
+  },
+  {
+   "amount_due": "6,897",
+   "business_name": "TESTOWNER A73167 INC",
+   "listed": "2026-09-30",
+   "section": "Active Businesses"
+  }
+ ],
+ "url": "https://juneau.org/wp-content/uploads/2026/09/20260930-Publication.pdf"
+}

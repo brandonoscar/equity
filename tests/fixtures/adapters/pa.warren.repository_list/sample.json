@@ -1,0 +1,257 @@
+{
+ "rows": [
+  {
+   "district": "03",
+   "map_number": "CY-347-276500-000",
+   "minimum_bid": "250.00",
+   "owner": "TESTOWNER EFA1ED",
+   "printed_on": "2026-10-02",
+   "property_desc": "TESTOWNER 55A584",
+   "year_exposed": "2014"
+  },
+  {
+   "district": "04",
+   "map_number": "WN-544-521700-000",
+   "minimum_bid": "250.00",
+   "owner": "TESTOWNER D494A3 CO",
+   "printed_on": "2026-10-02",
+   "property_desc": "TESTOWNER 422D36",
+   "year_exposed": "1996"
+  },
+  {
+   "district": "04",
+   "map_number": "WN-544-564900-000",
+   "minimum_bid": "250.00",
+   "owner": "TESTOWNER D494A3 CO",
+   "printed_on": "2026-10-02",
+   "property_desc": "TESTOWNER 96AFF7",
+   "year_exposed": "1996"
+  },
+  {
+   "district": "15",
+   "map_number": "WN-254-582500-000",
+   "minimum_bid": "250.00",
+   "owner": "TESTOWNER 6ED414 LLC",
+   "printed_on": "2026-10-02",
+   "property_desc": "TESTOWNER B0B3FB",
+   "year_exposed": "2017"
+  },
+  {
+   "district": "15",
+   "map_number": "WN-254-941700-003",
+   "minimum_bid": "250.00",
+   "owner": "TESTOWNER 708AC1",
+   "printed_on": "2026-10-02",
+   "property_desc": "TESTOWNER D42A78",
+   "year_exposed": "2021"
+  },
+  {
+   "district": "18",
+   "map_number": "SH-355-762400-000",
+   "minimum_bid": "250.00",
+   "owner": "TESTOWNER E36A9E",
+   "printed_on": "2026-10-02",
+   "property_desc": "TESTOWNER 7B174C",
+   "year_exposed": "2018"
+  },
+  {
+   "district": "22",
+   "map_number": "TD-271-928900-000",
+   "minimum_bid": "250.00",
+   "owner": "TESTOWNER B8BFB7",
+   "printed_on": "2026-10-02",
+   "property_desc": "TESTOWNER 28BE2C",
+   "year_exposed": "2021"
+  },
+  {
+   "district": "29",
+   "map_number": "WN-573-715900-000",
+   "minimum_bid": "250.00",
+   "owner": "TESTOWNER EA2254",
+   "printed_on": "2026-10-02",
+   "property_desc": "TESTOWNER 702D3F",
+   "year_exposed": "2024"
+  },
+  {
+   "district": "31",
+   "map_number": "WN-575-432300-000",
+   "minimum_bid": "250.00",
+   "owner": "TESTOWNER 973D6C",
+   "printed_on": "2026-10-02",
+   "property_desc": "TESTOWNER AECAA5",
+   "year_exposed": "2017"
+  },
+  {
+   "district": "32",
+   "map_number": "WN-574-573900-000",
+   "minimum_bid": "250.00",
+   "owner": "TESTOWNER 03023B",
+   "printed_on": "2026-10-02",
+   "property_desc": "TESTOWNER 2EC846",
+   "year_exposed": "2023"
+  },
+  {
+   "district": "01",
+   "map_number": "YV-009-154300-001",
+   "minimum_bid": "250.00",
+   "owner": "TESTOWNER F5011B",
+   "printed_on": "2026-10-02",
+   "property_desc": "TESTOWNER 203815",
+   "year_exposed": "2019"
+  },
+  {
+   "district": "02",
+   "map_number": "SH-002-614900-008",
+   "minimum_bid": "250.00",
+   "owner": "TESTOWNER 9353CA",
+   "printed_on": "2026-10-02",
+   "property_desc": "TESTOWNER 0DB85C",
+   "year_exposed": "2019"
+  },
+  {
+   "district": "07",
+   "map_number": "CY-008-942000-001",
+   "minimum_bid": "250.00",
+   "owner": "TESTOWNER E60334",
+   "printed_on": "2026-10-02",
+   "property_desc": "TESTOWNER F25083",
+   "year_exposed": "2021"
+  },
+  {
+   "district": "09",
+   "map_number": "YV-003-294720-001",
+   "minimum_bid": "250.00",
+   "owner": "TESTOWNER F0652F",
+   "printed_on": "2026-10-02",
+   "property_desc": "TESTOWNER D73269",
+   "year_exposed": "2021"
+  },
+  {
+   "district": "10",
+   "map_number": "YV-001-848930-001",
+   "minimum_bid": "250.00",
+   "owner": "TESTOWNER 734695",
+   "printed_on": "2026-10-02",
+   "property_desc": "TESTOWNER 04E642",
+   "year_exposed": "2017"
+  },
+  {
+   "district": "11",
+   "map_number": "WN-005-688800-002",
+   "minimum_bid": "250.00",
+   "owner": "TESTOWNER F00EA1",
+   "printed_on": "2026-10-02",
+   "property_desc": "TESTOWNER 79D692",
+   "year_exposed": "2022"
+  },
+  {
+   "district": "14",
+   "map_number": "WN-892-180000-001",
+   "minimum_bid": "250.00",
+   "owner": "TESTOWNER 614CE4",
+   "printed_on": "2026-10-02",
+   "property_desc": "TESTOWNER 948882",
+   "year_exposed": "2019"
+  },
+  {
+   "district": "16",
+   "map_number": "YV-005-498110-001",
+   "minimum_bid": "250.00",
+   "owner": "TESTOWNER 838547",
+   "printed_on": "2026-10-02",
+   "property_desc": "TESTOWNER D193F8",
+   "year_exposed": "2024"
+  },
+  {
+   "district": "18",
+   "map_number": "SH-355-843700-012",
+   "minimum_bid": "250.00",
+   "owner": "TESTOWNER 530F7E",
+   "printed_on": "2026-10-02",
+   "property_desc": "TESTOWNER C4C2F7",
+   "year_exposed": "2022"
+  },
+  {
+   "district": "20",
+   "map_number": "CY-008-239000-001",
+   "minimum_bid": "250.00",
+   "owner": "TESTOWNER CA2521",
+   "printed_on": "2026-10-02",
+   "property_desc": "TESTOWNER 0012D5",
+   "year_exposed": "2023"
+  },
+  {
+   "district": "07",
+   "map_number": "CY-009-917100-001",
+   "minimum_bid": "500.00",
+   "owner": "TESTOWNER 51EBCD",
+   "printed_on": "2026-10-02",
+   "property_desc": "TESTOWNER C62E8F",
+   "year_exposed": "2025"
+  },
+  {
+   "district": "16",
+   "map_number": "YV-729-294000-003",
+   "minimum_bid": "500.00",
+   "owner": "TESTOWNER 48B95E",
+   "printed_on": "2026-10-02",
+   "property_desc": "TESTOWNER CAA984",
+   "year_exposed": "2025"
+  },
+  {
+   "district": "03",
+   "map_number": "CY-347-281400-000",
+   "minimum_bid": "1,895.78",
+   "owner": "TESTOWNER 58DE19",
+   "printed_on": "2026-10-02",
+   "property_desc": "TESTOWNER 999890",
+   "year_exposed": "2026"
+  },
+  {
+   "district": "29",
+   "map_number": "WN-576-915400-000",
+   "minimum_bid": "1,156.00",
+   "owner": "TESTOWNER A47248",
+   "printed_on": "2026-10-02",
+   "property_desc": "TESTOWNER A45319",
+   "year_exposed": "2026"
+  },
+  {
+   "district": "32",
+   "map_number": "WN-499-632600-000",
+   "minimum_bid": "1,032.00",
+   "owner": "TESTOWNER B6CC23",
+   "printed_on": "2026-10-02",
+   "property_desc": "TESTOWNER 772D7F",
+   "year_exposed": "2026"
+  },
+  {
+   "district": "34",
+   "map_number": "WN-587-529660-000",
+   "minimum_bid": "964.00",
+   "owner": "TESTOWNER D034A3 LLC",
+   "printed_on": "2026-10-02",
+   "property_desc": "TESTOWNER 5E3A8F",
+   "year_exposed": "2026"
+  },
+  {
+   "district": "34",
+   "map_number": "WN-587-537750-000",
+   "minimum_bid": "964.00",
+   "owner": "TESTOWNER D034A3 LLC",
+   "printed_on": "2026-10-02",
+   "property_desc": "TESTOWNER 3F5C37",
+   "year_exposed": "2026"
+  },
+  {
+   "district": "02",
+   "map_number": "SH-002-619000-002",
+   "minimum_bid": "874.00",
+   "owner": "TESTOWNER 03D07F",
+   "printed_on": "2026-10-02",
+   "property_desc": "TESTOWNER CDB012",
+   "year_exposed": "2026"
+  }
+ ],
+ "url": "https://www.warrencountypa.gov/DocumentCenter/View/2752/Repository-List-with-Information-and-Bid-Form-as-of-12082026"
+}

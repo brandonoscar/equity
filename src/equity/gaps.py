@@ -40,6 +40,8 @@ from equity.adapters.computer_arts import PLATFORM as COMPUTER_ARTS_PLATFORM
 from equity.adapters.cott_esearch import PLATFORM as COTT_ESEARCH_PLATFORM
 from equity.adapters.duprocess import PLATFORM as DUPROCESS_PLATFORM
 from equity.adapters.dutchess_clerk import PLATFORM as DUTCHESS_PLATFORM
+from equity.adapters.eagleweb_liber import PLATFORM as EAGLEWEB_LIBER_PLATFORM
+from equity.adapters.eagleweb_list import PLATFORM as EAGLEWEB_LIST_PLATFORM
 from equity.adapters.edoctec_records import PLATFORM as EDOCTEC_PLATFORM
 from equity.adapters.edoctec_webforms import PLATFORM as EDOCTEC_WEBFORMS_PLATFORM
 from equity.adapters.fl.volusia_or import PLATFORM as VOLUSIA_PLATFORM
@@ -149,6 +151,7 @@ INSTRUMENT_SOURCES = _LISTED + tuple(
         BIS_NAMEPICK_PLATFORM,
         MTCOUNTY_WEBX_PLATFORM,
         BIS_DAVIDSON_PLATFORM,
+        EAGLEWEB_LIBER_PLATFORM,
         CCS_ASP_PLATFORM,
         BURLINGTON_PLATFORM,
         DUTCHESS_PLATFORM,
@@ -159,6 +162,7 @@ INSTRUMENT_SOURCES = _LISTED + tuple(
         COGOV_PLATFORM,
         EDOCTEC_WEBFORMS_PLATFORM,
         CLERKTRACK_PLATFORM,
+        EAGLEWEB_LIST_PLATFORM,
         WA_ARCHIVES_PLATFORM,
         CDS_PUBLIC_INQUIRY_PLATFORM,
     )

@@ -1,0 +1,23 @@
+{
+ "rows": [
+  {
+   "address": "5630 TEST ST",
+   "amount": "2,224.93",
+   "owner": "TESTOWNER 70D2E4",
+   "parcel": "011800140000"
+  },
+  {
+   "address": "1924 TEST ST",
+   "amount": "1,351.63",
+   "owner": "TESTOWNER 7A0156",
+   "parcel": "011900200000"
+  },
+  {
+   "address": "472 TEST ST",
+   "amount": "1,179.28",
+   "owner": "TESTOWNER 5F96C8 LLC",
+   "parcel": "012700020000"
+  }
+ ],
+ "url": "https://www.henrycountyohio.gov/DocumentCenter/View/3445/Henry-County-Delinquent-Real-Estate-Tax-List-PDF"
+}

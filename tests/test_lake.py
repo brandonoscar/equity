@@ -285,6 +285,16 @@ def test_a_source_held_for_the_owner_is_not_hosted() -> None:
     assert held not in lake.match_run_sources() and held not in lake.parcel_sources()
 
 
+def test_a_run_may_name_a_source_before_it_is_registered(
+        monkeypatch: pytest.MonkeyPatch) -> None:  # fmt: skip
+    """Main wired two Ohio lists into a run ahead of their registration (#329)."""
+    from equity.matching.resolve import STATES
+
+    monkeypatch.setitem(STATES["OH-COUNTIES"], "writs", ["oh.nowhere.not_registered"])
+    assert "oh.nowhere.not_registered" not in lake.match_run_sources()
+    assert "oh.nowhere.not_registered" not in lake.parcel_sources()
+
+
 def test_plan_orders_by_priority() -> None:
     order = lake.plan(["zz.x.parcels", "fl.statewide.parcels", "wv.statewide.parcels",
                        "ga.fulton.parcels"])  # fmt: skip

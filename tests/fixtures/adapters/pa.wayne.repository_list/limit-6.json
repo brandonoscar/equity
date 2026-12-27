@@ -1,0 +1,53 @@
+{
+ "rows": [
+  {
+   "control_number": "000083",
+   "listed_on": "2026-12-23",
+   "owner": "TESTOWNER E33A86",
+   "sale_number": "2016-0016",
+   "sale_price": "$549.00",
+   "tax_map": "01-0-0040-0028"
+  },
+  {
+   "control_number": "002284",
+   "listed_on": "2026-12-23",
+   "owner": "TESTOWNER 8BEC9C",
+   "sale_number": "2015-0051",
+   "sale_price": "$547.22",
+   "tax_map": "05-0-0001-0192"
+  },
+  {
+   "control_number": "002334",
+   "listed_on": "2026-12-23",
+   "owner": "TESTOWNER 5836EB",
+   "sale_number": "2014-0071",
+   "sale_price": "$599.00",
+   "tax_map": "05-0-0001-0283"
+  },
+  {
+   "control_number": "002361",
+   "listed_on": "2026-12-23",
+   "owner": "TESTOWNER 5836EB",
+   "sale_number": "2014-0073",
+   "sale_price": "$599.00",
+   "tax_map": "05-0-0001-0331"
+  },
+  {
+   "control_number": "002394",
+   "listed_on": "2026-12-23",
+   "owner": "TESTOWNER 6EC425",
+   "sale_number": "2019-0053",
+   "sale_price": "$545.35",
+   "tax_map": "05-0-0001-0401"
+  },
+  {
+   "control_number": "059143",
+   "listed_on": "2026-12-23",
+   "owner": "TESTOWNER 519AB5",
+   "sale_number": "1996-0051",
+   "sale_price": "$919.95",
+   "tax_map": "05-0-0002-0039"
+  }
+ ],
+ "url": "https://taxservices.waynecountypa.gov/SaleLists/RepositorySaleList"
+}

@@ -39,6 +39,7 @@ Config keys (see config/states/README.md):
            plain form the statewide layer or the county's tax lists use)
   value_basis: what the source's value fields mean (free text, recorded in source terms)
   assessment_valid_from: tax_year_jan1 | prior_july1
+  mail_form: line_csz when fields.mail_full prints 'LINE, CITY ST ZIP'
   parcel_id_prefix: text put before every parcel id (town code for town-unique ids)
 
 The last recorded document (deed) of a parcel:
@@ -382,8 +383,9 @@ class StateConfig:
     # line_city_zip = 'NUMBER STREET SUFFIX CITY ZIP' with no commas (Ohio's statewide view).
     # line_city_state_zip = the same with a state before the ZIP (Ohio auditors' joined layers).
     situs_form: str | None = None
-    # How a one-string, comma-less mail_full is laid out: line_city_state_zip, or gap =
-    # 'STREET   CITY ST ZIP', a run of 2+ spaces between the street and the city (McKean PA).
+    # How a one-string, comma-less mail_full is laid out: line_city_state_zip; gap =
+    # 'STREET   CITY ST ZIP', a run of 2+ spaces between the street and the city (McKean PA);
+    # or line_csz = 'LINE, CITY ST ZIP' (one comma before the city, none before the state).
     mail_form: str | None = None
     # Situs lines that are the source's word for no address ('UNASSIGNED'): not an address.
     skip_situs: frozenset[str] = frozenset()
@@ -582,7 +584,7 @@ def load_config(path: Path) -> StateConfig:
         paginate=bool(data.get("paginate", True)),
         base_filter=data.get("filter"),
         situs_form=data.get("situs_form"),
-        mail_form=data.get("mail_form"),
+        mail_form=_mail_form(path.name, data.get("mail_form")),
         skip_situs=frozenset(str(s).upper() for s in data.get("skip_situs", [])),
         deed_ref_pattern=data.get("deed_ref_pattern"),
         deed_number_pattern=number_pattern,
@@ -609,6 +611,12 @@ def _lender_listing(name: str, spec: Any) -> LenderListing | None:
         return lender_listing(spec)
     except ValueError as exc:
         raise StateConfigError(f"{name}: lender_listing {exc}") from exc
+
+
+def _mail_form(name: str, form: str | None) -> str | None:
+    if form not in (None, "line_csz", "line_city_state_zip", "gap"):
+        raise StateConfigError(f"{name}: mail_form must be line_csz, line_city_state_zip or gap")
+    return form
 
 
 def _check_location(name: str, data: Mapping[str, Any]) -> None:
@@ -1527,6 +1535,12 @@ class StateParcelAdapter(ArcGISCountyAdapter):
                 line, city, st, zip5 = parse_line_city_state_zip(full)
             elif city is None and self.config.mail_form == "gap":
                 line, city, st, zip5 = parse_gap_address(str(raw))
+            if zip5 is None and self.config.mail_form == "line_csz" and "," in full:
+                street, tail = full.rsplit(",", 1)
+                city, st, zip5 = parse_city_state_zip(tail)
+                line = " ".join((street if zip5 else full).split())
+                if zip5 is None:
+                    city = st = None
             lines = [line]
         if not (lines or city or zip5):
             return None

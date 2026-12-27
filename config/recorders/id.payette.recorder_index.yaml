@@ -1,0 +1,196 @@
+# Payette County, ID: county recorder index on Computer Arts' Recorded Documents site, the same
+# product as Washington County ID (https://documentsearch.payettecounty.org:444/Recording_New/).
+# Read by the generic adapter src/equity/adapters/computer_arts.py (platform: computer_arts).
+#
+# Drafted on 2026-12-23 from the document types of 14,000 listed documents (21 windows of about
+# six weeks, 2016-12 to 2026-09); the site lists only filter groups, not its types, so a type
+# not yet seen loads as OTHER. The site prints each type with its filter group (- MTGS, - DEEDS,
+# - MISC), kept as printed.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party direction, read from sampled live detail pages (names never kept): deeds of trust run
+#    from people to organizations (borrower/lender, 5 of 5); assignments from the lender to an
+#    organization; abstracts and satisfactions of judgment from the creditor to the debtor (4 of
+#    4 each); reconveyances, lien releases, lis pendens and substitutions keep other/other;
+#  - JUDGMENT and RENEWED JUDGMENT stay COURT_ORDER (6 of 8 sampled name an organization on the
+#    grantor side and a person on the grantee side); which recorded documents are judgment liens in Idaho is not settled here, so there is no
+#    judgment_filings.yaml entry;
+#  - CLAIM/NOTICE OF LIEN and LIEN name mixed claimants and stay OTHER;
+#  - LIEN/INDIGENT BENEFITS (a county lien for indigent medical care) is excluded as medical, as
+#    in id.washington; a debt the owner may want back.
+#  - exclude_codes: vital, family, guardianship, will, medical and military records are dropped
+#    before anything is stored (data minimization).
+# The site is slow (about 4 s a document page, about 28 documents a recording day), so its plan
+# is loaded newest day first (data/lake/<source_id>/_plan.json).
+platform: computer_arts
+source_id: id.payette.recorder_index
+name: "Payette County ID recorder index (Computer Arts Recorded Documents)"
+state: ID
+county_name: Payette
+county_fips: "16075"
+base_url: https://documentsearch.payettecounty.org:444/Recording_New/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names are indexed after recording;
+# a built day is not re-read).
+index_lag_days: 14
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://documentsearch.payettecounty.org:444/Recording_New/Home/Instructions
+  summary: "Payette County's Recorded Documents site shows no disclaimer or terms; its Search Instructions page explains the fields and has no clause on automated access, robots, scraping or bulk download. No login, no CAPTCHA. robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  quote: "(No disclaimer or terms page: the search opens directly. The footer reads \"© 2026 - Computer Arts, Inc.\")"
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form posts and disclaimer click-throughs (no login, no CAPTCHA); 2026-12-09: informational-use terms are not a bar when nothing forbids automation"
+codes:
+  "ABSTRACT OF JUDGMENT - MISC": {name: "ABSTRACT OF JUDGMENT - MISC", doc_type: ABSTRACT_OF_JUDGMENT, grantors: creditor, grantees: debtor}
+  "AFFIDAV/CORRECT/LEGAL DESCRIP -MISC": {name: "AFFIDAV/CORRECT/LEGAL DESCRIP -MISC", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAV/POSTING/SVC BY MAIL - MTGS": {name: "AFFIDAV/POSTING/SVC BY MAIL - MTGS", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT - MISC": {name: "AFFIDAVIT - MISC", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF AFFIXATION - MISC": {name: "AFFIDAVIT OF AFFIXATION - MISC", doc_type: AFFIDAVIT_OF_AFFIXATION, grantors: other, grantees: other}
+  "AFFIDAVIT OF CERTIFIED MAIL - MTGS": {name: "AFFIDAVIT OF CERTIFIED MAIL - MTGS", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF COMPLIANCE - MISC": {name: "AFFIDAVIT OF COMPLIANCE - MISC", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF CORRECTION - MISC": {name: "AFFIDAVIT OF CORRECTION - MISC", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF HEIRSHIP - MISC": {name: "AFFIDAVIT OF HEIRSHIP - MISC", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF MAILING - MTGS": {name: "AFFIDAVIT OF MAILING - MTGS", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF POSTING - MTGS": {name: "AFFIDAVIT OF POSTING - MTGS", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF PUBLICATION - MTGS": {name: "AFFIDAVIT OF PUBLICATION - MTGS", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF SERVICE BY MAIL - MTGS": {name: "AFFIDAVIT OF SERVICE BY MAIL - MTGS", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT/LIEU OF ADMINISTRA - MISC": {name: "AFFIDAVIT/LIEU OF ADMINISTRA - MISC", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT/POSTING & SERVICE - MTGS": {name: "AFFIDAVIT/POSTING & SERVICE - MTGS", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT/SURVIVING SPOUSE - MISC": {name: "AFFIDAVIT/SURVIVING SPOUSE - MISC", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AGREEMENT - MISC": {name: "AGREEMENT - MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDED EASEMENT - MISC": {name: "AMENDED EASEMENT - MISC", doc_type: EASEMENT, grantors: other, grantees: other}
+  "AMENDED JUDGMENT - MISC": {name: "AMENDED JUDGMENT - MISC", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "AMENDMENT OIL & GAS LEASE - MISC": {name: "AMENDMENT OIL & GAS LEASE - MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDMENT UCC FIX.FILING - MTGS": {name: "AMENDMENT UCC FIX.FILING - MTGS", doc_type: OTHER, grantors: other, grantees: other}
+  "APPOINTMENT OF TRUSTEE - MTGS": {name: "APPOINTMENT OF TRUSTEE - MTGS", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other, ref: substitutes_trustee}
+  "APPOINTMENT/SUCCESSOR TRUSTEE- MTGS": {name: "APPOINTMENT/SUCCESSOR TRUSTEE- MTGS", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other, ref: substitutes_trustee}
+  "ASSIGN. OF OIL & GAS LEASE - MISC": {name: "ASSIGN. OF OIL & GAS LEASE - MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT - MISC": {name: "ASSIGNMENT - MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT - MTGS": {name: "ASSIGNMENT - MTGS", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "ASSIGNMENT OF CONTRACT - MISC": {name: "ASSIGNMENT OF CONTRACT - MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT OF DEED OF TRUST - MTGS": {name: "ASSIGNMENT OF DEED OF TRUST - MTGS", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "ASSIGNMENT OF LEASES/RENTS - MTGS": {name: "ASSIGNMENT OF LEASES/RENTS - MTGS", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT OF MORTGAGE - MTGS": {name: "ASSIGNMENT OF MORTGAGE - MTGS", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "ASSUMPTION AGREEMENT - MTGS": {name: "ASSUMPTION AGREEMENT - MTGS", doc_type: OTHER, grantors: other, grantees: other}
+  "BARGAIN & SALE DEED - DEEDS": {name: "BARGAIN & SALE DEED - DEEDS", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "CCR/PROTECTIVE COVENANTS - MISC": {name: "CCR/PROTECTIVE COVENANTS - MISC", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "CERTIFICATE OF SALE - MISC": {name: "CERTIFICATE OF SALE - MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATION OF TRUST - MISC": {name: "CERTIFICATION OF TRUST - MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "CLAIM/NOTICE OF LIEN - MISC": {name: "CLAIM/NOTICE OF LIEN - MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "COMMISSIONERS MINUTES": {name: "COMMISSIONERS MINUTES", doc_type: OTHER, grantors: other, grantees: other}
+  "COMMUNITY PROPERTY AGREEMENT- DEEDS": {name: "COMMUNITY PROPERTY AGREEMENT- DEEDS", doc_type: OTHER, grantors: other, grantees: other}
+  "CONTINUATION/UCC FIXT/FILING - MTGS": {name: "CONTINUATION/UCC FIXT/FILING - MTGS", doc_type: OTHER, grantors: other, grantees: other}
+  "CORNER PERPETUATION - MISC": {name: "CORNER PERPETUATION - MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "CORPORATE DEED - DEEDS": {name: "CORPORATE DEED - DEEDS", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "CORRECT/ASSIGN. DEED OF TRUST- MTGS": {name: "CORRECT/ASSIGN. DEED OF TRUST- MTGS", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "CORRECT/COMM PROP AGREEMENT - DEEDS": {name: "CORRECT/COMM PROP AGREEMENT - DEEDS", doc_type: OTHER, grantors: other, grantees: other}
+  "CORRECTED DEED - DEEDS": {name: "CORRECTED DEED - DEEDS", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "CORRECTED DEED OF TRUST - MTGS": {name: "CORRECTED DEED OF TRUST - MTGS", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "CORRECTED EASEMENT - MISC": {name: "CORRECTED EASEMENT - MISC", doc_type: EASEMENT, grantors: other, grantees: other}
+  "CORRECTED MORTGAGE - MTGS": {name: "CORRECTED MORTGAGE - MTGS", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "CORRECTED PERSONAL REPR DEED- DEEDS": {name: "CORRECTED PERSONAL REPR DEED- DEEDS", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "CORRECTED QUITCLAIM DEED - DEEDS": {name: "CORRECTED QUITCLAIM DEED - DEEDS", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "CORRECTED WARRANTY DEED - DEEDS": {name: "CORRECTED WARRANTY DEED - DEEDS", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "CORRECTION TO TDR - MISC": {name: "CORRECTION TO TDR - MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "DECLARATION OF HOMESTEAD - MISC": {name: "DECLARATION OF HOMESTEAD - MISC", doc_type: HOMESTEAD_DECLARATION, grantors: other, grantees: other}
+  "DECREE - MISC": {name: "DECREE - MISC", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "DECREE VEST ESTA SURVIV SPOUSE-MISC": {name: "DECREE VEST ESTA SURVIV SPOUSE-MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - DEEDS": {name: "DEED - DEEDS", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED IN LIEU OF FORECLOSURE - DEEDS": {name: "DEED IN LIEU OF FORECLOSURE - DEEDS", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED OF RECONVEYANCE - MTGS": {name: "DEED OF RECONVEYANCE - MTGS", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "DEED OF TRUST - MTGS": {name: "DEED OF TRUST - MTGS", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "DEED/TRST/ASSIGN/RENTS-FIX/FIL-MTGS": {name: "DEED/TRST/ASSIGN/RENTS-FIX/FIL-MTGS", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "DEED/TRUST & FIXTURE FILING - MTGS": {name: "DEED/TRUST & FIXTURE FILING - MTGS", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "DEVOLUTION ON DEATH AGREEMENT- MISC": {name: "DEVOLUTION ON DEATH AGREEMENT- MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "DURABLE POWER OF ATTORNEY - MISC": {name: "DURABLE POWER OF ATTORNEY - MISC", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "EASEMENT - MISC": {name: "EASEMENT - MISC", doc_type: EASEMENT, grantors: other, grantees: other}
+  "ESTOPPEL AFFIDAVIT - MISC": {name: "ESTOPPEL AFFIDAVIT - MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "FAMILY TRUST AGREEMENT - MISC": {name: "FAMILY TRUST AGREEMENT - MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "FEDERAL TAX LIEN - MISC": {name: "FEDERAL TAX LIEN - MISC", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}
+  "IRRIG DIST DEL ASSESSMENT - MISC": {name: "IRRIG DIST DEL ASSESSMENT - MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "JUDGMENT - MISC": {name: "JUDGMENT - MISC", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "LEASE - MISC": {name: "LEASE - MISC", doc_type: LEASE, grantors: other, grantees: other}
+  "LETTERS OF ADMINIST. & OATH - MISC": {name: "LETTERS OF ADMINIST. & OATH - MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "LETTERS TESTAMENTARY - MISC": {name: "LETTERS TESTAMENTARY - MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN - MISC": {name: "LIEN - MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN EXTENSION - MISC": {name: "LIEN EXTENSION - MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "LIFE ESTATE DEED - DEEDS": {name: "LIFE ESTATE DEED - DEEDS", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "LIMITED POWER OF ATTORNEY - MISC": {name: "LIMITED POWER OF ATTORNEY - MISC", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "LIS PENDENS - MISC": {name: "LIS PENDENS - MISC", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "MECHANIC/MATERIALMEN'S LIEN - MISC": {name: "MECHANIC/MATERIALMEN'S LIEN - MISC", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
+  "MEMORANDUM - MISC": {name: "MEMORANDUM - MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "MEMORANDUM/ OIL & GAS LEASE - MISC": {name: "MEMORANDUM/ OIL & GAS LEASE - MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "MINERAL DEED - DEEDS": {name: "MINERAL DEED - DEEDS", doc_type: OTHER, grantors: other, grantees: other}
+  "MISCELLANEOUS TRANSACTION - MISC": {name: "MISCELLANEOUS TRANSACTION - MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "MODIFICATION AGREEMENT - MTGS": {name: "MODIFICATION AGREEMENT - MTGS", doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}
+  "MODIFICATION OF MORTGAGE - MTGS": {name: "MODIFICATION OF MORTGAGE - MTGS", doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}
+  "MODIFICATION/DEED OF TRUST - MTGS": {name: "MODIFICATION/DEED OF TRUST - MTGS", doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}
+  "MORTGAGE & FIXTURE FILING - MTGS": {name: "MORTGAGE & FIXTURE FILING - MTGS", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "MORTGAGE - MTGS": {name: "MORTGAGE - MTGS", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "NOTICE - MISC": {name: "NOTICE - MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF DEFAULT - MTGS": {name: "NOTICE OF DEFAULT - MTGS", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
+  "NOTICE OF LEVY - MISC": {name: "NOTICE OF LEVY - MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF TRUSTEE'S SALE - MTGS": {name: "NOTICE OF TRUSTEE'S SALE - MTGS", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
+  "OATH - MISC": {name: "OATH - MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "OIL & GAS LEASE - MISC": {name: "OIL & GAS LEASE - MISC", doc_type: LEASE, grantors: other, grantees: other}
+  "ORDER - MISC": {name: "ORDER - MISC", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "ORDER OF RESTITUTION - MISC": {name: "ORDER OF RESTITUTION - MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "ORDER/JUDG.DECREE FORECLOSE - MISC": {name: "ORDER/JUDG.DECREE FORECLOSE - MISC", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "ORDINANCE - MISC": {name: "ORDINANCE - MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL DEED OF RECONVEYANCE - MTGS": {name: "PARTIAL DEED OF RECONVEYANCE - MTGS", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PARTIAL RELEASE OF LIEN - MISC": {name: "PARTIAL RELEASE OF LIEN - MISC", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PARTIAL SATISF OF JUDGMENT - MISC": {name: "PARTIAL SATISF OF JUDGMENT - MISC", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PARTIAL SATISFACT MORTGAGE - MTGS": {name: "PARTIAL SATISFACT MORTGAGE - MTGS", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PERMISSIVE LICENSE - MISC": {name: "PERMISSIVE LICENSE - MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "PERSONAL REPRESENTATIVE DEED -DEEDS": {name: "PERSONAL REPRESENTATIVE DEED -DEEDS", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "POWER OF ATTORNEY - MISC": {name: "POWER OF ATTORNEY - MISC", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "QUITCLAIM DEED - DEEDS": {name: "QUITCLAIM DEED - DEEDS", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "RECONVEY/REL W/O WAIVER/DEBT- MTGS": {name: "RECONVEY/REL W/O WAIVER/DEBT- MTGS", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RECORD OF SURVEY": {name: "RECORD OF SURVEY", doc_type: OTHER, grantors: other, grantees: other}
+  "RECORD OF TAX NUMBERS - MISC": {name: "RECORD OF TAX NUMBERS - MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "REDEMPTION CERTIFICATE - MISC": {name: "REDEMPTION CERTIFICATE - MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "REDEMPTION DEED - DEEDS": {name: "REDEMPTION DEED - DEEDS", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "REGISTRATION OF TRUST - MISC": {name: "REGISTRATION OF TRUST - MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE - MISC": {name: "RELEASE - MISC", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RELEASE OF FEDERAL TAX LIEN - MISC": {name: "RELEASE OF FEDERAL TAX LIEN - MISC", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: us_government}
+  "RELEASE OF LIEN - MISC": {name: "RELEASE OF LIEN - MISC", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RELEASE OF LIS PENDENS - MISC": {name: "RELEASE OF LIS PENDENS - MISC", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RELEASE OF OIL & GAS LEASE - MISC": {name: "RELEASE OF OIL & GAS LEASE - MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "RENEWED JUDGMENT - MISC": {name: "RENEWED JUDGMENT - MISC", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "REQUEST FOR NOTICE - MISC": {name: "REQUEST FOR NOTICE - MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "RESCISSION OF DEFAULT - MTGS": {name: "RESCISSION OF DEFAULT - MTGS", doc_type: OTHER, grantors: other, grantees: other}
+  "RESCISSION OF RECONVEYANCE - MTGS": {name: "RESCISSION OF RECONVEYANCE - MTGS", doc_type: OTHER, grantors: other, grantees: other}
+  "RESCISSION/DECLAR/MFG HM REAL- MISC": {name: "RESCISSION/DECLAR/MFG HM REAL- MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "RESIGNATION OF TRUSTEE - MTGS": {name: "RESIGNATION OF TRUSTEE - MTGS", doc_type: OTHER, grantors: other, grantees: other}
+  "REVOCATION OF POWER OF ATTY - MISC": {name: "REVOCATION OF POWER OF ATTY - MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "REVOCATION OF TRUST - MISC": {name: "REVOCATION OF TRUST - MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "RIGHT OF WAY - MISC": {name: "RIGHT OF WAY - MISC", doc_type: EASEMENT, grantors: other, grantees: other}
+  "SATISFACTION OF JUDGMENT - MISC": {name: "SATISFACTION OF JUDGMENT - MISC", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  "SATISFACTION OF LIEN - MISC": {name: "SATISFACTION OF LIEN - MISC", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "SATISFACTION OF MORTGAGE - MTGS": {name: "SATISFACTION OF MORTGAGE - MTGS", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "SHERIFF'S DEED - DEEDS": {name: "SHERIFF'S DEED - DEEDS", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "SPECIAL POWER OF ATTORNEY - MISC": {name: "SPECIAL POWER OF ATTORNEY - MISC", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "STMNT/DECLARE MAN. HOME REAL - MISC": {name: "STMNT/DECLARE MAN. HOME REAL - MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "SUBDIVISION PLAT": {name: "SUBDIVISION PLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "SUBORDINATION AGREEMENT - MTGS": {name: "SUBORDINATION AGREEMENT - MTGS", doc_type: SUBORDINATION, grantors: other, grantees: other}
+  "SUBS/TRUSTEE & FULL RECONVEY - MTGS": {name: "SUBS/TRUSTEE & FULL RECONVEY - MTGS", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "SUBSTITUTION OF TRUSTEE - MTGS": {name: "SUBSTITUTION OF TRUSTEE - MTGS", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other, ref: substitutes_trustee}
+  "TAX DEED - DEEDS": {name: "TAX DEED - DEEDS", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "TDR AGREEMENT - MISC": {name: "TDR AGREEMENT - MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "TERM. UCC FILING - MTGS": {name: "TERM. UCC FILING - MTGS", doc_type: OTHER, grantors: other, grantees: other}
+  "TRUSTEES DEED - DEEDS": {name: "TRUSTEES DEED - DEEDS", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "UCC AMENDED - MTGS": {name: "UCC AMENDED - MTGS", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC CONTINUED - MTGS": {name: "UCC CONTINUED - MTGS", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC FIXTURE FILING - MTGS": {name: "UCC FIXTURE FILING - MTGS", doc_type: OTHER, grantors: other, grantees: other}
+  "WARRANTY DEED - DEEDS": {name: "WARRANTY DEED - DEEDS", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "WRIT OF EXECUTION - MISC": {name: "WRIT OF EXECUTION - MISC", doc_type: EXECUTION, grantors: other, grantees: other}
+exclude_codes:
+  "CERTIFICATE OF DEATH - MISC": "CERTIFICATE OF DEATH - MISC"
+  "DECREE OF DIVORCE - MISC": "DECREE OF DIVORCE - MISC"
+  "LETTERS/CONSERVATORSHIP - MISC": "LETTERS/CONSERVATORSHIP - MISC"
+  "LIEN/INDIGENT BENEFITS - MISC": "LIEN/INDIGENT BENEFITS - MISC"
+  "MARRIAGE LICENSE - MISC": "MARRIAGE LICENSE - MISC"
+  "MILITARY DISCHARGE - MISC": "MILITARY DISCHARGE - MISC"
+  "WILL - MISC": "WILL - MISC"

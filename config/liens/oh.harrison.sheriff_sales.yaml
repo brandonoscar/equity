@@ -1,0 +1,57 @@
+source_id: oh.harrison.sheriff_sales
+state: OH
+county_fips: "39067"   # Harrison County OH (Cadiz)
+# Harrison County OH Sheriff's Office 'Property for sale' lists: one PDF per year (2017 to
+# 2026 read here), a line per property offered at a sheriff's sale under a foreclosure or a
+# treasurer's tax foreclosure: plaintiff, owner, address, city, zip, appraisal date (or 'Tax
+# Sale'), appraised amount (for a tax sale the minimum bid), first and second sale date,
+# amount of sale and disposition (Sold, Withdrawn, Cancelled, No Bid). The current year's file
+# is edited as sales are held. No case number or parcel is printed: a sale is keyed by its
+# first sale date, address and appraised amount, and the matcher finds the property by address.
+# One EXECUTION per line, dated by the first sale date, the owner as debtor (', ET AL' cut),
+# the plaintiff as creditor, the amount of sale as consideration. Lines with no sale date
+# (withdrawn before one was set) are skipped, as are two whose printed year is a slip (2028
+# and 2029 in the 2025 and 2026 lists). Not read: 2016 (other column order, before the data
+# window but for days) and 2027 (a new layout, one line on 2026-12-23).
+# Each line is also a forced_sale. Debt kind: foreclosure.
+api: pdf
+url: https://www.harrisoncountyohio.gov/sheriff-sales
+link_from:
+  page: https://www.harrisoncountyohio.gov/sheriff-sales
+  # 95522 is the 2017 list, kept on the site vendor's file host
+  pattern: '(?:[Ss]ale(?:%20|[ -])|/3/media/)(20(?:1[89]|2[0-6])|95522)\.pdf$'
+  all: true
+header: No.
+# The columns move by up to 30 points between years, 'Vs' over the owner column of others, so
+# plaintiff, 'Vs' and owner are read as one caption.
+pdf_columns:
+  names: [caption_raw, address, city, zip, appraised_on, appraised, sale_date, second_date, price, disposition]
+  cuts: [285, 360, 430, 463, 505, 550, 600, 640, 690]
+  require: {caption_raw: '(?i)\bvs\b', sale_date: '^\d{1,2}/\d{1,2}/\d{4}$'}
+regex_fields: {caption: {field: caption_raw, pattern: '^(?:\d{1,2}\s+)?(.*)$'}}
+caption_field: caption
+skip_rows: {sale_date: '/20(28|29)$'}
+us_dates: [sale_date, second_date, appraised_on]
+date_field: sale_date
+uid: [sale_date, address, appraised]
+doc_type: EXECUTION
+doc_type_raw: Harrison County OH sheriff's sale
+consideration: price
+forced_sale:
+  sale_type: other
+  date: sale_date
+  status: {field: disposition, map: {'sold|third party': held, 'withdrawn': cancelled, 'cancel': cancelled, 'no bid': held}, default: unknown}
+parties:
+  - role: debtor
+    name: caption_defendant
+    cut_at: [" ET AL", " ET  AL", " ET   AL", " Et Al", " et al", ", ET"]
+    address: {line1: address, city: city, state_const: OH, zip: zip}
+  - role: creditor
+    name: caption_plaintiff
+extra_pii: [caption_raw, caption, address]
+terms:
+  url: https://www.harrisoncountyohio.gov/sheriff-sales
+  summary: "Harrison County OH Sheriff's Office lists, free text PDFs linked from the county's Sheriff Sales page, no login, token, CAPTCHA or fee. No terms of use, licence or copying limit was found (the page and its footer, which says only '(c) 2026 Harrison County Ohio', read 2026-12-23 before any download). robots.txt allows all but search, calendar, meeting and query-string pages."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

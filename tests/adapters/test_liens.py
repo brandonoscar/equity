@@ -1090,6 +1090,22 @@ def test_pin_rewrites_apply_in_turn(tmp_path: Path) -> None:
     ]
 
 
+def test_pin_rewrite_steps_run_in_order(tmp_path: Path) -> None:
+    steps = [
+        {"pattern": "^(\\d\\d)(?=\\D)", "replace": "0\\1"},
+        {"pattern": "_(\\d)\\.", "replace": "_00\\1."},
+        {"pattern": "^(\\w+)_(\\w)_(\\d+)\\.(\\d+)$", "replace": "018\\1\\2\\3\\4"},
+    ]
+    cfg = _cfg(tmp_path, api="xlsx", url="https://f.test/l.xlsx", portal=None, dataset=None,
+               county_fips="47035", state="TN", released_on=None, listed_on="listed",
+               date_field="listed", uid="pin",
+               parcel={"kind": "pin", "field": "pin", "county_fips": "47035", "rewrite": steps},
+               parties=[{"role": "debtor", "name": "owner"}])  # fmt: skip
+    book = _xlsx([["Pin", "Owner"], ["77M_L_6.00", "A SMITH PROPERTIES LLC"]])
+    out = _rows_of(lien_adapter_for(load_lien_config(cfg)), {"l.xlsx": book})
+    assert [r["parcel_uid"] for t, r in out if t == "instrument_parcel"] == ["47035-018077ML00600"]
+
+
 def test_links_resolve_against_the_page_base_href(tmp_path: Path) -> None:
     cfg = _cfg(tmp_path, api="xlsx", url="https://c.test/p/d/index.php", portal=None,
                dataset=None, county_fips="13067", state="GA", released_on=None,
@@ -2726,3 +2742,26 @@ def test_pdf_costs_keeps_only_lines_that_add_up(monkeypatch: pytest.MonkeyPatch)
         ["file", "id", "parcel", "address", "amount"],
         ["s1", "HLTH-2022-000001", "782305131024", "12 TEST ST", "1485.00"],
     ]
+
+
+@pytest.mark.parametrize(
+    ("source", "row", "uids"),
+    [
+        # the same key as the county's own parcel layer; made-up numbers
+        ("oh.guernsey.delinquent_taxes", {"property_number": "99-0001234.500"},
+         ["39059-990001234500"]),
+        ("oh.guernsey.delinquent_taxes", {"property_number": "99-0012"}, [None]),
+        ("oh.marion.sheriff_sales", {"parcel": "99-000123.4500", "parcel_2": "990001234600"},
+         ["39101-99-000123.4500", "39101-99-000123.4600", None, None]),
+        ("tn.montgomery.tax_sale_results", {"map_parcel": "099Z A 001.00"},
+         ["47125-063099ZA00100"]),
+        ("tn.chattanooga.delinquent_tax_suit_2024", {"map_parcel": "999Z Z 016"},
+         ["47065-033999ZZ01600"]),
+    ],
+)  # fmt: skip
+def test_list_parcel_numbers_use_the_parcel_layers_key(
+    source: str, row: dict[str, str], uids: list[str | None]
+) -> None:
+    path = Path(__file__).parents[2] / "config" / "liens" / f"{source}.yaml"
+    adapter = lien_adapter_for(load_lien_config(path))()
+    assert [uid for uid, _ in adapter._parcels(row)] == uids

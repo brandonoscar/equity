@@ -728,16 +728,18 @@ EXTRA_SOURCES = ("wv.statewide.delinquent", "ny.nyc.acris.real", "ny.nyc.dof.con
 def match_run_sources() -> set[str]:
     """Every source a match run reads (equity.matching.resolve STATES, courts and writs
     included), so a source wired into a run is built by the hosted loader without being listed
-    by hand. Left out: court RSS feeds, which config/refresh polls in append mode, and a source
-    whose config says `enabled: false`, which waits for an owner ruling and plans nothing."""
-    from equity.adapters.registry import by_source_id
+    by hand. Left out: court RSS feeds, which config/refresh polls in append mode, a source
+    whose config says `enabled: false`, which waits for an owner ruling and plans nothing, and
+    a source a run names before it is registered, which nothing here can build yet."""
+    from equity.adapters.registry import REGISTRY
     from equity.matching.resolve import STATES, state_sources
 
     found = {s for state, spec in STATES.items()
              for s in [*state_sources(state), *(spec.get("courts") or []),
                        *(spec.get("writs") or [])]}  # fmt: skip
-    return {s for s in found if not s.endswith(".rss")
-            and getattr(getattr(by_source_id(s)(), "config", None), "enabled", True)}  # fmt: skip
+    return {c.source_id for c in REGISTRY
+            if c.source_id in found and not c.source_id.endswith(".rss")
+            and getattr(getattr(c(), "config", None), "enabled", True)}  # fmt: skip
 
 
 # Config-driven families the hosted loader also builds: recorded sales and transfers
