@@ -177,7 +177,8 @@ def _recorder(lake: Path) -> None:
     _write(r / "instrument_parcel" / "0.parquet",
            [{"instrument_uid": u, "parcel_uid": lot} for u, *_, lot in docs])  # fmt: skip
     names = {"smith": "JOHN A SMITH", "smith2": "SMITH JOHN A", "old": "OLD OWNER CORP",
-             "doe": "JANE DOE", "jones": "MARY JONES"}  # fmt: skip
+             "doe": "JANE DOE", "jones": "MARY JONES", "bank": "TESTLENDER SAVINGS BANK",
+             "bank2": "OTHERLENDER MORTGAGE CORP", "bank3": "DTLENDER TRUST CO"}  # fmt: skip
     _write(r / "party" / "0.parquet", [
         {"party_id": k, "raw_name": v, "party_kind": "unknown", "org_name_norm": None,
          "address_id": None} for k, v in names.items()])  # fmt: skip
@@ -186,7 +187,11 @@ def _recorder(lake: Path) -> None:
              ("m_self", "smith", "borrower"), ("m_partial", "smith", "borrower"),
              ("s_same", "smith2", "borrower"), ("s_other", "doe", "borrower"),
              ("p_rel", "smith", "borrower"), ("d_sale", "smith", "grantee"),
-             ("d_self", "smith2", "grantee"), ("m_far", "jones", "borrower")]  # fmt: skip
+             ("d_self", "smith2", "grantee"), ("m_far", "jones", "borrower"),
+             # release_links: the payoff's releasing party is the mortgage's lender
+             ("m_payoff", "bank", "lender"), ("s_same", "bank", "lender"),
+             ("m_open", "bank2", "lender"), ("m_ref", "bank2", "lender"),
+             ("m_self", "bank2", "lender"), ("m_partial", "bank2", "lender")]  # fmt: skip
     _write(
         r / "instrument_party" / "0.parquet",
         [{"instrument_uid": u, "party_id": p, "role": role} for u, p, role in roles],
@@ -413,7 +418,10 @@ def test_a_deed_of_trust_is_a_mortgage(lake: Path, tmp_path: Path) -> None:
     )
     _write(r / "instrument_party" / "1.parquet", [
         {"instrument_uid": u, "party_id": "smith", "role": "borrower"}
-        for u in ("dt_paid", "rel_dt", "dt_open")])  # fmt: skip
+        for u in ("dt_paid", "rel_dt", "dt_open")]
+        # release_links: the release is by the deed of trust's lender
+        + [{"instrument_uid": u, "party_id": "bank3", "role": "lender"}
+           for u in ("dt_paid", "rel_dt")])  # fmt: skip
     out = tmp_path / "out"
     run(lake, out, ["zz.debts"], ["zz.parcels"], ["zz.recorder"])
     got = _lien_status(out)

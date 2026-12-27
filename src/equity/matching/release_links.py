@@ -38,6 +38,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from collections.abc import Iterable
+from typing import Any
 
 import duckdb
 
@@ -267,6 +268,61 @@ def link(con: duckdb.DuckDBPyConnection) -> None:
         con.executemany("INSERT INTO rl_link VALUES (?, ?, ?, ?, ?, ?)", rows)
 
 
+def connect() -> duckdb.DuckDBPyConnection:
+    """An in-memory connection with the matcher's name_key and name_words macros."""
+    from equity.matching.resolve import STOP
+
+    con = duckdb.connect()
+    stop = ", ".join(f"'{w}'" for w in STOP)
+    con.execute(f"""
+        CREATE MACRO name_key(n) AS array_to_string(list_sort(list_distinct(list_filter(
+            string_split(trim(regexp_replace(upper(coalesce(n, '')), '[^A-Z0-9]+', ' ', 'g')), ' '),
+            lambda w: length(w) >= 1 AND w NOT IN ({stop})))), ' ');
+        CREATE MACRO name_words(k) AS CASE WHEN k = '' THEN 0 ELSE len(string_split(k, ' ')) END;
+    """)
+    return con
+
+
+def for_lot(
+    mortgages: list[tuple[str, Any]],
+    releases: list[tuple[str, Any]],
+    names: list[tuple[str, str, str]],
+    assignees: list[tuple[str, str]],
+    cited: list[tuple[str, str]],
+) -> dict[str, tuple[str, str | None, str, int, int]]:
+    """link() on one lot's documents, from printed names: mortgages and releases as
+    (uid, recorded_on); names as (uid, role, raw name) with role borrower or lender;
+    assignees as (mortgage uid, raw name); cited as (mortgage uid, release uid). Returns
+    {mortgage uid: (status, release_uid, basis, candidates, releases)}."""
+    con = connect()
+    con.execute(
+        "CREATE TABLE rl_docs (instrument_uid VARCHAR, lot_uid VARCHAR, "
+        "doc_type VARCHAR, recorded_on DATE)"
+    )
+    con.execute("CREATE TABLE raw_names (instrument_uid VARCHAR, role VARCHAR, n VARCHAR)")
+    con.execute("CREATE TABLE raw_assignee (mortgage_uid VARCHAR, n VARCHAR)")
+    con.execute("CREATE TABLE rl_cited (mortgage_uid VARCHAR, release_uid VARCHAR)")
+    rows = [(u, "LOT", "MORTGAGE", on) for u, on in mortgages if on is not None]
+    rows += [(u, "LOT", "RELEASE", on) for u, on in releases if on is not None]
+    for table, data, marks in (
+        ("rl_docs", rows, 4),
+        ("raw_names", names, 3),
+        ("raw_assignee", assignees, 2),
+        ("rl_cited", cited, 2),
+    ):
+        if data:
+            sql = f"INSERT INTO {table} VALUES ({', '.join('?' * marks)})"  # noqa: S608 - fixed names
+            con.executemany(sql, data)
+    con.execute("""
+        CREATE TABLE rl_names AS SELECT DISTINCT instrument_uid, role, name_key(n) AS k
+        FROM raw_names WHERE name_words(name_key(n)) >= 2;
+        CREATE TABLE rl_assignee AS SELECT DISTINCT mortgage_uid, name_key(n) AS k
+        FROM raw_assignee WHERE name_words(name_key(n)) >= 2;""")
+    link(con)
+    return {str(r[0]): (str(r[1]), r[2], str(r[3]), int(r[4]), int(r[5]))
+            for r in con.execute("SELECT * FROM rl_link").fetchall()}  # fmt: skip
+
+
 # --- The New York test: releases that cite their mortgage, with the citation hidden ----------
 
 NY_TEST_SQL = """
@@ -328,16 +384,7 @@ def ny_test(lake: str, since: str = "2016-01-01") -> dict[str, int]:
     """Score today's rule and this module on releases that cite their mortgage, citation
     hidden. lake: a folder holding ny.nyc.acris.real's instrument, instrument_ref,
     instrument_parcel, instrument_party and party parts."""
-    from equity.matching.resolve import STOP
-
-    con = duckdb.connect()
-    stop = ", ".join(f"'{w}'" for w in STOP)
-    con.execute(f"""
-        CREATE MACRO name_key(n) AS array_to_string(list_sort(list_distinct(list_filter(
-            string_split(trim(regexp_replace(upper(coalesce(n, '')), '[^A-Z0-9]+', ' ', 'g')), ' '),
-            lambda w: length(w) >= 1 AND w NOT IN ({stop})))), ' ');
-        CREATE MACRO name_words(k) AS CASE WHEN k = '' THEN 0 ELSE len(string_split(k, ' ')) END;
-    """)
+    con = connect()
     con.execute(NY_TEST_SQL.format(lake=lake, since=since))
     link(con)
 

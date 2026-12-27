@@ -261,6 +261,70 @@ def _assignment_chains(
         ]  # fmt: skip
 
 
+# Roles that name a release's or mortgage's lender side, read by release_links.
+RELEASE_LENDER_ROLES = ("lender", "creditor")
+
+
+def _party_releases(
+    con: duckdb.DuckDBPyConnection,
+    docs: list[dict[str, Any]],
+    parcel: str,
+    as_of: date | None = None,
+) -> None:
+    """Releases on the parcel that cite nothing, tied to its mortgages by the weekly match's
+    own rule (equity.matching.release_links), so the stack and the match agree. Each mortgage
+    gets release_link: None when no such release could pay it, else status released_parties
+    (the records leave no other reading; `released` is set) or one_of_n (a release pays one
+    of `candidates` mortgages, which one is unknown: it stays unreleased), the release_uid
+    when only one release can pay it, basis (lender, assignee, mers, doubt) and the group's
+    release count. With as_of, only releases recorded on or before it."""
+    from equity.matching import release_links
+
+    mtgs = [d for d in docs if d["doc_type"] in MORTGAGES]
+    for d in mtgs:
+        d["release_link"] = None
+    if not mtgs:
+        return
+    cut = "" if as_of is None else "AND i.recorded_on <= ?"
+    rels = _rows(con, f"""
+        SELECT i.source_id, i.instrument_uid, i.recorded_on
+        FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
+        WHERE x.parcel_uid = ? AND i.doc_type = 'RELEASE' {cut}""",  # noqa: S608
+        [parcel] if as_of is None else [parcel, as_of])  # fmt: skip
+    if not rels:
+        return
+    uids = [d["instrument_uid"] for d in mtgs] + [r["instrument_uid"] for r in rels]
+    cited = _rows(con, f"""
+        SELECT DISTINCT to_uid, from_uid FROM instrument_refs WHERE ref_type = 'releases'
+          AND (to_uid IN {_in(uids)} OR from_uid IN {_in(uids)})""", [])  # noqa: S608  # fmt: skip
+    roles = _rows(con, f"""
+        SELECT source_id, instrument_uid, party_id, role FROM {_doc_table(con)}
+        WHERE role IN {_in(("borrower", *RELEASE_LENDER_ROLES))}
+          AND instrument_uid IN {_in(uids)}""", [])  # noqa: S608  # fmt: skip
+    who = names_by_party(con, {(r["source_id"], r["party_id"]) for r in roles})
+    names = [(r["instrument_uid"], "borrower" if r["role"] == "borrower" else "lender",
+              who[(r["source_id"], r["party_id"])])
+             for r in roles if (r["source_id"], r["party_id"]) in who]  # fmt: skip
+    assignees = [(d["instrument_uid"], n) for d in mtgs
+                 for a in d.get("assignments", []) for n in a["assignees"]]  # fmt: skip
+    links = release_links.for_lot(
+        [(d["instrument_uid"], d["recorded_on"]) for d in mtgs],
+        [(r["instrument_uid"], r["recorded_on"]) for r in rels],
+        names,
+        assignees,
+        [(str(c["to_uid"]), str(c["from_uid"])) for c in cited],
+    )
+    for d in mtgs:
+        got = links.get(d["instrument_uid"])
+        if got is None:
+            continue
+        status, release, basis, candidates, releases = got
+        d["release_link"] = {"status": status, "release_uid": release, "basis": basis,
+                             "candidates": candidates, "releases": releases}  # fmt: skip
+        if status == "released_parties":
+            d["released"] = True
+
+
 # Full releases only: a partial release does not release the document on a date.
 AS_OF_RELEASE_REFS = ("releases", "satisfies_judgment")
 # With as_of: each encumbrance's release facts. A release counts on the date only when the
@@ -339,6 +403,8 @@ def _release_and_renewal(
 
       release_status  released                  a release or satisfaction points at it, or
                                                 its raw type reads '(satisfied)'
+                      released_by_parties       a release that cites nothing pays it, by
+                                                release_links (_party_releases)
                       partial_release_recorded  only a partial release points at it (it may
                                                 free another parcel than this one)
                       no_release_linked         none does, and its source links releases to
@@ -398,7 +464,9 @@ def _release_and_renewal(
                 "recorded_on": r["to_on"]}
                for r in mine if r["ref_type"] in SUBORDINATION_REFS and r["from_uid"] == uid
                and r["to_uid"]])  # fmt: skip
-        if d["released"]:
+        if (d.get("release_link") or {}).get("status") == "released_parties":
+            d["release_status"] = "released_by_parties"
+        elif d["released"]:
             d["release_status"] = "released"
         elif d["partial_releases"]:
             d["release_status"] = "partial_release_recorded"
@@ -585,6 +653,7 @@ def priority_stack(
             d["secured_party"] = sorted(n for role, n in named if role == "grantor")
             d["debtor_side"] = sorted(n for role, n in named if role == "grantee")
     _assignment_chains(con, docs, as_of)
+    _party_releases(con, docs, parcel, as_of)
     _release_and_renewal(con, docs, as_of)
     _mortgages_between_recordings(con, docs)
     periods = chain_of_title.periods(con, [parcel])
