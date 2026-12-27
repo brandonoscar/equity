@@ -85,7 +85,11 @@ jobs:
             tables=$(echo "$spec" | jq -r '.tables | join(" ")')
             # shellcheck disable=SC2086
             uv run --locked python -m equity.lake_sync pull-parts $sources --tables $tables
+            # The stored decision log, before matching and again before the upload replaces it:
+            # a person's decisions are kept, those saved while this ran included.
+            uv run --locked python -m equity.matching.decisions join --run "$lower"
             uv run --locked python -m equity.matching.resolve --state "$state" > /dev/null
+            uv run --locked python -m equity.matching.decisions join --run "$lower"
             uv run --locked python -m equity.lake_sync push-dir "data/derived/$lower" \
               "derived/$lower"
             {
