@@ -268,3 +268,22 @@ def test_partitions_and_health() -> None:
     client = FakeSocrata({AcrisRealProperty.family.master: [_doc("2025010100001001")]})
     assert AcrisRealProperty(client).health().ok  # type: ignore[arg-type]
     assert not AcrisRealProperty(FakeSocrata({})).health().ok  # type: ignore[arg-type]
+
+
+def test_tax_lien_sale_is_a_tax_lien_with_its_holder_and_a_discharge_frees_one_lot() -> None:
+    t, d = "2019010100001010", "2021010100001011"
+    lots = [_lot(t, "3", "429", "65"), _lot(t, "3", "429", "66"), _lot(t, "3", "429", "67")]
+    p = [{"document_id": t, "party_type": "1", "name": "CITY OF NEW YORK"},
+         {"document_id": t, "party_type": "2", "name": "TESTOWNER LIEN TRUST"}]  # fmt: skip
+    rows = _rows(_fetched([_doc(t, doc_type="TLS", document_amt="0")], legals=lots, parties=p))
+    inst = next(r for k, r in rows if k == "instrument")
+    assert (inst["doc_type"], inst["doc_type_raw"]) == ("TAX_LIEN_STATE", "TLS")
+    names = {r["party_id"]: r["raw_name"] for k, r in rows if k == "party"}
+    roles = {names[r["party_id"]]: r["role"] for k, r in rows if k == "instrument_party"}
+    assert roles == {"CITY OF NEW YORK": "assignor", "TESTOWNER LIEN TRUST": "creditor"}
+    ref = [{"document_id": d, "reference_by_doc_id": t}]
+    dtl = _rows(_fetched([_doc(d, doc_type="DTL", document_amt="0")],
+                         legals=[_lot(d, "3", "429", "66")], references=ref))  # fmt: skip
+    assert next(r for k, r in dtl if k == "instrument")["doc_type"] == "PARTIAL_RELEASE"
+    r = next(r for k, r in dtl if k == "instrument_ref")
+    assert (r["ref_type"], r["scope_parcel_uid"]) == ("partial_release", "36047-6101003004290066")
