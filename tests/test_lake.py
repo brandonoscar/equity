@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from equity import lake
+from equity.adapters.registry import by_source_id
 from equity.config import doc_types
 from equity.pipeline import run_manifest
 from equity.quality.gates import invariant_violations, provenance_violations
@@ -226,8 +227,12 @@ def test_a_polled_feed_is_read_in_order_or_not_at_all(bad) -> None:  # type: ign
 
 def test_a_source_that_fails_all_over_stops(bad, monkeypatch: pytest.MonkeyPatch) -> None:  # type: ignore[no-untyped-def]
     monkeypatch.setattr(lake, "MAX_LEFT", 3)
-    error, asked, _ = bad(20, {i: ValueError("x") for i in range(1, 20, 2)})
+    odd = {i: ValueError("x") for i in range(1, 20, 2)}
+    error, asked, _ = bad(20, odd)
     assert isinstance(error, lake.PartitionsLeft) and asked == [0, 1, 2, 3, 4, 5]
+    # Not when the adapter says such failures are expected: the later parts are still read.
+    error, asked, _ = bad(20, odd, skip_errors=(ValueError,))
+    assert isinstance(error, lake.PartitionsLeft) and asked[-1] == 19
 
 
 def test_a_failed_build_is_named_with_its_reason_and_no_record(
@@ -271,6 +276,13 @@ def test_lists_saved_by_hand_are_not_hosted() -> None:
     assert {"ca.sco.unclaimed_property", "tx.comptroller.unclaimed_property"} <= by_hand
     hosted = " ".join(g["sources"] for g in lake.host_groups(Path("no-such-folder"))).split()
     assert hosted and by_hand.isdisjoint(hosted)
+
+
+def test_a_source_held_for_the_owner_is_not_hosted() -> None:
+    held = "wa.courts.superior_judgments"  # enabled: false until ruled on
+    with pytest.raises(RuntimeError, match="owner ruling pending"):
+        list(by_source_id(held)().partitions())  # type: ignore[abstract]
+    assert held not in lake.match_run_sources() and held not in lake.parcel_sources()
 
 
 def test_plan_orders_by_priority() -> None:

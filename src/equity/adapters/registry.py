@@ -29,6 +29,7 @@ from equity.adapters.ccs_asp import ccs_asp_adapters
 from equity.adapters.cds_public_inquiry import cds_public_inquiry_adapters
 from equity.adapters.clatsop_records import clatsop_records_adapters
 from equity.adapters.clerktrack import clerktrack_adapters
+from equity.adapters.co_charity_people import ColoradoCharityPeople
 from equity.adapters.co_delinquent import ColoradoDelinquentTaxpayers
 from equity.adapters.co_ucc import ColoradoUCC
 from equity.adapters.code_links import NJMunicipalCodeLinks
@@ -444,6 +445,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *FCC_ULS_ADAPTERS,  # FAAAircraftRegistry joins once a hand-saved fixture exists
     PrinceGeorgesProperty,
     NYNameHistory,
+    ColoradoCharityPeople,
     ColoradoNameChanges,
     ConnecticutNameChanges,
     HarrisJPCivilJudgments,

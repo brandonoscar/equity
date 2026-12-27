@@ -207,6 +207,8 @@ def export_source(work_db: Path, out_dir: Path) -> dict[str, int]:
 # plan: if that one loads, the site answers and only these partitions are bad; if not, it stops.
 MAX_SKIPS_IN_A_ROW = 3
 # A build with this many bad partitions stops: something is wrong with more than a few of them.
+# Failures an adapter expects (its skip_errors) do not count, or a site with many days it never
+# answers for would hide the days after them.
 MAX_LEFT = 50
 LEFT = "left.json"  # in _quality/: the partitions the last build left, and why (no messages)
 FAILED_BUILDS = "failed_builds.txt"  # in data/logs/: read by lake.yml, which fails the job
@@ -298,10 +300,11 @@ def build(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
     migrate(empty, system_clock)
     empty.close()
     left: list[dict[str, Any]] = []
-    in_a_row = 0
+    in_a_row = unexpected = 0
 
     def load(i: int) -> Exception | None:
         """Build one partition; the error of one that is left for the next build."""
+        nonlocal unexpected
         part, params = f"{i:05d}", requests[i]
         work_db = WORK / f"{source_id}-{part}.duckdb"
         _drop_db(work_db)  # left by a build killed mid-part
@@ -319,7 +322,8 @@ def build(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
             _drop_db(work_db)
             print(f"left {source_id} {part} {params}: {e}", flush=True)
             _note_left(out, left)
-            if len(left) >= MAX_LEFT:
+            unexpected += not isinstance(e, getattr(adapter, "skip_errors", ()))
+            if unexpected >= MAX_LEFT:
                 raise PartitionsLeft(f"{source_id}: {left_summary(left)}") from e
             return e
         (done_dir / f"{part}.json").write_text(
@@ -340,8 +344,6 @@ def build(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
                     "number would leave a partition unread"
                 )
             in_a_row = 0  # a finished partition between two failures: not in a row
-            continue
-        if any(x["part"] == part for x in left):  # tried below, as the last of the plan
             continue
         error = load(i)
         in_a_row = 0 if error is None else in_a_row + 1
@@ -720,19 +722,22 @@ EXTRA_SOURCES = ("wv.statewide.delinquent", "ny.nyc.acris.real", "ny.nyc.dof.con
                  "ny.orpts.residential_assessment_ratios", "ny.orpts.equalization_rates",
                  "ct.opm.equalized_grand_list",
                  "us.sba.chargeoffs", "ny.sos.name_history", "co.sos.name_changes",
-                 "ct.sos.name_changes")  # fmt: skip
+                 "co.sos.charity_people", "ct.sos.name_changes")  # fmt: skip
 
 
 def match_run_sources() -> set[str]:
     """Every source a match run reads (equity.matching.resolve STATES, courts and writs
     included), so a source wired into a run is built by the hosted loader without being listed
-    by hand. Court RSS feeds are left out: config/refresh polls them in append mode."""
+    by hand. Left out: court RSS feeds, which config/refresh polls in append mode, and a source
+    whose config says `enabled: false`, which waits for an owner ruling and plans nothing."""
+    from equity.adapters.registry import by_source_id
     from equity.matching.resolve import STATES, state_sources
 
     found = {s for state, spec in STATES.items()
              for s in [*state_sources(state), *(spec.get("courts") or []),
                        *(spec.get("writs") or [])]}  # fmt: skip
-    return {s for s in found if not s.endswith(".rss")}
+    return {s for s in found if not s.endswith(".rss")
+            and getattr(getattr(by_source_id(s)(), "config", None), "enabled", True)}  # fmt: skip
 
 
 # Config-driven families the hosted loader also builds: recorded sales and transfers
