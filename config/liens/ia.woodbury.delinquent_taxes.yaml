@@ -1,0 +1,50 @@
+source_id: ia.woodbury.delinquent_taxes
+state: IA
+county_fips: "19193"   # Woodbury County (Sioux City)
+# Woodbury County IA Treasurer, the 2026 tax sale parcel listing (as of May 21, 2026): every
+# parcel with delinquent taxes offered at the annual tax sale of June 15, 2026 (Iowa Code
+# 446.7, 446.9), one line each: the item number, the taxing district, the parcel number, the
+# primary owner, the situs address, the amount as published and the amount at the sale ($20 more
+# on every line). The amount loaded is the published one. 1,681 parcels, $2,802,701.59, both as
+# the file's own last line totals them (2026-12-23). The file does not print the sale's date,
+# which Iowa Code 446.7 fixes: the third Monday in June. Delinquent property taxes are a lien on the parcel (Iowa Code
+# 445.28). The adjourned sale's listing of July 8, 2026 is a remainder of this one and is not
+# read. A new file each year at a new address, linked from the page in link_from.
+# Debt kind: tax_delinquency.
+api: pdf
+pdf_engine: pdfminer   # the owner, address and amount are one run, told apart by its kerning
+min_interval_s: 2.0
+url: https://www.woodburycountyiowa.gov/files/treasurer/delinquent_tax_listing_2026_50422.pdf
+header: Item Number
+pdf_blocks:
+  start: '^\s*[0-9][0-9,]*\s*[0-9]{4} - '
+  regions: {item: [60, 92], district: [92, 262], pin: [262, 330], who: [330, 440], where: [440, 570], published: [570, 654], sale: [654, 760]}
+  run_sep: " "
+  fields:
+    item_number: {region: item, pattern: '^\s*([0-9,]+)'}
+    district: {region: district, pattern: '^\s*(\S.*?)\s*$'}
+    parcel_number: {region: pin, pattern: '^\s*([0-9A-Z]+)\s*$'}
+    owner: {region: who, pattern: '^\s*(\S.*?)\s*$'}
+    address: {region: where, pattern: '^\s*(\S.*?)\s*$'}
+    published_amount: {region: published, pattern: '\$\s*([0-9,]+\.[0-9]{2})'}
+    sale_amount: {region: sale, pattern: '\$\s*([0-9,]+\.[0-9]{2})'}
+  require: [item_number, parcel_number, owner, published_amount]
+listed_on: sale_date
+list_date: "2026-06-15"
+date_field: sale_date
+uid: item_number
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Woodbury County delinquent tax listing, 2026 annual tax sale
+amount: published_amount
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Woodbury County Treasurer, person_names: false}
+# Mobile homes and buildings on leased land are listed by a serial number, not a parcel.
+parcel: {kind: pin, field: parcel_number, county_fips: "19193", match: "^[0-9]{12}$"}
+extra_pii: [owner, address]
+terms:
+  url: https://www.woodburycountyiowa.gov/treasurer/tax_sale/
+  summary: "Woodbury County IA Treasurer's statutory tax sale parcel listing, a free PDF on the county's site, no login, CAPTCHA or fee; no license or reuse restriction stated on the page or in the file. www.woodburycountyiowa.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

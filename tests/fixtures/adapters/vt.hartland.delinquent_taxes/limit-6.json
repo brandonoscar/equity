@@ -1,0 +1,53 @@
+{
+ "rows": [
+  {
+   "due_2022_2023": "",
+   "due_2023_2024": "",
+   "due_2024_2025": "3702.28",
+   "list_as_of": "2025-06-30",
+   "taxpayer": "TESTOWNER 2E3EEA LLC",
+   "total_due": "3,702.28"
+  },
+  {
+   "due_2022_2023": "",
+   "due_2023_2024": "",
+   "due_2024_2025": "2,073.53",
+   "list_as_of": "2025-06-30",
+   "taxpayer": "TESTOWNER 3C84E5",
+   "total_due": "2,073.53"
+  },
+  {
+   "due_2022_2023": "",
+   "due_2023_2024": "764.56",
+   "due_2024_2025": "1,440.34",
+   "list_as_of": "2025-06-30",
+   "taxpayer": "TESTOWNER 9AAA5D",
+   "total_due": "2,204.90"
+  },
+  {
+   "due_2022_2023": "",
+   "due_2023_2024": "",
+   "due_2024_2025": "7,723.46",
+   "list_as_of": "2025-06-30",
+   "taxpayer": "TESTOWNER EF5D21",
+   "total_due": "7,723.46"
+  },
+  {
+   "due_2022_2023": "",
+   "due_2023_2024": "",
+   "due_2024_2025": "2,322.71",
+   "list_as_of": "2025-06-30",
+   "taxpayer": "TESTOWNER 18F4C5",
+   "total_due": "2,322.71"
+  },
+  {
+   "due_2022_2023": "",
+   "due_2023_2024": "",
+   "due_2024_2025": "2,752.39",
+   "list_as_of": "2025-06-30",
+   "taxpayer": "TESTOWNER C19615",
+   "total_due": "2,752.39"
+  }
+ ],
+ "url": "https://hartland.govoffice.com/vertical/sites/%7B47DC8B4F-778B-408C-BB00-EA7AC4E090E5%7D/uploads/Hartland_Town_Report_2026(1).pdf"
+}

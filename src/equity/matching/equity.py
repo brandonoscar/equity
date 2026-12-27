@@ -82,6 +82,10 @@ FROM m_ip ip JOIN m_party p ON p.party_id = ip.party_id
 WHERE ip.role IN ('borrower', 'grantee', 'lender')
   AND ip.instrument_uid IN (SELECT instrument_uid FROM m_docs)
   AND name_words(name_key(p.raw_name)) >= 2;
+-- Each document's names in one role as a list: two documents are paired by lot or citation
+-- first and their lists compared after (joined on the names, New York filled the disk).
+CREATE TEMP TABLE m_ks AS
+SELECT instrument_uid, role, list(DISTINCT k) AS ks FROM m_names GROUP BY instrument_uid, role;
 CREATE TEMP TABLE cited AS
 SELECT DISTINCT r.to_uid AS mortgage_uid, r.from_uid AS release_uid
 FROM m_ref r WHERE r.ref_type = 'releases';
@@ -92,45 +96,48 @@ SELECT s.instrument_uid AS release_uid, m.instrument_uid AS mortgage_uid
 FROM m_docs s JOIN m_docs m ON m.lot_uid = s.lot_uid
                            AND m.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST')
                            AND m.recorded_on <= s.recorded_on
+JOIN m_ks sn ON sn.instrument_uid = s.instrument_uid AND sn.role = 'borrower'
+JOIN m_ks mn ON mn.instrument_uid = m.instrument_uid AND mn.role = 'borrower'
 WHERE s.doc_type = 'RELEASE'
   AND s.instrument_uid NOT IN (SELECT release_uid FROM cited)
   AND m.instrument_uid NOT IN (SELECT mortgage_uid FROM cited)
-  AND EXISTS (
-      SELECT 1 FROM m_names sn
-      JOIN m_names mn ON mn.instrument_uid = m.instrument_uid AND mn.role = 'borrower'
-                      AND mn.k = sn.k
-      WHERE sn.instrument_uid = s.instrument_uid AND sn.role = 'borrower')
+  AND list_has_any(sn.ks, mn.ks)
 QUALIFY row_number() OVER (PARTITION BY s.instrument_uid
                            ORDER BY m.recorded_on DESC, m.instrument_uid DESC) = 1;
 CREATE TEMP TABLE mortgage_status AS
+WITH sold AS (  -- a later deed on the lot to buyers of whom none was a borrower
+    SELECT DISTINCT m.instrument_uid, m.lot_uid
+    FROM m_docs m JOIN m_docs d ON d.lot_uid = m.lot_uid AND d.doc_type = 'DEED'
+                               AND d.recorded_on > m.recorded_on
+    LEFT JOIN m_ks b ON b.instrument_uid = m.instrument_uid AND b.role = 'borrower'
+    LEFT JOIN m_ks g ON g.instrument_uid = d.instrument_uid AND g.role = 'grantee'
+    WHERE m.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST')
+      AND NOT coalesce(list_has_any(b.ks, g.ks), false)
+)
 SELECT m.instrument_uid, m.lot_uid, m.parcel_uid, m.via_unit, m.recorded_on, m.principal_amount,
     CASE
     WHEN m.instrument_uid IN (SELECT mortgage_uid FROM cited) THEN 'released_ref'
     WHEN m.instrument_uid IN (SELECT mortgage_uid FROM party_release) THEN 'released_parties'
     ELSE 'open' END AS status,
-    CASE WHEN EXISTS (
-        SELECT 1 FROM m_docs d
-        WHERE d.lot_uid = m.lot_uid AND d.doc_type = 'DEED'
-          AND d.recorded_on > m.recorded_on
-          AND NOT EXISTS (
-              SELECT 1 FROM m_names g
-              JOIN m_names b ON b.instrument_uid = m.instrument_uid AND b.role = 'borrower'
-                             AND b.k = g.k
-              WHERE g.instrument_uid = d.instrument_uid AND g.role = 'grantee'))
-         THEN 'sold_since' END AS signal
-FROM m_docs m WHERE m.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST');
+    CASE WHEN sold.lot_uid IS NOT NULL THEN 'sold_since' END AS signal
+FROM m_docs m LEFT JOIN sold ON sold.instrument_uid = m.instrument_uid
+                            AND sold.lot_uid = m.lot_uid
+WHERE m.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST');
 CREATE TEMP TABLE debtor_mortgages AS
+WITH dk AS (
+    SELECT party_id, list(DISTINCT name_key) AS ks FROM debtors
+    WHERE party_id IN (SELECT debtor_party_id FROM matches) GROUP BY party_id
+)
 SELECT x.debtor_party_id, count(*) AS open_mortgages,
        sum(x.principal_amount) AS open_mortgage_amount,
        count(*) FILTER (WHERE x.principal_amount IS NULL) AS open_mortgages_no_amount
 FROM (SELECT DISTINCT mp.debtor_party_id, s.instrument_uid, s.principal_amount
       FROM (SELECT DISTINCT debtor_party_id, parcel_uid FROM matches) mp
       JOIN mortgage_status s ON s.parcel_uid = mp.parcel_uid
+      LEFT JOIN m_ks b ON b.instrument_uid = s.instrument_uid AND b.role = 'borrower'
+      LEFT JOIN dk ON dk.party_id = mp.debtor_party_id
       WHERE s.status = 'open'
-        AND (NOT s.via_unit OR EXISTS (
-            SELECT 1 FROM m_names b JOIN debtors d ON d.name_key = b.k
-            WHERE b.instrument_uid = s.instrument_uid AND b.role = 'borrower'
-              AND d.party_id = mp.debtor_party_id))) x
+        AND (NOT s.via_unit OR coalesce(list_has_any(b.ks, dk.ks), false))) x
 GROUP BY x.debtor_party_id;
 -- Counties (parcel id FIPS prefix) where the recorder sources have any recorded lot.
 CREATE TEMP TABLE recorder_county AS

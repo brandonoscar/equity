@@ -1,0 +1,114 @@
+{
+ "layer": "https://services2.arcgis.com/wRTEaR3VIVeAhJdr/arcgis/rest/services/ParcelsVision/FeatureServer/0",
+ "rows": [
+  {
+   "OBJECTID": 828782,
+   "SLH_BOOK": "",
+   "SLH_INSTRUMENT": "00",
+   "SLH_PAGE": "",
+   "SLH_PRICE": 115000,
+   "SLH_SALE_DATE": 1743465600000,
+   "TAXMAPID": "32-4-8"
+  },
+  {
+   "OBJECTID": 828793,
+   "SLH_BOOK": "",
+   "SLH_INSTRUMENT": "50",
+   "SLH_PAGE": "",
+   "SLH_PRICE": 110000,
+   "SLH_SALE_DATE": 1760659200000,
+   "TAXMAPID": "28-22F"
+  },
+  {
+   "OBJECTID": 828816,
+   "SLH_BOOK": "",
+   "SLH_INSTRUMENT": "00",
+   "SLH_PAGE": "",
+   "SLH_PRICE": 560000,
+   "SLH_SALE_DATE": 1741046400000,
+   "TAXMAPID": "33B12-1-P-15"
+  },
+  {
+   "OBJECTID": 828826,
+   "SLH_BOOK": "",
+   "SLH_INSTRUMENT": "50",
+   "SLH_PAGE": "",
+   "SLH_PRICE": 1387500,
+   "SLH_SALE_DATE": 1747008000000,
+   "TAXMAPID": "20E-1-42"
+  },
+  {
+   "OBJECTID": 828838,
+   "SLH_BOOK": "",
+   "SLH_INSTRUMENT": "00",
+   "SLH_PAGE": "",
+   "SLH_PRICE": 435000,
+   "SLH_SALE_DATE": 1740614400000,
+   "TAXMAPID": "33B8-1-C1-37"
+  },
+  {
+   "OBJECTID": 828841,
+   "SLH_BOOK": "",
+   "SLH_INSTRUMENT": "TR",
+   "SLH_PAGE": "",
+   "SLH_PRICE": 0,
+   "SLH_SALE_DATE": 1750896000000,
+   "TAXMAPID": "52A3-2-67"
+  },
+  {
+   "OBJECTID": 828859,
+   "SLH_BOOK": "",
+   "SLH_INSTRUMENT": "00",
+   "SLH_PAGE": "",
+   "SLH_PRICE": 800000,
+   "SLH_SALE_DATE": 1757376000000,
+   "TAXMAPID": "51A1-12-5"
+  },
+  {
+   "OBJECTID": 828871,
+   "SLH_BOOK": "",
+   "SLH_INSTRUMENT": "00",
+   "SLH_PAGE": "",
+   "SLH_PRICE": 706000,
+   "SLH_SALE_DATE": 1750032000000,
+   "TAXMAPID": "33B8-1-A1-5"
+  },
+  {
+   "OBJECTID": 828887,
+   "SLH_BOOK": "",
+   "SLH_INSTRUMENT": "DTD",
+   "SLH_PAGE": "",
+   "SLH_PRICE": 0,
+   "SLH_SALE_DATE": 1765929600000,
+   "TAXMAPID": "33B9-3-AE-64"
+  },
+  {
+   "OBJECTID": 828899,
+   "SLH_BOOK": "",
+   "SLH_INSTRUMENT": "19",
+   "SLH_PAGE": "",
+   "SLH_PRICE": 0,
+   "SLH_SALE_DATE": 1761264000000,
+   "TAXMAPID": "22-3H"
+  },
+  {
+   "OBJECTID": 828923,
+   "SLH_BOOK": "23",
+   "SLH_INSTRUMENT": "",
+   "SLH_PAGE": "930",
+   "SLH_PRICE": 0,
+   "SLH_SALE_DATE": 1741132800000,
+   "TAXMAPID": "3-5B"
+  },
+  {
+   "OBJECTID": 828926,
+   "SLH_BOOK": "",
+   "SLH_INSTRUMENT": "14",
+   "SLH_PAGE": "",
+   "SLH_PRICE": 219000,
+   "SLH_SALE_DATE": 1736985600000,
+   "TAXMAPID": "30A-3-410"
+  }
+ ],
+ "where": "(SLH_SALE_DATE >= DATE '2016-12-11') AND SLH_SALE_DATE >= DATE '2025-01-01' AND SLH_SALE_DATE < DATE '2026-01-01'"
+}

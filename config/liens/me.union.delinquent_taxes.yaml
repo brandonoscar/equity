@@ -1,0 +1,39 @@
+source_id: me.union.delinquent_taxes
+state: ME
+county_fips: "23013"   # Knox County (Union)
+# Town of Union 2024-2025 annual report, taxes 'delinquent as of May 16, 2025': 269 lines of
+# name and amount, $588,856.49 in all (no total is printed), under real estate and personal
+# property headings for 2025 and 2024. The headings run across both columns, so the year is not
+# read. No parcel number or address is printed. A name can appear once per bill. The list is a
+# snapshot of its date: a debt on it may have been paid since. Debt kind: tax_delinquency.
+api: pdf
+url: https://www.union.maine.gov/vertical/sites/%7B45C83186-1E71-4F7C-A6A6-4C9EBBC99C05%7D/uploads/2024-2025_Annual_Town_Report.pdf
+header: Delinquent
+pdf_engine: pdfminer
+pdf_blocks:
+  pages: '^(?!.*Fund and Trust)(?:[^$]*\.\.\s*\$){20}|Unpaid 2024 Real Estate Taxes'
+  columns: '^[^.$]*[A-Za-z].*\.{4,}\s*\$'
+  run_sep: ' '
+  start: '\.\s*\$\s*[0-9,]+\.[0-9]{2}'
+  runs_on: '^[^$]*[A-Za-z][^$]*$'
+  drop: 'own of Union|REAL ESTATE AND|DELINQUENT AS|Unpaid|^\s*Annual Report\s*$|2024-2025|^[\s0-9]*$'
+  fields:
+    taxpayer: '^\s*(\S.*?)[\s.]*\.\s*\$'
+    unpaid: '\$\s*([0-9,]+\.[0-9]{2})'
+  doc_fields:
+    as_of: 'DELINQUENT AS OF\s*(MAY [0-9]{1,2}, [0-9]{4})'
+text_dates: [as_of]
+date_field: as_of
+uid: [taxpayer, unpaid]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Town of Union delinquent property tax
+amount: unpaid
+parties:
+  - {role: debtor, name: taxpayer}
+  - {role: creditor, const: Town of Union, person_names: false}
+terms:
+  url: https://www.union.maine.gov/
+  summary: "Town of Union ME annual report, a free PDF, no login, CAPTCHA or fee. No terms of use found on the town's site (home and policies pages read 2026-12-23; the privacy policy linked is the web vendor's); robots.txt allows the path."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

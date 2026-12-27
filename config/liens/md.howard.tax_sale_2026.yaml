@@ -1,0 +1,30 @@
+source_id: md.howard.tax_sale_2026
+state: MD
+county_fips: "24027"   # Howard County
+# Howard County Department of Finance, '2026 Tax Sale Results': 296 liens, $2,118,345.69 (our sum:
+# no total is printed). Each row has the tax account, assessment, bidder, sale amount (the taxes
+# and charges due: the amount loaded), bid and premium. The list names no owner, so no debtor is
+# loaded, and prints no sale date, so the date is the day the list was read. Unpaid Maryland
+# property taxes are a lien on the property, sold at the county's tax sale (MD Tax-Property 14-804,
+# 14-808), as in md.washington.tax_sale_2026.
+api: xlsx
+url: https://www.howardcountymd.gov/finance/resource/2026-tax-sale-results
+listed_on: listed_on
+date_field: listed_on
+positive_amount: true
+single_partition: true
+uid: parcel
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Howard County 2026 tax sale lien
+amount: sale_amt
+parties:
+  - {role: creditor, const: Howard County Office of Finance, person_names: false}
+# '01-008153' -> the SDAT account id md.statewide.parcels keys (county 14, district, account).
+parcel: {kind: pin, field: parcel, county_fips: "24027", rewrite: {pattern: '^([0-9]{2})-?([0-9]{6})$', replace: '14\1\2'}}
+extra_pii: [biddername]
+terms:
+  url: https://www.howardcountymd.gov/terms-use
+  summary: "Howard County MD 2026 tax sale results, free spreadsheet linked from the county's tax sale page, no login, CAPTCHA or fee; robots.txt allows the path. The site's terms of use (read 2026-12-23) bar unlawful use, interference and obtaining material 'through any means not intentionally made available'; the county links this file publicly. No clause on automated access, scraping, data mining, bulk copying or non-commercial use."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

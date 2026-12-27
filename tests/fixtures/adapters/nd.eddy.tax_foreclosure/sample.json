@@ -1,0 +1,251 @@
+{
+ "rows": [
+  {
+   "amount": "5560.37",
+   "given": "2026-07-14",
+   "legal": "Aud Lot 3A, Section 8, T148N, R66W",
+   "owner": "TESTOWNER 1BE726"
+  },
+  {
+   "amount": "772.39",
+   "given": "2026-07-14",
+   "legal": "Aud Lot 5B, Section 8, T148N, R66W",
+   "owner": "TESTOWNER 1BE726"
+  },
+  {
+   "amount": "524.57",
+   "given": "2026-07-14",
+   "legal": "Aud Lot 1 (SE4SW4), Section 4, T149N, R62W",
+   "owner": "TESTOWNER 0E274B"
+  },
+  {
+   "amount": "445.94",
+   "given": "2026-07-14",
+   "legal": "NE4NE4, Section 8, T149N, R62W",
+   "owner": "TESTOWNER 2CCB5F"
+  },
+  {
+   "amount": "355.18",
+   "given": "2026-07-14",
+   "legal": "NW4NE4, Section 9, T149N, R62W",
+   "owner": "TESTOWNER 2CCB5F"
+  },
+  {
+   "amount": "764.28",
+   "given": "2026-07-14",
+   "legal": "N2NW4, Section 9, T149N, R62W",
+   "owner": "TESTOWNER 2CCB5F"
+  },
+  {
+   "amount": "276.25",
+   "given": "2026-07-14",
+   "legal": "SE4NW4, Section 9, T149N, R62W",
+   "owner": "TESTOWNER 2CCB5F"
+  },
+  {
+   "amount": "450.28",
+   "given": "2026-07-14",
+   "legal": "S2SE4 NW4SE4 9, T149N, R67W",
+   "owner": "TESTOWNER F8755F"
+  },
+  {
+   "amount": "483.81",
+   "given": "2026-07-14",
+   "legal": "S2SW4 10, T149N, R67W",
+   "owner": "TESTOWNER F8755F"
+  },
+  {
+   "amount": "685.93",
+   "given": "2026-07-14",
+   "legal": "NE4 34, T150N, R67W",
+   "owner": "TESTOWNER F8755F"
+  },
+  {
+   "amount": "257.15",
+   "given": "2026-07-14",
+   "legal": "N2SE4 34, T150N, R67W",
+   "owner": "TESTOWNER F8755F"
+  },
+  {
+   "amount": "196.75",
+   "given": "2026-07-14",
+   "legal": "W2NW4 35, T150N, R67W",
+   "owner": "TESTOWNER F8755F"
+  },
+  {
+   "amount": "1.46",
+   "given": "2026-07-14",
+   "legal": "S 200\u2019 Aud Lot 35, Section 29, T149N, R66W",
+   "owner": "TESTOWNER 9B7F81"
+  },
+  {
+   "amount": "23.49",
+   "given": "2026-07-14",
+   "legal": "Part AL 35 N 660\u2019 of 36 37 & All 38, Section 29, T149N, R66W",
+   "owner": "TESTOWNER 9B7F81"
+  },
+  {
+   "amount": "204.46",
+   "given": "2026-07-14",
+   "legal": "A Lots 36 37 (Less N 660\u2019), Section 29, T149N, R66W",
+   "owner": "TESTOWNER 9B7F81"
+  },
+  {
+   "amount": "3050.53",
+   "given": "2026-07-14",
+   "legal": "Lots 4 5 6, Block 6, Original Townsite",
+   "owner": "TESTOWNER 1BE726"
+  },
+  {
+   "amount": "1039.10",
+   "given": "2026-07-14",
+   "legal": "Lots 10 11 12, Block 16, Original Townsite",
+   "owner": "TESTOWNER 925E67"
+  },
+  {
+   "amount": "1102.94",
+   "given": "2026-07-14",
+   "legal": "Lots 30 31 32, Block 9, Fairview Addition",
+   "owner": "TESTOWNER 251321"
+  },
+  {
+   "amount": "1889.09",
+   "given": "2026-07-14",
+   "legal": "W2 Lot 3 All 4 5, Block 14, Fairview Addition",
+   "owner": "TESTOWNER E6621C"
+  },
+  {
+   "amount": "837.27",
+   "given": "2026-07-14",
+   "legal": "Lots 6 7, Block 23, Fairview Addition",
+   "owner": "TESTOWNER BED151"
+  },
+  {
+   "amount": "387.80",
+   "given": "2026-07-14",
+   "legal": "Lots 23 24 25, Block 18, Original Townsite",
+   "owner": "TESTOWNER 852F80"
+  },
+  {
+   "amount": "1859.42",
+   "given": "2026-07-14",
+   "legal": "S 72\u2019 of L 14-18 & S 72\u2019 of L 19 Incl Vacated Alley, Block 6, Fairview Addition",
+   "owner": "TESTOWNER 5E2D88"
+  },
+  {
+   "amount": "1581.05",
+   "given": "2026-07-14",
+   "legal": "W 72\u2019 of N 113\u2019 of L 18 & N 113\u2019 of L 9-13 Incl W 132\u2019 of Vacated Portion of 2nd Ave N, Block 7, Fairview Addition",
+   "owner": "TESTOWNER 5E2D88"
+  },
+  {
+   "amount": "651.43",
+   "given": "2026-07-14",
+   "legal": "Lots 22 23 24, Block 38, Original Townsite",
+   "owner": "TESTOWNER DFDED2"
+  },
+  {
+   "amount": "1719.29",
+   "given": "2026-07-14",
+   "legal": "Lots 15 16, Block 2, Second Academy Addition",
+   "owner": "TESTOWNER F4B30F"
+  },
+  {
+   "amount": "2577.64",
+   "given": "2026-07-14",
+   "legal": "Lots 1 2 3 4 5, Block 1, College Addition",
+   "owner": "TESTOWNER 06DB6E"
+  },
+  {
+   "amount": "894.01",
+   "given": "2026-07-14",
+   "legal": "A Lot 10AA, Section 32, T149, R66W City Lands",
+   "owner": "TESTOWNER 06DB6E"
+  },
+  {
+   "amount": "695.71",
+   "given": "2026-07-14",
+   "legal": "AL 10E 10F, Section 32, T149, R66W City Lands",
+   "owner": "TESTOWNER 06DB6E"
+  },
+  {
+   "amount": "4737.51",
+   "given": "2026-07-14",
+   "legal": "Lots 1 to 16 Incl, Block 1, First Academy",
+   "owner": "TESTOWNER 06DB6E"
+  },
+  {
+   "amount": "427.60",
+   "given": "2026-07-14",
+   "legal": "Lots 1 Thru 13, Block 1, Northwest",
+   "owner": "TESTOWNER 06DB6E"
+  },
+  {
+   "amount": "430.55",
+   "given": "2026-07-14",
+   "legal": "Lots 22 23 24, Block 16, Original Townsite",
+   "owner": "TESTOWNER 7B886D"
+  },
+  {
+   "amount": "529.34",
+   "given": "2026-07-14",
+   "legal": "Lots 6 7 8, Block 7, Original Townsite",
+   "owner": "TESTOWNER 8F5423"
+  },
+  {
+   "amount": "2989.42",
+   "given": "2026-07-14",
+   "legal": "Lots 8 9, Block 1, College Addition",
+   "owner": "TESTOWNER B2B919"
+  },
+  {
+   "amount": "1599.25",
+   "given": "2026-07-14",
+   "legal": "Lots 3 4 5 6, Block 16, Original Townsite",
+   "owner": "TESTOWNER 02A1A3"
+  },
+  {
+   "amount": "776.05",
+   "given": "2026-07-14",
+   "legal": "Lots 24 Thru 29 Incl, Blk 61, Original Townsite",
+   "owner": "TESTOWNER 9B7F81"
+  },
+  {
+   "amount": "636.85",
+   "given": "2026-07-14",
+   "legal": "Lot 3 & W15\u2019 of Lot 4, Block 8, Original Townsite",
+   "owner": "TESTOWNER 7C502F"
+  },
+  {
+   "amount": "590.30",
+   "given": "2026-07-14",
+   "legal": "S2 Lot 13 , Block 19, Richter\u2019s Third",
+   "owner": "TESTOWNER B6FCF1"
+  },
+  {
+   "amount": "138.51",
+   "given": "2026-07-14",
+   "legal": "S2 Lot 7, Block 14, Richter\u2019s First",
+   "owner": "TESTOWNER D8D770"
+  },
+  {
+   "amount": "852.80",
+   "given": "2026-07-14",
+   "legal": "Lot 13, Block 13, Richter\u2019s First",
+   "owner": "TESTOWNER 06DB6E"
+  },
+  {
+   "amount": "334.79",
+   "given": "2026-07-14",
+   "legal": "E2 Lot 5 All 6 & 7, Block 13, Richter\u2019s First",
+   "owner": "TESTOWNER 6079F6"
+  },
+  {
+   "amount": "56.95",
+   "given": "2026-07-14",
+   "legal": "Lots 5 6 7 8 9, Block 4, Original Townsite",
+   "owner": "TESTOWNER 9E5F66"
+  }
+ ],
+ "url": "https://eddycountynd.org/county-news/notice-of-foreclosure-of-tax-lien/"
+}

@@ -1,0 +1,94 @@
+# Hidalgo County, NM (Lordsburg): county clerk recordings index on ClerkTrack Web
+# (http://records.hidalgocounty.org:8008/CTWeb/). Read by the generic adapter
+# src/equity/adapters/clerktrack.py (platform: clerktrack), which presses the sign-in page's
+# "Public Login" button. A small county: about 35 documents a month.
+#
+# The type list (2026-12-22) has no release, assignment or satisfaction type: the clerk files
+# those under the type of the document they act on. Of 572 NM TAX LIEN rows since 2016-12-11,
+# 6 say RELEASE in the remark, while about 65 lien numbers are filed twice under the same type
+# and most repeats do not say which is the release. So NM TAX LIEN, FEDERAL TAX LIEN, LIEN,
+# JUDGEMENT, LIS PENDENS, MORTGAGE, DEED OF TRUST and REAL ESTATE CONTRACT load as OTHER, with
+# the clerk's type name kept: a row may be the lien or its release. On the tax liens the side
+# naming the government is the creditor (the index puts it on either side).
+# exclude_codes: vital, family and military records are dropped before anything is stored.
+platform: clerktrack
+source_id: nm.hidalgo.recorder_index
+name: "Hidalgo County NM Clerk recordings index (ClerkTrack)"
+state: NM
+county_name: Hidalgo
+county_fips: "35023"
+base_url: http://records.hidalgocounty.org:8008/CTWeb/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names are indexed after recording;
+# a built day is not re-read).
+index_lag_days: 14
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: http://records.hidalgocounty.org:8008/CTWeb/main.aspx
+  summary: "The disclaimer on the page after Public Login (read in full 2026-12-22) disclaims accuracy and liability; no clause on automated access, scraping or bulk copying, and nothing to accept. The sign-in page offers public users a Public Login button that takes no name, password or account. No CAPTCHA. The host serves no robots.txt rules."
+  quote: "The County shall not be liable for errors contained herein"
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free
+  owner_decision: "2026-12-22: owner allowed free guest sessions with no account and no CAPTCHA, form posts and disclaimer click-throughs"
+codes:
+  "AFFIDAVIT OF SMALL ESTATE": {name: "AFFIDAVIT OF SMALL ESTATE", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AUDITS": {name: "AUDITS", doc_type: OTHER, grantors: other, grantees: other}
+  "BILL OF SALE": {name: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "BUSINESS LICENSE": {name: "BUSINESS LICENSE", doc_type: OTHER, grantors: other, grantees: other}
+  "BY LAWS": {name: "BY LAWS", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATE OF TRUST": {name: "CERTIFICATE OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "CLAIM OF EXPEMTION/ PLAT": {name: "CLAIM OF EXPEMTION/ PLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "COMMISSION PROCEEDINGS": {name: "COMMISSION PROCEEDINGS", doc_type: OTHER, grantors: other, grantees: other}
+  "COUNTY BUDGET 1998-1999": {name: "COUNTY BUDGET 1998-1999", doc_type: OTHER, grantors: other, grantees: other}
+  "COUNTY BUDGET*": {name: "COUNTY BUDGET*", doc_type: OTHER, grantors: other, grantees: other}
+  "COUNTY DEED": {name: "COUNTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "COUNTY EASEMENTS": {name: "COUNTY EASEMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "COUNTY EASEMENTS/RIGHT-OF-WAYS": {name: "COUNTY EASEMENTS/RIGHT-OF-WAYS", doc_type: OTHER, grantors: other, grantees: other}
+  "COUNTY LEASE AGREEMENTS": {name: "COUNTY LEASE AGREEMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "COUNTY MISCELLANEOUS": {name: "COUNTY MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "COUNTY ORDINANCE": {name: "COUNTY ORDINANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "COUNTY PLATS": {name: "COUNTY PLATS", doc_type: OTHER, grantors: other, grantees: other}
+  "COUNTY WATER RIGHTS": {name: "COUNTY WATER RIGHTS", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED OF TRUST": {name: "DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "DEEDS": {name: "DEEDS", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DELINQUENT PROPERTY": {name: "DELINQUENT PROPERTY", doc_type: OTHER, grantors: other, grantees: other}
+  "EASEMENT": {name: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "ESTATE TAX": {name: "ESTATE TAX", doc_type: OTHER, grantors: other, grantees: other}
+  "FEDERAL TAX LIEN": {name: "FEDERAL TAX LIEN", doc_type: OTHER, grantors: creditor, grantees: debtor, creditor_side: us_government}
+  "JUDGEMENT": {name: "JUDGEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "LAST WILL AND TESTAMENT": {name: "LAST WILL AND TESTAMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "LEASE": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIQUOR LICENSE": {name: "LIQUOR LICENSE", doc_type: OTHER, grantors: other, grantees: other}
+  "LIS PENDENS": {name: "LIS PENDENS", doc_type: OTHER, grantors: other, grantees: other}
+  "MEMORANDUM OF UNDERSTANDING": {name: "MEMORANDUM OF UNDERSTANDING", doc_type: OTHER, grantors: other, grantees: other}
+  "MINERAL DEED": {name: "MINERAL DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "MINING LOCATIONS": {name: "MINING LOCATIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "MINING RECORDS": {name: "MINING RECORDS", doc_type: OTHER, grantors: other, grantees: other}
+  "MISCELLANEOUS": {name: "MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE": {name: "MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
+  "NM PROPERTY TAX SALE": {name: "NM PROPERTY TAX SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "NM TAX LIEN": {name: "NM TAX LIEN", doc_type: OTHER, grantors: creditor, grantees: debtor, creditor_side: new_mexico_state}
+  "NOT FOR RECORD": {name: "NOT FOR RECORD", doc_type: OTHER, grantors: other, grantees: other}
+  "OATH OF OFFICE": {name: "OATH OF OFFICE", doc_type: OTHER, grantors: other, grantees: other}
+  "OFFICIAL BONDS": {name: "OFFICIAL BONDS", doc_type: OTHER, grantors: other, grantees: other}
+  "ORDINANCES": {name: "ORDINANCES", doc_type: OTHER, grantors: other, grantees: other}
+  "PATENTS": {name: "PATENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "PLATS": {name: "PLATS", doc_type: OTHER, grantors: other, grantees: other}
+  "POWER OF ATTORNEY": {name: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "PROBATE": {name: "PROBATE", doc_type: OTHER, grantors: other, grantees: other}
+  "PY#": {name: "PY#", doc_type: OTHER, grantors: other, grantees: other}
+  "REAL ESTATE CONTRACT": {name: "REAL ESTATE CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "RIGHT OF WAY": {name: "RIGHT OF WAY", doc_type: EASEMENT, grantors: other, grantees: other}
+  "RIGHT OF WAY EASEMENT": {name: "RIGHT OF WAY EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "TRANSFER ON DEATH DEED": {name: "TRANSFER ON DEATH DEED", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
+  "UCC 1-3 PAGES": {name: "UCC 1-3 PAGES", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC 24 PAGES": {name: "UCC 24 PAGES", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC 25 + PAGES": {name: "UCC 25 + PAGES", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC 25 PAGES": {name: "UCC 25 PAGES", doc_type: OTHER, grantors: other, grantees: other}
+  "WATER RIGHTS": {name: "WATER RIGHTS", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes:
+  - "DEATH CERTIFICATE"
+  - "DISCHARGE DD214"
+  - "MARRIAGE"

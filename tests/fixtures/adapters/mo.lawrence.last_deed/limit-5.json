@@ -1,0 +1,36 @@
+{
+ "layer": "https://lawrencegis.integritygis.com/Geocortex/Essentials/REST/sites/Lawrence_County_MO/map/mapservices/0/rest/services/x/MapServer/6",
+ "rows": [
+  {
+   "OBJECTID": 1,
+   "PARCEL_PID": "112204000000002000",
+   "date_acquire": "2000-07-11",
+   "deed_bkpg": "0386-0206"
+  },
+  {
+   "OBJECTID": 2,
+   "PARCEL_PID": "203007002002004000",
+   "date_acquire": "2018-01-30",
+   "deed_bkpg": "0454-0427"
+  },
+  {
+   "OBJECTID": 3,
+   "PARCEL_PID": "171112000000010001",
+   "date_acquire": "2016-07-27",
+   "deed_bkpg": "452-3301"
+  },
+  {
+   "OBJECTID": 4,
+   "PARCEL_PID": "038233000000001002",
+   "date_acquire": "2022-11-10",
+   "deed_bkpg": "458-6292"
+  },
+  {
+   "OBJECTID": 5,
+   "PARCEL_PID": "038134000000005001",
+   "date_acquire": "2022-11-10",
+   "deed_bkpg": "458-6292"
+  }
+ ],
+ "where": "(PARCEL_PID IS NOT NULL AND date_acquire >= '1901-01-01')"
+}

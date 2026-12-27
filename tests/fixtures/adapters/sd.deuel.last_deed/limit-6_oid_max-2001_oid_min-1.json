@@ -1,0 +1,72 @@
+{
+ "layer": "https://www.1stdistrict.org/arcgis/rest/services/Deuel/deuelmapnetpro/FeatureServer/3",
+ "rows": [
+  {
+   "BOOK": 2008.0,
+   "DEED_TYPE": "QCD",
+   "FILED_DATE": 1228694400000,
+   "INSTRUMENT": 1228435200000,
+   "OBJECTID": 1,
+   "PAGE": 1378.0,
+   "RECORD": "1925",
+   "SALE_TYPE": 0.0,
+   "SALE_YEAR": 0.0
+  },
+  {
+   "BOOK": 2020.0,
+   "DEED_TYPE": "WD",
+   "FILED_DATE": 1591056000000,
+   "INSTRUMENT": 1590969600000,
+   "OBJECTID": 2,
+   "PAGE": 1138.0,
+   "RECORD": "5363",
+   "SALE_TYPE": 2.0,
+   "SALE_YEAR": 2020.0
+  },
+  {
+   "BOOK": 2026.0,
+   "DEED_TYPE": "TD",
+   "FILED_DATE": 1790640000000,
+   "INSTRUMENT": 1789344000000,
+   "OBJECTID": 3,
+   "PAGE": 1203.0,
+   "RECORD": "1854",
+   "SALE_TYPE": 2.0,
+   "SALE_YEAR": 2026.0
+  },
+  {
+   "BOOK": 2010.0,
+   "DEED_TYPE": "WD",
+   "FILED_DATE": 1292544000000,
+   "INSTRUMENT": 1292371200000,
+   "OBJECTID": 4,
+   "PAGE": 1344.0,
+   "RECORD": "1857",
+   "SALE_TYPE": 2.0,
+   "SALE_YEAR": 2011.0
+  },
+  {
+   "BOOK": 2004.0,
+   "DEED_TYPE": " ",
+   "FILED_DATE": 1087776000000,
+   "INSTRUMENT": 1084320000000,
+   "OBJECTID": 5,
+   "PAGE": 1191.0,
+   "RECORD": "4631",
+   "SALE_TYPE": 0.0,
+   "SALE_YEAR": 0.0
+  },
+  {
+   "BOOK": 2026.0,
+   "DEED_TYPE": "WD",
+   "FILED_DATE": 1790726400000,
+   "INSTRUMENT": 1790553600000,
+   "OBJECTID": 7,
+   "PAGE": 1205.0,
+   "RECORD": "4426",
+   "SALE_TYPE": 1.0,
+   "SALE_YEAR": 2026.0
+  }
+ ],
+ "where": "(FILED_DATE >= DATE '1901-01-01' AND FILED_DATE < DATE '2100-01-01') AND OBJECTID >= 1 AND OBJECTID < 2001"
+}

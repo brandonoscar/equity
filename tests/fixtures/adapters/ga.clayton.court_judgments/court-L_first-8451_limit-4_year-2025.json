@@ -1,0 +1,164 @@
+{
+ "cases": [
+  {
+   "case_number": "2025CV08453",
+   "disposition": "Default Judgment",
+   "filed": "11/24/2025",
+   "judged": [
+    {
+     "claim": "Contract",
+     "disposition": "Default Judgment",
+     "on": "02/25/2026"
+    }
+   ],
+   "later": [],
+   "money": [
+    {
+     "action": "FiFa Issued",
+     "against": [
+      "TESTOWNER 0EFB62"
+     ],
+     "amounts": {
+      "CRT": "305.17",
+      "PRI": "3987.50"
+     },
+     "on": "03/02/2026"
+    }
+   ],
+   "parties": [
+    {
+     "name": "TESTOWNER 9A51D1",
+     "role": "Plaintiff"
+    },
+    {
+     "name": "TESTOWNER 0EFB62",
+     "role": "Defendant"
+    }
+   ],
+   "status": "Disposed"
+  },
+  {
+   "case_number": "2025CV08455",
+   "disposition": "Default Judgment",
+   "filed": "11/24/2025",
+   "judged": [
+    {
+     "claim": "Contract",
+     "disposition": "Default Judgment",
+     "on": "03/25/2026"
+    }
+   ],
+   "later": [],
+   "money": [
+    {
+     "action": "FiFa Issued",
+     "against": [
+      "TESTOWNER E92D04"
+     ],
+     "amounts": {
+      "CRT": "305.17",
+      "PRI": "4717.64"
+     },
+     "on": "03/26/2026"
+    }
+   ],
+   "parties": [
+    {
+     "name": "TESTOWNER 9A51D1",
+     "role": "Plaintiff"
+    },
+    {
+     "name": "TESTOWNER E92D04",
+     "role": "Defendant"
+    }
+   ],
+   "status": "Disposed"
+  },
+  {
+   "case_number": "2025CV08456",
+   "disposition": "Default Judgment",
+   "filed": "11/24/2025",
+   "judged": [
+    {
+     "claim": "Contract",
+     "disposition": "Default Judgment",
+     "on": "06/18/2026"
+    }
+   ],
+   "later": [],
+   "money": [
+    {
+     "action": "FiFa Issued",
+     "against": [
+      "TESTOWNER E9AEF8"
+     ],
+     "amounts": {
+      "CRT": "305.17",
+      "PRI": "10073.70"
+     },
+     "on": "06/22/2026"
+    }
+   ],
+   "parties": [
+    {
+     "name": "TESTOWNER 9A51D1",
+     "role": "Plaintiff"
+    },
+    {
+     "name": "TESTOWNER E9AEF8",
+     "role": "Defendant"
+    }
+   ],
+   "status": "Disposed"
+  },
+  {
+   "case_number": "2025CV08458",
+   "disposition": "Summary Judgment Granted Pltf",
+   "filed": "11/24/2025",
+   "judged": [
+    {
+     "claim": "Contract",
+     "disposition": "Summary Judgment Granted Pltf",
+     "on": "05/15/2026"
+    }
+   ],
+   "later": [],
+   "money": [
+    {
+     "action": "FiFa Issued",
+     "against": [
+      "TESTOWNER 2E21EE"
+     ],
+     "amounts": {
+      "CRT": "305.17",
+      "PRI": "5914.52"
+     },
+     "on": "05/27/2026"
+    }
+   ],
+   "parties": [
+    {
+     "name": "TESTOWNER 9A51D1",
+     "role": "Plaintiff"
+    },
+    {
+     "name": "TESTOWNER 2E21EE",
+     "role": "Defendant"
+    }
+   ],
+   "status": "Disposed"
+  }
+ ],
+ "court": "L",
+ "dispositions": {
+  "Default Judgment": 3,
+  "Dismissal Without Prejudice": 1,
+  "Summary Judgment Granted Pltf": 1,
+  "none": 3
+ },
+ "first": 8451,
+ "found": 8,
+ "possession_only": 0,
+ "sealed": 0,
+ "year": "2025"
+}

@@ -1,0 +1,58 @@
+source_id: il.madison.tax_sale_certificates
+state: IL
+county_fips: "17119"   # Madison County (Edwardsville)
+# Madison County IL Treasurer, 'Final Sale List' of each annual tax sale from February 2017 to
+# February 2026 (taxes of 2015 to 2024): one line per certificate with its number, the parcel,
+# the owner, the amount the taxes sold for, and the buyer. 27,058 of
+# the 27,067 certificates the ten files count, $48,310,100.78 (2026-12-23); the others lack an
+# owner or a buyer. The certificate is the buyer's lien
+# on the parcel for the unpaid taxes (35 ILCS 200/21-75, 21-250): the owner is the debtor and
+# the buyer (the county trustee where nobody bid) the creditor. The lists are as sold: one may
+# since have been redeemed. Mobile homes carry an account number and no parcel, so they link by
+# name only. The date is the sale's, printed on every page, and is the file's name below.
+# Debt kind: tax_lien. A new file each year at a new address.
+api: pdf
+min_interval_s: 2.0
+url: https://www.madisoncountyil.gov/treasurer/ts_rpt.php
+files:
+  "2026-02-17": https://www.madisoncountyil.gov/document_center/Treasurer/Tax%20Sale%20Rpt/2024Posted/Final%20Sale%20List%20RE%20TY%202024%20MH%20TY%202025.pdf
+  "2025-02-18": https://www.madisoncountyil.gov/document_center/Treasurer/Tax%20Sale%20Rpt/2023/2023%20FINAL%20SALE%20LIST.pdf
+  "2024-02-20": https://www.madisoncountyil.gov/document_center/Treasurer/Tax%20Sale%20Rpt/2024/Final%20Sale%20List%20JM.pdf
+  "2023-02-21": https://www.madisoncountyil.gov/document_center/Treasurer/Tax%20Sale%20Rpt/2023/Final%20Sale%20List.pdf
+  "2022-02-22": https://www.madisoncountyil.gov/document_center/Treasurer/Tax%20Sale%20Rpt/2022/Final%20Sale%20List.pdf
+  "2021-02-23": https://www.madisoncountyil.gov/document_center/Treasurer/Tax%20Sale%20Rpt/2019/Final%20Sale%20List.pdf
+  "2020-02-24": https://www.madisoncountyil.gov/document_center/Treasurer/Tax%20Sale%20Rpt/2018/Final%20Sale%20List%20Madison%20County%20Trustee%20Report.pdf
+  "2019-02-19": https://www.madisoncountyil.gov/document_center/Treasurer/Tax%20Sale%20Rpt/2017/2017-Final-Sale-List.pdf
+  "2018-02-20": https://www.madisoncountyil.gov/document_center/Treasurer/Tax%20Sale%20Rpt/2016/2016-Final-Sale-List%5B1%5D.pdf
+  "2017-02-21": https://www.madisoncountyil.gov/document_center/Treasurer/Tax%20Sale%20Rpt/2015/Final-Sale-List%5B1%5D.pdf
+header: Certificate
+pdf_blocks:
+  start: '^[0-9]{4}-[0-9]{5}'
+  run_sep: " "
+  line_sep: " // "
+  regions: {buyer: [433, 543]}
+  fields:
+    certificate: '^([0-9]{4}-[0-9]{5})'
+    parcel_number: '^[0-9]{4}-[0-9]{5} *([0-9]{2}-(?:[0-9]-[0-9]{2}-[0-9]{2}-[0-9]{2}-[0-9]{3}-[0-9]{3}(?:\.[0-9]{2}[0-9A-Z])?|[0-9]{3}-[0-9]{5}))'
+    owner: '^[0-9]{4}-[0-9]{5} *[0-9]{2}-(?:[0-9]-[0-9]{2}-[0-9]{2}-[0-9]{2}-[0-9]{3}-[0-9]{3}(?:\.[0-9]{2}[0-9A-Z])?|[0-9]{3}-[0-9]{5}) *(\S(?:(?! // ).)*?) +[0-9,]+\.[0-9]{2} '
+    sale_amount: ' ([0-9,]+\.[0-9]{2}) '
+    buyer: {region: buyer, pattern: '^\s*(\S(?:(?! // ).)*?)\s*(?: // |$)'}
+  require: [certificate, parcel_number, owner, sale_amount, buyer]
+date_field: file
+uid: certificate
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Madison County tax sale certificate, annual tax sale
+amount: sale_amount
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, name: buyer}
+parcel: {kind: pin, field: parcel_number, county_fips: "17119", match: '[0-9]{2}-[0-9]-.*'}
+tax_sale_events:
+  - {stage: certificate_sale, date: file, amount: sale_amount, certificate: certificate}
+extra_pii: [owner, buyer]
+terms:
+  url: https://www.madisoncountyil.gov/treasurer/ts_rpt.php
+  summary: "Madison County IL Treasurer's Tax Sale Reports, free PDFs on the county's site, no login, CAPTCHA or fee; no license or reuse restriction stated on the page or in the files. www.madisoncountyil.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

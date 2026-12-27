@@ -1,0 +1,35 @@
+{
+ "rows": [
+  {
+   "amount": "2,311.35",
+   "section": "2023",
+   "taxpayer": "TESTOWNER 93A486"
+  },
+  {
+   "amount": "176.09",
+   "section": "2023",
+   "taxpayer": "TESTOWNER 82B54E LLC"
+  },
+  {
+   "amount": "4,361.44",
+   "section": "2023",
+   "taxpayer": "TESTOWNER 2EE414"
+  },
+  {
+   "amount": "1,250.68",
+   "section": "2023",
+   "taxpayer": "TESTOWNER 7A4C46"
+  },
+  {
+   "amount": "1,860.06",
+   "section": "2023",
+   "taxpayer": "TESTOWNER B76219"
+  },
+  {
+   "amount": "3,832.04",
+   "section": "2023",
+   "taxpayer": "TESTOWNER 2DA9BF"
+  }
+ ],
+ "url": "https://durhammaine.gov/uploads/2025-annual-report.pdf"
+}

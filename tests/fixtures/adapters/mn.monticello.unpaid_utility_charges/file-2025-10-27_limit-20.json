@@ -1,0 +1,125 @@
+{
+ "rows": [
+  {
+   "certified": "1,006.10",
+   "customer": "TESTOWNER 01819E",
+   "file": "2025-10-27",
+   "parcel_number": "155-086-007060"
+  },
+  {
+   "certified": "1,013.51",
+   "customer": "TESTOWNER 0CCC3F",
+   "file": "2025-10-27",
+   "parcel_number": "155-109-004030"
+  },
+  {
+   "certified": "1,128.73",
+   "customer": "TESTOWNER F45297",
+   "file": "2025-10-27",
+   "parcel_number": "155-040-001020"
+  },
+  {
+   "certified": "717.30",
+   "customer": "TESTOWNER 53D773",
+   "file": "2025-10-27",
+   "parcel_number": "155-061-002060"
+  },
+  {
+   "certified": "183.44",
+   "customer": "TESTOWNER 73303B",
+   "file": "2025-10-27",
+   "parcel_number": "155-086-005080"
+  },
+  {
+   "certified": "3,144.31",
+   "customer": "TESTOWNER 42E379",
+   "file": "2025-10-27",
+   "parcel_number": "155-114-003020"
+  },
+  {
+   "certified": "1,029.49",
+   "customer": "TESTOWNER 776C36",
+   "file": "2025-10-27",
+   "parcel_number": "155-010-044061"
+  },
+  {
+   "certified": "1,289.87",
+   "customer": "TESTOWNER 6067F5",
+   "file": "2025-10-27",
+   "parcel_number": "155-010-067130"
+  },
+  {
+   "certified": "1,156.23",
+   "customer": "TESTOWNER D62AA0",
+   "file": "2025-10-27",
+   "parcel_number": "155-045-006010"
+  },
+  {
+   "certified": "1,296.86",
+   "customer": "TESTOWNER BD28FF",
+   "file": "2025-10-27",
+   "parcel_number": "155-059-003070"
+  },
+  {
+   "certified": "2,610.25",
+   "customer": "TESTOWNER CC7CEB",
+   "file": "2025-10-27",
+   "parcel_number": "155-097-002060"
+  },
+  {
+   "certified": "218.51",
+   "customer": "TESTOWNER 2F4C42",
+   "file": "2025-10-27",
+   "parcel_number": "155-080-005070"
+  },
+  {
+   "certified": "1,271.63",
+   "customer": "TESTOWNER 7A180D",
+   "file": "2025-10-27",
+   "parcel_number": "155-080-006160"
+  },
+  {
+   "certified": "178.95",
+   "customer": "TESTOWNER 05F372",
+   "file": "2025-10-27",
+   "parcel_number": "155-080-006200"
+  },
+  {
+   "certified": "935.21",
+   "customer": "TESTOWNER 8BFC5D",
+   "file": "2025-10-27",
+   "parcel_number": "155-080-007140"
+  },
+  {
+   "certified": "2,378.61",
+   "customer": "TESTOWNER F5F9BC",
+   "file": "2025-10-27",
+   "parcel_number": "155-103-003170"
+  },
+  {
+   "certified": "1,273.56",
+   "customer": "TESTOWNER 24B50D",
+   "file": "2025-10-27",
+   "parcel_number": "155-103-003070"
+  },
+  {
+   "certified": "1,045.27",
+   "customer": "TESTOWNER CDFFF0",
+   "file": "2025-10-27",
+   "parcel_number": "155-103-003050"
+  },
+  {
+   "certified": "784.75",
+   "customer": "TESTOWNER A6AABA",
+   "file": "2025-10-27",
+   "parcel_number": "155-103-002040"
+  },
+  {
+   "certified": "864.70",
+   "customer": "TESTOWNER C0FC25",
+   "file": "2025-10-27",
+   "parcel_number": "155-082-001090"
+  }
+ ],
+ "url": "https://www.monticellomn.gov/AgendaCenter/ViewFile/Item/1401?fileID=23869"
+}

@@ -1,0 +1,140 @@
+{
+ "rows": [
+  {
+   "cry_out_bid": "8,043.77",
+   "fair_market_value": "177,500",
+   "location": "TESTOWNER 34776E",
+   "owner": "TESTOWNER 923F3F",
+   "parcel_number": "13080C A002",
+   "sale_date": "2026-07-07",
+   "tax_years": "2023,2024,2025"
+  },
+  {
+   "cry_out_bid": "12,921.60",
+   "fair_market_value": "291,300",
+   "location": "TESTOWNER E8B752",
+   "owner": "TESTOWNER C9A757",
+   "parcel_number": "13087C F030",
+   "sale_date": "2026-07-07",
+   "tax_years": "2024,2025"
+  },
+  {
+   "cry_out_bid": "11,911.83",
+   "fair_market_value": "289,200",
+   "location": "TESTOWNER 2145DF",
+   "owner": "TESTOWNER 398A6D",
+   "parcel_number": "13136D C023",
+   "sale_date": "2026-07-07",
+   "tax_years": "2024,2025"
+  },
+  {
+   "cry_out_bid": "10,299.34",
+   "fair_market_value": "220,800",
+   "location": "TESTOWNER 43C75F",
+   "owner": "TESTOWNER FFBC86",
+   "parcel_number": "13147C A025",
+   "sale_date": "2026-07-07",
+   "tax_years": "2024,2025"
+  },
+  {
+   "cry_out_bid": "11,265.25",
+   "fair_market_value": "245,000",
+   "location": "TESTOWNER 0FD954",
+   "owner": "TESTOWNER FFBC86",
+   "parcel_number": "13147C A031",
+   "sale_date": "2026-07-07",
+   "tax_years": "2024,2025"
+  },
+  {
+   "cry_out_bid": "12,000.14",
+   "fair_market_value": "292,000",
+   "location": "TESTOWNER 3F408F",
+   "owner": "TESTOWNER DABC1C",
+   "parcel_number": "13153B E006",
+   "sale_date": "2026-07-07",
+   "tax_years": "2024,2025"
+  },
+  {
+   "cry_out_bid": "8,025.03",
+   "fair_market_value": "194,700",
+   "location": "TESTOWNER B7AFA4",
+   "owner": "TESTOWNER C453F5 LLC",
+   "parcel_number": "13171B C058",
+   "sale_date": "2026-07-07",
+   "tax_years": "2024,2025"
+  },
+  {
+   "cry_out_bid": "12,182.62",
+   "fair_market_value": "268,600",
+   "location": "TESTOWNER EAF4A6",
+   "owner": "TESTOWNER D0749F LLC",
+   "parcel_number": "13208B B003",
+   "sale_date": "2026-07-07",
+   "tax_years": "2024,2025"
+  },
+  {
+   "cry_out_bid": "10,614.94",
+   "fair_market_value": "282,400",
+   "location": "TESTOWNER FEA105",
+   "owner": "TESTOWNER A04B05",
+   "parcel_number": "13217B A003",
+   "sale_date": "2026-07-07",
+   "tax_years": "2024,2025"
+  },
+  {
+   "cry_out_bid": "10,414.13",
+   "fair_market_value": "229,100",
+   "location": "TESTOWNER 56FF72",
+   "owner": "TESTOWNER 6A4207 LLC",
+   "parcel_number": "13234C B001",
+   "sale_date": "2026-07-07",
+   "tax_years": "2024,2025"
+  },
+  {
+   "cry_out_bid": "10,549.59",
+   "fair_market_value": "246,600",
+   "location": "TESTOWNER CF3D49",
+   "owner": "TESTOWNER 0EBB91",
+   "parcel_number": "13246B B020",
+   "sale_date": "2026-07-07",
+   "tax_years": "2024,2025"
+  },
+  {
+   "cry_out_bid": "10,727.16",
+   "fair_market_value": "253,500",
+   "location": "TESTOWNER 392CE9",
+   "owner": "TESTOWNER 892512",
+   "parcel_number": "05176A D012",
+   "sale_date": "2026-07-07",
+   "tax_years": "2024,2025"
+  },
+  {
+   "cry_out_bid": "11,762.32",
+   "fair_market_value": "266,900",
+   "location": "TESTOWNER 861DBD",
+   "owner": "TESTOWNER 973E0B",
+   "parcel_number": "05234B A011",
+   "sale_date": "2026-07-07",
+   "tax_years": "2024,2025"
+  },
+  {
+   "cry_out_bid": "35,222.85",
+   "fair_market_value": "588,600",
+   "location": "TESTOWNER 0E4CFF",
+   "owner": "TESTOWNER DB8BD6",
+   "parcel_number": "06070 091002",
+   "sale_date": "2026-07-07",
+   "tax_years": "2023,2024,2025"
+  },
+  {
+   "cry_out_bid": "1,736.30",
+   "fair_market_value": "138,300",
+   "location": "TESTOWNER 0E4CFF",
+   "owner": "TESTOWNER DB8BD6",
+   "parcel_number": "06070 091002Y",
+   "sale_date": "2026-07-07",
+   "tax_years": "2023,2024,2025"
+  }
+ ],
+ "url": "https://publicaccess.claytoncountyga.gov/content/PDF/july_2026_tax_sale.pdf"
+}

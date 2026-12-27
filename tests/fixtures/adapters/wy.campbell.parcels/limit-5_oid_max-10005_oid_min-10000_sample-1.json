@@ -1,0 +1,98 @@
+{
+ "attributes": [
+  {
+   "MAILADDR1": "TESTOWNER FC56A8",
+   "MAILADDR2": "",
+   "MAILADDRCITY": "HOUSTON",
+   "MAILADDRZIP": "77056-2790",
+   "MAILINGADDRST": "TX",
+   "Name": "50722620800200",
+   "OBJECTID": 10000,
+   "OWNERNAME1": "TESTOWNER 951597 CORP",
+   "OWNERNAME2": "TESTOWNER 5626C3",
+   "PROPERTYADDR": "TESTOWNER C130CC"
+  },
+  {
+   "MAILADDR1": "TESTOWNER 653883",
+   "MAILADDR2": "",
+   "MAILADDRCITY": "GILLETTE",
+   "MAILADDRZIP": "82717-1143",
+   "MAILINGADDRST": "WY",
+   "Name": "50722042400100",
+   "OBJECTID": 10001,
+   "OWNERNAME1": "TESTOWNER 7FD8C0 LLC",
+   "OWNERNAME2": "",
+   "PROPERTYADDR": "TESTOWNER A9AB29"
+  },
+  {
+   "MAILADDR1": "TESTOWNER C30FB2",
+   "MAILADDR2": "",
+   "MAILADDRCITY": "GILLETTE",
+   "MAILADDRZIP": "82718-7561",
+   "MAILINGADDRST": "WY",
+   "Name": "50722042400500",
+   "OBJECTID": 10002,
+   "OWNERNAME1": "TESTOWNER CED3CC",
+   "OWNERNAME2": "",
+   "PROPERTYADDR": "TESTOWNER BFA617"
+  },
+  {
+   "MAILADDR1": "TESTOWNER FB12AA",
+   "MAILADDR2": "",
+   "MAILADDRCITY": "GILLETTE",
+   "MAILADDRZIP": "82718-7561",
+   "MAILINGADDRST": "WY",
+   "Name": "50722042401400",
+   "OBJECTID": 10003,
+   "OWNERNAME1": "TESTOWNER 23F8CF",
+   "OWNERNAME2": "",
+   "PROPERTYADDR": "TESTOWNER 32CE63"
+  },
+  {
+   "MAILADDR1": "TESTOWNER F7F47B",
+   "MAILADDR2": "",
+   "MAILADDRCITY": "PINE HAVEN",
+   "MAILADDRZIP": "82721-9600",
+   "MAILINGADDRST": "WY",
+   "Name": "50722721400700",
+   "OBJECTID": 10004,
+   "OWNERNAME1": "TESTOWNER F2A765",
+   "OWNERNAME2": "",
+   "PROPERTYADDR": "TESTOWNER 972019"
+  }
+ ],
+ "layer": "https://services3.arcgis.com/4bXlKnUVV4OdWWbc/arcgis/rest/services/CampbellCountyWY_BeaconUpdated/FeatureServer/15",
+ "shapes": [
+  {
+   "centroid": [
+    -105.4798087,
+    44.2896862
+   ]
+  },
+  {
+   "centroid": [
+    -105.5461432,
+    44.2897715
+   ]
+  },
+  {
+   "centroid": [
+    -105.5465215,
+    44.2897654
+   ]
+  },
+  {
+   "centroid": [
+    -105.5472423,
+    44.2897638
+   ]
+  },
+  {
+   "centroid": [
+    -105.5028909,
+    44.2899326
+   ]
+  }
+ ],
+ "where": "OBJECTID>=10000 AND OBJECTID<10005"
+}

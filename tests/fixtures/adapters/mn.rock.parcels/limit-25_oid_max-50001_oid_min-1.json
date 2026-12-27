@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "AVCLAS": "201",
+   "OBJECTID": 1,
+   "OWADR2": "TESTOWNER 06B646",
+   "OWADR3": " ",
+   "OWCITY": "LUVERNE",
+   "OWNAME": "TESTOWNER BE58AE",
+   "OWSTATE": "MN",
+   "OWZIPF": "56156-4250",
+   "PIN": "12-0180-100"
+  },
+  {
+   "AVCLAS": "101",
+   "OBJECTID": 2,
+   "OWADR2": "TESTOWNER D5FF54",
+   "OWADR3": " ",
+   "OWCITY": "LUVERNE",
+   "OWNAME": "TESTOWNER 1739E2",
+   "OWSTATE": "MN",
+   "OWZIPF": "56156-4127",
+   "PIN": "12-0178-000"
+  },
+  {
+   "AVCLAS": "101",
+   "OBJECTID": 3,
+   "OWADR2": "TESTOWNER 4F8DC5",
+   "OWADR3": " ",
+   "OWCITY": "LUVERNE",
+   "OWNAME": "TESTOWNER B98A82 LLC",
+   "OWSTATE": "MN",
+   "OWZIPF": "56156-4199",
+   "PIN": "12-0180-000"
+  },
+  {
+   "AVCLAS": "101",
+   "OBJECTID": 4,
+   "OWADR2": "TESTOWNER 4F8DC5",
+   "OWADR3": " ",
+   "OWCITY": "LUVERNE",
+   "OWNAME": "TESTOWNER B98A82 LLC",
+   "OWSTATE": "MN",
+   "OWZIPF": "56156-4199",
+   "PIN": "12-0179-000"
+  },
+  {
+   "AVCLAS": "101",
+   "OBJECTID": 5,
+   "OWADR2": "TESTOWNER 600F8F",
+   "OWADR3": " ",
+   "OWCITY": "KANSAS CITY",
+   "OWNAME": "TESTOWNER 76EE04",
+   "OWSTATE": "MO",
+   "OWZIPF": "64110-3533",
+   "PIN": "12-0182-000"
+  },
+  {
+   "AVCLAS": "101",
+   "OBJECTID": 6,
+   "OWADR2": "TESTOWNER D5FF54",
+   "OWADR3": " ",
+   "OWCITY": "LUVERNE",
+   "OWNAME": "TESTOWNER 1739E2",
+   "OWSTATE": "MN",
+   "OWZIPF": "56156-4127",
+   "PIN": "12-0181-100"
+  },
+  {
+   "AVCLAS": "552",
+   "OBJECTID": 7,
+   "OWADR2": "TESTOWNER 7D56C6",
+   "OWADR3": " ",
+   "OWCITY": "ST PAUL",
+   "OWNAME": "TESTOWNER 2FAADD",
+   "OWSTATE": "MN",
+   "OWZIPF": "55155-4030",
+   "PIN": "09-0120-000"
+  },
+  {
+   "AVCLAS": "552",
+   "OBJECTID": 8,
+   "OWADR2": "TESTOWNER 7D56C6",
+   "OWADR3": " ",
+   "OWCITY": "ST PAUL",
+   "OWNAME": "TESTOWNER 2FAADD",
+   "OWSTATE": "MN",
+   "OWZIPF": "55155-4030",
+   "PIN": "09-0120-100"
+  },
+  {
+   "AVCLAS": "952",
+   "OBJECTID": 9,
+   "OWADR2": "TESTOWNER 7D56C6",
+   "OWADR3": " ",
+   "OWCITY": "ST PAUL",
+   "OWNAME": "TESTOWNER 2FAADD",
+   "OWSTATE": "MN",
+   "OWZIPF": "55155-4030",
+   "PIN": "09-0120-200"
+  },
+  {
+   "AVCLAS": "552",
+   "OBJECTID": 10,
+   "OWADR2": "TESTOWNER 7D56C6",
+   "OWADR3": " ",
+   "OWCITY": "ST PAUL",
+   "OWNAME": "TESTOWNER 2FAADD",
+   "OWSTATE": "MN",
+   "OWZIPF": "55155-4030",
+   "PIN": "09-0120-300"
+  },
+  {
+   "AVCLAS": "552",
+   "OBJECTID": 11,
+   "OWADR2": "TESTOWNER 7D56C6",
+   "OWADR3": " ",
+   "OWCITY": "ST PAUL",
+   "OWNAME": "TESTOWNER 2FAADD",
+   "OWSTATE": "MN",
+   "OWZIPF": "55155-4030",
+   "PIN": "09-0120-600"
+  },
+  {
+   "AVCLAS": "552",
+   "OBJECTID": 12,
+   "OWADR2": "TESTOWNER 7D56C6",
+   "OWADR3": " ",
+   "OWCITY": "ST PAUL",
+   "OWNAME": "TESTOWNER 2FAADD",
+   "OWSTATE": "MN",
+   "OWZIPF": "55155-4030",
+   "PIN": "09-0120-400"
+  },
+  {
+   "AVCLAS": "101",
+   "OBJECTID": 13,
+   "OWADR2": "TESTOWNER 2B8D7A",
+   "OWADR3": " ",
+   "OWCITY": "LUVERNE",
+   "OWNAME": "TESTOWNER 7D6C27",
+   "OWSTATE": "MN",
+   "OWZIPF": "56156-4097",
+   "PIN": "09-0121-100"
+  },
+  {
+   "AVCLAS": "201",
+   "OBJECTID": 14,
+   "OWADR2": "TESTOWNER 6EB730",
+   "OWADR3": " ",
+   "OWCITY": "LUVERNE",
+   "OWNAME": "TESTOWNER 647C6B",
+   "OWSTATE": "MN",
+   "OWZIPF": "56156-4097",
+   "PIN": "09-0123-100"
+  },
+  {
+   "AVCLAS": "101",
+   "OBJECTID": 15,
+   "OWADR2": "TESTOWNER 8E93CA",
+   "OWADR3": "TESTOWNER 90C7E2",
+   "OWCITY": "SIOUX FALLS",
+   "OWNAME": "TESTOWNER D3DBFA",
+   "OWSTATE": "SD",
+   "OWZIPF": "57108-3177",
+   "PIN": "09-0123-000"
+  },
+  {
+   "AVCLAS": "101",
+   "OBJECTID": 16,
+   "OWADR2": "TESTOWNER 153E99",
+   "OWADR3": "TESTOWNER 63F248",
+   "OWCITY": "SIOUX FALLS",
+   "OWNAME": "TESTOWNER 4A508B",
+   "OWSTATE": "SD",
+   "OWZIPF": "57108-5988",
+   "PIN": "09-0122-100"
+  },
+  {
+   "AVCLAS": "101",
+   "OBJECTID": 17,
+   "OWADR2": "TESTOWNER 153E99",
+   "OWADR3": "TESTOWNER 63F248",
+   "OWCITY": "SIOUX FALLS",
+   "OWNAME": "TESTOWNER 4A508B",
+   "OWSTATE": "SD",
+   "OWZIPF": "57108-5988",
+   "PIN": "09-0122-000"
+  },
+  {
+   "AVCLAS": "101",
+   "OBJECTID": 18,
+   "OWADR2": "TESTOWNER 130A57",
+   "OWADR3": " ",
+   "OWCITY": "LUVERNE",
+   "OWNAME": "TESTOWNER 86F02A",
+   "OWSTATE": "MN",
+   "OWZIPF": "56156-4040",
+   "PIN": "09-0124-100"
+  },
+  {
+   "AVCLAS": "101",
+   "OBJECTID": 19,
+   "OWADR2": "TESTOWNER 130A57",
+   "OWADR3": " ",
+   "OWCITY": "LUVERNE",
+   "OWNAME": "TESTOWNER 09A65E",
+   "OWSTATE": "MN",
+   "OWZIPF": "56156-4040",
+   "PIN": "09-0124-000"
+  },
+  {
+   "AVCLAS": "201",
+   "OBJECTID": 20,
+   "OWADR2": "TESTOWNER 78D1A7",
+   "OWADR3": " ",
+   "OWCITY": "LUVERNE",
+   "OWNAME": "TESTOWNER 277E97",
+   "OWSTATE": "MN",
+   "OWZIPF": "56156-4040",
+   "PIN": "09-0124-200"
+  },
+  {
+   "AVCLAS": "101",
+   "OBJECTID": 21,
+   "OWADR2": "TESTOWNER 130A57",
+   "OWADR3": " ",
+   "OWCITY": "LUVERNE",
+   "OWNAME": "TESTOWNER FCB0A2",
+   "OWSTATE": "MN",
+   "OWZIPF": "56156-4040",
+   "PIN": "09-0124-300"
+  },
+  {
+   "AVCLAS": "101",
+   "OBJECTID": 22,
+   "OWADR2": "TESTOWNER 8022EF",
+   "OWADR3": " ",
+   "OWCITY": "LUVERNE",
+   "OWNAME": "TESTOWNER 76DC66",
+   "OWSTATE": "MN",
+   "OWZIPF": "56156-4233",
+   "PIN": "09-0127-000"
+  },
+  {
+   "AVCLAS": "202",
+   "OBJECTID": 23,
+   "OWADR2": "TESTOWNER C68729",
+   "OWADR3": "TESTOWNER AD9E5F",
+   "OWCITY": "MAGNOLIA",
+   "OWNAME": "TESTOWNER F79326",
+   "OWSTATE": "MN",
+   "OWZIPF": "56158-4028",
+   "PIN": "09-0126-000"
+  },
+  {
+   "AVCLAS": "201",
+   "OBJECTID": 24,
+   "OWADR2": "TESTOWNER 298E31",
+   "OWADR3": " ",
+   "OWCITY": "LUVERNE",
+   "OWNAME": "TESTOWNER AB2277",
+   "OWSTATE": "MN",
+   "OWZIPF": "56156-4040",
+   "PIN": "09-0126-100"
+  },
+  {
+   "AVCLAS": "101",
+   "OBJECTID": 25,
+   "OWADR2": "TESTOWNER 419DF2",
+   "OWADR3": "TESTOWNER 8D8E34",
+   "OWCITY": "LUVERNE",
+   "OWNAME": "TESTOWNER 2D0CE0",
+   "OWSTATE": "MN",
+   "OWZIPF": "56156-4039",
+   "PIN": "09-0126-200"
+  }
+ ],
+ "layer": "https://services7.arcgis.com/oCC7QpfowpTga37A/arcgis/rest/services/Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -96.1669869,
+    43.6760436
+   ]
+  },
+  {
+   "centroid": [
+    -96.1610381,
+    43.6794796
+   ]
+  },
+  {
+   "centroid": [
+    -96.1644925,
+    43.6760708
+   ]
+  },
+  {
+   "centroid": [
+    -96.1604621,
+    43.6760762
+   ]
+  },
+  {
+   "centroid": [
+    -96.167752,
+    43.68686
+   ]
+  },
+  {
+   "centroid": [
+    -96.1686976,
+    43.6783941
+   ]
+  },
+  {
+   "centroid": [
+    -96.2001478,
+    43.699688
+   ]
+  },
+  {
+   "centroid": [
+    -96.1964065,
+    43.6963786
+   ]
+  },
+  {
+   "centroid": [
+    -96.1995428,
+    43.6909623
+   ]
+  },
+  {
+   "centroid": [
+    -96.1975677,
+    43.6906425
+   ]
+  },
+  {
+   "centroid": [
+    -96.2118873,
+    43.698533
+   ]
+  },
+  {
+   "centroid": [
+    -96.2075578,
+    43.6960832
+   ]
+  },
+  {
+   "centroid": [
+    -96.2074281,
+    43.7014901
+   ]
+  },
+  {
+   "centroid": [
+    -96.2142196,
+    43.7029183
+   ]
+  },
+  {
+   "centroid": [
+    -96.2179081,
+    43.7015393
+   ]
+  },
+  {
+   "centroid": [
+    -96.2175896,
+    43.6966927
+   ]
+  },
+  {
+   "centroid": [
+    -96.2175545,
+    43.6985103
+   ]
+  },
+  {
+   "centroid": [
+    -96.2219609,
+    43.6907648
+   ]
+  },
+  {
+   "centroid": [
+    -96.2177852,
+    43.6898489
+   ]
+  },
+  {
+   "centroid": [
+    -96.2154712,
+    43.689348
+   ]
+  },
+  {
+   "centroid": [
+    -96.2182437,
+    43.6921373
+   ]
+  },
+  {
+   "centroid": [
+    -96.2274952,
+    43.6999368
+   ]
+  },
+  {
+   "centroid": [
+    -96.2320591,
+    43.6893345
+   ]
+  },
+  {
+   "centroid": [
+    -96.2272894,
+    43.689463
+   ]
+  },
+  {
+   "centroid": [
+    -96.2275114,
+    43.6927805
+   ]
+  }
+ ],
+ "where": "(PIN IS NOT NULL AND PIN <> '') AND (OBJECTID>=1 AND OBJECTID<50001)"
+}

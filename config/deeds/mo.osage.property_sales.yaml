@@ -1,0 +1,36 @@
+source_id: mo.osage.property_sales
+state: MO
+min_interval_s: 2.0
+county_fips: "29151"
+# Osage County MO parcels as the county's 911 office published them on 2026-09-16 (11,669
+# rows): the last sale of each of the 1,891 parcels whose BUYER is filled,
+# with seller, buyer, deed type, book and page. The buyer is the owner on the roll on 1,119 of the 1,146
+# such rows of the 2025 copy, so the direction is as labelled. The price is filled on few. The other parcels are in
+# mo.osage.last_deed.
+api: arcgis
+layer_url: https://services2.arcgis.com/bHCR7EW2rtRWmtnn/arcgis/rest/services/Parcels_9_2026/FeatureServer/0
+where: "BUYER <> '' AND SALE_DATE >= DATE '1901-01-01' AND SALE_DATE <= CURRENT_TIMESTAMP"
+order_by: [FID]
+select: [FID, PARCELPIN, RECORDING, SALE_DATE, SALE_AMOUN, SALE_TYPE, SELLER, BUYER]
+date_field: SALE_DATE
+date_format: {SALE_DATE: epoch_ms}   # sales of 1966 to 1973 are small numbers
+single_partition: true
+uid: [PARCELPIN, SALE_DATE, RECORDING, SALE_TYPE]
+doc_type:
+  field: SALE_TYPE
+  default: OTHER   # "N/A", blank, "DEATH CERTIFICATE", "Split/Combination" and the rest
+  map: {"WARRANTY DEED": DEED, "QUIT CLAIM DEED": DEED, "SPECIAL WARRANTY DEED": DEED, "TRUSTEE'S DEED": DEED, "REPRESENTATIVE'S DEED": DEED, "DEED IN TRUST": DEED, "TAX DEED": DEED, "JUDICIAL DEED": DEED}
+doc_type_raw: {field: SALE_TYPE}
+consideration: SALE_AMOUN
+parties:
+  - role: grantor
+    name: SELLER
+  - role: grantee
+    name: BUYER
+parcel: {kind: pin, field: PARCELPIN, county_fips: "29151"}   # = mo.osage.parcels PARCELPIN
+terms:
+  url: https://www.arcgis.com/home/item.html?id=4ac65b47c0d94eb5969a0017821ea29b
+  summary: "Public hosted feature service 'Parcels_9_2026' on the Osage County MO 911 office's ArcGIS Online account (osageco911), free, no login, token or CAPTCHA. The item states no licence, credit, terms or access note, so none was found that bars automated reading (read 2026-12-23). services2.arcgis.com/robots.txt answers 403 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

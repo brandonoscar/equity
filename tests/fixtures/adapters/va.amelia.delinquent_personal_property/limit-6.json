@@ -1,0 +1,47 @@
+{
+ "rows": [
+  {
+   "amount_due": "747.45",
+   "list_as_of": "2026-10-01",
+   "name": "TESTOWNER 32C20E LLC",
+   "other_name": "TESTOWNER 458B90",
+   "years": "2022-2024"
+  },
+  {
+   "amount_due": "3,529.64",
+   "list_as_of": "2026-10-01",
+   "name": "TESTOWNER 7B2FB3",
+   "other_name": "",
+   "years": "2024-2025"
+  },
+  {
+   "amount_due": "719.53",
+   "list_as_of": "2026-10-01",
+   "name": "TESTOWNER 254C1D",
+   "other_name": "",
+   "years": "2025-2025"
+  },
+  {
+   "amount_due": "16.60",
+   "list_as_of": "2026-10-01",
+   "name": "TESTOWNER B04C92 LLC",
+   "other_name": "",
+   "years": "2021-2021"
+  },
+  {
+   "amount_due": "500.00",
+   "list_as_of": "2026-10-01",
+   "name": "TESTOWNER 22BDF7",
+   "other_name": "",
+   "years": "2025-2025"
+  },
+  {
+   "amount_due": "639.84",
+   "list_as_of": "2026-10-01",
+   "name": "TESTOWNER FC93BE",
+   "other_name": "",
+   "years": "2025-2025"
+  }
+ ],
+ "url": "https://www.ameliacova.com/Document%20Center/Department/Treasurer/PP%20delinquent%20list%209.30.2026.pdf?t=202610011402270"
+}

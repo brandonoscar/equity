@@ -1,0 +1,84 @@
+{
+ "layer": "https://www.1stdistrict.org/arcgis/rest/services/Hamlin/hamlinmapnetpro/FeatureServer/9",
+ "rows": [
+  {
+   "BOOK": "99",
+   "DEED_TYPE": "TD",
+   "FILED_DATE": "01/16/2019",
+   "INSTRUMENT": "01/08/2019",
+   "OBJECTID": 1,
+   "PAGE": "15",
+   "RECORD": "2181",
+   "SALE_PR": "280000",
+   "SALE_SEQUE": "19-0015",
+   "SALE_TYPE": "2",
+   "SALE_YEAR": "2019"
+  },
+  {
+   "BOOK": "73",
+   "DEED_TYPE": "WD",
+   "FILED_DATE": "04/23/1993",
+   "INSTRUMENT": "04/08/1993",
+   "OBJECTID": 2,
+   "PAGE": "114",
+   "RECORD": "2194",
+   "SALE_PR": "72000",
+   "SALE_SEQUE": " ",
+   "SALE_TYPE": "0",
+   "SALE_YEAR": "0"
+  },
+  {
+   "BOOK": "70",
+   "DEED_TYPE": "AT",
+   "FILED_DATE": "10/24/2023",
+   "INSTRUMENT": "10/20/2023",
+   "OBJECTID": 3,
+   "PAGE": "245",
+   "RECORD": "2594",
+   "SALE_PR": "0",
+   "SALE_SEQUE": "23-0383",
+   "SALE_TYPE": "2",
+   "SALE_YEAR": "2023"
+  },
+  {
+   "BOOK": "89",
+   "DEED_TYPE": "WD",
+   "FILED_DATE": "03/16/2009",
+   "INSTRUMENT": "03/12/2009",
+   "OBJECTID": 4,
+   "PAGE": "71",
+   "RECORD": "2576",
+   "SALE_PR": "425000",
+   "SALE_SEQUE": " ",
+   "SALE_TYPE": "0",
+   "SALE_YEAR": "0"
+  },
+  {
+   "BOOK": "100",
+   "DEED_TYPE": "TD",
+   "FILED_DATE": "11/20/2020",
+   "INSTRUMENT": "11/02/2020",
+   "OBJECTID": 5,
+   "PAGE": "346",
+   "RECORD": "2218",
+   "SALE_PR": "1226305",
+   "SALE_SEQUE": "20-0372",
+   "SALE_TYPE": "2",
+   "SALE_YEAR": "2021"
+  },
+  {
+   "BOOK": "83",
+   "DEED_TYPE": "WD",
+   "FILED_DATE": "12/01/2003",
+   "INSTRUMENT": "11/25/2003",
+   "OBJECTID": 6,
+   "PAGE": "452",
+   "RECORD": "2213",
+   "SALE_PR": "475000",
+   "SALE_SEQUE": " ",
+   "SALE_TYPE": "0",
+   "SALE_YEAR": "0"
+  }
+ ],
+ "where": "(FILED_DATE LIKE '%/19__' OR FILED_DATE LIKE '%/20__') AND OBJECTID >= 1 AND OBJECTID < 2001"
+}

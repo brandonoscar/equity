@@ -141,12 +141,15 @@ nj.union.recorder_index:
   max_searches_per_day: 450
   results_per_page: 100
   max_pages_per_search: 10
-# Pennsylvania recorder index on Tyler EagleWeb (src/equity/adapters/tyler_eagleweb.py, one config
+# Pennsylvania and Georgia recorder indexes on Tyler EagleWeb (src/equity/adapters/tyler_eagleweb.py, one config
 # per county in config/recorders/). A day costs 4 requests to open the session (once), one search
 # post and one request per further 100 results.
 
 pa.chester.recorder_index:
-  min_interval_s: 4.0
+  min_interval_s: 2.5  # tx.tom_green read 3,651 days from the same server at 2.5 s (2026-12-23)
+
+ga.muscogee.recorder_index:
+  min_interval_s: 2.5
 
 # County clerk and recorder official records indexes on Tyler Technologies Self-Service
 # (Texas, Arizona, Colorado, Idaho, Michigan, New York, Washington)
@@ -571,6 +574,13 @@ nc.forsyth.recorder_index:
 mt.lincoln.recorder_index:
   min_interval_s: 3.0
 
+# ClerkTrack Web (src/equity/adapters/clerktrack.py; NM): one search a day, one request per
+# further page of 25 documents and one per document whose party cells are ambiguous.
+nm.hidalgo.recorder_index:
+  min_interval_s: 2.0
+nm.otero.recorder_index:
+  min_interval_s: 2.0
+
 # BIS The Lookup, Tennessee form (src/equity/adapters/bis_davidson.py; Shelby TN): three
 # requests a day, the last about 3 MB (more on a day over the 1000-row cap); one request
 # every 3 seconds.
@@ -594,6 +604,37 @@ nj.burlington.recorder_index:
 # about 5 GET result pages of 100 party rows; one request every 2 seconds.
 ny.dutchess.clerk_index:
   min_interval_s: 2.0
+
+# Dougherty County GA superior court clerk (src/equity/adapters/tyler_research.py): one JSON
+# post per document type and quarter.
+ga.dougherty.recorder_index:
+  min_interval_s: 2.5
+# Newton County GA superior court clerk: the same adapter, after the page's guest button.
+ga.newton.recorder_index:
+  min_interval_s: 2.5
+# Georgia magistrate courts' public case search (src/equity/adapters/ga_magistrate_judgments.py):
+# one page per case, 27 counties on one host.
+ga.magistrate.civil_judgments:
+  min_interval_s: 2.5
+# Columbia County GA superior court dockets (src/equity/adapters/ga_columbia_dockets.py): the
+# clerk's own small site.
+ga.columbia.court_judgments:
+  min_interval_s: 3.0
+
+# Dougherty County GA magistrate court docket (src/equity/adapters/ga_dougherty_magistrate.py):
+# one JSON post per case number.
+ga.dougherty.magistrate_judgments:
+  min_interval_s: 2.1
+# Oconee County GA magistrate court docket: the same adapter and search.
+ga.oconee.magistrate_judgments:
+  min_interval_s: 2.1
+# Clayton County GA court case inquiry (src/equity/adapters/ga_clayton_courts.py): one page per case.
+ga.clayton.court_judgments:
+  min_interval_s: 2.1
+# DeKalb County AL Judge of Probate records (src/equity/adapters/ims_probate.py): one JSON
+# get per book, week and page of 100 documents.
+al.dekalb.recorder_index:
+  min_interval_s: 2.5
 
 # Cowlitz County WA Auditor's Public Record Search (Laserfiche WebLink; src/equity/adapters/
 # laserfiche_weblink.py): one JSON post a day, 500 documents a page.

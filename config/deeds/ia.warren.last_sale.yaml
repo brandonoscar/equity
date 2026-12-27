@@ -1,0 +1,29 @@
+source_id: ia.warren.last_sale
+state: IA
+county_fips: "19181"
+# Warren County IA assessor parcels as the City of Norwalk republishes them (item 'WCParcels5_18',
+# 36,052 rows, uploaded 2023-05-18): each parcel's latest sale then. A dated copy: sales after
+# 2023-05 are not in it, so its owners (DEEDHOLD) are out of date and are not read as parcels.
+# Deedbook / Deedpage and NUTC (the assessor's sale condition code) stay in the source record.
+# One DEED instrument per parcel and sale date, no parties, the price as consideration (0 = none).
+api: arcgis
+min_interval_s: 2.0
+layer_url: https://services.arcgis.com/lcU85Lh3UvDs5Naw/arcgis/rest/services/WCParcels5_18/FeatureServer/0
+order_by: [FID]
+select: [FID, PARCELID, SLSDATE, SLSAMT, NUTC, Deedbook, Deedpage]
+date_field: SLSDATE
+partition: year
+first_year: 2016
+where: "SLSDATE >= DATE '2016-12-11'"
+uid: [PARCELID, SLSDATE]
+doc_type: DEED
+doc_type_raw: Warren County IA assessor last sale
+consideration: SLSAMT
+parties: []   # no seller or buyer is published
+parcel: {kind: pin, field: PARCELID, county_fips: "19181"}
+terms:
+  url: https://www.arcgis.com/home/item.html?id=c1aaf2c7fae840939e91dfb04543fa3c
+  summary: "City of Norwalk IA public ArcGIS Online item 'WCParcels5_18' (Warren County parcels of 2023-05-18), hosted feature service, no login, token or fee. No licence, reuse or automation clause on the item (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

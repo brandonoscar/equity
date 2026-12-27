@@ -416,10 +416,12 @@ def test_a_site_that_is_down_is_not_a_day_without_records() -> None:
 # Platforms whose "total" is their own count of what they read: search_rows_missing can never
 # fire for them, so a day cut short looks whole. Some sites show no count to compare with. Take a
 # name off when the site's own number is read; before adding one, look for that number.
+# clerktrack: the site prints its number of pages, no count; a missing page is refused.
 # bristol_north: the site shows no count; its search refuses a missing, repeated or short page.
 OWN_COUNT = {
-    "bis_davidson", "bristol_north", "burlington_press", "clatsop_records", "cogov_index",
-    "computer_arts", "dutchess_clerk", "edoctec_webforms", "missoula_research", "mtcounty_webx",
+    "bis_davidson", "bristol_north", "burlington_press", "clatsop_records", "clerktrack",
+    "cogov_index", "computer_arts", "dutchess_clerk", "edoctec_webforms", "missoula_research",
+    "mtcounty_webx",
 }  # fmt: skip
 
 
@@ -518,7 +520,9 @@ def test_a_recorded_day_holds_only_its_own_documents() -> None:
             dates = {r.row["recorded_on"] for r in rows if r.table == "instrument"}
             issues = {r.row["issue_code"] for r in rows if r.table == "data_issue"}
             checked += bool(dates)
-            if dates - {day} and "recorded_date_mismatch" not in issues:
+            # A search of several days holds the days up to its last one.
+            last = date.fromisoformat(str(body.get("last") or day))
+            if any(not day <= d <= last for d in dates) and "recorded_date_mismatch" not in issues:
                 other.add(cls.source_id)
     assert checked > 60, "the samples are no longer read"
     assert other == set()

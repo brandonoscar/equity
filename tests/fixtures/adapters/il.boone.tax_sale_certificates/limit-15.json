@@ -1,0 +1,95 @@
+{
+ "rows": [
+  {
+   "file": "2025-10-30",
+   "parcel_number": "01-32-100-027",
+   "sale_amount": "3,373.29",
+   "status": "Sold"
+  },
+  {
+   "file": "2025-10-30",
+   "parcel_number": "03-23-100-002",
+   "sale_amount": "6,369.76",
+   "status": "Sold"
+  },
+  {
+   "file": "2025-10-30",
+   "parcel_number": "03-24-427-011",
+   "sale_amount": "1,517.00",
+   "status": "Sold"
+  },
+  {
+   "file": "2025-10-30",
+   "parcel_number": "03-26-304-011",
+   "sale_amount": "3,771.22",
+   "status": "Sold"
+  },
+  {
+   "file": "2025-10-30",
+   "parcel_number": "03-26-352-004",
+   "sale_amount": "2,307.88",
+   "status": "Sold"
+  },
+  {
+   "file": "2025-10-30",
+   "parcel_number": "03-27-102-004",
+   "sale_amount": "888.53",
+   "status": "Sold"
+  },
+  {
+   "file": "2025-10-30",
+   "parcel_number": "03-27-379-018",
+   "sale_amount": "2,507.09",
+   "status": "Sold"
+  },
+  {
+   "file": "2025-10-30",
+   "parcel_number": "03-30-102-011",
+   "sale_amount": "3,156.62",
+   "status": "Sold"
+  },
+  {
+   "file": "2025-10-30",
+   "parcel_number": "03-31-278-012",
+   "sale_amount": "9,934.49",
+   "status": "Sold"
+  },
+  {
+   "file": "2025-10-30",
+   "parcel_number": "03-35-100-015",
+   "sale_amount": "2,427.72",
+   "status": "Sold"
+  },
+  {
+   "file": "2025-10-30",
+   "parcel_number": "05-05-176-003",
+   "sale_amount": "6,847.66",
+   "status": "Sold"
+  },
+  {
+   "file": "2025-10-30",
+   "parcel_number": "05-05-176-018",
+   "sale_amount": "15,234.51",
+   "status": "Sold"
+  },
+  {
+   "file": "2025-10-30",
+   "parcel_number": "05-07-276-009",
+   "sale_amount": "2,549.41",
+   "status": "Sold"
+  },
+  {
+   "file": "2025-10-30",
+   "parcel_number": "05-11-277-006",
+   "sale_amount": "4,548.91",
+   "status": "Sold"
+  },
+  {
+   "file": "2025-10-30",
+   "parcel_number": "05-18-105-004",
+   "sale_amount": "6,687.31",
+   "status": "Sold"
+  }
+ ],
+ "url": "https://boonecountytreasurer.us/wp-content/uploads/2025/11/2025-Boone-Tax-Sales-by-Buyer-RE.pdf"
+}

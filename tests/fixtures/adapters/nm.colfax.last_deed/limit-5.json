@@ -1,0 +1,46 @@
+{
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_Colfax/FeatureServer/0",
+ "rows": [
+  {
+   "DEEDTYPE": "ConveyanceDeeds",
+   "FID": 9,
+   "PIN": "1090142145059",
+   "RECEPTION_": 200702633,
+   "SALEDT": 1169510400000,
+   "UPC": "1090142145059"
+  },
+  {
+   "DEEDTYPE": "ConveyanceDeeds",
+   "FID": 222,
+   "PIN": "1149187198330",
+   "RECEPTION_": 200802443,
+   "SALEDT": 1216771200000,
+   "UPC": "1149187198330"
+  },
+  {
+   "DEEDTYPE": "ConveyanceDeeds",
+   "FID": 318,
+   "PIN": "1146191020331",
+   "RECEPTION_": 0,
+   "SALEDT": 1225929600000,
+   "UPC": "1146191020331"
+  },
+  {
+   "DEEDTYPE": "ConveyanceDeeds",
+   "FID": 343,
+   "PIN": "1135186201253",
+   "RECEPTION_": 200804187,
+   "SALEDT": 1228694400000,
+   "UPC": "1135186201253"
+  },
+  {
+   "DEEDTYPE": "ConveyanceDeeds",
+   "FID": 346,
+   "PIN": "1135185065182",
+   "RECEPTION_": 0,
+   "SALEDT": 1267056000000,
+   "UPC": "1135185065182"
+  }
+ ],
+ "where": "(SALEDT >= DATE '1971-01-01' AND DEEDTYPE = 'ConveyanceDeeds')"
+}
