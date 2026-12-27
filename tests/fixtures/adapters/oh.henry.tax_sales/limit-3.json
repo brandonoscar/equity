@@ -1,0 +1,38 @@
+{
+ "rows": [
+  {
+   "address": "4015 TEST ST",
+   "amount": "$1,785.74",
+   "case_number": "25CV0066",
+   "defendant": "TESTOWNER B4293E",
+   "outcome": "UPCOMING",
+   "parcel": "17-009541.0200",
+   "price": "UPCOMING",
+   "sale_day": "2026-12-22",
+   "second_parcel": ""
+  },
+  {
+   "address": "2479 TEST ST",
+   "amount": "$5,124.07",
+   "case_number": "26CV0082",
+   "defendant": "TESTOWNER 970328 LLC",
+   "outcome": "UPCOMING",
+   "parcel": "41-009061.0080",
+   "price": "UPCOMING",
+   "sale_day": "2026-12-22",
+   "second_parcel": ""
+  },
+  {
+   "address": "3940 TEST ST",
+   "amount": "$9.193.69",
+   "case_number": "26CV0008",
+   "defendant": "TESTOWNER 3F8721",
+   "outcome": "SOLD $38,000",
+   "parcel": "07-350060.0000",
+   "price": "$38,000",
+   "sale_day": "2026-12-22",
+   "second_parcel": ""
+  }
+ ],
+ "url": "https://www.henrycountyohio.gov/DocumentCenter/View/4611/12-22-2026-TAX-SALE-UPDATED"
+}

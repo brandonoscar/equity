@@ -1,0 +1,29 @@
+source_id: pa.lancaster.last_sale
+state: PA
+county_fips: "42071"
+# Lancaster County PA parcel layer (the layer pa.lancaster.parcels reads): each parcel's latest
+# sale as the layer carries it: SALE_DATE (a yyyymmdd number), SALE_PRICE and DEED_BK_PG (a book
+# and page run together, or a document number). No seller or buyer is published. One DEED
+# instrument per parcel and sale date.
+api: arcgis
+layer_url: https://arcgis.co.lancaster.pa.us/arcgis/rest/services/Land_Parcels/MapServer/0
+where: "SALE_DATE > 0"
+order_by: [OBJECTID]
+select: [OBJECTID, ACCOUNT, SALE_DATE, SALE_PRICE, DEED_BK_PG]
+date_field: SALE_DATE
+date_format: {SALE_DATE: ymd}
+partition: oid       # object id windows, no date window on the server
+oid_window: 2000
+min_interval_s: 2.0
+uid: [ACCOUNT, SALE_DATE]
+doc_type: DEED
+doc_type_raw: Lancaster County PA assessor last sale
+consideration: SALE_PRICE
+parties: []
+parcel: {kind: pin, field: ACCOUNT, county_fips: "42071"}   # = pa.lancaster.parcels parcel_id
+terms:
+  url: https://co.lancaster.pa.us/disclaimer
+  summary: "No login, token, CAPTCHA or fee. Lancaster County PA GIS ArcGIS Server map service, public, no copyright text or licence on the service. The county's Disclaimer page (read 2026-12-23) holds only 'All rights reserved' notices; the Privacy Notices page has no copying, automation or data-use clause. arcgis.co.lancaster.pa.us/robots.txt answers the portal's HTML page (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

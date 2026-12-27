@@ -1,0 +1,605 @@
+{
+ "rows": [
+  {
+   "district": "01",
+   "map_number": "YV-005-893400-047",
+   "owner": "TESTOWNER BEA5CE",
+   "property_desc": "TESTOWNER 1DE6A1",
+   "result": "NO BID",
+   "sale_date": "2026-09-28",
+   "sold_for": "",
+   "upset_price": "661.55"
+  },
+  {
+   "district": "01",
+   "map_number": "YV-921-761800-000",
+   "owner": "TESTOWNER 24C694",
+   "property_desc": "TESTOWNER 7A7057",
+   "result": "NO BID",
+   "sale_date": "2026-09-28",
+   "sold_for": "",
+   "upset_price": "2,538.75"
+  },
+  {
+   "district": "01",
+   "map_number": "YV-005-869670-000",
+   "owner": "TESTOWNER D83ED8",
+   "property_desc": "TESTOWNER B81F80",
+   "result": "$",
+   "sale_date": "2026-09-28",
+   "sold_for": "1,199.99",
+   "upset_price": "1,199.99"
+  },
+  {
+   "district": "03",
+   "map_number": "CY-002-963200-004",
+   "owner": "TESTOWNER FE3FFB",
+   "property_desc": "TESTOWNER 7F57EE",
+   "result": "NO BID",
+   "sale_date": "2026-09-28",
+   "sold_for": "",
+   "upset_price": "455.95"
+  },
+  {
+   "district": "03",
+   "map_number": "CY-293-742300-000",
+   "owner": "TESTOWNER F17BF2",
+   "property_desc": "TESTOWNER 052BD1",
+   "result": "NO BID",
+   "sale_date": "2026-09-28",
+   "sold_for": "",
+   "upset_price": "1,127.05"
+  },
+  {
+   "district": "03",
+   "map_number": "CY-002-921500-000",
+   "owner": "TESTOWNER 315064",
+   "property_desc": "TESTOWNER CC4AFB",
+   "result": "$",
+   "sale_date": "2026-09-28",
+   "sold_for": "11,000.00",
+   "upset_price": "4,582.36"
+  },
+  {
+   "district": "04",
+   "map_number": "WN-487-393000-020",
+   "owner": "TESTOWNER 81DA16",
+   "property_desc": "TESTOWNER 2641AC",
+   "result": "NO BID",
+   "sale_date": "2026-09-28",
+   "sold_for": "",
+   "upset_price": "795.52"
+  },
+  {
+   "district": "04",
+   "map_number": "WN-004-619700-085",
+   "owner": "TESTOWNER 45E840",
+   "property_desc": "TESTOWNER AD13C7",
+   "result": "NO BID",
+   "sale_date": "2026-09-28",
+   "sold_for": "",
+   "upset_price": "708.90"
+  },
+  {
+   "district": "04",
+   "map_number": "WN-004-619700-082",
+   "owner": "TESTOWNER 6251E5",
+   "property_desc": "TESTOWNER 046717",
+   "result": "NO BID",
+   "sale_date": "2026-09-28",
+   "sold_for": "",
+   "upset_price": "598.06"
+  },
+  {
+   "district": "04",
+   "map_number": "WN-004-619700-105",
+   "owner": "TESTOWNER 0E2BFC",
+   "property_desc": "TESTOWNER C4928C",
+   "result": "NO BID",
+   "sale_date": "2026-09-28",
+   "sold_for": "",
+   "upset_price": "633.96"
+  },
+  {
+   "district": "06",
+   "map_number": "TD-002-515000-010",
+   "owner": "TESTOWNER 654086",
+   "property_desc": "TESTOWNER A4A26E",
+   "result": "NO BID",
+   "sale_date": "2026-09-28",
+   "sold_for": "",
+   "upset_price": "1,030.15"
+  },
+  {
+   "district": "07",
+   "map_number": "CY-008-956000-002",
+   "owner": "TESTOWNER 834AF5",
+   "property_desc": "TESTOWNER 4945E1",
+   "result": "NO BID",
+   "sale_date": "2026-09-28",
+   "sold_for": "",
+   "upset_price": "716.99"
+  },
+  {
+   "district": "07",
+   "map_number": "CY-009-571000-002",
+   "owner": "TESTOWNER E8FCBD",
+   "property_desc": "TESTOWNER 8C60AD",
+   "result": "NO BID",
+   "sale_date": "2026-09-28",
+   "sold_for": "",
+   "upset_price": "2,447.00"
+  },
+  {
+   "district": "08",
+   "map_number": "KI-142-245500-000",
+   "owner": "TESTOWNER 5F616C",
+   "property_desc": "TESTOWNER E0446C",
+   "result": "$",
+   "sale_date": "2026-09-28",
+   "sold_for": "13,000.00",
+   "upset_price": "2,185.39"
+  },
+  {
+   "district": "08",
+   "map_number": "WN-365-736800-000",
+   "owner": "TESTOWNER EA7719",
+   "property_desc": "TESTOWNER E0446C",
+   "result": "$",
+   "sale_date": "2026-09-28",
+   "sold_for": "3,700.00",
+   "upset_price": "1,448.15"
+  },
+  {
+   "district": "10",
+   "map_number": "YV-001-928550-000",
+   "owner": "TESTOWNER 51975F",
+   "property_desc": "TESTOWNER C46D31",
+   "result": "$",
+   "sale_date": "2026-09-28",
+   "sold_for": "48,000.00",
+   "upset_price": "8,202.37"
+  },
+  {
+   "district": "10",
+   "map_number": "YV-001-138410-000",
+   "owner": "TESTOWNER 0E0E32",
+   "property_desc": "TESTOWNER C2F7AB",
+   "result": "$",
+   "sale_date": "2026-09-28",
+   "sold_for": "5,500.00",
+   "upset_price": "2,263.56"
+  },
+  {
+   "district": "11",
+   "map_number": "WN-543-395100-003",
+   "owner": "TESTOWNER 969D39",
+   "property_desc": "TESTOWNER D127D6",
+   "result": "NO BID",
+   "sale_date": "2026-09-28",
+   "sold_for": "",
+   "upset_price": "1,248.53"
+  },
+  {
+   "district": "11",
+   "map_number": "WN-005-894200-030",
+   "owner": "TESTOWNER A3A93C",
+   "property_desc": "TESTOWNER 25CE20",
+   "result": "NO BID",
+   "sale_date": "2026-09-28",
+   "sold_for": "",
+   "upset_price": "1,372.38"
+  },
+  {
+   "district": "13",
+   "map_number": "TD-005-280000-135",
+   "owner": "TESTOWNER 9CA293",
+   "property_desc": "TESTOWNER 58B79E",
+   "result": "NO BID",
+   "sale_date": "2026-09-28",
+   "sold_for": "",
+   "upset_price": "839.57"
+  },
+  {
+   "district": "13",
+   "map_number": "TD-296-392600-000",
+   "owner": "TESTOWNER FCA309",
+   "property_desc": "TESTOWNER E573B7",
+   "result": "$",
+   "sale_date": "2026-09-28",
+   "sold_for": "1,556.86",
+   "upset_price": "1,556.86"
+  },
+  {
+   "district": "13",
+   "map_number": "TD-265-256000-000",
+   "owner": "TESTOWNER D6E82E",
+   "property_desc": "TESTOWNER 1A9B62",
+   "result": "$",
+   "sale_date": "2026-09-28",
+   "sold_for": "10,000.00",
+   "upset_price": "2,108.81"
+  },
+  {
+   "district": "13",
+   "map_number": "TD-265-261000-000",
+   "owner": "TESTOWNER D6E82E",
+   "property_desc": "TESTOWNER 31A9FA",
+   "result": "$",
+   "sale_date": "2026-09-28",
+   "sold_for": "15,000.00",
+   "upset_price": "4,783.61"
+  },
+  {
+   "district": "13",
+   "map_number": "TD-265-587800-002",
+   "owner": "TESTOWNER 9D0AD8",
+   "property_desc": "TESTOWNER 542573",
+   "result": "$",
+   "sale_date": "2026-09-28",
+   "sold_for": "702.86",
+   "upset_price": "702.86"
+  },
+  {
+   "district": "13",
+   "map_number": "TD-265-832100-001",
+   "owner": "TESTOWNER 9D0AD8",
+   "property_desc": "TESTOWNER 542573",
+   "result": "$",
+   "sale_date": "2026-09-28",
+   "sold_for": "702.86",
+   "upset_price": "702.86"
+  },
+  {
+   "district": "13",
+   "map_number": "TD-265-832500-002",
+   "owner": "TESTOWNER 9D0AD8",
+   "property_desc": "TESTOWNER 542573",
+   "result": "$",
+   "sale_date": "2026-09-28",
+   "sold_for": "702.86",
+   "upset_price": "702.86"
+  },
+  {
+   "district": "14",
+   "map_number": "WN-834-197200-000",
+   "owner": "TESTOWNER EE9C03",
+   "property_desc": "TESTOWNER 021306",
+   "result": "$",
+   "sale_date": "2026-09-28",
+   "sold_for": "711.62",
+   "upset_price": "711.62"
+  },
+  {
+   "district": "14",
+   "map_number": "SH-312-581100-000",
+   "owner": "TESTOWNER B335D7",
+   "property_desc": "TESTOWNER 3EC124",
+   "result": "$",
+   "sale_date": "2026-09-28",
+   "sold_for": "5,500.00",
+   "upset_price": "3,602.40"
+  },
+  {
+   "district": "14",
+   "map_number": "WN-892-246900-000",
+   "owner": "TESTOWNER 1D7F6A",
+   "property_desc": "TESTOWNER E53BDA",
+   "result": "NO BID",
+   "sale_date": "2026-09-28",
+   "sold_for": "",
+   "upset_price": "3,969.35"
+  },
+  {
+   "district": "15",
+   "map_number": "WN-257-898400-000",
+   "owner": "TESTOWNER 4FFD7C",
+   "property_desc": "TESTOWNER F13EB7",
+   "result": "NO BID",
+   "sale_date": "2026-09-28",
+   "sold_for": "",
+   "upset_price": "9,078.84"
+  },
+  {
+   "district": "16",
+   "map_number": "YV-004-398300-001",
+   "owner": "TESTOWNER 4E08DF",
+   "property_desc": "TESTOWNER 18F079",
+   "result": "NO BID",
+   "sale_date": "2026-09-28",
+   "sold_for": "",
+   "upset_price": "743.43"
+  },
+  {
+   "district": "18",
+   "map_number": "SH-355-167700-000",
+   "owner": "TESTOWNER 9744C7",
+   "property_desc": "TESTOWNER E479BB",
+   "result": "NO BID",
+   "sale_date": "2026-09-28",
+   "sold_for": "",
+   "upset_price": "5,281.26"
+  },
+  {
+   "district": "18",
+   "map_number": "SH-355-883600-000",
+   "owner": "TESTOWNER CBB886",
+   "property_desc": "TESTOWNER F4257E",
+   "result": "NO BID",
+   "sale_date": "2026-09-28",
+   "sold_for": "",
+   "upset_price": "6,121.66"
+  },
+  {
+   "district": "18",
+   "map_number": "SH-367-117700-000",
+   "owner": "TESTOWNER E4A1AD",
+   "property_desc": "TESTOWNER 7AA473",
+   "result": "NO BID",
+   "sale_date": "2026-09-28",
+   "sold_for": "",
+   "upset_price": "3,722.38"
+  },
+  {
+   "district": "18",
+   "map_number": "SH-355-744300-000",
+   "owner": "TESTOWNER ADEA08",
+   "property_desc": "TESTOWNER 3AD122",
+   "result": "NO BID",
+   "sale_date": "2026-09-28",
+   "sold_for": "",
+   "upset_price": "8,836.22"
+  },
+  {
+   "district": "18",
+   "map_number": "SH-355-843700-002",
+   "owner": "TESTOWNER 4A7ECD",
+   "property_desc": "TESTOWNER F40CBF",
+   "result": "NO BID",
+   "sale_date": "2026-09-28",
+   "sold_for": "",
+   "upset_price": "726.76"
+  },
+  {
+   "district": "18",
+   "map_number": "SH-372-532500-000",
+   "owner": "TESTOWNER BFFE47",
+   "property_desc": "TESTOWNER 93D1F1",
+   "result": "$",
+   "sale_date": "2026-09-28",
+   "sold_for": "6,500.00",
+   "upset_price": "3,994.33"
+  },
+  {
+   "district": "18",
+   "map_number": "SH-367-118100-000",
+   "owner": "TESTOWNER C7CDF4",
+   "property_desc": "TESTOWNER 163235",
+   "result": "NO BID",
+   "sale_date": "2026-09-28",
+   "sold_for": "",
+   "upset_price": "4,673.54"
+  },
+  {
+   "district": "18",
+   "map_number": "SH-355-843700-010",
+   "owner": "TESTOWNER 6A892C",
+   "property_desc": "TESTOWNER ACD2E0",
+   "result": "NO BID",
+   "sale_date": "2026-09-28",
+   "sold_for": "",
+   "upset_price": "1,645.78"
+  },
+  {
+   "district": "19",
+   "map_number": "TV-644-177000-000",
+   "owner": "TESTOWNER 16CF7F",
+   "property_desc": "TESTOWNER 01FE84",
+   "result": "$",
+   "sale_date": "2026-09-28",
+   "sold_for": "1,500.00",
+   "upset_price": "1,426.64"
+  },
+  {
+   "district": "21",
+   "map_number": "YV-003-814600-012",
+   "owner": "TESTOWNER 909539",
+   "property_desc": "TESTOWNER 8A4C8E",
+   "result": "NO BID",
+   "sale_date": "2026-09-28",
+   "sold_for": "",
+   "upset_price": "412.57"
+  },
+  {
+   "district": "21",
+   "map_number": "YV-002-917220-000",
+   "owner": "TESTOWNER C481A6",
+   "property_desc": "TESTOWNER 4F80BA",
+   "result": "$",
+   "sale_date": "2026-09-28",
+   "sold_for": "2,000.00",
+   "upset_price": "1,278.67"
+  },
+  {
+   "district": "22",
+   "map_number": "TD-001-671000-001",
+   "owner": "TESTOWNER 719077",
+   "property_desc": "TESTOWNER 77F5AF",
+   "result": "NO BID",
+   "sale_date": "2026-09-28",
+   "sold_for": "",
+   "upset_price": "698.99"
+  },
+  {
+   "district": "22",
+   "map_number": "TD-001-547130-000",
+   "owner": "TESTOWNER DC2775",
+   "property_desc": "TESTOWNER DE4674",
+   "result": "$",
+   "sale_date": "2026-09-28",
+   "sold_for": "11,500.00",
+   "upset_price": "1,600.52"
+  },
+  {
+   "district": "22",
+   "map_number": "TD-271-598200-000",
+   "owner": "TESTOWNER DDD181",
+   "property_desc": "TESTOWNER A32425",
+   "result": "NO BID",
+   "sale_date": "2026-09-28",
+   "sold_for": "",
+   "upset_price": "940.47"
+  },
+  {
+   "district": "24",
+   "map_number": "CY-333-831200-000",
+   "owner": "TESTOWNER 7D9A0A",
+   "property_desc": "TESTOWNER D5813D",
+   "result": "NO BID",
+   "sale_date": "2026-09-28",
+   "sold_for": "",
+   "upset_price": "5,335.73"
+  },
+  {
+   "district": "25",
+   "map_number": "WN-868-762300-000",
+   "owner": "TESTOWNER 84AA12",
+   "property_desc": "TESTOWNER F3A459",
+   "result": "NO BID",
+   "sale_date": "2026-09-28",
+   "sold_for": "",
+   "upset_price": "5,274.92"
+  },
+  {
+   "district": "25",
+   "map_number": "WN-868-583200-000",
+   "owner": "TESTOWNER 79B092",
+   "property_desc": "TESTOWNER 3D42DC",
+   "result": "NO BID",
+   "sale_date": "2026-09-28",
+   "sold_for": "",
+   "upset_price": "5,402.73"
+  },
+  {
+   "district": "25",
+   "map_number": "WN-868-583400-000",
+   "owner": "TESTOWNER 79B092",
+   "property_desc": "TESTOWNER D19B44",
+   "result": "NO BID",
+   "sale_date": "2026-09-28",
+   "sold_for": "",
+   "upset_price": "4,531.61"
+  },
+  {
+   "district": "27",
+   "map_number": "TD-196-369900-000",
+   "owner": "TESTOWNER 61CC39",
+   "property_desc": "TESTOWNER A20CEF",
+   "result": "NO BID",
+   "sale_date": "2026-09-28",
+   "sold_for": "",
+   "upset_price": "7,937.53"
+  },
+  {
+   "district": "27",
+   "map_number": "TD-274-265100-000",
+   "owner": "TESTOWNER 8E7E59",
+   "property_desc": "TESTOWNER 8E4EE6",
+   "result": "NO BID",
+   "sale_date": "2026-09-28",
+   "sold_for": "",
+   "upset_price": "7,444.28"
+  },
+  {
+   "district": "31",
+   "map_number": "WN-575-462600-000",
+   "owner": "TESTOWNER A47248",
+   "property_desc": "TESTOWNER 44DCBC",
+   "result": "$",
+   "sale_date": "2026-09-28",
+   "sold_for": "7,517.27",
+   "upset_price": "7,517.27"
+  },
+  {
+   "district": "32",
+   "map_number": "WN-574-736400-000",
+   "owner": "TESTOWNER 3AEF79",
+   "property_desc": "TESTOWNER ECAF54",
+   "result": "NO BID",
+   "sale_date": "2026-09-28",
+   "sold_for": "",
+   "upset_price": "7,208.90"
+  },
+  {
+   "district": "32",
+   "map_number": "WN-499-636100-000",
+   "owner": "TESTOWNER 284C74 LLC",
+   "property_desc": "TESTOWNER 57C94B",
+   "result": "$",
+   "sale_date": "2026-09-28",
+   "sold_for": "10,689.44",
+   "upset_price": "10,689.44"
+  },
+  {
+   "district": "33",
+   "map_number": "WN-584-587490-000",
+   "owner": "TESTOWNER 26E7F3",
+   "property_desc": "TESTOWNER 80D5ED",
+   "result": "NO BID",
+   "sale_date": "2026-09-28",
+   "sold_for": "",
+   "upset_price": "7,680.38"
+  },
+  {
+   "district": "33",
+   "map_number": "WN-584-258500-000",
+   "owner": "TESTOWNER D6DE0C",
+   "property_desc": "TESTOWNER 237BA6",
+   "result": "$",
+   "sale_date": "2026-09-28",
+   "sold_for": "12,700.00",
+   "upset_price": "5,274.16"
+  },
+  {
+   "district": "36",
+   "map_number": "WN-584-848900-000",
+   "owner": "TESTOWNER 493F02",
+   "property_desc": "TESTOWNER F28C28",
+   "result": "$",
+   "sale_date": "2026-09-28",
+   "sold_for": "7,408.13",
+   "upset_price": "7,408.13"
+  },
+  {
+   "district": "36",
+   "map_number": "WN-584-986900-000",
+   "owner": "TESTOWNER 4A0391",
+   "property_desc": "TESTOWNER 1C4BB8",
+   "result": "$",
+   "sale_date": "2026-09-28",
+   "sold_for": "13,500.00",
+   "upset_price": "5,688.74"
+  },
+  {
+   "district": "36",
+   "map_number": "WN-587-233900-000",
+   "owner": "TESTOWNER F14B55",
+   "property_desc": "TESTOWNER 3CBA5C",
+   "result": "$",
+   "sale_date": "2026-09-28",
+   "sold_for": "7,507.31",
+   "upset_price": "7,507.31"
+  },
+  {
+   "district": "38",
+   "map_number": "WN-548-951900-000",
+   "owner": "TESTOWNER FF70BE",
+   "property_desc": "TESTOWNER 2607A5",
+   "result": "NO BID",
+   "sale_date": "2026-09-28",
+   "sold_for": "",
+   "upset_price": "18,818.91"
+  }
+ ],
+ "url": "https://www.warrencountypa.gov/DocumentCenter/View/3930/2026-Upset-Sale-Results---SoldUnsold"
+}
