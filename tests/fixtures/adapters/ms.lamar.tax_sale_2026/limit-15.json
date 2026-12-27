@@ -1,0 +1,170 @@
+{
+ "rows": [
+  {
+   "acres": "",
+   "deed": "Deed Book-023L Deed Page-376",
+   "legal": "TESTOWNER 1BF918",
+   "owner": "TESTOWNER 05AE5F",
+   "parcel_number": "077K-36-106.000",
+   "ppin": "1002",
+   "sale_sequence": "84",
+   "str": "Sec-36 Twnship-01N Rng-15W TD-0420",
+   "total_due": "487.69"
+  },
+  {
+   "acres": "",
+   "deed": "Deed Book-027D Deed Page-139",
+   "legal": "TESTOWNER 8F9F68",
+   "owner": "TESTOWNER 05AE5F",
+   "parcel_number": "077K-36-017.000",
+   "ppin": "11202",
+   "sale_sequence": "85",
+   "str": "Sec-36 Twnship-01N Rng-15W TD-0420",
+   "total_due": "85.17"
+  },
+  {
+   "acres": "",
+   "deed": "Deed Book-026Y Deed Page-384",
+   "legal": "TESTOWNER 55AA8A",
+   "owner": "TESTOWNER DA8590 LLC",
+   "parcel_number": "1072-26-016.350",
+   "ppin": "31050",
+   "sale_sequence": "86",
+   "str": "Sec-26 Twnship-04N Rng-15W TD-0018",
+   "total_due": "4805.83"
+  },
+  {
+   "acres": "",
+   "deed": "Deed Book-31D Deed Page-243",
+   "legal": "TESTOWNER E56787",
+   "owner": "TESTOWNER 8EEB5E",
+   "parcel_number": "058J-34-012.011",
+   "ppin": "32382",
+   "sale_sequence": "87",
+   "str": "Sec-34 Twnship-04N Rng-14W TD-0014",
+   "total_due": "2405.91"
+  },
+  {
+   "acres": "",
+   "deed": "Deed Book-11B Deed Page-600",
+   "legal": "TESTOWNER 822C0D",
+   "owner": "TESTOWNER 8F2608",
+   "parcel_number": "057B-25-163.000",
+   "ppin": "13543",
+   "sale_sequence": "88",
+   "str": "Sec-25 Twnship-04N Rng-14W TD-0016",
+   "total_due": "161.80"
+  },
+  {
+   "acres": "1.50",
+   "deed": "Deed Book-018U Deed Page-736",
+   "legal": "TESTOWNER 1693B0",
+   "owner": "TESTOWNER BD9DAD INC",
+   "parcel_number": "057D-26-136.000",
+   "ppin": "29029",
+   "sale_sequence": "89",
+   "str": "Sec-26 Twnship-04N Rng-14W TD-0014",
+   "total_due": "8.04"
+  },
+  {
+   "acres": "1.00",
+   "deed": "Deed Book-31L Deed Page-301",
+   "legal": "TESTOWNER 436510",
+   "owner": "TESTOWNER D2EF7A LLC",
+   "parcel_number": "1063-23-015.000",
+   "ppin": "2956",
+   "sale_sequence": "90",
+   "str": "Sec-23 Twnship-04N Rng-15W TD-0018",
+   "total_due": "636.96"
+  },
+  {
+   "acres": "",
+   "deed": "Deed Book-025V Deed Page-380",
+   "legal": "TESTOWNER 09A1F0",
+   "owner": "TESTOWNER CC0895 INC",
+   "parcel_number": "051R-12-086.000",
+   "ppin": "8401",
+   "sale_sequence": "91",
+   "str": "Sec-12 Twnship-04N Rng-14W TD-0610",
+   "total_due": "2732.44"
+  },
+  {
+   "acres": "3.00",
+   "deed": "Deed Book-031N Deed Page-622",
+   "legal": "TESTOWNER 3110C9",
+   "owner": "TESTOWNER B37844 LLC",
+   "parcel_number": "089 -29-021.000",
+   "ppin": "162",
+   "sale_sequence": "92",
+   "str": "Sec-29 Twnship-02N Rng-15W TD-0015",
+   "total_due": "1587.32"
+  },
+  {
+   "acres": "",
+   "deed": "Deed Book-030G Deed Page-597",
+   "legal": "TESTOWNER FC3DCF",
+   "owner": "TESTOWNER B37844 LLC",
+   "parcel_number": "035C-16-070.000",
+   "ppin": "4465",
+   "sale_sequence": "93",
+   "str": "Sec-16 Twnship-02N Rng-14W TD-0310",
+   "total_due": "1340.74"
+  },
+  {
+   "acres": "",
+   "deed": "Deed Book-30R Deed Page-222",
+   "legal": "TESTOWNER 962658",
+   "owner": "TESTOWNER 34D44D",
+   "parcel_number": "056F-14-079.000",
+   "ppin": "4680",
+   "sale_sequence": "94",
+   "str": "Sec-14 Twnship-04N Rng-14W TD-0016",
+   "total_due": "222.39"
+  },
+  {
+   "acres": "1.00",
+   "deed": "Deed Book-15W Deed Page-680",
+   "legal": "TESTOWNER 098278",
+   "owner": "TESTOWNER 0B16C1",
+   "parcel_number": "053J-08-081.000",
+   "ppin": "4312",
+   "sale_sequence": "95",
+   "str": "Sec-08 Twnship-04N Rng-14W TD-0018",
+   "total_due": "193.25"
+  },
+  {
+   "acres": ".50",
+   "deed": "",
+   "legal": "TESTOWNER AA1C53",
+   "owner": "TESTOWNER 3E3C7D",
+   "parcel_number": "119 -32-005.000",
+   "ppin": "30250",
+   "sale_sequence": "96",
+   "str": "Sec-32 Twnship-05N Rng-15W TD-0018",
+   "total_due": "59.02"
+  },
+  {
+   "acres": ".90",
+   "deed": "Deed Book-028S Deed Page-819",
+   "legal": "TESTOWNER EBD7C5",
+   "owner": "TESTOWNER C0E2A3 LLC",
+   "parcel_number": "1072-26-036.000",
+   "ppin": "348",
+   "sale_sequence": "97",
+   "str": "Sec-26 Twnship-04N Rng-15W TD-0018",
+   "total_due": "1793.21"
+  },
+  {
+   "acres": ".50",
+   "deed": "Deed Book-028S Deed Page-289",
+   "legal": "TESTOWNER FBFD41",
+   "owner": "TESTOWNER 56FA45",
+   "parcel_number": "032L-09-008.002",
+   "ppin": "39142",
+   "sale_sequence": "98",
+   "str": "Sec-09 Twnship-02N Rng-14W TD-0310",
+   "total_due": "75.14"
+  }
+ ],
+ "url": "https://lamarcountyms.gov/ms/wp-content/uploads/2026/08/PBN-LamarCoTaxSale2026.pdf"
+}

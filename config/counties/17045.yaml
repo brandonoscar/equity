@@ -1,0 +1,36 @@
+source_id: il.edgar.parcels
+state: IL
+# Edgar County (IL) GIS parcels, item 'REACH_Parcels', 18,098 rows on 2026-12-23, edited
+# 2026-12-15. Owners, mailing and site address, class and the 2025 assessed value. DocumentNumber
+# and SaleDate are not read: SaleDate is not stated to be the recording date, and
+# il.ptax.transfers carries the county's recorded sales with names.
+layer_url: https://services5.arcgis.com/6VdFeKk2GI4rFk2D/arcgis/rest/services/Reach_Parcels/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 2.0
+county: {constant: "045"}
+filter: "Name IS NOT NULL AND Name <> ''"
+fields:
+  parcel_id: Name           # '01-02-003-004' form
+  owner1: Name1
+  owner2: Name2
+  mail_line1: MailingAddress1
+  mail_city: MailingCity
+  mail_state: MailingState
+  mail_zip: MailingPostalCode
+  situs_line1: SitusAddress1
+  situs_city: SitusCity
+  situs_state: {const: IL}
+  situs_zip: SitusPostalCode
+  land_use_code: StateCodeClass
+  land_use_desc: PropertyClassDescription
+  assessed_value: TotalAssessedValue
+  tax_year: TaxYear
+value_basis: "TotalAssessedValue = the assessment of TaxYear (2025 on every sampled row; Illinois: one third of market value, farmland by productivity). The land and improvement columns split farm from non-farm and are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=adb010d63b94481b8b77f1ed16f7b01c
+  summary: "Edgar County Illinois public ArcGIS Online item, public hosted feature service, no login, token or fee. Item licence, description and credit are empty (read 2026-12-23): no reuse or automation clause found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

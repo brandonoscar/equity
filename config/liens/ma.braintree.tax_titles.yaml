@@ -1,0 +1,44 @@
+source_id: ma.braintree.tax_titles
+state: MA
+county_fips: "25021"   # Norfolk County (Braintree)
+# Town of Braintree Collector's Office, 'Active Tax Titles by initial taking year as of August 24,
+# 2026': 128 parcels in tax title, each with the year of the first taking, parcel id, location and
+# owner. No balance is given, so no amount is loaded; the year of taking is kept in the source
+# record and the date is the list date. The page says the list is general information and sends
+# readers to the Collector for a parcel's current status. Debt kind: tax_lien (the town holds a tax
+# title on each parcel, redeemable until the Land Court forecloses, G.L. c. 60, s. 65).
+api: pdf
+url: https://www.braintreema.gov/DocumentCenter/View/18556/Braintree-MA-Active-Tax-Title-Listing-as-of-August-25-2026
+header: PARCEL ID
+pdf_engine: pdfminer
+pdf_blocks:
+  run_sep: '|'
+  drop: '^(?!\s*[0-9]{1,3}\s*(?:19|20)[0-9]{2}\s*[0-9]{3,4}[A-Z]?-)'
+  start: '^\s*[0-9]{1,3}\s*(?:19|20)[0-9]{2}\s*[0-9]'
+  require: [parcel_number, owner]
+  fields:
+    taking_year: '^[0-9]+\s*\|\s*([0-9]{4})'
+    parcel_number: '^[0-9]+\s*\|\s*[0-9]{4}\s*\|\s*([^|]+?)\s*\|'
+    location: '^[0-9]+\s*\|\s*[0-9]{4}\s*\|[^|]+\|\s*([^|]+?)\s*\|'
+    owner: '^[0-9]+\s*\|\s*[0-9]{4}\s*\|[^|]+\|[^|]+\|\s*(.+?)\s*$'
+  doc_fields:
+    list_as_of: 'as of (AUGUST) ([0-9]{1,2}), ([0-9]{4})'
+text_dates: [list_as_of]
+append_polls: true
+date_field: list_as_of
+uid: [parcel_number, owner]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Braintree active tax title
+parties:
+  - role: debtor
+    name: owner
+    address: {line1: location, city_const: BRAINTREE, state_const: MA}   # the parcel
+  - {role: creditor, const: Town of Braintree, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "25021", rewrite: {pattern: '^([^-]+)-([^-]+)-(.+)$', replace: '40-\1 \2 \3'}}
+extra_pii: [location]
+terms:
+  url: https://www.braintreema.gov/disclaimer
+  summary: "Town of Braintree MA active tax title listing, a free PDF, no login, CAPTCHA or fee. The site's disclaimer and copyright pages (read 2026-12-23) disclaim accuracy and liability and have no clause on automated access, scraping, data mining, bulk copying or non-commercial use; robots.txt allows the path."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

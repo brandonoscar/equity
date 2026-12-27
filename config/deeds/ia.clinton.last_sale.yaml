@@ -1,0 +1,29 @@
+source_id: ia.clinton.last_sale
+state: IA
+county_fips: "19045"
+# City of Clinton area parcels (Clinton County IA; item 'ARCHIVE - Parcels_11202024_Clinton',
+# 12,405 rows, a dated copy of 2024-11-20): each parcel's latest sale then, one DEED instrument
+# per parcel and sale date, no parties, the price as consideration (0 = none). SALE_TYPE is
+# 'Deed', 'Contract' or 'Affidavit': only 'Deed' is read (a contract sale passes no title).
+# SALE_NUTC (the assessor's sale condition code) stays in the source record.
+api: arcgis
+min_interval_s: 2.0
+layer_url: https://services6.arcgis.com/z18ulWf4F9mAUjih/arcgis/rest/services/Parcels_11202024_Clinton/FeatureServer/0
+where: "SALEDATE >= '2016-12-11' AND SALE_TYPE = 'Deed'"
+order_by: [FID]
+partition: oid
+oid_window: 100000
+select: [FID, Parcel_ID, SALEDATE, Sale_Price, SALE_TYPE, SALE_NUTC, Deed_Book, Deed_Page, Deed_Recor, Deed_Instr]
+date_field: SALEDATE   # 'YYYY-MM-DD' text
+uid: [Parcel_ID, SALEDATE]
+doc_type: DEED
+doc_type_raw: Clinton IA assessor last sale
+consideration: Sale_Price
+parties: []   # no seller or buyer is published
+parcel: {kind: pin, field: Parcel_ID, county_fips: "19045"}
+terms:
+  url: https://www.arcgis.com/home/item.html?id=b035dad41a8b455795b0ed87e6bd8dca
+  summary: "Clinton (IA) parcel item on ArcGIS Online (the org is unnamed), public hosted feature service, no login, token or fee. Item licence, description and credit are empty (read 2026-12-23): no reuse or automation clause found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

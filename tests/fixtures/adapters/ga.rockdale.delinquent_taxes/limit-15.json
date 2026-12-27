@@ -1,0 +1,155 @@
+{
+ "rows": [
+  {
+   "original_amount": "15406.41",
+   "owner": "TESTOWNER 605A4B LLC",
+   "paid_amt": "0",
+   "parid": "084001010D",
+   "priorrollyear": "2026",
+   "propertytype": "Real Property",
+   "situs": "TESTOWNER 0AC79F",
+   "total_amt": "15406.41"
+  },
+  {
+   "original_amount": "5116.06",
+   "owner": "TESTOWNER 559A45",
+   "paid_amt": "0",
+   "parid": "410010127",
+   "priorrollyear": "2026",
+   "propertytype": "Real Property",
+   "situs": "TESTOWNER 4F1A5D",
+   "total_amt": "5116.06"
+  },
+  {
+   "original_amount": "32244.59",
+   "owner": "TESTOWNER 14053D LLC",
+   "paid_amt": "0",
+   "parid": "C070010026",
+   "priorrollyear": "2026",
+   "propertytype": "Real Property",
+   "situs": "TESTOWNER B36FDC",
+   "total_amt": "32244.59"
+  },
+  {
+   "original_amount": "11627.81",
+   "owner": "TESTOWNER C87CF6 LLC",
+   "paid_amt": "0",
+   "parid": "067002015Q",
+   "priorrollyear": "2026",
+   "propertytype": "Real Property",
+   "situs": "TESTOWNER 005DAD",
+   "total_amt": "11627.81"
+  },
+  {
+   "original_amount": "5153.45",
+   "owner": "TESTOWNER 3E8A74 LLC",
+   "paid_amt": "0",
+   "parid": "640010318",
+   "priorrollyear": "2026",
+   "propertytype": "Real Property",
+   "situs": "TESTOWNER 718328",
+   "total_amt": "5153.45"
+  },
+  {
+   "original_amount": "9495.07",
+   "owner": "TESTOWNER 848229 LLC",
+   "paid_amt": "0",
+   "parid": "430010037",
+   "priorrollyear": "2026",
+   "propertytype": "Real Property",
+   "situs": "TESTOWNER D08BE1",
+   "total_amt": "9495.07"
+  },
+  {
+   "original_amount": "9234.79",
+   "owner": "TESTOWNER 7BA0C6 LLC",
+   "paid_amt": "0",
+   "parid": "430010036",
+   "priorrollyear": "2026",
+   "propertytype": "Real Property",
+   "situs": "TESTOWNER A7B220",
+   "total_amt": "9234.79"
+  },
+  {
+   "original_amount": "1415.53",
+   "owner": "TESTOWNER DA411C",
+   "paid_amt": "0",
+   "parid": "430010035",
+   "priorrollyear": "2026",
+   "propertytype": "Real Property",
+   "situs": "TESTOWNER 79D288",
+   "total_amt": "1415.53"
+  },
+  {
+   "original_amount": "19829.68",
+   "owner": "TESTOWNER 511B03 LLC",
+   "paid_amt": "0",
+   "parid": "430010004",
+   "priorrollyear": "2026",
+   "propertytype": "Real Property",
+   "situs": "TESTOWNER C47CD3",
+   "total_amt": "19829.68"
+  },
+  {
+   "original_amount": "38.13",
+   "owner": "TESTOWNER 49A144 LLC",
+   "paid_amt": "0",
+   "parid": "080A010253",
+   "priorrollyear": "2026",
+   "propertytype": "Real Property",
+   "situs": "TESTOWNER 7549F9",
+   "total_amt": "38.13"
+  },
+  {
+   "original_amount": "3512.9",
+   "owner": "TESTOWNER 49A144 LLC",
+   "paid_amt": "0",
+   "parid": "080A010014",
+   "priorrollyear": "2026",
+   "propertytype": "Real Property",
+   "situs": "TESTOWNER 5A6F38",
+   "total_amt": "3512.9"
+  },
+  {
+   "original_amount": "4039.15",
+   "owner": "TESTOWNER 49A144 LLC",
+   "paid_amt": "0",
+   "parid": "750010024",
+   "priorrollyear": "2026",
+   "propertytype": "Real Property",
+   "situs": "TESTOWNER 99888A",
+   "total_amt": "4039.15"
+  },
+  {
+   "original_amount": "15110.98",
+   "owner": "TESTOWNER 0D95C5 LLC",
+   "paid_amt": "0",
+   "parid": "075001034Q",
+   "priorrollyear": "2026",
+   "propertytype": "Real Property",
+   "situs": "TESTOWNER 9DA783",
+   "total_amt": "15110.98"
+  },
+  {
+   "original_amount": "1975.68",
+   "owner": "TESTOWNER 7082C7 LLC",
+   "paid_amt": "0",
+   "parid": "330010240",
+   "priorrollyear": "2026",
+   "propertytype": "Real Property",
+   "situs": "TESTOWNER 28F5AB",
+   "total_amt": "1975.68"
+  },
+  {
+   "original_amount": "785.56",
+   "owner": "TESTOWNER 2676FE LLC",
+   "paid_amt": "0",
+   "parid": "220010084",
+   "priorrollyear": "2026",
+   "propertytype": "Real Property",
+   "situs": "TESTOWNER 849C19",
+   "total_amt": "785.56"
+  }
+ ],
+ "url": "https://www.rockdaletaxoffice.org/uploads/originals/2026/12/7e6eca44-2026_Delinquent_-_Racami.xlsx?last_modified=1796253031"
+}

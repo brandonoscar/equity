@@ -1,0 +1,41 @@
+{
+ "rows": [
+  {
+   "amount": "581.0200",
+   "propertytype": "PP",
+   "taxpayer": "TESTOWNER 07B9B5 INC",
+   "taxyear": "2026"
+  },
+  {
+   "amount": "326.5900",
+   "propertytype": "PP",
+   "taxpayer": "TESTOWNER CACFCA LLC",
+   "taxyear": "2025"
+  },
+  {
+   "amount": "26.0500",
+   "propertytype": "PP",
+   "taxpayer": "TESTOWNER 435C47",
+   "taxyear": "2026"
+  },
+  {
+   "amount": "14.4600",
+   "propertytype": "PP",
+   "taxpayer": "TESTOWNER F6BCC8 LLC",
+   "taxyear": "2026"
+  },
+  {
+   "amount": "729.9800",
+   "propertytype": "PP",
+   "taxpayer": "TESTOWNER 1C724C",
+   "taxyear": "2026"
+  },
+  {
+   "amount": "106.6200",
+   "propertytype": "PP",
+   "taxpayer": "TESTOWNER 3769A3",
+   "taxyear": "2026"
+  }
+ ],
+ "url": "https://fcweb.franklincountyva.gov/DelqTaxesOnline/"
+}

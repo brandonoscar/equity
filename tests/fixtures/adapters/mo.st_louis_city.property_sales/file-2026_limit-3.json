@@ -1,0 +1,59 @@
+{
+ "rows": [
+  {
+   "assessorneighborhood": "R261",
+   "basement": "0",
+   "cdaneighborhood": "35",
+   "garage": "",
+   "neighborhoodgroup": "52",
+   "occupancy": "Condominium - More Than 6 Units Per Bldg",
+   "parcelnumber": "00999011010",
+   "propertyclass": "Residential",
+   "salesdate": "Mon Jan 05 2026 18:00:00 GMT-0600 (Central Standard Time)",
+   "salesexplanation": "",
+   "salesnumber": "120688",
+   "salesprice": "112000",
+   "salestransactiontype": "",
+   "taxyear": "2026",
+   "totalarea": "795",
+   "yearbuilt": "1914"
+  },
+  {
+   "assessorneighborhood": "R261",
+   "basement": "0",
+   "cdaneighborhood": "35",
+   "garage": "",
+   "neighborhoodgroup": "52",
+   "occupancy": "Condominium - More Than 6 Units Per Bldg",
+   "parcelnumber": "00999011015",
+   "propertyclass": "Residential",
+   "salesdate": "Wed Mar 04 2026 18:00:00 GMT-0600 (Central Standard Time)",
+   "salesexplanation": "",
+   "salesnumber": "121746",
+   "salesprice": "155000",
+   "salestransactiontype": "",
+   "taxyear": "2026",
+   "totalarea": "1131",
+   "yearbuilt": "1914"
+  },
+  {
+   "assessorneighborhood": "C261",
+   "basement": "0",
+   "cdaneighborhood": "35",
+   "garage": "",
+   "neighborhoodgroup": "52",
+   "occupancy": "Trade",
+   "parcelnumber": "01299100000",
+   "propertyclass": "Exempt",
+   "salesdate": "Thu Jan 29 2026 18:00:00 GMT-0600 (Central Standard Time)",
+   "salesexplanation": "",
+   "salesnumber": "120760",
+   "salesprice": "300000",
+   "salestransactiontype": "",
+   "taxyear": "2026",
+   "totalarea": "6200",
+   "yearbuilt": "1920"
+  }
+ ],
+ "url": "https://static.stlouis-mo.gov/open-data/ASSESSOR/sales_history/public-sales-history-2026.csv"
+}

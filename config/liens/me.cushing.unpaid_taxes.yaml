@@ -1,0 +1,39 @@
+source_id: me.cushing.unpaid_taxes
+state: ME
+county_fips: "23013"   # Knox County (Cushing)
+# Town of Cushing 2025 annual report, '2025 Outstanding Taxes as of 01/01/2026': 170 accounts,
+# $468,407.95; with the one credit line (-$999.10, not a debt, not loaded) that is the
+# report's own 'Uncollected as of Dec. 31st' total, $467,408.85. Each line is the taxpayer's
+# name and the unpaid amount; the list prints no account, map-lot or address. The town may
+# have been paid since: the list is a snapshot of its date. Read from the list's own pages of
+# the 112-page report. Debt kind: tax_delinquency.
+api: pdf
+url: https://www.cushing.maine.gov/uploads/2026/townmeetingsandreports/2025-Annual-Report-1.pdf
+header: Outstanding Taxes
+pdf_engine: pdfminer
+pdf_blocks:
+  pages: '^2025 Outstanding Taxes as of'
+  run_sep: ' '
+  start: '[0-9]\s*$'
+  drop: '(?i)outstanding taxes|^\s*[0-9]+\s*$|-[0-9.,]+\s*$'   # headings, page numbers, credits
+  fields:
+    taxpayer: '^\s*(\S.*?)\s+[0-9][0-9,]*(?:\.[0-9]{1,2})?\s*$'
+    unpaid: '\s([0-9][0-9,]*(?:\.[0-9]{1,2})?)\s*$'
+  doc_fields:
+    tax_year: '^(20[0-9]{2}) Outstanding'
+    as_of: 'Outstanding Taxes as of\s*([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'
+us_dates: [as_of]
+date_field: as_of
+uid: [tax_year, taxpayer, unpaid]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Town of Cushing outstanding property tax
+amount: unpaid
+parties:
+  - {role: debtor, name: taxpayer}
+  - {role: creditor, const: Town of Cushing, person_names: false}
+terms:
+  url: https://www.cushing.maine.gov/uploads/2026/townmeetingsandreports/2025-Annual-Report-1.pdf
+  summary: "Town of Cushing ME 2025 annual report, free PDF on the town's site, no login or CAPTCHA; robots.txt allows the path; no license or reuse terms in the report."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -19,7 +19,7 @@ from equity.adapters.liens import (
     load_lien_config,
     pdf_block_rows,
 )
-from equity.adapters.pdf_table import page_texts
+from equity.adapters.pdf_table import Text, page_texts
 
 from .test_liens import AT, _cfg, _pdf, _rows_of
 
@@ -123,6 +123,139 @@ def test_nm_ptd_auction_fixture() -> None:
     assert {r["jurisdiction"] for r in inst} == {"35053"}
     rows = json.loads(next((FIX / "nm.ptd.tax_auctions").glob("*.json")).read_text())["rows"]
     assert not any(r["status"] == "REMOVED" for r in rows)
+
+
+def test_mo_saline_tax_sale_reads_wrapped_owners_and_parcels_without_an_address() -> None:
+    """Three newspaper columns a page: a name that runs onto the next line is kept whole, and a
+    parcel printed with no address keeps its owner and does not take the legal description."""
+    cfg = load_lien_config(LIENS_DIR / "mo.saline.tax_sale.yaml")
+
+    def block(x: int, number: str, lines: list[str]) -> list[tuple[int, int, str]]:
+        text = [*lines, "2024: $ 10.00", "2025: $ 20.00", "Total Taxes: $ 30.00",
+                "TOTAL: $ 1,040.00", "1ST OFFERING"]  # fmt: skip
+        return [(x, 700, "Parcel no."), (x + 42, 700, number), (x, 690, "Owner:"),
+                (x + 31, 690, text[0]),
+                *((x, 680 - 10 * i, line) for i, line in enumerate(text[1:]))]  # fmt: skip
+
+    page = [
+        *block(19, "0110000000000001000", ["DOE, JOHN Q &", "JANE", "1 E MAIN ST",
+                                           "MARSHALL, MO 65340", "LOT 1 BLK 2"]),
+        *block(199, "0110000000000002000", ["ROE, RICHARD", "LOTS 1-2 BLK 3 OT"]),
+        *block(379, "0110000000000003000", ["ROE, ANN &", "MARY", "E1/2 PT 10"]),
+        (19, 100, "Dated July 6, 2026"),
+    ]  # fmt: skip
+    head, *rows = pdf_block_rows(_pdf(page), cfg["pdf_blocks"])
+    got = [dict(zip(head, r, strict=True)) for r in rows]
+    assert [r["owner"] for r in got] == ["DOE, JOHN Q & JANE", "ROE, RICHARD", "ROE, ANN & MARY"]
+    assert [r["mail_street"] for r in got] == ["1 E MAIN ST", "", ""]
+    assert {(r["total"], r["dated"]) for r in got} == {("1,040.00", "July 6, 2026")}
+    out = _fixture_rows("mo.saline.tax_sale")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 3 and {r["doc_type"] for r in inst} == {"TAX_LIEN_STATE"}
+    assert {str(r["recorded_on"]) for r in inst} == {"2026-07-06"}
+
+
+def test_mo_pettis_tax_sale_keeps_a_name_that_runs_on_and_leaves_the_description() -> None:
+    """No 'Owner:' label: the owner is the line under the parcel number, with the next one only
+    when that has no digit (a legal description line has one)."""
+    cfg = load_lien_config(LIENS_DIR / "mo.pettis.tax_sale.yaml")
+    sale = "at public auction in Pettis County on August 24, 2026, that being the fourth Monday in"
+    page = [(19, 740, sale)]
+    for x, number, lines in (
+        (19, "01 10 20 300 001000", ["DOE, JOHN D", "LOTS 1 & 2 BLK 3", "TEST ADD", "9 N MAIN"]),
+        (199, "01 10 20 300 002000", ["ROE, ANN / MARY ROE /", "RICHARD ROE", "LOT 7", "8 E 9TH"]),
+    ):
+        end = ["2025: $ 10.00", "TOTAL: $ 1,010.00", "2ND OFFERING"]
+        text = [f"Parcel No. {number}", *lines, *end]
+        page += [(x, 700 - 10 * i, line) for i, line in enumerate(text)]
+    head, *rows = pdf_block_rows(_pdf(page), cfg["pdf_blocks"])
+    got = [dict(zip(head, r, strict=True)) for r in rows]
+    assert [r["owner"] for r in got] == ["DOE, JOHN D", "ROE, ANN / MARY ROE / RICHARD ROE"]
+    assert [r["situs"] for r in got] == ["9 N MAIN", "8 E 9TH"]
+    assert {(r["total"], r["sale_date"]) for r in got} == {("1,010.00", "August 24, 2026")}
+    inst = [r for t, r in _fixture_rows("mo.pettis.tax_sale") if t == "instrument"]
+    assert len(inst) == 3 and {str(r["recorded_on"]) for r in inst} == {"2026-08-24"}
+
+
+def test_mo_butler_and_macon_tax_sales_read_the_owner_before_the_parcel_number() -> None:
+    cfg = load_lien_config(LIENS_DIR / "mo.butler.tax_sale.yaml")
+    number, end = "(01-02-03.0-004-005-006.000)", ["SEC: 1 TWN: 2 RNG: 3", "Total Due: $1,010.00"]
+    page = [(36, 740, "Dated 23rd"), (90, 740, "day of July 2026")]
+    for x, lines in ((36, ["Tract No. 1 1st Adv.", "JOHN DOE", number, "LOT 1 (S 1/2)", *end]),
+                     (302, ["Tract No. 2 4th Adv.", "ANN ROE & RICHARD", "ROE", number, *end]),
+                     (36, ["Tract No. 3", "ACME LLC " + number, *end])):  # fmt: skip
+        top = 700 if lines[0] != "Tract No. 3" else 600
+        page += [(x, top - 10 * i, line) for i, line in enumerate(lines)]
+    head, *rows = pdf_block_rows(_pdf(page), cfg["pdf_blocks"])
+    got = [dict(zip(head, r, strict=True)) for r in rows]
+    assert [(r["tract"], r["advertised"], r["owner"]) for r in got] == [
+        ("1", "1st", "JOHN DOE"), ("3", "", "ACME LLC"), ("2", "4th", "ANN ROE & RICHARD ROE"),
+    ]  # fmt: skip
+    assert {(r["parcel_number"], r["total"], r["dated"]) for r in got} == {
+        ("01-02-03.0-004-005-006.000", "1,010.00", "July 23 2026")}  # fmt: skip
+
+    cfg = load_lien_config(LIENS_DIR / "mo.macon.tax_sale.yaml")
+    costs = "+ advertising $9.99& certified letter $8.88"
+    lines = ["Dated July 13, 2026",
+             "1 ACME HOMES, LLC. TAX ID #012345678901234567890. (9 W. MAIN ST.) .E",
+             f"1/2 LOT 1.Aggregate total for all years $1,010.00{costs}",
+             "DOE, JOHN & ANN-Tax ID # 012345-6789-01234-567890(9 E. 2ND ST.) LOT 1",
+             f"Aggregate total for all years $20.00{costs}",
+             "ROE, ANN 012345-6789-01234-567891 LOT 2",
+             f"Aggregate total for all years $30.00{costs}"]  # fmt: skip
+    page = [(27, 700 - 10 * i, line) for i, line in enumerate(lines)]
+    head, *rows = pdf_block_rows(_pdf(page), cfg["pdf_blocks"])
+    got = [dict(zip(head, r, strict=True)) for r in rows]
+    assert [(r["owner"], r["situs"], r["total"]) for r in got] == [
+        ("ACME HOMES, LLC", "9 W. MAIN ST.", "1,010.00"),
+        ("DOE, JOHN & ANN", "9 E. 2ND ST.", "20.00"), ("ROE, ANN", "", "30.00"),
+    ]  # fmt: skip
+    for sid, day in (("mo.butler.tax_sale", "2026-07-23"), ("mo.macon.tax_sale", "2026-07-13")):
+        inst = [r for t, r in _fixture_rows(sid) if t == "instrument"]
+        assert len(inst) == 3 and {str(r["recorded_on"]) for r in inst} == {day}
+        assert {r["doc_type"] for r in inst} == {"TAX_LIEN_STATE"}
+
+
+def test_spaced_text_rows_of_a_web_page() -> None:
+    """Eddy County ND types its foreclosure list as text spaced with &nbsp;: a description's
+    second line joins its row, and headings and city names are not rows."""
+    from equity.adapters.liens import html_text_rows
+
+    cfg = load_lien_config(LIENS_DIR / "nd.eddy.tax_foreclosure.yaml")
+    gap = "&nbsp; " * 4
+    page = f"""<p>PROPERTY{gap}NAME{gap}AMOUNT</p>
+    <p>Lot 1, Block 2{gap}JOHN DOE{gap}1,010.00&nbsp;<br>
+    Section 9, T1N, R2W</p><p>City of Sample</p><p>Lots 3 &amp; 4{gap}ACME LLC{gap}20.00</p>
+    <p>Given on July 14, 2026.</p>"""
+    head, *rows = html_text_rows(page.encode(), cfg["html_text_rows"])
+    assert head == ["legal", "owner", "amount"]
+    assert rows == [["Lot 1, Block 2 Section 9, T1N, R2W", "JOHN DOE", "1,010.00"],
+                    ["Lots 3 & 4", "ACME LLC", "20.00"]]  # fmt: skip
+    inst = [r for t, r in _fixture_rows("nd.eddy.tax_foreclosure") if t == "instrument"]
+    assert len(inst) == 41 and {str(r["recorded_on"]) for r in inst} == {"2026-07-14"}
+
+
+def test_leavenworth_auction_pages() -> None:
+    """One page per parcel: the judgment amount, the owner and the parcel number, each dated by
+    the auction day on the title page."""
+    cfg = load_lien_config(LIENS_DIR / "ks.leavenworth.tax_sale.yaml")
+    lines = ["Auction Date: ", "June 15, 2026", "Cause of Action No.  01",
+             "CAMA No: 001 - 02 - 0 - 03 - 04 - 005.00 - 0 Tax ID No: 1 - 00001 "
+             "Tax Lien Judgment: $ 1,010.00", "Owner(s) of Record:  JOHN DOE & ANN ROE",
+             "Approximate Property Address: 9 MAIN ST SAMPLE 60000", "Legal Description: LOT 1",
+             "Cause of Action No.  03",
+             "CAMA No: 001-02-0-03-04-006.00-0 Tax ID No: 1 - 00002 Tax Lien Judgment: $ 20.00",
+             "Owner(s) of Record:  ACME LLC", "Approximate Property Address: 0 MAIN ST",
+             "Legal Description: LOT 2"]  # fmt: skip
+    page = [(27, 700 - 10 * i, line) for i, line in enumerate(lines)]
+    head, *rows = pdf_block_rows(_pdf(page), cfg["pdf_blocks"])
+    got = [dict(zip(head, r, strict=True)) for r in rows]
+    assert [(r["cause"], r["owner"], r["judgment"], r["auction"]) for r in got] == [
+        ("01", "JOHN DOE & ANN ROE", "1,010.00", "June 15 2026"),
+        ("03", "ACME LLC", "20.00", "June 15 2026"),
+    ]  # fmt: skip
+    inst = [r for t, r in _fixture_rows("ks.leavenworth.tax_sale") if t == "instrument"]
+    assert len(inst) == 11 and {str(r["recorded_on"]) for r in inst} == {"2026-06-15"}
 
 
 def test_rowspan_cells_fill_the_rows_below() -> None:
@@ -284,6 +417,20 @@ def test_pdf_blocks_with_end_start_over_at_a_carry_heading() -> None:
     ]
 
 
+def test_pdf_blocks_take_fixed_column_edges() -> None:
+    """columns as a list: the left edges themselves, where names are printed in pieces."""
+    lines = [(72, 700, "DOE"), (108, 700, ", JANE"), (252, 700, "10.00"),
+             (324, 700, "ROE"), (344, 700, ", JOHN"), (506, 700, "20.00"),
+             (72, 690, "ACME LLC"), (252, 690, "30.00")]  # fmt: skip
+    spec = {
+        "columns": [72, 324],
+        "start": r"[0-9]\.[0-9]{2}$",
+        "fields": {"name": r"^(.+?)\s*[0-9.]+$", "amount": r"([0-9]+\.[0-9]{2})$"},
+    }
+    rows = pdf_block_rows(_pdf(lines), spec)
+    assert rows[1:] == [["DOE, JANE", "10.00"], ["ACME LLC", "30.00"], ["ROE, JOHN", "20.00"]]
+
+
 def test_pdf_blocks_read_fields_from_regions_and_glyph_runs() -> None:
     """regions: a field read from the runs between two x positions only; doc_run_sep: the
     document text joins runs with its own separator (a scanned cover, one run per glyph)."""
@@ -319,6 +466,30 @@ def test_pdf_blocks_read_a_sideways_fixed_width_report() -> None:
     }
     rows = pdf_block_rows(_pdf(lines), spec)
     assert rows[1:] == [["1", "DOE", "12 MAIN"], ["2", "ROE", "5 OAK"]]
+    assert pdf_block_rows(_pdf(lines), spec | {"rotate": "auto"}) == rows
+
+
+def test_pdf_blocks_read_only_the_pages_asked_for() -> None:
+    """pages: a list inside a longer report is read from its own pages; a page whose text does
+    not match gives no rows."""
+    lines = [(40, 750, "2025 Outstanding"), (120, 750, "Taxes"),
+             (40, 700, "DOE JANE"), (300, 700, "10.00")]  # fmt: skip
+    spec = {"start": r"[0-9]\.[0-9]{2}$", "run_sep": " ", "pages": "outstanding taxes",
+            "fields": {"owner": r"^(.+?) [0-9.]+$", "due": r"([0-9.]+)$"}}  # fmt: skip
+    assert pdf_block_rows(_pdf(lines), spec)[1:] == [["DOE JANE", "10.00"]]
+    assert pdf_block_rows(_pdf(lines), {**spec, "pages": "tax liens"})[1:] == []
+
+
+def test_pdf_blocks_join_an_entry_that_runs_on() -> None:
+    """runs_on: an entry whose first line has no amount ends on the next line, so its name is
+    read whole and the next line is not a row of its own."""
+    lines = [(40, 750, "DOE JANE"), (300, 750, "10.00"),
+             (40, 730, "ROE RICHARD & ROE"),
+             (40, 710, "MARY"), (300, 710, "20.00")]  # fmt: skip
+    spec = {"start": r"[0-9]\.[0-9]{2}$", "runs_on": r"^[^0-9]+$", "run_sep": " ",
+            "fields": {"owner": r"^(.+?) [0-9.]+$", "due": r"([0-9.]+)$"}}  # fmt: skip
+    assert pdf_block_rows(_pdf(lines), spec)[1:] == [
+        ["DOE JANE", "10.00"], ["ROE RICHARD & ROE MARY", "20.00"]]  # fmt: skip
 
 
 def test_erie_in_rem_fixture_links_parcels_by_swis_sbl() -> None:
@@ -604,6 +775,36 @@ def test_clarke_excess_funds_fixture_holds_the_unclaimed_balance() -> None:
     assert "13059-172B3B006A" in lots  # '... / 172B3 B006A' = ga.clarke.parcels PARCEL_NO
 
 
+def test_douglas_excess_funds_reads_only_unclaimed_sales() -> None:
+    out = _fixture_rows("ga.douglas.excess_funds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and {r["doc_type"] for r in inst} == {"OTHER"}
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {(r["surplus_status"], r["surplus_holder"]) for r in sales} == {("held", "county")}
+    assert all(r["winning_bid"] >= r["surplus_amount"] > 0 for r in sales)
+
+
+def test_rockdale_keeps_only_the_selected_columns(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The county's workbook also prints taxpayers' e-mails and phones: they are never stored."""
+    adapter = lien_adapter_for(load_lien_config(LIENS_DIR / "ga.rockdale.delinquent_taxes.yaml"))()
+    head = [*adapter.config["select"], "linkedcustomeremail", "linkedcustomerphone", "notes"]
+    row = ["5001", "Real Property", "2026", "", "TESTOWNER", "10.00", "0", "10.00"]
+    row += ["a@b", "5", "note"]
+    monkeypatch.setattr("equity.adapters.liens.xlsx_table", lambda _content, _sheet: [head, row])
+    (out,) = adapter._file_rows(b"")
+    assert list(out) == adapter.config["select"] and out["total_amt"] == "10.00"
+
+
+def test_forsyth_excess_funds_fixture_names_the_owner_as_a_possible_claimant() -> None:
+    out = _fixture_rows("ga.forsyth.excess_funds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 14 and {r["doc_type"] for r in inst} == {"OTHER"}
+    assert sum(r["principal_amount"] for r in inst) == Decimal("408220.25")
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {("tax_deed", "county")}
+    assert "debtor" not in {r["role"] for t, r in out if t == "instrument_party"}
+
+
 def test_stanislaus_excess_proceeds_fixture_keeps_sold_parcels_with_excess() -> None:
     out = _fixture_rows("ca.stanislaus.excess_proceeds")
     inst = [r for t, r in out if t == "instrument"]
@@ -724,3 +925,327 @@ def test_carroll_surplus_dates_by_transfer_when_no_sale_date_is_printed() -> Non
     assert {"1972-05-05", "1982-12-15"} <= dates  # a sale date; a row with only a transfer date
     uids = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
     assert "24013-0702180300" in uids and all(len(u) == 16 for u in uids)
+
+
+def test_pdf_blocks_with_fixed_column_edges_and_unwrapped_names() -> None:
+    page = [
+        (30, 700, "DOE JOHN &"), (140, 700, "01.027 - Lot 1"), (340, 700, "$10.00"),
+        (30, 690, "DOE JANE"), (140, 690, "Block 2"),
+        (30, 680, "1 MAIN ST"),
+        (410, 700, "ACME LLC"), (520, 700, "02.027 - Lot 9"), (720, 700, "$20.00"),
+        (410, 690, "2 OAK ST"),
+    ]  # fmt: skip
+    spec = {
+        "column_edges": [24, 400],
+        "start": r"[0-9]{2}\.[0-9]{3} -",
+        "line_sep": " // ",
+        "regions": {"who": [0, 100], "what": [100, 260], "total": [300, 376]},
+        "fields": {
+            "owner": {"region": "who", "pattern": "^(.+?) // [0-9]", "unwrap": True},
+            "lot": {"region": "what", "pattern": "^(.+)$"},
+            "due": {"region": "total", "pattern": r"(\$[0-9.]+)"},
+        },
+    }
+    assert pdf_block_rows(_pdf(page), spec)[1:] == [
+        ["DOE JOHN & DOE JANE", "01.027 - Lot 1 // Block 2", "$10.00"],
+        ["ACME LLC", "02.027 - Lot 9", "$20.00"],
+    ]
+
+
+def test_pdf_blocks_word_gap_joins_the_pieces_of_a_word() -> None:
+    runs = [
+        Text(41, 700, "0", 0, 44), Text(44, 700, "1-02", 0, 60),
+        Text(80, 700, "ACM", 0, 90), Text(90.2, 700, "E", 0, 93), Text(95, 700, "LLC", 0, 104),
+    ]  # fmt: skip
+    spec = {
+        "column_edges": [36], "word_gap": 0.8, "start": "^[0-9]{2}-",
+        "regions": {"pin": [0, 42], "who": [42, 150]},
+        "fields": {"pin": {"region": "pin", "pattern": "(.+)"},
+                   "who": {"region": "who", "pattern": "(.+)"}},
+    }  # fmt: skip
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr("equity.adapters.liens.page_texts", lambda pdf, advance=False: runs)
+        assert pdf_block_rows(b"", spec)[1:] == [["01-02", "ACME LLC"]]
+
+
+def test_a_source_of_several_files_loads_one_partition_per_file() -> None:
+    cfg = load_lien_config(LIENS_DIR / "il.lake.delinquent_taxes_townships.yaml")
+    adapter = lien_adapter_for(cfg)()
+    parts = [dict(p) for p in adapter.partitions()]
+    assert parts == [{"file": k} for k in cfg["files"]] and len(parts) == 9
+    assert [adapter.file_url(p["file"]) for p in parts] == list(cfg["files"].values())
+
+
+def test_goodhue_mn_blocks_keep_the_taxpayer_and_the_contract_buyer_apart() -> None:
+    lines = [
+        "CITY OF ANYTOWN",
+        "DOE JOHN A55.100.01002025$12.00",
+        "PRIMARY TAXPAYER: ROE MARY",
+        "CONTRACT: POE EDGAR55.100.02002025$1,234.56",
+    ]
+    # the parcel number's last part and the tax year are printed with no space between them
+    runs = [Text(40, 700 - 12 * i, ln, 0) for i, ln in enumerate(lines)]
+    spec = load_lien_config(LIENS_DIR / "mn.goodhue.delinquent_taxes.yaml")["pdf_blocks"]
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr("equity.adapters.liens.page_texts", lambda pdf, advance=False: runs)
+        head, *rows = pdf_block_rows(b"", spec)
+    got = [dict(zip(head, r, strict=True)) for r in rows]
+    assert [(r["taxpayer"], r["contract_buyer"], r["parcel_number"], r["amount_due"])
+            for r in got] == [
+        ("DOE JOHN A", "", "55.100.0100", "$12.00"),
+        ("ROE MARY", "POE EDGAR", "55.100.0200", "$1,234.56"),
+    ]  # fmt: skip
+
+
+def test_johnson_ia_blocks_take_parcels_and_mobile_homes() -> None:
+    cfg = load_lien_config(LIENS_DIR / "ia.johnson.delinquent_taxes.yaml")
+    lines = [
+        (3, 700, "DOE, JOHN A 1208201001"),
+        (3, 690, "7\\)  SEC 8-79-8 AS DESC IN"),
+        (3, 680, "BK 180 PG 5871"), (60, 680, "......"), (150, 680, "$12.00"),
+        (3, 670, "ROE, MARY 1A2345"),
+        (3, 660, "9\\)  ROE 1994 MAKE #52XX00001"),
+        (3, 650, "WH 310"), (60, 650, "......"), (150, 650, "$81.00"),
+    ]  # fmt: skip
+    head, *rows = pdf_block_rows(_pdf(lines), cfg["pdf_blocks"])
+    got = [{k: r[head.index(k)] for k in ("owner", "account", "parcel_number", "amount_due")}
+           for r in rows]  # fmt: skip
+    assert got == [
+        {"owner": "DOE, JOHN A", "account": "1208201001", "parcel_number": "1208201001",
+         "amount_due": "$12.00"},
+        {"owner": "ROE, MARY", "account": "1A2345", "parcel_number": "", "amount_due": "$81.00"},
+    ]  # fmt: skip
+
+
+@pytest.mark.parametrize(
+    ("source_id", "day", "others"),
+    [
+        ("ia.benton.delinquent_taxes", "2026-06-15", 0),
+        ("ia.buchanan.delinquent_taxes", "2026-06-15", 0),
+        ("ia.buena_vista.delinquent_taxes", "2026-06-15", 0),
+        ("ia.dallas.delinquent_taxes", "2026-06-15", 0),
+        ("ia.des_moines.delinquent_taxes", "2026-06-15", 0),
+        ("ia.louisa.delinquent_taxes", "2026-06-15", 0),
+        ("ia.monona.delinquent_taxes", "2026-06-15", 0),
+        ("ia.dubuque.delinquent_taxes", "2026-06-15", 0),
+        ("ia.johnson.delinquent_taxes", "2026-06-15", 0),
+        ("mn.brown.delinquent_taxes", "2026-02-17", 0),
+        ("mn.carlton.delinquent_taxes", "2026-03-06", 0),
+        ("mn.chippewa.delinquent_taxes", "2026-01-09", 0),
+        ("il.dekalb.tax_judgments", "2025-10-27", 0),
+        ("il.jefferson.tax_sale_certificates", "2025-12-09", 0),
+        ("il.kane.tax_judgments", "2025-10-27", 0),
+        ("il.ogle.tax_judgments", "2024-10-29", 0),
+        ("mn.koochiching.delinquent_taxes", "2026-03-11", 0),
+        ("mn.norman.delinquent_taxes", "2026-01-05", 0),
+        ("wi.sawyer.in_rem_tax_liens", "2026-04-28", 0),
+        ("il.crawford.delinquent_taxes", "2024-11-07", 0),
+        ("ia.woodbury.delinquent_taxes", "2026-06-15", 0),
+        ("il.lake.delinquent_taxes", "2026-11-13", 0),
+        ("il.lake.delinquent_taxes_townships", "2026-11-13", 0),
+        ("il.rock_island.delinquent_taxes", "2024-12-31", 0),
+        ("mn.goodhue.delinquent_taxes", "2026-03-02", 0),
+        ("mn.washington.delinquent_taxes", "2026-03-25", 2),
+    ],
+)
+def test_midwest_delinquent_tax_fixtures(source_id: str, day: str, others: int) -> None:
+    out = _fixture_rows(source_id)
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and {str(r["recorded_on"]) for r in inst} == {day}
+    assert all(r["principal_amount"] and r["principal_amount"] > 0 for r in inst)
+    roles = [r["role"] for t, r in out if t == "instrument_party"]
+    assert (roles.count("debtor"), roles.count("creditor"), roles.count("other")) == (
+        15,
+        15,
+        others,
+    )
+    lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert len(lots) == 15 and all("." not in u for u in lots)
+
+
+def test_madison_il_tax_sale_certificates_fixture() -> None:
+    """The owner is the debtor, the certificate's buyer the creditor; the sale is an event."""
+    out = _fixture_rows("il.madison.tax_sale_certificates")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and {str(r["recorded_on"]) for r in inst} == {"2026-02-17"}
+    assert all(r["principal_amount"] > 0 and r["doc_type"] == "TAX_LIEN_STATE" for r in inst)
+    roles = [r["role"] for t, r in out if t == "instrument_party"]
+    assert (roles.count("debtor"), roles.count("creditor"), len(roles)) == (15, 15, 30)
+    pins = {str(r["parcel_uid"]) for t, r in out if t == "instrument_parcel"}
+    assert len(pins) == 15 and all(p.startswith("17119-") and len(p) in (27, 31) for p in pins)
+
+
+def test_pdf_page_contents_can_be_a_reference_to_an_array_of_streams() -> None:
+    first, second = (zlib.compress(b"BT /F1 1 Tf 10 0 0 10 50 %d Tm (%s) Tj ET" % (y, text))
+                     for y, text in ((700, b"ACME LLC"), (690, b"$5.00")))  # fmt: skip
+    stream = b"%d 0 obj <</Filter/FlateDecode/Length %d>>stream\n%s\nendstream endobj\n"
+    pdf = (b"%PDF-1.4\n1 0 obj <</Type/Page/Contents 2 0 R>> endobj\n2 0 obj [3 0 R 4 0 R] endobj\n"
+           + stream % (3, len(first), first) + stream % (4, len(second), second))  # fmt: skip
+    assert [t.text for t in page_texts(pdf)] == ["ACME LLC", "$5.00"]
+
+
+def test_minnesota_revoked_sales_tax_permits_fixture() -> None:
+    out = _fixture_rows("mn.dor.revoked_sales_tax_permits")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and {str(r["recorded_on"]) for r in inst} == {"2026-12-01"}
+    assert all(r["principal_amount"] > 0 and r["doc_type"] == "TAX_LIEN_STATE" for r in inst)
+    roles = [r["role"] for t, r in out if t == "instrument_party"]
+    assert (roles.count("debtor"), roles.count("creditor"), len(roles)) == (15, 15, 30)
+
+
+@pytest.mark.parametrize(
+    ("source_id", "day", "creditors"),
+    [
+        ("il.bond.tax_sale_certificates", "2025-11-21", 15),
+        ("il.boone.tax_sale_certificates", "2025-10-30", 0),
+        ("il.stclair.tax_sale_certificates", "2026-11-06", 0),
+    ],
+)
+def test_illinois_certificates_name_no_owner(source_id: str, day: str, creditors: int) -> None:
+    out = _fixture_rows(source_id)
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and {str(r["recorded_on"]) for r in inst} == {day}
+    assert all(r["principal_amount"] and r["principal_amount"] > 0 for r in inst)
+    roles = [r["role"] for t, r in out if t == "instrument_party"]
+    assert roles == ["creditor"] * creditors
+    assert len([r for t, r in out if t == "tax_sale_event"]) == 15
+
+
+def test_franklin_il_tax_sale_certificates_fixture() -> None:
+    """The owner is the debtor; the buyers are headings and are not read."""
+    out = _fixture_rows("il.franklin.tax_sale_certificates")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and {str(r["recorded_on"]) for r in inst} == {"2025-12-22"}
+    assert all(r["principal_amount"] and r["principal_amount"] > 0 for r in inst)
+    assert [r["role"] for t, r in out if t == "instrument_party"] == ["debtor"] * 15
+    assert len([r for t, r in out if t == "tax_sale_event"]) == 15
+
+
+def test_indiana_tax_sale_ads_fixture() -> None:
+    """Henry County prints its own parcel number: no lot; an owner only where it cuts cleanly."""
+    out = _fixture_rows("in.county_sites.tax_sale_ads")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and len({r["recorded_on"] for r in inst}) == 1
+    assert all(r["principal_amount"] and r["principal_amount"] > 0 for r in inst)
+    roles = [r["role"] for t, r in out if t == "instrument_party"]
+    assert roles.count("creditor") == 15 and 0 < roles.count("debtor") <= 15
+    assert not [r for t, r in out if t == "instrument_parcel"]
+
+
+def test_pdf_blocks_last_line_keeps_a_two_line_name_whole() -> None:
+    """last_line: a record begins only after another's last line, dropped heading or not."""
+    spec = {
+        "start": "^[A-Z]",
+        "last_line": r"^\d+ \$",
+        "drop": "^LIST",
+        "line_sep": " // ",
+        "fields": {"owner": r"^(.*?) // \d+ \$", "amount": r"(\$[\d.]+)$"},
+    }
+    text = [
+        "NOTICE",
+        "9 $9.00",
+        "OWNER ONE",
+        "& OWNER",
+        "TWO",
+        "1 $1.00",
+        "OWNER",
+        "LIST",
+        "2 $2.00",
+    ]
+    lines = [(72.0, 700.0 - 20 * i, s) for i, s in enumerate(text)]
+    assert pdf_block_rows(_pdf(lines), spec) == [
+        ["owner", "amount"],
+        ["OWNER ONE // & OWNER // TWO", "$1.00"],
+        ["OWNER", "$2.00"],
+    ]
+
+
+def test_burnett_wi_delinquent_parcels_fixture() -> None:
+    """Burnett prints the tax parcel id, not the state layer's PARCELID: no lot is written."""
+    out = _fixture_rows("wi.burnett.delinquent_taxes")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and {str(r["recorded_on"]) for r in inst} == {"2026-11-03"}
+    assert all(r["principal_amount"] and r["principal_amount"] > 0 for r in inst)
+    roles = [r["role"] for t, r in out if t == "instrument_party"]
+    assert roles.count("creditor") == 15 and roles.count("debtor") >= 15
+    assert not [r for t, r in out if t == "instrument_parcel"]
+
+
+def test_minot_nd_special_assessments_are_unbilled_balances_on_the_county_pin() -> None:
+    out = _fixture_rows("nd.minot.special_assessments")
+    inst = [r for t, r in out if t == "instrument"]
+    assert inst and {r["doc_type"] for r in inst} == {"STATUTORY_LIEN"}
+    assert all(r["principal_amount"] for r in inst)
+    pins = [r["parcel_uid"] for t, r in out if t == "instrument_parcel"]
+    assert len(pins) == len(inst) and all(p.startswith("38101-MI") and "." not in p for p in pins)
+    assert {r["role"] for t, r in out if t == "instrument_party"} == {"creditor"}
+
+
+@pytest.mark.parametrize(
+    ("source_id", "county", "listed", "doc_type"),
+    [
+        ("al.macon.tax_lien_auction_2026", "01087", "2026-05-12", "TAX_LIEN_STATE"),
+        ("ga.clayton.tax_sale_2026", "13063", "2026-09-01", "TAX_LIEN_STATE"),
+        ("ga.clayton.tax_sale_2026_06", "13063", "2026-06-02", "TAX_LIEN_STATE"),
+        ("ga.clayton.tax_sale_2026_07", "13063", "2026-07-07", "TAX_LIEN_STATE"),
+        ("ga.clayton.tax_sale_2026_08", "13063", "2026-08-04", "TAX_LIEN_STATE"),
+        ("ga.douglas.delinquent_taxes", "13097", None, "TAX_LIEN_STATE"),
+        ("ga.rockdale.delinquent_taxes", "13247", "2026-01-01", "TAX_LIEN_STATE"),
+        ("ga.rockdale.tax_sale_properties", "13247", "2025-01-01", "TAX_LIEN_STATE"),
+        ("al.mobile.tax_lien_auction_2021", "01097", None, "TAX_LIEN_STATE"),
+        ("al.mobile.tax_lien_auction_2022", "01097", None, "TAX_LIEN_STATE"),
+        ("al.mobile.tax_lien_auction_2023", "01097", None, "TAX_LIEN_STATE"),
+        ("al.mobile.tax_lien_auction_2024", "01097", None, "TAX_LIEN_STATE"),
+        ("ar.craighead.delinquent_personal_property", "05031", None, "TAX_LIEN_STATE"),
+        ("ar.craighead.delinquent_real_estate", "05031", "2026-11-20", "TAX_LIEN_STATE"),
+        ("ar.garland.delinquent_business_property", "05051", "2026-11-19", "TAX_LIEN_STATE"),
+        ("ar.garland.delinquent_personal_property", "05051", "2026-11-19", "TAX_LIEN_STATE"),
+        ("ar.garland.delinquent_real_estate", "05051", "2026-11-19", "TAX_LIEN_STATE"),
+        ("ms.desoto.tax_sale_2022", "28033", "2022-08-29", "TAX_LIEN_STATE"),
+        ("ms.desoto.tax_sale_2023", "28033", "2023-08-28", "TAX_LIEN_STATE"),
+        ("ms.desoto.tax_sale_2024", "28033", "2024-08-26", "TAX_LIEN_STATE"),
+        ("ms.desoto.tax_sale_2025", "28033", "2025-08-25", "TAX_LIEN_STATE"),
+        ("ms.desoto.tax_sale_2026", "28033", "2026-08-31", "TAX_LIEN_STATE"),
+        ("ms.lamar.tax_sale_2026", "28073", "2026-08-06", "TAX_LIEN_STATE"),
+    ],
+)
+def test_southern_county_lists(
+    source_id: str, county: str, listed: str | None, doc_type: str
+) -> None:
+    """One instrument per list row, dated, with an amount, the county and a named debtor."""
+    out = _fixture_rows(source_id)
+    inst = [r for t, r in out if t == "instrument" and not r["instrument_number"].endswith("-SAT")]
+    rows = 9 if source_id == "ga.clayton.tax_sale_2026_06" else 15  # the whole June list is 9
+    assert len(inst) == rows and len({r["instrument_uid"] for r in inst}) == rows
+    assert {r["doc_type"] for r in inst} == {doc_type}
+    assert {r["jurisdiction"] for r in inst} == {county}
+    dates = {str(r["recorded_on"]) for r in inst}
+    assert dates == {listed} if listed else "None" not in dates
+    if doc_type == "OTHER":  # the surplus is on the sale, not a lien amount
+        assert len([1 for t, _ in out if t == "forced_sale"]) == 15
+    else:
+        assert all(r["principal_amount"] and r["principal_amount"] > 0 for r in inst)
+    names = [r["raw_name"] for t, r in out if t == "party"]
+    assert sum(n.startswith("TESTOWNER") for n in names) >= 5
+
+
+def test_pdf_blocks_tight_regions_join_a_wrapped_amount() -> None:
+    """tight: an amount too wide for its cell ('$12,345.6' then '7') reads as one number, and
+    the other regions keep their lines apart."""
+    lines = [(45, 700, "100000001"), (136, 700, "DOE JANE"), (606, 700, "$12,345.6"),
+             (45, 690, "0000001"), (136, 690, "5 OAK"), (606, 690, "7")]  # fmt: skip
+    spec = {
+        "start": r"^[0-9]{9}.*\$[0-9]",
+        "line_sep": " // ",
+        "regions": {"id": [40, 130], "owner": [130, 220], "total": [600, 650]},
+        "tight": ["total"],
+        "fields": {
+            "parcel": {"region": "id", "pattern": "^(.+)$"},
+            "owner": {"region": "owner", "pattern": "^(.+)$"},
+            "total": {"region": "total", "pattern": r"^\$([0-9,]+\.[0-9]{2})$"},
+        },
+    }
+    assert pdf_block_rows(_pdf(lines), spec) == [
+        ["parcel", "owner", "total"],
+        ["100000001 // 0000001", "DOE JANE // 5 OAK", "12,345.67"],
+    ]

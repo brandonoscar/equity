@@ -1,0 +1,58 @@
+source_id: il.dekalb.tax_judgments
+state: IL
+county_fips: "17037"   # DeKalb County (Sycamore)
+# DeKalb County IL Clerk, the 'Real Estate Tax Judgment, Sale, Redemption and Forfeiture Record' of
+# each tax year: the county collector's petition for judgment and order of sale against the
+# parcels with unpaid taxes, and the record of their sale (35 ILCS 200/21-160, 21-180). One
+# entry per parcel: the owner, the parcel number, the delinquent tax, penalty and costs, the
+# total judgment amount, the total sale amount and the certificate number. 2,245
+# entries, $10,824,430.34 (2026-12-23), of the tax years 2016 to 2024 less 2018, whose book is printed
+# in another layout.
+# The judgment is for the parcel's taxes and runs against the land, not a money judgment on the
+# owner, so it loads as a tax lien; the amount is the total judgment amount. The books are as
+# printed after each sale: an entry may since have been redeemed. The date is the day the
+# collector filed the petition, printed on every page, and is the file's name below.
+# A second file per year ('rv') carries later redemptions in another layout: not read.
+# Debt kind: tax_lien. A new file each year at a new address.
+api: pdf
+min_interval_s: 2.0
+url: https://dekalbcountyclerkil.gov/tax-judgment-books/
+files:
+  "2025-10-27": https://dekalbcountyclerkil.gov/wp-content/uploads/2026/08/cl-tjudgment-2024-25.pdf
+  "2024-10-28": https://dekalbcountyclerkil.gov/wp-content/uploads/2026/08/cl-tjudgment-2023-24.pdf
+  "2023-10-23": https://dekalbcountyclerkil.gov/wp-content/uploads/2026/08/cl-tjudgment-2022-23.pdf
+  "2022-10-24": https://dekalbcountyclerkil.gov/wp-content/uploads/2026/08/cl-tjudgment-2021-22.pdf
+  "2021-10-25": https://dekalbcountyclerkil.gov/wp-content/uploads/2026/08/cl-tjudgment-2020-21.pdf
+  "2020-11-09": https://dekalbcountyclerkil.gov/wp-content/uploads/2026/08/cl-tjudgment-2019-20.pdf
+  "2018-10-29": https://dekalbcountyclerkil.gov/wp-content/uploads/2026/08/cl-tjudgment-2017-18.pdf
+  "2017-11-06": https://dekalbcountyclerkil.gov/wp-content/uploads/2026/08/cl-tjudgment-2016-17.pdf
+header: Forfeiture
+pdf_blocks:
+  rotate: true          # printed sideways
+  # an entry's first line ends in the penalty bid and the certificate number
+  start: '%\s*[0-9]{4}-[0-9]{5}'
+  line_sep: " // "
+  regions: {who: [40, 171], judgment: [530, 595], sale: [625, 682], certificate: [700, 764]}
+  fields:
+    certificate: {region: certificate, pattern: '([0-9]{4}-[0-9]{5})'}
+    parcel_number: {region: who, pattern: '([0-9]{2}-[0-9]{2}-[0-9]{3}-[0-9]{3})'}
+    owner: {region: who, pattern: '[0-9]{2}-[0-9]{2}-[0-9]{3}-[0-9]{3}\s*(?: // \s*)+([^/\s](?:(?! // ).)*?)\s*(?: // |$)'}
+    judgment_total: {region: judgment, pattern: '(\$[0-9,]+\.[0-9]{2})'}
+    sale_total: {region: sale, pattern: '(\$[0-9,]+\.[0-9]{2})'}
+  require: [certificate, parcel_number, owner, judgment_total]
+date_field: file
+uid: [file, certificate]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: DeKalb County real estate tax judgment and sale record
+amount: judgment_total
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: DeKalb County Collector, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "17037", strip: "-"}
+extra_pii: [owner]
+terms:
+  url: https://dekalbcountyclerkil.gov/tax-judgment-books/
+  summary: "DeKalb County IL Clerk's tax judgment books, free PDFs on the clerk's site, no login, CAPTCHA or fee; no license or reuse restriction stated on the page or in the files. dekalbcountyclerkil.gov/robots.txt (read 2026-12-23) does not disallow them."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

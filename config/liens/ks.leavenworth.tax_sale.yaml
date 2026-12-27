@@ -1,0 +1,44 @@
+source_id: ks.leavenworth.tax_sale
+state: KS
+min_interval_s: 2.0
+county_fips: "20103"
+# Leavenworth County KS, results of the tax lien foreclosure auction of June 15, 2026 (K.S.A.
+# 79-2801 ff., one case for the whole sale): one page per parcel with the cause of action
+# number, the CAMA (parcel) number, the amount of the tax lien judgment, the owner(s) of
+# record and the approximate address, 11 parcels. The file does not say who bought a parcel,
+# for how much, or whether the court confirmed the sale. The date is the auction's: the day of
+# the judgment is not printed. Next year's file has a new address: update `url`. Debt kind
+# tax_delinquency.
+api: pdf
+url: https://www.leavenworthcounty.gov/TaxSaleResults_20260615.pdf
+header: CAMA
+pdf_blocks:
+  start: '^Cause of Action No'
+  line_sep: " // "
+  fields:
+    cause: 'Cause of Action No\. *([0-9]+)'
+    parcel_number: 'CAMA No: *([0-9][0-9. -]+[0-9])(?= *Tax ID)'
+    tax_id: 'Tax ID No: *([0-9]+ *- *[0-9]+)'
+    judgment: 'Tax Lien Judgment: *\$ *([0-9,]+\.[0-9]{2})'
+    owner: 'Owner\(s\) of Record: *(.+?) // '
+    situs: 'Approximate Property Address: *(.+?) // '
+  doc_fields:
+    auction: 'Auction Date:[ /]*([A-Z][a-z]+)[ /]*([0-9]{1,2}), *([0-9]{4})'   # 'June 15 2026'
+  require: [cause, parcel_number, judgment, owner, auction]
+text_dates: [auction]
+date_field: auction
+uid: [parcel_number, auction]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Leavenworth County KS tax lien foreclosure auction (K.S.A. 79-2801)
+amount: judgment
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Leavenworth County, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "20103"}   # = the parcel layer's FULL_PID
+extra_pii: [owner, situs]
+terms:
+  url: https://www.leavenworthcounty.gov/information/tax_sale/
+  summary: "Leavenworth County KS, free PDF linked from the county's own Tax Sale page, no login or CAPTCHA. The page's disclaimer (read 2026-12-23) covers legal advice and accuracy, the PDF's the map image; no licence, copying or automated-access text found. K.S.A. 45-230 bars using names and addresses from public records to sell or offer property or services to the people listed. robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

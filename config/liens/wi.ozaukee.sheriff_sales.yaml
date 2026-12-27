@@ -1,0 +1,43 @@
+source_id: wi.ozaukee.sheriff_sales
+state: WI
+county_fips: "55089"
+# Ozaukee County WI Sheriff's Office sales page: the foreclosure sales now listed (7 on
+# 2026-12-23), each with the sale date, court case number, property address and status. A
+# Wisconsin sheriff's sale follows a circuit court's judgment of foreclosure (Wis. Stat.
+# 846.16): one EXECUTION per case, dated by the sale, and a forced_sale with the status the
+# page prints. No names or judgment amount are printed, so the property is found by its
+# address (CITED PROPERTY, as the Dakota County MN sales). Current sales only: each poll is a
+# snapshot. Debt kind: foreclosure.
+adapter_version: "2"
+api: html
+min_interval_s: 10.0     # robots.txt Crawl-delay
+url: https://www.co.ozaukee.wi.us/1005/Sheriff-Sales
+html_tables:
+  names: [sale_date, case_number, address, status]
+  require: {sale_date: '^\d{1,2}[/-]\d{1,2}[/-]\d{4}', case_number: '\d'}
+regex_fields:
+  # the town is printed after the street with no comma: split where it is one of the county's
+  prop_line1: {field: address, pattern: '^(.+?),?(?:\s+(?i:Port Washington|Mequon|Cedarburg|Grafton|Saukville|Belgium|Fredonia|Thiensville|Waubeka|Bayside|Newburg))?,?(?:\s+WI)?(?:\s+\d{5}(?:-\d{4})?)?$'}
+  prop_city: {field: address, pattern: '(?:\s(?i:(Port Washington|Mequon|Cedarburg|Grafton|Saukville|Belgium|Fredonia|Thiensville|Waubeka|Bayside|Newburg)),?(?:\s+WI\b.*)?$|$)'}
+  prop_zip: {field: address, pattern: '(?:(\d{5})(?:-\d{4})?$|$)'}
+us_dates: [sale_date]
+date_field: sale_date
+uid: case_number
+doc_type: EXECUTION
+doc_type_raw: Ozaukee County WI sheriff's sale
+forced_sale:
+  sale_type: mortgage_judicial
+  date: sale_date
+  status: {field: status, map: {'cancel': cancelled, 'adjourn|postpone|resched': postponed, 'sold': held, 'open': scheduled}, default: scheduled, unmatched: unknown}
+parties:
+  - role: other                 # the property; the matcher finds its parcel by address
+    const: CITED PROPERTY
+    address: {line1: prop_line1, city: prop_city, state_const: WI, zip: prop_zip}
+  - {role: other, const: Ozaukee County Sheriff}
+extra_pii: [address]
+terms:
+  url: https://www.co.ozaukee.wi.us/1005/Sheriff-Sales
+  summary: "Ozaukee County WI Sheriff's public page, no login, CAPTCHA or fee on it. No terms of use are linked, only a privacy notice PDF (not read; 2026-12-23). robots.txt allows the page and asks for a 10-second crawl delay, which is kept."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
