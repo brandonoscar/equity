@@ -12,7 +12,9 @@ def test_text_pages_and_a_scan() -> None:
     assert count_pages(data) == 3
     pages = read_pages(data)
     assert [(p.page_no, p.method) for p in pages] == [
-        (1, PDFMINER), (2, NEEDS_OCR), (3, PDFMINER),
+        (1, PDFMINER),
+        (2, NEEDS_OCR),
+        (3, PDFMINER),
     ]
     assert "First page text" in pages[0].text
     assert pages[1].text == ""

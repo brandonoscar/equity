@@ -173,8 +173,9 @@ class Hit:
     reference: str
 
 
-def _reference(source: str, url: str | None, case_uid: str | None, instrument_uid: str | None,
-               uid: str) -> str:
+def _reference(
+    source: str, url: str | None, case_uid: str | None, instrument_uid: str | None, uid: str
+) -> str:
     if case_uid:
         return f"case {case_uid}"
     if instrument_uid:
@@ -285,15 +286,19 @@ def extract_facts(text: str, page_no: int) -> list[Fact]:
     for m in _JAS.finditer(text):
         out.append(Fact("joint_and_several", "true", page_no, _line(text, *m.span())))
     for m in _RATE.finditer(text):
-        out.append(Fact("interest_rate", (m.group(1) or m.group(2)) + "%", page_no,
-                         _line(text, *m.span())))
+        out.append(
+            Fact("interest_rate", (m.group(1) or m.group(2)) + "%", page_no, _line(text, *m.span()))
+        )
     for m in _AMOUNT.finditer(text):
         out.append(Fact("amount", "$" + m.group(1), page_no, _line(text, *m.span())))
     for m in _GUARANTOR.finditer(text):
         out.append(Fact("guarantor", "mentioned", page_no, _line(text, *m.span())))
     for m in _BOOK_PAGE.finditer(text):
-        out.append(Fact("book_page", f"Book {m.group(1)} Page {m.group(2)}", page_no,
-                        _line(text, *m.span())))
+        out.append(
+            Fact(
+                "book_page", f"Book {m.group(1)} Page {m.group(2)}", page_no, _line(text, *m.span())
+            )
+        )
     return out
 
 
@@ -352,8 +357,13 @@ def store_utah_pages(
     if not utah_case_is_civil(case_number):
         raise ValueError(f"case {case_number} is not civil; Utah stores civil cases only")
     return add_pdf(
-        data, source=UTAH_SOURCE, url=url, case_uid=case_number,
-        obtained="download", retrieved_at=retrieved_at, root=root,
+        data,
+        source=UTAH_SOURCE,
+        url=url,
+        case_uid=case_number,
+        obtained="download",
+        retrieved_at=retrieved_at,
+        root=root,
     )
 
 
@@ -381,10 +391,16 @@ def _find(args: argparse.Namespace) -> None:
         print("no match")
         return
     for h in hits:
-        print(json.dumps({
-            "document_uid": h.document_uid, "page": h.page_no,
-            "reference": h.reference, "quote": h.quote,
-        }))
+        print(
+            json.dumps(
+                {
+                    "document_uid": h.document_uid,
+                    "page": h.page_no,
+                    "reference": h.reference,
+                    "quote": h.quote,
+                }
+            )
+        )
 
 
 def _page(args: argparse.Namespace) -> None:
@@ -395,8 +411,7 @@ def _facts(args: argparse.Namespace) -> None:
     for f in facts(args.document_uid):
         if args.field and f.field != args.field:
             continue
-        print(json.dumps({"field": f.field, "value": f.value, "page": f.page_no,
-                          "quote": f.quote}))
+        print(json.dumps({"field": f.field, "value": f.value, "page": f.page_no, "quote": f.quote}))
 
 
 def _index(_: argparse.Namespace) -> None:

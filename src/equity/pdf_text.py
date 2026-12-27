@@ -56,9 +56,7 @@ def read_pages(data: bytes) -> list[Page]:
                 text = _layout_text(iter(layout))
             except Exception:
                 text = ""
-            pages.append(
-                Page(i, text, PDFMINER) if text else Page(i, "", NEEDS_OCR)
-            )
+            pages.append(Page(i, text, PDFMINER) if text else Page(i, "", NEEDS_OCR))
     except Exception:
         return pages
     return pages

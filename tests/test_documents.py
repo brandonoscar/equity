@@ -14,17 +14,26 @@ from ._mkpdf import build_pdf
 
 
 def _store(tmp_path: Path) -> tuple[D.Document, D.Document]:
-    d1 = build_pdf([
-        "IN THE DISTRICT COURT of the county, first page.",
-        "The parties are jointly and severally liable. SSN 000-00-0000 is on file.",
-        None,  # a scan: no text layer
-    ])
-    d2 = build_pdf([
-        "Promissory note bearing interest at 7.5 percent per annum.",
-        "The guarantor TESTOWNER ANN is bound. Birthdate: 1/2/1970 of record.",
-    ])
-    doc1 = D.add_pdf(d1, source="us.govinfo.opinions", url="https://x.test/a.pdf",
-                     case_uid="UT-CV-1", root=tmp_path)
+    d1 = build_pdf(
+        [
+            "IN THE DISTRICT COURT of the county, first page.",
+            "The parties are jointly and severally liable. SSN 000-00-0000 is on file.",
+            None,  # a scan: no text layer
+        ]
+    )
+    d2 = build_pdf(
+        [
+            "Promissory note bearing interest at 7.5 percent per annum.",
+            "The guarantor TESTOWNER ANN is bound. Birthdate: 1/2/1970 of record.",
+        ]
+    )
+    doc1 = D.add_pdf(
+        d1,
+        source="us.govinfo.opinions",
+        url="https://x.test/a.pdf",
+        case_uid="UT-CV-1",
+        root=tmp_path,
+    )
     doc2 = D.add_pdf(d2, source="us.govinfo.opinions", url="https://x.test/b.pdf", root=tmp_path)
     D.build_index(root=tmp_path)
     return doc1, doc2
@@ -58,6 +67,7 @@ def test_page_stays_small(tmp_path: Path) -> None:
 
 def test_filter_version_is_stored(tmp_path: Path) -> None:
     import duckdb
+
     doc1, _ = _store(tmp_path)
     con = duckdb.connect()
     versions = con.execute(
@@ -80,8 +90,14 @@ def test_extracted_facts_quote_the_page_verbatim() -> None:
     )
     facts = D.extract_facts(text, 3)
     got = {f.field for f in facts}
-    assert {"case_number", "joint_and_several", "interest_rate", "amount",
-            "guarantor", "book_page"} <= got
+    assert {
+        "case_number",
+        "joint_and_several",
+        "interest_rate",
+        "amount",
+        "guarantor",
+        "book_page",
+    } <= got
     for f in facts:
         assert f.page_no == 3
         assert f.quote in " ".join(text.split()) or f.quote in text  # the words are from the page
@@ -97,10 +113,12 @@ def test_facts_find_nothing_in_plain_text() -> None:
 
 
 def test_facts_from_a_stored_document(tmp_path: Path) -> None:
-    pdf = build_pdf([
-        "Header here. Case No. 269900001 is the matter.",
-        "The parties are jointly and severally liable for the whole sum.",
-    ])
+    pdf = build_pdf(
+        [
+            "Header here. Case No. 269900001 is the matter.",
+            "The parties are jointly and severally liable for the whole sum.",
+        ]
+    )
     doc = D.add_pdf(pdf, source="us.govinfo.USCOURTS", root=tmp_path)
     fs = D.facts(doc.document_uid, root=tmp_path)
     assert {f.field for f in fs} == {"case_number", "joint_and_several"}
