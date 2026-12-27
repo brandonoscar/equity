@@ -1,0 +1,382 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "DEED OF TRUST",
+   "cut": false,
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 4EA3F1"
+   ],
+   "grantors": [
+    "TESTOWNER 520602",
+    "TESTOWNER 12FC97",
+    "TESTOWNER 232D79",
+    "TESTOWNER 812107"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025017012",
+   "page": null,
+   "printed_amount": "100,000.00",
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DEED OF RECONVEYANCE",
+   "cut": false,
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 4F2A54"
+   ],
+   "grantors": [
+    "TESTOWNER 4EA3F1"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025017013",
+   "page": null,
+   "printed_amount": null,
+   "refs": [
+    "2022041638"
+   ]
+  },
+  {
+   "book": null,
+   "code": "RELEASE",
+   "cut": false,
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D7F53E",
+    "TESTOWNER 85A98F"
+   ],
+   "grantors": [
+    "TESTOWNER E5AEFA"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025017014",
+   "page": null,
+   "printed_amount": null,
+   "refs": [
+    "2023037434"
+   ]
+  },
+  {
+   "book": null,
+   "code": "WARRANTY DEED",
+   "cut": false,
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D43502 INC"
+   ],
+   "grantors": [
+    "TESTOWNER 6CBB55"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025017015",
+   "page": null,
+   "printed_amount": "585.00",
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DEED OF TRUST",
+   "cut": false,
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 74AA7A CO"
+   ],
+   "grantors": [
+    "TESTOWNER D43502 INC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025017016",
+   "page": null,
+   "printed_amount": "260,000.00",
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "ASSIGNMENT OF LEASES & RENT",
+   "cut": false,
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 74AA7A CO"
+   ],
+   "grantors": [
+    "TESTOWNER D43502 INC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025017017",
+   "page": null,
+   "printed_amount": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "WARRANTY DEED",
+   "cut": false,
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D00C48"
+   ],
+   "grantors": [
+    "TESTOWNER EF7CDC",
+    "TESTOWNER 6F9ABF"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025017018",
+   "page": null,
+   "printed_amount": "607.50",
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "AFFIDAVIT",
+   "cut": false,
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER BF74B4"
+   ],
+   "grantors": [
+    "TESTOWNER 4F0426"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025017028",
+   "page": null,
+   "printed_amount": null,
+   "refs": [
+    "2022045446"
+   ]
+  },
+  {
+   "book": null,
+   "code": "DEED OF RECONVEYANCE",
+   "cut": false,
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2EE5AB",
+    "TESTOWNER B16F59"
+   ],
+   "grantors": [
+    "TESTOWNER 727AB5"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025017039",
+   "page": null,
+   "printed_amount": null,
+   "refs": [
+    "2013038934"
+   ]
+  },
+  {
+   "book": null,
+   "code": "CORRECTIVE WARRANTY DEED",
+   "cut": false,
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 9DBA0F",
+    "TESTOWNER 8F027B"
+   ],
+   "grantors": [
+    "TESTOWNER 9DBA0F",
+    "TESTOWNER 8F027B"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025017041",
+   "page": null,
+   "printed_amount": "0.00",
+   "refs": [
+    "2021026374"
+   ]
+  },
+  {
+   "book": null,
+   "code": "PARTIAL RECONVEYANCE",
+   "cut": false,
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D108E6 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 13CD51"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025017042",
+   "page": null,
+   "printed_amount": null,
+   "refs": [
+    "2024031145"
+   ]
+  },
+  {
+   "book": null,
+   "code": "PARTIAL RECONVEYANCE",
+   "cut": false,
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D108E6 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 13CD51"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025017043",
+   "page": null,
+   "printed_amount": null,
+   "refs": [
+    "2024031145"
+   ]
+  },
+  {
+   "book": null,
+   "code": "ASSIGNMENT OF LEASES & RENT",
+   "cut": false,
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER BF1B07"
+   ],
+   "grantors": [
+    "TESTOWNER 70100F LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025017049",
+   "page": null,
+   "printed_amount": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "QUIT CLAIM DEED",
+   "cut": false,
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 23E43D"
+   ],
+   "grantors": [
+    "TESTOWNER 85B6BF",
+    "TESTOWNER 848790"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025017054",
+   "page": null,
+   "printed_amount": "0.00",
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "AGREEMENT",
+   "cut": false,
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 409A92",
+    "TESTOWNER 1DC299"
+   ],
+   "grantors": [
+    "TESTOWNER 225A32",
+    "TESTOWNER 0984E9"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025017067",
+   "page": null,
+   "printed_amount": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "CONTINUE NOTICE COMMENCEMENT",
+   "cut": false,
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 542F44"
+   ],
+   "grantors": [
+    "TESTOWNER ED1456 LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025017070",
+   "page": null,
+   "printed_amount": null,
+   "refs": [
+    "2024018714"
+   ]
+  },
+  {
+   "book": null,
+   "code": "AFFIDAVIT",
+   "cut": false,
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER A838AF"
+   ],
+   "grantors": [
+    "TESTOWNER D1E040"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025017080",
+   "page": null,
+   "printed_amount": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "AGREEMENT",
+   "cut": false,
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 225A32",
+    "TESTOWNER 2183A5"
+   ],
+   "grantors": [
+    "TESTOWNER 021B98",
+    "TESTOWNER F443F8"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025017083",
+   "page": null,
+   "printed_amount": null,
+   "refs": []
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 75,
+ "total": 213,
+ "unit": "documents"
+}

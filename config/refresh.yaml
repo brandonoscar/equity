@@ -119,6 +119,17 @@ rules:
             tn.shelby.tax_sale_parcels]
     every_hours: 168
     mode: append
+  # Colorado public trustee foreclosure reports: one PDF a week (Jefferson: a month, once
+  # archived), older ones dropped from the page, so polled weekly in append mode.
+  - match: [co.arapahoe.foreclosure_notices, co.arapahoe.foreclosure_sales,
+            co.jefferson.foreclosure_notices, co.clear_creek.foreclosure_notices]
+    every_hours: 168
+    mode: append
+  # California Water Boards penalty orders: payments and statuses change in place in one file,
+  # read again whole weekly.
+  - match: [ca.waterboards.acl_penalties]
+    every_hours: 168
+    mode: rebuild
   # Hamilton County (IN) judgment books: a weekly poll reads the PDFs uploaded or changed in
   # the last poll_days days (config/sources.yaml); a rebuild would download every week since
   # July 2015 again.
@@ -131,14 +142,21 @@ rules:
   - match: [az.phoenix.eviction_filings]
     every_hours: 168
     mode: append
-  # Sugar Hill GA and St. John the Baptist LA tax sale notices, Erie County in rem lists, Wayne County forfeited-property lists, Sacramento, Stanislaus
+  # Connecticut town tax sale notices (cttaxsales.com): one PDF per property, taken down
+  # after the sale or on payment, so polled weekly in append mode.
+  - match: [ct.towns.tax_deed_notices]
+    every_hours: 168
+    mode: append
+  # Sugar Hill GA and St. John the Baptist LA tax sale notices, Erie County in rem lists, Oneida County NY auction lists,
+  # Wayne County forfeited-property lists, Sacramento, Stanislaus
   # and Fresno County excess proceeds lists, Imperial, San Diego, Humboldt, San Joaquin
   # and Lassen County CA power-to-sell,
+  # Santa Cruz, Shasta, Inyo, Orange, Lake and Sierra CA, Lander, Lincoln, Nye and Clark NV
   # tax default and excess proceeds lists and King County WA excess funds lists: each page
   # links the current proceeding's, year's or auction's list and drops or archives older ones,
   # so they are polled weekly in append mode (one file per proceeding, year or auction, rows
   # already stored dropped).
-  - match: [ny.erie.in_rem_delinquent_taxes, mi.wayne.forfeited_property,
+  - match: [ny.erie.in_rem_delinquent_taxes, ny.oneida.tax_auction, mi.wayne.forfeited_property,
             ca.sacramento.excess_proceeds, ca.stanislaus.excess_proceeds,
             ca.fresno.excess_proceeds, wa.king.excess_proceeds, ca.imperial.excess_proceeds,
             ca.imperial.impending_power_to_sell, ca.imperial.tax_default_list,
@@ -147,7 +165,13 @@ rules:
             ca.san_diego.tax_default_list, ca.shasta.tax_default_list,
             ca.lassen.impending_power_to_sell,
             ga.sugar_hill.tax_sale, pa.berks.deed_transfers,
-            la.st_john_the_baptist.delinquent_taxes]
+            la.st_john_the_baptist.delinquent_taxes,
+            ca.santa_cruz.delinquent_taxes, ca.santa_cruz.impending_power_to_sell,
+            ca.shasta.defaulted_tax, ca.shasta.tax_auction, ca.shasta.excess_proceeds,
+            nv.lincoln.excess_proceeds, nv.lander.excess_proceeds, nv.nye.delinquent_taxes,
+            nv.nye.excess_proceeds, ca.sierra.impending_power_to_sell, ca.inyo.tax_auction,
+            nv.clark.excess_proceeds, ca.orange.impending_power_to_sell,
+            ca.orange.excess_proceeds, ca.lake.tax_auction]
     every_hours: 168
     mode: append
   # Berks County PA weekly deed reports (the page keeps the last four weeks), monthly sales
@@ -261,7 +285,31 @@ rules:
             id.kootenai.surplus_funds, id.shoshone.excess_funds,
             oh.fairfield.tax_sale_excess_funds, oh.athens.tax_sale_excess_funds,
             tn.davidson.excess_proceeds, tn.cumberland.delinquent_tax_properties,
-            de.superior_court.sheriff_sale_surplus]
+            de.superior_court.sheriff_sale_surplus,
+            nj.atlantic_city.tax_sale, nj.camden_city.municipal_liens, nj.ewing.tax_sale,
+            nj.jackson.tax_sale, nj.manalapan.tax_sale, nj.englishtown.tax_sale,
+            nj.pompton_lakes.tax_sale, nj.clinton_town.tax_sale, nj.middlesex_boro.tax_sale,
+            nj.mansfield_warren.tax_sale, nj.south_toms_river.tax_sale, nj.west_new_york.tax_sale,
+            nj.west_orange.tax_sale, ny.ulster.tax_foreclosure_petition,
+            ny.schuyler.delinquent_taxes, ny.tioga.unpaid_taxes, nj.maurice_river.tax_sale,
+            nj.sayreville.tax_sale, nj.point_pleasant.tax_sale, nj.long_branch.tax_sale,
+            nj.hightstown.tax_sale, nj.kenilworth.tax_sale, nj.lebanon_twp.tax_sale,
+            nj.haddon.tax_sale, nj.east_brunswick.tax_sale, nj.hackensack.tax_sale,
+            nj.alloway.tax_sale, nj.westville.tax_sale, nj.berlin_twp.tax_sale,
+            nj.somerdale.tax_sale, nj.warren_twp.tax_sale, nj.berkeley.tax_sale,
+            nj.barrington.tax_sale, nj.brooklawn.tax_sale, nj.island_heights.tax_sale,
+            nj.medford.tax_sale, nj.manchester.tax_sale, nj.brigantine.tax_sale,
+            nj.little_egg_harbor.tax_sale, nj.mullica.tax_sale, nj.passaic_city.tax_sale,
+            nj.red_bank.tax_sale, nj.teaneck.tax_sale, ny.monroe.tax_foreclosure_sale,
+            ny.monroe.tax_lien_sale, ny.buffalo.tax_arrears,
+            fl.taylor.excess_funds, fl.madison.excess_funds, fl.gulf.excess_funds,
+            fl.putnam.lands_available, sc.anderson.foreclosure_sales,
+            sc.pickens.foreclosure_sales, nc.edgecombe.tax_foreclosures,
+            nc.kania.tax_foreclosures, nc.harnett.delinquent_taxes, nc.jackson.delinquent_taxes,
+            nc.cabarrus.tax_foreclosures, nc.gaston.tax_foreclosures, nc.rowan.delinquent_taxes,
+            nc.new_hanover.delinquent_taxes, nc.rutherford.delinquent_taxes,
+            nc.catawba.delinquent_taxes, nc.davidson.tax_foreclosures, nc.davidson.tax_liens_2025,
+            nc.robeson.tax_foreclosures]
     every_hours: 168
     mode: listing
     listing_table: instrument
@@ -279,6 +327,14 @@ rules:
             pa.franklin.upset_sale, ms.harrison.tax_sale_parcels,
             tx.bexar.mortgage_foreclosures, tx.bexar.tax_foreclosures, nm.ptd.tax_auctions,
             wi.milwaukee.foreclosure_sales, wi.racine.sheriff_sales, oh.lucas.forfeited_land_sale, co.lake.tax_lien_sale,
+            co.grand.tax_lien_sale, co.routt.tax_lien_sale, az.mohave.tax_deed_auction,
+            co.adams.tax_lien_sale, co.arapahoe.tax_lien_sale, co.archuleta.tax_lien_sale,
+            co.clear_creek.tax_lien_sale, co.eagle.tax_lien_sale, co.prowers.tax_lien_sale,
+            co.baca.tax_lien_sale, co.el_paso.tax_lien_sale, co.gunnison.tax_lien_sale,
+            co.boulder.tax_lien_sale, co.douglas.tax_liens, az.greenlee.tax_lien_sale,
+            ut.tooele.delinquent_taxes, ut.box_elder.delinquent_taxes, ut.summit.delinquent_taxes,
+            ut.uintah.delinquent_taxes, co.jefferson.tax_lien_sale, ut.emery.delinquent_taxes,
+            ut.beaver.delinquent_taxes, ut.millard.delinquent_taxes,
             in.st_joseph.tax_sale, ks.wyandotte.tax_sale, ca.sonoma.defaulted_tax,
             us.hud.fha_reo, az.cochise.tax_deed_auction, oh.lucas.land_bank,
             oh.mahoning.land_bank, oh.cuyahoga.forfeited_land_sale, oh.lorain.forfeited_land_sale,
@@ -306,6 +362,12 @@ rules:
             mo.ste_genevieve.tax_sale, mo.ste_genevieve.tax_sale_2025,
             nd.minot.special_assessments,
             mi.genesee.land_bank, mo.kansas_city.land_bank,
+            sc.charleston.foreclosure_sales, sc.horry.foreclosure_sales,
+            fl.suwannee.foreclosure_sales, fl.taylor.foreclosure_sales,
+            fl.calhoun.foreclosure_sales, fl.holmes.foreclosure_sales, fl.holmes.tax_deed_sales,
+            fl.dixie.foreclosure_sales, sc.colleton.delinquent_tax_sale,
+            sc.georgetown.delinquent_tax_sale, sc.greenville.delinquent_tax_sale,
+            sc.pickens.delinquent_tax_sale,
             il.chicago.city_owned_land, wa.seattle.city_properties, fl.lee.surplus_lands,
             ca.los_angeles.defaulted_tax,
             # Sheriff and constable sale listings (CivilView and others: open sales only),
@@ -538,6 +600,9 @@ rules:
   - match: [fl.miami_dade.code_collections, tn.hamilton.personal_property_taxes,
             tx.tarrant.mineral_interests, il.cook.scavenger_sale, la.ebr.adjudicated_parcels,
             md.mhic.guaranty_fund_awards, ny.nyc.hpd_hwo_charges, ny.nyc.hpd_omo_charges,
+            co.alamosa.county_held_tax_liens, co.arapahoe.county_held_tax_liens,
+            co.clear_creek.county_held_tax_liens, co.el_paso.county_held_tax_liens,
+            co.park.county_held_tax_liens,
             fl.palm_beach.county_held_certificates, fl.sarasota.county_held_certificates]
     every_hours: 168
     mode: rebuild
@@ -617,6 +682,8 @@ rules:
             nd.ramsey.recorded_sales, wy.green_river.last_deed, nm.colfax.last_deed,
             nm.torrance.last_deed, nm.torrance.last_deed_2024, sd.dor.property_sales_2021_2022,
             oh.cincinnati.building_permits, oh.cincinnati.permit_owner_contacts,
+            nc.harnett.property_sales, nc.new_hanover.property_sales,
+            nc.catawba.last_sale,
             oh.clermont.property_sales, oh.cleveland.boardup_permits,
             oh.cleveland.building_permits, oh.cleveland.building_violations,
             oh.cleveland.certificates_of_disclosure, oh.cleveland.civil_tickets,
@@ -627,6 +694,11 @@ rules:
             oh.franklin.transfers_020_277, oh.franklin.transfers_410_610,
             oh.stark.property_sales, pa.fayette.property_transfers,
             il.chicago.building_violations,
+            co.gunnison.property_sales, co.boulder.recent_sales, co.mesa.last_sale,
+            co.delta.valuation_sales, co.el_paso.last_sale, co.el_paso.recent_sales,
+            co.el_paso.valuation_sales, az.mohave.affidavit_sales, co.teller.property_sales,
+            ct.hartford.code_enforcement, ct.hartford.code_enforcement_archive,
+            ny.buffalo.code_violations, ny.buffalo.housing_court_cases,
             oh.cincinnati.code_enforcement, mo.atc.county_clerk_licenses,
             mo.atc.renewed_licenses, mo.atc.not_renewed_licenses,
             mo.atc.out_of_business_licenses, mo.atc.temporary_licenses,
@@ -735,7 +807,8 @@ rules:
   # Florida DOR rolls: preliminary in July, final in October and after the value adjustment
   # board; DOR keeps only the current version, so a monthly rebuild catches each one.
   # New Jersey SR1A: the year-to-date file is replaced as counties report (the page said
-  # 'Last Updated 11/05/26' on 2026-12-10), so monthly.
+  # 'Last Updated 11/05/26' on 2026-12-10), so monthly. The Sonoma CA layer says monthly; the
+  # San Francisco roll is replaced once a year.
   - match: [mo.kansas_city.npd_violations, il.cook.tax_exempt_parcels, fl.dor.nal, fl.dor.sdf,
             nj.treasury.sr1a, nj.treasury.modiv_lenders, wv.sao.certified_lands,
             fl.dor.nap, ca.alameda.latest_document, tx.dallas.cad_roll, tx.travis.cad_roll,
@@ -765,9 +838,12 @@ rules:
             tx.kerr.tax_roll_delinquent, tx.red_river.tax_roll_delinquent,
             tx.bell.tax_roll_delinquent, tx.brown.tax_roll_delinquent,
             ny.dtf.top100_individuals,
+            ca.sonoma.last_sale, ca.sonoma.prior_sale, ca.mariposa.sales,
+            ca.san_francisco.last_sale,
             ny.dtf.top100_businesses,
             ak.ketchikan_gateway.delinquent_sales_tax,
             ak.juneau.delinquent_sales_tax, or.tillamook.tax_foreclosures,
+            nj.taxation.top_debtors_business, nj.taxation.top_debtors_individual,
             pa.allegheny.conservatorship_filings, ny.nyc.hpd_violations]
     every_hours: 720
     mode: rebuild
@@ -881,7 +957,8 @@ rules:
     # is loaded once and refreshed by hand.
     exclude: ["*.parcels", "*.zoning", "*.business", "ny.nyc.acris.*", "us.fjc.*",
               "ny.nassau.delinquent_*", "tn.davidson.circuit_judgments",
-              "ga.richmond.civil_judgments"]
+              "ga.richmond.civil_judgments",
+              "ca.san_diego.*"]   # San Diego: no refreshes until the owner decides
     every_hours: 168
     mode: rebuild
 
@@ -1016,6 +1093,9 @@ publisher_updates:
   ne.kearney.recorder_index: null
   ne.keith.recorder_index: null
   ne.knox.recorder_index: null
+  ne.lancaster.recorder_index: null
+  ut.juab.recorder_index: null
+  ut.sanpete.recorder_index: null
   ne.madison.recorder_index: null
   ne.merrick.recorder_index: null
   ne.nance.recorder_index: null
@@ -1152,6 +1232,7 @@ publisher_updates:
   nv.esmeralda.recorder_index: null
   de.newcastle.recorder_index: null
   pa.butler.recorder_index: null
+  nv.humboldt.recorder_index: null
   or.benton.recorder_index: null
   or.harney.recorder_index: null
   or.klamath.recorder_index: null
@@ -1226,6 +1307,8 @@ publisher_updates:
   oh.union.recorder_index: null
   # Burlington County Clerk PRESS (NJ): monthly partitions; no cadence checked yet.
   nj.burlington.recorder_index: null
+  # Monmouth County Clerk OPRS (NJ, PRESS): monthly partitions; no cadence checked yet.
+  nj.monmouth.recorder_index: null
   # Dutchess County Clerk Document Search (NY): daily partitions; no cadence checked yet.
   ny.dutchess.clerk_index: null
   # DeKalb County Judge of Probate records (AL): weekly partitions; no cadence checked yet.

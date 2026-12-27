@@ -1,0 +1,230 @@
+{
+ "rows": [
+  {
+   "bill_number": "17000252",
+   "bill_year": "2017",
+   "customer_name": "TESTOWNER 2FC0EC",
+   "parno": "3222-93-0565.000",
+   "property_id": "R01000-005-026-016",
+   "property_location": "TESTOWNER C8B6C3",
+   "total_receivable": "$1,762.77"
+  },
+  {
+   "bill_number": "17000645",
+   "bill_year": "2017",
+   "customer_name": "TESTOWNER 8D73CC",
+   "parno": "3232-22-7218.000",
+   "property_id": "R01109-009-002-000",
+   "property_location": "TESTOWNER 1AFF0C",
+   "total_receivable": "$821.45"
+  },
+  {
+   "bill_number": "17000830",
+   "bill_year": "2017",
+   "customer_name": "TESTOWNER 440950",
+   "parno": "3232-20-9884.000",
+   "property_id": "R01113-016-009-000",
+   "property_location": "TESTOWNER 23C995",
+   "total_receivable": "$274.85"
+  },
+  {
+   "bill_number": "17000918",
+   "bill_year": "2017",
+   "customer_name": "TESTOWNER D35231",
+   "parno": "3232-31-6299.000",
+   "property_id": "R01114-005-033-000",
+   "property_location": "TESTOWNER E7E4BA",
+   "total_receivable": "$588.36"
+  },
+  {
+   "bill_number": "17003102",
+   "bill_year": "2017",
+   "customer_name": "TESTOWNER F30E74",
+   "parno": "3210-94-3339.000",
+   "property_id": "R02500-003-008-000",
+   "property_location": "TESTOWNER 50B32D",
+   "total_receivable": "$1,383.24"
+  },
+  {
+   "bill_number": "17003225",
+   "bill_year": "2017",
+   "customer_name": "TESTOWNER 246D23",
+   "parno": "3220-17-6390.000",
+   "property_id": "R02510-002-016-000",
+   "property_location": "TESTOWNER C4ABEF",
+   "total_receivable": "$433.36"
+  },
+  {
+   "bill_number": "17003233",
+   "bill_year": "2017",
+   "customer_name": "TESTOWNER D287C8",
+   "parno": "3220-26-8165.000",
+   "property_id": "R02510-002-023-000",
+   "property_location": "TESTOWNER F6962B",
+   "total_receivable": "$89.53"
+  },
+  {
+   "bill_number": "17003274",
+   "bill_year": "2017",
+   "customer_name": "TESTOWNER 350C5B",
+   "parno": "3220-46-5649.000",
+   "property_id": "R02511-004-005-005",
+   "property_location": "TESTOWNER 186A47",
+   "total_receivable": "$400.73"
+  },
+  {
+   "bill_number": "17003309",
+   "bill_year": "2017",
+   "customer_name": "TESTOWNER 5EF3E6",
+   "parno": "3210-85-1085.000",
+   "property_id": "R02513-001-014-000",
+   "property_location": "TESTOWNER F40D99",
+   "total_receivable": "$491.70"
+  },
+  {
+   "bill_number": "17003389",
+   "bill_year": "2017",
+   "customer_name": "TESTOWNER 90DF5F",
+   "parno": "3220-15-8977.000",
+   "property_id": "R02514-002-009-000",
+   "property_location": "TESTOWNER 0B583B",
+   "total_receivable": "$626.82"
+  },
+  {
+   "bill_number": "17003391",
+   "bill_year": "2017",
+   "customer_name": "TESTOWNER 0D26E8",
+   "parno": "3220-16-6084.000",
+   "property_id": "R02514-002-010-000",
+   "property_location": "TESTOWNER D392A5",
+   "total_receivable": "$711.91"
+  },
+  {
+   "bill_number": "17003441",
+   "bill_year": "2017",
+   "customer_name": "TESTOWNER 9BDBC2",
+   "parno": "3220-35-2138.000",
+   "property_id": "R02514-003-040-000",
+   "property_location": "TESTOWNER 0CB318",
+   "total_receivable": "$351.17"
+  },
+  {
+   "bill_number": "17003534",
+   "bill_year": "2017",
+   "customer_name": "TESTOWNER 93EF70",
+   "parno": "3220-65-0939.000",
+   "property_id": "R02515-002-021-000",
+   "property_location": "TESTOWNER DD8449",
+   "total_receivable": "$421.70"
+  },
+  {
+   "bill_number": "17003672",
+   "bill_year": "2017",
+   "customer_name": "TESTOWNER A13114 INC",
+   "parno": "3220-02-8108.000",
+   "property_id": "R02517-006-007-000",
+   "property_location": "TESTOWNER A8B76A",
+   "total_receivable": "$10.27"
+  },
+  {
+   "bill_number": "17003904",
+   "bill_year": "2017",
+   "customer_name": "TESTOWNER 9682FB INC",
+   "parno": "3220-62-3645.000",
+   "property_id": "R02519-002-016-000",
+   "property_location": "TESTOWNER 395C27",
+   "total_receivable": "$478.82"
+  },
+  {
+   "bill_number": "17004247",
+   "bill_year": "2017",
+   "customer_name": "TESTOWNER 891F0C",
+   "parno": "3230-89-0803.000",
+   "property_id": "R02607-001-003-000",
+   "property_location": "TESTOWNER 476F5C",
+   "total_receivable": "$511.46"
+  },
+  {
+   "bill_number": "17004260",
+   "bill_year": "2017",
+   "customer_name": "TESTOWNER 891F0C",
+   "parno": "3230-79-6453.000",
+   "property_id": "R02607-003-005-000",
+   "property_location": "TESTOWNER 1CEEF3",
+   "total_receivable": "$467.16"
+  },
+  {
+   "bill_number": "17005412",
+   "bill_year": "2017",
+   "customer_name": "TESTOWNER 6EA609",
+   "parno": "3250-35-6062.000",
+   "property_id": "R02700-001-037-000",
+   "property_location": "TESTOWNER 461F8B",
+   "total_receivable": "$221.98"
+  },
+  {
+   "bill_number": "17005701",
+   "bill_year": "2017",
+   "customer_name": "TESTOWNER FE4D18",
+   "parno": "3260-96-1645.000",
+   "property_id": "R02900-001-040-000",
+   "property_location": "TESTOWNER F7AD9F",
+   "total_receivable": "$438.02"
+  },
+  {
+   "bill_number": "17005712",
+   "bill_year": "2017",
+   "customer_name": "TESTOWNER 55671A",
+   "parno": "3260-97-6602.000",
+   "property_id": "R02900-001-054-000",
+   "property_location": "TESTOWNER F88999",
+   "total_receivable": "$774.78"
+  },
+  {
+   "bill_number": "17005744",
+   "bill_year": "2017",
+   "customer_name": "TESTOWNER DD80BA",
+   "parno": "3260-86-3517.000",
+   "property_id": "R02900-001-088-000",
+   "property_location": "TESTOWNER A6717A",
+   "total_receivable": "$354.11"
+  },
+  {
+   "bill_number": "17005781",
+   "bill_year": "2017",
+   "customer_name": "TESTOWNER 23676B",
+   "parno": "3270-44-1070.000",
+   "property_id": "R02900-002-035-000",
+   "property_location": "TESTOWNER 180029",
+   "total_receivable": "$1,206.24"
+  },
+  {
+   "bill_number": "17006422",
+   "bill_year": "2017",
+   "customer_name": "TESTOWNER 9B85EF LLC",
+   "parno": "3260-83-1324.000",
+   "property_id": "R02900-004-030-000",
+   "property_location": "TESTOWNER DCC6DC",
+   "total_receivable": "$20.76"
+  },
+  {
+   "bill_number": "17006797",
+   "bill_year": "2017",
+   "customer_name": "TESTOWNER 1F2886",
+   "parno": "3270-33-7220.000",
+   "property_id": "R02919-001-002-000",
+   "property_location": "TESTOWNER 38F075",
+   "total_receivable": "$4,643.69"
+  },
+  {
+   "bill_number": "17007030",
+   "bill_year": "2017",
+   "customer_name": "TESTOWNER 186B64",
+   "parno": "3270-52-9352.000",
+   "property_id": "R02920-003-008-000",
+   "property_location": "TESTOWNER FC28F8",
+   "total_receivable": "$2,207.34"
+  }
+ ],
+ "url": "https://www.nhcgov.com/DocumentCenter/View/11283/Delinquent_Taxpayers_Report_CSV"
+}

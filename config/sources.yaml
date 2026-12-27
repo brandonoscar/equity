@@ -400,6 +400,9 @@ sc.marlboro.recorder_index:
 nv.esmeralda.recorder_index:
   min_interval_s: 3.0
 
+nv.humboldt.recorder_index:
+  min_interval_s: 2.5
+
 or.benton.recorder_index:
   min_interval_s: 3.0
 
@@ -653,6 +656,11 @@ mi.muskegon.recorder_index:
 # seconds.
 nj.burlington.recorder_index:
   min_interval_s: 3.0
+
+# Monmouth County NJ Clerk OPRS (the same PRESS software and adapter): a month is one form GET
+# and one search POST per document type (65), plus 100-row pages; one connection.
+nj.monmouth.recorder_index:
+  min_interval_s: 2.2
 
 # Dutchess County NY Clerk Document Search (src/equity/adapters/dutchess_clerk.py): a day is
 # about 5 GET result pages of 100 party rows; one request every 2 seconds.
@@ -920,3 +928,146 @@ ak.juneau.delinquent_sales_tax:
 
 or.tillamook.tax_foreclosures:
   min_interval_s: 10.0
+
+# Tyler EagleWeb with amounts in the result list (src/equity/adapters/eagleweb_filing.py; NE): one
+# request to search a day plus one per further 100 documents; one request every 2.5 seconds.
+ne.lancaster.recorder_index:
+  min_interval_s: 2.5
+
+# Tyler EagleWeb recorders read as a public guest (src/equity/adapters/eagleweb.py; UT): four
+# requests to open a day, then one per document.
+ut.juab.recorder_index:
+  min_interval_s: 2.5
+ut.sanpete.recorder_index:
+  min_interval_s: 2.5
+
+# Colorado public trustee foreclosure reports (config/liens; small county hosts): 2.5 seconds.
+co.arapahoe.foreclosure_notices:
+  min_interval_s: 2.5
+
+co.arapahoe.foreclosure_sales:
+  min_interval_s: 2.5
+
+co.jefferson.foreclosure_notices:
+  min_interval_s: 2.5
+
+# County delinquent tax lists (one PDF each) and the state parcel layer their accounts are looked up in.
+co.grand.tax_lien_sale:
+  min_interval_s: 2.5
+
+co.routt.tax_lien_sale:
+  min_interval_s: 2.5
+
+ut.utah.delinquent_taxes:
+  min_interval_s: 2.5
+
+co.boulder.tax_lien_sale:
+  min_interval_s: 2.5
+
+co.jefferson.tax_lien_sale:
+  min_interval_s: 2.5
+
+ut.emery.delinquent_taxes:
+  min_interval_s: 2.5
+
+ut.beaver.delinquent_taxes:
+  min_interval_s: 2.5
+
+ut.millard.delinquent_taxes:
+  min_interval_s: 2.5
+
+az.mohave.tax_deed_auction:
+  min_interval_s: 2.5
+
+co.adams.tax_lien_sale:
+  min_interval_s: 10.0   # robots.txt Crawl-delay
+
+co.alamosa.county_held_tax_liens:
+  min_interval_s: 2.5
+
+co.arapahoe.county_held_tax_liens:
+  min_interval_s: 2.5
+
+co.arapahoe.tax_lien_sale:
+  min_interval_s: 2.5
+
+co.baca.tax_lien_sale:
+  min_interval_s: 2.5
+
+co.prowers.tax_lien_sale:
+  min_interval_s: 2.5
+
+co.archuleta.tax_lien_sale:
+  min_interval_s: 30.0   # robots.txt Crawl-delay
+
+co.clear_creek.county_held_tax_liens:
+  min_interval_s: 2.5
+
+co.clear_creek.foreclosure_notices:
+  min_interval_s: 2.5
+
+co.clear_creek.tax_lien_sale:
+  min_interval_s: 2.5
+
+co.eagle.tax_lien_sale:
+  min_interval_s: 2.5
+
+co.delta.valuation_sales:
+  min_interval_s: 2.5
+
+co.el_paso.county_held_tax_liens:
+  min_interval_s: 2.5
+
+co.el_paso.tax_lien_sale:
+  min_interval_s: 2.5
+
+co.el_paso.last_sale:
+  min_interval_s: 2.5
+
+co.el_paso.recent_sales:
+  min_interval_s: 2.5
+
+co.el_paso.valuation_sales:
+  min_interval_s: 2.5
+
+co.gunnison.property_sales:
+  min_interval_s: 2.5
+
+co.boulder.recent_sales:
+  min_interval_s: 2.5
+
+co.mesa.last_sale:
+  min_interval_s: 2.5
+
+co.teller.property_sales:
+  min_interval_s: 2.5
+
+co.douglas.tax_liens:
+  min_interval_s: 2.5
+
+az.greenlee.tax_lien_sale:
+  min_interval_s: 2.5
+
+ut.tooele.delinquent_taxes:
+  min_interval_s: 2.5
+
+ut.box_elder.delinquent_taxes:
+  min_interval_s: 2.5
+
+ut.summit.delinquent_taxes:
+  min_interval_s: 2.5
+
+ut.uintah.delinquent_taxes:
+  min_interval_s: 10.0
+
+az.mohave.affidavit_sales:
+  min_interval_s: 2.5
+
+co.el_paso.parcels:
+  min_interval_s: 2.5
+
+co.gunnison.tax_lien_sale:
+  min_interval_s: 2.5
+
+co.park.county_held_tax_liens:
+  min_interval_s: 2.5
