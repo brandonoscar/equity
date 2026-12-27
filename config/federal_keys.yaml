@@ -1,0 +1,73 @@
+# Keys that tie a federal record to a person, a company or a property (equity.federal_keys,
+# docs/federal_keys.md). Every match prints the fields that matched and one grade:
+#   proven    the records print the same official number, and the names agree
+#   likely    a rule whose measured wrong-match rate is at or under max_wrong_pct
+#   possible  a lead: the fields match, but the names disagree or the rate is over the limit
+# These grades are this file's own. They never change the matcher's A, B and C, and a match
+# never says that anyone owes anything.
+max_wrong_pct: 2.0
+
+# A federal civil judgment and its docket: the same court and the same office:number.
+docket:
+  judgments: [us.fjc.idb.direct.civil_judgments, us.fjc.idb.civil_judgments]
+  dockets: [us.courtlistener.dockets, us.courtlistener.judgment_registrations]
+
+# Two people named together on one record who are both owners of one parcel. Every word of two
+# or more letters in both names is the same, in any order; middle initials and JR/SR that
+# conflict reject the pair. `courts` are the bankruptcy courts of the parcels' state, and the
+# first is the county's own.
+two_names:
+  # `likely` needs this many matched records and every control at or under max_wrong_pct.
+  min_matched: 50
+  bankruptcies: us.courtlistener.bankruptcy_dockets
+  parcels:
+    co.el_paso.parcels: {courts: [cob], near: [nmb, wyb, ksb, utb]}
+    md.anne_arundel.parcels: {courts: [mdb], near: [dcb, vaeb, deb, pamb]}
+    md.baltimore_county.parcels: {courts: [mdb], near: [dcb, vaeb, deb, pamb]}
+    md.harford.parcels: {courts: [mdb], near: [dcb, vaeb, deb, pamb]}
+    tn.rutherford.parcels: {courts: [tnmb], near: [kywb, alnb, ganb, tneb, tnwb]}
+    pa.chester.parcels: {courts: [paeb], near: [deb, njb, mdb, pamb]}
+    ga.gwinnett.parcels: {courts: [ganb], near: [alnb, scb, tneb, gamb]}
+    oh.franklin.parcels: {courts: [ohsb], near: [wvsb, kyeb, insb, ohnb]}
+    sc.greenville.parcels: {courts: [scb], near: [ncwb, gamb, ganb, gasb]}
+    ia.polk.parcels: {courts: [iasb], near: [neb, ilcb, mowb, ianb]}
+  # Two debtors on one county judgment, against the owners of that county's parcels.
+  judgments:
+    ny.westchester.civil_judgments: {parcels: ny.local_rolls.parcels, county: "36119"}
+
+# A Texas taxpayer number of 11 digits that starts with 1 is built on the company's federal tax
+# number (EIN), here digits 2 to 10. Only 1 is read. The Comptroller gives 7 to people with a
+# Social Security or ITIN number and 3 to payees with neither; its pages do not explain 2. Every
+# digit but 1 is refused and never written out. Pages read 2026-12-27; they do not state which
+# digits hold the EIN, the names do (docs/federal_keys.md):
+#   https://fmx.cpa.texas.gov/fmx/training/wbt/tins/0gloss.php
+#   https://fmx.cpa.texas.gov/fmx/payment/help/portalUniIDVIP.php
+ein:
+  taxpayers: [tx.cpa.franchise_taxpayers, tx.cpa.sales_tax_permits]
+  einholders: [us.dol.form5500, us.irs.eo_bmf]
+  first_digit: "1"
+
+# A federal judgment recorded at the county: the same debtor, a creditor word in common that is
+# not a common one, the amount within amount_pct, entered 0 to max_days after the federal one.
+recorded:
+  counties:
+    ny.westchester.civil_judgments: [us.nysd, us.nyed, us.nynd, us.nywd]
+    oh.warren.judgment_liens: [us.ohsd, us.ohnd]
+  amount_pct: 5
+  max_days: 730
+  common_words: [UNITED, STATES, AMERICA, BANK, NATIONAL, INC, LLC, CORP, CORPORATION, COMPANY,
+                 ASSOCIATION, NATL, ASSN, TRUST, USA, INTERNATIONAL, GROUP, SERVICES, SERVICE,
+                 FUND, CITY, COUNTY, STATE, NEW, YORK, OHIO, CREDIT, CAPITAL, INSURANCE,
+                 AMERICAN, FINANCIAL, FINANCE, LOCAL, UNION, FEDERAL, DEPARTMENT, DEPT, SCHOOL,
+                 DISTRICT, TOWNSHIP, BOARD, TRUSTEES, FIRST, JOHN, LABOR,
+                 COMMISSIONER]
+
+# A federal case number printed in a county's index text. `CV` is also a state court style, so
+# the number is a lead only until a name on the document agrees with the docket.
+printed:
+  recorders:
+    ga.dougherty.recorder_index: [us.gamd, us.gand, us.gasd]
+    ga.newton.recorder_index: [us.gand, us.gamd]
+    or.clatsop.recorder_index: [us.ord]
+    tx.calhoun.recorder_index: [us.txsd, us.txwd]
+    tx.williamson.recorder_index: [us.txwd, us.txsd]

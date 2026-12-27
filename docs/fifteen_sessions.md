@@ -639,13 +639,15 @@ Measured on stored data by a researcher.
 
 | Key | Result | Wrong-match check | Grade |
 |---|---|---|---|
-| Court + case number | 342,912 of 430,832 judgments tied to a docket (80%). Last 10 years: 51% | 0.07% with the wrong court. Debtor names agree on 92% | Proven, if names don't conflict |
+| Court + case number | 342,912 of 430,832 judgments tied to a docket (80%). Entered through June 2021: over 99%. After: almost none, because our docket load used an old case list (`docs/federal_keys.md`) | 0.07% with the wrong court. Debtor names agree on 92% | Proven, if names don't conflict |
 | EIN inside Texas taxpayer numbers | 34,929 companies shared with Form 5500 | Names identical on 69%, against 0.4% with the number shifted by one | Proven with the same name, else likely |
 | Debtor + creditor + amount + date | 4 matches in 3 Pennsylvania counties | 0 with creditors shuffled. Too few to trust yet | Likely |
 | Debtor + creditor, no amount | 20 matches | 11 with creditors shuffled | Not safe |
 | Two people who filed bankruptcy together, against two co-owners of one parcel | 6,021 cases tied to a parcel in 10 counties (1.5% of the joint cases in those courts) | About 1.4% wrong, estimated from courts in other states. Same middle initials on both: 2,679 cases, about 0.2% wrong | Likely |
 | One person's name alone, same counties | 161,533 | About 68% wrong | Not safe |
 | MERS loan number, FHA case number | 0 found in a sample of 5.04M county documents | | County indexes don't print them |
+
+Built in piece 11: `docs/federal_keys.md` has the full-run figures, which replace this table.
 
 **The weak spot is people:** 8,354 of 19,023 debtors from the last ten years who aren't marked as companies have a one-word name in the federal file.
 
