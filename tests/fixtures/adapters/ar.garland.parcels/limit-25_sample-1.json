@@ -1,0 +1,558 @@
+{
+ "attributes": [
+  {
+   "AdrCity": " ",
+   "AdrLabel": " ",
+   "AdrZip5": 0,
+   "AssesValue": 0,
+   "CAMADate": null,
+   "ImpValue": 0,
+   "LandValue": 0,
+   "MailingAdd": " ",
+   "OBJECTID": 2832642,
+   "OwnerName": " ",
+   "ParcelId": " ",
+   "ParcelType": " ",
+   "SourceRef": " ",
+   "TotalValue": 0
+  },
+  {
+   "AdrCity": " ",
+   "AdrLabel": " ",
+   "AdrZip5": 0,
+   "AssesValue": 0,
+   "CAMADate": null,
+   "ImpValue": 0,
+   "LandValue": 0,
+   "MailingAdd": " ",
+   "OBJECTID": 2832643,
+   "OwnerName": " ",
+   "ParcelId": " ",
+   "ParcelType": " ",
+   "SourceRef": " ",
+   "TotalValue": 0
+  },
+  {
+   "AdrCity": " ",
+   "AdrLabel": " ",
+   "AdrZip5": 0,
+   "AssesValue": 0,
+   "CAMADate": null,
+   "ImpValue": 0,
+   "LandValue": 0,
+   "MailingAdd": " ",
+   "OBJECTID": 2832644,
+   "OwnerName": " ",
+   "ParcelId": " ",
+   "ParcelType": " ",
+   "SourceRef": " ",
+   "TotalValue": 0
+  },
+  {
+   "AdrCity": " ",
+   "AdrLabel": " ",
+   "AdrZip5": 0,
+   "AssesValue": 0,
+   "CAMADate": null,
+   "ImpValue": 0,
+   "LandValue": 0,
+   "MailingAdd": " ",
+   "OBJECTID": 2832645,
+   "OwnerName": " ",
+   "ParcelId": " ",
+   "ParcelType": " ",
+   "SourceRef": " ",
+   "TotalValue": 0
+  },
+  {
+   "AdrCity": " ",
+   "AdrLabel": " ",
+   "AdrZip5": 0,
+   "AssesValue": 0,
+   "CAMADate": null,
+   "ImpValue": 0,
+   "LandValue": 0,
+   "MailingAdd": " ",
+   "OBJECTID": 2832646,
+   "OwnerName": " ",
+   "ParcelId": " ",
+   "ParcelType": " ",
+   "SourceRef": " ",
+   "TotalValue": 0
+  },
+  {
+   "AdrCity": " ",
+   "AdrLabel": " ",
+   "AdrZip5": 0,
+   "AssesValue": 0,
+   "CAMADate": null,
+   "ImpValue": 0,
+   "LandValue": 0,
+   "MailingAdd": " ",
+   "OBJECTID": 2832647,
+   "OwnerName": " ",
+   "ParcelId": " ",
+   "ParcelType": " ",
+   "SourceRef": " ",
+   "TotalValue": 0
+  },
+  {
+   "AdrCity": " ",
+   "AdrLabel": " ",
+   "AdrZip5": 0,
+   "AssesValue": 0,
+   "CAMADate": null,
+   "ImpValue": 0,
+   "LandValue": 0,
+   "MailingAdd": " ",
+   "OBJECTID": 2832648,
+   "OwnerName": " ",
+   "ParcelId": " ",
+   "ParcelType": " ",
+   "SourceRef": " ",
+   "TotalValue": 0
+  },
+  {
+   "AdrCity": " ",
+   "AdrLabel": " ",
+   "AdrZip5": 0,
+   "AssesValue": 0,
+   "CAMADate": null,
+   "ImpValue": 0,
+   "LandValue": 0,
+   "MailingAdd": " ",
+   "OBJECTID": 2832649,
+   "OwnerName": " ",
+   "ParcelId": " ",
+   "ParcelType": " ",
+   "SourceRef": " ",
+   "TotalValue": 0
+  },
+  {
+   "AdrCity": "Rural",
+   "AdrLabel": "TESTOWNER 4C9405",
+   "AdrZip5": 72087,
+   "AssesValue": 2950,
+   "CAMADate": 1797379200000,
+   "ImpValue": 0,
+   "LandValue": 14750,
+   "MailingAdd": "TESTOWNER C00ADA",
+   "OBJECTID": 2832650,
+   "OwnerName": "TESTOWNER F67E1A",
+   "ParcelId": "100-00008-000",
+   "ParcelType": "AV",
+   "SourceRef": "2312/925",
+   "TotalValue": 14750
+  },
+  {
+   "AdrCity": "Rural",
+   "AdrLabel": "TESTOWNER 9764A4",
+   "AdrZip5": 72087,
+   "AssesValue": 12969,
+   "CAMADate": 1797379200000,
+   "ImpValue": 95250,
+   "LandValue": 17750,
+   "MailingAdd": "TESTOWNER 9EB0B1",
+   "OBJECTID": 2832651,
+   "OwnerName": "TESTOWNER 72865D",
+   "ParcelId": "100-00009-000",
+   "ParcelType": "RI",
+   "SourceRef": "1849/363",
+   "TotalValue": 113000
+  },
+  {
+   "AdrCity": "Rural",
+   "AdrLabel": "TESTOWNER 25BF32",
+   "AdrZip5": 72087,
+   "AssesValue": 0,
+   "CAMADate": 1797379200000,
+   "ImpValue": 0,
+   "LandValue": 0,
+   "MailingAdd": "TESTOWNER 106FC2",
+   "OBJECTID": 2832652,
+   "OwnerName": "TESTOWNER A4D213",
+   "ParcelId": "100-00010-000",
+   "ParcelType": "ER",
+   "SourceRef": "0000/0436",
+   "TotalValue": 0
+  },
+  {
+   "AdrCity": "Rural",
+   "AdrLabel": "TESTOWNER 887592 LP",
+   "AdrZip5": 72087,
+   "AssesValue": 4586,
+   "CAMADate": 1797379200000,
+   "ImpValue": 7500,
+   "LandValue": 21450,
+   "MailingAdd": "TESTOWNER A768DB",
+   "OBJECTID": 2832653,
+   "OwnerName": "TESTOWNER 8DD4D4",
+   "ParcelId": "100-00015-000",
+   "ParcelType": "RI",
+   "SourceRef": "4536/362",
+   "TotalValue": 28950
+  },
+  {
+   "AdrCity": "Rural",
+   "AdrLabel": "TESTOWNER 902AB0",
+   "AdrZip5": 72087,
+   "AssesValue": 25970,
+   "CAMADate": 1797379200000,
+   "ImpValue": 279850,
+   "LandValue": 18950,
+   "MailingAdd": "TESTOWNER 18E178",
+   "OBJECTID": 2832654,
+   "OwnerName": "TESTOWNER 69446A",
+   "ParcelId": "100-00014-000",
+   "ParcelType": "AI",
+   "SourceRef": "2314/874",
+   "TotalValue": 298800
+  },
+  {
+   "AdrCity": "Rural",
+   "AdrLabel": "TESTOWNER 375C14 CO",
+   "AdrZip5": 72087,
+   "AssesValue": 21636,
+   "CAMADate": 1797379200000,
+   "ImpValue": 130450,
+   "LandValue": 30900,
+   "MailingAdd": "TESTOWNER FC9913",
+   "OBJECTID": 2832655,
+   "OwnerName": "TESTOWNER 7E5A2D",
+   "ParcelId": "100-00017-000",
+   "ParcelType": "RI",
+   "SourceRef": "3912/59",
+   "TotalValue": 161350
+  },
+  {
+   "AdrCity": "Rural",
+   "AdrLabel": "TESTOWNER AB0D47 CO",
+   "AdrZip5": 0,
+   "AssesValue": 290,
+   "CAMADate": 1797379200000,
+   "ImpValue": 0,
+   "LandValue": 1450,
+   "MailingAdd": "TESTOWNER DF7135",
+   "OBJECTID": 2832656,
+   "OwnerName": "TESTOWNER 136E00",
+   "ParcelId": "100-00019-000",
+   "ParcelType": "AV",
+   "SourceRef": "1752/381",
+   "TotalValue": 1450
+  },
+  {
+   "AdrCity": "Rural",
+   "AdrLabel": "TESTOWNER AB0D47 CO",
+   "AdrZip5": 72087,
+   "AssesValue": 390,
+   "CAMADate": 1797379200000,
+   "ImpValue": 0,
+   "LandValue": 1950,
+   "MailingAdd": "TESTOWNER 271A8B",
+   "OBJECTID": 2832657,
+   "OwnerName": "TESTOWNER EA0890",
+   "ParcelId": "100-00020-000",
+   "ParcelType": "AV",
+   "SourceRef": "2819/205",
+   "TotalValue": 1950
+  },
+  {
+   "AdrCity": "Rural",
+   "AdrLabel": "TESTOWNER AE8A1A",
+   "AdrZip5": 72087,
+   "AssesValue": 550,
+   "CAMADate": 1797379200000,
+   "ImpValue": 0,
+   "LandValue": 2750,
+   "MailingAdd": "TESTOWNER 944A81",
+   "OBJECTID": 2832658,
+   "OwnerName": "TESTOWNER 4843B8",
+   "ParcelId": "100-00022-000",
+   "ParcelType": "AV",
+   "SourceRef": "2195/224",
+   "TotalValue": 2750
+  },
+  {
+   "AdrCity": "Rural",
+   "AdrLabel": "TESTOWNER 4C9405",
+   "AdrZip5": 72087,
+   "AssesValue": 1410,
+   "CAMADate": 1797379200000,
+   "ImpValue": 0,
+   "LandValue": 7050,
+   "MailingAdd": "TESTOWNER 4E6AB9",
+   "OBJECTID": 2832659,
+   "OwnerName": "TESTOWNER 4F1241",
+   "ParcelId": "100-00023-000",
+   "ParcelType": "AV",
+   "SourceRef": "3568/593",
+   "TotalValue": 7050
+  },
+  {
+   "AdrCity": "Rural",
+   "AdrLabel": "TESTOWNER 27DC02",
+   "AdrZip5": 72087,
+   "AssesValue": 57581,
+   "CAMADate": 1797379200000,
+   "ImpValue": 329800,
+   "LandValue": 67200,
+   "MailingAdd": "TESTOWNER 13F5EE",
+   "OBJECTID": 2832660,
+   "OwnerName": "TESTOWNER 2D31C7",
+   "ParcelId": "100-00027-000",
+   "ParcelType": "AI",
+   "SourceRef": "3309/812",
+   "TotalValue": 397000
+  },
+  {
+   "AdrCity": "Rural",
+   "AdrLabel": "TESTOWNER 74E0CA",
+   "AdrZip5": 72087,
+   "AssesValue": 14269,
+   "CAMADate": 1797379200000,
+   "ImpValue": 61050,
+   "LandValue": 19300,
+   "MailingAdd": "TESTOWNER 0C4085",
+   "OBJECTID": 2832661,
+   "OwnerName": "TESTOWNER A1A9AE",
+   "ParcelId": "100-00032-000",
+   "ParcelType": "AI",
+   "SourceRef": "3253/867",
+   "TotalValue": 80350
+  },
+  {
+   "AdrCity": "Rural",
+   "AdrLabel": "TESTOWNER 2EC593",
+   "AdrZip5": 72087,
+   "AssesValue": 14891,
+   "CAMADate": 1797379200000,
+   "ImpValue": 117650,
+   "LandValue": 43400,
+   "MailingAdd": "TESTOWNER E59E3B",
+   "OBJECTID": 2832662,
+   "OwnerName": "TESTOWNER 3D89C6",
+   "ParcelId": "100-00031-000",
+   "ParcelType": "RI",
+   "SourceRef": " ",
+   "TotalValue": 161050
+  },
+  {
+   "AdrCity": "Rural",
+   "AdrLabel": "TESTOWNER DCF05E",
+   "AdrZip5": 72087,
+   "AssesValue": 11549,
+   "CAMADate": 1797379200000,
+   "ImpValue": 65900,
+   "LandValue": 18000,
+   "MailingAdd": "TESTOWNER 52902C",
+   "OBJECTID": 2832663,
+   "OwnerName": "TESTOWNER B1C77F",
+   "ParcelId": "100-00034-000",
+   "ParcelType": "RI",
+   "SourceRef": "3191/400",
+   "TotalValue": 83900
+  },
+  {
+   "AdrCity": "Rural",
+   "AdrLabel": "TESTOWNER 0B2456",
+   "AdrZip5": 72087,
+   "AssesValue": 18421,
+   "CAMADate": 1797379200000,
+   "ImpValue": 96000,
+   "LandValue": 37500,
+   "MailingAdd": "TESTOWNER 622E09",
+   "OBJECTID": 2832664,
+   "OwnerName": "TESTOWNER 2EEE17",
+   "ParcelId": "100-00041-000",
+   "ParcelType": "RI",
+   "SourceRef": "1403/358",
+   "TotalValue": 133500
+  },
+  {
+   "AdrCity": "Rural",
+   "AdrLabel": "TESTOWNER 28C63D",
+   "AdrZip5": 0,
+   "AssesValue": 12270,
+   "CAMADate": 1797379200000,
+   "ImpValue": 93700,
+   "LandValue": 18800,
+   "MailingAdd": "TESTOWNER 45C656",
+   "OBJECTID": 2832665,
+   "OwnerName": "TESTOWNER A4B124",
+   "ParcelId": "100-00039-000",
+   "ParcelType": "AI",
+   "SourceRef": "1473/899",
+   "TotalValue": 112500
+  },
+  {
+   "AdrCity": "Rural",
+   "AdrLabel": "TESTOWNER 25BF32",
+   "AdrZip5": 72087,
+   "AssesValue": 0,
+   "CAMADate": 1797379200000,
+   "ImpValue": 0,
+   "LandValue": 0,
+   "MailingAdd": "TESTOWNER 106FC2",
+   "OBJECTID": 2832666,
+   "OwnerName": "TESTOWNER A4D213",
+   "ParcelId": "100-00038-000",
+   "ParcelType": "ER",
+   "SourceRef": "1302/0403",
+   "TotalValue": 0
+  }
+ ],
+ "layer": "https://services1.arcgis.com/lCwVhIwyitVebu0v/arcgis/rest/services/COUNTY_PARCELS/FeatureServer/92",
+ "shapes": [
+  {
+   "centroid": [
+    -92.9551755,
+    34.4641567
+   ]
+  },
+  {
+   "centroid": [
+    -92.9195733,
+    34.4656227
+   ]
+  },
+  {
+   "centroid": [
+    -93.0616425,
+    34.493094
+   ]
+  },
+  {
+   "centroid": [
+    -93.0352631,
+    34.488915
+   ]
+  },
+  {
+   "centroid": [
+    -93.0075771,
+    34.5530241
+   ]
+  },
+  {
+   "centroid": [
+    -93.0489298,
+    34.4655384
+   ]
+  },
+  {
+   "centroid": [
+    -93.0596373,
+    34.4935155
+   ]
+  },
+  {
+   "centroid": [
+    -93.0087941,
+    34.5549982
+   ]
+  },
+  {
+   "centroid": [
+    -92.8208741,
+    34.5816961
+   ]
+  },
+  {
+   "centroid": [
+    -92.8248087,
+    34.5829631
+   ]
+  },
+  {
+   "centroid": [
+    -92.8252549,
+    34.5822185
+   ]
+  },
+  {
+   "centroid": [
+    -92.8219207,
+    34.5764386
+   ]
+  },
+  {
+   "centroid": [
+    -92.822206,
+    34.578564
+   ]
+  },
+  {
+   "centroid": [
+    -92.8107292,
+    34.5835899
+   ]
+  },
+  {
+   "centroid": [
+    -92.8088542,
+    34.5807028
+   ]
+  },
+  {
+   "centroid": [
+    -92.8095032,
+    34.5779437
+   ]
+  },
+  {
+   "centroid": [
+    -92.8268865,
+    34.5896309
+   ]
+  },
+  {
+   "centroid": [
+    -92.8312937,
+    34.5891323
+   ]
+  },
+  {
+   "centroid": [
+    -92.8387838,
+    34.5882512
+   ]
+  },
+  {
+   "centroid": [
+    -92.839032,
+    34.5860153
+   ]
+  },
+  {
+   "centroid": [
+    -92.8393463,
+    34.5840171
+   ]
+  },
+  {
+   "centroid": [
+    -92.8365964,
+    34.5838083
+   ]
+  },
+  {
+   "centroid": [
+    -92.8258847,
+    34.5801615
+   ]
+  },
+  {
+   "centroid": [
+    -92.8264454,
+    34.5821647
+   ]
+  },
+  {
+   "centroid": [
+    -92.8254587,
+    34.5820133
+   ]
+  }
+ ],
+ "where": "1=1"
+}

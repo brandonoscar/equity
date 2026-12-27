@@ -1,0 +1,31 @@
+source_id: ky.shelby.parcels
+state: KY
+# Triple S Planning Commission (Shelby County, Shelbyville, Simpsonville) ArcGIS Online item
+# 'Parcels_Service', 'Shelby County Parcels designed for online feature service. Current as of
+# December 15, 2026' (accessInformation 'Hartman Spatial Data, Shelby Co PVA'; 23,404 rows on
+# 2026-12-18): PVA owner, mailing address and property location. No values, no deed reference.
+# Older dated copies on the same org (Parcels_Service062717 ... 121324) are not used.
+# Descriptio (legal description) is not mapped.
+layer_url: https://services2.arcgis.com/VqPd1Ybcc46AvijK/arcgis/rest/services/Parcels_Service/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "211"}
+fields:
+  parcel_id: PARCEL_ID   # '028-00-001'
+  owner1: Name
+  mail_line1: Address1
+  mail_line2: Address2   # filled on about 9% of rows
+  mail_city: City
+  mail_state: State
+  mail_zip: Zip          # '40065' or '40065-'
+  situs_line1: Location
+  situs_state: {const: KY}
+value_basis: "No value fields in this layer (owner, mailing address, location and legal description only)."
+terms:
+  url: https://services2.arcgis.com/VqPd1Ybcc46AvijK/arcgis/rest/services/Parcels_Service/FeatureServer
+  summary: "Triple S Planning Commission ArcGIS Online organization (owner triples), public hosted feature service, no login, token or fee. Item licenseInfo empty; accessInformation 'Hartman Spatial Data, Shelby Co PVA'; layer copyrightText 'Shelby Co PVA'. None of the org's 73 public items carries a resale, redistribution, consent or licence clause (the zoning web map reads 'For public use.'; read 2026-12-18). services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

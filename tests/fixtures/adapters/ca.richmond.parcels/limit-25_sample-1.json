@@ -1,0 +1,733 @@
+{
+ "attributes": [
+  {
+   "APN": "405010001",
+   "C_DED_DT": "20060603",
+   "C_DED_NBR": "00000000",
+   "IMP_VAL": 0,
+   "LAND_VALUE": 5366,
+   "N_APT_NBR": null,
+   "N_CTY_ST": "OAKLAND CA",
+   "N_ZIP": 94605,
+   "OBJECTID": 1,
+   "OWN_NM_2ND": null,
+   "P_OWNER_NM": "TESTOWNER 9CC64C",
+   "S_APT_NBR": null,
+   "S_ZIP": 94802,
+   "USE_CODE": 79,
+   "USE_DESC": "Government-owned, with or without bldgs (Fed, State, City, BART, EBRPD)",
+   "XMP_CODE1": null,
+   "XMP_CODE2": null,
+   "XMP_CODE3": null,
+   "full_address_search": "1022 TEST ST",
+   "full_n_address": "1570 TEST ST",
+   "s_city": "RICHMOND"
+  },
+  {
+   "APN": "405010013",
+   "C_DED_DT": "19690513",
+   "C_DED_NBR": "05873041",
+   "IMP_VAL": 0,
+   "LAND_VALUE": 268739,
+   "N_APT_NBR": null,
+   "N_CTY_ST": "OAKLAND CA",
+   "N_ZIP": 94623,
+   "OBJECTID": 2,
+   "OWN_NM_2ND": null,
+   "P_OWNER_NM": "TESTOWNER 4AB345",
+   "S_APT_NBR": null,
+   "S_ZIP": 94802,
+   "USE_CODE": 79,
+   "USE_DESC": "Government-owned, with or without bldgs (Fed, State, City, BART, EBRPD)",
+   "XMP_CODE1": null,
+   "XMP_CODE2": null,
+   "XMP_CODE3": null,
+   "full_address_search": "1022 TEST ST",
+   "full_n_address": "1984 TEST ST",
+   "s_city": "RICHMOND"
+  },
+  {
+   "APN": "405010018",
+   "C_DED_DT": "20051020",
+   "C_DED_NBR": "05407053",
+   "IMP_VAL": 0,
+   "LAND_VALUE": 14632,
+   "N_APT_NBR": null,
+   "N_CTY_ST": "HOUSTON TX",
+   "N_ZIP": 77210,
+   "OBJECTID": 3,
+   "OWN_NM_2ND": "TESTOWNER 138F86 CO",
+   "P_OWNER_NM": "TESTOWNER 4D1929 LLC",
+   "S_APT_NBR": null,
+   "S_ZIP": 94804,
+   "USE_CODE": 84,
+   "USE_DESC": "Utilities, with or without bldgs (not assessed by SBE)",
+   "XMP_CODE1": null,
+   "XMP_CODE2": null,
+   "XMP_CODE3": null,
+   "full_address_search": "7261 TEST ST",
+   "full_n_address": "1970 TEST ST",
+   "s_city": "RICHMOND"
+  },
+  {
+   "APN": "405010019",
+   "C_DED_DT": "20060603",
+   "C_DED_NBR": "00000000",
+   "IMP_VAL": 0,
+   "LAND_VALUE": 93896,
+   "N_APT_NBR": null,
+   "N_CTY_ST": "OAKLAND CA",
+   "N_ZIP": 94605,
+   "OBJECTID": 4,
+   "OWN_NM_2ND": null,
+   "P_OWNER_NM": "TESTOWNER 9CC64C",
+   "S_APT_NBR": null,
+   "S_ZIP": 94805,
+   "USE_CODE": 79,
+   "USE_DESC": "Government-owned, with or without bldgs (Fed, State, City, BART, EBRPD)",
+   "XMP_CODE1": null,
+   "XMP_CODE2": null,
+   "XMP_CODE3": null,
+   "full_address_search": "7261 TEST ST",
+   "full_n_address": "1570 TEST ST",
+   "s_city": "RICHMOND"
+  },
+  {
+   "APN": "405010020",
+   "C_DED_DT": "20060603",
+   "C_DED_NBR": "00000000",
+   "IMP_VAL": 0,
+   "LAND_VALUE": 100658,
+   "N_APT_NBR": null,
+   "N_CTY_ST": "OAKLAND CA",
+   "N_ZIP": 94605,
+   "OBJECTID": 5,
+   "OWN_NM_2ND": null,
+   "P_OWNER_NM": "TESTOWNER 9CC64C",
+   "S_APT_NBR": null,
+   "S_ZIP": 94805,
+   "USE_CODE": 79,
+   "USE_DESC": "Government-owned, with or without bldgs (Fed, State, City, BART, EBRPD)",
+   "XMP_CODE1": null,
+   "XMP_CODE2": null,
+   "XMP_CODE3": null,
+   "full_address_search": "5483 TEST ST",
+   "full_n_address": "1570 TEST ST",
+   "s_city": "RICHMOND"
+  },
+  {
+   "APN": "405010021",
+   "C_DED_DT": "20131001",
+   "C_DED_NBR": "13236036",
+   "IMP_VAL": 0,
+   "LAND_VALUE": 87149,
+   "N_APT_NBR": null,
+   "N_CTY_ST": "OAKLAND CA",
+   "N_ZIP": 94605,
+   "OBJECTID": 6,
+   "OWN_NM_2ND": null,
+   "P_OWNER_NM": "TESTOWNER 9CC64C",
+   "S_APT_NBR": null,
+   "S_ZIP": 94802,
+   "USE_CODE": 79,
+   "USE_DESC": "Government-owned, with or without bldgs (Fed, State, City, BART, EBRPD)",
+   "XMP_CODE1": null,
+   "XMP_CODE2": null,
+   "XMP_CODE3": null,
+   "full_address_search": "1022 TEST ST",
+   "full_n_address": "1570 TEST ST",
+   "s_city": "RICHMOND"
+  },
+  {
+   "APN": "405020009",
+   "C_DED_DT": "19730420",
+   "C_DED_NBR": "06920226",
+   "IMP_VAL": 1639392,
+   "LAND_VALUE": 14216387,
+   "N_APT_NBR": null,
+   "N_CTY_ST": "OAKLAND  CA",
+   "N_ZIP": 94605,
+   "OBJECTID": 7,
+   "OWN_NM_2ND": "TESTOWNER 6F019C",
+   "P_OWNER_NM": "TESTOWNER 9CC64C",
+   "S_APT_NBR": null,
+   "S_ZIP": 94806,
+   "USE_CODE": 79,
+   "USE_DESC": "Government-owned, with or without bldgs (Fed, State, City, BART, EBRPD)",
+   "XMP_CODE1": null,
+   "XMP_CODE2": null,
+   "XMP_CODE3": null,
+   "full_address_search": "1563 TEST ST",
+   "full_n_address": "1570 TEST ST",
+   "s_city": "SAN PABLO"
+  },
+  {
+   "APN": "405020010",
+   "C_DED_DT": "19730420",
+   "C_DED_NBR": "06920226",
+   "IMP_VAL": 0,
+   "LAND_VALUE": 641713,
+   "N_APT_NBR": null,
+   "N_CTY_ST": "OAKLAND  CA",
+   "N_ZIP": 94605,
+   "OBJECTID": 8,
+   "OWN_NM_2ND": "TESTOWNER 6F019C",
+   "P_OWNER_NM": "TESTOWNER 9CC64C",
+   "S_APT_NBR": null,
+   "S_ZIP": 94804,
+   "USE_CODE": 79,
+   "USE_DESC": "Government-owned, with or without bldgs (Fed, State, City, BART, EBRPD)",
+   "XMP_CODE1": null,
+   "XMP_CODE2": null,
+   "XMP_CODE3": null,
+   "full_address_search": "1022 TEST ST",
+   "full_n_address": "1570 TEST ST",
+   "s_city": "RICHMOND"
+  },
+  {
+   "APN": "405020011",
+   "C_DED_DT": "19690513",
+   "C_DED_NBR": "05873041",
+   "IMP_VAL": 5722,
+   "LAND_VALUE": 60965,
+   "N_APT_NBR": null,
+   "N_CTY_ST": "OAKLAND CA",
+   "N_ZIP": 94623,
+   "OBJECTID": 9,
+   "OWN_NM_2ND": null,
+   "P_OWNER_NM": "TESTOWNER 4AB345",
+   "S_APT_NBR": null,
+   "S_ZIP": 94802,
+   "USE_CODE": 79,
+   "USE_DESC": "Government-owned, with or without bldgs (Fed, State, City, BART, EBRPD)",
+   "XMP_CODE1": null,
+   "XMP_CODE2": null,
+   "XMP_CODE3": null,
+   "full_address_search": "1022 TEST ST",
+   "full_n_address": "1984 TEST ST",
+   "s_city": "RICHMOND"
+  },
+  {
+   "APN": "405030013",
+   "C_DED_DT": "19961230",
+   "C_DED_NBR": "96240562",
+   "IMP_VAL": 0,
+   "LAND_VALUE": 131909,
+   "N_APT_NBR": null,
+   "N_CTY_ST": "OAKLAND  CA",
+   "N_ZIP": 94605,
+   "OBJECTID": 10,
+   "OWN_NM_2ND": "TESTOWNER DDAFB9",
+   "P_OWNER_NM": "TESTOWNER 4AB345",
+   "S_APT_NBR": null,
+   "S_ZIP": 94802,
+   "USE_CODE": 79,
+   "USE_DESC": "Government-owned, with or without bldgs (Fed, State, City, BART, EBRPD)",
+   "XMP_CODE1": null,
+   "XMP_CODE2": null,
+   "XMP_CODE3": null,
+   "full_address_search": "1022 TEST ST",
+   "full_n_address": "1570 TEST ST",
+   "s_city": "RICHMOND"
+  },
+  {
+   "APN": "405030014",
+   "C_DED_DT": "19961230",
+   "C_DED_NBR": "96240562",
+   "IMP_VAL": 0,
+   "LAND_VALUE": 261718,
+   "N_APT_NBR": null,
+   "N_CTY_ST": "OAKLAND  CA",
+   "N_ZIP": 94605,
+   "OBJECTID": 11,
+   "OWN_NM_2ND": "TESTOWNER DDAFB9",
+   "P_OWNER_NM": "TESTOWNER 4AB345",
+   "S_APT_NBR": null,
+   "S_ZIP": 94802,
+   "USE_CODE": 79,
+   "USE_DESC": "Government-owned, with or without bldgs (Fed, State, City, BART, EBRPD)",
+   "XMP_CODE1": null,
+   "XMP_CODE2": null,
+   "XMP_CODE3": null,
+   "full_address_search": "1022 TEST ST",
+   "full_n_address": "1570 TEST ST",
+   "s_city": "RICHMOND"
+  },
+  {
+   "APN": "405030018",
+   "C_DED_DT": "19931001",
+   "C_DED_NBR": "19006066",
+   "IMP_VAL": 0,
+   "LAND_VALUE": 22758,
+   "N_APT_NBR": null,
+   "N_CTY_ST": "OAKLAND  CA",
+   "N_ZIP": 94605,
+   "OBJECTID": 12,
+   "OWN_NM_2ND": null,
+   "P_OWNER_NM": "TESTOWNER 9CC64C",
+   "S_APT_NBR": null,
+   "S_ZIP": 94804,
+   "USE_CODE": 79,
+   "USE_DESC": "Government-owned, with or without bldgs (Fed, State, City, BART, EBRPD)",
+   "XMP_CODE1": null,
+   "XMP_CODE2": null,
+   "XMP_CODE3": null,
+   "full_address_search": "1022 TEST ST",
+   "full_n_address": "3462 TEST ST",
+   "s_city": "RICHMOND"
+  },
+  {
+   "APN": "405030019",
+   "C_DED_DT": "19961230",
+   "C_DED_NBR": "96240562",
+   "IMP_VAL": 0,
+   "LAND_VALUE": 28322,
+   "N_APT_NBR": null,
+   "N_CTY_ST": "OAKLAND  CA",
+   "N_ZIP": 94605,
+   "OBJECTID": 13,
+   "OWN_NM_2ND": "TESTOWNER DDAFB9",
+   "P_OWNER_NM": "TESTOWNER 4AB345",
+   "S_APT_NBR": null,
+   "S_ZIP": 94802,
+   "USE_CODE": 79,
+   "USE_DESC": "Government-owned, with or without bldgs (Fed, State, City, BART, EBRPD)",
+   "XMP_CODE1": null,
+   "XMP_CODE2": null,
+   "XMP_CODE3": null,
+   "full_address_search": "1022 TEST ST",
+   "full_n_address": "1570 TEST ST",
+   "s_city": "RICHMOND"
+  },
+  {
+   "APN": "405030025",
+   "C_DED_DT": "19961230",
+   "C_DED_NBR": "96240562",
+   "IMP_VAL": 0,
+   "LAND_VALUE": 7315,
+   "N_APT_NBR": null,
+   "N_CTY_ST": "OAKLAND  CA",
+   "N_ZIP": 94605,
+   "OBJECTID": 14,
+   "OWN_NM_2ND": "TESTOWNER DDAFB9",
+   "P_OWNER_NM": "TESTOWNER 4AB345",
+   "S_APT_NBR": null,
+   "S_ZIP": 94802,
+   "USE_CODE": 79,
+   "USE_DESC": "Government-owned, with or without bldgs (Fed, State, City, BART, EBRPD)",
+   "XMP_CODE1": null,
+   "XMP_CODE2": null,
+   "XMP_CODE3": null,
+   "full_address_search": "1022 TEST ST",
+   "full_n_address": "1570 TEST ST",
+   "s_city": "RICHMOND"
+  },
+  {
+   "APN": "405030026",
+   "C_DED_DT": "19961230",
+   "C_DED_NBR": "96240562",
+   "IMP_VAL": 0,
+   "LAND_VALUE": 82070,
+   "N_APT_NBR": null,
+   "N_CTY_ST": "OAKLAND  CA",
+   "N_ZIP": 94605,
+   "OBJECTID": 15,
+   "OWN_NM_2ND": "TESTOWNER DDAFB9",
+   "P_OWNER_NM": "TESTOWNER 4AB345",
+   "S_APT_NBR": null,
+   "S_ZIP": 94802,
+   "USE_CODE": 79,
+   "USE_DESC": "Government-owned, with or without bldgs (Fed, State, City, BART, EBRPD)",
+   "XMP_CODE1": null,
+   "XMP_CODE2": null,
+   "XMP_CODE3": null,
+   "full_address_search": "1022 TEST ST",
+   "full_n_address": "1570 TEST ST",
+   "s_city": "RICHMOND"
+  },
+  {
+   "APN": "405030027",
+   "C_DED_DT": "19751217",
+   "C_DED_NBR": "07714214",
+   "IMP_VAL": 0,
+   "LAND_VALUE": 944657,
+   "N_APT_NBR": null,
+   "N_CTY_ST": "OAKLAND  CA",
+   "N_ZIP": 94605,
+   "OBJECTID": 16,
+   "OWN_NM_2ND": "TESTOWNER 6F019C",
+   "P_OWNER_NM": "TESTOWNER 9CC64C",
+   "S_APT_NBR": null,
+   "S_ZIP": 94802,
+   "USE_CODE": 79,
+   "USE_DESC": "Government-owned, with or without bldgs (Fed, State, City, BART, EBRPD)",
+   "XMP_CODE1": null,
+   "XMP_CODE2": null,
+   "XMP_CODE3": null,
+   "full_address_search": "1022 TEST ST",
+   "full_n_address": "1570 TEST ST",
+   "s_city": "RICHMOND"
+  },
+  {
+   "APN": "405030040",
+   "C_DED_DT": "20140220",
+   "C_DED_NBR": "14026255",
+   "IMP_VAL": 0,
+   "LAND_VALUE": 10415,
+   "N_APT_NBR": null,
+   "N_CTY_ST": "CONSHOHOCKEN PA",
+   "N_ZIP": 19428,
+   "OBJECTID": 17,
+   "OWN_NM_2ND": "TESTOWNER C1604B",
+   "P_OWNER_NM": "TESTOWNER 4803D1",
+   "S_APT_NBR": null,
+   "S_ZIP": 94801,
+   "USE_CODE": 10,
+   "USE_DESC": "Vacant, Unbuildable",
+   "XMP_CODE1": null,
+   "XMP_CODE2": null,
+   "XMP_CODE3": null,
+   "full_address_search": "8178 TEST ST",
+   "full_n_address": "2517 TEST ST",
+   "s_city": "RICHMOND"
+  },
+  {
+   "APN": "405030041",
+   "C_DED_DT": "20140220",
+   "C_DED_NBR": "14026255",
+   "IMP_VAL": 0,
+   "LAND_VALUE": 23898,
+   "N_APT_NBR": null,
+   "N_CTY_ST": "CONSHOHOCKEN PA",
+   "N_ZIP": 19428,
+   "OBJECTID": 18,
+   "OWN_NM_2ND": "TESTOWNER C1604B",
+   "P_OWNER_NM": "TESTOWNER 4803D1",
+   "S_APT_NBR": null,
+   "S_ZIP": 94801,
+   "USE_CODE": 10,
+   "USE_DESC": "Vacant, Unbuildable",
+   "XMP_CODE1": null,
+   "XMP_CODE2": null,
+   "XMP_CODE3": null,
+   "full_address_search": "8178 TEST ST",
+   "full_n_address": "2517 TEST ST",
+   "s_city": "RICHMOND"
+  },
+  {
+   "APN": "405030049",
+   "C_DED_DT": "20170626",
+   "C_DED_NBR": "17113597",
+   "IMP_VAL": 0,
+   "LAND_VALUE": 147391,
+   "N_APT_NBR": null,
+   "N_CTY_ST": "HOLLYWOOD FL",
+   "N_ZIP": 33024,
+   "OBJECTID": 19,
+   "OWN_NM_2ND": "TESTOWNER 03C405",
+   "P_OWNER_NM": "TESTOWNER 3CF09A LLC",
+   "S_APT_NBR": null,
+   "S_ZIP": 94801,
+   "USE_CODE": 50,
+   "USE_DESC": "Vacant Land",
+   "XMP_CODE1": null,
+   "XMP_CODE2": null,
+   "XMP_CODE3": null,
+   "full_address_search": "8178 TEST ST",
+   "full_n_address": "4291 TEST ST",
+   "s_city": "RICHMOND"
+  },
+  {
+   "APN": "405030052",
+   "C_DED_DT": "20241024",
+   "C_DED_NBR": "24107035",
+   "IMP_VAL": 45000000,
+   "LAND_VALUE": 22500000,
+   "N_APT_NBR": null,
+   "N_CTY_ST": "MINNEAPOLIS MN",
+   "N_ZIP": 55402,
+   "OBJECTID": 20,
+   "OWN_NM_2ND": "TESTOWNER 9CCA13 LLC",
+   "P_OWNER_NM": "TESTOWNER B7E7D8 LLC",
+   "S_APT_NBR": null,
+   "S_ZIP": 94806,
+   "USE_CODE": 51,
+   "USE_DESC": "Industrial Park (with structures)",
+   "XMP_CODE1": null,
+   "XMP_CODE2": null,
+   "XMP_CODE3": null,
+   "full_address_search": "3742 TEST ST",
+   "full_n_address": "243 TEST ST",
+   "s_city": "RICHMOND"
+  },
+  {
+   "APN": "405030053",
+   "C_DED_DT": "20130617",
+   "C_DED_NBR": "13152401",
+   "IMP_VAL": 14161430,
+   "LAND_VALUE": 2462853,
+   "N_APT_NBR": null,
+   "N_CTY_ST": "IRVINE CA",
+   "N_ZIP": 92618,
+   "OBJECTID": 21,
+   "OWN_NM_2ND": "TESTOWNER F6A85B",
+   "P_OWNER_NM": "TESTOWNER E0A357 LLC",
+   "S_APT_NBR": null,
+   "S_ZIP": 94806,
+   "USE_CODE": 51,
+   "USE_DESC": "Industrial Park (with structures)",
+   "XMP_CODE1": null,
+   "XMP_CODE2": null,
+   "XMP_CODE3": null,
+   "full_address_search": "3931 TEST ST",
+   "full_n_address": "3688 TEST ST",
+   "s_city": "RICHMOND"
+  },
+  {
+   "APN": "405030054",
+   "C_DED_DT": "20140220",
+   "C_DED_NBR": "14026255",
+   "IMP_VAL": 46578,
+   "LAND_VALUE": 15071,
+   "N_APT_NBR": null,
+   "N_CTY_ST": "CONSHOHOCKEN PA",
+   "N_ZIP": 19428,
+   "OBJECTID": 22,
+   "OWN_NM_2ND": "TESTOWNER C1604B",
+   "P_OWNER_NM": "TESTOWNER 4803D1",
+   "S_APT_NBR": null,
+   "S_ZIP": 94801,
+   "USE_CODE": 48,
+   "USE_DESC": "Multiple and Commercial; Miscellaneously Improved",
+   "XMP_CODE1": null,
+   "XMP_CODE2": null,
+   "XMP_CODE3": null,
+   "full_address_search": "8178 TEST ST",
+   "full_n_address": "2517 TEST ST",
+   "s_city": "RICHMOND"
+  },
+  {
+   "APN": "405030055",
+   "C_DED_DT": "20200923",
+   "C_DED_NBR": "20214365",
+   "IMP_VAL": 108243216,
+   "LAND_VALUE": 50447832,
+   "N_APT_NBR": null,
+   "N_CTY_ST": "OAK BROOK IL",
+   "N_ZIP": 60523,
+   "OBJECTID": 23,
+   "OWN_NM_2ND": null,
+   "P_OWNER_NM": "TESTOWNER 2B68CB",
+   "S_APT_NBR": null,
+   "S_ZIP": 94806,
+   "USE_CODE": 51,
+   "USE_DESC": "Industrial Park (with structures)",
+   "XMP_CODE1": null,
+   "XMP_CODE2": null,
+   "XMP_CODE3": null,
+   "full_address_search": "3965 TEST ST",
+   "full_n_address": "2529 TEST ST",
+   "s_city": "RICHMOND"
+  },
+  {
+   "APN": "405030056",
+   "C_DED_DT": "20241024",
+   "C_DED_NBR": "24107036",
+   "IMP_VAL": 36000000,
+   "LAND_VALUE": 18000000,
+   "N_APT_NBR": null,
+   "N_CTY_ST": "MINNEAPOLIS MN",
+   "N_ZIP": 55402,
+   "OBJECTID": 24,
+   "OWN_NM_2ND": null,
+   "P_OWNER_NM": "TESTOWNER 58A173 LLC",
+   "S_APT_NBR": null,
+   "S_ZIP": 94806,
+   "USE_CODE": 51,
+   "USE_DESC": "Industrial Park (with structures)",
+   "XMP_CODE1": null,
+   "XMP_CODE2": null,
+   "XMP_CODE3": null,
+   "full_address_search": "1147 TEST ST",
+   "full_n_address": "243 TEST ST",
+   "s_city": "RICHMOND"
+  },
+  {
+   "APN": "405030057",
+   "C_DED_DT": "20241024",
+   "C_DED_NBR": "24107037",
+   "IMP_VAL": 7500000,
+   "LAND_VALUE": 3500000,
+   "N_APT_NBR": null,
+   "N_CTY_ST": "MINNEAPOLIS MN",
+   "N_ZIP": 55402,
+   "OBJECTID": 25,
+   "OWN_NM_2ND": null,
+   "P_OWNER_NM": "TESTOWNER FFFC42 LLC",
+   "S_APT_NBR": null,
+   "S_ZIP": 94806,
+   "USE_CODE": 51,
+   "USE_DESC": "Industrial Park (with structures)",
+   "XMP_CODE1": null,
+   "XMP_CODE2": null,
+   "XMP_CODE3": null,
+   "full_address_search": "1943 TEST ST",
+   "full_n_address": "243 TEST ST",
+   "s_city": "RICHMOND"
+  }
+ ],
+ "layer": "https://services6.arcgis.com/il6vO1TutlF580Ku/arcgis/rest/services/COR_Parcel_Ownership_WFL1/FeatureServer/1",
+ "shapes": [
+  {
+   "centroid": [
+    -122.3620798,
+    37.9875892
+   ]
+  },
+  {
+   "centroid": [
+    -122.3696764,
+    37.9863938
+   ]
+  },
+  {
+   "centroid": [
+    -122.3575633,
+    37.9874665
+   ]
+  },
+  {
+   "centroid": [
+    -122.3601588,
+    37.9861877
+   ]
+  },
+  {
+   "centroid": [
+    -122.3614421,
+    37.9865026
+   ]
+  },
+  {
+   "centroid": [
+    -122.3676829,
+    37.9829852
+   ]
+  },
+  {
+   "centroid": [
+    -122.3626787,
+    38.0002601
+   ]
+  },
+  {
+   "centroid": [
+    -122.3554242,
+    37.9906748
+   ]
+  },
+  {
+   "centroid": [
+    -122.3550172,
+    37.9888442
+   ]
+  },
+  {
+   "centroid": [
+    -122.3400521,
+    38.0023046
+   ]
+  },
+  {
+   "centroid": [
+    -122.3352533,
+    38.0022272
+   ]
+  },
+  {
+   "centroid": [
+    -122.3309516,
+    38.0028821
+   ]
+  },
+  {
+   "centroid": [
+    -122.3327152,
+    38.0023089
+   ]
+  },
+  {
+   "centroid": [
+    -122.3421299,
+    38.0037584
+   ]
+  },
+  {
+   "centroid": [
+    -122.339639,
+    38.004012
+   ]
+  },
+  {
+   "centroid": [
+    -122.3471864,
+    38.0056914
+   ]
+  },
+  {
+   "centroid": [
+    -122.3481614,
+    37.9974361
+   ]
+  },
+  {
+   "centroid": [
+    -122.3466455,
+    37.9985007
+   ]
+  },
+  {
+   "centroid": [
+    -122.3328505,
+    38.0001957
+   ]
+  },
+  {
+   "centroid": [
+    -122.3457525,
+    37.9977886
+   ]
+  },
+  {
+   "centroid": [
+    -122.3436668,
+    37.9995144
+   ]
+  },
+  {
+   "centroid": [
+    -122.3453855,
+    37.9997304
+   ]
+  },
+  {
+   "centroid": [
+    -122.3481271,
+    38.000758
+   ]
+  },
+  {
+   "centroid": [
+    -122.3489189,
+    37.9986079
+   ]
+  },
+  {
+   "centroid": [
+    -122.3464891,
+    37.9994212
+   ]
+  }
+ ],
+ "where": "(P_OWNER_NM IS NOT NULL) AND (1=1)"
+}

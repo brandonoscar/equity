@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "22106200",
+   "as_of": "2026-12-23",
+   "interest": "0.00",
+   "mail_city": "FORT YATES",
+   "mail_state": "ND",
+   "mail_street": "TESTOWNER 4EACF1",
+   "mail_zip": "58538",
+   "oldest_due_date": "2026-10-15",
+   "owner": "TESTOWNER 38B2E1",
+   "past_due": "9.60",
+   "penalty": "0.54",
+   "real_account": "22106200",
+   "site_address": "7477 TEST ST",
+   "site_city": "FORT YATES",
+   "site_zip": "58538",
+   "status": "Delinquent",
+   "tax": "9.06",
+   "tax_years": "2025",
+   "type": "RE"
+  },
+  {
+   "account": "24104170",
+   "as_of": "2026-12-23",
+   "interest": "0.00",
+   "mail_city": "MANDAN",
+   "mail_state": "ND",
+   "mail_street": "TESTOWNER C51380",
+   "mail_zip": "58554",
+   "oldest_due_date": "2026-03-01",
+   "owner": "TESTOWNER AA05A8",
+   "past_due": "79.46",
+   "penalty": "6.56",
+   "real_account": "24104170",
+   "site_address": "",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "72.90",
+   "tax_years": "2025",
+   "type": "RE"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "0",
+  "slices": "1"
+ },
+ "url": "https://itax.tylertech.com/SiouxND"
+}

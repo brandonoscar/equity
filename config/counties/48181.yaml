@@ -1,0 +1,54 @@
+source_id: tx.grayson.parcels
+state: TX
+# Grayson Central Appraisal District 'GraysonWebService' Parcels (hosted feature layer in the
+# district's ArcGIS Online org, item owner graysoncad, data edited 2026-12-18 by graysoncad;
+# 93,882 rows on 2026-12-19, 1,101 of them parcel shapes with no property record and no
+# PropertyId, which are skipped): owner, owner mailing address, situs, land / improvement /
+# market value.
+# tx.statewide.parcels (StratMap, annual) keys the same district property id.
+# AddressLine2 is the street line (82,839 rows); AddressLine1 (13,447 rows) is a care-of /
+# attention / second-owner line, kept as personal data only; AddressLine3 (6,203) is a unit or
+# overflow line. No row has IsConfidential = 1.
+layer_url: https://services1.arcgis.com/EVxyUkKpll765a5X/arcgis/rest/services/GraysonWebService/FeatureServer/0
+order_by: ObjectID_1
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "181"}
+fields:
+  tax_year: {as_retrieved: true}   # Year is 2027 (the district's working roll), see value_basis
+  parcel_id: PropertyId  # Grayson CAD property id (same value as prop_id_text)
+  owner1: OwnerName
+  mail_line1: AddressLine2
+  mail_line2: AddressLine3
+  mail_city: AddressCity
+  mail_state: AddressState
+  mail_zip: AddressZip
+  situs_line1: {join: [SitusNumber, SitusStreetPrefix, SitusStreet, SitusStreetSufix]}
+  situs_city: SitusCity
+  situs_state: SitusState
+  situs_zip: SitusZip
+  land_value: LandValue
+  bldg_value: ImprovementValue
+  total_value: MarketValue
+  # Last deed: DeedVolume / DeedPage (the county clerk's volume and page, filled on 27,110 of
+  # 92,803 rows with a property id on 2026-12-23, nearly all recorded before mid-2017, when the
+  # clerk moved to instrument numbers) with DeedDate ('MM/DD/YYYY' text). DeedNumber is empty on
+  # every row, so post-2017 deeds have a date but no reference and write nothing. Only an all-digit
+  # volume and page of up to 5 digits is a reference: the other entries ('OBIT', 'PB', 'DC',
+  # 'WILL', 'UNREC', 'MARRIAGE' ..., blank page) are not recorded deeds, and one 8-digit
+  # volume / page is a date typed into both columns.
+  deed_book: {match: DeedVolume, pattern: '(\d{1,5})'}
+  deed_page: {match: DeedPage, pattern: '(\d{1,5})'}
+  deed_date: {mdyyyy: DeedDate}
+# 01/01/1900 is the district's placeholder (563 rows, 87 with a volume / page); the 5 dated
+# 1883-1898 go with it.
+deed_date_min: 1900-01-02
+extra_pii: [AddressLine1, SitusDisplay]
+value_basis: "LandValue / ImprovementValue / MarketValue = Grayson CAD land, improvement and market value (land + improvement = market on sampled rows; MarketValue 0 on 2 rows). Year reads 2027 on every row on 2026-12-19: the district's working roll year, before the 2027 reappraisal, so the values are not 2027 appraisals and are not assigned to it; tax_year is {as_retrieved: true} (values recorded as observed on the retrieval date). No exemption field, so homestead is not mapped. DeedVolume + DeedPage with DeedDate = the district's last deed of record, written as an instrument linked to the account (no parties, no price, no document type) when the volume and page are all digits and the date is a real date after 01/01/1900 (the placeholder); DeedNumber is empty on every row, so deeds recorded by instrument number (from mid-2017) write nothing."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=651a0a80c38249208f1880e4435dda24
+  summary: "Grayson Central Appraisal District ArcGIS Online item 'GraysonWebService' (651a0a80c38249208f1880e4435dda24, owner graysoncad), public hosted feature layer, no login, token or fee; item licenseInfo empty, no use constraint, copyright or disclaimer on the item, service or layer (read 2026-12-19). The district's website (graysonappraisal.org, home page and its GIS / map / data pages read 2026-12-19) states no licence, resale, redistribution or commercial-use restriction for its data and has no /terms-and-conditions/ page. The layer schema is the district's vendor BIS Consultants', but it is published in the district's own org, not BIS's. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-19
+  robots_checked_on: 2026-12-19
+  cost_model: free

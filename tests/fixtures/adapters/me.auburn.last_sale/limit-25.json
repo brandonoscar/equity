@@ -1,0 +1,231 @@
+{
+ "layer": "https://services1.arcgis.com/4nU7cbKqLfftauX2/arcgis/rest/services/Parcels_Current_/FeatureServer/0",
+ "rows": [
+  {
+   "Assess_Grantor": "TESTOWNER CB2CD8",
+   "Assess_Legal_Reference_Number": "7155-335",
+   "Assess_Legal_Reference_Sale_Date": "05/31/2007",
+   "Assess_NAL_Description": null,
+   "Assess_Parcel_ID_Number": "239-045",
+   "Assess_Sale_Price": "180000",
+   "OBJECTID": 1
+  },
+  {
+   "Assess_Grantor": null,
+   "Assess_Legal_Reference_Number": "611-459",
+   "Assess_Legal_Reference_Sale_Date": "03/01/1948",
+   "Assess_NAL_Description": null,
+   "Assess_Parcel_ID_Number": "143-013",
+   "Assess_Sale_Price": "0",
+   "OBJECTID": 2
+  },
+  {
+   "Assess_Grantor": "TESTOWNER 4D893B",
+   "Assess_Legal_Reference_Number": "2059-338",
+   "Assess_Legal_Reference_Sale_Date": "03/01/1987",
+   "Assess_NAL_Description": null,
+   "Assess_Parcel_ID_Number": "233-007",
+   "Assess_Sale_Price": "0",
+   "OBJECTID": 3
+  },
+  {
+   "Assess_Grantor": "TESTOWNER C42B74",
+   "Assess_Legal_Reference_Number": "5056-99",
+   "Assess_Legal_Reference_Sale_Date": "07/18/2002",
+   "Assess_NAL_Description": null,
+   "Assess_Parcel_ID_Number": "135-034",
+   "Assess_Sale_Price": "84000",
+   "OBJECTID": 4
+  },
+  {
+   "Assess_Grantor": "TESTOWNER F39D00",
+   "Assess_Legal_Reference_Number": "2691-33",
+   "Assess_Legal_Reference_Sale_Date": "05/01/1991",
+   "Assess_NAL_Description": null,
+   "Assess_Parcel_ID_Number": "280-052",
+   "Assess_Sale_Price": "88000",
+   "OBJECTID": 5
+  },
+  {
+   "Assess_Grantor": "TESTOWNER F6A26C",
+   "Assess_Legal_Reference_Number": "6712-70",
+   "Assess_Legal_Reference_Sale_Date": "03/29/2006",
+   "Assess_NAL_Description": null,
+   "Assess_Parcel_ID_Number": "271-098",
+   "Assess_Sale_Price": "235000",
+   "OBJECTID": 6
+  },
+  {
+   "Assess_Grantor": "TESTOWNER 8AA8BB",
+   "Assess_Legal_Reference_Number": "9873-340",
+   "Assess_Legal_Reference_Sale_Date": "06/28/2018",
+   "Assess_NAL_Description": "NOT ARMS LEN",
+   "Assess_Parcel_ID_Number": "097-005",
+   "Assess_Sale_Price": "0",
+   "OBJECTID": 7
+  },
+  {
+   "Assess_Grantor": "TESTOWNER 859A53",
+   "Assess_Legal_Reference_Number": "2684-91",
+   "Assess_Legal_Reference_Sale_Date": "05/01/1991",
+   "Assess_NAL_Description": null,
+   "Assess_Parcel_ID_Number": "312-016",
+   "Assess_Sale_Price": "47500",
+   "OBJECTID": 8
+  },
+  {
+   "Assess_Grantor": "TESTOWNER C482F3",
+   "Assess_Legal_Reference_Number": "11908-200",
+   "Assess_Legal_Reference_Sale_Date": "08/27/2025",
+   "Assess_NAL_Description": "FAMILY",
+   "Assess_Parcel_ID_Number": "240-138",
+   "Assess_Sale_Price": "90000",
+   "OBJECTID": 9
+  },
+  {
+   "Assess_Grantor": "TESTOWNER 812E3F",
+   "Assess_Legal_Reference_Number": "6844-236",
+   "Assess_Legal_Reference_Sale_Date": "07/27/2006",
+   "Assess_NAL_Description": "FAMILY",
+   "Assess_Parcel_ID_Number": "194-002",
+   "Assess_Sale_Price": "65000",
+   "OBJECTID": 10
+  },
+  {
+   "Assess_Grantor": "TESTOWNER 9D0BC1",
+   "Assess_Legal_Reference_Number": "8175-328",
+   "Assess_Legal_Reference_Sale_Date": "05/05/2011",
+   "Assess_NAL_Description": "FAMILY",
+   "Assess_Parcel_ID_Number": "220-110",
+   "Assess_Sale_Price": "0",
+   "OBJECTID": 11
+  },
+  {
+   "Assess_Grantor": "TESTOWNER 6719DB",
+   "Assess_Legal_Reference_Number": "11752-148",
+   "Assess_Legal_Reference_Sale_Date": "11/19/2024",
+   "Assess_NAL_Description": "TRUST/TRUSTE",
+   "Assess_Parcel_ID_Number": "240-023",
+   "Assess_Sale_Price": "0",
+   "OBJECTID": 12
+  },
+  {
+   "Assess_Grantor": "TESTOWNER F62343",
+   "Assess_Legal_Reference_Number": "6560-163",
+   "Assess_Legal_Reference_Sale_Date": "10/28/2005",
+   "Assess_NAL_Description": null,
+   "Assess_Parcel_ID_Number": "199-030",
+   "Assess_Sale_Price": "170000",
+   "OBJECTID": 13
+  },
+  {
+   "Assess_Grantor": "TESTOWNER 7FD661",
+   "Assess_Legal_Reference_Number": "6352-114",
+   "Assess_Legal_Reference_Sale_Date": "05/26/2005",
+   "Assess_NAL_Description": null,
+   "Assess_Parcel_ID_Number": "198-014",
+   "Assess_Sale_Price": "123000",
+   "OBJECTID": 14
+  },
+  {
+   "Assess_Grantor": "TESTOWNER 2700D0",
+   "Assess_Legal_Reference_Number": "3767-163",
+   "Assess_Legal_Reference_Sale_Date": "04/30/1997",
+   "Assess_NAL_Description": null,
+   "Assess_Parcel_ID_Number": "321-014",
+   "Assess_Sale_Price": "183000",
+   "OBJECTID": 15
+  },
+  {
+   "Assess_Grantor": "TESTOWNER 420A88 INC",
+   "Assess_Legal_Reference_Number": "9404-331",
+   "Assess_Legal_Reference_Sale_Date": "07/07/2016",
+   "Assess_NAL_Description": null,
+   "Assess_Parcel_ID_Number": "290-011",
+   "Assess_Sale_Price": "247500",
+   "OBJECTID": 16
+  },
+  {
+   "Assess_Grantor": "TESTOWNER 86B112",
+   "Assess_Legal_Reference_Number": "1283-272",
+   "Assess_Legal_Reference_Sale_Date": "07/01/1972",
+   "Assess_NAL_Description": null,
+   "Assess_Parcel_ID_Number": "233-013",
+   "Assess_Sale_Price": "0",
+   "OBJECTID": 17
+  },
+  {
+   "Assess_Grantor": "TESTOWNER EE498D",
+   "Assess_Legal_Reference_Number": "11359-57",
+   "Assess_Legal_Reference_Sale_Date": "05/25/2023",
+   "Assess_NAL_Description": null,
+   "Assess_Parcel_ID_Number": "205-007",
+   "Assess_Sale_Price": "500000",
+   "OBJECTID": 18
+  },
+  {
+   "Assess_Grantor": "TESTOWNER 6D7D6F",
+   "Assess_Legal_Reference_Number": "11424-115",
+   "Assess_Legal_Reference_Sale_Date": "08/24/2023",
+   "Assess_NAL_Description": "FAMILY",
+   "Assess_Parcel_ID_Number": "239-021",
+   "Assess_Sale_Price": "0",
+   "OBJECTID": 19
+  },
+  {
+   "Assess_Grantor": "TESTOWNER 21855D",
+   "Assess_Legal_Reference_Number": "11424-195",
+   "Assess_Legal_Reference_Sale_Date": "08/25/2023",
+   "Assess_NAL_Description": null,
+   "Assess_Parcel_ID_Number": "237-023",
+   "Assess_Sale_Price": "115000",
+   "OBJECTID": 20
+  },
+  {
+   "Assess_Grantor": "TESTOWNER 02EF0B",
+   "Assess_Legal_Reference_Number": "7827-233",
+   "Assess_Legal_Reference_Sale_Date": "11/10/2009",
+   "Assess_NAL_Description": null,
+   "Assess_Parcel_ID_Number": "280-050",
+   "Assess_Sale_Price": "126700",
+   "OBJECTID": 21
+  },
+  {
+   "Assess_Grantor": "TESTOWNER 218D64",
+   "Assess_Legal_Reference_Number": "6213-261",
+   "Assess_Legal_Reference_Sale_Date": "10/27/2004",
+   "Assess_NAL_Description": null,
+   "Assess_Parcel_ID_Number": "201-053-011",
+   "Assess_Sale_Price": "0",
+   "OBJECTID": 22
+  },
+  {
+   "Assess_Grantor": "TESTOWNER 695686",
+   "Assess_Legal_Reference_Number": "9209-159",
+   "Assess_Legal_Reference_Sale_Date": "05/15/2015",
+   "Assess_NAL_Description": "NOT ARMS LEN",
+   "Assess_Parcel_ID_Number": "260-189",
+   "Assess_Sale_Price": "0",
+   "OBJECTID": 23
+  },
+  {
+   "Assess_Grantor": "TESTOWNER 79B232",
+   "Assess_Legal_Reference_Number": "9741-190",
+   "Assess_Legal_Reference_Sale_Date": "11/30/2017",
+   "Assess_NAL_Description": "ESTATE SALE",
+   "Assess_Parcel_ID_Number": "135-090",
+   "Assess_Sale_Price": "57000",
+   "OBJECTID": 24
+  },
+  {
+   "Assess_Grantor": "TESTOWNER B1EC9E",
+   "Assess_Legal_Reference_Number": "11987-215",
+   "Assess_Legal_Reference_Sale_Date": "12/02/2025",
+   "Assess_NAL_Description": "FAMILY",
+   "Assess_Parcel_ID_Number": "144-024",
+   "Assess_Sale_Price": "0",
+   "OBJECTID": 25
+  }
+ ],
+ "where": "(Assess_Legal_Reference_Sale_Date LIKE '%/%')"
+}

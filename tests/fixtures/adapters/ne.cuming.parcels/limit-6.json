@@ -1,0 +1,76 @@
+{
+ "attributes": [
+  {
+   "Mail Street": "TESTOWNER E8E511",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 10A52D",
+   "Owner 2": "",
+   "Parcel": "0007490.00",
+   "Site Address": "522 TEST ST",
+   "Site City": "WEST POINT",
+   "Site Zip": "68788",
+   "_row": "0"
+  },
+  {
+   "Mail Street": "TESTOWNER 607C38",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 7C38F9",
+   "Owner 2": "",
+   "Parcel": "0007700.00",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "1"
+  },
+  {
+   "Mail Street": "TESTOWNER 607C38",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 7C38F9",
+   "Owner 2": "",
+   "Parcel": "0011430.00",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "2"
+  },
+  {
+   "Mail Street": "TESTOWNER 39029C",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER AD1927",
+   "Owner 2": "",
+   "Parcel": "0015280.02",
+   "Site Address": "8736 TEST ST",
+   "Site City": "WEST POINT",
+   "Site Zip": "68788",
+   "_row": "3"
+  },
+  {
+   "Mail Street": "TESTOWNER 678B3A",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER F612FB",
+   "Owner 2": "",
+   "Parcel": "0035910.00",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "4"
+  },
+  {
+   "Mail Street": "TESTOWNER 678B3A",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER F612FB",
+   "Owner 2": "",
+   "Parcel": "0035910.02",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "5"
+  }
+ ],
+ "layer": "https://nebraskaassessorsonline.us",
+ "member": null,
+ "rows": [
+  0,
+  6
+ ]
+}

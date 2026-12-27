@@ -1,0 +1,256 @@
+{
+ "layer": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/JuniataCounty/MapServer/0",
+ "rows": [
+  {
+   "Deed_Book": "0",
+   "Deed_Page": "0",
+   "Grantor": "TESTOWNER ED8339",
+   "Instrument": "202300693",
+   "OBJECTID": 1,
+   "PIN": "1-12-14",
+   "Sale_Date": 1677196800000,
+   "Sale_Price": 1
+  },
+  {
+   "Deed_Book": "62",
+   "Deed_Page": "241",
+   "Grantor": "TESTOWNER C94ADE",
+   "Instrument": " ",
+   "OBJECTID": 2,
+   "PIN": "9-16A-7",
+   "Sale_Date": -1224547200000,
+   "Sale_Price": 75
+  },
+  {
+   "Deed_Book": "131",
+   "Deed_Page": "253",
+   "Grantor": "TESTOWNER 32366D",
+   "Instrument": " ",
+   "OBJECTID": 3,
+   "PIN": "8-1-367",
+   "Sale_Date": 454118400000,
+   "Sale_Price": 900
+  },
+  {
+   "Deed_Book": "94",
+   "Deed_Page": "551",
+   "Grantor": "TESTOWNER FAD0A4",
+   "Instrument": " ",
+   "OBJECTID": 4,
+   "PIN": "8-1-327",
+   "Sale_Date": -286934400000,
+   "Sale_Price": 3000
+  },
+  {
+   "Deed_Book": "102",
+   "Deed_Page": "205",
+   "Grantor": "TESTOWNER 3F0B68",
+   "Instrument": " ",
+   "OBJECTID": 5,
+   "PIN": "4-7B-69",
+   "Sale_Date": -106272000000,
+   "Sale_Price": 500
+  },
+  {
+   "Deed_Book": "118",
+   "Deed_Page": "4",
+   "Grantor": "TESTOWNER 2ACB38",
+   "Instrument": " ",
+   "OBJECTID": 6,
+   "PIN": "11-3-101",
+   "Sale_Date": 233539200000,
+   "Sale_Price": 4000
+  },
+  {
+   "Deed_Book": "208",
+   "Deed_Page": "0673",
+   "Grantor": "TESTOWNER CC9FFD",
+   "Instrument": " ",
+   "OBJECTID": 8,
+   "PIN": "8-1-39",
+   "Sale_Date": 831340800000,
+   "Sale_Price": 30000
+  },
+  {
+   "Deed_Book": "59",
+   "Deed_Page": "209",
+   "Grantor": "TESTOWNER BA35A9",
+   "Instrument": " ",
+   "OBJECTID": 9,
+   "PIN": "14-4-48",
+   "Sale_Date": -1348531200000,
+   "Sale_Price": 1
+  },
+  {
+   "Deed_Book": "257",
+   "Deed_Page": "0098",
+   "Grantor": "TESTOWNER BD5AC6",
+   "Instrument": " ",
+   "OBJECTID": 10,
+   "PIN": "7-2-96",
+   "Sale_Date": 943228800000,
+   "Sale_Price": 16000
+  },
+  {
+   "Deed_Book": "167",
+   "Deed_Page": "0407",
+   "Grantor": "TESTOWNER 5EFC7C",
+   "Instrument": " ",
+   "OBJECTID": 11,
+   "PIN": "8-1-336",
+   "Sale_Date": 716083200000,
+   "Sale_Price": 16000
+  },
+  {
+   "Deed_Book": "314",
+   "Deed_Page": "710",
+   "Grantor": "TESTOWNER 4AD182",
+   "Instrument": " ",
+   "OBJECTID": 13,
+   "PIN": "7-2-97",
+   "Sale_Date": 1051747200000,
+   "Sale_Price": 1
+  },
+  {
+   "Deed_Book": "0",
+   "Deed_Page": "0",
+   "Grantor": "TESTOWNER F35E8C",
+   "Instrument": "201802843",
+   "OBJECTID": 14,
+   "PIN": "8-1-40",
+   "Sale_Date": 1533168000000,
+   "Sale_Price": 175000
+  },
+  {
+   "Deed_Book": "0",
+   "Deed_Page": "0",
+   "Grantor": "TESTOWNER D12981",
+   "Instrument": "201702292",
+   "OBJECTID": 15,
+   "PIN": "8-1-331",
+   "Sale_Date": 1499212800000,
+   "Sale_Price": 22500
+  },
+  {
+   "Deed_Book": "0",
+   "Deed_Page": "0",
+   "Grantor": "TESTOWNER 245181",
+   "Instrument": "201704645",
+   "OBJECTID": 16,
+   "PIN": "7-2-29",
+   "Sale_Date": 1513900800000,
+   "Sale_Price": 1
+  },
+  {
+   "Deed_Book": "0",
+   "Deed_Page": "0",
+   "Grantor": "TESTOWNER 245181",
+   "Instrument": "201704645",
+   "OBJECTID": 17,
+   "PIN": "7-2-30",
+   "Sale_Date": 1513900800000,
+   "Sale_Price": 1
+  },
+  {
+   "Deed_Book": "108",
+   "Deed_Page": "171",
+   "Grantor": "TESTOWNER 2964DF",
+   "Instrument": " ",
+   "OBJECTID": 18,
+   "PIN": "3-10B-190",
+   "Sale_Date": 7171200000,
+   "Sale_Price": 1
+  },
+  {
+   "Deed_Book": "0",
+   "Deed_Page": "0",
+   "Grantor": "TESTOWNER 659FCF",
+   "Instrument": "202100943",
+   "OBJECTID": 19,
+   "PIN": "15-3A-40",
+   "Sale_Date": 1615161600000,
+   "Sale_Price": 157000
+  },
+  {
+   "Deed_Book": "172",
+   "Deed_Page": "0733",
+   "Grantor": "TESTOWNER E854B3",
+   "Instrument": " ",
+   "OBJECTID": 20,
+   "PIN": "8-1-346",
+   "Sale_Date": 730598400000,
+   "Sale_Price": 28000
+  },
+  {
+   "Deed_Book": "141",
+   "Deed_Page": "652",
+   "Grantor": "TESTOWNER 25C1BA",
+   "Instrument": " ",
+   "OBJECTID": 21,
+   "PIN": "8-1-142",
+   "Sale_Date": 578275200000,
+   "Sale_Price": 1
+  },
+  {
+   "Deed_Book": "395",
+   "Deed_Page": "1067",
+   "Grantor": "TESTOWNER 3E775C",
+   "Instrument": " ",
+   "OBJECTID": 22,
+   "PIN": "8-1-141",
+   "Sale_Date": 1186099200000,
+   "Sale_Price": 55000
+  },
+  {
+   "Deed_Book": "0",
+   "Deed_Page": "0",
+   "Grantor": "TESTOWNER F3D11D",
+   "Instrument": "201500488",
+   "OBJECTID": 23,
+   "PIN": "8-1-344",
+   "Sale_Date": 1423699200000,
+   "Sale_Price": 31000
+  },
+  {
+   "Deed_Book": "2010",
+   "Deed_Page": "347",
+   "Grantor": "TESTOWNER 4C97E7",
+   "Instrument": " ",
+   "OBJECTID": 24,
+   "PIN": "8-1-334",
+   "Sale_Date": 1265328000000,
+   "Sale_Price": 50000
+  },
+  {
+   "Deed_Book": "0",
+   "Deed_Page": "0",
+   "Grantor": "TESTOWNER 6F7C13",
+   "Instrument": "202102346",
+   "OBJECTID": 25,
+   "PIN": "8-1-140",
+   "Sale_Date": 1622160000000,
+   "Sale_Price": 70000
+  },
+  {
+   "Deed_Book": "2010",
+   "Deed_Page": "1570",
+   "Grantor": "TESTOWNER 081189",
+   "Instrument": " ",
+   "OBJECTID": 26,
+   "PIN": "9-16A-4",
+   "Sale_Date": 1278374400000,
+   "Sale_Price": 2400
+  },
+  {
+   "Deed_Book": " ",
+   "Deed_Page": " ",
+   "Grantor": "TESTOWNER 0E8DFF",
+   "Instrument": "202400109",
+   "OBJECTID": 27,
+   "PIN": "11-3-130",
+   "Sale_Date": 1704844800000,
+   "Sale_Price": 100000
+  }
+ ],
+ "where": "(Sale_Date >= DATE '1901-01-01' AND Sale_Date <= CURRENT_TIMESTAMP)"
+}

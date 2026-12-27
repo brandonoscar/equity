@@ -1,0 +1,28 @@
+source_id: oh.wayne.last_sale
+state: OH
+county_fips: "39169"
+# Wayne County OH parcel layer (the layer oh.wayne.parcels reads; 57,808 rows, 4,001 with
+# PPSaleDate on 2026-12-23): each parcel's latest sale as the layer carries it. Only sales since
+# late December 2023 are published (the auditor's recent-sales columns). No seller or buyer is
+# published. One DEED instrument per parcel and sale date, no parties, the price as consideration
+# (0 or blank = none), linked to 39169-<Parcel>: the oh.wayne.parcels key. Read whole in one
+# pass.
+api: arcgis
+layer_url: https://services6.arcgis.com/WiOy9S7NUTWyXUe4/arcgis/rest/services/WayneCo_Parcels/FeatureServer/0
+where: "PPSaleDate >= DATE '1901-01-01' AND PPSaleDate <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, Parcel, PPSaleDate, PPAmount]
+date_field: PPSaleDate
+single_partition: true
+uid: [Parcel, PPSaleDate]
+doc_type: DEED
+doc_type_raw: Wayne County OH assessor last sale
+consideration: PPAmount
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: Parcel, county_fips: "39169"}   # = oh.wayne.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=dc3bb013f89c4231ad6ccb9b2c27a10b
+  summary: "Wayne County, Ohio - GIS ArcGIS Online org (urlKey WayneCountyGIS; 'The mission of the Wayne County Auditor's Office GIS staff ...') item 'WayneCo Parcels' ('Wayne County Ohio Parcel Data updated weekly'), public hosted feature service, no login, token or fee; data last edited 2026-10-26. The item has no licenseInfo, accessInformation or description (read 2026-11-24); no use restriction found. services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-11-24
+  robots_checked_on: 2026-11-24
+  cost_model: free

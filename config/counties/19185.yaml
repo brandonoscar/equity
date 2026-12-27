@@ -1,0 +1,27 @@
+source_id: ia.wayne.parcels
+state: IA
+# Wayne County (IA) parcels as published by the City of Corydon, the county seat (item 'Wayne Co Parcels
+# Layer w Pop Ups', 'from County Assessor January 5, 2023'; 14,002 rows on 2026-12-23): deed holder,
+# mailing address and class. Owners are as of January 2023, not today. The layer has no property
+# address.
+layer_url: https://services5.arcgis.com/JzjHkPYdZx3hBL2l/arcgis/rest/services/WayneCoParcelsJan2023_view/FeatureServer/1
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "185"}
+fields:
+  parcel_id: pin             # '020A07300001'
+  owner1: DEEDHOLDER
+  mail_line1: MAILTO_ADD
+  mail_city: MAILTO_CIT
+  mail_state: MAILTO_STA
+  mail_zip: MAILTO_ZIP
+  land_use_desc: CLASS       # 'Ag Land'
+value_basis: "CURR_TOTAL and APPR_TOTAL are present, but the copy is from January 2023 and states no assessment year, so no values are mapped and no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=03077c8dcac447d7b8e0d453906e8d78
+  summary: "City of Corydon (IA) ArcGIS Online organization, public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

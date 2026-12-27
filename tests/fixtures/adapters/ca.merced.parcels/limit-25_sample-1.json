@@ -1,0 +1,558 @@
+{
+ "attributes": [
+  {
+   "AddressCit": "DOS PALOS",
+   "AddressSta": "CA",
+   "AddressStr": "7800 TEST ST",
+   "AddressZip": "936209736",
+   "AssesseeNa": "TESTOWNER FE754C",
+   "City": "LOS BANOS",
+   "CurrentD_1": 628905600000,
+   "CurrentDoc": "1990R8931661",
+   "FID": 1,
+   "FormattedS": "TESTOWNER 26EA01",
+   "LandUse1": "0707",
+   "LandUse1Te": "FARM/FARM",
+   "PARCEL_NO": "454-160-006",
+   "State": "CA"
+  },
+  {
+   "AddressCit": "DOS PALOS",
+   "AddressSta": "CA",
+   "AddressStr": "7800 TEST ST",
+   "AddressZip": "936209736",
+   "AssesseeNa": "TESTOWNER FE754C",
+   "City": "LOS BANOS",
+   "CurrentD_1": 628905600000,
+   "CurrentDoc": "1990R8931661",
+   "FID": 2,
+   "FormattedS": "TESTOWNER DCC59B",
+   "LandUse1": "0707",
+   "LandUse1Te": "FARM/FARM",
+   "PARCEL_NO": "454-160-005",
+   "State": "CA"
+  },
+  {
+   "AddressCit": "LOS BANOS",
+   "AddressSta": "CA",
+   "AddressStr": "5435 TEST ST",
+   "AddressZip": "93635-4810",
+   "AssesseeNa": "TESTOWNER 8FEF59 LLC",
+   "City": " ",
+   "CurrentD_1": 1453852800000,
+   "CurrentDoc": "2016R0002746",
+   "FID": 3,
+   "FormattedS": " ",
+   "LandUse1": "0707",
+   "LandUse1Te": "FARM/FARM",
+   "PARCEL_NO": "454-160-004",
+   "State": "CA"
+  },
+  {
+   "AddressCit": "LOS BANOS",
+   "AddressSta": "CA",
+   "AddressStr": "6384 TEST ST",
+   "AddressZip": "93635",
+   "AssesseeNa": "TESTOWNER 4F036C",
+   "City": "DOS PALOS",
+   "CurrentD_1": 1499817600000,
+   "CurrentDoc": "2017R0022165",
+   "FID": 4,
+   "FormattedS": "TESTOWNER 2AB8AB",
+   "LandUse1": "0707",
+   "LandUse1Te": "FARM/FARM",
+   "PARCEL_NO": "454-160-003",
+   "State": "CA"
+  },
+  {
+   "AddressCit": "DOS PALOS",
+   "AddressSta": "CA",
+   "AddressStr": "3269 TEST ST",
+   "AddressZip": "936209789",
+   "AssesseeNa": "TESTOWNER 51C06C",
+   "City": "DOS PALOS",
+   "CurrentD_1": 1142899200000,
+   "CurrentDoc": "2006R0020291",
+   "FID": 5,
+   "FormattedS": "TESTOWNER 939F15",
+   "LandUse1": "0707",
+   "LandUse1Te": "FARM/FARM",
+   "PARCEL_NO": "454-160-002",
+   "State": "CA"
+  },
+  {
+   "AddressCit": "ATWATER",
+   "AddressSta": "CA",
+   "AddressStr": "3455 TEST ST",
+   "AddressZip": "95301-9535",
+   "AssesseeNa": "TESTOWNER 934F56 INC",
+   "City": " ",
+   "CurrentD_1": 1645056000000,
+   "CurrentDoc": "2022R0007319",
+   "FID": 6,
+   "FormattedS": " ",
+   "LandUse1": "0707",
+   "LandUse1Te": "FARM/FARM",
+   "PARCEL_NO": "454-160-001",
+   "State": "CA"
+  },
+  {
+   "AddressCit": "LOS BANOS",
+   "AddressSta": "CA",
+   "AddressStr": "2838 TEST ST",
+   "AddressZip": "93635",
+   "AssesseeNa": "TESTOWNER CCC401",
+   "City": "LOS BANOS",
+   "CurrentD_1": 1136332800000,
+   "CurrentDoc": "2006R0000286",
+   "FID": 7,
+   "FormattedS": "TESTOWNER A255CD",
+   "LandUse1": "4343",
+   "LandUse1Te": "CONTRACT DUCK CLUB",
+   "PARCEL_NO": "454-150-018",
+   "State": "CA"
+  },
+  {
+   "AddressCit": "LOS BANOS",
+   "AddressSta": "CA",
+   "AddressStr": "5404 TEST ST",
+   "AddressZip": "93635",
+   "AssesseeNa": "TESTOWNER 22229A",
+   "City": " ",
+   "CurrentD_1": 1363737600000,
+   "CurrentDoc": "2013R0010381",
+   "FID": 8,
+   "FormattedS": " ",
+   "LandUse1": "4343",
+   "LandUse1Te": "CONTRACT DUCK CLUB",
+   "PARCEL_NO": "454-150-017",
+   "State": "CA"
+  },
+  {
+   "AddressCit": "REDWOOD CITY",
+   "AddressSta": "CA",
+   "AddressStr": "7933 TEST ST",
+   "AddressZip": "94062-1820",
+   "AssesseeNa": "TESTOWNER 49935D",
+   "City": " ",
+   "CurrentD_1": 1431648000000,
+   "CurrentDoc": "2015R0016210",
+   "FID": 9,
+   "FormattedS": " ",
+   "LandUse1": "4242",
+   "LandUse1Te": "NON-CONTRACT DUCK CLUB",
+   "PARCEL_NO": "454-150-016",
+   "State": "CA"
+  },
+  {
+   "AddressCit": "MERCED",
+   "AddressSta": "CA",
+   "AddressStr": "4227 TEST ST",
+   "AddressZip": "95341-8007",
+   "AssesseeNa": "TESTOWNER 32BC6C",
+   "City": " ",
+   "CurrentD_1": 1669766400000,
+   "CurrentDoc": "2022R0041527",
+   "FID": 10,
+   "FormattedS": " ",
+   "LandUse1": "4242",
+   "LandUse1Te": "NON-CONTRACT DUCK CLUB",
+   "PARCEL_NO": "454-150-015",
+   "State": "CA"
+  },
+  {
+   "AddressCit": "OMAHA",
+   "AddressSta": "NE",
+   "AddressStr": "3101 TEST ST",
+   "AddressZip": "681791640",
+   "AssesseeNa": "TESTOWNER 327AE2 CO",
+   "City": " ",
+   "CurrentD_1": 991267200000,
+   "CurrentDoc": "2002R0122608",
+   "FID": 11,
+   "FormattedS": " ",
+   "LandUse1": "1616",
+   "LandUse1Te": "UTILITY ROLL",
+   "PARCEL_NO": "454-150-014",
+   "State": "CA"
+  },
+  {
+   "AddressCit": "LOS BANOS",
+   "AddressSta": "CA",
+   "AddressStr": "8278 TEST ST",
+   "AddressZip": "936353819",
+   "AssesseeNa": "TESTOWNER 9FABFA",
+   "City": " ",
+   "CurrentD_1": null,
+   "CurrentDoc": " ",
+   "FID": 12,
+   "FormattedS": " ",
+   "LandUse1": "4343",
+   "LandUse1Te": "CONTRACT DUCK CLUB",
+   "PARCEL_NO": "454-150-013",
+   "State": "CA"
+  },
+  {
+   "AddressCit": "EAGLE",
+   "AddressSta": "ID",
+   "AddressStr": "7874 TEST ST",
+   "AddressZip": "836166588",
+   "AssesseeNa": "TESTOWNER 1AE2BD INC",
+   "City": " ",
+   "CurrentD_1": null,
+   "CurrentDoc": " ",
+   "FID": 13,
+   "FormattedS": " ",
+   "LandUse1": "4343",
+   "LandUse1Te": "CONTRACT DUCK CLUB",
+   "PARCEL_NO": "454-150-011",
+   "State": "CA"
+  },
+  {
+   "AddressCit": "TRACY",
+   "AddressSta": "CA",
+   "AddressStr": "7240 TEST ST",
+   "AddressZip": "953049335",
+   "AssesseeNa": "TESTOWNER 1C6D76 INC",
+   "City": "DOS PALOS",
+   "CurrentD_1": null,
+   "CurrentDoc": " ",
+   "FID": 14,
+   "FormattedS": "TESTOWNER 9E7FDF",
+   "LandUse1": "4343",
+   "LandUse1Te": "CONTRACT DUCK CLUB",
+   "PARCEL_NO": "454-150-010",
+   "State": "CA"
+  },
+  {
+   "AddressCit": "SAN JOSE",
+   "AddressSta": "CA",
+   "AddressStr": "2543 TEST ST",
+   "AddressZip": "95138-2212",
+   "AssesseeNa": "TESTOWNER 1F6680 LLC",
+   "City": " ",
+   "CurrentD_1": 1540252800000,
+   "CurrentDoc": "2018R0032738",
+   "FID": 15,
+   "FormattedS": " ",
+   "LandUse1": "4242",
+   "LandUse1Te": "NON-CONTRACT DUCK CLUB",
+   "PARCEL_NO": "454-150-009",
+   "State": "CA"
+  },
+  {
+   "AddressCit": "GILROY",
+   "AddressSta": "CA",
+   "AddressStr": "648 TEST ST",
+   "AddressZip": "950205514",
+   "AssesseeNa": "TESTOWNER BA43EF CO",
+   "City": " ",
+   "CurrentD_1": null,
+   "CurrentDoc": " ",
+   "FID": 16,
+   "FormattedS": " ",
+   "LandUse1": "0909",
+   "LandUse1Te": "GRAZING/GRAZING",
+   "PARCEL_NO": "454-150-008",
+   "State": "CA"
+  },
+  {
+   "AddressCit": "SAN JOSE",
+   "AddressSta": "CA",
+   "AddressStr": "1559 TEST ST",
+   "AddressZip": "95123",
+   "AssesseeNa": "TESTOWNER C6B4C6",
+   "City": " ",
+   "CurrentD_1": 1568073600000,
+   "CurrentDoc": "2019R0028457",
+   "FID": 17,
+   "FormattedS": " ",
+   "LandUse1": "4242",
+   "LandUse1Te": "NON-CONTRACT DUCK CLUB",
+   "PARCEL_NO": "454-150-007",
+   "State": "CA"
+  },
+  {
+   "AddressCit": "LOS BANOS",
+   "AddressSta": "CA",
+   "AddressStr": "8752 TEST ST",
+   "AddressZip": "93635",
+   "AssesseeNa": "TESTOWNER 538DA3",
+   "City": " ",
+   "CurrentD_1": 1329782400000,
+   "CurrentDoc": "2012R0005738",
+   "FID": 18,
+   "FormattedS": " ",
+   "LandUse1": "4343",
+   "LandUse1Te": "CONTRACT DUCK CLUB",
+   "PARCEL_NO": "454-150-006",
+   "State": "CA"
+  },
+  {
+   "AddressCit": "SAN JOSE",
+   "AddressSta": "CA",
+   "AddressStr": "1559 TEST ST",
+   "AddressZip": "95123",
+   "AssesseeNa": "TESTOWNER C6B4C6",
+   "City": " ",
+   "CurrentD_1": 1568073600000,
+   "CurrentDoc": "2019R0028457",
+   "FID": 19,
+   "FormattedS": " ",
+   "LandUse1": "4242",
+   "LandUse1Te": "NON-CONTRACT DUCK CLUB",
+   "PARCEL_NO": "454-150-005",
+   "State": "CA"
+  },
+  {
+   "AddressCit": "MODESTO",
+   "AddressSta": "CA",
+   "AddressStr": "919 TEST ST",
+   "AddressZip": "95351-4879",
+   "AssesseeNa": "TESTOWNER 2934F4",
+   "City": "DOS PALOS",
+   "CurrentD_1": 1599609600000,
+   "CurrentDoc": "2020R0031660",
+   "FID": 20,
+   "FormattedS": "TESTOWNER 8A9C4A",
+   "LandUse1": "4242",
+   "LandUse1Te": "NON-CONTRACT DUCK CLUB",
+   "PARCEL_NO": "454-150-004",
+   "State": "CA"
+  },
+  {
+   "AddressCit": "MODESTO",
+   "AddressSta": "CA",
+   "AddressStr": "919 TEST ST",
+   "AddressZip": "95351",
+   "AssesseeNa": "TESTOWNER CE088B LLC",
+   "City": " ",
+   "CurrentD_1": 1416182400000,
+   "CurrentDoc": "2014R0035978",
+   "FID": 21,
+   "FormattedS": " ",
+   "LandUse1": "4242",
+   "LandUse1Te": "NON-CONTRACT DUCK CLUB",
+   "PARCEL_NO": "454-150-003",
+   "State": "CA"
+  },
+  {
+   "AddressCit": "LOS BANOS",
+   "AddressSta": "CA",
+   "AddressStr": "8697 TEST ST",
+   "AddressZip": "936359417",
+   "AssesseeNa": "TESTOWNER 9C4E13 INC",
+   "City": " ",
+   "CurrentD_1": 1547683200000,
+   "CurrentDoc": "2019R0001668",
+   "FID": 22,
+   "FormattedS": " ",
+   "LandUse1": "4343",
+   "LandUse1Te": "CONTRACT DUCK CLUB",
+   "PARCEL_NO": "454-150-002",
+   "State": "CA"
+  },
+  {
+   "AddressCit": "HOLLISTER",
+   "AddressSta": "CA",
+   "AddressStr": "1055 TEST ST",
+   "AddressZip": "950239657",
+   "AssesseeNa": "TESTOWNER C87D8A INC",
+   "City": "LOS BANOS",
+   "CurrentD_1": null,
+   "CurrentDoc": " ",
+   "FID": 23,
+   "FormattedS": "TESTOWNER 59FBEA",
+   "LandUse1": "4242",
+   "LandUse1Te": "NON-CONTRACT DUCK CLUB",
+   "PARCEL_NO": "454-150-001",
+   "State": "CA"
+  },
+  {
+   "AddressCit": "LOS BANOS",
+   "AddressSta": "CA",
+   "AddressStr": "8637 TEST ST",
+   "AddressZip": "93635-4713",
+   "AssesseeNa": "TESTOWNER 45F2E0 LLC",
+   "City": " ",
+   "CurrentD_1": 1419206400000,
+   "CurrentDoc": "2014R0041084",
+   "FID": 24,
+   "FormattedS": " ",
+   "LandUse1": "0707",
+   "LandUse1Te": "FARM/FARM",
+   "PARCEL_NO": "454-140-026",
+   "State": "CA"
+  },
+  {
+   "AddressCit": "LOS BANOS",
+   "AddressSta": "CA",
+   "AddressStr": "6492 TEST ST",
+   "AddressZip": "936359655",
+   "AssesseeNa": "TESTOWNER 5E87D4",
+   "City": " ",
+   "CurrentD_1": 1419206400000,
+   "CurrentDoc": "2014R0041081",
+   "FID": 25,
+   "FormattedS": " ",
+   "LandUse1": "0707",
+   "LandUse1Te": "FARM/FARM",
+   "PARCEL_NO": "454-140-025",
+   "State": "CA"
+  }
+ ],
+ "layer": "https://services6.arcgis.com/r3g6ysNsK8V5Pvm6/arcgis/rest/services/TylerEPLWebService/FeatureServer/4",
+ "shapes": [
+  {
+   "centroid": [
+    -120.7098314,
+    37.0395899
+   ]
+  },
+  {
+   "centroid": [
+    -120.7137935,
+    37.0380845
+   ]
+  },
+  {
+   "centroid": [
+    -120.7214563,
+    37.0384404
+   ]
+  },
+  {
+   "centroid": [
+    -120.7220058,
+    37.0361786
+   ]
+  },
+  {
+   "centroid": [
+    -120.7290956,
+    37.0374654
+   ]
+  },
+  {
+   "centroid": [
+    -120.7287689,
+    37.0396587
+   ]
+  },
+  {
+   "centroid": [
+    -120.7561672,
+    37.0161849
+   ]
+  },
+  {
+   "centroid": [
+    -120.7345034,
+    37.015173
+   ]
+  },
+  {
+   "centroid": [
+    -120.7311741,
+    37.0206775
+   ]
+  },
+  {
+   "centroid": [
+    -120.7320925,
+    37.0239015
+   ]
+  },
+  {
+   "centroid": [
+    -120.7544115,
+    37.0164613
+   ]
+  },
+  {
+   "centroid": [
+    -120.7454667,
+    37.0219193
+   ]
+  },
+  {
+   "centroid": [
+    -120.7164168,
+    37.0149629
+   ]
+  },
+  {
+   "centroid": [
+    -120.717703,
+    37.022311
+   ]
+  },
+  {
+   "centroid": [
+    -120.7171715,
+    37.0303726
+   ]
+  },
+  {
+   "centroid": [
+    -120.7290879,
+    37.0311754
+   ]
+  },
+  {
+   "centroid": [
+    -120.7347111,
+    37.0353685
+   ]
+  },
+  {
+   "centroid": [
+    -120.7344309,
+    37.0393203
+   ]
+  },
+  {
+   "centroid": [
+    -120.7381542,
+    37.0399264
+   ]
+  },
+  {
+   "centroid": [
+    -120.7393158,
+    37.0404433
+   ]
+  },
+  {
+   "centroid": [
+    -120.7393948,
+    37.0317603
+   ]
+  },
+  {
+   "centroid": [
+    -120.7599393,
+    37.0239088
+   ]
+  },
+  {
+   "centroid": [
+    -120.753843,
+    37.0339114
+   ]
+  },
+  {
+   "centroid": [
+    -120.8010046,
+    37.0266405
+   ]
+  },
+  {
+   "centroid": [
+    -120.8055224,
+    37.0267176
+   ]
+  }
+ ],
+ "where": "1=1"
+}

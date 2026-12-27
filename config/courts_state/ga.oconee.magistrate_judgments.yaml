@@ -1,0 +1,28 @@
+# Oconee County GA magistrate court (Watkinsville): judgments on civil claims, from the
+# county's CM Web Search. Read by src/equity/adapters/ga_dougherty_magistrate.py.
+source_id: ga.oconee.magistrate_judgments
+fips: "13219"
+court_id: ga.magistrate.oconee
+base_url: https://oconeecountyga.com/CourtsCMWS/CMWebSearch/
+home_url: https://oconeecountyga.com/CourtsCMWS/Account/ContinueAsGuest  # the login page's guest button
+health_case: MGCC2025000200
+prefix: MGCC  # MG magistrate court, CC civil claims
+# Of 44 claims filed 2017 to 2026 and sampled on 2026-12-23, 3 had a DEFAULT JUDGMENT entry (2017,
+# 2023, 2025). Most say DISPOSITION, which does not say who won.
+load_from_year: 2017
+block: 100       # case numbers per part
+max_number: 500  # the highest number sampled with a docket is 300 (2017)
+stop_after: 25   # numbers in a row without a docket: past the year's last case
+judgment_codes:
+  DJ: {type: default, entry_method: default}  # DEFAULT JUDGMENT
+  CJ: {type: consent, entry_method: consent}  # CONSENT JUDGMENT
+  JMT: {type: other, entry_method: unknown}   # JUDGMENT: who won is not stated, so nobody is
+  JUD: {type: other, entry_method: unknown}   # JUDGMENT  loaded as owing or owed
+paid_codes: [SAT]                    # SATISFACTION OF JUDGMENT: a 'satisfied' event
+writ_codes: [FIF, FI, FIFA, FREQ]    # FI FA, FI FA ISSUED, FIFA, FIFA REQUEST: counted when no judgment is named
+terms:
+  url: https://oconeecountyga.com/CourtsCMWS/Account/ContinueAsGuest
+  summary: "Oconee County Public Records' court case search (Tyler CM Web Search), opened with the login page's Continue as Guest button (no account). The disclaimer presents the site as a service to the public, gives no warranty of accuracy, and asks anyone who does not accept it to exit. No CAPTCHA or fee; no clause on automated access, copying or reuse; the vendor's privacy notice was not opened (read 2026-12-23). robots.txt answers 404."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

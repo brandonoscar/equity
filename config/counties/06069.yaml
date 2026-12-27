@@ -1,0 +1,27 @@
+source_id: ca.sanbenito.parcels
+state: CA
+# San Benito County (CA) 'Parcels Open Data' (ArcGIS Online user SanBenitoCounty, org 'San
+# Benito County'; 26,169 rows on 2026-12-22, data edited 2026-12-21): Assessor parcel id, situs
+# address, use code and planning overlays. NO owner names or values. Found through the ArcGIS
+# Online pointer item 'Parcels - CA - San Benito County' (owner GDITAdmin), which links this
+# service.
+layer_url: https://services2.arcgis.com/NjMFCzThTMQy3AJa/ArcGIS/rest/services/Open_Data_Parcels/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "069"}
+fields:
+  parcel_id: APN         # '0222100470' (10 digits; AltAPN '022-210-047' is the dashed form)
+  situs_line1: Situs1    # '75 <street>' (filled on 25,145 rows); Situs2 ('<city> CA 95075' in
+                         # one string) is not mapped
+  situs_state: {const: CA}
+  land_use_code: UseCode
+  zoning: CountyZone
+value_basis: "The layer has no owner, value or roll-year fields, so no owner or assessment facts are emitted. CurrentDoc ('2017R0011925', the current recorded document number) has no date in the layer and is not mapped; TRA, Taxability, the hazard overlays and the assessor map link are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=7a13c04b751c49df9d5fc86475ed3e55
+  summary: "San Benito County ArcGIS Online org (user SanBenitoCounty) public hosted feature service 'Parcels Open Data', free, no login, token or fee; item modified 2026-08-17. licenseInfo (read 2026-12-22) is a disclaimer only: no warranty as to accuracy, timeliness or completeness, no liability for decisions made on the data, and 'In using the digital map layers and tabular data, the user further agrees to indemnify, defend, and hold harmless the County of San Benito'. No resale, redistribution, commercial-use or mailing-list clause. services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

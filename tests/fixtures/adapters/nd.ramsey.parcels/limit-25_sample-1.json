@@ -1,0 +1,483 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "Owner2Name": "",
+   "OwnerCity": "LAWTON",
+   "OwnerMailingAddress": "5566 TEST ST",
+   "OwnerName": "TESTOWNER 9895C6",
+   "OwnerState": "ND",
+   "OwnerZip": 58345,
+   "ParcelID": "26-0000-07161-000",
+   "PrimaryParcelUse": "Agricultural",
+   "TaxRollYear": 2026,
+   "TotalValue": 103200
+  },
+  {
+   "OBJECTID": 2,
+   "Owner2Name": "",
+   "OwnerCity": "",
+   "OwnerMailingAddress": "",
+   "OwnerName": "TESTOWNER 36BD27",
+   "OwnerState": "",
+   "OwnerZip": 0,
+   "ParcelID": "09-0000-03921-001",
+   "PrimaryParcelUse": "",
+   "TaxRollYear": 2026,
+   "TotalValue": 0
+  },
+  {
+   "OBJECTID": 3,
+   "Owner2Name": "",
+   "OwnerCity": "LAWTON",
+   "OwnerMailingAddress": "5566 TEST ST",
+   "OwnerName": "TESTOWNER 9895C6",
+   "OwnerState": "ND",
+   "OwnerZip": 58345,
+   "ParcelID": "26-0000-07160-000",
+   "PrimaryParcelUse": "Agricultural",
+   "TaxRollYear": 2026,
+   "TotalValue": 100800
+  },
+  {
+   "OBJECTID": 4,
+   "Owner2Name": "",
+   "OwnerCity": "BISMARCK",
+   "OwnerMailingAddress": "3868 TEST ST",
+   "OwnerName": "TESTOWNER 2329F0",
+   "OwnerState": "ND",
+   "OwnerZip": 58503,
+   "ParcelID": "20-0000-06216-000",
+   "PrimaryParcelUse": "Agricultural",
+   "TaxRollYear": 2026,
+   "TotalValue": 22500
+  },
+  {
+   "OBJECTID": 5,
+   "Owner2Name": "",
+   "OwnerCity": "FARGO",
+   "OwnerMailingAddress": "5816 TEST ST",
+   "OwnerName": "TESTOWNER 84402A",
+   "OwnerState": "ND",
+   "OwnerZip": 58104,
+   "ParcelID": "08-0000-03887-000",
+   "PrimaryParcelUse": "Commerical",
+   "TaxRollYear": 2026,
+   "TotalValue": 7500
+  },
+  {
+   "OBJECTID": 6,
+   "Owner2Name": "",
+   "OwnerCity": "PUYALLUP",
+   "OwnerMailingAddress": "1476 TEST ST",
+   "OwnerName": "TESTOWNER BBA12B",
+   "OwnerState": "WA",
+   "OwnerZip": 98373,
+   "ParcelID": "26-0000-07157-000",
+   "PrimaryParcelUse": "Agricultural",
+   "TaxRollYear": 2026,
+   "TotalValue": 120000
+  },
+  {
+   "OBJECTID": 7,
+   "Owner2Name": "",
+   "OwnerCity": "LAWTON",
+   "OwnerMailingAddress": "5858 TEST ST",
+   "OwnerName": "TESTOWNER D6B250",
+   "OwnerState": "ND",
+   "OwnerZip": 58345,
+   "ParcelID": "26-0000-07156-000",
+   "PrimaryParcelUse": "Agricultural",
+   "TaxRollYear": 2026,
+   "TotalValue": 78200
+  },
+  {
+   "OBJECTID": 8,
+   "Owner2Name": "",
+   "OwnerCity": "LAWTON",
+   "OwnerMailingAddress": "7940 TEST ST",
+   "OwnerName": "TESTOWNER D5133E",
+   "OwnerState": "ND",
+   "OwnerZip": 58345,
+   "ParcelID": "26-0000-07153-000",
+   "PrimaryParcelUse": "Agricultural",
+   "TaxRollYear": 2026,
+   "TotalValue": 116200
+  },
+  {
+   "OBJECTID": 9,
+   "Owner2Name": "",
+   "OwnerCity": "LAWTON",
+   "OwnerMailingAddress": "5944 TEST ST",
+   "OwnerName": "TESTOWNER 92FC09",
+   "OwnerState": "ND",
+   "OwnerZip": 58345,
+   "ParcelID": "26-0000-07152-000",
+   "PrimaryParcelUse": "Agricultural",
+   "TaxRollYear": 2026,
+   "TotalValue": 124300
+  },
+  {
+   "OBJECTID": 10,
+   "Owner2Name": "",
+   "OwnerCity": "GRAND FORKS",
+   "OwnerMailingAddress": "7171 TEST ST",
+   "OwnerName": "TESTOWNER 983E4A",
+   "OwnerState": "ND",
+   "OwnerZip": 58201,
+   "ParcelID": "08-0000-03897-002",
+   "PrimaryParcelUse": "Agricultural",
+   "TaxRollYear": 2026,
+   "TotalValue": 100
+  },
+  {
+   "OBJECTID": 11,
+   "Owner2Name": "",
+   "OwnerCity": "LAWTON",
+   "OwnerMailingAddress": "5944 TEST ST",
+   "OwnerName": "TESTOWNER 92FC09",
+   "OwnerState": "ND",
+   "OwnerZip": 58345,
+   "ParcelID": "26-0000-07149-000",
+   "PrimaryParcelUse": "Agricultural",
+   "TaxRollYear": 2026,
+   "TotalValue": 117600
+  },
+  {
+   "OBJECTID": 12,
+   "Owner2Name": "",
+   "OwnerCity": "LAWTON",
+   "OwnerMailingAddress": "5944 TEST ST",
+   "OwnerName": "TESTOWNER 92FC09",
+   "OwnerState": "ND",
+   "OwnerZip": 58345,
+   "ParcelID": "26-0000-07148-000",
+   "PrimaryParcelUse": "Agricultural",
+   "TaxRollYear": 2026,
+   "TotalValue": 107400
+  },
+  {
+   "OBJECTID": 13,
+   "Owner2Name": "",
+   "OwnerCity": "DEVILS LAKE",
+   "OwnerMailingAddress": "2849 TEST ST",
+   "OwnerName": "TESTOWNER CEA29A",
+   "OwnerState": "ND",
+   "OwnerZip": 58301,
+   "ParcelID": "07-4010-03702-000",
+   "PrimaryParcelUse": "Commerical",
+   "TaxRollYear": 2026,
+   "TotalValue": 1400
+  },
+  {
+   "OBJECTID": 14,
+   "Owner2Name": "",
+   "OwnerCity": "CHURCHS FERRY",
+   "OwnerMailingAddress": "7993 TEST ST",
+   "OwnerName": "TESTOWNER C60DAA",
+   "OwnerState": "ND",
+   "OwnerZip": 58325,
+   "ParcelID": "16-0000-05649-000",
+   "PrimaryParcelUse": "Agricultural",
+   "TaxRollYear": 2026,
+   "TotalValue": 21400
+  },
+  {
+   "OBJECTID": 15,
+   "Owner2Name": "",
+   "OwnerCity": "WEBSTER",
+   "OwnerMailingAddress": "2700 TEST ST",
+   "OwnerName": "TESTOWNER 4E9222",
+   "OwnerState": "ND",
+   "OwnerZip": 58382,
+   "ParcelID": "07-4010-03703-000",
+   "PrimaryParcelUse": "Commerical",
+   "TaxRollYear": 2026,
+   "TotalValue": 1100
+  },
+  {
+   "OBJECTID": 16,
+   "Owner2Name": "",
+   "OwnerCity": "BALFOUR",
+   "OwnerMailingAddress": "8403 TEST ST",
+   "OwnerName": "TESTOWNER EDFFEA",
+   "OwnerState": "ND",
+   "OwnerZip": 58712,
+   "ParcelID": "07-4010-03704-000",
+   "PrimaryParcelUse": "Commerical",
+   "TaxRollYear": 2026,
+   "TotalValue": 500
+  },
+  {
+   "OBJECTID": 17,
+   "Owner2Name": "",
+   "OwnerCity": "DEVILS LAKE",
+   "OwnerMailingAddress": "2028 TEST ST",
+   "OwnerName": "TESTOWNER 342751",
+   "OwnerState": "ND",
+   "OwnerZip": 58301,
+   "ParcelID": "07-4010-03696-001",
+   "PrimaryParcelUse": "Commerical",
+   "TaxRollYear": 2026,
+   "TotalValue": 900
+  },
+  {
+   "OBJECTID": 18,
+   "Owner2Name": "",
+   "OwnerCity": "DEVILS LAKE",
+   "OwnerMailingAddress": "245 TEST ST",
+   "OwnerName": "TESTOWNER 2B7AAA",
+   "OwnerState": "ND",
+   "OwnerZip": 58301,
+   "ParcelID": "07-4010-03697-000",
+   "PrimaryParcelUse": "Commerical",
+   "TaxRollYear": 2026,
+   "TotalValue": 800
+  },
+  {
+   "OBJECTID": 19,
+   "Owner2Name": "",
+   "OwnerCity": "DEVILS LAKE",
+   "OwnerMailingAddress": "245 TEST ST",
+   "OwnerName": "TESTOWNER 2B7AAA",
+   "OwnerState": "ND",
+   "OwnerZip": 58301,
+   "ParcelID": "07-4010-03698-000",
+   "PrimaryParcelUse": "Commerical",
+   "TaxRollYear": 2026,
+   "TotalValue": 400
+  },
+  {
+   "OBJECTID": 20,
+   "Owner2Name": "",
+   "OwnerCity": "WEBSTER",
+   "OwnerMailingAddress": "5933 TEST ST",
+   "OwnerName": "TESTOWNER 64169A",
+   "OwnerState": "ND",
+   "OwnerZip": 58382,
+   "ParcelID": "07-0000-03512-000",
+   "PrimaryParcelUse": "Agricultural",
+   "TaxRollYear": 2026,
+   "TotalValue": 96800
+  },
+  {
+   "OBJECTID": 21,
+   "Owner2Name": "",
+   "OwnerCity": "DEVILS LAKE",
+   "OwnerMailingAddress": "245 TEST ST",
+   "OwnerName": "TESTOWNER 2B7AAA",
+   "OwnerState": "ND",
+   "OwnerZip": 58301,
+   "ParcelID": "07-4010-03680-000",
+   "PrimaryParcelUse": "Commerical",
+   "TaxRollYear": 2026,
+   "TotalValue": 34800
+  },
+  {
+   "OBJECTID": 22,
+   "Owner2Name": "",
+   "OwnerCity": "DEVILS LAKE",
+   "OwnerMailingAddress": "245 TEST ST",
+   "OwnerName": "TESTOWNER 2B7AAA",
+   "OwnerState": "ND",
+   "OwnerZip": 58301,
+   "ParcelID": "07-4010-03681-000",
+   "PrimaryParcelUse": "Commerical",
+   "TaxRollYear": 2026,
+   "TotalValue": 1300
+  },
+  {
+   "OBJECTID": 23,
+   "Owner2Name": "",
+   "OwnerCity": "DEVILS LAKE",
+   "OwnerMailingAddress": "245 TEST ST",
+   "OwnerName": "TESTOWNER 2B7AAA",
+   "OwnerState": "ND",
+   "OwnerZip": 58301,
+   "ParcelID": "07-4010-03682-000",
+   "PrimaryParcelUse": "Residential",
+   "TaxRollYear": 2026,
+   "TotalValue": 28400
+  },
+  {
+   "OBJECTID": 24,
+   "Owner2Name": "",
+   "OwnerCity": "DEVILS LAKE",
+   "OwnerMailingAddress": "245 TEST ST",
+   "OwnerName": "TESTOWNER 2B7AAA",
+   "OwnerState": "ND",
+   "OwnerZip": 58301,
+   "ParcelID": "07-4010-03683-000",
+   "PrimaryParcelUse": "Commerical",
+   "TaxRollYear": 2026,
+   "TotalValue": 1300
+  },
+  {
+   "OBJECTID": 25,
+   "Owner2Name": "",
+   "OwnerCity": "DEVILS LAKE",
+   "OwnerMailingAddress": "245 TEST ST",
+   "OwnerName": "TESTOWNER 2B7AAA",
+   "OwnerState": "ND",
+   "OwnerZip": 58301,
+   "ParcelID": "07-4010-03684-002",
+   "PrimaryParcelUse": "Commerical",
+   "TaxRollYear": 2026,
+   "TotalValue": 1300
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_RamseyND/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -98.5250224,
+    48.2708866
+   ]
+  },
+  {
+   "centroid": [
+    -99.0110369,
+    48.2782484
+   ]
+  },
+  {
+   "centroid": [
+    -98.5141278,
+    48.2708737
+   ]
+  },
+  {
+   "centroid": [
+    -98.3222478,
+    48.2693374
+   ]
+  },
+  {
+   "centroid": [
+    -99.056546,
+    48.2823379
+   ]
+  },
+  {
+   "centroid": [
+    -98.5032857,
+    48.2708606
+   ]
+  },
+  {
+   "centroid": [
+    -98.4924434,
+    48.2708589
+   ]
+  },
+  {
+   "centroid": [
+    -98.4816191,
+    48.2708232
+   ]
+  },
+  {
+   "centroid": [
+    -98.4707431,
+    48.2708012
+   ]
+  },
+  {
+   "centroid": [
+    -99.0067417,
+    48.2823158
+   ]
+  },
+  {
+   "centroid": [
+    -98.4599305,
+    48.2708105
+   ]
+  },
+  {
+   "centroid": [
+    -98.449094,
+    48.2708036
+   ]
+  },
+  {
+   "centroid": [
+    -98.8804117,
+    48.2812025
+   ]
+  },
+  {
+   "centroid": [
+    -99.1974633,
+    48.2835755
+   ]
+  },
+  {
+   "centroid": [
+    -98.8798983,
+    48.2812024
+   ]
+  },
+  {
+   "centroid": [
+    -98.8795903,
+    48.2812023
+   ]
+  },
+  {
+   "centroid": [
+    -98.8788818,
+    48.2812022
+   ]
+  },
+  {
+   "centroid": [
+    -98.8783684,
+    48.2812021
+   ]
+  },
+  {
+   "centroid": [
+    -98.8781117,
+    48.281202
+   ]
+  },
+  {
+   "centroid": [
+    -98.9248157,
+    48.2783059
+   ]
+  },
+  {
+   "centroid": [
+    -98.87766,
+    48.2812019
+   ]
+  },
+  {
+   "centroid": [
+    -98.8775059,
+    48.2812018
+   ]
+  },
+  {
+   "centroid": [
+    -98.8774033,
+    48.2812018
+   ]
+  },
+  {
+   "centroid": [
+    -98.8773006,
+    48.2812018
+   ]
+  },
+  {
+   "centroid": [
+    -98.8771979,
+    48.2812018
+   ]
+  }
+ ],
+ "where": "1=1"
+}

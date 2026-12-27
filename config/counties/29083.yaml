@@ -1,0 +1,34 @@
+source_id: mo.henry.parcels
+state: MO
+# Henry County (MO) Assessor parcels as published on the county's public IntegrityGIS web map
+# (Geocortex Essentials site Henry_County_MO, hosted by Surveying And Mapping, LLC /
+# IntegrityGIS), layer 'Parcel Public' (16,583 rows on 2026-12-18). The layer is read through
+# Geocortex's public REST pass-through of the site's ArcGIS map service (the URL below), which
+# the public viewer itself uses; no login for this site. Mapped: parcel id, owner name, owner
+# mailing address, site address, values. CITY/STATE/ZIP are the owner's mailing city, state and
+# ZIP; SITUS_STRN is the site street (SITUS_CITY is blank).
+layer_url: https://henrygis.integritygis.com/Geocortex/Essentials/REST/sites/Henry_County_MO/map/mapservices/1/rest/services/x/MapServer/5
+order_by: OBJECTID
+location: rings             # MapServer layer (no returnCentroid): docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 10000; supportsPagination true
+min_interval_s: 2.0   # 53 MO counties share the IntegrityGIS servers
+county: {constant: "083"}
+fields:
+  parcel_id: PID
+  owner1: OWNER_NAME
+  mail_line1: MAILING_A1
+  mail_line2: MAILING_A2
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIP
+  situs_line1: SITUS_STRN
+  situs_state: {const: MO}
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  assessed_value: TOT_ASS
+value_basis: "TOT_ASS = total assessed value (Missouri: 19% residential, 12% agricultural, 32% commercial of appraised). No roll-year field, so it is recorded as observed on retrieval (tax_year: as_retrieved). Appraised amounts are split by class and land/improvement (TOTAL_RES, TOT_RLNDAP...) with no single total and are not mapped; DEED_BKPG and DATE_ACQ are not mapped."
+terms:
+  url: https://henrygis.integritygis.com/Geocortex/Essentials/REST/sites/Henry_County_MO
+  summary: "Henry County (MO) Assessor's public web map on IntegrityGIS / Surveying And Mapping (SAM), Geocortex site Henry_County_MO; public, no login, token or fee (guest access; sibling county sites on the same servers that require login answer 403 to guests and are not used). Map service copyrightText and description are empty; the site's public viewer configuration (read 2026-12-18) carries no licence, copyright, redistribution or commercial-use text, and a scan of every public viewer configuration on the IntegrityGIS servers (2026-12-18) found no no-reproduction, no-redistribution or consent-required clause. henrygis.integritygis.com/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

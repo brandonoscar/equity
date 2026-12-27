@@ -1,0 +1,508 @@
+{
+ "attributes": [
+  {
+   "ADDRESS": "5358 TEST ST",
+   "CITY": "DOUGLASVILLE",
+   "FID": 1,
+   "MAILADD2": "TESTOWNER 43147E",
+   "MAILADD3": " ",
+   "MCITY": "DOUGLASVILLE",
+   "MSTATE": "GA",
+   "MZIP": "30135",
+   "OWNER": "TESTOWNER 3845BD",
+   "PIN": "01330150144",
+   "ZIPCODE": "30135",
+   "ZONING_COD": "R-LD"
+  },
+  {
+   "ADDRESS": "4750 TEST ST",
+   "CITY": "DOUGLASVILLE",
+   "FID": 2,
+   "MAILADD2": " ",
+   "MAILADD3": " ",
+   "MCITY": "MORENO VALLEY",
+   "MSTATE": "CA",
+   "MZIP": "92551",
+   "OWNER": "TESTOWNER 16B3FF LLC",
+   "PIN": "01100150042",
+   "ZIPCODE": "30135",
+   "ZONING_COD": "R-LD"
+  },
+  {
+   "ADDRESS": "8866 TEST ST",
+   "CITY": "DOUGLASVILLE",
+   "FID": 3,
+   "MAILADD2": "TESTOWNER 2E5270",
+   "MAILADD3": " ",
+   "MCITY": "DOUGLASVILLE",
+   "MSTATE": "GA",
+   "MZIP": "30135",
+   "OWNER": "TESTOWNER 62B02A",
+   "PIN": "01330150013",
+   "ZIPCODE": "30135",
+   "ZONING_COD": "R-LD"
+  },
+  {
+   "ADDRESS": "6027 TEST ST",
+   "CITY": "DOUGLASVILLE",
+   "FID": 4,
+   "MAILADD2": "TESTOWNER 2F51C7",
+   "MAILADD3": " ",
+   "MCITY": "DOUGLASVILLE",
+   "MSTATE": "GA",
+   "MZIP": "30135",
+   "OWNER": "TESTOWNER E1E7A5",
+   "PIN": "01100150104",
+   "ZIPCODE": "30135",
+   "ZONING_COD": "R-LD"
+  },
+  {
+   "ADDRESS": "408 TEST ST",
+   "CITY": "DOUGLASVILLE",
+   "FID": 5,
+   "MAILADD2": "TESTOWNER 30C79E",
+   "MAILADD3": " ",
+   "MCITY": "DOUGLASVILLE",
+   "MSTATE": "GA",
+   "MZIP": "301356620",
+   "OWNER": "TESTOWNER 1E561C",
+   "PIN": "01100150205",
+   "ZIPCODE": "30135",
+   "ZONING_COD": "R-LD"
+  },
+  {
+   "ADDRESS": "2323 TEST ST",
+   "CITY": "DOUGLASVILLE",
+   "FID": 6,
+   "MAILADD2": "TESTOWNER 6193AA",
+   "MAILADD3": " ",
+   "MCITY": "DOUGLASVILLE",
+   "MSTATE": "GA",
+   "MZIP": "30135",
+   "OWNER": "TESTOWNER 3B7562",
+   "PIN": "01040150118",
+   "ZIPCODE": "30135",
+   "ZONING_COD": "R-LD"
+  },
+  {
+   "ADDRESS": "3699 TEST ST",
+   "CITY": "DOUGLASVILLE",
+   "FID": 7,
+   "MAILADD2": "TESTOWNER 07EABD",
+   "MAILADD3": " ",
+   "MCITY": "DOUGLASVILLE",
+   "MSTATE": "GA",
+   "MZIP": "30135",
+   "OWNER": "TESTOWNER ABB5CA",
+   "PIN": "01100150204",
+   "ZIPCODE": "30135",
+   "ZONING_COD": "R-LD"
+  },
+  {
+   "ADDRESS": "3041 TEST ST",
+   "CITY": "DOUGLASVILLE",
+   "FID": 8,
+   "MAILADD2": "TESTOWNER F5903B",
+   "MAILADD3": " ",
+   "MCITY": "DOUGLASVILLE",
+   "MSTATE": "GA",
+   "MZIP": "30135",
+   "OWNER": "TESTOWNER 2E2E4B",
+   "PIN": "01040150053",
+   "ZIPCODE": "30135",
+   "ZONING_COD": "R-LD"
+  },
+  {
+   "ADDRESS": "5002 TEST ST",
+   "CITY": "DOUGLASVILLE",
+   "FID": 9,
+   "MAILADD2": "TESTOWNER 5E268F",
+   "MAILADD3": " ",
+   "MCITY": "DOUGLASVILLE",
+   "MSTATE": "GA",
+   "MZIP": "30135",
+   "OWNER": "TESTOWNER 10BECA",
+   "PIN": "01100150202",
+   "ZIPCODE": "30135",
+   "ZONING_COD": "R-LD"
+  },
+  {
+   "ADDRESS": "8434 TEST ST",
+   "CITY": "DOUGLASVILLE",
+   "FID": 10,
+   "MAILADD2": "TESTOWNER 9AA31A",
+   "MAILADD3": " ",
+   "MCITY": "DOUGLASVILLE",
+   "MSTATE": "GA",
+   "MZIP": "30135",
+   "OWNER": "TESTOWNER 67E37B",
+   "PIN": "00850150020",
+   "ZIPCODE": "30135",
+   "ZONING_COD": "R-LD"
+  },
+  {
+   "ADDRESS": "3507 TEST ST",
+   "CITY": "DOUGLASVILLE",
+   "FID": 11,
+   "MAILADD2": "TESTOWNER 576122",
+   "MAILADD3": " ",
+   "MCITY": "DOUGLASVILLE",
+   "MSTATE": "GA",
+   "MZIP": "30135",
+   "OWNER": "TESTOWNER D41051",
+   "PIN": "01040150129",
+   "ZIPCODE": "30135",
+   "ZONING_COD": "R-LD"
+  },
+  {
+   "ADDRESS": "1401 TEST ST",
+   "CITY": "DOUGLASVILLE",
+   "FID": 12,
+   "MAILADD2": "TESTOWNER 4ABF13",
+   "MAILADD3": " ",
+   "MCITY": "WINSTON",
+   "MSTATE": "GA",
+   "MZIP": "30187",
+   "OWNER": "TESTOWNER B87FE2 LLC",
+   "PIN": "01330150063",
+   "ZIPCODE": "30135",
+   "ZONING_COD": "R-LD"
+  },
+  {
+   "ADDRESS": "3764 TEST ST",
+   "CITY": "VILLA RICA",
+   "FID": 13,
+   "MAILADD2": "TESTOWNER 20BA26",
+   "MAILADD3": " ",
+   "MCITY": "FAYETTEVILLE",
+   "MSTATE": "GA",
+   "MZIP": "30215",
+   "OWNER": "TESTOWNER 5CE1CB LLC",
+   "PIN": "01150250033",
+   "ZIPCODE": "30180",
+   "ZONING_COD": "2"
+  },
+  {
+   "ADDRESS": "7171 TEST ST",
+   "CITY": "VILLA RICA",
+   "FID": 14,
+   "MAILADD2": "TESTOWNER DD77F0",
+   "MAILADD3": " ",
+   "MCITY": "CARMEL",
+   "MSTATE": "IN",
+   "MZIP": "46032",
+   "OWNER": "TESTOWNER 321CCA LLC",
+   "PIN": "01150250093",
+   "ZIPCODE": "30180",
+   "ZONING_COD": " "
+  },
+  {
+   "ADDRESS": "5260 TEST ST",
+   "CITY": "VILLA RICA",
+   "FID": 15,
+   "MAILADD2": "TESTOWNER 2E3A09",
+   "MAILADD3": " ",
+   "MCITY": "SANTA ANA",
+   "MSTATE": "CA",
+   "MZIP": "92735",
+   "OWNER": "TESTOWNER 19812B LLC",
+   "PIN": "01150250180",
+   "ZIPCODE": "30180",
+   "ZONING_COD": " "
+  },
+  {
+   "ADDRESS": "8790 TEST ST",
+   "CITY": "VILLA RICA",
+   "FID": 16,
+   "MAILADD2": "TESTOWNER DD05BF",
+   "MAILADD3": " ",
+   "MCITY": "VILLA RICA",
+   "MSTATE": "GA",
+   "MZIP": "30180",
+   "OWNER": "TESTOWNER 832EC6",
+   "PIN": "01150250182",
+   "ZIPCODE": "30180",
+   "ZONING_COD": " "
+  },
+  {
+   "ADDRESS": "3268 TEST ST",
+   "CITY": "VILLA RICA",
+   "FID": 17,
+   "MAILADD2": " ",
+   "MAILADD3": " ",
+   "MCITY": "TALLAPOOSA",
+   "MSTATE": "GA",
+   "MZIP": "30176",
+   "OWNER": "TESTOWNER BD85B3 LLC",
+   "PIN": "01150250154",
+   "ZIPCODE": "30180",
+   "ZONING_COD": " "
+  },
+  {
+   "ADDRESS": "1315 TEST ST",
+   "CITY": "VILLA RICA",
+   "FID": 18,
+   "MAILADD2": "TESTOWNER 152AAB",
+   "MAILADD3": " ",
+   "MCITY": "VILLA RICA",
+   "MSTATE": "GA",
+   "MZIP": "30180",
+   "OWNER": "TESTOWNER EB4F14",
+   "PIN": "01150250152",
+   "ZIPCODE": "30180",
+   "ZONING_COD": " "
+  },
+  {
+   "ADDRESS": "4991 TEST ST",
+   "CITY": "VILLA RICA",
+   "FID": 19,
+   "MAILADD2": "TESTOWNER A5A27F",
+   "MAILADD3": " ",
+   "MCITY": "VILLA RICA",
+   "MSTATE": "GA",
+   "MZIP": "30180",
+   "OWNER": "TESTOWNER B65752",
+   "PIN": "01150250223",
+   "ZIPCODE": "30180",
+   "ZONING_COD": " "
+  },
+  {
+   "ADDRESS": "7822 TEST ST",
+   "CITY": "WINSTON",
+   "FID": 20,
+   "MAILADD2": "TESTOWNER 074DBD",
+   "MAILADD3": " ",
+   "MCITY": "WINSTON",
+   "MSTATE": "GA",
+   "MZIP": "30187",
+   "OWNER": "TESTOWNER 3EAEA2",
+   "PIN": "01350250014",
+   "ZIPCODE": "30187",
+   "ZONING_COD": "R-LD"
+  },
+  {
+   "ADDRESS": "1643 TEST ST",
+   "CITY": "DOUGLASVILLE",
+   "FID": 21,
+   "MAILADD2": "TESTOWNER 1B4588",
+   "MAILADD3": " ",
+   "MCITY": "DOUGLASVILLE",
+   "MSTATE": "GA",
+   "MZIP": "301330485",
+   "OWNER": "TESTOWNER 5A1B66",
+   "PIN": "01030150019",
+   "ZIPCODE": "30135",
+   "ZONING_COD": "R-LD"
+  },
+  {
+   "ADDRESS": "572 TEST ST",
+   "CITY": "WINSTON",
+   "FID": 22,
+   "MAILADD2": "TESTOWNER A58485",
+   "MAILADD3": " ",
+   "MCITY": "WINSTON",
+   "MSTATE": "GA",
+   "MZIP": "30187",
+   "OWNER": "TESTOWNER D09338",
+   "PIN": "01350250019",
+   "ZIPCODE": "30187",
+   "ZONING_COD": "R-LD"
+  },
+  {
+   "ADDRESS": "6962 TEST ST",
+   "CITY": "WINSTON",
+   "FID": 23,
+   "MAILADD2": "TESTOWNER B1116B",
+   "MAILADD3": " ",
+   "MCITY": "DOUGLASVILLE",
+   "MSTATE": "GA",
+   "MZIP": "301352202",
+   "OWNER": "TESTOWNER 1E763E",
+   "PIN": "01310250027",
+   "ZIPCODE": "30187",
+   "ZONING_COD": "R-LD"
+  },
+  {
+   "ADDRESS": "3846 TEST ST",
+   "CITY": "WINSTON",
+   "FID": 24,
+   "MAILADD2": "TESTOWNER 787002",
+   "MAILADD3": " ",
+   "MCITY": "DOUGLASVILLE",
+   "MSTATE": "GA",
+   "MZIP": "30135",
+   "OWNER": "TESTOWNER 8C7E29",
+   "PIN": "01310250029",
+   "ZIPCODE": "30187",
+   "ZONING_COD": "R-LD"
+  },
+  {
+   "ADDRESS": "3008 TEST ST",
+   "CITY": "WINSTON",
+   "FID": 25,
+   "MAILADD2": "TESTOWNER CE9251",
+   "MAILADD3": "TESTOWNER AB1580",
+   "MCITY": "AUSTIN",
+   "MSTATE": "TX",
+   "MZIP": "78746",
+   "OWNER": "TESTOWNER EF9957 LLC",
+   "PIN": "01320250023",
+   "ZIPCODE": "30187",
+   "ZONING_COD": "R-LD"
+  }
+ ],
+ "layer": "https://services.arcgis.com/S5A11uZvQ48OH97O/arcgis/rest/services/Parcels_County/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -84.663754,
+    33.7193979
+   ]
+  },
+  {
+   "centroid": [
+    -84.6794836,
+    33.7196637
+   ]
+  },
+  {
+   "centroid": [
+    -84.6601743,
+    33.7199177
+   ]
+  },
+  {
+   "centroid": [
+    -84.6826461,
+    33.7197856
+   ]
+  },
+  {
+   "centroid": [
+    -84.6842405,
+    33.7198168
+   ]
+  },
+  {
+   "centroid": [
+    -84.691206,
+    33.7197754
+   ]
+  },
+  {
+   "centroid": [
+    -84.6845703,
+    33.7200856
+   ]
+  },
+  {
+   "centroid": [
+    -84.6940036,
+    33.720205
+   ]
+  },
+  {
+   "centroid": [
+    -84.6853054,
+    33.7203961
+   ]
+  },
+  {
+   "centroid": [
+    -84.6968881,
+    33.7202102
+   ]
+  },
+  {
+   "centroid": [
+    -84.6914177,
+    33.7206445
+   ]
+  },
+  {
+   "centroid": [
+    -84.6608639,
+    33.7209367
+   ]
+  },
+  {
+   "centroid": [
+    -84.8909845,
+    33.7096988
+   ]
+  },
+  {
+   "centroid": [
+    -84.8899284,
+    33.7065535
+   ]
+  },
+  {
+   "centroid": [
+    -84.8882281,
+    33.7133896
+   ]
+  },
+  {
+   "centroid": [
+    -84.8887213,
+    33.7133896
+   ]
+  },
+  {
+   "centroid": [
+    -84.8891576,
+    33.7139024
+   ]
+  },
+  {
+   "centroid": [
+    -84.8896617,
+    33.7139019
+   ]
+  },
+  {
+   "centroid": [
+    -84.8892557,
+    33.7119424
+   ]
+  },
+  {
+   "centroid": [
+    -84.8177597,
+    33.7171559
+   ]
+  },
+  {
+   "centroid": [
+    -84.6953539,
+    33.7178833
+   ]
+  },
+  {
+   "centroid": [
+    -84.8156946,
+    33.717227
+   ]
+  },
+  {
+   "centroid": [
+    -84.7831104,
+    33.7177477
+   ]
+  },
+  {
+   "centroid": [
+    -84.7838451,
+    33.7177394
+   ]
+  },
+  {
+   "centroid": [
+    -84.7865466,
+    33.7180867
+   ]
+  }
+ ],
+ "where": "1=1"
+}

@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "N002382",
+   "interest_due": "0.00",
+   "legal": "1/2 INT MIN ONLY 96928 ACRES BACA GRANT # 4 B 409 P 479",
+   "lien_due": "17127.72",
+   "lien_interest_due": "3503.39",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "misc_due": "10.00",
+   "not_yet_late": "",
+   "oldest_tax_year": "2023",
+   "owner": "TESTOWNER 893B74 INC",
+   "parcel_number": "460300098806",
+   "past_due": "20641.11",
+   "penalty_due": "0.00",
+   "site_address": "",
+   "tax_due": "0.00",
+   "tax_years": "2023 2024 2025"
+  },
+  {
+   "account": "N002381",
+   "interest_due": "0.00",
+   "legal": "1/2 INT MIN ONLY 86512 ACRES BACA GRANT # 4 B 415 P 568",
+   "lien_due": "15292.30",
+   "lien_interest_due": "3128.38",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "misc_due": "10.00",
+   "not_yet_late": "",
+   "oldest_tax_year": "2023",
+   "owner": "TESTOWNER D94BE5 INC",
+   "parcel_number": "460300098805",
+   "past_due": "18430.68",
+   "penalty_due": "0.00",
+   "site_address": "",
+   "tax_due": "0.00",
+   "tax_years": "2023 2024 2025"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "1",
+  "slices": "4"
+ },
+ "url": "https://saguachecountyco-treasurer.tylerhost.net/treasurer"
+}

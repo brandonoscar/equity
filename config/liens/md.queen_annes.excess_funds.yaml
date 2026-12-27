@@ -1,0 +1,47 @@
+source_id: md.queen_annes.excess_funds
+state: MD
+county_fips: "24035"   # Queen Anne's County
+# Queen Anne's County (MD) 'Tax Sale Excess Funds FY27' (PDF, one page, as of 11/18/2026): money
+# left over after tax sale foreclosures: tax sale year, date received, one NAME cell with two
+# parties and the tax account ('A/B 1803014479'), amount, the date or note of a payment (DEP/CK
+# DATE) and an amount turned over to the county by a court order of 12/12/22. Only rows with
+# neither a payment note nor an amount turned over are loaded: the money still held for a
+# claimant (a row paid in part is left out, as the list does not print what remains). The list
+# does not say which of the two names is the owner and which the tax sale buyer, so each is
+# loaded with role 'other'. The 21 rows add up to $697,267.28; the county's printed balance is
+# $564,005.49 and no set of rows explains the gap, so an older row (2015-2017, $246,242.57 in all)
+# may have been paid without a note. The file is replaced under a new number each year.
+api: pdf
+url: https://www.qac.org/DocumentCenter/View/26848
+header: (every line)
+pdf_engine: pdfminer
+pdf_blocks:
+  start: '^\s*[0-9]{4}\s*[0-9]{1,2}/[0-9]{1,2}/[0-9]{4}'
+  drop: 'QUEEN ANNE|GENERAL FUND|DUE TO PROPERTY|DATE RECEIVED|[0-9]{3}-21250|910-2125|TAX SALE EX|^[\s$]*[0-9,]+\.[0-9]{2}\s*$'
+  run_sep: " | "
+  line_sep: " ;; "
+  fields:
+    tax_sale_year: '^\s*([0-9]{4}) '
+    received_on: '^\s*[0-9]{4}[ |]+([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'
+    names: '^\s*[0-9]{4}[ |]+[0-9/]{8,10}[ |]+([^|]*?)[ |]*(?:18)?[0-9]{2}-?[0-9]{6}[ |]'
+    account_no: '((?:18)?[0-9]{2}-?[0-9]{6})[ |]+[0-9,]+\.[0-9]{2}'
+    excess: '[0-9]{6}[ |]+([0-9,]+\.[0-9]{2})[ |]*$'
+  require: [received_on, account_no, excess]
+us_dates: [received_on]
+date_field: received_on
+uid: [account_no, received_on]
+doc_type: OTHER
+doc_type_raw: Queen Anne's County tax sale excess funds
+amount: excess
+surplus: {sale_type: tax_lien_certificate, holder: county}
+parties:
+  - {role: other, name: names, split: ["/"]}
+  - {role: other, const: "Queen Anne's County Office of Finance", person_names: false}
+parcel: {kind: pin, field: account_no, county_fips: "24035", rewrite: {pattern: '^(?:18)?([0-9]{2})-?([0-9]{6})$', replace: '18\1\2'}}
+extra_pii: [names]
+terms:
+  url: https://www.qac.org/598/Tax-Sale
+  summary: "Queen Anne's County MD tax sale excess funds list, a free PDF linked from the county's tax sale page, no login, CAPTCHA or fee; no licence or reuse restriction on the page, in the file or on the site's copyright page (read 2026-12-23). qac.org/robots.txt allows the page and the file with a 10 second crawl delay."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

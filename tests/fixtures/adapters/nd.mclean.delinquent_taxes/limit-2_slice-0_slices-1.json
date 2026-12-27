@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "81-0201-00025-000",
+   "as_of": "2026-12-23",
+   "interest": "272.30",
+   "mail_city": "WASHBURN",
+   "mail_state": "ND",
+   "mail_street": "TESTOWNER DC367C",
+   "mail_zip": "58577",
+   "oldest_due_date": "2025-03-03",
+   "owner": "TESTOWNER 913D6B",
+   "past_due": "5788.41",
+   "penalty": "554.75",
+   "real_account": "81-0201-00025-000",
+   "site_address": "2365 TEST ST",
+   "site_city": "WASHBURN",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "4961.36",
+   "tax_years": "2024 2025",
+   "type": "RE"
+  },
+  {
+   "account": "82-0001-00015-000",
+   "as_of": "2026-12-23",
+   "interest": "6.80",
+   "mail_city": "BISMARCK",
+   "mail_state": "ND",
+   "mail_street": "TESTOWNER FC9281",
+   "mail_zip": "58503",
+   "oldest_due_date": "2025-03-03",
+   "owner": "TESTOWNER 4BE66A LLC",
+   "past_due": "133.13",
+   "penalty": "10.35",
+   "real_account": "82-0001-00015-000",
+   "site_address": "",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "115.98",
+   "tax_years": "2024 2025",
+   "type": "RE"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "0",
+  "slices": "1"
+ },
+ "url": "https://itax.tylertech.com/McLeanND"
+}

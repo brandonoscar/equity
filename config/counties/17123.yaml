@@ -1,0 +1,25 @@
+source_id: il.marshall.parcels
+state: IL
+# Marshall County (IL) parcels with the assessment roll joined, as published for the county's
+# Sidwell-hosted parcel site (Sidwell Company ArcGIS Online org, service Parcel_MarshallIL; 13,244
+# rows on 2026-12-18, synced 2026-12-04): owner name only.
+# PrimaryAddress / SiteAddress hold the whole address in one string with '~' between the street
+# and 'CITY, ST ZIP' (and a care-of line before it on some rows); the adapter only splits 'LINE,
+# CITY, ST ZIP', so neither is mapped rather than stored as a garbled street line.
+layer_url: https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_MarshallIL/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "123"}
+fields:
+  parcel_id: ParcelNumber   # '01-02-300-004' style
+  owner1: PrimaryName
+  land_use_code: UseCode
+value_basis: "No value field with a roll year: ValuationSlot1-4 are unlabeled value columns (no field says which is land, building or total, or which year), so no values or tax_year are mapped and no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=652566a2ecec414b869ac9bab18e50c6
+  summary: "Public hosted feature service on the Sidwell Company ArcGIS Online org (urlKey Sidwell; Sidwell hosts the county's parcel site), item 'Parcel_MarshallIL', no login, token or fee. Item licenseInfo and accessInformation empty (read 2026-12-18). The county's Sidwell parcel site (Experience item 542ad24015a04d35a3ca5d4231329ef8) shows only 'Disclaimer (Marshall County, IL)'; the Sidwell sites' disclaimer (Henry County text: 'This site was created and is hosted by Sidwell on behalf of ... County, IL. Disclaimer: The data on this website is provided as is without warranty ... No liability is assumed for this data') has no licence, redistribution, commercial-use or consent clause; none of the Sidwell-hosted Illinois county sites' configurations contains one. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

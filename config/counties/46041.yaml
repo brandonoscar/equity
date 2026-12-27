@@ -1,0 +1,32 @@
+source_id: sd.dewey.parcels
+state: SD
+# Dewey County (SD) parcels, as published by the county for its web viewer (ArcGIS Online user
+# brandy.meier@deweycounty.biz, item 'DEWEY_COUNTY_LAYERS', layer 4 'PARCELS'; 12,523 rows on
+# 2026-12-22, last edited 2023-10-25). The layer is cut on PLSS quarter-quarters; only the 5,802
+# rows with a PARCEL_NUMBER carry roll data (the rest, mostly tribal trust land marked
+# 'TRIBAL', have none and are filtered out). Deed holder, mailing address, property address
+# (HOUSE_NUMBER + ADDRESS, on 921 rows). ATTENTION (the mail-to name) is not mapped.
+layer_url: https://services3.arcgis.com/VaWuldDb7HYFU2ja/arcgis/rest/services/DEWEY_COUNTY_LAYERS/FeatureServer/4
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+filter: "PARCEL_NUMBER IS NOT NULL"
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "041"}
+fields:
+  parcel_id: PARCEL_NUMBER   # '60-0000-017-0016-025-4-0-00001' style
+  owner1: DEEDHOLDER
+  mail_line1: MAILING_ADDRESS_LINE1
+  mail_line2: MAILING_ADDRESS_LINE2
+  mail_city: MAILING_ADDRESS_CITY
+  mail_state: MAILING_ADDRESS_STATE
+  mail_zip: MAILING_ADDRESS_POSTAL_CODE
+  situs_line1: {join: [HOUSE_NUMBER, ADDRESS]}
+  situs_state: {const: SD}
+value_basis: "No value fields in the layer: no values or tax_year are mapped and no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=dedb4a639bd740bfaf156cc0882f8886
+  summary: "Public hosted feature service published by Dewey County's GIS account (brandy.meier@deweycounty.biz; snippet 'Web Layers for Dewey County'; the same account publishes the 'Dewey County Web Viewer'), no login, token or fee. Item licenseInfo and accessInformation empty; the service's copyright text is 'FGDC Cadastral Subcommittee' (the PLSS data model), no licence, redistribution, commercial-use or consent clause (read 2026-12-22). services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

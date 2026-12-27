@@ -1,0 +1,44 @@
+source_id: tn.sevier.parcels
+state: TN
+# Sevier County GIS (TN) ArcGIS Online hosted layer 'Parcel_Sevier_County' (layer 0 'Parcels';
+# 86,193 rows on 2026-12-22, GISLINK filled on 85,557, OWNER on 85,479, MAILADDR on 85,424,
+# APPRAISAL above 0 on 85,368; TAXYR 'C' and TAXYR_NUM 2027 on 85,493 rows): county parcels
+# joined to the state CAMA roll: owner, owner mailing address, property address, appraised and
+# assessed values, deed book/page, year built. Adds the owner mailing address that the
+# Comptroller's statewide layers (tn.owners.parcels, tn.statewide.parcels) lack; GISLINK is the
+# same parcel key as both.
+# OWNER2 is filled on 29,054 rows, 1,779 of them a care-of line ('C/O ...'), so it is not mapped
+# as owner2 (a care-of name is not an owner).
+layer_url: https://services1.arcgis.com/Qu4yM4JJvNoC2GKw/arcgis/rest/services/Parcel_Sevier_County/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "155"}
+fields:
+  parcel_id: GISLINK     # '078005    07402', the Comptroller's GISLINK form
+  owner1: OWNER
+  mail_line1: MAILADDR
+  mail_city: MAILCITY
+  mail_state: STATE
+  mail_zip: ZIP
+  situs_line1: ADDRESS   # street name first, house number last, as published ('MAIN ST 3919')
+  situs_state: {const: TN}
+  land_use_desc: LANDUSE # '11 - HOUSEHOLD UNITS'
+  zoning: ZONING
+  land_value: LANDMKTVAL
+  bldg_value: IMPVAL
+  total_value: APPRAISAL
+  assessed_value: ASSESSMENT
+  tax_year: {as_retrieved: true}   # TAXYR_NUM reads 2027 in December 2026: values as observed on retrieval
+  deed_book: DEED_BOOK   # space-padded as published ('    6915')
+  deed_page: DEED_PAGE
+  year_built: YRBLT      # 0 on parcels without a building (read as no year)
+extra_pii: [OWNER2]
+value_basis: "LANDMKTVAL / IMPVAL / APPRAISAL = assessor market land value, improvement value and total appraisal (59,000 + 199,500 = 258,500 on sampled rows); ASSESSMENT = assessed value (ASMTPCT of appraisal: 25% residential in Tennessee, e.g. 258,500 -> 64,625). TAXYR 'C' with TAXYR_NUM 2027 marks the CAMA current-year file read on 2026-12-22, ahead of the current tax year, and the layer does not say which assessment date the values belong to, so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date (as in tn.montgomery.parcels). LANDUSEVAL / USEVALUE (greenbelt use value) are not mapped. DEED_BOOK / DEED_PAGE are written as the deed reference; SALEDATE, TYPEINSTR and PRICE are not mapped (the layer documents no instrument-type code table), so no instrument is written. SFLA and BASEAREA are 0 on parcels without a building (a placeholder) and are not mapped. No exemption field, so homestead is not mapped."
+terms:
+  url: https://services1.arcgis.com/Qu4yM4JJvNoC2GKw/arcgis/rest/services/Parcel_Sevier_County/FeatureServer
+  summary: "Public hosted feature layer of the Sevier County GIS (TN) ArcGIS Online organization (SC-GIS; item 954b296e00bf455b83240160c95df42c 'Parcel_Sevier_County', owner a county GIS account, modified 2026-09), no login, token or fee. Service description 'Sevier County Parcels'; copyrightText, item licenseInfo and accessInformation are empty, and the county's other parcel items and public GIS map carry no licence or use-constraint text (read 2026-12-22); the only licence in the org is Esri's Apache-2.0 notice on the Hub site template (Esri's software, not the parcel data). services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

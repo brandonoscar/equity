@@ -1,0 +1,30 @@
+source_id: il.brown.parcels
+state: IL
+# Brown County (IL) tax parcels with the county tax-system (DEVNET TSC) roll joined, as synced by
+# Sidwell into the county's own ArcGIS Online org ('Brown County Illinois', item 'Parcels'; 5,624
+# rows on 2026-12-18, synced 2026-12-15; owner1_name on 5,450): owner name, tax-bill (mail-to)
+# address, property street address (2,942 rows).
+# The mail-to address (mailto_*) is mapped as the owner's mailing address; owner1_address* is not.
+layer_url: https://services1.arcgis.com/aHxsJXn8GAlRIIIg/arcgis/rest/services/Parcels/FeatureServer/2
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "009"}
+fields:
+  parcel_id: parcel_number   # 10-digit PIN
+  owner1: owner1_name
+  owner2: owner2_name
+  mail_line1: mailto_address1
+  mail_line2: mailto_address2
+  mail_city_state_zip: mailto_csz   # 'MT STERLING IL 62353'
+  situs_line1: site_address   # street only; site_csz is not split into the site address
+  situs_state: {const: IL}
+  land_use_code: class
+value_basis: "No value field with a roll year: farm_land, farm_building, non_farm_land and non_farm_building (assessed values) are present, with no total column and no roll-year field, so no values or tax_year are mapped and no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=75a8d8ddfac942a4b576473dc5300f76
+  summary: "Public hosted feature service in the Brown County Illinois ArcGIS Online org (urlKey browncountyil, item owner SRice05, 'Sidwell Leviathan Sync' from the county roll), no login, token or fee. Item licenseInfo and accessInformation empty (read 2026-12-18); no item in the org carries a licence or use restriction. No licence, redistribution, commercial-use or consent clause found. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

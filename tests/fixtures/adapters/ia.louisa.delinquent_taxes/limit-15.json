@@ -1,0 +1,95 @@
+{
+ "rows": [
+  {
+   "amount_due": "33.00",
+   "entry": "1",
+   "owner": "TESTOWNER F0C61F",
+   "parcel_number": "02 - 36 - 237 - 003"
+  },
+  {
+   "amount_due": "56.00",
+   "entry": "2",
+   "owner": "TESTOWNER F0C61F",
+   "parcel_number": "02 - 36 - 237 - 007"
+  },
+  {
+   "amount_due": "405.00",
+   "entry": "3",
+   "owner": "TESTOWNER DB3753",
+   "parcel_number": "02 - 36 - 214 - 002"
+  },
+  {
+   "amount_due": "300.00",
+   "entry": "4",
+   "owner": "TESTOWNER B32593",
+   "parcel_number": "02 - 36 - 211 - 003"
+  },
+  {
+   "amount_due": "383.00",
+   "entry": "5",
+   "owner": "TESTOWNER 1E0FCC",
+   "parcel_number": "02 - 36 - 290 - 005"
+  },
+  {
+   "amount_due": "167.00",
+   "entry": "6",
+   "owner": "TESTOWNER 2033D5",
+   "parcel_number": "02 - 36 - 214 - 003"
+  },
+  {
+   "amount_due": "605.00",
+   "entry": "7",
+   "owner": "TESTOWNER FA2A85",
+   "parcel_number": "02 - 36 - 208 - 003"
+  },
+  {
+   "amount_due": "85.00",
+   "entry": "8",
+   "owner": "TESTOWNER FA2A85",
+   "parcel_number": "02 - 36 - 208 - 005"
+  },
+  {
+   "amount_due": "319.00",
+   "entry": "9",
+   "owner": "TESTOWNER E6DF14",
+   "parcel_number": "03 - 19 - 313 - 005"
+  },
+  {
+   "amount_due": "96.00",
+   "entry": "10",
+   "owner": "TESTOWNER 6CE426",
+   "parcel_number": "03 - 30 - 301 - 046"
+  },
+  {
+   "amount_due": "492.00",
+   "entry": "11",
+   "owner": "TESTOWNER FB8329",
+   "parcel_number": "03 - 19 - 306 - 010"
+  },
+  {
+   "amount_due": "434.00",
+   "entry": "12",
+   "owner": "TESTOWNER F3431A",
+   "parcel_number": "03 - 19 - 114 - 002"
+  },
+  {
+   "amount_due": "521.00",
+   "entry": "13",
+   "owner": "TESTOWNER 1E128C",
+   "parcel_number": "03 - 30 - 128 - 004"
+  },
+  {
+   "amount_due": "743.00",
+   "entry": "14",
+   "owner": "TESTOWNER 56219E",
+   "parcel_number": "02 - 24 - 403 - 059"
+  },
+  {
+   "amount_due": "1,120.00",
+   "entry": "15",
+   "owner": "TESTOWNER C12609",
+   "parcel_number": "03 - 30 - 301 - 051"
+  }
+ ],
+ "url": "https://louisacountyia.gov/wp-content/uploads/2026/05/PublicationList.pdf"
+}

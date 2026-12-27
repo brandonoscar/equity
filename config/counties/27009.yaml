@@ -1,0 +1,27 @@
+source_id: mn.benton.parcels
+state: MN
+# Benton County (MN) tax parcels, the county GIS org's layer (20,020 rows with a taxpayer on 2026-12-23,
+# tax year 2026, data last edited 2026-12): taxpayer names and address, property address.
+# The statewide layer (mn.statewide.parcels) carries this county's parcels under the same ids, without owner names.
+layer_url: https://services.arcgis.com/cHtpFLI4WlqULV8k/arcgis/rest/services/Benton_Co_Data/FeatureServer/0
+filter: "TaxPIN IS NOT NULL"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "009"}
+fields:
+  parcel_id: TaxPIN          # '090032500'
+  owner1: {join: [TAXPAYER_NAME1, TAXPAYER_NAME2]}   # NAME2 continues NAME1 after '&'
+  mail_full: {lines: [TAXPAYER_ADDRESS_LINE1, TAXPAYER_ADDRESS_LINE2, TAXPAYER_ADDRESS_LINE3]}
+  situs_line1: PROPERTY_ADDRESS
+  situs_city: PROPERTY_CITY
+  situs_state: {const: MN}
+  situs_zip: PROPERTY_ZIP6
+value_basis: "No values are mapped: the layer has none. owner1 is the taxpayer of record; there is no owner field."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=d3f18c2e344e41e29debd31d5e216ab8
+  summary: "Benton County, Minnesota ArcGIS Online organization, public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "CamaNum": "131001000000",
+   "CoOwnerNam": "",
+   "OBJECTID": 1,
+   "OwnerAdd_1": "",
+   "OwnerAddre": "TESTOWNER CBEB51",
+   "OwnerCity": "AUGUSTA",
+   "OwnerName": "TESTOWNER 0CF56D",
+   "OwnerState": "ME",
+   "PropertyAd": "TESTOWNER 4ED7F0"
+  },
+  {
+   "CamaNum": "203001000000",
+   "CoOwnerNam": "",
+   "OBJECTID": 2,
+   "OwnerAdd_1": "",
+   "OwnerAddre": "TESTOWNER CBEB51",
+   "OwnerCity": "AUGUSTA",
+   "OwnerName": "TESTOWNER 0CF56D",
+   "OwnerState": "ME",
+   "PropertyAd": "TESTOWNER C59811"
+  },
+  {
+   "CamaNum": "101029000000",
+   "CoOwnerNam": "",
+   "OBJECTID": 3,
+   "OwnerAdd_1": "",
+   "OwnerAddre": "TESTOWNER 8AF7C5",
+   "OwnerCity": "CAMDEN",
+   "OwnerName": "TESTOWNER 1D0469",
+   "OwnerState": "ME",
+   "PropertyAd": "TESTOWNER C59811"
+  },
+  {
+   "CamaNum": "204003000000",
+   "CoOwnerNam": "TESTOWNER 1243FF",
+   "OBJECTID": 4,
+   "OwnerAdd_1": "",
+   "OwnerAddre": "TESTOWNER 02A501",
+   "OwnerCity": "SEARSMONT",
+   "OwnerName": "TESTOWNER 5CD8EC",
+   "OwnerState": "ME",
+   "PropertyAd": "TESTOWNER DAE1E4"
+  },
+  {
+   "CamaNum": "204007000000",
+   "CoOwnerNam": "",
+   "OBJECTID": 5,
+   "OwnerAdd_1": "",
+   "OwnerAddre": "TESTOWNER 1164DE",
+   "OwnerCity": "CAMDEN",
+   "OwnerName": "TESTOWNER 1596F8",
+   "OwnerState": "ME",
+   "PropertyAd": "TESTOWNER 9FD158"
+  },
+  {
+   "CamaNum": "205005000000",
+   "CoOwnerNam": "TESTOWNER E34B19",
+   "OBJECTID": 6,
+   "OwnerAdd_1": "",
+   "OwnerAddre": "TESTOWNER 04BA02",
+   "OwnerCity": "SEARSMONT",
+   "OwnerName": "TESTOWNER 239A33",
+   "OwnerState": "ME",
+   "PropertyAd": "TESTOWNER 9FD158"
+  },
+  {
+   "CamaNum": "134006000000",
+   "CoOwnerNam": "",
+   "OBJECTID": 7,
+   "OwnerAdd_1": "",
+   "OwnerAddre": "TESTOWNER 9DD9CE",
+   "OwnerCity": "CAMDEN",
+   "OwnerName": "TESTOWNER 04CDB6",
+   "OwnerState": "ME",
+   "PropertyAd": "TESTOWNER 9B0E2C"
+  },
+  {
+   "CamaNum": "204006001000",
+   "CoOwnerNam": "",
+   "OBJECTID": 8,
+   "OwnerAdd_1": "",
+   "OwnerAddre": "TESTOWNER 02EB13",
+   "OwnerCity": "BOSTON",
+   "OwnerName": "TESTOWNER 73AFAC",
+   "OwnerState": "MA",
+   "PropertyAd": "TESTOWNER B60F34"
+  },
+  {
+   "CamaNum": "101030000000",
+   "CoOwnerNam": "",
+   "OBJECTID": 9,
+   "OwnerAdd_1": "",
+   "OwnerAddre": "TESTOWNER 8AF7C5",
+   "OwnerCity": "CAMDEN",
+   "OwnerName": "TESTOWNER 1D0469",
+   "OwnerState": "ME",
+   "PropertyAd": "TESTOWNER C59811"
+  },
+  {
+   "CamaNum": "205006000000",
+   "CoOwnerNam": "",
+   "OBJECTID": 10,
+   "OwnerAdd_1": "",
+   "OwnerAddre": "TESTOWNER D62085",
+   "OwnerCity": "CAMDEN",
+   "OwnerName": "TESTOWNER 6817CA",
+   "OwnerState": "ME",
+   "PropertyAd": "TESTOWNER 93A79D"
+  },
+  {
+   "CamaNum": "135011000000",
+   "CoOwnerNam": "",
+   "OBJECTID": 11,
+   "OwnerAdd_1": "",
+   "OwnerAddre": "TESTOWNER 2A487D",
+   "OwnerCity": "ROCKPORT",
+   "OwnerName": "TESTOWNER 75713C INC",
+   "OwnerState": "ME",
+   "PropertyAd": "TESTOWNER E76756"
+  },
+  {
+   "CamaNum": "205001000000",
+   "CoOwnerNam": "TESTOWNER B22069",
+   "OBJECTID": 12,
+   "OwnerAdd_1": "",
+   "OwnerAddre": "TESTOWNER 04BA02",
+   "OwnerCity": "SEARSMONT",
+   "OwnerName": "TESTOWNER A1840C",
+   "OwnerState": "ME",
+   "PropertyAd": "TESTOWNER 841088"
+  },
+  {
+   "CamaNum": "204002000000",
+   "CoOwnerNam": "",
+   "OBJECTID": 13,
+   "OwnerAdd_1": "",
+   "OwnerAddre": "TESTOWNER 500AD2",
+   "OwnerCity": "SEARSMONT",
+   "OwnerName": "TESTOWNER FFEB22",
+   "OwnerState": "ME",
+   "PropertyAd": "TESTOWNER 9190B0"
+  },
+  {
+   "CamaNum": "205002000000",
+   "CoOwnerNam": "",
+   "OBJECTID": 14,
+   "OwnerAdd_1": "",
+   "OwnerAddre": "TESTOWNER 04BA02",
+   "OwnerCity": "SEARSMONT",
+   "OwnerName": "TESTOWNER 6268F3",
+   "OwnerState": "ME",
+   "PropertyAd": "TESTOWNER E1171F"
+  },
+  {
+   "CamaNum": "206015000000",
+   "CoOwnerNam": "",
+   "OBJECTID": 15,
+   "OwnerAdd_1": "",
+   "OwnerAddre": "TESTOWNER 457423",
+   "OwnerCity": "BOSTON",
+   "OwnerName": "TESTOWNER 7B83C5",
+   "OwnerState": "MA",
+   "PropertyAd": "TESTOWNER 841088"
+  },
+  {
+   "CamaNum": "205003000000",
+   "CoOwnerNam": "TESTOWNER 4BB17F",
+   "OBJECTID": 16,
+   "OwnerAdd_1": "",
+   "OwnerAddre": "TESTOWNER 3BB8E7",
+   "OwnerCity": "SEARSMONT",
+   "OwnerName": "TESTOWNER 6CC899 LLC",
+   "OwnerState": "ME",
+   "PropertyAd": "TESTOWNER 2788B6"
+  },
+  {
+   "CamaNum": "205004000000",
+   "CoOwnerNam": "TESTOWNER 952273",
+   "OBJECTID": 17,
+   "OwnerAdd_1": "",
+   "OwnerAddre": "TESTOWNER 04BA02",
+   "OwnerCity": "SEARSMONT",
+   "OwnerName": "TESTOWNER 9A2BDE",
+   "OwnerState": "ME",
+   "PropertyAd": "TESTOWNER 841088"
+  },
+  {
+   "CamaNum": "206016000000",
+   "CoOwnerNam": "",
+   "OBJECTID": 18,
+   "OwnerAdd_1": "",
+   "OwnerAddre": "TESTOWNER A3C8C1",
+   "OwnerCity": "CAMDEN",
+   "OwnerName": "TESTOWNER CBF1FE",
+   "OwnerState": "ME",
+   "PropertyAd": "TESTOWNER 7A5050"
+  },
+  {
+   "CamaNum": "204001000000",
+   "CoOwnerNam": "TESTOWNER DD45C8",
+   "OBJECTID": 19,
+   "OwnerAdd_1": "",
+   "OwnerAddre": "TESTOWNER A9CD5F",
+   "OwnerCity": "LINCOLNVILLE",
+   "OwnerName": "TESTOWNER 7615D3",
+   "OwnerState": "ME",
+   "PropertyAd": "TESTOWNER 7E7422"
+  },
+  {
+   "CamaNum": "204006002000",
+   "CoOwnerNam": "TESTOWNER D37ED8",
+   "OBJECTID": 20,
+   "OwnerAdd_1": "",
+   "OwnerAddre": "TESTOWNER 02EB13",
+   "OwnerCity": "BOSTON",
+   "OwnerName": "TESTOWNER 73AFAC",
+   "OwnerState": "MA",
+   "PropertyAd": "TESTOWNER 8AB41B"
+  },
+  {
+   "CamaNum": "206017002000",
+   "CoOwnerNam": "TESTOWNER 36FB8D",
+   "OBJECTID": 21,
+   "OwnerAdd_1": "",
+   "OwnerAddre": "TESTOWNER 26932D",
+   "OwnerCity": "CAMDEN",
+   "OwnerName": "TESTOWNER A003DF",
+   "OwnerState": "ME",
+   "PropertyAd": "TESTOWNER 0C39A4"
+  },
+  {
+   "CamaNum": "135009000000",
+   "CoOwnerNam": "",
+   "OBJECTID": 22,
+   "OwnerAdd_1": "",
+   "OwnerAddre": "TESTOWNER C912CE",
+   "OwnerCity": "CAMDEN",
+   "OwnerName": "TESTOWNER A82EF7",
+   "OwnerState": "ME",
+   "PropertyAd": "TESTOWNER 6CD563"
+  },
+  {
+   "CamaNum": "135012000000",
+   "CoOwnerNam": "TESTOWNER 71B863",
+   "OBJECTID": 23,
+   "OwnerAdd_1": "",
+   "OwnerAddre": "TESTOWNER D9E1D3",
+   "OwnerCity": "LINCOLNVILLE",
+   "OwnerName": "TESTOWNER 3441F7",
+   "OwnerState": "ME",
+   "PropertyAd": "TESTOWNER E76756"
+  },
+  {
+   "CamaNum": "207008000000",
+   "CoOwnerNam": "TESTOWNER 958A9B",
+   "OBJECTID": 24,
+   "OwnerAdd_1": "TESTOWNER 0C5BFD",
+   "OwnerAddre": "TESTOWNER 98A517",
+   "OwnerCity": "APPLETON",
+   "OwnerName": "TESTOWNER 56A7EE",
+   "OwnerState": "ME",
+   "PropertyAd": "TESTOWNER 7E7422"
+  },
+  {
+   "CamaNum": "207006000000",
+   "CoOwnerNam": "TESTOWNER 65A284",
+   "OBJECTID": 25,
+   "OwnerAdd_1": "",
+   "OwnerAddre": "TESTOWNER BCBA77",
+   "OwnerCity": "ROCKLAND",
+   "OwnerName": "TESTOWNER 2EF649",
+   "OwnerState": "ME",
+   "PropertyAd": "TESTOWNER 8AB41B"
+  }
+ ],
+ "layer": "https://services3.arcgis.com/dr8GeFQ5wswR46pO/arcgis/rest/services/AxisGISDataSync/FeatureServer/2",
+ "shapes": [
+  {
+   "centroid": [
+    -69.0623051,
+    44.2436063
+   ]
+  },
+  {
+   "centroid": [
+    -69.0880529,
+    44.2553025
+   ]
+  },
+  {
+   "centroid": [
+    -69.0909216,
+    44.2528558
+   ]
+  },
+  {
+   "centroid": [
+    -69.0999545,
+    44.2557784
+   ]
+  },
+  {
+   "centroid": [
+    -69.1140302,
+    44.2528583
+   ]
+  },
+  {
+   "centroid": [
+    -69.1202042,
+    44.2549231
+   ]
+  },
+  {
+   "centroid": [
+    -69.0454623,
+    44.2500825
+   ]
+  },
+  {
+   "centroid": [
+    -69.1055034,
+    44.2536409
+   ]
+  },
+  {
+   "centroid": [
+    -69.0841501,
+    44.2505146
+   ]
+  },
+  {
+   "centroid": [
+    -69.1242704,
+    44.2540382
+   ]
+  },
+  {
+   "centroid": [
+    -69.0356998,
+    44.2531576
+   ]
+  },
+  {
+   "centroid": [
+    -69.123914,
+    44.2536688
+   ]
+  },
+  {
+   "centroid": [
+    -69.0987316,
+    44.2539349
+   ]
+  },
+  {
+   "centroid": [
+    -69.1236394,
+    44.2534605
+   ]
+  },
+  {
+   "centroid": [
+    -69.1262944,
+    44.2519278
+   ]
+  },
+  {
+   "centroid": [
+    -69.1234493,
+    44.253319
+   ]
+  },
+  {
+   "centroid": [
+    -69.1232081,
+    44.253159
+   ]
+  },
+  {
+   "centroid": [
+    -69.1240755,
+    44.2515184
+   ]
+  },
+  {
+   "centroid": [
+    -69.0981646,
+    44.2529491
+   ]
+  },
+  {
+   "centroid": [
+    -69.1048766,
+    44.2520993
+   ]
+  },
+  {
+   "centroid": [
+    -69.1235279,
+    44.2488479
+   ]
+  },
+  {
+   "centroid": [
+    -69.0353428,
+    44.251215
+   ]
+  },
+  {
+   "centroid": [
+    -69.0333209,
+    44.2517512
+   ]
+  },
+  {
+   "centroid": [
+    -69.097534,
+    44.2517171
+   ]
+  },
+  {
+   "centroid": [
+    -69.104194,
+    44.2512605
+   ]
+  }
+ ],
+ "where": "(CamaNum IS NOT NULL AND OwnerName > ' ') AND (1=1)"
+}

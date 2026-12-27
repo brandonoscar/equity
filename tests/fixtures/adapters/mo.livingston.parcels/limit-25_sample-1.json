@@ -1,0 +1,1162 @@
+{
+ "attributes": [
+  {
+   "ADDRESS": "3980 TEST ST",
+   "CITY": "CHILLICOTHE",
+   "DEEDHOLDER": "TESTOWNER 0DE935",
+   "HOUSENUM": "TESTOWNER F345BE",
+   "MAILTO_ADDRESS1": "1067 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "CHILLICOTHE",
+   "MAILTO_STATE": "MO",
+   "MAILTO_ZIP": "64601-0000",
+   "OBJECTID": 1,
+   "PID": "06-07.00-36-2-04-11.00",
+   "TOTALASSESSEDVAL": 14460.0,
+   "TOTALVAL": 76110.0,
+   "ZIP": "64601-0000"
+  },
+  {
+   "ADDRESS": "",
+   "CITY": "",
+   "DEEDHOLDER": "TESTOWNER 118CA7 LLC",
+   "HOUSENUM": "          ",
+   "MAILTO_ADDRESS1": "5477 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "CHILLICOTHE",
+   "MAILTO_STATE": "MO",
+   "MAILTO_ZIP": "64601-0000",
+   "OBJECTID": 2,
+   "PID": "06-08.00-34-4-04-06.00",
+   "TOTALASSESSEDVAL": 380.0,
+   "TOTALVAL": 2020.0,
+   "ZIP": ""
+  },
+  {
+   "ADDRESS": "",
+   "CITY": "CHILLICOTHE",
+   "DEEDHOLDER": "TESTOWNER 118CA7 LLC",
+   "HOUSENUM": "          ",
+   "MAILTO_ADDRESS1": "5477 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "CHILLICOTHE",
+   "MAILTO_STATE": "MO",
+   "MAILTO_ZIP": "64601-0000",
+   "OBJECTID": 3,
+   "PID": "06-08.00-34-4-08-09.00",
+   "TOTALASSESSEDVAL": 140.0,
+   "TOTALVAL": 740.0,
+   "ZIP": "64601-0000"
+  },
+  {
+   "ADDRESS": "3356 TEST ST",
+   "CITY": "CHILLICOTHE",
+   "DEEDHOLDER": "TESTOWNER E7D91A",
+   "HOUSENUM": "TESTOWNER C79BF4",
+   "MAILTO_ADDRESS1": "2278 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "CHILLICOTHE",
+   "MAILTO_STATE": "MO",
+   "MAILTO_ZIP": "64601-0000",
+   "OBJECTID": 4,
+   "PID": "06-08.00-34-4-07-08.00",
+   "TOTALASSESSEDVAL": 27040.0,
+   "TOTALVAL": 142290.0,
+   "ZIP": "64601-0000"
+  },
+  {
+   "ADDRESS": "1893 TEST ST",
+   "CITY": "CHILLICOTHE",
+   "DEEDHOLDER": "TESTOWNER DBE922",
+   "HOUSENUM": "TESTOWNER 4F5978",
+   "MAILTO_ADDRESS1": "8557 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "CHILLICOTHE",
+   "MAILTO_STATE": "MO",
+   "MAILTO_ZIP": "64601-0000",
+   "OBJECTID": 5,
+   "PID": "06-07.00-36-2-22-02.00",
+   "TOTALASSESSEDVAL": 37270.0,
+   "TOTALVAL": 116490.0,
+   "ZIP": "64601-0000"
+  },
+  {
+   "ADDRESS": "2863 TEST ST",
+   "CITY": "CHILLICOTHE",
+   "DEEDHOLDER": "TESTOWNER ACAE97",
+   "HOUSENUM": "TESTOWNER 4EC82F",
+   "MAILTO_ADDRESS1": "4044 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "CHILLICOTHE",
+   "MAILTO_STATE": "MO",
+   "MAILTO_ZIP": "64601-0000",
+   "OBJECTID": 6,
+   "PID": "06-07.00-36-1-07-13.00",
+   "TOTALASSESSEDVAL": 8320.0,
+   "TOTALVAL": 43760.0,
+   "ZIP": "64601-0000"
+  },
+  {
+   "ADDRESS": "1696 TEST ST",
+   "CITY": "CHILLICOTHE",
+   "DEEDHOLDER": "TESTOWNER F3BED8",
+   "HOUSENUM": "TESTOWNER 26D5D5",
+   "MAILTO_ADDRESS1": "1114 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "CHILLICOHE",
+   "MAILTO_STATE": "MO",
+   "MAILTO_ZIP": "64601-0000",
+   "OBJECTID": 7,
+   "PID": "06-07.00-36-1-13-06.00",
+   "TOTALASSESSEDVAL": 21390.0,
+   "TOTALVAL": 112530.0,
+   "ZIP": "64601-0000"
+  },
+  {
+   "ADDRESS": "4832 TEST ST",
+   "CITY": "",
+   "DEEDHOLDER": "TESTOWNER E4B6D4",
+   "HOUSENUM": "TESTOWNER 348103",
+   "MAILTO_ADDRESS1": "3362 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "WHEELING",
+   "MAILTO_STATE": "MO",
+   "MAILTO_ZIP": "64688-0000",
+   "OBJECTID": 8,
+   "PID": "09-03.10-05-1-17-01.00",
+   "TOTALASSESSEDVAL": 11790.0,
+   "TOTALVAL": 62030.0,
+   "ZIP": ""
+  },
+  {
+   "ADDRESS": "",
+   "CITY": "",
+   "DEEDHOLDER": "TESTOWNER FF4649",
+   "HOUSENUM": "          ",
+   "MAILTO_ADDRESS1": "3807 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "GOODSPRINGS",
+   "MAILTO_STATE": "NV",
+   "MAILTO_ZIP": "89019-0000",
+   "OBJECTID": 9,
+   "PID": "09-02.00-04-0-00-07.01",
+   "TOTALASSESSEDVAL": 340.0,
+   "TOTALVAL": 1780.0,
+   "ZIP": ""
+  },
+  {
+   "ADDRESS": "498 TEST ST",
+   "CITY": "CHILLICOTHE",
+   "DEEDHOLDER": "TESTOWNER CF1A28",
+   "HOUSENUM": "TESTOWNER C047E2",
+   "MAILTO_ADDRESS1": "6196 TEST ST",
+   "MAILTO_ADDRESS2": "3469 TEST ST",
+   "MAILTO_CITY": "CHILLICOTHE",
+   "MAILTO_STATE": "MO",
+   "MAILTO_ZIP": "64601-0000",
+   "OBJECTID": 10,
+   "PID": "06-07.00-35-1-11-22.00",
+   "TOTALASSESSEDVAL": 5510.0,
+   "TOTALVAL": 28990.0,
+   "ZIP": "64601-0000"
+  },
+  {
+   "ADDRESS": "498 TEST ST",
+   "CITY": "CHILLICOTHE",
+   "DEEDHOLDER": "TESTOWNER 2F086F",
+   "HOUSENUM": "TESTOWNER B5F970",
+   "MAILTO_ADDRESS1": "4889 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "CHILLICOTHE",
+   "MAILTO_STATE": "MO",
+   "MAILTO_ZIP": "64601-0000",
+   "OBJECTID": 11,
+   "PID": "06-07.00-35-1-09-10.00",
+   "TOTALASSESSEDVAL": 8780.0,
+   "TOTALVAL": 46180.0,
+   "ZIP": "64601-0000"
+  },
+  {
+   "ADDRESS": "908 TEST ST",
+   "CITY": "CHILLICOTHE",
+   "DEEDHOLDER": "TESTOWNER 75600E",
+   "HOUSENUM": "TESTOWNER 4107C2",
+   "MAILTO_ADDRESS1": "1060 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "CHILLICOTHE",
+   "MAILTO_STATE": "MO",
+   "MAILTO_ZIP": "64601-0000",
+   "OBJECTID": 12,
+   "PID": "06-07.00-35-1-09-11.00",
+   "TOTALASSESSEDVAL": 1360.0,
+   "TOTALVAL": 7130.0,
+   "ZIP": "64601-0000"
+  },
+  {
+   "ADDRESS": "498 TEST ST",
+   "CITY": "CHILLICOTHE",
+   "DEEDHOLDER": "TESTOWNER 35A987",
+   "HOUSENUM": "TESTOWNER 141B9C",
+   "MAILTO_ADDRESS1": "1661 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "WHEELING",
+   "MAILTO_STATE": "MO",
+   "MAILTO_ZIP": "64688-0000",
+   "OBJECTID": 13,
+   "PID": "06-07.00-35-1-09-12.00",
+   "TOTALASSESSEDVAL": 7760.0,
+   "TOTALVAL": 40810.0,
+   "ZIP": "64601-0000"
+  },
+  {
+   "ADDRESS": "3024 TEST ST",
+   "CITY": "CHILLICOTHE",
+   "DEEDHOLDER": "TESTOWNER 7A862D",
+   "HOUSENUM": "TESTOWNER 37DCB7",
+   "MAILTO_ADDRESS1": "4075 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "CHILLICOTHE",
+   "MAILTO_STATE": "MO",
+   "MAILTO_ZIP": "64601-0000",
+   "OBJECTID": 14,
+   "PID": "06-07.00-36-4-40-03.00",
+   "TOTALASSESSEDVAL": 700.0,
+   "TOTALVAL": 3670.0,
+   "ZIP": "64601-0000"
+  },
+  {
+   "ADDRESS": "",
+   "CITY": "CHILLICOTHE",
+   "DEEDHOLDER": "TESTOWNER 67F0C9",
+   "HOUSENUM": "          ",
+   "MAILTO_ADDRESS1": "4709 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "CHILLICOTHE",
+   "MAILTO_STATE": "MO",
+   "MAILTO_ZIP": "64601-0000",
+   "OBJECTID": 15,
+   "PID": "07-09.00-31-3-04-02.01",
+   "TOTALASSESSEDVAL": 6840.0,
+   "TOTALVAL": 35990.0,
+   "ZIP": "64601-0000"
+  },
+  {
+   "ADDRESS": "1676 TEST ST",
+   "CITY": "CHILLICOTHE",
+   "DEEDHOLDER": "TESTOWNER 67F0C9",
+   "HOUSENUM": "TESTOWNER 5D3E73",
+   "MAILTO_ADDRESS1": "4709 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "CHILLICOTHE",
+   "MAILTO_STATE": "MO",
+   "MAILTO_ZIP": "64601-0000",
+   "OBJECTID": 16,
+   "PID": "07-09.00-31-3-04-02.00",
+   "TOTALASSESSEDVAL": 4890.0,
+   "TOTALVAL": 25720.0,
+   "ZIP": "64601-0000"
+  },
+  {
+   "ADDRESS": "1676 TEST ST",
+   "CITY": "CHILLICOTHE",
+   "DEEDHOLDER": "TESTOWNER D3F36C",
+   "HOUSENUM": "TESTOWNER D2AD19",
+   "MAILTO_ADDRESS1": "4968 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "TRENTON",
+   "MAILTO_STATE": "MO",
+   "MAILTO_ZIP": "64683-0000",
+   "OBJECTID": 17,
+   "PID": "07-09.00-31-3-06-02.00",
+   "TOTALASSESSEDVAL": 7040.0,
+   "TOTALVAL": 37050.0,
+   "ZIP": "64601-0000"
+  },
+  {
+   "ADDRESS": "1676 TEST ST",
+   "CITY": "CHILLICOTHE",
+   "DEEDHOLDER": "TESTOWNER CD6DD0",
+   "HOUSENUM": "TESTOWNER C123F8",
+   "MAILTO_ADDRESS1": "4324 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "CHILLICOTHE",
+   "MAILTO_STATE": "MO",
+   "MAILTO_ZIP": "64601-0000",
+   "OBJECTID": 18,
+   "PID": "07-09.00-31-3-03-07.00",
+   "TOTALASSESSEDVAL": 4140.0,
+   "TOTALVAL": 21790.0,
+   "ZIP": "64601-0000"
+  },
+  {
+   "ADDRESS": "6200 TEST ST",
+   "CITY": "CHILLICOTHE",
+   "DEEDHOLDER": "TESTOWNER 981AC1",
+   "HOUSENUM": "TESTOWNER 7E9DD6",
+   "MAILTO_ADDRESS1": "6244 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "CHILLICOTHE",
+   "MAILTO_STATE": "MO",
+   "MAILTO_ZIP": "64601-0000",
+   "OBJECTID": 19,
+   "PID": "07-09.00-31-3-03-10.00",
+   "TOTALASSESSEDVAL": 11370.0,
+   "TOTALVAL": 59880.0,
+   "ZIP": "64601-0000"
+  },
+  {
+   "ADDRESS": "8587 TEST ST",
+   "CITY": "CHILLICOTHE",
+   "DEEDHOLDER": "TESTOWNER B95D77",
+   "HOUSENUM": "TESTOWNER A2B283",
+   "MAILTO_ADDRESS1": "2773 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "CHILLICOTHE",
+   "MAILTO_STATE": "MO",
+   "MAILTO_ZIP": "64601-0000",
+   "OBJECTID": 20,
+   "PID": "06-07.00-35-4-22-08.00",
+   "TOTALASSESSEDVAL": 13190.0,
+   "TOTALVAL": 69400.0,
+   "ZIP": "64601-0000"
+  },
+  {
+   "ADDRESS": "",
+   "CITY": "",
+   "DEEDHOLDER": "TESTOWNER 7F7323 LLC",
+   "HOUSENUM": "          ",
+   "MAILTO_ADDRESS1": "9094 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "CHULA ",
+   "MAILTO_STATE": "MO",
+   "MAILTO_ZIP": "64635-0000",
+   "OBJECTID": 21,
+   "PID": "02-05.00-22-2-02-01.02",
+   "TOTALASSESSEDVAL": 3160.0,
+   "TOTALVAL": 9860.0,
+   "ZIP": ""
+  },
+  {
+   "ADDRESS": "7102 TEST ST",
+   "CITY": "CHILLICOTHE",
+   "DEEDHOLDER": "TESTOWNER CA69C5",
+   "HOUSENUM": "TESTOWNER 45AA27",
+   "MAILTO_ADDRESS1": "2479 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "CHILLICOTHE",
+   "MAILTO_STATE": "MO",
+   "MAILTO_ZIP": "64601-0000",
+   "OBJECTID": 22,
+   "PID": "11-01.00-02-1-02-04.00",
+   "TOTALASSESSEDVAL": 17250.0,
+   "TOTALVAL": 90780.0,
+   "ZIP": "64601-0000"
+  },
+  {
+   "ADDRESS": "101 TEST ST",
+   "CITY": "CHILLICOTHE",
+   "DEEDHOLDER": "TESTOWNER 0FC7DE",
+   "HOUSENUM": "TESTOWNER 62E111",
+   "MAILTO_ADDRESS1": "1260 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "CHILLICOTHE",
+   "MAILTO_STATE": "MO",
+   "MAILTO_ZIP": "64601-0000",
+   "OBJECTID": 23,
+   "PID": "11-01.00-02-1-02-14.00",
+   "TOTALASSESSEDVAL": 21020.0,
+   "TOTALVAL": 110670.0,
+   "ZIP": "64601-0000"
+  },
+  {
+   "ADDRESS": "4970 TEST ST",
+   "CITY": "CHILLICOTHE",
+   "DEEDHOLDER": "TESTOWNER 031C7D",
+   "HOUSENUM": "TESTOWNER 49A35A",
+   "MAILTO_ADDRESS1": "136 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "CHILLICOTHE",
+   "MAILTO_STATE": "MO",
+   "MAILTO_ZIP": "64601-0000",
+   "OBJECTID": 24,
+   "PID": "11-01.00-01-2-31-02.00",
+   "TOTALASSESSEDVAL": 1290.0,
+   "TOTALVAL": 6770.0,
+   "ZIP": "64601-0000"
+  },
+  {
+   "ADDRESS": "",
+   "CITY": "",
+   "DEEDHOLDER": "TESTOWNER 031C7D",
+   "HOUSENUM": "          ",
+   "MAILTO_ADDRESS1": "136 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "CHILLICOTHE",
+   "MAILTO_STATE": "MO",
+   "MAILTO_ZIP": "64601-0000",
+   "OBJECTID": 25,
+   "PID": "11-01.00-01-2-31-01.00",
+   "TOTALASSESSEDVAL": 350.0,
+   "TOTALVAL": 1840.0,
+   "ZIP": ""
+  }
+ ],
+ "layer": "https://livingstongis.integritygis.com/Geocortex/Essentials/REST/sites/Livingston_County_MO_Public/map/mapservices/1/rest/services/x/MapServer/7",
+ "shapes": [
+  {
+   "rings": [
+    [
+     [
+      -93.5527804,
+      39.8030001
+     ],
+     [
+      -93.5531007,
+      39.8029952
+     ],
+     [
+      -93.5531039,
+      39.8031873
+     ],
+     [
+      -93.5527836,
+      39.8031922
+     ],
+     [
+      -93.5527804,
+      39.8030001
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -93.5857403,
+      39.7936333
+     ],
+     [
+      -93.5862854,
+      39.7936095
+     ],
+     [
+      -93.586282,
+      39.7938846
+     ],
+     [
+      -93.5857592,
+      39.7939074
+     ],
+     [
+      -93.5857403,
+      39.7936333
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -93.5809146,
+      39.7939905
+     ],
+     [
+      -93.5809054,
+      39.7938579
+     ],
+     [
+      -93.581041,
+      39.7936385
+     ],
+     [
+      -93.5813076,
+      39.7938203
+     ],
+     [
+      -93.5810258,
+      39.7940663
+     ],
+     [
+      -93.5809146,
+      39.7939905
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -93.5825088,
+      39.7940164
+     ],
+     [
+      -93.582323,
+      39.7938897
+     ],
+     [
+      -93.5825948,
+      39.7936524
+     ],
+     [
+      -93.5828615,
+      39.7938342
+     ],
+     [
+      -93.5825896,
+      39.7940715
+     ],
+     [
+      -93.5825088,
+      39.7940164
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -93.5531677,
+      39.7975023
+     ],
+     [
+      -93.5535516,
+      39.7974929
+     ],
+     [
+      -93.5535535,
+      39.7976557
+     ],
+     [
+      -93.5531696,
+      39.7976615
+     ],
+     [
+      -93.5531677,
+      39.7975023
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -93.5486008,
+      39.8002942
+     ],
+     [
+      -93.5490278,
+      39.8002903
+     ],
+     [
+      -93.5490309,
+      39.800455
+     ],
+     [
+      -93.5486039,
+      39.8004588
+     ],
+     [
+      -93.5486008,
+      39.8002942
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -93.5415224,
+      39.8005234
+     ],
+     [
+      -93.5413812,
+      39.8006469
+     ],
+     [
+      -93.5410277,
+      39.8004101
+     ],
+     [
+      -93.5411629,
+      39.8002827
+     ],
+     [
+      -93.5412769,
+      39.8001753
+     ],
+     [
+      -93.5416637,
+      39.8003999
+     ],
+     [
+      -93.5415224,
+      39.8005234
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -93.3834746,
+      39.7864766
+     ],
+     [
+      -93.3839728,
+      39.7864728
+     ],
+     [
+      -93.3839731,
+      39.7865002
+     ],
+     [
+      -93.3839749,
+      39.7866649
+     ],
+     [
+      -93.3839768,
+      39.7868296
+     ],
+     [
+      -93.3839786,
+      39.7869943
+     ],
+     [
+      -93.3834805,
+      39.7869981
+     ],
+     [
+      -93.3834786,
+      39.7868334
+     ],
+     [
+      -93.3834768,
+      39.7866687
+     ],
+     [
+      -93.3834749,
+      39.786504
+     ],
+     [
+      -93.3834746,
+      39.7864766
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -93.3825509,
+      39.7866007
+     ],
+     [
+      -93.3832624,
+      39.7865907
+     ],
+     [
+      -93.3832674,
+      39.7870396
+     ],
+     [
+      -93.3825559,
+      39.7870496
+     ],
+     [
+      -93.3825509,
+      39.7866007
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -93.5592572,
+      39.7977345
+     ],
+     [
+      -93.5595152,
+      39.7977306
+     ],
+     [
+      -93.5595197,
+      39.7979502
+     ],
+     [
+      -93.5592539,
+      39.7979543
+     ],
+     [
+      -93.5592572,
+      39.7977345
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -93.5634617,
+      39.7976349
+     ],
+     [
+      -93.5636751,
+      39.7976298
+     ],
+     [
+      -93.5636791,
+      39.7979592
+     ],
+     [
+      -93.5634656,
+      39.7979643
+     ],
+     [
+      -93.5634617,
+      39.7976349
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -93.5632483,
+      39.79764
+     ],
+     [
+      -93.5634617,
+      39.7976349
+     ],
+     [
+      -93.5634656,
+      39.7979643
+     ],
+     [
+      -93.5632522,
+      39.7979694
+     ],
+     [
+      -93.5632483,
+      39.79764
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -93.5630295,
+      39.7976451
+     ],
+     [
+      -93.5632483,
+      39.79764
+     ],
+     [
+      -93.5632522,
+      39.7979694
+     ],
+     [
+      -93.5630334,
+      39.7979745
+     ],
+     [
+      -93.5630295,
+      39.7976451
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -93.5416842,
+      39.7903583
+     ],
+     [
+      -93.5421647,
+      39.790351
+     ],
+     [
+      -93.5421675,
+      39.790487
+     ],
+     [
+      -93.541687,
+      39.7904943
+     ],
+     [
+      -93.5416842,
+      39.7903583
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -93.5394562,
+      39.7956983
+     ],
+     [
+      -93.5399329,
+      39.7956888
+     ],
+     [
+      -93.5399367,
+      39.7958205
+     ],
+     [
+      -93.53946,
+      39.79583
+     ],
+     [
+      -93.5394562,
+      39.7956983
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -93.5399405,
+      39.7959522
+     ],
+     [
+      -93.5399442,
+      39.796084
+     ],
+     [
+      -93.5394675,
+      39.7960935
+     ],
+     [
+      -93.5394638,
+      39.7959617
+     ],
+     [
+      -93.53946,
+      39.79583
+     ],
+     [
+      -93.5399367,
+      39.7958205
+     ],
+     [
+      -93.5399405,
+      39.7959522
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -93.5374502,
+      39.7960019
+     ],
+     [
+      -93.537454,
+      39.7961336
+     ],
+     [
+      -93.5369773,
+      39.7961431
+     ],
+     [
+      -93.5369735,
+      39.7960114
+     ],
+     [
+      -93.5369698,
+      39.7958797
+     ],
+     [
+      -93.5374465,
+      39.7958702
+     ],
+     [
+      -93.5374502,
+      39.7960019
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -93.5397722,
+      39.7966448
+     ],
+     [
+      -93.5395843,
+      39.7966486
+     ],
+     [
+      -93.5395735,
+      39.7962726
+     ],
+     [
+      -93.5397615,
+      39.7962688
+     ],
+     [
+      -93.5399494,
+      39.7962651
+     ],
+     [
+      -93.5399601,
+      39.7966411
+     ],
+     [
+      -93.5397722,
+      39.7966448
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -93.5388217,
+      39.7962876
+     ],
+     [
+      -93.5390097,
+      39.7962838
+     ],
+     [
+      -93.5390204,
+      39.7966598
+     ],
+     [
+      -93.5388325,
+      39.7966636
+     ],
+     [
+      -93.5388217,
+      39.7962876
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -93.566377,
+      39.7903805
+     ],
+     [
+      -93.5663703,
+      39.7899736
+     ],
+     [
+      -93.5665838,
+      39.7899724
+     ],
+     [
+      -93.5665905,
+      39.79038
+     ],
+     [
+      -93.566377,
+      39.7903805
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -93.4753863,
+      39.921792
+     ],
+     [
+      -93.4754005,
+      39.9217674
+     ],
+     [
+      -93.4754243,
+      39.921726
+     ],
+     [
+      -93.4755033,
+      39.921725
+     ],
+     [
+      -93.4755061,
+      39.9219935
+     ],
+     [
+      -93.475492,
+      39.9219937
+     ],
+     [
+      -93.4754028,
+      39.9219949
+     ],
+     [
+      -93.4753884,
+      39.921995
+     ],
+     [
+      -93.4753863,
+      39.921792
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -93.5640889,
+      39.7871908
+     ],
+     [
+      -93.5645317,
+      39.7871772
+     ],
+     [
+      -93.5645347,
+      39.7873869
+     ],
+     [
+      -93.5642275,
+      39.7873963
+     ],
+     [
+      -93.5640922,
+      39.7874005
+     ],
+     [
+      -93.5640889,
+      39.7871908
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -93.5636461,
+      39.7872043
+     ],
+     [
+      -93.5640889,
+      39.7871908
+     ],
+     [
+      -93.5640922,
+      39.7874005
+     ],
+     [
+      -93.5639609,
+      39.7874045
+     ],
+     [
+      -93.5636498,
+      39.787414
+     ],
+     [
+      -93.5636461,
+      39.7872043
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -93.5503673,
+      39.7858821
+     ],
+     [
+      -93.5507942,
+      39.7858749
+     ],
+     [
+      -93.5507964,
+      39.7860122
+     ],
+     [
+      -93.5507975,
+      39.7860808
+     ],
+     [
+      -93.550239,
+      39.7860902
+     ],
+     [
+      -93.5502379,
+      39.7860216
+     ],
+     [
+      -93.5503695,
+      39.7860194
+     ],
+     [
+      -93.5503673,
+      39.7858821
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -93.5499405,
+      39.7858893
+     ],
+     [
+      -93.5503673,
+      39.7858821
+     ],
+     [
+      -93.5503695,
+      39.7860194
+     ],
+     [
+      -93.5502379,
+      39.7860216
+     ],
+     [
+      -93.5499426,
+      39.7860265
+     ],
+     [
+      -93.5499405,
+      39.7858893
+     ]
+    ]
+   ]
+  }
+ ],
+ "where": "(PID LIKE '%[1-9]%') AND (1=1)"
+}

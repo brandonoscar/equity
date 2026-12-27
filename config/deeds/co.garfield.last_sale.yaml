@@ -1,0 +1,27 @@
+source_id: co.garfield.last_sale
+state: CO
+county_fips: "08045"
+# Garfield County CO parcel layer (the layer co.garfield.parcels reads;
+# 28,713 rows, 23,349 with a real date on 2026-12-23): each parcel's latest sale or deed
+# as the assessor carries it, with its price.
+# No seller or buyer is published. One DEED instrument per parcel and date, linked to
+# 08045-<PARCELNB>: the co.garfield.parcels key. Placeholders (1900-01-01) and dates after today are left out.
+api: arcgis
+layer_url: https://maps.garfield-county.com/arcgis/rest/services/webmaps/parcels/FeatureServer/0
+where: "SALEDATE > DATE '1900-01-02' AND SALEDATE <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, PARCELNB, SALEDATE, SALEPRICE]
+date_field: SALEDATE
+single_partition: true
+uid: [PARCELNB, SALEDATE]
+doc_type: DEED
+doc_type_raw: Garfield County CO assessor last sale
+consideration: SALEPRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PARCELNB, county_fips: "08045"}   # = co.garfield.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=43b3c123ae9d4dbbafefc765a7e5115f
+  summary: 'The co.garfield.parcels layer: public ArcGIS REST, no login, token or fee; item licence is an ''as is'', no-warranty, not-a-survey disclaimer (read 2026-12-23). maps.garfield-county.com/robots.txt answers 404 (no rules). No names are read here.'
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

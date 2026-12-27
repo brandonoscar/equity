@@ -31,7 +31,7 @@ from equity.schema.ids import sha256_hex
 from equity.schema.load import load_rows
 
 ADAPTER_FIXTURES = Path(__file__).parent / "fixtures" / "adapters"
-CLOCK = fixed_clock(datetime(2026, 1, 1, tzinfo=UTC))
+CLOCK = fixed_clock(datetime(2027, 1, 1, tzinfo=UTC))
 
 
 def check_contract(cls: type[Adapter], fixture_files: list[Path], con, gate: bool = True) -> None:  # type: ignore[no-untyped-def]
@@ -51,7 +51,7 @@ def check_contract(cls: type[Adapter], fixture_files: list[Path], con, gate: boo
         fetched = Fetched(
             cls.source_id,
             path.as_uri(),
-            datetime(2025, 12, 31, tzinfo=UTC),
+            datetime(2026, 12, 31, tzinfo=UTC),  # after every fixture was recorded
             200,
             content,
             "application/octet-stream",

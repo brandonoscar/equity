@@ -1,0 +1,58 @@
+source_id: ky.dor.delinquent_tax_bills
+state: KY
+county_fips: "21"   # many counties; each row's county is its tab's name
+# Kentucky Department of Revenue "2025 Delinquent Tax Bill Lists" (6/30/26): one workbook, a tab
+# per county, of the property tax bills the sheriffs turned over to the county clerks in April:
+# bill number, owner, property address, map number. NO AMOUNT and no payment status is given: the
+# bill was unpaid when the lists were gathered (June 2026) and may have been paid or sold to a
+# third party since. An unpaid bill is a certificate of delinquency, a lien on the real estate
+# (KRS 134.420) that runs from the January 1 assessment date, so that is the date.
+# Only the 38 counties with no list in ky.county_clerks.delinquent_tax_bills or
+# ky.jefferson.delinquent_tax_bills are read: those two carry the amounts, and reading a county
+# twice would count its bills twice. Butler's tab holds no bill. Bills for business (tangible)
+# property are mixed in and not marked; many of them have no map number.
+# Hopkins prints its owner and address titles over each other's column. Fayette (Lexington) gives
+# no map number. Hardin puts map number and address in one cell, Bath an account number after the
+# map number. Hopkins' (D), (NA) and (ETAL) marks are taken off the name.
+api: xlsx
+url: https://revenue.ky.gov/Property/Documents/2025%20DELINQUENT%20TAX%20BILL%20LISTS.xlsx
+link_from:   # the file name carries the tax year
+  page: https://revenue.ky.gov/Property/Pages/default.aspx
+  pattern: "DELINQUENT(?: |%20)TAX(?: |%20)BILL(?: |%20)LISTS?\\.xlsx"
+tabs:
+  field: county
+  header_row: 3
+  banner: "\\b(?P<tax_year>20\\d\\d) +Delinquent Tax Bills"
+  only: [Adair, Anderson, Ballard, Bath, Boyd, Breathitt, Bullitt, Calloway, Christian, Clay,
+         Clinton, Crittenden, Cumberland, Fayette, Floyd, Fulton, Hardin, Henderson, Hopkins,
+         Kenton, Knott, Lee, Leslie, Lincoln, Madison, Magoffin, Marion, Marshall, Metcalfe,
+         Morgan, Nelson, Pendleton, Pike, Rockcastle, Taylor, Trigg, Webster, Wolfe]
+  titles: {bill: "^bill", owner: "owner", place: "adress and map", address: "address$", parcel: "^map ?#$"}
+  require: [bill, owner]
+  swap: {Hopkins: [owner, address]}
+  split:
+    Bath: {field: parcel, pattern: "(?P<parcel>.*?) ACCT (?P<account>\\d+)"}
+    Hardin: {field: place, pattern: "(?:MAP ID:(?P<parcel>\\S+?)\\.? +)?Subd:(?P<subdivision>.*?)(?: {2,}(?P<address>.*))?"}
+    Hopkins: {field: owner, pattern: "(?P<owner>.*?)(?P<owner_mark>(?: *\\((?:D|NA|ETAL)\\))*)"}
+  # an address of 0 or UNKNOWN, or a map number in the address column; a map number of zeros
+  blanks: {address: "0|UNKNOWN|\\d{2,3}[A-Z]?-[\\w.-]{4,}", parcel: "[0-]*", subdivision: "UNKNOWN"}
+skip_rows: {bill: "^$"}
+county_name_field: county
+year_dates: [tax_year]
+date_field: tax_year
+uid: [county, tax_year, bill]
+number: bill
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Kentucky delinquent property tax bill (Department of Revenue list, no amount given)
+property_address: {line1: address, state_const: KY}
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: County Clerk (delinquent property tax), person_names: false}
+parcel: {kind: pin, field: parcel}   # the PVA map number; county from the row
+extra_pii: [address, place]
+terms:
+  url: https://revenue.ky.gov/Property/Pages/default.aspx
+  summary: "Kentucky Department of Revenue's delinquent tax bill lists, a free workbook linked from its property tax page, no login or CAPTCHA; robots.txt disallows only /NR/. No license or use limit is stated on the page."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

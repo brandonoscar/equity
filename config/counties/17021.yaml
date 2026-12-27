@@ -1,0 +1,30 @@
+source_id: il.christian.parcels
+state: IL
+# Christian County (IL) GIS parcels ('Parcels for REACH popups'), 24,347 rows on 2026-12-23,
+# edited 2026-11-03. Owner, mailing and site address, use, assessed value, owner-occupied
+# exemption.
+layer_url: https://services.arcgis.com/Xn3XOQd1zDlYr9z7/arcgis/rest/services/Parcels/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 2.0
+county: {constant: "021"}
+filter: "ParcelNumber IS NOT NULL AND ParcelNumber <> ''"
+fields:
+  parcel_id: ParcelNumber   # '01-02-03-004-005-00' form
+  owner1: PrimaryName
+  mail_full: PrimaryAddress  # 'street~CITY, ST  ZIP'
+  situs_full: SiteAddress
+  situs_state: {const: IL}
+  land_use_code: PropertyUseCode
+  land_use_desc: PropertyUseDesc
+  homestead: OwnerOccupiedExemption   # 'Yes' / 'No'
+  assessed_value: TotalValue
+  tax_year: {as_retrieved: true}   # no roll-year field
+value_basis: "TotalValue = LandValue + FarmlandValue + BuildingValue + FarmBuildingValue on every sampled row, assessed values (Illinois: one third of market value; farmland by productivity). The layer has no tax-year field, so the value is recorded as observed on the retrieval date."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a0082944b3a1492189a154c097866fdc
+  summary: "Christian County, IL public ArcGIS Online item (credit 'BHA 2025'), public hosted feature service, no login, token or fee. The item's only licence text is 'Public' (read 2026-12-23): no reuse or automation clause found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

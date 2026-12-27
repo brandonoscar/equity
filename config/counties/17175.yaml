@@ -1,0 +1,26 @@
+source_id: il.stark.parcels
+state: IL
+# Stark County (IL) parcels with the assessment roll joined (ArcGIS Online item 'LandParcels
+# Public View', owner Stark_Admin: 'Stark County Land Parcels, republished on 10/30/26. For Public
+# Viewing.'; layer 'OwnershipAssessment', 6,126 rows on 2026-12-18; PrimaryName on 6,053): owner
+# name only.
+# PrimaryAddress / SiteAddress hold the whole address in one string with '~' between the street
+# and 'CITY, ST ZIP' (and a care-of line before it on some rows); the adapter only splits 'LINE,
+# CITY, ST ZIP', so neither is mapped rather than stored as a garbled street line.
+layer_url: https://services6.arcgis.com/IMZwRRU1qL5MDxBH/arcgis/rest/services/LandParcels_Public_View/FeatureServer/1
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "175"}
+fields:
+  parcel_id: ParcelNumber   # '04-19-403-011'
+  owner1: PrimaryName
+  land_use_code: UseCode
+value_basis: "No value field with a roll year: ValuationSlot1-4 are unlabeled value columns (no field says which is land, building or total, or which year), so no values or tax_year are mapped and no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=6bb741b8c709481ea225eaa43720a554
+  summary: "Stark County (IL) ArcGIS Online item 'LandParcels Public View' (owner Stark_Admin; 'For Public Viewing'), public hosted feature view, no login, token or fee. Item licenseInfo and accessInformation empty (read 2026-12-18); no licence or use restriction found. services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

@@ -1,0 +1,76 @@
+{
+ "attributes": [
+  {
+   "Mail Street": "TESTOWNER 517562",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER ABD253",
+   "Owner 2": "",
+   "Parcel": "670000627",
+   "Site Address": "6816 TEST ST",
+   "Site City": "PAWNEE CITY",
+   "Site Zip": "",
+   "_row": "0"
+  },
+  {
+   "Mail Street": "TESTOWNER 98FDDA",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 29552F",
+   "Owner 2": "",
+   "Parcel": "670000669",
+   "Site Address": "3285 TEST ST",
+   "Site City": "PAWNEE CITY",
+   "Site Zip": "",
+   "_row": "1"
+  },
+  {
+   "Mail Street": "TESTOWNER 2A29B1",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER D9EF27",
+   "Owner 2": "",
+   "Parcel": "670000754",
+   "Site Address": "1573 TEST ST",
+   "Site City": "PAWNEE CITY",
+   "Site Zip": "",
+   "_row": "2"
+  },
+  {
+   "Mail Street": "TESTOWNER E152DD",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER A58707",
+   "Owner 2": "",
+   "Parcel": "670000756",
+   "Site Address": "",
+   "Site City": "PAWNEE CITY",
+   "Site Zip": "",
+   "_row": "3"
+  },
+  {
+   "Mail Street": "TESTOWNER E152DD",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER A58707",
+   "Owner 2": "",
+   "Parcel": "670000757",
+   "Site Address": "2733 TEST ST",
+   "Site City": "PAWNEE CITY",
+   "Site Zip": "",
+   "_row": "4"
+  },
+  {
+   "Mail Street": "TESTOWNER 014772",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 46479E",
+   "Owner 2": "",
+   "Parcel": "670000764",
+   "Site Address": "800 TEST ST",
+   "Site City": "PAWNEE CITY",
+   "Site Zip": "",
+   "_row": "5"
+  }
+ ],
+ "layer": "https://nebraskaassessorsonline.us",
+ "member": null,
+ "rows": [
+  0,
+  6
+ ]
+}

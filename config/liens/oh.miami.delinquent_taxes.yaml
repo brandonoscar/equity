@@ -1,0 +1,31 @@
+source_id: oh.miami.delinquent_taxes
+state: OH
+county_fips: "39109"
+# Miami County OH parcel layer: parcels with a delinquent balance (Delinquency > 0; 521 rows on
+# 2026-12-23), with the owner, tax mailing address and the delinquent amount. Delinquent taxes
+# are a lien on the parcel (ORC 5721.10); a senior lien, not a judgment. No delinquency date is
+# published, so the date is the day the list was read. Debt kind: tax_delinquency.
+api: arcgis
+layer_url: https://services3.arcgis.com/wCWf4EGMg4PzHwzA/ArcGIS/rest/services/parcel_joined/FeatureServer/0
+where: "Delinquency > 0"
+single_partition: true
+order_by: [OBJECTID]
+select: [OBJECTID, PARCEL, PPOwner, Delinquency, TaxPAddr, TaxPCity, TaxPState, TaxPZip]
+listed_on: listed_on
+date_field: listed_on
+uid: PARCEL
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Miami County delinquent real estate tax
+amount: Delinquency
+parties:
+  - role: debtor
+    name: PPOwner
+    address: {line1: TaxPAddr, city: TaxPCity, state: TaxPState, zip: TaxPZip}
+  - {role: creditor, const: Miami County Treasurer}
+parcel: {kind: pin, field: PARCEL, county_fips: "39109"}   # = oh.miami.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=456fe1d0bcbc48f783483608c0f27011
+  summary: "Miami County, Ohio ArcGIS Online organization, item 'Miami County Parcels', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,76 @@
+{
+ "attributes": [
+  {
+   "Mail Street": "TESTOWNER 5E6FD1",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 1AA161",
+   "Owner 2": "",
+   "Parcel": "0000023.00",
+   "Site Address": "9004 TEST ST",
+   "Site City": "SUPERIOR",
+   "Site Zip": "68978",
+   "_row": "0"
+  },
+  {
+   "Mail Street": "TESTOWNER 2C6822",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 658140",
+   "Owner 2": "",
+   "Parcel": "0000082.00",
+   "Site Address": "427 TEST ST",
+   "Site City": "SUPERIOR",
+   "Site Zip": "68978",
+   "_row": "1"
+  },
+  {
+   "Mail Street": "TESTOWNER 1AC21D",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 799273",
+   "Owner 2": "",
+   "Parcel": "0000534.00",
+   "Site Address": "6310 TEST ST",
+   "Site City": "SUPERIOR",
+   "Site Zip": "68978",
+   "_row": "2"
+  },
+  {
+   "Mail Street": "TESTOWNER D84FD4",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 0A58AB",
+   "Owner 2": "",
+   "Parcel": "0000600.00",
+   "Site Address": "7718 TEST ST",
+   "Site City": "SUPERIOR",
+   "Site Zip": "68978",
+   "_row": "3"
+  },
+  {
+   "Mail Street": "TESTOWNER 57B0C5",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 17FFE3",
+   "Owner 2": "",
+   "Parcel": "0000607.00",
+   "Site Address": "5294 TEST ST",
+   "Site City": "SUPERIOR",
+   "Site Zip": "68978",
+   "_row": "4"
+  },
+  {
+   "Mail Street": "TESTOWNER 2C2DE9",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 3EF9BC",
+   "Owner 2": "",
+   "Parcel": "0000744.00",
+   "Site Address": "8388 TEST ST",
+   "Site City": "SUPERIOR",
+   "Site Zip": "68978",
+   "_row": "5"
+  }
+ ],
+ "layer": "https://nebraskaassessorsonline.us",
+ "member": null,
+ "rows": [
+  0,
+  6
+ ]
+}

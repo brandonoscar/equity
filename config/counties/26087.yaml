@@ -1,0 +1,33 @@
+source_id: mi.lapeer.parcels
+state: MI
+# Lapeer County (MI) parcels 'as provided by Lapeer County GIS - updated as of 2023', published by
+# the Lapeer County Road Commission (a county public agency; ArcGIS Online item 'Parcels_2023',
+# owner Lapeer_CRC; 43,573 rows on 2026-12-18, data last edited 2024-12-20, row 'Updated' dates
+# up to 2024-10-24; Owner on 43,470, Address on 43,371): owner, owner mailing address, property
+# address, class, assessed value, homestead percent, last sale. No public parcel layer of the
+# County's own was found. A dated snapshot.
+layer_url: https://services8.arcgis.com/n1QQsnAVBkeegRxs/arcgis/rest/services/Parcels_2023/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "087"}
+fields:
+  parcel_id: PID         # '001-016-014-02'
+  owner1: Owner
+  mail_line1: OAddress
+  mail_city: OCity
+  mail_state: OState
+  mail_zip: OZip
+  situs_line1: Address   # house number + street; no number where none is assigned
+  situs_city: City
+  situs_state: State
+  situs_zip: Zip
+  land_use_code: Class
+value_basis: "Assessed (assessed value) and Homestead (exemption percent) are present but the layer has no roll-year field (Updated is a per-row edit date, not a roll year) and is a dated snapshot, so no values or tax_year are mapped and no assessment facts are emitted. LiberPage / DateSold / SaleAmt (sale, not recording, date) are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a7d08aaaac9040e0bf5bc4049dbf1c54
+  summary: "Lapeer County Road Commission ArcGIS Online org (owner Lapeer_CRC; its public items are road, drainage, culvert, PASER and right-of-way layers) item 'Parcels_2023', snippet 'Parcel Lines as provided by Lapeer County GIS - updated as of 2023', public hosted feature service, no login, token or fee. No description, licenseInfo or accessInformation (read 2026-12-18); no use restriction found. services8.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

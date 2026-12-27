@@ -1,0 +1,95 @@
+{
+ "rows": [
+  {
+   "amount_due": "$121.00",
+   "entry": "1",
+   "owner": "TESTOWNER B3B5AB",
+   "parcel_number": "0312429003"
+  },
+  {
+   "amount_due": "$183.00",
+   "entry": "2",
+   "owner": "TESTOWNER 2E3596",
+   "parcel_number": "0312429005"
+  },
+  {
+   "amount_due": "$483.00",
+   "entry": "3",
+   "owner": "TESTOWNER 1BA496",
+   "parcel_number": "0312278003"
+  },
+  {
+   "amount_due": "$995.00",
+   "entry": "4",
+   "owner": "TESTOWNER 6AC1A2",
+   "parcel_number": "0312480002"
+  },
+  {
+   "amount_due": "$54.00",
+   "entry": "6",
+   "owner": "TESTOWNER 08E74A",
+   "parcel_number": "0312435003"
+  },
+  {
+   "amount_due": "$582.00",
+   "entry": "7",
+   "owner": "TESTOWNER 41BB0D",
+   "parcel_number": "0312481001"
+  },
+  {
+   "amount_due": "$405.00",
+   "entry": "8",
+   "owner": "TESTOWNER F5CDA7 LLC",
+   "parcel_number": "0312279018"
+  },
+  {
+   "amount_due": "$357.00",
+   "entry": "9",
+   "owner": "TESTOWNER B402E7",
+   "parcel_number": "0312433003"
+  },
+  {
+   "amount_due": "$100.00",
+   "entry": "10",
+   "owner": "TESTOWNER B402E7",
+   "parcel_number": "0312433007"
+  },
+  {
+   "amount_due": "$367.00",
+   "entry": "11",
+   "owner": "TESTOWNER C5C087",
+   "parcel_number": "1327353006"
+  },
+  {
+   "amount_due": "$59.00",
+   "entry": "12",
+   "owner": "TESTOWNER 8D9958",
+   "parcel_number": "1327358007"
+  },
+  {
+   "amount_due": "$92.00",
+   "entry": "13",
+   "owner": "TESTOWNER DFA977",
+   "parcel_number": "1327359013"
+  },
+  {
+   "amount_due": "$1,089.00",
+   "entry": "14",
+   "owner": "TESTOWNER 19C592",
+   "parcel_number": "1327355009"
+  },
+  {
+   "amount_due": "$1,011.00",
+   "entry": "15",
+   "owner": "TESTOWNER 58CE75",
+   "parcel_number": "1328477006"
+  },
+  {
+   "amount_due": "$301.00",
+   "entry": "16",
+   "owner": "TESTOWNER CD6F20",
+   "parcel_number": "1327358001"
+  }
+ ],
+ "url": "https://cms4files1.revize.com/buchanancounty/PublicationList.doc.pdf"
+}

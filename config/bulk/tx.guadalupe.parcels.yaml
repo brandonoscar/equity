@@ -1,0 +1,122 @@
+# Guadalupe County, TX parcels: Guadalupe Appraisal District's 2026 certified appraisal roll as
+# of supplement 64, a zip of True Automation PACS 8.0 'appraisal export' files on the district's
+# Certified Appraisal Roll page (https://guadalupead.org/certified-appraisal-roll/, '2026
+# Certified Appraisal Roll as of Supplement 64', 73.7 MB, posted 2026-12-17). Read by
+# src/equity/adapters/csv_parcels.py from ..._APPRAISAL_INFO.TXT (PROP.TXT in the layout: one
+# fixed-width record per property and owner), positions from the 'Appraisal Export Layout -
+# 8.0.34.xlsx' in the same zip (File #2: Property). The other 16 members (land, improvements,
+# entities, agents...) are not read. The district replaces the supplement file as it posts new
+# supplements (the 'Supplement 0' file, values at certification, stays): point layer_url and
+# csv.member (its name carries the export date and dataset id) at the newest file.
+# The host is WordPress on the a8c CDN. On 2026-12-23 this client's Range requests to the same
+# kind of host got HTTP 403 from Brazos and Nueces CAD, and a 'Checking your browser...' page
+# from Bell CAD (those counties were skipped); guadalupead.org answered the health check and the
+# fixture read. A 403 here would fail the fetch and health (CsvParcelError / not ok).
+#
+# Why a separate source: StratMap 2026 already has Guadalupe's 100,650 polygons with owners and
+# values, keyed on PROP_ID = this file's prop_id without its leading zeros ('000000013277' ->
+# '13277', the {match} form below). parcel_uid (48187-<id>) is then the same in both: 96,041 of
+# the 100,566 real property ids here are StratMap PROP_IDs (2026-12-23). This source adds what
+# StratMap lacks: each parcel's deed of record (number, volume and page, date), linked to the
+# parcel.
+#
+# Checked 2026-12-23: 113,625 records of 9,714 characters (ASCII), one per prop_id (a property
+# held in undivided interests has one prop_id per owner, partial_owner 'T' on 4,327), all
+# prop_val_yr 2026. prop_type_cd: R 100,566 kept; MH (mobile homes) 5,975, P (business personal
+# property) 4,838 and MN (minerals) 2,246 dropped by exclude_prefix; sup_action 'D' (a property
+# deleted by a supplement) is dropped too (none in this file).
+# Owner: the 'current appraisal owner' block (appr_*, positions 4480-4860), not the property
+# year owner (py_*, 597-990): the deed fields follow the current owner (of the 5,033 records
+# where the two names differ, 4,863 carry a 2026 deed date: sold during 2026). Confidential
+# owners (Tax Code 25.025; appr_confidential_flag 'T', 13 records) have a blank name and
+# address in this block, so they read as no owner; the parcel, values and deed stay.
+# Mailing: line 1 is mostly a care-of or second name ('C/O', 'ATTN:', '%') when line 2 holds the
+# street; lines 2 and 3 are joined. appr_addr_country (US, blank, NONUS, MX...) is not mapped.
+#
+# Deeds: deed_dt is 'MMDDYYYY' (8 digits, no separators) on 95,740 real records, blank on
+# 4,826; no type column, so the label is 'last deed of record'. The district's text in the
+# volume/page fields shows the 'deed' is sometimes another document (1,245 real records:
+# UNRECORDED WILL 155, DIVORCE DECREE 150, PROBATED WILL 124, MARRIAGE CERT 61, DEATH
+# CERTIFICATE 52, HEIR SHIP 24...): those have no volume and page here, and most have no usable
+# number either. TODO(Brandon): 80 of them carry one plain number and a date and are written as
+# deeds (no field form drops a deed by another column's text). deed_num is the clerk's instrument number in several eras' forms
+# ('YYYY99NNNNNN' 50,540, 'YYYY-99NNNNNN' 9,003, 'YY-NNNNNN' 7,918, 'YYYYNNNNNN' 6,174, plain
+# numbers...), '0' on older deeds that carry only volume and page, and text on a few ('2019-OR-
+# 1234' style 124, 'HEIR'...). It is read only when it is one number or 'N-N' (the {match}
+# below), else no number. deed_book_id / deed_book_page are read only as a 1-4 digit volume and
+# a 1-4 digit page, together (deed_ref_pattern): from 2014 on the district writes the year and
+# the instrument number there ('2023' / '99001376'), and text ('HEIR' / 'SHIP') on some: those
+# are not a volume and page. Written:
+# 94,429 deeds (86,435 by number, 7,994 by volume/page only), dated 1901-06-18 to 2026-12-13;
+# 1,298 dated records have neither. 13 dates before 1900 (1870s-1890s: no 1/1/1900 placeholder
+# in this file) are left out by deed_date_min. TODO(Brandon): 330 written deeds carry a January 1
+# date (e.g. 1/1/2023 on instrument 2023-99001376, a mid-January number), as in Johnson; kept as
+# written, since the district does not say they are placeholders.
+#
+# Not mapped: the land and improvement values (homestead and non-homestead parts in four
+# columns: no sum form; market_value is their total with ag and timber market value on every
+# kept record), appraised_val, assessed_val (after the 10% homestead cap), the productivity
+# values, the legal description, acreage, the agents and the py_*/jan1_* owner blocks.
+source_id: tx.guadalupe.parcels
+state: TX
+layer_url: "https://guadalupead.org/wp-content/uploads/2026/12/2026-GCO-Certified-Appraisal-Roll-as-of-Supplement-64.zip"
+order_by: _row
+min_interval_s: 1.0
+county: {constant: "187"}      # FIPS 48187
+csv:
+  member: 2026-12-17_017674_APPRAISAL_INFO.TXT
+  fixed_width:                 # [start, length], 1-based (Appraisal Export Layout 8.0.34)
+    prop_id: [1, 12]
+    prop_type_cd: [13, 5]
+    prop_val_yr: [18, 5]
+    sup_action: [35, 2]
+    situs_street_prefx: [1040, 10]
+    situs_street: [1050, 50]
+    situs_street_suffix: [1100, 10]
+    situs_city: [1110, 30]
+    situs_zip: [1140, 10]
+    deed_book_id: [1994, 20]
+    deed_book_page: [2014, 20]
+    deed_dt: [2034, 25]
+    hs_exempt: [2609, 1]
+    land_state_cd: [2742, 10]
+    market_value: [4214, 14]
+    situs_num: [4460, 15]
+    appr_owner_name: [4492, 70]
+    appr_addr_line1: [4562, 60]
+    appr_addr_line2: [4622, 60]
+    appr_addr_line3: [4682, 60]
+    appr_addr_city: [4742, 50]
+    appr_addr_state: [4792, 50]
+    appr_addr_zip: [4847, 5]
+    deed_num: [5358, 50]
+  exclude_prefix:
+    prop_type_cd: [P, M, A]    # business personal, mobile home, mineral, automobile
+    sup_action: [D]            # deleted by a supplement
+fields:
+  parcel_id: {match: prop_id, pattern: "0*([1-9][0-9]*)"}   # = StratMap PROP_ID
+  owner1: appr_owner_name
+  mail_line1: appr_addr_line1
+  mail_line2: {join: [appr_addr_line2, appr_addr_line3]}
+  mail_city: appr_addr_city
+  mail_state: appr_addr_state
+  mail_zip: appr_addr_zip
+  situs_line1: [situs_num, situs_street_prefx, situs_street, situs_street_suffix]
+  situs_city: situs_city
+  situs_zip: situs_zip
+  total_value: market_value
+  tax_year: prop_val_yr        # '02026'
+  land_use_code: land_state_cd # Comptroller state property category (A1, C1, D1...)
+  homestead: {lookup: [hs_exempt], codes: {"T": "Y"}}   # 'T' = has the homestead exemption; 'F' = unknown, not 'no'
+  deed_number: {match: deed_num, pattern: "([0-9]+(?:-[0-9]+)?)"}
+  deed_ref: [deed_book_id, deed_book_page]   # volume and page, both or neither (pattern below)
+  deed_date: {mmddyyyy: deed_dt}
+deed_ref_pattern: "^(?P<book>[0-9]{1,4})-(?P<page>[0-9]{1,4})$"
+deed_date_min: "1900-01-02"
+value_basis: "market_value = Guadalupe Appraisal District 2026 market value (land, improvements, ag and timber market value; the layout's 'Property market value'), as of supplement 64, stored as appraised total. appraised_val, assessed_val (after the homestead cap) and the productivity values are not mapped. tax_year = prop_val_yr (2026 on every record); Texas appraises as of January 1."
+terms:
+  url: https://guadalupead.org/certified-appraisal-roll/
+  summary: "Guadalupe Appraisal District Certified Appraisal Roll page: 'The files provided reflect values as of certification (Supplement 0 = Values at certification). For Appraisal Rolls that are not listed below, please submit an Open Records request', zips of the PACS appraisal export with its layout, free, no login. No license, use, redistribution, commercial-use or automated-access clause on the page or the home page, and no paid tier (read 2026-12-23); footer '© 2026 Copyright Guadalupe Appraisal District'. guadalupead.org/robots.txt: 'User-agent: * Disallow: /wp-admin/' (the wp-content files are allowed). The host serves byte ranges (only the one member is read)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

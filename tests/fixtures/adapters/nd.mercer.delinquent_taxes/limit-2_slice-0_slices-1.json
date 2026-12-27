@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "BB-144-88-90-25-01",
+   "as_of": "2026-12-23",
+   "interest": "83.27",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "oldest_due_date": "2025-03-01",
+   "owner": "TESTOWNER C72B22",
+   "past_due": "1697.00",
+   "penalty": "139.81",
+   "real_account": "BB-144-88-90-25-01",
+   "site_address": "4641 TEST ST",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "1473.92",
+   "tax_years": "2024 2025",
+   "type": "RE"
+  },
+  {
+   "account": "HH-144-86-90-01-24",
+   "as_of": "2026-12-23",
+   "interest": "0.00",
+   "mail_city": "OAKES",
+   "mail_state": "ND",
+   "mail_street": "TESTOWNER 049986",
+   "mail_zip": "58474",
+   "oldest_due_date": "2026-03-02",
+   "owner": "TESTOWNER F840A5",
+   "past_due": "609.75",
+   "penalty": "61.09",
+   "real_account": "HH-144-86-90-01-24",
+   "site_address": "3699 TEST ST",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "548.66",
+   "tax_years": "2025",
+   "type": "RE"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "0",
+  "slices": "1"
+ },
+ "url": "https://itax.tylertech.com/MercerND"
+}

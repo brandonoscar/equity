@@ -1,0 +1,42 @@
+source_id: va.hanover.parcels
+state: VA
+# Hanover County (VA) 'Hanover Parcels' on the County's ArcGIS Online organization (item owner
+# hanovercounty; 52,587 rows on 2026-12-18, data last edited 2026-12-18; GPIN on every row,
+# OWN_NAME1 on 52,139): real estate parcels with the Assessor's owner, owner mailing address,
+# site address, land and improvement values, deed book and page and zoning. Not the
+# 'Hanover County Floodplain Parcels' service (Hanover_County_Parcels, a 2023 snapshot for a
+# FEMA floodplain project) and not the yearly 'Hanover Parcels Archive 20xx' copies.
+# OWN_NAME2 is empty on every row (0 rows on 2026-12-18) and MAIL_COUNTRY (filled on a handful
+# of foreign addresses) is not mapped. Site address is filled on 45,777 rows (ADDRESS is the
+# house number; the rest are vacant lots without an assigned address).
+layer_url: https://services2.arcgis.com/sKZWgJlU6SekCzQV/arcgis/rest/services/Hanover_Parcels/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "085"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: GPIN        # '6788-69-7729'
+  owner1: OWN_NAME1
+  mail_line1: MAIL_ADDRESS
+  mail_city: MAIL_CITY
+  mail_state: MAIL_STATE
+  mail_zip: MAIL_ZIP
+  situs_line1: [ADDRESS, ST_PREFIX, ST_NAME, ST_TYPE, ST_SUFFIX, APT]
+  situs_city: CITY       # postal city ('Mechanicsville')
+  situs_state: STATE
+  situs_zip: ZIP
+  land_value: LAND_VALUE
+  bldg_value: IMPROVEMENTS_VALUE
+  deed_book: DEED_BOOK_NUMBER
+  deed_page: DEED_BOOK_PAGE
+  zoning: ZONING_LIST
+extra_pii: [OWN_NAME2, LEGAL_DESCRIPTION]
+value_basis: "LAND_VALUE / IMPROVEMENTS_VALUE = the County's current real estate assessment of land and improvements (Virginia assesses real estate at 100% of fair market value, Va. Code 58.1-3201); no total field (land + improvements is the assessment). LAND_VALUE is above 0 on 51,573 rows and IMPROVEMENTS_VALUE on 44,928 (vacant land and exempt parcels carry 0, recorded as published). No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not a guessed roll year. DEED_BOOK_NUMBER / DEED_BOOK_PAGE = the Circuit Court book and page of the last deed (filled on 52,139 rows), carried on owner rows; no deed date, so no instrument is written."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=29a51191adb44da58b1fe61636373d4b
+  summary: "Hanover County, VA ArcGIS Online organization (item owner hanovercounty, the same account that publishes the County's parcel archives and floodplain maps), item 'Hanover Parcels' ('Hanover real estate parcels with assessment and other administrative data'), public hosted feature service, no login, token or fee. The item has no description, licenseInfo or accessInformation (read 2026-12-18), and no item of the organization's 683 public items states a licence, redistribution, resale or mailing-list restriction. services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

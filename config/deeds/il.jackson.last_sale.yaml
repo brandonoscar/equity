@@ -1,0 +1,27 @@
+source_id: il.jackson.last_sale
+state: IL
+county_fips: "17077"
+# Jackson County IL parcel layer (the layer il.jackson.parcels reads;
+# 34,252 rows, 14,831 with a real date on 2026-12-23): each parcel's latest sale or deed
+# as the assessor carries it, with its price.
+# No seller or buyer is published. One DEED instrument per parcel and date, linked to
+# 17077-<GIS_PIN>: the il.jackson.parcels key. Placeholders (1900-01-01) and dates after today are left out.
+api: arcgis
+layer_url: https://services1.arcgis.com/23PZWuLADSqYBEO7/arcgis/rest/services/Reach_Parcels/FeatureServer/2
+where: "LastSaleDate > DATE '1900-01-02' AND LastSaleDate <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, GIS_PIN, LastSaleDate, LastSalePrice]
+date_field: LastSaleDate
+single_partition: true
+uid: [GIS_PIN, LastSaleDate]
+doc_type: DEED
+doc_type_raw: Jackson County IL assessor last sale
+consideration: LastSalePrice
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: GIS_PIN, county_fips: "17077"}   # = il.jackson.parcels parcel_id
+terms:
+  url: https://services1.arcgis.com/23PZWuLADSqYBEO7/arcgis/rest/services/Reach_Parcels/FeatureServer
+  summary: 'The il.jackson.parcels layer: public ArcGIS REST, no login, token or fee; the item or service carries no licence or use-restriction text (read 2026-12-23). services*.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules). No names are read here.'
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

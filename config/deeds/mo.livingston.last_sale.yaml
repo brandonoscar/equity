@@ -1,0 +1,27 @@
+source_id: mo.livingston.last_sale
+state: MO
+county_fips: "29117"
+# Livingston County MO parcel layer (the layer mo.livingston.parcels reads; 10,884 rows, 10,824
+# with SALEDATE on 2026-12-23): each parcel's latest sale as the layer carries it. RECORDING is
+# the deed book and page. No seller or buyer is published. One DEED instrument per parcel and
+# sale date, no parties, the price as consideration (0 or blank = none), linked to 29117-<PID>:
+# the mo.livingston.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://livingstongis.integritygis.com/Geocortex/Essentials/REST/sites/Livingston_County_MO_Public/map/mapservices/1/rest/services/x/MapServer/7
+where: "PID LIKE '%[1-9]%' AND SALEDATE >= DATE '1901-01-01' AND SALEDATE <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, PID, SALEDATE, SALEAMT, RECORDING]
+date_field: SALEDATE
+single_partition: true
+uid: [PID, SALEDATE]
+doc_type: DEED
+doc_type_raw: Livingston County MO assessor last sale
+consideration: SALEAMT
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PID, county_fips: "29117"}   # = mo.livingston.parcels parcel_id
+terms:
+  url: https://livingstongis.integritygis.com/Geocortex/Essentials/REST/sites/Livingston_County_MO_Public
+  summary: "Livingston County (MO) Assessor's public web map on IntegrityGIS / Surveying And Mapping (SAM), Geocortex site Livingston_County_MO_Public; public, no login, token or fee (guest access; sibling county sites on the same servers that require login answer 403 to guests and are not used). Map service copyrightText and description are empty; the site's public viewer configuration (read 2026-12-18) carries no licence, copyright, redistribution or commercial-use text, and a scan of every public viewer configuration on the IntegrityGIS servers (2026-12-18) found no no-reproduction, no-redistribution or consent-required clause. livingstongis.integritygis.com/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

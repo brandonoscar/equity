@@ -1,0 +1,35 @@
+source_id: va.hopewell_city.parcels
+state: VA
+# City of Hopewell (VA) parcels with the assessor's record, from the city's hosted map layer:
+# owner, mailing address, land, improvement and total value (10,271 rows on 2026-12-23, data last
+# edited 2026-01).
+layer_url: https://services6.arcgis.com/qoizQNHtOUcG4soU/arcgis/rest/services/Hopewell_Landmarks_and_Historic_Places_Register_WFL1/FeatureServer/4
+filter: "OwnerName IS NOT NULL AND SUBPAR IS NOT NULL"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "670"}
+fields:
+  tax_year: {as_retrieved: true}   # Assmnt1D is a per-parcel change date; values as observed on retrieval
+  parcel_id: SUBPAR      # '0030110'
+  owner1: OwnerName
+  owner2: OwnerName2
+  mail_line1: Mailing_Addr
+  mail_city: Mailing_City
+  mail_state: Mailing_State
+  mail_zip: Mailing_Zip
+  situs_line1: Situs_Addr
+  situs_city: {const: HOPEWELL}
+  situs_state: {const: VA}
+  land_value: Land_Val
+  bldg_value: Improv_Val
+  total_value: Tot_Assem
+  year_built: YrBuilt
+value_basis: "Land_Val / Improv_Val / Tot_Assem are the city assessor's values (Virginia assesses at 100%). The layer states no roll year, so they are dated by retrieval."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=323a5b8c1bdb4c95852cd910d99919d3
+  summary: "City of Hopewell (VA) ArcGIS Online organization, item 'Hopewell Landmarks and Historic Places Register' (its Parcels layer is the whole city), public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

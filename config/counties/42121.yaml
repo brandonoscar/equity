@@ -1,0 +1,23 @@
+source_id: pa.venango.parcels
+state: PA
+# Venango County (PA) parcels as published by the Northwest PA Commission (regional planning
+# council; ArcGIS Online item Venango_County_Parcels, 36,272 rows; data last edited 2022-06-23):
+# owner short name and situs only. No mailing address and no values.
+layer_url: https://services7.arcgis.com/6h8O0NpKpUyHiCti/arcgis/rest/services/Venango_County_Parcels/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "121"}
+fields:
+  parcel_id: PIN           # '01-01-04A'
+  owner1: ShortName        # the assessment office's short owner name
+  situs_line1: Situs
+  situs_state: {const: PA}
+value_basis: "No value fields in this layer (owner short name, situs, utilities and zoning only). The copy was last edited 2022-06-23."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=26f65bed94c948d9bf82d8023613e6ac
+  summary: "ArcGIS Online org 'NORTHWEST PA COMMISSION' (urlKey NWPA-COMMISSION, the regional planning council for Clarion, Crawford, Erie, Forest, Lawrence, Venango and Warren counties), item 'Venango_County_Parcels', public hosted feature service, no login, token or fee; 36,272 rows, data last edited 2022-06-23. No licenseInfo or use restriction on the item (read 2026-12-18). The PASDA copy ('Venango Parcels 202306') has parcel number and situs but no owner. services7.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

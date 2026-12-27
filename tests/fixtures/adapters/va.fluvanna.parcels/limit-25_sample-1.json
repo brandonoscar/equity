@@ -1,0 +1,658 @@
+{
+ "attributes": [
+  {
+   "FULLADDR": "TESTOWNER A967C3",
+   "MADD1": "TESTOWNER F3A283",
+   "MCITY": "CHARLOTTESVILLE",
+   "MDBOOK": "611",
+   "MDPAGE": 757,
+   "MIMPRV": 222000,
+   "MLNAM": "TESTOWNER 2EBF41 LLC",
+   "MLUSE": 20,
+   "MPRCIT": "KESWICK",
+   "MPRSTA": "VA",
+   "MPRZP1": "22947",
+   "MSTATE": "VA",
+   "MTOTLD": 121065,
+   "MTOTPR": 343065,
+   "MZIP5": 22905,
+   "MZONE": "A-1",
+   "OBJECTID": 1,
+   "PIN": "1 A 6"
+  },
+  {
+   "FULLADDR": "TESTOWNER 4BAF87",
+   "MADD1": "TESTOWNER 1CA3DD",
+   "MCITY": "CHARLOTTESVILLE",
+   "MDBOOK": "257",
+   "MDPAGE": 152,
+   "MIMPRV": 0,
+   "MLNAM": "TESTOWNER DAA773",
+   "MLUSE": 20,
+   "MPRCIT": null,
+   "MPRSTA": null,
+   "MPRZP1": null,
+   "MSTATE": "VA",
+   "MTOTLD": 1200,
+   "MTOTPR": 1200,
+   "MZIP5": 22911,
+   "MZONE": "A-1",
+   "OBJECTID": 2,
+   "PIN": "1 A A8"
+  },
+  {
+   "FULLADDR": "TESTOWNER 39B7C3",
+   "MADD1": "TESTOWNER 4A8A9A",
+   "MCITY": "KESWICK",
+   "MDBOOK": "4533",
+   "MDPAGE": 0,
+   "MIMPRV": 227740,
+   "MLNAM": "TESTOWNER 5FDC1B",
+   "MLUSE": 20,
+   "MPRCIT": "KESWICK",
+   "MPRSTA": "VA",
+   "MPRZP1": "22947",
+   "MSTATE": "VA",
+   "MTOTLD": 45180,
+   "MTOTPR": 272920,
+   "MZIP5": 22947,
+   "MZONE": "A-1",
+   "OBJECTID": 3,
+   "PIN": "1 A 1"
+  },
+  {
+   "FULLADDR": "TESTOWNER DAA34F",
+   "MADD1": "TESTOWNER F3A283",
+   "MCITY": "CHARLOTTESVILLE",
+   "MDBOOK": "611",
+   "MDPAGE": 757,
+   "MIMPRV": 625400,
+   "MLNAM": "TESTOWNER 2EBF41 LLC",
+   "MLUSE": 50,
+   "MPRCIT": "KESWICK",
+   "MPRSTA": "VA",
+   "MPRZP1": "22947",
+   "MSTATE": "VA",
+   "MTOTLD": 239070,
+   "MTOTPR": 864470,
+   "MZIP5": 22905,
+   "MZONE": "A-1",
+   "OBJECTID": 4,
+   "PIN": "1 A 6A"
+  },
+  {
+   "FULLADDR": "TESTOWNER E93882",
+   "MADD1": "TESTOWNER 4BF8DF",
+   "MCITY": "CHARLOTTESVILLE",
+   "MDBOOK": "4801",
+   "MDPAGE": 0,
+   "MIMPRV": 85560,
+   "MLNAM": "TESTOWNER 93BEDB LLC",
+   "MLUSE": 50,
+   "MPRCIT": "KESWICK",
+   "MPRSTA": "VA",
+   "MPRZP1": "22947",
+   "MSTATE": "VA",
+   "MTOTLD": 267240,
+   "MTOTPR": 352800,
+   "MZIP5": 22901,
+   "MZONE": "A-1",
+   "OBJECTID": 5,
+   "PIN": "1 1 1"
+  },
+  {
+   "FULLADDR": "TESTOWNER 91C0B7",
+   "MADD1": "TESTOWNER 4BF8DF",
+   "MCITY": "CHARLOTTESVILLE",
+   "MDBOOK": "4801",
+   "MDPAGE": 0,
+   "MIMPRV": 39300,
+   "MLNAM": "TESTOWNER 93BEDB LLC",
+   "MLUSE": 20,
+   "MPRCIT": "KESWICK",
+   "MPRSTA": "VA",
+   "MPRZP1": "22947",
+   "MSTATE": "VA",
+   "MTOTLD": 47300,
+   "MTOTPR": 86600,
+   "MZIP5": 22901,
+   "MZONE": "A-1",
+   "OBJECTID": 6,
+   "PIN": "1 1 3"
+  },
+  {
+   "FULLADDR": "TESTOWNER 7B3B6D",
+   "MADD1": "TESTOWNER 4BF8DF",
+   "MCITY": "CHARLOTTESVILLE",
+   "MDBOOK": "4801",
+   "MDPAGE": 0,
+   "MIMPRV": 0,
+   "MLNAM": "TESTOWNER 93BEDB LLC",
+   "MLUSE": 20,
+   "MPRCIT": "KESWICK",
+   "MPRSTA": "VA",
+   "MPRZP1": "22947",
+   "MSTATE": "VA",
+   "MTOTLD": 71460,
+   "MTOTPR": 71460,
+   "MZIP5": 22901,
+   "MZONE": "A-1",
+   "OBJECTID": 7,
+   "PIN": "1 A 5"
+  },
+  {
+   "FULLADDR": "TESTOWNER 86F0FC",
+   "MADD1": "TESTOWNER 69C306",
+   "MCITY": "KESWICK",
+   "MDBOOK": "812",
+   "MDPAGE": 448,
+   "MIMPRV": 347000,
+   "MLNAM": "TESTOWNER 3FFDC9",
+   "MLUSE": 20,
+   "MPRCIT": "KESWICK",
+   "MPRSTA": "VA",
+   "MPRZP1": "22947",
+   "MSTATE": "VA",
+   "MTOTLD": 50805,
+   "MTOTPR": 397805,
+   "MZIP5": 22947,
+   "MZONE": "A-1",
+   "OBJECTID": 8,
+   "PIN": "1 A 3"
+  },
+  {
+   "FULLADDR": "TESTOWNER 183F3C",
+   "MADD1": "TESTOWNER B8F6AF",
+   "MCITY": "KESWICK",
+   "MDBOOK": "816",
+   "MDPAGE": 0,
+   "MIMPRV": 394500,
+   "MLNAM": "TESTOWNER E5BCF9",
+   "MLUSE": 50,
+   "MPRCIT": "KESWICK",
+   "MPRSTA": "VA",
+   "MPRZP1": "22947",
+   "MSTATE": "VA",
+   "MTOTLD": 212600,
+   "MTOTPR": 607100,
+   "MZIP5": 22947,
+   "MZONE": "A-1",
+   "OBJECTID": 9,
+   "PIN": "1 A 6B"
+  },
+  {
+   "FULLADDR": "TESTOWNER 9BC522",
+   "MADD1": "TESTOWNER 3F23E3",
+   "MCITY": "KESWICK",
+   "MDBOOK": "845",
+   "MDPAGE": 423,
+   "MIMPRV": 275200,
+   "MLNAM": "TESTOWNER 9B98EF",
+   "MLUSE": 20,
+   "MPRCIT": "KESWICK",
+   "MPRSTA": "VA",
+   "MPRZP1": "22947",
+   "MSTATE": "VA",
+   "MTOTLD": 45000,
+   "MTOTPR": 320200,
+   "MZIP5": 22947,
+   "MZONE": "A-1",
+   "OBJECTID": 10,
+   "PIN": "1 A 2"
+  },
+  {
+   "FULLADDR": "TESTOWNER 743414",
+   "MADD1": "TESTOWNER 928834",
+   "MCITY": "KESWICK",
+   "MDBOOK": "1230",
+   "MDPAGE": null,
+   "MIMPRV": 460300,
+   "MLNAM": "TESTOWNER 165CD5",
+   "MLUSE": 20,
+   "MPRCIT": "KESWICK",
+   "MPRSTA": "VA",
+   "MPRZP1": "22947",
+   "MSTATE": "VA",
+   "MTOTLD": 45000,
+   "MTOTPR": 505300,
+   "MZIP5": 22947,
+   "MZONE": "A-1",
+   "OBJECTID": 11,
+   "PIN": "3 30 1"
+  },
+  {
+   "FULLADDR": "TESTOWNER 7B3B6D",
+   "MADD1": "TESTOWNER 4BF8DF",
+   "MCITY": "CHARLOTTESVILLE",
+   "MDBOOK": "4801",
+   "MDPAGE": 0,
+   "MIMPRV": 0,
+   "MLNAM": "TESTOWNER 93BEDB LLC",
+   "MLUSE": 20,
+   "MPRCIT": "KESWICK",
+   "MPRSTA": "VA",
+   "MPRZP1": "22947",
+   "MSTATE": "VA",
+   "MTOTLD": 9090,
+   "MTOTPR": 9090,
+   "MZIP5": 22901,
+   "MZONE": "A-1",
+   "OBJECTID": 12,
+   "PIN": "1 A 7"
+  },
+  {
+   "FULLADDR": "TESTOWNER 745913",
+   "MADD1": "TESTOWNER B5D091",
+   "MCITY": "KESWICK",
+   "MDBOOK": "2063",
+   "MDPAGE": null,
+   "MIMPRV": 280700,
+   "MLNAM": "TESTOWNER 016708 LLC",
+   "MLUSE": 20,
+   "MPRCIT": "KESWICK",
+   "MPRSTA": "VA",
+   "MPRZP1": "22947",
+   "MSTATE": "VA",
+   "MTOTLD": 85000,
+   "MTOTPR": 365700,
+   "MZIP5": 22947,
+   "MZONE": "A-1",
+   "OBJECTID": 13,
+   "PIN": "3 A 2"
+  },
+  {
+   "FULLADDR": "TESTOWNER C0B205",
+   "MADD1": "TESTOWNER AB33F5",
+   "MCITY": "KESWICK",
+   "MDBOOK": "0",
+   "MDPAGE": 0,
+   "MIMPRV": 500200,
+   "MLNAM": "TESTOWNER 37BA91",
+   "MLUSE": 20,
+   "MPRCIT": "KESWICK",
+   "MPRSTA": "VA",
+   "MPRZP1": "22947",
+   "MSTATE": "VA",
+   "MTOTLD": 45000,
+   "MTOTPR": 545200,
+   "MZIP5": 22947,
+   "MZONE": "A-1",
+   "OBJECTID": 14,
+   "PIN": "3 30 2"
+  },
+  {
+   "FULLADDR": "TESTOWNER 5F1396",
+   "MADD1": "TESTOWNER 569577",
+   "MCITY": "KESWICK",
+   "MDBOOK": "3208",
+   "MDPAGE": null,
+   "MIMPRV": 375700,
+   "MLNAM": "TESTOWNER EF37A0",
+   "MLUSE": 20,
+   "MPRCIT": "KESWICK",
+   "MPRSTA": "VA",
+   "MPRZP1": "22947",
+   "MSTATE": "VA",
+   "MTOTLD": 45300,
+   "MTOTPR": 421000,
+   "MZIP5": 22947,
+   "MZONE": "A-1",
+   "OBJECTID": 15,
+   "PIN": "3 30 3"
+  },
+  {
+   "FULLADDR": "TESTOWNER A070DF",
+   "MADD1": "TESTOWNER 10EC93",
+   "MCITY": "KESWICK",
+   "MDBOOK": "1640",
+   "MDPAGE": 0,
+   "MIMPRV": 742500,
+   "MLNAM": "TESTOWNER 6E730D",
+   "MLUSE": 20,
+   "MPRCIT": "KESWICK",
+   "MPRSTA": "VA",
+   "MPRZP1": "22947",
+   "MSTATE": "VA",
+   "MTOTLD": 68200,
+   "MTOTPR": 810700,
+   "MZIP5": 22947,
+   "MZONE": "A-1",
+   "OBJECTID": 16,
+   "PIN": "3 33 19"
+  },
+  {
+   "FULLADDR": "TESTOWNER 35ACF3",
+   "MADD1": "TESTOWNER 3DEEDF",
+   "MCITY": "KESWICK",
+   "MDBOOK": "908",
+   "MDPAGE": 166,
+   "MIMPRV": 671400,
+   "MLNAM": "TESTOWNER E04FF6",
+   "MLUSE": 20,
+   "MPRCIT": "KESWICK",
+   "MPRSTA": "VA",
+   "MPRZP1": "22947",
+   "MSTATE": "VA",
+   "MTOTLD": 60600,
+   "MTOTPR": 732000,
+   "MZIP5": 22947,
+   "MZONE": "A-1",
+   "OBJECTID": 17,
+   "PIN": "3 33 20"
+  },
+  {
+   "FULLADDR": "TESTOWNER 33FA00",
+   "MADD1": "TESTOWNER 85F171",
+   "MCITY": "KESWICK",
+   "MDBOOK": "340",
+   "MDPAGE": 65,
+   "MIMPRV": 0,
+   "MLNAM": "TESTOWNER 653B4D",
+   "MLUSE": 20,
+   "MPRCIT": "KESWICK",
+   "MPRSTA": "VA",
+   "MPRZP1": "22947",
+   "MSTATE": "VA",
+   "MTOTLD": 69700,
+   "MTOTPR": 69700,
+   "MZIP5": 22947,
+   "MZONE": "A-1",
+   "OBJECTID": 18,
+   "PIN": "3 A 2C"
+  },
+  {
+   "FULLADDR": "TESTOWNER 4BAF87",
+   "MADD1": "TESTOWNER 633012",
+   "MCITY": "CHARLOTTESVILLE",
+   "MDBOOK": "76",
+   "MDPAGE": 576,
+   "MIMPRV": 0,
+   "MLNAM": "TESTOWNER 8C8693",
+   "MLUSE": 20,
+   "MPRCIT": null,
+   "MPRSTA": null,
+   "MPRZP1": null,
+   "MSTATE": "VA",
+   "MTOTLD": 45900,
+   "MTOTPR": 45900,
+   "MZIP5": 22906,
+   "MZONE": "A-1",
+   "OBJECTID": 19,
+   "PIN": "3 30 4"
+  },
+  {
+   "FULLADDR": "TESTOWNER 34407B",
+   "MADD1": "TESTOWNER 69510D",
+   "MCITY": "KESWICK",
+   "MDBOOK": "1821",
+   "MDPAGE": 0,
+   "MIMPRV": 662400,
+   "MLNAM": "TESTOWNER D41E2A",
+   "MLUSE": 20,
+   "MPRCIT": "KESWICK",
+   "MPRSTA": "VA",
+   "MPRZP1": "22947",
+   "MSTATE": "VA",
+   "MTOTLD": 58600,
+   "MTOTPR": 721000,
+   "MZIP5": 22947,
+   "MZONE": "A-1",
+   "OBJECTID": 20,
+   "PIN": "3 33 21"
+  },
+  {
+   "FULLADDR": "TESTOWNER E61D39",
+   "MADD1": "TESTOWNER BB40CA",
+   "MCITY": "KESWICK",
+   "MDBOOK": "678",
+   "MDPAGE": 559,
+   "MIMPRV": 455300,
+   "MLNAM": "TESTOWNER 321457",
+   "MLUSE": 20,
+   "MPRCIT": "KESWICK",
+   "MPRSTA": "VA",
+   "MPRZP1": "22947",
+   "MSTATE": "VA",
+   "MTOTLD": 48400,
+   "MTOTPR": 503700,
+   "MZIP5": 22947,
+   "MZONE": "A-1",
+   "OBJECTID": 21,
+   "PIN": "3 30 11"
+  },
+  {
+   "FULLADDR": "TESTOWNER 2FDE71",
+   "MADD1": "TESTOWNER 6102EA",
+   "MCITY": "KESWICK",
+   "MDBOOK": "2996",
+   "MDPAGE": 0,
+   "MIMPRV": 379900,
+   "MLNAM": "TESTOWNER 44D538",
+   "MLUSE": 20,
+   "MPRCIT": "KESWICK",
+   "MPRSTA": "VA",
+   "MPRZP1": "22947",
+   "MSTATE": "VA",
+   "MTOTLD": 45000,
+   "MTOTPR": 424900,
+   "MZIP5": 22947,
+   "MZONE": "A-1",
+   "OBJECTID": 22,
+   "PIN": "3 A A72Y"
+  },
+  {
+   "FULLADDR": "TESTOWNER AE08C6",
+   "MADD1": "TESTOWNER C8A730",
+   "MCITY": "KESWICK",
+   "MDBOOK": "340",
+   "MDPAGE": 65,
+   "MIMPRV": 395700,
+   "MLNAM": "TESTOWNER 653B4D",
+   "MLUSE": 20,
+   "MPRCIT": "KESWICK",
+   "MPRSTA": "VA",
+   "MPRZP1": "22947",
+   "MSTATE": "VA",
+   "MTOTLD": 103600,
+   "MTOTPR": 499300,
+   "MZIP5": 22947,
+   "MZONE": "A-1",
+   "OBJECTID": 23,
+   "PIN": "3 A 2B"
+  },
+  {
+   "FULLADDR": "TESTOWNER 4BAF87",
+   "MADD1": "TESTOWNER 633012",
+   "MCITY": "CHARLOTTESVILLE",
+   "MDBOOK": "76",
+   "MDPAGE": 576,
+   "MIMPRV": 0,
+   "MLNAM": "TESTOWNER 8C8693",
+   "MLUSE": 20,
+   "MPRCIT": null,
+   "MPRSTA": null,
+   "MPRZP1": null,
+   "MSTATE": "VA",
+   "MTOTLD": 45100,
+   "MTOTPR": 45100,
+   "MZIP5": 22906,
+   "MZONE": "A-1",
+   "OBJECTID": 24,
+   "PIN": "3 30 5"
+  },
+  {
+   "FULLADDR": "TESTOWNER 1C6E9D",
+   "MADD1": "TESTOWNER 8A9F69",
+   "MCITY": "KESWICK",
+   "MDBOOK": "260003255",
+   "MDPAGE": null,
+   "MIMPRV": 746100,
+   "MLNAM": "TESTOWNER 16EC95",
+   "MLUSE": 20,
+   "MPRCIT": "KESWICK",
+   "MPRSTA": "VA",
+   "MPRZP1": "22947",
+   "MSTATE": "VA",
+   "MTOTLD": 65000,
+   "MTOTPR": 811100,
+   "MZIP5": 22947,
+   "MZONE": "A-1",
+   "OBJECTID": 25,
+   "PIN": "3 33 26"
+  }
+ ],
+ "layer": "https://services6.arcgis.com/r1gSVrLMgENXcPiq/arcgis/rest/services/FluvannaCo_Tyler_View/FeatureServer/2",
+ "shapes": [
+  {
+   "centroid": [
+    -78.3054554,
+    38.0056895
+   ]
+  },
+  {
+   "centroid": [
+    -78.306896,
+    38.0056218
+   ]
+  },
+  {
+   "centroid": [
+    -78.3075887,
+    38.0048345
+   ]
+  },
+  {
+   "centroid": [
+    -78.3029116,
+    38.0040673
+   ]
+  },
+  {
+   "centroid": [
+    -78.3024941,
+    38.0013032
+   ]
+  },
+  {
+   "centroid": [
+    -78.3026505,
+    38.0024154
+   ]
+  },
+  {
+   "centroid": [
+    -78.3046652,
+    38.0009975
+   ]
+  },
+  {
+   "centroid": [
+    -78.3090274,
+    38.0030796
+   ]
+  },
+  {
+   "centroid": [
+    -78.2986087,
+    38.0014851
+   ]
+  },
+  {
+   "centroid": [
+    -78.3084219,
+    38.0025425
+   ]
+  },
+  {
+   "centroid": [
+    -78.3075824,
+    38.0019027
+   ]
+  },
+  {
+   "centroid": [
+    -78.3006598,
+    38.0017274
+   ]
+  },
+  {
+   "centroid": [
+    -78.3104012,
+    38.0002877
+   ]
+  },
+  {
+   "centroid": [
+    -78.3069615,
+    38.0014911
+   ]
+  },
+  {
+   "centroid": [
+    -78.3057925,
+    38.0007525
+   ]
+  },
+  {
+   "centroid": [
+    -78.2942713,
+    38.0001869
+   ]
+  },
+  {
+   "centroid": [
+    -78.2945929,
+    37.9997369
+   ]
+  },
+  {
+   "centroid": [
+    -78.3102828,
+    37.9987519
+   ]
+  },
+  {
+   "centroid": [
+    -78.3048299,
+    37.9995475
+   ]
+  },
+  {
+   "centroid": [
+    -78.2952864,
+    37.9994731
+   ]
+  },
+  {
+   "centroid": [
+    -78.3067377,
+    37.9985799
+   ]
+  },
+  {
+   "centroid": [
+    -78.313179,
+    37.999313
+   ]
+  },
+  {
+   "centroid": [
+    -78.311191,
+    37.9980673
+   ]
+  },
+  {
+   "centroid": [
+    -78.3040888,
+    37.9989858
+   ]
+  },
+  {
+   "centroid": [
+    -78.2913041,
+    37.99838
+   ]
+  }
+ ],
+ "where": "1=1"
+}

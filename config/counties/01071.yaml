@@ -1,0 +1,38 @@
+source_id: al.jackson.parcels
+state: AL
+# Jackson County (AL) Revenue Commission tax parcels joined to the CAMA roll (KCS-hosted county
+# map service, layer 1 'Parcels'; 44,981 rows on 2026-12-18, Owner filled on 43,808; TaxYearDue 2027 on 43,792 rows, 2028 on 16):
+# owner, owner mailing address, appraised and assessed values, homestead exemption, deed book/page.
+layer_url: https://web3.kcsgis.com/kcsgis/rest/services/Jackson/Public_ISV_Jackson/MapServer/1
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "071"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PARCELID   # '0103050000001000'; PIN is the account key
+  owner1: Owner
+  mail_line1: MailAdd1
+  mail_line2: MailAdd2
+  mail_city: MailCity
+  mail_state: MailState
+  mail_zip: MailZip1
+  land_value: CLandValue
+  bldg_value: CImpValue
+  total_value: TTV
+  assessed_value: TAV
+  # Alabama homestead exemption types (Department of Revenue, revenue.alabama.gov/property-tax/
+  # homestead-exemptions): H1 regular, H2 / H3 age 65 or disabled with income limits, H4 age 65
+  # over the income limit. AB (no published meaning) and blank give nothing (unknown, not 'no').
+  homestead: {lookup: [exemption], codes: {H1: "Y", H2: "Y", H3: "Y", H4: "Y"}}
+  deed_book: DeedBook
+  deed_page: DeedPage
+extra_pii: [MailAdd3]
+value_basis: "CLandValue / CImpValue / TTV = Revenue Commission appraised (market) land, improvement and total value (CLandValue + CImpValue = TTV on sampled rows); TAV = assessed value (Alabama classes: 10% residential, 20% other). The only year field is TaxYearDue (2027 on 43,792 rows, 2028 on 16), which does not say which roll year the values belong to (Alabama lien date is Oct 1), so tax_year is {as_retrieved: true} (as in al.jefferson.parcels): values are recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. homestead = the exemption code (H1 10,642, H3 5,050, H4 2,594, H2 334 rows; AB 2 rows): H1-H4 are the Department of Revenue's homestead exemption types and set homestead Y; other or blank codes are unknown, never 'not homestead'. DeedBook / DeedPage are mapped as published (newer rows carry a year and an instrument number, e.g. book '2022' page '1117689'); DeedRecorded is empty on every row, so no instrument is written. PreviousOwner, TotalTaxDue, UserValue (current-use value) and MailAdd3 (a third mailing line) are not mapped. The site address (SitusAddNumber + SitusAddName) is not mapped: SitusAddNumber is 0 on 17,162 rows that have a street name, which would put a false house number on the line (as in md.washington.parcels)."
+terms:
+  url: https://web3.kcsgis.com/kcsgis/rest/services/Jackson/Public_ISV_Jackson/MapServer
+  summary: "Layer 1 'Parcels' of the Revenue Commission's public interactive viewer service (Public_ISV_Jackson, document title 'Jackson County Revenue GIS (Public)'). Jackson County (AL) Revenue Commission tax-parcel map service on the public ArcGIS Server of its mapping contractor KCS (web3.kcsgis.com; copyrightText 'KCS'; keywords 'Jackson,County,Alabama,Revenue,GIS'), public, no login, token or fee. No license, use-constraint or disclaimer text in the service or layer metadata (read 2026-12-18); no resale, redistribution or mailing-list clause found. No other service in the county's KCS folders carries licence, use-restriction or redistribution text (read 2026-12-18). web3.kcsgis.com/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

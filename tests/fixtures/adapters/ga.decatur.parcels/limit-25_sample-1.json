@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "ADDRESS2": "8118 TEST ST",
+   "ADDRESS3": null,
+   "CITY": "BRINSON",
+   "DIGCLASS": "R",
+   "OBJECTID": 1,
+   "OWNER": "TESTOWNER 68B620",
+   "PARCEL_NUM": "00010008",
+   "STATE": "GA",
+   "ZIP": "39825"
+  },
+  {
+   "ADDRESS2": "8118 TEST ST",
+   "ADDRESS3": null,
+   "CITY": "BRINSON",
+   "DIGCLASS": "J",
+   "OBJECTID": 2,
+   "OWNER": "TESTOWNER 4F6E67",
+   "PARCEL_NUM": "00010009",
+   "STATE": "GA",
+   "ZIP": "39825"
+  },
+  {
+   "ADDRESS2": "1081 TEST ST",
+   "ADDRESS3": null,
+   "CITY": "IRON CITY",
+   "DIGCLASS": "V",
+   "OBJECTID": 3,
+   "OWNER": "TESTOWNER 1A357E",
+   "PARCEL_NUM": "00010007",
+   "STATE": "GA",
+   "ZIP": "39859"
+  },
+  {
+   "ADDRESS2": "8118 TEST ST",
+   "ADDRESS3": null,
+   "CITY": "BRINSON",
+   "DIGCLASS": "J",
+   "OBJECTID": 4,
+   "OWNER": "TESTOWNER 4F6E67",
+   "PARCEL_NUM": "00010010",
+   "STATE": "GA",
+   "ZIP": "39825"
+  },
+  {
+   "ADDRESS2": "827 TEST ST",
+   "ADDRESS3": null,
+   "CITY": "COLQUITT",
+   "DIGCLASS": "R",
+   "OBJECTID": 5,
+   "OWNER": "TESTOWNER C9BAAA",
+   "PARCEL_NUM": "00010003A00",
+   "STATE": "GA",
+   "ZIP": "39837"
+  },
+  {
+   "ADDRESS2": null,
+   "ADDRESS3": null,
+   "CITY": "COLQUITT",
+   "DIGCLASS": "V",
+   "OBJECTID": 6,
+   "OWNER": "TESTOWNER 162D6C",
+   "PARCEL_NUM": "00010010A00",
+   "STATE": "GA",
+   "ZIP": "39837"
+  },
+  {
+   "ADDRESS2": "8102 TEST ST",
+   "ADDRESS3": null,
+   "CITY": "PANAMA CITY",
+   "DIGCLASS": "V",
+   "OBJECTID": 7,
+   "OWNER": "TESTOWNER C886F0",
+   "PARCEL_NUM": "00010011",
+   "STATE": "FL",
+   "ZIP": "32405"
+  },
+  {
+   "ADDRESS2": "8268 TEST ST",
+   "ADDRESS3": null,
+   "CITY": "COLQUITT",
+   "DIGCLASS": "V",
+   "OBJECTID": 8,
+   "OWNER": "TESTOWNER 6C69C7",
+   "PARCEL_NUM": "00010001B00",
+   "STATE": "GA",
+   "ZIP": "39837"
+  },
+  {
+   "ADDRESS2": "2797 TEST ST",
+   "ADDRESS3": null,
+   "CITY": "COLQUITT",
+   "DIGCLASS": "A",
+   "OBJECTID": 9,
+   "OWNER": "TESTOWNER 762311",
+   "PARCEL_NUM": "00010001B01",
+   "STATE": "GA",
+   "ZIP": "39837"
+  },
+  {
+   "ADDRESS2": "8102 TEST ST",
+   "ADDRESS3": null,
+   "CITY": "PANAMA CITY",
+   "DIGCLASS": "V",
+   "OBJECTID": 10,
+   "OWNER": "TESTOWNER 01FBD1",
+   "PARCEL_NUM": "00010001",
+   "STATE": "FL",
+   "ZIP": "32405"
+  },
+  {
+   "ADDRESS2": null,
+   "ADDRESS3": null,
+   "CITY": "COLQUITT",
+   "DIGCLASS": "V",
+   "OBJECTID": 11,
+   "OWNER": "TESTOWNER CAE2B1",
+   "PARCEL_NUM": "00010006",
+   "STATE": "GA",
+   "ZIP": "39837"
+  },
+  {
+   "ADDRESS2": "7753 TEST ST",
+   "ADDRESS3": null,
+   "CITY": "IRON CITY",
+   "DIGCLASS": "V",
+   "OBJECTID": 12,
+   "OWNER": "TESTOWNER 519D89",
+   "PARCEL_NUM": "00010003",
+   "STATE": "GA",
+   "ZIP": "39859"
+  },
+  {
+   "ADDRESS2": "5676 TEST ST",
+   "ADDRESS3": null,
+   "CITY": "KNOXVILLE",
+   "DIGCLASS": "V",
+   "OBJECTID": 13,
+   "OWNER": "TESTOWNER CD1DA4",
+   "PARCEL_NUM": "00010005",
+   "STATE": "TN",
+   "ZIP": "37918"
+  },
+  {
+   "ADDRESS2": "1606 TEST ST",
+   "ADDRESS3": null,
+   "CITY": "BRINSON",
+   "DIGCLASS": "V",
+   "OBJECTID": 14,
+   "OWNER": "TESTOWNER C1DC05",
+   "PARCEL_NUM": "00020020A00",
+   "STATE": "GA",
+   "ZIP": "39825"
+  },
+  {
+   "ADDRESS2": "5203 TEST ST",
+   "ADDRESS3": null,
+   "CITY": "BRINSON",
+   "DIGCLASS": "R",
+   "OBJECTID": 15,
+   "OWNER": "TESTOWNER E132CE",
+   "PARCEL_NUM": "00020019A00",
+   "STATE": "GA",
+   "ZIP": "39825"
+  },
+  {
+   "ADDRESS2": "8118 TEST ST",
+   "ADDRESS3": null,
+   "CITY": "BRINSON",
+   "DIGCLASS": "J",
+   "OBJECTID": 16,
+   "OWNER": "TESTOWNER 4F6E67",
+   "PARCEL_NUM": "00020011A00",
+   "STATE": "GA",
+   "ZIP": "39825"
+  },
+  {
+   "ADDRESS2": "1081 TEST ST",
+   "ADDRESS3": null,
+   "CITY": "IRON CITY",
+   "DIGCLASS": "V",
+   "OBJECTID": 17,
+   "OWNER": "TESTOWNER 1A357E",
+   "PARCEL_NUM": "00020010",
+   "STATE": "GA",
+   "ZIP": "39859"
+  },
+  {
+   "ADDRESS2": "1081 TEST ST",
+   "ADDRESS3": null,
+   "CITY": "IRON CITY",
+   "DIGCLASS": "V",
+   "OBJECTID": 18,
+   "OWNER": "TESTOWNER 677130",
+   "PARCEL_NUM": "00020011",
+   "STATE": "GA",
+   "ZIP": "39859"
+  },
+  {
+   "ADDRESS2": "1682 TEST ST",
+   "ADDRESS3": null,
+   "CITY": "IRON CITY",
+   "DIGCLASS": "R",
+   "OBJECTID": 19,
+   "OWNER": "TESTOWNER 9167E4",
+   "PARCEL_NUM": "00020013A00",
+   "STATE": "GA",
+   "ZIP": "39859"
+  },
+  {
+   "ADDRESS2": "3930 TEST ST",
+   "ADDRESS3": null,
+   "CITY": "COLQUITT",
+   "DIGCLASS": "V",
+   "OBJECTID": 20,
+   "OWNER": "TESTOWNER 583A50",
+   "PARCEL_NUM": "00020012",
+   "STATE": "GA",
+   "ZIP": "39837"
+  },
+  {
+   "ADDRESS2": null,
+   "ADDRESS3": null,
+   "CITY": null,
+   "DIGCLASS": " ",
+   "OBJECTID": 21,
+   "OWNER": " ",
+   "PARCEL_NUM": " ",
+   "STATE": null,
+   "ZIP": null
+  },
+  {
+   "ADDRESS2": "8118 TEST ST",
+   "ADDRESS3": null,
+   "CITY": "BRINSON",
+   "DIGCLASS": "J",
+   "OBJECTID": 22,
+   "OWNER": "TESTOWNER 4F6E67",
+   "PARCEL_NUM": "00020021",
+   "STATE": "GA",
+   "ZIP": "39825"
+  },
+  {
+   "ADDRESS2": "8118 TEST ST",
+   "ADDRESS3": null,
+   "CITY": "BRINSON",
+   "DIGCLASS": "J",
+   "OBJECTID": 23,
+   "OWNER": "TESTOWNER 4F6E67",
+   "PARCEL_NUM": "00020018",
+   "STATE": "GA",
+   "ZIP": "39825"
+  },
+  {
+   "ADDRESS2": null,
+   "ADDRESS3": null,
+   "CITY": null,
+   "DIGCLASS": " ",
+   "OBJECTID": 24,
+   "OWNER": " ",
+   "PARCEL_NUM": " ",
+   "STATE": null,
+   "ZIP": null
+  },
+  {
+   "ADDRESS2": "8118 TEST ST",
+   "ADDRESS3": null,
+   "CITY": "BRINSON",
+   "DIGCLASS": "J",
+   "OBJECTID": 25,
+   "OWNER": "TESTOWNER 4F6E67",
+   "PARCEL_NUM": "00020037",
+   "STATE": "GA",
+   "ZIP": "39825"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/TIhHfn6hMXyrVHu4/arcgis/rest/services/SmartGov_Parcel_Layer_6_2025/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -84.7259165,
+    31.0502925
+   ]
+  },
+  {
+   "centroid": [
+    -84.7178412,
+    31.054847
+   ]
+  },
+  {
+   "centroid": [
+    -84.7282602,
+    31.0552138
+   ]
+  },
+  {
+   "centroid": [
+    -84.7071427,
+    31.0544375
+   ]
+  },
+  {
+   "centroid": [
+    -84.7101891,
+    31.0602705
+   ]
+  },
+  {
+   "centroid": [
+    -84.7042786,
+    31.058431
+   ]
+  },
+  {
+   "centroid": [
+    -84.7015372,
+    31.054801
+   ]
+  },
+  {
+   "centroid": [
+    -84.7027249,
+    31.0607677
+   ]
+  },
+  {
+   "centroid": [
+    -84.7017583,
+    31.0648986
+   ]
+  },
+  {
+   "centroid": [
+    -84.7069184,
+    31.0641308
+   ]
+  },
+  {
+   "centroid": [
+    -84.7285234,
+    31.0621769
+   ]
+  },
+  {
+   "centroid": [
+    -84.7178963,
+    31.0644968
+   ]
+  },
+  {
+   "centroid": [
+    -84.7288922,
+    31.065946
+   ]
+  },
+  {
+   "centroid": [
+    -84.7254441,
+    31.0302128
+   ]
+  },
+  {
+   "centroid": [
+    -84.7260976,
+    31.0284225
+   ]
+  },
+  {
+   "centroid": [
+    -84.7333405,
+    31.0418294
+   ]
+  },
+  {
+   "centroid": [
+    -84.7303293,
+    31.0474251
+   ]
+  },
+  {
+   "centroid": [
+    -84.7372792,
+    31.0456497
+   ]
+  },
+  {
+   "centroid": [
+    -84.7525423,
+    31.0407435
+   ]
+  },
+  {
+   "centroid": [
+    -84.7476637,
+    31.032907
+   ]
+  },
+  {
+   "centroid": [
+    -84.7429365,
+    31.0256896
+   ]
+  },
+  {
+   "centroid": [
+    -84.7278617,
+    31.0264506
+   ]
+  },
+  {
+   "centroid": [
+    -84.7372788,
+    31.02721
+   ]
+  },
+  {
+   "centroid": [
+    -84.7420858,
+    31.0290719
+   ]
+  },
+  {
+   "centroid": [
+    -84.7373422,
+    31.0362885
+   ]
+  }
+ ],
+ "where": "1=1"
+}

@@ -1,0 +1,206 @@
+{
+ "layer": "https://www.monroegis.org/webadaptor/rest/services/Tylers_IAS/Parcels_PublicView/MapServer/0",
+ "rows": [
+  {
+   "DEEDBOOK": 2418,
+   "DEEDPAGE": 8665,
+   "OBJECTID": 1,
+   "PARID": "01.32.1.17",
+   "SALEAMT": 1,
+   "SALEDATE": "04/19/2013"
+  },
+  {
+   "DEEDBOOK": 906,
+   "DEEDPAGE": 220,
+   "OBJECTID": 2,
+   "PARID": "01.31.1.3",
+   "SALEAMT": 180000,
+   "SALEDATE": "11/02/1978"
+  },
+  {
+   "DEEDBOOK": 2436,
+   "DEEDPAGE": 9321,
+   "OBJECTID": 3,
+   "PARID": "01.31.1.3-1",
+   "SALEAMT": 1,
+   "SALEDATE": "04/23/2014"
+  },
+  {
+   "DEEDBOOK": 1889,
+   "DEEDPAGE": 211,
+   "OBJECTID": 4,
+   "PARID": "01.32.1.9",
+   "SALEAMT": 27000,
+   "SALEDATE": "05/27/1993"
+  },
+  {
+   "DEEDBOOK": 2161,
+   "DEEDPAGE": 3924,
+   "OBJECTID": 5,
+   "PARID": "01.32.1.11-2",
+   "SALEAMT": 1,
+   "SALEDATE": "07/28/2003"
+  },
+  {
+   "DEEDBOOK": 2040,
+   "DEEDPAGE": 2715,
+   "OBJECTID": 6,
+   "PARID": "01.9.1.37",
+   "SALEAMT": 1,
+   "SALEDATE": "09/23/1997"
+  },
+  {
+   "DEEDBOOK": 1533,
+   "DEEDPAGE": 243,
+   "OBJECTID": 7,
+   "PARID": "01.32.1.11-3",
+   "SALEAMT": 1,
+   "SALEDATE": "01/09/1987"
+  },
+  {
+   "DEEDBOOK": 2260,
+   "DEEDPAGE": 6936,
+   "OBJECTID": 8,
+   "PARID": "01.113513",
+   "SALEAMT": 425000,
+   "SALEDATE": "03/14/2006"
+  },
+  {
+   "DEEDBOOK": 2179,
+   "DEEDPAGE": 4706,
+   "OBJECTID": 9,
+   "PARID": "01.33.1.57",
+   "SALEAMT": 1,
+   "SALEDATE": "01/14/2004"
+  },
+  {
+   "DEEDBOOK": 2163,
+   "DEEDPAGE": 9242,
+   "OBJECTID": 10,
+   "PARID": "01.93934",
+   "SALEAMT": 1,
+   "SALEDATE": "08/15/2003"
+  },
+  {
+   "DEEDBOOK": 2606,
+   "DEEDPAGE": 5712,
+   "OBJECTID": 11,
+   "PARID": "01.32.1.10-3",
+   "SALEAMT": 10000,
+   "SALEDATE": "04/11/2022"
+  },
+  {
+   "DEEDBOOK": 2674,
+   "DEEDPAGE": 6746,
+   "OBJECTID": 12,
+   "PARID": "01.32.1.10-1",
+   "SALEAMT": 8000,
+   "SALEDATE": "08/06/2025"
+  },
+  {
+   "DEEDBOOK": 2500,
+   "DEEDPAGE": 1466,
+   "OBJECTID": 13,
+   "PARID": "01.32.1.10-2",
+   "SALEAMT": 55000,
+   "SALEDATE": "10/20/2017"
+  },
+  {
+   "DEEDBOOK": 2391,
+   "DEEDPAGE": 8767,
+   "OBJECTID": 14,
+   "PARID": "01.32.1.10-4",
+   "SALEAMT": 600,
+   "SALEDATE": "09/26/2011"
+  },
+  {
+   "DEEDBOOK": 2461,
+   "DEEDPAGE": 5226,
+   "OBJECTID": 15,
+   "PARID": "01.93360",
+   "SALEAMT": 1,
+   "SALEDATE": "10/20/2015"
+  },
+  {
+   "DEEDBOOK": 401,
+   "DEEDPAGE": 950,
+   "OBJECTID": 16,
+   "PARID": "01.32.1.10-5",
+   "SALEAMT": 0,
+   "SALEDATE": "06/17/1971"
+  },
+  {
+   "DEEDBOOK": 2464,
+   "DEEDPAGE": 4607,
+   "OBJECTID": 17,
+   "PARID": "01.32.1.10",
+   "SALEAMT": 1,
+   "SALEDATE": "12/15/2015"
+  },
+  {
+   "DEEDBOOK": 2066,
+   "DEEDPAGE": 9755,
+   "OBJECTID": 18,
+   "PARID": "01.32.1.12-1",
+   "SALEAMT": 1,
+   "SALEDATE": "07/27/1999"
+  },
+  {
+   "DEEDBOOK": 2642,
+   "DEEDPAGE": 3549,
+   "OBJECTID": 19,
+   "PARID": "01.32.1.12",
+   "SALEAMT": 1,
+   "SALEDATE": "12/11/2023"
+  },
+  {
+   "DEEDBOOK": 1959,
+   "DEEDPAGE": 638,
+   "OBJECTID": 20,
+   "PARID": "01.32.1.13",
+   "SALEAMT": 1,
+   "SALEDATE": "06/27/1994"
+  },
+  {
+   "DEEDBOOK": 2498,
+   "DEEDPAGE": 1255,
+   "OBJECTID": 21,
+   "PARID": "01.32.1.11-4",
+   "SALEAMT": 1,
+   "SALEDATE": "09/15/2017"
+  },
+  {
+   "DEEDBOOK": 2648,
+   "DEEDPAGE": 8890,
+   "OBJECTID": 22,
+   "PARID": "01.32.1.11-1",
+   "SALEAMT": 1,
+   "SALEDATE": "04/26/2024"
+  },
+  {
+   "DEEDBOOK": 2161,
+   "DEEDPAGE": 3920,
+   "OBJECTID": 23,
+   "PARID": "01.32.1.11",
+   "SALEAMT": 1,
+   "SALEDATE": "07/28/2003"
+  },
+  {
+   "DEEDBOOK": 2461,
+   "DEEDPAGE": 5226,
+   "OBJECTID": 24,
+   "PARID": "01.32A.1.7",
+   "SALEAMT": 1,
+   "SALEDATE": "10/20/2015"
+  },
+  {
+   "DEEDBOOK": 2461,
+   "DEEDPAGE": 5226,
+   "OBJECTID": 25,
+   "PARID": "01.93362",
+   "SALEAMT": 1,
+   "SALEDATE": "10/20/2015"
+  }
+ ],
+ "where": "(SALEDATE > ' ')"
+}

@@ -1,0 +1,43 @@
+source_id: va.hopewell_city.delinquent_real_estate
+state: VA
+county_fips: "51670"   # City of Hopewell (independent city)
+# City of Hopewell Treasurer, 'Delinquent Report - RE' (DELINQUENT REPORT - CHARGE DETAIL), real
+# estate tax bills unpaid as of 10/31/2026 when read on 2026-12-23, tax years 2005 to 2025:
+# 2,518 bills, $1,552,394.95, both equal to the report's own totals. Each
+# bill prints the property location, the city's parcel number, the tax year, the bill number, the
+# charges and their total (tax, penalty and interest: the amount loaded). The report names no
+# taxpayer, so no debtor is loaded. Unpaid Virginia real estate tax is a lien on the parcel (Va.
+# Code 58.1-3340). Debt kind: tax_delinquency.
+api: pdf
+url: https://hopewellva.gov/DocumentCenter/View/4819/Delinquent-Report---RE---October-2026-PDF?bidId=
+header: DELINQUENT
+pdf_engine: pdfminer
+pdf_blocks:
+  start: ' {3,}[0-9A-Z.]+ +(?:19|20)[0-9]{2} RE +[0-9]+ '
+  keep_spaces: true
+  line_sep: "\n"
+  require: [parcel_number, tax_year, bill_number, amount_due]
+  fields:
+    location: '^ *(\S[^\n]*?) {3,}[0-9A-Z.]+ +(?:19|20)[0-9]{2} RE '
+    parcel_number: ' ([0-9A-Z.]+) +(?:19|20)[0-9]{2} RE '
+    tax_year: ' ((?:19|20)[0-9]{2}) RE +[0-9]+ '
+    bill_number: ' (?:19|20)[0-9]{2} RE +([0-9]+) '
+    amount_due: '^[^\n]* ([0-9,]*\.[0-9]{2}) *(?:\n|$)'
+  doc_fields:
+    list_as_of: 'AS OF ([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'
+us_dates: [list_as_of]
+date_field: list_as_of
+uid: [parcel_number, tax_year, bill_number]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: City of Hopewell delinquent real estate tax
+amount: amount_due
+parties:
+  - {role: creditor, const: City of Hopewell, person_names: false}
+parcel: {kind: pin, field: parcel_number}
+extra_pii: [location]
+terms:
+  url: https://hopewellva.gov/privacy
+  summary: "City of Hopewell VA delinquent real estate tax report, free PDF, no login, CAPTCHA or fee; robots.txt allows the path. The site links a privacy policy (read 2026-12-23: no clause on automated access, scraping, data mining or bulk copying) and no terms of use."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

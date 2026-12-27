@@ -1,0 +1,76 @@
+{
+ "attributes": [
+  {
+   "Mail Street": "TESTOWNER 6E3D3B",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 342008",
+   "Owner 2": "TESTOWNER 4BC0B7",
+   "Parcel": "740005049",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "0"
+  },
+  {
+   "Mail Street": "TESTOWNER E01989",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 50D840",
+   "Owner 2": "",
+   "Parcel": "740011499",
+   "Site Address": "1094 TEST ST",
+   "Site City": "RULO",
+   "Site Zip": "68431",
+   "_row": "1"
+  },
+  {
+   "Mail Street": "TESTOWNER 763186",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 2D9E52",
+   "Owner 2": "",
+   "Parcel": "740033999",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "2"
+  },
+  {
+   "Mail Street": "TESTOWNER 763186",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 2D9E52",
+   "Owner 2": "",
+   "Parcel": "740034006",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "3"
+  },
+  {
+   "Mail Street": "TESTOWNER DA4F0C",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 536B59",
+   "Owner 2": "",
+   "Parcel": "740035096",
+   "Site Address": "3956 TEST ST",
+   "Site City": "DAWSON",
+   "Site Zip": "68337",
+   "_row": "4"
+  },
+  {
+   "Mail Street": "TESTOWNER 763186",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 2D9E52",
+   "Owner 2": "",
+   "Parcel": "740038745",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "5"
+  }
+ ],
+ "layer": "https://nebraskaassessorsonline.us",
+ "member": null,
+ "rows": [
+  0,
+  6
+ ]
+}

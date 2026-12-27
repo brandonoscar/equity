@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "Address_Li": null,
+   "Address__1": null,
+   "City": null,
+   "Deed": null,
+   "FID": 80,
+   "Name": null,
+   "PIDN": "025-00-00-023.01 ",
+   "Property_L": null,
+   "State": null,
+   "Zip_Code": null
+  },
+  {
+   "Address_Li": null,
+   "Address__1": null,
+   "City": null,
+   "Deed": null,
+   "FID": 82,
+   "Name": null,
+   "PIDN": "040-00-00-008.01 ",
+   "Property_L": null,
+   "State": null,
+   "Zip_Code": null
+  },
+  {
+   "Address_Li": null,
+   "Address__1": "4252 TEST ST",
+   "City": "WEST CARROLLTON",
+   "Deed": "390-30",
+   "FID": 83,
+   "Name": "TESTOWNER 2B24B6",
+   "PIDN": "057-00-00-030.05",
+   "Property_L": "TESTOWNER FC4EC5",
+   "State": "OH",
+   "Zip_Code": "45449"
+  },
+  {
+   "Address_Li": null,
+   "Address__1": "4228 TEST ST",
+   "City": "FRANKLIN",
+   "Deed": "355-24",
+   "FID": 84,
+   "Name": "TESTOWNER E26E83",
+   "PIDN": "027-00-00-007.03",
+   "Property_L": "TESTOWNER 21DA3E",
+   "State": "KY",
+   "Zip_Code": "42134"
+  },
+  {
+   "Address_Li": null,
+   "Address__1": "1468 TEST ST",
+   "City": "OWENSBORO",
+   "Deed": "342-278",
+   "FID": 85,
+   "Name": "TESTOWNER 4EB927",
+   "PIDN": "001-00-00-001.00",
+   "Property_L": "TESTOWNER 2361D8",
+   "State": "KY",
+   "Zip_Code": "42304"
+  },
+  {
+   "Address_Li": null,
+   "Address__1": null,
+   "City": null,
+   "Deed": null,
+   "FID": 86,
+   "Name": null,
+   "PIDN": "001-00-00-001.00LO",
+   "Property_L": null,
+   "State": null,
+   "Zip_Code": null
+  },
+  {
+   "Address_Li": null,
+   "Address__1": "2314 TEST ST",
+   "City": "NASHVILLE",
+   "Deed": "301-339",
+   "FID": 87,
+   "Name": "TESTOWNER 16B026",
+   "PIDN": "001-00-00-002.00",
+   "Property_L": "TESTOWNER 4A86FF",
+   "State": "TN",
+   "Zip_Code": "37204"
+  },
+  {
+   "Address_Li": null,
+   "Address__1": "2314 TEST ST",
+   "City": "NASHVILLE",
+   "Deed": "301-339",
+   "FID": 88,
+   "Name": "TESTOWNER 16B026",
+   "PIDN": "001-00-00-003.00",
+   "Property_L": "TESTOWNER 4913AA",
+   "State": "TN",
+   "Zip_Code": "37204"
+  },
+  {
+   "Address_Li": null,
+   "Address__1": "3663 TEST ST",
+   "City": "RUSSELLVILLE",
+   "Deed": "204-378",
+   "FID": 89,
+   "Name": "TESTOWNER 6C3FB1",
+   "PIDN": "001-00-00-004.00",
+   "Property_L": "TESTOWNER 4913AA",
+   "State": "KY",
+   "Zip_Code": "42276"
+  },
+  {
+   "Address_Li": null,
+   "Address__1": "7123 TEST ST",
+   "City": "FRANKLIN",
+   "Deed": "194-332",
+   "FID": 90,
+   "Name": "TESTOWNER E7B26A",
+   "PIDN": "001-00-00-004.01",
+   "Property_L": "TESTOWNER 4913AA",
+   "State": "KY",
+   "Zip_Code": "42134"
+  },
+  {
+   "Address_Li": null,
+   "Address__1": null,
+   "City": null,
+   "Deed": null,
+   "FID": 91,
+   "Name": null,
+   "PIDN": "001-00-00-005.00",
+   "Property_L": null,
+   "State": null,
+   "Zip_Code": null
+  },
+  {
+   "Address_Li": null,
+   "Address__1": "6612 TEST ST",
+   "City": "ADAIRVILLE",
+   "Deed": "334-94",
+   "FID": 92,
+   "Name": "TESTOWNER D40198",
+   "PIDN": "001-00-00-006.00",
+   "Property_L": "TESTOWNER 6CC018",
+   "State": "KY",
+   "Zip_Code": "42202-8034"
+  },
+  {
+   "Address_Li": null,
+   "Address__1": "6272 TEST ST",
+   "City": "FRANKLIN",
+   "Deed": "WB15-86",
+   "FID": 93,
+   "Name": "TESTOWNER E7B26A",
+   "PIDN": "001-00-00-007.00",
+   "Property_L": "TESTOWNER 4913AA",
+   "State": "KY",
+   "Zip_Code": "42134"
+  },
+  {
+   "Address_Li": null,
+   "Address__1": "6272 TEST ST",
+   "City": "FRANKLIN",
+   "Deed": "WB15-86",
+   "FID": 94,
+   "Name": "TESTOWNER E7B26A",
+   "PIDN": "001-00-00-007.00",
+   "Property_L": "TESTOWNER 4913AA",
+   "State": "KY",
+   "Zip_Code": "42134"
+  },
+  {
+   "Address_Li": null,
+   "Address__1": "2211 TEST ST",
+   "City": "FRANKLIN",
+   "Deed": "362-16",
+   "FID": 95,
+   "Name": "TESTOWNER 547B25",
+   "PIDN": "001-00-00-007.01",
+   "Property_L": "TESTOWNER BDB520",
+   "State": "KY",
+   "Zip_Code": "42134"
+  },
+  {
+   "Address_Li": null,
+   "Address__1": null,
+   "City": null,
+   "Deed": null,
+   "FID": 96,
+   "Name": null,
+   "PIDN": "001-00-00-008.00",
+   "Property_L": null,
+   "State": null,
+   "Zip_Code": null
+  },
+  {
+   "Address_Li": null,
+   "Address__1": "6272 TEST ST",
+   "City": "FRANKLIN",
+   "Deed": "WB15-86",
+   "FID": 97,
+   "Name": "TESTOWNER E7B26A",
+   "PIDN": "001-00-00-009.00",
+   "Property_L": "TESTOWNER 4913AA",
+   "State": "KY",
+   "Zip_Code": "42134"
+  },
+  {
+   "Address_Li": null,
+   "Address__1": "4363 TEST ST",
+   "City": "ADAIRVILLE",
+   "Deed": "209-510",
+   "FID": 98,
+   "Name": "TESTOWNER 748239",
+   "PIDN": "001-00-00-010.00",
+   "Property_L": "TESTOWNER 4913AA",
+   "State": "KY",
+   "Zip_Code": "42202"
+  },
+  {
+   "Address_Li": null,
+   "Address__1": "7339 TEST ST",
+   "City": "GOODLETTSVILLE",
+   "Deed": "330-364",
+   "FID": 99,
+   "Name": "TESTOWNER 421B7D LLC",
+   "PIDN": "001-00-00-011.00",
+   "Property_L": "TESTOWNER 6A4AB0",
+   "State": "TN",
+   "Zip_Code": "37072"
+  },
+  {
+   "Address_Li": null,
+   "Address__1": "7339 TEST ST",
+   "City": "GOODLETTSVILLE",
+   "Deed": "330-364",
+   "FID": 100,
+   "Name": "TESTOWNER 421B7D LLC",
+   "PIDN": "001-00-00-011.00",
+   "Property_L": "TESTOWNER 6A4AB0",
+   "State": "TN",
+   "Zip_Code": "37072"
+  },
+  {
+   "Address_Li": null,
+   "Address__1": null,
+   "City": null,
+   "Deed": null,
+   "FID": 101,
+   "Name": null,
+   "PIDN": "001-00-00-012.00",
+   "Property_L": null,
+   "State": null,
+   "Zip_Code": null
+  },
+  {
+   "Address_Li": null,
+   "Address__1": "6696 TEST ST",
+   "City": "ADAIRVILLE",
+   "Deed": "366-113",
+   "FID": 102,
+   "Name": "TESTOWNER DAE6E9 LLLP",
+   "PIDN": "002-00-00-001.00",
+   "Property_L": "TESTOWNER 899290",
+   "State": "KY",
+   "Zip_Code": "42202"
+  },
+  {
+   "Address_Li": null,
+   "Address__1": "6696 TEST ST",
+   "City": "ADAIRVILLE",
+   "Deed": "366-113",
+   "FID": 103,
+   "Name": "TESTOWNER DAE6E9 LLLP",
+   "PIDN": "002-00-00-001.00",
+   "Property_L": "TESTOWNER 899290",
+   "State": "KY",
+   "Zip_Code": "42202"
+  },
+  {
+   "Address_Li": null,
+   "Address__1": null,
+   "City": null,
+   "Deed": null,
+   "FID": 104,
+   "Name": null,
+   "PIDN": "002-00-00-001.00LO",
+   "Property_L": null,
+   "State": null,
+   "Zip_Code": null
+  },
+  {
+   "Address_Li": null,
+   "Address__1": null,
+   "City": null,
+   "Deed": null,
+   "FID": 105,
+   "Name": null,
+   "PIDN": "002-00-00-001.00LO",
+   "Property_L": null,
+   "State": null,
+   "Zip_Code": null
+  }
+ ],
+ "layer": "https://services6.arcgis.com/P3u2F80lQaN3sLkC/arcgis/rest/services/Public_Access_Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -86.6004767,
+    36.8559654
+   ]
+  },
+  {
+   "centroid": [
+    -86.5488482,
+    36.7891078
+   ]
+  },
+  {
+   "centroid": [
+    -86.4218098,
+    36.7942333
+   ]
+  },
+  {
+   "centroid": [
+    -86.6304219,
+    36.7841842
+   ]
+  },
+  {
+   "centroid": [
+    -86.7457271,
+    36.7385355
+   ]
+  },
+  {
+   "centroid": [
+    -86.7477368,
+    36.7392389
+   ]
+  },
+  {
+   "centroid": [
+    -86.7390151,
+    36.7351666
+   ]
+  },
+  {
+   "centroid": [
+    -86.7428776,
+    36.7333707
+   ]
+  },
+  {
+   "centroid": [
+    -86.7455178,
+    36.7332595
+   ]
+  },
+  {
+   "centroid": [
+    -86.741925,
+    36.7302778
+   ]
+  },
+  {
+   "centroid": [
+    -86.7495077,
+    36.7315047
+   ]
+  },
+  {
+   "centroid": [
+    -86.7508926,
+    36.7268677
+   ]
+  },
+  {
+   "centroid": [
+    -86.7463232,
+    36.7287871
+   ]
+  },
+  {
+   "centroid": [
+    -86.7408773,
+    36.726823
+   ]
+  },
+  {
+   "centroid": [
+    -86.742736,
+    36.7266882
+   ]
+  },
+  {
+   "centroid": [
+    -86.7403503,
+    36.7257027
+   ]
+  },
+  {
+   "centroid": [
+    -86.7422143,
+    36.7241594
+   ]
+  },
+  {
+   "centroid": [
+    -86.7479824,
+    36.723002
+   ]
+  },
+  {
+   "centroid": [
+    -86.7496851,
+    36.7151148
+   ]
+  },
+  {
+   "centroid": [
+    -86.7483824,
+    36.7187304
+   ]
+  },
+  {
+   "centroid": [
+    -86.7417965,
+    36.7184868
+   ]
+  },
+  {
+   "centroid": [
+    -86.7518534,
+    36.6992236
+   ]
+  },
+  {
+   "centroid": [
+    -86.7485672,
+    36.7032131
+   ]
+  },
+  {
+   "centroid": [
+    -86.7542276,
+    36.703798
+   ]
+  },
+  {
+   "centroid": [
+    -86.7551404,
+    36.6994898
+   ]
+  }
+ ],
+ "where": "(PIDN IS NOT NULL AND PIDN <> ' ') AND (1=1)"
+}

@@ -1,0 +1,38 @@
+source_id: va.caroline.parcels
+state: VA
+# Caroline County (VA) parcels joined to the county's assessment records: owner, mailing address,
+# building, land, other and total value (23,213 rows on 2026-12-23, data last edited 2025-12).
+layer_url: https://services8.arcgis.com/javH2x6lNvVqxMm3/arcgis/rest/services/Environmental_AGOL_WFL1/FeatureServer/2
+filter: "OWNER1 IS NOT NULL"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "033"}
+fields:
+  tax_year: FY            # the assessment's fiscal year (2025)
+  parcel_id: map_pin     # '102-A-67'
+  owner1: OWNER1
+  owner2: OWNER2
+  mail_line1: OWN_ADDR1
+  mail_line2: OWN_ADDR2
+  mail_city: OWN_CITY
+  mail_state: OWN_STATE
+  mail_zip: OWN_ZIP
+  situs_line1: SITE_ADDR
+  situs_city: SITE_CITY
+  situs_state: {const: VA}
+  situs_zip: SITE_ZIP
+  land_value: LAND_VAL
+  bldg_value: BLDG_VAL
+  total_value: TOTAL_VAL
+  year_built: YEAR_BUILT
+  deed_book: LS_BOOK
+  deed_page: LS_PAGE
+value_basis: "TOTAL_VAL = LAND_VAL + BLDG_VAL + OTHER_VAL (outbuildings), the assessor's values for fiscal year FY (Virginia assesses at 100%). LS_PRICE has no date in this layer and is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=7bba8ba7c60b43cda7e0a811c762aaf4
+  summary: "Caroline County (VA) GIS ArcGIS Online organization (urlKey CarolineGIS), item 'Environmental AGOL_WFL1' (its Parcels layer is the whole county), public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,28 @@
+source_id: il.marion.parcels
+state: IL
+# Marion County (IL) parcels, item 'REACH Parcels' ('Various reference layers for REACH'),
+# 33,867 rows on 2026-12-23. Owner, mailing and site address, class. The publishing ArcGIS org
+# does not name itself; the credit line is the mapping firm's ('Copyright BHA, 2025').
+layer_url: https://services8.arcgis.com/bcQYzj0jmLWRU0zq/arcgis/rest/services/REACH_Parcels/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 2.0
+county: {constant: "121"}
+filter: "PIN IS NOT NULL AND PIN <> ''"
+fields:
+  parcel_id: PIN            # 10 digits
+  owner1: owner1_name
+  mail_line1: mailto_address1
+  mail_line2: mailto_address2
+  mail_city_state_zip: mailto_csz
+  situs_line1: site_address
+  situs_state: {const: IL}
+  land_use_code: class
+value_basis: "The assessment columns split farm from non-farm land and buildings with no total, so no values are mapped. The exemption flags (hel_flag, hes_flag and others) have no published code table and are not mapped. document_no1 has no date and is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=e96863688e184a55be8fadedca9addd5
+  summary: "Marion County (IL) parcel item on ArcGIS Online (the org is unnamed; credit 'Copyright BHA, 2025'), public hosted feature service, no login, token or fee. The item's only licence text is 'Public' (read 2026-12-23): no reuse or automation clause found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

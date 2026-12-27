@@ -1,0 +1,27 @@
+source_id: ia.story.last_sale
+state: IA
+county_fips: "19169"
+# Story County IA parcel layer (the layer ia.story.parcels reads;
+# 42,146 rows, 40,399 with a real date on 2026-12-23): each parcel's latest deed as the
+# assessor carries it, with the deed book and page. No seller is published. One DEED
+# instrument per parcel and date, linked to 19169-<PARCELID>: the ia.story.parcels key.
+# Placeholders (1900-01-01) and dates after today are left out.
+api: arcgis
+layer_url: https://apps.storycounty.com/arcgis/rest/services/parcels/MapServer/0
+where: "DeededDate > DATE '1900-01-02' AND DeededDate <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, PARCELID, DeededDate, DeededBook, DeededPage]
+date_field: DeededDate
+partition: year
+first_year: 1901
+uid: [PARCELID, DeededDate]
+doc_type: DEED
+doc_type_raw: Story County IA assessor last sale
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PARCELID, county_fips: "19169"}   # = ia.story.parcels parcel_id
+terms:
+  url: https://apps.storycounty.com/arcgis/rest/services/parcels/MapServer
+  summary: Story County public ArcGIS REST, no login, token or fee. iteminfo licenseInfo and layer copyrightText are empty (read 2026-12-23). robots.txt answers 404 (no rules). No names are read here.
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

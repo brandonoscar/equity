@@ -1,0 +1,32 @@
+source_id: va.radford_city.parcels
+state: VA
+# City of Radford (VA) parcels, the city GIS office's real estate layer: owner, mailing address,
+# property address and tax category (no values) (10,545 rows on 2026-12-23, data last edited
+# 2025-03).
+layer_url: https://services2.arcgis.com/uBVNRnvxMutOfx4V/arcgis/rest/services/Real_Estate/FeatureServer/3
+filter: "PIN IS NOT NULL AND PIN <> '' AND OWNER > ' '"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "750"}
+fields:
+  parcel_id: PIN          # '13-(6)-SEC11-6'
+  owner1: OWNER
+  owner2: OWNER_ALT
+  mail_line1: OWNER_STREET
+  mail_city: OWNER_CITY
+  mail_state: OWNER_STATE
+  mail_zip: OWNER_ZIP
+  situs_line1: PROPERTY_ADDRESS
+  situs_city: PROPERTY_CITY
+  situs_state: PROPERTY_STATE
+  situs_zip: PROPERTY_ZIP
+  land_use_desc: TAX_CATEGORY
+value_basis: "No value fields in this layer. It is the city's first-quarter 2025 roll: owners who bought later are not in it."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=deb9136793b94d6dae3df39d63370ce4
+  summary: "City of Radford (VA) GIS ArcGIS Online organization (its items are the city's voting, utility, crime and storm maps), item 'Real_Estate' (snippet 'Q1 2025'), public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

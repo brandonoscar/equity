@@ -1,0 +1,28 @@
+source_id: va.bristol.last_sale
+state: VA
+county_fips: "51520"
+# City of Bristol VA parcel layer (the layer va.bristol.parcels reads; 13,586 rows, 13,585 with
+# SALE_DATE on 2026-12-23): each parcel's latest sale as the layer carries it. SALE_DATE is
+# M/D/YYYY text. DEED_BK / DEED_PG are the deed book and page. No seller or buyer is published.
+# One DEED instrument per parcel and sale date, no parties, the price as consideration (0 or
+# blank = none), linked to 51520-<Parcel_No>: the va.bristol.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://services9.arcgis.com/Vhoecg08noPQ7wRF/arcgis/rest/services/Parcels_2026_MAR_Att/FeatureServer/0
+where: "SALE_DATE > ' '"
+order_by: [OBJECTID]
+select: [OBJECTID, Parcel_No, SALE_DATE, SALE_PRICE, DEED_BK, DEED_PG]
+date_field: SALE_DATE
+date_format: {SALE_DATE: mdy}
+single_partition: true
+uid: [Parcel_No, SALE_DATE]
+doc_type: DEED
+doc_type_raw: City of Bristol VA assessor last sale
+consideration: SALE_PRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: Parcel_No, county_fips: "51520"}   # = va.bristol.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=00890ec7b3514f3b9f08c572d16e3d10
+  summary: "City of Bristol, Virginia ArcGIS Online organization (Bristol-VA.maps.arcgis.com), hosted feature service Parcels_2026_MAR_Att (item 00890ec7b3514f3b9f08c572d16e3d10 '2026 Parcels MARCH'), public, query only, free, no login, token or fee. The city Maps page (bristolva.gov/130/Maps) and QuickLinks 'GIS' link the 'City of Bristol, Virginia GIS Web Experience' (e3aacb56) whose 'Parcels' web map (b21a5a31) uses this layer. No licenseInfo or accessInformation on the item and no copyrightText on the layer (read 2026-12-15); the experience disclaimer is accuracy / no-warranty text citing Va. Code 54.1-402 only, with no copy, redistribution or data-sale limits, and the city fees page shows no GIS data sales (research notes county_check29.md). The Maps page also links bristolva.interactivegis.com (login-gated); it is not used. services9.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); bristolva.gov/robots.txt answers 200 (read in the research pass)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

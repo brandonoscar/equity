@@ -1,0 +1,129 @@
+{
+ "rows": [
+  {
+   "buyer_name": "TESTOWNER CD6C0D INC",
+   "instrument_code": "CRN",
+   "instrument_description": "CORPORATION NAME CHANGE",
+   "instrument_number": "202603848",
+   "property_id": "02-0071-19",
+   "sale_date": "2026-06-10",
+   "sale_price": "0",
+   "seller_name": "TESTOWNER E24D6A CO",
+   "transaction_code": "NSY",
+   "transaction_description": "NON SALE"
+  },
+  {
+   "buyer_name": "TESTOWNER 2B3B45",
+   "instrument_code": "COR",
+   "instrument_description": "CORRECTION DEED/DOCUMENT",
+   "instrument_number": "202603611",
+   "property_id": "03-0301-04",
+   "sale_date": "2026-06-04",
+   "sale_price": "25000",
+   "seller_name": "TESTOWNER 0D0464",
+   "transaction_code": "VAL",
+   "transaction_description": "VALID SALE"
+  },
+  {
+   "buyer_name": "TESTOWNER D39AB4",
+   "instrument_code": "TTD",
+   "instrument_description": "TREASURERS TAX DEED IN TRUST",
+   "instrument_number": "202603552",
+   "property_id": "03-0401-38",
+   "sale_date": "2026-06-02",
+   "sale_price": "12648",
+   "seller_name": "TESTOWNER 6D716C",
+   "transaction_code": "",
+   "transaction_description": ""
+  },
+  {
+   "buyer_name": "TESTOWNER CD6C0D INC",
+   "instrument_code": "CRN",
+   "instrument_description": "CORPORATION NAME CHANGE",
+   "instrument_number": "202603847",
+   "property_id": "03-0403-05",
+   "sale_date": "2026-06-10",
+   "sale_price": "0",
+   "seller_name": "TESTOWNER DB0258 INC",
+   "transaction_code": "",
+   "transaction_description": ""
+  },
+  {
+   "buyer_name": "TESTOWNER CD6C0D INC",
+   "instrument_code": "CRN",
+   "instrument_description": "CORPORATION NAME CHANGE",
+   "instrument_number": "202603847",
+   "property_id": "03-0403-07",
+   "sale_date": "2026-06-10",
+   "sale_price": "0",
+   "seller_name": "TESTOWNER DB0258 INC",
+   "transaction_code": "",
+   "transaction_description": ""
+  },
+  {
+   "buyer_name": "TESTOWNER CD6C0D INC",
+   "instrument_code": "CRN",
+   "instrument_description": "CORPORATION NAME CHANGE",
+   "instrument_number": "202603844",
+   "property_id": "03-0421-12",
+   "sale_date": "2026-06-10",
+   "sale_price": "0",
+   "seller_name": "TESTOWNER DB0258 INC",
+   "transaction_code": "NSY",
+   "transaction_description": "NON SALE"
+  },
+  {
+   "buyer_name": "TESTOWNER CD6C0D INC",
+   "instrument_code": "CRN",
+   "instrument_description": "CORPORATION NAME CHANGE",
+   "instrument_number": "202603846",
+   "property_id": "03-0421-21",
+   "sale_date": "2026-06-10",
+   "sale_price": "0",
+   "seller_name": "TESTOWNER DB0258 INC",
+   "transaction_code": "",
+   "transaction_description": ""
+  },
+  {
+   "buyer_name": "TESTOWNER CD6C0D INC",
+   "instrument_code": "CRN",
+   "instrument_description": "CORPORATION NAME CHANGE",
+   "instrument_number": "202603844",
+   "property_id": "03-0441-03",
+   "sale_date": "2026-06-10",
+   "sale_price": "0",
+   "seller_name": "TESTOWNER DB0258 INC",
+   "transaction_code": "NSY",
+   "transaction_description": "NON SALE"
+  },
+  {
+   "buyer_name": "TESTOWNER D39AB4",
+   "instrument_code": "TTD",
+   "instrument_description": "TREASURERS TAX DEED IN TRUST",
+   "instrument_number": "202603468",
+   "property_id": "03-0571-10",
+   "sale_date": "2026-06-02",
+   "sale_price": "15000",
+   "seller_name": "TESTOWNER BDFF68",
+   "transaction_code": "",
+   "transaction_description": ""
+  },
+  {
+   "buyer_name": "TESTOWNER A67A7A INC",
+   "instrument_code": "GBS",
+   "instrument_description": "GRANT BARGAIN SALE DEED",
+   "instrument_number": "202604107",
+   "property_id": "04-0081-25",
+   "sale_date": "2026-06-30",
+   "sale_price": "50000",
+   "seller_name": "TESTOWNER 2C59F6 INC",
+   "transaction_code": "VAL",
+   "transaction_description": "VALID SALE"
+  }
+ ],
+ "search": {
+  "query[sale][dos_max]": "2026-06-30",
+  "query[sale][dos_min]": "2026-06-01"
+ },
+ "url": "https://humboldt-search.gsacorp.io"
+}

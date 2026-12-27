@@ -1,0 +1,206 @@
+{
+ "layer": "https://services1.arcgis.com/yfkLAAFHvfaQckH1/arcgis/rest/services/Lexington_WL_P/FeatureServer/22",
+ "rows": [
+  {
+   "MPGISPIN": "14 2 10",
+   "OBJECTID": 1,
+   "SLH_BOOK": 988,
+   "SLH_PAGE": 0,
+   "SLH_PRICE": 65000,
+   "SLH_SALE_DATE": "3/8/2005 12:00:00 AM"
+  },
+  {
+   "MPGISPIN": "14 2 10A",
+   "OBJECTID": 2,
+   "SLH_BOOK": 850,
+   "SLH_PAGE": 98,
+   "SLH_PRICE": 0,
+   "SLH_SALE_DATE": "7/1/2018 12:00:00 AM"
+  },
+  {
+   "MPGISPIN": "14 2 11",
+   "OBJECTID": 3,
+   "SLH_BOOK": 821,
+   "SLH_PAGE": 44,
+   "SLH_PRICE": 221000,
+   "SLH_SALE_DATE": "4/16/2025 12:00:00 AM"
+  },
+  {
+   "MPGISPIN": "14 3 1",
+   "OBJECTID": 4,
+   "SLH_BOOK": 292,
+   "SLH_PAGE": 1,
+   "SLH_PRICE": 0,
+   "SLH_SALE_DATE": "2/1/2018 12:00:00 AM"
+  },
+  {
+   "MPGISPIN": "14 3 2",
+   "OBJECTID": 5,
+   "SLH_BOOK": 613,
+   "SLH_PAGE": 521,
+   "SLH_PRICE": 80000,
+   "SLH_SALE_DATE": "3/5/1999 12:00:00 AM"
+  },
+  {
+   "MPGISPIN": "14 3 3",
+   "OBJECTID": 6,
+   "SLH_BOOK": 1668,
+   "SLH_PAGE": 33,
+   "SLH_PRICE": 135000,
+   "SLH_SALE_DATE": "6/29/2016 12:00:00 AM"
+  },
+  {
+   "MPGISPIN": "14 3 4",
+   "OBJECTID": 7,
+   "SLH_BOOK": 552,
+   "SLH_PAGE": 472,
+   "SLH_PRICE": 79000,
+   "SLH_SALE_DATE": "12/21/1995 12:00:00 AM"
+  },
+  {
+   "MPGISPIN": "14 3 5",
+   "OBJECTID": 8,
+   "SLH_BOOK": 320,
+   "SLH_PAGE": 670,
+   "SLH_PRICE": 0,
+   "SLH_SALE_DATE": "9/19/2024 4:32:06 PM"
+  },
+  {
+   "MPGISPIN": "14 3 6",
+   "OBJECTID": 9,
+   "SLH_BOOK": 2621,
+   "SLH_PAGE": 44,
+   "SLH_PRICE": null,
+   "SLH_SALE_DATE": "11/20/2024 12:00:00 AM"
+  },
+  {
+   "MPGISPIN": "14 3 8A",
+   "OBJECTID": 10,
+   "SLH_BOOK": 962,
+   "SLH_PAGE": 22,
+   "SLH_PRICE": 140000,
+   "SLH_SALE_DATE": "3/25/2022 12:00:00 AM"
+  },
+  {
+   "MPGISPIN": "14 3 7",
+   "OBJECTID": 11,
+   "SLH_BOOK": 962,
+   "SLH_PAGE": 22,
+   "SLH_PRICE": 140000,
+   "SLH_SALE_DATE": "3/25/2022 12:00:00 AM"
+  },
+  {
+   "MPGISPIN": "14 3 9",
+   "OBJECTID": 12,
+   "SLH_BOOK": 312,
+   "SLH_PAGE": 137,
+   "SLH_PRICE": 0,
+   "SLH_SALE_DATE": "9/19/2024 4:32:06 PM"
+  },
+  {
+   "MPGISPIN": "14 3 8",
+   "OBJECTID": 13,
+   "SLH_BOOK": 312,
+   "SLH_PAGE": 137,
+   "SLH_PRICE": 0,
+   "SLH_SALE_DATE": "9/19/2024 4:32:06 PM"
+  },
+  {
+   "MPGISPIN": "14 3 10",
+   "OBJECTID": 14,
+   "SLH_BOOK": 3378,
+   "SLH_PAGE": 2,
+   "SLH_PRICE": 504500,
+   "SLH_SALE_DATE": "8/27/2021 12:00:00 AM"
+  },
+  {
+   "MPGISPIN": "14 3 10A",
+   "OBJECTID": 15,
+   "SLH_BOOK": 3378,
+   "SLH_PAGE": 2,
+   "SLH_PRICE": 504500,
+   "SLH_SALE_DATE": "8/27/2021 12:00:00 AM"
+  },
+  {
+   "MPGISPIN": "14 3 10B",
+   "OBJECTID": 16,
+   "SLH_BOOK": 873,
+   "SLH_PAGE": 16,
+   "SLH_PRICE": 265000,
+   "SLH_SALE_DATE": "4/23/2025 12:00:00 AM"
+  },
+  {
+   "MPGISPIN": "14 4 1",
+   "OBJECTID": 17,
+   "SLH_BOOK": 767,
+   "SLH_PAGE": 76,
+   "SLH_PRICE": 205000,
+   "SLH_SALE_DATE": "3/10/2022 12:00:00 AM"
+  },
+  {
+   "MPGISPIN": "14 4 2",
+   "OBJECTID": 18,
+   "SLH_BOOK": 527,
+   "SLH_PAGE": 500,
+   "SLH_PRICE": 85000,
+   "SLH_SALE_DATE": "6/17/1994 12:00:00 AM"
+  },
+  {
+   "MPGISPIN": "14 4 3",
+   "OBJECTID": 19,
+   "SLH_BOOK": 3982,
+   "SLH_PAGE": 0,
+   "SLH_PRICE": 115000,
+   "SLH_SALE_DATE": "7/22/2002 12:00:00 AM"
+  },
+  {
+   "MPGISPIN": "14 4 4",
+   "OBJECTID": 20,
+   "SLH_BOOK": 1190,
+   "SLH_PAGE": 9,
+   "SLH_PRICE": 0,
+   "SLH_SALE_DATE": "5/8/2018 12:00:00 AM"
+  },
+  {
+   "MPGISPIN": "14 4 5",
+   "OBJECTID": 21,
+   "SLH_BOOK": 362,
+   "SLH_PAGE": 175,
+   "SLH_PRICE": 0,
+   "SLH_SALE_DATE": "9/19/2024 12:00:00 AM"
+  },
+  {
+   "MPGISPIN": "14 4 6",
+   "OBJECTID": 22,
+   "SLH_BOOK": 1171,
+   "SLH_PAGE": 17,
+   "SLH_PRICE": 0,
+   "SLH_SALE_DATE": "4/30/2020 12:00:00 AM"
+  },
+  {
+   "MPGISPIN": "14 4 7",
+   "OBJECTID": 23,
+   "SLH_BOOK": 189,
+   "SLH_PAGE": 10,
+   "SLH_PRICE": 0,
+   "SLH_SALE_DATE": "1/26/2023 12:00:00 AM"
+  },
+  {
+   "MPGISPIN": "14 4 8",
+   "OBJECTID": 24,
+   "SLH_BOOK": 3055,
+   "SLH_PAGE": 43,
+   "SLH_PRICE": 159900,
+   "SLH_SALE_DATE": "10/30/2018 12:00:00 AM"
+  },
+  {
+   "MPGISPIN": "14 4 9",
+   "OBJECTID": 25,
+   "SLH_BOOK": 1862,
+   "SLH_PAGE": 38,
+   "SLH_PRICE": 141000,
+   "SLH_SALE_DATE": "7/11/2017 12:00:00 AM"
+  }
+ ],
+ "where": "(SLH_SALE_DATE IS NOT NULL AND SLH_SALE_DATE <> ' ')"
+}

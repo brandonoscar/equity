@@ -35,7 +35,7 @@ company automatically:
 |---|---|
 | State company registries | CO 3.15M, CT 1.31M, DC 300k (with beneficial owners), IA 352k, NY 4.29M (plus 7.26M filings and 7.49M name changes), OR 571k, PA 2.39M, RI (weekly new entities, 8k) |
 | State tax rolls that name businesses | TX franchise taxpayers 3.56M, TX sales tax permits 898k, FL tangible property roll 511k |
-| Secured loan filings (UCC) | CO, CT, OR |
+| Secured loan filings (UCC) | CO, OR. CT is broken: 834 filings stored of 853,668 rows the state publishes (checked 2026-12-27) |
 | Licence boards | IL 3.9M, TX 976k, FL 705k, CA real estate 423k, CA contractors 246k (606k officer records), and CO, CT, DE, VA, WA and others |
 | City business licences | Los Angeles, San Francisco, Chicago, Philadelphia, New Orleans, Baton Rouge and others |
 | National | Truck carriers 4.54M, health providers 1.99M, tax-exempt organizations 1.99M, PPP loans 11.5M, SBA loans 2.2M, federal award recipients 29.2M (load unfinished), SEC Form D, insiders and advisers, banks, credit unions, mines, lobbyists |

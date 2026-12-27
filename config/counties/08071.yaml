@@ -1,0 +1,31 @@
+source_id: co.lasanimas.parcels
+state: CO
+# Las Animas County (CO) item 'LasAnimasParcels' (county ArcGIS Online account LasAnimas, layer
+# 2 'Parcels', last edited 2026-12-08): parcel polygons joined to the Assessor's accounts.
+# 18,166 rows on 2026-12-18 (16,935 with an account join; the rest have no PARCELNB and are
+# skipped). Owner name, owner mailing address, situs; no value fields.
+layer_url: https://services7.arcgis.com/NWWOCaXnjdetEWUz/arcgis/rest/services/LasAnimasParcels/FeatureServer/2
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "071"}
+fields:
+  parcel_id: PARCELNB       # assessor parcel number ('14018800'); ACCOUNTNO = 'R' account
+  owner1: NAME
+  mail_line1: ADDRESS1
+  mail_line2: ADDRESS2
+  mail_city: CITY           # mailing city (4,213 rows out of state: CITY/STATE/ZIPCODEM are the owner's)
+  mail_state: STATE
+  mail_zip: ZIPCODEM
+  situs_line1: [STREETNO, DIRECTION, STREETNAME, DESIGNATION, DIRECTIONSUFFIX, UNITNUMBER]
+  situs_zip: ZIPCODES
+  situs_state: {const: CO}
+  land_use_desc: ACCTTYPE   # 'RESIDENTIAL', 'VACANT_LAND', 'AGRICULTURAL', ...
+value_basis: "No value fields in this layer (account type, tax area, acreage, square feet, owner, mailing and situs only). LOCCITY (situs city) is not mapped: it holds the placeholder '0' on 4,195 rows. CAREOF, BUSINESSNAME, LEGAL and the Tyler parcel-editing fields are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=c7d394db7c5742028f2d10ae49b088c6
+  summary: "Las Animas County, Colorado ArcGIS Online item 'LasAnimasParcels' (owner LasAnimas, snippet 'Las Animas County parcels'), public hosted feature service, no login, token or fee. Item licenseInfo and accessInformation empty. The county's companion item 'Tyler_Parcels' (same account) carries a disclaimer only: 'The data contained is under construction. Las Animas County makes no warranty ... The user should not rely on the data provided for any reason ... will not be liable for damages'; no licence, redistribution, commercial-use or consent clause (read 2026-12-18). services7.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

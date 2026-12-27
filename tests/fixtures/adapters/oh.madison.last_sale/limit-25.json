@@ -1,0 +1,206 @@
+{
+ "layer": "https://services8.arcgis.com/HCOT30BFUWvevW8A/arcgis/rest/services/Parcels_Engineer/FeatureServer/13",
+ "rows": [
+  {
+   "DEED": "254/277",
+   "OBJECTID": 11895835,
+   "PAGE": "1770",
+   "TAXPIN": "15-00130.000",
+   "VOLUME": "331",
+   "XFER_DATE": 1500854400000
+  },
+  {
+   "DEED": "OR79/921",
+   "OBJECTID": 11895837,
+   "PAGE": "587",
+   "TAXPIN": "15-00114.000",
+   "VOLUME": "405",
+   "XFER_DATE": 1661990400000
+  },
+  {
+   "DEED": "OR79/919",
+   "OBJECTID": 11895838,
+   "PAGE": "587",
+   "TAXPIN": "15-00113.000",
+   "VOLUME": "405",
+   "XFER_DATE": 1661990400000
+  },
+  {
+   "DEED": "OR79/916",
+   "OBJECTID": 11895840,
+   "PAGE": "587",
+   "TAXPIN": "15-00113.001",
+   "VOLUME": "405",
+   "XFER_DATE": 1661990400000
+  },
+  {
+   "DEED": "OR79/921",
+   "OBJECTID": 11895841,
+   "PAGE": "587",
+   "TAXPIN": "15-00114.000",
+   "VOLUME": "405",
+   "XFER_DATE": 1661990400000
+  },
+  {
+   "DEED": "289/330",
+   "OBJECTID": 11895844,
+   "PAGE": "1373",
+   "TAXPIN": "15-00110.001",
+   "VOLUME": "393",
+   "XFER_DATE": 1637193600000
+  },
+  {
+   "DEED": "282/286",
+   "OBJECTID": 11895845,
+   "PAGE": "1373",
+   "TAXPIN": "15-00228.000",
+   "VOLUME": "393",
+   "XFER_DATE": 1637193600000
+  },
+  {
+   "DEED": "255/714",
+   "OBJECTID": 11895848,
+   "PAGE": "1342",
+   "TAXPIN": "15-00029.000",
+   "VOLUME": "307",
+   "XFER_DATE": 1430784000000
+  },
+  {
+   "DEED": "OR218/2198",
+   "OBJECTID": 11895849,
+   "PAGE": "2599",
+   "TAXPIN": "15-00105.000",
+   "VOLUME": "443",
+   "XFER_DATE": 1758585600000
+  },
+  {
+   "DEED": "OR218/2198",
+   "OBJECTID": 11895850,
+   "PAGE": "1286",
+   "TAXPIN": "15-00158.000",
+   "VOLUME": "426",
+   "XFER_DATE": 1717632000000
+  },
+  {
+   "DEED": "221/132",
+   "OBJECTID": 11895851,
+   "PAGE": "1622",
+   "TAXPIN": "15-00038.000",
+   "VOLUME": "324",
+   "XFER_DATE": 1481241600000
+  },
+  {
+   "DEED": "OR214/1688",
+   "OBJECTID": 11895853,
+   "PAGE": "2117",
+   "TAXPIN": "15-00026.000",
+   "VOLUME": "291",
+   "XFER_DATE": 1370908800000
+  },
+  {
+   "DEED": "289/509",
+   "OBJECTID": 11895854,
+   "PAGE": "824",
+   "TAXPIN": "15-00137.000",
+   "VOLUME": "461",
+   "XFER_DATE": 1794182400000
+  },
+  {
+   "DEED": "289/509",
+   "OBJECTID": 11895855,
+   "PAGE": "824",
+   "TAXPIN": "15-00137.000",
+   "VOLUME": "461",
+   "XFER_DATE": 1794182400000
+  },
+  {
+   "DEED": "184/21",
+   "OBJECTID": 11895856,
+   "PAGE": "1119",
+   "TAXPIN": "15-00170.000",
+   "VOLUME": "304",
+   "XFER_DATE": 1420675200000
+  },
+  {
+   "DEED": "OR257/2423",
+   "OBJECTID": 11895857,
+   "PAGE": "1478",
+   "TAXPIN": "15-00023.000",
+   "VOLUME": "397",
+   "XFER_DATE": 1644883200000
+  },
+  {
+   "DEED": "OR171/60",
+   "OBJECTID": 11895859,
+   "PAGE": "2257",
+   "TAXPIN": "15-00005.000",
+   "VOLUME": "345",
+   "XFER_DATE": 1540252800000
+  },
+  {
+   "DEED": "OR219/2282",
+   "OBJECTID": 11895861,
+   "PAGE": "1121",
+   "TAXPIN": "15-00002.000",
+   "VOLUME": "360",
+   "XFER_DATE": 1578441600000
+  },
+  {
+   "DEED": "OR185/1077",
+   "OBJECTID": 11895863,
+   "PAGE": "0654",
+   "TAXPIN": "15-00159.002",
+   "VOLUME": "308",
+   "XFER_DATE": 1433289600000
+  },
+  {
+   "DEED": "OR14/762",
+   "OBJECTID": 11895864,
+   "PAGE": "671",
+   "TAXPIN": "15-00123.000",
+   "VOLUME": "462",
+   "XFER_DATE": 1796774400000
+  },
+  {
+   "DEED": "OR257/2423",
+   "OBJECTID": 11895865,
+   "PAGE": "1478",
+   "TAXPIN": "15-00023.000",
+   "VOLUME": "397",
+   "XFER_DATE": 1644883200000
+  },
+  {
+   "DEED": "284/400",
+   "OBJECTID": 11895866,
+   "PAGE": "427",
+   "TAXPIN": "15-00146.003",
+   "VOLUME": "327",
+   "XFER_DATE": 1488758400000
+  },
+  {
+   "DEED": "OR254/1988",
+   "OBJECTID": 11895867,
+   "PAGE": "2229",
+   "TAXPIN": "15-00096.000",
+   "VOLUME": "439",
+   "XFER_DATE": 1749945600000
+  },
+  {
+   "DEED": "244/118",
+   "OBJECTID": 11895868,
+   "PAGE": "2223",
+   "TAXPIN": "15-00097.000",
+   "VOLUME": "439",
+   "XFER_DATE": 1750032000000
+  },
+  {
+   "DEED": "OR217/944",
+   "OBJECTID": 11895869,
+   "PAGE": "1098",
+   "TAXPIN": "15-00098.002",
+   "VOLUME": "411",
+   "XFER_DATE": 1678147200000
+  }
+ ],
+ "where": "(XFER_DATE >= DATE '1901-01-01' AND XFER_DATE <= CURRENT_TIMESTAMP)"
+}

@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "CamaFullNumber": "29-147",
+   "CoOwnerName": "",
+   "OBJECTID": 1,
+   "OwnerAddress": "6057 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "BANGOR",
+   "OwnerName": "TESTOWNER 12B41F",
+   "OwnerState": "ME",
+   "OwnerZip": "04401-4226",
+   "PropertyAddress": "7193 TEST ST"
+  },
+  {
+   "CamaFullNumber": "33-35",
+   "CoOwnerName": "TESTOWNER 145ECD",
+   "OBJECTID": 2,
+   "OwnerAddress": "6950 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "BREWER",
+   "OwnerName": "TESTOWNER D54605",
+   "OwnerState": "ME",
+   "OwnerZip": "04412",
+   "PropertyAddress": "2058 TEST ST"
+  },
+  {
+   "CamaFullNumber": "33-23",
+   "CoOwnerName": "",
+   "OBJECTID": 3,
+   "OwnerAddress": "5460 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "BREWER",
+   "OwnerName": "TESTOWNER 0BE5FF",
+   "OwnerState": "ME",
+   "OwnerZip": "04412",
+   "PropertyAddress": "7639 TEST ST"
+  },
+  {
+   "CamaFullNumber": "29-200",
+   "CoOwnerName": "TESTOWNER BA3145",
+   "OBJECTID": 4,
+   "OwnerAddress": "4494 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "BREWER",
+   "OwnerName": "TESTOWNER 1E42D4",
+   "OwnerState": "ME",
+   "OwnerZip": "04412",
+   "PropertyAddress": "6589 TEST ST"
+  },
+  {
+   "CamaFullNumber": "33-98",
+   "CoOwnerName": "TESTOWNER 64166A",
+   "OBJECTID": 5,
+   "OwnerAddress": "8887 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "BREWER",
+   "OwnerName": "TESTOWNER EC2E1A",
+   "OwnerState": "ME",
+   "OwnerZip": "04412-1850",
+   "PropertyAddress": "3022 TEST ST"
+  },
+  {
+   "CamaFullNumber": "29-139",
+   "CoOwnerName": "TESTOWNER 74D9AB",
+   "OBJECTID": 6,
+   "OwnerAddress": "6648 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "BREWER",
+   "OwnerName": "TESTOWNER 0D5D7C",
+   "OwnerState": "ME",
+   "OwnerZip": "04412",
+   "PropertyAddress": "3045 TEST ST"
+  },
+  {
+   "CamaFullNumber": "33-95",
+   "CoOwnerName": "TESTOWNER C0396F",
+   "OBJECTID": 7,
+   "OwnerAddress": "4571 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "BREWER",
+   "OwnerName": "TESTOWNER 14DC1D",
+   "OwnerState": "ME",
+   "OwnerZip": "04412",
+   "PropertyAddress": "5500 TEST ST"
+  },
+  {
+   "CamaFullNumber": "33-58",
+   "CoOwnerName": "TESTOWNER 9F2C99",
+   "OBJECTID": 8,
+   "OwnerAddress": "4479 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "BREWER",
+   "OwnerName": "TESTOWNER 8FE98A",
+   "OwnerState": "ME",
+   "OwnerZip": "04412",
+   "PropertyAddress": "8893 TEST ST"
+  },
+  {
+   "CamaFullNumber": "33-36",
+   "CoOwnerName": "",
+   "OBJECTID": 9,
+   "OwnerAddress": "1517 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "HERMON",
+   "OwnerName": "TESTOWNER E55E1B LLC",
+   "OwnerState": "ME",
+   "OwnerZip": "04401",
+   "PropertyAddress": "4282 TEST ST"
+  },
+  {
+   "CamaFullNumber": "29-198",
+   "CoOwnerName": "TESTOWNER C14856",
+   "OBJECTID": 10,
+   "OwnerAddress": "2938 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "BREWER",
+   "OwnerName": "TESTOWNER 56A3E7",
+   "OwnerState": "ME",
+   "OwnerZip": "04412-2005",
+   "PropertyAddress": "4409 TEST ST"
+  },
+  {
+   "CamaFullNumber": "33-22",
+   "CoOwnerName": "",
+   "OBJECTID": 11,
+   "OwnerAddress": "8689 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "HAMPDEN",
+   "OwnerName": "TESTOWNER 0283A0 LLC",
+   "OwnerState": "ME",
+   "OwnerZip": "04444-1315",
+   "PropertyAddress": "7158 TEST ST"
+  },
+  {
+   "CamaFullNumber": "29-199",
+   "CoOwnerName": "",
+   "OBJECTID": 12,
+   "OwnerAddress": "1042 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "BREWER",
+   "OwnerName": "TESTOWNER D9A476",
+   "OwnerState": "ME",
+   "OwnerZip": "04412",
+   "PropertyAddress": "3966 TEST ST"
+  },
+  {
+   "CamaFullNumber": "33-10",
+   "CoOwnerName": "",
+   "OBJECTID": 13,
+   "OwnerAddress": "2746 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "BEAVERTON",
+   "OwnerName": "TESTOWNER 026CCD",
+   "OwnerState": "OR",
+   "OwnerZip": "97008",
+   "PropertyAddress": "5219 TEST ST"
+  },
+  {
+   "CamaFullNumber": "33-94",
+   "CoOwnerName": "TESTOWNER 5011E9",
+   "OBJECTID": 14,
+   "OwnerAddress": "7842 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "BREWER",
+   "OwnerName": "TESTOWNER 09312B",
+   "OwnerState": "ME",
+   "OwnerZip": "04412",
+   "PropertyAddress": "7579 TEST ST"
+  },
+  {
+   "CamaFullNumber": "33-57",
+   "CoOwnerName": "TESTOWNER A2B7F7",
+   "OBJECTID": 15,
+   "OwnerAddress": "4530 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "BREWER",
+   "OwnerName": "TESTOWNER 3A08CE",
+   "OwnerState": "ME",
+   "OwnerZip": "04412-",
+   "PropertyAddress": "8227 TEST ST"
+  },
+  {
+   "CamaFullNumber": "29-148",
+   "CoOwnerName": "",
+   "OBJECTID": 16,
+   "OwnerAddress": "4228 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "LEVANT",
+   "OwnerName": "TESTOWNER B8965E LLC",
+   "OwnerState": "ME",
+   "OwnerZip": "04456",
+   "PropertyAddress": "1245 TEST ST"
+  },
+  {
+   "CamaFullNumber": "33-11",
+   "CoOwnerName": "TESTOWNER B8A166",
+   "OBJECTID": 17,
+   "OwnerAddress": "487 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "BREWER",
+   "OwnerName": "TESTOWNER 5C76A6",
+   "OwnerState": "ME",
+   "OwnerZip": "04412",
+   "PropertyAddress": "8999 TEST ST"
+  },
+  {
+   "CamaFullNumber": "33-21",
+   "CoOwnerName": "TESTOWNER 66F08A",
+   "OBJECTID": 18,
+   "OwnerAddress": "3430 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "BREWER",
+   "OwnerName": "TESTOWNER 31A6E3",
+   "OwnerState": "ME",
+   "OwnerZip": "04412",
+   "PropertyAddress": "105 TEST ST"
+  },
+  {
+   "CamaFullNumber": "29-149",
+   "CoOwnerName": "TESTOWNER 266DE0",
+   "OBJECTID": 19,
+   "OwnerAddress": "3428 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "BREWER",
+   "OwnerName": "TESTOWNER 221B8F",
+   "OwnerState": "ME",
+   "OwnerZip": "04412",
+   "PropertyAddress": "1804 TEST ST"
+  },
+  {
+   "CamaFullNumber": "29-158",
+   "CoOwnerName": "",
+   "OBJECTID": 20,
+   "OwnerAddress": "4749 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "BANGOR",
+   "OwnerName": "TESTOWNER DDBF6A LLC",
+   "OwnerState": "ME",
+   "OwnerZip": "04401-6181",
+   "PropertyAddress": "4746 TEST ST"
+  },
+  {
+   "CamaFullNumber": "33-68",
+   "CoOwnerName": "TESTOWNER 2A7CB0",
+   "OBJECTID": 21,
+   "OwnerAddress": "5664 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "BREWER",
+   "OwnerName": "TESTOWNER 97E1BD",
+   "OwnerState": "ME",
+   "OwnerZip": "04412",
+   "PropertyAddress": "2741 TEST ST"
+  },
+  {
+   "CamaFullNumber": "33-37",
+   "CoOwnerName": "",
+   "OBJECTID": 22,
+   "OwnerAddress": "4320 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "BREWER",
+   "OwnerName": "TESTOWNER EF9C94",
+   "OwnerState": "ME",
+   "OwnerZip": "04412",
+   "PropertyAddress": "3102 TEST ST"
+  },
+  {
+   "CamaFullNumber": "33-125",
+   "CoOwnerName": "TESTOWNER 77C2F6",
+   "OBJECTID": 23,
+   "OwnerAddress": "8172 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "BREWER",
+   "OwnerName": "TESTOWNER E46284",
+   "OwnerState": "ME",
+   "OwnerZip": "04412",
+   "PropertyAddress": "7826 TEST ST"
+  },
+  {
+   "CamaFullNumber": "29-112",
+   "CoOwnerName": "TESTOWNER 82BAEF",
+   "OBJECTID": 24,
+   "OwnerAddress": "2669 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "BANGOR",
+   "OwnerName": "TESTOWNER DD646B",
+   "OwnerState": "ME",
+   "OwnerZip": "04401-5008",
+   "PropertyAddress": "7413 TEST ST"
+  },
+  {
+   "CamaFullNumber": "33-126",
+   "CoOwnerName": "",
+   "OBJECTID": 25,
+   "OwnerAddress": "8243 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "DEDHAM",
+   "OwnerName": "TESTOWNER 76394B",
+   "OwnerState": "ME",
+   "OwnerZip": "04429",
+   "PropertyAddress": "4580 TEST ST"
+  }
+ ],
+ "layer": "https://services2.arcgis.com/lRgPCeKl2fhodmT9/arcgis/rest/services/AxisGISDataSync/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -68.7636934,
+    44.7943008
+   ]
+  },
+  {
+   "centroid": [
+    -68.7582938,
+    44.795941
+   ]
+  },
+  {
+   "centroid": [
+    -68.7593987,
+    44.7960067
+   ]
+  },
+  {
+   "centroid": [
+    -68.7624062,
+    44.7944318
+   ]
+  },
+  {
+   "centroid": [
+    -68.7557633,
+    44.7960911
+   ]
+  },
+  {
+   "centroid": [
+    -68.7645908,
+    44.794278
+   ]
+  },
+  {
+   "centroid": [
+    -68.7564379,
+    44.7961538
+   ]
+  },
+  {
+   "centroid": [
+    -68.7577868,
+    44.7961189
+   ]
+  },
+  {
+   "centroid": [
+    -68.7585208,
+    44.7961061
+   ]
+  },
+  {
+   "centroid": [
+    -68.7627669,
+    44.794378
+   ]
+  },
+  {
+   "centroid": [
+    -68.7594946,
+    44.7961382
+   ]
+  },
+  {
+   "centroid": [
+    -68.7625195,
+    44.7946014
+   ]
+  },
+  {
+   "centroid": [
+    -68.7601674,
+    44.7961291
+   ]
+  },
+  {
+   "centroid": [
+    -68.7566414,
+    44.7962927
+   ]
+  },
+  {
+   "centroid": [
+    -68.7580088,
+    44.7962889
+   ]
+  },
+  {
+   "centroid": [
+    -68.7638995,
+    44.7943925
+   ]
+  },
+  {
+   "centroid": [
+    -68.7603013,
+    44.7963114
+   ]
+  },
+  {
+   "centroid": [
+    -68.759608,
+    44.7962942
+   ]
+  },
+  {
+   "centroid": [
+    -68.7641292,
+    44.7944984
+   ]
+  },
+  {
+   "centroid": [
+    -68.7632274,
+    44.7946146
+   ]
+  },
+  {
+   "centroid": [
+    -68.7573116,
+    44.7964147
+   ]
+  },
+  {
+   "centroid": [
+    -68.7586849,
+    44.7963384
+   ]
+  },
+  {
+   "centroid": [
+    -68.7552717,
+    44.7962723
+   ]
+  },
+  {
+   "centroid": [
+    -68.7670622,
+    44.7942485
+   ]
+  },
+  {
+   "centroid": [
+    -68.7555851,
+    44.7963234
+   ]
+  }
+ ],
+ "where": "(CamaFullNumber IS NOT NULL AND OwnerName > ' ') AND (1=1)"
+}

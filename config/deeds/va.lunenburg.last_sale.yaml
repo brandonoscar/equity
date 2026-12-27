@@ -1,0 +1,31 @@
+source_id: va.lunenburg.last_sale
+state: VA
+county_fips: "51111"
+# Lunenburg County VA parcel layer (the layer va.lunenburg.parcels reads; 16,429 rows, 10,180
+# with Most_Recent_Sale_Date on 2026-12-23): each parcel's latest sale as the layer carries it.
+# Most_Recent_Sale_Date is M/D/YYYY text. Most_Recent_Instrument is the deed reference. One DEED
+# instrument per parcel and sale date, the seller as grantor, the price as consideration (0 or
+# blank = none), linked to 51111-<ParcelID>: the va.lunenburg.parcels key. Read whole in one
+# pass.
+api: arcgis
+layer_url: https://services.arcgis.com/4fG3YBzBoefRGq66/arcgis/rest/services/Lunenburg_WL_P/FeatureServer/10
+where: "Most_Recent_Sale_Date > ' '"
+order_by: [OBJECTID]
+select: [OBJECTID, ParcelID, Most_Recent_Sale_Date, Most_Recent_Consideration,
+         Most_Recent_Instrument, Most_Recent_Grantor]
+date_field: Most_Recent_Sale_Date
+date_format: {Most_Recent_Sale_Date: mdy}
+single_partition: true
+uid: [ParcelID, Most_Recent_Sale_Date]
+doc_type: DEED
+doc_type_raw: Lunenburg County VA assessor last sale
+consideration: Most_Recent_Consideration
+parties:
+  - {role: grantor, name: Most_Recent_Grantor}
+parcel: {kind: pin, field: ParcelID, county_fips: "51111"}   # = va.lunenburg.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=71d36869ea4d41d1b2f840c50c8a799a
+  summary: "ArcGIS Online item 'Lunenburg_WL_P' in Timmons Group's organization (Timmons-Group; item owner mapinsights_Timmons_Group), the County's GIS vendor hosting the data service of Lunenburg County's MapInsights parcel viewer; public hosted feature service, no login, token or fee. The item has no description, licenseInfo or accessInformation (read 2026-12-22); no use restriction found. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

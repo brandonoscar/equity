@@ -1,0 +1,35 @@
+source_id: mo.atchison.parcels
+state: MO
+# Atchison County (MO) Assessor parcels as published on the county's public IntegrityGIS web map
+# (Geocortex Essentials site Atchison_County_MO, hosted by Surveying And Mapping, LLC /
+# IntegrityGIS), layer 'Parcel_Public' (6,179 rows on 2026-12-18). The layer is read through
+# Geocortex's public REST pass-through of the site's ArcGIS map service (the URL below), which
+# the public viewer itself uses; no login for this site. Mapped: parcel id, owner name, owner
+# mailing address, site address, values. REALDATA_MAILTO_ADDRESS1 is a care-of line on the few
+# rows that have it (about 5%) and is not mapped; the street is REALDATA_MAILTO_ADDRESS2.
+layer_url: https://atchisongis.integritygis.com/Geocortex/Essentials/REST/sites/Atchison_County_MO/map/mapservices/5/rest/services/x/MapServer/11
+order_by: OBJECTID
+location: rings             # MapServer layer (no returnCentroid): docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 5000; supportsPagination true
+min_interval_s: 2.0   # 53 MO counties share the IntegrityGIS servers
+county: {constant: "005"}
+fields:
+  parcel_id: PARCEL_PID
+  owner1: REALDATA_DEEDHOLDER
+  mail_line1: REALDATA_MAILTO_ADDRESS2
+  mail_city: REALDATA_MAILTO_CITY
+  mail_state: REALDATA_MAILTO_STATE
+  mail_zip: REALDATA_MAILTO_ZIP
+  situs_line1: REALDATA_ADDRESS
+  situs_city: REALDATA_CITY
+  situs_state: {const: MO}
+  tax_year: REALDATA_PRIOR_YEAR
+  total_value: REALDATA_PY_TOTAL_VAL
+  assessed_value: REALDATA_PY_TOTAL_ASSESSED_VAL
+value_basis: "REALDATA_PY_TOTAL_VAL = the Assessor's total appraised value (market value; agricultural land at its productive value) and REALDATA_PY_TOTAL_ASSESSED_VAL = total assessed value (Missouri: 19% residential, 12% agricultural, 32% commercial of appraised) for roll year REALDATA_PRIOR_YEAR (2026 on every sampled row). Res/commercial/ag splits, sale price and date, and the RESOCC occupancy text are not mapped."
+terms:
+  url: https://atchisongis.integritygis.com/Geocortex/Essentials/REST/sites/Atchison_County_MO
+  summary: "Atchison County (MO) Assessor's public web map on IntegrityGIS / Surveying And Mapping (SAM), Geocortex site Atchison_County_MO; public, no login, token or fee (guest access; sibling county sites on the same servers that require login answer 403 to guests and are not used). Map service copyrightText and description are empty; the site's public viewer configuration (read 2026-12-18) carries no licence, copyright, redistribution or commercial-use text, and a scan of every public viewer configuration on the IntegrityGIS servers (2026-12-18) found no no-reproduction, no-redistribution or consent-required clause. atchisongis.integritygis.com/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

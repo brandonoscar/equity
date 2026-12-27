@@ -1,0 +1,25 @@
+source_id: il.monroe.parcels
+state: IL
+# Monroe County (IL) parcels with owner names (county ArcGIS Online org 'Monroe County, IL', item
+# 'Parcels' / service Parcels2019, layer 'BaseMap': 'Monroe County parcels boundaries as of Feb
+# 2026 and property owners as Feb 2026'; 19,623 rows on 2026-12-18, Owner on 19,436): owner name
+# only.
+# MailAdd and SiteAdd hold the whole address in one string with '~' between lines; the adapter
+# only splits 'LINE, CITY, ST ZIP', so neither is mapped.
+layer_url: https://services.arcgis.com/AZVIEb4WFZST2UYx/arcgis/rest/services/Parcels2019/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "133"}
+fields:
+  parcel_id: PARCEL_NUM   # '04-16-349-008-000'
+  owner1: Owner
+  land_use_code: UseCode
+value_basis: "No value fields in the layer: no values or tax_year are mapped and no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a9bae8e0934644399ab657950337a62f
+  summary: "Monroe County, IL ArcGIS Online organization (urlKey MonroeCountyIL), item 'Parcels' (owner bhausmann_MonroeCountyIL), public hosted feature service, no login, token or fee. Item licenseInfo, accessInformation and description empty (read 2026-12-18); no licence or use restriction found. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

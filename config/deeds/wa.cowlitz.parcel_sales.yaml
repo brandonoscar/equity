@@ -1,0 +1,26 @@
+source_id: wa.cowlitz.parcel_sales
+state: WA
+county_fips: "53015"
+# Cowlitz County WA Assessor 'Sales By Parcel' (10,959 rows on 2026-12-23): sale date, price,
+# excise number and deed type (STATUTORY WARRANTY DEED, DEATH CERTIFICATE ...). One DEED
+# instrument per excise number and parcel. PARCNO is the wa.cowlitz.parcels key.
+api: arcgis
+layer_url: https://gis.cowlitzwa.gov/ccserver/rest/services/Assessor/Sales_By_Parcel/MapServer/0
+single_partition: true
+order_by: [OBJECTID]
+select: [OBJECTID, PARCNO, SaleDate, SalePrice, ExciseNumber, SaleType]
+date_field: SaleDate
+date_format: {SaleDate: mdy}
+uid: [ExciseNumber, PARCNO, SaleDate]
+doc_type: DEED
+doc_type_raw: {field: SaleType}
+consideration: SalePrice
+parties: []   # no seller or buyer is published
+parcel: {kind: pin, field: PARCNO, county_fips: "53015"}   # = wa.cowlitz.parcels parcel_id
+terms:
+  url: https://gis.cowlitzwa.gov/ccserver/rest/services/Assessor/Parcels/MapServer
+  summary: "Cowlitz County public ArcGIS Server MapServer (Assessor folder), free, no login, token or fee. The service and layer carry no copyright, license or use-constraint text (read 2026-12-14); the county's GIS disclaimer (per the 2026-12-14 research notes) begins 'GIS maps do not carry legal authority ...' and provides the information 'on an \"as is\" basis without warranty'; no resale, redistribution or mailing-list clause seen. Washington's Public Records Act, RCW 42.56.070(8), bars agencies from providing lists of individuals for commercial purposes: recorded as no_commercial_name_address_lists (as for the other WA counties) and no_mailing_list, no_resale. gis.cowlitzwa.gov/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free
+use_restrictions: [no_commercial_name_address_lists, no_mailing_list, no_resale]

@@ -1,0 +1,256 @@
+{
+ "layer": "https://services9.arcgis.com/6WBCrIMyoycGocqb/arcgis/rest/services/Parcel_Schuyler3/FeatureServer/0",
+ "rows": [
+  {
+   "OBJECTID": 27,
+   "mailto_address1": "3373 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "FREDERICK IL 62639    ",
+   "owner1_name": "TESTOWNER C90284",
+   "parcel_number": "14-13-300-001",
+   "tax_billed": "181.760",
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 79,
+   "mailto_address1": "",
+   "mailto_address2": "",
+   "mailto_csz": "FREDERICK IL 62639    ",
+   "owner1_name": "TESTOWNER 5A9B6F",
+   "parcel_number": "15-17-177-001",
+   "tax_billed": "12.940",
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 127,
+   "mailto_address1": "8234 TEST ST",
+   "mailto_address2": "8584 TEST ST",
+   "mailto_csz": "PERRY GA 31069    ",
+   "owner1_name": "TESTOWNER 910D7D",
+   "parcel_number": "08-36-381-001",
+   "tax_billed": "23.140",
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 128,
+   "mailto_address1": "6936 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER A1C2B3",
+   "parcel_number": "08-36-380-001",
+   "tax_billed": "1830.140",
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 215,
+   "mailto_address1": "6778 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER 40DFB3",
+   "parcel_number": "08-30-339-008",
+   "tax_billed": "66.160",
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 267,
+   "mailto_address1": "494 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER B4B84F",
+   "parcel_number": "08-31-103-006",
+   "tax_billed": "3073.020",
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 298,
+   "mailto_address1": "5382 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "BROWNING IL 62624    ",
+   "owner1_name": "TESTOWNER A0EA0A",
+   "parcel_number": "15-05-200-002",
+   "tax_billed": "868.000",
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 387,
+   "mailto_address1": "8071 TEST ST",
+   "mailto_address2": "4545 TEST ST",
+   "mailto_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER 9DF6C1",
+   "parcel_number": "08-36-386-001",
+   "tax_billed": "730.080",
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 388,
+   "mailto_address1": "2098 TEST ST",
+   "mailto_address2": "5974 TEST ST",
+   "mailto_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER 3D731B",
+   "parcel_number": "08-36-382-002",
+   "tax_billed": "46.760",
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 412,
+   "mailto_address1": "5912 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "MORGAN UT 84050    ",
+   "owner1_name": "TESTOWNER A39C99",
+   "parcel_number": "08-30-251-001",
+   "tax_billed": "3609.300",
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 428,
+   "mailto_address1": "5385 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER 151DA6",
+   "parcel_number": "08-36-379-004",
+   "tax_billed": "149.060",
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 568,
+   "mailto_address1": "6953 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "PEKIN IL 61554    ",
+   "owner1_name": "TESTOWNER DF4FBC",
+   "parcel_number": "09-26-104-004",
+   "tax_billed": "708.720",
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 681,
+   "mailto_address1": "7522 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER 166D1E",
+   "parcel_number": "08-30-130-002",
+   "tax_billed": "994.380",
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 820,
+   "mailto_address1": "3863 TEST ST",
+   "mailto_address2": "6283 TEST ST",
+   "mailto_csz": "MIAMI FL 33130    ",
+   "owner1_name": "TESTOWNER ACC2F9 LLC",
+   "parcel_number": "08-30-155-018",
+   "tax_billed": "15886.700",
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 866,
+   "mailto_address1": "8536 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER 3D4820",
+   "parcel_number": "08-30-302-007",
+   "tax_billed": "3169.220",
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 1110,
+   "mailto_address1": "4444 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER F91F41",
+   "parcel_number": "06-17-302-002",
+   "tax_billed": "93.540",
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 1262,
+   "mailto_address1": "8224 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER 626D51",
+   "parcel_number": "08-30-326-005",
+   "tax_billed": "453.780",
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 1272,
+   "mailto_address1": "6219 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER 2E4A13",
+   "parcel_number": "15-17-137-001",
+   "tax_billed": "24.460",
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 1301,
+   "mailto_address1": "4250 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "NORTH LAKE IL 60164    ",
+   "owner1_name": "TESTOWNER 747D50",
+   "parcel_number": "15-17-128-004",
+   "tax_billed": "720.720",
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 1384,
+   "mailto_address1": "1840 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER 38A211",
+   "parcel_number": "07-25-405-025",
+   "tax_billed": "264.860",
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 1441,
+   "mailto_address1": "3228 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "CLARKSVILLE TN 37043    ",
+   "owner1_name": "TESTOWNER C7EC94",
+   "parcel_number": "08-31-126-002",
+   "tax_billed": "339.980",
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 1443,
+   "mailto_address1": "800 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "BROWNING IL 62624    ",
+   "owner1_name": "TESTOWNER 99931C",
+   "parcel_number": "09-11-200-001",
+   "tax_billed": "674.400",
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 1547,
+   "mailto_address1": "2612 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "CAMDEN IL 62319    ",
+   "owner1_name": "TESTOWNER 2B8014",
+   "parcel_number": "06-17-326-004",
+   "tax_billed": "43.340",
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 1551,
+   "mailto_address1": "2612 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "CAMDEN IL 62319    ",
+   "owner1_name": "TESTOWNER 2B8014",
+   "parcel_number": "06-17-326-003",
+   "tax_billed": "64.360",
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 1739,
+   "mailto_address1": "4530 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER 1CF104",
+   "parcel_number": "14-08-177-001",
+   "tax_billed": "635.320",
+   "taxbill_year": 2025
+  }
+ ],
+ "where": "(tax_billed NOT IN ('', '0', '0.00', '0.000') AND install_1_paid_date LIKE '1/1/1900%' AND install_2_paid_date = '')"
+}

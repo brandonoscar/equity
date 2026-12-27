@@ -1,0 +1,181 @@
+{
+ "layer": "https://services.arcgis.com/AWzSDaKZ41uuVges/arcgis/rest/services/Parcels/FeatureServer/0",
+ "rows": [
+  {
+   "FID": 1,
+   "deedBOOK": "2022",
+   "deedDATE": 1655096400000,
+   "deedPAGE": "15534",
+   "pclnum": "0101110000001000"
+  },
+  {
+   "FID": 2,
+   "deedBOOK": "2019",
+   "deedDATE": 1544594400000,
+   "deedPAGE": "3466",
+   "pclnum": "0101110000002000"
+  },
+  {
+   "FID": 3,
+   "deedBOOK": "2009",
+   "deedDATE": 1248325200000,
+   "deedPAGE": "15078",
+   "pclnum": "0101110000003000"
+  },
+  {
+   "FID": 4,
+   "deedBOOK": "2019",
+   "deedDATE": 1544594400000,
+   "deedPAGE": "3466",
+   "pclnum": "0101110000004000"
+  },
+  {
+   "FID": 5,
+   "deedBOOK": "2022",
+   "deedDATE": 1663045200000,
+   "deedPAGE": "23746",
+   "pclnum": "0101110000005000"
+  },
+  {
+   "FID": 6,
+   "deedBOOK": "2019",
+   "deedDATE": 1544594400000,
+   "deedPAGE": "3466",
+   "pclnum": "0101110000006000"
+  },
+  {
+   "FID": 7,
+   "deedBOOK": "1167",
+   "deedDATE": 210315600000,
+   "deedPAGE": "9",
+   "pclnum": "0101110000007000"
+  },
+  {
+   "FID": 8,
+   "deedBOOK": "2020",
+   "deedDATE": 1590382800000,
+   "deedPAGE": "12005",
+   "pclnum": "0101110000007001"
+  },
+  {
+   "FID": 9,
+   "deedBOOK": "2019",
+   "deedDATE": 1544594400000,
+   "deedPAGE": "3466",
+   "pclnum": "0101120000001000"
+  },
+  {
+   "FID": 10,
+   "deedBOOK": "2001",
+   "deedDATE": 997246800000,
+   "deedPAGE": "13345",
+   "pclnum": "0102040000001000"
+  },
+  {
+   "FID": 11,
+   "deedBOOK": "2017",
+   "deedDATE": 1460696400000,
+   "deedPAGE": "25031",
+   "pclnum": "0102040000001001"
+  },
+  {
+   "FID": 12,
+   "deedBOOK": "2024",
+   "deedDATE": 1719550800000,
+   "deedPAGE": "13543",
+   "pclnum": "0102040000002000"
+  },
+  {
+   "FID": 14,
+   "deedBOOK": "1074",
+   "deedDATE": 660463200000,
+   "deedPAGE": "334",
+   "pclnum": "0102040000005000"
+  },
+  {
+   "FID": 15,
+   "deedBOOK": "550",
+   "deedDATE": -55879200000,
+   "deedPAGE": "590",
+   "pclnum": "0102040000006000"
+  },
+  {
+   "FID": 16,
+   "deedBOOK": "2019",
+   "deedDATE": 1544594400000,
+   "deedPAGE": "3466",
+   "pclnum": "0102040000007001"
+  },
+  {
+   "FID": 17,
+   "deedBOOK": "2000",
+   "deedDATE": 974440800000,
+   "deedPAGE": "17583",
+   "pclnum": "0102040000010000"
+  },
+  {
+   "FID": 18,
+   "deedBOOK": "2019",
+   "deedDATE": 1544594400000,
+   "deedPAGE": "3466",
+   "pclnum": "0102040000011000"
+  },
+  {
+   "FID": 19,
+   "deedBOOK": "2000",
+   "deedDATE": 974440800000,
+   "deedPAGE": "17583",
+   "pclnum": "0102090000002000"
+  },
+  {
+   "FID": 20,
+   "deedBOOK": "2022",
+   "deedDATE": 1652072400000,
+   "deedPAGE": "18769",
+   "pclnum": "0102090000003000"
+  },
+  {
+   "FID": 21,
+   "deedBOOK": "2009",
+   "deedDATE": 1248325200000,
+   "deedPAGE": "15078",
+   "pclnum": "0102100000001000"
+  },
+  {
+   "FID": 22,
+   "deedBOOK": "2019",
+   "deedDATE": 1544594400000,
+   "deedPAGE": "3466",
+   "pclnum": "0102100000002000"
+  },
+  {
+   "FID": 23,
+   "deedBOOK": "2009",
+   "deedDATE": 1239598800000,
+   "deedPAGE": "6425",
+   "pclnum": "0102100000003000"
+  },
+  {
+   "FID": 24,
+   "deedBOOK": "2001",
+   "deedDATE": 997074000000,
+   "deedPAGE": "15901",
+   "pclnum": "0102100000005000"
+  },
+  {
+   "FID": 25,
+   "deedBOOK": "2019",
+   "deedDATE": 1563339600000,
+   "deedPAGE": "16236",
+   "pclnum": "0102100000007000"
+  },
+  {
+   "FID": 26,
+   "deedBOOK": "2015",
+   "deedDATE": 1433739600000,
+   "deedPAGE": "10621",
+   "pclnum": "0103050000002000"
+  }
+ ],
+ "where": "(deedDATE >= DATE '1901-01-01' AND deedDATE <= CURRENT_TIMESTAMP)"
+}

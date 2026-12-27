@@ -1,0 +1,37 @@
+source_id: ak.nome.parcels
+state: AK
+# City of Nome 'Parcels Joined with Taxroll' (ArcGIS Online item owner Nome_GIS, built with Duncan
+# GIS: 'Parcels joined with the Taxroll for Nome, Alaska. Taxroll download updated November 9,
+# 2026'; layer 0, 3,366 rows on 2026-12-18). Covers the City of Nome only: the Nome Census Area
+# has no borough, and the city is its taxing body; the rest of the census area is not in this
+# layer. Owner, mailing address, city market and taxable land/building/total value.
+# 630 polygons (unassessed parcels, road ROW, water) carry ACCTNUMBER 'No TaxID Number' and are
+# left out by the filter. An account drawn as several polygons (ACCTNUM_GROUP_STATUS PRIMARY /
+# SECONDARY, and AIRPORT.* lease lots) repeats its row on each polygon and is read as one parcel.
+# Name is filled on 2,733 rows; MailingAddress with City/State/Zip on about 2,730. There is no
+# situs address column. Plat and document links are plat references, not deeds.
+layer_url: https://services9.arcgis.com/Oi9vFzXc8ZcONgM6/arcgis/rest/services/Parcel_Taxroll_Joined/FeatureServer/0
+filter: "ACCTNUMBER IS NOT NULL AND ACCTNUMBER <> 'No TaxID Number'"
+order_by: OBJECTID
+location: rings          # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "180"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: ACCTNUMBER  # '198.2.181A'
+  owner1: Name
+  mail_line1: MailingAddress
+  mail_city: City
+  mail_state: State
+  mail_zip: Zip
+  land_value: LandMarketValue
+  bldg_value: BuildingMarketValue
+  total_value: TotalMarketValue
+value_basis: "LandMarketValue / BuildingMarketValue / TotalMarketValue = City of Nome assessed market value of land, building and total from the city tax roll (land + building = total on sampled rows); Alaska assesses at full and true value as of Jan 1 (AS 29.45.110). TotalTaxableValue (market value less TotalExempt, exemptions such as the senior-citizen exemption, not documented per row as homestead) and the land/building taxable columns are not mapped. TotalMarketValue is above 0 on 2,678 rows. The item says the tax roll was downloaded 2026-11-09 but names no roll year: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date, not a guessed roll year."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=df85add363a1448aba9a9298f45fee61
+  summary: "City of Nome public hosted feature service on ArcGIS Online (accessInformation 'City of Nome, Duncan GIS'), no login, token or fee. Item licenseInfo is the 'Nome GIS data accuracy disclaimer and limitations' only (informational use, no warranty, not for construction or disputes; read 2026-12-18), no use or redistribution restriction. services9.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx, no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

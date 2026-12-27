@@ -1,0 +1,80 @@
+{
+ "rows": [
+  {
+   "account_id": "0923-07-000-003",
+   "account_type": "Real Estate",
+   "bill_year": "2027",
+   "delinquent_balance": "4860.21",
+   "delinquent_since": "",
+   "owner": "TESTOWNER 309541",
+   "site_address": "8686 TEST ST"
+  },
+  {
+   "account_id": "0923-07-000-003",
+   "account_type": "Real Estate",
+   "bill_year": "2027",
+   "delinquent_balance": "4860.21",
+   "delinquent_since": "",
+   "owner": "TESTOWNER 309541",
+   "site_address": "8686 TEST ST"
+  },
+  {
+   "account_id": "0923-08-000-005",
+   "account_type": "Real Estate",
+   "bill_year": "2027",
+   "delinquent_balance": "354.13",
+   "delinquent_since": "2026",
+   "owner": "TESTOWNER 284D82",
+   "site_address": "2068 TEST ST"
+  },
+  {
+   "account_id": "0923-30-000-002",
+   "account_type": "Real Estate",
+   "bill_year": "2027",
+   "delinquent_balance": "194.12",
+   "delinquent_since": "2026",
+   "owner": "TESTOWNER 748C90",
+   "site_address": "1986 TEST ST"
+  },
+  {
+   "account_id": "1021-00-001-057",
+   "account_type": "Real Estate",
+   "bill_year": "2027",
+   "delinquent_balance": "68.63",
+   "delinquent_since": "2024",
+   "owner": "TESTOWNER BC39B6",
+   "site_address": "1986 TEST ST"
+  },
+  {
+   "account_id": "1022-09-001-056",
+   "account_type": "Real Estate",
+   "bill_year": "2027",
+   "delinquent_balance": "819.96",
+   "delinquent_since": "2026",
+   "owner": "TESTOWNER FA0E48",
+   "site_address": "8832 TEST ST"
+  },
+  {
+   "account_id": "1022-09-001-067",
+   "account_type": "Real Estate",
+   "bill_year": "2027",
+   "delinquent_balance": "688.01",
+   "delinquent_since": "2026",
+   "owner": "TESTOWNER 1A5CBF",
+   "site_address": "7568 TEST ST"
+  },
+  {
+   "account_id": "1022-09-001-104",
+   "account_type": "Real Estate",
+   "bill_year": "2027",
+   "delinquent_balance": "157.20",
+   "delinquent_since": "2026",
+   "owner": "TESTOWNER 2A9614",
+   "site_address": "1252 TEST ST"
+  }
+ ],
+ "search": {
+  "query[acct][delq_min]": "1"
+ },
+ "url": "https://douglasnv-search.gsacorp.io"
+}

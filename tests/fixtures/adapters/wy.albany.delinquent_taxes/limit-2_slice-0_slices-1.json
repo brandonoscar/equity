@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "000000000022",
+   "as_of": "2026-12-23",
+   "geocodes": "",
+   "interest": "6514.03",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "oldest_due_date": "2017-11-10",
+   "owner": "",
+   "past_due": "12653.84",
+   "penalty": "0.00",
+   "site_address": "",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "6139.81",
+   "tax_years": "2017 2018 2019 2020 2021 2022 2023",
+   "type": "PP"
+  },
+  {
+   "account": "000000000083",
+   "as_of": "2026-12-23",
+   "geocodes": "",
+   "interest": "236.34",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "oldest_due_date": "2022-11-10",
+   "owner": "",
+   "past_due": "632.87",
+   "penalty": "0.00",
+   "site_address": "5669 TEST ST",
+   "site_city": "LARAMIE",
+   "site_zip": "82070",
+   "status": "Delinquent",
+   "tax": "396.53",
+   "tax_years": "2022 2023",
+   "type": "PP"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "0",
+  "slices": "1"
+ },
+ "url": "https://itax.tylertech.com/AlbanyWY"
+}

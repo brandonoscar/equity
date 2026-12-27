@@ -1,0 +1,608 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 2425012,
+   "geo_id": "360729640204",
+   "market": 536110,
+   "prop_val_yr": 2025,
+   "py_addr_city": "WALLA WALLA",
+   "py_addr_line1": null,
+   "py_addr_line2": "TESTOWNER 3FEC2A",
+   "py_addr_state": "WA",
+   "py_addr_zip": "99362",
+   "py_owner_name": "TESTOWNER 447E5E LLC",
+   "senior_exempt": "F",
+   "situs_city": null,
+   "situs_num": "TESTOWNER 648B0E",
+   "situs_state": "WA",
+   "situs_street": "TESTOWNER 3265ED",
+   "situs_zip": "99362"
+  },
+  {
+   "OBJECTID": 2425013,
+   "geo_id": "331124330002",
+   "market": 1000,
+   "prop_val_yr": 2025,
+   "py_addr_city": "PORTLAND",
+   "py_addr_line1": null,
+   "py_addr_line2": "TESTOWNER 78EAA5",
+   "py_addr_state": "OR",
+   "py_addr_zip": "97232",
+   "py_owner_name": "TESTOWNER 245431",
+   "senior_exempt": "F",
+   "situs_city": null,
+   "situs_num": null,
+   "situs_state": "WA",
+   "situs_street": null,
+   "situs_zip": "99348"
+  },
+  {
+   "OBJECTID": 2425014,
+   "geo_id": "331126430004",
+   "market": 1000,
+   "prop_val_yr": 2025,
+   "py_addr_city": "PORTLAND",
+   "py_addr_line1": null,
+   "py_addr_line2": "TESTOWNER 78EAA5",
+   "py_addr_state": "OR",
+   "py_addr_zip": "97232",
+   "py_owner_name": "TESTOWNER 245431",
+   "senior_exempt": "F",
+   "situs_city": null,
+   "situs_num": null,
+   "situs_state": "WA",
+   "situs_street": null,
+   "situs_zip": "99348"
+  },
+  {
+   "OBJECTID": 2425015,
+   "geo_id": "340601210002",
+   "market": 814370,
+   "prop_val_yr": 2025,
+   "py_addr_city": "TOUCHET",
+   "py_addr_line1": null,
+   "py_addr_line2": "TESTOWNER F15F37",
+   "py_addr_state": "WA",
+   "py_addr_zip": "99360",
+   "py_owner_name": "TESTOWNER E42210 INC",
+   "senior_exempt": "F",
+   "situs_city": null,
+   "situs_num": null,
+   "situs_state": "WA",
+   "situs_street": null,
+   "situs_zip": "99362"
+  },
+  {
+   "OBJECTID": 2425016,
+   "geo_id": "340605110007",
+   "market": 880800,
+   "prop_val_yr": 2025,
+   "py_addr_city": "TOUCHET",
+   "py_addr_line1": null,
+   "py_addr_line2": "TESTOWNER 798C4D",
+   "py_addr_state": "WA",
+   "py_addr_zip": "99360",
+   "py_owner_name": "TESTOWNER 8602D8",
+   "senior_exempt": "F",
+   "situs_city": null,
+   "situs_num": "TESTOWNER 2E8431",
+   "situs_state": "WA",
+   "situs_street": "TESTOWNER 882D50",
+   "situs_zip": "99360"
+  },
+  {
+   "OBJECTID": 2425017,
+   "geo_id": "340612220014",
+   "market": 404100,
+   "prop_val_yr": 2025,
+   "py_addr_city": "TOUCHET",
+   "py_addr_line1": null,
+   "py_addr_line2": "TESTOWNER 7D3B6D",
+   "py_addr_state": "WA",
+   "py_addr_zip": "99360",
+   "py_owner_name": "TESTOWNER 817B28",
+   "senior_exempt": "F",
+   "situs_city": null,
+   "situs_num": "TESTOWNER CBF64F",
+   "situs_state": "WA",
+   "situs_street": "TESTOWNER A2E3FE",
+   "situs_zip": "99324"
+  },
+  {
+   "OBJECTID": 2425018,
+   "geo_id": "331026310002",
+   "market": 2595590,
+   "prop_val_yr": 2025,
+   "py_addr_city": "SALT LAKE CITY",
+   "py_addr_line1": "TESTOWNER D63DD8",
+   "py_addr_line2": "TESTOWNER A02B19",
+   "py_addr_state": "UT",
+   "py_addr_zip": "84110",
+   "py_owner_name": "TESTOWNER 62451A INC",
+   "senior_exempt": "F",
+   "situs_city": null,
+   "situs_num": null,
+   "situs_state": "WA",
+   "situs_street": null,
+   "situs_zip": "99348"
+  },
+  {
+   "OBJECTID": 2425019,
+   "geo_id": "340728510012",
+   "market": 140250,
+   "prop_val_yr": 2025,
+   "py_addr_city": "WALLA WALLA",
+   "py_addr_line1": null,
+   "py_addr_line2": "TESTOWNER C93A9C",
+   "py_addr_state": "WA",
+   "py_addr_zip": "99362",
+   "py_owner_name": "TESTOWNER 766D33",
+   "senior_exempt": "F",
+   "situs_city": null,
+   "situs_num": null,
+   "situs_state": "WA",
+   "situs_street": null,
+   "situs_zip": "99362"
+  },
+  {
+   "OBJECTID": 2425020,
+   "geo_id": "340729310006",
+   "market": 57900,
+   "prop_val_yr": 2025,
+   "py_addr_city": "WALLA WALLA",
+   "py_addr_line1": null,
+   "py_addr_line2": "TESTOWNER B19168",
+   "py_addr_state": "WA",
+   "py_addr_zip": "99362",
+   "py_owner_name": "TESTOWNER 42D61F",
+   "senior_exempt": "F",
+   "situs_city": null,
+   "situs_num": null,
+   "situs_state": "WA",
+   "situs_street": null,
+   "situs_zip": "99360"
+  },
+  {
+   "OBJECTID": 2425021,
+   "geo_id": "340733510014",
+   "market": 565730,
+   "prop_val_yr": 2025,
+   "py_addr_city": "TOUCHET",
+   "py_addr_line1": null,
+   "py_addr_line2": "TESTOWNER 6C1C8E",
+   "py_addr_state": "WA",
+   "py_addr_zip": "99360",
+   "py_owner_name": "TESTOWNER 588FEF LLC",
+   "senior_exempt": "F",
+   "situs_city": null,
+   "situs_num": null,
+   "situs_state": "WA",
+   "situs_street": null,
+   "situs_zip": "99362"
+  },
+  {
+   "OBJECTID": 2425022,
+   "geo_id": "340734420007",
+   "market": 698150,
+   "prop_val_yr": 2025,
+   "py_addr_city": "WALLA WALLA",
+   "py_addr_line1": null,
+   "py_addr_line2": "TESTOWNER 723900",
+   "py_addr_state": "WA",
+   "py_addr_zip": "99362",
+   "py_owner_name": "TESTOWNER EAE5CF",
+   "senior_exempt": "F",
+   "situs_city": null,
+   "situs_num": "TESTOWNER 8D9127",
+   "situs_state": "WA",
+   "situs_street": "TESTOWNER 1EFE05",
+   "situs_zip": "99362"
+  },
+  {
+   "OBJECTID": 2425023,
+   "geo_id": "340734440002",
+   "market": 381800,
+   "prop_val_yr": 2025,
+   "py_addr_city": "WALLA WALLA",
+   "py_addr_line1": null,
+   "py_addr_line2": "TESTOWNER 1B137E",
+   "py_addr_state": "WA",
+   "py_addr_zip": "99362",
+   "py_owner_name": "TESTOWNER A1B11C",
+   "senior_exempt": "F",
+   "situs_city": null,
+   "situs_num": "TESTOWNER 715817",
+   "situs_state": "WA",
+   "situs_street": "TESTOWNER 1EFE05",
+   "situs_zip": "99362"
+  },
+  {
+   "OBJECTID": 2425024,
+   "geo_id": "340736510006",
+   "market": 559770,
+   "prop_val_yr": 2025,
+   "py_addr_city": "WALLA WALLA",
+   "py_addr_line1": "TESTOWNER 142A12",
+   "py_addr_line2": "TESTOWNER 15F595",
+   "py_addr_state": "WA",
+   "py_addr_zip": "99362",
+   "py_owner_name": "TESTOWNER 8D29CD",
+   "senior_exempt": "F",
+   "situs_city": null,
+   "situs_num": "TESTOWNER B5C4C2",
+   "situs_state": "WA",
+   "situs_street": "TESTOWNER DE8D01",
+   "situs_zip": "99362"
+  },
+  {
+   "OBJECTID": 2425025,
+   "geo_id": "340803110001",
+   "market": 744110,
+   "prop_val_yr": 2025,
+   "py_addr_city": "WALLA WALLA",
+   "py_addr_line1": null,
+   "py_addr_line2": "TESTOWNER 11364C",
+   "py_addr_state": "WA",
+   "py_addr_zip": "99362",
+   "py_owner_name": "TESTOWNER 901093",
+   "senior_exempt": "F",
+   "situs_city": null,
+   "situs_num": null,
+   "situs_state": "WA",
+   "situs_street": null,
+   "situs_zip": "99362"
+  },
+  {
+   "OBJECTID": 2425026,
+   "geo_id": "360728710205",
+   "market": 392530,
+   "prop_val_yr": 2025,
+   "py_addr_city": "WALLA WALLA",
+   "py_addr_line1": null,
+   "py_addr_line2": "TESTOWNER 584682",
+   "py_addr_state": "WA",
+   "py_addr_zip": "99362",
+   "py_owner_name": "TESTOWNER 8D1859",
+   "senior_exempt": "F",
+   "situs_city": null,
+   "situs_num": "TESTOWNER D36E32",
+   "situs_state": "WA",
+   "situs_street": "TESTOWNER 0317C1",
+   "situs_zip": "99362"
+  },
+  {
+   "OBJECTID": 2425027,
+   "geo_id": "370911560102",
+   "market": 174390,
+   "prop_val_yr": 2025,
+   "py_addr_city": "RICHLAND",
+   "py_addr_line1": null,
+   "py_addr_line2": "TESTOWNER DDA71B",
+   "py_addr_state": "WA",
+   "py_addr_zip": "99354",
+   "py_owner_name": "TESTOWNER B59D07",
+   "senior_exempt": "F",
+   "situs_city": null,
+   "situs_num": "TESTOWNER 9B3A41",
+   "situs_state": "WA",
+   "situs_street": "TESTOWNER 6D6A03",
+   "situs_zip": "99361"
+  },
+  {
+   "OBJECTID": 2425028,
+   "geo_id": "360721650101",
+   "market": 238500,
+   "prop_val_yr": 2025,
+   "py_addr_city": "WALLA WALLA",
+   "py_addr_line1": "TESTOWNER EEC43F",
+   "py_addr_line2": "TESTOWNER AAB77A",
+   "py_addr_state": "WA",
+   "py_addr_zip": "99362",
+   "py_owner_name": "TESTOWNER 561DD9",
+   "senior_exempt": "F",
+   "situs_city": null,
+   "situs_num": "TESTOWNER 7CF94F",
+   "situs_state": "WA",
+   "situs_street": "TESTOWNER 7744E3",
+   "situs_zip": "99362"
+  },
+  {
+   "OBJECTID": 2425029,
+   "geo_id": "300812550406",
+   "market": 406410,
+   "prop_val_yr": 2025,
+   "py_addr_city": "BURBANK",
+   "py_addr_line1": null,
+   "py_addr_line2": "TESTOWNER 34F9A7",
+   "py_addr_state": "WA",
+   "py_addr_zip": "99323",
+   "py_owner_name": "TESTOWNER D8858F",
+   "senior_exempt": "F",
+   "situs_city": null,
+   "situs_num": "TESTOWNER 5ED155",
+   "situs_state": "WA",
+   "situs_street": "TESTOWNER F0965B",
+   "situs_zip": "99323"
+  },
+  {
+   "OBJECTID": 2425030,
+   "geo_id": "310807560311",
+   "market": 515900,
+   "prop_val_yr": 2025,
+   "py_addr_city": "BURBANK",
+   "py_addr_line1": null,
+   "py_addr_line2": "TESTOWNER 0CCCD5",
+   "py_addr_state": "WA",
+   "py_addr_zip": "99323",
+   "py_owner_name": "TESTOWNER 4BC9F2",
+   "senior_exempt": "F",
+   "situs_city": null,
+   "situs_num": "TESTOWNER 3BE8BB",
+   "situs_state": "WA",
+   "situs_street": "TESTOWNER 34CB58",
+   "situs_zip": "99323"
+  },
+  {
+   "OBJECTID": 2425031,
+   "geo_id": "360729510101",
+   "market": 447300,
+   "prop_val_yr": 2025,
+   "py_addr_city": "TOUCHET",
+   "py_addr_line1": null,
+   "py_addr_line2": "TESTOWNER 651875",
+   "py_addr_state": "WA",
+   "py_addr_zip": "99360",
+   "py_owner_name": "TESTOWNER 7C5781",
+   "senior_exempt": "F",
+   "situs_city": null,
+   "situs_num": "TESTOWNER 12D65A",
+   "situs_state": "WA",
+   "situs_street": "TESTOWNER FE7AAC",
+   "situs_zip": "99362"
+  },
+  {
+   "OBJECTID": 2425032,
+   "geo_id": "360730540807",
+   "market": 247590,
+   "prop_val_yr": 2025,
+   "py_addr_city": "WALLA WALLA",
+   "py_addr_line1": "TESTOWNER E467D7",
+   "py_addr_line2": "TESTOWNER FD0F0A",
+   "py_addr_state": "WA",
+   "py_addr_zip": "99362",
+   "py_owner_name": "TESTOWNER 99E98B",
+   "senior_exempt": "F",
+   "situs_city": null,
+   "situs_num": "TESTOWNER 453313",
+   "situs_state": "WA",
+   "situs_street": "TESTOWNER 82E5D3",
+   "situs_zip": "99362"
+  },
+  {
+   "OBJECTID": 2425033,
+   "geo_id": "360729870722",
+   "market": 634070,
+   "prop_val_yr": 2025,
+   "py_addr_city": "WALLA WALLA",
+   "py_addr_line1": null,
+   "py_addr_line2": "TESTOWNER 0939DB",
+   "py_addr_state": "WA",
+   "py_addr_zip": "99362",
+   "py_owner_name": "TESTOWNER 903453",
+   "senior_exempt": "F",
+   "situs_city": null,
+   "situs_num": "TESTOWNER 02F2DC",
+   "situs_state": "WA",
+   "situs_street": "TESTOWNER 0753C3",
+   "situs_zip": "99362"
+  },
+  {
+   "OBJECTID": 2425034,
+   "geo_id": "360727500427",
+   "market": 368400,
+   "prop_val_yr": 2025,
+   "py_addr_city": "WALLA WALLA",
+   "py_addr_line1": null,
+   "py_addr_line2": "TESTOWNER B4DF90",
+   "py_addr_state": "WA",
+   "py_addr_zip": "99362",
+   "py_owner_name": "TESTOWNER 44029F",
+   "senior_exempt": "F",
+   "situs_city": null,
+   "situs_num": "TESTOWNER B7225C",
+   "situs_state": "WA",
+   "situs_street": "TESTOWNER 0317C1",
+   "situs_zip": "99362"
+  },
+  {
+   "OBJECTID": 2425035,
+   "geo_id": "300801540227",
+   "market": 4400,
+   "prop_val_yr": 2025,
+   "py_addr_city": "BURBANK",
+   "py_addr_line1": null,
+   "py_addr_line2": "TESTOWNER 178EAB",
+   "py_addr_state": "WA",
+   "py_addr_zip": "99363",
+   "py_owner_name": "TESTOWNER BB5D8B",
+   "senior_exempt": "F",
+   "situs_city": null,
+   "situs_num": null,
+   "situs_state": "WA",
+   "situs_street": null,
+   "situs_zip": "99323"
+  },
+  {
+   "OBJECTID": 2425036,
+   "geo_id": "300802510001",
+   "market": 20370,
+   "prop_val_yr": 2025,
+   "py_addr_city": "PASCO",
+   "py_addr_line1": null,
+   "py_addr_line2": "TESTOWNER A895B5",
+   "py_addr_state": "WA",
+   "py_addr_zip": "99302",
+   "py_owner_name": "TESTOWNER 412D90",
+   "senior_exempt": "F",
+   "situs_city": null,
+   "situs_num": "TESTOWNER 040BD9",
+   "situs_state": "WA",
+   "situs_street": "TESTOWNER C0772B",
+   "situs_zip": "99323"
+  }
+ ],
+ "layer": "https://services8.arcgis.com/COL6rRPkF9w28VGX/arcgis/rest/services/Tax_Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -118.3305211,
+    46.0595867
+   ]
+  },
+  {
+   "centroid": [
+    -118.6281839,
+    46.4260645
+   ]
+  },
+  {
+   "centroid": [
+    -118.6475834,
+    46.4001182
+   ]
+  },
+  {
+   "centroid": [
+    -118.5080544,
+    46.031044
+   ]
+  },
+  {
+   "centroid": [
+    -118.5816535,
+    46.0315465
+   ]
+  },
+  {
+   "centroid": [
+    -118.5089097,
+    46.0181797
+   ]
+  },
+  {
+   "centroid": [
+    -118.6485156,
+    46.3149737
+   ]
+  },
+  {
+   "centroid": [
+    -118.5681459,
+    46.0520921
+   ]
+  },
+  {
+   "centroid": [
+    -118.5844845,
+    46.0560025
+   ]
+  },
+  {
+   "centroid": [
+    -118.5616393,
+    46.0462441
+   ]
+  },
+  {
+   "centroid": [
+    -118.5438486,
+    46.0370806
+   ]
+  },
+  {
+   "centroid": [
+    -118.5359822,
+    46.0373464
+   ]
+  },
+  {
+   "centroid": [
+    -118.5036227,
+    46.0457452
+   ]
+  },
+  {
+   "centroid": [
+    -118.5444999,
+    46.202402
+   ]
+  },
+  {
+   "centroid": [
+    -118.3186937,
+    46.0619207
+   ]
+  },
+  {
+   "centroid": [
+    -118.1413223,
+    46.2728274
+   ]
+  },
+  {
+   "centroid": [
+    -118.3072555,
+    46.0748156
+   ]
+  },
+  {
+   "centroid": [
+    -118.9983495,
+    46.1917932
+   ]
+  },
+  {
+   "centroid": [
+    -118.9843248,
+    46.1918974
+   ]
+  },
+  {
+   "centroid": [
+    -118.3356314,
+    46.0613711
+   ]
+  },
+  {
+   "centroid": [
+    -118.3469498,
+    46.0594798
+   ]
+  },
+  {
+   "centroid": [
+    -118.329974,
+    46.0641321
+   ]
+  },
+  {
+   "centroid": [
+    -118.3037929,
+    46.0624361
+   ]
+  },
+  {
+   "centroid": [
+    -118.9933187,
+    46.2004644
+   ]
+  },
+  {
+   "centroid": [
+    -119.0110475,
+    46.1997263
+   ]
+  }
+ ],
+ "where": "((py_confidential_flag IS NULL OR py_confidential_flag <> 'T') AND (py_address_suppress_flag IS NULL OR py_address_suppress_flag NOT IN ('1','T'))) AND (1=1)"
+}

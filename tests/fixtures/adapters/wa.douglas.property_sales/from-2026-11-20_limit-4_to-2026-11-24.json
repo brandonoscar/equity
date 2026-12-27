@@ -1,0 +1,61 @@
+{
+ "rows": [
+  {
+   "acres": "",
+   "city": "",
+   "date": "2026-11-23",
+   "document_number": "MH119514",
+   "document_type": "",
+   "parcel_number": "00100004418",
+   "price": "0",
+   "statecode": "11 - Residential - Single Fami",
+   "street": "TESTOWNER 782149",
+   "unnumbered_parcel": "",
+   "zip": ""
+  },
+  {
+   "acres": "0.89000",
+   "city": "",
+   "date": "2026-11-23",
+   "document_number": "MH119592",
+   "document_type": "",
+   "parcel_number": "40900002621",
+   "price": "0",
+   "statecode": "11 - Residential - Single Fami",
+   "street": "TESTOWNER FD2035",
+   "unnumbered_parcel": "",
+   "zip": ""
+  },
+  {
+   "acres": "0.21000",
+   "city": "",
+   "date": "2026-11-23",
+   "document_number": "3286333",
+   "document_type": "",
+   "parcel_number": "54400000400",
+   "price": "399900",
+   "statecode": "11 - Residential - Single Fami",
+   "street": "TESTOWNER 60A6C1",
+   "unnumbered_parcel": "",
+   "zip": ""
+  },
+  {
+   "acres": "160.00000",
+   "city": "",
+   "date": "2026-11-23",
+   "document_number": "3286340",
+   "document_type": "",
+   "parcel_number": "28273220000",
+   "price": "125000",
+   "statecode": "81 - Resource - Agriculture",
+   "street": "",
+   "unnumbered_parcel": "",
+   "zip": ""
+  }
+ ],
+ "search": {
+  "from": "2026-11-20",
+  "to": "2026-11-24"
+ },
+ "url": "https://douglaswa-taxsifter.publicaccessnow.com"
+}

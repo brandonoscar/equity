@@ -1,0 +1,31 @@
+source_id: oh.guernsey.parcels
+state: OH
+# Guernsey County (OH) parcels joined to the Auditor's property records (40,470 rows with an owner on 2026-12-23, sales
+# up to December 2026): owner and address, site address, class, appraised values.
+# Ohio's statewide layer (oh.statewide.parcels) has no owner names.
+layer_url: https://services9.arcgis.com/AzRs53NrYn1BJHKY/arcgis/rest/services/parcel_joined/FeatureServer/0
+filter: "PPOwner IS NOT NULL"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+mail_form: line_city_state_zip
+situs_form: line_city_state_zip
+min_interval_s: 1.0
+county: {constant: "059"}
+fields:
+  parcel_id: Parcel2         # '310000323001', the statewide layer's form
+  owner1: PPOwner
+  mail_full: PPOwnerAddress  # '17 S LIBERTY ST NEW CONCORD OH 43762': see mail_form
+  situs_full: PPAddress      # same layout
+  land_use_code: PPClassCode
+  land_value: PPLandValue
+  bldg_value: PPImprValue
+  total_value: PPTotalValue
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+value_basis: "PPLandValue / PPImprValue / PPTotalValue = Auditor appraised (100%) values. The layer has no tax-year field and publishes current values, so they are recorded as observed on the retrieval date (sales on the layer run to December 2026). "
+terms:
+  url: https://www.arcgis.com/home/item.html?id=7b8adab27c624bffa37176736e23416b
+  summary: "Guernsey County Ohio ArcGIS Online organization, item 'parcel_joined', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

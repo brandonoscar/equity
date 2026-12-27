@@ -1,0 +1,333 @@
+{
+ "attributes": [
+  {
+   "NAME": "TESTOWNER D81B2A CO",
+   "OBJECTID": 1,
+   "PIN": "508501200029",
+   "TAXABLE": 986,
+   "YEAR": 2025
+  },
+  {
+   "NAME": "TESTOWNER 5D8172",
+   "OBJECTID": 2,
+   "PIN": "481524100024",
+   "TAXABLE": 1071,
+   "YEAR": 2025
+  },
+  {
+   "NAME": "TESTOWNER CBE2C7",
+   "OBJECTID": 3,
+   "PIN": "506722400055",
+   "TAXABLE": 3459,
+   "YEAR": 2025
+  },
+  {
+   "NAME": "TESTOWNER 67FF5E",
+   "OBJECTID": 4,
+   "PIN": "480730400100",
+   "TAXABLE": 1834,
+   "YEAR": 2025
+  },
+  {
+   "NAME": "TESTOWNER B96723 INC",
+   "OBJECTID": 5,
+   "PIN": "482133300011",
+   "TAXABLE": 173043,
+   "YEAR": 2025
+  },
+  {
+   "NAME": "TESTOWNER 027AE2",
+   "OBJECTID": 6,
+   "PIN": "507901100002",
+   "TAXABLE": 83270,
+   "YEAR": 2025
+  },
+  {
+   "NAME": "TESTOWNER DA88A1",
+   "OBJECTID": 7,
+   "PIN": "009500000308",
+   "TAXABLE": 382,
+   "YEAR": 2025
+  },
+  {
+   "NAME": "TESTOWNER F904DD",
+   "OBJECTID": 8,
+   "PIN": "506320100013",
+   "TAXABLE": 203,
+   "YEAR": 2025
+  },
+  {
+   "NAME": "TESTOWNER 027AE2",
+   "OBJECTID": 9,
+   "PIN": "481101100002",
+   "TAXABLE": 145107,
+   "YEAR": 2025
+  },
+  {
+   "NAME": "TESTOWNER 6BBC52",
+   "OBJECTID": 10,
+   "PIN": "481708300060",
+   "TAXABLE": 17411,
+   "YEAR": 2025
+  },
+  {
+   "NAME": "TESTOWNER 027AE2",
+   "OBJECTID": 11,
+   "PIN": "504701100002",
+   "TAXABLE": 182121,
+   "YEAR": 2025
+  },
+  {
+   "NAME": "TESTOWNER E4EC5A LLC",
+   "OBJECTID": 12,
+   "PIN": "480536312017",
+   "TAXABLE": 3,
+   "YEAR": 2025
+  },
+  {
+   "NAME": "TESTOWNER E44216",
+   "OBJECTID": 13,
+   "PIN": "481728400024",
+   "TAXABLE": 137,
+   "YEAR": 2025
+  },
+  {
+   "NAME": "TESTOWNER 027AE2",
+   "OBJECTID": 14,
+   "PIN": "505701100001",
+   "TAXABLE": 215390,
+   "YEAR": 2025
+  },
+  {
+   "NAME": "TESTOWNER 4EEEA7",
+   "OBJECTID": 15,
+   "PIN": "506932200098",
+   "TAXABLE": 632,
+   "YEAR": 2025
+  },
+  {
+   "NAME": "TESTOWNER DAD2DA",
+   "OBJECTID": 16,
+   "PIN": "480536418002",
+   "TAXABLE": 5405,
+   "YEAR": 2025
+  },
+  {
+   "NAME": "TESTOWNER BE41C3",
+   "OBJECTID": 17,
+   "PIN": "480125300002",
+   "TAXABLE": 1787,
+   "YEAR": 2025
+  },
+  {
+   "NAME": "TESTOWNER 53F27D",
+   "OBJECTID": 18,
+   "PIN": "481733200117",
+   "TAXABLE": 1134,
+   "YEAR": 2025
+  },
+  {
+   "NAME": "TESTOWNER 2CC014",
+   "OBJECTID": 19,
+   "PIN": "009500001269",
+   "TAXABLE": 1138,
+   "YEAR": 2025
+  },
+  {
+   "NAME": "TESTOWNER BE5CF1",
+   "OBJECTID": 20,
+   "PIN": "480536418023",
+   "TAXABLE": 965,
+   "YEAR": 2025
+  },
+  {
+   "NAME": "TESTOWNER EF18D1",
+   "OBJECTID": 21,
+   "PIN": "505509300073",
+   "TAXABLE": 227,
+   "YEAR": 2025
+  },
+  {
+   "NAME": "TESTOWNER D79353",
+   "OBJECTID": 22,
+   "PIN": "506304100095",
+   "TAXABLE": 7376,
+   "YEAR": 2025
+  },
+  {
+   "NAME": null,
+   "OBJECTID": 23,
+   "PIN": "480324300999",
+   "TAXABLE": null,
+   "YEAR": null
+  },
+  {
+   "NAME": "TESTOWNER 4FD979",
+   "OBJECTID": 24,
+   "PIN": "480536100295",
+   "TAXABLE": 8100,
+   "YEAR": 2025
+  },
+  {
+   "NAME": "TESTOWNER 041A39 INC",
+   "OBJECTID": 25,
+   "PIN": "506106400340",
+   "TAXABLE": 1884,
+   "YEAR": 2025
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_DoloresCO/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -108.0297517,
+    37.6794024
+   ]
+  },
+  {
+   "centroid": [
+    -108.3611704,
+    37.804974
+   ]
+  },
+  {
+   "centroid": [
+    -109.039044,
+    37.6287467
+   ]
+  },
+  {
+   "centroid": [
+    -108.8882132,
+    37.7813151
+   ]
+  },
+  {
+   "centroid": [
+    -108.0896492,
+    37.7703522
+   ]
+  },
+  {
+   "centroid": [
+    -108.3366738,
+    37.6762166
+   ]
+  },
+  {
+   "centroid": [
+    -108.9055182,
+    37.7710517
+   ]
+  },
+  {
+   "centroid": [
+    -108.9743544,
+    37.7250367
+   ]
+  },
+  {
+   "centroid": [
+    -108.6829152,
+    37.7927839
+   ]
+  },
+  {
+   "centroid": [
+    -108.3345692,
+    37.8238657
+   ]
+  },
+  {
+   "centroid": [
+    -108.0290245,
+    37.6795353
+   ]
+  },
+  {
+   "centroid": [
+    -108.9141243,
+    37.7696258
+   ]
+  },
+  {
+   "centroid": [
+    -108.3098701,
+    37.7856376
+   ]
+  },
+  {
+   "centroid": [
+    -108.6520208,
+    37.7633105
+   ]
+  },
+  {
+   "centroid": [
+    -108.9695353,
+    37.5938803
+   ]
+  },
+  {
+   "centroid": [
+    -108.9116992,
+    37.7684593
+   ]
+  },
+  {
+   "centroid": [
+    -109.0304524,
+    37.870926
+   ]
+  },
+  {
+   "centroid": [
+    -108.3182772,
+    37.7721752
+   ]
+  },
+  {
+   "centroid": [
+    -108.900637,
+    37.7643379
+   ]
+  },
+  {
+   "centroid": [
+    -108.9122189,
+    37.7676
+   ]
+  },
+  {
+   "centroid": [
+    -108.5146904,
+    37.7387124
+   ]
+  },
+  {
+   "centroid": [
+    -108.960697,
+    37.7643498
+   ]
+  },
+  {
+   "centroid": [
+    -109.0272551,
+    37.7976126
+   ]
+  },
+  {
+   "centroid": [
+    -108.9079507,
+    37.7747306
+   ]
+  },
+  {
+   "centroid": [
+    -108.8830788,
+    37.7568165
+   ]
+  }
+ ],
+ "where": "1=1"
+}

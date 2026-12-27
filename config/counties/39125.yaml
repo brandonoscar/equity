@@ -1,0 +1,28 @@
+source_id: oh.paulding.parcels
+state: OH
+# Paulding County (OH) parcels joined to the Auditor's property records, refreshed daily (17,746
+# rows with an owner on 2026-12-23): owner, site address (no mailing address), class, appraised
+# values. Ohio's statewide layer (oh.statewide.parcels) has no owner names.
+layer_url: https://services3.arcgis.com/kiHlZpY4RugxH2pF/arcgis/rest/services/parcel_joinedPauOH/FeatureServer/0
+filter: "Parcel > ' ' AND PPOwner > ' '"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "125"}
+fields:
+  parcel_id: Parcel
+  owner1: PPOwner
+  situs_line1: PPAddress
+  land_use_code: PPClassNumber
+  land_value: PPLandValue
+  bldg_value: PPImprValue
+  total_value: PPTotalValue
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+value_basis: "PPLandValue / PPImprValue / PPTotalValue = Auditor appraised (100%) values. The layer has no tax-year field and publishes current values, so they are recorded as observed on the retrieval date (sales on the layer run to December 2026)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=4c54ff74d0604079aeedb4fd157c5c55
+  summary: "Paulding County (OH) ArcGIS Online account, item 'parcel_joinedPauOH', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

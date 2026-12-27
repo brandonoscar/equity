@@ -1,0 +1,49 @@
+source_id: ak.ketchikan.parcels
+state: AK
+# Ketchikan Gateway Borough 'Parcel_Ketchikan' (layer 'Parcel_Sept25'), hosted in the Borough's
+# own ArcGIS Online organization (the same organization as the Borough's KetchikanAKFeatures
+# service, item owner kgbgisadmin), published there by the Borough's GIS vendor account
+# sidwell_Ad ('Last automated update: 2026-10-26'); copyrightText 'Ketchikan Gateway Borough
+# GIS': 'the parcel dataset for the City of Ketchikan, City of Saxman and outlying areas within
+# the Ketchikan Gateway Borough'. 8,448 rows on 2026-12-18. Owners, mailing address, property
+# location, zoning, property use, Borough Assessor appraised value by assessment year.
+# The older 'Tax Parcels' layer of KetchikanAKFeatures (last edited 2025-01) is not used.
+# 108 rows have no Parcel_Num (and no owner or roll year) and are left out by the filter.
+# Owner_Name is filled on 8,340 rows, Owner_2 on 949; Address/CITY/STATE/ZIP is the mailing
+# address (8,292 rows). LOC_ADDRI is the property location as published, laid out
+# 'STREET SUFFIX NUMBER' (number last, absent on 2,175 rows); kept as the situs street line.
+# Deed_Ref mixes book/page and document-number forms and D_Ref_Date is text in two layouts
+# ('24-MAR-90', '3/22/24'), so no deed is mapped. Prior-year values and owners (Owner_1_2..5),
+# exemption codes and building detail are not mapped.
+layer_url: https://services2.arcgis.com/65jtiGuzdaRB5FxF/arcgis/rest/services/Parcel_Ketchikan/FeatureServer/0
+filter: "Parcel_Num IS NOT NULL AND Parcel_Num <> ''"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "130"}
+fields:
+  parcel_id: Parcel_Num  # '313430121000'
+  owner1: Owner_Name
+  owner2: Owner_2
+  mail_line1: Address
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIP
+  situs_line1: LOC_ADDRI
+  situs_city: LOC_CITY
+  situs_state: {const: AK}
+  situs_zip: LOC_ZIP
+  land_value: Apr_Land1
+  bldg_value: Apr_Imps1
+  total_value: Total_Apr1
+  tax_year: Asse_Year1
+  zoning: Zoning_Typ
+  land_use_desc: PropUse
+value_basis: "Apr_Land1 / Apr_Imps1 / Total_Apr1 = Ketchikan Gateway Borough Assessor appraised land, improvement and total value for Asse_Year1 (2026 on every row with a parcel number; land + improvements = total on every row); Alaska assesses at full and true value as of Jan 1 (AS 29.45.110). Total_Asd1 ('assessed') is Total_Apr1 less Total_Exe1 (exemptions such as the senior-citizen exemption, code SENCT; lower on 2,535 rows) and is not mapped, nor are the exemption columns. Total_Apr1 is 0 on public and exempt land; recorded as the source gives it."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=ac5a42d03eb54e43a1f8878e007dd540
+  summary: "Ketchikan Gateway Borough GIS parcel feature service in the Borough's ArcGIS Online organization (published by its vendor account sidwell_Ad), public, no login, token or fee. The item and the Borough's KetchikanAKFeatures item have no licenseInfo or use-constraint text (read 2026-12-18), so no use restriction was found. services2.arcgis.com/robots.txt answers HTTP 4xx (RFC 9309: no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free
