@@ -16,6 +16,9 @@ uid: litigationid
 doc_type: COURT_ORDER
 doc_type_raw: {field: casetype}
 amount: penalty
+facts:
+  case_status: casestatus   # CLOSED, PENDING, GRANTED - <date>... (the case, not the penalty's payment)
+adapter_version: "2"   # 2: the status as facts
 parties:
   - role: debtor
     name: respondent
