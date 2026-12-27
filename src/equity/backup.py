@@ -16,7 +16,8 @@ In the vault, per source (a top-level folder of the lake):
 
     <source>/objects/<sha256>          a file's bytes, named by their digest, so a copy never
                                        replaces another and one that is damaged shows
-    <source>/manifests/<UTC time>.json the source as it was then: each path, its size, md5, sha256, eTag
+    <source>/manifests/<UTC time>.json the source as it was then: each path, its size, digests and
+                                       eTag
 
 A manifest is written last, after storage lists every object it names at the right size (and md5,
 where the store gives one). So a manifest that exists is a whole copy, and a run that stops half
