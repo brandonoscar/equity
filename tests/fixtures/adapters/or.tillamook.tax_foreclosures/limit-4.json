@@ -1,0 +1,45 @@
+{
+ "rows": [
+  {
+   "account": "787",
+   "case_number": "25-CV47055",
+   "entry": "TESTOWNER 7C0DA8",
+   "judgment_date": "2026-01-15",
+   "map_id": "1N1005AB01100",
+   "owner": "TESTOWNER 35CE21",
+   "tax_code": "5602",
+   "to_county": "2028-01-15"
+  },
+  {
+   "account": "78757",
+   "case_number": "25-CV47055",
+   "entry": "TESTOWNER C2E1C5",
+   "judgment_date": "2026-01-15",
+   "map_id": "2N1009CA02500",
+   "owner": "TESTOWNER FC203A",
+   "tax_code": "5601",
+   "to_county": "2028-01-15"
+  },
+  {
+   "account": "154987",
+   "case_number": "25-CV47055",
+   "entry": "TESTOWNER 39B3A7",
+   "judgment_date": "2026-01-15",
+   "map_id": "1S0929BC01800",
+   "owner": "TESTOWNER E424BD",
+   "tax_code": "0937",
+   "to_county": "2028-01-15"
+  },
+  {
+   "account": "92660",
+   "case_number": "25-CV47055",
+   "entry": "TESTOWNER C8E578",
+   "judgment_date": "2026-01-15",
+   "map_id": "3N1029BA08100",
+   "owner": "TESTOWNER 0DB5C5",
+   "tax_code": "5611",
+   "to_county": "2028-01-15"
+  }
+ ],
+ "url": "https://www.tillamookcounty.gov/DocumentCenter/View/15154/2025-Foreclosure-List-pdf"
+}

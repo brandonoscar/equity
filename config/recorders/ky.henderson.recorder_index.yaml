@@ -1,0 +1,221 @@
+# Henderson County, KY: county clerk land records index on Business Information Systems' The
+# Lookup, Kentucky layout (https://www.hendersondeeds.com/landrecords/). Read by the generic
+# adapter src/equity/adapters/bis_davidson.py (platform: bis_davidson, layout: kentucky).
+#
+# Drafted on 2026-12-23 from the 175 document types the search menu names; the result rows give
+# the type's name, so the codes here are those names. Each was mapped with
+# equity.adapters.tyler_scaffold.map_type (lexicon = same name in a reviewed Texas Tyler
+# config; rule = a name pattern; default = OTHER) and then by hand where about 1,000 documents
+# recorded in 2016, 2019, 2022 and 2026 show what the type is: default 45, excluded 29, lexicon 21, lexicon_neutral 2, read by hand 61, rule 16.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - directions read from the sample: MORTGAGE borrower to lender and its release the other way,
+#    federal and state tax liens and mechanic's liens debtor to creditor and their releases the
+#    other way, ENCUMBRANCE people to companies (banks, finance companies) and its release back.
+#  - ENCUMBRANCE is the clerk's encumbrance book. The parties look like Kentucky notices of
+#    judgment lien (KRS 426.720), but the index does not say so, and lis pendens are filed in the
+#    same book: kept OTHER until documents are read. Its release is a RELEASE.
+#  - JUDGEMENT LIEN, LIS PENDENS, CONDOMINIUM ASSOCIATION LIEN, child support liens and the
+#    fixture filings were not in the sample: typed by name, roles other/other.
+#  - COMMISSIONERS DEED is a DEED (a master commissioner's judicial sale).
+#  - "MORTAGE - ASSIGNMENT WITHIN" is how the rows spell the menu's "MORTGAGE - ...".
+#  - exclude_codes: wills, guardianships, veterans' and medical records, corporation articles,
+#    assumed names and bail bonds are dropped before anything is stored.
+platform: bis_davidson
+layout: kentucky
+source_id: ky.henderson.recorder_index
+name: "Henderson County KY Clerk land records index (BIS The Lookup)"
+state: KY
+county_name: Henderson
+county_fips: "21101"
+base_url: https://www.hendersondeeds.com/landrecords/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names are indexed after recording; a built day
+# is not re-read). On 2026-12-23 the site said "Instruments Verified Through: 05/01/2026": it
+# lists later documents, whose index entries the clerk has not verified yet.
+index_lag_days: 14
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://www.hendersondeeds.com/landrecords/index.php
+  summary: "The search page has no login, fee, CAPTCHA, disclaimer or terms page; its Access Guide (PDF) explains the searches and states no terms. robots.txt answers 4xx (no rules). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  quote: "(No terms or disclaimer found: the search page opens the menu directly and the linked Access Guide states none.)"
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form posts and disclaimer click-throughs (no login, no CAPTCHA)"
+codes:
+  "AFFIDAVIT": {name: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF ARTICLES": {name: "AFFIDAVIT OF ARTICLES", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF CONVERSION": {name: "AFFIDAVIT OF CONVERSION", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF DESCENT": {name: "AFFIDAVIT OF DESCENT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF SEVERANCE": {name: "AFFIDAVIT OF SEVERANCE", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF SEVERANCE FROM REAL ESTATE": {name: "AFFIDAVIT OF SEVERANCE FROM REAL ESTATE", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF TRANSFER": {name: "AFFIDAVIT OF TRANSFER", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF TRANSFER UNDER WILL OR INTESTATE": {name: "AFFIDAVIT OF TRANSFER UNDER WILL OR INTESTATE", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "ASSIGNMENT OF CERTIFICATE OF DELINQUENCY": {name: "ASSIGNMENT OF CERTIFICATE OF DELINQUENCY", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT OF LAND LEASE": {name: "ASSIGNMENT OF LAND LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT OF MINERAL LEASE": {name: "ASSIGNMENT OF MINERAL LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT OF RENTS": {name: "ASSIGNMENT OF RENTS", doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: other}
+  "BOND TO RELEASE MECH LIEN": {name: "BOND TO RELEASE MECH LIEN", doc_type: LIEN_RELEASE_BOND, grantors: other, grantees: other}
+  "CHATTELS": {name: "CHATTELS", doc_type: OTHER, grantors: other, grantees: other}
+  "CHILD SUPPORT LIEN OUT OF STATE": {name: "CHILD SUPPORT LIEN OUT OF STATE", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
+  "CHILD SUPPORT LIEN RELEASE OUT OF STATE": {name: "CHILD SUPPORT LIEN RELEASE OUT OF STATE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "COMMISSIONER DEED OF CORRECTION": {name: "COMMISSIONER DEED OF CORRECTION", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "COMMISSIONERS DEED": {name: "COMMISSIONERS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "CONDOMINIUM ASSOCIATION LIEN": {name: "CONDOMINIUM ASSOCIATION LIEN", doc_type: HOA_LIEN, grantors: other, grantees: other}
+  "CONDOMINIUM DEED": {name: "CONDOMINIUM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "CONDOMINIUM MASTER DEED": {name: "CONDOMINIUM MASTER DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "CONTINUATION": {name: "CONTINUATION", doc_type: OTHER, grantors: other, grantees: other}
+  "CONTRACT": {name: "CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "CONTRACT AMENDMENT": {name: "CONTRACT AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "CONTRACT ASSIGNMENT": {name: "CONTRACT ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "CORRECTED OIL & GAS ASSIGNMENT": {name: "CORRECTED OIL & GAS ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "DEC OF RESTRICTIONS": {name: "DEC OF RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "DEED": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED - NO STATE TAX": {name: "DEED - NO STATE TAX", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED AFFIDAVIT": {name: "DEED AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "DEED AGREEMENT": {name: "DEED AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED AMENDMENT": {name: "DEED AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED ASSIGNMENT": {name: "DEED ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED ASSUMPTION": {name: "DEED ASSUMPTION", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED EXEMPT": {name: "DEED EXEMPT", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED LEASE": {name: "DEED LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "DEED NOTICE": {name: "DEED NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED OF CORRECTION": {name: "DEED OF CORRECTION", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED ORDER": {name: "DEED ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "DEED PARTIAL RELEASE": {name: "DEED PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "DEED RELEASE": {name: "DEED RELEASE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "DEED RELEASE NO FEE": {name: "DEED RELEASE NO FEE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "DEED SUBORDINATION AGREEMENT": {name: "DEED SUBORDINATION AGREEMENT", doc_type: SUBORDINATION, grantors: other, grantees: other, ref: subordinates}
+  "DEED WAIVER": {name: "DEED WAIVER", doc_type: OTHER, grantors: other, grantees: other}
+  "EASEMENT": {name: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "EASEMENT - NO STATE FEE": {name: "EASEMENT - NO STATE FEE", doc_type: EASEMENT, grantors: other, grantees: other}
+  "EASEMENT AMENDMENT": {name: "EASEMENT AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "EASEMENT ASSIGNMENT": {name: "EASEMENT ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ENC AMENDMENT": {name: "ENC AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ENC ASSIGNMENT": {name: "ENC ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ENC PARTIAL RELEASE": {name: "ENC PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "ENCUMBRANCE": {name: "ENCUMBRANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "ENCUMBRANCE AFFIDAVIT": {name: "ENCUMBRANCE AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "ENCUMBRANCE CITY/COUNTY LIEN": {name: "ENCUMBRANCE CITY/COUNTY LIEN", doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  "ENCUMBRANCE CITY/COUNTY RELEASE": {name: "ENCUMBRANCE CITY/COUNTY RELEASE", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  "ENCUMBRANCE NO FEE": {name: "ENCUMBRANCE NO FEE", doc_type: OTHER, grantors: other, grantees: other}
+  "ENCUMBRANCE NOTICE": {name: "ENCUMBRANCE NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "ENCUMBRANCE RELEASE": {name: "ENCUMBRANCE RELEASE", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  "ENCUMBRANCE RELEASE NO FEE": {name: "ENCUMBRANCE RELEASE NO FEE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "ENCUMBRANCE SUBORDINATION": {name: "ENCUMBRANCE SUBORDINATION", doc_type: SUBORDINATION, grantors: other, grantees: other, ref: subordinates}
+  "ENCUMBRANCERELEASENOFEE": {name: "ENCUMBRANCERELEASENOFEE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "ENVIRONMENTAL COVENANTS": {name: "ENVIRONMENTAL COVENANTS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "FEDERAL PARTIAL RELEASE": {name: "FEDERAL PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, creditor_side: us_government}
+  "FEDERAL TAX LIEN": {name: "FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: debtor, grantees: creditor, creditor_side: us_government}
+  "FEDERAL TAX LIEN RELEASE": {name: "FEDERAL TAX LIEN RELEASE", doc_type: RELEASE, grantors: creditor, grantees: debtor, creditor_side: us_government, ref: releases}
+  "FIXTURE FILING": {name: "FIXTURE FILING", doc_type: FIXTURE_FILING, grantors: other, grantees: other}
+  "FIXTURE FILING AMENDMENT": {name: "FIXTURE FILING AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "FIXTURE FILING ASSIGNMENT": {name: "FIXTURE FILING ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "FIXTURE FILING ASSIGNMENT WITHIN": {name: "FIXTURE FILING ASSIGNMENT WITHIN", doc_type: FIXTURE_FILING, grantors: other, grantees: other}
+  "FIXTURE FILING CONTINUATION": {name: "FIXTURE FILING CONTINUATION", doc_type: OTHER, grantors: other, grantees: other}
+  "FIXTURE FILING CORRECTION": {name: "FIXTURE FILING CORRECTION", doc_type: OTHER, grantors: other, grantees: other}
+  "FIXTURE FILING NO STATE FEE": {name: "FIXTURE FILING NO STATE FEE", doc_type: FIXTURE_FILING, grantors: other, grantees: other}
+  "FIXTURE FILING NOTICE": {name: "FIXTURE FILING NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "FIXTURE FILING PARTIAL TERMINATION": {name: "FIXTURE FILING PARTIAL TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "FIXTURE FILING SUBORDINATION": {name: "FIXTURE FILING SUBORDINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "FIXTURE FILING TERMINATION": {name: "FIXTURE FILING TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "JUDGEMENT LIEN": {name: "JUDGEMENT LIEN", doc_type: JUDGMENT_LIEN, grantors: other, grantees: other}
+  "JUDGEMENT LIEN - STATE": {name: "JUDGEMENT LIEN - STATE", doc_type: JUDGMENT_LIEN, grantors: other, grantees: other}
+  "KENTUCKY STATE CHILD SUPPORT LIEN RELEASE": {name: "KENTUCKY STATE CHILD SUPPORT LIEN RELEASE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "KY CHILD SUPPORT RELEASE": {name: "KY CHILD SUPPORT RELEASE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "KY STATE CHILD SUPPORT LIEN": {name: "KY STATE CHILD SUPPORT LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
+  "LAND USE RESTRICTION": {name: "LAND USE RESTRICTION", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "LAND USE RESTRICTION NO FEE": {name: "LAND USE RESTRICTION NO FEE", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "LAND USE REVOCATION": {name: "LAND USE REVOCATION", doc_type: OTHER, grantors: other, grantees: other}
+  "LARGE PLAT": {name: "LARGE PLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "LEASE - NO STATE TAX": {name: "LEASE - NO STATE TAX", doc_type: LEASE, grantors: other, grantees: other}
+  "LEASE RELEASE": {name: "LEASE RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIS PENDENS": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "LIS PENDENS - NO FEE": {name: "LIS PENDENS - NO FEE", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "MECHANIC LIEN": {name: "MECHANIC LIEN", doc_type: MECHANICS_LIEN, grantors: debtor, grantees: creditor}
+  "MECHANIC LIEN RELEASE": {name: "MECHANIC LIEN RELEASE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "MECHANICS LIEN AMENDMENT": {name: "MECHANICS LIEN AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MECHANICSLIENNOTICE": {name: "MECHANICSLIENNOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "MINERAL DEED": {name: "MINERAL DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "MINERAL LEASE": {name: "MINERAL LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "MISC RELEASE": {name: "MISC RELEASE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "MISCELLANEOUS": {name: "MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "MISCELLANEOUS AFFIDAVIT": {name: "MISCELLANEOUS AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "MODIFICATION/AMENDMENT": {name: "MODIFICATION/AMENDMENT", doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}
+  "MORTAGE - ASSIGNMENT WITHIN": {name: "MORTAGE - ASSIGNMENT WITHIN", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "MORTGAGE": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "MORTGAGE - ASSIGNMENT WITHIN": {name: "MORTGAGE - ASSIGNMENT WITHIN", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "MORTGAGE - NO STATE FEE": {name: "MORTGAGE - NO STATE FEE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "MORTGAGE AFFIDAVIT": {name: "MORTGAGE AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "MORTGAGE AGREEMENT": {name: "MORTGAGE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE AMENDMENT": {name: "MORTGAGE AMENDMENT", doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}
+  "MORTGAGE ASSIGNMENT": {name: "MORTGAGE ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "MORTGAGE ASSUMPTION": {name: "MORTGAGE ASSUMPTION", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE ORDER": {name: "MORTGAGE ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "MORTGAGE PARTIAL RELEASE": {name: "MORTGAGE PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "MORTGAGE RELEASE": {name: "MORTGAGE RELEASE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "NO FEE MISCELLANEOUS": {name: "NO FEE MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "OG LEASE ASSIGNMENT": {name: "OG LEASE ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "OIL & GAS AFFIDAVIT": {name: "OIL & GAS AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "OIL & GAS AGREEMENT": {name: "OIL & GAS AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "OIL & GAS AMENDMENT": {name: "OIL & GAS AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "OIL & GAS ASSIGNMENT": {name: "OIL & GAS ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "OIL & GAS LEASE": {name: "OIL & GAS LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "OIL & GAS NOTICE": {name: "OIL & GAS NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "OIL & GAS PARTIAL RELEASE": {name: "OIL & GAS PARTIAL RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "OIL & GAS RELEASE": {name: "OIL & GAS RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "OPTION": {name: "OPTION", doc_type: OTHER, grantors: other, grantees: other}
+  "ORDER/NO FEE": {name: "ORDER/NO FEE", doc_type: OTHER, grantors: other, grantees: other}
+  "OUT OF COUNTY LIEN RELEASE": {name: "OUT OF COUNTY LIEN RELEASE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "PLAT": {name: "PLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "PLAT NO FEE": {name: "PLAT NO FEE", doc_type: OTHER, grantors: other, grantees: other}
+  "POWER OF ATTORNEY": {name: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "RELEASE": {name: "RELEASE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RELEASE OF LIEN": {name: "RELEASE OF LIEN", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RELEASE OF LIEN NO FE": {name: "RELEASE OF LIEN NO FE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RELEASE OF RESTRICTIONS": {name: "RELEASE OF RESTRICTIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "REQUEST": {name: "REQUEST", doc_type: OTHER, grantors: other, grantees: other}
+  "RESTRICTIONS": {name: "RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "REVOCATION OF PLAT": {name: "REVOCATION OF PLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "REVOCATION OF POWER OF ATTORNEY": {name: "REVOCATION OF POWER OF ATTORNEY", doc_type: OTHER, grantors: other, grantees: other}
+  "STATE LIEN - NO FEE": {name: "STATE LIEN - NO FEE", doc_type: OTHER, grantors: other, grantees: other}
+  "STATE LIEN RELEASE": {name: "STATE LIEN RELEASE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "STATE TAX LIEN": {name: "STATE TAX LIEN", doc_type: TAX_LIEN_STATE, grantors: debtor, grantees: creditor}
+  "STATE TAX LIEN PARTIAL RELEASE": {name: "STATE TAX LIEN PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor}
+  "STATE TAX LIEN RELEASE": {name: "STATE TAX LIEN RELEASE", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  "SUBORDINATION": {name: "SUBORDINATION", doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}
+  "TRUST DECLARATION": {name: "TRUST DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
+  "VENDORS LIEN RELEASE": {name: "VENDORS LIEN RELEASE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "WITHDRAWALFEDERALTAXLIEN": {name: "WITHDRAWALFEDERALTAXLIEN", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes:
+  - "AMENDED GUARDIANSHIP"
+  - "AMENDED GUARDIANSHIP NO FEE"
+  - "ARTICLES CERTIFICATE OF AUTHORITY"
+  - "ARTICLES OF DISSOLUTION"
+  - "ARTICLES OF INCORP"
+  - "ARTICLES OF INCORP AMENDMENT"
+  - "ARTICLES OF MERGER"
+  - "ARTICLES OF ORGANIZATION"
+  - "ASSUMED NAME WITHDRAWAL"
+  - "BAIL BOND"
+  - "BAIL BOND RELEASE"
+  - "CERTIFICATE OF ASSUMED NAME"
+  - "CORRECTED GUARDIANSHIP"
+  - "CORRECTED GUARDIANSHIP NO FEE"
+  - "FAX COPY"
+  - "GUARDIANSHIP NO FEE"
+  - "GUARDIANSHIP OR CONSERVATORSHIP"
+  - "MEDICAL REGISTRATION"
+  - "NO FEE TERMINATION OF GUARDIANSHIP"
+  - "RENUNCIATION OF WILL"
+  - "SOLICITORS LICENSE"
+  - "STATEMENT OF CHANGE"
+  - "TERMINATION OF GUARDIANSHIP"
+  - "VETERANS DISCHARGE"
+  - "WILL"
+  - "WILL CORRECTION"
+  - "WILL DISCLAIMER"
+  - "WILL NO FEE"
+  - "WILL NOTICE"

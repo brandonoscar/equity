@@ -670,6 +670,28 @@ def test_young_excess_proceeds_fixture_reads_the_updated_date() -> None:
     }
 
 
+def test_montague_excess_proceeds_fixture_names_the_defendant() -> None:
+    out = _fixture_rows("tx.montague.excess_proceeds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len({r["instrument_uid"] for r in inst}) == 6
+    assert {(r["doc_type"], str(r["recorded_on"])) for r in inst} == {("OTHER", "2026-11-04")}
+    others = {r["party_id"] for t, r in out if t == "instrument_party" and r["role"] == "other"}
+    names = {r["raw_name"] for t, r in out if t == "party" and r["party_id"] in others}
+    assert sum(n.startswith("TESTOWNER") for n in names) == 6 and not any("VS" in n for n in names)
+    assert sum(t == "forced_sale" for t, _ in out) == 6
+
+
+def test_hopkins_excess_proceeds_fixture_names_the_beneficiary() -> None:
+    out = _fixture_rows("tx.hopkins.excess_proceeds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len({r["instrument_uid"] for r in inst}) == 3  # two beneficiaries in one case
+    assert {(r["doc_type"], str(r["recorded_on"])) for r in inst} == {("OTHER", "2026-11-30")}
+    assert sum(r["principal_amount"] for r in inst) == Decimal("3300.75")
+    names = {r["raw_name"] for t, r in out if t == "party"}
+    assert {"TESTOWNER,ANN", "TESTOWNER,BOB", "TESTOWNER CO LLC"} <= names
+    assert sum(t == "forced_sale" for t, _ in out) == 3
+
+
 def test_matagorda_excess_proceeds_fixture_holds_the_balance_after_withdrawals() -> None:
     out = _fixture_rows("tx.matagorda.excess_proceeds")
     inst = [r for t, r in out if t == "instrument"]

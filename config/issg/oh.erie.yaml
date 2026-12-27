@@ -1,0 +1,13 @@
+# Erie County Auditor's full extract
+# (src/equity/adapters/issg_extract.py).
+county: Erie
+county_fips: "39043"
+url: https://auditor.eriecounty.oh.gov/api/Document/PublicRecordsRequest.zip
+parcel_id: Parcel_Number_U
+tables: [manufactured_home_delinquent, special_assessments]
+terms:
+  url: https://auditor.eriecounty.oh.gov/Disclaimer
+  summary: "Erie County, OH Auditor (ISSG platform), full CAMA and tax extract in XML, a plain link, free, no login, fee or captcha. The site's /Disclaimer (read 2026-12-23): information as is, no warranty, the user indemnifies the county; no automation, scraping, license or resale clause. robots.txt (read 2026-12-23) disallows /RealEstate, /ManufacturedHome, /Distribution, /Media and /ISSG_Maintenance, not the download path."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

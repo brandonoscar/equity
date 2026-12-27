@@ -1,0 +1,40 @@
+{
+ "rows": [
+  {
+   "parcel_number": "05-014-129",
+   "price": "68,000.00",
+   "result": "SOLD",
+   "sale_date": "2026-09-15",
+   "sale_title": "UPSET SALE RESULTS"
+  },
+  {
+   "parcel_number": "21-009-094",
+   "price": "",
+   "result": "EXPOSED/NOT SOLD",
+   "sale_date": "2026-09-15",
+   "sale_title": "UPSET SALE RESULTS"
+  },
+  {
+   "parcel_number": "30-015-001-004",
+   "price": "11,000.00",
+   "result": "SOLD",
+   "sale_date": "2026-09-15",
+   "sale_title": "UPSET SALE RESULTS"
+  },
+  {
+   "parcel_number": "44-011-067-002",
+   "price": "",
+   "result": "EXPOSED/NOT SOLD",
+   "sale_date": "2026-09-15",
+   "sale_title": "UPSET SALE RESULTS"
+  },
+  {
+   "parcel_number": "49-018-040",
+   "price": "",
+   "result": "EXPOSED/NOT SOLD",
+   "sale_date": "2026-09-15",
+   "sale_title": "UPSET SALE RESULTS"
+  }
+ ],
+ "url": "https://www.buckscounty.gov/DocumentCenter/View/28145"
+}

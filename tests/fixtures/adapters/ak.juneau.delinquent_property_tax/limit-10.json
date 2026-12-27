@@ -1,0 +1,95 @@
+{
+ "rows": [
+  {
+   "bill_number": "202345424",
+   "owner": "TESTOWNER 032334 LLC",
+   "parcel_number": "1C070K810110",
+   "report_date": "2026-12-02",
+   "tax_year": "2026",
+   "taxes": "6,441.06",
+   "total_owed": "6,924.13"
+  },
+  {
+   "bill_number": "202142070",
+   "owner": "TESTOWNER 032334 LLC",
+   "parcel_number": "1C070K810110",
+   "report_date": "2026-12-02",
+   "tax_year": "2025",
+   "taxes": "6,148.45",
+   "total_owed": "8,403.47"
+  },
+  {
+   "bill_number": "202368728",
+   "owner": "TESTOWNER 5B1308",
+   "parcel_number": "3R0301010190",
+   "report_date": "2026-12-02",
+   "tax_year": "2026",
+   "taxes": "42.96",
+   "total_owed": "46.19"
+  },
+  {
+   "bill_number": "202344221",
+   "owner": "TESTOWNER 73129F",
+   "parcel_number": "1C070A520050",
+   "report_date": "2026-12-02",
+   "tax_year": "2026",
+   "taxes": "1,603.07",
+   "total_owed": "1,723.30"
+  },
+  {
+   "bill_number": "202129763",
+   "owner": "TESTOWNER 661A8C LLC",
+   "parcel_number": "1C030A430020",
+   "report_date": "2026-12-02",
+   "tax_year": "2025",
+   "taxes": "4,446.21",
+   "total_owed": "6,187.88"
+  },
+  {
+   "bill_number": "201928172",
+   "owner": "TESTOWNER 661A8C LLC",
+   "parcel_number": "1C030A430020",
+   "report_date": "2026-12-02",
+   "tax_year": "2024",
+   "taxes": "3,030.07",
+   "total_owed": "5,043.37"
+  },
+  {
+   "bill_number": "202344616",
+   "owner": "TESTOWNER 661A8C LLC",
+   "parcel_number": "1C070B0M0040",
+   "report_date": "2026-12-02",
+   "tax_year": "2026",
+   "taxes": "1,380.86",
+   "total_owed": "1,501.68"
+  },
+  {
+   "bill_number": "202141262",
+   "owner": "TESTOWNER 661A8C LLC",
+   "parcel_number": "1C070B0M0040",
+   "report_date": "2026-12-02",
+   "tax_year": "2025",
+   "taxes": "1,425.41",
+   "total_owed": "2,258.39"
+  },
+  {
+   "bill_number": "201939666",
+   "owner": "TESTOWNER 661A8C LLC",
+   "parcel_number": "1C070B0M0040",
+   "report_date": "2026-12-02",
+   "tax_year": "2024",
+   "taxes": "911.03",
+   "total_owed": "1,406.19"
+  },
+  {
+   "bill_number": "202391135",
+   "owner": "TESTOWNER 661A8C LLC",
+   "parcel_number": "5B1201200070",
+   "report_date": "2026-12-02",
+   "tax_year": "2026",
+   "taxes": "4,577.09",
+   "total_owed": "5,149.21"
+  }
+ ],
+ "url": "https://juneau.org/wp-content/uploads/2026/12/06-December-RP-Delinquency-12-2-26.pdf"
+}
