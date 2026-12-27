@@ -35,13 +35,20 @@ report and claim package as of a date"), the lien stack of each parcel is cut to
 (7_net.stack_as_of, with the owners on the date) and assignments and releases of the judgment
 recorded after it are listed apart, not counted. Without it the package is today's.
 
-Output: data/derived/claim_packages/<ref>.json and .md, the .md with a file-note template
-(git-ignored: a package names real parties).
+Every fact carries the date its source was last read (equity.freshness), with a warning when a
+source of the debt itself is over 30 days old. The package also gives the chain of assignments
+with its gaps named, service of process ("not checked" with no docket), the payoff (from
+equity.payoff once it exists; "not calculated" until then), the statute behind each rule and
+whether it is approved, and the documents to order.
+
+Output: data/derived/claim_packages/<ref>.json, .md (with a file-note template) and .html (one
+printable page per claim) (git-ignored: a package names real parties).
 """
 
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import re
 import sys
@@ -51,6 +58,7 @@ from typing import Any
 
 import duckdb
 
+from equity import freshness
 from equity.collect import judgment_sheet
 from equity.forensic import AS_OF_RULE, _same_name, priority_stack
 from equity.forensic import value_on as _value_on
@@ -65,6 +73,7 @@ from equity.search import (
     owners_as_of,
     show,
 )
+from equity.suppression import name_keys
 
 OUT = Path("data/derived/claim_packages")
 PACKAGE_VERSION = "1"
@@ -252,14 +261,199 @@ def asset_rollup(
     }
 
 
+def _same_party(a: list[str], b: list[str]) -> bool:
+    """Any name in a has the same sorted-word key as a name in b (equity.suppression keys)."""
+    ka = {k for n in a for k in name_keys(n)}
+    return bool(ka & {k for n in b for k in name_keys(n)})
+
+
+def assignment_chain(creditors: list[str] | None, assignments: list[dict[str, Any]],
+                     judgment_ref: str) -> dict[str, Any]:  # fmt: skip
+    """The holder of the judgment from the creditor of record through each recorded
+    assignment in date order, with every break named: a creditor not named, an assignment
+    whose assignor is not the holder before it (an assignment between them is not loaded),
+    an assignor or assignee not named, an undated assignment. Names are compared by their
+    sorted-word key only; nothing is inferred."""
+    holder = list(creditors or [])
+    steps: list[dict[str, Any]] = [{"ref": judgment_ref, "recorded_on": None,
+                                     "holder": holder, "how": "creditor of record"}]  # fmt: skip
+    gaps: list[str] = []
+    if not holder:
+        gaps.append(f"`{judgment_ref}`: the creditor of record is not named")
+    for a in sorted(
+        assignments,
+        key=lambda x: (x["recorded_on"] is None, x["recorded_on"] or date.min, x["ref"]),
+    ):
+        if a["recorded_on"] is None:
+            gaps.append(f"`{a['ref']}`: the assignment has no recording date, so its place "
+                        "in the chain is not known")  # fmt: skip
+        if not a["assignors"]:
+            gaps.append(f"`{a['ref']}`: the assignor is not named, so it cannot be tied to "
+                        f"the holder before it ({', '.join(holder) or 'not named'})")  # fmt: skip
+        elif holder and not _same_party(a["assignors"], holder):
+            gaps.append(
+                f"`{a['ref']}` {a['recorded_on']}: the assignor "
+                f"({', '.join(a['assignors'])}) is not the holder before it "
+                f"({', '.join(holder)}); an assignment between them is not loaded"
+            )
+        if not a["assignees"]:
+            gaps.append(f"`{a['ref']}` {a['recorded_on']}: the assignee is not named; the "
+                        "holder after it is not known")  # fmt: skip
+        holder = list(a["assignees"])
+        steps.append(
+            {
+                "ref": a["ref"],
+                "recorded_on": a["recorded_on"],
+                "holder": holder,
+                "how": "assignment from " + (", ".join(a["assignors"]) or "not named"),
+            }
+        )
+    return {"steps": steps, "holder_of_record": holder, "gaps": gaps,
+            "complete": not gaps,
+            "note": "recorded assignments in the loaded records only; an unrecorded "
+                    "assignment would not appear"}  # fmt: skip
+
+
+SERVICE = re.compile(r"\b(SERVED|SERVICE|SUMMONS|RETURN OF SERV)", re.IGNORECASE)
+
+
+def service_of_process(case: dict[str, Any] | None) -> dict[str, Any]:
+    """Docket entries that mention service or a summons, by their own words; "not checked"
+    when there is no docket to read (a recorded lien with no case, or no docket loaded)."""
+    if case is None or not case.get("docket"):
+        return {"status": "not checked", "entries": [],
+                "fact": "service of process: not checked (no docket loaded)"}  # fmt: skip
+    hits = [
+        {
+            "ref": case["ref"],
+            "entry_no": e.get("entry_no"),
+            "entry_date": e.get("entry_date"),
+            "text": e.get("text"),
+        }
+        for e in case["docket"]
+        if SERVICE.search(e.get("text") or "")
+    ]
+    if not hits:
+        return {"status": "not found", "entries": [],
+                "fact": f"service of process: no docket entry of `{case['ref']}` mentions "
+                        "service or a summons"}  # fmt: skip
+    return {
+        "status": "docket mentions",
+        "entries": hits,
+        "fact": f"service of process: {len(hits)} docket entries of `{case['ref']}` mention "
+        "service or a summons (what was served, on whom, is in the entry text)",
+    }
+
+
+def payoff(judgment_ref: str, as_of: date, con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
+    """What is owed on the date, from equity.payoff (state rules, payoff and renewal calendar)
+    when that module exists; until then, "not calculated". Never estimated here."""
+    try:
+        from equity import payoff as payoff_mod  # type: ignore[attr-defined]
+    except ImportError:
+        return {"status": "not calculated", "amount": None,
+                "fact": "payoff: not calculated (equity.payoff is not built yet)"}  # fmt: skip
+    fn = getattr(payoff_mod, "payoff", None)
+    if fn is None:
+        return {
+            "status": "not calculated",
+            "amount": None,
+            "fact": "payoff: not calculated (equity.payoff has no payoff function)",
+        }
+    got = fn(con, judgment_ref, as_of)
+    return {"status": "calculated by equity.payoff", **(got or {})}
+
+
+def statutes(clock: dict[str, Any], state_law: dict[str, Any]) -> list[dict[str, Any]]:
+    """The statute behind each rule the package uses or shows, and whether it is approved:
+    the enforcement clock (config/sol.yaml, approved when it has a statute and a confirmer),
+    each drafted rule (config/state_rules_proposed.yaml, approved only with approved_by), and
+    the proposed homestead exemption (config/exemptions_proposed.yaml, verified flag)."""
+    out = [{"rule": "enforcement and lien clock", "file": clock.get("rule_file"),
+            "statute": clock.get("statute"), "approved": bool(clock.get("confirmed")),
+            "by": clock.get("confirmed_by"),
+            "used": "yes: the clock dates in 4 come from it" if clock.get("confirmed")
+            else "no: no confirmed rule, the clock is not run"}]  # fmt: skip
+    for key, r in (state_law.get("rules") or {}).items():
+        out.append({"rule": key.replace("_", " "), "file": state_law.get("rules_file"),
+                    "statute": r.get("cite"), "approved": bool(r.get("approved_by")),
+                    "by": r.get("approved_by"), "value": r.get("value"),
+                    "confidence": r.get("confidence"),
+                    "used": "no: draft, shown for review only"})  # fmt: skip
+    h = state_law.get("homestead")
+    if h:
+        out.append({"rule": "homestead exemption", "file": state_law.get("homestead_file"),
+                    "statute": h.get("statute"), "approved": bool(h.get("verified")),
+                    "by": None, "value": h.get("cap_usd"),
+                    "used": "no: flagged, never subtracted"})  # fmt: skip
+    return out
+
+
+def documents_to_order(q: dict[str, Any], recorded: bool) -> list[dict[str, str]]:
+    """The records to pull before acting, each with the ref it is for and why (from the gaps
+    in 6, the assignment chain and the service check). A fixed list, no advice."""
+    ref = q["1_owned"]["judgment_ref"]
+    case = q["1_owned"]["case"]
+    out = [
+        {
+            "document": "certified copy of the judgment" + (" as recorded" if recorded else ""),
+            "for": ref,
+            "why": "the index holds the index entry, not the document",
+        }
+    ]
+    if recorded:
+        out.append(
+            {
+                "document": "abstract or transcript of judgment, if one was filed",
+                "for": ref,
+                "why": "the lien's reach and dates as the document gives them",
+            }
+        )
+    for a in q["2_who_enforces"]["assignments"]:
+        out.append({"document": "recorded assignment", "for": a["ref"],
+                    "why": "the assignment's own terms and signatures"})  # fmt: skip
+    if q["2_who_enforces"]["assignment_chain"]["gaps"]:
+        out.append({"document": "any unrecorded assignment from the seller", "for": ref,
+                    "why": "the chain of assignments has a gap (2)"})  # fmt: skip
+    if case is None:
+        out.append({"document": "the court case file behind the lien", "for": ref,
+                    "why": "the case is not loaded"})  # fmt: skip
+    else:
+        out.append(
+            {
+                "document": "the full docket",
+                "for": case["ref"],
+                "why": "post-judgment events: writs, garnishments, satisfaction",
+            }
+        )
+    if q["4_what_defeats"]["service_of_process"]["status"] != "docket mentions":
+        out.append(
+            {
+                "document": "proof of service (return of service)",
+                "for": (case or {}).get("ref") or ref,
+                "why": "service of process is not checked",
+            }
+        )
+    for x in q["4_what_defeats"]["releases_or_satisfactions"]:
+        out.append({"document": f"recorded {x['ref_type'].replace('_', ' ')}", "for": x["ref"],
+                    "why": "what it releases, and whether it is partial"})  # fmt: skip
+    for p in q["7_net"]["property"]:
+        out.append({"document": "title search or owner's report", "for": p["parcel_uid"],
+                    "why": "liens and mortgages not in the index"})  # fmt: skip
+    return out
+
+
 def package(
     con: duckdb.DuckDBPyConnection,
     ref: str,
     as_of: date | None = None,
     config_dir: Path | None = None,
+    lake: Path = freshness.LAKE,
+    cache: Path = freshness.CACHE,
 ) -> dict[str, Any] | None:
     """The claim package of a judgment_ref (module docstring), or None when the judgments
-    table has no such judgment. Raises LookupError without the table."""
+    table has no such judgment. Raises LookupError without the table. lake and cache are
+    where the sources' read dates are looked up (equity.freshness)."""
     cut = as_of  # an explicit date also cuts the lien stack and the recorded documents
     as_of = as_of or _today()
     sheet = judgment_sheet(con, ref, as_of, config_dir)
@@ -370,6 +564,7 @@ def package(
             "creditor_parties": [p for p in parties if p["role"] in creditor_roles],
             "attorneys": [p for p in parties if "attorney" in str(p["role"])],
             "assignments": assignments,
+            "assignment_chain": assignment_chain(r.get("creditors"), assignments, ref),
             "note": "the holder of record in the loaded records; the last recorded assignee, "
             "if any, is the holder the record shows",
         },
@@ -405,6 +600,8 @@ def package(
             "deceased_flag": flags.get("deceased_flag"),
             "gate_eligible": flags.get("gate_eligible"),
             "gate_blocks": flags.get("gate_blocks"),
+            "service_of_process": service_of_process(case),
+            "statutes": statutes(clock, sheet["state_law"]),
         },
         "5_evidence": sorted(refs),
         "6_first_step": first_step,
@@ -425,6 +622,7 @@ def package(
                 }
                 for p in property_
             ],
+            "payoff": payoff(ref, as_of, con),
             "collect_grade": {
                 **sheet["collect"],
                 "label": "DRAFT search setting (config/collect_grade.yaml), not a score",
@@ -445,8 +643,26 @@ def package(
              "owners_on_as_of": owners_as_of(con, {m["parcel_uid"]}, cut).get(
                  m["parcel_uid"], {})}
             for m in sheet["money"] if m.get("parcel_uid")]  # fmt: skip
+    questions["6_first_step"] = (
+        first_step
+        + [
+            x
+            for x in (questions["4_what_defeats"]["service_of_process"]["fact"],)
+            if questions["4_what_defeats"]["service_of_process"]["status"] != "docket mentions"
+        ]
+        + [
+            f"chain of assignments: {g}"
+            for g in questions["2_who_enforces"]["assignment_chain"]["gaps"]
+        ]
+    )
+    # the date each cited source was last read (equity.freshness), and a warning when a
+    # source of the debt itself (the judgment, its assignments and releases) is stale
+    debt_sources = {src} | {s for d in pointing if (s := freshness.source_of(d["ref"]))}
     out = {"package_version": PACKAGE_VERSION, "as_of": as_of.isoformat(),
-           "judgment_ref": ref, "questions": questions}  # fmt: skip
+           "judgment_ref": ref, "questions": questions,
+           "data_dates": freshness.ref_dates(refs, con, lake, cache),
+           "freshness_warnings": freshness.warnings(debt_sources, as_of, con, lake, cache),
+           "documents_to_order": documents_to_order(questions, recorded)}  # fmt: skip
     if cut is not None:
         out["as_of_rule"] = AS_OF_RULE
     return out
@@ -456,17 +672,28 @@ def _money(v: Any) -> str:
     return "unknown" if v is None else f"${float(v):,.0f}"
 
 
+def _approved(x: dict[str, Any]) -> str:
+    if not x["approved"]:
+        return "no"
+    return f"yes, {x['by']}" if x.get("by") else "yes"
+
+
 def markdown(p: dict[str, Any]) -> str:
     """The package as a file note: the eight questions in order, every line with its ref."""
     q = p["questions"]
     own, who, whom, beat = (q["1_owned"], q["2_who_enforces"], q["3_against_whom"],
                             q["4_what_defeats"])  # fmt: skip
     c = beat["clock"]
-    lines = [f"# Claim package: {p['judgment_ref']}", "",
-             f"As of {p['as_of']}. Records in the index only; see 6 for what they do not show.",
-             "", "## 1. What is owned", "",
-             f"- {own['doc_type_raw'] or own['doc_type']} ({own['debt_kind']}), dated "
-             f"{own['dated']}, {_money(own['amount'])} ({own['amount_note']})"]  # fmt: skip
+    jref = p["judgment_ref"]
+    dref = whom.get("debtor_ref") or jref
+    lines = [f"# Claim package: {jref}", "",
+             f"As of {p['as_of']}. Records in the index only; see 6 for what they do not show. "
+             "Each line ends with the date its source was last read.", ""]  # fmt: skip
+    lines += freshness.section(p.get("data_dates") or {}, p.get("freshness_warnings", []))
+    lines += ["", "## 1. What is owned", "",
+              f"- {own['doc_type_raw'] or own['doc_type']} ({own['debt_kind']}), dated "
+              f"{own['dated']}, {_money(own['amount'])} ({own['amount_note']}), "
+              f"`{jref}`"]  # fmt: skip
     if own["case"]:
         k = own["case"]
         lines.append(
@@ -475,13 +702,21 @@ def markdown(p: dict[str, Any]) -> str:
         )
     lines += ["", "## 2. Who enforces it", "",
               f"- Creditor of record: {', '.join(who['creditors_of_record'] or ['unknown'])} "
-              f"({who['creditor_type'] or 'type unknown'})"]  # fmt: skip
+              f"({who['creditor_type'] or 'type unknown'}), `{jref}`"]  # fmt: skip
     lines += [
         f"- Assignment `{a['ref']}` {a['recorded_on']}: {', '.join(a['assignors'])} to "
         f"{', '.join(a['assignees']) or 'no assignee named'}"
         for a in who["assignments"]
     ]
     lines += [f"- Attorney: {a['name']} (`{a['ref']}`)" for a in who["attorneys"]]
+    chain = who["assignment_chain"]
+    lines += ["", "Chain of assignments ("
+              + ("no gap found in the loaded records" if chain["complete"]
+                 else f"{len(chain['gaps'])} gaps") + f"; {chain['note']}):"]  # fmt: skip
+    lines += [f"{i}. `{st['ref']}` {st['recorded_on'] or ''} {st['how']}: holder "
+              f"{', '.join(st['holder']) or 'not named'}"
+              for i, st in enumerate(chain["steps"], 1)]  # fmt: skip
+    lines += [f"- Gap: {g}" for g in chain["gaps"]]
     lines += ["", "## 3. Against whom", ""]
     lines += [f"- {o['name'] or '?'} ({o['role']}"
               + (f", owes as {o['obligor_role']}, liability {o.get('liability') or '?'}"
@@ -490,17 +725,18 @@ def markdown(p: dict[str, Any]) -> str:
               + f", `{o['ref']}`)" for o in whom["obligors"]]  # fmt: skip
     lines.append(f"- Identity grade {whom['identity_grade'] or 'none'} "
                  f"({whom['identity_rule'] or '-'}); {whom['name_records_in_state']} records "
-                 "with this name in the state")  # fmt: skip
+                 f"with this name in the state, `{dref}`")  # fmt: skip
     lines += ["", "## 4. What could defeat it", ""]
     lines += [
         f"- {x['ref_type']} `{x['ref']}` {x['recorded_on']}"
         for x in beat["releases_or_satisfactions"]
-    ] or ["- No release or satisfaction recorded in the loaded records"]
+    ] or [f"- No release or satisfaction recorded in the loaded records, `{jref}`"]
     if beat["satisfied_on"] or beat["vacated_on"]:
         lines.append(f"- Docket: satisfied {beat['satisfied_on']}, vacated {beat['vacated_on']}")
     lines.append(
         f"- Enforce until {c.get('enforce_until') or 'unknown'}, lien until "
-        f"{c.get('lien_until') or 'unknown'} ({c.get('statute') or 'no confirmed rule'})"
+        f"{c.get('lien_until') or 'unknown'} ({c.get('statute') or 'no confirmed rule'}), "
+        f"`{jref}`"
     )
     b, h = beat["bankruptcy"], beat["homestead"]
     lines += [
@@ -509,10 +745,12 @@ def markdown(p: dict[str, Any]) -> str:
             f"check {c['status']}: {c['fact']}"
             for c in q["7_net"]["collect_grade"]["checks"]
             if c["check"] == "bankruptcy"
-        ),
-        f"- Homestead on the parcel {h['on_parcel']}, owner-occupied {h['owner_occupied_any']}",
+        )
+        + f", `{dref}`",
+        f"- Homestead on the parcel {h['on_parcel']}, owner-occupied {h['owner_occupied_any']}"
+        f", `{dref}`",
         f"- Deeds after the debt {beat['deeds_after_debt']} (last {beat['last_deed_on']});"
-        f" deceased flag {beat['deceased_flag']}; action gate {beat['gate_eligible']}",
+        f" deceased flag {beat['deceased_flag']}; action gate {beat['gate_eligible']}, `{dref}`",
     ]
     lines += [
         f"- Mortgage `{x['ref']}` {x['recorded_on']} on `{x['parcel_uid']}` by the "
@@ -520,18 +758,37 @@ def markdown(p: dict[str, Any]) -> str:
         f"`{x['before_recording']}` ({x['before_recorded_on']}); no lapse period applied"
         for x in beat.get("mortgages_between_recordings", [])
     ]
+    sop = beat["service_of_process"]
+    lines.append(f"- {sop['fact']}" + ("" if "`" in sop["fact"] else f", `{jref}`"))
+    lines += [f"  - entry {e['entry_no']} {e['entry_date']}: {e['text']} (`{e['ref']}`)"
+              for e in sop["entries"]]  # fmt: skip
+    lines += ["", "Statutes behind the rules (approved means confirmed by the owner; nothing "
+              "unapproved is applied):", "", "| Rule | Statute | Approved | Used | File |",
+              "|---|---|---|---|---|"]  # fmt: skip
+    shown = [x for x in beat["statutes"] if not x["used"].startswith("no: draft")]
+    lines += [f"| {x['rule']} | {x['statute'] or 'none filed'} | {_approved(x)} | "
+              f"{x['used']} | {x['file']} |" for x in shown]  # fmt: skip
+    drafts = len(beat["statutes"]) - len(shown)
+    if drafts:
+        lines += ["", f"- {drafts} more drafted rules for the state, none approved or applied, "
+                  "are listed with their citations in the package's JSON "
+                  f"(4_what_defeats.statutes), `{jref}`"]  # fmt: skip
     lines += ["", "## 5. Evidence", ""] + [f"- `{x}`" for x in q["5_evidence"]]
     lines += ["", "## 6. First step: what the records do not show", ""]
     lines += [f"- {x}" for x in q["6_first_step"]]
+    dates = p.get("data_dates") or {}
     lines += ["", "## 7. Net", "", "| Parcel | Value | Basis | Year | Senior | Equity behind "
-              "lien | Recoverable |", "|---|---|---|---|---|---|---|"]  # fmt: skip
+              "lien | Recoverable | Data |", "|---|---|---|---|---|---|---|---|"]  # fmt: skip
     for m in q["7_net"]["money"]:
+        read = (dates.get(m["parcel_uid"]) or {}).get("label", "source not known")
         lines.append(f"| {m['parcel_uid'] or '-'} | {_money(m['parcel_value'])} | "
                      f"{m['value_basis'] or ''} | {m['value_tax_year'] or ''} | "
                      f"{_money(m['senior_known'])} | {_money(m['equity_behind_lien'])} | "
-                     f"{_money(m['recoverable'])} |")  # fmt: skip
+                     f"{_money(m['recoverable'])} | {read} |")  # fmt: skip
     g = q["7_net"]["collect_grade"]
-    lines += ["", f"Collect grade {g['grade']} ({g['label']})."]
+    lines += ["", f"- Collect grade {g['grade']} ({g['label']}), `{jref}`"]
+    po = q["7_net"]["payoff"]
+    lines.append(f"- {po.get('fact') or 'payoff: ' + _money(po.get('amount'))}, `{jref}`")
     for st in q["7_net"].get("stack_as_of", []):
         pos, m = st.get("position") or {}, st["mortgages_open"]
         rank = f"rank {pos['rank']}" if "rank" in pos else pos.get("error", "no lien position")
@@ -552,7 +809,7 @@ def markdown(p: dict[str, Any]) -> str:
         f"- Judgment `{o['judgment_ref']}` {o['recorded_on']} {_money(o['amount'])}"
         for o in alt["other_judgments_same_debtor_record"]
     ]
-    lines.append(f"- Parcels owned by the debtor's name: {alt['owned_parcels_by_name']}")
+    lines.append(f"- Parcels owned by the debtor's name: {alt['owned_parcels_by_name']}, `{dref}`")
     lines += [
         f"- Business role: {x.get('name') or x.get('ref') or x}" for x in alt["business_roles"]
     ]
@@ -560,16 +817,131 @@ def markdown(p: dict[str, Any]) -> str:
     lines += ["", f"Assets by obligor name ({roll['basis']}): {roll['owned_count']} parcels, "
               f"{_money(roll['owned_value_known'])} value known, "
               f"{_money(roll['owned_equity_known'])} equity known "
-              f"({roll['owned_equity_unknown']} parcels equity unknown)."]  # fmt: skip
+              f"({roll['owned_equity_unknown']} parcels equity unknown), `{dref}`"]  # fmt: skip
     lines += [
         f"- Deed `{t['deed']}` {t['recorded_on']} ({t['days_after_judgment']} days after), "
         f"{t['parcel_uid'] or 'no parcel'}: equity at transfer "
         f"{_money(t['equity_at_transfer'])}"
         for t in roll["transferred_after_judgment"]
     ]
+    lines += ["", "## Documents to order", ""]
+    lines += [f"- [ ] {d['document']} for `{d['for']}`: {d['why']}"
+              for d in p.get("documents_to_order", [])]  # fmt: skip
+    lines = [freshness.annotate(x, dates) for x in lines]
     lines += ["", "## File note", "", "- Holder:", "- Obligors:", "- Collateral and priority:",
               "- Open explanations (from 6):", "- Next request:", ""]  # fmt: skip
     return "\n".join(lines)
+
+
+PAGE_CSS = """
+@page { size: letter; margin: 0.6in; }
+body { font: 9.5pt/1.25 Georgia, "Times New Roman", serif; color: #111; max-width: 7.3in;
+       margin: 0 auto; }
+h1 { font-size: 15pt; margin: 0 0 2pt; }
+h2 { font-size: 10.5pt; margin: 8pt 0 2pt; border-bottom: 1px solid #999; }
+.sub { color: #444; margin: 0 0 8pt; }
+.warn { border: 1.5px solid #000; padding: 4pt 6pt; margin: 6pt 0; font-weight: bold; }
+table { border-collapse: collapse; width: 100%; font-size: 9pt; }
+td, th { border-top: 1px solid #ccc; padding: 1pt 4pt; vertical-align: top; text-align: left; }
+th { width: 22%; font-weight: normal; color: #333; }
+code { font: 8.5pt Menlo, Consolas, monospace; }
+.d { color: #555; font-size: 8.5pt; white-space: nowrap; }
+ul { margin: 2pt 0 0 14pt; padding: 0; }
+.box { font-family: monospace; }
+footer { margin-top: 12pt; font-size: 8.5pt; color: #444; }
+@media print { a { color: inherit; text-decoration: none; } }
+"""
+
+
+def _yn(v: Any) -> str:
+    return "not known" if v is None else "yes" if v is True else "no" if v is False else str(v)
+
+
+def _cite(ref: str | None, dates: dict[str, dict[str, Any]] | None) -> str:
+    if not ref:
+        return ""
+    if dates is None:  # the ref alone (its date is given above)
+        return f" <code>{html.escape(ref)}</code>"
+    label = (dates.get(ref) or {}).get("label", "source not known")
+    return f' <code>{html.escape(ref)}</code> <span class="d">{html.escape(label)}</span>'
+
+
+def page(p: dict[str, Any]) -> str:
+    """One printable page per claim (HTML, letter size): what it is, who holds it, against
+    whom, what could defeat it, the net, the rules and their approval, and the documents to
+    order. Every fact with its ref and the date its source was last read; no advice."""
+    q, dates = p["questions"], p.get("data_dates") or {}
+    own, who, whom, beat = (q["1_owned"], q["2_who_enforces"], q["3_against_whom"],
+                            q["4_what_defeats"])  # fmt: skip
+    jref, dref = p["judgment_ref"], whom.get("debtor_ref") or p["judgment_ref"]
+    e = html.escape
+    chain = who["assignment_chain"]
+    c = beat["clock"]
+    rows: list[tuple[str, str, str | None]] = [
+        ("Claim", f"{own['doc_type_raw'] or own['doc_type']}, dated {own['dated']}, "
+                  f"{_money(own['amount'])} ({own['amount_note']})", jref),
+        ("Case", (own["case"] or {}).get("case_number") or "no court case loaded",
+         (own["case"] or {}).get("ref") or jref),
+        ("Creditor of record", ", ".join(who["creditors_of_record"] or ["not named"]), jref),
+        ("Holder the record shows", ", ".join(chain["holder_of_record"]) or "not named",
+         chain["steps"][-1]["ref"]),
+        ("Chain of assignments", "no gap in the loaded records" if chain["complete"]
+         else f"{len(chain['gaps'])} gaps: " + "; ".join(chain["gaps"]), jref),
+        ("Against", "; ".join(f"{o['name'] or '?'} ({o['role']})" for o in whom["obligors"])
+         or "no obligor loaded", dref),
+        ("Identity grade", f"{whom['identity_grade'] or 'none'} "
+                           f"({whom['identity_rule'] or 'no rule'})", dref),
+        ("Release or satisfaction", "; ".join(f"{x['ref_type']} {x['ref']} {x['recorded_on']}"
+                                              for x in beat["releases_or_satisfactions"])
+         or "none recorded in the loaded records", jref),
+        ("Enforce until", f"{c.get('enforce_until') or 'not known'}; lien until "
+                          f"{c.get('lien_until') or 'not known'}", jref),
+        ("Service of process", beat["service_of_process"]["fact"].split(": ", 1)[-1], jref),
+        ("Payoff today", q["7_net"]["payoff"].get("fact", "").split(": ", 1)[-1]
+         or _money(q["7_net"]["payoff"].get("amount")), jref),
+    ]  # fmt: skip
+    for m in q["7_net"]["money"]:
+        rows.append((f"Parcel {m['parcel_uid'] or '-'}",
+                     f"value {_money(m['parcel_value'])} {m['value_basis'] or ''} "
+                     f"(tax year {m['value_tax_year'] or 'none'}), senior "
+                     f"{_money(m['senior_known'])}, equity behind the lien "
+                     f"{_money(m['equity_behind_lien'])}", m["parcel_uid"]))  # fmt: skip
+    rows.append(
+        (
+            "Flags",
+            f"homestead {_yn(beat['homestead']['on_parcel'])}; deeds after the debt "
+            f"{_yn(beat['deeds_after_debt'])}; deceased {_yn(beat['deceased_flag'])}; "
+            f"bankruptcy by the matcher {_yn(beat['bankruptcy']['matcher'])}",
+            dref,
+        )
+    )
+    out = ["<!DOCTYPE html>", '<html lang="en"><head><meta charset="utf-8">',
+           f"<title>Claim {e(jref)}</title><style>{PAGE_CSS}</style></head><body>",
+           f"<h1>Claim {e(jref)}</h1>",
+           f'<p class="sub">As of {e(p["as_of"])}. From the loaded public records only; '
+           "each fact gives its ref and the date its source was last read.</p>"]  # fmt: skip
+    out += [f'<div class="warn">{e(w)}</div>' for w in p.get("freshness_warnings", [])]
+    out.append("<table>")
+    out += [f"<tr><th>{e(k)}</th><td>{e(v.replace('`', ''))}{_cite(r, dates)}</td></tr>"
+            for k, v, r in rows]  # fmt: skip
+    out += ["</table>", "<h2>Rules applied and their approval</h2><table>"]
+    for x in beat["statutes"]:
+        if x["used"].startswith("no: draft"):
+            continue
+        out.append(f"<tr><th>{e(x['rule'])}</th><td>{e(x['statute'] or 'none filed')}; "
+                   f"approved: {e(_approved(x))}; {e(x['used'])}</td></tr>")  # fmt: skip
+    drafts = sum(1 for x in beat["statutes"] if x["used"].startswith("no: draft"))
+    out.append(f"</table><p class=\"d\">{drafts} drafted rules for the state are not approved "
+               "and not applied (listed in the full package).</p>")  # fmt: skip
+    out += ["<h2>Documents to order</h2><ul>"]
+    out += [f'<li><span class="box">[ ]</span> {e(d["document"])}{_cite(d["for"], None)}: '
+            f"{e(d['why'])}</li>" for d in p.get("documents_to_order", [])]  # fmt: skip
+    out += ["</ul><h2>Not shown by the records</h2><ul>"]
+    out += [f"<li>{e(x.replace('`', ''))}</li>" for x in q["6_first_step"]]
+    out += ["</ul>", f"<footer>Package version {e(p['package_version'])}. Facts, not advice; "
+            "identity grades are rules on names and addresses, not proof. The full package "
+            "(.md, .json) lists every ref.</footer>", "</body></html>"]  # fmt: skip
+    return "\n".join(out) + "\n"
 
 
 def write(p: dict[str, Any], out: Path = OUT) -> Path:
@@ -580,6 +952,7 @@ def write(p: dict[str, Any], out: Path = OUT) -> Path:
     (out / f"{stem}.json").write_text(json.dumps(p, indent=1, default=str))
     md = out / f"{stem}.md"
     md.write_text(markdown(p))
+    (out / f"{stem}.html").write_text(page(p))  # the one printable page
     return md
 
 
