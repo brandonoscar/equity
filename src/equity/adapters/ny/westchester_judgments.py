@@ -16,7 +16,9 @@ none is read. The page asks the server through ASP.NET callbacks on legalsearch.
                                 and where perfected, when docketed and filed, and its amendments
                                 (date, text, amount: satisfactions, vacaturs, ...)
 
-The answer is "<n>|<n characters of form state><JSON>"; an error starts with "e".
+The answer is "<n>|<n characters of form state><JSON>"; an error starts with "e". The server
+fails that way on a few judgments every time: when it still answers a search, such a judgment is
+left as a data_issue 'judgment_unreadable' (file number, type, file date) and the day goes on.
 
 Searching a day: with dates and no name the page itself searches for the name "_" (any). A search
 from day D to day D answers D and the day after, so only rows filed on D are kept. At most
@@ -72,6 +74,9 @@ FIRST_LETTERS = string.ascii_uppercase + string.digits
 MAX_PREFIX = 3
 # Waits before a new session: at once, then through a short outage of the site.
 SESSION_WAITS_S = (0.0, 60.0, 300.0, 900.0)
+# The same for one judgment the site answers with its own error, which waiting may not cure.
+RECORD_WAITS_S = (0.0, 60.0)
+MAX_UNREAD = 3  # judgments a day the site cannot open; more is a fault to look at
 HEALTH_DAY = date(2025, 2, 4)
 EVENTS = ("satisfied", "partial_satisfaction", "vacated", "assigned", "renewed",
           "execution_issued", "ignore")  # fmt: skip
@@ -91,6 +96,14 @@ _DAY = re.compile(r"^(\d{4})/(\d{2})/(\d{2})\b")
 
 class SessionLost(RuntimeError):
     """The site answered with an error or a page instead of a search answer."""
+
+
+class CallbackError(SessionLost):
+    """The server failed on this one question; its page says no more."""
+
+
+class Unanswered(RuntimeError):
+    """The server failed on one question each time it was asked."""
 
 
 @dataclass(frozen=True)
@@ -185,6 +198,8 @@ def js_date(day: date) -> str:
 
 def answer(body: str) -> dict[str, Any]:
     """The JSON of a callback's answer."""
+    if body.startswith("e"):  # ASP.NET's mark for a callback that failed on the server
+        raise CallbackError(f"not a callback answer: {body[:40]!r}")
     head, bar, rest = body.partition("|")
     if not bar or not head.isdigit():
         raise SessionLost(f"not a callback answer: {body[:40]!r}")
@@ -287,11 +302,13 @@ class WroSession:
             raise SessionLost(f"the search did not open (the page shown: {shown})")
         return form_fields(page)
 
-    def ask(self, question: Mapping[str, Any]) -> dict[str, Any]:
+    def ask(
+        self, question: Mapping[str, Any], waits: tuple[float, ...] | None = None
+    ) -> dict[str, Any]:
         """One callback, with a new session when the site has dropped the old one."""
         # The page's serializer escapes the slashes of a date, and the server wants them so.
         param = json.dumps(question, separators=(",", ":")).replace("/", "\\/")
-        for wait in (*SESSION_WAITS_S, None):
+        for wait in (*(SESSION_WAITS_S if waits is None else waits), None):
             try:
                 if self._form is None:
                     self._form = self._open()
@@ -304,7 +321,8 @@ class WroSession:
                 self._form = None
                 self._forget()
                 if wait is None:
-                    raise RuntimeError(f"{self.source_id}: {exc}") from exc
+                    kind = Unanswered if isinstance(exc, CallbackError) else RuntimeError
+                    raise kind(f"{self.source_id}: {exc}") from exc
                 self.client.sleep(wait)
         raise AssertionError("unreachable")
 
@@ -381,9 +399,11 @@ class WestchesterJudgments(WroSession, Adapter):
                 return rx.pattern
         return None
 
-    def judgment(self, row: Mapping[str, str]) -> dict[str, Any]:
+    def judgment(
+        self, row: Mapping[str, str], waits: tuple[float, ...] | None = None
+    ) -> dict[str, Any]:
         """One judgment, only the fields kept (no attorney, no image reference)."""
-        d = self.ask({"judgment": {"judgmentNo": row["token"], "detailId": row["detail"]}})
+        d = self.ask({"judgment": {"judgmentNo": row["token"], "detailId": row["detail"]}}, waits)
         if "judgNo" not in d:
             raise RuntimeError(f"{self.source_id}: a judgment without its number")
 
@@ -401,6 +421,17 @@ class WestchesterJudgments(WroSession, Adapter):
             "amendments": amendments(d.get("amendments")),
         }  # fmt: skip
 
+    def readable(self, row: Mapping[str, str], day: date) -> dict[str, Any] | None:
+        """The judgment, or None when the site fails on it and still answers other questions."""
+        try:
+            return self.judgment(row, RECORD_WAITS_S)
+        except Unanswered:
+            self.search(day)  # waits out an outage, and raises when the whole site is down
+        try:
+            return self.judgment(row, RECORD_WAITS_S[:1])
+        except Unanswered:
+            return None
+
     def fetch(self, request: FetchRequest) -> Fetched:
         day = date.fromisoformat(request.params["day"])
         rows, read, total = self.day_rows(day)
@@ -415,9 +446,15 @@ class WestchesterJudgments(WroSession, Adapter):
                 left_out[why] = left_out.get(why, 0) + 1
         wanted.sort(key=lambda r: (r["file_no"], r["defendant"], r["plaintiff"]))
         limit = int(request.params.get("limit") or 0)
-        found = []
+        found: list[dict[str, Any]] = []
+        unread: list[dict[str, str]] = []
         for r in wanted[:limit] if limit else wanted:
-            j = self.judgment(r)
+            j = self.readable(r, day)
+            if j is None:
+                unread.append({k: r[k] for k in ("file_no", "type", "filed")})
+                if len(unread) > MAX_UNREAD:
+                    raise RuntimeError(f"{self.source_id}: over {MAX_UNREAD} unread on {day}")
+                continue
             court = f"{j['where_perfected']} {j['transcript_filed_in']}"
             if any(rx.search(court) for rx in self.config.excluded_courts):
                 left_out["court"] = left_out.get("court", 0) + 1
@@ -425,7 +462,7 @@ class WestchesterJudgments(WroSession, Adapter):
                 found.append(j)
         body = {
             "day": day.isoformat(), "listed": read, "total": total, "left_out": left_out,
-            "judgments": found,
+            "judgments": found, **({"unread": unread} if unread else {}),
         }  # fmt: skip
         return Fetched(self.source_id, self.search_url, self.client.now(), 200,
                        canonical_json(body), "application/json")  # fmt: skip
@@ -460,6 +497,12 @@ class WestchesterJudgments(WroSession, Adapter):
             yield ctx.source_record()
             yield ctx.fact("data_issue", issue_code="search_capped", target_table="judgment",
                            detail=day)  # fmt: skip
+        for n, u in enumerate(data.get("unread", ())):
+            ctx = RecordContext(fetched, COUNTY, f"unread-{data['day']}-{n}",
+                                "westchester_unread", u)  # fmt: skip
+            yield ctx.source_record()
+            yield ctx.fact("data_issue", issue_code="judgment_unreadable",
+                           target_table="judgment", detail=u)  # fmt: skip
         cases: set[str] = set()
         for j in data["judgments"]:
             yield from self._judgment(fetched, j, cases)

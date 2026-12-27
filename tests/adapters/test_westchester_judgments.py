@@ -67,10 +67,11 @@ class Site:
     """The site: a front page, the legal search page and the callbacks."""
 
     def __init__(self, rows: list[str], details: dict[str, dict[str, Any]] | None = None,
-                 cap: int = 1000, lose: int = 0) -> None:  # fmt: skip
+                 cap: int = 1000, lose: int = 0, broken: str = "") -> None:  # fmt: skip
         self.rows, self.details, self.cap, self.lose = rows, details or {}, cap, lose
         self.asked: list[dict[str, Any]] = []
         self.opened = 0
+        self.broken = broken  # the judgments the server fails on
 
     def get(self, url: str, headers: Any, timeout: float) -> tuple[int, bytes, str]:
         if url.endswith("/robots.txt"):
@@ -90,6 +91,8 @@ class Site:
         raw = form["__CALLBACKPARAM"]
         q = json.loads(raw)
         self.asked.append(q)
+        if "judgment" in q and q["judgment"]["judgmentNo"] in self.broken:
+            return 200, b"eThere was an error in the callback.0|", "text/html"
         if "judgment" in q:
             return 200, reply(self.details[q["judgment"]["judgmentNo"]]).encode(), "text/html"
         assert '"startdate":"\\/Date(' in raw  # the server wants the escaped slashes
@@ -210,6 +213,35 @@ def test_an_empty_day_and_a_lost_session() -> None:
     assert forgot == [1]
     with pytest.raises(RuntimeError, match="not a callback answer"):
         rows_of(Site([], lose=9).adapter())
+
+
+def test_a_judgment_the_site_cannot_open_is_an_issue_and_the_day_goes_on() -> None:
+    listed = [grid_row(f"T{i}-25", "TESTOWNER ANN", "TESTOWNER LLC", "2025/02/04", "TRA", ref)
+              for i, ref in enumerate("abcde")]  # fmt: skip
+    details = {ref: detail(i) for i, ref in enumerate("abcde")}
+    rows = rows_of(Site(listed, details, broken="b").adapter())
+    assert len(table(rows, "judgment")) == 4
+    (issue,) = table(rows, "data_issue")
+    assert issue["issue_code"] == "judgment_unreadable"
+    assert "T1-25" in str(issue["detail"]) and "TESTOWNER" not in str(issue["detail"])
+    with pytest.raises(RuntimeError, match="over 3 unread"):
+        rows_of(Site(listed, details, broken="abcd").adapter())
+
+
+def test_an_outage_in_the_middle_of_a_day_is_not_an_unread_judgment() -> None:
+    site = Site([grid_row("1-25", "TESTOWNER ANN", "TESTOWNER LLC", "2025/02/04")],
+                {"t": detail(5)})  # fmt: skip
+    a = site.adapter()
+    search = a.search
+
+    def then_down(*args: Any) -> Any:
+        got = search(*args)
+        site.lose = 4 if len(site.asked) == 1 else 0
+        return got
+
+    a.search = then_down  # type: ignore[assignment, method-assign]
+    rows = rows_of(a)
+    assert (len(table(rows, "judgment")), table(rows, "data_issue")) == (1, [])
 
 
 def test_a_challenge_stops_the_load() -> None:
