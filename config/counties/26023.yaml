@@ -1,0 +1,28 @@
+source_id: mi.branch.parcels
+state: MI
+# Branch County (MI) parcels with owner and mailing address (26,860 rows, 24,092 with an owner,
+# on 2026-12-23, data last edited 2024-09-13). The county says the layer is up to date for all
+# townships except Batavia, Bronson, Noble and Union. No values. The owner's city has no column.
+layer_url: https://services2.arcgis.com/OHynDFZ1SVDsGFwm/arcgis/rest/services/BranchCountyParcels/FeatureServer/191
+filter: "PARCELID LIKE '%-%' AND OWNER_NAME > ' '"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "023"}
+fields:
+  parcel_id: PARCELID      # '999-999-999-999-99' form
+  owner1: OWNER_NAME
+  mail_line1: OWNER_ADDR
+  mail_state: STATE
+  mail_zip: ZIP
+  situs_line1: PARCEL_ADD
+  situs_state: {const: MI}
+  zoning: ZONING
+value_basis: "No value fields on this layer."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=402c2879779846de84160f485cc4ff3b
+  summary: "Branch County, MI ArcGIS Online account (jcsmith1), item 'Branch County Parcels', the parcel layer of the county's public GIS viewer, public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,29 @@
+{
+ "rows": [
+  {
+   "amount": "2,513.40",
+   "taxpayer": "TESTOWNER 1CBE82 INC"
+  },
+  {
+   "amount": "643.53",
+   "taxpayer": "TESTOWNER 3A0E77"
+  },
+  {
+   "amount": "368.25",
+   "taxpayer": "TESTOWNER 823542"
+  },
+  {
+   "amount": "643.04",
+   "taxpayer": "TESTOWNER 4A8872"
+  },
+  {
+   "amount": "203.85",
+   "taxpayer": "TESTOWNER 3250E1"
+  },
+  {
+   "amount": "794.27",
+   "taxpayer": "TESTOWNER 339011"
+  }
+ ],
+ "url": "https://chelseamaine.org/wp-content/uploads/2026/06/final-town-report-2026.pdf"
+}

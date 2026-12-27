@@ -1,0 +1,231 @@
+{
+ "layer": "https://gis.niagaracounty.gov/server/rest/services/PublicViewer/Public_Viewer/FeatureServer/4",
+ "rows": [
+  {
+   "Book": "2025",
+   "OBJECTID_1": 1139734,
+   "Page": "2376",
+   "SBL": "0590100001010002",
+   "SaleDate": "2025/02/14",
+   "SalePrice": 1,
+   "SwisCode": "293401"
+  },
+  {
+   "Book": "2025",
+   "OBJECTID_1": 1139739,
+   "Page": "18470",
+   "SBL": "0590100001014002",
+   "SaleDate": "2025/12/02",
+   "SalePrice": 740000,
+   "SwisCode": "293401"
+  },
+  {
+   "Book": "2025",
+   "OBJECTID_1": 1139743,
+   "Page": "18450",
+   "SBL": "0590100001015000",
+   "SaleDate": "2025/12/02",
+   "SalePrice": 1200000,
+   "SwisCode": "293401"
+  },
+  {
+   "Book": "2024",
+   "OBJECTID_1": 1139752,
+   "Page": "12193",
+   "SBL": "0590100001035000",
+   "SaleDate": "2024/08/19",
+   "SalePrice": 1,
+   "SwisCode": "293401"
+  },
+  {
+   "Book": "2024",
+   "OBJECTID_1": 1139762,
+   "Page": "17764",
+   "SBL": "0590100001024000",
+   "SaleDate": "2024/11/15",
+   "SalePrice": 803000,
+   "SwisCode": "293401"
+  },
+  {
+   "Book": "2025",
+   "OBJECTID_1": 1139763,
+   "Page": "572",
+   "SBL": "0590100001040000",
+   "SaleDate": "2025/01/10",
+   "SalePrice": 1,
+   "SwisCode": "293401"
+  },
+  {
+   "Book": "2025",
+   "OBJECTID_1": 1139790,
+   "Page": "12784",
+   "SBL": "0590060003023002",
+   "SaleDate": "2025/08/28",
+   "SalePrice": 1,
+   "SwisCode": "293401"
+  },
+  {
+   "Book": "2024",
+   "OBJECTID_1": 1139792,
+   "Page": "18752",
+   "SBL": "0590060003039000",
+   "SaleDate": "2024/12/04",
+   "SalePrice": 252000,
+   "SwisCode": "293401"
+  },
+  {
+   "Book": "2024",
+   "OBJECTID_1": 1139796,
+   "Page": "19931",
+   "SBL": "0590060003042000",
+   "SaleDate": "2024/12/20",
+   "SalePrice": 303000,
+   "SwisCode": "293401"
+  },
+  {
+   "Book": "2026",
+   "OBJECTID_1": 1139825,
+   "Page": "719",
+   "SBL": "0590060003034000",
+   "SaleDate": "2026/01/15",
+   "SalePrice": 285000,
+   "SwisCode": "293401"
+  },
+  {
+   "Book": "2025",
+   "OBJECTID_1": 1139846,
+   "Page": "15027",
+   "SBL": "0590060003005000",
+   "SaleDate": "2025/10/03",
+   "SalePrice": 338000,
+   "SwisCode": "293401"
+  },
+  {
+   "Book": "2024",
+   "OBJECTID_1": 1139848,
+   "Page": "16622",
+   "SBL": "0590060003032000",
+   "SaleDate": "2024/10/28",
+   "SalePrice": 1,
+   "SwisCode": "293401"
+  },
+  {
+   "Book": "2024",
+   "OBJECTID_1": 1139900,
+   "Page": "10632",
+   "SBL": "0590060002036000",
+   "SaleDate": "2024/07/23",
+   "SalePrice": 280000,
+   "SwisCode": "293401"
+  },
+  {
+   "Book": "2025",
+   "OBJECTID_1": 1139913,
+   "Page": "628",
+   "SBL": "0590060001026000",
+   "SaleDate": "2025/01/13",
+   "SalePrice": 1,
+   "SwisCode": "293401"
+  },
+  {
+   "Book": "2025",
+   "OBJECTID_1": 1139915,
+   "Page": "13039",
+   "SBL": "0590060001056001",
+   "SaleDate": "2025/09/03",
+   "SalePrice": 550777,
+   "SwisCode": "293401"
+  },
+  {
+   "Book": "2025",
+   "OBJECTID_1": 1139928,
+   "Page": "1652",
+   "SBL": "0590060001075000",
+   "SaleDate": "2025/01/31",
+   "SalePrice": 1,
+   "SwisCode": "293401"
+  },
+  {
+   "Book": "2024",
+   "OBJECTID_1": 1139943,
+   "Page": "15263",
+   "SBL": "0590070002030000",
+   "SaleDate": "2024/10/08",
+   "SalePrice": 1525,
+   "SwisCode": "293401"
+  },
+  {
+   "Book": "2025",
+   "OBJECTID_1": 1139946,
+   "Page": "4336",
+   "SBL": "0590060001074000",
+   "SaleDate": "2025/03/26",
+   "SalePrice": 1,
+   "SwisCode": "293401"
+  },
+  {
+   "Book": "2026",
+   "OBJECTID_1": 1139951,
+   "Page": "1190",
+   "SBL": "0590060001078000",
+   "SaleDate": "2026/01/23",
+   "SalePrice": 195000,
+   "SwisCode": "293401"
+  },
+  {
+   "Book": "2026",
+   "OBJECTID_1": 1139957,
+   "Page": "6900",
+   "SBL": "0590060002043000",
+   "SaleDate": "2026/05/12",
+   "SalePrice": 1,
+   "SwisCode": "293401"
+  },
+  {
+   "Book": "2025",
+   "OBJECTID_1": 1139973,
+   "Page": "13786",
+   "SBL": "0590070002010000",
+   "SaleDate": "2025/09/15",
+   "SalePrice": 225000,
+   "SwisCode": "293401"
+  },
+  {
+   "Book": "2026",
+   "OBJECTID_1": 1139978,
+   "Page": "177",
+   "SBL": "0590070002009000",
+   "SaleDate": "2026/01/06",
+   "SalePrice": 90000,
+   "SwisCode": "293401"
+  },
+  {
+   "Book": "2025",
+   "OBJECTID_1": 1139984,
+   "Page": "19376",
+   "SBL": "0590070002006000",
+   "SaleDate": "2025/12/16",
+   "SalePrice": 1,
+   "SwisCode": "293401"
+  },
+  {
+   "Book": "2025",
+   "OBJECTID_1": 1140015,
+   "Page": "18750",
+   "SBL": "0590070001017000",
+   "SaleDate": "2025/12/05",
+   "SalePrice": 19000,
+   "SwisCode": "293401"
+  },
+  {
+   "Book": "2024",
+   "OBJECTID_1": 1140031,
+   "Page": "19572",
+   "SBL": "0590060002003000",
+   "SaleDate": "2024/12/16",
+   "SalePrice": 385000,
+   "SwisCode": "293401"
+  }
+ ],
+ "where": "(SaleDate IS NOT NULL AND SaleDate <> ' ')"
+}

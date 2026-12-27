@@ -8,7 +8,11 @@ state: MD
 # No layer on this server carries an owner name (Parcel Points, Parcel Boundaries, Property
 # Sales and CAMA all lack OWNNAME*). Owner mailing fields exist (OWNADD1/OWNADD2/OWNCITY/
 # OWNSTATE/OWNERZIP) but are not mapped: without an owner there is no party to attach the
-# address to. DR1LIBER/DR1FOLIO (deed liber/folio) are likewise not mapped (no owner snapshot).
+# address to. The last deed (DR1LIBER/DR1FOLIO = SDAT "Deed Reference 1" liber/folio, TRADATE
+# = its transfer date, YYYYMMDD text) is written as an instrument linked to the parcel, with no
+# owner party. 2026-12-22: of 2,395,737 rows, TRADATE blank on 119,773, DR1LIBER blank on
+# 35,906; TRADATE spans 1834-07-08 to 2026-12-02 with no repeated placeholder before 1920
+# (32 distinct dates, none on more than 2 rows); no all-zero liber.
 layer_url: https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_PropertyData/MapServer/0
 order_by: OBJECTID
 location: point             # parcel point: docs/sources/parcel-geometry.md
@@ -52,6 +56,9 @@ fields:
   situs_city: PREMCITY
   situs_zip: PREMZIP
   parcel_id: ACCTID          # SDAT account id: 2-digit county + 2-digit district + account
+  deed_book: DR1LIBER
+  deed_page: DR1FOLIO
+  deed_date: {yyyymmdd: TRADATE}
   land_value: NFMLNDVL       # "New Appraised Land Value"
   bldg_value: NFMIMPVL       # "New Appraised Improvement Value"
   total_value: NFMTTLVL      # "New Appraised Full Value"

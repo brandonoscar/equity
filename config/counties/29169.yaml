@@ -1,0 +1,36 @@
+source_id: mo.pulaski.parcels
+state: MO
+# Pulaski County (MO) Assessor parcels as published on the county's public IntegrityGIS web map
+# (Geocortex Essentials site Pulaski_County_MO, hosted by Surveying And Mapping, LLC /
+# IntegrityGIS), layer 'Parcel' (20,159 rows on 2026-12-18). The layer is read through
+# Geocortex's public REST pass-through of the site's ArcGIS map service (the URL below), which
+# the public viewer itself uses; no login for this site. Mapped: parcel id, owner name, owner
+# mailing address, site address, values. parcel_id is ACCOUNT_NUMBER (the Assessor's 10-digit
+# account): PARCEL_NUMBER is eighteen zeros on about 1.4% of sampled rows, which would merge
+# unrelated parcels.
+layer_url: https://pulaskigis.integritygis.com/Geocortex/Essentials/REST/sites/Pulaski_County_MO/map/mapservices/0/rest/services/x/MapServer/10
+order_by: OBJECTID
+location: rings             # MapServer layer (no returnCentroid): docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.0   # 53 MO counties share the IntegrityGIS servers
+county: {constant: "169"}
+filter: "ACCOUNT_NUMBER IS NOT NULL"   # drops 191 placeholder rows (lowest objectids: no account, parcel number all zeros)
+fields:
+  parcel_id: ACCOUNT_NUMBER
+  owner1: DEED_HOLDER
+  mail_line1: MAILTO_ADD
+  mail_city: MAILTO_CITY
+  mail_state: MAILTO_STATE
+  mail_zip: MAILTO_ZIP
+  situs_line1: ADDRESS
+  situs_state: {const: MO}
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  total_value: MO_TOTAL_VAL
+  assessed_value: MO_TOTAL_ASSESSED_VAL
+value_basis: "MO_TOTAL_VAL = the Assessor's total appraised value (market value; agricultural land at its productive value); MO_TOTAL_ASSESSED_VAL = total assessed value (Missouri: 19% residential, 12% agricultural, 32% commercial of appraised). No roll-year field, so values are recorded as observed on retrieval (tax_year: as_retrieved). Class splits, sale fields and RECORDING are not mapped."
+terms:
+  url: https://pulaskigis.integritygis.com/Geocortex/Essentials/REST/sites/Pulaski_County_MO
+  summary: "Pulaski County (MO) Assessor's public web map on IntegrityGIS / Surveying And Mapping (SAM), Geocortex site Pulaski_County_MO; public, no login, token or fee (guest access; sibling county sites on the same servers that require login answer 403 to guests and are not used). Map service copyrightText and description are empty; the site's public viewer configuration (read 2026-12-18) carries no licence, copyright, redistribution or commercial-use text, and a scan of every public viewer configuration on the IntegrityGIS servers (2026-12-18) found no no-reproduction, no-redistribution or consent-required clause. pulaskigis.integritygis.com/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

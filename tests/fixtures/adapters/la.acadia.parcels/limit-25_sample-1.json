@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "ASSESSMENT_NO": "0200078260",
+   "ObjectId": 1,
+   "instr_type": "Act of Conveyance",
+   "instru_no": "973859",
+   "par_address": null,
+   "taxpayer_addr1": "TESTOWNER B73B20",
+   "taxpayer_addr2": "SUWANEE, GA 30024",
+   "taxpayer_addr3": null,
+   "taxpayer_name": "TESTOWNER 1C8597",
+   "transfer_date": 1783382400000
+  },
+  {
+   "ASSESSMENT_NO": "0200078260A",
+   "ObjectId": 2,
+   "instr_type": "Act of Conveyance",
+   "instru_no": "973840",
+   "par_address": null,
+   "taxpayer_addr1": "TESTOWNER B73B20",
+   "taxpayer_addr2": "SUWANEE, GA 30024",
+   "taxpayer_addr3": null,
+   "taxpayer_name": "TESTOWNER 1C8597",
+   "transfer_date": 1783296000000
+  },
+  {
+   "ASSESSMENT_NO": "0600008730B",
+   "ObjectId": 3,
+   "instr_type": "Warranty Deed",
+   "instru_no": "888196",
+   "par_address": null,
+   "taxpayer_addr1": "TESTOWNER 118D01",
+   "taxpayer_addr2": "BATON ROUGE, LA 70809",
+   "taxpayer_addr3": null,
+   "taxpayer_name": "TESTOWNER B47725 LLC",
+   "transfer_date": 1501459200000
+  },
+  {
+   "ASSESSMENT_NO": "8320000200",
+   "ObjectId": 4,
+   "instr_type": "UNKNOWN",
+   "instru_no": "0",
+   "par_address": null,
+   "taxpayer_addr1": "TESTOWNER C19B02",
+   "taxpayer_addr2": "CROWLEY, LA 70527",
+   "taxpayer_addr3": null,
+   "taxpayer_name": "TESTOWNER A1CC8B",
+   "transfer_date": 925862400000
+  },
+  {
+   "ASSESSMENT_NO": "0500107200",
+   "ObjectId": 5,
+   "instr_type": "Will",
+   "instru_no": "976536",
+   "par_address": "5223 TEST ST",
+   "taxpayer_addr1": "TESTOWNER 8A2005",
+   "taxpayer_addr2": "MIDLAND, LA 70559",
+   "taxpayer_addr3": null,
+   "taxpayer_name": "TESTOWNER B9491D",
+   "transfer_date": 1791417600000
+  },
+  {
+   "ASSESSMENT_NO": "0700112200",
+   "ObjectId": 6,
+   "instr_type": "Succession-Affidavit",
+   "instru_no": "961138",
+   "par_address": null,
+   "taxpayer_addr1": "TESTOWNER B9C9B5",
+   "taxpayer_addr2": "COLD SPRINGS HARBOR, NY 11724-9801",
+   "taxpayer_addr3": null,
+   "taxpayer_name": "TESTOWNER 7E45E1",
+   "transfer_date": 1742428800000
+  },
+  {
+   "ASSESSMENT_NO": "0400046180",
+   "ObjectId": 7,
+   "instr_type": "Judgment of Possession",
+   "instru_no": "744676",
+   "par_address": null,
+   "taxpayer_addr1": "TESTOWNER 0C5463",
+   "taxpayer_addr2": "NEW ORLEANS, LA 70118-9801",
+   "taxpayer_addr3": null,
+   "taxpayer_name": "TESTOWNER 077C52",
+   "transfer_date": 1122940800000
+  },
+  {
+   "ASSESSMENT_NO": "0600028245",
+   "ObjectId": 8,
+   "instr_type": "Cash Sale",
+   "instru_no": "936758",
+   "par_address": null,
+   "taxpayer_addr1": "TESTOWNER 3114C3",
+   "taxpayer_addr2": "CROWLEY, LA 70526-9801",
+   "taxpayer_addr3": null,
+   "taxpayer_name": "TESTOWNER 777714",
+   "transfer_date": 1657670400000
+  },
+  {
+   "ASSESSMENT_NO": "8320035900A",
+   "ObjectId": 9,
+   "instr_type": "Cash Sale",
+   "instru_no": "973509",
+   "par_address": null,
+   "taxpayer_addr1": "TESTOWNER 6BE06D",
+   "taxpayer_addr2": "CHURCH POINT, LA 70525-9801",
+   "taxpayer_addr3": null,
+   "taxpayer_name": "TESTOWNER F78B9A",
+   "transfer_date": 1782432000000
+  },
+  {
+   "ASSESSMENT_NO": "0300195600A",
+   "ObjectId": 10,
+   "instr_type": "Cash Sale",
+   "instru_no": "772649",
+   "par_address": "4113 TEST ST",
+   "taxpayer_addr1": "TESTOWNER 98D303",
+   "taxpayer_addr2": "CHURCH POINT, LA 70525",
+   "taxpayer_addr3": null,
+   "taxpayer_name": "TESTOWNER EDF134",
+   "transfer_date": 1189728000000
+  },
+  {
+   "ASSESSMENT_NO": "0600140600",
+   "ObjectId": 11,
+   "instr_type": "Act of Donation",
+   "instru_no": "739959",
+   "par_address": null,
+   "taxpayer_addr1": "TESTOWNER 9FFDD5",
+   "taxpayer_addr2": "CROWLEY, LA 70527-0285",
+   "taxpayer_addr3": null,
+   "taxpayer_name": "TESTOWNER 4AD0FD",
+   "transfer_date": 1112227200000
+  },
+  {
+   "ASSESSMENT_NO": "0400084721",
+   "ObjectId": 12,
+   "instr_type": "Judgment of Possession",
+   "instru_no": "873400",
+   "par_address": null,
+   "taxpayer_addr1": "TESTOWNER 1890F9",
+   "taxpayer_addr2": "EUNICE, LA 70535",
+   "taxpayer_addr3": null,
+   "taxpayer_name": "TESTOWNER 5CB284",
+   "transfer_date": 1459296000000
+  },
+  {
+   "ASSESSMENT_NO": "8780150501",
+   "ObjectId": 13,
+   "instr_type": "Act of Donation",
+   "instru_no": "701160",
+   "par_address": null,
+   "taxpayer_addr1": "TESTOWNER 0C0D2B INC",
+   "taxpayer_addr2": "1001 LSU DRIVE",
+   "taxpayer_addr3": "EUNICE, LA 70535",
+   "taxpayer_name": "TESTOWNER C79B23",
+   "transfer_date": 1025568000000
+  },
+  {
+   "ASSESSMENT_NO": "0200050950",
+   "ObjectId": 14,
+   "instr_type": "UNKNOWN",
+   "instru_no": "0",
+   "par_address": "5944 TEST ST",
+   "taxpayer_addr1": "TESTOWNER EC722F",
+   "taxpayer_addr2": "CHURCH POINT, LA 70525",
+   "taxpayer_addr3": null,
+   "taxpayer_name": "TESTOWNER 9945F6",
+   "transfer_date": 925862400000
+  },
+  {
+   "ASSESSMENT_NO": "0200105550",
+   "ObjectId": 15,
+   "instr_type": "Act of Donation",
+   "instru_no": "938000",
+   "par_address": "4915 TEST ST",
+   "taxpayer_addr1": "TESTOWNER FD0600",
+   "taxpayer_addr2": "DACULA, GA 30019",
+   "taxpayer_addr3": null,
+   "taxpayer_name": "TESTOWNER 22608E",
+   "transfer_date": 1661817600000
+  },
+  {
+   "ASSESSMENT_NO": "0100172430A",
+   "ObjectId": 16,
+   "instr_type": "Plat",
+   "instru_no": "845909",
+   "par_address": "8237 TEST ST",
+   "taxpayer_addr1": "TESTOWNER 0F8CD8",
+   "taxpayer_addr2": "SCOTT, LA 70583",
+   "taxpayer_addr3": null,
+   "taxpayer_name": "TESTOWNER 1B1A14",
+   "transfer_date": 1382400000000
+  },
+  {
+   "ASSESSMENT_NO": "0400228700",
+   "ObjectId": 17,
+   "instr_type": "Act of Donation",
+   "instru_no": "717366",
+   "par_address": "5149 TEST ST",
+   "taxpayer_addr1": "TESTOWNER 8657AC",
+   "taxpayer_addr2": "MIDLAND, TX 79707",
+   "taxpayer_addr3": null,
+   "taxpayer_name": "TESTOWNER B5C54B",
+   "transfer_date": 1060646400000
+  },
+  {
+   "ASSESSMENT_NO": "0200093400B",
+   "ObjectId": 18,
+   "instr_type": "Cash Sale",
+   "instru_no": "975624",
+   "par_address": "7845 TEST ST",
+   "taxpayer_addr1": "TESTOWNER EBC0CF",
+   "taxpayer_addr2": "CROWLEY, LA 70526",
+   "taxpayer_addr3": null,
+   "taxpayer_name": "TESTOWNER B63FAA",
+   "transfer_date": 1788912000000
+  },
+  {
+   "ASSESSMENT_NO": "0500050900",
+   "ObjectId": 19,
+   "instr_type": "Cash Sale",
+   "instru_no": "804787",
+   "par_address": "1825 TEST ST",
+   "taxpayer_addr1": "TESTOWNER AD8BB3",
+   "taxpayer_addr2": "MORSE, LA 70559",
+   "taxpayer_addr3": null,
+   "taxpayer_name": "TESTOWNER 18B1F2",
+   "transfer_date": 1275004800000
+  },
+  {
+   "ASSESSMENT_NO": "0400249900",
+   "ObjectId": 20,
+   "instr_type": "Right of First Refusal",
+   "instru_no": "958071",
+   "par_address": "8659 TEST ST",
+   "taxpayer_addr1": "TESTOWNER AE61D1",
+   "taxpayer_addr2": "IOTA, LA 70543",
+   "taxpayer_addr3": null,
+   "taxpayer_name": "TESTOWNER AEAC1E",
+   "transfer_date": 1731628800000
+  },
+  {
+   "ASSESSMENT_NO": "0100005200",
+   "ObjectId": 21,
+   "instr_type": "UNKNOWN",
+   "instru_no": "0",
+   "par_address": null,
+   "taxpayer_addr1": "TESTOWNER 2701F6",
+   "taxpayer_addr2": "RAYNE, LA 70578",
+   "taxpayer_addr3": null,
+   "taxpayer_name": "TESTOWNER B6D6AB",
+   "transfer_date": 925862400000
+  },
+  {
+   "ASSESSMENT_NO": "0400154100A",
+   "ObjectId": 22,
+   "instr_type": "Will",
+   "instru_no": "820973",
+   "par_address": null,
+   "taxpayer_addr1": "TESTOWNER BEFEF2",
+   "taxpayer_addr2": "IOTA, LA 70543",
+   "taxpayer_addr3": null,
+   "taxpayer_name": "TESTOWNER D3E3BE",
+   "transfer_date": 1316131200000
+  },
+  {
+   "ASSESSMENT_NO": "0700031400",
+   "ObjectId": 23,
+   "instr_type": "Judgment of Possession",
+   "instru_no": "861784",
+   "par_address": null,
+   "taxpayer_addr1": "TESTOWNER 0B84FB",
+   "taxpayer_addr2": "RICHMOND, UT 84333",
+   "taxpayer_addr3": null,
+   "taxpayer_name": "TESTOWNER 68BF00",
+   "transfer_date": 1427241600000
+  },
+  {
+   "ASSESSMENT_NO": "0440025400",
+   "ObjectId": 24,
+   "instr_type": "Boundary Agreement",
+   "instru_no": "946580",
+   "par_address": "4079 TEST ST",
+   "taxpayer_addr1": "TESTOWNER C44606",
+   "taxpayer_addr2": "IOTA, LA 70543",
+   "taxpayer_addr3": null,
+   "taxpayer_name": "TESTOWNER EE90B2",
+   "transfer_date": 1691625600000
+  },
+  {
+   "ASSESSMENT_NO": "0200047000",
+   "ObjectId": 25,
+   "instr_type": "Lease Agreement",
+   "instru_no": "928509",
+   "par_address": "1661 TEST ST",
+   "taxpayer_addr1": "TESTOWNER 3BBD9E",
+   "taxpayer_addr2": "CHURCH POINT, LA 70525",
+   "taxpayer_addr3": null,
+   "taxpayer_name": "TESTOWNER 85EAF7",
+   "transfer_date": 1632700800000
+  }
+ ],
+ "layer": "https://services3.arcgis.com/cWVjJ3EL88oVeYPk/arcgis/rest/services/Tax_Parcel_CAMA_One_to_One_View/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -92.3302113,
+    30.2895731
+   ]
+  },
+  {
+   "centroid": [
+    -92.3293487,
+    30.2869687
+   ]
+  },
+  {
+   "centroid": [
+    -92.3130544,
+    30.2317397
+   ]
+  },
+  {
+   "centroid": [
+    -92.2257195,
+    30.4110925
+   ]
+  },
+  {
+   "centroid": [
+    -92.4593098,
+    30.099147
+   ]
+  },
+  {
+   "centroid": [
+    -92.6218544,
+    30.4797393
+   ]
+  },
+  {
+   "centroid": [
+    -92.5820449,
+    30.2480637
+   ]
+  },
+  {
+   "centroid": [
+    -92.3845732,
+    30.1932547
+   ]
+  },
+  {
+   "centroid": [
+    -92.2175373,
+    30.4111355
+   ]
+  },
+  {
+   "centroid": [
+    -92.2418314,
+    30.4010489
+   ]
+  },
+  {
+   "centroid": [
+    -92.3811254,
+    30.1994526
+   ]
+  },
+  {
+   "centroid": [
+    -92.5683604,
+    30.2760759
+   ]
+  },
+  {
+   "centroid": [
+    -92.4292176,
+    30.4782598
+   ]
+  },
+  {
+   "centroid": [
+    -92.1967369,
+    30.3294207
+   ]
+  },
+  {
+   "centroid": [
+    -92.2297987,
+    30.3606818
+   ]
+  },
+  {
+   "centroid": [
+    -92.165971,
+    30.2733035
+   ]
+  },
+  {
+   "centroid": [
+    -92.49646,
+    30.305208
+   ]
+  },
+  {
+   "centroid": [
+    -92.3982465,
+    30.3287148
+   ]
+  },
+  {
+   "centroid": [
+    -92.4669287,
+    30.1150484
+   ]
+  },
+  {
+   "centroid": [
+    -92.5165685,
+    30.333663
+   ]
+  },
+  {
+   "centroid": [
+    -92.2504837,
+    30.2961911
+   ]
+  },
+  {
+   "centroid": [
+    -92.514349,
+    30.3014412
+   ]
+  },
+  {
+   "centroid": [
+    -92.5671195,
+    30.4352789
+   ]
+  },
+  {
+   "centroid": [
+    -92.4999929,
+    30.3272371
+   ]
+  },
+  {
+   "centroid": [
+    -92.3423559,
+    30.3351352
+   ]
+  }
+ ],
+ "where": "1=1"
+}

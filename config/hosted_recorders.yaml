@@ -19,6 +19,7 @@ sources:
   - fl.brevard.recorder_index
   - fl.highlands.recorder_index
   - fl.osceola.recorder_index
+  - ga.richmond.civil_judgments
   - id.washington.recorder_index
   - ms.copiah.recorder_index
   - ms.lowndes.recorder_index

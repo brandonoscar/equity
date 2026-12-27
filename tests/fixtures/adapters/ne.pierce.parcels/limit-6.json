@@ -1,0 +1,76 @@
+{
+ "attributes": [
+  {
+   "Mail Street": "TESTOWNER 0C6BC3",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER A16024",
+   "Owner 2": "",
+   "Parcel": "700002604",
+   "Site Address": "5041 TEST ST",
+   "Site City": "PIERCE",
+   "Site Zip": "68767",
+   "_row": "0"
+  },
+  {
+   "Mail Street": "TESTOWNER 1E2587",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER FE7254",
+   "Owner 2": "",
+   "Parcel": "700002730",
+   "Site Address": "4836 TEST ST",
+   "Site City": "PIERCE",
+   "Site Zip": "68767",
+   "_row": "1"
+  },
+  {
+   "Mail Street": "TESTOWNER 4EB427",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 899332",
+   "Owner 2": "",
+   "Parcel": "700003031",
+   "Site Address": "4336 TEST ST",
+   "Site City": "PIERCE",
+   "Site Zip": "68767",
+   "_row": "2"
+  },
+  {
+   "Mail Street": "TESTOWNER 68237B",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER D3ABC9",
+   "Owner 2": "",
+   "Parcel": "700005523",
+   "Site Address": "998 TEST ST",
+   "Site City": "PLAINVIEW",
+   "Site Zip": "68769",
+   "_row": "3"
+  },
+  {
+   "Mail Street": "TESTOWNER 40DBF6",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER ADDD2F",
+   "Owner 2": "",
+   "Parcel": "700005642",
+   "Site Address": "8308 TEST ST",
+   "Site City": "PLAINVIEW",
+   "Site Zip": "68769",
+   "_row": "4"
+  },
+  {
+   "Mail Street": "TESTOWNER CEBD31",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 1CE2BA",
+   "Owner 2": "",
+   "Parcel": "700006034",
+   "Site Address": "5808 TEST ST",
+   "Site City": "PLAINVIEW",
+   "Site Zip": "68769",
+   "_row": "5"
+  }
+ ],
+ "layer": "https://nebraskaassessorsonline.us",
+ "member": null,
+ "rows": [
+  0,
+  6
+ ]
+}

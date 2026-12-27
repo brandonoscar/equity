@@ -1,0 +1,49 @@
+source_id: al.st_clair.parcels
+state: AL
+# St. Clair County (AL) Revenue Commissioner's owner parcels (KCS-hosted county map service
+# StClair/Public, layer 57 'Owner Parcels'; 61,242 rows on 2026-12-18, PARCELID on 61,241,
+# NAME_1 on 59,231): owner, owner mailing address, site address, appraised and assessed values,
+# homestead exemption, last deed (book/page or year/instrument) with its sale date.
+# The layer is a snapshot: the latest SALE_DATE is 2025-12-09 and only 5 sales fall after
+# 2025-11-01 (439 after 2025-09-01), so ownership is as of about October 2025.
+# Mailing address: ADDRESS_1 (a care-of or second name line, often blank), ADDRESS_2 (street),
+# CITY, STATE, ZIPCODE (out-of-state owners carry out-of-state ZIPs: these are mailing fields).
+# STREET_ADD is the site address (filled on 45,367 rows; 4,345 read '0 <street>', kept as
+# published).
+layer_url: https://web3.kcsgis.com/kcsgis/rest/services/StClair/Public/MapServer/57
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "115"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PARCELID    # '2909314001032000'; PPIN is the account key
+  owner1: NAME_1
+  mail_line1: ADDRESS_1
+  mail_line2: ADDRESS_2
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIPCODE
+  situs_line1: STREET_ADD
+  situs_state: {const: AL}
+  land_value: TOTAL_LAND
+  bldg_value: TOTAL_IMPR
+  total_value: TOTAL_VALU
+  assessed_value: TOTAL_ASSD
+  # Alabama homestead exemption types (Department of Revenue, revenue.alabama.gov/property-tax/
+  # homestead-exemptions): H1 regular, H2 / H3 age 65 or disabled with income limits, H4 age 65
+  # over the income limit. H3D (2,570 rows; no published meaning) and blank give nothing.
+  homestead: {lookup: [EXEMPTION_], codes: {H1: "Y", H2: "Y", H3: "Y", H4: "Y"}}
+  deed_book: LAST_DEED_  # '267' (book) or '2025' (instrument year on newer deeds)
+  deed_page: LAST_DEED1  # '223' (page) or '14951' (instrument number)
+  deed_date: {date_of: SALE_DATE}   # stored as 06:00 UTC (midnight CST): the date is exact
+deed_date_min: 1901-01-01
+extra_pii: [ADDRESS_3, PREVIOUS_O]
+value_basis: "TOTAL_LAND / TOTAL_IMPR / TOTAL_VALU = Revenue Commissioner appraised (market) land, improvement and total value (land + improvement = total on sampled rows); TOTAL_ASSD = assessed value (Alabama classes: 10% residential, 20% other). The layer has no year field, so tax_year is {as_retrieved: true} (as in al.jefferson.parcels): values are recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year; the snapshot's sales stop in late 2025, so the values are most likely the roll certified in 2025 (not asserted). homestead = EXEMPTION_ (H1 18,117, H3 4,057, H4 3,442, H3D 2,570, H2 1,031 rows; blank on 32,025): H1-H4 are the Department of Revenue's homestead exemption types and set homestead Y; H3D and blank are unknown, never 'not homestead'. LAST_DEED_ / LAST_DEED1 (filled on 58,656 rows) are written as the last deed of record, an instrument linked to the parcel (no parties, no price), dated by SALE_DATE ('Sale Date', the date the Revenue Commissioner lists with the deed, as in Henrico's LAST_SALE_DATE; it may precede the recording day); 13 dates before 1901 are placeholders and are skipped. SALE_PRICE, the sales-ratio fields, PREVIOUS_O (previous owner), ADDRESS_3, subdivision and building fields are not mapped."
+terms:
+  url: https://web3.kcsgis.com/kcsgis/rest/services/StClair/Public/MapServer
+  summary: "Layer 57 'Owner Parcels' of the St. Clair County (AL) Revenue Commissioner's public map service (StClair/Public) on the public ArcGIS Server of its mapping contractor KCS (web3.kcsgis.com), public, no login, token or fee. Layer description: 'one record for each real estate/tax parcel polygon within St. Clair County Alabama. Under the the authority of the St. Clair County Revenue Commissioner and The State of Alabama Department of Revenue, this data is maintained by state certified mappers.' copyrightText names the Revenue Commissioner and county mapping staff. No license, use-constraint or disclaimer text in the service or layer metadata (read 2026-12-18); no resale, redistribution or mailing-list clause found. No other service in the county's KCS folders carries licence, use-restriction or redistribution text (read 2026-12-18). web3.kcsgis.com/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

@@ -1,0 +1,333 @@
+{
+ "attributes": [
+  {
+   "CURR_VAL": "$223,494.00",
+   "DIGCLASS": "V",
+   "FID": 1,
+   "OWNER": "TESTOWNER DDD204",
+   "PARCEL_NO": "00010001"
+  },
+  {
+   "CURR_VAL": "$233,731.00",
+   "DIGCLASS": "V",
+   "FID": 2,
+   "OWNER": "TESTOWNER 1D04E2",
+   "PARCEL_NO": "00010002"
+  },
+  {
+   "CURR_VAL": "$524,489.00",
+   "DIGCLASS": "V",
+   "FID": 3,
+   "OWNER": "TESTOWNER E03C0C",
+   "PARCEL_NO": "00010003A00"
+  },
+  {
+   "CURR_VAL": "$103,650.00",
+   "DIGCLASS": "R",
+   "FID": 4,
+   "OWNER": "TESTOWNER 34F18C",
+   "PARCEL_NO": "00010006"
+  },
+  {
+   "CURR_VAL": "$351,404.00",
+   "DIGCLASS": "R",
+   "FID": 5,
+   "OWNER": "TESTOWNER 5AC395",
+   "PARCEL_NO": "00010005"
+  },
+  {
+   "CURR_VAL": "$295,065.00",
+   "DIGCLASS": "R",
+   "FID": 6,
+   "OWNER": "TESTOWNER ADC3E5",
+   "PARCEL_NO": "00010007"
+  },
+  {
+   "CURR_VAL": "$566,079.00",
+   "DIGCLASS": "V",
+   "FID": 7,
+   "OWNER": "TESTOWNER 372120",
+   "PARCEL_NO": "00010008"
+  },
+  {
+   "CURR_VAL": "$238,882.00",
+   "DIGCLASS": "A",
+   "FID": 8,
+   "OWNER": "TESTOWNER AB33AB",
+   "PARCEL_NO": "00010013"
+  },
+  {
+   "CURR_VAL": "$659,412.00",
+   "DIGCLASS": "V",
+   "FID": 9,
+   "OWNER": "TESTOWNER A87686",
+   "PARCEL_NO": "00010009"
+  },
+  {
+   "CURR_VAL": "$622,833.00",
+   "DIGCLASS": "V",
+   "FID": 10,
+   "OWNER": "TESTOWNER 7C1731",
+   "PARCEL_NO": "00010012"
+  },
+  {
+   "CURR_VAL": "$237,075.00",
+   "DIGCLASS": "V",
+   "FID": 11,
+   "OWNER": "TESTOWNER 4AB7F0",
+   "PARCEL_NO": "00010011"
+  },
+  {
+   "CURR_VAL": "$319,848.00",
+   "DIGCLASS": "A",
+   "FID": 12,
+   "OWNER": "TESTOWNER 97F47D",
+   "PARCEL_NO": "00010010"
+  },
+  {
+   "CURR_VAL": "$317,136.00",
+   "DIGCLASS": "R",
+   "FID": 13,
+   "OWNER": "TESTOWNER 245F7A",
+   "PARCEL_NO": "00010003B00"
+  },
+  {
+   "CURR_VAL": "$529,586.00",
+   "DIGCLASS": "R",
+   "FID": 14,
+   "OWNER": "TESTOWNER C45A4A",
+   "PARCEL_NO": "00010001A00"
+  },
+  {
+   "CURR_VAL": "$666,352.00",
+   "DIGCLASS": "R",
+   "FID": 15,
+   "OWNER": "TESTOWNER C994E1",
+   "PARCEL_NO": "00010013A00"
+  },
+  {
+   "CURR_VAL": "$680,546.00",
+   "DIGCLASS": "V",
+   "FID": 16,
+   "OWNER": "TESTOWNER 1BB59C",
+   "PARCEL_NO": "00010002B00"
+  },
+  {
+   "CURR_VAL": "$230,345.00",
+   "DIGCLASS": "R",
+   "FID": 17,
+   "OWNER": "TESTOWNER 51A314",
+   "PARCEL_NO": "00010007B00"
+  },
+  {
+   "CURR_VAL": "$560,129.00",
+   "DIGCLASS": "R",
+   "FID": 18,
+   "OWNER": "TESTOWNER EF38C8",
+   "PARCEL_NO": "00010012A00"
+  },
+  {
+   "CURR_VAL": "$826,008.00",
+   "DIGCLASS": "V",
+   "FID": 19,
+   "OWNER": "TESTOWNER DDD204",
+   "PARCEL_NO": "00010001C00"
+  },
+  {
+   "CURR_VAL": "$236,136.00",
+   "DIGCLASS": "R",
+   "FID": 20,
+   "OWNER": "TESTOWNER D2AD33",
+   "PARCEL_NO": "00010003"
+  },
+  {
+   "CURR_VAL": "$571,675.00",
+   "DIGCLASS": "I",
+   "FID": 21,
+   "OWNER": "TESTOWNER 7B67DC LLC",
+   "PARCEL_NO": "00020001"
+  },
+  {
+   "CURR_VAL": "$868,000.00",
+   "DIGCLASS": "C",
+   "FID": 22,
+   "OWNER": "TESTOWNER 90F0F3",
+   "PARCEL_NO": "00030008D00"
+  },
+  {
+   "CURR_VAL": "$4,888,000.00",
+   "DIGCLASS": "I",
+   "FID": 23,
+   "OWNER": "TESTOWNER D7645E LP",
+   "PARCEL_NO": "00020001D01"
+  },
+  {
+   "CURR_VAL": "$165,692.00",
+   "DIGCLASS": "R",
+   "FID": 24,
+   "OWNER": "TESTOWNER B81779",
+   "PARCEL_NO": "00030023B00"
+  },
+  {
+   "CURR_VAL": "$122,400.00",
+   "DIGCLASS": "R",
+   "FID": 25,
+   "OWNER": "TESTOWNER EEC1A7 INC",
+   "PARCEL_NO": "00030005A00"
+  }
+ ],
+ "layer": "https://services.arcgis.com/ISpzx3B5ZsVA6e1Z/arcgis/rest/services/Butts_Web_Map_2025_WFL1/FeatureServer/7",
+ "shapes": [
+  {
+   "centroid": [
+    -84.0994981,
+    33.2994469
+   ]
+  },
+  {
+   "centroid": [
+    -84.0962664,
+    33.2969459
+   ]
+  },
+  {
+   "centroid": [
+    -84.0940239,
+    33.2929706
+   ]
+  },
+  {
+   "centroid": [
+    -84.0962143,
+    33.2920973
+   ]
+  },
+  {
+   "centroid": [
+    -84.094984,
+    33.2920312
+   ]
+  },
+  {
+   "centroid": [
+    -84.0914421,
+    33.3013322
+   ]
+  },
+  {
+   "centroid": [
+    -84.0911431,
+    33.300217
+   ]
+  },
+  {
+   "centroid": [
+    -84.0837363,
+    33.2961619
+   ]
+  },
+  {
+   "centroid": [
+    -84.0900582,
+    33.2963334
+   ]
+  },
+  {
+   "centroid": [
+    -84.0860856,
+    33.2947581
+   ]
+  },
+  {
+   "centroid": [
+    -84.0847087,
+    33.2901587
+   ]
+  },
+  {
+   "centroid": [
+    -84.0891094,
+    33.288721
+   ]
+  },
+  {
+   "centroid": [
+    -84.0951754,
+    33.2925868
+   ]
+  },
+  {
+   "centroid": [
+    -84.0976582,
+    33.301633
+   ]
+  },
+  {
+   "centroid": [
+    -84.0829655,
+    33.2951765
+   ]
+  },
+  {
+   "centroid": [
+    -84.095217,
+    33.2944607
+   ]
+  },
+  {
+   "centroid": [
+    -84.0936934,
+    33.3017994
+   ]
+  },
+  {
+   "centroid": [
+    -84.087369,
+    33.2924883
+   ]
+  },
+  {
+   "centroid": [
+    -84.0970424,
+    33.3006587
+   ]
+  },
+  {
+   "centroid": [
+    -84.0954673,
+    33.2915963
+   ]
+  },
+  {
+   "centroid": [
+    -84.0853076,
+    33.2762643
+   ]
+  },
+  {
+   "centroid": [
+    -84.1054034,
+    33.2620796
+   ]
+  },
+  {
+   "centroid": [
+    -84.0933254,
+    33.2670971
+   ]
+  },
+  {
+   "centroid": [
+    -84.0863531,
+    33.2531981
+   ]
+  },
+  {
+   "centroid": [
+    -84.1139329,
+    33.2610111
+   ]
+  }
+ ],
+ "where": "1=1"
+}

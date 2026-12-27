@@ -1,0 +1,283 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "PropertyNumber": null,
+   "SitusAddress": null
+  },
+  {
+   "OBJECTID": 2,
+   "PropertyNumber": null,
+   "SitusAddress": null
+  },
+  {
+   "OBJECTID": 3,
+   "PropertyNumber": null,
+   "SitusAddress": null
+  },
+  {
+   "OBJECTID": 4,
+   "PropertyNumber": null,
+   "SitusAddress": null
+  },
+  {
+   "OBJECTID": 5,
+   "PropertyNumber": null,
+   "SitusAddress": null
+  },
+  {
+   "OBJECTID": 6,
+   "PropertyNumber": null,
+   "SitusAddress": null
+  },
+  {
+   "OBJECTID": 7,
+   "PropertyNumber": null,
+   "SitusAddress": null
+  },
+  {
+   "OBJECTID": 8,
+   "PropertyNumber": null,
+   "SitusAddress": null
+  },
+  {
+   "OBJECTID": 9,
+   "PropertyNumber": "030-183-05-0-00-00-005.00-0",
+   "SitusAddress": "2719 TEST ST"
+  },
+  {
+   "OBJECTID": 10,
+   "PropertyNumber": "030-183-05-0-00-00-005.00-A",
+   "SitusAddress": "3706 TEST ST"
+  },
+  {
+   "OBJECTID": 11,
+   "PropertyNumber": "030-183-05-0-00-00-002.00-0",
+   "SitusAddress": "499 TEST ST"
+  },
+  {
+   "OBJECTID": 12,
+   "PropertyNumber": "030-145-16-0-00-00-007.02-0",
+   "SitusAddress": "4022 TEST ST"
+  },
+  {
+   "OBJECTID": 13,
+   "PropertyNumber": "030-145-16-0-00-00-007.00-0",
+   "SitusAddress": "3055 TEST ST"
+  },
+  {
+   "OBJECTID": 14,
+   "PropertyNumber": "030-128-27-0-00-00-011.00-0",
+   "SitusAddress": "5435 TEST ST"
+  },
+  {
+   "OBJECTID": 15,
+   "PropertyNumber": "030-128-27-0-00-00-011.01-0",
+   "SitusAddress": "1313 TEST ST"
+  },
+  {
+   "OBJECTID": 16,
+   "PropertyNumber": "030-087-26-0-40-07-008.00-0",
+   "SitusAddress": "1711 TEST ST"
+  },
+  {
+   "OBJECTID": 17,
+   "PropertyNumber": "030-081-02-0-00-00-002.01-0",
+   "SitusAddress": "972 TEST ST"
+  },
+  {
+   "OBJECTID": 18,
+   "PropertyNumber": "030-081-02-0-00-00-002.00-0",
+   "SitusAddress": "2967 TEST ST"
+  },
+  {
+   "OBJECTID": 19,
+   "PropertyNumber": "030-204-17-0-00-00-002.00-0",
+   "SitusAddress": "1742 TEST ST"
+  },
+  {
+   "OBJECTID": 20,
+   "PropertyNumber": "030-204-17-0-00-00-002.02-0",
+   "SitusAddress": "5178 TEST ST"
+  },
+  {
+   "OBJECTID": 21,
+   "PropertyNumber": "030-087-36-0-20-22-016.00-0",
+   "SitusAddress": "7641 TEST ST"
+  },
+  {
+   "OBJECTID": 22,
+   "PropertyNumber": "030-087-36-0-20-22-016.01-0",
+   "SitusAddress": "8379 TEST ST"
+  },
+  {
+   "OBJECTID": 23,
+   "PropertyNumber": "030-224-18-0-20-02-002.00-0",
+   "SitusAddress": "8118 TEST ST"
+  },
+  {
+   "OBJECTID": 24,
+   "PropertyNumber": "030-123-06-0-00-00-016.00-0",
+   "SitusAddress": "6525 TEST ST"
+  },
+  {
+   "OBJECTID": 25,
+   "PropertyNumber": "030-123-06-0-00-00-001.00-0",
+   "SitusAddress": "2239 TEST ST"
+  }
+ ],
+ "layer": "https://services1.arcgis.com/Cdr6tOjJ99MjOR6x/arcgis/rest/services/Appraiser_Parcel_Search_WFL1/FeatureServer/4",
+ "shapes": [
+  {
+   "centroid": [
+    -95.4621315,
+    38.4809923
+   ]
+  },
+  {
+   "centroid": [
+    -95.147151,
+    38.5859369
+   ]
+  },
+  {
+   "centroid": [
+    -95.1870523,
+    38.6045575
+   ]
+  },
+  {
+   "centroid": [
+    -95.4389106,
+    38.6913939
+   ]
+  },
+  {
+   "centroid": [
+    -95.0860169,
+    38.4351817
+   ]
+  },
+  {
+   "centroid": [
+    -95.1233353,
+    38.5868741
+   ]
+  },
+  {
+   "centroid": [
+    -95.3483674,
+    38.7157274
+   ]
+  },
+  {
+   "centroid": [
+    -95.3932045,
+    38.6706092
+   ]
+  },
+  {
+   "centroid": [
+    -95.327725,
+    38.5102375
+   ]
+  },
+  {
+   "centroid": [
+    -95.3368226,
+    38.5083427
+   ]
+  },
+  {
+   "centroid": [
+    -95.3369169,
+    38.5191473
+   ]
+  },
+  {
+   "centroid": [
+    -95.4179991,
+    38.5653421
+   ]
+  },
+  {
+   "centroid": [
+    -95.420741,
+    38.567447
+   ]
+  },
+  {
+   "centroid": [
+    -95.183406,
+    38.5435488
+   ]
+  },
+  {
+   "centroid": [
+    -95.1814977,
+    38.544866
+   ]
+  },
+  {
+   "centroid": [
+    -95.2687622,
+    38.6261164
+   ]
+  },
+  {
+   "centroid": [
+    -95.2732617,
+    38.6942755
+   ]
+  },
+  {
+   "centroid": [
+    -95.2722689,
+    38.6915915
+   ]
+  },
+  {
+   "centroid": [
+    -95.1109714,
+    38.4900385
+   ]
+  },
+  {
+   "centroid": [
+    -95.1092562,
+    38.4880847
+   ]
+  },
+  {
+   "centroid": [
+    -95.2647957,
+    38.6163039
+   ]
+  },
+  {
+   "centroid": [
+    -95.2647943,
+    38.6164755
+   ]
+  },
+  {
+   "centroid": [
+    -95.2463166,
+    38.4018884
+   ]
+  },
+  {
+   "centroid": [
+    -95.2309633,
+    38.6030252
+   ]
+  },
+  {
+   "centroid": [
+    -95.2312489,
+    38.6065775
+   ]
+  }
+ ],
+ "where": "1=1"
+}

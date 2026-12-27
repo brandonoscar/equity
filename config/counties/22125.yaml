@@ -1,0 +1,32 @@
+source_id: la.west_feliciana.parcels
+state: LA
+# West Feliciana Parish Government (ArcGIS Online org wfpg) hosted 'Tax Parcels view' (item
+# a845e0106c514e3e8f06cccadd5f2fac; 6,611 rows on 2026-12-18, 6,418 with an Owner_Name, data
+# last edited 2026-02-23): assessor owner name, mailing street and city, physical address,
+# assessed value, last deed (book/page, sale date).
+# Owner_City holds the mailing city only (no state or ZIP). DeedNumber is published as decimal
+# text ('109643.00') and is not mapped; the book and page identify the deed.
+layer_url: https://services5.arcgis.com/SkttgSmcq6CPonms/arcgis/rest/services/Tax_Parcels_view/FeatureServer/250
+order_by: OBJECTID_12
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "125"}
+fields:
+  parcel_id: Assessment  # assessment number, '40022500'; PARCEL_ID is the map number
+  owner1: Owner_Name
+  mail_line1: Owner_Addr
+  mail_city: Owner_City
+  situs_line1: [Address_Nu, Street_Dir, Street_Nam]
+  situs_state: {const: LA}
+  deed_book: Book
+  deed_page: Page
+  deed_date: {date_of: SaleDate}
+deed_label: "last sale of record (Book / Page / SaleDate)"
+value_basis: "Assessed_V is the assessor's total assessed value (Louisiana: 10% of fair market value for land and residences), but the layer has no tax-year field and its data was last edited 2026-02-23, so the roll year cannot be told and no values are mapped. SalesPrice / Qualified and Legal_Desc are not mapped. Book / Page / SaleDate = the parcel's last sale, written as an instrument linked to the parcel (no parties, no price)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a845e0106c514e3e8f06cccadd5f2fac
+  summary: "Public hosted feature layer view of West Feliciana Parish Government (ArcGIS Online org 'West Feliciana Parish Government'), no login, token or fee. Item description, licenseInfo and accessInformation are empty (read 2026-12-18); no use-constraint text found. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

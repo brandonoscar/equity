@@ -1,0 +1,32 @@
+source_id: me.statewide.last_sale
+state: ME
+# Maine GeoLibrary Organized Towns ADB table (the layer me.statewide.parcels reads): each
+# parcel's last sale as the town reports it: LS_DATE, LS_PRICE and LS_BOOK / LS_PAGE (the
+# registry of deeds book and page). On 2026-12-23, 16,073 of 522,253 rows carried a sale dated
+# 2016-12-11 (the data window's first day) or later, 8,945 of them with a price above 0; 357,983
+# rows hold a placeholder before 1901 and 14 a date in the future. Reporting is voluntary and
+# many towns send no sale, so a missing sale means nothing. No seller or buyer is published.
+# One DEED instrument per parcel and sale date, no parties, the price as consideration (0 =
+# none), linked to the me.statewide.parcels key (STATE_ID, its county read from GEOCODE through
+# that layer's own code_map).
+api: arcgis
+layer_url: https://services1.arcgis.com/RbMX0mRVOFNTdLzd/ArcGIS/rest/services/Maine_Parcels_Organized_Towns/FeatureServer/9
+order_by: [OBJECTID]
+select: [OBJECTID, GEOCODE, STATE_ID, LS_DATE, LS_PRICE, LS_BOOK, LS_PAGE]
+date_field: LS_DATE
+partition: year
+first_year: 2016
+where: "LS_DATE >= DATE '2016-12-11'"
+uid: [STATE_ID, LS_DATE]
+doc_type: DEED
+doc_type_raw: Maine town assessor last sale (Maine GeoLibrary)
+consideration: LS_PRICE
+county_from: me.statewide.parcels
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: STATE_ID}   # = me.statewide.parcels parcel_id
+terms:
+  url: https://www.maine.gov/geolib/policies/ParcelStandardsFinalV3_071318.pdf
+  summary: "Maine GeoLibrary / MEGIS, free ArcGIS Online layer; item licenseInfo: 'Access: Public. Use: User assumes risk... It is for assessing and planning purposes only... [MEGIS and the GeoLibrary are not] responsible for ... currency of the data.' Voluntary town submissions (organized towns only; Unorganized Territory not included); vintages vary by town. No commercial-use or mailing-list restriction stated"
+  checked_on: 2026-11-15
+  robots_checked_on: 2026-11-15
+  cost_model: free

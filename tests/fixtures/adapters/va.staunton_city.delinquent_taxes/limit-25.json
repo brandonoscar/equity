@@ -1,0 +1,256 @@
+{
+ "layer": "https://services.arcgis.com/bp3MWUdz4OBPF6xz/arcgis/rest/services/Tax_Parcels/FeatureServer/0",
+ "rows": [
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 16,
+   "OWNER_N": "TESTOWNER 3C832F",
+   "PARCEL_IDA": "4315",
+   "STATE": "VA",
+   "STREET": "TESTOWNER 2D6B3E",
+   "TaxDue": "Y",
+   "ZIP": "24401"
+  },
+  {
+   "CITY": "WOODSTOCK ",
+   "OBJECTID": 24,
+   "OWNER_N": "TESTOWNER AD8BF2 LLC",
+   "PARCEL_IDA": "1243",
+   "STATE": "GA",
+   "STREET": "TESTOWNER 34B022",
+   "TaxDue": "Y",
+   "ZIP": "30188"
+  },
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 26,
+   "OWNER_N": "TESTOWNER 2608DD",
+   "PARCEL_IDA": "1367",
+   "STATE": "VA",
+   "STREET": "TESTOWNER F92F81",
+   "TaxDue": "Y",
+   "ZIP": "24401"
+  },
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 56,
+   "OWNER_N": "TESTOWNER C61352",
+   "PARCEL_IDA": "11671",
+   "STATE": "VA",
+   "STREET": "TESTOWNER 28C8CE",
+   "TaxDue": "Y",
+   "ZIP": "24401"
+  },
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 99,
+   "OWNER_N": "TESTOWNER 428AB2",
+   "PARCEL_IDA": "10131",
+   "STATE": "VA",
+   "STREET": "TESTOWNER 1BB55C",
+   "TaxDue": "Y",
+   "ZIP": "24401"
+  },
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 218,
+   "OWNER_N": "TESTOWNER 01B1BB",
+   "PARCEL_IDA": "427",
+   "STATE": "VA",
+   "STREET": "TESTOWNER C37B64",
+   "TaxDue": "Y",
+   "ZIP": "24401"
+  },
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 230,
+   "OWNER_N": "TESTOWNER F0DA54",
+   "PARCEL_IDA": "12132",
+   "STATE": "VA",
+   "STREET": "TESTOWNER 18E5F1",
+   "TaxDue": "Y",
+   "ZIP": "24401"
+  },
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 243,
+   "OWNER_N": "TESTOWNER 8D1477",
+   "PARCEL_IDA": "1371",
+   "STATE": "VA",
+   "STREET": "TESTOWNER 14EBFD",
+   "TaxDue": "Y",
+   "ZIP": "24401"
+  },
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 265,
+   "OWNER_N": "TESTOWNER B991AF LLC",
+   "PARCEL_IDA": "12131",
+   "STATE": "VA",
+   "STREET": "TESTOWNER FFB59D",
+   "TaxDue": "Y",
+   "ZIP": "24401"
+  },
+  {
+   "CITY": "PITTSBURGH",
+   "OBJECTID": 279,
+   "OWNER_N": "TESTOWNER 600EF0 LLC",
+   "PARCEL_IDA": "3564",
+   "STATE": "PA",
+   "STREET": "TESTOWNER 19DB29",
+   "TaxDue": "Y",
+   "ZIP": "15212"
+  },
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 302,
+   "OWNER_N": "TESTOWNER EC4F86",
+   "PARCEL_IDA": "10",
+   "STATE": "VA",
+   "STREET": "TESTOWNER C233B8",
+   "TaxDue": "Y",
+   "ZIP": "24401"
+  },
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 359,
+   "OWNER_N": "TESTOWNER DC8306",
+   "PARCEL_IDA": "51",
+   "STATE": "VA",
+   "STREET": "TESTOWNER A60256",
+   "TaxDue": "Y",
+   "ZIP": "24401"
+  },
+  {
+   "CITY": "WAYNESBORO",
+   "OBJECTID": 390,
+   "OWNER_N": "TESTOWNER B488AD",
+   "PARCEL_IDA": "580",
+   "STATE": "VA",
+   "STREET": "TESTOWNER D5EC35",
+   "TaxDue": "Y",
+   "ZIP": "22980"
+  },
+  {
+   "CITY": "ST AUGUSTINE",
+   "OBJECTID": 398,
+   "OWNER_N": "TESTOWNER C79038 LLC",
+   "PARCEL_IDA": "11380",
+   "STATE": "FL",
+   "STREET": "TESTOWNER 14B4E3",
+   "TaxDue": "Y",
+   "ZIP": "32086"
+  },
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 444,
+   "OWNER_N": "TESTOWNER C67D3F",
+   "PARCEL_IDA": "322",
+   "STATE": "VA",
+   "STREET": "TESTOWNER EABF4F",
+   "TaxDue": "Y",
+   "ZIP": "24401"
+  },
+  {
+   "CITY": "PHILADELPHIA",
+   "OBJECTID": 478,
+   "OWNER_N": "TESTOWNER BD256F",
+   "PARCEL_IDA": "966",
+   "STATE": "PA",
+   "STREET": "TESTOWNER 9990D2",
+   "TaxDue": "Y",
+   "ZIP": "19139"
+  },
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 496,
+   "OWNER_N": "TESTOWNER 1B56A4",
+   "PARCEL_IDA": "652",
+   "STATE": "VA",
+   "STREET": "TESTOWNER AA10F5",
+   "TaxDue": "Y",
+   "ZIP": "24401"
+  },
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 498,
+   "OWNER_N": "TESTOWNER 9875CC LLC",
+   "PARCEL_IDA": "1397",
+   "STATE": "VA",
+   "STREET": "TESTOWNER BE238E",
+   "TaxDue": "Y",
+   "ZIP": " 24401"
+  },
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 499,
+   "OWNER_N": "TESTOWNER BDFB88",
+   "PARCEL_IDA": "902",
+   "STATE": "VA",
+   "STREET": "TESTOWNER A9472F",
+   "TaxDue": "Y",
+   "ZIP": "24401"
+  },
+  {
+   "CITY": "ARLINGTON",
+   "OBJECTID": 517,
+   "OWNER_N": "TESTOWNER 816B19",
+   "PARCEL_IDA": "2778",
+   "STATE": "VA",
+   "STREET": "TESTOWNER 973DF5",
+   "TaxDue": "Y",
+   "ZIP": "22204"
+  },
+  {
+   "CITY": "WAYNESBORO",
+   "OBJECTID": 533,
+   "OWNER_N": "TESTOWNER 3141B3",
+   "PARCEL_IDA": "726",
+   "STATE": "VA",
+   "STREET": "TESTOWNER 847369",
+   "TaxDue": "Y",
+   "ZIP": "22980"
+  },
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 560,
+   "OWNER_N": "TESTOWNER E86E0D",
+   "PARCEL_IDA": "422",
+   "STATE": "VA",
+   "STREET": "TESTOWNER D77E36",
+   "TaxDue": "Y",
+   "ZIP": "24401"
+  },
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 571,
+   "OWNER_N": "TESTOWNER F42396",
+   "PARCEL_IDA": "1228",
+   "STATE": "VA",
+   "STREET": "TESTOWNER 59499F",
+   "TaxDue": "Y",
+   "ZIP": "24401"
+  },
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 572,
+   "OWNER_N": "TESTOWNER C691D4 LLC",
+   "PARCEL_IDA": "1079",
+   "STATE": "VA",
+   "STREET": "TESTOWNER A14C19",
+   "TaxDue": "Y",
+   "ZIP": "24401"
+  },
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 580,
+   "OWNER_N": "TESTOWNER 5619FB",
+   "PARCEL_IDA": "809",
+   "STATE": "VA",
+   "STREET": "TESTOWNER 791C82",
+   "TaxDue": "Y",
+   "ZIP": "24401"
+  }
+ ],
+ "where": "(TaxDue = 'Y')"
+}

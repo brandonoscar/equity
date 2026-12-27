@@ -1,0 +1,281 @@
+{
+ "layer": "https://gis.cravencountync.gov/arcgis/rest/services/DownloadLayers/MapServer/11",
+ "rows": [
+  {
+   "AssignmentNumber": "#37",
+   "Clerk_Court_File_Num": "",
+   "Date_Sent_to_Attorney": 1799193600000,
+   "Date_Suit_Filed_by_Attorney": null,
+   "OBJECTID": 891259,
+   "PANAME": "TESTOWNER CD00C9",
+   "PID": "8-014   -240",
+   "TOTAL_TAXES_DUE": 1394.13,
+   "Tax_Num": "74827"
+  },
+  {
+   "AssignmentNumber": "36",
+   "Clerk_Court_File_Num": "",
+   "Date_Sent_to_Attorney": 1792454400000,
+   "Date_Suit_Filed_by_Attorney": null,
+   "OBJECTID": 891541,
+   "PANAME": "TESTOWNER 35D035",
+   "PID": "9-040   -076",
+   "TOTAL_TAXES_DUE": 4530.85,
+   "Tax_Num": "96144"
+  },
+  {
+   "AssignmentNumber": "#37",
+   "Clerk_Court_File_Num": "",
+   "Date_Sent_to_Attorney": 1799193600000,
+   "Date_Suit_Filed_by_Attorney": null,
+   "OBJECTID": 891895,
+   "PANAME": "TESTOWNER 8EC389",
+   "PID": "8-009   -044",
+   "TOTAL_TAXES_DUE": 559.0,
+   "Tax_Num": "109417"
+  },
+  {
+   "AssignmentNumber": "#35",
+   "Clerk_Court_File_Num": "",
+   "Date_Sent_to_Attorney": 1756857600000,
+   "Date_Suit_Filed_by_Attorney": null,
+   "OBJECTID": 892050,
+   "PANAME": "TESTOWNER FACC58",
+   "PID": "7-054   -5002",
+   "TOTAL_TAXES_DUE": 283.06,
+   "Tax_Num": "113837"
+  },
+  {
+   "AssignmentNumber": "36",
+   "Clerk_Court_File_Num": "",
+   "Date_Sent_to_Attorney": 1792540800000,
+   "Date_Suit_Filed_by_Attorney": null,
+   "OBJECTID": 892065,
+   "PANAME": "TESTOWNER 407782",
+   "PID": "1-V-08  -003",
+   "TOTAL_TAXES_DUE": 3845.89,
+   "Tax_Num": "143189"
+  },
+  {
+   "AssignmentNumber": "36",
+   "Clerk_Court_File_Num": "",
+   "Date_Sent_to_Attorney": 1792022400000,
+   "Date_Suit_Filed_by_Attorney": null,
+   "OBJECTID": 892186,
+   "PANAME": "TESTOWNER 9A2EF5",
+   "PID": "1-V-05  -00A",
+   "TOTAL_TAXES_DUE": 173.04,
+   "Tax_Num": "29164"
+  },
+  {
+   "AssignmentNumber": "9",
+   "Clerk_Court_File_Num": "06CVD1630",
+   "Date_Sent_to_Attorney": 1089936000000,
+   "Date_Suit_Filed_by_Attorney": 1157068800000,
+   "OBJECTID": 892249,
+   "PANAME": "TESTOWNER 3CB106",
+   "PID": "5-009   -163",
+   "TOTAL_TAXES_DUE": 3961.95,
+   "Tax_Num": "5100925"
+  },
+  {
+   "AssignmentNumber": "#37",
+   "Clerk_Court_File_Num": "",
+   "Date_Sent_to_Attorney": 1799193600000,
+   "Date_Suit_Filed_by_Attorney": null,
+   "OBJECTID": 892317,
+   "PANAME": "TESTOWNER 1CA1D9",
+   "PID": "8-210   -011",
+   "TOTAL_TAXES_DUE": 1470.32,
+   "Tax_Num": "22007"
+  },
+  {
+   "AssignmentNumber": "#37",
+   "Clerk_Court_File_Num": "",
+   "Date_Sent_to_Attorney": 1799193600000,
+   "Date_Suit_Filed_by_Attorney": null,
+   "OBJECTID": 892365,
+   "PANAME": "TESTOWNER 19123D",
+   "PID": "8-033   -015",
+   "TOTAL_TAXES_DUE": 1417.88,
+   "Tax_Num": "143312"
+  },
+  {
+   "AssignmentNumber": "36",
+   "Clerk_Court_File_Num": "",
+   "Date_Sent_to_Attorney": 1792368000000,
+   "Date_Suit_Filed_by_Attorney": null,
+   "OBJECTID": 892409,
+   "PANAME": "TESTOWNER C6BD87",
+   "PID": "8-006   -303",
+   "TOTAL_TAXES_DUE": 596.47,
+   "Tax_Num": "64641"
+  },
+  {
+   "AssignmentNumber": "2",
+   "Clerk_Court_File_Num": "06CVD1960",
+   "Date_Sent_to_Attorney": 1051833600000,
+   "Date_Suit_Filed_by_Attorney": 1161734400000,
+   "OBJECTID": 892539,
+   "PANAME": "TESTOWNER 175F2F",
+   "PID": "8-037   -089",
+   "TOTAL_TAXES_DUE": 4070.14,
+   "Tax_Num": "7119000"
+  },
+  {
+   "AssignmentNumber": "36",
+   "Clerk_Court_File_Num": "",
+   "Date_Sent_to_Attorney": 1792368000000,
+   "Date_Suit_Filed_by_Attorney": null,
+   "OBJECTID": 892705,
+   "PANAME": "TESTOWNER EDBCD0",
+   "PID": "8-006   -229",
+   "TOTAL_TAXES_DUE": 445.42,
+   "Tax_Num": "3867800"
+  },
+  {
+   "AssignmentNumber": "#35",
+   "Clerk_Court_File_Num": "",
+   "Date_Sent_to_Attorney": 1756857600000,
+   "Date_Suit_Filed_by_Attorney": null,
+   "OBJECTID": 892796,
+   "PANAME": "TESTOWNER FE2AAE",
+   "PID": "3-058   -096",
+   "TOTAL_TAXES_DUE": 271.21,
+   "Tax_Num": "472650"
+  },
+  {
+   "AssignmentNumber": "36",
+   "Clerk_Court_File_Num": "",
+   "Date_Sent_to_Attorney": 1792022400000,
+   "Date_Suit_Filed_by_Attorney": null,
+   "OBJECTID": 893029,
+   "PANAME": "TESTOWNER DCF44E",
+   "PID": "1-071   -030",
+   "TOTAL_TAXES_DUE": 933.79,
+   "Tax_Num": "129249"
+  },
+  {
+   "AssignmentNumber": "36",
+   "Clerk_Court_File_Num": "",
+   "Date_Sent_to_Attorney": 1792368000000,
+   "Date_Suit_Filed_by_Attorney": null,
+   "OBJECTID": 893421,
+   "PANAME": "TESTOWNER D290AD",
+   "PID": "8-006   -283",
+   "TOTAL_TAXES_DUE": 5202.58,
+   "Tax_Num": "5848"
+  },
+  {
+   "AssignmentNumber": "36",
+   "Clerk_Court_File_Num": "",
+   "Date_Sent_to_Attorney": 1792454400000,
+   "Date_Suit_Filed_by_Attorney": null,
+   "OBJECTID": 893422,
+   "PANAME": "TESTOWNER B69416",
+   "PID": "8-212   -014",
+   "TOTAL_TAXES_DUE": 6713.91,
+   "Tax_Num": "126463"
+  },
+  {
+   "AssignmentNumber": "#35",
+   "Clerk_Court_File_Num": "",
+   "Date_Sent_to_Attorney": 1756857600000,
+   "Date_Suit_Filed_by_Attorney": null,
+   "OBJECTID": 893516,
+   "PANAME": "TESTOWNER 5AC586",
+   "PID": "2-021   -006",
+   "TOTAL_TAXES_DUE": 68.21,
+   "Tax_Num": "137512"
+  },
+  {
+   "AssignmentNumber": "36",
+   "Clerk_Court_File_Num": "",
+   "Date_Sent_to_Attorney": 1792454400000,
+   "Date_Suit_Filed_by_Attorney": null,
+   "OBJECTID": 893559,
+   "PANAME": "TESTOWNER 897E81",
+   "PID": "8-225   -5002",
+   "TOTAL_TAXES_DUE": 1604.52,
+   "Tax_Num": "41396"
+  },
+  {
+   "AssignmentNumber": "28",
+   "Clerk_Court_File_Num": " ",
+   "Date_Sent_to_Attorney": 1540512000000,
+   "Date_Suit_Filed_by_Attorney": null,
+   "OBJECTID": 893591,
+   "PANAME": "TESTOWNER 7404C8",
+   "PID": "1-056   -036",
+   "TOTAL_TAXES_DUE": 2771.88,
+   "Tax_Num": "61042"
+  },
+  {
+   "AssignmentNumber": "#37",
+   "Clerk_Court_File_Num": "",
+   "Date_Sent_to_Attorney": 1799193600000,
+   "Date_Suit_Filed_by_Attorney": null,
+   "OBJECTID": 893716,
+   "PANAME": "TESTOWNER D0A26B",
+   "PID": "8-112   -021",
+   "TOTAL_TAXES_DUE": 1453.04,
+   "Tax_Num": "125193"
+  },
+  {
+   "AssignmentNumber": "17",
+   "Clerk_Court_File_Num": "07CVD1415",
+   "Date_Sent_to_Attorney": 1184284800000,
+   "Date_Suit_Filed_by_Attorney": 1185840000000,
+   "OBJECTID": 893760,
+   "PANAME": "TESTOWNER CA313A",
+   "PID": "8-012-A -278",
+   "TOTAL_TAXES_DUE": 12512.4,
+   "Tax_Num": "7358050"
+  },
+  {
+   "AssignmentNumber": "28",
+   "Clerk_Court_File_Num": " ",
+   "Date_Sent_to_Attorney": 1540512000000,
+   "Date_Suit_Filed_by_Attorney": null,
+   "OBJECTID": 893762,
+   "PANAME": "TESTOWNER 55C955",
+   "PID": "7-005   -065",
+   "TOTAL_TAXES_DUE": 2988.57,
+   "Tax_Num": "7056000"
+  },
+  {
+   "AssignmentNumber": "25",
+   "Clerk_Court_File_Num": "16 CVD 702",
+   "Date_Sent_to_Attorney": 1438041600000,
+   "Date_Suit_Filed_by_Attorney": 1465430400000,
+   "OBJECTID": 893781,
+   "PANAME": "TESTOWNER 57B068",
+   "PID": "1-037   -060",
+   "TOTAL_TAXES_DUE": 3781.18,
+   "Tax_Num": "143709"
+  },
+  {
+   "AssignmentNumber": "36",
+   "Clerk_Court_File_Num": "",
+   "Date_Sent_to_Attorney": 1792454400000,
+   "Date_Suit_Filed_by_Attorney": null,
+   "OBJECTID": 893887,
+   "PANAME": "TESTOWNER 7CC695",
+   "PID": "8-037   -136",
+   "TOTAL_TAXES_DUE": 578.79,
+   "Tax_Num": "95216"
+  },
+  {
+   "AssignmentNumber": "#37",
+   "Clerk_Court_File_Num": "",
+   "Date_Sent_to_Attorney": 1799193600000,
+   "Date_Suit_Filed_by_Attorney": null,
+   "OBJECTID": 894433,
+   "PANAME": "TESTOWNER FEC207",
+   "PID": "8-040   -023-I",
+   "TOTAL_TAXES_DUE": 880.2,
+   "Tax_Num": "209"
+  }
+ ],
+ "where": "(Date_Sent_to_Attorney IS NOT NULL)"
+}

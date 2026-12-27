@@ -1,0 +1,30 @@
+source_id: ut.salt_lake.delinquent_taxes
+state: UT
+county_fips: "49035"   # Salt Lake County
+# Salt Lake County Treasurer, "Current Delinquent": every parcel that owes property tax, or a
+# service district's certified charge (category), past 30 November. taxes_due = property_tax +
+# penalty + district_fees. status IN BANKRUPTCY and prior_year_delinquent (Y: an earlier year is
+# owed too; its amount is not in taxes_due) are as the county prints them.
+# parcel_number is the id of ut.statewide.parcels. A current list: dated the day read.
+# Debt kind: tax_delinquency.
+api: salt_lake_tax
+url: https://apps.saltlakecounty.gov/treasurer/current-delinquent/
+select: [parcel_number, owner_name, category_code, category, status, property_tax, penalty,
+         district_fees, taxes_due, prior_year_delinquent, in_care_of]
+listed_on: listed_on
+date_field: listed_on
+uid: [parcel_number, category_code]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Salt Lake County delinquent property tax or district charge
+amount: taxes_due
+parties:
+  - {role: debtor, name: owner_name}
+  - {role: creditor, const: Salt Lake County Treasurer, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "49035"}
+extra_pii: [in_care_of]
+terms:
+  url: https://www.saltlakecounty.gov/disclaimer/
+  summary: "Salt Lake County UT Treasurer's current delinquent list, free, no login, no CAPTCHA; the county disclaimer is about accuracy and liability only, no limit on use or automation. robots.txt does not name /treasurer."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

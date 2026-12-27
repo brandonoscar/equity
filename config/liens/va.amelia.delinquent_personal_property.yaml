@@ -1,0 +1,44 @@
+source_id: va.amelia.delinquent_personal_property
+state: VA
+county_fips: "51007"   # Amelia County
+# Amelia County Treasurer, personal property delinquent list under Va. Code 58.1-3924 as of September 30,
+# 2026 (run 10/01/2026): 1,632 lines, $874,427.20, the list's own final total, without penalty or
+# interest. "Lists will be updated quarterly." Each line has the span of unpaid years, the taxpayer
+# (sometimes with a second name further along the line, kept as other_name) and the
+# tax due. A personal property tax is a debt of the taxpayer, not a lien on
+# land, and the list names no parcel. Debt kind: tax_delinquency.
+api: pdf
+url: https://www.ameliacova.com/Document%20Center/Department/Treasurer/PP%20delinquent%20list%209.30.2026.pdf
+link_from:
+  page: https://www.ameliacova.com/departments/treasurer/delinquent_taxpayer_lists.php
+  pattern: "/Treasurer/PP delinn?quent list [0-9.]+\\.pdf"
+header: NAME
+pdf_engine: pdfminer
+pdf_blocks:
+  start: '^\s*PP\s+[0-9]{4}-[0-9]{4}\s'
+  drop: '^(?!\s*PP [0-9]{4}-)'   # every other line is a page heading or the total
+  keep_spaces: true
+  fields:
+    years: '^ PP ([0-9]{4}-[0-9]{4})'
+    name: '^.{22}(.{35})'
+    other_name: '^.{59}(.{25})'
+    amount_due: '([0-9,]*\.[0-9]{2})\s*$'
+  doc_fields:
+    list_as_of: '([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})\s+AMELIA'
+  require: [years, name, amount_due]
+us_dates: [list_as_of]
+date_field: list_as_of
+uid: [years, name, other_name, amount_due]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Amelia County delinquent personal property tax
+amount: amount_due
+parties:
+  - {role: debtor, name: name}
+  - {role: creditor, const: Amelia County, person_names: false}
+extra_pii: [other_name]
+terms:
+  url: https://www.ameliacova.com/departments/treasurer/delinquent_taxpayer_lists.php
+  summary: "Amelia County VA delinquent personal property tax list, free PDF on the county's site, no login, CAPTCHA or fee; robots.txt allows the path. No terms of use, disclaimer or privacy policy was found on the page (checked 2026-12-23)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

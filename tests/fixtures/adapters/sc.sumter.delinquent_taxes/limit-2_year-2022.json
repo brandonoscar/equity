@@ -1,0 +1,51 @@
+{
+ "rows": [
+  {
+   "amount_due": "121.87",
+   "bill": "2022-000107225",
+   "cost": "50.00",
+   "description": "TESTOWNER 10531A",
+   "issue_date": "2022-10-20",
+   "lien_date": "2021-12-31",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "map_number": "4000031204",
+   "market_value": "1684",
+   "notice": "000107225",
+   "owner": "TESTOWNER 97E9FE",
+   "penalty": "0.00",
+   "property_address": "1300 TEST ST",
+   "status": "Unpaid",
+   "tax_id": "",
+   "tax_year": "2022"
+  },
+  {
+   "amount_due": "970.74",
+   "bill": "2022-001520225",
+   "cost": "100.00",
+   "description": "TESTOWNER 77B579",
+   "issue_date": "2023-02-28",
+   "lien_date": "2021-12-31",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "map_number": "2501503058",
+   "market_value": "32043",
+   "notice": "001520225",
+   "owner": "TESTOWNER 4802B8",
+   "penalty": "106.16",
+   "property_address": "6650 TEST ST",
+   "status": "Sold at Tax Sale",
+   "tax_id": "",
+   "tax_year": "2022"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "year": "2022"
+ },
+ "url": "https://sumtercounty.qpaybill.com"
+}

@@ -1,0 +1,32 @@
+source_id: al.cherokee.parcels
+state: AL
+# Cherokee County (AL) Revenue Commission tax parcels joined to the CAMA roll (KCS-hosted county
+# map service, layer 116 'Parcels'; 35,783 rows on 2026-12-18, Owner filled on 35,672; TaxYearDue 2027 on every row with a roll record):
+# owner, owner mailing address, appraised and assessed values.
+layer_url: https://web3.kcsgis.com/kcsgis/rest/services/Cherokee/Public/MapServer/116
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "019"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PARCELID   # '0103070000001001'; PIN / PPIN are the account keys
+  owner1: Owner
+  mail_line1: MailAdd1
+  mail_line2: MailAdd2
+  mail_city: MailCity
+  mail_state: MailState
+  mail_zip: MailZip1
+  land_value: CLandValue
+  bldg_value: CImpValue
+  total_value: TTV
+  assessed_value: TAV
+extra_pii: [MailAdd3]
+value_basis: "CLandValue / CImpValue / TTV = Revenue Commission appraised (market) land, improvement and total value (CLandValue + CImpValue = TTV on sampled rows); TAV = assessed value (Alabama classes: 10% residential, 20% other). The only year field is TaxYearDue (2027 on every row with a roll record), which does not say which roll year the values belong to (Alabama lien date is Oct 1), so tax_year is {as_retrieved: true} (as in al.jefferson.parcels): values are recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. The layer has no exemption field, so homestead is not mapped. The layer has no deed fields. PreviousOwner, TotalTaxDue, UserValue (current-use value) and MailAdd3 (a third mailing line) are not mapped. The site address (SitusAddNumber + SitusAddName) is not mapped: SitusAddNumber is 0 on 879 rows that have a street name, which would put a false house number on the line (as in md.washington.parcels)."
+terms:
+  url: https://web3.kcsgis.com/kcsgis/rest/services/Cherokee/Public/MapServer
+  summary: "Layer 116 'Parcels' of the Revenue Commission's public interactive viewer service (Public, document title 'Cherokee County Revenue GIS (Public)'). Cherokee County (AL) Revenue Commission tax-parcel map service on the public ArcGIS Server of its mapping contractor KCS (web3.kcsgis.com; copyrightText 'KCS'; keywords 'Cherokee,Revenue,GIS'), public, no login, token or fee. No license, use-constraint or disclaimer text in the service or layer metadata (read 2026-12-18); no resale, redistribution or mailing-list clause found. No other service in the county's KCS folders carries licence, use-restriction or redistribution text (read 2026-12-18). web3.kcsgis.com/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

@@ -1,0 +1,30 @@
+source_id: nh.bedford.parcels
+state: NH
+# Town of Bedford (NH, Hillsborough County) parcels with the assessor's records (7,612 rows with
+# an owner on 2026-12-23, edited 2026-12-23): owner, mailing address, property address.
+# nh.statewide.parcels has no owner names.
+layer_url: https://services7.arcgis.com/14BiTE6uy1ugBpOk/arcgis/rest/services/Parcels_COPY_shp/FeatureServer/0
+filter: "REM_PID IS NOT NULL AND OWN_NAME1 > '0'"
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "011"}
+# REM_PID is unique only within the town, so the prefix keeps it apart from other towns.
+parcel_id_prefix: "BEDFORD "
+fields:
+  parcel_id: REM_PID
+  owner1: OWN_NAME1
+  mail_line1: MAD_MAIL_A
+  mail_city: MAD_MAIL_C
+  mail_state: MAD_MAIL_S
+  mail_zip: MAD_MAIL_Z
+  situs_line1: REM_PRCL_L
+  situs_state: {const: NH}
+value_basis: "No value fields mapped from this layer."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=46158f996198402cad84b886b0caa170
+  summary: "Town of Bedford, NH ArcGIS Online account, item 'Parcels_COPY_shp', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

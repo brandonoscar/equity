@@ -1,0 +1,21 @@
+{
+ "rows": [
+  {
+   "amount_due": "400.23",
+   "owner": "TESTOWNER 5BB526 LLC",
+   "paid_through": "2026-03-06",
+   "property": "TESTOWNER DA6DEF",
+   "record_number": "22978",
+   "street": "TESTOWNER 21C6E9"
+  },
+  {
+   "amount_due": "1506.49",
+   "owner": "TESTOWNER A81EE5 LLC",
+   "paid_through": "2026-03-06",
+   "property": "TESTOWNER 4D97F9",
+   "record_number": "140861",
+   "street": "TESTOWNER 76C99A"
+  }
+ ],
+ "url": "https://www.stanlycountync.gov/DocumentCenter/View/1309/2025-Advertisement-of-Tax-Liens"
+}

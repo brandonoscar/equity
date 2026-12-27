@@ -1,0 +1,583 @@
+{
+ "attributes": [
+  {
+   "MailingAddress1": "898 TEST ST",
+   "MailingCity": "BURBANK",
+   "MailingPostalCode": "99323",
+   "MailingState": "WA",
+   "Name": "22-01-200-001",
+   "Name1": "TESTOWNER 8BBBF7",
+   "Name2": "",
+   "OBJECTID": 1,
+   "PropertyClassDescription": "Farmland without Improvements",
+   "SitusAddress1": "8362 TEST ST",
+   "SitusCity": "EDGAR COUNTY",
+   "SitusPostalCode": "61944",
+   "StateCodeClass": "0021",
+   "TaxYear": 2025,
+   "TotalAssessedValue": 20090
+  },
+  {
+   "MailingAddress1": "3100 TEST ST",
+   "MailingCity": "PARIS",
+   "MailingPostalCode": "61944",
+   "MailingState": "IL",
+   "Name": "22-02-200-006",
+   "Name1": "TESTOWNER 9D66DC",
+   "Name2": "",
+   "OBJECTID": 2,
+   "PropertyClassDescription": "Farmland without Improvements",
+   "SitusAddress1": "8362 TEST ST",
+   "SitusCity": "EDGAR COUNTY",
+   "SitusPostalCode": "61944",
+   "StateCodeClass": "0021",
+   "TaxYear": 2025,
+   "TotalAssessedValue": 50
+  },
+  {
+   "MailingAddress1": "481 TEST ST",
+   "MailingCity": "CHRISMAN",
+   "MailingPostalCode": "61924",
+   "MailingState": "IL",
+   "Name": "03-35-227-004",
+   "Name1": "TESTOWNER 63FF2E",
+   "Name2": "",
+   "OBJECTID": 3,
+   "PropertyClassDescription": "Residential Improved",
+   "SitusAddress1": "2068 TEST ST",
+   "SitusCity": "CHRISMAN",
+   "SitusPostalCode": "61924",
+   "StateCodeClass": "0040",
+   "TaxYear": 2025,
+   "TotalAssessedValue": 36590
+  },
+  {
+   "MailingAddress1": "6301 TEST ST",
+   "MailingCity": "CHRISMAN",
+   "MailingPostalCode": "61924",
+   "MailingState": "IL",
+   "Name": "03-35-230-008",
+   "Name1": "TESTOWNER 9AE878",
+   "Name2": "",
+   "OBJECTID": 4,
+   "PropertyClassDescription": "Residential Improved",
+   "SitusAddress1": "514 TEST ST",
+   "SitusCity": "CHRISMAN",
+   "SitusPostalCode": "61924",
+   "StateCodeClass": "0040",
+   "TaxYear": 2025,
+   "TotalAssessedValue": 31240
+  },
+  {
+   "MailingAddress1": "7221 TEST ST",
+   "MailingCity": "CHRISMAN",
+   "MailingPostalCode": "61924",
+   "MailingState": "IL",
+   "Name": "03-35-231-005",
+   "Name1": "TESTOWNER 28022D",
+   "Name2": " ",
+   "OBJECTID": 5,
+   "PropertyClassDescription": "Residential Improved",
+   "SitusAddress1": "5694 TEST ST",
+   "SitusCity": "CHRISMAN",
+   "SitusPostalCode": "61924",
+   "StateCodeClass": "0040",
+   "TaxYear": 2025,
+   "TotalAssessedValue": 21930
+  },
+  {
+   "MailingAddress1": "7848 TEST ST",
+   "MailingCity": "MANCHESTER",
+   "MailingPostalCode": "63021",
+   "MailingState": "MO",
+   "Name": "14-16-100-002",
+   "Name1": "TESTOWNER E143EC",
+   "Name2": "TESTOWNER 8DF9B2",
+   "OBJECTID": 6,
+   "PropertyClassDescription": "Farmland without Improvements",
+   "SitusAddress1": "8362 TEST ST",
+   "SitusCity": "EDGAR COUNTY",
+   "SitusPostalCode": "61944",
+   "StateCodeClass": "0021",
+   "TaxYear": 2025,
+   "TotalAssessedValue": 37970
+  },
+  {
+   "MailingAddress1": "5814 TEST ST",
+   "MailingCity": "ADDISON",
+   "MailingPostalCode": "75001",
+   "MailingState": "TX",
+   "Name": "14-16-300-001",
+   "Name1": "TESTOWNER 52CE52",
+   "Name2": " ",
+   "OBJECTID": 7,
+   "PropertyClassDescription": "Farmland without Improvements",
+   "SitusAddress1": "8362 TEST ST",
+   "SitusCity": "EDGAR COUNTY",
+   "SitusPostalCode": "61944",
+   "StateCodeClass": "0021",
+   "TaxYear": 2025,
+   "TotalAssessedValue": 20220
+  },
+  {
+   "MailingAddress1": "406 TEST ST",
+   "MailingCity": "PARIS",
+   "MailingPostalCode": "61944",
+   "MailingState": "IL",
+   "Name": "14-16-300-006",
+   "Name1": "TESTOWNER 7832CF",
+   "Name2": "",
+   "OBJECTID": 8,
+   "PropertyClassDescription": "Farmland without Improvements",
+   "SitusAddress1": "8362 TEST ST",
+   "SitusCity": "EDGAR COUNTY",
+   "SitusPostalCode": "61944",
+   "StateCodeClass": "0021",
+   "TaxYear": 2025,
+   "TotalAssessedValue": 8610
+  },
+  {
+   "MailingAddress1": "5663 TEST ST",
+   "MailingCity": "PARIS",
+   "MailingPostalCode": "61944",
+   "MailingState": "IL",
+   "Name": "14-21-200-002",
+   "Name1": "TESTOWNER 1A45AF",
+   "Name2": "TESTOWNER B9A719",
+   "OBJECTID": 9,
+   "PropertyClassDescription": "Farmland without Improvements",
+   "SitusAddress1": "8362 TEST ST",
+   "SitusCity": "EDGAR COUNTY",
+   "SitusPostalCode": "61944",
+   "StateCodeClass": "0021",
+   "TaxYear": 2025,
+   "TotalAssessedValue": 43580
+  },
+  {
+   "MailingAddress1": "5339 TEST ST",
+   "MailingCity": "PARIS",
+   "MailingPostalCode": "61944",
+   "MailingState": "IL",
+   "Name": "14-21-400-004",
+   "Name1": "TESTOWNER 36E411",
+   "Name2": "TESTOWNER C1A103",
+   "OBJECTID": 10,
+   "PropertyClassDescription": "Farm with Improvements",
+   "SitusAddress1": "8362 TEST ST",
+   "SitusCity": "EDGAR COUNTY",
+   "SitusPostalCode": "61944",
+   "StateCodeClass": "0011",
+   "TaxYear": 2025,
+   "TotalAssessedValue": 2860
+  },
+  {
+   "MailingAddress1": "9018 TEST ST",
+   "MailingCity": "TERRE HAUTE",
+   "MailingPostalCode": "47801",
+   "MailingState": "IN",
+   "Name": "14-22-200-009",
+   "Name1": "TESTOWNER F1456E",
+   "Name2": "",
+   "OBJECTID": 11,
+   "PropertyClassDescription": "Farmland without Improvements",
+   "SitusAddress1": "1194 TEST ST",
+   "SitusCity": "PARIS",
+   "SitusPostalCode": "61944",
+   "StateCodeClass": "0021",
+   "TaxYear": 2025,
+   "TotalAssessedValue": 780
+  },
+  {
+   "MailingAddress1": "9018 TEST ST",
+   "MailingCity": "TERRE HAUTE",
+   "MailingPostalCode": "47801",
+   "MailingState": "IN",
+   "Name": "14-22-200-010",
+   "Name1": "TESTOWNER F1456E",
+   "Name2": "",
+   "OBJECTID": 12,
+   "PropertyClassDescription": "Farmland without Improvements",
+   "SitusAddress1": "8362 TEST ST",
+   "SitusCity": "EDGAR COUNTY",
+   "SitusPostalCode": "61944",
+   "StateCodeClass": "0021",
+   "TaxYear": 2025,
+   "TotalAssessedValue": 21500
+  },
+  {
+   "MailingAddress1": "3825 TEST ST",
+   "MailingCity": "PARIS",
+   "MailingPostalCode": "61944",
+   "MailingState": "IL",
+   "Name": "14-22-300-004",
+   "Name1": "TESTOWNER 2F33B0",
+   "Name2": "",
+   "OBJECTID": 13,
+   "PropertyClassDescription": "Farmland without Improvements",
+   "SitusAddress1": "8362 TEST ST",
+   "SitusCity": "EDGAR COUNTY",
+   "SitusPostalCode": "61944",
+   "StateCodeClass": "0021",
+   "TaxYear": 2025,
+   "TotalAssessedValue": 3140
+  },
+  {
+   "MailingAddress1": "3686 TEST ST",
+   "MailingCity": "PARIS",
+   "MailingPostalCode": "61944",
+   "MailingState": "IL",
+   "Name": "14-23-300-002",
+   "Name1": "TESTOWNER 389F88 CORP",
+   "Name2": "",
+   "OBJECTID": 14,
+   "PropertyClassDescription": "Commercial",
+   "SitusAddress1": "8362 TEST ST",
+   "SitusCity": "EDGAR COUNTY",
+   "SitusPostalCode": "61944",
+   "StateCodeClass": "0060",
+   "TaxYear": 2025,
+   "TotalAssessedValue": 770
+  },
+  {
+   "MailingAddress1": "7435 TEST ST",
+   "MailingCity": "PARIS",
+   "MailingPostalCode": "61944",
+   "MailingState": "IL",
+   "Name": "14-23-400-002",
+   "Name1": "TESTOWNER 26E06A",
+   "Name2": "TESTOWNER 82B432",
+   "OBJECTID": 15,
+   "PropertyClassDescription": "Farmland without Improvements",
+   "SitusAddress1": "8362 TEST ST",
+   "SitusCity": "EDGAR COUNTY",
+   "SitusPostalCode": "61944",
+   "StateCodeClass": "0021",
+   "TaxYear": 2025,
+   "TotalAssessedValue": 50200
+  },
+  {
+   "MailingAddress1": "4187 TEST ST",
+   "MailingCity": "URBANA",
+   "MailingPostalCode": "61802",
+   "MailingState": "IL",
+   "Name": "14-24-200-003",
+   "Name1": "TESTOWNER A10E4E",
+   "Name2": "",
+   "OBJECTID": 16,
+   "PropertyClassDescription": "Farmland without Improvements",
+   "SitusAddress1": "8362 TEST ST",
+   "SitusCity": "EDGAR COUNTY",
+   "SitusPostalCode": "61944",
+   "StateCodeClass": "0021",
+   "TaxYear": 2025,
+   "TotalAssessedValue": 3570
+  },
+  {
+   "MailingAddress1": "6663 TEST ST",
+   "MailingCity": "PARIS",
+   "MailingPostalCode": "61944",
+   "MailingState": "IL",
+   "Name": "18-02-405-024",
+   "Name1": "TESTOWNER 58ED5D",
+   "Name2": " ",
+   "OBJECTID": 17,
+   "PropertyClassDescription": "Residential Improved",
+   "SitusAddress1": "1687 TEST ST",
+   "SitusCity": "PARIS",
+   "SitusPostalCode": "61944",
+   "StateCodeClass": "0040",
+   "TaxYear": 2025,
+   "TotalAssessedValue": 23080
+  },
+  {
+   "MailingAddress1": "1221 TEST ST",
+   "MailingCity": "PARIS",
+   "MailingPostalCode": "61944",
+   "MailingState": "IL",
+   "Name": "18-02-405-025",
+   "Name1": "TESTOWNER B34524",
+   "Name2": " ",
+   "OBJECTID": 18,
+   "PropertyClassDescription": "Residential Improved",
+   "SitusAddress1": "1534 TEST ST",
+   "SitusCity": "PARIS",
+   "SitusPostalCode": "61944",
+   "StateCodeClass": "0040",
+   "TaxYear": 2025,
+   "TotalAssessedValue": 38130
+  },
+  {
+   "MailingAddress1": "3988 TEST ST",
+   "MailingCity": "ASHMORE",
+   "MailingPostalCode": "61912",
+   "MailingState": "IL",
+   "Name": "18-02-406-006",
+   "Name1": "TESTOWNER 24C1B8",
+   "Name2": "",
+   "OBJECTID": 19,
+   "PropertyClassDescription": "Residential Improved",
+   "SitusAddress1": "901 TEST ST",
+   "SitusCity": "PARIS",
+   "SitusPostalCode": "61944",
+   "StateCodeClass": "0040",
+   "TaxYear": 2025,
+   "TotalAssessedValue": 19090
+  },
+  {
+   "MailingAddress1": "9019 TEST ST",
+   "MailingCity": "PARIS",
+   "MailingPostalCode": "61944",
+   "MailingState": "IL",
+   "Name": "18-02-406-012",
+   "Name1": "TESTOWNER 6540C9 INC",
+   "Name2": " ",
+   "OBJECTID": 20,
+   "PropertyClassDescription": "Residential Improved",
+   "SitusAddress1": "1422 TEST ST",
+   "SitusCity": "PARIS",
+   "SitusPostalCode": "61944",
+   "StateCodeClass": "0040",
+   "TaxYear": 2025,
+   "TotalAssessedValue": 24250
+  },
+  {
+   "MailingAddress1": "2799 TEST ST",
+   "MailingCity": "PARIS",
+   "MailingPostalCode": "61944",
+   "MailingState": "IL",
+   "Name": "18-02-406-015",
+   "Name1": "TESTOWNER DFAA4D",
+   "Name2": "",
+   "OBJECTID": 21,
+   "PropertyClassDescription": "Residential Improved",
+   "SitusAddress1": "1191 TEST ST",
+   "SitusCity": "PARIS",
+   "SitusPostalCode": "61944",
+   "StateCodeClass": "0040",
+   "TaxYear": 2025,
+   "TotalAssessedValue": 22500
+  },
+  {
+   "MailingAddress1": "1894 TEST ST",
+   "MailingCity": "PARIS",
+   "MailingPostalCode": "61944",
+   "MailingState": "IL",
+   "Name": "18-02-426-004",
+   "Name1": "TESTOWNER CD77D2",
+   "Name2": "",
+   "OBJECTID": 22,
+   "PropertyClassDescription": "Residential Improved",
+   "SitusAddress1": "1567 TEST ST",
+   "SitusCity": "PARIS",
+   "SitusPostalCode": "61944",
+   "StateCodeClass": "0040",
+   "TaxYear": 2025,
+   "TotalAssessedValue": 1160
+  },
+  {
+   "MailingAddress1": "8624 TEST ST",
+   "MailingCity": "KANSAS",
+   "MailingPostalCode": "61933",
+   "MailingState": "IL",
+   "Name": "16-26-127-002",
+   "Name1": "TESTOWNER AA6818",
+   "Name2": "",
+   "OBJECTID": 23,
+   "PropertyClassDescription": "Exempt",
+   "SitusAddress1": "8990 TEST ST",
+   "SitusCity": "KANSAS",
+   "SitusPostalCode": "61933",
+   "StateCodeClass": "0090",
+   "TaxYear": 2025,
+   "TotalAssessedValue": 0
+  },
+  {
+   "MailingAddress1": "5387 TEST ST",
+   "MailingCity": "KANSAS",
+   "MailingPostalCode": "61933",
+   "MailingState": "IL",
+   "Name": "16-26-130-004",
+   "Name1": "TESTOWNER 99AF5E",
+   "Name2": "TESTOWNER 1850DD",
+   "OBJECTID": 24,
+   "PropertyClassDescription": "Residential Improved",
+   "SitusAddress1": "3306 TEST ST",
+   "SitusCity": "KANSAS",
+   "SitusPostalCode": "61933",
+   "StateCodeClass": "0040",
+   "TaxYear": 2025,
+   "TotalAssessedValue": 15770
+  },
+  {
+   "MailingAddress1": "2480 TEST ST",
+   "MailingCity": "PARIS",
+   "MailingPostalCode": "61944",
+   "MailingState": "IL",
+   "Name": "16-26-135-004",
+   "Name1": "TESTOWNER A49C33",
+   "Name2": "",
+   "OBJECTID": 25,
+   "PropertyClassDescription": "Residential Improved",
+   "SitusAddress1": "6454 TEST ST",
+   "SitusCity": "KANSAS",
+   "SitusPostalCode": "61933",
+   "StateCodeClass": "0040",
+   "TaxYear": 2025,
+   "TotalAssessedValue": 13180
+  }
+ ],
+ "layer": "https://services5.arcgis.com/6VdFeKk2GI4rFk2D/arcgis/rest/services/Reach_Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -87.8011064,
+    39.5251459
+   ]
+  },
+  {
+   "centroid": [
+    -87.8128249,
+    39.5234459
+   ]
+  },
+  {
+   "centroid": [
+    -87.6746714,
+    39.8058868
+   ]
+  },
+  {
+   "centroid": [
+    -87.6754009,
+    39.8047099
+   ]
+  },
+  {
+   "centroid": [
+    -87.6741715,
+    39.8048393
+   ]
+  },
+  {
+   "centroid": [
+    -87.6423225,
+    39.6607679
+   ]
+  },
+  {
+   "centroid": [
+    -87.6473566,
+    39.656405
+   ]
+  },
+  {
+   "centroid": [
+    -87.6406743,
+    39.6541063
+   ]
+  },
+  {
+   "centroid": [
+    -87.6344219,
+    39.6486411
+   ]
+  },
+  {
+   "centroid": [
+    -87.6312279,
+    39.6383505
+   ]
+  },
+  {
+   "centroid": [
+    -87.6124727,
+    39.6443016
+   ]
+  },
+  {
+   "centroid": [
+    -87.6146194,
+    39.6450581
+   ]
+  },
+  {
+   "centroid": [
+    -87.6298676,
+    39.6426722
+   ]
+  },
+  {
+   "centroid": [
+    -87.6117916,
+    39.642879
+   ]
+  },
+  {
+   "centroid": [
+    -87.6005028,
+    39.6395664
+   ]
+  },
+  {
+   "centroid": [
+    -87.5841236,
+    39.6474799
+   ]
+  },
+  {
+   "centroid": [
+    -87.7108444,
+    39.6073106
+   ]
+  },
+  {
+   "centroid": [
+    -87.7106245,
+    39.6073146
+   ]
+  },
+  {
+   "centroid": [
+    -87.7085782,
+    39.607618
+   ]
+  },
+  {
+   "centroid": [
+    -87.7118876,
+    39.6068283
+   ]
+  },
+  {
+   "centroid": [
+    -87.7111666,
+    39.6068419
+   ]
+  },
+  {
+   "centroid": [
+    -87.7069481,
+    39.6101337
+   ]
+  },
+  {
+   "centroid": [
+    -87.9367484,
+    39.554236
+   ]
+  },
+  {
+   "centroid": [
+    -87.9351695,
+    39.5536986
+   ]
+  },
+  {
+   "centroid": [
+    -87.9355407,
+    39.5533239
+   ]
+  }
+ ],
+ "where": "(Name IS NOT NULL AND Name <> '') AND (OBJECTID>=1 AND OBJECTID<50001)"
+}

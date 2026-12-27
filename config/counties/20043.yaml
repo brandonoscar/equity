@@ -1,0 +1,41 @@
+source_id: ks.doniphan.parcels
+state: KS
+# Doniphan County (KS) Appraiser parcels joined to the CAMA roll, as published on the county's
+# public IntegrityGIS web map (Geocortex Essentials site Doniphan_County_KS, hosted by Surveying
+# And Mapping, LLC / IntegrityGIS), map service 'Assessor Data' layer 'Parcel' (7,894 rows on
+# 2026-12-18; 7,854 distinct PIDs, a parcel with several residential cards is published once per
+# card). Read through Geocortex's public REST pass-through of the site's ArcGIS map service, which
+# the public viewer itself uses; no login. Mapped: parcel id, owner name, owner mailing address,
+# property address, 2026 appraised land / building / total value, property class, last deed
+# book/page.
+# PartyAddress is 'STREET<newline>CITY, ST ZIP' (one comma), so the adapter keeps it whole as the
+# street line. City / State / ZIP mix the situs city with the mailing ZIP and are not mapped.
+# SitusAddress is 'STREET, CITY, KS ZIP'; 3,680 of 7,894 rows (rural land) read
+# '00000 <street>' and are kept as published.
+layer_url: https://batesgis.integritygis.com/Geocortex/Essentials/REST/sites/Doniphan_County_KS/map/mapservices/3/rest/services/x/MapServer/11
+order_by: OBJECTID
+location: rings             # MapServer layer (no returnCentroid): docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 5000; supportsPagination true
+min_interval_s: 2.0   # shared IntegrityGIS servers (53 MO counties and other KS/IA sites)
+county: {constant: "043"}
+use_restrictions: [no_mailing_list, no_resale]
+fields:
+  parcel_id: PID         # '0220982801045002010' (19-digit Kansas PIN, undashed)
+  owner1: PartyName
+  mail_full: PartyAddress
+  situs_full: SitusAddress
+  land_value: FinalLand
+  bldg_value: FinalBuild
+  total_value: FinalTotal
+  tax_year: AppraisedValTaxYear   # 2026 on every row with values
+  land_use_code: fpropclass       # 'A', 'R', 'F', 'V' ...
+  deed_book: Book
+  deed_page: Page
+extra_pii: [AllOwners]
+value_basis: "FinalLand / FinalBuild / FinalTotal = the County Appraiser's final appraised land, building and total value (Kansas appraised value, before the classification percentage that gives assessed value; agricultural land at use value) for the tax year in AppraisedValTaxYear (2026 on all 7,839 rows with values). TAX (the tax amount), SaleDate / Price / TransferValidityDesc (last sale; SaleDate is not the recording date of Book / Page, so no instrument is written), building characteristics, neighborhood, taxing unit and the legal description are not mapped. AllOwners (owner list) is not mapped. No exemption field, so homestead is not mapped."
+terms:
+  url: https://batesgis.integritygis.com/Geocortex/Essentials/REST/sites/Doniphan_County_KS
+  summary: "Doniphan County (KS) public web map on IntegrityGIS / Surveying And Mapping (SAM), Geocortex site Doniphan_County_KS (viewer Doniphan_H5); public, no login, token or fee. Map service copyrightText empty, document info 'Cadastral / Doniphan' only; the site's public viewer configuration (read 2026-12-18) carries no licence, copyright, disclaimer, redistribution or commercial-use text. Kansas K.S.A. 45-230 bars using names and addresses from public records to sell or offer property or services: recorded as no_mailing_list and no_resale. batesgis.integritygis.com/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

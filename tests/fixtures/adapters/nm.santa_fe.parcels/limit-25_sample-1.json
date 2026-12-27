@@ -1,0 +1,533 @@
+{
+ "attributes": [
+  {
+   "Building_Number": "SANTA FE",
+   "OBJECTID": 1,
+   "OwnerName": "TESTOWNER 40513A",
+   "Owner_City": "SANTA FE",
+   "Owner_Line": "TESTOWNER 016DA6",
+   "Owner_Stat": "NM",
+   "Owner_Zip": "87507",
+   "Parcel_Num": "68901148",
+   "Postal_Zip_5": "87505",
+   "Property_Class": "VAC",
+   "Second_Owner_Name": null,
+   "Site_Address": "3150 TEST ST",
+   "Unit_Number": "NM"
+  },
+  {
+   "Building_Number": "SANTA FE",
+   "OBJECTID": 2,
+   "OwnerName": "TESTOWNER E5E9DE",
+   "Owner_City": "PENA BLANCA",
+   "Owner_Line": "TESTOWNER 963533",
+   "Owner_Stat": "NM",
+   "Owner_Zip": "87041",
+   "Parcel_Num": "64293376",
+   "Postal_Zip_5": "87505",
+   "Property_Class": "VAC",
+   "Second_Owner_Name": null,
+   "Site_Address": "3150 TEST ST",
+   "Unit_Number": "NM"
+  },
+  {
+   "Building_Number": "CERRILLOS                               ",
+   "OBJECTID": 3,
+   "OwnerName": "TESTOWNER 4785E6 LLC",
+   "Owner_City": "SAN FRANCISCO                           ",
+   "Owner_Line": "TESTOWNER FCD9C3",
+   "Owner_Stat": "CA",
+   "Owner_Zip": "94133-4618",
+   "Parcel_Num": "99304606",
+   "Postal_Zip_5": "87010     ",
+   "Property_Class": "VAC",
+   "Second_Owner_Name": null,
+   "Site_Address": "3350 TEST ST",
+   "Unit_Number": "NM"
+  },
+  {
+   "Building_Number": "SANTA FE",
+   "OBJECTID": 4,
+   "OwnerName": "TESTOWNER 6EE7BD",
+   "Owner_City": "SANTA FE                                ",
+   "Owner_Line": "TESTOWNER 83A4D5",
+   "Owner_Stat": "NM",
+   "Owner_Zip": "87506-2210",
+   "Parcel_Num": "910009100",
+   "Postal_Zip_5": "87506",
+   "Property_Class": "SRES",
+   "Second_Owner_Name": null,
+   "Site_Address": "3977 TEST ST",
+   "Unit_Number": "NM"
+  },
+  {
+   "Building_Number": "SANTA FE",
+   "OBJECTID": 5,
+   "OwnerName": "TESTOWNER D41AEE",
+   "Owner_City": "BONITA SPRINGS                          ",
+   "Owner_Line": "TESTOWNER 19904C",
+   "Owner_Stat": "FL",
+   "Owner_Zip": "34134-4916",
+   "Parcel_Num": "940000996",
+   "Postal_Zip_5": "87506",
+   "Property_Class": "VAC",
+   "Second_Owner_Name": null,
+   "Site_Address": "256 TEST ST",
+   "Unit_Number": "NM"
+  },
+  {
+   "Building_Number": "SANTA FE",
+   "OBJECTID": 6,
+   "OwnerName": "TESTOWNER C25795",
+   "Owner_City": "SANTA FE                                ",
+   "Owner_Line": "TESTOWNER 93ABB6",
+   "Owner_Stat": "NM",
+   "Owner_Zip": "87506     ",
+   "Parcel_Num": "960001423",
+   "Postal_Zip_5": "87506",
+   "Property_Class": "VAC",
+   "Second_Owner_Name": null,
+   "Site_Address": "2652 TEST ST",
+   "Unit_Number": "NM"
+  },
+  {
+   "Building_Number": "SANTA FE                                ",
+   "OBJECTID": 7,
+   "OwnerName": "TESTOWNER 758C2A",
+   "Owner_City": "SANTA FE                                ",
+   "Owner_Line": "TESTOWNER 96812C",
+   "Owner_Stat": "NM",
+   "Owner_Zip": "87504-8387",
+   "Parcel_Num": "58000608",
+   "Postal_Zip_5": "87506     ",
+   "Property_Class": "SRES",
+   "Second_Owner_Name": null,
+   "Site_Address": "5752 TEST ST",
+   "Unit_Number": "NM"
+  },
+  {
+   "Building_Number": "SANTA FE                                ",
+   "OBJECTID": 8,
+   "OwnerName": "TESTOWNER 16A743",
+   "Owner_City": "SANTA FE                                ",
+   "Owner_Line": "TESTOWNER A16DE1",
+   "Owner_Stat": "NM",
+   "Owner_Zip": "87506-7923",
+   "Parcel_Num": "58000607",
+   "Postal_Zip_5": "87506     ",
+   "Property_Class": "SRES",
+   "Second_Owner_Name": null,
+   "Site_Address": "7571 TEST ST",
+   "Unit_Number": "NM"
+  },
+  {
+   "Building_Number": "SANTA FE",
+   "OBJECTID": 9,
+   "OwnerName": "TESTOWNER BD8346",
+   "Owner_City": "SANTA FE                                ",
+   "Owner_Line": "TESTOWNER 4996EF",
+   "Owner_Stat": "NM",
+   "Owner_Zip": "87501-2835",
+   "Parcel_Num": "39301529",
+   "Postal_Zip_5": "87506",
+   "Property_Class": "VAC",
+   "Second_Owner_Name": "TESTOWNER D936C6",
+   "Site_Address": "3150 TEST ST",
+   "Unit_Number": "NM"
+  },
+  {
+   "Building_Number": "SANTA FE",
+   "OBJECTID": 10,
+   "OwnerName": "TESTOWNER AE562A",
+   "Owner_City": "SANTA FE                                ",
+   "Owner_Line": "TESTOWNER 470D6D",
+   "Owner_Stat": "NM",
+   "Owner_Zip": "87506-1286",
+   "Parcel_Num": "980000895",
+   "Postal_Zip_5": "87506",
+   "Property_Class": "SRES",
+   "Second_Owner_Name": null,
+   "Site_Address": "7169 TEST ST",
+   "Unit_Number": "NM"
+  },
+  {
+   "Building_Number": "SANTA FE",
+   "OBJECTID": 11,
+   "OwnerName": "TESTOWNER CF2A91",
+   "Owner_City": "ISLE AU HAUT                            ",
+   "Owner_Line": "TESTOWNER 8D7328",
+   "Owner_Stat": "ME",
+   "Owner_Zip": "04645     ",
+   "Parcel_Num": "58900377",
+   "Postal_Zip_5": "87506",
+   "Property_Class": "SRES",
+   "Second_Owner_Name": null,
+   "Site_Address": "5327 TEST ST",
+   "Unit_Number": "NM"
+  },
+  {
+   "Building_Number": "SANTA FE",
+   "OBJECTID": 12,
+   "OwnerName": "TESTOWNER 9B293D",
+   "Owner_City": "SANTA FE                                ",
+   "Owner_Line": "TESTOWNER D598C0",
+   "Owner_Stat": "NM",
+   "Owner_Zip": "87506-2129",
+   "Parcel_Num": "910018338",
+   "Postal_Zip_5": "87506",
+   "Property_Class": "SRES",
+   "Second_Owner_Name": null,
+   "Site_Address": "2885 TEST ST",
+   "Unit_Number": "NM"
+  },
+  {
+   "Building_Number": "SANTA FE                                ",
+   "OBJECTID": 13,
+   "OwnerName": "TESTOWNER 23EA0D",
+   "Owner_City": "SANTA FE                                ",
+   "Owner_Line": "TESTOWNER 4694D3",
+   "Owner_Stat": "NM",
+   "Owner_Zip": "87506     ",
+   "Parcel_Num": "940002507",
+   "Postal_Zip_5": "87506     ",
+   "Property_Class": "SRES",
+   "Second_Owner_Name": null,
+   "Site_Address": "6402 TEST ST",
+   "Unit_Number": "NM"
+  },
+  {
+   "Building_Number": "SANTA FE                                ",
+   "OBJECTID": 14,
+   "OwnerName": "TESTOWNER CB7D1A",
+   "Owner_City": "HARRISON",
+   "Owner_Line": "TESTOWNER 30B1F7",
+   "Owner_Stat": "NY",
+   "Owner_Zip": "10528",
+   "Parcel_Num": "59209605",
+   "Postal_Zip_5": "87506     ",
+   "Property_Class": "SRES",
+   "Second_Owner_Name": null,
+   "Site_Address": "2305 TEST ST",
+   "Unit_Number": "NM"
+  },
+  {
+   "Building_Number": "SANTA FE",
+   "OBJECTID": 15,
+   "OwnerName": "TESTOWNER 23E5DE",
+   "Owner_City": "SANTA FE                                ",
+   "Owner_Line": "TESTOWNER 04050D",
+   "Owner_Stat": "NM",
+   "Owner_Zip": "87506-8351",
+   "Parcel_Num": "58800986",
+   "Postal_Zip_5": "87506",
+   "Property_Class": "SRES",
+   "Second_Owner_Name": null,
+   "Site_Address": "3254 TEST ST",
+   "Unit_Number": "NM"
+  },
+  {
+   "Building_Number": "SANTA FE                                ",
+   "OBJECTID": 16,
+   "OwnerName": "TESTOWNER DA9A84",
+   "Owner_City": "SANTA FE                                ",
+   "Owner_Line": "TESTOWNER 49520D",
+   "Owner_Stat": "NM",
+   "Owner_Zip": "87502-2578",
+   "Parcel_Num": "99312514",
+   "Postal_Zip_5": "87506     ",
+   "Property_Class": null,
+   "Second_Owner_Name": null,
+   "Site_Address": "7109 TEST ST",
+   "Unit_Number": "NM"
+  },
+  {
+   "Building_Number": "SANTA FE                                ",
+   "OBJECTID": 17,
+   "OwnerName": "TESTOWNER 5A422B INC",
+   "Owner_City": "SANTA FE                                ",
+   "Owner_Line": "TESTOWNER 99DB97",
+   "Owner_Stat": "NM",
+   "Owner_Zip": "87507-2910",
+   "Parcel_Num": "99309862",
+   "Postal_Zip_5": "87507     ",
+   "Property_Class": "COMM",
+   "Second_Owner_Name": null,
+   "Site_Address": "7804 TEST ST",
+   "Unit_Number": "NM"
+  },
+  {
+   "Building_Number": "SANTA FE                                ",
+   "OBJECTID": 18,
+   "OwnerName": "TESTOWNER 2F143E LLC",
+   "Owner_City": "ALBUQUERQUE                             ",
+   "Owner_Line": "TESTOWNER 4B85EC",
+   "Owner_Stat": "NM",
+   "Owner_Zip": "87107-7044",
+   "Parcel_Num": "18601517",
+   "Postal_Zip_5": "87507     ",
+   "Property_Class": "COMM",
+   "Second_Owner_Name": null,
+   "Site_Address": "1544 TEST ST",
+   "Unit_Number": "NM"
+  },
+  {
+   "Building_Number": "SANTA FE                                ",
+   "OBJECTID": 19,
+   "OwnerName": "TESTOWNER F8776B",
+   "Owner_City": "SANTA FE                                ",
+   "Owner_Line": "TESTOWNER 39B450",
+   "Owner_Stat": "NM",
+   "Owner_Zip": "87505-0947",
+   "Parcel_Num": "18102176",
+   "Postal_Zip_5": "87507     ",
+   "Property_Class": "LOTR",
+   "Second_Owner_Name": null,
+   "Site_Address": "3192 TEST ST",
+   "Unit_Number": "NM"
+  },
+  {
+   "Building_Number": "SANTA FE                                ",
+   "OBJECTID": 20,
+   "OwnerName": "TESTOWNER EF1F33",
+   "Owner_City": "SANTA FE                                ",
+   "Owner_Line": "TESTOWNER D1E760",
+   "Owner_Stat": "NM",
+   "Owner_Zip": "87502-4231",
+   "Parcel_Num": "18102173",
+   "Postal_Zip_5": "87507     ",
+   "Property_Class": "SRES",
+   "Second_Owner_Name": null,
+   "Site_Address": "3814 TEST ST",
+   "Unit_Number": "NM"
+  },
+  {
+   "Building_Number": "SANTA FE                                ",
+   "OBJECTID": 21,
+   "OwnerName": "TESTOWNER F8E5A1",
+   "Owner_City": "SANTA FE                                ",
+   "Owner_Line": "TESTOWNER D92A49",
+   "Owner_Stat": "NM",
+   "Owner_Zip": "87507-2975",
+   "Parcel_Num": "18102181",
+   "Postal_Zip_5": "87507     ",
+   "Property_Class": "LOTR",
+   "Second_Owner_Name": null,
+   "Site_Address": "8399 TEST ST",
+   "Unit_Number": "NM"
+  },
+  {
+   "Building_Number": "SANTA FE                                ",
+   "OBJECTID": 22,
+   "OwnerName": "TESTOWNER 6A217C",
+   "Owner_City": "FORT LAUDERDALE                         ",
+   "Owner_Line": "TESTOWNER 26FB18",
+   "Owner_Stat": "FL",
+   "Owner_Zip": "33305-1218",
+   "Parcel_Num": "910019941",
+   "Postal_Zip_5": "87507     ",
+   "Property_Class": "CRES",
+   "Second_Owner_Name": null,
+   "Site_Address": "4742 TEST ST",
+   "Unit_Number": "NM"
+  },
+  {
+   "Building_Number": "SANTA FE",
+   "OBJECTID": 23,
+   "OwnerName": "TESTOWNER 0D984F",
+   "Owner_City": "SANTA FE                                ",
+   "Owner_Line": "TESTOWNER 1A06AE",
+   "Owner_Stat": "NM",
+   "Owner_Zip": "87508-1417",
+   "Parcel_Num": "910015251",
+   "Postal_Zip_5": "87508",
+   "Property_Class": "SRES",
+   "Second_Owner_Name": null,
+   "Site_Address": "5453 TEST ST",
+   "Unit_Number": "NM"
+  },
+  {
+   "Building_Number": "SANTA FE",
+   "OBJECTID": 24,
+   "OwnerName": "TESTOWNER BE50ED",
+   "Owner_City": "SANTA FE                                ",
+   "Owner_Line": "TESTOWNER 824569",
+   "Owner_Stat": "NM",
+   "Owner_Zip": "87508-1417",
+   "Parcel_Num": "910015253",
+   "Postal_Zip_5": "87508",
+   "Property_Class": "SRES",
+   "Second_Owner_Name": null,
+   "Site_Address": "5600 TEST ST",
+   "Unit_Number": "NM"
+  },
+  {
+   "Building_Number": "SANTA FE",
+   "OBJECTID": 25,
+   "OwnerName": "TESTOWNER ACDFC5",
+   "Owner_City": "SANTA FE",
+   "Owner_Line": "TESTOWNER C11AA5",
+   "Owner_Stat": "NM",
+   "Owner_Zip": "87508",
+   "Parcel_Num": "910015183",
+   "Postal_Zip_5": "87508",
+   "Property_Class": "SRES",
+   "Second_Owner_Name": null,
+   "Site_Address": "4527 TEST ST",
+   "Unit_Number": "NM"
+  }
+ ],
+ "layer": "https://services7.arcgis.com/p0Gk2nDbPs7KEqSZ/arcgis/rest/services/ParcelsCity_1/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -106.2440748,
+    35.5572433
+   ]
+  },
+  {
+   "centroid": [
+    -106.2410304,
+    35.5568055
+   ]
+  },
+  {
+   "centroid": [
+    -106.1632561,
+    35.4808866
+   ]
+  },
+  {
+   "centroid": [
+    -106.0722653,
+    35.7284988
+   ]
+  },
+  {
+   "centroid": [
+    -106.0423584,
+    35.7116807
+   ]
+  },
+  {
+   "centroid": [
+    -106.0384081,
+    35.7118068
+   ]
+  },
+  {
+   "centroid": [
+    -106.0508409,
+    35.7308854
+   ]
+  },
+  {
+   "centroid": [
+    -106.0480262,
+    35.7311246
+   ]
+  },
+  {
+   "centroid": [
+    -106.0450963,
+    35.7977239
+   ]
+  },
+  {
+   "centroid": [
+    -106.0357385,
+    35.7030531
+   ]
+  },
+  {
+   "centroid": [
+    -106.0322975,
+    35.7066307
+   ]
+  },
+  {
+   "centroid": [
+    -106.0290644,
+    35.71038
+   ]
+  },
+  {
+   "centroid": [
+    -106.0281945,
+    35.7069423
+   ]
+  },
+  {
+   "centroid": [
+    -106.0258065,
+    35.7085632
+   ]
+  },
+  {
+   "centroid": [
+    -106.0244828,
+    35.7033852
+   ]
+  },
+  {
+   "centroid": [
+    -106.0207877,
+    35.6993482
+   ]
+  },
+  {
+   "centroid": [
+    -106.0115327,
+    35.6439438
+   ]
+  },
+  {
+   "centroid": [
+    -106.0097677,
+    35.6446328
+   ]
+  },
+  {
+   "centroid": [
+    -106.0094045,
+    35.6479918
+   ]
+  },
+  {
+   "centroid": [
+    -106.0093389,
+    35.6475998
+   ]
+  },
+  {
+   "centroid": [
+    -106.0088222,
+    35.648546
+   ]
+  },
+  {
+   "centroid": [
+    -106.0087118,
+    35.6426076
+   ]
+  },
+  {
+   "centroid": [
+    -105.9973375,
+    35.6139449
+   ]
+  },
+  {
+   "centroid": [
+    -105.9971692,
+    35.6139527
+   ]
+  },
+  {
+   "centroid": [
+    -105.9970886,
+    35.6124509
+   ]
+  }
+ ],
+ "where": "(Parcel_Num IS NOT NULL AND OwnerName > ' ') AND (1=1)"
+}

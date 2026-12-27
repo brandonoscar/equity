@@ -117,9 +117,16 @@ class RecorderWorksConfig:
 def load_config(d: Mapping[str, Any]) -> RecorderWorksConfig:
     where = f"config/recorders/{d['source_id']}.yaml"
     codes = code_specs(d["codes"], "grantors", "grantees", where)
-    names = [s.name for s in codes.values()]
-    if None in names or len(set(names)) != len(names):
-        raise ValueError(f"{where}: every code needs its own type name")
+    # A result row shows only the type name, so codes may share a name only when they map
+    # alike (a county can list one name, such as DEED, under two codes).
+    by_name: dict[str | None, set[tuple[str, str, str]]] = {}
+    for s in codes.values():
+        by_name.setdefault(s.name, set()).add(s.mapping)
+    if None in by_name or any(len(m) > 1 for m in by_name.values()):
+        raise ValueError(
+            f"{where}: every code needs its own type name, or the same mapping as the codes"
+            " sharing it"
+        )
     interval = float(d["min_interval_s"])
     if interval < 2.0:
         raise ValueError(f"{where}: min_interval_s must be at least 2 s")

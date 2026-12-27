@@ -1,0 +1,46 @@
+source_id: va.mecklenburg.parcels
+state: VA
+# Mecklenburg County (VA) tax parcels joined to the Commissioner of the Revenue / Real Estate
+# Assessor's record, published by the Southside Planning District Commission (SPDC, a regional
+# planning district commission of local governments) in its ArcGIS Online organization
+# (urlKey spdc; item d8d0c2e203f340158fa46da13be5d5c1 'GIS_TaxParcel_MECKCOR', snippet
+# 'Mecklenburg County Tax Parcels'; service MeckParcels_TammyTest20221101 layer 0 'Parcels';
+# 34,461 rows on 2026-12-22, data last edited 2026-12-22). It is the 'Tax Parcels' layer of the
+# County's public GIS viewer (meck.southsidegis.org, linked from mecklenburgva.com), whose
+# splash says 'Ownership and Assessed Values updated every Monday.' Owner (AccountName),
+# owner mailing address, situs, current land and total assessment with AssessmentYear, state
+# class, zoning. PRN (property record number, '14383') is filled and distinct on every sampled
+# row; AccountName is blank on 7 rows. SitusAddressStreet is blank on 14,286 rows (parcels
+# without a 911 address). CareOf, BusinessName, legal description and Grantor are not mapped.
+# Deed / InstrumentNumber ('DEED B&P-425-662', 'WF-24-402' will file, 'LR-17-3577') mix deeds
+# with wills and plats and have no document-type code, and TransferDate holds a year-9999
+# placeholder, so no instrument is written.
+layer_url: https://services.arcgis.com/O8ZpeBC0xLM5nL34/arcgis/rest/services/MeckParcels_TammyTest20221101/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "117"}
+fields:
+  parcel_id: PRN         # '14383'
+  owner1: AccountName    # 'LAST FIRST M,  '
+  mail_line1: MailingAddress1
+  mail_line2: MailingAddress2
+  mail_city: MailingCity
+  mail_state: MailingState
+  mail_zip: MailingZip
+  situs_line1: {join: [SitusAddressNumber, SitusAddressStreet]}
+  situs_state: {const: VA}
+  land_use_desc: StateClass   # 'SINGLE FAMILY RESIDENCE (SUBURBAN)'
+  zoning: ZoningCode
+  land_value: CrtLand
+  total_value: CrtTotal
+  tax_year: AssessmentYear    # 2026 on every row but 7 (blank)
+extra_pii: [SitusAddressNumber, SitusAddressStreet, CareOf, BusinessName, Grantor, Legal1, Legal2]
+value_basis: "CrtLand / CrtTotal = the current real estate assessment of land and the parcel total (CrtTotal = CrtLand + CrtMainStructures + CrtOtherStructures on all 2,000 sampled rows; Virginia assesses real estate at 100% of fair market value, Va. Code 58.1-3201); CrtTotal is above 0 on 34,079 rows. tax_year = AssessmentYear as published (2026). CrtLandUse (land-use value) is 0 on every sampled row and is not mapped; the previous assessment (Pre*) and the structure parts are not mapped. No homestead flag in the layer."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=d8d0c2e203f340158fa46da13be5d5c1
+  summary: "Southside Planning District Commission ArcGIS Online organization (spdc), public hosted feature service, no login, token or fee; item licenseInfo, description and accessInformation empty (read 2026-12-22); none of the organization's parcel items states a licence. The County viewer's splash (meck.southsidegis.org) carries only an accuracy and liability disclaimer: 'THE INFORMATION CONTAINED ON THIS SITE IS NOT TO BE CONSTRUED OR USED AS A \"LEGAL DESCRIPTION\". MAP INFORMATION IS BELIEVED TO BE ACCURATE BUT ACCURACY IS NOT GUARANTEED.' and 'MECKLENBURG COUNTY SHALL NOT BE LIABLE FOR ANY SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES ... RESULTING FROM THE USE OR MISUSE OF THE INFORMATION'; no ban on reproduction, redistribution, commercial or automated use. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

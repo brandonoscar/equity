@@ -1,0 +1,31 @@
+source_id: pa.fayette.last_sale
+state: PA
+county_fips: "42051"
+# Fayette County PA parcel layer (the layer pa.fayette.parcels reads; 77,806 rows, 77,806 with
+# SALEDATE on 2026-12-23): each parcel's latest sale as the layer carries it. SALEDATE is YYYY-
+# MMDD text (2068-0101 is a placeholder, not read); BOOK is the deed reference. No seller or
+# buyer is published. One DEED instrument per parcel and sale date, no parties, the price as
+# consideration (0 or blank = none), linked to 42051-<taxidnum>: the pa.fayette.parcels key. Read
+# whole in one pass.
+api: arcgis
+layer_url: https://services5.arcgis.com/n3KaqXoFYDuIhfyz/arcgis/rest/services/Fayette_County_Parcels/FeatureServer/0
+where: "SALEDATE >= '1901' AND SALEDATE < '2068'"
+order_by: [FID]
+select: [FID, taxidnum, SALEDATE, PRICE, BOOK]
+date_field: SALEDATE
+date_is_text: true
+rewrite:
+  SALEDATE: {pattern: '^(\d{4})-(\d\d)(\d\d)$', replace: '\1-\2-\3'}
+single_partition: true
+uid: [taxidnum, SALEDATE]
+doc_type: DEED
+doc_type_raw: Fayette County PA assessor last sale
+consideration: PRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: taxidnum, county_fips: "42051"}   # = pa.fayette.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=460d482b135e456086575f4b1bae66db
+  summary: "ArcGIS Online item 'Fayette County Parcels' owned by PA_AgMaps_Admin (Pennsylvania Department of Agriculture AgMaps), public hosted feature service, no login, token or fee; 77,806 rows, created 2023-09-14. Item description: 'Downloaded directly from Fayette County's open source GIS server' (the county's public GeoServer WFS, which the ArcGIS adapter cannot read). No licenseInfo or use restriction on the item (read 2026-12-18). A state agency's public copy of the county's own open data, not a private republication. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

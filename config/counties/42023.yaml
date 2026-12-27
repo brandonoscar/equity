@@ -1,0 +1,37 @@
+source_id: pa.cameron.parcels
+state: PA
+# Cameron County (PA) parcels joined to the county's assessment file, ArcGIS Online item
+# 'Parcels (September 2025)' on the county's own organization (owner camoes2_cameroncounty;
+# snippet 'Parcels for Cameron County (September, 2025)'). 5,425 rows on 2026-12-22; OwnerName1
+# empty on 95: owner names, owner mailing address, property address, assessed land,
+# improvement and total values. A September 2025 snapshot.
+layer_url: https://services5.arcgis.com/NN66N9nlzcCXJ9he/arcgis/rest/services/Parcels_(September_2025)/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "023"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PIN           # '7-49-0-101-000-000'
+  owner1: OwnerName1
+  owner2: OwnerName2
+  mail_line1: OwnerAddr1   # a 'C/O ...' line on 668 rows, with the street in OwnerAddr2
+  mail_line2: OwnerAddr2   # (OwnerAddr3 not mapped)
+  mail_city: OwnerCity
+  mail_state: OwnerSt
+  mail_zip: OwnerZip1
+  situs_line1: [SitusSt, SitusDir, SitusDesc1]   # house number (blank on 870 rows with a
+                                                 # street), direction, street
+  situs_state: {const: PA}
+  land_value: CurLandVal
+  bldg_value: CurImprVal
+  assessed_value: CurTotlVal
+  land_use_code: LandUseCod   # 'R', 'V', 'C', ...
+value_basis: "CurLandVal / CurImprVal / CurTotlVal = the county's current assessed land, improvement and total values (Pennsylvania county assessed values on the county's base year, not market value); 0 or null CurTotlVal on 308 rows (kept as published). No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (a September 2025 snapshot), not a guessed roll year. HomeFarmSt ('H', 'F' or blank) is not mapped as homestead: the layer publishes no code table. The sale fields (SaleAmt, SaleMo/SaleDa/Saleyr, RecInstNo, Grantor, DeedBook/DeedPage) and the Billing* columns ('0' on most rows) are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=8b5ec8a907c94811ad781a33c14f3428
+  summary: "ArcGIS Online item 'Parcels (September 2025)' (owner camoes2_cameroncounty, Cameron County's organization, which also publishes the county boundary, municipal boundaries and road centerlines), public hosted feature service, no login, token or fee. The item's description, licenseInfo and accessInformation are empty and the service and layer have no copyright text (read 2026-12-22): no resale, redistribution or mailing-list clause. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

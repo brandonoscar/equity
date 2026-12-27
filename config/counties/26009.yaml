@@ -1,0 +1,38 @@
+source_id: mi.antrim.parcels
+state: MI
+# Antrim County (MI) parcel layer, 'Parcel layer of Antrim County' behind the County's 'Antrim
+# County Mapping & Search' app (ArcGIS Online item AllParcels_shp, owner westonjantrim, in the
+# county org; 37,568 rows on 2026-12-18, data last edited 2026-12-09; PARCEL_NO on 37,541, owner
+# on 37,471, SEV above 0 on 35,969): owner(s), owner mailing address, property city / ZIP, class,
+# SEV, taxable value, principal residence exemption percent.
+# The situs house number (P_ADDRESS) and street (P_STREET) are separate fields. P_ADDRESS is 0 on
+# 16,814 rows (16,807 of them with no street either), and a list join would keep that '0' as a
+# street line, so no situs street line is mapped; situs city / state / ZIP are.
+layer_url: https://services6.arcgis.com/ZcCP0G3kEnUDVego/arcgis/rest/services/AllParcels_shp/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "009"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PARCEL_NO   # '05-01-200-003-00'
+  owner1: OWNER_NAME
+  owner2: OWNER_NAM2
+  mail_line1: O_ADDRESS
+  mail_city: O_CITY
+  mail_state: O_STATE
+  mail_zip: O_ZIP
+  situs_city: P_CITY
+  situs_state: P_STATE
+  situs_zip: P_ZIP
+  land_use_code: CLASS
+  assessed_value: SEV
+  homestead: PERCENT_
+value_basis: "SEV = state equalized value (Michigan: 50% of true cash value, MCL 211.27a); TAXVAL (taxable value, capped under Proposal A) is not mapped. PERCENT_ = principal residence / qualified agricultural exemption percent (PRE_QAG 'H' = homestead), mapped as homestead (> 0). The layer has no roll-year field, so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. Lake frontage, school district and phone/ESN codes are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=b3e34a6fd48242078012f37d2def08ea
+  summary: "Antrim County ArcGIS Online org (items by westonjantrim and scottjantrim: Antrim County GIS, Antrim County Mapping & Search, Antrim County Parcel Search, county imagery) item 'AllParcels_shp', public hosted feature service, no login, token or fee. Snippet: 'Parcel layer of Antrim County. The parcel lines are for reference only. They don't represent survey lines.' licenseInfo (read 2026-12-18): 'The computerized version of the tax parcel map seen here has NOT been VERIFIED as being correct and accurate ... This parcel information is included for general reference purposes only and should only be use to identify the general vicinity of a particular piece of property' (an accuracy disclaimer; no resale, redistribution or automated-access clause). services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

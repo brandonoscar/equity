@@ -1,0 +1,25 @@
+{
+ "rows": [
+  {
+   "balance_remaining": "$2,003.61",
+   "claim_deadline": null,
+   "former_owner": "TESTOWNER 6A5D9D",
+   "index_no": "2023-47",
+   "residential": "YES",
+   "surplus": "$3,005.41",
+   "tax_map_no": "137.2-3-3",
+   "updated_on": "2026-12-09"
+  },
+  {
+   "balance_remaining": "$10,589.00",
+   "claim_deadline": null,
+   "former_owner": "TESTOWNER 0D6949",
+   "index_no": "2024-22",
+   "residential": "YES",
+   "surplus": "$11,294.00",
+   "tax_map_no": "98.72-1-8",
+   "updated_on": "2026-12-09"
+  }
+ ],
+ "url": "https://www.franklincountyny.gov/departments/finance/treasurer/tax_foreclosure.php"
+}

@@ -1,0 +1,44 @@
+source_id: tn.montgomery.parcels
+state: TN
+# Montgomery County (TN) GIS public MapServer 'Parcels', layer 0 'Parcels, Parcel Numbers,
+# Acreages, and Lot Numbers' (99,962 rows on 2026-12-22; Owner1 filled on 99,945, MailingAddress
+# on 99,940, Owner2 on 49,140; RecordYear 2027 on every row with a roll record): county CAMA
+# owner and co-owner, owner mailing address, property address and city, appraised and assessed
+# values, deed book/page, year built. Montgomery is not in the Comptroller's statewide layers
+# (tn.statewide.parcels, tn.owners.parcels), so this is the only Montgomery source.
+# A parcel with several building cards appears once per card (TotalCards / BldgCardNo); the
+# adapter keeps the lowest OBJECTID row.
+layer_url: https://gis.montgomerytn.gov/gisserver/rest/services/Parcels/MapServer/0
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "125"}
+fields:
+  parcel_id: GISLINK     # same key form as the Comptroller's statewide layers, '063005E A 00100'
+  owner1: Owner1
+  owner2: Owner2
+  mail_line1: MailingAddress
+  mail_city: MailCity
+  mail_state: MailState
+  mail_zip: MailZip
+  situs_line1: PropertyAddress
+  situs_city: PropertyCity
+  situs_state: {const: TN}
+  land_use_desc: LandUseDesc   # 'COMMERCIAL', 'FEDERAL EXEMPT' ...
+  zoning: Zoning
+  land_value: MktLandValue
+  bldg_value: TotalImprovementValue
+  total_value: AppraisedValue
+  assessed_value: AssessedValue
+  tax_year: {as_retrieved: true}   # RecordYear reads 2027 in December 2026: values as observed on retrieval
+  deed_book: DeedBook
+  deed_page: DeedPage
+  year_built: YearBuilt  # 0 on vacant parcels (read as no year)
+value_basis: "MktLandValue / TotalImprovementValue / AppraisedValue = assessor appraised (market) land, total improvement and total value, published as text ('$342,100'; land 116,000 + improvements 226,100 = 342,100 on sampled rows); AssessedValue = assessed value (AssessmentPercent of appraised: 40% commercial, 25% residential in Tennessee, e.g. 342,100 -> 136,840). RecordYear is 2027 on every row with a roll record when read on 2026-12-22, ahead of the current tax year, and the layer does not say which assessment date the values belong to, so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date, not assigned to a guessed roll year. MktAppraisedValue, AgUseValue (greenbelt use value), BuildingValue and MiscImprovementValue are not mapped. DeedBook / DeedPage have no recording date in the layer that is tied to them, so no instrument is written; SalesDate, InstrumentNumber / InstrumentType, Grantor / Grantee and the sale prices are not mapped. LivingArea is 0 on vacant parcels (a placeholder) and is not mapped. No exemption field, so homestead is not mapped."
+terms:
+  url: https://gis.montgomerytn.gov/gisserver/rest/services/Parcels/MapServer
+  summary: "Montgomery County (TN) Government's own public ArcGIS Server (gis.montgomerytn.gov, linked from the Clarksville-Montgomery County Regional Planning Commission's ArcGIS Online item 'Parcels Parcel Numbers Acreages and Lot Numbers'), no login, token or fee. Service description, copyrightText and layer description are empty: no licence, use-constraint, redistribution or disclaimer text (read 2026-12-22); none found on montgomerytn.gov. gis.montgomerytn.gov/robots.txt holds only Cloudflare content-signal comments and no Disallow rule; montgomerytn.gov/robots.txt is 'Disallow:' (empty). The county's other parcel service (gis.mcgtn.org) requires a token and is not used."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

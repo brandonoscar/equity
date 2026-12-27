@@ -1,0 +1,483 @@
+{
+ "attributes": [
+  {
+   "ASSESSVAL": 182730,
+   "BLDGVAL": 122020,
+   "FID": 10740,
+   "LANDUSE": "SFR",
+   "LANDVAL": 280600,
+   "PRIMACCNUM": "R375668",
+   "PROP_CODE": "101",
+   "SITEADDR": "TESTOWNER A14265",
+   "SITECITY": "BEAVERTON",
+   "SITEZIP": "97078",
+   "TOTALVAL": 402620
+  },
+  {
+   "ASSESSVAL": 375590,
+   "BLDGVAL": 342910,
+   "FID": 10741,
+   "LANDUSE": "SFR",
+   "LANDVAL": 327260,
+   "PRIMACCNUM": "R2208676",
+   "PROP_CODE": "101",
+   "SITEADDR": "TESTOWNER A83148",
+   "SITECITY": "TIGARD",
+   "SITEZIP": "97224",
+   "TOTALVAL": 670170
+  },
+  {
+   "ASSESSVAL": 1999240,
+   "BLDGVAL": 1753350,
+   "FID": 10752,
+   "LANDUSE": "COM",
+   "LANDVAL": 819270,
+   "PRIMACCNUM": "R462216",
+   "PROP_CODE": "221",
+   "SITEADDR": "TESTOWNER 155A3B",
+   "SITECITY": "PORTLAND",
+   "SITEZIP": "97223",
+   "TOTALVAL": 2572620
+  },
+  {
+   "ASSESSVAL": 202210,
+   "BLDGVAL": 220240,
+   "FID": 10764,
+   "LANDUSE": "SFR",
+   "LANDVAL": 270250,
+   "PRIMACCNUM": "R708862",
+   "PROP_CODE": "101",
+   "SITEADDR": "TESTOWNER CAE71F",
+   "SITECITY": "HILLSBORO",
+   "SITEZIP": "97124",
+   "TOTALVAL": 490490
+  },
+  {
+   "ASSESSVAL": 346250,
+   "BLDGVAL": 0,
+   "FID": 10765,
+   "LANDUSE": "COM",
+   "LANDVAL": 612560,
+   "PRIMACCNUM": "R994302",
+   "PROP_CODE": "230",
+   "SITEADDR": "TESTOWNER FDA043",
+   "SITECITY": "BEAVERTON",
+   "SITEZIP": "97005",
+   "TOTALVAL": 612560
+  },
+  {
+   "ASSESSVAL": 3745430,
+   "BLDGVAL": 4027380,
+   "FID": 10766,
+   "LANDUSE": "COM",
+   "LANDVAL": 2758950,
+   "PRIMACCNUM": "R205414",
+   "PROP_CODE": "231",
+   "SITEADDR": "TESTOWNER FDA043",
+   "SITECITY": "BEAVERTON",
+   "SITEZIP": "97005",
+   "TOTALVAL": 6786330
+  },
+  {
+   "ASSESSVAL": 1911920,
+   "BLDGVAL": 1885070,
+   "FID": 10772,
+   "LANDUSE": "COM",
+   "LANDVAL": 710800,
+   "PRIMACCNUM": "R1232197",
+   "PROP_CODE": "221",
+   "SITEADDR": "TESTOWNER 4CF427",
+   "SITECITY": "PORTLAND",
+   "SITEZIP": "97223",
+   "TOTALVAL": 2595870
+  },
+  {
+   "ASSESSVAL": 1217840,
+   "BLDGVAL": 1561920,
+   "FID": 10776,
+   "LANDUSE": "COM",
+   "LANDVAL": 773840,
+   "PRIMACCNUM": "R1410379",
+   "PROP_CODE": "231",
+   "SITEADDR": "TESTOWNER D36AB8",
+   "SITECITY": "TUALATIN",
+   "SITEZIP": "97062",
+   "TOTALVAL": 2335760
+  },
+  {
+   "ASSESSVAL": 0,
+   "BLDGVAL": 388170,
+   "FID": 10780,
+   "LANDUSE": "PUB",
+   "LANDVAL": 399830,
+   "PRIMACCNUM": "R708817",
+   "PROP_CODE": "981",
+   "SITEADDR": "TESTOWNER 94BF06",
+   "SITECITY": "HILLSBORO",
+   "SITEZIP": "97124",
+   "TOTALVAL": 788000
+  },
+  {
+   "ASSESSVAL": 2104600,
+   "BLDGVAL": 2698900,
+   "FID": 10781,
+   "LANDUSE": "COM",
+   "LANDVAL": 1195750,
+   "PRIMACCNUM": "R2212723",
+   "PROP_CODE": "231",
+   "SITEADDR": "TESTOWNER 9C8C84",
+   "SITECITY": "WILSONVILLE",
+   "SITEZIP": "97070",
+   "TOTALVAL": 3894650
+  },
+  {
+   "ASSESSVAL": 385410,
+   "BLDGVAL": 377020,
+   "FID": 10786,
+   "LANDUSE": "SFR",
+   "LANDVAL": 254520,
+   "PRIMACCNUM": "R463545",
+   "PROP_CODE": "101",
+   "SITEADDR": "TESTOWNER 629254",
+   "SITECITY": "PORTLAND",
+   "SITEZIP": "97223",
+   "TOTALVAL": 631540
+  },
+  {
+   "ASSESSVAL": 2426620,
+   "BLDGVAL": 4376830,
+   "FID": 10800,
+   "LANDUSE": "MFR",
+   "LANDVAL": 884500,
+   "PRIMACCNUM": "R501996",
+   "PROP_CODE": "701",
+   "SITEADDR": "TESTOWNER C49B37",
+   "SITECITY": "TIGARD",
+   "SITEZIP": "97224",
+   "TOTALVAL": 5261330
+  },
+  {
+   "ASSESSVAL": 320630,
+   "BLDGVAL": 260880,
+   "FID": 10802,
+   "LANDUSE": "SFR",
+   "LANDVAL": 381980,
+   "PRIMACCNUM": "R2115320",
+   "PROP_CODE": "101",
+   "SITEADDR": "TESTOWNER 83AD0D",
+   "SITECITY": "PORTLAND",
+   "SITEZIP": "97229",
+   "TOTALVAL": 642860
+  },
+  {
+   "ASSESSVAL": 128040,
+   "BLDGVAL": 258990,
+   "FID": 10808,
+   "LANDUSE": "MFR",
+   "LANDVAL": 0,
+   "PRIMACCNUM": "R1247207",
+   "PROP_CODE": "102",
+   "SITEADDR": "TESTOWNER 806DD2",
+   "SITECITY": "BEAVERTON",
+   "SITEZIP": "97008",
+   "TOTALVAL": 258990
+  },
+  {
+   "ASSESSVAL": 891960,
+   "BLDGVAL": 1743530,
+   "FID": 10812,
+   "LANDUSE": "COM",
+   "LANDVAL": 206030,
+   "PRIMACCNUM": "R555303",
+   "PROP_CODE": "221",
+   "SITEADDR": "TESTOWNER 99ADF1",
+   "SITECITY": "SHERWOOD",
+   "SITEZIP": "97140",
+   "TOTALVAL": 1949560
+  },
+  {
+   "ASSESSVAL": 1222880,
+   "BLDGVAL": 1032310,
+   "FID": 10822,
+   "LANDUSE": "COM",
+   "LANDVAL": 617030,
+   "PRIMACCNUM": "R116494",
+   "PROP_CODE": "221",
+   "SITEADDR": "TESTOWNER EEB904",
+   "SITECITY": "BEAVERTON",
+   "SITEZIP": "97005",
+   "TOTALVAL": 1649340
+  },
+  {
+   "ASSESSVAL": 141980,
+   "BLDGVAL": 434990,
+   "FID": 10830,
+   "LANDUSE": "COM",
+   "LANDVAL": 94740,
+   "PRIMACCNUM": "R450176",
+   "PROP_CODE": "221",
+   "SITEADDR": "TESTOWNER 1C6238",
+   "SITECITY": "GASTON",
+   "SITEZIP": "97119",
+   "TOTALVAL": 529730
+  },
+  {
+   "ASSESSVAL": 918340,
+   "BLDGVAL": 1762810,
+   "FID": 10831,
+   "LANDUSE": "COM",
+   "LANDVAL": 760940,
+   "PRIMACCNUM": "R635931",
+   "PROP_CODE": "221",
+   "SITEADDR": "TESTOWNER 725D2F",
+   "SITECITY": "PORTLAND",
+   "SITEZIP": "97229",
+   "TOTALVAL": 2523750
+  },
+  {
+   "ASSESSVAL": 1158900,
+   "BLDGVAL": 956210,
+   "FID": 10833,
+   "LANDUSE": "COM",
+   "LANDVAL": 672920,
+   "PRIMACCNUM": "R2078809",
+   "PROP_CODE": "221",
+   "SITEADDR": "TESTOWNER A42B70",
+   "SITECITY": "PORTLAND",
+   "SITEZIP": "97223",
+   "TOTALVAL": 1629130
+  },
+  {
+   "ASSESSVAL": 9900,
+   "BLDGVAL": 0,
+   "FID": 10835,
+   "LANDUSE": "VAC",
+   "LANDVAL": 12750,
+   "PRIMACCNUM": "R2202020",
+   "PROP_CODE": "100",
+   "SITEADDR": " ",
+   "SITECITY": "PORTLAND",
+   "SITEZIP": "97223",
+   "TOTALVAL": 12750
+  },
+  {
+   "ASSESSVAL": 72820,
+   "BLDGVAL": 9550,
+   "FID": 10836,
+   "LANDUSE": "VAC",
+   "LANDVAL": 316210,
+   "PRIMACCNUM": "R278327",
+   "PROP_CODE": "100",
+   "SITEADDR": " ",
+   "SITECITY": "PORTLAND",
+   "SITEZIP": "97223",
+   "TOTALVAL": 325760
+  },
+  {
+   "ASSESSVAL": 474170,
+   "BLDGVAL": 304190,
+   "FID": 10837,
+   "LANDUSE": "SFR",
+   "LANDVAL": 361550,
+   "PRIMACCNUM": "R278336",
+   "PROP_CODE": "101",
+   "SITEADDR": "TESTOWNER 8EC72E",
+   "SITECITY": "PORTLAND",
+   "SITEZIP": "97223",
+   "TOTALVAL": 665740
+  },
+  {
+   "ASSESSVAL": 1001090,
+   "BLDGVAL": 1211160,
+   "FID": 10842,
+   "LANDUSE": "COM",
+   "LANDVAL": 761730,
+   "PRIMACCNUM": "R638652",
+   "PROP_CODE": "221",
+   "SITEADDR": "TESTOWNER B9E59A",
+   "SITECITY": "PORTLAND",
+   "SITEZIP": "97229",
+   "TOTALVAL": 1972890
+  },
+  {
+   "ASSESSVAL": 325230,
+   "BLDGVAL": 195090,
+   "FID": 10843,
+   "LANDUSE": "SFR",
+   "LANDVAL": 472580,
+   "PRIMACCNUM": "R646938",
+   "PROP_CODE": "101",
+   "SITEADDR": "TESTOWNER 00A4F7",
+   "SITECITY": "PORTLAND",
+   "SITEZIP": "97229",
+   "TOTALVAL": 667670
+  },
+  {
+   "ASSESSVAL": 298660,
+   "BLDGVAL": 114470,
+   "FID": 10845,
+   "LANDUSE": "SFR",
+   "LANDVAL": 380560,
+   "PRIMACCNUM": "R646929",
+   "PROP_CODE": "101",
+   "SITEADDR": "TESTOWNER CBB6BF",
+   "SITECITY": "PORTLAND",
+   "SITEZIP": "97229",
+   "TOTALVAL": 495030
+  }
+ ],
+ "layer": "https://services2.arcgis.com/McQ0OlIABe29rJJy/arcgis/rest/services/Taxlots_(Public)/FeatureServer/3",
+ "shapes": [
+  {
+   "centroid": [
+    -122.871055,
+    45.476696
+   ]
+  },
+  {
+   "centroid": [
+    -122.8499249,
+    45.4180116
+   ]
+  },
+  {
+   "centroid": [
+    -122.7694555,
+    45.4273826
+   ]
+  },
+  {
+   "centroid": [
+    -122.9734955,
+    45.5235726
+   ]
+  },
+  {
+   "centroid": [
+    -122.7796289,
+    45.477044
+   ]
+  },
+  {
+   "centroid": [
+    -122.7795766,
+    45.4759823
+   ]
+  },
+  {
+   "centroid": [
+    -122.7847819,
+    45.4477616
+   ]
+  },
+  {
+   "centroid": [
+    -122.7792263,
+    45.388652
+   ]
+  },
+  {
+   "centroid": [
+    -122.9731291,
+    45.5227517
+   ]
+  },
+  {
+   "centroid": [
+    -122.7760545,
+    45.3358961
+   ]
+  },
+  {
+   "centroid": [
+    -122.781506,
+    45.4280652
+   ]
+  },
+  {
+   "centroid": [
+    -122.7821252,
+    45.4180767
+   ]
+  },
+  {
+   "centroid": [
+    -122.8117762,
+    45.5273465
+   ]
+  },
+  {
+   "centroid": [
+    -122.7819881,
+    45.4700379
+   ]
+  },
+  {
+   "centroid": [
+    -122.8410081,
+    45.3561794
+   ]
+  },
+  {
+   "centroid": [
+    -122.8012303,
+    45.4876495
+   ]
+  },
+  {
+   "centroid": [
+    -123.140613,
+    45.4384241
+   ]
+  },
+  {
+   "centroid": [
+    -122.8133174,
+    45.5269907
+   ]
+  },
+  {
+   "centroid": [
+    -122.7838085,
+    45.423882
+   ]
+  },
+  {
+   "centroid": [
+    -122.7526759,
+    45.4448136
+   ]
+  },
+  {
+   "centroid": [
+    -122.7523147,
+    45.4446641
+   ]
+  },
+  {
+   "centroid": [
+    -122.7519436,
+    45.4446641
+   ]
+  },
+  {
+   "centroid": [
+    -122.804426,
+    45.5267618
+   ]
+  },
+  {
+   "centroid": [
+    -122.7844181,
+    45.5257865
+   ]
+  },
+  {
+   "centroid": [
+    -122.7848204,
+    45.5257478
+   ]
+  }
+ ],
+ "where": "(COUNTY = 'W' AND PRIMACCNUM <> ' ') AND (1=1)"
+}

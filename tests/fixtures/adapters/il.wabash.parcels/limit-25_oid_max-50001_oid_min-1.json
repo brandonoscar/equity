@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "OBJECTID_1": 1,
+   "class": 21,
+   "mailto_address1": "5452 TEST ST",
+   "mailto_address2": null,
+   "mailto_csz": "MIDLAND TX 79705",
+   "owner1_name": "TESTOWNER 255F37",
+   "owner2_name": null,
+   "parcel_number": "12-13-300-001",
+   "site_address": null
+  },
+  {
+   "OBJECTID_1": 2,
+   "class": 21,
+   "mailto_address1": "6163 TEST ST",
+   "mailto_address2": "2048 TEST ST",
+   "mailto_csz": "MOUNT CARMEL IL 628634642",
+   "owner1_name": "TESTOWNER 2B3ACD",
+   "owner2_name": null,
+   "parcel_number": "13-04-200-003",
+   "site_address": null
+  },
+  {
+   "OBJECTID_1": 3,
+   "class": 90,
+   "mailto_address1": "514 TEST ST",
+   "mailto_address2": null,
+   "mailto_csz": "MOUNT CARMEL IL 62863",
+   "owner1_name": "TESTOWNER 011552",
+   "owner2_name": null,
+   "parcel_number": "11-30-400-005-06",
+   "site_address": null
+  },
+  {
+   "OBJECTID_1": 4,
+   "class": 30,
+   "mailto_address1": "5880 TEST ST",
+   "mailto_address2": "4976 TEST ST",
+   "mailto_csz": "BOLIVAR MO 656130376",
+   "owner1_name": "TESTOWNER 44C63F",
+   "owner2_name": null,
+   "parcel_number": "11-20-107-005",
+   "site_address": null
+  },
+  {
+   "OBJECTID_1": 5,
+   "class": 40,
+   "mailto_address1": "1820 TEST ST",
+   "mailto_address2": "7983 TEST ST",
+   "mailto_csz": "BOONVILLE IN 476012019",
+   "owner1_name": "TESTOWNER 355215",
+   "owner2_name": "TESTOWNER 56950D",
+   "parcel_number": "11-21-104-012",
+   "site_address": "4238 TEST ST"
+  },
+  {
+   "OBJECTID_1": 6,
+   "class": 40,
+   "mailto_address1": "6579 TEST ST",
+   "mailto_address2": "6858 TEST ST",
+   "mailto_csz": "MOUNT CARMEL IL 628631907",
+   "owner1_name": "TESTOWNER 5282AB",
+   "owner2_name": null,
+   "parcel_number": "11-21-104-005",
+   "site_address": "8002 TEST ST"
+  },
+  {
+   "OBJECTID_1": 7,
+   "class": 40,
+   "mailto_address1": "8850 TEST ST",
+   "mailto_address2": "2795 TEST ST",
+   "mailto_csz": "MOUNT CARMEL IL 628632735",
+   "owner1_name": "TESTOWNER BA53F2",
+   "owner2_name": null,
+   "parcel_number": "11-18-200-006",
+   "site_address": "2550 TEST ST"
+  },
+  {
+   "OBJECTID_1": 8,
+   "class": 90,
+   "mailto_address1": "1534 TEST ST",
+   "mailto_address2": null,
+   "mailto_csz": "MOUNT CARMEL IL 628631458",
+   "owner1_name": "TESTOWNER 7A0B56",
+   "owner2_name": null,
+   "parcel_number": "11-18-202-021",
+   "site_address": null
+  },
+  {
+   "OBJECTID_1": 9,
+   "class": 40,
+   "mailto_address1": "1501 TEST ST",
+   "mailto_address2": "4800 TEST ST",
+   "mailto_csz": "NEW ALBANY IN 47150",
+   "owner1_name": "TESTOWNER F1FF52",
+   "owner2_name": null,
+   "parcel_number": "11-17-109-017",
+   "site_address": "4825 TEST ST"
+  },
+  {
+   "OBJECTID_1": 10,
+   "class": 40,
+   "mailto_address1": "8911 TEST ST",
+   "mailto_address2": "5006 TEST ST",
+   "mailto_csz": "MOUNT CARMEL IL 628632734",
+   "owner1_name": "TESTOWNER FFB242",
+   "owner2_name": null,
+   "parcel_number": "11-18-200-005",
+   "site_address": "7919 TEST ST"
+  },
+  {
+   "OBJECTID_1": 11,
+   "class": 40,
+   "mailto_address1": "8009 TEST ST",
+   "mailto_address2": "4802 TEST ST",
+   "mailto_csz": "MOUNT CARMEL IL 628632835",
+   "owner1_name": "TESTOWNER 66C2A8",
+   "owner2_name": null,
+   "parcel_number": "11-17-109-011",
+   "site_address": "4310 TEST ST"
+  },
+  {
+   "OBJECTID_1": 12,
+   "class": 40,
+   "mailto_address1": "4310 TEST ST",
+   "mailto_address2": "3295 TEST ST",
+   "mailto_csz": "MOUNT CARMEL IL 628631000",
+   "owner1_name": "TESTOWNER 45E497",
+   "owner2_name": null,
+   "parcel_number": "11-17-113-004",
+   "site_address": "2635 TEST ST"
+  },
+  {
+   "OBJECTID_1": 13,
+   "class": 21,
+   "mailto_address1": "8702 TEST ST",
+   "mailto_address2": "402 TEST ST",
+   "mailto_csz": "MOUNT CARMEL IL 628630062",
+   "owner1_name": "TESTOWNER 0D2EA3",
+   "owner2_name": null,
+   "parcel_number": "11-18-100-006",
+   "site_address": null
+  },
+  {
+   "OBJECTID_1": 14,
+   "class": 40,
+   "mailto_address1": "5526 TEST ST",
+   "mailto_address2": "7824 TEST ST",
+   "mailto_csz": "MOUNT CARMEL IL 628631738",
+   "owner1_name": "TESTOWNER 458D3F",
+   "owner2_name": null,
+   "parcel_number": "11-30-402-010",
+   "site_address": "5907 TEST ST"
+  },
+  {
+   "OBJECTID_1": 15,
+   "class": 40,
+   "mailto_address1": "2607 TEST ST",
+   "mailto_address2": "6293 TEST ST",
+   "mailto_csz": "MOUNT CARMEL IL 628632835",
+   "owner1_name": "TESTOWNER 096241",
+   "owner2_name": null,
+   "parcel_number": "11-17-109-010",
+   "site_address": "6896 TEST ST"
+  },
+  {
+   "OBJECTID_1": 16,
+   "class": 30,
+   "mailto_address1": "4498 TEST ST",
+   "mailto_address2": null,
+   "mailto_csz": "MOUNT CARMEL IL 628632810",
+   "owner1_name": "TESTOWNER 444043",
+   "owner2_name": null,
+   "parcel_number": "11-17-113-002",
+   "site_address": null
+  },
+  {
+   "OBJECTID_1": 17,
+   "class": 40,
+   "mailto_address1": "1350 TEST ST",
+   "mailto_address2": "8469 TEST ST",
+   "mailto_csz": "MOUNT CARMEL IL 628632835",
+   "owner1_name": "TESTOWNER 254F2E",
+   "owner2_name": "TESTOWNER 8F44DF",
+   "parcel_number": "11-17-108-009",
+   "site_address": "7168 TEST ST"
+  },
+  {
+   "OBJECTID_1": 18,
+   "class": 40,
+   "mailto_address1": "2890 TEST ST",
+   "mailto_address2": "3383 TEST ST",
+   "mailto_csz": "MOUNT CARMEL IL 62863",
+   "owner1_name": "TESTOWNER 912BBA",
+   "owner2_name": null,
+   "parcel_number": "11-17-108-005",
+   "site_address": "4236 TEST ST"
+  },
+  {
+   "OBJECTID_1": 19,
+   "class": 40,
+   "mailto_address1": "3385 TEST ST",
+   "mailto_address2": "7218 TEST ST",
+   "mailto_csz": "MOUNT CARMEL IL 628632818",
+   "owner1_name": "TESTOWNER 35272F",
+   "owner2_name": null,
+   "parcel_number": "11-17-109-009",
+   "site_address": "2929 TEST ST"
+  },
+  {
+   "OBJECTID_1": 20,
+   "class": 40,
+   "mailto_address1": "4498 TEST ST",
+   "mailto_address2": null,
+   "mailto_csz": "MOUNT CARMEL IL 628632810",
+   "owner1_name": "TESTOWNER 42C78B",
+   "owner2_name": null,
+   "parcel_number": "11-17-109-006",
+   "site_address": "4996 TEST ST"
+  },
+  {
+   "OBJECTID_1": 21,
+   "class": 40,
+   "mailto_address1": "5541 TEST ST",
+   "mailto_address2": null,
+   "mailto_csz": "MOUNT CARMEL IL 62863",
+   "owner1_name": "TESTOWNER 512A21",
+   "owner2_name": null,
+   "parcel_number": "11-17-108-008",
+   "site_address": "2006 TEST ST"
+  },
+  {
+   "OBJECTID_1": 22,
+   "class": 40,
+   "mailto_address1": "8191 TEST ST",
+   "mailto_address2": null,
+   "mailto_csz": "MOUNT CARMEL IL 628632800",
+   "owner1_name": "TESTOWNER F846EF",
+   "owner2_name": null,
+   "parcel_number": "11-17-109-004",
+   "site_address": "2626 TEST ST"
+  },
+  {
+   "OBJECTID_1": 23,
+   "class": 40,
+   "mailto_address1": "3849 TEST ST",
+   "mailto_address2": null,
+   "mailto_csz": "WASHINGTON IN 47501",
+   "owner1_name": "TESTOWNER 37AF73",
+   "owner2_name": null,
+   "parcel_number": "11-17-109-007",
+   "site_address": "7493 TEST ST"
+  },
+  {
+   "OBJECTID_1": 24,
+   "class": 40,
+   "mailto_address1": "1370 TEST ST",
+   "mailto_address2": null,
+   "mailto_csz": "MOUNT CARMEL IL 628632818",
+   "owner1_name": "TESTOWNER 4F977C",
+   "owner2_name": null,
+   "parcel_number": "11-17-109-008",
+   "site_address": "5541 TEST ST"
+  },
+  {
+   "OBJECTID_1": 25,
+   "class": 40,
+   "mailto_address1": "5526 TEST ST",
+   "mailto_address2": "7824 TEST ST",
+   "mailto_csz": "MOUNT CARMEL IL 628631738",
+   "owner1_name": "TESTOWNER 458D3F",
+   "owner2_name": null,
+   "parcel_number": "11-30-406-005",
+   "site_address": "2112 TEST ST"
+  }
+ ],
+ "layer": "https://services7.arcgis.com/d0oAi0xAdGJbaKk8/arcgis/rest/services/Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -87.9343835,
+    38.3404162
+   ]
+  },
+  {
+   "centroid": [
+    -87.8568573,
+    38.3741984
+   ]
+  },
+  {
+   "centroid": [
+    -87.7839409,
+    38.4004972
+   ]
+  },
+  {
+   "centroid": [
+    -87.7748376,
+    38.4174817
+   ]
+  },
+  {
+   "centroid": [
+    -87.7589174,
+    38.4173489
+   ]
+  },
+  {
+   "centroid": [
+    -87.7584418,
+    38.4175215
+   ]
+  },
+  {
+   "centroid": [
+    -87.7837578,
+    38.4320063
+   ]
+  },
+  {
+   "centroid": [
+    -87.7785574,
+    38.4322458
+   ]
+  },
+  {
+   "centroid": [
+    -87.7691996,
+    38.4322923
+   ]
+  },
+  {
+   "centroid": [
+    -87.7829945,
+    38.4325321
+   ]
+  },
+  {
+   "centroid": [
+    -87.7702191,
+    38.4332075
+   ]
+  },
+  {
+   "centroid": [
+    -87.7690476,
+    38.4332947
+   ]
+  },
+  {
+   "centroid": [
+    -87.7880581,
+    38.4318124
+   ]
+  },
+  {
+   "centroid": [
+    -87.7805867,
+    38.4007294
+   ]
+  },
+  {
+   "centroid": [
+    -87.7702291,
+    38.4335368
+   ]
+  },
+  {
+   "centroid": [
+    -87.7697122,
+    38.4335985
+   ]
+  },
+  {
+   "centroid": [
+    -87.7708419,
+    38.4336099
+   ]
+  },
+  {
+   "centroid": [
+    -87.7712917,
+    38.4338636
+   ]
+  },
+  {
+   "centroid": [
+    -87.7702392,
+    38.433866
+   ]
+  },
+  {
+   "centroid": [
+    -87.7697297,
+    38.4338853
+   ]
+  },
+  {
+   "centroid": [
+    -87.7708509,
+    38.4339145
+   ]
+  },
+  {
+   "centroid": [
+    -87.7690832,
+    38.4341796
+   ]
+  },
+  {
+   "centroid": [
+    -87.7697744,
+    38.4341976
+   ]
+  },
+  {
+   "centroid": [
+    -87.7702492,
+    38.4341953
+   ]
+  },
+  {
+   "centroid": [
+    -87.7812506,
+    38.4007745
+   ]
+  }
+ ],
+ "where": "(parcel_number IS NOT NULL AND parcel_number <> '') AND (OBJECTID_1>=1 AND OBJECTID_1<50001)"
+}

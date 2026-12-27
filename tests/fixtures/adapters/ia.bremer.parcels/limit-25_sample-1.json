@@ -1,0 +1,558 @@
+{
+ "attributes": [
+  {
+   "ADDRESS": "1013 TEST ST",
+   "CITY": "JANESVILLE",
+   "CLASSCODE": 2,
+   "DEEDHOLDER": "TESTOWNER 799CEB",
+   "DEEDHOLDER2": "",
+   "HOUSENUM": "TESTOWNER 73B612",
+   "MAILTO_ADDRESS1": "4307 TEST ST",
+   "MAILTO_ADDRESS2": "7125 TEST ST",
+   "MAILTO_CITY": "JANESVILLE",
+   "MAILTO_STATE": "IA",
+   "MAILTO_ZIP": "50647-0000",
+   "OBJECTID_1": 1,
+   "PARCELPIN": "09-35-426-005",
+   "ZIP": "50647-0000"
+  },
+  {
+   "ADDRESS": "1013 TEST ST",
+   "CITY": "JANESVILLE",
+   "CLASSCODE": 2,
+   "DEEDHOLDER": "TESTOWNER B8F8B1",
+   "DEEDHOLDER2": "",
+   "HOUSENUM": "TESTOWNER BB678D",
+   "MAILTO_ADDRESS1": "4043 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "JANESVILLE",
+   "MAILTO_STATE": "IA",
+   "MAILTO_ZIP": "50647-0000",
+   "OBJECTID_1": 2,
+   "PARCELPIN": "09-35-404-009",
+   "ZIP": "50647-0000"
+  },
+  {
+   "ADDRESS": "1017 TEST ST",
+   "CITY": "JANESVILLE",
+   "CLASSCODE": 2,
+   "DEEDHOLDER": "TESTOWNER 85B9D9",
+   "DEEDHOLDER2": "",
+   "HOUSENUM": "TESTOWNER 3FB963",
+   "MAILTO_ADDRESS1": "357 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "JANESVILLE",
+   "MAILTO_STATE": "IA",
+   "MAILTO_ZIP": "50647-0000",
+   "OBJECTID_1": 3,
+   "PARCELPIN": "09-35-403-009",
+   "ZIP": "50647-0000"
+  },
+  {
+   "ADDRESS": "1013 TEST ST",
+   "CITY": "JANESVILLE",
+   "CLASSCODE": 2,
+   "DEEDHOLDER": "TESTOWNER 6F21CC",
+   "DEEDHOLDER2": "",
+   "HOUSENUM": "TESTOWNER 155D39",
+   "MAILTO_ADDRESS1": "6914 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "JANESVILLE",
+   "MAILTO_STATE": "IA",
+   "MAILTO_ZIP": "50647-0000",
+   "OBJECTID_1": 4,
+   "PARCELPIN": "09-35-403-013",
+   "ZIP": "50647-0000"
+  },
+  {
+   "ADDRESS": "5426 TEST ST",
+   "CITY": "JANESVILLE",
+   "CLASSCODE": 8,
+   "DEEDHOLDER": "TESTOWNER CB931B",
+   "DEEDHOLDER2": "",
+   "HOUSENUM": "TESTOWNER E3C3DD",
+   "MAILTO_ADDRESS1": "7185 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "JANESVILLE",
+   "MAILTO_STATE": "IA",
+   "MAILTO_ZIP": "50647-0000",
+   "OBJECTID_1": 5,
+   "PARCELPIN": "09-35-402-009",
+   "ZIP": "50647-0000"
+  },
+  {
+   "ADDRESS": "8327 TEST ST",
+   "CITY": "JANESVILLE",
+   "CLASSCODE": 2,
+   "DEEDHOLDER": "TESTOWNER 7C4FB9",
+   "DEEDHOLDER2": "",
+   "HOUSENUM": "TESTOWNER 284D79",
+   "MAILTO_ADDRESS1": "213 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "JANESVILLE",
+   "MAILTO_STATE": "IA",
+   "MAILTO_ZIP": "50647-0033",
+   "OBJECTID_1": 6,
+   "PARCELPIN": "09-35-427-005",
+   "ZIP": "50647-0000"
+  },
+  {
+   "ADDRESS": "6995 TEST ST",
+   "CITY": "READLYN",
+   "CLASSCODE": 1,
+   "DEEDHOLDER": "TESTOWNER 0EA2BC",
+   "DEEDHOLDER2": "",
+   "HOUSENUM": "TESTOWNER 874C8D",
+   "MAILTO_ADDRESS1": "6603 TEST ST",
+   "MAILTO_ADDRESS2": "7998 TEST ST",
+   "MAILTO_CITY": "CEDAR FALLS",
+   "MAILTO_STATE": "IA",
+   "MAILTO_ZIP": "50613-0000",
+   "OBJECTID_1": 7,
+   "PARCELPIN": "11-36-400-004",
+   "ZIP": "50668-0000"
+  },
+  {
+   "ADDRESS": "4526 TEST ST",
+   "CITY": "DENVER",
+   "CLASSCODE": 2,
+   "DEEDHOLDER": "TESTOWNER AB463E",
+   "DEEDHOLDER2": "",
+   "HOUSENUM": "TESTOWNER F6E761",
+   "MAILTO_ADDRESS1": "8546 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "DENVER",
+   "MAILTO_STATE": "IA",
+   "MAILTO_ZIP": "50622-0000",
+   "OBJECTID_1": 8,
+   "PARCELPIN": "10-36-301-006",
+   "ZIP": "50622     "
+  },
+  {
+   "ADDRESS": "6995 TEST ST",
+   "CITY": "READLYN",
+   "CLASSCODE": 7,
+   "DEEDHOLDER": "TESTOWNER 87C910",
+   "DEEDHOLDER2": "",
+   "HOUSENUM": "TESTOWNER C1D101",
+   "MAILTO_ADDRESS1": "8039 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "DENVER",
+   "MAILTO_STATE": "IA",
+   "MAILTO_ZIP": "50622-0000",
+   "OBJECTID_1": 9,
+   "PARCELPIN": "12-31-300-006",
+   "ZIP": "50668-0000"
+  },
+  {
+   "ADDRESS": "",
+   "CITY": "",
+   "CLASSCODE": 3,
+   "DEEDHOLDER": "TESTOWNER B29DBD",
+   "DEEDHOLDER2": "",
+   "HOUSENUM": "          ",
+   "MAILTO_ADDRESS1": "1487 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "JANESVILLE",
+   "MAILTO_STATE": "IA",
+   "MAILTO_ZIP": "50647-0000",
+   "OBJECTID_1": 10,
+   "PARCELPIN": "09-35-302-015",
+   "ZIP": ""
+  },
+  {
+   "ADDRESS": "8502 TEST ST",
+   "CITY": "JANESVILLE",
+   "CLASSCODE": 2,
+   "DEEDHOLDER": "TESTOWNER FBD6C5",
+   "DEEDHOLDER2": "",
+   "HOUSENUM": "TESTOWNER 94F5CA",
+   "MAILTO_ADDRESS1": "1815 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "JANESVILLE",
+   "MAILTO_STATE": "IA",
+   "MAILTO_ZIP": "50647-0000",
+   "OBJECTID_1": 11,
+   "PARCELPIN": "09-35-429-005",
+   "ZIP": "50647-0000"
+  },
+  {
+   "ADDRESS": "2480 TEST ST",
+   "CITY": "JANESVILLE",
+   "CLASSCODE": 2,
+   "DEEDHOLDER": "TESTOWNER F72A11",
+   "DEEDHOLDER2": "",
+   "HOUSENUM": "TESTOWNER DF1965",
+   "MAILTO_ADDRESS1": "6222 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "JANESVILLE",
+   "MAILTO_STATE": "IA",
+   "MAILTO_ZIP": "50647-0000",
+   "OBJECTID_1": 12,
+   "PARCELPIN": "09-35-302-014",
+   "ZIP": "50647-0000"
+  },
+  {
+   "ADDRESS": "1013 TEST ST",
+   "CITY": "JANESVILLE",
+   "CLASSCODE": 2,
+   "DEEDHOLDER": "TESTOWNER 9C95DB",
+   "DEEDHOLDER2": "",
+   "HOUSENUM": "TESTOWNER B49A95",
+   "MAILTO_ADDRESS1": "3638 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "JANESVILLE",
+   "MAILTO_STATE": "IA",
+   "MAILTO_ZIP": "50647-0000",
+   "OBJECTID_1": 13,
+   "PARCELPIN": "09-35-428-005",
+   "ZIP": "50647-0000"
+  },
+  {
+   "ADDRESS": "1013 TEST ST",
+   "CITY": "JANESVILLE",
+   "CLASSCODE": 2,
+   "DEEDHOLDER": "TESTOWNER 6A4A07",
+   "DEEDHOLDER2": "",
+   "HOUSENUM": "TESTOWNER 6B8B0C",
+   "MAILTO_ADDRESS1": "3483 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "JANESVILLE",
+   "MAILTO_STATE": "IA",
+   "MAILTO_ZIP": "50647-0000",
+   "OBJECTID_1": 14,
+   "PARCELPIN": "09-35-428-006",
+   "ZIP": "50647-0000"
+  },
+  {
+   "ADDRESS": "",
+   "CITY": "",
+   "CLASSCODE": 0,
+   "DEEDHOLDER": "TESTOWNER 71CD0C INC",
+   "DEEDHOLDER2": "",
+   "HOUSENUM": "          ",
+   "MAILTO_ADDRESS1": "7506 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "DUNKERTON",
+   "MAILTO_STATE": "IA",
+   "MAILTO_ZIP": "50626-0000",
+   "OBJECTID_1": 15,
+   "PARCELPIN": "12-31-400-002",
+   "ZIP": ""
+  },
+  {
+   "ADDRESS": "1013 TEST ST",
+   "CITY": "JANESVILLE",
+   "CLASSCODE": 2,
+   "DEEDHOLDER": "TESTOWNER 0CB5EC",
+   "DEEDHOLDER2": "",
+   "HOUSENUM": "TESTOWNER C1A37D",
+   "MAILTO_ADDRESS1": "1942 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "JANESVILLE",
+   "MAILTO_STATE": "IA",
+   "MAILTO_ZIP": "50647-0000",
+   "OBJECTID_1": 16,
+   "PARCELPIN": "09-35-428-007",
+   "ZIP": "50647-0000"
+  },
+  {
+   "ADDRESS": "1013 TEST ST",
+   "CITY": "JANESVILLE",
+   "CLASSCODE": 2,
+   "DEEDHOLDER": "TESTOWNER DA5905",
+   "DEEDHOLDER2": "",
+   "HOUSENUM": "TESTOWNER C7E8E0",
+   "MAILTO_ADDRESS1": "8152 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "JANESVILLE",
+   "MAILTO_STATE": "IA",
+   "MAILTO_ZIP": "50647-0000",
+   "OBJECTID_1": 17,
+   "PARCELPIN": "09-35-428-008",
+   "ZIP": "50647-0000"
+  },
+  {
+   "ADDRESS": "1013 TEST ST",
+   "CITY": "JANESVILLE",
+   "CLASSCODE": 3,
+   "DEEDHOLDER": "TESTOWNER EC850E INC",
+   "DEEDHOLDER2": "",
+   "HOUSENUM": "TESTOWNER 675C24",
+   "MAILTO_ADDRESS1": "5089 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "JANESVILLE",
+   "MAILTO_STATE": "IA",
+   "MAILTO_ZIP": "50647-0418",
+   "OBJECTID_1": 18,
+   "PARCELPIN": "09-35-402-003",
+   "ZIP": "50647-0000"
+  },
+  {
+   "ADDRESS": "1013 TEST ST",
+   "CITY": "JANESVILLE",
+   "CLASSCODE": 2,
+   "DEEDHOLDER": "TESTOWNER 858F57",
+   "DEEDHOLDER2": "",
+   "HOUSENUM": "TESTOWNER 200F29",
+   "MAILTO_ADDRESS1": "2675 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "JANESVILLE",
+   "MAILTO_STATE": "IA",
+   "MAILTO_ZIP": "50647-0000",
+   "OBJECTID_1": 19,
+   "PARCELPIN": "09-35-427-009",
+   "ZIP": "50647-0000"
+  },
+  {
+   "ADDRESS": "5426 TEST ST",
+   "CITY": "JANESVILLE",
+   "CLASSCODE": 2,
+   "DEEDHOLDER": "TESTOWNER 4E9D3A",
+   "DEEDHOLDER2": "",
+   "HOUSENUM": "TESTOWNER 0627A2",
+   "MAILTO_ADDRESS1": "297 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "JANESVILLE",
+   "MAILTO_STATE": "IA",
+   "MAILTO_ZIP": "50647-0413",
+   "OBJECTID_1": 20,
+   "PARCELPIN": "09-35-402-008",
+   "ZIP": "50647-0000"
+  },
+  {
+   "ADDRESS": "5426 TEST ST",
+   "CITY": "JANESVILLE",
+   "CLASSCODE": 2,
+   "DEEDHOLDER": "TESTOWNER 8BE6A8",
+   "DEEDHOLDER2": "",
+   "HOUSENUM": "TESTOWNER B93EE2",
+   "MAILTO_ADDRESS1": "1106 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "JANESVILLE",
+   "MAILTO_STATE": "IA",
+   "MAILTO_ZIP": "50647-0000",
+   "OBJECTID_1": 21,
+   "PARCELPIN": "09-35-403-012",
+   "ZIP": "50647-0000"
+  },
+  {
+   "ADDRESS": "1017 TEST ST",
+   "CITY": "JANESVILLE",
+   "CLASSCODE": 2,
+   "DEEDHOLDER": "TESTOWNER 9937F9",
+   "DEEDHOLDER2": "",
+   "HOUSENUM": "TESTOWNER 675C24",
+   "MAILTO_ADDRESS1": "353 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "JANESVILLE",
+   "MAILTO_STATE": "IA",
+   "MAILTO_ZIP": "50647-0000",
+   "OBJECTID_1": 22,
+   "PARCELPIN": "09-35-403-008",
+   "ZIP": "50647-0000"
+  },
+  {
+   "ADDRESS": "1013 TEST ST",
+   "CITY": "JANESVILLE",
+   "CLASSCODE": 2,
+   "DEEDHOLDER": "TESTOWNER FE3B13",
+   "DEEDHOLDER2": "",
+   "HOUSENUM": "TESTOWNER 7BAD8F",
+   "MAILTO_ADDRESS1": "3383 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "JANESVILLE",
+   "MAILTO_STATE": "IA",
+   "MAILTO_ZIP": "50647-0000",
+   "OBJECTID_1": 23,
+   "PARCELPIN": "09-35-427-010",
+   "ZIP": "50647-0000"
+  },
+  {
+   "ADDRESS": "1017 TEST ST",
+   "CITY": "JANESVILLE",
+   "CLASSCODE": 2,
+   "DEEDHOLDER": "TESTOWNER 735618",
+   "DEEDHOLDER2": "",
+   "HOUSENUM": "TESTOWNER 895EF3",
+   "MAILTO_ADDRESS1": "7986 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "JANESVILLE",
+   "MAILTO_STATE": "IA",
+   "MAILTO_ZIP": "50647-0000",
+   "OBJECTID_1": 24,
+   "PARCELPIN": "09-35-404-005",
+   "ZIP": "50647-0000"
+  },
+  {
+   "ADDRESS": "5894 TEST ST",
+   "CITY": "JANESVILLE",
+   "CLASSCODE": 2,
+   "DEEDHOLDER": "TESTOWNER 79BADF LLC",
+   "DEEDHOLDER2": "",
+   "HOUSENUM": "TESTOWNER 675C24",
+   "MAILTO_ADDRESS1": "2120 TEST ST",
+   "MAILTO_ADDRESS2": "",
+   "MAILTO_CITY": "DES MOINES",
+   "MAILTO_STATE": "IA",
+   "MAILTO_ZIP": "50320-0000",
+   "OBJECTID_1": 25,
+   "PARCELPIN": "09-35-404-008",
+   "ZIP": "50647-0000"
+  }
+ ],
+ "layer": "https://services8.arcgis.com/5fdnasK4g70Ve01j/arcgis/rest/services/Bremer_County_Reference_Map/FeatureServer/8",
+ "shapes": [
+  {
+   "centroid": [
+    -92.4600379,
+    42.6483556
+   ]
+  },
+  {
+   "centroid": [
+    -92.4607749,
+    42.6483629
+   ]
+  },
+  {
+   "centroid": [
+    -92.4620651,
+    42.6483758
+   ]
+  },
+  {
+   "centroid": [
+    -92.4626182,
+    42.6483813
+   ]
+  },
+  {
+   "centroid": [
+    -92.4634067,
+    42.6483892
+   ]
+  },
+  {
+   "centroid": [
+    -92.4587365,
+    42.6483523
+   ]
+  },
+  {
+   "centroid": [
+    -92.2019626,
+    42.6440943
+   ]
+  },
+  {
+   "centroid": [
+    -92.3348188,
+    42.6470465
+   ]
+  },
+  {
+   "centroid": [
+    -92.1920904,
+    42.6441854
+   ]
+  },
+  {
+   "centroid": [
+    -92.4723338,
+    42.6484687
+   ]
+  },
+  {
+   "centroid": [
+    -92.4560357,
+    42.6484395
+   ]
+  },
+  {
+   "centroid": [
+    -92.471306,
+    42.6484561
+   ]
+  },
+  {
+   "centroid": [
+    -92.4575828,
+    42.6484181
+   ]
+  },
+  {
+   "centroid": [
+    -92.4572708,
+    42.6484187
+   ]
+  },
+  {
+   "centroid": [
+    -92.1872146,
+    42.6441872
+   ]
+  },
+  {
+   "centroid": [
+    -92.4569589,
+    42.6484193
+   ]
+  },
+  {
+   "centroid": [
+    -92.4566469,
+    42.6484198
+   ]
+  },
+  {
+   "centroid": [
+    -92.4639569,
+    42.6484826
+   ]
+  },
+  {
+   "centroid": [
+    -92.4583489,
+    42.6484321
+   ]
+  },
+  {
+   "centroid": [
+    -92.4634032,
+    42.6485659
+   ]
+  },
+  {
+   "centroid": [
+    -92.4626147,
+    42.6485594
+   ]
+  },
+  {
+   "centroid": [
+    -92.4620618,
+    42.6485548
+   ]
+  },
+  {
+   "centroid": [
+    -92.4580908,
+    42.6484325
+   ]
+  },
+  {
+   "centroid": [
+    -92.4613265,
+    42.6484585
+   ]
+  },
+  {
+   "centroid": [
+    -92.4607719,
+    42.648544
+   ]
+  }
+ ],
+ "where": "(PARCELPIN IS NOT NULL AND PARCELPIN <> '' AND DEEDHOLDER IS NOT NULL) AND (1=1)"
+}

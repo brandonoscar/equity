@@ -1,0 +1,28 @@
+source_id: al.st_clair.last_sale
+state: AL
+county_fips: "01115"
+# St. Clair County AL parcel layer (the layer al.st_clair.parcels reads; 61,242 rows, 53,941 with
+# SALE_DATE on 2026-12-23): each parcel's latest sale as the layer carries it. LAST_DEED_ /
+# LAST_DEED1 are the deed book and page; GOOD_SALE (the commissioner's sale test) is kept as
+# doc_type_raw. No seller or buyer is published. One DEED instrument per parcel and sale date, no
+# parties, the price as consideration (0 or blank = none), linked to 01115-<PARCELID>: the
+# al.st_clair.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://web3.kcsgis.com/kcsgis/rest/services/StClair/Public/MapServer/57
+where: "SALE_DATE >= DATE '1901-01-01' AND SALE_DATE <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, PARCELID, SALE_DATE, SALE_PRICE, LAST_DEED_, LAST_DEED1, GOOD_SALE]
+date_field: SALE_DATE
+single_partition: true
+uid: [PARCELID, SALE_DATE]
+doc_type: DEED
+doc_type_raw: {field: GOOD_SALE}
+consideration: SALE_PRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PARCELID, county_fips: "01115"}   # = al.st_clair.parcels parcel_id
+terms:
+  url: https://web3.kcsgis.com/kcsgis/rest/services/StClair/Public/MapServer
+  summary: "Layer 57 'Owner Parcels' of the St. Clair County (AL) Revenue Commissioner's public map service (StClair/Public) on the public ArcGIS Server of its mapping contractor KCS (web3.kcsgis.com), public, no login, token or fee. Layer description: 'one record for each real estate/tax parcel polygon within St. Clair County Alabama. Under the the authority of the St. Clair County Revenue Commissioner and The State of Alabama Department of Revenue, this data is maintained by state certified mappers.' copyrightText names the Revenue Commissioner and county mapping staff. No license, use-constraint or disclaimer text in the service or layer metadata (read 2026-12-18); no resale, redistribution or mailing-list clause found. No other service in the county's KCS folders carries licence, use-restriction or redistribution text (read 2026-12-18). web3.kcsgis.com/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

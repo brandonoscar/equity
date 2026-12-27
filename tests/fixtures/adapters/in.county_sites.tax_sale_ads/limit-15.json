@@ -1,0 +1,140 @@
+{
+ "rows": [
+  {
+   "amount": "$2,420.38",
+   "file": "Henry",
+   "local_number": "001-00302-00",
+   "owner": "TESTOWNER 04C6C6",
+   "parcel_number": "",
+   "sale_date": "2026-09-17",
+   "sale_number": "332600001"
+  },
+  {
+   "amount": "$344.40",
+   "file": "Henry",
+   "local_number": "001-02510-00",
+   "owner": "TESTOWNER 5FB2FD",
+   "parcel_number": "",
+   "sale_date": "2026-09-17",
+   "sale_number": "332600002"
+  },
+  {
+   "amount": "$1,759.03",
+   "file": "Henry",
+   "local_number": "002-00313-00",
+   "owner": "TESTOWNER 5B9BFB",
+   "parcel_number": "",
+   "sale_date": "2026-09-17",
+   "sale_number": "332600003"
+  },
+  {
+   "amount": "$477.96",
+   "file": "Henry",
+   "local_number": "002-00320-00",
+   "owner": "",
+   "parcel_number": "",
+   "sale_date": "2026-09-17",
+   "sale_number": "332600004"
+  },
+  {
+   "amount": "$431.41",
+   "file": "Henry",
+   "local_number": "002-00321-00",
+   "owner": "",
+   "parcel_number": "",
+   "sale_date": "2026-09-17",
+   "sale_number": "332600005"
+  },
+  {
+   "amount": "$4,973.28",
+   "file": "Henry",
+   "local_number": "002-00607-00",
+   "owner": "TESTOWNER 73F787",
+   "parcel_number": "",
+   "sale_date": "2026-09-17",
+   "sale_number": "332600006"
+  },
+  {
+   "amount": "$361.39",
+   "file": "Henry",
+   "local_number": "002-02950-00",
+   "owner": "",
+   "parcel_number": "",
+   "sale_date": "2026-09-17",
+   "sale_number": "332600007"
+  },
+  {
+   "amount": "$581.58",
+   "file": "Henry",
+   "local_number": "002-03001-00",
+   "owner": "",
+   "parcel_number": "",
+   "sale_date": "2026-09-17",
+   "sale_number": "332600008"
+  },
+  {
+   "amount": "$1,004.59",
+   "file": "Henry",
+   "local_number": "002-05331-00",
+   "owner": "TESTOWNER 83056B",
+   "parcel_number": "",
+   "sale_date": "2026-09-17",
+   "sale_number": "332600009"
+  },
+  {
+   "amount": "$3,376.18",
+   "file": "Henry",
+   "local_number": "003-01240-00",
+   "owner": "TESTOWNER 8BA359",
+   "parcel_number": "",
+   "sale_date": "2026-09-17",
+   "sale_number": "332600011"
+  },
+  {
+   "amount": "$383.85",
+   "file": "Henry",
+   "local_number": "003-01523-00",
+   "owner": "TESTOWNER C8FAEB",
+   "parcel_number": "",
+   "sale_date": "2026-09-17",
+   "sale_number": "332600012"
+  },
+  {
+   "amount": "$1,837.18",
+   "file": "Henry",
+   "local_number": "003-01526-00",
+   "owner": "TESTOWNER 9D0042",
+   "parcel_number": "",
+   "sale_date": "2026-09-17",
+   "sale_number": "332600013"
+  },
+  {
+   "amount": "$595.61",
+   "file": "Henry",
+   "local_number": "003-02410-00",
+   "owner": "",
+   "parcel_number": "",
+   "sale_date": "2026-09-17",
+   "sale_number": "332600014"
+  },
+  {
+   "amount": "$7,297.16",
+   "file": "Henry",
+   "local_number": "003-02411-00",
+   "owner": "TESTOWNER 0B4CAF",
+   "parcel_number": "",
+   "sale_date": "2026-09-17",
+   "sale_number": "332600015"
+  },
+  {
+   "amount": "$452.22",
+   "file": "Henry",
+   "local_number": "003-02412-00",
+   "owner": "",
+   "parcel_number": "",
+   "sale_date": "2026-09-17",
+   "sale_number": "332600016"
+  }
+ ],
+ "url": "https://henrycounty.in.gov/DocumentCenter/View/928/Notice-of-Real-Property-Tax-Sale---2026-PDF"
+}

@@ -1,0 +1,40 @@
+source_id: nh.peterborough.parcels
+state: NH
+# Town of Peterborough (NH, Hillsborough County) parcels with the assessor's records (3,083 rows
+# with an owner on 2026-12-23, edited 2026-12-08): owner, co-owner, mailing address, property
+# address, values. nh.statewide.parcels has no owner names.
+layer_url: https://services1.arcgis.com/TBWWZRJoZeMDaqgb/arcgis/rest/services/Parcels_Current_PNH/FeatureServer/0
+filter: "PIN IS NOT NULL AND OWN_NAME1 > ' '"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "011"}
+# PIN is unique only within the town, so the prefix keeps it apart from other towns.
+parcel_id_prefix: "PETERBOROUGH "
+fields:
+  parcel_id: PIN
+  owner1: OWN_NAME1
+  owner2: OWN_NAME2
+  mail_line1: MAILING_ADDRESS
+  mail_line2: MAILING_ADDRESS_2
+  mail_city: MAD_MAIL_CITY
+  mail_state: MAD_MAIL_STATE
+  mail_zip: MAD_MAIL_ZIP
+  situs_line1: REM_PRCL_LOCN
+  situs_state: {const: NH}
+  deed_book: SLH_BOOK
+  deed_page: SLH_PAGE
+  land_use_code: LND_USE_CODE
+  land_use_desc: LND_USE_DESC
+  land_value: PRC_TTL_ASSESS_LND
+  bldg_value: PRC_TTL_ASSESS_BLDG
+  total_value: PRC_TTL_ASSESS
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+value_basis: "Assessor's appraised values; the layer has no tax-year field, so they are recorded as observed on the retrieval date."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=707fa7575979407581baab91e59cbe6d
+  summary: "Town of Peterborough, NH ArcGIS Online account, item 'Parcels Current PNH', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

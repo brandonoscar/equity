@@ -1,0 +1,608 @@
+{
+ "attributes": [
+  {
+   "ASS": 111700,
+   "FID": 1,
+   "ONERNAME1": "TESTOWNER 927B9B",
+   "ONERNAME2": " ",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "48808",
+   "OTADDRESS": "1006 TEST ST",
+   "OWNERCITY": "BATH",
+   "PARCEL_NUM": "010-029-200-225-60",
+   "PDRESSDIR": " ",
+   "PDRESSZIP": "48808",
+   "PESSSTATE": "MI",
+   "PRESSCITY": "BATH",
+   "PRTYCLASS": "401",
+   "PSSNUMBER": 15234,
+   "PSSSTREET": "TESTOWNER 068173"
+  },
+  {
+   "ASS": 107200,
+   "FID": 2,
+   "ONERNAME1": "TESTOWNER 3E2BEF",
+   "ONERNAME2": " ",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "48823",
+   "OTADDRESS": "6437 TEST ST",
+   "OWNERCITY": "EAST LANSING",
+   "PARCEL_NUM": "010-028-400-035-00",
+   "PDRESSDIR": "TESTOWNER FFECE4",
+   "PDRESSZIP": "48823",
+   "PESSSTATE": "MI",
+   "PRESSCITY": "EAST LANSING",
+   "PRTYCLASS": "401",
+   "PSSNUMBER": 6969,
+   "PSSSTREET": "TESTOWNER 823995"
+  },
+  {
+   "ASS": 69900,
+   "FID": 3,
+   "ONERNAME1": "TESTOWNER 4F9B69",
+   "ONERNAME2": " ",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "48808",
+   "OTADDRESS": "7417 TEST ST",
+   "OWNERCITY": "BATH",
+   "PARCEL_NUM": "010-100-002-005-00",
+   "PDRESSDIR": " ",
+   "PDRESSZIP": "48808",
+   "PESSSTATE": "MI",
+   "PRESSCITY": "BATH",
+   "PRTYCLASS": "401",
+   "PSSNUMBER": 5650,
+   "PSSSTREET": "TESTOWNER 6001A0"
+  },
+  {
+   "ASS": 165700,
+   "FID": 4,
+   "ONERNAME1": "TESTOWNER 93F40B",
+   "ONERNAME2": " ",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "48808",
+   "OTADDRESS": "3421 TEST ST",
+   "OWNERCITY": "BATH",
+   "PARCEL_NUM": "010-315-000-028-00",
+   "PDRESSDIR": " ",
+   "PDRESSZIP": "48808",
+   "PESSSTATE": "MI",
+   "PRESSCITY": "BATH",
+   "PRTYCLASS": "401",
+   "PSSNUMBER": 5524,
+   "PSSSTREET": "TESTOWNER F99B3B"
+  },
+  {
+   "ASS": 92800,
+   "FID": 5,
+   "ONERNAME1": "TESTOWNER B61CCC",
+   "ONERNAME2": " ",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "48808",
+   "OTADDRESS": "213 TEST ST",
+   "OWNERCITY": "BATH",
+   "PARCEL_NUM": "010-240-000-002-00",
+   "PDRESSDIR": " ",
+   "PDRESSZIP": "48808",
+   "PESSSTATE": "MI",
+   "PRESSCITY": "BATH",
+   "PRTYCLASS": "401",
+   "PSSNUMBER": 4056,
+   "PSSSTREET": "TESTOWNER 6001A0"
+  },
+  {
+   "ASS": 75100,
+   "FID": 6,
+   "ONERNAME1": "TESTOWNER 561A0A",
+   "ONERNAME2": " ",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "48823",
+   "OTADDRESS": "4249 TEST ST",
+   "OWNERCITY": "EAST LANSING",
+   "PARCEL_NUM": "010-370-000-038-00",
+   "PDRESSDIR": " ",
+   "PDRESSZIP": "48823",
+   "PESSSTATE": "MI",
+   "PRESSCITY": "EAST LANSING",
+   "PRTYCLASS": "401",
+   "PSSNUMBER": 6122,
+   "PSSSTREET": "TESTOWNER EE4A0B"
+  },
+  {
+   "ASS": 42900,
+   "FID": 7,
+   "ONERNAME1": "TESTOWNER 77513C",
+   "ONERNAME2": " ",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "48808",
+   "OTADDRESS": "8985 TEST ST",
+   "OWNERCITY": "BATH",
+   "PARCEL_NUM": "010-370-000-040-00",
+   "PDRESSDIR": " ",
+   "PDRESSZIP": "48823",
+   "PESSSTATE": "MI",
+   "PRESSCITY": "EAST LANSING",
+   "PRTYCLASS": "401",
+   "PSSNUMBER": 6100,
+   "PSSSTREET": "TESTOWNER EE4A0B"
+  },
+  {
+   "ASS": 63100,
+   "FID": 8,
+   "ONERNAME1": "TESTOWNER DE338F",
+   "ONERNAME2": " ",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "48808",
+   "OTADDRESS": "1814 TEST ST",
+   "OWNERCITY": "BATH",
+   "PARCEL_NUM": "010-030-300-015-00",
+   "PDRESSDIR": " ",
+   "PDRESSZIP": "48808",
+   "PESSSTATE": "MI",
+   "PRESSCITY": "BATH",
+   "PRTYCLASS": "401",
+   "PSSNUMBER": 15367,
+   "PSSSTREET": "TESTOWNER DD5D06"
+  },
+  {
+   "ASS": 132100,
+   "FID": 9,
+   "ONERNAME1": "TESTOWNER BD420C",
+   "ONERNAME2": " ",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "48808",
+   "OTADDRESS": "1300 TEST ST",
+   "OWNERCITY": "BATH",
+   "PARCEL_NUM": "010-240-000-001-00",
+   "PDRESSDIR": " ",
+   "PDRESSZIP": "48808",
+   "PESSSTATE": "MI",
+   "PRESSCITY": "BATH",
+   "PRTYCLASS": "401",
+   "PSSNUMBER": 4016,
+   "PSSSTREET": "TESTOWNER 6001A0"
+  },
+  {
+   "ASS": 101700,
+   "FID": 10,
+   "ONERNAME1": "TESTOWNER 079920",
+   "ONERNAME2": " ",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "48823",
+   "OTADDRESS": "3211 TEST ST",
+   "OWNERCITY": "EAST LANSING",
+   "PARCEL_NUM": "010-034-300-095-00",
+   "PDRESSDIR": " ",
+   "PDRESSZIP": "48823",
+   "PESSSTATE": "MI",
+   "PRESSCITY": "EAST LANSING",
+   "PRTYCLASS": "401",
+   "PSSNUMBER": 7155,
+   "PSSSTREET": "TESTOWNER 32F3EA"
+  },
+  {
+   "ASS": 113700,
+   "FID": 11,
+   "ONERNAME1": "TESTOWNER 5C3D75",
+   "ONERNAME2": " ",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "48808",
+   "OTADDRESS": "2836 TEST ST",
+   "OWNERCITY": "BATH",
+   "PARCEL_NUM": "010-018-200-020-00",
+   "PDRESSDIR": " ",
+   "PDRESSZIP": "48808",
+   "PESSSTATE": "MI",
+   "PRESSCITY": "BATH",
+   "PRTYCLASS": "401",
+   "PSSNUMBER": 4279,
+   "PSSSTREET": "TESTOWNER 6001A0"
+  },
+  {
+   "ASS": 106900,
+   "FID": 12,
+   "ONERNAME1": "TESTOWNER 7826F7",
+   "ONERNAME2": " ",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "48808",
+   "OTADDRESS": "5275 TEST ST",
+   "OWNERCITY": "BATH",
+   "PARCEL_NUM": "010-240-000-020-00",
+   "PDRESSDIR": " ",
+   "PDRESSZIP": "48808",
+   "PESSSTATE": "MI",
+   "PRESSCITY": "BATH",
+   "PRTYCLASS": "401",
+   "PSSNUMBER": 4510,
+   "PSSSTREET": "TESTOWNER 6001A0"
+  },
+  {
+   "ASS": 0,
+   "FID": 13,
+   "ONERNAME1": "TESTOWNER E6703A",
+   "ONERNAME2": " ",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "48924",
+   "OTADDRESS": "7602 TEST ST",
+   "OWNERCITY": "LANSING",
+   "PARCEL_NUM": "010-034-300-160-00",
+   "PDRESSDIR": "TESTOWNER FFECE4",
+   "PDRESSZIP": "48840",
+   "PESSSTATE": "MI",
+   "PRESSCITY": "HASLETT",
+   "PRTYCLASS": "202",
+   "PSSNUMBER": 0,
+   "PSSSTREET": "TESTOWNER 40D3AE"
+  },
+  {
+   "ASS": 0,
+   "FID": 14,
+   "ONERNAME1": "TESTOWNER A77763",
+   "ONERNAME2": " ",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "48924",
+   "OTADDRESS": "7602 TEST ST",
+   "OWNERCITY": "LANSING",
+   "PARCEL_NUM": "010-034-400-042-00",
+   "PDRESSDIR": "TESTOWNER FFECE4",
+   "PDRESSZIP": "48823",
+   "PESSSTATE": "MI",
+   "PRESSCITY": "EAST LANSING",
+   "PRTYCLASS": "202",
+   "PSSNUMBER": 0,
+   "PSSSTREET": "TESTOWNER 36ED61"
+  },
+  {
+   "ASS": 188000,
+   "FID": 15,
+   "ONERNAME1": "TESTOWNER 9F0F98",
+   "ONERNAME2": " ",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "48808-9480",
+   "OTADDRESS": "8766 TEST ST",
+   "OWNERCITY": "BATH",
+   "PARCEL_NUM": "010-224-000-001-00",
+   "PDRESSDIR": " ",
+   "PDRESSZIP": "48808",
+   "PESSSTATE": "MI",
+   "PRESSCITY": "BATH",
+   "PRTYCLASS": "401",
+   "PSSNUMBER": 5340,
+   "PSSSTREET": "TESTOWNER 6001A0"
+  },
+  {
+   "ASS": 131500,
+   "FID": 16,
+   "ONERNAME1": "TESTOWNER E5A1A4",
+   "ONERNAME2": " ",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "48823",
+   "OTADDRESS": "8016 TEST ST",
+   "OWNERCITY": "EAST LANSING",
+   "PARCEL_NUM": "010-034-300-060-00",
+   "PDRESSDIR": " ",
+   "PDRESSZIP": "48823",
+   "PESSSTATE": "MI",
+   "PRESSCITY": "EAST LANSING",
+   "PRTYCLASS": "401",
+   "PSSNUMBER": 7300,
+   "PSSSTREET": "TESTOWNER 3B2FE2"
+  },
+  {
+   "ASS": 327400,
+   "FID": 17,
+   "ONERNAME1": "TESTOWNER 707015",
+   "ONERNAME2": " ",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "48808",
+   "OTADDRESS": "257 TEST ST",
+   "OWNERCITY": "BATH",
+   "PARCEL_NUM": "010-222-000-015-00",
+   "PDRESSDIR": " ",
+   "PDRESSZIP": "48808",
+   "PESSSTATE": "MI",
+   "PRESSCITY": "BATH",
+   "PRTYCLASS": "401",
+   "PSSNUMBER": 4580,
+   "PSSSTREET": "TESTOWNER C7BB3E"
+  },
+  {
+   "ASS": 164400,
+   "FID": 18,
+   "ONERNAME1": "TESTOWNER 2CCED4",
+   "ONERNAME2": " ",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "48808",
+   "OTADDRESS": "4501 TEST ST",
+   "OWNERCITY": "BATH",
+   "PARCEL_NUM": "010-130-000-006-00",
+   "PDRESSDIR": " ",
+   "PDRESSZIP": "48808",
+   "PESSSTATE": "MI",
+   "PRESSCITY": "BATH",
+   "PRTYCLASS": "401",
+   "PSSNUMBER": 4246,
+   "PSSSTREET": "TESTOWNER 44E1BE"
+  },
+  {
+   "ASS": 160800,
+   "FID": 19,
+   "ONERNAME1": "TESTOWNER 99EAE7",
+   "ONERNAME2": "TESTOWNER 0A29F5",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "48808",
+   "OTADDRESS": "174 TEST ST",
+   "OWNERCITY": "BATH",
+   "PARCEL_NUM": "010-226-000-003-00",
+   "PDRESSDIR": " ",
+   "PDRESSZIP": "48808",
+   "PESSSTATE": "MI",
+   "PRESSCITY": "BATH",
+   "PRTYCLASS": "401",
+   "PSSNUMBER": 13586,
+   "PSSSTREET": "TESTOWNER 9BC4F2"
+  },
+  {
+   "ASS": 100400,
+   "FID": 20,
+   "ONERNAME1": "TESTOWNER 56B47A",
+   "ONERNAME2": " ",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "48808",
+   "OTADDRESS": "2263 TEST ST",
+   "OWNERCITY": "BATH",
+   "PARCEL_NUM": "010-029-100-055-00",
+   "PDRESSDIR": " ",
+   "PDRESSZIP": "48808",
+   "PESSSTATE": "MI",
+   "PRESSCITY": "BATH",
+   "PRTYCLASS": "401",
+   "PSSNUMBER": 5637,
+   "PSSSTREET": "TESTOWNER E77A28"
+  },
+  {
+   "ASS": 24900,
+   "FID": 21,
+   "ONERNAME1": "TESTOWNER 65E873",
+   "ONERNAME2": " ",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "48808",
+   "OTADDRESS": "7342 TEST ST",
+   "OWNERCITY": "BATH",
+   "PARCEL_NUM": "010-002-300-010-00",
+   "PDRESSDIR": " ",
+   "PDRESSZIP": "48808",
+   "PESSSTATE": "MI",
+   "PRESSCITY": "BATH",
+   "PRTYCLASS": "402",
+   "PSSNUMBER": 0,
+   "PSSSTREET": "TESTOWNER D70505"
+  },
+  {
+   "ASS": 25000,
+   "FID": 23,
+   "ONERNAME1": "TESTOWNER 6575A1",
+   "ONERNAME2": "TESTOWNER B1C8B7",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "48864",
+   "OTADDRESS": "209 TEST ST",
+   "OWNERCITY": "OKEMOS",
+   "PARCEL_NUM": "010-004-200-010-00",
+   "PDRESSDIR": "TESTOWNER FFECE4",
+   "PDRESSZIP": "48808",
+   "PESSSTATE": "MI",
+   "PRESSCITY": "BATH",
+   "PRTYCLASS": "402",
+   "PSSNUMBER": 0,
+   "PSSSTREET": "TESTOWNER 3866A1"
+  },
+  {
+   "ASS": 120400,
+   "FID": 24,
+   "ONERNAME1": "TESTOWNER 2A673C",
+   "ONERNAME2": "TESTOWNER 9206BA",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "48848",
+   "OTADDRESS": "5101 TEST ST",
+   "OWNERCITY": "LAINGSBURG",
+   "PARCEL_NUM": "010-012-400-020-01",
+   "PDRESSDIR": " ",
+   "PDRESSZIP": "48848",
+   "PESSSTATE": "MI",
+   "PRESSCITY": "LAINGSBURG",
+   "PRTYCLASS": "401",
+   "PSSNUMBER": 12896,
+   "PSSSTREET": "TESTOWNER 488E32"
+  },
+  {
+   "ASS": 0,
+   "FID": 25,
+   "ONERNAME1": "TESTOWNER C0AD47",
+   "ONERNAME2": " ",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "48924",
+   "OTADDRESS": " ",
+   "OWNERCITY": "LANSING",
+   "PARCEL_NUM": "010-014-100-005-00",
+   "PDRESSDIR": "TESTOWNER FFECE4",
+   "PDRESSZIP": "48808",
+   "PESSSTATE": "MI",
+   "PRESSCITY": "BATH",
+   "PRTYCLASS": "102",
+   "PSSNUMBER": 0,
+   "PSSSTREET": "TESTOWNER 9C3A63"
+  },
+  {
+   "ASS": 44400,
+   "FID": 26,
+   "ONERNAME1": "TESTOWNER 0CF767",
+   "ONERNAME2": " ",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "48848",
+   "OTADDRESS": "3407 TEST ST",
+   "OWNERCITY": "LAINGSBURG",
+   "PARCEL_NUM": "010-012-100-021-50",
+   "PDRESSDIR": " ",
+   "PDRESSZIP": "48848",
+   "PESSSTATE": "MI",
+   "PRESSCITY": "LAINGSBURG",
+   "PRTYCLASS": "402",
+   "PSSNUMBER": 0,
+   "PSSSTREET": "TESTOWNER 488E32"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/nax8we6GhQgsO77P/arcgis/rest/services/Clinton_Parcels_2026/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -84.4544874,
+    42.7947326
+   ]
+  },
+  {
+   "centroid": [
+    -84.4242054,
+    42.784478
+   ]
+  },
+  {
+   "centroid": [
+    -84.4512617,
+    42.8200702
+   ]
+  },
+  {
+   "centroid": [
+    -84.449847,
+    42.7929844
+   ]
+  },
+  {
+   "centroid": [
+    -84.4826391,
+    42.8199534
+   ]
+  },
+  {
+   "centroid": [
+    -84.4308025,
+    42.7867346
+   ]
+  },
+  {
+   "centroid": [
+    -84.4310987,
+    42.7867334
+   ]
+  },
+  {
+   "centroid": [
+    -84.4826007,
+    42.7903507
+   ]
+  },
+  {
+   "centroid": [
+    -84.4832412,
+    42.8199515
+   ]
+  },
+  {
+   "centroid": [
+    -84.4186414,
+    42.775443
+   ]
+  },
+  {
+   "centroid": [
+    -84.4777766,
+    42.8205303
+   ]
+  },
+  {
+   "centroid": [
+    -84.4733993,
+    42.8199842
+   ]
+  },
+  {
+   "centroid": [
+    -84.4134879,
+    42.7728031
+   ]
+  },
+  {
+   "centroid": [
+    -84.4128597,
+    42.7730981
+   ]
+  },
+  {
+   "centroid": [
+    -84.4562706,
+    42.8199044
+   ]
+  },
+  {
+   "centroid": [
+    -84.4158184,
+    42.7759652
+   ]
+  },
+  {
+   "centroid": [
+    -84.4699959,
+    42.7987465
+   ]
+  },
+  {
+   "centroid": [
+    -84.4785602,
+    42.8150609
+   ]
+  },
+  {
+   "centroid": [
+    -84.4600668,
+    42.8192516
+   ]
+  },
+  {
+   "centroid": [
+    -84.4495171,
+    42.7961093
+   ]
+  },
+  {
+   "centroid": [
+    -84.4034048,
+    42.8441991
+   ]
+  },
+  {
+   "centroid": [
+    -84.4400164,
+    42.8555627
+   ]
+  },
+  {
+   "centroid": [
+    -84.3713385,
+    42.8288695
+   ]
+  },
+  {
+   "centroid": [
+    -84.3883037,
+    42.8248894
+   ]
+  },
+  {
+   "centroid": [
+    -84.3660207,
+    42.838519
+   ]
+  }
+ ],
+ "where": "(PARCEL_NUM IS NOT NULL AND ONERNAME1 > ' ') AND (1=1)"
+}

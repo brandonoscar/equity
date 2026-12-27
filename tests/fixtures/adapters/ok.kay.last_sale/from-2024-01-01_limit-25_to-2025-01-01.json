@@ -1,0 +1,181 @@
+{
+ "layer": "https://services6.arcgis.com/1096yitfwoXld7mE/arcgis/rest/services/Basemap1/FeatureServer/0",
+ "rows": [
+  {
+   "FID": 166,
+   "account": "360025352",
+   "bookpage": "1955-0587",
+   "grantor": "TESTOWNER F71B0D",
+   "saledate": "01/18/2024"
+  },
+  {
+   "FID": 182,
+   "account": "360025422",
+   "bookpage": "1956-0453",
+   "grantor": "TESTOWNER 5D6B5D LLC",
+   "saledate": "02/09/2024"
+  },
+  {
+   "FID": 577,
+   "account": "360025309",
+   "bookpage": "1961-0320",
+   "grantor": "TESTOWNER 3111B6 INC",
+   "saledate": "04/09/2024"
+  },
+  {
+   "FID": 578,
+   "account": "360025310",
+   "bookpage": "1961-0320",
+   "grantor": "TESTOWNER 3111B6 INC",
+   "saledate": "04/09/2024"
+  },
+  {
+   "FID": 591,
+   "account": "360025758",
+   "bookpage": "1958-0511",
+   "grantor": "TESTOWNER A90663",
+   "saledate": "03/07/2024"
+  },
+  {
+   "FID": 683,
+   "account": "360019796",
+   "bookpage": "1959-0551",
+   "grantor": "TESTOWNER 308C28",
+   "saledate": "03/21/2024"
+  },
+  {
+   "FID": 684,
+   "account": "360019794",
+   "bookpage": "1959-0551",
+   "grantor": "TESTOWNER 308C28",
+   "saledate": "03/21/2024"
+  },
+  {
+   "FID": 686,
+   "account": "360023969",
+   "bookpage": "1959-0551",
+   "grantor": "TESTOWNER 308C28",
+   "saledate": "03/21/2024"
+  },
+  {
+   "FID": 736,
+   "account": "360019828",
+   "bookpage": "1957-0016",
+   "grantor": "TESTOWNER 0D7536",
+   "saledate": "01/26/2024"
+  },
+  {
+   "FID": 801,
+   "account": "360024013",
+   "bookpage": "1961-0083",
+   "grantor": "TESTOWNER 51EA1B LLC",
+   "saledate": "04/05/2024"
+  },
+  {
+   "FID": 804,
+   "account": "360024059",
+   "bookpage": "1953-0192",
+   "grantor": "TESTOWNER 94FA98",
+   "saledate": "01/03/2024"
+  },
+  {
+   "FID": 811,
+   "account": "360024058",
+   "bookpage": "1953-0192",
+   "grantor": "TESTOWNER 94FA98",
+   "saledate": "01/03/2024"
+  },
+  {
+   "FID": 814,
+   "account": "360024066",
+   "bookpage": "1953-0192",
+   "grantor": "TESTOWNER 94FA98",
+   "saledate": "01/03/2024"
+  },
+  {
+   "FID": 819,
+   "account": "360024075",
+   "bookpage": "1953-0192",
+   "grantor": "TESTOWNER 94FA98",
+   "saledate": "01/03/2024"
+  },
+  {
+   "FID": 820,
+   "account": "360024076",
+   "bookpage": "1953-0192",
+   "grantor": "TESTOWNER 94FA98",
+   "saledate": "01/03/2024"
+  },
+  {
+   "FID": 824,
+   "account": "360024062",
+   "bookpage": "1959-0989",
+   "grantor": "TESTOWNER 35B83B",
+   "saledate": "03/22/2024"
+  },
+  {
+   "FID": 835,
+   "account": "360024106",
+   "bookpage": "1956-0993",
+   "grantor": "TESTOWNER 35269C",
+   "saledate": "02/16/2024"
+  },
+  {
+   "FID": 836,
+   "account": "360024107",
+   "bookpage": "1956-0993",
+   "grantor": "TESTOWNER 35269C",
+   "saledate": "02/16/2024"
+  },
+  {
+   "FID": 859,
+   "account": "360024031",
+   "bookpage": "1956-0993",
+   "grantor": "TESTOWNER 35269C",
+   "saledate": "02/16/2024"
+  },
+  {
+   "FID": 938,
+   "account": "360011606",
+   "bookpage": "1956-0686",
+   "grantor": "TESTOWNER B801BC",
+   "saledate": "02/02/2024"
+  },
+  {
+   "FID": 963,
+   "account": "360002883",
+   "bookpage": "1954-0349",
+   "grantor": "TESTOWNER EB0622",
+   "saledate": "01/17/2024"
+  },
+  {
+   "FID": 968,
+   "account": "360007634",
+   "bookpage": "1961-0332",
+   "grantor": "TESTOWNER 25E116",
+   "saledate": "04/09/2024"
+  },
+  {
+   "FID": 983,
+   "account": "360011603",
+   "bookpage": "1960-0301",
+   "grantor": "TESTOWNER 1C8971",
+   "saledate": "03/28/2024"
+  },
+  {
+   "FID": 996,
+   "account": "360002881",
+   "bookpage": "1962-0523",
+   "grantor": "TESTOWNER 8EC41C",
+   "saledate": "04/19/2024"
+  },
+  {
+   "FID": 1032,
+   "account": "360009792",
+   "bookpage": "1958-0902",
+   "grantor": "TESTOWNER 1C9B5C",
+   "saledate": "03/06/2024"
+  }
+ ],
+ "where": "(saledate LIKE '%/2024 %' OR saledate LIKE '%/2024')"
+}

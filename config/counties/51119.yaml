@@ -1,0 +1,46 @@
+source_id: va.middlesex.parcels
+state: VA
+# Middlesex County (VA) 'Parcels - Middlesex Co.' (layer 14 'taxparcels_cama') on the County's
+# ArcGIS Online organization ('Middlesex County, Virginia', item owner gnix; 13,964 rows on
+# 2026-12-18, data last edited 2026-12-16; OwnerName on 13,719): tax parcel polygons joined to
+# the County's Vision appraisal record ('pulled from Vision at least every 2 weeks'): owner,
+# owner mailing address, property address, land / improvement / total values, use code,
+# zoning, deed book and page. 17 rows without a parcel number (LINK_JOIN) are skipped; a few
+# numbers appear on two rows (split polygons) and the lowest OBJECTID row is used.
+# OwnerName2 repeats OwnerName on sampled rows and CoOwnerName (3,437 rows) is not documented
+# as a second owner, so neither is mapped. book_page holds a deed book and page ('315-693') or,
+# for newer deeds, an instrument year and number ('2024-1524'): only a book of 1-3 digits is
+# read as a book and page (deed_ref_pattern), the rest is not mapped.
+layer_url: https://services9.arcgis.com/UrElc2PRESEUr5jw/arcgis/rest/services/Parcels/FeatureServer/14
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "119"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: LINK_JOIN   # '43-18-9' (TaxMapNo '43  18     9')
+  owner1: OwnerName
+  mail_line1: MAD_Address
+  mail_city: MAD_City
+  mail_state: MAD_State
+  mail_zip: MAD_Zip
+  situs_line1: Location
+  situs_city: City_1
+  situs_state: STATE3
+  situs_zip: Zip_1
+  land_value: LandValue
+  bldg_value: ImprovementVal
+  total_value: TotalValue
+  land_use_code: PrimaryUse   # '200R'
+  zoning: Zone
+  deed_ref: book_page
+deed_ref_pattern: '^\s*(?P<book>\d{1,3})-(?P<page>\d+)\s*$'
+extra_pii: [Name, OwnerName2, CoOwnerName, LegalDesc, weblink]
+value_basis: "LandValue / ImprovementVal / TotalValue = the County's current Vision appraisal of land, improvements and total (Virginia assesses real estate at 100% of fair market value, Va. Code 58.1-3201); TotalValue is above 0 on 12,141 rows. No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not a guessed roll year. book_page = the deed book and page of the last transfer where it is one (1-3 digit book), carried on owner rows; no recording date, so no instrument is written."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=29a5989e9d3a4c1786614657444498c9
+  summary: "ArcGIS Online organization 'Middlesex County, Virginia' (urlKey Middlesex-County, item owner gnix, the only owner of the organization's 98 public items), item 'Parcels - Middlesex Co.' ('Tax parcels in Middlesex County, Virginia. Last updated on December 16, 2026'), public hosted feature service, no login, token or fee. licenseInfo (read 2026-12-18): materials 'provided \"as-is\" without any warranty of any kind ... In no event shall Middlesex County, Virginia be liable ... This agreement shall be governed by the law of Virginia ... The agreement is the complete and exclusive statement of the agreement between the parties'; no resale, redistribution, commercial-use, consent or mailing-list clause, and none on the organization's other public items (the same text). services9.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

@@ -1,0 +1,2390 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "SG_Address": "3249 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_1": "142 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_2": "",
+   "sde_CHELAN_PACS_TABLE_City": "WENATCHEE",
+   "sde_CHELAN_PACS_TABLE_Owner_Nam": "TESTOWNER 8FE6D3",
+   "sde_CHELAN_PACS_TABLE_Situs_Cit": "PESHASTIN",
+   "sde_CHELAN_PACS_TABLE_Situs_Sta": "WA",
+   "sde_CHELAN_PACS_TABLE_Situs_Zip": "98847",
+   "sde_CHELAN_PACS_TABLE_State": "WA",
+   "sde_CHELAN_PACS_TABLE_Zip": "98801",
+   "sde_CHELAN_Property_Polygons__2": "211701000000"
+  },
+  {
+   "OBJECTID": 2,
+   "SG_Address": "3249 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_1": "142 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_2": "",
+   "sde_CHELAN_PACS_TABLE_City": "WENATCHEE",
+   "sde_CHELAN_PACS_TABLE_Owner_Nam": "TESTOWNER 8FE6D3",
+   "sde_CHELAN_PACS_TABLE_Situs_Cit": "PESHASTIN",
+   "sde_CHELAN_PACS_TABLE_Situs_Sta": "WA",
+   "sde_CHELAN_PACS_TABLE_Situs_Zip": "98847",
+   "sde_CHELAN_PACS_TABLE_State": "WA",
+   "sde_CHELAN_PACS_TABLE_Zip": "98801",
+   "sde_CHELAN_Property_Polygons__2": "211801000000"
+  },
+  {
+   "OBJECTID": 3,
+   "SG_Address": "3249 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_1": "142 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_2": "",
+   "sde_CHELAN_PACS_TABLE_City": "WENATCHEE",
+   "sde_CHELAN_PACS_TABLE_Owner_Nam": "TESTOWNER 8FE6D3",
+   "sde_CHELAN_PACS_TABLE_Situs_Cit": "PESHASTIN",
+   "sde_CHELAN_PACS_TABLE_Situs_Sta": "WA",
+   "sde_CHELAN_PACS_TABLE_Situs_Zip": "98847",
+   "sde_CHELAN_PACS_TABLE_State": "WA",
+   "sde_CHELAN_PACS_TABLE_Zip": "98801",
+   "sde_CHELAN_Property_Polygons__2": "211802000000"
+  },
+  {
+   "OBJECTID": 4,
+   "SG_Address": "3249 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_1": "142 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_2": "",
+   "sde_CHELAN_PACS_TABLE_City": "WENATCHEE",
+   "sde_CHELAN_PACS_TABLE_Owner_Nam": "TESTOWNER 8FE6D3",
+   "sde_CHELAN_PACS_TABLE_Situs_Cit": "PESHASTIN",
+   "sde_CHELAN_PACS_TABLE_Situs_Sta": "WA",
+   "sde_CHELAN_PACS_TABLE_Situs_Zip": "98847",
+   "sde_CHELAN_PACS_TABLE_State": "WA",
+   "sde_CHELAN_PACS_TABLE_Zip": "98801",
+   "sde_CHELAN_Property_Polygons__2": "211803000000"
+  },
+  {
+   "OBJECTID": 5,
+   "SG_Address": "3249 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_1": "142 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_2": "",
+   "sde_CHELAN_PACS_TABLE_City": "WENATCHEE",
+   "sde_CHELAN_PACS_TABLE_Owner_Nam": "TESTOWNER 8FE6D3",
+   "sde_CHELAN_PACS_TABLE_Situs_Cit": "PESHASTIN",
+   "sde_CHELAN_PACS_TABLE_Situs_Sta": "WA",
+   "sde_CHELAN_PACS_TABLE_Situs_Zip": "98847",
+   "sde_CHELAN_PACS_TABLE_State": "WA",
+   "sde_CHELAN_PACS_TABLE_Zip": "98801",
+   "sde_CHELAN_Property_Polygons__2": "211804000000"
+  },
+  {
+   "OBJECTID": 6,
+   "SG_Address": "3249 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_1": "142 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_2": "",
+   "sde_CHELAN_PACS_TABLE_City": "WENATCHEE",
+   "sde_CHELAN_PACS_TABLE_Owner_Nam": "TESTOWNER 8FE6D3",
+   "sde_CHELAN_PACS_TABLE_Situs_Cit": "PESHASTIN",
+   "sde_CHELAN_PACS_TABLE_Situs_Sta": "WA",
+   "sde_CHELAN_PACS_TABLE_Situs_Zip": "98847",
+   "sde_CHELAN_PACS_TABLE_State": "WA",
+   "sde_CHELAN_PACS_TABLE_Zip": "98801",
+   "sde_CHELAN_Property_Polygons__2": "211805000000"
+  },
+  {
+   "OBJECTID": 7,
+   "SG_Address": "3249 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_1": "142 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_2": "",
+   "sde_CHELAN_PACS_TABLE_City": "WENATCHEE",
+   "sde_CHELAN_PACS_TABLE_Owner_Nam": "TESTOWNER 8FE6D3",
+   "sde_CHELAN_PACS_TABLE_Situs_Cit": "PESHASTIN",
+   "sde_CHELAN_PACS_TABLE_Situs_Sta": "WA",
+   "sde_CHELAN_PACS_TABLE_Situs_Zip": "98847",
+   "sde_CHELAN_PACS_TABLE_State": "WA",
+   "sde_CHELAN_PACS_TABLE_Zip": "98801",
+   "sde_CHELAN_Property_Polygons__2": "211806000000"
+  },
+  {
+   "OBJECTID": 8,
+   "SG_Address": "3249 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_1": "142 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_2": "",
+   "sde_CHELAN_PACS_TABLE_City": "WENATCHEE",
+   "sde_CHELAN_PACS_TABLE_Owner_Nam": "TESTOWNER 8FE6D3",
+   "sde_CHELAN_PACS_TABLE_Situs_Cit": "PESHASTIN",
+   "sde_CHELAN_PACS_TABLE_Situs_Sta": "WA",
+   "sde_CHELAN_PACS_TABLE_Situs_Zip": "98847",
+   "sde_CHELAN_PACS_TABLE_State": "WA",
+   "sde_CHELAN_PACS_TABLE_Zip": "98801",
+   "sde_CHELAN_Property_Polygons__2": "211809000000"
+  },
+  {
+   "OBJECTID": 9,
+   "SG_Address": "3249 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_1": "142 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_2": "",
+   "sde_CHELAN_PACS_TABLE_City": "WENATCHEE",
+   "sde_CHELAN_PACS_TABLE_Owner_Nam": "TESTOWNER 8FE6D3",
+   "sde_CHELAN_PACS_TABLE_Situs_Cit": "PESHASTIN",
+   "sde_CHELAN_PACS_TABLE_Situs_Sta": "WA",
+   "sde_CHELAN_PACS_TABLE_Situs_Zip": "98847",
+   "sde_CHELAN_PACS_TABLE_State": "WA",
+   "sde_CHELAN_PACS_TABLE_Zip": "98801",
+   "sde_CHELAN_Property_Polygons__2": "211810000000"
+  },
+  {
+   "OBJECTID": 10,
+   "SG_Address": "3249 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_1": "142 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_2": "",
+   "sde_CHELAN_PACS_TABLE_City": "WENATCHEE",
+   "sde_CHELAN_PACS_TABLE_Owner_Nam": "TESTOWNER 8FE6D3",
+   "sde_CHELAN_PACS_TABLE_Situs_Cit": "PESHASTIN",
+   "sde_CHELAN_PACS_TABLE_Situs_Sta": "WA",
+   "sde_CHELAN_PACS_TABLE_Situs_Zip": "98847",
+   "sde_CHELAN_PACS_TABLE_State": "WA",
+   "sde_CHELAN_PACS_TABLE_Zip": "98801",
+   "sde_CHELAN_Property_Polygons__2": "211811000000"
+  },
+  {
+   "OBJECTID": 11,
+   "SG_Address": "3249 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_1": "142 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_2": "",
+   "sde_CHELAN_PACS_TABLE_City": "WENATCHEE",
+   "sde_CHELAN_PACS_TABLE_Owner_Nam": "TESTOWNER 8FE6D3",
+   "sde_CHELAN_PACS_TABLE_Situs_Cit": "PESHASTIN",
+   "sde_CHELAN_PACS_TABLE_Situs_Sta": "WA",
+   "sde_CHELAN_PACS_TABLE_Situs_Zip": "98847",
+   "sde_CHELAN_PACS_TABLE_State": "WA",
+   "sde_CHELAN_PACS_TABLE_Zip": "98801",
+   "sde_CHELAN_Property_Polygons__2": "211812000000"
+  },
+  {
+   "OBJECTID": 12,
+   "SG_Address": "3249 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_1": "142 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_2": "",
+   "sde_CHELAN_PACS_TABLE_City": "WENATCHEE",
+   "sde_CHELAN_PACS_TABLE_Owner_Nam": "TESTOWNER 8FE6D3",
+   "sde_CHELAN_PACS_TABLE_Situs_Cit": "PESHASTIN",
+   "sde_CHELAN_PACS_TABLE_Situs_Sta": "WA",
+   "sde_CHELAN_PACS_TABLE_Situs_Zip": "98847",
+   "sde_CHELAN_PACS_TABLE_State": "WA",
+   "sde_CHELAN_PACS_TABLE_Zip": "98801",
+   "sde_CHELAN_Property_Polygons__2": "211813000000"
+  },
+  {
+   "OBJECTID": 13,
+   "SG_Address": "3249 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_1": "142 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_2": "",
+   "sde_CHELAN_PACS_TABLE_City": "WENATCHEE",
+   "sde_CHELAN_PACS_TABLE_Owner_Nam": "TESTOWNER 8FE6D3",
+   "sde_CHELAN_PACS_TABLE_Situs_Cit": "PESHASTIN",
+   "sde_CHELAN_PACS_TABLE_Situs_Sta": "WA",
+   "sde_CHELAN_PACS_TABLE_Situs_Zip": "98847",
+   "sde_CHELAN_PACS_TABLE_State": "WA",
+   "sde_CHELAN_PACS_TABLE_Zip": "98801",
+   "sde_CHELAN_Property_Polygons__2": "211814000000"
+  },
+  {
+   "OBJECTID": 14,
+   "SG_Address": "3249 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_1": "142 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_2": "",
+   "sde_CHELAN_PACS_TABLE_City": "WENATCHEE",
+   "sde_CHELAN_PACS_TABLE_Owner_Nam": "TESTOWNER 8FE6D3",
+   "sde_CHELAN_PACS_TABLE_Situs_Cit": "PESHASTIN",
+   "sde_CHELAN_PACS_TABLE_Situs_Sta": "WA",
+   "sde_CHELAN_PACS_TABLE_Situs_Zip": "98847",
+   "sde_CHELAN_PACS_TABLE_State": "WA",
+   "sde_CHELAN_PACS_TABLE_Zip": "98801",
+   "sde_CHELAN_Property_Polygons__2": "211815000000"
+  },
+  {
+   "OBJECTID": 15,
+   "SG_Address": "3249 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_1": "142 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_2": "",
+   "sde_CHELAN_PACS_TABLE_City": "WENATCHEE",
+   "sde_CHELAN_PACS_TABLE_Owner_Nam": "TESTOWNER 8FE6D3",
+   "sde_CHELAN_PACS_TABLE_Situs_Cit": "WENATCHEE",
+   "sde_CHELAN_PACS_TABLE_Situs_Sta": "WA",
+   "sde_CHELAN_PACS_TABLE_Situs_Zip": "98801",
+   "sde_CHELAN_PACS_TABLE_State": "WA",
+   "sde_CHELAN_PACS_TABLE_Zip": "98801",
+   "sde_CHELAN_Property_Polygons__2": "211903000000"
+  },
+  {
+   "OBJECTID": 16,
+   "SG_Address": "3249 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_1": "142 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_2": "",
+   "sde_CHELAN_PACS_TABLE_City": "WENATCHEE",
+   "sde_CHELAN_PACS_TABLE_Owner_Nam": "TESTOWNER 8FE6D3",
+   "sde_CHELAN_PACS_TABLE_Situs_Cit": "WENATCHEE",
+   "sde_CHELAN_PACS_TABLE_Situs_Sta": "WA",
+   "sde_CHELAN_PACS_TABLE_Situs_Zip": "98801",
+   "sde_CHELAN_PACS_TABLE_State": "WA",
+   "sde_CHELAN_PACS_TABLE_Zip": "98801",
+   "sde_CHELAN_Property_Polygons__2": "211904000000"
+  },
+  {
+   "OBJECTID": 17,
+   "SG_Address": "3249 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_1": "142 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_2": "",
+   "sde_CHELAN_PACS_TABLE_City": "WENATCHEE",
+   "sde_CHELAN_PACS_TABLE_Owner_Nam": "TESTOWNER 8FE6D3",
+   "sde_CHELAN_PACS_TABLE_Situs_Cit": "WENATCHEE",
+   "sde_CHELAN_PACS_TABLE_Situs_Sta": "WA",
+   "sde_CHELAN_PACS_TABLE_Situs_Zip": "98801",
+   "sde_CHELAN_PACS_TABLE_State": "WA",
+   "sde_CHELAN_PACS_TABLE_Zip": "98801",
+   "sde_CHELAN_Property_Polygons__2": "211905000000"
+  },
+  {
+   "OBJECTID": 18,
+   "SG_Address": "3249 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_1": "142 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_2": "",
+   "sde_CHELAN_PACS_TABLE_City": "WENATCHEE",
+   "sde_CHELAN_PACS_TABLE_Owner_Nam": "TESTOWNER 8FE6D3",
+   "sde_CHELAN_PACS_TABLE_Situs_Cit": "WENATCHEE",
+   "sde_CHELAN_PACS_TABLE_Situs_Sta": "WA",
+   "sde_CHELAN_PACS_TABLE_Situs_Zip": "98801",
+   "sde_CHELAN_PACS_TABLE_State": "WA",
+   "sde_CHELAN_PACS_TABLE_Zip": "98801",
+   "sde_CHELAN_Property_Polygons__2": "211907000000"
+  },
+  {
+   "OBJECTID": 19,
+   "SG_Address": "3249 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_1": "142 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_2": "",
+   "sde_CHELAN_PACS_TABLE_City": "WENATCHEE",
+   "sde_CHELAN_PACS_TABLE_Owner_Nam": "TESTOWNER 8FE6D3",
+   "sde_CHELAN_PACS_TABLE_Situs_Cit": "WENATCHEE",
+   "sde_CHELAN_PACS_TABLE_Situs_Sta": "WA",
+   "sde_CHELAN_PACS_TABLE_Situs_Zip": "98801",
+   "sde_CHELAN_PACS_TABLE_State": "WA",
+   "sde_CHELAN_PACS_TABLE_Zip": "98801",
+   "sde_CHELAN_Property_Polygons__2": "211908000000"
+  },
+  {
+   "OBJECTID": 20,
+   "SG_Address": "3249 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_1": "142 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_2": "",
+   "sde_CHELAN_PACS_TABLE_City": "WENATCHEE",
+   "sde_CHELAN_PACS_TABLE_Owner_Nam": "TESTOWNER 8FE6D3",
+   "sde_CHELAN_PACS_TABLE_Situs_Cit": "WENATCHEE",
+   "sde_CHELAN_PACS_TABLE_Situs_Sta": "WA",
+   "sde_CHELAN_PACS_TABLE_Situs_Zip": "98801",
+   "sde_CHELAN_PACS_TABLE_State": "WA",
+   "sde_CHELAN_PACS_TABLE_Zip": "98801",
+   "sde_CHELAN_Property_Polygons__2": "211909000000"
+  },
+  {
+   "OBJECTID": 21,
+   "SG_Address": "3249 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_1": "142 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_2": "",
+   "sde_CHELAN_PACS_TABLE_City": "WENATCHEE",
+   "sde_CHELAN_PACS_TABLE_Owner_Nam": "TESTOWNER 8FE6D3",
+   "sde_CHELAN_PACS_TABLE_Situs_Cit": "WENATCHEE",
+   "sde_CHELAN_PACS_TABLE_Situs_Sta": "WA",
+   "sde_CHELAN_PACS_TABLE_Situs_Zip": "98801",
+   "sde_CHELAN_PACS_TABLE_State": "WA",
+   "sde_CHELAN_PACS_TABLE_Zip": "98801",
+   "sde_CHELAN_Property_Polygons__2": "211910000000"
+  },
+  {
+   "OBJECTID": 22,
+   "SG_Address": "3249 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_1": "142 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_2": "",
+   "sde_CHELAN_PACS_TABLE_City": "WENATCHEE",
+   "sde_CHELAN_PACS_TABLE_Owner_Nam": "TESTOWNER 8FE6D3",
+   "sde_CHELAN_PACS_TABLE_Situs_Cit": "WENATCHEE",
+   "sde_CHELAN_PACS_TABLE_Situs_Sta": "WA",
+   "sde_CHELAN_PACS_TABLE_Situs_Zip": "98801",
+   "sde_CHELAN_PACS_TABLE_State": "WA",
+   "sde_CHELAN_PACS_TABLE_Zip": "98801",
+   "sde_CHELAN_Property_Polygons__2": "211916000000"
+  },
+  {
+   "OBJECTID": 23,
+   "SG_Address": "3249 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_1": "142 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_2": "",
+   "sde_CHELAN_PACS_TABLE_City": "WENATCHEE",
+   "sde_CHELAN_PACS_TABLE_Owner_Nam": "TESTOWNER 8FE6D3",
+   "sde_CHELAN_PACS_TABLE_Situs_Cit": "WENATCHEE",
+   "sde_CHELAN_PACS_TABLE_Situs_Sta": "WA",
+   "sde_CHELAN_PACS_TABLE_Situs_Zip": "98801",
+   "sde_CHELAN_PACS_TABLE_State": "WA",
+   "sde_CHELAN_PACS_TABLE_Zip": "98801",
+   "sde_CHELAN_Property_Polygons__2": "211917000000"
+  },
+  {
+   "OBJECTID": 24,
+   "SG_Address": "3249 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_1": "5171 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_2": "4585 TEST ST",
+   "sde_CHELAN_PACS_TABLE_City": "WENATCHEE",
+   "sde_CHELAN_PACS_TABLE_Owner_Nam": "TESTOWNER D561A2",
+   "sde_CHELAN_PACS_TABLE_Situs_Cit": "WENATCHEE",
+   "sde_CHELAN_PACS_TABLE_Situs_Sta": "WA",
+   "sde_CHELAN_PACS_TABLE_Situs_Zip": "98801",
+   "sde_CHELAN_PACS_TABLE_State": "WA",
+   "sde_CHELAN_PACS_TABLE_Zip": "98801",
+   "sde_CHELAN_Property_Polygons__2": "211918000000"
+  },
+  {
+   "OBJECTID": 25,
+   "SG_Address": "3249 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_1": "142 TEST ST",
+   "sde_CHELAN_PACS_TABLE_Address_2": "",
+   "sde_CHELAN_PACS_TABLE_City": "WENATCHEE",
+   "sde_CHELAN_PACS_TABLE_Owner_Nam": "TESTOWNER 8FE6D3",
+   "sde_CHELAN_PACS_TABLE_Situs_Cit": "WENATCHEE",
+   "sde_CHELAN_PACS_TABLE_Situs_Sta": "WA",
+   "sde_CHELAN_PACS_TABLE_Situs_Zip": "98801",
+   "sde_CHELAN_PACS_TABLE_State": "WA",
+   "sde_CHELAN_PACS_TABLE_Zip": "98801",
+   "sde_CHELAN_Property_Polygons__2": "211926000000"
+  }
+ ],
+ "layer": "https://topo.co.chelan.wa.us/arcgis/rest/services/AS/Parcels/MapServer/0",
+ "shapes": [
+  {
+   "rings": [
+    [
+     [
+      -120.6409584,
+      47.3464114
+     ],
+     [
+      -120.6409581,
+      47.3430632
+     ],
+     [
+      -120.6409581,
+      47.3430561
+     ],
+     [
+      -120.6409581,
+      47.3430561
+     ],
+     [
+      -120.6412154,
+      47.3430635
+     ],
+     [
+      -120.643025,
+      47.3431153
+     ],
+     [
+      -120.6430501,
+      47.3431102
+     ],
+     [
+      -120.6430555,
+      47.343109
+     ],
+     [
+      -120.6430558,
+      47.343109
+     ],
+     [
+      -120.6445094,
+      47.3428129
+     ],
+     [
+      -120.6459919,
+      47.3424474
+     ],
+     [
+      -120.6491964,
+      47.3415773
+     ],
+     [
+      -120.6569146,
+      47.3424463
+     ],
+     [
+      -120.6574096,
+      47.3427804
+     ],
+     [
+      -120.6573127,
+      47.3432463
+     ],
+     [
+      -120.6578621,
+      47.3439145
+     ],
+     [
+      -120.6586012,
+      47.3440466
+     ],
+     [
+      -120.6621617,
+      47.3434205
+     ],
+     [
+      -120.6621616,
+      47.343428
+     ],
+     [
+      -120.662144,
+      47.3463776
+     ],
+     [
+      -120.6409584,
+      47.3464114
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -120.5179674,
+      47.3473225
+     ],
+     [
+      -120.5171277,
+      47.3327531
+     ],
+     [
+      -120.5237163,
+      47.3327329
+     ],
+     [
+      -120.5251491,
+      47.3332416
+     ],
+     [
+      -120.5272827,
+      47.3336207
+     ],
+     [
+      -120.5285576,
+      47.3336031
+     ],
+     [
+      -120.5303764,
+      47.3335973
+     ],
+     [
+      -120.5306984,
+      47.3332533
+     ],
+     [
+      -120.5310351,
+      47.3327101
+     ],
+     [
+      -120.5353442,
+      47.3326965
+     ],
+     [
+      -120.5352229,
+      47.347254
+     ],
+     [
+      -120.5179674,
+      47.3473225
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -120.5353442,
+      47.3326965
+     ],
+     [
+      -120.5565408,
+      47.3326016
+     ],
+     [
+      -120.5565974,
+      47.347154
+     ],
+     [
+      -120.5352229,
+      47.347254
+     ],
+     [
+      -120.5353442,
+      47.3326965
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -120.5565974,
+      47.347154
+     ],
+     [
+      -120.5565408,
+      47.3326016
+     ],
+     [
+      -120.5778388,
+      47.3325949
+     ],
+     [
+      -120.5778348,
+      47.3344097
+     ],
+     [
+      -120.5778299,
+      47.3344069
+     ],
+     [
+      -120.5773994,
+      47.3341427
+     ],
+     [
+      -120.5763885,
+      47.333612
+     ],
+     [
+      -120.5753813,
+      47.3332425
+     ],
+     [
+      -120.5748534,
+      47.3331136
+     ],
+     [
+      -120.5743702,
+      47.3330549
+     ],
+     [
+      -120.5739868,
+      47.3330267
+     ],
+     [
+      -120.5735006,
+      47.3330563
+     ],
+     [
+      -120.5729274,
+      47.3331409
+     ],
+     [
+      -120.5724383,
+      47.333266
+     ],
+     [
+      -120.5721478,
+      47.3333621
+     ],
+     [
+      -120.5716225,
+      47.3336153
+     ],
+     [
+      -120.5704163,
+      47.3342428
+     ],
+     [
+      -120.5686717,
+      47.3355421
+     ],
+     [
+      -120.5680693,
+      47.335979
+     ],
+     [
+      -120.5675786,
+      47.3363552
+     ],
+     [
+      -120.5667311,
+      47.3371105
+     ],
+     [
+      -120.5663094,
+      47.3376065
+     ],
+     [
+      -120.5662258,
+      47.3377317
+     ],
+     [
+      -120.5661459,
+      47.337888
+     ],
+     [
+      -120.5658603,
+      47.3385483
+     ],
+     [
+      -120.5656727,
+      47.3390803
+     ],
+     [
+      -120.56548,
+      47.3400276
+     ],
+     [
+      -120.5654649,
+      47.340651
+     ],
+     [
+      -120.5655121,
+      47.3410795
+     ],
+     [
+      -120.5656492,
+      47.3438636
+     ],
+     [
+      -120.5657046,
+      47.3443875
+     ],
+     [
+      -120.5657517,
+      47.3451151
+     ],
+     [
+      -120.5658641,
+      47.3456717
+     ],
+     [
+      -120.5660046,
+      47.3460125
+     ],
+     [
+      -120.5661544,
+      47.3462753
+     ],
+     [
+      -120.566472,
+      47.3466325
+     ],
+     [
+      -120.5667804,
+      47.3469587
+     ],
+     [
+      -120.5672161,
+      47.3471902
+     ],
+     [
+      -120.5671751,
+      47.3471901
+     ],
+     [
+      -120.5565974,
+      47.347154
+     ]
+    ],
+    [
+     [
+      -120.5735922,
+      47.3334636
+     ],
+     [
+      -120.5739813,
+      47.3334399
+     ],
+     [
+      -120.5742843,
+      47.3334622
+     ],
+     [
+      -120.5746968,
+      47.3335123
+     ],
+     [
+      -120.5751375,
+      47.33362
+     ],
+     [
+      -120.5760565,
+      47.3339571
+     ],
+     [
+      -120.5770104,
+      47.3344579
+     ],
+     [
+      -120.5774303,
+      47.3347156
+     ],
+     [
+      -120.5778336,
+      47.3349507
+     ],
+     [
+      -120.5778063,
+      47.3472084
+     ],
+     [
+      -120.5683185,
+      47.3471921
+     ],
+     [
+      -120.568213,
+      47.3471501
+     ],
+     [
+      -120.5677629,
+      47.3469586
+     ],
+     [
+      -120.5672327,
+      47.3466764
+     ],
+     [
+      -120.5666995,
+      47.3460933
+     ],
+     [
+      -120.5665794,
+      47.3458825
+     ],
+     [
+      -120.5664579,
+      47.3455878
+     ],
+     [
+      -120.5663549,
+      47.345078
+     ],
+     [
+      -120.5663086,
+      47.3443637
+     ],
+     [
+      -120.5662534,
+      47.3438414
+     ],
+     [
+      -120.5661164,
+      47.3410584
+     ],
+     [
+      -120.5660702,
+      47.340639
+     ],
+     [
+      -120.5660844,
+      47.3400572
+     ],
+     [
+      -120.5662672,
+      47.3391587
+     ],
+     [
+      -120.5664448,
+      47.3386547
+     ],
+     [
+      -120.5667881,
+      47.3378845
+     ],
+     [
+      -120.5668468,
+      47.3377967
+     ],
+     [
+      -120.5672366,
+      47.3373381
+     ],
+     [
+      -120.568046,
+      47.3366167
+     ],
+     [
+      -120.5685148,
+      47.3362574
+     ],
+     [
+      -120.5691176,
+      47.33582
+     ],
+     [
+      -120.5708269,
+      47.3345469
+     ],
+     [
+      -120.5719809,
+      47.3339466
+     ],
+     [
+      -120.5724572,
+      47.3337171
+     ],
+     [
+      -120.5726776,
+      47.3336441
+     ],
+     [
+      -120.573099,
+      47.3335364
+     ],
+     [
+      -120.5735922,
+      47.3334636
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -120.5778063,
+      47.3472084
+     ],
+     [
+      -120.5778336,
+      47.3349507
+     ],
+     [
+      -120.5781275,
+      47.335122
+     ],
+     [
+      -120.5779042,
+      47.3357279
+     ],
+     [
+      -120.5779793,
+      47.3362514
+     ],
+     [
+      -120.5780253,
+      47.3366214
+     ],
+     [
+      -120.5786744,
+      47.337085
+     ],
+     [
+      -120.5790387,
+      47.3372187
+     ],
+     [
+      -120.5791851,
+      47.3372757
+     ],
+     [
+      -120.5827723,
+      47.3378195
+     ],
+     [
+      -120.5843261,
+      47.3381221
+     ],
+     [
+      -120.5854719,
+      47.3381374
+     ],
+     [
+      -120.5861454,
+      47.3382505
+     ],
+     [
+      -120.5867448,
+      47.3385691
+     ],
+     [
+      -120.5888598,
+      47.3390726
+     ],
+     [
+      -120.5906226,
+      47.3394246
+     ],
+     [
+      -120.5929733,
+      47.339555
+     ],
+     [
+      -120.5949731,
+      47.339462
+     ],
+     [
+      -120.5967416,
+      47.3399042
+     ],
+     [
+      -120.598908,
+      47.3405524
+     ],
+     [
+      -120.5991416,
+      47.3404648
+     ],
+     [
+      -120.5990863,
+      47.3471344
+     ],
+     [
+      -120.5778063,
+      47.3472084
+     ]
+    ],
+    [
+     [
+      -120.5778388,
+      47.3325949
+     ],
+     [
+      -120.5786046,
+      47.3325911
+     ],
+     [
+      -120.5788128,
+      47.3333984
+     ],
+     [
+      -120.5789644,
+      47.3342475
+     ],
+     [
+      -120.5783832,
+      47.3347294
+     ],
+     [
+      -120.5778348,
+      47.3344097
+     ],
+     [
+      -120.5778388,
+      47.3325949
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -120.5990863,
+      47.3471344
+     ],
+     [
+      -120.5991416,
+      47.3404648
+     ],
+     [
+      -120.6006336,
+      47.3399046
+     ],
+     [
+      -120.6022804,
+      47.3393902
+     ],
+     [
+      -120.6040654,
+      47.3390766
+     ],
+     [
+      -120.6063701,
+      47.3392328
+     ],
+     [
+      -120.6070857,
+      47.3406875
+     ],
+     [
+      -120.6086254,
+      47.3420876
+     ],
+     [
+      -120.6117727,
+      47.3429721
+     ],
+     [
+      -120.6126632,
+      47.3431616
+     ],
+     [
+      -120.6138997,
+      47.3435924
+     ],
+     [
+      -120.6147004,
+      47.3439329
+     ],
+     [
+      -120.6156312,
+      47.3443842
+     ],
+     [
+      -120.6172179,
+      47.3449933
+     ],
+     [
+      -120.6180354,
+      47.3451811
+     ],
+     [
+      -120.6192111,
+      47.3451967
+     ],
+     [
+      -120.6203474,
+      47.3445581
+     ],
+     [
+      -120.6203474,
+      47.3445589
+     ],
+     [
+      -120.6203478,
+      47.3445656
+     ],
+     [
+      -120.6204807,
+      47.3471847
+     ],
+     [
+      -120.5990863,
+      47.3471344
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -120.6236567,
+      47.3431562
+     ],
+     [
+      -120.6262052,
+      47.3418877
+     ],
+     [
+      -120.628234,
+      47.3420181
+     ],
+     [
+      -120.6294281,
+      47.3418179
+     ],
+     [
+      -120.6310057,
+      47.3411487
+     ],
+     [
+      -120.6310067,
+      47.3411486
+     ],
+     [
+      -120.631007,
+      47.3411486
+     ],
+     [
+      -120.6318965,
+      47.3410587
+     ],
+     [
+      -120.6319735,
+      47.3410509
+     ],
+     [
+      -120.6323371,
+      47.3410142
+     ],
+     [
+      -120.6323372,
+      47.3410142
+     ],
+     [
+      -120.6341167,
+      47.3415548
+     ],
+     [
+      -120.6349568,
+      47.3418765
+     ],
+     [
+      -120.6351002,
+      47.3419315
+     ],
+     [
+      -120.6354085,
+      47.3420496
+     ],
+     [
+      -120.6374369,
+      47.3429553
+     ],
+     [
+      -120.6400989,
+      47.3430315
+     ],
+     [
+      -120.6409581,
+      47.3430561
+     ],
+     [
+      -120.6409581,
+      47.3430561
+     ],
+     [
+      -120.6409581,
+      47.3430632
+     ],
+     [
+      -120.6409584,
+      47.3464114
+     ],
+     [
+      -120.6409637,
+      47.3471764
+     ],
+     [
+      -120.6293987,
+      47.3471776
+     ],
+     [
+      -120.6262053,
+      47.3471777
+     ],
+     [
+      -120.6204807,
+      47.3471847
+     ],
+     [
+      -120.6203478,
+      47.3445656
+     ],
+     [
+      -120.6203474,
+      47.3445589
+     ],
+     [
+      -120.6203474,
+      47.3445581
+     ],
+     [
+      -120.6208611,
+      47.3442694
+     ],
+     [
+      -120.6210026,
+      47.3441899
+     ],
+     [
+      -120.6214885,
+      47.3436336
+     ],
+     [
+      -120.6216739,
+      47.3434214
+     ],
+     [
+      -120.6216739,
+      47.3434213
+     ],
+     [
+      -120.6216742,
+      47.343421
+     ],
+     [
+      -120.6236567,
+      47.3431562
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -120.5778388,
+      47.3325949
+     ],
+     [
+      -120.5778519,
+      47.3313222
+     ],
+     [
+      -120.5781845,
+      47.3320983
+     ],
+     [
+      -120.5785654,
+      47.3324393
+     ],
+     [
+      -120.5786046,
+      47.3325911
+     ],
+     [
+      -120.5778388,
+      47.3325949
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -120.5566305,
+      47.3180343
+     ],
+     [
+      -120.5688456,
+      47.318042
+     ],
+     [
+      -120.5688772,
+      47.3185918
+     ],
+     [
+      -120.5694475,
+      47.3207186
+     ],
+     [
+      -120.5708996,
+      47.3227922
+     ],
+     [
+      -120.5725166,
+      47.3238524
+     ],
+     [
+      -120.5768552,
+      47.3264729
+     ],
+     [
+      -120.5769281,
+      47.3277343
+     ],
+     [
+      -120.5770857,
+      47.3285925
+     ],
+     [
+      -120.5773228,
+      47.3298843
+     ],
+     [
+      -120.5775519,
+      47.3305552
+     ],
+     [
+      -120.5777564,
+      47.3310994
+     ],
+     [
+      -120.5778519,
+      47.3313222
+     ],
+     [
+      -120.5778388,
+      47.3325949
+     ],
+     [
+      -120.5565408,
+      47.3326016
+     ],
+     [
+      -120.5566305,
+      47.3180343
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -120.5354072,
+      47.3182636
+     ],
+     [
+      -120.5566305,
+      47.3180343
+     ],
+     [
+      -120.5565408,
+      47.3326016
+     ],
+     [
+      -120.5353442,
+      47.3326965
+     ],
+     [
+      -120.5354072,
+      47.3182636
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -120.5284751,
+      47.3182939
+     ],
+     [
+      -120.5354072,
+      47.3182636
+     ],
+     [
+      -120.5353442,
+      47.3326965
+     ],
+     [
+      -120.5310351,
+      47.3327101
+     ],
+     [
+      -120.5315736,
+      47.3318413
+     ],
+     [
+      -120.5325402,
+      47.3295945
+     ],
+     [
+      -120.5318624,
+      47.3279061
+     ],
+     [
+      -120.5309427,
+      47.3264915
+     ],
+     [
+      -120.5308872,
+      47.3246725
+     ],
+     [
+      -120.5309982,
+      47.3239459
+     ],
+     [
+      -120.5311178,
+      47.3223467
+     ],
+     [
+      -120.5304251,
+      47.3202081
+     ],
+     [
+      -120.5302039,
+      47.3196004
+     ],
+     [
+      -120.5288981,
+      47.3190053
+     ],
+     [
+      -120.5285149,
+      47.31843
+     ],
+     [
+      -120.5284751,
+      47.3182939
+     ]
+    ],
+    [
+     [
+      -120.5171277,
+      47.3327531
+     ],
+     [
+      -120.5164537,
+      47.3209126
+     ],
+     [
+      -120.5167958,
+      47.3211283
+     ],
+     [
+      -120.5182531,
+      47.3230767
+     ],
+     [
+      -120.5193615,
+      47.3254044
+     ],
+     [
+      -120.5195647,
+      47.3273165
+     ],
+     [
+      -120.5213615,
+      47.3287682
+     ],
+     [
+      -120.5235349,
+      47.33012
+     ],
+     [
+      -120.5233442,
+      47.330836
+     ],
+     [
+      -120.5226345,
+      47.3310815
+     ],
+     [
+      -120.5218695,
+      47.3317308
+     ],
+     [
+      -120.52241,
+      47.3321295
+     ],
+     [
+      -120.5232598,
+      47.3325709
+     ],
+     [
+      -120.5237163,
+      47.3327329
+     ],
+     [
+      -120.5171277,
+      47.3327531
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -120.5327071,
+      47.3147589
+     ],
+     [
+      -120.5354468,
+      47.3141755
+     ],
+     [
+      -120.5354072,
+      47.3182636
+     ],
+     [
+      -120.5284751,
+      47.3182939
+     ],
+     [
+      -120.5282951,
+      47.3176783
+     ],
+     [
+      -120.5279997,
+      47.3171681
+     ],
+     [
+      -120.5284919,
+      47.3163329
+     ],
+     [
+      -120.5298346,
+      47.3156689
+     ],
+     [
+      -120.5315524,
+      47.3153279
+     ],
+     [
+      -120.5327071,
+      47.3147589
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -120.5478759,
+      47.3094152
+     ],
+     [
+      -120.5475201,
+      47.3073019
+     ],
+     [
+      -120.5488664,
+      47.3070068
+     ],
+     [
+      -120.5501794,
+      47.3074757
+     ],
+     [
+      -120.5521,
+      47.3081197
+     ],
+     [
+      -120.5540594,
+      47.3078376
+     ],
+     [
+      -120.5564478,
+      47.3070337
+     ],
+     [
+      -120.556682,
+      47.3070002
+     ],
+     [
+      -120.5566305,
+      47.3180343
+     ],
+     [
+      -120.5354072,
+      47.3182636
+     ],
+     [
+      -120.5354468,
+      47.3141755
+     ],
+     [
+      -120.5375433,
+      47.313729
+     ],
+     [
+      -120.546239,
+      47.3121429
+     ],
+     [
+      -120.5469879,
+      47.3119339
+     ],
+     [
+      -120.5478759,
+      47.3094152
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -120.556682,
+      47.3070002
+     ],
+     [
+      -120.559894,
+      47.3065403
+     ],
+     [
+      -120.5617155,
+      47.3069929
+     ],
+     [
+      -120.5641515,
+      47.3077827
+     ],
+     [
+      -120.5667714,
+      47.3088643
+     ],
+     [
+      -120.5689296,
+      47.3099179
+     ],
+     [
+      -120.5699777,
+      47.3107951
+     ],
+     [
+      -120.5704338,
+      47.3122717
+     ],
+     [
+      -120.5704862,
+      47.3126777
+     ],
+     [
+      -120.5694025,
+      47.3145624
+     ],
+     [
+      -120.5687401,
+      47.3162041
+     ],
+     [
+      -120.5688456,
+      47.318042
+     ],
+     [
+      -120.5566305,
+      47.3180343
+     ],
+     [
+      -120.556682,
+      47.3070002
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -120.4305148,
+      47.3470142
+     ],
+     [
+      -120.4305261,
+      47.3325892
+     ],
+     [
+      -120.4517409,
+      47.3326761
+     ],
+     [
+      -120.4517504,
+      47.3470566
+     ],
+     [
+      -120.4312691,
+      47.3470221
+     ],
+     [
+      -120.4305148,
+      47.3470142
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -120.4517409,
+      47.3326761
+     ],
+     [
+      -120.4730514,
+      47.3326982
+     ],
+     [
+      -120.4729712,
+      47.3471307
+     ],
+     [
+      -120.4529276,
+      47.3470828
+     ],
+     [
+      -120.4517504,
+      47.3470566
+     ],
+     [
+      -120.4517409,
+      47.3326761
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -120.4729712,
+      47.3471307
+     ],
+     [
+      -120.4730514,
+      47.3326982
+     ],
+     [
+      -120.4942919,
+      47.3327958
+     ],
+     [
+      -120.4941942,
+      47.3471739
+     ],
+     [
+      -120.4745064,
+      47.3471466
+     ],
+     [
+      -120.4729712,
+      47.3471307
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -120.4942919,
+      47.3327958
+     ],
+     [
+      -120.4941968,
+      47.3183054
+     ],
+     [
+      -120.5012007,
+      47.3183283
+     ],
+     [
+      -120.5102872,
+      47.3183392
+     ],
+     [
+      -120.513561,
+      47.3196992
+     ],
+     [
+      -120.5156135,
+      47.3203828
+     ],
+     [
+      -120.5164537,
+      47.3209126
+     ],
+     [
+      -120.5171277,
+      47.3327531
+     ],
+     [
+      -120.5012017,
+      47.3327807
+     ],
+     [
+      -120.4942919,
+      47.3327958
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -120.4730514,
+      47.3326982
+     ],
+     [
+      -120.4729497,
+      47.3181897
+     ],
+     [
+      -120.4941968,
+      47.3183054
+     ],
+     [
+      -120.4942919,
+      47.3327958
+     ],
+     [
+      -120.4730514,
+      47.3326982
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -120.451764,
+      47.3181703
+     ],
+     [
+      -120.4729497,
+      47.3181897
+     ],
+     [
+      -120.4730514,
+      47.3326982
+     ],
+     [
+      -120.4517409,
+      47.3326761
+     ],
+     [
+      -120.451764,
+      47.3181703
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -120.4305261,
+      47.3325892
+     ],
+     [
+      -120.4305301,
+      47.3180559
+     ],
+     [
+      -120.451764,
+      47.3181703
+     ],
+     [
+      -120.4517409,
+      47.3326761
+     ],
+     [
+      -120.4305261,
+      47.3325892
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -120.4517195,
+      47.303132
+     ],
+     [
+      -120.4677046,
+      47.303179
+     ],
+     [
+      -120.4678241,
+      47.3032449
+     ],
+     [
+      -120.4685921,
+      47.3036682
+     ],
+     [
+      -120.4693501,
+      47.3039278
+     ],
+     [
+      -120.4703406,
+      47.3040666
+     ],
+     [
+      -120.4705008,
+      47.3041423
+     ],
+     [
+      -120.4712008,
+      47.3045446
+     ],
+     [
+      -120.4715004,
+      47.3048481
+     ],
+     [
+      -120.4719046,
+      47.3050461
+     ],
+     [
+      -120.4720954,
+      47.3051403
+     ],
+     [
+      -120.4723018,
+      47.3052438
+     ],
+     [
+      -120.472857,
+      47.3053678
+     ],
+     [
+      -120.4729497,
+      47.3181897
+     ],
+     [
+      -120.451764,
+      47.3181703
+     ],
+     [
+      -120.4517195,
+      47.303132
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -120.4729497,
+      47.3181897
+     ],
+     [
+      -120.472857,
+      47.3053678
+     ],
+     [
+      -120.4734981,
+      47.3056483
+     ],
+     [
+      -120.4737016,
+      47.3056437
+     ],
+     [
+      -120.473959,
+      47.3057303
+     ],
+     [
+      -120.4743023,
+      47.3058459
+     ],
+     [
+      -120.4747045,
+      47.3060437
+     ],
+     [
+      -120.4753008,
+      47.3064439
+     ],
+     [
+      -120.4756056,
+      47.3067476
+     ],
+     [
+      -120.4758044,
+      47.306851
+     ],
+     [
+      -120.4767187,
+      47.307096
+     ],
+     [
+      -120.4769097,
+      47.3071541
+     ],
+     [
+      -120.4776783,
+      47.3070451
+     ],
+     [
+      -120.4781658,
+      47.306993
+     ],
+     [
+      -120.4784045,
+      47.3069442
+     ],
+     [
+      -120.478605,
+      47.3069396
+     ],
+     [
+      -120.4788012,
+      47.3068449
+     ],
+     [
+      -120.4788977,
+      47.306649
+     ],
+     [
+      -120.4796021,
+      47.3063496
+     ],
+     [
+      -120.4797045,
+      47.306244
+     ],
+     [
+      -120.4800994,
+      47.3060456
+     ],
+     [
+      -120.4804032,
+      47.3057463
+     ],
+     [
+      -120.4806007,
+      47.3054448
+     ],
+     [
+      -120.480701,
+      47.304844
+     ],
+     [
+      -120.4808998,
+      47.3046504
+     ],
+     [
+      -120.4809977,
+      47.3045445
+     ],
+     [
+      -120.4812046,
+      47.304639
+     ],
+     [
+      -120.4816024,
+      47.3053498
+     ],
+     [
+      -120.482212,
+      47.3055792
+     ],
+     [
+      -120.4822507,
+      47.30567
+     ],
+     [
+      -120.4823642,
+      47.3057175
+     ],
+     [
+      -120.4825568,
+      47.3057036
+     ],
+     [
+      -120.4839191,
+      47.3062285
+     ],
+     [
+      -120.4853699,
+      47.3067823
+     ],
+     [
+      -120.4866012,
+      47.3072502
+     ],
+     [
+      -120.487301,
+      47.3072477
+     ],
+     [
+      -120.4878052,
+      47.3073487
+     ],
+     [
+      -120.4883982,
+      47.3076497
+     ],
+     [
+      -120.4885958,
+      47.3079509
+     ],
+     [
+      -120.4884987,
+      47.3081468
+     ],
+     [
+      -120.4881999,
+      47.3085453
+     ],
+     [
+      -120.487596,
+      47.3090449
+     ],
+     [
+      -120.4875982,
+      47.309243
+     ],
+     [
+      -120.4875995,
+      47.3093509
+     ],
+     [
+      -120.4875972,
+      47.3095488
+     ],
+     [
+      -120.4874983,
+      47.3099517
+     ],
+     [
+      -120.487402,
+      47.3103456
+     ],
+     [
+      -120.4874027,
+      47.3108495
+     ],
+     [
+      -120.4879041,
+      47.3114454
+     ],
+     [
+      -120.4883012,
+      47.3117511
+     ],
+     [
+      -120.4886018,
+      47.3119377
+     ],
+     [
+      -120.489093,
+      47.3122453
+     ],
+     [
+      -120.4901988,
+      47.3127466
+     ],
+     [
+      -120.4909996,
+      47.3133401
+     ],
+     [
+      -120.4910643,
+      47.3135394
+     ],
+     [
+      -120.4911009,
+      47.3136482
+     ],
+     [
+      -120.4912976,
+      47.3138506
+     ],
+     [
+      -120.4920002,
+      47.3140459
+     ],
+     [
+      -120.4924074,
+      47.3143518
+     ],
+     [
+      -120.4928163,
+      47.3146217
+     ],
+     [
+      -120.4930025,
+      47.3147427
+     ],
+     [
+      -120.4933044,
+      47.3150464
+     ],
+     [
+      -120.4935041,
+      47.3152487
+     ],
+     [
+      -120.4940009,
+      47.3153492
+     ],
+     [
+      -120.4941693,
+      47.3153833
+     ],
+     [
+      -120.4941968,
+      47.3183054
+     ],
+     [
+      -120.4729497,
+      47.3181897
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -120.4941968,
+      47.3183054
+     ],
+     [
+      -120.4941693,
+      47.3153833
+     ],
+     [
+      -120.4945041,
+      47.3154504
+     ],
+     [
+      -120.4953039,
+      47.3157469
+     ],
+     [
+      -120.4958962,
+      47.315949
+     ],
+     [
+      -120.4960807,
+      47.3162498
+     ],
+     [
+      -120.4962053,
+      47.3164505
+     ],
+     [
+      -120.4966003,
+      47.3169452
+     ],
+     [
+      -120.4969005,
+      47.3173477
+     ],
+     [
+      -120.4972068,
+      47.3174444
+     ],
+     [
+      -120.4980059,
+      47.3175427
+     ],
+     [
+      -120.4987977,
+      47.3174432
+     ],
+     [
+      -120.4992056,
+      47.317254
+     ],
+     [
+      -120.4994991,
+      47.3171435
+     ],
+     [
+      -120.5002012,
+      47.3170419
+     ],
+     [
+      -120.5006975,
+      47.3170436
+     ],
+     [
+      -120.5009065,
+      47.3171471
+     ],
+     [
+      -120.5012006,
+      47.3170096
+     ],
+     [
+      -120.5025536,
+      47.3177409
+     ],
+     [
+      -120.5033108,
+      47.3176856
+     ],
+     [
+      -120.5074515,
+      47.3174607
+     ],
+     [
+      -120.5083043,
+      47.3175153
+     ],
+     [
+      -120.5102872,
+      47.3183392
+     ],
+     [
+      -120.5012007,
+      47.3183283
+     ],
+     [
+      -120.4941968,
+      47.3183054
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -120.4082489,
+      47.2752226
+     ],
+     [
+      -120.4179873,
+      47.2750638
+     ],
+     [
+      -120.4181946,
+      47.275098
+     ],
+     [
+      -120.418899,
+      47.2751481
+     ],
+     [
+      -120.4194322,
+      47.2750824
+     ],
+     [
+      -120.4197031,
+      47.275079
+     ],
+     [
+      -120.4198993,
+      47.2750765
+     ],
+     [
+      -120.4203975,
+      47.2751459
+     ],
+     [
+      -120.4210974,
+      47.2751437
+     ],
+     [
+      -120.4219639,
+      47.2750505
+     ],
+     [
+      -120.4222001,
+      47.2750475
+     ],
+     [
+      -120.4224037,
+      47.275045
+     ],
+     [
+      -120.4276691,
+      47.2749785
+     ],
+     [
+      -120.4277596,
+      47.2750132
+     ],
+     [
+      -120.4280873,
+      47.2751387
+     ],
+     [
+      -120.428769,
+      47.2755412
+     ],
+     [
+      -120.4290389,
+      47.275732
+     ],
+     [
+      -120.4295822,
+      47.2893188
+     ],
+     [
+      -120.4087024,
+      47.2892173
+     ],
+     [
+      -120.4082489,
+      47.2752226
+     ]
+    ]
+   ]
+  }
+ ],
+ "where": "1=1"
+}

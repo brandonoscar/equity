@@ -1,0 +1,25 @@
+source_id: mi.st_joseph.last_sale
+state: MI
+county_fips: "26149"
+# St. Joseph County MI parcel layer (the layer mi.st_joseph.parcels reads; 28,346 rows, 24,295
+# with SSALEDATE on 2026-12-23): each parcel's latest sale as the layer carries it. No price is
+# published. No seller or buyer is published. One DEED instrument per parcel and sale date, no
+# parties, linked to 26149-<Tax_ID>: the mi.st_joseph.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://services5.arcgis.com/jvZ2ldpSLd1kK0tx/arcgis/rest/services/StJoeCoParcelsAGOWM/FeatureServer/0
+where: "SSALEDATE >= DATE '1901-01-01' AND SSALEDATE <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, Tax_ID, SSALEDATE]
+date_field: SSALEDATE
+single_partition: true
+uid: [Tax_ID, SSALEDATE]
+doc_type: DEED
+doc_type_raw: St. Joseph County MI assessor last sale
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: Tax_ID, county_fips: "26149"}   # = mi.st_joseph.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=1b0c22312637480f9d23de9e624d2692
+  summary: "St. Joseph County (MI) GIS ArcGIS Online org (items by JADavis4: Access GIS, PrecinctsAGOWM, ZoningAGOWM, CountyRoadsAGOWM, county aerials) item 'StJoeCoParcelsAGOWM', description 'St. Joseph County Parcel Data', public hosted feature service, no login, token or fee. No licenseInfo or accessInformation (read 2026-12-18); no use restriction found. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "CITY": "HANOVER",
+   "CamaFullNumber": "03-069-01",
+   "CoOwner_Full_Name": "TESTOWNER 509B90",
+   "LOCATION": "TESTOWNER 6B395F",
+   "MAILING_ADDRESS": "5466 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 1,
+   "OWNER_NAME": "TESTOWNER FA93E6",
+   "STATE": "NH",
+   "ZIP": "03755-3116"
+  },
+  {
+   "CITY": "HANOVER",
+   "CamaFullNumber": "03-042-01",
+   "CoOwner_Full_Name": "TESTOWNER C679C0",
+   "LOCATION": "TESTOWNER 00732D",
+   "MAILING_ADDRESS": "6072 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 2,
+   "OWNER_NAME": "TESTOWNER 2BDE0A",
+   "STATE": "NH",
+   "ZIP": "03755-3412"
+  },
+  {
+   "CITY": "HANOVER",
+   "CamaFullNumber": "03-044-01",
+   "CoOwner_Full_Name": "TESTOWNER 85AD07",
+   "LOCATION": "TESTOWNER 7AFC92",
+   "MAILING_ADDRESS": "6183 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 3,
+   "OWNER_NAME": "TESTOWNER BD4E29",
+   "STATE": "NH",
+   "ZIP": "03755-3403"
+  },
+  {
+   "CITY": "HANOVER",
+   "CamaFullNumber": "03-045-01",
+   "CoOwner_Full_Name": "TESTOWNER 40B198",
+   "LOCATION": "TESTOWNER BAB72C",
+   "MAILING_ADDRESS": "4013 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 4,
+   "OWNER_NAME": "TESTOWNER 2211E8",
+   "STATE": "NH",
+   "ZIP": "03755-3403"
+  },
+  {
+   "CITY": "HANOVER",
+   "CamaFullNumber": "03-084-01",
+   "CoOwner_Full_Name": "TESTOWNER B48223",
+   "LOCATION": "TESTOWNER 38BD5C",
+   "MAILING_ADDRESS": "5991 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 5,
+   "OWNER_NAME": "TESTOWNER 9CB0CF",
+   "STATE": "NH",
+   "ZIP": "03755-3403"
+  },
+  {
+   "CITY": "HANOVER",
+   "CamaFullNumber": "03-085-01",
+   "CoOwner_Full_Name": "TESTOWNER B48223",
+   "LOCATION": "TESTOWNER 176289",
+   "MAILING_ADDRESS": "5991 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 6,
+   "OWNER_NAME": "TESTOWNER 9CB0CF",
+   "STATE": "NH",
+   "ZIP": "03755-3403"
+  },
+  {
+   "CITY": "HANOVER",
+   "CamaFullNumber": "03-041-01",
+   "CoOwner_Full_Name": "TESTOWNER C679C0",
+   "LOCATION": "TESTOWNER 6B5CE4",
+   "MAILING_ADDRESS": "6072 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 7,
+   "OWNER_NAME": "TESTOWNER 2BDE0A",
+   "STATE": "NH",
+   "ZIP": "03755-3412"
+  },
+  {
+   "CITY": "BELLAIRE",
+   "CamaFullNumber": "03-043-01",
+   "CoOwner_Full_Name": "TESTOWNER 131F39",
+   "LOCATION": "TESTOWNER C201A9",
+   "MAILING_ADDRESS": "4278 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 8,
+   "OWNER_NAME": "TESTOWNER 084DB9",
+   "STATE": "TX",
+   "ZIP": "77401-5010"
+  },
+  {
+   "CITY": "HANOVER",
+   "CamaFullNumber": "03-001-01",
+   "CoOwner_Full_Name": "TESTOWNER 117949",
+   "LOCATION": "TESTOWNER 4E6263",
+   "MAILING_ADDRESS": "7200 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 9,
+   "OWNER_NAME": "TESTOWNER AA2E40",
+   "STATE": "NH",
+   "ZIP": "03755-3422"
+  },
+  {
+   "CITY": "HANOVER",
+   "CamaFullNumber": "03-035-01",
+   "CoOwner_Full_Name": "TESTOWNER 8AFA5E",
+   "LOCATION": "TESTOWNER E2D903",
+   "MAILING_ADDRESS": "2302 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 10,
+   "OWNER_NAME": "TESTOWNER B122D3",
+   "STATE": "NH",
+   "ZIP": "03755-3402"
+  },
+  {
+   "CITY": "HANOVER",
+   "CamaFullNumber": "03-036-01",
+   "CoOwner_Full_Name": null,
+   "LOCATION": "TESTOWNER 775D44",
+   "MAILING_ADDRESS": "3764 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 11,
+   "OWNER_NAME": "TESTOWNER 855697",
+   "STATE": "NH",
+   "ZIP": "03755-3402"
+  },
+  {
+   "CITY": "ETNA",
+   "CamaFullNumber": "03-066-01",
+   "CoOwner_Full_Name": null,
+   "LOCATION": "TESTOWNER 629216",
+   "MAILING_ADDRESS": "7915 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 12,
+   "OWNER_NAME": "TESTOWNER 51672F",
+   "STATE": "NH",
+   "ZIP": "03750"
+  },
+  {
+   "CITY": "HANOVER",
+   "CamaFullNumber": "03-002-01",
+   "CoOwner_Full_Name": "TESTOWNER 3BF4E1",
+   "LOCATION": "TESTOWNER FBFFD7",
+   "MAILING_ADDRESS": "676 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 13,
+   "OWNER_NAME": "TESTOWNER 7B823D",
+   "STATE": "NH",
+   "ZIP": "03755-3422"
+  },
+  {
+   "CITY": "HANOVER",
+   "CamaFullNumber": "02-141-01",
+   "CoOwner_Full_Name": "TESTOWNER 7558BA",
+   "LOCATION": "TESTOWNER FF5EBB",
+   "MAILING_ADDRESS": "2469 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 14,
+   "OWNER_NAME": "TESTOWNER F6E202",
+   "STATE": "NH",
+   "ZIP": "03755-3421"
+  },
+  {
+   "CITY": "WEST LEBANON",
+   "CamaFullNumber": "03-037-01",
+   "CoOwner_Full_Name": null,
+   "LOCATION": "TESTOWNER 94EDD3",
+   "MAILING_ADDRESS": "6243 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 15,
+   "OWNER_NAME": "TESTOWNER 9CED13 LLC",
+   "STATE": "NH",
+   "ZIP": "03784-5500"
+  },
+  {
+   "CITY": "HANOVER",
+   "CamaFullNumber": "02-140-01",
+   "CoOwner_Full_Name": "TESTOWNER 1EC36F",
+   "LOCATION": "TESTOWNER 9FA6F6",
+   "MAILING_ADDRESS": "5949 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 16,
+   "OWNER_NAME": "TESTOWNER 46F49A",
+   "STATE": "NH",
+   "ZIP": "03755-3421"
+  },
+  {
+   "CITY": "HANOVER",
+   "CamaFullNumber": "03-034-01",
+   "CoOwner_Full_Name": null,
+   "LOCATION": "TESTOWNER B8A97D",
+   "MAILING_ADDRESS": "504 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 17,
+   "OWNER_NAME": "TESTOWNER CE0B6A LLC",
+   "STATE": "NH",
+   "ZIP": "03755-3423"
+  },
+  {
+   "CITY": "HANOVER",
+   "CamaFullNumber": "03-072-01",
+   "CoOwner_Full_Name": "TESTOWNER D3F831",
+   "LOCATION": "TESTOWNER 8DA44D",
+   "MAILING_ADDRESS": "1154 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 18,
+   "OWNER_NAME": "TESTOWNER BA54C8",
+   "STATE": "NH",
+   "ZIP": "03755-0126"
+  },
+  {
+   "CITY": "HANOVER",
+   "CamaFullNumber": "03-040-01",
+   "CoOwner_Full_Name": "TESTOWNER 641023",
+   "LOCATION": "TESTOWNER 4D09BE",
+   "MAILING_ADDRESS": "6258 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 19,
+   "OWNER_NAME": "TESTOWNER 1474E8",
+   "STATE": "NH",
+   "ZIP": "03755-3400"
+  },
+  {
+   "CITY": "HANOVER",
+   "CamaFullNumber": "03-003-01",
+   "CoOwner_Full_Name": "TESTOWNER DD3CC9",
+   "LOCATION": "TESTOWNER 3545AD",
+   "MAILING_ADDRESS": "2650 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 20,
+   "OWNER_NAME": "TESTOWNER FCED1B",
+   "STATE": "NH",
+   "ZIP": "03755-3422"
+  },
+  {
+   "CITY": "HANOVER",
+   "CamaFullNumber": "03-033-01",
+   "CoOwner_Full_Name": "TESTOWNER DD96DF",
+   "LOCATION": "TESTOWNER 7B35E4",
+   "MAILING_ADDRESS": "6224 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 21,
+   "OWNER_NAME": "TESTOWNER 540243",
+   "STATE": "NH",
+   "ZIP": "03755-3423"
+  },
+  {
+   "CITY": "HANOVER",
+   "CamaFullNumber": "03-004-01",
+   "CoOwner_Full_Name": "TESTOWNER 1A57D3",
+   "LOCATION": "TESTOWNER 70D23A",
+   "MAILING_ADDRESS": "3286 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 22,
+   "OWNER_NAME": "TESTOWNER BEE9B9",
+   "STATE": "NH",
+   "ZIP": "03755-3422"
+  },
+  {
+   "CITY": "HANOVER",
+   "CamaFullNumber": "03-071-01",
+   "CoOwner_Full_Name": "TESTOWNER D3F831",
+   "LOCATION": "TESTOWNER 2FBE7C",
+   "MAILING_ADDRESS": "1154 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 23,
+   "OWNER_NAME": "TESTOWNER BA54C8",
+   "STATE": "NH",
+   "ZIP": "03755-0126"
+  },
+  {
+   "CITY": "HANOVER",
+   "CamaFullNumber": "02-071-01",
+   "CoOwner_Full_Name": "TESTOWNER 26C59C",
+   "LOCATION": "TESTOWNER 5B4806",
+   "MAILING_ADDRESS": "7835 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 24,
+   "OWNER_NAME": "TESTOWNER 2FB8A7",
+   "STATE": "NH",
+   "ZIP": "03755-3404"
+  },
+  {
+   "CITY": "HANOVER",
+   "CamaFullNumber": "03-005-01",
+   "CoOwner_Full_Name": "TESTOWNER 4BE584",
+   "LOCATION": "TESTOWNER 90BFA7",
+   "MAILING_ADDRESS": "3830 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 25,
+   "OWNER_NAME": "TESTOWNER 68A669",
+   "STATE": "NH",
+   "ZIP": "03755-3422"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/rdJ2ehOugHqP6CdX/arcgis/rest/services/AxisGISDataSync/FeatureServer/89",
+ "shapes": [
+  {
+   "centroid": [
+    -72.1713929,
+    43.6622264
+   ]
+  },
+  {
+   "centroid": [
+    -72.1862703,
+    43.6654168
+   ]
+  },
+  {
+   "centroid": [
+    -72.189753,
+    43.6661367
+   ]
+  },
+  {
+   "centroid": [
+    -72.1908175,
+    43.6663765
+   ]
+  },
+  {
+   "centroid": [
+    -72.1886891,
+    43.6661958
+   ]
+  },
+  {
+   "centroid": [
+    -72.1878159,
+    43.6664783
+   ]
+  },
+  {
+   "centroid": [
+    -72.1856367,
+    43.6665684
+   ]
+  },
+  {
+   "centroid": [
+    -72.1869233,
+    43.6668135
+   ]
+  },
+  {
+   "centroid": [
+    -72.1923849,
+    43.6668936
+   ]
+  },
+  {
+   "centroid": [
+    -72.1899799,
+    43.6672212
+   ]
+  },
+  {
+   "centroid": [
+    -72.1883398,
+    43.6674819
+   ]
+  },
+  {
+   "centroid": [
+    -72.1742098,
+    43.6665419
+   ]
+  },
+  {
+   "centroid": [
+    -72.1916376,
+    43.6675792
+   ]
+  },
+  {
+   "centroid": [
+    -72.1946363,
+    43.6673672
+   ]
+  },
+  {
+   "centroid": [
+    -72.1869871,
+    43.6678325
+   ]
+  },
+  {
+   "centroid": [
+    -72.1962417,
+    43.6677689
+   ]
+  },
+  {
+   "centroid": [
+    -72.1893587,
+    43.6679227
+   ]
+  },
+  {
+   "centroid": [
+    -72.1582862,
+    43.6674673
+   ]
+  },
+  {
+   "centroid": [
+    -72.1855987,
+    43.6677744
+   ]
+  },
+  {
+   "centroid": [
+    -72.1911401,
+    43.6680547
+   ]
+  },
+  {
+   "centroid": [
+    -72.1887094,
+    43.6685611
+   ]
+  },
+  {
+   "centroid": [
+    -72.1906272,
+    43.6685531
+   ]
+  },
+  {
+   "centroid": [
+    -72.1557536,
+    43.6670268
+   ]
+  },
+  {
+   "centroid": [
+    -72.2005996,
+    43.6686651
+   ]
+  },
+  {
+   "centroid": [
+    -72.1900919,
+    43.6690696
+   ]
+  }
+ ],
+ "where": "(CamaFullNumber IS NOT NULL AND OWNER_NAME > ' ') AND (1=1)"
+}

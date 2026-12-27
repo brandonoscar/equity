@@ -1,0 +1,31 @@
+source_id: la.acadia.last_sale
+state: LA
+county_fips: "22001"
+# Acadia Parish LA Assessor's parcel layer (46,684 rows, 15,933 with a purchase price on
+# 2026-12-23): each assessment's last recorded transfer, read only where it has a price and its
+# instrument type is a conveyance (redemptions, corrections, liens, leases and servitudes are not
+# sales). instru_no is the Clerk's instrument number. No seller or buyer is published. One
+# instrument per assessment and transfer date, no parties, the price as consideration, linked to
+# 22001-<ASSESSMENT_NO>: the la.acadia.parcels key (that layer's config is on branch
+# claude/county-parcels-r2-1797615061; it writes the last deed of record without its price).
+# Only sales dated 2016-12-11 on are read (the project's data window).
+api: arcgis
+layer_url: https://services3.arcgis.com/cWVjJ3EL88oVeYPk/arcgis/rest/services/Tax_Parcel_CAMA_One_to_One_View/FeatureServer/0
+where: "purchase_price > 0 AND instr_type IN ('Cash Sale', 'ACT OF SALE', 'Credit Sale', 'Parish Tax Sale', 'City Tax Sale', 'Tax Sale', 'Warranty Deed', 'Quit Claim', 'Mortgage Sale', 'Sheriff Sale', 'Sheriffs Sale', 'Partition by Licitation', 'Act of Donation', 'Deed', 'Act of Transfer', 'Dation Paiement', 'Act of Conveyance', 'Exchange', 'Bond for Deed') AND transfer_date >= DATE '2016-12-11'"
+order_by: [ObjectId]
+select: [ObjectId, ASSESSMENT_NO, transfer_date, purchase_price, instru_no, instr_type]
+date_field: transfer_date
+partition: year
+first_year: 2016     # the data window starts 2016-12-11 (see where)
+uid: [ASSESSMENT_NO, transfer_date]
+doc_type: {field: instr_type, map: {Bond for Deed: LAND_CONTRACT}, default: DEED}
+doc_type_raw: {field: instr_type}
+consideration: purchase_price
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: ASSESSMENT_NO, county_fips: "22001"}   # = la.acadia.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=ce3593f9b00c45f58ba3a713098bee41
+  summary: "Acadia Parish Assessor's hosted parcel layer (account ES2support_apa), public hosted feature service, no login, token or fee. No item description, licence, copyright or access text (item read 2026-12-18 on branch claude/county-parcels-r2-1797615061, layer read 2026-12-23): no terms found, and none that bar automated or bulk use. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-18
+  cost_model: free

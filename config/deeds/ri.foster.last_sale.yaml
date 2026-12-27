@@ -1,0 +1,28 @@
+source_id: ri.foster.last_sale
+state: RI
+county_fips: "44007"
+# Town of Foster (RI) parcel layer (the layer ri.foster.parcels reads): each parcel's last sale:
+# recording date, price, book and page. No seller or buyer is published. One DEED instrument
+# per parcel and date, no parties, the price as consideration (0 = none).
+api: arcgis
+layer_url: https://services3.arcgis.com/8RrO0ekquQVFmkUS/arcgis/rest/services/CAMA_Sept2026_parcels_w_newCama_view/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, parcel_id, SLH_RECORD_DATE, SLH_PRICE, SLH_BOOK, SLH_PAGE]
+date_field: SLH_RECORD_DATE
+partition: year
+first_year: 2016
+where: "SLH_RECORD_DATE >= DATE '2016-12-11'"
+rewrite:   # ri.foster.parcels parcel_id_prefix
+  parcel_id: {pattern: "^", replace: "FO "}
+doc_type: DEED
+uid: [parcel_id, SLH_RECORD_DATE]
+doc_type_raw: Foster RI assessor last sale
+consideration: SLH_PRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: parcel_id, county_fips: "44007"}
+terms:
+  url: https://www.arcgis.com/home/item.html?id=c8ef80d019fb4f2ebefd9fbd4ac3f148
+  summary: "Town of Foster (RI) ('CAMA_Sept2026_parcels_w_newCama view', parcels as of October 22, 2026) public hosted ArcGIS Online feature service, no login, token or fee. The item has no license, access information or use clause (read 2026-12-23), and no separate terms page was found, so no clause on automated access, scraping, bulk copying, resale or redistribution is known. The host's robots.txt does not disallow the path (PoliteClient, 2026-12-23)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

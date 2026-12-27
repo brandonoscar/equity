@@ -1,0 +1,34 @@
+source_id: wa.walla_walla.parcels
+state: WA
+# Walla Walla County, WA 'Tax Parcels' (31,112 rows on 2026-12-23; 242 without an account).
+# py_* is the current property owner; the mailing street is usually on line 2 (line 1 holds a
+# care-of name). Rows flagged confidential or address-suppressed are not fetched.
+layer_url: https://services8.arcgis.com/COL6rRPkF9w28VGX/arcgis/rest/services/Tax_Parcels/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000
+min_interval_s: 1.0
+county: {constant: "071"}
+use_restrictions: [no_commercial_name_address_lists]
+filter: "(py_confidential_flag IS NULL OR py_confidential_flag <> 'T') AND (py_address_suppress_flag IS NULL OR py_address_suppress_flag NOT IN ('1','T'))"
+fields:
+  parcel_id: geo_id
+  owner1: py_owner_name
+  mail_line1: {first_of: [py_addr_line2, py_addr_line1]}
+  mail_city: py_addr_city
+  mail_state: py_addr_state
+  mail_zip: py_addr_zip
+  situs_line1: [situs_num, situs_street]
+  situs_city: situs_city
+  situs_state: situs_state
+  situs_zip: situs_zip
+  total_value: market
+  tax_year: prop_val_yr
+  homestead: {lookup: [senior_exempt], codes: {"T": "Y"}}   # only owner-occupants qualify; others unknown
+value_basis: "market = the assessor's market value for prop_val_yr (2025 on every filled row). Land and building are split by homestead class and not mapped. senior_exempt = 'T' (Washington's senior / disabled exemption, for a principal residence) sets homestead; anything else is unknown."
+terms:
+  url: https://services8.arcgis.com/COL6rRPkF9w28VGX/arcgis/rest/services/Tax_Parcels/FeatureServer
+  summary: "Walla Walla County GIS hosted feature service, public, no login, token or fee. Item licenseInfo (read 2026-12-23): as is, no warranty, indemnify / release; release of the data does not authorize the party to redistribute or resell it (the project keeps the data internal). The hosted arcgis.com /robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed). Washington's Public Records Act, RCW 42.56.070(8), bars agencies from providing lists of individuals for commercial purposes (recorded as no_commercial_name_address_lists, as for the other WA counties)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,131 @@
+{
+ "layer": "https://gis.co.douglas.or.us/server/rest/services/Parcel/Parcels/MapServer/0",
+ "rows": [
+  {
+   "OBJECTID": 4,
+   "PROP_ID": "R10007",
+   "SaleDate": "2000-02-10"
+  },
+  {
+   "OBJECTID": 5,
+   "PROP_ID": "R10015",
+   "SaleDate": "2025-09-25"
+  },
+  {
+   "OBJECTID": 6,
+   "PROP_ID": "R10031",
+   "SaleDate": "1997-12-29"
+  },
+  {
+   "OBJECTID": 9,
+   "PROP_ID": "R10055",
+   "SaleDate": "1997-12-29"
+  },
+  {
+   "OBJECTID": 12,
+   "PROP_ID": "R10095",
+   "SaleDate": "1997-12-29"
+  },
+  {
+   "OBJECTID": 16,
+   "PROP_ID": "R10111",
+   "SaleDate": "1997-12-29"
+  },
+  {
+   "OBJECTID": 18,
+   "PROP_ID": "R10135",
+   "SaleDate": "1997-12-29"
+  },
+  {
+   "OBJECTID": 21,
+   "PROP_ID": "R10167",
+   "SaleDate": "1997-12-29"
+  },
+  {
+   "OBJECTID": 25,
+   "PROP_ID": "R10199",
+   "SaleDate": "1997-12-29"
+  },
+  {
+   "OBJECTID": 27,
+   "PROP_ID": "R10231",
+   "SaleDate": "1997-12-29"
+  },
+  {
+   "OBJECTID": 31,
+   "PROP_ID": "R10255",
+   "SaleDate": "1997-12-29"
+  },
+  {
+   "OBJECTID": 32,
+   "PROP_ID": "R10247",
+   "SaleDate": "2018-07-16"
+  },
+  {
+   "OBJECTID": 34,
+   "PROP_ID": "R10271",
+   "SaleDate": "1997-12-29"
+  },
+  {
+   "OBJECTID": 36,
+   "PROP_ID": "R10287",
+   "SaleDate": "1997-12-29"
+  },
+  {
+   "OBJECTID": 38,
+   "PROP_ID": "R10343",
+   "SaleDate": "1997-12-29"
+  },
+  {
+   "OBJECTID": 40,
+   "PROP_ID": "R10303",
+   "SaleDate": "2012-07-27"
+  },
+  {
+   "OBJECTID": 42,
+   "PROP_ID": "R10295",
+   "SaleDate": "2012-07-27"
+  },
+  {
+   "OBJECTID": 46,
+   "PROP_ID": "R10407",
+   "SaleDate": "2025-09-25"
+  },
+  {
+   "OBJECTID": 48,
+   "PROP_ID": "R10399",
+   "SaleDate": "1997-12-29"
+  },
+  {
+   "OBJECTID": 50,
+   "PROP_ID": "R10423",
+   "SaleDate": "2025-09-25"
+  },
+  {
+   "OBJECTID": 51,
+   "PROP_ID": "R145428",
+   "SaleDate": "2016-12-12"
+  },
+  {
+   "OBJECTID": 53,
+   "PROP_ID": "R10439",
+   "SaleDate": "2018-07-16"
+  },
+  {
+   "OBJECTID": 54,
+   "PROP_ID": "R10447",
+   "SaleDate": "2021-09-29"
+  },
+  {
+   "OBJECTID": 57,
+   "PROP_ID": "R10471",
+   "SaleDate": "2003-07-29"
+  },
+  {
+   "OBJECTID": 67,
+   "PROP_ID": "R10599",
+   "SaleDate": "1997-12-29"
+  }
+ ],
+ "where": "(SaleDate >= '1901-01-01' AND SaleDate < '2067-01-01')"
+}

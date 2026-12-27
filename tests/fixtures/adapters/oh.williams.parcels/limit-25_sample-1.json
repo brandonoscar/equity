@@ -1,0 +1,533 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "OwnerAddr": "TESTOWNER 3E0BD2",
+   "OwnerCity": "PAHRUMP",
+   "OwnerState": "NV",
+   "OwnerZip": 89060,
+   "PPAddress": "1490 TEST ST",
+   "PPClassNumber": 599,
+   "PPImprValue": 0,
+   "PPLandValue": 3000,
+   "PPOwner": "TESTOWNER DA002C LLC",
+   "PPOwnerOcc": 0,
+   "PPTotalValue": 3000,
+   "Text": "063-360-00-002.000"
+  },
+  {
+   "OBJECTID": 2,
+   "OwnerAddr": "TESTOWNER 51DB27",
+   "OwnerCity": "BRYAN",
+   "OwnerState": "OH",
+   "OwnerZip": 43506,
+   "PPAddress": "7290 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 203800,
+   "PPLandValue": 27100,
+   "PPOwner": "TESTOWNER 99ACBF",
+   "PPOwnerOcc": 63.86,
+   "PPTotalValue": 230900,
+   "Text": "063-350-00-009.000"
+  },
+  {
+   "OBJECTID": 3,
+   "OwnerAddr": "TESTOWNER 6BBF7A",
+   "OwnerCity": "BRYAN",
+   "OwnerState": "OH",
+   "OwnerZip": 43506,
+   "PPAddress": "6371 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 57400,
+   "PPLandValue": 5200,
+   "PPOwner": "TESTOWNER 9A87ED",
+   "PPOwnerOcc": 18.26,
+   "PPTotalValue": 62600,
+   "Text": "062-350-17-006.000"
+  },
+  {
+   "OBJECTID": 4,
+   "OwnerAddr": "TESTOWNER 00BE68",
+   "OwnerCity": "BRYAN",
+   "OwnerState": "OH",
+   "OwnerZip": 43506,
+   "PPAddress": "951 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 87000,
+   "PPLandValue": 37500,
+   "PPOwner": "TESTOWNER 7204F0",
+   "PPOwnerOcc": 30.54,
+   "PPTotalValue": 124500,
+   "Text": "062-340-02-014.000"
+  },
+  {
+   "OBJECTID": 5,
+   "OwnerAddr": "TESTOWNER C17F8A",
+   "OwnerCity": "BRYAN",
+   "OwnerState": "OH",
+   "OwnerZip": 43506,
+   "PPAddress": "1765 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 98600,
+   "PPLandValue": 21100,
+   "PPOwner": "TESTOWNER 373209",
+   "PPOwnerOcc": 31.72,
+   "PPTotalValue": 119700,
+   "Text": "062-350-18-008.000"
+  },
+  {
+   "OBJECTID": 6,
+   "OwnerAddr": "TESTOWNER 401F00",
+   "OwnerCity": "BRYAN",
+   "OwnerState": "OH",
+   "OwnerZip": 43506,
+   "PPAddress": "2343 TEST ST",
+   "PPClassNumber": 510,
+   "PPImprValue": 68200,
+   "PPLandValue": 4000,
+   "PPOwner": "TESTOWNER 57DD5E",
+   "PPOwnerOcc": 0,
+   "PPTotalValue": 72200,
+   "Text": "062-350-14-004.000"
+  },
+  {
+   "OBJECTID": 7,
+   "OwnerAddr": "TESTOWNER 5C8DC7",
+   "OwnerCity": "STRYKER",
+   "OwnerState": "OH",
+   "OwnerZip": 43557,
+   "PPAddress": "3478 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 153600,
+   "PPLandValue": 21600,
+   "PPOwner": "TESTOWNER 2F120D",
+   "PPOwnerOcc": 61.58,
+   "PPTotalValue": 175200,
+   "Text": "064-340-00-006.000"
+  },
+  {
+   "OBJECTID": 8,
+   "OwnerAddr": "TESTOWNER F9967F",
+   "OwnerCity": "BRYAN",
+   "OwnerState": "OH",
+   "OwnerZip": 43506,
+   "PPAddress": "2543 TEST ST",
+   "PPClassNumber": 560,
+   "PPImprValue": 118300,
+   "PPLandValue": 21600,
+   "PPOwner": "TESTOWNER AC2234",
+   "PPOwnerOcc": 44.38,
+   "PPTotalValue": 139900,
+   "Text": "064-360-00-018.000"
+  },
+  {
+   "OBJECTID": 9,
+   "OwnerAddr": "TESTOWNER 402146",
+   "OwnerCity": "DEFIANCE",
+   "OwnerState": "OH",
+   "OwnerZip": 43512,
+   "PPAddress": "8730 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 170200,
+   "PPLandValue": 20800,
+   "PPOwner": "TESTOWNER 66C29A",
+   "PPOwnerOcc": 70.34,
+   "PPTotalValue": 191000,
+   "Text": "064-360-00-017.000"
+  },
+  {
+   "OBJECTID": 10,
+   "OwnerAddr": "TESTOWNER CBDD10",
+   "OwnerCity": "DEFIANCE",
+   "OwnerState": "OH",
+   "OwnerZip": 43512,
+   "PPAddress": "8734 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 71800,
+   "PPLandValue": 23000,
+   "PPOwner": "TESTOWNER 7A589C",
+   "PPOwnerOcc": 0,
+   "PPTotalValue": 94800,
+   "Text": "064-360-00-016.000"
+  },
+  {
+   "OBJECTID": 11,
+   "OwnerAddr": "TESTOWNER 1A2551",
+   "OwnerCity": "DEFIANCE",
+   "OwnerState": "OH",
+   "OwnerZip": 43512,
+   "PPAddress": "1674 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 65200,
+   "PPLandValue": 20000,
+   "PPOwner": "TESTOWNER 9C37BB",
+   "PPOwnerOcc": 31.5,
+   "PPTotalValue": 85200,
+   "Text": "064-360-00-015.000"
+  },
+  {
+   "OBJECTID": 12,
+   "OwnerAddr": "TESTOWNER 3CB013",
+   "OwnerCity": "PEMBERVILLE",
+   "OwnerState": "OH",
+   "OwnerZip": 43450,
+   "PPAddress": "3874 TEST ST",
+   "PPClassNumber": 680,
+   "PPImprValue": 0,
+   "PPLandValue": 144200,
+   "PPOwner": "TESTOWNER 8C53A2",
+   "PPOwnerOcc": 0,
+   "PPTotalValue": 144200,
+   "Text": "064-330-00-008.000"
+  },
+  {
+   "OBJECTID": 13,
+   "OwnerAddr": "TESTOWNER D80F25",
+   "OwnerCity": "DEFIANCE",
+   "OwnerState": "OH",
+   "OwnerZip": 43512,
+   "PPAddress": "1473 TEST ST",
+   "PPClassNumber": 560,
+   "PPImprValue": 104100,
+   "PPLandValue": 27200,
+   "PPOwner": "TESTOWNER DDA38D",
+   "PPOwnerOcc": 39.64,
+   "PPTotalValue": 131300,
+   "Text": "064-350-00-014.000"
+  },
+  {
+   "OBJECTID": 14,
+   "OwnerAddr": "TESTOWNER 5FFC53",
+   "OwnerCity": "DEFIANCE",
+   "OwnerState": "OH",
+   "OwnerZip": 43512,
+   "PPAddress": "144 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 39600,
+   "PPLandValue": 21000,
+   "PPOwner": "TESTOWNER C76C0E",
+   "PPOwnerOcc": 22.04,
+   "PPTotalValue": 60600,
+   "Text": "064-350-00-014.002"
+  },
+  {
+   "OBJECTID": 15,
+   "OwnerAddr": "TESTOWNER 4120AB",
+   "OwnerCity": "STRYKER",
+   "OwnerState": "OH",
+   "OwnerZip": 43557,
+   "PPAddress": "8856 TEST ST",
+   "PPClassNumber": 690,
+   "PPImprValue": 0,
+   "PPLandValue": 3800,
+   "PPOwner": "TESTOWNER 0C64E5",
+   "PPOwnerOcc": 0,
+   "PPTotalValue": 3800,
+   "Text": "064-320-00-011.000"
+  },
+  {
+   "OBJECTID": 16,
+   "OwnerAddr": "TESTOWNER 8085ED",
+   "OwnerCity": "EVANSPORT",
+   "OwnerState": "OH",
+   "OwnerZip": 43519,
+   "PPAddress": "3169 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 74700,
+   "PPLandValue": 38200,
+   "PPOwner": "TESTOWNER 5FCEC6",
+   "PPOwnerOcc": 32.74,
+   "PPTotalValue": 112900,
+   "Text": "064-340-00-018.001"
+  },
+  {
+   "OBJECTID": 17,
+   "OwnerAddr": "TESTOWNER 780D9B",
+   "OwnerCity": "STRYKER",
+   "OwnerState": "OH",
+   "OwnerZip": 43557,
+   "PPAddress": "5181 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 173600,
+   "PPLandValue": 33700,
+   "PPOwner": "TESTOWNER 72E469",
+   "PPOwnerOcc": 63.94,
+   "PPTotalValue": 207300,
+   "Text": "064-340-00-007.000"
+  },
+  {
+   "OBJECTID": 18,
+   "OwnerAddr": "TESTOWNER 3A48F0",
+   "OwnerCity": "BRYAN",
+   "OwnerState": "OH",
+   "OwnerZip": 43506,
+   "PPAddress": "4474 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 145300,
+   "PPLandValue": 20000,
+   "PPOwner": "TESTOWNER BCF86C",
+   "PPOwnerOcc": 50.48,
+   "PPTotalValue": 165300,
+   "Text": "064-310-00-016.000"
+  },
+  {
+   "OBJECTID": 19,
+   "OwnerAddr": "TESTOWNER 17DB60",
+   "OwnerCity": "STRYKER",
+   "OwnerState": "OH",
+   "OwnerZip": 43557,
+   "PPAddress": "4109 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 124300,
+   "PPLandValue": 22000,
+   "PPOwner": "TESTOWNER 79AA3C",
+   "PPOwnerOcc": 52.48,
+   "PPTotalValue": 146300,
+   "Text": "064-340-00-019.000"
+  },
+  {
+   "OBJECTID": 20,
+   "OwnerAddr": "TESTOWNER 6D8F01",
+   "OwnerCity": "DEFIANCE",
+   "OwnerState": "OH",
+   "OwnerZip": 43512,
+   "PPAddress": "8856 TEST ST",
+   "PPClassNumber": 110,
+   "PPImprValue": 0,
+   "PPLandValue": 19200,
+   "PPOwner": "TESTOWNER C542C8",
+   "PPOwnerOcc": 0,
+   "PPTotalValue": 19200,
+   "Text": "064-340-00-017.000"
+  },
+  {
+   "OBJECTID": 21,
+   "OwnerAddr": "TESTOWNER CE550E",
+   "OwnerCity": "BRYAN",
+   "OwnerState": "OH",
+   "OwnerZip": 43506,
+   "PPAddress": "8938 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 128400,
+   "PPLandValue": 18500,
+   "PPOwner": "TESTOWNER AB9308",
+   "PPOwnerOcc": 51.8,
+   "PPTotalValue": 146900,
+   "Text": "063-360-00-003.000"
+  },
+  {
+   "OBJECTID": 22,
+   "OwnerAddr": "TESTOWNER B282C9",
+   "OwnerCity": "DEFIANCE",
+   "OwnerState": "OH",
+   "OwnerZip": 43512,
+   "PPAddress": "3249 TEST ST",
+   "PPClassNumber": 560,
+   "PPImprValue": 44100,
+   "PPLandValue": 41500,
+   "PPOwner": "TESTOWNER 53D7B1",
+   "PPOwnerOcc": 23.7,
+   "PPTotalValue": 85600,
+   "Text": "064-360-00-020.001"
+  },
+  {
+   "OBJECTID": 23,
+   "OwnerAddr": "TESTOWNER D3F4BB",
+   "OwnerCity": "BRYAN",
+   "OwnerState": "OH",
+   "OwnerZip": 43506,
+   "PPAddress": "5878 TEST ST",
+   "PPClassNumber": 570,
+   "PPImprValue": 0,
+   "PPLandValue": 31800,
+   "PPOwner": "TESTOWNER 04F3AC",
+   "PPOwnerOcc": 0,
+   "PPTotalValue": 31800,
+   "Text": "064-310-00-018.001"
+  },
+  {
+   "OBJECTID": 24,
+   "OwnerAddr": "TESTOWNER 3084BB",
+   "OwnerCity": "BRYAN",
+   "OwnerState": "OH",
+   "OwnerZip": 43506,
+   "PPAddress": "1569 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 159400,
+   "PPLandValue": 41400,
+   "PPOwner": "TESTOWNER 1CF115",
+   "PPOwnerOcc": 63.08,
+   "PPTotalValue": 200800,
+   "Text": "064-310-00-017.001"
+  },
+  {
+   "OBJECTID": 25,
+   "OwnerAddr": "TESTOWNER F3F608",
+   "OwnerCity": "DEFIANCE",
+   "OwnerState": "OH",
+   "OwnerZip": 43512,
+   "PPAddress": "2854 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 133600,
+   "PPLandValue": 30000,
+   "PPOwner": "TESTOWNER 1279E4",
+   "PPOwnerOcc": 54.4,
+   "PPTotalValue": 163600,
+   "Text": "064-350-00-014.001"
+  }
+ ],
+ "layer": "https://services8.arcgis.com/KG1citvUsI75VegT/arcgis/rest/services/parcel_joined/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -84.4594189,
+    41.4277819
+   ]
+  },
+  {
+   "centroid": [
+    -84.4952347,
+    41.4278616
+   ]
+  },
+  {
+   "centroid": [
+    -84.6077802,
+    41.4275791
+   ]
+  },
+  {
+   "centroid": [
+    -84.6164169,
+    41.4274326
+   ]
+  },
+  {
+   "centroid": [
+    -84.6100362,
+    41.4281447
+   ]
+  },
+  {
+   "centroid": [
+    -84.6094297,
+    41.4289462
+   ]
+  },
+  {
+   "centroid": [
+    -84.3895519,
+    41.432859
+   ]
+  },
+  {
+   "centroid": [
+    -84.3565473,
+    41.4279428
+   ]
+  },
+  {
+   "centroid": [
+    -84.3574384,
+    41.4279441
+   ]
+  },
+  {
+   "centroid": [
+    -84.3591876,
+    41.4279469
+   ]
+  },
+  {
+   "centroid": [
+    -84.3607079,
+    41.4279482
+   ]
+  },
+  {
+   "centroid": [
+    -84.4072476,
+    41.4274364
+   ]
+  },
+  {
+   "centroid": [
+    -84.36166,
+    41.428035
+   ]
+  },
+  {
+   "centroid": [
+    -84.3627175,
+    41.4279999
+   ]
+  },
+  {
+   "centroid": [
+    -84.424469,
+    41.4274357
+   ]
+  },
+  {
+   "centroid": [
+    -84.3845784,
+    41.4278732
+   ]
+  },
+  {
+   "centroid": [
+    -84.3882238,
+    41.4280364
+   ]
+  },
+  {
+   "centroid": [
+    -84.4537139,
+    41.427478
+   ]
+  },
+  {
+   "centroid": [
+    -84.3807899,
+    41.428152
+   ]
+  },
+  {
+   "centroid": [
+    -84.39068,
+    41.4280241
+   ]
+  },
+  {
+   "centroid": [
+    -84.4599773,
+    41.4274629
+   ]
+  },
+  {
+   "centroid": [
+    -84.3426004,
+    41.4292074
+   ]
+  },
+  {
+   "centroid": [
+    -84.4461717,
+    41.4276812
+   ]
+  },
+  {
+   "centroid": [
+    -84.4493467,
+    41.4277355
+   ]
+  },
+  {
+   "centroid": [
+    -84.3634387,
+    41.4284984
+   ]
+  }
+ ],
+ "where": "(PPOwner IS NOT NULL) AND (1=1)"
+}

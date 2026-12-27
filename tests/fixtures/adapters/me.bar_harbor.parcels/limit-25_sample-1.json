@@ -1,0 +1,533 @@
+{
+ "attributes": [
+  {
+   "ACCT_NUM": "101-001-000",
+   "ADDRESS": "6899 TEST ST",
+   "CO_OWNER": " ",
+   "FID": 1,
+   "MAIL_ADDR": "TESTOWNER 75AC99",
+   "MAIL_ADDR2": " ",
+   "MAIL_CITY": "ELLSWORTH",
+   "MAIL_STATE": "ME",
+   "MAIL_ZIP": "04605",
+   "OWNER_1": "TESTOWNER A7AC02 LLC",
+   "Total_Asse": 15638900,
+   "Total_Imp": 10749700,
+   "Total_Land": 4889200
+  },
+  {
+   "ACCT_NUM": "101-002-000",
+   "ADDRESS": "6899 TEST ST",
+   "CO_OWNER": " ",
+   "FID": 2,
+   "MAIL_ADDR": "TESTOWNER 75AC99",
+   "MAIL_ADDR2": " ",
+   "MAIL_CITY": "ELLSWORTH",
+   "MAIL_STATE": "ME",
+   "MAIL_ZIP": "04605",
+   "OWNER_1": "TESTOWNER A7AC02 LLC",
+   "Total_Asse": 1284000,
+   "Total_Imp": 1284000,
+   "Total_Land": 0
+  },
+  {
+   "ACCT_NUM": "101-003-001",
+   "ADDRESS": "3932 TEST ST",
+   "CO_OWNER": " ",
+   "FID": 3,
+   "MAIL_ADDR": "TESTOWNER 75AC99",
+   "MAIL_ADDR2": " ",
+   "MAIL_CITY": "ELLSWORTH",
+   "MAIL_STATE": "ME",
+   "MAIL_ZIP": "04609",
+   "OWNER_1": "TESTOWNER 6EC94A LLC",
+   "Total_Asse": 898500,
+   "Total_Imp": 568700,
+   "Total_Land": 329800
+  },
+  {
+   "ACCT_NUM": "101-003-002",
+   "ADDRESS": "1105 TEST ST",
+   "CO_OWNER": " ",
+   "FID": 4,
+   "MAIL_ADDR": "TESTOWNER F85F06",
+   "MAIL_ADDR2": " ",
+   "MAIL_CITY": "BAR HARBOR",
+   "MAIL_STATE": "ME",
+   "MAIL_ZIP": "04609-1105",
+   "OWNER_1": "TESTOWNER 3D7065",
+   "Total_Asse": 2299500,
+   "Total_Imp": 1337400,
+   "Total_Land": 962100
+  },
+  {
+   "ACCT_NUM": "101-003-008",
+   "ADDRESS": "3256 TEST ST",
+   "CO_OWNER": " ",
+   "FID": 5,
+   "MAIL_ADDR": "TESTOWNER 75AC99",
+   "MAIL_ADDR2": " ",
+   "MAIL_CITY": "ELLSWORTH",
+   "MAIL_STATE": "ME",
+   "MAIL_ZIP": "04605",
+   "OWNER_1": "TESTOWNER 6EC94A LLC",
+   "Total_Asse": 4754200,
+   "Total_Imp": 2392300,
+   "Total_Land": 2361900
+  },
+  {
+   "ACCT_NUM": "101-004-000",
+   "ADDRESS": "6905 TEST ST",
+   "CO_OWNER": " ",
+   "FID": 6,
+   "MAIL_ADDR": "TESTOWNER 87C0D7",
+   "MAIL_ADDR2": " ",
+   "MAIL_CITY": "BAR HARBOR",
+   "MAIL_STATE": "ME",
+   "MAIL_ZIP": "04609",
+   "OWNER_1": "TESTOWNER A6ED02 LLC",
+   "Total_Asse": 4361100,
+   "Total_Imp": 2154800,
+   "Total_Land": 2206300
+  },
+  {
+   "ACCT_NUM": "101-005-000",
+   "ADDRESS": "3905 TEST ST",
+   "CO_OWNER": " ",
+   "FID": 7,
+   "MAIL_ADDR": "TESTOWNER F85F06",
+   "MAIL_ADDR2": " ",
+   "MAIL_CITY": "BAR HARBOR",
+   "MAIL_STATE": "ME",
+   "MAIL_ZIP": "04609-1105",
+   "OWNER_1": "TESTOWNER 3D7065",
+   "Total_Asse": 39825100,
+   "Total_Imp": 17615500,
+   "Total_Land": 22209600
+  },
+  {
+   "ACCT_NUM": "101-010-000",
+   "ADDRESS": "5678 TEST ST",
+   "CO_OWNER": " ",
+   "FID": 8,
+   "MAIL_ADDR": "TESTOWNER B01308",
+   "MAIL_ADDR2": " ",
+   "MAIL_CITY": "BAR HARBOR",
+   "MAIL_STATE": "ME",
+   "MAIL_ZIP": "04609",
+   "OWNER_1": "TESTOWNER ABFE3D",
+   "Total_Asse": 2273300,
+   "Total_Imp": 1825900,
+   "Total_Land": 447400
+  },
+  {
+   "ACCT_NUM": "101-011-000",
+   "ADDRESS": "5356 TEST ST",
+   "CO_OWNER": " ",
+   "FID": 9,
+   "MAIL_ADDR": "TESTOWNER 75AC99",
+   "MAIL_ADDR2": " ",
+   "MAIL_CITY": "ELLSWORTH",
+   "MAIL_STATE": "ME",
+   "MAIL_ZIP": "04605",
+   "OWNER_1": "TESTOWNER A7AC02 LLC",
+   "Total_Asse": 7357700,
+   "Total_Imp": 4825500,
+   "Total_Land": 2532200
+  },
+  {
+   "ACCT_NUM": "101-012-000",
+   "ADDRESS": "6189 TEST ST",
+   "CO_OWNER": " ",
+   "FID": 10,
+   "MAIL_ADDR": "TESTOWNER 75AC99",
+   "MAIL_ADDR2": " ",
+   "MAIL_CITY": "ELLSWORTH",
+   "MAIL_STATE": "ME",
+   "MAIL_ZIP": "04605",
+   "OWNER_1": "TESTOWNER A7AC02 LLC",
+   "Total_Asse": 7192100,
+   "Total_Imp": 5256900,
+   "Total_Land": 1935200
+  },
+  {
+   "ACCT_NUM": "101-013-000",
+   "ADDRESS": "4758 TEST ST",
+   "CO_OWNER": " ",
+   "FID": 11,
+   "MAIL_ADDR": "TESTOWNER F4F690",
+   "MAIL_ADDR2": " ",
+   "MAIL_CITY": "HULLS COVE",
+   "MAIL_STATE": "ME",
+   "MAIL_ZIP": "04644",
+   "OWNER_1": "TESTOWNER 10B9ED LLC",
+   "Total_Asse": 3583500,
+   "Total_Imp": 1987800,
+   "Total_Land": 1595700
+  },
+  {
+   "ACCT_NUM": "101-014-000",
+   "ADDRESS": "882 TEST ST",
+   "CO_OWNER": " ",
+   "FID": 12,
+   "MAIL_ADDR": "TESTOWNER F4F690",
+   "MAIL_ADDR2": " ",
+   "MAIL_CITY": "HULLS COVE",
+   "MAIL_STATE": "ME",
+   "MAIL_ZIP": "04609",
+   "OWNER_1": "TESTOWNER 10B9ED LLC",
+   "Total_Asse": 613600,
+   "Total_Imp": 450200,
+   "Total_Land": 163400
+  },
+  {
+   "ACCT_NUM": "101-015-000",
+   "ADDRESS": "4975 TEST ST",
+   "CO_OWNER": "TESTOWNER 1D1876",
+   "FID": 13,
+   "MAIL_ADDR": "TESTOWNER EDF262",
+   "MAIL_ADDR2": " ",
+   "MAIL_CITY": "PORTLAND",
+   "MAIL_STATE": "ME",
+   "MAIL_ZIP": "04101",
+   "OWNER_1": "TESTOWNER 6EB9EB",
+   "Total_Asse": 3897000,
+   "Total_Imp": 2918200,
+   "Total_Land": 978800
+  },
+  {
+   "ACCT_NUM": "101-016-000",
+   "ADDRESS": "8127 TEST ST",
+   "CO_OWNER": " ",
+   "FID": 14,
+   "MAIL_ADDR": "TESTOWNER 61AB51",
+   "MAIL_ADDR2": " ",
+   "MAIL_CITY": "BAR HARBOR",
+   "MAIL_STATE": "ME",
+   "MAIL_ZIP": "04609",
+   "OWNER_1": "TESTOWNER 3D09CF",
+   "Total_Asse": 663100,
+   "Total_Imp": 293600,
+   "Total_Land": 369500
+  },
+  {
+   "ACCT_NUM": "101-017-000",
+   "ADDRESS": "6629 TEST ST",
+   "CO_OWNER": "TESTOWNER 0DDF96",
+   "FID": 15,
+   "MAIL_ADDR": "TESTOWNER EDE32D",
+   "MAIL_ADDR2": " ",
+   "MAIL_CITY": "MAPLE GROVE",
+   "MAIL_STATE": "MN",
+   "MAIL_ZIP": "55311",
+   "OWNER_1": "TESTOWNER 10D4FD",
+   "Total_Asse": 681800,
+   "Total_Imp": 334700,
+   "Total_Land": 347100
+  },
+  {
+   "ACCT_NUM": "101-018-000",
+   "ADDRESS": "2493 TEST ST",
+   "CO_OWNER": " ",
+   "FID": 16,
+   "MAIL_ADDR": "TESTOWNER F85F06",
+   "MAIL_ADDR2": " ",
+   "MAIL_CITY": "BAR HARBOR",
+   "MAIL_STATE": "ME",
+   "MAIL_ZIP": "04609",
+   "OWNER_1": "TESTOWNER 3D7065",
+   "Total_Asse": 1042600,
+   "Total_Imp": 726800,
+   "Total_Land": 315800
+  },
+  {
+   "ACCT_NUM": "101-019-000",
+   "ADDRESS": "7861 TEST ST",
+   "CO_OWNER": "TESTOWNER 9C00BF",
+   "FID": 17,
+   "MAIL_ADDR": "TESTOWNER C204BD",
+   "MAIL_ADDR2": " ",
+   "MAIL_CITY": "HULLS COVE",
+   "MAIL_STATE": "ME",
+   "MAIL_ZIP": "04644",
+   "OWNER_1": "TESTOWNER 57C6DB",
+   "Total_Asse": 1711100,
+   "Total_Imp": 683500,
+   "Total_Land": 1027600
+  },
+  {
+   "ACCT_NUM": "101-020-000",
+   "ADDRESS": "8052 TEST ST",
+   "CO_OWNER": "TESTOWNER 08CEBF",
+   "FID": 18,
+   "MAIL_ADDR": "TESTOWNER 31C703",
+   "MAIL_ADDR2": " ",
+   "MAIL_CITY": "BAR HARBOR",
+   "MAIL_STATE": "ME",
+   "MAIL_ZIP": "04609",
+   "OWNER_1": "TESTOWNER 0AAABA LLC",
+   "Total_Asse": 2174600,
+   "Total_Imp": 1474000,
+   "Total_Land": 700600
+  },
+  {
+   "ACCT_NUM": "101-021-000",
+   "ADDRESS": "2422 TEST ST",
+   "CO_OWNER": " ",
+   "FID": 19,
+   "MAIL_ADDR": "TESTOWNER 84C442",
+   "MAIL_ADDR2": " ",
+   "MAIL_CITY": "BANGOR",
+   "MAIL_STATE": "ME",
+   "MAIL_ZIP": "04401",
+   "OWNER_1": "TESTOWNER D01273 LLC",
+   "Total_Asse": 13761300,
+   "Total_Imp": 11022300,
+   "Total_Land": 2739000
+  },
+  {
+   "ACCT_NUM": "101-022-000",
+   "ADDRESS": "5674 TEST ST",
+   "CO_OWNER": " ",
+   "FID": 20,
+   "MAIL_ADDR": "TESTOWNER 052DE3",
+   "MAIL_ADDR2": " ",
+   "MAIL_CITY": "BAR HARBOR",
+   "MAIL_STATE": "ME",
+   "MAIL_ZIP": "04609",
+   "OWNER_1": "TESTOWNER F7C7DE",
+   "Total_Asse": 409000,
+   "Total_Imp": 0,
+   "Total_Land": 409000
+  },
+  {
+   "ACCT_NUM": "101-023-000",
+   "ADDRESS": "5674 TEST ST",
+   "CO_OWNER": " ",
+   "FID": 21,
+   "MAIL_ADDR": "TESTOWNER 84C442",
+   "MAIL_ADDR2": " ",
+   "MAIL_CITY": "BANGOR",
+   "MAIL_STATE": "ME",
+   "MAIL_ZIP": "04401",
+   "OWNER_1": "TESTOWNER B33BEA LLC",
+   "Total_Asse": 408200,
+   "Total_Imp": 0,
+   "Total_Land": 408200
+  },
+  {
+   "ACCT_NUM": "101-025-000",
+   "ADDRESS": "8756 TEST ST",
+   "CO_OWNER": " ",
+   "FID": 22,
+   "MAIL_ADDR": "TESTOWNER 5FF930",
+   "MAIL_ADDR2": " ",
+   "MAIL_CITY": "BAR HARBOR",
+   "MAIL_STATE": "ME",
+   "MAIL_ZIP": "04609-1114",
+   "OWNER_1": "TESTOWNER 4A9F68 LLC",
+   "Total_Asse": 1172100,
+   "Total_Imp": 461000,
+   "Total_Land": 711100
+  },
+  {
+   "ACCT_NUM": "101-027-000",
+   "ADDRESS": "4989 TEST ST",
+   "CO_OWNER": "TESTOWNER 7B108C",
+   "FID": 23,
+   "MAIL_ADDR": "TESTOWNER 00EDB0",
+   "MAIL_ADDR2": " ",
+   "MAIL_CITY": "BAR HARBOR",
+   "MAIL_STATE": "ME",
+   "MAIL_ZIP": "04609",
+   "OWNER_1": "TESTOWNER 1ADAC1",
+   "Total_Asse": 6575700,
+   "Total_Imp": 3327100,
+   "Total_Land": 3248600
+  },
+  {
+   "ACCT_NUM": "101-028-000",
+   "ADDRESS": "8910 TEST ST",
+   "CO_OWNER": "TESTOWNER 1386E6",
+   "FID": 24,
+   "MAIL_ADDR": "TESTOWNER B28EFE",
+   "MAIL_ADDR2": " ",
+   "MAIL_CITY": "BAR HARBOR",
+   "MAIL_STATE": "ME",
+   "MAIL_ZIP": "04609",
+   "OWNER_1": "TESTOWNER 0B58BB",
+   "Total_Asse": 643800,
+   "Total_Imp": 310600,
+   "Total_Land": 333200
+  },
+  {
+   "ACCT_NUM": "101-029-000",
+   "ADDRESS": "518 TEST ST",
+   "CO_OWNER": "TESTOWNER EED63C",
+   "FID": 25,
+   "MAIL_ADDR": "TESTOWNER 8CC862",
+   "MAIL_ADDR2": " ",
+   "MAIL_CITY": "N PALM BEACH",
+   "MAIL_STATE": "FL",
+   "MAIL_ZIP": "33408",
+   "OWNER_1": "TESTOWNER 22A0E5",
+   "Total_Asse": 617400,
+   "Total_Imp": 280700,
+   "Total_Land": 336700
+  }
+ ],
+ "layer": "https://services6.arcgis.com/7Lm93x9Uy4DQZA99/arcgis/rest/services/AxisGISDataSync/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -68.225417,
+    44.3971048
+   ]
+  },
+  {
+   "centroid": [
+    -68.225417,
+    44.3971048
+   ]
+  },
+  {
+   "centroid": [
+    -68.2247281,
+    44.3958496
+   ]
+  },
+  {
+   "centroid": [
+    -68.2243233,
+    44.3961663
+   ]
+  },
+  {
+   "centroid": [
+    -68.2234634,
+    44.3968216
+   ]
+  },
+  {
+   "centroid": [
+    -68.2232757,
+    44.3962387
+   ]
+  },
+  {
+   "centroid": [
+    -68.2202892,
+    44.3942182
+   ]
+  },
+  {
+   "centroid": [
+    -68.2267685,
+    44.3957342
+   ]
+  },
+  {
+   "centroid": [
+    -68.2262879,
+    44.3942463
+   ]
+  },
+  {
+   "centroid": [
+    -68.2248403,
+    44.3945241
+   ]
+  },
+  {
+   "centroid": [
+    -68.2242216,
+    44.3939428
+   ]
+  },
+  {
+   "centroid": [
+    -68.2244119,
+    44.3930778
+   ]
+  },
+  {
+   "centroid": [
+    -68.2248257,
+    44.3928736
+   ]
+  },
+  {
+   "centroid": [
+    -68.2247405,
+    44.392289
+   ]
+  },
+  {
+   "centroid": [
+    -68.2248429,
+    44.3919403
+   ]
+  },
+  {
+   "centroid": [
+    -68.22502,
+    44.3915281
+   ]
+  },
+  {
+   "centroid": [
+    -68.223233,
+    44.3933374
+   ]
+  },
+  {
+   "centroid": [
+    -68.2216175,
+    44.3936275
+   ]
+  },
+  {
+   "centroid": [
+    -68.2212131,
+    44.3924478
+   ]
+  },
+  {
+   "centroid": [
+    -68.2202825,
+    44.391757
+   ]
+  },
+  {
+   "centroid": [
+    -68.2211592,
+    44.3913111
+   ]
+  },
+  {
+   "centroid": [
+    -68.2221285,
+    44.391283
+   ]
+  },
+  {
+   "centroid": [
+    -68.2225401,
+    44.3925338
+   ]
+  },
+  {
+   "centroid": [
+    -68.223958,
+    44.3914704
+   ]
+  },
+  {
+   "centroid": [
+    -68.2239505,
+    44.3919472
+   ]
+  }
+ ],
+ "where": "(ACCT_NUM IS NOT NULL AND OWNER_1 > ' ') AND (1=1)"
+}

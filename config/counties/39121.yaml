@@ -1,0 +1,28 @@
+source_id: oh.noble.parcels
+state: OH
+# Noble County (OH) tax parcels (16,318 rows with an owner on 2026-12-23, data last edited 2026-12): owner and address
+# lines, class, market and assessed values.
+# Ohio's statewide layer (oh.statewide.parcels) has no owner names.
+layer_url: https://services3.arcgis.com/FZ09CBe0jFkql45S/arcgis/rest/services/Tax_Parcels/FeatureServer/0
+filter: "OWNERA IS NOT NULL"
+order_by: OBJECTID_1
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "121"}
+fields:
+  parcel_id: Name            # '190021250000'
+  owner1: OWNERA
+  mail_full: {lines: [OWNERC, OWNERD]}   # street, then 'LOWELL  OH   45744'; blank on many rows
+  land_use_code: CLASS
+  land_value: CLAND
+  bldg_value: CBLDG
+  assessed_value: TOTAL
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+value_basis: "CLAND / CBLDG = market (100%) land and building; TOTAL = assessed value, 35% of their sum (checked on sampled rows). The layer has no tax-year field and publishes current values, so they are recorded as observed on the retrieval date. PROPLO (site address, road before number) is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=4c27de7f73cb48528c2223f715363115
+  summary: "Noble County (OH) GIS ArcGIS Online account, item 'Tax Parcels', public hosted feature service, no login, token or fee. licenseInfo (read 2026-12-23): general information and reference only, users waive claims against the county; no resale, redistribution, bulk or automation clause. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

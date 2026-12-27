@@ -1,0 +1,156 @@
+{
+ "layer": "https://services3.arcgis.com/LbREO35fKGJZptlq/arcgis/rest/services/Property_Sales_2020_to_2023/FeatureServer/11",
+ "rows": [
+  {
+   "OBJECTID": 16932,
+   "PIN_NO_DASHES": "010310010700",
+   "Sale_Date": 1762387200000,
+   "Sale_Price_Int": 5400
+  },
+  {
+   "OBJECTID": 16933,
+   "PIN_NO_DASHES": "280150000700",
+   "Sale_Date": 1651190400000,
+   "Sale_Price_Int": 1300000
+  },
+  {
+   "OBJECTID": 16934,
+   "PIN_NO_DASHES": "010310009700",
+   "Sale_Date": 1630281600000,
+   "Sale_Price_Int": 14000
+  },
+  {
+   "OBJECTID": 16935,
+   "PIN_NO_DASHES": "280450002800",
+   "Sale_Date": 1688947200000,
+   "Sale_Price_Int": 78000
+  },
+  {
+   "OBJECTID": 16936,
+   "PIN_NO_DASHES": "010310009000",
+   "Sale_Date": 1716508800000,
+   "Sale_Price_Int": 4200
+  },
+  {
+   "OBJECTID": 16937,
+   "PIN_NO_DASHES": "280650007000",
+   "Sale_Date": 1780963200000,
+   "Sale_Price_Int": 342000
+  },
+  {
+   "OBJECTID": 16938,
+   "PIN_NO_DASHES": "010310008600",
+   "Sale_Date": 1759104000000,
+   "Sale_Price_Int": 14000
+  },
+  {
+   "OBJECTID": 16939,
+   "PIN_NO_DASHES": "010310008000",
+   "Sale_Date": 1678406400000,
+   "Sale_Price_Int": 4000
+  },
+  {
+   "OBJECTID": 16940,
+   "PIN_NO_DASHES": "010310007900",
+   "Sale_Date": 1678406400000,
+   "Sale_Price_Int": 4000
+  },
+  {
+   "OBJECTID": 16941,
+   "PIN_NO_DASHES": "010310007200",
+   "Sale_Date": 1651449600000,
+   "Sale_Price_Int": 45000
+  },
+  {
+   "OBJECTID": 16942,
+   "PIN_NO_DASHES": "010310006900",
+   "Sale_Date": 1754352000000,
+   "Sale_Price_Int": 44000
+  },
+  {
+   "OBJECTID": 16943,
+   "PIN_NO_DASHES": "010310006800",
+   "Sale_Date": 1750982400000,
+   "Sale_Price_Int": 30000
+  },
+  {
+   "OBJECTID": 16944,
+   "PIN_NO_DASHES": "010310006700",
+   "Sale_Date": 1750982400000,
+   "Sale_Price_Int": 30000
+  },
+  {
+   "OBJECTID": 16945,
+   "PIN_NO_DASHES": "010310006600",
+   "Sale_Date": 1747612800000,
+   "Sale_Price_Int": 20000
+  },
+  {
+   "OBJECTID": 16946,
+   "PIN_NO_DASHES": "010310006400",
+   "Sale_Date": 1754352000000,
+   "Sale_Price_Int": 44000
+  },
+  {
+   "OBJECTID": 16947,
+   "PIN_NO_DASHES": "010310006300",
+   "Sale_Date": 1754352000000,
+   "Sale_Price_Int": 44000
+  },
+  {
+   "OBJECTID": 16948,
+   "PIN_NO_DASHES": "010310006200",
+   "Sale_Date": 1754352000000,
+   "Sale_Price_Int": 44000
+  },
+  {
+   "OBJECTID": 16949,
+   "PIN_NO_DASHES": "010310002600",
+   "Sale_Date": 1714608000000,
+   "Sale_Price_Int": 140000
+  },
+  {
+   "OBJECTID": 16950,
+   "PIN_NO_DASHES": "010310002700",
+   "Sale_Date": 1714608000000,
+   "Sale_Price_Int": 140000
+  },
+  {
+   "OBJECTID": 16951,
+   "PIN_NO_DASHES": "010310002800",
+   "Sale_Date": 1714608000000,
+   "Sale_Price_Int": 140000
+  },
+  {
+   "OBJECTID": 16952,
+   "PIN_NO_DASHES": "010310003400",
+   "Sale_Date": 1752624000000,
+   "Sale_Price_Int": 72200
+  },
+  {
+   "OBJECTID": 16953,
+   "PIN_NO_DASHES": "010310003400",
+   "Sale_Date": 1752624000000,
+   "Sale_Price_Int": 85000
+  },
+  {
+   "OBJECTID": 16954,
+   "PIN_NO_DASHES": "010310003500",
+   "Sale_Date": 1752624000000,
+   "Sale_Price_Int": 72200
+  },
+  {
+   "OBJECTID": 16955,
+   "PIN_NO_DASHES": "010310003500",
+   "Sale_Date": 1752624000000,
+   "Sale_Price_Int": 85000
+  },
+  {
+   "OBJECTID": 16956,
+   "PIN_NO_DASHES": "010310003600",
+   "Sale_Date": 1752624000000,
+   "Sale_Price_Int": 72200
+  }
+ ],
+ "where": "1=1"
+}

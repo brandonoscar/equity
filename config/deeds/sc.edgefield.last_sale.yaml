@@ -1,0 +1,30 @@
+source_id: sc.edgefield.last_sale
+state: SC
+county_fips: "45037"
+# Edgefield County SC parcel layer (the layer sc.edgefield.parcels reads; 19,438 rows, 19,400
+# with Instrmnt_D on 2026-12-23): each parcel's latest sale as the layer carries it. Instrmnt_D
+# is the deed's date (YYYYMMDD), Deed_Book / Deed_Page its book and page, Prev_Owner the owner
+# before it, read as the seller. One DEED instrument per parcel and sale date, the seller as
+# grantor, the price as consideration (0 or blank = none), linked to 45037-<PIN>: the
+# sc.edgefield.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://services9.arcgis.com/RvqSyw3diI7dTKo5/arcgis/rest/services/Edgefield_McCormick_Greenwood_Web_Map_WFL1/FeatureServer/9
+where: "PIN IS NOT NULL AND PIN <> '' AND Name > ' ' AND Instrmnt_D > 19010000"
+order_by: [OBJECTID_1]
+select: [OBJECTID_1, PIN, Instrmnt_D, Considerat, Deed_Book, Deed_Page, Prev_Owner]
+date_field: Instrmnt_D
+date_format: {Instrmnt_D: ymd}
+single_partition: true
+uid: [PIN, Instrmnt_D]
+doc_type: DEED
+doc_type_raw: Edgefield County SC assessor last sale
+consideration: Considerat
+parties:
+  - {role: grantor, name: Prev_Owner}
+parcel: {kind: pin, field: PIN, county_fips: "45037"}   # = sc.edgefield.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=12bf9e8964314a4490f8b8b156d6ebba
+  summary: "South Carolina Revenue and Fiscal Affairs Office ArcGIS Online organization (urlKey RFA), item 'Edgefield McCormick Greenwood Web Map_WFL1' (its Edgefield Parcels layer is the whole county), public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

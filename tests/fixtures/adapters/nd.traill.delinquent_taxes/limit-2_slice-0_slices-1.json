@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "15-0000-02274-015",
+   "as_of": "2026-12-23",
+   "interest": "0.00",
+   "mail_city": "CALENDONIA",
+   "mail_state": "ND",
+   "mail_street": "TESTOWNER DB80D5",
+   "mail_zip": "58219",
+   "oldest_due_date": "2026-03-02",
+   "owner": "TESTOWNER 4482E6",
+   "past_due": "2047.65",
+   "penalty": "169.13",
+   "real_account": "15-0000-02274-015",
+   "site_address": "",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "1878.52",
+   "tax_years": "2025",
+   "type": "RE"
+  },
+  {
+   "account": "07-4009-04590-000",
+   "as_of": "2026-12-23",
+   "interest": "0.00",
+   "mail_city": "CALEDONIA",
+   "mail_state": "ND",
+   "mail_street": "TESTOWNER DB80D5",
+   "mail_zip": "58219",
+   "oldest_due_date": "2026-03-02",
+   "owner": "TESTOWNER E26C18",
+   "past_due": "258.92",
+   "penalty": "21.38",
+   "real_account": "07-4009-04590-000",
+   "site_address": "",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "237.54",
+   "tax_years": "2025",
+   "type": "RE"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "0",
+  "slices": "1"
+ },
+ "url": "https://itax.tylertech.com/TraillND"
+}

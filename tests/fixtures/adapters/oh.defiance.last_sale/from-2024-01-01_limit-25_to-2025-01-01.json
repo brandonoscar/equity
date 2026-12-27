@@ -1,0 +1,156 @@
+{
+ "layer": "https://services1.arcgis.com/nOy1DpPkzXSFJsGp/arcgis/rest/services/parcel_joinedDefOH/FeatureServer/0",
+ "rows": [
+  {
+   "OBJECTID": 6,
+   "PPAmount": 2000,
+   "PPSaleDate": 1714608000000,
+   "Parcel": "L15-0005-0-002-02"
+  },
+  {
+   "OBJECTID": 9,
+   "PPAmount": 2000,
+   "PPSaleDate": 1714608000000,
+   "Parcel": "L15-0005-0-002-03"
+  },
+  {
+   "OBJECTID": 152,
+   "PPAmount": 370000,
+   "PPSaleDate": 1717027200000,
+   "Parcel": "L15-0006-0-004-02"
+  },
+  {
+   "OBJECTID": 309,
+   "PPAmount": 165000,
+   "PPSaleDate": 1722470400000,
+   "Parcel": "L15-0001-0-010-01"
+  },
+  {
+   "OBJECTID": 312,
+   "PPAmount": 65000,
+   "PPSaleDate": 1705881600000,
+   "Parcel": "K14-0003-A-127-00"
+  },
+  {
+   "OBJECTID": 315,
+   "PPAmount": 145000,
+   "PPSaleDate": 1730073600000,
+   "Parcel": "L15-0005-A-003-00"
+  },
+  {
+   "OBJECTID": 316,
+   "PPAmount": 125000,
+   "PPSaleDate": 1710201600000,
+   "Parcel": "K14-0003-A-131-00"
+  },
+  {
+   "OBJECTID": 317,
+   "PPAmount": 80000,
+   "PPSaleDate": 1715644800000,
+   "Parcel": "H21-0006-0-008-01"
+  },
+  {
+   "OBJECTID": 320,
+   "PPAmount": 235000,
+   "PPSaleDate": 1723507200000,
+   "Parcel": "A07-0002-0-002-01"
+  },
+  {
+   "OBJECTID": 321,
+   "PPAmount": 85000,
+   "PPSaleDate": 1724889600000,
+   "Parcel": "K14-0003-A-002-00"
+  },
+  {
+   "OBJECTID": 322,
+   "PPAmount": 640000,
+   "PPSaleDate": 1725926400000,
+   "Parcel": "A07-0005-0-006-00"
+  },
+  {
+   "OBJECTID": 324,
+   "PPAmount": 857500,
+   "PPSaleDate": 1727222400000,
+   "Parcel": "L15-0005-0-016-00"
+  },
+  {
+   "OBJECTID": 325,
+   "PPAmount": 320000,
+   "PPSaleDate": 1712275200000,
+   "Parcel": "K14-0003-0-002-02"
+  },
+  {
+   "OBJECTID": 328,
+   "PPAmount": 140000,
+   "PPSaleDate": 1726185600000,
+   "Parcel": "A07-0003-0-009-00"
+  },
+  {
+   "OBJECTID": 329,
+   "PPAmount": 140000,
+   "PPSaleDate": 1726185600000,
+   "Parcel": "A07-0003-0-009-02"
+  },
+  {
+   "OBJECTID": 335,
+   "PPAmount": 3000,
+   "PPSaleDate": 1718150400000,
+   "Parcel": "K14-0003-A-153-00"
+  },
+  {
+   "OBJECTID": 336,
+   "PPAmount": 3000,
+   "PPSaleDate": 1718150400000,
+   "Parcel": "K14-0003-A-154-00"
+  },
+  {
+   "OBJECTID": 337,
+   "PPAmount": 550000,
+   "PPSaleDate": 1704067200000,
+   "Parcel": "D24-0001-0-003-00"
+  },
+  {
+   "OBJECTID": 340,
+   "PPAmount": 65000,
+   "PPSaleDate": 1705881600000,
+   "Parcel": "K14-0003-A-150-00"
+  },
+  {
+   "OBJECTID": 343,
+   "PPAmount": 28580,
+   "PPSaleDate": 1719273600000,
+   "Parcel": "A07-0006-0-001-00"
+  },
+  {
+   "OBJECTID": 352,
+   "PPAmount": 550000,
+   "PPSaleDate": 1704067200000,
+   "Parcel": "D24-0001-0-003-00"
+  },
+  {
+   "OBJECTID": 354,
+   "PPAmount": 390492,
+   "PPSaleDate": 1707091200000,
+   "Parcel": "A07-0001-0-008-02"
+  },
+  {
+   "OBJECTID": 806,
+   "PPAmount": 200000,
+   "PPSaleDate": 1704067200000,
+   "Parcel": "A07-0001-0-008-01"
+  },
+  {
+   "OBJECTID": 807,
+   "PPAmount": 840000,
+   "PPSaleDate": 1712102400000,
+   "Parcel": "D24-0010-0-004-00"
+  },
+  {
+   "OBJECTID": 812,
+   "PPAmount": 156000,
+   "PPSaleDate": 1734652800000,
+   "Parcel": "K14-0001-0-013-00"
+  }
+ ],
+ "where": "PPSaleDate >= DATE '2024-01-01' AND PPSaleDate < DATE '2025-01-01'"
+}

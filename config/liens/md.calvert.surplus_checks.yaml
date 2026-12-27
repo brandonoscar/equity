@@ -1,0 +1,30 @@
+source_id: md.calvert.surplus_checks
+state: MD
+county_fips: "24009"   # Calvert County
+# Calvert County (MD) 'List of outstanding checks from a Balance of Bid/Excess Fund' (one-sheet
+# workbook 'OS Checks-June 10', linked from the tax sale page): checks the county wrote between
+# 1997 and 2010 for money left over after a tax sale foreclosure and that were never cashed:
+# check date, tax account, payee, property address, check number and amount. Each row is OTHER with
+# the payee as role 'other' (a possible claimant, not a debtor). Some rows print no account or no
+# amount; both stay blank.
+api: xlsx
+url: https://www.calvertcountymd.gov/DocumentCenter/View/56976
+header_row: 2   # blank rows are not counted
+excel_dates: [date_of_check]
+date_field: date_of_check
+uid: [check, date_of_check]
+doc_type: OTHER
+doc_type_raw: Calvert County tax sale surplus check
+amount: check_amt
+surplus: {sale_type: tax_lien_certificate, holder: county}
+parties:
+  - {role: other, name: issued_to, split: [" & "]}
+  - {role: other, const: Calvert County Office of Finance, person_names: false}
+parcel: {kind: pin, field: parcel_id, county_fips: "24009", rewrite: {pattern: '^([0-9]{2})-([0-9]{6})$', replace: '05\1\2'}}
+extra_pii: [issued_to, property_address]
+terms:
+  url: https://www.calvertcountymd.gov/301/Tax-Sale-Information
+  summary: "Calvert County MD tax sale surplus check list, a free workbook linked from the county's tax sale page, no login, CAPTCHA or fee; no licence or reuse restriction on the page, in the file or on the site's copyright page (read 2026-12-23). calvertcountymd.gov/robots.txt allows the page and the file with a 10 second crawl delay."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

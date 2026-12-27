@@ -1,0 +1,33 @@
+source_id: ri.north_kingstown.parcels
+state: RI
+# Town of North Kingstown (RI, Washington County) parcels from the town's AxisGIS deployment,
+# refreshed from the assessor's records (12,462 rows with an owner on 2026-12-23, edited
+# 2026-11-16): owners, owner mailing address, property address. ri.statewide.parcels has no owner
+# names.
+layer_url: https://services6.arcgis.com/sX7pEdnB4m3F1tmB/arcgis/rest/services/AxisGISDataSync/FeatureServer/0
+filter: "CamaFullNumber > ' ' AND OwnerName > ' '"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "009"}
+# CamaFullNumber ('006-004') is unique only within the town: 'NK ' is its code in RIDEM's ids.
+parcel_id_prefix: "NK "
+fields:
+  parcel_id: CamaFullNumber
+  owner1: OwnerName        # 'LAST, FIRST' for people
+  owner2: CoOwnerName
+  mail_line1: OwnerAddress
+  mail_line2: OwnerAddress2
+  mail_city: OwnerCity
+  mail_state: OwnerState
+  mail_zip: OwnerZip
+  situs_line1: PropertyAddress
+  situs_state: {const: RI}
+value_basis: "No value fields in this layer."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=4b5ac2e9da2f40b3bd335258b37e3373
+  summary: "ArcGIS Online account (user mforlingieri) of the Town of North Kingstown's AxisGIS deployment, public hosted feature service 'AxisGISDataSync' ('Parcels with AxisGIS derived attributes'; credit 'CAI Technologies'), no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

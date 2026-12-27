@@ -1,0 +1,80 @@
+{
+ "rows": [
+  {
+   "account_id": "02-0061-04",
+   "account_type": "Real Estate",
+   "bill_year": "2027",
+   "delinquent_balance": "447.21",
+   "delinquent_since": "2023",
+   "owner": "TESTOWNER 4FC2E6",
+   "site_address": "429 TEST ST"
+  },
+  {
+   "account_id": "03-0031-02",
+   "account_type": "Real Estate",
+   "bill_year": "2027",
+   "delinquent_balance": "67.44",
+   "delinquent_since": "2026",
+   "owner": "TESTOWNER E2A320 LLC",
+   "site_address": "8339 TEST ST"
+  },
+  {
+   "account_id": "03-0041-03",
+   "account_type": "Real Estate",
+   "bill_year": "2027",
+   "delinquent_balance": "138.24",
+   "delinquent_since": "2026",
+   "owner": "TESTOWNER E2A320 LLC",
+   "site_address": "3578 TEST ST"
+  },
+  {
+   "account_id": "03-0073-05",
+   "account_type": "Real Estate",
+   "bill_year": "2027",
+   "delinquent_balance": "302.67",
+   "delinquent_since": "2026",
+   "owner": "TESTOWNER F2A84D",
+   "site_address": "4533 TEST ST"
+  },
+  {
+   "account_id": "03-0131-15",
+   "account_type": "Real Estate",
+   "bill_year": "2027",
+   "delinquent_balance": "111.57",
+   "delinquent_since": "2026",
+   "owner": "TESTOWNER 8FCAF6",
+   "site_address": "8339 TEST ST"
+  },
+  {
+   "account_id": "03-0281-15",
+   "account_type": "Real Estate",
+   "bill_year": "2027",
+   "delinquent_balance": "2762.78",
+   "delinquent_since": "2025",
+   "owner": "TESTOWNER 631D90",
+   "site_address": "7378 TEST ST"
+  },
+  {
+   "account_id": "03-0611-02",
+   "account_type": "Real Estate",
+   "bill_year": "2027",
+   "delinquent_balance": "189.36",
+   "delinquent_since": "2026",
+   "owner": "TESTOWNER 6DC597",
+   "site_address": "3824 TEST ST"
+  },
+  {
+   "account_id": "03-0611-03",
+   "account_type": "Real Estate",
+   "bill_year": "2027",
+   "delinquent_balance": "62.00",
+   "delinquent_since": "2026",
+   "owner": "TESTOWNER 6DC597",
+   "site_address": "8339 TEST ST"
+  }
+ ],
+ "search": {
+  "query[acct][delq_min]": "1"
+ },
+ "url": "https://humboldt-search.gsacorp.io"
+}

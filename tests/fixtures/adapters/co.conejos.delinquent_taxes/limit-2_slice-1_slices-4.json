@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "M000917",
+   "interest_due": "0.00",
+   "legal": "2000 SKY 28X44 25E129898 62510440MAB MH IN MANASSA BLOCK 55 FR LOT 2 SCHEDULE #586724355063",
+   "lien_due": "1678.24",
+   "lien_interest_due": "1127.74",
+   "mail_city": "MANASSA",
+   "mail_state": "CO",
+   "mail_street": "TESTOWNER 9E838E",
+   "mail_zip": "81141",
+   "misc_due": "5.00",
+   "not_yet_late": "",
+   "oldest_tax_year": "2015",
+   "owner": "TESTOWNER E30A91",
+   "parcel_number": "M55063",
+   "past_due": "2810.98",
+   "penalty_due": "0.00",
+   "site_address": "7471 TEST ST",
+   "tax_due": "0.00",
+   "tax_years": "2015 2017 2018 2019 2021 2022"
+  },
+  {
+   "account": "M000660",
+   "interest_due": "39.99",
+   "legal": "1993 OAK RIDGE 26X40 25E073365 32510269FA/B MH IN ANTONITO SAMPSONS BLOCK 13 LOT 15 SCHEDULES 598720300039 & 598720313015",
+   "lien_due": "960.39",
+   "lien_interest_due": "729.29",
+   "mail_city": "ANTONITO",
+   "mail_state": "CO",
+   "mail_street": "TESTOWNER EB3E66",
+   "mail_zip": "81120",
+   "misc_due": "5.00",
+   "not_yet_late": "",
+   "oldest_tax_year": "2015",
+   "owner": "TESTOWNER 7689DD",
+   "parcel_number": "M52501",
+   "past_due": "2092.05",
+   "penalty_due": "0.00",
+   "site_address": "",
+   "tax_due": "357.38",
+   "tax_years": "2015 2016 2017 2018 2019 2020 2021 2024 2025"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "1",
+  "slices": "4"
+ },
+ "url": "https://conejoscountyco-treasurer.tylerhost.net/treasurer"
+}

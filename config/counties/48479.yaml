@@ -1,0 +1,64 @@
+source_id: tx.webb.parcels
+state: TX
+# 'WEBBCAD PARCEL' (layer 2 of the City of Laredo Utilities Department's hosted feature service
+# PLANNING_INFORMATION_MAY_2025, item 'PLANNING_INFORMATION_AUGUST_2026', owner
+# mhernandez_gis2, the org of the city's water-outage, boil-water and sewer maps): Webb County
+# Appraisal District parcels joined to the 2025 roll; 86,385 rows for 84,655 property ids on
+# 2026-12-22, data last edited 2025-11-12. Mostly Laredo and its surroundings (situs city
+# LAREDO on 82,571 rows), not the whole county: owner, owner mailing address, situs, 2025
+# land / improvement / market value, homestead exemption code, state category.
+# tx.statewide.parcels (StratMap, annual) covers the whole county once a year.
+# addrLine1 is a care-of / attention line where filled ('C/O ...' on 1,883 of 15,028 rows),
+# so it is kept as personal data only; the mailing street is addrLine2 (+ addrLine3).
+# VOLUME / PAGE / DOCUMENT_N / DOCUMENT_D / SRC_TYPE are the source document of the parcel
+# polygon (PLAT on 78,406 rows), not the last deed, so no deed is mapped.
+layer_url: https://services6.arcgis.com/8FCipc4uuUgyEpbK/arcgis/rest/services/PLANNING_INFORMATION_MAY_2025/FeatureServer/2
+order_by: OBJECTID_12
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "479"}
+fields:
+  parcel_id: PID           # WCAD property id, e.g. 159607 (geoID '101-00001-030' is the map id)
+  owner1: ownerName        # blank on 287 rows
+  mail_line1: addrLine2
+  mail_line2: addrLine3
+  mail_city: addrCity
+  mail_state: addrState
+  mail_zip: addrZip        # ZIP+4 as '78040-5810'
+  situs_line1: {join: [streetNum, streetPref, streetName, streetSuff, streetSeco]}
+  situs_city: city         # 'LAREDO' on 82,571 rows, blank on 3,528 (a few misspelt or with ', TX')
+  situs_state: {const: TX}
+  situs_zip: zip
+  tax_year: pYear          # 2025 on 86,098 rows; 0 (no values) on 287
+  land_value: landValue
+  bldg_value: improvem_2   # improvement value (homestead + non-homestead)
+  total_value: marketValu
+  homestead: {lookup: [exemptionC], codes: {
+    "HS": "Y", "HS,OV65": "Y", "HS,OV65S": "Y", "DP,HS": "Y", "DV4,DVHS,HS": "Y", "DV4,HS": "Y",
+    "DV4,DVHS,HS,OV65": "Y", "DV3,HS": "Y", "DV1,HS,OV65": "Y", "DVHS,HS": "Y",
+    "DV4,HS,OV65": "Y", "DV3,HS,OV65": "Y", "DV2,HS,OV65": "Y", "DV1,HS": "Y",
+    "DVHS,HS,OV65": "Y", "DV2,HS": "Y", "DV4S,DVHSS,HS,OV65S": "Y", "DPS,HS": "Y",
+    "DP,HS,OV65": "Y", "DV3S,HS,OV65S": "Y", "DV4S,DVHSS,HS,OV65": "Y", "DV1S,HS,OV65S": "Y",
+    "DV4S,HS,OV65S": "Y", "DVHSS,HS,OV65S": "Y", "AB,HS": "Y", "DV4S,DVHSS,HS": "Y",
+    "DV2S,HS,OV65S": "Y", "DV4S,HS,OV65": "Y", "DP,DV4,DVHS,HS": "Y", "DP,DV4,HS": "Y",
+    "DP,DV1,HS": "Y", "AB,HS,OV65": "Y", "DP,DV3,HS": "Y", "DV3,DVHS,HS": "Y",
+    "DV3S,HS,OV65": "Y", "DV4S,HS": "Y", "DVHSS,HS,OV65": "Y", "DP,DV4,HS,OV65": "Y",
+    "DP,DV4S,HS": "Y", "DPS,DV4S,DVHSS,HS": "Y", "DV1S,HS": "Y", "DV1S,HS,OV65": "Y",
+    "DV2,DVHS,HS,OV65": "Y", "DV2S,HS,OV65": "Y", "DV3S,HS": "Y", "DV4,HS,OV65S": "Y",
+    "DVHSS,HS": "Y", "DVHSSA,HS,OV65": "Y", "AB,HS,OV65S": "Y", "DP,DV2,HS": "Y",
+    "DP,DV3,DVHS,HS": "Y", "DP,DVHS,HS": "Y", "DPS,DV1S,HS": "Y", "DV1,HS,OV65S": "Y",
+    "DV1S,HS,MASSS": "Y", "DV2S,HS": "Y", "DV3,DVHS,HS,OV65": "Y", "DV4,DVHSS,HS": "Y",
+    "DV4,DVHSS,HS,OV65S": "Y", "DV4S,DVHSSA,HS,OV65": "Y", "FRSS,HS": "Y"}}
+  land_use_code: stateCodes   # Comptroller state property category (A1, F1 ...)
+  year_built: imprvActua
+  living_sqft: imprvMainA
+  land_sqft: landTotalS
+extra_pii: [addrLine1, streetNum, streetName, streetSeco, dba, multiOwner]
+value_basis: "landValue / improvem_2 / marketValu = Webb County Appraisal District land, improvement and market value for pYear (2025 on 86,098 rows; the layer's data was last edited 2025-11-12); appraisedV (after the homestead cap), ownerNetAp, ownerMarke and the HS / NHS splits are not mapped. marketValu is 0 on 297 rows. homestead = 'Y' when exemptionC is one of the listed combinations that contain the Comptroller's general residence homestead code HS (61 combinations, 41,478 rows); other codes (EX-XV, DV4, DVHS alone ...) and blank leave it unknown."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=066afa4528f54fdbab9b1d4ceeddd454
+  summary: "Public hosted feature service in the City of Laredo Utilities Department's ArcGIS Online org (item 'PLANNING_INFORMATION_AUGUST_2026', owner mhernandez_gis2, snippet 'Utilities Department Planning GIS reference', description 'Planning datasets current as of 08/20/2026'), no login, token or fee. Item licenseInfo, accessInformation and layer copyright empty (read 2026-12-22); no licence, redistribution, commercial-use or consent clause on the item or the org's other public items. The Webb County Appraisal District's site (webbcad.org) is a script-only property portal with no readable terms page. services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

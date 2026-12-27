@@ -1,0 +1,36 @@
+source_id: la.st_tammany.parcels
+state: LA
+# St. Tammany Parish Assessor's Office 2025 parcels with tax roll, as published by St. Tammany
+# Parish Government's GIS Division (maps.stpgov.org, map service 'Referenced_Layers/2025_Parcels',
+# layer 0 '2025 Parcels'; 135,083 rows on 2026-12-18, 133,997 assessment numbers; 'Updates are
+# received annually ... from the St. Tammany Parish Assessor's Office', last updated 2025-10-21):
+# owner, taxpayer mailing address, physical address, exemption types, tax year 2025 on every
+# row. A parcel in several polygons repeats; the lowest OBJECTID row wins. 1,065 polygons with
+# no owner or address are kept as parcels without owners. (The parish's other parcel host, noted
+# in coverage as resetting connections, is not used.)
+# Mailing block: Taxpayer_Addr1 is the street and Taxpayer_Addr2 the 'CITY, ST ZIP' line;
+# Taxpayer_Addr3 is filled on 5 rows only (then the city line), so the city line is the first
+# non-empty of Addr3, Addr2. On rows where Addr2 holds a unit ('STE 203') and no city line
+# follows, only the street is loaded. Property_Description, Lot_No / Block_No and LegacyID are
+# not mapped. The 2024 layer (Referenced_Layers/2024_Parcels) is not loaded.
+layer_url: https://maps.stpgov.org/server/rest/services/Referenced_Layers/2025_Parcels/MapServer/0
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md (MapServer)
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "103"}
+extra_pii: [Property_Description, Taxpayer_Addr2, Taxpayer_Addr3]
+fields:
+  parcel_id: Assessment_Num   # assessment number '108293' (= REID)
+  owner1: Owner_Name
+  mail_line1: Taxpayer_Addr1
+  mail_city_state_zip: {first_of: [Taxpayer_Addr3, Taxpayer_Addr2]}   # 'SLIDELL, LA 70458'
+  situs_line1: Physical_Address1   # street only, no city or ZIP
+  situs_state: {const: LA}
+value_basis: "The layer has no value fields (Tax_Year 2025 is present but, with no values, is not mapped and no assessment facts are emitted). Exempt_Type lists the parcel's exemptions as one comma-joined string ('HOMESTEAD' alone on most of the 72,217 homestead rows, or with DISABLED VET / FIRST RESPONDER / SURVIVING SPOUSE / SS TOTAL PERM. HOMESTEAD); the adapter writes the homestead flag only on an assessment fact, which this layer cannot give, so Exempt_Type and Freeze_Type are not mapped. No deed fields."
+terms:
+  url: https://maps.stpgov.org/server/rest/services/Referenced_Layers/2025_Parcels/MapServer
+  summary: "St. Tammany Parish Government ArcGIS Server (GIS Division of the Department of Technology), public map service (Map, Query, Data), no login, token or fee; data '©2025 St. Tammany Parish Assessor's Office'. Item licenseInfo (read 2026-12-18) is the Assessor's disclaimer: the database was 'created using existing public records', 'STPAO is not responsible for any other use of this public information. This information is provided as required under the public records law', no warranty of accuracy, and no responsibility 'for the accuracy of any subsequent copies of this information'. Description: 'It is to be used for general mapping and planning purposes.' No resale, redistribution, commercial-use, consent or automated-access clause. maps.stpgov.org/robots.txt answers HTTP 404 (RFC 9309: no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

@@ -1,0 +1,255 @@
+{
+ "rows": [
+  {
+   "account_no": "25-473175",
+   "own_city": "ROCKVILLE",
+   "own_line1": "TESTOWNER 6DA4AB",
+   "own_state": "MD",
+   "own_zip": "20853",
+   "owner_at_sale": "TESTOWNER 91A8E6",
+   "property_text": "TESTOWNER 88BF9B",
+   "tax_sale_date": "2020-05-13"
+  },
+  {
+   "account_no": "22-435000",
+   "own_city": "JEFFERSON",
+   "own_line1": "TESTOWNER D06D94",
+   "own_state": "MD",
+   "own_zip": "21755",
+   "owner_at_sale": "TESTOWNER 1AB3D4",
+   "property_text": "TESTOWNER 5A2117",
+   "tax_sale_date": "2020-05-11"
+  },
+  {
+   "account_no": "08-592889",
+   "own_city": "",
+   "own_line1": "",
+   "own_state": "",
+   "own_zip": "",
+   "owner_at_sale": "TESTOWNER AE2207",
+   "property_text": "TESTOWNER CAC418",
+   "tax_sale_date": "2017-05-08"
+  },
+  {
+   "account_no": "08-592890",
+   "own_city": "WALKERSVILLE",
+   "own_line1": "",
+   "own_state": "MD",
+   "own_zip": "21793",
+   "owner_at_sale": "",
+   "property_text": "TESTOWNER CAC418",
+   "tax_sale_date": "2017-05-08"
+  },
+  {
+   "account_no": "21-411183",
+   "own_city": "FREDERICK",
+   "own_line1": "TESTOWNER F98AB1",
+   "own_state": "MD",
+   "own_zip": "21702-2301",
+   "owner_at_sale": "TESTOWNER 5A2410",
+   "property_text": "TESTOWNER 2FDCB2",
+   "tax_sale_date": "2019-05-13"
+  },
+  {
+   "account_no": "27-515576",
+   "own_city": "WEST PALM BEACH",
+   "own_line1": "TESTOWNER 10DCF9",
+   "own_state": "FL",
+   "own_zip": "33401-4321",
+   "owner_at_sale": "TESTOWNER FA7792",
+   "property_text": "TESTOWNER 7092A9",
+   "tax_sale_date": "2020-05-11"
+  },
+  {
+   "account_no": "06-187579",
+   "own_city": "PARKSLEY",
+   "own_line1": "TESTOWNER 14F74B",
+   "own_state": "VA",
+   "own_zip": "23421-0491",
+   "owner_at_sale": "TESTOWNER 6536BE",
+   "property_text": "TESTOWNER 709989",
+   "tax_sale_date": "2021-05-10"
+  },
+  {
+   "account_no": "02-030853",
+   "own_city": "MARRIOTTSVILLE",
+   "own_line1": "TESTOWNER 406A0E",
+   "own_state": "MD",
+   "own_zip": "21104",
+   "owner_at_sale": "TESTOWNER 818C91",
+   "property_text": "TESTOWNER F310A9",
+   "tax_sale_date": "2020-05-11"
+  },
+  {
+   "account_no": "02-137674",
+   "own_city": "FREDERICK",
+   "own_line1": "TESTOWNER 143C37",
+   "own_state": "MD",
+   "own_zip": "21702-8810",
+   "owner_at_sale": "TESTOWNER 211120",
+   "property_text": "TESTOWNER 14F030",
+   "tax_sale_date": "2021-05-10"
+  },
+  {
+   "account_no": "09-235264",
+   "own_city": "FREDERICK",
+   "own_line1": "TESTOWNER FEC094",
+   "own_state": "MD",
+   "own_zip": "21704",
+   "owner_at_sale": "TESTOWNER 661333",
+   "property_text": "TESTOWNER C4470B",
+   "tax_sale_date": "2021-05-10"
+  },
+  {
+   "account_no": "20-406143",
+   "own_city": "THURMONT",
+   "own_line1": "TESTOWNER B8F6A4",
+   "own_state": "MD",
+   "own_zip": "21788",
+   "owner_at_sale": "TESTOWNER BB1ACB",
+   "property_text": "TESTOWNER CAB93A",
+   "tax_sale_date": "2022-05-09"
+  },
+  {
+   "account_no": "12-289723",
+   "own_city": "HAGERSTOWN",
+   "own_line1": "TESTOWNER 604A4B",
+   "own_state": "MD",
+   "own_zip": "21742",
+   "owner_at_sale": "TESTOWNER B55B77",
+   "property_text": "TESTOWNER 1D6409",
+   "tax_sale_date": "2023-05-08"
+  },
+  {
+   "account_no": "04-152042",
+   "own_city": "SMITHSBURG",
+   "own_line1": "TESTOWNER BC494B",
+   "own_state": "MD",
+   "own_zip": "21783-9114",
+   "owner_at_sale": "TESTOWNER 0B3E29 LLC",
+   "property_text": "TESTOWNER D7AE56",
+   "tax_sale_date": "2023-05-08"
+  },
+  {
+   "account_no": "19-390454",
+   "own_city": "FINKSBURG",
+   "own_line1": "TESTOWNER 1E248D",
+   "own_state": "MD",
+   "own_zip": "21048",
+   "owner_at_sale": "TESTOWNER AD5876",
+   "property_text": "TESTOWNER 302702",
+   "tax_sale_date": "2023-05-08"
+  },
+  {
+   "account_no": "23-594361",
+   "own_city": "FREDERICK",
+   "own_line1": "TESTOWNER 375875",
+   "own_state": "MD",
+   "own_zip": "21703",
+   "owner_at_sale": "TESTOWNER 60D25A",
+   "property_text": "TESTOWNER 07DF47",
+   "tax_sale_date": "2023-05-08"
+  },
+  {
+   "account_no": "01-007165",
+   "own_city": "HARPERS FERRY",
+   "own_line1": "",
+   "own_state": "WV",
+   "own_zip": "25425-9320",
+   "owner_at_sale": "TESTOWNER 25B1FE",
+   "property_text": "TESTOWNER 9902D2",
+   "tax_sale_date": "2023-05-08"
+  },
+  {
+   "account_no": "13-297797",
+   "own_city": "FREDERICK",
+   "own_line1": "TESTOWNER C380E9",
+   "own_state": "MD",
+   "own_zip": "21701-2643",
+   "owner_at_sale": "TESTOWNER 28CC22",
+   "property_text": "TESTOWNER D4D194",
+   "tax_sale_date": "2023-05-08"
+  },
+  {
+   "account_no": "01-006355",
+   "own_city": "POINT OF ROCKS",
+   "own_line1": "TESTOWNER CB4492",
+   "own_state": "MD",
+   "own_zip": "21777",
+   "owner_at_sale": "TESTOWNER 5DC2E5",
+   "property_text": "TESTOWNER EF7EAE",
+   "tax_sale_date": "2023-05-08"
+  },
+  {
+   "account_no": "24-464555",
+   "own_city": "FREDERICK",
+   "own_line1": "TESTOWNER D63691",
+   "own_state": "MD",
+   "own_zip": "21703",
+   "owner_at_sale": "TESTOWNER 2AF033",
+   "property_text": "TESTOWNER 05A791",
+   "tax_sale_date": "2023-05-08"
+  },
+  {
+   "account_no": "26-500001",
+   "own_city": "WALKERSVILLE",
+   "own_line1": "TESTOWNER 8ADEF9",
+   "own_state": "MD",
+   "own_zip": "21793",
+   "owner_at_sale": "TESTOWNER 3C0DAF",
+   "property_text": "TESTOWNER 4E8D33",
+   "tax_sale_date": "2023-05-08"
+  },
+  {
+   "account_no": "25-480937",
+   "own_city": "PERRYSBURG",
+   "own_line1": "TESTOWNER 18C9D8",
+   "own_state": "OH",
+   "own_zip": "43551",
+   "owner_at_sale": "TESTOWNER C56B03",
+   "property_text": "TESTOWNER 260FA9",
+   "tax_sale_date": "2023-05-08"
+  },
+  {
+   "account_no": "25-475585",
+   "own_city": "BRUNSWICK",
+   "own_line1": "TESTOWNER 9DB3C1",
+   "own_state": "MD",
+   "own_zip": "21716",
+   "owner_at_sale": "TESTOWNER 8B71BE",
+   "property_text": "TESTOWNER CC8679",
+   "tax_sale_date": "2024-05-13"
+  },
+  {
+   "account_no": "24-446905",
+   "own_city": "FREDERICK",
+   "own_line1": "TESTOWNER 2A8B5B",
+   "own_state": "MD",
+   "own_zip": "21705",
+   "owner_at_sale": "TESTOWNER 87DBCF INC",
+   "property_text": "TESTOWNER 6E8048",
+   "tax_sale_date": "2024-05-13"
+  },
+  {
+   "account_no": "25-475100",
+   "own_city": "FREDERICK",
+   "own_line1": "TESTOWNER 4BDB8A",
+   "own_state": "MD",
+   "own_zip": "21702",
+   "owner_at_sale": "TESTOWNER 2412C6",
+   "property_text": "TESTOWNER 83F319",
+   "tax_sale_date": "2024-05-13"
+  },
+  {
+   "account_no": "03-133524",
+   "own_city": "MIDDLETOWN",
+   "own_line1": "TESTOWNER 75A1E6",
+   "own_state": "MD",
+   "own_zip": "21769",
+   "owner_at_sale": "TESTOWNER 3CE75C",
+   "property_text": "TESTOWNER 9538CB",
+   "tax_sale_date": "2024-05-13"
+  }
+ ],
+ "url": "https://www.frederickcountymd.gov/DocumentCenter/View/339056"
+}

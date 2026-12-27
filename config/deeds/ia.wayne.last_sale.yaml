@@ -1,0 +1,30 @@
+source_id: ia.wayne.last_sale
+state: IA
+county_fips: "19185"
+# Wayne County IA assessor parcels as the City of Corydon republishes them (item
+# 'WayneCoParcels_View', 14,002 rows, from the County Assessor 2024-01-11): each parcel's latest
+# sale then. A dated copy: later sales are not in it, so its owners (DEEDHOLDER) are out of date
+# and are not read as parcels. RECORDING ('2023-0123', '123-456/789') is the deed reference and
+# stays in the source record. One DEED instrument per parcel and sale date, no parties, the
+# price as consideration (0 = none).
+api: arcgis
+min_interval_s: 2.0
+layer_url: https://services5.arcgis.com/JzjHkPYdZx3hBL2l/arcgis/rest/services/WayneCoParcelsJan2023_view/FeatureServer/1
+order_by: [FID]
+select: [FID, PARCELPIN, SALEDATE, SALEAMT, RECORDING]
+date_field: SALEDATE
+partition: year
+first_year: 2016
+where: "SALEDATE >= DATE '2016-12-11'"
+uid: [PARCELPIN, SALEDATE]
+doc_type: DEED
+doc_type_raw: Wayne County IA assessor last sale
+consideration: SALEAMT
+parties: []   # no seller or buyer is published
+parcel: {kind: pin, field: PARCELPIN, county_fips: "19185"}
+terms:
+  url: https://www.arcgis.com/home/item.html?id=6dd4142d10964d68bc999c97cfaafa94
+  summary: "City of Corydon IA (org Corydon, Iowa) public ArcGIS Online item 'WayneCoParcels_View', snippet 'Wayne Co Parcels from County Assessor January 11, 2024', hosted feature service, no login, token or fee. Item licenseInfo and accessInformation empty (read 2026-12-23): no licence, reuse or automation clause. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

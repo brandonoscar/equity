@@ -1,0 +1,483 @@
+{
+ "attributes": [
+  {
+   "CITY": "UBLY",
+   "OBJECTID": 1,
+   "OWNADDR": "TESTOWNER 8AD49D",
+   "OWNCITY": "UBLY",
+   "OWNER1": "TESTOWNER B0A49A",
+   "OWNER2": null,
+   "OWNZIP": "48475",
+   "PIN": "40-021-033-00",
+   "STATE": "MI",
+   "ZIP": "48475",
+   "Zoning": "AGR"
+  },
+  {
+   "CITY": "UBLY",
+   "OBJECTID": 2,
+   "OWNADDR": "TESTOWNER 6CA5F9",
+   "OWNCITY": "WHITTEMORE",
+   "OWNER1": "TESTOWNER 285D55",
+   "OWNER2": null,
+   "OWNZIP": "48770",
+   "PIN": "01-036-005-55",
+   "STATE": "MI",
+   "ZIP": "48475",
+   "Zoning": "AGR"
+  },
+  {
+   "CITY": "UBLY",
+   "OBJECTID": 3,
+   "OWNADDR": "TESTOWNER 7E92B3",
+   "OWNCITY": "UBLY",
+   "OWNER1": "TESTOWNER 3EFD68 LLC",
+   "OWNER2": null,
+   "OWNZIP": "48475",
+   "PIN": "01-031-001-50",
+   "STATE": "MI",
+   "ZIP": "48475",
+   "Zoning": "AGR"
+  },
+  {
+   "CITY": "UBLY",
+   "OBJECTID": 4,
+   "OWNADDR": "TESTOWNER 8C9D6A",
+   "OWNCITY": "UBLY",
+   "OWNER1": "TESTOWNER CD1CC4",
+   "OWNER2": null,
+   "OWNZIP": "48475",
+   "PIN": "01-026-014-60",
+   "STATE": "MI",
+   "ZIP": "48475",
+   "Zoning": "AGR"
+  },
+  {
+   "CITY": "BAD AXE",
+   "OBJECTID": 5,
+   "OWNADDR": "TESTOWNER 91FFC9",
+   "OWNCITY": "ROSEVILLE",
+   "OWNER1": "TESTOWNER CECD6D",
+   "OWNER2": null,
+   "OWNZIP": "48066",
+   "PIN": "01-017-011-50",
+   "STATE": "MI",
+   "ZIP": "48413",
+   "Zoning": "WE"
+  },
+  {
+   "CITY": "UBLY",
+   "OBJECTID": 6,
+   "OWNADDR": "TESTOWNER 2AF9BA",
+   "OWNCITY": "UBLY",
+   "OWNER1": "TESTOWNER D00C6D",
+   "OWNER2": null,
+   "OWNZIP": "48475",
+   "PIN": "01-023-001-50",
+   "STATE": "MI",
+   "ZIP": "48475",
+   "Zoning": "AGR"
+  },
+  {
+   "CITY": "UBLY",
+   "OBJECTID": 7,
+   "OWNADDR": "TESTOWNER F727D8",
+   "OWNCITY": "NASHVILLE",
+   "OWNER1": "TESTOWNER D4760C LLC",
+   "OWNER2": null,
+   "OWNZIP": "37203",
+   "PIN": "01-023-002-50",
+   "STATE": "MI",
+   "ZIP": "48475",
+   "Zoning": "WE"
+  },
+  {
+   "CITY": "UBLY",
+   "OBJECTID": 8,
+   "OWNADDR": "TESTOWNER 6BE0C2",
+   "OWNCITY": "UBLY",
+   "OWNER1": "TESTOWNER 62FF19",
+   "OWNER2": null,
+   "OWNZIP": "48475",
+   "PIN": "01-022-006-60",
+   "STATE": "MI",
+   "ZIP": "48475",
+   "Zoning": "AGR"
+  },
+  {
+   "CITY": "UBLY",
+   "OBJECTID": 9,
+   "OWNADDR": "TESTOWNER F727D8",
+   "OWNCITY": "NASHVILLE",
+   "OWNER1": "TESTOWNER D4760C LLC",
+   "OWNER2": null,
+   "OWNZIP": "37203",
+   "PIN": "01-019-010-50",
+   "STATE": "MI",
+   "ZIP": "48475",
+   "Zoning": "AGR"
+  },
+  {
+   "CITY": "UBLY",
+   "OBJECTID": 10,
+   "OWNADDR": "TESTOWNER BA74CA",
+   "OWNCITY": "UBLY",
+   "OWNER1": "TESTOWNER 969793",
+   "OWNER2": null,
+   "OWNZIP": "48475",
+   "PIN": "01-015-013-70",
+   "STATE": "MI",
+   "ZIP": "48475",
+   "Zoning": "AGR"
+  },
+  {
+   "CITY": "UBLY",
+   "OBJECTID": 11,
+   "OWNADDR": "TESTOWNER A57689",
+   "OWNCITY": "UBLY",
+   "OWNER1": "TESTOWNER B67903",
+   "OWNER2": null,
+   "OWNZIP": "48475",
+   "PIN": "01-009-010-20",
+   "STATE": "MI",
+   "ZIP": "48475",
+   "Zoning": "WE"
+  },
+  {
+   "CITY": null,
+   "OBJECTID": 12,
+   "OWNADDR": "TESTOWNER 2A2B0C",
+   "OWNCITY": "UBLY",
+   "OWNER1": "TESTOWNER D60807",
+   "OWNER2": null,
+   "OWNZIP": "48475",
+   "PIN": "01-002-006-70",
+   "STATE": null,
+   "ZIP": null,
+   "Zoning": "AGR"
+  },
+  {
+   "CITY": "UBLY",
+   "OBJECTID": 13,
+   "OWNADDR": "TESTOWNER 14CD88",
+   "OWNCITY": "UBLY",
+   "OWNER1": "TESTOWNER D1DCEA",
+   "OWNER2": null,
+   "OWNZIP": "48475",
+   "PIN": "01-028-003-70",
+   "STATE": "MI",
+   "ZIP": "48475",
+   "Zoning": "AGR"
+  },
+  {
+   "CITY": "UBLY",
+   "OBJECTID": 14,
+   "OWNADDR": "TESTOWNER 13BC39",
+   "OWNCITY": "UBLY",
+   "OWNER1": "TESTOWNER 2EBB6F",
+   "OWNER2": null,
+   "OWNZIP": "48475",
+   "PIN": "01-021-001-50",
+   "STATE": "MI",
+   "ZIP": "48475",
+   "Zoning": "WE"
+  },
+  {
+   "CITY": "BAD AXE",
+   "OBJECTID": 15,
+   "OWNADDR": "TESTOWNER A41D4A",
+   "OWNCITY": "UBLY",
+   "OWNER1": "TESTOWNER C1FCFB",
+   "OWNER2": null,
+   "OWNZIP": "48475",
+   "PIN": "01-017-003-00",
+   "STATE": "MI",
+   "ZIP": "48413",
+   "Zoning": "WE"
+  },
+  {
+   "CITY": "BAD AXE",
+   "OBJECTID": 16,
+   "OWNADDR": "TESTOWNER C897A0",
+   "OWNCITY": "BAD AXE",
+   "OWNER1": "TESTOWNER ADEE29",
+   "OWNER2": null,
+   "OWNZIP": "48413",
+   "PIN": "01-008-007-00",
+   "STATE": "MI",
+   "ZIP": "48413",
+   "Zoning": "AGR"
+  },
+  {
+   "CITY": null,
+   "OBJECTID": 17,
+   "OWNADDR": "TESTOWNER 2A2B0C",
+   "OWNCITY": "UBLY",
+   "OWNER1": "TESTOWNER D60807",
+   "OWNER2": null,
+   "OWNZIP": "48475",
+   "PIN": "01-002-006-75",
+   "STATE": null,
+   "ZIP": null,
+   "Zoning": "AGR"
+  },
+  {
+   "CITY": null,
+   "OBJECTID": 18,
+   "OWNADDR": "TESTOWNER A88F61",
+   "OWNCITY": "UBLY",
+   "OWNER1": "TESTOWNER FD705E",
+   "OWNER2": null,
+   "OWNZIP": "48475",
+   "PIN": "01-002-006-45",
+   "STATE": null,
+   "ZIP": null,
+   "Zoning": "AGR"
+  },
+  {
+   "CITY": null,
+   "OBJECTID": 19,
+   "OWNADDR": "TESTOWNER BF9D77",
+   "OWNCITY": "FORT MYERS",
+   "OWNER1": "TESTOWNER 99D584",
+   "OWNER2": null,
+   "OWNZIP": "33905-8314",
+   "PIN": "01-002-007-00",
+   "STATE": null,
+   "ZIP": null,
+   "Zoning": "AGR"
+  },
+  {
+   "CITY": "UBLY",
+   "OBJECTID": 20,
+   "OWNADDR": "TESTOWNER 1F1A51",
+   "OWNCITY": "UBLY",
+   "OWNER1": "TESTOWNER 7E6D7D",
+   "OWNER2": null,
+   "OWNZIP": "48475",
+   "PIN": "01-036-002-50",
+   "STATE": "MI",
+   "ZIP": "48475",
+   "Zoning": "AGR"
+  },
+  {
+   "CITY": "UBLY",
+   "OBJECTID": 21,
+   "OWNADDR": "TESTOWNER 52B9BB",
+   "OWNCITY": "UBLY",
+   "OWNER1": "TESTOWNER A413BC",
+   "OWNER2": null,
+   "OWNZIP": "48475",
+   "PIN": "01-028-004-00",
+   "STATE": "MI",
+   "ZIP": "48475",
+   "Zoning": "AGR"
+  },
+  {
+   "CITY": "UBLY",
+   "OBJECTID": 22,
+   "OWNADDR": "TESTOWNER 2BF48B",
+   "OWNCITY": "UBLY",
+   "OWNER1": "TESTOWNER 9C671B",
+   "OWNER2": null,
+   "OWNZIP": "48475",
+   "PIN": "01-016-009-30",
+   "STATE": "MI",
+   "ZIP": "48475",
+   "Zoning": "AGR"
+  },
+  {
+   "CITY": "UBLY",
+   "OBJECTID": 23,
+   "OWNADDR": "TESTOWNER D22701",
+   "OWNCITY": "BAD AXE",
+   "OWNER1": "TESTOWNER 1861C0",
+   "OWNER2": null,
+   "OWNZIP": "48413-8741",
+   "PIN": "40-022-020-50",
+   "STATE": "MI",
+   "ZIP": "48475",
+   "Zoning": "AGR"
+  },
+  {
+   "CITY": "UBLY",
+   "OBJECTID": 24,
+   "OWNADDR": "TESTOWNER 39C7D2",
+   "OWNCITY": "UBLY",
+   "OWNER1": "TESTOWNER B021A2",
+   "OWNER2": null,
+   "OWNZIP": "48475",
+   "PIN": "01-013-005-50",
+   "STATE": "MI",
+   "ZIP": "48475",
+   "Zoning": "WE"
+  },
+  {
+   "CITY": "UBLY",
+   "OBJECTID": 25,
+   "OWNADDR": "TESTOWNER 656823",
+   "OWNCITY": "UBLY",
+   "OWNER1": "TESTOWNER B10C20",
+   "OWNER2": null,
+   "OWNZIP": "48475",
+   "PIN": "01-016-009-10",
+   "STATE": "MI",
+   "ZIP": "48475",
+   "Zoning": "AGR"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/bxGiocAXHsIv3mRb/arcgis/rest/services/HuronParcelsCurrent/FeatureServer/1",
+ "shapes": [
+  {
+   "centroid": [
+    -82.9395027,
+    43.7107963
+   ]
+  },
+  {
+   "centroid": [
+    -82.8975913,
+    43.6893164
+   ]
+  },
+  {
+   "centroid": [
+    -82.997476,
+    43.6913747
+   ]
+  },
+  {
+   "centroid": [
+    -82.9057809,
+    43.6968317
+   ]
+  },
+  {
+   "centroid": [
+    -82.9601098,
+    43.7295394
+   ]
+  },
+  {
+   "centroid": [
+    -82.9162876,
+    43.7183166
+   ]
+  },
+  {
+   "centroid": [
+    -82.9133185,
+    43.7236986
+   ]
+  },
+  {
+   "centroid": [
+    -82.93213,
+    43.722738
+   ]
+  },
+  {
+   "centroid": [
+    -82.9793308,
+    43.709694
+   ]
+  },
+  {
+   "centroid": [
+    -82.9199207,
+    43.7294584
+   ]
+  },
+  {
+   "centroid": [
+    -82.9403835,
+    43.7396886
+   ]
+  },
+  {
+   "centroid": [
+    -82.9052074,
+    43.7552114
+   ]
+  },
+  {
+   "centroid": [
+    -82.9533515,
+    43.7090347
+   ]
+  },
+  {
+   "centroid": [
+    -82.9524364,
+    43.723548
+   ]
+  },
+  {
+   "centroid": [
+    -82.9718623,
+    43.7360884
+   ]
+  },
+  {
+   "centroid": [
+    -82.9650353,
+    43.7509612
+   ]
+  },
+  {
+   "centroid": [
+    -82.9047278,
+    43.7558257
+   ]
+  },
+  {
+   "centroid": [
+    -82.9073534,
+    43.7557137
+   ]
+  },
+  {
+   "centroid": [
+    -82.9100094,
+    43.755543
+   ]
+  },
+  {
+   "centroid": [
+    -82.8977803,
+    43.6920128
+   ]
+  },
+  {
+   "centroid": [
+    -82.9461123,
+    43.7033169
+   ]
+  },
+  {
+   "centroid": [
+    -82.943444,
+    43.7303445
+   ]
+  },
+  {
+   "centroid": [
+    -82.9370602,
+    43.7124405
+   ]
+  },
+  {
+   "centroid": [
+    -82.8869147,
+    43.7307263
+   ]
+  },
+  {
+   "centroid": [
+    -82.940794,
+    43.7308931
+   ]
+  }
+ ],
+ "where": "1=1"
+}

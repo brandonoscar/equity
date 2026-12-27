@@ -1,0 +1,34 @@
+source_id: co.sedgwick.parcels
+state: CO
+# Sedgwick County (CO) parcels with the Assessor's roll joined, as published on the county's
+# CAMA vendor's ArcGIS Server (GSA, Government Software Assurance: gis11.cama.io, which also serves
+# the Florida, Texas (Ector), Nevada and other Colorado counties on GSA CAMA), map service
+# 'SedgwickCO/SedgwickCO_Overlays' layer 0 'Parcels' (3,151 rows on 2026-12-19; 107 parcel numbers
+# carry more than one polygon; 16 rows have no owner, account or address).
+# Mapped: owner, second owner (OwnerName2, filled on 741 rows), property address (PropertyAd)
+# with its City/State/ZIP, which are the property's postal city (every row is CO, and every
+# city is in or next to Sedgwick County: Julesburg, Ovid, Sedgwick, Haxtun, Amherst), not the
+# owner's mailing address. The layer has no mailing address and no values.
+# co.statewide.parcels (OIT, annual) covers the same county with values.
+layer_url: https://gis11.cama.io/arcgis/rest/services/SedgwickCO/SedgwickCO_Overlays/MapServer/0
+order_by: OBJECTID
+location: rings             # MapServer: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "115"}
+fields:
+  parcel_id: PIN            # '80914030' (ParcelNo holds the same value; AccountNo is 'R00' + PIN)
+  owner1: OwnerName
+  owner2: OwnerName2
+  situs_line1: PropertyAd   # street only; blank on 1,569 rows (mostly agricultural land)
+  situs_city: City          # ' ' on 1,525 rows
+  situs_state: {const: CO}
+  situs_zip: ZIP            # 0 on the 16 empty rows
+  land_use_desc: Descriptio # 'Agricultural', 'Residential', 'Exempt', 'Commercial' ...
+value_basis: "No values: the layer has no value, assessment or tax-year columns, so none are mapped and no assessment facts are emitted. PropertyTy is 'RL' on every filled row and is not mapped; TaxDistric and the neighborhood columns are not mapped."
+terms:
+  url: https://sedgwickco-search.gsacorp.io/
+  summary: "Public ArcGIS Server map service on gis11.cama.io (GSA, Government Software Assurance Corp., the CAMA vendor of the Sedgwick County Assessor/Appraisal District, whose records search sedgwickco-search.gsacorp.io links the same parcels); no login, token or fee. No copyright, licence or use-constraint text on the service, layer or item info (read 2026-12-19). The Assessor's GSA records-search site states: 'Disclaimer: This website is for informational purposes only. The Sedgwick County Appraisal District makes every effort to produce and publish the most current and accurate information possible. No warranties expressed or implied are provided for the data, its use, or its interpretation. Maps on this website do not represent an on-the-ground survey ...' and 'Copyright (c) Sedgwick County, Colorado 2025'; its 'Terms' and 'Privacy' links lead nowhere ('#!'). GSA's site gsacorp.io publishes no data licence. No resale, redistribution, commercial-use or consent clause found. gis11.cama.io/robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-19
+  robots_checked_on: 2026-12-19
+  cost_model: free

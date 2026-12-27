@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "CBLDG": 15320,
+   "CLAND": 3090,
+   "CLASS": 111,
+   "Name": "010050097001",
+   "OBJECTID_1": 798976,
+   "OWNERA": "TESTOWNER 77D497",
+   "OWNERC": null,
+   "OWNERD": null,
+   "TOTAL": 6440
+  },
+  {
+   "CBLDG": 0,
+   "CLAND": 8100,
+   "CLASS": 100,
+   "Name": "010021141000",
+   "OBJECTID_1": 798977,
+   "OWNERA": "TESTOWNER 958292 LLC",
+   "OWNERC": "TESTOWNER 77C7CE",
+   "OWNERD": null,
+   "TOTAL": 2840
+  },
+  {
+   "CBLDG": 140760,
+   "CLAND": 21360,
+   "CLASS": 101,
+   "Name": "010021269003",
+   "OBJECTID_1": 798978,
+   "OWNERA": "TESTOWNER A2EE49",
+   "OWNERC": "TESTOWNER 3FCD97",
+   "OWNERD": "TESTOWNER 69BA95",
+   "TOTAL": 58130
+  },
+  {
+   "CBLDG": 38510,
+   "CLAND": 34330,
+   "CLASS": 111,
+   "Name": "010021222000",
+   "OBJECTID_1": 798979,
+   "OWNERA": "TESTOWNER 64F8EB",
+   "OWNERC": "TESTOWNER E00514",
+   "OWNERD": "TESTOWNER 8492F8",
+   "TOTAL": 15820
+  },
+  {
+   "CBLDG": 260560,
+   "CLAND": 38920,
+   "CLASS": 510,
+   "Name": "010050097002",
+   "OBJECTID_1": 798980,
+   "OWNERA": "TESTOWNER 1F5735",
+   "OWNERC": "TESTOWNER 35295E",
+   "OWNERD": "TESTOWNER 69BA95",
+   "TOTAL": 106130
+  },
+  {
+   "CBLDG": 0,
+   "CLAND": 28440,
+   "CLASS": 110,
+   "Name": "010021139000",
+   "OBJECTID_1": 798981,
+   "OWNERA": "TESTOWNER BB9D82 LLC",
+   "OWNERC": null,
+   "OWNERD": null,
+   "TOTAL": 1480
+  },
+  {
+   "CBLDG": 116230,
+   "CLAND": 24300,
+   "CLASS": 510,
+   "Name": "010050113003",
+   "OBJECTID_1": 798982,
+   "OWNERA": "TESTOWNER 8A8A2D",
+   "OWNERC": null,
+   "OWNERD": null,
+   "TOTAL": 49190
+  },
+  {
+   "CBLDG": 0,
+   "CLAND": 12200,
+   "CLASS": 110,
+   "Name": "010021270000",
+   "OBJECTID_1": 798983,
+   "OWNERA": "TESTOWNER 9F0E48",
+   "OWNERC": null,
+   "OWNERD": null,
+   "TOTAL": 830
+  },
+  {
+   "CBLDG": 0,
+   "CLAND": 13450,
+   "CLASS": 100,
+   "Name": "010021270001",
+   "OBJECTID_1": 798984,
+   "OWNERA": "TESTOWNER CEFCA8",
+   "OWNERC": null,
+   "OWNERD": null,
+   "TOTAL": 4710
+  },
+  {
+   "CBLDG": 0,
+   "CLAND": 32400,
+   "CLASS": 100,
+   "Name": "010021140000",
+   "OBJECTID_1": 798985,
+   "OWNERA": "TESTOWNER 958292 LLC",
+   "OWNERC": "TESTOWNER 5ADF61",
+   "OWNERD": "TESTOWNER 8492F8",
+   "TOTAL": 11340
+  },
+  {
+   "CBLDG": 0,
+   "CLAND": 2520,
+   "CLASS": 110,
+   "Name": "010021152000",
+   "OBJECTID_1": 798986,
+   "OWNERA": "TESTOWNER 607CED",
+   "OWNERC": null,
+   "OWNERD": null,
+   "TOTAL": 870
+  },
+  {
+   "CBLDG": 0,
+   "CLAND": 64380,
+   "CLASS": 660,
+   "Name": "010050040000",
+   "OBJECTID_1": 798987,
+   "OWNERA": "TESTOWNER C48348",
+   "OWNERC": "TESTOWNER 52B3E5",
+   "OWNERD": null,
+   "TOTAL": 22530
+  },
+  {
+   "CBLDG": 0,
+   "CLAND": 47530,
+   "CLASS": 110,
+   "Name": "010021223001",
+   "OBJECTID_1": 798988,
+   "OWNERA": "TESTOWNER 64F8EB",
+   "OWNERC": null,
+   "OWNERD": null,
+   "TOTAL": 3230
+  },
+  {
+   "CBLDG": 10310,
+   "CLAND": 22940,
+   "CLASS": 199,
+   "Name": "010021269001",
+   "OBJECTID_1": 798989,
+   "OWNERA": "TESTOWNER 8F70AB",
+   "OWNERC": "TESTOWNER 772D6C",
+   "OWNERD": null,
+   "TOTAL": 10010
+  },
+  {
+   "CBLDG": 0,
+   "CLAND": 72000,
+   "CLASS": 110,
+   "Name": "010021241000",
+   "OBJECTID_1": 798990,
+   "OWNERA": "TESTOWNER 582C9C",
+   "OWNERC": null,
+   "OWNERD": null,
+   "TOTAL": 4480
+  },
+  {
+   "CBLDG": 0,
+   "CLAND": 37120,
+   "CLASS": 110,
+   "Name": "010021142000",
+   "OBJECTID_1": 798991,
+   "OWNERA": "TESTOWNER BDA064 LLC",
+   "OWNERC": null,
+   "OWNERD": null,
+   "TOTAL": 2020
+  },
+  {
+   "CBLDG": 0,
+   "CLAND": 156090,
+   "CLASS": 101,
+   "Name": "010021145000",
+   "OBJECTID_1": 798992,
+   "OWNERA": "TESTOWNER AE4F4A",
+   "OWNERC": null,
+   "OWNERD": null,
+   "TOTAL": 54630
+  },
+  {
+   "CBLDG": 0,
+   "CLAND": 9990,
+   "CLASS": 500,
+   "Name": "010021138000",
+   "OBJECTID_1": 798993,
+   "OWNERA": "TESTOWNER CD7940",
+   "OWNERC": "TESTOWNER 39278A",
+   "OWNERD": null,
+   "TOTAL": 3500
+  },
+  {
+   "CBLDG": 0,
+   "CLAND": 40590,
+   "CLASS": 110,
+   "Name": "010050097000",
+   "OBJECTID_1": 798994,
+   "OWNERA": "TESTOWNER 77D497",
+   "OWNERC": null,
+   "OWNERD": null,
+   "TOTAL": 4120
+  },
+  {
+   "CBLDG": 31440,
+   "CLAND": 72290,
+   "CLASS": 111,
+   "Name": "010021156000",
+   "OBJECTID_1": 798995,
+   "OWNERA": "TESTOWNER 6957C4",
+   "OWNERC": null,
+   "OWNERD": null,
+   "TOTAL": 36300
+  },
+  {
+   "CBLDG": 0,
+   "CLAND": 78350,
+   "CLASS": 199,
+   "Name": "010021214000",
+   "OBJECTID_1": 798996,
+   "OWNERA": "TESTOWNER 694919",
+   "OWNERC": "TESTOWNER C35751",
+   "OWNERD": null,
+   "TOTAL": 27420
+  },
+  {
+   "CBLDG": 22540,
+   "CLAND": 78650,
+   "CLASS": 101,
+   "Name": "010021216000",
+   "OBJECTID_1": 798997,
+   "OWNERA": "TESTOWNER 5E8FDB",
+   "OWNERC": null,
+   "OWNERD": null,
+   "TOTAL": 35420
+  },
+  {
+   "CBLDG": 0,
+   "CLAND": 72000,
+   "CLASS": 110,
+   "Name": "010021246000",
+   "OBJECTID_1": 798998,
+   "OWNERA": "TESTOWNER 5E69CF",
+   "OWNERC": null,
+   "OWNERD": null,
+   "TOTAL": 4480
+  },
+  {
+   "CBLDG": 0,
+   "CLAND": 36000,
+   "CLASS": 110,
+   "Name": "010021243000",
+   "OBJECTID_1": 798999,
+   "OWNERA": "TESTOWNER 582C9C",
+   "OWNERC": null,
+   "OWNERD": null,
+   "TOTAL": 1820
+  },
+  {
+   "CBLDG": 10740,
+   "CLAND": 39280,
+   "CLASS": 111,
+   "Name": "010021268000",
+   "OBJECTID_1": 799000,
+   "OWNERA": "TESTOWNER 8E891D",
+   "OWNERC": null,
+   "OWNERD": "TESTOWNER 05C169",
+   "TOTAL": 12030
+  }
+ ],
+ "layer": "https://services3.arcgis.com/FZ09CBe0jFkql45S/arcgis/rest/services/Tax_Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -81.2639374,
+    39.8693663
+   ]
+  },
+  {
+   "centroid": [
+    -81.2572646,
+    39.8688937
+   ]
+  },
+  {
+   "centroid": [
+    -81.3170277,
+    39.8702179
+   ]
+  },
+  {
+   "centroid": [
+    -81.283107,
+    39.8696719
+   ]
+  },
+  {
+   "centroid": [
+    -81.262465,
+    39.869167
+   ]
+  },
+  {
+   "centroid": [
+    -81.2525655,
+    39.8693574
+   ]
+  },
+  {
+   "centroid": [
+    -81.3359375,
+    39.870573
+   ]
+  },
+  {
+   "centroid": [
+    -81.3241078,
+    39.8706405
+   ]
+  },
+  {
+   "centroid": [
+    -81.3257656,
+    39.8707119
+   ]
+  },
+  {
+   "centroid": [
+    -81.2548928,
+    39.8695867
+   ]
+  },
+  {
+   "centroid": [
+    -81.256066,
+    39.8707482
+   ]
+  },
+  {
+   "centroid": [
+    -81.3389642,
+    39.870855
+   ]
+  },
+  {
+   "centroid": [
+    -81.2877789,
+    39.8703045
+   ]
+  },
+  {
+   "centroid": [
+    -81.3173622,
+    39.8714398
+   ]
+  },
+  {
+   "centroid": [
+    -81.3013087,
+    39.8706513
+   ]
+  },
+  {
+   "centroid": [
+    -81.2496882,
+    39.8696452
+   ]
+  },
+  {
+   "centroid": [
+    -81.2420953,
+    39.8698114
+   ]
+  },
+  {
+   "centroid": [
+    -81.2550946,
+    39.8714866
+   ]
+  },
+  {
+   "centroid": [
+    -81.264007,
+    39.8707714
+   ]
+  },
+  {
+   "centroid": [
+    -81.2684586,
+    39.8704159
+   ]
+  },
+  {
+   "centroid": [
+    -81.2732439,
+    39.8705565
+   ]
+  },
+  {
+   "centroid": [
+    -81.277996,
+    39.8706529
+   ]
+  },
+  {
+   "centroid": [
+    -81.292349,
+    39.8708891
+   ]
+  },
+  {
+   "centroid": [
+    -81.2959464,
+    39.8709436
+   ]
+  },
+  {
+   "centroid": [
+    -81.3146836,
+    39.870798
+   ]
+  }
+ ],
+ "where": "(OWNERA IS NOT NULL) AND (1=1)"
+}

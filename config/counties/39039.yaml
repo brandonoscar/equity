@@ -1,0 +1,28 @@
+source_id: oh.defiance.parcels
+state: OH
+# Defiance County (OH) parcels joined to the Auditor's property records (26,535 rows with an owner on 2026-12-23,
+# sales up to December 2026): owner, site address, class, appraised values. No owner mailing address.
+# Ohio's statewide layer (oh.statewide.parcels) has no owner names.
+layer_url: https://services1.arcgis.com/nOy1DpPkzXSFJsGp/arcgis/rest/services/parcel_joinedDefOH/FeatureServer/0
+filter: "PPOwner IS NOT NULL"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "039"}
+fields:
+  parcel_id: Parcel          # 'A07-0025-0-012-08'
+  owner1: PPOwner
+  situs_line1: PPAddress
+  land_use_code: PPClassNumber
+  land_value: PPLandValue
+  bldg_value: PPImprValue
+  total_value: PPTotalValue
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+value_basis: "PPLandValue / PPImprValue / PPTotalValue = Auditor appraised (100%) values. The layer has no tax-year field and publishes current values, so they are recorded as observed on the retrieval date (sales on the layer run to December 2026). "
+terms:
+  url: https://www.arcgis.com/home/item.html?id=0f26c50d5c814cab813fd4e2e7685bd0
+  summary: "Defiance County (OH) ArcGIS Online organization, item 'parcel_joinedDefOH', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

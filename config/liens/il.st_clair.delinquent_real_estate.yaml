@@ -1,0 +1,44 @@
+source_id: il.st_clair.delinquent_real_estate
+state: IL
+county_fips: "17163"   # St. Clair County (Belleville)
+# St. Clair County Treasurer, 'Delinquent Real Estate Publication List': parcels whose real estate
+# taxes payable in 2026 were unpaid when the file was made (October 2, 2026), 12,382 parcels. Taxes
+# still unpaid on October 30 went to the November 2, 2026 tax sale, so a row says what was owed
+# on October 2, not now. The list prints the parcel number, street and city only: no owner and no
+# amount. The parcel number is the county layer's 11-digit parcel_number, which names the owner
+# (il.stclair.parcels, built on another branch when this was added).
+# Debt kind: tax_delinquency.
+api: pdf
+url: https://www.stclaircountyil.gov/WebDocuments/Departments/Treasurer/delinquentRealEstate/Delinquent%20Real%20Estate%20Publcation%20List%202025.pdf
+link_from:
+  page: https://www.stclaircountyil.gov/departments/treasurer/delinquent-real-estate
+  pattern: '/delinquentRealEstate/[^"]*\.pdf'
+header: 'Parcel #'
+pdf_engine: pdfminer
+pdf_blocks:
+  start: '^\s*[0-9]{11}'
+  drop: 'Parcel #'
+  run_sep: ' | '
+  regions: {rec: [0, 125], adr: [125, 370], cty: [370, 612]}
+  fields:
+    parcel_number: {region: rec, pattern: '^\s*([0-9]{11})'}
+    street: {region: adr, pattern: '^\s*(.+?)\s*$'}
+    city: {region: cty, pattern: '^\s*(.+?)\s*$'}
+  require: [parcel_number]
+listed_on: listed_on
+list_date: "2026-10-02"
+date_field: listed_on
+uid: parcel_number
+doc_type: TAX_LIEN_STATE
+doc_type_raw: St. Clair County IL delinquent real estate publication list
+parties:   # no owner is published
+  - {role: creditor, const: St. Clair County Collector, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "17163"}
+extra_pii: [street]
+terms:
+  url: https://www.stclaircountyil.gov/terms
+  summary: "St. Clair County IL Treasurer's delinquent real estate publication list, a free PDF on the county's site; no login, CAPTCHA or fee. www.stclaircountyil.gov/robots.txt allows the paths and asks 5 seconds between requests, which is kept."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free
+min_interval_s: 5.0

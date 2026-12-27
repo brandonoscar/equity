@@ -1,0 +1,110 @@
+{
+  "rows": [
+    {
+      "amount_due": "187.03",
+      "legal": "TESTOWNER 71F1B1",
+      "list_date": "2026-11-20",
+      "owner": "TESTOWNER 39A44D",
+      "parcel_number": "01-144054-01300"
+    },
+    {
+      "amount_due": "187.03",
+      "legal": "TESTOWNER B4D912",
+      "list_date": "2026-11-20",
+      "owner": "TESTOWNER 39A44D",
+      "parcel_number": "01-144053-00400"
+    },
+    {
+      "amount_due": "912.85",
+      "legal": "TESTOWNER 3F73AA",
+      "list_date": "2026-11-20",
+      "owner": "TESTOWNER A86CDD",
+      "parcel_number": "01-144151-23300"
+    },
+    {
+      "amount_due": "1,629.57",
+      "legal": "TESTOWNER 84EAA9",
+      "list_date": "2026-11-20",
+      "owner": "TESTOWNER 1E5250",
+      "parcel_number": "13-154211-04500"
+    },
+    {
+      "amount_due": "7,470.62",
+      "legal": "TESTOWNER 0AE1A1",
+      "list_date": "2026-11-20",
+      "owner": "TESTOWNER 313162",
+      "parcel_number": "13-154261-01400"
+    },
+    {
+      "amount_due": "317.09",
+      "legal": "TESTOWNER EE0C31",
+      "list_date": "2026-11-20",
+      "owner": "TESTOWNER B49DA8",
+      "parcel_number": "05-137151-01601"
+    },
+    {
+      "amount_due": "1,970.94",
+      "legal": "TESTOWNER 0D9707",
+      "list_date": "2026-11-20",
+      "owner": "TESTOWNER DFE25D",
+      "parcel_number": "12-154243-00210"
+    },
+    {
+      "amount_due": "1,263.78",
+      "legal": "TESTOWNER EFE41D",
+      "list_date": "2026-11-20",
+      "owner": "TESTOWNER 2F11C5",
+      "parcel_number": "01-144114-05700"
+    },
+    {
+      "amount_due": "937.89",
+      "legal": "TESTOWNER 5D9284",
+      "list_date": "2026-11-20",
+      "owner": "TESTOWNER 2F11C5",
+      "parcel_number": "01-144052-03900"
+    },
+    {
+      "amount_due": "1.76",
+      "legal": "TESTOWNER 760DA4",
+      "list_date": "2026-11-20",
+      "owner": "TESTOWNER 553B3F",
+      "parcel_number": "01-144343-03600"
+    },
+    {
+      "amount_due": "414.26",
+      "legal": "TESTOWNER CD48E9",
+      "list_date": "2026-11-20",
+      "owner": "TESTOWNER CF7CE6",
+      "parcel_number": "01-143364-03800"
+    },
+    {
+      "amount_due": "1,412.67",
+      "legal": "TESTOWNER FABAB3",
+      "list_date": "2026-11-20",
+      "owner": "TESTOWNER A2ACA4",
+      "parcel_number": "01-134044-03200"
+    },
+    {
+      "amount_due": "651.04",
+      "legal": "TESTOWNER 71D06D",
+      "list_date": "2026-11-20",
+      "owner": "TESTOWNER A30667",
+      "parcel_number": "12-154271-02100"
+    },
+    {
+      "amount_due": "125.93",
+      "legal": "TESTOWNER F39C3E",
+      "list_date": "2026-11-20",
+      "owner": "TESTOWNER 7E5A4E",
+      "parcel_number": "12-134184-00501"
+    },
+    {
+      "amount_due": "507.21",
+      "legal": "TESTOWNER 09F0B5",
+      "list_date": "2026-11-20",
+      "owner": "TESTOWNER D55CB4",
+      "parcel_number": "01-143134-44300"
+    }
+  ],
+  "url": "https://www.craigheadcountyar.gov/files/download/documents/CraigheadCounty_RealEstate.pdf"
+}

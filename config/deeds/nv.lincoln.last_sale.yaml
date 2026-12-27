@@ -1,0 +1,28 @@
+source_id: nv.lincoln.last_sale
+state: NV
+county_fips: "32017"
+# Lincoln County NV parcel layer (the layer nv.lincoln.parcels reads; 5,193 rows, 3,129 with dos
+# on 2026-12-23): each parcel's latest sale as the layer carries it. dos is MM-DD-YYYY text.
+# DOCNUM is the recorder's document number. No seller or buyer is published. One DEED instrument
+# per parcel and sale date, no parties, the price as consideration (0 or blank = none), linked to
+# 32017-<dsp_strap>: the nv.lincoln.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://services7.arcgis.com/zEd0UM6DWpfqnURg/arcgis/rest/services/Tax_Parcels_Viewer/FeatureServer/0
+where: "dos > ' '"
+order_by: [OBJECTID_12]
+select: [OBJECTID_12, dsp_strap, dos, price, DOCNUM]
+date_field: dos
+date_format: {dos: mm-dd-yyyy}
+single_partition: true
+uid: [dsp_strap, dos]
+doc_type: DEED
+doc_type_raw: Lincoln County NV assessor last sale
+consideration: price
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: dsp_strap, county_fips: "32017"}   # = nv.lincoln.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a2058c43f7154fa68637f51d5ba40a43
+  summary: "Lincoln County (NV) tax parcel feature service on ArcGIS Online (item 'Tax Parcels Viewer', owner mfree1; the account's items are Lincoln County NV's addressing, roads, zoning and tax parcel viewers, and the County Assessor's page links its Tax Parcel Viewer), public hosted feature service, no login, token or fee. The item has no description, licenseInfo or accessInformation (read 2026-12-18), so no use restriction was found; lincolncountynv.org's /terms-of-service answers HTTP 404. services7.arcgis.com/robots.txt answers HTTP 4xx (RFC 9309: no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

@@ -1,0 +1,383 @@
+{
+ "attributes": [
+  {
+   "OBJECTID_1": 1,
+   "PIN": "13-0204-000",
+   "PropAddr1": "TESTOWNER DB6313",
+   "PropClass": "INDUST LAND/BLDGS",
+   "TaxAddr1": "TESTOWNER CDC7FE",
+   "TaxAddr2": "TESTOWNER 757CBB",
+   "TaxName": "TESTOWNER 49D779 INC"
+  },
+  {
+   "OBJECTID_1": 66,
+   "PIN": "20-0003-250",
+   "PropAddr1": " ",
+   "PropClass": "STATE PROPERTY",
+   "TaxAddr1": "TESTOWNER F7FB43",
+   "TaxAddr2": "TESTOWNER 8F3ED5",
+   "TaxName": "TESTOWNER A062C9"
+  },
+  {
+   "OBJECTID_1": 67,
+   "PIN": "13-0139-500",
+   "PropAddr1": " ",
+   "PropClass": "RESIDENTIAL\\SINGLE UNIT",
+   "TaxAddr1": "TESTOWNER 5BC922",
+   "TaxAddr2": "TESTOWNER 3949CD",
+   "TaxName": "TESTOWNER 134FF9"
+  },
+  {
+   "OBJECTID_1": 68,
+   "PIN": "13-0054-200",
+   "PropAddr1": " ",
+   "PropClass": "RESIDENTIAL\\SINGLE UNIT",
+   "TaxAddr1": "TESTOWNER 53E7B0",
+   "TaxAddr2": "TESTOWNER 6A5034",
+   "TaxName": "TESTOWNER EA5D59"
+  },
+  {
+   "OBJECTID_1": 69,
+   "PIN": "13-0054-500",
+   "PropAddr1": "TESTOWNER 3AADD6",
+   "PropClass": "RESIDENTIAL\\SINGLE UNIT",
+   "TaxAddr1": "TESTOWNER 9F5EA2",
+   "TaxAddr2": "TESTOWNER 6A5034",
+   "TaxName": "TESTOWNER 481FCD"
+  },
+  {
+   "OBJECTID_1": 70,
+   "PIN": "13-0036-250",
+   "PropAddr1": "TESTOWNER FF58E1",
+   "PropClass": "AGRICULTURE",
+   "TaxAddr1": "TESTOWNER F7E7C4",
+   "TaxAddr2": "TESTOWNER 6A5034",
+   "TaxName": "TESTOWNER EB7CFE"
+  },
+  {
+   "OBJECTID_1": 71,
+   "PIN": "13-0054-400",
+   "PropAddr1": " ",
+   "PropClass": "AGRICULTURE",
+   "TaxAddr1": "TESTOWNER A9BC57",
+   "TaxAddr2": "TESTOWNER 909539",
+   "TaxName": "TESTOWNER 709D33"
+  },
+  {
+   "OBJECTID_1": 72,
+   "PIN": "20-0093-750",
+   "PropAddr1": " ",
+   "PropClass": "AGRICULTURE",
+   "TaxAddr1": "TESTOWNER 58428D",
+   "TaxAddr2": "TESTOWNER 256A7D",
+   "TaxName": "TESTOWNER 858B3F INC"
+  },
+  {
+   "OBJECTID_1": 73,
+   "PIN": "20-0245-250",
+   "PropAddr1": " ",
+   "PropClass": "AGRICULTURE",
+   "TaxAddr1": "TESTOWNER 783F95",
+   "TaxAddr2": "TESTOWNER 383542",
+   "TaxName": "TESTOWNER 826FFA"
+  },
+  {
+   "OBJECTID_1": 74,
+   "PIN": "20-0093-600",
+   "PropAddr1": " ",
+   "PropClass": "AGRICULTURE",
+   "TaxAddr1": "TESTOWNER 7AD0BD",
+   "TaxAddr2": "TESTOWNER 383542",
+   "TaxName": "TESTOWNER 21DC03"
+  },
+  {
+   "OBJECTID_1": 75,
+   "PIN": "20-0245-750",
+   "PropAddr1": " ",
+   "PropClass": "AGRICULTURE",
+   "TaxAddr1": "TESTOWNER 1758E5",
+   "TaxAddr2": "TESTOWNER 4AE299",
+   "TaxName": "TESTOWNER E48724"
+  },
+  {
+   "OBJECTID_1": 76,
+   "PIN": "20-0016-250",
+   "PropAddr1": " ",
+   "PropClass": "STATE PROPERTY",
+   "TaxAddr1": "TESTOWNER F7FB43",
+   "TaxAddr2": "TESTOWNER 8F3ED5",
+   "TaxName": "TESTOWNER A062C9"
+  },
+  {
+   "OBJECTID_1": 77,
+   "PIN": "13-0054-300",
+   "PropAddr1": " ",
+   "PropClass": "RES X-TRA FULL HOMESTEAD",
+   "TaxAddr1": "TESTOWNER 53E7B0",
+   "TaxAddr2": "TESTOWNER 6A5034",
+   "TaxName": "TESTOWNER EA5D59"
+  },
+  {
+   "OBJECTID_1": 78,
+   "PIN": "20-0070-000",
+   "PropAddr1": " ",
+   "PropClass": "AGRICULTURE",
+   "TaxAddr1": "TESTOWNER 4EC907",
+   "TaxAddr2": "TESTOWNER 612E82",
+   "TaxName": "TESTOWNER 88C8A8"
+  },
+  {
+   "OBJECTID_1": 79,
+   "PIN": "13-0044-000",
+   "PropAddr1": " ",
+   "PropClass": "AGRICULTURE",
+   "TaxAddr1": "TESTOWNER AB5A52",
+   "TaxAddr2": "TESTOWNER 63546F",
+   "TaxName": "TESTOWNER B9E29A"
+  },
+  {
+   "OBJECTID_1": 80,
+   "PIN": "13-0120-500",
+   "PropAddr1": " ",
+   "PropClass": "OTHER STATE MN OWNED PRO",
+   "TaxAddr1": "TESTOWNER F7FB43",
+   "TaxAddr2": "TESTOWNER 8F3ED5",
+   "TaxName": "TESTOWNER A062C9"
+  },
+  {
+   "OBJECTID_1": 81,
+   "PIN": "13-0113-500",
+   "PropAddr1": " ",
+   "PropClass": "OTHER STATE MN OWNED PRO",
+   "TaxAddr1": "TESTOWNER F7FB43",
+   "TaxAddr2": "TESTOWNER 8F3ED5",
+   "TaxName": "TESTOWNER A062C9"
+  },
+  {
+   "OBJECTID_1": 82,
+   "PIN": "13-0061-500",
+   "PropAddr1": " ",
+   "PropClass": "OTHER STATE MN OWNED PRO",
+   "TaxAddr1": "TESTOWNER F7FB43",
+   "TaxAddr2": "TESTOWNER 8F3ED5",
+   "TaxName": "TESTOWNER A062C9"
+  },
+  {
+   "OBJECTID_1": 83,
+   "PIN": "13-0034-000",
+   "PropAddr1": " ",
+   "PropClass": "AGRICULTURE",
+   "TaxAddr1": "TESTOWNER 674F39",
+   "TaxAddr2": "TESTOWNER 383542",
+   "TaxName": "TESTOWNER C21C46"
+  },
+  {
+   "OBJECTID_1": 84,
+   "PIN": "13-0131-500",
+   "PropAddr1": "TESTOWNER BFF649",
+   "PropClass": "AGRICULTURE",
+   "TaxAddr1": "TESTOWNER 595FF0",
+   "TaxAddr2": "TESTOWNER 2D51D6",
+   "TaxName": "TESTOWNER FA27A7"
+  },
+  {
+   "OBJECTID_1": 85,
+   "PIN": "13-0117-750",
+   "PropAddr1": " ",
+   "PropClass": "OTHER STATE MN OWNED PRO",
+   "TaxAddr1": "TESTOWNER F7FB43",
+   "TaxAddr2": "TESTOWNER 8F3ED5",
+   "TaxName": "TESTOWNER A062C9"
+  },
+  {
+   "OBJECTID_1": 86,
+   "PIN": "20-0096-500",
+   "PropAddr1": " ",
+   "PropClass": "COMM LAND/BLD",
+   "TaxAddr1": "TESTOWNER 57B723",
+   "TaxAddr2": "TESTOWNER 94E5DC",
+   "TaxName": "TESTOWNER 93DAC9 INC"
+  },
+  {
+   "OBJECTID_1": 87,
+   "PIN": "13-0128-000",
+   "PropAddr1": " ",
+   "PropClass": "AGRICULTURE",
+   "TaxAddr1": "TESTOWNER 7EFF72",
+   "TaxAddr2": "TESTOWNER 383542",
+   "TaxName": "TESTOWNER 8EF207"
+  },
+  {
+   "OBJECTID_1": 88,
+   "PIN": "20-0111-000",
+   "PropAddr1": " ",
+   "PropClass": "AGRICULTURE",
+   "TaxAddr1": "TESTOWNER AFB73C",
+   "TaxAddr2": "TESTOWNER 383542",
+   "TaxName": "TESTOWNER DA5406 LLLP"
+  },
+  {
+   "OBJECTID_1": 89,
+   "PIN": "20-0101-000",
+   "PropAddr1": "TESTOWNER C93909",
+   "PropClass": "AGRICULTURE",
+   "TaxAddr1": "TESTOWNER 7AD0BD",
+   "TaxAddr2": "TESTOWNER 383542",
+   "TaxName": "TESTOWNER B58369"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/3Ww0xxsxao12Dntv/arcgis/rest/services/Parcels_PublicView/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -95.5612053,
+    43.614659
+   ]
+  },
+  {
+   "centroid": [
+    -95.5926785,
+    43.6722189
+   ]
+  },
+  {
+   "centroid": [
+    -95.5413676,
+    43.6167754
+   ]
+  },
+  {
+   "centroid": [
+    -95.5335187,
+    43.6565
+   ]
+  },
+  {
+   "centroid": [
+    -95.5333465,
+    43.657381
+   ]
+  },
+  {
+   "centroid": [
+    -95.5491868,
+    43.6602291
+   ]
+  },
+  {
+   "centroid": [
+    -95.5345138,
+    43.6531614
+   ]
+  },
+  {
+   "centroid": [
+    -95.6113168,
+    43.641905
+   ]
+  },
+  {
+   "centroid": [
+    -95.5968317,
+    43.5987901
+   ]
+  },
+  {
+   "centroid": [
+    -95.608327,
+    43.6419042
+   ]
+  },
+  {
+   "centroid": [
+    -95.5976397,
+    43.6007152
+   ]
+  },
+  {
+   "centroid": [
+    -95.593578,
+    43.6728117
+   ]
+  },
+  {
+   "centroid": [
+    -95.533114,
+    43.6561211
+   ]
+  },
+  {
+   "centroid": [
+    -95.6260106,
+    43.6491112
+   ]
+  },
+  {
+   "centroid": [
+    -95.5552439,
+    43.6634724
+   ]
+  },
+  {
+   "centroid": [
+    -95.5577017,
+    43.6376594
+   ]
+  },
+  {
+   "centroid": [
+    -95.5330269,
+    43.6379926
+   ]
+  },
+  {
+   "centroid": [
+    -95.5467143,
+    43.6502333
+   ]
+  },
+  {
+   "centroid": [
+    -95.5480446,
+    43.667103
+   ]
+  },
+  {
+   "centroid": [
+    -95.571759,
+    43.6249551
+   ]
+  },
+  {
+   "centroid": [
+    -95.5646204,
+    43.6389836
+   ]
+  },
+  {
+   "centroid": [
+    -95.6248725,
+    43.6437769
+   ]
+  },
+  {
+   "centroid": [
+    -95.5718755,
+    43.6164376
+   ]
+  },
+  {
+   "centroid": [
+    -95.6408049,
+    43.6344317
+   ]
+  },
+  {
+   "centroid": [
+    -95.6527034,
+    43.6388478
+   ]
+  }
+ ],
+ "where": "(TaxName IS NOT NULL AND TaxName <> '') AND (OBJECTID_1>=1 AND OBJECTID_1<50001)"
+}

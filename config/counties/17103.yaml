@@ -1,0 +1,42 @@
+source_id: il.lee.parcels
+state: IL
+# Lee County (IL, Dixon) GIS 'Lee County Parcel Polygon Feature Layer' (item published 2026-12-23;
+# 29,038 shapes, 28,776 with an assessor record, 28,603 parcels): owner, address, property
+# address, class and assessed value, values worked November 18 to December 11, 2026. The layer's
+# name carries its date (Parcel_Polygons_122326), so the county may replace it at a new address.
+# Shapes with no parcel number are left out.
+layer_url: https://services5.arcgis.com/JWj1A2PtNVQG9vfS/arcgis/rest/services/Parcel_Polygons_122326/FeatureServer/0
+filter: "dbo_gis_data_parcel_number IS NOT NULL"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000
+min_interval_s: 1.0
+county: {constant: "103"}
+fields:
+  parcel_id: dbo_gis_data_parcel_number   # '192216233012', as in the county's own tax links
+  owner1: dbo_gis_data_owner1_name
+  owner2: dbo_gis_data_owner2_name
+  # The owner's own address is blank on 11,396 parcels. The address the tax bill goes to is read
+  # there: on 10,303 of them it is under the owner's own name or one sharing a word with it.
+  mail_line1:
+    first_of: [dbo_gis_data_owner1_address1, dbo_gis_data_mailto_address1]
+    beside: [dbo_gis_data_owner1_csz, dbo_gis_data_mailto_csz]
+  mail_city_state_zip:
+    first_of: [dbo_gis_data_owner1_csz, dbo_gis_data_mailto_csz]
+    beside: [dbo_gis_data_owner1_address1, dbo_gis_data_mailto_address1]
+  situs_line1: dbo_gis_data_site_address
+  situs_state: {const: IL}
+  land_use_code: dbo_gis_data_class
+  land_use_desc: dbo_gis_data_land_use_descr
+  assessed_value: dbo_gis_data_assess_total
+  tax_year: {as_retrieved: true}   # no assessment-year field: values as observed on retrieval
+extra_pii: [dbo_gis_data_mailto_name, dbo_gis_data_site_csz, dbo_gis_data_legal,
+            dbo_gis_data_owner1_address2, dbo_gis_data_owner2_address1,
+            dbo_gis_data_owner2_address2, dbo_gis_data_owner2_csz, dbo_gis_data_mailto_address2]
+value_basis: "assess_total is the assessed value, the sum of the farm and non-farm land and building assessments; Illinois assesses non-farm property at one third of market value and farmland by its productivity, so it is not a market value. tax_billed is the last bill, not a debt, and is not mapped. hel_flag, hes_flag and the other exemption flags have no published code table and are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=9c26ba29ca534f8e92d7106be820b631
+  summary: "Lee County (IL) ArcGIS Online item 'Parcel_Polygons_122326', public hosted feature service, no login, token or fee. The item and service carry no licence or use-restriction text (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

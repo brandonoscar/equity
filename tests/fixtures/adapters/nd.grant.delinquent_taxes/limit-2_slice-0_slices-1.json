@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "05821500",
+   "as_of": "2026-12-23",
+   "interest": "4.10",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "oldest_due_date": "2025-02-28",
+   "owner": "",
+   "past_due": "79.44",
+   "penalty": "5.58",
+   "real_account": "",
+   "site_address": "",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "69.76",
+   "tax_years": "2025",
+   "type": "MH"
+  },
+  {
+   "account": "60011000",
+   "as_of": "2026-12-23",
+   "interest": "0.00",
+   "mail_city": "CARSON",
+   "mail_state": "ND",
+   "mail_street": "TESTOWNER 950736",
+   "mail_zip": "58529",
+   "oldest_due_date": "2026-03-01",
+   "owner": "TESTOWNER 27EBE3",
+   "past_due": "748.63",
+   "penalty": "61.81",
+   "real_account": "60011000",
+   "site_address": "",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "686.82",
+   "tax_years": "2025",
+   "type": "RE"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "0",
+  "slices": "1"
+ },
+ "url": "https://itax.tylertech.com/GrantND"
+}

@@ -1,0 +1,206 @@
+{
+ "layer": "https://services8.arcgis.com/qqnlHdXochyJPfSY/arcgis/rest/services/Parcel_Data_Cama/FeatureServer/0",
+ "rows": [
+  {
+   "Deed_Book": "13-Y",
+   "Deed_Page": "245",
+   "Instrmnt_Dt_YYYYMMDD": 19720503,
+   "Map_Number": "031-01-02-023",
+   "OBJECTID": 1,
+   "True_Sale_Code": null
+  },
+  {
+   "Deed_Book": "243",
+   "Deed_Page": "32",
+   "Instrmnt_Dt_YYYYMMDD": 19931015,
+   "Map_Number": "031-01-02-025",
+   "OBJECTID": 2,
+   "True_Sale_Code": 1
+  },
+  {
+   "Deed_Book": "88-ES",
+   "Deed_Page": "70",
+   "Instrmnt_Dt_YYYYMMDD": 19870315,
+   "Map_Number": "037-00-00-007",
+   "OBJECTID": 3,
+   "True_Sale_Code": null
+  },
+  {
+   "Deed_Book": "1371",
+   "Deed_Page": "223",
+   "Instrmnt_Dt_YYYYMMDD": 20220818,
+   "Map_Number": "037-00-00-057",
+   "OBJECTID": 5,
+   "True_Sale_Code": 8
+  },
+  {
+   "Deed_Book": "1746",
+   "Deed_Page": "229",
+   "Instrmnt_Dt_YYYYMMDD": 20221213,
+   "Map_Number": "037-00-00-072",
+   "OBJECTID": 6,
+   "True_Sale_Code": 4
+  },
+  {
+   "Deed_Book": "1284",
+   "Deed_Page": "217",
+   "Instrmnt_Dt_YYYYMMDD": 20200923,
+   "Map_Number": "069-00-00-067",
+   "OBJECTID": 7,
+   "True_Sale_Code": null
+  },
+  {
+   "Deed_Book": "1894",
+   "Deed_Page": "209",
+   "Instrmnt_Dt_YYYYMMDD": 20260422,
+   "Map_Number": "056-00-00-066",
+   "OBJECTID": 8,
+   "True_Sale_Code": null
+  },
+  {
+   "Deed_Book": "490",
+   "Deed_Page": "240",
+   "Instrmnt_Dt_YYYYMMDD": 20010307,
+   "Map_Number": "127-08-03-030",
+   "OBJECTID": 9,
+   "True_Sale_Code": 1
+  },
+  {
+   "Deed_Book": "744",
+   "Deed_Page": "21",
+   "Instrmnt_Dt_YYYYMMDD": 20060718,
+   "Map_Number": "130-00-00-030",
+   "OBJECTID": 10,
+   "True_Sale_Code": null
+  },
+  {
+   "Deed_Book": "1246",
+   "Deed_Page": "92",
+   "Instrmnt_Dt_YYYYMMDD": 20190820,
+   "Map_Number": "122-00-00-077",
+   "OBJECTID": 11,
+   "True_Sale_Code": 9
+  },
+  {
+   "Deed_Book": "DEATH",
+   "Deed_Page": "DATE",
+   "Instrmnt_Dt_YYYYMMDD": 20190402,
+   "Map_Number": "068-00-00-034",
+   "OBJECTID": 12,
+   "True_Sale_Code": null
+  },
+  {
+   "Deed_Book": "992",
+   "Deed_Page": "84",
+   "Instrmnt_Dt_YYYYMMDD": 20120418,
+   "Map_Number": "091-06-08-001",
+   "OBJECTID": 13,
+   "True_Sale_Code": null
+  },
+  {
+   "Deed_Book": "590",
+   "Deed_Page": "112",
+   "Instrmnt_Dt_YYYYMMDD": 20030512,
+   "Map_Number": "072-13-06-008",
+   "OBJECTID": 14,
+   "True_Sale_Code": null
+  },
+  {
+   "Deed_Book": "630",
+   "Deed_Page": "60",
+   "Instrmnt_Dt_YYYYMMDD": 20040116,
+   "Map_Number": "088-00-00-001",
+   "OBJECTID": 15,
+   "True_Sale_Code": 4
+  },
+  {
+   "Deed_Book": "243",
+   "Deed_Page": "32",
+   "Instrmnt_Dt_YYYYMMDD": 19931015,
+   "Map_Number": "031-01-02-025",
+   "OBJECTID": 16,
+   "True_Sale_Code": 1
+  },
+  {
+   "Deed_Book": "1266",
+   "Deed_Page": "200",
+   "Instrmnt_Dt_YYYYMMDD": 20200312,
+   "Map_Number": "094-00-00-094",
+   "OBJECTID": 17,
+   "True_Sale_Code": 4
+  },
+  {
+   "Deed_Book": "1747",
+   "Deed_Page": "177",
+   "Instrmnt_Dt_YYYYMMDD": 20221229,
+   "Map_Number": "123-03-09-010",
+   "OBJECTID": 18,
+   "True_Sale_Code": 7
+  },
+  {
+   "Deed_Book": "1787",
+   "Deed_Page": "94",
+   "Instrmnt_Dt_YYYYMMDD": 20231229,
+   "Map_Number": "091-02-01-009",
+   "OBJECTID": 19,
+   "True_Sale_Code": 9
+  },
+  {
+   "Deed_Book": "1787",
+   "Deed_Page": "94",
+   "Instrmnt_Dt_YYYYMMDD": 20231229,
+   "Map_Number": "091-02-01-009",
+   "OBJECTID": 20,
+   "True_Sale_Code": 9
+  },
+  {
+   "Deed_Book": "1367",
+   "Deed_Page": "51",
+   "Instrmnt_Dt_YYYYMMDD": 20220719,
+   "Map_Number": "123-03-01-006",
+   "OBJECTID": 21,
+   "True_Sale_Code": 6
+  },
+  {
+   "Deed_Book": "1342",
+   "Deed_Page": "100",
+   "Instrmnt_Dt_YYYYMMDD": 20211229,
+   "Map_Number": "066-03-02-001",
+   "OBJECTID": 22,
+   "True_Sale_Code": 4
+  },
+  {
+   "Deed_Book": "838",
+   "Deed_Page": "111",
+   "Instrmnt_Dt_YYYYMMDD": 20080425,
+   "Map_Number": "113-00-00-046",
+   "OBJECTID": 23,
+   "True_Sale_Code": 1
+  },
+  {
+   "Deed_Book": "1754",
+   "Deed_Page": "130",
+   "Instrmnt_Dt_YYYYMMDD": 20230324,
+   "Map_Number": "143-01-00-003",
+   "OBJECTID": 24,
+   "True_Sale_Code": 4
+  },
+  {
+   "Deed_Book": "1754",
+   "Deed_Page": "130",
+   "Instrmnt_Dt_YYYYMMDD": 20230324,
+   "Map_Number": "143-01-00-003",
+   "OBJECTID": 25,
+   "True_Sale_Code": 4
+  },
+  {
+   "Deed_Book": "1845",
+   "Deed_Page": "95",
+   "Instrmnt_Dt_YYYYMMDD": 20250116,
+   "Map_Number": "046-00-00-006",
+   "OBJECTID": 26,
+   "True_Sale_Code": null
+  }
+ ],
+ "where": "(Real_MH = 'R' AND Name IS NOT NULL AND Name <> '' AND Name <> ' ' AND Instrmnt_Dt_YYYYMMDD >= 19010101)"
+}

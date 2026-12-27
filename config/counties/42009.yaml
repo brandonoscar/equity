@@ -1,0 +1,35 @@
+source_id: pa.bedford.parcels
+state: PA
+# Bedford County (PA) parcels with the assessment record as republished on PASDA
+# ('BedfordCountyParcels202307', a July 2023 release; 34,225 rows on 2026-12-18; owner on 34,104):
+# owner, mailing address, situs (filled on 8,885 rows), total assessed value (mapped), deed
+# book and page. The release is not refreshed: owners and values are those of mid-2023.
+layer_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/BedfordCounty/MapServer/0
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "009"}
+fields:
+  parcel_id: MAP_NO        # 'B.14-E.05-049'
+  owner1: OWNER_NAME
+  owner2: OWNER_NA_1
+  mail_line1: OWNER_ADDR
+  mail_line2: OWNER_AD_1   # OWNER_AD_2 (blank on almost every row) is not mapped
+  mail_city: OWNER_CITY
+  mail_state: OWNER_STAT
+  mail_zip: OWNER_ZIP      # integer: ZIPs with a leading zero lose it and are not mapped
+  situs_line1: SITUS_DESC
+  situs_state: {const: PA}
+  tax_year: {const: "2023"}   # the PASDA release 202307 (July 2023): the 2023 roll values
+  assessed_value: TOT_VAL
+  land_use_code: LAND_USE_1
+  deed_book: DEED_BOOK
+  deed_page: DEED_PAGE
+value_basis: "LAND_VAL / IMPROV_VAL / TOT_VAL = Bedford County assessed land, improvement and total values (not market value) in the July 2023 release; there is no roll-year field, so tax_year is the constant 2023 (the release year), not the retrieval year. DEED_BOOK / DEED_PAGE = recorder book and page of the last deed. The sale fields (SALE_AMT, SALE_MTH/DAY/CENTU/YEAR) are not mapped. Only the total is mapped, as assessed_value: the adapter's land_value / bldg_value / total_value columns are appraised (market) values, so the assessed land and building parts are left out (as the Berks, Bucks and Chester configs do)."
+terms:
+  url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/BedfordCounty/MapServer/0
+  summary: "Bedford County PA parcels served by PASDA, Pennsylvania's public geospatial clearinghouse at Penn State. Free REST, no login; 34,225 polygons on 2026-12-18. No description, licence or use-restriction text on the service or layer (read 2026-12-18). The county's own ArcGIS Online parcel viewer layer (OnlineParcelViewer_WFL1) is a May 2018 copy and is not used. mapservices.pasda.psu.edu /robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

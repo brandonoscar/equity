@@ -1,0 +1,206 @@
+{
+ "layer": "https://services8.arcgis.com/WTosIGSFx8SISAaB/arcgis/rest/services/Parcels_Full_Assessor_Data2/FeatureServer/25",
+ "rows": [
+  {
+   "CamaFullNumber": "U40-3",
+   "OBJECTID": 1,
+   "SLH_BOOK": "0000",
+   "SLH_PAGE": "0",
+   "SLH_PRICE": 0,
+   "SLH_SALE_DATE": 1440028800000
+  },
+  {
+   "CamaFullNumber": "40-660A",
+   "OBJECTID": 2,
+   "SLH_BOOK": "41833",
+   "SLH_PAGE": "283",
+   "SLH_PRICE": 345000,
+   "SLH_SALE_DATE": 1761609600000
+  },
+  {
+   "CamaFullNumber": "27-2",
+   "OBJECTID": 3,
+   "SLH_BOOK": "41618",
+   "SLH_PAGE": "185",
+   "SLH_PRICE": 880000,
+   "SLH_SALE_DATE": 1753660800000
+  },
+  {
+   "CamaFullNumber": "U14-44",
+   "OBJECTID": 4,
+   "SLH_BOOK": "41946",
+   "SLH_PAGE": "228",
+   "SLH_PRICE": 1200000,
+   "SLH_SALE_DATE": 1766102400000
+  },
+  {
+   "CamaFullNumber": "U22-8",
+   "OBJECTID": 5,
+   "SLH_BOOK": "31443",
+   "SLH_PAGE": "10",
+   "SLH_PRICE": 175000,
+   "SLH_SALE_DATE": 1397001600000
+  },
+  {
+   "CamaFullNumber": "U13-13",
+   "OBJECTID": 6,
+   "SLH_BOOK": "39144",
+   "SLH_PAGE": "54",
+   "SLH_PRICE": 700000,
+   "SLH_SALE_DATE": 1643500800000
+  },
+  {
+   "CamaFullNumber": "CC2-16",
+   "OBJECTID": 7,
+   "SLH_BOOK": "40241",
+   "SLH_PAGE": "139",
+   "SLH_PRICE": 5900000,
+   "SLH_SALE_DATE": 1689033600000
+  },
+  {
+   "CamaFullNumber": "MP3-1",
+   "OBJECTID": 8,
+   "SLH_BOOK": "38836",
+   "SLH_PAGE": "331",
+   "SLH_PRICE": 600000,
+   "SLH_SALE_DATE": 1635465600000
+  },
+  {
+   "CamaFullNumber": "U29-85",
+   "OBJECTID": 9,
+   "SLH_BOOK": "33210",
+   "SLH_PAGE": "103",
+   "SLH_PRICE": 0,
+   "SLH_SALE_DATE": 1465948800000
+  },
+  {
+   "CamaFullNumber": "U29-84",
+   "OBJECTID": 10,
+   "SLH_BOOK": "33210",
+   "SLH_PAGE": "106",
+   "SLH_PRICE": 0,
+   "SLH_SALE_DATE": 1465948800000
+  },
+  {
+   "CamaFullNumber": "U17-121",
+   "OBJECTID": 11,
+   "SLH_BOOK": "41975",
+   "SLH_PAGE": "324",
+   "SLH_PRICE": null,
+   "SLH_SALE_DATE": 1765843200000
+  },
+  {
+   "CamaFullNumber": "U08-39",
+   "OBJECTID": 12,
+   "SLH_BOOK": "38672",
+   "SLH_PAGE": "155",
+   "SLH_PRICE": 0,
+   "SLH_SALE_DATE": 1631145600000
+  },
+  {
+   "CamaFullNumber": "U16-26",
+   "OBJECTID": 13,
+   "SLH_BOOK": "35735",
+   "SLH_PAGE": "1",
+   "SLH_PRICE": 0,
+   "SLH_SALE_DATE": 1560729600000
+  },
+  {
+   "CamaFullNumber": "U13-71",
+   "OBJECTID": 14,
+   "SLH_BOOK": "38300",
+   "SLH_PAGE": "19",
+   "SLH_PRICE": 1300000,
+   "SLH_SALE_DATE": 1622764800000
+  },
+  {
+   "CamaFullNumber": "U13-157",
+   "OBJECTID": 15,
+   "SLH_BOOK": "38875",
+   "SLH_PAGE": "259",
+   "SLH_PRICE": 1450000,
+   "SLH_SALE_DATE": 1636329600000
+  },
+  {
+   "CamaFullNumber": "U22-7",
+   "OBJECTID": 16,
+   "SLH_BOOK": "33253",
+   "SLH_PAGE": "43",
+   "SLH_PRICE": 169000,
+   "SLH_SALE_DATE": 1467763200000
+  },
+  {
+   "CamaFullNumber": "17-52",
+   "OBJECTID": 17,
+   "SLH_BOOK": "41374",
+   "SLH_PAGE": "193",
+   "SLH_PRICE": 1100000,
+   "SLH_SALE_DATE": 1743638400000
+  },
+  {
+   "CamaFullNumber": "U08-77A",
+   "OBJECTID": 18,
+   "SLH_BOOK": "42157",
+   "SLH_PAGE": "38",
+   "SLH_PRICE": 0,
+   "SLH_SALE_DATE": 1774396800000
+  },
+  {
+   "CamaFullNumber": "U13-56",
+   "OBJECTID": 19,
+   "SLH_BOOK": "33869",
+   "SLH_PAGE": "40",
+   "SLH_PRICE": 0,
+   "SLH_SALE_DATE": 1488326400000
+  },
+  {
+   "CamaFullNumber": "22-23A",
+   "OBJECTID": 20,
+   "SLH_BOOK": "32014",
+   "SLH_PAGE": "111",
+   "SLH_PRICE": 0,
+   "SLH_SALE_DATE": 1419292800000
+  },
+  {
+   "CamaFullNumber": "U23-47",
+   "OBJECTID": 21,
+   "SLH_BOOK": "21500",
+   "SLH_PAGE": "304",
+   "SLH_PRICE": 950000,
+   "SLH_SALE_DATE": 1088467200000
+  },
+  {
+   "CamaFullNumber": "U23-48",
+   "OBJECTID": 22,
+   "SLH_BOOK": "22008",
+   "SLH_PAGE": "317",
+   "SLH_PRICE": 370000,
+   "SLH_SALE_DATE": 1099872000000
+  },
+  {
+   "CamaFullNumber": "U13-126",
+   "OBJECTID": 23,
+   "SLH_BOOK": "34502",
+   "SLH_PAGE": "254",
+   "SLH_PRICE": 235000,
+   "SLH_SALE_DATE": 1512086400000
+  },
+  {
+   "CamaFullNumber": "U13-72",
+   "OBJECTID": 24,
+   "SLH_BOOK": "25040",
+   "SLH_PAGE": "300",
+   "SLH_PRICE": 293000,
+   "SLH_SALE_DATE": 1175212800000
+  },
+  {
+   "CamaFullNumber": "U26-11",
+   "OBJECTID": 25,
+   "SLH_BOOK": "37645",
+   "SLH_PAGE": "260",
+   "SLH_PRICE": 75000,
+   "SLH_SALE_DATE": 1609372800000
+  }
+ ],
+ "where": "(SLH_SALE_DATE > DATE '1900-01-02')"
+}

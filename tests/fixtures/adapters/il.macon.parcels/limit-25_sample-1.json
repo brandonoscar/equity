@@ -1,0 +1,308 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "Name": "01-02-100-004",
+   "PrimaryNam": "TESTOWNER 167E69",
+   "UseCode": 27
+  },
+  {
+   "FID": 2,
+   "Name": "01-03-200-002",
+   "PrimaryNam": "TESTOWNER 167E69",
+   "UseCode": 27
+  },
+  {
+   "FID": 3,
+   "Name": "01-03-400-003",
+   "PrimaryNam": "TESTOWNER 2F94C2 INC",
+   "UseCode": 21
+  },
+  {
+   "FID": 4,
+   "Name": "01-04-200-002",
+   "PrimaryNam": "TESTOWNER 167E69",
+   "UseCode": 27
+  },
+  {
+   "FID": 5,
+   "Name": "01-04-300-001",
+   "PrimaryNam": "TESTOWNER E313C1 LLC",
+   "UseCode": 21
+  },
+  {
+   "FID": 6,
+   "Name": "01-04-300-002",
+   "PrimaryNam": "TESTOWNER 3438EC",
+   "UseCode": 21
+  },
+  {
+   "FID": 7,
+   "Name": "01-04-300-003",
+   "PrimaryNam": "TESTOWNER 0DC9C3",
+   "UseCode": 21
+  },
+  {
+   "FID": 8,
+   "Name": "01-04-300-004",
+   "PrimaryNam": "TESTOWNER 3438EC",
+   "UseCode": 11
+  },
+  {
+   "FID": 9,
+   "Name": "01-04-400-001",
+   "PrimaryNam": "TESTOWNER C44260",
+   "UseCode": 21
+  },
+  {
+   "FID": 10,
+   "Name": "01-05-100-006",
+   "PrimaryNam": "TESTOWNER A10EB8",
+   "UseCode": 40
+  },
+  {
+   "FID": 11,
+   "Name": "01-05-100-008",
+   "PrimaryNam": "TESTOWNER DFF2EF",
+   "UseCode": 40
+  },
+  {
+   "FID": 12,
+   "Name": "01-05-100-010",
+   "PrimaryNam": "TESTOWNER DFF2EF",
+   "UseCode": 21
+  },
+  {
+   "FID": 13,
+   "Name": "01-05-100-014",
+   "PrimaryNam": "TESTOWNER A529B1",
+   "UseCode": 21
+  },
+  {
+   "FID": 14,
+   "Name": "01-05-300-003",
+   "PrimaryNam": "TESTOWNER 8334DC",
+   "UseCode": 21
+  },
+  {
+   "FID": 15,
+   "Name": "01-05-300-006",
+   "PrimaryNam": "TESTOWNER 167E69",
+   "UseCode": 27
+  },
+  {
+   "FID": 16,
+   "Name": "01-05-300-007",
+   "PrimaryNam": "TESTOWNER 21BA19",
+   "UseCode": 21
+  },
+  {
+   "FID": 17,
+   "Name": "01-05-400-007",
+   "PrimaryNam": "TESTOWNER B300C7",
+   "UseCode": 40
+  },
+  {
+   "FID": 18,
+   "Name": "01-06-100-005",
+   "PrimaryNam": "TESTOWNER FA57E8",
+   "UseCode": 40
+  },
+  {
+   "FID": 19,
+   "Name": "01-06-100-006",
+   "PrimaryNam": "TESTOWNER D0D3C4",
+   "UseCode": 40
+  },
+  {
+   "FID": 20,
+   "Name": "01-06-100-007",
+   "PrimaryNam": "TESTOWNER 167E69",
+   "UseCode": 27
+  },
+  {
+   "FID": 21,
+   "Name": "01-06-100-008",
+   "PrimaryNam": "TESTOWNER D15C9B LLC",
+   "UseCode": 21
+  },
+  {
+   "FID": 22,
+   "Name": "01-06-200-001",
+   "PrimaryNam": "TESTOWNER 99C866",
+   "UseCode": 40
+  },
+  {
+   "FID": 23,
+   "Name": "01-06-200-002",
+   "PrimaryNam": "TESTOWNER 2C7380",
+   "UseCode": 21
+  },
+  {
+   "FID": 24,
+   "Name": "01-06-400-002",
+   "PrimaryNam": "TESTOWNER FD10E4",
+   "UseCode": 40
+  },
+  {
+   "FID": 25,
+   "Name": "01-07-100-002",
+   "PrimaryNam": "TESTOWNER C7D7ED",
+   "UseCode": 40
+  }
+ ],
+ "layer": "https://services1.arcgis.com/a3k0qIja5SolIRYR/ArcGIS/rest/services/Parcels2021/FeatureServer/1",
+ "shapes": [
+  {
+   "centroid": [
+    -89.0655006,
+    40.045417
+   ]
+  },
+  {
+   "centroid": [
+    -89.071419,
+    40.0454661
+   ]
+  },
+  {
+   "centroid": [
+    -89.0686207,
+    40.0385588
+   ]
+  },
+  {
+   "centroid": [
+    -89.0891924,
+    40.0454789
+   ]
+  },
+  {
+   "centroid": [
+    -89.1024646,
+    40.0410643
+   ]
+  },
+  {
+   "centroid": [
+    -89.102475,
+    40.0392627
+   ]
+  },
+  {
+   "centroid": [
+    -89.1042068,
+    40.0362658
+   ]
+  },
+  {
+   "centroid": [
+    -89.1018999,
+    40.0366916
+   ]
+  },
+  {
+   "centroid": [
+    -89.0903639,
+    40.0402278
+   ]
+  },
+  {
+   "centroid": [
+    -89.1214977,
+    40.0477206
+   ]
+  },
+  {
+   "centroid": [
+    -89.1224871,
+    40.0448829
+   ]
+  },
+  {
+   "centroid": [
+    -89.120902,
+    40.0446355
+   ]
+  },
+  {
+   "centroid": [
+    -89.1186089,
+    40.0472596
+   ]
+  },
+  {
+   "centroid": [
+    -89.1209439,
+    40.0364495
+   ]
+  },
+  {
+   "centroid": [
+    -89.1165782,
+    40.0356206
+   ]
+  },
+  {
+   "centroid": [
+    -89.1164265,
+    40.0365052
+   ]
+  },
+  {
+   "centroid": [
+    -89.1091138,
+    40.0352251
+   ]
+  },
+  {
+   "centroid": [
+    -89.1431059,
+    40.0482114
+   ]
+  },
+  {
+   "centroid": [
+    -89.1357259,
+    40.0484103
+   ]
+  },
+  {
+   "centroid": [
+    -89.1323874,
+    40.045408
+   ]
+  },
+  {
+   "centroid": [
+    -89.1328531,
+    40.0458823
+   ]
+  },
+  {
+   "centroid": [
+    -89.1238835,
+    40.0485678
+   ]
+  },
+  {
+   "centroid": [
+    -89.1281461,
+    40.0436776
+   ]
+  },
+  {
+   "centroid": [
+    -89.1236794,
+    40.0349015
+   ]
+  },
+  {
+   "centroid": [
+    -89.1364054,
+    40.0338109
+   ]
+  }
+ ],
+ "where": "1=1"
+}

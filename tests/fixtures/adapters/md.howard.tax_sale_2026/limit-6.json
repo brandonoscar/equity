@@ -1,0 +1,71 @@
+{
+ "rows": [
+  {
+   "assessedvalue": "299900",
+   "bid_premium": "18593.8",
+   "bidder_id": "32",
+   "biddername": "TESTOWNER C2499A LLC",
+   "parcel": "15-034882",
+   "sale_amt": "5523.45",
+   "seq_no": "1",
+   "total_bid": "212929",
+   "total_due": "24117.25"
+  },
+  {
+   "assessedvalue": "310900",
+   "bid_premium": "3128",
+   "bidder_id": "28",
+   "biddername": "TESTOWNER B6850C LLC",
+   "parcel": "16-078786",
+   "sale_amt": "5827.31",
+   "seq_no": "2",
+   "total_bid": "140000",
+   "total_due": "8955.31"
+  },
+  {
+   "assessedvalue": "468300",
+   "bid_premium": "17136",
+   "bidder_id": "28",
+   "biddername": "TESTOWNER B6850C LLC",
+   "parcel": "02-350467",
+   "sale_amt": "8178.73",
+   "seq_no": "8",
+   "total_bid": "273000",
+   "total_due": "25314.73"
+  },
+  {
+   "assessedvalue": "183700",
+   "bid_premium": "18366.33",
+   "bidder_id": "20",
+   "biddername": "TESTOWNER 317CDF LLC",
+   "parcel": "04-328213",
+   "sale_amt": "3294.99",
+   "seq_no": "9",
+   "total_bid": "165311.63",
+   "total_due": "21661.32"
+  },
+  {
+   "assessedvalue": "189567",
+   "bid_premium": "13058.89",
+   "bidder_id": "20",
+   "biddername": "TESTOWNER 317CDF LLC",
+   "parcel": "16-162396",
+   "sale_amt": "3446.52",
+   "seq_no": "10",
+   "total_bid": "141121.26",
+   "total_due": "16505.41"
+  },
+  {
+   "assessedvalue": "695067",
+   "bid_premium": "21534.64",
+   "bidder_id": "28",
+   "biddername": "TESTOWNER B6850C LLC",
+   "parcel": "01-189328",
+   "sale_amt": "12399.83",
+   "seq_no": "11",
+   "total_bid": "385700",
+   "total_due": "33934.47"
+  }
+ ],
+ "url": "https://www.howardcountymd.gov/finance/resource/2026-tax-sale-results"
+}

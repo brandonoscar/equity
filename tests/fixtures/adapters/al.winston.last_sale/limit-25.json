@@ -1,0 +1,181 @@
+{
+ "layer": "https://web3.kcsgis.com/kcsgis/rest/services/Winston/Winston_Public_ISV/MapServer/141",
+ "rows": [
+  {
+   "DeedBook": "298",
+   "DeedPage": "646",
+   "DeedRecorded": 1342591200000,
+   "OBJECTID": 1,
+   "PARCELID": "672002100200017001"
+  },
+  {
+   "DeedBook": "335",
+   "DeedPage": "892",
+   "DeedRecorded": 1552543200000,
+   "OBJECTID": 2,
+   "PARCELID": "672002100200017000"
+  },
+  {
+   "DeedBook": "2025",
+   "DeedPage": "1450",
+   "DeedRecorded": 1742536800000,
+   "OBJECTID": 3,
+   "PARCELID": "672006140200006001"
+  },
+  {
+   "DeedBook": "2025",
+   "DeedPage": "7689",
+   "DeedRecorded": 1766383200000,
+   "OBJECTID": 4,
+   "PARCELID": "672006130202021000"
+  },
+  {
+   "DeedBook": "347",
+   "DeedPage": "820",
+   "DeedRecorded": 1608271200000,
+   "OBJECTID": 6,
+   "PARCELID": "672006130202019001"
+  },
+  {
+   "DeedBook": "300",
+   "DeedPage": "317",
+   "DeedRecorded": 1377237600000,
+   "OBJECTID": 7,
+   "PARCELID": "672006130202019000"
+  },
+  {
+   "DeedBook": "300",
+   "DeedPage": "278",
+   "DeedRecorded": 1377237600000,
+   "OBJECTID": 8,
+   "PARCELID": "672001120202055003"
+  },
+  {
+   "DeedBook": "315",
+   "DeedPage": "243",
+   "DeedRecorded": 1453442400000,
+   "OBJECTID": 10,
+   "PARCELID": "672003070200050000"
+  },
+  {
+   "DeedBook": "300",
+   "DeedPage": "116",
+   "DeedRecorded": 1376460000000,
+   "OBJECTID": 11,
+   "PARCELID": "672003070200050001"
+  },
+  {
+   "DeedBook": "353",
+   "DeedPage": "287",
+   "DeedRecorded": 1627020000000,
+   "OBJECTID": 12,
+   "PARCELID": "672004190200001039"
+  },
+  {
+   "DeedBook": "353",
+   "DeedPage": "287",
+   "DeedRecorded": 1627020000000,
+   "OBJECTID": 13,
+   "PARCELID": "672004190200001039"
+  },
+  {
+   "DeedBook": "353",
+   "DeedPage": "287",
+   "DeedRecorded": 1627020000000,
+   "OBJECTID": 14,
+   "PARCELID": "672004190200001039"
+  },
+  {
+   "DeedBook": "2026",
+   "DeedPage": "1884",
+   "DeedRecorded": 1776319200000,
+   "OBJECTID": 15,
+   "PARCELID": "672004190200001065"
+  },
+  {
+   "DeedBook": "345",
+   "DeedPage": "773",
+   "DeedRecorded": 1596520800000,
+   "OBJECTID": 16,
+   "PARCELID": "672001120202055007"
+  },
+  {
+   "DeedBook": "255",
+   "DeedPage": "665",
+   "DeedRecorded": 1101880800000,
+   "OBJECTID": 17,
+   "PARCELID": "672005150200002011"
+  },
+  {
+   "DeedBook": "353",
+   "DeedPage": "992",
+   "DeedRecorded": 1629180000000,
+   "OBJECTID": 18,
+   "PARCELID": "672005150200002000"
+  },
+  {
+   "DeedBook": "284",
+   "DeedPage": "736",
+   "DeedRecorded": 1142402400000,
+   "OBJECTID": 19,
+   "PARCELID": "672005150200002022"
+  },
+  {
+   "DeedBook": "297",
+   "DeedPage": "782",
+   "DeedRecorded": 1364882400000,
+   "OBJECTID": 20,
+   "PARCELID": "672005150200002021"
+  },
+  {
+   "DeedBook": "268",
+   "DeedPage": "446",
+   "DeedRecorded": 1166594400000,
+   "OBJECTID": 21,
+   "PARCELID": "672005150200002020"
+  },
+  {
+   "DeedBook": "329",
+   "DeedPage": "723",
+   "DeedRecorded": 1555740000000,
+   "OBJECTID": 22,
+   "PARCELID": "672003070200032000"
+  },
+  {
+   "DeedBook": "329",
+   "DeedPage": "723",
+   "DeedRecorded": 1555740000000,
+   "OBJECTID": 23,
+   "PARCELID": "672003070200032002"
+  },
+  {
+   "DeedBook": "366",
+   "DeedPage": "872",
+   "DeedRecorded": 1683612000000,
+   "OBJECTID": 24,
+   "PARCELID": "672006140200007009"
+  },
+  {
+   "DeedBook": "366",
+   "DeedPage": "872",
+   "DeedRecorded": 1683612000000,
+   "OBJECTID": 25,
+   "PARCELID": "672006140200007008"
+  },
+  {
+   "DeedBook": "366",
+   "DeedPage": "872",
+   "DeedRecorded": 1683612000000,
+   "OBJECTID": 26,
+   "PARCELID": "672006140200007002"
+  },
+  {
+   "DeedBook": "300",
+   "DeedPage": "104",
+   "DeedRecorded": 1375768800000,
+   "OBJECTID": 27,
+   "PARCELID": "672004190200001064"
+  }
+ ],
+ "where": "(DeedRecorded >= DATE '1901-01-01' AND DeedRecorded <= CURRENT_TIMESTAMP)"
+}

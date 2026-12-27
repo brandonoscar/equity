@@ -1,0 +1,27 @@
+source_id: pa.northumberland.last_sale
+state: PA
+county_fips: "42097"
+# Northumberland County PA parcel layer (the layer pa.northumberland.parcels reads; 52,611 rows,
+# 45,945 with SALE_DATE on 2026-12-23): each parcel's latest sale as the layer carries it.
+# INSTRUMENT_NUMBER is the deed reference. No seller or buyer is published. One DEED instrument
+# per parcel and sale date, no parties, the price as consideration (0 or blank = none), linked to
+# 42097-<PARCEL_NO>: the pa.northumberland.parcels key.
+api: arcgis
+layer_url: https://services5.arcgis.com/UJc8Z3gzSlWf0msD/arcgis/rest/services/NC_Parcels_2027/FeatureServer/2
+order_by: [OBJECTID]
+select: [OBJECTID, PARCEL_NO, SALE_DATE, SALE_PRICE, INSTRUMENT_NUMBER]
+date_field: SALE_DATE
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [PARCEL_NO, SALE_DATE]
+doc_type: DEED
+doc_type_raw: Northumberland County PA assessor last sale
+consideration: SALE_PRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PARCEL_NO, county_fips: "42097"}   # = pa.northumberland.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=708fd103ba80409ea6c3fea1cce4284d
+  summary: "Northumberland County (PA) GIS ArcGIS Online organization, public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,41 @@
+source_id: wa.pend_oreille.parcels
+state: WA
+# Pend Oreille County (WA) parcels joined to the assessor's roll for 2027 (16,840 rows, 15,640
+# with an owner, on 2026-12-23, edited 2026-12-14): owner, mailing and property address, land and
+# building value, year built. geo_id is the 12-digit parcel number, the key
+# wa.pend_oreille.recorder_index prints. The 1,186 rows with geo_id 0 or none are not parcels.
+layer_url: https://services1.arcgis.com/o3wuEYcU5N00WpI1/arcgis/rest/services/PendOreilleCountyParcels/FeatureServer/0
+filter: "geo_id > 0 AND ownr_nm > ' '"
+order_by: objectid
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "051"}
+use_restrictions: [no_commercial_name_address_lists]
+fields:
+  parcel_id: geo_id          # '433125539033'
+  tax_year: prop_val_y
+  owner1: ownr_nm
+  mail_line1: {join: [addr_line1, addr_line2, addr_line3]}
+  mail_city: addr_city
+  mail_state: addr_state
+  mail_zip: zip
+  situs_line1: {join: [situs_num, situs_pref, situs_st, situs_sufi]}
+  situs_city: situs_city
+  situs_state: situs_stat
+  situs_zip: situs_zip
+  land_value: lnd_mkt_vl
+  bldg_value: imprv_val
+  total_value: market
+  land_use_code: prop_use_c
+  land_use_desc: prp_use_de
+  zoning: zoning
+  year_built: yr_blt
+  living_sqft: lv_area
+value_basis: "lnd_mkt_vl / imprv_val / market = the Assessor's market land, improvement and total values (Washington assesses at 100% of true and fair value, RCW 84.40.030) for prop_val_y (2027 on every row on 2026-12-23), mapped as tax_year."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=52eb893c82c849e1bad26d36f8a87220
+  summary: "Pend Oreille County, Washington ArcGIS Online account, item 'PendOreilleCountyParcels' (credit 'Pend Oreille County GIS, Pend Oreille County Assessor'), public hosted feature service, no login, token or fee. No licence text; the description says the data is for informational, general reference purposes and disclaims accuracy and liability (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed). Washington's Public Records Act, RCW 42.56.070(8), bars agencies from providing lists of individuals for commercial purposes (recorded as no_commercial_name_address_lists, as for the other WA counties)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

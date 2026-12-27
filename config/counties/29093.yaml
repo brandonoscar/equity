@@ -1,0 +1,39 @@
+source_id: mo.iron.parcels
+state: MO
+# Iron County (MO) Assessor tax parcels, published by the Southeast Missouri Regional Planning
+# Commission (SEMO RPC, a regional council of governments) on its ArcGIS Enterprise server
+# (maps.semogis.com, map service Iron_CO/IronCo_Assessment, layer 0 'Parcel'; 11,706 rows on
+# 2026-12-22; portal item a5f0df904aef41b782712ad3501e7468 last modified 2026-12-15, the same
+# day as the county's 'Iron County: Assessment' web experience). The county Assessor's own page
+# sends the public to this GIS (semogis.com). Deed holder (owner), owner mailing address, situs.
+# PIN ('01-4.1-20-00-00-000-001.0000') is filled and distinct on every row (Parcel_Number is a
+# copy, Short_PIN a short form). Deedholder is filled on every row. Mail_Zip is the placeholder
+# '00000-0000' on 549 rows (mapped as published; it matches no real ZIP). Site_Street is blank
+# on 1,278 rows (parcels without a 911 address); Site_No is space-padded. The layer has no
+# value, roll-year or deed columns, so no values and no deed instruments are emitted. Legal
+# description and acreage columns are not mapped.
+layer_url: https://maps.semogis.com/server/rest/services/Iron_CO/IronCo_Assessment/MapServer/0
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "093"}
+fields:
+  parcel_id: PIN         # '01-4.1-20-00-00-000-001.0000'
+  owner1: Deedholder     # all deed holders in one string
+  mail_line1: Mail_Add1
+  mail_line2: Mail_Add2  # PO box / unit line on 231 of 2,000 sampled rows
+  mail_city: Mail_City
+  mail_state: Mail_State
+  mail_zip: Mail_Zip     # 'NNNNN-0000'; '00000-0000' on 549 rows
+  situs_line1: {join: [Site_No, Site_Street]}
+  situs_city: Site_City
+  situs_state: {const: MO}
+extra_pii: [Site_No, Site_Street]   # join columns are not picked up as PII on their own
+value_basis: "No value fields in the layer (no appraised, assessed or roll-year column), so no assessment facts are emitted."
+terms:
+  url: https://maps.semogis.com/server/rest/services/Iron_CO/IronCo_Assessment/MapServer
+  summary: "SEMO Regional Planning Commission public ArcGIS Enterprise map service for the Iron County Assessor (serviceDescription 'Web Mapping service for the Iron County Missouri property tax assessment.'; copyrightText / accessInformation 'Iron County Assessor, SEMO Regional Planning Commission'), public, no login, token or fee; portal item licenseInfo empty. The Iron County Assessor's page (ironcountymo.gov/assessor) says: 'The Iron County Assessor's office uses a Geographic Information System (GIS) that can be viewed at semogis.com. The GIS is not intended for survey purposes — it is only a tool to inventory parcels for taxation.' (an accuracy disclaimer, not a use restriction). semogis.com and semorpc.org pages carry no licence, resale, redistribution or commercial-use clause. maps.semogis.com/robots.txt answers 404 (no rules); semogis.com/robots.txt disallows nothing."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

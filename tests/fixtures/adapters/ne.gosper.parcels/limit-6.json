@@ -1,0 +1,76 @@
+{
+ "attributes": [
+  {
+   "Mail Street": "TESTOWNER EDF4BC",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 6EE725",
+   "Owner 2": "TESTOWNER 0FC677",
+   "Parcel": "370008983",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "0"
+  },
+  {
+   "Mail Street": "TESTOWNER A95EEC",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER A23997 LTD",
+   "Owner 2": "",
+   "Parcel": "370012534",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "1"
+  },
+  {
+   "Mail Street": "TESTOWNER 345B2E",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER B9103B",
+   "Owner 2": "",
+   "Parcel": "370017102",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "2"
+  },
+  {
+   "Mail Street": "TESTOWNER A95EEC",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER A23997 LTD",
+   "Owner 2": "",
+   "Parcel": "370017552",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "3"
+  },
+  {
+   "Mail Street": "TESTOWNER A95EEC",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER A23997 LTD",
+   "Owner 2": "",
+   "Parcel": "370020316",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "4"
+  },
+  {
+   "Mail Street": "TESTOWNER EE3BD1",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 8187F4",
+   "Owner 2": "TESTOWNER 2336F7 LLC",
+   "Parcel": "370020405",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "5"
+  }
+ ],
+ "layer": "https://nebraskaassessorsonline.us",
+ "member": null,
+ "rows": [
+  0,
+  6
+ ]
+}

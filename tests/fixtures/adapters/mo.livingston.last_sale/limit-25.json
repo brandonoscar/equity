@@ -1,0 +1,181 @@
+{
+ "layer": "https://livingstongis.integritygis.com/Geocortex/Essentials/REST/sites/Livingston_County_MO_Public/map/mapservices/1/rest/services/x/MapServer/7",
+ "rows": [
+  {
+   "OBJECTID": 1,
+   "PID": "06-07.00-36-2-04-11.00",
+   "RECORDING": "684/430",
+   "SALEAMT": 0.0,
+   "SALEDATE": 1507075200000
+  },
+  {
+   "OBJECTID": 2,
+   "PID": "06-08.00-34-4-04-06.00",
+   "RECORDING": "772/69",
+   "SALEAMT": 0.0,
+   "SALEDATE": 1773878400000
+  },
+  {
+   "OBJECTID": 3,
+   "PID": "06-08.00-34-4-08-09.00",
+   "RECORDING": "772/69",
+   "SALEAMT": 0.0,
+   "SALEDATE": 1773878400000
+  },
+  {
+   "OBJECTID": 4,
+   "PID": "06-08.00-34-4-07-08.00",
+   "RECORDING": "645/754",
+   "SALEAMT": 155000.0,
+   "SALEDATE": 1359936000000
+  },
+  {
+   "OBJECTID": 5,
+   "PID": "06-07.00-36-2-22-02.00",
+   "RECORDING": "733/931",
+   "SALEAMT": 0.0,
+   "SALEDATE": 1652140800000
+  },
+  {
+   "OBJECTID": 6,
+   "PID": "06-07.00-36-1-07-13.00",
+   "RECORDING": "771/339",
+   "SALEAMT": 112000.0,
+   "SALEDATE": 1771804800000
+  },
+  {
+   "OBJECTID": 7,
+   "PID": "06-07.00-36-1-13-06.00",
+   "RECORDING": "739/970",
+   "SALEAMT": 0.0,
+   "SALEDATE": 1670198400000
+  },
+  {
+   "OBJECTID": 8,
+   "PID": "09-03.10-05-1-17-01.00",
+   "RECORDING": "695/919",
+   "SALEAMT": 0.0,
+   "SALEDATE": 1546473600000
+  },
+  {
+   "OBJECTID": 9,
+   "PID": "09-02.00-04-0-00-07.01",
+   "RECORDING": "375/508",
+   "SALEAMT": 0.0,
+   "SALEDATE": 171504000000
+  },
+  {
+   "OBJECTID": 10,
+   "PID": "06-07.00-35-1-11-22.00",
+   "RECORDING": "522/332",
+   "SALEAMT": 25000.0,
+   "SALEDATE": 1022803200000
+  },
+  {
+   "OBJECTID": 11,
+   "PID": "06-07.00-35-1-09-10.00",
+   "RECORDING": "402/800",
+   "SALEAMT": 0.0,
+   "SALEDATE": 522374400000
+  },
+  {
+   "OBJECTID": 12,
+   "PID": "06-07.00-35-1-09-11.00",
+   "RECORDING": "618/417",
+   "SALEAMT": 0.0,
+   "SALEDATE": 1270425600000
+  },
+  {
+   "OBJECTID": 13,
+   "PID": "06-07.00-35-1-09-12.00",
+   "RECORDING": "709/806",
+   "SALEAMT": 38500.0,
+   "SALEDATE": 1592352000000
+  },
+  {
+   "OBJECTID": 14,
+   "PID": "06-07.00-36-4-40-03.00",
+   "RECORDING": "417/549",
+   "SALEAMT": 0.0,
+   "SALEDATE": 634435200000
+  },
+  {
+   "OBJECTID": 15,
+   "PID": "07-09.00-31-3-04-02.01",
+   "RECORDING": "",
+   "SALEAMT": 0.0,
+   "SALEDATE": 1354060800000
+  },
+  {
+   "OBJECTID": 16,
+   "PID": "07-09.00-31-3-04-02.00",
+   "RECORDING": "643/797",
+   "SALEAMT": 0.0,
+   "SALEDATE": 1354060800000
+  },
+  {
+   "OBJECTID": 17,
+   "PID": "07-09.00-31-3-06-02.00",
+   "RECORDING": "495/368",
+   "SALEAMT": 5500.0,
+   "SALEDATE": 934761600000
+  },
+  {
+   "OBJECTID": 18,
+   "PID": "07-09.00-31-3-03-07.00",
+   "RECORDING": "721/308",
+   "SALEAMT": 0.0,
+   "SALEDATE": 1621209600000
+  },
+  {
+   "OBJECTID": 19,
+   "PID": "07-09.00-31-3-03-10.00",
+   "RECORDING": "756/680",
+   "SALEAMT": 0.0,
+   "SALEDATE": 1724889600000
+  },
+  {
+   "OBJECTID": 20,
+   "PID": "06-07.00-35-4-22-08.00",
+   "RECORDING": "398/235",
+   "SALEAMT": 0.0,
+   "SALEDATE": 436579200000
+  },
+  {
+   "OBJECTID": 21,
+   "PID": "02-05.00-22-2-02-01.02",
+   "RECORDING": "617/322",
+   "SALEAMT": 0.0,
+   "SALEDATE": 1266537600000
+  },
+  {
+   "OBJECTID": 22,
+   "PID": "11-01.00-02-1-02-04.00",
+   "RECORDING": "725/765",
+   "SALEAMT": 89525.0,
+   "SALEDATE": 1631577600000
+  },
+  {
+   "OBJECTID": 23,
+   "PID": "11-01.00-02-1-02-14.00",
+   "RECORDING": "754/579",
+   "SALEAMT": 0.0,
+   "SALEDATE": 1718236800000
+  },
+  {
+   "OBJECTID": 24,
+   "PID": "11-01.00-01-2-31-02.00",
+   "RECORDING": "766/1",
+   "SALEAMT": 0.0,
+   "SALEDATE": 1755820800000
+  },
+  {
+   "OBJECTID": 25,
+   "PID": "11-01.00-01-2-31-01.00",
+   "RECORDING": "752/340",
+   "SALEAMT": 0.0,
+   "SALEDATE": 1710892800000
+  }
+ ],
+ "where": "(PID LIKE '%[1-9]%' AND SALEDATE >= DATE '1901-01-01' AND SALEDATE <= CURRENT_TIMESTAMP)"
+}

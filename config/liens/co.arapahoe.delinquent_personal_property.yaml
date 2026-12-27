@@ -1,0 +1,59 @@
+source_id: co.arapahoe.delinquent_personal_property
+state: CO
+county_fips: "08005"   # Arapahoe County (Littleton)
+# Arapahoe County Treasurer, delinquent personal property tax publication (C.R.S. 39-10-110),
+# tax year 2025 payable in 2026, first published September 24, 2026. 363 business accounts,
+# $1,788,820.11, as counted and added from the file; it prints no total. The property may be
+# seized and sold after October 1. Each entry prints the PIN, tax year, business name (over one
+# or two lines, joined with a space, so a hyphen break stays), mailing address, actual value and
+# tax due with interest and publishing cost. 'Prior Year(s) Due' (122 entries) marks an account
+# that also owes earlier years. 46 leased-equipment accounts print a tax area ('TAG 1151')
+# instead of an address, and one entry runs its street and city together. The PIN is the
+# personal property account, not a land parcel, so no parcel id is loaded. The notice says it
+# is not a demand on anyone in bankruptcy.
+# Debt kind: tax_delinquency.
+api: pdf
+url: https://www.arapahoeco.gov/files/sharedassets/city/v/1/treasurer/documents/delinquent-tax-publications/2026/pp-publication-92426-final.pdf
+link_from:
+  page: https://www.arapahoeco.gov/Your-County/County-Departments/Treasurer/Delinquent-Tax-Publications
+  pattern: '/delinquent-tax-publications/[0-9]{4}/pp-publication[^/"]*\.pdf'
+header: (every line)
+pdf_blocks:
+  start: '^0[0-9]{8}20[0-9]{2}'
+  columns: '^\s*0[0-9]{8}(?:20[0-9]{2}|\s*$)'
+  run_sep: ' '
+  line_sep: ' | '
+  drop: '^\s*(?:TAX\s*OWNER NAME|Actual|PIN\s*YEAR|Legal No|Arapahoe County Tax|Michael Westerberg)|OWNER NAME|Market'
+  fields:
+    pin: '^(0[0-9]{8})'
+    tax_year: '^0[0-9]{8} ?(20[0-9]{2})'
+    owner: '^0[0-9]{8} ?20[0-9]{2} ?(.*?)(?: Prior)? +[0-9]+(?: +[0-9,]+\.[0-9]{2})? *\|(?: (?![0-9]+ |PO BOX|TAG )([^|]*?)(?: Year\(s\))?(?: [0-9,]+\.[0-9]{2})? \| (?:[^|]*\| )?(?:[0-9]+ |PO BOX|TAG ))?'
+    tax_area: 'TAG ([0-9]{4})'
+    actual_value: '^0[0-9]{8} ?20[0-9]{2} ?.*? +([0-9]+)(?: +[0-9,]+\.[0-9]{2})? *\|'
+    street: '\| ((?:[0-9]+ |PO BOX)[^|]*?)(?: Year\(s\))?(?: Due)?(?: [0-9,]+\.[0-9]{2})?(?: Due)? \|'
+    city: '\| ([A-Z][A-Z .]*?) [A-Z]{2} [0-9]{5}'
+    st: '\| [A-Z][A-Z .]*? ([A-Z]{2}) [0-9]{5}'
+    zip: '\| [A-Z][A-Z .]*? [A-Z]{2} ([0-9]{5})'
+    prior_years: '(Prior|Year\(s\))'
+    amount_due: '([0-9,]+\.[0-9]{2})'
+  doc_fields:
+    published: 'First Publication: ([A-Z][a-z]+ [0-9]{1,2}, [0-9]{4})'
+  require: [pin, tax_year, owner, amount_due]
+text_dates: [published]
+date_field: published
+uid: [pin, tax_year]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Arapahoe County delinquent personal property tax publication
+amount: amount_due
+parties:
+  - role: debtor
+    name: owner
+    address: {line1: street, city: city, state: st, zip: zip}
+  - {role: creditor, const: Arapahoe County Treasurer, person_names: false}
+extra_pii: [owner, street]
+terms:
+  url: https://www.arapahoeco.gov/Your-County/County-Departments/Treasurer/Delinquent-Tax-Publications
+  summary: "Arapahoe County CO Treasurer's delinquent personal property tax publication, a free PDF on the county's Delinquent Tax Publications page; no login, CAPTCHA or fee; no reuse restriction stated on the page; robots.txt does not bar the path."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

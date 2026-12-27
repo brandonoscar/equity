@@ -1,0 +1,19 @@
+{
+ "rows": [
+  {
+   "advertised_on": "2026-03-25",
+   "amount_due": "4,016.34",
+   "description": "1 LT",
+   "owner": "TESTOWNER 285949 LLC",
+   "parcel_number": "495106495367"
+  },
+  {
+   "advertised_on": "2026-03-25",
+   "amount_due": "4,403.33",
+   "description": "1.31 AC",
+   "owner": "TESTOWNER 754EEB LLC",
+   "parcel_number": "502014325962"
+  }
+ ],
+ "url": "https://www.co.surry.nc.us/document_center/Tax/Delinquent%20List/Advertisement%20of%20Unpaid%202025%20Real%20Estate%20Taxes.pdf"
+}

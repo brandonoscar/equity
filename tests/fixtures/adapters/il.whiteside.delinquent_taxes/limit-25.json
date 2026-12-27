@@ -1,0 +1,181 @@
+{
+ "layer": "https://services.arcgis.com/l0M0OC6J9QAHCiGx/arcgis/rest/services/TaxRevertedProperty_5e4b5f2dc40f4dbdba387474fbbd92a6/FeatureServer/0",
+ "rows": [
+  {
+   "OBJECTID": 1,
+   "PARCELID": "1702207014",
+   "tax_due": 733.36,
+   "tax_paid": 0,
+   "year": 2025
+  },
+  {
+   "OBJECTID": 2,
+   "PARCELID": "1702132003",
+   "tax_due": 422.85,
+   "tax_paid": 0,
+   "year": 2025
+  },
+  {
+   "OBJECTID": 3,
+   "PARCELID": "1702131005",
+   "tax_due": 97.31,
+   "tax_paid": 0,
+   "year": 2025
+  },
+  {
+   "OBJECTID": 4,
+   "PARCELID": "1702131006",
+   "tax_due": 1493.59,
+   "tax_paid": 0,
+   "year": 2025
+  },
+  {
+   "OBJECTID": 5,
+   "PARCELID": "1128451010",
+   "tax_due": 292.63,
+   "tax_paid": 0,
+   "year": 2025
+  },
+  {
+   "OBJECTID": 6,
+   "PARCELID": "1127308019",
+   "tax_due": 859.56,
+   "tax_paid": 0,
+   "year": 2025
+  },
+  {
+   "OBJECTID": 7,
+   "PARCELID": "1128439012",
+   "tax_due": 962.57,
+   "tax_paid": 0,
+   "year": 2025
+  },
+  {
+   "OBJECTID": 8,
+   "PARCELID": "1127301011",
+   "tax_due": 1122.92,
+   "tax_paid": 0,
+   "year": 2025
+  },
+  {
+   "OBJECTID": 9,
+   "PARCELID": "1127304006",
+   "tax_due": 1512.14,
+   "tax_paid": 0,
+   "year": 2025
+  },
+  {
+   "OBJECTID": 10,
+   "PARCELID": "1127179029",
+   "tax_due": 354.96,
+   "tax_paid": 0,
+   "year": 2025
+  },
+  {
+   "OBJECTID": 11,
+   "PARCELID": "1120409008",
+   "tax_due": 1542.76,
+   "tax_paid": 0,
+   "year": 2025
+  },
+  {
+   "OBJECTID": 12,
+   "PARCELID": "1120435010",
+   "tax_due": 1075.13,
+   "tax_paid": 0,
+   "year": 2025
+  },
+  {
+   "OBJECTID": 13,
+   "PARCELID": "1121305005",
+   "tax_due": 597.24,
+   "tax_paid": 0,
+   "year": 2025
+  },
+  {
+   "OBJECTID": 14,
+   "PARCELID": "1120430008",
+   "tax_due": 783.93,
+   "tax_paid": 0,
+   "year": 2025
+  },
+  {
+   "OBJECTID": 15,
+   "PARCELID": "1120402001",
+   "tax_due": 553.11,
+   "tax_paid": 0,
+   "year": 2025
+  },
+  {
+   "OBJECTID": 16,
+   "PARCELID": "1120255014",
+   "tax_due": 39.51,
+   "tax_paid": 0,
+   "year": 2025
+  },
+  {
+   "OBJECTID": 17,
+   "PARCELID": "1133156006",
+   "tax_due": 1152.91,
+   "tax_paid": 0,
+   "year": 2025
+  },
+  {
+   "OBJECTID": 18,
+   "PARCELID": "1128455028",
+   "tax_due": 327.94,
+   "tax_paid": 0,
+   "year": 2025
+  },
+  {
+   "OBJECTID": 19,
+   "PARCELID": "1129429002",
+   "tax_due": 1111.61,
+   "tax_paid": 0,
+   "year": 2025
+  },
+  {
+   "OBJECTID": 20,
+   "PARCELID": "1120409010",
+   "tax_due": 87.25,
+   "tax_paid": 0,
+   "year": 2025
+  },
+  {
+   "OBJECTID": 21,
+   "PARCELID": "1120326014",
+   "tax_due": 693.22,
+   "tax_paid": 0,
+   "year": 2025
+  },
+  {
+   "OBJECTID": 22,
+   "PARCELID": "1120406008",
+   "tax_due": 153.32,
+   "tax_paid": 0,
+   "year": 2025
+  },
+  {
+   "OBJECTID": 23,
+   "PARCELID": "1121330002",
+   "tax_due": 748.89,
+   "tax_paid": 0,
+   "year": 2025
+  },
+  {
+   "OBJECTID": 24,
+   "PARCELID": "1120327017",
+   "tax_due": 66.33,
+   "tax_paid": 0,
+   "year": 2025
+  },
+  {
+   "OBJECTID": 25,
+   "PARCELID": "1120428012",
+   "tax_due": 896.27,
+   "tax_paid": 0,
+   "year": 2025
+  }
+ ],
+ "where": "(tax_due > 0)"
+}

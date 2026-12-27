@@ -1,0 +1,508 @@
+{
+ "attributes": [
+  {
+   "Class": 102,
+   "F2024_SEV": 54000,
+   "FID": 1,
+   "OwnerName": "TESTOWNER 507CCA",
+   "Owner_Addr": "TESTOWNER F47541",
+   "Owner_City": "LANSING",
+   "Owner_Stat": "MI",
+   "Owner_Zip": "48909",
+   "PIN": "002-028-006-0020",
+   "Property_A": "TESTOWNER 23CCC5",
+   "Property_C": " ",
+   "Property_Z": " "
+  },
+  {
+   "Class": 202,
+   "F2024_SEV": 0,
+   "FID": 2,
+   "OwnerName": "TESTOWNER 742EBE",
+   "Owner_Addr": "TESTOWNER 51044C",
+   "Owner_City": "LANSING",
+   "Owner_Stat": "MI",
+   "Owner_Zip": "48909-7948",
+   "PIN": "002-029-001-0020",
+   "Property_A": " ",
+   "Property_C": "PRUDENVILLE",
+   "Property_Z": "48651"
+  },
+  {
+   "Class": 401,
+   "F2024_SEV": 59900,
+   "FID": 3,
+   "OwnerName": "TESTOWNER 1717AC",
+   "Owner_Addr": "TESTOWNER 3C4985",
+   "Owner_City": "HOPE",
+   "Owner_Stat": "MI",
+   "Owner_Zip": "48628",
+   "PIN": "002-029-015-0020",
+   "Property_A": " ",
+   "Property_C": " ",
+   "Property_Z": " "
+  },
+  {
+   "Class": 202,
+   "F2024_SEV": 0,
+   "FID": 4,
+   "OwnerName": "TESTOWNER 742EBE",
+   "Owner_Addr": "TESTOWNER 51044C",
+   "Owner_City": "LANSING",
+   "Owner_Stat": "MI",
+   "Owner_Zip": "48909-7948",
+   "PIN": "002-030-001-0020",
+   "Property_A": " ",
+   "Property_C": "PRUDENVILLE",
+   "Property_Z": "48651"
+  },
+  {
+   "Class": 401,
+   "F2024_SEV": 42300,
+   "FID": 5,
+   "OwnerName": "TESTOWNER E4C0D5",
+   "Owner_Addr": "TESTOWNER 7A9F64",
+   "Owner_City": "TOLEDO",
+   "Owner_Stat": "OH",
+   "Owner_Zip": "43613",
+   "PIN": "002-030-003-0020",
+   "Property_A": "TESTOWNER 2F9B74",
+   "Property_C": " ",
+   "Property_Z": " "
+  },
+  {
+   "Class": 401,
+   "F2024_SEV": 62600,
+   "FID": 6,
+   "OwnerName": "TESTOWNER 0C7B11",
+   "Owner_Addr": "TESTOWNER 77AE83",
+   "Owner_City": "PRUDENVILLE",
+   "Owner_Stat": "MI",
+   "Owner_Zip": "48651",
+   "PIN": "002-030-005-0020",
+   "Property_A": "TESTOWNER 2F9B74",
+   "Property_C": " ",
+   "Property_Z": " "
+  },
+  {
+   "Class": 402,
+   "F2024_SEV": 32000,
+   "FID": 7,
+   "OwnerName": "TESTOWNER A2A365",
+   "Owner_Addr": "TESTOWNER C9F17B",
+   "Owner_City": "ESSEXVILLE",
+   "Owner_Stat": "MI",
+   "Owner_Zip": "48732",
+   "PIN": "002-030-007-0020",
+   "Property_A": "TESTOWNER 2F9B74",
+   "Property_C": "PRUDENVILLE",
+   "Property_Z": "48651"
+  },
+  {
+   "Class": 401,
+   "F2024_SEV": 34300,
+   "FID": 8,
+   "OwnerName": "TESTOWNER A2A365",
+   "Owner_Addr": "TESTOWNER C9F17B",
+   "Owner_City": "ESSEXVILLE",
+   "Owner_Stat": "MI",
+   "Owner_Zip": "48732",
+   "PIN": "002-030-007-0100",
+   "Property_A": "TESTOWNER 2F9B74",
+   "Property_C": "PRUDENVILLE",
+   "Property_Z": "48651"
+  },
+  {
+   "Class": 202,
+   "F2024_SEV": 0,
+   "FID": 9,
+   "OwnerName": "TESTOWNER 742EBE",
+   "Owner_Addr": "TESTOWNER 51044C",
+   "Owner_City": "LANSING",
+   "Owner_Stat": "MI",
+   "Owner_Zip": "48909-7948",
+   "PIN": "002-030-008-0020",
+   "Property_A": " ",
+   "Property_C": "PRUDENVILLE",
+   "Property_Z": "48651"
+  },
+  {
+   "Class": 402,
+   "F2024_SEV": 5400,
+   "FID": 10,
+   "OwnerName": "TESTOWNER A2A365",
+   "Owner_Addr": "TESTOWNER C9F17B",
+   "Owner_City": "ESSEXVILLE",
+   "Owner_Stat": "MI",
+   "Owner_Zip": "48732",
+   "PIN": "002-030-010-0020",
+   "Property_A": "TESTOWNER 2F9B74",
+   "Property_C": "PRUDENVILLE",
+   "Property_Z": "48651"
+  },
+  {
+   "Class": 202,
+   "F2024_SEV": 0,
+   "FID": 11,
+   "OwnerName": "TESTOWNER 742EBE",
+   "Owner_Addr": "TESTOWNER 51044C",
+   "Owner_City": "LANSING",
+   "Owner_Stat": "MI",
+   "Owner_Zip": "48909-7948",
+   "PIN": "002-031-001-0020",
+   "Property_A": " ",
+   "Property_C": "PRUDENVILLE",
+   "Property_Z": "48651"
+  },
+  {
+   "Class": 401,
+   "F2024_SEV": 67900,
+   "FID": 12,
+   "OwnerName": "TESTOWNER E4AC00",
+   "Owner_Addr": "TESTOWNER EA2C12",
+   "Owner_City": "HOLTON",
+   "Owner_Stat": "MI",
+   "Owner_Zip": "49425",
+   "PIN": "002-031-011-0020",
+   "Property_A": "TESTOWNER 6978ED",
+   "Property_C": "PRUDENVILLE",
+   "Property_Z": "48651"
+  },
+  {
+   "Class": 402,
+   "F2024_SEV": 54000,
+   "FID": 13,
+   "OwnerName": "TESTOWNER 5A9E28",
+   "Owner_Addr": "TESTOWNER 864CD6",
+   "Owner_City": "SAINT CHARLES",
+   "Owner_Stat": "MI",
+   "Owner_Zip": "48655",
+   "PIN": "002-031-014-0020",
+   "Property_A": "TESTOWNER 6978ED",
+   "Property_C": " ",
+   "Property_Z": " "
+  },
+  {
+   "Class": 402,
+   "F2024_SEV": 32000,
+   "FID": 14,
+   "OwnerName": "TESTOWNER 179813",
+   "Owner_Addr": "TESTOWNER AA3F50",
+   "Owner_City": "PRUDENVILLE",
+   "Owner_Stat": "MI",
+   "Owner_Zip": "48651",
+   "PIN": "002-031-016-0020",
+   "Property_A": "TESTOWNER 28657B",
+   "Property_C": "PRUDENVILLE",
+   "Property_Z": "48651"
+  },
+  {
+   "Class": 202,
+   "F2024_SEV": 0,
+   "FID": 15,
+   "OwnerName": "TESTOWNER 742EBE",
+   "Owner_Addr": "TESTOWNER 51044C",
+   "Owner_City": "LANSING",
+   "Owner_Stat": "MI",
+   "Owner_Zip": "48909-7948",
+   "PIN": "002-032-001-0020",
+   "Property_A": " ",
+   "Property_C": "PRUDENVILLE",
+   "Property_Z": "48651"
+  },
+  {
+   "Class": 401,
+   "F2024_SEV": 35400,
+   "FID": 16,
+   "OwnerName": "TESTOWNER 937261",
+   "Owner_Addr": "TESTOWNER F2C1C9",
+   "Owner_City": "BLOOMFIELD HILLS",
+   "Owner_Stat": "MI",
+   "Owner_Zip": "48304",
+   "PIN": "002-032-008-0020",
+   "Property_A": " ",
+   "Property_C": " ",
+   "Property_Z": " "
+  },
+  {
+   "Class": 401,
+   "F2024_SEV": 102300,
+   "FID": 17,
+   "OwnerName": "TESTOWNER 3C5DAC LLC",
+   "Owner_Addr": "TESTOWNER E282EA",
+   "Owner_City": "MIDLAND",
+   "Owner_Stat": "MI",
+   "Owner_Zip": "48642",
+   "PIN": "002-032-009-0020",
+   "Property_A": " ",
+   "Property_C": " ",
+   "Property_Z": " "
+  },
+  {
+   "Class": 402,
+   "F2024_SEV": 166500,
+   "FID": 18,
+   "OwnerName": "TESTOWNER 2BD75B",
+   "Owner_Addr": "TESTOWNER DA2E6B",
+   "Owner_City": "MELBOURNE BEACH",
+   "Owner_Stat": "FL",
+   "Owner_Zip": "32951",
+   "PIN": "002-033-001-1021",
+   "Property_A": "TESTOWNER CF4BBE",
+   "Property_C": " ",
+   "Property_Z": " "
+  },
+  {
+   "Class": 202,
+   "F2024_SEV": 0,
+   "FID": 19,
+   "OwnerName": "TESTOWNER 742EBE",
+   "Owner_Addr": "TESTOWNER 51044C",
+   "Owner_City": "LANSING",
+   "Owner_Stat": "MI",
+   "Owner_Zip": "48909-7948",
+   "PIN": "002-033-005-0020",
+   "Property_A": " ",
+   "Property_C": "PRUDENVILLE",
+   "Property_Z": "48651"
+  },
+  {
+   "Class": 401,
+   "F2024_SEV": 230700,
+   "FID": 20,
+   "OwnerName": "TESTOWNER 55D7FC",
+   "Owner_Addr": "TESTOWNER B0374C",
+   "Owner_City": "BURTON",
+   "Owner_Stat": "MI",
+   "Owner_Zip": "48519",
+   "PIN": "002-033-009-0020",
+   "Property_A": "TESTOWNER CB6945",
+   "Property_C": "ST HELEN",
+   "Property_Z": "48656"
+  },
+  {
+   "Class": 202,
+   "F2024_SEV": 0,
+   "FID": 21,
+   "OwnerName": "TESTOWNER 742EBE",
+   "Owner_Addr": "TESTOWNER 51044C",
+   "Owner_City": "LANSING",
+   "Owner_Stat": "MI",
+   "Owner_Zip": "48909-7948",
+   "PIN": "002-034-001-0020",
+   "Property_A": " ",
+   "Property_C": "PRUDENVILLE",
+   "Property_Z": "48651"
+  },
+  {
+   "Class": 202,
+   "F2024_SEV": 0,
+   "FID": 22,
+   "OwnerName": "TESTOWNER 742EBE",
+   "Owner_Addr": "TESTOWNER 51044C",
+   "Owner_City": "LANSING",
+   "Owner_Stat": "MI",
+   "Owner_Zip": "48909-7948",
+   "PIN": "002-035-001-0020",
+   "Property_A": " ",
+   "Property_C": "PRUDENVILLE",
+   "Property_Z": "48651"
+  },
+  {
+   "Class": 202,
+   "F2024_SEV": 0,
+   "FID": 23,
+   "OwnerName": "TESTOWNER 742EBE",
+   "Owner_Addr": "TESTOWNER 51044C",
+   "Owner_City": "LANSING",
+   "Owner_Stat": "MI",
+   "Owner_Zip": "48909-7948",
+   "PIN": "002-036-001-0020",
+   "Property_A": " ",
+   "Property_C": "GLADWIN",
+   "Property_Z": "48624"
+  },
+  {
+   "Class": 402,
+   "F2024_SEV": 2500,
+   "FID": 24,
+   "OwnerName": "TESTOWNER B19514",
+   "Owner_Addr": "TESTOWNER CBE989",
+   "Owner_City": "FLINT",
+   "Owner_Stat": "MI",
+   "Owner_Zip": "48532",
+   "PIN": "001-600-102-0000",
+   "Property_A": "TESTOWNER A724AA",
+   "Property_C": "ROSCOMMON",
+   "Property_Z": "48653"
+  },
+  {
+   "Class": 401,
+   "F2024_SEV": 30700,
+   "FID": 25,
+   "OwnerName": "TESTOWNER 1D4D6A",
+   "Owner_Addr": "TESTOWNER EC89B6",
+   "Owner_City": "CHARLEVOIX",
+   "Owner_Stat": "MI",
+   "Owner_Zip": "49720",
+   "PIN": "002-036-016-0020",
+   "Property_A": "TESTOWNER CF4BBE",
+   "Property_C": " ",
+   "Property_Z": " "
+  }
+ ],
+ "layer": "https://services3.arcgis.com/rAGekBpQuVeYptc1/arcgis/rest/services/Parcels_2025_layer_TAX_ADDED_shp/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -84.5683037,
+    44.2728611
+   ]
+  },
+  {
+   "centroid": [
+    -84.5809577,
+    44.269637
+   ]
+  },
+  {
+   "centroid": [
+    -84.578082,
+    44.2639127
+   ]
+  },
+  {
+   "centroid": [
+    -84.5997391,
+    44.2678096
+   ]
+  },
+  {
+   "centroid": [
+    -84.5934185,
+    44.2710753
+   ]
+  },
+  {
+   "centroid": [
+    -84.6062386,
+    44.2747078
+   ]
+  },
+  {
+   "centroid": [
+    -84.6061377,
+    44.2720041
+   ]
+  },
+  {
+   "centroid": [
+    -84.6073446,
+    44.2702045
+   ]
+  },
+  {
+   "centroid": [
+    -84.6022387,
+    44.2701956
+   ]
+  },
+  {
+   "centroid": [
+    -84.6108719,
+    44.2686035
+   ]
+  },
+  {
+   "centroid": [
+    -84.6009769,
+    44.256342
+   ]
+  },
+  {
+   "centroid": [
+    -84.6080356,
+    44.2494129
+   ]
+  },
+  {
+   "centroid": [
+    -84.5979019,
+    44.2511829
+   ]
+  },
+  {
+   "centroid": [
+    -84.5927657,
+    44.2493395
+   ]
+  },
+  {
+   "centroid": [
+    -84.5807497,
+    44.2551287
+   ]
+  },
+  {
+   "centroid": [
+    -84.5828861,
+    44.2566487
+   ]
+  },
+  {
+   "centroid": [
+    -84.5777419,
+    44.2530103
+   ]
+  },
+  {
+   "centroid": [
+    -84.5569723,
+    44.2571434
+   ]
+  },
+  {
+   "centroid": [
+    -84.566183,
+    44.2590847
+   ]
+  },
+  {
+   "centroid": [
+    -84.5606828,
+    44.250601
+   ]
+  },
+  {
+   "centroid": [
+    -84.5400697,
+    44.2548131
+   ]
+  },
+  {
+   "centroid": [
+    -84.5199913,
+    44.2547809
+   ]
+  },
+  {
+   "centroid": [
+    -84.5004375,
+    44.2551835
+   ]
+  },
+  {
+   "centroid": [
+    -84.4181813,
+    44.4964061
+   ]
+  },
+  {
+   "centroid": [
+    -84.4909979,
+    44.2509163
+   ]
+  }
+ ],
+ "where": "1=1"
+}

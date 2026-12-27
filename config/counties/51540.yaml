@@ -1,0 +1,35 @@
+source_id: va.charlottesville_city.parcels
+state: VA
+# City of Charlottesville (VA) 'Parcel Owner Points' (OpenData_1 MapServer layer 74 on the City's
+# own ArcGIS Server, gisweb.charlottesville.org; published through the City's Open Data Portal
+# under CC BY 4.0). 15,814 rows on 2026-12-18 (item modified 2026-07-15), one point per parcel
+# (15,813 parcel numbers): owner, owner mailing address, property address, the City Assessor's
+# current assessed value, zoning and use code. OwnerName is blank on 21 rows.
+# The polygon layer 'Parcel Area Details 2' (layer 77) carries the same owner and value fields
+# but needs the rings fetched (MapServer); the point layer is used instead.
+layer_url: https://gisweb.charlottesville.org/arcgis/rest/services/OpenData_1/MapServer/74
+order_by: OBJECTID
+location: point             # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "540"}
+fields:
+  tax_year: {const: 2026}   # CurrentTaxYear reads '2026 Value:' on every row
+  parcel_id: ParcelNumber   # '010001600'
+  owner1: OwnerName         # all owners in one string
+  mail_line1: OwnerAddress
+  mail_city_state_zip: {join: [OwnerCityState, OwnerZipCode]}   # 'CHARLOTTESVILLE VA' + '22901'
+  situs_line1: FullAddress  # '600 MASSIE RD' (with the unit where there is one)
+  situs_city: {const: CHARLOTTESVILLE}
+  situs_state: {const: VA}
+  situs_zip: ZipCode
+  total_value: CurrentAssessedValue
+  zoning: Zone              # 'R-A', 'NX-10'
+  land_use_code: UseCode    # City Assessor use code ('210')
+value_basis: "CurrentAssessedValue = the City Assessor's current total assessed value (Virginia assesses real estate at 100% of fair market value, Va. Code 58.1-3201; Charlottesville reassesses every year as of January 1); above 0 on 15,660 rows. No land / improvement split in this layer. tax_year is the const 2026: CurrentTaxYear (text) reads '2026 Value:' on every row on 2026-12-18. Bump the const when CurrentTaxYear moves to 2027. StreetNumber is '0' on 325 rows (land without a house number); the address is kept as published. LegalDescription, LotSquareFeet and GeoParcelIdentificationNumber are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=d11cb8b656164c85bce532cd2f2809ea
+  summary: "City of Charlottesville ArcGIS Online item 'Parcel Owner Points' (owner CharlottesvilleAdmin) pointing to the City's own server gisweb.charlottesville.org; public, no login, token or fee. licenseInfo: 'This work is licensed under a Creative Commons Attribution 4.0 International License' (attribution: City of Charlottesville, Open Data Portal opendata.charlottesville.org); the description says the data is 'NOT to be construed or used as a legal description' and errors should be reported to the City Assessor (read 2026-12-18). No resale, redistribution or mailing-list restriction. The organization also holds Esri-derived layers with Esri's own licence terms; those bind Esri's data, not the City's parcels. gisweb.charlottesville.org/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

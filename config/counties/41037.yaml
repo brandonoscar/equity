@@ -1,0 +1,37 @@
+source_id: or.lake.parcels
+state: OR
+# Lake County (OR) tax lots on Harney County GIS's ArcGIS Online organization (org 'Harney
+# County', item owner harneycounty), which also publishes the 'Lake County' and 'Lake County
+# Assessor' web maps built on this layer. Item 'Lake01_TL_Addresspoints'
+# (c413cf425fc643ea8d40a777b485d4a1), layer 1 'Lake Tax Lots' (18,086 rows on 2026-12-18, layer
+# last edited 2026-10-27; PrimAccNum and OwnerLine1 on 16,690, 16,688 accounts): taxlot
+# polygons joined to the Assessor's primary account: owner, mailing address, property class.
+# An account on several taxlots keeps its lowest OBJECTID row; 1,396 polygons with no account
+# are skipped. OwnerLine2 / OwnerLine3 are blank on every row; AgentName is not mapped.
+# NO VALUES in the layer. Situs is not mapped: siteAddNam is 'UNDETERMINED SITUS ADDRESS' on
+# 12,349 rows. InstYear / InstMonth / InstID (the Assessor's last instrument, 0 on many rows)
+# are not a recording number and date the adapter can read, and are not mapped.
+layer_url: https://services3.arcgis.com/e3KSI9Py4B7m3xu6/arcgis/rest/services/Lake01_TL_Addresspoints/FeatureServer/1
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "037"}
+extra_pii: [AgentName, OwnerLine2, OwnerLine3, siteAddNam]
+fields:
+  parcel_id: PrimAccNum  # primary tax account '8847'; MapTaxlot '33S26E000000100' is the map/taxlot
+  owner1: OwnerLine1
+  mail_line1: MailAdd1
+  mail_line2: MailAdd2
+  mail_city: MailCity
+  mail_state: MailState
+  mail_zip: MailZip
+  land_use_code: PrpClass     # Oregon property class, '970'
+  land_use_desc: PrpClsDsc    # 'EXEMPT FEDERAL VACANT'
+value_basis: "The layer has no value fields, so no values, tax_year or assessment facts are mapped. Dwelling (Y/N) is not mapped. No deed fields the adapter can read (InstYear / InstMonth / InstID)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=c413cf425fc643ea8d40a777b485d4a1
+  summary: "Harney County GIS's ArcGIS Online organization (org 'Harney County', item owner harneycounty), which hosts the Lake County maps; public hosted feature service, no login, token or fee. Item snippet and description 'd'; licenseInfo and accessInformation empty (read 2026-12-18); no resale, redistribution, commercial-use or automated-access clause on the item, the service or the org's other parcel items. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "Parcel_no": "XX055A 010",
+   "address2": " ",
+   "address3": "6840 TEST ST",
+   "city": "BETHLEHEM",
+   "lastname": "TESTOWNER B7302E",
+   "state": "GA",
+   "zip": "30620"
+  },
+  {
+   "OBJECTID": 2,
+   "Parcel_no": "XX055  019",
+   "address2": "6924 TEST ST",
+   "address3": " ",
+   "city": "BETHLEHEM",
+   "lastname": "TESTOWNER A6C7A9",
+   "state": "GA",
+   "zip": "30620"
+  },
+  {
+   "OBJECTID": 3,
+   "Parcel_no": "XX055  018",
+   "address2": null,
+   "address3": null,
+   "city": null,
+   "lastname": null,
+   "state": null,
+   "zip": null
+  },
+  {
+   "OBJECTID": 4,
+   "Parcel_no": "XX055A 009",
+   "address2": " ",
+   "address3": "5590 TEST ST",
+   "city": "BETHLEHEM",
+   "lastname": "TESTOWNER 46BAC2",
+   "state": "GA",
+   "zip": "30620"
+  },
+  {
+   "OBJECTID": 5,
+   "Parcel_no": "XX079A 038",
+   "address2": "1237 TEST ST",
+   "address3": " ",
+   "city": "DUBLIN",
+   "lastname": "TESTOWNER 487673",
+   "state": "GA",
+   "zip": "31021"
+  },
+  {
+   "OBJECTID": 6,
+   "Parcel_no": "XX055A 011",
+   "address2": " ",
+   "address3": "1462 TEST ST",
+   "city": "FLOWERY BRANCH",
+   "lastname": "TESTOWNER 1B0150",
+   "state": "GA",
+   "zip": "30542"
+  },
+  {
+   "OBJECTID": 7,
+   "Parcel_no": "XX079A 039",
+   "address2": "4837 TEST ST",
+   "address3": " ",
+   "city": "BETHLEHEM",
+   "lastname": "TESTOWNER F33AB2",
+   "state": "GA",
+   "zip": "30620"
+  },
+  {
+   "OBJECTID": 8,
+   "Parcel_no": "XX079  011",
+   "address2": " ",
+   "address3": " ",
+   "city": "BETHLEHEM",
+   "lastname": "TESTOWNER 21F5DB",
+   "state": "GA",
+   "zip": "30620"
+  },
+  {
+   "OBJECTID": 9,
+   "Parcel_no": "XX079A 040",
+   "address2": " ",
+   "address3": "4302 TEST ST",
+   "city": "BETHLEHEM",
+   "lastname": "TESTOWNER 465C7A",
+   "state": "GA",
+   "zip": "30620"
+  },
+  {
+   "OBJECTID": 10,
+   "Parcel_no": "XX055A 008",
+   "address2": "5957 TEST ST",
+   "address3": " ",
+   "city": "BETHLEHEM",
+   "lastname": "TESTOWNER C3D92E",
+   "state": "GA",
+   "zip": "30620"
+  },
+  {
+   "OBJECTID": 11,
+   "Parcel_no": "XX079A 037",
+   "address2": " ",
+   "address3": "7424 TEST ST",
+   "city": "BETHLEHEM",
+   "lastname": "TESTOWNER F5AED2",
+   "state": "GA",
+   "zip": "30620"
+  },
+  {
+   "OBJECTID": 12,
+   "Parcel_no": "XX055A 012",
+   "address2": " ",
+   "address3": "3033 TEST ST",
+   "city": "BETHLEHEM",
+   "lastname": "TESTOWNER A670BF",
+   "state": "GA",
+   "zip": "30620"
+  },
+  {
+   "OBJECTID": 13,
+   "Parcel_no": "XX055  017A",
+   "address2": "8597 TEST ST",
+   "address3": " ",
+   "city": "MABLETON",
+   "lastname": "TESTOWNER A8B525",
+   "state": "GA",
+   "zip": "30126"
+  },
+  {
+   "OBJECTID": 14,
+   "Parcel_no": "XX055A 007",
+   "address2": " ",
+   "address3": "8092 TEST ST",
+   "city": "BETHLEHEM",
+   "lastname": "TESTOWNER F1419D",
+   "state": "GA",
+   "zip": "30620"
+  },
+  {
+   "OBJECTID": 15,
+   "Parcel_no": "XX079A 041",
+   "address2": " ",
+   "address3": "6875 TEST ST",
+   "city": "BETHLEHEM",
+   "lastname": "TESTOWNER 92614B",
+   "state": "GA",
+   "zip": "30620"
+  },
+  {
+   "OBJECTID": 16,
+   "Parcel_no": "XX079A 036",
+   "address2": "7527 TEST ST",
+   "address3": " ",
+   "city": "BETHLEHEM",
+   "lastname": "TESTOWNER 147D5D",
+   "state": "GA",
+   "zip": "30620"
+  },
+  {
+   "OBJECTID": 17,
+   "Parcel_no": "XX055  015",
+   "address2": "5952 TEST ST",
+   "address3": " ",
+   "city": "BETHLEHEM",
+   "lastname": "TESTOWNER 0D6691",
+   "state": "GA",
+   "zip": "30620"
+  },
+  {
+   "OBJECTID": 18,
+   "Parcel_no": "XX055A 006",
+   "address2": "1402 TEST ST",
+   "address3": " ",
+   "city": "BETHLEHEM",
+   "lastname": "TESTOWNER 41F103",
+   "state": "GA",
+   "zip": "30620"
+  },
+  {
+   "OBJECTID": 19,
+   "Parcel_no": "XX079A 042",
+   "address2": " ",
+   "address3": "2625 TEST ST",
+   "city": "BETHLEHEM",
+   "lastname": "TESTOWNER 784C5F",
+   "state": "GA",
+   "zip": "30620"
+  },
+  {
+   "OBJECTID": 20,
+   "Parcel_no": "XX079A 035",
+   "address2": "4527 TEST ST",
+   "address3": " ",
+   "city": "BETHLEHEM",
+   "lastname": "TESTOWNER C3D371",
+   "state": "GA",
+   "zip": "30620"
+  },
+  {
+   "OBJECTID": 21,
+   "Parcel_no": "XX079A 027",
+   "address2": " ",
+   "address3": "4103 TEST ST",
+   "city": "BETHLEHEM",
+   "lastname": "TESTOWNER 80670E",
+   "state": "GA",
+   "zip": "30620"
+  },
+  {
+   "OBJECTID": 22,
+   "Parcel_no": "XX079A 028",
+   "address2": " ",
+   "address3": " ",
+   "city": "SANTA ANA",
+   "lastname": "TESTOWNER E57B0F LP",
+   "state": "CA",
+   "zip": "92735"
+  },
+  {
+   "OBJECTID": 23,
+   "Parcel_no": "XX055A 013",
+   "address2": " ",
+   "address3": "6583 TEST ST",
+   "city": "BETHLEHEM",
+   "lastname": "TESTOWNER A6B41C",
+   "state": "GA",
+   "zip": "30620"
+  },
+  {
+   "OBJECTID": 24,
+   "Parcel_no": "XX055  017",
+   "address2": "4516 TEST ST",
+   "address3": " ",
+   "city": "BETHLEHEM",
+   "lastname": "TESTOWNER 0B8778",
+   "state": "GA",
+   "zip": "30620"
+  },
+  {
+   "OBJECTID": 25,
+   "Parcel_no": "XX055  014A",
+   "address2": " ",
+   "address3": "864 TEST ST",
+   "city": "BETHLEHEM",
+   "lastname": "TESTOWNER 9D84CF",
+   "state": "GA",
+   "zip": "30620"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/OVFGXfRTCVcPwl55/arcgis/rest/services/Barrow_Parcels_w_Owner/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -83.7620448,
+    33.8975223
+   ]
+  },
+  {
+   "centroid": [
+    -83.7593231,
+    33.8968578
+   ]
+  },
+  {
+   "centroid": [
+    -83.7597792,
+    33.8975115
+   ]
+  },
+  {
+   "centroid": [
+    -83.7621127,
+    33.897733
+   ]
+  },
+  {
+   "centroid": [
+    -83.7502677,
+    33.8971776
+   ]
+  },
+  {
+   "centroid": [
+    -83.7609513,
+    33.8977829
+   ]
+  },
+  {
+   "centroid": [
+    -83.749441,
+    33.897411
+   ]
+  },
+  {
+   "centroid": [
+    -83.7566474,
+    33.897475
+   ]
+  },
+  {
+   "centroid": [
+    -83.7493973,
+    33.8978833
+   ]
+  },
+  {
+   "centroid": [
+    -83.7621879,
+    33.8979975
+   ]
+  },
+  {
+   "centroid": [
+    -83.7510016,
+    33.8975355
+   ]
+  },
+  {
+   "centroid": [
+    -83.7610222,
+    33.8980019
+   ]
+  },
+  {
+   "centroid": [
+    -83.761319,
+    33.8966727
+   ]
+  },
+  {
+   "centroid": [
+    -83.7622747,
+    33.8982636
+   ]
+  },
+  {
+   "centroid": [
+    -83.7495947,
+    33.8982439
+   ]
+  },
+  {
+   "centroid": [
+    -83.7507492,
+    33.8982497
+   ]
+  },
+  {
+   "centroid": [
+    -83.7610322,
+    33.8983369
+   ]
+  },
+  {
+   "centroid": [
+    -83.7623661,
+    33.8985259
+   ]
+  },
+  {
+   "centroid": [
+    -83.7497566,
+    33.8985143
+   ]
+  },
+  {
+   "centroid": [
+    -83.7508486,
+    33.8985404
+   ]
+  },
+  {
+   "centroid": [
+    -83.7525357,
+    33.8979578
+   ]
+  },
+  {
+   "centroid": [
+    -83.7516465,
+    33.8980866
+   ]
+  },
+  {
+   "centroid": [
+    -83.7613914,
+    33.8986248
+   ]
+  },
+  {
+   "centroid": [
+    -83.7598396,
+    33.8983626
+   ]
+  },
+  {
+   "centroid": [
+    -83.760076,
+    33.8986252
+   ]
+  }
+ ],
+ "where": "1=1"
+}

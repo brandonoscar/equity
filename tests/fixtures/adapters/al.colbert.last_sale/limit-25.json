@@ -1,0 +1,181 @@
+{
+ "layer": "https://al20portal.kcsgis.com/al20server/rest/services/Internal/Colbert_Parcels/FeatureServer/1",
+ "rows": [
+  {
+   "DeedBook": "2026",
+   "DeedPage": "35500",
+   "DeedRecorded": 1793340000000,
+   "OBJECTID": 1,
+   "PARCEL_NO": "0501110000010000"
+  },
+  {
+   "DeedBook": "2015",
+   "DeedPage": "28382",
+   "DeedRecorded": 1443765600000,
+   "OBJECTID": 2,
+   "PARCEL_NO": "0305220000004000"
+  },
+  {
+   "DeedBook": "2017",
+   "DeedPage": "16147",
+   "DeedRecorded": 1488434400000,
+   "OBJECTID": 3,
+   "PARCEL_NO": "0306140000012000"
+  },
+  {
+   "DeedBook": "2021",
+   "DeedPage": "38994",
+   "DeedRecorded": 1632376800000,
+   "OBJECTID": 4,
+   "PARCEL_NO": "0306130001049000"
+  },
+  {
+   "DeedBook": "2026",
+   "DeedPage": "34409",
+   "DeedRecorded": 1792562400000,
+   "OBJECTID": 9,
+   "PARCEL_NO": "0401020000007000"
+  },
+  {
+   "DeedBook": "2026",
+   "DeedPage": "31334",
+   "DeedRecorded": 1790229600000,
+   "OBJECTID": 10,
+   "PARCEL_NO": "0308270000007000"
+  },
+  {
+   "DeedBook": "2022",
+   "DeedPage": "40383",
+   "DeedRecorded": 1672120800000,
+   "OBJECTID": 11,
+   "PARCEL_NO": "0401020000040000"
+  },
+  {
+   "DeedBook": "2023",
+   "DeedPage": "17860",
+   "DeedRecorded": 1690264800000,
+   "OBJECTID": 16,
+   "PARCEL_NO": "0405160001007007"
+  },
+  {
+   "DeedBook": "2017",
+   "DeedPage": "24733",
+   "DeedRecorded": 1504159200000,
+   "OBJECTID": 17,
+   "PARCEL_NO": "0708271006031000"
+  },
+  {
+   "DeedBook": "2022",
+   "DeedPage": "36982",
+   "DeedRecorded": 1668751200000,
+   "OBJECTID": 18,
+   "PARCEL_NO": "0708271006036001"
+  },
+  {
+   "DeedBook": "2024",
+   "DeedPage": "12624",
+   "DeedRecorded": 1715925600000,
+   "OBJECTID": 19,
+   "PARCEL_NO": "0707352012011000"
+  },
+  {
+   "DeedBook": "2003-01",
+   "DeedPage": "655",
+   "DeedRecorded": 1041832800000,
+   "OBJECTID": 23,
+   "PARCEL_NO": "0708272004003000"
+  },
+  {
+   "DeedBook": "2020",
+   "DeedPage": "7487",
+   "DeedRecorded": 1583474400000,
+   "OBJECTID": 25,
+   "PARCEL_NO": "0707362008013004"
+  },
+  {
+   "DeedBook": "2018",
+   "DeedPage": "34176",
+   "DeedRecorded": 1542693600000,
+   "OBJECTID": 30,
+   "PARCEL_NO": "0305220000004014"
+  },
+  {
+   "DeedBook": "2016",
+   "DeedPage": "22182",
+   "DeedRecorded": 1470376800000,
+   "OBJECTID": 33,
+   "PARCEL_NO": "0405150001005017"
+  },
+  {
+   "DeedBook": "2020",
+   "DeedPage": "25677",
+   "DeedRecorded": 1596693600000,
+   "OBJECTID": 35,
+   "PARCEL_NO": "0305220000004007"
+  },
+  {
+   "DeedBook": "2021",
+   "DeedPage": "40472",
+   "DeedRecorded": 1634277600000,
+   "OBJECTID": 37,
+   "PARCEL_NO": "0406232002031000"
+  },
+  {
+   "DeedBook": "2026",
+   "DeedPage": "20995",
+   "DeedRecorded": 1783317600000,
+   "OBJECTID": 38,
+   "PARCEL_NO": "0407350000011006"
+  },
+  {
+   "DeedBook": "2026",
+   "DeedPage": "22256",
+   "DeedRecorded": 1783922400000,
+   "OBJECTID": 42,
+   "PARCEL_NO": "0707361004005000"
+  },
+  {
+   "DeedBook": "2025",
+   "DeedPage": "8925",
+   "DeedRecorded": 1744178400000,
+   "OBJECTID": 46,
+   "PARCEL_NO": "0408330000001000"
+  },
+  {
+   "DeedBook": "2025",
+   "DeedPage": "28776",
+   "DeedRecorded": 1758175200000,
+   "OBJECTID": 48,
+   "PARCEL_NO": "0707354007015000"
+  },
+  {
+   "DeedBook": "2023",
+   "DeedPage": "9368",
+   "DeedRecorded": 1682575200000,
+   "OBJECTID": 49,
+   "PARCEL_NO": "0707354007020000"
+  },
+  {
+   "DeedBook": "2022",
+   "DeedPage": "25269",
+   "DeedRecorded": 1657692000000,
+   "OBJECTID": 50,
+   "PARCEL_NO": "0707362005018000"
+  },
+  {
+   "DeedBook": "2024",
+   "DeedPage": "2589",
+   "DeedRecorded": 1707285600000,
+   "OBJECTID": 53,
+   "PARCEL_NO": "0306130002002008"
+  },
+  {
+   "DeedBook": "2024",
+   "DeedPage": "34598",
+   "DeedRecorded": 1734415200000,
+   "OBJECTID": 55,
+   "PARCEL_NO": "0407350000004000"
+  }
+ ],
+ "where": "(DeedRecorded >= DATE '1901-01-01' AND DeedRecorded <= CURRENT_TIMESTAMP)"
+}

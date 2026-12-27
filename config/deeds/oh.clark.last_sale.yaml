@@ -1,0 +1,27 @@
+source_id: oh.clark.last_sale
+state: OH
+county_fips: "39023"
+# Clark County OH parcel layer (the layer oh.clark.parcels reads; 67,200 rows, 3,910 with
+# PPSaleDate on 2026-12-23): each parcel's latest sale as the layer carries it. Only sales since
+# late December 2023 are published (the auditor's recent-sales columns), each with its price. No
+# seller or buyer is published. One DEED instrument per parcel and sale date, no parties, the
+# price as consideration (0 or blank = none), linked to 39023-<PIN>: the oh.clark.parcels key.
+api: arcgis
+layer_url: https://services3.arcgis.com/VYdZ1CPI3COqRVej/arcgis/rest/services/parcel_joined/FeatureServer/0
+order_by: [OBJECTID_1]
+select: [OBJECTID_1, PIN, PPSaleDate, PPAmount]
+date_field: PPSaleDate
+partition: year
+first_year: 2023
+uid: [PIN, PPSaleDate]
+doc_type: DEED
+doc_type_raw: Clark County OH assessor last sale
+consideration: PPAmount
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PIN, county_fips: "39023"}   # = oh.clark.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=4f306d9db8ea4d2e8138b4997adbbd92
+  summary: "Clark County (OH) ArcGIS Online organization, item 'parcel_joined', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

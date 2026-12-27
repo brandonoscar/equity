@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "23-156-97-00-08-090",
+   "as_of": "2026-12-23",
+   "interest": "0.00",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "oldest_due_date": "2026-03-02",
+   "owner": "",
+   "past_due": "1924.38",
+   "penalty": "158.89",
+   "real_account": "23-156-97-00-08-090",
+   "site_address": "6815 TEST ST",
+   "site_city": "RAY",
+   "site_zip": "58849",
+   "status": "Delinquent",
+   "tax": "1765.49",
+   "tax_years": "2025",
+   "type": "RE"
+  },
+  {
+   "account": "23-156-97-04-00-020",
+   "as_of": "2026-12-23",
+   "interest": "0.00",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "oldest_due_date": "2026-03-02",
+   "owner": "",
+   "past_due": "2011.77",
+   "penalty": "166.11",
+   "real_account": "23-156-97-04-00-020",
+   "site_address": "1319 TEST ST",
+   "site_city": "RAY",
+   "site_zip": "58849",
+   "status": "Delinquent",
+   "tax": "1845.66",
+   "tax_years": "2025",
+   "type": "RE"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "0",
+  "slices": "1"
+ },
+ "url": "https://itax.tylertech.com/WilliamsND"
+}

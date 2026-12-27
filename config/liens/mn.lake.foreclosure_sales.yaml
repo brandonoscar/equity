@@ -1,0 +1,39 @@
+source_id: mn.lake.foreclosure_sales
+state: MN
+county_fips: "27075"
+# Lake County MN Sheriff's "Foreclosure Sales" page, sales set and held (28 on 2026-12-23): the
+# sale date, property address, owner, buyer ('Sold to') and amount. Read like Sherburne County's
+# lists: the owner is the debtor, the buyer a party of role other, the amount the consideration.
+# The page does not say which sales came by court action, so nothing here is a court judgment:
+# LIS_PENDENS, and a forced_sale of type other: cancelled where the buyer cell says so, held
+# where it names a buyer, else scheduled. Debt kind: foreclosure. A past copy of the page (sales
+# from January 2025) is no longer served.
+adapter_version: "2"
+api: html
+min_interval_s: 10.0     # robots.txt Crawl-delay
+url: https://www.lakecountymn.gov/504/Foreclosure-Sales
+html_tables:
+  names: [sale_date, address, owner, sold_to, amount]
+  require: {sale_date: '^\d{4}-\d\d-\d\d$'}
+address_split: {field: address, prefix: prop_, form: street_city}
+date_field: sale_date
+uid: [sale_date, address]
+doc_type: LIS_PENDENS
+doc_type_raw: Lake County MN sheriff's foreclosure sale
+consideration: amount
+forced_sale:
+  sale_type: other
+  date: sale_date
+  status: {field: sold_to, map: {'cancel': cancelled, 'postpone': postponed, '\S': held}, default: scheduled}
+parties:
+  - role: debtor
+    name: owner
+    address: {line1: prop_line1, city: prop_city, state_const: MN}   # the property
+  - {role: other, name: sold_to, cut_at: ["("]}   # '(sale cancelled)' is no buyer
+extra_pii: [address]
+terms:
+  url: https://www.lakecountymn.gov/504/Foreclosure-Sales
+  summary: "Lake County MN Sheriff's public page, no login, CAPTCHA or fee. No terms of use linked, only a privacy policy (looked at 2026-12-23). robots.txt allows the page, for named AI crawlers too, and asks for a 10-second crawl delay, which is kept."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

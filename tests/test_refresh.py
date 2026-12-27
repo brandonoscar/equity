@@ -54,7 +54,7 @@ def test_append_rules_name_polled_feeds_only() -> None:
 # Debtor sources a match run reads that are loaded once on purpose: recorder indexes (big,
 # refreshed by hand) and closed lists of past years that no longer change.
 LOADED_ONCE = ("fl.hernando.or", "fl.hillsborough.or", "fl.putnam.or", "ny.nyc.acris.real",
-               "ut.utah.recorder_index",
+               "ut.utah.recorder_index", "wa.pend_oreille.recorder_index",
                "ny.nyc.acris.personal", "mi.kalamazoo.foreclosed_*",
                "mi.kalamazoo.forfeited_20*", "il.cook.recorder_foreclosures_201*",
                # Layer taken down by its owner (HTTP 400 "Invalid URL", 2026-12-22): the last
@@ -62,6 +62,14 @@ LOADED_ONCE = ("fl.hernando.or", "fl.hillsborough.or", "fl.putnam.or", "ny.nyc.a
                "co.saguache.tax_lien_sale",
                # Paused 2026-12-23: the county site's robots.txt disallows all bots.
                "ny.nassau.delinquent_*",
+               # Each year's list replaces the last at the same address and prints no date: the
+               # config's sale date and the file are renewed together by hand each May.
+               "md.frederick.tax_sale", "md.harford.tax_sale_2026",
+               "ma.grafton.tax_takings", "il.vermilion.delinquent_taxes",
+               "mn.anoka.delinquent_taxes",
+               "mo.dunklin.tax_sale_2026",
+               "ms.hinds.tax_sale_2026",
+               "ma.wellesley.tax_takings",
                "nv.las_vegas.foreclosure_notices_2020")  # fmt: skip
 
 

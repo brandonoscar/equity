@@ -1,0 +1,125 @@
+{
+ "rows": [
+  {
+   "certificate": "2025-00001",
+   "file": "2025-10-27",
+   "judgment_total": "$3,414.78",
+   "owner": "TESTOWNER AD2843",
+   "parcel_number": "01-01-227-006",
+   "sale_total": "$3,508.78"
+  },
+  {
+   "certificate": "2025-00002",
+   "file": "2025-10-27",
+   "judgment_total": "$995.05",
+   "owner": "TESTOWNER 895D32",
+   "parcel_number": "01-01-477-011",
+   "sale_total": "$1,089.05"
+  },
+  {
+   "certificate": "2025-00003",
+   "file": "2025-10-27",
+   "judgment_total": "$1,319.46",
+   "owner": "TESTOWNER 6917A0",
+   "parcel_number": "01-03-200-016",
+   "sale_total": "$1,413.46"
+  },
+  {
+   "certificate": "2025-00004",
+   "file": "2025-10-27",
+   "judgment_total": "$1,752.49",
+   "owner": "TESTOWNER 78E550",
+   "parcel_number": "01-04-100-015",
+   "sale_total": "$1,846.49"
+  },
+  {
+   "certificate": "2025-00005",
+   "file": "2025-10-27",
+   "judgment_total": "$5,162.14",
+   "owner": "TESTOWNER 00E1C3",
+   "parcel_number": "01-05-100-018",
+   "sale_total": "$5,256.14"
+  },
+  {
+   "certificate": "2025-00006",
+   "file": "2025-10-27",
+   "judgment_total": "$19.92",
+   "owner": "TESTOWNER 1F9019",
+   "parcel_number": "01-05-100-038",
+   "sale_total": "$113.92"
+  },
+  {
+   "certificate": "2025-00007",
+   "file": "2025-10-27",
+   "judgment_total": "$3,233.56",
+   "owner": "TESTOWNER 1F9019",
+   "parcel_number": "01-05-200-029",
+   "sale_total": "$3,327.56"
+  },
+  {
+   "certificate": "2025-00008",
+   "file": "2025-10-27",
+   "judgment_total": "$6,581.66",
+   "owner": "TESTOWNER 091B96",
+   "parcel_number": "01-15-400-012",
+   "sale_total": "$6,675.66"
+  },
+  {
+   "certificate": "2025-00009",
+   "file": "2025-10-27",
+   "judgment_total": "$138.74",
+   "owner": "TESTOWNER 580ABB",
+   "parcel_number": "01-21-200-066",
+   "sale_total": "$232.74"
+  },
+  {
+   "certificate": "2025-00010",
+   "file": "2025-10-27",
+   "judgment_total": "$138.74",
+   "owner": "TESTOWNER 580ABB",
+   "parcel_number": "01-21-200-067",
+   "sale_total": "$232.74"
+  },
+  {
+   "certificate": "2025-00011",
+   "file": "2025-10-27",
+   "judgment_total": "$4,487.28",
+   "owner": "TESTOWNER 289B2C",
+   "parcel_number": "01-21-427-008",
+   "sale_total": "$4,581.28"
+  },
+  {
+   "certificate": "2025-00012",
+   "file": "2025-10-27",
+   "judgment_total": "$7,929.24",
+   "owner": "TESTOWNER B8A160",
+   "parcel_number": "01-21-427-009",
+   "sale_total": "$8,023.24"
+  },
+  {
+   "certificate": "2025-00013",
+   "file": "2025-10-27",
+   "judgment_total": "$5,572.00",
+   "owner": "TESTOWNER 1FFB97",
+   "parcel_number": "01-22-351-003",
+   "sale_total": "$5,666.00"
+  },
+  {
+   "certificate": "2025-00014",
+   "file": "2025-10-27",
+   "judgment_total": "$8,014.95",
+   "owner": "TESTOWNER 9B6961",
+   "parcel_number": "01-22-352-008",
+   "sale_total": "$8,108.95"
+  },
+  {
+   "certificate": "2025-00015",
+   "file": "2025-10-27",
+   "judgment_total": "$5,217.71",
+   "owner": "TESTOWNER 2D9B71",
+   "parcel_number": "01-22-354-010",
+   "sale_total": "$5,311.71"
+  }
+ ],
+ "url": "https://clerk.kanecountyil.gov/TaxExtension/Documents/Tax/Judgment%20Books/2024%20Redemption%20Book.pdf"
+}

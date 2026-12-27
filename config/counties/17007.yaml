@@ -1,0 +1,24 @@
+source_id: il.boone.parcels
+state: IL
+# Boone County (IL) assessment parcels on the county's ArcGIS Server (maps.boonecountyil.org,
+# Assessment_Parcels layer 0, copyright 'BooneGIS'; 24,230 rows on 2026-12-18, site_add on
+# 19,512): parcel id and property address only. NO owner names or values in the public layer.
+layer_url: https://maps.boonecountyil.org/arcgis/rest/services/Assessment_Parcels/MapServer/0
+order_by: OBJECTID
+location: rings             # MapServer without returnCentroid: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "007"}
+fields:
+  parcel_id: pin        # 10-digit PIN (PWD is the dashed form)
+  situs_line1: site_add
+  situs_city: site_city
+  situs_state: site_state
+  situs_zip: site_zip
+value_basis: "No value fields in the layer: no values or tax_year are mapped and no assessment facts are emitted."
+terms:
+  url: https://maps.boonecountyil.org/arcgis/rest/services/Assessment_Parcels/MapServer
+  summary: "Boone County (IL) GIS ArcGIS Server (maps.boonecountyil.org), map service 'Assessment_Parcels' (copyrightText 'BooneGIS'), public, no login, token or fee. No licence or use-constraint text on the service or layer (read 2026-12-18); the layer has no owner names. maps.boonecountyil.org/robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

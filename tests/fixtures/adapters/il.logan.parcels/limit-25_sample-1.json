@@ -1,0 +1,508 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "class": 40,
+   "owner1_address1": "5968 TEST ST",
+   "owner1_address2": null,
+   "owner1_csz": "SAN JOSE IL 62682    ",
+   "owner1_name": "TESTOWNER 85F8B9",
+   "owner2_name": null,
+   "parcel_number": "17-132-004-70",
+   "site_address": "8191 TEST ST",
+   "site_city": "SAN JOSE",
+   "site_state": "IL",
+   "site_zip": 62682
+  },
+  {
+   "OBJECTID": 2,
+   "class": 40,
+   "owner1_address1": "2339 TEST ST",
+   "owner1_address2": "5122 TEST ST",
+   "owner1_csz": "HARTSBURG IL 62643    ",
+   "owner1_name": "TESTOWNER 17FE4C",
+   "owner2_name": null,
+   "parcel_number": "17-309-004-00",
+   "site_address": "6510 TEST ST",
+   "site_city": "SAN JOSE",
+   "site_state": "IL",
+   "site_zip": 62682
+  },
+  {
+   "OBJECTID": 3,
+   "class": 40,
+   "owner1_address1": "5391 TEST ST",
+   "owner1_address2": null,
+   "owner1_csz": "SAN JOSE IL 62682    ",
+   "owner1_name": "TESTOWNER C43C4D",
+   "owner2_name": null,
+   "parcel_number": "17-020-007-00",
+   "site_address": "3532 TEST ST",
+   "site_city": "SAN JOSE",
+   "site_state": "IL",
+   "site_zip": 62682
+  },
+  {
+   "OBJECTID": 4,
+   "class": 40,
+   "owner1_address1": "8024 TEST ST",
+   "owner1_address2": null,
+   "owner1_csz": "LINCOLN IL 62656    ",
+   "owner1_name": "TESTOWNER AB444E",
+   "owner2_name": null,
+   "parcel_number": "12-494-004-00",
+   "site_address": "6370 TEST ST",
+   "site_city": "LINCOLN",
+   "site_state": "IL",
+   "site_zip": 62656
+  },
+  {
+   "OBJECTID": 5,
+   "class": 40,
+   "owner1_address1": "4071 TEST ST",
+   "owner1_address2": null,
+   "owner1_csz": "LINCOLN IL 62656    ",
+   "owner1_name": "TESTOWNER 9F5A00",
+   "owner2_name": null,
+   "parcel_number": "08-392-027-00",
+   "site_address": "6427 TEST ST",
+   "site_city": "LINCOLN",
+   "site_state": "IL",
+   "site_zip": 62656
+  },
+  {
+   "OBJECTID": 6,
+   "class": 40,
+   "owner1_address1": "4268 TEST ST",
+   "owner1_address2": null,
+   "owner1_csz": "HEBRON KY 41048    ",
+   "owner1_name": "TESTOWNER 18AB98",
+   "owner2_name": null,
+   "parcel_number": "08-392-018-00",
+   "site_address": "5918 TEST ST",
+   "site_city": "LINCOLN",
+   "site_state": "IL",
+   "site_zip": 62656
+  },
+  {
+   "OBJECTID": 7,
+   "class": 40,
+   "owner1_address1": "7953 TEST ST",
+   "owner1_address2": null,
+   "owner1_csz": "LINCOLN IL 62656    ",
+   "owner1_name": "TESTOWNER 1ED946",
+   "owner2_name": null,
+   "parcel_number": "08-392-005-00",
+   "site_address": "7911 TEST ST",
+   "site_city": "LINCOLN",
+   "site_state": "IL",
+   "site_zip": 62656
+  },
+  {
+   "OBJECTID": 8,
+   "class": 40,
+   "owner1_address1": "681 TEST ST",
+   "owner1_address2": null,
+   "owner1_csz": "LINCOLN IL 62656",
+   "owner1_name": "TESTOWNER 1DC0E6",
+   "owner2_name": null,
+   "parcel_number": "08-031-090-00",
+   "site_address": "520 TEST ST",
+   "site_city": "LINCOLN",
+   "site_state": "IL",
+   "site_zip": 62656
+  },
+  {
+   "OBJECTID": 9,
+   "class": 40,
+   "owner1_address1": "2129 TEST ST",
+   "owner1_address2": null,
+   "owner1_csz": "LINCOLN IL 62656    ",
+   "owner1_name": "TESTOWNER 2F7234",
+   "owner2_name": null,
+   "parcel_number": "08-295-016-00",
+   "site_address": "2835 TEST ST",
+   "site_city": "LINCOLN",
+   "site_state": "IL",
+   "site_zip": 62656
+  },
+  {
+   "OBJECTID": 10,
+   "class": 40,
+   "owner1_address1": "5645 TEST ST",
+   "owner1_address2": null,
+   "owner1_csz": "LINCOLN IL 62656",
+   "owner1_name": "TESTOWNER A8489C",
+   "owner2_name": null,
+   "parcel_number": "08-370-010-00",
+   "site_address": "5955 TEST ST",
+   "site_city": "LINCOLN",
+   "site_state": "IL",
+   "site_zip": 62656
+  },
+  {
+   "OBJECTID": 11,
+   "class": 30,
+   "owner1_address1": "7942 TEST ST",
+   "owner1_address2": null,
+   "owner1_csz": "LINCOLN IL 62656    ",
+   "owner1_name": "TESTOWNER 2DAD07",
+   "owner2_name": null,
+   "parcel_number": "08-260-187-00",
+   "site_address": "6556 TEST ST",
+   "site_city": "LINCOLN",
+   "site_state": "IL",
+   "site_zip": 62656
+  },
+  {
+   "OBJECTID": 12,
+   "class": 40,
+   "owner1_address1": "8699 TEST ST",
+   "owner1_address2": null,
+   "owner1_csz": "LINCOLN IL 62656    ",
+   "owner1_name": "TESTOWNER C4AE4B",
+   "owner2_name": null,
+   "parcel_number": "08-370-005-00",
+   "site_address": "5397 TEST ST",
+   "site_city": "LINCOLN",
+   "site_state": "IL",
+   "site_zip": 62656
+  },
+  {
+   "OBJECTID": 13,
+   "class": 40,
+   "owner1_address1": "8383 TEST ST",
+   "owner1_address2": null,
+   "owner1_csz": "ORLANDO FL 32807    ",
+   "owner1_name": "TESTOWNER ACE2DB LLC",
+   "owner2_name": null,
+   "parcel_number": "08-260-185-00",
+   "site_address": "6836 TEST ST",
+   "site_city": "LINCOLN",
+   "site_state": "IL",
+   "site_zip": 62656
+  },
+  {
+   "OBJECTID": 14,
+   "class": 40,
+   "owner1_address1": "2817 TEST ST",
+   "owner1_address2": null,
+   "owner1_csz": "LINCOLN IL 62656    ",
+   "owner1_name": "TESTOWNER DADF38",
+   "owner2_name": null,
+   "parcel_number": "08-031-089-00",
+   "site_address": "4304 TEST ST",
+   "site_city": "LINCOLN",
+   "site_state": "IL",
+   "site_zip": 62656
+  },
+  {
+   "OBJECTID": 15,
+   "class": 40,
+   "owner1_address1": "412 TEST ST",
+   "owner1_address2": null,
+   "owner1_csz": "LINCOLN IL 62656",
+   "owner1_name": "TESTOWNER 24E9FB",
+   "owner2_name": null,
+   "parcel_number": "12-820-014-00",
+   "site_address": "3706 TEST ST",
+   "site_city": "LINCOLN",
+   "site_state": "IL",
+   "site_zip": 62656
+  },
+  {
+   "OBJECTID": 16,
+   "class": 40,
+   "owner1_address1": "8768 TEST ST",
+   "owner1_address2": null,
+   "owner1_csz": "LINCOLN IL 62656    ",
+   "owner1_name": "TESTOWNER C0EB9B",
+   "owner2_name": null,
+   "parcel_number": "08-031-088-10",
+   "site_address": "1818 TEST ST",
+   "site_city": "LINCOLN",
+   "site_state": "IL",
+   "site_zip": 62656
+  },
+  {
+   "OBJECTID": 17,
+   "class": 40,
+   "owner1_address1": "3565 TEST ST",
+   "owner1_address2": null,
+   "owner1_csz": "LINCOLN IL 62656    ",
+   "owner1_name": "TESTOWNER ACF3AE",
+   "owner2_name": null,
+   "parcel_number": "08-362-012-00",
+   "site_address": "6617 TEST ST",
+   "site_city": "LINCOLN",
+   "site_state": "IL",
+   "site_zip": 62656
+  },
+  {
+   "OBJECTID": 18,
+   "class": 40,
+   "owner1_address1": "3859 TEST ST",
+   "owner1_address2": null,
+   "owner1_csz": "LINCOLN IL 62656    ",
+   "owner1_name": "TESTOWNER 0CFCD1",
+   "owner2_name": null,
+   "parcel_number": "08-361-006-00",
+   "site_address": "2370 TEST ST",
+   "site_city": "LINCOLN",
+   "site_state": "IL",
+   "site_zip": 62656
+  },
+  {
+   "OBJECTID": 19,
+   "class": 40,
+   "owner1_address1": "5936 TEST ST",
+   "owner1_address2": null,
+   "owner1_csz": "LINCOLN IL 62656    ",
+   "owner1_name": "TESTOWNER 60EC0A",
+   "owner2_name": null,
+   "parcel_number": "08-292-002-00",
+   "site_address": "4039 TEST ST",
+   "site_city": "LINCOLN",
+   "site_state": "IL",
+   "site_zip": 62656
+  },
+  {
+   "OBJECTID": 20,
+   "class": 40,
+   "owner1_address1": "7085 TEST ST",
+   "owner1_address2": null,
+   "owner1_csz": "LINCOLN IL 62656    ",
+   "owner1_name": "TESTOWNER 020AFD",
+   "owner2_name": null,
+   "parcel_number": "08-370-006-00",
+   "site_address": "3490 TEST ST",
+   "site_city": "LINCOLN",
+   "site_state": "IL",
+   "site_zip": 62656
+  },
+  {
+   "OBJECTID": 21,
+   "class": 40,
+   "owner1_address1": "785 TEST ST",
+   "owner1_address2": null,
+   "owner1_csz": "LINCOLN IL 62656",
+   "owner1_name": "TESTOWNER 20968D",
+   "owner2_name": null,
+   "parcel_number": "08-293-028-00",
+   "site_address": "3024 TEST ST",
+   "site_city": "LINCOLN",
+   "site_state": "IL",
+   "site_zip": 62656
+  },
+  {
+   "OBJECTID": 22,
+   "class": 40,
+   "owner1_address1": null,
+   "owner1_address2": null,
+   "owner1_csz": "  ",
+   "owner1_name": "TESTOWNER 502D98",
+   "owner2_name": null,
+   "parcel_number": "08-031-059-00",
+   "site_address": "6180 TEST ST",
+   "site_city": "LINCOLN",
+   "site_state": "IL",
+   "site_zip": 62656
+  },
+  {
+   "OBJECTID": 23,
+   "class": 40,
+   "owner1_address1": "7528 TEST ST",
+   "owner1_address2": null,
+   "owner1_csz": "LINCOLN IL 62656    ",
+   "owner1_name": "TESTOWNER 12743D",
+   "owner2_name": null,
+   "parcel_number": "08-260-184-00",
+   "site_address": "5325 TEST ST",
+   "site_city": "LINCOLN",
+   "site_state": "IL",
+   "site_zip": 62656
+  },
+  {
+   "OBJECTID": 24,
+   "class": 40,
+   "owner1_address1": "1570 TEST ST",
+   "owner1_address2": null,
+   "owner1_csz": "LINCOLN IL 62656    ",
+   "owner1_name": "TESTOWNER 295D45",
+   "owner2_name": null,
+   "parcel_number": "08-394-004-00",
+   "site_address": "3521 TEST ST",
+   "site_city": "LINCOLN",
+   "site_state": "IL",
+   "site_zip": 62656
+  },
+  {
+   "OBJECTID": 25,
+   "class": 40,
+   "owner1_address1": "8606 TEST ST",
+   "owner1_address2": null,
+   "owner1_csz": "LINCOLN IL 626560000",
+   "owner1_name": "TESTOWNER 97C45C",
+   "owner2_name": null,
+   "parcel_number": "08-392-041-00",
+   "site_address": "8315 TEST ST",
+   "site_city": "LINCOLN",
+   "site_state": "IL",
+   "site_zip": 62656
+  }
+ ],
+ "layer": "https://services.arcgis.com/pPTAs43AFhhk0pXQ/arcgis/rest/services/Logan_County_Parcels/FeatureServer/11",
+ "shapes": [
+  {
+   "centroid": [
+    -89.5836427,
+    40.3064929
+   ]
+  },
+  {
+   "centroid": [
+    -89.6024052,
+    40.3073749
+   ]
+  },
+  {
+   "centroid": [
+    -89.5816739,
+    40.2480887
+   ]
+  },
+  {
+   "centroid": [
+    -89.377552,
+    40.1439833
+   ]
+  },
+  {
+   "centroid": [
+    -89.3463706,
+    40.1392425
+   ]
+  },
+  {
+   "centroid": [
+    -89.3469803,
+    40.1392472
+   ]
+  },
+  {
+   "centroid": [
+    -89.3474112,
+    40.1392505
+   ]
+  },
+  {
+   "centroid": [
+    -89.3579247,
+    40.1392484
+   ]
+  },
+  {
+   "centroid": [
+    -89.3665181,
+    40.1392322
+   ]
+  },
+  {
+   "centroid": [
+    -89.3528387,
+    40.1392062
+   ]
+  },
+  {
+   "centroid": [
+    -89.3582462,
+    40.1391933
+   ]
+  },
+  {
+   "centroid": [
+    -89.3519104,
+    40.139204
+   ]
+  },
+  {
+   "centroid": [
+    -89.3591003,
+    40.1392337
+   ]
+  },
+  {
+   "centroid": [
+    -89.3580729,
+    40.1392141
+   ]
+  },
+  {
+   "centroid": [
+    -89.4005035,
+    40.144067
+   ]
+  },
+  {
+   "centroid": [
+    -89.3570101,
+    40.1392413
+   ]
+  },
+  {
+   "centroid": [
+    -89.3480214,
+    40.1393447
+   ]
+  },
+  {
+   "centroid": [
+    -89.3484525,
+    40.1393487
+   ]
+  },
+  {
+   "centroid": [
+    -89.363561,
+    40.13931
+   ]
+  },
+  {
+   "centroid": [
+    -89.3520409,
+    40.139292
+   ]
+  },
+  {
+   "centroid": [
+    -89.3647549,
+    40.1393544
+   ]
+  },
+  {
+   "centroid": [
+    -89.3529846,
+    40.1393046
+   ]
+  },
+  {
+   "centroid": [
+    -89.3592602,
+    40.1393423
+   ]
+  },
+  {
+   "centroid": [
+    -89.3453267,
+    40.1393991
+   ]
+  },
+  {
+   "centroid": [
+    -89.3459421,
+    40.1394038
+   ]
+  }
+ ],
+ "where": "(parcel_number IS NOT NULL AND parcel_number <> '') AND (1=1)"
+}

@@ -1,0 +1,29 @@
+source_id: il.hancock.parcels
+state: IL
+# Hancock County (IL) parcel fabric with the DEVNET wEdge roll columns joined, served by the
+# Western Illinois University GIS Center (map service 'hancock', layer 54 'Parcel'; 21,182 rows on
+# 2026-12-18, owner1_name on 20,542, assessed_last up to 2026-03): owner name, tax-bill (mail-to)
+# address, property street address (9,482 rows). The mail-to address is mapped as the owner's
+# mailing address.
+layer_url: https://gis.wiu.edu/arcgis/rest/services/hancock/MapServer/54
+order_by: OBJECTID
+location: rings             # MapServer without returnCentroid: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "067"}
+fields:
+  parcel_id: parcel_number   # roll number '01-35-000-192' (Name / alternate_parcel_number is the map PIN)
+  owner1: owner1_name
+  mail_line1: mailto_address1
+  mail_line2: mailto_address2
+  mail_city_state_zip: mailto_csz
+  situs_line1: site_address   # street only; site_csz not split into it
+  situs_state: {const: IL}
+  land_use_code: class
+value_basis: "No value field with a roll year: farm_land, farm_build(ing), non_farm_land and non_farm_build(ing) (assessed values) are present, with no total column and no roll-year field, so no values or tax_year are mapped and no assessment facts are emitted."
+terms:
+  url: https://gis.wiu.edu/arcgis/rest/services/hancock/MapServer
+  summary: "Western Illinois University GIS Center ArcGIS Server (gis.wiu.edu), which hosts the parcel maps of Hancock, McDonough and Mercer counties; map service 'hancock' ('Parcel map for Hancock County, IL'), public, no login, token or fee. Service iteminfo licenseInfo and accessInformation empty; no copyright, licence or use-constraint text on the service or layer (read 2026-12-18). gis.wiu.edu/robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

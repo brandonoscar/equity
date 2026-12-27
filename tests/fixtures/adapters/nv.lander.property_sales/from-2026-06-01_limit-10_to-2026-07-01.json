@@ -1,0 +1,129 @@
+{
+ "rows": [
+  {
+   "buyer_name": "TESTOWNER A199E0",
+   "instrument_code": "PMP",
+   "instrument_description": "PARCEL MAP",
+   "instrument_number": "322498",
+   "property_id": "001-000-04",
+   "sale_date": "2026-06-26",
+   "sale_price": "0",
+   "seller_name": "",
+   "transaction_code": "NSY",
+   "transaction_description": "NON SALE"
+  },
+  {
+   "buyer_name": "TESTOWNER 66051E",
+   "instrument_code": "PMP",
+   "instrument_description": "PARCEL MAP",
+   "instrument_number": "321947",
+   "property_id": "001-011-08",
+   "sale_date": "2026-06-03",
+   "sale_price": "0",
+   "seller_name": "",
+   "transaction_code": "NSY",
+   "transaction_description": "NON SALE"
+  },
+  {
+   "buyer_name": "TESTOWNER 46634A",
+   "instrument_code": "PMP",
+   "instrument_description": "PARCEL MAP",
+   "instrument_number": "321947",
+   "property_id": "001-011-11",
+   "sale_date": "2026-06-03",
+   "sale_price": "0",
+   "seller_name": "",
+   "transaction_code": "NSY",
+   "transaction_description": "NON SALE"
+  },
+  {
+   "buyer_name": "",
+   "instrument_code": "PMP",
+   "instrument_description": "PARCEL MAP",
+   "instrument_number": "321947",
+   "property_id": "001-012-04",
+   "sale_date": "2026-06-03",
+   "sale_price": "0",
+   "seller_name": "",
+   "transaction_code": "NSY",
+   "transaction_description": "NON SALE"
+  },
+  {
+   "buyer_name": "",
+   "instrument_code": "PMP",
+   "instrument_description": "PARCEL MAP",
+   "instrument_number": "321947",
+   "property_id": "001-012-05",
+   "sale_date": "2026-06-03",
+   "sale_price": "0",
+   "seller_name": "",
+   "transaction_code": "NSY",
+   "transaction_description": "NON SALE"
+  },
+  {
+   "buyer_name": "",
+   "instrument_code": "PMP",
+   "instrument_description": "PARCEL MAP",
+   "instrument_number": "321947",
+   "property_id": "001-012-11",
+   "sale_date": "2026-06-03",
+   "sale_price": "0",
+   "seller_name": "",
+   "transaction_code": "NSY",
+   "transaction_description": "NON SALE"
+  },
+  {
+   "buyer_name": "TESTOWNER D60491",
+   "instrument_code": "PMP",
+   "instrument_description": "PARCEL MAP",
+   "instrument_number": "322498",
+   "property_id": "001-041-01",
+   "sale_date": "2026-06-26",
+   "sale_price": "0",
+   "seller_name": "",
+   "transaction_code": "NSY",
+   "transaction_description": "NON SALE"
+  },
+  {
+   "buyer_name": "TESTOWNER D60491",
+   "instrument_code": "PMP",
+   "instrument_description": "PARCEL MAP",
+   "instrument_number": "322498",
+   "property_id": "001-042-02",
+   "sale_date": "2026-06-26",
+   "sale_price": "0",
+   "seller_name": "",
+   "transaction_code": "NSY",
+   "transaction_description": "NON SALE"
+  },
+  {
+   "buyer_name": "TESTOWNER D60491",
+   "instrument_code": "PMP",
+   "instrument_description": "PARCEL MAP",
+   "instrument_number": "322498",
+   "property_id": "001-043-02",
+   "sale_date": "2026-06-26",
+   "sale_price": "0",
+   "seller_name": "",
+   "transaction_code": "NSY",
+   "transaction_description": "NON SALE"
+  },
+  {
+   "buyer_name": "TESTOWNER D60491",
+   "instrument_code": "PMP",
+   "instrument_description": "PARCEL MAP",
+   "instrument_number": "322498",
+   "property_id": "001-044-02",
+   "sale_date": "2026-06-26",
+   "sale_price": "0",
+   "seller_name": "",
+   "transaction_code": "NSY",
+   "transaction_description": "NON SALE"
+  }
+ ],
+ "search": {
+  "query[sale][dos_max]": "2026-06-30",
+  "query[sale][dos_min]": "2026-06-01"
+ },
+ "url": "https://lander-search.gsacorp.io"
+}

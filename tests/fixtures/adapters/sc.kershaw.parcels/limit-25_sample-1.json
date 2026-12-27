@@ -1,0 +1,633 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 19,
+   "taxDeedBoo": "569-98",
+   "taxLocCity": "JEFFERSON",
+   "taxLocStat": "SC",
+   "taxLocStre": "TESTOWNER A80274",
+   "taxLocZip": "29718",
+   "taxMailSta": "SC",
+   "taxMaili2": "JEFFERSON",
+   "taxMaili3": "29718",
+   "taxMailing": "TESTOWNER 55143E",
+   "taxOwner1": null,
+   "taxOwnerNa": "TESTOWNER 098544",
+   "taxParcelI": "002-00-00-001",
+   "taxPrimary": "RG",
+   "taxTotFull": 14000,
+   "taxYearBui": "0",
+   "taxlocSt1": "TESTOWNER 6FB8EB"
+  },
+  {
+   "OBJECTID": 20,
+   "taxDeedBoo": "2669-191",
+   "taxLocCity": "JEFFERSON",
+   "taxLocStat": "SC",
+   "taxLocStre": "TESTOWNER EBD8D7",
+   "taxLocZip": "29718",
+   "taxMailSta": "SC",
+   "taxMaili2": "JEFFERSON",
+   "taxMaili3": "29718",
+   "taxMailing": "TESTOWNER 9480BE",
+   "taxOwner1": null,
+   "taxOwnerNa": "TESTOWNER 785024",
+   "taxParcelI": "002-00-00-002",
+   "taxPrimary": "LR",
+   "taxTotFull": 212700,
+   "taxYearBui": "0",
+   "taxlocSt1": "TESTOWNER 6FB8EB"
+  },
+  {
+   "OBJECTID": 21,
+   "taxDeedBoo": "2673-58",
+   "taxLocCity": "JEFFERSON",
+   "taxLocStat": "SC",
+   "taxLocStre": "TESTOWNER 48F3B8",
+   "taxLocZip": "29718",
+   "taxMailSta": "SC",
+   "taxMaili2": "N MYRTLE BEACH",
+   "taxMaili3": "29597",
+   "taxMailing": "TESTOWNER 849C61",
+   "taxOwner1": null,
+   "taxOwnerNa": "TESTOWNER CDBA68 LLC",
+   "taxParcelI": "002-00-00-003",
+   "taxPrimary": "0FR",
+   "taxTotFull": 48500,
+   "taxYearBui": "0",
+   "taxlocSt1": "TESTOWNER B04507"
+  },
+  {
+   "OBJECTID": 22,
+   "taxDeedBoo": null,
+   "taxLocCity": "JEFFERSON",
+   "taxLocStat": "SC",
+   "taxLocStre": "TESTOWNER ECAE4A",
+   "taxLocZip": "29718",
+   "taxMailSta": "SC",
+   "taxMaili2": "JEFFERSON",
+   "taxMaili3": "29718",
+   "taxMailing": "TESTOWNER 52379A",
+   "taxOwner1": null,
+   "taxOwnerNa": "TESTOWNER 601485",
+   "taxParcelI": "002-00-00-004",
+   "taxPrimary": "EC",
+   "taxTotFull": 17300,
+   "taxYearBui": "0",
+   "taxlocSt1": "TESTOWNER 6FB8EB"
+  },
+  {
+   "OBJECTID": 23,
+   "taxDeedBoo": "5250-26",
+   "taxLocCity": "JEFFERSON",
+   "taxLocStat": "SC",
+   "taxLocStre": "TESTOWNER B80A2D",
+   "taxLocZip": "29718",
+   "taxMailSta": "SC",
+   "taxMaili2": "JEFFERSON",
+   "taxMaili3": "29718",
+   "taxMailing": "TESTOWNER 3D221E",
+   "taxOwner1": "TESTOWNER 72DA1B",
+   "taxOwnerNa": "TESTOWNER C5F657",
+   "taxParcelI": "002-00-00-005",
+   "taxPrimary": "LR",
+   "taxTotFull": 126000,
+   "taxYearBui": "0",
+   "taxlocSt1": "TESTOWNER 6FB8EB"
+  },
+  {
+   "OBJECTID": 24,
+   "taxDeedBoo": "5250-23",
+   "taxLocCity": "JEFFERSON",
+   "taxLocStat": "SC",
+   "taxLocStre": "TESTOWNER E17A37",
+   "taxLocZip": "29718",
+   "taxMailSta": "SC",
+   "taxMaili2": "JEFFERSON",
+   "taxMaili3": "29718",
+   "taxMailing": "TESTOWNER 3D221E",
+   "taxOwner1": "TESTOWNER 72DA1B",
+   "taxOwnerNa": "TESTOWNER C5F657",
+   "taxParcelI": "002-00-00-006",
+   "taxPrimary": "LR",
+   "taxTotFull": 18800,
+   "taxYearBui": "0",
+   "taxlocSt1": "TESTOWNER 6FB8EB"
+  },
+  {
+   "OBJECTID": 25,
+   "taxDeedBoo": null,
+   "taxLocCity": "JEFFERSON",
+   "taxLocStat": "SC",
+   "taxLocStre": "TESTOWNER 86EE9F",
+   "taxLocZip": "29718",
+   "taxMailSta": "SC",
+   "taxMaili2": "JEFFERSON",
+   "taxMaili3": "29718",
+   "taxMailing": "TESTOWNER 321429",
+   "taxOwner1": null,
+   "taxOwnerNa": "TESTOWNER 0A284C",
+   "taxParcelI": "002-00-00-007",
+   "taxPrimary": "LR",
+   "taxTotFull": 13500,
+   "taxYearBui": "0",
+   "taxlocSt1": "TESTOWNER 6FB8EB"
+  },
+  {
+   "OBJECTID": 26,
+   "taxDeedBoo": "IT-1333",
+   "taxLocCity": "JEFFERSON",
+   "taxLocStat": "SC",
+   "taxLocStre": "TESTOWNER 448EE1",
+   "taxLocZip": "29718",
+   "taxMailSta": "SC",
+   "taxMaili2": "JEFFERSON",
+   "taxMaili3": "29718",
+   "taxMailing": "TESTOWNER 0E0017",
+   "taxOwner1": "TESTOWNER FE393B",
+   "taxOwnerNa": "TESTOWNER ADCE50",
+   "taxParcelI": "002-00-00-008",
+   "taxPrimary": "EC",
+   "taxTotFull": 343900,
+   "taxYearBui": "0",
+   "taxlocSt1": "TESTOWNER 9DD3AB"
+  },
+  {
+   "OBJECTID": 27,
+   "taxDeedBoo": "5051-68",
+   "taxLocCity": "KERSHAW",
+   "taxLocStat": "SC",
+   "taxLocStre": "TESTOWNER 7598D7",
+   "taxLocZip": "29067",
+   "taxMailSta": "SC",
+   "taxMaili2": "KERSHAW",
+   "taxMaili3": "29067",
+   "taxMailing": "TESTOWNER 6CAD3A",
+   "taxOwner1": null,
+   "taxOwnerNa": "TESTOWNER 98CAFB",
+   "taxParcelI": "002-00-00-009",
+   "taxPrimary": "0LF",
+   "taxTotFull": 380900,
+   "taxYearBui": "0",
+   "taxlocSt1": "TESTOWNER 22B97C"
+  },
+  {
+   "OBJECTID": 28,
+   "taxDeedBoo": "580-125",
+   "taxLocCity": "JEFFERSON",
+   "taxLocStat": "SC",
+   "taxLocStre": "TESTOWNER 070840",
+   "taxLocZip": "29718",
+   "taxMailSta": "FL",
+   "taxMaili2": "GAINESVILLE",
+   "taxMaili3": "32605",
+   "taxMailing": "TESTOWNER EB98B9",
+   "taxOwner1": null,
+   "taxOwnerNa": "TESTOWNER 25C2B2",
+   "taxParcelI": "002-00-00-010",
+   "taxPrimary": "FM",
+   "taxTotFull": 272000,
+   "taxYearBui": "0",
+   "taxlocSt1": "TESTOWNER 6FB8EB"
+  },
+  {
+   "OBJECTID": 29,
+   "taxDeedBoo": null,
+   "taxLocCity": "JEFFERSON",
+   "taxLocStat": "SC",
+   "taxLocStre": "TESTOWNER BDB6A0",
+   "taxLocZip": "29718",
+   "taxMailSta": "SC",
+   "taxMaili2": "LANCASTER",
+   "taxMaili3": "29720",
+   "taxMailing": "TESTOWNER 339013",
+   "taxOwner1": null,
+   "taxOwnerNa": "TESTOWNER 9D4D99",
+   "taxParcelI": "002-00-00-011",
+   "taxPrimary": "RG",
+   "taxTotFull": 13000,
+   "taxYearBui": "0",
+   "taxlocSt1": "TESTOWNER 6FB8EB"
+  },
+  {
+   "OBJECTID": 30,
+   "taxDeedBoo": null,
+   "taxLocCity": "JEFFERSON",
+   "taxLocStat": "SC",
+   "taxLocStre": "TESTOWNER D8B9A6",
+   "taxLocZip": "29718",
+   "taxMailSta": "SC",
+   "taxMaili2": "JEFFERSON",
+   "taxMaili3": "29718",
+   "taxMailing": "TESTOWNER F485C4",
+   "taxOwner1": null,
+   "taxOwnerNa": "TESTOWNER 9D4D99",
+   "taxParcelI": "002-00-00-012",
+   "taxPrimary": "RG",
+   "taxTotFull": 83600,
+   "taxYearBui": "0",
+   "taxlocSt1": "TESTOWNER 6FB8EB"
+  },
+  {
+   "OBJECTID": 31,
+   "taxDeedBoo": "4962-7",
+   "taxLocCity": "JEFFERSON",
+   "taxLocStat": "SC",
+   "taxLocStre": "TESTOWNER 53E1B9",
+   "taxLocZip": "29718",
+   "taxMailSta": "SC",
+   "taxMaili2": "KERSHAW",
+   "taxMaili3": "29067",
+   "taxMailing": "TESTOWNER 3A7438",
+   "taxOwner1": "TESTOWNER 320783",
+   "taxOwnerNa": "TESTOWNER 90BDE4",
+   "taxParcelI": "002-00-00-013",
+   "taxPrimary": "LR",
+   "taxTotFull": 32600,
+   "taxYearBui": "0",
+   "taxlocSt1": "TESTOWNER 6FB8EB"
+  },
+  {
+   "OBJECTID": 32,
+   "taxDeedBoo": "3109-291",
+   "taxLocCity": "JEFFERSON",
+   "taxLocStat": "SC",
+   "taxLocStre": "TESTOWNER F4A9AE",
+   "taxLocZip": "29718",
+   "taxMailSta": "SC",
+   "taxMaili2": "KERSHAW",
+   "taxMaili3": "29067",
+   "taxMailing": "TESTOWNER A938CF",
+   "taxOwner1": null,
+   "taxOwnerNa": "TESTOWNER 02F45E",
+   "taxParcelI": "002-00-00-014",
+   "taxPrimary": "0LF",
+   "taxTotFull": 248495,
+   "taxYearBui": "0",
+   "taxlocSt1": "TESTOWNER 6FB8EB"
+  },
+  {
+   "OBJECTID": 33,
+   "taxDeedBoo": null,
+   "taxLocCity": "JEFFERSON",
+   "taxLocStat": "SC",
+   "taxLocStre": "TESTOWNER 8F072B",
+   "taxLocZip": "29718",
+   "taxMailSta": "SC",
+   "taxMaili2": "BETHUNE",
+   "taxMaili3": "29009",
+   "taxMailing": "TESTOWNER D6B39B",
+   "taxOwner1": null,
+   "taxOwnerNa": "TESTOWNER C38D6D INC",
+   "taxParcelI": "002-00-00-014A",
+   "taxPrimary": "EX",
+   "taxTotFull": 10000,
+   "taxYearBui": "0",
+   "taxlocSt1": "TESTOWNER 6FB8EB"
+  },
+  {
+   "OBJECTID": 34,
+   "taxDeedBoo": null,
+   "taxLocCity": "JEFFERSON",
+   "taxLocStat": "SC",
+   "taxLocStre": "TESTOWNER 1C1EA3",
+   "taxLocZip": "29718",
+   "taxMailSta": "SC",
+   "taxMaili2": "JEFFERSON",
+   "taxMaili3": "29718",
+   "taxMailing": "TESTOWNER F485C4",
+   "taxOwner1": "TESTOWNER 3A5AEA",
+   "taxOwnerNa": "TESTOWNER A5AF97",
+   "taxParcelI": "002-00-00-015",
+   "taxPrimary": "RG",
+   "taxTotFull": 38200,
+   "taxYearBui": "0",
+   "taxlocSt1": "TESTOWNER 6FB8EB"
+  },
+  {
+   "OBJECTID": 35,
+   "taxDeedBoo": null,
+   "taxLocCity": "JEFFERSON",
+   "taxLocStat": "SC",
+   "taxLocStre": "TESTOWNER 7DFA65",
+   "taxLocZip": "29718",
+   "taxMailSta": "SC",
+   "taxMaili2": "LANCASTER",
+   "taxMaili3": "29720",
+   "taxMailing": "TESTOWNER 339013",
+   "taxOwner1": null,
+   "taxOwnerNa": "TESTOWNER 8EEF69",
+   "taxParcelI": "002-00-00-016",
+   "taxPrimary": "0FR",
+   "taxTotFull": 65696,
+   "taxYearBui": "0",
+   "taxlocSt1": "TESTOWNER 6FB8EB"
+  },
+  {
+   "OBJECTID": 36,
+   "taxDeedBoo": "187-025",
+   "taxLocCity": "JEFFERSON",
+   "taxLocStat": "SC",
+   "taxLocStre": "TESTOWNER C95704",
+   "taxLocZip": "29718",
+   "taxMailSta": "SC",
+   "taxMaili2": "JEFFERSON",
+   "taxMaili3": "29718",
+   "taxMailing": "TESTOWNER 795E1C",
+   "taxOwner1": "TESTOWNER 19DB95",
+   "taxOwnerNa": "TESTOWNER A7485A",
+   "taxParcelI": "002-00-00-017",
+   "taxPrimary": "LR",
+   "taxTotFull": 20100,
+   "taxYearBui": "0",
+   "taxlocSt1": "TESTOWNER 6FB8EB"
+  },
+  {
+   "OBJECTID": 37,
+   "taxDeedBoo": "932-188",
+   "taxLocCity": "JEFFERSON",
+   "taxLocStat": "SC",
+   "taxLocStre": "TESTOWNER D158CA",
+   "taxLocZip": "29718",
+   "taxMailSta": "SC",
+   "taxMaili2": "JEFFERSON",
+   "taxMaili3": "29718",
+   "taxMailing": "TESTOWNER D90C03",
+   "taxOwner1": null,
+   "taxOwnerNa": "TESTOWNER 79BE9B",
+   "taxParcelI": "002-00-00-018",
+   "taxPrimary": "LR",
+   "taxTotFull": 25000,
+   "taxYearBui": "0",
+   "taxlocSt1": "TESTOWNER 6FB8EB"
+  },
+  {
+   "OBJECTID": 38,
+   "taxDeedBoo": "458-333",
+   "taxLocCity": "JEFFERSON",
+   "taxLocStat": "SC",
+   "taxLocStre": "TESTOWNER A3D93A",
+   "taxLocZip": "29718",
+   "taxMailSta": "SC",
+   "taxMaili2": "JEFFERSON",
+   "taxMaili3": "29718",
+   "taxMailing": "TESTOWNER 00D989",
+   "taxOwner1": "TESTOWNER 7B6019 INC",
+   "taxOwnerNa": "TESTOWNER 8F7D7F",
+   "taxParcelI": "002-00-00-019",
+   "taxPrimary": "EC",
+   "taxTotFull": 20000,
+   "taxYearBui": "0",
+   "taxlocSt1": "TESTOWNER 6FB8EB"
+  },
+  {
+   "OBJECTID": 39,
+   "taxDeedBoo": "3969-135",
+   "taxLocCity": "JEFFERSON",
+   "taxLocStat": "SC",
+   "taxLocStre": "TESTOWNER 4C1C7B",
+   "taxLocZip": "29718",
+   "taxMailSta": "SC",
+   "taxMaili2": "JEFFERSON",
+   "taxMaili3": "29718",
+   "taxMailing": "TESTOWNER 98D8B0",
+   "taxOwner1": "TESTOWNER 88EB0B",
+   "taxOwnerNa": "TESTOWNER AD8767",
+   "taxParcelI": "002-00-00-020",
+   "taxPrimary": "LR",
+   "taxTotFull": 13800,
+   "taxYearBui": "0",
+   "taxlocSt1": "TESTOWNER 6FB8EB"
+  },
+  {
+   "OBJECTID": 40,
+   "taxDeedBoo": "569-92",
+   "taxLocCity": "JEFFERSON",
+   "taxLocStat": "SC",
+   "taxLocStre": "TESTOWNER E0611B",
+   "taxLocZip": "29718",
+   "taxMailSta": "SC",
+   "taxMaili2": "JEFFERSON",
+   "taxMaili3": "29718",
+   "taxMailing": "TESTOWNER F7FA7C",
+   "taxOwner1": null,
+   "taxOwnerNa": "TESTOWNER 0A6701",
+   "taxParcelI": "002-00-00-021",
+   "taxPrimary": "FM",
+   "taxTotFull": 112000,
+   "taxYearBui": "0",
+   "taxlocSt1": "TESTOWNER 6FB8EB"
+  },
+  {
+   "OBJECTID": 41,
+   "taxDeedBoo": "569-95",
+   "taxLocCity": "JEFFERSON",
+   "taxLocStat": "SC",
+   "taxLocStre": "TESTOWNER E0611B",
+   "taxLocZip": "29718",
+   "taxMailSta": "SC",
+   "taxMaili2": "JEFFERSON",
+   "taxMaili3": "29718",
+   "taxMailing": "TESTOWNER F7FA7C",
+   "taxOwner1": "TESTOWNER ADDCCE",
+   "taxOwnerNa": "TESTOWNER 99B25E",
+   "taxParcelI": "002-00-00-022",
+   "taxPrimary": "FM",
+   "taxTotFull": 152008,
+   "taxYearBui": "0",
+   "taxlocSt1": "TESTOWNER 6FB8EB"
+  },
+  {
+   "OBJECTID": 42,
+   "taxDeedBoo": "843-211",
+   "taxLocCity": "JEFFERSON",
+   "taxLocStat": "SC",
+   "taxLocStre": "TESTOWNER 124CA1",
+   "taxLocZip": "29718",
+   "taxMailSta": "SC",
+   "taxMaili2": "JEFFERSON",
+   "taxMaili3": "29718",
+   "taxMailing": "TESTOWNER CCE12C",
+   "taxOwner1": "TESTOWNER 7B6019 INC",
+   "taxOwnerNa": "TESTOWNER 6B7C12",
+   "taxParcelI": "002-00-00-023",
+   "taxPrimary": "EC",
+   "taxTotFull": 14700,
+   "taxYearBui": "0",
+   "taxlocSt1": "TESTOWNER 9DD3AB"
+  },
+  {
+   "OBJECTID": 43,
+   "taxDeedBoo": "2750-73",
+   "taxLocCity": "JEFFERSON",
+   "taxLocStat": "SC",
+   "taxLocStre": "TESTOWNER 8E6BD3",
+   "taxLocZip": "29718",
+   "taxMailSta": "SC",
+   "taxMaili2": "HEATH SPRINGS",
+   "taxMaili3": "29058",
+   "taxMailing": "TESTOWNER C880D6",
+   "taxOwner1": null,
+   "taxOwnerNa": "TESTOWNER ECF81E",
+   "taxParcelI": "003-00-00-001",
+   "taxPrimary": "FM",
+   "taxTotFull": 214400,
+   "taxYearBui": "0",
+   "taxlocSt1": "TESTOWNER F3DED6"
+  }
+ ],
+ "layer": "https://services9.arcgis.com/RvqSyw3diI7dTKo5/arcgis/rest/services/Fairfield_Kershaw_Richland_Map_WFL1/FeatureServer/7",
+ "shapes": [
+  {
+   "centroid": [
+    -80.4390563,
+    34.598836
+   ]
+  },
+  {
+   "centroid": [
+    -80.4438772,
+    34.6007728
+   ]
+  },
+  {
+   "centroid": [
+    -80.4418683,
+    34.6007983
+   ]
+  },
+  {
+   "centroid": [
+    -80.4409115,
+    34.5985183
+   ]
+  },
+  {
+   "centroid": [
+    -80.4382653,
+    34.5989018
+   ]
+  },
+  {
+   "centroid": [
+    -80.4378222,
+    34.5983698
+   ]
+  },
+  {
+   "centroid": [
+    -80.4370384,
+    34.5983368
+   ]
+  },
+  {
+   "centroid": [
+    -80.4351194,
+    34.5956018
+   ]
+  },
+  {
+   "centroid": [
+    -80.4504114,
+    34.5973225
+   ]
+  },
+  {
+   "centroid": [
+    -80.4459965,
+    34.5966701
+   ]
+  },
+  {
+   "centroid": [
+    -80.4416206,
+    34.598818
+   ]
+  },
+  {
+   "centroid": [
+    -80.4400198,
+    34.5963578
+   ]
+  },
+  {
+   "centroid": [
+    -80.4353163,
+    34.5970715
+   ]
+  },
+  {
+   "centroid": [
+    -80.4338055,
+    34.5970413
+   ]
+  },
+  {
+   "centroid": [
+    -80.4351915,
+    34.596512
+   ]
+  },
+  {
+   "centroid": [
+    -80.4371622,
+    34.5965668
+   ]
+  },
+  {
+   "centroid": [
+    -80.4385628,
+    34.5951686
+   ]
+  },
+  {
+   "centroid": [
+    -80.4341512,
+    34.598347
+   ]
+  },
+  {
+   "centroid": [
+    -80.4340641,
+    34.5996363
+   ]
+  },
+  {
+   "centroid": [
+    -80.4361342,
+    34.5955875
+   ]
+  },
+  {
+   "centroid": [
+    -80.4363959,
+    34.5963438
+   ]
+  },
+  {
+   "centroid": [
+    -80.4361132,
+    34.6017669
+   ]
+  },
+  {
+   "centroid": [
+    -80.4381072,
+    34.5998975
+   ]
+  },
+  {
+   "centroid": [
+    -80.4362972,
+    34.5946701
+   ]
+  },
+  {
+   "centroid": [
+    -80.4091358,
+    34.612104
+   ]
+  }
+ ],
+ "where": "(taxParcelI IS NOT NULL AND taxParcelI <> '' AND taxOwnerNa > ' ') AND (1=1)"
+}

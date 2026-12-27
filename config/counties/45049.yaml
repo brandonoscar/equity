@@ -1,0 +1,42 @@
+source_id: sc.hampton.parcels
+state: SC
+# Hampton County (SC) Assessor tax parcels, the county GIS org's bi-weekly upload from its
+# parcel system (item 'AGOL_gdb', owner hamptoncountyscgis, 'Bi-weekly upload of Tax Parcels,
+# Address Points, Parcel Lines and Road Centerlines from GIS-PAM. Last Updated 2026-11-26';
+# layer TaxParcel, 15,985 rows on 2026-12-22, Curr_Next 'C' (current year) on 15,015, Name1
+# on 15,020): owner, mailing address, E-911 site address, market and assessed values, deed
+# book-page and an owner-occupied flag.
+# The filter keeps current-year rows ('C'); it drops 965 shapes with no record (no TMS, no
+# owner) and 5 next-year ('N') rows. (The older 'Parcels_Published_view' item has the same
+# columns but its data was last edited 2022-09-15, so it is not used.)
+# Address2 is 'CITY ST' with ZIP_Code (ZIP or ZIP+4) in its own column; joined they read
+# 'CITY ST 29916-3016' on 13,622 rows; the rest (state written 'N C', foreign addresses)
+# give no city or ZIP. Name2 (second owner or 'C/O ...' line) is not mapped.
+layer_url: https://services8.arcgis.com/6eabNhFouHU5vuYk/arcgis/rest/services/AGOL_gdb/FeatureServer/1
+filter: "Curr_Next = 'C'"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "049"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: TMS         # tax map number '130-00-00-027.'
+  owner1: Name1
+  mail_line1: Address1
+  mail_city_state_zip: {join: [Address2, ZIP_Code]}
+  situs_line1: {join: [Street_Number_E911, Street_Name_E911]}   # filled on 10,922 rows; no site city or ZIP
+  situs_state: {const: SC}
+  total_value: Tot_Market_Appr     # '6,600'
+  assessed_value: Tot_Assesd_Value
+  homestead: {present: Owner_Occupied}   # 'Y' on 4,771 rows, blank on the rest (unknown, not no)
+  deed_book: Deed_Book
+  deed_page: Deed_Page
+  land_use_code: Class1
+value_basis: "Tot_Market_Appr = the Assessor's total market (appraised) value; Tot_Assesd_Value = assessed value (South Carolina assesses at 4% of market for an owner-occupied legal residence, 6% for other real property; e.g. 6,600 -> 400). Land_Value, AppVLandValue and MarketValue are empty on sampled rows and are not mapped. The layer has no roll-year field (Curr_Next 'C' marks the current year without naming it), so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not a guessed roll year. Owner_Occupied 'Y' is mapped as homestead (the 4% owner-occupied class); Hmstd_Code ('H' on 2,209 rows, 'N' on 96; no code table published) is not mapped. Deed_Book / Deed_Page give the last deed's book and page; Instrmnt_Dt (YYYYMMDD instrument date, not stated to be the recording date) and Consideration are not mapped, so no instrument is written. Plat book/page, Class2-5 and the exemption columns are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=99871365fa1b4937976260a6db7c7209
+  summary: "Hampton County (SC) GIS ArcGIS Online organization (owner hamptoncountyscgis), public hosted feature service, no login, token or fee. Item licenseInfo and accessInformation empty; no licence, use constraint, copyright or disclaimer on the item, service or layer, and none on the org's other public items (parcel web map and app, base data, timber/soils), read 2026-12-22. No resale, redistribution, commercial-use, consent or mailing-list clause found. services8.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

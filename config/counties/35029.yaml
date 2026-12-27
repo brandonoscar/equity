@@ -1,0 +1,36 @@
+source_id: nm.luna.parcels
+state: NM
+# Luna County (Deming) 'LandParcels' hosted feature service (ArcGIS Online org 'Luna County, New
+# Mexico', item owner gis@lunacountynm.us, snippet '9/25/2026 parcels'), layer 0 (115,370 rows for
+# 115,222 UPCs on 2026-12-18, GONAM filled on 115,306, item updated 2026-11-19): parcel polygons
+# joined to the Assessor's roll: owner name, mailing address, situs (filled on 10,839 rows), land /
+# improvement / full and taxable values with their tax year.
+# GOCON (care-of line) is not mapped. A UPC with several rows uses the lowest FID row.
+layer_url: https://services2.arcgis.com/K9P1N7Y1EilGjehZ/arcgis/rest/services/LandParcels/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "029"}
+fields:
+  parcel_id: upc         # the 13-digit uniform parcel code
+  owner1: GONAM
+  mail_line1: GOAD1
+  mail_line2: GOAD2
+  mail_city: GOCIT
+  mail_state: GOST
+  mail_zip: GOZP5
+  situs_line1: [GANUM, GADIR, GSTNAM]
+  situs_state: {const: NM}
+  land_value: GTVALL
+  bldg_value: GTVALI
+  total_value: GTFULL
+  assessed_value: GTTXBL
+  tax_year: GTYRC        # 2025 on 114,864 rows, 2026 on 123, 0 on 383 (no assessment written)
+value_basis: "GTVALL / GTVALI = Assessor land and improvement full value, GTFULL = total full value (New Mexico full value; GTVALL + GTVALI = GTFULL on sampled rows); GTTXBL = taxable value (one third of full value, NMSA 7-37-3). The other class columns, exemptions and net taxable value are not mapped. GTYRC = the tax year of the values, read per row. GPBK / GPPG (last deed book and page) are blank on sampled rows and are not mapped; no deed date."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=f56ed981ed71418fbccbb67214cd020f
+  summary: "Luna County, NM ArcGIS Online organization (org name 'Luna County, New Mexico', item owner gis@lunacountynm.us), public hosted feature service 'LandParcels'; no login, token or fee. The item has no description, licenseInfo or accessInformation (read 2026-12-18), so no use restriction was found. services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

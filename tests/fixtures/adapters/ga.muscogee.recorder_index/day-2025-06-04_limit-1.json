@@ -1,0 +1,816 @@
+{
+ "day": "2025-06-04",
+ "limited": true,
+ "listed": 81,
+ "pages": 1,
+ "rows": [
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 6DA0F4"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER CA7196 LLC"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "TEST TOWNSHIP 1-1-1"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/04/2025 07:35:00 AM"
+     ]
+    }
+   },
+   "desc": "RELEASE",
+   "docid": "DOC755S642",
+   "grantee_raw": "TESTOWNER 6DA0F4",
+   "grantor_raw": "TESTOWNER CA7196 LLC",
+   "number": "20250009546",
+   "related_book_pages": [
+    [
+     "8420",
+     "14"
+    ]
+   ],
+   "related_numbers": "B: 8420 P: 14",
+   "split_ambiguous": false,
+   "stamp": "06/04/2025 07:35:00 AM",
+   "volref": "V: 14689 P: 320"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 2CFE19"
+     ]
+    },
+    "Grantor": {
+     "count": 3,
+     "values": [
+      "TESTOWNER C25E8A",
+      "TESTOWNER D0FCF9",
+      "TESTOWNER 58949E"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "TEST TOWNSHIP 1-1-1"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/04/2025 08:03:00 AM"
+     ]
+    }
+   },
+   "desc": "SECURITY DEED",
+   "docid": "DOC755S643",
+   "grantee_raw": "TESTOWNER 2CFE19",
+   "grantor_raw": "TESTOWNER C25E8A, TESTOWNER D0FCF9, TESTOWNER 58949E",
+   "number": "20250009550",
+   "related_book_pages": [],
+   "related_numbers": null,
+   "split_ambiguous": false,
+   "stamp": "06/04/2025 08:03:00 AM",
+   "volref": "V: 14689 P: 337"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER D46117"
+     ]
+    },
+    "Grantor": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 794F87 INC",
+      "TESTOWNER C7CF59",
+      "TESTOWNER 805F6C"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/04/2025 08:30:00 AM"
+     ]
+    }
+   },
+   "desc": "CANCELLATION OF SECURITY DEED",
+   "docid": "DOC755S644",
+   "grantee_raw": "TESTOWNER D46117",
+   "grantor_raw": "TESTOWNER 794F87 INC, TESTOWNER C7CF59, TESTOWNER 805F6C",
+   "number": "20250009552",
+   "related_book_pages": [
+    [
+     "14100",
+     "134"
+    ]
+   ],
+   "related_numbers": "B: 14100 P: 134",
+   "split_ambiguous": false,
+   "stamp": "06/04/2025 08:30:00 AM",
+   "volref": "V: 14689 P: 351"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 5,
+     "values": [
+      "TESTOWNER B451FF",
+      "TESTOWNER 185AD3",
+      "TESTOWNER 6329E3",
+      "TESTOWNER F18969",
+      "TESTOWNER BCA412"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 83C7B1"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "TEST TOWNSHIP 1-1-1"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/04/2025 09:35:00 AM"
+     ]
+    }
+   },
+   "desc": "COURT ORDER",
+   "docid": "DOC755S650",
+   "grantee_raw": "TESTOWNER B451FF, TESTOWNER 185AD3, TESTOWNER 6329E3, TESTOWNER F18969, TESTOWNER BCA412",
+   "grantor_raw": "TESTOWNER 83C7B1",
+   "number": "20250009555",
+   "related_book_pages": [],
+   "related_numbers": null,
+   "split_ambiguous": false,
+   "stamp": "06/04/2025 09:35:00 AM",
+   "volref": "V: 14689 P: 354"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 88D824 LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 3DD7F2 LLC"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "TEST TOWNSHIP 1-1-1"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/04/2025 09:50:00 AM"
+     ]
+    }
+   },
+   "desc": "WARRANTY DEED",
+   "docid": "DOC755S651",
+   "grantee_raw": "TESTOWNER 88D824 LLC",
+   "grantor_raw": "TESTOWNER 3DD7F2 LLC",
+   "number": "20250009556",
+   "related_book_pages": [],
+   "related_numbers": null,
+   "split_ambiguous": false,
+   "stamp": "06/04/2025 09:50:00 AM",
+   "volref": "V: 14689 P: 357"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 208CAD LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 208CAD LLC"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/04/2025 09:58:00 AM"
+     ]
+    }
+   },
+   "desc": "AFFIDAVIT",
+   "docid": "DOC755S652",
+   "grantee_raw": "TESTOWNER 208CAD LLC",
+   "grantor_raw": "TESTOWNER 208CAD LLC",
+   "number": "20250009557",
+   "related_book_pages": [
+    [
+     "14688",
+     "5"
+    ],
+    [
+     "14688",
+     "14"
+    ]
+   ],
+   "related_numbers": "B: 14688 P: 5, B: 14688 P: 14",
+   "split_ambiguous": false,
+   "stamp": "06/04/2025 09:58:00 AM",
+   "volref": "V: 14689 P: 360"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER CC9884 CORP"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 667560"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/04/2025 09:58:43 AM"
+     ]
+    }
+   },
+   "desc": "UCC 3 AMENDMENT",
+   "docid": "DOC754S119",
+   "grantee_raw": "TESTOWNER CC9884 CORP",
+   "grantor_raw": "TESTOWNER 667560",
+   "number": "1062025001140",
+   "related_book_pages": [],
+   "related_numbers": null,
+   "split_ambiguous": false,
+   "stamp": "06/04/2025 09:58:43 AM",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER CC9884 CORP"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER BA5802"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/04/2025 09:59:25 AM"
+     ]
+    }
+   },
+   "desc": "UCC 1 INITIAL FILING",
+   "docid": "DOC754S120",
+   "grantee_raw": "TESTOWNER CC9884 CORP",
+   "grantor_raw": "TESTOWNER BA5802",
+   "number": "1062025001141",
+   "related_book_pages": [],
+   "related_numbers": null,
+   "split_ambiguous": false,
+   "stamp": "06/04/2025 09:59:25 AM",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 49BD25"
+     ]
+    },
+    "Grantor": {
+     "count": 4,
+     "values": [
+      "TESTOWNER 794F87 INC",
+      "TESTOWNER 6C9C6F LLC",
+      "TESTOWNER 974DF9",
+      "TESTOWNER 7A1695"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/04/2025 10:01:00 AM"
+     ]
+    }
+   },
+   "desc": "ASSIGNMENT",
+   "docid": "DOC755S653",
+   "grantee_raw": "TESTOWNER 49BD25",
+   "grantor_raw": "TESTOWNER 794F87 INC, TESTOWNER 6C9C6F LLC, TESTOWNER 974DF9, TESTOWNER 7A1695",
+   "number": "20250009558",
+   "related_book_pages": [
+    [
+     "12519",
+     "240"
+    ]
+   ],
+   "related_numbers": "B: 12519 P: 240",
+   "split_ambiguous": false,
+   "stamp": "06/04/2025 10:01:00 AM",
+   "volref": "V: 14689 P: 361"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 70F58C LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 6D2B7D"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/04/2025 10:01:04 AM"
+     ]
+    }
+   },
+   "desc": "UCC 3 CANCELLATION",
+   "docid": "DOC754S121",
+   "grantee_raw": "TESTOWNER 70F58C LLC",
+   "grantor_raw": "TESTOWNER 6D2B7D",
+   "number": "1062025001142",
+   "related_book_pages": [],
+   "related_numbers": null,
+   "split_ambiguous": true,
+   "stamp": "06/04/2025 10:01:04 AM",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 4DF4FA"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 4DF4FA"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/04/2025 10:43:15 AM"
+     ]
+    }
+   },
+   "desc": "CERTIFICATION",
+   "docid": "DOC754S127",
+   "grantee_raw": "TESTOWNER 4DF4FA",
+   "grantor_raw": "TESTOWNER 4DF4FA",
+   "number": "20250009563",
+   "related_book_pages": [],
+   "related_numbers": null,
+   "split_ambiguous": false,
+   "stamp": "06/04/2025 10:43:15 AM",
+   "volref": "V: 14689 P: 369"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 88CCD0"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER BFFBAB"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "TEST TOWNSHIP 1-1-1"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/04/2025 10:43:15 AM"
+     ]
+    }
+   },
+   "desc": "DEED - FROM ESTATE",
+   "docid": "DOC754S125",
+   "grantee_raw": "TESTOWNER 88CCD0",
+   "grantor_raw": "TESTOWNER BFFBAB",
+   "number": "20250009561",
+   "related_book_pages": [],
+   "related_numbers": null,
+   "split_ambiguous": false,
+   "stamp": "06/04/2025 10:43:15 AM",
+   "volref": "V: 14689 P: 365"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 488DE7 NA"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 7E8A9B"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/04/2025 10:55:41 AM"
+     ]
+    }
+   },
+   "desc": "FI FA",
+   "docid": "DOC754S128",
+   "grantee_raw": "TESTOWNER 488DE7 NA",
+   "grantor_raw": "TESTOWNER 7E8A9B",
+   "number": "20250009564",
+   "related_book_pages": [],
+   "related_numbers": null,
+   "split_ambiguous": false,
+   "stamp": "06/04/2025 10:55:41 AM",
+   "volref": "V: 926 P: 222"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 85CD82",
+      "TESTOWNER 81ECEA",
+      "TESTOWNER 9023D8"
+     ]
+    },
+    "Grantor": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 85CD82",
+      "TESTOWNER 81ECEA",
+      "TESTOWNER 9023D8"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "TEST TOWNSHIP 1-1-1"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/04/2025 11:12:00 AM"
+     ]
+    }
+   },
+   "desc": "LIS PENDENS",
+   "docid": "DOC755S658",
+   "grantee_raw": "TESTOWNER 85CD82, TESTOWNER 81ECEA, TESTOWNER 9023D8",
+   "grantor_raw": "TESTOWNER 85CD82, TESTOWNER 81ECEA, TESTOWNER 9023D8",
+   "number": "20250009565",
+   "related_book_pages": [
+    [
+     "13734",
+     "281"
+    ],
+    [
+     "13734",
+     "283"
+    ],
+    [
+     "14374",
+     "243"
+    ]
+   ],
+   "related_numbers": "B: 13734 P: 281, B: 13734 P: 283, B: 14374 P: 243",
+   "split_ambiguous": false,
+   "stamp": "06/04/2025 11:12:00 AM",
+   "volref": "V: 926 P: 223"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 38FC5A"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 0B9357"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/04/2025 11:40:00 AM"
+     ]
+    }
+   },
+   "desc": "CANCELLATION OF LIEN",
+   "docid": "DOC755S660",
+   "grantee_raw": "TESTOWNER 38FC5A",
+   "grantor_raw": "TESTOWNER 0B9357",
+   "number": "20250009567",
+   "related_book_pages": [
+    [
+     "883",
+     "27"
+    ]
+   ],
+   "related_numbers": "B: 883 P: 27",
+   "split_ambiguous": false,
+   "stamp": "06/04/2025 11:40:00 AM",
+   "volref": "V: 926 P: 227"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 09E6B3"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER E99E8E"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "TEST TOWNSHIP 1-1-1"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/04/2025 12:08:00 PM"
+     ]
+    }
+   },
+   "desc": "QUIT CLAIM DEED",
+   "docid": "DOC755S663",
+   "grantee_raw": "TESTOWNER 09E6B3",
+   "grantor_raw": "TESTOWNER E99E8E",
+   "number": "20250009570",
+   "related_book_pages": [],
+   "related_numbers": null,
+   "split_ambiguous": false,
+   "stamp": "06/04/2025 12:08:00 PM",
+   "volref": "V: 14689 P: 374"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 6F2286 LLC",
+      "TESTOWNER 133D60"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER E94C45"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "TEST TOWNSHIP 1-1-1"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/04/2025 12:12:00 PM"
+     ]
+    }
+   },
+   "desc": "UCC 2 INITIAL FILING",
+   "docid": "DOC755S664",
+   "grantee_raw": "TESTOWNER 6F2286 LLC, TESTOWNER 133D60",
+   "grantor_raw": "TESTOWNER E94C45",
+   "number": "20250009571",
+   "related_book_pages": [],
+   "related_numbers": null,
+   "split_ambiguous": true,
+   "stamp": "06/04/2025 12:12:00 PM",
+   "volref": "V: 14689 P: 377"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 593D88",
+      "TESTOWNER 1D409F"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER C66916",
+      "TESTOWNER 499136"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "TEST TOWNSHIP 1-1-1"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/04/2025 12:17:00 PM"
+     ]
+    }
+   },
+   "desc": "QUIT CLAIM DEED (RERECORD / CORRECTION)",
+   "docid": "DOC755S666",
+   "grantee_raw": "TESTOWNER 593D88, TESTOWNER 1D409F",
+   "grantor_raw": "TESTOWNER C66916, TESTOWNER 499136",
+   "number": "20250009573",
+   "related_book_pages": [
+    [
+     "12420",
+     "177"
+    ]
+   ],
+   "related_numbers": "B: 12420 P: 177",
+   "split_ambiguous": false,
+   "stamp": "06/04/2025 12:17:00 PM",
+   "volref": "V: 14689 P: 382"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER A9CA60"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 1E23DF LLC"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "TEST TOWNSHIP 1-1-1"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/04/2025 01:34:00 PM"
+     ]
+    }
+   },
+   "desc": "ASSIGNMENT OF RENTS AND LEASES",
+   "docid": "DOC755S683",
+   "grantee_raw": "TESTOWNER A9CA60",
+   "grantor_raw": "TESTOWNER 1E23DF LLC",
+   "number": "20250009585",
+   "related_book_pages": [],
+   "related_numbers": null,
+   "split_ambiguous": false,
+   "stamp": "06/04/2025 01:34:00 PM",
+   "volref": "V: 14689 P: 477"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 55427B"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 4BB4B9"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "TEST TOWNSHIP 1-1-1"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/04/2025 05:05:00 PM"
+     ]
+    }
+   },
+   "desc": "POWER OF ATTORNEY",
+   "docid": "DOC755S716",
+   "grantee_raw": "TESTOWNER 55427B",
+   "grantor_raw": "TESTOWNER 4BB4B9",
+   "number": "20250009619",
+   "related_book_pages": [],
+   "related_numbers": null,
+   "split_ambiguous": false,
+   "stamp": "06/04/2025 05:05:00 PM",
+   "volref": "V: 14690 P: 81"
+  }
+ ],
+ "total": 81
+}

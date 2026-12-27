@@ -1,0 +1,26 @@
+{
+ "rows": [
+  {
+   "dated": "2026-07-13",
+   "owner": "TESTOWNER F4F349 LLC",
+   "parcel_number": "070119051603028000200",
+   "situs": "TESTOWNER 30EE46",
+   "total": "6474.08"
+  },
+  {
+   "dated": "2026-07-13",
+   "owner": "TESTOWNER F4F349 LLC",
+   "parcel_number": "076419052104025000600",
+   "situs": "TESTOWNER A48E31",
+   "total": "12,719.77"
+  },
+  {
+   "dated": "2026-07-13",
+   "owner": "TESTOWNER 0755B2",
+   "parcel_number": "070119-0521-04007-000500",
+   "situs": "TESTOWNER C62DE9",
+   "total": "712.86"
+  }
+ ],
+ "url": "https://irp.cdn-website.com/830d7b71/files/uploaded/2026+TAX+SALE+LIST+-+Updated+8-17-26.pdf"
+}

@@ -1,0 +1,508 @@
+{
+ "attributes": [
+  {
+   "Address": "8655 TEST ST",
+   "City": "ALMONT",
+   "Class": "102",
+   "FID": 1,
+   "OAddress": "6957 TEST ST",
+   "OCity": "ALMONT",
+   "OState": "MI",
+   "OZip": "48003-8446",
+   "Owner": "TESTOWNER 26024D",
+   "PID": "001-016-014-02",
+   "State": "MI",
+   "Zip": "48003"
+  },
+  {
+   "Address": "2524 TEST ST",
+   "City": "ALMONT",
+   "Class": "401",
+   "FID": 2,
+   "OAddress": "8532 TEST ST",
+   "OCity": "ALMONT",
+   "OState": "MI",
+   "OZip": "48003-9752",
+   "Owner": "TESTOWNER C85647",
+   "PID": "001-019-042-00",
+   "State": "MI",
+   "Zip": "48003"
+  },
+  {
+   "Address": "3055 TEST ST",
+   "City": "ALMONT",
+   "Class": "401",
+   "FID": 3,
+   "OAddress": "3891 TEST ST",
+   "OCity": "ALMONT",
+   "OState": "MI",
+   "OZip": "48003-8738",
+   "Owner": "TESTOWNER 025AAB",
+   "PID": "041-670-014-00",
+   "State": "MI",
+   "Zip": "48003"
+  },
+  {
+   "Address": "4175 TEST ST",
+   "City": "ALMONT",
+   "Class": "401",
+   "FID": 4,
+   "OAddress": "6211 TEST ST",
+   "OCity": "ALMONT",
+   "OState": "MI",
+   "OZip": "48003-9763",
+   "Owner": "TESTOWNER 3D5A03",
+   "PID": "001-019-043-50",
+   "State": "MI",
+   "Zip": "48003"
+  },
+  {
+   "Address": "6155 TEST ST",
+   "City": "ALMONT",
+   "Class": "401",
+   "FID": 5,
+   "OAddress": "2675 TEST ST",
+   "OCity": "ALMONT",
+   "OState": "MI",
+   "OZip": "48003-8711",
+   "Owner": "TESTOWNER 4C6DD5",
+   "PID": "041-660-001-00",
+   "State": "MI",
+   "Zip": "48003"
+  },
+  {
+   "Address": "2476 TEST ST",
+   "City": "ALMONT",
+   "Class": "602",
+   "FID": 6,
+   "OAddress": "8197 TEST ST",
+   "OCity": "LAPEER",
+   "OState": "MI",
+   "OZip": "48446-0310",
+   "Owner": "TESTOWNER 9739EA",
+   "PID": "001-016-013-02",
+   "State": "MI",
+   "Zip": "48003"
+  },
+  {
+   "Address": "2481 TEST ST",
+   "City": "ALMONT",
+   "Class": "402",
+   "FID": 7,
+   "OAddress": "4305 TEST ST",
+   "OCity": "MACOMB",
+   "OState": "MI",
+   "OZip": "48044-1898",
+   "Owner": "TESTOWNER FEE91E",
+   "PID": "001-019-043-40",
+   "State": "MI",
+   "Zip": "48003"
+  },
+  {
+   "Address": "258 TEST ST",
+   "City": "ALMONT",
+   "Class": "401",
+   "FID": 8,
+   "OAddress": "8045 TEST ST",
+   "OCity": "ALMONT",
+   "OState": "MI",
+   "OZip": "48003-8348",
+   "Owner": "TESTOWNER 0587E9",
+   "PID": "001-016-017-30",
+   "State": "MI",
+   "Zip": "48003"
+  },
+  {
+   "Address": "2203 TEST ST",
+   "City": "ALMONT",
+   "Class": "401",
+   "FID": 9,
+   "OAddress": "3014 TEST ST",
+   "OCity": "ALMONT",
+   "OState": "MI",
+   "OZip": "48003-8711",
+   "Owner": "TESTOWNER 7CCF78",
+   "PID": "041-660-002-00",
+   "State": "MI",
+   "Zip": "48003"
+  },
+  {
+   "Address": "344 TEST ST",
+   "City": "ALMONT",
+   "Class": "402",
+   "FID": 10,
+   "OAddress": "6282 TEST ST",
+   "OCity": "MACOMB",
+   "OState": "MI",
+   "OZip": "48044-2878",
+   "Owner": "TESTOWNER B9D7F0",
+   "PID": "001-019-043-30",
+   "State": "MI",
+   "Zip": "48003"
+  },
+  {
+   "Address": "6044 TEST ST",
+   "City": "ALMONT",
+   "Class": "101",
+   "FID": 11,
+   "OAddress": "6957 TEST ST",
+   "OCity": "ALMONT",
+   "OState": "MI",
+   "OZip": "48003-8446",
+   "Owner": "TESTOWNER 0277D5",
+   "PID": "001-016-020-00",
+   "State": "MI",
+   "Zip": "48003"
+  },
+  {
+   "Address": "5522 TEST ST",
+   "City": "ALMONT",
+   "Class": "401",
+   "FID": 12,
+   "OAddress": "3348 TEST ST",
+   "OCity": "ALMONT",
+   "OState": "MI",
+   "OZip": "48003-8711",
+   "Owner": "TESTOWNER 2FCD17",
+   "PID": "041-660-003-00",
+   "State": "MI",
+   "Zip": "48003"
+  },
+  {
+   "Address": "344 TEST ST",
+   "City": "ALMONT",
+   "Class": "402",
+   "FID": 13,
+   "OAddress": "7675 TEST ST",
+   "OCity": "ALMONT",
+   "OState": "MI",
+   "OZip": "48003",
+   "Owner": "TESTOWNER 875122",
+   "PID": "001-019-043-20",
+   "State": "MI",
+   "Zip": "48003"
+  },
+  {
+   "Address": "1064 TEST ST",
+   "City": "ALMONT",
+   "Class": "401",
+   "FID": 14,
+   "OAddress": "8761 TEST ST",
+   "OCity": "ALMONT",
+   "OState": "MI",
+   "OZip": "48003-8547",
+   "Owner": "TESTOWNER 524E0C",
+   "PID": "001-016-019-00",
+   "State": "MI",
+   "Zip": "48003"
+  },
+  {
+   "Address": "5077 TEST ST",
+   "City": "ALMONT",
+   "Class": "401",
+   "FID": 15,
+   "OAddress": "4337 TEST ST",
+   "OCity": "ALMONT",
+   "OState": "MI",
+   "OZip": "48003-8711",
+   "Owner": "TESTOWNER C6165B",
+   "PID": "041-660-004-00",
+   "State": "MI",
+   "Zip": "48003"
+  },
+  {
+   "Address": "1043 TEST ST",
+   "City": "ALMONT",
+   "Class": "401",
+   "FID": 16,
+   "OAddress": "1509 TEST ST",
+   "OCity": "ALMONT",
+   "OState": "MI",
+   "OZip": "48003",
+   "Owner": "TESTOWNER 209691",
+   "PID": "001-019-043-10",
+   "State": "MI",
+   "Zip": "48003"
+  },
+  {
+   "Address": "4987 TEST ST",
+   "City": "ALMONT",
+   "Class": "101",
+   "FID": 17,
+   "OAddress": "8339 TEST ST",
+   "OCity": "ALMONT",
+   "OState": "MI",
+   "OZip": "48003-9637",
+   "Owner": "TESTOWNER 97C6A7",
+   "PID": "001-036-027-00",
+   "State": "MI",
+   "Zip": "48003"
+  },
+  {
+   "Address": "892 TEST ST",
+   "City": "ALMONT",
+   "Class": "102",
+   "FID": 18,
+   "OAddress": "6957 TEST ST",
+   "OCity": "ALMONT",
+   "OState": "MI",
+   "OZip": "48003-8446",
+   "Owner": "TESTOWNER 0277D5",
+   "PID": "001-016-021-00",
+   "State": "MI",
+   "Zip": "48003"
+  },
+  {
+   "Address": "6972 TEST ST",
+   "City": "ALMONT",
+   "Class": "201",
+   "FID": 19,
+   "OAddress": "4949 TEST ST",
+   "OCity": "FENTON",
+   "OState": "MI",
+   "OZip": "48430-1619",
+   "Owner": "TESTOWNER 5701F8",
+   "PID": "001-016-002-00",
+   "State": "MI",
+   "Zip": "48003"
+  },
+  {
+   "Address": "1957 TEST ST",
+   "City": "ALMONT",
+   "Class": "201",
+   "FID": 20,
+   "OAddress": "5252 TEST ST",
+   "OCity": "ALMONT",
+   "OState": "MI",
+   "OZip": "48003-8764",
+   "Owner": "TESTOWNER C76B4E",
+   "PID": "001-016-002-20",
+   "State": "MI",
+   "Zip": "48003"
+  },
+  {
+   "Address": "5596 TEST ST",
+   "City": "ALMONT",
+   "Class": "602",
+   "FID": 21,
+   "OAddress": "2523 TEST ST",
+   "OCity": "METAMORA",
+   "OState": "MI",
+   "OZip": "48455-",
+   "Owner": "TESTOWNER C03B1D",
+   "PID": "001-016-005-00",
+   "State": "MI",
+   "Zip": "48003"
+  },
+  {
+   "Address": "5942 TEST ST",
+   "City": "ALMONT",
+   "Class": "201",
+   "FID": 22,
+   "OAddress": "5932 TEST ST",
+   "OCity": "DRYDEN",
+   "OState": "MI",
+   "OZip": "48428",
+   "Owner": "TESTOWNER EFCA5B",
+   "PID": "001-016-009-00",
+   "State": "MI",
+   "Zip": "48003"
+  },
+  {
+   "Address": "4418 TEST ST",
+   "City": "ALMONT",
+   "Class": "401",
+   "FID": 23,
+   "OAddress": "487 TEST ST",
+   "OCity": "ALMONT",
+   "OState": "MI",
+   "OZip": "48003-8551",
+   "Owner": "TESTOWNER B009FF",
+   "PID": "001-016-001-00",
+   "State": "MI",
+   "Zip": "48003"
+  },
+  {
+   "Address": "4925 TEST ST",
+   "City": "ALMONT",
+   "Class": "401",
+   "FID": 24,
+   "OAddress": "7501 TEST ST",
+   "OCity": "ALMONT",
+   "OState": "MI",
+   "OZip": "48003-8551",
+   "Owner": "TESTOWNER 4E6026",
+   "PID": "001-016-007-00",
+   "State": "MI",
+   "Zip": "48003"
+  },
+  {
+   "Address": "1647 TEST ST",
+   "City": "ALMONT",
+   "Class": "001",
+   "FID": 25,
+   "OAddress": "8136 TEST ST",
+   "OCity": "ALMONT",
+   "OState": "MI",
+   "OZip": "48003",
+   "Owner": "TESTOWNER FB0629",
+   "PID": "001-016-001-52",
+   "State": "MI",
+   "Zip": "48003"
+  }
+ ],
+ "layer": "https://services8.arcgis.com/n1QQsnAVBkeegRxs/arcgis/rest/services/Parcels_2023/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -83.063601,
+    42.9438462
+   ]
+  },
+  {
+   "centroid": [
+    -83.0899766,
+    42.9224786
+   ]
+  },
+  {
+   "centroid": [
+    -83.0394231,
+    42.9157656
+   ]
+  },
+  {
+   "centroid": [
+    -83.0937786,
+    42.919939
+   ]
+  },
+  {
+   "centroid": [
+    -83.0353434,
+    42.9186616
+   ]
+  },
+  {
+   "centroid": [
+    -83.0590524,
+    42.9450822
+   ]
+  },
+  {
+   "centroid": [
+    -83.0938399,
+    42.920907
+   ]
+  },
+  {
+   "centroid": [
+    -83.0652503,
+    42.9387629
+   ]
+  },
+  {
+   "centroid": [
+    -83.0356767,
+    42.9186491
+   ]
+  },
+  {
+   "centroid": [
+    -83.0931997,
+    42.9219183
+   ]
+  },
+  {
+   "centroid": [
+    -83.060632,
+    42.9366003
+   ]
+  },
+  {
+   "centroid": [
+    -83.0359682,
+    42.9186298
+   ]
+  },
+  {
+   "centroid": [
+    -83.0932262,
+    42.9225743
+   ]
+  },
+  {
+   "centroid": [
+    -83.0570198,
+    42.9379886
+   ]
+  },
+  {
+   "centroid": [
+    -83.0361867,
+    42.9188067
+   ]
+  },
+  {
+   "centroid": [
+    -83.0912389,
+    42.9243001
+   ]
+  },
+  {
+   "centroid": [
+    -83.0012187,
+    42.9066914
+   ]
+  },
+  {
+   "centroid": [
+    -83.0574542,
+    42.9363058
+   ]
+  },
+  {
+   "centroid": [
+    -83.0561743,
+    42.9483958
+   ]
+  },
+  {
+   "centroid": [
+    -83.0561093,
+    42.9476139
+   ]
+  },
+  {
+   "centroid": [
+    -83.0550673,
+    42.9477113
+   ]
+  },
+  {
+   "centroid": [
+    -83.0538371,
+    42.9481007
+   ]
+  },
+  {
+   "centroid": [
+    -83.0529201,
+    42.9468305
+   ]
+  },
+  {
+   "centroid": [
+    -83.0522428,
+    42.9483622
+   ]
+  },
+  {
+   "centroid": [
+    -83.0491952,
+    42.9468034
+   ]
+  }
+ ],
+ "where": "1=1"
+}

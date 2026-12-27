@@ -1,0 +1,30 @@
+source_id: va.culpeper.last_sale
+state: VA
+county_fips: "51047"
+# Culpeper County (VA) public parcel layer (the layer va.culpeper.parcels reads): each account's
+# last sale: date, price, deed book, page and instrument number. No seller or buyer is
+# published. One instrument per account and sale date, no parties, the price as consideration
+# (0 = none). Document_Type is an unexplained code: 'WB', 'LH' and 'PM' (161 rows) are not
+# deed-book references and load as OTHER; the rest are the assessor's sale rows, DEED. The date
+# is 'M/D/YYYY 0:00' text; the few sales of 2016-12-01 to 2016-12-10 are excluded by the text.
+api: arcgis
+layer_url: https://services6.arcgis.com/AEbVX3DW2F4wnrFu/arcgis/rest/services/Parcel_View/FeatureServer/2
+order_by: [OBJECTID]
+select: [OBJECTID, PINFormat, Account_Number, Sale_Date_Start, Sale_Price, Document_Type, Book, Page, Instr_Num]
+date_field: Sale_Date_Start
+date_format: {Sale_Date_Start: mdy}
+partition: year
+first_year: 2016
+where: "Sale_Date_Start LIKE '12/1_/2016 %' OR Sale_Date_Start LIKE '12/2_/2016 %' OR Sale_Date_Start LIKE '12/3_/2016 %' OR NOT Sale_Date_Start LIKE '%/2016 %'"
+doc_type: {field: Document_Type, map: {WB: OTHER, LH: OTHER, PM: OTHER}, default: DEED}
+uid: [Account_Number, Sale_Date_Start]
+doc_type_raw: Culpeper County VA assessor last sale
+consideration: Sale_Price
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PINFormat, county_fips: "51047"}
+terms:
+  url: https://www.arcgis.com/home/item.html?id=44c3f02c4c0d4f5a94cc16368be52a8b
+  summary: "Culpeper County (VA) GIS ('Parcel_View', described as the read-only view of the authoritative layer) public hosted ArcGIS Online feature service, no login, token or fee. Item licenseInfo (read 2026-12-23) is a disclaimer only: accuracy not guaranteed, not a substitute for a land survey or the official source, and the county and its consultants are not liable for damages from use. No clause on automated access, scraping, bulk copying, resale or redistribution. The host's robots.txt does not disallow the path (PoliteClient, 2026-12-23)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

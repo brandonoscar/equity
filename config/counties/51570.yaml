@@ -1,0 +1,36 @@
+source_id: va.colonial_heights_city.parcels
+state: VA
+# City of Colonial Heights (VA) parcels, the city's published parcel map: owner, mailing address,
+# land, building and total assessed value (7,579 rows on 2026-12-23, data last edited 2025-06).
+layer_url: https://services.arcgis.com/xg1QZ4hgUiwl9v6R/arcgis/rest/services/City_Of_Colonial_Heights_Published_Parcel_Map_WFL1/FeatureServer/3
+filter: "ParcelID IS NOT NULL AND OwnerName1 IS NOT NULL"
+order_by: OBJECTID_12
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "570"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: ParcelID    # '6811050B016'
+  owner1: OwnerName1
+  owner2: OwnerName2
+  mail_line1: Address1
+  mail_line2: Address2
+  mail_city: City
+  mail_state: State
+  mail_zip: ZipCode
+  situs_line1: Street_Address
+  situs_city: {const: COLONIAL HEIGHTS}
+  situs_state: {const: VA}
+  land_value: TotalLandValue
+  bldg_value: TotalBldgValue
+  total_value: TotalAssessedValue
+  year_built: YearBuilt
+  land_use_code: LandUseCode
+value_basis: "Values are the city assessor's (Virginia assesses at 100%). The layer states no roll year, so they are dated by retrieval. OwnerOccupied reads N or blank only and is not mapped; SalePrice and Grantor have no sale date."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=fbb2fa26c13c439fa3fabcb1238bd5b1
+  summary: "City of Colonial Heights (VA) ArcGIS Online organization, item 'City Of Colonial Heights Published Parcel Map' (summary: 'The purpose of this map is to have city data published and readily available on internet'), public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
