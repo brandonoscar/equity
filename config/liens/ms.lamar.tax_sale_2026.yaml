@@ -1,0 +1,50 @@
+source_id: ms.lamar.tax_sale_2026
+state: MS
+county_fips: "28073"   # Lamar County
+# Lamar County MS tax collector's notice of the August 31, 2026 land sale for unpaid 2025 property
+# taxes (Miss. Code 27-41-55), as printed in the Pine Belt News of August 6, 2026 and posted by the
+# county: 2,422 parcels, tax and cost $2,696,993.11 in all (the notice prints no total to check
+# that against). Each record: owner, PPIN, section-township-range, sale sequence, legal
+# description, deed book and page, parcel number, acres and the total tax and cost.
+# The notice is what was owed on August 6: taxes paid before the sale, or redeemed since, are still on
+# it. It does not say what was sold, so no sale event is written. 25 records are printed in two
+# parts, the first ending '*CONTINUED' with no total; only the part with the total is read.
+# Parcel numbers are as printed ('054K-17-012.000'), unverified against a parcel roll.
+# Debt kind: tax_delinquency.
+api: pdf
+url: https://lamarcountyms.gov/ms/wp-content/uploads/2026/08/PBN-LamarCoTaxSale2026.pdf
+header: TAX SALE
+pdf_blocks:
+  columns: '^Receipt No'
+  start: '^ *-{20,}|^2 *B *$'
+  drop: '^ *LEGAL NOTICES -|^ *(?!2 *B)[0-9]+ *[A-Z] *$|DAY, AUGUST 6, 2026|Pine Belt NEWS|(?i:^ *continued *$|page [0-9]+[bc] *$)|hubcityspokes\.com|^ *(?:—|L|LAMARCO|AMARCO\.|LAMARCO\.T|AXSALE|\.?TAXSALE) *$'
+  line_sep: ' // '
+  fields:
+    owner: '^(?:-{20,}|2 *B) // (?:.* TAX SALE // .*? UNTIL COMPLETED.*?-{20,} // )?((?:(?! // ).)+)(?: // (?!Receipt No)((?:(?! // ).)+)(?: // (?!Receipt No)((?:(?! // ).)+)(?: // (?!Receipt No)((?:(?! // ).)+))?)?)? // Receipt No'
+    ppin: 'PPIN +([0-9]+(?: +[0-9]+)?) //'
+    str: '(Sec-.+?) // Sale Sequence'
+    sale_sequence: 'Sale Sequence +([0-9]+)'
+    legal: 'Sale Sequence +[0-9]+ // (.+?) // (?:Deed Book|Parcel#)'
+    deed: '(Deed Book-.*?Deed Page-[^ ]*)'
+    parcel_number: 'Parcel# - (.+?) //'
+    acres: 'Acres +([0-9.,]+)'
+    total_due: 'TOTAL TAX & COST +([0-9,]+\.[0-9]{2})'
+  require: [owner, ppin, parcel_number, total_due]
+listed_on: listed_on
+list_date: 2026-08-06
+date_field: listed_on
+uid: [ppin, sale_sequence]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Lamar County MS land sale notice, 2025 taxes
+amount: total_due
+parcel: {kind: pin, field: parcel_number, county_fips: "28073", rewrite: {pattern: ' +', replace: ''}}
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Lamar County Tax Collector, person_names: false}
+extra_pii: [owner, legal]
+terms:
+  url: https://lamarcountyms.gov/ms/notices/lamar-county-tax-sale/
+  summary: "Lamar County (MS) 'Lamar County Tax Sale' notice page, posted August 5, 2026, which offers the newspaper's tax sale pages as a PDF download, no login, CAPTCHA or fee (the auction itself is on another site and is not used). The site also loads a reCAPTCHA script, which is not on the path to the file. No terms of use, licence or bar on automated access or copying found on the page or in the file (read 2026-12-23). robots.txt allows the page and the file."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

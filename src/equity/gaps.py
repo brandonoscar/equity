@@ -33,6 +33,7 @@ from equity.adapters.burlington_press import PLATFORM as BURLINGTON_PLATFORM
 from equity.adapters.ccs_asp import PLATFORM as CCS_ASP_PLATFORM
 from equity.adapters.cds_public_inquiry import PLATFORM as CDS_PUBLIC_INQUIRY_PLATFORM
 from equity.adapters.clatsop_records import PLATFORM as CLATSOP_PLATFORM
+from equity.adapters.clerktrack import PLATFORM as CLERKTRACK_PLATFORM
 from equity.adapters.cogov_index import PLATFORM as COGOV_PLATFORM
 from equity.adapters.compiled_idx import PLATFORM as COMPILED_IDX_PLATFORM
 from equity.adapters.computer_arts import PLATFORM as COMPUTER_ARTS_PLATFORM
@@ -43,6 +44,7 @@ from equity.adapters.edoctec_records import PLATFORM as EDOCTEC_PLATFORM
 from equity.adapters.edoctec_webforms import PLATFORM as EDOCTEC_WEBFORMS_PLATFORM
 from equity.adapters.greenwood_docsearch import PLATFORM as GREENWOOD_PLATFORM
 from equity.adapters.helion_drr import PLATFORM as HELION_PLATFORM
+from equity.adapters.ims_probate import PLATFORM as IMS_PROBATE_PLATFORM
 from equity.adapters.laserfiche_weblink import PLATFORM as LASERFICHE_PLATFORM
 from equity.adapters.missoula_research import PLATFORM as MISSOULA_PLATFORM
 from equity.adapters.mtcounty_webx import PLATFORM as MTCOUNTY_WEBX_PLATFORM
@@ -51,6 +53,7 @@ from equity.adapters.nebraska_deeds_online import PLATFORM as NEBRASKA_PLATFORM
 from equity.adapters.recorder_platform import platform_configs
 from equity.adapters.socrata_parcels import api_config_paths, load_api_config
 from equity.adapters.state_parcels import config_paths, load_config
+from equity.adapters.tyler_research import PLATFORM as TYLER_RESEARCH_PLATFORM
 from equity.adapters.wa_digital_archives import PLATFORM as WA_ARCHIVES_PLATFORM
 from equity.config import CONFIG_DIR
 from equity.coverage import STATES
@@ -100,6 +103,7 @@ _LISTED = ("ny.nyc.acris.", "pa.philadelphia.rtt", "fl.hillsborough.or",
            "pa.cambria.recorder_index", "pa.lackawanna.recorder_index",
            "pa.lancaster.recorder_index",
            "de.sussex.recorder_index", "pa.chester.recorder_index",
+           "ga.muscogee.recorder_index",
            "fl.indian_river.recorder_index", "fl.martin.recorder_index",
            "fl.wakulla.recorder_index", "ny.erie.clerk_index",
            "fl.okeechobee.recorder_index", "fl.walton.recorder_index",
@@ -107,7 +111,7 @@ _LISTED = ("ny.nyc.acris.", "pa.philadelphia.rtt", "fl.hillsborough.or",
            "nv.churchill.recorder_index", "nv.elko.recorder_index",
            "co.eagle.recorder_index", "co.grand.recorder_index",
            "wa.chelan.recorder_index", "wa.douglas.recorder_index",
-           "fl.osceola.recorder_index", "ca.modoc.recorder_index",
+           "fl.osceola.recorder_index", "ri.cumberland.recorder_index", "ca.modoc.recorder_index",
            "ca.siskiyou.recorder_index",
            "fl.brevard.recorder_index", "fl.highlands.recorder_index",
            "nj.hudson.recorder_index", "sc.pickens.recorder_index",
@@ -144,9 +148,12 @@ INSTRUMENT_SOURCES = _LISTED + tuple(
         CCS_ASP_PLATFORM,
         BURLINGTON_PLATFORM,
         DUTCHESS_PLATFORM,
+        IMS_PROBATE_PLATFORM,
+        TYLER_RESEARCH_PLATFORM,
         LASERFICHE_PLATFORM,
         COGOV_PLATFORM,
         EDOCTEC_WEBFORMS_PLATFORM,
+        CLERKTRACK_PLATFORM,
         WA_ARCHIVES_PLATFORM,
         CDS_PUBLIC_INQUIRY_PLATFORM,
     )

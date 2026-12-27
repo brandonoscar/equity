@@ -1,0 +1,71 @@
+{
+ "rows": [
+  {
+   "interest_due": "10.25",
+   "list_as_of": "2026-06-30",
+   "map": "99 9 9 1",
+   "name": "TESTOWNER 15848B LLC",
+   "penalty_due": "90.00",
+   "tax_owed": "900.00",
+   "ticket": "990001",
+   "total_due": "1000.25",
+   "type_year": "RE  2026"
+  },
+  {
+   "interest_due": "10.25",
+   "list_as_of": "2026-06-30",
+   "map": "99 9 9 2",
+   "name": "TESTOWNER 0E9EB2",
+   "penalty_due": "90.00",
+   "tax_owed": "901.00",
+   "ticket": "990002",
+   "total_due": "1001.25",
+   "type_year": "RE  2026"
+  },
+  {
+   "interest_due": "10.25",
+   "list_as_of": "2026-06-30",
+   "map": "99 9 9 3",
+   "name": "TESTOWNER 0E9EB2",
+   "penalty_due": "90.00",
+   "tax_owed": "902.00",
+   "ticket": "990003",
+   "total_due": "1002.25",
+   "type_year": "RE  2025"
+  },
+  {
+   "interest_due": "10.25",
+   "list_as_of": "2026-06-30",
+   "map": "99 9 9 4",
+   "name": "TESTOWNER 0E9EB2",
+   "penalty_due": "90.00",
+   "tax_owed": "903.00",
+   "ticket": "990004",
+   "total_due": "1003.25",
+   "type_year": "RE  2025"
+  },
+  {
+   "interest_due": "10.25",
+   "list_as_of": "2026-06-30",
+   "map": "99 9 9 5",
+   "name": "TESTOWNER 0E9EB2",
+   "penalty_due": "90.00",
+   "tax_owed": "904.00",
+   "ticket": "990005",
+   "total_due": "1004.25",
+   "type_year": "RE  2024"
+  },
+  {
+   "interest_due": "10.25",
+   "list_as_of": "2026-06-30",
+   "map": "99 9 9 6",
+   "name": "TESTOWNER 763448 LLC",
+   "penalty_due": "90.00",
+   "tax_owed": "905.00",
+   "ticket": "990006",
+   "total_due": "1005.25",
+   "type_year": "RE  2026"
+  }
+ ],
+ "url": "https://www.bristolva.gov/DocumentCenter/View/6825/260630-Delinquent-Real-Estate"
+}

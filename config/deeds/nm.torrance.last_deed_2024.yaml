@@ -1,0 +1,27 @@
+source_id: nm.torrance.last_deed_2024
+state: NM
+min_interval_s: 2.0
+county_fips: "35057"
+# Torrance County NM parcels, the later copy hosted by Sidwell (last edited 2024-08-08, the layer
+# nm.torrance.parcels reads): the last deeds dated after the copy nm.torrance.last_deed reads was
+# made (from 2023-09-07; about 1,090 rows), with book, page and reception number. This copy carries
+# no deed type, so every row loads as OTHER. No price and no parties: the layer names the present
+# owner only.
+api: arcgis
+layer_url: https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/ParcelPoly/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, UPC, AccountNo, SALEDT, BOOK_1, PAGE_1, RECEPTION_NO]
+where: "SALEDT >= DATE '2023-09-07'"
+date_field: SALEDT
+single_partition: true
+uid: [UPC, AccountNo, RECEPTION_NO, SALEDT]
+doc_type: OTHER
+doc_type_raw: last deed, type not stated
+parties: []
+parcel: {kind: pin, field: UPC, county_fips: "35057"}   # = nm.torrance.parcels UPC
+terms:
+  url: https://www.arcgis.com/home/item.html?id=98b3efb1eb1449bebc618e4c2d6474a7
+  summary: "Public hosted feature service in the Sidwell Company's ArcGIS Online organisation (urlKey Sidwell, the company that hosts county parcel sites), item 'ParcelPoly', free, no login, token or CAPTCHA. The item states no licence, terms or access note, so none was found that bars automated reading (read 2026-12-23). services.arcgis.com/robots.txt answers 403 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

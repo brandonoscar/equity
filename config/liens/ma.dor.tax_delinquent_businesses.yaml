@@ -1,0 +1,35 @@
+source_id: ma.dor.tax_delinquent_businesses
+state: MA
+county_fips: "25"   # statewide: the list prints a city, not a county
+# Massachusetts Department of Revenue, Tax Delinquents Public Disclosure (businesses): "the entire
+# list of Business and Individual taxpayers owing the Commonwealth over $25,000". The portal's
+# Search button posts four form fields and answers with the whole list as JSON when the name and
+# city are blank (1,720 businesses owing $353.4 million on 2026-12-22). Each row is a name, city, state, zip and the amount owed;
+# no street, tax type, assessment date or lien filing is published, so the read date stands in
+# for a date.
+# TODO(Brandon): the list does not say a lien was filed. A Massachusetts tax lien arises on a
+# taxpayer's property once an assessed tax goes unpaid after demand (G.L. c. 62C, s. 50) and
+# needs a recorded notice to hold against buyers and lenders; confirm before treating these
+# rows as liens on real estate. Debt kind: tax_delinquency, as the Vermont list.
+api: listing
+parser: json
+url: https://web.dor.state.ma.us/dorportal/TaxDelinquents/Search
+post: {TypeId: B, Name: "", CityName: "", IsHomePage: "false"}
+rows_key: businessList
+listed_on: listed_on
+date_field: listed_on
+uid: [name, city, state]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Massachusetts tax delinquent over $25,000 (business)
+amount: amount
+parties:
+  - role: debtor
+    name: name
+    address: {city: city, state: state, zip: zip}
+  - {role: creditor, const: Massachusetts Department of Revenue, person_names: false}
+terms:
+  url: https://web.dor.state.ma.us/dorportal/TaxDelinquents?pageMode=D
+  summary: "MA DOR public disclosure search page, free, no login or CAPTCHA; no terms, license or clause on automated access on the page; web.dor.state.ma.us has no robots.txt (404). One form POST reads the whole list."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

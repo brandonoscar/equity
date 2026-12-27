@@ -1,0 +1,140 @@
+{
+ "rows": [
+  {
+   "account": "1208201001",
+   "amount_due": "$12.00",
+   "item": "191",
+   "legal": "TESTOWNER 4FA126",
+   "owner": "TESTOWNER CE7939",
+   "parcel_number": "1208201001",
+   "sale_date": "2026-06-15"
+  },
+  {
+   "account": "1218226001",
+   "amount_due": "$17.00",
+   "item": "192",
+   "legal": "TESTOWNER FCB58C",
+   "owner": "TESTOWNER CE7939",
+   "parcel_number": "1218226001",
+   "sale_date": "2026-06-15"
+  },
+  {
+   "account": "1218251001",
+   "amount_due": "$16.00",
+   "item": "193",
+   "legal": "TESTOWNER D62D1A",
+   "owner": "TESTOWNER CE7939",
+   "parcel_number": "1218251001",
+   "sale_date": "2026-06-15"
+  },
+  {
+   "account": "1218301001",
+   "amount_due": "$15.00",
+   "item": "194",
+   "legal": "TESTOWNER 50E6DC",
+   "owner": "TESTOWNER CE7939",
+   "parcel_number": "1218301001",
+   "sale_date": "2026-06-15"
+  },
+  {
+   "account": "1218326001",
+   "amount_due": "$16.00",
+   "item": "195",
+   "legal": "TESTOWNER E08356",
+   "owner": "TESTOWNER CE7939",
+   "parcel_number": "1218326001",
+   "sale_date": "2026-06-15"
+  },
+  {
+   "account": "1218351001",
+   "amount_due": "$16.00",
+   "item": "196",
+   "legal": "TESTOWNER 62C75E",
+   "owner": "TESTOWNER CE7939",
+   "parcel_number": "1218351001",
+   "sale_date": "2026-06-15"
+  },
+  {
+   "account": "1218376001",
+   "amount_due": "$15.00",
+   "item": "197",
+   "legal": "TESTOWNER 4D52A4",
+   "owner": "TESTOWNER CE7939",
+   "parcel_number": "1218376001",
+   "sale_date": "2026-06-15"
+  },
+  {
+   "account": "1218451001",
+   "amount_due": "$14.00",
+   "item": "198",
+   "legal": "TESTOWNER 0F8E07",
+   "owner": "TESTOWNER CE7939",
+   "parcel_number": "1218451001",
+   "sale_date": "2026-06-15"
+  },
+  {
+   "account": "1218476001",
+   "amount_due": "$14.00",
+   "item": "199",
+   "legal": "TESTOWNER 096692",
+   "owner": "TESTOWNER CE7939",
+   "parcel_number": "1218476001",
+   "sale_date": "2026-06-15"
+  },
+  {
+   "account": "1219126001",
+   "amount_due": "$13.00",
+   "item": "200",
+   "legal": "TESTOWNER 9F77D1",
+   "owner": "TESTOWNER CE7939",
+   "parcel_number": "1219126001",
+   "sale_date": "2026-06-15"
+  },
+  {
+   "account": "1219151001",
+   "amount_due": "$16.00",
+   "item": "201",
+   "legal": "TESTOWNER 344979",
+   "owner": "TESTOWNER CE7939",
+   "parcel_number": "1219151001",
+   "sale_date": "2026-06-15"
+  },
+  {
+   "account": "1219201001",
+   "amount_due": "$16.00",
+   "item": "202",
+   "legal": "TESTOWNER F9DD57",
+   "owner": "TESTOWNER CE7939",
+   "parcel_number": "1219201001",
+   "sale_date": "2026-06-15"
+  },
+  {
+   "account": "1219276001",
+   "amount_due": "$15.00",
+   "item": "203",
+   "legal": "TESTOWNER 27FD1A",
+   "owner": "TESTOWNER CE7939",
+   "parcel_number": "1219276001",
+   "sale_date": "2026-06-15"
+  },
+  {
+   "account": "1233277002",
+   "amount_due": "$575.00",
+   "item": "204",
+   "legal": "TESTOWNER DA8464",
+   "owner": "TESTOWNER 3CFEB8",
+   "parcel_number": "1233277002",
+   "sale_date": "2026-06-15"
+  },
+  {
+   "account": "1233277003",
+   "amount_due": "$143.00",
+   "item": "205",
+   "legal": "TESTOWNER A0A35B",
+   "owner": "TESTOWNER 3CFEB8",
+   "parcel_number": "1233277003",
+   "sale_date": "2026-06-15"
+  }
+ ],
+ "url": "https://www.johnsoncountyiowa.gov/sites/default/files/2026-06/Gazette%20Proof%202026%20Johnson%20Co%20Delinquent%20Taxes.pdf"
+}

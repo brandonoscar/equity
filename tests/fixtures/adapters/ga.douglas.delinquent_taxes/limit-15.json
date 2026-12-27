@@ -1,0 +1,110 @@
+{
+ "rows": [
+  {
+   "crh_own1": "TESTOWNER 43F81F LLC",
+   "parid": "00200150045",
+   "prioryr": "2025",
+   "situs": "TESTOWNER C4617E",
+   "total_amt": "13022.35"
+  },
+  {
+   "crh_own1": "TESTOWNER FF9F1E INC",
+   "parid": "05441820048",
+   "prioryr": "2025",
+   "situs": "TESTOWNER F6BF95",
+   "total_amt": "4490.04"
+  },
+  {
+   "crh_own1": "TESTOWNER A1373C",
+   "parid": "02040250073",
+   "prioryr": "2025",
+   "situs": "TESTOWNER 64C309",
+   "total_amt": "3819.94"
+  },
+  {
+   "crh_own1": "TESTOWNER 2383AC",
+   "parid": "01370150019",
+   "prioryr": "2025",
+   "situs": "TESTOWNER C8D0C0",
+   "total_amt": "513.21"
+  },
+  {
+   "crh_own1": "TESTOWNER 9AF39D",
+   "parid": "05751820050",
+   "prioryr": "2025",
+   "situs": "TESTOWNER 368939",
+   "total_amt": "191.2"
+  },
+  {
+   "crh_own1": "TESTOWNER 717324",
+   "parid": "01270250027",
+   "prioryr": "2025",
+   "situs": "TESTOWNER 92A21C",
+   "total_amt": "919.42"
+  },
+  {
+   "crh_own1": "TESTOWNER 6EEF61 LLC",
+   "parid": "02240250320",
+   "prioryr": "2025",
+   "situs": "TESTOWNER 83B0EF",
+   "total_amt": "840.98"
+  },
+  {
+   "crh_own1": "TESTOWNER B33C08",
+   "parid": "00920250133",
+   "prioryr": "2025",
+   "situs": "TESTOWNER 86DA93",
+   "total_amt": "3682.69"
+  },
+  {
+   "crh_own1": "TESTOWNER EEF5C0",
+   "parid": "00240150356",
+   "prioryr": "2025",
+   "situs": "TESTOWNER 50F761",
+   "total_amt": "668.72"
+  },
+  {
+   "crh_own1": "TESTOWNER 18AA78",
+   "parid": "00300250112",
+   "prioryr": "2025",
+   "situs": "TESTOWNER ED3E86",
+   "total_amt": "3878.35"
+  },
+  {
+   "crh_own1": "TESTOWNER AFFEE5 LLC",
+   "parid": "0017015C013",
+   "prioryr": "2025",
+   "situs": "TESTOWNER 91160C",
+   "total_amt": "235.38"
+  },
+  {
+   "crh_own1": "TESTOWNER AFFEE5 LLC",
+   "parid": "01320150080",
+   "prioryr": "2025",
+   "situs": "TESTOWNER CCCE9A",
+   "total_amt": "326.15"
+  },
+  {
+   "crh_own1": "TESTOWNER 200D1F",
+   "parid": "01110150009",
+   "prioryr": "2025",
+   "situs": "TESTOWNER D934C9",
+   "total_amt": "1467"
+  },
+  {
+   "crh_own1": "TESTOWNER 571F23",
+   "parid": "01950250037",
+   "prioryr": "2024",
+   "situs": "TESTOWNER EF055D",
+   "total_amt": "546.37"
+  },
+  {
+   "crh_own1": "TESTOWNER 571F23",
+   "parid": "01950250037",
+   "prioryr": "2025",
+   "situs": "TESTOWNER EF055D",
+   "total_amt": "472.35"
+  }
+ ],
+ "url": "https://douglastax.org/delinquent-tax-list"
+}

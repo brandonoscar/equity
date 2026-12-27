@@ -1,0 +1,28 @@
+source_id: mo.saline.last_deed
+state: MO
+min_interval_s: 2.0
+county_fips: "29195"
+# Saline County MO parcel layer on IntegrityGIS (16,101 rows, 15,826 with DEEDDATE1 on
+# 2026-12-23): the last deed the Assessor holds for each parcel, with its date, book and page.
+# No price, document type, seller or buyer is published. The layer does not say whether the date
+# is the recording or the signing day. 32 rows with a mistyped later year (up to 3202) are not
+# read, nor are 201 dated before 1901, 191 of them 1900-01-01 (no date known). One DEED instrument per parcel, date, book and page.
+api: arcgis
+layer_url: https://batesgis.integritygis.com/Geocortex/Essentials/REST/sites/Saline_County_MO/map/mapservices/0/rest/services/x/MapServer/12
+where: "PARCEL_ID IS NOT NULL AND DEEDDATE1 >= DATE '1901-01-01' AND DEEDDATE1 <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, PARCEL_ID, DEEDDATE1, DOCUMENT_NO1, DEEDBOOK1, PAGENO1]
+date_field: DEEDDATE1
+date_format: {DEEDDATE1: epoch_ms}   # deeds of 1966 to 1973 are small numbers
+single_partition: true
+uid: [PARCEL_ID, DEEDDATE1, DEEDBOOK1, PAGENO1]   # a parcel drawn as several shapes repeats
+doc_type: DEED
+doc_type_raw: Saline County MO assessor last deed
+parties: []   # the layer names the current owner, not the parties to the deed
+parcel: {kind: pin, field: PARCEL_ID, county_fips: "29195"}   # the parcel layer's PARCEL_ID
+terms:
+  url: https://batesgis.integritygis.com/Geocortex/Essentials/REST/sites/Saline_County_MO
+  summary: "Saline County (MO) Assessor's public web map on IntegrityGIS / Surveying And Mapping (SAM), Geocortex site Saline_County_MO; public, no login, token, CAPTCHA or fee. Map service copyrightText and description are empty (read 2026-12-23); no licence, copyright, redistribution or automated-access text was found for the site. batesgis.integritygis.com/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

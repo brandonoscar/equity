@@ -1,0 +1,47 @@
+source_id: me.orland.unpaid_real_estate
+state: ME
+county_fips: "23009"   # Hancock County (Orland)
+# Town of Orland annual report, 'Uncollected Real Estate Taxes as of 6/27/2025' for tax years 2024
+# and 2025: 94 names and amounts, $104,896.06 (the report prints no total to compare). The report
+# is a scan with a text layer; the amounts are as that layer reads them. The personal property
+# page is not read: its text layer garbles amounts. The contents page calls these pages 'Unpaid
+# Tax Liens', the pages themselves 'uncollected taxes', so the milder kind is used. The list is a
+# snapshot of its date: a debt on it may have been paid since. Debt kind: tax_delinquency.
+api: pdf
+url: https://cdn.townweb.com/townoforland.org/wp-content/uploads/2026/04/DOC044.pdf
+header: Uncollected
+pdf_engine: pdfminer
+pdf_blocks:
+  pages: Real Estate Taxes
+  run_sep: ' '
+  start: \$\s*[0-9]
+  carry:
+    tax_year: (20[0-9]{2}) Uncollected Real
+  fields:
+    taxpayer: ^(\S.*?)\s*\$
+    unpaid: \$\s*([0-9][0-9,]*\.[0-9]{2})\s*$
+  doc_fields:
+    as_of: As of\s*([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})
+us_dates:
+- as_of
+date_field: as_of
+uid:
+- tax_year
+- taxpayer
+- unpaid
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Town of Orland delinquent property tax
+amount: unpaid
+parties:
+- role: debtor
+  name: taxpayer
+- role: creditor
+  const: Town of Orland
+  person_names: false
+terms:
+  url: https://cdn.townweb.com/townoforland.org/wp-content/uploads/2026/04/DOC044.pdf
+  summary: Town of Orland ME annual report, free PDF on the town's site, no login or CAPTCHA; robots.txt
+    allows the path; no terms of use found on the town site.
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

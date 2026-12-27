@@ -1,0 +1,51 @@
+source_id: il.lake.delinquent_taxes
+state: IL
+county_fips: "17097"   # Lake County (Waukegan)
+# Lake County IL Treasurer, the 2026 delinquent tax list as printed in the Lake County Journal of
+# October 22, 2026 (35 ILCS 200/21-110: the notice that the collector will ask the Circuit
+# Court for judgment on November 6, 2026 and sell at the tax sale of November 13, 2026), posted
+# by the county: two columns a page, each entry the parcel number, the owner, the address and
+# the amount due. The paper carries seven of the county's townships (parcel numbers 01, 02, 03,
+# 05, 06, 07 and 09); the others have PDFs of their own, not read here. 4,234 of its 4,249
+# parcels are read, $14,500,835.16 (2026-12-22); the rest break over a column's foot or print
+# the address in the name's column. The date is the tax sale's. 44 parcel numbers are printed
+# with a digit short and link to no parcel. The file keeps its 2025 name on the county's site.
+# Debt kind: tax_delinquency.
+api: pdf
+min_interval_s: 10.0   # robots.txt Crawl-delay: 10
+url: https://www.lakecountyil.gov/DocumentCenter/View/48998/LCJ_LAKE-CO-DEL-LIST_101625-Publication
+header: Delinquent Tax
+pdf_blocks:
+  column_edges: [55, 412]
+  start: '^\s*[0-9]{2}-[0-9]{2}-[0-9]{2,3}-[0-9]{3}'
+  drop: 'TOWNSHIP|^\s*(?:TAX ?PAYER|PARCEL|PERMANENT|PIN|Delinquent Tax)'
+  line_sep: " // "
+  regions: {pin: [0, 40], who: [40, 170], where: [170, 315], total: [315, 372]}
+  fields:
+    parcel_number: {region: pin, pattern: '^\s*([0-9]{2}-[0-9]{2}-[0-9]{2,3}-[0-9]{3}(?:-[0-9]{4})?)'}
+    lot: {region: pin, pattern: '^\s*([0-9]{2}-[0-9]{2}-[0-9]{3}-[0-9]{3}(?:-[0-9]{4})?)'}
+    # A wrapped name's second line has no digit; other text below a name (an address spilt over
+    # from the foot of a column, the next township's notice) is not the name.
+    owner: {region: who, pattern: '^\s*(\S(?:(?! // ).)*(?: // [^0-9/]+$)?)', unwrap: true}
+    address: {region: where, pattern: '^\s*(\S.*?)\s*$', unwrap: true}
+    amount_due: {region: total, pattern: '(\$[0-9,]+\.[0-9]{2})'}
+  require: [parcel_number, owner, amount_due]
+# Seven rows print the address in the name's column.
+skip_rows: {owner: ' IL [0-9]{5}'}
+as_of: {field: sale_date, after: "given that on"}
+date_field: sale_date
+uid: parcel_number
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Lake County delinquent tax list, annual tax sale of November 13, 2026
+amount: amount_due
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Lake County Treasurer, person_names: false}
+parcel: {kind: pin, field: lot, county_fips: "17097", strip: "-"}   # il.lake.parcels PIN
+extra_pii: [owner, address]
+terms:
+  url: https://www.lakecountyil.gov/DocumentCenter/View/48998/LCJ_LAKE-CO-DEL-LIST_101625-Publication
+  summary: "Lake County IL Treasurer's statutory delinquent tax publication, a free PDF on the county's site, no login, CAPTCHA or fee; no license or reuse restriction stated in the file. robots.txt has a group naming ClaudeBot that bars the calendar, search, map, RSS and admin pages, not /DocumentCenter/ (allowed under the 2026-12-17 ruling), and sets Crawl-delay: 10 (kept)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

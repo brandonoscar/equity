@@ -1,0 +1,47 @@
+{
+ "rows": [
+  {
+   "address": "1104 TEST ST",
+   "cause_number": "30D02-2512-MF-3192",
+   "defendant": "TESTOWNER 7D7F14 LLC",
+   "judgment": "Judgment: $101,888.97",
+   "listing": "10/8/26 at 10:00 AM",
+   "plaintiff": "TESTOWNER DC1309",
+   "plaintiff_vs": "TESTOWNER F42AA4",
+   "prop_city": "Greenfield",
+   "prop_line1": "TESTOWNER 83519A",
+   "prop_state": "IN",
+   "prop_zip": "46140",
+   "sale_date": "2026-10-08"
+  },
+  {
+   "address": "2881 TEST ST",
+   "cause_number": "30D01-2511-PL-2870",
+   "defendant": "TESTOWNER 8EA881",
+   "judgment": "Judgment: $8,187.51",
+   "listing": "10/8/26 at CANCELED",
+   "plaintiff": "TESTOWNER 4509CD",
+   "plaintiff_vs": "TESTOWNER 1A104E",
+   "prop_city": "McCordsville",
+   "prop_line1": "TESTOWNER CD0B8D",
+   "prop_state": "IN",
+   "prop_zip": "46055",
+   "sale_date": "2026-10-08"
+  },
+  {
+   "address": "4557 TEST ST",
+   "cause_number": "30C01-2512-MF-3047",
+   "defendant": "TESTOWNER 1993FB",
+   "judgment": "Judgment: $26,697.41",
+   "listing": "10/8/26 at CANCELED",
+   "plaintiff": "TESTOWNER 9FE296",
+   "plaintiff_vs": "TESTOWNER 2F861F",
+   "prop_city": "Greenfield",
+   "prop_line1": "TESTOWNER C061B3",
+   "prop_state": "IN",
+   "prop_zip": "46140",
+   "sale_date": "2026-10-08"
+  }
+ ],
+ "url": "https://hancockin.gov/421/Sheriffs-Sale"
+}

@@ -1,0 +1,56 @@
+{
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/County_Parcels/FeatureServer/0",
+ "rows": [
+  {
+   "AccountNo": "R017356",
+   "BOOK": 339,
+   "DEEDTYPE": "WD",
+   "OBJECTID": 1,
+   "PAGE": "44778",
+   "RECEPTION_": "2183100",
+   "SALEDT": "1541376000000",
+   "UPC": "1037054196265000000"
+  },
+  {
+   "AccountNo": "R028734",
+   "BOOK": 350,
+   "DEEDTYPE": "WD",
+   "OBJECTID": 2,
+   "PAGE": "2312",
+   "RECEPTION_": "2220604",
+   "SALEDT": "1645660800000",
+   "UPC": "1044054193098000000"
+  },
+  {
+   "AccountNo": "R005063",
+   "BOOK": 347,
+   "DEEDTYPE": "QC",
+   "OBJECTID": 3,
+   "PAGE": "5320",
+   "RECEPTION_": "2212422",
+   "SALEDT": "1628553600000",
+   "UPC": "1048052121084000000"
+  },
+  {
+   "AccountNo": "R020573",
+   "BOOK": 336,
+   "DEEDTYPE": "WD",
+   "OBJECTID": 4,
+   "PAGE": "2156",
+   "RECEPTION_": "2170778",
+   "SALEDT": "1489622400000",
+   "UPC": "1045054256225000000"
+  },
+  {
+   "AccountNo": "R005061",
+   "BOOK": 347,
+   "DEEDTYPE": "QC",
+   "OBJECTID": 5,
+   "PAGE": "5320",
+   "RECEPTION_": "2212422",
+   "SALEDT": "1628553600000",
+   "UPC": "1048052121068000000"
+  }
+ ],
+ "where": "(SALEDT IS NOT NULL AND SALEDT <> ' ')"
+}

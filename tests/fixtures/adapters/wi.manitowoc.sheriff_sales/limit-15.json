@@ -1,0 +1,170 @@
+{
+ "rows": [
+  {
+   "address": "2730 TEST ST",
+   "listing": "TESTOWNER 7BD5C1",
+   "notice": "PDF",
+   "outcome": "Status: ACTIVE",
+   "prop_city": null,
+   "prop_line1": "TESTOWNER D36A0A",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_date": "2027-01-26"
+  },
+  {
+   "address": "4127 TEST ST",
+   "listing": "TESTOWNER 7CF30D",
+   "notice": "PDF",
+   "outcome": "Status: ACTIVE",
+   "prop_city": null,
+   "prop_line1": "TESTOWNER 1EC819",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_date": "2027-01-26"
+  },
+  {
+   "address": "7488 TEST ST",
+   "listing": "TESTOWNER 8E0CBB",
+   "notice": "PDF",
+   "outcome": "Status: ACTIVE",
+   "prop_city": null,
+   "prop_line1": "TESTOWNER F2EB00",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_date": "2027-01-12"
+  },
+  {
+   "address": "6387 TEST ST",
+   "listing": "TESTOWNER 74E58D",
+   "notice": "PDF",
+   "outcome": "Status: CANCELLED",
+   "prop_city": null,
+   "prop_line1": "TESTOWNER 8E08C7",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_date": "2026-12-22"
+  },
+  {
+   "address": "3110 TEST ST",
+   "listing": "TESTOWNER 8DE114",
+   "notice": "PDF",
+   "outcome": "Status: SOLD",
+   "prop_city": null,
+   "prop_line1": "TESTOWNER B6A5E0",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_date": "2026-12-08"
+  },
+  {
+   "address": "620 TEST ST",
+   "listing": "TESTOWNER F10894",
+   "notice": "PDF",
+   "outcome": "Status: SOLD",
+   "prop_city": null,
+   "prop_line1": "TESTOWNER C83A4A",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_date": "2026-12-08"
+  },
+  {
+   "address": "5672 TEST ST",
+   "listing": "TESTOWNER 961664",
+   "notice": "PDF",
+   "outcome": "Status: RESCHEDULED",
+   "prop_city": null,
+   "prop_line1": "TESTOWNER 220133",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_date": "2026-11-24"
+  },
+  {
+   "address": "6056 TEST ST",
+   "listing": "TESTOWNER 72D84B",
+   "notice": "PDF",
+   "outcome": "Status: CANCELLED",
+   "prop_city": null,
+   "prop_line1": "TESTOWNER D98B5D",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_date": "2026-11-10"
+  },
+  {
+   "address": "1970 TEST ST",
+   "listing": "TESTOWNER FE8EBD",
+   "notice": "PDF",
+   "outcome": "Status: SOLD TO PLAINTIFF",
+   "prop_city": null,
+   "prop_line1": "TESTOWNER CED073",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_date": "2026-11-10"
+  },
+  {
+   "address": "4187 TEST ST",
+   "listing": "TESTOWNER 4464FD",
+   "notice": "PDF",
+   "outcome": "Status: CANCELLED",
+   "prop_city": null,
+   "prop_line1": "TESTOWNER 6D4BF3",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_date": "2026-10-13"
+  },
+  {
+   "address": "3110 TEST ST",
+   "listing": "TESTOWNER D70DBC",
+   "notice": "PDF",
+   "outcome": "Status: RESCHEDULED",
+   "prop_city": null,
+   "prop_line1": "TESTOWNER B6A5E0",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_date": "2026-10-13"
+  },
+  {
+   "address": "482 TEST ST",
+   "listing": "TESTOWNER F2AB05",
+   "notice": "PDF",
+   "outcome": "Status: SOLD",
+   "prop_city": null,
+   "prop_line1": "TESTOWNER 9B5F8C",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_date": "2026-10-13"
+  },
+  {
+   "address": "7280 TEST ST",
+   "listing": "TESTOWNER A72FDE",
+   "notice": "PDF",
+   "outcome": "Status: CANCELLED",
+   "prop_city": "VALDERS",
+   "prop_line1": "TESTOWNER 273CF8",
+   "prop_state": "WI",
+   "prop_zip": "54245",
+   "sale_date": "2026-09-22"
+  },
+  {
+   "address": "8454 TEST ST",
+   "listing": "TESTOWNER 69B5CB",
+   "notice": "PDF",
+   "outcome": "Status: SOLD TO PLAINTIFF",
+   "prop_city": null,
+   "prop_line1": "TESTOWNER 39A9D6",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_date": "2026-09-22"
+  },
+  {
+   "address": "3340 TEST ST",
+   "listing": "TESTOWNER E4B0A2",
+   "notice": "PDF",
+   "outcome": "Status: SOLD",
+   "prop_city": "MANITOWOC",
+   "prop_line1": "TESTOWNER FFEEF9",
+   "prop_state": "WI",
+   "prop_zip": "54220",
+   "sale_date": "2026-08-25"
+  }
+ ],
+ "url": "https://manitowoccountywi.gov/departments/sheriff/sheriff-sales/"
+}
