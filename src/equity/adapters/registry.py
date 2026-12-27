@@ -15,15 +15,28 @@ from equity.adapters.assessment_ratios import (
 # REGISTRY is re-exported: importing it from here guarantees every adapter below is registered.
 from equity.adapters.base import REGISTRY as REGISTRY
 from equity.adapters.base import Adapter, register
+from equity.adapters.berks_deeds import (
+    BerksDeedTransactions,
+    BerksPropertySales,
+    BerksSheriffSaleResults,
+)
+from equity.adapters.berks_tax_sales import BerksTaxSaleSold
 from equity.adapters.bis_davidson import bis_davidson_adapters
 from equity.adapters.bis_lookup import bis_lookup_adapters
 from equity.adapters.bis_namepick import bis_namepick_adapters
 from equity.adapters.bristol_north import bristol_north_adapters
 from equity.adapters.burlington_press import burlington_press_adapters
 from equity.adapters.business_registry import all_registry_adapters
+from equity.adapters.butler_tax_claim import (
+    ButlerJudicialSales,
+    ButlerRepositoryList,
+    ButlerTaxSaleSurplus,
+    ButlerUpsetSale,
+)
 from equity.adapters.caselook import all_caselook_adapters
 from equity.adapters.ccs_asp import ccs_asp_adapters
 from equity.adapters.cds_public_inquiry import cds_public_inquiry_adapters
+from equity.adapters.centre_upset_sale import CentreUpsetSaleResults
 from equity.adapters.clatsop_records import clatsop_records_adapters
 from equity.adapters.clerktrack import clerktrack_adapters
 from equity.adapters.co_delinquent import ColoradoDelinquentTaxpayers
@@ -35,6 +48,7 @@ from equity.adapters.computer_arts import computer_arts_adapters
 from equity.adapters.cott_esearch import cott_esearch_adapters
 from equity.adapters.countysuite import all_countysuite_adapters
 from equity.adapters.countysuite_listing import all_countysuite_listing_adapters
+from equity.adapters.countysuite_sales import countysuite_sale_adapters
 from equity.adapters.courtview_eservices import all_courtview_adapters
 from equity.adapters.csv_parcels import all_csv_parcel_adapters
 from equity.adapters.ctrack_judgments import all_ctrack_judgment_adapters
@@ -46,11 +60,16 @@ from equity.adapters.death_records import (
     CookUnclaimedPersons,
 )
 from equity.adapters.deeds import all_deed_adapters
+from equity.adapters.dts_paxworld import dts_paxworld_adapters
 from equity.adapters.duprocess import duprocess_adapters
 from equity.adapters.dutchess_clerk import dutchess_clerk_adapters
 from equity.adapters.eagleweb import eagleweb_adapters
+from equity.adapters.eagleweb_liber import eagleweb_liber_adapters
+from equity.adapters.eagleweb_list import eagleweb_list_adapters
 from equity.adapters.edoctec_records import edoctec_records_adapters
 from equity.adapters.edoctec_webforms import edoctec_webforms_adapters
+from equity.adapters.elite_tax_sales import elite_tax_sale_adapters
+from equity.adapters.fayette_transfers import FayettePropertyTransfers
 from equity.adapters.federal.census_acs import CensusAcs5
 from equity.adapters.federal.cms_lists import CMSOptOutAffidavits, CMSRevokedProviders
 from equity.adapters.federal.cms_nppes import CMSNPPES
@@ -134,6 +153,7 @@ from equity.adapters.ims_probate import ims_probate_adapters
 from equity.adapters.in_dlgf_parcels import IndianaDLGFParcels
 from equity.adapters.in_hamilton_judgments import HamiltonJudgmentDockets
 from equity.adapters.indiana_sdf import IndianaSalesDisclosures
+from equity.adapters.issg_extract import all_issg_adapters
 from equity.adapters.ky.fayette_index import FayetteRecorderIndex
 from equity.adapters.ky.fayette_notebook import FayetteDailyNotebook
 from equity.adapters.landmarkweb import landmarkweb_adapters
@@ -173,6 +193,7 @@ from equity.adapters.recorderworks import recorderworks_adapters
 from equity.adapters.ri_providence import ProvidenceTaxRoll
 from equity.adapters.socrata_parcels import all_api_parcel_adapters
 from equity.adapters.state_parcels import all_state_adapters
+from equity.adapters.tn.davidson_circuit import DavidsonCircuit
 from equity.adapters.tn.hamilton_delinquent import (
     HamiltonTNDelinquentTaxes,
     HamiltonTNPersonalPropertyTaxes,
@@ -192,7 +213,9 @@ from equity.adapters.tx.denton_taxroll import (
     DentonPersonalPropertyDelinquent,
     DentonTaxRollDelinquent,
 )
+from equity.adapters.tx.district_delinquent import DISTRICT_DELINQUENT
 from equity.adapters.tx.fort_bend_constable_sales import FortBendConstableSales
+from equity.adapters.tx.geo_delinquent import GEO_DELINQUENT
 from equity.adapters.tx.harris_clerk_rp import HarrisClerkRealProperty
 from equity.adapters.tx.harris_district import HarrisDistrictCivilJudgments
 from equity.adapters.tx.harris_district_addresses import HarrisDistrictCivilPartyAddresses
@@ -220,11 +243,14 @@ from equity.adapters.vt_probate_calendars import VermontProbateCalendars
 from equity.adapters.vt_pttr_archive import VermontTransferArchive
 from equity.adapters.wa_digital_archives import wa_digital_archives_adapters
 from equity.adapters.wa_judgments import WaSuperiorJudgments
+from equity.adapters.wayne_sale_lists import wayne_sale_list_adapters
 from equity.adapters.wells import all_well_adapters
 from equity.adapters.wi_retr import WisconsinTransferReturns
 from equity.adapters.wv.delinquent import WVDelinquentProperties
 from equity.adapters.wv.parcelweb import MonongaliaParcelWeb
 from equity.adapters.wv.statewide_parcels import WVStatewideParcels
+from equity.adapters.wv_delinquent_lands import WvCertifiedLands
+from equity.adapters.york_tax_claims import YorkDelinquentTaxes
 from equity.adapters.zoning import LocalZoningAdapter, all_zoning_adapters
 
 _ALL: tuple[type[Adapter], ...] = (
@@ -238,6 +264,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *all_state_adapters(),
     *all_api_parcel_adapters(),
     *all_csv_parcel_adapters(),
+    *all_issg_adapters(),  # Ohio auditors' extracts: home taxes, special assessments
     *all_zoning_adapters(),
     *all_lien_adapters(),
     *all_well_adapters(),
@@ -267,10 +294,26 @@ _ALL: tuple[type[Adapter], ...] = (
     WisconsinTransferReturns,
     OregonDelinquentTaxpayers,
     ColoradoDelinquentTaxpayers,
+    WvCertifiedLands,
+    *countysuite_sale_adapters(),
+    BerksDeedTransactions,  # Berks County PA recorder's weekly deed reports
+    BerksPropertySales,  # Berks County PA assessment office's monthly sales workbooks
+    BerksSheriffSaleResults,  # Berks County PA sheriff's sale results
+    BerksTaxSaleSold,  # Berks County PA tax claim bureau's sold lists
+    ButlerUpsetSale,  # Butler County PA upset tax sale list
+    ButlerJudicialSales,  # Butler County PA judicial tax sales and their results
+    ButlerRepositoryList,  # Butler County PA tax claim repository list
+    ButlerTaxSaleSurplus,  # Butler County PA tax sale excess funds
+    CentreUpsetSaleResults,  # Centre County PA upset tax sale results
+    YorkDelinquentTaxes,  # York County PA delinquent property tax claims
+    FayettePropertyTransfers,  # Fayette County PA recorder's weekly deed transfers
+    *wayne_sale_list_adapters(),  # Wayne County PA repository and private tax sale lists
     AlleghenyAssessments,
     ProvidenceTaxRoll,
     HarrisJPJudgments,
     TravisTaxDelinquent,
+    *DISTRICT_DELINQUENT,  # delinquent rolls Texas appraisal districts post
+    *GEO_DELINQUENT,  # the same, numbered by geographic id (Kerr, Red River)
     DallasTaxRollDelinquent,
     TarrantTaxRollDelinquent,
     TarrantPersonalPropertyDelinquent,
@@ -318,6 +361,7 @@ _ALL: tuple[type[Adapter], ...] = (
     WayneRecordings,  # Wayne County PA: mortgages and deeds printed in its journal
     WayneJournal,  # Wayne County PA: its journal's judgment docket and civil actions
     *all_legal_journal_adapters(),  # Pennsylvania judgments printed in county legal journals
+    DavidsonCircuit,  # Nashville Circuit Court judgments on the clerk's free CaseSearch
     *all_psi_adapters(),  # Pennsylvania prothonotary judgments on the PSI viewer
     *all_tyler_eagleweb_adapters(),  # Pennsylvania recorder indexes on Tyler EagleWeb
     *landmarkweb_adapters(),  # LandmarkWeb recorder searches, one per county config
@@ -328,6 +372,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *cds_public_inquiry_adapters(),  # Creative Data Solutions Public Inquiry clerks (FL)
     *bis_lookup_adapters(),  # BIS "The Lookup" registers of deeds (NC)
     *edoctec_records_adapters(),  # eDocTec PublicRecords county clerks (TX)
+    *dts_paxworld_adapters(),  # DTS PAXWorld recorders (OH)
     *cott_esearch_adapters(),  # Cott eSearch clerks (SC)
     *duprocess_adapters(),  # DuProcess Web Inquiry chancery clerks (MS)
     *eagleweb_adapters(),  # Tyler EagleWeb recorders, guest sessions (WA, CO, MT, NM, UT, WY, CA)
@@ -339,12 +384,15 @@ _ALL: tuple[type[Adapter], ...] = (
     *cogov_index_adapters(),  # cogov.net county clerk (Canadian OK)
     *clerktrack_adapters(),  # ClerkTrack Web county clerks (NM)
     *edoctec_webforms_adapters(),  # eDocTec WebForms county clerk (Fayette TX)
+    *eagleweb_list_adapters(),  # Tyler EagleWeb result lists (Lubbock and Tom Green TX)
     *computer_arts_adapters(),  # Computer Arts Recorded Documents recorders (ID)
     *bis_namepick_adapters(),  # BIS name-pick register of deeds (Forsyth NC)
     *mtcounty_webx_adapters(),  # mtcounty.com Document Search recorders (MT)
     *ccs_asp_adapters(),  # Courthouse Computer Systems ASP land index (no county configured)
-    *bis_davidson_adapters(),  # BIS The Lookup, Tennessee form (Shelby TN)
     *bristol_north_adapters(),  # Northern Bristol MA Registry of Deeds (Taunton)
+    *bis_davidson_adapters(),  # BIS The Lookup, Tennessee form (Shelby TN), Kentucky (Henderson)
+    *eagleweb_liber_adapters(),  # Tyler EagleWeb, Michigan liber/page rows (Muskegon MI)
+    *elite_tax_sale_adapters(),  # PA tax sale results (Elite Revenue Solutions)
     *burlington_press_adapters(),  # Burlington NJ County Clerk PRESS
     *dutchess_clerk_adapters(),  # Dutchess NY County Clerk Document Search
     *ims_probate_adapters(),  # DeKalb AL Judge of Probate records (IMS)

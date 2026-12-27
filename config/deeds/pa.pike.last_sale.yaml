@@ -1,0 +1,30 @@
+source_id: pa.pike.last_sale
+state: PA
+county_fips: "42103"
+# Pike County PA parcel layer (the layer pa.pike.parcels reads): each parcel's latest sale as the
+# assessment office carries it: StebDate (M/D/YYYY text, the sale date reported to the State Tax
+# Equalization Board), StebCon (the consideration), Grantor (the seller) and the deed book and
+# page. Rows without a map number are not read. A trailing '*' on Grantor is cut. One DEED
+# instrument per parcel and sale date.
+api: arcgis
+layer_url: https://gis.pikepa.org/arcgis/rest/services/PikeCo_Parcels/MapServer/1
+where: "MAP_JOIN IS NOT NULL AND StebDate IS NOT NULL"
+order_by: [OBJECTID]
+select: [OBJECTID, MAP_JOIN, StebDate, StebCon, Grantor, DeedBook, DeedPage]
+date_field: StebDate
+date_format: {StebDate: mdy}
+partition: oid       # object id windows, no date window on the server
+oid_window: 2000
+min_interval_s: 2.0
+uid: [MAP_JOIN, StebDate]
+doc_type: DEED
+doc_type_raw: Pike County PA assessor last sale
+consideration: StebCon
+parties: [{role: grantor, name: Grantor, cut_at: "*"}]
+parcel: {kind: pin, field: MAP_JOIN, county_fips: "42103"}   # = pa.pike.parcels parcel_id
+terms:
+  url: https://www.pikepa.org/government/gis___tax_administration/index.php
+  summary: "No login, token or fee. Pike County PA GIS / Tax Administration ArcGIS Server map service behind the county parcel map. No licence or copyright text on the service and no data-use clause on the county GIS page (read 2026-12-23); the page also offers a GIS / tax data request form. gis.pikepa.org/robots.txt allows the path."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
