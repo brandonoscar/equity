@@ -329,3 +329,24 @@ def test_lien_order_leaves_what_the_record_cannot_settle_unknown() -> None:
     sw["encumbrances"].append(enc("M1"))  # a known extra is still a miss
     assert compare_lien_order(exp, sw, "NYC")["outcome"] == "miss"
     assert compare_lien_order({**exp, "cannot_know": []}, sw, "NYC")["checks"]["extra_open"] == 2
+
+
+def test_county_roll_reads_joint_owners_and_the_delinquent_lien() -> None:
+    from equity.audit_software import compare_county_roll
+
+    exp = {"roll_owner": "TESTOWNER A ONE J/S TESTOWNER B TWO", "market_value": 1000.0,
+           "homestead": "Y", "delinquent": 12.5,
+           "last_transfer": {"date": "2024-01-02",
+                             "to": "TESTOWNER A ONE J/S TESTOWNER B TWO"}}  # fmt: skip
+    lien = {"doc_type": "TAX_LIEN_STATE", "released": False}
+    sw = {"parcel_found": True, "roll_owners": ["TESTOWNER B TWO", "TESTOWNER A ONE"],
+          "chain_owners": ["TESTOWNER A ONE", "TESTOWNER B TWO"],
+          "deeds": [{"recorded_on": "2024-01-02"}], "tax_delinquency": 0,
+          "values": [{"appraised_total": 1000.0, "homestead": True}],
+          "encumbrances": [lien]}  # fmt: skip
+    assert compare_county_roll(exp, sw)["outcome"] == "match"
+    r = compare_county_roll({**exp, "delinquent": 0}, sw)
+    assert r["cause"] == "OH: delinquent taxes shown, roll has none" and r["question"]
+    r = compare_county_roll(exp, {**sw, "encumbrances": [], "deeds": []})
+    assert [m["cause"] for m in r["misses"]] == ["OH: latest transfer not in the chain",
+                                                 "OH: delinquent taxes not shown"]  # fmt: skip

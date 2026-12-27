@@ -15,7 +15,9 @@ approved, the case carries a `question`.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import os
+import re
 import sys
 from collections.abc import Mapping
 from pathlib import Path
@@ -116,6 +118,10 @@ def software_parcel(con: duckdb.DuckDBPyConnection, parcel_uid: str) -> dict[str
                   for d in chain],
         "encumbrances": [_encumbrance(e) for e in rep.get("encumbrances") or []],
         "tax_delinquency": len(rep.get("tax_delinquency") or []),
+        "values": [{k: (float(v) if k in ("appraised_total", "assessed_value") and v is not None
+                        else v) for k, v in r.items()
+                    if k in ("source_id", "tax_year", "appraised_total", "assessed_value",
+                             "homestead")} for r in rep.get("parcel") or []],
         "gaps": rep.get("gaps") or [],
         "doc_ids": sorted({_doc_id(str(d[0])) for d in con.execute(
             "SELECT DISTINCT instrument_uid FROM instrument_parcels WHERE parcel_uid = ?",
@@ -553,6 +559,73 @@ def compare_bankruptcy(exp: Mapping[str, Any], sw: Mapping[str, Any]) -> dict[st
     return verdict(misses, checks, unknown)
 
 
+def _all_words(names: list[str]) -> str:
+    return words(" ".join(names))
+
+
+def _roll_names(text: str | None) -> str:
+    """An Ohio roll or transfer owner as printed: owners joined by " J/S " (joint with right of
+    survivorship), compared as the words of the names without the joint marker."""
+    return _all_words(re.split(r"\s+J/S\s+", str(text or "")))
+
+
+def compare_county_roll(exp: Mapping[str, Any], sw: Mapping[str, Any]) -> dict[str, Any]:
+    """A parcel against its county Auditor's own files (tax roll and transfer history): the
+    owner of record, the latest transfer in the chain, the market value and its tax year, the
+    homestead flag, and whether taxes are delinquent. A foreclosure step the roll prints is
+    shown, not scored (the software holds none: see the foreclosure_stage kind)."""
+    if not sw.get("parcel_found"):
+        return verdict([("missing_data", "OH: parcel not in index")])
+    misses: list[tuple[str, str]] = []
+    checks: dict[str, Any] = {}
+    roll = _all_words(list(sw.get("roll_owners") or []))
+    checks["roll_owner"] = roll == _roll_names(exp.get("roll_owner"))
+    if not checks["roll_owner"]:
+        misses.append(("wrong_rule", "OH: owner of record differs from the roll"))
+    t = exp.get("last_transfer")
+    if t:
+        dates = {str(d.get("recorded_on"))[:10] for d in sw.get("deeds") or []}
+        chain = _all_words(list(sw.get("chain_owners") or []))
+        checks["transfer_in_chain"] = t["date"] in dates
+        checks["chain_owner"] = chain == _roll_names(t["to"])
+        if not checks["transfer_in_chain"]:
+            misses.append(("missing_data", "OH: latest transfer not in the chain"))
+        elif not checks["chain_owner"]:
+            misses.append(("wrong_rule", "OH: chain owner differs from the latest transfer"))
+    vals = [v for v in sw.get("values") or [] if v.get("appraised_total") is not None]
+    if exp.get("market_value") is not None:
+        got = vals[0]["appraised_total"] if vals else None
+        checks["value"] = {"expected": exp["market_value"], "software": got}
+        if got is None:
+            misses.append(("missing_data", "OH: market value not loaded"))
+        elif abs(float(got) - float(exp["market_value"])) > 0.5:
+            misses.append(("wrong_rule", "OH: market value differs from the roll"))
+    hs = str(exp.get("homestead") or "").upper() in ("Y", "YES", "1", "TRUE")
+    sw_hs = any(bool(v.get("homestead")) for v in sw.get("values") or [])
+    checks["homestead"] = {"expected": hs, "software": sw_hs}
+    if hs != sw_hs:
+        misses.append(("wrong_rule", "OH: homestead flag differs from the roll"))
+    late = float(exp.get("delinquent") or 0) > 0
+    # the delinquent list is loaded as an open state tax lien on the parcel (lien stack); a
+    # tax-delinquency snapshot source fills the report's tax_delinquency instead
+    sw_late = bool(sw.get("tax_delinquency")) or any(
+        e.get("doc_type") == "TAX_LIEN_STATE" and not e.get("released")
+        for e in sw.get("encumbrances") or []
+    )
+    checks["delinquent"] = {"expected": late, "software": sw_late}
+    if late != sw_late:
+        misses.append(("missing_data" if late else "wrong_rule",
+                       "OH: delinquent taxes "
+                       + ("not shown" if late else "shown, roll has none")))  # fmt: skip
+    checks["foreclosure_step"] = exp.get("foreclosure_step")
+    question = None
+    if sw_late and not late:
+        question = ("Trumbull: the delinquent list's total for a parcel can be the year's unpaid "
+                    "tax while the roll shows nothing past due. Is a current-year unpaid half a "
+                    "delinquent tax lien?")  # fmt: skip
+    return verdict(misses, checks, question=question)
+
+
 def software_coverage(con: duckdb.DuckDBPyConnection, fips: str) -> dict[str, Any]:
     """Does the index hold recorded mortgages or releases in this county (recorder_counties:
     where senior debt can be known), and how many parcels."""
@@ -981,6 +1054,9 @@ def answer(con: duckdb.DuckDBPyConnection, case: dict[str, Any],
         sw = software_person(con, subj["person"], puid, "NY")
         case["software"] = sw
         case["result"] = compare_clean(exp, sw)
+    elif kind == "county_roll":
+        case["software"] = reads.parcel(str(subj["parcel_uid"]))
+        case["result"] = compare_county_roll(exp, case["software"])
     elif kind == "coverage":
         sw = software_coverage(con, str(subj["fips"]))
         case["software"] = sw
@@ -1038,6 +1114,200 @@ def run(path: Path, db: Path, again: bool = False, extra_refs: list[Path] | None
     return n
 
 
+def case_subjects(case: Mapping[str, Any]) -> dict[str, set[str]]:
+    """The keys one case's reads start from: parcels, instruments, party refs, court cases and
+    business names (write_slice widens them to every row those reads join to)."""
+    subj, exp = case.get("subject") or {}, case.get("expected") or {}
+    out: dict[str, set[str]] = {"parcels": set(), "instruments": set(), "refs": set(),
+                                "cases": set(), "llcs": set()}  # fmt: skip
+    if subj.get("bbl"):
+        out["parcels"].add(nyc_parcel_uid(str(subj["bbl"])))
+    if subj.get("opa"):
+        out["parcels"].add(phl_parcel_uid(str(subj["opa"])))
+    if subj.get("parcel_uid"):
+        out["parcels"].add(str(subj["parcel_uid"]))
+    for x in exp.get("lots") or []:
+        if x.get("bbl"):
+            out["parcels"].add(nyc_parcel_uid(str(x["bbl"])))
+    if exp.get("lot"):
+        out["parcels"].add(nyc_parcel_uid(str(exp["lot"])))
+    out["parcels"] |= {str(p) for p in exp.get("parcels") or []}
+    if subj.get("instrument_uid"):
+        out["instruments"].add(str(subj["instrument_uid"]))
+    if subj.get("warrant_id"):
+        out["instruments"].add(stable_id("ny.dtf.tax_warrants", "lien", str(subj["warrant_id"])))
+    if subj.get("oath_ticket"):
+        out["instruments"].add(stable_id("ny.nyc.oath.judgments", "lien", str(subj["oath_ticket"])))
+    for k in ("debtor_ref", "owner_ref"):
+        if subj.get(k):
+            out["refs"].add(str(subj[k]))
+    if subj.get("court") and subj.get("docket_number"):
+        out["cases"].add(bk_case_uid(str(subj["court"]), str(subj["docket_number"])))
+    if subj.get("llc"):
+        out["llcs"].add(str(subj["llc"]))
+    return out
+
+
+# Tables read whole when no key narrows them (small lookups); any other table with no key the
+# slice knows is written empty, and verify_slice shows whether a case needed it.
+SLICE_WHOLE_ROWS = 1_000_000
+
+
+def write_slice(con: duckdb.DuckDBPyConnection, cases: list[dict[str, Any]], out: Path,
+                log: Any = print) -> dict[str, int]:  # fmt: skip
+    """A private index file holding only the rows the cases' reads touch: their parcels and
+    every document on them (and one reference hop out), the parties of those documents, the
+    owners, every record under an owner's or debtor's exact name (the title report's same-name
+    reads, the leads and their owner parcels), the courts' cases and the business records.
+    Its tables and views are the index's own, so the audit runs on it unchanged. Returns the
+    rows written per table."""
+    keys: dict[str, set[str]] = {"parcels": set(), "instruments": set(), "refs": set(),
+                                 "cases": set(), "llcs": set()}  # fmt: skip
+    for c in cases:
+        for k, v in case_subjects(c).items():
+            keys[k] |= v
+    con.execute("CREATE OR REPLACE TEMP TABLE sl_p (parcel_uid VARCHAR)")
+    con.execute("CREATE OR REPLACE TEMP TABLE sl_i (instrument_uid VARCHAR)")
+    con.execute("CREATE OR REPLACE TEMP TABLE sl_party (source_id VARCHAR, party_id VARCHAR)")
+    con.execute("CREATE OR REPLACE TEMP TABLE sl_c (case_uid VARCHAR)")
+    con.execute("CREATE OR REPLACE TEMP TABLE sl_k (name_key VARCHAR)")
+    for sql, params in (
+        ("INSERT INTO sl_p VALUES (?)", [[p] for p in keys["parcels"]]),
+        ("INSERT INTO sl_i VALUES (?)", [[i] for i in keys["instruments"]]),
+        ("INSERT INTO sl_party VALUES (?, ?)",
+         [r.split(":", 1) for r in keys["refs"] if ":" in r]),
+        ("INSERT INTO sl_c VALUES (?)", [[c] for c in keys["cases"]]),
+        ("INSERT INTO sl_k SELECT name_key(?)", [[n] for n in keys["llcs"]]),
+    ):  # fmt: skip
+        if params:
+            con.executemany(sql, params)
+    # the parties named: owners of the parcels and the identity refs' own owner parcels
+    con.execute("""INSERT INTO sl_p SELECT DISTINCT o.parcel_uid FROM owners o
+                   JOIN sl_party USING (source_id, party_id)""")
+    # people: owners, debtors of the documents and identity refs, by exact name
+    con.execute("""INSERT INTO sl_party SELECT DISTINCT o.source_id, o.party_id FROM owners o
+                   JOIN sl_p USING (parcel_uid)""")
+    con.execute("""INSERT INTO sl_party SELECT DISTINCT ip.source_id, ip.party_id
+                   FROM instrument_parties ip JOIN sl_i USING (instrument_uid)""")
+    con.execute("""INSERT INTO sl_party SELECT DISTINCT cp.source_id, cp.party_id
+                   FROM case_parties cp JOIN sl_c USING (case_uid)""")
+    con.execute("""INSERT INTO sl_k SELECT DISTINCT n.name_key FROM names n
+                   JOIN sl_party USING (source_id, party_id) WHERE n.name_key <> ''""")
+    # the leads under those names and the parcels of their owner records (software_claims)
+    con.execute("""INSERT INTO sl_party SELECT DISTINCT split_part(r, ':', 1),
+                          split_part(r, ':', 2)
+                   FROM (SELECT unnest(owner_refs) AS r FROM leads JOIN sl_k USING (name_key))""")
+    con.execute("""INSERT INTO sl_p SELECT DISTINCT o.parcel_uid FROM owners o
+                   JOIN sl_party USING (source_id, party_id)""")
+    con.execute("""INSERT INTO sl_i SELECT DISTINCT instrument_uid FROM instrument_parcels
+                   JOIN sl_p USING (parcel_uid)""")
+    # every record under the same exact names (title report same-name reads, grade_pair)
+    con.execute("""INSERT INTO sl_party SELECT DISTINCT n.source_id, n.party_id FROM names n
+                   JOIN sl_k USING (name_key)""")
+    con.execute("""INSERT INTO sl_i SELECT DISTINCT ip.instrument_uid FROM instrument_parties ip
+                   JOIN sl_party USING (source_id, party_id)""")
+    con.execute("""INSERT INTO sl_c SELECT DISTINCT cp.case_uid FROM case_parties cp
+                   JOIN sl_party USING (source_id, party_id)""")
+    # one reference hop out of every document (payoffs, assignments, renewals)
+    con.execute("""INSERT INTO sl_i SELECT r.from_uid FROM instrument_refs r
+                   JOIN sl_i i ON r.to_uid = i.instrument_uid
+                   UNION SELECT r.to_uid FROM instrument_refs r
+                   JOIN sl_i i ON r.from_uid = i.instrument_uid""")
+    con.execute("""INSERT INTO sl_party SELECT DISTINCT ip.source_id, ip.party_id
+                   FROM instrument_parties ip JOIN sl_i USING (instrument_uid)""")
+    for t, col in (("sl_p", "parcel_uid"), ("sl_i", "instrument_uid"), ("sl_c", "case_uid"),
+                   ("sl_k", "name_key")):  # fmt: skip
+        con.execute(f"CREATE OR REPLACE TEMP TABLE {t} AS SELECT DISTINCT {col} FROM {t}")  # noqa: S608
+    con.execute("CREATE OR REPLACE TEMP TABLE sl_party AS SELECT DISTINCT * FROM sl_party")
+    con.execute("""CREATE OR REPLACE TEMP TABLE sl_a AS
+                   SELECT address_id FROM names JOIN sl_party USING (source_id, party_id)
+                   UNION SELECT situs_address_id FROM parcels JOIN sl_p USING (parcel_uid)""")
+    filters = {
+        "parcel_uid": "parcel_uid IN (SELECT parcel_uid FROM sl_p)",
+        "instrument_uid": "instrument_uid IN (SELECT instrument_uid FROM sl_i)",
+        "from_uid": "from_uid IN (SELECT instrument_uid FROM sl_i)",
+        "to_uid": "to_uid IN (SELECT instrument_uid FROM sl_i)",
+        "case_uid": "case_uid IN (SELECT case_uid FROM sl_c)",
+        "party_id": "(source_id, party_id) IN (SELECT (source_id, party_id) FROM sl_party)",
+        "name_key": "name_key IN (SELECT name_key FROM sl_k)",
+        "address_id": "address_id IN (SELECT address_id FROM sl_a)",
+    }
+    db = con.execute("SELECT current_database()").fetchone()
+    src = str(db[0]) if db else "main"
+    out.unlink(missing_ok=True)
+    con.execute(f"ATTACH '{out}' AS sl")
+    tables = con.execute("""SELECT t.table_name, t.estimated_size,
+                                   list(c.column_name ORDER BY c.column_index)
+                            FROM duckdb_tables() t JOIN duckdb_columns() c
+                              USING (database_name, schema_name, table_name)
+                            WHERE t.database_name = ? AND t.schema_name = 'main'
+                            GROUP BY ALL ORDER BY 1""", [src]).fetchall()  # fmt: skip
+    counts: dict[str, int] = {}
+    for table, size, cols in tables:
+        conds = [f for c, f in filters.items() if c in cols
+                 and (c != "party_id" or "source_id" in cols)]  # fmt: skip
+        where = (" OR ".join(conds) if conds
+                 else "true" if int(size) <= SLICE_WHOLE_ROWS else "false")  # fmt: skip
+        sql = f'CREATE TABLE sl."{table}" AS SELECT * FROM "{src}".main."{table}" WHERE {where}'  # noqa: S608
+        con.execute(sql)
+        n = con.execute(f'SELECT count(*) FROM sl."{table}"').fetchone()  # noqa: S608
+        counts[table] = int(n[0]) if n else 0
+    views = con.execute("SELECT sql FROM duckdb_views() WHERE database_name = ? AND "
+                        "schema_name = 'main' AND NOT internal", [src]).fetchall()  # fmt: skip
+    for (view,) in views:
+        con.execute("USE sl")
+        try:
+            con.execute(str(view))
+        finally:
+            con.execute(f"USE {src}")
+    con.execute("DETACH sl")
+    log(f"slice: {sum(counts.values()):,} rows in {sum(1 for v in counts.values() if v)} tables")
+    return counts
+
+
+def holdout(case_id: str, share: float = 0.3) -> bool:
+    """Whether a case is held out of tuning: a fixed 30% by the hash of its id, so the same
+    cases stay held out from run to run and nobody picks them."""
+    h = int(hashlib.sha256(case_id.encode()).hexdigest()[:8], 16)
+    return h / 0x100000000 < share
+
+
+def counts_report(cases: list[dict[str, Any]]) -> str:
+    """The nightly report: per kind the five results and the score, then the misses per kind,
+    tag and cause, for the held-out cases only. Counts and the audit's fixed cause strings
+    only: no case id, name, address, document number or error text."""
+    from equity.audit import RESULTS, accuracy, case_misses
+
+    held = [c for c in cases if c.get("result") and holdout(str(c["id"]))]
+    kinds: dict[str, dict[str, int]] = {}
+    leaks: dict[tuple[str, str, str], int] = {}
+    for c in held:
+        k = kinds.setdefault(str(c["kind"]), dict.fromkeys(RESULTS, 0))
+        out = str(c["result"].get("outcome"))
+        k[out] = k.get(out, 0) + 1
+        for tag, cause in case_misses(c["result"]):
+            key = (str(c["kind"]), tag, _cause_class(cause))
+            leaks[key] = leaks.get(key, 0) + 1
+    lines = [f"held-out cases: {len(held)} of {len(cases)}", "",
+             "| kind | " + " | ".join(RESULTS) + " | score | cannot be known |",
+             "|---" * (len(RESULTS) + 3) + "|"]  # fmt: skip
+    for kind, k in sorted(kinds.items()):
+        acc, cannot = accuracy(k)
+        lines.append(f"| {kind} | " + " | ".join(str(k[r]) for r in RESULTS)
+                     + f" | {'-' if acc is None else f'{acc:.0%}'}"
+                     + f" | {'-' if cannot is None else f'{cannot:.0%}'} |")  # fmt: skip
+    lines += ["", "| misses | kind | tag | cause |", "|---|---|---|---|"]
+    for (kind, tag, cause), n in sorted(leaks.items(), key=lambda x: (-x[1], x[0])):
+        lines.append(f"| {n} | {kind} | {tag} | {cause} |")
+    return "\n".join(lines) + "\n"
+
+
+def _cause_class(cause: str) -> str:
+    """A cause as the audit writes it, with anything that is not its fixed wording (a count,
+    a document type read from a source) replaced, so the report carries no source text."""
+    return re.sub(r"\([^)]*\)$", "(...)", re.sub(r"\d+", "N", cause))
+
+
 def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -1047,7 +1317,20 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     r.add_argument("--again", action="store_true", help="re-run cases that have a result")
     r.add_argument("--extra-refs", type=Path, action="append", default=None,
                    help="instrument_ref Parquet to read as if loaded (repeatable)")  # fmt: skip
+    sl = sub.add_parser("slice", help="write the rows the cases read to a private index file")
+    sl.add_argument("out", type=Path)
+    sl.add_argument("cases", type=Path, nargs="+")
+    sl.add_argument("--db", type=Path, default=DEFAULT_DB)
+    rep = sub.add_parser("report", help="counts-only report of the held-out cases")
+    rep.add_argument("cases", type=Path, nargs="+")
     args = ap.parse_args(argv)
+    if args.cmd == "slice":
+        con = connect(args.db, read_only=True)
+        write_slice(con, [c for p in args.cases for c in load(p)["cases"]], args.out)
+        return 0
+    if args.cmd == "report":
+        print(counts_report([c for p in args.cases for c in load(p)["cases"]]), end="")
+        return 0
     print(f"ran {run(args.cases, args.db, args.again, args.extra_refs)} cases")
     return 0
 

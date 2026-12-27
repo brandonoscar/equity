@@ -70,6 +70,7 @@ KINDS: dict[str, int] = {
     "tax_sale": 50,
     "clean": 50,
     "coverage": 20,
+    "county_roll": 50,
 }
 TAGS = ("missing_data", "wrong_match", "wrong_rule")
 # match: right. miss: wrong (every difference is listed in result.misses). unknown: the

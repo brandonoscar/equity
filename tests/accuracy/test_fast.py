@@ -160,3 +160,32 @@ def test_a_broken_rule_fails_the_floors(con: duckdb.DuckDBPyConnection) -> None:
         broken = audit.score({"cases": answer_all(con)})
     assert any(line.startswith(("mortgage", "title")) for line in
                audit.below_floors(broken, _floors()["fast"]))  # fmt: skip
+
+
+def test_a_slice_answers_every_case_as_the_index_does(
+    con: duckdb.DuckDBPyConnection, answered: dict[str, dict[str, Any]], tmp_path: Path
+) -> None:
+    """The nightly run reads a private slice of the index holding only the rows its cases
+    touch (audit_software.write_slice): every case must get the same answer from it."""
+    counts = audit_software.write_slice(con, CASES, tmp_path / "slice.duckdb", log=lambda _m: 0)
+    total = con.execute("SELECT sum(estimated_size) FROM duckdb_tables()").fetchone()
+    assert 0 < sum(counts.values()) <= int(total[0] if total else 0)
+    sl = connect(tmp_path / "slice.duckdb", read_only=True)
+    try:
+        got = {c["id"]: c for c in answer_all(sl)}
+    finally:
+        sl.close()
+    for cid, c in answered.items():
+        assert got[cid]["result"] == c["result"], cid
+
+
+def test_counts_report_names_no_case() -> None:
+    cases = [{"id": f"case-{i}", "kind": "title",
+              "result": {"outcome": "miss", "misses": [
+                  {"tag": "missing_data", "cause": "PHL: latest deed not in chain (DEED 12)"}]}}
+             for i in range(40)]  # fmt: skip
+    rep = audit_software.counts_report(cases)
+    held = sum(audit_software.holdout(c["id"]) for c in cases)
+    assert 0 < held < 40 and f"held-out cases: {held} of 40" in rep
+    assert "case-" not in rep and "12" not in rep
+    assert "PHL: latest deed not in chain (...)" in rep
