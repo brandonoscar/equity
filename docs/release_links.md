@@ -56,3 +56,43 @@ mortgage didn't qualify, so the release took the only mortgage that did. Causes:
 spellings (`CITIZENS NA` and `CITIZENS`, `FCU` and `FEDERAL CREDIT UNION`), no lender named on
 the right mortgage, MERS releasing a loan that doesn't name it, and servicers with no recorded
 assignment.
+
+## Philadelphia (2026-12-27)
+
+`pa.philadelphia.rtt` records no citations, so every payoff there goes through this rule. Its
+records stream into about 150 MB of mortgages, payoffs and their names (the full source is 3 GB).
+
+| | Today's rule | `release_links` |
+|---|---:|---:|
+| Mortgages | 1,217,990 | 1,217,990 |
+| Payoffs | 1,152,440 | 1,152,440 |
+| Mortgages called paid | 624,127 | 581,244 |
+| Payoffs used | 898,739 (several on one loan) | at most one loan each |
+| Paid by both rules | 415,728 | 415,728 |
+| Paid before, open now | 208,399 (138,401 of them `one_of_n`) | |
+| Open before, paid now | 165,516 | |
+
+Across all of Philadelphia, both rules see the same records. These counts are not limited to the
+weekly match's matched parcels.
+
+### Hand check of 40
+
+20 drawn from "open before, paid now" and 20 from "paid before, open now", in a fixed hash order.
+They were read against the lot's own recorded documents (dates, borrowers by masked key, lender
+names), not against the paper documents. The working file, with names, stays under
+`data/derived/` (git-ignored).
+
+| Call | Count |
+|---|---:|
+| Open before, paid now: the records support the payoff (the payoff's lender is the loan's, or one lender's payoffs equal its loans) | 20 of 20 |
+| Paid before, open now: right, today's rule had credited a payoff from another lender | 10 of 20 |
+| Paid before, open now: one of several loans, the records don't say which | 3 of 20 |
+| Paid before, open now: can't be settled from the index (a servicer or successor bank with no recorded assignment) | 4 of 20 |
+| Paid before, open now: too cautious, likely paid (lender name variants such as `BANK DV SUSQUEHANNA`, and one misspelt name) | 3 of 20 |
+
+The first hand check, before MERS ties were narrowed, found 7 too-cautious cases out of 20. Four
+of them were a release naming its lender and MERS, which tied it to every MERS loan on the lot.
+That rule is now narrowed.
+
+What this doesn't measure: the share of Philadelphia calls that are right overall. Philadelphia
+has no citations, so it has no answer key.
