@@ -48,7 +48,7 @@ _SEARCH_ID = re.compile(r"docSearchResults\.jsp\?searchId=(\d+)")
 # A row opens with a cell <td><strong>TYPE<br/>NUMBER</strong>; the type and number are a link to
 # the document on some counties, plain text on others (the link is then in the next cell).
 _ROW = re.compile(r"<td>\s*<strong>(.*?)</strong>", re.S)
-_NODE = re.compile(r"viewDoc\.jsp\?node=([A-Za-z0-9]+)")
+_NODE = re.compile(r"viewDoc\.jsp\?node=([A-Za-z0-9_-]+)")
 _BR = re.compile(r"<br\s*/?>", re.I)
 _DOC_TYPE_TOTAL = re.compile(
     r'name="docTypeTotal"[^>]*value="(\d+)"|value="(\d+)"[^>]*name="docTypeTotal"'
