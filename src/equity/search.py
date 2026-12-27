@@ -505,6 +505,11 @@ def strict_keys(con: duckdb.DuckDBPyConnection, key: str) -> set[str]:
     return {str(r[0]) for r in rows}
 
 
+# A cut in a fixed order, so the same search gives the same answer every time; by hash, so it
+# does not favor names early in the alphabet.
+_CAPPED = f"GROUP BY name_key ORDER BY hash(name_key), name_key LIMIT {MAX_CANDIDATES}"
+
+
 def candidate_keys(con: duckdb.DuckDBPyConnection, key: str) -> list[str]:
     """name_keys worth scoring: the exact key and its nickname variants, every name holding all
     the query's words in some form (strict_keys), and, only when that finds few, names holding
@@ -522,19 +527,20 @@ def candidate_keys(con: duckdb.DuckDBPyConnection, key: str) -> list[str]:
     out = {key}
     for word in rare:
         out |= {str(r[0]) for r in con.execute(
-            f"SELECT DISTINCT name_key FROM name_words WHERE word = ? LIMIT {MAX_CANDIDATES}",  # noqa: S608
+            f"SELECT name_key FROM name_words WHERE word = ? {_CAPPED}",  # noqa: S608
             [word]).fetchall()}  # fmt: skip
     long_words = sorted((w for w in words if len(w) >= 3 and w.isalpha()),
                         key=lambda w: (-len(w), w))[:2]  # fmt: skip
     if long_words:
         sounds = _sounds(con, long_words)
         alike = [str(r[0]) for r in con.execute(
-            f"SELECT word FROM word_sounds WHERE sound IN {_in(sounds)} LIMIT 2000"  # noqa: S608
+            f"SELECT word FROM word_sounds WHERE sound IN {_in(sounds)} "  # noqa: S608
+            "ORDER BY hash(word), word LIMIT 2000"
         ).fetchall()]  # fmt: skip
         if alike:
             out |= {str(r[0]) for r in con.execute(
-                f"SELECT DISTINCT name_key FROM name_words WHERE word IN {_in(alike)} "  # noqa: S608
-                f"LIMIT {MAX_CANDIDATES}").fetchall()}  # fmt: skip
+                f"SELECT name_key FROM name_words WHERE word IN {_in(alike)} "  # noqa: S608
+                f"{_CAPPED}").fetchall()}  # fmt: skip
     return sorted(out | strict | set(nickname_keys(con, key)))
 
 
