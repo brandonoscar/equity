@@ -734,6 +734,27 @@ page `1234` on the state's assessment roll. The recorder's `number` and `roll_bo
 say which parts are compared, and only documents of the listed doc_types are looked at (a
 mortgage may carry the same number).
 
+### ACRIS citation by CRFN or reel and page (`instrument_ref`, `equity.ref_links`)
+Rule `ref_link.acris_citation` v1, written to
+`data/lake/<ACRIS source>/instrument_ref/ref_links.parquet` with `method` `index_xref` (the
+citation is ACRIS's own cross-reference; only the key it cites by is looked up). A citation is
+one CRFN or one reel citation (year, borough, reel, page, all above zero) of a current
+`unresolved_reference` data_issue of `ny.nyc.acris.real` or `ny.nyc.acris.personal`. It links
+the citing document to the one current instrument of the same source whose `instrument_number`
+is that CRFN, or whose `book_type` is REEL with that reel as `book` and that page as `page`
+(leading zeros ignored), recorded in the borough's county in the reel's year. Exactly one
+document must carry the key, it must be another document, and it must be recorded on or before
+the citing one; otherwise no row. A release (`releases`) must also be recorded on every parcel
+the cited document is recorded on: one on some of a blanket mortgage's lots frees those lots, not
+the mortgage, and one on none of them cannot be told from an error, so neither has a row (a cited
+document with no parcel is not checked). `ref_type` is the citing document's. A partial release takes
+the citing document's one parcel as `scope_parcel_uid`, and with several parcels has no row. A
+pair the source's own `instrument_ref` rows already hold is not repeated. Provenance is the
+data_issue's (the citing document's source record). Rewritten by each run; run it again after
+each ACRIS build. On the lake of 2026-12-27 it wrote 5,498,087 rows for `ny.nyc.acris.real`
+(540,296 citations name no loaded document, 168,009 releases miss a lot of the cited document,
+63,942 partial releases cover several parcels).
+
 ### Federal judgment registrations (source `us.courtlistener.judgment_registrations`)
 
 | Column | Definition |

@@ -209,3 +209,30 @@ def test_llc_ties_compare_letters_and_digits() -> None:
     assert compare_llc(none, other, "TESTCO LLC")["tag"] == "wrong_match"
     untied = compare_llc({**exp, "names": ["J & T TESTCO, LLC"]}, {"firms": []}, "J&T TESTCO LLC")
     assert untied["tag"] == "wrong_rule"
+
+
+def test_extra_refs_are_read_as_loaded_without_changing_the_index(tmp_path: Path) -> None:
+    import duckdb
+
+    from equity.audit_software import overlay_refs
+
+    db = tmp_path / "index.duckdb"
+    con = duckdb.connect(str(db))
+    con.execute("CREATE TABLE instrument_refs (source_id VARCHAR, from_uid VARCHAR, "
+                "to_uid VARCHAR, ref_type VARCHAR, method VARCHAR)")  # fmt: skip
+    con.execute("INSERT INTO instrument_refs VALUES ('s', 'a', 'b', 'releases', 'index_xref')")
+    extra = tmp_path / "ref_links.parquet"
+    con.execute(f"""COPY (SELECT 's' AS source_id, 'c' AS from_uid, 'd' AS to_uid,
+        'assigns' AS ref_type, NULL::TIMESTAMPTZ AS superseded_at UNION ALL
+        SELECT 's', 'e', 'f', 'releases', now()) TO '{extra.as_posix()}' (FORMAT parquet)""")
+    con.close()
+    ro = duckdb.connect(str(db), read_only=True)
+    overlay_refs(ro, [])  # nothing to add: the table as it is
+    assert ro.execute("SELECT count(*) FROM instrument_refs").fetchone() == (1,)
+    overlay_refs(ro, [extra])  # the superseded row is left out
+    got = ro.execute("SELECT from_uid, to_uid FROM instrument_refs ORDER BY 1").fetchall()
+    assert got == [("a", "b"), ("c", "d")]
+    ro.close()
+    assert duckdb.connect(str(db)).execute("SELECT count(*) FROM instrument_refs").fetchone() == (
+        1,
+    )

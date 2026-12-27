@@ -803,10 +803,28 @@ def _no_categories(*_a: Any, **_k: Any) -> list[dict[str, Any]]:
     return []
 
 
-def run(path: Path, db: Path, again: bool = False) -> int:
+def overlay_refs(con: duckdb.DuckDBPyConnection, files: list[Path]) -> None:
+    """Read the index as if its instrument_refs also held these instrument_ref Parquet files
+    (a linking step's output not yet loaded, such as equity.ref_links'): a temporary view of
+    the same name, so the index file itself is not changed."""
+    if not files:
+        return
+    row = con.execute("SELECT current_database()").fetchone()
+    db = row[0] if row else "main"
+    paths = "[" + ", ".join("'" + str(f).replace("'", "''") + "'" for f in files) + "]"
+    con.execute(f"""CREATE OR REPLACE TEMP TABLE audit_extra_refs AS
+        SELECT source_id, from_uid, to_uid, ref_type
+        FROM read_parquet({paths}, union_by_name=true) WHERE superseded_at IS NULL""")  # noqa: S608
+    con.execute(f"""CREATE OR REPLACE TEMP VIEW instrument_refs AS
+        SELECT source_id, from_uid, to_uid, ref_type FROM {db}.main.instrument_refs
+        UNION ALL SELECT * FROM audit_extra_refs""")  # noqa: S608
+
+
+def run(path: Path, db: Path, again: bool = False, extra_refs: list[Path] | None = None) -> int:
     """Fill each case's `software` and `result` (saved every 10 cases). The opportunity
     categories and the judgments against past holders are not compared, and each takes
-    minutes a report (whole-table scans), so the parcel reads here leave them out."""
+    minutes a report (whole-table scans), so the parcel reads here leave them out.
+    extra_refs: instrument_ref Parquet read as if loaded (overlay_refs)."""
     import equity.opportunities
 
     equity.opportunities.parcel_categories = _no_categories
@@ -816,6 +834,7 @@ def run(path: Path, db: Path, again: bool = False) -> int:
     con = connect(db, read_only=True)
     # several audit runs share the machine's cores
     con.execute(f"SET threads = {int(os.environ.get('EQUITY_AUDIT_THREADS', '2'))}")
+    overlay_refs(con, extra_refs or [])
     data = load(path)
     n = 0
     parcels: dict[str, dict[str, Any]] = {}
@@ -954,8 +973,10 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     r.add_argument("cases", type=Path)
     r.add_argument("--db", type=Path, default=DEFAULT_DB)
     r.add_argument("--again", action="store_true", help="re-run cases that have a result")
+    r.add_argument("--extra-refs", type=Path, action="append", default=None,
+                   help="instrument_ref Parquet to read as if loaded (repeatable)")  # fmt: skip
     args = ap.parse_args(argv)
-    print(f"ran {run(args.cases, args.db, args.again)} cases")
+    print(f"ran {run(args.cases, args.db, args.again, args.extra_refs)} cases")
     return 0
 
 
