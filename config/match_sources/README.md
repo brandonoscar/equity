@@ -1,0 +1,25 @@
+# Extra sources for the weekly match
+
+One file per run, named after its key in `STATES` (`src/equity/matching/resolve.py`), such as
+`debtors/FL.yaml` or `owners/PA-ALLEGHENY.yaml`. Each is added to that run's own list when the
+matcher starts. A mistake (an unknown run, a source the run already reads, a missing
+`doc_types`) stops the matcher with the file's name.
+
+`debtors/<RUN>.yaml`:
+
+```yaml
+sources:
+  xx.county.recorder_index: [JUDGMENT_LIEN, TAX_LIEN_FEDERAL]  # only these are debts
+  xx.county.delinquent_taxes: all                              # every record is a debt
+```
+
+A recorder index also holds deeds, mortgages and releases, and a release names a debtor too, so
+name the document types that are debts. Use `all` only for a list that holds nothing but debts.
+Every debtor source also needs its kind in `config/debt_kinds.yaml`.
+
+`owners/<RUN>.yaml`:
+
+```yaml
+sources:
+  - xx.county.parcels
+```

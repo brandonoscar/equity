@@ -3727,6 +3727,49 @@ for _lists in (COUNTY_LAST_SALES, COUNTY_SALES_HISTORY):
         STATES[_run]["deeds"] = [*(STATES[_run].get("deeds") or []), *_sales]
 
 
+MATCH_SOURCES = CONFIG_DIR / "match_sources"
+
+
+def add_match_sources(states: dict[str, dict[str, Any]], folder: Path = MATCH_SOURCES) -> None:
+    """Add the debtor and owner sources of config/match_sources/ to `states`, one file per run
+    (the format is in that folder's README). A mistake in a file raises ValueError."""
+    for key in ("debtors", "owners"):
+        for path in sorted((folder / key).glob("*.y*ml")):
+            where, run_name = f"{key}/{path.name}", path.stem
+            if run_name not in states:
+                raise ValueError(f"{where}: {run_name} is not a run in STATES")
+            spec = states[run_name]
+            data = yaml.safe_load(path.read_text())
+            if not isinstance(data, dict) or set(data) != {"sources"} or not data["sources"]:
+                raise ValueError(f"{where}: wants one key, sources, that is not empty")
+            sources = data["sources"]
+            right_kind = isinstance(sources, dict if key == "debtors" else list)
+            if not right_kind:
+                raise ValueError(f"{where}: sources is not the kind of list the README shows")
+            names = list(sources)
+            twice = sorted({n for n in names if names.count(n) > 1 or n in spec[key]})
+            if twice:
+                raise ValueError(f"{where}: already read by {run_name}: {', '.join(twice)}")
+            spec[key] = [*spec[key], *names]
+            if key == "owners":
+                continue
+            limits = spec.get("debtor_doc_types") or {}
+            if not isinstance(limits, dict):
+                raise ValueError(f"{where}: {run_name} limits all its sources to one list")
+            limits = dict(limits)
+            for name, types in sources.items():
+                if types == "all":
+                    continue
+                if not isinstance(types, list) or not types:
+                    raise ValueError(f"{where}: {name} wants a list of doc types, or all")
+                limits[name] = types
+            if limits:
+                spec["debtor_doc_types"] = limits
+
+
+add_match_sources(STATES)
+
+
 # Every lake table a state's match reads (for pulling just these onto a fresh machine).
 TABLES_READ = ("address", "party", "instrument", "instrument_party", "instrument_ref",
                "instrument_parcel", "owner_snapshot", "parcel", "parcel_assessment",
