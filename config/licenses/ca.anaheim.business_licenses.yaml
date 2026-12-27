@@ -28,7 +28,7 @@ holders:
       words:
         {OWNER: member, MEMBER: member, PARTNER: member, GENERAL PARTNER: member, PTNR: member,
          MANAGER: manager, MANAGING MEMBER: manager, PRESIDENT: officer, PRES: officer, CEO: officer,
-         CFO: officer, COO: officer, OFFICER: officer, SECRETARY: officer, SECTY: officer, SEC: officer,
+         CFO: officer, COO: officer, OFFICER: officer, SECRETARY: officer, SECTY: officer, SEC: officer,  # pragma: allowlist secret
          TREASURER: officer, VICE PRESIDENT: officer, VICE PRES: officer, VP: officer, V P: officer,
          CEO/PRES: officer, PRES/CEO: officer, CEO/PRESIDENT: officer, PRESIDENT/CEO: officer,
          PRESIDENT & CEO: officer, RMO: officer, DIRECTOR: director, CHAIRMAN: director,

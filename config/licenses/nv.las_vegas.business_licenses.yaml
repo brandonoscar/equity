@@ -32,7 +32,7 @@ holders:
         {OWNER: member, CO-OWNER: member, OWNER/MANAGER: member, SOLE: member, SOLE PROPRIETOR: member,
          SPRO: member, PARTNER: member, GENERAL PARTNER: member, SHAREHOLDER: member, MEMBER: member,
          MANAGING MEMBER: manager, MNG MBR: manager, MANAGER: manager, MANAGING PARTNER: manager,
-         PRES: officer, PRESIDENT: officer, VP: officer, VICE PRESIDENT: officer, SECRETARY: officer,
+         PRES: officer, PRESIDENT: officer, VP: officer, VICE PRESIDENT: officer, SECRETARY: officer,  # pragma: allowlist secret
          TREASURE: officer, TREASURER: officer, OFFICER: officer, CEO: officer, CFO: officer,
          DIRECTOR: director, DIR: director, BOARD MEMBER: director, LLC: other, CORP: other,
          CORPORATION: other, LIMITED LIABILITY COMPANY: other, PRIMARY: other, AGENT: other,
