@@ -256,7 +256,7 @@ def render(result: Payoff) -> str:
             out.append(
                 f"  {ln.on.isoformat()}  payment ${ln.payment:,.2f}  "
                 f"(to interest ${ln.to_interest:,.2f}, to principal ${ln.to_principal:,.2f})  "
-                f"balance now ${ (ln.principal_after or Decimal(0)) + (ln.interest_after or Decimal(0)):,.2f}"  # noqa: E501
+                f"balance now ${(ln.principal_after or Decimal(0)) + (ln.interest_after or Decimal(0)):,.2f}"  # noqa: E501
             )
     out += [
         "",

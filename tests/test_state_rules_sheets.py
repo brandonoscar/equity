@@ -30,9 +30,10 @@ def test_sheet_renders_one_state_without_approving() -> None:
     assert "How long is this judgment good for?" in text
     assert "Dormant" in text and "expired" in text
     # The sheet never claims approval.
-    assert "approved" not in text.lower().replace("no rule is approved", "").replace(
-        "not yet", ""
-    ) or "approved_by" not in text
+    assert (
+        "approved" not in text.lower().replace("no rule is approved", "").replace("not yet", "")
+        or "approved_by" not in text
+    )
 
 
 def test_write_sheets_puts_priority_states_first(tmp_path: Path) -> None:
