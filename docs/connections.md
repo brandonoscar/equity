@@ -73,7 +73,9 @@ To show it on the command line, `search.py` needs this after it prints an answer
 (import inside the function: `connections` imports `search`):
 
 ```python
-from equity import connections; print(connections.related(con, refs))
+from equity import connections
+
+print(connections.related(con, refs))
 ```
 
 ## From the mentions table
