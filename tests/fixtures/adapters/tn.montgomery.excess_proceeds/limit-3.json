@@ -1,0 +1,29 @@
+{
+ "rows": [
+  {
+   "amount_held": "$ 19,468.45",
+   "case_number": "MCCHCV DQ-25-1",
+   "confirmed_on": "2026-10-16",
+   "held_since": "2026-09-18",
+   "map_parcel": "066E D 033.00",
+   "taxpayer": "TESTOWNER 3A7FFD"
+  },
+  {
+   "amount_held": "$ 4,551.88",
+   "case_number": "MCCHCV DQ-25-1",
+   "confirmed_on": "2026-10-16",
+   "held_since": "2026-09-18",
+   "map_parcel": "011G B 031.00",
+   "taxpayer": "TESTOWNER C377F5"
+  },
+  {
+   "amount_held": "$ 13,451.88",
+   "case_number": "MCCHCV DQ-25-1",
+   "confirmed_on": "2026-10-16",
+   "held_since": "2026-09-21",
+   "map_parcel": "011G B 002.00",
+   "taxpayer": "TESTOWNER C377F5"
+  }
+ ],
+ "url": "https://montgomerytn.gov/storage/departments/chancery/Excess%20Proceeds%2011-23-26%20.pdf"
+}

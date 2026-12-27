@@ -1,0 +1,31 @@
+source_id: oh.henry.delinquent_manufactured_homes
+state: OH
+county_fips: "39069"   # Henry County OH (Napoleon)
+# Henry County Auditor "Delinquent Manufactured Homes Tax List" for 2026 (one text PDF, replaced
+# each year): home registration number, owner and total due. The tax is on the home, which has no
+# land parcel, so no parcel is linked. The list prints no date per row, so the date is the day it
+# was read. Debt kind: tax_delinquency.
+api: pdf
+url: https://www.henrycountyohio.gov/DocumentCenter/View/3446/Henry-County-Delinquent-Manufactured-Homes-Tax-List-PDF
+header: (every line)
+pdf_columns:
+  names: [home, owner, amount]
+  cuts: [130, 335]
+  require: {home: '^[0-9]{6}[A-Z][0-9]{5}$', amount: '^[0-9,]*[.][0-9]{2}$'}
+listed_on: listed_on
+date_field: listed_on
+uid: [home]
+number: home
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Henry County OH delinquent manufactured home tax
+amount: amount
+positive_amount: true
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Henry County OH Treasurer, person_names: false}
+terms:
+  url: https://www.henrycountyohio.gov/copyright
+  summary: "Henry County OH government site (CivicPlus), free text PDFs, no login, CAPTCHA or fee. NO USE TERMS FOUND: the Copyright page says only All rights reserved and the Privacy Policy page says to contact the county (both read 2026-12-23 before any list); neither limits copying, resale or automated reading. robots.txt asks for a 10 s delay (kept) and disallows neither /DocumentCenter nor these pages for any crawler group, ClaudeBot included."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

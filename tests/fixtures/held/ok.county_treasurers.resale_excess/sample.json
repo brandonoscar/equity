@@ -1,0 +1,76 @@
+{
+ "rows": [
+  {
+   "claimed": null,
+   "county": "Alfalfa",
+   "excess": "3059.31",
+   "legal": null,
+   "list_date": "2026-06-08",
+   "list_year": "2026",
+   "listed": "2026-06-08",
+   "listing_url": "https://oktaxrolls.com/public/custom/upload/document/Excess_Resale_2026.pdf",
+   "lot_key": "12331",
+   "owner": "TESTOWNER 7A0B97",
+   "parcel": null,
+   "row_key": "Alfalfa-2026-12331",
+   "situs": null,
+   "tax_id": "12331",
+   "winning_bid": "4200.00"
+  },
+  {
+   "claimed": null,
+   "county": "Alfalfa",
+   "excess": "937.20",
+   "legal": null,
+   "list_date": "2026-06-08",
+   "list_year": "2026",
+   "listed": "2026-06-08",
+   "listing_url": "https://oktaxrolls.com/public/custom/upload/document/Excess_Resale_2026.pdf",
+   "lot_key": "7520",
+   "owner": "TESTOWNER 826F59",
+   "parcel": null,
+   "row_key": "Alfalfa-2026-7520",
+   "situs": null,
+   "tax_id": "7520",
+   "winning_bid": "1600.00"
+  },
+  {
+   "claimed": null,
+   "county": "Alfalfa",
+   "excess": "1222.62",
+   "legal": null,
+   "list_date": "2026-06-08",
+   "list_year": "2026",
+   "listed": "2026-06-08",
+   "listing_url": "https://oktaxrolls.com/public/custom/upload/document/Excess_Resale_2026.pdf",
+   "lot_key": "8176",
+   "owner": "TESTOWNER 0B7193",
+   "parcel": null,
+   "row_key": "Alfalfa-2026-8176",
+   "situs": null,
+   "tax_id": "8176",
+   "winning_bid": "1700.00"
+  },
+  {
+   "claimed": null,
+   "county": "Alfalfa",
+   "excess": "2208.98",
+   "legal": null,
+   "list_date": "2026-06-08",
+   "list_year": "2026",
+   "listed": "2026-06-08",
+   "listing_url": "https://oktaxrolls.com/public/custom/upload/document/Excess_Resale_2026.pdf",
+   "lot_key": "7572",
+   "owner": "TESTOWNER 6BCAFD",
+   "parcel": null,
+   "row_key": "Alfalfa-2026-7572",
+   "situs": null,
+   "tax_id": "7572",
+   "winning_bid": "3500.00"
+  }
+ ],
+ "site": "Alfalfa",
+ "urls": [
+  "https://oktaxrolls.com/public/custom/upload/document/Excess_Resale_2026.pdf"
+ ]
+}

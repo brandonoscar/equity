@@ -1,0 +1,64 @@
+source_id: tn.chattanooga.delinquent_tax_suit_2020
+state: TN
+county_fips: "47065"   # Hamilton County TN (City of Chattanooga)
+# City of Chattanooga TN, "2020 CITY TAX - EXHIBIT A [REAL PROPERTY]": the exhibit to the city's
+# delinquent tax suit for 2020 city property tax, as in tn.chattanooga.delinquent_tax_suit_2023.
+# A spreadsheet print: each cell is centred up and down on its bill, so a wrapped owner name
+# starts above its own bill. pdf_centered gives a name to a bill only when a page's name lines
+# split one way only, as all 156 pages do; 67% of the names share a word with the parcel's owner
+# today in tn.hamilton.parcels, 1% when shuffled (2026-12-23). Read whole: 2,327 bills,
+# $1,826,761.32; the file prints no total, and a second reader (pdfminer) finds the same count and
+# sum.
+# A second name or 'C/O' line (its own column) is not read. An address on two lines is blank.
+# The amounts are the base tax when the suit was filed, without interest or costs, and the
+# exhibit is not updated when a bill is paid. One TAX_LIEN_STATE per item, dated January 1 of
+# the tax year (T.C.A. 67-5-2101). Condominium unit numbers name no parcel in the parcel layer
+# and stay unlinked. Debt kind: tax_delinquency.
+api: pdf
+url: https://chattanooga.gov/sites/default/files/2024-10/2020-CITY-TAX---EXHIBIT-A--REAL-PROPERTY-.pdf
+header: docket
+pdf_centered:
+  anchor: {x: [0, 30], pattern: '\d{5}'}
+  wrapped: {name: owner, center: [187.5, 197], x: [142, 328]}
+  line_gap: [8.5, 11.5]
+  page: [36, 590]
+  columns:
+    docket: [0, 30]
+    item: [30, 48]
+    map_parcel: [48, 122]
+    mail_address: [325, 462]
+    mail_csz: [462, 560]
+    location: [575, 700]
+    amount: [700, 900]
+  fields:
+    amount: '([0-9][0-9,]*\.\d{2})\s*$'
+  require: [docket, item, owner, amount]
+listed_on: tax_year_start
+list_date: "2020-01-01"
+date_field: tax_year_start
+uid: [docket, item]
+number: item
+doc_type: TAX_LIEN_STATE
+doc_type_raw: City of Chattanooga TN 2020 delinquent real property tax suit
+amount: amount
+positive_amount: true
+parties:
+  - {role: debtor, name: owner, address: {line1: mail_address, csz: mail_csz}}
+  - {role: creditor, const: City of Chattanooga TN, person_names: false}
+property_address: {line1: location, city_const: Chattanooga, state_const: TN}
+parcel:
+  kind: pin
+  field: map_parcel
+  county_fips: "47065"
+  strip: " "
+  match: '\d{3}[A-Z]{0,5}\d{3}(?:\.\d{2})?'
+  rewrite:
+    - {pattern: '^([0-9]{3}[A-Z]*)([0-9]{3})$', replace: '033\1\g<2>00'}
+    - {pattern: '^([0-9]{3}[A-Z]*)([0-9]{3})\.([0-9]{2})$', replace: '033\1\2\3'}
+extra_pii: [owner, mail_address, location]
+terms:
+  url: https://chattanooga.gov/privacy-policy-disclosures
+  summary: "City of Chattanooga's own exhibit, a free text PDF, no login or CAPTCHA on the file (the site's pages carry a form reCAPTCHA script, no challenge). The only policy found, the Privacy Policy (read 2026-12-23), covers visitors' data and says nothing on copying or automated access; no terms of use found. robots.txt allows /sites/default/files."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,42 @@
+source_id: tn.shelby.delinquent_taxes
+state: TN
+county_fips: "47157"   # Shelby County (Memphis)
+# Shelby County Trustee "2024 Delinquent Realty Lawsuit List" (Exhibit A, .xlsx): the unpaid
+# real estate taxes put into the Trustee's delinquent tax lawsuit of March 31, 2026: owner,
+# parcel number, tax year (2024, and 2015-2023 for a few), taxing authority (Shelby County,
+# Memphis or another city in the county), property location (blank on the city's rows), mailing
+# address and the unpaid tax. 26,386 rows, 17,837 parcels, $20.4 million on 2026-12-23. One row
+# per parcel, year and authority; a balance may have been paid since. Tennessee property tax is
+# a first lien on the property from January 1 of the tax year (T.C.A. 67-5-2101), so that is
+# the date. The parcel number is stored as printed ('074037 H00149'); no Shelby parcel roll is
+# loaded. A new list each year. Debt kind: tax_delinquency.
+api: xlsx
+url: https://www.shelbycountytrustee.com/DocumentCenter/View/1504/ExhibitA
+year_dates: [year]
+date_field: year
+single_partition: true
+uid: [parcelid, year, taxing_autority, taxunpaid]   # 'Taxing Autority' is the list's spelling
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Shelby County TN delinquent realty tax (Trustee's lawsuit list)
+amount: taxunpaid
+positive_amount: true
+parties:
+  - role: debtor
+    name: name
+    address: {line1: mailing_address, csz: city_st_zip}
+  - {role: creditor, const: "Shelby County, Tennessee", person_names: false, when: {taxing_autority: Shelby}}
+  - {role: creditor, const: "City of Memphis, Tennessee", person_names: false, when: {taxing_autority: City of Memphis}}
+  - {role: creditor, const: "City of Bartlett, Tennessee", person_names: false, when: {taxing_autority: Bartlett}}
+  - {role: creditor, const: "City of Millington, Tennessee", person_names: false, when: {taxing_autority: Millington}}
+  - {role: creditor, const: "Town of Collierville, Tennessee", person_names: false, when: {taxing_autority: Collierville}}
+  - {role: creditor, const: "City of Germantown, Tennessee", person_names: false, when: {taxing_autority: Germantown}}
+  - {role: creditor, const: "Town of Arlington, Tennessee", person_names: false, when: {taxing_autority: Arlington}}
+  - {role: creditor, const: "City of Lakeland, Tennessee", person_names: false, when: {taxing_autority: Lakeland}}
+parcel: {kind: pin, field: parcelid, county_fips: "47157"}
+extra_pii: [property_location]
+terms:
+  url: https://shelbycountytrustee.com/site/copyright
+  summary: "Shelby County TN Trustee's own list, a free .xlsx linked from its Delinquent Realty Lawsuit List page, no login, CAPTCHA or fee. Read 2026-12-23 before the download: the Copyright Notices page says only 'All content (c) 2006-2026 Shelby County Trustee, TN and its representatives. All rights reserved', with no copying, commercial-use or automation clause; the Privacy Policy covers visitors' data only; no terms of use page. robots.txt: Crawl-delay 10, /DocumentCenter not disallowed."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

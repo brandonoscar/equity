@@ -1,0 +1,43 @@
+source_id: pa.scranton.delinquent_refuse_fees
+state: PA
+county_fips: "42069"
+# City of Scranton (Lackawanna County) PA "Delinquent Refuse/Trash Fee Database": the collector's
+# report of unpaid annual trash fees as of December 31, 2023 (the date in its file name), one row
+# per file: owner, property address, year(s) owed, and the principal, interest, attorney fee, court
+# cost and total still due. 7,471 files; their totals add up to the printed grand total,
+# $6,757,113.52. The city says the list is a courtesy and is updated quarterly, but on 2026-12-23
+# its page still linked this one, so many may since have been paid: change the url and list_date
+# when a new one appears. A municipal claim is a lien on the property served (53 P.S. 7106)
+# [UNVERIFIED whether each was filed in court]. The parcel number is printed on its first file only
+# and carried down; the reader takes the report's first page last, so three files whose parcel is on
+# that page name no parcel. Debt kind: utility_lien.
+api: pdf
+url: https://scrantonpa.gov/wp-content/uploads/2024/01/COS_MONTHLYREPORT_123123.pdf
+header: "File Number"
+pdf_columns:
+  names: [parcel_number, file_number, owner, property_address, years_owed, debt_type, principal,
+          interest, attorney_fee, court_cost, total_due]
+  cuts: [100, 135, 250, 348, 405, 480, 545, 600, 665, 705]
+  require: {file_number: '^[0-9]{2}-[0-9]+-[0-9]+$', total_due: '[0-9]\.[0-9]{2}$'}
+fill_down: [parcel_number]
+min_interval_s: 2.0
+listed_on: listed_on
+list_date: "2023-12-31"
+date_field: listed_on
+uid: file_number
+doc_type: STATUTORY_LIEN
+doc_type_raw: City of Scranton delinquent refuse fee
+amount: total_due
+parties:
+  - role: debtor
+    name: owner
+    address: {line1: property_address, state_const: PA}
+  - {role: creditor, const: City of Scranton, person_names: false}
+extra_pii: [property_address]
+parcel: {kind: pin, field: parcel_number, county_fips: "42069"}
+terms:
+  url: https://scrantonpa.gov/privacy-policy/
+  summary: "City of Scranton PA delinquent refuse fee list on the city website, public, no login, CAPTCHA or fee; the page calls it 'a courtesy only'. The site's one policy page, its privacy policy (read 2026-12-23), has no automated-access, copying or reuse clause; no terms of use found. robots.txt disallows only /wp-admin/."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

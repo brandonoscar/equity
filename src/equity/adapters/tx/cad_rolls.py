@@ -52,6 +52,9 @@ from equity.schema.ids import stable_id
 
 CACHE_DIR = Path("data") / "work" / "tx_cad"
 CHUNK = 32 << 20  # bytes per Range request when a member is streamed
+PIECE = 4 << 20  # bytes inflated at a time: a padded fixed-width member grows 50 times or more
+
+BATCH = 4_000  # accounts read from the cache at a time
 TAIL = 1 << 20  # bytes read from a zip's end for its central directory
 
 # -- zip members over HTTP Range ----------------------------------------------------------
@@ -119,9 +122,19 @@ def split_lines(chunks: Iterable[bytes]) -> Iterator[bytes]:
         yield rest.rstrip(b"\r")
 
 
+def _inflated(inflate: zlib._Decompress, data: bytes) -> Iterator[bytes]:
+    """`data` inflated in pieces of at most PIECE bytes. Output zlib still holds when the input
+    runs out comes with the next call or the final flush."""
+    while data:
+        piece = inflate.decompress(data, PIECE)
+        data = inflate.unconsumed_tail
+        if piece:
+            yield piece
+
+
 class RemoteZip:
     """A zip on a server that answers Range requests: its members listed from the central
-    directory, each streamed in CHUNK-sized ranges and inflated as it arrives."""
+    directory, each streamed in CHUNK-sized ranges and inflated in small pieces as it arrives."""
 
     def __init__(self, client: RangeClient, url: str, chunk: int = CHUNK) -> None:
         self.client, self.url, self.chunk = client, url, chunk
@@ -156,9 +169,9 @@ class RemoteZip:
             resp = self.client.get_range(self.url, pos, last)
             if resp.status != 206 or len(resp.content) != last - pos + 1:
                 raise RuntimeError(f"{self.url}: HTTP {resp.status} for bytes {pos}-{last}")
-            data = inflate.decompress(resp.content) if inflate else resp.content
-            crc = zlib.crc32(data, crc)
-            yield data
+            for data in _inflated(inflate, resp.content) if inflate else (resp.content,):
+                crc = zlib.crc32(data, crc)
+                yield data
             pos = last + 1
         if inflate:
             tail = inflate.flush()
@@ -282,6 +295,13 @@ def join(*parts: str | None) -> str:
     return " ".join(p.strip() for p in parts if p and p.strip())
 
 
+def district_key(account: str, day: str) -> str:
+    """The instrument number of a transfer the district lists with no usable document number or
+    volume and page: the district's parcel and date, worded so it is never taken for (or
+    matched to) a clerk's number."""
+    return f"CAD transfer {account} {day}"
+
+
 # -- the adapter ----------------------------------------------------------------------------
 
 
@@ -333,7 +353,9 @@ class CadRollAdapter(Adapter):
             keys = slice_keys(con, self.key_table, self.key_column, index, slices)
             if p.get("limit"):
                 keys = keys[: int(p["limit"])]
-            rows = self.roll_rows(con, keys, meta)
+            # Read in batches: a slice's raw rows are never all in memory at once.
+            rows = [r for i in range(0, len(keys), BATCH)
+                    for r in self.roll_rows(con, keys[i : i + BATCH], meta)]  # fmt: skip
         finally:
             con.close()
         if index == slices - 1 and not p.get("limit"):
