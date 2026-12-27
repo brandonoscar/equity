@@ -101,6 +101,34 @@ uv run python -m equity.remote_lookup --out data/mentions --build oh1 --value "A
 uv run python -m equity.remote_lookup --out data/mentions --build oh1 --record <record id>
 ```
 
+## Updating one source without rebuilding the rest
+
+The build is two phases. `stage_source` extracts one source's rows to
+`data/mentions/<build>/_staging/<source>.parquet`, scanning only that source's lake tables.
+`assemble` unions the staged files, adds the hub count, and writes the sorted block copies.
+
+`build --update <source>` re-extracts only the named sources and reuses every other source's
+staged Parquet, so the rest is never re-scanned:
+
+| run | re-extracted | seconds | rows |
+|---|---|---|---|
+| full build (10 OH sources) | 10 | 18 | 1,482,984 |
+| update one source | 1 | 11 | 1,482,984 (unchanged) |
+
+The assemble-and-write phase always runs (keys hash across all 256 groups, so a source's rows
+scatter everywhere), so the win is skipping the unchanged sources' lake scans — small here, but
+it grows with the number and size of the sources left alone.
+
+## A second state
+
+Added North Carolina (Avery recorder) to the existing Ohio build by staging only the new source
+(`build --update nc.avery.recorder_index`, the ten Ohio staged files reused):
+
+- add-a-state run: **12 s**, re-extracted **1** source.
+- combined table: **1,754,029 rows** — Ohio 1,482,984 + NC 271,045, in one set of blocks.
+- an NC lookup returned its row from a single 0.16 MB block in 4 ms, with the record carrying
+  its `nc.avery.recorder_index` source — states coexist and route correctly with no code change.
+
 ## Open question for the owner
 
 The table keys **every** value (names, businesses, addresses, parcels, documents, cases), not

@@ -143,7 +143,8 @@ def _name_parts(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]) 
     if _view(con, "m_cp", lake, sources, "case_party"):
         _view(con, "m_cc", lake, sources, "court_case")
         out.append("""
-            SELECT pn.raw_name, pn.nkey, pn.kind, lower(coalesce(cp.role, '')) AS role,
+            SELECT pn.raw_name AS value, pn.nkey AS value_key, pn.kind AS kind,
+                   lower(coalesce(cp.role, '')) AS role,
                    cp.case_uid AS record, cp.source_id AS source, cc.filed_on AS date
             FROM m_cp cp JOIN m_pn pn ON pn.source_id = cp.source_id AND pn.party_id = cp.party_id
             LEFT JOIN m_cc cc ON cc.source_id = cp.source_id AND cc.case_uid = cp.case_uid
@@ -154,7 +155,8 @@ def _name_parts(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]) 
         con, "m_judg", lake, sources, "judgment"
     ):
         out.append("""
-            SELECT pn.raw_name, pn.nkey, pn.kind, lower(coalesce(jo.role, 'principal')) AS role,
+            SELECT pn.raw_name AS value, pn.nkey AS value_key, pn.kind AS kind,
+                   lower(coalesce(jo.role, 'principal')) AS role,
                    j.case_uid AS record, jo.source_id AS source, j.entered_on AS date
             FROM m_jo jo
             JOIN m_judg j ON j.source_id = jo.source_id AND j.judgment_uid = jo.judgment_uid
@@ -164,7 +166,7 @@ def _name_parts(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]) 
     # Owners of record from the parcel roll.
     if _view(con, "m_owner", lake, sources, "owner_snapshot"):
         out.append("""
-            SELECT pn.raw_name, pn.nkey, pn.kind, 'owner' AS role,
+            SELECT pn.raw_name AS value, pn.nkey AS value_key, pn.kind AS kind, 'owner' AS role,
                    o.parcel_uid AS record, o.source_id AS source, o.observed_on AS date
             FROM m_owner o JOIN m_pn pn ON pn.source_id = o.source_id AND pn.party_id = o.party_id
             WHERE o.parcel_uid IS NOT NULL
@@ -202,8 +204,9 @@ def _addr_parts(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]) 
     # A parcel's situs address sits in that parcel.
     if _view(con, "m_parcel", lake, sources, "parcel"):
         out.append(
-            f"SELECT {val}, {key}, 'address', 'situs', p.parcel_uid, "  # noqa: S608
-            f"p.source_id, NULL::DATE FROM m_parcel p "
+            f"SELECT {val} AS value, {key} AS value_key, 'address' AS kind, "  # noqa: S608
+            f"'situs' AS role, p.parcel_uid AS record, p.source_id AS source, "
+            f"NULL::DATE AS date FROM m_parcel p "
             f"JOIN m_addr a ON a.address_id = p.situs_address_id "
             f"WHERE p.situs_address_id IS NOT NULL AND {key} <> ''"
         )
@@ -343,10 +346,81 @@ def write_order(con: duckdb.DuckDBPyConnection, order: str, out: Path) -> dict[s
     return {"rows": n_rows, "groups": groups_written}
 
 
-def build(lake: Path, sources: list[str], out: Path, build_id: str = "v1") -> dict[str, object]:
+def _staged_name(source: str) -> str:
+    return source.replace("/", "_") + ".parquet"
+
+
+def stage_source(lake: Path, source: str, staging: Path) -> int:
+    """Extract one source's mention rows to <staging>/<source>.parquet and return the row count.
+    Scans only this source's lake tables, so re-staging one source never touches the others. A
+    fresh connection per source keeps a table a source lacks from leaving a stale view behind."""
     con = duckdb.connect()
-    total = build_table(con, lake, sources)
+    register_macros(con)
+    parts = (
+        _name_parts(con, lake, [source])
+        + _addr_parts(con, lake, [source])
+        + _parcel_doc_case_parts(con, lake, [source])
+    )
+    staging.mkdir(parents=True, exist_ok=True)
+    path = staging / _staged_name(source)
+    if not parts:
+        con.execute(
+            "CREATE OR REPLACE TEMP TABLE one AS SELECT NULL::VARCHAR value, NULL::VARCHAR "
+            "value_key, NULL::VARCHAR kind, NULL::VARCHAR role, NULL::VARCHAR record, "
+            "NULL::VARCHAR source, NULL::DATE date WHERE false"
+        )
+    else:
+        union = " UNION ALL ".join(f"SELECT * FROM ({p})" for p in parts)  # noqa: S608
+        con.execute(f"CREATE OR REPLACE TEMP TABLE one AS SELECT DISTINCT * FROM ({union})")  # noqa: S608
+    con.execute(f"COPY one TO '{path}' (FORMAT parquet)")
+    row = con.execute("SELECT count(*) FROM one").fetchone()
+    con.close()
+    return int(row[0]) if row else 0
+
+
+def assemble_table(con: duckdb.DuckDBPyConnection, staging: Path, sources: list[str]) -> int:
+    """Create TEMP TABLE mentions from the staged per-source Parquet of `sources`, adding the
+    global hub count. The one costly scan of each source's lake happened in stage_source; this
+    only reads the small staged files."""
+    files = [str(staging / _staged_name(s)) for s in sources]
+    missing = [f for f in files if not Path(f).exists()]
+    if missing:
+        raise SystemExit(f"missing staged sources (stage them first): {missing}")
+    con.execute(
+        f"CREATE OR REPLACE TEMP TABLE mentions AS "  # noqa: S608
+        f"SELECT DISTINCT * FROM read_parquet({files}, union_by_name=true) "
+        f"WHERE value_key IS NOT NULL"
+    )
+    con.execute("""
+        CREATE OR REPLACE TEMP TABLE mentions2 AS
+        SELECT m.*, h.n_records FROM mentions m JOIN (
+            SELECT value_key, kind, count(DISTINCT record) AS n_records
+            FROM mentions GROUP BY value_key, kind) h
+        ON h.value_key = m.value_key AND h.kind = m.kind
+    """)
+    con.execute("DROP TABLE mentions")
+    con.execute("ALTER TABLE mentions2 RENAME TO mentions")
+    row = con.execute("SELECT count(*) FROM mentions").fetchone()
+    return int(row[0]) if row else 0
+
+
+def build(
+    lake: Path,
+    sources: list[str],
+    out: Path,
+    build_id: str = "v1",
+    update: list[str] | None = None,
+) -> dict[str, object]:
+    """Build (or update) a mentions build. With `update`, only those sources are re-extracted;
+    every other source in `sources` is reused from its staged Parquet, so the rest is not
+    rebuilt. The sorted block copies are always rewritten (keys hash across all 256 groups)."""
     root = out / build_id
+    staging = root / "_staging"
+    to_stage = update if update is not None else sources
+    staged_rows = {s: stage_source(lake, s, staging) for s in to_stage}
+    con = duckdb.connect()
+    register_macros(con)
+    total = assemble_table(con, staging, sources)
     root.mkdir(parents=True, exist_ok=True)
     per_kind = {
         k: int(c)
@@ -363,6 +437,7 @@ def build(lake: Path, sources: list[str], out: Path, build_id: str = "v1") -> di
         "groups": GROUPS,
         "block_rows": BLOCK_ROWS,
         "orders": orders,
+        "restaged": sorted(staged_rows),
     }
     (root / "_manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True))
     con.close()
@@ -376,9 +451,17 @@ def main(argv: list[str]) -> int:
     b.add_argument("--lake", default="data/lake")
     b.add_argument("--out", default="data/mentions")
     b.add_argument("--build-id", default="v1")
-    b.add_argument("--sources", nargs="+", required=True)
+    b.add_argument("--sources", nargs="+", required=True, help="the build's full source list")
+    b.add_argument(
+        "--update",
+        nargs="+",
+        help="re-extract only these sources (a subset of --sources); reuse the rest from cache",
+    )
     args = ap.parse_args(argv)
-    m = build(Path(args.lake), list(args.sources), Path(args.out), args.build_id)
+    if args.update and not set(args.update) <= set(args.sources):
+        print("--update sources must all be in --sources", file=sys.stderr)
+        return 2
+    m = build(Path(args.lake), list(args.sources), Path(args.out), args.build_id, args.update)
     print(json.dumps({"rows": m["rows"], "by_kind": m["by_kind"], "orders": m["orders"]}, indent=2))
     return 0
 

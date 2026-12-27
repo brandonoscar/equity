@@ -56,7 +56,12 @@ Parquet file, so a reader downloads only the blocks it needs:
 mentions/<build>/<order>/<ggg>/<bbbb>.parquet     order in {value, address, record}
 mentions/<build>/<order>/<ggg>/_map.json          one group's block map
 mentions/<build>/_manifest.json                   orders, group count, block size, row totals
+mentions/<build>/_staging/<source>.parquet         one source's extracted rows (build cache)
 ```
+
+Each source's rows are cached under `_staging/` as they are extracted, so one source can be
+re-extracted (`build --update <source>`) and the build reassembled without re-scanning the
+others. A reader ignores `_staging/`; it is a build detail, not part of the lookup layout.
 
 The **block map** (`_map.json`) lists, per block, its lowest and highest key and its row count:
 
