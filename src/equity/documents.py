@@ -237,6 +237,82 @@ def page(document_uid: str, page_no: int, *, around: int = 0, root: Path = ROOT)
     return "\n\n".join(out)
 
 
+# --- Facts, each with the exact words it came from --------------------------------------------
+# Deterministic extractors (no AI). Each returns the field's value and the verbatim span of the
+# page it was read from, so a reader can check it. A field is only worth publishing once a
+# hand-check of its quotes is right at least 95% of the time (see the PR).
+
+
+@dataclass(frozen=True)
+class Fact:
+    field: str
+    value: str
+    page_no: int
+    quote: str  # a verbatim slice of the page
+
+
+def _line(text: str, start: int, end: int) -> str:
+    a = text.rfind("\n", 0, start) + 1
+    b = text.find("\n", end)
+    return " ".join(text[a : (b if b != -1 else len(text))].split())
+
+
+# A federal docket number (6:24-cv-00199) or a state 'Case No. 269900001'.
+_CASE = re.compile(r"\b\d:\d{2}-[a-z]{2}-\d{4,5}\b|\bcase\s+no\.?\s*([0-9]{6,})\b", re.I)
+_JAS = re.compile(r"jointly\s+and\s+severally", re.I)
+# A rate only when the words make it interest: 'interest ... 7.5%', '7.5% per annum'.
+_RATE = re.compile(
+    r"(?:interest[^.\n]{0,40}?|rate\s+of\s+)(\d{1,2}(?:\.\d+)?)\s*(?:%|percent)"
+    r"|(\d{1,2}(?:\.\d+)?)\s*(?:%|percent)\s+per\s+annum",
+    re.I,
+)
+_AMOUNT = re.compile(
+    r"(?:total\s+judgment|principal(?:\s+(?:sum|amount|balance))?|judgment"
+    r"(?:\s+(?:amount|in\s+the\s+(?:amount|sum)\s+of))?|awarded)\D{0,24}?\$\s?([\d,]+(?:\.\d{2})?)",
+    re.I,
+)
+_GUARANTOR = re.compile(r"\bguarant(?:or|ors|y|ied|ees?)\b", re.I)
+_BOOK_PAGE = re.compile(
+    r"\b(?:book|bk|vol(?:ume)?)\.?\s*(\d+)[,\s]+(?:page|pg|pp)\.?\s*(\d+)\b", re.I
+)
+
+
+def extract_facts(text: str, page_no: int) -> list[Fact]:
+    """Every fact the extractors find on one page, each with the words it came from."""
+    out: list[Fact] = []
+    for m in _CASE.finditer(text):
+        out.append(Fact("case_number", m.group(1) or m.group(0), page_no, _line(text, *m.span())))
+    for m in _JAS.finditer(text):
+        out.append(Fact("joint_and_several", "true", page_no, _line(text, *m.span())))
+    for m in _RATE.finditer(text):
+        out.append(Fact("interest_rate", (m.group(1) or m.group(2)) + "%", page_no,
+                         _line(text, *m.span())))
+    for m in _AMOUNT.finditer(text):
+        out.append(Fact("amount", "$" + m.group(1), page_no, _line(text, *m.span())))
+    for m in _GUARANTOR.finditer(text):
+        out.append(Fact("guarantor", "mentioned", page_no, _line(text, *m.span())))
+    for m in _BOOK_PAGE.finditer(text):
+        out.append(Fact("book_page", f"Book {m.group(1)} Page {m.group(2)}", page_no,
+                        _line(text, *m.span())))
+    return out
+
+
+def facts(document_uid: str, *, root: Path = ROOT) -> list[Fact]:
+    """All facts across a document's pages, each citing its page and exact words."""
+    pf = root / "pages" / f"{document_uid}.parquet"
+    if not pf.exists():
+        raise FileNotFoundError(f"no pages for {document_uid}")
+    con = _con()
+    rows = con.execute(
+        "SELECT page_no, text FROM read_parquet(?) WHERE text <> '' ORDER BY page_no", [str(pf)]
+    ).fetchall()
+    con.close()
+    found: list[Fact] = []
+    for page_no, text in rows:
+        found.extend(extract_facts(text, page_no))
+    return found
+
+
 # --- Utah district-court judgment papers: prepared, not enabled -------------------------------
 # The reader for these lives on branch claude/parcel-owner-layers-179800963718845
 # (src/equity/adapters/ut_judgment_documents.py, source ut.courts.judgment_documents). It reads
@@ -315,6 +391,14 @@ def _page(args: argparse.Namespace) -> None:
     print(page(args.document_uid, args.page, around=args.around))
 
 
+def _facts(args: argparse.Namespace) -> None:
+    for f in facts(args.document_uid):
+        if args.field and f.field != args.field:
+            continue
+        print(json.dumps({"field": f.field, "value": f.value, "page": f.page_no,
+                          "quote": f.quote}))
+
+
 def _index(_: argparse.Namespace) -> None:
     n = build_index()
     print(f"indexed {n} page(s)")
@@ -346,6 +430,11 @@ def main(argv: Sequence[str] | None = None) -> None:
     p.add_argument("--page", type=int, required=True)
     p.add_argument("--around", type=int, default=0)
     p.set_defaults(func=_page)
+
+    ff = sub.add_parser("facts", help="extracted facts, each with its page and exact words")
+    ff.add_argument("document_uid")
+    ff.add_argument("--field", default=None)
+    ff.set_defaults(func=_facts)
 
     args = ap.parse_args(argv)
     args.func(args)

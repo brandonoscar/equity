@@ -68,6 +68,45 @@ def test_filter_version_is_stored(tmp_path: Path) -> None:
     assert versions == [(FILTER_VERSION,)]
 
 
+def test_extracted_facts_quote_the_page_verbatim() -> None:
+    text = (
+        "IN THE THIRD JUDICIAL DISTRICT COURT, STATE OF UTAH\n"
+        "EXAMPLE CREDIT LLC, Plaintiff, vs. Case No. 269900001\n"
+        "The defendants are jointly and severally liable on the note.\n"
+        "The note bears interest at the rate of 7.5% per annum.\n"
+        "Principal balance $12,345.67 and Total Judgment $14,000.00.\n"
+        "TESTOWNER signed as guarantor of the debt.\n"
+        "Recorded at Book 1234, Page 56 of the county records.\n"
+    )
+    facts = D.extract_facts(text, 3)
+    got = {f.field for f in facts}
+    assert {"case_number", "joint_and_several", "interest_rate", "amount",
+            "guarantor", "book_page"} <= got
+    for f in facts:
+        assert f.page_no == 3
+        assert f.quote in " ".join(text.split()) or f.quote in text  # the words are from the page
+    by = {f.field: f for f in facts}
+    assert by["case_number"].value == "269900001"
+    assert by["interest_rate"].value == "7.5%"
+    assert by["book_page"].value == "Book 1234 Page 56"
+    assert any(f.field == "amount" and f.value == "$14,000.00" for f in facts)
+
+
+def test_facts_find_nothing_in_plain_text() -> None:
+    assert D.extract_facts("A paragraph about the weather and nothing else.", 1) == []
+
+
+def test_facts_from_a_stored_document(tmp_path: Path) -> None:
+    pdf = build_pdf([
+        "Header here. Case No. 269900001 is the matter.",
+        "The parties are jointly and severally liable for the whole sum.",
+    ])
+    doc = D.add_pdf(pdf, source="us.govinfo.USCOURTS", root=tmp_path)
+    fs = D.facts(doc.document_uid, root=tmp_path)
+    assert {f.field for f in fs} == {"case_number", "joint_and_several"}
+    assert any(f.page_no == 2 and f.field == "joint_and_several" for f in fs)
+
+
 def test_utah_is_civil_only() -> None:
     assert D.utah_case_is_civil("269900001")  # third digit 9: debt collection
     assert D.utah_case_is_civil("26-00-12345")  # third digit 0: other civil, punctuation ignored
