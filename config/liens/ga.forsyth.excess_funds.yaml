@@ -1,0 +1,32 @@
+source_id: ga.forsyth.excess_funds
+state: GA
+county_fips: "13117"   # Forsyth County (Cumming)
+# Forsyth County GA Tax Commissioner 'Excess Funds Listing' (an HTML table, 14 sales on
+# 2026-12-23): money left over from tax sales and held for the owner and other recorded
+# interests (O.C.G.A. 48-4-5): date sold, parcel, defendant in fi. fa. (the owner taxed) and
+# address, property address, purchase price, amount due and excess funds. SURPLUS FUNDS: no doc
+# type holds money owed back to an owner, so each row is OTHER with the excess as amount; the
+# defendant is named with role 'other' (a possible claimant, not a debtor). The table does not
+# say which funds have been claimed. Parcels have no parcel source here to check them against.
+api: html
+url: https://forsythcountytax.com/excess-funds-listing-2/
+us_dates: [date_sold]
+date_field: date_sold
+uid: [parcel_id, date_sold]
+doc_type: OTHER
+doc_type_raw: Forsyth County tax sale excess funds
+amount: excess_funds
+positive_amount: true
+# Each row is also a forced_sale (tax sale, excess held by the Tax Commissioner).
+surplus: {sale_type: tax_deed, holder: county}
+parties:
+  - {role: other, name: defendant_in_fifa}
+  - {role: other, const: Forsyth County Tax Commissioner, person_names: false}
+parcel: {kind: pin, field: parcel_id, county_fips: "13117"}
+extra_pii: [defendant_in_fifa, defendant_in_fifa_address, property_address]
+terms:
+  url: https://forsythcountytax.com/excess-funds-listing-2/
+  summary: "Forsyth County (GA) Tax Commissioner's excess funds page, an HTML table, no login or fee. The page also loads a reCAPTCHA script for a site form, which is not on the path to the table. No terms of use, licence or bar on automated access or copying was found on the page (read 2026-12-23). robots.txt allows it."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

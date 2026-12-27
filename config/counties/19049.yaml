@@ -1,0 +1,35 @@
+source_id: ia.dallas.parcels
+state: IA
+# Dallas County (IA) parcels, item 'parcels_DallasCo1', 53,150 rows on 2026-12-23: tax year 2023,
+# data last edited 2024-10-07. A dated copy (the county's own GIS server is closed by its robots
+# file). Owner, mailing address, site address, class and values. The publishing ArcGIS org, which
+# also holds a Clinton IA parcel copy, does not name itself.
+layer_url: https://services6.arcgis.com/z18ulWf4F9mAUjih/arcgis/rest/services/parcels_DallasCo1/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 2.0
+county: {constant: "049"}
+filter: "PARCELID IS NOT NULL AND PARCELID <> ''"
+fields:
+  parcel_id: PARCELID       # 10 digits
+  owner1: OwnerName
+  mail_line1: MailLine1
+  mail_line2: MailLine2
+  mail_city: MailCity
+  mail_state: MailState
+  mail_zip: MailPostal
+  situs_line1: FullSitus     # street only
+  situs_city: SitusCityN
+  situs_state: {const: IA}
+  land_use_code: PropertyCl  # Iowa property class
+  land_value: FullLandVa
+  total_value: FullTotalV
+  tax_year: TaxYear
+value_basis: "FullTotalV = FullLandVa + FullBuildi + FullDwelli on every sampled row: the full assessed value of TaxYear (2023; Iowa assesses at 100% of market value). The buildings are split into dwelling and other and are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=7205ebf3f665470a9cc3d4e11b439147
+  summary: "Dallas County (IA) parcel item on ArcGIS Online (the org is unnamed), public hosted feature service, no login, token or fee. Item licence, description and credit are empty (read 2026-12-23): no reuse or automation clause found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

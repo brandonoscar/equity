@@ -1,0 +1,41 @@
+source_id: vt.hartland.delinquent_taxes
+state: VT
+county_fips: "50027"   # Windsor County (Hartland)
+# Town of Hartland, Vermont, Town Report July 1, 2024 to June 30, 2025, 'Delinquent Real Estate
+# Taxes As of June 30, 2025': 64 lines of name, total and the part owed for each of three tax
+# years, $195,733.61, the report's own total. The list is a snapshot of its date: a debt on it may
+# have been paid since. Debt kind: tax_delinquency.
+api: pdf
+url: https://hartland.govoffice.com/vertical/sites/%7B47DC8B4F-778B-408C-BB00-EA7AC4E090E5%7D/uploads/Hartland_Town_Report_2026(1).pdf
+header: Name
+pdf_engine: pdfminer
+pdf_blocks:
+  pages: 'DELINQUENT REAL ESTATE TAXES As of'
+  start: '^\s*(?!TOTAL|[0-9,]+\.[0-9])[^\s].*[0-9]\.[0-9]{2}'
+  drop: '^\s*(TOTAL|Totals?|Year|Prior|6\/30|20[0-9]{2}|[0-9]{4}\s)|SUMMARY|RECEIVABLE'
+  run_sep: ' '
+  regions: {taxpayer: [60, 270], total: [270, 340], y1: [340, 412], y2: [412, 480], y3: [480, 560]}
+  fields:
+    taxpayer: {region: taxpayer, pattern: '^\s*(\S.*?)\s*$'}
+    total_due: {region: total, pattern: '([0-9,]+\.[0-9]{2})'}
+    due_2024_2025: {region: y1, pattern: '([0-9,]+\.[0-9]{2})'}
+    due_2023_2024: {region: y2, pattern: '([0-9,]+\.[0-9]{2})'}
+    due_2022_2023: {region: y3, pattern: '([0-9,]+\.[0-9]{2})'}
+  doc_fields:
+    list_as_of: 'DELINQUENT REAL ESTATE TAXES As of ([A-Z][a-z]+ [0-9]{1,2}, [0-9]{4})'
+  require: [taxpayer, total_due]
+text_dates: [list_as_of]
+date_field: list_as_of
+uid: [taxpayer, total_due]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Town of Hartland delinquent real estate tax
+amount: total_due
+parties:
+  - {role: debtor, name: taxpayer}
+  - {role: creditor, const: Town of Hartland, person_names: false}
+terms:
+  url: https://hartland.govoffice.com/
+  summary: "Town of Hartland VT annual report, free PDF on the town's site, no login, CAPTCHA or fee; robots.txt allows the path. No terms of use were found on the town site; its privacy link goes to the site vendor's own policy."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

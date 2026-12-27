@@ -1,0 +1,38 @@
+source_id: nd.minot.special_assessments
+state: ND
+min_interval_s: 2.0
+county_fips: "38101"   # Ward County
+# City of Minot ND special assessments, the layer behind the city's public 'Special Assessment
+# Districts' map: one row per parcel and assessment district (PARCELID + District is unique) with
+# the principal not billed yet, the number of yearly bills left and the interest rate. 1,456 rows
+# on 1,205 parcels, $6,367,602.57, on 2026-12-23. The amount is that unbilled principal: future
+# instalments of a street, sewer, water or sidewalk improvement, not a past-due balance. Interest
+# and payoff figures come only from the city's finance office, so they are not here. A special
+# assessment is a lien on the parcel (N.D.C.C. 40-24-01). No owner is named and no date is
+# printed, so the date is the day the list was read. District letters (S, P, L, LD, K, TS) are not
+# explained on the layer and are kept as printed.
+# Read from the FeatureServer: the MapServer copy timed out. Not read: the pending assessment
+# layers (sidewalks and grass, projects), whose queries fail with error 500.
+# 97 of 100 parcels tested are in Ward County's own parcel layer (2026-12-23).
+# Debt kind: special_assessment.
+api: arcgis
+layer_url: https://maps.minotnd.org/server/rest/services/Special_Assessment_Parcels/FeatureServer/0
+single_partition: true
+order_by: [OBJECTID]
+select: [OBJECTID, PARCELID, Account, District, Unbilled_Principal_Balance, Remaining_Number_Bills,
+         Interest_percent]
+listed_on: listed_on
+date_field: listed_on
+uid: [PARCELID, District]
+doc_type: STATUTORY_LIEN
+doc_type_raw: City of Minot special assessment
+amount: Unbilled_Principal_Balance
+parties:
+  - {role: creditor, const: City of Minot, person_names: false}
+parcel: {kind: pin, field: PARCELID, county_fips: "38101", strip: "."}   # the county PIN has no dots
+terms:
+  url: https://www.minotnd.gov/427/Special-Assessments
+  summary: "City of Minot ND ArcGIS Server, free, no login, token or CAPTCHA; the city's special assessments page links the map that reads this layer. No licence on the layer or its item; the city's Disclaimer page is blank and its copyright page only reserves rights, so nothing found bars automated reading (2026-12-23). maps.minotnd.org/robots.txt is HTTP 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

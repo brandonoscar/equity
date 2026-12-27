@@ -1,0 +1,281 @@
+{
+ "layer": "https://services9.arcgis.com/jIUaDZdgfolKpFKx/arcgis/rest/services/Parcels_Backfilled/FeatureServer/0",
+ "rows": [
+  {
+   "ASV": 252330,
+   "AssdDwellVal": 227040,
+   "AssdImpVal": 16380,
+   "AssdLandVal": 8910,
+   "Class": "AG DWELLING",
+   "Name": "0104200049",
+   "OBJECTID": 30,
+   "SaleDate": 1730851200000,
+   "SalePrice": 385000
+  },
+  {
+   "ASV": 70190,
+   "AssdDwellVal": 65290,
+   "AssdImpVal": 0,
+   "AssdLandVal": 4900,
+   "Class": "AG DWELLING",
+   "Name": "0110200047",
+   "OBJECTID": 100,
+   "SaleDate": 1731369600000,
+   "SalePrice": 0
+  },
+  {
+   "ASV": 113170,
+   "AssdDwellVal": 0,
+   "AssdImpVal": 0,
+   "AssdLandVal": 113170,
+   "Class": "AG LAND",
+   "Name": "0110400044",
+   "OBJECTID": 107,
+   "SaleDate": 1719878400000,
+   "SalePrice": 0
+  },
+  {
+   "ASV": 179190,
+   "AssdDwellVal": 0,
+   "AssdImpVal": 0,
+   "AssdLandVal": 179190,
+   "Class": "AG LAND",
+   "Name": "0111100043",
+   "OBJECTID": 110,
+   "SaleDate": 1719878400000,
+   "SalePrice": 0
+  },
+  {
+   "ASV": 199070,
+   "AssdDwellVal": 0,
+   "AssdImpVal": 0,
+   "AssdLandVal": 199070,
+   "Class": "AG LAND",
+   "Name": "0112300041",
+   "OBJECTID": 125,
+   "SaleDate": 1719878400000,
+   "SalePrice": 0
+  },
+  {
+   "ASV": 207080,
+   "AssdDwellVal": 0,
+   "AssdImpVal": 0,
+   "AssdLandVal": 207080,
+   "Class": "AG LAND",
+   "Name": "0113100040",
+   "OBJECTID": 128,
+   "SaleDate": 1717545600000,
+   "SalePrice": 0
+  },
+  {
+   "ASV": 479240,
+   "AssdDwellVal": 79330,
+   "AssdImpVal": 13770,
+   "AssdLandVal": 386140,
+   "Class": "AG DWELLING",
+   "Name": "0113200040",
+   "OBJECTID": 131,
+   "SaleDate": 1717545600000,
+   "SalePrice": 0
+  },
+  {
+   "ASV": 412570,
+   "AssdDwellVal": 0,
+   "AssdImpVal": 0,
+   "AssdLandVal": 412570,
+   "Class": "AG LAND",
+   "Name": "0116200040",
+   "OBJECTID": 154,
+   "SaleDate": 1723680000000,
+   "SalePrice": 0
+  },
+  {
+   "ASV": 424290,
+   "AssdDwellVal": 0,
+   "AssdImpVal": 0,
+   "AssdLandVal": 424290,
+   "Class": "AG LAND",
+   "Name": "0117300040",
+   "OBJECTID": 162,
+   "SaleDate": 1726617600000,
+   "SalePrice": 0
+  },
+  {
+   "ASV": 193640,
+   "AssdDwellVal": 0,
+   "AssdImpVal": 0,
+   "AssdLandVal": 193640,
+   "Class": "AG LAND",
+   "Name": "0121200042",
+   "OBJECTID": 198,
+   "SaleDate": 1706054400000,
+   "SalePrice": 0
+  },
+  {
+   "ASV": 322570,
+   "AssdDwellVal": 276670,
+   "AssdImpVal": 0,
+   "AssdLandVal": 45900,
+   "Class": "RESIDENTIAL",
+   "Name": "0121200043",
+   "OBJECTID": 199,
+   "SaleDate": 1723420800000,
+   "SalePrice": 0
+  },
+  {
+   "ASV": 105110,
+   "AssdDwellVal": 0,
+   "AssdImpVal": 0,
+   "AssdLandVal": 105110,
+   "Class": "AG LAND",
+   "Name": "0121400042",
+   "OBJECTID": 202,
+   "SaleDate": 1706054400000,
+   "SalePrice": 0
+  },
+  {
+   "ASV": 108900,
+   "AssdDwellVal": 0,
+   "AssdImpVal": 0,
+   "AssdLandVal": 108900,
+   "Class": "AG LAND",
+   "Name": "0121400043",
+   "OBJECTID": 203,
+   "SaleDate": 1706054400000,
+   "SalePrice": 0
+  },
+  {
+   "ASV": 206790,
+   "AssdDwellVal": 0,
+   "AssdImpVal": 0,
+   "AssdLandVal": 206790,
+   "Class": "AG LAND",
+   "Name": "0121400044",
+   "OBJECTID": 204,
+   "SaleDate": 1706054400000,
+   "SalePrice": 0
+  },
+  {
+   "ASV": 105360,
+   "AssdDwellVal": 0,
+   "AssdImpVal": 0,
+   "AssdLandVal": 105360,
+   "Class": "AG LAND",
+   "Name": "0123200046",
+   "OBJECTID": 219,
+   "SaleDate": 1708905600000,
+   "SalePrice": 0
+  },
+  {
+   "ASV": 429400,
+   "AssdDwellVal": 0,
+   "AssdImpVal": 13220,
+   "AssdLandVal": 416180,
+   "Class": "AG LAND",
+   "Name": "0124300040",
+   "OBJECTID": 229,
+   "SaleDate": 1725580800000,
+   "SalePrice": 0
+  },
+  {
+   "ASV": 95760,
+   "AssdDwellVal": 81640,
+   "AssdImpVal": 4610,
+   "AssdLandVal": 9510,
+   "Class": "AG DWELLING",
+   "Name": "0127100049",
+   "OBJECTID": 248,
+   "SaleDate": 1709683200000,
+   "SalePrice": 31500
+  },
+  {
+   "ASV": 212640,
+   "AssdDwellVal": 0,
+   "AssdImpVal": 3740,
+   "AssdLandVal": 208900,
+   "Class": "AG LAND",
+   "Name": "0127300040",
+   "OBJECTID": 250,
+   "SaleDate": 1725580800000,
+   "SalePrice": 0
+  },
+  {
+   "ASV": 421820,
+   "AssdDwellVal": 0,
+   "AssdImpVal": 5320,
+   "AssdLandVal": 416500,
+   "Class": "AG LAND",
+   "Name": "0128100041",
+   "OBJECTID": 259,
+   "SaleDate": 1712275200000,
+   "SalePrice": 0
+  },
+  {
+   "ASV": 214090,
+   "AssdDwellVal": 0,
+   "AssdImpVal": 0,
+   "AssdLandVal": 214090,
+   "Class": "AG LAND",
+   "Name": "0128200040",
+   "OBJECTID": 261,
+   "SaleDate": 1734912000000,
+   "SalePrice": 0
+  },
+  {
+   "ASV": 212220,
+   "AssdDwellVal": 0,
+   "AssdImpVal": 0,
+   "AssdLandVal": 212220,
+   "Class": "AG LAND",
+   "Name": "0128200041",
+   "OBJECTID": 262,
+   "SaleDate": 1734912000000,
+   "SalePrice": 0
+  },
+  {
+   "ASV": 196180,
+   "AssdDwellVal": 0,
+   "AssdImpVal": 0,
+   "AssdLandVal": 196180,
+   "Class": "AG LAND",
+   "Name": "0128400041",
+   "OBJECTID": 267,
+   "SaleDate": 1723680000000,
+   "SalePrice": 0
+  },
+  {
+   "ASV": 268320,
+   "AssdDwellVal": 0,
+   "AssdImpVal": 0,
+   "AssdLandVal": 268320,
+   "Class": "AG LAND",
+   "Name": "0129100040",
+   "OBJECTID": 268,
+   "SaleDate": 1711065600000,
+   "SalePrice": 510373
+  },
+  {
+   "ASV": 79270,
+   "AssdDwellVal": 0,
+   "AssdImpVal": 71140,
+   "AssdLandVal": 8130,
+   "Class": "COMMERCIAL",
+   "Name": "0129353014",
+   "OBJECTID": 287,
+   "SaleDate": 1724889600000,
+   "SalePrice": 35000
+  },
+  {
+   "ASV": 490,
+   "AssdDwellVal": 0,
+   "AssdImpVal": 0,
+   "AssdLandVal": 490,
+   "Class": "COMMERCIAL",
+   "Name": "0129357006",
+   "OBJECTID": 302,
+   "SaleDate": 1711670400000,
+   "SalePrice": 0
+  }
+ ],
+ "where": "(SaleDate >= DATE '2016-12-11') AND SaleDate >= DATE '2024-01-01' AND SaleDate < DATE '2025-01-01'"
+}

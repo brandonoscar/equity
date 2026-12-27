@@ -1,0 +1,63 @@
+source_id: in.county_sites.tax_sale_ads
+state: IN
+# Indiana counties' 'Notice of Real Property Tax Sale' for the 2026 sales (IC 6-1.1-24-3: the
+# tracts for which the county asks the court for a judgment and order of sale), the PDF each
+# county posts on its own site. All are printed from one template: three columns a page, each
+# entry the sale number, the parcel number, the amount (taxes, special assessments, penalties
+# and costs), then the owner and the property address or legal description in one run of text.
+# 1,221 entries, $2,748,225.48 (2026-12-23); Adams prints 20 and 18 are read (one has no
+# amount), the other seven match the total they print. The owner is read only where it can be cut out
+# safely (the text before a house number, with no word of a road or legal description); the
+# other entries are loaded with the county as the only party. The date is the sale's, printed
+# after 'Local Time,'. Delinquent Indiana property taxes are a lien on the parcel (IC
+# 6-1.1-22-13); a listed parcel may since have been paid. Entries that print the county's
+# own parcel number, not the state's, get no parcel link. One file per county, each its own
+# partition. Sixteen more counties are in in.county_sites.tax_sales, on another branch; no
+# county is in both. Counties left out for their site's terms are in
+# docs/sources/vendor-platforms.md. Allowed with no_commercial_name_address_lists by the
+# owner's decision of 2026-11-28 (docs/sources/blocked-alternatives.md). Debt kind:
+# tax_delinquency. New files each year.
+api: pdf
+min_interval_s: 10.0   # Adams County's Crawl-delay
+url: https://henrycounty.in.gov/DocumentCenter/View/928/Notice-of-Real-Property-Tax-Sale---2026-PDF
+files:
+  Henry: https://henrycounty.in.gov/DocumentCenter/View/928/Notice-of-Real-Property-Tax-Sale---2026-PDF
+  Ohio: http://ohiocountyin.gov/wp-content/uploads/2026/08/Ohio-County-2026-Tax-Sale-Ad-2-2.pdf
+  Posey: https://www.poseycountyin.gov/wp-content/uploads/2026/07/notice-of-real-property-tax-sale-2026.pdf
+  Shelby: http://auditor.shelby.in.datapitstop.us/DATA/REPORTS/FLD00004/00011867.PDF
+  Starke: https://starke.in.gov/wp-content/uploads/2026/08/Revised-Starke-County-2026-Tax-Sale-Advertisement.pdf
+  Steuben: https://cms2.revize.com/revize/steubencountyin/Steuben%20County%202026%20Tax%20Sale%20Ad%202%20FINAL.pdf
+  Adams: https://www.co.adams.in.us/DocumentCenter/View/48071/Adams-County-2026-Tax-Sale--Advertisement
+  Benton: https://www.bentoncounty.in.gov/_files/ugd/918579_1a674bf239c34dd386b1462b63d77d8c.pdf
+header: NOTICE OF REAL PROPERTY
+pdf_blocks:
+  column_edges: [66, 236, 404]
+  run_sep: ""
+  word_gap: 1.0
+  start: '^\s*[0-9]{9}\s*[0-9]{2,3} ?-'
+  fields:
+    sale_number: '^\s*([0-9]{9})'
+    parcel_number: '^\s*[0-9]{9}\s*([0-9]{2} ?- ?[0-9]{2} ?- ?[0-9]{2} ?- ?[0-9]{3} ?- ?[0-9]{3}\.[0-9]{3} ?- ?[0-9]{3})'
+    local_number: '^\s*[0-9]{9}\s*(?![0-9]{2} ?- ?[0-9]{2} ?- ?[0-9]{2} ?- ?[0-9]{3} ?- ?[0-9]{3}\.[0-9]{3} ?- ?[0-9]{3})([0-9][-0-9 ]*[0-9])\s+\$'
+    amount: '^\s*[0-9]{9}\s*[-0-9. ]+?\s+(\$[0-9,]+\.[0-9]{2})'
+    owner: '^(?!.*(?i:\badj to\b|\bwell\b|\blease\b|\b(?:pt|lots?|lts?|sec|sub|subd|add|addn|addition|blk|block|und|tract|outlots?|plat|estates|subdivision|acres?)\b|\b[0-9]*\.[0-9]+ ?ac?\b|\b[0-9]+ ?ac\b|\b[0-9]{1,3} [0-9]{1,3} [0-9]{1,3}[a-z]\b|-[0-9]{1,3}\.[a-z]\b|\b[0-9]{1,2}-[0-9]{1,2}-[0-9]{1,2} |\b[nsew]{1,2} ?[0-9]/[0-9]|\b[ns][0-9]{1,3}\b|[a-z]{4,}/))\s*[0-9]{9}\s*[-0-9. ]+?\s+\$[0-9,]+\.[0-9]{2}\s+((?:(?! (?:Lt|Lts|Cor|Mid|End|Rem|Exc|Ex|Strip|Section|Quarter|Phase|Ph|Estates|Subdivision|Street|St|Road|Rd|Avenue|Ave|Drive|Dr|Lane|Ln|Court|Ct|Boulevard|Blvd|Highway|Hwy|Pike|Trail|Trl|Circle|Cir|Place|Pl|Parkway|Pkwy|Way|Terrace|Ter|Lots?|Pt|Part|Sec|Blk|Block|Add|Addn|Addition|Acres?|Ac|Ne|Nw|Se|Sw|Und|Unit|Tract|Sub|Subd|Outlot|Ol|Twp|Vacant|No Address|Cr|Sr|Us|State|County)\b)[^$0-9])+?)\s+(?:[0-9]+[A-Za-z]?(?:-[0-9A-Za-z]+)?\s+(?!Block)[A-Za-z0-9]|[0-9]{3}-[0-9]{5}-[0-9]{2}\s)'
+  require: [sale_number, amount]
+as_of: {field: sale_date, after: "Local Time,"}
+date_field: sale_date
+uid: [file, sale_number]
+county_name_field: file
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Indiana county tax sale list, 2026
+amount: amount
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: County Treasurer, person_names: false}
+parcel: {kind: pin, field: parcel_number, strip: " "}   # the state parcel number, as in.statewide.parcels
+extra_pii: [owner]
+use_restrictions: [no_commercial_name_address_lists]
+terms:
+  url: https://henrycounty.in.gov/DocumentCenter/View/928/Notice-of-Real-Property-Tax-Sale---2026-PDF
+  summary: "Statutory public notices (IC 6-1.1-24-3) posted as free PDFs on the counties' own sites, no login, CAPTCHA or fee; no license or reuse restriction stated in the files, and no terms of use linked from the home page of any of the eight counties (read 2026-12-23). Each host's robots.txt allows the file. Indiana IC 5-14-3-3(f) limits commercial name and address lists from agencies: tagged, as in.hammond.tax_sale_2027 is."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,32 @@
+source_id: va.greene.parcels
+state: VA
+# Greene County (VA) public layer 'Parcels' (11,907 rows on 2026-12-23): parcels joined to the
+# county's real estate file (RE* columns): owner, owner mailing address, last deed book and
+# page, land and improvement values. Only the fields below are requested: the file also has
+# columns for tax bills and other account data that are not needed.
+layer_url: https://services5.arcgis.com/OWz71YRmWgyfluIY/arcgis/rest/services/Parcels/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 2.0
+county: {constant: "079"}
+fields:
+  parcel_id: PIN                    # '38-A-65/50-32-1'
+  owner1: RENAME
+  owner2: RENAM2
+  mail_line1: READR1
+  mail_city_state_zip: {join: [READR3, REZIP1]}   # 'CITY  ST' + 22903
+  situs_state: {const: VA}
+  zoning: REZONE
+  deed_book: REDBK
+  deed_page: REDPG
+  land_value: RELAND
+  bldg_value: REIMP
+  tax_year: {as_retrieved: true}  # no roll-year field: the values as published on that day
+value_basis: "RELAND / REIMP = the assessor's values as the public layer showed them on the retrieval date; the layer has no tax-year field."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=98bdb09d68d84391973ad9f0963f5cc7
+  summary: "County of Greene (VA) ('Parcels', owner Planning2025) public hosted ArcGIS Online feature service, no login, token or fee. The item has no license, access information or use clause (read 2026-12-23), and no separate terms page was found, so no clause on automated access, scraping, bulk copying, resale or redistribution is known. The host's robots.txt does not disallow the path (PoliteClient, 2026-12-23)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

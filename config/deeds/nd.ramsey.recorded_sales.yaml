@@ -1,0 +1,38 @@
+source_id: nd.ramsey.recorded_sales
+state: ND
+min_interval_s: 2.0
+county_fips: "38071"
+# Ramsey County ND "Parcel Sales in Ramsey County, ND", a table in the county's own ArcGIS Online
+# organisation: 4,490 rows, 2,903 recorded documents, recorded 2017-01-04 to 2024-07-31 (the table
+# was last edited 2024-07-31, so nothing later is in it). Each row has the recorder's document
+# number, recording date, grantor, grantee, consideration and deed type. 35 rows of 2024 have no
+# recording date and are not read. A document of several parcels has one row per parcel, each with
+# the whole consideration; amounts of $10 or less (1,357 rows) are nominal and kept as published.
+# Grantee is the new owner: on 602 later deeds of the same parcel the earlier grantee sells.
+# DeedType has no key: DEED loads as DEED and TODD as a transfer on death deed; CFORD, CDNOTICE,
+# CDAMND and MTGE (129 rows) load as OTHER with the text kept. Parcel02, a second parcel number on
+# 2,143 rows, is not explained on the table and is not used.
+api: arcgis
+layer_url: https://services1.arcgis.com/Ppx8SK7eYa16HHRW/arcgis/rest/services/BX_Report_Export_view/FeatureServer/0
+order_by: [FID]
+select: [FID, DOCUMENT, PARCEL, RECORD_DATE, DateTransaction, ConsiderationAmount, DeedType,
+         Grantor, Grantee]
+where: "RECORD_DATE >= DATE '1901-01-01'"
+date_field: RECORD_DATE
+single_partition: true
+uid: [DOCUMENT, PARCEL]
+doc_type: {field: DeedType, default: OTHER, map: {"DEED": DEED, "TODD": TRANSFER_ON_DEATH_DEED}}
+doc_type_raw: {field: DeedType}
+consideration: ConsiderationAmount
+parties:
+  - role: grantor
+    name: Grantor
+  - role: grantee
+    name: Grantee
+parcel: {kind: pin, field: PARCEL, county_fips: "38071"}   # '26-0000-07161-000', the tax roll's
+terms:
+  url: https://www.arcgis.com/home/item.html?id=3dd6d5a452094147aa267ce5b0e333ba
+  summary: "Public hosted table in Ramsey County's own ArcGIS Online organisation (RamseyCountyND), free, no login, token or CAPTCHA. The item states no licence, terms or access note, so none was found that bars automated reading (read 2026-12-23). services1.arcgis.com/robots.txt answers 403 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

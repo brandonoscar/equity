@@ -1,0 +1,39 @@
+{
+ "layer": "https://www.1stdistrict.org/arcgis/rest/services/Grant/grantmapnetpro/FeatureServer/14",
+ "rows": [
+  {
+   "BOOK": 130.0,
+   "BUYERS_NAME": "TESTOWNER FB916B",
+   "OBJECTID": 1,
+   "PAGE": 80.0,
+   "PARCEL": "02.48.04.4002",
+   "SALE_DATE_YMD": 1750982400000,
+   "SALE_PRICE": 290000.0,
+   "SALE_TYPE": 1.0,
+   "SELLERS_NAME": "TESTOWNER 76165C"
+  },
+  {
+   "BOOK": 130.0,
+   "BUYERS_NAME": "TESTOWNER 5A8B8E",
+   "OBJECTID": 2,
+   "PAGE": 108.0,
+   "PARCEL": "01.48.02.2002",
+   "SALE_DATE_YMD": 1753315200000,
+   "SALE_PRICE": 693550.0,
+   "SALE_TYPE": 99.0,
+   "SELLERS_NAME": "TESTOWNER 60B55A"
+  },
+  {
+   "BOOK": 130.0,
+   "BUYERS_NAME": "TESTOWNER 5A8B8E",
+   "OBJECTID": 3,
+   "PAGE": 109.0,
+   "PARCEL": "01.48.02.2002",
+   "SALE_DATE_YMD": 1753747200000,
+   "SALE_PRICE": 693550.0,
+   "SALE_TYPE": 1.0,
+   "SELLERS_NAME": "TESTOWNER 4FBE63"
+  }
+ ],
+ "where": "(SALE_DATE_YMD < DATE '2100-01-01')"
+}

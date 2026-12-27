@@ -1,0 +1,145 @@
+{
+ "rows": [
+  {
+   "account": "001920-000",
+   "certified": "246.32",
+   "file": "2025-06-23",
+   "parcel_number": "343023210016",
+   "service_address": "1895 TEST ST"
+  },
+  {
+   "account": "002239-000",
+   "certified": "34.37",
+   "file": "2025-06-23",
+   "parcel_number": "343023230021",
+   "service_address": "376 TEST ST"
+  },
+  {
+   "account": "002369-000",
+   "certified": "617.37",
+   "file": "2025-06-23",
+   "parcel_number": "343023230017",
+   "service_address": "1054 TEST ST"
+  },
+  {
+   "account": "000366-000",
+   "certified": "233.38",
+   "file": "2025-06-23",
+   "parcel_number": "223023240335",
+   "service_address": "6929 TEST ST"
+  },
+  {
+   "account": "000375-000",
+   "certified": "280.34",
+   "file": "2025-06-23",
+   "parcel_number": "223023240326",
+   "service_address": "3819 TEST ST"
+  },
+  {
+   "account": "003444-000",
+   "certified": "367.26",
+   "file": "2025-06-23",
+   "parcel_number": "223023240240",
+   "service_address": "7744 TEST ST"
+  },
+  {
+   "account": "011640-000",
+   "certified": "325.94",
+   "file": "2025-06-23",
+   "parcel_number": "223023240239",
+   "service_address": "570 TEST ST"
+  },
+  {
+   "account": "013012-000",
+   "certified": "199.57",
+   "file": "2025-06-23",
+   "parcel_number": "223023240248",
+   "service_address": "7087 TEST ST"
+  },
+  {
+   "account": "012460-000",
+   "certified": "10.34",
+   "file": "2025-06-23",
+   "parcel_number": "223023240266",
+   "service_address": "4941 TEST ST"
+  },
+  {
+   "account": "008584-000",
+   "certified": "253.78",
+   "file": "2025-06-23",
+   "parcel_number": "223023240288",
+   "service_address": "4693 TEST ST"
+  },
+  {
+   "account": "009989-000",
+   "certified": "183.62",
+   "file": "2025-06-23",
+   "parcel_number": "223023240322",
+   "service_address": "563 TEST ST"
+  },
+  {
+   "account": "013227-000",
+   "certified": "400.32",
+   "file": "2025-06-23",
+   "parcel_number": "223023210028",
+   "service_address": "2561 TEST ST"
+  },
+  {
+   "account": "005371-000",
+   "certified": "328.34",
+   "file": "2025-06-23",
+   "parcel_number": "223023210066",
+   "service_address": "4062 TEST ST"
+  },
+  {
+   "account": "008185-000",
+   "certified": "181.11",
+   "file": "2025-06-23",
+   "parcel_number": "223023210086",
+   "service_address": "3336 TEST ST"
+  },
+  {
+   "account": "006007-000",
+   "certified": "284.46",
+   "file": "2025-06-23",
+   "parcel_number": "223023210088",
+   "service_address": "3689 TEST ST"
+  },
+  {
+   "account": "000498-000",
+   "certified": "175.11",
+   "file": "2025-06-23",
+   "parcel_number": "223023210104",
+   "service_address": "3147 TEST ST"
+  },
+  {
+   "account": "012351-000",
+   "certified": "252.64",
+   "file": "2025-06-23",
+   "parcel_number": "223023240167",
+   "service_address": "2877 TEST ST"
+  },
+  {
+   "account": "006494-000",
+   "certified": "286.63",
+   "file": "2025-06-23",
+   "parcel_number": "213023410028",
+   "service_address": "7249 TEST ST"
+  },
+  {
+   "account": "005286-000",
+   "certified": "443.79",
+   "file": "2025-06-23",
+   "parcel_number": "343023130010",
+   "service_address": "895 TEST ST"
+  },
+  {
+   "account": "006926-000",
+   "certified": "221.48",
+   "file": "2025-06-23",
+   "parcel_number": "333023330032",
+   "service_address": "5500 TEST ST"
+  }
+ ],
+ "url": "https://www.cityofardenhills.org/AgendaCenter/ViewFile/Item/12593?fileID=20993"
+}

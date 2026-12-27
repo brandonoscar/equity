@@ -1,0 +1,57 @@
+source_id: il.kane.sheriff_sales
+state: IL
+county_fips: "17089"
+# Kane County IL Sheriff's two foreclosure lists, PDFs replaced as sales are set and held: the
+# properties set for sale (file open, 73 on 2026-12-23) and those sold in the last 90 days
+# (file sold, 19). Each line prints the sale date, the circuit court case number
+# ('25FC123', a few CH or MR), the sheriff's number ('26SCH45'), the property address, the judgment amount and,
+# once sold, the sale amount. An Illinois sheriff's sale here follows a court's judgment of
+# foreclosure (735 ILCS 5/15-1506): one EXECUTION per sheriff's number, dated by the sale, with
+# the judgment as its amount and the sale amount as consideration; each is also a forced_sale
+# (scheduled, or held in the sold file). No names are printed, so the property is found by its
+# address (CITED PROPERTY, as the Dakota County MN sales). Older sales are not posted: each
+# poll is a snapshot. Debt kind: foreclosure.
+adapter_version: "2"
+api: pdf
+url: https://applications.kanecountyil.gov/foreclosures/foreclosures.pdf
+files:
+  open: https://applications.kanecountyil.gov/foreclosures/foreclosures.pdf
+  sold: https://applications.kanecountyil.gov/foreclosures/foreclosuressold.pdf
+header: Sheriff Foreclosure Sales
+pdf_blocks:
+  word_gap: 1.0
+  start: '^\s*(?:[0-9]{4}\s+)?[0-9]{1,2}/[0-9]{1,2}/[0-9]{4}\s+[0-9]{2}\s?[A-Z]{2}'
+  fields:
+    sale_date: '^\s*(?:[0-9]{4}\s+)?([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'
+    case_number: '^\s*(?:[0-9]{4}\s+)?\S+\s+([0-9]{2}\s?[A-Z]{2,3}\s?[0-9]+)'
+    sheriff_number: '^\s*(?:[0-9]{4}\s+)?\S+\s+[0-9]{2}\s?[A-Z]{2,3}\s?[0-9]+\s+([0-9]{2}[A-Z]{2,4}[0-9]+)'
+    address: '[0-9]{2}[A-Z]{3,4}[0-9]+\s+(.+?)\s+[0-9,]+\.[0-9]{2}'
+    # the street, and the city where it is one of the county's places; else all in street
+    street: '[0-9]{2}[A-Z]{3,4}[0-9]+\s+(.+?),?(?:\s+(?:North Aurora|South Elgin|Aurora|Elgin|St\.? Charles|Geneva|Batavia|Carpentersville|Montgomery|Hampshire|Pingree Grove|Sugar Grove|Maple Park|Sleepy Hollow|Elburn|Big Rock|Gilberts|East Dundee|West Dundee|Dundee|Algonquin|Huntley|Burlington|Campton Hills|Lily Lake|Virgil|Kaneville|Wayne|Bartlett|Barrington Hills|Hoffman Estates|Yorkville|Plato Center|LaFox|Hinckley),?(?:\s+IL)?)?\s+[0-9,]+\.[0-9]{2}'
+    city: '[0-9]{2}[A-Z]{3,4}[0-9]+\s+.+?\s(North Aurora|South Elgin|Aurora|Elgin|St\.? Charles|Geneva|Batavia|Carpentersville|Montgomery|Hampshire|Pingree Grove|Sugar Grove|Maple Park|Sleepy Hollow|Elburn|Big Rock|Gilberts|East Dundee|West Dundee|Dundee|Algonquin|Huntley|Burlington|Campton Hills|Lily Lake|Virgil|Kaneville|Wayne|Bartlett|Barrington Hills|Hoffman Estates|Yorkville|Plato Center|LaFox|Hinckley),?(?:\s+IL)?\s+[0-9,]+\.[0-9]{2}'
+    judgment: '\s([0-9,]+\.[0-9]{2})'
+    sold_for: '\s[0-9,]+\.[0-9]{2}\s+([0-9,]+\.[0-9]{2})'
+  require: [sale_date, sheriff_number, judgment]
+us_dates: [sale_date]
+date_field: sale_date
+uid: sheriff_number
+doc_type: EXECUTION
+doc_type_raw: Kane County IL sheriff foreclosure sale
+amount: judgment
+consideration: sold_for
+forced_sale:
+  sale_type: mortgage_judicial
+  date: sale_date
+  status: {field: file, map: {'^sold$': held}, default: scheduled}
+parties:
+  - role: other                 # the property; the matcher finds its parcel by address
+    const: CITED PROPERTY
+    address: {line1: street, city: city, state_const: IL}
+  - {role: other, const: Kane County Sheriff}
+extra_pii: [address, street]
+terms:
+  url: https://www.kanecountyil.gov/Pages/webPolicy.aspx
+  summary: "Kane County IL Sheriff's public PDFs, no login, CAPTCHA or fee. The county's web policy (read 2026-12-23) covers privacy and system security (no tampering, no use other than the intended purpose) and does not bar automated access, copying or reuse. applications.kanecountyil.gov has no robots.txt (404)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

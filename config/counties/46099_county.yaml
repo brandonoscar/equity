@@ -1,0 +1,31 @@
+source_id: sd.minnehaha_county.parcels
+state: SD
+# Minnehaha County, SD parcels outside the City of Sioux Falls (23,159 rows on 2026-12-23, the
+# whole layer reloaded 2026-12-18), the county's own open-data layer: owners, mailing address,
+# situs. The city's 53,722 parcels in the county are sd.minnehaha.parcels
+# (none of 400 parcels sampled here is on the city layer). TAG is the same county parcel number.
+# The owners are current: of the parcels here sold in 2025, 448 of 474 have the owner the
+# county's 2025 sales layer names; for those sold in 2019 it is 389 of 667.
+layer_url: https://gis.minnehahacounty.gov/minnemap/rest/services/OpenData/MinnehahaParcels/MapServer/0
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.0
+county: {constant: "099"}
+fields:
+  parcel_id: TAG         # 15 digits
+  owner1: MRTNM1
+  owner2: MRTNM2
+  mail_line1: MRTADR
+  mail_city: MRTCTY
+  mail_state: MRTSTATE
+  mail_zip: MRTZPC
+  situs_line1: FULL_ADDRESS   # blank on about a quarter of the rows (land)
+  situs_state: {const: SD}
+value_basis: "AGVALUE and NAVALUE are the agricultural and non-agricultural values; the layer states no total and does not say whether they are assessed or taxable, so no value field is mapped. ASSMENT_YEAR is 2012 on 73% of the rows and is not the year of the owner or value, so it is not read as the tax year."
+terms:
+  url: https://gis.minnehahacounty.gov/minnemap/rest/services/OpenData/MinnehahaParcels/MapServer
+  summary: "Minnehaha County SD public ArcGIS Server, OpenData folder, free, no login, token or CAPTCHA. The service's copyright and description text are empty and no terms of use were found on it; the county's main website answers HTTP 403 to this client, so any terms page there was not read. gis.minnehahacounty.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,80 @@
+{
+ "rows": [
+  {
+   "amount_due": "$2,173.80",
+   "owner": "TESTOWNER 872125 CO",
+   "parcel_number": "01-0-14-000-021-001"
+  },
+  {
+   "amount_due": "$48.21",
+   "owner": "TESTOWNER 0651D4",
+   "parcel_number": "01-0-14-101-017-000"
+  },
+  {
+   "amount_due": "$76.03",
+   "owner": "TESTOWNER 235A28",
+   "parcel_number": "01-0-14-101-024-000"
+  },
+  {
+   "amount_due": "$76.03",
+   "owner": "TESTOWNER 235A28",
+   "parcel_number": "01-0-14-101-029-000"
+  },
+  {
+   "amount_due": "$1,389.97",
+   "owner": "TESTOWNER 235A28",
+   "parcel_number": "01-0-26-000-005-000"
+  },
+  {
+   "amount_due": "$892.67",
+   "owner": "TESTOWNER 1B8E34",
+   "parcel_number": "01-1-04-000-001-000"
+  },
+  {
+   "amount_due": "$537.98",
+   "owner": "TESTOWNER 7DC22B",
+   "parcel_number": "01-1-06-000-003-000"
+  },
+  {
+   "amount_due": "$1,593.68",
+   "owner": "TESTOWNER 7286C9",
+   "parcel_number": "01-1-09-000-012-000"
+  },
+  {
+   "amount_due": "$3,438.27",
+   "owner": "TESTOWNER 9432C7",
+   "parcel_number": "01-1-17-000-013-001"
+  },
+  {
+   "amount_due": "$1,641.36",
+   "owner": "TESTOWNER DD6771",
+   "parcel_number": "01-1-29-000-005-001"
+  },
+  {
+   "amount_due": "$658.87",
+   "owner": "TESTOWNER E6A9CB",
+   "parcel_number": "01-1-33-000-017-001"
+  },
+  {
+   "amount_due": "$347.49",
+   "owner": "TESTOWNER FD88F2",
+   "parcel_number": "01-1-34-000-002-001"
+  },
+  {
+   "amount_due": "$467.31",
+   "owner": "TESTOWNER 94295E",
+   "parcel_number": "01-2-02-000-012-000"
+  },
+  {
+   "amount_due": "$187.65",
+   "owner": "TESTOWNER 1B8E34",
+   "parcel_number": "01-2-02-000-015-000"
+  },
+  {
+   "amount_due": "$28.89",
+   "owner": "TESTOWNER 98A093",
+   "parcel_number": "01-7-00-019-004-000"
+  }
+ ],
+ "url": "https://crawfordcounty.illinois.gov/wp-content/uploads/2025/02/23-24-delinquent-tax-list-A005rdn102324-1.pdf"
+}

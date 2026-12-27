@@ -1,0 +1,31 @@
+source_id: ia.dallas.delinquent_taxes
+state: IA
+county_fips: "19049"   # Dallas County (Adel)
+# Dallas County IA Treasurer, '2026 Delinquent Tax List', a workbook with one row per parcel or
+# mobile home offered at the annual tax sale of June 15, 2026 (Iowa Code 446.7, 446.9): item
+# number, tax district, parcel number, owner, situs, the publication and sale amounts and the
+# certificate type. 601 rows (2026-12-23). The amount is the publication amount. The date is
+# the sale's, as the county's tax sale page states it. Delinquent property taxes are a lien on
+# the parcel (Iowa Code 445.28). A new file each year. Debt kind: tax_delinquency.
+api: xlsx
+min_interval_s: 10.0   # robots.txt Crawl-delay: 10
+url: https://www.dallascountyiowa.gov/DocumentCenter/View/6951/2026-Delinquent-Tax-List-XLS
+sheet: 0
+listed_on: sale_date
+list_date: "2026-06-15"
+date_field: sale_date
+uid: item_number
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Dallas County delinquent tax list, 2026 annual tax sale
+amount: publication_amount
+parties:
+  - {role: debtor, name: primary_owner}
+  - {role: creditor, const: Dallas County Treasurer, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "19049", match: '[0-9]{10}'}
+extra_pii: [primary_owner, situs_address]
+terms:
+  url: https://www.dallascountyiowa.gov/252/Tax-Sale
+  summary: "Dallas County IA Treasurer's statutory delinquent tax list, a free workbook on the county's site, no login, CAPTCHA or fee; no license or reuse restriction stated on the page. www.dallascountyiowa.gov/robots.txt (read 2026-12-23): neither the wildcard group nor one naming Claude crawlers disallows the file; Crawl-delay 10."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
