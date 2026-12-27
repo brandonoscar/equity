@@ -25,7 +25,8 @@ now federal records, and the old piece 11 is piece 19.
 5. **95% is realistic for judgments, bankruptcies, and people and companies.** Lien order, tax sales and mortgages are borderline.
    Title reports stop near 89%, because some payoffs don't say which loan they paid.
 6. **Some federal records do have a unique key.** A court plus its case number, and a company's tax number (EIN), both tested well.
-   Neither points straight at a parcel. For people, two names together is the best untested idea.
+   Neither points straight at a parcel. **For people, two names together does:** 6,021 joint bankruptcies tied to a home the same two people
+   co-own, about 1.4% wrong. One name alone is about 68% wrong (sampled, 10 counties).
 7. **Documents can be searched with plain code and no AI key.** On 29,669 pages a search took under 0.001 s (sampled).
    The free ones are court papers and sale notices. Recorded mortgages mostly have to be bought.
 
@@ -369,8 +370,8 @@ If you finish early: West Virginia counties, Chester PA and DeSoto MS.
 ## 11. Make federal records match a person or property
 
 **Why.** You asked if anything unique ties a federal record to a person or a property. **Yes, for debts and companies.** A court plus its case number names one
-case, and a federal tax number (EIN) names one company. Neither points straight at a parcel, so the parcel is always a second step. For people, two names
-together may work, and that is the first thing to test.
+case, and a federal tax number (EIN) names one company. Neither points straight at a parcel. **For people, two names together does.** Two people who
+filed bankruptcy together and two co-owners of one parcel matched 6,021 times in 10 counties, with about 1.4% wrong. One name alone is about 68% wrong.
 
 **Who.** Equity repo merge session 2.
 
@@ -378,7 +379,7 @@ together may work, and that is the first thing to test.
 Repo brandonoscar/equity. Read docs/fifteen_sessions.md on branch claude/sweet-sagan-tgmsto: its "Rules for every session" and "Keys for federal records" apply. You are piece 11: make federal records match. The question is not whether they fill a gap. It is how to turn narrow data into something useful.
 
 1. Court + case number: join federal judgments to court dockets and show both names. Proof: 342,912 of 430,832 match, and about 0.07% match when the court is wrong. If it is too slow: use one year.
-2. Two names together: compare bankruptcies filed by two people with co-owners on title, in 10 counties. As a control, use filers from courts far away. Proof: matches and wrong-match rate per county. Call it likely only at 2% wrong or less; otherwise it stays possible. If blocked: one county.
+2. Two names together, the best key for people. First result: 6,021 joint bankruptcies matched to co-owners in 10 counties, about 1.4% wrong. The rule: both full names agree (word order ignored, 2 or more words each), and middle initials don't conflict. The control counts matches to courts in other states. Build it properly, then test a harder control: a nearby court in the same region, because family names cluster locally. Proof: the figures repeat, and 50 matches are checked by hand. Call it likely at 2% wrong or less, never proven. Counties over 2% (Greenville SC 6.9%, El Paso CO 3.4%, Gwinnett GA 3.0%) stay possible unless both middle initials agree. Then use the same rule for two debtors on one judgment against co-owners.
 3. EIN: an 11-digit Texas taxpayer number starting with 1 holds the company's EIN in digits 2 to 10. Join it to Form 5500 and IRS nonprofits. Refuse numbers starting with 2: they may hold a personal number. Check the Comptroller's own rules first. Proof: 34,929 shared EINs, a control with the number shifted by one, and 50 name conflicts checked by hand.
 4. Federal judgment recorded at the county: same debtor, a shared creditor word, the amount within 5%, and recorded within 2 years after. Try Westchester NY and Warren OH, then Florida. Proof: 50 matches checked by hand, plus a control with creditors shuffled. If there are too few, leave it at likely.
 5. Case numbers printed by counties: test Dougherty and Newton GA, Clatsop OR, Calhoun and Williamson TX. "CV" is also a state court style, so number and name must both agree. If none do, record that and stop.
@@ -642,7 +643,8 @@ Measured on stored data by a researcher.
 | EIN inside Texas taxpayer numbers | 34,929 companies shared with Form 5500 | Names identical on 69%, against 0.4% with the number shifted by one | Proven with the same name, else likely |
 | Debtor + creditor + amount + date | 4 matches in 3 Pennsylvania counties | 0 with creditors shuffled. Too few to trust yet | Likely |
 | Debtor + creditor, no amount | 20 matches | 11 with creditors shuffled | Not safe |
-| Two people who filed bankruptcy together, against co-owners | Not tested. 27% of a 12.6M-case sample name exactly two debtors | Not tested | Possible until tested |
+| Two people who filed bankruptcy together, against two co-owners of one parcel | 6,021 cases tied to a parcel in 10 counties (1.5% of the joint cases in those courts) | About 1.4% wrong, estimated from courts in other states. Same middle initials on both: 2,679 cases, about 0.2% wrong | Likely |
+| One person's name alone, same counties | 161,533 | About 68% wrong | Not safe |
 | MERS loan number, FHA case number | 0 found in a sample of 5.04M county documents | | County indexes don't print them |
 
 **The weak spot is people:** 8,354 of 19,023 debtors from the last ten years who aren't marked as companies have a one-word name in the federal file.
