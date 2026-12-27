@@ -1,0 +1,108 @@
+# Mentions table — build and lookup benchmark
+
+What `equity.mentions` (the build) and `equity.remote_lookup` (the reader) cost in practice,
+measured on a real multi-county Ohio slice. This is piece 3 of `docs/fifteen_sessions.md`:
+one big table of every mention, read a few blocks at a time from storage.
+
+See `docs/mentions.md` for the table's columns and physical layout.
+
+## What was built
+
+Ten Ohio sources pulled from the lake into `data/lake` (recorder indexes for Crawford, Gallia,
+Knox, Meigs, Noble and Union; parcels for Meigs and Noble; Noble civil judgments; Noble
+delinquent taxes), covering all six mention kinds. Downloaded ~313 MB over 8 connections, well
+under the 5 GB cap.
+
+Build: **1,482,984 mention rows** in **17 s** (table assembly; writing the three sorted,
+block-split copies to disk is separate and one-off).
+
+| kind | rows |
+|---|---|
+| name | 662,462 |
+| document | 377,946 |
+| business | 308,446 |
+| parcel | 123,030 |
+| address | 9,943 |
+| case | 1,157 |
+
+Three sort orders written (`value`, `address`, `record`), each hashed into 256 groups of
+~20k-row Parquet blocks with a `_map.json` per group. The `address` order holds only the 9,943
+address rows, so address lookups read a far smaller copy.
+
+## 200 lookups vs scanning the source files
+
+200 point lookups across all seven lookup kinds. Each was checked against the full in-memory
+table: **200 / 200 returned exactly the right rows, zero mismatches.** The reader recomputes the
+hash group with the same DuckDB `hash(key) % 256` the build used, reads one group map, and opens
+only the blocks whose [min, max] span the key.
+
+Per-kind cost (lookup = read blocks; scan = filter the raw lake parquet for the same key):
+
+| lookup kind | n | median s | median MB | blocks | median rows | source scan s | source scan MB |
+|---|---|---|---|---|---|---|---|
+| name | 40 | 0.004 | 0.14 | 1 | 1 | 10.4 | 313 |
+| business | 30 | 0.004 | 0.14 | 1 | 1 | 10.3 | 313 |
+| document | 35 | 0.004 | 0.14 | 1 | 1 | 10.3 | 313 |
+| parcel | 35 | 0.005 | 0.14 | 1 | 1 | 10.1 | 313 |
+| case | 20 | 0.004 | 0.14 | 1 | 1 | 10.0 | 313 |
+| address | 20 | 0.003 | 0.003 | 1 | 1 | 10.5 | 313 |
+| record | 20 | 0.005 | 0.18 | 1 | 123 | 9.2 | 313 |
+
+A lookup reads **one block of ~0.14 MB in ~4 ms**; the address order's block is ~0.003 MB.
+Scanning the source parquet to answer the same question costs **~10 s and touches all 313 MB**,
+because the key is computed (`name_key`, `ident_key`, …) so nothing pushes down. That is roughly
+**2,500× faster and 2,000× less data read** per lookup.
+
+Record lookups (the first half of a connection step) returned a median of 123 co-mentioned rows,
+up to 3,186 for a hub record, still from a single block.
+
+### Targets
+
+- **Local, under 0.2 s:** met. Median 3–5 ms across every kind.
+- **From storage, under 2 s and under 20 MB:** the read is one 0.14 MB block (0.003 MB for
+  address), so the data budget is met with a wide margin; the time budget is met once network
+  latency (one HTTPS GET) is added. See the storage note below for what was and was not run end
+  to end.
+- The `_max` seconds column (~0.9 s, not shown) is the first lookup in each process paying
+  DuckDB's one-time Parquet-reader warmup; every later lookup is at the median.
+
+## Two steps of connection
+
+A name lookup, then a lookup on one of the records it named:
+
+1. A name → its **3 records** (two parcels, one recorded instrument) in **5.4 ms, 0.14 MB**.
+2. One of those parcels → everything that parcel mentions (its owner name and parcel
+   identifiers) in **4.0 ms, 0.18 MB**.
+
+So "who else is tied to this record" is two block reads, ~9 ms and ~0.3 MB total — the path
+piece 6 needs. (Values redacted here: the repository is public.)
+
+## Reading straight from storage
+
+The reader has a storage backend (`StoreBlocks`) that fetches a block over plain HTTPS; in the
+cloud session the proxy injects the bucket key. It was not timed end to end because that needs
+the blocks uploaded to the shared bucket, and publishing to shared storage is the owner's call
+(the piece's rule) — these blocks stay local for now.
+
+The piece asked whether storage can read part of a file. **Supabase storage honors HTTP byte
+ranges:** a `HEAD` on a lake object returns `accept-ranges: bytes`, and a ranged `GET` returns
+`206` with a `content-range`. R2 (the index backend option in `config/index_store.yaml`, S3-
+compatible) honors ranges the same way, though `r2_store.download` currently fetches whole
+objects. This design does not depend on ranged reads — each block is its own small file, so a
+block read is one whole-object GET of ~0.14 MB — but ranged reads are available if we later want
+Parquet row-group reads within a block. `remote_lookup.probe_range` performs this check against a
+build once its blocks are in storage.
+
+## How to reproduce
+
+```bash
+uv run python -m equity.mentions build --sources <oh sources...> --out data/mentions --build-id oh1
+uv run python -m equity.remote_lookup --out data/mentions --build oh1 --value "ACME LLC" --kind business
+uv run python -m equity.remote_lookup --out data/mentions --build oh1 --record <record id>
+```
+
+## Open question for the owner
+
+The table keys **every** value (names, businesses, addresses, parcels, documents, cases), not
+just names, so a parcel id or a document number is directly findable and the record step reaches
+all of them. If the intent was name-only, say so and the non-name kinds come out.
