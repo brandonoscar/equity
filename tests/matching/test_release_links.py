@@ -237,3 +237,26 @@ def test_one_release_closes_at_most_one_mortgage():
     pairs = [("R1", f"M{i}", 1) for i in range(5)]
     rows = rl.resolve(pairs)
     assert {r[1] for r in rows} == {"one_of_n"} and all(r[4] == 5 for r in rows)
+
+
+def test_a_release_naming_a_lender_and_mers_is_that_lenders():
+    # 'ALPHA BANK, MERS as nominee' pays ALPHA's loan, not the other MERS loan on the lot
+    out = run(
+        [
+            ("M1", "MORTGAGE", "2016-01-02"),
+            ("M2", "MORTGAGE", "2019-03-04"),
+            ("R1", "RELEASE", "2020-04-01"),
+        ],
+        [
+            owner("M1"),
+            owner("M2"),
+            owner("R1"),
+            ("M1", "lender", "ALPHA BANK"),
+            ("M1", "lender", MERS),
+            ("M2", "lender", "OMEGA CREDIT"),
+            ("M2", "lender", MERS),
+            ("R1", "lender", "ALPHA BANK"),
+            ("R1", "lender", MERS),
+        ],
+    )
+    assert out == {"M1": ("released_parties", "R1", "lender", 1, 1)}

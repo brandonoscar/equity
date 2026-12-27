@@ -142,22 +142,29 @@ tie AS (
             WHEN h.k = rl.k AND NOT {_mers("rl.k")} AND h.basis = 'lender' THEN 1
             WHEN h.k = rl.k AND NOT {_mers("rl.k")} THEN 2
             WHEN {_mers("rl.k")} AND {_mers("h.k")} THEN 3
-            -- not a tie, only a doubt: MERS releasing, or the two names share a distinctive word
-            WHEN {_mers("rl.k")} OR {_mers("h.k")}
-              OR len(list_filter(list_intersect(string_split(rl.k, ' '), string_split(h.k, ' ')),
+            -- not a tie, only a doubt: the two names share a distinctive word (4), or MERS is
+            -- on one side only (5)
+            WHEN len(list_filter(list_intersect(string_split(rl.k, ' '), string_split(h.k, ' ')),
                                  lambda w: w NOT IN {GENERIC})) > 0 THEN 4
+            WHEN {_mers("rl.k")} OR {_mers("h.k")} THEN 5
             ELSE 9 END) AS tie
     FROM pair p JOIN rk rl USING (release_uid) JOIN holder h USING (mortgage_uid)
-    GROUP BY ALL)
--- tie 1 lender, 2 assignee, 3 MERS on both: the release may close it. tie 4: it may not, but it
--- is a possible answer, as is a mortgage when either side names no lender. tie 9: the names
--- differ; not a candidate.
-SELECT p.release_uid, p.mortgage_uid, coalesce(t.tie, 4) AS tie
-FROM pair p LEFT JOIN tie t USING (release_uid, mortgage_uid)
-WHERE coalesce(t.tie, 4) < 9
+    GROUP BY ALL),
+-- releases whose own lender name (not MERS) is a candidate's lender or assignee
+named AS (SELECT DISTINCT release_uid FROM tie WHERE tie IN (1, 2))
+-- tie 1 lender, 2 assignee, 3 MERS on both: the release may close it. 4 and 5: it may not, but
+-- it is a possible answer, as is a mortgage when either side names no lender. A release that
+-- names a candidate's own lender is tied by MERS (3, 5) to no other mortgage: a release printed
+-- 'LENDER X, MERS as nominee' is X's. tie 9: the names differ; not a candidate.
+SELECT release_uid, mortgage_uid, tie FROM (
+    SELECT p.release_uid, p.mortgage_uid,
+           CASE WHEN t.tie IN (3, 5) AND p.release_uid IN (SELECT release_uid FROM named)
+                THEN 9 ELSE coalesce(t.tie, 4) END AS tie
+    FROM pair p LEFT JOIN tie t USING (release_uid, mortgage_uid))
+WHERE tie < 9
 """  # noqa: S608 - only fixed word lists are interpolated
 
-BASIS = {1: "lender", 2: "assignee", 3: "mers", 4: "doubt"}
+BASIS = {1: "lender", 2: "assignee", 3: "mers", 4: "doubt", 5: "doubt"}
 
 
 def _max_matching(

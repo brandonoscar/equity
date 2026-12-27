@@ -9,9 +9,10 @@ Otherwise it is `one_of_n`: one of the group's N candidate mortgages is paid, an
 don't say which. No tie is broken by date.
 
 Mortgages whose lender is only loosely tied to the release still count as possible answers
-(tie `doubt`), but a release never closes one. Loose ties are: MERS releases a loan that doesn't
-name MERS, the two lender names share a word that isn't generic (`BANK CITIZENS NA` and
-`BANK CITIZENS`), or either side names no lender.
+(tie `doubt`), but a release never closes one. Loose ties are: MERS on one side only, the two
+lender names share a word that isn't generic (`BANK CITIZENS NA` and `BANK CITIZENS`), or either
+side names no lender. A release that names a candidate's own lender besides MERS ('LENDER X,
+MERS as nominee') is tied by MERS to no other mortgage.
 
 ## The New York test
 
@@ -31,13 +32,16 @@ The folder needs the `instrument`, `instrument_ref`, `instrument_parcel`, `instr
 | | Today's rule (`party_release` in `matching/equity.py`) | `release_links` |
 |---|---:|---:|
 | Test releases | 730 | 730 |
-| Mortgages called paid, right | 391 of 602 (65%) | 345 of 354 scored (97.5%) |
-| Called paid, can't be scored | 0 | 31 |
-| Test mortgages called paid | 391 | 352 |
-| Test mortgages left `one_of_n` | n/a | 257 |
+| Mortgages called paid, right | 391 of 602 (65%) | 361 of 369 scored (97.8%) |
+| Called paid, can't be scored | 0 | 18 |
+| Test mortgages called paid | 391 | 368 |
+| Test mortgages left `one_of_n` | n/a | 235 |
 
 "Can't be scored": an uncited release outside the test could also pay that mortgage, and nobody
-knows the right answer for it. Count all 31 as wrong and the rate is 345 of 385 (89.6%).
+knows the right answer for it. Count all 18 as wrong and the rate is 361 of 387 (93.3%).
+
+Before MERS ties were narrowed (a release naming a lender besides MERS ties only that lender's
+loans), the score was 345 of 354 (97.5%) with 31 unscorable.
 
 How it was measured: a called-paid mortgage counts as right when a test release cites it. It
 counts as wrong when no test release cites it and every release that could pay it is a test
