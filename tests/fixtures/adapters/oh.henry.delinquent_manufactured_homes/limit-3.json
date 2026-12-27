@@ -1,0 +1,20 @@
+{
+ "rows": [
+  {
+   "amount": "32.52",
+   "home": "181798M00000",
+   "owner": "TESTOWNER 9DF939"
+  },
+  {
+   "amount": "9.99",
+   "home": "252397M00000",
+   "owner": "TESTOWNER 379FA9"
+  },
+  {
+   "amount": "82.39",
+   "home": "292018M00000",
+   "owner": "TESTOWNER 2A7970"
+  }
+ ],
+ "url": "https://www.henrycountyohio.gov/DocumentCenter/View/3446/Henry-County-Delinquent-Manufactured-Homes-Tax-List-PDF"
+}

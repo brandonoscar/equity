@@ -94,36 +94,50 @@ EDGES: dict[str, str] = {
 #                       (a common name in a ZIP is not one person)                 review
 # Each group is a star around its smallest record id, so the edges grow with the records.
 # A joint or trust variant of an owner string is not its own owner, so it groups nothing.
+# The owner records the graph holds so far. Only their ends of the edges are read: a big
+# registry adds tens of millions of links whose other end is a company.
+OWNERS_SQL = """
+CREATE OR REPLACE TEMP TABLE g_owner AS
+SELECT DISTINCT substr(node, 7) AS party_id FROM (
+    SELECT src AS node FROM graph_edges WHERE starts_with(src, 'owner:')
+    UNION ALL
+    SELECT dst FROM graph_edges WHERE starts_with(dst, 'owner:'));
+"""
+
 CLUSTER_SQL = """
 CREATE OR REPLACE TEMP TABLE g_seed AS
 SELECT DISTINCT CASE WHEN o.party_kind = 'org' THEN 'org:' || o.org_name_norm
                      ELSE 'person:' || o.name_key END AS k
 FROM owners o
-WHERE 'owner:' || o.party_id IN (SELECT src FROM graph_edges UNION SELECT dst FROM graph_edges)
+WHERE o.party_id IN (SELECT party_id FROM g_owner)
   AND coalesce(o.name_variant, 'alias') = 'alias'
   AND ((o.party_kind = 'org' AND coalesce(o.org_name_norm, '') <> '')
        OR (o.party_kind <> 'org' AND name_words(o.name_key) >= 2));
 CREATE OR REPLACE TEMP TABLE g_group AS
-WITH c AS (
-    SELECT o.party_id, o.party_kind, o.suffix_key, o.mail_zip,
-           CASE WHEN o.party_kind = 'org' THEN 'org:' || o.org_name_norm
-                ELSE 'person:' || o.name_key END AS k,
-           coalesce(mb.base_key, o.mail_key) AS mail, coalesce(sb.base_key, o.situs_key) AS situs
-    FROM owners o
-    LEFT JOIN addr_base mb ON mb.addr_key = o.mail_key
-    LEFT JOIN addr_base sb ON sb.addr_key = o.situs_key
-    WHERE coalesce(o.name_variant, 'alias') = 'alias'
+WITH s AS MATERIALIZED (  -- the seeded names' owners first: every owner's addresses do not fit
+    SELECT * FROM (
+        SELECT party_id, party_kind, suffix_key, mail_zip, mail_key, situs_key,
+               CASE WHEN party_kind = 'org' THEN 'org:' || org_name_norm
+                    ELSE 'person:' || name_key END AS k
+        FROM owners WHERE coalesce(name_variant, 'alias') = 'alias')
+    WHERE k IN (SELECT k FROM g_seed)
+), c AS MATERIALIZED (
+    SELECT s.party_id, s.party_kind, s.suffix_key, s.mail_zip, s.k,
+           coalesce(mb.base_key, s.mail_key) AS mail, coalesce(sb.base_key, s.situs_key) AS situs
+    FROM s
+    LEFT JOIN addr_base mb ON mb.addr_key = s.mail_key
+    LEFT JOIN addr_base sb ON sb.addr_key = s.situs_key
 )
 SELECT DISTINCT party_id, k AS grp, 'owner_org_name' AS rule_id, 'auto' AS decision
-FROM c WHERE party_kind = 'org' AND k IN (SELECT k FROM g_seed)
+FROM c WHERE party_kind = 'org'
 UNION ALL
 SELECT DISTINCT party_id, k || '|' || suffix_key || '|' || a, 'owner_name_address', 'auto'
 FROM (SELECT party_id, k, suffix_key, mail AS a FROM c WHERE party_kind <> 'org'
       UNION SELECT party_id, k, suffix_key, situs FROM c WHERE party_kind <> 'org')
-WHERE a IS NOT NULL AND k IN (SELECT k FROM g_seed)
+WHERE a IS NOT NULL
 UNION ALL
 SELECT DISTINCT party_id, k || '|' || suffix_key || '|zip:' || mail_zip, 'owner_name_zip', 'review'
-FROM c WHERE party_kind <> 'org' AND mail_zip IS NOT NULL AND k IN (SELECT k FROM g_seed);
+FROM c WHERE party_kind <> 'org' AND mail_zip IS NOT NULL;
 INSERT INTO graph_edges
 WITH hub AS (SELECT grp, rule_id, min(party_id) AS h FROM g_group GROUP BY grp, rule_id)
 SELECT DISTINCT 'owner:' || g.party_id, 'owner:' || hub.h, 'same_owner', g.rule_id, g.decision
@@ -176,16 +190,17 @@ FROM g_officer c JOIN hub USING (place) WHERE c.sos_id <> hub.h;
 COMPANY_SQL = """
 INSERT INTO graph_edges
 SELECT DISTINCT 'officer:' || c.party_id, 'company:' || b.sos_id, 'member_company',
-       'org_name_registry', CASE WHEN len(k.ids) > 1 THEN 'review' ELSE 'auto' END
-FROM company_people c JOIN biz_by_key k ON k.org_key = org_key(c.name)
-JOIN biz b ON list_contains(k.ids, b.sos_id)
+       'org_name_registry', CASE WHEN i.ambiguous THEN 'review' ELSE 'auto' END
+FROM company_people c JOIN biz_key_id i ON i.org_key = org_key(c.name)
+JOIN biz b ON b.sos_id = i.sos_id
 WHERE (c.party_kind = 'org' OR org_key(c.name) <> upper(trim(c.name)))
   AND org_key(c.name) <> '' AND b.sos_id <> c.sos_id;
 INSERT INTO graph_edges
-SELECT DISTINCT 'company:' || x.id, 'company:' || k.ids[1], 'same_company_name',
+SELECT DISTINCT 'company:' || k.sos_id, 'company:' || f.sos_id, 'same_company_name',
        'org_name_registry', 'review'
-FROM biz_by_key k, unnest(k.ids) AS x(id)
-WHERE len(k.ids) > 1 AND x.id <> k.ids[1];
+FROM biz_key_id k JOIN (SELECT org_key, min(sos_id) AS sos_id FROM biz_key_id
+                        WHERE ambiguous GROUP BY org_key) f ON f.org_key = k.org_key
+WHERE k.sos_id <> f.sos_id;
 """
 
 # Households: a debtor and an owner record at one address (or its building) whose names share
@@ -194,19 +209,25 @@ WHERE len(k.ids) > 1 AND x.id <> k.ids[1];
 # the debtor: these edges have decision 'household' and join no set (comp_auto, comp_any).
 HOUSEHOLD_SQL = """
 CREATE OR REPLACE TEMP TABLE households AS
+WITH n AS MATERIALIZED (  -- names first (resolve.addr_names), then whose they are
+    SELECT *, list_filter(string_split(d_name, ' '),
+                          lambda w: list_contains(string_split(o_name, ' '), w))[1] AS surname
+    FROM addr_names
+    WHERE name_words(d_name) = 2 AND name_words(o_name) = 2
+      AND len(name_only(d_name, o_name)) = 1 AND len(name_only(o_name, d_name)) = 1
+      AND length(list_filter(string_split(d_name, ' '),
+                             lambda w: list_contains(string_split(o_name, ' '), w))[1]) >= 2
+      AND name_only(d_name, o_name)[1] IN (SELECT name FROM first_names)
+      AND name_only(o_name, d_name)[1] IN (SELECT name FROM first_names)
+      AND nick_key(d_name) <> nick_key(o_name)
+)
 SELECT DISTINCT po.person_id, o.party_id AS owner_party_id, o.parcel_uid, d.raw_name AS debtor_name,
-       o.name_key AS owner_name_key, aa.k2 AS addr_key,
-       list_filter(string_split(d.name_key, ' '),
-                   lambda w: list_contains(string_split(o.name_key, ' '), w))[1] AS surname
-FROM debtors d JOIN person_of po ON po.party_id = d.party_id
-JOIN addr_alias aa ON aa.k = d.addr_key JOIN o_by_addr o ON o.k = aa.k2
-WHERE d.party_kind <> 'org' AND name_words(d.name_key) = 2 AND name_words(o.name_key) = 2
-  AND len(name_only(d.name_key, o.name_key)) = 1 AND len(name_only(o.name_key, d.name_key)) = 1
-  AND length(list_filter(string_split(d.name_key, ' '),
-                         lambda w: list_contains(string_split(o.name_key, ' '), w))[1]) >= 2
-  AND name_only(d.name_key, o.name_key)[1] IN (SELECT name FROM first_names)
-  AND name_only(o.name_key, d.name_key)[1] IN (SELECT name FROM first_names)
-  AND nick_key(d.name_key) <> nick_key(o.name_key);
+       n.o_name AS owner_name_key, n.o_addr AS addr_key, n.surname
+FROM n JOIN debtors d ON d.addr_key = n.d_addr AND d.name_key = n.d_name
+                     AND d.suffix_key = n.d_suffix
+JOIN person_of po ON po.party_id = d.party_id
+JOIN o_by_addr o ON o.k = n.o_addr AND o.name_key = n.o_name AND o.suffix_key = n.o_suffix
+WHERE d.party_kind <> 'org';
 INSERT INTO graph_edges
 SELECT DISTINCT 'person:' || person_id, 'owner:' || owner_party_id, 'household',
        'same_surname_address', 'household'
@@ -265,21 +286,19 @@ INSERT INTO graph_edges
 SELECT DISTINCT 'owner:' || o.party_id, 'parcel:' || o.parcel_uid, 'owns', 'owner_roll', 'auto'
 FROM owners o
 WHERE o.parcel_uid IS NOT NULL
-  AND 'owner:' || o.party_id IN (SELECT src FROM graph_edges UNION SELECT dst FROM graph_edges);
+  AND o.party_id IN (SELECT party_id FROM g_owner);
 """
 
 NODES_SQL = """
 CREATE OR REPLACE TEMP TABLE graph_nodes AS
-WITH n AS (SELECT src AS node FROM graph_edges UNION SELECT dst FROM graph_edges),
-deg AS (
+WITH deg AS (
     SELECT node, count(*) AS degree FROM (
         SELECT src AS node FROM graph_edges UNION ALL SELECT dst FROM graph_edges)
     GROUP BY node
 )
-SELECT n.node, split_part(n.node, ':', 1) AS kind,
-       split_part(n.node, ':', 1) IN ('company', 'officer')
-           AND deg.degree > {hub_max} AS hub
-FROM n JOIN deg USING (node);
+SELECT node, split_part(node, ':', 1) AS kind,
+       split_part(node, ':', 1) IN ('company', 'officer') AND degree > {hub_max} AS hub
+FROM deg WHERE node IS NOT NULL;
 """
 
 
@@ -288,15 +307,18 @@ def _components(con: duckdb.DuckDBPyConnection, decisions: tuple[str, ...], col:
     `decisions` and that touch no hub and no parcel. A parcel ends a chain: two co-owners of
     one house are not one owner, so the house joins nothing."""
     allowed = ", ".join(f"'{d}'" for d in decisions)
+    # Numbers stand in for the node ids, and only nodes with such an edge take part: New York
+    # has tens of millions of nodes, whose text did not fit in the recursion's memory.
     con.execute(f"""
+        CREATE OR REPLACE TEMP TABLE g_num AS
+        SELECT node, CAST(row_number() OVER () AS INTEGER) AS id
+        FROM graph_nodes WHERE NOT hub AND kind <> 'parcel';
         CREATE OR REPLACE TEMP TABLE g_adj AS
         WITH e AS (
-            SELECT src, dst FROM graph_edges
-            WHERE decision IN ({allowed})
-              AND src NOT IN (SELECT node FROM graph_nodes WHERE hub OR kind = 'parcel')
-              AND dst NOT IN (SELECT node FROM graph_nodes WHERE hub OR kind = 'parcel'))
-        SELECT src AS a, dst AS b FROM e UNION SELECT dst, src FROM e;
-        CREATE OR REPLACE TEMP TABLE g_lab AS SELECT node, node AS comp FROM graph_nodes;
+            SELECT s.id AS a, d.id AS b
+            FROM graph_edges g JOIN g_num s ON s.node = g.src JOIN g_num d ON d.node = g.dst
+            WHERE g.decision IN ({allowed}))
+        SELECT a, b FROM e UNION SELECT b, a FROM e;
     """)  # noqa: S608 - decisions are constants
     # Minimum-label propagation as one recursive query: USING KEY keeps one row per node,
     # and each round revisits only the nodes whose label just fell (recurring.g_cc is the
@@ -304,44 +326,71 @@ def _components(con: duckdb.DuckDBPyConnection, decisions: tuple[str, ...], col:
     # pass-by-pass loop (tests/test_graph.py checks both on random graphs), with no cap.
     con.execute("""
         CREATE OR REPLACE TEMP TABLE g_lab AS
-        WITH RECURSIVE g_cc(node, comp) USING KEY (node) AS (
-            SELECT node, node FROM graph_nodes
+        WITH RECURSIVE g_cc(id, comp) USING KEY (id) AS (
+            SELECT DISTINCT a, a FROM g_adj
             UNION
-            (SELECT e.b AS node, min(c.comp) AS comp
-             FROM g_cc c JOIN g_adj e ON e.a = c.node
-             JOIN recurring.g_cc r ON r.node = e.b
+            (SELECT e.b AS id, min(c.comp) AS comp
+             FROM g_cc c JOIN g_adj e ON e.a = c.id
+             JOIN recurring.g_cc r ON r.id = e.b
              WHERE c.comp < r.comp
              GROUP BY e.b)
         )
-        SELECT node, comp FROM g_cc;
+        SELECT id, comp FROM g_cc;
+        DROP TABLE g_adj;
     """)
-    con.execute(f"ALTER TABLE graph_nodes ADD COLUMN {col} VARCHAR")
-    con.execute(f"UPDATE graph_nodes SET {col} = l.comp FROM g_lab l "  # noqa: S608
-                "WHERE l.node = graph_nodes.node")  # fmt: skip
+    con.execute(f"""
+        CREATE OR REPLACE TEMP TABLE graph_nodes AS
+        WITH l AS (SELECT n.node, g_lab.comp FROM g_lab JOIN g_num n USING (id)),
+        first AS (SELECT comp, min(node) AS node FROM l GROUP BY comp),
+        named AS (SELECT l.node, first.node AS comp FROM l JOIN first USING (comp))
+        SELECT g.*, coalesce(named.comp, g.node) AS {col}
+        FROM graph_nodes g LEFT JOIN named USING (node);
+        DROP TABLE g_lab;
+        DROP TABLE g_num;
+    """)  # noqa: S608 - col is a constant
 
 
 # A person reaches every parcel linked to a node of their set: 'auto' when the person's
-# automatic set holds a node with an automatic link to it, else 'review'.
+# automatic set holds a node with an automatic link to it, else 'review'. A set held together
+# by review links can be a city's worth of landlords (New York has one of 6,602 people and
+# 21,030 parcels: 139 million pairs, each saying next to nothing), so a set with more than
+# REACH_PAIRS_MAX pairs lists its automatic reach only; g_big holds those sets.
+REACH_PAIRS_MAX = 1_000_000
 REACH_SQL = """
+CREATE OR REPLACE TEMP TABLE g_person AS
+SELECT node, comp_auto, comp_any FROM graph_nodes WHERE kind = 'person';
+CREATE OR REPLACE TEMP TABLE g_lot AS
+SELECT n.comp_any, n.comp_auto, e.lot, bool_or(e.decision = 'auto') AS auto
+FROM (SELECT src AS node, dst AS lot, decision FROM graph_edges WHERE starts_with(dst, 'parcel:')
+      UNION ALL
+      SELECT dst, src, decision FROM graph_edges WHERE starts_with(src, 'parcel:')) e
+JOIN graph_nodes n ON n.node = e.node
+GROUP BY ALL;
+CREATE OR REPLACE TEMP TABLE g_big AS
+SELECT comp_any FROM (SELECT comp_any, count(*) AS n FROM g_person GROUP BY comp_any) p
+JOIN (SELECT comp_any, count(DISTINCT lot) AS n FROM g_lot GROUP BY comp_any) l USING (comp_any)
+WHERE p.n * l.n > {pairs_max};
 CREATE OR REPLACE TEMP TABLE person_reach AS
-WITH p AS (SELECT node, comp_auto, comp_any FROM graph_nodes WHERE kind = 'person'),
-lot_edge AS (
-    SELECT src AS node, dst AS lot, decision FROM graph_edges WHERE starts_with(dst, 'parcel:')
-    UNION ALL
-    SELECT dst, src, decision FROM graph_edges WHERE starts_with(src, 'parcel:')
-),
-direct AS (
+WITH direct AS (
     SELECT DISTINCT 'person:' || po.person_id AS node, 'parcel:' || m.parcel_uid AS lot
     FROM matches m JOIN person_of po ON po.party_id = m.debtor_party_id
     WHERE m.decision = 'auto'
+), r AS (
+    SELECT p.node, l.lot, bool_or(l.comp_auto = p.comp_auto AND l.auto) AS auto
+    FROM g_person p JOIN g_lot l ON l.comp_any = p.comp_any
+    WHERE p.comp_any NOT IN (SELECT comp_any FROM g_big)
+    GROUP BY p.node, l.lot
+    UNION ALL
+    SELECT p.node, l.lot, true
+    FROM g_person p JOIN g_lot l ON l.comp_auto = p.comp_auto
+    WHERE l.auto AND p.comp_any IN (SELECT comp_any FROM g_big)
 )
-SELECT substr(p.node, 8) AS person_id, substr(e.lot, 8) AS parcel_uid,
-       CASE WHEN bool_or(n.comp_auto = p.comp_auto AND e.decision = 'auto') THEN 'auto'
-            ELSE 'review' END AS strength,
-       (p.node, e.lot) IN (SELECT (node, lot) FROM direct) AS direct
-FROM p JOIN graph_nodes n ON n.comp_any = p.comp_any
-JOIN lot_edge e ON e.node = n.node
-GROUP BY p.node, e.lot;
+SELECT substr(r.node, 8) AS person_id, substr(r.lot, 8) AS parcel_uid,
+       CASE WHEN r.auto THEN 'auto' ELSE 'review' END AS strength,
+       (r.node, r.lot) IN (SELECT (node, lot) FROM direct) AS direct
+FROM r;
+DROP TABLE g_person;
+DROP TABLE g_lot;
 """
 
 
@@ -361,22 +410,24 @@ def compute(
                     if _has(con, "company_people") else "false")  # fmt: skip
         con.execute(IDENT_SQL.format(officers=officers, max_shared=int(ID_MAX_SHARED)))
     if _has(con, "owners") and _has(con, "addr_base"):
+        con.execute(OWNERS_SQL)
         con.execute(CLUSTER_SQL)
     if _has(con, "company_people") and _has(con, "addr_alias"):
         con.execute(OFFICER_SQL)
-    if _has(con, "company_people") and _has(con, "biz_by_key"):
+    if _has(con, "company_people") and _has(con, "biz_key_id"):
         con.execute(COMPANY_SQL)
-    if _has(con, "o_by_addr") and _has(con, "first_names"):
+    if _has(con, "addr_names") and _has(con, "first_names"):
         con.execute(HOUSEHOLD_SQL)
     else:
         con.execute("CREATE OR REPLACE TEMP TABLE households (person_id VARCHAR, "
                     "owner_party_id VARCHAR, parcel_uid VARCHAR, debtor_name VARCHAR, "
                     "owner_name_key VARCHAR, addr_key VARCHAR, surname VARCHAR)")  # fmt: skip
+    con.execute(OWNERS_SQL)  # again: the steps above added owners
     con.execute(OWNS_SQL)
     con.execute(NODES_SQL.format(hub_max=int(HUB_MAX_DEGREE)))
     _components(con, ("auto",), "comp_auto")
     _components(con, ("auto", "review"), "comp_any")
-    con.execute(REACH_SQL)
+    con.execute(REACH_SQL.format(pairs_max=int(REACH_PAIRS_MAX)))
 
 
 TABLES = ("graph_edges", "graph_nodes", "person_reach", "households")
@@ -408,4 +459,6 @@ def summary(con: duckdb.DuckDBPyConnection) -> dict[str, object]:
         "household_links": one("SELECT count(*) FROM households"),
         "parcels_reached_review": one(
             "SELECT count(*) FROM person_reach WHERE strength = 'review'"),
+        # Sets too big to list what they reach through review links (REACH_PAIRS_MAX).
+        "sets_with_review_reach_not_listed": one("SELECT count(*) FROM g_big"),
     }  # fmt: skip

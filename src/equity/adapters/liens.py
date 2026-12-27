@@ -73,8 +73,19 @@ Config keys:
                       platform, one partition each ({site: key}); every row gets `county` (the
                       county name, for county_name_field) and `listing_url` (the page it came
                       from). site_urls: the pages read for each site, '{site}' standing for the
-                      key; a url holding '{page}' is read for page 1, 2, ... until a page has no
-                      rows or repeats the one before (at most max_pages, default 100)
+                      key. A site {county, link: regex} instead reads the first document linked
+                      on site_page ('{site}' standing for the key) whose href matches (no such
+                      link: no rows, a list taken down); with all: true it reads every
+                      document linked there on the page's own host (one notice per file; a
+                      dead link is skipped),
+                      and `page` is a page of its own instead of site_page; link_year:
+                      {into, field, year} fills the date field `into` with `field`, or, on a
+                      document that prints no date, with January 1 of the year in the file name (the
+                      regex's first group: 'EXCESS_(26)'), and `year` with its year. A url
+                      holding '{page}' is read for page 1, 2, ... until a page has no rows or
+                      repeats the one before (at most max_pages, default 100)
+  postback_grid       listing: the name of an ASP.NET grid on the page: its page 2, 3, ... are
+                      read by posting the form back, as its page links do
   post                listing: {form field: value}: the page is read with a form POST of these
                       fields instead of a GET (a search button that answers with the whole list)
   row_key             listing: fields joined with '-' into the field `row_key`, set only when
@@ -96,6 +107,9 @@ Config keys:
                       line with no space added inside a line (a word processor splits words
                       across runs and prints its own spaces); a file missing a required field
                       (a scan with no text layer) gives no row
+  pdf_centered        pdf: a table whose cells are centred up and down on their row, so a wrapped
+                      name starts above its own row (equity.adapters.pdf_centered has the
+                      keys); a page that can be read more than one way raises
   pdf_blocks          pdf: {start, fields: {name: regex}, doc_fields, min_x, require}: a list
                       printed as labelled blocks ('Case: 123', 'Delinquent Owner: ...'), one
                       record per block: a block begins at each line matching `start` and runs
@@ -181,7 +195,8 @@ Config keys:
                       address (what follows the id, left of address_max_x), amount
   html_blocks         html: {names, require}: a list printed as paragraphs, one record per <p>
                       with one value per <br>-separated line; a paragraph with exactly
-                      len(names) lines whose `require` columns match their regexes is a row
+                      len(names) lines whose `require` columns match their regexes is a row;
+                      tag (default p): the element that holds one record, e.g. li
   html_tables         html: {names, require}: a list printed as many tables of one layout (one
                       a month, under a heading row): the rows of every table on the page that
                       have len(names) cells and whose `require` columns match their regexes
@@ -306,11 +321,13 @@ Config keys:
   as_of               file apis: {field, after}: a list with no per-row date. The first date
                       after the text `after` in the title rows above header_row (xlsx, csv) or
                       in the page or document text (html, pdf) is put in `field` on every row
+  enabled             false holds the source out of the registry (say why in the config)
   select              optional field list: fetch only these (keeps free text out); xml and
                       xlsx: only these attributes or columns (named as fields:
                       'Date_Conveyed' is date_conveyed) are kept; html and pdf:
                       keep only these of each row (a file printing contact details we don't want)
   date_field          the lien date (docketed / filed); rows without it are skipped
+  first_day           rows dated before this day are skipped (a page that keeps old papers)
   partition           year (default) or month windows on date_field, from first_year; or,
                       arcgis only, oid: windows of oid_window (default 2000) object ids
                       (the first order_by field) from the layer's lowest to its highest id,
@@ -372,15 +389,21 @@ Config keys:
                       later); status: the first map regex (case-blind) the rows' `field`
                       matches, else default, and unknown when its rows disagree. No case,
                       bid, buyer or surplus is written: the lists loaded print none.
-                      sale_type is one of VOCABULARIES[forced_sale.sale_type], each status of
+                      sale_type is one of VOCABULARIES[forced_sale.sale_type], or {field,
+                      default}: the type a parser wrote in `field`; each status of
                       [forced_sale.status]; not with surplus. status.field may be left out (a
                       list that prints no status: every sale is default); status.unmatched is
-                      the status of a printed text no map regex matches (default: default).
+                      the status of a printed text no map regex matches (default: default);
+                      status.latest: true reads it from the rows of the latest `date` only (a
+                      list kept per sale day, where a continued sale has a row for each day).
                       {preset: civilview} fills what is not set from FORCED_SALE_PRESETS: the
                       CivilView sheriff's sale pages (salesweb.civilview.com), date = the
                       config's date_field, status field `status` (a page with no Status column:
                       every sale scheduled) mapped by CIVILVIEW_STATUS, default scheduled (a
                       page of sales set to be held), unmatched unknown
+  latest_first        a date field: where rows sharing a uid differ (a sale continued from day
+                      to day), the row with the latest date gives the amount and doc type
+  min_interval_s      seconds between requests to the host (default 2.0)
   adapter_version     optional: the source's adapter version (default "1"), raised when a
                       change to this module or the config changes the rows the source writes
   tax_sale_events     a tax-sale list: [{stage, date, amount, tax_year, certificate, status,
@@ -555,6 +578,8 @@ from equity.adapters.gsa_search import export_csv, session_client
 from equity.adapters.http import USER_AGENT, PoliteClient, Response
 from equity.adapters.itax import export_delinquent
 from equity.adapters.nd_cpt_tax import delinquent, parcel_numbers
+from equity.adapters.nebraska_deeds_online import hidden_fields
+from equity.adapters.pdf_centered import centered_rows
 from equity.adapters.pdf_lists import TOLERANCE, pdf_lines, pdf_rows
 from equity.adapters.pdf_table import Text, page_texts, pdf_engine, pdf_table, pdf_text
 from equity.adapters.rows import RecordContext, canonical_json
@@ -727,10 +752,13 @@ def _check_forced_sale(path: Path, spec: Any, surplus: bool) -> None:
         return
     statuses = VOCABULARIES[("forced_sale", "status")]
     status = spec.get("status") if isinstance(spec, dict) else None
+    kind = spec.get("sale_type") if isinstance(spec, dict) else None
+    if isinstance(kind, dict):
+        kind = kind.get("default") if kind.get("field") else None
     if (
         surplus
         or not isinstance(spec, dict)
-        or spec.get("sale_type") not in VOCABULARIES[("forced_sale", "sale_type")]
+        or kind not in VOCABULARIES[("forced_sale", "sale_type")]
         or not spec.get("date")
         or not isinstance(status, dict)
         or (status.get("map") and not status.get("field"))
@@ -1280,10 +1308,11 @@ class _TableParser(HTMLParser):
 
 
 class _BlockParser(HTMLParser):
-    """Every <p> of a page as its <br>-separated lines of text."""
+    """Every <p> (or other `block_tag`) of a page as its <br>-separated lines of text."""
 
-    def __init__(self) -> None:
+    def __init__(self, block_tag: str = "p") -> None:
         super().__init__(convert_charrefs=True)
+        self.block_tag = block_tag
         self.blocks: list[list[str]] = []
         self._lines: list[list[str]] | None = None
         self._skip = 0
@@ -1291,7 +1320,7 @@ class _BlockParser(HTMLParser):
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag in ("script", "style"):
             self._skip += 1
-        elif tag == "p":
+        elif tag == self.block_tag:
             self._end()
             self._lines = [[]]
         elif tag == "br" and self._lines is not None:
@@ -1300,7 +1329,7 @@ class _BlockParser(HTMLParser):
     def handle_endtag(self, tag: str) -> None:
         if tag in ("script", "style"):
             self._skip = max(0, self._skip - 1)
-        elif tag == "p":
+        elif tag == self.block_tag:
             self._end()
 
     def handle_data(self, data: str) -> None:
@@ -1315,10 +1344,11 @@ class _BlockParser(HTMLParser):
 
 
 def html_blocks(content: bytes, names: list[str],
-                require: Mapping[str, str] | None = None) -> list[list[str]]:  # fmt: skip
-    """A header row (`names`) and one row per <p> holding exactly len(names) non-blank
+                require: Mapping[str, str] | None = None,
+                tag: str = "p") -> list[list[str]]:  # fmt: skip
+    """A header row (`names`) and one row per <p> (or `tag`) holding exactly len(names) non-blank
     <br>-separated lines whose `require` columns match their regexes."""
-    p = _BlockParser()
+    p = _BlockParser(tag)
     p.feed(content.decode("utf-8", errors="replace"))
     p.close()
     p._end()
@@ -1913,6 +1943,7 @@ class LienAdapter(Adapter):
                                   transport=session.get, post_transport=session.post)  # fmt: skip
         self.client = client or PoliteClient(min_interval_s=gap, user_agent=ua)
         self._cpt_parcels: list[str] | None = None  # api nd_cpt: the county's parcel numbers
+        self._site_links: dict[str, list[tuple[str, str]]] = {}
 
     def source_row(self) -> Mapping[str, Any]:
         t = self.config["terms"]
@@ -2424,7 +2455,7 @@ class LienAdapter(Adapter):
             blocks = cfg.get("html_blocks")
             if blocks:
                 table = html_blocks(content, [str(n) for n in blocks["names"]],
-                                    blocks.get("require"))  # fmt: skip
+                                    blocks.get("require"), str(blocks.get("tag", "p")))  # fmt: skip
             if cfg.get("html_lines"):
                 fixed = cfg["html_lines"]
                 table = html_lines(content, [str(n) for n in fixed["names"]], str(fixed["line"]))
@@ -2549,11 +2580,26 @@ class LienAdapter(Adapter):
             raise LienConfigError(f"{self.source_id}: no site {key!r}")
         spec = sites[key]
         county = str(spec.get("county") if isinstance(spec, dict) else spec)
+        if isinstance(spec, dict) and spec.get("link"):
+            return county, [u for _, u in self._site_link(key)]
         urls = spec.get("urls") if isinstance(spec, dict) and spec.get("urls") else None
         templates = urls or self.config.get("site_urls") or [self.config["url"]]
         return county, [str(u).replace("{site}", key) for u in templates]
 
-    def _listing_page(self, url: str) -> list[dict[str, Any]]:
+    def _site_link(self, key: str) -> list[tuple[str, str]]:
+        """(the link regex's first group, url) of the document one listing site links on its
+        site_page (or its own `page`): the first match, or none; every match when the site has
+        `all: true`, but only files on the page's own host, each once. Read once per process."""
+        if key not in self._site_links:
+            spec = self.config["sites"][key]
+            page = str(spec.get("page") or self.config["site_page"]).replace("{site}", key)
+            links = self._links_on(page, str(spec["link"]))
+            host = urllib.parse.urlsplit(page).netloc  # another site's files are not this county's
+            every = {u: (k, u) for k, u in links if urllib.parse.urlsplit(u).netloc == host}
+            self._site_links[key] = list(every.values()) if spec.get("all") else links[:1]
+        return self._site_links[key]
+
+    def _listing_page(self, url: str, dead_ok: bool = False) -> list[dict[str, Any]]:
         form = self.config.get("post")
         if form is None:
             resp = self.client.get(url)
@@ -2561,27 +2607,53 @@ class LienAdapter(Adapter):
             resp = self.client.post_form(url, {str(k): str(v) for k, v in form.items()})
         if resp.status == 404 and self.config.get("missing_page") == "empty":
             return []  # the site posts no list for this county now
+        if dead_ok and resp.status in (404, 410):
+            return []  # one of many linked documents was taken down
         if resp.status != 200:
             raise LienConfigError(f"{self.source_id}: HTTP {resp.status} from {resp.url}")
+        return self._parse_listing(resp.content)
+
+    def _parse_listing(self, content: bytes) -> list[dict[str, Any]]:
         parser = str(self.config["parser"])
         if parser == "json":
-            return json_rows(resp.content, self.config.get("rows_key"),
+            return json_rows(content, self.config.get("rows_key"),
                              self.config.get("key_field"))  # fmt: skip
         if parser not in PARSERS:
             raise LienConfigError(f"{self.source_id}: unknown listing parser {parser!r}")
-        return PARSERS[parser](resp.content)
+        return PARSERS[parser](content)
+
+    def _postback_pages(self, url: str, grid: str) -> list[dict[str, Any]]:
+        """Every row of an ASP.NET grid (config postback_grid): page 1, then each next page
+        while the page read links to it."""
+        resp = self.client.get(url)
+        rows: list[dict[str, Any]] = []
+        for n in range(2, int(self.config.get("max_pages", 100)) + 2):
+            if resp.status != 200:
+                raise LienConfigError(f"{self.source_id}: HTTP {resp.status} from {url}")
+            rows += self._parse_listing(resp.content)
+            page = html.unescape(resp.content.decode("utf-8", "replace"))
+            if f"__doPostBack('{grid}','Page${n}')" not in page:
+                break
+            resp = self.client.post_form(url, {**hidden_fields(page), "__EVENTTARGET": grid,
+                                               "__EVENTARGUMENT": f"Page${n}"})  # fmt: skip
+        return rows
 
     def listing_rows(self, key: str, limit: int | None = None) -> list[dict[str, Any]]:
         """Every row of one listing site: each of its pages, a '{page}' url page by page, with
         the site's county, the page url, row_key, split addresses and US dates added."""
         county, urls = self._site(key)
+        site = (self.config.get("sites") or {}).get(key)
+        many = isinstance(site, dict) and bool(site.get("all"))
         rows: list[dict[str, Any]] = []
         for template in urls:
             pages = range(1, int(self.config.get("max_pages", 100)) + 1)
             before: list[dict[str, Any]] | None = None
             for n in pages if "{page}" in template else [0]:
                 url = template.replace("{page}", str(n))
-                got = self._listing_page(url)
+                grid = self.config.get("postback_grid")
+                got = (
+                    self._postback_pages(url, str(grid)) if grid else self._listing_page(url, many)
+                )
                 if not got or got == before:
                     break
                 before = got
@@ -2591,6 +2663,13 @@ class LienAdapter(Adapter):
                     break
             if limit and len(rows) >= limit:
                 break
+        dated = self.config.get("link_year")
+        if dated:
+            year = next((k for k, _ in self._site_links.get(key, [])), "")
+            jan1 = f"20{year[-2:]}-01-01" if re.fullmatch(r"(?:20)?[0-9]{2}", year) else None
+            for r in rows:
+                r[dated["into"]] = r.get(dated["field"]) or jan1
+                r[dated["year"]] = str(r[dated["into"]] or "")[:4] or None
         keys = [str(k) for k in self.config.get("row_key") or ()]
         split = self.config.get("address_split")
         for r in rows:
@@ -2613,7 +2692,11 @@ class LienAdapter(Adapter):
             rows_l = self.listing_rows(key, int(limit) if limit else None)
             _county, urls = self._site(key)
             body_l = canonical_json({"site": key, "urls": urls, "rows": rows_l})
-            return Fetched(self.source_id, urls[0], datetime.now(UTC), 200, body_l,
+            home = (sites.get(key) or {}).get("page") if isinstance(sites.get(key), dict) else None
+            page = home or (
+                urls[0] if urls else str(self.config["site_page"]).replace("{site}", key)
+            )
+            return Fetched(self.source_id, page, datetime.now(UTC), 200, body_l,
                            "application/json")  # fmt: skip
         if self.api == "nd_cpt":
             url, cid = str(self.config["url"]), str(self.config["cid"])
@@ -2905,6 +2988,7 @@ class LienAdapter(Adapter):
         groups: dict[str, list[Mapping[str, Any]]] = {}
         amend = cfg.get("amendments")
         amended: dict[str, list[Mapping[str, Any]]] = {}
+        first_day = _date(str(cfg.get("first_day") or ""))
         data = json.loads(fetched.content)
         if data.get("hidden"):  # results the source counted and did not list (gsa_export)
             gap = {"search": data["search"], "not_listed": data["hidden"]}
@@ -2934,12 +3018,17 @@ class LienAdapter(Adapter):
                 continue  # a current bill, not yet delinquent: a balance, not a debt
             if due is not None and not self._possible_date(due, fetched.retrieved_at.date()):
                 continue
+            if first_day and due is not None and due < first_day:
+                continue
             if uid_raw and due is not None:
                 groups.setdefault(uid_raw, []).append(row)  # no key or no date: skipped
         for uid_raw in sorted(groups):
             rows = sorted(groups[uid_raw], key=canonical_json)
             if cfg.get("latest_by"):
                 rows.sort(key=lambda r: _amount(r.get(cfg["latest_by"])) or 0, reverse=True)
+            if cfg.get("latest_first"):  # the row of the latest date leads (stable sort)
+                rows.sort(key=lambda r: _date(r.get(cfg["latest_first"])) or date.min,
+                          reverse=True)  # fmt: skip
             first = rows[0]
             recorded = min(d for d in (_date(r.get(cfg["date_field"])) for r in rows) if d)
             lots = sorted({lot for r in rows for lot in self._parcels(r) if lot[0]})
@@ -3064,9 +3153,14 @@ class LienAdapter(Adapter):
         docstring)."""
         spec = self.config["forced_sale"]
         dates = [d for d in (_date(r.get(spec["date"])) for r in rows) if d is not None]
+        if spec["status"].get("latest") and dates:  # each sale day has its own row
+            rows = [r for r in rows if _date(r.get(spec["date"])) == max(dates)]
         found = {self._sale_status(r) for r in rows}
+        kind = spec["sale_type"]
+        if isinstance(kind, dict):
+            kind = _text(rows[0].get(kind["field"])) or kind["default"]
         return ctx.fact(
-            "forced_sale", sale_uid=uid, sale_type=spec["sale_type"], parcel_uid=lot,
+            "forced_sale", sale_uid=uid, sale_type=kind, parcel_uid=lot,
             case_uid=None, foreclosed_uid=uid, foreclosing_party_id=None,
             status=found.pop() if len(found) == 1 else "unknown",
             scheduled_on=max(dates) if dates else None, held_on=None, opening_bid=None,
@@ -3221,8 +3315,8 @@ class LienAdapter(Adapter):
         return {**row, "caption_plaintiff": _text(parts[0]), "caption_defendant": _text(parts[1])}
 
     def _pdf_table(self, content: bytes, name: str | None = None) -> tuple[list[list[str]], str]:
-        """The PDF's table (by the config's pdf_fields, pdf_blocks, pdf_costs, pdf_columns or
-        header) and its whole text, read with the config's pdf_engine."""
+        """The PDF's table (by the config's pdf_fields, pdf_blocks, pdf_costs, pdf_centered,
+        pdf_columns or header) and its whole text, read with the config's pdf_engine."""
         cfg = self.config
         cols = cfg.get("pdf_columns")
         if cfg.get("pdf_fields"):
@@ -3231,6 +3325,8 @@ class LienAdapter(Adapter):
             table = pdf_block_rows(content, cfg["pdf_blocks"])
         elif cfg.get("pdf_costs"):
             table = pdf_cost_rows(content, cfg["pdf_costs"], name)
+        elif cfg.get("pdf_centered"):
+            table = centered_rows(content, cfg["pdf_centered"])
         elif cols:
             names = [str(n) for n in cols["names"]]
             cuts, require = cols["cuts"], cols.get("require")
@@ -3392,4 +3488,6 @@ def lien_adapter_for(cfg: LienConfig) -> type[LienAdapter]:
 
 
 def all_lien_adapters(directory: Path = LIENS_DIR) -> list[type[LienAdapter]]:
-    return [lien_adapter_for(load_lien_config(p)) for p in sorted(directory.glob("*.yaml"))]
+    """One adapter class per config, except one held out with `enabled: false` (still checked)."""
+    cfgs = [load_lien_config(p) for p in sorted(directory.glob("*.yaml"))]
+    return [lien_adapter_for(cfg) for cfg in cfgs if cfg.get("enabled", True) is not False]

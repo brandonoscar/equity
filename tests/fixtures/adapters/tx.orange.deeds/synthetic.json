@@ -1,0 +1,53 @@
+{
+ "export": "https://example.org/made-up-export.zip",
+ "file_date": null,
+ "rows": [
+  {
+   "account": "10001",
+   "transfers": [
+    {
+     "account": "10001",
+     "book": "",
+     "code": "GWD",
+     "grantee": "",
+     "grantor": "TESTOWNER ONE",
+     "number": "500001",
+     "page": "",
+     "recorded": "2021-04-26",
+     "signed": "2021-04-20"
+    },
+    {
+     "account": "10001",
+     "book": "",
+     "code": "WV",
+     "grantee": "",
+     "grantor": "TESTOWNER TWO",
+     "number": "",
+     "page": "",
+     "recorded": "2022-03-01",
+     "signed": ""
+    }
+   ]
+  },
+  {
+   "account": "10002",
+   "transfers": [
+    {
+     "account": "10002",
+     "book": "",
+     "code": "",
+     "grantee": "",
+     "grantor": "TESTOWNER THREE",
+     "number": "",
+     "page": "",
+     "recorded": "",
+     "signed": "2019-02-03"
+    }
+   ]
+  }
+ ],
+ "slice": [
+  0,
+  1
+ ]
+}

@@ -1,0 +1,138 @@
+# New Castle County, DE: Recorder of Deeds index on DTS PAXWorld ("Public Access",
+# https://newcastle.dts-de.com/PAXWorld/). Read by src/equity/adapters/dts_paxworld.py.
+#
+# Checked 2026-12-23: loginRequired is 'False' ("While registering an account is not needed, it is
+# highly recommended"), the disclaimer covers accuracy and liability only, no CAPTCHA, robots.txt
+# 404. (The county's own site, newcastlede.gov, has a Cloudflare challenge; it is not used.) One
+# recording day is one search with no name: 219 to 520 documents on sampled weekdays, up to 2,000
+# an answer.
+#
+# Mapped from the page's own type list and 11,524 rows (eight sampled weeks, 2016-12 to 2026-12,
+# and three days of 2026):
+#  - satisfactions name the Mortgagor first and the Mortgagee second, like the mortgages.
+#  - a federal tax lien's Indexed Name is the taxpayer; its second side is blank.
+#  - MISCELLANEOUS REAL EST and MORTGAGE MOD, SUBOR OR RELEASE each cover several kinds of
+#    document: OTHER. UNITED STATES ATTORNEY LIEN stays OTHER until its basis is read.
+#  - UCC documents are filings in the land records: FIXTURE_FILING, as in
+#    pa.dauphin.recorder_index.
+#  - cited_codes: the marginal codes of mortgages, UCC originals and federal tax liens.
+#  - the index gives no price and no mortgage amount.
+#  - parcel: PrpId is the county parcel number, the parcel_id of de.newcastle.parcels.
+platform: dts_paxworld
+source_id: de.newcastle.recorder_index
+name: "New Castle County DE recorder index (DTS PAXWorld)"
+state: DE
+county_name: New Castle
+county_fips: "10003"
+base_url: https://newcastle.dts-de.com/PAXWorld/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (a built day is not re-read).
+index_lag_days: 14
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://newcastle.dts-de.com/PAXWorld/
+  summary: "New Castle County Recorder of Deeds disclaimer (read in full 2026-12-23): no warranty, no liability, users indemnify the county; 'Public Access Web Service for the occasional user'; $1.00 a page for document images (none are read). No clause on automated access, scraping or bulk copying. 'While registering an account is not needed, it is highly recommended.' No login for the index, no CAPTCHA. robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form posts and disclaimer click-throughs (no login, no CAPTCHA); 2026-12-22: free guest sessions with no account and no CAPTCHA are allowed"
+cited_codes: ["MTG", "UCC", "FED T LIEN"]
+# '0803110123', and a condominium unit's '0900530001C0015'; mobile homes ('...M0001') do not join.
+parcel: {label: PrpId, pattern: "\\d{10}(?:C[0-9A-Z]{4})?"}
+codes:
+  "ARCHIVED FEDERAL TAX LIEN": {doc_type: TAX_LIEN_FEDERAL, grantors: debtor, grantees: creditor}
+  "ASSIGNMENT OF MORTGAGE": {doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "COMMISSIONS": {doc_type: OTHER, grantors: other, grantees: other}
+  "DEED": {doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED 2.5": {doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED 3": {doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED NCC": {doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED NEWARK": {doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED SPLIT": {doc_type: DEED, grantors: grantor, grantees: grantee}
+  "FEDERAL SUPERFUND LIEN": {doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  "FEDERAL TAX LIEN": {doc_type: TAX_LIEN_FEDERAL, grantors: debtor, grantees: creditor}
+  "FTL CERTIFICATE OF DISCHARGE OF PROPERTY": {doc_type: OTHER, grantors: other, grantees: other}
+  "FTL CERTIFICATE OF NON ATTACHMENT": {doc_type: OTHER, grantors: other, grantees: other}
+  "FTL CORRECTION OF FEDERAL TAX LIEN": {doc_type: OTHER, grantors: other, grantees: other}
+  "FTL PARTIAL RELEASE/REVOCATION": {doc_type: OTHER, grantors: other, grantees: other}
+  "FTL PARTIAL TERMINATION": {doc_type: OTHER, grantors: other, grantees: other}
+  "FTL RELEASE": {doc_type: RELEASE, grantors: debtor, grantees: creditor, ref: releases}
+  "FTL REVOCATION OF CERTIFICATE OF RELEASE": {doc_type: OTHER, grantors: other, grantees: other}
+  "FTL SUBORDINATION OF FEDERAL TAX LIEN": {doc_type: SUBORDINATION, grantors: debtor, grantees: creditor}
+  "FTL WITHDRAWAL OF FEDERAL TAX LIEN": {doc_type: RELEASE, grantors: debtor, grantees: creditor, ref: releases}
+  "SUBORDINATION OF FTL": {doc_type: SUBORDINATION, grantors: debtor, grantees: creditor}
+  "UNITED STATES ATTORNEY LIEN": {doc_type: OTHER, grantors: other, grantees: other}
+  "UNITED STATES ATTORNEY RELEASE": {doc_type: OTHER, grantors: other, grantees: other}
+  "US ATTORNEYS REL": {doc_type: OTHER, grantors: other, grantees: other}
+  "AM": {doc_type: OTHER, grantors: other, grantees: other}
+  "AMD": {doc_type: OTHER, grantors: other, grantees: other}
+  "ASN": {doc_type: OTHER, grantors: other, grantees: other}
+  "ASS": {doc_type: OTHER, grantors: other, grantees: other}
+  "CON": {doc_type: OTHER, grantors: other, grantees: other}
+  "FS": {doc_type: OTHER, grantors: other, grantees: other}
+  "PR": {doc_type: OTHER, grantors: other, grantees: other}
+  "PT": {doc_type: OTHER, grantors: other, grantees: other}
+  "REL": {doc_type: OTHER, grantors: other, grantees: other}
+  "SUB": {doc_type: OTHER, grantors: other, grantees: other}
+  "TER": {doc_type: OTHER, grantors: other, grantees: other}
+  "TR": {doc_type: OTHER, grantors: other, grantees: other}
+  "TRM": {doc_type: OTHER, grantors: other, grantees: other}
+  "UCC AMENDMENT": {doc_type: OTHER, grantors: other, grantees: other}
+  "UCC ASSIGNMENT": {doc_type: OTHER, grantors: other, grantees: other}
+  "UCC ASSIGNMENT WITH ORIGINAL": {doc_type: FIXTURE_FILING, grantors: debtor, grantees: creditor}
+  "UCC CONTINUATION": {doc_type: EXTENSION, grantors: debtor, grantees: creditor, ref: extends}
+  "UCC ORIGINAL": {doc_type: FIXTURE_FILING, grantors: debtor, grantees: creditor}
+  "UCC PARTIAL RELEASE": {doc_type: OTHER, grantors: other, grantees: other}
+  "UCC TERMINATION": {doc_type: RELEASE, grantors: debtor, grantees: creditor, ref: releases}
+  "UNK": {doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDMENT": {doc_type: OTHER, grantors: other, grantees: other}
+  "CHANGE REG. AGENT": {doc_type: OTHER, grantors: other, grantees: other}
+  "CORRECTION": {doc_type: OTHER, grantors: other, grantees: other}
+  "DESIGNATION": {doc_type: OTHER, grantors: other, grantees: other}
+  "DISSOLUTION": {doc_type: OTHER, grantors: other, grantees: other}
+  "DOMESTICATION": {doc_type: OTHER, grantors: other, grantees: other}
+  "INCORPORATIONS FROM BACKFILE": {doc_type: OTHER, grantors: other, grantees: other}
+  "MERGER": {doc_type: OTHER, grantors: other, grantees: other}
+  "OWNERSHIP/MERGER": {doc_type: OTHER, grantors: other, grantees: other}
+  "RENEWAL": {doc_type: OTHER, grantors: other, grantees: other}
+  "RESTATED": {doc_type: OTHER, grantors: other, grantees: other}
+  "MAJOR SUBDIVISION PLAN": {doc_type: OTHER, grantors: other, grantees: other}
+  "MAP": {doc_type: OTHER, grantors: other, grantees: other}
+  "MINOR SUBDIVISION PLAN": {doc_type: OTHER, grantors: other, grantees: other}
+  "PROP ADJ PLAN": {doc_type: OTHER, grantors: other, grantees: other}
+  "SITE PLANS": {doc_type: OTHER, grantors: other, grantees: other}
+  "AGREEMENT": {doc_type: OTHER, grantors: other, grantees: other}
+  "APPOINTMENT": {doc_type: OTHER, grantors: other, grantees: other}
+  "ARDEN LEASE": {doc_type: LEASE, grantors: other, grantees: other}
+  "BYLAWS & DECLARATIONS": {doc_type: OTHER, grantors: other, grantees: other}
+  "DECLARATION": {doc_type: OTHER, grantors: other, grantees: other}
+  "EASEMENT": {doc_type: EASEMENT, grantors: other, grantees: other}
+  "EASEMENT ARDEN": {doc_type: EASEMENT, grantors: other, grantees: other}
+  "EASEMENT CLAYTON": {doc_type: EASEMENT, grantors: other, grantees: other}
+  "EASEMENT NCC": {doc_type: EASEMENT, grantors: other, grantees: other}
+  "INSTALLMENT CONTRACT": {doc_type: LAND_CONTRACT, grantors: other, grantees: other}
+  "LEASE": {doc_type: LEASE, grantors: other, grantees: other}
+  "LEASE CLAYTON": {doc_type: LEASE, grantors: other, grantees: other}
+  "LEASE NCC": {doc_type: LEASE, grantors: other, grantees: other}
+  "MISCELLANEOUS REAL EST": {doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE MOD, SUBOR OR RELEASE": {doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE MODIF AGREE": {doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}
+  "NOTARY PUBLIC COMM": {doc_type: OTHER, grantors: other, grantees: other}
+  "PARKING SPACE": {doc_type: OTHER, grantors: other, grantees: other}
+  "POWER OF ATTORNEY": {doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "PROPRIETARY LEASE": {doc_type: OTHER, grantors: other, grantees: other}
+  "PROPRIETARY LEASE ARDEN": {doc_type: OTHER, grantors: other, grantees: other}
+  "PROPRIETARY LEASE CLAYTON": {doc_type: OTHER, grantors: other, grantees: other}
+  "PROPRIETARY LEASE NCC": {doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE OF JUDGEMENT": {doc_type: RELEASE, grantors: other, grantees: other}
+  "RELEASE OF MORTGAGE": {doc_type: RELEASE, grantors: other, grantees: other}
+  "REVOCATION OF TRANSFER ON DEATH": {doc_type: OTHER, grantors: other, grantees: other}
+  "STATEMENT OF MORTGAGE ADDRESS CHANGE": {doc_type: OTHER, grantors: other, grantees: other}
+  "STRIKING OF SATISFACTION BY COURT ORDER": {doc_type: OTHER, grantors: other, grantees: other}
+  "SUBORDINATION AGREE": {doc_type: SUBORDINATION, grantors: other, grantees: other}
+  "TRANSFER ON DEATH": {doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
+  "MORTGAGE": {doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "Single Page Book": {doc_type: OTHER, grantors: other, grantees: other}
+  "SATISFACTION OF MORTGAGE": {doc_type: RELEASE, grantors: borrower, grantees: lender, ref: releases}
+exclude_codes:
+  - "CONTRACT OF MARRIAGE/CIVIL UNION"
