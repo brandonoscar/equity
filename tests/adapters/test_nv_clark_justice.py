@@ -102,7 +102,8 @@ class Site:
         self.searches: list[tuple[list[str], str]] = []
 
     def list_page(self, start: int) -> str:
-        shown = self.rows[start : start + PER_PAGE]
+        rows = self.rows[:250]
+        shown = rows[start : start + PER_PAGE]
         if not shown:
             return NOTHING
         body = "".join(
@@ -112,9 +113,12 @@ class Site:
             for i, n in enumerate(shown, 1)
         )
         end = start + len(shown)
+        order = "descending" if self.rows != sorted(self.rows) else "ascending"
+        head = (f'<th class="wicket_orderUp null .caseNumber" aria-sort="{order}" role="x">'
+                '<a href="?x=turn"><span>Case Number</span></a></th>')  # fmt: skip
         after = f'<a id="i9" href="?x=page{end}" title="Go to next page">&gt;</a>'
-        return (f"<span>Showing {start + 1} to {end} of {len(self.rows)}</span>{body}"
-                + (after if end < len(self.rows) else ""))  # fmt: skip
+        return (f"<span>Showing {start + 1} to {end} of {len(rows)}</span>{head}{body}"
+                + (after if end < len(rows) else ""))  # fmt: skip
 
     def get(self, url: str, headers: Mapping[str, str], timeout: float) -> tuple[int, bytes, str]:
         if url.endswith("robots.txt"):
@@ -122,6 +126,9 @@ class Site:
         x = urllib.parse.urlsplit(url).query.removeprefix("x=")
         if x.startswith("page"):
             body = self.list_page(int(x[4:]))
+        elif x == "turn":
+            self.rows.reverse()
+            body = self.list_page(0)
         elif x.startswith("case"):
             body = self.cases[x[4:]]
         else:
@@ -141,7 +148,7 @@ class Site:
         assert len(types) <= nv.MAX_TYPES
         self.searches.append((types, party))
         listed = [n for n in self.cases if nv.NUMBER.fullmatch(n)[1] in types]  # type: ignore[index]
-        self.rows = [n for n in listed for _ in range(1 if party else self.rows_each)][:250]
+        self.rows = [n for n in sorted(listed) for _ in range(1 if party else self.rows_each)]
         return 200, self.list_page(0).encode(), "text/html"
 
     def adapter(self) -> nv.ClarkJustice:
@@ -264,9 +271,15 @@ def test_a_list_cut_at_the_cap_is_asked_for_in_parts() -> None:
     assert (["CB"], "") in site.searches and (["CB"], nv.PLAINTIFFS) in site.searches
 
 
+def test_a_list_still_cut_is_read_from_both_ends() -> None:
+    cases = {f"24CH{n:06}": "" for n in range(499)}
+    total, found = Site(cases).adapter().day_cases(date(2024, 6, 3))
+    assert (total, found.keys()) == (499, cases.keys())
+
+
 def test_a_list_no_search_can_finish_is_an_error() -> None:
-    cases = {f"24CH{n:06}": "" for n in range(300)}
-    with pytest.raises(RuntimeError, match="the site's cap"):
+    cases = {f"24CH{n:06}": "" for n in range(501)}
+    with pytest.raises(RuntimeError, match="twice the site's cap"):
         Site(cases).adapter().day_cases(date(2024, 6, 3))
 
 

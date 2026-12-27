@@ -16,7 +16,9 @@ A session, as the portal's own pages open one:
 
 A list stops at 250 rows and says "of 250": it is then asked for again one case type at a time,
 and a single type that still reaches 250 by its plaintiffs only (about one row a case). If that
-reaches 250 too the day is an error, never a short list.
+reaches 250 too it is read from both ends, by case number up and then down: the site sorts before it
+cuts, so two lists that share a case hold every case. If they share none the day is an error, never
+a short list.
 
 The docket holds one "PARTY JUDGMENT INFORMATION" entry per judgment with labelled lines: judgment
 amount, attorney fees, court costs, type, date, for whom and against whom. principal is the
@@ -102,6 +104,9 @@ _ROW = re.compile(
     re.DOTALL,
 )
 _NEXT = re.compile(r'<a\b[^>]*href="(\?x=[^"]+)"[^>]*title="Go to next page"')
+_SORT = re.compile(
+    r'<th class="[^"]*\.caseNumber"[^>]*aria-sort="(\w+)"[^>]*>\s*<a\b[^>]*href="(\?x=[^"]+)"'
+)
 NUMBER = re.compile(r"\d{2}([A-Z]+)\d+\w*")
 _HEADER = re.compile(
     r'(?s)<li class="caseHdrLabel[^>]*>(.*?)</li>\s*<li class="caseHdrInfo[^>]*>(.*?)</li>'
@@ -284,42 +289,70 @@ class ClarkJustice(CourtViewMunicipal):
         hidden = [(n, "") for n in re.findall(r'name="([^"]*_hf_0)"', form.group(2))]
         return [("action", form.group(1)), *hidden]
 
-    def _list(
-        self, day: date, types: Sequence[str], party: str = " "
-    ) -> tuple[int, dict[str, str]]:
-        """(rows, case number -> link) of one search: the whole list, however it has to be asked."""
+    def _search(self, day: date, types: Sequence[str], party: str) -> str:
+        """The first page of one search's list."""
         assert self._form is not None
         (_, action), *fields = self._form
         said = f"{day:%m/%d/%Y}"
-        page = self._submit(action, [
+        return self._submit(action, [
             *fields, ("fileDateRange:dateInputBegin", said), ("fileDateRange:dateInputEnd", said),
             *(("caseCd", self._offered[c]) for c in types), ("statCd", " "),
             ("ptyCd", self._offered[party] if party.strip() else party), ("submitLink", "Search"),
         ])  # fmt: skip
-        if "NO RECORDS FOUND" in text(page).upper():
-            return 0, {}
+
+    def _rows(self, page: str) -> dict[str, str]:
+        """Case number -> link, of a list from its first page to its last."""
         seen, cases, total = 0, dict[str, str](), 1
         while seen < total:
             first, last, total, found, after = result_page(page)
             if first != seen + 1:
                 raise SessionLost(f"rows {first} to {last} after row {seen}")
-            if total >= ROW_CAP:
-                break
             seen = last
             for number, link in found.items():
                 cases.setdefault(number, link)
             if after:
                 page = self._get(self._url(RESULTS + after))
+        return cases
+
+    def _list(
+        self, day: date, types: Sequence[str], party: str = " "
+    ) -> tuple[int, dict[str, str]]:
+        """(rows, case number -> link) of one search: the whole list, however it has to be asked."""
+        page = self._search(day, types, party)
+        if "NO RECORDS FOUND" in text(page).upper():
+            return 0, {}
+        total = result_page(page)[2]
         if total < ROW_CAP:
-            return total, cases
+            return total, self._rows(page)
         if len(types) > 1:
             parts = [self._list(day, [c]) for c in types]
         elif not party.strip():
             parts = [self._list(day, types, PLAINTIFFS)]
         else:
-            raise RuntimeError(f"{self.source_id}: {day}: {types[0]} lists {total} plaintiffs, "
-                               "the site's cap")  # fmt: skip
+            return self._both_ends(day, types, party, page)
         return sum(n for n, _ in parts), {k: v for _, part in parts for k, v in part.items()}
+
+    def _both_ends(
+        self, day: date, types: Sequence[str], party: str, page: str
+    ) -> tuple[int, dict[str, str]]:
+        """A list cut at the site's cap, read by case number up and then down."""
+        up = _SORT.search(page)
+        if up is None or up.group(1) != "ascending":
+            raise RuntimeError(f"{self.source_id}: a list is not in the order of its case numbers")
+        low = self._rows(page)
+        again = _SORT.search(self._search(day, types, party))
+        if again is None:
+            raise SessionLost("no case number column")
+        page = self._get(self._url(RESULTS + html.unescape(again.group(2))))
+        down = _SORT.search(page)
+        if down is None or down.group(1) != "descending":
+            raise SessionLost("the list was not turned round")
+        high = self._rows(page)
+        if not low.keys() & high.keys():
+            raise RuntimeError(f"{self.source_id}: {day}: {types[0]} lists more plaintiffs than "
+                               f"twice the site's cap of {ROW_CAP}")  # fmt: skip
+        cases = high | low
+        return len(cases), cases
 
     def day_cases(self, day: date) -> tuple[int, dict[str, str]]:
         if self._form is None:
