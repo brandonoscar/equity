@@ -11,6 +11,9 @@ only the deterministic search functions: no model, no writes.
 An answer about a party, parcel, judgment or lead carries a second text: the "related names"
 block (equity.connections), the names its records tie to it, strongest first. The first text
 is the tool's own JSON, unchanged.
+
+Every search answer ends with a "Coverage" text (equity.search_coverage): found, nothing found
+in N sources through a date, or not covered and why. The `coverage` tool lists the sources.
 """
 
 from __future__ import annotations
@@ -22,10 +25,13 @@ from datetime import date
 from pathlib import Path
 from typing import Any, TextIO
 
+import duckdb
+
 from equity import connections as cx
 from equity import facts as facts_mod
 from equity import forensic as fx
 from equity import search as s
+from equity import search_coverage as sc
 from equity.search_index import DEFAULT_DB, connect, not_restricted_refs
 
 PROTOCOL = "2025-06-18"
@@ -66,6 +72,12 @@ TOOLS: list[dict[str, Any]] = [
      "shared name or address). Never a finding that anyone is liable. links: every link row.",
      "inputSchema": {"type": "object", "required": ["ref"], "properties": {
          "ref": _STR, "steps": _INT, "links": {"type": "boolean"}}}},
+    {"name": "coverage", "description": "What this index holds for a state or county: each "
+     "source, its county, kind of record (owners, documents, cases, companies, names), first "
+     "and last date and when it was read, and the registered sources not in the index. Every "
+     "other answer ends with a Coverage line: found, nothing found, or not covered and why.",
+     "inputSchema": {"type": "object", "required": ["state"], "properties": {
+         "state": _STR, "county": _STR, "kind": {"enum": [*sc.KINDS, "names"]}}}},
     {"name": "leads", "description": "The ranked leads table for a state: grade, net equity, "
      "homestead, bankruptcy, transfers, debt age. Filters are optional.",
      "inputSchema": {"type": "object", "required": ["state"], "properties": {
@@ -196,6 +208,8 @@ def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
         if name == "connections":
             out = cx.connections(con, str(a["ref"]), min(int(a.get("steps") or 2), 3))
             return out if a.get("links") else {k: v for k, v in out.items() if k != "links"}
+        if name == "coverage":
+            return sc.coverage_list(con, str(a["state"]), a.get("county"), a.get("kind"))
         if name == "leads":
             return leads(con, a)
         if name == "judgments":
@@ -285,6 +299,27 @@ def related(name: str, a: dict[str, Any], result: Any, db: Path = DEFAULT_DB) ->
         con.close()
 
 
+def coverage(name: str, a: dict[str, Any], result: Any, db: Path = DEFAULT_DB) -> str:
+    """The Coverage text of an answer (equity.search_coverage), or "" for a call that searches
+    nothing. A failure here is said and never costs the answer itself."""
+    con = connect(db, read_only=True)
+    try:
+        return sc.explain(con, name, a, result)
+    except Exception as exc:
+        return f"Coverage: not known for this answer ({type(exc).__name__})"
+    finally:
+        con.close()
+
+
+def _why_failed(name: str, a: dict[str, Any], exc: Exception, db: Path) -> list[str]:
+    """The Coverage text of a lookup that raised, when the reason is that the index lacks what
+    the tool reads. Any other error says nothing about what is covered."""
+    if not isinstance(exc, LookupError | duckdb.CatalogException):  # no such record, no table
+        return []
+    text = coverage(name, a, None, db)
+    return [text] if text.startswith("Coverage: not covered") else []
+
+
 def handle(msg: dict[str, Any], db: Path = DEFAULT_DB) -> dict[str, Any] | None:
     """One JSON-RPC message in, its response out (None for a notification)."""
     method, mid = msg.get("method"), msg.get("id")
@@ -300,17 +335,18 @@ def handle(msg: dict[str, Any], db: Path = DEFAULT_DB) -> dict[str, Any] | None:
         result = {"tools": TOOLS}
     elif method == "tools/call":
         p = msg.get("params") or {}
+        name, args = str(p.get("name")), p.get("arguments") or {}
         try:
-            name, args = str(p.get("name")), p.get("arguments") or {}
             answer = call(name, args, db)
             text = json.dumps(answer, indent=1, default=str)
             if len(text) > MAX_CHARS:
                 text = text[:MAX_CHARS] + f"\n... cut at {MAX_CHARS:,} characters; narrow it"
-            texts = [t for t in (text, related(name, args, answer, db)) if t]
+            texts = [t for t in (text, related(name, args, answer, db),
+                                 coverage(name, args, answer, db)) if t]  # fmt: skip
             result = {"content": [{"type": "text", "text": t} for t in texts], "isError": False}
         except Exception as exc:  # a tool error is a result the caller reads, not a crash
-            result = {"content": [{"type": "text", "text": f"{type(exc).__name__}: {exc}"}],
-                      "isError": True}  # fmt: skip
+            texts = [f"{type(exc).__name__}: {exc}", *_why_failed(name, args, exc, db)]
+            result = {"content": [{"type": "text", "text": t} for t in texts], "isError": True}
     else:
         return {"jsonrpc": "2.0", "id": mid,
                 "error": {"code": -32601, "message": f"method not found: {method}"}}  # fmt: skip

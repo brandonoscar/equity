@@ -453,11 +453,12 @@ def test_every_answer_carries_the_block(db: Path, tool: str, args: dict[str, Any
                                "params": {"name": tool, "arguments": args}}, db)  # fmt: skip
     assert reply is not None
     content = reply["result"]["content"]
-    assert not reply["result"]["isError"] and len(content) == 2, content[0]["text"][:300]
+    assert not reply["result"]["isError"] and len(content) == 3, content[0]["text"][:300]
     json.loads(content[0]["text"])  # the answer itself is unchanged
     text = content[1]["text"]
     assert text.startswith("Related names") and cx.tokens(text) <= 400
     assert len(text.splitlines()) <= 14
+    assert content[2]["text"].startswith("Coverage: found")
 
 
 def test_the_connections_tool_and_an_answer_with_nothing_to_relate(
