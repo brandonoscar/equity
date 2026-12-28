@@ -6,7 +6,7 @@
 # Listed: every recorder of config/deed_links.yaml, and the ones whose own index prints a parcel
 # on some deeds (Utah UT, Indian River and Okeechobee FL, Hamilton OH, Sussex DE, Nevada CA).
 # A source here needs its deeds tied to parcels first: run equity.deed_links before this.
-# To add when its adapter is merged: de.newcastle.recorder_index. Not needed: ny.nyc.acris.real,
+# To add when its adapter is merged: fl.citrus.recorder_index. Not needed: ny.nyc.acris.real,
 # whose every document has its lot.
 #
 # How each rule was tested, and the share of documents tied before and after in each county:
@@ -14,6 +14,7 @@
 recorders:
   - al.dekalb.recorder_index
   - ca.nevada.recorder_index
+  - de.newcastle.recorder_index
   - de.sussex.recorder_index
   - fl.brevard.recorder_index
   - fl.duval.recorder_index
@@ -22,6 +23,7 @@ recorders:
   - fl.indian_river.recorder_index
   - fl.okeechobee.recorder_index
   - fl.santa_rosa.recorder_index
+  - fl.volusia.recorder_index
   - fl.wakulla.recorder_index
   - fl.walton.recorder_index
   - ga.newton.recorder_index

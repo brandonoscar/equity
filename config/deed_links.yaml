@@ -43,7 +43,7 @@
 # Dutchess: 97% to 99% agree for deeds of 2016 to 2024. For 2025 deeds 49% do, because the roll
 # prints the owner of spring 2025 beside a later deed: buyer or seller agrees on 97.7% of them.
 # Read 2026-12-27 (complete sources, or evenly spread recorded days where marked *):
-#   Volusia FL 12127 (roll; adapter not merged, not listed)    37,213  96.3%     1.5%
+#   Volusia FL 12127 (roll)                                     37,213  96.3%     1.5%
 #   Citrus FL 12017 (roll; adapter not merged, not listed)     20,622  94.7%     1.8%
 #   Highlands FL 12055                                         14,699  93.8%     2.4%
 #   Walton FL 12131                                            13,943  94.1%     2.6%
@@ -93,6 +93,10 @@ recorders:
     doc_types: [DEED]
     sales: fl.dor.sdf
   fl.santa_rosa.recorder_index:
+    parcels: fl.statewide.parcels
+    doc_types: [DEED]
+    sales: fl.dor.sdf
+  fl.volusia.recorder_index:
     parcels: fl.statewide.parcels
     doc_types: [DEED]
     sales: fl.dor.sdf

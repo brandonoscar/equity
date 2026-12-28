@@ -32,7 +32,7 @@ recorded before 2025 there still have no parcel.
 |---|---|---|---|---|---|
 | Duval | 55.9% | 80.4% | 0% | 38.4% | 21,011 of 54,669 |
 | Brevard | 53.6% | 75.9% | 0% | 39.2% | 16,531 of 42,195 |
-| Volusia (adapter not merged) | 48.5% | 69.1% | 0% | 40.2% | 14,860 of 36,955 |
+| Volusia | 48.5% | 69.1% | 0% | 40.2% | 14,860 of 36,955 |
 | Santa Rosa | 60.0% | 86.1% | 0% | 44.5% | 6,927 of 15,560 |
 | Citrus (adapter not merged) | 58.1% | 83.3% | 0% | 40.0% | 5,538 of 13,852 |
 | Walton | 58.8% | 80.9% | 0% | 47.3% | 5,104 of 10,792 |
@@ -54,7 +54,7 @@ recorded before 2025 there still have no parcel.
 | DeSoto MS | 60 days | 45.9% | 45.9% | 0% | 20.4% | 0% | 0% |
 | Dutchess NY | 60 days | 47.7% | 47.7% | 0% | 28.3% | 0% | 0% |
 | Surry NC | 60 days | 63.1% | 63.1% | 0% | 2.3% | 0% | 0% |
-| New Castle DE (adapter not merged) | 60 days | 99.1% | 99.1% | 0.6% | 41.9% | 0% | 0.6% |
+| New Castle DE | 60 days | 99.1% | 99.1% | 0.6% | 41.9% | 0% | 0.6% |
 | Indian River FL | 60 days | 76.1% | 76.1% | 72.5% | 83.4% | 0.1% | 0.7% |
 | Hamilton OH | 60 days | 44.3% | 44.3% | 30.6% | 31.7% | 23.3% | 12.8% |
 | Sussex DE | 60 days | 82.9% | 82.9% | 96.8% | 97.6% | 77.9% | 78.3% |
