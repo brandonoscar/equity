@@ -1,0 +1,23 @@
+# City of Long Beach business licences (ArcGIS item 54d45ca9c4554062a02df49ec1ea2b2a, updated
+# daily): 180,707 on 2026-12-27, active and closed. FULLNAME is who holds the licence.
+source_id: ca.long_beach.business_licenses
+state: CA
+jurisdiction: "06037"
+fetch: arcgis
+urls: [https://services6.arcgis.com/yCArG7wGXGyWLqav/arcgis/rest/services/Business_Licenses_Public_View/FeatureServer/0]
+columns: [LICENSENO, LICCATDESC, LICSTATUS, DBANAME, ISSDTTM, INACTVDTTM, FULLNAME, SITELOCATION, ZIP, COMPANYTYPE, CLASSDESC]
+key: LICENSENO
+id_prefix: "CLB-BL:"
+terms_url: https://maps.longbeach.gov/pages/termsofuse
+terms_summary: "City of Long Beach Geo Hub terms: a licence to copy, publish, distribute, adapt and use the data commercially; no suggestion of the City's endorsement."
+checked_on: 2026-12-27
+license:
+  name: [DBANAME, FULLNAME]
+  type: CLASSDESC
+  status: LICSTATUS
+  issued_on: ISSDTTM
+  address: {line: SITELOCATION, zip: ZIP}
+join_titles: true
+holders:
+  - {role: other, title_field: COMPANYTYPE, title: LICENSEE, name: FULLNAME}
+pii_fields: [DBANAME, FULLNAME, SITELOCATION]
