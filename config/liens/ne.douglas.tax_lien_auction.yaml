@@ -1,0 +1,38 @@
+source_id: ne.douglas.tax_lien_auction
+state: NE
+county_fips: "31055"   # Douglas County (Omaha)
+# Douglas County NE Treasurer 'DC Tax Lien Auction': the properties with unpaid real estate tax
+# offered at the yearly tax lien sale (tax_sale_year 2026, 4,006 rows, $7,674,036.51 on
+# 2026-12-28), with the taxpayer and mailing address, principal, interest, advertising and
+# certificate fee. cert_amt2 is their total (it adds up on every row). The county says the layer
+# keeps last year's sale until about January 30, when the next one replaces it, so each year's
+# list is its own set of rows (uid = parcel and sale year). It does not say which liens were
+# bought or since redeemed: the amount is what was owed when offered. outstanding_lien 'P' (288
+# rows) marks a parcel that already carries an earlier lien. Unpaid Nebraska real estate tax is a
+# first lien on the parcel (Neb. Rev. Stat. 77-203), not a judgment. Debt kind: tax_delinquency.
+# A person is printed 'JANE A*DOE' (given names, '*', surname).
+api: arcgis
+layer_url: https://dcgis.org/server/rest/services/Hosted/DC_Tax_Lien_Auction_(View)/FeatureServer/0
+single_partition: true
+order_by: [objectid]
+select: [objectid, pin, tax_sale_year, group_num, item_num, addition, cert_amt2, principal_amt,
+         interest_amt, prop_address, taxpayer, mail_address1, mail_address2, city, state, zip,
+         propclass, outstanding_lien]
+date_field: tax_sale_year   # a year: January 1 of it
+uid: [pin, tax_sale_year]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Douglas County NE treasurer tax lien sale list
+amount: cert_amt2
+parties:
+  - role: debtor
+    name: taxpayer
+    address: {line1: [mail_address1, mail_address2], city: city, state: state, zip: zip}
+  - {role: creditor, const: Douglas County Treasurer}
+parcel: {kind: pin, field: pin, county_fips: "31055"}   # = ne.douglas.parcels PIN
+extra_pii: [prop_address]
+terms:
+  url: https://dcgis.org/portal/home/search.html?q=DC_Tax_Lien_Auction
+  summary: "Douglas County, NE DCGIS portal, public hosted view 'DC_Tax_Lien_Auction' (owner cjcarsley3), no login, token or fee. Description: '*View* of yearly DC Treasurer tax lien auction which occurs in February.' No licenseInfo (read 2026-12-28); no use restriction found. dcgis.org has no robots.txt (404)."
+  robots_checked_on: 2026-12-28
+  checked_on: 2026-12-28
+  cost_model: free

@@ -1,0 +1,35 @@
+source_id: ms.harrison.state_forfeited
+state: MS
+county_fips: "28047"   # Harrison County (Gulfport, Biloxi)
+# Harrison County MS parcels forfeited to the State for unpaid tax and held by the Secretary of
+# State's Public Lands division (168 rows, $223,199.54 in taxes and fees on 2026-12-28; tax sales
+# of August 2011 to August 2023), with the assessed owner, legal description, taxes and fees owed
+# and the tax sale date. The two-year redemption had run on every row (Miss. Code 27-45-3): title
+# is in the State, and the former owner can only apply for it. So a row is evidence of a lost
+# parcel and an old tax debt, not of property the named owner still holds. Mapped by the
+# Mississippi Gulf Coast map account that also posts ms.harrison.tax_sale_parcels. Debt kind:
+# tax_delinquency.
+api: arcgis
+layer_url: https://services3.arcgis.com/giRjiTL1UH17pAvy/arcgis/rest/services/MSGCDelinquentParcels/FeatureServer/0
+single_partition: true
+order_by: [OBJECTID]
+select: [OBJECTID, PARCEL_ID, PPIN_NUM, Taxes_and_Fees_Owed, Tax_Sale_Date, Market_Value,
+         F__of_Active_Applications, Assessed_Owner__Company_, Assessed_Owner__First_Name_,
+         Assessed_Owner__Last_Name_, Property_Address]
+date_field: Tax_Sale_Date   # MM/DD/YYYY, on every row
+uid: PARCEL_ID
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Harrison County MS parcel forfeited to the State for taxes
+amount: Taxes_and_Fees_Owed
+parties:
+  - {role: debtor, name: [Assessed_Owner__First_Name_, Assessed_Owner__Last_Name_]}
+  - {role: debtor, name: Assessed_Owner__Company_}
+  - {role: creditor, const: Mississippi Secretary of State}
+parcel: {kind: pin, field: PARCEL_ID, county_fips: "28047"}
+extra_pii: [Property_Address]
+terms:
+  url: https://www.arcgis.com/home/item.html?id=e815b4715091480c95fb06989759878c
+  summary: "Public ArcGIS Online hosted layer 'MS GC Delinquent Parcels' (owner c_hymel), free, no login; no licenseInfo or description on the item (read 2026-12-28). services3.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed)."
+  robots_checked_on: 2026-12-28
+  checked_on: 2026-12-28
+  cost_model: free

@@ -1,0 +1,32 @@
+source_id: ky.covington.foreclosure_cases
+state: KY
+county_fips: "21117"   # Kenton County (City of Covington)
+# City of Covington KY 'foreclosures_legal': the Kenton Circuit Court foreclosure cases the city's
+# lawyers follow because the city has a tax bill or lien on the property (238 rows, all 'Active',
+# filed 2020 to 2025; layer edited 2025-12). Most are brought by buyers of certificates of
+# delinquency for unpaid property tax, the rest by lenders. Case number, plaintiff, first
+# defendant, property, parcel, what it is about (Type: taxes, liens, waste, mortgage) and the
+# lawyers' note. It prints no debt amount. A case the note calls sold or paid is still marked
+# Active, so read SpclNts before relying on one. DtCmplF, the filing day, is an ISO date on some
+# rows and a spreadsheet day number on others; both stay in the source record, and the row is
+# dated January 1 of the filing year. PIDN is ky.kenton.parcels' parcel id. Debt kind: foreclosure.
+api: arcgis
+layer_url: https://services2.arcgis.com/oF37xW75ElmQLUav/arcgis/rest/services/foreclosures_legal/FeatureServer/0
+single_partition: true
+order_by: [FID]
+select: [FID, PIDN, CaseNo_, Status, DtCmplF, Plantff, Defndnt, Address, Type, Attyfee, SpclNts, Year]
+date_field: Year   # a year: January 1 of it
+uid: [CaseNo_, PIDN]
+doc_type: LIS_PENDENS
+doc_type_raw: {field: Type}
+parties:
+  - {role: creditor, name: Plantff}
+  - {role: debtor, name: Defndnt}
+parcel: {kind: pin, field: PIDN, county_fips: "21117"}
+extra_pii: [Address, SpclNts]
+terms:
+  url: https://www.arcgis.com/home/item.html?id=bd5f05dcabcf4a4c9f1570b5e98da1ad
+  summary: "City of Covington KY public ArcGIS Online layer (owner ToddSink9), free, no login, token or fee. No licenseInfo or description (read 2026-12-28); no use restriction found. services2.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed)."
+  robots_checked_on: 2026-12-28
+  checked_on: 2026-12-28
+  cost_model: free

@@ -1,0 +1,29 @@
+source_id: ne.douglas.county_tax_liens
+state: NE
+county_fips: "31055"   # Douglas County (Omaha)
+# Douglas County NE 'DC Tax Liens': the tax liens the county itself took over because no investor
+# bought them, for sale by the County Attorney's office (380 rows, $821,768 on 2026-12-28; tax
+# sale years 2022 to 2024). It prints the parcel, year, amount and property address, no owner:
+# the owner comes from the parcel (ne.douglas.parcels). None of the 380 parcels is on
+# ne.douglas.tax_lien_auction. A first lien on the parcel, not a judgment. Debt kind:
+# tax_delinquency.
+api: arcgis
+layer_url: https://dcgis.org/server/rest/services/Hosted/DC_Tax_Liens_view/FeatureServer/0
+single_partition: true
+order_by: [objectid]
+select: [objectid, pin, year, amt, address, addition, class]
+date_field: year   # a year: January 1 of it
+uid: [pin, year]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Douglas County NE county-owned tax lien
+amount: amt
+parties:
+  - {role: creditor, const: Douglas County}
+parcel: {kind: pin, field: pin, county_fips: "31055"}   # = ne.douglas.parcels PIN
+extra_pii: [address]
+terms:
+  url: https://dcgis.org/portal/home/search.html?q=DC_Tax_Liens
+  summary: "Douglas County, NE DCGIS portal, public hosted view 'DC Tax Liens' (owner cjcarsley3), no login, token or fee; licenseInfo 'Public'; the description says it is available for free download (read 2026-12-28). dcgis.org has no robots.txt (404)."
+  robots_checked_on: 2026-12-28
+  checked_on: 2026-12-28
+  cost_model: free

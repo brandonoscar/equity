@@ -1133,6 +1133,12 @@ sources:
   co.douglas.tax_lien_sale: tax_lien
   co.saguache.tax_lien_sale: tax_lien
   in.delaware.tax_sale_results: tax_delinquency
+  in.delaware.tax_sale_results_2025: tax_delinquency
+  in.delaware.tax_sale_history: tax_delinquency
+  mi.kalamazoo.forfeited_march_2026: tax_delinquency
+  ms.harrison.state_forfeited: tax_delinquency
+  ne.douglas.tax_lien_auction: tax_delinquency
+  ne.douglas.county_tax_liens: tax_delinquency
   mn.carlton.tax_forfeited_land_sale: tax_delinquency
   mn.dakota.sheriff_sales: foreclosure
   in.hancock.sheriff_sales: foreclosure
@@ -1208,6 +1214,7 @@ sources:
   # free open-data additions (2026-11-25)
   ky.louisville.code_final_orders: code_enforcement_charge   # final order; lien if unpaid
   ky.louisville.metro_foreclosures: foreclosure
+  ky.covington.foreclosure_cases: foreclosure
   ca.los_angeles.registered_foreclosures: foreclosure
   ca.los_angeles.defaulted_tax: tax_delinquency
   az.maricopa.delinquent_tax_parcels: tax_delinquency

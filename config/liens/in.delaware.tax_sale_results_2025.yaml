@@ -1,0 +1,42 @@
+source_id: in.delaware.tax_sale_results_2025
+state: IN
+county_fips: "18035"
+# Muncie Land Bank's 'Tax Sale Results - Fall 2025': the Delaware County IN tax sale of October
+# 2025 for Muncie parcels, joined to the assessor's owner and mailing address (529 rows for 522
+# sale numbers on 2026-12-28: seven rows repeat one word for word). Status SOLD 192, COUNTY 334
+# (no bidder: struck to the county). 123 rows have a tax sale SURPLUS ($2,572,615.46: the bid
+# above the minimum, held for the owner for three years, IC 6-1.1-24-7). As in
+# in.delaware.tax_sale_results (2026), each row is the tax sale (amount = the taxes and costs
+# due, consideration = the winning bid) and the surplus stays in the source record. Whether a
+# surplus was claimed is not printed. PAID and COUNTY REDEEMED rows are marked satisfied.
+api: arcgis
+layer_url: https://services6.arcgis.com/eVA2BCtRxhBWjuqd/arcgis/rest/services/Tax_Sale_Results_Muncie_2025/FeatureServer/0
+single_partition: true
+order_by: [OBJECTID]
+select: [OBJECTID, Num, Tax_Sale_ID, StreetAddr, City, Zip, Owner_Name, OwnerName, OwnerAddre,
+         OwnerCity, OwnerState, OwnerZip, Buye__Name, Amount_Due_at_Sale, Amount_of_Sale, Surplus,
+         Status]
+listed_on: listed_on
+list_date: "2025-10-15"   # the sale day on the county's own Fall_Tax_Sale_2025 layer
+date_field: listed_on
+uid: Tax_Sale_ID
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Delaware County IN fall 2025 tax sale result
+amount: Amount_Due_at_Sale
+consideration: Amount_of_Sale
+satisfied_flag: Status
+satisfied_values: [PAID, COUNTY REDEEMED]
+parties:
+  - role: debtor
+    name: Owner_Name
+    address: {line1: OwnerAddre, city: OwnerCity, state: OwnerState, zip: OwnerZip}
+  - {role: other, name: Buye__Name}
+  - {role: creditor, const: Delaware County Treasurer}
+parcel: {kind: pin, field: Num, county_fips: "18035"}   # state parcel no., as in.statewide
+extra_pii: [OwnerName, StreetAddr]
+terms:
+  url: https://www.arcgis.com/home/item.html?id=41c8c58de9c34db99c23ccb6e35bcf88
+  summary: "Muncie Land Bank, Inc. (owner z_gullion) public ArcGIS Online layer, free, no login; this item has no licenseInfo and no description (read 2026-12-28). The same owner's 2026 results item says informational only and no redistribution without written permission: treated the same here. services6.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed)."
+  robots_checked_on: 2026-12-28
+  checked_on: 2026-12-28
+  cost_model: free

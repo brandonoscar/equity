@@ -600,3 +600,30 @@ Not built:
 | MI, PA, OK | Marquette MI (2023), Lackawanna PA (2018), Payne OK (2016), Calhoun MI (August 2024) | stale owners. |
 | SC | Fairfield | the layer has no owner names. |
 | MI, MO, UT, KS, NC, TX | Midland MI delinquent (273) and foreclosures (14), Franklin MO tax sales 2023 and 2024, Sevier UT, McPherson, Harvey and Franklin KS, Burke and Rocky Mount NC, Paris TX | tax-sale layers of a few rows, or years old. |
+
+## Debt layers posted by map publishers already in use (checked 2026-12-28)
+
+Every public service of the 2,346 ArcGIS Online publishers whose data is already loaded was listed,
+with the 292 debt-type layers the public map catalogs had turned up. 657 layers not held had a
+debt-type name; each was read by its columns, row count, date and place. Seven were loaded:
+`ne.douglas.tax_lien_auction`, `ne.douglas.county_tax_liens`, `in.delaware.tax_sale_results_2025`,
+`in.delaware.tax_sale_history`, `ms.harrison.state_forfeited`, `mi.kalamazoo.forfeited_march_2026`
+and `ky.covington.foreclosure_cases`. The rest, and why not:
+
+| Layers | Why not loaded |
+|---|---|
+| Delaware County IN `Fall_Tax_Sale_2025` (701), `2024_TaxSalePropertiesWebPublish` (663), `TaxSaleList2023`, `2022_Fall_Tax_Sale` and their sold/unsold copies; St. Joseph IN `Tax_Sale_Properties_2025` (902), `Unsold_Tax_Sale_gdb`, `Certificate_Sale` | Earlier years of a sale list whose 2026 edition is loaded. They do not say what was paid since, so an old amount would read as an open debt. |
+| Yavapai AZ `TaxSale_2024`, 2023; Cochise AZ lien and deed auctions 2022 to 2025; Albany County WY 2022 to 2025; Lake County CO lien layers 2021 to 2025; Forsyth NC `Delinquent_Tax_Parcels` (2024); Cuyahoga OH `DelinquencyUpdateTable` (2025); Kalamazoo MI 2023 | Same: a newer list from the same office is loaded. |
+| Marion OH `DelinquentTax` (34,415, every parcel); Douglas CO `Treasurer_Tax_Liens`, `County_Held` and `Investor_Held` (1,394); Hot Springs AR `Housing_Liens` (763); Wyandotte KS 2026 tax sale (161); Louisville KY foreclosure copies; Stark and Logan OH; Mercer WV | Copies of a list already loaded. |
+| Leon FL `UNPAID_TAXES` (12,890) | From February 2024, no amount owed. |
+| Avalon PA `Delinquent_Properties` (1,931) | Parcel and address only: no owner, amount or year. |
+| Boston MA `TaxTitle` (5,227, 2016), Macon-Bibb GA subsequent tax sale (441, 2019), Fulton GA (171, 2022), Lorain OH forfeited land (126, 2021), Ashtabula OH forfeited (96, 2019), Sarpy NE unsold (84, 2021), Lamar TX trustee parcels (84, 2021) | Four to ten years old: long since paid, sold or moved on. |
+| South suburban Cook IL `SSMMA_Delinquent_Parcels` (36,660), `1_Year` and `3_Year_Delinquent` | A planning group's copies of the Cook County Clerk's delinquent search: sale years, no amount owed; two of the three bar redistribution. |
+| Los Angeles CA `Liens Secured Tax Roll` (2,432,912) | Not debts: the direct assessments billed to every parcel on the tax roll. |
+| Land bank and surplus land inventories (Nashville, Richland and Youngstown OH, Cleveland, Houston, Altoona, Hutchinson, Chesapeake, Covington, Utah DOT) | Land a government holds, not money anyone owes. |
+| Eviction maps (San Diego, Minneapolis, South Bend, Indianapolis, Knoxville) | Tenants' addresses or counts, no judgment amount. |
+| Bexar TX `Eviction_Points` (26,637, July 2026) | Judgment amounts and both parties, but posted from a student's account with no licence and no word on how it was made. Not loaded: ask the county for its own file. |
+| Lake IN `Tax_Delinquent` and `Tax_Foreclosable` (516) | Holds columns licensed from a commercial parcel vendor. |
+| Oswego NY `Tax_Sale_Database` (1,021) | Left out on the project owner's decision. |
+| Carbon PA repository list | The host's robots.txt disallows it. |
+| Small lists: Franklin, McPherson, Coffey and Atchison KS, San Juan, Sevier, Iron and Washington UT, Riverside CA, Whiteside IL, Scott IA, Tioga NY, Williams ND, Marion OR, Medina OH, Tuscaloosa AL; Orange CA sales 219 to 221 (72 to 189) | Too few rows, no owner, or land the county already holds. |
