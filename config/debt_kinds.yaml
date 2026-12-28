@@ -1350,6 +1350,10 @@ sources:
   ca.el_dorado.south_tahoe_delinquent_water_sewer: utility_lien
   ca.calaveras.water_district_delinquent_charges: utility_lien
   ca.tuolumne.groveland_delinquent_charges: utility_lien
+  ca.nevada.nid_delinquent_water: utility_lien
+  ca.placer.nid_delinquent_water: utility_lien
+  mn.minnetrista.delinquent_utility_charges: utility_lien
+  mn.lexington.delinquent_utility_charges: utility_lien
   oh.kent.delinquent_utility_charges: utility_lien
   ca.riverside.weed_abatement_charges: code_enforcement_charge
   ca.riverside.weed_abatement_charges_2024: code_enforcement_charge

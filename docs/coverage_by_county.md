@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (3565). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (3571). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -16,8 +16,8 @@ Cost model as the source rows state it: free (3565). Adapters never log in or pa
 | AL | 67 | 31 | 56 | 1 | parcels (28), recorder (2), sales (16), tax (9), liens (1) | tax (1) |
 | AR | 75 | 3 | 8 | 3 | parcels (2), tax (5), liens (1) | parcels (1), tax (1), other (1) |
 | AZ | 15 | 15 | 41 | 0 | parcels (15), recorder (2), sales (3), court (3), tax (7), liens (1), other (10) | — |
-| CA | 58 | 44 | 114 | 13 | parcels (30), recorder (14), sales (1), court (5), tax (21), liens (2), other (41) | parcels (3), tax (3), other (7) |
-| CO | 64 | 34 | 60 | 12 | parcels (13), recorder (7), sales (10), court (2), tax (16), other (12) | parcels (1), sales (1), tax (1), liens (1), business (1), other (7) |
+| CA | 58 | 44 | 116 | 13 | parcels (30), recorder (14), sales (1), court (5), tax (23), liens (2), other (41) | parcels (3), tax (3), other (7) |
+| CO | 64 | 34 | 60 | 14 | parcels (13), recorder (7), sales (10), court (2), tax (16), other (12) | parcels (1), sales (1), tax (1), liens (1), business (1), other (9) |
 | CT | 8 | 1 | 1 | 10 | tax (1) | parcels (1), sales (1), liens (1), business (1), other (6) |
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
 | DE | 3 | 3 | 9 | 12 | parcels (3), recorder (2), sales (1), court (3) | parcels (1), tax (2), other (9) |
@@ -35,7 +35,7 @@ Cost model as the source rows state it: free (3565). Adapters never log in or pa
 | MD | 24 | 20 | 48 | 7 | parcels (12), sales (2), court (2), tax (15), liens (1), other (16) | parcels (1), sales (3), liens (1), other (2) |
 | ME | 16 | 10 | 24 | 25 | parcels (1), sales (6), tax (16), other (1) | parcels (24), sales (1) |
 | MI | 83 | 43 | 77 | 3 | parcels (40), recorder (1), sales (15), court (1), tax (10), liens (1), other (9) | parcels (2), other (1) |
-| MN | 87 | 41 | 83 | 8 | parcels (21), recorder (1), sales (13), court (7), tax (16), liens (19), other (6) | parcels (2), sales (1), tax (3), other (2) |
+| MN | 87 | 41 | 85 | 8 | parcels (21), recorder (1), sales (13), court (7), tax (18), liens (19), other (6) | parcels (2), sales (1), tax (3), other (2) |
 | MO | 115 | 70 | 127 | 12 | parcels (67), sales (31), court (1), tax (10), liens (1), other (17) | other (12) |
 | MS | 82 | 9 | 15 | 1 | recorder (3), tax (12) | parcels (1) |
 | MT | 56 | 18 | 20 | 2 | recorder (5), court (1), tax (14) | parcels (1), other (1) |
@@ -303,12 +303,14 @@ Cost model as the source rows state it: free (3565). Adapters never log in or pa
 | Napa County | 06055 | Parcels / owners | `ca.napa.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Nevada County | 06057 | Parcels / owners | `ca.nevada.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Nevada County | 06057 | Recorder index | `ca.nevada.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Nevada County | 06057 | Tax | `ca.nevada.nid_delinquent_water` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | Nevada County | 06057 | Other | `ca.nevada.excess_proceeds` | bulk | free | by hand |  |  |  |  |  |
 | Orange County | 06059 | Parcels / owners | `ca.orange.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Orange County | 06059 | Recorder index | `ca.orange.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Orange County | 06059 | Other | `ca.anaheim.business_licenses` | arcgis | free | by hand |  |  |  |  |  |
 | Orange County | 06059 | Other | `ca.orange_county.unclaimed_property` | arcgis | free | by hand |  |  |  |  |  |
 | Placer County | 06061 | Parcels / owners | `ca.placer.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Placer County | 06061 | Tax | `ca.placer.nid_delinquent_water` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | Riverside County | 06065 | Parcels / owners | `ca.riverside.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Riverside County | 06065 | Tax | `ca.riverside.delinquent_trash_charges` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | Riverside County | 06065 | Liens / other debts | `ca.riverside.weed_abatement_charges` | bulk | free | every 720 h, listing |  |  |  |  |  |
@@ -376,8 +378,10 @@ Cost model as the source rows state it: free (3565). Adapters never log in or pa
 | (state) | 08 | Other | `co.dora.licenses` | api | free | by hand |  |  |  |  |  |
 | (state) | 08 | Other | `co.dre.real_estate` | api | free | by hand |  |  |  |  |  |
 | (state) | 08 | Other | `co.sos.charities` | api | free | by hand |  |  |  |  |  |
+| (state) | 08 | Other | `co.sos.charity_people` | api | free | by hand |  |  |  |  |  |
 | (state) | 08 | Other | `co.sos.name_changes` | api | free | by hand |  |  |  |  |  |
 | (state) | 08 | Other | `co.sos.notaries` | api | free | by hand |  |  |  |  |  |
+| (state) | 08 | Other | `co.sos.trade_names` | api | free | by hand |  |  |  |  |  |
 | Adams County | 08001 | Sales / transfers | `co.adams.property_sales` | arcgis | free | by hand |  |  |  |  |  |
 | Arapahoe County | 08005 | Tax | `co.arapahoe.delinquent_personal_property` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | Arapahoe County | 08005 | Other | `co.arapahoe.assessor_sales` | arcgis | free | by hand |  |  |  |  |  |
@@ -1375,6 +1379,7 @@ Cost model as the source rows state it: free (3565). Adapters never log in or pa
 | (state) | 27 | Other | `mn.dli.licenses` | bulk | free | by hand |  |  |  |  |  |
 | (state) | 27 | Other | `mn.statewide.ecrv` | html | free | by hand | not stated |  |  |  |  |
 | Anoka County | 27003 | Tax | `mn.anoka.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Anoka County | 27003 | Tax | `mn.lexington.delinquent_utility_charges` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | Beltrami County | 27007 | Parcels / owners | `mn.beltrami.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Beltrami County | 27007 | Sales / transfers | `mn.beltrami.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Benton County | 27009 | Parcels / owners | `mn.benton.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1402,6 +1407,7 @@ Cost model as the source rows state it: free (3565). Adapters never log in or pa
 | Hennepin County | 27053 | Sales / transfers | `mn.minneapolis.property_sales_2002_2016` | arcgis | free | by hand |  |  |  |  |  |
 | Hennepin County | 27053 | Sales / transfers | `mn.minneapolis.property_sales_2014_2015` | arcgis | free | by hand |  |  |  |  |  |
 | Hennepin County | 27053 | Sales / transfers | `mn.minneapolis.property_sales_2017` | arcgis | free | by hand |  |  |  |  |  |
+| Hennepin County | 27053 | Tax | `mn.minnetrista.delinquent_utility_charges` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | Hennepin County | 27053 | Liens / other debts | `mn.hopkins.certified_charges` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Hennepin County | 27053 | Liens / other debts | `mn.hopkins.unpaid_utility_charges` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Hennepin County | 27053 | Liens / other debts | `mn.maple_grove.unpaid_utility_charges` | bulk | free | every 168 h, listing |  |  |  |  |  |
