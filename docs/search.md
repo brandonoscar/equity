@@ -265,7 +265,9 @@ can have hundreds): the right name comes back, and `--state` or `--kind` narrows
   `equity.mortgage_search`, counts per county in `v_mortgage_search`), `equity_est` is NULL
   too, and `equity_partial_est` holds the value less the mortgages that were found.
   `mortgage_check` answers for the one property: `searched`, `possible_mortgage` (a mortgage that
-  names no parcel could be on it: `v_possible_mortgages`, filtered on `parcel_uid`) or `unknown`
+  names no parcel could be on it: `v_possible_mortgages`, filtered on `parcel_uid`) or `unknown`.
+  `equity_checked_est` is the value where that reads `searched` and no mortgage is on record: an
+  estimate, always shown with `equity_label`
   (`docs/mortgage_search.md`). It does not change `equity_est`. Net equity stays gross value minus recorded open
   mortgages: delinquent property tax is shown beside it, never netted from it
   (`parcel_equity.tax_delinquency_listings`, `leads.tax_delinquent_parcels`: counts of the

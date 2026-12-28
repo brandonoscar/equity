@@ -55,9 +55,12 @@ owners.
 | Indian River FL | 95,209 | 0 | 20,641 | 74,568 | 72.5% | 27 |
 | Hamilton OH (sample) | 419,445 | 0 | 38,512 | 380,933 | 33.7% | 538 |
 
-Of Philadelphia's 271,947, there are 125,786 with no mortgage on record at all. The other 146,161
-have one tied to them, and Philadelphia prints no loan amount, so their equity stays unknown either
-way.
+Of Philadelphia's 271,947, there are 125,786 with no mortgage on record at all. **Those show an equity
+figure, as an estimate** (owner's ruling, 2026-12-28): `equity_checked_est` is the property's value,
+and `equity_label` beside it always says `ESTIMATE: no mortgage found; a missed one would make this
+too high`. It is kept apart from `equity_est`, which stays empty there, and is never added into the
+known total of a claim package. The other 146,161 have a mortgage tied to them, and Philadelphia
+prints no loan amount, so their equity stays unknown.
 
 ## What the test does not show
 

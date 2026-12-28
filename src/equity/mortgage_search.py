@@ -44,7 +44,10 @@ property:
 
 mortgages_anywhere counts the county's mortgages that print neither a usable address nor a
 borrower's name, so could be on any property. They are counted beside the answer, never hidden.
-None of this changes equity_est, which still needs the county to be `searched`.
+None of this changes equity_est, which still needs the county to be `searched`. For a property
+that reads `searched` in a partly searched county, with no mortgage on record at all, the value is
+given apart, as equity_checked_est with EQUITY_LABEL beside it in equity_label: the rule misses a
+few mortgages, and one it missed would make the figure too high. (Owner's ruling 2026-12-28.)
 How often the rule misses, and what it was measured on: docs/mortgage_search.md.
 """
 
@@ -54,6 +57,8 @@ from equity.matching.review import WORDS, pub28_words
 
 SEARCHED_SHARE = 0.95
 MORTGAGES = "('MORTGAGE', 'DEED_OF_TRUST')"
+# Printed beside every equity_checked_est, wherever the figure goes.
+EQUITY_LABEL = "ESTIMATE: no mortgage found; a missed one would make this too high"
 
 
 def county_sql(instruments: str, lots: str, key: str) -> str:
