@@ -58,6 +58,11 @@ first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.ut
 # after recording; a built day is not re-read).
 # 30, not 14: the site said "indexed from Feb 10, 1874 through Nov 25, 2026" on 2026-12-15.
 index_lag_days: 30
+# The document page prints a deed's price as "Consideration" (read 2026-12-24:
+# 1 of 3 sampled in 2024 and 2025, blank on a sheriff's and a quitclaim deed).
+# Deeds of trust print $0.00 there, so they are not read.
+detail_doc_types: [DEED]
+detail_amount_fields: [Consideration]
 terms:
   url: https://riograndecountyco-web.tylerhost.net/web/user/disclaimer
   summary: "Rio Grande County Clerk and Recorder Self-Service disclaimer (read in full 2026-12-15): 'This search site is provided as a service to our customers ... By using this service, in any form, the user agrees to indemnify and hold harmless the County and anyone involved in storing, retrieving, or displaying this information ... the index is similar to a library card catalogue'; no clause on automated access, robots, scraping, data mining or bulk download. Index search is free and works without logging in; no CAPTCHA on the disclaimer, search or result pages. robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."

@@ -218,5 +218,6 @@ def test_claim_package_keeps_the_estimate_apart(con: duckdb.DuckDBPyConnection) 
     assert roll["owned_equity_known"] == 0  # never added into the known total
     assert (roll["owned_equity_checked_est"], roll["owned_equity_checked_parcels"]) == (100000, 1)
     assert roll["owned"][0]["equity_label"] == roll["equity_label"] == EQUITY_LABEL
-    assert EQUITY_LABEL in _checked_line(roll)[0]
-    assert _checked_line({}) == []
+    line = _checked_line(roll, "TEST:d1")[0]
+    assert EQUITY_LABEL in line and line.endswith("`TEST:d1`")
+    assert _checked_line({}, "TEST:d1") == []

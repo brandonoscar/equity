@@ -101,6 +101,9 @@ def test_consideration_only_on_deeds() -> None:
     inst = next(r for t, r in deed if t == "instrument")
     assert inst["doc_type"] == "DEED" and inst["consideration"] == Decimal("125000.50")
     assert inst["amount_source"] == "index"
+    bank = _norm([_row(9, 1, document_type="DEED LAND BANK", grantors="CITY", grantees="BANK")])
+    assert next(r for t, r in bank if t == "instrument")["doc_type"] == "DEED"
+    assert sorted(r["role"] for t, r in bank if t == "instrument_party") == ["grantee", "grantor"]
     mtg = next(r for t, r in _norm([_row(2, 1, total_consideration=99)]) if t == "instrument")
     assert mtg["consideration"] is None and mtg["principal_amount"] is None
 

@@ -63,8 +63,10 @@ research output under `data/derived/` (git-ignored). Test fixtures are pseudonym
 | "Look up / dossier on <name or ref>" | skill `debtor-dossier` |
 | "Find leads in <state> with <criteria>" | skill `lead-scan` (shortlist), then the saved workflow `verify-leads` for many leads at once |
 | "What's on parcel <id>?" | skill `parcel-dossier` |
+| "Who else is tied to <debt, name, parcel, case>?" | `uv run python -m equity.connections <ref>` (`--page` for one page); tool `connections`; every tool answer carries the short block (`docs/connections.md`) |
 | "Title report on <parcel>" (optionally as of a date) | `uv run python -m equity.title_report <parcel> [--as-of YYYY-MM-DD]` (writes `data/derived/title_reports/`) |
-| "Claim package / file note on <judgment>" | `uv run python -m equity.claim_package <judgment_ref> [--as-of YYYY-MM-DD]`: the eight questions, cited (writes `data/derived/claim_packages/`) |
+| "Claim package / file note on <judgment>" | `uv run python -m equity.claim_package <judgment_ref> [--as-of YYYY-MM-DD]`: the eight questions, cited, each fact with the date its source was last read, plus one printable page (`.html`) for counsel (writes `data/derived/claim_packages/`) |
+| "How fresh is <source>?" | `uv run python -m equity.freshness show <source_id>`; `... refresh` saves the lake's fetch dates to `data/derived/freshness.json` for machines with only the index |
 | "Write SQL for ..." | skill `ontology-sql` |
 | "Build / refresh / share the index" | skill `search-index-ops` |
 | "Score / rank <lead> for recovery" | `uv run python -m equity.facts <lead_id>` (fact sheet), then skill `score-rubric` |
@@ -74,7 +76,7 @@ research output under `data/derived/` (git-ignored). Test fixtures are pseudonym
 | "Find <category> opportunities (surplus funds, tax deeds, unclaimed property, zombie seconds...)" | `uv run python -m equity.search --category <id> --state XX` (`--categories` lists the 18; coverage in `docs/categories.md`) |
 | "Whose judgments should we buy in <state>?" | `uv run python -m equity.forensic --portfolios <STATE>` |
 | "Export the leads / log a contact" | `uv run python -m equity.lead_export export --run <STATE>` (CSV under `data/derived/<run>/exports/`); `... log add --claim <uid> --channel phone --note "..."` (private, append-only) |
-| "Log what we paid / spent / collected on a claim" | `uv run python -m equity.deal_ledger add --claim <uid> --kind paid --amount 4500`; `... summary [--run <STATE>]` (private, append-only `data/derived/deal_ledger.jsonl`; a mistake is a `--kind void --of <id>` entry). Who does what: `... add --claim <uid> --kind task --responsible "..." --act "..." [--due DATE]`, then `--kind done --of <task id> --proof "..."`; `... tasks [--open]` |
+| "Log what we paid / spent / collected on a claim" | `uv run python -m equity.deal_ledger add --claim <uid> --kind paid --amount 4500`; `... summary [--run <STATE>]` (private, append-only; one ledger with `equity.ledger`: `data/derived/ledger/ledger.jsonl`; an old `data/derived/deal_ledger.jsonl` is copied in once by `uv run python -m equity.ledger merge-deal-ledger`, which checks the totals match; a mistake is a `--kind void --of <id>` entry). Recovered by grade and creditor type: `uv run python -m equity.ledger recovered`. Who does what: `... add --claim <uid> --kind task --responsible "..." --act "..." [--due DATE]`, then `--kind done --of <task id> --proof "..."`; `... tasks [--open]` |
 | "Fill the buyer's intake sheet" | `uv run python -m equity.lead_export intake --run <STATE> [--min-amount 30000] [--no-header]`: the template's 119 columns (`config/intake_template.yaml`), blank where not collected; mega-bank creditors (FDIC, $10B+) are screened from `config/big_creditors.json` (`uv run python -m equity.big_creditors refresh` to rebuild it) |
 | "Pull the dockets for <judgments>" (federal, from the IDB) | `uv run python -m equity.docket_pull pull --ref <record id>` or `--intake <csv>`: CourtListener entries (judgment, satisfaction, assignment, writs), paced at 5/min, 50/h, 125/day; cached under `data/derived/courtlistener/` |
 | Verify one lead independently | subagent `lead-verifier` |
