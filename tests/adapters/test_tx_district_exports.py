@@ -102,7 +102,8 @@ def test_every_pacs_district_finds_its_link_text() -> None:
              "tx.waller.cad_roll": "2026 Certified Export Files as of SUP 6V (ZIP, 2.0 GB)",
              "tx.hill.cad_roll": "2026 Hill CAD Appraisal Data Export as of 10/09/2026",
              "tx.san_patricio.cad_roll": "2026 Certified Appraisal Data",
-             "tx.washington.cad_roll": "2026 Certified Appraisal Roll"}  # fmt: skip
+             "tx.washington.cad_roll": "2026 Certified Appraisal Roll",
+             "tx.wilson.cad_roll": "2026 WCAD Appraisal Roll"}  # fmt: skip
     rolls = {c.source_id: c for c in pacs_districts.PACS_ROLLS}
     assert set(rolls) == set(texts)
     for c in (rolls[s] for s in texts):

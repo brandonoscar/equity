@@ -7,10 +7,11 @@ same tab-separated layout as Bell's (equity.adapters.tx.bell_cad):
                       of record (the clerk's document number and RECD DATE).
   tx.gregg.sales      ExternalSale: transfers dated in the data window, with both parties.
 
-Do not count twice: tx.gregg.parcels (branch county-parcels-r2) reads the same zip for the parcels
-and each parcel's latest deed. tx.gregg.cad_roll duplicates it, so both are on hold and not
-registered until the owner picks one. tx.gregg.sales holds the transfers before the latest one
-too; each parcel's latest appears in both.
+Do not count twice: tx.gregg.parcels (branch county-parcels-r2, not registered) reads the same zip
+for the parcels and each parcel's latest deed. The owner chose tx.gregg.cad_roll on 2026-12-28:
+its stored copy has 2,046 more parcels, assessed values and homestead flags, 13,361 more deeds and
+full owner names, where tx.gregg.parcels has 4,655 cut short. tx.gregg.sales holds the transfers
+before the latest one too; each parcel's latest appears in both.
 
 Read from the 2026 file (224,112 transfer rows, 15,907 of them in the window; 63,754 parcels):
   sale_date   ISO, the date on the deed; there is no recording date. Where the roll names the
@@ -112,4 +113,4 @@ class GreggSales(DeedHistory):
         return super().is_deed(t) and clean(t["grantor"]) != clean(t["grantee"])
 
 
-GREGG = (GreggSales,)  # GreggCadRoll is held: see above
+GREGG = (GreggCadRoll, GreggSales)
