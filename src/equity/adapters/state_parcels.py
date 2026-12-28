@@ -1277,11 +1277,11 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             rest = _text(attrs.get(str(spec["dashed"])))
             if rest is None or len(rest) <= sum(spec["groups"]):
                 return rest
-            parts = []
+            groups: list[str] = []
             for size in spec["groups"]:
-                parts.append(rest[:size])
+                groups.append(rest[:size])
                 rest = rest[size:]
-            return "-".join([*parts, rest])
+            return "-".join([*groups, rest])
         if isinstance(spec, dict) and "join" in spec:
             # Name parts in separate fields (e.g. [LASTNAME, FIRSTNAME]): the non-empty ones,
             # space-joined; None when all are empty.
