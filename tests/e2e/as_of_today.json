@@ -643,6 +643,55 @@
     "value_less_open_mortgages": 170000.0
    }
   ],
+  "lien_order": {
+   "as_subordinated": [
+    {
+     "amount_counted": 25000.0,
+     "amount_recorded": 25000.0,
+     "changed_by": [],
+     "debt": "fl.testcounty.or:i1",
+     "doc_type": "JUDGMENT_LIEN",
+     "lien": "fl.testcounty.or:i1",
+     "note": null,
+     "recorded_on": "2022-03-01"
+    },
+    {
+     "amount_counted": 30000.0,
+     "amount_recorded": 30000.0,
+     "changed_by": [],
+     "debt": "fl.testcounty.or:m3",
+     "doc_type": "MORTGAGE",
+     "lien": "fl.testcounty.or:m3",
+     "note": null,
+     "recorded_on": "2025-03-01"
+    }
+   ],
+   "by_recording": [
+    {
+     "amount_counted": 25000.0,
+     "amount_recorded": 25000.0,
+     "changed_by": [],
+     "debt": "fl.testcounty.or:i1",
+     "doc_type": "JUDGMENT_LIEN",
+     "lien": "fl.testcounty.or:i1",
+     "note": null,
+     "recorded_on": "2022-03-01"
+    },
+    {
+     "amount_counted": 30000.0,
+     "amount_recorded": 30000.0,
+     "changed_by": [],
+     "debt": "fl.testcounty.or:m3",
+     "doc_type": "MORTGAGE",
+     "lien": "fl.testcounty.or:m3",
+     "note": null,
+     "recorded_on": "2025-03-01"
+    }
+   ],
+   "note": "recorded subordinations only: an unrecorded agreement is not here. Tax liens and lis pendens are left out. not_settled: the record does not say which lien gives way to which, or another lien stands between them",
+   "status": "as_recorded",
+   "subordinations": []
+  },
   "mortgage_debts": {
    "debts": 1,
    "principal_known": 30000.0,
@@ -660,10 +709,12 @@
   "positions": [
    {
     "amount": 25000.0,
+    "amount_ahead_as_subordinated": null,
     "amount_ahead_known": 0,
     "amount_ahead_unknown": [
      "fl.testcounty.parcels:C-1"
     ],
+    "as_subordinated": null,
     "assignments": 1,
     "debts_ahead": [],
     "doc_type": "JUDGMENT_LIEN",
@@ -675,6 +726,7 @@
     "instrument_uid": "i1",
     "kind": "debt",
     "land_contracts_ahead_amount_unstated": [],
+    "lien_order": "as_recorded",
     "mortgages_between_recordings": [],
     "own_debt_papers": [],
     "papers_amount_ahead": 0,
@@ -684,6 +736,7 @@
      "TESTOWNER ALPHA SMITH (debtor)"
     ],
     "rank": 2,
+    "rank_as_subordinated": null,
     "recorded_on": "2022-03-01",
     "release_status": "no_release_linked",
     "renewal_links": [],
@@ -704,10 +757,12 @@
    },
    {
     "amount": null,
+    "amount_ahead_as_subordinated": null,
     "amount_ahead_known": 25000.0,
     "amount_ahead_unknown": [
      "fl.testcounty.parcels:C-1"
     ],
+    "as_subordinated": null,
     "assignments": 0,
     "debts_ahead": [
      {
@@ -734,6 +789,7 @@
     "instrument_uid": "lp1",
     "kind": "debt",
     "land_contracts_ahead_amount_unstated": [],
+    "lien_order": "as_recorded",
     "mortgages_between_recordings": [],
     "own_debt_papers": [],
     "papers_amount_ahead": 25000.0,
@@ -742,6 +798,7 @@
      "TESTOWNER ALPHA SMITH (debtor)"
     ],
     "rank": 3,
+    "rank_as_subordinated": null,
     "recorded_on": "2023-10-01",
     "release_status": "no_release_linked",
     "renewal_links": [],
@@ -764,11 +821,13 @@
    },
    {
     "amount": 30000.0,
+    "amount_ahead_as_subordinated": null,
     "amount_ahead_known": 25000.0,
     "amount_ahead_unknown": [
      "lp1",
      "fl.testcounty.parcels:C-1"
     ],
+    "as_subordinated": null,
     "assignments": 0,
     "debts_ahead": [
      {
@@ -811,6 +870,7 @@
     "instrument_uid": "m3",
     "kind": "mortgage",
     "land_contracts_ahead_amount_unstated": [],
+    "lien_order": "as_recorded",
     "mortgages_between_recordings": [],
     "own_debt_papers": [],
     "papers_amount_ahead": 25000.0,
@@ -819,6 +879,7 @@
      "TESTOWNER ALPHA SMITH (borrower)"
     ],
     "rank": 4,
+    "rank_as_subordinated": null,
     "recorded_on": "2025-03-01",
     "release_status": "no_release_linked",
     "renewal_links": [],
@@ -1217,6 +1278,55 @@
     "value_less_open_mortgages": 170000.0
    }
   ],
+  "lien_order": {
+   "as_subordinated": [
+    {
+     "amount_counted": 25000.0,
+     "amount_recorded": 25000.0,
+     "changed_by": [],
+     "debt": "fl.testcounty.or:i1",
+     "doc_type": "JUDGMENT_LIEN",
+     "lien": "fl.testcounty.or:i1",
+     "note": null,
+     "recorded_on": "2022-03-01"
+    },
+    {
+     "amount_counted": 30000.0,
+     "amount_recorded": 30000.0,
+     "changed_by": [],
+     "debt": "fl.testcounty.or:m3",
+     "doc_type": "MORTGAGE",
+     "lien": "fl.testcounty.or:m3",
+     "note": null,
+     "recorded_on": "2025-03-01"
+    }
+   ],
+   "by_recording": [
+    {
+     "amount_counted": 25000.0,
+     "amount_recorded": 25000.0,
+     "changed_by": [],
+     "debt": "fl.testcounty.or:i1",
+     "doc_type": "JUDGMENT_LIEN",
+     "lien": "fl.testcounty.or:i1",
+     "note": null,
+     "recorded_on": "2022-03-01"
+    },
+    {
+     "amount_counted": 30000.0,
+     "amount_recorded": 30000.0,
+     "changed_by": [],
+     "debt": "fl.testcounty.or:m3",
+     "doc_type": "MORTGAGE",
+     "lien": "fl.testcounty.or:m3",
+     "note": null,
+     "recorded_on": "2025-03-01"
+    }
+   ],
+   "note": "recorded subordinations only: an unrecorded agreement is not here. Tax liens and lis pendens are left out. not_settled: the record does not say which lien gives way to which, or another lien stands between them",
+   "status": "as_recorded",
+   "subordinations": []
+  },
   "mortgage_debts": {
    "debts": 1,
    "principal_known": 30000.0,
@@ -1232,6 +1342,7 @@
   "owners_of_record": 1,
   "parcel_uid": "12017-0001",
   "position": {
+   "as_subordinated": null,
    "equity_behind_lien": null,
    "equity_share_behind_lien": null,
    "junior": [
@@ -1242,6 +1353,7 @@
     "m3"
    ],
    "lien": "i1",
+   "lien_order": "as_recorded",
    "mortgages_between_recordings": [],
    "own_debt_papers": [],
    "rank": 2,
@@ -1259,10 +1371,12 @@
   "positions": [
    {
     "amount": 25000.0,
+    "amount_ahead_as_subordinated": null,
     "amount_ahead_known": 0,
     "amount_ahead_unknown": [
      "fl.testcounty.parcels:C-1"
     ],
+    "as_subordinated": null,
     "assignments": 1,
     "debts_ahead": [],
     "doc_type": "JUDGMENT_LIEN",
@@ -1274,6 +1388,7 @@
     "instrument_uid": "i1",
     "kind": "debt",
     "land_contracts_ahead_amount_unstated": [],
+    "lien_order": "as_recorded",
     "mortgages_between_recordings": [],
     "own_debt_papers": [],
     "papers_amount_ahead": 0,
@@ -1283,6 +1398,7 @@
      "TESTOWNER ALPHA SMITH (debtor)"
     ],
     "rank": 2,
+    "rank_as_subordinated": null,
     "recorded_on": "2022-03-01",
     "release_status": "no_release_linked",
     "renewal_links": [],
@@ -1303,10 +1419,12 @@
    },
    {
     "amount": null,
+    "amount_ahead_as_subordinated": null,
     "amount_ahead_known": 25000.0,
     "amount_ahead_unknown": [
      "fl.testcounty.parcels:C-1"
     ],
+    "as_subordinated": null,
     "assignments": 0,
     "debts_ahead": [
      {
@@ -1333,6 +1451,7 @@
     "instrument_uid": "lp1",
     "kind": "debt",
     "land_contracts_ahead_amount_unstated": [],
+    "lien_order": "as_recorded",
     "mortgages_between_recordings": [],
     "own_debt_papers": [],
     "papers_amount_ahead": 25000.0,
@@ -1341,6 +1460,7 @@
      "TESTOWNER ALPHA SMITH (debtor)"
     ],
     "rank": 3,
+    "rank_as_subordinated": null,
     "recorded_on": "2023-10-01",
     "release_status": "no_release_linked",
     "renewal_links": [],
@@ -1363,11 +1483,13 @@
    },
    {
     "amount": 30000.0,
+    "amount_ahead_as_subordinated": null,
     "amount_ahead_known": 25000.0,
     "amount_ahead_unknown": [
      "lp1",
      "fl.testcounty.parcels:C-1"
     ],
+    "as_subordinated": null,
     "assignments": 0,
     "debts_ahead": [
      {
@@ -1410,6 +1532,7 @@
     "instrument_uid": "m3",
     "kind": "mortgage",
     "land_contracts_ahead_amount_unstated": [],
+    "lien_order": "as_recorded",
     "mortgages_between_recordings": [],
     "own_debt_papers": [],
     "papers_amount_ahead": 25000.0,
@@ -1418,6 +1541,7 @@
      "TESTOWNER ALPHA SMITH (borrower)"
     ],
     "rank": 4,
+    "rank_as_subordinated": null,
     "recorded_on": "2025-03-01",
     "release_status": "no_release_linked",
     "renewal_links": [],
