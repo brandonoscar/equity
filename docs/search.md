@@ -337,6 +337,82 @@ fact sheet costs about 1.3 s per parcel on it. Every answer both versions gave i
   or parcel with the 28 category queries. Each used to read the whole country's tables; they
   now read temp tables of the rows tied to that party or parcel (`opportunities._scope`).
 
+**Judgments, businesses and categories** (the same index with its locators, the same machine at
+4 GB, 2026-12-28; medians of 6 questions, 36 for categories, the slowest in brackets). Tests ran
+beside part of the "before" run, so its cold times are high; the warm ones compare.
+
+| Lookup | Cold, before | Cold, now | Warm, before | Warm, now |
+|---|---|---|---|---|
+| name as written | 22.7 s (38.1) | 3.1 s (3.9) | 1.3 s (1.9) | 1.1 s (1.9) |
+| name, one typo | 7.2 s | 3.5 s (4.4) | 1.7 s (2.2) | 1.4 s (2.0) |
+| address | 0.4 s | 0.2 s (0.3) | 0.1 s (0.2) | 0.1 s (0.2) |
+| one party | 3.2 s | 1.3 s (2.0) | 0.7 s (0.9) | 0.5 s (0.7) |
+| one parcel | 4.6 s | 1.3 s (1.6) | 0.9 s (0.9) | 0.7 s (0.8) |
+| fact sheet | 7.1 s | 3.2 s (7.4) | 2.6 s (6.0) | 1.9 s (5.2) |
+| a state's or a debt type's judgments | 6.9 s (7.3) | 0.5 s (0.6) | 1.9 s (2.3) | 0.2 s (0.3) |
+| one judgment | 0.1 s (13.8) | 0.1 s (5.7) | under 0.1 s (8.4) | under 0.1 s (4.0) |
+| one business | 14.1 s (20.7) | 2.1 s (8.5) | 4.2 s (15.4) | 0.6 s (3.0) |
+| a category | 17 of 36 failed | 7.1 s (60.9) | 17 of 36 failed | 3.4 s (54.9) |
+
+17 of the 36 category questions (18 categories, in Ohio and in every state) used to fill the
+memory and then the disk (2.6 GB free) and answer nothing. All 36 now answer. The 19 that did
+answer went from up to 40 s to at most 6.5 s warm. The slowest left were every-state questions;
+they now pick the first rows before any name is read (below). Each category asked once, before
+and now:
+
+| Category | Every state | One state, median (slowest) |
+|---|---|---|
+| Abandoned property | 60 s, now 16 s | 13.7 s (44), now 6.4 s (26) |
+| Inherited property | 38 s, now 5 s | 7.0 s (24), now 3.0 s (7) |
+| Overpaid property taxes | 37 s, now 14 s | 8.5 s (30), now 1.7 s (14) |
+| Tax liens | 37 s, now 15 s | 14.3 s (40), now 7.4 s (17) |
+| Tax deeds | 17 s, now 3 s | 0.1 s (17), now 0.1 s (6) |
+
+These five and patents (no rows in this index) gave the same rows before and now in all 318
+questions: each category in every state together and in each of 52. On a machine just started,
+with none of the file in memory (55 MB/s disk), the first overpaid-taxes question took 539 s,
+before this last change. No lookup filters by county, so none was timed.
+
+Every answer is the same as before, but for one that was never stable: a case's judgment types
+were listed in no fixed order. For the 17 that failed, the old code with 13 GB finished 6, all
+the same; the other 11 have no old answer, and were compared with the new code reading every
+matching record instead of the newest. What made the difference:
+
+- **Categories read the newest records first.** A rule shows its newest rows, so the rule's
+  record ids and dates are read, then only the parties, names and addresses of the first few
+  hundred. They are the answer when the last row shown comes before every record left out;
+  else ten times as many are read, then all (`opportunities._newest`). A list dated one day, or
+  not dated, is read in the order of its parties, as it is shown.
+- **Owners of a name or type: whole sources at a time.** Such rows sort by day, source and party,
+  so the most recently observed sources come first; their matching names are read until they give enough
+  rows, not all 273M names (`opportunities._owners`). A one-day or undated list of documents is
+  read by the first parties of its first source (`_who_first`).
+- **`at_names_unlinked`**, stored with the locators: the 371 sources that name somebody outside
+  their documents and cases. A category looked through every name to find that out (17 s). It
+  takes about a minute to store. An index without it answers the same, slower.
+- **Locators where they were not used**: the owners of a judgment's parcels, a business's roles,
+  and addresses by id (`at_addresses_address_id`, new: 0.8 GB). `addresses` is sorted by id, but
+  300 of them lie all over it.
+
+**Saved searches over the index** (`config/searches/`, `over: index`; second run, 4 GB, the
+state with the most to read; the machine had 1.8 GB of disk free):
+
+| Saved search | State | Before | Now | Rows |
+|---|---|---|---|---|
+| `lender_sued_mortgagor` | FL | failed, disk full | 31 s | 52 |
+| `debtor_holds_mortgage_or_contract` | FL | failed, disk full | 34 s | 12,725 |
+| `debtor_plaintiff_pending` | FL | 13 s | 12 s (not changed) | 14,648 |
+| `tax_lien_vs_value` | PA | 3.8 s | 3.3 s | 169,788 |
+| `upcoming_sale_with_junior` | all tried | under 0.1 s | under 0.1 s | 0: this copy has no scheduled sale |
+
+The two that failed did so in every state tried, even one with nothing to find: they listed the
+parcels of every document in the index to look up a few. They now start from the state's few
+matching names and read only those documents. The old SQL, given only Florida's records, returns
+the same rows in the same order; so do 400 sets of made-up records with parcels, owners and
+releases, which Florida's mortgages here lack (none is tied to a parcel). `tax_lien_vs_value`
+added its amounts in no fixed order, so the last digits of a sum, and with them the order of
+rows, changed between runs: the sum is now rounded to the cent.
+
 Before the uncapped all-words candidates and `word_edits`, one-typo name recall at this size was
 0.68 (a typo in a surname held by 100,000 names fell outside the capped lists), and fetching
 every record of all 500 scored names put the median at 3.4 s; records are now fetched one score
@@ -674,6 +750,9 @@ what the record says. `--limit` applies per rule. A rule whose owner parameter i
 many years make a mortgage dormant; how far above the town ratio counts as over-assessed) is
 not run and is listed under `skipped` as "parameter not set". Creditor roles and government
 names are never tagged, and restricted debt kinds never come back.
+
+A rule shows its first rows (25, or `--limit`), newest first. When it has more, `cut` in the
+answer names the rule and the text output says "cut: the first 25 are shown".
 
 `--show <ref>` and `--parcel <id>` carry `categories`: each category the record's own
 documents, cases, list entries and matcher rows (and, for a party, the parcels it owns) fall
