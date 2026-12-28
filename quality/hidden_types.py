@@ -46,8 +46,17 @@ FIXTURES = ROOT / "tests" / "fixtures" / "adapters"
 # LIEN/JUDGMENT/RECONVEYANCE/SATISFACTION always count. "RELEASE" counts only with a lien object
 # next to it, so a non-lien release such as the NY DOT "Release of Maintenance Jurisdiction" (a
 # road record, not a lien release) is not falsely flagged -- the "never guess" rule in reverse.
+EXCLUDE = re.compile(
+    r"\b(WAIVER|SUBORDINAT\w*|GUARANT\w*|AGREEMENT|INFORMATION|RIGHTS|CHATTEL|WATER|"
+    r"ASSIGNMENT|AMEND\w*)\b"
+)
 STRONG = re.compile(r"\b(LIEN|JUDGMENT|JUDGEMENT|RECONVEYANCE|SATISFACTION)\b")
-RELEASE = re.compile(r"\bRELEASE\b")
+LIEN_WORD = re.compile(r"\b(LIEN|JUDGMENT|JUDGEMENT)\b")
+# The release/satisfaction of a lien. RECONVEYANCE and SATISFACTION are inherently lien payoffs;
+# RELEASE/DISCHARGE/CANCELLATION/TERMINATION/REVOCATION count only beside a lien object, so the
+# NY DOT "Release of Maintenance Jurisdiction" (a road record) stays "unclear".
+INHERENT_RELEASE = re.compile(r"\b(RECONVEYANCE|SATISFACTION)\b")
+RELEASE_TERMS = re.compile(r"\b(RELEASE|DISCHARGE|CANCELLATION|TERMINATION|REVOCATION)\b")
 LIEN_OBJECT = re.compile(
     r"\b(LIEN|MORTGAGE|DEED|TRUST|TAX|MECHANIC|HOA|UCC|SECURITY|ENCUMBRANCE|JUDGMENT)\b"
 )
@@ -56,6 +65,26 @@ LIEN_OBJECT = re.compile(
 DEED_LIKE = re.compile(r"\b(DEED|MORTGAGE|CONVEYANCE)\b")
 
 OTHER = "OTHER"
+
+
+def verdict(name: str) -> str:
+    """What a label's words say it is: ``lien``, ``release`` (the release of a lien), ``deed``,
+    or ``unclear``. ``lien`` and ``release`` are the misses a lien/judgment search makes.
+
+    EXCLUDE wins first: words that look lien-ish but are not a real-property lien/judgment/
+    release (a WAIVER/SUBORDINATION/GUARANTY is not a lien; CHATTEL is personal property; WATER
+    is a water right; an ASSIGNMENT/AMENDMENT is a transfer/modification) stay ``unclear`` for a
+    human, never flagged -- the "never guess" rule in reverse."""
+    v = " ".join((name or "").upper().split())
+    if EXCLUDE.search(v):
+        return "unclear"
+    if INHERENT_RELEASE.search(v) or (RELEASE_TERMS.search(v) and LIEN_OBJECT.search(v)):
+        return "release"
+    if LIEN_WORD.search(v):
+        return "lien"
+    if DEED_LIKE.search(v):
+        return "deed"
+    return "unclear"
 
 
 @dataclass(frozen=True)
@@ -88,10 +117,10 @@ class OtherCode:
 
 
 def name_says(raw_value: str) -> str:
-    v = raw_value.upper()
-    if STRONG.search(v) or (RELEASE.search(v) and LIEN_OBJECT.search(v)):
+    vr = verdict(raw_value)
+    if vr in ("lien", "release"):
         return "misfiled"
-    if DEED_LIKE.search(v):
+    if vr == "deed":
         return "deed-like"
     return "unclear"
 
@@ -169,6 +198,72 @@ def misfiled(codes: Iterable[OtherCode]) -> list[OtherCode]:
     return [c for c in codes if c.name_says == "misfiled"]
 
 
+@dataclass(frozen=True)
+class CodeEntry:
+    """One row of a config's ``codes:`` table: the county's code, its printed name, and the
+    canonical doc_type the config assigns it."""
+
+    source_id: str
+    code: str
+    name: str
+    doc_type: str
+
+    @property
+    def says(self) -> str:
+        return verdict(self.name)
+
+    def as_row(self) -> dict[str, object]:
+        return {
+            "source_id": self.source_id,
+            "code": self.code,
+            "name": self.name,
+            "doc_type": self.doc_type,
+            "says": self.says,
+        }
+
+
+def load_code_tables(config_dir: Path | None = None) -> list[CodeEntry]:
+    """Every (source_id, code, name, doc_type) declared in a config's ``codes:`` table
+    (CODE -> {name, doc_type, ...}) -- the compiled-index family's own mapping. This reads the
+    config, not documents: it covers every such county with no download."""
+    base = config_dir or CONFIG_DIR
+    out: list[CodeEntry] = []
+    for path in sorted(base.rglob("*.yaml")):
+        try:
+            data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        except yaml.YAMLError:
+            continue
+        if not isinstance(data, dict):
+            continue
+        codes = data.get("codes")
+        if not isinstance(codes, dict):
+            continue
+        sid = str(data.get("source_id") or path.stem)
+        for code, meta in codes.items():
+            if not isinstance(meta, Mapping) or "doc_type" not in meta:
+                continue
+            name = str(meta.get("name") or code)
+            out.append(CodeEntry(sid, str(code), name, str(meta["doc_type"])))
+    return out
+
+
+def audit_code_tables(entries: Iterable[CodeEntry]) -> list[CodeEntry]:
+    """Codes a config files under OTHER whose name says lien/judgment/release/deed -- the config's
+    own declared mapping misses them. Clear ``lien``/``release`` first, then ``deed``; the
+    ``unclear`` lien-ish labels (waivers, subordinations, assignments, ...) are left out for a
+    human to decide."""
+    bad = [e for e in entries if e.doc_type == OTHER and e.says in ("lien", "release", "deed")]
+    rank = {"lien": 0, "release": 1, "deed": 2}
+    bad.sort(key=lambda e: (rank.get(e.says, 9), e.source_id, e.name))
+    return bad
+
+
+def clear_misses(entries: Iterable[CodeEntry]) -> list[CodeEntry]:
+    """Only the unambiguous misses (a lien/judgment, or the release of one) -- what the build
+    guard fails on."""
+    return [e for e in audit_code_tables(entries) if e.says in ("lien", "release")]
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="List recorded-document labels hidden in OTHER.")
     ap.add_argument(
@@ -180,30 +275,53 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--json", action="store_true", help="print rows as JSON")
     args = ap.parse_args(argv)
 
-    specs = load_specs()
-    codes = recount_fixtures(specs)
-    shown = codes[: args.limit]
+    # Primary source: the code tables each config declares (covers every such county, no
+    # download). Secondary: the field/map/default family recounted over stored samples.
+    entries = load_code_tables()
+    flagged = audit_code_tables(entries)
+    clear = clear_misses(entries)
+    fx_bad = misfiled(recount_fixtures(load_specs()))
+
+    code_counties = {e.source_id for e in entries}
+    flagged_counties = {e.source_id for e in flagged}
 
     if args.json:
-        print(json.dumps([c.as_row() for c in shown], indent=2))
+        print(
+            json.dumps(
+                {
+                    "code_table_counties": len(code_counties),
+                    "flagged_counties": len(flagged_counties),
+                    "clear_misses": len(clear),
+                    "flagged": [e.as_row() for e in flagged[: args.limit]],
+                    "fixture_misfiled": [c.as_row() for c in fx_bad],
+                },
+                indent=2,
+            )
+        )
     else:
         print(
-            f"{len(specs)} configs with a field/map/default doc_type; "
-            f"{len({c.source_id for c in codes})} have OTHER labels in their sample."
+            f"code tables: {len(code_counties)} counties; {len(flagged)} OTHER codes read as "
+            f"lien/release/deed across {len(flagged_counties)} counties "
+            f"({len(clear)} clear lien/release)."
         )
-        print(f"{'count':>6}  {'name_says':<10}  source_id / raw_value")
-        for c in shown:
-            print(f"{c.count:>6}  {c.name_says:<10}  {c.source_id}  |  {c.raw_value}")
+        print(f"{'says':<8}  source_id  |  code  ->  name")
+        for e in flagged[: args.limit]:
+            print(f"{e.says:<8}  {e.source_id}  |  {e.code}  ->  {e.name}")
+        if fx_bad:
+            print("\nsampled field/map/default labels in OTHER that say lien/judgment/release:")
+            for c in fx_bad:
+                print(f"  {c.source_id}: {c.raw_value!r} ({c.count})")
 
-    bad = misfiled(codes)
-    if bad:
-        print(f"\n{len(bad)} label(s) say lien/judgment/release but sit in OTHER:", file=sys.stderr)
-        for c in bad:
-            print(f"  {c.source_id}: {c.raw_value!r} ({c.count})", file=sys.stderr)
+    if clear or fx_bad:
+        print(
+            f"\n{len(clear)} code(s) + {len(fx_bad)} sampled label(s) say "
+            f"lien/judgment/release but sit in OTHER.",
+            file=sys.stderr,
+        )
         if args.check:
             return 1
     elif args.check:
-        print("OK: no lien/judgment/release label is hidden in OTHER.")
+        print("OK: no clear lien/judgment/release is hidden in OTHER.")
     return 0
 
 

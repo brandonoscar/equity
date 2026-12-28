@@ -6,13 +6,18 @@ from quality.hidden_types import (
     DEED_LIKE,
     OTHER,
     STRONG,
+    CodeEntry,
     Spec,
+    audit_code_tables,
     classify,
+    clear_misses,
+    load_code_tables,
     load_specs,
     misfiled,
     name_says,
     recount,
     recount_fixtures,
+    verdict,
 )
 
 # A synthetic county: it maps DEED and MORTGAGE, everything else falls to OTHER.
@@ -111,3 +116,69 @@ def test_real_configs_load_and_recount_over_stored_samples() -> None:
     for c in codes[:200]:
         assert classify(c.raw_value, specs[c.source_id]) == OTHER
         assert c.count >= 1
+
+
+# --- the code-table verdict and audit -----------------------------------------------------
+
+
+def test_verdict_classes() -> None:
+    assert verdict("MECHANICS LIEN") == "lien"
+    assert verdict("NOTICE OF JUDGMENT LIEN") == "lien"
+    assert verdict("STATE TAX LIEN") == "lien"
+    assert verdict("RELEASE OF LIEN") == "release"
+    assert verdict("CERTIFICATE OF SATISFACTION") == "release"
+    assert verdict("DEED OF RECONVEYANCE") == "release"
+    assert verdict("DISCHARGE OF MORTGAGE") == "release"
+    assert verdict("WARRANTY DEED") == "deed"
+    assert verdict("DECLARATION OF HOMESTEAD") == "unclear"
+
+
+def test_verdict_excludes_non_real_property_liens() -> None:
+    """The "never guess" rule in reverse: lien-ish words that are not a real-property lien stay
+    unclear, so they are proposed for review, never auto-flagged."""
+    for name in (
+        "LIEN WAIVER",
+        "WAIVER OF LIEN",
+        "SUBORDINATION OF LIEN",
+        "LIEN GUARANTY",
+        "LIEN AGREEMENT",
+        "JUDGMENT INFORMATION STATEMENT",
+        "SUBORDINATION OF LIEN RIGHTS",
+        "RELEASE OF CHATTEL MORTGAGE",
+        "PARTIAL RECONVEYANCE OF WATER",
+        "ASSIGNMENT OF MORTGAGE",
+        "AMENDMENT TO JUDGMENT",
+    ):
+        assert verdict(name) == "unclear", name
+
+
+def test_non_lien_release_still_unclear() -> None:
+    assert verdict("RELEASE OF MAINTENANCE JURISDICTION") == "unclear"
+
+
+def test_audit_flags_other_codes_whose_name_is_a_lien() -> None:
+    entries = [
+        CodeEntry("zz.county.recorder_index", "L", "MECHANICS LIEN", OTHER),
+        CodeEntry("zz.county.recorder_index", "RL", "RELEASE OF LIEN", OTHER),
+        CodeEntry("zz.county.recorder_index", "LW", "LIEN WAIVER", OTHER),  # excluded
+        CodeEntry("zz.county.recorder_index", "M", "MORTGAGE", "MORTGAGE"),  # mapped, fine
+        CodeEntry("zz.county.recorder_index", "WD", "WARRANTY DEED", OTHER),  # deed, not clear
+    ]
+    flagged = {e.code for e in audit_code_tables(entries)}
+    assert flagged == {"L", "RL", "WD"}  # lien, release, deed -- not the waiver, not the mapped
+    clear = {e.code for e in clear_misses(entries)}
+    assert clear == {"L", "RL"}  # the build guard fails only on the clear lien/release
+
+
+def test_real_code_tables_cover_100_plus_counties() -> None:
+    """The code-table family covers well over the 100-county bar, read from config with no
+    download, and finds clear lien/release labels sitting in OTHER."""
+    entries = load_code_tables()
+    counties = {e.source_id for e in entries}
+    assert len(counties) >= 100, f"only {len(counties)} code-table counties"
+    clear = clear_misses(entries)
+    assert clear, "expected some clear lien/release labels hidden in OTHER"
+    # Every clear miss really is filed OTHER and really reads as a lien or release.
+    for e in clear[:300]:
+        assert e.doc_type == OTHER
+        assert e.says in ("lien", "release")

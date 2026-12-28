@@ -47,39 +47,57 @@ map, else `default`. The name test keys on **whole words**, never a short code:
   deliberately park blank master forms in OTHER (`MASTER FORM DEED OF TRUST`).
 - a bare short code (`NA`, `C/S`, `TU`, `PMP`) → **unclear**: never guessed from the code alone.
 
-## Measured so far (stored samples, no download)
+## Measured (two sources, no download)
 
-From the in-repo adapter fixtures, over the config-driven `doc_type: {field, map, default}`
-family (`src/equity/adapters/liens.py`):
+**1. Code tables (`codes: {CODE: {name, doc_type}}`, the compiled-index family).** Each config
+declares every code, its printed name and the canonical type it assigns, so the audit reads the
+config's *own* mapping and needs no documents:
 
-- 92 configs use that form; 23 have at least one OTHER label in their sample.
-- The largest OTHER labels are short, local codes (`NA`, `C/S`, `CLOSED`, `TU`, `PMP`, …) —
-  rightly `unclear`, not misfiled.
-- After narrowing the release rule, **no** sampled label whose name says lien/judgment/release
-  sits in OTHER; `--check` passes. The planted case is what proves the guard still bites on
-  real drift.
+- **288 counties** carry a code table — well past the ≥100-county bar.
+- 33,703 codes are filed as `OTHER`. Of those, **1,916 across 227 counties read as a clear lien
+  or release** whose name a lien/judgment search misses (986 `lien`, 930 `release`); another
+  2,205 read as `deed`.
+- The remaining ~29,600 OTHER codes are `unclear` and left alone: short code tokens
+  (`TAXLIEN`, `LIENST`), and lien-ish-but-not-a-lien labels (`LIEN WAIVER`, `SUBORDINATION OF
+  LIEN`, `AMENDMENT TO JUDGMENT`, `RELEASE OF CHATTEL MORTGAGE`) that the EXCLUDE rule holds
+  back for human review — never auto-flagged.
 
-These counts are **sample-scale** (the fixtures are small `limit-N` pulls), not the full lake.
+Top counties by clear misses: `or.umatilla` (205), `tx.fayette` (96), `or.tillamook` (92),
+`or.benton` (70), `wa.kitsap` (45), `oh.crawford` (40), `or.lincoln` (38), `ne.hamilton` (26).
 
-## Not yet measured / next steps (in this PR)
+**2. Field/map/default family (`src/equity/adapters/liens.py`), over stored fixtures.** 92
+configs; 23 have OTHER labels in their sample, all short local codes — after narrowing the
+release rule, none read as a clear lien/judgment/release (the planted case is what proves the
+guard still bites). Sample-scale, not the full lake.
 
-1. **Compiled-index family (`compiled_idx`, ~284 counties with fixtures).** It maps labels
-   through a shared lexicon (`equity.adapters.compiled_idx_scaffold.map_type` /
-   `pooled`), not a per-config map, so its OTHER bucket needs that path wired into
-   `recount`. This is how coverage reaches the **≥100 counties** bar.
-2. **A bounded lake sample** for real document counts (kept under 5 GB, per the session rules),
-   to turn sample-scale counts into "how many documents each change would move".
-3. **`tests/formats/`** — hand-written tests for the ten most-used reader kinds: for one saved
-   sample each, assert the fields, who owes, who is owed, the dates, amounts and parcel.
-   Swapping the two sides must fail the test.
-4. **Proposed code changes** — a list of (config, label, canonical type, documents moved) for
-   Brandon's review. Empty so far: the sampled field/map/default counties had no genuine
-   misfiled label. `config/doc_types.yaml` and every adapter config stay unchanged until he
-   says yes.
+## Proposed label fixes (for review — change nothing yet)
+
+The 1,916 clear misses are candidates to re-map out of OTHER: a `lien` code to the right lien
+type (`JUDGMENT_LIEN`, `TAX_LIEN_FEDERAL`, `MECHANICS_LIEN`, `STATUTORY_LIEN`, …, by its name)
+and a `release` code to `RELEASE`. The exact subtype is a human call — the audit never guesses
+it. Regenerate the full, reproducible list (grouped, largest first) with:
+
+```bash
+uv run python -m quality.hidden_types --json          # every flagged code with its verdict
+uv run python -m quality.hidden_types --limit 60      # readable, clear liens/releases first
+```
+
+Caveats for the reviewer: a few carry `UCC`/chattel wording (personal property, not real
+property) and should stay OTHER; `(R)`/fee annotations are noise in the label. **Document
+counts** (how many records each change moves) still need a bounded lake sample (≤5 GB) and are
+not in this pass. `config/doc_types.yaml` and every adapter config stay unchanged until Brandon
+says yes.
+
+## Still to do (in this PR)
+
+- **`tests/formats/`** — hand-written tests for the ten most-used reader kinds: for one saved
+  sample each, assert the fields, who owes, who is owed, the dates, amounts and parcel.
+  Swapping the two sides must fail the test.
+- A bounded lake sample for the per-code document counts.
 
 ## Running it
 
 ```bash
-uv run python -m quality.hidden_types --limit 40     # list OTHER labels, largest first
-uv run python -m quality.hidden_types --check        # non-zero if lien/judgment/release in OTHER
+uv run python -m quality.hidden_types --limit 60     # OTHER codes read as lien/release/deed
+uv run python -m quality.hidden_types --check        # non-zero if a clear lien/release is in OTHER
 ```
