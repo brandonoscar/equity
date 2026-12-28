@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (3573). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (3574). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -16,7 +16,7 @@ Cost model as the source rows state it: free (3573). Adapters never log in or pa
 | AL | 67 | 31 | 56 | 1 | parcels (28), recorder (2), sales (16), tax (9), liens (1) | tax (1) |
 | AR | 75 | 3 | 8 | 3 | parcels (2), tax (5), liens (1) | parcels (1), tax (1), other (1) |
 | AZ | 15 | 15 | 41 | 0 | parcels (15), recorder (2), sales (3), court (3), tax (7), liens (1), other (10) | — |
-| CA | 58 | 44 | 118 | 13 | parcels (30), recorder (14), sales (1), court (5), tax (25), liens (2), other (41) | parcels (3), tax (3), other (7) |
+| CA | 58 | 44 | 119 | 13 | parcels (30), recorder (14), sales (1), court (5), tax (26), liens (2), other (41) | parcels (3), tax (3), other (7) |
 | CO | 64 | 34 | 60 | 14 | parcels (13), recorder (7), sales (10), court (2), tax (16), other (12) | parcels (1), sales (1), tax (1), liens (1), business (1), other (9) |
 | CT | 8 | 1 | 1 | 10 | tax (1) | parcels (1), sales (1), liens (1), business (1), other (6) |
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
@@ -359,6 +359,7 @@ Cost model as the source rows state it: free (3573). Adapters never log in or pa
 | Solano County | 06095 | Parcels / owners | `ca.solano.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Sonoma County | 06097 | Parcels / owners | `ca.sonoma.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Sonoma County | 06097 | Tax | `ca.sonoma.defaulted_tax` | api | free | every 24 h, listing |  |  |  |  |  |
+| Stanislaus County | 06099 | Tax | `ca.stanislaus.tax_defaulted_sale_list` | bulk | free | every 168 h, append |  |  |  |  |  |
 | Stanislaus County | 06099 | Other | `ca.stanislaus.excess_proceeds` | bulk | free | every 168 h, append |  |  |  |  |  |
 | Sutter County | 06101 | Parcels / owners | `ca.sutter.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Trinity County | 06105 | Parcels / owners | `ca.trinity.parcels` | arcgis | free | by hand |  |  |  |  |  |

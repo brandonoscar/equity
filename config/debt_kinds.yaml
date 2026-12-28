@@ -1306,6 +1306,7 @@ sources:
   ca.imperial.impending_power_to_sell: tax_delinquency
   ca.imperial.tax_default_list: tax_delinquency
   ca.colusa.tax_default_list: tax_delinquency
+  ca.stanislaus.tax_defaulted_sale_list: tax_delinquency
   ca.colusa.impending_power_to_sell: tax_delinquency
   ca.lassen.impending_power_to_sell: tax_delinquency
   ca.san_diego.impending_power_to_sell: tax_delinquency
