@@ -288,6 +288,16 @@ def test_eagleweb_reads_a_one_document_day_written_in_words() -> None:
     assert ew.parse_total("<p>Search</p>") is None
 
 
+def test_eagleweb_keeps_a_document_id_with_hyphens_whole() -> None:
+    # Benton WA's back-converted documents; cut at the hyphen, every one asked for the same page.
+    page = "".join(
+        f"<td><strong>Deed<br/>\n{n}</strong></td>"
+        f"<td><a href='../eagleweb/viewDoc.jsp?node=DOCC-HistConv-{n}'>x</a></td>"
+        for n in (1001, 1002)
+    )
+    assert [r["node"] for r in ew.parse_rows(page)] == ["DOCC-HistConv-1001", "DOCC-HistConv-1002"]
+
+
 def test_eagleweb_reads_the_price_the_date_and_the_parcels_a_county_prints() -> None:
     def field(label: str, value: str) -> str:
         return (f'<span class="fieldLabel" style="x">{label}</span><span class="field" style="x">'

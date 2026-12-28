@@ -645,3 +645,28 @@ def test_buffalo_last_sale_fixture_reads_the_previous_owner_as_seller() -> None:
     assert {r["role"] for t, r in out if t == "instrument_party"} == {"grantor", "grantee"}
     lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
     assert len(lots) == 15 and all(p.startswith("36029-140200") for p in lots)
+
+
+def test_cass_nd_sales_name_both_sides() -> None:
+    by_id = {a.source_id: a for a in all_deed_adapters()}
+    cls = by_id["nd.cass.property_sales"]
+    (path,) = (FIXTURES / cls.source_id).glob("*.json")
+    out = _facts(cls, json.loads(path.read_text(encoding="utf-8"))["rows"])
+    deeds = [r for t, r in out if t == "instrument"]
+    assert deeds and all(d["recorded_on"] for d in deeds)
+    assert {r["role"] for t, r in out if t == "instrument_party"} == {"grantor", "grantee"}
+    assert all(r["parcel_uid"].startswith("38017-") for t, r in out if t == "instrument_parcel")
+    kinds = cls.config["doc_type"]["map"]
+    assert kinds["PRD"] == kinds["SHFD"] == "DEED" and not {"CD", "TODD", "COD"} & set(kinds)
+
+
+def test_lincoln_sd_sales_name_both_sides() -> None:
+    by_id = {a.source_id: a for a in all_deed_adapters()}
+    for sid, seller_buyer in (("sd.lincoln.property_sales", 6),):
+        (path,) = (FIXTURES / sid).glob("*.json")
+        out = _facts(by_id[sid], json.loads(path.read_text(encoding="utf-8"))["rows"])
+        deeds = [r for t, r in out if t == "instrument"]
+        assert len(deeds) == 3 and {d["doc_type"] for d in deeds} == {"DEED"}
+        assert sum(t == "instrument_party" for t, _ in out) == seller_buyer
+        fips = by_id[sid].config["county_fips"]
+        assert all(r["parcel_uid"].startswith(fips) for t, r in out if t == "instrument_parcel")
