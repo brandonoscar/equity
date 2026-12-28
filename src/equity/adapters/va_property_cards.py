@@ -66,6 +66,8 @@ def cards(page: str) -> list[dict[str, str]]:
         return []
     heads = tuple(_text(h) for h in re.findall(r"(?is)<th\b[^>]*>(.*?)</th>", page))
     if heads != HEAD:
+        if (card := single_card(page)) is not None:
+            return [card]
         raise PropertyCardError(f"not the card list: {heads}")
     out = []
     for row in re.findall(r"(?is)<tr\b[^>]*>(.*?)</tr>", page):
@@ -75,6 +77,16 @@ def cards(page: str) -> list[dict[str, str]]:
     if not out:
         raise PropertyCardError("a card list without cards")
     return out
+
+
+def single_card(page: str) -> dict[str, str] | None:
+    """The card itself: the site opens it, without a list, when the search finds only one."""
+    found = {k: re.search(rf'(?is)<span id="{k}"[^>]*>(.*?)</span>', page)
+             for k in ("lblName", "lblAddress", "lblMapNum")}  # fmt: skip
+    name, street, number = (_text(m.group(1)) if m else "" for m in found.values())
+    if not (name and number):
+        return None
+    return dict(zip(FIELDS, (name, street, number, "1"), strict=True))
 
 
 def page_number(page: str) -> int:

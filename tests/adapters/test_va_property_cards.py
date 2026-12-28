@@ -177,3 +177,15 @@ def test_without_cards_the_newest_ticket_names_the_owner() -> None:
     rows = list(adapter.normalize(got))
     assert [r.row["parcel_uid"] for r in rows if r.table == "owner_snapshot"] == ["51181-15-8G"]
     assert [r.row["raw_name"] for r in rows if r.table == "party"] == ["TESTOWNER NEW"]
+
+
+def test_a_search_with_one_match_opens_the_card_without_a_list() -> None:
+    card = (
+        '<span id="lblAddress" class="x">12 TEST ST</span><span id="lblName" class="x">'
+        'TESTOWNER, ONE   </span><span id="lblMapNum" class="x">BB000001    A  </span>'
+    )
+    assert cards(card) == [
+        {"Name": "TESTOWNER, ONE", "Property Address": "12 TEST ST", "Map ID": "BB000001 A",
+         "Seq": "1"}]  # fmt: skip
+    with pytest.raises(PropertyCardError):
+        cards('<span id="lblName"></span><span id="lblMapNum"></span>')
