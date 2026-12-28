@@ -673,7 +673,8 @@ def _annotate(
     staff = {(str(s), "business:" + str(b)): int(n) for s, b, n in officers}
     addr_ids = [a for a in addr.values() if a]
     lines = {r["address_id"]: _addr_text(r) for r in _rows(
-        con, f"SELECT * FROM addresses WHERE address_id IN {_in(addr_ids)}", [])  # noqa: S608
+        con, f"SELECT * FROM addresses WHERE {by_key(con, 'addresses', 'address_id', addr_ids)}",  # noqa: S608
+        [])
     } if addr_ids else {}  # fmt: skip
     for h in hits:
         mine_owned = {str(r[2]) for r in owned if (r[0], r[1]) == (h.source_id, h.party_id)}
@@ -1132,35 +1133,45 @@ def show_business(con: duckdb.DuckDBPyConnection, ref: str) -> dict[str, Any] | 
     agents and members, and what each of them owns or owes in the catalog."""
     source_id, _, rest = ref.partition(":")
     sos_id = rest.removeprefix("business:")
-    head = _rows(con, "SELECT * FROM businesses WHERE source_id = ? AND sos_id = ? LIMIT 1",
-                 [source_id, sos_id])  # fmt: skip
+    same_id = by_key(con, "businesses", "sos_id", [sos_id])
+    head = _rows(con, f"SELECT * FROM businesses WHERE source_id = ? AND {same_id} LIMIT 1",  # noqa: S608
+                 [source_id])  # fmt: skip
     if not head:
         return None
+    # each big table by its own keys, then joined: a join alone reads all of names or owners
+    at = by_key(con, "business_roles", "sos_id", [sos_id], "r")
+    held = {str(r[0]) for r in con.execute(
+        f"SELECT DISTINCT party_id FROM business_roles r WHERE source_id = ? AND {at}",  # noqa: S608
+        [source_id]).fetchall() if r[0] is not None}  # fmt: skip
     people = _rows(con, f"""
         SELECT r.role, r.title, {_role_to(con)}, n.source_id || ':' || n.party_id AS ref,
                n.raw_name, n.party_kind, n.name_key
         FROM business_roles r JOIN names n
           ON n.source_id = r.source_id AND n.party_id = r.party_id
-        WHERE r.source_id = ? AND r.sos_id = ?
-        ORDER BY r.role, n.raw_name
-    """, [source_id, sos_id])  # noqa: S608  # fmt: skip
+        WHERE r.source_id = ? AND {at} AND {by_key(con, "names", "party_id", held, "n")}
+        ORDER BY r.role, n.raw_name, ref
+    """, [source_id])  # noqa: S608  # fmt: skip
     keys = {p["name_key"] for p in people if p["name_key"]}
+    who = {str(r[0]) for r in con.execute(
+        f"SELECT DISTINCT party_id FROM names WHERE name_key IN {_in(keys)}"  # noqa: S608
+    ).fetchall()} if keys else set()  # fmt: skip
+    mine = f"AND o.party_id IN {_in(who)}" if len(who) <= MAX_CANDIDATES else ""
     owners = _rows(con, f"""
         SELECT n.name_key, count(DISTINCT o.parcel_uid) AS parcels
         FROM names n JOIN owners o USING (source_id, party_id)
-        WHERE n.name_key IN {_in(keys)} GROUP BY n.name_key
+        WHERE n.name_key IN {_in(keys)} {mine} GROUP BY n.name_key
     """, []) if keys else []  # noqa: S608  # fmt: skip
     owned = {r["name_key"]: int(r["parcels"]) for r in owners}
     for p in people:
         p["parcels_under_same_name"] = owned.get(p.pop("name_key"), 0)
     # Every other name filed under this id, in any registry source (former and assumed names
     # from ny.sos.name_history; the active name from ny.sos.business).
-    aka = _rows(con, """
+    aka = _rows(con, f"""
         SELECT source_id, name, status, formed_on FROM businesses
-        WHERE sos_id = ? AND NOT (source_id = ? AND name = ?)
+        WHERE {same_id} AND NOT (source_id = ? AND name = ?)
           AND split_part(source_id, '.', 1) = split_part(?, '.', 1)
-        ORDER BY formed_on NULLS LAST, name
-    """, [sos_id, source_id, head[0]["name"], source_id])  # fmt: skip
+        ORDER BY formed_on NULLS LAST, name, source_id, status
+    """, [source_id, head[0]["name"], source_id])  # noqa: S608  # fmt: skip
     from equity.opportunities import entity_categories
 
     return {"ref": ref, **head[0], "aka": aka, "people": people,
@@ -1408,7 +1419,8 @@ def _parcel_records(con: duckdb.DuckDBPyConnection, parcel: str) -> list[dict[st
         return []
     aids = {r["situs_address_id"] for r in rows if r["situs_address_id"]}
     addr = {r["address_id"]: r for r in _rows(con, f"""
-        SELECT address_id, line1, city, zip5 FROM addresses WHERE address_id IN {_in(aids)}
+        SELECT address_id, line1, city, zip5 FROM addresses
+        WHERE {by_key(con, 'addresses', 'address_id', aids)}
     """, [])} if aids else {}  # noqa: S608  # fmt: skip
     uids = {r["parcel_uid"] for r in rows}
     vals = {(r["source_id"], r["parcel_uid"]): r for r in _rows(con, f"""
@@ -1770,7 +1782,11 @@ def judgments(
                  parcel_value DESC NULLS LAST, judgment_ref""", params)  # noqa: S608  # fmt: skip
     cols = [d[0] for d in cur.description]
     out: list[dict[str, Any]] = []
-    while len(out) < limit and (rows := cur.fetchmany(500)):
+    # a batch is graded whole, and each needs its parcels' owners: little more than is shown,
+    # then more at a time when a filter leaves few of them
+    size = max(limit, 25)
+    while len(out) < limit and (rows := cur.fetchmany(size)):
+        size = min(size * 4, 500)
         batch = add_clock([r for r in (dict(zip(cols, row, strict=True)) for row in rows)
                            if not suppressed(r["debtor_name"], keys)], as_of)  # fmt: skip
         batch = [r for r in batch if not hide_expired or (r.get("enforce_days_left") or 0) >= 0]
@@ -2064,7 +2080,7 @@ def addresses_by_id(con: duckdb.DuckDBPyConnection, ids: Iterable[str | None]
     if not keys:
         return {}
     cols = "address_id, line1, city, state, zip5, street_norm(line1) AS street"
-    sql = f"SELECT {cols} FROM addresses WHERE address_id IN {_in(keys)}"  # noqa: S608
+    sql = f"SELECT {cols} FROM addresses WHERE {by_key(con, 'addresses', 'address_id', keys)}"  # noqa: S608
     rows = _rows(con, sql, [])
     return {r["address_id"]: r for r in rows}
 

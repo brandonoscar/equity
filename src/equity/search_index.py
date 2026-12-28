@@ -1772,6 +1772,7 @@ LOCATED: tuple[tuple[str, str], ...] = (
     ("business_roles", "sos_id"),
     ("businesses", "sos_id"),
     ("addresses", "street_key"),
+    ("addresses", "address_id"),  # sorted by it, but random ids: 50 of them read half the table
 )
 # An address kept as one unsplit line is found by the start of the line: a locator by its first
 # two words, over those rows only (equity.search.address_search).

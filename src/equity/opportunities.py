@@ -31,6 +31,7 @@ from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
 from fnmatch import fnmatchcase
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -121,9 +122,19 @@ class Config:
         return [c.id for c in self.categories]
 
 
+@lru_cache(maxsize=8)
+def _yaml(path: Path, _changed: int) -> dict[str, Any]:
+    """A config file, read again only when it changed (every --show reads two of them)."""
+    return dict(yaml.safe_load(path.read_text()) or {})
+
+
+def _read(path: Path) -> dict[str, Any]:
+    return _yaml(path, path.stat().st_mtime_ns)
+
+
 def load(path: Path | None = None) -> Config:
     p = path or CONFIG
-    data = yaml.safe_load(p.read_text()) or {}
+    data = _read(p)
     cats = []
     for c in data.get("categories") or []:
         sels = tuple(Selector(str(s["rule"]), str(s["kind"]), s) for s in c.get("selectors") or [])
@@ -137,7 +148,7 @@ def debt_kinds_map() -> dict[str, str]:
     """source_id -> debt kind (config/debt_kinds.yaml; EQUITY_DEBT_KINDS overrides the path,
     as for restricted kinds)."""
     p = Path(os.environ.get("EQUITY_DEBT_KINDS") or CONFIG_DIR / "debt_kinds.yaml")
-    data = yaml.safe_load(p.read_text()) or {}
+    data = _read(p)
     return {str(k): str(v) for k, v in (data.get("sources") or {}).items()}
 
 
@@ -275,7 +286,8 @@ class Ctx:
 class Part:
     """One SELECT (ROW_COLS) of a selector. When its rows are dated by a record it starts from,
     base says which: ("instruments" or "cases", the condition on them), or ("parcels", a SELECT
-    of the parcel_uid, base_source, on_date, amount and detail its rows are built from)."""
+    of the parcel_uid, base_source, on_date, amount and detail its rows are built from). The
+    people or registered businesses of a list: ("listed" or "businesses", its sources)."""
 
     sql: str
     base: tuple[str, str] | None = None
@@ -440,16 +452,10 @@ def build_parts(sel: Selector, ctx: Ctx) -> list[Part] | None:
             {home}
             LEFT JOIN owners o ON o.source_id = n.source_id AND o.party_id = n.party_id
               AND o.source_id IN {own}
-            WHERE n.source_id IN {own} AND n.name_flag IS DISTINCT FROM 'government'
-              AND NOT EXISTS (SELECT 1 FROM instrument_parties ip
-                              WHERE ip.source_id = n.source_id AND ip.party_id = n.party_id
-                                AND ip.source_id IN {own})
-              AND NOT EXISTS (SELECT 1 FROM case_parties cp
-                              WHERE cp.source_id = n.source_id AND cp.party_id = n.party_id
-                                AND cp.source_id IN {own})
+            WHERE {_unlinked(own)}
         """  # noqa: S608
         return [_inst_rows("TRUE", ids, excl, ctx), _case_rows("TRUE", ids, excl, ctx),
-                Part(listed), Part(biz)]  # fmt: skip
+                Part(listed, ("listed", own)), Part(biz, ("businesses", own))]  # fmt: skip
     if k == "doc_type":
         where = f"i.doc_type IN {_lit(str(t) for t in sel.get('doc_types') or [])}"
         return [_inst_rows(where, None, excl, ctx, bool(sel.get("open_only")))]
@@ -732,111 +738,186 @@ def _newest_first(r: Row) -> tuple[Any, ...]:
             *((v[c] is None, "" if v[c] is None else v[c]) for c in ORDER))  # fmt: skip
 
 
-PAGES = (12, 120)  # records read first, per row asked for; then the whole tables
-_DAY = {
-    "instruments": ("SELECT i.source_id, i.instrument_uid AS uid, i.recorded_on AS day "
+PAGES = (12, 120)  # records read first, per row asked for; then all of them
+LITERALS = 5_000  # more keys than this: join a table of them, not a list in the SQL
+# kind of Part.base: its key, the table naming its parties, and its records with their dates
+_BASE = {
+    "instruments": ("instrument_uid", "instrument_parties",
+                    "SELECT i.source_id, i.instrument_uid AS uid, i.recorded_on AS day "
                     "FROM instruments i WHERE "),
-    "cases": ("SELECT c.source_id, c.case_uid AS uid, coalesce((SELECT max(j.entered_on) "
-              "FROM judgments j WHERE j.source_id = c.source_id AND j.case_uid = c.case_uid), "
-              "c.filed_on) AS day FROM cases c WHERE "),
+    "cases": ("case_uid", "case_parties",
+              "SELECT c.source_id, c.case_uid AS uid, coalesce(j.day, c.filed_on) AS day "
+              "FROM cases c LEFT JOIN (SELECT source_id, case_uid, max(entered_on) AS day "
+              "FROM judgments GROUP BY ALL) j USING (source_id, case_uid) WHERE "),
+    "parcels": ("parcel_uid", "owners",
+                "SELECT base_source AS source_id, parcel_uid AS uid, on_date AS day "
+                "FROM _page_base WHERE "),
 }  # fmt: skip
 
 
-def _named_uids(con: duckdb.DuckDBPyConnection, name: str) -> dict[str, set[str]]:
-    """Every instrument, case and parcel a party of this name is on, by kind of Part.base; a
-    kind past SCOPE_MAX is left out."""
+def _temp(con: duckdb.DuckDBPyConnection, name: str, sql: str) -> int:
+    """Make TEMP table `name` of a SELECT; how many rows."""
+    con.execute(f"CREATE OR REPLACE TEMP TABLE {name} AS {sql}")
+    row = con.execute(f"SELECT count(*) FROM {name}").fetchone()  # noqa: S608
+    return int(row[0]) if row else 0
+
+
+def _cut(con: duckdb.DuckDBPyConnection, table: str, key: str, ids: str, more: str = "") -> str:
+    """Copy to _page_<table> the rows of a big table whose key is among ids (a SELECT of one
+    column): by keyed lookup when they are few, else by one pass over the table. Returns the
+    table's name."""
     from equity.search_index import by_key
 
-    who = {str(x[0]) for x in con.execute(
-        "SELECT DISTINCT party_id FROM names WHERE name_key = name_key(?)", [name]
-    ).fetchall()}  # fmt: skip
-    if len(who) > SCOPE_MAX:
-        return {}
-    out = {}
-    for kind, table, col in (("instruments", "instrument_parties", "instrument_uid"),
-                             ("cases", "case_parties", "case_uid"),
-                             ("parcels", "owners", "parcel_uid")):  # fmt: skip
-        sql = f"SELECT DISTINCT {col} FROM {table} WHERE {by_key(con, table, 'party_id', who)}"  # noqa: S608
-        uids = {str(x[0]) for x in con.execute(sql).fetchall() if x[0] is not None}
-        if len(uids) <= SCOPE_MAX:
-            out[kind] = uids
-    return out
+    n = _temp(con, "_page_keys", f"SELECT DISTINCT * FROM ({ids}) t(k) WHERE k IS NOT NULL")  # noqa: S608
+    if n <= LITERALS:
+        keys = [str(r[0]) for r in con.execute("SELECT k FROM _page_keys").fetchall()]
+        cond = by_key(con, table, key, keys)
+    else:
+        cond = f"{key} IN (SELECT k FROM _page_keys)"  # noqa: S608
+    _temp(con, f"_page_{table}", f"SELECT * FROM main.{table} WHERE {cond}{more}")  # noqa: S608
+    return table
+
+
+def _with(tables: Iterable[str]) -> str:
+    return "WITH " + ", ".join(f"{t} AS (SELECT * FROM temp._page_{t})" for t in tables) + " "  # noqa: S608
+
+
+def _page(con: duckdb.DuckDBPyConnection, kind: str, uids: str) -> str:
+    """A WITH clause that cuts the big tables to these instruments, cases or parcels (a SELECT
+    of their ids) and everyone named on them, as _scope does for one party."""
+    key, parties, _day = _BASE[kind]
+    if kind == "instruments":
+        cuts = [_cut(con, t, key, uids) for t in ("instruments", "instrument_parcels", parties)]
+        cuts.append(_cut(con, "instrument_refs", "to_uid", uids))
+    elif kind == "cases":
+        cuts = [_cut(con, t, key, uids) for t in ("cases", "judgments", parties)]
+    else:
+        cuts = [_cut(con, parties, key, uids)]
+    cuts.append(_cut(con, "names", "party_id", f"SELECT party_id FROM _page_{parties}"))  # noqa: S608
+    if kind == "parcels":
+        _temp(con, "_page_based", f"SELECT * FROM _page_base WHERE parcel_uid IN ({uids})")  # noqa: S608
+        return _with([*cuts, "based"])
+    cuts.append(_cut(con, "addresses", "address_id", "SELECT address_id FROM _page_names"))
+    return _with(cuts)
+
+
+def _in_state(con: duckdb.DuckDBPyConnection, kind: str, ctx: Ctx) -> None:
+    """Drop from _page_all the records that can have no row in the state asked for: a parcel
+    no source of the state lists, and a national source's record that names nobody with an
+    address in it (such a record's state is its party's address)."""
+    local = _lit(ctx.within(None, national=False) or [])
+    if kind == "parcels":
+        con.execute(f"""
+            DELETE FROM _page_all WHERE (source_id IN {local}) IS NOT TRUE AND uid NOT IN (
+                SELECT parcel_uid FROM owners WHERE source_id IN {local}
+                AND parcel_uid IN (SELECT uid FROM _page_all))""")  # noqa: S608
+        return
+    key, parties, _day = _BASE[kind]
+    far = f"SELECT source_id, uid FROM _page_all WHERE source_id NOT IN {local}"  # noqa: S608
+    if ctx.state == "US" or not _temp(con, "_far", far):
+        return
+    nat = _lit(str(r[0]) for r in con.execute("SELECT DISTINCT source_id FROM _far").fetchall())
+    _temp(
+        con,
+        "_far_party",
+        f"""
+        SELECT source_id, {key} AS uid, party_id FROM {parties}
+        WHERE source_id IN {nat} AND {key} IN (SELECT uid FROM _far)""",  # noqa: S608
+    )
+    _temp(
+        con,
+        "_far_name",
+        f"""
+        SELECT source_id, party_id, address_id FROM names WHERE source_id IN {nat}
+        AND address_id IS NOT NULL AND party_id IN (SELECT party_id FROM _far_party)""",  # noqa: S608
+    )
+    _temp(
+        con,
+        "_far_here",
+        f"""
+        SELECT address_id FROM addresses WHERE state = {_lit([str(ctx.state)])[1:-1]}
+        AND address_id IN (SELECT address_id FROM _far_name)""",  # noqa: S608
+    )
+    con.execute(f"""
+        DELETE FROM _page_all WHERE source_id NOT IN {local} AND (source_id, uid) NOT IN (
+            SELECT (p.source_id, p.uid) FROM _far_party p
+            JOIN _far_name n USING (source_id, party_id)
+            WHERE n.address_id IN (SELECT address_id FROM _far_here))""")  # noqa: S608
 
 
 def _newest(con: duckdb.DuckDBPyConnection, part: Part, where: str, params: list[Any],
-            limit: int, named: Mapping[str, set[str]]) -> list[Row]:  # fmt: skip
-    """The first `limit` rows of a part, as _rows gives them, reading only its newest records
-    when those are enough. A row carries the date of the record it is built from, so once the
-    records after a day give `limit` rows, no older record can come before them. Undated or
-    too few: the whole tables are read. named: for a search by name, all the records its
-    parties are on (_named_uids), so just those are read."""
+            limit: int, ctx: Ctx, named: bool = False) -> list[Row]:  # fmt: skip
+    """The first `limit` rows of a part, as _rows over the whole index gives them, reading only
+    its newest records when those are enough. A row carries the date of the record it is built
+    from, so once the records after a day give `limit` rows, no older one can come before them;
+    undated ones come last. With named, only the records of the parties in _named are read. The
+    big tables are cut to the records' own rows first, one at a time: joined whole, they fill
+    the memory and then the disk."""
     if part.base is None:
         return _rows(con, part.sql, where, params, limit)
     kind, cond = part.base
+    if kind in ("listed", "businesses"):
+        return _listed(con, part, where, params, limit, named)
+    key, parties, day = _BASE[kind]
+    sql = part.sql
     if kind == "parcels":
-        con.execute(f"CREATE OR REPLACE TEMP TABLE _page_base AS {cond}")
-        read = "SELECT NULL AS source_id, parcel_uid AS uid, on_date AS day FROM _page_base"
-    else:
-        read = _DAY[kind] + cond
-    if kind in named:
-        sql = _parcel_rows("SELECT * FROM _page_base") if kind == "parcels" else part.sql
-        return _rows(con, sql, where, params, limit, _page(con, kind, named[kind]))
-    con.execute(f"CREATE OR REPLACE TEMP TABLE _page_all AS SELECT uid, day FROM ({read}) "  # noqa: S608
-                f"ORDER BY day DESC NULLS LAST LIMIT {limit * PAGES[-1] + 1}")  # fmt: skip
-    got = con.execute("SELECT uid, day FROM _page_all ORDER BY day DESC NULLS LAST").fetchall()
-    for page in PAGES:
-        n = limit * page
-        whole = len(got) <= n
-        floor = None if whole else got[n][1]
-        if not whole and floor is None:
-            break  # undated records are among them: their order is not by date
-        uids = {str(u) for u, day in got[:n] if whole or day > floor}
-        scope = _page(con, kind, uids)
-        sql = _parcel_rows("SELECT * FROM _page_base") if kind == "parcels" else part.sql
-        rows = _rows(con, sql, where, params, limit, scope)
-        if whole or (len(rows) == limit and rows[-1][_ON] is not None and rows[-1][_ON] > floor):
+        _temp(con, "_page_base", cond)
+        cond, sql = "TRUE", _parcel_rows("SELECT * FROM based")
+    if named:
+        cut = _cut(con, parties, "party_id", "SELECT party_id FROM _named")
+        cond += f" AND {key} IN (SELECT {key} FROM _page_{cut})"  # noqa: S608
+    _temp(con, "_page_all", day + cond)
+    if ctx.state is not None:
+        _in_state(con, kind, ctx)
+    got = con.execute("SELECT uid, day FROM _page_all ORDER BY day DESC NULLS LAST "  # noqa: S608
+                      f"LIMIT {limit * PAGES[-1] + 1}").fetchall()  # fmt: skip
+    if not got:
+        return []
+    for n in (limit * page for page in PAGES):
+        if len(got) <= n:
+            break
+        floor = got[n][1]
+        uids = {str(u) for u, d in got[:n] if d is not None and (floor is None or d > floor)}
+        some = f"SELECT unnest([{_lit(uids)[1:-1]}]::VARCHAR[])"
+        rows = _rows(con, sql, where, params, limit, _page(con, kind, some))
+        last = rows[-1][_ON] if len(rows) == limit else None
+        if last is not None and (floor is None or last > floor):
             return rows
-    return _rows(con, part.sql, where, params, limit)
+    return _rows(con, sql, where, params, limit, _page(con, kind, "SELECT uid FROM _page_all"))
 
 
 _ON = ROW_COLS.index("on_date")
 
 
-def _page(con: duckdb.DuckDBPyConnection, kind: str, uids: set[str]) -> str:
-    """A WITH clause that cuts the big tables to these instruments, cases or parcels and
-    everyone named on them (as _scope does for one party)."""
-    from equity.search_index import by_key
+def _listed(con: duckdb.DuckDBPyConnection, part: Part, where: str, params: list[Any],
+            limit: int, named: bool) -> list[Row]:  # fmt: skip
+    """The rows of the people a list names outside any document or case, or of a list's
+    registered businesses: those first, then what the index holds on just them."""
+    kind, own = part.base or ("", "")
+    if kind == "businesses":
+        some = con.execute(f"SELECT 1 FROM businesses WHERE source_id IN {own} LIMIT 1")  # noqa: S608
+        return _rows(con, part.sql, where, params, limit) if some.fetchone() else []
+    only = " AND n.party_id IN (SELECT party_id FROM _named)" if named else ""
+    if not _temp(con, "_page_names", f"SELECT * FROM names n WHERE {_unlinked(own)}{only}"):  # noqa: S608
+        return []
+    who = "SELECT party_id FROM _page_names"
+    cuts = [_cut(con, "owners", "party_id", who, f" AND source_id IN {own}"),
+            _cut(con, "addresses", "address_id", "SELECT address_id FROM _page_names")]  # fmt: skip
+    for t in ("instrument_parties", "case_parties"):  # they are on none
+        _temp(con, f"_page_{t}", f"SELECT * FROM main.{t} WHERE false")  # noqa: S608
+        cuts.append(t)
+    return _rows(con, part.sql, where, params, limit, _with(["names", *cuts]))
 
-    def cut(table: str, key: str, values: Iterable[str], source: str = "") -> str:
-        con.execute(f"CREATE OR REPLACE TEMP TABLE _page_{table} AS SELECT * "  # noqa: S608
-                    f"FROM main.{source or table} "
-                    f"WHERE {by_key(con, source or table, key, values)}")  # fmt: skip
-        return table
 
-    if kind == "instruments":
-        cuts = [cut(t, "instrument_uid", uids)
-                for t in ("instruments", "instrument_parcels", "instrument_parties")]  # fmt: skip
-        cuts.append(cut("instrument_refs", "to_uid", uids))
-        named = "instrument_parties"
-    elif kind == "cases":
-        cuts = [cut(t, "case_uid", uids)
-                for t in ("cases", "case_parties", "judgments")]  # fmt: skip
-        named = "case_parties"
-    else:
-        cuts = [cut("owners", "parcel_uid", uids)]
-        named = "owners"
-    who = con.execute(f"SELECT DISTINCT party_id FROM _page_{named}").fetchall()  # noqa: S608
-    cuts.append(cut("names", "party_id", [str(r[0]) for r in who if r[0] is not None]))
-    if kind != "parcels":
-        at = con.execute("SELECT DISTINCT address_id FROM _page_names").fetchall()
-        cuts.append(cut("addresses", "address_id", [str(r[0]) for r in at if r[0] is not None]))
-    if kind == "parcels":
-        con.execute("CREATE OR REPLACE TEMP TABLE _page_parcels AS SELECT unnest(?::VARCHAR[]) u",
-                    [sorted(uids)])  # fmt: skip
-        return ("WITH " + ", ".join(f"{t} AS (SELECT * FROM _page_{t})" for t in cuts)  # noqa: S608
-                + ", _page_base AS (SELECT * FROM temp._page_base "
-                "WHERE parcel_uid IN (SELECT u FROM _page_parcels)) ")  # fmt: skip
-    return "WITH " + ", ".join(f"{t} AS (SELECT * FROM _page_{t})" for t in cuts) + " "  # noqa: S608
+def _unlinked(own: str) -> str:
+    """names n of these sources, no government, on none of their documents and cases."""
+    return f"""n.source_id IN {own} AND n.name_flag IS DISTINCT FROM 'government'
+              AND NOT EXISTS (SELECT 1 FROM instrument_parties ip
+                              WHERE ip.source_id = n.source_id AND ip.party_id = n.party_id
+                                AND ip.source_id IN {own})
+              AND NOT EXISTS (SELECT 1 FROM case_parties cp
+                              WHERE cp.source_id = n.source_id AND cp.party_id = n.party_id
+                                AND cp.source_id IN {own})"""  # noqa: S608
 
 
 def _shape(r: dict[str, Any]) -> dict[str, Any]:
@@ -885,7 +966,9 @@ def category_rows(
     if name:
         where += " AND name_key = name_key(?)"
         params.append(name)
-    named = _named_uids(con, name) if name else {}
+    if name:
+        _temp(con, "_named", "SELECT DISTINCT party_id FROM names "  # noqa: S608
+              f"WHERE name_key = name_key({_lit([name])[1:-1]})")  # fmt: skip
     rows: list[dict[str, Any]] = []
     skipped: list[dict[str, str]] = []
     for sel in cat.selectors:
@@ -895,7 +978,7 @@ def category_rows(
             skipped.append({"rule": sel.rule, "reason": reason or _absent(sel)})
             continue
         # the first rows of the whole are among the first rows of its parts
-        got = {r for p in parts for r in _newest(con, p, where, params, limit, named)}
+        got = {r for p in parts for r in _newest(con, p, where, params, limit, ctx, bool(name))}
         rows += [{"rule": sel.rule, **_shape(dict(zip(ROW_COLS, r, strict=True)))}
                  for r in sorted(got, key=_newest_first)[:limit]]  # fmt: skip
     return {"category": cat.id, "label": cat.label, "definition": cat.definition,
@@ -914,11 +997,17 @@ def _tag(
 ) -> list[dict[str, Any]]:  # fmt: skip
     cfg = cfg or load()
     ctx = _prepare(con, cfg, as_of)
+    never: set[str] = set()
+    if scope:  # most rules can match nothing on one party or parcel: they are not asked
+        ctx.sources = [s for (s,) in con.execute(" UNION ".join(
+            f"SELECT source_id FROM _scope_{t}" for t in  # noqa: S608
+            ("instruments", "cases", "names", "businesses"))).fetchall() if s]  # fmt: skip
+        never = _never(con)
     out = []
     for cat in cfg.categories:
         rules = []
         for sel in cat.selectors:
-            if _skip_reason(sel, cfg):
+            if sel.kind in never or _skip_reason(sel, cfg):
                 continue
             sql = build_sql(sel, ctx)
             if sql is None:
@@ -929,6 +1018,19 @@ def _tag(
         if rules:
             out.append({"category": cat.id, "label": cat.label, "rules": rules})
     return out
+
+
+def _never(con: duckdb.DuckDBPyConnection) -> set[str]:
+    """The kinds of rule that start from a table with no row in the scope (_scope)."""
+    starts = {"doc_type": "instruments", "judgment": "judgments", "docket_text": "docket_entries",
+              "bankruptcy": "bankruptcies", "land_use": "parcels", "owner_type": "owner_types",
+              "tax_delinquency_listed": "tax_delinquencies", "owner_name": "owners",
+              "assessment_ratio": "parcel_values"}  # fmt: skip
+    q = " UNION ALL ".join(
+        f"SELECT '{k}' WHERE NOT EXISTS (SELECT 1 FROM _scope_{t})"  # noqa: S608
+        for k, t in starts.items()
+    )
+    return {str(x) for (x,) in con.execute(q).fetchall()}
 
 
 def entity_categories(
