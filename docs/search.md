@@ -193,6 +193,35 @@ same key. Rules, best first:
 | `sounds_like` | every query word is in the name or has the same Soundex code and Jaro-Winkler similarity of at least 0.80 with a name word (3+ letters), word counts within one | 0.82, less 0.03 for an extra name word |
 | `similar` | each query word's best Jaro-Winkler match among the name's words, averaged, is at least 0.90, and the word counts differ by at most one | 0.80 × similarity |
 
+**Written another way** (`equity.name_spellings`). `name_key` splits a word at every character
+that is not a letter or a digit, so O'BRIEN is `BRIEN O`, L.L.C. is `C L` and MUÑOZ is `MU OZ`,
+and none meets OBRIEN, LLC or MUNOZ. The matcher links records by that key, so it stays; search
+reads the question in the other ways a record may be written instead, which needs no new column
+and no rebuilt index. Each hit says what was changed (`change`, printed as "read as: BILL ->
+WILLIAM"):
+
+| Rule | The record is written | Score |
+|---|---|---|
+| `accent` | without the accents typed, or with one or two that were not | 0.97 |
+| `joined_word` | as one word or as two: OBRIEN and O'BRIEN, MCDONALD, DELACRUZ, VAN DYKE, SMITHJONES | 0.96 |
+| `company_form` | with the same legal form in other words: LLC, L.L.C., LIMITED LIABILITY COMPANY | 0.96 |
+| `abbreviation` | with a word cut short or in full: WM, CHAS, PROPS, MGMT, NATL, 1ST | 0.93 |
+| `nickname` | with an equivalent given name: BILL for WILLIAM | 0.90 |
+| `other_form` | with another legal form or none (ACME LLC, ACME INC): it may well be another company | 0.80 |
+| `fewer_words` | without one of the three or four words typed (a middle name) | 0.74 |
+
+One or two extra words in the record cost 0.05 each, an initial typed for a name 0.05, and each
+change after the first 0.03; the least certain change names the rule. A record must bear the rule
+out as printed: JOHN C L SMITH is not JOHN SMITH LLC. A hit is a lead whatever its score.
+
+`uv run python -m equity.search_benchmark` asks for 34 made-up names written another way, each
+with a least score and namesakes that must rank below it; `--db FILE --real 15` asks the index at
+hand for its own names, written another way, and prints how many come back in the first ten and
+how long that took (no name is printed). On the 2026-11-28 index (273M names, 4 CPUs,
+4 GB), 177 names asked for in eleven other ways and as written: 159 in the first ten, against 91
+before; the other 18 match too, behind ten or more records spelled exactly as asked. The median
+search took 1.9 to 3.3 s by kind of change, against 1.2 to 3.5 s before.
+
 Candidates come first from every name holding all the query's words in some form: the word,
 an equivalent given name, an indexed word with the same Soundex code and Jaro-Winkler
 similarity of at least 0.85 (`word_sounds`; American Soundex as a SQL macro), or an indexed word
