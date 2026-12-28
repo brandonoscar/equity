@@ -2651,6 +2651,8 @@ class LienAdapter(Adapter):
             if cfg.get("text_blocks"):
                 table = text_blocks(banner, cfg["text_blocks"])
         elif self.api == "pdf":
+            if b"%PDF" not in content[:1024]:  # a waiting or error page sent with status 200
+                raise LienConfigError(f"{self.source_id}: the download is not a PDF")
             span = (cfg.get("pdf_pages") or {}).get(name)
             pages = range(int(span[0]), int(span[1]) + 1) if span else None
             with pdf_engine(str(cfg.get("pdf_engine", "builtin")), pages):
