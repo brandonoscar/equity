@@ -1,5 +1,7 @@
 VERSION 2 READY
 
+The next five pieces, 20 to 24, are in [next_five.md](next_five.md).
+
 # Fifteen sessions of work
 
 Version 2, 2026-12-27. Planning only: this research merged, loaded and deleted nothing.
