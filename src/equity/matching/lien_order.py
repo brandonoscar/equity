@@ -181,7 +181,10 @@ def order(liens: list[Lien], subs: Iterable[Subordination]) -> dict[str, Any]:
             continue
         p["effect"] = "changes"
         rest = [u for u in now if u not in moved]
-        at = max(map(rest.index, ahead)) + 1
+        # Insert behind the whole debt that gains, not just the cited papers: a lien that gave
+        # way to a consolidated loan (e.g. a NY CEMA) stands behind every paper of that loan,
+        # even when the subordination names only its earliest paper. Mirrors `gaining` above.
+        at = max(rest.index(u) for u in rest if debt[u] in gaining) + 1
         now = [*rest[:at], *moved, *rest[at:]]
     changed = any(p["effect"] == "changes" for p in papers)
     open_question = any(p["effect"] == "not_settled" for p in papers)
