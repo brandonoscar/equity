@@ -16,7 +16,7 @@ Number) or its reel and page cannot be resolved inside one fetch, so the adapter
 Most satisfactions and assignments cite that way, also recent ones, so until this runs the
 mortgages they end or move stay open, with their first holder, in everything that reads refs.
 
-Rule ref_link.acris_citation, version 1:
+Rule ref_link.acris_citation, version 2:
   * A citation is one CRFN, or one reel citation (year, borough, reel, page, all above zero),
     of a current `unresolved_reference` data_issue whose target_table is instrument_ref. The
     citing document is the current instrument whose uid the data_issue's document_id gives.
@@ -28,13 +28,18 @@ Rule ref_link.acris_citation, version 1:
     (1,996 of 2,000 documents with a reel checked on 2026-12-27; the other 4 carry an older
     reel and are not found here, so no wrong link comes of them).
   * It must be another document, recorded on or before the citing one.
-  * A release (ref_type releases) must be recorded on every parcel the cited document is
-    recorded on (instrument_parcel); otherwise no row. A release on some of a blanket
-    mortgage's lots frees those lots, not the mortgage; one on none of its lots (a renumbered
-    condominium lot, or a mistyped CRFN) cannot be told apart from an error. Checked on the
-    600-case audit of 2026-12-25: all 24 New York satisfactions confirmed from ACRIS are on
-    every lot of their mortgage; the 3 releases of mortgages ACRIS shows still assigned and
-    open are on some or none. A cited document with no parcel is not checked.
+  * A release (ref_type releases) must be recorded on every parcel the cited document is recorded on
+    (instrument_parcel), alone or with the other releases and partial releases of that document
+    (cited here or by document_id in the source's own rows) recorded on or before it. The
+    release that completes the cover is linked, and the ones before or after it are not, so the
+    document reads released from the day its last lot was (version 2: a mortgage on two lots
+    satisfied by one satisfaction on each, or by a partial release on one lot and a satisfaction
+    on the other; 2 of the 600 audit cases). Otherwise no row. A release on some of a blanket
+    mortgage's lots, and no other, frees those lots, not the mortgage; one on none of its lots
+    (a renumbered condominium lot, or a mistyped CRFN) cannot be told apart from an error.
+    Checked on the 600-case audit of 2026-12-25: all 24 New York satisfactions confirmed from
+    ACRIS are on every lot of their mortgage; the 3 releases of mortgages ACRIS shows still
+    assigned and open are on some or none. A cited document with no parcel is not checked.
   * The row: from_uid the citing document, to_uid the cited one, the citing document's
     ref_type, method index_xref (the citation is ACRIS's own cross-reference; only the key it
     cites by is looked up). A partial_release takes the citing document's one parcel as
@@ -70,11 +75,11 @@ TABLE = "instrument_ref"
 FILE = "ref_links.parquet"
 METHOD = "index_xref"
 RULE_ID = "ref_link.acris_citation"
-RULE_VERSION = "1"
+RULE_VERSION = "2"
 BATCH = 200_000
-OUTCOMES = ("linked", "already_linked", "no_document", "several_documents", "cites_itself",
-            "cited_is_later", "citing_not_loaded", "scope_ambiguous",
-            "release_misses_lots")  # fmt: skip
+OUTCOMES = ("linked", "linked_lots_together", "already_linked", "no_document",
+            "several_documents", "cites_itself", "cited_is_later", "citing_not_loaded",
+            "scope_ambiguous", "release_misses_lots")  # fmt: skip
 
 
 def _absent(src: Path, tables: tuple[str, ...]) -> list[str]:
@@ -187,6 +192,12 @@ def links(lake: Path, source_id: str, tally: dict[str, int],
             LEFT JOIN rl_docs f ON f.uid = c.from_uid
             LEFT JOIN rl_keys d ON d.key = c.key
             GROUP BY ALL""")
+        if own:
+            con.execute(f"""CREATE TEMP TABLE rl_own AS SELECT DISTINCT from_uid, to_uid,
+                ref_type FROM {_current(con, own)}""")  # noqa: S608
+        else:
+            con.execute("CREATE TEMP TABLE rl_own (from_uid VARCHAR, to_uid VARCHAR, "
+                        "ref_type VARCHAR)")  # fmt: skip
         if parcels:
             con.execute(f"""CREATE TEMP TABLE rl_scope AS
                 SELECT instrument_uid AS uid, min(parcel_uid) AS parcel,
@@ -195,10 +206,18 @@ def links(lake: Path, source_id: str, tally: dict[str, int],
                 WHERE instrument_uid IN (SELECT from_uid FROM rl_match
                                          WHERE ref_type = 'partial_release')
                 GROUP BY 1""")  # noqa: S608
-            # a release's parcels against the parcels of the one document it cites
+            # every release and partial release of one earlier document, cited by key here or
+            # by document_id in the source's own rows, with its date: a release's parcels
+            # against the parcels of the document it cites, alone and with the others
             con.execute("""CREATE TEMP TABLE rl_rel AS
-                SELECT DISTINCT from_uid, cand[1] AS to_uid FROM rl_match
-                WHERE ref_type = 'releases' AND len(cand) = 1""")
+                SELECT DISTINCT from_uid, cand[1] AS to_uid, ref_type, citing_on FROM rl_match
+                WHERE ref_type IN ('releases', 'partial_release') AND len(cand) = 1
+                  AND cand[1] <> from_uid AND cand_on[1] <= citing_on
+                UNION
+                SELECT o.from_uid, o.to_uid, o.ref_type, d.recorded_on
+                FROM rl_own o JOIN rl_docs d ON d.uid = o.from_uid
+                WHERE o.ref_type IN ('releases', 'partial_release')
+                  AND d.recorded_on IS NOT NULL""")
             con.execute(f"""CREATE TEMP TABLE rl_lots AS
                 SELECT DISTINCT instrument_uid AS uid, parcel_uid
                 FROM {_current(con, parcels)}
@@ -208,16 +227,30 @@ def links(lake: Path, source_id: str, tally: dict[str, int],
                 SELECT r.from_uid, r.to_uid
                 FROM rl_rel r JOIN rl_lots t ON t.uid = r.to_uid
                 LEFT JOIN rl_lots f ON f.uid = r.from_uid AND f.parcel_uid = t.parcel_uid
+                WHERE r.ref_type = 'releases'
                 GROUP BY ALL HAVING count(*) FILTER (f.uid IS NULL) > 0""")
+            # of those, the ones that do not complete the cover: a lot is still unreleased with
+            # every release and partial release of the same document recorded on or before
+            # them, or every lot already was before their day
+            con.execute("""CREATE TEMP TABLE rl_short AS
+                WITH first AS (  -- the day each lot of a cited document was first released
+                    SELECT c.to_uid, f.parcel_uid, min(c.citing_on) AS on_
+                    FROM rl_rel c JOIN rl_lots f ON f.uid = c.from_uid
+                    WHERE c.to_uid IN (SELECT to_uid FROM rl_cover)
+                    GROUP BY ALL)
+                SELECT v.from_uid, v.to_uid
+                FROM rl_cover v
+                JOIN rl_rel me ON me.from_uid = v.from_uid AND me.to_uid = v.to_uid
+                              AND me.ref_type = 'releases'
+                JOIN rl_lots t ON t.uid = v.to_uid
+                LEFT JOIN first l ON l.to_uid = v.to_uid AND l.parcel_uid = t.parcel_uid
+                GROUP BY ALL
+                HAVING NOT bool_and(coalesce(l.on_ <= me.citing_on, false))
+                    OR bool_and(coalesce(l.on_ < me.citing_on, false))""")
         else:
             con.execute("CREATE TEMP TABLE rl_scope (uid VARCHAR, parcel VARCHAR, n BIGINT)")
             con.execute("CREATE TEMP TABLE rl_cover (from_uid VARCHAR, to_uid VARCHAR)")
-        if own:
-            con.execute(f"""CREATE TEMP TABLE rl_own AS SELECT DISTINCT from_uid, to_uid,
-                ref_type FROM {_current(con, own)}""")  # noqa: S608
-        else:
-            con.execute("CREATE TEMP TABLE rl_own (from_uid VARCHAR, to_uid VARCHAR, "
-                        "ref_type VARCHAR)")  # fmt: skip
+            con.execute("CREATE TEMP TABLE rl_short (from_uid VARCHAR, to_uid VARCHAR)")
         con.execute("""CREATE TEMP TABLE rl_out AS
             SELECT m.*, m.cand[1] AS to_uid, s.parcel AS scope,
                 CASE WHEN m.citing_on IS NULL THEN 'citing_not_loaded'
@@ -228,12 +261,15 @@ def links(lake: Path, source_id: str, tally: dict[str, int],
                           THEN 'cited_is_later'
                      WHEN m.ref_type = 'partial_release' AND coalesce(s.n, 0) <> 1
                           THEN 'scope_ambiguous'
-                     WHEN m.ref_type = 'releases' AND EXISTS (SELECT 1 FROM rl_cover v
+                     WHEN m.ref_type = 'releases' AND EXISTS (SELECT 1 FROM rl_short v
                           WHERE v.from_uid = m.from_uid AND v.to_uid = m.cand[1])
                           THEN 'release_misses_lots'
                      WHEN EXISTS (SELECT 1 FROM rl_own o WHERE o.from_uid = m.from_uid
                                   AND o.to_uid = m.cand[1] AND o.ref_type = m.ref_type)
                           THEN 'already_linked'
+                     WHEN m.ref_type = 'releases' AND EXISTS (SELECT 1 FROM rl_cover v
+                          WHERE v.from_uid = m.from_uid AND v.to_uid = m.cand[1])
+                          THEN 'linked_lots_together'
                      ELSE 'linked' END AS outcome
             FROM rl_match m LEFT JOIN rl_scope s ON s.uid = m.from_uid""")
         for outcome, n in con.execute("SELECT outcome, count(*) FROM rl_out GROUP BY 1").fetchall():
@@ -245,7 +281,7 @@ def links(lake: Path, source_id: str, tally: dict[str, int],
                    CASE WHEN o.ref_type = 'partial_release' THEN o.scope END, {prov_i}
             FROM rl_out o JOIN rl_issue i
               ON ? || i.doc_id = o.from_uid AND i.ref_type = o.ref_type
-            WHERE o.outcome = 'linked' ORDER BY ALL""",  # noqa: S608
+            WHERE o.outcome IN ('linked', 'linked_lots_together') ORDER BY ALL""",  # noqa: S608
             [prefix],
         )
         while got := cur.fetchmany(batch):

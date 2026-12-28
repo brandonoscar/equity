@@ -140,7 +140,7 @@ def test_citations_resolve_only_to_one_earlier_document(lake: Path) -> None:
         ("A1", "M1", "assigns"),  # an assignment; its year-0 reel citation is not read
         ("RA", "MB", "releases"),  # recorded on every lot of the blanket mortgage
     }  # RS (some of its lots) and RN (none of them) free lots, not the mortgage
-    assert tally == {"linked": 6, "already_linked": 1, "no_document": 3,
+    assert tally == {"linked": 6, "linked_lots_together": 0, "already_linked": 1, "no_document": 3,
                      "several_documents": 1, "cites_itself": 0, "cited_is_later": 1,
                      "citing_not_loaded": 1, "scope_ambiguous": 1,
                      "release_misses_lots": 2}  # fmt: skip
@@ -149,6 +149,46 @@ def test_citations_resolve_only_to_one_earlier_document(lake: Path) -> None:
     s1 = next(r for r in rows if r["from_uid"].endswith(":S1"))
     assert s1["method"] == "index_xref" and s1["scope_parcel_uid"] is None
     assert s1["source_record_id"] == "sr-S1" and s1["content_sha256"] == "a" * 64
+
+
+def test_releases_that_cover_the_lots_together_link_on_the_last(tmp_path: Path) -> None:
+    """A mortgage on two lots, satisfied by one satisfaction on each (MT), or by a partial
+    release on one lot and a satisfaction on the other (MU): the release that completes the
+    cover is linked, not the one before it. One on a single lot of three, with no other, still
+    frees no mortgage (MV)."""
+    lake = tmp_path / "lake"
+    _part(lake, "instrument", [
+        _doc("MT", "2010-01-01", number="2010000002001"),
+        _doc("T1", "2014-01-01", number="2014000002101"),  # satisfied on lot 1
+        _doc("T2", "2014-06-01", number="2014000002201"),  # satisfied on lot 2: completes it
+        _doc("T3", "2015-01-01", number="2015000002301"),  # satisfied again on lot 1, after
+        _doc("MU", "2010-02-01", number="2010000002401"),
+        _doc("PU", "2015-01-01", number="2015000002501"),  # partial release of lot 2
+        _doc("TU", "2015-06-01", number="2015000002601"),  # satisfied on lot 1: completes it
+        _doc("MV", "2010-03-01", number="2010000002701"),
+        _doc("TV", "2016-01-01", number="2016000002801"),  # satisfied on lot 1 of 3 only
+    ])  # fmt: skip
+    _part(lake, "data_issue", [
+        _cites("T1", crfns=("2010000002001",)),
+        _cites("T2", crfns=("2010000002001",)),
+        _cites("T3", crfns=("2010000002001",)),
+        _cites("PU", "partial_release", crfns=("2010000002401",)),
+        _cites("TU", crfns=("2010000002401",)),
+        _cites("TV", crfns=("2010000002701",)),
+    ])  # fmt: skip
+    lots = {"MT": "12", "T1": "1", "T2": "2", "T3": "1", "MU": "12", "PU": "2", "TU": "1",
+            "MV": "123", "TV": "1"}  # fmt: skip
+    _part(lake, "instrument_parcel", [
+        {"instrument_uid": f"ny.nyc.acris:{doc}", "parcel_uid": f"{BK}-610300500000{lot}",
+         **_prov(doc)} for doc, ls in lots.items() for lot in ls
+    ])  # fmt: skip
+    rows, tally = ref_links.resolve(lake, SRC)
+    assert _pairs(rows) == {
+        ("T2", "MT", "releases"),
+        ("PU", "MU", "partial_release"),
+        ("TU", "MU", "releases"),
+    }
+    assert tally["linked_lots_together"] == 2 and tally["release_misses_lots"] == 3
 
 
 def test_run_writes_beside_the_sources_refs_and_counts_them(lake: Path) -> None:
