@@ -120,6 +120,12 @@
     }
    },
    "desc": "Real Estate Mortgage",
+   "detail": {
+    "fields": {
+     "Loan Amount": "$400,000.00"
+    },
+    "parties": []
+   },
    "docid": "DOC305S71",
    "number": "2025-02460",
    "related": null,
