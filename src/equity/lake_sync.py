@@ -420,8 +420,8 @@ def _read(path: Path) -> str | None:
     return path.read_text() if path.exists() else None
 
 
-def _base(src: Path) -> dict[str, str]:
-    base: dict[str, str] = _json(_read(src / BASE)) or {}
+def _base(src: Path) -> dict[str, Any]:
+    base: dict[str, Any] = _json(_read(src / BASE)) or {}
     return base
 
 
@@ -430,8 +430,8 @@ def note_level(src: Path, stored: Stored) -> None:
     if stored.tag:
         write_whole(src / BASE, json.dumps({
             "state": stored.tag, "plan": _digest(stored.files.get(PLAN, "")),
-            "made": stored.made, "refreshed": _refreshed_at(stored.files)},
-            sort_keys=True))  # fmt: skip
+            "made": stored.made, "refreshed": _refreshed_at(stored.files),
+            "parts": sorted(stored.markers)}, sort_keys=True))  # fmt: skip
 
 
 @dataclass(frozen=True)
@@ -440,7 +440,7 @@ class Copy:
     were at one moment: a build or a pull-state may be writing the folder beside us."""
 
     files: dict[str, str]
-    base: dict[str, str]
+    base: dict[str, Any]
 
 
 def local_copy(src: Path) -> Copy:
@@ -456,7 +456,8 @@ def _missing(copy: Copy, stored: Stored) -> list[str]:
     ones: six sources lost their earlier fetches that way on 2026-12-25."""
     mine, base = copy.files, copy.base
     if base and base["state"] == stored.tag:  # made from it: only what was stored since counts
-        return sorted(n for n in stored.beside if PARTS + n not in mine)
+        return sorted(n for n in stored.beside if PARTS + n not in mine
+                      or another_fetch(stored.files[PARTS + n], mine[PARTS + n]))  # fmt: skip
     lacks = sorted(n for n, text in stored.markers.items()
                    if PARTS + n not in mine or another_fetch(text, mine[PARTS + n]))  # fmt: skip
     if stored.markers or base:
@@ -467,7 +468,8 @@ def _missing(copy: Copy, stored: Stored) -> list[str]:
             lacks.append(PLAN)
         elif plan == theirs and COUNTS in stored.files and COUNTS not in mine:
             lacks.append(COUNTS)  # finished since: this copy would store it as unfinished
-    if _refreshed_at(stored.files) > _refreshed_at(mine):
+    # A build made by hand with no regard to storage (no base) has no date, and is finished.
+    if _refreshed_at(stored.files) > _refreshed_at(mine) and (base or COUNTS not in mine):
         lacks.append(REFRESHED)
     if base and not stored.markers and COUNTS in stored.files and base["made"] != stored.made:
         lacks.append(COUNTS)
@@ -600,6 +602,7 @@ def push(
     report.held = [d.name for d in held]
     sources = [d for d in sources if d not in held]
     remote: dict[Path, dict[str, int]] = {}
+    sent: dict[Path, int] = {}
 
     def push_source(src: Path) -> PushReport:
         done = PushReport()
@@ -607,7 +610,7 @@ def push(
         for attempt in range(3):
             try:
                 with _folder(store, src):
-                    _SourcePush(store, src, mirror, guard, done, remote).run()
+                    _SourcePush(store, src, mirror, guard, done, remote, sent).run()
             except LockedError as exc:
                 done.locked.append(str(exc))
                 return done
@@ -640,8 +643,9 @@ def push(
         for src in (d for d in sources if (d / COUNTS).exists()
                     and not done_of[d].locked and not done_of[d].behind):  # fmt: skip
             parts = list(src.glob("*/*.parquet"))
-            if parts and all(remote.get(p.parent, {}).get(p.name) == p.stat().st_size
-                             for p in parts):  # fmt: skip
+            # Only what this push saw stored or stored itself: a build beside it may have finished
+            # more parts since, and storage may hold another build's file of that name and size.
+            if parts and all(sent.get(p) == p.stat().st_mtime_ns for p in parts):
                 for p in parts:
                     p.unlink()
                 (src / "_offloaded").write_text(OFFLOADED_NOTE)
@@ -660,6 +664,7 @@ class _SourcePush:
     guard: Guard | None
     done: PushReport
     remote: dict[Path, dict[str, int]]  # shared by the push: {folder: {stored file: size}}
+    sent: dict[Path, int]  # shared too: {file storage holds as it is here: when it was written}
 
     def run(self) -> None:
         src, store = self.src, self.store
@@ -679,10 +684,20 @@ class _SourcePush:
         tag = top[BUNDLE][1] if BUNDLE in top else None
         numbers = {part_of(p.name) for p in changed if p.suffix == ".parquet"}
         stale, stored = self._make_room(copy, whole, tag, parts, numbers)
+        # Parts past the end of a rebuild that is cut like the old one stand in no file's way:
+        # storage keeps all of the old build until the new one's data is there.
+        past = whole and bool(stale) and all(int(n) >= self._planned(state) for n in stale)
+        if stale and not past:
+            stored = self._withdraw(state, stored, parts, numbers, stale)
+        elif left_over := self._left_over(stored, parts, numbers, []):
+            self._delete_markers(left_over, parts)
         for p in changed:
             self._upload(p)
         if whole:  # the data is stored, the state that names it is not yet
             self._hold()
+            if past:
+                self._delete_markers([f"{n}.json" for n in stale if f"{n}.json" in parts], parts)
+                stored = self._withdraw(state, stored, parts, numbers, stale)
             self.done.deleted = _delete_stale(store, src)
         elif stale:
             self._hold()
@@ -737,9 +752,10 @@ class _SourcePush:
                         key=lambda p: (p.name == "_meta.json", p.name)):  # fmt: skip
             if p.suffix in (".tmp", ".part"):
                 continue
-            size = p.stat().st_size
+            size, written = p.stat().st_size, p.stat().st_mtime_ns
             if _same(p, size, stored.get(p.name)):
                 self.done.unchanged += 1
+                self.sent[p] = written
             elif size > MAX_BYTES:
                 self.done.too_big.append(f"{rel}/{p.name}")
             else:
@@ -757,19 +773,22 @@ class _SourcePush:
                    ) -> tuple[list[str], Stored]:  # fmt: skip
         """Refuse a copy that lacks something storage has finished. When this one is there to
         replace parts by others (a rebuild cut otherwise or without some table, a re-cut plan),
-        first store a state that no longer calls those finished, and delete their markers: stopped
-        half way, the source is unfinished and is read again, and no part passes for another. A
-        marker left over from an older push, which no state names, goes too when this push stores
-        a part of its number (`numbers`). Returns the parts replaced and what storage has now."""
+        returns those parts' numbers, for _withdraw, and what storage has."""
         src, base, state = self.src, copy.base, copy.files
-        if (base and base["state"] == tag and not whole and all(PARTS + n in state for n in parts)
-                and base["plan"] == _digest(state.get(PLAN, ""))):  # fmt: skip
-            return [], Stored(tag, {PARTS + n: state[PARTS + n] for n in parts})  # as we left it
+        if "parts" in base and base["state"] == tag and not whole:
+            # Storage as we left it: nothing need be read. A marker that a push stopped half way
+            # has deleted since is still in the state, and its data is still there.
+            names = {*base["parts"], *parts}
+            if (all(PARTS + n in state for n in names)
+                    and base["plan"] == _digest(state.get(PLAN, ""))):  # fmt: skip
+                return [], Stored(tag, {PARTS + n: state[PARTS + n] for n in names})
         stored = stored_state(self.store, src.name)
         if whole:
             ours, theirs = _refreshed_at(state), _refreshed_at(stored.files)
-            overtaken = bool(base) and base["state"] != stored.tag
-            if ours < theirs or (overtaken and ours == theirs):
+            # What another machine stored beside the state, stopped before it named it there.
+            overtaken = bool(base) and (base["state"] != stored.tag or bool(_missing(copy, stored)))
+            old = ours in (theirs, base.get("refreshed", ""))  # no rebuild made since it was level
+            if (base and ours < theirs) or (overtaken and old):
                 raise BehindError(_missing(copy, stored) or [BUNDLE])
         elif lacks := _missing(copy, stored):
             raise BehindError(lacks)
@@ -782,21 +801,41 @@ class _SourcePush:
                                     for t, n in was.get("counts", {}).items())  # fmt: skip
             if i >= len(plan) or was.get("params", plan[i]) != plan[i] or emptied:
                 gone.append(name)
-        if gone:
-            left = {k: v for k, v in stored.files.items() if k not in (COUNTS, "_offloaded")
-                    and k.removeprefix(PARTS) not in gone} | {PLAN: state[PLAN]}  # fmt: skip
-            self._hold()
-            self.store.upload(f"{src.name}/{BUNDLE}", _dump(left).encode())
-            stored = Stored(_digest(_dump(left)), left)
-            note_level(src, stored)
-        left_over = [n for n in parts if PARTS + n not in stored.files
-                     and (n in gone or part_of(n) in numbers)]  # fmt: skip
-        if left_over:
-            self._hold()
-            self.store.delete([f"{src.name}/{PARTS}{n}" for n in sorted(left_over)])
-            for n in left_over:
-                del parts[n]
         return [part_of(n) for n in gone], stored
+
+    @staticmethod
+    def _planned(state: dict[str, str]) -> int:
+        return len(_json(state.get(PLAN)) or [])
+
+    def _withdraw(self, state: dict[str, str], stored: Stored, parts: dict[str, tuple[int, str]],
+                  numbers: set[str], gone: list[str]) -> Stored:  # fmt: skip
+        """Store a state that no longer calls these parts finished, and delete their markers:
+        stopped half way, the source is unfinished and is read again, and no part passes for
+        another. Returns what storage has now."""
+        names = {f"{n}.json" for n in gone}
+        left = {k: v for k, v in stored.files.items() if k not in (COUNTS, "_offloaded")
+                and k.removeprefix(PARTS) not in names} | {PLAN: state[PLAN]}  # fmt: skip
+        self._hold()
+        self.store.upload(f"{self.src.name}/{BUNDLE}", _dump(left).encode())
+        stored = Stored(_digest(_dump(left)), left)
+        note_level(self.src, stored)
+        self._delete_markers(self._left_over(stored, parts, numbers, gone), parts)
+        return stored
+
+    @staticmethod
+    def _left_over(stored: Stored, parts: dict[str, tuple[int, str]], numbers: set[str],
+                   gone: list[str]) -> list[str]:  # fmt: skip
+        """Stored markers that no state names, of the parts given up or of a number this push
+        stores a part of (`numbers`): an older push left them."""
+        return [n for n in parts if PARTS + n not in stored.files
+                and (part_of(n) in gone or part_of(n) in numbers)]  # fmt: skip
+
+    def _delete_markers(self, names: list[str], parts: dict[str, tuple[int, str]]) -> None:
+        if names:
+            self._hold()
+            self.store.delete([f"{self.src.name}/{PARTS}{n}" for n in sorted(names)])
+            for n in names:
+                del parts[n]
 
     def _delete_parts(self, numbers: list[str]) -> None:
         """Delete stored files of these part numbers that are not here: what they held is
@@ -837,7 +876,7 @@ class _SourcePush:
             self.guard.hold()
 
     def _upload(self, p: Path, stored: tuple[int, str] | None = None) -> None:
-        size = p.stat().st_size
+        size, written = p.stat().st_size, p.stat().st_mtime_ns
         if stored and _same(p, size, (stored[0], stored[1] or None)):
             self.done.unchanged += 1
             return
@@ -845,6 +884,7 @@ class _SourcePush:
         self.store.upload(f"{self.src.name}/{p.relative_to(self.src).as_posix()}", p)
         if p.parent != self.src:
             self.remote[p.parent][p.name] = size
+            self.sent[p] = written
         self.done.uploaded += 1
 
     def _upload_text(self, name: str, text: str, stored: tuple[int, str] | None) -> bool:

@@ -11,6 +11,7 @@ from __future__ import annotations
 import contextlib
 import json
 import os
+from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -225,6 +226,89 @@ def test_a_rebuild_stopped_anywhere_never_passes_one_day_for_another(tmp_path: P
         bucket.left = 10**9
         push(make_store(bucket), again.parent, only=frozenset({SRC}), mirror=True)
         assert finished(bucket) == ["d1", "d2"]
+
+
+class Meanwhile(FakeBucket):
+    """A bucket during whose first upload something else happens on the machine."""
+
+    then: Callable[[], None] | None = None
+
+    def __call__(
+        self, method: str, url: str, data: lake_sync.Body, headers: dict[str, str]
+    ) -> bytes:
+        if self.then and method == "POST" and "/object/list/" not in url:
+            then, self.then = self.then, None
+            then()
+        return super().__call__(method, url, data, headers)
+
+
+def test_a_part_finished_during_a_push_is_not_deleted_unstored(tmp_path: Path) -> None:
+    """Found by the simulation, once in 10,000 histories. The build finished its last day while
+    `push --prune-finished` was storing the day before. Storage had a file of that number and
+    size left from an older build, so the new day's file was deleted here as stored."""
+    bucket = Meanwhile()
+    bucket.objects[f"{SRC}/instrument/00001.parquet"] = b"d9 as first read it"
+    src = machine(tmp_path, "first", 2, 1)
+
+    def last_day() -> None:
+        fetch(src, 1, "d1")
+        (src / "_counts.json").write_text('{"instrument": 2}')
+
+    bucket.then = last_day
+    assert push(make_store(bucket), src.parent, prune_finished=True).pruned == []
+    assert (src / "instrument" / "00001.parquet").read_text() == "d1 as first read it"
+    assert push(make_store(bucket), src.parent, prune_finished=True).pruned == [SRC]
+    assert body(bucket, "instrument/00001.parquet") == "d1 as first read it"
+
+
+def test_a_mirror_does_not_replace_what_another_push_was_storing(tmp_path: Path) -> None:
+    """Found by the simulation, once in 10,000 histories: the state had not changed, but another
+    machine had stored two days beside it before it was stopped."""
+    bucket = FakeBucket()
+    first = machine(tmp_path, "first", 2, 0)
+    push(make_store(bucket), first.parent)
+    state = bucket.objects[f"{SRC}/_state.json"]
+    push(make_store(bucket), machine(tmp_path, "other", 2, 2).parent)
+    bucket.objects[f"{SRC}/_state.json"] = state  # as if stopped just before it
+    for i in range(2):
+        fetch(first, i, f"d{i}")
+    (first / "_counts.json").write_text('{"instrument": 2}')
+    before = dict(bucket.objects)
+    r = push(make_store(bucket), first.parent, only=frozenset({SRC}), mirror=True)
+    assert SRC in r.behind and bucket.objects == before
+    pull_state(make_store(bucket), first.parent)
+    assert push(make_store(bucket), first.parent).behind == {}
+    assert finished(bucket) == ["d0", "d1"]
+    assert body(bucket, "instrument/00000.parquet") == "d0 as other read it"
+
+
+def test_a_marker_deleted_by_a_stopped_push_is_still_in_the_state(tmp_path: Path) -> None:
+    """Found by the simulation, three times in 8,100 histories. A push that was to store a rebuild
+    deleted a day's marker and was stopped. Another machine's push, level with the state, then
+    wrote the state without that day, whose data was there."""
+    bucket = FakeBucket()
+    push(make_store(bucket), machine(tmp_path, "first", 3, 3).parent)
+    level = machine(tmp_path, "level", 3, 0)
+    pull_state(make_store(bucket), level.parent)
+    del bucket.objects[f"{SRC}/_parts/00002.json"]
+    (level / "_quality.json").write_text("{}")
+    push(make_store(bucket), level.parent)
+    assert finished(bucket) == ["d0", "d1", "d2"]
+
+
+def test_a_mirror_of_an_old_rebuild_does_not_replace_what_came_after(tmp_path: Path) -> None:
+    """Found by the simulation, once in 8,100 histories. Storage had moved on from the rebuild this
+    copy made, to a build that says nothing of a refresh."""
+    bucket = FakeBucket()
+    first = machine(tmp_path, "first", 2, 2)
+    (first / "_refreshed.json").write_text('{"at": "2026-01-10T00:15:24+00:00", "mode": "rebuild"}')
+    push(make_store(bucket), first.parent, only=frozenset({SRC}), mirror=True)
+    by_hand = machine(tmp_path, "by_hand", 2, 2)
+    push(make_store(bucket), by_hand.parent, only=frozenset({SRC}), mirror=True)
+    before = dict(bucket.objects)
+    assert body(bucket, "instrument/00000.parquet") == "d0 as by_hand read it"
+    r = push(make_store(bucket), first.parent, only=frozenset({SRC}), mirror=True)
+    assert SRC in r.behind and bucket.objects == before
 
 
 def test_what_a_copy_held_is_set_aside_not_deleted(tmp_path: Path) -> None:
