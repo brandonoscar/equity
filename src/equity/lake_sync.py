@@ -420,8 +420,8 @@ def _read(path: Path) -> str | None:
     return path.read_text() if path.exists() else None
 
 
-def _base(src: Path) -> dict[str, str]:
-    base: dict[str, str] = _json(_read(src / BASE)) or {}
+def _base(src: Path) -> dict[str, Any]:
+    base: dict[str, Any] = _json(_read(src / BASE)) or {}
     return base
 
 
@@ -430,8 +430,8 @@ def note_level(src: Path, stored: Stored) -> None:
     if stored.tag:
         write_whole(src / BASE, json.dumps({
             "state": stored.tag, "plan": _digest(stored.files.get(PLAN, "")),
-            "made": stored.made, "refreshed": _refreshed_at(stored.files)},
-            sort_keys=True))  # fmt: skip
+            "made": stored.made, "refreshed": _refreshed_at(stored.files),
+            "parts": sorted(stored.markers)}, sort_keys=True))  # fmt: skip
 
 
 @dataclass(frozen=True)
@@ -440,7 +440,7 @@ class Copy:
     were at one moment: a build or a pull-state may be writing the folder beside us."""
 
     files: dict[str, str]
-    base: dict[str, str]
+    base: dict[str, Any]
 
 
 def local_copy(src: Path) -> Copy:
@@ -775,15 +775,20 @@ class _SourcePush:
         replace parts by others (a rebuild cut otherwise or without some table, a re-cut plan),
         returns those parts' numbers, for _withdraw, and what storage has."""
         src, base, state = self.src, copy.base, copy.files
-        if (base and base["state"] == tag and not whole and all(PARTS + n in state for n in parts)
-                and base["plan"] == _digest(state.get(PLAN, ""))):  # fmt: skip
-            return [], Stored(tag, {PARTS + n: state[PARTS + n] for n in parts})  # as we left it
+        if "parts" in base and base["state"] == tag and not whole:
+            # Storage as we left it: nothing need be read. A marker that a push stopped half way
+            # has deleted since is still in the state, and its data is still there.
+            names = {*base["parts"], *parts}
+            if (all(PARTS + n in state for n in names)
+                    and base["plan"] == _digest(state.get(PLAN, ""))):  # fmt: skip
+                return [], Stored(tag, {PARTS + n: state[PARTS + n] for n in names})
         stored = stored_state(self.store, src.name)
         if whole:
             ours, theirs = _refreshed_at(state), _refreshed_at(stored.files)
             # What another machine stored beside the state, stopped before it named it there.
             overtaken = bool(base) and (base["state"] != stored.tag or bool(_missing(copy, stored)))
-            if (base and ours < theirs) or (overtaken and ours == theirs):
+            old = ours in (theirs, base.get("refreshed", ""))  # no rebuild made since it was level
+            if (base and ours < theirs) or (overtaken and old):
                 raise BehindError(_missing(copy, stored) or [BUNDLE])
         elif lacks := _missing(copy, stored):
             raise BehindError(lacks)
