@@ -290,10 +290,25 @@
   }
  },
  "stack": {
+  "agreements": [],
   "encumbrances": [
    {
     "amount": 80000.0,
     "assignments": [],
+    "debt": {
+     "agreement": null,
+     "agreement_reason": null,
+     "amount_counted": 80000.0,
+     "amount_from": "fl.testcounty.or:m1",
+     "debt": "fl.testcounty.or:m1",
+     "maybe_same": [],
+     "note": null,
+     "open": false,
+     "papers": [
+      "fl.testcounty.or:m1"
+     ],
+     "same_as": []
+    },
     "doc_type": "MORTGAGE",
     "doc_type_raw": "MORTGAGE",
     "holder_of_record": [],
@@ -328,6 +343,20 @@
    {
     "amount": 40000.0,
     "assignments": [],
+    "debt": {
+     "agreement": null,
+     "agreement_reason": null,
+     "amount_counted": 40000.0,
+     "amount_from": "fl.testcounty.or:m2",
+     "debt": "fl.testcounty.or:m2",
+     "maybe_same": [],
+     "note": null,
+     "open": false,
+     "papers": [
+      "fl.testcounty.or:m2"
+     ],
+     "same_as": []
+    },
     "doc_type": "MORTGAGE",
     "doc_type_raw": "MORTGAGE",
     "holder_of_record": [],
@@ -361,6 +390,20 @@
    {
     "amount": 3000.0,
     "assignments": [],
+    "debt": {
+     "agreement": null,
+     "agreement_reason": null,
+     "amount_counted": 3000.0,
+     "amount_from": "fl.testcounty.or:i9",
+     "debt": "fl.testcounty.or:i9",
+     "maybe_same": [],
+     "note": null,
+     "open": false,
+     "papers": [
+      "fl.testcounty.or:i9"
+     ],
+     "same_as": []
+    },
     "doc_type": "MECHANICS_LIEN",
     "doc_type_raw": "TEST CLAIM OF LIEN (satisfied)",
     "holder_of_record": [],
@@ -391,6 +434,20 @@
    {
     "amount": null,
     "assignments": [],
+    "debt": {
+     "agreement": null,
+     "agreement_reason": null,
+     "amount_counted": null,
+     "amount_from": null,
+     "debt": "fl.testcounty.or:lp2",
+     "maybe_same": [],
+     "note": null,
+     "open": false,
+     "papers": [
+      "fl.testcounty.or:lp2"
+     ],
+     "same_as": []
+    },
     "doc_type": "LIS_PENDENS",
     "doc_type_raw": "LIS_PENDENS",
     "holder_of_record": [],
@@ -434,6 +491,20 @@
       "recorded_on": "2025-01-10"
      }
     ],
+    "debt": {
+     "agreement": null,
+     "agreement_reason": null,
+     "amount_counted": 25000.0,
+     "amount_from": "fl.testcounty.or:i1",
+     "debt": "fl.testcounty.or:i1",
+     "maybe_same": [],
+     "note": null,
+     "open": true,
+     "papers": [
+      "fl.testcounty.or:i1"
+     ],
+     "same_as": []
+    },
     "doc_type": "JUDGMENT_LIEN",
     "doc_type_raw": "JUDGMENT_LIEN",
     "holder_of_record": [
@@ -470,6 +541,20 @@
    {
     "amount": null,
     "assignments": [],
+    "debt": {
+     "agreement": null,
+     "agreement_reason": null,
+     "amount_counted": null,
+     "amount_from": null,
+     "debt": "fl.testcounty.or:lp1",
+     "maybe_same": [],
+     "note": null,
+     "open": true,
+     "papers": [
+      "fl.testcounty.or:lp1"
+     ],
+     "same_as": []
+    },
     "doc_type": "LIS_PENDENS",
     "doc_type_raw": "LIS_PENDENS",
     "holder_of_record": [],
@@ -502,6 +587,20 @@
    {
     "amount": 30000.0,
     "assignments": [],
+    "debt": {
+     "agreement": null,
+     "agreement_reason": null,
+     "amount_counted": 30000.0,
+     "amount_from": "fl.testcounty.or:m3",
+     "debt": "fl.testcounty.or:m3",
+     "maybe_same": [],
+     "note": null,
+     "open": true,
+     "papers": [
+      "fl.testcounty.or:m3"
+     ],
+     "same_as": []
+    },
     "doc_type": "MORTGAGE",
     "doc_type_raw": "MORTGAGE",
     "holder_of_record": [],
@@ -544,6 +643,15 @@
     "value_less_open_mortgages": 170000.0
    }
   ],
+  "mortgage_debts": {
+   "debts": 1,
+   "principal_known": 30000.0,
+   "principal_papers": 30000.0,
+   "refs": [
+    "fl.testcounty.or:m3"
+   ],
+   "without_amount": 0
+  },
   "note": "priority here is recording order; state and property tax liens count as senior whatever their date, federal tax liens by their filing date (26 U.S.C. 6323(a)), same-day recordings as senior (their order is unknown), and a purchase-money mortgage can outrank an earlier judgment lien: confirm the order with a title search. Delinquent property tax counts as senior at an unknown amount; the owner share is an equal split unless a deed states one. A land contract ahead counts only at an amount its record states; one with none is listed (land_contracts_ahead_amount_unstated), not subtracted",
   "owner_share": 1.0,
   "owner_share_basis": "equal_split_assumed",
@@ -557,6 +665,7 @@
      "fl.testcounty.parcels:C-1"
     ],
     "assignments": 1,
+    "debts_ahead": [],
     "doc_type": "JUDGMENT_LIEN",
     "equity_behind": null,
     "equity_share_behind": null,
@@ -567,6 +676,8 @@
     "kind": "debt",
     "land_contracts_ahead_amount_unstated": [],
     "mortgages_between_recordings": [],
+    "own_debt_papers": [],
+    "papers_amount_ahead": 0,
     "partial_releases": [],
     "parties": [
      "TESTOWNER CREDIT LLC (creditor)",
@@ -598,6 +709,24 @@
      "fl.testcounty.parcels:C-1"
     ],
     "assignments": 0,
+    "debts_ahead": [
+     {
+      "amount": 25000.0,
+      "amount_from": "fl.testcounty.or:i1",
+      "debt": "fl.testcounty.or:i1",
+      "maybe_same": [],
+      "note": null,
+      "papers": [
+       {
+        "agreement_reason": null,
+        "record": "fl.testcounty.or:i1",
+        "same_as": [],
+        "uid": "fl.testcounty.or:i1"
+       }
+      ],
+      "papers_amount": 25000.0
+     }
+    ],
     "doc_type": "LIS_PENDENS",
     "equity_behind": null,
     "equity_share_behind": null,
@@ -606,6 +735,8 @@
     "kind": "debt",
     "land_contracts_ahead_amount_unstated": [],
     "mortgages_between_recordings": [],
+    "own_debt_papers": [],
+    "papers_amount_ahead": 25000.0,
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (debtor)"
@@ -639,6 +770,40 @@
      "fl.testcounty.parcels:C-1"
     ],
     "assignments": 0,
+    "debts_ahead": [
+     {
+      "amount": 25000.0,
+      "amount_from": "fl.testcounty.or:i1",
+      "debt": "fl.testcounty.or:i1",
+      "maybe_same": [],
+      "note": null,
+      "papers": [
+       {
+        "agreement_reason": null,
+        "record": "fl.testcounty.or:i1",
+        "same_as": [],
+        "uid": "fl.testcounty.or:i1"
+       }
+      ],
+      "papers_amount": 25000.0
+     },
+     {
+      "amount": null,
+      "amount_from": null,
+      "debt": "fl.testcounty.or:lp1",
+      "maybe_same": [],
+      "note": null,
+      "papers": [
+       {
+        "agreement_reason": null,
+        "record": "fl.testcounty.or:lp1",
+        "same_as": [],
+        "uid": "fl.testcounty.or:lp1"
+       }
+      ],
+      "papers_amount": 0.0
+     }
+    ],
     "doc_type": "MORTGAGE",
     "equity_behind": null,
     "equity_share_behind": null,
@@ -647,6 +812,8 @@
     "kind": "mortgage",
     "land_contracts_ahead_amount_unstated": [],
     "mortgages_between_recordings": [],
+    "own_debt_papers": [],
+    "papers_amount_ahead": 25000.0,
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)"
@@ -697,10 +864,25 @@
   ]
  },
  "stack_lien": {
+  "agreements": [],
   "encumbrances": [
    {
     "amount": 80000.0,
     "assignments": [],
+    "debt": {
+     "agreement": null,
+     "agreement_reason": null,
+     "amount_counted": 80000.0,
+     "amount_from": "fl.testcounty.or:m1",
+     "debt": "fl.testcounty.or:m1",
+     "maybe_same": [],
+     "note": null,
+     "open": false,
+     "papers": [
+      "fl.testcounty.or:m1"
+     ],
+     "same_as": []
+    },
     "doc_type": "MORTGAGE",
     "doc_type_raw": "MORTGAGE",
     "holder_of_record": [],
@@ -735,6 +917,20 @@
    {
     "amount": 40000.0,
     "assignments": [],
+    "debt": {
+     "agreement": null,
+     "agreement_reason": null,
+     "amount_counted": 40000.0,
+     "amount_from": "fl.testcounty.or:m2",
+     "debt": "fl.testcounty.or:m2",
+     "maybe_same": [],
+     "note": null,
+     "open": false,
+     "papers": [
+      "fl.testcounty.or:m2"
+     ],
+     "same_as": []
+    },
     "doc_type": "MORTGAGE",
     "doc_type_raw": "MORTGAGE",
     "holder_of_record": [],
@@ -768,6 +964,20 @@
    {
     "amount": 3000.0,
     "assignments": [],
+    "debt": {
+     "agreement": null,
+     "agreement_reason": null,
+     "amount_counted": 3000.0,
+     "amount_from": "fl.testcounty.or:i9",
+     "debt": "fl.testcounty.or:i9",
+     "maybe_same": [],
+     "note": null,
+     "open": false,
+     "papers": [
+      "fl.testcounty.or:i9"
+     ],
+     "same_as": []
+    },
     "doc_type": "MECHANICS_LIEN",
     "doc_type_raw": "TEST CLAIM OF LIEN (satisfied)",
     "holder_of_record": [],
@@ -798,6 +1008,20 @@
    {
     "amount": null,
     "assignments": [],
+    "debt": {
+     "agreement": null,
+     "agreement_reason": null,
+     "amount_counted": null,
+     "amount_from": null,
+     "debt": "fl.testcounty.or:lp2",
+     "maybe_same": [],
+     "note": null,
+     "open": false,
+     "papers": [
+      "fl.testcounty.or:lp2"
+     ],
+     "same_as": []
+    },
     "doc_type": "LIS_PENDENS",
     "doc_type_raw": "LIS_PENDENS",
     "holder_of_record": [],
@@ -841,6 +1065,20 @@
       "recorded_on": "2025-01-10"
      }
     ],
+    "debt": {
+     "agreement": null,
+     "agreement_reason": null,
+     "amount_counted": 25000.0,
+     "amount_from": "fl.testcounty.or:i1",
+     "debt": "fl.testcounty.or:i1",
+     "maybe_same": [],
+     "note": null,
+     "open": true,
+     "papers": [
+      "fl.testcounty.or:i1"
+     ],
+     "same_as": []
+    },
     "doc_type": "JUDGMENT_LIEN",
     "doc_type_raw": "JUDGMENT_LIEN",
     "holder_of_record": [
@@ -877,6 +1115,20 @@
    {
     "amount": null,
     "assignments": [],
+    "debt": {
+     "agreement": null,
+     "agreement_reason": null,
+     "amount_counted": null,
+     "amount_from": null,
+     "debt": "fl.testcounty.or:lp1",
+     "maybe_same": [],
+     "note": null,
+     "open": true,
+     "papers": [
+      "fl.testcounty.or:lp1"
+     ],
+     "same_as": []
+    },
     "doc_type": "LIS_PENDENS",
     "doc_type_raw": "LIS_PENDENS",
     "holder_of_record": [],
@@ -909,6 +1161,20 @@
    {
     "amount": 30000.0,
     "assignments": [],
+    "debt": {
+     "agreement": null,
+     "agreement_reason": null,
+     "amount_counted": 30000.0,
+     "amount_from": "fl.testcounty.or:m3",
+     "debt": "fl.testcounty.or:m3",
+     "maybe_same": [],
+     "note": null,
+     "open": true,
+     "papers": [
+      "fl.testcounty.or:m3"
+     ],
+     "same_as": []
+    },
     "doc_type": "MORTGAGE",
     "doc_type_raw": "MORTGAGE",
     "holder_of_record": [],
@@ -951,6 +1217,15 @@
     "value_less_open_mortgages": 170000.0
    }
   ],
+  "mortgage_debts": {
+   "debts": 1,
+   "principal_known": 30000.0,
+   "principal_papers": 30000.0,
+   "refs": [
+    "fl.testcounty.or:m3"
+   ],
+   "without_amount": 0
+  },
   "note": "priority here is recording order; state and property tax liens count as senior whatever their date, federal tax liens by their filing date (26 U.S.C. 6323(a)), same-day recordings as senior (their order is unknown), and a purchase-money mortgage can outrank an earlier judgment lien: confirm the order with a title search. Delinquent property tax counts as senior at an unknown amount; the owner share is an equal split unless a deed states one. A land contract ahead counts only at an amount its record states; one with none is listed (land_contracts_ahead_amount_unstated), not subtracted",
   "owner_share": 1.0,
   "owner_share_basis": "equal_split_assumed",
@@ -968,6 +1243,7 @@
    ],
    "lien": "i1",
    "mortgages_between_recordings": [],
+   "own_debt_papers": [],
    "rank": 2,
    "recorded_on": "2022-03-01",
    "same_day_as_lien": [],
@@ -976,7 +1252,9 @@
    "senior_amount_unknown": [
     "fl.testcounty.parcels:C-1"
    ],
-   "senior_land_contracts_amount_unstated": []
+   "senior_debts": [],
+   "senior_land_contracts_amount_unstated": [],
+   "senior_papers_amount": 0
   },
   "positions": [
    {
@@ -986,6 +1264,7 @@
      "fl.testcounty.parcels:C-1"
     ],
     "assignments": 1,
+    "debts_ahead": [],
     "doc_type": "JUDGMENT_LIEN",
     "equity_behind": null,
     "equity_share_behind": null,
@@ -996,6 +1275,8 @@
     "kind": "debt",
     "land_contracts_ahead_amount_unstated": [],
     "mortgages_between_recordings": [],
+    "own_debt_papers": [],
+    "papers_amount_ahead": 0,
     "partial_releases": [],
     "parties": [
      "TESTOWNER CREDIT LLC (creditor)",
@@ -1027,6 +1308,24 @@
      "fl.testcounty.parcels:C-1"
     ],
     "assignments": 0,
+    "debts_ahead": [
+     {
+      "amount": 25000.0,
+      "amount_from": "fl.testcounty.or:i1",
+      "debt": "fl.testcounty.or:i1",
+      "maybe_same": [],
+      "note": null,
+      "papers": [
+       {
+        "agreement_reason": null,
+        "record": "fl.testcounty.or:i1",
+        "same_as": [],
+        "uid": "fl.testcounty.or:i1"
+       }
+      ],
+      "papers_amount": 25000.0
+     }
+    ],
     "doc_type": "LIS_PENDENS",
     "equity_behind": null,
     "equity_share_behind": null,
@@ -1035,6 +1334,8 @@
     "kind": "debt",
     "land_contracts_ahead_amount_unstated": [],
     "mortgages_between_recordings": [],
+    "own_debt_papers": [],
+    "papers_amount_ahead": 25000.0,
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (debtor)"
@@ -1068,6 +1369,40 @@
      "fl.testcounty.parcels:C-1"
     ],
     "assignments": 0,
+    "debts_ahead": [
+     {
+      "amount": 25000.0,
+      "amount_from": "fl.testcounty.or:i1",
+      "debt": "fl.testcounty.or:i1",
+      "maybe_same": [],
+      "note": null,
+      "papers": [
+       {
+        "agreement_reason": null,
+        "record": "fl.testcounty.or:i1",
+        "same_as": [],
+        "uid": "fl.testcounty.or:i1"
+       }
+      ],
+      "papers_amount": 25000.0
+     },
+     {
+      "amount": null,
+      "amount_from": null,
+      "debt": "fl.testcounty.or:lp1",
+      "maybe_same": [],
+      "note": null,
+      "papers": [
+       {
+        "agreement_reason": null,
+        "record": "fl.testcounty.or:lp1",
+        "same_as": [],
+        "uid": "fl.testcounty.or:lp1"
+       }
+      ],
+      "papers_amount": 0.0
+     }
+    ],
     "doc_type": "MORTGAGE",
     "equity_behind": null,
     "equity_share_behind": null,
@@ -1076,6 +1411,8 @@
     "kind": "mortgage",
     "land_contracts_ahead_amount_unstated": [],
     "mortgages_between_recordings": [],
+    "own_debt_papers": [],
+    "papers_amount_ahead": 25000.0,
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)"
@@ -1152,6 +1489,20 @@
    {
     "amount": 80000.0,
     "assignments": [],
+    "debt": {
+     "agreement": null,
+     "agreement_reason": null,
+     "amount_counted": 80000.0,
+     "amount_from": "fl.testcounty.or:m1",
+     "debt": "fl.testcounty.or:m1",
+     "maybe_same": [],
+     "note": null,
+     "open": false,
+     "papers": [
+      "fl.testcounty.or:m1"
+     ],
+     "same_as": []
+    },
     "doc_type": "MORTGAGE",
     "doc_type_raw": "MORTGAGE",
     "holder_of_record": [],
@@ -1187,6 +1538,20 @@
    {
     "amount": 40000.0,
     "assignments": [],
+    "debt": {
+     "agreement": null,
+     "agreement_reason": null,
+     "amount_counted": 40000.0,
+     "amount_from": "fl.testcounty.or:m2",
+     "debt": "fl.testcounty.or:m2",
+     "maybe_same": [],
+     "note": null,
+     "open": false,
+     "papers": [
+      "fl.testcounty.or:m2"
+     ],
+     "same_as": []
+    },
     "doc_type": "MORTGAGE",
     "doc_type_raw": "MORTGAGE",
     "holder_of_record": [],
@@ -1221,6 +1586,20 @@
    {
     "amount": 3000.0,
     "assignments": [],
+    "debt": {
+     "agreement": null,
+     "agreement_reason": null,
+     "amount_counted": 3000.0,
+     "amount_from": "fl.testcounty.or:i9",
+     "debt": "fl.testcounty.or:i9",
+     "maybe_same": [],
+     "note": null,
+     "open": false,
+     "papers": [
+      "fl.testcounty.or:i9"
+     ],
+     "same_as": []
+    },
     "doc_type": "MECHANICS_LIEN",
     "doc_type_raw": "TEST CLAIM OF LIEN (satisfied)",
     "holder_of_record": [],
@@ -1252,6 +1631,20 @@
    {
     "amount": null,
     "assignments": [],
+    "debt": {
+     "agreement": null,
+     "agreement_reason": null,
+     "amount_counted": null,
+     "amount_from": null,
+     "debt": "fl.testcounty.or:lp2",
+     "maybe_same": [],
+     "note": null,
+     "open": false,
+     "papers": [
+      "fl.testcounty.or:lp2"
+     ],
+     "same_as": []
+    },
     "doc_type": "LIS_PENDENS",
     "doc_type_raw": "LIS_PENDENS",
     "holder_of_record": [],
@@ -1296,6 +1689,20 @@
       "recorded_on": "2025-01-10"
      }
     ],
+    "debt": {
+     "agreement": null,
+     "agreement_reason": null,
+     "amount_counted": 25000.0,
+     "amount_from": "fl.testcounty.or:i1",
+     "debt": "fl.testcounty.or:i1",
+     "maybe_same": [],
+     "note": null,
+     "open": true,
+     "papers": [
+      "fl.testcounty.or:i1"
+     ],
+     "same_as": []
+    },
     "doc_type": "JUDGMENT_LIEN",
     "doc_type_raw": "JUDGMENT_LIEN",
     "holder_of_record": [
@@ -1333,6 +1740,20 @@
    {
     "amount": null,
     "assignments": [],
+    "debt": {
+     "agreement": null,
+     "agreement_reason": null,
+     "amount_counted": null,
+     "amount_from": null,
+     "debt": "fl.testcounty.or:lp1",
+     "maybe_same": [],
+     "note": null,
+     "open": true,
+     "papers": [
+      "fl.testcounty.or:lp1"
+     ],
+     "same_as": []
+    },
     "doc_type": "LIS_PENDENS",
     "doc_type_raw": "LIS_PENDENS",
     "holder_of_record": [],
@@ -1366,6 +1787,20 @@
    {
     "amount": 30000.0,
     "assignments": [],
+    "debt": {
+     "agreement": null,
+     "agreement_reason": null,
+     "amount_counted": 30000.0,
+     "amount_from": "fl.testcounty.or:m3",
+     "debt": "fl.testcounty.or:m3",
+     "maybe_same": [],
+     "note": null,
+     "open": true,
+     "papers": [
+      "fl.testcounty.or:m3"
+     ],
+     "same_as": []
+    },
     "doc_type": "MORTGAGE",
     "doc_type_raw": "MORTGAGE",
     "holder_of_record": [],

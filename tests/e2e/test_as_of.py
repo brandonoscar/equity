@@ -181,7 +181,8 @@ def test_the_stack_is_cut_to_the_date(con: duckdb.DuckDBPyConnection) -> None:
     assert docs["i9"]["release_without_date"] is True
     assert docs["i1"]["assignments"] == []  # the assignment a1 is recorded 2025-01-10
     assert s["mortgages_open"] == {"refs": [f"{OR}:m2"], "principal_known": 40000.0,
-                                   "without_amount": 0}  # fmt: skip
+                                   "without_amount": 0, "debts": 1,
+                                   "principal_papers": 40000.0}  # fmt: skip
     # the value of the latest tax year up to 2024 (2023, from value_history), and no tax
     # delinquency observed by then
     assert (s["value"], s["value_tax_year"], s["value_basis"]) == (150000, 2023, "appraised")

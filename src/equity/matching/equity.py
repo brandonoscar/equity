@@ -41,6 +41,12 @@ Mortgage amounts are the amounts secured when recorded, not today's balance, so 
 an upper bound and equity a lower bound. A mortgage spanning several lots counts once per
 debtor, at its full amount.
 
+One debt recorded more than once (a correction, a re-recording, mortgages joined by a
+consolidation agreement) counts once: open_mortgage_amount and equity_est take one amount per
+debt (equity.matching.same_debt, whose reasons mortgage_status keeps per paper).
+open_mortgages counts the papers, open_mortgage_debts the debts, and
+open_mortgage_papers_amount adds up every open paper as recorded.
+
 A deed of trust (doc_type DEED_OF_TRUST, e.g. the Utah County Recorder's D TR / TR D) counts
 as a mortgage throughout: borrower, release and sale rules are the same.
 
@@ -57,6 +63,9 @@ debtor only when one of its borrowers has the debtor's name_key.
 
 from __future__ import annotations
 
+import datetime as dt
+import json
+import tempfile
 from pathlib import Path
 
 import duckdb
@@ -168,21 +177,68 @@ FROM m_docs m LEFT JOIN sold ON sold.instrument_uid = m.instrument_uid
                             AND sold.lot_uid = m.lot_uid
 LEFT JOIN rl_link l ON l.mortgage_uid = m.instrument_uid
 WHERE m.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST');
+"""
+
+# One debt, however often it was recorded (equity.matching.same_debt): mortgage_status gains
+#   record_uid     the first recording of the same mortgage (its corrections and re-recordings
+#                  share it); debt_uid: of the debt, one for the mortgages an agreement joins
+#   debt_open      false when another recording of the debt is released, or the agreement is
+#   debt_amount    the one amount counted for the debt; debt_papers_amount: every open paper's
+#   debt_unstated  mortgages of the debt whose amount no paper states
+#   agreement_uid, agreement_on, agreement_amount  the agreement whose amount is counted
+#   debt_same_as, debt_agreement, debt_note, debt_maybe_same  why, as same_debt words it
+DEBT_INPUT_SQL = """
+CREATE TEMP TABLE sd_lot AS
+SELECT lot_uid FROM m_docs WHERE doc_type = 'MORTGAGE' GROUP BY lot_uid
+HAVING count(DISTINCT instrument_uid) > 1
+UNION
+SELECT DISTINCT l.parcel_uid FROM m_lot l JOIN m_inst i USING (instrument_uid)
+WHERE i.doc_type IN ('MODIFICATION', 'EXTENSION') AND l.parcel_uid IN (SELECT lot_uid FROM m_docs);
+CREATE TEMP TABLE sd_doc AS
+SELECT DISTINCT instrument_uid, 'mortgage' AS kind FROM m_docs
+WHERE doc_type = 'MORTGAGE' AND lot_uid IN (SELECT lot_uid FROM sd_lot)
+UNION
+SELECT DISTINCT i.instrument_uid, 'agreement' FROM m_inst i JOIN m_lot l USING (instrument_uid)
+WHERE i.doc_type IN ('MODIFICATION', 'EXTENSION') AND l.parcel_uid IN (SELECT lot_uid FROM sd_lot);
+"""
+
+DEBT_SQL = """
+CREATE OR REPLACE TEMP TABLE mortgage_status AS
+SELECT m.*, coalesce(s.record_uid, m.instrument_uid) AS record_uid,
+       coalesce(s.debt_uid, m.instrument_uid) AS debt_uid,
+       coalesce(s.debt_open, m.status = 'open') AS debt_open,
+       CASE WHEN s.paper_uid IS NULL THEN m.principal_amount ELSE s.debt_amount END
+           AS debt_amount,
+       CASE WHEN s.paper_uid IS NULL THEN coalesce(m.principal_amount, 0)
+            ELSE s.debt_papers_amount END AS debt_papers_amount,
+       CASE WHEN s.paper_uid IS NULL THEN CAST(m.principal_amount IS NULL AS INTEGER)
+            ELSE s.debt_unstated END AS debt_unstated,
+       s.agreement_uid, s.agreement_on, s.agreement_amount, s.debt_same_as,
+       s.debt_agreement, s.debt_note, s.debt_maybe_same
+FROM mortgage_status m LEFT JOIN sd_out s ON s.paper_uid = m.instrument_uid;
+"""
+
+DEBTOR_SQL = """
 CREATE TEMP TABLE debtor_mortgages AS
 WITH dk AS (
     SELECT party_id, list(DISTINCT name_key) AS ks FROM debtors
     WHERE party_id IN (SELECT debtor_party_id FROM matches) GROUP BY party_id
 )
-SELECT x.debtor_party_id, count(*) AS open_mortgages,
-       sum(x.principal_amount) AS open_mortgage_amount,
-       count(*) FILTER (WHERE x.principal_amount IS NULL) AS open_mortgages_no_amount
-FROM (SELECT DISTINCT mp.debtor_party_id, s.instrument_uid, s.principal_amount
+SELECT x.debtor_party_id, sum(x.papers) AS open_mortgages, count(*) AS open_mortgage_debts,
+       sum(x.debt_amount) AS open_mortgage_amount,
+       sum(x.debt_papers_amount) AS open_mortgage_papers_amount,
+       count(*) FILTER (WHERE x.debt_unstated > 0) AS open_mortgages_no_amount
+FROM (SELECT mp.debtor_party_id, s.debt_uid, count(DISTINCT s.instrument_uid) AS papers,
+             any_value(s.debt_amount) AS debt_amount,
+             any_value(s.debt_papers_amount) AS debt_papers_amount,
+             any_value(s.debt_unstated) AS debt_unstated
       FROM (SELECT DISTINCT debtor_party_id, parcel_uid FROM matches) mp
       JOIN mortgage_status s ON s.parcel_uid = mp.parcel_uid
       LEFT JOIN m_ks b ON b.instrument_uid = s.instrument_uid AND b.role = 'borrower'
       LEFT JOIN dk ON dk.party_id = mp.debtor_party_id
-      WHERE s.status = 'open'
-        AND (NOT s.via_unit OR coalesce(list_has_any(b.ks, dk.ks), false))) x
+      WHERE s.status = 'open' AND s.debt_open
+        AND (NOT s.via_unit OR coalesce(list_has_any(b.ks, dk.ks), false))
+      GROUP BY mp.debtor_party_id, s.debt_uid) x
 GROUP BY x.debtor_party_id;
 -- Counties (parcel id FIPS prefix) where the recorder sources have any recorded lot.
 CREATE TEMP TABLE recorder_county AS
@@ -195,7 +251,9 @@ FROM (SELECT DISTINCT debtor_party_id, parcel_uid FROM matches WHERE parcel_uid 
 GROUP BY debtor_party_id;
 CREATE OR REPLACE TEMP TABLE debtor_summary AS
 SELECT d.*, coalesce(m.open_mortgages, 0) AS open_mortgages,
+       coalesce(m.open_mortgage_debts, 0) AS open_mortgage_debts,
        coalesce(m.open_mortgage_amount, 0) AS open_mortgage_amount,
+       coalesce(m.open_mortgage_papers_amount, 0) AS open_mortgage_papers_amount,
        coalesce(m.open_mortgages_no_amount, 0) AS open_mortgages_no_amount,
        coalesce(c.mortgages_checked, false) AS mortgages_checked,
        CASE WHEN c.mortgages_checked
@@ -287,6 +345,87 @@ def county_links(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str])
         con.execute(f"DROP TABLE {v}")
 
 
+def one_debt(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]) -> None:
+    """mortgage_status's debt columns: which mortgages are one debt, and the one amount."""
+    from equity.matching import same_debt
+    from equity.matching.resolve import COLUMNS, _view
+
+    con.execute(DEBT_INPUT_SQL)
+    _view(con, "sd_inst", lake, sources, "instrument",
+          {**COLUMNS["instrument"], "executed_on": "DATE"})  # fmt: skip
+    released = dict(con.execute("""
+        SELECT s.instrument_uid, bool_or(s.status <> 'open') FROM mortgage_status s
+        GROUP BY 1""").fetchall())  # fmt: skip
+    paid: dict[str, dt.date | None] = {}
+    for uid, on, blank in con.execute("""
+        SELECT x.uid, max(r.recorded_on), bool_or(r.recorded_on IS NULL) FROM (
+            SELECT to_uid AS uid, from_uid AS by_uid FROM m_ref WHERE ref_type = 'releases'
+            UNION SELECT mortgage_uid, release_uid FROM party_release) x
+        LEFT JOIN sd_inst r ON r.instrument_uid = x.by_uid
+        WHERE x.uid IN (SELECT instrument_uid FROM sd_doc) GROUP BY 1""").fetchall():
+        paid[uid] = None if blank else on
+    papers = [
+        same_debt.Paper(
+            uid=uid, kind=kind, on=on, amount=amount, raw=raw,
+            released=bool(released.get(uid)) or uid in paid, released_on=paid.get(uid),
+            debtors=frozenset(debtors or ()), creditors=frozenset(creditors or ()),
+            lots=frozenset(lots or ()), signed_on=signed,
+        )
+        for uid, kind, on, amount, raw, signed, debtors, creditors, lots in con.execute("""
+            SELECT d.instrument_uid, any_value(d.kind), min(i.recorded_on),
+                   any_value(i.principal_amount), any_value(i.doc_type_raw), min(i.executed_on),
+                   any_value(b.ks), any_value(l.ks), any_value(t.lots)
+            FROM sd_doc d JOIN sd_inst i ON i.instrument_uid = d.instrument_uid
+            LEFT JOIN m_ks b ON b.instrument_uid = d.instrument_uid AND b.role = 'borrower'
+            LEFT JOIN m_ks l ON l.instrument_uid = d.instrument_uid AND l.role = 'lender'
+            LEFT JOIN (SELECT instrument_uid, list(DISTINCT parcel_uid) AS lots FROM m_lot
+                       WHERE instrument_uid IN (SELECT instrument_uid FROM sd_doc)
+                       GROUP BY 1) t ON t.instrument_uid = d.instrument_uid
+            GROUP BY d.instrument_uid ORDER BY d.instrument_uid""").fetchall()
+    ]  # fmt: skip
+    marks = ", ".join(f"'{r}'" for r in same_debt.REFS)
+    refs = con.execute(f"""
+        SELECT DISTINCT from_uid, to_uid, ref_type FROM m_ref
+        WHERE ref_type IN ({marks}) AND (
+            from_uid IN (SELECT instrument_uid FROM sd_doc)
+            OR to_uid IN (SELECT instrument_uid FROM sd_doc))""").fetchall()  # noqa: S608  # fmt: skip
+    by = {p.uid: p for p in papers}
+    rows = []
+    for d in same_debt.group(papers, refs):
+        ag = by[d.agreement] if d.agreement and d.amount_from == d.agreement else None
+        for p in d.papers:
+            if p["uid"] == d.agreement:
+                continue
+            rows.append([
+                p["uid"], p["record"], d.uid, d.open, d.amount, d.papers_amount, len(d.unstated),
+                ag.uid if ag else None, ag.on if ag else None, d.amount if ag else None,
+                [f"{s['reason']} {s['uid']}" for s in p["same_as"]],
+                f"{p['agreement_reason']} {d.agreement}" if d.agreement else None,
+                d.note, d.maybe_same])  # fmt: skip
+    con.execute("""
+        CREATE TEMP TABLE sd_out (paper_uid VARCHAR, record_uid VARCHAR, debt_uid VARCHAR,
+            debt_open BOOLEAN, debt_amount DOUBLE, debt_papers_amount DOUBLE,
+            debt_unstated INTEGER, agreement_uid VARCHAR, agreement_on DATE,
+            agreement_amount DOUBLE, debt_same_as VARCHAR[], debt_agreement VARCHAR,
+            debt_note VARCHAR, debt_maybe_same VARCHAR[])""")
+    with tempfile.TemporaryDirectory() as tmp:  # one file: a row at a time is slow in a state run
+        path = Path(tmp) / "debts.json"
+        with path.open("w") as f:
+            for r in rows:
+                f.write(json.dumps(r, default=str) + "\n")
+        cols = [r[0] for r in con.execute("DESCRIBE sd_out").fetchall()]
+        types = [r[1] for r in con.execute("DESCRIBE sd_out").fetchall()]
+        if rows:
+            pick = ", ".join(
+                f"CAST(json_extract(j, '$[{i}]') AS {t}) AS {c}" if t.endswith("[]")
+                else f"CAST(json_extract_string(j, '$[{i}]') AS {t}) AS {c}"
+                for i, (c, t) in enumerate(zip(cols, types, strict=True)))  # fmt: skip
+            con.execute(f"""INSERT INTO sd_out SELECT {pick} FROM read_json_objects(
+                '{path}', format='newline_delimited') t(j)""")  # noqa: S608  # fmt: skip
+    con.execute(DEBT_SQL)
+    con.execute("DROP VIEW sd_inst; DROP TABLE sd_out; DROP TABLE sd_doc; DROP TABLE sd_lot")
+
+
 def compute(
     con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str], link_sources: list[str]
 ) -> None:
@@ -297,6 +436,8 @@ def compute(
     release_links.link(con)
     county_links(con, lake, sources)
     con.execute(STATUS_SQL)
+    one_debt(con, lake, sources)
+    con.execute(DEBTOR_SQL)
     con.execute(
         "DROP TABLE IF EXISTS rl_names; DROP TABLE IF EXISTS rl_assignee; "
         "DROP TABLE IF EXISTS rl_pair; DROP TABLE IF EXISTS rl_docs; "
