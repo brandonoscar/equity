@@ -604,8 +604,10 @@ Not built:
 ## Counties with no debt list, checked 2026-12-28
 
 Built: `sc.florence.delinquent_tax_sale` (717 parcels and 263 mobile homes),
-`mt.stillwater.delinquent_taxes` (636 accounts, $638,639.05) and `mt.sanders.delinquent_taxes`
-(208 accounts, $342,513.96).
+`mt.stillwater.delinquent_taxes` (636 accounts, $638,639.05), `mt.sanders.delinquent_taxes`
+(208 accounts, $342,513.96), `mt.gallatin.delinquent_taxes` (1,575 parcels, $5,661,376.24),
+`sd.lawrence.delinquent_taxes` (408 parcels, $1,013,059.93) and `tn.weakley.delinquent_taxes`
+(498 receipts, $192,877.50).
 
 | County | What it posts | Why not |
 |---|---|---|
@@ -629,3 +631,11 @@ Built: `sc.florence.delinquent_tax_sale` (717 parcels and 263 mobile homes),
 | Knox TN | Tax Sale 25 results and confirming decree (June 2026) | Results of parcels sold, not a list of debts; the next sale's list is published when the court sets a date |
 | Warren OH | Auditor's 2026 delinquent tax list | robots.txt bars ClaudeBot by name from the whole site |
 | Dodge WI | October 2026 in rem petition (48 parcels) | The page answers with a bot check |
+| Arlington VA | Delinquent real estate, business and vehicle tax lists (December 7, 2026) | The site's terms allow downloads "for non commercial, personal use only" |
+| Gloucester VA | Delinquent tax lists as of June 30, 2026 | The host the files are on answers 403 to every request |
+| Carver MN, Pennington MN | Delinquent tax pages | The sites refuse the request |
+| Gooding ID | Pending tax deeds, 3 parcels | The deadline passed on May 18, 2026 |
+| Hawkins TN | Chancery Court delinquent taxes | Only on CitiSen Portal, skipped by the owner |
+| Roane TN, Bonner ID, Clark ID | Tax sale pages | No list posted on 2026-12-28 |
+| Oglala Lakota SD | Delinquent tax list | robots.txt bars ClaudeBot and anthropic-ai from the whole site |
+| Brown SD | Notice of delinquency (December 1, 2026) | Only in a newspaper; none linked from the treasurer's page |

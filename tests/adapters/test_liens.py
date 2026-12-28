@@ -726,6 +726,18 @@ def test_header_names_name_a_column_the_sheet_leaves_blank(tmp_path: Path) -> No
                    "listed": "2023-12-31"}  # fmt: skip
 
 
+def test_headerless_keeps_the_first_row_of_a_sheet_with_no_headings(tmp_path: Path) -> None:
+    cfg = _cfg(tmp_path, api="xlsx", url="https://x.test/list.xlsx", portal=None, dataset=None,
+               parcel=None, county_fips="46", released_on=None, header_row=0, headerless=True,
+               header_names=["name", "due"], date_field="listed", listed_on="listed",
+               uid=["name"], amount="due", skip_rows={"name": "^$"},
+               parties=[{"role": "debtor", "name": "name"}])  # fmt: skip
+    a = lien_adapter_for(load_lien_config(cfg))(_client({"list.xlsx": _xlsx([
+        ["Bee Inc", "40"], ["Cee Inc", "50"], ["", "90"]])}))  # fmt: skip
+    rows = json.loads(a.fetch(FetchRequest({"file": "all"})).content)["rows"]
+    assert [(r["name"], r["due"]) for r in rows] == [("Bee Inc", "40"), ("Cee Inc", "50")]
+
+
 def test_arcgis_source_windows_by_date(tmp_path: Path) -> None:
     cfg = _cfg(tmp_path, api="arcgis", layer_url="https://g.test/FeatureServer/0", portal=None,
                dataset=None, where="disposition LIKE 'Responsible%'", released_on=None,

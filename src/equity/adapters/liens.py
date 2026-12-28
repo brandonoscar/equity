@@ -247,6 +247,8 @@ Config keys:
   header_names        file apis: the columns' field names, in order, in place of the header row's
                       own text (a merged 'Address' heading over a number and a street column
                       leaves the second one nameless, and a nameless column is dropped)
+  headerless          file apis: true when the file has no header row, so its first row is data
+                      (with header_names)
   html_text_rows      html: {names, row, more}: a list typed as spaced text, one record per
                       line that `row` matches (one group per name); the lines right after it
                       that `more` matches continue its first column
@@ -2691,7 +2693,8 @@ class LienAdapter(Adapter):
             cols = [i for i, h in enumerate(table[0]) if _header(h) in cfg["select"]]
             table = [[r[i] if i < len(r) else "" for i in cols] for r in table]
         if cfg.get("header_names") and table:
-            table = [[str(n) for n in cfg["header_names"]], *table[1:]]
+            table = [[str(n) for n in cfg["header_names"]],
+                     *table[0 if cfg.get("headerless") else 1:]]  # fmt: skip
         as_of = cfg.get("as_of")
         listed = text_date(banner, str(as_of.get("after", ""))) if as_of else None
         rows: list[dict[str, Any]] = []

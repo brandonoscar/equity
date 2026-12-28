@@ -778,6 +778,7 @@ sources:
   ct.enfield.delinquent_taxes: tax_delinquency
   co.pueblo.tax_lien_sale: tax_delinquency
   ri.east_providence.tax_sale: tax_delinquency
+  sd.lawrence.delinquent_taxes: tax_delinquency
   sd.meade.delinquent_taxes: tax_delinquency
   de.kent.sheriff_sale_results: foreclosure
   va.northampton.unpaid_bills: tax_delinquency
@@ -812,6 +813,7 @@ sources:
   mt.big_horn.delinquent_taxes: tax_delinquency
   mt.cascade.delinquent_taxes: tax_delinquency
   mt.fergus.delinquent_taxes: tax_delinquency
+  mt.gallatin.delinquent_taxes: tax_delinquency
   mt.hill.delinquent_taxes: tax_delinquency
   mt.lewis_and_clark.delinquent_taxes: tax_delinquency
   mt.park.delinquent_taxes: tax_delinquency
@@ -953,6 +955,7 @@ sources:
   oh.henry.sheriff_sales: foreclosure
   oh.henry.tax_sales: foreclosure
   tn.montgomery.tax_sale_results: foreclosure
+  tn.weakley.delinquent_taxes: tax_delinquency
   oh.hancock.sheriff_sales: foreclosure
   oh.hancock.sheriff_sales_archive: foreclosure
   oh.marion.sheriff_sales: foreclosure
