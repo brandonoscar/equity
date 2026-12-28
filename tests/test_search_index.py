@@ -1483,3 +1483,80 @@ def test_a_recorded_judgment_shows_what_its_entry_says_it_is(tmp_path: Path) -> 
     assert judgment_classes(con, docs) == {(wv, "i1"): "state_money_judgment",
                                            (wv, "i2"): "unclear"}  # fmt: skip
     assert judgment_classes(con, []) == {}
+
+
+def test_grade_pair_reads_an_address_spelled_two_ways_as_one(
+    rich: duckdb.DuckDBPyConnection,
+) -> None:
+    """The matcher's address key is street_norm(street) + ZIP: FOURTH ST and 4TH ST, or a street
+    with and without its city, are one address (the hand check of 2026-12-28 found such pairs
+    graded B)."""
+    from equity.search import grade_pair
+
+    rich.execute("INSERT INTO addresses VALUES "
+                 "('a-d-4', '412 FOURTH STREET', 'COLUMBUS', 'OH', '43215', '412 FOURTH STREET'), "
+                 "('a-o-4', '412 4TH ST', NULL, 'OH', '43215', '412 4TH ST'), "
+                 "('a-s-4', '77 W 4 AVE', 'COLUMBUS', 'OH', '43215', '77 W 4 AVE'), "
+                 "('a-o-9', '9 OAK RD', 'COLUMBUS', 'OH', '43215', '9 OAK RD'), "
+                 "('a-d-9', '77 WEST FOURTH AVENUE', 'COLUMBUS', 'OH', '43215', "
+                 "'77 WEST FOURTH AVENUE'), "
+                 "('a-x-4', '412 FOURTH STREET', 'COLUMBUS', 'OH', '43216', "
+                 "'412 FOURTH STREET')")  # fmt: skip
+    rich.execute("INSERT INTO parcels VALUES ('oh.franklin.parcels', '39049-010-4', '39049', "
+                 "'010-4', 'a-s-4', NULL, NULL)")  # fmt: skip
+    rich.execute(
+        "INSERT INTO names (source_id, party_id, raw_name, party_kind, address_id) VALUES "
+        "('oh.cuyahoga.liens', 'd4', 'TESTOWNER FOUR', 'person', 'a-d-4'), "
+        "('oh.franklin.parcels', 'o4', 'TESTOWNER FOUR', 'person', 'a-o-4'), "
+        "('oh.cuyahoga.liens', 'd9', 'TESTOWNER NINE', 'person', 'a-d-9'), "
+        "('oh.franklin.parcels', 'o9', 'TESTOWNER NINE', 'person', 'a-o-9'), "
+        "('oh.cuyahoga.liens', 'dx', 'TESTOWNER FOUR', 'person', 'a-x-4')"
+    )
+    rich.execute("INSERT INTO owners VALUES ('oh.franklin.parcels', 'o4', '39049-010-1', NULL), "
+                 "('oh.franklin.parcels', 'o9', '39049-010-4', NULL)")  # fmt: skip
+    # mailing address: FOURTH STREET, COLUMBUS = 4TH ST with no city
+    g = grade_pair(rich, "oh.cuyahoga.liens:d4", "oh.franklin.parcels:o4")
+    assert (g["grade"], g["rule"]) == ("A", "name_address")
+    assert "owner's mailing address (a-o-4) spelled another way" in g["evidence"][0]
+    assert "'412 4 ST|43215'" in g["evidence"][0]
+    # property address: WEST FOURTH AVENUE = W 4 AVE
+    g = grade_pair(rich, "oh.cuyahoga.liens:d9", "oh.franklin.parcels:o9")
+    assert (g["grade"], g["rule"]) == ("A", "name_address")
+    assert "owner's property address (a-s-4)" in g["evidence"][0]
+    # the same street in another ZIP is not the same address
+    assert grade_pair(rich, "oh.cuyahoga.liens:dx", "oh.franklin.parcels:o4")["grade"] == "C"
+
+
+def test_search_index_street_norm_is_the_matchers(rich: duckdb.DuckDBPyConnection) -> None:
+    from equity.matching.review import street_macro
+
+    matcher = duckdb.connect()
+    street_macro(matcher)
+    for s in ("412 FOURTH STREET", "412 4TH ST", "P.O. BOX 12", "77 West Fourth Avenue Apt 2"):
+        assert rich.execute("SELECT street_norm(?)", [s]).fetchone() == matcher.execute(
+            "SELECT street_norm(?)", [s]).fetchone()  # fmt: skip
+    assert rich.execute("SELECT street_norm('412 FOURTH STREET')").fetchone() == ("412 4 ST",)
+
+
+def test_leads_grade_an_address_spelled_two_ways_as_one(cat: duckdb.DuckDBPyConnection) -> None:
+    """The stored leads table grades like grade_pair: with no lien on the parcel, the debtor's
+    123 MAIN STREET, COLUMBUS 43215 is the owner's 123 MAIN ST with no city: name_address."""
+    from equity.search_index import store_leads
+
+    compact(cat)
+    (d_addr,) = cat.execute("SELECT address_id FROM names WHERE source_id = 'oh.cuyahoga.liens' "
+                            "AND party_id = 'd1'").fetchone()  # fmt: skip
+    (zip5,) = cat.execute("SELECT zip5 FROM addresses WHERE address_id = ?", [d_addr]).fetchone()
+    cat.execute("DELETE FROM instrument_parcels")  # no lien names the parcel
+    cat.execute("UPDATE parcels SET situs_address_id = NULL")
+    cat.execute("INSERT INTO addresses (address_id, line1, city, state, zip5) VALUES "
+                "('a-o-two', '123 MAIN ST', NULL, 'OH', ?), "
+                "('a-o-far', '123 MAIN ST', NULL, 'OH', '99999')", [zip5])  # fmt: skip
+    cat.execute("UPDATE names SET address_id = 'a-o-two' WHERE source_id = 'oh.franklin.parcels' "
+                "AND party_id = 'o1'")  # fmt: skip
+    store_leads(cat)
+    assert cat.execute("SELECT grade, grade_rule FROM leads").fetchall() == [("A", "name_address")]
+    cat.execute("UPDATE names SET address_id = 'a-o-far' WHERE source_id = 'oh.franklin.parcels' "
+                "AND party_id = 'o1'")  # fmt: skip
+    store_leads(cat)
+    assert cat.execute("SELECT grade FROM leads").fetchall() != [("A",)]  # another ZIP: not A

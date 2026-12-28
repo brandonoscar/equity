@@ -2037,7 +2037,9 @@ def grade_pair(
                            owner record owns
       A matcher_auto       the matcher linked the two automatically
       A name_address       same name_key and the debtor's address is the owner's mailing
-                           address or the owned parcel's property address
+                           address or the owned parcel's property address: the same address
+                           record, or the same street line and ZIP as the matcher compares
+                           them (street_norm: FOURTH ST = 4TH ST; the city is not compared)
       B matcher_review     the matcher linked them for review
       B name_zip           same name_key and ZIP
       C name_only          same name_key only
@@ -2090,6 +2092,19 @@ def grade_pair(
         return {"grade": "A", "rule": "name_address",
                 "evidence": [f"same name_key and the debtor's address is the owner's {where} "
                              f"address ({d['address_id']})"]}  # fmt: skip
+    # The matcher's address key (resolve addr_key): street_norm of the street line plus ZIP 5,
+    # so FOURTH ST and 4TH ST, or one street with and without its city, are the same address.
+    addr = addresses_by_id(con, [d["address_id"], o["address_id"], *situs])
+    key = {i: f"{r['street']}|{r['zip5']}" for i, r in addr.items() if r["street"] and r["zip5"]}
+    mine = key.get(d["address_id"] or "")
+    hit = mine and next((i for i in [o["address_id"], *sorted(situs)] if i and key.get(i) == mine
+                         and i != d["address_id"]), None)  # fmt: skip
+    if hit:
+        where = "mailing" if hit == o["address_id"] else "property"
+        return {"grade": "A", "rule": "name_address",
+                "evidence": [f"same name_key and the debtor's address ({d['address_id']}) is the "
+                             f"owner's {where} address ({hit}) spelled another way: both read "
+                             f"{mine!r}"]}  # fmt: skip
     if links:
         return {"grade": "B", "rule": "matcher_review", "evidence": [f"matcher {links[0][1]}"]}
     if d["zip5"] and d["zip5"] == o["zip5"]:

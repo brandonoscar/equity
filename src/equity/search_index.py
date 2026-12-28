@@ -59,7 +59,7 @@ import yaml
 
 from equity import bankruptcy_facts, chain_of_title, docket_events, parcel_context
 from equity.matching.resolve import DEBT_KINDS, STOP
-from equity.matching.review import WORDS
+from equity.matching.review import street_sql
 from equity.mortgage_search import county_sql
 
 DEFAULT_DB = Path("data/search_index.duckdb")
@@ -959,15 +959,10 @@ def connect(db: Path | str = DEFAULT_DB, read_only: bool = False) -> duckdb.Duck
                 '[^A-Z0-9]+', ' ', 'g')), ' '),
             lambda w: length(w) >= 1 AND w NOT IN ({stop})))), ' ');
     """)
-    # The matcher's street_norm (equity.matching.review.street_macro), as a TEMP macro so a
-    # read-only catalog can use it too.
-    pairs = ", ".join(f"'{k}': '{v}'" for k, v in sorted(WORDS.items()))
-    con.execute(f"""
-        CREATE OR REPLACE {kind} street_norm(s) AS array_to_string(list_transform(
-            list_filter(string_split(trim(regexp_replace(upper(coalesce(s, '')),
-                '[^A-Z0-9 ]+', ' ', 'g')), ' '), lambda w: w <> ''),
-            lambda w: coalesce(MAP {{{pairs}}}[w], w)), ' ');
-    """)
+    # The matcher's street_norm itself (equity.matching.review.street_sql), so an address
+    # search and a grade compare a street as the matcher does: FOURTH = 4TH = 4, P.O. BOX =
+    # PO BOX. (A copy here once lacked those two steps.)
+    con.execute(street_sql(kind))
     con.execute(f"""
         -- American Soundex (first letter + 3 digits; H and W do not separate equal codes).
         CREATE OR REPLACE {kind} sx_codes(sx_w) AS list_transform(string_split(sx_w, ''),
@@ -1867,9 +1862,17 @@ WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (ever
     JOIN parcels p ON p.source_id = owned.src AND p.parcel_uid = owned.parcel_uid
     JOIN names n ON n.source_id = owned.src AND n.party_id = owned.pid
     WHERE p.situs_address_id IS NOT NULL
-), addr AS (  -- a JR and a SR at one address are two people: conflicting suffixes never pair
-    SELECT DISTINCT dn.lead_id FROM dn JOIN oaddr USING (lead_id, address_id)
-    WHERE dn.sfx IS NULL OR oaddr.sfx IS NULL OR dn.sfx = oaddr.sfx
+), akey AS (  -- the matcher's address key (resolve addr_key): street_norm(street) + ZIP 5
+    SELECT address_id, street_norm(line1) || '|' || zip5 AS k FROM addresses
+    WHERE address_id IN (SELECT address_id FROM dn UNION SELECT address_id FROM oaddr)
+      AND zip5 IS NOT NULL AND street_norm(line1) <> ''
+), addr AS (  -- one address: the same record, or FOURTH ST = 4TH ST in one ZIP (any city).
+    -- A JR and a SR at one address are two people: conflicting suffixes never pair.
+    SELECT DISTINCT dn.lead_id FROM dn JOIN oaddr USING (lead_id)
+    LEFT JOIN akey da ON da.address_id = dn.address_id
+    LEFT JOIN akey oa ON oa.address_id = oaddr.address_id
+    WHERE (dn.address_id = oaddr.address_id OR da.k = oa.k)
+      AND (dn.sfx IS NULL OR oaddr.sfx IS NULL OR dn.sfx = oaddr.sfx)
 ), ozip AS (
     SELECT DISTINCT oaddr.lead_id, a.zip5, oaddr.sfx
     FROM oaddr JOIN addresses a USING (address_id)

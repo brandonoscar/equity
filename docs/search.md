@@ -621,8 +621,10 @@ deadline alerts: those wait on approved rules (`config/rules.yaml`, `config/sol.
 
 `uv run python -m equity.search --grade <debtor_ref> <owner_ref>` applies the matcher's rules
 in order and returns the grade with its evidence: A `lien_names_parcel` (a debt document of the
-debtor is recorded against a parcel the owner record owns), A `matcher_auto`, A `name_address`,
-B `matcher_review`, B `name_zip`, C `name_only`, or `reject` (different names, or a flagged
+debtor is recorded against a parcel the owner record owns), A `matcher_auto`, A `name_address`
+(the debtor's address is the owner's mailing or property address: the same address record, or
+the same street line and ZIP as the matcher compares them, so FOURTH ST = 4TH ST and a missing
+city does not matter; the stored `leads` table uses the same test), B `matcher_review`, B `name_zip`, C `name_only`, or `reject` (different names, or a flagged
 name). Agents use it instead of grading by eye.
 
 `uv run python -m equity.search_golden` scores hand-verified cases from
