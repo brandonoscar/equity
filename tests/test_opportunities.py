@@ -506,11 +506,48 @@ def test_reading_the_newest_records_first_gives_the_whole_tables_answer(
     idx.execute("INSERT INTO judgments (source_id, case_uid, entered_on, principal, judgment_type) "
                 f"SELECT '{COURT}', 'c' || i, DATE '2025-01-01' - (i // 2)::INTEGER, i, 'default' "
                 "FROM range(0, 90, 2) t(i)")  # fmt: skip
+    # estates among the owners of four sources, each read on two days or none
+    monkeypatch.setattr(opportunities, "FIRST_OWNERS", few // 8 + 1)
+    for j, src in enumerate((PAR, COURT, REC, FED)):
+        idx.execute(f"""
+            INSERT INTO names SELECT '{src}', 'e' || i, CASE WHEN i % 4 = 0 THEN 'TESTOWNER Z4'
+                   ELSE 'ESTATE OF TESTOWNER ' || (i % 6) END, 'person', NULL,
+                   name_key('TESTOWNER Z4'), NULL, 'a1', NULL FROM range(60) t(i)""")
+        idx.execute(f"""
+            INSERT INTO owners (source_id, party_id, parcel_uid, observed_on) SELECT
+                   '{src}', 'e' || (i * 11) % 60, '39001-E' || (i % 40 + k),
+                   CASE i % 3 WHEN 0 THEN NULL ELSE DATE '2026-01-01' + ({j} % 3 + i % 3)::INTEGER END
+            FROM range(60) t(i), range(2) u(k)""")
+        idx.execute(f"""
+            INSERT INTO owner_types (source_id, party_id, parcel_uid, owner_type) SELECT
+                   '{src}', 'e' || (i * 7) % 60, '39001-E' || (i % 40),
+                   CASE WHEN i % 5 = 0 THEN 'Individual' ELSE 'Estate' END FROM range(60) t(i)""")
+    idx.execute(f"""
+        INSERT INTO tax_delinquencies (source_id, parcel_uid, observed_on) SELECT '{PAR}',
+               '39001-E' || i, CASE WHEN i < 30 THEN DATE '2026-02-01' END FROM range(60) t(i)""")
     for cat in ("money_judgments", "mechanics_liens", "tax_liens", "charged_off_business_loans",
-                "dormant_mortgages", "bankruptcy_claims", "inherited_property"):  # fmt: skip
+                "dormant_mortgages", "bankruptcy_claims", "inherited_property",
+                "abandoned_property"):  # fmt: skip
         for state, name in ((None, None), ("OH", None), ("PA", None), ("FL", None),
                             (None, "Testowner Z4"), ("OH", "Testowner Z4")):  # fmt: skip
             for limit in (1, 7, 60):
-                got = category_rows(idx, cat, state, name, limit, as_of=date(2026, 12, 1))["rows"]
-                want = [{"rule": k, **r} for k, r in _whole(idx, cat, state, name, limit)]
-                assert got == want, (cat, state, name, limit)
+                out = category_rows(idx, cat, state, name, limit, as_of=date(2026, 12, 1))
+                all_ = [{"rule": k, **r} for k, r in _whole(idx, cat, state, name, limit + 1)]
+                want, more = [], []
+                for rule in dict.fromkeys(r["rule"] for r in all_):
+                    mine = [r for r in all_ if r["rule"] == rule]
+                    want += mine[:limit]
+                    more += [rule] if len(mine) > limit else []
+                assert out["rows"] == want, (cat, state, name, limit)
+                assert out["cut"] == more, (cat, state, name, limit)
+
+
+def test_a_list_that_is_cut_says_so(
+    idx: duckdb.DuckDBPyConnection, capsys: pytest.CaptureFixture[str]
+) -> None:
+    out = category_rows(idx, "money_judgments", limit=1)
+    assert out["cut"] and out["limit"] == 1
+    opportunities.print_rows(out)
+    said = capsys.readouterr().out
+    assert f"[{out['cut'][0]}] cut: the first 1 are shown, newest first; there are more" in said
+    assert category_rows(idx, "money_judgments", limit=500)["cut"] == []
