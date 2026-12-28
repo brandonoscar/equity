@@ -78,6 +78,11 @@ means the claim is released or a statement of release is stored for it (`claim_e
 `no_release_found` means its source states a release of some claim on or before this one's
 date (coverage by source, not county); otherwise `releases_not_loaded`.
 
+`claims.payoffs` reads `payoffs not checked` on an unreleased Florida debt whose own source states
+no release of any claim on or before its date, unless the source is a list its publisher keeps to
+what is still owed (`config/payoffs.yaml`, `matching/payoffs.py`); empty otherwise. The lead export,
+the intake sheet (notes and lead flags) and the `open_claims` search show it. The debt stays listed.
+
 `release_problem` (yes/no): the matched release cites the lien but was recorded before it.
 `statutory_deadline` (date, may be empty) and `deadline_rule_ref`: the last day of the lien's
 life under the cited, owner-approved state rule. Empty when no rule is loaded.

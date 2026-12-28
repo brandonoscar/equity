@@ -10,7 +10,8 @@
 `export` writes one CSV row per unpaid claim of record in the run (claims.parquet: is_claim
 and not released), largest first, with every column the run holds about it:
 
-  claim          claim_uid, kind, source, debt kind, legal form, amount, date
+  claim          claim_uid, kind, source, debt kind, legal form, amount, date, and payoffs:
+                 'payoffs not checked' where no one can say it is unpaid (equity.matching.payoffs)
   holder         the creditor of record as written, the registry entities it names and their
                  status as printed (fact holder_registry_status), and with --registry the
                  entities' principal address from those registry sources
@@ -163,7 +164,7 @@ WITH c AS (
     FROM contact_log GROUP BY claim_uid
 )
 SELECT c.claim_uid, c.claim_kind, c.source_id, c.debt_kind, c.legal_form,
-       CAST(c.amount AS DOUBLE) AS amount, c.claim_on,
+       CAST(c.amount AS DOUBLE) AS amount, c.claim_on, c.payoffs,
        array_to_string(c.creditor_names, '; ') AS holder_names, h.holder_sos_ids,
        h.holder_registry_status, ha.holder_registry_address,
        array_to_string(c.attorney_names, '; ') AS attorney_names,
@@ -214,6 +215,10 @@ def _open(folder: Path, lake: Path, registry: list[str], log: Path
         raise FileNotFoundError(f"no claims.parquet in {folder} (run the match first)")
     con = duckdb.connect()
     _table(con, "claims", folder / "claims.parquet")
+    if "payoffs" not in {r[0] for r in con.execute("DESCRIBE claims").fetchall()}:
+        # a run from before the label: nothing is said
+        con.execute("ALTER VIEW claims RENAME TO claims_v")
+        con.execute("CREATE VIEW claims AS SELECT *, NULL::VARCHAR AS payoffs FROM claims_v")
     for name, empty in OPTIONAL.items():
         path = folder / f"{name}.parquet"
         if path.exists():
@@ -523,7 +528,7 @@ def _flags(con: duckdb.DuckDBPyConnection, folder: Path) -> dict[tuple[str, str]
     return out
 
 
-CLAIM_COLS = ("claim_kind", "released", "legal_form", "debt_kind", "claim_on", "amount",
+CLAIM_COLS = ("claim_kind", "released", "payoffs", "legal_form", "debt_kind", "claim_on", "amount",
               "court_level", "entry_method", "defendant_represented", "service_method",
               "served_on", "defendant_appeared", "case_type",
               "nature_of_suit", "debtor_party_kinds", "person_ids", "debtor_party_ids",
@@ -663,6 +668,8 @@ def intake_rows(
                 hits |= flags.get((kind, i), set())
         if c["released"]:
             hits.add("release_found")
+        if c["payoffs"]:
+            hits.add("payoffs_not_checked")
         links = holders.chain(assigned.get(uid, []))
         if links:
             hits.add("assignment_found")
@@ -678,13 +685,15 @@ def intake_rows(
             f"{', '.join(claims[o]['creditor_names'] or []) or 'creditor not named'} "
             f"{claims[o]['amount'] if claims[o]['amount'] is not None else 'amount not stated'} "
             f"{claims[o]['claim_on'] or 'date not stated'} "
-            f"{'release found' if claims[o]['released'] else 'no release found'} [{o}]"
+            + ("release found" if claims[o]["released"]
+               else claims[o]["payoffs"] or "no release found") + f" [{o}]"
             for o in others)  # fmt: skip
         case = [x for x in (c["case_type"], f"NOS {c['nature_of_suit']}"
                             if c["nature_of_suit"] else None) if x]  # fmt: skip
         la = ahead.get(uid) or {"liens": [], "values": []}
         bk = list({b["case_uid"]: b for p in people for b in bankrupt.get(p, [])}.values())
         notes = [f"ref {c['source_id'] or rec['source_id']}:{uid}"]
+        notes += [c["payoffs"]] if c["payoffs"] else []
         notes += [f"people {'; '.join(people)}"] if people else []
         notes += [f"debtor parties {'; '.join(parties)}"] if parties else []
         if rec["holder_registry_status"]:
