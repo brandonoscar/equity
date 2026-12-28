@@ -62,6 +62,15 @@ sources:
   us.courtlistener.dockets: court_judgment
   tx.harris.jp.civil_judgments: court_judgment
   tx.harris.district.civil_judgments: court_judgment
+  tx.denton.county_civil_judgments: court_judgment       # Odyssey Public Access portals
+  tx.denton.jp_civil_judgments: court_judgment       # Odyssey Public Access portals
+  tx.montgomery.district_civil_judgments: court_judgment
+  tx.travis.jp_civil_judgments: court_judgment
+  tx.wise.civil_judgments: court_judgment
+  tx.angelina.district_civil_judgments: court_judgment   # Texas clerks' monthly activity reports
+  tx.calhoun.district_civil_judgments: court_judgment
+  tx.dallas.county_civil_judgments: court_judgment
+  tx.tarrant.county_civil_judgments: court_judgment
   wa.courts.superior_judgments: court_judgment     # WA statewide superior court Judgment Search
   ut.courts.weekly_judgments: court_judgment       # UT district court weekly Judgments Report
   tx.williamson.jp_civil_judgments: court_judgment # Williamson County TX justice courts
@@ -72,25 +81,58 @@ sources:
   fl.hillsborough.garnishment: court_judgment        # judgments under a writ of garnishment
   fl.citrus.civil: court_judgment
   in.hamilton.judgment_dockets: court_judgment   # Hamilton County IN weekly judgment books
+  # Ohio courts on Benchmark: municipal and county courts, and certificates of judgment
+  oh.columbiana.judgment_liens: court_judgment
+  oh.columbiana.municipal_civil_judgments: court_judgment
+  oh.warren.county_civil_judgments: court_judgment
+  oh.warren.judgment_liens: court_judgment
+  oh.wayne.judgment_liens: court_judgment
+  oh.wayne.municipal_civil_judgments: court_judgment
+  # Ohio courts on CaseLook: municipal and county courts, and certificates of judgment
+  oh.cambridge.municipal_civil_judgments: court_judgment
+  oh.coshocton.municipal_civil_judgments: court_judgment
+  nv.clark.justice_civil_judgments: court_judgment
+  oh.auglaize.municipal_civil_judgments: court_judgment
+  oh.butler_area1.county_civil_judgments: court_judgment
+  oh.butler_area2.county_civil_judgments: court_judgment
+  oh.butler_area3.county_civil_judgments: court_judgment
+  oh.gallipolis.municipal_civil_judgments: court_judgment
+  oh.hillsboro.municipal_civil_judgments: court_judgment
+  oh.portsmouth.municipal_civil_judgments: court_judgment
+  oh.south_euclid.municipal_civil_judgments: court_judgment
+  oh.lebanon.municipal_civil_judgments: court_judgment
+  oh.noble.county_civil_judgments: court_judgment
+  oh.perrysburg.municipal_civil_judgments: court_judgment
+  oh.rocky_river.municipal_civil_judgments: court_judgment
+  oh.sandusky.county_civil_judgments: court_judgment
+  oh.sandusky.judgment_liens: court_judgment
+  ny.westchester.civil_judgments: court_judgment  # Westchester County NY Clerk judgment docket
   ga.magistrate.civil_judgments: court_judgment  # 27 Georgia magistrate courts
   ga.columbia.court_judgments: court_judgment  # Columbia County GA superior court
   ga.dougherty.magistrate_judgments: court_judgment  # Dougherty County GA magistrate court
   ga.clayton.court_judgments: court_judgment  # Clayton County GA State Court
   ga.oconee.magistrate_judgments: court_judgment  # Oconee County GA magistrate court
   pa.butler.civil_judgments: court_judgment      # PA prothonotaries on CountySuite
+  pa.centre.civil_judgments: court_judgment
   pa.dauphin.civil_judgments: court_judgment
+  pa.indiana.civil_judgments: court_judgment
   pa.lancaster.civil_judgments: court_judgment
+  pa.lebanon.civil_judgments: court_judgment
+  pa.lycoming.civil_judgments: court_judgment
   pa.york.civil_judgments: court_judgment
   pa.northampton.civil_judgments: court_judgment
   pa.northampton.suit_judgments: court_judgment
   pa.washington.civil_judgments: court_judgment
   pa.greene.civil_judgments: court_judgment
   pa.bradford.civil_judgments: court_judgment    # PA prothonotaries on the PSI viewer
+  pa.lackawanna.civil_judgments: court_judgment  # PA prothonotary on INFOCON
   pa.cumberland.civil_judgments: court_judgment
   pa.montgomery.civil_judgments: court_judgment  # printed weekly in the county legal journal
   pa.wayne.civil_judgments: court_judgment  # printed weekly in the county legal journal
+  tn.davidson.circuit_judgments: court_judgment
   oh.allen.judgment_liens: court_judgment
   oh.auglaize.judgment_liens: court_judgment
+  oh.hancock.judgment_liens: court_judgment
   oh.crawford.judgment_liens: court_judgment
   oh.meigs.judgment_liens: court_judgment
   oh.washington.judgment_liens: court_judgment
@@ -148,6 +190,7 @@ sources:
   id.valley.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   mi.wexford.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   ny.orleans.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ny.wayne.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   wa.garfield.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   wa.lincoln.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   wa.wahkiakum.recorder_index: recorded_judgment_or_lien   # the county's document table (ArcGIS)
@@ -220,6 +263,9 @@ sources:
   ne.kearney.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
   ne.keith.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
   ne.knox.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.lancaster.recorder_index: recorded_judgment_or_lien   # Tyler EagleWeb
+  ut.juab.recorder_index: recorded_judgment_or_lien        # Tyler EagleWeb
+  ut.sanpete.recorder_index: recorded_judgment_or_lien     # Tyler EagleWeb
   ne.madison.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
   ne.merrick.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
   ne.nance.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
@@ -301,6 +347,9 @@ sources:
   ms.copiah.recorder_index: recorded_judgment_or_lien   # DuProcess Web Inquiry
   ms.lowndes.recorder_index: recorded_judgment_or_lien   # DuProcess Web Inquiry
   nv.esmeralda.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
+  de.newcastle.recorder_index: recorded_judgment_or_lien   # DTS PAXWorld
+  pa.butler.recorder_index: recorded_judgment_or_lien   # DTS PAXWorld
+  nv.humboldt.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
   or.benton.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
   or.harney.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
   or.klamath.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
@@ -319,14 +368,25 @@ sources:
   nc.surry.recorder_index: recorded_judgment_or_lien       # Surry County public records search (XML)
   ok.canadian.recorder_index: recorded_judgment_or_lien   # cogov.net (Dimensional Concepts)
   tx.fayette.recorder_index: recorded_judgment_or_lien   # eDocTec WebForms
+  tx.lubbock.recorder_index: recorded_judgment_or_lien   # Tyler EagleWeb result list
+  tx.tom_green.recorder_index: recorded_judgment_or_lien   # Tyler EagleWeb result list
   id.washington.recorder_index: recorded_judgment_or_lien   # Computer Arts Recorded Documents
+  id.payette.recorder_index: recorded_judgment_or_lien   # Computer Arts Recorded Documents
   nc.forsyth.recorder_index: recorded_judgment_or_lien   # BIS name-pick search
   mt.lincoln.recorder_index: recorded_judgment_or_lien   # mtcounty.com Document Search
   nm.hidalgo.recorder_index: recorded_judgment_or_lien   # ClerkTrack Web
   nm.otero.recorder_index: recorded_judgment_or_lien   # ClerkTrack Web
   tn.shelby.recorder_index: recorded_judgment_or_lien   # BIS The Lookup (TN form)
   ma.bristol_north.recorder_liens: recorded_judgment_or_lien  # Northern Bristol MA registry
+  ky.henderson.recorder_index: recorded_judgment_or_lien   # BIS The Lookup (KY layout)
+  oh.adams.recorder_index: recorded_judgment_or_lien   # DTS PAXWorld
+  oh.delaware.recorder_index: recorded_judgment_or_lien   # DTS PAXWorld
+  oh.lucas.recorder_index: recorded_judgment_or_lien   # DTS PAXWorld
+  oh.trumbull.recorder_index: recorded_judgment_or_lien   # DTS PAXWorld
+  oh.union.recorder_index: recorded_judgment_or_lien   # DTS PAXWorld
+  mi.muskegon.recorder_index: recorded_judgment_or_lien   # Tyler EagleWeb, liber and page rows
   nj.burlington.recorder_index: recorded_judgment_or_lien   # Burlington NJ County Clerk PRESS
+  nj.monmouth.recorder_index: recorded_judgment_or_lien   # Monmouth NJ County Clerk OPRS (PRESS)
   de.sussex.recorder_index: recorded_judgment_or_lien
   fl.indian_river.recorder_index: recorded_judgment_or_lien
   fl.martin.recorder_index: recorded_judgment_or_lien
@@ -347,6 +407,7 @@ sources:
   ca.siskiyou.recorder_index: recorded_judgment_or_lien
   fl.brevard.recorder_index: recorded_judgment_or_lien
   fl.highlands.recorder_index: recorded_judgment_or_lien
+  fl.volusia.recorder_index: recorded_judgment_or_lien
   nj.hudson.recorder_index: recorded_judgment_or_lien
   sc.pickens.recorder_index: recorded_judgment_or_lien
   sc.marlboro.recorder_index: recorded_judgment_or_lien   # Cott eSearch
@@ -355,6 +416,7 @@ sources:
   wa.pend_oreille.recorder_index: recorded_judgment_or_lien
   ny.erie.clerk_index: recorded_judgment_or_lien      # docketed judgments, warrants, tax liens
   ny.dutchess.clerk_index: recorded_judgment_or_lien  # Dutchess NY County Clerk Document Search
+  ny.westchester.clerk_index: recorded_judgment_or_lien  # Westchester NY land records index
   al.dekalb.recorder_index: recorded_judgment_or_lien  # DeKalb AL Judge of Probate records
   ga.muscogee.recorder_index: recorded_judgment_or_lien  # Muscogee GA fi. fas and liens
   ga.dougherty.recorder_index: recorded_judgment_or_lien  # Dougherty GA fi. fas and liens
@@ -394,6 +456,7 @@ sources:
   nj.dol.wall: administrative_judgment              # final judgments / orders, NJ labor
   nj.dol.wage_watchlist: administrative_judgment
   tx.tceq.administrative_orders: administrative_order
+  ca.waterboards.acl_penalties: administrative_order  # CA Water Boards civil liability orders
   pa.dli.bwc_noncompliance: administrative_order
   pa.dli.bllc_noncompliance: administrative_order
   us.dol.msha_assessed_penalties: administrative_order  # unpaid MSHA civil penalties past due
@@ -499,8 +562,57 @@ sources:
   az.cochise.tax_liens: tax_lien                 # certificate of purchase sold
   fl.broward.tax_certificates: tax_lien           # tax certificate sold: first lien
   fl.palm_beach.county_held_certificates: tax_lien
+  co.alamosa.county_held_tax_liens: tax_lien
+  co.arapahoe.county_held_tax_liens: tax_lien
+  co.clear_creek.county_held_tax_liens: tax_lien
+  co.el_paso.county_held_tax_liens: tax_lien
+  co.park.county_held_tax_liens: tax_lien
   fl.sarasota.county_held_certificates: tax_lien
+  oh.guernsey.delinquent_taxes: tax_delinquency
+  oh.coshocton.delinquent_taxes: tax_delinquency
+  oh.coshocton.delinquent_manufactured_homes: tax_delinquency
+  oh.henry.delinquent_taxes: tax_delinquency
+  oh.henry.delinquent_manufactured_homes: tax_delinquency
+  tn.hamilton.tax_sale_parcels: tax_delinquency
+  tn.chattanooga.delinquent_tax_suit_2020: tax_delinquency
+  tn.chattanooga.delinquent_tax_suit_2021: tax_delinquency
+  tn.chattanooga.delinquent_tax_suit_2022: tax_delinquency
+  tn.chattanooga.delinquent_tax_suit_2023: tax_delinquency
+  tn.chattanooga.delinquent_tax_suit_2024: tax_delinquency
+  fl.putnam.lands_available: tax_delinquency
   oh.geauga.delinquent_taxes: tax_delinquency
+  # Ohio auditors' ISSG extracts (config/issg)
+  oh.belmont.manufactured_home_delinquent: tax_delinquency
+  oh.brown.manufactured_home_delinquent: tax_delinquency
+  oh.carroll.manufactured_home_delinquent: tax_delinquency
+  oh.clinton.manufactured_home_delinquent: tax_delinquency
+  oh.erie.manufactured_home_delinquent: tax_delinquency
+  oh.fayette.manufactured_home_delinquent: tax_delinquency
+  oh.geauga.manufactured_home_delinquent: tax_delinquency
+  oh.holmes.manufactured_home_delinquent: tax_delinquency
+  oh.huron.manufactured_home_delinquent: tax_delinquency
+  oh.knox.manufactured_home_delinquent: tax_delinquency
+  oh.logan.manufactured_home_delinquent: tax_delinquency
+  oh.lorain.manufactured_home_delinquent: tax_delinquency
+  oh.morgan.manufactured_home_delinquent: tax_delinquency
+  oh.ottawa.manufactured_home_delinquent: tax_delinquency
+  oh.shelby.manufactured_home_delinquent: tax_delinquency
+  oh.belmont.special_assessments: special_assessment
+  oh.brown.special_assessments: special_assessment
+  oh.carroll.special_assessments: special_assessment
+  oh.clinton.special_assessments: special_assessment
+  oh.erie.special_assessments: special_assessment
+  oh.fayette.special_assessments: special_assessment
+  oh.geauga.special_assessments: special_assessment
+  oh.holmes.special_assessments: special_assessment
+  oh.huron.special_assessments: special_assessment
+  oh.knox.special_assessments: special_assessment
+  oh.logan.special_assessments: special_assessment
+  oh.lorain.special_assessments: special_assessment
+  oh.morgan.special_assessments: special_assessment
+  oh.ottawa.special_assessments: special_assessment
+  oh.shelby.special_assessments: special_assessment
+  # end of config/issg
   pa.allegheny.conservatorship_filings: housing_court_case
   # code enforcement
   pa.philadelphia.li_fines: code_enforcement_charge
@@ -516,12 +628,14 @@ sources:
   ky.louisville.property_maintenance_violations: code_enforcement_charge   # citation amount
   ny.nyc.hpd_relocation_charges: code_enforcement_charge   # monthly relocation cost charged to the owner
   # foreclosure and housing
+  ny.westchester.notices_of_pendency: foreclosure   # lis pendens filed by an organization
   pa.allegheny.foreclosures: foreclosure
   pa.washington.sheriff_sales: foreclosure
   pa.luzerne.sheriff_sales: foreclosure
   pa.schuylkill.delinquent_taxes: tax_delinquency
   il.whiteside.delinquent_taxes: tax_delinquency
   mo.st_louis_city.tax_sales: tax_delinquency
+  mt.yellowstone.sheriff_sales: foreclosure
   ny.nyc.hpd_litigation: housing_court_case
   ny.nyc.evictions: eviction
   # eviction records, in no match run (docs/sources/evictions.md): property context only;
@@ -537,6 +651,18 @@ sources:
   # from main (dreamy-ramanujan session)
   tx.harris.jp.judgments: court_judgment           # duplicate of tx.harris.jp.civil_judgments; in no run
   tx.travis.tax_delinquent: tax_delinquency
+  tx.angelina.tax_roll_delinquent: tax_delinquency
+  tx.san_patricio.tax_roll_delinquent: tax_delinquency
+  tx.kerr.tax_roll_delinquent: tax_delinquency
+  tx.red_river.tax_roll_delinquent: tax_delinquency
+  tx.gillespie.tax_roll_delinquent: tax_delinquency
+  tx.hood.tax_roll_delinquent: tax_delinquency
+  tx.kendall.tax_roll_delinquent: tax_delinquency
+  tx.bell.tax_roll_delinquent: tax_delinquency
+  tx.brown.tax_roll_delinquent: tax_delinquency
+  tx.calhoun.tax_roll_delinquent: tax_delinquency
+  tx.trinity.tax_roll_delinquent: tax_delinquency
+  tx.walker.tax_roll_delinquent: tax_delinquency
   ne.douglas.tax_liens: tax_lien
   co.sos.ucc: statutory_lien                       # federal tax and statutory liens (doc-type filtered)
   md.baltimore_city.citation_liens: code_enforcement_lien
@@ -637,6 +763,10 @@ sources:
   tn.waverly.city_delinquent_taxes: tax_delinquency
   tn.hamilton.delinquent_taxes: tax_delinquency
   tn.hamilton.personal_property_taxes: tax_delinquency
+  tn.lawrence.delinquent_taxes: tax_delinquency
+  tn.cumberland.delinquent_tax_properties: tax_delinquency
+  tn.shelby.delinquent_taxes: tax_delinquency
+  tn.shelby.tax_sale_parcels: tax_delinquency
   ar.cosl.unsold_tax_parcels: tax_delinquency        # certified to the State, still redeemable
   al.dor.state_held_tax_land: tax_delinquency       # bid in to the State at tax sale
   ky.county_clerks.delinquent_tax_bills: tax_delinquency
@@ -742,6 +872,8 @@ sources:
   wy.washakie.delinquent_taxes: tax_delinquency
   wy.weston.delinquent_taxes: tax_delinquency
   mt.teton.delinquent_taxes: tax_delinquency
+  ky.kenton.delinquent_tax_bills: tax_delinquency
+  ky.kenton.delinquent_tangible_bills: tax_delinquency
   nv.clark.delinquent_taxes_fy2026: tax_delinquency
   nv.douglas.delinquent_taxes: tax_delinquency
   nv.elko.delinquent_taxes: tax_delinquency
@@ -768,6 +900,23 @@ sources:
   nc.orange.tax_liens_2025: tax_delinquency
   nc.forsyth.tax_liens_2025: tax_delinquency
   nc.randolph.tax_liens_2025: tax_delinquency
+  nc.nash.tax_liens_2024: tax_delinquency
+  nc.mcdowell.tax_liens_2025: tax_delinquency
+  nc.davie.tax_liens_2025: tax_delinquency
+  nc.lincoln.tax_liens_2024: tax_delinquency
+  nc.edgecombe.tax_foreclosures: tax_delinquency
+  nc.kania.tax_foreclosures: tax_delinquency
+  nc.harnett.delinquent_taxes: tax_delinquency
+  nc.jackson.delinquent_taxes: tax_delinquency
+  nc.cabarrus.tax_foreclosures: tax_delinquency
+  nc.gaston.tax_foreclosures: tax_delinquency
+  nc.rowan.delinquent_taxes: tax_delinquency
+  nc.rutherford.delinquent_taxes: tax_delinquency
+  nc.catawba.delinquent_taxes: tax_delinquency
+  nc.davidson.tax_foreclosures: tax_delinquency
+  nc.robeson.tax_foreclosures: tax_delinquency
+  nc.davidson.tax_liens_2025: tax_delinquency
+  nc.new_hanover.delinquent_taxes: tax_delinquency
   ga.cobb.delinquent_taxes: tax_delinquency
   ny.nassau.delinquent_general_taxes: tax_delinquency
   ny.nassau.delinquent_school_taxes: tax_delinquency
@@ -782,9 +931,32 @@ sources:
   mn.west_st_paul.abatement_charges: code_enforcement_charge
   mn.west_st_paul.administrative_citations: code_enforcement_charge
   mn.stearns.sheriff_sales: foreclosure
+  sc.anderson.foreclosure_sales: foreclosure
+  sc.charleston.foreclosure_sales: foreclosure
+  sc.pickens.foreclosure_sales: foreclosure
+  sc.horry.foreclosure_sales: foreclosure
+  fl.suwannee.foreclosure_sales: foreclosure
+  fl.taylor.foreclosure_sales: foreclosure
+  fl.calhoun.foreclosure_sales: foreclosure
+  fl.dixie.foreclosure_sales: foreclosure
+  fl.holmes.foreclosure_sales: foreclosure
+  fl.holmes.tax_deed_sales: tax_delinquency
   mn.st_louis.sheriff_sales: foreclosure
   oh.lorain.sheriff_sales: foreclosure
   oh.medina.sheriff_sales: foreclosure
+  oh.clermont.sheriff_sale_results: foreclosure
+  oh.clark.sheriff_sales: foreclosure
+  oh.clark.tax_sales: foreclosure
+  oh.coshocton.sheriff_sales: foreclosure
+  oh.henry.sheriff_sales: foreclosure
+  oh.henry.tax_sales: foreclosure
+  tn.montgomery.tax_sale_results: foreclosure
+  oh.hancock.sheriff_sales: foreclosure
+  oh.hancock.sheriff_sales_archive: foreclosure
+  oh.marion.sheriff_sales: foreclosure
+  oh.tuscarawas.sheriff_sales: foreclosure
+  oh.union.sheriff_sales: foreclosure
+  oh.harrison.sheriff_sales: foreclosure
   oh.allen.sheriff_sales: foreclosure
   ia.pottawattamie.sheriff_sales: foreclosure
   ia.story.sheriff_sales: foreclosure
@@ -805,9 +977,45 @@ sources:
   wi.racine.sheriff_sales: foreclosure                  # sheriff foreclosure sale, no amount or result
   oh.lucas.forfeited_land_sale: tax_delinquency
   co.lake.tax_lien_sale: tax_delinquency
+  co.grand.tax_lien_sale: tax_delinquency
+  co.routt.tax_lien_sale: tax_delinquency
+  co.boulder.tax_lien_sale: tax_delinquency
+  co.jefferson.tax_lien_sale: tax_delinquency
+  ut.emery.delinquent_taxes: tax_delinquency
+  ut.beaver.delinquent_taxes: tax_delinquency
+  ut.millard.delinquent_taxes: tax_delinquency
+  ut.utah.delinquent_taxes: tax_delinquency
+  az.mohave.tax_deed_auction: tax_delinquency
+  co.adams.tax_lien_sale: tax_delinquency
+  co.arapahoe.tax_lien_sale: tax_delinquency
+  co.archuleta.tax_lien_sale: tax_delinquency
+  co.prowers.tax_lien_sale: tax_delinquency
+  co.baca.tax_lien_sale: tax_delinquency
+  co.clear_creek.tax_lien_sale: tax_delinquency
+  co.eagle.tax_lien_sale: tax_delinquency
+  co.el_paso.tax_lien_sale: tax_delinquency
+  co.gunnison.tax_lien_sale: tax_delinquency
+  co.douglas.tax_liens: tax_lien
+  az.greenlee.tax_lien_sale: tax_delinquency
+  ut.tooele.delinquent_taxes: tax_delinquency
+  ut.box_elder.delinquent_taxes: tax_delinquency
+  ut.summit.delinquent_taxes: tax_delinquency
+  ut.uintah.delinquent_taxes: tax_delinquency
   in.st_joseph.tax_sale: tax_delinquency
   ks.wyandotte.tax_sale: tax_delinquency
   ca.sonoma.defaulted_tax: tax_delinquency
+  ca.santa_cruz.delinquent_taxes: tax_delinquency
+  ca.santa_cruz.impending_power_to_sell: tax_delinquency
+  ca.orange.impending_power_to_sell: tax_delinquency
+  ca.sierra.impending_power_to_sell: tax_delinquency
+  nv.nye.delinquent_taxes: tax_delinquency
+  ca.shasta.defaulted_tax: tax_delinquency
+  ca.shasta.tax_auction: tax_delinquency
+  ca.lake.tax_auction: tax_delinquency
+  ca.lake.defaulted_tax: tax_delinquency
+  ca.tehama.defaulted_tax: tax_delinquency
+  ca.inyo.tax_auction: tax_delinquency
+  ca.san_luis_obispo.defaulted_tax: tax_delinquency
   ny.nyc.tax_lien_sale: tax_delinquency
   ny.nyc.dof.past_due_charges: tax_delinquency
   az.cochise.tax_deed_auction: tax_delinquency    # deeded to the State; previous owner named
@@ -886,10 +1094,16 @@ sources:
   oh.morgan.delinquent_taxes: tax_delinquency
   oh.ottawa.delinquent_taxes: tax_delinquency
   oh.shelby.delinquent_taxes: tax_delinquency
+  oh.stark.forfeited_land_sale: tax_delinquency
   oh.stark.civil_sales: foreclosure
   oh.stark.foreclosures: foreclosure
   sc.horry.delinquent_tax_sale: tax_delinquency
   sc.york.tax_sale: tax_delinquency
+  sc.colleton.delinquent_tax_sale: tax_delinquency
+  sc.georgetown.delinquent_tax_sale: tax_delinquency
+  sc.georgetown.tax_sale_sold: tax_delinquency
+  sc.greenville.delinquent_tax_sale: tax_delinquency
+  sc.pickens.delinquent_tax_sale: tax_delinquency
   tx.tabc.credit_law_delinquent: administrative_order
   va.fauquier.delinquent_taxes: tax_delinquency
   va.buchanan.delinquent_taxes: tax_delinquency
@@ -917,7 +1131,6 @@ sources:
   # government sale lists: tax-sale, forfeiture and sheriff-sale parcels (2026-11-25)
   az.navajo.back_tax_auction: tax_delinquency
   co.douglas.tax_lien_sale: tax_lien
-  co.douglas.tax_liens: tax_lien
   co.saguache.tax_lien_sale: tax_lien
   in.delaware.tax_sale_results: tax_delinquency
   mn.carlton.tax_forfeited_land_sale: tax_delinquency
@@ -932,8 +1145,16 @@ sources:
   wi.ozaukee.sheriff_sales: foreclosure
   wi.wood.sheriff_sales: foreclosure
   # sheriff and commissioner sales naming the judgment's parties (2026-12-01)
+  ok.county_treasurers.tax_resale: tax_delinquency         # set for the June resale, as listed before it
   ok.okcounties.sheriff_sales: foreclosure          # 26 OKCounties.org county sites
   ok.bryan.sheriff_sales: foreclosure
+  ok.oklahoma.personal_tax: tax_delinquency        # county treasurer, yearly newspaper notice
+  ok.oklahoma.tax_delinquent: tax_delinquency        # county treasurer, yearly newspaper notice
+  ok.osage.sheriff_sales: foreclosure
+  ok.payne.sheriff_sales: foreclosure               # no names: address and case number
+  tx.jefferson.sheriff_sales: tax_delinquency        # sheriff sale on tax judgments, names the owner
+  tx.harris.constable_sales: tax_delinquency        # no names: HCAD account; a few are writs of execution
+  tx.county_sites.sale_notices: foreclosure         # trustee sale notices on county websites
   ky.jefferson.commissioner_sales: foreclosure      # Louisville circuit court commissioner
   ky.jefferson.commissioner_sale_results: foreclosure
   ia.county_sites.sheriff_sales: foreclosure        # 9 Iowa county websites
@@ -943,6 +1164,10 @@ sources:
   in.morgan.sheriff_sales: foreclosure              # sheriff sale under a mortgage foreclosure judgment
   co.douglas.sheriff_sales: foreclosure             # sheriff sale under a writ of execution or decree
   co.larimer.sheriff_sales: foreclosure            # sheriff sale under a court decree (CivilView)
+  co.arapahoe.foreclosure_notices: foreclosure     # public trustee: notices of election and demand
+  co.arapahoe.foreclosure_sales: foreclosure       # public trustee: deeds of trust set for sale
+  co.clear_creek.foreclosure_notices: foreclosure   # public trustee: open foreclosures
+  co.jefferson.foreclosure_notices: foreclosure    # public trustee: notices of election and demand
   az.maricopa.sheriff_sales: foreclosure           # sheriff sale under a court judgment (CivilView)
   nv.clark.sheriff_sales: foreclosure              # sheriff sale under a writ or decree (no names: APN)
   wa.thurston.sheriff_sales: foreclosure           # sheriff sale under a writ (no names; in no run yet)
@@ -1033,13 +1258,36 @@ sources:
   nj.passaic.sheriff_sales: foreclosure
   nj.salem.sheriff_sales: foreclosure
   nj.union.sheriff_sales: foreclosure
+  nj.sussex.sheriff_sales: foreclosure
+  nj.warren.sheriff_sales: foreclosure
   nm.valencia.tax_auction: tax_delinquency
   nv.las_vegas.foreclosure_notices_2020: foreclosure
+  ny.oneida.tax_auction: tax_delinquency
   ny.nyc.hpd_hwo_charges: code_enforcement_charge
   ny.nyc.hpd_omo_charges: code_enforcement_charge
   pa.allegheny.sheriff_sales: foreclosure
+  pa.adams.sheriff_sales: foreclosure
+  pa.bradford.sheriff_sales: foreclosure
+  pa.butler.sheriff_sales: foreclosure
+  pa.greene.sheriff_sales: foreclosure
+  pa.luzerne.sheriff_sale_listings: foreclosure
+  pa.lycoming.sheriff_sales: foreclosure
+  pa.susquehanna.sheriff_sales: foreclosure
   pa.lehigh.sheriff_sales: foreclosure
   pa.montgomery.sheriff_sales: foreclosure
+  pa.northampton.sheriff_sales: foreclosure
+  pa.centre.sheriff_sales: foreclosure
+  pa.cumberland.sheriff_sales: foreclosure
+  pa.dauphin.sheriff_sales: foreclosure
+  pa.franklin.sheriff_sales: foreclosure
+  pa.lancaster.sheriff_sales: foreclosure
+  pa.lebanon.sheriff_sales: foreclosure
+  pa.monroe.sheriff_sales: foreclosure
+  pa.perry.sheriff_sales: foreclosure
+  pa.york.sheriff_sales: foreclosure
+  pa.mercer.sheriff_sales: foreclosure
+  pa.lawrence.sheriff_sales: foreclosure
+  pa.chester.sheriff_sales: foreclosure
   pa.philadelphia.sheriff_sales: foreclosure
   va.norfolk.tax_delinquent: tax_delinquency
   wa.king.tax_foreclosure_parcels: tax_delinquency
@@ -1049,6 +1297,31 @@ sources:
   pa.pittsburgh.pli_violation_citations: housing_court_case
   pa.pike.judicial_sale: tax_delinquency
   pa.carbon.judicial_sale: tax_delinquency
+  pa.carbon.repository_parcels: tax_delinquency
+  pa.armstrong.upset_sale: tax_delinquency
+  pa.indiana.upset_sale: tax_delinquency
+  pa.bucks.upset_sale: tax_delinquency
+  pa.berks.sheriff_sale_results: foreclosure
+  pa.berks.tax_sale_sold: tax_delinquency
+  pa.butler.upset_sale: tax_delinquency
+  pa.butler.judicial_sales: tax_delinquency
+  pa.butler.repository_list: tax_delinquency
+  pa.cambria.unsold_tax_properties: tax_delinquency
+  pa.centre.upset_sale_results: tax_delinquency
+  pa.york.delinquent_taxes: tax_delinquency
+  pa.luzerne.tax_sale_results: tax_delinquency
+  pa.lehigh.tax_sale_results: tax_delinquency
+  pa.schuylkill.tax_sale_results: tax_delinquency
+  pa.scranton.treasurer_sale_results: tax_delinquency
+  pa.lancaster.delinquent_taxes: tax_delinquency
+  pa.bucks.tax_sale_results: tax_delinquency
+  pa.warren.upset_sale: tax_delinquency
+  pa.warren.repository_list: tax_delinquency
+  pa.wayne.repository_list: tax_delinquency
+  pa.wayne.private_sale_list: tax_delinquency
+  pa.lycoming.judicial_sale: tax_delinquency
+  pa.franklin.upset_sale: tax_delinquency
+  wv.sao.certified_lands: tax_delinquency
   # Bexar County Clerk foreclosure notices; King County unpaid real-property tax receivables
   tx.bexar.mortgage_foreclosures: foreclosure
   tx.bexar.tax_foreclosures: tax_delinquency
@@ -1057,6 +1330,9 @@ sources:
   nm.ptd.tax_auctions: tax_delinquency
   ny.dtf.top100_individuals: tax_delinquency      # snapshot lists: pointers (Q13)
   ny.dtf.top100_businesses: tax_delinquency
+  ak.ketchikan_gateway.delinquent_sales_tax: tax_delinquency
+  ak.juneau.delinquent_sales_tax: tax_delinquency
+  or.tillamook.tax_foreclosures: tax_delinquency
   ma.boston.tax_takings: tax_lien
   dc.otr.tax_lien_sale: tax_lien
   ky.jefferson.delinquent_tangible_bills: tax_delinquency
@@ -1128,7 +1404,63 @@ sources:
   nj.irvington.municipal_tax_liens: tax_lien
   nj.millville.municipal_tax_liens: tax_lien
   nj.pleasantville.municipal_tax_liens: tax_lien
+  ny.monroe.tax_foreclosure_sale: tax_delinquency
+  ny.monroe.tax_lien_sale: tax_lien
+  ny.schuyler.delinquent_taxes: tax_lien
+  ny.tioga.unpaid_taxes: tax_delinquency
+  ny.ulster.tax_foreclosure_petition: tax_lien
+  ny.buffalo.tax_arrears: tax_delinquency            # tax and sewer rent arrears on the tax roll
+  nj.atlantic_city.tax_sale: tax_lien
+  nj.camden_city.municipal_liens: tax_lien
+  nj.ewing.tax_sale: tax_lien
+  nj.jackson.tax_sale: tax_lien
+  nj.little_egg_harbor.tax_sale: tax_lien
+  nj.manalapan.tax_sale: tax_lien
+  nj.englishtown.tax_sale: tax_lien
+  nj.pompton_lakes.tax_sale: tax_lien
+  nj.clinton_town.tax_sale: tax_lien
+  nj.middlesex_boro.tax_sale: tax_lien
+  nj.mansfield_warren.tax_sale: tax_lien
+  nj.south_toms_river.tax_sale: tax_lien
+  nj.west_new_york.tax_sale: tax_lien
+  nj.west_orange.tax_sale: tax_lien
+  nj.maurice_river.tax_sale: tax_lien
+  nj.sayreville.tax_sale: tax_lien
+  nj.point_pleasant.tax_sale: tax_lien
+  nj.long_branch.tax_sale: tax_lien
+  nj.hightstown.tax_sale: tax_lien
+  nj.kenilworth.tax_sale: tax_lien
+  nj.lebanon_twp.tax_sale: tax_lien
+  nj.haddon.tax_sale: tax_lien
+  nj.taxation.top_debtors_business: tax_warrant      # docketed Certificates of Debt
+  nj.taxation.top_debtors_individual: tax_warrant
+  nj.east_brunswick.tax_sale: tax_lien
+  nj.hackensack.tax_sale: tax_lien
+  nj.alloway.tax_sale: tax_lien
+  nj.westville.tax_sale: tax_lien
+  nj.berlin_twp.tax_sale: tax_lien
+  nj.somerdale.tax_sale: tax_lien
+  nj.warren_twp.tax_sale: tax_lien
+  nj.berkeley.tax_sale: tax_lien
+  nj.barrington.tax_sale: tax_lien
+  nj.brooklawn.tax_sale: tax_lien
+  nj.island_heights.tax_sale: tax_lien
+  nj.medford.tax_sale: tax_lien
+  nj.manchester.tax_sale: tax_lien
+  nj.brigantine.tax_sale: tax_lien
+  nj.mullica.tax_sale: tax_lien
+  nj.passaic_city.tax_sale: tax_lien
+  nj.red_bank.tax_sale: tax_lien
+  nj.teaneck.tax_sale: tax_lien
+  ct.towns.tax_deed_notices: tax_delinquency        # levy and sale for unpaid town taxes or charges
   mi.wayne.forfeited_property: tax_delinquency
+  # Alaska, Idaho and Montana county tax lists
+  mt.yellowstone.delinquent_taxes: tax_delinquency
+  ak.juneau.delinquent_business_property_tax: tax_delinquency
+  ak.juneau.delinquent_mobile_home_tax: tax_delinquency
+  ak.juneau.delinquent_property_tax: tax_delinquency
+  id.valley.pending_tax_deeds: tax_delinquency
+  ak.kodiak_island.delinquent_property_tax: tax_delinquency
   # special assessments and utility liens on the tax roll (only Linn IA's current list
   # is in a match run: the others are past years' rolls that do not show later payment)
   ca.los_angeles.special_assessment_liens: special_assessment
@@ -1149,3 +1481,4 @@ sources:
   mn.st_anthony_hennepin.unpaid_utility_charges: utility_lien
   mn.st_anthony_ramsey.unpaid_utility_charges: utility_lien
   mn.vadnais_heights.unpaid_utility_charges: utility_lien
+  pa.scranton.delinquent_refuse_fees: utility_lien

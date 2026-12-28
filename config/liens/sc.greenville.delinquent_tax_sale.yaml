@@ -1,0 +1,28 @@
+source_id: sc.greenville.delinquent_tax_sale
+state: SC
+county_fips: "45045"   # Greenville County
+# Greenville County Tax Collector's tax sale property list (one HTML table on the county's own
+# site, 393 rows on 2026-12-23 for the sale of 2026-10-19 and 20): item number, map number,
+# name and amount due. A property on the list has unpaid property tax, a first lien on the
+# land (S.C. Code 12-49-10), so each row is TAX_LIEN_STATE. The page prints one sale date for
+# the whole list and no date per row, so rows are dated the day the list was read. The map
+# number is sc.greenville.parcels PIN. Replaced each year.
+min_interval_s: 2.0
+api: html
+url: https://www.greenvillecounty.org/appsAS400/Taxsale/
+listed_on: listed_on
+date_field: listed_on
+uid: map
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Greenville County delinquent tax sale list
+amount: amount_due
+parties:
+  - {role: debtor, name: name}
+  - {role: creditor, const: Greenville County Tax Collector, person_names: false}
+parcel: {kind: pin, field: map, county_fips: "45045"}
+terms:
+  url: https://www.greenvillecounty.org/PrivacyStatement.aspx
+  summary: "Greenville County SC tax sale property list (greenvillecounty.org/appsAS400/Taxsale/), a public web page, no login, CAPTCHA, disclaimer click or fee. The page and the site's privacy statement state no licence and bar no automated access, copying or reuse (read 2026-12-23). robots.txt over https disallows other folders (/COM/, /newlook/, /pdf/, /SCJD/ parts) and not /appsAS400/."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

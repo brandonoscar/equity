@@ -1,0 +1,38 @@
+{
+ "rows": [
+  {
+   "address": "1026 TEST ST",
+   "appraised": "$0.00",
+   "case_number": "2026 CF 03 0309",
+   "city": "NEW PHILADELPHIA",
+   "kind": "Tax Foreclosure",
+   "parcel": "24-00227-000",
+   "parcel_2": "24-00409-000",
+   "parcel_3": "",
+   "sale_date": "2027-01-21"
+  },
+  {
+   "address": "5732 TEST ST",
+   "appraised": "$48000.00",
+   "case_number": "2026 CF 08 1007",
+   "city": "NEW PHILADELPHIA",
+   "kind": "Mortgage Foreclosure",
+   "parcel": "63-00250-000",
+   "parcel_2": "",
+   "parcel_3": "",
+   "sale_date": "2027-01-21"
+  },
+  {
+   "address": "9022 TEST ST",
+   "appraised": "$129000.00",
+   "case_number": "2026 CF 08 1089",
+   "city": "PORT WASHINGTON",
+   "kind": "Mortgage Foreclosure",
+   "parcel": "46-00026-003",
+   "parcel_2": "",
+   "parcel_3": "",
+   "sale_date": "2027-01-21"
+  }
+ ],
+ "url": "https://www.co.tuscarawas.oh.us/_assets_/files/sheriffsale.pdf"
+}

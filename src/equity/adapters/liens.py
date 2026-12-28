@@ -13,7 +13,8 @@ Config keys:
                       negative from the last tab (-1: the last);
                       header_row = 0-based row holding the column titles, default 0),
                       csv (+ url: one delimited text file; delimiter, default ',') or html
-                      (+ url: one page; table = 0-based index of its <table>, default 0),
+                      (+ url: one page; table = 0-based index of its <table>, default 0,
+                      or all: every table under the first one's header, as one),
                       carto (+ carto: a Carto SQL API url, table; select and order_by are
                       columns, the date window is SQL on date_field) or
                       pdf (+ url, header: a text-based PDF list; the table starts at the line
@@ -21,7 +22,9 @@ Config keys:
                       or, with pdf_columns: {names, cuts, require}, cut at fixed x positions
                       (`cuts`: where each column after the first begins, for right-aligned or
                       two-line headers) and kept when each `require` column matches its regex;
-                      with `files`, cuts and require may each be keyed by file)
+                      with `files`, cuts and require may each be keyed by file;
+                      panels: [[x0, x1], ...] reads a list set in side-by-side columns, each
+                      with the same cuts counted from its x0)
                       or nd_cpt (+ url, cid: a North Dakota county on ndpropertytax.org, slices:
                       how many partitions its parcels are read in): the parcels with a tax past
                       its last due date (equity.adapters.nd_cpt_tax)
@@ -73,15 +76,38 @@ Config keys:
                       platform, one partition each ({site: key}); every row gets `county` (the
                       county name, for county_name_field) and `listing_url` (the page it came
                       from). site_urls: the pages read for each site, '{site}' standing for the
-                      key; a url holding '{page}' is read for page 1, 2, ... until a page has no
-                      rows or repeats the one before (at most max_pages, default 100)
+                      key. A site {county, link: regex} instead reads the first document linked
+                      on site_page ('{site}' standing for the key) whose href matches (no such
+                      link: no rows, a list taken down); with all: true it reads every
+                      document linked there on the page's own host (one notice per file; a
+                      dead link is skipped),
+                      and `page` is a page of its own instead of site_page; link_year:
+                      {into, field, year} fills the date field `into` with `field`, or, on a
+                      document that prints no date, with January 1 of the year in the file name (the
+                      regex's first group: 'EXCESS_(26)'), and `year` with its year. A url
+                      holding '{page}' is read for page 1, 2, ... until a page has no rows or
+                      repeats the one before (at most max_pages, default 100)
+  postback_grid       listing: the name of an ASP.NET grid on the page: its page 2, 3, ... are
+                      read by posting the form back, as its page links do
+  options             listing: {select, url, into, since}: the page at `url` has a drop-down (the
+                      <select> with that name) whose options are the pages to read: `url` with
+                      '{option}' = the option's value, its text read as a date into the field
+                      `into`; dates before `since` are not read. Newest first
+  latest_listing      listing: {key, date, first}: a sale listed again under a later date is one
+                      sale: only the rows of each key's latest date are kept, and `first` is set
+                      to the first date that listed it
   post                listing: {form field: value}: the page is read with a form POST of these
                       fields instead of a GET (a search button that answers with the whole list)
   row_key             listing: fields joined with '-' into the field `row_key`, set only when
                       every one of them is filled (a uid that never falls back to a partial key)
+  lookup              listing: {url, parser, key, value, by, field}: a second file joined on:
+                      each row's `field` is the `value` of the file's row whose `key` equals
+                      the row's `by` (blank when none does), e.g. the PIN of a parcel the
+                      list names by the county's own number
   join_fields         {name: {fields: [...], sep: ''}}: a derived field made by joining other
                       fields (blank when any part is blank), e.g. a parcel key that is a SWIS
-                      code plus an SBL
+                      code plus an SBL. optional: [fields] left out when blank (a NJ condo
+                      qualifier); prefix: text put before the joined parts (a municipality code)
   difference_fields   {name: [field, field]}: a derived field, the first amount less the second
                       (billed less paid); blank when either is not an amount
   pdf_engine          pdf: builtin (default: equity.adapters.pdf_table's own reader) or pdfminer
@@ -96,10 +122,13 @@ Config keys:
                       line with no space added inside a line (a word processor splits words
                       across runs and prints its own spaces); a file missing a required field
                       (a scan with no text layer) gives no row
+  pdf_centered        pdf: a table whose cells are centred up and down on their row, so a wrapped
+                      name starts above its own row (equity.adapters.pdf_centered has the
+                      keys); a page that can be read more than one way raises
   pdf_blocks          pdf: {start, fields: {name: regex}, doc_fields, min_x, require}: a list
                       printed as labelled blocks ('Case: 123', 'Delinquent Owner: ...'), one
-                      record per block: a block begins at each line matching `start` and runs
-                      to the next; its lines' runs at x >= min_x (default all) are joined with
+                      record per block: a block begins at each line matching `start` and runs to
+                      the next; its lines' runs at x >= min_x (default all) are joined with
                       run_sep (default none, as pdf_fields: the producer prints its own spaces),
                       word_gap (points: a producer that prints a word, or part of one, per run
                       and no spaces: a run further than this from the one before starts a word),
@@ -112,15 +141,28 @@ Config keys:
                       matching it, e.g. a 'Prop No.' header repeated over each newspaper
                       column, give the columns' left edges, and lines are read column by
                       column; or the left edges themselves, [72, 324], where no text marks
-                      them), column_edges ([x, ...]: left edges too, but min_x and regions then
-                      count from the edge of the column a run is in), columns_down (true: each
+                      them), columns_repeat (true: a page with no such run, the headings being
+                      printed on the first page only, takes the edges of the page with the most),
+                      a field's join: '-' joins its groups with '-' (a number printed in
+                      pieces, '2026 - CP - 39 - 00459'), column_edges ([x, ...]:
+                      left edges too, but min_x and regions then
+                      count from the edge of the column a run is in), crop ([x0, x1]: runs
+                      outside it are not read: a page's text layer can hold the clipped edge of
+                      the page before it), columns_down (true: each
                       column is read through every page before
                       the next one, for blocks that a page break splits; doc_fields are then read
                       across the page), rotate (true: a page printed sideways, lines running down
                       the page; auto: whichever way gives more lines matching start, where a
                       list's files differ), pages (a regex: only pages whose text matches it are
                       read,
-                      e.g. the unpaid-tax list inside a town's annual report), drop (a
+                      e.g. the unpaid-tax list inside a town's annual report), first_page
+                      (N: the file's page N is read first and pages 1 to N-1 after the last, a
+                      newspaper section saved out of order), drop_hyphens (true: a run that is
+                      only '-' at the end of a line is the typesetter's hyphen in a broken word
+                      and is not read), split_after (a regex: a line is cut after each match, for
+                      records printed two to a line in a report whose text is one run per line),
+                      squeeze ([fields]: spaces inside the value are dropped, a number printed in
+                      pieces), drop (a
                       regex: lines matching it, e.g. a repeated header, are not read), carry
                       ({name: regex}: a section heading such as 'City of X'; each
                       block gets the groups of the last line matching it before the block's start,
@@ -146,6 +188,10 @@ Config keys:
                       carry heading, are not a block),
                       doc_run_sep (run_sep for the text doc_fields read, default run_sep:
                       '' where a scanned cover page's text layer is one run per glyph) and
+                      line_tolerance (points: how far below a line's first run another run may
+                      sit and still be on it, for cells of one row set at uneven heights),
+                      squeeze ([fields]: spaces inside these values are dropped, for a number
+                      printed as several runs, '$1, 234 .50'),
                       keep_spaces (true: a fixed-width report printed as text lines, whose
                       spaces between columns are kept so fields can be cut by position) and
                       join_hyphens (true: newspaper columns that break words: 'JACK-' over 'SON'
@@ -160,12 +206,16 @@ Config keys:
                       it (a parcel's total printed under its owner and years), and the next
                       line read begins the next one; lines after the last match, or above a
                       carry heading, are not a block,
+                      end_spans (true: `end` is matched on the open block's lines so far, read as
+                      the block's text is, for a record whose closing values print on different
+                      lines or whose end is broken over two; a carry heading closes a block too),
                       full_line (a number of characters: in a value read over several lines,
                       a line that with the next line's first word reaches it ran on and is
                       joined with a space; after a shorter one line_sep stays, so a second
                       owner printed under the first can be split off with parties' split),
                       a field's unwrap: true reads its line_sep as a space (a name printed over
-                      two lines), word_gap (points: runs further apart are separate words),
+                      two lines; unwrap: true beside the fields does it for all), word_gap (points:
+                      runs further apart are separate words),
                       one_line (with full_line: fields whose lines are always joined with a
                       space, e.g. a city printed over two lines),
                       line_tolerance (points, default 2: how far below a line's first run
@@ -181,7 +231,13 @@ Config keys:
                       address (what follows the id, left of address_max_x), amount
   html_blocks         html: {names, require}: a list printed as paragraphs, one record per <p>
                       with one value per <br>-separated line; a paragraph with exactly
-                      len(names) lines whose `require` columns match their regexes is a row
+                      len(names) lines whose `require` columns match their regexes is a row;
+                      tag (default p): the element that holds one record, e.g. li
+  text_blocks         html: {start, fields, require}: notices printed one after another with no
+                      table. The page's text (tags dropped, spaces collapsed) is cut before
+                      every match of `start`; `fields` maps each column to a regex (its first
+                      group that matched, blank when none did), and a block is a row when every
+                      column of `require` (default: all) is filled
   html_tables         html: {names, require}: a list printed as many tables of one layout (one
                       a month, under a heading row): the rows of every table on the page that
                       have len(names) cells and whose `require` columns match their regexes
@@ -198,8 +254,8 @@ Config keys:
                       over the sales held that day): an empty cell takes the value above it
   split_note          file apis: {field, pattern, into}: a status printed into a cell ('DOE,
                       JANE-CANCELLED'): the regex's match is cut from field and kept in `into`
-  skip_rows           file apis: {field: regex}: rows whose field matches are dropped (a sale
-                      line superseded by its reset line further down)
+  skip_rows           file apis, listing: {field: regex}: rows whose field matches are dropped (a
+                      sale line superseded by its reset line further down)
   latest_only         file apis: a field; only the rows with its largest value are kept (a
                       delinquent list that also carries earlier years' lists, long since paid)
   keep_rows           csv: {column: regex}: only rows whose column matches are read (with
@@ -215,12 +271,17 @@ Config keys:
   couples             file apis: {field: co_field}: a cell printing a couple as one text, the
                       surname before each ('Doe John F Doe Mary E'), is cut in two at the
                       repeated surname (see split_couple); any other cell stays whole
+  map_fields          file apis: {new field: {field, values: {text: value}}}: a value looked up
+                      from field's text (a town name to its SWIS code), blank when not listed
+  ny_sbl_fields       {new field: field}: a New York print key ('104.00-1-26.5') as
+                      the State's 20-digit SBL (see ny_sbl), blank when it is not one;
+                      ny_sbl_decimal (feature layers): true when its sublot is a decimal
   text_dates          file apis: fields holding a M/D/YYYY or 'Month D, YYYY' date, turned
                       into ISO dates
   caption_field       a 'Plaintiff vs Defendant' caption, split into the derived fields
                       caption_plaintiff and caption_defendant for use in parties
-  enrich              arcgis and file apis: {carto: SQL API url, table, key, field, columns}
-                      or {arcgis:
+  enrich              arcgis, listing and file apis: {carto: SQL API url, table, key, field,
+                      columns} or {arcgis:
                       another layer's url, key, field, columns}: add columns from that table
                       or layer, looked up by the row's field (e.g. owner by case); zfill: N
                       pads the row's value with leading zeros to N characters first (a list
@@ -251,6 +312,8 @@ Config keys:
                       into the ISO date of its first day
   year_dates          fields holding a year (levy / tax year), read as Jan 1 of that year
   number_dates        fields holding a YYYYMMDD number (20211130), turned into ISO dates
+  year_end_dates      the same, read as Dec 31 of that year (Utah counties' lists of taxes
+                      delinquent at the year's end, published by December 31)
   year_number         socrata: true when date_field is a year held as a number (tax_year
                       2025, with year_dates): the year windows compare numbers
                       (tax_year >= 2025 AND tax_year < 2026), not dates
@@ -306,11 +369,13 @@ Config keys:
   as_of               file apis: {field, after}: a list with no per-row date. The first date
                       after the text `after` in the title rows above header_row (xlsx, csv) or
                       in the page or document text (html, pdf) is put in `field` on every row
+  enabled             false holds the source out of the registry (say why in the config)
   select              optional field list: fetch only these (keeps free text out); xml and
                       xlsx: only these attributes or columns (named as fields:
                       'Date_Conveyed' is date_conveyed) are kept; html and pdf:
                       keep only these of each row (a file printing contact details we don't want)
   date_field          the lien date (docketed / filed); rows without it are skipped
+  first_day           rows dated before this day are skipped (a page that keeps old papers)
   partition           year (default) or month windows on date_field, from first_year; or,
                       arcgis only, oid: windows of oid_window (default 2000) object ids
                       (the first order_by field) from the layer's lowest to its highest id,
@@ -372,21 +437,33 @@ Config keys:
                       later); status: the first map regex (case-blind) the rows' `field`
                       matches, else default, and unknown when its rows disagree. No case,
                       bid, buyer or surplus is written: the lists loaded print none.
-                      sale_type is one of VOCABULARIES[forced_sale.sale_type], each status of
+                      sale_type is one of VOCABULARIES[forced_sale.sale_type], or {field,
+                      default}: the type a parser wrote in `field`; each status of
                       [forced_sale.status]; not with surplus. status.field may be left out (a
                       list that prints no status: every sale is default); status.unmatched is
-                      the status of a printed text no map regex matches (default: default).
+                      the status of a printed text no map regex matches (default: default);
+                      status.latest: true reads it from the rows of the latest `date` only (a
+                      list kept per sale day, where a continued sale has a row for each day).
                       {preset: civilview} fills what is not set from FORCED_SALE_PRESETS: the
                       CivilView sheriff's sale pages (salesweb.civilview.com), date = the
                       config's date_field, status field `status` (a page with no Status column:
                       every sale scheduled) mapped by CIVILVIEW_STATUS, default scheduled (a
                       page of sales set to be held), unmatched unknown
+  latest_first        a date field: where rows sharing a uid differ (a sale continued from day
+                      to day), the row with the latest date gives the amount and doc type
+  min_interval_s      seconds between requests to the host (default 2.0)
   adapter_version     optional: the source's adapter version (default "1"), raised when a
                       change to this module or the config changes the rows the source writes
   tax_sale_events     a tax-sale list: [{stage, date, amount, tax_year, certificate, status,
                       when}]: the tax-sale stages the list prints, as tax_sale_event rows on
                       the lien's parcels (equity.adapters.tax_sale_events)
   released_on         optional field: satisfaction date -> RELEASE + instrument_ref
+  closed_on           optional [{field, reason}]: other dates the source prints that close the
+                      lien, each with the reason it gives (a NYS tax warrant's vacate and
+                      expiration dates): one RELEASE instrument per reason with the earliest
+                      such date on or after filing and not after retrieval, its doc_type_raw
+                      '<doc_type_raw> <reason>' (the reason kept, not turned into 'satisfied'),
+                      its number '<uid>-<REASON>', and a releases instrument_ref
   lapse_date          optional field: the filing's lapse date as the filing office states it
                       (a UCC financing statement's), loaded as maturity_date; a year-9999 date
                       means none (ct.sots.liens). When a filing's rows print different dates
@@ -412,14 +489,19 @@ Config keys:
                       with a uid it holds is dropped (Norfolk's past sales files, less the
                       sales its current file, a source of its own, still lists)
   satisfied_flag      optional field: a value in satisfied_values (default true/1/yes/y) marks
-                      the lien satisfied when no satisfaction date is published
-  parties             list of {role, name: field|[fields] | const: text, split (optional
+                      the lien satisfied when no satisfaction date is published.
+                      satisfied_needs_no_balance: true marks it only when the amount (a
+                      balance due) is blank or 0: a status that can say "terms met" beside
+                      a balance still owed (NYC OATH: 257 of 1,618,364 rows)
+  parties           list of {role, name: field|[fields] | const: text, split (optional
                                separator, or a list of them: one field holding several names,
                                e.g. ' | '), strip (optional characters trimmed from each
                                name, e.g. '"' around '"DOE, JANE","ROE, JOHN"'), cut_at
                                (optional text, or a list of them: keep only what comes
                                before it in each name, e.g. ',' for 'DOE LLC, 1 MAIN ST,
-                               CANTON OH;'),
+                               CANTON OH;'), split_people (optional, true: a cell of people
+                               'Jane A Doe, John Doe Jr and Ann Roe' is one party each, an
+                               organization stays whole: see split_people),
                                address: {line1: field|[fields], city | city_const, state |
                                state_const, zip} (or csz: one field holding 'CITY ST 12345';
                                or lines: [fields], a mailing address over several fields
@@ -466,12 +548,16 @@ Config keys:
   files               file apis: {name: url}: several files of one layout (one county's list
                       each), one partition per file; every row gets its file's name as `file`
                       (for county_name_field)
-  link_from           file apis: {page, pattern}: the file's address changes with each issue
+  link_from           file apis and one-page listings: {page, pattern}: the address changes
+                      with each issue
                       (a quarter in its name), so it is the first link on `page` whose href
                       matches the regex `pattern`; `url` is the fallback and the base_url.
                       With `all: true` every matching link is a partition {file: key}, the
                       key being the pattern's first group (e.g. the month or fiscal year in
                       the file name): a source published as one file per period.
+                      also (with all): [{page, pattern}, ...]: further pages whose matching
+                      links are partitions too (weekly files of the current month beside an
+                      archive of monthly ones); a key found twice keeps its first link
                       pick: last takes the last matching link instead, pick: latest the
                       link whose key (the pattern's first group, a 'Month YYYY' period such
                       as 'November 2026') is the latest month, for a page that lists one file
@@ -499,6 +585,8 @@ Config keys:
   min_interval_s      optional seconds between requests to a host (default 1.0)
   user_agent          optional identifying User-Agent for a host whose firewall refuses the
                       default one (it still names this project; robots.txt is still obeyed)
+  min_interval_s      optional: seconds between requests to the host (default 1.0; a longer
+                      robots.txt Crawl-delay still wins)
   terms               {url, summary, checked_on, cost_model, robots_checked_on (default
                       checked_on), use_restrictions}
   terms_approved      optional: present and not true (null, with a TODO(Brandon) question
@@ -554,11 +642,14 @@ from equity.adapters.gsa_search import SEARCH as GSA_SEARCH
 from equity.adapters.gsa_search import export_csv, session_client
 from equity.adapters.http import USER_AGENT, PoliteClient, Response
 from equity.adapters.itax import export_delinquent
+from equity.adapters.lien_no_parcel import amendment_refs
 from equity.adapters.nd_cpt_tax import delinquent, parcel_numbers
+from equity.adapters.nebraska_deeds_online import hidden_fields
+from equity.adapters.pdf_centered import centered_rows
 from equity.adapters.pdf_lists import TOLERANCE, pdf_lines, pdf_rows
 from equity.adapters.pdf_table import Text, page_texts, pdf_engine, pdf_table, pdf_text
 from equity.adapters.rows import RecordContext, canonical_json
-from equity.adapters.sale_listings import PARSERS, json_rows
+from equity.adapters.sale_listings import PARSERS, json_rows, latest_rows, select_dates
 from equity.adapters.socrata import SocrataQuery, fetch_all
 from equity.adapters.state_parcels import (
     county_from_spec,
@@ -727,10 +818,13 @@ def _check_forced_sale(path: Path, spec: Any, surplus: bool) -> None:
         return
     statuses = VOCABULARIES[("forced_sale", "status")]
     status = spec.get("status") if isinstance(spec, dict) else None
+    kind = spec.get("sale_type") if isinstance(spec, dict) else None
+    if isinstance(kind, dict):
+        kind = kind.get("default") if kind.get("field") else None
     if (
         surplus
         or not isinstance(spec, dict)
-        or spec.get("sale_type") not in VOCABULARIES[("forced_sale", "sale_type")]
+        or kind not in VOCABULARIES[("forced_sale", "sale_type")]
         or not spec.get("date")
         or not isinstance(status, dict)
         or (status.get("map") and not status.get("field"))
@@ -761,10 +855,18 @@ def load_lien_config(path: Path) -> LienConfig:
     missing = [k for k in need if k not in data]
     if missing:
         raise LienConfigError(f"{path.name}: missing {missing}")
+    for spec in data.get("closed_on") or []:
+        if not (isinstance(spec, dict) and spec.get("field")
+                and re.fullmatch(r"[a-z_]+", str(spec.get("reason") or ""))):  # fmt: skip
+            raise LienConfigError(f"{path.name}: closed_on needs a field and a lower-case reason")
     if data.get("partition", "year") not in ("year", "month", "none", "oid"):
         raise LienConfigError(f"{path.name}: partition must be year, month, none or oid")
     if data.get("partition") == "oid" and (api != "arcgis" or "layer_url" not in data):
         raise LienConfigError(f"{path.name}: partition oid needs api arcgis and layer_url")
+    for name, keys in (("options", {"select", "url", "into", "since"}),
+                       ("latest_listing", {"key", "date", "first"})):  # fmt: skip
+        if name in data and (api != "listing" or set(data[name] or {}) != keys):
+            raise LienConfigError(f"{path.name}: {name} needs api listing and {sorted(keys)}")
     if api == "gsa_export" and (
         data["export"] not in GSA_SEARCH or ("date_fields" in data) != ("first_day" in data)
     ):
@@ -1280,10 +1382,11 @@ class _TableParser(HTMLParser):
 
 
 class _BlockParser(HTMLParser):
-    """Every <p> of a page as its <br>-separated lines of text."""
+    """Every <p> (or other `block_tag`) of a page as its <br>-separated lines of text."""
 
-    def __init__(self) -> None:
+    def __init__(self, block_tag: str = "p") -> None:
         super().__init__(convert_charrefs=True)
+        self.block_tag = block_tag
         self.blocks: list[list[str]] = []
         self._lines: list[list[str]] | None = None
         self._skip = 0
@@ -1291,7 +1394,7 @@ class _BlockParser(HTMLParser):
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag in ("script", "style"):
             self._skip += 1
-        elif tag == "p":
+        elif tag == self.block_tag:
             self._end()
             self._lines = [[]]
         elif tag == "br" and self._lines is not None:
@@ -1300,7 +1403,7 @@ class _BlockParser(HTMLParser):
     def handle_endtag(self, tag: str) -> None:
         if tag in ("script", "style"):
             self._skip = max(0, self._skip - 1)
-        elif tag == "p":
+        elif tag == self.block_tag:
             self._end()
 
     def handle_data(self, data: str) -> None:
@@ -1315,10 +1418,11 @@ class _BlockParser(HTMLParser):
 
 
 def html_blocks(content: bytes, names: list[str],
-                require: Mapping[str, str] | None = None) -> list[list[str]]:  # fmt: skip
-    """A header row (`names`) and one row per <p> holding exactly len(names) non-blank
+                require: Mapping[str, str] | None = None,
+                tag: str = "p") -> list[list[str]]:  # fmt: skip
+    """A header row (`names`) and one row per <p> (or `tag`) holding exactly len(names) non-blank
     <br>-separated lines whose `require` columns match their regexes."""
-    p = _BlockParser()
+    p = _BlockParser(tag)
     p.feed(content.decode("utf-8", errors="replace"))
     p.close()
     p._end()
@@ -1378,6 +1482,19 @@ def html_text_rows(content: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     return [names, *rows]
 
 
+def text_blocks(text: str, spec: Mapping[str, Any]) -> list[list[str]]:
+    """text_blocks: a header row and one row per notice (see the module docstring)."""
+    fields = {str(k): re.compile(str(v), re.IGNORECASE) for k, v in spec["fields"].items()}
+    need = [str(n) for n in spec.get("require") or fields]
+    starts = [m.start() for m in re.finditer(str(spec["start"]), text)]
+    out = [list(fields)]
+    for a, b in pairwise([*starts, len(text)]):
+        row = {k: _groups(rx.search(text[a:b])) for k, rx in fields.items()}
+        if all(row[n] for n in need):
+            out.append(list(row.values()))
+    return out
+
+
 def notice_text(pdf: bytes) -> str:
     """A PDF's text line by line, the runs of a line joined with no space added: a word
     processor splits words across runs ('Regardin' 'g: ') and prints its own spaces."""
@@ -1398,9 +1515,9 @@ def pdf_field_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     return [list(fields), row] if all(row[i] for i in need) else [list(fields)]
 
 
-def _groups(m: re.Match[str] | None) -> str:
-    """A match's groups (those that matched) joined with spaces, whitespace collapsed."""
-    return " ".join(" ".join(g for g in m.groups() if g).split()) if m else ""
+def _groups(m: re.Match[str] | None, join: str = " ") -> str:
+    """A match's groups (those that matched) joined with `join`, whitespace collapsed."""
+    return " ".join(join.join(g for g in m.groups() if g).split()) if m else ""
 
 
 def unwrap_lines(value: str, sep: str, full: int) -> str:
@@ -1482,13 +1599,17 @@ def pdf_cost_rows(pdf: bytes, spec: Mapping[str, Any], name: str | None) -> list
 def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     """pdf_blocks: a header row and one row per labelled block (see the module docstring)."""
     fields: dict[str, tuple[str | None, re.Pattern[str]]] = {}
+    joins: dict[str, str] = {}
     for k, v in spec["fields"].items():
-        if isinstance(v, Mapping):  # {region, pattern}: read from that region's text
+        if isinstance(v, Mapping):  # {region, pattern, join}: read from that region's text
             fields[str(k)] = (str(v["region"]), re.compile(str(v["pattern"]), re.IGNORECASE))
+            joins[str(k)] = str(v.get("join", " "))
         else:
             fields[str(k)] = (None, re.compile(str(v), re.IGNORECASE))
     unwrap = {
-        str(k) for k, v in spec["fields"].items() if isinstance(v, Mapping) and v.get("unwrap")
+        str(k)
+        for k, v in spec["fields"].items()
+        if spec.get("unwrap") or (isinstance(v, Mapping) and v.get("unwrap"))
     }
     docs = {str(k): re.compile(str(v), re.IGNORECASE)
             for k, v in (spec.get("doc_fields") or {}).items()}  # fmt: skip
@@ -1499,11 +1620,12 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     end = re.compile(str(spec["end"])) if spec.get("end") else None
     last_line = re.compile(str(spec["last_line"])) if spec.get("last_line") else None
     if start is None and end is None:
-        raise ValueError("pdf_blocks needs either start or end")
+        raise LienConfigError("pdf_blocks needs either start or end")
     if last_line is not None and end is not None:
         raise ValueError("pdf_blocks takes end or last_line, not both")
     drop = re.compile(str(spec["drop"])) if spec.get("drop") else None
-    end = re.compile(str(spec["end"])) if spec.get("end") else None
+    end_spans = bool(spec.get("end_spans"))
+    crop = [float(x) for x in spec.get("crop") or ()]
     min_x = float(spec.get("min_x", float("-inf")))
     run_sep, line_sep = str(spec.get("run_sep", "")), str(spec.get("line_sep", " "))
     wrapped = bool(spec.get("join_wrapped"))
@@ -1519,7 +1641,8 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     word_gap = float(spec["word_gap"]) if "word_gap" in spec else None
     reads = {turn: [[t] for t in page_texts(pdf)] if spec.get("stream")
              else _block_lines(pdf, spec.get("columns"), turn, down, near, spec.get("pages"),
-                               edges, word_gap)
+                               edges, word_gap, crop,
+                               int(spec.get("first_page", 1)), bool(spec.get("columns_repeat")))
              for turn in turns}  # fmt: skip
 
     def starts(turn: bool) -> int:
@@ -1527,6 +1650,11 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
 
     rotate = max(turns, key=starts)
     lines = reads[rotate]
+    squeeze = {str(k) for k in spec.get("squeeze") or ()}
+    if spec.get("drop_hyphens"):
+        lines = [ln[:-1] if len(ln) > 1 and ln[-1].text.strip() == "-" else ln for ln in lines]
+    if spec.get("split_after"):
+        lines = _split_lines(lines, re.compile(str(spec["split_after"])))
 
     def text_of(chunk: list[str]) -> str:
         parts: list[str] = []
@@ -1569,7 +1697,8 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
         if heads:
             held.update(heads)
             if start is None and blocks and not ended:  # text above a heading is no block
-                blocks.pop()
+                if not end_spans:
+                    blocks.pop()
                 ended, inside = True, False
             continue
         partial = runs_on is not None and runs_on.search(line) is not None
@@ -1589,9 +1718,15 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
             ended, inside = False, True
         if blocks and (end is None or inside):
             blocks[-1][0].append(runs)
-        if end is not None and inside and end.search(line):
+        if end is not None and inside:
+            read = line
+            if end_spans:
+                so_far = [run_sep.join(t.text for t in ln if t.x >= min_x) for ln in blocks[-1][0]]
+                read = text_of(so_far)
+            if not end.search(read):
+                continue
             ended, inside = True, False
-    if start is None and blocks and not ended:
+    if start is None and blocks and not ended and not end_spans:
         blocks.pop()
     names = [*fields, *carry, *docs]
     need = [names.index(str(n)) for n in spec.get("require") or fields]
@@ -1603,7 +1738,8 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
         for name, (x0, x1) in regions.items():
             chunk = [run_sep.join(t.text for t in runs if x0 <= t.x < x1) for runs in block]
             texts[name] = "".join(c.strip() for c in chunk) if name in tight else text_of(chunk)
-        row = [_groups(rx.search(texts[region])) for region, rx in fields.values()]
+        row = [_groups(rx.search(texts[region]), joins.get(name, " "))
+               for name, (region, rx) in fields.items()]  # fmt: skip
         if full:
             row = [
                 v.replace(line_sep, " ") if k in one_line else unwrap_lines(v, line_sep, full)
@@ -1612,9 +1748,43 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
         row = [
             v.replace(line_sep, " ") if k in unwrap else v for k, v in zip(fields, row, strict=True)
         ]
+        row = [v.replace(" ", "") if k in squeeze else v for k, v in zip(fields, row, strict=True)]
         row += [heads[k] for k in carry] + on_doc
         if all(row[i] for i in need):
             out.append(row)
+    return out
+
+
+NY_PRINT_KEY = re.compile(
+    r"([0-9]{1,3})\.([0-9]{1,3})?-([0-9]{1,4})-([0-9]{1,3})(?:\.([0-9]{1,3})?)?(?:[/-]([0-9]{1,4}))?"
+)
+
+
+def ny_sbl(print_key: str, decimal: bool = False) -> str:
+    """A New York tax map number as printed ('104.00-1-26.5', '95.00-3-27./0001') as the
+    State's 20-digit SBL: section 3, subsection 3, block 4, lot 3, sublot 3, suffix 4 digits,
+    each filled with zeros on the left. SWIS + SBL is ny.statewide.parcels' SWIS_SBL_ID.
+    decimal: the county's sublot is a decimal fraction, filled on the right ('7.02' is 007 020,
+    '7.2' is 007 200; Oswego), not a count (Schuyler and Ulster: '7.2' is 007 002).
+    Spaces are ignored; blank when the text is not a tax map number in that form."""
+    m = NY_PRINT_KEY.fullmatch("".join(print_key.split()))
+    if not m:
+        return ""
+    parts = [g or "" for g in m.groups()]
+    if decimal:
+        parts[4] = parts[4].ljust(3, "0")
+    return "".join(g.zfill(n) for g, n in zip(parts, (3, 3, 4, 3, 3, 4), strict=True))
+
+
+def _split_lines(lines: list[list[Text]], after: re.Pattern[str]) -> list[list[Text]]:
+    """Cut each line's text after every match, so two records printed side by side as one
+    line are two lines (each one run at the line's x)."""
+    out: list[list[Text]] = []
+    for runs in lines:
+        line = "".join(t.text for t in runs)
+        cuts = [0, *(m.end() for m in after.finditer(line)), len(line)]
+        parts = [line[i:j] for i, j in pairwise(cuts) if line[i:j].strip()]
+        out += [[Text(runs[0].x, runs[0].y, p, runs[0].page)] for p in parts]
     return out
 
 
@@ -1641,6 +1811,7 @@ COLUMN_SLACK = 3.0  # points: a run starting this far left of a column's edge is
 def _block_lines(
     pdf: bytes, columns: Any, rotate: bool, down: bool = False, tolerance: float = TOLERANCE,
     pages: Any = None, fixed: Sequence[float] = (), gap: float | None = None,
+    crop: Sequence[float] = (), first_page: int = 1, repeat: bool = False,
 ) -> list[list[Text]]:  # fmt: skip
     """pdf_blocks' text lines (runs left to right), page by page, top to bottom. rotate: the
     page is printed sideways (a report turned to landscape), so each run's position is turned
@@ -1652,8 +1823,18 @@ def _block_lines(
     order) matches it are read. fixed: the columns' left edges on every page too, but each
     run's x is then counted from its column's edge. gap: a run that starts more than this after
     the end of the one before it is given a leading space (runs the font gives no width for
-    always are)."""
+    always are). crop: runs outside [x0, x1) are not read. first_page: the
+    page (from 1) read first, the pages before it after the last.
+    repeat: a page without any `columns` run has the columns of the page with the most."""
     texts = page_texts(pdf, advance=True) if gap is not None else page_texts(pdf)
+    if crop:
+        texts = [t for t in texts if crop[0] <= t.x < crop[1]]
+    if first_page > 1:
+        after = max((t.page for t in texts), default=0) + 1
+        texts = [
+            Text(t.x, t.y, t.text, t.page + after, t.end) if t.page < first_page - 1 else t
+            for t in texts
+        ]
     if pages:
         wanted = re.compile(str(pages), re.IGNORECASE)
         by_page: dict[int, list[str]] = {}
@@ -1678,6 +1859,8 @@ def _block_lines(
     for page, own in edges.items():
         if len(own) < len(full) and all(min(abs(x - f) for f in full) <= COLUMN_SLACK for x in own):
             edges[page] = full
+    if repeat:
+        edges = {t.page: edges.get(t.page, full) for t in texts}
     groups: dict[tuple[int, int], list[Text]] = {}
     for t in texts:
         cuts = sorted(fixed or edges.get(t.page, []))
@@ -1706,6 +1889,13 @@ def _spaced(before: Text, run: Text, gap: float) -> Text:
     if before.end is not None and run.x - before.end <= gap:
         return run
     return Text(run.x, run.y, " " + run.text, run.page, run.end)
+
+
+def same_header_tables(tables: list[list[list[str]]]) -> list[list[str]]:
+    """One table from a list printed as many (a page or column each, under the same header):
+    the first table, then the rows of every later one whose header is the first's."""
+    parts = [t for t in tables if t and t[0] == tables[0][0]]
+    return parts[0][:1] + [r for t in parts for r in t[1:]] if parts else []
 
 
 def html_tables(content: bytes) -> tuple[list[list[list[str]]], str]:
@@ -1894,6 +2084,32 @@ def _street_city_state(full: str) -> dict[str, str | None] | None:
     return None
 
 
+_NAME_SUFFIX = re.compile(r"(?:JR|SR|II|III|IV|V)\.?", re.IGNORECASE)
+_VESTING = re.compile(r"(?:as|an?)\s.*|(?:in\s)?joint\s+tenan.*|husband|wife", re.IGNORECASE)
+
+
+def split_people(text: str) -> list[str]:
+    """The people in one cell ('Jane A Doe, John Doe Jr and Ann Roe'), split at commas, 'and'
+    and '&'. The cell stays whole when it, or any piece, reads as an organization, or when a
+    piece other than a suffix (', Jr.', kept on the name before it) is a single word: a company
+    name holds commas and 'and' too ('ROE, DOE AND COMPANY LLC'), and so does 'DOE, JANE'. How
+    title is held ('as joint tenants', 'a married man') is not a name and is dropped."""
+    whole = " ".join(text.split()).strip(" ,;")
+    if classify(whole).party_kind == "org":
+        return [whole]
+    out: list[str] = []
+    for piece in re.split(r"\s*[,;]\s*(?:and\s+)?|\s+and\s+|\s*&\s*", whole, flags=re.IGNORECASE):
+        if out and _NAME_SUFFIX.fullmatch(piece):
+            out[-1] = f"{out[-1]} {piece}"
+        elif out and _VESTING.fullmatch(piece):
+            continue
+        elif len(piece.split()) < 2 or classify(piece).party_kind == "org":
+            return [whole]
+        else:
+            out.append(piece)
+    return out
+
+
 class LienAdapter(Adapter):
     config: ClassVar[LienConfig]
     adapter_version: ClassVar[str] = "1"
@@ -1913,6 +2129,7 @@ class LienAdapter(Adapter):
                                   transport=session.get, post_transport=session.post)  # fmt: skip
         self.client = client or PoliteClient(min_interval_s=gap, user_agent=ua)
         self._cpt_parcels: list[str] | None = None  # api nd_cpt: the county's parcel numbers
+        self._site_links: dict[str, list[tuple[str, str]]] = {}
 
     def source_row(self) -> Mapping[str, Any]:
         t = self.config["terms"]
@@ -2235,11 +2452,13 @@ class LienAdapter(Adapter):
         return page
 
     def file_links(self) -> list[tuple[str, str]]:
-        """link_from.all: (key, url) of every matching link on link_from.page, first per key."""
+        """link_from.all: (key, url) of every matching link on link_from.page (and on the pages
+        of link_from.also), first per key."""
         spec = self.config["link_from"]
         found: dict[str, str] = {}
-        for key, url in self._links_on(str(spec["page"]), str(spec["pattern"]), spec.get("text")):
-            found.setdefault(key, url)
+        for one in [spec, *(spec.get("also") or [])]:
+            for key, url in self._links_on(str(one["page"]), str(one["pattern"]), one.get("text")):
+                found.setdefault(key, url)
         return list(found.items())
 
     def file_url(self, key: str | None = None) -> str:
@@ -2255,6 +2474,11 @@ class LienAdapter(Adapter):
             return str(self.config["url"]).replace("{year}", year)
         if not spec:
             return str(self.config["url"])
+        if spec.get("also") and key is not None and key != "all":
+            found = dict(self.file_links())
+            if key not in found:
+                raise LienConfigError(f"{self.source_id}: no link for file {key!r}")
+            return found[key]
         url = str(spec["page"])
         for i, hop in enumerate([spec, *(spec.get("then") or [])]):
             links = self._links_on(url, str(hop["pattern"]), hop.get("text"))
@@ -2419,12 +2643,15 @@ class LienAdapter(Adapter):
                 content = z.read(names[0])
         if self.api == "html":
             tables, banner = html_tables(content)
-            idx = int(cfg.get("table", 0))
-            table = tables[idx] if idx < len(tables) else []
+            if cfg.get("table") == "all":
+                table = same_header_tables(tables)
+            else:
+                idx = int(cfg.get("table", 0))
+                table = tables[idx] if idx < len(tables) else []
             blocks = cfg.get("html_blocks")
             if blocks:
                 table = html_blocks(content, [str(n) for n in blocks["names"]],
-                                    blocks.get("require"))  # fmt: skip
+                                    blocks.get("require"), str(blocks.get("tag", "p")))  # fmt: skip
             if cfg.get("html_lines"):
                 fixed = cfg["html_lines"]
                 table = html_lines(content, [str(n) for n in fixed["names"]], str(fixed["line"]))
@@ -2434,7 +2661,11 @@ class LienAdapter(Adapter):
                                            joined.get("require"))  # fmt: skip
             if cfg.get("html_text_rows"):
                 table = html_text_rows(content, cfg["html_text_rows"])
+            if cfg.get("text_blocks"):
+                table = text_blocks(banner, cfg["text_blocks"])
         elif self.api == "pdf":
+            if b"%PDF" not in content[:1024]:  # a waiting or error page sent with status 200
+                raise LienConfigError(f"{self.source_id}: the download is not a PDF")
             span = (cfg.get("pdf_pages") or {}).get(name)
             pages = range(int(span[0]), int(span[1]) + 1) if span else None
             with pdf_engine(str(cfg.get("pdf_engine", "builtin")), pages):
@@ -2491,6 +2722,10 @@ class LienAdapter(Adapter):
                 out[name] = str(spec["codes"][printed])
             for f, co in (cfg.get("couples") or {}).items():
                 out[f], out[co] = split_couple(str(out.get(f) or ""))
+            for name, spec in (cfg.get("map_fields") or {}).items():
+                out[name] = str(spec["values"].get(str(out.get(spec["field"]) or ""), ""))
+            for name, f in (cfg.get("ny_sbl_fields") or {}).items():
+                out[name] = ny_sbl(str(out.get(f) or ""))
             for f in cfg.get("text_dates") or ():
                 out[f] = text_date(str(out.get(f) or ""))
             for f in cfg.get("month_dates") or ():
@@ -2541,19 +2776,35 @@ class LienAdapter(Adapter):
         raise LienConfigError(f"{self.source_id}: more than max_pages pages")
 
     def _site(self, key: str) -> tuple[str | None, list[str]]:
-        """(county name, page urls) of one listing site; with no `sites`, the config url."""
+        """(county name, page urls) of one listing site; with no `sites`, the config url or
+        the link_from file."""
         sites = self.config.get("sites") or {}
         if not sites:
-            return None, [str(self.config["url"])]
+            return None, [self.file_url()]
         if key not in sites:
             raise LienConfigError(f"{self.source_id}: no site {key!r}")
         spec = sites[key]
         county = str(spec.get("county") if isinstance(spec, dict) else spec)
+        if isinstance(spec, dict) and spec.get("link"):
+            return county, [u for _, u in self._site_link(key)]
         urls = spec.get("urls") if isinstance(spec, dict) and spec.get("urls") else None
         templates = urls or self.config.get("site_urls") or [self.config["url"]]
         return county, [str(u).replace("{site}", key) for u in templates]
 
-    def _listing_page(self, url: str) -> list[dict[str, Any]]:
+    def _site_link(self, key: str) -> list[tuple[str, str]]:
+        """(the link regex's first group, url) of the document one listing site links on its
+        site_page (or its own `page`): the first match, or none; every match when the site has
+        `all: true`, but only files on the page's own host, each once. Read once per process."""
+        if key not in self._site_links:
+            spec = self.config["sites"][key]
+            page = str(spec.get("page") or self.config["site_page"]).replace("{site}", key)
+            links = self._links_on(page, str(spec["link"]))
+            host = urllib.parse.urlsplit(page).netloc  # another site's files are not this county's
+            every = {u: (k, u) for k, u in links if urllib.parse.urlsplit(u).netloc == host}
+            self._site_links[key] = list(every.values()) if spec.get("all") else links[:1]
+        return self._site_links[key]
+
+    def _listing_page(self, url: str, dead_ok: bool = False) -> list[dict[str, Any]]:
         form = self.config.get("post")
         if form is None:
             resp = self.client.get(url)
@@ -2561,36 +2812,82 @@ class LienAdapter(Adapter):
             resp = self.client.post_form(url, {str(k): str(v) for k, v in form.items()})
         if resp.status == 404 and self.config.get("missing_page") == "empty":
             return []  # the site posts no list for this county now
+        if dead_ok and resp.status in (404, 410):
+            return []  # one of many linked documents was taken down
         if resp.status != 200:
             raise LienConfigError(f"{self.source_id}: HTTP {resp.status} from {resp.url}")
+        return self._parse_listing(resp.content)
+
+    def _parse_listing(self, content: bytes) -> list[dict[str, Any]]:
         parser = str(self.config["parser"])
         if parser == "json":
-            return json_rows(resp.content, self.config.get("rows_key"),
+            return json_rows(content, self.config.get("rows_key"),
                              self.config.get("key_field"))  # fmt: skip
         if parser not in PARSERS:
             raise LienConfigError(f"{self.source_id}: unknown listing parser {parser!r}")
-        return PARSERS[parser](resp.content)
+        return PARSERS[parser](content)
+
+    def _postback_pages(self, url: str, grid: str) -> list[dict[str, Any]]:
+        """Every row of an ASP.NET grid (config postback_grid): page 1, then each next page
+        while the page read links to it."""
+        resp = self.client.get(url)
+        rows: list[dict[str, Any]] = []
+        for n in range(2, int(self.config.get("max_pages", 100)) + 2):
+            if resp.status != 200:
+                raise LienConfigError(f"{self.source_id}: HTTP {resp.status} from {url}")
+            rows += self._parse_listing(resp.content)
+            page = html.unescape(resp.content.decode("utf-8", "replace"))
+            if f"__doPostBack('{grid}','Page${n}')" not in page:
+                break
+            resp = self.client.post_form(url, {**hidden_fields(page), "__EVENTTARGET": grid,
+                                               "__EVENTARGUMENT": f"Page${n}"})  # fmt: skip
+        return rows
 
     def listing_rows(self, key: str, limit: int | None = None) -> list[dict[str, Any]]:
         """Every row of one listing site: each of its pages, a '{page}' url page by page, with
         the site's county, the page url, row_key, split addresses and US dates added."""
         county, urls = self._site(key)
+        site = (self.config.get("sites") or {}).get(key)
+        many = isinstance(site, dict) and bool(site.get("all"))
         rows: list[dict[str, Any]] = []
-        for template in urls:
+        spec = self.config.get("options")
+        dates = self._option_pages(urls[0], spec) if spec else {}
+        for template in dates or urls:
             pages = range(1, int(self.config.get("max_pages", 100)) + 1)
             before: list[dict[str, Any]] | None = None
             for n in pages if "{page}" in template else [0]:
                 url = template.replace("{page}", str(n))
-                got = self._listing_page(url)
+                grid = self.config.get("postback_grid")
+                got = (
+                    self._postback_pages(url, str(grid)) if grid else self._listing_page(url, many)
+                )
                 if not got or got == before:
                     break
                 before = got
-                rows += [{**r, "listing_url": url, **({"county": county} if county else {})}
+                day = {str(spec["into"]): dates[template]} if spec else {}
+                rows += [{**r, "listing_url": url, **({"county": county} if county else {}), **day}
                          for r in got]  # fmt: skip
                 if limit and len(rows) >= limit:
                     break
             if limit and len(rows) >= limit:
                 break
+        dated = self.config.get("link_year")
+        if dated:
+            year = next((k for k, _ in self._site_links.get(key, [])), "")
+            jan1 = f"20{year[-2:]}-01-01" if re.fullmatch(r"(?:20)?[0-9]{2}", year) else None
+            for r in rows:
+                r[dated["into"]] = r.get(dated["field"]) or jan1
+                r[dated["year"]] = str(r[dated["into"]] or "")[:4] or None
+        look = self.config.get("lookup")
+        if look and rows:
+            page = self.client.get(str(look["url"]))
+            if page.status != 200:
+                raise LienConfigError(f"{self.source_id}: HTTP {page.status} from {page.url}")
+            table = {
+                r[look["key"]]: r[look["value"]] for r in PARSERS[look["parser"]](page.content)
+            }
+            for r in rows:
+                r[look["field"]] = table.get(r.get(look["by"]))
         keys = [str(k) for k in self.config.get("row_key") or ()]
         split = self.config.get("address_split")
         for r in rows:
@@ -2602,7 +2899,24 @@ class LienAdapter(Adapter):
                 r.update({f"{split['prefix']}{k}": v for k, v in addr.items()})
             for f in self.config.get("us_dates") or ():
                 r[f] = us_date(r.get(f))
-        return rows[:limit] if limit else rows
+        skip = {str(k): re.compile(str(v)) for k, v in (self.config.get("skip_rows") or {}).items()}
+        rows = [r for r in rows
+                if not any(rx.search(str(r.get(f, ""))) for f, rx in skip.items())]  # fmt: skip
+        if self.config.get("latest_listing"):
+            rows = latest_rows(rows, self.config["latest_listing"])
+        return self._enrich(rows[:limit] if limit else rows)
+
+    def _option_pages(self, url: str, spec: Mapping[str, Any]) -> dict[str, str]:
+        """{page url: ISO date} for each dated option of the page's drop-down, newest first."""
+        resp = self.client.get(url)
+        if resp.status != 200:
+            raise LienConfigError(f"{self.source_id}: HTTP {resp.status} from {resp.url}")
+        found = select_dates(resp.content, str(spec["select"]))
+        if not found:
+            raise LienConfigError(f"{self.source_id}: no dates in drop-down {spec['select']!r}")
+        kept = [x for x in found.items() if x[1] >= str(spec["since"])]
+        newest = sorted(kept, key=lambda x: x[1], reverse=True)
+        return {str(spec["url"]).replace("{option}", o): day for o, day in newest}
 
     def fetch(self, request: FetchRequest) -> Fetched:
         limit = request.params.get("limit")
@@ -2613,7 +2927,11 @@ class LienAdapter(Adapter):
             rows_l = self.listing_rows(key, int(limit) if limit else None)
             _county, urls = self._site(key)
             body_l = canonical_json({"site": key, "urls": urls, "rows": rows_l})
-            return Fetched(self.source_id, urls[0], datetime.now(UTC), 200, body_l,
+            home = (sites.get(key) or {}).get("page") if isinstance(sites.get(key), dict) else None
+            page = home or (
+                urls[0] if urls else str(self.config["site_page"]).replace("{site}", key)
+            )
+            return Fetched(self.source_id, page, datetime.now(UTC), 200, body_l,
                            "application/json")  # fmt: skip
         if self.api == "nd_cpt":
             url, cid = str(self.config["url"]), str(self.config["cid"])
@@ -2905,6 +3223,7 @@ class LienAdapter(Adapter):
         groups: dict[str, list[Mapping[str, Any]]] = {}
         amend = cfg.get("amendments")
         amended: dict[str, list[Mapping[str, Any]]] = {}
+        first_day = _date(str(cfg.get("first_day") or ""))
         data = json.loads(fetched.content)
         if data.get("hidden"):  # results the source counted and did not list (gsa_export)
             gap = {"search": data["search"], "not_listed": data["hidden"]}
@@ -2934,12 +3253,17 @@ class LienAdapter(Adapter):
                 continue  # a current bill, not yet delinquent: a balance, not a debt
             if due is not None and not self._possible_date(due, fetched.retrieved_at.date()):
                 continue
+            if first_day and due is not None and due < first_day:
+                continue
             if uid_raw and due is not None:
                 groups.setdefault(uid_raw, []).append(row)  # no key or no date: skipped
         for uid_raw in sorted(groups):
             rows = sorted(groups[uid_raw], key=canonical_json)
             if cfg.get("latest_by"):
                 rows.sort(key=lambda r: _amount(r.get(cfg["latest_by"])) or 0, reverse=True)
+            if cfg.get("latest_first"):  # the row of the latest date leads (stable sort)
+                rows.sort(key=lambda r: _date(r.get(cfg["latest_first"])) or date.min,
+                          reverse=True)  # fmt: skip
             first = rows[0]
             recorded = min(d for d in (_date(r.get(cfg["date_field"])) for r in rows) if d)
             lots = sorted({lot for r in rows for lot in self._parcels(r) if lot[0]})
@@ -2948,12 +3272,16 @@ class LienAdapter(Adapter):
                                 rows[0] if len(rows) == 1 else {"rows": rows})  # fmt: skip
             uid = stable_id(self.source_id, "lien", uid_raw)
             doc_raw = self._doc_type_raw(first)
-            flag = cfg.get("satisfied_flag")
-            done = tuple(v.lower() for v in cfg.get("satisfied_values") or SATISFIED)
-            if flag and any(str(r.get(flag)).strip().lower() in done for r in rows):
-                doc_raw += " (satisfied)"  # no satisfaction date is published: marked only
             amounts = [a for a in (self._row_amount(r) for r in rows) if a is not None]
             amount = amounts[0] if amounts else None
+            flag = cfg.get("satisfied_flag")
+            done = tuple(v.lower() for v in cfg.get("satisfied_values") or SATISFIED)
+            if (
+                flag
+                and any(str(r.get(flag)).strip().lower() in done for r in rows)
+                and not (cfg.get("satisfied_needs_no_balance") and amount)
+            ):
+                doc_raw += " (satisfied)"  # no satisfaction date is published: marked only
             if amount == 0 and cfg.get("zero_amount_is_blank"):
                 amount = None  # 0.00 printed for 'no judgment yet', not a judgment of $0
             lapse_field = cfg.get("lapse_date")
@@ -3044,8 +3372,33 @@ class LienAdapter(Adapter):
                 yield ctx.fact("instrument_ref", from_uid=rel_uid, to_uid=uid,
                                ref_type="releases", scope_parcel_uid=None,
                                method="index_xref")  # fmt: skip
+            yield from self._closings(ctx, uid, uid_raw, rows, recorded, doc_raw,
+                                      fetched.retrieved_at.date())  # fmt: skip
         for number in sorted(amended):
             yield from self._amendment(fetched, number, amended[number])
+
+    def _closings(self, ctx: RecordContext, uid: str, uid_raw: str,
+                  rows: list[Mapping[str, Any]], recorded: date, doc_raw: str,
+                  today: date) -> Iterator[NormalizedRow]:  # fmt: skip
+        """Config closed_on: each closing date the source prints, as a release that keeps its
+        reason (module docstring)."""
+        for spec in self.config.get("closed_on") or []:
+            reason = str(spec["reason"])
+            days = [d for d in (_date(r.get(spec["field"])) for r in rows)
+                    if d is not None and recorded <= d <= today]  # fmt: skip
+            if not days:
+                continue
+            rel_uid = stable_id(self.source_id, reason, uid_raw)
+            yield ctx.fact(
+                "instrument", instrument_uid=rel_uid,
+                instrument_number=f"{uid_raw}-{reason.upper()}", book_type=None, book=None,
+                page=None, doc_type_raw=f"{doc_raw} {reason}", doc_type="RELEASE",
+                recorded_on=min(days), recorded_seq=None, executed_on=None, consideration=None,
+                principal_amount=None, max_secured_amount=None, maturity_date=None,
+                amount_source=None, legal_desc_raw=None,
+            )  # fmt: skip
+            yield ctx.fact("instrument_ref", from_uid=rel_uid, to_uid=uid, ref_type="releases",
+                           scope_parcel_uid=None, method="index_xref")  # fmt: skip
 
     def _link_evidence(
         self, rows: list[Mapping[str, Any]], parcel_uid: str | None
@@ -3064,9 +3417,14 @@ class LienAdapter(Adapter):
         docstring)."""
         spec = self.config["forced_sale"]
         dates = [d for d in (_date(r.get(spec["date"])) for r in rows) if d is not None]
+        if spec["status"].get("latest") and dates:  # each sale day has its own row
+            rows = [r for r in rows if _date(r.get(spec["date"])) == max(dates)]
         found = {self._sale_status(r) for r in rows}
+        kind = spec["sale_type"]
+        if isinstance(kind, dict):
+            kind = _text(rows[0].get(kind["field"])) or kind["default"]
         return ctx.fact(
-            "forced_sale", sale_uid=uid, sale_type=spec["sale_type"], parcel_uid=lot,
+            "forced_sale", sale_uid=uid, sale_type=kind, parcel_uid=lot,
             case_uid=None, foreclosed_uid=uid, foreclosing_party_id=None,
             status=found.pop() if len(found) == 1 else "unknown",
             scheduled_on=max(dates) if dates else None, held_on=None, opening_bid=None,
@@ -3116,10 +3474,8 @@ class LienAdapter(Adapter):
             amount_source=None, legal_desc_raw=None,
         )  # fmt: skip
         originals = sorted({o for o in (_text(r.get(spec["original"])) for r in rows) if o})
-        for original in originals:
-            yield ctx.fact("instrument_ref", from_uid=uid,
-                           to_uid=stable_id(self.source_id, "lien", original), ref_type=ref_type,
-                           scope_parcel_uid=None, method="index_xref")  # fmt: skip
+        filed_on = [stable_id(self.source_id, "lien", o) for o in originals]
+        yield from amendment_refs(ctx, uid, filed_on, ref_type)
         roles = {str(r) for r in spec.get("roles") or ["creditor"]}
         yield from self._parties(ctx, uid, rows, roles)
 
@@ -3193,13 +3549,19 @@ class LienAdapter(Adapter):
         if split and self.api not in (*FILE_APIS, "listing"):  # split at fetch
             addr = split_address(row.get(split["field"]), str(split.get("form", "comma")))
             row = {**row, **{f"{split['prefix']}{k}": v for k, v in addr.items()}}
+        keys = self.config.get("ny_sbl_fields") or {}
+        if keys and self.api not in FILE_APIS:  # file rows: done at fetch
+            dec = bool(self.config.get("ny_sbl_decimal"))
+            row = {**row, **{n: ny_sbl(str(row.get(f) or ""), dec) for n, f in keys.items()}}
         joins = self.config.get("join_fields") or {}
         if joins:
             row = dict(row)
             for name, spec in joins.items():
                 parts = [p for p in (_text(row.get(f)) for f in spec["fields"]) if p]
-                full = len(parts) == len(spec["fields"])
-                row[name] = str(spec.get("sep", "")).join(parts) if full else None
+                optional = spec.get("optional") or ()
+                full = all(_text(row.get(f)) for f in spec["fields"] if f not in optional)
+                joined = str(spec.get("prefix", "")) + str(spec.get("sep", "")).join(parts)
+                row[name] = joined if full else None
         for name, (total, less) in (self.config.get("difference_fields") or {}).items():
             a, b = _amount(row.get(total)), _amount(row.get(less))
             row = {**row, name: None if a is None or b is None else str(a - b)}
@@ -3212,6 +3574,9 @@ class LienAdapter(Adapter):
         for f in self.config.get("number_dates") or ():
             n = str(row.get(f) or "").strip()
             row = {**row, f: f"{n[:4]}-{n[4:6]}-{n[6:]}" if n.isdigit() and len(n) == 8 else None}
+        for f in self.config.get("year_end_dates") or ():
+            y = str(row.get(f) or "").strip()[:4]
+            row = {**row, f: f"{y}-12-31" if y.isdigit() and len(y) == 4 else None}
         field = self.config.get("caption_field")
         if not field:
             return row
@@ -3221,8 +3586,8 @@ class LienAdapter(Adapter):
         return {**row, "caption_plaintiff": _text(parts[0]), "caption_defendant": _text(parts[1])}
 
     def _pdf_table(self, content: bytes, name: str | None = None) -> tuple[list[list[str]], str]:
-        """The PDF's table (by the config's pdf_fields, pdf_blocks, pdf_costs, pdf_columns or
-        header) and its whole text, read with the config's pdf_engine."""
+        """The PDF's table (by the config's pdf_fields, pdf_blocks, pdf_costs, pdf_centered,
+        pdf_columns or header) and its whole text, read with the config's pdf_engine."""
         cfg = self.config
         cols = cfg.get("pdf_columns")
         if cfg.get("pdf_fields"):
@@ -3231,6 +3596,8 @@ class LienAdapter(Adapter):
             table = pdf_block_rows(content, cfg["pdf_blocks"])
         elif cfg.get("pdf_costs"):
             table = pdf_cost_rows(content, cfg["pdf_costs"], name)
+        elif cfg.get("pdf_centered"):
+            table = centered_rows(content, cfg["pdf_centered"])
         elif cols:
             names = [str(n) for n in cols["names"]]
             cuts, require = cols["cuts"], cols.get("require")
@@ -3238,8 +3605,13 @@ class LienAdapter(Adapter):
                 cuts = cuts[name]
             if require and all(isinstance(v, dict) for v in require.values()):
                 require = require[name]
-            found = pdf_rows(content, names, [float(c) for c in cuts],
-                             str(cfg["header"]), require=require)  # fmt: skip
+            edges = [float(c) for c in cuts]
+            panels: list[tuple[float, float] | None] = [
+                (float(x0), float(x1)) for x0, x1 in cols.get("panels") or []
+            ]
+            found = [r for panel in (panels or [None]) for r in
+                     pdf_rows(content, names, edges, str(cfg["header"]),
+                              require=require, panel=panel)]  # fmt: skip
             table = [names, *([r[n] for n in names] for r in found)]
         else:
             table = pdf_table(content, str(cfg["header"]))
@@ -3275,6 +3647,8 @@ class LienAdapter(Adapter):
                 if p.get("comma_list") and raw:  # 'DOE\\, JANE,ROE\\, JOHN'
                     names = [" ".join(n.replace("\\,", ",").split())
                              for n in re.split(r"(?<!\\),", raw)]  # fmt: skip
+                if p.get("split_people") and raw:
+                    names = list(split_people(raw))
                 if p.get("strip"):  # quote marks around each name: '"DOE, JANE"'
                     names = [n.strip(str(p["strip"])).strip() if n else n for n in names]
                 cuts = p.get("cut_at") or []  # 'DOE LLC, 1 MAIN ST, CANTON OH' -> 'DOE LLC'
@@ -3392,4 +3766,6 @@ def lien_adapter_for(cfg: LienConfig) -> type[LienAdapter]:
 
 
 def all_lien_adapters(directory: Path = LIENS_DIR) -> list[type[LienAdapter]]:
-    return [lien_adapter_for(load_lien_config(p)) for p in sorted(directory.glob("*.yaml"))]
+    """One adapter class per config, except one held out with `enabled: false` (still checked)."""
+    cfgs = [load_lien_config(p) for p in sorted(directory.glob("*.yaml"))]
+    return [lien_adapter_for(cfg) for cfg in cfgs if cfg.get("enabled", True) is not False]

@@ -30,6 +30,29 @@
     }
    },
    "desc": "JUDGMENT",
+   "detail": {
+    "fields": {
+     "Costs": "$529.00",
+     "County Docketed": "ORLEANS",
+     "Court Rendered": "SUPREME",
+     "Damages": "$4,595.71",
+     "Date Docketed": "06/02/2025",
+     "Date Rendered": "06/26/2024",
+     "Total": "$5,124.71"
+    },
+    "parties": [
+     {
+      "address": [],
+      "name": "TESTOWNER 50585B",
+      "side": "Creditor"
+     },
+     {
+      "address": [],
+      "name": "TESTOWNER 65BD34",
+      "side": "Debtor"
+     }
+    ]
+   },
    "docid": "DOC1409S62",
    "number": "E24-01477",
    "related": null,
@@ -131,6 +154,12 @@
     }
    },
    "desc": "MORTGAGE",
+   "detail": {
+    "fields": {
+     "Mtg/Consid Amt": "$200,000.00"
+    },
+    "parties": []
+   },
    "docid": "DOC1409S68",
    "number": "2025-129550",
    "related": null,

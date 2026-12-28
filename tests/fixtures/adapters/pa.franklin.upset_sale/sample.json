@@ -1,0 +1,419 @@
+{
+ "rows": [
+  {
+   "control_number": "01-3-003043",
+   "map_number": "01-0A28.-009.-0004..",
+   "owner": "TESTOWNER 6DED15",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER 8CA04E",
+   "sale_amount": "$1,887.72",
+   "sale_number": "3"
+  },
+  {
+   "control_number": "01-3-002663",
+   "map_number": "01-0A27.-130.-LO0000",
+   "owner": "TESTOWNER EC3551",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER E5A3C1",
+   "sale_amount": "$2,208.58",
+   "sale_number": "12"
+  },
+  {
+   "control_number": "01-3-002505",
+   "map_number": "01-0A26.-037.-LR0000",
+   "owner": "TESTOWNER B6C57D",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER C03F63",
+   "sale_amount": "$710.45",
+   "sale_number": "14"
+  },
+  {
+   "control_number": "01-3-049607",
+   "map_number": "01-0A06.-005B-0027..",
+   "owner": "TESTOWNER 6A8600",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER A68F6A",
+   "sale_amount": "$1,262.11",
+   "sale_number": "35"
+  },
+  {
+   "control_number": "01-3-002736",
+   "map_number": "01-0A27.-030A-000000",
+   "owner": "TESTOWNER 2B1C86 INC",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER 11A2D6",
+   "sale_amount": "$728.86",
+   "sale_number": "36"
+  },
+  {
+   "control_number": "03-1-007212",
+   "map_number": "03-1E12S-016.-000000",
+   "owner": "TESTOWNER 9CE37A",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER 1A148F",
+   "sale_amount": "$1,701.82",
+   "sale_number": "47"
+  },
+  {
+   "control_number": "07-2-012822",
+   "map_number": "07-0B03.-021.-000000",
+   "owner": "TESTOWNER 16BACB",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER 620710",
+   "sale_amount": "$1,679.80",
+   "sale_number": "71"
+  },
+  {
+   "control_number": "07-2-013040",
+   "map_number": "07-0B03N-017.-000000",
+   "owner": "TESTOWNER 16BACB",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER 2FDF95",
+   "sale_amount": "$2,199.91",
+   "sale_number": "72"
+  },
+  {
+   "control_number": "08-3-014294",
+   "map_number": "08-2B37.-021.-000000",
+   "owner": "TESTOWNER 1678A9",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER 2A5BD9",
+   "sale_amount": "$5,656.59",
+   "sale_number": "76"
+  },
+  {
+   "control_number": "08-3-014295",
+   "map_number": "08-2B37.-022.-000000",
+   "owner": "TESTOWNER 1678A9",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER 83CDC8",
+   "sale_amount": "$679.91",
+   "sale_number": "77"
+  },
+  {
+   "control_number": "08-3-014134",
+   "map_number": "08-2B00.-003.-000000",
+   "owner": "TESTOWNER 500636",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER FDC866",
+   "sale_amount": "$554.63",
+   "sale_number": "78"
+  },
+  {
+   "control_number": "09-1-020935",
+   "map_number": "09-0C08.-035.-0036..",
+   "owner": "TESTOWNER 6D9637",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER 28F95E",
+   "sale_amount": "$899.24",
+   "sale_number": "86"
+  },
+  {
+   "control_number": "09-1-075076",
+   "map_number": "09-0C19.-301.-LO0000",
+   "owner": "TESTOWNER 6BEAF9",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER 44DE9D",
+   "sale_amount": "$429.99",
+   "sale_number": "97"
+  },
+  {
+   "control_number": "09-1-020687",
+   "map_number": "09-0C07.-057.-000000",
+   "owner": "TESTOWNER 114B95 INC",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER 4B2D98",
+   "sale_amount": "$894.26",
+   "sale_number": "98"
+  },
+  {
+   "control_number": "09-1-017814",
+   "map_number": "09-0C23.-029B-000000",
+   "owner": "TESTOWNER 443197",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER 03FA55",
+   "sale_amount": "$1,253.73",
+   "sale_number": "114"
+  },
+  {
+   "control_number": "09-1-020873",
+   "map_number": "09-0C08.-017A-0008..",
+   "owner": "TESTOWNER 7509EC",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER 5362F0",
+   "sale_amount": "$1,514.15",
+   "sale_number": "116"
+  },
+  {
+   "control_number": "09-1-020917",
+   "map_number": "09-0C08.-035.-0017..",
+   "owner": "TESTOWNER 1F73BD",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER B7E37B",
+   "sale_amount": "$489.36",
+   "sale_number": "125"
+  },
+  {
+   "control_number": "09-1-062057",
+   "map_number": "09-0C08.-035.-0018..",
+   "owner": "TESTOWNER 3B79B7",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER EE70D6",
+   "sale_amount": "$443.16",
+   "sale_number": "129"
+  },
+  {
+   "control_number": "09-1-037285",
+   "map_number": "09-0C26.-027A-0003A.",
+   "owner": "TESTOWNER 2B4C45",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER 1D0043",
+   "sale_amount": "$1,420.25",
+   "sale_number": "130"
+  },
+  {
+   "control_number": "10-1-031830",
+   "map_number": "10-0D05J-014.-0021..",
+   "owner": "TESTOWNER 980D15",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER 72BDA3",
+   "sale_amount": "$550.31",
+   "sale_number": "143"
+  },
+  {
+   "control_number": "11-1-067877",
+   "map_number": "11-0E17.-034A-0081..",
+   "owner": "TESTOWNER 5D7D7E",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER 3401F7",
+   "sale_amount": "$2,450.92",
+   "sale_number": "177"
+  },
+  {
+   "control_number": "11-1-029239",
+   "map_number": "11-0E16.-024.-000000",
+   "owner": "TESTOWNER B8F3D2",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER 4BE613",
+   "sale_amount": "$387.67",
+   "sale_number": "183"
+  },
+  {
+   "control_number": "11-1-027575",
+   "map_number": "11-0E10L-007.-000000",
+   "owner": "TESTOWNER 6473FC",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER 121BC2",
+   "sale_amount": "$7,068.45",
+   "sale_number": "191"
+  },
+  {
+   "control_number": "11-1-029942",
+   "map_number": "11-0E17.-034A-0090..",
+   "owner": "TESTOWNER BF61C3",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER 00600C",
+   "sale_amount": "$1,464.64",
+   "sale_number": "195"
+  },
+  {
+   "control_number": "15-2-072101",
+   "map_number": "15-0H12S-010A-LO0000",
+   "owner": "TESTOWNER B7AFBB",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER B30198",
+   "sale_amount": "$440.97",
+   "sale_number": "243"
+  },
+  {
+   "control_number": "17-4-038252",
+   "map_number": "17-0J24.-057.-LR0000",
+   "owner": "TESTOWNER D32BFD",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER A47BBC",
+   "sale_amount": "$2,210.29",
+   "sale_number": "295"
+  },
+  {
+   "control_number": "17-4-002698",
+   "map_number": "17-0J02.-079A-LR0000",
+   "owner": "TESTOWNER C1CC3C",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER C287EE",
+   "sale_amount": "$457.37",
+   "sale_number": "297"
+  },
+  {
+   "control_number": "17-4-064517",
+   "map_number": "17-0J02.-129.-000000",
+   "owner": "TESTOWNER 31A8C8",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER A3961B",
+   "sale_amount": "$793.66",
+   "sale_number": "304"
+  },
+  {
+   "control_number": "17-4-076067",
+   "map_number": "17-0J19.-137A-000000",
+   "owner": "TESTOWNER 5CE713",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER 52A1CE",
+   "sale_amount": "$487.25",
+   "sale_number": "305"
+  },
+  {
+   "control_number": "19-5-050910",
+   "map_number": "19-0L05.-079.-LR0001",
+   "owner": "TESTOWNER BD730C",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER BE8029",
+   "sale_amount": "$1,084.69",
+   "sale_number": "348"
+  },
+  {
+   "control_number": "20-4-044475",
+   "map_number": "20-0M14.-036.-SP0136",
+   "owner": "TESTOWNER 1E1036",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER 16F899",
+   "sale_amount": "$1,251.53",
+   "sale_number": "370"
+  },
+  {
+   "control_number": "20-4-044411",
+   "map_number": "20-0M14.-036.-NU6031",
+   "owner": "TESTOWNER F95FBB",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER 744BF8",
+   "sale_amount": "$869.59",
+   "sale_number": "389"
+  },
+  {
+   "control_number": "20-4-068461",
+   "map_number": "20-0M19.-001.-RI1685",
+   "owner": "TESTOWNER 5E39E8",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER 4CD72E",
+   "sale_amount": "$3,099.63",
+   "sale_number": "395"
+  },
+  {
+   "control_number": "20-4-064074",
+   "map_number": "20-0M14.-036.-NU6210",
+   "owner": "TESTOWNER F3D874",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER D6B801",
+   "sale_amount": "$3,373.46",
+   "sale_number": "396"
+  },
+  {
+   "control_number": "20-4-044430",
+   "map_number": "20-0M14.-036.-NU6173",
+   "owner": "TESTOWNER B7A3AC",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER 0ECA95",
+   "sale_amount": "$1,335.54",
+   "sale_number": "406"
+  },
+  {
+   "control_number": "21-6-047257",
+   "map_number": "21-0N13.-030.-0003..",
+   "owner": "TESTOWNER 1B817D",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER 7F6AB1",
+   "sale_amount": "$1,210.38",
+   "sale_number": "413"
+  },
+  {
+   "control_number": "21-6-047094",
+   "map_number": "21-0N11.-087.-000000",
+   "owner": "TESTOWNER 9C413C",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER C4FEAF",
+   "sale_amount": "$17,620.93",
+   "sale_number": "432"
+  },
+  {
+   "control_number": "23-5-051069",
+   "map_number": "23-0Q13P-008.-000000",
+   "owner": "TESTOWNER 50E059 LLC",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER 0EE325",
+   "sale_amount": "$32,004.50",
+   "sale_number": "452"
+  },
+  {
+   "control_number": "23-5-052463",
+   "map_number": "23-0Q19B-002.-0001..",
+   "owner": "TESTOWNER AA0174",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER 220FD4",
+   "sale_amount": "$522.63",
+   "sale_number": "481"
+  },
+  {
+   "control_number": "23-5-053379",
+   "map_number": "23-0Q20P-028.-000000",
+   "owner": "TESTOWNER 294D0B LLC",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER 9C618D",
+   "sale_amount": "$760.14",
+   "sale_number": "482"
+  },
+  {
+   "control_number": "23-5-068945",
+   "map_number": "23-0Q13.-060.-0018..",
+   "owner": "TESTOWNER 5646FE",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER 1E0A65",
+   "sale_amount": "$3,982.88",
+   "sale_number": "501"
+  },
+  {
+   "control_number": "23-5-050251",
+   "map_number": "23-0Q12Q-161.-000000",
+   "owner": "TESTOWNER 2F4978",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER 28ED64",
+   "sale_amount": "$3,005.36",
+   "sale_number": "525"
+  },
+  {
+   "control_number": "25-5-069163",
+   "map_number": "25-5A00.-009.-0030..",
+   "owner": "TESTOWNER 9D0D26",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER B53EED",
+   "sale_amount": "$6,271.11",
+   "sale_number": "538"
+  },
+  {
+   "control_number": "26-5-057723",
+   "map_number": "26-5C30.-050.-000000",
+   "owner": "TESTOWNER CE5DA0",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER 0917AD",
+   "sale_amount": "$573.07",
+   "sale_number": "546"
+  },
+  {
+   "control_number": "26-5-057133",
+   "map_number": "26-5C14.-007.-000000",
+   "owner": "TESTOWNER F1F5B8",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER 4F141E",
+   "sale_amount": "$3,160.35",
+   "sale_number": "550"
+  },
+  {
+   "control_number": "26-5-058378",
+   "map_number": "26-5C08.-036.-000000",
+   "owner": "TESTOWNER 1287C8",
+   "printed_on": "09/11/2026",
+   "property_desc": "TESTOWNER F58AFE",
+   "sale_amount": "$3,086.66",
+   "sale_number": "551"
+  }
+ ],
+ "url": "https://lfweb.franklincountypa.gov/WebLink8Public/ElectronicFile.aspx?docid=14309521&dbid=0&repo=FranklinCounty"
+}

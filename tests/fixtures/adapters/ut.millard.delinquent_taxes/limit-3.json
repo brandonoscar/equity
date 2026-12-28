@@ -1,0 +1,26 @@
+{
+ "rows": [
+  {
+   "account": "0195486",
+   "amount": "115.12",
+   "owner": "TESTOWNER 60773D LLC",
+   "parcel": "D-4176-1-1",
+   "tax_year": "2025"
+  },
+  {
+   "account": "0184927",
+   "amount": "1,288.40",
+   "owner": "TESTOWNER 4E884B",
+   "parcel": "ZZZ-312",
+   "tax_year": "2025"
+  },
+  {
+   "account": "0154238",
+   "amount": "1,317.30",
+   "owner": "TESTOWNER 308DCE",
+   "parcel": "8252-1",
+   "tax_year": "2025"
+  }
+ ],
+ "url": "https://millardcounty.gov/wp-content/uploads/2025/12/2025-Deliquent-List.pdf"
+}

@@ -1,0 +1,38 @@
+source_id: nc.catawba.delinquent_taxes
+state: NC
+county_fips: "37035"   # Catawba County (Newton, Hickory)
+# Catawba County Tax Office, '2026 Newspaper Advertisement Extract': the unpaid 2025 real estate
+# taxes advertised as liens, with owner, account number and amount. Read 2026-12-23: 5,298
+# lines, $4,696,352.78, 19 of them exact repeats. The list is the spring 2026 advertisement:
+# bills paid since are still on it. An unpaid property tax is a lien on the parcel from
+# 1 January of the tax year (G.S. 105-355), a senior lien. The account number is the 'lrk' of
+# the county's parcel file, which gives the PIN (nc.statewide.parcels' parno): 5,240 of 5,298.
+# Debt kind: tax_delinquency.
+api: listing
+parser: catawba_delinquent
+min_interval_s: 3.0
+url: https://www.catawbacountync.gov/site/assets/files/11653/delinquent_advertisement_list-hdr_2026.pdf
+lookup:
+  url: https://gis.catawbacountync.gov/DataWarehouse/CSV/CATCO_Parcels.csv
+  parser: catawba_parcels
+  key: account
+  value: pin
+  by: account
+  field: pin
+listed_on: tax_year_start
+list_date: 2025-01-01
+date_field: tax_year_start
+uid: [account, amount]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Catawba County 2025 tax lien (advertised 2026)
+amount: amount
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Catawba County Tax Collector, person_names: false}
+parcel: {kind: pin, field: pin, county_fips: "37035"}
+terms:
+  url: https://www.catawbacountync.gov/disclaimer/
+  summary: "Catawba County NC open data ('Datasets' page), no login, CAPTCHA or fee. The Disclaimer (read in full 2026-12-23) binds users by browsing: it lets the public 'review and retrieve publicly available government information', forbids damage, unlawful use and fraud, disclaims accuracy and has the user indemnify the County; nothing limits automated access, copying or reuse. robots.txt: www.catawbacountync.gov 404 (no rules); gis.catawbacountync.gov disallows app folders (/apps/foreclosure/, /tax/ and others, not used), not /DataWarehouse/, and names no AI crawler."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

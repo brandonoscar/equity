@@ -1,0 +1,45 @@
+source_id: co.arapahoe.tax_lien_sale
+state: CO
+county_fips: "08005"
+# Arapahoe County CO 2026 'Delinquent General & Special Real Estate Taxes', the treasurer's
+# newspaper notice (October 8, 15 and 22, 2026) for the online tax lien sale that closed
+# 2026-11-05: a text PDF in four columns, one block per parcel: PIN and tax year, AIN, messages
+# ('Prior Year(s) Due', 'Special Assessment Included') and legal description. It prints no
+# owner and no amount, so the lien has no amount; the AIN (the statewide roll's parcel number)
+# ties it to the parcel. One instrument
+# per parcel, dated by the sale. The county posts each year's notice at a new address. 2,667
+# parcels in 2026. The separate mobile-home and personal-property notices are not read.
+api: pdf
+url: https://www.arapahoeco.gov/files/sharedassets/city/v/1/treasurer/documents/delinquent-tax-publications/2026/arapahoe-county-tax-lien-rp-2026-final.pdf
+header: Arapahoe
+pdf_blocks:
+  crop: [-3, 2000]   # page 1's text layer also holds the notice's cover text, off the page
+  columns: '^\s*0[0-9]{8}\s*$'
+  start: '^\s*0[0-9]{8}\s*20[0-9]{2}'
+  run_sep: ' '
+  line_sep: ' // '
+  unwrap: true
+  fields:
+    pin: '^\s*(0[0-9]{8})'
+    tax_year: '^\s*0[0-9]{8}\s+(20[0-9]{2})'
+    ain: '//\s*([0-9]{4}-[0-9]{2}-[0-9]-[0-9]{2}-[0-9]{3})'
+    prior_years: '(Prior\s+Year\(s\)\s+Due)'
+    special_assessment: '(Special\s+Assessment\s+Included)'
+    legal: '-[0-9]{3}\s+(?:Prior Year\(s\) Due\s+)?(?:Special Assessment Included\s+)?(.+)$'
+  require: [pin, tax_year, ain]
+listed_on: listed_on
+list_date: "2026-11-05"
+date_field: listed_on
+uid: pin
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Arapahoe County 2026 delinquent tax list and tax lien sale
+parties:
+  - {role: creditor, const: Arapahoe County Treasurer}
+parcel: {kind: pin, field: ain, county_fips: "08005"}
+extra_pii: [legal]
+terms:
+  url: https://www.arapahoeco.gov/Your-County/County-Departments/Information-Technology/Privacy-Policy
+  summary: "Arapahoe County CO public document, no login, CAPTCHA or fee. The site's privacy policy covers logging, cookies and links only; no terms on automated access or reuse found. robots.txt disallows staff and test pages, not the treasurer's pages or files."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,47 @@
+source_id: tn.cumberland.delinquent_tax_properties
+state: TN
+county_fips: "47035"   # Cumberland County (Crossville)
+# Cumberland County TN Mayor's Office "Delinquent Tax Properties" (PDF, 20 pages, as of December
+# 7, 2026): about 990 lots, posted beside a blank bid sheet: map, group, parcel, address, a
+# location code (FFG...) and the day the lot was added ('4/1/2025', or 'Before 4/1/2025').
+# No owner and no amount, and the list does not say who holds the title, so each row is OTHER,
+# dated by the list. The parcel becomes tn.owners.parcels' GISLINK (county number 018, map,
+# group, parcel: '018077ML03500'). A lot leaves the list when it is sold or redeemed.
+api: pdf
+url: https://cumberlandcountytn.gov/wp-content/uploads/2019/07/DELINQUENT-TAX-PROPERTIES-AS-OF-12-07-2026.pdf
+link_from: {page: "https://cumberlandcountytn.gov/directory/mayors-office/", pattern: '(?i)DELINQUENT-TAX-PROPERTIES-AS-OF-[^/"]*\.pdf$'}
+header: LOCATION
+pdf_columns:
+  names: [map, group, parcel, address, location, added]
+  cuts: [130, 165, 215, 340, 440]
+  require: {map: '^\d{1,3}[A-Z]?$', parcel: '^\d+\.\d{2}$'}
+join_fields: {lot: {fields: [map, group, parcel], sep: "_"}}
+regex_fields: {added_on: {field: added, pattern: '(\d{1,2}/\d{1,2}/\d{4})'}}
+us_dates: [added_on]
+listed_on: listed_on
+list_date: "2026-12-07"
+single_partition: true
+date_field: listed_on
+uid: [map, group, parcel, address]
+doc_type: OTHER
+doc_type_raw: Cumberland County TN delinquent tax property list
+parties:
+  - {role: other, const: Cumberland County TN, person_names: false}
+property_address: {line1: address, state_const: TN}
+parcel:
+  kind: pin
+  field: lot
+  county_fips: "47035"
+  rewrite:   # '77M_L_6.00' -> '018077ML00600'
+    - {pattern: '^(\d)(?=\D)', replace: '0\1'}
+    - {pattern: '^(\d\d)(?=\D)', replace: '0\1'}
+    - {pattern: '_(\d)\.', replace: '_0\1.'}
+    - {pattern: '_(\d\d)\.', replace: '_0\1.'}
+    - {pattern: '^(\d{3}[A-Z]?)_([A-Z]*)_(\d{3})\.(\d\d)$', replace: '018\1\2\3\4'}
+extra_pii: [address]
+terms:
+  url: https://cumberlandcountytn.gov/directory/mayors-office/
+  summary: "Cumberland County TN government's own list, a free text PDF on the Mayor's Office page, no login, CAPTCHA or fee. No terms of use, licence or copying limit was found: the footer links none and says only '(c) 2020 Cumberland County, TN'. robots.txt disallows only /wp-admin/."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,32 @@
+source_id: ne.adams.parcels
+state: NE
+# Adams County (NE) 'Parcels' in the county GIS map service land_use (gis.adamscounty.org,
+# 'Adams County, Hastings, & Hastings Utilities GIS Mapping'; 17,847 rows on 2026-12-22,
+# PartyName filled on 17,665): parcel polygons joined to the Assessor's owner of record:
+# owner name, owner mailing address, property address and the Register of Deeds link. Found
+# through the ArcGIS Online pointer item 'Parcels - NE - Adams County' (owner GDITAdmin), which
+# links this layer.
+layer_url: https://gis.adamscounty.org/arcgis/rest/services/land_use/MapServer/4
+order_by: OBJECTID
+location: rings             # MapServer: parcel point from the rings (docs/sources/parcel-geometry.md)
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "001"}
+fields:
+  parcel_id: PID         # '010008909' (blank on 29 rows, skipped; 17 PIDs span two polygons:
+                         # the lowest OBJECTID is kept). TREASID is the Treasurer's id.
+  owner1: PartyName      # one line
+  mail_line1: Mailing_address_line1   # Attention (an in-care-of line, 2,383 rows) is not mapped
+  mail_line2: Mailing_address_line2
+  mail_city: Mailing_address_City
+  mail_state: Mailing_address_State
+  mail_zip: Mailing_address_postal_code
+  situs_line1: Property_Address   # '1340 <street>' (no city or ZIP); filled on 12,813 rows
+  situs_state: {const: NE}
+value_basis: "The layer has no value, roll-year or land-use fields, so no assessment facts are emitted. DeedsURL (a Nebraska Deeds Online search link by subdivision, lot and block) and the PDF map number are not mapped."
+terms:
+  url: https://gis.adamscounty.org/arcgis/rest/services/land_use/MapServer/4
+  summary: "Adams County (NE) GIS ArcGIS Server (gis.adamscounty.org, shared with the City of Hastings and Hastings Utilities), public map service land_use, free, no login, token or fee. No copyright, description or licence text on the service or layer (read 2026-12-22); the site's landing page only redirects to the web map. No resale, redistribution, commercial-use or mailing-list clause found. gis.adamscounty.org/robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

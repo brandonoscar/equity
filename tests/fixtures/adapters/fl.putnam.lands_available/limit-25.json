@@ -1,0 +1,258 @@
+{
+ "rows": [
+  {
+   "auction_date": "2025-09-24",
+   "available_date": "2025-12-23",
+   "case_no": "2018-0003254",
+   "legal": "TROUT LAKE GARDENS MB4 P68, BLK 5 LOT 25",
+   "listing_url": "https://apps.putnam-fl.com/coc/taxdeeds/public/print_LAFT.php",
+   "name": "TESTOWNER 2B851A",
+   "parcel_id": "04-10-24-9030-0050-0250",
+   "price": "$1,787.30"
+  },
+  {
+   "auction_date": "2025-09-17",
+   "available_date": "2025-12-16",
+   "case_no": "2018-0008244",
+   "legal": "PT OF W1/2 OF NW1/4 OF NE1/4, OR962 P1790",
+   "listing_url": "https://apps.putnam-fl.com/coc/taxdeeds/public/print_LAFT.php",
+   "name": "TESTOWNER CED1D6",
+   "parcel_id": "11-10-23-0000-0040-0010",
+   "price": "$1,821.41"
+  },
+  {
+   "auction_date": "2025-09-10",
+   "available_date": "2025-12-09",
+   "case_no": "2018-0010882",
+   "legal": "THAT PART OF SW1/4 LYING, BETWEEN MCKEANS S/D (DB V, P667) AND ROLLING HILLS S/D, (MB4 P207 + MB6 P18) (EX ANY, PART SOLD OUT)",
+   "listing_url": "https://apps.putnam-fl.com/coc/taxdeeds/public/print_LAFT.php",
+   "name": "TESTOWNER E12C7F LLC",
+   "parcel_id": "13-10-26-0000-0650-0001",
+   "price": "$2,550.13"
+  },
+  {
+   "auction_date": "2025-09-10",
+   "available_date": "2025-12-09",
+   "case_no": "2018-0017870",
+   "legal": "PUTNAM MANOR S/D MB3 P2, BLK 22 LOT 48",
+   "listing_url": "https://apps.putnam-fl.com/coc/taxdeeds/public/print_LAFT.php",
+   "name": "TESTOWNER 579F7E",
+   "parcel_id": "33-09-25-7600-0220-0480",
+   "price": "$1,453.14"
+  },
+  {
+   "auction_date": "2025-09-10",
+   "available_date": "2025-12-09",
+   "case_no": "2018-0017873",
+   "legal": "PUTNAM MANOR S/D MB3 P2, BLK 22 LOT 45",
+   "listing_url": "https://apps.putnam-fl.com/coc/taxdeeds/public/print_LAFT.php",
+   "name": "TESTOWNER 579F7E",
+   "parcel_id": "33-09-25-7600-0220-0450",
+   "price": "$1,505.14"
+  },
+  {
+   "auction_date": "2025-07-23",
+   "available_date": "2025-10-21",
+   "case_no": "2018-0018391",
+   "legal": "FLORIDIAN MANOR SECTION 2, MB3 P35 BLK 6 LOT 16",
+   "listing_url": "https://apps.putnam-fl.com/coc/taxdeeds/public/print_LAFT.php",
+   "name": "TESTOWNER 9D477E LLC",
+   "parcel_id": "34-09-25-2702-0060-0160",
+   "price": "$1,630.12"
+  },
+  {
+   "auction_date": "2025-09-10",
+   "available_date": "2025-12-09",
+   "case_no": "2018-0019164",
+   "legal": "SW 1/4 OF NE 1/4 OF NE 1/4, S, 1/2 OF NW 1/4 OF NE 1/4, N, 1/2 OF SW 1/4 OF NE 1/4, S, 1/2 OF NE 1/4 OF NW 1/4, S, 1/2 OF S 1/2 OF NW 1/4 OF NW, 1/4, N 1/2 OF S 1/2 OF NW 1/4, (EX OR400 P1941 OR400 P1943, OR402 P401 OR413 P763, OR416 P535 OR422 P685, OR422 P686 OR424 P240 OR425, P655 OR425 P656 OR425 P657, OR426 P1411 OR426 P1412, OR426 P1413 OR430 P984 OR430, P985 OR432 P305 OR437 P1201, OR439 P288 OR439 P289 OR442, P824 OR455 P364 OR470 P1414, OR473 P864 OR483 P1115 OR504, P170 OR556 P1484 OR567 P1759, OR569 P162 OR572 P367 OR575, P1791 OR578 PP658 663 OR622, P1333 OR622 P1590 OR624 P1761, OR652 P1629 OR778 P1269 OR779, P1560 OR801 P783 OR844 P333, OR875 P1620 OR883 P398 OR964, P247 OR985 P426 OR993 PP1233, 1235 OR994 PP1512 1516 OR994, P1890 OR1002 P1838 OR1100, P133 OR1186 P253)",
+   "listing_url": "https://apps.putnam-fl.com/coc/taxdeeds/public/print_LAFT.php",
+   "name": "TESTOWNER E12C7F LLC",
+   "parcel_id": "35-10-24-0000-0060-0000",
+   "price": "$2,625.46"
+  },
+  {
+   "auction_date": "2026-05-13",
+   "available_date": "2026-08-11",
+   "case_no": "2019-0001892",
+   "legal": "FLAMINGO LAKE ESTATES MB4 P43, BLK 1 LOT 9",
+   "listing_url": "https://apps.putnam-fl.com/coc/taxdeeds/public/print_LAFT.php",
+   "name": "TESTOWNER 55D127",
+   "parcel_id": "03-10-24-2570-0010-0090",
+   "price": "$1,637.80"
+  },
+  {
+   "auction_date": "2026-09-02",
+   "available_date": "2026-12-01",
+   "case_no": "2019-0002039",
+   "legal": "TWIN LAKE ESTATES REVISED PLAT, MB4 P55 BLK 11 LOT 19",
+   "listing_url": "https://apps.putnam-fl.com/coc/taxdeeds/public/print_LAFT.php",
+   "name": "TESTOWNER 97F98E",
+   "parcel_id": "03-10-24-9070-0110-0190",
+   "price": "$1,539.52"
+  },
+  {
+   "auction_date": "2026-09-02",
+   "available_date": "2026-12-01",
+   "case_no": "2019-0002541",
+   "legal": "MARINERS LAKE ESTATES MB4 P77, BLK 5 LOT 51 (SUB TO CON EASE, OR1355 P1682)",
+   "listing_url": "https://apps.putnam-fl.com/coc/taxdeeds/public/print_LAFT.php",
+   "name": "TESTOWNER 7A9941",
+   "parcel_id": "04-10-24-5531-0050-0510",
+   "price": "$1,257.92"
+  },
+  {
+   "auction_date": "2026-09-30",
+   "available_date": "2026-12-29",
+   "case_no": "2019-0002700",
+   "legal": "MARINERS LAKE HEIGHTS UNIT 1, MB4 P101 BLK 11 LOT 17",
+   "listing_url": "https://apps.putnam-fl.com/coc/taxdeeds/public/print_LAFT.php",
+   "name": "TESTOWNER 7120E4",
+   "parcel_id": "04-10-24-5532-0110-0170",
+   "price": "$1,670.85"
+  },
+  {
+   "auction_date": "2026-09-30",
+   "available_date": "2026-12-29",
+   "case_no": "2019-0002739",
+   "legal": "MARINERS LAKE HEIGHTS UNIT 1, MB4 P101 BLK 11 LOT 18",
+   "listing_url": "https://apps.putnam-fl.com/coc/taxdeeds/public/print_LAFT.php",
+   "name": "TESTOWNER 7120E4",
+   "parcel_id": "04-10-24-5532-0110-0180",
+   "price": "$1,776.06"
+  },
+  {
+   "auction_date": "2026-06-24",
+   "available_date": "2026-09-22",
+   "case_no": "2019-0002834",
+   "legal": "MARINERS LAKE HEIGHTS UNIT 2, MB4 P102 BLK 18 LOT 14",
+   "listing_url": "https://apps.putnam-fl.com/coc/taxdeeds/public/print_LAFT.php",
+   "name": "TESTOWNER 3F1CB6",
+   "parcel_id": "04-10-24-5533-0180-0140",
+   "price": "$1,476.74"
+  },
+  {
+   "auction_date": "2026-06-10",
+   "available_date": "2026-09-08",
+   "case_no": "2019-0002978",
+   "legal": "MARINERS LAKE HILLS MB4 P74, BLK 4 LOT 41",
+   "listing_url": "https://apps.putnam-fl.com/coc/taxdeeds/public/print_LAFT.php",
+   "name": "TESTOWNER 48107F",
+   "parcel_id": "04-10-24-5540-0040-0410",
+   "price": "$1,664.03"
+  },
+  {
+   "auction_date": "2026-09-30",
+   "available_date": "2026-12-29",
+   "case_no": "2019-0003038",
+   "legal": "OAK HILLS ESTATES S/D, MB4 P45 BLK A LOT 10",
+   "listing_url": "https://apps.putnam-fl.com/coc/taxdeeds/public/print_LAFT.php",
+   "name": "TESTOWNER 70E57E LLC",
+   "parcel_id": "04-10-24-6450-0010-0100",
+   "price": "$1,486.29"
+  },
+  {
+   "auction_date": "2026-09-30",
+   "available_date": "2026-12-29",
+   "case_no": "2019-0003039",
+   "legal": "OAK HILLS ESTATES S/D, MB4 P45 BLK A LOT 11",
+   "listing_url": "https://apps.putnam-fl.com/coc/taxdeeds/public/print_LAFT.php",
+   "name": "TESTOWNER 70E57E LLC",
+   "parcel_id": "04-10-24-6450-0010-0110",
+   "price": "$1,500.49"
+  },
+  {
+   "auction_date": "2026-08-19",
+   "available_date": "2026-11-17",
+   "case_no": "2019-0003179",
+   "legal": "OAK HILLS ESTATES S/D, MB4 P45 BLK F LOT 24",
+   "listing_url": "https://apps.putnam-fl.com/coc/taxdeeds/public/print_LAFT.php",
+   "name": "TESTOWNER 23E2FD",
+   "parcel_id": "04-10-24-6450-0060-0240",
+   "price": "$1,619.83"
+  },
+  {
+   "auction_date": "2026-09-02",
+   "available_date": "2026-12-01",
+   "case_no": "2019-0003870",
+   "legal": "LAKE LUCY ESTATES MB4 P73, BLK 8 LOT 1",
+   "listing_url": "https://apps.putnam-fl.com/coc/taxdeeds/public/print_LAFT.php",
+   "name": "TESTOWNER 76E21A",
+   "parcel_id": "05-10-24-4925-0080-0010",
+   "price": "$1,730.53"
+  },
+  {
+   "auction_date": "2026-08-19",
+   "available_date": "2026-11-17",
+   "case_no": "2019-0004014",
+   "legal": "LAKE LUCY MANOR MB4 P79, BLK 5 LOT 8",
+   "listing_url": "https://apps.putnam-fl.com/coc/taxdeeds/public/print_LAFT.php",
+   "name": "TESTOWNER 23E2FD",
+   "parcel_id": "05-10-24-4928-0050-0080",
+   "price": "$1,746.28"
+  },
+  {
+   "auction_date": "2026-08-19",
+   "available_date": "2026-11-17",
+   "case_no": "2019-0004065",
+   "legal": "LAKE LUCY MANOR MB4 P79, BLK 5 LOT 58",
+   "listing_url": "https://apps.putnam-fl.com/coc/taxdeeds/public/print_LAFT.php",
+   "name": "TESTOWNER 86C2D2",
+   "parcel_id": "05-10-24-4928-0050-0580",
+   "price": "$1,678.34"
+  },
+  {
+   "auction_date": "2026-09-30",
+   "available_date": "2026-12-29",
+   "case_no": "2019-0004443",
+   "legal": "LAKE LUCY VILLAGE MB4 P75, BLK 7 LOT 50",
+   "listing_url": "https://apps.putnam-fl.com/coc/taxdeeds/public/print_LAFT.php",
+   "name": "TESTOWNER F49272 LLC",
+   "parcel_id": "05-10-24-4940-0070-0500",
+   "price": "$1,728.99"
+  },
+  {
+   "auction_date": "2026-08-19",
+   "available_date": "2026-11-17",
+   "case_no": "2019-0004709",
+   "legal": "TROUT LAKE VILLAGE MB4 P78, BLK 8 LOT 15",
+   "listing_url": "https://apps.putnam-fl.com/coc/taxdeeds/public/print_LAFT.php",
+   "name": "TESTOWNER 23E2FD",
+   "parcel_id": "05-10-24-9045-0080-0150",
+   "price": "$1,743.72"
+  },
+  {
+   "auction_date": "2026-02-18",
+   "available_date": "2026-05-19",
+   "case_no": "2019-0005834",
+   "legal": "PARADISE VIEW ESTS ADD NO 2, MB4 P48 BLK 27 LOT 50",
+   "listing_url": "https://apps.putnam-fl.com/coc/taxdeeds/public/print_LAFT.php",
+   "name": "TESTOWNER 51498A LLC",
+   "parcel_id": "07-10-24-7071-0270-0500",
+   "price": "$2,473.82"
+  },
+  {
+   "auction_date": "2026-01-07",
+   "available_date": "2026-04-07",
+   "case_no": "2019-0006030",
+   "legal": "PARADISE VIEW ESTS ADD NO 3, MB4 P49 BLK 17 LOT 27",
+   "listing_url": "https://apps.putnam-fl.com/coc/taxdeeds/public/print_LAFT.php",
+   "name": "TESTOWNER 5D6A41 LLC",
+   "parcel_id": "07-10-24-7072-0170-0270",
+   "price": "$2,034.11"
+  },
+  {
+   "auction_date": "2026-08-19",
+   "available_date": "2026-11-17",
+   "case_no": "2019-0006077",
+   "legal": "PARADISE VIEW ESTS ADD NO 3, MB4 P49 BLK 22 LOT 3",
+   "listing_url": "https://apps.putnam-fl.com/coc/taxdeeds/public/print_LAFT.php",
+   "name": "TESTOWNER 86C2D2",
+   "parcel_id": "07-10-24-7072-0220-0030",
+   "price": "$1,720.61"
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://apps.putnam-fl.com/coc/taxdeeds/public/print_LAFT.php"
+ ]
+}

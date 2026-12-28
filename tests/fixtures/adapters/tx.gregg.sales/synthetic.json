@@ -1,0 +1,48 @@
+{
+ "export": "https://example.org/made-up-export.zip",
+ "file_date": null,
+ "rows": [
+  {
+   "account": "10",
+   "transfers": [
+    {
+     "account": "10",
+     "book": "",
+     "code": "WDVL",
+     "grantee": "TESTOWNER NEW",
+     "grantor": "TESTOWNER OLD",
+     "number": "202100001",
+     "page": "",
+     "recorded": "2021-08-04",
+     "signed": "2021-08-02"
+    },
+    {
+     "account": "10",
+     "book": "",
+     "code": "HA",
+     "grantee": "TESTOWNER NEW",
+     "grantor": "TESTOWNER OLD",
+     "number": "201800002",
+     "page": "",
+     "recorded": "",
+     "signed": "2018-01-05"
+    },
+    {
+     "account": "10",
+     "book": "",
+     "code": "WDVL",
+     "grantee": "TESTOWNER NEW",
+     "grantor": "TESTOWNER OLD",
+     "number": "202100001",
+     "page": "",
+     "recorded": "2021-08-04",
+     "signed": "2226-02-20"
+    }
+   ]
+  }
+ ],
+ "slice": [
+  0,
+  1
+ ]
+}

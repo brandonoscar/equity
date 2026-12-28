@@ -155,10 +155,25 @@ def _key(alias: str) -> str:
                        n=f"{alias}.raw_name", nk=f"{alias}.name_key")  # fmt: skip
 
 
+def _party_select(key_n: str) -> str:
+    """The bankruptcy cases' debtor and trustee records."""
+    return f"""
+        SELECT DISTINCT b.case_uid, b.state, b.case_ref, b.filed_on, cp.role,
+               cp.source_id || ':' || cp.party_id AS ref, n.raw_name, {key_n} AS mkey
+        FROM _bkf_case b JOIN case_parties cp ON cp.case_uid = b.case_uid
+        JOIN names n ON n.source_id = cp.source_id AND n.party_id = cp.party_id
+        WHERE cp.role IN ('debtor', 'trustee')"""  # noqa: S608 - only module constants are interpolated
+
+
 def _steps() -> list[str]:
     """The build, one national pass, as temp tables (each narrowed to the names a bankruptcy
     debtor of the same state has before the next join), then the facts."""
     key_n = _key("n")
+    # a name that can carry a bankruptcy debtor's key (filtered before any DISTINCT: lenders
+    # and other organizations on every debt document would otherwise all be kept first)
+    wanted = """(CASE WHEN n.party_kind = 'org'
+                      THEN org_key(n.raw_name) IN (SELECT org_key FROM _bkf_keys)
+                      ELSE n.name_key IN (SELECT person_key FROM _bkf_keys) END)"""
     debt, obligor, holder = _list(DEBT_TYPES), _list(OBLIGOR_ROLES), _list(CASE_HOLDER_ROLES)
     return [
         # each bankruptcy case of a listed bankruptcy court, its state and filing date
@@ -180,13 +195,7 @@ def _steps() -> list[str]:
         FROM bkc b LEFT JOIN pet p USING (case_uid)
         GROUP BY b.case_uid, b.state, b.case_ref, b.docket_on""",
         # their debtor and trustee records
-        f"""
-        CREATE OR REPLACE TEMP TABLE _bkf_party AS
-        SELECT DISTINCT b.case_uid, b.state, b.case_ref, b.filed_on, cp.role,
-               cp.source_id || ':' || cp.party_id AS ref, n.raw_name, {key_n} AS mkey
-        FROM _bkf_case b JOIN case_parties cp ON cp.case_uid = b.case_uid
-        JOIN names n ON n.source_id = cp.source_id AND n.party_id = cp.party_id
-        WHERE cp.role IN ('debtor', 'trustee')""",  # noqa: S608 - only module constants are interpolated
+        f"CREATE OR REPLACE TEMP TABLE _bkf_party AS {_party_select(key_n)}",
         # one row per debtor name and case (a joint petition gives two names)
         """
         CREATE OR REPLACE TEMP TABLE _bkf_deb AS
@@ -195,9 +204,12 @@ def _steps() -> list[str]:
         FROM _bkf_party WHERE role = 'debtor' AND mkey IS NOT NULL
         GROUP BY state, mkey, case_uid""",
         """
+        CREATE OR REPLACE TEMP TABLE _bkf_states AS SELECT DISTINCT state FROM _bkf_case""",
+        """
         CREATE OR REPLACE TEMP TABLE _bkf_keys AS
         SELECT DISTINCT state, mkey,
-               CASE WHEN starts_with(mkey, 'person:') THEN mkey[8:] END AS person_key
+               CASE WHEN starts_with(mkey, 'person:') THEN mkey[8:] END AS person_key,
+               CASE WHEN starts_with(mkey, 'org:') THEN mkey[5:] END AS org_key
         FROM _bkf_deb""",
         # parties a debt document or judgment case holds out as owed, with a debtor's name
         f"""
@@ -212,8 +224,7 @@ def _steps() -> list[str]:
             JOIN names n ON n.source_id = ip.source_id AND n.party_id = ip.party_id
             WHERE i.doc_type IN ({debt}) AND ip.role NOT IN ({obligor})
               AND i.source_id NOT IN (SELECT source_id FROM restricted_sources)
-              AND (n.party_kind = 'org'
-                   OR n.name_key IN (SELECT person_key FROM _bkf_keys))
+              AND s.state IN (SELECT state FROM _bkf_states) AND {wanted}
         ), kase AS (
             SELECT DISTINCT s.state, 'case' AS kind, c.case_uid AS sid,
                    cp.source_id || ':' || cp.party_id AS holder_ref, {key_n} AS mkey
@@ -222,8 +233,7 @@ def _steps() -> list[str]:
             JOIN case_parties cp ON cp.source_id = c.source_id AND cp.case_uid = c.case_uid
             JOIN names n ON n.source_id = cp.source_id AND n.party_id = cp.party_id
             WHERE cp.role IN ({holder}) AND c.case_type <> 'bk'
-              AND (n.party_kind = 'org'
-                   OR n.name_key IN (SELECT person_key FROM _bkf_keys))
+              AND s.state IN (SELECT state FROM _bkf_states) AND {wanted}
         )
         SELECT * FROM (FROM doc UNION ALL FROM kase)
         WHERE (state, mkey) IN (SELECT (state, mkey) FROM _bkf_keys)""",  # noqa: S608 - only module constants are interpolated
@@ -238,6 +248,7 @@ def _steps() -> list[str]:
             FROM business_roles r JOIN sources s ON s.source_id = r.source_id
             JOIN names n ON n.source_id = r.source_id AND n.party_id = r.party_id
             WHERE coalesce(r.role, '') <> '' AND coalesce(n.party_kind, '') <> 'org'
+              AND s.state IN (SELECT state FROM _bkf_states)
               AND n.name_key IN (SELECT person_key FROM _bkf_keys)
         ), held AS (
             SELECT * FROM role WHERE (state, mkey) IN (SELECT (state, mkey) FROM _bkf_keys)
@@ -254,6 +265,8 @@ def _steps() -> list[str]:
             WHERE i.doc_type IN ({debt}) AND ip.role IN ({obligor}) AND n.party_kind = 'org'
               AND coalesce(n.name_flag, '') <> 'placeholder'
               AND i.source_id NOT IN (SELECT source_id FROM restricted_sources)
+              AND s.state IN (SELECT state FROM _bkf_states)
+              AND org_key(n.raw_name) IN (SELECT okey FROM firm)
             UNION
             SELECT DISTINCT s.state, cp.source_id || ':' || cp.party_id, org_key(n.raw_name)
             FROM judgments j JOIN sources s ON s.source_id = j.source_id
@@ -261,6 +274,8 @@ def _steps() -> list[str]:
             JOIN names n ON n.source_id = cp.source_id AND n.party_id = cp.party_id
             WHERE cp.role = 'defendant' AND n.party_kind = 'org'
               AND coalesce(n.name_flag, '') <> 'placeholder'
+              AND s.state IN (SELECT state FROM _bkf_states)
+              AND org_key(n.raw_name) IN (SELECT okey FROM firm)
         )
         SELECT DISTINCT d.state, d.ref AS debtor_ref,
                f.source_id || ':business:' || f.sos_id AS biz_ref, h.officer_ref, h.role_text,
@@ -276,8 +291,8 @@ def _steps() -> list[str]:
                                              || o.party_id) AS who
             FROM owners o JOIN sources s ON s.source_id = o.source_id
             JOIN names n ON n.source_id = o.source_id AND n.party_id = o.party_id
-            WHERE o.parcel_uid IS NOT NULL
-              AND (n.party_kind = 'org' OR n.name_key IN (SELECT person_key FROM _bkf_keys))
+            WHERE o.parcel_uid IS NOT NULL AND s.state IN (SELECT state FROM _bkf_states)
+              AND {wanted}
         )
         SELECT * FROM o WHERE (state, mkey) IN (SELECT (state, mkey) FROM _bkf_keys)""",  # noqa: S608 - only module constants are interpolated
         # every owner of record of those parcels, by name (who), for the co-owner test
@@ -367,8 +382,9 @@ def _steps() -> list[str]:
     ]
 
 
-TEMP = ("_bkf_case", "_bkf_party", "_bkf_deb", "_bkf_keys", "_bkf_held", "_bkf_officer",
-        "_bkf_coown", "_bkf_coown_all", "_bkf_facts")  # fmt: skip
+TEMP = ("_bkf_case_all", "_bkf_out", "_bkf_states", "_bkf_case", "_bkf_party", "_bkf_deb",
+        "_bkf_keys", "_bkf_held", "_bkf_officer", "_bkf_coown", "_bkf_coown_all",
+        "_bkf_facts")  # fmt: skip
 
 
 def store(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None) -> int:
@@ -376,9 +392,37 @@ def store(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None) -> int:
     then swapped in sorted by subject_id, so a failed run leaves the old table in place.
     Returns its row count."""
     sync_courts(con)
-    for sql in _steps():
-        con.execute(sql)
-    con.execute("CREATE OR REPLACE TABLE bankruptcy_facts AS FROM _bkf_facts")
+    steps = _steps()
+    # One state at a time: every fact compares records of one state, so the states' facts
+    # together are those of one national pass (tests/test_bankruptcy_facts.py). A national pass
+    # over every bankruptcy case's parties (25M cases) spilled more than the disk held.
+    con.execute(steps[0])
+    con.execute("CREATE OR REPLACE TEMP TABLE _bkf_case_all AS FROM _bkf_case")
+    states = [
+        str(r[0])
+        for r in con.execute(
+            "SELECT DISTINCT state FROM _bkf_case_all WHERE state IS NOT NULL ORDER BY 1"
+        ).fetchall()
+    ]
+    con.execute("DROP TABLE IF EXISTS _bkf_out")
+    for state in states:
+        con.execute("CREATE OR REPLACE TEMP TABLE _bkf_case AS FROM _bkf_case_all WHERE state = ?",
+                    [state])  # fmt: skip
+        for sql in steps[1:]:
+            con.execute(sql)
+        if state == states[0]:
+            con.execute("CREATE TEMP TABLE _bkf_out AS FROM _bkf_facts")
+        else:
+            con.execute("INSERT INTO _bkf_out FROM _bkf_facts")
+        log(f"bankruptcy_facts {state}")
+    if not states:  # no bankruptcy case: the steps on no cases give the empty table
+        for sql in steps[1:]:
+            con.execute(sql)
+        con.execute("CREATE TEMP TABLE _bkf_out AS FROM _bkf_facts")
+    con.execute(
+        "CREATE OR REPLACE TABLE bankruptcy_facts AS "
+        "FROM _bkf_out ORDER BY subject_id, fact, related_id"
+    )
     for t in TEMP:
         con.execute(f"DROP TABLE IF EXISTS {t}")
     con.execute("CHECKPOINT")

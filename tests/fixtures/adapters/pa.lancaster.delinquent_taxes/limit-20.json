@@ -1,0 +1,165 @@
+{
+ "rows": [
+  {
+   "owner": "TESTOWNER F5CC9D LLC",
+   "parcel_id": "390-23567-0-0000",
+   "run_on": "2026-12-01",
+   "site_address": "4041 TEST ST",
+   "tax_years": "2025",
+   "total_due": "1,371.64"
+  },
+  {
+   "owner": "TESTOWNER F5CC9D LLC",
+   "parcel_id": "390-23758-0-0000",
+   "run_on": "2026-12-01",
+   "site_address": "4041 TEST ST",
+   "tax_years": "2025",
+   "total_due": "1,256.17"
+  },
+  {
+   "owner": "TESTOWNER F5CC9D LLC",
+   "parcel_id": "390-24050-0-0000",
+   "run_on": "2026-12-01",
+   "site_address": "4041 TEST ST",
+   "tax_years": "2025",
+   "total_due": "1,256.17"
+  },
+  {
+   "owner": "TESTOWNER F5CC9D LLC",
+   "parcel_id": "390-24341-0-0000",
+   "run_on": "2026-12-01",
+   "site_address": "4041 TEST ST",
+   "tax_years": "2025",
+   "total_due": "1,363.23"
+  },
+  {
+   "owner": "TESTOWNER AF3593 LP",
+   "parcel_id": "300-76314-0-0000",
+   "run_on": "2026-12-01",
+   "site_address": "4270 TEST ST",
+   "tax_years": "2025",
+   "total_due": "34,261.85"
+  },
+  {
+   "owner": "TESTOWNER 21EA00",
+   "parcel_id": "337-98382-0-0000",
+   "run_on": "2026-12-01",
+   "site_address": "9075 TEST ST",
+   "tax_years": "2025",
+   "total_due": "4,759.24"
+  },
+  {
+   "owner": "TESTOWNER D16305 LLC",
+   "parcel_id": "331-88990-0-0000",
+   "run_on": "2026-12-01",
+   "site_address": "6777 TEST ST",
+   "tax_years": "2025",
+   "total_due": "8,418.29"
+  },
+  {
+   "owner": "TESTOWNER 356AF3 INC",
+   "parcel_id": "320-26792-0-0000",
+   "run_on": "2026-12-01",
+   "site_address": "6393 TEST ST",
+   "tax_years": "2025",
+   "total_due": "9,479.49"
+  },
+  {
+   "owner": "TESTOWNER F713E0 LLC",
+   "parcel_id": "360-76823-0-0000",
+   "run_on": "2026-12-01",
+   "site_address": "8705 TEST ST",
+   "tax_years": "2025",
+   "total_due": "2,535.49"
+  },
+  {
+   "owner": "TESTOWNER FDD465 LLC",
+   "parcel_id": "320-86297-0-0000",
+   "run_on": "2026-12-01",
+   "site_address": "1414 TEST ST",
+   "tax_years": "2025",
+   "total_due": "2,392.30"
+  },
+  {
+   "owner": "TESTOWNER FDD465 LLC",
+   "parcel_id": "335-17864-0-0000",
+   "run_on": "2026-12-01",
+   "site_address": "3583 TEST ST",
+   "tax_years": "2025",
+   "total_due": "4,684.32"
+  },
+  {
+   "owner": "TESTOWNER 88EC40 LP",
+   "parcel_id": "260-35288-0-0000",
+   "run_on": "2026-12-01",
+   "site_address": "2150 TEST ST",
+   "tax_years": "2025",
+   "total_due": "13,025.36"
+  },
+  {
+   "owner": "TESTOWNER DAADBB LLC",
+   "parcel_id": "250-37657-0-0000",
+   "run_on": "2026-12-01",
+   "site_address": "7570 TEST ST",
+   "tax_years": "2025",
+   "total_due": "10,409.93"
+  },
+  {
+   "owner": "TESTOWNER C41218 LLC",
+   "parcel_id": "320-24386-0-0000",
+   "run_on": "2026-12-01",
+   "site_address": "2720 TEST ST",
+   "tax_years": "2025",
+   "total_due": "11,328.97"
+  },
+  {
+   "owner": "TESTOWNER 33C592 LLC",
+   "parcel_id": "335-28285-1-0021",
+   "run_on": "2026-12-01",
+   "site_address": "111 TEST ST",
+   "tax_years": "2025",
+   "total_due": "4,020.10"
+  },
+  {
+   "owner": "TESTOWNER BBDF2B LLC",
+   "parcel_id": "335-23119-0-0000",
+   "run_on": "2026-12-01",
+   "site_address": "3908 TEST ST",
+   "tax_years": "2025",
+   "total_due": "2,017.19"
+  },
+  {
+   "owner": "TESTOWNER 5FB667 LLC",
+   "parcel_id": "338-15329-0-0000",
+   "run_on": "2026-12-01",
+   "site_address": "7694 TEST ST",
+   "tax_years": "2025",
+   "total_due": "6,664.57"
+  },
+  {
+   "owner": "TESTOWNER C1CDED LLC",
+   "parcel_id": "110-60454-0-0000",
+   "run_on": "2026-12-01",
+   "site_address": "3333 TEST ST",
+   "tax_years": "2025",
+   "total_due": "711.48"
+  },
+  {
+   "owner": "TESTOWNER 5EACD6",
+   "parcel_id": "440-40182-0-0000",
+   "run_on": "2026-12-01",
+   "site_address": "5376 TEST ST",
+   "tax_years": "2025",
+   "total_due": "5,925.42"
+  },
+  {
+   "owner": "TESTOWNER 3A3A3A",
+   "parcel_id": "560-43356-3-0173",
+   "run_on": "2026-12-01",
+   "site_address": "8906 TEST ST",
+   "tax_years": "2023,2024,2025",
+   "total_due": "1,816.46"
+  }
+ ],
+ "url": "https://co.lancaster.pa.us/DocumentCenter/View/23101/December2026DelinquentTaxReport"
+}

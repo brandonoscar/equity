@@ -28,7 +28,8 @@ def _inst(uid: str, raw: str | None, *, county: str = "99001", on: date | None =
           source: str = "zz.rec", **kw: Any) -> dict[str, Any]:  # fmt: skip
     return {"instrument_uid": uid, "instrument_number": kw.get("number"),
             "book_type": kw.get("book_type"), "book": kw.get("book"), "page": kw.get("page"),
-            "doc_type_raw": raw, "recorded_on": on, "source_record_id": f"sr-{uid}",
+            "doc_type_raw": raw, "recorded_on": on, "legal_desc_raw": None,
+            "source_record_id": f"sr-{uid}",
             "source_id": source, "jurisdiction": county, "record_key": uid,
             "source_uri": "mem://rec", "retrieved_at": AT, "content_sha256": "0" * 64}  # fmt: skip
 
@@ -164,13 +165,14 @@ def _lake_part(lake: Path, source: str, rows: list[dict[str, Any]], name: str = 
     con = duckdb.connect()
     con.execute("CREATE TABLE t (instrument_uid VARCHAR, instrument_number VARCHAR, "
                 "book_type VARCHAR, book VARCHAR, page VARCHAR, doc_type_raw VARCHAR, "
-                "recorded_on DATE, source_record_id VARCHAR, source_id VARCHAR, "
+                "recorded_on DATE, legal_desc_raw VARCHAR, "
+                "source_record_id VARCHAR, source_id VARCHAR, "
                 "jurisdiction VARCHAR, record_key VARCHAR, source_uri VARCHAR, "
                 "retrieved_at TIMESTAMPTZ, content_sha256 VARCHAR, "
                 "superseded_at TIMESTAMPTZ)")  # fmt: skip
     for r in rows:
         con.execute(
-            "INSERT INTO t VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            "INSERT INTO t VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             [r[k] for k in judgment_filings.INSTRUMENT_COLS] + [r.get("superseded")],
         )
     con.execute(f"COPY t TO '{(folder / f'{name}.parquet').as_posix()}' (FORMAT parquet)")
@@ -388,6 +390,12 @@ def test_the_2026_12_22_states_list_only_the_documents_that_make_the_lien() -> N
     assert cfg["nv.esmeralda.recorder_index"]["JUDGMENT"] == "certified_copy"
     assert cfg["or.malheur.recorder_index"]["CERTIFICATE OF EXTENSION OF JUDGMENT"] == "renewal"
     assert cfg["tn.shelby.recorder_index"]["COURT DECREE"] == "certified_copy"
+    assert cfg["co.eagle.recorder_index"] == {"TRANSCRIPT OF JUDGMENT": "transcript"}
+    assert cfg["nm.rio_arriba.recorder_index"] == {"TRANSCRIPT OF JUDGEMENT": "transcript"}
+    assert cfg["ok.canadian.recorder_index"]["STATEMENT OF JUDGEMENT"] == "abstract"
+    # California: the abstract is the lien (CCP 697.310); family-support abstracts stay out.
+    assert not any("SUPP" in r and "NON SUPPORT" not in r for s, c in cfg.items()
+                   if s.startswith("ca.") for r in c)  # fmt: skip
     # A plain Idaho JUDGMENT may quiet title; only the abstract is the lien (I.C. 10-1110).
     assert "JUDGMENT" not in cfg["id.blaine.recorder_index"]
     # Oregon's LIEN RECORD ABSTRACT also titles Department of Revenue tax liens.
@@ -396,3 +404,92 @@ def test_the_2026_12_22_states_list_only_the_documents_that_make_the_lien() -> N
     # only assignments of a judgment (filings of the record they cite) are listed there.
     assert all(set(c.values()) == {"assignment"} for s, c in cfg.items()
                if s.startswith(("wa.", "nc.")))  # fmt: skip
+
+
+@pytest.mark.parametrize(
+    ("raw", "text", "label"),
+    [
+        ("JUDGMENT", "ABSTRACT OF JUDGMENT CASE NO. 20-M03C-00012", "state_money_judgment"),
+        ("JUDGEMENT", "CASE # CC-03-2020-C-12", "state_money_judgment"),
+        ("JUDGMENT", "CIVIL ACTION NO. 20-C-12 AMOUNT 1,200.00", "state_money_judgment"),
+        ("JUDGMENT NO FEE", "ABSTRACT OF JUDGMENT CASE # 20-M03M-00012", "criminal_case_judgment"),
+        ("JUDGMENT", "CASE # 20-M03F-00012", "criminal_case_judgment"),
+        ("JUDGMENT", "CASE # 20-F-12", "criminal_case_judgment"),
+        ("JUDGEMENT-PROSECUTING ATT", "", "criminal_case_judgment"),
+        ("JUDGMENT", "2:20-CV-00012", "federal_money_judgment"),
+        ("JUDGMENT LIEN", "ABSTRACT OF JUDGMENT", "judgment_lien"),
+        ("JUDG/LN NC", None, "judgment_lien"),
+        # The case number is more exact than the printed type.
+        ("JUDGMENT LIEN", "CASE # 20-M03C-00012", "state_money_judgment"),
+        ("JUDGEMENT STATE TAX", "", "tax_lien"),
+        ("JUDGMENT", "NOTICE OF TAX LIEN", "tax_lien"),
+        ("JUDGMENT", "NOTICE OF LIEN 1-2-20", "other_lien"),
+        ("JUDGMENT", "ABSTRACT OF JUDGMENT CASE NO. M03M-12", "criminal_case_judgment"),
+        ("JUDGMENT", "CIVIL ACTION NO 20C-12", "state_money_judgment"),
+        # Nothing printed says which court or what kind: unclear, whoever the creditor is.
+        ("JUDGMENT", "AMOUNT 1,200.00", "unclear"),
+        ("JUDGMENT", None, "unclear"),
+        ("JUDGMENT", "CIVIL ABSTRACT OF JUDGMENT", "unclear"),
+        ("JUDGMENT", "CASE # 20-M03W-00012", "unclear"),
+        ("JUDGMENT", "DEED BOOK 20 PAGE 12", "unclear"),
+        # Family court entries give no filing.
+        ("JUDGMENT", "CASE NO. FC-03-2020-D-9", None),
+        ("JUDGMENT", "CIVIL ACTION NO. 20-D-9", None),
+        ("JUDGMENT", "ABSTRACT CA#20D-9", None),
+        ("JUDGEMENT", "CHILD SUPPORT ORDER", None),
+        # A release filed among the judgments is not one.
+        ("JUDGMENT", "RELEASE OF LIEN 1-2-20", None),
+    ],
+)
+def test_a_west_virginia_judgment_is_labelled_by_what_its_entry_prints(
+    raw: str, text: str | None, label: str | None
+) -> None:
+    row = {**_inst("w1", raw, source="wv.boone.recorder_index"), "legal_desc_raw": text}
+    cfg = {"wv.boone.recorder_index": {raw: "docketed"}}
+    assert [r["judgment_class"] for r in judgment_filings.filings([row], cfg)] == (
+        [label] if label else []
+    )
+
+
+@pytest.mark.parametrize(
+    ("source", "text", "label"),
+    [
+        ("fl.walton", "CERT COPY: JUDGMENT: FINES & COSTS", None),
+        ("fl.walton", "FINAL JUDGMENT OF DISSOLUTION", None),
+        ("fl.walton", "CERT COPY: JUDGMENT PROBATION FEES", "criminal_case_judgment"),
+        ("fl.walton", "CERT. COPY: CIVIL JUDGMENT FOR RESTITUTION", "criminal_case_judgment"),
+        ("fl.walton", "DEFAULT FINAL JUDGMENT", "unclear"),
+        ("fl.gadsden", "20-CF-12 CIRCUIT COURT", "criminal_case_judgment"),
+        ("fl.gadsden", "20-CC-12 COUNTY COURT", "unclear"),
+    ],
+)
+def test_florida_fines_and_family_papers_are_not_money_judgments(
+    source: str, text: str, label: str | None
+) -> None:
+    sid = f"{source}.recorder_index"
+    row = {**_inst("f1", "JUDGMENT", source=sid), "legal_desc_raw": text}
+    got = [r["judgment_class"] for r in judgment_filings.filings([row], judgment_filings.load())]
+    assert got == ([label] if label else [])
+
+
+def test_a_source_without_a_rule_set_has_no_class() -> None:
+    row = {**_inst("w1", "A/J"), "legal_desc_raw": "20-M03C-00012"}
+    assert [r["judgment_class"] for r in judgment_filings.filings([row], CFG)] == [None]
+
+
+def test_the_shipped_class_rules_name_known_classes() -> None:
+    classes = {*VOCABULARIES[("judgment_lien_filing", "judgment_class")], judgment_filings.DROP}
+    sets = judgment_filings.load_classes()
+    assert {r.outcome for rules in sets.values() for r in rules} <= classes
+    with pytest.raises(ValueError, match="bad rule"):
+        judgment_filings.parse_classes(
+            {"rule_sets": {"zz.": [{"class": "good", "in": "text", "pattern": "x"}]}})  # fmt: skip
+
+
+def test_every_loaded_west_virginia_clerk_lists_its_judgments() -> None:
+    cfg = judgment_filings.load()
+    wv = {p.stem for p in (CONFIG_DIR / "recorders").rglob("wv.*.recorder_index.yaml")}
+    listed = {s for s in cfg if s.startswith("wv.")}
+    assert listed <= wv
+    assert all(set(cfg[s].values()) == {"docketed"} for s in listed)
+    assert not any("ASSIGN" in raw or "AFF" in raw for s in listed for raw in cfg[s])
