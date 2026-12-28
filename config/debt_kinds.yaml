@@ -1347,6 +1347,11 @@ sources:
   mn.sibley.delinquent_taxes: tax_delinquency
   oh.wood.delinquent_water_sewer: utility_lien
   ca.el_dorado.south_tahoe_delinquent_water_sewer: utility_lien
+  ca.tuolumne.groveland_delinquent_charges: utility_lien
+  oh.kent.delinquent_utility_charges: utility_lien
+  ca.riverside.weed_abatement_charges: code_enforcement_charge
+  ca.san_bernardino.west_valley_delinquent_water: utility_lien
+  ca.riverside.delinquent_trash_charges: utility_lien
   mn.norman.delinquent_taxes: tax_delinquency
   mn.washington.delinquent_taxes: tax_delinquency
   ks.sedgwick.delinquent_personal_property: tax_delinquency

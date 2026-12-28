@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (3557). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (3562). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -16,7 +16,7 @@ Cost model as the source rows state it: free (3557). Adapters never log in or pa
 | AL | 67 | 31 | 56 | 1 | parcels (28), recorder (2), sales (16), tax (9), liens (1) | tax (1) |
 | AR | 75 | 3 | 8 | 3 | parcels (2), tax (5), liens (1) | parcels (1), tax (1), other (1) |
 | AZ | 15 | 15 | 41 | 0 | parcels (15), recorder (2), sales (3), court (3), tax (7), liens (1), other (10) | — |
-| CA | 58 | 43 | 108 | 13 | parcels (30), recorder (14), sales (1), court (5), tax (17), other (41) | parcels (3), tax (3), other (7) |
+| CA | 58 | 44 | 112 | 13 | parcels (30), recorder (14), sales (1), court (5), tax (20), liens (1), other (41) | parcels (3), tax (3), other (7) |
 | CO | 64 | 34 | 60 | 12 | parcels (13), recorder (7), sales (10), court (2), tax (16), other (12) | parcels (1), sales (1), tax (1), liens (1), business (1), other (7) |
 | CT | 8 | 1 | 1 | 10 | tax (1) | parcels (1), sales (1), liens (1), business (1), other (6) |
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
@@ -47,7 +47,7 @@ Cost model as the source rows state it: free (3557). Adapters never log in or pa
 | NM | 33 | 18 | 27 | 1 | parcels (17), recorder (4), sales (3), tax (1), other (2) | tax (1) |
 | NV | 17 | 16 | 38 | 0 | parcels (11), recorder (4), sales (7), court (3), tax (6), other (7) | — |
 | NY | 62 | 15 | 47 | 51 | recorder (4), sales (2), court (4), tax (12), liens (5), other (20) | parcels (5), recorder (2), tax (1), business (1), other (42) |
-| OH | 88 | 79 | 295 | 3 | parcels (72), recorder (10), sales (57), court (45), tax (74), liens (3), other (34) | parcels (1), other (2) |
+| OH | 88 | 80 | 296 | 3 | parcels (72), recorder (10), sales (57), court (45), tax (75), liens (3), other (34) | parcels (1), other (2) |
 | OK | 77 | 12 | 28 | 5 | parcels (10), recorder (3), sales (5), court (3), tax (2), other (5) | court (1), tax (1), other (3) |
 | OR | 36 | 28 | 49 | 13 | parcels (18), recorder (12), sales (11), court (2), tax (2), other (4) | court (1), tax (1), liens (2), business (1), other (8) |
 | PA | 67 | 57 | 208 | 6 | parcels (50), recorder (11), sales (37), court (47), tax (47), liens (1), other (15) | tax (1), liens (2), business (1), other (2) |
@@ -309,6 +309,8 @@ Cost model as the source rows state it: free (3557). Adapters never log in or pa
 | Orange County | 06059 | Other | `ca.orange_county.unclaimed_property` | arcgis | free | by hand |  |  |  |  |  |
 | Placer County | 06061 | Parcels / owners | `ca.placer.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Riverside County | 06065 | Parcels / owners | `ca.riverside.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Riverside County | 06065 | Tax | `ca.riverside.delinquent_trash_charges` | bulk | free | every 720 h, listing |  |  |  |  |  |
+| Riverside County | 06065 | Liens / other debts | `ca.riverside.weed_abatement_charges` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | Riverside County | 06065 | Other | `ca.corona.business_licenses` | api | free | by hand |  |  |  |  |  |
 | Sacramento County | 06067 | Parcels / owners | `ca.sacramento.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Sacramento County | 06067 | Court cases | `ca.sacramento.writs_of_possession` | arcgis | free | by hand |  |  |  |  |  |
@@ -321,6 +323,7 @@ Cost model as the source rows state it: free (3557). Adapters never log in or pa
 | San Benito County | 06069 | Recorder index | `ca.san_benito.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | San Bernardino County | 06071 | Parcels / owners | `ca.sanbernardino.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | San Bernardino County | 06071 | Court cases | `ca.san_bernardino.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
+| San Bernardino County | 06071 | Tax | `ca.san_bernardino.west_valley_delinquent_water` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | San Diego County | 06073 | Parcels / owners | `ca.sandiego.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | San Diego County | 06073 | Tax | `ca.san_diego.impending_power_to_sell` | bulk | free | every 168 h, append |  |  |  |  |  |
 | San Diego County | 06073 | Tax | `ca.san_diego.tax_default_list` | bulk | free | every 168 h, append |  |  |  |  |  |
@@ -354,6 +357,7 @@ Cost model as the source rows state it: free (3557). Adapters never log in or pa
 | Sutter County | 06101 | Parcels / owners | `ca.sutter.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Trinity County | 06105 | Parcels / owners | `ca.trinity.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Trinity County | 06105 | Recorder index | `ca.trinity.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Tuolumne County | 06109 | Tax | `ca.tuolumne.groveland_delinquent_charges` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | Yolo County | 06113 | Parcels / owners | `ca.yolo.parcels` | arcgis | free | by hand |  |  |  |  |  |
 
 ## CO
@@ -2379,6 +2383,7 @@ Cost model as the source rows state it: free (3557). Adapters never log in or pa
 | Perry County | 39127 | Parcels / owners | `oh.perry.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Perry County | 39127 | Sales / transfers | `oh.perry.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Pickaway County | 39129 | Parcels / owners | `oh.pickaway.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Portage County | 39133 | Tax | `oh.kent.delinquent_utility_charges` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | Putnam County | 39137 | Parcels / owners | `oh.putnam.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Putnam County | 39137 | Sales / transfers | `oh.putnam.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Ross County | 39141 | Parcels / owners | `oh.ross.parcels` | arcgis | free | by hand |  |  |  |  |  |
