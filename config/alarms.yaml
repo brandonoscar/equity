@@ -1,0 +1,14 @@
+# Scheduled jobs equity.alarms watches. A job listed here raises an alarm when its last scheduled
+# run was cancelled, failed, is late, or finished without doing its work.
+#
+# every_hours   how often the workflow is scheduled
+# late_hours    no run started for this long: the schedule itself has stopped
+# running_hours a run still going after this long is stuck
+# work          the job prints lines equity.alarms can count (sources refreshed or built);
+#               a run whose share of work done is under `least` is an alarm even if it says success
+jobs:
+  - {workflow: nightly.yml, name: Nightly source check, every_hours: 24, late_hours: 30, running_hours: 4}
+  - {workflow: refresh.yml, name: Refresh, every_hours: 6, late_hours: 10, running_hours: 3, work: refresh, least: 0.5}
+  - {workflow: lake.yml, name: Loader, every_hours: 6, late_hours: 10, running_hours: 7, work: build, least: 0.5}
+  - {workflow: match.yml, name: Weekly match, every_hours: 168, late_hours: 180, running_hours: 80}
+  - {workflow: discovery.yml, name: New source search, every_hours: 168, late_hours: 180, running_hours: 2}

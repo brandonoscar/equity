@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import zlib
 from collections.abc import Mapping
 from datetime import UTC, datetime
 
@@ -183,6 +184,19 @@ def test_gzip_bodies_are_decoded_and_others_pass_through() -> None:
     assert decode_body(gzip.compress(raw), " GZIP ") == raw
     assert decode_body(raw, None) == raw
     assert decode_body(raw, "identity") == raw
+
+
+def test_the_first_part_of_a_compressed_file_decodes_only_when_a_part_was_asked_for() -> None:
+    import gzip
+
+    raw = b"".join(b"%d,row,%d\n" % (i, i * i) for i in range(5000))
+    cut = gzip.compress(raw)[:4000]
+    got = decode_body(cut, "gzip", partial=True)
+    assert len(got) > 4000 and raw.startswith(got)
+    with pytest.raises(EOFError):  # a whole answer that was cut off stays an error
+        decode_body(cut, "gzip")
+    with pytest.raises(zlib.error):  # a later part cannot be read on its own
+        decode_body(gzip.compress(raw)[4000:], "gzip", partial=True)
 
 
 def test_cut_off_transfers_are_retried() -> None:

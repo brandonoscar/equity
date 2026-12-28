@@ -1,0 +1,26 @@
+# City of Virginia Beach business licences (ArcGIS item ad9ab6b4f8b349289023e27b554363ff,
+# Commissioner of the Revenue): 43,536 on 2026-12-27. No licence number is published, so a record
+# is the layer's own row number, which changes when the City reloads the layer: a refresh must
+# replace the whole source. The layer's phone number field is not asked for.
+source_id: va.virginia_beach.business_licenses
+state: VA
+jurisdiction: "51810"
+fetch: arcgis
+urls: [https://services2.arcgis.com/CyVvlIiUfRBmMQuu/arcgis/rest/services/Business_Licenses_view/FeatureServer/0]
+columns: [OBJECTID, Begin_Date, Owner_Name, Trade_Name, Business_Address, Business_City, Business_State, Business_ZipCode, Mailing_Address, Mailing_City, Mailing_State, Mailing_Zip_Code, NAICS, Business_Classification]
+key: OBJECTID
+key_is_number: true
+id_prefix: "VB-BL:"
+terms_url: https://www.arcgis.com/home/item.html?id=ad9ab6b4f8b349289023e27b554363ff
+terms_summary: "City of Virginia Beach open data, publicly available; an application that shows the data must print the City's disclaimer (quoted in the item's terms)."
+checked_on: 2026-12-27
+license:
+  name: [Trade_Name, Owner_Name]
+  type: Business_Classification
+  issued_on: Begin_Date
+  address: {street: Business_Address, city: Business_City, state: Business_State, zip: Business_ZipCode}
+  mailing: {street: Mailing_Address, city: Mailing_City, state: Mailing_State, zip: Mailing_Zip_Code}
+join_titles: true
+holders:
+  - {role: member, title: OWNER, name: Owner_Name, last_first: true, address: {street: Mailing_Address, city: Mailing_City, state: Mailing_State, zip: Mailing_Zip_Code}}
+pii_fields: [Owner_Name, Trade_Name, Business_Address, Mailing_Address]
