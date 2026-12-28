@@ -561,6 +561,8 @@ sources:
   oh.coshocton.delinquent_manufactured_homes: tax_delinquency
   oh.henry.delinquent_taxes: tax_delinquency
   oh.henry.delinquent_manufactured_homes: tax_delinquency
+  oh.ashtabula.delinquent_taxes: tax_delinquency
+  oh.ashtabula.delinquent_manufactured_homes: tax_delinquency
   tn.hamilton.tax_sale_parcels: tax_delinquency
   tn.chattanooga.delinquent_tax_suit_2020: tax_delinquency
   tn.chattanooga.delinquent_tax_suit_2021: tax_delinquency
@@ -788,6 +790,8 @@ sources:
   nc.wilkesboro.tax_liens_2025: tax_delinquency
   or.lake.tax_foreclosures: tax_delinquency
   ky.lawrenceburg.city_delinquent_taxes: tax_delinquency
+  ky.owensboro.city_delinquent_taxes: tax_delinquency
+  ky.owensboro.city_delinquent_personal_property: tax_delinquency
   nc.edgecombe.tax_liens_2025: tax_delinquency
   nc.elkin.delinquent_taxes: tax_delinquency
   mt.chouteau.delinquent_taxes: tax_delinquency
@@ -975,6 +979,7 @@ sources:
   ga.albany.delinquent_taxes: tax_delinquency
   ga.gwinnett.delinquent_taxes: tax_delinquency
   ga.sugar_hill.tax_sale: tax_delinquency
+  ga.camden.tax_sale: tax_delinquency
   la.st_john_the_baptist.delinquent_taxes: tax_delinquency
   in.delaware.tax_sale: tax_delinquency
   mi.eaton.tax_foreclosure_sale: tax_delinquency

@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (3473). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (3478). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -22,14 +22,14 @@ Cost model as the source rows state it: free (3473). Adapters never log in or pa
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
 | DE | 3 | 3 | 8 | 12 | parcels (3), recorder (2), court (3) | parcels (1), tax (2), other (9) |
 | FL | 67 | 28 | 54 | 11 | recorder (16), sales (5), court (7), tax (9), liens (6), other (11) | parcels (3), sales (1), tax (1), other (6) |
-| GA | 159 | 72 | 113 | 1 | parcels (69), recorder (3), sales (12), court (5), tax (13), other (11) | court (1) |
+| GA | 159 | 72 | 114 | 1 | parcels (69), recorder (3), sales (12), court (5), tax (14), other (11) | court (1) |
 | HI | 5 | 4 | 7 | 1 | parcels (6), other (1) | parcels (1) |
 | IA | 99 | 37 | 64 | 4 | parcels (30), recorder (2), sales (9), court (4), tax (18), other (1) | court (2), liens (1), business (1) |
 | ID | 44 | 15 | 20 | 1 | parcels (6), recorder (7), sales (3), court (1), tax (1), other (2) | parcels (1) |
 | IL | 102 | 70 | 131 | 6 | parcels (60), recorder (8), sales (17), court (4), tax (22), liens (3), other (17) | sales (1), other (5) |
 | IN | 92 | 13 | 20 | 5 | parcels (4), sales (3), court (4), tax (6), other (3) | parcels (2), sales (1), tax (2) |
 | KS | 105 | 31 | 42 | 2 | parcels (26), recorder (1), sales (5), court (1), tax (9) | tax (1), other (1) |
-| KY | 120 | 15 | 34 | 3 | parcels (13), recorder (3), sales (5), court (3), tax (6), liens (3), other (1) | tax (2), other (1) |
+| KY | 120 | 16 | 36 | 3 | parcels (13), recorder (3), sales (5), court (3), tax (8), liens (3), other (1) | tax (2), other (1) |
 | LA | 64 | 22 | 52 | 0 | parcels (19), sales (13), court (2), tax (4), liens (1), other (13) | — |
 | MA | 14 | 8 | 26 | 4 | sales (1), tax (21), liens (1), other (3) | parcels (1), sales (1), tax (2) |
 | MD | 24 | 20 | 48 | 7 | parcels (12), sales (2), court (2), tax (15), liens (1), other (16) | parcels (1), sales (3), liens (1), other (2) |
@@ -47,7 +47,7 @@ Cost model as the source rows state it: free (3473). Adapters never log in or pa
 | NM | 33 | 18 | 27 | 1 | parcels (17), recorder (4), sales (3), tax (1), other (2) | tax (1) |
 | NV | 17 | 16 | 38 | 0 | parcels (11), recorder (4), sales (7), court (3), tax (6), other (7) | — |
 | NY | 62 | 15 | 47 | 51 | recorder (4), sales (2), court (4), tax (12), liens (5), other (20) | parcels (5), recorder (2), tax (1), business (1), other (42) |
-| OH | 88 | 79 | 283 | 3 | parcels (72), recorder (10), sales (54), court (45), tax (69), liens (3), other (30) | parcels (1), other (2) |
+| OH | 88 | 79 | 285 | 3 | parcels (72), recorder (10), sales (54), court (45), tax (71), liens (3), other (30) | parcels (1), other (2) |
 | OK | 77 | 12 | 27 | 5 | parcels (10), recorder (3), sales (4), court (3), tax (2), other (5) | court (1), tax (1), other (3) |
 | OR | 36 | 28 | 46 | 13 | parcels (18), recorder (12), sales (11), court (2), tax (2), other (1) | court (1), tax (1), liens (2), business (1), other (8) |
 | PA | 67 | 57 | 200 | 6 | parcels (50), recorder (11), sales (37), court (47), tax (42), liens (1), other (12) | tax (1), liens (2), business (1), other (2) |
@@ -564,6 +564,7 @@ Cost model as the source rows state it: free (3473). Adapters never log in or pa
 | Burke County | 13033 | Parcels / owners | `ga.burke.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Butts County | 13035 | Parcels / owners | `ga.butts.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Camden County | 13039 | Parcels / owners | `ga.camden.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Camden County | 13039 | Tax | `ga.camden.tax_sale` | bulk | free | every 168 h, append |  |  |  |  |  |
 | Candler County | 13043 | Parcels / owners | `ga.candler.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Chatham County | 13051 | Parcels / owners | `ga.chatham.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Chatham County | 13051 | Sales / transfers | `ga.chatham.last_sale` | arcgis | free | by hand |  |  |  |  |  |
@@ -1013,6 +1014,8 @@ Cost model as the source rows state it: free (3473). Adapters never log in or pa
 | Boone County | 21015 | Sales / transfers | `ky.boone.sales_history` | arcgis | free | by hand |  |  |  |  |  |
 | Campbell County | 21037 | Parcels / owners | `ky.campbell.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Campbell County | 21037 | Sales / transfers | `ky.campbell.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Daviess County | 21059 | Tax | `ky.owensboro.city_delinquent_personal_property` | bulk | free | every 720 h, listing |  |  |  |  |  |
+| Daviess County | 21059 | Tax | `ky.owensboro.city_delinquent_taxes` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | Fayette County | 21067 | Parcels / owners | `ky.fayette.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Fayette County | 21067 | Recorder index | `ky.fayette.recorder_daily_notebook` | html | free | every 24 h, append |  |  |  |  |  |
 | Fayette County | 21067 | Recorder index | `ky.fayette.recorder_index` | html | free | by hand | not stated |  |  |  |  |
@@ -2111,6 +2114,8 @@ Cost model as the source rows state it: free (3473). Adapters never log in or pa
 | Ashland County | 39005 | Sales / transfers | `oh.ashland.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Ashtabula County | 39007 | Parcels / owners | `oh.ashtabula.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Ashtabula County | 39007 | Sales / transfers | `oh.ashtabula.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Ashtabula County | 39007 | Tax | `oh.ashtabula.delinquent_manufactured_homes` | bulk | free | every 720 h, listing |  |  |  |  |  |
+| Ashtabula County | 39007 | Tax | `oh.ashtabula.delinquent_taxes` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | Athens County | 39009 | Parcels / owners | `oh.athens.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Athens County | 39009 | Tax | `oh.athens.tax_sale_excess_funds` | html | free | every 168 h, listing |  |  |  |  |  |
 | Auglaize County | 39011 | Parcels / owners | `oh.auglaize.parcels` | arcgis | free | by hand |  |  |  |  |  |

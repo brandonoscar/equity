@@ -156,7 +156,7 @@ rules:
             ca.san_joaquin.impending_power_to_sell, ca.san_joaquin.tax_default_list,
             ca.san_diego.tax_default_list, ca.shasta.tax_default_list,
             ca.lassen.impending_power_to_sell,
-            ga.sugar_hill.tax_sale, pa.berks.deed_transfers,
+            ga.sugar_hill.tax_sale, ga.camden.tax_sale, pa.berks.deed_transfers,
             la.st_john_the_baptist.delinquent_taxes]
     every_hours: 168
     mode: append
@@ -509,7 +509,9 @@ rules:
             co.el_paso.delinquent_personal_property, nc.pasquotank.delinquent_taxes,
             nc.surry.tax_liens_2025, nc.stanly.tax_liens_2025, nc.edgecombe.tax_liens_2025,
             nc.elkin.delinquent_taxes, nc.wilkesboro.tax_liens_2025, or.lake.tax_foreclosures,
-            ky.lawrenceburg.city_delinquent_taxes]
+            ky.lawrenceburg.city_delinquent_taxes, oh.ashtabula.delinquent_taxes,
+            oh.ashtabula.delinquent_manufactured_homes, ky.owensboro.city_delinquent_taxes,
+            ky.owensboro.city_delinquent_personal_property]
     every_hours: 720
     mode: listing
     listing_table: instrument
