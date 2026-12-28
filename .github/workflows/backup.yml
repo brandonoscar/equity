@@ -5,7 +5,8 @@ name: backup
 # small source: it is copied, then every byte is read back and checked.
 # Needs the secrets SUPABASE_SECRET_KEY, BACKUP_S3_KEY_ID and BACKUP_S3_SECRET, and the repository
 # variables BACKUP_S3_ENDPOINT (https://s3.<region>.backblazeb2.com) and BACKUP_S3_BUCKET.
-# A run that stops, at its time or its read limit, goes on where it was when started again.
+# A run that stops at its time goes on where it was when started again. All runs together, however
+# often started, download at most equity.backup.READ_LIMIT, whose cost the owner approved.
 
 on:
   workflow_dispatch:
@@ -32,12 +33,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # The read limits add up to 370 GB, whose cost ($33 at most) the owner approved. Each is
-        # what its quarter of the lake held on 2026-12-27, about.
-        part: >-
-          ${{ fromJSON(inputs.sources != '' && '[{"shard": "1/1", "gb": 10}]' ||
-          '[{"shard": "1/4", "gb": 78}, {"shard": "2/4", "gb": 97},
-            {"shard": "3/4", "gb": 82}, {"shard": "4/4", "gb": 113}]') }}
+        shard: ${{ fromJSON(inputs.sources != '' && '["1/1"]' || '["1/4", "2/4", "3/4", "4/4"]') }}
     env:
       SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
       BACKUP_S3_KEY_ID: ${{ secrets.BACKUP_S3_KEY_ID }}
@@ -45,8 +41,10 @@ jobs:
       BACKUP_S3_ENDPOINT: ${{ vars.BACKUP_S3_ENDPOINT }}
       BUCKET: ${{ vars.BACKUP_S3_BUCKET }}
       SOURCES: ${{ inputs.sources }}
-      SHARD: ${{ matrix.part.shard }}
-      MAX_GB: ${{ matrix.part.gb }}
+      SHARD: ${{ matrix.shard }}
+      # All runs together stop at the limit in equity.backup (READ_LIMIT); one run of named
+      # sources stops at 10 GB.
+      MAX_GB: ${{ inputs.sources != '' && 10 || 366 }}
     steps:
       - name: check inputs
         run: |

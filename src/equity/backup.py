@@ -11,9 +11,11 @@ B2) with BACKUP_S3_ENDPOINT, BACKUP_S3_KEY_ID and BACKUP_S3_SECRET in the enviro
 workflow `backup` runs this.
 
 The lake (equity.lake_sync) is only ever read: nothing here writes to it or deletes from it.
-Its downloads are billed: --max-gb stops a run before it reads more than that, and a run that was
-stopped goes on without reading again what the vault already holds. --shard 2/4 takes a quarter of
-the sources, so four machines can share the work.
+Its downloads are billed, so all runs into one vault together may read READ_LIMIT bytes, ever:
+listings, failed tries and a run that died count too. The count is kept in the vault (_reads/) and
+raised before the bytes are read; no option lifts it, only a change to this file. --max-gb is a
+lower limit for one run. A run that was stopped goes on without reading again what the vault
+already holds. --shard 2/4 takes a quarter of the sources, so four machines can share the work.
 A restore writes to a new local folder, never to the lake.
 
 In the vault, per source (a top-level folder of the lake):
@@ -52,7 +54,7 @@ import uuid
 import xml.etree.ElementTree as ET
 from collections.abc import Callable, Iterable
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Protocol
@@ -62,6 +64,13 @@ from equity.lake_sync import DEFAULT_URL, Body, Store, Transport, urllib_transpo
 KEEP_DAYS = 30
 # The search index can be rebuilt from the lake and locks lapse: left out unless named.
 REBUILDABLE = ("_search_index", "_locks")
+# What the owner approved, once and for all runs: $33 at the storage provider's $0.09 per GB.
+READ_LIMIT = 366_000_000_000
+READS = "_reads"  # the vault's folder with one record per run: the bytes it may have read
+BLOCK = 256_000_000  # bytes set aside in the vault at a time
+OVERHEAD = 1_000  # counted for each request, for its headers
+LISTING = 1_000_000  # set aside for a page of a listing before its size is known
+UNKNOWN = 500_000_000  # for a file no listing gave the size of: the lake's largest
 TRIES = 3  # reads of a source that keeps changing
 WORKERS = 24
 BIG = 200_000_000  # files over this are copied one at a time: each is held in memory
@@ -79,7 +88,7 @@ class BackupError(RuntimeError):
 
 
 class LimitError(BackupError):
-    """The run has read as much of the lake as it may."""
+    """As much of the lake has been read as may be."""
 
 
 class Vault(Protocol):
@@ -270,9 +279,80 @@ class Manifest:
 
 
 @dataclass
+class Meter:
+    """The lake's transport, counting what it downloads. Bytes are set aside in the vault before
+    they are read, then checked against what every run set aside: two runs at once can both stop
+    early, never both go over. A run that dies leaves its last block counted in full."""
+
+    transport: Transport
+    vault: Vault
+    limit: int = READ_LIMIT
+    run_limit: int | None = None
+    used: int = 0
+    held: int = 0  # set aside in the vault
+    record: str = field(default_factory=lambda: f"{READS}/{uuid.uuid4().hex}.json")
+    sizes: dict[str, int] = field(default_factory=dict)  # file: size, from the listings read
+    lock: threading.Lock = field(default_factory=threading.Lock)
+
+    def __call__(self, method: str, url: str, data: Body, headers: dict[str, str]) -> bytes:
+        listing = "/object/list/" in url
+        size = LISTING if listing else self.sizes.get(url.partition("/object/")[2], UNKNOWN)
+        self.charge(size + OVERHEAD)
+        try:
+            got = self.transport(method, url, data, headers)
+        except urllib.error.HTTPError:  # an answer without the file; a cut connection counts whole
+            self.charge(-size)
+            raise
+        self.charge(len(got) - size)
+        if listing and isinstance(data, bytes):
+            at = f"{url.rpartition('/')[2]}/{json.loads(data)['prefix']}"
+            self.sizes |= {at + r["name"]: int(r["metadata"].get("size") or 0)
+                           for r in json.loads(got) if r.get("metadata")}  # fmt: skip
+        return got
+
+    def charge(self, size: int) -> None:
+        with self.lock:
+            used = self.used + size
+            if self.run_limit is not None and used > self.run_limit:
+                raise LimitError(f"this run's limit of {self.run_limit:,} bytes read is reached")
+            if used > self.held:
+                self._hold(used)
+            self.used = used
+
+    def _hold(self, used: int) -> None:
+        before = self.held
+        for want in (used + BLOCK, used):
+            self._write(want)
+            if self.total() <= self.limit:
+                return
+        self._write(before)
+        raise LimitError(f"all runs together have read the {self.limit:,} bytes they may")
+
+    def _write(self, held: int) -> None:
+        self.vault.put(self.record, json.dumps({"bytes": held}).encode())
+        self.held = held
+
+    def total(self) -> int:
+        """What every run into this vault has read or set aside."""
+        try:
+            counts = [json.loads(self.vault.get(k))["bytes"] for k in self.vault.files(f"{READS}/")]
+        except (ValueError, KeyError, TypeError) as exc:
+            raise BackupError(f"the count of bytes read cannot be read: {exc}") from exc
+        if not all(type(n) is int and n >= 0 for n in counts):
+            raise BackupError("the count of bytes read holds something else than sizes")
+        return sum(counts)
+
+    def close(self) -> None:
+        """Give back what was set aside and not read."""
+        with self.lock:
+            if self.held > self.used:
+                self._write(self.used)
+
+
+@dataclass
 class Report:
-    max_bytes: int | None = None
     read_bytes: int = 0  # downloaded from the lake, which bills them
+    all_read_bytes: int = 0  # by every run into this vault
     copied: int = 0
     copied_bytes: int = 0
     unchanged: list[str] = field(default_factory=list)
@@ -280,15 +360,8 @@ class Report:
     failed: dict[str, str] = field(default_factory=dict)
     vanished: list[str] = field(default_factory=list)  # in the vault, no longer in the lake
     lost_files: dict[str, int] = field(default_factory=dict)  # files gone since the last manifest
-    left: list[str] = field(default_factory=list)  # not reached before max_bytes
+    left: list[str] = field(default_factory=list)  # not reached before a read limit
     lock: threading.Lock = field(default_factory=threading.Lock)
-
-    def reading(self, size: int) -> None:
-        """Count a download before it starts."""
-        with self.lock:
-            if self.max_bytes is not None and self.read_bytes + size > self.max_bytes:
-                raise LimitError(f"the limit of {self.max_bytes:,} bytes read is reached")
-            self.read_bytes += size
 
 
 def lake_files(store: Store, source: str) -> Tags:
@@ -367,7 +440,6 @@ def save_source(store: Store, vault: Vault, source: str, now: datetime, report: 
             size, tag = listing[path]
             if MD5.fullmatch(tag) and (size, tag) in held:
                 return Entry(path, size, tag, held[size, tag], tag)
-            report.reading(size)
             data = store.download(f"{source}/{path}")
             f = Entry(path, len(data), _md5(data), _sha256(data), listing[path][1])
             key = f"{source}/objects/{f.sha256}"
@@ -432,6 +504,10 @@ def in_shard(source: str, shard: tuple[int, int]) -> bool:
     return int(_sha256(source.encode())[:8], 16) % of == part - 1
 
 
+def vault_sources(vault: Vault) -> list[str]:
+    return [s for s in vault.folders() if s != READS]
+
+
 def lake_sources(store: Store) -> list[str]:
     return sorted(store.list_dir("")[1])
 
@@ -439,11 +515,24 @@ def lake_sources(store: Store) -> list[str]:
 def run(
     store: Store, vault: Vault, now: datetime, only: Iterable[str] | None = None,
     log: Callable[[str], None] = print, shard: tuple[int, int] = (1, 1),
-    max_bytes: int | None = None,
+    max_bytes: int | None = None, limit: int = READ_LIMIT,
 ) -> Report:  # fmt: skip
     """Copy what is new or changed. One source's failure does not stop the others; reaching
-    max_bytes does."""
-    report = Report(max_bytes=max_bytes)
+    max_bytes in this run, or limit in all runs, does."""
+    meter = Meter(store.transport, vault, limit, max_bytes)
+    report = Report()
+    try:
+        _run(replace(store, transport=meter), vault, now, only, log, shard, report)
+    finally:
+        meter.close()
+        report.read_bytes, report.all_read_bytes = meter.used, meter.total()
+    return report
+
+
+def _run(
+    store: Store, vault: Vault, now: datetime, only: Iterable[str] | None,
+    log: Callable[[str], None], shard: tuple[int, int], report: Report,
+) -> None:  # fmt: skip
     names = lake_sources(store)
     if not names:
         raise BackupError("the lake lists no sources: nothing was copied")
@@ -452,7 +541,7 @@ def run(
         raise BackupError(f"not in the lake: {' '.join(absent)}")
     wanted = [s for s in wanted if in_shard(s, shard)]
     if not only:
-        report.vanished = [s for s in vault.folders() if s not in names]
+        report.vanished = [s for s in vault_sources(vault) if s not in names]
     for n, s in enumerate(wanted):
         try:
             save_source(store, vault, s, now, report)
@@ -463,7 +552,6 @@ def run(
         except (BackupError, OSError) as exc:
             report.failed[s] = f"{type(exc).__name__}: {exc}"
             log(f"{s}: not saved ({report.failed[s]})")
-    return report
 
 
 def verify(vault: Vault, sources: Iterable[str], read: bool = False) -> dict[str, list[str]]:
@@ -610,12 +698,20 @@ def main(argv: list[str] | None = None) -> int:
             store = Store(base_url=os.environ.get("SUPABASE_STORAGE_URL", DEFAULT_URL),
                           key=os.environ.get("SUPABASE_SECRET_KEY") or None)  # fmt: skip
             if args.cmd == "plan":
-                print(json.dumps(plan(store, vault, args.only)))
+                if vault is None:
+                    print(json.dumps(plan(store, None, args.only)))
+                    return 0
+                meter = Meter(store.transport, vault)
+                try:
+                    print(json.dumps(plan(replace(store, transport=meter), vault, args.only)))
+                finally:
+                    meter.close()
                 return 0
             assert vault is not None
             limit = None if args.max_gb is None else int(args.max_gb * 1e9)
             r = run(store, vault, now, args.only, shard=args.shard, max_bytes=limit)
-            print(f"read {r.read_bytes:,} bytes of the lake")
+            print(f"read {r.read_bytes:,} bytes of the lake; all runs so far {r.all_read_bytes:,} "
+                  f"of the {READ_LIMIT:,} allowed")  # fmt: skip
             print(f"copied {r.copied} files, {r.copied_bytes:,} bytes; saved {len(r.saved)}, "
                   f"unchanged {len(r.unchanged)}, failed {len(r.failed)}")  # fmt: skip
             for s, n in r.lost_files.items():
@@ -631,7 +727,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{m.source} as saved {m.taken_at}: {len(m.files)} files, all checked, "
                   f"in {args.to}")  # fmt: skip
             return 0
-        names = args.only or vault.folders()
+        names = args.only or vault_sources(vault)
         if args.cmd == "verify":
             bad = verify(vault, names, args.read)
             for s, wrong in bad.items():

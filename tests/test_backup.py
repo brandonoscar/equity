@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import contextlib
 import io
 import json
 import urllib.error
 import urllib.parse
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
@@ -21,12 +23,18 @@ DAY = datetime(2026, 1, 10, 6, tzinfo=UTC)
 
 
 class Lake(FakeBucket):
+    def __init__(self) -> None:
+        super().__init__()
+        self.sent: list[int] = []
+
     def __call__(
         self, method: str, url: str, data: lake_sync.Body, headers: dict[str, str]
     ) -> bytes:
         if method == "GET" and url.split("/object/lake/", 1)[1] not in self.objects:
             raise urllib.error.HTTPError(url, 400, "not found", {}, io.BytesIO())  # type: ignore[arg-type]
-        return super().__call__(method, url, data, headers)
+        got = super().__call__(method, url, data, headers)
+        self.sent.append(len(got))
+        return got
 
 
 @pytest.fixture
@@ -249,7 +257,7 @@ def test_an_s3_vault_holds_the_same_copy(lake: Lake, tmp_path: Path) -> None:
                     sleep=lambda _: None, log=lambda _: None)  # fmt: skip
     s3.fail = [OSError("reset"), urllib.error.HTTPError("u", 503, "slow", {}, io.BytesIO())]  # type: ignore[arg-type]
     assert backup.run(store(lake), vault, DAY).saved == [SRC]
-    assert vault.folders() == [SRC] and backup.verify(vault, [SRC], read=True) == {}
+    assert backup.vault_sources(vault) == [SRC] and backup.verify(vault, [SRC], read=True) == {}
     backup.restore(vault, SRC, tmp_path / "back")
     assert files(tmp_path / "back") == of(lake)
     lake.objects[f"{SRC}/_state.json"] = b"{}  "
@@ -306,22 +314,91 @@ def test_a_file_sent_in_pieces_is_not_read_again(lake: Lake, tmp_path: Path) -> 
     assert [u for m, u, _ in lake.calls if m == "GET"]
 
 
-def test_a_run_stops_at_its_read_limit_and_goes_on_without_reading_twice(
+def billed(lake: Lake) -> int:
+    """What the bucket sent, by its own count: every file and listing it answered with."""
+    return sum(lake.sent)
+
+
+@pytest.fixture
+def small(monkeypatch: pytest.MonkeyPatch) -> None:
+    for name, n in {"BLOCK": 50, "OVERHEAD": 0, "LISTING": 600, "UNKNOWN": 600}.items():
+        monkeypatch.setattr(backup, name, n)
+
+
+@pytest.mark.usefixtures("small")
+def test_all_runs_together_stay_under_one_limit(lake: Lake, tmp_path: Path) -> None:
+    vault, limit = FolderVault(tmp_path / "v"), 4_000
+    lake.objects = {f"xx.county{n}.liens/a.bin": bytes([n]) * 300 for n in range(12)}
+    for day in range(12):  # started again and again, each on a new machine
+        with contextlib.suppress(BackupError):
+            backup.run(store(lake), vault, DAY + timedelta(days=day), limit=limit)
+        assert billed(lake) <= limit
+    assert billed(lake) > limit / 2  # it did copy until then
+    lake.sent.clear()
+    with pytest.raises(BackupError, match="all runs together"):
+        backup.run(store(lake), vault, DAY + timedelta(days=99), limit=limit)
+    assert billed(lake) == 0  # nothing is read once the limit is reached
+    assert backup.vault_sources(vault) == [s for s in vault.folders() if s != "_reads"]
+
+
+@pytest.mark.usefixtures("small")
+def test_four_runs_at_once_stay_under_one_limit(lake: Lake, tmp_path: Path) -> None:
+    vault, limit = FolderVault(tmp_path / "v"), 9_000
+    lake.objects = {f"xx.county{n}.liens/{k}.bin": bytes([n, k]) * 100
+                    for n in range(12) for k in range(4)}  # fmt: skip
+
+    def shard(k: int) -> None:
+        with contextlib.suppress(BackupError):
+            backup.run(store(lake), vault, DAY, shard=(k, 4), limit=limit, log=lambda _: None)
+
+    with ThreadPoolExecutor(4) as pool:
+        list(pool.map(shard, (1, 2, 3, 4)))
+    assert 0 < billed(lake) <= limit
+
+
+@pytest.mark.usefixtures("small")
+def test_failed_tries_and_dead_runs_count(lake: Lake, tmp_path: Path) -> None:
+    vault = FolderVault(tmp_path / "v")
+    meter = backup.Meter(lake, vault, limit=1_000)
+    meter.sizes = {f"lake/{SRC}/_state.json": 8}
+    url = f"https://s.test/object/lake/{SRC}/_state.json"
+    lake.fail_next = 1
+    with pytest.raises(OSError, match="reset"):
+        meter("GET", url, None, {})
+    assert meter.used == 8  # it may have been sent before the connection broke
+    assert len(meter("GET", url, None, {})) == 8 and meter.used == 16
+    with pytest.raises(urllib.error.HTTPError):
+        meter("GET", url + "x", None, {})
+    assert meter.used == 16  # an answer without a file
+    # The machine dies here: no close(). What it set aside stays counted.
+    assert backup.Meter(lake, vault).total() == meter.held >= 16
+
+
+@pytest.mark.usefixtures("small")
+def test_a_count_that_cannot_be_read_stops_the_run(lake: Lake, tmp_path: Path) -> None:
+    vault = FolderVault(tmp_path / "v")
+    for text in (b"", b"[]", b'{"bytes": -5}', b'{"bytes": "9"}'):
+        vault.put("_reads/x.json", text)
+        with pytest.raises(BackupError, match="count of bytes read"):
+            backup.run(store(lake), vault, DAY)
+    assert billed(lake) == 0
+
+
+@pytest.mark.usefixtures("small")
+def test_a_run_stops_at_its_own_limit_and_goes_on_without_reading_twice(
     lake: Lake, tmp_path: Path
 ) -> None:
     vault = FolderVault(tmp_path / "v")
-    lake.objects[f"{SRC}/party/00001.parquet"] = b"PAR1 two"  # the same bytes as another file
-    total = sum(len(v) for v in of(lake).values())
-    lake.objects["zz.made_up.liens/party/0.parquet"] = b"later"
-    r = backup.run(store(lake), vault, DAY, max_bytes=20, log=lambda _: None)
-    assert r.left == [SRC, "zz.made_up.liens"] and r.saved == [] and r.read_bytes <= 20
-    first = {u for m, u, _ in lake.calls if m == "GET"}
-    assert not all("/party/0000" in u for u in first)
+    lake.objects = {f"{SRC}/{n}.bin": bytes([n]) * 300 for n in range(9)}
+    lake.objects[f"{SRC}/twin.bin"] = bytes([3]) * 300  # the same bytes as another file
+    r = backup.run(store(lake), vault, DAY, max_bytes=2_600, log=lambda _: None)
+    assert r.left == [SRC] and r.saved == [] and billed(lake) <= 2_600
+    first = [u for m, u, _ in lake.calls if m == "GET"]
     lake.calls.clear()
-    # The two files with the same bytes are read once.
-    r = backup.run(store(lake), vault, DAY, max_bytes=total + 5 - len(b"PAR1 two") - r.read_bytes)
-    assert r.saved == [SRC, "zz.made_up.liens"] and r.left == []
-    assert first and not first & {u for m, u, _ in lake.calls if m == "GET"}
+    r = backup.run(store(lake), vault, DAY)
+    assert r.saved == [SRC] and r.left == [] and r.all_read_bytes > r.read_bytes
+    both = first + [u for m, u, _ in lake.calls if m == "GET"]
+    assert first and len(both) == len(set(both)) == 9
     backup.restore(vault, SRC, tmp_path / "back")
     assert files(tmp_path / "back") == of(lake)
 
