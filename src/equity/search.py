@@ -75,6 +75,9 @@ SIMILAR_MIN = 0.90
 HUB_ROLES = frozenset({"creditor", "lender", "plaintiff", "trustee", "assignee"})
 MAX_SAME_NAME = 25
 MAX_CANDIDATES = 20000  # name_keys per candidate branch that are scored
+# A cut in a fixed order, so the same search gives the same answer every time; by hash, so it
+# does not favor names early in the alphabet.
+_CAPPED = f"GROUP BY name_key ORDER BY hash(name_key), name_key LIMIT {MAX_CANDIDATES}"
 MAX_KEYS = 500  # best-scored name_keys whose parties are fetched
 STRICT_ENOUGH = 50  # strict candidates that make the capped fallback unnecessary
 SOUNDS_JW = 0.80  # sounds_like also needs the words to look alike (Soundex alone is loose)
@@ -503,11 +506,6 @@ def strict_keys(con: duckdb.DuckDBPyConnection, key: str) -> set[str]:
         GROUP BY nw.name_key HAVING count(DISTINCT f.q) = {len(words)}
     """).fetchall()  # noqa: S608  # fmt: skip
     return {str(r[0]) for r in rows}
-
-
-# A cut in a fixed order, so the same search gives the same answer every time; by hash, so it
-# does not favor names early in the alphabet.
-_CAPPED = f"GROUP BY name_key ORDER BY hash(name_key), name_key LIMIT {MAX_CANDIDATES}"
 
 
 def candidate_keys(con: duckdb.DuckDBPyConnection, key: str) -> list[str]:
