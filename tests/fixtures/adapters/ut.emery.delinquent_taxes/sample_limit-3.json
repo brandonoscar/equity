@@ -1,0 +1,20 @@
+{
+ "rows": [
+  {
+   "amount": "243.82",
+   "owners": "TESTOWNER C629EE LLC",
+   "parcel": "04-103A-0057"
+  },
+  {
+   "amount": "243.82",
+   "owners": "TESTOWNER CB3393 LLC",
+   "parcel": "04-103A-0078"
+  },
+  {
+   "amount": "243.82",
+   "owners": "TESTOWNER 4A4E3E LLC",
+   "parcel": "04-103A-0125"
+  }
+ ],
+ "url": "https://emery.utah.gov/wp-content/uploads/2025/12/2025-Current-Delinquent-List.pdf"
+}

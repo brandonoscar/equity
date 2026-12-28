@@ -63,6 +63,7 @@ research output under `data/derived/` (git-ignored). Test fixtures are pseudonym
 | "Look up / dossier on <name or ref>" | skill `debtor-dossier` |
 | "Find leads in <state> with <criteria>" | skill `lead-scan` (shortlist), then the saved workflow `verify-leads` for many leads at once |
 | "What's on parcel <id>?" | skill `parcel-dossier` |
+| "Who else is tied to <debt, name, parcel, case>?" | `uv run python -m equity.connections <ref>` (`--page` for one page); tool `connections`; every tool answer carries the short block (`docs/connections.md`) |
 | "Title report on <parcel>" (optionally as of a date) | `uv run python -m equity.title_report <parcel> [--as-of YYYY-MM-DD]` (writes `data/derived/title_reports/`) |
 | "Claim package / file note on <judgment>" | `uv run python -m equity.claim_package <judgment_ref> [--as-of YYYY-MM-DD]`: the eight questions, cited, each fact with the date its source was last read, plus one printable page (`.html`) for counsel (writes `data/derived/claim_packages/`) |
 | "How fresh is <source>?" | `uv run python -m equity.freshness show <source_id>`; `... refresh` saves the lake's fetch dates to `data/derived/freshness.json` for machines with only the index |

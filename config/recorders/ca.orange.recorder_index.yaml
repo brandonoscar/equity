@@ -13,6 +13,12 @@
 # pendens and mechanic's liens 308. No amounts, no APN, no citation of the released document:
 # instruments join to people by name only.
 #
+# A search shows at most 455 documents (2026-12-23: "Your search results have exceeded 455
+# records": trust deeds of 2016-12-22), and one day's reconveyances get no answer at all. So the
+# codes recorded most (number_codes) are read from the Document Number search instead, 100
+# numbers at a time (400 numbers of 2016-12-22 gave 400 documents). Judgments, liens and lis
+# pendens stay type searches (70 judgments that day).
+#
 # Party direction read on 2026-12-01 results (TODO(Brandon): confirm every mapping):
 #  - ABSTRACT JUDGMT: grantor = the judgment debtor (people and businesses), grantee = the
 #    creditor (mostly businesses). NOTICE ST LIEN: grantor = the taxpayer, grantee = the state
@@ -44,6 +50,7 @@ index_lag_days: 7
 min_interval_s: 3.0
 rows_per_page: 100
 skip_names: []
+number_codes: ["1", "8", "3", "17", "71", "5", "15", "7", "652", "37", "135", "635", "108", "330", "202"]
 # One search per group per day; every code below is in exactly one group. The codes of a
 # group map alike (doc type and roles), so a document whose result row shows a type outside
 # this file takes the group's mapping (see recorderworks.py); only the last group, of
@@ -54,6 +61,7 @@ search_groups:
   - ["221", "21"]                         # TAX_LIEN_STATE
   - ["4", "554"]                          # STATUTORY_LIEN
   - ["13"]                                # MECHANICS_LIEN
+  - ["202"]                               # HOA_LIEN
   - ["776", "576"]                        # EXTENSION debtor -> creditor
   - ["11", "916"]                         # MODIFICATION debtor -> creditor
   - ["10"]                                # RELEASE creditor -> debtor
@@ -100,6 +108,7 @@ codes:
   "4": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
   "554": {name: "NOTICE OF LIEN", doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
   "13": {name: "MECHANICS LIEN", doc_type: MECHANICS_LIEN, grantors: debtor, grantees: creditor}
+  "202": {name: "NT DELQNT ASSMT", doc_type: HOA_LIEN, grantors: debtor, grantees: creditor}  # Civ. Code 5675
   "10": {name: "RELEASE", doc_type: RELEASE, grantors: creditor, grantees: debtor}
   "67": {name: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor}
   # trust deeds and mortgages

@@ -1,0 +1,30 @@
+# Denton County (TX) County Courts at Law: civil debt and contract cases and
+# their judgments, from the same Tyler Odyssey Public Access as the county's justice courts
+# (tx.denton.jp_civil_judgments; src/equity/adapters/odyssey_public_access.py). Case pages
+# print the judgment's kind and date, not its amount or whom it is against (sampled
+# 2026-12-23).
+platform: odyssey_public_access
+source_id: tx.denton.county_civil_judgments
+county: Denton
+county_fips: "48121"
+base_url: https://justice1.dentoncounty.gov/PublicAccess/
+search_id: 200
+locations: ["------ All County Courts ------"]
+uid_prefix: tx.denton.county
+result_cap: 400  # a five-day search stopped at exactly 400 on its fourth day (2026-12-22)
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# Judgments come weeks or months after filing; one entered later than this is not seen.
+index_lag_days: 150
+# Case types as the search lists them: money, eviction, tax or foreclosure. "Appeal from a Lower
+# Court" (a justice court's eviction or debt case tried again) does not say which of the two
+# it is and is left out, as are probate, guardianship, licence and bond cases.
+case_types:
+  "Debt/Consumer: Debt/Contract": money
+  Other Contract: money
+  Foreign Judgment: money
+terms:
+  url: https://justice1.dentoncounty.gov/PublicAccess/default.aspx
+  summary: "Denton County Records Inquiry (Tyler Odyssey Public Access): anonymous case search, no login, account, CAPTCHA or fee. The landing page says records are subject to limitations of data entry; the county's records page (www.dentoncounty.gov/920) adds a disclaimer of warranty (\"compiled and made available as a public service\"). No clause on automated access, scraping, bulk or commercial use there or in the county's privacy page (checked 2026-12-22). robots.txt is 404 on justice1.dentoncounty.gov (RFC 9309: no restrictions). Family, probate and criminal cases are never opened."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

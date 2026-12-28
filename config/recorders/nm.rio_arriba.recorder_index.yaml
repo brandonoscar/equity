@@ -22,8 +22,8 @@
 #  - Hand-mapped after the draft: generic and joint-tenancy deeds and the special master's deed
 #    are DEED; real estate, construction and line-of-credit mortgages are MORTGAGE; the notice
 #    of federal lien is TAX_LIEN_FEDERAL like FTL; affidavits are AFFIDAVIT.
-#  - NM: which recorded documents are judgment liens under NM law is not
-#    settled here; no judgment_filings.yaml entry until it is.
+#  - NM: a recorded transcript of judgment is the lien (NMSA 39-1-6); it is listed in
+#    config/judgment_filings.yaml.
 platform: tyler_selfservice
 source_id: nm.rio_arriba.recorder_index
 name: Rio Arriba County official public records index (Tyler Self-Service)

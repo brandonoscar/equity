@@ -1,0 +1,316 @@
+{
+ "cases": [
+  {
+   "amount": "$3,943",
+   "cause": "CONTRACT/NOTE",
+   "claimed": "$3,943.32",
+   "docket": [
+    {
+     "day": "10/21/2024",
+     "text": "TEST TEST: JUDGMENT ENTRY TEST TO TEST TEST 9/23/2024 TEST TEST TEST TEST TEST TEST TO TEST"
+    },
+    {
+     "day": "09/23/2024",
+     "text": "JUDGMENT: TEST-FOR TEST TEST TEST"
+    },
+    {
+     "day": "09/23/2024",
+     "text": "JUDGMENT: TEST-DEFAULT TEST, TEST IN THE AMOUNT OF $3,943.32 + COSTS. INTEREST FROM 11/23/2022 AT THE RATE OF 8.000%. JUDGMENT ENTRY TEST/TEST TEST, TEST 9/23/2024"
+    },
+    {
+     "day": "09/20/2024",
+     "text": "MOTION FOR DEFAULT JUDGMENT FILED"
+    },
+    {
+     "day": "09/04/2024",
+     "text": "CASE TEST FOR A COURT TEST TEST ON 10/09/2024 (VACATED 9/23/24)"
+    }
+   ],
+   "filed": "03/05/2024",
+   "judged": "09/23/2024",
+   "number": "CVF 2400285",
+   "parties": [
+    {
+     "address": "986 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 2517A4 CORP",
+     "outcome": "J-FOR",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "7024 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 662FF5",
+     "outcome": "J-DEFAULT",
+     "side": "Defendant"
+    }
+   ],
+   "rate": "8.000",
+   "satisfied": ""
+  },
+  {
+   "amount": "$3,967",
+   "cause": "CONTRACT/NOTE",
+   "claimed": "$5,908.74",
+   "docket": [
+    {
+     "day": "05/22/2026",
+     "text": "TEST TEST OF 5/20/2026 TEST AND TEST. JUDGMENT TEST. TEST/TEST TEST, TEST 5/22/2026"
+    },
+    {
+     "day": "05/22/2026",
+     "text": "JUDGMENT: TEST-FOR TEST TEST TEST"
+    },
+    {
+     "day": "05/22/2026",
+     "text": "JUDGMENT: TEST-AGAINST TEST, TEST TEST IN THE AMOUNT OF $3,966.50 + COURT COSTS. INTEREST FROM 05/22/2026 AT THE RATE OF 7.000%."
+    },
+    {
+     "day": "05/20/2026",
+     "text": "TEST TEST TEST TO TEST COSTS AND TEST-JUDGMENT INTEREST. TEST TEST TEST TEST JUDGMENT TEST TEST TO TEST AGAINST TEST IN THE AMOUNT OF $3,966.50 + 7.0% TEST-JUDGMENT INTEREST + COURT COSTS. TEST/MAGISTRATE TEST,"
+    },
+    {
+     "day": "02/19/2026",
+     "text": "TEST: A TEST & JUDGMENT TEST FILED ON 2/13/26 IN THE TEST COUNTY COURT OF TEST CASE NUMBER {87} TEST-25-032, TEST TEST TEST TEST, TEST JUDGMENT, & TEST THE CASE. A TEST TEST-TEST TEST TEST FOR 3/17/26 AT"
+    },
+    {
+     "day": "02/17/2026",
+     "text": "COURT OF TEST CASE {87} TEST-25-032 TEST 2/13/2026 JUDGMENT TEST, VACATED, AND TEST"
+    },
+    {
+     "day": "05/22/2025",
+     "text": "JUDGMENT: TEST-TEST TEST TEST TEST"
+    },
+    {
+     "day": "05/22/2025",
+     "text": "JUDGMENT: TEST-TEST TEST, TEST TEST TEST TEST TEST MOTION FOR TEST JUDGMENT. TEST TEST TEST WITH TEST. TEST/TEST TEST, TEST 5/22/2025"
+    },
+    {
+     "day": "05/15/2025",
+     "text": "TEST TEST, TEST TEST IN TEST OF MOTION FOR TEST JUDGMENT. TEST/ TEST TEST TEST 5/15/25"
+    },
+    {
+     "day": "05/15/2025",
+     "text": "TEST IN TEST OF MOTION FOR TEST JUDGMENT"
+    },
+    {
+     "day": "05/14/2025",
+     "text": "TEST MOTION FOR TEST TO TEST TEST IN TEST OF MOTION FOR TEST JUDGMENT"
+    },
+    {
+     "day": "05/06/2025",
+     "text": "JUDGMENT. CASE TEST FOR TEST TEST-TEST ON 6/17/2025 AT 2:00TEST. TEST TEST TEST TEST. TEST TEST TEST TEST A TEST TEST WITH TEST TEST & THE COURT AT THE TEST TEST. CASE TEST TEST FOR TEST"
+    },
+    {
+     "day": "05/06/2025",
+     "text": "CASE TEST FOR A TEST TEST TEST ON 06/17/2025 AT 2:00 TEST (VACATED)"
+    },
+    {
+     "day": "05/06/2025",
+     "text": "TEST TEST TO TEST MOTION FOR TEST JUDGMENT FILED TEST TEST BY TEST TEST TEST"
+    },
+    {
+     "day": "04/18/2025",
+     "text": "TEST TEST TO TEST FILED TEST TEST: TEST TEST TEST TEST TEST TO 5/08/25 TO TEST TO THE TEST MOTION FOR TEST JUDGMENT"
+    },
+    {
+     "day": "04/10/2025",
+     "text": "MOTION FOR TEST JUDGMENT FILED TEST TEST BY TEST TEST TEST"
+    },
+    {
+     "day": "04/10/2025",
+     "text": "CASE TEST FOR A MOTION TEST ON 05/14/2025 (VACATED 5/06/25)"
+    },
+    {
+     "day": "03/04/2025",
+     "text": "TEST, TEST TO TEST TEST TEST, VACATED, AND TEST TEST TEST TEST. TEST/TEST TEST TEST 3/4/25"
+    },
+    {
+     "day": "03/03/2025",
+     "text": "MOTION TO TEST 2/25/25 TEST TEST TEST TO TEST DEFENDANT TO TEST FOR TEST, AS TEST BY TEST.TEST.3743.03(TEST)(1)-(2)"
+    },
+    {
+     "day": "01/31/2025",
+     "text": "CASE TEST FOR A COURT TEST TEST ON 03/07/2025 (VACATED 2/20/25)"
+    },
+    {
+     "day": "01/30/2025",
+     "text": "TEST, TEST THE MOTION TO TEST JUDGMENT. TEST/TEST TEST TEST 1/30/25"
+    },
+    {
+     "day": "01/15/2025",
+     "text": "MOTION TO TEST JUDGMENT $15.00"
+    },
+    {
+     "day": "01/15/2025",
+     "text": "MOTION TO TEST JUDGMENT FILED BY TEST TEST TEST TEST TEST"
+    },
+    {
+     "day": "01/10/2025",
+     "text": "TEST TEST TEST PER TEST TEST 1.08(TEST) $15 TEST FEE TEST FOR MOTION TO TEST JUDGMENT TEST FROM TEST TEST TEST TEST ON TEST OF TEST"
+    },
+    {
+     "day": "06/03/2024",
+     "text": "TEST TO TEST TEST TEST TEST DEFAULT JUDGMENT TEST TEST TEST OF TEST TEST TEST: TEST TEST TO TEST TEST WITH TEST OF TEST TEST"
+    },
+    {
+     "day": "05/30/2024",
+     "text": "MOTION FOR DEFAULT JUDGMENT FILED"
+    },
+    {
+     "day": "05/30/2024",
+     "text": "JUDGMENT: TEST-FOR TEST TEST TEST IN THE AMOUNT OF $5908.74. INTEREST FROM 02/27/2024 AT THE RATE OF 8.000%"
+    },
+    {
+     "day": "05/30/2024",
+     "text": "JUDGMENT: TEST-DEFAULT TEST, TEST TEST IN THE AMOUNT OF $5908.74. INTEREST FROM 02/27/2024 AT THE RATE OF 8.000% TEST/TEST TEST TEST 5/31/24 (VACATED 1/30/25)"
+    }
+   ],
+   "filed": "03/05/2024",
+   "judged": "05/22/2026",
+   "number": "CVF 2400286 Z",
+   "parties": [
+    {
+     "address": "6165 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 6E3171",
+     "outcome": "CT-FOR",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "5133 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 24BDE2",
+     "outcome": "CT-AGAINST",
+     "side": "Defendant"
+    }
+   ],
+   "rate": "7.000",
+   "satisfied": ""
+  },
+  {
+   "amount": "$5,864",
+   "cause": "CONTRACT/NOTE",
+   "claimed": "$5,864.17",
+   "docket": [
+    {
+     "day": "08/28/2024",
+     "text": "CASE SATISFIED"
+    },
+    {
+     "day": "05/09/2024",
+     "text": "JUDGMENT: TEST-FOR TEST OF TEST"
+    },
+    {
+     "day": "05/09/2024",
+     "text": "JUDGMENT: TEST-DEFAULT TEST, TEST IN THE AMOUNT OF $5,864.17 + COSTS. INTEREST FROM 02/19/2024 AT THE RATE OF 8.000%. TEST FOR DEFAULT JUDGMENT TEST/TEST TEST TEST, TEST 5/09/2024"
+    },
+    {
+     "day": "05/08/2024",
+     "text": "MOTION FOR DEFAULT JUDGMENT FILED"
+    }
+   ],
+   "filed": "03/05/2024",
+   "judged": "05/09/2024",
+   "number": "CVF 2400287 Z",
+   "parties": [
+    {
+     "address": "6165 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER DC65EA",
+     "outcome": "J-FOR",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "6652 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER AB96C6",
+     "outcome": "J-DEFAULT",
+     "side": "Defendant"
+    }
+   ],
+   "rate": "8.000",
+   "satisfied": "08/28/2024"
+  },
+  {
+   "amount": "$1,098",
+   "cause": "CONTRACT/NOTE",
+   "claimed": "$1,108.86",
+   "docket": [
+    {
+     "day": "12/15/2026",
+     "text": "CASE SATISFIED AS TO TEST, TEST. SATISFACTION OF JUDGMENT FILED BY TEST TEST"
+    },
+    {
+     "day": "04/14/2026",
+     "text": "JUDGMENT TEST $ 95.20"
+    },
+    {
+     "day": "04/08/2026",
+     "text": "JUDGMENT TEST $ 356.06"
+    },
+    {
+     "day": "03/31/2026",
+     "text": "JUDGMENT TEST $ 77.33"
+    },
+    {
+     "day": "03/31/2026",
+     "text": "JUDGMENT TEST $ 269.53"
+    },
+    {
+     "day": "03/31/2026",
+     "text": "JUDGMENT TEST $ 178.75"
+    },
+    {
+     "day": "03/24/2026",
+     "text": "JUDGMENT TEST $ 215.93"
+    },
+    {
+     "day": "09/25/2024",
+     "text": "JUDGMENT: TEST-FOR TEST TEST TEST TEST IN THE AMOUNT OF $1097.80."
+    },
+    {
+     "day": "09/25/2024",
+     "text": "JUDGMENT: TEST-DEFAULT TEST, TEST IN THE AMOUNT OF $1097.80. TEST/TEST TEST TEST 9/25/24"
+    },
+    {
+     "day": "09/24/2024",
+     "text": "MOTION FOR DEFAULT JUDGMENT FILED"
+    },
+    {
+     "day": "09/05/2024",
+     "text": "CASE TEST FOR A COURT TEST TEST ON 10/10/2024 (VACATED 9/24/24)"
+    }
+   ],
+   "filed": "03/05/2024",
+   "judged": "09/25/2024",
+   "number": "CVF 2400288",
+   "parties": [
+    {
+     "address": "4229 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER BA9823 LLC",
+     "outcome": "J-FOR",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "5711 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 75AE73",
+     "outcome": "J-DEFAULT",
+     "side": "Defendant"
+    }
+   ],
+   "rate": "",
+   "satisfied": "12/15/2026"
+  }
+ ],
+ "cases_opened": 4,
+ "day": "2024-03-05",
+ "left_out": {
+  "creditor": 0,
+  "no_judgment": 0
+ },
+ "listed": 8,
+ "total": 8
+}

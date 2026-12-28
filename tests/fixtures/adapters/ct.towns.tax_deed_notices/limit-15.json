@@ -1,0 +1,16 @@
+{
+ "rows": [
+  {
+   "due_through": "2026-10-31",
+   "municipality": "Woodlake Tax District",
+   "prop_city": "Woodbury",
+   "prop_street": "TESTOWNER 51313C",
+   "property": "TESTOWNER 6D4E95",
+   "sale_date": "2027-01-21",
+   "taxpayers": "TESTOWNER F354D9",
+   "total": "$7,353.12",
+   "volume_page": "Volume 1 Page 1"
+  }
+ ],
+ "url": "https://cttaxsales.com/wp-content/uploads/2026/11/1-Test-St-Woodbury-CT.pdf"
+}

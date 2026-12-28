@@ -190,6 +190,13 @@ bulk data or offers none.
   `effectivedate`, `name`). 287,247 rows (237,111 entities) change or correct the entity name;
   the old name is printed only on 'Entity Name Change' rows (to 2004) and in "Change of entity
   name from ..." comments. Loaded as `co.sos.name_changes` (`equity.adapters.name_changes`).
+- **`u7sb-g482` Trade Names** (Public Domain, daily, checked 2026-12-27): 291,082 rows, one per
+  registered trade name with its registrant and addresses. `entityid` is the registrant's id in
+  `co.sos.business` when it is a company there. Loaded as `co.sos.trade_names`.
+- **`mr4v-jz8u` Persons Associated with Charitable Organizations** (Public Domain, weekly, checked
+  2026-12-27): 3,487,726 rows, everyone named in every filing of 29,839 organizations. Loaded as
+  `co.sos.charity_people`: one dated role per person, role and organization, without the phone
+  column.
   robots.txt (data.colorado.gov, data.ct.gov): `User-agent: *`, Crawl-delay 1, /resource/
   and /api/views/ allowed; no rule names Claude.
 

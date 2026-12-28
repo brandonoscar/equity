@@ -72,9 +72,10 @@ Each is a `TODO(Brandon)` in the config or a source held out of the build.
   (WV: JUDGMENT, JUDGEMENT, JUDGMENT NO FEE, STATE JUDGEMENTS, JUDG/LN, ABSTRACT OF EXECUTION,
   EXECUTION, EXECUTION LIEN, IRS JUDGMNT, JUDGEMENT ORDER; Meigs OH: JUDGMENT, JUDGE ENTRY,
   JUDGE RELEASE). They load as court orders, abstracts and executions with neutral party roles;
-  no `config/judgment_filings.yaml` entry was added for OH or WV until the owner says which of
-  them is a judgment lien on real property (WV: an abstract docketed in the clerk's judgment
-  lien docket, W. Va. Code 38-3-6 and 38-3-7).
+  no `config/judgment_filings.yaml` entry was added for OH until the owner says which of them is
+  a judgment lien on real property. West Virginia: owner decision 2026-12-23, count every
+  recorded judgment, each labelled by its exact type and "unclear" where the record does not say
+  (`config/judgment_classes.yaml`).
 - **Statutory list certifications.** Douglas County KS asks the user to certify under K.S.A.
   45-220(c)(2) that name and address lists will not be used to sell or offer anything to the
   people listed. Indiana's 2026 HEA 1360 and the Indiana Rules on Access to Court Records apply to

@@ -1,0 +1,50 @@
+{
+ "rows": [
+  {
+   "borrower": "TESTOWNER 97DCF3 LLC",
+   "deficiency": "106,171.47",
+   "foreclosure_no": "0119-2026",
+   "indebtedness": "806,171.47",
+   "legal": "TESTOWNER F8E644",
+   "lender": "TESTOWNER 4C8EAD",
+   "lender_bid": "700,000.00",
+   "prop_city": "Centennial",
+   "prop_line1": "TESTOWNER 51900A",
+   "prop_state": "CO",
+   "prop_zip": "80122",
+   "property": "TESTOWNER A10CCC",
+   "sale_date": "2026-12-16"
+  },
+  {
+   "borrower": "TESTOWNER E2D8B2",
+   "deficiency": "0.00",
+   "foreclosure_no": "0135-2026",
+   "indebtedness": "361,769.52",
+   "legal": "TESTOWNER 40BF88",
+   "lender": "TESTOWNER AD1C0C LLC",
+   "lender_bid": "361,769.52",
+   "prop_city": "Centennial",
+   "prop_line1": "TESTOWNER D655A3",
+   "prop_state": "CO",
+   "prop_zip": "80015",
+   "property": "TESTOWNER 612A04",
+   "sale_date": "2026-12-16"
+  },
+  {
+   "borrower": "TESTOWNER BB7510",
+   "deficiency": "269,275.74",
+   "foreclosure_no": "0183-2026",
+   "indebtedness": "563,465.74",
+   "legal": "TESTOWNER 468C7D",
+   "lender": "TESTOWNER 1C724F LLC",
+   "lender_bid": "294,190.00",
+   "prop_city": "Aurora",
+   "prop_line1": "TESTOWNER E73CED",
+   "prop_state": "CO",
+   "prop_zip": "80012",
+   "property": "TESTOWNER 8444DE",
+   "sale_date": "2026-12-16"
+  }
+ ],
+ "url": "https://foreclosuresearch.arapahoegov.com/Foreclosure/Report_Files/12.16.26%20Amended%20Presale%20List.pdf"
+}

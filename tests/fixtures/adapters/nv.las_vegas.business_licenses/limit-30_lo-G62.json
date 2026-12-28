@@ -1,0 +1,306 @@
+{
+ "rows": [
+  {
+   "Address": null,
+   "Business_Name": "TESTOWNER A3926C LLC",
+   "License__": "G62-00002",
+   "Owner_and_Owner_Title": "TESTOWNER E14815 - Manager",
+   "Status": "Collections",
+   "Type_of_Business": "General Services (Counter / Office)",
+   "Within_City_Limits": "Inside",
+   "Zip_Code": "89145"
+  },
+  {
+   "Address": null,
+   "Business_Name": "TESTOWNER A3926C LLC",
+   "License__": "G62-00002",
+   "Owner_and_Owner_Title": "TESTOWNER 7B0798 - Manager",
+   "Status": "Collections",
+   "Type_of_Business": "General Services (Counter / Office)",
+   "Within_City_Limits": "Inside",
+   "Zip_Code": "89145"
+  },
+  {
+   "Address": "3095 TEST ST",
+   "Business_Name": "TESTOWNER 1DF4B0",
+   "License__": "G62-00003",
+   "Owner_and_Owner_Title": "TESTOWNER B6BFE2 - Managing Member",
+   "Status": "Denied",
+   "Type_of_Business": "Instruction Services",
+   "Within_City_Limits": "Inside",
+   "Zip_Code": "89102"
+  },
+  {
+   "Address": "3095 TEST ST",
+   "Business_Name": "TESTOWNER 1DF4B0",
+   "License__": "G62-00003",
+   "Owner_and_Owner_Title": "TESTOWNER EBF125 LLC - LLC",
+   "Status": "Denied",
+   "Type_of_Business": "Instruction Services",
+   "Within_City_Limits": "Inside",
+   "Zip_Code": "89102"
+  },
+  {
+   "Address": "3095 TEST ST",
+   "Business_Name": "TESTOWNER 1DF4B0",
+   "License__": "G62-00003",
+   "Owner_and_Owner_Title": "TESTOWNER 0CF38D - Managing Member",
+   "Status": "Denied",
+   "Type_of_Business": "Instruction Services",
+   "Within_City_Limits": "Inside",
+   "Zip_Code": "89102"
+  },
+  {
+   "Address": "6130 TEST ST",
+   "Business_Name": "TESTOWNER E782D9",
+   "License__": "G62-00004",
+   "Owner_and_Owner_Title": "TESTOWNER 8B8FF7 - Owner",
+   "Status": "Collections",
+   "Type_of_Business": "Real Estate Salesperson",
+   "Within_City_Limits": "Inside",
+   "Zip_Code": "89131"
+  },
+  {
+   "Address": null,
+   "Business_Name": "TESTOWNER CB5213",
+   "License__": "G62-00005",
+   "Owner_and_Owner_Title": "TESTOWNER 14C1E0 - Owner",
+   "Status": "Closed",
+   "Type_of_Business": "Professional Services",
+   "Within_City_Limits": "Inside",
+   "Zip_Code": "89117"
+  },
+  {
+   "Address": "1361 TEST ST",
+   "Business_Name": "TESTOWNER 904344",
+   "License__": "G62-00007",
+   "Owner_and_Owner_Title": "TESTOWNER 99CFDD - Owner",
+   "Status": "Closed",
+   "Type_of_Business": "Real Estate Salesperson",
+   "Within_City_Limits": "Inside",
+   "Zip_Code": "89146"
+  },
+  {
+   "Address": "4070 TEST ST",
+   "Business_Name": "TESTOWNER BDAF1E",
+   "License__": "G62-00024",
+   "Owner_and_Owner_Title": "TESTOWNER 79913A LLC - Brokerage",
+   "Status": "Closed",
+   "Type_of_Business": "Real Estate Salesperson",
+   "Within_City_Limits": "Inside",
+   "Zip_Code": "89104"
+  },
+  {
+   "Address": "4070 TEST ST",
+   "Business_Name": "TESTOWNER BDAF1E",
+   "License__": "G62-00024",
+   "Owner_and_Owner_Title": "TESTOWNER 636CEB - Owner",
+   "Status": "Closed",
+   "Type_of_Business": "Real Estate Salesperson",
+   "Within_City_Limits": "Inside",
+   "Zip_Code": "89104"
+  },
+  {
+   "Address": "559 TEST ST",
+   "Business_Name": "TESTOWNER C4F4A8 LLC",
+   "License__": "G62-00025",
+   "Owner_and_Owner_Title": "TESTOWNER 41D615 - Managing Member, Managing Member",
+   "Status": "Closed",
+   "Type_of_Business": "Real Estate Salesperson",
+   "Within_City_Limits": "Inside",
+   "Zip_Code": "89135"
+  },
+  {
+   "Address": "2708 TEST ST",
+   "Business_Name": "TESTOWNER 4B613D LLC",
+   "License__": "G62-00026",
+   "Owner_and_Owner_Title": "TESTOWNER AEA704 - Manager",
+   "Status": "Closed",
+   "Type_of_Business": "General Retail Sales",
+   "Within_City_Limits": "Inside",
+   "Zip_Code": "89110"
+  },
+  {
+   "Address": "2708 TEST ST",
+   "Business_Name": "TESTOWNER 4B613D LLC",
+   "License__": "G62-00026",
+   "Owner_and_Owner_Title": "TESTOWNER D8FD63 - Manager",
+   "Status": "Closed",
+   "Type_of_Business": "General Retail Sales",
+   "Within_City_Limits": "Inside",
+   "Zip_Code": "89110"
+  },
+  {
+   "Address": "6506 TEST ST",
+   "Business_Name": "TESTOWNER 2C8A73",
+   "License__": "G62-00027",
+   "Owner_and_Owner_Title": "TESTOWNER 5DFDF3 - Owner",
+   "Status": "Closed",
+   "Type_of_Business": "Repair and Maintenance",
+   "Within_City_Limits": "Outside",
+   "Zip_Code": "89121"
+  },
+  {
+   "Address": null,
+   "Business_Name": "TESTOWNER 17666D",
+   "License__": "G62-00028",
+   "Owner_and_Owner_Title": "TESTOWNER 11BA78 - Owner",
+   "Status": "Active",
+   "Type_of_Business": "Residential Property Maintenance",
+   "Within_City_Limits": "Inside",
+   "Zip_Code": "89145"
+  },
+  {
+   "Address": null,
+   "Business_Name": "TESTOWNER 17666D",
+   "License__": "G62-00028",
+   "Owner_and_Owner_Title": "TESTOWNER 932FDA - Owner",
+   "Status": "Active",
+   "Type_of_Business": "Residential Property Maintenance",
+   "Within_City_Limits": "Inside",
+   "Zip_Code": "89145"
+  },
+  {
+   "Address": "383 TEST ST",
+   "Business_Name": "TESTOWNER 40ABDC",
+   "License__": "G62-00029",
+   "Owner_and_Owner_Title": "TESTOWNER 7E21DD - Owner",
+   "Status": "Active",
+   "Type_of_Business": "Automotive Garage/Service Station (Minor)",
+   "Within_City_Limits": "Inside",
+   "Zip_Code": "89108"
+  },
+  {
+   "Address": "8509 TEST ST",
+   "Business_Name": "TESTOWNER C85EDA",
+   "License__": "G62-00030",
+   "Owner_and_Owner_Title": "TESTOWNER 600B81 INC - Corp",
+   "Status": "Active",
+   "Type_of_Business": "Real Estate Firm",
+   "Within_City_Limits": "Inside",
+   "Zip_Code": "89107"
+  },
+  {
+   "Address": "7176 TEST ST",
+   "Business_Name": "TESTOWNER F8EFE1",
+   "License__": "G62-00031",
+   "Owner_and_Owner_Title": "TESTOWNER 5C2C70 LLC - LLC",
+   "Status": "Closed",
+   "Type_of_Business": "Cosmetological  Establishment",
+   "Within_City_Limits": "Inside",
+   "Zip_Code": "89102"
+  },
+  {
+   "Address": "7176 TEST ST",
+   "Business_Name": "TESTOWNER F8EFE1",
+   "License__": "G62-00032",
+   "Owner_and_Owner_Title": "TESTOWNER 5C2C70 LLC - LLC",
+   "Status": "Closed",
+   "Type_of_Business": "General Retail Sales",
+   "Within_City_Limits": "Inside",
+   "Zip_Code": "89102"
+  },
+  {
+   "Address": null,
+   "Business_Name": "TESTOWNER 8BB4AE",
+   "License__": "G62-00033",
+   "Owner_and_Owner_Title": "TESTOWNER F353FA - Owner",
+   "Status": "Collections",
+   "Type_of_Business": "Residential Property Maintenance",
+   "Within_City_Limits": "Inside",
+   "Zip_Code": "89128"
+  },
+  {
+   "Address": "6490 TEST ST",
+   "Business_Name": "TESTOWNER 3C94D4",
+   "License__": "G62-00034",
+   "Owner_and_Owner_Title": "TESTOWNER 120F86 LLC - Corp",
+   "Status": "Closed",
+   "Type_of_Business": "General Retail Sales",
+   "Within_City_Limits": "Inside",
+   "Zip_Code": "89117"
+  },
+  {
+   "Address": "6490 TEST ST",
+   "Business_Name": "TESTOWNER 3C94D4",
+   "License__": "G62-00035",
+   "Owner_and_Owner_Title": "TESTOWNER 120F86 LLC - Corp",
+   "Status": "Closed",
+   "Type_of_Business": "Tobacco Dealer",
+   "Within_City_Limits": "Inside",
+   "Zip_Code": "89117"
+  },
+  {
+   "Address": "6490 TEST ST",
+   "Business_Name": "TESTOWNER 3C94D4",
+   "License__": "G62-00036",
+   "Owner_and_Owner_Title": "TESTOWNER 120F86 LLC - Corp",
+   "Status": "Closed",
+   "Type_of_Business": "Coin Amusement Machine",
+   "Within_City_Limits": "Inside",
+   "Zip_Code": "89117"
+  },
+  {
+   "Address": "6130 TEST ST",
+   "Business_Name": "TESTOWNER C8CF89",
+   "License__": "G62-00042",
+   "Owner_and_Owner_Title": "TESTOWNER 161B8B - Broker",
+   "Status": "Collections",
+   "Type_of_Business": "Real Estate Salesperson",
+   "Within_City_Limits": "Inside",
+   "Zip_Code": "89131"
+  },
+  {
+   "Address": "6130 TEST ST",
+   "Business_Name": "TESTOWNER C8CF89",
+   "License__": "G62-00042",
+   "Owner_and_Owner_Title": "TESTOWNER EDAB09 - Owner",
+   "Status": "Collections",
+   "Type_of_Business": "Real Estate Salesperson",
+   "Within_City_Limits": "Inside",
+   "Zip_Code": "89131"
+  },
+  {
+   "Address": "3380 TEST ST",
+   "Business_Name": "TESTOWNER DF9654",
+   "License__": "G62-00043",
+   "Owner_and_Owner_Title": "TESTOWNER BD58DA PC - Corp",
+   "Status": "Active",
+   "Type_of_Business": "Professional Services - Medical",
+   "Within_City_Limits": "Inside",
+   "Zip_Code": "89134"
+  },
+  {
+   "Address": "7347 TEST ST",
+   "Business_Name": "TESTOWNER DE5FC8",
+   "License__": "G62-00054",
+   "Owner_and_Owner_Title": "TESTOWNER 80F8AD INC - Corp",
+   "Status": "Closed",
+   "Type_of_Business": "Check Cashing Service Limited (not effective as of 4/29/2015)",
+   "Within_City_Limits": "Inside",
+   "Zip_Code": "89102"
+  },
+  {
+   "Address": "6180 TEST ST",
+   "Business_Name": "TESTOWNER 5A78C6",
+   "License__": "G62-00055",
+   "Owner_and_Owner_Title": "TESTOWNER 7E165C LLC - LLC",
+   "Status": "Closed",
+   "Type_of_Business": "General Retail Sales",
+   "Within_City_Limits": "Inside",
+   "Zip_Code": "89109"
+  },
+  {
+   "Address": null,
+   "Business_Name": "TESTOWNER 0F8081",
+   "License__": "G62-00056",
+   "Owner_and_Owner_Title": "TESTOWNER 7B09E7 LLC - LLC",
+   "Status": "Closed",
+   "Type_of_Business": "Food Services or Cafe",
+   "Within_City_Limits": "Outside",
+   "Zip_Code": "89149"
+  }
+ ],
+ "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Business_Licenses_OpenData/FeatureServer/0",
+ "where": "License__ >= 'G62'"
+}

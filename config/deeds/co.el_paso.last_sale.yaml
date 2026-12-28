@@ -1,0 +1,39 @@
+source_id: co.el_paso.last_sale
+state: CO
+county_fips: "08041"
+# El Paso County CO Assessor "EPC Parcel Data" (Assessor Data page; a zipped tab-delimited file
+# replaced weekly under a dated name; 278,096 parcels on 2026-12-22, 186,143 of them last sold
+# since 2016-12-11): each parcel's last sale: date, price and the assessor's sale description.
+# Earlier sales are not in it. The file names no deed type, buyer, seller or reception number,
+# so a sale is a DEED labelled 'Assessor last sale'; the current owner, mailing address and
+# values it also carries are left out. A price of 0 is how the county prints a transfer without
+# a price; one price can cover several parcels (the description says 'Multiple Properties').
+# 25 records are split by a line break inside the legal description and are not read: 13 of them
+# were sold in the window.
+# co.statewide.last_sale has no sale dates for this county. The date is the sale date, not the
+# recording date.
+api: csv
+delimiter: "\t"
+zip_member: "EPC Parcel Data.txt"
+url: https://epc-assets.elpasoco.com/wp-content/uploads/sites/4/Data/EPC-Parcel-Data-20261222.zip
+link_from:
+  page: https://assessor.elpasoco.com/assessordata/
+  pattern: '/Data/EPC-Parcel-Data-[0-9]{8}\.zip'
+skip_rows:
+  parcel: '^(?!\s*[0-9]{9,10}\s*$)'   # the tail of a record that a line break splits
+  saledate: '^\s*$|^\s*(?:0|1[0-9]{3}|200[0-9]|201[0-5])|^\s*2016(?:0|10|11|120|1210)|^\s*20(?:2[7-9]|[3-9])'   # the data window starts 2016-12-11; two dates are in the future
+date_field: saledate
+date_format: {saledate: ymd}
+uid: [parcel, saledate]
+doc_type: DEED
+doc_type_raw: Assessor last sale
+consideration: saleprice
+parties: []   # the file names the current owner, not the parties to the sale
+extra_pii: [owner1, owner2, owner3, mailadr, mailintlprobadr, location, partiallegal]   # only for recorded fixtures: none of these columns is loaded
+parcel: {kind: pin, field: parcel, county_fips: "08041"}   # = co.statewide.parcels parcel_id
+terms:
+  url: https://www.elpasoco.com/general-disclaimer/
+  summary: "El Paso County CO Assessor public download, no login, CAPTCHA or fee on the page or the file (a footer contact form on the page carries an invisible reCAPTCHA). The page gives the data 'as a public courtesy'; the General Disclaimer covers accuracy, liability and copyright and states no bar on automated access, copying or reuse. robots.txt disallows nothing; the file host answers it with a 403 (4xx: no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

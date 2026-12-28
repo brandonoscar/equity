@@ -25,6 +25,10 @@ doc_type_raw: Detroit DAH blight judgment
 amount: amt_balance_due          # still owed as of the daily extract (judgment less payments)
 satisfied_flag: payment_status
 satisfied_values: [PAID IN FULL]
+facts:
+  hearing_result: disposition       # e.g. Responsible (Fine Waived) by Determination: no fine owed
+  case_status: collection_status    # In Collections, or blank
+adapter_version: "2"   # 2: the status as facts
 parties:
   - role: debtor
     name: property_owner_name

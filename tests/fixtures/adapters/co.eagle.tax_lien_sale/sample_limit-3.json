@@ -1,0 +1,44 @@
+{
+ "rows": [
+  {
+   "accountno": "R010083",
+   "actualvalue": "1063960",
+   "legal": "TESTOWNER DD87A7",
+   "owneraddress": "4987 TEST ST",
+   "ownercitystatezip": "CASTLE ROCK, CO 80104-1511",
+   "ownername": "TESTOWNER 092B78",
+   "parcel_id": "210317216003",
+   "propertycity": "EAGLE-VAIL AREA",
+   "streetname": "TESTOWNER 3067F7",
+   "streetno": "TESTOWNER 92F9CD",
+   "totaldue": "4817.46"
+  },
+  {
+   "accountno": "R045991",
+   "actualvalue": "4247060",
+   "legal": "TESTOWNER 9C24AE",
+   "owneraddress": "248 TEST ST",
+   "ownercitystatezip": "EDWARDS, CO 81632-1777",
+   "ownername": "TESTOWNER 3C509A",
+   "parcel_id": "194331410013",
+   "propertycity": "EDWARDS AREA",
+   "streetname": "TESTOWNER 253D12",
+   "streetno": "TESTOWNER BF9809",
+   "totaldue": "20236.7"
+  },
+  {
+   "accountno": "R605748",
+   "actualvalue": "17640",
+   "legal": "TESTOWNER 7597C1",
+   "owneraddress": "1169 TEST ST",
+   "ownercitystatezip": "SALT LAKE CITY, UT 84119-3456",
+   "ownername": "TESTOWNER CA8717",
+   "parcel_id": "220520200004",
+   "propertycity": "",
+   "streetname": "",
+   "streetno": "",
+   "totaldue": "298.37"
+  }
+ ],
+ "url": "https://docs.google.com/spreadsheets/d/1dsmCFaUJXYKph8wkH8FA1BMfs0E7O1krht2zEZdioTI/export?format=xlsx"
+}
