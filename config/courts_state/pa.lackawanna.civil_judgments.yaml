@@ -1,0 +1,30 @@
+# Lackawanna County (Scranton): the Clerk of Judicial Records' judgment index, civil division,
+# on INFOCON's public inquiry. Read by src/equity/adapters/infocon_prothonotary.py.
+platform: infocon_prothonotary
+source_id: pa.lackawanna.civil_judgments
+name: Lackawanna County Clerk of Judicial Records
+county_fips: "42069"  # Lackawanna County
+base_url: https://www.lpa-homes.org/LPA_Public_Inquiries/Views/LPA_Views/
+court: lackawanna
+office: "001."  # the prothonotary on the site's list of offices
+kind: trial
+court_level: other  # Court of Common Pleas, as in the other Pennsylvania counties
+# What was entered, as the index says it: a row is a judgment when it starts with one of these.
+# Municipal liens, writs, orders and satisfactions are only counted.
+case_types: ["JUDGMENT", "ORDER/JUDGMENT", "COMMONWEALTH LIEN", "FEDERAL TAX LIEN"]
+# Case types whose judgments are counted, not kept: restitution in criminal cases, family matters.
+excluded_case_types: ["JUDGMENT RESTITUTION", "CUSTODY", "DIVORCE", "SUPPORT", "PROTECTION"]
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+index_lag_days: 7  # the index of the last days is still thin (3 rows on 2026-12-21 and 22, against 50 to 110)
+# Creditors whose judgments are counted, not kept (data minimization): child support, and costs,
+# fines and bail of criminal cases (the Commonwealth's tax liens are kept).
+excluded_creditors:
+  - '\bCHILD\s+SUPPORT|\bSUPPORT\s+ENFORCEMENT|\bDOMESTIC\s+RELATIONS\b'
+  - '\bCLERK\s+OF\s+(THE\s+)?(COURTS?|JUDICIAL)\b'
+  - '\bPROBATION\b|^COMMONWEALTH\s+OF\s+(PA|PENNSYLVANIA)$'
+terms:
+  url: https://www.lpa-homes.org/LPA_Public_Inquiries/Views/LPA_Views/LPAXX01D.aspx
+  summary: "Public inquiry of the county courthouse on INFOCON, without an account, fee or CAPTCHA. The opening message and INFOCON's FAQ do not limit automated reading, reuse or commercial use; the FAQ says cases can be printed or e-mailed one at a time and that the site makes no reports. There is no robots.txt (404)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

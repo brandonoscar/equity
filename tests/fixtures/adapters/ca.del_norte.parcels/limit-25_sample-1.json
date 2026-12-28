@@ -1,0 +1,608 @@
+{
+ "attributes": [
+  {
+   "AddressCit": "EL SEGUNDO",
+   "AddressSta": "CA",
+   "AddressStr": "7682 TEST ST",
+   "AddressZip": 90245,
+   "Asmt": "105300034000",
+   "Community": "NULL",
+   "FID": 1,
+   "IsHomeowne": "NULL",
+   "Land": 38683,
+   "Street": " ",
+   "StreetDire": "TESTOWNER 177CCE",
+   "StreetNum": " ",
+   "StreetType": " ",
+   "Structure": 0,
+   "TotalAsses": 38683,
+   "Zip": 0
+  },
+  {
+   "AddressCit": "CRESCENT CITY",
+   "AddressSta": "CA",
+   "AddressStr": "3047 TEST ST",
+   "AddressZip": 95531,
+   "Asmt": "112220001000",
+   "Community": "CRESCENT CITY",
+   "FID": 2,
+   "IsHomeowne": "Yes",
+   "Land": 107219,
+   "Street": "TESTOWNER 68E999",
+   "StreetDire": " ",
+   "StreetNum": "TESTOWNER 77775D",
+   "StreetType": "TESTOWNER 94EB50",
+   "Structure": 251966,
+   "TotalAsses": 359185,
+   "Zip": 95531
+  },
+  {
+   "AddressCit": " ",
+   "AddressSta": " ",
+   "AddressStr": " ",
+   "AddressZip": 0,
+   "Asmt": " ",
+   "Community": " ",
+   "FID": 3,
+   "IsHomeowne": " ",
+   "Land": 0,
+   "Street": " ",
+   "StreetDire": " ",
+   "StreetNum": " ",
+   "StreetType": " ",
+   "Structure": 0,
+   "TotalAsses": 0,
+   "Zip": 0
+  },
+  {
+   "AddressCit": "CRESCENT CITY",
+   "AddressSta": "CA",
+   "AddressStr": "925 TEST ST",
+   "AddressZip": 95531,
+   "Asmt": "105300035000",
+   "Community": "CRESCENT CITY",
+   "FID": 4,
+   "IsHomeowne": "Yes",
+   "Land": 34133,
+   "Street": "TESTOWNER 100BB9",
+   "StreetDire": " ",
+   "StreetNum": "TESTOWNER 4A2E0B",
+   "StreetType": "TESTOWNER 425D07",
+   "Structure": 250989,
+   "TotalAsses": 285122,
+   "Zip": 95531
+  },
+  {
+   "AddressCit": " ",
+   "AddressSta": " ",
+   "AddressStr": " ",
+   "AddressZip": 0,
+   "Asmt": " ",
+   "Community": " ",
+   "FID": 5,
+   "IsHomeowne": " ",
+   "Land": 0,
+   "Street": " ",
+   "StreetDire": " ",
+   "StreetNum": " ",
+   "StreetType": " ",
+   "Structure": 0,
+   "TotalAsses": 0,
+   "Zip": 0
+  },
+  {
+   "AddressCit": "CRESCENT CITY",
+   "AddressSta": "CA",
+   "AddressStr": "2405 TEST ST",
+   "AddressZip": 95531,
+   "Asmt": "105300036000",
+   "Community": "CRESCENT CITY",
+   "FID": 6,
+   "IsHomeowne": "NULL",
+   "Land": 127500,
+   "Street": "TESTOWNER 100BB9",
+   "StreetDire": " ",
+   "StreetNum": "TESTOWNER 5722AE",
+   "StreetType": "TESTOWNER 425D07",
+   "Structure": 411060,
+   "TotalAsses": 538560,
+   "Zip": 95531
+  },
+  {
+   "AddressCit": " ",
+   "AddressSta": " ",
+   "AddressStr": " ",
+   "AddressZip": 0,
+   "Asmt": " ",
+   "Community": " ",
+   "FID": 7,
+   "IsHomeowne": " ",
+   "Land": 0,
+   "Street": " ",
+   "StreetDire": " ",
+   "StreetNum": " ",
+   "StreetType": " ",
+   "Structure": 0,
+   "TotalAsses": 0,
+   "Zip": 0
+  },
+  {
+   "AddressCit": "CRESCENT CITY",
+   "AddressSta": "CA",
+   "AddressStr": "8848 TEST ST",
+   "AddressZip": 95531,
+   "Asmt": "105300030000",
+   "Community": "CRESCENT CITY",
+   "FID": 8,
+   "IsHomeowne": "Yes",
+   "Land": 46204,
+   "Street": "TESTOWNER 82F599",
+   "StreetDire": " ",
+   "StreetNum": "TESTOWNER 3C6192",
+   "StreetType": "TESTOWNER 425D07",
+   "Structure": 401549,
+   "TotalAsses": 447753,
+   "Zip": 95531
+  },
+  {
+   "AddressCit": "CRESCENT CITY",
+   "AddressSta": "CA",
+   "AddressStr": "2852 TEST ST",
+   "AddressZip": 95531,
+   "Asmt": "105300028000",
+   "Community": "CRESCENT CITY",
+   "FID": 9,
+   "IsHomeowne": "Yes",
+   "Land": 155000,
+   "Street": "TESTOWNER 82F599",
+   "StreetDire": " ",
+   "StreetNum": "TESTOWNER 764323",
+   "StreetType": "TESTOWNER 425D07",
+   "Structure": 440000,
+   "TotalAsses": 595000,
+   "Zip": 95531
+  },
+  {
+   "AddressCit": "MORONGO VALLEY",
+   "AddressSta": "CA",
+   "AddressStr": "1052 TEST ST",
+   "AddressZip": 92256,
+   "Asmt": "105300037000",
+   "Community": "NULL",
+   "FID": 10,
+   "IsHomeowne": "NULL",
+   "Land": 74366,
+   "Street": " ",
+   "StreetDire": "TESTOWNER 177CCE",
+   "StreetNum": " ",
+   "StreetType": " ",
+   "Structure": 0,
+   "TotalAsses": 74366,
+   "Zip": 0
+  },
+  {
+   "AddressCit": "SACRAMENTO",
+   "AddressSta": "CA",
+   "AddressStr": "6712 TEST ST",
+   "AddressZip": 95814,
+   "Asmt": "108061010000",
+   "Community": "CRESCENT CITY",
+   "FID": 11,
+   "IsHomeowne": "NULL",
+   "Land": 0,
+   "Street": "TESTOWNER F40E85",
+   "StreetDire": " ",
+   "StreetNum": "TESTOWNER 17C17B",
+   "StreetType": "TESTOWNER 94EB50",
+   "Structure": 0,
+   "TotalAsses": 0,
+   "Zip": 95531
+  },
+  {
+   "AddressCit": "CRESCENT CITY",
+   "AddressSta": "CA",
+   "AddressStr": "612 TEST ST",
+   "AddressZip": 95531,
+   "Asmt": "105300027000",
+   "Community": "NULL",
+   "FID": 12,
+   "IsHomeowne": "NULL",
+   "Land": 68340,
+   "Street": " ",
+   "StreetDire": "TESTOWNER 177CCE",
+   "StreetNum": " ",
+   "StreetType": " ",
+   "Structure": 0,
+   "TotalAsses": 68340,
+   "Zip": 0
+  },
+  {
+   "AddressCit": "CRESCENT CITY",
+   "AddressSta": "CA",
+   "AddressStr": "8014 TEST ST",
+   "AddressZip": 95531,
+   "Asmt": "112221004000",
+   "Community": "NULL",
+   "FID": 13,
+   "IsHomeowne": "NULL",
+   "Land": 45046,
+   "Street": " ",
+   "StreetDire": "TESTOWNER 177CCE",
+   "StreetNum": " ",
+   "StreetType": " ",
+   "Structure": 0,
+   "TotalAsses": 45046,
+   "Zip": 0
+  },
+  {
+   "AddressCit": "CRESCENT CITY",
+   "AddressSta": "CA",
+   "AddressStr": "3136 TEST ST",
+   "AddressZip": 95531,
+   "Asmt": "105300001000",
+   "Community": "CRESCENT CITY",
+   "FID": 14,
+   "IsHomeowne": "Yes",
+   "Land": 94817,
+   "Street": "TESTOWNER 100BB9",
+   "StreetDire": " ",
+   "StreetNum": "TESTOWNER 05CD2B",
+   "StreetType": "TESTOWNER 425D07",
+   "Structure": 267722,
+   "TotalAsses": 362539,
+   "Zip": 95531
+  },
+  {
+   "AddressCit": "CRESCENT CITY",
+   "AddressSta": "CA",
+   "AddressStr": "8071 TEST ST",
+   "AddressZip": 95531,
+   "Asmt": "105300025000",
+   "Community": "CRESCENT CITY",
+   "FID": 15,
+   "IsHomeowne": "Yes",
+   "Land": 84000,
+   "Street": "TESTOWNER 82F599",
+   "StreetDire": " ",
+   "StreetNum": "TESTOWNER 2EC618",
+   "StreetType": "TESTOWNER 425D07",
+   "Structure": 400000,
+   "TotalAsses": 484000,
+   "Zip": 95531
+  },
+  {
+   "AddressCit": "PACIFIC PALISADES",
+   "AddressSta": "CA",
+   "AddressStr": "2520 TEST ST",
+   "AddressZip": 90272,
+   "Asmt": "105300024000",
+   "Community": "NULL",
+   "FID": 16,
+   "IsHomeowne": "NULL",
+   "Land": 84000,
+   "Street": " ",
+   "StreetDire": "TESTOWNER 177CCE",
+   "StreetNum": " ",
+   "StreetType": " ",
+   "Structure": 0,
+   "TotalAsses": 84000,
+   "Zip": 0
+  },
+  {
+   "AddressCit": "CRESCENT CITY",
+   "AddressSta": "CA",
+   "AddressStr": "8334 TEST ST",
+   "AddressZip": 95531,
+   "Asmt": "106070029000",
+   "Community": "CRESCENT CITY",
+   "FID": 17,
+   "IsHomeowne": "Yes",
+   "Land": 53436,
+   "Street": "TESTOWNER CF7D36",
+   "StreetDire": " ",
+   "StreetNum": "TESTOWNER E2655F",
+   "StreetType": "TESTOWNER 94EB50",
+   "Structure": 47891,
+   "TotalAsses": 101327,
+   "Zip": 95531
+  },
+  {
+   "AddressCit": "CRESCENT CITY",
+   "AddressSta": "CA",
+   "AddressStr": "961 TEST ST",
+   "AddressZip": 95531,
+   "Asmt": "105300023000",
+   "Community": "CRESCENT CITY",
+   "FID": 18,
+   "IsHomeowne": "NULL",
+   "Land": 32808,
+   "Street": "TESTOWNER 82F599",
+   "StreetDire": " ",
+   "StreetNum": "TESTOWNER BBEB5F",
+   "StreetType": "TESTOWNER 425D07",
+   "Structure": 0,
+   "TotalAsses": 32808,
+   "Zip": 95531
+  },
+  {
+   "AddressCit": "SMITH RIVER",
+   "AddressSta": "CA",
+   "AddressStr": "4669 TEST ST",
+   "AddressZip": 95567,
+   "Asmt": "105060036000",
+   "Community": "SMITH RIVER",
+   "FID": 19,
+   "IsHomeowne": "Yes",
+   "Land": 89348,
+   "Street": "TESTOWNER 4414AE",
+   "StreetDire": " ",
+   "StreetNum": "TESTOWNER B851CD",
+   "StreetType": "TESTOWNER 425D07",
+   "Structure": 57813,
+   "TotalAsses": 147161,
+   "Zip": 95567
+  },
+  {
+   "AddressCit": "SMITH RIVER",
+   "AddressSta": "CA",
+   "AddressStr": "4753 TEST ST",
+   "AddressZip": 95567,
+   "Asmt": "105060037000",
+   "Community": "SMITH RIVER",
+   "FID": 20,
+   "IsHomeowne": "Yes",
+   "Land": 86700,
+   "Street": "TESTOWNER 4414AE",
+   "StreetDire": " ",
+   "StreetNum": "TESTOWNER 4C573C",
+   "StreetType": "TESTOWNER 425D07",
+   "Structure": 17340,
+   "TotalAsses": 104040,
+   "Zip": 95567
+  },
+  {
+   "AddressCit": "EUGENE",
+   "AddressSta": "OR",
+   "AddressStr": "6998 TEST ST",
+   "AddressZip": 97404,
+   "Asmt": "105060009000",
+   "Community": "SMITH RIVER",
+   "FID": 21,
+   "IsHomeowne": "NULL",
+   "Land": 242165,
+   "Street": "TESTOWNER 4414AE",
+   "StreetDire": " ",
+   "StreetNum": "TESTOWNER DAE53D",
+   "StreetType": "TESTOWNER 425D07",
+   "Structure": 49071,
+   "TotalAsses": 291236,
+   "Zip": 95567
+  },
+  {
+   "AddressCit": "CRESCENT CITY",
+   "AddressSta": "CA",
+   "AddressStr": "1567 TEST ST",
+   "AddressZip": 95531,
+   "Asmt": "105020055000",
+   "Community": "CRESCENT CITY",
+   "FID": 22,
+   "IsHomeowne": "Yes",
+   "Land": 103204,
+   "Street": "TESTOWNER 2F593C",
+   "StreetDire": " ",
+   "StreetNum": "TESTOWNER 508C21",
+   "StreetType": "TESTOWNER E74FE5",
+   "Structure": 420050,
+   "TotalAsses": 523254,
+   "Zip": 95531
+  },
+  {
+   "AddressCit": "SMITH RIVER",
+   "AddressSta": "CA",
+   "AddressStr": "5606 TEST ST",
+   "AddressZip": 95567,
+   "Asmt": "105042008000",
+   "Community": "NULL",
+   "FID": 23,
+   "IsHomeowne": "NULL",
+   "Land": 46778,
+   "Street": " ",
+   "StreetDire": "TESTOWNER 177CCE",
+   "StreetNum": " ",
+   "StreetType": " ",
+   "Structure": 0,
+   "TotalAsses": 46778,
+   "Zip": 0
+  },
+  {
+   "AddressCit": "FREMONT",
+   "AddressSta": "CA",
+   "AddressStr": "7217 TEST ST",
+   "AddressZip": 94538,
+   "Asmt": "105042077000",
+   "Community": "NULL",
+   "FID": 24,
+   "IsHomeowne": "NULL",
+   "Land": 12871,
+   "Street": " ",
+   "StreetDire": "TESTOWNER 177CCE",
+   "StreetNum": " ",
+   "StreetType": " ",
+   "Structure": 0,
+   "TotalAsses": 12871,
+   "Zip": 0
+  },
+  {
+   "AddressCit": "EUREKA",
+   "AddressSta": "CA",
+   "AddressStr": "6644 TEST ST",
+   "AddressZip": 95502,
+   "Asmt": "105042078000",
+   "Community": "NULL",
+   "FID": 25,
+   "IsHomeowne": "NULL",
+   "Land": 0,
+   "Street": " ",
+   "StreetDire": "TESTOWNER 177CCE",
+   "StreetNum": " ",
+   "StreetType": " ",
+   "Structure": 0,
+   "TotalAsses": 0,
+   "Zip": 0
+  }
+ ],
+ "layer": "https://services3.arcgis.com/IkUDY1vRIUWiVvcz/arcgis/rest/services/Parcels_20240628/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -124.1339475,
+    41.8693903
+   ]
+  },
+  {
+   "centroid": [
+    -124.1629319,
+    41.763008
+   ]
+  },
+  {
+   "centroid": [
+    -124.2051995,
+    41.8538801
+   ]
+  },
+  {
+   "centroid": [
+    -124.1345473,
+    41.8696555
+   ]
+  },
+  {
+   "centroid": [
+    -124.1520085,
+    41.7512414
+   ]
+  },
+  {
+   "centroid": [
+    -124.1350423,
+    41.8698713
+   ]
+  },
+  {
+   "centroid": [
+    -124.2065315,
+    41.9950439
+   ]
+  },
+  {
+   "centroid": [
+    -124.1353894,
+    41.8705173
+   ]
+  },
+  {
+   "centroid": [
+    -124.1296021,
+    41.8679989
+   ]
+  },
+  {
+   "centroid": [
+    -124.1299944,
+    41.8675642
+   ]
+  },
+  {
+   "centroid": [
+    -124.2076103,
+    41.8557918
+   ]
+  },
+  {
+   "centroid": [
+    -124.1298621,
+    41.8681766
+   ]
+  },
+  {
+   "centroid": [
+    -124.1627829,
+    41.7625295
+   ]
+  },
+  {
+   "centroid": [
+    -124.1361578,
+    41.8700883
+   ]
+  },
+  {
+   "centroid": [
+    -124.1304236,
+    41.8685241
+   ]
+  },
+  {
+   "centroid": [
+    -124.1307107,
+    41.868693
+   ]
+  },
+  {
+   "centroid": [
+    -124.1586377,
+    41.8245208
+   ]
+  },
+  {
+   "centroid": [
+    -124.1310012,
+    41.8688661
+   ]
+  },
+  {
+   "centroid": [
+    -124.1336502,
+    41.8916209
+   ]
+  },
+  {
+   "centroid": [
+    -124.1337776,
+    41.8911408
+   ]
+  },
+  {
+   "centroid": [
+    -124.1351954,
+    41.8897456
+   ]
+  },
+  {
+   "centroid": [
+    -124.1263625,
+    41.8766614
+   ]
+  },
+  {
+   "centroid": [
+    -124.1200009,
+    41.8679378
+   ]
+  },
+  {
+   "centroid": [
+    -124.123827,
+    41.8718133
+   ]
+  },
+  {
+   "centroid": [
+    -124.1230937,
+    41.870523
+   ]
+  }
+ ],
+ "where": "1=1"
+}

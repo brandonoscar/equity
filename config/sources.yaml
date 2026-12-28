@@ -61,20 +61,127 @@ ky.fayette.recorder_index:
 in.hamilton.judgment_dockets:
   min_interval_s: 2.0
   poll_days: 35
+# Pennsylvania sheriffs' sale listings on CountySuite Sheriff: one GET per sale date, on the same
+# hosts as the prothonotaries below. The pages state no rate.
+pa.adams.sheriff_sales:
+  min_interval_s: 4.0
+pa.bradford.sheriff_sales:
+  min_interval_s: 4.0
+pa.butler.sheriff_sales:
+  min_interval_s: 4.0
+pa.greene.sheriff_sales:
+  min_interval_s: 4.0
+pa.luzerne.sheriff_sale_listings:
+  min_interval_s: 4.0
+pa.lycoming.sheriff_sales:
+  min_interval_s: 4.0
+pa.susquehanna.sheriff_sales:
+  min_interval_s: 4.0
 # Pennsylvania prothonotaries on CountySuite (src/equity/adapters/countysuite.py; categories and
 # terms in config/courts_state/pa.<county>.civil_judgments.yaml): one search POST per day of cases
 # opened (more for a day at the 2,000-case search cap: one per case-number prefix), plus one GET
 # per judgment whose date is not the case's own. The portals state no rate.
 pa.butler.civil_judgments:
   min_interval_s: 4.0
+pa.centre.civil_judgments:
+  min_interval_s: 4.0
 pa.dauphin.civil_judgments:
   min_interval_s: 4.0
 pa.greene.civil_judgments:
   min_interval_s: 4.0
+pa.indiana.civil_judgments:
+  min_interval_s: 4.0
 pa.lancaster.civil_judgments:
   min_interval_s: 4.0
+pa.lebanon.civil_judgments:
+  min_interval_s: 4.0
+# Its server dropped connections three times in 170 searches 4 s apart (2026-12-23).
+pa.lycoming.civil_judgments:
+  min_interval_s: 8.0
 pa.york.civil_judgments:
   min_interval_s: 4.0
+# Ohio courts on Benchmark (src/equity/adapters/benchmark_courts.py): two requests per filing day,
+# then up to two per case. The sites state no rate.
+oh.columbiana.judgment_liens:
+  min_interval_s: 2.5
+oh.columbiana.municipal_civil_judgments:
+  min_interval_s: 2.5
+oh.warren.county_civil_judgments:
+  min_interval_s: 2.5
+oh.warren.judgment_liens:
+  min_interval_s: 2.5
+oh.wayne.judgment_liens:
+  min_interval_s: 2.5
+oh.wayne.municipal_civil_judgments:
+  min_interval_s: 2.5
+# More Ohio courts on CaseLook (src/equity/adapters/caselook_courts.py): one search per filing day,
+# then one or two pages per case. The sites state no rate.
+oh.cambridge.municipal_civil_judgments:
+  min_interval_s: 2.5
+oh.coshocton.municipal_civil_judgments:
+  min_interval_s: 2.5
+oh.gallipolis.municipal_civil_judgments:
+  min_interval_s: 2.5
+oh.auglaize.municipal_civil_judgments:
+  min_interval_s: 2.5
+oh.butler_area1.county_civil_judgments:
+  min_interval_s: 2.5
+oh.butler_area2.county_civil_judgments:
+  min_interval_s: 2.5
+oh.butler_area3.county_civil_judgments:
+  min_interval_s: 2.5
+oh.hillsboro.municipal_civil_judgments:
+  min_interval_s: 2.5
+oh.portsmouth.municipal_civil_judgments:
+  min_interval_s: 2.5
+oh.south_euclid.municipal_civil_judgments:
+  min_interval_s: 2.5
+oh.lebanon.municipal_civil_judgments:
+  min_interval_s: 2.5
+oh.noble.county_civil_judgments:
+  min_interval_s: 2.5
+oh.perrysburg.municipal_civil_judgments:
+  min_interval_s: 2.5
+oh.rocky_river.municipal_civil_judgments:
+  min_interval_s: 2.5
+oh.sandusky.county_civil_judgments:
+  min_interval_s: 2.5
+oh.sandusky.judgment_liens:
+  min_interval_s: 2.5
+# Westchester County NY Clerk, judgments docketed (src/equity/adapters/ny/westchester_judgments.py):
+# one search per file date, then one request per judgment. The site states no rate.
+ny.westchester.civil_judgments:
+  min_interval_s: 2.5
+# The same site's land records (ny/westchester_land.py): one to six searches per recording day.
+ny.westchester.clerk_index:
+  min_interval_s: 3
+# The same site's notices of pendency (ny/westchester_pendency.py): one search per week of filings.
+ny.westchester.notices_of_pendency:
+  min_interval_s: 4
+# Court judgments on county-hosted Odyssey Public Access portals (src/equity/adapters/
+# odyssey_public_access.py; terms in config/courts_state/<source_id>.yaml): one search per filing
+# day, then one page per case of a kept type. The portals state no rate.
+tx.denton.county_civil_judgments:
+  min_interval_s: 2.0
+tx.denton.jp_civil_judgments:
+  min_interval_s: 2.0
+tx.montgomery.district_civil_judgments:
+  min_interval_s: 2.0
+tx.travis.jp_civil_judgments:
+  min_interval_s: 2.0
+tx.wise.civil_judgments:
+  min_interval_s: 2.0
+# Texas clerks' monthly court activity reports (src/equity/adapters/tx/oca_reports.py): one PDF of
+# up to 16 MB a month. No rate is stated.
+tx.angelina.district_civil_judgments:
+  min_interval_s: 3.0
+tx.calhoun.district_civil_judgments:
+  min_interval_s: 3.0
+tx.dallas.county_civil_judgments:
+  min_interval_s: 3.0
+  poll_days: 35
+tx.tarrant.county_civil_judgments:
+  min_interval_s: 3.0
 # Northampton County (PA) on CountySuite's older search page (src/equity/adapters/
 # countysuite_listing.py): one search per block of 1,000 case numbers (5 to 25 seconds each to
 # answer); a case with several amounts, and every lawsuit, is then opened. No rate is stated.
@@ -93,6 +200,8 @@ oh.allen.judgment_liens:
   min_interval_s: 3.0
 oh.auglaize.judgment_liens:
   min_interval_s: 3.0
+oh.hancock.judgment_liens:
+  min_interval_s: 3.0
 oh.meigs.judgment_liens:
   min_interval_s: 3.0
 oh.washington.judgment_liens:
@@ -108,6 +217,10 @@ pa.bradford.civil_judgments:
   min_interval_s: 3.0
 pa.cumberland.civil_judgments:
   min_interval_s: 3.0
+# Pennsylvania prothonotary on INFOCON (src/equity/adapters/infocon_prothonotary.py): one request
+# per nine index rows plus one per case with a judgment. No rate is stated.
+pa.lackawanna.civil_judgments:
+  min_interval_s: 2.5
 # Pennsylvania legal journals on palegalads.org (src/equity/adapters/pa/legal_journal.py): an
 # issue is two requests, the PDF about 0.6 MB. No rate is stated.
 pa.montgomery.civil_judgments:
@@ -118,6 +231,10 @@ pa.wayne.civil_judgments:
   min_interval_s: 1.5
 pa.wayne.journal_deeds:
   min_interval_s: 1.5
+# Nashville (Davidson County TN) Circuit Court Clerk CaseSearch (src/equity/adapters/tn/
+# davidson_circuit.py): one search per two weeks filed plus two requests per case. No rate is stated.
+tn.davidson.circuit_judgments:
+  min_interval_s: 2.0
 # Alaska Court System "General Civil Cases Filed" PDF (src/equity/adapters/ak/
 # courts_civil_filed.py): one small file, polled once a day (config/refresh.yaml, append).
 ak.courts.general_civil_filed:
@@ -396,6 +513,9 @@ sc.marlboro.recorder_index:
 nv.esmeralda.recorder_index:
   min_interval_s: 3.0
 
+nv.humboldt.recorder_index:
+  min_interval_s: 2.5
+
 or.benton.recorder_index:
   min_interval_s: 3.0
 
@@ -546,6 +666,14 @@ nc.surry.recorder_index:
 # month (more when a month is over the site's maximum): one every 3 s.
 mn.statewide.ecrv:
   min_interval_s: 3.0
+
+# DTS PAXWorld recorder indexes (src/equity/adapters/dts_paxworld.py; DE, PA): one request a day.
+
+de.newcastle.recorder_index:
+  min_interval_s: 3.0
+
+pa.butler.recorder_index:
+  min_interval_s: 3.0
 # Dimensional Concepts county clerk index (src/equity/adapters/cogov_index.py; OK): 4 requests a
 # day, one of them the whole day's documents.
 
@@ -559,10 +687,26 @@ ok.canadian.recorder_index:
 tx.fayette.recorder_index:
   min_interval_s: 5.0
 
+# Tyler EagleWeb result lists (src/equity/adapters/eagleweb_list.py; Lubbock and Tom Green TX):
+# two to six requests a recording day.
+tx.lubbock.recorder_index:
+  min_interval_s: 2.5
+
+ok.county_treasurers.resale_excess:
+  min_interval_s: 2.5
+
+ok.county_treasurers.tax_resale:
+  min_interval_s: 2.5
+
+tx.tom_green.recorder_index:
+  min_interval_s: 2.5
+
 # Computer Arts Recorded Documents (src/equity/adapters/computer_arts.py; ID): one search and
 # one detail page per document a day, on a small county server: one request every 3 seconds.
 id.washington.recorder_index:
   min_interval_s: 3.0
+id.payette.recorder_index:
+  min_interval_s: 2.2
 
 # BIS name-pick register of deeds search (src/equity/adapters/bis_namepick.py; Forsyth NC): three
 # requests a day, the last about 1 MB; one request every 3 seconds.
@@ -593,6 +737,32 @@ tn.shelby.recorder_index:
 ma.bristol_north.recorder_liens:
   min_interval_s: 2.0
 
+# BIS The Lookup, Kentucky layout (Henderson KY): one request a day after the menu.
+ky.henderson.recorder_index:
+  min_interval_s: 2.0
+
+# DTS PAXWorld recorder indexes (src/equity/adapters/dts_paxworld.py; OH): one request a day.
+
+oh.adams.recorder_index:
+  min_interval_s: 3.0
+
+oh.delaware.recorder_index:
+  min_interval_s: 3.0
+
+oh.lucas.recorder_index:
+  min_interval_s: 3.0
+
+oh.trumbull.recorder_index:
+  min_interval_s: 3.0
+
+oh.union.recorder_index:
+  min_interval_s: 3.0
+
+# Tyler EagleWeb with liber and page rows (src/equity/adapters/eagleweb_liber.py; Muskegon MI):
+# one request per 100 documents a day (held out: its document pages answered with a reCAPTCHA on 2026-12-23).
+mi.muskegon.recorder_index:
+  min_interval_s: 2.0
+
 # Burlington County NJ Clerk PRESS (src/equity/adapters/burlington_press.py): a month is one
 # form GET and one search POST per document type (211), plus 100-row pages; the site notes a
 # limited number of concurrent connections, so one connection and one request every 3
@@ -600,10 +770,26 @@ ma.bristol_north.recorder_liens:
 nj.burlington.recorder_index:
   min_interval_s: 3.0
 
+# Monmouth County NJ Clerk OPRS (the same PRESS software and adapter): a month is one form GET
+# and one search POST per document type (65), plus 100-row pages; one connection.
+nj.monmouth.recorder_index:
+  min_interval_s: 2.2
+
+# Volusia County FL Clerk Official Records (src/equity/adapters/fl/volusia_or.py): a month of
+# judgments is about 15 search pages of up to 500 party rows (1 MB each); one connection and
+# one request every 3 seconds.
+fl.volusia.recorder_index:
+  min_interval_s: 3.0
+
 # Dutchess County NY Clerk Document Search (src/equity/adapters/dutchess_clerk.py): a day is
 # about 5 GET result pages of 100 party rows; one request every 2 seconds.
 ny.dutchess.clerk_index:
   min_interval_s: 2.0
+
+# Susquehanna County PA legal journal (src/equity/adapters/pa/susquehanna_journal.py): one PDF
+# per weekly issue from the county's site; one request every 2.5 seconds.
+pa.susquehanna.journal_deeds:
+  min_interval_s: 2.5
 
 # Dougherty County GA superior court clerk (src/equity/adapters/tyler_research.py): one JSON
 # post per document type and quarter.
@@ -712,6 +898,8 @@ nh.merrimack.recorder_index:
 
 nv.churchill.recorder_index:
   min_interval_s: 3.0
+nv.clark.justice_civil_judgments:
+  min_interval_s: 2.0
 
 nv.elko.recorder_index:
   min_interval_s: 3.0
@@ -829,4 +1017,183 @@ wv.wirt.recorder_index:
   min_interval_s: 2.5
 
 wv.wood.recorder_index:
+  min_interval_s: 2.5
+
+ak.kodiak_island.delinquent_property_tax:
+  min_interval_s: 10.0
+
+id.valley.pending_tax_deeds:
+  min_interval_s: 2.5
+
+ak.juneau.delinquent_property_tax:
+  min_interval_s: 2.5
+
+ak.juneau.delinquent_mobile_home_tax:
+  min_interval_s: 2.5
+
+ak.juneau.delinquent_business_property_tax:
+  min_interval_s: 2.5
+
+mt.yellowstone.delinquent_taxes:
+  min_interval_s: 10.0
+
+id.kootenai.surplus_funds:
+  min_interval_s: 10.0
+
+mt.yellowstone.sheriff_sales:
+  min_interval_s: 10.0
+
+id.shoshone.excess_funds:
+  min_interval_s: 2.5
+
+ak.ketchikan_gateway.delinquent_sales_tax:
+  min_interval_s: 10.0
+
+ak.juneau.delinquent_sales_tax:
+  min_interval_s: 2.5
+
+or.tillamook.tax_foreclosures:
+  min_interval_s: 10.0
+
+# Tyler EagleWeb with amounts in the result list (src/equity/adapters/eagleweb_filing.py; NE): one
+# request to search a day plus one per further 100 documents; one request every 2.5 seconds.
+ne.lancaster.recorder_index:
+  min_interval_s: 2.5
+
+# Tyler EagleWeb recorders read as a public guest (src/equity/adapters/eagleweb.py; UT): four
+# requests to open a day, then one per document.
+ut.juab.recorder_index:
+  min_interval_s: 2.5
+ut.sanpete.recorder_index:
+  min_interval_s: 2.5
+
+# Colorado public trustee foreclosure reports (config/liens; small county hosts): 2.5 seconds.
+co.arapahoe.foreclosure_notices:
+  min_interval_s: 2.5
+
+co.arapahoe.foreclosure_sales:
+  min_interval_s: 2.5
+
+co.jefferson.foreclosure_notices:
+  min_interval_s: 2.5
+
+# County delinquent tax lists (one PDF each) and the state parcel layer their accounts are looked up in.
+co.grand.tax_lien_sale:
+  min_interval_s: 2.5
+
+co.routt.tax_lien_sale:
+  min_interval_s: 2.5
+
+ut.utah.delinquent_taxes:
+  min_interval_s: 2.5
+
+co.boulder.tax_lien_sale:
+  min_interval_s: 2.5
+
+co.jefferson.tax_lien_sale:
+  min_interval_s: 2.5
+
+ut.emery.delinquent_taxes:
+  min_interval_s: 2.5
+
+ut.beaver.delinquent_taxes:
+  min_interval_s: 2.5
+
+ut.millard.delinquent_taxes:
+  min_interval_s: 2.5
+
+az.mohave.tax_deed_auction:
+  min_interval_s: 2.5
+
+co.adams.tax_lien_sale:
+  min_interval_s: 10.0   # robots.txt Crawl-delay
+
+co.alamosa.county_held_tax_liens:
+  min_interval_s: 2.5
+
+co.arapahoe.county_held_tax_liens:
+  min_interval_s: 2.5
+
+co.arapahoe.tax_lien_sale:
+  min_interval_s: 2.5
+
+co.baca.tax_lien_sale:
+  min_interval_s: 2.5
+
+co.prowers.tax_lien_sale:
+  min_interval_s: 2.5
+
+co.archuleta.tax_lien_sale:
+  min_interval_s: 30.0   # robots.txt Crawl-delay
+
+co.clear_creek.county_held_tax_liens:
+  min_interval_s: 2.5
+
+co.clear_creek.foreclosure_notices:
+  min_interval_s: 2.5
+
+co.clear_creek.tax_lien_sale:
+  min_interval_s: 2.5
+
+co.eagle.tax_lien_sale:
+  min_interval_s: 2.5
+
+co.delta.valuation_sales:
+  min_interval_s: 2.5
+
+co.el_paso.county_held_tax_liens:
+  min_interval_s: 2.5
+
+co.el_paso.tax_lien_sale:
+  min_interval_s: 2.5
+
+co.el_paso.last_sale:
+  min_interval_s: 2.5
+
+co.el_paso.recent_sales:
+  min_interval_s: 2.5
+
+co.el_paso.valuation_sales:
+  min_interval_s: 2.5
+
+co.gunnison.property_sales:
+  min_interval_s: 2.5
+
+co.boulder.recent_sales:
+  min_interval_s: 2.5
+
+co.mesa.last_sale:
+  min_interval_s: 2.5
+
+co.teller.property_sales:
+  min_interval_s: 2.5
+
+co.douglas.tax_liens:
+  min_interval_s: 2.5
+
+az.greenlee.tax_lien_sale:
+  min_interval_s: 2.5
+
+ut.tooele.delinquent_taxes:
+  min_interval_s: 2.5
+
+ut.box_elder.delinquent_taxes:
+  min_interval_s: 2.5
+
+ut.summit.delinquent_taxes:
+  min_interval_s: 2.5
+
+ut.uintah.delinquent_taxes:
+  min_interval_s: 10.0
+
+az.mohave.affidavit_sales:
+  min_interval_s: 2.5
+
+co.el_paso.parcels:
+  min_interval_s: 2.5
+
+co.gunnison.tax_lien_sale:
+  min_interval_s: 2.5
+
+co.park.county_held_tax_liens:
   min_interval_s: 2.5

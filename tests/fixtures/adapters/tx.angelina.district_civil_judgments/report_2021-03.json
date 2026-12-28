@@ -1,0 +1,88 @@
+{
+ "reports": [
+  {
+   "judgments": [
+    {
+     "date": "03/09/2021",
+     "kind": "Contract: Consumer/Commercial/Debt",
+     "number": "TEST-0001-02",
+     "section": "DEFAULT JUDGMENTS",
+     "style": [
+      "TESTOWNER 4B2F7F",
+      "vs.",
+      "TESTOWNER 436C2F"
+     ]
+    },
+    {
+     "date": "03/03/2021",
+     "kind": "Contract: Other Contract",
+     "number": "TEST-0002-09",
+     "section": "DEFAULT JUDGMENTS",
+     "style": [
+      "TESTOWNER 5E3F8D",
+      "vs.",
+      "TESTOWNER E86B37; TESTOWNER 583F32"
+     ]
+    },
+    {
+     "date": "03/22/2021",
+     "kind": "Contract: Other Contract",
+     "number": "TEST-0003-09",
+     "section": "DEFAULT JUDGMENTS",
+     "style": [
+      "TESTOWNER 2B296D",
+      "vs.",
+      "TESTOWNER CE0B71"
+     ]
+    },
+    {
+     "date": "03/22/2021",
+     "kind": "All Other Civil Cases",
+     "number": "TEST-0004-07",
+     "section": "DEFAULT JUDGMENTS",
+     "style": [
+      "TESTOWNER 652D22 LTD",
+      "vs.",
+      "TESTOWNER 5FD514"
+     ]
+    },
+    {
+     "date": "03/24/2021",
+     "kind": "Contract: Consumer/Commercial/Debt",
+     "number": "TEST-0005-06",
+     "section": "AGREED JUDGMENTS",
+     "style": [
+      "TESTOWNER E9397C",
+      "vs.",
+      "TESTOWNER A87F27"
+     ]
+    },
+    {
+     "date": "03/09/2021",
+     "kind": "Contract: Consumer/Commercial/Debt",
+     "number": "TEST-0006-10",
+     "section": "AGREED JUDGMENTS",
+     "style": [
+      "TESTOWNER 609A51 NA",
+      "vs.",
+      "TESTOWNER 828D05"
+     ]
+    },
+    {
+     "date": "03/03/2021",
+     "kind": "All Other Civil Cases",
+     "number": "TEST-0007-09",
+     "section": "FINAL JUDGMENTS AFTER NON-JURY TRIAL",
+     "style": [
+      "TESTOWNER 6E1DAD",
+      "vs.",
+      "TESTOWNER A20A92; TESTOWNER DCD56A"
+     ]
+    }
+   ],
+   "period": "March 2021",
+   "url": "https://www.angelinacounty.net/files/pdf/dc/OCACV0421.pdf",
+   "without_sides": 2
+  }
+ ]
+}

@@ -1,0 +1,374 @@
+{
+ "reports": [
+  {
+   "judgments": [
+    {
+     "date": "09/30/2026",
+     "kind": "Motor Vehicle",
+     "number": "TEST-0001-2",
+     "section": "DEFAULT JUDGMENTS",
+     "style": [
+      "TESTOWNER FBCAC3; TESTOWNER ABD658; TESTOWNER 5BC7AF",
+      "vs.",
+      "TESTOWNER 95BB3E"
+     ]
+    },
+    {
+     "date": "09/11/2026",
+     "kind": "Motor Vehicle",
+     "number": "TEST-0002-3",
+     "section": "DEFAULT JUDGMENTS",
+     "style": [
+      "TESTOWNER 38A281",
+      "vs.",
+      "TESTOWNER 093CBA"
+     ]
+    },
+    {
+     "date": "09/21/2026",
+     "kind": "Other Injury or Damage",
+     "number": "TEST-0003-2",
+     "section": "DEFAULT JUDGMENTS",
+     "style": [
+      "TESTOWNER 45CE04 CO",
+      "vs.",
+      "TESTOWNER 0C1A41 LLC"
+     ]
+    },
+    {
+     "date": "09/02/2026",
+     "kind": "Other Injury or Damage",
+     "number": "TEST-0004-2",
+     "section": "DEFAULT JUDGMENTS",
+     "style": [
+      "TESTOWNER F217A7 LLC",
+      "vs.",
+      "TESTOWNER 8B6248"
+     ]
+    },
+    {
+     "date": "09/11/2026",
+     "kind": "Consumer/Commercial/Debt",
+     "number": "TEST-0005-3",
+     "section": "DEFAULT JUDGMENTS",
+     "style": [
+      "TESTOWNER 921761",
+      "vs.",
+      "TESTOWNER 81D1AE"
+     ]
+    },
+    {
+     "date": "09/29/2026",
+     "kind": "Consumer/Commercial/Debt",
+     "number": "TEST-0006-3",
+     "section": "DEFAULT JUDGMENTS",
+     "style": [
+      "TESTOWNER FBD47D",
+      "vs.",
+      "TESTOWNER 319A48"
+     ]
+    },
+    {
+     "date": "09/22/2026",
+     "kind": "All other Civil Cases",
+     "number": "TEST-0007-3",
+     "section": "DEFAULT JUDGMENTS",
+     "style": [
+      "TESTOWNER 6FEEF1 NA",
+      "vs.",
+      "TESTOWNER D45369 INC; TESTOWNER B598FB LLC; TESTOWNER CA5D04 INC; TESTOWNER DC1C25"
+     ]
+    },
+    {
+     "date": "09/25/2026",
+     "kind": "All other Civil Cases",
+     "number": "TEST-0008-3",
+     "section": "DEFAULT JUDGMENTS",
+     "style": [
+      "TESTOWNER 790E33",
+      "vs.",
+      "TESTOWNER CD2B58"
+     ]
+    },
+    {
+     "date": "09/03/2026",
+     "kind": "Motor Vehicle",
+     "number": "TEST-0009-1",
+     "section": "AGREED JUDGMENTS",
+     "style": [
+      "TESTOWNER BF4793",
+      "vs.",
+      "TESTOWNER 417EEB"
+     ]
+    },
+    {
+     "date": "09/19/2026",
+     "kind": "Motor Vehicle",
+     "number": "TEST-0010-1",
+     "section": "AGREED JUDGMENTS",
+     "style": [
+      "TESTOWNER F0617B",
+      "vs.",
+      "TESTOWNER C74CA2"
+     ]
+    },
+    {
+     "date": "09/19/2026",
+     "kind": "Other Injury or Damage",
+     "number": "TEST-0011-1",
+     "section": "AGREED JUDGMENTS",
+     "style": [
+      "TESTOWNER 757855 CO",
+      "vs.",
+      "TESTOWNER 7C5064"
+     ]
+    },
+    {
+     "date": "09/11/2026",
+     "kind": "Eminent Domain",
+     "number": "TEST-0012-3",
+     "section": "AGREED JUDGMENTS",
+     "style": [
+      "TESTOWNER E8D7AA",
+      "vs.",
+      "TESTOWNER F345FE LLC; TESTOWNER 583800; TESTOWNER 232B11; TESTOWNER FAD191; TESTOWNER E8D7AA; TESTOWNER 07BCB9; TESTOWNER F9F1B3"
+     ]
+    },
+    {
+     "date": "09/03/2026",
+     "kind": "Consumer/Commercial/Debt",
+     "number": "TEST-0013-3",
+     "section": "AGREED JUDGMENTS",
+     "style": [
+      "TESTOWNER DF76C4",
+      "vs.",
+      "TESTOWNER 878E90 LLC"
+     ]
+    },
+    {
+     "date": "09/22/2026",
+     "kind": "Consumer/Commercial/Debt",
+     "number": "TEST-0014-3",
+     "section": "AGREED JUDGMENTS",
+     "style": [
+      "TESTOWNER AEEB3C INC",
+      "vs.",
+      "TESTOWNER C929C0 LLC"
+     ]
+    },
+    {
+     "date": "09/23/2026",
+     "kind": "Other Contract",
+     "number": "TEST-0015-3",
+     "section": "AGREED JUDGMENTS",
+     "style": [
+      "TESTOWNER E739E7",
+      "vs.",
+      "TESTOWNER 110DC5 INC; TESTOWNER C1B454 LLC"
+     ]
+    },
+    {
+     "date": "09/21/2026",
+     "kind": "All other Civil Cases",
+     "number": "TEST-0016-1",
+     "section": "AGREED JUDGMENTS",
+     "style": [
+      "TESTOWNER 2CB0F8",
+      "vs.",
+      "TESTOWNER BBEA75"
+     ]
+    },
+    {
+     "date": "09/29/2026",
+     "kind": "All other Civil Cases",
+     "number": "TEST-0017-3",
+     "section": "AGREED JUDGMENTS",
+     "style": [
+      "TESTOWNER 699706",
+      "vs.",
+      "TESTOWNER F7AF60"
+     ]
+    },
+    {
+     "date": "09/16/2026",
+     "kind": "Other Injury or Damage",
+     "number": "TEST-0018-2",
+     "section": "SUMMARY JUDGMENTS DISPOSING OF CASES",
+     "style": [
+      "TESTOWNER B94513 LLC",
+      "vs.",
+      "TESTOWNER 65B1E6"
+     ]
+    },
+    {
+     "date": "09/29/2026",
+     "kind": "Other Injury or Damage",
+     "number": "TEST-0019-1",
+     "section": "SUMMARY JUDGMENTS DISPOSING OF CASES",
+     "style": [
+      "TESTOWNER B94513 LLC",
+      "vs.",
+      "TESTOWNER 1B05C8"
+     ]
+    },
+    {
+     "date": "09/30/2026",
+     "kind": "Consumer/Commercial/Debt",
+     "number": "TEST-0020-2",
+     "section": "SUMMARY JUDGMENTS DISPOSING OF CASES",
+     "style": [
+      "TESTOWNER 2B51D5 LLC",
+      "vs.",
+      "TESTOWNER FDA5FA LLC"
+     ]
+    },
+    {
+     "date": "09/02/2026",
+     "kind": "Consumer/Commercial/Debt",
+     "number": "TEST-0021-2",
+     "section": "SUMMARY JUDGMENTS DISPOSING OF CASES",
+     "style": [
+      "TESTOWNER D22E53 CORP",
+      "vs.",
+      "TESTOWNER 5C535A"
+     ]
+    },
+    {
+     "date": "09/02/2026",
+     "kind": "All other Civil Cases",
+     "number": "TEST-0022-1",
+     "section": "SUMMARY JUDGMENTS DISPOSING OF CASES",
+     "style": [
+      "TESTOWNER 39F039 INC",
+      "vs.",
+      "TESTOWNER DEC327"
+     ]
+    },
+    {
+     "date": "09/16/2026",
+     "kind": "All other Civil Cases",
+     "number": "TEST-0023-2",
+     "section": "SUMMARY JUDGMENTS DISPOSING OF CASES",
+     "style": [
+      "TESTOWNER 735BEB LLC",
+      "vs.",
+      "TESTOWNER 8C63A7"
+     ]
+    },
+    {
+     "date": "09/17/2026",
+     "kind": "Motor Vehicle",
+     "number": "TEST-0024-3",
+     "section": "FINAL JUDGMENTS AFTER NON-JURY TRIAL",
+     "style": [
+      "TESTOWNER D41531",
+      "vs.",
+      "TESTOWNER ADD2DC"
+     ]
+    },
+    {
+     "date": "09/21/2026",
+     "kind": "Motor Vehicle",
+     "number": "TEST-0025-3",
+     "section": "FINAL JUDGMENTS AFTER NON-JURY TRIAL",
+     "style": [
+      "TESTOWNER D91C45",
+      "vs.",
+      "TESTOWNER ED9C48"
+     ]
+    },
+    {
+     "date": "09/29/2026",
+     "kind": "Other Real Property",
+     "number": "TEST-0026-2",
+     "section": "FINAL JUDGMENTS AFTER NON-JURY TRIAL",
+     "style": [
+      "TESTOWNER 51F5F0 LLC",
+      "vs.",
+      "TESTOWNER 9B7B9F"
+     ]
+    },
+    {
+     "date": "09/30/2026",
+     "kind": "Consumer/Commercial/Debt",
+     "number": "TEST-0027-3",
+     "section": "FINAL JUDGMENTS AFTER NON-JURY TRIAL",
+     "style": [
+      "TESTOWNER 39F637",
+      "vs.",
+      "TESTOWNER 9136D8 LLC"
+     ]
+    },
+    {
+     "date": "09/28/2026",
+     "kind": "Consumer/Commercial/Debt",
+     "number": "TEST-0028-3",
+     "section": "FINAL JUDGMENTS AFTER NON-JURY TRIAL",
+     "style": [
+      "TESTOWNER 436395 NA",
+      "vs.",
+      "TESTOWNER 93A079"
+     ]
+    },
+    {
+     "date": "09/29/2026",
+     "kind": "All other Civil Cases",
+     "number": "TEST-0029-2",
+     "section": "FINAL JUDGMENTS AFTER NON-JURY TRIAL",
+     "style": [
+      "TESTOWNER 0E3D0E",
+      "vs.",
+      "TESTOWNER 91E1FA"
+     ]
+    },
+    {
+     "date": "09/17/2026",
+     "kind": "All other Civil Cases",
+     "number": "TEST-0030-1",
+     "section": "FINAL JUDGMENTS AFTER NON-JURY TRIAL",
+     "style": [
+      "TESTOWNER 485D73 LLC",
+      "vs.",
+      "TESTOWNER F07985"
+     ]
+    },
+    {
+     "date": "09/22/2026",
+     "kind": "Motor Vehicle",
+     "number": "TEST-0031-3",
+     "section": "FINAL JUDGMENTS BY JUR VERDICTS",
+     "style": [
+      "TESTOWNER 82CCEA",
+      "vs.",
+      "TESTOWNER 0A3A25"
+     ]
+    },
+    {
+     "date": "09/22/2026",
+     "kind": "Eminent Domain",
+     "number": "TEST-0032-3",
+     "section": "FINAL JUDGMENTS BY JUR VERDICTS",
+     "style": [
+      "TESTOWNER 86EE08 LTD",
+      "vs.",
+      "TESTOWNER 379AC0 LLC"
+     ]
+    },
+    {
+     "date": "09/22/2026",
+     "kind": "All other Civil Cases",
+     "number": "TEST-0033-1",
+     "section": "FINAL JUDGMENTS BY JUR VERDICTS",
+     "style": [
+      "TESTOWNER 370116",
+      "vs.",
+      "TESTOWNER E101A5"
+     ]
+    }
+   ],
+   "period": "September 2026",
+   "url": "https://www.tarrantcountytx.gov/content/dam/main/county-clerk/CCLSummarySept2026.pdf",
+   "without_sides": 2
+  }
+ ]
+}

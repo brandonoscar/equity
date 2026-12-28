@@ -1,0 +1,44 @@
+{
+ "rows": [
+  {
+   "acres": "0",
+   "amount": "880.44",
+   "bankruptcy": "0",
+   "contract": "0",
+   "district": "001-ADAMS TWP - NCT EVSD",
+   "legal_description": "TESTOWNER FD8C7E",
+   "owner": "TESTOWNER A82690",
+   "property_number": "00100014",
+   "property_type": "Manufactured Homes",
+   "tsc_code": "",
+   "tsc_name": ""
+  },
+  {
+   "acres": "0",
+   "amount": "104.86",
+   "bankruptcy": "0",
+   "contract": "0",
+   "district": "002-ADAMS TWP - RDGWD LS",
+   "legal_description": "TESTOWNER 8077A5",
+   "owner": "TESTOWNER C56E38",
+   "property_number": "00200146",
+   "property_type": "Manufactured Homes",
+   "tsc_code": "",
+   "tsc_name": ""
+  },
+  {
+   "acres": "0",
+   "amount": "294.02",
+   "bankruptcy": "0",
+   "contract": "0",
+   "district": "002-ADAMS TWP - RDGWD LS",
+   "legal_description": "TESTOWNER CD5EBF",
+   "owner": "TESTOWNER E8BC1C",
+   "property_number": "00200141",
+   "property_type": "Manufactured Homes",
+   "tsc_code": "",
+   "tsc_name": ""
+  }
+ ],
+ "url": "https://www.coshoctoncounty.net/auditor/wp-content/uploads/sites/3/2026/11/1st-Advertising-MH.xlsx"
+}

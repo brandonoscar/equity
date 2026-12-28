@@ -1,0 +1,48 @@
+{
+ "export": "https://example.org/made-up-export.zip",
+ "file_date": null,
+ "rows": [
+  {
+   "account": "R10",
+   "transfers": [
+    {
+     "account": "R10",
+     "book": "",
+     "code": "DGWVL",
+     "grantee": "",
+     "grantor": "TESTOWNER, ONE",
+     "number": "2019059987",
+     "page": "",
+     "recorded": "",
+     "signed": "2019-05-31"
+    },
+    {
+     "account": "R10",
+     "book": "",
+     "code": "PB",
+     "grantee": "",
+     "grantor": "TESTOWNER, TWO",
+     "number": "PB20-CPR-000001",
+     "page": "",
+     "recorded": "",
+     "signed": "2020-01-02"
+    },
+    {
+     "account": "R10",
+     "book": "",
+     "code": "DW",
+     "grantee": "",
+     "grantor": "TESTOWNER, OLD",
+     "number": "2047000001",
+     "page": "",
+     "recorded": "",
+     "signed": "2047-01-02"
+    }
+   ]
+  }
+ ],
+ "slice": [
+  0,
+  1
+ ]
+}

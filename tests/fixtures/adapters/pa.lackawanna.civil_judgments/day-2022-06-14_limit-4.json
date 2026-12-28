@@ -1,0 +1,244 @@
+{
+ "broken": [],
+ "cases": [
+  {
+   "cause": "ZZ APPEAL MDJ (LANDLORD/TENANT)",
+   "docket": [],
+   "ended": "",
+   "executed": "",
+   "filed": "04/01/2022",
+   "judged": "06/14/2022",
+   "judgments": [
+    {
+     "amount": "$5,759.97",
+     "name": "TESTOWNER 89F9CB",
+     "text": "JUDGMENT",
+     "time": "9:42"
+    }
+   ],
+   "lines": [
+    {
+     "amount": "$5,759.97",
+     "name": "TESTOWNER 89F9CB",
+     "text": "JUDGMENT"
+    }
+   ],
+   "number": "2022-01406",
+   "parties": [
+    {
+     "address": "",
+     "city": "",
+     "name": "TESTOWNER D8C3C1",
+     "outcome": "",
+     "row": "0",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "",
+     "city": "",
+     "name": "TESTOWNER 89F9CB",
+     "outcome": "",
+     "row": "1",
+     "side": "Defendant"
+    }
+   ],
+   "status": ""
+  },
+  {
+   "cause": "REAL PROPERTY - MORTGAGE FORECLOSURE:RESIDENTIAL",
+   "docket": [],
+   "ended": "08/17/2022",
+   "executed": "",
+   "filed": "03/08/2022",
+   "judged": "06/14/2022",
+   "judgments": [
+    {
+     "amount": "$154,727.31",
+     "name": "TESTOWNER 0E1997",
+     "text": "JUDGMENT",
+     "time": "11:08"
+    },
+    {
+     "amount": "$154,727.31",
+     "name": "TESTOWNER 9445B4",
+     "text": "JUDGMENT",
+     "time": "11:08"
+    }
+   ],
+   "lines": [
+    {
+     "amount": "$154,727.31",
+     "name": "TESTOWNER 0E1997",
+     "text": "JUDGMENT"
+    },
+    {
+     "amount": "$154,727.31",
+     "name": "TESTOWNER 9445B4",
+     "text": "JUDGMENT"
+    },
+    {
+     "amount": "$.00",
+     "name": "TESTOWNER 0E1997",
+     "text": "VACATE"
+    },
+    {
+     "amount": "$.00",
+     "name": "TESTOWNER 9445B4",
+     "text": "VACATE"
+    }
+   ],
+   "number": "2022-01015",
+   "parties": [
+    {
+     "address": "",
+     "city": "",
+     "name": "TESTOWNER A17315 INC",
+     "outcome": "",
+     "row": "0",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "",
+     "city": "",
+     "name": "TESTOWNER 0E1997",
+     "outcome": "",
+     "row": "1",
+     "side": "Defendant"
+    },
+    {
+     "address": "",
+     "city": "",
+     "name": "TESTOWNER 9445B4",
+     "outcome": "",
+     "row": "2",
+     "side": "Defendant"
+    }
+   ],
+   "status": "VACATED"
+  },
+  {
+   "cause": "CONTRACT - DEBT COLLECTION: CREDIT CARD",
+   "docket": [],
+   "ended": "12/28/2022",
+   "executed": "",
+   "filed": "03/24/2022",
+   "judged": "06/14/2022",
+   "judgments": [
+    {
+     "amount": "$12,549.67",
+     "name": "TESTOWNER 4D738F",
+     "text": "JUDGMENT",
+     "time": "1:14"
+    }
+   ],
+   "lines": [
+    {
+     "amount": "$12,549.67",
+     "name": "TESTOWNER 4D738F",
+     "text": "JUDGMENT"
+    },
+    {
+     "amount": "$.00",
+     "name": "TESTOWNER 4D738F",
+     "text": "SATISFACTION"
+    }
+   ],
+   "number": "2022-01293",
+   "parties": [
+    {
+     "address": "",
+     "city": "",
+     "name": "TESTOWNER 048139",
+     "outcome": "",
+     "row": "0",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "",
+     "city": "",
+     "name": "TESTOWNER 4D738F",
+     "outcome": "",
+     "row": "1",
+     "side": "Defendant"
+    }
+   ],
+   "status": "SATISFIED"
+  },
+  {
+   "cause": "CONTRACT - DEBT COLLECTION: CREDIT CARD",
+   "docket": [],
+   "ended": "",
+   "executed": "11/07/2022",
+   "filed": "03/24/2022",
+   "judged": "06/14/2022",
+   "judgments": [
+    {
+     "amount": "$12,724.38",
+     "name": "TESTOWNER 5998DE",
+     "text": "JUDGMENT",
+     "time": "1:15"
+    }
+   ],
+   "lines": [
+    {
+     "amount": "$12,724.38",
+     "name": "TESTOWNER 5998DE",
+     "text": "JUDGMENT"
+    },
+    {
+     "amount": "$13,383.75",
+     "name": "TESTOWNER 5998DE",
+     "text": "WRIT OF EXECUTION"
+    },
+    {
+     "amount": "$.00",
+     "name": "TESTOWNER 291425",
+     "text": "WRIT OF EXECUTION"
+    },
+    {
+     "amount": "$.00",
+     "name": "TESTOWNER 291425",
+     "text": "DISSOLVED"
+    }
+   ],
+   "number": "2022-01292",
+   "parties": [
+    {
+     "address": "",
+     "city": "",
+     "name": "TESTOWNER 048139",
+     "outcome": "",
+     "row": "0",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "",
+     "city": "",
+     "name": "TESTOWNER 5998DE",
+     "outcome": "",
+     "row": "1",
+     "side": "Defendant"
+    },
+    {
+     "address": "",
+     "city": "",
+     "name": "TESTOWNER 291425",
+     "outcome": "",
+     "row": "2",
+     "side": "Defendant"
+    }
+   ],
+   "status": ""
+  }
+ ],
+ "cases_opened": 6,
+ "day": "2022-06-14",
+ "left_out": {
+  "case_type": 0,
+  "creditor": 0,
+  "garnishee": 0,
+  "no_judgment": 29
+ },
+ "listed": 36,
+ "total": 36
+}

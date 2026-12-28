@@ -1,0 +1,166 @@
+{
+ "rows": [
+  {
+   "bid_amount": "3,933.20",
+   "location": "TESTOWNER 5DD178",
+   "owner": "TESTOWNER 843DA9",
+   "pin_printed": "02-011-001-001",
+   "property_desc": "TESTOWNER 610AB7"
+  },
+  {
+   "bid_amount": "24,047.60",
+   "location": "TESTOWNER 533EF0",
+   "owner": "TESTOWNER F240D7",
+   "pin_printed": "02-011-162",
+   "property_desc": "TESTOWNER 4341A8"
+  },
+  {
+   "bid_amount": "2,047.16",
+   "location": "TESTOWNER 3E13EF",
+   "owner": "TESTOWNER BAC698",
+   "pin_printed": "02-046-043 0354",
+   "property_desc": "TESTOWNER 890C9D"
+  },
+  {
+   "bid_amount": "1,161.65",
+   "location": "TESTOWNER 16E058",
+   "owner": "TESTOWNER 7877AA",
+   "pin_printed": "02-076-051.001",
+   "property_desc": "TESTOWNER 0FFC91"
+  },
+  {
+   "bid_amount": "11,223.19",
+   "location": "TESTOWNER 99FACB",
+   "owner": "TESTOWNER 28C0FD",
+   "pin_printed": "05-076-083",
+   "property_desc": "TESTOWNER 641789"
+  },
+  {
+   "bid_amount": "8,274.95",
+   "location": "TESTOWNER 0879BC",
+   "owner": "TESTOWNER 3FE4DC",
+   "pin_printed": "06-018-044",
+   "property_desc": "TESTOWNER 7A887B"
+  },
+  {
+   "bid_amount": "5,841.21",
+   "location": "TESTOWNER 0879BC",
+   "owner": "TESTOWNER 3FE4DC",
+   "pin_printed": "06-018-045",
+   "property_desc": "TESTOWNER 7A3365"
+  },
+  {
+   "bid_amount": "5,045.53",
+   "location": "TESTOWNER 53256F",
+   "owner": "TESTOWNER D77C33",
+   "pin_printed": "13-046-025-001 4551",
+   "property_desc": "TESTOWNER D14319"
+  },
+  {
+   "bid_amount": "10,155.18",
+   "location": "TESTOWNER A1B62E",
+   "owner": "TESTOWNER A4CC3D",
+   "pin_printed": "13-047-030 0865",
+   "property_desc": "TESTOWNER 3D3648"
+  },
+  {
+   "bid_amount": "8,636.39",
+   "location": "TESTOWNER 934D94",
+   "owner": "TESTOWNER AFE35B",
+   "pin_printed": "13-047-030 1218",
+   "property_desc": "TESTOWNER 3D3648"
+  },
+  {
+   "bid_amount": "8,189.42",
+   "location": "TESTOWNER 39DD57",
+   "owner": "TESTOWNER 194ABB",
+   "pin_printed": "13-047-053 4137",
+   "property_desc": "TESTOWNER EA3D13"
+  },
+  {
+   "bid_amount": "14,728.18",
+   "location": "TESTOWNER 22EB7D",
+   "owner": "TESTOWNER 5E3266",
+   "pin_printed": "21-023-149 0781",
+   "property_desc": "TESTOWNER DA2C5E"
+  },
+  {
+   "bid_amount": "4,675.85",
+   "location": "TESTOWNER 540AA9",
+   "owner": "TESTOWNER 7EF46A",
+   "pin_printed": "23-005-051 0122",
+   "property_desc": "TESTOWNER 4A7933"
+  },
+  {
+   "bid_amount": "27,058.79",
+   "location": "TESTOWNER BEB05A",
+   "owner": "TESTOWNER 983378",
+   "pin_printed": "24-009-322",
+   "property_desc": "TESTOWNER C576AE"
+  },
+  {
+   "bid_amount": "34,585.83",
+   "location": "TESTOWNER 9AAC4F",
+   "owner": "TESTOWNER 5D5DF0",
+   "pin_printed": "25-001-017-049",
+   "property_desc": "TESTOWNER D9F129"
+  },
+  {
+   "bid_amount": "45,157.21",
+   "location": "TESTOWNER 65ACB6",
+   "owner": "TESTOWNER 6EB871",
+   "pin_printed": "30-011-031",
+   "property_desc": "TESTOWNER A8CEDA"
+  },
+  {
+   "bid_amount": "4,654.25",
+   "location": "TESTOWNER 2E6FB1",
+   "owner": "TESTOWNER 66592B",
+   "pin_printed": "36-005-046 0736",
+   "property_desc": "TESTOWNER 073FF6"
+  },
+  {
+   "bid_amount": "4,880.65",
+   "location": "TESTOWNER 8B1E97",
+   "owner": "TESTOWNER 68BA46",
+   "pin_printed": "36-005-046 1073",
+   "property_desc": "TESTOWNER 073FF6"
+  },
+  {
+   "bid_amount": "4,827.37",
+   "location": "TESTOWNER 9E1D52",
+   "owner": "TESTOWNER 14532F",
+   "pin_printed": "36-005-046 2231",
+   "property_desc": "TESTOWNER 073FF6"
+  },
+  {
+   "bid_amount": "27,703.29",
+   "location": "TESTOWNER B46CAD",
+   "owner": "TESTOWNER D53060",
+   "pin_printed": "36-032-046",
+   "property_desc": "TESTOWNER 85F917"
+  },
+  {
+   "bid_amount": "20,210.17",
+   "location": "TESTOWNER 5FCC72",
+   "owner": "TESTOWNER 51DCBC",
+   "pin_printed": "42-004-022",
+   "property_desc": "TESTOWNER E64CCA"
+  },
+  {
+   "bid_amount": "17,412.59",
+   "location": "TESTOWNER D012DB",
+   "owner": "TESTOWNER 8462CA",
+   "pin_printed": "44-006-003",
+   "property_desc": "TESTOWNER A196E7"
+  },
+  {
+   "bid_amount": "84,882.82",
+   "location": "TESTOWNER 27F126",
+   "owner": "TESTOWNER 3ACFB4",
+   "pin_printed": "44-036-024",
+   "property_desc": "TESTOWNER EB1499"
+  }
+ ],
+ "url": "https://www.buckscounty.gov/DocumentCenter/View/28880"
+}

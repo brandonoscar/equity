@@ -1,0 +1,48 @@
+source_id: sc.anderson.foreclosure_sales
+state: SC
+county_fips: "45007"   # Anderson County
+# Anderson County Master-in-Equity monthly foreclosure sale lists, one text-layer PDF a sale (12
+# lists for 2026 and the January 2027 one on the page on 2026-12-23): case number ('24-1952'),
+# caption, lot and street address. A block starts at its number; the caption and the property
+# are columns that each wrap over several lines, so they are read by x position. No parcel
+# number or amount is printed: rows match by the defendant's name. Rows are dated the day the
+# list says it was updated, not the sale day (which can be in the future), and typed
+# LIS_PENDENS, as the other foreclosure sale lists are. A case put off to a later sale is on
+# both lists and gives a row for each.
+api: pdf
+min_interval_s: 2.0
+url: https://www.andersoncountysc.org/wp-content/uploads/2026/12/January-5-2027-Sale-List.pdf
+link_from:
+  page: https://www.andersoncountysc.org/departments-a-z/master-in-equity/
+  pattern: '/([A-Z][a-z]+-\d{1,2}-20\d\d)-Sale-List(?:-\d+)?\.pdf$'
+  all: true
+header: CASE NO
+pdf_blocks:
+  start: '^\d{1,3}\.\s*\d\d\s*-\s*\d'
+  run_sep: " "
+  doc_run_sep: ""   # some lists print the year as two runs ('202' '6')
+  drop: '^CASE\s*NO'
+  regions: {case: [50, 108], caption: [160, 300], property: [300, 490]}
+  fields:
+    case_no: {region: case, pattern: '^\s*(\d\d)\s*-\s*(\d+)', join: '-'}
+    plaintiff: {region: caption, pattern: '^(.+?)\s+VS?\.?\s+\S'}
+    defendant: {region: caption, pattern: '^.+?\s+VS?\.?\s+(.+?)(?:,?\s+et\.?\s*al\b.*?)?$'}
+    property: {region: property, pattern: '(?s)^(.+)$'}
+  doc_fields:
+    updated: 'Updated\s*([A-Z][a-z]+)\s*(\d{1,2})\s*,\s*(\d{4})'
+  require: [case_no, plaintiff, defendant]
+text_dates: [updated]
+date_field: updated
+uid: [case_no, updated]
+doc_type: LIS_PENDENS
+doc_type_raw: Anderson County Master-in-Equity foreclosure sale list
+parties:
+  - {role: creditor, name: plaintiff}
+  - {role: debtor, name: defendant}
+extra_pii: [property]
+terms:
+  url: https://www.andersoncountysc.org/departments-a-z/master-in-equity/
+  summary: "Anderson County SC Master-in-Equity page and its sale list PDFs, public, no login, CAPTCHA or fee. The site links a privacy policy and no terms of use; the pages read state no reuse restriction (2026-12-23). robots.txt allows /wp-content/uploads/."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

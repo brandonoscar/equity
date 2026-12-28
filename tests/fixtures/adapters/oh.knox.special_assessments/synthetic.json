@@ -1,0 +1,32 @@
+{
+ "rows": [
+  {
+   "amount": "25.00",
+   "levied_on": "2025-01-01",
+   "mail_city": "TESTVILLE",
+   "mail_line1": "1 TEST ST",
+   "mail_state": "OH",
+   "mail_zip": "43000",
+   "owner_name": "TESTOWNER ONE",
+   "parcel": "00000000000001",
+   "project_name": "TEST PROJECT",
+   "project_number": "TEST",
+   "tax_year": "2025"
+  },
+  {
+   "amount": "25.00",
+   "levied_on": "2025-01-01",
+   "mail_city": "TESTVILLE",
+   "mail_line1": "1 TEST ST",
+   "mail_state": "OH",
+   "mail_zip": "43000",
+   "owner_name": "TESTOWNER TWO",
+   "parcel": "00000000000002",
+   "project_name": "TEST PROJECT",
+   "project_number": "TEST",
+   "tax_year": "2025"
+  }
+ ],
+ "table": "special_assessments",
+ "url": "https://example.org/made-up-export.zip"
+}

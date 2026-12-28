@@ -1,0 +1,95 @@
+{
+ "rows": [
+  {
+   "account_number": "915989",
+   "more": "",
+   "owner": "TESTOWNER D1884C LLC",
+   "report_date": "2026-12-02",
+   "tax_year": "2024",
+   "taxes": "401.60",
+   "total_owed": "592.36"
+  },
+  {
+   "account_number": "915989",
+   "more": "",
+   "owner": "TESTOWNER D1884C LLC",
+   "report_date": "2026-12-02",
+   "tax_year": "2023",
+   "taxes": "406.40",
+   "total_owed": "660.40"
+  },
+  {
+   "account_number": "915989",
+   "more": "",
+   "owner": "TESTOWNER D1884C LLC",
+   "report_date": "2026-12-02",
+   "tax_year": "2022",
+   "taxes": "422.40",
+   "total_owed": "834.24"
+  },
+  {
+   "account_number": "917570",
+   "more": "",
+   "owner": "TESTOWNER 610B4F LLC",
+   "report_date": "2026-12-02",
+   "tax_year": "2026",
+   "taxes": "609.18",
+   "total_owed": "654.86"
+  },
+  {
+   "account_number": "904559",
+   "more": "",
+   "owner": "TESTOWNER 9CFC17 INC",
+   "report_date": "2026-12-02",
+   "tax_year": "2026",
+   "taxes": "14.82",
+   "total_owed": "15.94"
+  },
+  {
+   "account_number": "916546",
+   "more": "",
+   "owner": "TESTOWNER 378CED LLC",
+   "report_date": "2026-12-02",
+   "tax_year": "2026",
+   "taxes": "3,437.09",
+   "total_owed": "4,382.28"
+  },
+  {
+   "account_number": "904755",
+   "more": "",
+   "owner": "TESTOWNER C86D8F LLC",
+   "report_date": "2026-12-02",
+   "tax_year": "2024",
+   "taxes": "233.54",
+   "total_owed": "391.20"
+  },
+  {
+   "account_number": "597283",
+   "more": "",
+   "owner": "TESTOWNER 39A74E",
+   "report_date": "2026-12-02",
+   "tax_year": "2022",
+   "taxes": "27.71",
+   "total_owed": "41.01"
+  },
+  {
+   "account_number": "916567",
+   "more": "",
+   "owner": "TESTOWNER B101AA",
+   "report_date": "2026-12-02",
+   "tax_year": "2026",
+   "taxes": "2,073.59",
+   "total_owed": "2,643.83"
+  },
+  {
+   "account_number": "913829",
+   "more": "",
+   "owner": "TESTOWNER E3B019 LLC",
+   "report_date": "2026-12-02",
+   "tax_year": "2024",
+   "taxes": "486.64",
+   "total_owed": "717.71"
+  }
+ ],
+ "url": "https://juneau.org/wp-content/uploads/2026/12/06-December-BPP-Delinquency-Report-12-2-26.pdf"
+}
