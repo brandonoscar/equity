@@ -1,0 +1,51 @@
+source_id: va.martinsville.parcels
+state: VA
+# City of Martinsville (VA) parcels: hosted feature layer 'Parcels_06_30_25' (layer 0) in the
+# city's ArcGIS Online org (item b073201bdc544f9f9aaa1893e6d6417c), parcels joined to the
+# assessment roll, shown as 'Parcels' in the web map (83477ee8) of the city GIS experience
+# (79ccfd87) that the martinsville-va.gov 'Geographic Information System (GIS)' page opens.
+# Data last edited 2026-05-22 although the service is named for 2025-06-30; OWNRDATE runs to
+# January 2026 (1,233 owner dates in 2024-2026), so owners are as of about early 2026. 11,033
+# rows on 2026-12-15, OWNRNAME filled on 10,633: owner, owner mailing address, property address
+# and zoning. An independent city: its own FIPS 51690, not Henry County.
+# The service name is dated (Parcels_06_30_25), so the URL may change when the city
+# republishes: point layer_url at the layer the experience's web map shows as 'Parcels'.
+# MAP_NUMB (the tax map number, written with inner spaces; parcel ids are compared with
+# whitespace removed) is on 10,358 owner rows and repeats (8,619 distinct; ACCTTEXT, the
+# account number, repeats the same way, 8,618 distinct, so the repeats are multipart shapes of
+# one account): the lowest OBJECTID row wins. The 275 owner rows without MAP_NUMB have no
+# account or property address either and are skipped. Only owner rows are read (the filter).
+layer_url: https://services8.arcgis.com/qPXJKRcCVGurCShX/arcgis/rest/services/Parcels_06_30_25/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "690"}
+filter: "OWNRNAME IS NOT NULL AND OWNRNAME <> '' AND OWNRNAME <> ' '"
+fields:
+  parcel_id: MAP_NUMB
+  # OWNRNAME is the owner of record, the whole first owner line; 13 owner rows carry a care-of
+  # part, kept as published, and 637 end with '&'. The layer has no second-owner field.
+  # PRV1NAME / PRV1DATE / PRV1DEED / PRV1CONS describe the previous owner and are never fetched.
+  owner1: OWNRNAME
+  # OWNRADR1 / OWNRADR2 are the mailing lines: on the 722 owner rows with OWNRADR2, OWNRADR1 is
+  # a care-of or ATTN line (603) or a second name line and OWNRADR2 the street; elsewhere
+  # OWNRADR1 is the street. Kept as published (604 OWNRADR1 lines are care-of or ATTN).
+  mail_line1: OWNRADR1
+  mail_line2: OWNRADR2
+  # OWNRCYST is 'CITY ST' (9,724 of the 10,602 owner rows that have one) and OWNRZIPC the ZIP
+  # ('NNNNN' on 6,505, 'NNNNN-NNNN' on 4,069), joined into 'CITY ST ZIP' for the adapter.
+  # OWNRCYST is a single word on 858 owner rows (no state), which the adapter cannot split:
+  # those rows get the street lines only.
+  mail_city_state_zip: {join: [OWNRCYST, OWNRZIPC]}
+  # PROPADDR is the street line (filled on 10,358 owner rows; 10,124 start with a house number,
+  # none with a '0' house number; no city or ZIP in it).
+  situs_line1: PROPADDR
+  situs_state: {const: VA}
+  zoning: ZONETYPE       # 'R-N', 'R-C', 'R-E', 'C-C', 'C-N', 'ED-I', 'C-UB', 'R-T' ... ('?' on 1)
+value_basis: "TOTLLVAL / TOTLIVAL / TOTLMVAL (land, improvement and total values) are present but the layer has no tax-year or assessment-year field (the date in the service name is a snapshot date, and TOTLMVAL equals TOTLLVAL + TOTLIVAL on only 4,851 owner rows), so no values or tax_year are mapped and no assessment facts are emitted. Deed fields are not mapped: OWNRDEED mixes forms ('DB nnn/nnn' deed book and page on 1,943 owner rows, will books 'WB' on 141, letter-prefixed numbers and other forms on the rest) and OWNRDATE, the date the current owner took title (a sale or deed date, not stated to be the recording date), is text in two forms: 'YYYY-MM-DD' on 9,819 owner rows (to 2024-09-30) and 'M/D/YYYY' on 813 (the newest, to January 2026), so the newest transfers would get no date and the reference is not unambiguously one recorded deed. OWNRCONS (price), PROPDESC (free-text description), LEGLDESC, TOTLACRE, DDSZ, YEARBILT, Vision_PID and Link (the Vision property card) are not mapped; the layer has no land-use or homestead field."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=b073201bdc544f9f9aaa1893e6d6417c
+  summary: "City of Martinsville, Virginia ArcGIS Online organization, hosted feature service Parcels_06_30_25 (item b073201bdc544f9f9aaa1893e6d6417c), public, query only, free, no login, token or fee. The martinsville-va.gov 'Geographic Information System (GIS)' page (/387) redirects to the city GIS experience (79ccfd87) whose web map (83477ee8) shows this layer as 'Parcels'. No licenseInfo, accessInformation, description or tags on the item and no description or copyrightText on the layer (read 2026-12-15); the experience carries no disclaimer or license text, and no GIS data-sale, redistribution or mailing-list wording was found on the city site (research notes county_check30.md). services8.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); martinsville-va.gov/robots.txt allows these pages (Crawl-delay 10; research pass); no /llms.txt on either."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

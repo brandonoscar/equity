@@ -1,0 +1,240 @@
+_note: PROPOSED judgment sides, inferred deterministically from party names (src/equity/quality/party_sides.py).
+  Not applied to stored data; applying or reloading needs the owner's review. 'unclear'
+  instruments get no side.
+sources:
+  ms.desoto.recorder_index:
+    ORD:
+      instruments: 966
+      sided: 164
+      coverage: 0.17
+      rule: person=debtor, financial/government=creditor
+      party_class:
+        person: 2988
+        business: 760
+        government: 169
+        financial: 147
+    QAC:
+      instruments: 44
+      sided: 28
+      coverage: 0.636
+      rule: person=debtor, financial/government=creditor
+      party_class:
+        person: 341
+        financial: 15
+        government: 50
+        business: 42
+    CCD:
+      instruments: 31
+      sided: 26
+      coverage: 0.839
+      rule: person=debtor, financial/government=creditor
+      party_class:
+        person: 137
+        financial: 49
+        government: 12
+        business: 21
+    JDG:
+      instruments: 17
+      sided: 7
+      coverage: 0.412
+      rule: person=debtor, financial/government=creditor
+      party_class:
+        person: 66
+        business: 11
+        financial: 14
+        government: 8
+    ADJ:
+      instruments: 6
+      sided: 5
+      coverage: 0.833
+      rule: person=debtor, financial/government=creditor
+      party_class:
+        person: 15
+        business: 9
+        financial: 10
+        government: 1
+    COD:
+      instruments: 6
+      sided: 1
+      coverage: 0.167
+      rule: person=debtor, financial/government=creditor
+      party_class:
+        person: 39
+        government: 1
+        financial: 1
+        business: 3
+    JDF:
+      instruments: 4
+      sided: 2
+      coverage: 0.5
+      rule: person=debtor, financial/government=creditor
+      party_class:
+        person: 14
+        business: 3
+        financial: 5
+    DEC:
+      instruments: 3
+      sided: 0
+      coverage: 0.0
+      rule: person=debtor, financial/government=creditor
+      party_class:
+        person: 11
+    DJU:
+      instruments: 2
+      sided: 1
+      coverage: 0.5
+      rule: person=debtor, financial/government=creditor
+      party_class:
+        person: 13
+        government: 1
+        financial: 2
+        business: 1
+    AJD:
+      instruments: 1
+      sided: 1
+      coverage: 1.0
+      rule: person=debtor, financial/government=creditor
+      party_class:
+        person: 13
+        government: 2
+        financial: 1
+    BKO:
+      instruments: 1
+      sided: 1
+      coverage: 1.0
+      rule: person=debtor, financial/government=creditor
+      party_class:
+        person: 3
+        financial: 2
+    CTJ:
+      instruments: 1
+      sided: 1
+      coverage: 1.0
+      rule: person=debtor, financial/government=creditor
+      party_class:
+        person: 9
+        business: 2
+        government: 2
+  nc.avery.recorder_index:
+    OD:
+      instruments: 94
+      sided: 24
+      coverage: 0.255
+      rule: person=debtor, financial/government=creditor
+      party_class:
+        person: 423
+        financial: 26
+        business: 66
+        government: 10
+  nc.forsyth.recorder_index:
+    ORDER:
+      instruments: 167
+      sided: 94
+      coverage: 0.563
+      rule: person=debtor, financial/government=creditor
+      party_class:
+        government: 73
+        person: 530
+        financial: 135
+        business: 149
+    JUDGMENT:
+      instruments: 163
+      sided: 101
+      coverage: 0.62
+      rule: person=debtor, financial/government=creditor
+      party_class:
+        government: 141
+        person: 586
+        financial: 144
+        business: 126
+  ny.dutchess.clerk_index:
+    Transcript of Judgment:
+      instruments: 69219
+      sided: 31942
+      coverage: 0.461
+      rule: person=debtor, financial/government=creditor
+      party_class:
+        person: 94888
+        financial: 34580
+        business: 17909
+        government: 9705
+    Clerk's Minutes Judgment (C):
+      instruments: 15098
+      sided: 12291
+      coverage: 0.814
+      rule: person=debtor, financial/government=creditor
+      party_class:
+        person: 19595
+        business: 5283
+        financial: 10754
+        government: 1576
+    Default Judgment:
+      instruments: 686
+      sided: 358
+      coverage: 0.522
+      rule: person=debtor, financial/government=creditor
+      party_class:
+        person: 1163
+        government: 518
+        business: 200
+        financial: 2
+  oh.crawford.recorder_index:
+    ABSTRACT JUDGEMENT LIEN:
+      instruments: 2
+      sided: 1
+      coverage: 0.5
+      rule: person=debtor, financial/government=creditor
+      party_class:
+        government: 2
+        person: 4
+  oh.gallia.recorder_index:
+    JUDGMENT ENTRY:
+      instruments: 77
+      sided: 57
+      coverage: 0.74
+      rule: person=debtor, financial/government=creditor
+      party_class:
+        person: 162
+        government: 66
+        business: 4
+        financial: 5
+    ABSTRACT JUDGMENT:
+      instruments: 8
+      sided: 8
+      coverage: 1.0
+      rule: person=debtor, financial/government=creditor
+      party_class:
+        person: 8
+        government: 11
+  oh.knox.recorder_index:
+    JUDGMENT ENTRY:
+      instruments: 35
+      sided: 16
+      coverage: 0.457
+      rule: person=debtor, financial/government=creditor
+      party_class:
+        person: 138
+        government: 15
+        business: 18
+        financial: 6
+  oh.meigs.recorder_index:
+    JUDGMENT:
+      instruments: 72
+      sided: 51
+      coverage: 0.708
+      rule: person=debtor, financial/government=creditor
+      party_class:
+        person: 158
+        financial: 37
+        business: 15
+        government: 42
+    JUDGE ENTRY:
+      instruments: 12
+      sided: 4
+      coverage: 0.333
+      rule: person=debtor, financial/government=creditor
+      party_class:
+        person: 20
+        financial: 4
+        government: 2
+        business: 2
