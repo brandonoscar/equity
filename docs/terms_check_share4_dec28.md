@@ -4,14 +4,14 @@ Rows of `docs/unchecked_sites_dec28.csv` (branch `claude/unchecked-sites-dec28`)
 42 sites, of which 41 were checked and 1 is marked "leave alone". The 106 unclear sources on the
 terms page are not part of this share.
 
-**Result:** 10 allowed, 8 barred, 23 unclear (two of the unclear sites are mostly allowed: one
+**Result:** 10 allowed, 7 barred, 24 unclear (two of the unclear sites are mostly allowed: one
 ArcGIS host with 137 of 138 layers allowed, and one S3 host with 1 of 2 sources allowed).
 
 | Verdict | Sites |
 |---|---|
 | allowed | 4, 9, 14, 19 (WV recorder indexes), 24, 149, 154, 164, 174 (WV sheriff tax sites), 194 (services9.arcgis.com, 62 layers) |
-| barred | 29, 34, 39, 159, 169, 179, 199, 204: robots.txt gave no answer, which the project rule counts as disallow (34 and 179 only because this machine cannot reach their ports) |
-| unclear | 44 to 139 (20 federal court RSS feeds, one PACER sentence), 144 (Iron UT layer licence unreadable), 184 (NC voter file), 189 (Umatilla OR, one layer) |
+| barred | 29, 34, 159, 169, 179, 199, 204: robots.txt gave no answer, which the project rule counts as disallow (34 and 179 only because this machine cannot reach their ports) |
+| unclear | 39 to 139 (21 federal court RSS feeds, one PACER sentence), 144 (Iron UT layer licence unreadable), 184 (NC voter file), 189 (Umatilla OR, one layer) |
 
 ## How it was checked
 
@@ -20,7 +20,7 @@ ArcGIS host with 137 of 138 layers allowed, and one S3 host with 1 of 2 sources 
   CAPTCHA, login, form post or accepted terms. Nothing was paused, deleted or changed.
 - A first agent read robots.txt and the terms and saved the pages. A second agent judged the saved
   pages without seeing the first verdict and without fetching anything.
-- **Agreement: 41 of 41 sites and all 241 sources got the same verdict from both readers.** The
+- **Agreement: 41 of 41 sites and all 241 sources got the same verdict from both readers** (39 was judged barred by both on the first, silent reading and moved to unclear after the retry). The
   only difference is how site 189 is summed up (first reader "unclear" because one layer differs,
   second "allowed" for the site); per source both say 137 allowed, `or.umatilla.parcels` unclear.
 - Project rule used: robots.txt 5xx or no answer = disallow; 404 = no file = allowed. Both readers
@@ -38,7 +38,7 @@ ArcGIS host with 137 of 138 layers allowed, and one S3 host with 1 of 2 sources 
 | 24 | `boone.softwaresystems.com` | `wv.boone.delinquent_taxes` | allowed | no file (404) | THE BOONE COUNTY SHERIFF DISCLAIMS ANY LIABILITY AND/OR LOSS ARISING FROM THE USE OF AND/OR RELIANCE UPON SAID INFORMATION. | http://boone.softwaresystems.com/index.html |
 | 29 | `caselook.lebanonohio.gov` | `oh.lebanon.municipal_civil_judgments` | barred | no answer (curl 35: connection reset by peer, TLS handshake) |  | https://caselook.lebanonohio.gov/robots.txt |
 | 34 | `documentsearch.payettecounty.org:444` | `id.payette.recorder_index` | barred | no answer (curl 35: connection reset; this session's agent proxy cannot tunnel non-443 HTTPS ports) |  |  |
-| 39 | `ecf.alnb.uscourts.gov` | `us.alnb.rss` | barred | no answer (curl: (52) Empty reply from server) |  | https://ecf.alnb.uscourts.gov/robots.txt |
+| 39 | `ecf.alnb.uscourts.gov` | `us.alnb.rss` | unclear | no file (404 on a second try at 22:51 UTC; the first try got an empty reply) | Misuse includes, but is not limited to, using an automated process to repeatedly access those portions of the PACER application that do not assess a fee (i.e., calendar events report or case header information) for purposes of collecting case information. | https://pacer.uscourts.gov/policy-procedures |
 | 44 | `ecf.cacd.uscourts.gov` | `us.cacd.rss` | unclear | no file (HTTP/1.0 404 Not Found) | Misuse includes, but is not limited to, using an automated process to repeatedly access those portions of the PACER application that do not assess a fee (i.e., calendar events report or case header information) for purposes of collecting case information. | https://pacer.uscourts.gov/policy-procedures |
 | 49 | `ecf.casd.uscourts.gov` | `us.casd.rss` | unclear | no file (HTTP/1.0 404 Not Found) | Misuse includes, but is not limited to, using an automated process to repeatedly access those portions of the PACER application that do not assess a fee (i.e., calendar events report or case header information) for purposes of collecting case information. | https://pacer.uscourts.gov/policy-procedures |
 | 54 | `ecf.flmb.uscourts.gov` | `us.flmb.rss` | unclear | no file (HTTP/1.0 404 Not Found) | Misuse includes, but is not limited to, using an automated process to repeatedly access those portions of the PACER application that do not assess a fee (i.e., calendar events report or case header information) for purposes of collecting case information. | https://pacer.uscourts.gov/policy-procedures |
@@ -78,7 +78,7 @@ Date of every reading: 2026-12-28.
 
 ## Open questions for the owner
 
-1. **Federal court RSS feeds (20 sites, `us.*.rss`).** robots.txt allows each of these feeds. PACER's
+1. **Federal court RSS feeds (21 sites, `us.*.rss`).** robots.txt allows each of these feeds. PACER's
    Policy & Procedures (https://pacer.uscourts.gov/policy-procedures) says: "Misuse includes, but is
    not limited to, using an automated process to repeatedly access those portions of the PACER
    application that do not assess a fee (i.e., calendar events report or case header information)
@@ -95,6 +95,9 @@ Date of every reading: 2026-12-28.
    answer?
 
 ## Rechecks needed (not a site's own answer)
+
+A second robots.txt request at 22:51 to 22:52 UTC: 39 answered (404, now unclear like the other courts); 29, 159, 199 and 204 still gave no answer and 169 again answered 503.
+
 
 - 34 (Payette ID, port 444) and 179 (Humboldt NV, port 8443): this machine's proxy cannot open
   HTTPS on ports other than 443, so the request never reached the county. Recheck from a machine
