@@ -36,24 +36,30 @@ party_roles:
 judgment_entries:
   default:
     - "(FINAL )?(ORDER (AND|OF|FOR|GRANTING|ON) )?(FINAL )?DEFAULT (FINAL )?JUDGMENT( ORDER)?( AND (FINAL )?ORDER)?( (AGAINST|AS TO) (THE )?DEFENDANTS?\\b.*)?"
+    # Seen in the first loaded days (2026-12-25): "DEFAULT AND JUDGMENT", "ORDER GRANTING
+    # PLAINTIFF'S DEFAULT JUDGMENT".
+    - "DEFAULT AND JUDGMENT"
+    - "ORDER GRANTING PLAINTIFF'?S'? (MOTION FOR )?DEFAULT JUDGMENT"
   consent:
     - "(FINAL )?(ORDER AND )?(FINAL )?CONSENT (FINAL )?(ORDER AND )?JUDGMENT( ORDER)?( AND ORDER)?( (AGAINST|AS TO) (THE )?DEFENDANTS?\\b.*)?"
   other:
     - "(FINAL )?(ORDER AND )?(FINAL )?JUDGMENT( AND (FINAL )?ORDER)?"
+    - "ORDER GRANTING FOREIGN JUDGMENT"  # another court's judgment, registered here
 event_entries:
   execution_issued:
     - "(ALIAS |AMENDED )?FI FA('?S)?( HAS BEEN)?( ISSUED)?"
   satisfied:
-    - "(NOTICE OF )?SATISFACTION OF (THE )?(DEFAULT |CONSENT |FINAL )?JUDGMENT"
+    - "(NOTICE OF )?SATISFACTION ?OF ?(THE )?(DEFAULT |CONSENT |FINAL )?JUDGMENT"
     - "(DEFAULT |CONSENT |FINAL )?JUDGMENT SATISFIED"
   vacated:
     - "ORDER (GRANTING MOTION TO )?(VACAT|SET)(E|ING)? (ASIDE )?(THE )?(DEFAULT |CONSENT |FINAL )?JUDGMENT"
 # TODO(Brandon): a cancelled fi. fa. is reported (execution_cancelled issue), not loaded as a
 # satisfaction: the docket does not say why it was cancelled. O.C.G.A. 9-13-80 has a paid
 # creditor direct the clerk to cancel it, so it most often means paid.
-cancelled_execution: "(CANCELLATION OF (THE )?FI FA|FI FA CANCELL?ED|CANCELL?ED FI FA)"
-# Entries that mention a judgment and are not one. Any other unread mention is reported.
-not_a_judgment: "MOTION|REQUEST|BRIEF|CERTIFI|MEMORANDUM|COMPLAINT|PETITION|AFFIDAVIT|PROPOSED|NOTICE|RESPONSE|INTERROGATOR|DISCOVERY|DORMANT|LETTER|HEARING|RULE NISI|EXHIBIT"
+cancelled_execution: "(CANCELLATION OF (THE )?FI FA|FI FA (CANCELL?ED|CANCELL?ATION)|CANCELL?ED FI FA)"
+# Entries that mention a judgment or a fi. fa. and are neither. Any other unread mention is
+# reported. NULLA BONA is the sheriff's return that no property was found.
+not_a_judgment: "MOTION|REQUEST|BRIEF|CERTIFI|MEMORANDUM|COMPLAINT|PETITION|AFFIDAVIT|PROPOSED|NOTICE|RESPONSE|INTERROGATOR|DISCOVERY|DORMANT|LETTER|HEARING|RULE NISI|EXHIBIT|NULLA BONA"
 # judgment_detail.entry_method; a type not listed is unknown.
 entry_methods:
   default: default

@@ -171,9 +171,16 @@ def test_judgments_obligors_and_events() -> None:
         ("EFILED DOCUMENT:DEFAULT JUDGMENT ORDER", "default"),
         ("DEFAULT JUDGMENT AND ORDER AGAINST DEFENDANTS A AND B", "default"),
         ("EFILED DOCUMENT:FINAL CONSENT JUDGMENT", "consent"),
+        ("DEFAULT AND JUDGMENT", "default"),
+        ("ORDER GRANTING PLAINTIFF'S DEFAULT JUDGMENT", "default"),
         ("JUDGMENT", "other"),
+        ("ORDER GRANTING FOREIGN JUDGMENT", "other"),
+        ("SATISFACTIONOFJUDGMENT", "satisfied"),
         ("AMENDED FI. FA.", "execution_issued"),
         ("FIFA CANCELLED", "cancelled_execution"),
+        ("FI. FA. CANCELLATION", "cancelled_execution"),
+        ("FI. FA. NULLA BONA", None),
+        ("NOTICE OF FOREIGN JUDGMENT", None),
         ("DEFAULT JUDGMENT AS TO LIABILITY", None),  # not the whole judgment: unread
         ("MOTION FOR DEFAULT JUDGMENT", None),
         ("REQUEST TO ISSUE FI FA", None),
@@ -186,6 +193,13 @@ def test_entry_rules(entry: str, read: str | None) -> None:
     found = rc.parse_docket(_docket([], [("1/2/2019", entry)]), CFG)
     assert [e["value"] for e in found["entries"]] == ([read] if read else [])
     assert found["unread"] == (1 if "LIABILITY" in entry else 0)
+
+
+def test_an_entry_no_rule_reads_is_counted() -> None:
+    for entry in ("FINAL JUDGMENT & DECREE FOR DEFENDANT", "FI. FA. RETURNED",
+                  "DECISION FROM THE COURT OF APPEALS - JUDGMENT AFFIRMED"):  # fmt: skip
+        found = rc.parse_docket(_docket([], [("1/2/2019", entry)]), CFG)
+        assert (found["entries"], found["unread"]) == ([], 1), entry
 
 
 def test_answers_that_are_incomplete_are_refused() -> None:

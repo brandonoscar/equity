@@ -75,3 +75,27 @@ def test_main_exits_nonzero_on_alerts(tmp_path: Path, capsys: pytest.CaptureFixt
     health.write_text(json.dumps({"results": [_r("s", rows=10)]}))
     assert hh.main([*args, "--now", "2026-11-23T09:00:00+00:00"]) == 1
     assert '"row_drop"' in capsys.readouterr().out
+
+
+def test_a_source_not_checked_keeps_its_last_answer_and_raises_nothing(tmp_path: Path) -> None:
+    hist, lake = tmp_path / "h", tmp_path / "lake"
+    hh.check([_r("a"), _r("b", ok=False, detail="HTTP 503")], hist, lake, NOW - timedelta(days=2))
+    skip = {"rows": None, "ok": False, "detail": hh.NOT_CHECKED, "fields": ()}
+    for back in (1, 0):  # two days without an answer still name the day of the last one
+        out = hh.check([{**_r("a"), **skip}, {**_r("b"), **skip}, {**_r("c"), **skip}],
+                       hist, lake, NOW - timedelta(days=back))  # fmt: skip
+        assert out["alerts"] == []
+    a, b, c = (out["sources"][s] for s in "abc")
+    assert a["ok"] and a["rows"] == 1000 and a["not_checked"]
+    assert a["checked_on"] == b["checked_on"] == "2026-11-21"
+    assert not b["ok"] and b["down_since"] == "2026-11-21"
+    assert c["not_checked"] and "checked_on" not in c
+
+
+def test_a_source_that_stays_down_keeps_the_day_it_went_down(tmp_path: Path) -> None:
+    hist, lake = tmp_path / "h", tmp_path / "lake"
+    hh.check([_r("a")], hist, lake, NOW - timedelta(days=3))
+    for back in (2, 1, 0):
+        out = hh.check([_r("a", ok=False, detail="x")], hist, lake, NOW - timedelta(days=back))
+        assert out["sources"]["a"]["down_since"] == "2026-11-21"
+    assert "down_since" not in hh.check([_r("a")], hist, lake, NOW)["sources"]["a"]

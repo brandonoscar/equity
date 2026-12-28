@@ -1,0 +1,20 @@
+# Tarrant County (TX) Clerk: judgments of the three County Courts at Law, from the clerk's
+# monthly activity report to the state (src/equity/adapters/tx/oca_reports.py). The clerk's pages
+# now post totals only; this is the one detailed report found published (2026-12-23). Add a month
+# here when another is. No amounts and no addresses.
+platform: tx_oca_reports
+source_id: tx.tarrant.county_civil_judgments
+name: Tarrant County Courts at Law
+county_fips: "48439"
+court_level: county
+uid_prefix: tx.tarrant.county
+files:
+  - https://www.tarrantcountytx.gov/content/dam/main/county-clerk/CCLSummarySept2026.pdf
+money_kinds: [Consumer/Commercial/Debt, Other Contract, Motor Vehicle, Other Injury or Damage]
+skip_kinds: []
+terms:
+  url: https://www.tarrantcountytx.gov/en/county-clerk/civil-courts.html
+  summary: "Tarrant County Clerk monthly report to the Office of Court Administration (Government Code 71.035): a public PDF file, no login, fee or CAPTCHA. The clerk's civil courts page links no terms of use (checked 2026-12-23). robots.txt allows the file."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,115 @@
+{
+ "broken": [],
+ "cases": [
+  {
+   "amount": "$ 1,490.85",
+   "cause": "CONTRACT/NOTE",
+   "claimed": "$ 1,490.85",
+   "disposition": "J-AGAINST",
+   "docket": [
+    {
+     "day": "04/09/2019",
+     "text": "CERTIFICATE OF JUDGMENT TEST FILED WITH TEST"
+    },
+    {
+     "day": "03/20/2019",
+     "text": "CERTIFICATE OF JUDGMENT $15.00"
+    },
+    {
+     "day": "03/08/2019",
+     "text": "JUDGMENT: TEST-FOR TEST TEST TEST(TEST).TEST.A. IN THE AMOUNT OF $1490.85."
+    },
+    {
+     "day": "03/08/2019",
+     "text": "JUDGMENT: TEST-AGAINST TEST, TEST TEST. IN THE AMOUNT OF $1490.85."
+    },
+    {
+     "day": "03/08/2019",
+     "text": "JUDGMENT ENTRY TEST BY TEST & TEST TO TEST"
+    }
+   ],
+   "filed": "10/02/2018",
+   "judged": "03/08/2019",
+   "number": "CVF1800855",
+   "parties": [
+    {
+     "address": "7922 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 55E62C NA",
+     "outcome": "J-FOR",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "402 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 8444E4",
+     "outcome": "J-AGAINST",
+     "side": "Defendant"
+    }
+   ],
+   "rate": "",
+   "satisfied": ""
+  },
+  {
+   "amount": "$ 803.20",
+   "cause": "CONTRACT/NOTE",
+   "claimed": "$ 803.20",
+   "disposition": "J-AGAINST",
+   "docket": [
+    {
+     "day": "08/20/2020",
+     "text": "CASE SATISFIED AS TO TEST TEST TEST TEST TEST ."
+    },
+    {
+     "day": "08/20/2020",
+     "text": "SATISFACTION OF JUDGMENT"
+    },
+    {
+     "day": "03/20/2020",
+     "text": "RELEASE OF TEST"
+    },
+    {
+     "day": "03/06/2019",
+     "text": "JUDGMENT: TEST-FOR TEST TEST TEST TEST TEST IN THE AMOUNT OF $803.20. INTEREST FROM 03/06/2019 AT THE RATE OF 5.000%"
+    },
+    {
+     "day": "03/06/2019",
+     "text": "JUDGMENT: TEST-AGAINST TEST, TEST IN THE AMOUNT OF $803.20. INTEREST FROM 03/06/2019 AT THE RATE OF 5.000%"
+    },
+    {
+     "day": "02/12/2019",
+     "text": "MOTION FOR DEFAULT JUDGMENT"
+    }
+   ],
+   "filed": "10/02/2018",
+   "judged": "03/06/2019",
+   "number": "CVF1800858",
+   "parties": [
+    {
+     "address": "6973 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 5EB464",
+     "outcome": "J-FOR",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "8208 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 7F1BB3",
+     "outcome": "J-AGAINST",
+     "side": "Defendant"
+    }
+   ],
+   "rate": "5.000",
+   "satisfied": "08/20/2020"
+  }
+ ],
+ "cases_opened": 11,
+ "day": "2018-10-02",
+ "left_out": {
+  "creditor": 0,
+  "no_judgment": 0
+ },
+ "listed": 29,
+ "total": 29
+}
