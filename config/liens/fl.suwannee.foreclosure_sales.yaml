@@ -1,0 +1,29 @@
+source_id: fl.suwannee.foreclosure_sales
+state: FL
+county_fips: "12121"
+# Suwannee County Clerk of the Circuit Court (Live Oak), 'Current Foreclosure Sales Listing': a
+# Word file with each case set for sale: case number, sale date, defendant(s). Read 2026-12-23
+# (updated December 15, 2026): 8 cases. A foreclosure sale list is LIS_PENDENS dated the day it
+# was read (no filing date is printed). No amount, address or parcel is printed, so rows match by
+# name only.
+api: listing
+parser: suwannee_foreclosures
+min_interval_s: 2.0
+url: https://www.suwgov.org/court-services/foreclosures/
+link_from:
+  page: https://www.suwgov.org/court-services/foreclosures/
+  pattern: '\.docx'
+  text: 'Current Foreclosure Sales Listing'
+listed_on: listed_on
+date_field: listed_on
+uid: case_no
+doc_type: LIS_PENDENS
+doc_type_raw: Suwannee County foreclosure sale
+parties:
+  - {role: debtor, name: defendants, split: ' | '}
+terms:
+  url: https://www.suwgov.org/court-services/foreclosures/
+  summary: "Suwannee County FL Clerk of the Circuit Court website, public page and file, no login, CAPTCHA or fee. The footer links accessibility pages only and says 'All Rights Reserved': no terms of use found, no limit on automated access or reuse stated (checked 2026-12-23). robots.txt disallows only /wp-admin/, no group for named AI crawlers."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

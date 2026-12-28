@@ -18,6 +18,8 @@ recording day:
 
 A day with exactly one document answers with that document's own page (Document Details)
 instead of a list; it is read as a one-document result.
+A county with months_through set is read a calendar month at a time up to that date: the
+search takes any date range, shows no cap, and each document prints its recording date.
 
 A document gives its number (2025-004114), the recording date, its type or types ("DOT: DEED OF
 TRUST", or by name alone on most counties' pages; a document with several titles lists each,
@@ -40,7 +42,7 @@ from urllib.parse import urlsplit
 
 from equity.adapters.day_index import DayIndexAdapter, DaySearch, SearchRefused
 from equity.adapters.day_index import platform_adapters as _platform_adapters
-from equity.adapters.recorder_platform import ALWAYS_EXCLUDED
+from equity.adapters.recorder_platform import ALWAYS_EXCLUDED, us_date
 
 PLATFORM = "helion_drr"
 PAGE_SIZE = 500  # the largest page the site offers ("Show 500")
@@ -267,17 +269,30 @@ class HelionDrr(DayIndexAdapter):
         return frozenset(c for c, spec in cfg.codes.items() if spec.doc_type != "OTHER")
 
     def search(self, day: date, all_pages: bool = True) -> DaySearch:
+        return self._read(day, day, all_pages)
+
+    def search_window(self, first: date, last: date) -> DaySearch:
+        found = self._read(first, last, True)
+        dates = [us_date(d["filed"]) for d in found.docs]
+        if any(d is None or not first <= d <= last for d in dates):
+            raise SearchRefused(f"{self.source_id}: a document outside {first} to {last}")
+        return found
+
+    def _read(self, first: date, last: date, all_pages: bool) -> DaySearch:
         base = self.config.base_url
         names = {c: v.name or c for c, v in self.config.codes.items()} | dict(self.config.excluded)
-        self._agree()
-        home = self.page(base, self.client.get(base))
-        form = form_fields(home, "Criteria.Filter.RecordingDateStart")
+        form = None
+        for _ in range(2):  # once in a few hundred searches the agreement does not take
+            self._agree()
+            home = self.page(base, self.client.get(base))
+            form = form_fields(home, "Criteria.Filter.RecordingDateStart")
+            if form is not None:
+                break
         if form is None:
             raise SearchRefused(f"{self.source_id}: the search page has no recording-date form")
         action, fields = form
-        us = day.strftime("%m/%d/%Y")
-        fields["Criteria.Filter.RecordingDateStart"] = us
-        fields["Criteria.Filter.RecordingDateEnd"] = us
+        fields["Criteria.Filter.RecordingDateStart"] = first.strftime("%m/%d/%Y")
+        fields["Criteria.Filter.RecordingDateEnd"] = last.strftime("%m/%d/%Y")
         url = self._origin() + action
         answer = self.page(url, self.client.post_form(url, fields))
         total = parse_total(answer)
@@ -285,7 +300,7 @@ class HelionDrr(DayIndexAdapter):
         if total is None:
             only = parse_one(answer, names, typed)
             if only is None:
-                raise SearchRefused(f"{self.source_id}: no result count in the answer to {day}")
+                raise SearchRefused(f"{self.source_id}: no result count in the answer to {first}")
             return DaySearch(total=1, unit="documents", read=1, cap=None, pages=1, docs=[only])
         docs = parse_docs(answer, names, typed)
         pages = 1

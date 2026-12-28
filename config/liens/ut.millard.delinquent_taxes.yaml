@@ -1,0 +1,38 @@
+source_id: ut.millard.delinquent_taxes
+state: UT
+county_fips: "49027"
+# Millard County UT (Fillmore) 2025 Delinquent Tax List (Utah Code 59-2-1332.5: published each
+# December): parcels whose 2025 taxes were unpaid after December 1, 2025. One printed line per
+# account: account, owner, parcel number and total due. The county posts one file a year at a new
+# address; the 2026 list was not up on 2026-12-23. One instrument per account, dated
+# December 31 of the year.
+api: pdf
+url: https://millardcounty.gov/wp-content/uploads/2025/12/2025-Deliquent-List.pdf
+header: Millard
+pdf_blocks:
+  start: '^\s*[0-9]{6,7}.*Parcel:'
+  drop: '^(?!.*Parcel:)'
+  doc_fields:
+    tax_year: 'for the Year\s*(20[0-9]{2})'
+  fields:
+    account: '^\s*([0-9]{6,7})'
+    owner: '^\s*[0-9]{6,7}\s*(.+?)\s*Parcel:'
+    parcel: 'Parcel:\s*(\S+)\s*Total Due'
+    amount: 'Total Due:\s*\$([0-9][0-9,]*\.[0-9]{1,2})'
+  require: [account, amount, tax_year]
+year_end_dates: [tax_year]
+date_field: tax_year
+uid: [tax_year, account]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Millard County delinquent tax list
+amount: amount
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Millard County Treasurer}
+parcel: {kind: pin, field: parcel, county_fips: "49027"}
+terms:
+  url: https://millardcounty.gov/your-government/elected-officials/treasurer/delinquent-tax-listing/
+  summary: "Millard County UT public file, no login, CAPTCHA or fee. No terms of use found on the page. robots.txt disallows /wp-admin/ only."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

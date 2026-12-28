@@ -259,8 +259,11 @@ can have hundreds): the right name comes back, and `--state` or `--kind` narrows
 - **Net equity.** Where the county has recorder data in the index, `parcel_equity` (stored
   by `compact`) is the latest value minus mortgages and deeds of trust recorded against the
   parcel that no recorded release points at (`instrument_refs`). A mortgage with no amount
-  makes `equity_est` NULL (`principal_unknown`). Counties without recorder data get no row:
-  senior debt there is unknown, not zero. Net equity stays gross value minus recorded open
+  makes `equity_est` NULL (`principal_unknown`). A county where no mortgage is tied to a parcel
+  gets no row: senior debt there is unknown, not zero. Where under 95% of the loaded mortgages
+  are tied to a parcel (`mortgage_search` = `partly_searched`; rule in
+  `equity.mortgage_search`, counts per county in `v_mortgage_search`), `equity_est` is NULL
+  too, and `equity_partial_est` holds the value less the mortgages that were found. Net equity stays gross value minus recorded open
   mortgages: delinquent property tax is shown beside it, never netted from it
   (`parcel_equity.tax_delinquency_listings`, `leads.tax_delinquent_parcels`: counts of the
   `tax_delinquencies` listings, which print no amount).
@@ -501,6 +504,7 @@ as YAML, overrides the file's), leaves out restricted debt kinds and writes
 | `debtor_plaintiff_pending` | per lead with open debts and same-name plaintiff on a case with no judgment: the case (name-match lead) | `debtor_refs`, `plaintiff_ref`, `case_ref`, `defendant_refs` |
 | `debtor_holds_mortgage_or_contract` | per lead with open debts whose name is the lender on an open mortgage or deed of trust, or the vendor on a land contract, on another's parcel: a note receivable (name-match lead) | `debtor_refs`, `holder_ref`, `document_ref`, `parcel_uids`, `obligor_refs` |
 | `lender_sued_mortgagor` | per open mortgage whose lender later sued a party with the borrower's name (name-match lead) | `mortgage_ref`, `lender_ref`, `borrower_ref`, `case_ref`, `plaintiff_ref`, `defendant_ref` |
+| `open_mortgage_same_lender_prior` | per open mortgage, parcel and earlier mortgage on that parcel from a lender of the same name: a refinance whose earlier loan may be paid (release missing or late) or two loans that stack, with the earlier one's release of record; the lead fact sheet lists the same rows per parcel (`open_mortgages_same_lender_prior`) | `mortgage_ref`, `prior_ref`, `prior_release_ref`, `lender_ref`, `prior_lender_ref`, `parcel_uid` |
 
 `--parcel` also carries `bankruptcy_facts` (the stored `co_owner_in_bankruptcy` rows of the
 parcel: an owner of record with the name of a bankruptcy debtor of the state while another

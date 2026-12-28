@@ -17,6 +17,20 @@ stem seen ("2026-MT-"), then that stem plus one more digit, until every search i
 A number stem not among the first SEARCH_CAP cases is not searched; a prefix still at the cap
 after its last digit is a data_issue 'search_capped'.
 
+Some counties run the vendor's older civil portal instead (platform countysuite_portal: Centre,
+Lebanon; class CountySuitePortal), whose own page asks
+
+    POST <base>CaseSearch/Search                      cases opened that day, one row per judgment
+    POST <base>CivilCourt/Redirect/Case/Judgments     {"CaseIds": [...]}: those cases' judgments
+
+The second answer carries each contact's whole record (address, and identity number fields that
+were blank in every record checked, 2026-12-23). Only names, sides, filing date, amount and
+disposition are taken from it, in memory: the rest is never written. Judgments the counties
+brought over from an older system (Centre and Lebanon before about 2022) often name no creditor,
+or no debtor: the case's plaintiff stands for a missing creditor (flagged, as below), and in
+the categories a config marks debtor_from_defendant its defendant stands for the debtor of a
+money judgment (flagged judgment_debtor_from_defendant); any other missing debtor stays missing.
+
 When the judgment was entered is not in the search answer. A case whose category is itself the
 judgment filing (config opens_with_judgment: an MDJ transcript, a confession, a certified copy of
 a judgment or lien) gets its judgment the moment it opens, so the case's opened date is the
@@ -48,6 +62,7 @@ a disposition mapped to 'ignore' is a docket step, not an end of the judgment (B
 
 from __future__ import annotations
 
+import html
 import json
 import math
 import re
@@ -68,6 +83,7 @@ from equity.matching.orgs import classify, clean
 from equity.schema.ids import stable_id
 
 PLATFORM = "countysuite"
+PORTAL = "countysuite_portal"
 COURTS_DIR = CONFIG_DIR / "courts_state"
 PAGE_SIZE = 500
 # The case search reports at most this many cases ("Total" stops there and later rows come back
@@ -76,6 +92,11 @@ PAGE_SIZE = 500
 SEARCH_CAP = 2000
 NUMBER_STEM = re.compile(r"^(.*?-)\d")
 HEALTH_DAY = date(2026, 12, 1)
+# The portal's search stops near 2,000 rows without saying so (a year's search: 1,999 rows in
+# Centre, 1,998 in Lebanon, 2026-12-23) and wants some search text: "%" matches every case.
+PORTAL_CAP = 1900
+PORTAL_BATCH = 50
+_BREAK = re.compile(r"<[^>]+>")
 # judgment_detail and judgment_lien_filing values a category may set (V0025/V0026 CHECKs).
 COURT_LEVELS = ("small_claims", "justice", "municipal", "county", "district", "circuit",
                 "superior", "administrative", "other")  # fmt: skip
@@ -98,11 +119,15 @@ class Category:
     entry_method: str = "unknown"
     filing_kind: str = "docketed"
     judgment_type: str = "money"
+    # The case's defendant stands for a money judgment's debtor when its record names none
+    # (flagged 'judgment_debtor_from_defendant'). Only for categories that are about a debt.
+    debtor_from_defendant: bool = False
 
 
 @dataclass(frozen=True)
 class CountySuiteConfig:
     path: Path
+    platform: str
     source_id: str
     county: str
     fips: str
@@ -112,14 +137,16 @@ class CountySuiteConfig:
     categories: Mapping[str, Category]
     excluded: tuple[str, ...]
     excluded_words: tuple[str, ...]
+    excluded_plaintiffs: tuple[str, ...]
     dispositions: Mapping[str, str]
     terms: Mapping[str, Any]
 
 
 def load_config(path: Path, platform: str = PLATFORM) -> CountySuiteConfig:
     d = yaml.safe_load(path.read_text(encoding="utf-8"))
-    if d.get("platform") != platform:
-        raise ValueError(f"{path}: platform is not {platform}")
+    accepted = (PLATFORM, PORTAL) if platform == PLATFORM else (platform,)
+    if d.get("platform") not in accepted:
+        raise ValueError(f"{path}: platform is not {' or '.join(accepted)}")
     cats: dict[str, Category] = {}
     for name, spec in (d.get("categories") or {}).items():
         c = Category(**(spec or {}))
@@ -137,17 +164,20 @@ def load_config(path: Path, platform: str = PLATFORM) -> CountySuiteConfig:
     if not re.fullmatch(r"42\d{3}", fips):
         raise ValueError(f"{path}: fips is a Pennsylvania county code")
     return CountySuiteConfig(
-        path=path, source_id=str(d["source_id"]), county=str(d["county"]), fips=fips,
+        path=path, platform=str(d["platform"]), source_id=str(d["source_id"]),
+        county=str(d["county"]), fips=fips,
         base_url=str(d["base_url"]), first_day=date.fromisoformat(str(d["first_day"])),
         index_lag_days=int(d["index_lag_days"]), categories=cats,
         excluded=tuple(" ".join(str(x).split()).upper() for x in d.get("excluded") or ()),
         excluded_words=tuple(str(x).upper() for x in d.get("excluded_words") or ()),
+        excluded_plaintiffs=tuple(str(x).upper() for x in d.get("excluded_plaintiffs") or ()),
         dispositions=disp, terms=d["terms"],
     )  # fmt: skip
 
 
 def config_paths(directory: Path = COURTS_DIR, platform: str = PLATFORM) -> list[Path]:
-    rx = re.compile(rf"^platform:\s*{platform}\s*$", re.MULTILINE)
+    accepted = f"({PLATFORM}|{PORTAL})" if platform == PLATFORM else platform
+    rx = re.compile(rf"^platform:\s*{accepted}\s*$", re.MULTILINE)
     return sorted(p for p in directory.glob("*.yaml") if rx.search(p.read_text(encoding="utf-8")))
 
 
@@ -430,6 +460,7 @@ class CountySuite(Adapter):
                            detail={"case_uid": uid, "category": category})  # fmt: skip
         parties: dict[tuple[str, str], str] = {}
         plaintiffs: list[str] = []
+        defendants: list[str] = []
         for x in it.get("Participants") or []:
             name = text(x.get("Name"))
             role = role_of(text(x.get("Category")))
@@ -437,9 +468,17 @@ class CountySuite(Adapter):
                 parties.setdefault((role, clean(name)), name)
                 if role == "plaintiff":
                     plaintiffs.append(name)
+                elif role == "defendant":
+                    defendants.append(name)
         judgments: list[tuple[Mapping[str, Any], list[str], list[str], bool, bool]] = []
         for j in it.get("Judgments") or []:
             debtors, creditors, cut = judgment_names(j)
+            if not debtors and cat.debtor_from_defendant and money(j.get("Amount")):
+                debtors = list(dict.fromkeys(defendants))
+                if debtors:
+                    detail = {"judgment_uid": f"{uid}:J{j.get('CaseJudgmentId')}"}
+                    yield ctx.fact("data_issue", issue_code="judgment_debtor_from_defendant",
+                                   target_table="judgment_obligor", detail=detail)  # fmt: skip
             from_plaintiff = not creditors
             if from_plaintiff:
                 creditors = list(dict.fromkeys(plaintiffs))
@@ -534,10 +573,120 @@ class CountySuite(Adapter):
         yield ctx.fact("case_party", case_uid=uid, party_id=party_id, role=role)
 
 
+def portal_day(v: Any) -> str | None:
+    """'11/02/2026' -> '2026-11-02T00:00:00' (the shape day_of reads); anything else -> None."""
+    m = re.match(r"^(\d{2})/(\d{2})/(\d{4})", text(v))
+    return f"{m.group(3)}-{m.group(1)}-{m.group(2)}T00:00:00" if m else None
+
+
+def portal_name(contact: Any) -> str:
+    """'SMITH, JOHN A' or a company's name ('ACME LLC,' in the portal) from a contact record."""
+    c = contact.get("Contact") if isinstance(contact, dict) else None
+    if not isinstance(c, dict) or contact.get("IsPrivate"):
+        return ""
+    return text(c.get("LastNameFirstFullName") or c.get("FullName")).strip(" ,")
+
+
+def portal_participants(v: Any) -> list[dict[str, str]]:
+    """'Pla: ACME LLC,</br>Def: SMITH, JOHN' -> the two sides, as the public search names them."""
+    out = []
+    for part in _BREAK.split(str(v or "")):
+        side, _, name = part.partition(":")
+        category = {"PLA": "Plaintiff", "DEF": "Defendant"}.get(side.strip().upper())
+        if category and text(name).strip(" ,"):
+            out.append({"Name": html.unescape(text(name)).strip(" ,"), "Category": category})
+    return out
+
+
+def portal_judgment(r: Mapping[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+    """A judgment's record cut to (its search shape, its own record's shape)."""
+    names: dict[str, list[dict[str, str]]] = {"DEBTOR": [], "CREDITOR": []}
+    firsts = (("DEBTOR", r.get("DebtorContact")), ("CREDITOR", r.get("CreditorContact")))
+    others = ((key(x.get("Role")), x.get("CaseContact")) for x in r.get("Participants") or [])
+    for role, contact in (*firsts, *others):
+        name = portal_name(contact)
+        if role in names and name and {"Name": name} not in names[role]:
+            names[role].append({"Name": name})
+    short = {"CaseJudgmentId": r.get("CaseJudgmentId"), "Amount": r.get("Amount"),
+             "Debtors": names["DEBTOR"], "Creditors": names["CREDITOR"]}  # fmt: skip
+    return short, {k: r.get(k) for k in ("FilingDate", "Amount", "DispositionCategoryName",
+                                         "DispositionDate")}  # fmt: skip
+
+
+class CountySuitePortal(CountySuite):
+    """The older civil portal: fetch() turns its two answers into the public search's shape."""
+
+    def _ask(self, path: str, body: Mapping[str, Any], field: str) -> list[dict[str, Any]]:
+        resp = self._post(self.config.base_url + path, body)
+        if resp.status != 200:
+            raise RuntimeError(f"{self.source_id}: HTTP {resp.status} from {path}")
+        try:
+            data = json.loads(resp.content)
+        except ValueError as exc:
+            raise RuntimeError(f"{self.source_id}: {path} is not JSON") from exc
+        if not isinstance(data, dict) or not isinstance(data.get(field), list):
+            raise RuntimeError(f"{self.source_id}: {path} has no {field}")
+        return list(data[field])
+
+    def search(self, day: date, start: int = 0, text: str = "%") -> dict[str, Any]:
+        rows = self._ask("CaseSearch/Search", {
+            "caseSearchType": "CaseNumber", "userSearchString": text, "isJudgments": True,
+            "startDate": day.isoformat(), "endDate": day.isoformat(), "requestCategories": [],
+            "caseContactCategories": [], "includeAttorneysInSearch": False,
+        }, "caseSearchDTOs")  # fmt: skip
+        return {"Items": rows}
+
+    def fetch(self, request: FetchRequest) -> Fetched:
+        p = request.params
+        day = date.fromisoformat(p["day"])
+        limit = int(p["limit"]) if p.get("limit") else None
+        rows = self.search(day)["Items"]
+        cases: dict[int, dict[str, Any]] = {}
+        for r in sorted(rows, key=lambda r: (text(r.get("caseNumber")), int(r["caseId"]))):
+            names = [text(html.unescape(x)) for x in _BREAK.split(str(r["caseCategoryName"] or ""))]
+            category, subs = names[0], [x for x in names[1:] if x]
+            if (
+                int(r["caseId"]) in cases
+                or self.excluded(" ".join(names))
+                or self.excluded(category)
+            ):
+                continue
+            sides = portal_participants(r.get("caseParticipants"))
+            if any(w in key(x["Name"]) for x in sides if x["Category"] == "Plaintiff"
+                   for w in self.config.excluded_plaintiffs):  # fmt: skip
+                continue
+            cases[int(r["caseId"])] = {
+                "CaseId": int(r["caseId"]), "CaseNumber": r.get("caseNumber"),
+                "CategoryName": category, "SubCategoryName": subs[0] if subs else None,
+                "EnteredDate": portal_day(r.get("opened")),
+                "IsOpen": key(r.get("status")).startswith("OPEN"),
+                "Participants": sides, "Judgments": [],
+            }  # fmt: skip
+        ids = list(cases)[:limit]
+        records: dict[str, dict[str, Any]] = {}
+        for i in range(0, len(ids), PORTAL_BATCH):
+            batch = {"CaseIds": ids[i : i + PORTAL_BATCH]}
+            for r in self._ask("CivilCourt/Redirect/Case/Judgments", batch, "CaseJudgments"):
+                short, record = portal_judgment(r)
+                cases[int(r["CaseId"])]["Judgments"].append(short)
+                records[str(short["CaseJudgmentId"])] = record
+        if empty := [cases[i]["CaseNumber"] for i in ids if not cases[i]["Judgments"]]:
+            raise RuntimeError(f"{self.source_id}: {day}: no judgment record for {empty}")
+        url = f"{self.config.base_url}CaseSearch/Search?day={day.isoformat()}"
+        if limit is not None:
+            url += f"&limit={limit}"
+        body = {"day": day.isoformat(), "total": len(rows), "pages": 1,
+                "listed": len({r["caseId"] for r in rows}),
+                "capped": ["%"] if len(rows) >= PORTAL_CAP else [],
+                "cases": [cases[i] for i in ids], "judgment_records": records}  # fmt: skip
+        return Fetched(self.source_id, url, self.client.now(), 200, canonical_json(body),
+                       "application/json")  # fmt: skip
+
+
 def adapter_for(cfg: CountySuiteConfig) -> type[CountySuite]:
     return type(
         "CountySuite_" + cfg.source_id.replace(".", "_"),
-        (CountySuite,),
+        (CountySuitePortal if cfg.platform == PORTAL else CountySuite,),
         {"config": cfg, "source_id": cfg.source_id, "__module__": __name__},
     )
 

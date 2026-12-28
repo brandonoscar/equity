@@ -1,0 +1,140 @@
+{
+ "rows": [
+  {
+   "block": "6",
+   "list_date": "2026-02-25",
+   "location": "",
+   "lot": "17",
+   "owner": "TESTOWNER 696373",
+   "qualifier": "",
+   "total": "237.49"
+  },
+  {
+   "block": "6",
+   "list_date": "2026-02-25",
+   "location": "",
+   "lot": "22",
+   "owner": "TESTOWNER 562372",
+   "qualifier": "",
+   "total": "701.71"
+  },
+  {
+   "block": "7",
+   "list_date": "2026-02-25",
+   "location": "",
+   "lot": "8",
+   "owner": "TESTOWNER 7F9998",
+   "qualifier": "",
+   "total": "471.39"
+  },
+  {
+   "block": "7",
+   "list_date": "2026-02-25",
+   "location": "",
+   "lot": "15",
+   "owner": "TESTOWNER 7EF2E7",
+   "qualifier": "",
+   "total": "317.96"
+  },
+  {
+   "block": "7",
+   "list_date": "2026-02-25",
+   "location": "",
+   "lot": "18",
+   "owner": "TESTOWNER 05CCB2",
+   "qualifier": "",
+   "total": "303.91"
+  },
+  {
+   "block": "15",
+   "list_date": "2026-02-25",
+   "location": "",
+   "lot": "6",
+   "owner": "TESTOWNER 7BF360 LLC",
+   "qualifier": "",
+   "total": "11,192.51"
+  },
+  {
+   "block": "15",
+   "list_date": "2026-02-25",
+   "location": "",
+   "lot": "17",
+   "owner": "TESTOWNER 7F4D22",
+   "qualifier": "",
+   "total": "9,392.05"
+  },
+  {
+   "block": "15",
+   "list_date": "2026-02-25",
+   "location": "",
+   "lot": "21",
+   "owner": "TESTOWNER D7F728",
+   "qualifier": "",
+   "total": "152.57"
+  },
+  {
+   "block": "19",
+   "list_date": "2026-02-25",
+   "location": "",
+   "lot": "11",
+   "owner": "TESTOWNER 5FBF60 LLC",
+   "qualifier": "",
+   "total": "521.90"
+  },
+  {
+   "block": "19",
+   "list_date": "2026-02-25",
+   "location": "",
+   "lot": "21",
+   "owner": "TESTOWNER AEA45B",
+   "qualifier": "",
+   "total": "846.74"
+  },
+  {
+   "block": "19",
+   "list_date": "2026-02-25",
+   "location": "",
+   "lot": "28",
+   "owner": "TESTOWNER 640912",
+   "qualifier": "",
+   "total": "227.99"
+  },
+  {
+   "block": "22",
+   "list_date": "2026-02-25",
+   "location": "",
+   "lot": "6",
+   "owner": "TESTOWNER 7BF360 LLC",
+   "qualifier": "",
+   "total": "386.52"
+  },
+  {
+   "block": "23",
+   "list_date": "2026-02-25",
+   "location": "",
+   "lot": "1",
+   "owner": "TESTOWNER 010685",
+   "qualifier": "",
+   "total": "479.40"
+  },
+  {
+   "block": "26",
+   "list_date": "2026-02-25",
+   "location": "",
+   "lot": "17",
+   "owner": "TESTOWNER E69113",
+   "qualifier": "",
+   "total": "5,773.88"
+  },
+  {
+   "block": "26",
+   "list_date": "2026-02-25",
+   "location": "",
+   "lot": "18",
+   "owner": "TESTOWNER E69113",
+   "qualifier": "",
+   "total": "726.88"
+  }
+ ],
+ "url": "https://westville-nj.com/wp-content/uploads/2026/01/Tax-Sale-Notice-2026.pdf"
+}

@@ -1,0 +1,140 @@
+{
+ "rows": [
+  {
+   "block": "1",
+   "list_date": "2026-10-19",
+   "location": "TESTOWNER 95BFE7",
+   "lot": "1",
+   "owner": "TESTOWNER BD012E",
+   "qualifier": "",
+   "total": "449.76"
+  },
+  {
+   "block": "1",
+   "list_date": "2026-10-19",
+   "location": "TESTOWNER 87BEBF",
+   "lot": "4",
+   "owner": "TESTOWNER 280DD7",
+   "qualifier": "",
+   "total": "5,235.18"
+  },
+  {
+   "block": "2",
+   "list_date": "2026-10-19",
+   "location": "TESTOWNER 4A28DD",
+   "lot": "68",
+   "owner": "TESTOWNER 558931 LLC",
+   "qualifier": "",
+   "total": "14,620.58"
+  },
+  {
+   "block": "30",
+   "list_date": "2026-10-19",
+   "location": "TESTOWNER DF42F4",
+   "lot": "3",
+   "owner": "TESTOWNER 40D76C LLC",
+   "qualifier": "",
+   "total": "6,716.34"
+  },
+  {
+   "block": "30",
+   "list_date": "2026-10-19",
+   "location": "TESTOWNER F7C7D4",
+   "lot": "3.01",
+   "owner": "TESTOWNER 8C6C1F LLC",
+   "qualifier": "",
+   "total": "3.01"
+  },
+  {
+   "block": "32.01",
+   "list_date": "2026-10-19",
+   "location": "TESTOWNER 2E08BC",
+   "lot": "29",
+   "owner": "TESTOWNER E8F259",
+   "qualifier": "",
+   "total": "736.10"
+  },
+  {
+   "block": "32.03",
+   "list_date": "2026-10-19",
+   "location": "TESTOWNER D994B9",
+   "lot": "1",
+   "owner": "TESTOWNER 81CCF1",
+   "qualifier": "",
+   "total": "2,258.45"
+  },
+  {
+   "block": "32.03",
+   "list_date": "2026-10-19",
+   "location": "TESTOWNER 63FEC6",
+   "lot": "15",
+   "owner": "TESTOWNER 849760",
+   "qualifier": "",
+   "total": "196.40"
+  },
+  {
+   "block": "32.03",
+   "list_date": "2026-10-19",
+   "location": "TESTOWNER 52F121",
+   "lot": "78",
+   "owner": "TESTOWNER 919EC7",
+   "qualifier": "",
+   "total": "738.16"
+  },
+  {
+   "block": "32.05",
+   "list_date": "2026-10-19",
+   "location": "TESTOWNER 15F50C",
+   "lot": "45",
+   "owner": "TESTOWNER 112016",
+   "qualifier": "",
+   "total": "391.55"
+  },
+  {
+   "block": "32.06",
+   "list_date": "2026-10-19",
+   "location": "TESTOWNER 090182",
+   "lot": "33",
+   "owner": "TESTOWNER 055647 LLC",
+   "qualifier": "",
+   "total": "9,128.59"
+  },
+  {
+   "block": "32.06",
+   "list_date": "2026-10-19",
+   "location": "TESTOWNER E3A62B",
+   "lot": "38",
+   "owner": "TESTOWNER 810256",
+   "qualifier": "",
+   "total": "357.23"
+  },
+  {
+   "block": "32.11",
+   "list_date": "2026-10-19",
+   "location": "TESTOWNER B8E562",
+   "lot": "1",
+   "owner": "TESTOWNER B9E7C1",
+   "qualifier": "",
+   "total": "1,352.60"
+  },
+  {
+   "block": "33",
+   "list_date": "2026-10-19",
+   "location": "TESTOWNER E53244",
+   "lot": "1",
+   "owner": "TESTOWNER 4D1A16 LLC",
+   "qualifier": "",
+   "total": "2,624.42"
+  },
+  {
+   "block": "34",
+   "list_date": "2026-10-19",
+   "location": "TESTOWNER 8DE1C9",
+   "lot": "2.01",
+   "owner": "TESTOWNER 0BDDD9 LLC",
+   "qualifier": "",
+   "total": "2.01"
+  }
+ ],
+ "url": "https://www.sayreville.com/documents/TAX%20SALE%20AS%20OF%209-25-2026(1).pdf"
+}

@@ -99,6 +99,14 @@ def test_bulk_plain_tables(empty_db) -> None:  # type: ignore[no-untyped-def]
     assert load_bulk(empty_db, "address", [], clock).inserted == 0
 
 
+def test_a_row_over_duckdbs_json_limit_loads(empty_db) -> None:  # type: ignore[no-untyped-def]
+    long = "x" * 17_000_000  # DuckDB stops at 16,777,216 bytes a row unless told
+    at = datetime(2026, 2, 1, tzinfo=UTC)
+    load_bulk(empty_db, "source", [_source(long)], fixed_clock(at))
+    got = empty_db.execute("SELECT max(length(terms_summary)) FROM source").fetchone()
+    assert got == (len(long),)
+
+
 def test_bulk_rolls_back_on_failure(empty_db, monkeypatch: pytest.MonkeyPatch) -> None:  # type: ignore[no-untyped-def]
     at = datetime(2026, 2, 1, tzinfo=UTC)
     load_bulk(empty_db, "parcel_assessment", [_row(1, 1, at)], fixed_clock(at))
