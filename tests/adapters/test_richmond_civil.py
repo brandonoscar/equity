@@ -171,9 +171,16 @@ def test_judgments_obligors_and_events() -> None:
         ("EFILED DOCUMENT:DEFAULT JUDGMENT ORDER", "default"),
         ("DEFAULT JUDGMENT AND ORDER AGAINST DEFENDANTS A AND B", "default"),
         ("EFILED DOCUMENT:FINAL CONSENT JUDGMENT", "consent"),
+        ("DEFAULT AND JUDGMENT", "default"),
+        ("ORDER GRANTING PLAINTIFF'S DEFAULT JUDGMENT", "default"),
         ("JUDGMENT", "other"),
+        ("ORDER GRANTING FOREIGN JUDGMENT", "other"),
+        ("SATISFACTIONOFJUDGMENT", "satisfied"),
         ("AMENDED FI. FA.", "execution_issued"),
         ("FIFA CANCELLED", "cancelled_execution"),
+        ("FI. FA. CANCELLATION", "cancelled_execution"),
+        ("FI. FA. NULLA BONA", None),
+        ("NOTICE OF FOREIGN JUDGMENT", None),
         ("DEFAULT JUDGMENT AS TO LIABILITY", None),  # not the whole judgment: unread
         ("MOTION FOR DEFAULT JUDGMENT", None),
         ("REQUEST TO ISSUE FI FA", None),
@@ -248,6 +255,13 @@ def test_every_page_of_a_busy_day_is_read() -> None:
 def test_pages_that_do_not_add_up_are_refused(pages: list[str], why: str) -> None:
     with pytest.raises(RuntimeError, match=why):
         _day(PagedSite(pages))
+
+
+def test_an_entry_no_rule_reads_is_counted() -> None:
+    for entry in ("FINAL JUDGMENT & DECREE FOR DEFENDANT", "FI. FA. RETURNED",
+                  "DECISION FROM THE COURT OF APPEALS - JUDGMENT AFFIRMED"):  # fmt: skip
+        found = rc.parse_docket(_docket([], [("1/2/2019", entry)]), CFG)
+        assert (found["entries"], found["unread"]) == ([], 1), entry
 
 
 def test_answers_that_are_incomplete_are_refused() -> None:
