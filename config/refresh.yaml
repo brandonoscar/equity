@@ -336,7 +336,10 @@ held:
    wy.hot_springs.last_deed, wy.johnson.delinquent_taxes, wy.lincoln.delinquent_taxes,
    wy.natrona.parcel_deeds, wy.niobrara.delinquent_taxes, wy.park.delinquent_taxes,
    wy.sheridan.delinquent_taxes, wy.sheridan.last_deed, wy.washakie.delinquent_taxes,
-   wy.weston.delinquent_taxes]
+   wy.weston.delinquent_taxes,
+   # Paused 2026-12-28 on the owner's words: the sites' terms bar this use. These do not come back
+   # when the hold for the second copy ends (docs/sources/access-rulings.md).
+   in.county_sites.tax_sales, in.grant.sheriff_sales, in.morgan.sheriff_sales]
 
 rules:
   # Court RSS: the feeds hold about a day of entries, so they are due on every run of the
