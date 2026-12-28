@@ -21,7 +21,8 @@ import duckdb
 
 GOVERNMENT = (
     r"^(THE )?(CITY|COUNTY|STATE|TOWN|VILLAGE|TOWNSHIP|BOROUGH|COMMONWEALTH) OF |"
-    r"\bTREASURER\b|\bDEPARTMENT OF REVENUE\b|\bINTERNAL REVENUE SERVICE\b|"
+    r"\b(COUNTY|CITY|STATE|TOWN|TOWNSHIP|PARISH|TAX|OF) (\w+ )?TREASURER\b|"
+    r"^(THE )?TREASURER\b|\bDEPARTMENT OF REVENUE\b|\bINTERNAL REVENUE SERVICE\b|"
     # The United States itself or one of its agencies: "UNITED STATES STEEL" is a company.
     r"^(THE )?UNITED STATES( OF AMERICA)?( THE| ET AL)?($|[,.;:(])|"
     r"^(THE )?UNITED STATES (DEPARTMENT|DEPT|GOVERNMENT|TREASURY|POSTAL SERVICE|ARMY|NAVY|"
@@ -31,12 +32,15 @@ GOVERNMENT = (
 # CORPORATION is not here: cities print "A MUNICIPAL CORPORATION". A public guardian is named for
 # the person who owes.
 PRIVATE = (
-    r"\b(LLC|L\.? ?L\.? ?C|INC|INCORPORATED|LTD|LIMITED|LP|LLP|CORP|COMPANY|ENTERPRISES|"
+    r"\b(LLC|L\.? ?L\.? ?C|INC|INCORPORATED|LTD|LIMITED|L\.? ?P|LLP|PARTNERSHIP|"
+    r"PARTNERS|CORP|COMPANY|ENTERPRISES|"
     r"CHURCH|MINISTRY|MINISTRIES|WORSHIP|CONDOMINIUMS?|CONDO|HOMEOWNERS|OWNERS|"
     r"ASSOCIATION|ASSOC|ASSN|HOA|APARTMENTS|FOUNDATION|CREDIT UNION|ACADEMY|GUARDIAN)\b|"
     r"\bSTATE OF (THE ARTS?|MIND)\b|"
     r"\bCITY OF (HOPE|LIGHT|LIFE|LOVE|JOY|FAITH|GOD|REFUGE|DREAMS|ANGELS?)\b"
 )
+# A name after "c/o" is only where the mail goes.
+CARE_OF = r"(\s+C\s?/\s?[O0]\s|\s+%\s?).*$"
 
 
 def _creditors(tables: set[str]) -> str:
@@ -74,16 +78,17 @@ def refuse(con: duckdb.DuckDBPyConnection) -> None:
         ), named AS (
             SELECT DISTINCT d.instrument_uid, d.party_id, d.source_id, d.raw_name,
                    d.party_kind IS DISTINCT FROM 'person'
-                   AND regexp_matches(upper(trim(d.raw_name)), $government)
-                   AND NOT regexp_matches(upper(d.raw_name), $private) AS government
-            FROM debtors d WHERE d.raw_name IS NOT NULL
+                   AND regexp_matches(d.owner, $government)
+                   AND NOT regexp_matches(d.owner, $private) AS government
+            FROM (SELECT *, upper(trim(regexp_replace(raw_name, $care_of, '', 'i'))) AS owner
+                  FROM debtors WHERE raw_name IS NOT NULL) d
         )
         SELECT n.instrument_uid, n.party_id, n.source_id, n.raw_name,
                CASE WHEN n.government THEN 'government' ELSE 'own_creditor' END AS reason
         FROM named n LEFT JOIN own o USING (instrument_uid, party_id)
         WHERE n.government OR o.party_id IS NOT NULL
         """,  # noqa: S608 - fixed text
-        {"government": GOVERNMENT, "private": PRIVATE},
+        {"government": GOVERNMENT, "private": PRIVATE, "care_of": CARE_OF},
     )
     con.execute(
         "DELETE FROM debtors USING refused_debtors r"
