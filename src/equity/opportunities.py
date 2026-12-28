@@ -365,7 +365,8 @@ def _case_rows(where: str, ids: list[str] | None, excl: str, ctx: Ctx) -> Part:
         FROM cases c JOIN sources s USING (source_id)
         LEFT JOIN (SELECT source_id, case_uid, max(entered_on) AS entered_on,
                           sum(principal) AS principal,
-                          string_agg(DISTINCT judgment_type, ', ') AS judgment_type
+                          string_agg(DISTINCT judgment_type, ', ' ORDER BY judgment_type)
+                            AS judgment_type
                    FROM judgments GROUP BY source_id, case_uid) j
           ON j.source_id = c.source_id AND j.case_uid = c.case_uid
         LEFT JOIN ({_party_rows(ids, excl, "case_parties", "case_uid")}) pn
