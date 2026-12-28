@@ -169,10 +169,33 @@ def month_ranges(first: date, last: date) -> Iterator[tuple[str, str]]:
 
 
 def prefix_ranges(prefix: str) -> Iterator[tuple[str, str]]:
-    """prefix 'FT_1' -> ('FT_100', 'FT_101'), ... ('FT_199', 'FT_19:'): ':' sorts after '9'."""
+    """prefix 'FT_1' -> ('FT_100', 'FT_101'), ... ('FT_109', 'FT_110'), ... ('FT_199', 'FT_200').
+
+    Each upper bound is the start of the next range, digits only. NYC Open Data sorts ':' before
+    the digits, so the bounds plans were first cut with ('FT_109', 'FT_10:') read nothing: 70
+    ranges of the stored plan, about 11,800 documents in each FT_ one (amend_plan adds them)."""
+    if not prefix[-1:].isdigit() or prefix[-1] == "9":
+        raise ValueError(f"legacy prefix must end in a digit 0-8: {prefix!r}")
+    head, last = prefix[:-1], int(prefix[-1])
     for i in range(100):
-        lo = f"{prefix}{i:02d}"
-        yield lo, lo[:-1] + chr(ord(lo[-1]) + 1)
+        hi = f"{prefix}{i + 1:02d}" if i < 99 else f"{head}{last + 1}00"
+        yield f"{prefix}{i:02d}", hi
+
+
+def amend_plan(plan: list[dict[str, str]]) -> list[dict[str, str]]:
+    """The stored plan with a corrected partition appended for each legacy one whose upper bound
+    ends in ':' (it read no documents; see prefix_ranges). Appended, never replaced: finished
+    parts keep their numbers and the build reads only the new ones. Running it again adds
+    nothing."""
+    fixed = {lo: hi for p in load_config().legacy_prefixes for lo, hi in prefix_ranges(p)}
+    have = {(p.get("lo"), p.get("hi")) for p in plan}
+    add: list[dict[str, str]] = []
+    for p in plan:
+        lo = p.get("lo", "")
+        if p.get("hi", "").endswith(":") and lo in fixed and (lo, fixed[lo]) not in have:
+            have.add((lo, fixed[lo]))
+            add.append({**p, "hi": fixed[lo]})
+    return plan + add
 
 
 class AcrisAdapter(Adapter):
@@ -473,6 +496,32 @@ class AcrisAdapter(Adapter):
         return HealthReport(self.source_id, ok, datetime.now(UTC), detail, shape)
 
 
+def main(argv: list[str] | None = None) -> None:
+    """uv run python -m equity.adapters.ny.acris amend-plan [--lake DIR] [--write]
+
+    Prints how many corrected legacy partitions the stored plan lacks; --write appends them to
+    <lake>/ny.nyc.acris.real/_plan.json (a local plan; the shared one is synced by lake_sync)."""
+    import argparse
+    from pathlib import Path
+
+    ap = argparse.ArgumentParser(prog="equity.adapters.ny.acris")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    am = sub.add_parser("amend-plan", help="append the legacy ranges cut with a ':' bound")
+    am.add_argument("--lake", type=Path, default=Path("data/lake"))
+    am.add_argument("--source", default="ny.nyc.acris.real")
+    am.add_argument("--write", action="store_true", help="write the plan (default: dry run)")
+    args = ap.parse_args(argv)
+    path = args.lake / args.source / "_plan.json"
+    plan = json.loads(path.read_text())
+    amended = amend_plan(plan)
+    added = amended[len(plan) :]
+    if args.write and added:
+        path.write_text(json.dumps(amended, indent=1))
+    verb = "added" if args.write else "would add"
+    print(f"{path}: {len(plan)} partitions; {verb} {len(added)}"
+          + (f" ({added[0]['lo']}..{added[-1]['lo']})" if added else ""))  # fmt: skip
+
+
 class AcrisRealProperty(AcrisAdapter):
     source_id: ClassVar[str] = "ny.nyc.acris.real"
     family: ClassVar[Family] = REAL
@@ -485,3 +534,7 @@ class AcrisPersonalProperty(AcrisAdapter):
     source_id: ClassVar[str] = "ny.nyc.acris.personal"
     family: ClassVar[Family] = PERSONAL
     record_type: ClassVar[str] = "acris_personal_document"
+
+
+if __name__ == "__main__":
+    main()
