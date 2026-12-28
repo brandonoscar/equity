@@ -61,7 +61,9 @@ TOOLS: list[dict[str, Any]] = [
      "inputSchema": {"type": "object", "required": ["debtor_ref", "owner_ref"],
                      "properties": {"debtor_ref": _STR, "owner_ref": _STR}}},
     {"name": "network", "description": "Walk a record's links outward (parcels, documents, "
-     "cases, businesses, same address, same name). same_address and same_name are leads.",
+     "cases, businesses, same address, same name), nearest first. same_address and same_name "
+     "are leads. Agents, lenders, shared addresses and anything tied to over 50 records are "
+     "shown and not walked through (hubs); showing and cut say when nodes were left out.",
      "inputSchema": {"type": "object", "required": ["ref"], "properties": {
          "ref": _STR, "hops": _INT}}},
     {"name": "connections", "description": "Everyone the records tie to a debt, party, "
@@ -204,7 +206,7 @@ def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
         if name == "grade":
             return s.grade_pair(con, str(a["debtor_ref"]), str(a["owner_ref"]))
         if name == "network":
-            return s.network(con, str(a["ref"]), int(a.get("hops") or 2))
+            return cx.network(con, str(a["ref"]), min(int(a.get("hops") or 2), 4))
         if name == "connections":
             out = cx.connections(con, str(a["ref"]), min(int(a.get("steps") or 2), 3))
             return out if a.get("links") else {k: v for k, v in out.items() if k != "links"}
