@@ -7,7 +7,13 @@
 #  - JUDG is mapped to COURT_ORDER: ACRIS judgments are title judgments (partition, quiet
 #    title, foreclosure). NY money judgments are docketed with the County Clerk (CPLR 5018),
 #    not recorded in ACRIS.
-#  - TLS (tax lien sale certificate) is OTHER for now; the lien sale list is loaded separately.
+#  - TLS (tax lien sale certificate) is TAX_LIEN_STATE: the City (party 1) sells its tax
+#    liens to a lien trust (party 2, the holder, often a bank as collateral agent). One
+#    certificate lists every lot of a sale batch (350 certificates on 93,945 lots in the
+#    2026-12-25 index; median 118 lots, up to 2,029), so a DTL (discharge of one lot's tax lien)
+#    is a partial release scoped to the DTL's own lot, never a release of the whole batch
+#    (56,385 of 56,901 DTLs name exactly one lot). Where a lien stands among the parcel's other
+#    liens is set by statute (NYC Admin. Code 11-301), not by recording date: not decided here.
 #  - FTL (federal lien, other) and LOCC (condo common charges) are STATUTORY_LIEN.
 #  - WFL (withdrawal of federal tax lien notice) is treated as a release.
 #  - TODD (transfer-on-death deed) is TRANSFER_ON_DEATH_DEED, not DEED: it moves nothing until
@@ -295,8 +301,8 @@ codes:
   "DTL":
     description: "DISCHARGE OF TAX LIEN"
     class: "OTHER DOCUMENTS"
-    doc_type: RELEASE
-    ref_type: releases
+    doc_type: PARTIAL_RELEASE   # frees its own lot of a batch certificate (header)
+    ref_type: partial_release
     parties: ["SECURED PARTY"]
   "EASE":
     description: "EASEMENT"
@@ -627,8 +633,8 @@ codes:
   "TLS":
     description: "TAX LIEN SALE CERTIFICATE"
     class: "OTHER DOCUMENTS"
-    doc_type: OTHER
-    parties: ["PARTY 1", "PARTY 2"]
+    doc_type: TAX_LIEN_STATE    # header: holder is party 2; rank not decided
+    parties: ["PARTY 1/TAX LIEN SELLER", "PARTY 2/TAX LIEN HOLDER"]
   "TODD":
     description: "TRANSFER ON DEATH DEED"
     class: "DEEDS AND OTHER CONVEYANCES"
@@ -723,6 +729,8 @@ label_roles:  # ACRIS party label -> instrument_party.role
   "PARTY 1/GRANTOR": grantor
   "PARTY 2": other
   "PARTY 2/GRANTEE": grantee
+  "PARTY 1/TAX LIEN SELLER": assignor  # TLS (ACRIS prints PARTY 1): the City selling the lien
+  "PARTY 2/TAX LIEN HOLDER": creditor  # TLS (ACRIS prints PARTY 2): the lien trust holding it
   "PARTY 3": other
   "PARTY ONE": other
   "PARTY ONE/DEBTOR": debtor

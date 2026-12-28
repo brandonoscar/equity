@@ -22,6 +22,9 @@ uid: omoid
 doc_type: OTHER
 doc_type_raw: {field: worktypegeneral}
 amount: omoawardamount
+facts:
+  compliance_status: omostatusreason   # how the work order ended (OMO Completed, Landlord Complied, No Access...)
+adapter_version: "2"   # 2: the status as facts
 parties:
   - {role: creditor, const: "NYC DEPARTMENT OF HOUSING PRESERVATION AND DEVELOPMENT", person_names: false}
 parcel: {kind: nyc_bbl10, field: bbl}

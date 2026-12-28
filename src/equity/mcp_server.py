@@ -7,6 +7,10 @@ It speaks the Model Context Protocol's JSON-RPC over stdin/stdout directly (init
 tools/list, tools/call, ping), so it needs no MCP library and no new dependency. Every call
 opens the index read-only and closes it after, so it holds no lock between calls. It runs
 only the deterministic search functions: no model, no writes.
+
+An answer about a party, parcel, judgment or lead carries a second text: the "related names"
+block (equity.connections), the names its records tie to it, strongest first. The first text
+is the tool's own JSON, unchanged.
 """
 
 from __future__ import annotations
@@ -18,6 +22,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any, TextIO
 
+from equity import connections as cx
 from equity import facts as facts_mod
 from equity import forensic as fx
 from equity import search as s
@@ -53,6 +58,14 @@ TOOLS: list[dict[str, Any]] = [
      "cases, businesses, same address, same name). same_address and same_name are leads.",
      "inputSchema": {"type": "object", "required": ["ref"], "properties": {
          "ref": _STR, "hops": _INT}}},
+    {"name": "connections", "description": "Everyone the records tie to a debt, party, "
+     "document, case, parcel or business (ref) within `steps` (default 2): co-debtors, "
+     "co-borrowers, co-owners, companies and their officers, who got land near the debt. Each "
+     "has its path, documents and one of five fixed strengths: 1 owes (printed on the same "
+     "debt), 2 same record (not shown to owe), 3 same identity, 4 review, 5 lead only (a "
+     "shared name or address). Never a finding that anyone is liable. links: every link row.",
+     "inputSchema": {"type": "object", "required": ["ref"], "properties": {
+         "ref": _STR, "steps": _INT, "links": {"type": "boolean"}}}},
     {"name": "leads", "description": "The ranked leads table for a state: grade, net equity, "
      "homestead, bankruptcy, transfers, debt age. Filters are optional.",
      "inputSchema": {"type": "object", "required": ["state"], "properties": {
@@ -180,6 +193,9 @@ def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
             return s.grade_pair(con, str(a["debtor_ref"]), str(a["owner_ref"]))
         if name == "network":
             return s.network(con, str(a["ref"]), int(a.get("hops") or 2))
+        if name == "connections":
+            out = cx.connections(con, str(a["ref"]), min(int(a.get("steps") or 2), 3))
+            return out if a.get("links") else {k: v for k, v in out.items() if k != "links"}
         if name == "leads":
             return leads(con, a)
         if name == "judgments":
@@ -231,6 +247,44 @@ def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
         con.close()
 
 
+def _about(name: str, a: dict[str, Any], result: Any, con: Any) -> list[str]:
+    """The records an answer is about, in its own order: what its related names start from."""
+    if name in ("show", "network", "transfer_badges", "entity_ring", "timeline", "household"):
+        return [str(a["ref"])]
+    if name in ("parcel", "lien_stack"):
+        return [f"parcel:{r['parcel_uid']}" for r in s._parcel_records(con, str(a["parcel"]))]
+    if name == "search":
+        return [str(h["ref"]) for h in result]
+    if name == "judgment":
+        return [str(a["ref"])]
+    if name == "judgments":
+        rows = result["rows"] if isinstance(result, dict) else result
+        return [str(r["judgment_ref"]) for r in rows]
+    if name == "leads":
+        return [str(ref) for r in result for ref in r["debtor_refs"]]
+    if name == "facts":
+        lead = facts_mod.lead_row(con, int(a["lead_id"]))
+        return [str(ref) for ref in lead["debtor_refs"]] if lead else []
+    if name == "address":
+        return [f"party:{p['ref']}" for p in result["parties"]] + [
+            f"parcel:{p['parcel_uid']}" for p in result["parcels"]]  # fmt: skip
+    return []
+
+
+def related(name: str, a: dict[str, Any], result: Any, db: Path = DEFAULT_DB) -> str:
+    """The "related names" block that goes with an answer (equity.connections), or "" when the
+    answer is about no record. A failure here is said and never costs the answer itself."""
+    if not result:
+        return ""
+    con = connect(db, read_only=True)
+    try:
+        return cx.related(con, _about(name, a, result, con))
+    except Exception as exc:
+        return f"Related names: not available for this answer ({type(exc).__name__})"
+    finally:
+        con.close()
+
+
 def handle(msg: dict[str, Any], db: Path = DEFAULT_DB) -> dict[str, Any] | None:
     """One JSON-RPC message in, its response out (None for a notification)."""
     method, mid = msg.get("method"), msg.get("id")
@@ -247,11 +301,13 @@ def handle(msg: dict[str, Any], db: Path = DEFAULT_DB) -> dict[str, Any] | None:
     elif method == "tools/call":
         p = msg.get("params") or {}
         try:
-            text = json.dumps(call(str(p.get("name")), p.get("arguments") or {}, db),
-                              indent=1, default=str)  # fmt: skip
+            name, args = str(p.get("name")), p.get("arguments") or {}
+            answer = call(name, args, db)
+            text = json.dumps(answer, indent=1, default=str)
             if len(text) > MAX_CHARS:
                 text = text[:MAX_CHARS] + f"\n... cut at {MAX_CHARS:,} characters; narrow it"
-            result = {"content": [{"type": "text", "text": text}], "isError": False}
+            texts = [t for t in (text, related(name, args, answer, db)) if t]
+            result = {"content": [{"type": "text", "text": t} for t in texts], "isError": False}
         except Exception as exc:  # a tool error is a result the caller reads, not a crash
             result = {"content": [{"type": "text", "text": f"{type(exc).__name__}: {exc}"}],
                       "isError": True}  # fmt: skip

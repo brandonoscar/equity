@@ -18,8 +18,9 @@ unverified: config/sol_proposed.yaml, labelled so), the scoring factors named as
 config/scoring.yaml, IRS-listed exempt organizations of the debtor's name
 (`exempt_org_same_name`, a lead), each parcel's context (listings by kind, parcel facts, the
 chain's open holders and their tenancy, the debtor's name in a rental registration name list),
-and `gaps`: what is unknown, so no reader mistakes
-a gap for a zero.
+each open mortgage on a parcel whose lender recorded an earlier mortgage on it
+(`open_mortgages_same_lender_prior`, the saved search open_mortgage_same_lender_prior), and
+`gaps`: what is unknown, so no reader mistakes a gap for a zero.
 
 Sheets name people: files go under data/derived/scores/facts/ (git-ignored).
 """
@@ -38,6 +39,7 @@ import duckdb
 
 from equity.config import _load
 from equity.parcel_context import rental_name_list_matches
+from equity.rules import searches
 from equity.search import (
     DEBT_TYPES,
     _in,
@@ -53,10 +55,12 @@ from equity.search_index import DEFAULT_DB, connect, not_restricted_refs
 
 OUT = Path("data") / "derived" / "scores" / "facts"
 MAX_PAIRS = 5  # debtor and owner refs graded per side
-SHEET_VERSION = "6"  # 2: bankruptcy_facts; 3: held_as_creditor; 4: value history, owner trust facts
+SHEET_VERSION = "7"  # 2: bankruptcy_facts; 3: held_as_creditor; 4: value history, owner trust facts
 # 5: parcel bankruptcy facts (co_owner_in_bankruptcy); 6: parcel context (listings by kind,
 # parcel facts, open chain holders with tenancy, rental name-list matches),
-# exempt_org_same_name, land-contract vendor rows in held_as_creditor
+# exempt_org_same_name, land-contract vendor rows in held_as_creditor;
+# 7: open_mortgages_same_lender_prior per parcel
+SAME_LENDER_PRIOR = "open_mortgage_same_lender_prior"
 
 
 def _ref(ref: str) -> tuple[str, str]:
@@ -122,6 +126,31 @@ def parcel_context_facts(con: duckdb.DuckDBPyConnection, uid: str, rec: dict[str
         # same_address when the list's address is an owner's or the situs)
         "rental_name_list_matches": list(rentals.values()),
     }
+
+
+def same_lender_prior(con: duckdb.DuckDBPyConnection, state: str,
+                      parcels: list[str]) -> dict[str, list[dict[str, Any]]]:  # fmt: skip
+    """The saved search open_mortgage_same_lender_prior (config/searches/, its own params)
+    on these parcels of the state: per parcel_uid, each open mortgage whose lender recorded
+    an earlier mortgage on the parcel, with that earlier mortgage's ref and release. Empty
+    when the index lacks a table the search needs."""
+    spec = searches.load(searches.SEARCH_DIR / f"{SAME_LENDER_PRIOR}.yaml")
+    _name, sql, params, requires = searches.validate(spec)
+    have = {str(r[0]) for r in con.execute(
+        "SELECT table_name FROM duckdb_tables() UNION SELECT view_name FROM duckdb_views()"
+    ).fetchall()}  # fmt: skip
+    if not parcels or set(requires) - have:
+        return {}
+    cur = con.execute(sql, {**params, "state": state, "parcels": parcels})
+    cols = [d[0] for d in cur.description]
+    out: dict[str, list[dict[str, Any]]] = {}
+    for r in cur.fetchall():
+        row = dict(zip(cols, r, strict=True))
+        uid = str(row.pop("parcel_uid"))
+        for k in ("source_id", "instrument_uid"):
+            row.pop(k)
+        out.setdefault(uid, []).append(row)
+    return out
 
 
 def lead_row(con: duckdb.DuckDBPyConnection, lead_id: int) -> dict[str, Any] | None:
@@ -199,7 +228,9 @@ def fact_sheet(
 
     parcels = []
     first_debt = lead["first_debt_on"]
-    for uid in list(lead["parcel_uids"] or [])[:20]:
+    lead_parcels = [str(u) for u in list(lead["parcel_uids"] or [])[:20]]
+    refi = same_lender_prior(con, str(lead["state"]), lead_parcels)
+    for uid in lead_parcels:
         for rec in show_parcel(con, uid):
             deeds_after = [
                 d for d in rec["documents"] if d["doc_type"] == "DEED" and first_debt
@@ -229,6 +260,10 @@ def fact_sheet(
                 "open_liens_recorded_against": [
                     d["instrument_uid"] for d in rec["documents"]
                     if d["doc_type"] in DEBT_TYPES and not d["released"]],
+                # open mortgages whose lender (same name) recorded an earlier mortgage on the
+                # parcel: a refinance (earlier one paid, release maybe missing) or two loans
+                # that stack; the search does not say which
+                "open_mortgages_same_lender_prior": refi.get(uid, []),
                 # equity.bankruptcy_facts about the parcel: co_owner_in_bankruptcy (a lead)
                 "bankruptcy_facts": rec.get("bankruptcy_facts", []),
                 **parcel_context_facts(con, uid, rec, [lead["name_key"]], lead["state"]),
