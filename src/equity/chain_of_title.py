@@ -292,16 +292,19 @@ WITH d AS (
     FROM base
 ), ek AS (
     SELECT parcel_uid, source_id, seq, unnest(grantee_keys) AS ckey FROM base
-), prior AS (
-    SELECT a.parcel_uid, a.source_id, a.instrument_uid, a.recorded_on, a.chain_last_on, a.ref,
-           a.ckey, max(b.seq) AS prior_seq
-    FROM gk a JOIN gk b
-      ON b.parcel_uid = a.parcel_uid AND b.source_id = a.source_id AND b.ckey = a.ckey
-     AND b.seq < a.seq
-    WHERE NOT EXISTS (SELECT 1 FROM ek e
-                      WHERE e.parcel_uid = a.parcel_uid AND e.source_id = a.source_id
-                        AND e.ckey = a.ckey AND e.seq >= b.seq AND e.seq < a.seq)
-    GROUP BY ALL
+), seen AS (  -- per name and deed: the last earlier deed it granted, and the last it received.
+    -- Windows, not a self-join: Illinois ran out of 12 GB of disk, now 4 seconds
+    SELECT *, max(gave) OVER w AS prior_seq, max(got) OVER w AS last_got
+    FROM (SELECT *, seq AS gave, NULL::BIGINT AS got FROM gk
+          UNION ALL BY NAME SELECT *, seq AS got FROM ek)
+    WINDOW w AS (PARTITION BY parcel_uid, source_id, ckey
+                 ORDER BY seq RANGE BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING)
+), prior AS (  -- granted before, and not received since (the earlier deed itself included)
+    SELECT DISTINCT parcel_uid, source_id, instrument_uid, recorded_on, chain_last_on, ref,
+           ckey, prior_seq
+    FROM seen
+    WHERE gave IS NOT NULL AND prior_seq IS NOT NULL
+      AND (last_got IS NULL OR last_got < prior_seq)
 ), again AS (
     SELECT DISTINCT p.parcel_uid, p.source_id, 'instrument' AS subject_kind,
            p.instrument_uid AS subject_id, 'instrument' AS related_kind,

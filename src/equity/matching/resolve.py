@@ -1042,7 +1042,7 @@ SELECT d.instrument_uid AS claim_uid,
        any_value(f.legal_form) AS legal_form,
        coalesce(any_value(f.legal_form), '') NOT IN ({signal_forms}) AS is_claim,
        min(d.recorded_on) AS claim_on, any_value(d.principal_amount) AS amount,
-       bool_or(d.released) AS released,
+       bool_or(d.released) AS released, NULL::VARCHAR AS payoffs,  -- equity.matching.payoffs
        list(DISTINCT d.party_id ORDER BY d.party_id)
            FILTER (WHERE NOT starts_with(d.party_id, 'owner-of:')) AS debtor_party_ids,
        list(DISTINCT po.person_id ORDER BY po.person_id)
@@ -2065,6 +2065,7 @@ def run(
         graph,
         holders,
         lien_status,
+        payoffs,
         review,
         transfers,
     )
@@ -2073,6 +2074,9 @@ def run(
                   writ_sources, debtor_doc_types, record_owner_sources,
                   out_of_state, link_sources)  # fmt: skip
     match(con, street_town, parcel_on_lien, bool(court_sources))
+    with step(con, "payoffs"):
+        payoffs.label(con, lake, sorted({*debtor_sources, *(court_sources or []),
+                                         *(writ_sources or [])}))  # fmt: skip
     out.mkdir(parents=True, exist_ok=True)
     spooled = tempfile.TemporaryDirectory(dir=out, prefix=".spool-")
     folder = Path(spooled.name)
@@ -2163,6 +2167,7 @@ def run(
             con.execute(f"COPY {table} TO '{path.as_posix()}' "
                         "(FORMAT PARQUET, COMPRESSION ZSTD)")  # fmt: skip
     result = summary(con)
+    result["payoffs_not_checked"] = payoffs.summary(con)
     result["review"] = review.summary(con)
     result["decisions"] = decisions.append_log(con, out)
     if registry_sources:
