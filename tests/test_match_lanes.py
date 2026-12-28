@@ -37,6 +37,7 @@ class Machine:
         self.downloaded: list[str] = []
         self.matched: list[str] = []
         self.pushed: list[str] = []
+        self.steps: list[str] = []
 
     def __call__(self, cmd: list[str], seconds: float) -> int:
         if "pull-parts" in cmd:
@@ -48,11 +49,16 @@ class Machine:
             assert {p.name for p in self.lake.iterdir()} == set(sources)
         elif "push-dir" in cmd:
             self.pushed.append(cmd[-1])
+            self.steps.append("upload")
+        elif "equity.matching.decisions" in cmd:
+            self.steps.append(" ".join(cmd[cmd.index("join") :]))
+            return 1 if self.fail == "join" else 0
         else:
             state = cmd[cmd.index("--state") + 1]
             if state == self.fail:
                 return 1
             self.matched.append(state)
+            self.steps.append("match")
             out = self.derived / state.lower()
             out.mkdir(parents=True)
             (out / "summary.json").write_text('{"n": 1}')
@@ -75,6 +81,20 @@ def test_a_shared_source_is_downloaded_once(
     assert m.pushed == ["derived/tx-bexar", "derived/tx-collin", "derived/ut"]
     assert summary.read_text().count("###") == 3
     assert not list(derived.iterdir())
+
+
+def test_decisions_are_joined_before_the_match_and_before_the_upload(tmp_path: Path) -> None:
+    m = Machine(tmp_path / "lake", tmp_path / "derived")
+    assert match_lanes.run(["AK"], m.lake, m.derived, m) == {}
+    join = f"join --run ak --derived {m.derived}"
+    assert m.steps == [join, "match", join, "upload"]
+
+
+def test_a_log_that_cannot_be_read_stops_the_upload(tmp_path: Path) -> None:
+    m = Machine(tmp_path / "lake", tmp_path / "derived", fail="join")
+    failed = match_lanes.run(["AK"], m.lake, m.derived, m)
+    assert failed == {"AK": "reading the stored decisions failed (exit 1)"}
+    assert (m.matched, m.pushed) == ([], [])
 
 
 def test_a_failed_run_is_reported_and_the_next_still_runs(tmp_path: Path) -> None:

@@ -1,0 +1,29 @@
+source_id: nc.edgecombe.tax_foreclosures
+state: NC
+county_fips: "37065"   # Edgecombe County (Tarboro, part of Rocky Mount)
+# Edgecombe County 'Tax Foreclosure List' (Tax Collector page, one table, 'list updated
+# 11/18/2026' when read on 2026-12-23): the parcels in a county tax foreclosure suit, with
+# address, court file number and status (a sale date, a scheduled sale, or pending). An unpaid
+# NC property tax is a lien on the parcel (G.S. 105-355), foreclosed in court (G.S. 105-374); a
+# senior lien. No owner or amount is printed: the owner comes from the parcel. No date a row:
+# the day the list was read is used. The parcel number less its last '-00' is
+# nc.statewide.parcels' parno for Edgecombe (2 of 2 checked). Debt kind: tax_delinquency.
+api: listing
+parser: edgecombe_foreclosures
+min_interval_s: 2.0
+url: https://www.edgecombecountync.gov/businesses/tax_collector/tax_foreclosure_list.php
+listed_on: listed_on
+date_field: listed_on
+uid: [case_no, parcel_no]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Edgecombe County tax foreclosure
+parties:
+  - {role: creditor, const: Edgecombe County Tax Collector, person_names: false}
+parcel: {kind: pin, field: parcel_no, county_fips: "37065"}
+extra_pii: [address]
+terms:
+  url: https://www.edgecombecountync.gov/businesses/tax_collector/tax_foreclosure_list.php
+  summary: "Edgecombe County NC Tax Collector page, public, no login, CAPTCHA or fee. The home page and this page link no terms of use or privacy policy, and state no limit on reuse or automated access (read 2026-12-23): terms not found. www.edgecombecountync.gov/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

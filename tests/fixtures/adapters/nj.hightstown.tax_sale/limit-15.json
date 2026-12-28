@@ -1,0 +1,140 @@
+{
+ "rows": [
+  {
+   "block": "2.01",
+   "list_date": "2026-09-17",
+   "location": "TESTOWNER 6A05F1",
+   "lot": "1",
+   "owner": "TESTOWNER BB7C93",
+   "qualifier": "C0107",
+   "total": "173.16"
+  },
+  {
+   "block": "2.01",
+   "list_date": "2026-09-17",
+   "location": "TESTOWNER 89021E",
+   "lot": "1",
+   "owner": "TESTOWNER 8DCAE1",
+   "qualifier": "C0112",
+   "total": "581.92"
+  },
+  {
+   "block": "2.01",
+   "list_date": "2026-09-17",
+   "location": "TESTOWNER EAC538",
+   "lot": "1",
+   "owner": "TESTOWNER 28F576",
+   "qualifier": "C0225",
+   "total": "1,249.01"
+  },
+  {
+   "block": "2.01",
+   "list_date": "2026-09-17",
+   "location": "TESTOWNER B8E36D",
+   "lot": "1",
+   "owner": "TESTOWNER 35C510",
+   "qualifier": "C0227",
+   "total": "1,691.91"
+  },
+  {
+   "block": "4.01",
+   "list_date": "2026-09-17",
+   "location": "TESTOWNER 18DE07",
+   "lot": "13",
+   "owner": "TESTOWNER 6E2D62",
+   "qualifier": "",
+   "total": "625.06"
+  },
+  {
+   "block": "7",
+   "list_date": "2026-09-17",
+   "location": "TESTOWNER C7F4E2",
+   "lot": "97",
+   "owner": "TESTOWNER F7DEA2",
+   "qualifier": "",
+   "total": "1,280.51"
+  },
+  {
+   "block": "8",
+   "list_date": "2026-09-17",
+   "location": "TESTOWNER F055F9",
+   "lot": "2",
+   "owner": "TESTOWNER 56B7F0",
+   "qualifier": "",
+   "total": "1,070.45"
+  },
+  {
+   "block": "10.02",
+   "list_date": "2026-09-17",
+   "location": "TESTOWNER 9FAE2C",
+   "lot": "11",
+   "owner": "TESTOWNER 15A883",
+   "qualifier": "",
+   "total": "4,574.62"
+  },
+  {
+   "block": "11",
+   "list_date": "2026-09-17",
+   "location": "TESTOWNER 074628",
+   "lot": "19.01",
+   "owner": "TESTOWNER 129E0A",
+   "qualifier": "",
+   "total": "21,535.55"
+  },
+  {
+   "block": "21.01",
+   "list_date": "2026-09-17",
+   "location": "TESTOWNER A2468E",
+   "lot": "1",
+   "owner": "TESTOWNER 4EE3AD INC",
+   "qualifier": "",
+   "total": "1,760.54"
+  },
+  {
+   "block": "27",
+   "list_date": "2026-09-17",
+   "location": "TESTOWNER C7BC3F",
+   "lot": "10.01",
+   "owner": "TESTOWNER 97F6F8",
+   "qualifier": "",
+   "total": "7,741.24"
+  },
+  {
+   "block": "28",
+   "list_date": "2026-09-17",
+   "location": "TESTOWNER 2B572C",
+   "lot": "54",
+   "owner": "TESTOWNER EE02EC LLC",
+   "qualifier": "",
+   "total": "57,110.50"
+  },
+  {
+   "block": "28",
+   "list_date": "2026-09-17",
+   "location": "TESTOWNER 17A87F",
+   "lot": "55",
+   "owner": "TESTOWNER EE02EC LLC",
+   "qualifier": "",
+   "total": "8,864.47"
+  },
+  {
+   "block": "38",
+   "list_date": "2026-09-17",
+   "location": "TESTOWNER D4F25B",
+   "lot": "3",
+   "owner": "TESTOWNER 4EE3AD INC",
+   "qualifier": "",
+   "total": "1,892.41"
+  },
+  {
+   "block": "47",
+   "list_date": "2026-09-17",
+   "location": "TESTOWNER D12CAE",
+   "lot": "6.01",
+   "owner": "TESTOWNER C2BAD3",
+   "qualifier": "",
+   "total": "1,034.76"
+  }
+ ],
+ "url": "https://www.hightstownborough.com/wp-content/uploads/2026/09/Notice-of-Tax-Sale-09.17.2026.pdf"
+}

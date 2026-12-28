@@ -1,0 +1,130 @@
+{
+ "rows": [
+  {
+   "amount": "147.87",
+   "owner": "TESTOWNER 38EC83",
+   "parcel": "170204920762"
+  },
+  {
+   "amount": "22.00",
+   "owner": "TESTOWNER 185AA4",
+   "parcel": "069700712548"
+  },
+  {
+   "amount": "282.90",
+   "owner": "TESTOWNER ACDE5D",
+   "parcel": "161800400977"
+  },
+  {
+   "amount": "225.34",
+   "owner": "TESTOWNER 236E67",
+   "parcel": "078000747933"
+  },
+  {
+   "amount": "2,049.88",
+   "owner": "TESTOWNER 695EBE",
+   "parcel": "065800349904"
+  },
+  {
+   "amount": "108.39",
+   "owner": "TESTOWNER 1475B7",
+   "parcel": "170300582843"
+  },
+  {
+   "amount": "164.71",
+   "owner": "TESTOWNER 1475B7",
+   "parcel": "170300582923"
+  },
+  {
+   "amount": "1,352.22",
+   "owner": "TESTOWNER 1475B7",
+   "parcel": "170300592012"
+  },
+  {
+   "amount": "108.39",
+   "owner": "TESTOWNER 1475B7",
+   "parcel": "170300592112"
+  },
+  {
+   "amount": "108.39",
+   "owner": "TESTOWNER 1475B7",
+   "parcel": "170300592324"
+  },
+  {
+   "amount": "1,992.45",
+   "owner": "TESTOWNER 370918",
+   "parcel": "170111761289"
+  },
+  {
+   "amount": "730.88",
+   "owner": "TESTOWNER 1A9E66",
+   "parcel": "161800222276"
+  },
+  {
+   "amount": "535.80",
+   "owner": "TESTOWNER C1525D",
+   "parcel": "170111762121"
+  },
+  {
+   "amount": "804.76",
+   "owner": "TESTOWNER D05D29",
+   "parcel": "173100102431"
+  },
+  {
+   "amount": "160.51",
+   "owner": "TESTOWNER 279719",
+   "parcel": "079300800688"
+  },
+  {
+   "amount": "1,105.18",
+   "owner": "TESTOWNER BED71D",
+   "parcel": "065900704342"
+  },
+  {
+   "amount": "43.96",
+   "owner": "TESTOWNER 0B6E10",
+   "parcel": "079100272967"
+  },
+  {
+   "amount": "455.66",
+   "owner": "TESTOWNER DC12AC",
+   "parcel": "170007691265"
+  },
+  {
+   "amount": "206.86",
+   "owner": "TESTOWNER B62CE0",
+   "parcel": "170108992482"
+  },
+  {
+   "amount": "22.00",
+   "owner": "TESTOWNER 23A17A LLC",
+   "parcel": "069700413375"
+  },
+  {
+   "amount": "22.00",
+   "owner": "TESTOWNER 23A17A LLC",
+   "parcel": "069700503722"
+  },
+  {
+   "amount": "22.00",
+   "owner": "TESTOWNER 23A17A LLC",
+   "parcel": "069700508584"
+  },
+  {
+   "amount": "22.00",
+   "owner": "TESTOWNER 23A17A LLC",
+   "parcel": "069700615682"
+  },
+  {
+   "amount": "22.00",
+   "owner": "TESTOWNER 23A17A LLC",
+   "parcel": "069700738431"
+  },
+  {
+   "amount": "22.00",
+   "owner": "TESTOWNER 23A17A LLC",
+   "parcel": "069700907959"
+  }
+ ],
+ "url": "https://mcdowellnc.gov/departments/tax-collections/tax-lien-advertisement/ADVERTISEMENT-LIST-FINAL-2025.pdf"
+}

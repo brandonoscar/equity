@@ -1,0 +1,38 @@
+{
+ "rows": [
+  {
+   "flags": "",
+   "interest": "28.3",
+   "name": "TESTOWNER CACF6F LLC",
+   "parcel_id": "49-061-04-001",
+   "pin": "300000396",
+   "schedule": "000396",
+   "situs_address": "384 TEST ST",
+   "tax_due": "18.54",
+   "total_due": "46.84"
+  },
+  {
+   "flags": "",
+   "interest": "189.62",
+   "name": "TESTOWNER A01E77",
+   "parcel_id": "40-021-00-031",
+   "pin": "300000687",
+   "schedule": "000687",
+   "situs_address": "3916 TEST ST",
+   "tax_due": "2323.12",
+   "total_due": "2512.74"
+  },
+  {
+   "flags": "",
+   "interest": "236.74",
+   "name": "TESTOWNER DF0A3E",
+   "parcel_id": "40-014-20-003",
+   "pin": "300000755",
+   "schedule": "000755",
+   "situs_address": "6568 TEST ST",
+   "tax_due": "2996.18",
+   "total_due": "3232.92"
+  }
+ ],
+ "url": "https://www.jeffco.us/DocumentCenter/View/59088/2025-Delinquent-Real-Property-Taxes-Jefferson-County-Colorado-09212026"
+}
