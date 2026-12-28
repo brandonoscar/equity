@@ -1,0 +1,35 @@
+source_id: co.mesa.last_sale
+state: CO
+county_fips: "08077"
+# Mesa County CO Assessor "Property Sales" (public ArcGIS layer maps/Sales on the county's map
+# server, the county's Property Sales Search; 79,906 parcels on 2026-12-23, 67,420 with a sale
+# date, 35,564 of them since 2016-12-11): one row per account with its latest sale: reception
+# number, sale date and price, grantor (seller), grantee (buyer), qualification code and the
+# number of sales on the account. Earlier sales are not in it. The layer names no deed type,
+# so a sale is a DEED labelled 'Assessor sale'; STATUS M is a manufactured home on its own
+# account, whose sale is not a deed of the land: OTHER. The current owner, values and legal
+# description are left out. The date is the sale date, not the recording date.
+# TODO(Brandon): the SQUAL codes (Q, QF, QL, QV, R, U, UF, UL, UV) are not defined on the site.
+api: arcgis
+layer_url: https://mcgis.mesacounty.us/arcgis/rest/services/maps/Sales/MapServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, ACCOUNTNO, PARCEL_NUM, GRANTOR, GRANTEE, SPRICE, SDATE, SQUAL, SREASON,
+         SRECPT, SCOUNT, PROPTYPE, STATUS]
+date_field: SDATE
+partition: year
+first_year: 2016
+where: "SDATE >= DATE '2016-12-11'"   # the data window
+uid: [SRECPT, ACCOUNTNO]
+doc_type: {field: STATUS, map: {M: OTHER}, default: DEED}
+doc_type_raw: Assessor sale
+consideration: SPRICE
+parties:
+  - {role: grantor, name: GRANTOR}
+  - {role: grantee, name: GRANTEE}
+parcel: {kind: pin, field: PARCEL_NUM, county_fips: "08077"}   # = co.statewide.parcels parcel_id (dashes kept)
+terms:
+  url: https://emap.mesacounty.us/Assessor_Sales_Lookup/
+  summary: "Mesa County CO Assessor property sales, a public ArcGIS map service behind the county's Property Sales Search, no login, CAPTCHA, token or fee. The search app and the assessor's Research Property Sales page state no terms; the county privacy policy (https://www.mesacounty.us/contact-us/privacy-policy) says public records are open for inspection and copying and has no bar on automated access. The layer is not in the county's open data catalogue (whose datasets are CC BY 4.0). mcgis.mesacounty.us/robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

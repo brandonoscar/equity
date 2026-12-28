@@ -1,0 +1,205 @@
+{
+ "rows": [
+  {
+   "address": "2311 TEST ST",
+   "apn": "002-009-230-000",
+   "as_of": "2026-12-09",
+   "city": "UPPER LAKE CA",
+   "item": "1",
+   "min_bid": "1,600.00"
+  },
+  {
+   "address": "4019 TEST ST",
+   "apn": "002-023-560-000",
+   "as_of": "2026-12-09",
+   "city": "UPPER LAKE CA",
+   "item": "2",
+   "min_bid": "14,900.00"
+  },
+  {
+   "address": "5280 TEST ST",
+   "apn": "003-016-170-000",
+   "as_of": "2026-12-09",
+   "city": "WITTER SPRINGS CA",
+   "item": "4",
+   "min_bid": "9,800.00"
+  },
+  {
+   "address": "3782 TEST ST",
+   "apn": "004-065-430-000",
+   "as_of": "2026-12-09",
+   "city": "UPPER LAKE CA",
+   "item": "",
+   "min_bid": ""
+  },
+  {
+   "address": "1868 TEST ST",
+   "apn": "005-012-300-000",
+   "as_of": "2026-12-09",
+   "city": "LAKEPORT CA",
+   "item": "14",
+   "min_bid": "88,300.00"
+  },
+  {
+   "address": "1013 TEST ST",
+   "apn": "005-036-360-000",
+   "as_of": "2026-12-09",
+   "city": "LAKEPORT CA",
+   "item": "15",
+   "min_bid": "30,600.00"
+  },
+  {
+   "address": "1044 TEST ST",
+   "apn": "006-011-521-000",
+   "as_of": "2026-12-09",
+   "city": "CLEARLAKE OAKS CA",
+   "item": "16",
+   "min_bid": "35,000.00"
+  },
+  {
+   "address": "6097 TEST ST",
+   "apn": "006-025-020-000",
+   "as_of": "2026-12-09",
+   "city": "LUCERNE CA",
+   "item": "17",
+   "min_bid": "12,500.00"
+  },
+  {
+   "address": "4417 TEST ST",
+   "apn": "006-025-040-000",
+   "as_of": "2026-12-09",
+   "city": "LUCERNE CA",
+   "item": "17",
+   "min_bid": ""
+  },
+  {
+   "address": "2072 TEST ST",
+   "apn": "006-344-110-000",
+   "as_of": "2026-12-09",
+   "city": "LUCERNE CA",
+   "item": "19",
+   "min_bid": "4,600.00"
+  },
+  {
+   "address": "6115 TEST ST",
+   "apn": "006-351-100-000",
+   "as_of": "2026-12-09",
+   "city": "LUCERNE CA",
+   "item": "20",
+   "min_bid": "4,500.00"
+  },
+  {
+   "address": "5558 TEST ST",
+   "apn": "006-351-110-000",
+   "as_of": "2026-12-09",
+   "city": "LUCERNE CA",
+   "item": "21",
+   "min_bid": "5,500.00"
+  },
+  {
+   "address": "3533 TEST ST",
+   "apn": "006-361-010-000",
+   "as_of": "2026-12-09",
+   "city": "LUCERNE CA",
+   "item": "22",
+   "min_bid": "18,200.00"
+  },
+  {
+   "address": "7868 TEST ST",
+   "apn": "006-412-120-000",
+   "as_of": "2026-12-09",
+   "city": "LUCERNE CA",
+   "item": "23",
+   "min_bid": "21,600.00"
+  },
+  {
+   "address": "3178 TEST ST",
+   "apn": "006-421-030-000",
+   "as_of": "2026-12-09",
+   "city": "CLEARLAKE OAKS CA",
+   "item": "24",
+   "min_bid": "11,000.00"
+  },
+  {
+   "address": "6549 TEST ST",
+   "apn": "006-421-080-000",
+   "as_of": "2026-12-09",
+   "city": "CLEARLAKE OAKS CA",
+   "item": "25",
+   "min_bid": "17,900.00"
+  },
+  {
+   "address": "2195 TEST ST",
+   "apn": "006-431-030-000",
+   "as_of": "2026-12-09",
+   "city": "CLEARLAKE OAKS CA",
+   "item": "26",
+   "min_bid": "3,000.00"
+  },
+  {
+   "address": "3054 TEST ST",
+   "apn": "006-462-130-000",
+   "as_of": "2026-12-09",
+   "city": "LUCERNE CA",
+   "item": "27",
+   "min_bid": "1,800.00"
+  },
+  {
+   "address": "3432 TEST ST",
+   "apn": "006-462-160-000",
+   "as_of": "2026-12-09",
+   "city": "LUCERNE CA",
+   "item": "28",
+   "min_bid": "1,800.00"
+  },
+  {
+   "address": "1970 TEST ST",
+   "apn": "007-041-130-000",
+   "as_of": "2026-12-09",
+   "city": "KELSEYVILLE CA",
+   "item": "29",
+   "min_bid": "6,000.00"
+  },
+  {
+   "address": "4604 TEST ST",
+   "apn": "007-041-140-000",
+   "as_of": "2026-12-09",
+   "city": "KELSEYVILLE CA",
+   "item": "30",
+   "min_bid": "10,500.00"
+  },
+  {
+   "address": "6486 TEST ST",
+   "apn": "007-042-010-000",
+   "as_of": "2026-12-09",
+   "city": "KELSEYVILLE CA",
+   "item": "31",
+   "min_bid": "9,300.00"
+  },
+  {
+   "address": "2387 TEST ST",
+   "apn": "007-042-150-000",
+   "as_of": "2026-12-09",
+   "city": "KELSEYVILLE CA",
+   "item": "32",
+   "min_bid": "8,900.00"
+  },
+  {
+   "address": "2797 TEST ST",
+   "apn": "008-020-280-000",
+   "as_of": "2026-12-09",
+   "city": "LAKEPORT CA",
+   "item": "33",
+   "min_bid": "31,900.00"
+  },
+  {
+   "address": "4523 TEST ST",
+   "apn": "008-041-230-000",
+   "as_of": "2026-12-09",
+   "city": "KELSEYVILLE CA",
+   "item": "34",
+   "min_bid": "5,600.00"
+  }
+ ],
+ "url": "https://www.lakecountyca.gov/DocumentCenter/View/18255/TDLS-165-TAX-SALE-2027---FEBRUARY-19TH---23RD---LIST-AS-OF-12-9-2026"
+}

@@ -1,0 +1,30 @@
+source_id: sc.calhoun.last_sale
+state: SC
+county_fips: "45017"   # Calhoun County
+# Calhoun County SC parcel layer (the layer sc.calhoun.parcels reads; 11,793 rows with a sale
+# date on 2026-12-23, 5,976 since 2016-12-11): each parcel's last sale. Sale_Date is 'YYYYMMDD'
+# text, Sale_Price text with commas, Deed_Book / Deed_Page the deed's book and page. The layer
+# names the current owner, not the parties to the sale, so no party is named. Small prices ('5')
+# are nominal consideration, kept as published. One DEED instrument per parcel and sale date.
+api: arcgis
+min_interval_s: 2.0
+layer_url: https://services5.arcgis.com/B3Zo1xqTw8CidOoF/arcgis/rest/services/WebParcels/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, TMS, Sale_Date, Sale_Price, Deed_Book, Deed_Page]
+date_field: Sale_Date
+date_format: {Sale_Date: ymd}
+date_is_text: true
+partition: year
+first_year: 1901
+uid: [TMS, Sale_Date]
+doc_type: DEED
+doc_type_raw: Calhoun County SC assessor last sale
+consideration: Sale_Price
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: TMS, county_fips: "45017"}   # = sc.calhoun.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a16a608ffa77410c8d39ee0ed385f089
+  summary: "Calhoun County GIS (SC, account calhouncountysc) ArcGIS Online item 'WebParcels', public hosted feature service, no login, token or fee. licenseInfo and credits are empty (read 2026-12-23); no use restriction found. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

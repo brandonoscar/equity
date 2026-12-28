@@ -1,0 +1,30 @@
+{
+ "book": "101",
+ "rows": [
+  {
+   "parcels": "101-42-033",
+   "receptionNumber": "2025038518",
+   "saleDate": "08/01/2025",
+   "saleParcel": "101-42-033",
+   "salePrice": "$65,000",
+   "salePropertyType": "Vacant Land"
+  },
+  {
+   "parcels": "101-42-022",
+   "receptionNumber": "2024014848",
+   "saleDate": "03/01/2024",
+   "saleParcel": "101-42-022",
+   "salePrice": "$2,500",
+   "salePropertyType": "Vacant Land"
+  },
+  {
+   "parcels": "101-32-001;204-22-001;204-22-002;204-23-001;204-24-001",
+   "receptionNumber": "2023056545",
+   "saleDate": "12/01/2023",
+   "saleParcel": "101-32-001",
+   "salePrice": "$96,000",
+   "salePropertyType": "Vacant Land"
+  }
+ ],
+ "url": "https://appsweb.mohave.gov/data_apps/affidavit_of_value_search"
+}

@@ -59,6 +59,11 @@ config as one of these:
                              #   be joined) holds one of the values, case-folded, are read: a
                              #   file of one row per parcel and exemption, where the first row
                              #   of a key would be any exemption, joins the parcel's listed one
+    link_from:               # the file's address changes with each issue: the first link on
+      page: https://...      #   `page` whose href matches `pattern` is read instead of
+      pattern: 'Roll-.*zip'  #   layer_url (which stays the source's name for the file)
+    join_split: true         # a record cut in two by a line break inside a field (both pieces
+                             # shorter than the header, together one cell more) is put back
     exclude_prefix:          # rows dropped when a column starts with one of the prefixes
       Account: [BP, SI]      #   (e.g. business personal property accounts: not parcels)
     null_values: ["*** CONFIDENTIAL OWNER ***"]   # cell texts that name nobody: read as empty
@@ -104,11 +109,13 @@ checks the file is still the planned size.
 from __future__ import annotations
 
 import csv
+import html
 import io
 import math
 import re
 import shutil
 import tempfile
+import urllib.parse
 import zipfile
 from collections.abc import Iterator, Mapping
 from contextlib import contextmanager
@@ -153,7 +160,7 @@ _KEYS = frozenset(
     {"member", "encoding", "delimiter", "quoting", "fixed_width", "join", "exclude_prefix",
      "null_values", "slice_rows", "fixture_bytes", "split", "street", "drop_ending",
      "xml_row", "latest_only", "gsa_search", "wedge_search", "nebraska_assessors", "remove",
-     "rewrite", "blank_if"}
+     "rewrite", "blank_if", "link_from", "join_split"}
 )  # fmt: skip
 _QUOTING = ("minimal", "none")
 _STREET = re.compile(r"\d|P\.?\s*O\.?\s*B", re.IGNORECASE)
@@ -200,6 +207,8 @@ class CsvParcelConfig:
     remove: Mapping[str, str] = field(default_factory=dict)
     rewrite: Mapping[str, tuple[re.Pattern[str], str]] = field(default_factory=dict)
     blank_if: Mapping[str, re.Pattern[str]] = field(default_factory=dict)
+    link_from: tuple[str, str] | None = None  # (page, href pattern)
+    join_split: bool = False
 
 
 def street_line(text: str) -> str:
@@ -257,6 +266,13 @@ def load_csv_config(path: Path) -> CsvParcelConfig:
     slice_rows = spec.get("slice_rows")
     if slice_rows is not None and int(slice_rows) < 1:
         raise StateConfigError(f"{path.name}: csv.slice_rows must be positive")
+    link = spec.get("link_from")
+    if link is not None and (
+        not isinstance(link, dict)
+        or set(link) != {"page", "pattern"}
+        or not str(link["page"]).startswith("https://")
+    ):
+        raise StateConfigError(f"{path.name}: csv.link_from is {{page: https://..., pattern}}")
     fixture_bytes = spec.get("fixture_bytes", FIXTURE_BYTES)
     if not (isinstance(fixture_bytes, int) and not isinstance(fixture_bytes, bool)
             and fixture_bytes >= HEAD_BYTES):  # fmt: skip
@@ -342,6 +358,8 @@ def load_csv_config(path: Path) -> CsvParcelConfig:
         latest_only=None if spec.get("latest_only") is None else str(spec["latest_only"]),
         street=None if street is None else (str(street["from"]), str(street["into"])),
         fixture_bytes=fixture_bytes,
+        link_from=None if link is None else (str(link["page"]), str(link["pattern"])),
+        join_split=bool(spec.get("join_split", False)),
     )
 
 
@@ -455,6 +473,29 @@ def _key_pattern(name: str, spec: Any) -> re.Pattern[str] | None:
     return pattern
 
 
+def joined(records: Iterator[list[str]], width: int) -> Iterator[list[str]]:
+    """Records with the two pieces of a split one put back together: a piece shorter than the
+    header followed by one that completes it exactly (the cut cell is in both). Any other
+    record passes as it is."""
+    held: list[str] | None = None
+    for rec in records:
+        if not any(v.strip() for v in rec):
+            continue
+        if held is not None:
+            if len(held) + len(rec) - 1 == width:
+                yield [*held[:-1], f"{held[-1].rstrip()} {rec[0].lstrip()}", *rec[1:]]
+                held = None
+                continue
+            yield held
+            held = None
+        if len(rec) < width:
+            held = rec
+        else:
+            yield rec
+    if held is not None:
+        yield held
+
+
 class CsvParcelAdapter(StateParcelAdapter):
     """StateParcelAdapter's normalization over one CSV file."""
 
@@ -469,6 +510,7 @@ class CsvParcelAdapter(StateParcelAdapter):
             t = CookieTransport()  # the export answers for the session's last search
             client = BulkClient(min_interval_s=self.config.min_interval_s, timeout_s=600.0,
                                 transport=t.get, post_transport=t.post)  # fmt: skip
+        self._found: str | None = None  # the file's address, once link_from is resolved
         self.client: BulkClient = client or BulkClient(
             min_interval_s=self.config.min_interval_s, timeout_s=600.0
         )
@@ -503,14 +545,30 @@ class CsvParcelAdapter(StateParcelAdapter):
         )
 
     # -- reading the file ---------------------------------------------------------------
+    @property
+    def _url(self) -> str:
+        """The file's address: layer_url, or today's link on link_from.page (looked up once)."""
+        if self.csv_config.link_from is None:
+            return self.config.layer_url
+        if self._found is None:
+            page_url, pattern = self.csv_config.link_from
+            page = self.client.get(page_url)
+            if page.status != 200:
+                raise CsvParcelError(f"HTTP {page.status} from {page_url}")
+            text = page.content.decode("utf-8", errors="replace")
+            hrefs = re.findall(r"""href\s*=\s*["']([^"']+)["']""", text, re.IGNORECASE)
+            match = next((h for h in map(html.unescape, hrefs) if re.search(pattern, h)), None)
+            if match is None:
+                raise CsvParcelError(f"{self.source_id}: no link matches {pattern} on {page_url}")
+            self._found = urllib.parse.urljoin(page_url, match)
+        return self._found
+
     def _member_name(self, zf: zipfile.ZipFile, want: str | None = None,
                      where: str | None = None) -> str:  # fmt: skip
         want = want or self.csv_config.member
         names = [n for n in zf.namelist() if n.rsplit("/", 1)[-1] == want]
         if len(names) != 1:
-            raise CsvParcelError(
-                f"{where or self.config.layer_url}: {len(names)} members named {want}"
-            )
+            raise CsvParcelError(f"{where or self._url}: {len(names)} members named {want}")
         return names[0]
 
     @contextmanager
@@ -538,9 +596,9 @@ class CsvParcelAdapter(StateParcelAdapter):
     def _zip(self) -> zipfile.ZipFile:
         """The archive over byte ranges, or downloaded whole when the host has no ranges."""
         try:
-            return remote_zip(self.client, self.config.layer_url)
+            return remote_zip(self.client, self._url)
         except RuntimeError:
-            resp = self.client.get(self.config.layer_url)
+            resp = self.client.get(self._url)
             if resp.status != 200:
                 raise CsvParcelError(f"HTTP {resp.status} from {resp.url}") from None
             return zipfile.ZipFile(io.BytesIO(resp.content))
@@ -549,7 +607,7 @@ class CsvParcelAdapter(StateParcelAdapter):
               ) -> tuple[bytes, datetime]:  # fmt: skip
         """The CSV's bytes (only about the first `prefix` bytes, cut after the last complete
         line, when given) and when they were retrieved; `member`: another zip member."""
-        url = self.config.layer_url
+        url = self._url
         gsa = self.csv_config.gsa_search
         if gsa is not None:
             search = gsa["all" if prefix is None else "sample"]
@@ -653,6 +711,8 @@ class CsvParcelAdapter(StateParcelAdapter):
             return
         reader = self._reader(data.decode(enc))
         header = self._header(reader, required, where)
+        if self.csv_config.join_split:
+            reader = joined(reader, len(header))
         at = {h: i for i, h in reversed(list(enumerate(header)))}  # first column of a name
         for rec in reader:
             if not any(v.strip() for v in rec):
@@ -806,12 +866,12 @@ class CsvParcelAdapter(StateParcelAdapter):
             if index == slices - 1:
                 self._cached().unlink(missing_ok=True)
         member = self.csv_config.member
-        body = canonical_json({"layer": self.config.layer_url, "member": member,
+        body = canonical_json({"layer": self._url, "member": member,
                                "rows": [start, stop], "attributes": rows})  # fmt: skip
         where = f"member={member}&" if member else ""
         if "owner" in p:
             where = f"owner={quote(p['owner'])}&"
-        url = f"{self.config.layer_url}#{where}rows={start}-{stop}"
+        url = f"{self._url}#{where}rows={start}-{stop}"
         return Fetched(self.source_id, url, at, 200, body, "application/json")
 
     def health(self) -> HealthReport:

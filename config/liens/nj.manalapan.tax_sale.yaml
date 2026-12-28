@@ -1,0 +1,54 @@
+source_id: nj.manalapan.tax_sale
+state: NJ
+county_fips: "34025"   # Monmouth County (Township of Manalapan)
+# Township of Manalapan Tax Collector, tax sale notice and list for the online sale of September
+# 18, 2025 (2024 and prior year taxes, sewer and other municipal charges): block, lot, qualifier,
+# owner, amount, charge types (T property tax, S sewer) and property location. The date is the
+# sale date printed in the notice, since the file has no report date. Unpaid municipal charges are
+# a lien on the land, which the Collector sells as a tax sale certificate. Block, lot and
+# qualifier with the municipality code make the PAMS_PIN of nj.statewide.parcels. One list per
+# sale: a later sale's list is another file.
+api: pdf
+min_interval_s: 2.5
+url: https://mtnj.org/wp-content/uploads/2025/08/Tax-Sale-Ad-08-21-25-002.pdf
+header: Block
+pdf_blocks:
+  # the last block, from the totals line on, is the notice text: it has no block or lot
+  start: '^[0-9]+(?:\.[0-9]+)?.*[0-9]\.?[0-9]*[A-Z]+|^ *Total'
+  drop: '^Block|^NOTICE|^OF REAL'
+  regions: {block: [38, 80], lot: [80, 145], qual: [145, 200], owner: [200, 404], total: [404, 448], type: [448, 480], location: [510, 900]}   # the columns' x positions
+  fields:
+    block: {region: block, pattern: '([0-9]+(?:\.[0-9]+)?)'}
+    lot: {region: lot, pattern: '([0-9]+(?:\.[0-9]+)?)'}
+    qualifier: {region: qual, pattern: '([A-Z][A-Z0-9]*)(?:\s*-\s*([0-9]))?'}
+    owner: {region: owner, pattern: '(.+)'}
+    total: {region: total, pattern: '([0-9,]+\.[0-9]{2})'}
+    charge_types: {region: type, pattern: '^([A-Z0-9]{1,6})$'}
+    location: {region: location, pattern: '(.+)'}
+  doc_fields:
+    sale_date: '(?:no later than|on) .{0,20}?(September 18, 2025)'
+  require: [block, lot, owner, total, charge_types, sale_date]
+text_dates: [sale_date]
+date_field: sale_date
+join_fields:
+  pin: {fields: [block, lot, qualifier], sep: _, prefix: "1328_", optional: [qualifier]}
+uid: [block, lot, qualifier]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Township of Manalapan NJ tax sale list (2024 and prior year municipal charges)
+amount: total
+tax_sale_events:
+  - {stage: offered, date: sale_date, amount: total}
+parties:
+  - role: debtor
+    name: owner
+    cut_at: [" %", " C/O"]   # the care-of after it is not an owner
+    address: {line1: location, city_const: MANALAPAN, state_const: NJ}   # the property
+  - {role: creditor, const: Township of Manalapan Tax Collector, person_names: false}
+extra_pii: [owner, location]
+parcel: {kind: pin, field: pin, county_fips: "34025"}   # nj.statewide.parcels PAMS_PIN
+terms:
+  url: https://mtnj.org/wp-content/uploads/2025/08/Tax-Sale-Ad-08-21-25-002.pdf
+  summary: "Township of Manalapan NJ Tax Collector's advertised tax sale list (N.J.S.A. 54:5-25 notice), a free PDF on the municipality's own site, no login, CAPTCHA or fee; no license or reuse restriction stated in the file. mtnj.org/robots.txt disallows only /wp-admin/."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

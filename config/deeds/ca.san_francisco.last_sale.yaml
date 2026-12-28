@@ -1,0 +1,27 @@
+source_id: ca.san_francisco.last_sale
+state: CA
+county_fips: "06075"
+# San Francisco "Assessor Historical Secured Property Tax Rolls" (the dataset
+# ca.san_francisco.parcels reads), closed roll 2025: the date of each parcel's last sale.
+# Since 2016-12-11 only. No price, seller, buyer or document number is published. One DEED
+# instrument per parcel and sale date, no parties, linked to 06075-<parcel_number>.
+portal: https://data.sfgov.org
+dataset: wv5m-vpq2
+where: "closed_roll_year = '2025' AND current_sales_date >= '2016-12-11'"
+order_by: [parcel_number, ":id"]
+select: [parcel_number, closed_roll_year, current_sales_date]
+date_field: current_sales_date
+partition: year
+first_year: 2016
+min_interval_s: 2.0
+uid: [parcel_number, current_sales_date]
+doc_type: DEED
+doc_type_raw: San Francisco assessor last sale date (no price or parties published)
+parties: []
+parcel: {kind: pin, field: parcel_number, county_fips: "06075"}   # = ca.san_francisco.parcels parcel_id
+terms:
+  url: https://data.sfgov.org/d/wv5m-vpq2
+  summary: "City and County of San Francisco open data (DataSF, Socrata), provenance 'official', license Open Data Commons Public Domain Dedication and License (PDDL), free, no login or app token (read 2026-12-23). data.sfgov.org/robots.txt allows /resource/ with Crawl-delay: 1 (read 2026-12-23)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
