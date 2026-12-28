@@ -53,7 +53,9 @@ RANK["cancelled"] = 0
 _RULES: tuple[tuple[str, str], ...] = (
     (
         "cancelled",
-        r"(RESCISS|RESCIND).*DEFAULT|RELEASE OF LIS ?PENDENS"
+        # a full release of lis pendens ends the matter; a PARTIAL release does not (the suit
+        # continues for the other parcels), so it is excluded here and stays at the lawsuit stage.
+        r"(RESCISS|RESCIND).*DEFAULT|(?<!PARTIAL )RELEASE (OF )?LIS ?PENDENS"
         r"|(WITHDRAWAL|CANCELLATION|DISMISS(AL)?) OF "
         r"(LIS ?PENDENS|FORECLOS|NOTICE OF (DEFAULT|SALE)|TRUSTEE'?S? SALE)"
         r"|NOTICE OF (RESCISSION|CANCELLATION OF (SALE|TRUSTEE))",
@@ -66,8 +68,8 @@ _RULES: tuple[tuple[str, str], ...] = (
     ),
     (
         "sold",
-        r"(REPORT|CONFIRMATION|ORDER CONFIRMING|RETURN) OF SALE|CERTIFICATE OF SALE"
-        r"|SALE APPROVAL|TRUSTEE'?S? (REPORT|RETURN) OF SALE",
+        r"(REPORT|CONFIRMATION|ORDER CONFIRMING|RETURN|RPT) OF SALE|CERTIFICATE OF SALE"
+        r"|SALE APPROVAL|TRUSTEE'?S? (REPORT|RETURN|RPT) OF SALE",
     ),
     (
         "postponed",
@@ -91,7 +93,8 @@ _RULES: tuple[tuple[str, str], ...] = (
     ),
     (
         "default_notice",
-        r"NOTICE OF DEFAULT|AFFIDAVIT OF FORFEITURE|SUBSTITUT(ION|E) (OF )?TRUS"
+        r"NOTICE OF DEFAULT|AFFIDAVIT OF FORFEITURE"
+        r"|SUBSTITUT\w* (OF )?TRUS|SUBSTITUE TRUSTEE"  # incl. the common 'SUBSTITUE' misspelling
         r"|APPOINTMENT OF (SUBSTITUTE )?TRUSTEE",
     ),
 )

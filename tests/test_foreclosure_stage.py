@@ -37,6 +37,17 @@ from equity import foreclosure_stage as fs
         ("SUBSTITUTION OF TRUS", "default_notice"),  # NC, truncated in the source
         ("TRUSTEE SALE", "sale_notice"),  # WV non-judicial sale
         ("COMMISSIONER DEED", "deed"),  # judicial-sale deed
+        ("SUBSTITUE TRUSTEE", "default_notice"),  # WV, common misspelling of SUBSTITUTE
+        ("SUBSTITUT OF TRUSTEE", "default_notice"),  # WV abbreviation
+        ("TRUSTEE RPT OF SALE", "sold"),  # WV abbreviated report of sale
+        ("RELEASE LIS PENDENS", "cancelled"),  # full release, missing "OF"
+        ("PARTIAL RELEASE LIS PENDENS", "lawsuit"),  # partial: suit continues, not cancelled
+        # trustee documents that are NOT foreclosures (WV has many) must stay unmatched
+        ("CHURCH TRUSTEES", None),
+        ("CEMETERY TRUSTEE", None),
+        ("TRUSTEE", None),
+        ("TRUSTEES REPORT", None),
+        ("RESIGNATION OF TRUSTEE", None),
         # not foreclosure documents
         ("WARRANTY DEED", None),
         ("MORTGAGE", None),
