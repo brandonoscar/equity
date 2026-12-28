@@ -1,0 +1,23 @@
+{
+ "rows": [
+  {
+   "amount": "1,344.73",
+   "owner": "TESTOWNER E71C10",
+   "parcel": "04-0001-0024",
+   "printed_on": "2025-12-12"
+  },
+  {
+   "amount": "89.63",
+   "owner": "TESTOWNER EFB67B",
+   "parcel": "01-0140-0022",
+   "printed_on": "2025-12-12"
+  },
+  {
+   "amount": "149.61",
+   "owner": "TESTOWNER 4043BD",
+   "parcel": "04-0005-0021",
+   "printed_on": "2025-12-12"
+  }
+ ],
+ "url": "https://www.beaverutahsheriff.gov/DocumentCenter/View/3569/2025-Delinquent-Property-Tax-List"
+}

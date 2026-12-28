@@ -1,0 +1,61 @@
+{
+ "rows": [
+  {
+   "apn": "090-190-004-000",
+   "assessee": "TESTOWNER B6D14D LLC",
+   "excess_proceeds": "$ 20,490.11",
+   "min_bid": "$ 3,400.00",
+   "sale_price": "$ 24,100.00"
+  },
+  {
+   "apn": "090-400-036-000",
+   "assessee": "TESTOWNER 6E195E",
+   "excess_proceeds": "$ 17,237.52",
+   "min_bid": "$ 3,400.00",
+   "sale_price": "$ 20,800.00"
+  },
+  {
+   "apn": "097-090-005-000",
+   "assessee": "TESTOWNER 660B6C",
+   "excess_proceeds": "$ 23,949.33",
+   "min_bid": "$ 7,900.00",
+   "sale_price": "$ 32,100.00"
+  },
+  {
+   "apn": "098-130-006-000",
+   "assessee": "TESTOWNER 0E479A",
+   "excess_proceeds": "$ 4,619.63",
+   "min_bid": "$ 2,900.00",
+   "sale_price": "$ 7,700.00"
+  },
+  {
+   "apn": "098-140-004-000",
+   "assessee": "TESTOWNER 130550",
+   "excess_proceeds": "$ 5,525.44",
+   "min_bid": "$ 1,500.00",
+   "sale_price": "$ 7,200.00"
+  },
+  {
+   "apn": "107-200-019-000",
+   "assessee": "TESTOWNER 831BF5 LLC",
+   "excess_proceeds": "$ 30,985.87",
+   "min_bid": "$ 28,800.00",
+   "sale_price": "$ 60,000.00"
+  },
+  {
+   "apn": "202-740-006-000",
+   "assessee": "TESTOWNER 8C06EE",
+   "excess_proceeds": "$ 59.69",
+   "min_bid": "$ 51,900.00",
+   "sale_price": "$ 52,100.00"
+  },
+  {
+   "apn": "203-230-001-000",
+   "assessee": "TESTOWNER 16E614",
+   "excess_proceeds": "$ 24,245.79",
+   "min_bid": "$ 1,500.00",
+   "sale_price": "$ 25,900.00"
+  }
+ ],
+ "url": "https://www.shastacounty.gov/DocumentCenter/View/5692/Results-Of-February-27-And-March-27-2026-Property-Tax-Auctions"
+}

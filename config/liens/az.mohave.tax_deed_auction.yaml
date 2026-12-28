@@ -1,0 +1,44 @@
+source_id: az.mohave.tax_deed_auction
+state: AZ
+county_fips: "04015"
+# Mohave County AZ '2026 Tax Deed Sale - Parcel List': 809 parcels deeded to the State for unpaid
+# taxes and offered by the Board of Supervisors at the tax deed auction of March 2 to 6, 2026: a
+# text PDF, one line per parcel: parcel number, owner, description, 2026 full cash value, total
+# due and minimum bid ('$0.00*' due: deeded before the treasurer's present system). 707 parcels are loaded; on the other 102 the file runs the parcel number
+# and the owner together ('20100001ATESTOWNER'), so a letter that may belong to either cannot be
+# told apart, and the line is not read. Loaded like Cochise's tax deed auction: the previous
+# owner has lost title, so this is foreclosure-like activity rather than an open debt.
+api: pdf
+url: https://www.mohave.gov/media/ohrdymxw/2026tds-parcellist.pdf
+header: PARCEL
+pdf_blocks:
+  start: '^\s*[0-9]{8}'
+  run_sep: ' '
+  regions: {left: [0, 60], owner: [60, 215], money: [440, 612]}
+  fields:
+    pin: {region: left, pattern: '^\s*([0-9]{8}[A-Z]?)(?=\s|$)'}
+    owner: {region: owner, pattern: '^\s*(.+?)\s*$'}
+    full_cash_value: {region: money, pattern: '^\s*\$([0-9][0-9,]*)'}
+    total_due: {region: money, pattern: '^\s*\$[0-9,]+\s*\$([0-9][0-9,]*\.[0-9]{2})'}
+    minimum_bid: {region: money, pattern: '\.[0-9]{2}\*?\s*\$([0-9][0-9,]*)'}
+  require: [pin]
+listed_on: listed_on
+list_date: "2026-03-06"
+date_field: listed_on
+uid: pin
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Mohave County 2026 tax deed auction parcel
+amount: total_due
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Mohave County Board of Supervisors}
+parcel: {kind: pin, field: pin, county_fips: "04015"}
+tax_sale_events:
+  - {stage: deed_issued, date: listed, amount: total_due}
+  - {stage: offered, date: listed}
+terms:
+  url: https://www.mohave.gov/common-links/privacy-policy/
+  summary: "Mohave County AZ public document, no login, CAPTCHA or fee on the file (the site's pages carry a reCAPTCHA script; none was served). The privacy policy covers visitor data and commercial use of the county seal; nothing on automated access or copying of documents. robots.txt does not disallow /media/. A.R.S. 39-121.03 (commercial-purpose public-records requests) is the Arizona backdrop."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

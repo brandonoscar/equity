@@ -1,0 +1,29 @@
+source_id: co.el_paso.recent_sales
+state: CO
+county_fips: "08041"
+# El Paso County CO Assessor "Three Month Sales Report" (Assessor Data page; a workbook replaced
+# monthly under a dated name; 3,922 rows, sales of 2026-09 to 2026-11): one row per parcel per
+# sale with the Clerk and Recorder reception number, sale date, price and the assessor's sale
+# comment. All property types. No buyer, seller or deed type is named, so a sale is a DEED; the
+# comment ('Arms-Length Sale', 'Quit Claim') is kept as the printed type. Rows are kept after
+# they leave the report. The date is the sale date, not the recording date.
+api: xlsx
+url: https://epc-assets.elpasoco.com/wp-content/uploads/sites/4/Data/ThreeMonthSaleReport_Nov2026.xlsx
+link_from:
+  page: https://assessor.elpasoco.com/assessordata/
+  pattern: '/Data/ThreeMonthSaleReport_[A-Za-z]+[0-9]{4}\.xlsx'
+excel_dates: [sale_date]
+date_field: sale_date
+uid: [reception_number, parcel]
+doc_type: DEED
+doc_type_raw: {field: assessor_sale_comment}
+consideration: sale_price
+parties: []   # the report names neither side of the sale
+extra_pii: [property_address]   # only for recorded fixtures: none of these columns is loaded
+parcel: {kind: pin, field: parcel, county_fips: "08041"}   # = co.statewide.parcels parcel_id
+terms:
+  url: https://www.elpasoco.com/general-disclaimer/
+  summary: "El Paso County CO Assessor public download, no login, CAPTCHA or fee on the page or the file (a footer contact form on the page carries an invisible reCAPTCHA). The page gives the data 'as a public courtesy'; the General Disclaimer covers accuracy, liability and copyright and states no bar on automated access, copying or reuse. robots.txt disallows nothing; the file host answers it with a 403 (4xx: no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
