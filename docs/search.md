@@ -35,15 +35,78 @@ the configured store once, adding the hashes. Each table's local copy
 is deleted once uploaded, and `pull` loads one table at a time, so neither needs twice the
 index's disk. `pull` downloads them and loads a fresh local index, so the
 data and cross-linking sessions can search without rebuilding; a later `build --remote`
-re-indexes only the sources that changed since the export.
+re-indexes only the sources that changed since the export. A `pull` that is cut off goes on
+where it stopped when run again: the tables already loaded are not downloaded again, and the
+stored tables keep the states they finished (`_pull_state` in the half-loaded
+`data/search_index.pull.duckdb`).
+
+**How long a pull takes** (the 2026-11-28 export, 4 CPUs, 16 GB of memory, 2026-12-24): 19
+minutes to download and load 33.6 GB of Parquet (845 parts), then the stored tables, which the
+export does not carry and every machine works out for itself:
+
+| Stored table | Time | Before |
+|---|---|---|
+| `debtor_owner_candidates` | 16 min | stopped after 10 min on New York alone (now about 1 min) |
+| `parcel_equity` | 8 min | unchanged |
+| `parcel_facts` | 20 min | out of disk with 13 GB free |
+| `ownership_periods` | 8 min | unchanged |
+| `chain_facts` | 8 min | out of disk with 12 GB free, on Illinois |
+| `bankruptcy_facts` | not finished | still runs out with 11 GB free (needs a fix in that module) |
+| `leads` | about 80 min (estimate: 9 chunks took 11 min) | unchanged |
+| judgments, trust facts, locators | 9 min (judgments for the eight states with leads) | locators are new |
+
+The loaded file is 60 GB with locators (49 GB of tables before the stored ones).
 
 `--workers` fetches that many sources at once (each into local Parquet of only the columns
 the index needs, deleted after) while one writer indexes them: Delaware's 14 sources take
 3.3 minutes with 8 workers, 8.5 serially.
 
-**Size.** The index takes about 260 bytes per party name (Delaware: 818k names, 256 MB).
-The whole lake has about 197 million party names, so a national index is roughly 50 GB:
-build by state (`--states`) unless the machine has that much free disk.
+**Size.** The shared index takes about 220 bytes per party name, everything included. On
+2026-12-24 the lake held 3,472 finished sources with 662M names; the index lacked 2,610 of them
+(402M names, and 1,184,878 of the 1,674,578 judgments). A sample of 60 missing sources (8.8M
+names), indexed and compacted in five small files on that machine:
+
+| Kind of source | Names in the sample | Bytes per name | Index and compact, per million names | Missing names | Estimated size |
+|---|---|---|---|---|---|
+| Recorder and lien indexes | 2.0M | 200 | 26 s | 219.2M | 43.8 GB |
+| Parcels | 1.8M | 316 | 33 s | 41.5M | 13.1 GB |
+| Courts | 1.2M | 136 | 21 s | 35.8M | 4.9 GB |
+| Businesses and licenses | 1.9M | 260 | 27 s | 78.5M | 20.4 GB |
+| Other lists | 1.8M | 95-118 | 15 s | 27.0M | 2.9 GB |
+
+So a full index is about **145 GB** (60 GB now and 85 GB more; the national stored tables grow
+too, by an amount the sample cannot show), and its export about 80 GB at today's ratio. Indexing
+the missing sources is about 3 hours of work at the sample's rate, before the stored tables and
+the download. The download can be the longer part: eight small court sources in the sample are
+stored as 5,000 to 12,000 Parquet files each (65,000 files for about 0.4M names, against 4,000
+for the other six), and storage served 30 to 50 files a second. Merge those parts in the lake
+first.
+
+**One index or a split** (recommendation, 2026-12-25; the owner decides):
+
+1. **Add the 43 missing sources that hold judgments first.** All 1,184,878 missing judgments are
+   in 3.1M names, about 0.4 GB: the index stays the size it is.
+2. **Then one full index, built on one machine with about 250 GB of disk, exported in slices**:
+   one per state and one for the national sources (`us.*`). A session pulls its state and,
+   when it needs them, the national lists. A cloud session has about 60 GB of disk, so it cannot
+   hold the full index. Estimated size on disk: New York 25 GB, national 18 GB, Florida 14 GB,
+   Texas 11 GB, Ohio 9 GB, Illinois 7 GB, Pennsylvania 7 GB; 46 of 53 slices are under 5 GB. What a
+   slice loses: the same name in another state. That question goes to the full index.
+3. **Export the stored tables too**, so a pull stops after loading instead of spending over two
+   hours working out what the build machine already has.
+
+| Cost (list prices, 2026-12-25) | Today | Full, one file | Full, in slices |
+|---|---|---|---|
+| Download per pull | 34 GB | 80 GB | Ohio 5 GB, New York 14 GB, national 10 GB |
+| Supabase, per pull past the plan's 250 GB a month ($0.09/GB) | $3.02 | $7.20 | $0.45 to $1.30 |
+| Pulls a month inside the 250 GB | 7 | 3 | 17 or more |
+| Cloudflare R2, per pull | $0 | $0 | $0 |
+| Keeping the export: Supabase ($0.0213/GB a month) / R2 ($0.015) | $0.72 / $0.50 | $1.70 / $1.20 | same as one file |
+
+The 250 GB is shared with everything else the project downloads.
+[Supabase egress](https://supabase.com/docs/guides/platform/manage-your-usage/egress),
+[Supabase storage](https://supabase.com/docs/guides/storage/pricing),
+[R2](https://developers.cloudflare.com/r2/pricing/). The build machine is not priced here.
 
 A source is re-indexed only when its version changed (the `_state.json` bundle remotely, the
 part markers locally), and sources gone from the lake are dropped, so `build` is cheap to
@@ -189,8 +252,42 @@ names:
 Read-only connections cap DuckDB's memory at 4 GB (`EQUITY_DUCKDB_MEMORY`), because agents run
 several searches at once and each DuckDB otherwise caches up to 80% of RAM. Point lookups read
 the big tables (names, addresses, instruments) by literal keys and never join them, which would
-make DuckDB build a hash table over all of one. `--parcel` takes about 8 s at this size: `owners` is sorted by party (for name search), so a
-parcel's owners are a scan; a fact sheet takes about 30 s.
+make DuckDB build a hash table over all of one.
+
+**Every kind of lookup** (`uv run python -m equity.search_timing --out
+data/derived/search_timing/x.json`): the shared index of 2026-11-28 (864 sources, 272.7M names)
+on a 4-CPU, 16 GB machine, on 2026-12-24. Cold is a new connection with the system's file cache
+dropped, warm the same question again; medians of 6, the slowest in brackets.
+
+| Lookup | Cold, before | Cold, now | Warm, before | Warm, now |
+|---|---|---|---|---|
+| name as written | 2.6 s (3.5) | 2.5 s (3.1) | 1.6 s | 1.5 s |
+| name, one typo | 3.0 s (3.1) | 2.8 s (3.2) | 1.7 s | 1.9 s |
+| address | 17.0 s (23.5) | 0.2 s (0.3) | 14.6 s | 0.1 s |
+| one party (`--show`) | 256 and 285 s | 1.3 s (1.5) | not run | 0.9 s |
+| one parcel (`--parcel`) | 290 and 291 s | 1.2 s (1.5) | not run | 0.9 s |
+| fact sheet | 525 s | 3.8 s (8.7) | not run | 3.2 s |
+| a state's 50 best leads | under 0.1 s | under 0.1 s | under 0.1 s | under 0.1 s |
+
+The old party, parcel and fact-sheet lookups were timed on two, two and one of the six
+questions, with 12 GB of memory: with the usual 4 GB they spilled to disk until it was full. A
+fact sheet costs about 1.3 s per parcel on it. Every answer both versions gave is the same
+(SHA-256 of the whole answer; `--against` compares two runs). The leads table held eight states
+(69,021 leads); every other table read was whole, except `bankruptcy_facts`, which was not built
+(see "Build the catalog"). What made the difference:
+
+- **Row locators.** A table is sorted by one key, so a lookup by another was a scan: a parcel's
+  owners (`owners` is sorted by party), a document's parties, an address's parcels.
+  `compact` and `pull` now store `at_<table>_<column>` for each of `LOCATED`: a 32-bit hash of
+  the value and the row's position, sorted by hash, about 5.4 bytes a row (6.5 GB and 64 s for
+  this index). `by_key(con, table, col, values)` writes the condition: the positions, and the
+  column's own test, so a hash collision cannot add a row. It scans as before when the index has
+  no locator, the table changed since, or more than 20,000 rows match. `build` drops them; the
+  next `compact` stores them again (`compact --only locators` stores just them). Without them a
+  parcel takes about 22 s.
+- **Category tags on the party's own rows.** `--show`, `--parcel` and the fact sheet tag a party
+  or parcel with the 28 category queries. Each used to read the whole country's tables; they
+  now read temp tables of the rows tied to that party or parcel (`opportunities._scope`).
 
 Before the uncapped all-words candidates and `word_edits`, one-typo name recall at this size was
 0.68 (a typo in a surname held by 100,000 names fell outside the capped lists), and fetching
