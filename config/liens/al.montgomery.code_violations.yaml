@@ -22,6 +22,9 @@ doc_type: {field: LienStatus, map: {LIEN FILED: STATUTORY_LIEN, LIEN RELEASED: S
 doc_type_raw: {field: CaseType}
 satisfied_flag: LienStatus
 satisfied_values: [Lien Released]
+facts:
+  case_status: CaseStatus   # OPEN or CLOSED (the case; the lien's release is LienStatus)
+adapter_version: "2"   # 2: the status as facts
 parties:
   - role: creditor
     const: CITY OF MONTGOMERY

@@ -14,12 +14,14 @@
 # TODO(Brandon): confirm every mapping. In particular:
 #  - party direction was not sampled in this county: a creditor side is found only
 #    by the United States' name; deeds, deeds of trust and releases that name one
-#    use Tyler's grantor/grantee order as Texas showed it; other liens, judgments,
-#    abstracts and bare releases are other/other;
+#    use Tyler's grantor/grantee order as Texas showed it; other liens and bare
+#    releases are other/other;
+#  - except judgments, sampled 2026-12-24 (28 on six days, 2017 to 2025): Party 1 is the
+#    petitioner and Party 2 the respondent (25 creditor organization to person, none the other
+#    way). A docketed judgment is a JUDGMENT_LIEN (CPLR 5018, 5203), as in Erie, Dutchess and
+#    Wayne;
 #  - exclude_codes: vital, family, guardianship, medical and military records are dropped
 #    before anything is stored (data minimization).
-#  - NY: which recorded documents are judgment liens under NY law is not
-#    settled here; no judgment_filings.yaml entry until it is.
 platform: tyler_selfservice
 source_id: ny.orleans.recorder_index
 name: Orleans County Clerk official public records index (Tyler Self-Service)
@@ -33,6 +35,11 @@ first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
 # A day is loaded once it is this many days old (names and related documents are indexed
 # after recording; a built day is not re-read).
 index_lag_days: 14
+# The document page prints a judgment's total, court and dates, with its petitioner and
+# respondent, and a mortgage's "Mtg/Consid Amt" (read 2026-12-24; blank on the 2 mortgages
+# sampled in 2018).
+detail_doc_types: [MORTGAGE, JUDGMENT_LIEN]
+detail_amount_fields: [Total, Mtg/Consid Amt]
 terms:
   url: https://orleanscountyny-web.tylerhost.net/web/user/disclaimer
   summary: "Orleans County Clerk disclaimer (read in full 2026-12-16): The Orleans County Clerk's office provides this web site as a public service. Information available on this web site is collected, maintained and provided solely for the convenience of the public users.; no clause on automated access, robots, scraping, data mining or bulk download. Index search is free and works without logging in; no CAPTCHA on the disclaimer, menu or search form. robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."
@@ -77,7 +84,7 @@ codes:
   "FTLR": {desc: "FEDERAL TAX LIEN RELEASE", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: us_government}
   "FederalLien": {desc: "Federal Lien", doc_type: OTHER, grantors: other, grantees: other}
   "HIS": {desc: "HISTORICAL", doc_type: OTHER, grantors: other, grantees: other}
-  "JUDG": {desc: "JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "JUDG": {desc: "JUDGMENT", doc_type: JUDGMENT_LIEN, grantors: creditor, grantees: debtor}
   "JUDGASGN": {desc: "JUDGMENT ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
   "JUDGDISP": {desc: "CERT OF DISPOSITION", doc_type: OTHER, grantors: other, grantees: other}
   "JUDGEXEC": {desc: "JUDGMENT EXECUTION", doc_type: EXECUTION, grantors: other, grantees: other}

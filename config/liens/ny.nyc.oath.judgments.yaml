@@ -21,6 +21,14 @@ uid: ticket_number
 doc_type: JUDGMENT_LIEN
 doc_type_raw: OATH docketed judgment
 amount: balance_due          # amount still owed as of the extract
+# compliance_status 'All Terms Met' (1,618,364 of about 3.7 million docketed judgments in the index of
+# 2026-12-06): the penalty is paid or settled and any order complied with. No payment date is
+# published, so it is marked, not released. 257 of them still show a balance due: those stay
+# open. Left open, an open question (a mark that says neither paid nor owed): hearing_result
+# DISMISSED (20,403) and WRITTEN OFF (396).
+satisfied_flag: compliance_status
+satisfied_values: ["All Terms Met"]
+satisfied_needs_no_balance: true
 facts:                       # kept as instrument_fact rows: docketed-unpaid vs paid in full
   hearing_status: hearing_status
   hearing_result: hearing_result
