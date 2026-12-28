@@ -1253,17 +1253,21 @@ def write_slice(con: duckdb.DuckDBPyConnection, cases: list[dict[str, Any]], out
     # numerals: the name keys of every record and entity it finds that way
     from equity.forensic import org_records
 
+    found: dict[str, set[tuple[str, str]]] = {"parties": set(), "firms": set()}
     for c in cases:
         llc = (c.get("subject") or {}).get("llc")
-        if not llc:
-            continue
-        parties, firms = org_records(con, str(llc), str(c.get("state") or "NY"))
-        if parties:
-            con.executemany("INSERT INTO sl_k SELECT name_key FROM names WHERE source_id = ? "
-                            "AND party_id = ?", [list(p) for p in parties])  # fmt: skip
-        if firms:
-            con.executemany("INSERT INTO sl_k SELECT name_key FROM businesses WHERE "
-                            "source_id = ? AND sos_id = ?", [list(f) for f in firms])  # fmt: skip
+        if llc:
+            parties, firms = org_records(con, str(llc), str(c.get("state") or "NY"))
+            found["parties"] |= set(parties)
+            found["firms"] |= set(firms)
+    con.execute("CREATE OR REPLACE TEMP TABLE sl_org (kind VARCHAR, source_id VARCHAR, id VARCHAR)")
+    rows = [[k, a, b] for k, pairs in found.items() for a, b in sorted(pairs)]
+    if rows:
+        con.executemany("INSERT INTO sl_org VALUES (?, ?, ?)", rows)
+    con.execute("""INSERT INTO sl_k SELECT DISTINCT n.name_key FROM names n JOIN sl_org o
+                   ON o.kind = 'parties' AND n.source_id = o.source_id AND n.party_id = o.id
+                   UNION SELECT DISTINCT b.name_key FROM businesses b JOIN sl_org o
+                   ON o.kind = 'firms' AND b.source_id = o.source_id AND b.sos_id = o.id""")
     # the people the reads look up by name: the identity refs (and their own parcels), the
     # parcels' owners, the debtors of the cases' debt records and court cases. Lenders and
     # other parties on the parcels' documents are copied by party, never widened by name.
