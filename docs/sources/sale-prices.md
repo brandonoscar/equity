@@ -23,6 +23,7 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | AL | `al.lauderdale.last_deed` | Lauderdale County | latest sale | as the roll | not counted | seller, owner | `AL` |
 | AZ | `az.santa_cruz.property_sales` | Santa Cruz County (Nogales) | every sale, one row per parcel and document | 1930 on | 101,485 (61,794 with a price) | none (the county's name columns hold one repeated value) | `AZ-COUNTIES` |
 | AZ | `az.maricopa.last_sale` (new) | Maricopa County | latest deed and sale | DEED_DATE, all years | 1,760,318 deeds, 871,170 with a price | none | `AZ-MARICOPA` |
+| AZ | `az.mohave.affidavit_sales` | Mohave County | every sale with an affidavit of value (month) | 2016-12-11 on | 119,872 | none | not read yet |
 | CO | `co.statewide.last_sale` (new) | 22 of the 44 public counties send a sale | latest sale | all years | 1,414,187 dated sales | none | `CO` |
 | CO | `co.adams.property_sales` | Adams County | every sale | 1901 on | 770,885 | seller, buyer | `CO` |
 | CO | `co.denver.property_sales` | Denver | every sale | 2010 on | 315,528 | seller, buyer | `CO` |
@@ -32,6 +33,14 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | CO | `co.san_miguel.sales_documents` | San Miguel County | every deed | 1920 on | 38,052 documents, 22,831 priced | seller, buyer | `CO` |
 | CO | `co.washington.property_sales` | Washington County | every document in the assessor's history | 2016-12-11 on | 6,922 | seller, buyer | `CO` |
 | CO | `co.weld.property_sales` | Weld County | every sale | 2010 on | 244,141 | seller, buyer | `CO` |
+| CO | `co.gunnison.property_sales` | Gunnison County | every sale | 2016-12-11 on | 19,691 | seller, buyer | not read yet |
+| CO | `co.boulder.recent_sales` | Boulder County | every sale with a price | 2022 on | 18,019 | seller, buyer | not read yet |
+| CO | `co.mesa.last_sale` | Mesa County | latest sale | 2016-12-11 on | 35,564 | seller, buyer | not read yet |
+| CO | `co.el_paso.last_sale` | El Paso County | latest sale | 2016-12-11 on | 186,144 | none | not read yet |
+| CO | `co.el_paso.recent_sales` | El Paso County | every sale, last 3 months | 2026-09 on | 3,922 | none | not read yet |
+| CO | `co.el_paso.valuation_sales` | El Paso County | sales used for the 2025 reappraisal | 2022-07 to 2024-06 | 24,524 | none | not read yet |
+| CO | `co.teller.property_sales` | Teller County | every sale | 2022 on | 7,091 | none | not read yet |
+| CO | `co.delta.valuation_sales` | Delta County | sales used for the 2025 reappraisal | 2022-01 to 2024-06 | 924 | none | not read yet |
 | CT | `ct.cama.sales` | statewide (169 towns) | latest sale | all years | 1,359,259 parcels | seller, buyer | `CT` |
 | DC | `dc.otr.property_sales` | District | every sale (CAMA history) | all years | 423,969 | none | `DC` |
 | FL | `fl.dor.sdf` | statewide (67 counties) | every sale in the roll year | current roll | not counted | none | `FL` |
@@ -254,6 +263,7 @@ sales. "Not read yet": the county's owner layer is on another branch, or publish
 | OH | `oh.gallia.last_sale` | `oh.gallia.parcels` | 1,967 (27,398) | `PPSaleDate` (date field) | `PPAmount` | none | none | `OH` |
 | OH | `oh.greene.last_sale` | `oh.greene.parcels` | 77,825 (77,955) | `Sale_Date` (date field) | `Sale_Price` | none | none | `OH-COUNTIES` |
 | OH | `oh.guernsey.last_sale` | `oh.guernsey.parcels` | 3,938 (40,751) | `PPSaleDate` (date field) | `PPAmount` | none | none | `OH` |
+| OH | `oh.henry.last_sale` | `oh.henry.parcels` | 18,975 (19,833) | `SALEDATE` (date field; 858 rows are 1900-01-01) | `PURPRICE` | `BOOK`, `PAGE` | none | `OH-COUNTIES` |
 | OH | `oh.highland.last_sale` | `oh.highland.parcels` | 3,210 (32,073) | `PPSaleDate` (date field) | `PPAmount` | none | none | `OH` |
 | OH | `oh.holmes.last_sale` | `oh.holmes.parcels` | 28,548 (28,902) | `Sales_Date` (date field) | `Sales_Amount` | `Conveyance_Number`, `Sales_Count` | none | `OH-COUNTIES` |
 | OH | `oh.logan.last_sale` | `oh.logan.parcels` | 37,162 (37,296) | `Date_Conve` (M/D/YYYY text) | `Considerat` | `Deed_Volum`, `Deed_Page`, `Valid_Sale` | none | `OH` |
@@ -286,7 +296,10 @@ sales. "Not read yet": the county's owner layer is on another branch, or publish
 | PA | `pa.bradford.last_sale` | `pa.bradford.parcels` | 35,020 (35,020) | `SALEDATE` (M/D/YYYY text) | `PRICE` | `DEEDBOOK`, `DEEDPAGE`, `Instrument` | none | none yet |
 | PA | `pa.butler.last_sale` | `pa.butler.parcels` | 95,401 (96,584) | `LastSaleDa` (date field) | `LastSalePr` | `Instruno` | none | not read yet |
 | PA | `pa.cameron.last_sale` | `pa.cameron.parcels` | 3,604 (5,425) | `SaleCn`, `Saleyr`, `SaleMo`, `SaleDa` (number columns (id windows)) | `SaleAmt` | `DeedBook`, `DeedPage` | seller | not read yet |
+| PA | `pa.carbon.last_sale` | `pa.carbon.parcels` | 43,250 | `DeedDate` (date field) | `SalePrice` | `DeedBook` | none | none |
 | PA | `pa.centre.last_sale` | `pa.centre.parcels` | 61,394 (62,247) | `DateSale` (M/D/YYYY text (id windows)) | `SalePrice` | none | none | not read yet |
+| PA | `pa.lancaster.last_sale` | `pa.lancaster.parcels` | 189,150 | `SALE_DATE` (yyyymmdd number, id windows) | `SALE_PRICE` | `DEED_BK_PG` | none | none |
+| PA | `pa.pike.last_sale` | `pa.pike.parcels` | 61,527 | `StebDate` (id windows) | `StebCon` | `DeedBook`, `DeedPage` | seller | none |
 | PA | `pa.chester.last_sale` | `pa.chester.parcels` | 194,771 (194,771) | `DEED_REC_D` (ISO text) | `LAST_SALE_` | `BOOK`, `PAGE` | none | `PA` |
 | PA | `pa.clearfield.last_sale` | `pa.clearfield.parcels` | 69,274 (69,274) | `sale_date` (ISO text) | `sale_amoun` | `deed`, `doc_number` | `grantor` | none yet |
 | PA | `pa.cumberland.last_sale` | `pa.cumberland.parcels` | 100,222 (104,605) | `SALEDATE` (date field) | `SALEPRICE` | `DB_PG` | none | `PA` |

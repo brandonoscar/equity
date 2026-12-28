@@ -1,0 +1,52 @@
+source_id: ny.monroe.tax_foreclosure_sale
+state: NY
+county_fips: "36055"   # Monroe County (Rochester)
+# Monroe County NY 2026 tax foreclosure auction, the Notice of Sale (In Rem Tax Foreclosure
+# Action No. 150, judgment of foreclosure and sale granted August 18, 2026, sale September 11,
+# 2026), 21 pages with Schedule A: 639 parcels in the City of Rochester and the towns, each
+# with its index number, SWIS code, tax account (print key), account number, owner and
+# property address. The filed judgment's date is the date; no amount is printed. Monroe
+# County does not let the State redistribute its parcels (ny.statewide.parcels has none), so
+# no parcel link is made and the property is given by its address (street and zip code, the
+# notice names no town on the row). The outcome of the sale is not in the file. One notice
+# per year's auction, each another file.
+api: pdf
+min_interval_s: 2.0
+url: https://www.monroecounty.gov/files/finance/auction-2026/Notice%20of%20Sale.pdf
+header: ACCOUNT
+pdf_blocks:
+  # an owner or account too long for its cell starts on the line above its row, so a row
+  # that holds only the end of the name ('LLC') or account does not start a block
+  start: '^ *(?:[A-Z&].*, *$|626\.00-9999- *$|[0-9]{4} +26[0-9]{4} +(?!701\.4/)(?!\S+ +\S+ +LLC ))'
+  drop: '^ *[0-9]+ of [0-9]+ *$|^INDEX NO|^FILED:|^NYSCEF|^\s*Account'
+  line_sep: ""
+  regions: {index: [0, 40], swis: [40, 80], account: [80, 190], owner: [230, 400], property: [400, 900]}   # the columns' x positions
+  fields:
+    index_no: {region: index, pattern: '([0-9]{4})'}
+    swis: {region: swis, pattern: '(26[0-9]{4})'}
+    account: {region: account, pattern: '(\S+)'}
+    owner: {region: owner, pattern: '(.+)'}
+    property: {region: property, pattern: '(.+)'}
+    prop_street: {region: property, pattern: '^(.+?)(?: 14[0-9]{3}(?:[0-9]{4})?)?$'}
+    prop_zip: {region: property, pattern: ' (14[0-9]{3})(?:[0-9]{4})?$'}
+  doc_fields:
+    judgment_date: 'filed electronically in the .{5,40} on (August 18, 2026)'
+    action_no: 'ACTION NO\. ([0-9]+)'
+  require: [index_no, swis, account, owner, judgment_date]
+text_dates: [judgment_date]
+date_field: judgment_date
+uid: [action_no, index_no]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Monroe County NY in rem tax foreclosure, notice of sale of September 11, 2026
+parties:
+  - role: debtor
+    name: owner
+    address: {line1: prop_street, state_const: NY, zip: prop_zip}   # the property
+  - {role: creditor, const: County of Monroe, person_names: false}
+extra_pii: [property, prop_street]
+terms:
+  url: https://www.monroecounty.gov/files/finance/auction-2026/Notice%20of%20Sale.pdf
+  summary: "Monroe County NY Finance Department, the court-filed Notice of Sale in the County's in rem tax foreclosure, a free PDF on www.monroecounty.gov, no login, CAPTCHA or fee; no license or reuse restriction stated in the file. www.monroecounty.gov/robots.txt sets no rule for the path."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

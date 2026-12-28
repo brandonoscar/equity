@@ -1,0 +1,38 @@
+{
+ "rows": [
+  {
+   "address": "2643 TEST ST",
+   "case_no": "15-2026-CA-47",
+   "defendants": "TESTOWNER 59ADF9",
+   "judgment": "$37,848.24",
+   "listing_url": "https://dixieclerk.com/departments-services/court-services/foreclosure-sales/",
+   "plaintiff": "TESTOWNER 50B82D CORP",
+   "sale_date": "2027-01-12",
+   "status": "scheduled"
+  },
+  {
+   "address": "7203 TEST ST",
+   "case_no": "15-2026-CA-11",
+   "defendants": "TESTOWNER C8E7F0",
+   "judgment": "$187,876.40",
+   "listing_url": "https://dixieclerk.com/departments-services/court-services/foreclosure-sales/",
+   "plaintiff": "TESTOWNER 124047",
+   "sale_date": "2027-01-26",
+   "status": "scheduled"
+  },
+  {
+   "address": "3070 TEST ST",
+   "case_no": "15-2026-CA-48",
+   "defendants": "TESTOWNER F4C75B CORP",
+   "judgment": "$259,091.49",
+   "listing_url": "https://dixieclerk.com/departments-services/court-services/foreclosure-sales/",
+   "plaintiff": "TESTOWNER B1661B LLC",
+   "sale_date": "2027-03-02",
+   "status": "scheduled"
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://dixieclerk.com/departments-services/court-services/foreclosure-sales/"
+ ]
+}

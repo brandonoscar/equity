@@ -1,0 +1,76 @@
+{
+ "layer": "https://socogis.sonomacounty.ca.gov/map/rest/services/CRAPublic/ParcelsPublic/FeatureServer/0",
+ "rows": [
+  {
+   "APN": "001-012-012",
+   "OBJECTID": 15,
+   "SalePriorDocNum": "2020R109531",
+   "SalePriorRecordingDate": 1605772800000,
+   "SalePriorSalesPrice": 1155000
+  },
+  {
+   "APN": "001-021-062",
+   "OBJECTID": 65,
+   "SalePriorDocNum": "2020R086010",
+   "SalePriorRecordingDate": 1600930800000,
+   "SalePriorSalesPrice": 450000
+  },
+  {
+   "APN": "001-171-001",
+   "OBJECTID": 682,
+   "SalePriorDocNum": "2020R028245",
+   "SalePriorRecordingDate": 1586934000000,
+   "SalePriorSalesPrice": 499000
+  },
+  {
+   "APN": "001-192-026",
+   "OBJECTID": 831,
+   "SalePriorDocNum": "2020R118408",
+   "SalePriorRecordingDate": 1607673600000,
+   "SalePriorSalesPrice": 135000
+  },
+  {
+   "APN": "001-280-015",
+   "OBJECTID": 1108,
+   "SalePriorDocNum": "2020R021280",
+   "SalePriorRecordingDate": 1584601200000,
+   "SalePriorSalesPrice": 480000
+  },
+  {
+   "APN": "001-280-020",
+   "OBJECTID": 1113,
+   "SalePriorDocNum": "2020R044934",
+   "SalePriorRecordingDate": 1591686000000,
+   "SalePriorSalesPrice": 460000
+  },
+  {
+   "APN": "001-320-075",
+   "OBJECTID": 1193,
+   "SalePriorDocNum": "2020R063965",
+   "SalePriorRecordingDate": 1596178800000,
+   "SalePriorSalesPrice": 975000
+  },
+  {
+   "APN": "001-350-015",
+   "OBJECTID": 1234,
+   "SalePriorDocNum": "2020R070090",
+   "SalePriorRecordingDate": 1597647600000,
+   "SalePriorSalesPrice": 820000
+  },
+  {
+   "APN": "001-350-016",
+   "OBJECTID": 1235,
+   "SalePriorDocNum": "2020R070090",
+   "SalePriorRecordingDate": 1597647600000,
+   "SalePriorSalesPrice": 820000
+  },
+  {
+   "APN": "001-370-042",
+   "OBJECTID": 1359,
+   "SalePriorDocNum": "2020R087666",
+   "SalePriorRecordingDate": 1601362800000,
+   "SalePriorSalesPrice": 552000
+  }
+ ],
+ "where": "(SalePriorDocNum IS NOT NULL AND SalePriorRecordingDate >= DATE '2016-12-11') AND SalePriorRecordingDate >= DATE '2020-01-01' AND SalePriorRecordingDate < DATE '2021-01-01'"
+}

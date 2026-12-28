@@ -1,0 +1,36 @@
+source_id: nc.kania.tax_foreclosures
+state: NC
+# The Kania Law Firm brings tax foreclosure suits for NC taxing units and lists the parcels in
+# the upset-bid period, set for sale or soon to be set: 187 suits in 25 counties when read on
+# 2026-12-23. The page's table is filled from the JSON address below, which answers without the
+# page's token. An unpaid NC property tax is a lien on the parcel (G.S. 105-355), foreclosed in
+# court (G.S. 105-374); a senior lien. No owner, plaintiff or tax owed is printed: the owner comes
+# from the parcel, the bids stay in the raw row and are not a debt. No date a row but the sale's,
+# often not yet set: the day the list was read is used.
+# Parcels: the printed number is nc.statewide.parcels' parno in 12 counties (86 of 87 checked,
+# KANIA_ROLL_COUNTIES in sale_listings.py). In the other 13 it is the roll's altparno (Burke,
+# Davidson, Davie, Montgomery, New Hanover, Person, Stokes, part of Harnett) or was not found
+# (Alexander, Ashe, Caldwell, Clay, Lincoln), so those rows load with an address and no parcel.
+# Debt kind: tax_delinquency.
+api: listing
+parser: kania_foreclosures
+min_interval_s: 3.0
+url: https://kanialawfirm.com/wp-admin/admin-ajax.php?action=wp_ajax_ninja_tables_public_action&table_id=216745&target_action=get-all-data&default_sorting=old_first&skip_rows=0&limit_rows=0
+listed_on: listed_on
+date_field: listed_on
+uid: [county, case_no]
+county_name_field: county
+doc_type: TAX_LIEN_STATE
+doc_type_raw: NC tax foreclosure suit (Kania Law Firm list)
+parties:
+  - {role: creditor, name: taxing_unit, person_names: false}
+parcel: {kind: pin, field: roll_parcel, split: ", "}
+tax_sale_events:
+  - {stage: offered, date: sale_date}
+extra_pii: [address]
+terms:
+  url: https://kanialawfirm.com/tax-foreclosures/foreclosure-listings/
+  summary: "Kania Law Firm public listing, no login, CAPTCHA or fee on the path used. The site links only a privacy policy (read in full 2026-12-23) and the listing's disclosure says the figures are estimates made available for the general public's convenience; neither says anything on automated access, copying or reuse: no terms of use found. robots.txt allows /wp-admin/admin-ajax.php by name and disallows the rest of /wp-admin/, /feed/ and /1000/."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

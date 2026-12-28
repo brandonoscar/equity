@@ -1,0 +1,35 @@
+{
+ "rows": [
+  {
+   "city_st_zip": "BARTLETT, TN   -8374",
+   "mailing_address": "8680 TEST ST",
+   "name": "TESTOWNER 5564DA LLC",
+   "parcelid": "088030  00095",
+   "property_location": "",
+   "taxing_autority": "City of Memphis",
+   "taxunpaid": "1387.85",
+   "year": "2024"
+  },
+  {
+   "city_st_zip": "MEMPHIS, TN  38103-2549",
+   "mailing_address": "4150 TEST ST",
+   "name": "TESTOWNER BC27DA LLC",
+   "parcelid": "002012  00010",
+   "property_location": "TESTOWNER 000CE4",
+   "taxing_autority": "Shelby",
+   "taxunpaid": "296.29",
+   "year": "2024"
+  },
+  {
+   "city_st_zip": "MEMPHIS, TN  38103-2549",
+   "mailing_address": "4150 TEST ST",
+   "name": "TESTOWNER BC27DA LLC",
+   "parcelid": "002012  00006",
+   "property_location": "TESTOWNER 988CB9",
+   "taxing_autority": "Shelby",
+   "taxunpaid": "153.91",
+   "year": "2024"
+  }
+ ],
+ "url": "https://www.shelbycountytrustee.com/DocumentCenter/View/1504/ExhibitA"
+}

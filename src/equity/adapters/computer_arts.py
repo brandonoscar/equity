@@ -128,6 +128,11 @@ class ComputerArts(DayIndexAdapter):
                 continue
             durl = f"{base}Home/InstDetails/{row['number']}"
             detail = parse_detail(self.page(durl, self.client.get(durl)))
+            if detail is None and not row["code"] and not row["description"]:
+                # A blank index entry (a number and a date only) has no document page: kept
+                # with no names, so normalize records it as a data issue.
+                detail = {"number": row["number"], "description": "", "section": "",
+                          "grantors": [], "grantees": [], "unsided": 0}  # fmt: skip
             if detail is None or detail["number"] != row["number"]:
                 raise SearchRefused(f"{self.source_id}: no detail page for {row['number']}")
             text = detail["description"] or row["description"]

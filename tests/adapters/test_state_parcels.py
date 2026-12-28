@@ -628,6 +628,18 @@ def test_sparse_object_ids_get_dense_windows(tmp_path: Path) -> None:
     assert "returnIdsOnly" in seen[-1]
 
 
+def test_ids_of_another_field_do_not_cut_the_windows(tmp_path: Path) -> None:
+    """Sangamon IL lists its ESRI_OID, 1 to 104,868, while its order_by field runs to 1,012,316:
+    windows cut from that list missed 8,740 parcels."""
+    cls = adapter_for(load_config(_cfg(tmp_path, county={"constant": "061"})))
+    ids = {"objectIdFieldName": "ESRI_OID", "objectIds": [1, 2, 3]}
+    stats = {"features": [{"attributes": {"LO": 1, "HI": 90}}]}
+    plan = list(cls(_fake_server([stats, {"count": 3}, ids], [])).partitions(window=50))
+    assert plan == [{"oid_min": "1", "oid_max": "51"}, {"oid_min": "51", "oid_max": "101"}]
+    with pytest.raises(StateConfigError, match="id list refused"):
+        list(cls(_fake_server([{"error": {"code": 400}}, ids], [])).partitions())
+
+
 def test_address_rows_are_normalized_value_objects() -> None:
     from equity.adapters.state_parcels import normalized_address
 
@@ -940,6 +952,23 @@ def test_a_situs_that_ends_in_the_state_without_a_zip_is_split() -> None:
     assert parse_line_city_state_zip("7 LAKE RD OH") == ("7 LAKE RD OH", None, None, None)
 
 
+def test_line_csz_mail_form_reads_a_city_with_no_comma_before_the_state(tmp_path: Path) -> None:
+    fields = {"parcel_id": "PID", "owner1": "OWN", "mail_full": "MF"}
+    text = "12-345 COUNTY ROAD Z, NAPOLEON OH 43545"
+    cls = adapter_for(load_config(_cfg(tmp_path, fields=fields, mail_form="line_csz")))
+    row = {"OID": 1, "PID": "1", "CO": "061", "OWN": "TESTER ANN"}
+    got = [r for t, r in _rows(cls, [{**row, "MF": text}]) if t == "address"]
+    assert [(r["line1"], r["city"], r["state"], r["zip5"]) for r in got] == [
+        ("12 345 COUNTY ROAD Z", "NAPOLEON", "OH", "43545")]  # fmt: skip
+    # no ZIP after the last comma: the whole text stays on the line, nothing is guessed
+    odd = [r for t, r in _rows(cls, [{**row, "MF": "PO BOX 1, C/O BANK"}]) if t == "address"]
+    assert (odd[0]["city"], odd[0]["zip5"]) == (None, None) and "BANK" in odd[0]["line1"]
+    plain = adapter_for(load_config(_cfg(tmp_path, fields=fields)))  # opt-in only
+    assert [r["zip5"] for t, r in _rows(plain, [{**row, "MF": text}]) if t == "address"] == [None]
+    with pytest.raises(StateConfigError, match="mail_form"):
+        load_config(_cfg(tmp_path, fields=fields, mail_form="other"))
+
+
 def test_columns_listed_for_a_pii_field_are_all_pii(tmp_path: Path) -> None:
     """situs_line1: [A1, A2] joins two columns; both must be scrubbed from fixtures."""
     fields = {"parcel_id": "PID", "owner1": "OWN", "situs_line1": ["A1", "A2"],
@@ -974,6 +1003,29 @@ def test_as_retrieved_records_values_on_the_retrieval_date(tmp_path: Path) -> No
     rows = [r for t, r in out if t == "parcel_assessment"]
     assert [(r["parcel_uid"], r["tax_year"], r["valid_from"], r["appraised_total"])
             for r in rows] == [("54061-1", 2026, date(2026, 11, 15), "250000.00")]  # fmt: skip
+
+
+def test_first_of_columns_of_a_name_or_street_are_pii(tmp_path: Path) -> None:
+    fields = {"parcel_id": "PIN", "owner1": "OWN", "mail_line1": {"first_of": ["ADDR", "ADDR1"]}}
+    cfg = load_config(_cfg(tmp_path, fields=fields))
+    assert {"OWN", "ADDR", "ADDR1"} <= set(cfg.pii_fields)
+    assert "PIN" not in cfg.pii_fields
+
+
+def test_part_of_reads_a_piece_of_a_column(tmp_path: Path) -> None:
+    fields = {"parcel_id": "PIN", "owner1": "OWN", "mail_line1": "ADDR",
+              "mail_city": {"part_of": "TOWN", "pattern": r"^(.+?)\s+[A-Za-z]{2}$"},
+              "mail_state": {"part_of": "TOWN", "pattern": r"\s([A-Za-z]{2})$"},
+              "mail_zip": {"part_of": "ZIP", "pattern": r"^0(?!00000)([0-9]{5})0*$"}}  # fmt: skip
+    cls = adapter_for(load_config(_cfg(tmp_path, fields=fields)))
+    assert {"TOWN", "ZIP"} <= set(cls.fields)
+    out = _rows(cls, [{"OID": 1, "PIN": "1", "CO": "061", "OWN": "A", "ADDR": "1 TEST ST",
+                       "TOWN": "TESTVILLE SC", "ZIP": "0299070000"},
+                      {"OID": 2, "PIN": "2", "CO": "061", "OWN": "B", "ADDR": "2 TEST ST",
+                       "TOWN": None, "ZIP": "0000000000"}])  # fmt: skip
+    mail = [(r["city"], r["state"], r["zip5"]) for t, r in out if t == "address"]
+    assert ("TESTVILLE", "SC", "29907") in mail
+    assert all(z != "00000" for _, _, z in mail)
 
 
 def test_first_of_takes_the_first_non_empty_column(tmp_path: Path) -> None:

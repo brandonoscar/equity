@@ -1,0 +1,59 @@
+source_id: tn.hamilton.tax_sale_parcels
+state: TN
+county_fips: "47065"   # Hamilton County (Chattanooga)
+# Hamilton County Clerk & Master "Delinquent Tax Sale List 2026", revised 6/4/2026 (one text PDF
+# for the year's chancery court tax sale): docket, item, property number, property address, map,
+# group and parcel, and the minimum bid, which the office's sale information sheet says is the
+# amount owed (taxes, interest, penalties, attorney fees and court costs). 185 parcels; the 113
+# marked PAID and the 6 marked REMOVED are not read, so 66 are left. The list prints no owner and
+# no sale date: the parcel gives the owner, and the date is the list's own revision date. What
+# was sold is not published. Debt kind: tax_delinquency.
+api: pdf
+url: https://www.hamiltontn.gov/Clerkmasterforms/taxsale/2026TaxSale/DELINQUENT%20TAX%20SALE%20LIST%202026.pdf
+header: DOCKET
+pdf_blocks:
+  run_sep: ' '
+  start: '^\s*\d{5}'
+  drop: '^\s*(?:PAID|REMOVED|REVISED|DOCKET)'
+  regions:
+    docket: [110, 180]
+    item: [180, 240]
+    place: [310, 490]
+    parcel: [490, 675]
+    amount: [675, 9999]
+  fields:
+    docket: {region: docket, pattern: '^\s*(\d{5})'}
+    item: {region: item, pattern: '^\s*(\d+)'}
+    address: {region: place, pattern: '^\s*(.+?)\s*$'}
+    map_parcel: {region: parcel, pattern: '^\s*(.+?)\s*$'}
+    amount: {region: amount, pattern: '(\$[0-9,]+\.\d{2})'}
+  doc_fields:
+    list_date: 'REVISED\s*(\d{1,2}/\d{1,2}/\d{4})'
+  require: [docket, item, map_parcel, amount, list_date]
+us_dates: [list_date]
+date_field: list_date
+uid: [docket, item, list_date]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Hamilton County TN delinquent tax sale list (chancery court tax sale)
+amount: amount
+positive_amount: true
+parties:
+  - {role: creditor, const: "Hamilton County, Tennessee", person_names: false}
+property_address: {line1: address, state_const: TN}
+# tn.hamilton.parcels key: '137A T 016' is 033137AT01600. A condominium unit names no parcel there.
+parcel:
+  kind: pin
+  field: map_parcel
+  county_fips: "47065"
+  strip: " "
+  match: '\d{3}[A-Z]{0,5}\d{3}(?:\.\d{2})?'
+  rewrite:
+    - {pattern: '^([0-9]{3}[A-Z]*)([0-9]{3})$', replace: '033\1\g<2>00'}
+    - {pattern: '^([0-9]{3}[A-Z]*)([0-9]{3})\.([0-9]{2})$', replace: '033\1\2\3'}
+extra_pii: [address]
+terms:
+  url: https://www.hamiltontn.gov/
+  summary: "Hamilton County TN government site, a free text PDF linked from the home page, no login, CAPTCHA or fee. NO TERMS FOUND: the home page links no terms, disclaimer or copyright page (only a health department privacy notice; read 2026-12-23 before the download). robots.txt bars a few folders, not /Clerkmasterforms, and names no Claude crawler."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

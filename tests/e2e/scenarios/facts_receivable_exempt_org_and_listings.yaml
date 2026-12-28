@@ -1,5 +1,5 @@
 name: facts_receivable_exempt_org_and_listings
-doc: 'The fact sheet (version 6) lists, as same-name leads: a land contract on another''s
+doc: 'The fact sheet (version 6 on) lists, as same-name leads: a land contract on another''s
   parcel where a record under the debtor''s name is the vendor (held_as_creditor), an IRS EO
   BMF organization of the debtor''s name (exempt_org_same_name: EIN and status as printed),
   per parcel its listings by kind (a building permit naming the owner''s name key), and the
@@ -88,7 +88,7 @@ expect:
     - [document, 'oh.cuyahoga.recorder:v1', lender, m8, 30000]
     - [document, 'oh.cuyahoga.recorder:v1', lender, m9, 40000]
     fields:
-      sheet_version: '6'
+      sheet_version: '7'
       exempt_org_same_name.0.sos_id: 'EIN:000000001'
       exempt_org_same_name.0.status: active
       exempt_org_same_name.0.match: same_name_key

@@ -1,0 +1,383 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "HOX": "0",
+   "LOWPARCELI": "007-490-016-000",
+   "LandValue": "122400",
+   "Situs1": "TESTOWNER F4A197",
+   "StructureV": "175440",
+   "TaxYear": "2023"
+  },
+  {
+   "FID": 2,
+   "HOX": "7000",
+   "LOWPARCELI": "007-490-014-000",
+   "LandValue": "73881",
+   "Situs1": "TESTOWNER 311D80",
+   "StructureV": "110826",
+   "TaxYear": "2023"
+  },
+  {
+   "FID": 3,
+   "HOX": "0",
+   "LOWPARCELI": "007-490-009-000",
+   "LandValue": "75748",
+   "Situs1": "TESTOWNER 89AEA3",
+   "StructureV": "227249",
+   "TaxYear": "2023"
+  },
+  {
+   "FID": 4,
+   "HOX": "0",
+   "LOWPARCELI": "007-490-015-000",
+   "LandValue": "77430",
+   "Situs1": "TESTOWNER A98282",
+   "StructureV": "12759",
+   "TaxYear": "2023"
+  },
+  {
+   "FID": 5,
+   "HOX": "7000",
+   "LOWPARCELI": "007-490-015-000",
+   "LandValue": "0",
+   "Situs1": "TESTOWNER A98282",
+   "StructureV": "0",
+   "TaxYear": "2023"
+  },
+  {
+   "FID": 6,
+   "HOX": "0",
+   "LOWPARCELI": "007-360-005-000",
+   "LandValue": "9790",
+   "Situs1": " ",
+   "StructureV": "0",
+   "TaxYear": "2023"
+  },
+  {
+   "FID": 7,
+   "HOX": "0",
+   "LOWPARCELI": "007-490-013-000",
+   "LandValue": "126140",
+   "Situs1": "TESTOWNER F62887",
+   "StructureV": "141907",
+   "TaxYear": "2023"
+  },
+  {
+   "FID": 8,
+   "HOX": "0",
+   "LOWPARCELI": "007-360-012-000",
+   "LandValue": "991",
+   "Situs1": " ",
+   "StructureV": "0",
+   "TaxYear": "2023"
+  },
+  {
+   "FID": 9,
+   "HOX": "0",
+   "LOWPARCELI": "007-360-011-000",
+   "LandValue": "991",
+   "Situs1": " ",
+   "StructureV": "0",
+   "TaxYear": "2023"
+  },
+  {
+   "FID": 10,
+   "HOX": "7000",
+   "LOWPARCELI": "007-490-018-000",
+   "LandValue": "75159",
+   "Situs1": "TESTOWNER 1883EA",
+   "StructureV": "218651",
+   "TaxYear": "2023"
+  },
+  {
+   "FID": 11,
+   "HOX": "0",
+   "LOWPARCELI": "007-360-009-000",
+   "LandValue": "3705",
+   "Situs1": " ",
+   "StructureV": "0",
+   "TaxYear": "2023"
+  },
+  {
+   "FID": 12,
+   "HOX": "0",
+   "LOWPARCELI": "007-360-008-000",
+   "LandValue": "5360",
+   "Situs1": " ",
+   "StructureV": "0",
+   "TaxYear": "2023"
+  },
+  {
+   "FID": 13,
+   "HOX": "7000",
+   "LOWPARCELI": "007-490-005-000",
+   "LandValue": "57161",
+   "Situs1": "TESTOWNER A24E6C",
+   "StructureV": "212809",
+   "TaxYear": "2023"
+  },
+  {
+   "FID": 14,
+   "HOX": "7000",
+   "LOWPARCELI": "007-490-004-000",
+   "LandValue": "189211",
+   "Situs1": "TESTOWNER 97DB9F",
+   "StructureV": "494053",
+   "TaxYear": "2023"
+  },
+  {
+   "FID": 15,
+   "HOX": "0",
+   "LOWPARCELI": "007-360-001-000",
+   "LandValue": "16589",
+   "Situs1": " ",
+   "StructureV": "0",
+   "TaxYear": "2023"
+  },
+  {
+   "FID": 16,
+   "HOX": "0",
+   "LOWPARCELI": "007-360-002-000",
+   "LandValue": "65522",
+   "Situs1": " ",
+   "StructureV": "0",
+   "TaxYear": "2023"
+  },
+  {
+   "FID": 17,
+   "HOX": "0",
+   "LOWPARCELI": "007-350-010-000",
+   "LandValue": "5360",
+   "Situs1": " ",
+   "StructureV": "0",
+   "TaxYear": "2023"
+  },
+  {
+   "FID": 18,
+   "HOX": "0",
+   "LOWPARCELI": "007-350-007-000",
+   "LandValue": "16320",
+   "Situs1": " ",
+   "StructureV": "0",
+   "TaxYear": "2023"
+  },
+  {
+   "FID": 19,
+   "HOX": "0",
+   "LOWPARCELI": "007-350-006-000",
+   "LandValue": "4288",
+   "Situs1": " ",
+   "StructureV": "0",
+   "TaxYear": "2023"
+  },
+  {
+   "FID": 20,
+   "HOX": "0",
+   "LOWPARCELI": "007-350-008-000",
+   "LandValue": "5780",
+   "Situs1": " ",
+   "StructureV": "0",
+   "TaxYear": "2023"
+  },
+  {
+   "FID": 21,
+   "HOX": "0",
+   "LOWPARCELI": "007-350-009-000",
+   "LandValue": "8519",
+   "Situs1": " ",
+   "StructureV": "0",
+   "TaxYear": "2023"
+  },
+  {
+   "FID": 22,
+   "HOX": "0",
+   "LOWPARCELI": "008-100-004-000",
+   "LandValue": "9174",
+   "Situs1": " ",
+   "StructureV": "0",
+   "TaxYear": "2023"
+  },
+  {
+   "FID": 23,
+   "HOX": "0",
+   "LOWPARCELI": "007-320-008-000",
+   "LandValue": "105649",
+   "Situs1": " ",
+   "StructureV": "0",
+   "TaxYear": "2023"
+  },
+  {
+   "FID": 24,
+   "HOX": "0",
+   "LOWPARCELI": "008-100-005-000",
+   "LandValue": "57452",
+   "Situs1": " ",
+   "StructureV": "0",
+   "TaxYear": "2023"
+  },
+  {
+   "FID": 25,
+   "HOX": "0",
+   "LOWPARCELI": "007-350-003-000",
+   "LandValue": "4016",
+   "Situs1": " ",
+   "StructureV": "0",
+   "TaxYear": "2023"
+  }
+ ],
+ "layer": "https://services2.arcgis.com/3iNbxbY9zhyxPvde/arcgis/rest/services/Tehama_County_Parcels_Public_2025_11_04/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -122.3460694,
+    40.2300223
+   ]
+  },
+  {
+   "centroid": [
+    -122.3485398,
+    40.2316139
+   ]
+  },
+  {
+   "centroid": [
+    -122.350216,
+    40.2303824
+   ]
+  },
+  {
+   "centroid": [
+    -122.3461242,
+    40.2313813
+   ]
+  },
+  {
+   "centroid": [
+    -122.3461242,
+    40.2313813
+   ]
+  },
+  {
+   "centroid": [
+    -122.3205701,
+    40.2327163
+   ]
+  },
+  {
+   "centroid": [
+    -122.3483673,
+    40.2325402
+   ]
+  },
+  {
+   "centroid": [
+    -122.3125856,
+    40.2337565
+   ]
+  },
+  {
+   "centroid": [
+    -122.312571,
+    40.2346532
+   ]
+  },
+  {
+   "centroid": [
+    -122.3502662,
+    40.2333579
+   ]
+  },
+  {
+   "centroid": [
+    -122.3125541,
+    40.2355647
+   ]
+  },
+  {
+   "centroid": [
+    -122.3125378,
+    40.2364668
+   ]
+  },
+  {
+   "centroid": [
+    -122.3511649,
+    40.2347324
+   ]
+  },
+  {
+   "centroid": [
+    -122.3529116,
+    40.2349687
+   ]
+  },
+  {
+   "centroid": [
+    -122.3290428,
+    40.2358973
+   ]
+  },
+  {
+   "centroid": [
+    -122.3202741,
+    40.2364498
+   ]
+  },
+  {
+   "centroid": [
+    -122.3269181,
+    40.2381459
+   ]
+  },
+  {
+   "centroid": [
+    -122.3227435,
+    40.2402234
+   ]
+  },
+  {
+   "centroid": [
+    -122.3248966,
+    40.2414636
+   ]
+  },
+  {
+   "centroid": [
+    -122.3206678,
+    40.2414889
+   ]
+  },
+  {
+   "centroid": [
+    -122.3185656,
+    40.2415027
+   ]
+  },
+  {
+   "centroid": [
+    -122.315365,
+    40.2428668
+   ]
+  },
+  {
+   "centroid": [
+    -122.3397147,
+    40.2372614
+   ]
+  },
+  {
+   "centroid": [
+    -122.3139925,
+    40.2409011
+   ]
+  },
+  {
+   "centroid": [
+    -122.3207463,
+    40.2439652
+   ]
+  }
+ ],
+ "where": "1=1"
+}

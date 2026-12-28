@@ -44,9 +44,9 @@ their values less every lien ahead on them that states an amount, each lien once
 of the parcels it reaches; equity_unperfected_removed leaves out the liens that look
 unperfected on every one of those parcels. Both are NULL when no parcel has a value, or when
 mortgages were not checked for a debtor the claim's matches name (debtor_summary
-mortgages_checked: the run's recorder sources do not cover a parcel's county, or the run had
-none): equity without mortgages is not equity. equity_est (equity.py: the debtor's parcels
-less open mortgages) is not changed.
+mortgages_checked: in a parcel's county the run's recorder sources tie no mortgages to parcels,
+or only some of them, or the run had none): equity without mortgages is not equity. equity_est
+(equity.py: the debtor's parcels less open mortgages) is not changed.
 """
 
 from __future__ import annotations
@@ -279,7 +279,8 @@ def basis(e: dict[str, Any]) -> str:
         return "no parcel value loaded: no estimate"
     if not e.get("mortgages_checked"):
         return (f"value {vals}; mortgages not checked in every county of the debtor's parcels "
-                "(no recorder index loaded): no estimate")  # fmt: skip
+                "(no recorder index loaded, or not all its mortgages are tied to parcels): "
+                "no estimate")  # fmt: skip
     text = (f"value {vals}; less {e['liens_ahead']} liens ahead in recorded order at their "
             f"stated amounts ({money(e['amount_ahead'])}; no interest added)")  # fmt: skip
     if e["liens_no_amount"]:

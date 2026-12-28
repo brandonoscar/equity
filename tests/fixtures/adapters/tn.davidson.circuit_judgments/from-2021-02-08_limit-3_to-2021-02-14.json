@@ -1,0 +1,117 @@
+{
+ "cases": [
+  {
+   "defendants": [
+    "TESTOWNER 1C377C"
+   ],
+   "entries": [
+    [
+     "09/20/2021",
+     "FO",
+     "FINAL ORDER GRANTING X JUDGMENT"
+    ],
+    [
+     "09/20/2021",
+     "JE",
+     "JUDGMENT AWARDED X/X D1"
+    ],
+    [
+     "09/20/2021",
+     "J",
+     "JUDGMENT AWARDED-D1 14,923.09"
+    ],
+    [
+     "11/17/2021",
+     "EX",
+     "EXECUTION X X (D1)-D1"
+    ],
+    [
+     "10/27/2022",
+     "SJ",
+     "SATISFACTION OF JUDGMENT X X X - D1"
+    ]
+   ],
+   "filed": "02/11/2021",
+   "number": "21C291",
+   "office": "Circuit",
+   "plaintiffs": [
+    "TESTOWNER 547314 NA"
+   ],
+   "type": "FOREIGN JUDGMENT PETITION"
+  },
+  {
+   "defendants": [
+    "TESTOWNER 936685",
+    "TESTOWNER A6DB25"
+   ],
+   "entries": [
+    [
+     "08/05/2021",
+     "FO",
+     "FINAL ORDER AGREED JUDGMENT AGAINST D1.D2"
+    ],
+    [
+     "08/05/2021",
+     "JE",
+     "JUDGMENT AWARDED JUDGMENT AGAINST D1.D2"
+    ],
+    [
+     "08/05/2021",
+     "J",
+     "JUDGMENT AWARDED-D1.D2 27,323.77"
+    ],
+    [
+     "12/23/2021",
+     "EX",
+     "EXECUTION-D2"
+    ],
+    [
+     "02/17/2026",
+     "SJ",
+     "SATISFACTION OF JUDGMENT - D1.D2"
+    ]
+   ],
+   "filed": "02/12/2021",
+   "number": "21C295",
+   "office": "Circuit",
+   "plaintiffs": [
+    "TESTOWNER 1618C8 LLC"
+   ],
+   "type": "CONTRACT/DEBT COMPLAINT"
+  },
+  {
+   "defendants": [
+    "TESTOWNER 151B4C"
+   ],
+   "entries": [
+    [
+     "07/09/2021",
+     "FO",
+     "FINAL ORDER X X JUDGMENT X JUDGMENT OF X X"
+    ],
+    [
+     "07/09/2021",
+     "JE",
+     "JUDGMENT AWARDED X/X D1"
+    ],
+    [
+     "07/09/2021",
+     "J",
+     "JUDGMENT AWARDED-D1 4,096.65"
+    ]
+   ],
+   "filed": "02/11/2021",
+   "number": "21C288",
+   "office": "Circuit",
+   "plaintiffs": [
+    "TESTOWNER 547314 NA"
+   ],
+   "type": "FOREIGN JUDGMENT PETITION"
+  }
+ ],
+ "from": "2021-02-08",
+ "listed": 101,
+ "missing": [],
+ "read": 4,
+ "to": "2021-02-14"
+}

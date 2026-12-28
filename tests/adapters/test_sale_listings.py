@@ -4,11 +4,15 @@ list; sites with pages, row keys and the instruments they become."""
 
 from __future__ import annotations
 
+import io
 import json
 import urllib.parse
+import zipfile
 import zlib
 from collections.abc import Mapping
+from datetime import date
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
@@ -17,21 +21,43 @@ import yaml
 from equity.adapters.base import FetchRequest
 from equity.adapters.http import PoliteClient
 from equity.adapters.liens import (
+    LienAdapter,
     LienConfigError,
     lien_adapter_for,
     load_lien_config,
     split_address,
 )
 from equity.adapters.sale_listings import (
+    calhoun_foreclosures,
     caption_from_file,
+    catawba_last_sales,
+    catawba_parcels,
+    charleston_master,
     county_sales,
+    davidson_parcel,
+    davidson_tax_liens,
+    edgecombe_foreclosures,
     first_date,
+    gaston_tax_sales,
+    gulf_surplus,
+    harnett_delinquent,
+    harnett_pins,
+    harnett_sales,
+    holmes_foreclosures,
+    holmes_tax_deeds,
+    horry_master,
     in_tax_sale,
     jcso_pdf,
     json_rows,
+    kania_foreclosures,
     ks_tax_notice,
     ks_tax_petition,
+    new_hanover_sales,
     okcounties,
+    putnam_lands,
+    robeson_auctions,
+    suwannee_foreclosures,
+    taylor_foreclosures,
     volusia_surplus,
 )
 
@@ -547,3 +573,417 @@ def test_aspnet_grid_pages(tmp_path: Path) -> None:
     assert len(posted) == 2
     assert posted[0] == {"__VIEWSTATE": "a&b", "__EVENTTARGET": "grid",
                          "__EVENTARGUMENT": "Page$2"}  # fmt: skip
+
+
+def test_gulf_surplus_reads_only_cases_marked_surplus() -> None:
+    def case(number: str, status: str, amount: str) -> str:
+        return (
+            '<div class="shadow mb-2"><span>Sale Date</span> 08/27/25 at 11:00 AM EST'
+            f"<span>Certificate No.</span><a>2022-1</a><span>Case No.</span><a>{number}</a>"
+            f"<span>Parcel ID </span><a>00001-001R</a><strong>{status}</strong>"
+            "<strong>Applicant</strong><br>TEST FUND LLC<strong>Owner</strong><br>TESTOWNER A"
+            f"<br>TESTOWNER B<strong>Location</strong><p>1 TEST ST</p><p>TESTVILLE</p>{amount}"
+            "</div>"
+        )
+
+    page = "<h1>Tax Deeds</h1>" + "".join(
+        [
+            case("2025-001", "surplus", "<strong>$5,788.56</strong><p>$1.00</p>"),
+            case("2025-002", "cancelled", "<strong>$9.00</strong>"),
+            case("2025-003", "surplus", ""),
+        ]
+    )
+    assert gulf_surplus(page.encode()) == [
+        {
+            "sale_date": "2025-08-27",
+            "certificate": "2022-1",
+            "case_no": "2025-001",
+            "parcel_id": "00001-001R",
+            "applicant": "TEST FUND LLC",
+            "owner": "TESTOWNER A TESTOWNER B",
+            "property_address": "1 TEST ST TESTVILLE",
+            "surplus": "$5,788.56",
+        }
+    ]
+
+
+def test_edgecombe_foreclosures_reads_parcel_rows_only() -> None:
+    def row(*cells: str) -> str:
+        return "<tr>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>"
+
+    page = "<table>" + "".join([
+        row("PROPERTY DESCRIP.", "TWN SHP", "PARCEL", "STATUS", "FILE NO.", "", ""),
+        row("1 TEST <br>St., Testville", "12", "1234-56-7890-00", "SALE 1/20/2027",
+            "26CV009999-320 Ct 1", "", ""),
+        row("2 TEST St.", "1", "1234-56-7891-00", "Pending", "", "", ""),
+        row("LIST UPDATED 11/18/2026", "", "", "", "", "", ""),
+    ]) + "</table>"  # fmt: skip
+    assert edgecombe_foreclosures(page.encode()) == [{
+        "address": "1 TEST St., Testville", "township": "12", "parcel_no": "1234-56-7890",
+        "status": "SALE 1/20/2027", "case_no": "26CV009999-320", "sale_date": "2027-01-20",
+    }]  # fmt: skip
+
+
+def test_putnam_lands_skips_an_incomplete_case() -> None:
+    head = "<tr><td>T.D. {}</td>\n<th>TESTOWNER A</th></tr><tr><td>&nbsp;</td><td>TEST LOT 1<br>"
+    full = (
+        "Parcel Number 01-02-03-0000-0040-0010</td><td>Auction date:<br>09/24/2025<br><br>\n"
+        "Available for Purchase:<br>12/23/2025<br><br>Estimated Purchase Price:<br>$1,787.30<br>"
+        "</td></tr>"
+    )
+    page = "<table>" + head.format("2018-0001") + full + head.format("2018-0002") + "</td></tr>"
+    assert putnam_lands(page.encode()) == [
+        {
+            "case_no": "2018-0001",
+            "name": "TESTOWNER A",
+            "legal": "TEST LOT 1",
+            "parcel_id": "01-02-03-0000-0040-0010",
+            "auction_date": "2025-09-24",
+            "available_date": "2025-12-23",
+            "price": "$1,787.30",
+        }
+    ]
+
+
+def _row(*cells: str) -> str:
+    return "<tr>" + "".join(f"<td><p>{c}</p></td>" for c in cells) + "</tr>"
+
+
+def test_charleston_master_reads_reopened_and_two_parcel_sales() -> None:
+    page = "<table>" + "".join(
+        [
+            _row("Date of Sale", "Plaintiff", "Defendant", "TMS", "Judgment", "Lien", "A", "B"),
+            _row("JANUARY SALES", *[""] * 7),
+            _row("01-05-27<br>26-00001", "TEST BANK", "TESTOWNER A",
+                 "0000000145 &ndash; 0000000105<br>1 Test St", "$1,000.50<br>1<sup>st</sup> Bid - "
+                 "$9.00", "1<sup>st</sup>", "x", "Ladson"),
+            _row("01-05-27 REOPEN 02-04-27 24-00002", "TEST HOA", "TESTOWNER B",
+                 "0000000200 2 Test St", "", "HOA LIEN", "x", ""),
+        ]
+    ) + "</table>"  # fmt: skip
+    first, second = charleston_master(page.encode())
+    assert first == {
+        "sale_date": "2027-01-05",
+        "reopen_date": None,
+        "case_no": "26-00001",
+        "plaintiff": "TEST BANK",
+        "defendant": "TESTOWNER A",
+        "tms": "0000000145",
+        "address": "1 Test St",
+        "judgment": "1,000.50",
+        "lien": "1st",
+        "area": "Ladson",
+    }
+    assert (second["reopen_date"], second["case_no"]) == ("2027-02-04", "24-00002")
+    assert second["judgment"] is None
+
+
+def test_horry_master_takes_the_parcel_from_the_land_records_link() -> None:
+    def row(case: str, link: str) -> str:
+        href = f'<a href="https://x.test/apps/LandRecords/?{link}">View</a>'
+        return _row(case, "No", "1 Test St", href, "", "", "$5.00", "Mortgage", "Yes")
+
+    page = "<h2>Monday, January 4, 2027</h2>" + row("2026Cp2600001", "PIN=1") + row("x", "PIN=2")
+    page += row("2026CP2600003", "TMS=3")
+    rows = horry_master(page.encode())
+    assert [(r["case_no"], r["pin"], r["tms"], r["sale_date"]) for r in rows] == [
+        ("2026CP2600001", "1", None, "2027-01-04"),
+        ("2026CP2600003", None, "3", "2027-01-04"),
+    ]
+    assert rows[0]["judgment"] == "$5.00"
+
+
+def test_kania_foreclosures_keeps_roll_parcels_only_where_the_numbers_match() -> None:
+    def item(county: str, parcel: str, sale: str, bid: str) -> dict[str, object]:
+        return {"options": {}, "value": {
+            "county": county, "address": "1 TEST St<br />2 TEST St", "parcel": parcel,
+            "saledatetime": sale, "openingbid": bid, "currentbid": "", "closedate": "",
+            "propertytype": "Acreage", "courtfile": "26CV009999-790", "ourfile": "1"}}  # fmt: skip
+
+    unset = "<span class='red'>Sale date not yet set</span>"
+    rows = kania_foreclosures(json.dumps([
+        item("Rowan", "503 021<br />034 017", "1/21/2027 11:00:00 AM", "$4,000.00"),
+        item("Caldwell", "09 98 2 6", unset, ""),
+        item("Rowan", "Multiple", unset, ""),
+    ]).encode())  # fmt: skip
+    assert [r["roll_parcel"] for r in rows] == ["503 021, 034 017", None, None]
+    assert [r["parcel_no"] for r in rows] == ["503 021, 034 017", "09 98 2 6", None]
+    assert [r["sale_date"] for r in rows] == ["2027-01-21", None, None]
+    assert rows[0]["address"] == "1 TEST St 2 TEST St" and rows[0]["opening_bid"] == "$4,000.00"
+
+
+def test_harnett_files_read_excel_text_cells() -> None:
+    sales = (
+        "ParcelNumber,DeedBook,DeedPage,InstrumentType,QualifiedCode,SalePrice,DeedDateRaw,"
+        "GrantorName,GranteeName,DeedInstrumentNumber\n"
+        '010203    0004,"=""04001""","=""0532""",WD,Q,"=""50000""","=""1/9/2020 12:00:00 AM""",'
+        'TESTOWNER A,TESTOWNER B,"=""2020000001"""\n'
+        '010203    0004,"=""00900""","=""0001""",WD,Q,"=""1""","=""1/9/1999 12:00:00 AM""",,,\n'
+        '010203    0005,"=""04002""","=""0001""",QC,C,"=""0""","=""2/9/2020 12:00:00 AM""",,,\n'
+    )
+    rows = harnett_sales(sales.encode())
+    assert [(r["deed_book"], r["deed_date"], r["price"]) for r in rows] == [
+        ("04001", "2020-01-09", "50000"),
+        ("04002", "2020-02-09", None),
+    ]
+    assert (rows[0]["grantor"], rows[0]["grantee"]) == ("TESTOWNER A", "TESTOWNER B")
+    pins = "ParcelNumber,PinNumber\n010203    0004,0506-12-3456.000\n010203    0005,C\n"
+    assert harnett_pins(pins.encode()) == [
+        {"parcel_no": "010203    0004", "pin": "0506-12-3456.000"}
+    ]
+    bills = (
+        "Tax Year,BillNumber,ParcelNumber,PropertyAddress,AccountName1,AccountName2,"
+        "AccountAddress1,AccountAddress2,AccountCity,AccountState,AccountZipCode,"
+        "OriginalBillamount,TotalDue\n"
+        "2024,77,010203    0004,,TESTOWNER A,C/O TESTOWNER B,1 TEST ST,,TESTVILLE,NC,27000,9,12.5\n"
+        "2024,78,010203    0005,,TESTOWNER A,TESTOWNER C,1 TEST ST,,TESTVILLE,NC,27000,9,1\n"
+    )
+    got = harnett_delinquent(bills.encode())
+    assert [(r["bill_no"], r["levy_date"], r["owner2"], r["total_due"]) for r in got] == [
+        ("2024-77", "2024-01-01", None, "12.5"),
+        ("2024-78", "2024-01-01", "TESTOWNER C", "1"),
+    ]
+
+
+def test_listing_lookup_joins_a_second_file(monkeypatch: pytest.MonkeyPatch) -> None:
+    cfg = {"url": "https://a.test/s", "parser": "json", "source_id": "nc.x.y",
+           "lookup": {"url": "https://a.test/p", "parser": "harnett_pins", "key": "parcel_no",
+                      "value": "pin", "by": "parcel_no", "field": "pin"}}  # fmt: skip
+
+    class Page:
+        status = 200
+        url = "https://a.test"
+
+        def __init__(self, content: bytes) -> None:
+            self.content = content
+
+    class Client:
+        def get(self, url: str) -> Page:
+            if url.endswith("/p"):
+                return Page(b"ParcelNumber,PinNumber\nA1,0506-12-3456.000\n")
+            return Page(b'[{"parcel_no": "A1"}, {"parcel_no": "A2"}]')
+
+    adapter = LienAdapter.__new__(LienAdapter)
+    monkeypatch.setattr(adapter, "config", cfg, raising=False)
+    monkeypatch.setattr(adapter, "client", Client(), raising=False)
+    monkeypatch.setattr(adapter, "source_id", "nc.x.y", raising=False)
+    assert [r["pin"] for r in adapter.listing_rows("all")] == ["0506-12-3456.000", None]
+
+
+def test_link_from_text_picks_the_link_by_its_words(monkeypatch: pytest.MonkeyPatch) -> None:
+    page = (
+        b'<a href="/View/1">2026 Tax Rates</a>'
+        b'<a class="x" href="/View/2"><b>Delinquent&nbsp;Accounts</b> as of May 1, 2026</a>'
+    )
+
+    class Page:
+        status = 200
+        content = page
+
+    class Client:
+        def get(self, url: str) -> Page:
+            return Page()
+
+    adapter = LienAdapter.__new__(LienAdapter)
+    monkeypatch.setattr(adapter, "client", Client(), raising=False)
+    monkeypatch.setattr(adapter, "source_id", "nc.x.y", raising=False)
+    link: dict[str, Any] = {"page": "https://a.test/", "pattern": "/View/[0-9]+"}
+    monkeypatch.setattr(adapter, "config", {"link_from": link}, raising=False)
+    assert adapter.file_url() == "https://a.test/View/1"
+    link["text"] = "^Delinquent Accounts"
+    assert adapter.file_url() == "https://a.test/View/2"
+    adapter.config = {"url": "https://x.test/list", "link_from": link}
+    assert adapter._site("") == (None, ["https://a.test/View/2"])  # a one-page listing too
+
+
+def test_gaston_sales_keep_outcome_and_split_lots() -> None:
+    page = (
+        "<title>Previous Tax Foreclosure Sales</title>"
+        "<p>Owner: TESTOWNER A<br>Parcel#: 100001 &amp; 100002<br>Sale Date: May 25th, 2021 at"
+        " 10 am<br>Current Bid: $1,000.00<br>File Number: 20 M 1<br>Sale Closed- Property Sold</p>"
+        "<p>Owner: TESTOWNER B<br>Parcel Number : 100003<br>Sale Date: May 6, 2021<br>"
+        "Starting Bid (Subject to Change): $500.50<br>File Number: 20 M 2<br>"
+        "Settled, Sale Cancelled</p>"
+        "<p>Owner: TESTOWNER C<br>Parcel: 100004<br>Sale Date: May 7, 2021<br>File Number: 3</p>"
+    )
+    got = gaston_tax_sales(page.encode())
+    assert [(r["parcel"], r["sale_day"], r["outcome"], r["current_bid"]) for r in got] == [
+        ("100001", "2021-05-25", "SOLD", None),
+        ("100002", "2021-05-25", "SOLD", None),
+        ("100003", "2021-05-06", "ENDED", None),
+        ("100004", "2021-05-07", "UNSTATED", None),
+    ]
+    assert got[2]["starting_bid"] == "500.50"
+    now = gaston_tax_sales(b"<title>Tax Foreclosure Sales</title><p>Owner: TESTOWNER A</p>")
+    assert now[0]["outcome"] == "OPEN"
+
+
+def test_enrich_where_limits_the_lookup(monkeypatch: pytest.MonkeyPatch) -> None:
+    asked: list[str] = []
+
+    def get_json(client: Any, url: str, params: Mapping[str, str]) -> dict[str, Any]:
+        asked.append(params["where"])
+        return {"features": [{"attributes": {"altparno": "1", "parno": "77"}}]}
+
+    monkeypatch.setattr("equity.adapters.liens.get_json", get_json)
+    adapter = LienAdapter.__new__(LienAdapter)
+    spec = {"arcgis": "https://a.test/0", "key": "altparno", "field": "parcel",
+            "columns": ["parno"], "where": "cnty = '1'"}  # fmt: skip
+    monkeypatch.setattr(adapter, "config", {"enrich": spec}, raising=False)
+    monkeypatch.setattr(adapter, "client", None, raising=False)
+    monkeypatch.setattr(adapter, "source_id", "nc.x.y", raising=False)
+    rows = adapter._enrich([{"parcel": "1"}, {"parcel": "2"}])
+    assert [r["parno"] for r in rows] == ["77", None]
+    assert asked == ["(cnty = '1') AND altparno IN ('1', '2')"]
+
+
+def test_new_hanover_sales_with_and_without_title_row(monkeypatch: pytest.MonkeyPatch) -> None:
+    deed = ["R1-1", "WM", "Residential", "Lot", "LOT 1", "1 TEST ST", "WILMINGTON",
+            date(2023, 5, 4), 250000.0, 6634.0, "2902", "WD",
+            "TESTOWNER A", "TESTOWNER B"]  # fmt: skip
+    title = ["PARCEL", "TAXDI", "CLASS", "LAND USE CODE", "LEGAL", "ADDRESS", "CITY",
+             "SALE DATE", "PRICE", "BOOK", "PAGE", "INSTR", "SELLER", "BUYER"]  # fmt: skip
+    sheet: list[list[Any]] = [title, deed, [*deed[:9], "", "", *deed[11:]]]
+
+    class Book:
+        @staticmethod
+        def from_filelike(_file: Any) -> Any:
+            return Book()
+
+        def get_sheet_by_index(self, _index: int) -> Any:
+            return self
+
+        def to_python(self) -> list[list[Any]]:
+            return sheet
+
+    monkeypatch.setattr("equity.adapters.sale_listings.CalamineWorkbook", Book)
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("sales.xlsx", b"x")
+    (row,) = new_hanover_sales(buf.getvalue())
+    assert (row["sale_date"], row["price"], row["book"], row["page"]) == (
+        "2023-05-04", "250000", "6634", "2902")  # fmt: skip
+    assert (row["seller"], row["buyer"]) == ("TESTOWNER A", "TESTOWNER B")
+    sheet[:] = [deed]
+    assert len(new_hanover_sales(buf.getvalue())) == 1
+    sheet[:] = [deed[:5]]
+    with pytest.raises(ValueError, match="columns"):
+        new_hanover_sales(buf.getvalue())
+
+
+def _taylor_card(case: str, parties: str, address: str) -> str:
+    cells = {"Sale Date": "01/07/2027", "Case Number": case, "Judgement Amount": "$1,250.50",
+             "Parties": parties}  # fmt: skip
+    body = "".join(f"<label>{k}</label> <strong>{v}</strong>" for k, v in cells.items())
+    return (f"<div><label>Status</label> <strong>scheduled</strong>{body}"
+            f'<label>Address</label> <a href="#">{address}</a></div>')  # fmt: skip
+
+
+def test_taylor_foreclosures_drop_unknown_parties() -> None:
+    page = _taylor_card("26-001 CA", "Testowner A. One A/K/A Testowner One; Unknown Spouse of "
+                        "Testowner A. One; at al.", "1 TEST ST")  # fmt: skip
+    page += _taylor_card("26-002 CA", "The Unknown Heirs, Devisees, and all Others Who May Claim "
+                         "an Interest in the Estate of Testowner Two A/K/A T Two, Deceased, et al.",
+                         "")  # fmt: skip
+    one, two = taylor_foreclosures(page.encode())
+    assert one == {"case_no": "26-001 CA", "status": "scheduled", "sale_date": "2027-01-07",
+                   "judgment": "$1,250.50", "defendants": "Testowner A. One",
+                   "address": "1 TEST ST"}  # fmt: skip
+    assert (two["defendants"], two["address"]) == ("Estate of Testowner Two", None)
+
+
+def test_suwannee_foreclosures_read_the_word_table() -> None:
+    def row(*cells: str) -> str:
+        tds = [f"<w:tc><w:p ><w:r><w:t>{c}</w:t></w:r></w:p></w:tc>" for c in cells]
+        return f"<w:tr>{''.join(tds)}</w:tr>"
+
+    body = row("Case Number", "Sale Date", "Defendant(s) Name")
+    body += row("2026-CA-1", "01/05/2027", "Testowner &amp; Mary Testowner, et al")
+    body += row("2026-CA-20", "01/07/2027", "Test A. Owner, Jr, Testowner Homes, LLC")
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("word/document.xml", f"<w:tbl>{body}</w:tbl>")
+    rows = suwannee_foreclosures(buf.getvalue())
+    assert [(r["case_no"], r["sale_date"], r["defendants"]) for r in rows] == [
+        ("2026-CA-1", "2027-01-05", "Testowner Testowner | Mary Testowner"),
+        ("2026-CA-20", "2027-01-07", "Test A. Owner, Jr | Testowner Homes, LLC"),
+    ]
+
+
+def test_catawba_parcel_file_gives_pins_and_sales() -> None:
+    head = "PIN;lrk;owner;deed_bk;deed_pg;deed_date;sale_date;sale_amoun"
+    rows = ["1;10;TESTOWNER A;100;5;2020-01-02;2020-01-02;5000",
+            "2;11;TESTOWNER B;200;6;2022-03-04;2019-05-06;7000",
+            "3;11;TESTOWNER B;200;6;2022-03-04; ;0",
+            "4;12;TESTOWNER C;300;7;1999-01-01;1999-01-01;100"]  # fmt: skip
+    data = "\n".join([head, *rows]).encode()
+    assert catawba_parcels(data) == [{"account": "10", "pin": "1"}, {"account": "12", "pin": "4"}]
+    first, second = catawba_last_sales(data)
+    assert (first["book"], first["page"], first["price"]) == ("100", "5", "5000")
+    # the later deed is not the sale's: its book and page are left out
+    assert (second["sale_date"], second["book"], second["price"]) == ("2019-05-06", None, "7000")
+
+
+def test_davidson_liens_read_both_columns(monkeypatch: pytest.MonkeyPatch) -> None:
+    left = [(37, "1"), (71, "TESTOWNER A"), (156, "L1"), (281, "1AC"), (306, "700300000019"),
+            (369, "$1,000.50")]  # fmt: skip
+    right = [(402, "2"), (436, "TESTOWNER B"), (521, "L2"), (645, "1AC"), (670, "1.13E+12"),
+             (733, "$2.00")]  # fmt: skip
+    line = [SimpleNamespace(x=float(x), text=t) for x, t in left + right]
+    monkeypatch.setattr("equity.adapters.sale_listings.pdf_lines", lambda _c: [(0, line)])
+    one, two = davidson_tax_liens(b"")
+    assert (one["owner"], one["parcel"], one["amount"]) == (
+        "TESTOWNER A", "0700300000019", "$1,000.50")  # fmt: skip
+    assert (two["owner"], two["parcel"], two["amount"]) == ("TESTOWNER B", None, "$2.00")
+    assert davidson_parcel("11342i0000025") == "11342I0000025"
+
+
+def test_calhoun_cards() -> None:
+    page = b"""<p>Status</p><p>scheduled</p><p>Sale Date</p><p>02/25/2027</p><p>Case Number</p>
+    <p>26-20CA</p><p>Judgement Amount</p><p>$1,000.00</p><p>Address</p><p>Parcel ID</p><p>29-1N</p>
+    <p>Status</p><p>scheduled</p><p>Case Number</p><p>26-21CA</p>"""
+    one, two = calhoun_foreclosures(page)
+    assert (one["case_no"], one["sale_date"], one["judgment"], one["parcel_id"]) == (
+        "26-20CA", "2027-02-25", "$1,000.00", "29-1N")  # fmt: skip
+    assert "address" not in one  # a blank field does not take the next label
+    assert (two["case_no"], two["sale_date"]) == ("26-21CA", None)
+    dixie = b"""<p>Status</p><p>scheduled</p><p>Case Number</p><p>15-2026-CA-1</p><p>Parties</p>
+    <p>TEST BANK LLC VS TESTOWNER ONE A/K/A T ONE; UNKNOWN TENANT</p>"""
+    [row] = calhoun_foreclosures(dixie)
+    assert (row["plaintiff"], row["defendants"]) == ("TEST BANK LLC", "TESTOWNER ONE")
+
+
+def test_holmes_cases_and_unnamed_defendants() -> None:
+    page = """<p>26-1 CA \u2013 TEST BANK, INC v. TESTOWNER A. ONE A/K/A T ONE; UNKOWN SPOUSE OF X;
+    UNKOWN TENANT #1</p><p><b>SALE DATE:</b> JANUARY 7, 2027</p><p><b>FINAL JUDGMENT AMOUNT:</b>
+    $5.00</p><p><b>PARCEL ID:</b></p><p><b>PROPERTY ADDRESS:</b></p>
+    <p>26-2 CC \u2013 BANK v. TESTOWNER TWO, TESTOWNER THREE, and TESTOWNER FOUR AND ALL OTHER
+    PERSONS CLAIMING BY</p>""".replace("\n", " ")
+    one, two = holmes_foreclosures(page.encode())
+    assert (one["defendants"], one["sale_date"], one["judgment"]) == (
+        "TESTOWNER A. ONE", "2027-01-07", "$5.00")  # fmt: skip
+    assert "parcel_id" not in one and "address" not in one
+    assert two["defendants"] == "TESTOWNER TWO | TESTOWNER THREE | TESTOWNER FOUR"
+
+
+def test_robeson_auction() -> None:
+    page = """<p>December 1, 2026 10:00 a.m. Courthouse</p><p>Parcel #0908</p><p>File #24M1-770
+    \u2013 Heirs of Testowner One et al. Opening Bid: $8,200.00</p><p>Building Assessed Value:
+    $30,400.00</p>""".replace("\n", " ")
+    assert robeson_auctions(page.encode()) == [
+        {"parcel": "0908", "file_no": "24M1-770", "owner": "Estate of Testowner One",
+         "opening_bid": "8,200.00", "assessed": "30,400.00", "sale_date": "2026-12-01"}
+    ]  # fmt: skip
+
+
+def test_holmes_tax_deeds() -> None:
+    page = b"""<p>Updated 12/16/2026</p><p>TD 2024-1 TESTOWNER</p><p>PARCEL ID:</p>
+    <p>0929.00-000-000-008.000</p><p>OPENING BID:$2,901.07</p><p>SALE DATE:1/5/2027</p>
+    <p>TD2024-2 TESTOWNER</p><p>PARCEL ID:</p><p>0936.04-001-00B-003.000</p>
+    <p>OPENING BID:$ COMING SOON</p><p>SALE DATE: 1/12/2026</p>"""
+    one, two = holmes_tax_deeds(page)
+    assert (one["case_no"], one["opening_bid"], one["sale_date"]) == (
+        "TD 2024-1", "2,901.07", "2027-01-05")  # fmt: skip
+    # no bid yet, and a sale date before the page's own update is a misprint
+    assert (two["parcel_id"], two["opening_bid"], two["sale_date"]) == (
+        "0936.04-001-00B-003.000", None, None)  # fmt: skip

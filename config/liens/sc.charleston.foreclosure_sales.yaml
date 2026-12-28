@@ -1,0 +1,32 @@
+source_id: sc.charleston.foreclosure_sales
+state: SC
+county_fips: "45019"   # Charleston County
+# Charleston County Master-in-Equity 'running list' of judicial foreclosure sales (20 cases on
+# 2026-12-23, sales 2026-12-31 to 2027-02-04): sale date, case number, plaintiff, defendant, tax
+# map number, address, judgment, lien ('1st', 'HOA LIEN'), attorney and area. The county updates
+# the page as sales are added, held or withdrawn. Rows are dated the day the list was read (the
+# sales are in the future) and typed LIS_PENDENS, as the other foreclosure sale lists are; the
+# amount is the judgment printed. The attorney is not read.
+api: listing
+parser: charleston_master
+min_interval_s: 2.0
+url: https://www.charlestoncounty.gov/foreclosure/runninglist.html
+listed_on: listed_on
+date_field: listed_on
+uid: case_no
+doc_type: LIS_PENDENS
+doc_type_raw: Charleston County Master-in-Equity foreclosure sale
+amount: judgment
+parties:
+  - {role: creditor, name: plaintiff}   # a few plaintiffs are people
+  - role: debtor
+    name: defendant
+    address: {line1: address, state_const: SC}   # the property
+parcel: {kind: pin, field: tms, county_fips: "45019"}   # = sc.charleston.parcels parcel_id
+extra_pii: [address]
+terms:
+  url: https://www.charlestoncounty.gov/legal-disclaimer.php
+  summary: "Charleston County SC public web page of the Master-in-Equity, no login, CAPTCHA or fee. The Legal Disclaimer (read 2026-12-23) disclaims accuracy, warranty and liability; it says nothing against automated access, copying or reuse. robots.txt does not exist (the site's 'page not found' page is served)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
