@@ -1,0 +1,33 @@
+source_id: nm.taos.parcels
+state: NM
+# Taos County (NM) 'Land Ownership' (layer 1 of Taos_County_Interactive_Web_Map_WFL1, hosted in
+# the county GIS ArcGIS Online org and linked from the county GIS page as the 'Taos County
+# General Interactive Map'; 71,317 rows on 2026-12-14, NAME filled on 65,633; LastUpdate runs
+# to 2026-09-09, 71,314 rows on or after 2025-01-01): owner and owner mailing address.
+# Rows without NAME are filtered out. UPC repeats on 764 owner rows (64,869 distinct on 65,633):
+# the lowest FID wins.
+layer_url: https://services1.arcgis.com/XSUObhM9CdLiddkA/arcgis/rest/services/Taos_County_Interactive_Web_Map_WFL1/FeatureServer/1
+order_by: FID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "055"}
+filter: "NAME IS NOT NULL AND NAME <> ''"
+fields:
+  parcel_id: UPC         # 13-digit uniform parcel code (equal to UPC_Amende on every owner row)
+  owner1: NAME
+  # CO_NAME (filled on 35,620 owner rows) is not mapped or fetched: 12,994 of them carry the
+  # care-of mark '%', the rest read as co-owner names, and a care-of line must never become an
+  # owner party; the layer does not tell them apart.
+  mail_line1: MAIL_ADD   # FORGN_ADD (foreign address, a few rows) is not mapped
+  mail_city: CITY
+  mail_state: STATE
+  # ZIP is a double: 87571.0 gives 87571; 0 on 1,323 owner rows (left empty); one row with a
+  # lost leading zero is left empty. No ZIP+4 values on 2026-12-14.
+  mail_zip: ZIP
+value_basis: "The layer has no value, tax-year, homestead, land-use, zoning or site-address fields, so no assessment facts are emitted. Deed fields are not mapped: DEED_TIMEL is a free-text deed timeline (blank on half of sampled rows; book/page with dates, 'BOOK n PG n', bare document numbers and other forms) and CAMA_REF mixes the same forms, so neither is unambiguously one current deed reference. LastUpdate, DIST (commission district), REFERENCE, Descriptio, DESC_ and OWNER_NUM are not mapped."
+terms:
+  url: https://services1.arcgis.com/XSUObhM9CdLiddkA/arcgis/rest/services/Taos_County_Interactive_Web_Map_WFL1/FeatureServer
+  summary: "Taos County, New Mexico GIS ArcGIS Online organization (taoscountygis), hosted feature service Taos_County_Interactive_Web_Map_WFL1 (the county's General Interactive Map, linked from the county GIS page), public, query only, free, no login, token or fee. No description, copyrightText, licenseInfo or use-constraint text on the layer or item, and no disclaimer, fee or redistribution text on the county GIS page (read 2026-12-14). services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); www.taoscounty.org/robots.txt (CivicPlus, Crawl-delay 10) blocks only admin paths for ClaudeBot."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

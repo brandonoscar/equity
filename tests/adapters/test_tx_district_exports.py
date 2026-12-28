@@ -88,6 +88,7 @@ def test_every_pacs_district_finds_its_link_text() -> None:
              "tx.lavaca.cad_roll": "2026 Certified Roll",
              "tx.mason.cad_roll": "2026 Certified Appraisal Roll",
              "tx.newton.cad_roll": "2026 Certified Appraisal Roll",
+             "tx.nueces.cad_roll": "2026 Nueces County Certified Appraisal Roll Export",
              "tx.shackelford.cad_roll": "2026 Certified Appraisal Roll Data Export Files",
              "tx.shelby.cad_roll": "Certified Roll - 2026",
              "tx.titus.cad_roll": "2026 Certified as of Last Supplement (opens in a new tab)",
