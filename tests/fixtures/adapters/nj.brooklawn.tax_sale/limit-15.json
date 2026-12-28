@@ -1,0 +1,140 @@
+{
+ "rows": [
+  {
+   "block": "20",
+   "list_date": "2026-10-29",
+   "location": "",
+   "lot": "8",
+   "owner": "TESTOWNER 0C3B9A",
+   "qualifier": "",
+   "total": "188.52"
+  },
+  {
+   "block": "20",
+   "list_date": "2026-10-29",
+   "location": "",
+   "lot": "27",
+   "owner": "TESTOWNER 5903B2",
+   "qualifier": "",
+   "total": "953.15"
+  },
+  {
+   "block": "22.01",
+   "list_date": "2026-10-29",
+   "location": "",
+   "lot": "16",
+   "owner": "TESTOWNER 6154F9",
+   "qualifier": "",
+   "total": "994.25"
+  },
+  {
+   "block": "22.02",
+   "list_date": "2026-10-29",
+   "location": "",
+   "lot": "41",
+   "owner": "TESTOWNER 3BA5AA",
+   "qualifier": "",
+   "total": "1,494.71"
+  },
+  {
+   "block": "22.02",
+   "list_date": "2026-10-29",
+   "location": "",
+   "lot": "43",
+   "owner": "TESTOWNER 041569",
+   "qualifier": "",
+   "total": "1,328.28"
+  },
+  {
+   "block": "24",
+   "list_date": "2026-10-29",
+   "location": "",
+   "lot": "5",
+   "owner": "TESTOWNER 7A086B",
+   "qualifier": "",
+   "total": "727.63"
+  },
+  {
+   "block": "24",
+   "list_date": "2026-10-29",
+   "location": "",
+   "lot": "11",
+   "owner": "TESTOWNER CAEF6B",
+   "qualifier": "",
+   "total": "531.53"
+  },
+  {
+   "block": "24",
+   "list_date": "2026-10-29",
+   "location": "",
+   "lot": "31",
+   "owner": "TESTOWNER B21583",
+   "qualifier": "",
+   "total": "895.91"
+  },
+  {
+   "block": "25",
+   "list_date": "2026-10-29",
+   "location": "",
+   "lot": "2",
+   "owner": "TESTOWNER 1C309C",
+   "qualifier": "",
+   "total": "1,282.44"
+  },
+  {
+   "block": "26",
+   "list_date": "2026-10-29",
+   "location": "",
+   "lot": "3",
+   "owner": "TESTOWNER BEFE94",
+   "qualifier": "",
+   "total": "190.46"
+  },
+  {
+   "block": "27",
+   "list_date": "2026-10-29",
+   "location": "",
+   "lot": "18",
+   "owner": "TESTOWNER 0BAD16",
+   "qualifier": "",
+   "total": "176.28"
+  },
+  {
+   "block": "106.01",
+   "list_date": "2026-10-29",
+   "location": "",
+   "lot": "5",
+   "owner": "TESTOWNER D72D5B",
+   "qualifier": "",
+   "total": "578.34"
+  },
+  {
+   "block": "106.01",
+   "list_date": "2026-10-29",
+   "location": "",
+   "lot": "11",
+   "owner": "TESTOWNER A76738",
+   "qualifier": "",
+   "total": "718.90"
+  },
+  {
+   "block": "108",
+   "list_date": "2026-10-29",
+   "location": "",
+   "lot": "31",
+   "owner": "TESTOWNER 7BEA85",
+   "qualifier": "",
+   "total": "481.05"
+  },
+  {
+   "block": "108",
+   "list_date": "2026-10-29",
+   "location": "",
+   "lot": "33",
+   "owner": "TESTOWNER 4DE2D0",
+   "qualifier": "",
+   "total": "481.05"
+  }
+ ],
+ "url": "https://brooklawn-nj.com/wp-content/uploads/2026/10/2026-LIST-OF-BROOKLAWN-TAX-SALE-1.pdf"
+}

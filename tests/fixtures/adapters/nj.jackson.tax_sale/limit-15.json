@@ -1,0 +1,140 @@
+{
+ "rows": [
+  {
+   "block": "56.01",
+   "location": "TESTOWNER 4344E8",
+   "lot": "59.92",
+   "owner": "TESTOWNER E811B6",
+   "qualifier": "",
+   "report_date": "2026-09-10",
+   "total": "1,271.14"
+  },
+  {
+   "block": "56.01",
+   "location": "TESTOWNER F747FE",
+   "lot": "59.130",
+   "owner": "TESTOWNER A9C8E7",
+   "qualifier": "",
+   "report_date": "2026-09-10",
+   "total": "885.66"
+  },
+  {
+   "block": "56.01",
+   "location": "TESTOWNER 483593",
+   "lot": "59.154",
+   "owner": "TESTOWNER 02709E",
+   "qualifier": "",
+   "report_date": "2026-09-10",
+   "total": "648.79"
+  },
+  {
+   "block": "56.01",
+   "location": "TESTOWNER 54F9A7",
+   "lot": "59.195",
+   "owner": "TESTOWNER 850C8F",
+   "qualifier": "",
+   "report_date": "2026-09-10",
+   "total": "358.80"
+  },
+  {
+   "block": "101",
+   "location": "TESTOWNER FC1541",
+   "lot": "3",
+   "owner": "TESTOWNER 40A65B LLC",
+   "qualifier": "",
+   "report_date": "2026-09-10",
+   "total": "13,040.51"
+  },
+  {
+   "block": "701",
+   "location": "TESTOWNER 7F1DCD",
+   "lot": "39",
+   "owner": "TESTOWNER 93262C",
+   "qualifier": "",
+   "report_date": "2026-09-10",
+   "total": "13,133.42"
+  },
+  {
+   "block": "701",
+   "location": "TESTOWNER 541452",
+   "lot": "75",
+   "owner": "TESTOWNER F9A280",
+   "qualifier": "",
+   "report_date": "2026-09-10",
+   "total": "6,294.27"
+  },
+  {
+   "block": "702",
+   "location": "TESTOWNER 62C75D",
+   "lot": "26",
+   "owner": "TESTOWNER F8B579",
+   "qualifier": "",
+   "report_date": "2026-09-10",
+   "total": "1,612.12"
+  },
+  {
+   "block": "703",
+   "location": "TESTOWNER F85396",
+   "lot": "41",
+   "owner": "TESTOWNER C429DD",
+   "qualifier": "",
+   "report_date": "2026-09-10",
+   "total": "5,741.25"
+  },
+  {
+   "block": "801",
+   "location": "TESTOWNER FF512E",
+   "lot": "65",
+   "owner": "TESTOWNER 97BC1E",
+   "qualifier": "",
+   "report_date": "2026-09-10",
+   "total": "322.36"
+  },
+  {
+   "block": "802",
+   "location": "TESTOWNER 8CBD36",
+   "lot": "2",
+   "owner": "TESTOWNER E45E57",
+   "qualifier": "",
+   "report_date": "2026-09-10",
+   "total": "12.57"
+  },
+  {
+   "block": "802",
+   "location": "TESTOWNER 6BF599",
+   "lot": "5",
+   "owner": "TESTOWNER FB7376",
+   "qualifier": "",
+   "report_date": "2026-09-10",
+   "total": "12.57"
+  },
+  {
+   "block": "1001",
+   "location": "TESTOWNER 732A62",
+   "lot": "17",
+   "owner": "TESTOWNER 7C5B72",
+   "qualifier": "",
+   "report_date": "2026-09-10",
+   "total": "8.47"
+  },
+  {
+   "block": "1201",
+   "location": "TESTOWNER 95A55D",
+   "lot": "10",
+   "owner": "TESTOWNER 52E3A2",
+   "qualifier": "",
+   "report_date": "2026-09-10",
+   "total": "14,113.28"
+  },
+  {
+   "block": "1203",
+   "location": "TESTOWNER 57E1D5",
+   "lot": "30",
+   "owner": "TESTOWNER 4A8C6F",
+   "qualifier": "",
+   "report_date": "2026-09-10",
+   "total": "1,021.58"
+  }
+ ],
+ "url": "https://www.jacksontwpnj.net/DocumentCenter/View/19735/Tax-sale-list-9-10-26"
+}

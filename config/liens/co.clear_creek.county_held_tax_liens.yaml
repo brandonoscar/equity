@@ -1,0 +1,42 @@
+source_id: co.clear_creek.county_held_tax_liens
+state: CO
+county_fips: "08019"
+# Clear Creek County CO treasurer's county-held tax lien certificates: liens struck off to the
+# county because no bidder took them and still for sale, a one-page text PDF: sale date, tax
+# year, certificate number, account, parcel number, legal description, assessed owner, original
+# amount, purchase price for the month and other investments. Each is dated by its sale. The
+# file is replaced at the same address. Every one now listed is a mining claim or a lot.
+api: pdf
+url: https://www.clearcreekcounty.us/DocumentCenter/View/4655
+header: Clear Creek
+pdf_blocks:
+  start: '^\s*[A-Z][a-z]{2}\s*[0-9]{1,2}\s*20[0-9]{2}\s*20[0-9]{2}\.'
+  run_sep: ' '
+  regions: {left: [0, 295], owner: [385, 500], money: [540, 595]}
+  fields:
+    sale_date: {region: left, pattern: '^\s*([A-Z][a-z]{2} [0-9]{1,2} 20[0-9]{2})'}
+    tax_year: {region: left, pattern: '\s(20[0-9]{2})\.[0-9]+'}
+    certificate: {region: left, pattern: '\s(20[0-9]{2}-[0-9]{5})\s'}
+    account: {region: left, pattern: '\s([A-Z][0-9]{6})\s'}
+    pin: {region: left, pattern: '\s([0-9]{12})\b'}
+    owner: {region: owner, pattern: '^\s*(.+?)\s*$'}
+    amount: {region: money, pattern: '\$([0-9][0-9,]*\.[0-9]{2})'}
+  require: [sale_date, certificate, pin, owner, amount]
+text_dates: [sale_date]
+date_field: sale_date
+uid: certificate
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Clear Creek County tax lien certificate held by the county (unsold at the tax lien sale)
+amount: amount
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Clear Creek County (county-held tax lien certificate), person_names: false}
+parcel: {kind: pin, field: pin, county_fips: "08019"}
+tax_sale_events:
+  - {stage: struck_off, date: sale_date, tax_year: tax_year, amount: amount, certificate: certificate}
+terms:
+  url: https://www.clearcreekcounty.us/privacy
+  summary: "Clear Creek County CO treasurer's public document on the county's CivicPlus site, no login, CAPTCHA or fee. The site's privacy policy covers visitor data only; no terms on automated access or reuse found. robots.txt disallows admin, search and calendar paths, not /DocumentCenter."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,29 @@
+{
+ "rows": [
+  {
+   "account": "R0001327",
+   "cents": ".50",
+   "dollars": "35",
+   "first_year": "2025",
+   "owner": "TESTOWNER 86F19A",
+   "parcel": "010010055"
+  },
+  {
+   "account": "R0002351",
+   "cents": ".93",
+   "dollars": "349",
+   "first_year": "2024",
+   "owner": "TESTOWNER 0CF5F0",
+   "parcel": "010090042"
+  },
+  {
+   "account": "R0034344",
+   "cents": ".60",
+   "dollars": "3,361,237",
+   "first_year": "2016",
+   "owner": "TESTOWNER A2804B",
+   "parcel": "080460002"
+  }
+ ],
+ "url": "https://www.boxeldercountyut.gov/DocumentCenter/View/1928/Delinquent-List-Account-Balance-PDF"
+}

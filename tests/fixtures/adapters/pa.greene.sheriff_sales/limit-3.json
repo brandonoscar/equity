@@ -1,0 +1,71 @@
+{
+ "rows": [
+  {
+   "attorney": "TESTOWNER BCBBC2 PC",
+   "case_note": null,
+   "city": "CARMICHAELS",
+   "defendant": "TESTOWNER F09281",
+   "docket": null,
+   "first_listed": "2027-03-19",
+   "judgment": "$0.00",
+   "listing_url": "https://www.greenecountypa.gov/SaleListing/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id=30414&searchAllSales=false&searchText=",
+   "municipality": null,
+   "parcels": null,
+   "plaintiff": "TESTOWNER 0C632D",
+   "sale_date": "2027-03-19",
+   "sale_no": "44-2026 AD-414-2026",
+   "sold_for": null,
+   "status": "Active (P)",
+   "status_date": null,
+   "street": "TESTOWNER 9B9F6D",
+   "upi": "05/04/102/D",
+   "zip": "15320"
+  },
+  {
+   "attorney": "TESTOWNER B13E0E",
+   "case_note": null,
+   "city": "Rices Landing",
+   "defendant": "TESTOWNER A4BC6D",
+   "docket": null,
+   "first_listed": "2027-03-19",
+   "judgment": "$0.00",
+   "listing_url": "https://www.greenecountypa.gov/SaleListing/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id=30414&searchAllSales=false&searchText=",
+   "municipality": null,
+   "parcels": null,
+   "plaintiff": "TESTOWNER 07DCCB",
+   "sale_date": "2027-03-19",
+   "sale_no": "70-2026 AD-844-2026",
+   "sold_for": null,
+   "status": "Active",
+   "status_date": null,
+   "street": "TESTOWNER A6E94C",
+   "upi": "15/07/306,15/07/307//",
+   "zip": "15357"
+  },
+  {
+   "attorney": "TESTOWNER 5294F2 LLC",
+   "case_note": null,
+   "city": "Waynesburg",
+   "defendant": "TESTOWNER 2B48EA",
+   "docket": null,
+   "first_listed": "2027-02-12",
+   "judgment": "$0.00",
+   "listing_url": "https://www.greenecountypa.gov/SaleListing/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id=30413&searchAllSales=false&searchText=",
+   "municipality": null,
+   "parcels": null,
+   "plaintiff": "TESTOWNER B41E96",
+   "sale_date": "2027-02-12",
+   "sale_no": "13-2025 AD-685-2023",
+   "sold_for": null,
+   "status": "Active (P)",
+   "status_date": null,
+   "street": "TESTOWNER 7ABA33",
+   "upi": null,
+   "zip": "15370"
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://www.greenecountypa.gov/salelisting/"
+ ]
+}

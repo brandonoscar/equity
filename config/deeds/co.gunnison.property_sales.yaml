@@ -1,0 +1,46 @@
+source_id: co.gunnison.property_sales
+state: CO
+county_fips: "08051"
+# Gunnison County CO Assessor SALES workbook (Database Downloads page, "Date of file:
+# 12/8/2026"; 71,644 rows, 19,691 of them sold since 2016-12-11): one row per account per
+# recorded conveyance with the Clerk and Recorder reception number, deed description, sale
+# date and price, grantor (seller) and grantee (buyer), names separated by ';'. The assessor's
+# definitions PDF (DocumentCenter/View/17177) says GRANTEE is the buyer and GRANTOR the
+# seller. The price is SALEPRICE, the full price including personal property. Personal
+# property, natural resource, oil and gas and possessory accounts are left out by the county.
+# A beneficiary deed conveys nothing before the owner's death (TRANSFER_ON_DEATH_DEED).
+# TITLE (a mobile-home title), mineral and mining deeds (not the land itself) and STATEMENT OF CONVERSION are OTHER.
+# The date is the sale date, not the recording date. The file is replaced under a new
+# document number each time, so its link is read from the page.
+api: xlsx
+url: https://www.gunnisoncounty.org/DocumentCenter/View/17493/Public-Data---SALES-12826
+link_from:
+  page: https://www.gunnisoncounty.org/821/Database-Downloads
+  pattern: "/DocumentCenter/View/\\d+/Public-Data---SALES-"
+skip_rows: {sale_date: "^(?:1\\d{3}|200\\d|201[0-5])-|^2016-(?:0\\d|1[01])-|^2016-12-(?:0\\d|10)"}   # the data window starts 2016-12-11
+date_field: sale_date
+uid: [reception_no, account_no]
+doc_type:
+  field: deed_description
+  map:
+    BENEFICIARY DEED - NO FEE: TRANSFER_ON_DEATH_DEED
+    TITLE - FEE: OTHER
+    TITLE - NO FEE: OTHER
+    STATEMENT OF CONVERSION - NO FEE: OTHER
+    MINERAL DEED - NO FEE: OTHER
+    MINERAL DEED - FEE: OTHER
+    MINING DEED - NO FEE: OTHER
+  default: DEED
+doc_type_raw: {field: deed_description}
+consideration: sale_price
+extra_pii: [subdivision_name]   # some plats are named for their owner
+parties:
+  - {role: grantor, name: grantor, split: ";"}
+  - {role: grantee, name: grantee, split: ";"}
+parcel: {kind: pin, field: parcel_no, county_fips: "08051", strip: "-"}   # = co.statewide.parcels parcel_id
+terms:
+  url: https://www.gunnisoncounty.org/821/Database-Downloads
+  summary: "Gunnison County CO Assessor public Excel download, no login, CAPTCHA or fee. The page says the spreadsheet 'is designed to be used for reporting needs by the public', with no guarantee of accuracy. The linked personal data privacy policy (DocumentCenter/View/6794) covers how the county protects personal data and has no bar on automated access or copying; no other terms found. robots.txt disallows admin, search and calendar paths, not /DocumentCenter."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

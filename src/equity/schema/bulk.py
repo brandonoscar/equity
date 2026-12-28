@@ -47,6 +47,9 @@ def _cast(col: str, dtype: str) -> str:
     return f"CAST({col} AS {dtype})"
 
 
+JSON_ROW = 16_777_216  # bytes: DuckDB's own limit on one JSON row
+
+
 def _stage(
     con: duckdb.DuckDBPyConnection,
     rows: list[dict[str, Any]],
@@ -55,15 +58,19 @@ def _stage(
     workdir: Path,
 ) -> None:
     path = workdir / "stage.ndjson"
+    longest = 0
     with path.open("w", encoding="utf-8") as fh:
         for r in rows:
-            fh.write(json.dumps({c: _jsonable(r.get(c)) for c in cols}) + "\n")
+            longest = max(longest, fh.write(json.dumps({c: _jsonable(r.get(c)) for c in cols})))
+            fh.write("\n")
     spec = ", ".join(f"'{c}': 'VARCHAR'" for c in cols)
     select = ", ".join(f"{_cast(c, types[c])} AS {c}" for c in cols)
     con.execute("DROP TABLE IF EXISTS _stage")
     con.execute(
         f"CREATE TEMP TABLE _stage AS SELECT {select} FROM "  # noqa: S608
-        f"read_json('{path.as_posix()}', format='newline_delimited', columns={{{spec}}})"
+        f"read_json('{path.as_posix()}', format='newline_delimited', columns={{{spec}}}, "
+        # DuckDB refuses a row over 16 MB unless told: a county's rural zone, as one shape, is 29.
+        f"maximum_object_size={max(JSON_ROW, 2 * longest)})"
     )
 
 

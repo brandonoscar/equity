@@ -1,0 +1,69 @@
+{
+ "rows": [
+  {
+   "certificate": "21-539",
+   "owners": "TESTOWNER F47B32",
+   "parcel_id": "28-1N-09-4546-000-000",
+   "property_address": "8964 TEST ST",
+   "tax_deed_case": "24-06-TD",
+   "tax_deed_surplus": "1888.01"
+  },
+  {
+   "certificate": "19-395",
+   "owners": "TESTOWNER 22C019",
+   "parcel_id": "00-00-00-2164-000-000",
+   "property_address": "3190 TEST ST",
+   "tax_deed_case": "24-09-TD",
+   "tax_deed_surplus": "6053.41"
+  },
+  {
+   "certificate": "14-1014",
+   "owners": "TESTOWNER 061A60",
+   "parcel_id": "28-1N-09-4941-000-000",
+   "property_address": "8964 TEST ST",
+   "tax_deed_case": "24-10-TD",
+   "tax_deed_surplus": "1510.5"
+  },
+  {
+   "certificate": "20-304",
+   "owners": "TESTOWNER B35E3E",
+   "parcel_id": "04-1N-07-1778-009-000",
+   "property_address": "1289 TEST ST",
+   "tax_deed_case": "24-13-TD",
+   "tax_deed_surplus": "11102.4"
+  },
+  {
+   "certificate": "22-176",
+   "owners": "TESTOWNER 1E2225",
+   "parcel_id": "05-1S-11-1501-032-000",
+   "property_address": "6422 TEST ST",
+   "tax_deed_case": "24-16-TD",
+   "tax_deed_surplus": "8420.7"
+  },
+  {
+   "certificate": "19-1162",
+   "owners": "TESTOWNER 54C9EF",
+   "parcel_id": "08-1N-11-6181-0ED-022",
+   "property_address": "314 TEST ST",
+   "tax_deed_case": "25-03-TD",
+   "tax_deed_surplus": "6307.84"
+  },
+  {
+   "certificate": "19-1161",
+   "owners": "TESTOWNER EAFFF8",
+   "parcel_id": "08-1N-11-6181-0ED-021",
+   "property_address": "314 TEST ST",
+   "tax_deed_case": "25-04-TD",
+   "tax_deed_surplus": "5216.36"
+  },
+  {
+   "certificate": "19-101",
+   "owners": "TESTOWNER CA278A",
+   "parcel_id": "24-1S-08-0709-004-000",
+   "property_address": "4396 TEST ST",
+   "tax_deed_case": "25-07-TD",
+   "tax_deed_surplus": "23162.38"
+  }
+ ],
+ "url": "https://madison-clerk.s3.amazonaws.com/uploads/2025/10/15161426/FY25-26-Madison-County-Tax-Deed-Surplus-List-10-2025.xlsx"
+}
