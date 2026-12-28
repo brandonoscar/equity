@@ -1,0 +1,140 @@
+{
+ "rows": [
+  {
+   "block": "46",
+   "list_date": "2026-03-16",
+   "location": "TESTOWNER 13C374",
+   "lot": "3",
+   "owner": "TESTOWNER 00DE9B",
+   "qualifier": "",
+   "total": "40.01"
+  },
+  {
+   "block": "69",
+   "list_date": "2026-03-16",
+   "location": "TESTOWNER 13C374",
+   "lot": "7",
+   "owner": "TESTOWNER E31D8F",
+   "qualifier": "",
+   "total": "60.84"
+  },
+  {
+   "block": "70",
+   "list_date": "2026-03-16",
+   "location": "TESTOWNER 13C374",
+   "lot": "3",
+   "owner": "TESTOWNER FB10D2",
+   "qualifier": "",
+   "total": "48.86"
+  },
+  {
+   "block": "70",
+   "list_date": "2026-03-16",
+   "location": "TESTOWNER 13C374",
+   "lot": "12",
+   "owner": "TESTOWNER A842EC",
+   "qualifier": "",
+   "total": "41.59"
+  },
+  {
+   "block": "71",
+   "list_date": "2026-03-16",
+   "location": "TESTOWNER 13C374",
+   "lot": "17",
+   "owner": "TESTOWNER 382824",
+   "qualifier": "",
+   "total": "60.84"
+  },
+  {
+   "block": "76",
+   "list_date": "2026-03-16",
+   "location": "TESTOWNER 13C374",
+   "lot": "11",
+   "owner": "TESTOWNER 884032",
+   "qualifier": "",
+   "total": "42.77"
+  },
+  {
+   "block": "81",
+   "list_date": "2026-03-16",
+   "location": "TESTOWNER 13C374",
+   "lot": "11",
+   "owner": "TESTOWNER 3EADC6",
+   "qualifier": "",
+   "total": "45.65"
+  },
+  {
+   "block": "85",
+   "list_date": "2026-03-16",
+   "location": "TESTOWNER 13C374",
+   "lot": "5",
+   "owner": "TESTOWNER 523C28",
+   "qualifier": "",
+   "total": "48.56"
+  },
+  {
+   "block": "86",
+   "list_date": "2026-03-16",
+   "location": "TESTOWNER 13C374",
+   "lot": "2",
+   "owner": "TESTOWNER 25A40A",
+   "qualifier": "",
+   "total": "45.65"
+  },
+  {
+   "block": "108",
+   "list_date": "2026-03-16",
+   "location": "TESTOWNER 7F2BCC",
+   "lot": "8",
+   "owner": "TESTOWNER C5A497",
+   "qualifier": "",
+   "total": "193.36"
+  },
+  {
+   "block": "110",
+   "list_date": "2026-03-16",
+   "location": "TESTOWNER 2509B7",
+   "lot": "2",
+   "owner": "TESTOWNER AF387F",
+   "qualifier": "",
+   "total": "239.38"
+  },
+  {
+   "block": "112",
+   "list_date": "2026-03-16",
+   "location": "TESTOWNER 9D73C7",
+   "lot": "5.01",
+   "owner": "TESTOWNER 427E59",
+   "qualifier": "",
+   "total": "88.92"
+  },
+  {
+   "block": "113",
+   "list_date": "2026-03-16",
+   "location": "TESTOWNER DF3A1E",
+   "lot": "19",
+   "owner": "TESTOWNER B276BF",
+   "qualifier": "",
+   "total": "165.10"
+  },
+  {
+   "block": "116",
+   "list_date": "2026-03-16",
+   "location": "TESTOWNER 1E624C",
+   "lot": "1",
+   "owner": "TESTOWNER 706C7D",
+   "qualifier": "",
+   "total": "49.25"
+  },
+  {
+   "block": "116",
+   "list_date": "2026-03-16",
+   "location": "TESTOWNER 0C0D81",
+   "lot": "13.01",
+   "owner": "TESTOWNER 00A262",
+   "qualifier": "",
+   "total": "2,865.32"
+  }
+ ],
+ "url": "https://mauricerivertwp.org/DocumentCenter/View/3460"
+}

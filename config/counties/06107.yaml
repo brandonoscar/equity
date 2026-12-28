@@ -1,0 +1,24 @@
+source_id: ca.tulare.parcels
+state: CA
+# Tulare County 'Current Parcels Public View' (the county's ArcGIS Online org, 'derived from the
+# Assessor's parcel data and parcel fabric geometry. Updates are processed weekly'; 167,134
+# rows, one per APN, last edited 2026-12-19): APN and the Assessor's use code and description.
+# NO OWNER NAMES, addresses or values. The county's older 'Public Parcels' layer, which has
+# values and document numbers, was last edited in 2022 and its queries fail: not used.
+layer_url: https://services2.arcgis.com/bYBANhmQGwSSLC0l/arcgis/rest/services/Parcels_(Public_View)/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 2.0
+county: {constant: "107"}
+fields:
+  parcel_id: APNFormatted  # '096-023-020' (APN '096023020')
+  land_use_code: UseCode   # '1100'
+  land_use_desc: UseCodeDescription
+value_basis: "The layer has no owner, address, value or exemption fields; no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=8eb4a5d77ca64debbe9e391cd04cadf4
+  summary: "Tulare County public hosted view, 'provided for reference and convenience'; free, no login, token or fee. Its licenseInfo only says the dataset is not the official source for parcel information; no license, resale or use restriction (read 2026-12-23). services2.arcgis.com/robots.txt answers 403 with no rules."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

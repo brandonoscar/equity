@@ -1,0 +1,29 @@
+source_id: sc.horry.foreclosure_sales
+state: SC
+county_fips: "45051"   # Horry County
+# Horry County Master-in-Equity 'Principal Sale' page (21 cases on 2026-12-23, sale of
+# 2027-01-04): case number, property address, judgment amount and type of lien ('Mortgage',
+# 'HOA'). The page names no party; its links to the notice and the judgment open the state court
+# index, which is not read. The 'Land Records' link holds the parcel's PIN (7 rows, linked) or
+# its tax map number (14 rows; sc.horry.parcels is keyed by PIN, so these are not linked). Rows
+# are dated the day the list was read (the sale is in the future) and typed LIS_PENDENS, as the
+# other foreclosure sale lists are; the amount is the judgment printed.
+api: listing
+parser: horry_master
+min_interval_s: 2.0
+url: https://www.horrycountysc.gov/departments/master-in-equity/principal-sales/
+listed_on: listed_on
+date_field: listed_on
+uid: case_no
+doc_type: LIS_PENDENS
+doc_type_raw: Horry County Master-in-Equity foreclosure sale
+amount: judgment
+parties: []   # no party is named
+parcel: {kind: pin, field: pin, county_fips: "45051"}   # = sc.horry.parcels parcel_id
+extra_pii: [address]
+terms:
+  url: https://horrycountysc.gov/terms/
+  summary: "Horry County SC public web page of the Master-in-Equity, no login, CAPTCHA or fee. The site's terms (read 2026-12-23) bar uses that overburden the site and obtaining information 'through any means not intentionally made available'; this is a public page read as published, at one request a day. Nothing on automated access, scraping or bulk copying was found. www.horrycountysc.gov/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

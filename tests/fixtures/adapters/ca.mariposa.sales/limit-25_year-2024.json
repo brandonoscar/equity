@@ -1,0 +1,181 @@
+{
+ "layer": "https://services2.arcgis.com/wEula7SYiezXcdRv/arcgis/rest/services/Parcels_Public_View/FeatureServer/5",
+ "rows": [
+  {
+   "Asmt": "014490046000",
+   "ConfirmedSalesPrice": "133000",
+   "DocNum": "2020R0003344",
+   "OBJECTID": 18906176,
+   "SaleDate": 1601020800000
+  },
+  {
+   "Asmt": "014490047000",
+   "ConfirmedSalesPrice": "40000",
+   "DocNum": "2024R1860   ",
+   "OBJECTID": 18906182,
+   "SaleDate": 1721289600000
+  },
+  {
+   "Asmt": "014490049000",
+   "ConfirmedSalesPrice": "315000",
+   "DocNum": "2020R0000652",
+   "OBJECTID": 18906184,
+   "SaleDate": 1582272000000
+  },
+  {
+   "Asmt": "014500015000",
+   "ConfirmedSalesPrice": "520000",
+   "DocNum": "2025R2751   ",
+   "OBJECTID": 18906196,
+   "SaleDate": 1761552000000
+  },
+  {
+   "Asmt": "014500019000",
+   "ConfirmedSalesPrice": "700000",
+   "DocNum": "2021R2530   ",
+   "OBJECTID": 18906205,
+   "SaleDate": 1622188800000
+  },
+  {
+   "Asmt": "014500024000",
+   "ConfirmedSalesPrice": "630000",
+   "DocNum": "2022R1936   ",
+   "OBJECTID": 18906218,
+   "SaleDate": 1652342400000
+  },
+  {
+   "Asmt": "012130012000",
+   "ConfirmedSalesPrice": "218000",
+   "DocNum": "2022R0287   ",
+   "OBJECTID": 18906219,
+   "SaleDate": 1643097600000
+  },
+  {
+   "Asmt": "015260015000",
+   "ConfirmedSalesPrice": "140000",
+   "DocNum": "2022R1054   ",
+   "OBJECTID": 18906229,
+   "SaleDate": 1647244800000
+  },
+  {
+   "Asmt": "015260015000",
+   "ConfirmedSalesPrice": "123692",
+   "DocNum": "2024R3404   ",
+   "OBJECTID": 18906230,
+   "SaleDate": 1735632000000
+  },
+  {
+   "Asmt": "015260018000",
+   "ConfirmedSalesPrice": "120000",
+   "DocNum": "2023R1609   ",
+   "OBJECTID": 18906234,
+   "SaleDate": 1688112000000
+  },
+  {
+   "Asmt": "015260028000",
+   "ConfirmedSalesPrice": "289000",
+   "DocNum": "2022R0962   ",
+   "OBJECTID": 18906242,
+   "SaleDate": 1646726400000
+  },
+  {
+   "Asmt": "015260036000",
+   "ConfirmedSalesPrice": "490000",
+   "DocNum": "2021R1356   ",
+   "OBJECTID": 18906246,
+   "SaleDate": 1616054400000
+  },
+  {
+   "Asmt": "015260054000",
+   "ConfirmedSalesPrice": "235000",
+   "DocNum": "2021R0690   ",
+   "OBJECTID": 18906258,
+   "SaleDate": 1613030400000
+  },
+  {
+   "Asmt": "015260055000",
+   "ConfirmedSalesPrice": "235000",
+   "DocNum": "2021R0690   ",
+   "OBJECTID": 18906260,
+   "SaleDate": 1613030400000
+  },
+  {
+   "Asmt": "015260071000",
+   "ConfirmedSalesPrice": "263230",
+   "DocNum": "2019R0000172",
+   "OBJECTID": 18906275,
+   "SaleDate": 1548230400000
+  },
+  {
+   "Asmt": "015260071000",
+   "ConfirmedSalesPrice": "492000",
+   "DocNum": "2021R5411   ",
+   "OBJECTID": 18906276,
+   "SaleDate": 1639123200000
+  },
+  {
+   "Asmt": "015270004000",
+   "ConfirmedSalesPrice": "310000",
+   "DocNum": "2023R2300   ",
+   "OBJECTID": 18906282,
+   "SaleDate": 1693555200000
+  },
+  {
+   "Asmt": "015270007000",
+   "ConfirmedSalesPrice": "129950",
+   "DocNum": "2019R0003312",
+   "OBJECTID": 18906287,
+   "SaleDate": 1569916800000
+  },
+  {
+   "Asmt": "015270013000",
+   "ConfirmedSalesPrice": "315900",
+   "DocNum": "2020R0003680",
+   "OBJECTID": 18906295,
+   "SaleDate": 1602748800000
+  },
+  {
+   "Asmt": "015270014000",
+   "ConfirmedSalesPrice": "652999",
+   "DocNum": "2023R2198   ",
+   "OBJECTID": 18906299,
+   "SaleDate": 1693209600000
+  },
+  {
+   "Asmt": "015270020000",
+   "ConfirmedSalesPrice": "528000",
+   "DocNum": "2019R0003262",
+   "OBJECTID": 18906307,
+   "SaleDate": 1569571200000
+  },
+  {
+   "Asmt": "015280002000",
+   "ConfirmedSalesPrice": "140000",
+   "DocNum": "2026R001375 ",
+   "OBJECTID": 18906312,
+   "SaleDate": 1779436800000
+  },
+  {
+   "Asmt": "015280014000",
+   "ConfirmedSalesPrice": "499000",
+   "DocNum": "2026R002543 ",
+   "OBJECTID": 18906323,
+   "SaleDate": 1788854400000
+  },
+  {
+   "Asmt": "015280043000",
+   "ConfirmedSalesPrice": "640000",
+   "DocNum": "2024R0848   ",
+   "OBJECTID": 18906351,
+   "SaleDate": 1712908800000
+  },
+  {
+   "Asmt": "015290009000",
+   "ConfirmedSalesPrice": "300439",
+   "DocNum": "2025R1372   ",
+   "OBJECTID": 18906363,
+   "SaleDate": 1749110400000
+  }
+ ],
+ "where": "(SaleDate >= DATE '2016-12-11' AND SaleDate <= CURRENT_TIMESTAMP AND ConfirmedSalesPrice <> '0' AND DocNum LIKE '____R%')"
+}

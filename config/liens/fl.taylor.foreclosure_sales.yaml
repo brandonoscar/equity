@@ -1,0 +1,27 @@
+source_id: fl.taylor.foreclosure_sales
+state: FL
+county_fips: "12123"
+# Taylor County Clerk of the Circuit Court (Perry), 'Active Foreclosure Sales': each mortgage
+# foreclosure case set for sale, with status, sale date, case number, judgment amount, parties and
+# address. Read 2026-12-23: 3 cases, $341,921.34. A foreclosure sale list is LIS_PENDENS dated the
+# day it was read (no filing date is printed). Unknown spouses, heirs and tenants are not loaded
+# as names. No parcel number is printed, so rows match by name only.
+api: listing
+parser: taylor_foreclosures
+min_interval_s: 2.0
+url: https://taylorclerk.com/departments/foreclosure-sales/
+listed_on: listed_on
+date_field: listed_on
+uid: case_no
+doc_type: LIS_PENDENS
+doc_type_raw: Taylor County foreclosure sale
+amount: judgment
+parties:
+  - {role: debtor, name: defendants, split: ' | '}
+extra_pii: [address]
+terms:
+  url: https://taylorclerk.com/privacy-policy/
+  summary: "Taylor County FL Clerk of the Circuit Court website, public page, no login, CAPTCHA or fee. The privacy policy's terms of use require lawful, intended use and forbid false information, viruses, breaking laws, getting around security and interfering with service; nothing on automated access, copying or reuse (read in full 2026-12-23). robots.txt disallows only /wordpress/wp-admin/, no group for named AI crawlers."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
