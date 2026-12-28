@@ -2335,8 +2335,15 @@ DOCKET_NAME_SOURCES = ["us.courtlistener.dockets"]
 FEDERAL_COURTS = ["us.fjc.idb.civil_judgments", "us.fjc.idb.direct.civil_judgments",
                   "us.epa.echo.judicial_cases", *DOCKET_NAME_SOURCES]  # fmt: skip
 # National debt lists every run reads as debtors (they link only where a debtor matches one
-# of the run's owners): SBA 7(a)/504 and PPP loans charged off.
-FEDERAL_DEBTS = ["us.sba.chargeoffs", "us.sba.ppp_chargeoffs"]
+# of the run's owners): SBA 7(a)/504 and PPP loans charged off, mine safety penalties past due
+# (unpaid by definition, with the mine's county) and EPA penalty and cost recovery orders (the
+# list does not say which were paid).
+FEDERAL_DEBTS = [
+    "us.sba.chargeoffs",
+    "us.sba.ppp_chargeoffs",
+    "us.dol.msha_assessed_penalties",
+    "us.epa.echo.administrative_orders",
+]
 STATES: dict[str, dict[str, Any]] = {
     "NY": {
         "debtors": ["ny.nyc.acris.personal", "ny.nyc.evictions", "ny.nyc.hpd_hwo_charges",
@@ -3812,11 +3819,58 @@ STATES["OH-COUNTIES"]["debtors"] += [
 ]
 
 
+MATCH_SOURCES = CONFIG_DIR / "match_sources"
+
+
+def add_match_sources(states: dict[str, dict[str, Any]], folder: Path = MATCH_SOURCES) -> None:
+    """Add the debtor, court and owner sources of config/match_sources/ to `states`, one file per
+    run (the format is in that folder's README). A mistake in a file raises ValueError."""
+    for key in ("debtors", "courts", "owners"):
+        for path in sorted((folder / key).glob("*.y*ml")):
+            where, run_name = f"{key}/{path.name}", path.stem
+            if run_name not in states:
+                raise ValueError(f"{where}: {run_name} is not a run in STATES")
+            spec = states[run_name]
+            data = yaml.safe_load(path.read_text())
+            if not isinstance(data, dict) or set(data) != {"sources"} or not data["sources"]:
+                raise ValueError(f"{where}: wants one key, sources, that is not empty")
+            sources = data["sources"]
+            right_kind = isinstance(sources, dict if key == "debtors" else list)
+            if not right_kind:
+                raise ValueError(f"{where}: sources is not the kind of list the README shows")
+            names = list(sources)
+            twice = sorted({n for n in names if names.count(n) > 1 or n in (spec.get(key) or [])})
+            if twice:
+                raise ValueError(f"{where}: already read by {run_name}: {', '.join(twice)}")
+            spec[key] = [*(spec.get(key) or []), *names]
+            if key != "debtors":
+                continue
+            limits = spec.get("debtor_doc_types") or {}
+            if not isinstance(limits, dict):
+                raise ValueError(f"{where}: {run_name} limits all its sources to one list")
+            limits = dict(limits)
+            for name, types in sources.items():
+                if types == "all":
+                    continue
+                if not isinstance(types, list) or not types:
+                    raise ValueError(f"{where}: {name} wants a list of doc types, or all")
+                limits[name] = types
+            if limits:
+                spec["debtor_doc_types"] = limits
+            # Read for nothing but their debts, so the run gets them cut down to those.
+            spec["debts_only"] = [n for n, types in sources.items() if types != "all"]
+
+
+add_match_sources(STATES)
+
+
 # Every lake table a state's match reads (for pulling just these onto a fresh machine).
 TABLES_READ = ("address", "party", "instrument", "instrument_party", "instrument_ref",
                "instrument_parcel", "owner_snapshot", "parcel", "parcel_assessment",
                "parcel_link", "business", "business_role", "judgment", "judgment_event",
-               "case_party", "court_case", "docket_entry", "party_identifier")  # fmt: skip
+               "case_party", "court_case", "docket_entry", "party_identifier",
+               "judgment_detail", "claim_holder", "judgment_lien_filing", "clock_event",
+               "title_vesting", "record_coverage", "instrument_case")  # fmt: skip
 
 
 # Lists that name the people behind businesses nationwide (carrier officers, NPI authorized
@@ -3858,21 +3912,29 @@ def bankruptcy_sources(state: str) -> list[str]:
 
 
 def state_sources(state: str) -> list[str]:
-    """Every source a state's match reads: debtors, owners, mortgages, links, registries."""
+    """Every source a state's match reads: debtors, courts, owners, mortgages, links, registries."""
     spec = STATES[state]
-    keys = ("debtors", "owners", "mortgages", "links", "registries", "deeds", "record_owners")
+    keys = ("debtors", "courts", "writs", "owners", "mortgages", "links", "registries", "deeds",
+            "record_owners")  # fmt: skip
     return sorted({s for k in keys for s in spec.get(k) or []} | set(bankruptcy_sources(state))
                   | set(FEDERAL_DEBTS))  # fmt: skip
+
+
+def debts_only(state: str) -> dict[str, list[str]]:
+    """The run's sources to cut down to their debts first ({source: doc types}): those of
+    config/match_sources/debtors that the run does not also read for deeds or mortgages."""
+    spec = STATES[state]
+    others = {s for k in ("deeds", "mortgages", "record_owners", "owners", "links", "courts")
+              for s in spec.get(k) or []}  # fmt: skip
+    return {s: spec["debtor_doc_types"][s] for s in spec.get("debts_only") or []
+            if s not in others}  # fmt: skip
 
 
 def missing_sources(state: str, lake: Path = LAKE) -> list[str]:
     """The sources a state's run reads that have no Parquet in the lake, or whose build has not
     finished (Parquet but no _counts.json, as a killed build leaves it). A run reads a missing
     source as empty or partial, so its counts drop without an error; the summary names them."""
-    spec = STATES[state]
-    wanted = sorted(set(state_sources(state)) | set(spec.get("courts") or [])
-                    | set(spec.get("writs") or []))  # fmt: skip
-    return [s for s in wanted if not any((lake / s).glob("*/*.parquet"))
+    return [s for s in state_sources(state) if not any((lake / s).glob("*/*.parquet"))
             or not (lake / s / "_counts.json").exists()]  # fmt: skip
 
 
@@ -3911,19 +3973,22 @@ def main(argv: list[str] | None = None) -> int:
         if args.require_all:
             return 2
     spec = STATES[args.state]
-    result = run(args.lake, args.out / args.state.lower(), [*spec["debtors"], *FEDERAL_DEBTS],
-                 spec["owners"],
-                 spec.get("mortgages"), spec.get("links"),
-                 bool(spec.get("street_town")), bool(spec.get("parcel_on_lien")),
-                 spec.get("courts"), spec.get("writs"),
-                 [*(spec.get("registries") or []), *optional_registries(args.state)],
-                 spec.get("debtor_doc_types"), bankruptcy_sources(args.state),
-                 spec.get("deeds"),
-                 [*(spec.get("deeds") or []), *(spec.get("record_owners") or []),
-                  *(spec.get("mortgages") or [])],
-                 state_fips(run_state(args.state)),
-                 (args.out / "_national" / "out_of_state_owners.parquet",
-                  run_state(args.state)))  # fmt: skip
+    from equity.matching.debts_only import trimmed_lake
+
+    with trimmed_lake(args.lake, debts_only(args.state), args.out / args.state.lower()) as lake:
+        result = run(lake, args.out / args.state.lower(), [*spec["debtors"], *FEDERAL_DEBTS],
+                     spec["owners"],
+                     spec.get("mortgages"), spec.get("links"),
+                     bool(spec.get("street_town")), bool(spec.get("parcel_on_lien")),
+                     spec.get("courts"), spec.get("writs"),
+                     [*(spec.get("registries") or []), *optional_registries(args.state)],
+                     spec.get("debtor_doc_types"), bankruptcy_sources(args.state),
+                     spec.get("deeds"),
+                     [*(spec.get("deeds") or []), *(spec.get("record_owners") or []),
+                      *(spec.get("mortgages") or [])],
+                     state_fips(run_state(args.state)),
+                     (args.out / "_national" / "out_of_state_owners.parquet",
+                      run_state(args.state)))  # fmt: skip
     result["missing_sources"] = missing
     summary = args.out / args.state.lower() / "summary.json"
     summary.write_text(json.dumps(result, indent=2, default=str))
