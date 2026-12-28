@@ -782,7 +782,7 @@ def main(argv: list[str] | None = None) -> int:
     now = args.now or datetime.now(UTC)
     if now.tzinfo is None:
         now = now.replace(tzinfo=UTC)
-    rule_list = rules(trial=args.trial)
+    rule_list = rules(trial=True) if args.trial else rules()
     if args.cmd == "due":
         skip = held()
         ids = [s for s in due(args.lake, now, rule_list) if s not in skip]
