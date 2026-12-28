@@ -88,11 +88,16 @@ def run(
         sources, name, out = state_sources(state), state.lower(), derived / state.lower()
         keep_only(lake, sources)
         py = [sys.executable, "-m"]
+        # The stored decision log, before matching and again before the upload replaces it: a
+        # person's decisions are kept, those saved while the match ran included.
+        join = [*py, "equity.matching.decisions", "join", "--run", name, "--derived", str(derived)]
         for what, cmd in (
             ("download", [*py, "equity.lake_sync", "--lake", str(lake), "pull-parts", *sources,
                           "--tables", *TABLES_READ]),
+            ("reading the stored decisions", join),
             ("match", [*py, "equity.matching.resolve", "--state", state, "--lake", str(lake),
                        "--out", str(derived)]),
+            ("keeping the stored decisions", join),
             ("upload", [*py, "equity.lake_sync", "push-dir", str(out), f"derived/{name}"]),
         ):  # fmt: skip
             code = step(cmd, max(end - clock(), 1))
