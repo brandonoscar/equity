@@ -1,0 +1,35 @@
+{
+ "rows": [
+  {
+   "account": "R009762",
+   "care_of": "",
+   "legal": "TESTOWNER CA2093",
+   "owner": "TESTOWNER FE7E0A LTD",
+   "pin": "195912100643",
+   "sale_date": "2026-11-06",
+   "sale_no": "74",
+   "total_due": "91.76"
+  },
+  {
+   "account": "R001889",
+   "care_of": "",
+   "legal": "TESTOWNER 7B6613",
+   "owner": "TESTOWNER 303E96",
+   "pin": "183521200605",
+   "sale_date": "2026-11-06",
+   "sale_no": "75",
+   "total_due": "2,805.09"
+  },
+  {
+   "account": "R005153",
+   "care_of": "",
+   "legal": "TESTOWNER 6A404C",
+   "owner": "TESTOWNER 44448B LLC",
+   "pin": "183702217023",
+   "sale_date": "2026-11-06",
+   "sale_no": "76",
+   "total_due": "1,032.64"
+  }
+ ],
+ "url": "https://www.clearcreekcounty.us/DocumentCenter/View/7927/Clear-Creek-Tax-Lien-Sale-2023---PUBLISHED"
+}

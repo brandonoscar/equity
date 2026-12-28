@@ -1,0 +1,331 @@
+{
+ "day": "2016-12-13",
+ "judgments": [
+  {
+   "amendments": [
+    {
+     "amount": "0.00",
+     "date": "2025/10/31",
+     "text": "SATISFACTION PIECE"
+    }
+   ],
+   "amount": "6378.75",
+   "defendants": [
+    {
+     "address": "8838 TEST ST<br/>TESTVILLE NY 10999",
+     "name": "TESTOWNER DCB8CD"
+    }
+   ],
+   "docketed": "2016/12/13 12:00 PM",
+   "file_no": "57657-16",
+   "filed": "2016/12/13 12:00 PM",
+   "judgment_no": 733222,
+   "perfected": "2016/12/13 12:00 PM",
+   "plaintiff": {
+    "address": "7580 TEST ST<br/>TESTVILLE NY 10999",
+    "name": "TESTOWNER CE2C7B"
+   },
+   "transcript_filed_in": "",
+   "type": "JUD",
+   "where_perfected": "WESTCHESTER SUPREME"
+  },
+  {
+   "amendments": [
+    {
+     "amount": "0.00",
+     "date": "2026/08/27",
+     "text": "SATISFACTION PIECE"
+    }
+   ],
+   "amount": "42602.02",
+   "defendants": [
+    {
+     "address": "4475 TEST ST<br/>TESTVILLE NY 10999",
+     "name": "TESTOWNER 0A763C"
+    }
+   ],
+   "docketed": "2016/12/13 12:00 PM",
+   "file_no": "58235-16",
+   "filed": "2016/12/13 12:00 PM",
+   "judgment_no": 733207,
+   "perfected": "2016/12/13 12:00 PM",
+   "plaintiff": {
+    "address": "7725 TEST ST<br/>TESTVILLE NY 10999",
+    "name": "TESTOWNER CEEBA6"
+   },
+   "transcript_filed_in": "",
+   "type": "JUD",
+   "where_perfected": "Westchester Supreme"
+  },
+  {
+   "amendments": [],
+   "amount": "14805.89",
+   "defendants": [
+    {
+     "address": "5580 TEST ST<br/>TESTVILLE NY 10999",
+     "name": "TESTOWNER 3D2CD3"
+    }
+   ],
+   "docketed": "2016/12/13 12:00 PM",
+   "file_no": "58650-16",
+   "filed": "2016/12/13 12:00 PM",
+   "judgment_no": 733228,
+   "perfected": "2016/12/13 12:00 PM",
+   "plaintiff": {
+    "address": "3446 TEST ST<br/>TESTVILLE NY 10999",
+    "name": "TESTOWNER 48223B LLC"
+   },
+   "transcript_filed_in": "",
+   "type": "JUD",
+   "where_perfected": "Westchester Supreme"
+  },
+  {
+   "amendments": [
+    {
+     "amount": "0.00",
+     "date": "2019/05/17",
+     "text": "SATISFACTION EXECUTION"
+    },
+    {
+     "amount": "0.00",
+     "date": "2019/05/20",
+     "text": "SATISFACTION PIECE"
+    }
+   ],
+   "amount": "34030.47",
+   "defendants": [
+    {
+     "address": "3191 TEST ST<br/>TESTVILLE NY 10999",
+     "name": "TESTOWNER 1D347C"
+    },
+    {
+     "address": "3191 TEST ST<br/>TESTVILLE NY 10999",
+     "name": "TESTOWNER CAFEB1"
+    }
+   ],
+   "docketed": "2016/12/13 12:00 PM",
+   "file_no": "59069-16",
+   "filed": "2016/12/13 12:00 PM",
+   "judgment_no": 733204,
+   "perfected": "2016/12/13 12:00 PM",
+   "plaintiff": {
+    "address": "2222 TEST ST<br/>TESTVILLE NY 10999",
+    "name": "TESTOWNER F6DBBF"
+   },
+   "transcript_filed_in": "",
+   "type": "JUD",
+   "where_perfected": "Westchester Supreme"
+  },
+  {
+   "amendments": [],
+   "amount": "4297.66",
+   "defendants": [
+    {
+     "address": "3062 TEST ST<br/>TESTVILLE NY 10999",
+     "name": "TESTOWNER 30B0B9"
+    }
+   ],
+   "docketed": "2016/12/13 12:00 PM",
+   "file_no": "60535-16",
+   "filed": "2016/12/13 12:00 PM",
+   "judgment_no": 733206,
+   "perfected": "2016/12/13 12:00 PM",
+   "plaintiff": {
+    "address": "7725 TEST ST<br/>TESTVILLE NY 10999",
+    "name": "TESTOWNER CEEBA6"
+   },
+   "transcript_filed_in": "",
+   "type": "JUD",
+   "where_perfected": "Westchester Supreme"
+  },
+  {
+   "amendments": [],
+   "amount": "116532.68",
+   "defendants": [
+    {
+     "address": "8745 TEST ST<br/>TESTVILLE NY 10999",
+     "name": "TESTOWNER C870FD"
+    }
+   ],
+   "docketed": "2016/12/13 12:00 PM",
+   "file_no": "60537-16",
+   "filed": "2016/12/13 12:00 PM",
+   "judgment_no": 733205,
+   "perfected": "2016/12/13 12:00 PM",
+   "plaintiff": {
+    "address": "7725 TEST ST<br/>TESTVILLE NY 10999",
+    "name": "TESTOWNER CEEBA6"
+   },
+   "transcript_filed_in": "",
+   "type": "JUD",
+   "where_perfected": "Westchester Supreme"
+  },
+  {
+   "amendments": [],
+   "amount": "107702.18",
+   "defendants": [
+    {
+     "address": "6514 TEST ST<br/>TESTVILLE NY 10999",
+     "name": "TESTOWNER 173B89"
+    }
+   ],
+   "docketed": "2016/12/13 12:00 PM",
+   "file_no": "60539-16",
+   "filed": "2016/12/13 12:00 PM",
+   "judgment_no": 733208,
+   "perfected": "2016/12/13 12:00 PM",
+   "plaintiff": {
+    "address": "7725 TEST ST<br/>TESTVILLE NY 10999",
+    "name": "TESTOWNER CEEBA6"
+   },
+   "transcript_filed_in": "",
+   "type": "JUD",
+   "where_perfected": "Westchester Supreme"
+  },
+  {
+   "amendments": [],
+   "amount": "10611.35",
+   "defendants": [
+    {
+     "address": "6618 TEST ST<br/>TESTVILLE NY 10999",
+     "name": "TESTOWNER 046670"
+    }
+   ],
+   "docketed": "2016/12/13 12:00 PM",
+   "file_no": "61054-16",
+   "filed": "2016/12/13 12:00 PM",
+   "judgment_no": 733203,
+   "perfected": "2016/12/13 12:00 PM",
+   "plaintiff": {
+    "address": "2222 TEST ST<br/>TESTVILLE NY 10999",
+    "name": "TESTOWNER 25DF53"
+   },
+   "transcript_filed_in": "",
+   "type": "JUD",
+   "where_perfected": "Westchester Supreme"
+  },
+  {
+   "amendments": [
+    {
+     "amount": "0.00",
+     "date": "2017/06/15",
+     "text": "VACATED"
+    }
+   ],
+   "amount": "1429.63",
+   "defendants": [
+    {
+     "address": "484 TEST ST<br/>TESTVILLE NY 10999",
+     "name": "TESTOWNER 6944F4"
+    }
+   ],
+   "docketed": "2016/12/13 12:00 PM",
+   "file_no": "61301-16",
+   "filed": "2016/12/13 12:00 PM",
+   "judgment_no": 733220,
+   "perfected": "2016/12/13 12:00 PM",
+   "plaintiff": {
+    "address": "3192 TEST ST<br/>TESTVILLE NY 10999",
+    "name": "TESTOWNER 63FE23"
+   },
+   "transcript_filed_in": "",
+   "type": "JUD",
+   "where_perfected": "WESTCHESTER SUPREME"
+  },
+  {
+   "amendments": [
+    {
+     "amount": "0.00",
+     "date": "2026/08/05",
+     "text": "SATISFACTION PIECE"
+    }
+   ],
+   "amount": "5014.65",
+   "defendants": [
+    {
+     "address": "3315 TEST ST<br/>TESTVILLE NY 10999",
+     "name": "TESTOWNER 40BA69"
+    },
+    {
+     "address": "3315 TEST ST<br/>TESTVILLE NY 10999",
+     "name": "TESTOWNER D6ACE7"
+    }
+   ],
+   "docketed": "2016/12/13 12:00 PM",
+   "file_no": "61840-16",
+   "filed": "2016/12/13 12:00 PM",
+   "judgment_no": 733223,
+   "perfected": "2016/12/13 12:00 PM",
+   "plaintiff": {
+    "address": "2107 TEST ST<br/>TESTVILLE NY 10999",
+    "name": "TESTOWNER BE125C LLC"
+   },
+   "transcript_filed_in": "CHENANGO 02/27/2017",
+   "type": "JUD",
+   "where_perfected": "WESTCHESTER SUPREME"
+  },
+  {
+   "amendments": [
+    {
+     "amount": "0.00",
+     "date": "2018/06/12",
+     "text": "SATISFACTION PIECE"
+    }
+   ],
+   "amount": "16288.88",
+   "defendants": [
+    {
+     "address": "4272 TEST ST<br/>TESTVILLE NY 10999",
+     "name": "TESTOWNER ECD855"
+    },
+    {
+     "address": "4272 TEST ST<br/>TESTVILLE NY 10999",
+     "name": "TESTOWNER 56776F"
+    },
+    {
+     "address": "4272 TEST ST<br/>TESTVILLE NY 10999",
+     "name": "TESTOWNER 2D2669"
+    }
+   ],
+   "docketed": "2016/12/13 05:02 PM",
+   "file_no": "62991-16",
+   "filed": "2016/12/13 05:02 PM",
+   "judgment_no": 733229,
+   "perfected": "2016/12/13 05:02 PM",
+   "plaintiff": {
+    "address": "1106 TEST ST<br/>TESTVILLE NY 10999",
+    "name": "TESTOWNER A80025"
+   },
+   "transcript_filed_in": "",
+   "type": "JUD",
+   "where_perfected": "Westchester Supreme"
+  },
+  {
+   "amendments": [],
+   "amount": "26205.98",
+   "defendants": [
+    {
+     "address": "8177 TEST ST<br/>TESTVILLE NY 10999",
+     "name": "TESTOWNER D8E005 INC"
+    }
+   ],
+   "docketed": "2016/12/13 12:00 PM",
+   "file_no": "63342-16",
+   "filed": "2016/12/13 12:00 PM",
+   "judgment_no": 733225,
+   "perfected": "2016/12/13 12:00 PM",
+   "plaintiff": {
+    "address": "7977 TEST ST<br/>TESTVILLE NY 10999",
+    "name": "TESTOWNER C2B7D0 INC"
+   },
+   "transcript_filed_in": "",
+   "type": "JUD",
+   "where_perfected": "Westchester Supreme"
+  }
+ ],
+ "left_out": {
+  "^PEOPLE\\s+(OF|ST)\\b": 37
+ },
+ "listed": 121,
+ "total": 121
+}

@@ -1,0 +1,140 @@
+{
+ "rows": [
+  {
+   "block": "2",
+   "list_date": "2026-09-17",
+   "location": "",
+   "lot": "4",
+   "owner": "TESTOWNER 889B22",
+   "qualifier": "",
+   "total": "853.22"
+  },
+  {
+   "block": "2",
+   "list_date": "2026-09-17",
+   "location": "",
+   "lot": "24",
+   "owner": "TESTOWNER 603413",
+   "qualifier": "",
+   "total": "860.24"
+  },
+  {
+   "block": "2",
+   "list_date": "2026-09-17",
+   "location": "",
+   "lot": "29",
+   "owner": "TESTOWNER E230A2",
+   "qualifier": "",
+   "total": "598.40"
+  },
+  {
+   "block": "9.01",
+   "list_date": "2026-09-17",
+   "location": "",
+   "lot": "14.02",
+   "owner": "TESTOWNER 7BD3AC",
+   "qualifier": "",
+   "total": "602.64"
+  },
+  {
+   "block": "9.02",
+   "list_date": "2026-09-17",
+   "location": "",
+   "lot": "5",
+   "owner": "TESTOWNER 9E36F1",
+   "qualifier": "",
+   "total": "731.82"
+  },
+  {
+   "block": "9.02",
+   "list_date": "2026-09-17",
+   "location": "",
+   "lot": "9",
+   "owner": "TESTOWNER 66D162",
+   "qualifier": "",
+   "total": "473.41"
+  },
+  {
+   "block": "9.02",
+   "list_date": "2026-09-17",
+   "location": "",
+   "lot": "21",
+   "owner": "TESTOWNER C372B8",
+   "qualifier": "",
+   "total": "731.02"
+  },
+  {
+   "block": "9.02",
+   "list_date": "2026-09-17",
+   "location": "",
+   "lot": "35",
+   "owner": "TESTOWNER D46B07",
+   "qualifier": "",
+   "total": "598.41"
+  },
+  {
+   "block": "9.03",
+   "list_date": "2026-09-17",
+   "location": "",
+   "lot": "11",
+   "owner": "TESTOWNER 0B96AC",
+   "qualifier": "",
+   "total": "466.33"
+  },
+  {
+   "block": "9.04",
+   "list_date": "2026-09-17",
+   "location": "",
+   "lot": "25",
+   "owner": "TESTOWNER 29C6B2",
+   "qualifier": "",
+   "total": "265.10"
+  },
+  {
+   "block": "9.05",
+   "list_date": "2026-09-17",
+   "location": "",
+   "lot": "26",
+   "owner": "TESTOWNER CAF8AD",
+   "qualifier": "",
+   "total": "144.23"
+  },
+  {
+   "block": "9.06",
+   "list_date": "2026-09-17",
+   "location": "",
+   "lot": "10",
+   "owner": "TESTOWNER DB48B0",
+   "qualifier": "",
+   "total": "473.41"
+  },
+  {
+   "block": "9.06",
+   "list_date": "2026-09-17",
+   "location": "",
+   "lot": "11",
+   "owner": "TESTOWNER 6D4FB0",
+   "qualifier": "",
+   "total": "1,247.09"
+  },
+  {
+   "block": "10",
+   "list_date": "2026-09-17",
+   "location": "",
+   "lot": "48",
+   "owner": "TESTOWNER 80CF0E",
+   "qualifier": "",
+   "total": "473.41"
+  },
+  {
+   "block": "10",
+   "list_date": "2026-09-17",
+   "location": "",
+   "lot": "56.01",
+   "owner": "TESTOWNER 70BE5B",
+   "qualifier": "",
+   "total": "473.41"
+  }
+ ],
+ "url": "http://barringtonboro.com/wp-content/uploads/2026/08/Tax-Sale-Paper-Adv-2-merged.pdf"
+}

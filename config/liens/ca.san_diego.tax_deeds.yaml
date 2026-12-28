@@ -1,0 +1,61 @@
+source_id: ca.san_diego.tax_deeds
+state: CA
+county_fips: "06073"   # San Diego County
+# San Diego County Treasurer-Tax Collector 'Final Report of Sale' (PDF, one per public online
+# tax sale; 11 sales from 2020 to 2026 are read): one record of three or more
+# lines per parcel: item, tax rate area and parcel, last assessee, minimum bid, default notice,
+# sale price, the taxes and fees taken from it, excess proceeds, and for a sold parcel the
+# buyer, deed date and document number. Only sold parcels with a recorded tax deed are read
+# (not redeemed, withdrawn, forfeited or without bids). Each is a DEED from the Tax Collector
+# to the buyer, dated as printed, with the sale price as consideration; the last assessee (the
+# former owner, whose title the sale ended) is an `other` party. A deed can cover more than
+# one parcel, so the id is the deed number and the parcel. The excess of the 2026 sales is
+# ca.san_diego.excess_proceeds.
+api: pdf
+pdf_engine: pdfminer
+url: https://www.sdttc.com/content/dam/ttc/docs/taxcollection/Final-Report-Of-Sale-PA-7102.pdf
+# Left out: sales 7067, 7071, 7071B and 7079B (2018-2021). Long buyer cells there run into the
+# next record, so 19, 17, 5 and 4 sold parcels are missed and a deed number can land on the
+# wrong parcel. The 11 reports loaded match their printed count of sold parcels.
+link_from:
+  page: https://www.sdttc.com/content/ttc/en/tax-collection/property-tax-sales/prior-sales-results.html
+  pattern: '/Final[-_]Report[-_]Of[-_]Sale[-_](?:Data[-_])?PA[-_]?((?!7067|7071|7079B)[0-9]{4}B?)\.pdf'
+  all: true
+header: FINAL REPORT OF SALE
+pdf_blocks:
+  start: '^[0-9]{4} ?[0-9]{5}/[0-9]{3}-[0-9]{3}-[0-9]{2}-[0-9]{2}'
+  drop: '(?i)^(SAN DIEGO COUNTY TREASURER|AUTHORIZATION AND REPORT|FINAL REPORT|[0-9]{4}B? PUBLIC ONLINE| *ITEM NUMBER|TRA/APN|NOTICE \(DOC|LAST ASSESSEE|RECORDING DATE|MINIMUM BID|TAX(\$|$)|\+ Mil|TOTAL |Page [0-9])'
+  # x ranges of the columns; they shift by up to 15 points from one report to the next.
+  regions: {left: [0, 90], keys: [90, 190], price: [190, 250], taxes: [560, 624], excess: [800, 868], deed: [868, 2000]}
+  fields:
+    apn: {region: keys, pattern: '/([0-9]{3}-[0-9]{3}-[0-9]{2}-[0-9]{2})'}
+    last_assessee: {region: left, pattern: '^[0-9]{4} [0-9]{5}/\S+ (.+?)(?: \$[0-9,.]+)?$'}
+    default_doc: {region: keys, pattern: '\b([0-9]{4}-[0-9]{7})\b'}
+    sale_price: {region: price, pattern: '(\$[0-9,]+\.[0-9]{2})'}
+    redemption_amount: {region: taxes, pattern: '(\$[0-9,]+\.[0-9]{2})'}
+    excess_proceeds: {region: excess, pattern: '(\$[0-9,]+\.[0-9]{2})'}
+    purchaser: {region: deed, pattern: '^(?:SOLD\S*(?: ONLINE AUCTION)? )?(.+?) [0-9]{1,2}/[0-9]{1,2}/[0-9]{4} [0-9]{4}-[0-9]{7}'}
+    # As printed: parcel 293-114-04-00 (sale 7102B) shows 2025 for a deed numbered 2026-0176715.
+    deed_on: {region: deed, pattern: ' ([0-9]{1,2}/[0-9]{1,2}/[0-9]{4}) [0-9]{4}-[0-9]{7}'}
+    deed_no: {region: deed, pattern: '[0-9]{4} ([0-9]{4}-[0-9]{7})'}
+  doc_fields:
+    sale_no: '([0-9]{4}B?) PUBLIC ONLINE AUCTION'
+  require: [apn, sale_price, deed_on, deed_no]
+us_dates: [deed_on]
+date_field: deed_on
+uid: [deed_no, apn]
+doc_type: DEED
+doc_type_raw: San Diego County tax deed after a tax-defaulted property sale
+consideration: sale_price
+parties:
+  - {role: grantor, const: San Diego County Treasurer-Tax Collector, person_names: false}
+  - {role: grantee, name: purchaser}
+  - {role: other, name: last_assessee}
+parcel: {kind: pin, field: apn, strip: "-", county_fips: "06073"}   # = ca.sandiego.parcels apn
+append_polls: true   # a report leaves the page after some years; its rows are kept
+terms:
+  url: https://www.sdttc.com/content/ttc/en/tax-collection/property-tax-sales/prior-sales-results.html
+  summary: "San Diego County CA Treasurer-Tax Collector's final reports of tax sale, free PDFs linked from Prior Sales Results, no login, CAPTCHA or fee; no license or reuse restriction on the page or in the files. www.sdttc.com links no terms of use, disclaimer or privacy page, so no site terms could be read; the county's main site answers our client with a refusal and was not read. www.sdttc.com/robots.txt says Allow: / (read 2026-12-23)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

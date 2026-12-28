@@ -1,0 +1,115 @@
+# Adams County, OH: Recorder index on DTS PAXWorld ("Public Access"), read by
+# src/equity/adapters/dts_paxworld.py.
+#
+# Checked 2026-12-23: loginRequired is 'False' ("While registering an account is not needed, it is
+# highly recommended"), robots.txt is 404, no CAPTCHA. One recording day is one search with no name.
+#
+# Mapped from the page's own type list (79 types) and 628 documents of 40 days, 2016-12 to 2026-09
+# (the rows read equal the site's count on every day). A release names the borrower first.
+#  documents cite each other by book and page ("OR 512 88") up to 2025 and by number after that, so a
+#  document that prints a book and page is keyed by it (438 of 628 sampled; none shared one).
+#  COUNTY TAX and CO TAX N/C (county tax certificates; the two sampled releases name a private
+#  holder second) load as OTHER: no filing was in the sample to read the parties from.
+#  Consideration is the sum on mortgages and liens; deeds print none. The PIN is written by
+#  hand in many shapes and matches no parcel source: it stays in the legal text.
+platform: dts_paxworld
+source_id: oh.adams.recorder_index
+name: "Adams County OH recorder index (DTS PAXWorld)"
+state: OH
+county_name: Adams
+county_fips: "39001"
+base_url: https://adams.dts-oh.com/PaxWorld/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (a built day is not re-read).
+index_lag_days: 14
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://adams.dts-oh.com/PaxWorld/
+  summary: "Entry page read 2026-12-23: USAGE AGREEMENT: the county does not vouch for accuracy and takes no liability. No clause on automated access, scraping or bulk copying."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form posts and disclaimer click-throughs (no login, no CAPTCHA); 2026-12-22: free guest sessions with no account and no CAPTCHA are allowed"
+cited_codes: ["MORTGAGE", "MTG", "MODIFICTN", "ASSGN RENTS", "FED TAX", "COUNTY TAX", "CO TAX N/C", "MECHANIC", "EMPLOY LIEN", "WORKER COMP", "BWC", "LAND CON"]
+book_page_key: true
+codes:
+  "AFFIDAVIT": {doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "ASGN": {doc_type: OTHER, grantors: other, grantees: other}
+  "BWC": {doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  "CERT TRANS": {doc_type: DEED, grantors: grantor, grantees: grantee}
+  "CONT": {doc_type: OTHER, grantors: other, grantees: other}
+  "CT ENTRY": {doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "DEED": {doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED N/C": {doc_type: DEED, grantors: grantor, grantees: grantee}
+  "EASEMENT": {doc_type: EASEMENT, grantors: grantor, grantees: grantee}
+  "EASEMENT N/C": {doc_type: EASEMENT, grantors: grantor, grantees: grantee}
+  "ENTRY": {doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "FIXT": {doc_type: FIXTURE_FILING, grantors: debtor, grantees: creditor}
+  "RFS": {doc_type: OTHER, grantors: other, grantees: other}
+  "LEASE": {doc_type: LEASE, grantors: other, grantees: other}
+  "SEC": {doc_type: OTHER, grantors: other, grantees: other}
+  "BWCU": {doc_type: OTHER, grantors: other, grantees: other}
+  "CO TAX N/C": {doc_type: OTHER, grantors: other, grantees: other}
+  "COUNTY TAX": {doc_type: OTHER, grantors: other, grantees: other}
+  "EMPLOY LIEN": {doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  "FED TAX": {doc_type: TAX_LIEN_FEDERAL, grantors: debtor, grantees: creditor}
+  "FED TAX WDR": {doc_type: RELEASE, grantors: debtor, grantees: creditor, ref: releases}
+  "MECHANIC": {doc_type: MECHANICS_LIEN, grantors: debtor, grantees: creditor}
+  "MEDI/REC": {doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE COM": {doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE TO C": {doc_type: OTHER, grantors: other, grantees: other}
+  "RECOG LIEN": {doc_type: OTHER, grantors: other, grantees: other}
+  "WORKER COMP": {doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  "AGREEMENT": {doc_type: OTHER, grantors: other, grantees: other}
+  "AMND": {doc_type: OTHER, grantors: other, grantees: other}
+  "ART OF INC": {doc_type: OTHER, grantors: other, grantees: other}
+  "CORP MERG": {doc_type: OTHER, grantors: other, grantees: other}
+  "CORP NAM CH": {doc_type: OTHER, grantors: other, grantees: other}
+  "FENCE PARTN": {doc_type: OTHER, grantors: other, grantees: other}
+  "MISC": {doc_type: OTHER, grantors: other, grantees: other}
+  "MISC N/C": {doc_type: OTHER, grantors: other, grantees: other}
+  "OPTION": {doc_type: OTHER, grantors: other, grantees: other}
+  "PARTNERSHIP": {doc_type: OTHER, grantors: other, grantees: other}
+  "PERSONAL PR": {doc_type: OTHER, grantors: other, grantees: other}
+  "REVOC PART": {doc_type: OTHER, grantors: other, grantees: other}
+  "WAIVER": {doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDMENT": {doc_type: OTHER, grantors: other, grantees: other}
+  "ASSGN RENTS": {doc_type: ASSIGNMENT_OF_RENTS, grantors: borrower, grantees: lender}
+  "ASSIGNMENT": {doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "ASSUMPTION": {doc_type: OTHER, grantors: other, grantees: other}
+  "LAND CON": {doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
+  "MODIFICTN": {doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}
+  "MORTGAGE": {doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "MTG": {doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "SRCH": {doc_type: OTHER, grantors: other, grantees: other}
+  "SUBORD AGR": {doc_type: SUBORDINATION, grantors: other, grantees: other}
+  "UCC": {doc_type: FIXTURE_FILING, grantors: debtor, grantees: creditor}
+  "PLAT": {doc_type: OTHER, grantors: other, grantees: other}
+  "MILITARYPOA": {doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "POW OF ATT": {doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "REVOC POA": {doc_type: OTHER, grantors: other, grantees: other}
+  "COUNTY PR": {doc_type: PARTIAL_RELEASE, grantors: debtor, grantees: creditor}
+  "CTAX LN REL": {doc_type: RELEASE, grantors: debtor, grantees: creditor, ref: releases}
+  "CTY LN REL": {doc_type: RELEASE, grantors: debtor, grantees: creditor, ref: releases}
+  "EMPLOY REL": {doc_type: RELEASE, grantors: debtor, grantees: creditor, ref: releases}
+  "LN REL N/C": {doc_type: OTHER, grantors: other, grantees: other}
+  "MEDI/REL": {doc_type: OTHER, grantors: other, grantees: other}
+  "PART REL": {doc_type: PARTIAL_RELEASE, grantors: borrower, grantees: lender}
+  "PR": {doc_type: OTHER, grantors: other, grantees: other}
+  "PR EASEMENT": {doc_type: OTHER, grantors: other, grantees: other}
+  "PR EMPLOY": {doc_type: PARTIAL_RELEASE, grantors: debtor, grantees: creditor}
+  "PR FED TAX": {doc_type: PARTIAL_RELEASE, grantors: debtor, grantees: creditor}
+  "REL FED TAX": {doc_type: RELEASE, grantors: debtor, grantees: creditor, ref: releases}
+  "REL N/C": {doc_type: OTHER, grantors: other, grantees: other}
+  "REL RECOG": {doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE": {doc_type: RELEASE, grantors: borrower, grantees: lender, ref: releases}
+  "RELEASE L": {doc_type: OTHER, grantors: other, grantees: other}
+  "TERM": {doc_type: OTHER, grantors: other, grantees: other}
+  "UCC TERM": {doc_type: OTHER, grantors: other, grantees: other}
+  "WKR COMP PR": {doc_type: PARTIAL_RELEASE, grantors: debtor, grantees: creditor}
+  "WKR COMP RL": {doc_type: RELEASE, grantors: debtor, grantees: creditor, ref: releases}
+  "TRUST": {doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes:
+  - "DEATH CERT"
+  - "CHLD SUP LI"
+  - "CHLD SUP RE"

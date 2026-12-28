@@ -1,0 +1,71 @@
+{
+ "rows": [
+  {
+   "attorney": "TESTOWNER 3E525B LLC",
+   "case_note": null,
+   "city": "ASPERS",
+   "defendant": "TESTOWNER 4F906B",
+   "docket": null,
+   "first_listed": "2027-03-19",
+   "judgment": "$364,418.92",
+   "listing_url": "https://sheriffsale.adamscountypa.gov/Sheriff.SaleListing/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id=87&searchAllSales=false&searchText=",
+   "municipality": "Menallen Township",
+   "parcels": null,
+   "plaintiff": "TESTOWNER 624BB0 LLC",
+   "sale_date": "2027-03-19",
+   "sale_no": "23-SU-289",
+   "sold_for": null,
+   "status": "Active",
+   "status_date": null,
+   "street": "TESTOWNER 412234",
+   "upi": null,
+   "zip": "17304"
+  },
+  {
+   "attorney": "TESTOWNER 16EB47 LLP",
+   "case_note": null,
+   "city": "FAIRFIELD",
+   "defendant": "TESTOWNER 9D7EA7",
+   "docket": null,
+   "first_listed": "2027-03-19",
+   "judgment": "$139,204.83",
+   "listing_url": "https://sheriffsale.adamscountypa.gov/Sheriff.SaleListing/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id=87&searchAllSales=false&searchText=",
+   "municipality": "Carroll Valley Borough",
+   "parcels": null,
+   "plaintiff": "TESTOWNER 16EF3E NA",
+   "sale_date": "2027-03-19",
+   "sale_no": "18-SU-727",
+   "sold_for": null,
+   "status": "Active",
+   "status_date": null,
+   "street": "TESTOWNER 0D8DA5",
+   "upi": null,
+   "zip": "17320"
+  },
+  {
+   "attorney": "TESTOWNER 16EB47 LLP",
+   "case_note": null,
+   "city": "GETTYSBURG",
+   "defendant": "TESTOWNER 8397F3",
+   "docket": null,
+   "first_listed": "2027-03-19",
+   "judgment": null,
+   "listing_url": "https://sheriffsale.adamscountypa.gov/Sheriff.SaleListing/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id=87&searchAllSales=false&searchText=",
+   "municipality": "Bonneauville Borough",
+   "parcels": null,
+   "plaintiff": "TESTOWNER 66EC7C",
+   "sale_date": "2027-03-19",
+   "sale_no": "26-SU-120",
+   "sold_for": null,
+   "status": "Active",
+   "status_date": null,
+   "street": "TESTOWNER 930D28",
+   "upi": null,
+   "zip": "17325"
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://sheriffsale.adamscountypa.gov/sheriff.salelisting/"
+ ]
+}

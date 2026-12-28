@@ -14,13 +14,17 @@ import yaml
 
 from equity.adapters.base import Fetched, FetchRequest, NormalizedRow
 from equity.adapters.countysuite import (
+    PORTAL_CAP,
     CountySuite,
+    CountySuitePortal,
     all_countysuite_adapters,
     config_paths,
     day_of,
     judgment_names,
     load_config,
     money,
+    portal_day,
+    portal_participants,
     role_of,
 )
 from equity.adapters.http import PoliteClient
@@ -31,9 +35,11 @@ from equity.matching.resolve import debt_kinds
 AT = datetime(2026, 12, 17, 12, tzinfo=UTC)
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "adapters"
 COUNTIES = {
-    "pa.butler.civil_judgments": "42019", "pa.dauphin.civil_judgments": "42043",
-    "pa.lancaster.civil_judgments": "42071", "pa.york.civil_judgments": "42133",
-    "pa.greene.civil_judgments": "42059",
+    "pa.butler.civil_judgments": "42019", "pa.centre.civil_judgments": "42027",
+    "pa.dauphin.civil_judgments": "42043", "pa.greene.civil_judgments": "42059",
+    "pa.indiana.civil_judgments": "42063",
+    "pa.lancaster.civil_judgments": "42071", "pa.lebanon.civil_judgments": "42075",
+    "pa.lycoming.civil_judgments": "42081", "pa.york.civil_judgments": "42133",
 }  # fmt: skip
 
 
@@ -107,7 +113,7 @@ def _of(rows: list[NormalizedRow], table: str) -> list[Mapping[str, Any]]:
     return [r.row for r in rows if r.table == table]
 
 
-def test_five_counties_registered_with_configs_and_rates() -> None:
+def test_counties_registered_with_configs_and_rates() -> None:
     ids = {cls.source_id: cls for cls in all_countysuite_adapters()}
     assert set(ids) == set(COUNTIES)
     for sid, fips in COUNTIES.items():
@@ -118,7 +124,7 @@ def test_five_counties_registered_with_configs_and_rates() -> None:
         assert debt_kinds()[sid] == "court_judgment"
         raw = yaml.safe_load(cfg.path.read_text(encoding="utf-8"))
         assert raw["terms"]["cost_model"] == "free"
-    assert len(config_paths()) == 5
+    assert len(config_paths()) == len(COUNTIES)
 
 
 def test_config_refuses_unknown_values(tmp_path: Path) -> None:
@@ -302,6 +308,12 @@ def test_recorded_fixtures_normalize() -> None:
     for sid, name, n_judgments in (
         ("pa.lancaster.civil_judgments", "day-2018-03-05_limit-6.json", 6),
         ("pa.york.civil_judgments", "day-2026-11-02_limit-4.json", 5),
+        ("pa.indiana.civil_judgments", "day-2025-02-10_limit-8.json", 5),
+        ("pa.centre.civil_judgments", "day-2017-05-08_limit-8.json", 5),
+        ("pa.centre.civil_judgments", "day-2026-11-02_limit-8.json", 8),
+        ("pa.lebanon.civil_judgments", "day-2017-05-08_limit-8.json", 8),
+        ("pa.lebanon.civil_judgments", "day-2026-11-02_limit-8.json", 8),
+        ("pa.lycoming.civil_judgments", "day-2024-03-05_limit-8.json", 2),
     ):
         body = (FIXTURES / sid / name).read_bytes()
         adapter = by_source_id(sid)()
@@ -316,3 +328,129 @@ def test_health_reads_the_health_day() -> None:
     report = _adapter(FakePortal(items)).health()
     assert report.ok and "1 judgment cases" in report.detail
     assert not _adapter(FakePortal([], status=500)).health().ok
+
+
+# -- the older civil portal (Centre, Lebanon) -----------------------------------------------
+def _row(case_id: int, number: str, category: str, **extra: Any) -> dict[str, Any]:
+    return {"caseId": case_id, "caseNumber": number, "caseCategoryName": category,
+            "opened": "12/01/2026 04:10 PM", "status": "Open",
+            "caseParticipants": "Pla: ACME FUNDING LLC,</br>Def: DOE, JANE &amp; CO",
+            **extra}  # fmt: skip
+
+
+def _contact(name: str, private: bool = False) -> dict[str, Any]:
+    return {"IsPrivate": private,
+            "Contact": {"LastNameFirstFullName": name, "SocialSecurityNumber": "SECRET",
+                        "ContactAddresses": ["SECRET"]}}  # fmt: skip
+
+
+def _judgment(case_id: int, jid: int, creditor: str | None, **extra: Any) -> dict[str, Any]:
+    return {"CaseId": case_id, "CaseJudgmentId": jid, "Amount": 1200.5,
+            "FilingDate": "2026-12-09T10:00:00", "DispositionCategoryName": "Satisfied",
+            "DispositionDate": "2026-12-12T09:00:00", "Notes": "SECRET",
+            "DebtorContact": _contact("DOE, JANE"),
+            "CreditorContact": _contact(creditor) if creditor else None,
+            "Participants": [{"Role": "DEBTOR", "CaseContact": _contact("DOE, JANE")},
+                             {"Role": "DEBTOR", "CaseContact": _contact("DOE, JOHN")},
+                             {"Role": "DEBTOR", "CaseContact": _contact("HIDDEN, X", True)}],
+            **extra}  # fmt: skip
+
+
+class OldPortal(FakePortal):
+    """Answers the portal's two calls: the search, then the judgments of the cases asked."""
+
+    def __init__(self, rows: list[dict[str, Any]], judgments: list[dict[str, Any]]) -> None:
+        super().__init__(rows)
+        self.judgments = judgments
+
+    def post(self, url: str, headers: Mapping[str, str], body: bytes,
+             timeout: float) -> tuple[int, bytes, str]:  # fmt: skip
+        payload = json.loads(body)
+        self.posts.append(payload)
+        if url.endswith("CaseSearch/Search"):
+            answer = {"caseSearchDTOs": self.items}
+        else:
+            assert url.endswith("CivilCourt/Redirect/Case/Judgments")
+            asked = [j for j in self.judgments if j["CaseId"] in payload["CaseIds"]]
+            answer = {"CaseJudgments": asked}
+        return 200, json.dumps(answer).encode(), "application/json"
+
+
+def test_portal_field_helpers() -> None:
+    assert portal_day("11/02/2026 04:10 PM") == "2026-11-02T00:00:00" and portal_day("") is None
+    assert portal_participants("Pla: ACME LLC,</br>Def: DOE, JANE &amp; CO") == [
+        {"Name": "ACME LLC", "Category": "Plaintiff"},
+        {"Name": "DOE, JANE & CO", "Category": "Defendant"},
+    ]
+    assert portal_participants(None) == []
+
+
+def test_portal_reads_both_answers_and_keeps_only_what_it_needs() -> None:
+    rows = [
+        _row(1, "2026-1", "Civil: Contract</br>Debt Collection: Credit Card"),
+        _row(2, "2026-2", "Judgment: Transcript of Judgment from MDJ"),
+        _row(2, "2026-2", "Judgment: Transcript of Judgment from MDJ"),
+        _row(3, "2026-3", "Judgment: Probation Judgment"),
+        _row(4, "2026-4", "Divorce</br>Contract"),
+    ]
+    found = [
+        _judgment(1, 11, "ACME FUNDING LLC"),
+        _judgment(2, 12, None),
+        _judgment(2, 13, "B LLC"),
+    ]
+    portal = OldPortal(rows, found)
+    adapter = _adapter(portal, "pa.centre.civil_judgments")
+    assert isinstance(adapter, CountySuitePortal)
+    f = adapter.fetch(FetchRequest({"day": "2026-12-01"}))
+    # Probation costs and divorces are never asked for; nothing else of a contact is written.
+    assert portal.posts[1] == {"CaseIds": [1, 2]}
+    assert b"SECRET" not in f.content and b"HIDDEN" not in f.content
+    out = _rows(adapter, f)
+    judgments = {r["judgment_uid"]: r for r in _of(out, "judgment")}
+    assert set(judgments) == {
+        "pa.centre:2026-1:J11",
+        "pa.centre:2026-2:J12",
+        "pa.centre:2026-2:J13",
+    }
+    # A contract case's judgment has its own date; a transcript is entered when its case opens.
+    assert judgments["pa.centre:2026-1:J11"]["entered_on"] == date(2026, 12, 9)
+    assert judgments["pa.centre:2026-2:J12"]["entered_on"] == date(2026, 12, 1)
+    assert str(judgments["pa.centre:2026-1:J11"]["principal"]) == "1200.50"
+    owed = [r for r in _of(out, "judgment_obligor") if r["judgment_uid"] == "pa.centre:2026-1:J11"]
+    assert len(owed) == 2
+    cases = {r["case_uid"]: r for r in _of(out, "court_case")}
+    assert cases["pa.centre:2026-1"]["nature_of_suit"] == "Debt Collection: Credit Card"
+    issues = [r["detail"] for r in _of(out, "data_issue")
+              if r["issue_code"] == "judgment_creditor_from_plaintiff"]  # fmt: skip
+    assert issues == [{"judgment_uid": "pa.centre:2026-2:J12"}]
+
+
+def test_portal_stops_when_a_case_has_no_judgment_and_flags_a_full_answer() -> None:
+    rows = [_row(1, "2026-1", "Civil: Contract")]
+    with pytest.raises(RuntimeError, match="no judgment record"):
+        _adapter(OldPortal(rows, []), "pa.centre.civil_judgments").fetch(
+            FetchRequest({"day": "2026-12-01"}))  # fmt: skip
+    many = [_row(i, f"2026-{i}", "Judgment: Probation Judgment") for i in range(PORTAL_CAP)]
+    adapter = _adapter(OldPortal(many, []), "pa.centre.civil_judgments")
+    out = _rows(adapter, adapter.fetch(FetchRequest({"day": "2026-12-01"})))
+    assert [r["issue_code"] for r in _of(out, "data_issue")] == ["search_capped"]
+
+
+def test_portal_skips_probation_plaintiffs_and_reads_a_missing_debtor_from_the_case() -> None:
+    rows = [
+        _row(1, "2018-1", "Public"),
+        _row(2, "2018-2", "Public", caseParticipants="Pla: X COUNTY PROBATION,</br>Def: ROE, R"),
+        _row(3, "2018-3", "Civil: Tort"),
+    ]
+    blank = {"DebtorContact": None, "CreditorContact": None, "Participants": []}
+    found = [_judgment(1, 11, None, **blank), _judgment(3, 13, None, **blank)]
+    portal = OldPortal(rows, found)
+    adapter = _adapter(portal, "pa.lebanon.civil_judgments")
+    out = _rows(adapter, adapter.fetch(FetchRequest({"day": "2026-12-01"})))
+    assert portal.posts[1] == {"CaseIds": [1, 3]}
+    # The lien's defendant owes it (flagged); who owes a tort judgment is not said, so nobody does.
+    assert [r["judgment_uid"] for r in _of(out, "judgment_obligor")] == ["pa.lebanon:2018-1:J11"]
+    issues = [r["detail"] for r in _of(out, "data_issue")
+              if r["issue_code"] == "judgment_debtor_from_defendant"]  # fmt: skip
+    assert issues == [{"judgment_uid": "pa.lebanon:2018-1:J11"}]
+    assert len(_of(out, "judgment")) == 2

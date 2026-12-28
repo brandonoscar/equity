@@ -1,0 +1,125 @@
+{
+ "rows": [
+  {
+   "block": "7",
+   "list_date": "2026-09-15",
+   "lot": "9.01",
+   "owner": "TESTOWNER 1D3CC1",
+   "qualifier": "",
+   "total": "22,765.00"
+  },
+  {
+   "block": "227",
+   "list_date": "2026-09-15",
+   "lot": "5.01",
+   "owner": "TESTOWNER 518381",
+   "qualifier": "",
+   "total": "230.74"
+  },
+  {
+   "block": "8",
+   "list_date": "2026-09-15",
+   "lot": "27",
+   "owner": "TESTOWNER 992E86",
+   "qualifier": "",
+   "total": "120.80"
+  },
+  {
+   "block": "228",
+   "list_date": "2026-09-15",
+   "lot": "8",
+   "owner": "TESTOWNER 194368 LLC",
+   "qualifier": "",
+   "total": "226.60"
+  },
+  {
+   "block": "10",
+   "list_date": "2026-09-15",
+   "lot": "3",
+   "owner": "TESTOWNER 9B5242 LLC",
+   "qualifier": "",
+   "total": "6,381.92"
+  },
+  {
+   "block": "229",
+   "list_date": "2026-09-15",
+   "lot": "2",
+   "owner": "TESTOWNER 9DDEA4",
+   "qualifier": "",
+   "total": "914.00"
+  },
+  {
+   "block": "11",
+   "list_date": "2026-09-15",
+   "lot": "12",
+   "owner": "TESTOWNER C34168",
+   "qualifier": "",
+   "total": "228.84"
+  },
+  {
+   "block": "229",
+   "list_date": "2026-09-15",
+   "lot": "9",
+   "owner": "TESTOWNER 4CF2E6",
+   "qualifier": "",
+   "total": "2,786.40"
+  },
+  {
+   "block": "12",
+   "list_date": "2026-09-15",
+   "lot": "6.02",
+   "owner": "TESTOWNER A0E263 LLC",
+   "qualifier": "",
+   "total": "353.52"
+  },
+  {
+   "block": "229",
+   "list_date": "2026-09-15",
+   "lot": "15",
+   "owner": "TESTOWNER 1AEFB6",
+   "qualifier": "",
+   "total": "914.00"
+  },
+  {
+   "block": "18",
+   "list_date": "2026-09-15",
+   "lot": "13.01",
+   "owner": "TESTOWNER 0BFBEE LLC",
+   "qualifier": "",
+   "total": "17,323.15"
+  },
+  {
+   "block": "229",
+   "list_date": "2026-09-15",
+   "lot": "37.20",
+   "owner": "TESTOWNER E4F6DB",
+   "qualifier": "",
+   "total": "37.22"
+  },
+  {
+   "block": "22.01",
+   "list_date": "2026-09-15",
+   "lot": "26",
+   "owner": "TESTOWNER ADFDE0 LLC",
+   "qualifier": "",
+   "total": "463.04"
+  },
+  {
+   "block": "230",
+   "list_date": "2026-09-15",
+   "lot": "7.02",
+   "owner": "TESTOWNER 03F8B6 LLC",
+   "qualifier": "",
+   "total": "994.71"
+  },
+  {
+   "block": "23",
+   "list_date": "2026-09-15",
+   "lot": "2",
+   "owner": "TESTOWNER 9BBC1E",
+   "qualifier": "",
+   "total": "463.04"
+  }
+ ],
+ "url": "https://www.longbranch.org/DocumentCenter/View/5824"
+}

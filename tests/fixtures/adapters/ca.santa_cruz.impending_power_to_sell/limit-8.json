@@ -1,0 +1,61 @@
+{
+ "rows": [
+  {
+   "address": "",
+   "amount": "$389.48",
+   "apn": "00231108",
+   "assessee": "",
+   "default_year": "2020"
+  },
+  {
+   "address": "1932 TEST ST",
+   "amount": "$89,417.52",
+   "apn": "00422402",
+   "assessee": "",
+   "default_year": "2020"
+  },
+  {
+   "address": "4907 TEST ST",
+   "amount": "$28,966.32",
+   "apn": "00529226",
+   "assessee": "",
+   "default_year": "2020"
+  },
+  {
+   "address": "685 TEST ST",
+   "amount": "$41,342.32",
+   "apn": "00728103",
+   "assessee": "",
+   "default_year": "2020"
+  },
+  {
+   "address": "8396 TEST ST",
+   "amount": "$11,715.65",
+   "apn": "01728110",
+   "assessee": "",
+   "default_year": "2020"
+  },
+  {
+   "address": "",
+   "amount": "$1,561.52",
+   "apn": "02265102",
+   "assessee": "",
+   "default_year": "2020"
+  },
+  {
+   "address": "",
+   "amount": "$1,676.42",
+   "apn": "02265104",
+   "assessee": "",
+   "default_year": "2020"
+  },
+  {
+   "address": "",
+   "amount": "$116.40",
+   "apn": "02265106",
+   "assessee": "",
+   "default_year": "2020"
+  }
+ ],
+ "url": "https://www.santacruzcountyca.gov/Portals/0/County/ttc/PublicNotices/NOTICE%20OF%20IMPENDING%20POWER%20TO%20SELL%20TAX%20REDACTED%20update.06082026.pdf"
+}

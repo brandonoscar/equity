@@ -11,9 +11,14 @@ day on file. Alerts:
   fields_changed  fields were added or removed (a renamed column breaks a config silently)
   refresh_drop    a lake refresh in the last day stored more than the threshold fewer rows
                   in a table than the build it replaced (from _refreshed.json, equity.refresh)
-  refresh_refused a refresh came back empty or far smaller, or has failed REFUSED_TRIES times
-                  running, so the lake still holds the build before it (_refresh_failed.json)
+  refresh_refused a refresh came back empty, far smaller, damaged or with a column gone
+                  blank, or has failed REFUSED_TRIES times running, so the lake still holds
+                  the build before it (_refresh_failed.json)
 Small tables are not compared on counts (MIN_ROWS): a drop from 9 rows to 8 is noise.
+
+A source the run had no time for keeps its last checked record, with `not_checked` set and the
+day it was `checked_on`: no time is not an outage. A source that is down keeps the day it was
+first seen down (`down_since`), so equity.alarms can put new outages before old ones.
 """
 
 from __future__ import annotations
@@ -24,6 +29,8 @@ import sys
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
+
+from equity.adapters.health import NOT_CHECKED
 
 HISTORY = Path("data") / "health"
 LAKE = Path("data") / "lake"
@@ -84,11 +91,34 @@ def refresh_alerts(lake: Path, now: datetime, drop: float = DROP) -> list[dict[s
             rec = json.loads(f.read_text())
         except ValueError:
             continue  # a record cut short: the next try writes it again
-        if rec["reason"] in ("empty", "shrank") or rec["tries"] >= REFUSED_TRIES:
+        if (
+            rec["reason"] in ("empty", "shrank", "blank", "damaged")
+            or rec["tries"] >= REFUSED_TRIES
+        ):
             alerts.append({"source_id": f.parent.name, "alert": "refresh_refused",
                            "detail": f"{rec['reason']}: {rec['detail']} "
                                      f"(try {rec['tries']}, {rec['at'][:10]})"})  # fmt: skip
     return alerts
+
+
+def carry_over(prev: dict[str, Any] | None, cur: dict[str, Any]) -> None:
+    """Fill in what only the day before knows: the last answer of a source not checked today,
+    and since when a source that is down has been down."""
+    before = prev["sources"] if prev else {}
+    for sid, c in cur["sources"].items():
+        p = before.get(sid)
+        if p and p["detail"] == NOT_CHECKED:
+            p = None  # never checked yet: no answer to keep
+        if c["detail"] == NOT_CHECKED:
+            if p:
+                cur["sources"][sid] = {"checked_on": prev["day"] if prev else None, **p,
+                                       "not_checked": True}  # fmt: skip
+            else:
+                c["not_checked"] = True
+        elif not c["ok"]:
+            known = p is not None and not p["ok"]
+            c["down_since"] = (p.get("down_since") if known and p else None) or (
+                prev["day"] if known and prev else cur["day"])  # fmt: skip
 
 
 def previous_day(history: Path, day: date) -> dict[str, Any] | None:
@@ -102,6 +132,7 @@ def check(
     day = now.astimezone(UTC).date()
     cur = snapshot(results, day)
     prev = previous_day(history, day)
+    carry_over(prev, cur)
     cur["compared_with"] = prev["day"] if prev else None
     cur["alerts"] = (compare(prev, cur, drop) if prev else []) + refresh_alerts(lake, now, drop)
     history.mkdir(parents=True, exist_ok=True)

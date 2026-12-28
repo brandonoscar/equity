@@ -1,0 +1,43 @@
+source_id: nc.harnett.property_sales
+state: NC
+county_fips: "37085"   # Harnett County (Lillington, Dunn; south of Raleigh)
+# Harnett County tax office 'Sale Info' download: every deed the office has on file for each
+# parcel, with book and page, type, date, price, seller and buyer. Deeds dated from 2016-12-11
+# are kept: 125,385 parcel rows, 60,530 deeds when read on 2026-12-23, the last dated
+# 2026-08-06 (the county rebuilds the file now and then). One instrument per book and page; a
+# deed over several parcels has a row for each. 2,375 deeds name no party.
+# The price is the office's, from the excise stamps; 0 (none stated) is stored as no price.
+# deed_type codes are the office's and the page has no legend. The ones whose meaning is plain
+# (warranty, special and non-warranty, quitclaim, trustee's, commissioner's, sheriff's,
+# executor's and guardian's deeds) are DEED; the rest (LE, CA, AF, ST, OD, CM ...) are OTHER.
+# Parcels: the file uses the county's own number, turned into the PIN by the 'Parcel Info'
+# download; the PIN is nc.statewide.parcels' parno (20 of 20 sampled).
+api: listing
+parser: harnett_sales
+min_interval_s: 2.0
+url: https://www.harnett.org/tax/downloads/Sale_Info.csv
+lookup:
+  url: https://www.harnett.org/tax/downloads/Parcel_Info.csv
+  parser: harnett_pins
+  key: parcel_no
+  value: pin
+  by: parcel_no
+  field: pin
+date_field: deed_date
+uid: [deed_book, deed_page]
+doc_type:
+  field: deed_type
+  map: {WD: DEED, SW: DEED, NW: DEED, QC: DEED, TR: DEED, CD: DEED, SD: DEED, EX: DEED, GD: DEED}
+  default: OTHER
+doc_type_raw: {field: deed_type}
+consideration: price
+parties:
+  - {role: grantor, name: grantor}
+  - {role: grantee, name: grantee}
+parcel: {kind: pin, field: pin, county_fips: "37085"}
+terms:
+  url: https://www.harnett.org/tax/real-property-appraisal-data.asp
+  summary: "Harnett County NC Tax Department's 'Appraisal and Collections Data for Download' page: files offered for download, no login, CAPTCHA or fee. The home page, this page and the collections page link no terms of use, privacy policy or disclaimer, only a copyright line; nothing on automated access or reuse (read 2026-12-23): terms not found. www.harnett.org/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
