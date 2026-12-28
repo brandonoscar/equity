@@ -32,11 +32,19 @@
 #   against religious-corporation property, e.g. N.Y. Relig. Corp. Law 12; burial-lot exemptions),
 #   admin_judgment_assignment (whether city or agency administrative judgments may be assigned or
 #   sold to a private buyer).
+# New keys (2026-12-25, garnishment and charging orders; the 15 buy states first, every other state
+#   null with a note): garnishee_default (what happens when a garnishee fails to answer),
+#   garnishment_traverse_days (days for the creditor to contest the garnishee's answer; runs_from says
+#   from what), garnishment_wage_exemption, bank_account_exemption, charging_order_exclusive (true when
+#   the statute makes the charging order the exclusive remedy against an LLC member's interest) and
+#   single_member_llc_exception (whether the interest can be foreclosed or sold, single-member or not).
+#   Federal floors added: federal_wage_garnishment_limit (15 U.S.C. 1673), federal_benefit_bank_protection
+#   (31 C.F.R. 212).
 
 schema_version: 1
 status: draft_for_approval
 researched_on: 2026-12-02
-researched_on_all: "2026-12-02 (15 states) and 2026-12-05 (35 states, DC, and the three new rule keys in every state)"
+researched_on_all: "2026-12-02 (15 states), 2026-12-05 (35 states, DC, and the three new rule keys in every state) and 2026-12-25 (garnishment and charging-order keys, buy states first)"
 approver: the buyer
 rule_keys:
   - judgment_lien_method
@@ -65,6 +73,12 @@ rule_keys:
   - federal_judgment_lien
   - religious_property_enforcement
   - admin_judgment_assignment
+  - garnishee_default
+  - garnishment_traverse_days
+  - garnishment_wage_exemption
+  - bank_account_exemption
+  - charging_order_exclusive
+  - single_member_llc_exception
 
 federal:
   federal_tax_lien_refiling:
@@ -100,6 +114,23 @@ federal:
     confidence: high
     approved_by: null
     note: "Read on law.cornell.edu (LII), Accessed 2026-12-05. Registration condition: where a state has no statute letting federal judgments be docketed/recorded in its offices, the state's filing steps do not apply and the federal judgment is a lien from entry on the federal docket (example in this pass: NJ). Of our 15 states, FL (55.502-.503), OH (2329.02), LA (13:4204), NY (CPLR 5018(b)), IN (34-55-9-2), MI (600.2801), GA (9-12-86), AL (6-9-210), TX (Prop. 52.007), CA (CCP 697.060), NC (1-237), SC (15-35-540), PA (42 Pa.C.S. 4305) and WV (38-3-5) have such a statute; NJ none found. Judgments in favor of the United States: 28 U.S.C. 3201(a) instead creates a lien 'on all real property of a judgment debtor on filing a certified copy of the abstract of the judgment in the manner in which a notice of tax lien would be filed under paragraphs (1) and (2) of section 6323(f) of the Internal Revenue Code of 1986' (i.e. the state-designated office, often under the state's Uniform Federal Lien Registration Act), lasting 20 years and renewable once for 20 more with court approval (3201(c)); read on law.cornell.edu, Accessed 2026-12-05. 28 U.S.C. 1963 registration lets a judgment of another district be registered and enforced in the district where the land is."
+
+  federal_wage_garnishment_limit:
+    value: "Garnishment may not take more than 25% of weekly disposable earnings or the amount by which they exceed 30x the federal minimum hourly wage, whichever is less (state law may protect more)"
+    cite: "15 U.S.C. 1673(a)"
+    url: "https://www.law.cornell.edu/uscode/text/15/1673"
+    quote: "the maximum part of the aggregate disposable earnings of an individual for any workweek which is subjected to garnishment may not exceed (1) 25 per centum of his disposable earnings for that week, or (2) the amount by which his disposable earnings for that week exceed thirty times the Federal minimum hourly wage prescribed by section 206(a)(1) of title 29 in effect at the time the earnings are payable, whichever is less."
+    confidence: high
+    approved_by: null
+    note: "Read on law.cornell.edu (LII), Accessed 2026-12-25. Exceptions in 1673(b) (support, bankruptcy, state or federal tax) not tabulated."
+  federal_benefit_bank_protection:
+    value: "A bank served with a garnishment order must protect federal benefit payments (SSA, VA, OPM, RRB) directly deposited in the two months before its account review: the lesser of those deposits or the account balance"
+    cite: "31 C.F.R. 212.3 (definitions; duties in 212.5-212.6)"
+    url: "https://www.ecfr.gov/current/title-31/subtitle-B/chapter-II/part-212"
+    quote: "Protected amount means the lesser of the sum of all benefit payments posted to an account between the close of business on the beginning date of the lookback period and the open of business on the ending date of the lookback period, or the balance in an account when the account review is performed."
+    confidence: high
+    approved_by: null
+    note: "Definitions read on ecfr.gov, Accessed 2026-12-25. Lookback period: 'the two month period that begins on the date preceding the date of account review'. 212.5-212.6 (the bank's duties) were not read in full."
 
 states:
   FL:
@@ -308,6 +339,55 @@ states:
         confidence: medium
         approved_by: null
         note: "Statute text read on the official site, Accessed 2026-12-05. Confidence medium because the value rests partly on absence: ch. 162 Part I was not read in full and Jacksonville/Miami-Dade ordinances were not read. Largest city (Jacksonville) code not checked."
+      garnishee_default:
+        value: "A default is entered against a garnishee that fails to answer; final judgment against the garnishee for the plaintiff's claim with interest and costs, not before or above the judgment against the defendant"
+        cite: "Fla. Stat. 77.081"
+        url: "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0077/Sections/0077.081.html"
+        quote: "If the garnishee fails to answer as required, a default shall be entered against him or her. (2) On the entry of judgment for plaintiff, a final judgment shall be entered against the garnishee for the amount of plaintiff’s claim with interest and costs. No final judgment against a garnishee shall be entered before the entry of, or in excess of, the final judgment against the original defendant with interest and costs."
+        confidence: high
+        approved_by: null
+        note: "Official site, Accessed 2026-12-25."
+      garnishment_traverse_days:
+        value: 20
+        runs_from: "garnishee's answer"
+        cite: "Fla. Stat. 77.061"
+        url: "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0077/Sections/0077.061.html"
+        quote: "When any garnishee answers and plaintiff is not satisfied with the answer, he or she shall serve a reply within 20 days thereafter denying the allegations of the answer as he or she desires. On failure of plaintiff to file a reply, the answer shall be taken as true"
+        confidence: high
+        approved_by: null
+        note: "Official site, Accessed 2026-12-25. The defendant (and any other owner named in the answer) has 20 days after the certificate of service of the 77.055 notice to move to dissolve (Fla. Stat. 77.07(2), read)."
+      garnishment_wage_exemption:
+        value: "Head of family: all disposable earnings up to $750 a week exempt; above $750 a week exempt unless waived in a signed writing (then capped by 15 U.S.C. 1673). Anyone else: the 15 U.S.C. 1673 cap"
+        cite: "Fla. Stat. 222.11(2)"
+        url: "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0200-0299/0222/Sections/0222.11.html"
+        quote: "All of the disposable earnings of a head of family whose disposable earnings are less than or equal to $750 a week are exempt from attachment or garnishment. (b) Disposable earnings of a head of a family, which are greater than $750 a week, may not be attached or garnished unless such person has agreed otherwise in writing. ... (c) Disposable earnings of a person other than a head of family may not be attached or garnished in excess of the amount allowed under the Consumer Credit Protection Act, 15 U.S.C. s. 1673."
+        confidence: high
+        approved_by: null
+        note: "Official site, Accessed 2026-12-25."
+      bank_account_exemption:
+        value: "No general dollar exemption for a deposit account found; exempt head-of-family earnings stay exempt for 6 months after deposit if traceable"
+        cite: "Fla. Stat. 222.11(3)"
+        url: "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0200-0299/0222/Sections/0222.11.html"
+        quote: "Earnings that are exempt under subsection (2) and are credited or deposited in any financial institution are exempt from attachment or garnishment for 6 months after the earnings are received by the financial institution if the funds can be traced and properly identified as earnings."
+        confidence: medium
+        approved_by: null
+        note: "Official site, Accessed 2026-12-25. Medium because 'no general exemption' rests on absence: the personal-property exemption (Fla. Const. art. X, s. 4; Fla. Stat. 222.25) was not read in this pass. Federal benefit deposits: see federal_benefit_bank_protection."
+      charging_order_exclusive:
+        value: true
+        cite: "Fla. Stat. 605.0503(3)"
+        url: "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0605/Sections/0605.0503.html"
+        quote: "Except as provided in subsections (4) and (5), a charging order is the sole and exclusive remedy by which a judgment creditor of a member or member’s transferee may satisfy a judgment from the judgment debtor’s interest in a limited liability company or rights to distributions from the limited liability company."
+        confidence: high
+        approved_by: null
+        note: "Official site, Accessed 2026-12-25. Exception for single-member LLCs: see single_member_llc_exception."
+      single_member_llc_exception:
+        value: "Yes: for an LLC with one member, on a showing that charging-order distributions will not satisfy the judgment within a reasonable time, the court may order a foreclosure sale of the interest; the purchaser gets the member's entire interest"
+        cite: "Fla. Stat. 605.0503(4)-(5)"
+        url: "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0605/Sections/0605.0503.html"
+        quote: "In the case of a limited liability company that has only one member, if a judgment creditor of a member or member’s transferee establishes to the satisfaction of a court of competent jurisdiction that distributions under a charging order will not satisfy the judgment within a reasonable time, a charging order is not the sole and exclusive remedy ... and upon such showing, the court may order the sale of that interest in the limited liability company pursuant to a foreclosure sale."
+        confidence: high
+        approved_by: null
+        note: "Official site, Accessed 2026-12-25. (5)(a): 'The purchaser at the court-ordered foreclosure sale obtains the member’s entire limited liability company interest, not merely the rights of a transferee'."
 
   OH:
     name: Ohio
@@ -460,6 +540,54 @@ states:
         confidence: low
         approved_by: null
         note: "No Ohio statute or Columbus/Cleveland ordinance on assigning administrative-hearing judgments or code-enforcement liens was read. Searched: web search only; ORC 715.261 (abatement costs certified to auditor) and city codes not read. Not found in this pass; needs a dedicated search (for the buyer)."
+      garnishee_default:
+        value: "No automatic default judgment: a garnishee that fails to answer may be held in contempt or specially examined, and the judgment creditor may sue it in a civil action for the amount it owed the debtor"
+        cite: "R.C. 2716.21(E)-(F)"
+        url: "https://codes.ohio.gov/ohio-revised-code/section-2716.21"
+        quote: "If a garnishee fails to answer as required by this section, answers and the garnishee's answer is not satisfactory to the judgment creditor, or fails to comply with the order of the court to pay the money owed or deliver the property into court ... the judgment creditor may proceed against the garnishee by civil action. Thereupon, proceedings may be had as in other civil actions. Judgment may be rendered in favor of the judgment creditor for the amount of money owed the judgment debtor in the garnishe"
+        confidence: high
+        approved_by: null
+        note: "Official site, Accessed 2026-12-25. (E): 'the court may proceed against the garnishee for contempt'. The quote ends where the page text was cut in our read."
+      garnishment_traverse_days:
+        value: null
+        cite: "R.C. 2716.21(F)"
+        url: "https://codes.ohio.gov/ohio-revised-code/section-2716.21"
+        quote: "the judgment creditor may proceed against the garnishee by civil action"
+        confidence: medium
+        approved_by: null
+        note: "Official site, Accessed 2026-12-25. No deadline in 2716.21 for contesting the garnishee's answer: a dissatisfied creditor proceeds by civil action. The judgment debtor's hearing request on a wage garnishment is due 'no later than the end of the fifth business day after you receive this notice' (R.C. 2716.06, read)."
+      garnishment_wage_exemption:
+        value: "Exempt: the greater of 30x the federal minimum hourly wage (weekly; 60x biweekly, 65x semimonthly, 130x monthly) or 75% of disposable earnings"
+        cite: "R.C. 2329.66(A)(13)"
+        url: "https://codes.ohio.gov/ohio-revised-code/section-2329.66"
+        quote: "personal earnings of the person owed to the person for services in an amount equal to the greater of the following amounts: (a) If paid weekly, thirty times the current federal minimum hourly wage; if paid biweekly, sixty times the current federal minimum hourly wage; if paid semimonthly, sixty-five times the current federal minimum hourly wage; or if paid monthly, one hundred thirty times the current federal minimum hourly wage ... (b) Seventy-five per cent of the disposable earnings owed to the person."
+        confidence: high
+        approved_by: null
+        note: "Official site, Accessed 2026-12-25."
+      bank_account_exemption:
+        value: "$400 in the statute text (cash on hand, money on deposit and money due, other than personal earnings), adjusted every 3 years for CPI; the current adjusted figure was not read"
+        cite: "R.C. 2329.66(A)(3)"
+        url: "https://codes.ohio.gov/ohio-revised-code/section-2329.66"
+        quote: "The person's interest, not to exceed four hundred dollars, in cash on hand, money due and payable, money to become due within ninety days, tax refunds, and money on deposit with a bank, savings and loan association, credit union, public utility, landlord, or other person, other than personal earnings."
+        confidence: medium
+        approved_by: null
+        note: "Official site, Accessed 2026-12-25. 2329.66(B): the Ohio judicial conference shall 'adjust each dollar amount set forth in this section to reflect any increase in the consumer price index' every three years, rounded to the nearest $25; the conference's latest memorandum was not read, so the amount in force is above $400 and unknown here (the household-goods figures on the same page are already adjusted, the (A)(3) figure is not)."
+      charging_order_exclusive:
+        value: true
+        cite: "R.C. 1706.342(F)"
+        url: "https://codes.ohio.gov/ohio-revised-code/section-1706.342"
+        quote: "This section provides the sole and exclusive remedy by which a judgment creditor of a member or assignee may satisfy a judgment out of the judgment debtor's membership interest, and the judgment creditor shall have no right to foreclose, under this chapter or any other law, upon the charging order, the charging order lien, or the judgment debtor's membership interest."
+        confidence: high
+        approved_by: null
+        note: "Official site, Accessed 2026-12-25."
+      single_member_llc_exception:
+        value: "No: the statute bars foreclosure on the charging order, its lien or the membership interest under any law, with no single-member carve-out in the text"
+        cite: "R.C. 1706.342(F)"
+        url: "https://codes.ohio.gov/ohio-revised-code/section-1706.342"
+        quote: "the judgment creditor shall have no right to foreclose, under this chapter or any other law, upon the charging order, the charging order lien, or the judgment debtor's membership interest"
+        confidence: medium
+        approved_by: null
+        note: "Official site, Accessed 2026-12-25. Medium: the statute is read; Ohio case law on single-member LLCs was not researched."
 
   LA:
     name: Louisiana
@@ -585,6 +713,54 @@ states:
         confidence: medium
         approved_by: null
         note: "Official site, Accessed 2026-12-05. Used by New Orleans (code enforcement / blight hearings). The lien itself is not said to be assignable; the route to a private party is indirect, through a tax sale (for the buyer). R.S. 13:2576 (enforcement, waiver) also read; no assignment language found."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Official text not read in this pass: the official host (or the usual mirrors law.justia.com and codes.findlaw.com) refused automated reads (403) or loads the text by script; left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Official text not read in this pass: the official host (or the usual mirrors law.justia.com and codes.findlaw.com) refused automated reads (403) or loads the text by script; left null, not guessed."
 
   NY:
     name: New York
@@ -750,6 +926,54 @@ states:
         confidence: medium
         approved_by: null
         note: "Charter text read in the OATH-hosted PDF (undated reprint), Accessed 2026-12-05. Nothing in 1049-a addresses assignment or sale. Web search found the Department of Finance refers unpaid ECB judgments to contracted collection agencies (DOF ECB annual reports) and sells property-tax liens to a single authorized buyer (nyc.gov/liensale), but no sale of ECB judgments; DOF reports not read in full. If a judgment were assigned, CPLR 5019(c) (assignee files the instrument with the clerk) would be the filing step (for the buyer). Medium because the 'no assignment' part rests on absence; NYC Admin. Code 11-319 et seq. (tax lien sale) not checked for ECB charges."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: "Income execution of up to 10% of income, but nothing withheld in a week unless disposable earnings exceed the greater of 30x the federal or 30x the state minimum hourly wage, and never more than 25% of disposable earnings or the excess over that floor, whichever is less"
+        cite: "N.Y. CPLR 5231(b)"
+        url: "https://newyork.public.law/laws/n.y._civil_practice_law_and_rules_section_5231"
+        quote: "an income execution for installments therefrom of not more than ten percent thereof may be issued ... provided, however, that (i) no amount shall be withheld from the judgment debtor’s earnings pursuant to an income execution for any week unless the disposable earnings of the judgment debtor for that week exceed the greater of thirty times the federal minimum hourly wage ... or thirty times the state minimum hourly wage ... (ii) the amount withheld ... shall not exceed twenty-five percent of the disposable earnings of the judgment debtor for that week, or, the amount by which the disposable earnings ... exceed the greater of thirty times the federal minimum hourly wage ... or thirty times the state minimum hourly wage ..., whichever is less"
+        confidence: high
+        approved_by: null
+        note: "Read on newyork.public.law, a verbatim mirror naming nysenate.gov as source (nysenate.gov answered 403), Accessed 2026-12-25. Mirror shows the text as updated Dec. 2, 2022; later clauses of 5231(b) were not tabulated."
+      bank_account_exemption:
+        value: "A restraining notice does not reach the greater of 240x the federal or 240x the state minimum hourly wage in the debtor's bank account (statute text: $1,716 at enactment, $1,740 from July 24, 2009, rising with the minimum wage)"
+        cite: "N.Y. CPLR 5222(i)"
+        url: "https://newyork.public.law/laws/n.y._civil_practice_law_and_rules_section_5222"
+        quote: "A restraining notice issued pursuant to this section shall not apply to an amount equal to or less than the greater of two hundred forty times the federal minimum hourly wage prescribed in the Fair Labor Standards Act of 1938 or two hundred forty times the state minimum hourly wage prescribed in section six hundred fifty-two of the labor law as in effect at the time the earnings are payable"
+        confidence: high
+        approved_by: null
+        note: "Read on newyork.public.law, a verbatim mirror naming nysenate.gov as source (nysenate.gov answered 403), Accessed 2026-12-25. Mirror shows the text as updated May 6, 2022. The dollar figure in force today depends on the state minimum wage for the debtor's region (not tabulated)."
+      charging_order_exclusive:
+        value: null
+        cite: "N.Y. LLC Law 607"
+        url: "https://newyork.public.law/laws/n.y._limited_liability_company_law_section_607"
+        quote: "To the extent so charged, the judgment creditor has only the rights of an assignee of the membership interest. ... (b) No creditor of a member shall have any right to obtain possession of, or otherwise exercise legal or equitable remedies with respect to, the property of the limited liability company."
+        confidence: medium
+        approved_by: null
+        note: "Read on newyork.public.law, a verbatim mirror naming nysenate.gov as source (nysenate.gov answered 403), Accessed 2026-12-25. 607 provides the charging order and bars remedies against company property, but its text does not say the charging order is the exclusive remedy against the member's interest; whether a creditor may levy on or sell the interest itself is case law, not researched. Left null for the buyer."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "No statute text found on this point; case law not researched in this pass; left null, not guessed."
 
   NJ:
     name: New Jersey
@@ -878,6 +1102,54 @@ states:
         confidence: low
         approved_by: null
         note: "Newark has no administrative hearing office whose code was located; NJ abatement costs are generally made liens collected like taxes (and so may pass to tax-sale certificate holders), but that was not verified. Searched: web search; N.J.S.A. 40:48-2.5 and 54:5 (tax sale law) not read. Not found in this pass; needs a dedicated search (for the buyer)."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Official text not read in this pass: the official host (or the usual mirrors law.justia.com and codes.findlaw.com) refused automated reads (403) or loads the text by script; left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Official text not read in this pass: the official host (or the usual mirrors law.justia.com and codes.findlaw.com) refused automated reads (403) or loads the text by script; left null, not guessed."
 
   IN:
     name: Indiana
@@ -988,6 +1260,54 @@ states:
         confidence: low
         approved_by: null
         note: "No Indiana statute or Indianapolis ordinance on assigning administrative or code-enforcement judgments was read. Searched: web search only; Ind. Code 36-7-9 (unsafe buildings) not read. Not found in this pass; needs a dedicated search (for the buyer)."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Official text not read in this pass: the official host (or the usual mirrors law.justia.com and codes.findlaw.com) refused automated reads (403) or loads the text by script; left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Official text not read in this pass: the official host (or the usual mirrors law.justia.com and codes.findlaw.com) refused automated reads (403) or loads the text by script; left null, not guessed."
 
   MI:
     name: Michigan
@@ -1130,6 +1450,54 @@ states:
         confidence: medium
         approved_by: null
         note: "MCL 117.4q and 117.4r read in official PDFs (rendered Dec. 3, 2026), Accessed 2026-12-05. 117.4q(16): 'Any final decision by a hearing officer that a blight violation does or does not exist constitutes a final decision and order for purposes of judicial review and may be enforced in the same manner as a judgment entered by a court of competent jurisdiction.' Principal residences are not subject to tax forfeiture for these fines unless also tax-delinquent (117.4r(3)). Detroit City Code (Department of Appeals and Hearings) not read; web search says unpaid judgments go to outside collection agencies (not a sale). Medium because 'no assignment' rests on absence."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: true
+        cite: "MCL 450.4507(6)"
+        url: "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-4507"
+        quote: "(6) This section provides the exclusive remedy by which a judgment creditor of a member may satisfy a judgment out of the member's membership interest in a limited liability company."
+        confidence: high
+        approved_by: null
+        note: "Official site, Accessed 2026-12-25."
+      single_member_llc_exception:
+        value: "No: no one may foreclose on the charging-order lien or the membership interest under the act or any other law; no single-member carve-out in the text"
+        cite: "MCL 450.4507(5)"
+        url: "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-4507"
+        quote: "(5) A charging order is a lien on the membership interest of the member that is the subject of the charging order. However, a person may not foreclose on that lien or on the membership interest under this act or any other law"
+        confidence: medium
+        approved_by: null
+        note: "Official site, Accessed 2026-12-25. Medium: statute read; Michigan case law on single-member LLCs not researched."
 
   GA:
     name: Georgia
@@ -1243,6 +1611,54 @@ states:
         confidence: low
         approved_by: null
         note: "No Georgia statute or Atlanta ordinance on assigning administrative or code-enforcement judgments was read. O.C.G.A. 41-2-9 makes repair/demolition costs a lien; whether such liens can pass to third parties via transfer of tax executions (O.C.G.A. 48-3-19) is unverified. Searched: web search; 41-2-9 and 48-3-19 text not read (mirrors blocked). Not found in this pass; needs a dedicated search (for the buyer)."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Official text not read in this pass: the official host (or the usual mirrors law.justia.com and codes.findlaw.com) refused automated reads (403) or loads the text by script; left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Official text not read in this pass: the official host (or the usual mirrors law.justia.com and codes.findlaw.com) refused automated reads (403) or loads the text by script; left null, not guessed."
 
   AL:
     name: Alabama
@@ -1348,6 +1764,54 @@ states:
         confidence: low
         approved_by: null
         note: "No Alabama statute or Birmingham ordinance on assigning administrative or code-enforcement judgments was read. Searched: web search only. Not found in this pass; needs a dedicated search (for the buyer)."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Official text not read in this pass: the official host (or the usual mirrors law.justia.com and codes.findlaw.com) refused automated reads (403) or loads the text by script; left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Official text not read in this pass: the official host (or the usual mirrors law.justia.com and codes.findlaw.com) refused automated reads (403) or loads the text by script; left null, not guessed."
 
   TX:
     name: Texas
@@ -1478,6 +1942,54 @@ states:
         confidence: low
         approved_by: null
         note: "Tex. Loc. Gov't Code 214.001 (substandard building liens, read on texas.public.law) has no assignment or transfer language. Houston's administrative adjudication ordinances not read. Searched: 214.001 text; web search for Texas municipal lien assignment. Not found in this pass; needs a dedicated search (for the buyer)."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: "Current wages for personal services are exempt from seizure, except to enforce court-ordered child support"
+        cite: "Tex. Prop. Code 42.001(b)(1)"
+        url: "https://texas.public.law/statutes/tex._prop._code_section_42.001"
+        quote: "The following personal property is exempt from seizure and is not included in the aggregate limitations prescribed by Subsection (a): (1) current wages for personal services, except for the enforcement of court-ordered child support payments"
+        confidence: high
+        approved_by: null
+        note: "Read on texas.public.law, a verbatim mirror naming statutes.capitol.texas.gov as source (mirror access date May 2025), Accessed 2026-12-25."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: true
+        cite: "Tex. Bus. Orgs. Code 101.112"
+        url: "https://texas.public.law/statutes/tex._bus._orgs._code_section_101.112"
+        quote: "(d) The entry of a charging order is the exclusive remedy by which a judgment creditor of a member or of any other owner of a membership interest may satisfy a judgment out of the judgment debtor’s membership interest."
+        confidence: high
+        approved_by: null
+        note: "Read on texas.public.law, a verbatim mirror naming statutes.capitol.texas.gov as source (mirror access date May 2025; text shows the 2023 amendment, S.B. 2314), Accessed 2026-12-25."
+      single_member_llc_exception:
+        value: "No: the charging-order lien may not be foreclosed under the code or any other law, and the section applies to single-member and multiple-member LLCs alike"
+        cite: "Tex. Bus. Orgs. Code 101.112(c), (g)"
+        url: "https://texas.public.law/statutes/tex._bus._orgs._code_section_101.112"
+        quote: "(c) A charging order constitutes a lien on the judgment debtor’s membership interest. The charging order lien may not be foreclosed on under this code or any other law. ... (g) This section applies to both single-member limited liability companies and multiple-member limited liability companies."
+        confidence: high
+        approved_by: null
+        note: "Read on texas.public.law, a verbatim mirror naming statutes.capitol.texas.gov as source (mirror access date May 2025; text shows the 2023 amendment, S.B. 2314), Accessed 2026-12-25."
 
   CA:
     name: California
@@ -1606,6 +2118,54 @@ states:
         confidence: low
         approved_by: null
         note: "No California statute or Los Angeles ordinance on assigning administrative-citation judgments or nuisance-abatement liens was read. Searched: web search only; Gov. Code 53069.4, 38773.1 and LAMC administrative citation chapter not read. Not found in this pass; needs a dedicated search (for the buyer)."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: "Levy limited to the lesser of 20% of weekly disposable earnings or 40% of the amount by which they exceed 48x the state (or higher local) minimum hourly wage"
+        cite: "Cal. Code Civ. Proc. 706.050"
+        url: "https://california.public.law/codes/code_of_civil_procedure_section_706.050"
+        quote: "the maximum amount of disposable earnings of an individual judgment debtor for any workweek that is subject to levy under an earnings withholding order shall not exceed the lesser of the following: (1) Twenty percent of the individual’s disposable earnings for that week. (2) Forty percent of the amount by which the individual’s disposable earnings for that week exceed 48 times the state minimum hourly wage in effect at the time the earnings are payable."
+        confidence: high
+        approved_by: null
+        note: "Read on california.public.law, a verbatim mirror naming leginfo.legislature.ca.gov as source, Accessed 2026-12-25. Operative September 1, 2023 (706.050(c)); biweekly, semimonthly and monthly multipliers are 96, 104 and 208 hours."
+      bank_account_exemption:
+        value: "Exempt without a claim: an amount equal to the minimum basic standard of adequate care for a family of four for Region 1 (Welf. & Inst. Code 11452, adjusted annually); the current dollar figure was not read"
+        cite: "Cal. Code Civ. Proc. 704.220(a)"
+        url: "https://california.public.law/codes/code_of_civil_procedure_section_704.220"
+        quote: "Money in the judgment debtor’s deposit account in an amount equal to or less than the minimum basic standard of adequate care for a family of four for Region 1, established by Section 11452 of the Welfare and Institutions Code and as annually adjusted by the State Department of Social Services pursuant to Section 11453 of the Welfare and Institutions Code, is exempt without making a claim."
+        confidence: high
+        approved_by: null
+        note: "Read on california.public.law, a verbatim mirror naming leginfo.legislature.ca.gov as source, Accessed 2026-12-25."
+      charging_order_exclusive:
+        value: true
+        cite: "Cal. Corp. Code 17705.03"
+        url: "https://california.public.law/codes/corporations_code_section_17705.03"
+        quote: "(f) This section provides the exclusive remedy by which a person seeking to enforce a judgment against a member or transferee may, in the capacity of judgment creditor, satisfy the judgment from the judgment debtor’s transferable interest."
+        confidence: high
+        approved_by: null
+        note: "Read on california.public.law, a verbatim mirror naming leginfo.legislature.ca.gov as source, Accessed 2026-12-25. The exclusive remedy itself includes foreclosure of the charging-order lien (17705.03(b)(3)); see single_member_llc_exception."
+      single_member_llc_exception:
+        value: "Not needed: for any LLC, on a showing that distributions will not pay the judgment within a reasonable time, the court may foreclose the charging-order lien and sell the transferable interest (purchaser gets only the transferable interest)"
+        cite: "Cal. Corp. Code 17705.03(b)(3)"
+        url: "https://california.public.law/codes/corporations_code_section_17705.03"
+        quote: "Upon a showing that distributions under a charging order will not pay the judgment debt within a reasonable time, foreclose the lien and order the sale of the transferable interest. The purchaser at the foreclosure sale obtains only the transferable interest, does not thereby become a member"
+        confidence: high
+        approved_by: null
+        note: "Read on california.public.law, a verbatim mirror naming leginfo.legislature.ca.gov as source, Accessed 2026-12-25."
 
   NC:
     name: North Carolina
@@ -1759,6 +2319,54 @@ states:
         confidence: low
         approved_by: null
         note: "No North Carolina statute or Charlotte ordinance on assigning administrative or code-enforcement judgments was read. Searched: web search only; G.S. 160A-175 / 160D-1129 not read. Not found in this pass; needs a dedicated search (for the buyer)."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: "Earnings for personal services in the 60 days before the order cannot be applied to the judgment when shown (by affidavit or otherwise) to be needed for a family supported by the debtor's labor"
+        cite: "N.C.G.S. 1-362"
+        url: "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_1/GS_1-362.html"
+        quote: "except that the earnings of the debtor for his personal services, at any time within 60 days next preceding the order, cannot be so applied when it appears, by the debtor's affidavit or otherwise, that these earnings are necessary for the use of a family supported wholly or partly by his labor."
+        confidence: medium
+        approved_by: null
+        note: "Official site, Accessed 2026-12-25. Medium: only 1-362 (supplemental proceedings) was read; whether North Carolina allows wage garnishment at all on an ordinary civil money judgment was not researched."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: true
+        cite: "N.C.G.S. 57D-5-03(d)"
+        url: "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_57D/GS_57D-5-03.html"
+        quote: "(d) The entry of a charging order is the exclusive remedy by which a judgment creditor of an interest owner may satisfy the judgment from or with the judgment debtor's ownership interest."
+        confidence: high
+        approved_by: null
+        note: "Official site, Accessed 2026-12-25."
+      single_member_llc_exception:
+        value: "No carve-out in the text: 57D-5-03(d) makes the charging order the exclusive remedy with no single-member exception"
+        cite: "N.C.G.S. 57D-5-03"
+        url: "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_57D/GS_57D-5-03.html"
+        quote: "(d) The entry of a charging order is the exclusive remedy by which a judgment creditor of an interest owner may satisfy the judgment from or with the judgment debtor's ownership interest."
+        confidence: medium
+        approved_by: null
+        note: "Official site, Accessed 2026-12-25. Medium: statute read; North Carolina case law on single-member LLCs not researched."
 
   SC:
     name: South Carolina
@@ -1849,6 +2457,54 @@ states:
         confidence: low
         approved_by: null
         note: "No South Carolina statute or Columbia/Charleston ordinance on assigning administrative or code-enforcement judgments was read. Searched: web search only. Not found in this pass; needs a dedicated search (for the buyer)."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: true
+        cite: "S.C. Code 33-44-504(e)"
+        url: "https://www.scstatehouse.gov/code/t33c044.php"
+        quote: "This section provides the exclusive remedy by which a judgment creditor of a member or a transferee may satisfy a judgment out of the judgment debtor's distributional interest in a limited liability company."
+        confidence: high
+        approved_by: null
+        note: "Official site, Accessed 2026-12-25. The exclusive remedy includes foreclosure of the charging-order lien (33-44-504(b))."
+      single_member_llc_exception:
+        value: "Not needed: the court may order foreclosure of the charging-order lien at any time, for any LLC; the purchaser has the rights of a transferee"
+        cite: "S.C. Code 33-44-504(b)"
+        url: "https://www.scstatehouse.gov/code/t33c044.php"
+        quote: "The court may order a foreclosure of a lien on a distributional interest subject to the charging order at any time. A purchaser at the foreclosure sale has the rights of a transferee."
+        confidence: high
+        approved_by: null
+        note: "Official site, Accessed 2026-12-25."
 
   PA:
     name: Pennsylvania
@@ -1961,6 +2617,54 @@ states:
         confidence: medium
         approved_by: null
         note: "Official PDF of the Act of May 16, 1923, P.L. 207, No. 153, Accessed 2026-12-05. Definition (sec. 1): municipal claim includes claims 'for the removal of nuisances' and 'shall be together with and shall include all penalties, interest, costs, fines, charges, expenses and fees'. Medium because the text does not say whether a code-violation fine adjudicated by a city hearing body (Philadelphia Office of Administrative Review / L&I) is itself a 'municipal claim' filable under the Act (for the buyer). Philadelphia Code not read."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: "Wages, salaries and commissions in the employer's hands are exempt from attachment except in listed proceedings (support, divorce, board for four weeks or less, residential-landlord judgments up to 10% of net wages, and the others listed in 8127(a))"
+        cite: "42 Pa.C.S. 8127(a)"
+        url: "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.081.027.000..HTM"
+        quote: "The wages, salaries and commissions of individuals shall while in the hands of the employer be exempt from any attachment, execution or other process except upon an action or proceeding: (1) Under 23 Pa.C.S. Pt. IV (relating to divorce). (2) For support. (3) For board for four weeks or less."
+        confidence: high
+        approved_by: null
+        note: "Official site (legis.state.pa.us static copy; palegis.us loads the text by script), Accessed 2026-12-25. The full list of exceptions in 8127(a) was not tabulated."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: true
+        cite: "15 Pa.C.S. 8853(h)"
+        url: "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.088.053.000..HTM"
+        quote: "(h) Exclusive remedy.-- This section provides the exclusive remedy by which a person seeking to enforce a judgment against a member or transferee may, in the capacity of judgment creditor, satisfy the judgment from the judgment debtor's transferable interest."
+        confidence: high
+        approved_by: null
+        note: "Official site (legis.state.pa.us static copy), Accessed 2026-12-25. The exclusive remedy itself includes foreclosure (8853(c))."
+      single_member_llc_exception:
+        value: "Not needed: for any LLC the court may foreclose the charging-order lien on a showing that distributions will not pay the judgment within a reasonable time; against a sole member the purchaser obtains the member's entire interest"
+        cite: "15 Pa.C.S. 8853(c), (f)"
+        url: "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.088.053.000..HTM"
+        quote: "(c) Foreclosure.-- Upon a showing that distributions under a charging order will not pay the judgment debt within a reasonable time, the court may foreclose the lien and order the sale of the transferable interest. ... (f) Foreclosure against sole member.-- If a court orders foreclosure of a charging order lien against the sole member of a limited liability company: (1) the court shall confirm the sale; (2) the purchaser at the sale obtains the member's entire interest, not only the member's transferable interest"
+        confidence: high
+        approved_by: null
+        note: "Official site (legis.state.pa.us static copy), Accessed 2026-12-25."
 
   WV:
     name: West Virginia
@@ -2119,6 +2823,55 @@ states:
         confidence: low
         approved_by: null
         note: "No West Virginia statute or Charleston ordinance on assigning administrative or code-enforcement judgments was read. Searched: web search only; W. Va. Code 8-12-16 not read. Not found in this pass; needs a dedicated search (for the buyer)."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: true
+        cite: "W. Va. Code 31B-5-504(e)"
+        url: "https://code.wvlegislature.gov/31B-5-504/"
+        quote: "This section provides the exclusive remedy by which a judgment creditor of a member or a transferee may satisfy a judgment out of the judgment debtor's distributional interest in a limited liability company."
+        confidence: high
+        approved_by: null
+        note: "Official site, Accessed 2026-12-25. The exclusive remedy includes foreclosure of the charging-order lien (31B-5-504(b))."
+      single_member_llc_exception:
+        value: "Not needed: the court may order foreclosure of the charging-order lien at any time, for any LLC; the purchaser has the rights of a transferee"
+        cite: "W. Va. Code 31B-5-504(b)"
+        url: "https://code.wvlegislature.gov/31B-5-504/"
+        quote: "The court may order a foreclosure of a lien on a distributional interest subject to the charging order at any time. A purchaser at the foreclosure sale has the rights of a transferee."
+        confidence: high
+        approved_by: null
+        note: "Official site, Accessed 2026-12-25."
+
   AK:
     name: "Alaska"
     rules:
@@ -2324,6 +3077,55 @@ states:
         confidence: low
         approved_by: null
         note: "No state statute found. Anchorage Municipal Code Title 14 (administrative hearing office) reportedly lets a hearing officer's civil penalty be recorded as a lien and enforced by court judgment (search snippets of ecode360 only, not read); nothing found on assigning or selling those orders."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+
   AR:
     name: "Arkansas"
     rules:
@@ -2539,6 +3341,55 @@ states:
         confidence: low
         approved_by: null
         note: "Not researched: no Arkansas statute found on assigning administrative-agency judgments or awards."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+
   AZ:
     name: "Arizona"
     rules:
@@ -2749,6 +3600,55 @@ states:
         confidence: low
         approved_by: null
         note: "Not researched: no Arizona statute or Phoenix City Code provision on assigning administrative judgments or code-enforcement liens was read."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+
   CO:
     name: "Colorado"
     rules:
@@ -2962,6 +3862,55 @@ states:
         confidence: low
         approved_by: null
         note: "Not found. Search of Denver material found code-enforcement and Energize Denver liens recorded for unpaid civil penalties, but no provision on assigning or selling them; DRMC not read directly."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+
   CT:
     name: "Connecticut"
     rules:
@@ -3172,6 +4121,55 @@ states:
         confidence: medium
         approved_by: null
         note: "12-195h(a): 'Any municipality, by resolution of its legislative body ... may assign, for consideration, any and all liens filed by the tax collector to secure unpaid taxes on real property' (tax liens, not citation judgments). Bridgeport/Hartford ordinances not checked. Whether a 7-152c judgment is assignable like other money judgments is for the buyer."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+
   DC:
     name: "District of Columbia"
     rules:
@@ -3385,6 +4383,55 @@ states:
         confidence: medium
         approved_by: null
         note: "(h): 'The Mayor may cause to be entered any final order requiring a respondent to pay fines, penalties, or costs as a judgment against the respondent in the Civil Actions Branch'. (i)(1): the amount is 'a continuing and perpetual lien in favor of the District'; (i)(3) priority over all liens except District taxes and water charges, but not valid against bona fide purchasers etc. until filed with the Recorder of Deeds; the lien can be converted to a real property tax lien and sold at tax sale (47-1340). The text speaks of collection contracts, not assignment; whether the District could assign is not stated. For the buyer."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+
   DE:
     name: "Delaware"
     rules:
@@ -3597,6 +4644,55 @@ states:
         confidence: low
         approved_by: null
         note: "Not found. 10 Del. C. 4733 lets a state judge direct recording of a judgment or order in any city, county or state office; no statute on assignment of administrative or code-enforcement judgments was searched beyond that. Wilmington city code not searched."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+
   HI:
     name: "Hawaii"
     rules:
@@ -3806,6 +4902,55 @@ states:
         confidence: low
         approved_by: null
         note: "Not researched beyond a web search that found nothing for Honolulu administrative orders."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+
   IA:
     name: "Iowa"
     rules:
@@ -4017,6 +5162,55 @@ states:
         confidence: medium
         approved_by: null
         note: "364.22B defines judgment debt as penalties and abatement judgments owing to a city in municipal-infraction, ch. 657 nuisance or ordinance-misdemeanor cases. Des Moines municipal code not checked."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+
   ID:
     name: "Idaho"
     rules:
@@ -4228,6 +5422,55 @@ states:
         confidence: low
         approved_by: null
         note: "Not researched beyond a general search; no Idaho or Boise provision on assigning administrative judgments or liens found."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+
   IL:
     name: "Illinois"
     rules:
@@ -4437,6 +5680,55 @@ states:
         confidence: medium
         approved_by: null
         note: "Code text read on chicago.gov (official, but a department page, not the codified municipal code). State law (65 ILCS 5/1-2.1-8) has the same wording. The sale: City Bureau (secondary, July 2026, https://www.citybureau.org/newswire/debt-guide and /notebook/tracking-chicagos-debt-sale) reports City Council approved selling at least $1 billion of individual debt, mostly parking and red-light camera debt, to private collectors, and that relief programs will not apply to sold debt. No ordinance or contract authorizing the sale was read, and whether recorded DOAH judgments or liens are included is for the buyer."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+
   KS:
     name: "Kansas"
     rules:
@@ -4645,6 +5937,55 @@ states:
         confidence: low
         approved_by: null
         note: "Not researched in this pass (no Kansas statute or Wichita ordinance on selling administrative or code-enforcement judgments was located). K.S.A. 60-2405 (assignment of judgments) applies to court judgments."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+
   KY:
     name: "Kentucky"
     rules:
@@ -4855,6 +6196,55 @@ states:
         confidence: medium
         approved_by: null
         note: "Priority depends on the lienholder notification system in 65.8836. 65.8834 lets the lien be added to the tax bill and collected like taxes. Louisville Metro ordinance not read; a Louisville Community Progress memo (louccp, Nov 2025) on code liens says nothing about sale. Whether these liens may be assigned is for the buyer."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+
   MA:
     name: "Massachusetts"
     rules:
@@ -5064,6 +6454,55 @@ states:
         confidence: low
         approved_by: null
         note: "No statute found on assigning municipal administrative fines or hearing-officer judgments. Under c. 40U unpaid code-violation fines become a tax-bill assessment, and c. 60, s. 52 lets a treasurer 'assign and transfer such tax title or titles, individually or bundled, to the highest bidder after a public auction'; whether that reaches the fine component is for the buyer. Boston ordinances not checked."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+
   MD:
     name: "Maryland"
     rules:
@@ -5276,6 +6715,55 @@ states:
         confidence: medium
         approved_by: null
         note: "Section also says penalties 'may be collected and enforced in the same way that the City collects and enforces other debts due to it or liens in its favor'. Whether City liens can be sold through tax sale (Baltimore City Charter limits for environmental citations under $1,000, secondary source only) not verified. For the buyer."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+
   ME:
     name: "Maine"
     rules:
@@ -5486,6 +6974,55 @@ states:
         confidence: low
         approved_by: null
         note: "Not found. Portland ordinances and 30-A M.R.S. 4452 (land use penalties) not read."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+
   MN:
     name: "Minnesota"
     rules:
@@ -5698,6 +7235,55 @@ states:
         confidence: low
         approved_by: null
         note: "Not researched: no Minnesota statute or Minneapolis ordinance on selling administrative citation debts was located in this pass. Minneapolis Code of Ordinances not checked."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+
   MO:
     name: "Missouri"
     rules:
@@ -5906,6 +7492,55 @@ states:
         confidence: low
         approved_by: null
         note: "No statute or Kansas City / St. Louis ordinance on selling administrative judgments was found. Municipal division judgments do not constitute liens (511.350.3); nuisance and weed abatement costs are special tax bills (71.285; 82.1025). City codes were not read."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+
   MS:
     name: "Mississippi"
     rules:
@@ -6119,6 +7754,55 @@ states:
         confidence: low
         approved_by: null
         note: "Not researched: no Mississippi statute found on assigning administrative-agency judgments or awards."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+
   MT:
     name: "Montana"
     rules:
@@ -6330,6 +8014,55 @@ states:
         confidence: low
         approved_by: null
         note: "Not researched beyond a general search; no Montana or Billings provision found."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+
   ND:
     name: "North Dakota"
     rules:
@@ -6542,6 +8275,55 @@ states:
         confidence: low
         approved_by: null
         note: "Not researched in this pass; no ND statute or Fargo ordinance on selling administrative judgments located."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+
   NE:
     name: "Nebraska"
     rules:
@@ -6753,6 +8535,55 @@ states:
         confidence: low
         approved_by: null
         note: "Not researched in this pass; no Nebraska statute or Omaha ordinance on selling administrative judgments located."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+
   NH:
     name: "New Hampshire"
     rules:
@@ -6964,6 +8795,55 @@ states:
         confidence: low
         approved_by: null
         note: "Not found. Manchester ordinances and NH municipal code-enforcement statutes not read."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+
   NM:
     name: "New Mexico"
     rules:
@@ -7177,6 +9057,55 @@ states:
         confidence: low
         approved_by: null
         note: "Not found. Search results show Albuquerque's Office of Administrative Hearings civil fines may become liens on the owner's property, foreclosed 'in the manner prescribed by state law'; nothing on assignment or sale. ABQ code not read directly."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+
   NV:
     name: "Nevada"
     rules:
@@ -7387,6 +9316,55 @@ states:
         confidence: low
         approved_by: null
         note: "Not researched (no Las Vegas or Clark County code text read)."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+
   OK:
     name: "Oklahoma"
     rules:
@@ -7594,6 +9572,55 @@ states:
         confidence: low
         approved_by: null
         note: "No statute or Oklahoma City / Tulsa ordinance on selling administrative judgments or liens was found. Municipal abatement liens (11 O.S. 22-111, 22-112) exist but were not read for assignment terms."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+
   OR:
     name: "Oregon"
     rules:
@@ -7803,6 +9830,55 @@ states:
         confidence: medium
         approved_by: null
         note: "Assignment for collection, not sale. Local (Portland) code enforcement liens and orders not researched."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+
   RI:
     name: "Rhode Island"
     rules:
@@ -8013,6 +10089,55 @@ states:
         confidence: low
         approved_by: null
         note: "No statute found on assigning municipal administrative judgments or fines. Tax titles held by a city or town may be assigned by the treasurer for not less than the redemption amount (44-9-18, read but not quoted here). Providence ordinances not checked."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+
   SD:
     name: "South Dakota"
     rules:
@@ -8225,6 +10350,55 @@ states:
         confidence: low
         approved_by: null
         note: "Not researched in this pass; no SD statute or Sioux Falls ordinance on selling administrative judgments located."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+
   TN:
     name: "Tennessee"
     rules:
@@ -8438,6 +10612,55 @@ states:
         confidence: low
         approved_by: null
         note: "Municipal Administrative Hearing Officer Act (6-54-1001 ff.; 1004, 1009, 1013 and 1016 read). Whether 'any legal means' includes sale is for the buyer. Memphis and Nashville codes not read. 2024 mirror."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+
   UT:
     name: "Utah"
     rules:
@@ -8651,6 +10874,55 @@ states:
         confidence: low
         approved_by: null
         note: "Not found. Search of Salt Lake City code results showed abatement costs entered by the county treasurer as a property-tax lien 'with the force and effect of a valid judgment of the district court', but nothing on assignment or sale; SLC code not read directly."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+
   VA:
     name: "Virginia"
     rules:
@@ -8861,6 +11133,55 @@ states:
         confidence: low
         approved_by: null
         note: "Not found in this pass. Searched Va. Code title 8.01 judgment chapters and 16.1 for administrative-order docketing; Virginia Beach city code not searched."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+
   VT:
     name: "Vermont"
     rules:
@@ -9071,6 +11392,55 @@ states:
         confidence: medium
         approved_by: null
         note: "Judicial Bureau jurisdiction (4 V.S.A. 1102) over municipal ordinance violations was not quoted. Burlington ordinances not checked."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+
   WA:
     name: "Washington"
     rules:
@@ -9285,6 +11655,55 @@ states:
         confidence: medium
         approved_by: null
         note: "Assignment for collection under contract, not sale. Seattle: secondary sources (Hearing Examiner citation orders) say unpaid penalties are 'referred to a collection agency'; Seattle Municipal Code not read."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+
   WI:
     name: "Wisconsin"
     rules:
@@ -9498,6 +11917,55 @@ states:
         confidence: low
         approved_by: null
         note: "No statute or Milwaukee ordinance on selling administrative or municipal judgments was found. Municipal court judgments over $10 may be docketed in circuit court by transcript and are then 'considered the judgment of the circuit court' (806.12(2)), so 806.18 assignment may then apply (for the buyer). Milwaukee code not read."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+
   WY:
     name: "Wyoming"
     rules:
@@ -9704,3 +12172,51 @@ states:
         confidence: low
         approved_by: null
         note: "Not researched beyond a general search; no Wyoming or Cheyenne provision found."
+      garnishee_default:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_traverse_days:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      garnishment_wage_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      bank_account_exemption:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      charging_order_exclusive:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."
+      single_member_llc_exception:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed."

@@ -90,6 +90,11 @@ MIN_ROWS = 50
 # row over at least this long; its dated copies are kept whatever happens.
 EMPTY_TRIES = 3
 EMPTY_FOR = timedelta(hours=48)
+# A part read from one named file (or one year of a list) that had this many rows must not come
+# back with none: the totals of a many-file list hide it. Parts cut by site, date window or row
+# range can truly empty, so they are not checked.
+FILE_KEYS = ("file", "url", "year")
+FILE_ROWS = 5
 FIRST_RETRY = timedelta(hours=5)  # then doubled each time, up to the source's own cadence
 
 
@@ -223,6 +228,36 @@ def refusal(
     return "empty" if empty else "shrank", detail
 
 
+def file_rows(src: Path) -> dict[str, dict[str, int]]:
+    """Rows per fact table of each part read from one named file, by the part's parameters."""
+    out: dict[str, dict[str, int]] = {}
+    plan_path = src / "_plan.json"
+    for i, params in enumerate(json.loads(plan_path.read_text()) if plan_path.exists() else []):
+        marker = src / "_parts" / f"{i:05d}.json"
+        if not any(k in params for k in FILE_KEYS) or not marker.exists():
+            continue
+        counts = json.loads(marker.read_text()).get("counts") or {}
+        facts = {t: n for t, n in counts.items() if t in FACT_TABLES and t != "data_issue" and n}
+        out[json.dumps(params, sort_keys=True)] = facts
+    return out
+
+
+def emptied(
+    source_id: str, rule: Rule, before: dict[str, dict[str, int]], after: dict[str, dict[str, int]]
+) -> tuple[str, str] | None:
+    """(reason, detail) when a file that gave FILE_ROWS rows or more in the last good build gave
+    none in this one: the publisher put a blank file in its place, or what came was not the file.
+    A file no longer in the plan is not judged here."""
+    if rule.mode == "append" or may_shrink(source_id):
+        return None
+    gone = [(p, max(n.values())) for p, n in sorted(before.items())
+            if n and max(n.values()) >= FILE_ROWS and p in after and not after[p]]  # fmt: skip
+    if not gone:
+        return None
+    more = f" and {len(gone) - 3} more" if len(gone) > 3 else ""
+    return "file emptied", "; ".join(f"{p}: {n:,} -> 0 rows" for p, n in gone[:3]) + more
+
+
 def may_blank(source_id: str, column: fill.Lost, config_dir: Path | None = None) -> bool:
     """refresh.yaml `may_blank`: "<source id>:<table>.<column>" patterns the owner accepts blank."""
     name = f"{source_id}:{column.table}.{column.column}"
@@ -315,6 +350,7 @@ def start(source_id: str, lake: Path, now: datetime, rule: Rule, tail: Tail | No
         write_whole(src / BEFORE, json.dumps({
             "at": last.isoformat() if last else None, "counts": counts,
             "filled": last_fill(src, counts, tail) if rule.mode != "append" else None,
+            "files": file_rows(src) if rule.mode != "append" else {},
         }, sort_keys=True))  # fmt: skip
     if rule.mode == "append":
         if not plan_path.exists():
@@ -406,11 +442,16 @@ def finish(source_id: str, lake: Path, now: datetime, rule: Rule) -> dict[str, A
         old_build = json.loads((src / BEFORE).read_text())
         before = old_build["counts"]
         no = refusal(source_id, rule, before, counts)
+        if no is None:
+            no = emptied(source_id, rule, old_build.get("files") or {}, file_rows(src))
         if no is None and filled is not None:
             no = blanked(source_id, old_build, filled)
         if no is not None:
             rec = record_failure(src, now, *no)
-            believed = (rule.mode == "listing" and no[0] == "empty" and rec["same"] >= EMPTY_TRIES
+            # An emptied file is believed only when a dated copy already holds what it said.
+            copied = any((src / SNAPSHOTS).glob("*/*.parquet"))
+            believed = (rule.mode == "listing" and rec["same"] >= EMPTY_TRIES
+                        and (no[0] == "empty" or (no[0] == "file emptied" and copied))
                         and now - datetime.fromisoformat(rec["since"]) >= EMPTY_FOR)  # fmt: skip
             if not believed:
                 return None

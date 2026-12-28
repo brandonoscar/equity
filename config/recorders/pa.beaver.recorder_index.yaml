@@ -48,6 +48,10 @@ first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.ut
 # A day is loaded once it is this many days old (names and related documents are indexed
 # after recording; a built day is not re-read).
 index_lag_days: 14
+# The document page prints a mortgage's amount and a deed's price as "Consideration" (read
+# 2026-12-24: every mortgage sampled from 2018 and 2025 had one).
+detail_doc_types: [MORTGAGE, DEED]
+detail_amount_fields: [Consideration]
 terms:
   url: https://beavercountypa-web.tylerhost.net/web/user/disclaimer
   summary: "Beaver County Recorder of Deeds Self-Service disclaimer (read in full 2026-12-15): 'This search site is provided as a service to our customers ... By using this service, in any form, the user agrees to indemnify and hold harmless the County and anyone involved in storing, retrieving, or displaying this information ... the index is similar to a library card catalogue'; no clause on automated access, robots, scraping, data mining or bulk download. Index search is free and works without logging in; no CAPTCHA on the disclaimer, search or result pages. robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."

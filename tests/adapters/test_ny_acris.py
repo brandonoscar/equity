@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import itertools
 import json
 from collections import Counter
 from datetime import UTC, date, datetime
@@ -16,12 +17,14 @@ from equity.adapters.http import Response
 from equity.adapters.ny.acris import (
     AcrisPersonalProperty,
     AcrisRealProperty,
+    amend_plan,
     bbl,
     load_config,
     month_ranges,
     parcel_uid_for,
     prefix_ranges,
 )
+from equity.adapters.ny.acris import main as acris_main
 from equity.adapters.rows import canonical_json
 
 FIX = Path(__file__).parents[1] / "fixtures" / "adapters"
@@ -70,12 +73,41 @@ def test_partition_ranges_cover_months_and_legacy_prefixes() -> None:
     months = list(month_ranges(date(2002, 12, 1), date(2003, 2, 9)))
     assert months == [("200212", "200301"), ("200301", "200302"), ("200302", "200303")]
     ft = list(prefix_ranges("FT_1"))
-    assert len(ft) == 100 and ft[0] == ("FT_100", "FT_101") and ft[-1] == ("FT_199", "FT_19:")
-    assert "FT_1990009008899" < "FT_19:" and "FT_2" > "FT_19:"  # ':' sorts after every digit
+    assert len(ft) == 100 and ft[0] == ("FT_100", "FT_101") and ft[-1] == ("FT_199", "FT_200")
+    assert ft[9] == ("FT_109", "FT_110")  # NYC Open Data sorts ':' before '9': no 'FT_10:'
+    assert all(a[1] == b[0] for a, b in itertools.pairwise(ft))  # no gap, no overlap
+    assert all(c.isdigit() for _, hi in ft for c in hi[3:])
+    assert "FT_1990009008899" < "FT_200" and "FT_1090008847009" < "FT_110"
+    with pytest.raises(ValueError, match="0-8"):
+        list(prefix_ranges("FT_9"))
     assert AcrisRealProperty.where({"lo": "201901", "hi": "201902"}) == (
         "document_id >= '201901' AND document_id < '201902'"
     )
     assert AcrisRealProperty.where({"ids": "a,b'"}) == "document_id in ('a','b''')"
+
+
+def test_amend_plan_appends_the_ranges_cut_with_a_colon_bound(tmp_path: Path) -> None:
+    """A stored plan keeps every partition and its number; each legacy range cut with a ':'
+    bound (read nothing) gets a corrected copy at the end, with its other params, once."""
+    codes = "MTGE|SAT"
+    plan = [{"lo": "201901", "hi": "201902", "codes": codes},
+            {"lo": "FT_108", "hi": "FT_109", "codes": codes},
+            {"lo": "FT_109", "hi": "FT_10:", "codes": codes},
+            {"lo": "FT_199", "hi": "FT_19:", "codes": codes},
+            {"lo": "BK_609", "hi": "BK_60:", "codes": codes}]  # fmt: skip
+    amended = amend_plan(plan)
+    assert amended[: len(plan)] == plan
+    assert amended[len(plan) :] == [{"lo": "FT_109", "hi": "FT_110", "codes": codes},
+                                    {"lo": "FT_199", "hi": "FT_200", "codes": codes},
+                                    {"lo": "BK_609", "hi": "BK_610", "codes": codes}]  # fmt: skip
+    assert amend_plan(amended) == amended
+    src = tmp_path / "ny.nyc.acris.real"
+    src.mkdir()
+    (src / "_plan.json").write_text(json.dumps(plan))
+    acris_main(["amend-plan", "--lake", str(tmp_path)])
+    assert json.loads((src / "_plan.json").read_text()) == plan  # a dry run writes nothing
+    acris_main(["amend-plan", "--lake", str(tmp_path), "--write"])
+    assert json.loads((src / "_plan.json").read_text()) == amended
 
 
 def test_real_property_fixture() -> None:
@@ -264,7 +296,26 @@ def test_fetch_limit_reads_related_rows_in_id_chunks(monkeypatch: pytest.MonkeyP
 def test_partitions_and_health() -> None:
     parts = list(AcrisRealProperty().partitions())
     assert parts[0] == {"lo": "200212", "hi": "200301"}
-    assert {"lo": "FT_100", "hi": "FT_101"} in parts and {"lo": "BK_899", "hi": "BK_89:"} in parts
+    assert {"lo": "FT_100", "hi": "FT_101"} in parts and {"lo": "BK_899", "hi": "BK_900"} in parts
     client = FakeSocrata({AcrisRealProperty.family.master: [_doc("2025010100001001")]})
     assert AcrisRealProperty(client).health().ok  # type: ignore[arg-type]
     assert not AcrisRealProperty(FakeSocrata({})).health().ok  # type: ignore[arg-type]
+
+
+def test_tax_lien_sale_is_a_tax_lien_with_its_holder_and_a_discharge_frees_one_lot() -> None:
+    t, d = "2019010100001010", "2021010100001011"
+    lots = [_lot(t, "3", "429", "65"), _lot(t, "3", "429", "66"), _lot(t, "3", "429", "67")]
+    p = [{"document_id": t, "party_type": "1", "name": "CITY OF NEW YORK"},
+         {"document_id": t, "party_type": "2", "name": "TESTOWNER LIEN TRUST"}]  # fmt: skip
+    rows = _rows(_fetched([_doc(t, doc_type="TLS", document_amt="0")], legals=lots, parties=p))
+    inst = next(r for k, r in rows if k == "instrument")
+    assert (inst["doc_type"], inst["doc_type_raw"]) == ("TAX_LIEN_STATE", "TLS")
+    names = {r["party_id"]: r["raw_name"] for k, r in rows if k == "party"}
+    roles = {names[r["party_id"]]: r["role"] for k, r in rows if k == "instrument_party"}
+    assert roles == {"CITY OF NEW YORK": "assignor", "TESTOWNER LIEN TRUST": "creditor"}
+    ref = [{"document_id": d, "reference_by_doc_id": t}]
+    dtl = _rows(_fetched([_doc(d, doc_type="DTL", document_amt="0")],
+                         legals=[_lot(d, "3", "429", "66")], references=ref))  # fmt: skip
+    assert next(r for k, r in dtl if k == "instrument")["doc_type"] == "PARTIAL_RELEASE"
+    r = next(r for k, r in dtl if k == "instrument_ref")
+    assert (r["ref_type"], r["scope_parcel_uid"]) == ("partial_release", "36047-6101003004290066")

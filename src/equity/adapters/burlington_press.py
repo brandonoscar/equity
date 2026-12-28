@@ -128,6 +128,9 @@ def parse_grid(page: str) -> tuple[str, list[dict[str, Any]]] | None:
         "page",
     } <= set(at):
         return None
+    # The parties the other way round would be read backwards.
+    if [h.lower() for h in head[1:3]] == ["indirect party", "direct party"]:
+        return None
     rows = []
     for tr in trs[2:]:
         cells = [_text(c) for c in _TD.findall(tr)]

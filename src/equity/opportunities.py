@@ -549,10 +549,87 @@ def _restricted() -> str:
     return f" AND coalesce(source_id, '') NOT IN {_lit(rs)}" if rs else ""
 
 
+SCOPE_MAX = 5_000  # more documents, cases or parties than this: read the whole tables
+
+
+def _scope(con: duckdb.DuckDBPyConnection, party: tuple[str, str] | None,
+           uids: list[str]) -> str:  # fmt: skip
+    """A WITH clause that puts, in place of the index's big tables, only their rows a rule can
+    need to tag one party (source_id, party_id) or these parcels: the documents on the parcels
+    and the party's own, its cases, everyone named on them, and the parcels' owners. The rules'
+    SQL then reads a few rows where it read (and hashed) every name in the country, and gives
+    the same records, since _tag keeps only those of the party or the parcels. Rows are copied
+    to TEMP tables by keyed lookups (search_index.by_key). Empty, so the rules read the whole
+    tables, for a party on too many records (SCOPE_MAX)."""
+    from equity.search_index import by_key
+
+    def col(table: str, want: str, key: str, values: Iterable[str]) -> set[str]:
+        vals = list(values)
+        if not vals:
+            return set()
+        sql = f"SELECT DISTINCT {want} FROM main.{table} WHERE {by_key(con, table, key, vals)}"  # noqa: S608
+        return {str(r[0]) for r in con.execute(sql).fetchall() if r[0] is not None}
+
+    me = {party[1]} if party else set()
+    firms = {p.removeprefix("business:") for p in me if p.startswith("business:")}
+    docs = col("instrument_parcels", "instrument_uid", "parcel_uid", uids)
+    docs |= col("instrument_parties", "instrument_uid", "party_id", me)
+    cases = col("case_parties", "case_uid", "party_id", me)
+    if len(docs) + len(cases) > SCOPE_MAX:
+        return ""
+    # who: named from `names`; mine: whose own absence from documents a rule asks about
+    mine = me | col("owners", "party_id", "parcel_uid", uids)
+    who = mine | col("instrument_parties", "party_id", "instrument_uid", docs)
+    who |= col("case_parties", "party_id", "case_uid", cases)
+    who |= col("owner_types", "party_id", "parcel_uid", uids)
+    for t in ("m_action_gate", "m_transfer_flags"):
+        if {"parcel_uid", "debtor_party_id"} <= _columns(con, t):
+            who |= col(t, "debtor_party_id", "parcel_uid", uids)
+    if len(who) > SCOPE_MAX:
+        return ""
+    keep: dict[str, list[tuple[str, set[str]]]] = {
+        "names": [("party_id", who)],
+        "owners": [("parcel_uid", set(uids)), ("party_id", mine)],
+        "owner_types": [("parcel_uid", set(uids)), ("party_id", me)],
+        "instruments": [("instrument_uid", docs)],
+        "instrument_parcels": [("instrument_uid", docs)],
+        "instrument_parties": [("instrument_uid", docs), ("party_id", mine)],
+        "instrument_refs": [("to_uid", docs)],
+        "cases": [("case_uid", cases)],
+        "case_parties": [("case_uid", cases), ("party_id", mine)],
+        "judgments": [("case_uid", cases)],
+        "docket_entries": [("case_uid", cases)],
+        "bankruptcies": [("case_uid", cases)],
+        "businesses": [("sos_id", firms)],
+        "business_addresses": [("sos_id", firms)],
+        "parcels": [("parcel_uid", set(uids))],
+        "parcel_values": [("parcel_uid", set(uids))],
+        "tax_delinquencies": [("parcel_uid", set(uids))],
+    }
+    for table, keys in keep.items():
+        rows = [f"SELECT * FROM main.{table} WHERE {by_key(con, table, *keys[0])}"]  # noqa: S608
+        for key, vals in keys[1:]:  # the rows the first key did not already give
+            had = f"({keys[0][0]} IN {_lit(keys[0][1])}) IS NOT TRUE"
+            rows.append(f"SELECT * FROM main.{table} "  # noqa: S608
+                        f"WHERE {by_key(con, table, key, vals)} AND {had}")  # fmt: skip
+        con.execute(f"CREATE OR REPLACE TEMP TABLE _scope_{table} AS {' UNION ALL '.join(rows)}")
+    at = {
+        str(r[0])
+        for r in con.execute("""
+        SELECT address_id FROM _scope_names UNION SELECT situs_address_id FROM _scope_parcels
+        UNION SELECT principal_address_id FROM _scope_business_addresses""").fetchall()
+        if r[0]
+    }
+    con.execute("CREATE OR REPLACE TEMP TABLE _scope_addresses AS SELECT * FROM main.addresses "  # noqa: S608
+                f"WHERE {by_key(con, 'addresses', 'address_id', at)}")  # fmt: skip
+    return "WITH " + ", ".join(f"{t} AS (SELECT * FROM _scope_{t})"  # noqa: S608
+                               for t in (*keep, "addresses")) + " "  # fmt: skip
+
+
 def _run(con: duckdb.DuckDBPyConnection, sql: str, where: str, params: list[Any],
-         limit: int) -> list[dict[str, Any]]:  # fmt: skip
+         limit: int, scope: str = "") -> list[dict[str, Any]]:  # fmt: skip
     q = (
-        f"SELECT DISTINCT * FROM ({sql}) q WHERE TRUE{_restricted()}{where} "  # noqa: S608
+        f"{scope}SELECT DISTINCT * FROM ({sql}) q WHERE TRUE{_restricted()}{where} "  # noqa: S608
         "ORDER BY on_date DESC NULLS LAST, source_id NULLS LAST, party_id NULLS LAST, "
         "instrument_uid NULLS LAST, case_uid NULLS LAST, parcel_uid NULLS LAST, detail "
         f"LIMIT {int(limit)}"
@@ -629,7 +706,7 @@ def _absent(sel: Selector) -> str:
 
 def _tag(
     con: duckdb.DuckDBPyConnection, where: str, params: list[Any], cfg: Config | None,
-    as_of: date | None,
+    as_of: date | None, scope: str = "",
 ) -> list[dict[str, Any]]:  # fmt: skip
     cfg = cfg or load()
     ctx = _prepare(con, cfg, as_of)
@@ -642,7 +719,7 @@ def _tag(
             sql = build_sql(sel, ctx)
             if sql is None:
                 continue
-            recs = _run(con, sql, where, params, PER_ENTITY)
+            recs = _run(con, sql, where, params, PER_ENTITY, scope)
             if recs:
                 rules.append({"rule": sel.rule, "kind": sel.kind, "records": recs})
         if rules:
@@ -665,7 +742,7 @@ def entity_categories(
     params: list[Any] = [party_id, source_id]
     if owned:
         where += f" OR parcel_uid IN {_lit(owned)}"
-    return _tag(con, where + ")", params, cfg, as_of)
+    return _tag(con, where + ")", params, cfg, as_of, _scope(con, (source_id, party_id), owned))
 
 
 def parcel_categories(
@@ -676,7 +753,7 @@ def parcel_categories(
     uids = sorted({u for u in parcel_uids if u})
     if not uids:
         return []
-    return _tag(con, f" AND parcel_uid IN {_lit(uids)}", [], cfg, as_of)
+    return _tag(con, f" AND parcel_uid IN {_lit(uids)}", [], cfg, as_of, _scope(con, None, uids))
 
 
 def print_rows(out: Mapping[str, Any]) -> None:
