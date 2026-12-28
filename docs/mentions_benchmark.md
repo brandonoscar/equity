@@ -135,6 +135,123 @@ Added North Carolina (Avery recorder) to the existing Ohio build by staging only
 - an NC lookup returned its row from a single 0.16 MB block in 4 ms, with the record carrying
   its `nc.avery.recorder_index` source — states coexist and route correctly with no code change.
 
+## Piece 21: a whole state, and what the country would cost
+
+Piece 3 above was a ten-source slice. Piece 21 (`docs/next_five.md` §21) adds a `party` column
+to every party-derived row (`source_id:party_id`, see `docs/mentions.md`), builds a whole state
+locally, checks the answers against the raw source files, and projects the size and cost of
+Florida, New York and the whole country — all read straight from storage, so a search never needs
+the 34 GB search-index download.
+
+### Ohio, built for real
+
+The non-recorder Ohio set — **101 sources** (27 judgment, 70 county parcel/owner, 4 other) — was
+pulled into `data/lake` (**3.672 GB**, 277,264 Parquet files, under the 5 GB cap) and built. The
+193 recorder/deed sources and the 2.3 GB statewide-parcels file were left out to stay under the
+cap; the judgment and owner sources — the ones a recovery lead starts from — were built first.
+
+Build: **28,597,660 mention rows** from 98 sources that carry rows, in **~6 minutes**, inside a
+6 GB memory limit; the table is **2.872 GB** on disk (three sorted orders, 256 groups, 768
+`_map.json`, 3,659 blocks).
+
+| kind | rows |
+|---|---|
+| parcel | 11,149,338 |
+| address | 10,164,786 |
+| name | 5,121,154 |
+| business | 1,814,100 |
+| case | 348,282 |
+
+(No `document` rows: recorder/instrument sources were out of this set.)
+
+### Making the per-source extract scale
+
+The slice built in 17 s; a real county did not, until two fixes (both in `equity.mentions`,
+output unchanged):
+
+- Each lake table is ~1,800 tiny Parquet files, and the parts read some tables several times
+  (party three ways, court_case and case_party twice). As **views** they re-scanned every file
+  on each reference and held a read buffer per file, running temp space to **26 GB** and
+  OOM-killing the build. Reading each table once into a small temp table fixed it: a county that
+  would not stage in 26 GB now stages in **~3 s with no spill**.
+- An `address_id` is a content hash, but a source repeats it (one county: 17k address rows for
+  8k ids, one id on 268 rows), so a mailing-address join fanned one address into hundreds of
+  identical rows the final `DISTINCT` collapsed anyway. Deduping the address table to one row per
+  id removes the blow-up.
+
+### 200 lookups vs the raw source files
+
+200 point lookups (40 each of name, business, parcel, case, address), each checked two ways:
+
+- **reader:** the from-storage reader returned the sampled row — **200 / 200**.
+- **raw lake:** the same `(value, record, party, source)` fact was found by independent SQL
+  against the raw lake tables (party + the right link table, parcel/instrument_parcel,
+  court_case, address+situs/mailing) — **200 / 200**, 40/40 in every kind.
+
+So an answer from storage matches what is actually recorded in the source files. A lookup reads
+the group map and one or two blocks: **median ~1.0 MB, mean ~1.2 MB per lookup** on this
+state-sized build. After ~30,000 lookups you have moved as many bytes as one 34 GB index pull —
+and most sessions do far fewer.
+
+### Answer from storage, and say what is covered
+
+`equity.remote_lookup --answer` answers a name / business / address / parcel / case / document
+straight from storage and returns the matches with a coverage block drawn from the build
+manifest — the states and sources in the build and the span of dates they carry — so a zero-row
+answer reads as *not collected here*, never as *proven absent*:
+
+```bash
+uv run python -m equity.remote_lookup --out data/mentions --build oh --answer --parcel "<id>"
+uv run python -m equity.remote_lookup --out data/mentions --build oh --answer --value "A NAME" --kind name
+```
+
+The note on every answer, e.g.: *"This build covers 98 sources in states oh; data dated
+1925-06-27..2031-07-27. A value outside these sources is NOT in this build: 'no match' here means
+'not collected here', not 'does not exist'."* (Out-of-range county dates like year 0205 or 9926
+are excluded from the span so "how old the data is" stays meaningful.)
+
+### Size, download and monthly cost: OH, FL, NY, the country
+
+Downloads and rows are metadata only (`_counts.json` + a directory listing of the tables
+`equity.mentions` reads); no bulk data moved. Mentions rows and stored size are projected from
+the Ohio build's measured ratios: **1.03 mention rows per lake row**, **~100 bytes per stored
+mention row**. "Download" is the one-time pull to build the table (measured for OH/FL/NY,
+estimated for the country from ~103 bytes per lake row).
+
+| region | sources | lake rows (the build reads) | download | mention rows (est.) | stored (est.) | storage / mo (est.) |
+|---|---|---|---|---|---|---|
+| Ohio (full, incl. recorder) | 296 | 135.0M | 15.5 GB | 138.8M | 13.9 GB | $0.29 |
+| Florida | 77 | 235.9M | 23.6 GB | 242.4M | 24.3 GB | $0.51 |
+| New York | 111 | 359.0M | 36.0 GB | 369.0M | 37.1 GB | $0.78 |
+| Whole country* | 3,718 | 2,192.8M | ~225 GB | ~2,254M | ~226 GB | ~$4.75 |
+
+\* Country is a floor: 3,564 of 3,718 sources had a `_counts.json` to read (95.8%), so the real
+totals are a little higher. Download is estimated, not measured.
+
+Storage cost uses Supabase's Pro overage rate of **$0.021 / GB-month**; the Pro plan ($25/mo)
+includes 100 GB of storage and 250 GB of egress. Ohio, Florida and New York each — and all three
+together (~75 GB) — fit inside the included 100 GB, so their **marginal** storage cost is **$0**;
+the dollar column is the raw rate for comparison. The whole country (~226 GB) is ~126 GB over the
+quota, about **$2.65/mo** on top of the $25 base. (Rates move — check the live
+[pricing page](https://supabase.com/pricing) before relying on them.)
+
+The one-time build download is egress from the bucket; ~225 GB for the country is within a
+month's included 250 GB egress. What this design buys is the ongoing read: a search answers from
+~1 MB of blocks instead of pulling the whole index, so a machine that only answers questions
+never downloads the 34 GB.
+
+### Reproduce
+
+```bash
+# build one state (pass its source ids; keep the download under the cap)
+uv run python -m equity.mentions build --lake data/lake --out data/mentions --build-id oh --sources <ids...>
+# answer from the local build, with coverage
+uv run python -m equity.remote_lookup --out data/mentions --build oh --answer --parcel "<id>"
+```
+
+Nothing here was uploaded: this is a local build and a local read. Uploading the Ohio table to
+the bucket, and the per-state/national builds, each await a separate go-ahead.
+
 ## Open question for the owner
 
 The table keys **every** value (names, businesses, addresses, parcels, documents, cases), not
