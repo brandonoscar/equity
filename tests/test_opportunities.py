@@ -448,3 +448,61 @@ def test_scoped_tables_give_the_same_tags(
         assert opportunities._scope(idx, None, ["39001-P1"]) == ""
     monkeypatch.setattr(opportunities, "_scope", lambda *_a: "")
     assert tags() == scoped
+
+
+def _whole(
+    con: duckdb.DuckDBPyConnection, category: str, state: str | None, name: str | None, limit: int
+) -> list[tuple[str, dict[str, Any]]]:
+    """category_rows the plain way: each rule's whole SELECT, then the first rows."""
+    ctx = opportunities._prepare(con, load(), date(2026, 12, 1))
+    where, params = "", []
+    if state:
+        where, params = where + " AND state = ?", [*params, state]
+    if name:
+        where, params = where + " AND name_key = name_key(?)", [*params, name]
+    out = []
+    for sel in load().category(category).selectors:
+        sql = opportunities.build_sql(sel, ctx)
+        if sql is not None:
+            out += [(sel.rule, r) for r in opportunities._run(con, sql, where, params, limit)]
+    return out
+
+
+@pytest.mark.parametrize("pages", [(1, 2), (2, 40), (500, 5000)])
+def test_reading_the_newest_records_first_gives_the_whole_tables_answer(
+    idx: duckdb.DuckDBPyConnection, monkeypatch: pytest.MonkeyPatch, pages: tuple[int, int]
+) -> None:
+    """Liens and cases by the hundred: shared dates, undated ones, two parcels and two debtors on
+    one, a national source whose state is the debtor's address. Every page size, state, name and
+    limit gives what reading everything gives."""
+    monkeypatch.setattr(opportunities, "PAGES", pages)
+    for src, kind in ((REC, "MECHANICS_LIEN"), (FED, "JUDGMENT_LIEN")):
+        idx.execute(f"""
+            INSERT INTO instruments (source_id, instrument_uid, doc_type, recorded_on, amount)
+            SELECT '{src}', 'z' || i, '{kind}', CASE WHEN i % 11 = 0 THEN NULL
+                   ELSE DATE '2020-01-01' + (i // 4)::INTEGER END, i FROM range(200) t(i)""")
+        idx.execute(f"""
+            INSERT INTO names SELECT '{src}', 'z' || i, 'TESTOWNER Z' || (i % 9), 'person', NULL,
+                   name_key('TESTOWNER Z' || (i % 9)), NULL, CASE WHEN i % 3 = 0 THEN 'a2'
+                   ELSE 'a1' END, NULL FROM range(200) t(i)""")
+        idx.execute(f"""
+            INSERT INTO instrument_parties SELECT '{src}', 'z' || i, 'z' || (i + k) % 200, 'debtor'
+            FROM range(200) t(i), range(2) u(k) WHERE i % 7 <> 0""")
+        idx.execute(f"""
+            INSERT INTO instrument_parcels (source_id, instrument_uid, parcel_uid) SELECT
+                   '{src}', 'z' || i, '39001-P' || (i % 3 + k)
+            FROM range(200) t(i), range(2) u(k) WHERE i % 5 <> 0""")
+    idx.execute("INSERT INTO cases (source_id, case_uid, case_number, filed_on) SELECT "
+                f"'{COURT}', 'c' || i, 'C' || i, DATE '2021-01-01' + (i // 3)::INTEGER "
+                "FROM range(90) t(i)")  # fmt: skip
+    idx.execute("INSERT INTO judgments (source_id, case_uid, entered_on, principal, judgment_type) "
+                f"SELECT '{COURT}', 'c' || i, DATE '2025-01-01' - (i // 2)::INTEGER, i, 'default' "
+                "FROM range(0, 90, 2) t(i)")  # fmt: skip
+    for cat in ("money_judgments", "mechanics_liens", "tax_liens", "charged_off_business_loans",
+                "dormant_mortgages", "bankruptcy_claims", "inherited_property"):  # fmt: skip
+        for state, name in ((None, None), ("OH", None), ("PA", None), ("FL", None),
+                            (None, "Testowner Z4"), ("OH", "Testowner Z4")):  # fmt: skip
+            for limit in (1, 7, 60):
+                got = category_rows(idx, cat, state, name, limit, as_of=date(2026, 12, 1))["rows"]
+                want = [{"rule": k, **r} for k, r in _whole(idx, cat, state, name, limit)]
+                assert got == want, (cat, state, name, limit)
