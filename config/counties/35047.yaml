@@ -1,0 +1,33 @@
+source_id: nm.san_miguel.parcels
+state: NM
+# San Miguel County (NM) Assessor parcel map: hosted feature layer 'San Miguel County parcel data
+# 06/09/2023' (layer 217 of San_Miguel_Assessor_parcel_Map_June_06_09_2023_WFL1, in the county's
+# ArcGIS Online org). 29,612 rows on 2026-12-28, Owner1 and MailAddres filled on every row;
+# TaxYear 2022 on nearly every row (2024 at most); data last edited 2023-06-09, so owners are as
+# of that date. The stored build of 2026-12-23 holds 25,186 parcels and 24,847 owners.
+# Written again on 2026-12-28 from the live layer and the stored build's source row: the config
+# that build used was never pushed. UPC_APN ('1-078-065-464-264') is the parcel id; the lowest
+# FID wins where it repeats.
+layer_url: https://services5.arcgis.com/kpHNTxyC2khk5uUM/arcgis/rest/services/San_Miguel_Assessor_parcel_Map_June_06_09_2023_WFL1/FeatureServer/217
+order_by: FID
+page_size: 2000          # maxRecordCount 2000
+min_interval_s: 10.0
+county: {constant: "047"}
+filter: "Owner1 IS NOT NULL AND Owner1 <> ''"
+fields:
+  parcel_id: UPC_APN
+  owner1: Owner1
+  # MailAddres is the owner's mailing street line, then '|', then a second line (a unit or box)
+  # on about 2% of rows. The layer has no mailing city, state or ZIP field.
+  mail_line1: {part_of: MailAddres, pattern: '^\s*([^|]*?)\s*(?:\||$)'}
+  mail_line2: {part_of: MailAddres, pattern: '\|\s*(\S.*?)\s*$'}
+  situs_line1: SitusAddre  # blank on about 45% of rows; no site city or ZIP
+  assessed_value: AssessedVa
+  tax_year: TaxYear
+value_basis: "AssessedVa = the Assessor's assessed value; New Mexico taxes one third of full value and the layer does not say which of the two this is, so it is stored as assessed and never as market. TaxYear = the roll year (2022 on nearly every row). LegalDescr, Subdivisio, Section/Township/Range, zoning and LandArea are not mapped."
+terms:
+  url: https://services5.arcgis.com/kpHNTxyC2khk5uUM/arcgis/rest/services/San_Miguel_Assessor_parcel_Map_June_06_09_2023_WFL1/FeatureServer/217
+  summary: "San Miguel County, NM ArcGIS Online organization, public hosted feature service 'San Miguel Assessor parcel Map June 06_09_2023'; no login, token or fee, no licenseInfo or accessInformation (read 2026-12-23), so no use restriction was found. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
