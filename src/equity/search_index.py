@@ -61,6 +61,7 @@ import yaml
 from equity import bankruptcy_facts, chain_of_title, docket_events, parcel_context
 from equity.matching.resolve import DEBT_KINDS, STOP
 from equity.matching.review import WORDS
+from equity.mortgage_search import county_sql
 
 DEFAULT_DB = Path("data/search_index.duckdb")
 STORAGE_VERSION = "v1.5.0"
@@ -495,15 +496,15 @@ FROM debt d JOIN dnames n USING (name_key, state) JOIN own o USING (name_key, st
 LEFT JOIN mm USING (name_key, state);
 -- Net equity per parcel where recorder data exists: the latest value minus mortgages and
 -- deeds of trust recorded against the parcel that no recorded release points at. Only
--- counties with recorded mortgages or releases in the index get a row: elsewhere senior
--- debt is unknown, not zero. Delinquent property tax is its own column
+-- counties where a recorded mortgage is tied to a parcel get a row: elsewhere senior debt is
+-- unknown, not zero. mortgage_search says how well the county was searched (the rule is in
+-- equity.mortgage_search): `partly_searched` leaves equity_est NULL, and equity_partial_est
+-- holds the value less the mortgages that were found. Delinquent property tax is its own column
 -- (tax_delinquency_listings: the parcel's listings in tax_delinquencies), never netted: the
 -- listings print no amount.
 CREATE OR REPLACE VIEW v_parcel_equity AS
 WITH covered AS (
-    SELECT DISTINCT left(x.parcel_uid, 5) AS fips
-    FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
-    WHERE i.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST', 'RELEASE')
+    FROM v_mortgage_search
 ), mort AS (
     SELECT x.parcel_uid, i.source_id, i.instrument_uid, i.amount, i.recorded_on
     FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
@@ -534,10 +535,13 @@ WITH covered AS (
 SELECT v.parcel_uid, v.value, v.tax_year, coalesce(s.mortgages, 0) AS mortgages,
        coalesce(s.open_mortgages, 0) AS open_mortgages, coalesce(s.open_principal, 0)
          AS open_principal, s.oldest_open_on,
-       CASE WHEN coalesce(s.open_without_amount, 0) = 0
+       CASE WHEN coalesce(s.open_without_amount, 0) = 0 AND c.status = 'searched'
             THEN v.value - coalesce(s.open_principal, 0) END AS equity_est,
        coalesce(s.open_without_amount, 0) > 0 AS principal_unknown,
-       coalesce(t.listings, 0) AS tax_delinquency_listings
+       coalesce(t.listings, 0) AS tax_delinquency_listings,
+       c.status AS mortgage_search,
+       CASE WHEN coalesce(s.open_without_amount, 0) = 0 AND c.status = 'partly_searched'
+            THEN v.value - coalesce(s.open_principal, 0) END AS equity_partial_est
 FROM val v JOIN covered c ON c.fips = left(v.parcel_uid, 5)
 LEFT JOIN mstat s USING (parcel_uid) LEFT JOIN dtax t USING (parcel_uid);
 -- Facts per parcel that anyone applying the written definition to the index gets
@@ -592,6 +596,12 @@ LEFT JOIN deeds d USING (parcel_uid);
 """
 # Every value of a parcel by basis, source and year (VALUE_HISTORY_PARTS; docs/definitions.md
 # "Value history"). Filter on parcel_uid.
+VIEWS = (
+    "CREATE OR REPLACE VIEW v_mortgage_search AS "
+    + county_sql("instruments", "instrument_parcels", "source_id, instrument_uid")
+    + ";\n"
+    + VIEWS
+)
 VIEWS += f"CREATE OR REPLACE VIEW v_value_history AS {value_history_sql()};\n"
 
 # Catalog table -> (lake table, {catalog column: SQL over the lake row}, current): current=True
