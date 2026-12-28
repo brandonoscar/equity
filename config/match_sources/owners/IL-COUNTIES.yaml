@@ -1,0 +1,14 @@
+# Stored owner lists no run read before (docs/owner_lists.md): owners, share with a mailing
+# address, and the date the source was last read.
+sources:
+  - il.sangamon.parcels  # 148,823 owners, mailing 100%, read 2026-12-24
+  - il.rock_island.parcels  # 65,708 owners, mailing 81%, read 2026-12-14
+  - il.dekalb.parcels  # 43,129 owners, mailing 93%, read 2026-12-14
+  - il.jackson.parcels  # 33,815 owners, mailing 100%, read 2026-12-14
+  - il.iroquois.parcels  # 27,645 owners, mailing 0%, read 2026-12-15
+  - il.woodford.parcels  # 25,567 owners, mailing 85%, read 2026-12-14
+  - il.shelby.parcels  # 21,097 owners, mailing 0%, read 2026-12-15
+  - il.wayne.parcels  # 19,839 owners, mailing 100%, read 2026-12-15
+  - il.jasper.parcels  # 19,049 owners, mailing 0%, read 2026-12-15
+  - il.lawrence.parcels  # 14,617 owners, mailing 0%, read 2026-12-15
+  - il.ford.parcels  # 10,439 owners, mailing 0%, read 2026-12-15

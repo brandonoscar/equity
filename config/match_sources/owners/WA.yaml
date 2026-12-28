@@ -1,0 +1,10 @@
+# Stored owner lists no run read before (docs/owner_lists.md): owners, share with a mailing
+# address, and the date the source was last read.
+sources:
+  - wa.skagit.parcels  # 73,493 owners, mailing 92%, read 2026-12-14
+  - wa.cowlitz.parcels  # 57,822 owners, mailing 99%, read 2026-12-14
+  - wa.clallam.parcels  # 49,774 owners, mailing 100%, read 2026-12-14
+  - wa.jefferson.parcels  # 32,083 owners, mailing 0%, read 2026-12-14
+  - wa.yakima.parcels  # 19,196 owners, mailing 100%, read 2026-12-14
+  - wa.asotin.parcels  # 13,571 owners, mailing 98%, read 2026-12-14
+  - wa.columbia.parcels  # 5,034 owners, mailing 0%, read 2026-12-14
