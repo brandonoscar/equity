@@ -19,6 +19,7 @@ license:
   issued_on: Business_Start_Date
   address: {street: [Location_Street_Number, Location_Direction, Location_Street_Name, Location_Street_Type, Location_Unit], city: Location_City, state: Location_State, zip: Location_Zip_code}
   mailing: {street: [Mail_Street_Number, Mail_Street_Direction, Mail_Street_name, Mail_Street_Type, Mail_Unit], city: Mail_City, state: Mail_State, zip: Mail_Zip_code}
+join_titles: true
 holders:
   - {role: member, title: PRINCIPAL OWNER, with_type: false, parts: {first: Principal_Owner_First_name, last: Principal_Owner_Last_Name}, address: {street: [Mail_Street_Number, Mail_Street_Direction, Mail_Street_name, Mail_Street_Type, Mail_Unit], city: Mail_City, state: Mail_State, zip: Mail_Zip_code}}
 pii_fields: [Business_Name, Location_Street_Name, Mail_Street_name, Principal_Owner_First_name, Principal_Owner_Last_Name]

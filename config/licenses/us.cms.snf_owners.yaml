@@ -18,6 +18,7 @@ checked_on: 2026-12-27
 license:
   name: ORGANIZATION NAME
   type_value: "Medicare: Skilled Nursing Facility"
+join_titles: true
 holders:
   - &who
     role: member

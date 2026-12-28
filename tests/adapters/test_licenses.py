@@ -844,3 +844,22 @@ def test_a_line_printed_before_the_header_is_skipped(tmp_path: Path) -> None:
     assert rows == [{"num": "1", "dba": "TEST ONE", "holder": "TESTOWNER, ANN"}]
     with pytest.raises(LicenseConfigError, match="skip_lines"):
         _adapter(tmp_path, **{**over, "chunk_bytes": 100})
+
+
+def test_a_person_with_two_offices_keeps_both_titles_when_asked(tmp_path: Path) -> None:
+    rows = [{"num": "1", "dba": "TEST ONE", "holder": "TESTOWNER, ANN", "office": o}
+            for o in ("PRESIDENT", "SECRETARY", "PRESIDENT")]  # fmt: skip
+    over: dict[str, Any] = {
+        "license": {"name": "dba"},
+        "holders": [
+            {"role": "officer", "title_field": "office", "name": "holder", "with_type": False}
+        ],
+    }
+    f = Fetched("zz.test.licenses", "x", AT, 200, canonical_json({"rows": rows}), "")
+
+    def titles(**more: Any) -> list[str]:
+        got = _adapter(tmp_path, **over, **more)().normalize(f)
+        return [r.row["title"] for r in got if r.table == "business_role"]
+
+    assert titles() == ["PRESIDENT"]  # lists stored before stay as they were
+    assert titles(join_titles=True) == ["PRESIDENT; SECRETARY"]

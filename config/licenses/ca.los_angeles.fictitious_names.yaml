@@ -20,6 +20,7 @@ license:
   status: FilingType
   issued_on: FiledTS
   address: {street: [BusinessAddress, BusinessAddressAdditional], city: BusinessCity, state: BusinessState, zip: BusinessZipCode}
+join_titles: true
 holders:
   - {role: member, title: REGISTERED OWNER, name: RegisteredOwnerName}
 pii_fields: [BusinessName, BusinessAddress, BusinessAddressAdditional, RegisteredOwnerName]

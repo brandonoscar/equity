@@ -12,6 +12,7 @@ roles_for: or.sos.business
 terms_url: https://data.oregon.gov/d/8kyv-b2kw
 terms_summary: "Oregon Open Data, Secretary of State Corporation Division; no licence text on the dataset."
 checked_on: 2026-12-27
+join_titles: true
 holders:
   - &who
     role: officer

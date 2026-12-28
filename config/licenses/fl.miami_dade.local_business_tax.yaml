@@ -19,6 +19,7 @@ license:
   issued_on: BUSSDATE
   address: {street: [BUSADDR, BUSADDR2], city: BUSCITY, state: BUSSTATE, zip: ZIPCODE}
   mailing: {street: [MAILADDR, MAILADDR2], city: MAILCITY, state: MAILSTATE, zip: MAILZIP}
+join_titles: true
 holders:
   - role: other
     title: OWNER

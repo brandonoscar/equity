@@ -20,6 +20,7 @@ license:
   issued_on: Begin_Date
   address: {street: Business_Address, city: Business_City, state: Business_State, zip: Business_ZipCode}
   mailing: {street: Mailing_Address, city: Mailing_City, state: Mailing_State, zip: Mailing_Zip_Code}
+join_titles: true
 holders:
   - {role: member, title: OWNER, name: Owner_Name, last_first: true, address: {street: Mailing_Address, city: Mailing_City, state: Mailing_State, zip: Mailing_Zip_Code}}
 pii_fields: [Owner_Name, Trade_Name, Business_Address, Mailing_Address]

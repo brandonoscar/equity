@@ -19,6 +19,7 @@ license:
   status: CASESTATUS
   issued_on: OPENDATE
   address: {line: ADDRESS}
+join_titles: true
 holders:
   - role: other
     title: OWNER AS PRINTED

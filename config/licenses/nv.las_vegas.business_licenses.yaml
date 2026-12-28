@@ -21,6 +21,7 @@ license:
   type: Type_of_Business
   status: Status
   address: {street: Address, zip: Zip_Code}
+join_titles: true
 holders:
   - role: other
     title: OWNER AS PRINTED

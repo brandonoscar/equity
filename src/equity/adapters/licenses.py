@@ -74,6 +74,9 @@ Some lists print several facts in one name cell. A holder may name:
            it is in `words`; anything else stays part of the name, as printed. Several titles
            in a row all come off; the first one gives the role.
 
+`join_titles: true` keeps every title of a person who holds several under one role from the same
+day ("PRESIDENT; SECRETARY"); without it only the first is stored.
+
 `roles_for: <source_id>` makes a file of the people on another license source's records
 (CSLB's personnel file names the officers and qualifiers of the License Master's licenses):
 no business row and no license address is written, and every role points at that source's
@@ -557,6 +560,7 @@ class LicenseConfig:
     chunk_rows: int = 20_000
     keyless_max: int = 0
     skip_lines: int = 0
+    join_titles: bool = False
     derived: Mapping[str, Derived] = field(default_factory=dict)
     cost_model: str = "free"
     use_restrictions: tuple[str, ...] = ()
@@ -582,7 +586,7 @@ _TOP = {"source_id", "state", "jurisdiction", "portal", "dataset", "key", "key_i
         "holders", "related", "pii_fields", "fetch", "urls", "columns", "delimiter",
         "encoding", "chunk_bytes", "zip_member", "overflow", "derived", "cost_model",
         "use_restrictions", "robots_checked_on", "complete_rows", "roles_for",
-        "chunk_rows", "keyless_max", "skip_lines"}  # fmt: skip
+        "chunk_rows", "keyless_max", "skip_lines", "join_titles"}  # fmt: skip
 FETCHES = {"socrata": "api", "csv": "bulk", "arcgis": "arcgis"}  # fetch -> access_method
 COST_MODELS = frozenset({"free", "fee", "paid"})
 _LICENSE = {"name", "number", "type", "type_value", "status", "status_value", "issued_on",
@@ -662,7 +666,7 @@ def load_license(path: Path) -> LicenseConfig:
         overflow_sep=str(overflow.get("sep", " ")) if overflow else " ",
         complete_rows=bool(d.get("complete_rows", False)),
         chunk_rows=int(d.get("chunk_rows", 20_000)), keyless_max=int(d.get("keyless_max", 0)),
-        skip_lines=int(d.get("skip_lines", 0)),
+        skip_lines=int(d.get("skip_lines", 0)), join_titles=bool(d.get("join_titles", False)),
         derived={str(k): Derived.parse(path.name, str(k), v)
                  for k, v in (d.get("derived") or {}).items()},
         cost_model=str(d.get("cost_model", "free")),
@@ -1112,9 +1116,20 @@ class LicenseAdapter(Adapter):
             return (h[0], h[2], h[1] or "", canonical_json(h[4]), h[5] or date.min,
                     h[6] or date.min, canonical_json(h[3]))  # fmt: skip
 
-        for role, title, who, addr, parts, start, end in sorted(holders, key=order):
-            party_id = stable_id(c.source_id, record_key, role, clean(who))
-            role_from = start if start is not None and start <= observed else valid_from
+        def role_key(h: Holder) -> tuple[str, str, date]:
+            start = h[5] if h[5] is not None and h[5] <= observed else valid_from
+            return stable_id(c.source_id, record_key, h[0], clean(h[2])), h[0], start
+
+        ordered = sorted(holders, key=order)
+        titles: dict[tuple[str, str, date], list[str]] = defaultdict(list)
+        for h in ordered:
+            if h[1] and h[1] not in titles[role_key(h)]:
+                titles[role_key(h)].append(h[1])
+        for h in ordered:
+            role, title, who, addr, parts, _, end = h
+            party_id, _, role_from = role_key(h)
+            if c.join_titles:
+                title = "; ".join(titles[role_key(h)]) or None
             role_to = end if end is not None and end >= role_from else None
             if (party_id, role, role_from) in seen:
                 continue

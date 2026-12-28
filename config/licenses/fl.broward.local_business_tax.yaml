@@ -23,6 +23,7 @@ license:
   latest_by: Year
   address: {street: [Business_Address_Line_1, Business_Address_Line_2], city: Business_City, state: Business_State, zip: Business_Zip}
   mailing: {street: [Mailing_Address_Line_1, Mailing_Address_Line_2], city: Mailing_Address_City, state: Mailing_Address_State, zip: Mailing_Address_ZIP}
+join_titles: true
 holders:
   - {role: other, title: OWNER, name: Owner_Name, address: {street: [Mailing_Address_Line_1, Mailing_Address_Line_2], city: Mailing_Address_City, state: Mailing_Address_State, zip: Mailing_Address_ZIP}}
 pii_fields: [Business_Name, DBA_Name, Owner_Name, Business_Address_Line_1, Business_Address_Line_2, Mailing_Address_Line_1, Mailing_Address_Line_2]

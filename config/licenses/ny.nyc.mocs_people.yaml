@@ -15,6 +15,7 @@ checked_on: 2026-12-27
 license:
   name: organization_name
   type_value: Doing business with New York City
+join_titles: true
 holders:
   - &who
     role: member

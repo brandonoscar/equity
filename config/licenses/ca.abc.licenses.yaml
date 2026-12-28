@@ -21,6 +21,7 @@ license:
   expires_on: Expir Date
   address: {street: [Prem Addr 1, Prem Addr 2], city: Prem City, state: Prem State, zip: Prem Zip}
   mailing: {street: [Mail Addr 1, Mail Addr 2], city: Mail City, state: Mail State, zip: Mail Zip}
+join_titles: true
 holders:
   - {role: other, title: LICENSEE, name: Primary Name, last_first: true, address: {street: [Mail Addr 1, Mail Addr 2], city: Mail City, state: Mail State, zip: Mail Zip}}
 pii_fields: [Primary Name, DBA Name, Prem Addr 1, Prem Addr 2, Mail Addr 1, Mail Addr 2]

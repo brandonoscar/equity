@@ -17,6 +17,7 @@ license:
   status: LICSTATUS
   issued_on: ISSDTTM
   address: {line: SITELOCATION, zip: ZIP}
+join_titles: true
 holders:
   - {role: other, title_field: COMPANYTYPE, title: LICENSEE, name: FULLNAME}
 pii_fields: [DBANAME, FULLNAME, SITELOCATION]
