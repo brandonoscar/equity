@@ -1,0 +1,31 @@
+# New York City "Doing Business Search - People" (data.cityofnewyork.us 2sps-j9st, Mayor's Office of
+# Contract Services, monthly): 64,499 people of 10,100 organizations that do business with the
+# City, on 2026-12-27. No addresses. The codes are stored as printed; the city publishes no key on
+# the dataset, so only the plain ones (OWN, CEO, CFO, COO, MGR) get a role of their own.
+source_id: ny.nyc.mocs_people
+state: NY
+jurisdiction: "36061"
+portal: https://data.cityofnewyork.us
+dataset: 2sps-j9st
+key: organization_name
+id_prefix: "NYC-DBS:"
+terms_url: https://data.cityofnewyork.us/d/2sps-j9st
+terms_summary: "NYC Open Data, public dataset of the Mayor's Office of Contract Services; no licence text on the dataset."
+checked_on: 2026-12-27
+license:
+  name: organization_name
+  type_value: Doing business with New York City
+join_titles: true
+holders:
+  - &who
+    role: member
+    title_field: relationship_type_code
+    with_type: false
+    parts: {first: person_name_first, middle: person_name_middle, last: person_name_last, suffix: person_name_suffix}
+    valid_from: doing_business_start_date
+    valid_to: doing_business_end_date
+    when: {relationship_type_code: OWN}
+  - {<<: *who, role: officer, when: {relationship_type_code: [CEO, CFO, COO]}}
+  - {<<: *who, role: manager, when: {relationship_type_code: MGR}}
+  - {<<: *who, role: other, when: {}, unless: {relationship_type_code: [OWN, CEO, CFO, COO, MGR]}}
+pii_fields: [organization_name, person_name_first, person_name_middle, person_name_last, mocs_peopleid]
