@@ -25,6 +25,7 @@ import sys
 import time
 import traceback
 import urllib.parse
+import uuid
 from collections import defaultdict
 from dataclasses import dataclass
 from datetime import datetime
@@ -36,7 +37,7 @@ import yaml
 
 from equity.build_report import describe, failure_in, failure_line, left_summary
 from equity.config import CONFIG_DIR
-from equity.lake_sync import START_FAILED, STOPPED
+from equity.lake_sync import START_FAILED, STOPPED, write_whole
 from equity.schema.catalog import FACT_TABLES, all_tables
 from equity.schema.clock import system_clock
 from equity.schema.migrate import connect, migrate
@@ -220,6 +221,19 @@ class PartitionsLeft(RuntimeError):
     by the next build."""
 
 
+def mark_part(
+    out: Path, part: str, params: dict[str, str], counts: dict[str, int], build: str | None = ""
+) -> None:
+    """Write the marker that calls a part finished, once its files are all in place. `build` is
+    the id of this fetch of the part (a new one by default), so that two machines' fetches of one
+    day are never taken for each other (lake_sync.another_fetch)."""
+    marker: dict[str, Any] = {"params": params, "counts": counts}
+    if build is not None:
+        marker["build"] = build or uuid.uuid4().hex
+    (out / "_parts").mkdir(exist_ok=True)
+    write_whole(out / "_parts" / f"{part}.json", json.dumps(marker, sort_keys=True))
+
+
 def _drop_db(work_db: Path) -> None:
     work_db.unlink(missing_ok=True)
     Path(str(work_db) + ".wal").unlink(missing_ok=True)
@@ -327,9 +341,7 @@ def build(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
             if unexpected >= MAX_LEFT:
                 raise PartitionsLeft(f"{source_id}: {left_summary(left)}") from e
             return e
-        (done_dir / f"{part}.json").write_text(
-            json.dumps({"params": params, "counts": counts}, sort_keys=True)
-        )
+        mark_part(out, part, params, counts)
         _drop_db(work_db)
         return None
 
@@ -467,8 +479,8 @@ def replay(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
         con.close()
         counts = export_part(work_db, out, part)
         marker = out / "_parts" / f"{part}.json"
-        params = json.loads(marker.read_text()).get("params", {})
-        marker.write_text(json.dumps({"params": params, "counts": counts}, sort_keys=True))
+        was = json.loads(marker.read_text())
+        mark_part(out, part, was.get("params", {}), counts, was.get("build"))  # the same fetch
         work_db.unlink(missing_ok=True)
         Path(str(work_db) + ".wal").unlink(missing_ok=True)
         print(f"replayed {source_id} {part}", flush=True)
