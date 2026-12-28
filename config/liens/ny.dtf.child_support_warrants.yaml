@@ -18,6 +18,12 @@ doc_type: STATUTORY_LIEN
 doc_type_raw: NYS child support warrant
 amount: warrant_filed_amount
 released_on: warrant_satisfaction_date
+# A closed warrant (status Closed) prints a satisfaction, vacate or expiration date, as on
+# the tax warrants: each closes it with the reason the Department gives.
+closed_on:
+  - {field: warrant_vacate_date, reason: vacated}
+  - {field: warrant_expiration_date, reason: expired}
+adapter_version: "2"   # 2: closed_on
 parties:
   - {role: debtor, name: debtor_name, address: {line1: debtor_address, city: city, state: state, zip: zip_code}}
   - {role: creditor, const: "NEW YORK STATE DIVISION OF CHILD SUPPORT SERVICES", person_names: false}
