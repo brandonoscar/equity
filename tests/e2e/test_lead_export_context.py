@@ -5,6 +5,7 @@ Without --index the CSV is the run's own columns only, byte for byte."""
 from __future__ import annotations
 
 import csv
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -73,18 +74,28 @@ def test_export_index_adds_parcel_context_and_leaves_the_plain_export_alone(
     lake, derived, db = _world(tmp_path)
     log = tmp_path / "contacts.jsonl"
     plain, again, ctx = tmp_path / "plain.csv", tmp_path / "again.csv", tmp_path / "ctx.csv"
-    kw: dict[str, Any] = {"derived": derived, "lake": lake, "log": log}
+    kw: dict[str, Any] = {
+        "derived": derived,
+        "lake": lake,
+        "log": log,
+        "freshness_cache": tmp_path / "none.json",
+        "as_of": date(2026, 1, 15),
+    }
     assert lead_export.export("OH", plain, **kw) == 2
     assert lead_export.export("OH", again, **kw) == 2
     assert lead_export.export("OH", ctx, index=db, **kw) == 2
 
-    # without --index: the run's own columns only, the same bytes every time, and the same
-    # cells as the --index export's first columns
+    # without --index: the run's own columns and the source's read date only, the same bytes
+    # every time, and the same cells as the --index export's first columns
+    dated = list(lead_export.DATE_COLUMNS)
     assert plain.read_bytes() == again.read_bytes()
-    assert plain.read_text().splitlines()[0].split(",") == RUN_COLUMNS
+    assert plain.read_text().splitlines()[0].split(",") == RUN_COLUMNS + dated
     rows = _read(ctx)
-    assert list(rows[0]) == RUN_COLUMNS + list(lead_export.CONTEXT_COLUMNS)
-    assert [{c: r[c] for c in RUN_COLUMNS} for r in rows] == _read(plain)
+    assert list(rows[0]) == RUN_COLUMNS + list(lead_export.CONTEXT_COLUMNS) + dated
+    assert [{c: r[c] for c in RUN_COLUMNS + dated} for r in rows] == _read(plain)
+    # this lake keeps no fetch log: the read date is not known, and that is flagged
+    assert {(r["source_read_basis"], r["source_stale"][:13]) for r in rows} == {
+        ("not known", "debt source o")}  # fmt: skip
 
     j1, j2 = rows
     assert j1["claim_uid"] == "j1" and j1["parcels"] == "39035-0001"
