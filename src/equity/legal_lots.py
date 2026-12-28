@@ -3,7 +3,8 @@
 A mortgage that names no parcel often prints a legal description: a subdivision, a block and a
 lot. In a county whose parcel numbers hold the lot (config/parcel_lots.yaml), that is enough to
 list the properties it could be on. Nothing here ties a mortgage to a parcel: the list says which
-properties can not be ruled out (equity.mortgage_search).
+properties can not be ruled out (equity.mortgage_search). equity.lot_links ties the ones that
+leave a single property, where that was measured.
 
 The county's own records say which subdivision a printed name is: every document already tied to
 a parcel prints the name beside a parcel number. For each part of a legal (parts are split by ;):
@@ -92,6 +93,7 @@ class Layout:
     subdivision: tuple[int, int]
     block: tuple[tuple[int, int], ...]
     lot: tuple[tuple[int, int], ...]
+    tie: bool = False  # equity.lot_links may tie a mortgage here
 
     def subdivision_of(self, parcel_uid: str) -> str:
         start, length = self.subdivision
@@ -123,6 +125,7 @@ def layouts(config_dir: Path | None = None) -> list[Layout]:
             str(fips),
             r["source_id"],
             subdivision=tuple(r["subdivision"]),
+            tie=r.get("tie") is True,
             **{k: tuple((a, n) for a, n in r[k]) for k in fields},
         )
         for fips, r in rows.items()
@@ -301,11 +304,13 @@ class County:
 
 
 def tied_sql(layout: Layout) -> str:
-    """Every tied document of a county's source: (instrument_uid, legal, parcels), in order."""
+    """Every tied document of a county's source: (instrument_uid, legal, parcels), in order. One
+    tied by its lot (equity.lot_links) is left out: a reading can not teach itself."""
     return f"""
         SELECT t.instrument_uid, any_value(t.legal_desc_raw), list(DISTINCT x.parcel_uid)
         FROM legal_texts t JOIN instrument_parcels x USING (source_id, instrument_uid)
         WHERE t.source_id = '{layout.source_id}' AND left(x.parcel_uid, 5) = '{layout.fips}'
+          AND coalesce(x.method, '') <> 'legal_desc_rule'
         GROUP BY 1 ORDER BY 1"""  # noqa: S608
 
 

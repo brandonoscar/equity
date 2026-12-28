@@ -132,12 +132,41 @@ buyer's nearby deed.
 | Citrus | 14.0% | 98.8% of 85 |
 | Walton | 8.8% | 90.4% of 73 |
 
-The last three samples are small: another sample of days gave Walton 98.8% of 81. Nothing is tied to a
-property by this; tying them would be a new rule, and the owner's decision.
+The last three samples are small: another sample of days gave Walton 98.8% of 81. Only Hernando's are
+tied to a property by this (next section).
 
 What still goes wrong: a subdivision with no recent sale has no name to learn (these counties teach
 from the last sale only); a new name that starts like an old one is right about half the time; and
 Walton often prints `ETC` for the rest of the property.
+
+### Hernando: tied by lot
+
+`equity.lot_links` ties a Hernando mortgage whose lot leaves exactly one property (owner's ask,
+2026-12-28). It ties **12,663 of 19,954 mortgages (63.5%)** to 10,740 properties, always labeled
+`linked by rule`. It is stricter than the list above: at most four lots, and the property's own
+number must hold the printed lot and block. **The links are not in the shared lake.** They were made
+on a local copy; loading them is the owner's decision.
+
+| Check | Mortgages | Result |
+|---|---|---|
+| The borrower's own deed, same day, is tied to one property (half kept back from tuning) | 1,686 | **99.5%** right (1,678) |
+| Purchases beside a deed tied by the roll: borrower or seller is the roll's owner | 3,506 | 99.5% |
+| Purchases beside a deed the roll doesn't print | 3,162 | 96.4% |
+| No deed of the borrower's near that day, mostly refinances | 5,995 | 97.1% |
+| All tied | 12,663 | 97.6% |
+
+The last four compare names, for every tied mortgage: a word of the borrower's name is in the
+owner's name on the tax roll, or the owner is on the other side of one of the borrower's deeds. A
+random property passes 0.9% of the time. They are a floor, not an error rate: a property held in a
+trust or another family member's name fails although the tie is right. So refinances have no direct
+test; at least 97% are right.
+
+- **A paid-off mortgage still looks open.** Payoffs are not tied by this, and Hernando's index prints
+  no loan amount.
+- The deeds that teach the names are tied first: 14,808 deed and property pairs, and the buyer
+  shares a name word with the roll's owner on 94.6% (random pairs: 1.0%).
+- The county stays `partly_searched`, so no `equity_est` appears. In an index built from these links
+  alone, 10,740 properties show a mortgage, and none reads `searched`.
 
 **Hamilton OH can't be done this way.** Of 9,780 unplaced mortgages in the sample, 1,148 print a plat
 and lot, and its parcel numbers don't hold the lot, so only a lot already seen on a tied record
