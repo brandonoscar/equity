@@ -532,7 +532,10 @@ RELEASE_REFS = ("releases", "satisfies_judgment", "partial_release")
 
 
 def _release_and_renewal(
-    con: duckdb.DuckDBPyConnection, docs: list[dict[str, Any]], as_of: date | None = None
+    con: duckdb.DuckDBPyConnection,
+    docs: list[dict[str, Any]],
+    as_of: date | None = None,
+    parcel: str | None = None,
 ) -> None:
     """Each document's release status, its partial releases, and its renewal or re-recording
     links, from instrument_refs as recorded (nothing inferred):
@@ -545,13 +548,21 @@ def _release_and_renewal(
                                                 satisfaction pays the judgment, by
                                                 judgment_releases (_judgment_party_releases):
                                                 "paid, by matching parties"
-                      partial_release_recorded  only a partial release points at it (it may
-                                                free another parcel than this one)
+                      partial_release_frees_this_parcel  a partial release that is itself
+                                                recorded against `parcel` points at it, so the
+                                                lien is discharged as to this lot (a lien
+                                                released one lot at a time, e.g. NYC ACRIS).
+                                                `released` is set true for this parcel.
+                      partial_release_recorded  only a partial release points at it, and none
+                                                is recorded against this parcel (it frees
+                                                another lot, or no lot is linked)
                       no_release_linked         none does, and its source links releases to
                                                 the documents they release
                       source_links_no_releases  none does, and its source links no release to
                                                 any document: a release may exist unlinked
-      partial_releases  the partial releases pointing at it
+      partial_releases  the partial releases pointing at it (when one of these is itself
+                        recorded against `parcel`, the status is partial_release_frees_this_parcel
+                        and `released` is set true for this lot)
       renewal_links     extends / re_records refs: the documents that renew or re-record it
                         (direction 'by') and the documents it renews or re-records ('of')
       subordination_links  subordinates refs as recorded: the subordination documents that
@@ -579,6 +590,20 @@ def _release_and_renewal(
         SELECT DISTINCT source_id FROM instrument_refs
         WHERE ref_type IN {_in(RELEASE_REFS)}
           AND source_id IN {_in(d["source_id"] for d in docs)}""").fetchall()}  # noqa: S608  # fmt: skip
+    # The lots each partial-release document is itself recorded against: a partial release
+    # recorded against `parcel` discharges the lien it points at as to this lot. Read from
+    # instrument_parcels (as recorded); nothing is inferred when a partial release names no lot.
+    pr_keys = {(r["source_id"], r["from_uid"]) for r in refs
+               if r["ref_type"] == "partial_release" and r["from_uid"]}  # fmt: skip
+    pr_parcels: dict[tuple[str, str], set[str]] = {}
+    if parcel is not None and pr_keys:
+        pr_rows = _rows(con, f"""
+            SELECT source_id, instrument_uid, parcel_uid FROM instrument_parcels
+            WHERE instrument_uid IN {_in(u for _s, u in pr_keys)}""", [])  # noqa: S608  # fmt: skip
+        for row in pr_rows:
+            key = (row["source_id"], row["instrument_uid"])
+            if key in pr_keys:
+                pr_parcels.setdefault(key, set()).add(str(row["parcel_uid"]))
     for d in docs:
         src, uid = d["source_id"], d["instrument_uid"]
         mine = [r for r in refs if r["source_id"] == src
@@ -604,12 +629,20 @@ def _release_and_renewal(
                 "recorded_on": r["to_on"]}
                for r in mine if r["ref_type"] in SUBORDINATION_REFS and r["from_uid"] == uid
                and r["to_uid"]])  # fmt: skip
+        freed = [pr for pr in d["partial_releases"]
+                 if parcel is not None and parcel in pr_parcels.get((src, pr), set())]  # fmt: skip
         if (d.get("release_link") or {}).get("status") == "released_parties" or (
             d.get("judgment_release_link") or {}
         ).get("status") == "paid_parties":
             d["release_status"] = "released_by_parties"
         elif d["released"]:
             d["release_status"] = "released"
+        elif freed:
+            # A partial release recorded against this lot discharges the lien as to this lot:
+            # the position is freed here, though the lien may stay open on other lots. The
+            # partial releases that free it are in `partial_releases`.
+            d["released"] = True
+            d["release_status"] = "partial_release_frees_this_parcel"
         elif d["partial_releases"]:
             d["release_status"] = "partial_release_recorded"
         elif src in linking:
@@ -798,7 +831,7 @@ def priority_stack(
     _party_releases(con, docs, parcel, as_of)
     _county_payoffs(con, docs, as_of)
     _judgment_party_releases(con, docs, as_of)
-    _release_and_renewal(con, docs, as_of)
+    _release_and_renewal(con, docs, as_of, parcel)
     _mortgages_between_recordings(con, docs)
     periods = chain_of_title.periods(con, [parcel])
     for d in docs:
