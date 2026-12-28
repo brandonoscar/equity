@@ -4,8 +4,10 @@ name: match
 # disk (Texas: about 6.3 GB of owner tables). For each state it pulls just the tables the
 # matcher reads from object storage, runs equity.matching.resolve, and uploads the results to
 # storage under derived/<state>/ (they name people, so they are never kept as an artifact or
-# printed). Only the counts-only summary.json goes to the job summary.
-# Needs the repository secret SUPABASE_SECRET_KEY. Weekly (every STATES key, one job each, after
+# printed). Only the counts-only summary.json goes to the job summary. The states run in a few
+# lanes, one machine each: a lane keeps what its next state also reads, so the 9.8 GB bankruptcy
+# file is downloaded once a lane, not once a state (equity.match_lanes).
+# Needs the repository secret SUPABASE_SECRET_KEY. Weekly (every STATES key, after
 # the week's refreshes), or by hand for the states given.
 
 on:
@@ -44,9 +46,9 @@ jobs:
         env:
           REQUESTED: ${{ inputs.states }}
         run: |
-          # By hand: the states given. Weekly: every STATES key, one matrix job each.
+          # By hand: the states given. Weekly: every STATES key, in a few lanes.
           read -r -a requested <<< "$REQUESTED"
-          states=$(uv run --locked python -m equity.matching.resolve --list-states "${requested[@]}")
+          states=$(uv run --locked python -m equity.match_lanes plan "${requested[@]}")
           echo "$states"
           echo "states=$states" >> "$GITHUB_OUTPUT"
 
@@ -54,7 +56,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.states != '[]'
     runs-on: ubuntu-24.04
-    timeout-minutes: 240
+    timeout-minutes: 355
     strategy:
       fail-fast: false
       max-parallel: 4
@@ -76,28 +78,7 @@ jobs:
       - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
         with: { version: "${{ env.UV_VERSION }}" }
       - run: make sync
-      - name: match each state
+      - name: match each state, sharing what they download
         run: |
-          for state in $STATES; do
-            lower=$(echo "$state" | tr '[:upper:]' '[:lower:]')
-            spec=$(uv run --locked python -m equity.matching.resolve --state "$state" --list-sources)
-            sources=$(echo "$spec" | jq -r '.sources | join(" ")')
-            tables=$(echo "$spec" | jq -r '.tables | join(" ")')
-            # shellcheck disable=SC2086
-            uv run --locked python -m equity.lake_sync pull-parts $sources --tables $tables
-            # The stored decision log, before matching and again before the upload replaces it:
-            # a person's decisions are kept, those saved while this ran included.
-            uv run --locked python -m equity.matching.decisions join --run "$lower"
-            uv run --locked python -m equity.matching.resolve --state "$state" > /dev/null
-            uv run --locked python -m equity.matching.decisions join --run "$lower"
-            uv run --locked python -m equity.lake_sync push-dir "data/derived/$lower" \
-              "derived/$lower"
-            {
-              echo "### $state"
-              echo '```json'
-              cat "data/derived/$lower/summary.json"
-              echo '```'
-            } >> "$GITHUB_STEP_SUMMARY"
-            rm -rf "data/derived/$lower"
-            for src in $sources; do rm -rf "data/lake/$src"; done
-          done
+          # shellcheck disable=SC2086
+          uv run --locked python -m equity.match_lanes run $STATES

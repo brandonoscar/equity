@@ -1,0 +1,359 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "amount": "$35,000.00",
+   "book": null,
+   "code": "MORTGAGE GENERAL",
+   "executed": "05/27/2025",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER DEEC69"
+   ],
+   "grantors": [
+    "TESTOWNER 3FBE4B"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506020008192",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": "$196,000.00",
+   "book": null,
+   "code": "SATISFACTION OF MORTGAGE",
+   "executed": "05/12/2025",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 93D4C3"
+   ],
+   "grantors": [
+    "TESTOWNER 37F528",
+    "TESTOWNER EE578F"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506020008193",
+   "page": null,
+   "parcels": [],
+   "refs": [
+    "200505110011969"
+   ],
+   "status": "Verified"
+  },
+  {
+   "amount": "$1.00",
+   "book": null,
+   "code": "WARRANTY DEED",
+   "executed": "04/19/2025",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 1F7EB3"
+   ],
+   "grantors": [
+    "TESTOWNER C97377",
+    "TESTOWNER 1F7EB3"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506020008201",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "FINANCING STATEMENT TERMINATION",
+   "executed": "",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2EC006 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER AD7F1D"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506020008204",
+   "page": null,
+   "parcels": [],
+   "refs": [
+    "202304110004811"
+   ],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "FINANCING STATEMENT FILING",
+   "executed": "",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2EC006 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 8C74E3"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506020008205",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "ASSIGN OF MTG.",
+   "executed": "05/20/2025",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 49A937 CO"
+   ],
+   "grantors": [
+    "TESTOWNER 38AB40",
+    "TESTOWNER 1D08E3",
+    "TESTOWNER 2BF2A9"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506020008206",
+   "page": null,
+   "parcels": [],
+   "refs": [
+    "200501210001701"
+   ],
+   "status": "Verified"
+  },
+  {
+   "amount": "$374,000.00",
+   "book": null,
+   "code": "ADMINSTRATORS DEED",
+   "executed": "05/30/2025",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 5A7A5B",
+    "TESTOWNER 506D8E"
+   ],
+   "grantors": [
+    "TESTOWNER 524667",
+    "TESTOWNER 3CD109"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506020008210",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": "$100,000.00",
+   "book": null,
+   "code": "MTG. & SECURITY AGREEMENT",
+   "executed": "05/30/2025",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D2B454 LLC",
+    "TESTOWNER C9FF5B LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 2F311E LLC",
+    "TESTOWNER 60A3FF LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506020008212",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": "$1,000,000.00",
+   "book": null,
+   "code": "EXECUTORS DEED",
+   "executed": "05/30/2025",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER B15CD9",
+    "TESTOWNER FF0313 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 5D673A"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506020008214",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "PLANS AND SUBDIVISIONS",
+   "executed": "",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER B15CD9",
+    "TESTOWNER D34961",
+    "TESTOWNER FF0313 LLC",
+    "TESTOWNER 8B1BFF"
+   ],
+   "grantors": [
+    "TESTOWNER E5243C",
+    "TESTOWNER 0B0A70"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506020008215",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": "$274,829.00",
+   "book": null,
+   "code": "FHA/VA MORTGAGE",
+   "executed": "05/27/2025",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER BA6A7D INC",
+    "TESTOWNER 64599D"
+   ],
+   "grantors": [
+    "TESTOWNER 4DE652",
+    "TESTOWNER 2060CE"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506020008217",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": "$1.00",
+   "book": null,
+   "code": "EASEMENT",
+   "executed": "05/30/2025",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 518DA0"
+   ],
+   "grantors": [
+    "TESTOWNER 2545D7",
+    "TESTOWNER 4268CE"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506020008219",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "M_ODIFICATION AGREEMENT - MTG.",
+   "executed": "05/07/2025",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D2EE0B",
+    "TESTOWNER AFD201",
+    "TESTOWNER C47EA6",
+    "TESTOWNER F0914C",
+    "TESTOWNER 3C5644"
+   ],
+   "grantors": [
+    "TESTOWNER 19DD76",
+    "TESTOWNER 18A4F6"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506020008247",
+   "page": null,
+   "parcels": [],
+   "refs": [
+    "200610250027319"
+   ],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "NON-MORTGAGE RELEASE",
+   "executed": "05/07/2025",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D0B455",
+    "TESTOWNER 03B2C3"
+   ],
+   "grantors": [
+    "TESTOWNER 5433A8 LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506020008259",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": "$1.00",
+   "book": null,
+   "code": "QUIT CLAIM DEED",
+   "executed": "06/02/2025",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 8FBA23"
+   ],
+   "grantors": [
+    "TESTOWNER 8FBA23",
+    "TESTOWNER 12356F"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506020008270",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 86,
+ "total": 86,
+ "unit": "documents"
+}

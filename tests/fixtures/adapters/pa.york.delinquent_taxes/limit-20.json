@@ -1,0 +1,165 @@
+{
+ "rows": [
+  {
+   "as_of": "2026-12-23",
+   "balance": "4422.38",
+   "owner": "TESTOWNER 42E038 LLC",
+   "parcel_id": "01-001-01-0002.00-00000",
+   "situs": "TESTOWNER 05F225",
+   "tax_year": "2025"
+  },
+  {
+   "as_of": "2026-12-23",
+   "balance": "42275.35",
+   "owner": "TESTOWNER B7250A LLC",
+   "parcel_id": "01-001-01-0023.00-C0001",
+   "situs": "TESTOWNER 60DC97",
+   "tax_year": "2025"
+  },
+  {
+   "as_of": "2026-12-23",
+   "balance": "410.12",
+   "owner": "TESTOWNER 70F642",
+   "parcel_id": "01-003-01-0027.00-00000",
+   "situs": "TESTOWNER D136DD",
+   "tax_year": "2025"
+  },
+  {
+   "as_of": "2026-12-23",
+   "balance": "1639.10",
+   "owner": "TESTOWNER 34BCA0",
+   "parcel_id": "01-004-02-0063.00-00000",
+   "situs": "TESTOWNER 4BC9B5",
+   "tax_year": "2025"
+  },
+  {
+   "as_of": "2026-12-23",
+   "balance": "2363.71",
+   "owner": "TESTOWNER BB1711",
+   "parcel_id": "01-005-02-0017.00-00000",
+   "situs": "TESTOWNER DA0F33",
+   "tax_year": "2025"
+  },
+  {
+   "as_of": "2026-12-23",
+   "balance": "1881.65",
+   "owner": "TESTOWNER BD1F7D",
+   "parcel_id": "01-005-02-0058.00-00000",
+   "situs": "TESTOWNER 45C57B",
+   "tax_year": "2025"
+  },
+  {
+   "as_of": "2026-12-23",
+   "balance": "621.37",
+   "owner": "TESTOWNER 07F9EF",
+   "parcel_id": "01-005-02-0066.00-00000",
+   "situs": "TESTOWNER 459AEA",
+   "tax_year": "2025"
+  },
+  {
+   "as_of": "2026-12-23",
+   "balance": "728.64",
+   "owner": "TESTOWNER 75178A",
+   "parcel_id": "01-005-02-0067.00-00000",
+   "situs": "TESTOWNER 5F8621",
+   "tax_year": "2025"
+  },
+  {
+   "as_of": "2026-12-23",
+   "balance": "1181.65",
+   "owner": "TESTOWNER BF5F9C",
+   "parcel_id": "01-006-02-0002.00-00000",
+   "situs": "TESTOWNER A69821",
+   "tax_year": "2025"
+  },
+  {
+   "as_of": "2026-12-23",
+   "balance": "327.39",
+   "owner": "TESTOWNER 0FBD94",
+   "parcel_id": "01-006-02-0020.00-00000",
+   "situs": "TESTOWNER F82AF3",
+   "tax_year": "2025"
+  },
+  {
+   "as_of": "2026-12-23",
+   "balance": "277.80",
+   "owner": "TESTOWNER 0FBD94",
+   "parcel_id": "01-006-02-0023.00-00000",
+   "situs": "TESTOWNER 8BAD65",
+   "tax_year": "2025"
+  },
+  {
+   "as_of": "2026-12-23",
+   "balance": "2314.23",
+   "owner": "TESTOWNER 9C773C",
+   "parcel_id": "01-006-02-0028.00-00000",
+   "situs": "TESTOWNER 8374CC",
+   "tax_year": "2025"
+  },
+  {
+   "as_of": "2026-12-23",
+   "balance": "1189.84",
+   "owner": "TESTOWNER 8D2AF5",
+   "parcel_id": "01-006-02-0035.00-00000",
+   "situs": "TESTOWNER 2E12D6",
+   "tax_year": "2025"
+  },
+  {
+   "as_of": "2026-12-23",
+   "balance": "1427.62",
+   "owner": "TESTOWNER 8BB78D",
+   "parcel_id": "01-006-02-0056.00-00000",
+   "situs": "TESTOWNER 6F45AE",
+   "tax_year": "2025"
+  },
+  {
+   "as_of": "2026-12-23",
+   "balance": "2607.60",
+   "owner": "TESTOWNER 49D5A7 INC",
+   "parcel_id": "01-008-03-0012.00-00000",
+   "situs": "TESTOWNER 19CDA6",
+   "tax_year": "2025"
+  },
+  {
+   "as_of": "2026-12-23",
+   "balance": "3441.86",
+   "owner": "TESTOWNER 6FE186 LLC",
+   "parcel_id": "01-008-03-0021.00-00000",
+   "situs": "TESTOWNER FC9DEA",
+   "tax_year": "2025"
+  },
+  {
+   "as_of": "2026-12-23",
+   "balance": "82.67",
+   "owner": "TESTOWNER C09632",
+   "parcel_id": "01-008-03-0042.00-00000",
+   "situs": "TESTOWNER 1BBF3F",
+   "tax_year": "2022"
+  },
+  {
+   "as_of": "2026-12-23",
+   "balance": "102.46",
+   "owner": "TESTOWNER B1D2F9",
+   "parcel_id": "01-008-03-0044.00-00000",
+   "situs": "TESTOWNER 2C4C02",
+   "tax_year": "2016"
+  },
+  {
+   "as_of": "2026-12-23",
+   "balance": "102.48",
+   "owner": "TESTOWNER B1D2F9",
+   "parcel_id": "01-008-03-0045.00-00000",
+   "situs": "TESTOWNER 8F25FB",
+   "tax_year": "2016"
+  },
+  {
+   "as_of": "2026-12-23",
+   "balance": "102.48",
+   "owner": "TESTOWNER B1D2F9",
+   "parcel_id": "01-008-03-0046.00-00000",
+   "situs": "TESTOWNER DC30F4",
+   "tax_year": "2016"
+  }
+ ],
+ "url": "https://www.yorkcountypa.gov/528/Tax-Sale-Information"
+}

@@ -1,0 +1,36 @@
+# Medicare "Home Health Agency All Owners" (Centers for Medicare & Medicaid Services), the
+# release of 2026-10-01: 102,942 rows for 10,235 organizations. Owners with their percentage, officers,
+# directors and those in control. Left out: managing employees and the vendors a nursing home must
+# list (role codes 42, 25, 72), who do not own or run the company. The company has no address here.
+# Each release has a new url: to refresh, take the newest one of this type from data.cms.gov.
+source_id: us.cms.hha_owners
+state: US
+jurisdiction: "US"
+fetch: csv
+urls: ["https://data.cms.gov/sites/default/files/2026-10/6d2a7d24-bae8-4b7a-a963-c2780958ae87/HHA_All_Owners_2026.09.29.csv"]
+encoding: cp1252
+complete_rows: true
+key: ASSOCIATE ID
+id_prefix: "PECOS-HHA:"
+terms_url: https://data.cms.gov/provider-characteristics
+terms_summary: "Public data of a U.S. government agency, offered for download; no restriction on use is printed with the file."
+checked_on: 2026-12-27
+license:
+  name: ORGANIZATION NAME
+  type_value: "Medicare: Home Health Agency"
+join_titles: true
+holders:
+  - &who
+    role: member
+    title_field: [ROLE TEXT - OWNER, PERCENTAGE OWNERSHIP]
+    with_type: false
+    name: ORGANIZATION NAME - OWNER
+    parts: {first: FIRST NAME - OWNER, middle: MIDDLE NAME - OWNER, last: LAST NAME - OWNER}
+    address: {street: [ADDRESS LINE 1 - OWNER, ADDRESS LINE 2 - OWNER], city: CITY - OWNER, state: STATE - OWNER, zip: ZIP CODE - OWNER}
+    valid_from: ASSOCIATION DATE - OWNER
+    when: {ROLE CODE - OWNER: ["34", "35", "38", "39", "85", "86"]}
+  - {<<: *who, role: officer, when: {ROLE CODE - OWNER: "40"}}
+  - {<<: *who, role: director, when: {ROLE CODE - OWNER: "41"}}
+  - {<<: *who, role: manager, when: {ROLE CODE - OWNER: ["43", "63"]}}
+  - {<<: *who, role: other, when: {}, unless: {ROLE CODE - OWNER: ["34", "35", "38", "39", "85", "86", "40", "41", "43", "63", "42", "25", "72"]}}
+pii_fields: [ENROLLMENT ID, ASSOCIATE ID - OWNER, ORGANIZATION NAME, FIRST NAME - OWNER, MIDDLE NAME - OWNER, LAST NAME - OWNER, ORGANIZATION NAME - OWNER, DOING BUSINESS AS NAME - OWNER, ADDRESS LINE 1 - OWNER, ADDRESS LINE 2 - OWNER, OTHER TYPE TEXT - OWNER, TITLE - OWNER]

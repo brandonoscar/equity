@@ -20,7 +20,7 @@ def person(out: Path, level: str = "rejected") -> None:
 
 
 def weekly(store: Store, out: Path, matches: list = MATCHES, during: object = None) -> None:  # type: ignore[type-arg]
-    """The steps of .github/workflows/match.yml for one state."""
+    """The steps of equity.match_lanes for one state (their order: test_match_lanes)."""
     decisions.join_log(store, "zz", out)
     rule_run(out, matches)
     if callable(during):
@@ -96,10 +96,3 @@ def test_the_command_line(
     assert decisions.main(["join", *args]) == 0
     assert log_rows(tmp_path / "zz", "decided_by = 'reviewer'")
     assert "stored decisions added" in capsys.readouterr().out
-
-
-def test_the_weekly_workflow_joins_before_matching_and_before_the_upload() -> None:
-    text = Path(".github/workflows/match.yml").read_text()
-    join, match, up = "decisions join", 'matching.resolve --state "$state" > ', "push-dir"
-    assert text.count(join) == 2
-    assert text.index(join) < text.index(match) < text.rindex(join) < text.index(up)
