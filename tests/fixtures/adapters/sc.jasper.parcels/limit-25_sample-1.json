@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "Address2": "7431 TEST ST",
+   "Address3": "4334 TEST ST",
+   "DeedBook": "",
+   "DeedPage": "",
+   "Expr3": "TESTOWNER 34ECBA",
+   "OBJECTID": 1,
+   "StreetNameE911": "",
+   "StreetNumberE911": "",
+   "TaxPIN": "075-00 -00-001",
+   "ZipCode": "0000000000"
+  },
+  {
+   "Address2": "",
+   "Address3": "",
+   "DeedBook": "",
+   "DeedPage": "",
+   "Expr3": "TESTOWNER 500A28",
+   "OBJECTID": 2,
+   "StreetNameE911": "",
+   "StreetNumberE911": "",
+   "TaxPIN": "076-00 -00-002",
+   "ZipCode": "0000000000"
+  },
+  {
+   "Address2": "3785 TEST ST",
+   "Address3": "7321 TEST ST",
+   "DeedBook": "887",
+   "DeedPage": "565",
+   "Expr3": "TESTOWNER 894CB1",
+   "OBJECTID": 3,
+   "StreetNameE911": "",
+   "StreetNumberE911": "",
+   "TaxPIN": "076-00 -00-001",
+   "ZipCode": "0303080000"
+  },
+  {
+   "Address2": "",
+   "Address3": "",
+   "DeedBook": "",
+   "DeedPage": "",
+   "Expr3": "TESTOWNER 500A28",
+   "OBJECTID": 4,
+   "StreetNameE911": "",
+   "StreetNumberE911": "",
+   "TaxPIN": "076-00 -00-002",
+   "ZipCode": "0000000000"
+  },
+  {
+   "Address2": "8221 TEST ST",
+   "Address3": "8121 TEST ST",
+   "DeedBook": "887",
+   "DeedPage": "565",
+   "Expr3": "TESTOWNER CAD284",
+   "OBJECTID": 5,
+   "StreetNameE911": "",
+   "StreetNumberE911": "",
+   "TaxPIN": "076-00 -00-008",
+   "ZipCode": "0292010000"
+  },
+  {
+   "Address2": "8221 TEST ST",
+   "Address3": "8121 TEST ST",
+   "DeedBook": "887",
+   "DeedPage": "565",
+   "Expr3": "TESTOWNER CAD284",
+   "OBJECTID": 6,
+   "StreetNameE911": "",
+   "StreetNumberE911": "",
+   "TaxPIN": "076-00 -00-007",
+   "ZipCode": "0292010000"
+  },
+  {
+   "Address2": "5219 TEST ST",
+   "Address3": "6723 TEST ST",
+   "DeedBook": "154",
+   "DeedPage": "36",
+   "Expr3": "TESTOWNER 952315",
+   "OBJECTID": 7,
+   "StreetNameE911": "TESTOWNER E6C422",
+   "StreetNumberE911": "",
+   "TaxPIN": "036-00 -02-016",
+   "ZipCode": "0299360000"
+  },
+  {
+   "Address2": "8221 TEST ST",
+   "Address3": "8121 TEST ST",
+   "DeedBook": "887",
+   "DeedPage": "565",
+   "Expr3": "TESTOWNER CAD284",
+   "OBJECTID": 8,
+   "StreetNameE911": "",
+   "StreetNumberE911": "",
+   "TaxPIN": "076-00 -00-007",
+   "ZipCode": "0292010000"
+  },
+  {
+   "Address2": "3026 TEST ST",
+   "Address3": "7944 TEST ST",
+   "DeedBook": "685",
+   "DeedPage": "49",
+   "Expr3": "TESTOWNER 1ED7EE",
+   "OBJECTID": 9,
+   "StreetNameE911": "",
+   "StreetNumberE911": "",
+   "TaxPIN": "076-00 -00-006",
+   "ZipCode": "0314020000"
+  },
+  {
+   "Address2": "4682 TEST ST",
+   "Address3": "8121 TEST ST",
+   "DeedBook": "196",
+   "DeedPage": "19",
+   "Expr3": "TESTOWNER 339A9F",
+   "OBJECTID": 10,
+   "StreetNameE911": "",
+   "StreetNumberE911": "",
+   "TaxPIN": "077-00 -00-003",
+   "ZipCode": "0292500000"
+  },
+  {
+   "Address2": "8221 TEST ST",
+   "Address3": "8121 TEST ST",
+   "DeedBook": "887",
+   "DeedPage": "565",
+   "Expr3": "TESTOWNER CAD284",
+   "OBJECTID": 11,
+   "StreetNameE911": "",
+   "StreetNumberE911": "",
+   "TaxPIN": "076-00 -00-007",
+   "ZipCode": "0292010000"
+  },
+  {
+   "Address2": "4682 TEST ST",
+   "Address3": "1385 TEST ST",
+   "DeedBook": "165",
+   "DeedPage": "87",
+   "Expr3": "TESTOWNER AA62C3",
+   "OBJECTID": 12,
+   "StreetNameE911": "",
+   "StreetNumberE911": "",
+   "TaxPIN": "077-00 -00-002",
+   "ZipCode": "0292500000"
+  },
+  {
+   "Address2": "4682 TEST ST",
+   "Address3": "7439 TEST ST",
+   "DeedBook": "100",
+   "DeedPage": "",
+   "Expr3": "TESTOWNER AA62C3",
+   "OBJECTID": 13,
+   "StreetNameE911": "",
+   "StreetNumberE911": "",
+   "TaxPIN": "077-00 -00-001",
+   "ZipCode": "0292500000"
+  },
+  {
+   "Address2": "6255 TEST ST",
+   "Address3": "7944 TEST ST",
+   "DeedBook": "",
+   "DeedPage": "",
+   "Expr3": "TESTOWNER 944FE9",
+   "OBJECTID": 14,
+   "StreetNameE911": "",
+   "StreetNumberE911": "",
+   "TaxPIN": "036-00 -02-004",
+   "ZipCode": "0314120000"
+  },
+  {
+   "Address2": "8736 TEST ST",
+   "Address3": "8121 TEST ST",
+   "DeedBook": "819",
+   "DeedPage": "450",
+   "Expr3": "TESTOWNER 156FAE LLC",
+   "OBJECTID": 15,
+   "StreetNameE911": "TESTOWNER F79C3D",
+   "StreetNumberE911": "TESTOWNER 2BEE4D",
+   "TaxPIN": "072-00 -02-051",
+   "ZipCode": "0292010000"
+  },
+  {
+   "Address2": "4682 TEST ST",
+   "Address3": "7439 TEST ST",
+   "DeedBook": "100",
+   "DeedPage": "",
+   "Expr3": "TESTOWNER AA62C3",
+   "OBJECTID": 16,
+   "StreetNameE911": "",
+   "StreetNumberE911": "",
+   "TaxPIN": "077-00 -00-001",
+   "ZipCode": "0292500000"
+  },
+  {
+   "Address2": "3026 TEST ST",
+   "Address3": "7944 TEST ST",
+   "DeedBook": "685",
+   "DeedPage": "49",
+   "Expr3": "TESTOWNER E2CCE0",
+   "OBJECTID": 17,
+   "StreetNameE911": "",
+   "StreetNumberE911": "",
+   "TaxPIN": "076-00 -00-005",
+   "ZipCode": "0314020000"
+  },
+  {
+   "Address2": "4682 TEST ST",
+   "Address3": "7439 TEST ST",
+   "DeedBook": "100",
+   "DeedPage": "",
+   "Expr3": "TESTOWNER AA62C3",
+   "OBJECTID": 18,
+   "StreetNameE911": "",
+   "StreetNumberE911": "",
+   "TaxPIN": "077-00 -00-001",
+   "ZipCode": "0292500000"
+  },
+  {
+   "Address2": "6955 TEST ST",
+   "Address3": "586 TEST ST",
+   "DeedBook": "685",
+   "DeedPage": "44",
+   "Expr3": "TESTOWNER BF768D LLC",
+   "OBJECTID": 19,
+   "StreetNameE911": "TESTOWNER E6C422",
+   "StreetNumberE911": "TESTOWNER 140C16",
+   "TaxPIN": "034-00 -00-002",
+   "ZipCode": "0314100000"
+  },
+  {
+   "Address2": "3785 TEST ST",
+   "Address3": "7321 TEST ST",
+   "DeedBook": "887",
+   "DeedPage": "565",
+   "Expr3": "TESTOWNER 894CB1",
+   "OBJECTID": 20,
+   "StreetNameE911": "",
+   "StreetNumberE911": "",
+   "TaxPIN": "076-00 -00-001",
+   "ZipCode": "0303080000"
+  },
+  {
+   "Address2": "914 TEST ST",
+   "Address3": "7944 TEST ST",
+   "DeedBook": "793",
+   "DeedPage": "290",
+   "Expr3": "TESTOWNER 31A002",
+   "OBJECTID": 21,
+   "StreetNameE911": "TESTOWNER E6C422",
+   "StreetNumberE911": "",
+   "TaxPIN": "034-00 -00-008",
+   "ZipCode": "0314040000"
+  },
+  {
+   "Address2": "4682 TEST ST",
+   "Address3": "7439 TEST ST",
+   "DeedBook": "100",
+   "DeedPage": "",
+   "Expr3": "TESTOWNER AA62C3",
+   "OBJECTID": 22,
+   "StreetNameE911": "",
+   "StreetNumberE911": "",
+   "TaxPIN": "077-00 -00-001",
+   "ZipCode": "0292500000"
+  },
+  {
+   "Address2": "4280 TEST ST",
+   "Address3": "5721 TEST ST",
+   "DeedBook": "216",
+   "DeedPage": "341",
+   "Expr3": "TESTOWNER 92674D",
+   "OBJECTID": 23,
+   "StreetNameE911": "",
+   "StreetNumberE911": "",
+   "TaxPIN": "034-00 -00-003",
+   "ZipCode": "0288020000"
+  },
+  {
+   "Address2": "4682 TEST ST",
+   "Address3": "7439 TEST ST",
+   "DeedBook": "100",
+   "DeedPage": "",
+   "Expr3": "TESTOWNER AA62C3",
+   "OBJECTID": 24,
+   "StreetNameE911": "",
+   "StreetNumberE911": "",
+   "TaxPIN": "077-00 -00-001",
+   "ZipCode": "0292500000"
+  },
+  {
+   "Address2": "4682 TEST ST",
+   "Address3": "1385 TEST ST",
+   "DeedBook": "165",
+   "DeedPage": "87",
+   "Expr3": "TESTOWNER AA62C3",
+   "OBJECTID": 25,
+   "StreetNameE911": "",
+   "StreetNumberE911": "",
+   "TaxPIN": "077-00 -00-002",
+   "ZipCode": "0292500000"
+  }
+ ],
+ "layer": "https://services6.arcgis.com/UXJOITFCLbn0Ibm0/arcgis/rest/services/Jasper_County_Parcels_View/FeatureServer/2",
+ "shapes": [
+  {
+   "centroid": [
+    -80.9126985,
+    32.045165
+   ]
+  },
+  {
+   "centroid": [
+    -80.9059637,
+    32.063171
+   ]
+  },
+  {
+   "centroid": [
+    -80.9372525,
+    32.0670034
+   ]
+  },
+  {
+   "centroid": [
+    -80.9046662,
+    32.0667899
+   ]
+  },
+  {
+   "centroid": [
+    -80.9276091,
+    32.0781958
+   ]
+  },
+  {
+   "centroid": [
+    -80.9505924,
+    32.0878762
+   ]
+  },
+  {
+   "centroid": [
+    -81.055977,
+    32.0901968
+   ]
+  },
+  {
+   "centroid": [
+    -80.9432044,
+    32.0861244
+   ]
+  },
+  {
+   "centroid": [
+    -80.9674659,
+    32.0830241
+   ]
+  },
+  {
+   "centroid": [
+    -80.9448812,
+    32.0929629
+   ]
+  },
+  {
+   "centroid": [
+    -80.9516537,
+    32.0910899
+   ]
+  },
+  {
+   "centroid": [
+    -80.943386,
+    32.0932673
+   ]
+  },
+  {
+   "centroid": [
+    -80.9381158,
+    32.0919842
+   ]
+  },
+  {
+   "centroid": [
+    -81.0777917,
+    32.1018777
+   ]
+  },
+  {
+   "centroid": [
+    -80.9450852,
+    32.1022238
+   ]
+  },
+  {
+   "centroid": [
+    -80.9227948,
+    32.0948722
+   ]
+  },
+  {
+   "centroid": [
+    -80.9822742,
+    32.094779
+   ]
+  },
+  {
+   "centroid": [
+    -80.9239989,
+    32.1044863
+   ]
+  },
+  {
+   "centroid": [
+    -81.0848025,
+    32.1048533
+   ]
+  },
+  {
+   "centroid": [
+    -81.0843583,
+    32.1046525
+   ]
+  },
+  {
+   "centroid": [
+    -81.0833726,
+    32.1043992
+   ]
+  },
+  {
+   "centroid": [
+    -80.9222046,
+    32.1056078
+   ]
+  },
+  {
+   "centroid": [
+    -81.0821993,
+    32.1062741
+   ]
+  },
+  {
+   "centroid": [
+    -80.9202367,
+    32.1075514
+   ]
+  },
+  {
+   "centroid": [
+    -80.919158,
+    32.109315
+   ]
+  }
+ ],
+ "where": "1=1"
+}

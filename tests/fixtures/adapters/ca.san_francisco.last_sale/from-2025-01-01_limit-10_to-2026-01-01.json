@@ -1,0 +1,56 @@
+{
+ "dataset": "wv5m-vpq2",
+ "rows": [
+  {
+   "closed_roll_year": "2025",
+   "current_sales_date": "2025-03-06T00:00:00.000",
+   "parcel_number": "0028006A"
+  },
+  {
+   "closed_roll_year": "2025",
+   "current_sales_date": "2025-01-13T00:00:00.000",
+   "parcel_number": "0047C112"
+  },
+  {
+   "closed_roll_year": "2025",
+   "current_sales_date": "2025-01-31T00:00:00.000",
+   "parcel_number": "0060174"
+  },
+  {
+   "closed_roll_year": "2025",
+   "current_sales_date": "2025-03-18T00:00:00.000",
+   "parcel_number": "0062012"
+  },
+  {
+   "closed_roll_year": "2025",
+   "current_sales_date": "2025-01-16T00:00:00.000",
+   "parcel_number": "0062058"
+  },
+  {
+   "closed_roll_year": "2025",
+   "current_sales_date": "2025-01-17T00:00:00.000",
+   "parcel_number": "0069030"
+  },
+  {
+   "closed_roll_year": "2025",
+   "current_sales_date": "2025-01-06T00:00:00.000",
+   "parcel_number": "0069053"
+  },
+  {
+   "closed_roll_year": "2025",
+   "current_sales_date": "2025-03-21T00:00:00.000",
+   "parcel_number": "0093059"
+  },
+  {
+   "closed_roll_year": "2025",
+   "current_sales_date": "2025-02-04T00:00:00.000",
+   "parcel_number": "0099028"
+  },
+  {
+   "closed_roll_year": "2025",
+   "current_sales_date": "2025-02-07T00:00:00.000",
+   "parcel_number": "0099040"
+  }
+ ],
+ "where": "(closed_roll_year = '2025' AND current_sales_date >= '2016-12-11') AND current_sales_date >= '2025-01-01T00:00:00' AND current_sales_date < '2026-01-01T00:00:00'"
+}

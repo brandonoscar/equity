@@ -1,0 +1,155 @@
+{
+ "rows": [
+  {
+   "block": "5",
+   "charge_types": "T",
+   "location": "TESTOWNER 93429E",
+   "lot": "9.01",
+   "owner": "TESTOWNER 21F820",
+   "qualifier": "P0001",
+   "report_date": "2025-09-19",
+   "total": "297.17"
+  },
+  {
+   "block": "5",
+   "charge_types": "T",
+   "location": "TESTOWNER 93429E",
+   "lot": "9.01",
+   "owner": "TESTOWNER 21F820",
+   "qualifier": "P0002",
+   "report_date": "2025-09-19",
+   "total": "297.17"
+  },
+  {
+   "block": "6",
+   "charge_types": "T",
+   "location": "TESTOWNER 6391EC",
+   "lot": "10",
+   "owner": "TESTOWNER 0027DD LLC",
+   "qualifier": "",
+   "report_date": "2025-09-19",
+   "total": "392.63"
+  },
+  {
+   "block": "9.01",
+   "charge_types": "TWS",
+   "location": "TESTOWNER 8CCE18",
+   "lot": "6.01",
+   "owner": "TESTOWNER 92D3E7 LLC",
+   "qualifier": "C0205",
+   "report_date": "2025-09-19",
+   "total": "12,816.93"
+  },
+  {
+   "block": "9.01",
+   "charge_types": "WS",
+   "location": "TESTOWNER 317A99",
+   "lot": "6.01",
+   "owner": "TESTOWNER F0F396",
+   "qualifier": "C0304",
+   "report_date": "2025-09-19",
+   "total": "182.69"
+  },
+  {
+   "block": "9.01",
+   "charge_types": "WS",
+   "location": "TESTOWNER 0A9A13",
+   "lot": "8.01",
+   "owner": "TESTOWNER 67A0C0",
+   "qualifier": "",
+   "report_date": "2025-09-19",
+   "total": "2,810.48"
+  },
+  {
+   "block": "12.01",
+   "charge_types": "WS",
+   "location": "TESTOWNER 8124AD",
+   "lot": "17",
+   "owner": "TESTOWNER BF933A",
+   "qualifier": "",
+   "report_date": "2025-09-19",
+   "total": "6,376.80"
+  },
+  {
+   "block": "15.01",
+   "charge_types": "WS",
+   "location": "TESTOWNER DD2B7D",
+   "lot": "55",
+   "owner": "TESTOWNER F08C2D",
+   "qualifier": "",
+   "report_date": "2025-09-19",
+   "total": "1,600.84"
+  },
+  {
+   "block": "16",
+   "charge_types": "WS",
+   "location": "TESTOWNER 32A77C",
+   "lot": "4",
+   "owner": "TESTOWNER A30DE8",
+   "qualifier": "",
+   "report_date": "2025-09-19",
+   "total": "2,413.47"
+  },
+  {
+   "block": "17",
+   "charge_types": "WS",
+   "location": "TESTOWNER 12CF22",
+   "lot": "6.01",
+   "owner": "TESTOWNER 015A30",
+   "qualifier": "",
+   "report_date": "2025-09-19",
+   "total": "1,149.47"
+  },
+  {
+   "block": "19",
+   "charge_types": "WS",
+   "location": "TESTOWNER 7FB791",
+   "lot": "11",
+   "owner": "TESTOWNER 0E0D6A",
+   "qualifier": "",
+   "report_date": "2025-09-19",
+   "total": "421.38"
+  },
+  {
+   "block": "30.01",
+   "charge_types": "TWS",
+   "location": "TESTOWNER 4CCB1E",
+   "lot": "34",
+   "owner": "TESTOWNER 971B4E LLC",
+   "qualifier": "",
+   "report_date": "2025-09-19",
+   "total": "44,762.35"
+  },
+  {
+   "block": "36",
+   "charge_types": "WS",
+   "location": "TESTOWNER 9643FF",
+   "lot": "27.01",
+   "owner": "TESTOWNER 7B2F9E LLC",
+   "qualifier": "",
+   "report_date": "2025-09-19",
+   "total": "2,133.45"
+  },
+  {
+   "block": "39",
+   "charge_types": "WS",
+   "location": "TESTOWNER 5702EC",
+   "lot": "1",
+   "owner": "TESTOWNER 9A8A2E",
+   "qualifier": "C0106",
+   "report_date": "2025-09-19",
+   "total": "698.99"
+  },
+  {
+   "block": "48",
+   "charge_types": "TWS",
+   "location": "TESTOWNER 689F39",
+   "lot": "12",
+   "owner": "TESTOWNER 6C51A3 LLC",
+   "qualifier": "",
+   "report_date": "2025-09-19",
+   "total": "7,892.00"
+  }
+ ],
+ "url": "https://redbanknj.org/Archive.aspx?ADID=186"
+}

@@ -1,0 +1,46 @@
+source_id: nj.berlin_twp.tax_sale
+state: NJ
+county_fips: "34007"   # Camden County (Township of Berlin)
+# Township of Berlin Tax Collector's list of 2026 tax sale properties, September 23, 2026: 92
+# properties, $142,300.79. Unpaid municipal charges are a lien on the land, which the Collector
+# sells as a tax sale certificate. The file prints no date and no owner: the date is the one its
+# link gives, the amount the last column (the whole amount sold, municipal charges added). Block,
+# lot and qualifier with the municipality code make the PAMS_PIN of nj.statewide.parcels. One list
+# per sale: a later sale's list is another file.
+api: pdf
+min_interval_s: 2.5
+url: https://berlintwp.com/wp-content/uploads/2026/09/Sept-23rd-Tax-Sale-List-2026-Tax-Sale-Properties-New.pdf
+header: Block
+pdf_blocks:
+  start: '^ *[0-9]+[0-9. ]*[^a-z]*[0-9]\.[0-9]{2}'
+  drop: '^ *(?:Grand )?Totals?(?![A-Z])'
+  regions: {block: [10, 55], lot: [55, 95], qual: [95, 135], owner: [135, 330], amount: [500, 700]}   # the columns' x positions
+  line_sep: " >> "
+  fields:
+    block: {region: block, pattern: '^ *([0-9]+(?:\.[0-9]+)?)\.? *(?: >> |$)'}
+    lot: {region: lot, pattern: '^ *([0-9]+(?:\.[0-9]+)?)\.? *(?:,[^>]*)?(?: >> |$)'}
+    qualifier: {region: qual, pattern: '^[ -]*([A-Z][A-Z0-9]*)[ -]*(?: >> |$)'}
+    location: {region: owner, pattern: '^ *(.+?) *(?: >> |$)'}
+    total: {region: amount, pattern: '^[ $]*([0-9][0-9,]*\.[0-9]{2})'}
+  require: [block, lot, location, total]
+listed_on: as_of   # the file prints no date
+list_date: "2026-09-23"   # 'List of 2026 Tax Sale Properties - Sept 23rd' on the township's page
+date_field: as_of
+join_fields:
+  pin: {fields: [block, lot, qualifier], sep: _, prefix: "0406_", optional: [qualifier]}
+uid: [block, lot, qualifier]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Township of Berlin NJ tax sale list (unpaid municipal charges)
+amount: total
+tax_sale_events:
+  - {stage: offered, date: listed, amount: total}
+parties:
+  - {role: creditor, const: Township of Berlin Tax Collector, person_names: false}
+extra_pii: [location]
+parcel: {kind: pin, field: pin, county_fips: "34007"}   # nj.statewide.parcels PAMS_PIN
+terms:
+  url: https://berlintwp.com/current-legal-notices-and-internet-archives/
+  summary: "Township of Berlin NJ Tax Collector's advertised tax sale list (N.J.S.A. 54:5-25 notice), a free PDF on the municipality's own site, no login, CAPTCHA or fee; no license or reuse restriction stated in the file. berlintwp.com/robots.txt sets no rule for the path."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

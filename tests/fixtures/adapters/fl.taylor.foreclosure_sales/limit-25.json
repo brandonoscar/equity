@@ -1,0 +1,35 @@
+{
+ "rows": [
+  {
+   "address": "6895 TEST ST",
+   "case_no": "26-057 CA",
+   "defendants": "TESTOWNER 549222",
+   "judgment": "$95,605.71",
+   "listing_url": "https://taylorclerk.com/departments/foreclosure-sales/",
+   "sale_date": "2027-01-07",
+   "status": "scheduled"
+  },
+  {
+   "address": "6330 TEST ST",
+   "case_no": "22-696 CA",
+   "defendants": "TESTOWNER B67A85",
+   "judgment": "$55,324.91",
+   "listing_url": "https://taylorclerk.com/departments/foreclosure-sales/",
+   "sale_date": "2027-01-07",
+   "status": "scheduled"
+  },
+  {
+   "address": "1977 TEST ST",
+   "case_no": "25-192 CA",
+   "defendants": "TESTOWNER 204BCB",
+   "judgment": "$190,990.72",
+   "listing_url": "https://taylorclerk.com/departments/foreclosure-sales/",
+   "sale_date": "2027-02-04",
+   "status": "scheduled"
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://taylorclerk.com/departments/foreclosure-sales/"
+ ]
+}

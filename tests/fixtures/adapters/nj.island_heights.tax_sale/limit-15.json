@@ -1,0 +1,101 @@
+{
+ "rows": [
+  {
+   "block": "18",
+   "list_date": "2026-11-29",
+   "lot": "4",
+   "owner": "TESTOWNER CD4DC0",
+   "qualifier": "",
+   "total": "7,206.58"
+  },
+  {
+   "block": "22",
+   "list_date": "2026-11-29",
+   "lot": "1",
+   "owner": "TESTOWNER 2E36D5",
+   "qualifier": "",
+   "total": "6,319.92"
+  },
+  {
+   "block": "25",
+   "list_date": "2026-11-29",
+   "lot": "8",
+   "owner": "TESTOWNER 9C59C9",
+   "qualifier": "",
+   "total": "1,227.43"
+  },
+  {
+   "block": "28",
+   "list_date": "2026-11-29",
+   "lot": "17",
+   "owner": "TESTOWNER FBB41C",
+   "qualifier": "",
+   "total": "782.82"
+  },
+  {
+   "block": "28",
+   "list_date": "2026-11-29",
+   "lot": "25",
+   "owner": "TESTOWNER 539E7B",
+   "qualifier": "",
+   "total": "299.76"
+  },
+  {
+   "block": "34",
+   "list_date": "2026-11-29",
+   "lot": "17",
+   "owner": "TESTOWNER 9BAA6A",
+   "qualifier": "",
+   "total": "904.29"
+  },
+  {
+   "block": "36",
+   "list_date": "2026-11-29",
+   "lot": "7",
+   "owner": "TESTOWNER 2AFF0C",
+   "qualifier": "",
+   "total": "1,163.14"
+  },
+  {
+   "block": "38.01",
+   "list_date": "2026-11-29",
+   "lot": "3",
+   "owner": "TESTOWNER 99AAB0",
+   "qualifier": "",
+   "total": "578.41"
+  },
+  {
+   "block": "39.01",
+   "list_date": "2026-11-29",
+   "lot": "1.01",
+   "owner": "TESTOWNER EA8C3C",
+   "qualifier": "C08B",
+   "total": "255.46"
+  },
+  {
+   "block": "46",
+   "list_date": "2026-11-29",
+   "lot": "31",
+   "owner": "TESTOWNER C4AE7F",
+   "qualifier": "",
+   "total": "708.06"
+  },
+  {
+   "block": "47",
+   "list_date": "2026-11-29",
+   "lot": "5",
+   "owner": "TESTOWNER AF2D5B",
+   "qualifier": "",
+   "total": "293.61"
+  },
+  {
+   "block": "48",
+   "list_date": "2026-11-29",
+   "lot": "1",
+   "owner": "TESTOWNER 7D6B28 LLC",
+   "qualifier": "",
+   "total": "1,032.61"
+  }
+ ],
+ "url": "https://islandheightsborough.gov/wp-content/uploads/2026/12/Tax-Sale-List-2026-12-29-2026.pdf"
+}
