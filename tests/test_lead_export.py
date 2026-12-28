@@ -186,7 +186,8 @@ def test_intake_writes_every_claim_in_the_template_columns(
     assert j1["Equity estimate basis"] == (
         "value 36061-1 1.00 appraised 2026 source not named; 36061-2 1.00 appraised 2025 "
         "source not named; mortgages not checked in every county of the debtor's parcels "
-        "(no recorder index loaded): no estimate")  # fmt: skip
+        "(no recorder index loaded, or not all its mortgages are tied to parcels): "
+        "no estimate")  # fmt: skip
     assert (i2["Equity estimate basis"], i3["Equity estimate basis"]) == (
         "no parcel value loaded: no estimate", "")  # fmt: skip
     # Registry entities linked to the debtor, and the parcels they own.
