@@ -29,7 +29,9 @@ Config keys (see config/states/README.md):
            as the id '12345' another source uses);
            tax_year may also be {as_retrieved: true}: the layer has no roll-year field and
            publishes current values, so the values are recorded as observed on the retrieval
-           date (tax_year = that date's year, valid_from = that date, never a guessed Jan 1);
+           date (tax_year = that date's year, valid_from = that date, never a guessed Jan 1).
+           A config that maps homestead and tax_year but no value still keeps the flag, on an
+           assessment row without amounts;
            or {present: field} ('Y' when the field holds any code, else unknown: an exemption
            code column that is blank for everyone who has none)
            or {positive: field} ('Y' when the amount is above 0, else unknown: an exemption
@@ -1357,16 +1359,19 @@ class StateParcelAdapter(ArcGISCountyAdapter):
                 "appraised_total": _money(self._get(a, "total_value")),
                 "assessed_value": _money(self._get(a, "assessed_value")),
             }
-            if year_raw and year_raw.split(".")[0].isdigit() and any(values.values()):
-                year = int(year_raw.split(".")[0])
+            homestead = parse_homestead(self._get(a, "homestead"))
+            # a roll that publishes no value at all still says who lives there
+            flag_only = homestead is not None and not set(VALUE_FIELDS) & set(cfg.fields)
+            has_year = bool(year_raw) and str(year_raw).split(".")[0].isdigit()
+            if has_year and (any(values.values()) or flag_only):
+                year = int(str(year_raw).split(".")[0])
                 if 1800 <= year <= 2200:
                     start = (
                         observed if as_retrieved else _valid_from(year, cfg.assessment_valid_from)
                     )
                     yield ctx.fact("parcel_assessment", parcel_uid=uid, tax_year=year,
                                    valid_from=start,
-                                   homestead=parse_homestead(self._get(a, "homestead")),
-                                   **values)  # fmt: skip
+                                   homestead=homestead, **values)  # fmt: skip
 
     def _lender(
         self, ctx: RecordContext, a: Mapping[str, Any], uid: str, observed: date

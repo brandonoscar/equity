@@ -9,6 +9,11 @@ place, gap, confirmed}. A candidate is a lead for a person: the licence, publish
 and fields are checked before any config is written (as for every source). With an earlier day's
 file in --out, the run also lists what is new since then.
 
+A catalog that is down, or answers with an error or with nothing at all where it had candidates
+before, does not erase that history: its earlier candidates are carried into the day's file, so
+they are not listed as new when it is back. When no search worked, no file is written and the run
+fails.
+
 Ranking is by the gap a candidate fills, from the same source rows as the county coverage page
 (equity.county_coverage): 3 its county has no source of that group, 2 its state has a county
 without one, 1 the place is unknown, 0 the county already has one. The place is read from the
@@ -93,11 +98,21 @@ def normalize(url: str) -> str:
     return (u.netloc + path).lower()
 
 
+def _results(content: bytes) -> list[dict[str, Any]]:
+    """The `results` list of a catalog's answer. An answer without one is an error, whatever its
+    HTTP status (ArcGIS sends {"error": ...} with status 200)."""
+    data = json.loads(content)
+    rows = data.get("results") if isinstance(data, dict) else None
+    if not isinstance(rows, list):
+        raise ValueError(f"no results list in {str(data)[:200]}")
+    return rows
+
+
 def arcgis(client: PoliteClient, term: str, num: int) -> list[dict[str, Any]]:
     q = f'title:"{term}" AND (type:"Feature Service" OR type:"Map Service")'
     resp = client.get(ARCGIS, {"q": q, "f": "json", "num": str(num),
                                "sortField": "modified", "sortOrder": "desc"})  # fmt: skip
-    rows = json.loads(resp.content).get("results") or []
+    rows = _results(resp.content)
     out = []
     for r in rows:
         day = datetime.fromtimestamp(int(r.get("modified") or 0) / 1000, tz=UTC).date()
@@ -121,7 +136,7 @@ def _words(*parts: Any) -> str:
 
 def socrata(client: PoliteClient, term: str, num: int) -> list[dict[str, Any]]:
     resp = client.get(SOCRATA, {"q": term, "limit": str(num), "only": "dataset"})
-    rows = json.loads(resp.content).get("results") or []
+    rows = _results(resp.content)
     out = []
     for r in rows:
         res, meta = r.get("resource") or {}, r.get("metadata") or {}
@@ -142,7 +157,7 @@ def data_gov(client: PoliteClient, term: str, num: int) -> list[dict[str, Any]]:
     it is the same candidate as in ArcGIS Online."""
     resp = client.get(DATA_GOV, {"q": f'"{term}"', "per_page": str(num)})
     out = []
-    for r in json.loads(resp.content).get("results") or []:
+    for r in _results(resp.content):
         d = r.get("dcat") or {}
         links = [str(x.get("accessURL") or x.get("downloadURL") or "")
                  for x in d.get("distribution") or [] if isinstance(x, dict)]  # fmt: skip
@@ -296,6 +311,20 @@ def coverage_rows() -> list[Any]:
                     refresh.publisher_updates())  # fmt: skip
 
 
+CATALOGS = {"arcgis": arcgis, "socrata": socrata, "data.gov": data_gov}
+
+
+def carried(before: Mapping[str, dict[str, Any]], cands: Iterable[dict[str, Any]],
+            lost: set[tuple[str, str]], known: set[str],
+            cutoff: str) -> list[dict[str, Any]]:  # fmt: skip
+    """The earlier candidates a failed (catalog, term) search would have found again, still
+    recent and not configured since."""
+    now = {c["key"] for c in cands}
+    return [c for k, c in before.items() if k not in now and k not in known
+            and (str(c.get("catalog")), str(c.get("term"))) in lost
+            and str(c.get("modified") or "") >= cutoff]  # fmt: skip
+
+
 def run(
     out: Path,
     client: PoliteClient | None = None,
@@ -309,16 +338,24 @@ def run(
     types = record_types(cfg)
     found: list[dict[str, Any]] = []
     failed: list[str] = []
+    lost: set[tuple[str, str]] = set()  # (catalog, term) searches that did not work
+    answers: Counter[str] = Counter()
+    searched = {(name, str(t)) for name in CATALOGS for s in types.values() for t in s["terms"]}
     for kind, spec in types.items():
         for term in spec["terms"]:
-            for search in (arcgis, socrata, data_gov):
+            for name, search in CATALOGS.items():
                 try:
                     rows = search(client, str(term), int(cfg["per_term"]))
                 except Exception as e:  # one catalog down must not lose the others' results
-                    failed.append(f"{search.__name__} {term!r}: {type(e).__name__}")
+                    failed.append(f"{name} {term!r}: {type(e).__name__}")
+                    lost.add((name, str(term)))
                     continue
+                answers[name] += len(rows)
                 found += [{**c, "record_type": kind} for c in rows]
-    cands = candidates(found, known_urls(config_dir), now, int(cfg["max_age_days"]),
+    if searched and lost >= searched:
+        raise RuntimeError(f"no catalog could be searched: {'; '.join(failed[:3])}")
+    known = known_urls(config_dir)
+    cands = candidates(found, known, now, int(cfg["max_age_days"]),
                        [*(cfg.get("exclude_title_words") or []),
                         *(cfg.get("exclude_title_phrases") or [])])  # fmt: skip
     out.mkdir(parents=True, exist_ok=True)
@@ -327,6 +364,11 @@ def run(
     before: dict[str, dict[str, Any]] = {}
     if earlier:
         before = {c["key"]: c for c in json.loads(earlier[-1].read_text())["candidates"]}
+    for name in CATALOGS:  # not one row for any term, from a catalog that had candidates
+        if not answers[name] and any(c.get("catalog") == name for c in before.values()):
+            if not any(n == name for n, _ in lost):
+                failed.append(f"{name}: no rows for any term")
+            lost |= {s for s in searched if s[0] == name}
     have, full = filled(coverage_rows() if coverage is None else coverage)
     points: dict[tuple[float, float], tuple[str, str]] = {}
     abroad: set[str] = set()
@@ -359,7 +401,9 @@ def run(
             c["confirmed"] = probe(client, str(c["url"]), types)
         except Exception:  # a refusal (robots.txt, 403) or a dead host: left as not read
             c["confirmed"] = None
-    (out / f"{day}.json").write_text(json.dumps({"day": day, "candidates": cands}, indent=1))
+    cutoff = (now - timedelta(days=int(cfg["max_age_days"]))).date().isoformat()
+    kept = [*cands, *carried(before, cands, lost, known, cutoff)]
+    (out / f"{day}.json").write_text(json.dumps({"day": day, "candidates": kept}, indent=1))
     return {"day": day, "candidates": len(cands), "new": new, "failed": failed,
             "abroad": len(abroad),
             "compared_with": earlier[-1].stem if earlier else None}  # fmt: skip

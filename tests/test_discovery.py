@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+
+import pytest
 
 from equity import discovery
 
@@ -181,7 +184,7 @@ def test_data_gov_is_searched_and_one_catalog_down_keeps_the_others(tmp_path: Pa
     got = discovery.run(tmp_path / "o", client, NOW, _typed(tmp_path), [])  # type: ignore[arg-type]
     assert [(c["title"], c["place"], c["catalog"]) for c in got["new"]] == [
         ("Recorded Deeds", "17097", "data.gov")]  # fmt: skip
-    assert not got["failed"]
+    assert {f.split()[0] for f in got["failed"]} == {"arcgis"}  # {"results": null} is no answer
 
 
 def test_a_catalog_that_fails_is_named(tmp_path: Path) -> None:
@@ -224,3 +227,59 @@ def test_underscores_in_a_title_are_spaces() -> None:
               "term": "deed"}]  # fmt: skip
     got = discovery.candidates(found, set(), NOW, 365, ["deed restrictions"])
     assert [c["title"] for c in got] == ["Old_Deed_Index_2025"]
+
+
+def _weekly(tmp_path: Path, second: Any) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Two weeks with one deed index: `second` stands in for ArcGIS Online in week two, and all
+    is well again in week three."""
+    out, cfg = tmp_path / "o", _typed(tmp_path)
+    layer = [_ag("Deed index", "https://h.gov/x/FeatureServer", 3)]
+    row = {"resource": {"id": "abcd-1234", "name": "Deed list", "updatedAt": "2026-11-01"},
+           "metadata": {"domain": "data.x.gov"}}  # fmt: skip
+    discovery.run(out, FakeClient(layer, [row]), NOW, cfg, [])  # type: ignore[arg-type]
+
+    class Odd(FakeClient):
+        def get(self, url: str, params: dict[str, str] | None = None) -> _Resp:
+            if url == discovery.ARCGIS:
+                return _Resp(json.dumps(second).encode())
+            return super().get(url, params)
+
+    week2 = discovery.run(out, Odd([], [row]), datetime(2026, 11, 30, tzinfo=UTC), cfg, [])  # type: ignore[arg-type]
+    week3 = discovery.run(out, FakeClient(layer, [row]), datetime(2026, 12, 7, tzinfo=UTC), cfg, [])  # type: ignore[arg-type]
+    return week2, week3
+
+
+@pytest.mark.parametrize("answer", [{"error": {"code": 500, "message": "x"}}, {}, [],
+                                    {"results": []}])  # fmt: skip
+def test_a_catalogs_bad_week_does_not_erase_its_history(tmp_path: Path, answer: Any) -> None:
+    week2, week3 = _weekly(tmp_path, answer)
+    assert any(f.startswith("arcgis") for f in week2["failed"])
+    assert week2["new"] == [] and week3["new"] == [] and week3["failed"] == []
+
+
+def test_a_layer_really_taken_down_leaves_the_history(tmp_path: Path) -> None:
+    other = {"results": [_ag("Deed book", "https://h.gov/y/FeatureServer", 3)]}
+    week2, week3 = _weekly(tmp_path, other)
+    assert week2["failed"] == [] and [c["title"] for c in week2["new"]] == ["Deed book"]
+    assert [c["title"] for c in week3["new"]] == ["Deed index"]
+
+
+def test_when_no_catalog_answers_the_run_fails_and_writes_nothing(tmp_path: Path) -> None:
+    class Down(FakeClient):
+        def get(self, url: str, params: dict[str, str] | None = None) -> _Resp:
+            return _Resp(b'{"error": {"code": 503}}')
+
+    with pytest.raises(RuntimeError, match="no catalog could be searched"):
+        discovery.run(tmp_path / "o", Down([], []), NOW, _typed(tmp_path), [])  # type: ignore[arg-type]
+    assert not list(tmp_path.glob("o/*.json"))
+
+
+def test_the_weekly_job_opens_an_issue_exactly_when_there_is_something_new(tmp_path: Path) -> None:
+    job = (Path(__file__).parents[1] / ".github" / "workflows" / "discovery.yml").read_text()
+    (pattern,) = re.findall(r"grep -Eq '([^']+)' found\.md", job)
+    client = FakeClient([_ag("Deed index", "https://h.gov/x/FeatureServer", 3)], [])
+    cfg = _typed(tmp_path)
+    first = discovery.run(tmp_path / "o", client, NOW, cfg, [])  # type: ignore[arg-type]
+    again = discovery.run(tmp_path / "o", client, datetime(2026, 11, 30, tzinfo=UTC), cfg, [])  # type: ignore[arg-type]
+    assert re.search(pattern, discovery.markdown(first), re.M)
+    assert again["new"] == [] and not re.search(pattern, discovery.markdown(again), re.M)

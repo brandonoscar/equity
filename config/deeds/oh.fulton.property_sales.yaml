@@ -15,6 +15,7 @@ single_partition: true
 order_by: [PARCELID]
 select: [PARCELID, SaleDate, SaleAmount, ValidSale]
 date_field: SaleDate         # text, M/D/YYYY
+date_format: {SaleDate: mdy}
 uid: [PARCELID, SaleDate]
 doc_type: DEED
 doc_type_raw: Fulton County OH property sale
