@@ -40,6 +40,12 @@ judgment was paid.
 Partitions: one per day filed, first_day through index_lag_days ago. A release entered later
 appears when that day is fetched again.
 
+Hancock's case page prints its parties without saying who is creditor and who is debtor: the kind
+comes from the day's result list, by name (a name the list does not have is left out: data_issue
+'party_role_unread'). Its clerk writes court, date, amount and rate into one docket entry
+("Original Court: ... Rendered Dt: ... Jdgmt Aount: ...") for judgments of the county's own common
+pleas court; certificates from other courts, and tax liens, show no amount.
+
 Never read or stored: dates of birth, attorneys, aliases, docket text other than the fields named
 above, serial and tax account numbers, parties of other kinds (children, witnesses) and images.
 """
@@ -159,23 +165,34 @@ _LIEN = re.compile(r'<li class="lienLabel">(.*?)</li>\s*<li class="lienInfo">(.*
 _JUDGMENTS = re.compile(r"<span>Judgments:</span>.*?</table>", _S)
 _ENTRY_CELL = re.compile(r'<td class="formattedText">(.*?)</td>', _S)
 _LAST_LINE = re.compile(r"^(?P<city>[^,]+?),?\s+(?P<st>[A-Z]{2})\s+(?P<zip>\d{5})(?:-?\d{4})?\b")
-# Allen's docket entry, in its older and its newer wording: every label it prints, so that each
-# value ends where the next label begins, and the field each kept one is.
+# Hancock's page names its parties without saying which is which: a party's block, up to its aliases
+# and attorneys.
+_NAMED = re.compile(
+    r'<span class="pty-name[^>]*>(.*?)</span>(.*?)(?=pty-affl|pty-ptyAtty|<span class="pty-name|$)',
+    _S,
+)
+_ONE_ADDRESS = re.compile(r'<div class="state-city-zip">.*?</div>', _S)
+# Allen's docket entry, in its older and its newer wording, and Hancock's: every label they print,
+# so that each value ends where the next label begins, and the field each kept one is.
 _ENTRY = ("Court", "County", "St", "Rendered Dt", "Case #", "Foreign #", "Execution #",
           "Jdgmt Amt", "Interest", "Per", "From Date", "Cost", "Title", "Attorney", "Filed",
           "Rels Dt", "RENDERED DATE", "ORIGINAL CASE", "FR", "JUDGMENT AMOUNT", "INTEREST", "PER",
-          "INTEREST START DATE", "TOTAL COST", "JUDGMENT TOTAL WITH COSTS", "FILED")  # fmt: skip
+          "INTEREST START DATE", "TOTAL COST", "JUDGMENT TOTAL WITH COSTS", "FILED",
+          "Original Court", "Original Court Case Number", "Interest Rate",
+          "Interest Start Date", "Jdgmt Aount")  # as printed  # fmt: skip
 _ENTRY_RX = re.compile(r"(?:^|(?<=\s))(" + "|".join(map(re.escape, _ENTRY)) + r"):")
 _ENTRY_LIEN = {"Court": "Court", "FR": "Court", "ORIGINAL CASE": "Court",
+               "Original Court": "Court",
                "Rendered Dt": "Rendered Date", "RENDERED DATE": "Rendered Date",
                "Rels Dt": "Released"}  # fmt: skip
-_ENTRY_AMOUNT = {"Jdgmt Amt": "Amount", "JUDGMENT AMOUNT": "Amount", "Interest": "Interest",
-                 "INTEREST": "Interest", "Per": "Per", "PER": "Per", "Cost": "Cost",
+_ENTRY_AMOUNT = {"Jdgmt Amt": "Amount", "Jdgmt Aount": "Amount", "JUDGMENT AMOUNT": "Amount",
+                 "Interest": "Interest", "INTEREST": "Interest", "Interest Rate": "Interest",
+                 "Per": "Per", "PER": "Per", "Cost": "Cost",
                  "TOTAL COST": "Cost"}  # fmt: skip
 # Docket entries that file a release of the whole lien.
 _RELEASE = re.compile(
     r"^(?:RELEASE (?:OF LI?EI?N|OF JUDGMENT|CERT(?:IFICATE)? OF JUDGMENT|AND SATISFACTION OF)"
-    r"|JUDGMENT LIEN RELEASE|CERTIFICATE OF JUDGMENT RELEASE)\b"
+    r"|JUDGMENT LIEN RELEASE|CERTIFICATE OF JUDGMENT RELEASE|(?:[A-Z]+[_-])?LIEN RELEASE)\b"
 )
 _PERCENT = re.compile(r"(\d+(?:\.\d+)?)\s*%")
 LIEN_FIELDS = ("Court", "Rendered Date", "Released", "Tax Amount",
@@ -198,13 +215,14 @@ def read_rows(page: str) -> list[dict[str, str]]:
             continue
         row = dict(zip(labels, map(plain, cells), strict=True))
         rows.append({"number": row["Case Number"], "filed": row["File Date"],
-                     "link": html.unescape(link.group(1))})  # fmt: skip
+                     "link": html.unescape(link.group(1)), "name": row.get("Party/Company", ""),
+                     "kind": row.get("Party Type", "")})  # fmt: skip
     return rows
 
 
 def docket_fields(entry: str) -> dict[str, str]:
-    """Allen's 'Court: X County: Y ... Jdgmt Amt: 914.90 ...' as {label: value}; blank values and
-    entries of any other kind give nothing."""
+    """Allen's and Hancock's 'Court: X ... Rendered Dt: ... Jdgmt Amt: 914.90 ...' as
+    {label: value}; blank values and entries of any other kind give nothing."""
     parts = _ENTRY_RX.split(entry)
     out = {k: v.strip() for k, v in zip(parts[1::2], parts[2::2], strict=True) if v.strip()}
     return out if {"Rendered Dt", "RENDERED DATE", "Rels Dt"} & set(out) else {}
@@ -219,8 +237,28 @@ def docket_entries(page: str) -> Iterator[tuple[str, str]]:
                 yield plain(first.group(1)), plain(cell)
 
 
-def read_case(page: str) -> dict[str, Any]:
-    """The kept fields of a case's page."""
+def unlabelled_parties(page: str, listed: Mapping[str, str]) -> tuple[list[dict[str, Any]], int]:
+    """(parties, how many names the result list does not explain) of a page that prints names
+    without their kind. `listed`: the kind the day's result list gives each name of the case."""
+    kinds = {key(name): kind.lower() for name, kind in listed.items()}
+    parties: list[dict[str, Any]] = []
+    unread = 0
+    for raw, rest in _NAMED.findall(page):
+        name = plain(raw)
+        kind = kinds.get(key(name))
+        if not name:
+            continue
+        if kind is None:
+            unread += 1
+        elif kind in ROLES:
+            last = _ONE_ADDRESS.search(rest)  # the first address, where a party has several
+            lines = [plain(x) for x in _ADDRESS.findall(rest[: last.end()] if last else "")]
+            parties.append({"role": ROLES[kind], "name": name, "address": [x for x in lines if x]})
+    return parties, unread
+
+
+def read_case(page: str, listed: Mapping[str, str] | None = None) -> dict[str, Any]:
+    """The kept fields of a case's page. `listed`: see unlabelled_parties."""
     head = {plain(k).rstrip(":"): plain(v) for k, v in _HEADER.findall(page)}
     parties = []
     for name, kind, rest in _PARTY.findall(page):
@@ -228,6 +266,9 @@ def read_case(page: str) -> dict[str, Any]:
         if role and plain(name):
             lines = [plain(x) for x in _ADDRESS.findall(rest)]
             parties.append({"role": role, "name": plain(name), "address": [x for x in lines if x]})
+    unread = 0
+    if 'class="pty-cd' not in page:
+        parties, unread = unlabelled_parties(page, listed or {})
     printed = {plain(k): plain(v) for k, v in _LIEN.findall(page)}
     lien = {k: printed[k] for k in LIEN_FIELDS if printed.get(k)}
     amounts = []
@@ -253,7 +294,8 @@ def read_case(page: str) -> dict[str, Any]:
             amounts.append(row)
     return {"type": head.get("Case Type", ""), "status": head.get("Case Status", ""),
             "filed": head.get("File Date", ""), "parties": parties, "lien": lien,
-            "amounts": amounts, "docket_released": released}  # fmt: skip
+            "amounts": amounts, "docket_released": released,
+            **({"unread_parties": unread} if unread else {})}  # fmt: skip
 
 
 def address(lines: Sequence[str]) -> dict[str, Any] | None:
@@ -295,6 +337,7 @@ class CourtviewEservices(Adapter):
         params = source_params(self.source_id)
         self._transport: CookieTransport | None = None
         self._form: str | None = None  # the open session's Case Type form
+        self._listed: dict[str, dict[str, str]] = {}  # case -> party name -> its kind, last search
         if client is None:
             self._transport = CookieTransport()
             # Meigs drops a connection now and then: retried, spaced further apart.
@@ -408,11 +451,13 @@ class CourtviewEservices(Adapter):
                 if attempt + 1 == SESSION_TRIES:
                     raise
         cases: dict[str, str] = {}
+        self._listed = {}
         for _ in range(MAX_PAGES):
             for r in read_rows(page):
                 if us_date(r["filed"]) != day:
                     raise RuntimeError(f"{self.source_id}: search {day} listed {r['filed']}")
                 cases.setdefault(r["number"], r["link"])
+                self._listed.setdefault(r["number"], {})[r["name"]] = r["kind"]
             more = _NEXT.search(page)
             if more is None:
                 return cases
@@ -425,7 +470,7 @@ class CourtviewEservices(Adapter):
         if "caseDetailHeader" not in page:
             self._form = None
             raise RuntimeError(f"{self.source_id}: no case page for {number}")
-        return read_case(page)
+        return read_case(page, self._listed.get(number))
 
     def fetch(self, request: FetchRequest) -> Fetched:
         """params: day (cases filed that day); limit (fixtures: the first N cases)."""
@@ -501,6 +546,9 @@ class CourtviewEservices(Adapter):
                 address_id=adr["address_id"] if adr else None,
             )  # fmt: skip
             yield ctx.fact("case_party", case_uid=uid, party_id=party_id, role=role)
+        if c.get("unread_parties"):
+            yield ctx.fact("data_issue", issue_code="party_role_unread", target_table="case_party",
+                           detail={"case_uid": uid, "names": c["unread_parties"]})  # fmt: skip
         kind = next((t for t in cfg.case_types.values() if key(t.name) == key(c["type"])), None)
         if kind is None or filed is None:
             yield ctx.fact("data_issue", issue_code="case_category_unmapped",

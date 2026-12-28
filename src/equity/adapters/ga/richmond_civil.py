@@ -11,9 +11,9 @@ A judgment is read from its docket entry ("DEFAULT JUDGMENT", "FINAL CONSENT JUD
 from the list's disposition code: the clerk closes dismissed cases with a judgment code too
 (JUDPLE), and a code's date is the closing date. The entries are free text, so config rules
 match a whole entry; a motion, brief, request or certificate that mentions a judgment is not
-one. No amount and no address is shown. An entry that mentions a judgment and that no rule
-and no "not a judgment" word reads is counted and reported (judgment_entry_unread), as is an
-execution (fi. fa.) with no judgment entry before it, and a cancelled execution.
+one. No amount and no address is shown. An entry that mentions a judgment or a fi. fa. and that
+no rule and no "not a judgment" word reads is counted and reported (judgment_entry_unread), as
+is an execution (fi. fa.) with no judgment entry before it, and a cancelled execution.
 
 An answer of more than one page is refused: the site showed 50 of the 68 cases of a three-day
 search and then no second page (checked 2026-12-24); one day and one court fit on one page.
@@ -169,8 +169,8 @@ def _table(page: str, table_id: str) -> list[list[str]]:
 
 def parse_docket(page: str, cfg: RichmondConfig) -> dict[str, Any]:
     """Parties (type, name), and the entries a rule reads: date, kind ("judgment", "event" or
-    "cancelled_execution") and value. `unread` counts entries that mention a judgment and that
-    no rule reads."""
+    "cancelled_execution") and value. `unread` counts entries that mention a judgment or
+    a fi. fa. and that no rule reads."""
     parties = [{"type": r[1].upper(), "name": r[0].strip(" ,")}
                for r in _table(page, "PartyGrid") if len(r) >= 2 and r[0].strip(" ,")]  # fmt: skip
     entries, unread = [], 0
@@ -187,14 +187,14 @@ def parse_docket(page: str, cfg: RichmondConfig) -> dict[str, Any]:
             kind = value = "cancelled_execution"
         if kind:
             entries.append({"date": r[0], "kind": kind, "value": value})
-        elif "JUDGMENT" in words and not cfg.not_a_judgment.search(words):
+        elif re.search(r"JUDGMENT|\bFI FA", words) and not cfg.not_a_judgment.search(words):
             unread += 1
     return {"parties": parties, "entries": entries, "unread": unread}
 
 
 class RichmondCivilJudgments(Adapter):
     source_id: ClassVar[str] = "ga.richmond.civil_judgments"
-    adapter_version: ClassVar[str] = "1"
+    adapter_version: ClassVar[str] = "2"  # 2: more judgment, satisfaction, fi. fa. wordings
     access_method: ClassVar[str] = "html"
     pii_fields: ClassVar[tuple[str, ...]] = ("name",)
 
