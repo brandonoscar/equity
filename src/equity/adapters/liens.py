@@ -21,6 +21,8 @@ Config keys:
                       or, with pdf_columns: {names, cuts, require}, cut at fixed x positions
                       (`cuts`: where each column after the first begins, for right-aligned or
                       two-line headers) and kept when each `require` column matches its regex;
+                      wrap_around: the column whose long text wraps onto the line above its
+                      row, or above and below it;
                       with `files`, cuts and require may each be keyed by file)
                       or nd_cpt (+ url, cid: a North Dakota county on ndpropertytax.org, slices:
                       how many partitions its parcels are read in): the parcels with a tax past
@@ -218,6 +220,9 @@ Config keys:
                       that `more` matches continue its first column
   fill_down           file apis: fields printed only on the first row of a group (a sale date
                       over the sales held that day): an empty cell takes the value above it
+  section_field       file apis: a row with a single non-empty cell is a section heading (a
+                      report's municipality heading): it is not a record, and its text is put
+                      in this field on the rows below it, up to the next heading
   split_note          file apis: {field, pattern, into}: a status printed into a cell ('DOE,
                       JANE-CANCELLED'): the regex's match is cut from field and kept in `into`
   skip_rows           file apis: {field: regex}: rows whose field matches are dropped (a sale
@@ -323,6 +328,16 @@ Config keys:
                       name, any case; shell wildcards allowed for a name that carries the
                       issue date, e.g. 'OpenCertificates*.xlsx': the first match in name order) as
                       the file
+  report_viewer       xlsx: {steps, format}: the file is a Microsoft ReportViewer report on an
+                      ASP.NET page (`url`; Ascent Land Records' Counter Book): the page is read,
+                      then each step is a postback of the page's hidden fields plus the step's
+                      fields ('{today}' in a value: the fetch date, ISO), the session cookie
+                      kept; the report is then exported from the page's ExportUrlBase in
+                      `format` (default EXCELOPENXML) and read as the workbook
+  report_sections     xlsx: true: a report printed with a title above the header, municipality
+                      headings between groups and a totals block after the rows: rows after
+                      the first cell reading `Year` beside `Certificates` (the totals) are
+                      dropped (with fill_down and skip_rows for the groups themselves)
   positive_amount     file apis: true drops rows whose amount is blank or zero (a list that
                       keeps paid-off parcels at 0.00)
   as_of               file apis: {field, after}: a list with no per-row date. The first date
@@ -469,7 +484,8 @@ Config keys:
                          characters removed from the id, e.g. '-'), zfill (optional width:
                          left-pad with zeros an id published as a number, e.g. 13),
                          split (optional separator: one field naming several lots, e.g.
-                         ', '), lstrip_zeros (true: drop leading zeros, as a roll that stores
+                         ', '; with a list of fields, each field is split),
+                         lstrip_zeros (true: drop leading zeros, as a roll that stores
                          '02-24227' as '224227' does), suffix (optional text appended, e.g.
                          '-000': NC OneMap's parno is the county PIN plus a sub-number),
                          rewrite (optional {pattern, replace}: a regex substitution on the id,
@@ -481,7 +497,11 @@ Config keys:
                          match it whole names no lot, e.g. a field that mixes the roll's
                          property ids with another numbering), evidence (optional fields
                          kept in the link's evidence, e.g. how the county itself matched the
-                         document to the lot)}
+                         document to the lot),
+                         prefix (optional {field, map}: map[the row's field] is put before
+                         the id, e.g. a report that prints '0011-00000' under the heading
+                         'City Of Baraboo' for the layer's '206-0011-00000'; a row whose
+                         field is not in the map keeps the id as printed)}
   county_fips         jurisdiction when no parcel names a county (5 digits)
   county_name_field   optional field holding the county name (mapped to FIPS in `state`)
   county_aliases      optional {name in the data: county name}, e.g. {DADE: MIAMI-DADE}
@@ -580,6 +600,7 @@ from equity.adapters import (
 from equity.adapters.arcgis import ArcGISQuery, get_json
 from equity.adapters.arcgis import fetch_all as arcgis_fetch_all
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
+from equity.adapters.fl.citrus_civil import CookieTransport
 from equity.adapters.gsa_search import SEARCH as GSA_SEARCH
 from equity.adapters.gsa_search import export_csv, session_client
 from equity.adapters.http import USER_AGENT, PoliteClient, Response
@@ -838,6 +859,10 @@ def load_lien_config(path: Path) -> LienConfig:
             raise LienConfigError(f"{path.name}: enrich where: need an arcgis or socrata table")
     if not data.get("parcel") and not data.get("county_fips"):
         raise LienConfigError(f"{path.name}: needs parcel or county_fips")
+    prefix = (data.get("parcel") or {}).get("prefix")
+    if prefix is not None and not (isinstance(prefix, dict) and prefix.get("field")
+                                   and isinstance(prefix.get("map"), dict)):  # fmt: skip
+        raise LienConfigError(f"{path.name}: parcel prefix needs a field and a map")
     unknown = set(data.get("facts") or {}) - set(VOCABULARIES[("instrument_fact", "fact")])
     if unknown:
         raise LienConfigError(f"{path.name}: unknown facts {sorted(unknown)}")
@@ -1049,6 +1074,21 @@ def _cell_text(value: Any) -> str:
     if isinstance(value, date):
         return value.isoformat()
     return str(value)
+
+
+_HIDDEN_INPUT = re.compile(r"<input\b[^>]*\btype=\"hidden\"[^>]*>", re.IGNORECASE)
+_ATTR = re.compile(r'\b(name|value)="([^"]*)"')
+EXPORT_URL = re.compile(r'"ExportUrlBase":"([^"]+)"')
+
+
+def form_hidden_fields(page: str) -> dict[str, str]:
+    """An ASP.NET form's hidden fields (__VIEWSTATE, __EVENTVALIDATION, ...), unescaped."""
+    out: dict[str, str] = {}
+    for tag in _HIDDEN_INPUT.findall(page):
+        attrs = dict(_ATTR.findall(tag))
+        if "name" in attrs:
+            out[html.unescape(attrs["name"])] = html.unescape(attrs.get("value", ""))
+    return out
 
 
 def xlsx_table(content: bytes, sheet: int = 0) -> list[list[str]]:
@@ -1947,7 +1987,11 @@ class LienAdapter(Adapter):
     def __init__(self, client: PoliteClient | None = None) -> None:
         ua = str(self.config.get("user_agent") or USER_AGENT)
         gap = float(self.config.get("min_interval_s") or 1.0)
-        if client is None and self.api in SEARCH_APIS:
+        if client is None and self.config.get("report_viewer"):
+            jar = CookieTransport()  # the report lives in the ASP.NET session
+            client = PoliteClient(min_interval_s=gap, user_agent=ua, timeout_s=600.0,
+                                  transport=jar.get, post_transport=jar.post)  # fmt: skip
+        elif client is None and self.api in SEARCH_APIS:
             client = session_client(ua)
         elif client is None and self.config.get("search_export"):
             session = SessionTransport()
@@ -2235,16 +2279,17 @@ class LienAdapter(Adapter):
         page = self.client.get(page_url)
         if page.status != 200:
             raise LienConfigError(f"{self.source_id}: HTTP {page.status} from {page_url}")
-        text = page.content.decode("utf-8", errors="replace")
+        page_text = page.content.decode("utf-8", errors="replace")
         # Relative links resolve against the page's <base href> when it has one, as browsers
         # resolve them (Cobb County's page links its PDF relative to its base).
-        base_tag = re.search(r"""<base\s[^>]*href\s*=\s*["']([^"']+)["']""", text, re.IGNORECASE)
+        base_tag = re.search(r"""<base\s[^>]*href\s*=\s*["']([^"']+)["']""", page_text,
+                             re.IGNORECASE)
         base = urllib.parse.urljoin(page_url, base_tag.group(1)) if base_tag else page_url
         out: list[tuple[str, str]] = []
-        for link in re.finditer(r"""href\s*=\s*["']([^"']+)["']""", text, re.IGNORECASE):
+        for link in re.finditer(r"""href\s*=\s*["']([^"']+)["']""", page_text, re.IGNORECASE):
             href = link.group(1)
             if label is not None:
-                shown = re.match(r"(?is)[^>]*>(.*?)</a>", text[link.end() : link.end() + 2000])
+                shown = re.match(r"(?is)[^>]*>(.*?)</a>", page_text[link.end() : link.end() + 2000])
                 words = re.sub(r"<[^>]+>", " ", shown.group(1)) if shown else ""
                 if not re.search(label, " ".join(html.unescape(words).split())):
                     continue
@@ -2445,6 +2490,27 @@ class LienAdapter(Adapter):
         rows: list[dict[str, Any]] = json.loads(resp.content).get("rows") or []
         return rows
 
+    def _report_export(self, url: str) -> Response:
+        """report_viewer: read the report page, post each step back, then export the rendered
+        report from the page's ExportUrlBase (the same session) in the configured format."""
+        spec = self.config["report_viewer"]
+        today = datetime.now(UTC).date().isoformat()
+        page = self.client.get(url)
+        for step in spec.get("steps") or ():
+            if page.status != 200:
+                break
+            fields = {**form_hidden_fields(page.content.decode("utf-8", "replace")),
+                      **{str(k): str(v).replace("{today}", today) for k, v in step.items()}}
+            page = self.client.post_form(url, fields)
+        if page.status != 200:
+            raise LienConfigError(f"{self.source_id}: HTTP {page.status} from {page.url}")
+        m = EXPORT_URL.search(page.content.decode("utf-8", "replace"))
+        if m is None:
+            raise LienConfigError(f"{self.source_id}: no report export link on {url}")
+        base = m.group(1).replace("\\u0026", "&")
+        return self.client.get(urllib.parse.urljoin(url, base)
+                               + str(spec.get("format", "EXCELOPENXML")))
+
     def _file_rows(self, content: bytes, name: str | None = None) -> list[dict[str, Any]]:
         """Rows of a downloaded workbook, text file or page with Excel and M/D/YYYY dates as
         ISO text, split addresses and the list's as-of date, so normalize reads them like any
@@ -2504,6 +2570,10 @@ class LienAdapter(Adapter):
             table = [[r[i] if i < len(r) else "" for i in cols] for r in table]
         if cfg.get("header_names") and table:
             table = [[str(n) for n in cfg["header_names"]], *table[1:]]
+        if cfg.get("report_sections"):
+            end = next((i for i, r in enumerate(table) if "Year" in r and "Certificates" in r),
+                       len(table))  # fmt: skip
+            table = table[:end]
         as_of = cfg.get("as_of")
         listed = text_date(banner, str(as_of.get("after", ""))) if as_of else None
         rows: list[dict[str, Any]] = []
@@ -2511,8 +2581,16 @@ class LienAdapter(Adapter):
         above: dict[str, str] = {}
         note = cfg.get("split_note")
         skip = {str(k): re.compile(str(v)) for k, v in (cfg.get("skip_rows") or {}).items()}
+        section_field = cfg.get("section_field")
+        section = ""
         for row in table_rows(table):
             out: dict[str, Any] = dict(row)
+            if section_field:
+                cells = [v for v in row.values() if v]
+                if len(cells) == 1:
+                    section = cells[0]
+                    continue
+                out[str(section_field)] = section
             for f in cfg.get("fill_down") or ():
                 out[f] = row.get(f) or above.get(f, "")
                 above[f] = out[f]
@@ -2747,7 +2825,8 @@ class LienAdapter(Adapter):
                 resp = self._search_export(str(request.params.get("file") or export["values"][0]))
             else:
                 url = self.file_url(request.params.get("file"))
-                resp = self.client.get(url)
+                resp = (self._report_export(url) if self.config.get("report_viewer")
+                        else self.client.get(url))  # fmt: skip
             this_year = str(datetime.now(UTC).year)
             unborn = bool(self.config.get("file_years")) and resp.status == 404 and (
                 request.params.get("file") == this_year)  # fmt: skip
@@ -2912,8 +2991,14 @@ class LienAdapter(Adapter):
         """Every lot the row names: a pin spec may list several fields (parcels1..parcels15)."""
         spec = self.config.get("parcel") or {}
         if spec.get("kind") == "pin" and isinstance(spec.get("field"), list):
-            return [self._parcel({**row, "_pin": row.get(f)}, {**spec, "field": "_pin"})
-                    for f in spec["field"]]  # fmt: skip
+            # With split, each listed field may name several lots (a primary PIN beside an
+            # enrich column of additional PINs joined with ' | ').
+            values = [row.get(f) for f in spec["field"]]
+            if spec.get("split"):
+                sep = str(spec["split"])
+                values = [p for v in values for p in str(v or "").split(sep)]
+            return [self._parcel({**row, "_pin": v}, {**spec, "field": "_pin"})
+                    for v in values]  # fmt: skip
         if spec.get("kind") == "pin" and spec.get("split"):
             pins = str(row.get(spec["field"]) or "").split(str(spec["split"]))
             return [self._parcel({**row, "_pin": p}, {**spec, "field": "_pin"}) for p in pins]
@@ -2957,6 +3042,9 @@ class LienAdapter(Adapter):
             for rw in [rules] if isinstance(rules, Mapping) else rules:
                 if pin:
                     pin = re.sub(str(rw["pattern"]), str(rw["replace"]), pin, count=1) or None
+            if pin and spec.get("prefix"):  # {field, map}: a code looked up from a column
+                pre = spec["prefix"]
+                pin = str(pre["map"].get(_text(row.get(pre["field"])) or "", "")) + pin
             if pin is None or not pin.strip("0-. "):  # blank or a zeros placeholder
                 return None, None
                 return None, None
@@ -3362,7 +3450,8 @@ class LienAdapter(Adapter):
             if require and all(isinstance(v, dict) for v in require.values()):
                 require = require[name]
             found = pdf_rows(content, names, [float(c) for c in cuts],
-                             str(cfg["header"]), require=require)  # fmt: skip
+                             str(cfg["header"]), require=require,
+                             wrap_around=cols.get("wrap_around"))  # fmt: skip
             table = [names, *([r[n] for n in names] for r in found)]
         else:
             table = pdf_table(content, str(cfg["header"]))

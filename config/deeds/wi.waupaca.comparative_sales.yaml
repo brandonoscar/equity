@@ -1,0 +1,31 @@
+source_id: wi.waupaca.comparative_sales
+state: WI
+county_fips: "55135"
+# Waupaca County WI "Real Estate Comparative Sales" (county ArcGIS Server Public/OpenData_Tables
+# MapServer table 3, item owner WaupacaCounty_LIO; 24,993 rows on 2026-12-19, recorded
+# 2013-01-02 to 2026-12-16): recorded conveyances with the parcel, register of deeds document
+# number, instrument type (WARRANTY DEED, TRUSTEE'S DEED...), recorded date, transfer fee and
+# consideration. No names. Loaded as DEED instruments with no parties on 55135-<PAR_NUM>
+# ('01  01 12  1' = wi.statewide.parcels PARCELID; both are read without spaces). A document
+# on several parcels is one row per parcel.
+api: arcgis
+layer_url: https://public1.co.waupaca.wi.us/arcgis/rest/services/Public/OpenData_Tables/MapServer/3
+order_by: [OBJECTID]
+select: [OBJECTID, PAR_NUM, DocumentNumber, InstrumentTypeName, RecordedDate, TransferFee,
+         ConsiderationAmount]
+date_field: RecordedDate
+partition: oid
+oid_window: 10000
+uid: [DocumentNumber, PAR_NUM]
+doc_type: DEED
+doc_type_raw: {field: InstrumentTypeName}
+consideration: ConsiderationAmount
+parties: []   # no names in the table
+parcel: {kind: pin, field: PAR_NUM, county_fips: "55135"}   # = wi.statewide.parcels PARCELID
+terms:
+  url: https://www.arcgis.com/home/item.html?id=c0b150765207446b822605add8e9d653
+  summary: "Waupaca County WI Land Information Office open data table 'Real Estate Comparative Sales' (county ArcGIS Server public1.co.waupaca.wi.us), free, no login, token or fee. Item licenseInfo (read 2026-12-19): 'Creative Commons Attribution 4.0 International'. Attribute Waupaca County. public1.co.waupaca.wi.us/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-19
+  robots_checked_on: 2026-12-19
+  cost_model: free
+  use_restrictions: [attribution_required]

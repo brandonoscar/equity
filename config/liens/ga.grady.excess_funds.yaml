@@ -1,0 +1,35 @@
+source_id: ga.grady.excess_funds
+state: GA
+county_fips: "13131"   # Grady County
+# Grady County GA excess tax sale funds list (a text PDF, posted November 2025): sale date
+# (printed on the first row of each sale), map and parcel, former owner, purchaser and the
+# money held for the owner and lienholders (O.C.G.A. 48-4-5). It is owed to former owners, so
+# each row is OTHER with the owner as role 'other' (a possible claimant, not a debtor); the
+# purchaser is kept in the raw row. A new list has a new address: point url at it.
+api: pdf
+url: https://gradycountyga.gov/wp-content/uploads/2025/11/Excess-Funds-2025-Excess.pdf
+header: Date
+pdf_columns:
+  names: [sale_date, map_parcel, owner, purchaser, excess]
+  cuts: [78, 105, 245, 335]
+  require: {map_parcel: '[0-9]', excess: '[0-9]'}
+fill_down: [sale_date]
+us_dates: [sale_date]
+date_field: sale_date
+uid: [map_parcel, sale_date, owner]
+doc_type: OTHER
+doc_type_raw: Grady County GA tax sale excess funds
+amount: excess
+positive_amount: true
+surplus: {sale_type: tax_deed, holder: county, held_on: sale_date}
+parties:
+  - {role: other, name: owner}
+  - {role: other, const: Grady County Tax Commissioner, person_names: false}
+parcel: {kind: pin, field: map_parcel, county_fips: "13131"}
+extra_pii: [purchaser]
+terms:
+  url: https://gradycountyga.gov/
+  summary: "Grady County GA excess tax sale funds list, a free text PDF on the county's site, no login, CAPTCHA or fee; no terms of use or reuse restriction on the site's pages or in the file (read 2026-12-23). gradycountyga.gov/robots.txt allows the path."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

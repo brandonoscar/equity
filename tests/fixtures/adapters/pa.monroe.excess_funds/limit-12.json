@@ -1,0 +1,125 @@
+{
+ "rows": [
+  {
+   "address": "4584 TEST ST",
+   "amount": "$2,713.30",
+   "distributee": "TESTOWNER 29CBF1",
+   "overbid": "$2,713.30",
+   "owner": "TESTOWNER EFE6DC",
+   "parcel": "02.15.2.40-46",
+   "parcel_line": "02.15.2.40-46Overbid Amount:$2,713.30",
+   "sale_date": "2020-09-16"
+  },
+  {
+   "address": "1621 TEST ST",
+   "amount": "$4,755.29",
+   "distributee": "TESTOWNER 3E9882",
+   "overbid": "$15,844.96",
+   "owner": "TESTOWNER A8AD21",
+   "parcel": "03.7G.3.16",
+   "parcel_line": "03.7G.3.16Overbid Amount:$15,844.96",
+   "sale_date": "2021-09-15"
+  },
+  {
+   "address": "",
+   "amount": "$259.62",
+   "distributee": "TESTOWNER 4912CA",
+   "overbid": "$1,875.98",
+   "owner": "TESTOWNER 69DCB3",
+   "parcel": "14.3D.1.15",
+   "parcel_line": "14.3D.1.15Overbid Amount:$1,875.98",
+   "sale_date": "2021-09-15"
+  },
+  {
+   "address": "6600 TEST ST",
+   "amount": "$10.00",
+   "distributee": "TESTOWNER E06023",
+   "overbid": "$26,715.99",
+   "owner": "TESTOWNER 752982",
+   "parcel": "16.9.1.1-4",
+   "parcel_line": "16.9.1.1-4Overbid Amount:$26,715.99",
+   "sale_date": "2021-09-15"
+  },
+  {
+   "address": "3647 TEST ST",
+   "amount": "$40,671.35",
+   "distributee": "TESTOWNER 9777E4",
+   "overbid": "$40,671.35",
+   "owner": "TESTOWNER 5B70E0",
+   "parcel": "03.8d.1.562Overbid Amount:$40,671.35",
+   "parcel_line": "03.8d.1.562Overbid Amount:$40,671.35",
+   "sale_date": "2022-06-14"
+  },
+  {
+   "address": "2889 TEST ST",
+   "amount": "$2,298.98",
+   "distributee": "TESTOWNER 8CDDF1 INC",
+   "overbid": "$40,192.14",
+   "owner": "TESTOWNER BB22FF",
+   "parcel": "09.6D.1.42",
+   "parcel_line": "09.6D.1.42Overbid Amount:$40,192.14",
+   "sale_date": "2022-06-14"
+  },
+  {
+   "address": "3141 TEST ST",
+   "amount": "$161.50",
+   "distributee": "TESTOWNER 189672",
+   "overbid": "$161.50",
+   "owner": "TESTOWNER A036D1",
+   "parcel": "03.17A.1.48",
+   "parcel_line": "03.17A.1.48Overbid Amount:$161.50",
+   "sale_date": "2022-09-12"
+  },
+  {
+   "address": "6511 TEST ST",
+   "amount": "$29,884.00",
+   "distributee": "TESTOWNER 9D005B",
+   "overbid": "$35,971.10",
+   "owner": "TESTOWNER 0D946B",
+   "parcel": "03.8D.1.236",
+   "parcel_line": "03.8D.1.236Overbid Amount:$35,971.10",
+   "sale_date": "2022-09-12"
+  },
+  {
+   "address": "4138 TEST ST",
+   "amount": "$539.99",
+   "distributee": "TESTOWNER A29833",
+   "overbid": "$539.99",
+   "owner": "TESTOWNER FDEF77",
+   "parcel": "07.110506.1T",
+   "parcel_line": "07.110506.1TOverbid Amount:$539.99",
+   "sale_date": "2022-09-12"
+  },
+  {
+   "address": "2096 TEST ST",
+   "amount": "$125,452.95",
+   "distributee": "TESTOWNER 755D91",
+   "overbid": "$145,149.93",
+   "owner": "TESTOWNER ACDD36",
+   "parcel": "12.12a.2.40Overbid Amount:$145,149.93",
+   "parcel_line": "12.12a.2.40Overbid Amount:$145,149.93",
+   "sale_date": "2022-09-12"
+  },
+  {
+   "address": "114 TEST ST",
+   "amount": "$6,862.82",
+   "distributee": "TESTOWNER 9DEC62",
+   "overbid": "$6,862.82",
+   "owner": "TESTOWNER 176FBC",
+   "parcel": "12.2.2.7",
+   "parcel_line": "12.2.2.7Overbid Amount:$6,862.82",
+   "sale_date": "2022-09-12"
+  },
+  {
+   "address": "1432 TEST ST",
+   "amount": "$18,783.27",
+   "distributee": "TESTOWNER FE54FB",
+   "overbid": "$18,783.27",
+   "owner": "TESTOWNER 335BC7",
+   "parcel": "13.2.1.13",
+   "parcel_line": "13.2.1.13Overbid Amount:$18,783.27",
+   "sale_date": "2022-09-12"
+  }
+ ],
+ "url": "https://www.monroecountypa.gov/getmedia/b1a9d5c2-f94a-49d0-a18e-0406220d7363/20260803_OverbidReport.pdf"
+}

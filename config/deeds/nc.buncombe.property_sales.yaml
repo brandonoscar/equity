@@ -1,0 +1,38 @@
+source_id: nc.buncombe.property_sales
+state: NC
+county_fips: "37021"
+# Buncombe County NC "Property Sales Data" (ArcGIS Online table saledata, owner GISAdminBC,
+# "updated daily"; 394,216 rows on 2026-12-19, deed dates 1807 to 2026-12-11): every recorded
+# sale on the tax roll with the deed book and page, deed date, sale date, selling price, the
+# county's adjusted price and qualified flag (Y, N, P), and up to two grantors and grantees.
+# Loaded as DEED instruments (grantor = seller, grantee = buyer) on the parcel. PINN is the
+# 15-digit PIN printed with dashes ('8685-71-3969-00000'); without them it is
+# nc.statewide.parcels parno ('868571396900000'). DeedDate is the instrument date; the
+# price is SellingPrice as published (AdjustedSalePrice is the county's own adjustment and is
+# not loaded).
+api: arcgis
+layer_url: https://services6.arcgis.com/VLA0ImJ33zhtGEaP/arcgis/rest/services/saledata/FeatureServer/0
+order_by: [ObjectId]
+select: [ObjectId, PINN, DeedBook, DeedPage, DeedDate, SellDate, SellNo, SellingPrice,
+         QualifiedSale, Grantor1, Grantor2, Grantee1, Grantee2]
+date_field: DeedDate
+partition: oid                 # object ids run 2 to about 4.6 million, sparse
+oid_window: 100000
+uid: [DeedBook, DeedPage, PINN]
+doc_type: DEED
+doc_type_raw: Buncombe County NC property sale
+consideration: SellingPrice
+# what the source says about the sale, as instrument_fact rows (V0048)
+facts: {sale_qualified: QualifiedSale}
+parties:
+  - {role: grantor, name: Grantor1}
+  - {role: grantor, name: Grantor2}
+  - {role: grantee, name: Grantee1}
+  - {role: grantee, name: Grantee2}
+parcel: {kind: pin, field: PINN, county_fips: "37021", strip: "-"}   # = nc.statewide.parcels parno
+terms:
+  url: https://www.arcgis.com/home/item.html?id=29d510b5e7164774a7d315bb7e8fae35
+  summary: "Buncombe County NC public ArcGIS Online table 'Buncombe County Property Sales Data' (owner GISAdminBC), free, no login, token or fee. Item licenseInfo and accessInformation are empty (read 2026-12-19); the description says only 'Buncombe County Sale Data - updated daily'. No license grant and no resale or commercial-use clause on the item. N.C.G.S. 132-10 lets a county require a no-resale agreement as a condition of providing GIS data; Buncombe states none on this item. services6.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-19
+  robots_checked_on: 2026-12-19
+  cost_model: free

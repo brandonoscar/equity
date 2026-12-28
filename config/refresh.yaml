@@ -512,7 +512,22 @@ rules:
             ky.lawrenceburg.city_delinquent_taxes, oh.ashtabula.delinquent_taxes,
             oh.ashtabula.delinquent_manufactured_homes, ky.owensboro.city_delinquent_taxes,
             ky.owensboro.city_delinquent_personal_property, in.indianapolis.weed_trash_liens,
-            ky.leitchfield.city_delinquent_taxes]
+            ky.leitchfield.city_delinquent_taxes,
+            ar.cosl.excess_proceeds, ar.hot_springs.housing_liens, ca.santa_cruz.excess_proceeds,
+            ga.chatham.excess_funds, ga.cobb.excess_funds, ga.grady.excess_funds,
+            mo.independence.code_assessment_liens, oh.franklin.excess_sales_proceeds,
+            oh.lake.excess_funds, oh.marion.delinquent_taxes, oh.montgomery.excess_funds,
+            oh.tuscarawas.delinquent_taxes, pa.beaver.judicial_sale, pa.beaver.repository_list,
+            pa.berks.excess_funds, pa.erie.excess_funds, pa.erie.upset_sale,
+            pa.mercer.repository_list, pa.mercer.unsold_at_upset_sale, pa.monroe.excess_funds,
+            tx.longview.code_liens, tx.tyler.delinquent_properties, wi.calumet.delinquent_taxes,
+            wi.clark.delinquent_taxes, wi.iron.delinquent_taxes, wi.lafayette.delinquent_taxes,
+            wi.lincoln.delinquent_taxes, wi.manitowoc.delinquent_taxes,
+            wi.marathon.delinquent_taxes, wi.marinette.delinquent_taxes,
+            wi.milwaukee.delinquent_personal_property, wi.oneida.delinquent_taxes,
+            wi.ozaukee.delinquent_taxes, wi.racine.delinquent_taxes, wi.sauk.delinquent_taxes,
+            wi.shawano.delinquent_taxes, wi.trempealeau.delinquent_taxes,
+            wi.vilas.delinquent_taxes, wi.walworth.delinquent_taxes, wi.wood.delinquent_taxes]
     every_hours: 720
     mode: listing
     listing_table: instrument

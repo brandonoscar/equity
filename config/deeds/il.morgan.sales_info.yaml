@@ -1,0 +1,42 @@
+source_id: il.morgan.sales_info
+state: IL
+county_fips: "17137"
+# Morgan County IL "SalesInfo" (ArcGIS Online item in the Morgan County, Illinois Maps &
+# Applications Portal organisation; one layer per year, 2013Sales to 2026Sales, 11,982 rows on
+# 2026-12-22, 735 to 1,051 a year; 'Sales entered through 12/4/2026'): every sale and property
+# transaction the assessor compiled from the transfer declarations ('green sheets') and deeds,
+# with document number, sale date and gross sale price. Loaded as DEED instruments with no
+# parties: the layers carry no names. pin is the dashed parcel number ('07-11-122-008'), the id
+# of il.morgan.parcels (on the county-parcels branch, not yet on this one, so the source is not
+# wired into a run).
+api: arcgis
+layer_urls:
+  - https://services3.arcgis.com/95PFahBF8eyGEfuc/arcgis/rest/services/SalesInfo/FeatureServer/0
+  - https://services3.arcgis.com/95PFahBF8eyGEfuc/arcgis/rest/services/SalesInfo/FeatureServer/1
+  - https://services3.arcgis.com/95PFahBF8eyGEfuc/arcgis/rest/services/SalesInfo/FeatureServer/2
+  - https://services3.arcgis.com/95PFahBF8eyGEfuc/arcgis/rest/services/SalesInfo/FeatureServer/3
+  - https://services3.arcgis.com/95PFahBF8eyGEfuc/arcgis/rest/services/SalesInfo/FeatureServer/4
+  - https://services3.arcgis.com/95PFahBF8eyGEfuc/arcgis/rest/services/SalesInfo/FeatureServer/5
+  - https://services3.arcgis.com/95PFahBF8eyGEfuc/arcgis/rest/services/SalesInfo/FeatureServer/6
+  - https://services3.arcgis.com/95PFahBF8eyGEfuc/arcgis/rest/services/SalesInfo/FeatureServer/7
+  - https://services3.arcgis.com/95PFahBF8eyGEfuc/arcgis/rest/services/SalesInfo/FeatureServer/8
+  - https://services3.arcgis.com/95PFahBF8eyGEfuc/arcgis/rest/services/SalesInfo/FeatureServer/9
+  - https://services3.arcgis.com/95PFahBF8eyGEfuc/arcgis/rest/services/SalesInfo/FeatureServer/10
+  - https://services3.arcgis.com/95PFahBF8eyGEfuc/arcgis/rest/services/SalesInfo/FeatureServer/11
+  - https://services3.arcgis.com/95PFahBF8eyGEfuc/arcgis/rest/services/SalesInfo/FeatureServer/12
+  - https://services3.arcgis.com/95PFahBF8eyGEfuc/arcgis/rest/services/SalesInfo/FeatureServer/13
+order_by: [FID]
+select: [FID, pin, document_n, date_last_, gross_sale]
+date_field: date_last_
+uid: [document_n, pin]
+doc_type: DEED
+doc_type_raw: Morgan County IL assessor sale
+consideration: gross_sale
+parties: []   # no names in the layers
+parcel: {kind: pin, field: pin, county_fips: "17137"}   # = il.morgan.parcels pin
+terms:
+  url: https://www.arcgis.com/home/item.html?id=2b08573e0ac0429cb6210fff4ef91152
+  summary: "Morgan County IL item 'SalesInfo' (owner sla100, Morgan County, Illinois Maps & Applications Portal organisation, urlKey Morganmaps), public hosted FeatureServer, free, no login, token or fee. licenseInfo is empty (read 2026-12-22); the description says the data come from the Morgan County Assessor's office and 'The accuracy of which is not guaranteed'. No license grant, use, resale or redistribution clause. services3.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

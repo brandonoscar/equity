@@ -1,0 +1,32 @@
+source_id: ne.sarpy.parcel_sales
+state: NE
+county_fips: "31153"
+# Sarpy County NE "Parcel_Sales2" (ArcGIS Online, owner sarpyViewer, Sarpy County Open Data
+# Bank; 76,863 rows, 50,364 with a sale date after 1900, read 2026-12-19; last edited
+# 2023-12): "most recent sales data by property" - one row per parcel with its latest sale
+# date, price, the register of deeds book-page ('2024-19207'), the qualified flag and the
+# current owner. Loaded as DEED instruments with no parties (the owner columns name today's
+# owner, not the parties to the sale) on 31153-<PIN> ('011183179' = ne.sarpy.parcels
+# PARCELID). Rows dated 1900-01-01 (no sale) are not read.
+api: arcgis
+layer_url: https://services.arcgis.com/OiG7dbwhQEWoy77N/arcgis/rest/services/Parcel_Sales2/FeatureServer/0
+where: "SaleDate > DATE '1900-01-02'"
+order_by: [ROWID]
+select: [ROWID, PIN, SaleDate, SalePrice, BookPage, Qualified]
+date_field: SaleDate
+partition: oid
+oid_window: 20000
+uid: [PIN, SaleDate]
+doc_type: DEED
+doc_type_raw: Sarpy County NE latest sale
+consideration: SalePrice
+# what the source says about the sale, as instrument_fact rows (V0048)
+facts: {sale_qualified: Qualified}
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PIN, county_fips: "31153"}   # = ne.sarpy.parcels PARCELID
+terms:
+  url: https://www.arcgis.com/home/item.html?id=4b2b92f7178542169adf61c83e07b55c
+  summary: "Sarpy County NE public ArcGIS Online layer 'Parcel_Sales2' (owner sarpyViewer), free, no login, token or fee. Item licenseInfo (read 2026-12-19): 'To the extent possible under law, Sarpy County has waived all copyright and related or neighboring rights to the data made available through the Sarpy County Open Data Bank portal' (CC0). services.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-19
+  robots_checked_on: 2026-12-19
+  cost_model: free

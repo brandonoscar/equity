@@ -1,0 +1,33 @@
+source_id: wa.yakima.sales_history
+state: WA
+county_fips: "53077"
+# Yakima County WA assessor sales history (ArcGIS Online, owner YakimaGIS, the Yakimap layers
+# Res_Sales_History, Comm_Sales_History and Ag_Sales_History; 23,340 + 1,911 + 3,440 rows on
+# 2026-12-19, sale years 2010 to 2024, data last edited 2025-01-08): each sale with the
+# parcel, the real estate excise affidavit number, the grantor's name, sale price, sale date
+# ('2/15/2019' text), a partial-interest flag and the county's quality code. Loaded as DEED
+# instruments (grantor = GRANTOR_NA; no grantee is published) on 53077-<ASSESSOR_N>
+# ('14170411016' = wa.statewide.parcels ORIG_PARCEL_ID, county 77). The older Sales_History
+# layer (41,138 rows, 2005-2018, other field names) is not read.
+api: arcgis
+layer_urls:
+  - https://services3.arcgis.com/9Qz94N8Zml9hnG84/arcgis/rest/services/Res_Sales_History/FeatureServer/0
+  - https://services3.arcgis.com/9Qz94N8Zml9hnG84/arcgis/rest/services/Comm_Sales_History/FeatureServer/0
+  - https://services3.arcgis.com/9Qz94N8Zml9hnG84/arcgis/rest/services/Ag_Sales_History/FeatureServer/0
+order_by: [FID]
+select: [FID, ASSESSOR_N, EXCISE_NUM, GRANTOR_NA, SALE_PRICE, SALE_DATE, PORTION_IN]
+date_field: SALE_DATE
+date_format: {SALE_DATE: mdy}
+uid: [EXCISE_NUM, ASSESSOR_N]
+doc_type: DEED
+doc_type_raw: Yakima County WA assessor sale (excise affidavit)
+consideration: SALE_PRICE
+parties:
+  - {role: grantor, name: GRANTOR_NA}
+parcel: {kind: pin, field: ASSESSOR_N, county_fips: "53077"}   # = wa.statewide.parcels ORIG_PARCEL_ID
+terms:
+  url: https://www.arcgis.com/home/item.html?id=921cf9de66f74a92a1c5127ddc9286f2
+  summary: "Yakima County WA public ArcGIS Online layers 'Res_Sales_History' (item 921cf9de66f74a92a1c5127ddc9286f2), 'Comm_Sales_History' (55a73c23703d452c9fdefe496f62397b) and 'Ag_Sales_History' (043a8316c2354729b71a9fed8afaf5b1), owner YakimaGIS, free, no login, token or fee. licenseInfo and accessInformation are empty (read 2026-12-19); descriptions say only 'Residential Sales History' etc. No license grant, use, resale or redistribution clause. services3.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-19
+  robots_checked_on: 2026-12-19
+  cost_model: free

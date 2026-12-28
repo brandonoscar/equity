@@ -1,0 +1,125 @@
+{
+ "rows": [
+  {
+   "assessee": "TESTOWNER 6E43FD",
+   "d1": "$",
+   "d2": "$",
+   "d3": "$",
+   "excess_proceeds": "3,314.47",
+   "fees_paid": "1,891.58",
+   "parcel": "008-144-014-000",
+   "taxes_paid": "5,206.05"
+  },
+  {
+   "assessee": "TESTOWNER C1CFCC",
+   "d1": "$",
+   "d2": "$",
+   "d3": "$",
+   "excess_proceeds": "5,814.47",
+   "fees_paid": "1,894.33",
+   "parcel": "008-182-002-000",
+   "taxes_paid": "7,708.80"
+  },
+  {
+   "assessee": "TESTOWNER EC5492",
+   "d1": "$",
+   "d2": "$",
+   "d3": "$",
+   "excess_proceeds": "2,161.46",
+   "fees_paid": "2,043.49",
+   "parcel": "008-243-009-000",
+   "taxes_paid": "4,204.95"
+  },
+  {
+   "assessee": "TESTOWNER 8B2ED8",
+   "d1": "$",
+   "d2": "$",
+   "d3": "$",
+   "excess_proceeds": "3,014.47",
+   "fees_paid": "1,891.03",
+   "parcel": "008-312-007-000",
+   "taxes_paid": "4,905.50"
+  },
+  {
+   "assessee": "TESTOWNER 77BB81",
+   "d1": "$",
+   "d2": "$",
+   "d3": "$",
+   "excess_proceeds": "5,831.87",
+   "fees_paid": "1,476.38",
+   "parcel": "008-513-002-000",
+   "taxes_paid": "7,308.25"
+  },
+  {
+   "assessee": "TESTOWNER 46D089",
+   "d1": "$",
+   "d2": "$",
+   "d3": "$",
+   "excess_proceeds": "7,467.72",
+   "fees_paid": "2,143.28",
+   "parcel": "008-653-004-000",
+   "taxes_paid": "9,611.00"
+  },
+  {
+   "assessee": "TESTOWNER D35022 LTD",
+   "d1": "$",
+   "d2": "$",
+   "d3": "$",
+   "excess_proceeds": "5,825.47",
+   "fees_paid": "1,894.33",
+   "parcel": "008-711-010-000",
+   "taxes_paid": "7,719.80"
+  },
+  {
+   "assessee": "TESTOWNER DD879D",
+   "d1": "$",
+   "d2": "$",
+   "d3": "$",
+   "excess_proceeds": "3,346.01",
+   "fees_paid": "1,772.04",
+   "parcel": "009-013-011-000",
+   "taxes_paid": "5,118.05"
+  },
+  {
+   "assessee": "TESTOWNER 1F0DC2",
+   "d1": "$",
+   "d2": "$",
+   "d3": "$",
+   "excess_proceeds": "4,314.47",
+   "fees_paid": "1,892.68",
+   "parcel": "009-112-001-000",
+   "taxes_paid": "6,207.15"
+  },
+  {
+   "assessee": "TESTOWNER 06F674",
+   "d1": "$",
+   "d2": "$",
+   "d3": "$",
+   "excess_proceeds": "2,402.94",
+   "fees_paid": "3,103.11",
+   "parcel": "009-182-002-000",
+   "taxes_paid": "5,506.05"
+  },
+  {
+   "assessee": "TESTOWNER 1C3017",
+   "d1": "$",
+   "d2": "$",
+   "d3": "$",
+   "excess_proceeds": "2,276.11",
+   "fees_paid": "2,429.39",
+   "parcel": "009-264-019-000",
+   "taxes_paid": "4,705.50"
+  },
+  {
+   "assessee": "TESTOWNER 7E967A",
+   "d1": "$",
+   "d2": "$",
+   "d3": "$",
+   "excess_proceeds": "3,615.47",
+   "fees_paid": "1,892.13",
+   "parcel": "009-333-022-000",
+   "taxes_paid": "5,507.60"
+  }
+ ],
+ "url": "https://treasurer-taxcollector.imperialcounty.org/wp-content/uploads/2026/06/Excess-Proceeds-Public-6-1-26.pdf"
+}

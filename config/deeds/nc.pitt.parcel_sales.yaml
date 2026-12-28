@@ -1,0 +1,38 @@
+source_id: nc.pitt.parcel_sales
+state: NC
+county_fips: "37147"
+# Pitt County NC "Parcel Sales History" (county ArcGIS Server PittOpenData/Tables MapServer
+# table 8, ParcelSalesHistoryPOD, owner sxwuensch; 286,617 rows on 2026-12-19, sale dates 1796
+# to 2026-12-16): the tax office's sale history of each parcel with the sale date, price, the
+# county's sale type code and the register of deeds book and page. No names. Loaded as DEED
+# instruments with no parties. PARCEL_NUM is Pitt's own account number ('59618', = NC OneMap
+# altparno); the PIN is looked up in the county parcel table (PittParcelsPOD, ParcelNumber
+# zero-padded to 6: '059618' -> PinNum '4679347968'), which is nc.statewide.parcels parno.
+# SALE_DATE is ISO text; the price is SALE_PRICE as published (0 where none was entered).
+# SALE_TYPE codes (SLTYPKG, SLTYLND, ...) are not defined in the table: kept as doc_type_raw.
+api: arcgis
+layer_url: https://gis.pittcountync.gov/gis/rest/services/PittOpenData/Tables/MapServer/8
+order_by: [OBJECTID]
+select: [OBJECTID, PARCEL_NUM, SALE_DATE, SALE_PRICE, SALE_TYPE, DEED_BOOK, DEED_PAGE, DEED_REF]
+date_field: SALE_DATE
+partition: oid                 # object ids run about 303.16M to 303.45M
+oid_window: 20000
+uid: [DEED_REF, PARCEL_NUM, SALE_DATE]
+doc_type: DEED
+doc_type_raw: {field: SALE_TYPE}
+consideration: SALE_PRICE
+enrich:
+  arcgis: https://gis.pittcountync.gov/gis/rest/services/PittOpenData/Tables/MapServer/1
+  key: ParcelNumber
+  field: PARCEL_NUM
+  zfill: 6
+  columns: [PinNum]
+parties: []   # no names in the table
+parcel: {kind: pin, field: PinNum, county_fips: "37147"}   # = nc.statewide.parcels parno
+terms:
+  url: https://www.arcgis.com/home/item.html?id=41ab01b55a6c40dab3098106b9b685eb
+  summary: "Pitt County NC open data table 'Pitt County Parcel Sales History' on the county's own ArcGIS Server (gis.pittcountync.gov), free, no login, token or fee. Item licenseInfo (read 2026-12-19): 'CC BY-SA' (attribution, share-alike; commercial use allowed); description: questions to Pitt County Tax Administration. No resale or redistribution clause. gis.pittcountync.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-19
+  robots_checked_on: 2026-12-19
+  cost_model: free
+  use_restrictions: [attribution_required]

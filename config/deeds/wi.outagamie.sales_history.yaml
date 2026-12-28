@@ -1,0 +1,30 @@
+source_id: wi.outagamie.sales_history
+state: WI
+county_fips: "55087"
+# Outagamie County WI "SalesHistoryData_View" (ArcGIS Online, owner GISOutagamie; 41,029 rows
+# on 2026-12-19, recorded 1997-01-28 to 2026-12-17): recorded sales with the parcel, recorded
+# date, register of deeds document number, consideration, seller and buyer, and the
+# parcel's assessed values. Loaded as DEED instruments (grantor = seller, grantee = buyer) on
+# 55087-<PARCELID> (= wi.statewide.parcels PARCELID, '101151800'). RECORDID is
+# '<PARCELID>-<DOC_NUM>'; the few repeated RECORDIDs are merged into one instrument.
+api: arcgis
+layer_url: https://services.arcgis.com/VJeP6MUQzbTKwSpv/arcgis/rest/services/SalesHistoryData_View/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, RECORDID, PARCELID, RECORDEDDATE, DOC_NUM, CONSIDERATION, SELLER, BUYER]
+date_field: RECORDEDDATE
+partition: oid
+oid_window: 10000
+uid: RECORDID
+doc_type: DEED
+doc_type_raw: Outagamie County WI recorded sale
+consideration: CONSIDERATION
+parties:
+  - {role: grantor, name: SELLER}
+  - {role: grantee, name: BUYER}
+parcel: {kind: pin, field: PARCELID, county_fips: "55087"}   # = wi.statewide.parcels PARCELID
+terms:
+  url: https://www.arcgis.com/home/item.html?id=8f9d115bc9c34c249fb355a2f0a7e652
+  summary: "Outagamie County WI public ArcGIS Online layer 'SalesHistoryData_View' (owner GISOutagamie), free, no login, token or fee. Item licenseInfo, accessInformation and description are empty (read 2026-12-19): no license grant, no use, resale or redistribution clause. services.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-19
+  robots_checked_on: 2026-12-19
+  cost_model: free
