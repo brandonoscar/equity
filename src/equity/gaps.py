@@ -89,7 +89,7 @@ _LISTED = ("ny.nyc.acris.", "pa.philadelphia.rtt", "pa.susquehanna.journal_deeds
            "az.yuma.recorder_index", "co.montrose.recorder_index",
            "id.ada.recorder_index", "id.blaine.recorder_index",
            "id.teton.recorder_index", "id.valley.recorder_index",
-           "mi.wexford.recorder_index", "ny.orleans.recorder_index",
+           "mi.wexford.recorder_index", "ny.orleans.recorder_index", "ny.wayne.recorder_index",
            "wa.garfield.recorder_index", "wa.lincoln.recorder_index",
            "ca.san_luis_obispo.recorder_index", "ok.cleveland.recorder_index",
            "ok.oklahoma.recorder_index", "nm.rio_arriba.recorder_index",
