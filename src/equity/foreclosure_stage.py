@@ -61,7 +61,8 @@ _RULES: tuple[tuple[str, str], ...] = (
     (
         "deed",
         r"(TRUSTEE'?S?|SHERIFF'?S?|RECEIVER'?S?|COMMISSIONER'?S?|MARSHAL'?S?) DEED"
-        r"|DEED (UNDER|OF|UPON|PURSUANT TO).*FORECLOS|DEED UPON SALE|CERTIFICATE OF TITLE",
+        r"|DEED (UNDER|OF|UPON|PURSUANT TO).*FORECLOS|DEED[ -]+FORECLOS|FORECLOSURE DEED"
+        r"|DEED UPON SALE|CERTIFICATE OF TITLE",
     ),
     (
         "sold",
@@ -76,26 +77,37 @@ _RULES: tuple[tuple[str, str], ...] = (
     (
         "sale_notice",
         r"NOTICE OF (TRUSTEE'?S? |FORECLOSURE |MORTGAGE |SHERIFF'?S? )?SALE|NOTICE OF SALE"
+        r"|TRUSTEE'?S? SALE"
         r"|ORDER (OF|FOR) SALE|(FINAL )?(JUDGMENT|DECREE) OF FORECLOS|ORDER OF FORECLOSURE",
     ),
     (
         "lawsuit",
         r"LIS ?PENDENS|CIVIL FORECLOS|(COMPLAINT|PETITION|FILING) (FOR |OF )?FORECLOS"
-        r"|NOTICE OF FORECLOSURE|FORECLOSURE (ACTION|CASE|COMPLAINT)",
+        r"|NOTICE OF FORECLOSURE|FORECLOSURE (ACTION|CASE|COMPLAINT)"
+        # catch-all: any remaining foreclosure document is at least a filed matter. More advanced
+        # stages (deed, sold, sale_notice) are checked above, and cancelled first of all, so a
+        # bare "FORECLOSURE" or the like lands here rather than over-claiming a later stage.
+        r"|FORECLOS",
     ),
     (
         "default_notice",
-        r"NOTICE OF DEFAULT|AFFIDAVIT OF FORFEITURE|SUBSTITUT(ION|E) (OF )?TRUSTEE"
+        r"NOTICE OF DEFAULT|AFFIDAVIT OF FORFEITURE|SUBSTITUT(ION|E) (OF )?TRUS"
         r"|APPOINTMENT OF (SUBSTITUTE )?TRUSTEE",
     ),
 )
 _COMPILED = tuple((stage, re.compile(pat)) for stage, pat in _RULES)
+
+# Fiduciary estate conveyances print "...TRUSTEE'S DEED" too, but they transfer from an estate or a
+# family trust, not a foreclosure. Unless the type also says FORECLOS, they are not foreclosures.
+_ESTATE = re.compile(r"EXECUTOR|ADMINISTRATOR|PERSONAL REP|GUARDIAN|CONSERVATOR")
 
 
 def classify_doc(doc_type_raw: str | None, doc_type: str | None = None) -> str | None:
     """The foreclosure stage a recorded document marks, or ``None`` if it is not one."""
     text = (doc_type_raw or doc_type or "").upper()
     if not text:
+        return None
+    if _ESTATE.search(text) and "FORECLOS" not in text:
         return None
     for stage, pat in _COMPILED:
         if pat.search(text):

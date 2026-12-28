@@ -30,10 +30,20 @@ from equity import foreclosure_stage as fs
         ("SHERIFF'S DEED", "deed"),
         ("RELEASE OF LIS PENDENS", "cancelled"),
         ("RESCISSION OF NOTICE OF DEFAULT", "cancelled"),
+        # real labels found while hand-tracing new counties (GA/NC/WV)
+        ("DEED - FORECLOSURE", "deed"),  # GA foreclosure deed, dash-separated
+        ("FORECLOSURE DEED", "deed"),
+        ("FORECLOSURE", "lawsuit"),  # bare label, NC
+        ("SUBSTITUTION OF TRUS", "default_notice"),  # NC, truncated in the source
+        ("TRUSTEE SALE", "sale_notice"),  # WV non-judicial sale
+        ("COMMISSIONER DEED", "deed"),  # judicial-sale deed
         # not foreclosure documents
         ("WARRANTY DEED", None),
         ("MORTGAGE", None),
         ("QUIT CLAIM DEED", None),
+        ("TAX SALE DEED", None),  # tax sale, not mortgage foreclosure (repo's --category covers it)
+        ("EXECUTORS & TRUSTEES DEED", None),  # estate deed, not a foreclosure trustee's deed
+        ("ADMINISTRATORS DEED", None),
         ("", None),
     ],
 )
