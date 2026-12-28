@@ -17,6 +17,7 @@ uv run python -m equity.search_index build --remote --states OH NY --workers 8
 uv run python -m equity.search_index compact                 # sort the lookup tables (faster)
 uv run python -m equity.search_index compact --only addresses # re-sort one table
 uv run python -m equity.search_index status
+uv run python -m equity.search_index leftovers        # rows of sources the index no longer lists
 uv run python -m equity.search_index export            # share: sorted Parquet parts in storage
 uv run python -m equity.search_index copy-index        # once: lake bucket -> config/index_store.yaml
 uv run python -m equity.search_index pull              # another machine: load the shared index
@@ -39,6 +40,18 @@ re-indexes only the sources that changed since the export. A `pull` that is cut 
 where it stopped when run again: the tables already loaded are not downloaded again, and the
 stored tables keep the states they finished (`_pull_state` in the half-loaded
 `data/search_index.pull.duckdb`).
+
+**An export never replaces a better one by accident.** Its parts go into a folder of their own
+(`_search_index/export-<time>/`), are listed back and their sizes compared, and the manifest names
+that folder last: until then, or if the export stops, a `pull` gets the last export whole. The last
+export's files stay in storage (about 34 GB; deleting them is the owner's call). `export` is
+refused, before anything is uploaded, when the shared index has a source this one lacks (unless it
+was dropped because its folder is gone, below), when a source has none of its rows left, or when a
+table has over 5% fewer rows; `--accept-losses` overrides, on the owner's word. `pull` checks each
+part's SHA-256 (a damaged one is downloaded once more, then refused) and each table's row count.
+`refresh` stops when the shared index cannot be read, where it used to build a new one from
+scratch. A checkout from before 2026-12-28 cannot pull an export in a folder: it stops at the
+first part, and its index is left as it was.
 
 **How long a pull takes** (the 2026-11-28 export, 4 CPUs, 16 GB of memory, 2026-12-24): 19
 minutes to download and load 33.6 GB of Parquet (845 parts), then the stored tables, which the
@@ -109,8 +122,14 @@ The 250 GB is shared with everything else the project downloads.
 [R2](https://developers.cloudflare.com/r2/pricing/). The build machine is not priced here.
 
 A source is re-indexed only when its version changed (the `_state.json` bundle remotely, the
-part markers locally), and sources gone from the lake are dropped, so `build` is cheap to
-re-run. Each source is replaced in one transaction. The file (`data/search_index.duckdb`, git-ignored)
+part markers locally), so `build` is cheap to re-run. A source is dropped only when its folder is
+confirmed gone (storage lists nothing under it): one that could not be read, is being built again,
+or whose Parquet is not there (`_offloaded`) keeps its rows, and the log says so. When more than 2%
+of the sources (at least 5) look gone at once, none is dropped. A drop clears every table with a
+`source_id`, and the addresses and words only that source used, and is noted in `dropped_sources`;
+`compact` then stores the leads again. The matcher's tables (`m_*`) are per state, not per source:
+they change with the state's next match. `leftovers` lists rows of unlisted sources (the 2026-11-28
+export has none; 2.4M of its 134M addresses are of no record, and lead nowhere; 1 to 3 minutes). Each source is replaced in one transaction. The file (`data/search_index.duckdb`, git-ignored)
 is written in DuckDB's v1.5 storage format so the MCP server, which pins its own DuckDB, can
 open it.
 
@@ -192,6 +211,35 @@ same key. Rules, best first:
 | `initial` | all query words but one are in the name, that one is an initial of a name word (or the reverse), and every full name word is accounted for | 0.85 |
 | `sounds_like` | every query word is in the name or has the same Soundex code and Jaro-Winkler similarity of at least 0.80 with a name word (3+ letters), word counts within one | 0.82, less 0.03 for an extra name word |
 | `similar` | each query word's best Jaro-Winkler match among the name's words, averaged, is at least 0.90, and the word counts differ by at most one | 0.80 × similarity |
+
+**Written another way** (`equity.name_spellings`). `name_key` splits a word at every character
+that is not a letter or a digit, so O'BRIEN is `BRIEN O`, L.L.C. is `C L` and MUÑOZ is `MU OZ`,
+and none meets OBRIEN, LLC or MUNOZ. The matcher links records by that key, so it stays; search
+reads the question in the other ways a record may be written instead, which needs no new column
+and no rebuilt index. Each hit says what was changed (`change`, printed as "read as: BILL ->
+WILLIAM"):
+
+| Rule | The record is written | Score |
+|---|---|---|
+| `accent` | without the accents typed, or with one or two that were not | 0.97 |
+| `joined_word` | as one word or as two: OBRIEN and O'BRIEN, MCDONALD, DELACRUZ, VAN DYKE, SMITHJONES | 0.96 |
+| `company_form` | with the same legal form in other words: LLC, L.L.C., LIMITED LIABILITY COMPANY | 0.96 |
+| `abbreviation` | with a word cut short or in full: WM, CHAS, PROPS, MGMT, NATL, 1ST | 0.93 |
+| `nickname` | with an equivalent given name: BILL for WILLIAM | 0.90 |
+| `other_form` | with another legal form or none (ACME LLC, ACME INC): it may well be another company | 0.80 |
+| `fewer_words` | without one of the three or four words typed (a middle name) | 0.74 |
+
+One or two extra words in the record cost 0.05 each, an initial typed for a name 0.05, and each
+change after the first 0.03; the least certain change names the rule. A record must bear the rule
+out as printed: JOHN C L SMITH is not JOHN SMITH LLC. A hit is a lead whatever its score.
+
+`uv run python -m equity.search_benchmark` asks for 34 made-up names written another way, each
+with a least score and namesakes that must rank below it; `--db FILE --real 15` asks the index at
+hand for its own names, written another way, and prints how many come back in the first ten and
+how long that took (no name is printed). On the 2026-11-28 index (273M names, 4 CPUs,
+4 GB), 177 names asked for in eleven other ways and as written: 159 in the first ten, against 91
+before; the other 18 match too, behind ten or more records spelled exactly as asked. The median
+search took 1.9 to 3.3 s by kind of change, against 1.2 to 3.5 s before.
 
 Candidates come first from every name holding all the query's words in some form: the word,
 an equivalent given name, an indexed word with the same Soundex code and Jaro-Winkler
