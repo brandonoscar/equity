@@ -106,19 +106,19 @@ def test_a_satisfaction_that_could_pay_a_mortgage_stays_unclear():
     out = run(
         [
             ("J1", "JUDGMENT", "2017-01-02"),
-            ("M1", "MORTGAGE", "2016-03-04"),
+            ("M1", "LIEN", "2016-03-04"),
             ("S1", "RELEASE", "2021-05-01", "SATISFACTION"),
         ],
         [debtor("J1"), debtor("M1"), debtor("S1"), creditor("J1"), creditor("M1"), creditor("S1")],
     )
-    assert out == {"J1": ("unclear", None, "mortgage", 1, 1)}
+    assert out == {"J1": ("unclear", None, "other_lien", 1, 1)}
 
 
 def test_a_satisfaction_of_judgment_by_name_is_not_a_mortgage_payoff():
     out = run(
         [
             ("J1", "JUDGMENT", "2017-01-02"),
-            ("M1", "MORTGAGE", "2016-03-04"),
+            ("M1", "LIEN", "2016-03-04"),
             ("S1", "RELEASE", "2021-05-01", "SATISFACTION OF JUDGMENT"),
         ],
         [debtor("J1"), debtor("M1"), debtor("S1"), creditor("J1"), creditor("M1"), creditor("S1")],
@@ -135,6 +135,30 @@ def test_a_satisfaction_of_mortgage_by_name_pays_no_judgment():
         [debtor("J1"), debtor("S1"), creditor("J1"), creditor("S1")],
     )
     assert out == {}
+
+
+@pytest.mark.parametrize(
+    "wording", ["RELEASE FTL", "RELEASE STATE TAX LIEN", "RELEASE OF MECHANICS LIEN"]
+)
+def test_a_release_worded_for_another_lien_pays_no_judgment(wording):
+    # Lubbock TX: tax-lien releases between a judgment's parties were tied to the judgment
+    out = run(
+        [("J1", "JUDGMENT", "2017-01-02"), ("S1", "RELEASE", "2021-05-01", wording)],
+        [debtor("J1"), debtor("S1"), creditor("J1"), creditor("S1")],
+    )
+    assert out == {}
+
+
+def test_a_tax_lien_of_the_same_parties_leaves_a_bare_release_unclear():
+    out = run(
+        [
+            ("J1", "JUDGMENT", "2017-01-02"),
+            ("T1", "LIEN", "2018-03-04", "STATE TAX LIEN"),
+            ("S1", "RELEASE", "2021-05-01", "RELEASE"),
+        ],
+        [debtor("J1"), debtor("T1"), debtor("S1"), creditor("J1"), creditor("T1"), creditor("S1")],
+    )
+    assert out == {"J1": ("unclear", None, "other_lien", 1, 1)}
 
 
 def test_a_satisfaction_naming_no_creditor_keeps_the_answer_open():
@@ -274,3 +298,37 @@ def test_the_hidden_citation_test_scores_a_small_lake(tmp_path):
         assert out["called_paid_right"] == 2
         assert out["called_paid_wrong"] == 0
         assert out["named_right"] == 2
+
+
+def test_a_citation_from_a_satisfaction_naming_nobody_still_settles_its_judgment(tmp_path):
+    # Lubbock TX: a satisfaction whose own names were not indexed cites the judgment; a later
+    # uncited satisfaction of the same parties must not be read as paying it
+    src = "tx.testcounty.recorder_index"
+    con = duckdb.connect()
+    base = tmp_path / src
+    meta = "source_id VARCHAR, superseded_at TIMESTAMP"
+    inst = [("J1", "ABSTRACT_OF_JUDGMENT", "2017-01-02"), ("S0", "RELEASE", "2019-05-01"),
+            ("S1", "RELEASE", "2021-05-01")]  # fmt: skip
+    _parquet(con, base / "instrument",
+             [{"instrument_uid": u, "doc_type": t, "doc_type_raw": t, "recorded_on": d,
+               "source_id": src} for u, t, d in inst],
+             f"instrument_uid VARCHAR, doc_type VARCHAR, doc_type_raw VARCHAR, recorded_on DATE, "
+             f"{meta}")  # fmt: skip
+    parties = {"P1": "TESTOWNER ONE", "P2": "ALPHA COLLECTIONS LLC"}
+    _parquet(con, base / "party",
+             [{"party_id": k, "raw_name": v, "source_id": src} for k, v in parties.items()],
+             f"party_id VARCHAR, raw_name VARCHAR, {meta}")  # fmt: skip
+    ip = [("J1", "P1", "debtor"), ("J1", "P2", "creditor"), ("S1", "P1", "debtor"),
+          ("S1", "P2", "creditor")]  # fmt: skip
+    _parquet(con, base / "instrument_party",
+             [{"instrument_uid": u, "party_id": p, "role": r, "source_id": src} for u, p, r in ip],
+             f"instrument_uid VARCHAR, party_id VARCHAR, role VARCHAR, {meta}")  # fmt: skip
+    _parquet(con, base / "instrument_ref",
+             [{"from_uid": "S0", "to_uid": "J1", "ref_type": "releases", "source_id": src}],
+             f"from_uid VARCHAR, to_uid VARCHAR, ref_type VARCHAR, {meta}")  # fmt: skip
+    from equity.matching import release_links
+
+    jcon = release_links.connect()
+    jr.inputs_from_lake(jcon, str(tmp_path), [src])
+    jr.link(jcon)
+    assert jcon.execute("SELECT count(*) FROM jr_link").fetchone() == (0,)

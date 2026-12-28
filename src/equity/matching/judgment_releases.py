@@ -2,9 +2,9 @@
 
 Some clerks (Duval, Santa Rosa and Brevard FL among them) index every satisfaction without
 naming the document it satisfies, and print it as a bare "SATISFACTION" or "RELEASE", so even
-whether it pays a judgment or a mortgage is not written down. This module applies the idea of
-equity.matching.release_links to judgments: a satisfaction closes a judgment only when the
-records leave no other reading.
+whether it pays a judgment, a mortgage or a tax lien is not written down. This module applies
+the idea of equity.matching.release_links to judgments: a satisfaction closes a judgment only
+when the records leave no other reading.
 
 A satisfaction S may pay a judgment J (a candidate pair) when all of these hold:
 
@@ -16,7 +16,7 @@ A satisfaction S may pay a judgment J (a candidate pair) when all of these hold:
     recorded assignment that cites J;
   - neither is already tied by a citation (a satisfaction that cites anything, and a judgment
     a satisfaction cites, take no part), J is not already printed as satisfied, and S's own
-    wording does not name a mortgage or deed of trust.
+    wording does not name a mortgage, deed of trust, tax lien or mechanic's lien (OTHER_WORDING).
 
 One satisfaction closes one judgment, and one judgment is closed by at most one. Pairings are
 resolved as release_links does: a judgment is called paid only when every pairing that ties the
@@ -27,9 +27,10 @@ Two kinds of tie never close a judgment, though they keep the answer open:
 
   - doubt: the releasing party shares only a distinctive word with the creditor (a spelling
     variant, a shortened name), or one side names no creditor;
-  - mortgage: the satisfaction could as well pay a mortgage. Its wording names no judgment,
-    and a mortgage recorded on or before it, in the same records, has one of its debtors as
-    borrower and its releasing party as lender. A satisfaction like that stays unclear.
+  - other_lien: the satisfaction could as well pay another lien (a mortgage, deed of trust,
+    tax, mechanic's, HOA or statutory lien: OTHER_LIENS). Its wording names no judgment, and
+    such a lien recorded on or before it, in the same records, has one of its debtors as
+    debtor and its releasing party as creditor. A satisfaction like that stays unclear.
 
 Statuses (jr_link.status):
   paid_parties  every reading needs this judgment paid; release_uid set when one satisfaction
@@ -37,10 +38,10 @@ Statuses (jr_link.status):
                 the hidden-citation test (docs/judgment_releases.md); else maybe_paid
   maybe_paid    as paid_parties, where the test did not reach 97%
   one_of_n      one or more of the group's N candidate judgments are paid; which is unknown
-  unclear       its only candidates are satisfactions that could pay a mortgage instead
+  unclear       its only candidates are satisfactions that could pay another lien instead
 
 Inputs, as tables on the connection:
-  jr_docs(instrument_uid, doc_type, recorded_on, raw)   doc_type JUDGMENT, RELEASE or MORTGAGE
+  jr_docs(instrument_uid, doc_type, recorded_on, raw)   doc_type JUDGMENT, RELEASE or LIEN
   jr_names(instrument_uid, role, k)     role debtor or creditor; k a name_key of 2+ words
   jr_assignee(judgment_uid, k)          assignee name keys of assignments that cite it
   jr_cited(from_uid, to_uid)            citations from satisfactions (either side is settled)
@@ -59,7 +60,19 @@ from equity.matching import release_links
 
 # Recorded judgment documents this rule closes (schema doc types).
 JUDGMENT_TYPES = ("JUDGMENT_LIEN", "ABSTRACT_OF_JUDGMENT")
-# Roles naming each side, as sources print them on judgments, satisfactions and mortgages.
+# Other liens a satisfaction could pay instead of a judgment (schema doc types), and wording that
+# says a satisfaction pays one of them. Lubbock TX prints RELEASE FTL and RELEASE STATE TAX LIEN.
+OTHER_LIENS = (
+    "MORTGAGE",
+    "DEED_OF_TRUST",
+    "TAX_LIEN_FEDERAL",
+    "TAX_LIEN_STATE",
+    "MECHANICS_LIEN",
+    "HOA_LIEN",
+    "STATUTORY_LIEN",
+)
+OTHER_WORDING = r"MORTG|MTG|DEED OF TRUST|TAX LIEN|\bFTL\b|\bSTL\b|MECHANIC"
+# Roles naming each side, as sources print them on judgments, satisfactions and other liens.
 DEBTOR_ROLES = ("debtor", "borrower", "defendant", "grantor")
 CREDITOR_ROLES = ("creditor", "lender", "plaintiff", "grantee")
 
@@ -69,7 +82,7 @@ CREDITOR_ROLES = ("creditor", "lender", "plaintiff", "grantee")
 # with every satisfaction's citation hidden.
 PAID_STATUS = "paid_parties"
 
-BASIS = {1: "creditor", 2: "assignee", 4: "doubt", 6: "mortgage"}
+BASIS = {1: "creditor", 2: "assignee", 4: "doubt", 6: "other_lien"}
 
 _GENERIC = (
     *release_links.GENERIC,
@@ -101,7 +114,7 @@ CREATE OR REPLACE TEMP TABLE jr_pair AS
 WITH sat AS (
     SELECT * FROM jr_docs WHERE doc_type = 'RELEASE'
       AND instrument_uid NOT IN (SELECT from_uid FROM jr_cited)
-      AND NOT regexp_matches(upper(coalesce(raw, '')), 'MORTG|MTG|DEED OF TRUST')),
+      AND NOT regexp_matches(upper(coalesce(raw, '')), '{OTHER_WORDING}')),
 jud AS (
     SELECT * FROM jr_docs WHERE doc_type = 'JUDGMENT'
       AND instrument_uid NOT IN (SELECT to_uid FROM jr_cited)
@@ -131,11 +144,11 @@ tie AS (
             ELSE 9 END) AS tie
     FROM pair p JOIN rk USING (release_uid) JOIN holder h USING (judgment_uid)
     GROUP BY ALL),
--- satisfactions that could pay a mortgage instead: no judgment in their wording, and a mortgage
--- on or before them with one of their debtors as borrower and their releasing party as lender
-mtg AS (SELECT * FROM jr_docs WHERE doc_type = 'MORTGAGE'
+-- satisfactions that could pay another lien instead: no judgment in their wording, and such a
+-- lien on or before them with one of their debtors as debtor and their releasing party as creditor
+mtg AS (SELECT * FROM jr_docs WHERE doc_type = 'LIEN'
         AND instrument_uid NOT IN (SELECT to_uid FROM jr_cited)),
-could_mortgage AS (
+could_other AS (
     SELECT DISTINCT sd.release_uid
     FROM (SELECT * FROM sd WHERE release_uid IN (SELECT release_uid FROM pair)
             AND NOT regexp_matches(upper(coalesce(raw, '')), 'JUDG')) sd
@@ -143,13 +156,13 @@ could_mortgage AS (
     JOIN mtg m ON m.instrument_uid = mb.instrument_uid AND m.recorded_on <= sd.recorded_on
     JOIN jr_names ml ON ml.instrument_uid = m.instrument_uid AND ml.role = 'creditor'
     JOIN rk ON rk.release_uid = sd.release_uid AND rk.k = ml.k)
--- tie 1 creditor, 2 assignee: the satisfaction may close it. 4 (doubt) and 6 (it could pay a
--- mortgage): a possible answer that never closes it, as is a pair where either side names no
+-- tie 1 creditor, 2 assignee: the satisfaction may close it. 4 (doubt) and 6 (it could pay
+-- another lien): a possible answer that never closes it, as is a pair where either side names no
 -- creditor. 9: the creditor names differ; not a candidate.
 SELECT release_uid, judgment_uid, tie FROM (
     SELECT p.release_uid, p.judgment_uid,
            CASE WHEN coalesce(t.tie, 4) < 9
-                     AND p.release_uid IN (SELECT release_uid FROM could_mortgage)
+                     AND p.release_uid IN (SELECT release_uid FROM could_other)
                 THEN 6 ELSE coalesce(t.tie, 4) END AS tie
     FROM pair p LEFT JOIN tie t USING (release_uid, judgment_uid))
 WHERE tie < 9
@@ -165,7 +178,7 @@ def resolve(
     for j, status, release, basis, n, r in release_links.resolve(pairs, BASIS):
         if status == "released_parties":
             status = paid
-        elif basis == "mortgage":
+        elif basis == "other_lien":
             status = "unclear"
         out.append((j, status, release, basis, n, r))
     return out
@@ -195,22 +208,23 @@ def build_inputs(
     """The jr_* inputs from tables or views shaped like the lake's instrument(instrument_uid,
     doc_type, doc_type_raw, recorded_on), instrument_party(instrument_uid, party_id, role),
     party(party_id, raw_name) and instrument_ref(from_uid, to_uid, ref_type). judgments: a SQL
-    predicate on instrument_uid choosing the judgments to settle. Satisfactions and mortgages are
+    predicate on instrument_uid choosing the judgments to settle. Satisfactions and other liens are
     read only when a debtor-side name is one of those judgments' debtors, so a whole state's
     records stay a small join."""
     jt = ", ".join(f"'{x}'" for x in JUDGMENT_TYPES)
     dr = ", ".join(f"'{x}'" for x in DEBTOR_ROLES)
     cr = ", ".join(f"'{x}'" for x in CREDITOR_ROLES)
+    ol = ", ".join(f"'{x}'" for x in OTHER_LIENS)
     con.execute(f"""
 CREATE OR REPLACE TEMP TABLE jr_docs AS
 SELECT instrument_uid,
        CASE WHEN doc_type IN ({jt}) THEN 'JUDGMENT'
-            WHEN doc_type = 'RELEASE' THEN 'RELEASE' ELSE 'MORTGAGE' END AS doc_type,
+            WHEN doc_type = 'RELEASE' THEN 'RELEASE' ELSE 'LIEN' END AS doc_type,
        recorded_on, doc_type_raw AS raw
 FROM {inst}
 WHERE recorded_on IS NOT NULL
   AND ((doc_type IN ({jt}) AND {judgments})
-       OR doc_type IN ('RELEASE', 'MORTGAGE', 'DEED_OF_TRUST'));
+       OR doc_type IN ('RELEASE', {ol}));
 CREATE OR REPLACE TEMP TABLE jr_all_names AS
 SELECT DISTINCT ip.instrument_uid,
        CASE WHEN ip.role IN ({dr}) THEN 'debtor' ELSE 'creditor' END AS role,
@@ -227,6 +241,8 @@ SELECT n.* FROM jr_all_names n
 WHERE n.instrument_uid IN (SELECT instrument_uid FROM jr_docs WHERE doc_type = 'JUDGMENT')
    OR n.instrument_uid IN (SELECT a.instrument_uid FROM jr_all_names a
                            WHERE a.role = 'debtor' AND a.k IN (SELECT k FROM jr_keys));
+CREATE OR REPLACE TEMP TABLE jr_rel_all AS
+SELECT instrument_uid FROM jr_docs WHERE doc_type = 'RELEASE';
 DELETE FROM jr_docs WHERE doc_type <> 'JUDGMENT'
   AND instrument_uid NOT IN (SELECT instrument_uid FROM jr_names);
 DROP TABLE jr_all_names;
@@ -235,9 +251,11 @@ CREATE OR REPLACE TEMP TABLE jr_ref AS
 SELECT from_uid, to_uid, ref_type FROM {ref}
 WHERE from_uid IN (SELECT instrument_uid FROM jr_docs)
    OR to_uid IN (SELECT instrument_uid FROM jr_docs);
+-- a satisfaction's citation settles both sides even when the satisfaction names nobody usable
 CREATE OR REPLACE TEMP TABLE jr_cited AS
-SELECT DISTINCT r.from_uid, r.to_uid FROM jr_ref r JOIN jr_docs d ON d.instrument_uid = r.from_uid
-WHERE d.doc_type = 'RELEASE';
+SELECT DISTINCT from_uid, to_uid FROM jr_ref
+WHERE from_uid IN (SELECT instrument_uid FROM jr_rel_all);
+DROP TABLE jr_rel_all;
 CREATE OR REPLACE TEMP TABLE jr_assignee AS
 SELECT DISTINCT r.to_uid AS judgment_uid, name_key(p.raw_name) AS k
 FROM jr_ref r JOIN jr_docs j ON j.instrument_uid = r.to_uid AND j.doc_type = 'JUDGMENT'
@@ -289,10 +307,10 @@ def for_records(
     cited: list[tuple[str, str]],
 ) -> dict[str, tuple[str, str | None, str, int, int]]:
     """link() on one debtor's records, from printed names: docs as (uid, doc_type JUDGMENT,
-    RELEASE or MORTGAGE, recorded_on, raw wording); names as (uid, role debtor or creditor,
-    raw name); assignees as (judgment uid, raw name); cited as (from uid, to uid) citations
-    from satisfactions. Returns {judgment uid: (status, release_uid, basis, candidates,
-    releases)}."""
+    RELEASE or LIEN (another lien: OTHER_LIENS), recorded_on, raw wording); names as (uid,
+    role debtor or creditor, raw name); assignees as (judgment uid, raw name); cited as (from
+    uid, to uid) citations from satisfactions. Returns {judgment uid: (status, release_uid,
+    basis, candidates, releases)}."""
     con = release_links.connect()
     con.execute(
         "CREATE TABLE jr_docs (instrument_uid VARCHAR, doc_type VARCHAR, recorded_on DATE, "
