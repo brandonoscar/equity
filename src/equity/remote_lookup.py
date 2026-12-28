@@ -161,7 +161,7 @@ def lookup(
             keycol = mp["key"]
             cmp = f"{keycol} LIKE ? || '%'" if prefix else f"{keycol} = ?"
             sql = (
-                f"SELECT value, value_key, kind, role, record, source, "  # noqa: S608
+                f"SELECT value, value_key, kind, role, record, party, source, "  # noqa: S608
                 f"CAST(date AS VARCHAR) AS date, n_records FROM read_parquet('{fh.name}') "
                 f"WHERE {cmp}"
             )
@@ -175,6 +175,7 @@ def lookup(
                                 "kind",
                                 "role",
                                 "record",
+                                "party",
                                 "source",
                                 "date",
                                 "n_records",

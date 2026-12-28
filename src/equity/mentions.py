@@ -7,7 +7,9 @@ address, parcel, document, case or business — appears in the lake, with its ro
 A row's `record` is the container the value appeared in — an `instrument_uid`, a `case_uid` or a
 `parcel_uid` — so every value co-mentioned in the same record shares that key. That is what lets
 a two-step search go value -> records -> the records' other values (piece 6, "everyone tied to
-this debt").
+this debt"). A party-derived row (a name, a business, a party's mailing address) also carries
+`party` = `source_id:party_id`, the resolved entity, so the second step can follow the one
+entity's records instead of every stranger who shares its name (a bare name key over-connects).
 
 The table is written three times, once per sort order (value, address, record), split into 256
 groups by a hash of the sort key, each group in blocks of about 20,000 rows. Every block is its
@@ -133,7 +135,8 @@ def _name_parts(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]) 
         out.append("""
             SELECT pn.raw_name AS value, pn.nkey AS value_key, pn.kind,
                    lower(coalesce(ip.role, '')) AS role,
-                   ip.instrument_uid AS record, ip.source_id AS source, i.recorded_on AS date
+                   ip.instrument_uid AS record, concat_ws(':', ip.source_id, pn.party_id) AS party,
+                   ip.source_id AS source, i.recorded_on AS date
             FROM m_ip ip JOIN m_pn pn ON pn.source_id = ip.source_id AND pn.party_id = ip.party_id
             LEFT JOIN m_inst i
                 ON i.source_id = ip.source_id AND i.instrument_uid = ip.instrument_uid
@@ -145,7 +148,8 @@ def _name_parts(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]) 
         out.append("""
             SELECT pn.raw_name AS value, pn.nkey AS value_key, pn.kind AS kind,
                    lower(coalesce(cp.role, '')) AS role,
-                   cp.case_uid AS record, cp.source_id AS source, cc.filed_on AS date
+                   cp.case_uid AS record, concat_ws(':', cp.source_id, pn.party_id) AS party,
+                   cp.source_id AS source, cc.filed_on AS date
             FROM m_cp cp JOIN m_pn pn ON pn.source_id = cp.source_id AND pn.party_id = cp.party_id
             LEFT JOIN m_cc cc ON cc.source_id = cp.source_id AND cc.case_uid = cp.case_uid
             WHERE cp.case_uid IS NOT NULL
@@ -157,7 +161,8 @@ def _name_parts(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]) 
         out.append("""
             SELECT pn.raw_name AS value, pn.nkey AS value_key, pn.kind AS kind,
                    lower(coalesce(jo.role, 'principal')) AS role,
-                   j.case_uid AS record, jo.source_id AS source, j.entered_on AS date
+                   j.case_uid AS record, concat_ws(':', jo.source_id, pn.party_id) AS party,
+                   jo.source_id AS source, j.entered_on AS date
             FROM m_jo jo
             JOIN m_judg j ON j.source_id = jo.source_id AND j.judgment_uid = jo.judgment_uid
             JOIN m_pn pn ON pn.source_id = jo.source_id AND pn.party_id = jo.party_id
@@ -167,7 +172,8 @@ def _name_parts(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]) 
     if _view(con, "m_owner", lake, sources, "owner_snapshot"):
         out.append("""
             SELECT pn.raw_name AS value, pn.nkey AS value_key, pn.kind AS kind, 'owner' AS role,
-                   o.parcel_uid AS record, o.source_id AS source, o.observed_on AS date
+                   o.parcel_uid AS record, concat_ws(':', o.source_id, pn.party_id) AS party,
+                   o.source_id AS source, o.observed_on AS date
             FROM m_owner o JOIN m_pn pn ON pn.source_id = o.source_id AND pn.party_id = o.party_id
             WHERE o.parcel_uid IS NOT NULL
         """)
@@ -195,7 +201,8 @@ def _addr_parts(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]) 
             if _view(con, lv, lake, sources, table):
                 out.append(
                     f"SELECT {val} AS value, {key} AS value_key, 'address' AS kind, "  # noqa: S608
-                    f"'mailing' AS role, l.{cont} AS record, l.source_id AS source, "
+                    f"'mailing' AS role, l.{cont} AS record, "
+                    f"concat_ws(':', l.source_id, pa.party_id) AS party, l.source_id AS source, "
                     f"NULL::DATE AS date FROM {lv} l "
                     f"JOIN m_pa pa ON pa.source_id = l.source_id AND pa.party_id = l.party_id "
                     f"JOIN m_addr a ON a.address_id = pa.address_id "
@@ -205,8 +212,8 @@ def _addr_parts(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]) 
     if _view(con, "m_parcel", lake, sources, "parcel"):
         out.append(
             f"SELECT {val} AS value, {key} AS value_key, 'address' AS kind, "  # noqa: S608
-            f"'situs' AS role, p.parcel_uid AS record, p.source_id AS source, "
-            f"NULL::DATE AS date FROM m_parcel p "
+            f"'situs' AS role, p.parcel_uid AS record, NULL::VARCHAR AS party, "
+            f"p.source_id AS source, NULL::DATE AS date FROM m_parcel p "
             f"JOIN m_addr a ON a.address_id = p.situs_address_id "
             f"WHERE p.situs_address_id IS NOT NULL AND {key} <> ''"
         )
@@ -222,11 +229,12 @@ def _parcel_doc_case_parts(
     if _view(con, "m_parcel2", lake, sources, "parcel"):
         out.append("""
             SELECT parcel_uid AS value, parcel_uid AS value_key, 'parcel' AS kind,
-                   'subject' AS role, parcel_uid AS record, source_id AS source, NULL::DATE AS date
+                   'subject' AS role, parcel_uid AS record, NULL::VARCHAR AS party,
+                   source_id AS source, NULL::DATE AS date
             FROM m_parcel2 WHERE parcel_uid IS NOT NULL AND parcel_uid <> ''
             UNION ALL
             SELECT parid_raw, ident_key(parid_raw), 'parcel', 'subject', parcel_uid,
-                   source_id, NULL::DATE
+                   NULL::VARCHAR, source_id, NULL::DATE
             FROM m_parcel2 WHERE parcel_uid IS NOT NULL AND parid_raw IS NOT NULL
               AND ident_key(parid_raw) <> '' AND ident_key(parid_raw) <> ident_key(parcel_uid)
         """)
@@ -234,7 +242,8 @@ def _parcel_doc_case_parts(
         out.append("""
             SELECT parcel_uid AS value, parcel_uid AS value_key, 'parcel' AS kind,
                    'on_instrument' AS role,
-                   instrument_uid AS record, source_id AS source, NULL::DATE AS date
+                   instrument_uid AS record, NULL::VARCHAR AS party,
+                   source_id AS source, NULL::DATE AS date
             FROM m_ipar
             WHERE parcel_uid IS NOT NULL AND parcel_uid <> '' AND instrument_uid IS NOT NULL
         """)
@@ -243,7 +252,8 @@ def _parcel_doc_case_parts(
         out.append("""
             SELECT instrument_number AS value, ident_key(instrument_number) AS value_key,
                    'document' AS kind, lower(coalesce(doc_type, '')) AS role,
-                   instrument_uid AS record, source_id AS source, recorded_on AS date
+                   instrument_uid AS record, NULL::VARCHAR AS party,
+                   source_id AS source, recorded_on AS date
             FROM m_inst2 WHERE instrument_number IS NOT NULL AND ident_key(instrument_number) <> ''
         """)
     # Cases: a court case's number.
@@ -251,7 +261,7 @@ def _parcel_doc_case_parts(
         out.append("""
             SELECT coalesce(case_number_raw, case_number_norm) AS value,
                    ident_key(coalesce(case_number_raw, case_number_norm)) AS value_key,
-                   'case' AS kind, 'case' AS role, case_uid AS record,
+                   'case' AS kind, 'case' AS role, case_uid AS record, NULL::VARCHAR AS party,
                    source_id AS source, filed_on AS date
             FROM m_cc2 WHERE case_uid IS NOT NULL
               AND ident_key(coalesce(case_number_raw, case_number_norm)) <> ''
@@ -320,8 +330,8 @@ def write_order(con: duckdb.DuckDBPyConnection, order: str, out: Path) -> dict[s
             hi = lo + BLOCK_ROWS
             path = gdir / f"{block:04d}.parquet"
             con.execute(
-                f"COPY (SELECT value, value_key, kind, role, record, source, date, n_records "  # noqa: S608
-                f"FROM ord WHERE grp = {grp} AND rn >= {lo} AND rn < {hi} ORDER BY rn) "
+                f"COPY (SELECT value, value_key, kind, role, record, party, source, date, "  # noqa: S608
+                f"n_records FROM ord WHERE grp = {grp} AND rn >= {lo} AND rn < {hi} ORDER BY rn) "
                 f"TO '{path}' (FORMAT parquet)"
             )
             mm = con.execute(
@@ -367,7 +377,7 @@ def stage_source(lake: Path, source: str, staging: Path) -> int:
         con.execute(
             "CREATE OR REPLACE TEMP TABLE one AS SELECT NULL::VARCHAR value, NULL::VARCHAR "
             "value_key, NULL::VARCHAR kind, NULL::VARCHAR role, NULL::VARCHAR record, "
-            "NULL::VARCHAR source, NULL::DATE date WHERE false"
+            "NULL::VARCHAR party, NULL::VARCHAR source, NULL::DATE date WHERE false"
         )
     else:
         union = " UNION ALL ".join(f"SELECT * FROM ({p})" for p in parts)  # noqa: S608

@@ -30,6 +30,7 @@ and `n_records`; the rest are for the block map.
 |---|---|---|
 | `value_key` | VARCHAR | The normalised lookup/sort key. For `name`/`business`: `name_key(value)` (upper-case name words, letters and digits only, sorted, stop-words and generational suffixes dropped — the matcher's key, `equity.matching.resolve`). For `address`: `street_norm(line1) \| zip5` (same as `review.street_norm`). For `parcel`: `parcel_uid`. For `document`/`case`: the number upper-cased and stripped to letters and digits. Empty keys are dropped. |
 | `n_records` | BIGINT | How many distinct records share this `value_key` within its kind — the **hub count**. One address carried 6,333 names in the index; a reader uses `n_records` to stop at a hub instead of returning 42,452 rows. |
+| `party` | VARCHAR | The resolved entity the row belongs to, in the repo's citation form `source_id:party_id`, for a `name`, `business` or party-`mailing`-address row; `NULL` for `parcel`, `document`, `case` and `situs` rows, which belong to no party. It is what lets a connection go **two steps precisely**: a `value_key` lookup groups every party that shares a name, so stepping on `value_key` alone over-connects same-named strangers; `party` names the one entity, so a reader can take only that entity's records (its rows' `record`s) to the second step. Piece 6 (PR 346) uses it; without it the connection stops at one step. |
 
 ## Physical layout
 
