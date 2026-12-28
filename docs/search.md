@@ -309,7 +309,9 @@ beside part of the "before" run, so its cold times are high; the warm ones compa
 17 of the 36 category questions (18 categories, in Ohio and in every state) used to fill the
 memory and then the disk (2.6 GB free) and answer nothing. All 36 now answer. The 19 that did answer went
 from up to 40 s to at most 6.5 s warm. Slowest now, warm: abandoned property in every state (55 s),
-overpaid property taxes (34 s) and inherited property (33 s). No lookup filters by county, so none was timed.
+overpaid property taxes (34 s) and inherited property (33 s). On a
+machine just started, with none of the file in memory (55 MB/s disk), the first overpaid-taxes question took 539 s;
+the next took 34 s. No lookup filters by county, so none was timed.
 
 Every answer is the same as before, but for one that was never stable: a case's judgment types
 were listed in no fixed order. For the 17 that failed, the old code with 13 GB finished 6, all
