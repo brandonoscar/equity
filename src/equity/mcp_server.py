@@ -10,16 +10,18 @@ only the deterministic search functions: no model, no writes.
 
 An answer about a party, parcel, judgment or lead carries a second text: the "related names"
 block (equity.connections), the names its records tie to it, strongest first. The first text
-is the tool's own JSON, unchanged.
+is one page of the tool's own JSON (equity.answer_pages): whole records, never cut inside one.
 
 Every search answer ends with a "Coverage" text (equity.search_coverage): found, nothing found
-in N sources through a date, or not covered and why. The `coverage` tool lists the sources.
+in N sources through a date, or not covered and why. Its last line says which records of how
+many are shown and how to get the next page. The `coverage` tool lists the sources.
 """
 
 from __future__ import annotations
 
 import json
 import sys
+from collections import Counter
 from dataclasses import asdict
 from datetime import date
 from pathlib import Path
@@ -27,15 +29,22 @@ from typing import Any, TextIO
 
 import duckdb
 
+from equity import answer_pages as pages
 from equity import connections as cx
 from equity import facts as facts_mod
 from equity import forensic as fx
 from equity import search as s
 from equity import search_coverage as sc
+from equity.search_counts import COUNTS
+from equity.search_counts import add as count
 from equity.search_index import DEFAULT_DB, connect, not_restricted_refs
 
 PROTOCOL = "2025-06-18"
-MAX_CHARS = 200_000  # a tool result longer than this is cut, and says so
+# tool -> records it gives when no limit is asked for, and the most it gives
+LIMITS = {"search": (25, 500), "leads": (50, 500), "judgments": (25, 200), "address": (25, 500),
+          "category": (25, 500), "creditor_portfolios": (100, 100)}  # fmt: skip
+# lists a search function itself stops at a fixed length (equity.search, equity.forensic)
+STOPS = {"show": {"same_name": 50, "held_as_creditor": 200, "listings_same_name": 50}}
 
 _STR = {"type": "string"}
 _INT = {"type": "integer"}
@@ -160,6 +169,17 @@ TOOLS: list[dict[str, Any]] = [
 ]  # fmt: skip
 
 
+for _t in TOOLS:  # every tool answers in pages
+    _t["inputSchema"]["properties"] |= {"form": {"enum": [*pages.PAGE_CHARS]}, "page": _INT}
+    _t["description"] += (" form=short: smaller pages, empty fields left out, lists inside a "
+                          "record cut to 3 with their total. page: the next page.")  # fmt: skip
+
+
+def _limit(name: str, a: dict[str, Any]) -> int:
+    default, most = LIMITS[name]
+    return min(int(a.get("limit") or default), most)
+
+
 def leads(con: Any, a: dict[str, Any]) -> list[dict[str, Any]]:
     conds, params = ["state = ?"], [str(a["state"]).upper()]
     if a.get("grades"):
@@ -171,7 +191,7 @@ def leads(con: Any, a: dict[str, Any]) -> list[dict[str, Any]]:
             params.append(a[key])
     if a.get("exclude_homestead"):
         conds.append("NOT homestead_any")
-    limit = min(int(a.get("limit") or 50), 500)
+    limit = int(a.get("limit") or LIMITS["leads"][0])
     where = " AND ".join(conds) + not_restricted_refs("debtor_refs")
     keys = s.suppression_keys()  # names on a suppression list never come back as leads
     cur = con.execute(f"SELECT * FROM leads WHERE {where} "  # noqa: S608
@@ -187,11 +207,54 @@ def leads(con: Any, a: dict[str, Any]) -> list[dict[str, Any]]:
 
 def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
     """Run one tool against a read-only connection; returns plain data."""
+    return answer(name, a, db)[0]
+
+
+def answer(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> tuple[Any, str]:
+    """One tool's answer, and what its limit left out, in words: one record more than the limit
+    is asked for, and dropped."""
+    if name not in LIMITS:
+        out = _run(name, a, db)
+        full = [f"{k} stops at {n}: there may be more." for k, n in STOPS.get(name, {}).items()
+                if isinstance(out, dict) and len(out.get(k) or []) >= n]  # fmt: skip
+        return out, " ".join(full)
+    limit = _limit(name, a)
+    out = _run(name, a | {"limit": limit + 1}, db)
+    if name == "category" and not a.get("category"):
+        return out, ""  # the list of categories
+    cut: Any
+    if name == "address":
+        cut = {k: v[:limit] for k, v in out.items()}
+    elif name == "category":  # its limit is per rule
+        seen: Counter[str] = Counter()
+        rows = []
+        for r in out["rows"]:
+            seen[r["rule"]] += 1
+            if seen[r["rule"]] <= limit:
+                rows.append(r)
+        cut = out | {"rows": rows}
+    else:
+        cut = out[:limit]
+    more = sum(map(len, _lists(out))) > sum(map(len, _lists(cut)))
+    if name == "judgments" and a.get("with_totals"):
+        con = connect(db, read_only=True)
+        try:
+            cut = {"totals": s.judgment_totals(con, cut), "rows": cut}
+        finally:
+            con.close()
+    return cut, _more(name, limit) if more else ""
+
+
+def _lists(out: Any) -> list[Any]:
+    return [out] if isinstance(out, list) else [v for v in out.values() if isinstance(v, list)]
+
+
+def _run(name: str, a: dict[str, Any], db: Path) -> Any:
     con = connect(db, read_only=True)
     try:
         if name == "search":
             hits = s.search(con, str(a["name"]), a.get("state"), a.get("kind"),
-                            int(a.get("limit") or 25))  # fmt: skip
+                            int(a["limit"]))  # fmt: skip
             return [asdict(h) | {"ref": h.ref} for h in hits]
         if name == "show":
             ref = str(a["ref"])
@@ -215,19 +278,14 @@ def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
         if name == "leads":
             return leads(con, a)
         if name == "judgments":
-            rows = s.judgments(con, a.get("state"), a.get("min_amount"), a.get("creditor_type"),
+            return s.judgments(con, a.get("state"), a.get("min_amount"), a.get("creditor_type"),
                                a.get("grades") or ("A",), bool(a.get("on_parcel_only")),
-                               min(int(a.get("limit") or 25), 200),
+                               int(a["limit"]),
                                ("court_judgment",) if a.get("court_only") else None,
                                bool(a.get("include_satisfied")),
                                bool(a.get("hide_expired")),
                                collect_grades=a.get("collect_grades") or None,
                                min_value=a.get("min_value"))  # fmt: skip
-            return (
-                {"totals": s.judgment_totals(con, rows), "rows": rows}
-                if a.get("with_totals")
-                else rows
-            )
         if name == "judgment":
             from equity.collect import judgment_sheet
 
@@ -237,7 +295,7 @@ def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
             return facts_mod.fact_sheet(con, int(a["lead_id"]))
         if name == "address":
             return s.address_search(con, str(a["address"]), a.get("zip"), a.get("city"),
-                                    int(a.get("limit") or 25))  # fmt: skip
+                                    int(a["limit"]))  # fmt: skip
         if name == "lien_stack":
             day = date.fromisoformat(a["as_of"]) if a.get("as_of") else None
             return fx.priority_stack(con, str(a["parcel"]), a.get("lien"), day)
@@ -255,9 +313,10 @@ def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
             if not a.get("category"):
                 return opp.list_categories()
             return opp.category_rows(con, str(a["category"]), a.get("state"), a.get("name"),
-                                     min(int(a.get("limit") or 25), 500))  # fmt: skip
+                                     int(a["limit"]))  # fmt: skip
         if name == "creditor_portfolios":
-            return fx.creditor_portfolios(con, str(a["state"]), int(a.get("min_leads") or 3))
+            return fx.creditor_portfolios(con, str(a["state"]), int(a.get("min_leads") or 3),
+                                           int(a["limit"]))  # fmt: skip
         raise ValueError(f"unknown tool {name!r}")
     finally:
         con.close()
@@ -301,28 +360,61 @@ def related(name: str, a: dict[str, Any], result: Any, db: Path = DEFAULT_DB) ->
         con.close()
 
 
-def coverage(name: str, a: dict[str, Any], result: Any, db: Path = DEFAULT_DB) -> str:
-    """The Coverage text of an answer (equity.search_coverage), or "" for a call that searches
-    nothing. A failure here is said and never costs the answer itself."""
+def coverage(name: str, a: dict[str, Any], result: Any, db: Path = DEFAULT_DB
+             ) -> tuple[str, str, str]:  # fmt: skip
+    """An answer's Coverage text (equity.search_coverage, "" for a call that searches nothing),
+    how it ended and the reason. A failure here is said and never costs the answer itself."""
     con = connect(db, read_only=True)
     try:
-        return sc.explain(con, name, a, result)
+        r = sc.report(con, name, a, result)
+        return (sc.text(r), r.answer, r.reason) if r else ("", "found", "")
     except Exception as exc:
-        return f"Coverage: not known for this answer ({type(exc).__name__})"
+        kind = type(exc).__name__
+        return f"Coverage: not known for this answer ({kind})", "found" if result else "error", kind
     finally:
         con.close()
 
 
-def _why_failed(name: str, a: dict[str, Any], exc: Exception, db: Path) -> list[str]:
-    """The Coverage text of a lookup that raised, when the reason is that the index lacks what
-    the tool reads. Any other error says nothing about what is covered."""
-    if not isinstance(exc, LookupError | duckdb.CatalogException):  # no such record, no table
-        return []
-    text = coverage(name, a, None, db)
-    return [text] if text.startswith("Coverage: not covered") else []
+def tool_call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB, counts: Path | None = None
+              ) -> dict[str, Any]:  # fmt: skip
+    """One tool call as MCP content: a page of the answer, the related names, and what was
+    covered and shown. How it ended goes to `counts` (equity.search_counts) when given."""
+    known = name if name in {t["name"] for t in TOOLS} else "unknown"
+    form, page = str(a.get("form") or "full"), int(a.get("page") or 1)
+    asked = {k: v for k, v in a.items() if k not in ("form", "page")}
+    try:
+        result, note = answer(name, asked, db)
+        shown = pages.paged(result, form, page, note)
+        covered, end, reason = coverage(name, asked, result, db)
+        texts = [shown.text]
+        if page == 1:  # the names and the coverage are the answer's, so they come once
+            texts += [t for t in (related(name, asked, result, db),) if t]
+        last = "\n".join(t for t in (covered if page == 1 else "", shown.showing) if t)
+        texts.append(last)
+        failed = False
+    except Exception as exc:  # a tool error is a result the caller reads, not a crash
+        texts, failed = [f"{type(exc).__name__}: {exc}"], True
+        end, reason = "error", type(exc).__name__
+        # Only a missing record or table says something about what is covered.
+        if isinstance(exc, LookupError | duckdb.CatalogException):
+            covered, said, why = coverage(name, asked, None, db)
+            if said == "not_covered":
+                texts.append(covered)
+                end, reason = said, why
+    if counts is not None and page == 1:
+        count(counts, known, end, reason)
+    return {"content": [{"type": "text", "text": t} for t in texts], "isError": failed}
 
 
-def handle(msg: dict[str, Any], db: Path = DEFAULT_DB) -> dict[str, Any] | None:
+def _more(name: str, limit: int) -> str:
+    most = LIMITS[name][1]
+    what = " for a rule" if name == "category" else ""
+    ask = f"ask for limit up to {most}" if limit < most else "narrow the search: no higher limit"
+    return f"More than {limit} match{what}; {ask}."
+
+
+def handle(msg: dict[str, Any], db: Path = DEFAULT_DB, counts: Path | None = None
+           ) -> dict[str, Any] | None:  # fmt: skip
     """One JSON-RPC message in, its response out (None for a notification)."""
     method, mid = msg.get("method"), msg.get("id")
     if mid is None:
@@ -337,25 +429,15 @@ def handle(msg: dict[str, Any], db: Path = DEFAULT_DB) -> dict[str, Any] | None:
         result = {"tools": TOOLS}
     elif method == "tools/call":
         p = msg.get("params") or {}
-        name, args = str(p.get("name")), p.get("arguments") or {}
-        try:
-            answer = call(name, args, db)
-            text = json.dumps(answer, indent=1, default=str)
-            if len(text) > MAX_CHARS:
-                text = text[:MAX_CHARS] + f"\n... cut at {MAX_CHARS:,} characters; narrow it"
-            texts = [t for t in (text, related(name, args, answer, db),
-                                 coverage(name, args, answer, db)) if t]  # fmt: skip
-            result = {"content": [{"type": "text", "text": t} for t in texts], "isError": False}
-        except Exception as exc:  # a tool error is a result the caller reads, not a crash
-            texts = [f"{type(exc).__name__}: {exc}", *_why_failed(name, args, exc, db)]
-            result = {"content": [{"type": "text", "text": t} for t in texts], "isError": True}
+        result = tool_call(str(p.get("name")), p.get("arguments") or {}, db, counts)
     else:
         return {"jsonrpc": "2.0", "id": mid,
                 "error": {"code": -32601, "message": f"method not found: {method}"}}  # fmt: skip
     return {"jsonrpc": "2.0", "id": mid, "result": result}
 
 
-def serve(inp: TextIO = sys.stdin, out: TextIO = sys.stdout, db: Path = DEFAULT_DB) -> None:
+def serve(inp: TextIO = sys.stdin, out: TextIO = sys.stdout, db: Path = DEFAULT_DB,
+          counts: Path | None = None) -> None:  # fmt: skip
     """Newline-delimited JSON-RPC over stdio until stdin closes."""
     for line in inp:
         if not line.strip():
@@ -367,11 +449,11 @@ def serve(inp: TextIO = sys.stdin, out: TextIO = sys.stdout, db: Path = DEFAULT_
                 "jsonrpc": "2.0", "id": None,
                 "error": {"code": -32700, "message": "parse error"}}  # fmt: skip
         else:
-            reply = handle(msg, db)
+            reply = handle(msg, db, counts)
         if reply is not None:
             out.write(json.dumps(reply, default=str) + "\n")
             out.flush()
 
 
 if __name__ == "__main__":  # pragma: no cover
-    serve()
+    serve(counts=COUNTS)

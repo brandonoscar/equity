@@ -719,7 +719,7 @@ WHERE street_norm(line1) = street_norm('123 Main Street') AND zip5 = '43215';
 
 A second project server, `equity-tools` (`uv run python -m equity.mcp_server`), offers the
 search functions themselves as tools: `search`, `show`, `parcel`, `grade`, `network`, `leads`,
-`facts`, `address` and `category`, each returning the same JSON as the CLI. Every search answer
+`facts`, `address` and `category`, each returning the same data as the CLI. Every search answer
 ends with a Coverage text (below). It implements MCP's
 JSON-RPC over stdio directly (no MCP library, no new dependency) and opens the index read-only
 per call.
@@ -729,6 +729,32 @@ read-only by default, caps results at 500 rows and 120 seconds, and opens a fres
 query (`--ephemeral-connections`), so it holds no lock between queries. DuckDB allows one
 writer per file: while `build` or `compact` runs, queries wait for it (`status`, `export` and
 search only read).
+
+### Pages, forms and counts
+
+Every `equity-tools` answer is one page of whole records (`equity.answer_pages`). A record is
+never cut. The last line says what is shown:
+
+```
+Showing: page 1 of 5: rows 1-109 of 500. Next: page=2, or form=short for smaller pages. More than 500 match for a rule; narrow the search: no higher limit.
+```
+
+| Argument | Gives |
+|---|---|
+| `page` | the next records; the related names and the Coverage text come with page 1 only |
+| `form: full` (default) | the tool's own JSON, up to 40,000 characters a page |
+| `form: short` | up to 10,000 characters a page. Empty fields are left out, and a list inside a record keeps its first 3 items, with `<field>_total` saying how many there are |
+
+A page is made by running the search again, so pages taken either side of a new index build may
+not line up.
+
+The server counts how searches end in `data/derived/search_counts.jsonl` (git-ignored): the day,
+the tool, `found`, `nothing_found`, `not_covered` or `error`, and a fixed reason such as
+`source_not_loaded`. Nothing searched for is kept.
+
+```bash
+uv run python -m equity.search_counts --days 30
+```
 
 ### What an answer covered (`equity.search_coverage`)
 

@@ -192,11 +192,11 @@ def test_a_lookup_error_keeps_its_message_and_a_bad_call_claims_nothing(
     assert len(content("search", {})) == 1  # no name given: nothing was looked up
     assert len(content("nope", {})) == 1
     assert len(content("category", {"category": "nope"})) == 1
-    assert len(content("category", {})) == 1  # the list of categories searches nothing
-    monkeypatch.setattr(sc, "explain", lambda *_a: 1 / 0)
-    assert content("show", {"ref": KY})[-1] == (
-        "Coverage: not known for this answer (ZeroDivisionError)"
-    )
+    listed = content("category", {})  # the list of categories searches nothing
+    assert len(listed) == 2 and listed[1].startswith("Showing: ")
+    monkeypatch.setattr(sc, "report", lambda *_a: 1 / 0)
+    said = content("show", {"ref": KY})[-1].split("\n")[0]
+    assert said == "Coverage: not known for this answer (ZeroDivisionError)"
 
 
 def test_the_stored_list_equals_the_measured_one_and_goes_stale(db: Path, tmp_path: Path) -> None:

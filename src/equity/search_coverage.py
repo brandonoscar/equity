@@ -267,6 +267,7 @@ class Scope:
     table: str | None = None  # a table a build stores, which the tool reads
     lacks: tuple[str, ...] = ()  # more it could not look in, in words
     blocked: str | None = None  # nothing could be looked up, in words
+    reason: str = "category_not_loaded"  # and in one fixed word, for equity.search_counts
 
 
 ANYWHERE = "in any state"
@@ -316,6 +317,7 @@ def scope(con: duckdb.DuckDBPyConnection, tool: str, a: Mapping[str, Any]) -> Sc
                         [str(a["zip"])]).fetchall()[0][0]  # fmt: skip
         if not n:
             s.blocked = f"no record in this index has an address in ZIP {a['zip']}"
+            s.reason = "zip_not_loaded"
     if tool == "category" and a.get("category"):
         s.blocked, s.lacks = _category_gaps(con, str(a["category"]), state)
     return s
@@ -334,7 +336,7 @@ def _parcel_scope(con: duckdb.DuckDBPyConnection, parcel: str,
         "LIMIT 1)", [f"{fips}-", f"{fips}."]).fetchall()[0][0]  # fmt: skip
     place = f"{_county_names()[fips]}, {state}"
     if not any_here:  # a statewide list can leave a county out
-        s.blocked = f"no parcel of {place} is in this index"
+        s.blocked, s.reason = f"no parcel of {place} is in this index", "county_not_loaded"
     elif DOCUMENTS in needs and _has(con, "recorder_counties") and not con.execute(
         "SELECT 1 FROM recorder_counties WHERE fips = ?", [fips]).fetchall():  # fmt: skip
         s.lacks = (f"mortgages and releases recorded in {place}",)
@@ -354,6 +356,9 @@ def _record_scope(con: duckdb.DuckDBPyConnection, tool: str, a: Mapping[str, Any
     out = [_why_not(i) for i in ids if i in restricted_sources() or i not in have]
     if out:
         s.blocked = "; ".join(out)
+        s.reason = ("kept_out_of_searches" if set(ids) & restricted_sources()
+                    else "source_not_loaded" if set(ids) & set(registered())
+                    else "source_not_registered")  # fmt: skip
     if out or tool not in WIDE or not _exists(con, refs[0]):
         return s
     state = have[ids[0]]
@@ -363,6 +368,7 @@ def _record_scope(con: duckdb.DuckDBPyConnection, tool: str, a: Mapping[str, Any
         WHERE n.source_id = ? AND n.party_id = ? AND a.zip5 IS NOT NULL""",
                                                list(refs[0].split(":", 1))).fetchall():  # fmt: skip
         s.blocked = "the record has no address with a ZIP to look around"
+        s.reason = "record_has_no_zip"
     return s
 
 
@@ -458,6 +464,7 @@ class Report:
     examples: list[str] = field(default_factory=list)
     filters: list[str] = field(default_factory=list)
     why: str | None = None
+    reason: str = ""  # why in one fixed word
 
 
 def report(con: duckdb.DuckDBPyConnection, tool: str, a: Mapping[str, Any],
@@ -496,13 +503,16 @@ def report(con: duckdb.DuckDBPyConnection, tool: str, a: Mapping[str, Any],
         return r
     if s.table and not _has(con, s.table):
         r.why = f"this index has no {s.table} table (equity.search_index compact builds it)"
+        r.reason = "table_not_built"
     elif s.blocked:
-        r.why = s.blocked
+        r.why, r.reason = s.blocked, s.reason
     elif not mine or missing:
         what = " or ".join(missing) or "records"
         r.why = f"no source of {what} {where} is in this index".replace("  ", " ")
+        r.reason = "nothing_loaded_there"
         if not gone:
             r.why += ", and none is registered"
+            r.reason = "nothing_registered_there"
     if r.why:
         r.answer = "not_covered"
     elif not s.sources and (n_hidden := _hidden(s.state)):
@@ -558,12 +568,6 @@ def text(r: Report) -> str:
         out.append(f"Registered {r.where} and not in this index: {r.not_in_index:,} "
                    f"({', '.join(r.examples)}{more}).")  # fmt: skip
     return "\n".join(out)
-
-
-def explain(con: duckdb.DuckDBPyConnection, tool: str, a: Mapping[str, Any], answer: Any) -> str:
-    """`report` in words, or "" for a call that searches nothing."""
-    r = report(con, tool, a, answer)
-    return text(r) if r else ""
 
 
 def print_list(out: Mapping[str, Any]) -> None:
