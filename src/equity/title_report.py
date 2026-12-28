@@ -53,7 +53,7 @@ from typing import Any
 
 import duckdb
 
-from equity import chain_of_title, docket_events, opportunities
+from equity import chain_of_title, docket_events, freshness, opportunities
 from equity.forensic import AS_OF_RULE, _judgments, _same_name, priority_stack
 from equity.search import (
     _doc_table,
@@ -266,10 +266,15 @@ def preserved_funds(
 
 
 def report(
-    con: duckdb.DuckDBPyConnection, parcel: str, as_of: date | None = None
+    con: duckdb.DuckDBPyConnection,
+    parcel: str,
+    as_of: date | None = None,
+    lake: Path = freshness.LAKE,
+    cache: Path = freshness.CACHE,
 ) -> dict[str, Any] | None:
     """The title report of a parcel (module docstring), or None when the index has no such
-    parcel."""
+    parcel. lake and cache are where the sources' read dates are looked up
+    (equity.freshness)."""
     records = show_parcel(con, parcel, as_of)
     if not records:
         return None
@@ -358,16 +363,32 @@ def report(
         "tax_delinquency": tax,
         "gaps": gaps,
     }
-    if as_of is None:
-        return out
-    cases = _cases_by_holder(con, _holders_on(out["vesting"]), state, as_of)
-    out["as_of_rule"] = AS_OF_RULE
-    out["stack_on_as_of"] = {k: stack.get(k) for k in (
-        "value", "value_tax_year", "value_basis", "value_source_id", "owners_of_record",
-        "owners_basis", "owner_share", "undated_left_out", "mortgages_open",
-        "tax_delinquencies", "positions")}  # fmt: skip
-    out["suits_pending"] = suits_pending(con, stack, cases, as_of)
-    out["preserved_funds"] = preserved_funds(con, uid, cases, as_of)
+    if as_of is not None:
+        cases = _cases_by_holder(con, _holders_on(out["vesting"]), state, as_of)
+        out["as_of_rule"] = AS_OF_RULE
+        out["stack_on_as_of"] = {k: stack.get(k) for k in (
+            "value", "value_tax_year", "value_basis", "value_source_id", "owners_of_record",
+            "owners_basis", "owner_share", "undated_left_out", "mortgages_open",
+            "tax_delinquencies", "positions")}  # fmt: skip
+        out["suits_pending"] = suits_pending(con, stack, cases, as_of)
+        out["preserved_funds"] = preserved_funds(con, uid, cases, as_of)
+    return _add_dates(con, out, today, lake, cache)
+
+
+def _add_dates(con: duckdb.DuckDBPyConnection, out: dict[str, Any], on: date, lake: Path,
+               cache: Path) -> dict[str, Any]:  # fmt: skip
+    """The date each source the report cites was last read (equity.freshness), and a warning
+    when a recorder source of the deeds or encumbrances is stale: a release or deed recorded
+    since its last read would not show."""
+    refs = freshness.cited(markdown(out)) | {out["parcel_uid"]}
+    out["data_dates"] = freshness.ref_dates(refs, con, lake, cache)
+    out["parcel_source_dates"] = {sid: r.as_dict() for sid, r in freshness.last_read(
+        [p["source_id"] for p in out["parcel"]], con, lake, cache).items()}  # fmt: skip
+    record_sources = {d["source_id"] for d in out["encumbrances"]} | {
+        s for d in out["chain"] if (s := freshness.source_of(d["ref"]))
+    }
+    out["freshness_warnings"] = freshness.warnings(record_sources, on, con, lake, cache,
+                                                   kind="recorder source")  # fmt: skip
     return out
 
 
@@ -393,10 +414,15 @@ def markdown(r: dict[str, Any]) -> str:
              "|---|---|---|---|---|"]  # fmt: skip
     if r.get("as_of_rule"):
         lines[3:3] = ["", f"As-of rule: {r['as_of_rule']}."]
+    if "data_dates" in r:
+        at = lines.index("## Parcel")
+        lines[at:at] = [*freshness.section(r["data_dates"], r.get("freshness_warnings", [])), ""]
+    psd = r.get("parcel_source_dates") or {}
     for p in r["parcel"]:
         basis = "appraised" if p.get("appraised_total") else "assessed"
         value = _money(p.get("appraised_total") or p.get("assessed_value"))
-        lines.append(f"| {p['source_id']} | {p.get('situs_line1') or ''} "
+        read = f" ({psd[p['source_id']]['label']})" if p["source_id"] in psd else ""
+        lines.append(f"| {p['source_id']}{read} | {p.get('situs_line1') or ''} "
                      f"{p.get('situs_city') or ''} | {value} {basis if value else ''} | "
                      f"{p.get('tax_year') or ''} | {p.get('homestead')} |")  # fmt: skip
     lines += ["", "## Vesting", ""]
@@ -484,7 +510,8 @@ def markdown(r: dict[str, Any]) -> str:
     if "suits_pending" in r:
         lines += _as_of_sections(r)
     lines += ["", "## Gaps", ""] + [f"- {g}" for g in r["gaps"]]
-    return "\n".join(lines) + "\n"
+    dates = r.get("data_dates") or {}
+    return "\n".join(freshness.annotate(x, dates) for x in lines) + "\n"
 
 
 def _court_land_text(f: dict[str, Any]) -> str:
