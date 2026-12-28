@@ -12,14 +12,15 @@ from quality.judgment_type_coverage import coverage
 def test_counts_match_the_configs() -> None:
     cov = coverage()
     assert cov.total == 140
-    assert len(cov.typed) == 36
-    assert len(cov.untyped) == 104
+    # wv. (34) + fl.walton. + fl.gadsden. + or. (the Oregon clerk's-lien rule set, task 7).
+    assert len(cov.typed) == 46
+    assert len(cov.untyped) == 94
     assert cov.total == len(cov.typed) + len(cov.untyped)
 
 
-def test_only_three_rule_set_prefixes_today() -> None:
+def test_rule_set_prefixes_today() -> None:
     cov = coverage()
-    assert set(cov.prefixes) == {"wv.", "fl.walton.", "fl.gadsden."}
+    assert set(cov.prefixes) == {"wv.", "fl.walton.", "fl.gadsden.", "or."}
     assert all(any(s.startswith(p) for p in cov.prefixes) for s in cov.typed)
     assert not any(any(s.startswith(p) for p in cov.prefixes) for s in cov.untyped)
 
