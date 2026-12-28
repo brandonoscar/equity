@@ -1,0 +1,633 @@
+{
+ "attributes": [
+  {
+   "Asd_NetValue": 3863,
+   "DocBk": 564,
+   "DocPg": 54,
+   "ImprovementValue": 0,
+   "LandUseCd": 100,
+   "LandValue": 3863,
+   "OBJECTID": 1,
+   "Owner1": "TESTOWNER 261CCA LLC",
+   "Owner2": "",
+   "TaxYear": 2027,
+   "addr1": "TESTOWNER 561527",
+   "addr2": "",
+   "city": "",
+   "dsp_strap": "010-580-14",
+   "str_full": "TESTOWNER FD88AB",
+   "zip_1": "83646",
+   "zone_cd1": "A3"
+  },
+  {
+   "Asd_NetValue": 3866,
+   "DocBk": 562,
+   "DocPg": 557,
+   "ImprovementValue": 0,
+   "LandUseCd": 100,
+   "LandValue": 3866,
+   "OBJECTID": 2,
+   "Owner1": "TESTOWNER E56BBD",
+   "Owner2": "",
+   "TaxYear": 2027,
+   "addr1": "TESTOWNER EC6961",
+   "addr2": "",
+   "city": "",
+   "dsp_strap": "010-580-13",
+   "str_full": "TESTOWNER FD88AB",
+   "zip_1": "60419",
+   "zone_cd1": "A3"
+  },
+  {
+   "Asd_NetValue": 3868,
+   "DocBk": 572,
+   "DocPg": 807,
+   "ImprovementValue": 0,
+   "LandUseCd": 100,
+   "LandValue": 3868,
+   "OBJECTID": 3,
+   "Owner1": "TESTOWNER 0D5A82",
+   "Owner2": "",
+   "TaxYear": 2027,
+   "addr1": "TESTOWNER 1ACD66",
+   "addr2": "",
+   "city": "",
+   "dsp_strap": "010-580-12",
+   "str_full": "TESTOWNER FD88AB",
+   "zip_1": "89122",
+   "zone_cd1": "A3"
+  },
+  {
+   "Asd_NetValue": 4240,
+   "DocBk": 573,
+   "DocPg": 363,
+   "ImprovementValue": 0,
+   "LandUseCd": 100,
+   "LandValue": 4240,
+   "OBJECTID": 4,
+   "Owner1": "TESTOWNER C863AB",
+   "Owner2": "",
+   "TaxYear": 2027,
+   "addr1": "TESTOWNER E4CF74",
+   "addr2": "",
+   "city": "",
+   "dsp_strap": "010-580-11",
+   "str_full": "TESTOWNER 1447C2",
+   "zip_1": "29710",
+   "zone_cd1": "A3"
+  },
+  {
+   "Asd_NetValue": 1750,
+   "DocBk": 650,
+   "DocPg": 731,
+   "ImprovementValue": 0,
+   "LandUseCd": 120,
+   "LandValue": 1750,
+   "OBJECTID": 5,
+   "Owner1": "TESTOWNER CACD19",
+   "Owner2": "",
+   "TaxYear": 2027,
+   "addr1": "TESTOWNER 707CA0",
+   "addr2": "",
+   "city": "",
+   "dsp_strap": "003-191-23",
+   "str_full": "TESTOWNER E28EF4",
+   "zip_1": "89436",
+   "zone_cd1": "R1"
+  },
+  {
+   "Asd_NetValue": 4240,
+   "DocBk": 571,
+   "DocPg": 266,
+   "ImprovementValue": 0,
+   "LandUseCd": 100,
+   "LandValue": 4240,
+   "OBJECTID": 6,
+   "Owner1": "TESTOWNER 81D656",
+   "Owner2": "TESTOWNER F3D852",
+   "TaxYear": 2027,
+   "addr1": "TESTOWNER D6B0DC",
+   "addr2": "",
+   "city": "",
+   "dsp_strap": "010-580-09",
+   "str_full": "TESTOWNER 1447C2",
+   "zip_1": "78109",
+   "zone_cd1": "A3"
+  },
+  {
+   "Asd_NetValue": 13376,
+   "DocBk": 582,
+   "DocPg": 451,
+   "ImprovementValue": 10226,
+   "LandUseCd": 200,
+   "LandValue": 3150,
+   "OBJECTID": 7,
+   "Owner1": "TESTOWNER A10584",
+   "Owner2": "",
+   "TaxYear": 2027,
+   "addr1": "TESTOWNER C0D83B",
+   "addr2": "",
+   "city": "KINGSTON",
+   "dsp_strap": "003-191-22",
+   "str_full": "TESTOWNER 6A5AF8",
+   "zip_1": "98445",
+   "zone_cd1": "R1"
+  },
+  {
+   "Asd_NetValue": 4240,
+   "DocBk": 571,
+   "DocPg": 777,
+   "ImprovementValue": 0,
+   "LandUseCd": 100,
+   "LandValue": 4240,
+   "OBJECTID": 8,
+   "Owner1": "TESTOWNER 862377",
+   "Owner2": "",
+   "TaxYear": 2027,
+   "addr1": "TESTOWNER 2BE324",
+   "addr2": "",
+   "city": "",
+   "dsp_strap": "010-580-10",
+   "str_full": "TESTOWNER 1447C2",
+   "zip_1": "30265",
+   "zone_cd1": "A3"
+  },
+  {
+   "Asd_NetValue": 3872,
+   "DocBk": 565,
+   "DocPg": 431,
+   "ImprovementValue": 0,
+   "LandUseCd": 100,
+   "LandValue": 3872,
+   "OBJECTID": 9,
+   "Owner1": "TESTOWNER 6FAB03",
+   "Owner2": "",
+   "TaxYear": 2027,
+   "addr1": "TESTOWNER 092991",
+   "addr2": "",
+   "city": "",
+   "dsp_strap": "010-580-08",
+   "str_full": "TESTOWNER FD88AB",
+   "zip_1": "92563",
+   "zone_cd1": "A3"
+  },
+  {
+   "Asd_NetValue": 4528,
+   "DocBk": 570,
+   "DocPg": 98,
+   "ImprovementValue": 0,
+   "LandUseCd": 100,
+   "LandValue": 4528,
+   "OBJECTID": 10,
+   "Owner1": "TESTOWNER 296A2F",
+   "Owner2": "",
+   "TaxYear": 2027,
+   "addr1": "TESTOWNER 895305",
+   "addr2": "",
+   "city": "",
+   "dsp_strap": "010-580-07",
+   "str_full": "TESTOWNER 5346D9",
+   "zip_1": "95608",
+   "zone_cd1": "A3"
+  },
+  {
+   "Asd_NetValue": 17813,
+   "DocBk": 582,
+   "DocPg": 457,
+   "ImprovementValue": 6913,
+   "LandUseCd": 236,
+   "LandValue": 3500,
+   "OBJECTID": 11,
+   "Owner1": "TESTOWNER A10584",
+   "Owner2": "",
+   "TaxYear": 2027,
+   "addr1": "TESTOWNER C0D83B",
+   "addr2": "",
+   "city": "KINGSTON",
+   "dsp_strap": "003-191-20",
+   "str_full": "TESTOWNER 956648",
+   "zip_1": "98445",
+   "zone_cd1": "R1"
+  },
+  {
+   "Asd_NetValue": 3877,
+   "DocBk": 568,
+   "DocPg": 268,
+   "ImprovementValue": 0,
+   "LandUseCd": 100,
+   "LandValue": 3877,
+   "OBJECTID": 12,
+   "Owner1": "TESTOWNER 29BFC3",
+   "Owner2": "",
+   "TaxYear": 2027,
+   "addr1": "TESTOWNER B0FF8F",
+   "addr2": "",
+   "city": "",
+   "dsp_strap": "010-580-06",
+   "str_full": "TESTOWNER FD88AB",
+   "zip_1": "92337",
+   "zone_cd1": "A3"
+  },
+  {
+   "Asd_NetValue": 4528,
+   "DocBk": 570,
+   "DocPg": 513,
+   "ImprovementValue": 0,
+   "LandUseCd": 100,
+   "LandValue": 4528,
+   "OBJECTID": 13,
+   "Owner1": "TESTOWNER 296A2F",
+   "Owner2": "",
+   "TaxYear": 2027,
+   "addr1": "TESTOWNER 895305",
+   "addr2": "",
+   "city": "",
+   "dsp_strap": "010-580-05",
+   "str_full": "TESTOWNER 1447C2",
+   "zip_1": "95608",
+   "zone_cd1": "A3"
+  },
+  {
+   "Asd_NetValue": 4058,
+   "DocBk": 570,
+   "DocPg": 350,
+   "ImprovementValue": 0,
+   "LandUseCd": 100,
+   "LandValue": 4058,
+   "OBJECTID": 14,
+   "Owner1": "TESTOWNER B8D91F",
+   "Owner2": "",
+   "TaxYear": 2027,
+   "addr1": "TESTOWNER 505864",
+   "addr2": "",
+   "city": "",
+   "dsp_strap": "010-580-04",
+   "str_full": "TESTOWNER 1447C2",
+   "zip_1": "91977",
+   "zone_cd1": "A3"
+  },
+  {
+   "Asd_NetValue": 4058,
+   "DocBk": 0,
+   "DocPg": 0,
+   "ImprovementValue": 0,
+   "LandUseCd": 100,
+   "LandValue": 4058,
+   "OBJECTID": 15,
+   "Owner1": "TESTOWNER 688E09",
+   "Owner2": "TESTOWNER C1354F",
+   "TaxYear": 2027,
+   "addr1": "TESTOWNER 9F68A3",
+   "addr2": "",
+   "city": "BATTLE MTN",
+   "dsp_strap": "010-580-02",
+   "str_full": "TESTOWNER D5CC7E",
+   "zip_1": "84075",
+   "zone_cd1": "A3"
+  },
+  {
+   "Asd_NetValue": 4058,
+   "DocBk": 570,
+   "DocPg": 511,
+   "ImprovementValue": 0,
+   "LandUseCd": 100,
+   "LandValue": 4058,
+   "OBJECTID": 16,
+   "Owner1": "TESTOWNER FBF3F3",
+   "Owner2": "",
+   "TaxYear": 2027,
+   "addr1": "TESTOWNER 247E77",
+   "addr2": "",
+   "city": "",
+   "dsp_strap": "010-580-03",
+   "str_full": "TESTOWNER 1447C2",
+   "zip_1": "91331-7365",
+   "zone_cd1": "A3"
+  },
+  {
+   "Asd_NetValue": 4058,
+   "DocBk": 570,
+   "DocPg": 504,
+   "ImprovementValue": 0,
+   "LandUseCd": 100,
+   "LandValue": 4058,
+   "OBJECTID": 17,
+   "Owner1": "TESTOWNER 0A21E2",
+   "Owner2": "",
+   "TaxYear": 2027,
+   "addr1": "TESTOWNER 31125D",
+   "addr2": "",
+   "city": "",
+   "dsp_strap": "010-580-01",
+   "str_full": "TESTOWNER 1447C2",
+   "zip_1": "91221",
+   "zone_cd1": "A3"
+  },
+  {
+   "Asd_NetValue": 216809,
+   "DocBk": 0,
+   "DocPg": 0,
+   "ImprovementValue": 176847,
+   "LandUseCd": 692,
+   "LandValue": 5250,
+   "OBJECTID": 18,
+   "Owner1": "TESTOWNER 5A00DC LLC",
+   "Owner2": "",
+   "TaxYear": 2027,
+   "addr1": "TESTOWNER 4513AB",
+   "addr2": "",
+   "city": "BATTLE MTN",
+   "dsp_strap": "010-040-18",
+   "str_full": "TESTOWNER 254AF2",
+   "zip_1": "82401",
+   "zone_cd1": "A3"
+  },
+  {
+   "Asd_NetValue": 0,
+   "DocBk": 0,
+   "DocPg": 0,
+   "ImprovementValue": 0,
+   "LandUseCd": 190,
+   "LandValue": 3850,
+   "OBJECTID": 19,
+   "Owner1": "TESTOWNER 122DA1",
+   "Owner2": "",
+   "TaxYear": 2027,
+   "addr1": "",
+   "addr2": "",
+   "city": "",
+   "dsp_strap": "010-040-27",
+   "str_full": "",
+   "zip_1": "",
+   "zone_cd1": "A3"
+  },
+  {
+   "Asd_NetValue": 0,
+   "DocBk": 0,
+   "DocPg": 0,
+   "ImprovementValue": 0,
+   "LandUseCd": 190,
+   "LandValue": 14000,
+   "OBJECTID": 20,
+   "Owner1": "TESTOWNER 122DA1",
+   "Owner2": "",
+   "TaxYear": 2027,
+   "addr1": "",
+   "addr2": "",
+   "city": "",
+   "dsp_strap": "010-040-28",
+   "str_full": "",
+   "zip_1": "",
+   "zone_cd1": "A3"
+  },
+  {
+   "Asd_NetValue": 5391,
+   "DocBk": 0,
+   "DocPg": 0,
+   "ImprovementValue": 2655,
+   "LandUseCd": 695,
+   "LandValue": 0,
+   "OBJECTID": 21,
+   "Owner1": "TESTOWNER 2DF610 LLC",
+   "Owner2": "",
+   "TaxYear": 2027,
+   "addr1": "TESTOWNER B395C8",
+   "addr2": "",
+   "city": "BATTLE MTN",
+   "dsp_strap": "010-040-57",
+   "str_full": "",
+   "zip_1": "89820",
+   "zone_cd1": "A3"
+  },
+  {
+   "Asd_NetValue": 0,
+   "DocBk": 0,
+   "DocPg": 0,
+   "ImprovementValue": 0,
+   "LandUseCd": 190,
+   "LandValue": 28000,
+   "OBJECTID": 22,
+   "Owner1": "TESTOWNER 122DA1",
+   "Owner2": "",
+   "TaxYear": 2027,
+   "addr1": "",
+   "addr2": "",
+   "city": "",
+   "dsp_strap": "010-040-58",
+   "str_full": "",
+   "zip_1": "",
+   "zone_cd1": "A3"
+  },
+  {
+   "Asd_NetValue": 0,
+   "DocBk": 0,
+   "DocPg": 0,
+   "ImprovementValue": 0,
+   "LandUseCd": 190,
+   "LandValue": 28000,
+   "OBJECTID": 23,
+   "Owner1": "TESTOWNER 122DA1",
+   "Owner2": "",
+   "TaxYear": 2027,
+   "addr1": "",
+   "addr2": "",
+   "city": "",
+   "dsp_strap": "010-040-60",
+   "str_full": "",
+   "zip_1": "",
+   "zone_cd1": "A3"
+  },
+  {
+   "Asd_NetValue": 28000,
+   "DocBk": 565,
+   "DocPg": 130,
+   "ImprovementValue": 0,
+   "LandUseCd": 100,
+   "LandValue": 28000,
+   "OBJECTID": 24,
+   "Owner1": "TESTOWNER 8C7653 LLC",
+   "Owner2": "",
+   "TaxYear": 2027,
+   "addr1": "TESTOWNER 40FFC9",
+   "addr2": "",
+   "city": "",
+   "dsp_strap": "010-040-61",
+   "str_full": "",
+   "zip_1": "22009",
+   "zone_cd1": "A3"
+  },
+  {
+   "Asd_NetValue": 0,
+   "DocBk": 0,
+   "DocPg": 0,
+   "ImprovementValue": 0,
+   "LandUseCd": 190,
+   "LandValue": 28000,
+   "OBJECTID": 25,
+   "Owner1": "TESTOWNER 122DA1",
+   "Owner2": "",
+   "TaxYear": 2027,
+   "addr1": "",
+   "addr2": "",
+   "city": "",
+   "dsp_strap": "010-040-62",
+   "str_full": "",
+   "zip_1": "",
+   "zone_cd1": "A3"
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_LanderNV2/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -116.870996,
+    40.9187764
+   ]
+  },
+  {
+   "centroid": [
+    -116.8661886,
+    40.9223941
+   ]
+  },
+  {
+   "centroid": [
+    -116.8709854,
+    40.9224021
+   ]
+  },
+  {
+   "centroid": [
+    -116.8756791,
+    40.9223098
+   ]
+  },
+  {
+   "centroid": [
+    -117.0995103,
+    39.2054518
+   ]
+  },
+  {
+   "centroid": [
+    -116.8798912,
+    40.9184036
+   ]
+  },
+  {
+   "centroid": [
+    -117.0996831,
+    39.2058478
+   ]
+  },
+  {
+   "centroid": [
+    -116.8769604,
+    40.9197831
+   ]
+  },
+  {
+   "centroid": [
+    -116.8661712,
+    40.9260181
+   ]
+  },
+  {
+   "centroid": [
+    -116.8726069,
+    40.9254213
+   ]
+  },
+  {
+   "centroid": [
+    -117.0994168,
+    39.2063378
+   ]
+  },
+  {
+   "centroid": [
+    -116.8661539,
+    40.9296421
+   ]
+  },
+  {
+   "centroid": [
+    -116.870975,
+    40.9286534
+   ]
+  },
+  {
+   "centroid": [
+    -116.8752861,
+    40.9302717
+   ]
+  },
+  {
+   "centroid": [
+    -116.8800355,
+    40.9270441
+   ]
+  },
+  {
+   "centroid": [
+    -116.8788842,
+    40.9290949
+   ]
+  },
+  {
+   "centroid": [
+    -116.8813663,
+    40.9236865
+   ]
+  },
+  {
+   "centroid": [
+    -116.8995203,
+    40.9205781
+   ]
+  },
+  {
+   "centroid": [
+    -116.9188689,
+    40.9151411
+   ]
+  },
+  {
+   "centroid": [
+    -116.910122,
+    40.9064387
+   ]
+  },
+  {
+   "centroid": [
+    -116.9499035,
+    40.8660986
+   ]
+  },
+  {
+   "centroid": [
+    -116.9311559,
+    40.8660869
+   ]
+  },
+  {
+   "centroid": [
+    -116.8929356,
+    40.8660859
+   ]
+  },
+  {
+   "centroid": [
+    -116.8737008,
+    40.8661421
+   ]
+  },
+  {
+   "centroid": [
+    -116.8544866,
+    40.8662105
+   ]
+  }
+ ],
+ "where": "1=1"
+}

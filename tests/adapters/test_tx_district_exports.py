@@ -96,6 +96,7 @@ def test_every_pacs_district_finds_its_link_text() -> None:
              "tx.kimble.cad_roll": "2026 Certified Appraisal Roll",
              "tx.trinity.cad_roll": "2026 \u2013 Certified Appraisal Roll",
              "tx.walker.cad_roll": "2026 Certified Roll",
+             "tx.wilson.cad_roll": "2026 WCAD APPRAISAL ROLL",
              "tx.hardin.cad_roll": "2026 CERTIFIED ROLL",
              "tx.medina.cad_roll": "2026 Certified Roll (opens in a new tab)",
              "tx.waller.cad_roll": "2026 Certified Export Files as of SUP 6V (ZIP, 2.0 GB)",
