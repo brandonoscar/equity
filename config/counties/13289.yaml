@@ -1,0 +1,25 @@
+source_id: ga.twiggs.parcels
+state: GA
+# Twiggs County (GA) ArcGIS Online item 'Twiggs County Parcels' (owner nwilliams_MGRC, Middle
+# Georgia Regional Commission; snippet 'Data received from Tax Assessor's office Aug 2024';
+# 7,069 rows on 2026-12-18, last edited 2025-03-20; LASTNAME blank on 42): parcels joined to the
+# Tax Assessors' file: owner name, current fair market value. An August 2024 snapshot: owners
+# and values may have changed since.
+layer_url: https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/Twiggs_County_Parcels/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "289"}
+fields:
+  parcel_id: PARCEL_NO   # 'DV01   001' (whitespace removed in the key)
+  owner1: LASTNAME       # the full owner string despite the name
+  total_value: CURR_VAL
+  tax_year: {as_retrieved: true}
+value_basis: "CURR_VAL = current value from the Tax Assessors' file as received in August 2024 (Georgia appraises at 100% of fair market value; the 40% assessed value is not in the layer); 0 or null on 45 rows. No land or building split. The layer has no roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year (most likely the 2024 digest, but the layer does not say so). The site address (ADDRESS, with CITY / STATE / ZIPCODE) is not mapped: ADDRESS starts with house number 0 on 2,772 rows, which would put a false house number on the line. No owner mailing address is published."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=2441fbcfbefc48f5af6bf47325eca275
+  summary: "ArcGIS Online item 'Twiggs County Parcels' (owner nwilliams_MGRC, Middle Georgia Regional Commission; 'Data received from Tax Assessor's office Aug 2024'), public hosted feature service, no login, token or fee. licenseInfo and accessInformation are empty and the service has no copyright text (read 2026-12-18); no resale, redistribution or mailing-list clause. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

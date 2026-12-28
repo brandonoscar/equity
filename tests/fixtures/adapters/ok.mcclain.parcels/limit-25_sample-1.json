@@ -1,0 +1,533 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "account": "440005479",
+   "address1": " ",
+   "address2": "1369 TEST ST",
+   "bookpage": "2837-0251",
+   "citystate": "GOLDSBY OK",
+   "imprvalue": 385492,
+   "landvalue": 52445,
+   "ownername": "TESTOWNER E93B50",
+   "propclass": "UA",
+   "situs": "TESTOWNER 9BB7F1",
+   "totalvalue": 437937,
+   "zipcode": "73093-0000"
+  },
+  {
+   "OBJECTID": 2,
+   "account": "440010364",
+   "address1": " ",
+   "address2": "7676 TEST ST",
+   "bookpage": "2322-0192",
+   "citystate": "NEWCASTLE OK",
+   "imprvalue": 321147,
+   "landvalue": 50000,
+   "ownername": "TESTOWNER D39031",
+   "propclass": "UR",
+   "situs": "TESTOWNER BB8F28",
+   "totalvalue": 371147,
+   "zipcode": "73065-0000"
+  },
+  {
+   "OBJECTID": 3,
+   "account": "440010832",
+   "address1": " ",
+   "address2": "4387 TEST ST",
+   "bookpage": "2932-0445",
+   "citystate": "NEWCASTLE OK",
+   "imprvalue": 636501,
+   "landvalue": 88140,
+   "ownername": "TESTOWNER 2EFBDA",
+   "propclass": "UR",
+   "situs": "TESTOWNER BC353F",
+   "totalvalue": 724641,
+   "zipcode": "73065-"
+  },
+  {
+   "OBJECTID": 4,
+   "account": "440010362",
+   "address1": " ",
+   "address2": "4681 TEST ST",
+   "bookpage": "0000-0000",
+   "citystate": "KINGSTON OK",
+   "imprvalue": 0,
+   "landvalue": 66500,
+   "ownername": "TESTOWNER 567CFC",
+   "propclass": "UR",
+   "situs": " ",
+   "totalvalue": 66500,
+   "zipcode": "73439-0000"
+  },
+  {
+   "OBJECTID": 5,
+   "account": "440010393",
+   "address1": " ",
+   "address2": "6147 TEST ST",
+   "bookpage": "2838-0423",
+   "citystate": "NEWCASTLE OK",
+   "imprvalue": 0,
+   "landvalue": 51500,
+   "ownername": "TESTOWNER 95954A",
+   "propclass": "UR",
+   "situs": " ",
+   "totalvalue": 51500,
+   "zipcode": "73065-"
+  },
+  {
+   "OBJECTID": 6,
+   "account": "440010391",
+   "address1": " ",
+   "address2": "7114 TEST ST",
+   "bookpage": "0000-0000",
+   "citystate": "BLANCHARD OK",
+   "imprvalue": 93270,
+   "landvalue": 17550,
+   "ownername": "TESTOWNER F517CB LLC",
+   "propclass": "UC",
+   "situs": " ",
+   "totalvalue": 110820,
+   "zipcode": "73010-0000"
+  },
+  {
+   "OBJECTID": 7,
+   "account": "440015371",
+   "address1": " ",
+   "address2": "7885 TEST ST",
+   "bookpage": "0000-0000",
+   "citystate": "PURCELL OK",
+   "imprvalue": 8198,
+   "landvalue": 1500,
+   "ownername": "TESTOWNER 57A193 LLC",
+   "propclass": "UR",
+   "situs": " ",
+   "totalvalue": 9698,
+   "zipcode": "73080-"
+  },
+  {
+   "OBJECTID": 8,
+   "account": "440015370",
+   "address1": " ",
+   "address2": "7885 TEST ST",
+   "bookpage": "0000-0000",
+   "citystate": "PURCELL OK",
+   "imprvalue": 8198,
+   "landvalue": 1500,
+   "ownername": "TESTOWNER 57A193 LLC",
+   "propclass": "UR",
+   "situs": " ",
+   "totalvalue": 9698,
+   "zipcode": "73080-"
+  },
+  {
+   "OBJECTID": 9,
+   "account": "440015369",
+   "address1": " ",
+   "address2": "7885 TEST ST",
+   "bookpage": "0000-0000",
+   "citystate": "PURCELL OK",
+   "imprvalue": 8198,
+   "landvalue": 1500,
+   "ownername": "TESTOWNER 57A193 LLC",
+   "propclass": "UR",
+   "situs": " ",
+   "totalvalue": 9698,
+   "zipcode": "73080-"
+  },
+  {
+   "OBJECTID": 10,
+   "account": "440015368",
+   "address1": " ",
+   "address2": "7885 TEST ST",
+   "bookpage": "0000-0000",
+   "citystate": "PURCELL OK",
+   "imprvalue": 8198,
+   "landvalue": 1500,
+   "ownername": "TESTOWNER 57A193 LLC",
+   "propclass": "UR",
+   "situs": " ",
+   "totalvalue": 9698,
+   "zipcode": "73080-"
+  },
+  {
+   "OBJECTID": 11,
+   "account": "440015367",
+   "address1": " ",
+   "address2": "7885 TEST ST",
+   "bookpage": "0000-0000",
+   "citystate": "PURCELL OK",
+   "imprvalue": 8198,
+   "landvalue": 1500,
+   "ownername": "TESTOWNER 57A193 LLC",
+   "propclass": "UR",
+   "situs": " ",
+   "totalvalue": 9698,
+   "zipcode": "73080-"
+  },
+  {
+   "OBJECTID": 12,
+   "account": "440015366",
+   "address1": " ",
+   "address2": "7885 TEST ST",
+   "bookpage": "0000-0000",
+   "citystate": "PURCELL OK",
+   "imprvalue": 8198,
+   "landvalue": 1500,
+   "ownername": "TESTOWNER 57A193 LLC",
+   "propclass": "UR",
+   "situs": " ",
+   "totalvalue": 9698,
+   "zipcode": "73080-"
+  },
+  {
+   "OBJECTID": 13,
+   "account": "440015365",
+   "address1": " ",
+   "address2": "7885 TEST ST",
+   "bookpage": "0000-0000",
+   "citystate": "PURCELL OK",
+   "imprvalue": 8198,
+   "landvalue": 1500,
+   "ownername": "TESTOWNER 57A193 LLC",
+   "propclass": "UR",
+   "situs": " ",
+   "totalvalue": 9698,
+   "zipcode": "73080-"
+  },
+  {
+   "OBJECTID": 14,
+   "account": "440015364",
+   "address1": " ",
+   "address2": "7885 TEST ST",
+   "bookpage": "0000-0000",
+   "citystate": "PURCELL OK",
+   "imprvalue": 8198,
+   "landvalue": 1500,
+   "ownername": "TESTOWNER 57A193 LLC",
+   "propclass": "UR",
+   "situs": " ",
+   "totalvalue": 9698,
+   "zipcode": "73080-"
+  },
+  {
+   "OBJECTID": 15,
+   "account": "440015363",
+   "address1": " ",
+   "address2": "7885 TEST ST",
+   "bookpage": "0000-0000",
+   "citystate": "PURCELL OK",
+   "imprvalue": 8198,
+   "landvalue": 1500,
+   "ownername": "TESTOWNER 57A193 LLC",
+   "propclass": "UR",
+   "situs": " ",
+   "totalvalue": 9698,
+   "zipcode": "73080-"
+  },
+  {
+   "OBJECTID": 16,
+   "account": "440015362",
+   "address1": " ",
+   "address2": "7885 TEST ST",
+   "bookpage": "0000-0000",
+   "citystate": "PURCELL OK",
+   "imprvalue": 8198,
+   "landvalue": 1500,
+   "ownername": "TESTOWNER 57A193 LLC",
+   "propclass": "UR",
+   "situs": " ",
+   "totalvalue": 9698,
+   "zipcode": "73080-"
+  },
+  {
+   "OBJECTID": 17,
+   "account": "440015361",
+   "address1": " ",
+   "address2": "7885 TEST ST",
+   "bookpage": "0000-0000",
+   "citystate": "PURCELL OK",
+   "imprvalue": 8198,
+   "landvalue": 1500,
+   "ownername": "TESTOWNER 57A193 LLC",
+   "propclass": "UR",
+   "situs": " ",
+   "totalvalue": 9698,
+   "zipcode": "73080-"
+  },
+  {
+   "OBJECTID": 18,
+   "account": "440015360",
+   "address1": " ",
+   "address2": "7885 TEST ST",
+   "bookpage": "0000-0000",
+   "citystate": "PURCELL OK",
+   "imprvalue": 8198,
+   "landvalue": 1500,
+   "ownername": "TESTOWNER 57A193 LLC",
+   "propclass": "UR",
+   "situs": " ",
+   "totalvalue": 9698,
+   "zipcode": "73080-"
+  },
+  {
+   "OBJECTID": 19,
+   "account": "440015359",
+   "address1": " ",
+   "address2": "7885 TEST ST",
+   "bookpage": "0000-0000",
+   "citystate": "PURCELL OK",
+   "imprvalue": 8198,
+   "landvalue": 1500,
+   "ownername": "TESTOWNER 57A193 LLC",
+   "propclass": "UR",
+   "situs": " ",
+   "totalvalue": 9698,
+   "zipcode": "73080-"
+  },
+  {
+   "OBJECTID": 20,
+   "account": "440015358",
+   "address1": " ",
+   "address2": "7885 TEST ST",
+   "bookpage": "0000-0000",
+   "citystate": "PURCELL OK",
+   "imprvalue": 8198,
+   "landvalue": 1500,
+   "ownername": "TESTOWNER 57A193 LLC",
+   "propclass": "UR",
+   "situs": " ",
+   "totalvalue": 9698,
+   "zipcode": "73080-"
+  },
+  {
+   "OBJECTID": 21,
+   "account": "440015357",
+   "address1": " ",
+   "address2": "7885 TEST ST",
+   "bookpage": "0000-0000",
+   "citystate": "PURCELL OK",
+   "imprvalue": 8198,
+   "landvalue": 1500,
+   "ownername": "TESTOWNER 57A193 LLC",
+   "propclass": "UR",
+   "situs": " ",
+   "totalvalue": 9698,
+   "zipcode": "73080-"
+  },
+  {
+   "OBJECTID": 22,
+   "account": "440015356",
+   "address1": " ",
+   "address2": "7885 TEST ST",
+   "bookpage": "0000-0000",
+   "citystate": "PURCELL OK",
+   "imprvalue": 8198,
+   "landvalue": 1500,
+   "ownername": "TESTOWNER 57A193 LLC",
+   "propclass": "UR",
+   "situs": " ",
+   "totalvalue": 9698,
+   "zipcode": "73080-"
+  },
+  {
+   "OBJECTID": 23,
+   "account": "440015355",
+   "address1": " ",
+   "address2": "7885 TEST ST",
+   "bookpage": "0000-0000",
+   "citystate": "PURCELL OK",
+   "imprvalue": 8198,
+   "landvalue": 1500,
+   "ownername": "TESTOWNER 57A193 LLC",
+   "propclass": "UR",
+   "situs": " ",
+   "totalvalue": 9698,
+   "zipcode": "73080-"
+  },
+  {
+   "OBJECTID": 24,
+   "account": "440015372",
+   "address1": " ",
+   "address2": "6854 TEST ST",
+   "bookpage": "1900-0252",
+   "citystate": "PURCELL OK",
+   "imprvalue": 8198,
+   "landvalue": 35000,
+   "ownername": "TESTOWNER 47D5A0 INC",
+   "propclass": "UR",
+   "situs": " ",
+   "totalvalue": 43198,
+   "zipcode": "73080-0000"
+  },
+  {
+   "OBJECTID": 25,
+   "account": "440015373",
+   "address1": " ",
+   "address2": "6854 TEST ST",
+   "bookpage": "0000-0000",
+   "citystate": "PURCELL OK",
+   "imprvalue": 8198,
+   "landvalue": 35000,
+   "ownername": "TESTOWNER 47D5A0 INC",
+   "propclass": "UR",
+   "situs": " ",
+   "totalvalue": 43198,
+   "zipcode": "73080-0000"
+  }
+ ],
+ "layer": "https://services8.arcgis.com/Tkj64juGWKKHPp01/arcgis/rest/services/County_Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -97.460949,
+    35.0810987
+   ]
+  },
+  {
+   "centroid": [
+    -97.6526984,
+    35.2925945
+   ]
+  },
+  {
+   "centroid": [
+    -97.6519152,
+    35.2924329
+   ]
+  },
+  {
+   "centroid": [
+    -97.6509149,
+    35.2915167
+   ]
+  },
+  {
+   "centroid": [
+    -97.6494425,
+    35.2915103
+   ]
+  },
+  {
+   "centroid": [
+    -97.6491166,
+    35.2915097
+   ]
+  },
+  {
+   "centroid": [
+    -97.3803169,
+    34.9726651
+   ]
+  },
+  {
+   "centroid": [
+    -97.3806808,
+    34.9726623
+   ]
+  },
+  {
+   "centroid": [
+    -97.380814,
+    34.972662
+   ]
+  },
+  {
+   "centroid": [
+    -97.3809472,
+    34.9726618
+   ]
+  },
+  {
+   "centroid": [
+    -97.3810804,
+    34.9726616
+   ]
+  },
+  {
+   "centroid": [
+    -97.3812136,
+    34.9726614
+   ]
+  },
+  {
+   "centroid": [
+    -97.3813468,
+    34.9726611
+   ]
+  },
+  {
+   "centroid": [
+    -97.38148,
+    34.9726609
+   ]
+  },
+  {
+   "centroid": [
+    -97.3816132,
+    34.9726607
+   ]
+  },
+  {
+   "centroid": [
+    -97.3817464,
+    34.9726605
+   ]
+  },
+  {
+   "centroid": [
+    -97.3818796,
+    34.9726603
+   ]
+  },
+  {
+   "centroid": [
+    -97.3820127,
+    34.97266
+   ]
+  },
+  {
+   "centroid": [
+    -97.3821459,
+    34.9726598
+   ]
+  },
+  {
+   "centroid": [
+    -97.3822791,
+    34.9726596
+   ]
+  },
+  {
+   "centroid": [
+    -97.3824123,
+    34.9726594
+   ]
+  },
+  {
+   "centroid": [
+    -97.3825455,
+    34.9726591
+   ]
+  },
+  {
+   "centroid": [
+    -97.382741,
+    34.9726413
+   ]
+  },
+  {
+   "centroid": [
+    -97.3801037,
+    34.9731051
+   ]
+  },
+  {
+   "centroid": [
+    -97.3802689,
+    34.9731129
+   ]
+  }
+ ],
+ "where": "(account IS NOT NULL AND account NOT IN ('', ' ')) AND (1=1)"
+}

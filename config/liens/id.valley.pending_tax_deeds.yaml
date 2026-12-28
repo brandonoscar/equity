@@ -1,0 +1,52 @@
+source_id: id.valley.pending_tax_deeds
+state: ID
+county_fips: "16085"   # Valley County (Cascade, McCall)
+# Valley County Treasurer, the 2026 notice of pending issue of tax deed (Idaho Code 63-1005,
+# published June 25 and July 2, 9 and 16, 2026): parcels with taxes unpaid for 2022 or earlier,
+# to be deeded to the county after a hearing on July 27, 2026. Each parcel is a block: parcel
+# number, the owner's name and mailing address in the left column, legal description and
+# property address in the middle, and year, tax, interest, late charge, cost and total. The total
+# is the amount owed at publication; most owners redeem before the hearing, so a row is a
+# delinquency on that date, not a current one. The name runs to the first line that starts with a
+# house number, a PO box or a care-of mark. Debt kind: tax_delinquency.
+api: pdf
+url: https://www.valleycountyid.gov/media/Departments/Treasurer/star-news-6-25-26.pdf
+header: PARCEL
+pdf_blocks:
+  start: '^RP[0-9A-Z]{12}'
+  run_sep: "|"
+  line_sep: " // "
+  regions:
+    owner: [0, 150]
+    legal: [150, 283]
+    amounts: [283, 9999]
+  fields:
+    parcel_number: {region: owner, pattern: '^(RP[0-9A-Z]{12})'}
+    owner: {region: owner, pattern: '^RP[0-9A-Z]+ // ((?:(?! // ).)+)(?: // (?!(?:[0-9]|P\.? ?O\.? ?BOX|C/O|%|ATTN|HC |RR |ONE ))((?:(?! // ).)+))?(?: // (?!(?:[0-9]|P\.? ?O\.? ?BOX|C/O|%|ATTN|HC |RR |ONE ))((?:(?! // ).)+))?(?: // (?!(?:[0-9]|P\.? ?O\.? ?BOX|C/O|%|ATTN|HC |RR |ONE ))((?:(?! // ).)+))? // (?:[0-9]|P\.? ?O\.? ?BOX|C/O|%|ATTN|HC |RR |ONE )'}
+    mail_street: {region: owner, pattern: ' // ([^/]+) // [^/]+ [A-Z]{2} [0-9]{5}(?:-[0-9]{4})?(?: //|$)'}
+    mail_city_state_zip: {region: owner, pattern: ' // ([^/]+ [A-Z]{2} [0-9]{5}(?:-[0-9]{4})?)(?: //|$)'}
+    legal: {region: legal, pattern: '^(.+)$'}
+    tax_year: {region: amounts, pattern: '^\s*(20[0-9]{2})'}
+    amount_due: {region: amounts, pattern: '\|\s*([0-9,]+\.[0-9]{2})\s*$'}
+  require: [parcel_number, owner, amount_due]
+address_split: {field: mail_city_state_zip, prefix: mail_, form: city_st_zip}
+listed_on: listed_on
+list_date: 2026-06-25
+date_field: listed_on
+uid: parcel_number
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Valley County notice of pending issue of tax deed (2022 and earlier taxes)
+amount: amount_due
+parties:
+  - role: debtor
+    name: owner
+    address: {line1: mail_street, city: mail_city, state: mail_state, zip: mail_zip}
+  - {role: creditor, const: Valley County Tax Collector, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "16085"}
+extra_pii: [owner, legal, mail_street, mail_city_state_zip, mail_line1]
+terms:
+  url: https://www.valleycountyid.gov/departments/treasurer/taxdeedprocess
+  summary: "Valley County ID Treasurer's published notice of pending issue of tax deed, a free PDF on valleycountyid.gov, no login or fee and no CAPTCHA on the file (the site's contact forms carry reCAPTCHA; none is used). No terms of use page was found on the site; the treasurer's pages state no restriction. www.valleycountyid.gov/robots.txt allows /media/."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

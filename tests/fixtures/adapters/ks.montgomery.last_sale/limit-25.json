@@ -1,0 +1,231 @@
+{
+ "layer": "https://services8.arcgis.com/NlV1tPHJ1eShmjwO/arcgis/rest/services/MontgomeryCountyKS_BeaconUpdated/FeatureServer/2",
+ "rows": [
+  {
+   "Book": "744",
+   "OBJECTID": 4,
+   "Page": "535",
+   "ParcelID": "0630872502011018000",
+   "SaleDate": 1740355200000,
+   "SalePrice": 143100,
+   "ValidSale": "Yes"
+  },
+  {
+   "Book": "734",
+   "OBJECTID": 9,
+   "Page": "1063",
+   "ParcelID": "0630362404002001000",
+   "SaleDate": 1713312000000,
+   "SalePrice": 0,
+   "ValidSale": null
+  },
+  {
+   "Book": "734",
+   "OBJECTID": 10,
+   "Page": "1063",
+   "ParcelID": "0630362404001001000",
+   "SaleDate": 1713312000000,
+   "SalePrice": 0,
+   "ValidSale": null
+  },
+  {
+   "Book": "755",
+   "OBJECTID": 13,
+   "Page": "475",
+   "ParcelID": "0630362300000007050",
+   "SaleDate": 1773014400000,
+   "SalePrice": 0,
+   "ValidSale": null
+  },
+  {
+   "Book": "762",
+   "OBJECTID": 14,
+   "Page": "210",
+   "ParcelID": "0630362300000007060",
+   "SaleDate": 1791244800000,
+   "SalePrice": 0,
+   "ValidSale": null
+  },
+  {
+   "Book": "756",
+   "OBJECTID": 29,
+   "Page": "1040",
+   "ParcelID": "0630193110000004010",
+   "SaleDate": 1776902400000,
+   "SalePrice": 0,
+   "ValidSale": null
+  },
+  {
+   "Book": "761",
+   "OBJECTID": 31,
+   "Page": "948",
+   "ParcelID": "0630183300000002000",
+   "SaleDate": 1789948800000,
+   "SalePrice": 0,
+   "ValidSale": "No"
+  },
+  {
+   "Book": "739",
+   "OBJECTID": 32,
+   "Page": "551",
+   "ParcelID": "0630193220000002030",
+   "SaleDate": 1786665600000,
+   "SalePrice": 165000,
+   "ValidSale": null
+  },
+  {
+   "Book": "743",
+   "OBJECTID": 33,
+   "Page": "950",
+   "ParcelID": "0630193110000007000",
+   "SaleDate": 1716940800000,
+   "SalePrice": 0,
+   "ValidSale": null
+  },
+  {
+   "Book": "754",
+   "OBJECTID": 36,
+   "Page": "376",
+   "ParcelID": "0630183300000007000",
+   "SaleDate": 1769644800000,
+   "SalePrice": 251000,
+   "ValidSale": "Yes"
+  },
+  {
+   "Book": "743",
+   "OBJECTID": 37,
+   "Page": "999",
+   "ParcelID": "0630183300000006010",
+   "SaleDate": 1736380800000,
+   "SalePrice": 262500,
+   "ValidSale": "No"
+  },
+  {
+   "Book": "758",
+   "OBJECTID": 38,
+   "Page": "71",
+   "ParcelID": "0632211202004003000",
+   "SaleDate": 1780012800000,
+   "SalePrice": 0,
+   "ValidSale": "No"
+  },
+  {
+   "Book": "",
+   "OBJECTID": 44,
+   "Page": "",
+   "ParcelID": "0630183300000006000",
+   "SaleDate": 1760659200000,
+   "SalePrice": 75000,
+   "ValidSale": null
+  },
+  {
+   "Book": "746",
+   "OBJECTID": 47,
+   "Page": "1474",
+   "ParcelID": "0630193110000002000",
+   "SaleDate": 1748908800000,
+   "SalePrice": 0,
+   "ValidSale": null
+  },
+  {
+   "Book": "757",
+   "OBJECTID": 51,
+   "Page": "590",
+   "ParcelID": "0630183400000002000",
+   "SaleDate": 1771545600000,
+   "SalePrice": 0,
+   "ValidSale": null
+  },
+  {
+   "Book": "735",
+   "OBJECTID": 56,
+   "Page": "1435",
+   "ParcelID": "0630130610000003000",
+   "SaleDate": 1714694400000,
+   "SalePrice": 240000,
+   "ValidSale": null
+  },
+  {
+   "Book": "760",
+   "OBJECTID": 57,
+   "Page": "1391",
+   "ParcelID": "0631362300000004010",
+   "SaleDate": 1787702400000,
+   "SalePrice": 174000,
+   "ValidSale": null
+  },
+  {
+   "Book": "746",
+   "OBJECTID": 62,
+   "Page": "1474",
+   "ParcelID": "0630192920000006000",
+   "SaleDate": 1748908800000,
+   "SalePrice": 0,
+   "ValidSale": null
+  },
+  {
+   "Book": "743",
+   "OBJECTID": 63,
+   "Page": "1083",
+   "ParcelID": "0630193010000007010",
+   "SaleDate": 1738108800000,
+   "SalePrice": 0,
+   "ValidSale": "No"
+  },
+  {
+   "Book": "738",
+   "OBJECTID": 66,
+   "Page": "1086",
+   "ParcelID": "0630193010000009000",
+   "SaleDate": 1723161600000,
+   "SalePrice": 0,
+   "ValidSale": "No"
+  },
+  {
+   "Book": "742",
+   "OBJECTID": 69,
+   "Page": "1317",
+   "ParcelID": "0630293200000003000",
+   "SaleDate": 1734652800000,
+   "SalePrice": 0,
+   "ValidSale": null
+  },
+  {
+   "Book": "753",
+   "OBJECTID": 70,
+   "Page": "1221",
+   "ParcelID": "0630242000000005000",
+   "SaleDate": 1768435200000,
+   "SalePrice": 1254628,
+   "ValidSale": null
+  },
+  {
+   "Book": "746",
+   "OBJECTID": 74,
+   "Page": "1474",
+   "ParcelID": "0630193010000010000",
+   "SaleDate": 1748908800000,
+   "SalePrice": 0,
+   "ValidSale": null
+  },
+  {
+   "Book": "733",
+   "OBJECTID": 86,
+   "Page": "750",
+   "ParcelID": "0630142020000008000",
+   "SaleDate": 1726185600000,
+   "SalePrice": 0,
+   "ValidSale": null
+  },
+  {
+   "Book": "738",
+   "OBJECTID": 91,
+   "Page": "1459",
+   "ParcelID": "0630192920000005030",
+   "SaleDate": 1723593600000,
+   "SalePrice": 0,
+   "ValidSale": "No"
+  }
+ ],
+ "where": "(SaleDate >= DATE '1901-01-01' AND SaleDate <= CURRENT_TIMESTAMP)"
+}

@@ -1,0 +1,358 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "OwnerAddress1": "5384 TEST ST",
+   "OwnerName": "TESTOWNER 033FB1",
+   "OwnerName2": null,
+   "PIN": 1315300006,
+   "PropertyClass": "               A              "
+  },
+  {
+   "OBJECTID": 2,
+   "OwnerAddress1": "5568 TEST ST",
+   "OwnerName": "TESTOWNER E876CE",
+   "OwnerName2": null,
+   "PIN": 1132300009,
+   "PropertyClass": "               A              "
+  },
+  {
+   "OBJECTID": 3,
+   "OwnerAddress1": "1982 TEST ST",
+   "OwnerName": "TESTOWNER C5C0CD",
+   "OwnerName2": null,
+   "PIN": 1315300004,
+   "PropertyClass": "               R              "
+  },
+  {
+   "OBJECTID": 4,
+   "OwnerAddress1": "5568 TEST ST",
+   "OwnerName": "TESTOWNER E876CE",
+   "OwnerName2": null,
+   "PIN": 1132400005,
+   "PropertyClass": "               A              "
+  },
+  {
+   "OBJECTID": 5,
+   "OwnerAddress1": "1188 TEST ST",
+   "OwnerName": "TESTOWNER 809427",
+   "OwnerName2": null,
+   "PIN": 1034200012,
+   "PropertyClass": "               A              "
+  },
+  {
+   "OBJECTID": 6,
+   "OwnerAddress1": "357 TEST ST",
+   "OwnerName": "TESTOWNER F800CC",
+   "OwnerName2": null,
+   "PIN": 1317400002,
+   "PropertyClass": "               A              "
+  },
+  {
+   "OBJECTID": 7,
+   "OwnerAddress1": "5568 TEST ST",
+   "OwnerName": "TESTOWNER E876CE",
+   "OwnerName2": null,
+   "PIN": 1132400006,
+   "PropertyClass": "               A              "
+  },
+  {
+   "OBJECTID": 8,
+   "OwnerAddress1": "8407 TEST ST",
+   "OwnerName": "TESTOWNER 47EE4A",
+   "OwnerName2": null,
+   "PIN": 1313400003,
+   "PropertyClass": "               C              "
+  },
+  {
+   "OBJECTID": 9,
+   "OwnerAddress1": "643 TEST ST",
+   "OwnerName": "TESTOWNER A45BB7",
+   "OwnerName2": "TESTOWNER 678E20",
+   "PIN": 1133300001,
+   "PropertyClass": "               A              "
+  },
+  {
+   "OBJECTID": 10,
+   "OwnerAddress1": "2426 TEST ST",
+   "OwnerName": "TESTOWNER 680F82",
+   "OwnerName2": null,
+   "PIN": 1313400002,
+   "PropertyClass": "               C              "
+  },
+  {
+   "OBJECTID": 11,
+   "OwnerAddress1": "7783 TEST ST",
+   "OwnerName": "TESTOWNER 5F2599",
+   "OwnerName2": null,
+   "PIN": 1036100005,
+   "PropertyClass": "               R              "
+  },
+  {
+   "OBJECTID": 12,
+   "OwnerAddress1": "2426 TEST ST",
+   "OwnerName": "TESTOWNER 680F82",
+   "OwnerName2": null,
+   "PIN": 1313400005,
+   "PropertyClass": "               C              "
+  },
+  {
+   "OBJECTID": 13,
+   "OwnerAddress1": "3660 TEST ST",
+   "OwnerName": "TESTOWNER FE8F43",
+   "OwnerName2": null,
+   "PIN": 1035100002,
+   "PropertyClass": "               A              "
+  },
+  {
+   "OBJECTID": 14,
+   "OwnerAddress1": "1178 TEST ST",
+   "OwnerName": "TESTOWNER 22A53E",
+   "OwnerName2": "TESTOWNER 476B7C",
+   "PIN": 1314300002,
+   "PropertyClass": "               R              "
+  },
+  {
+   "OBJECTID": 15,
+   "OwnerAddress1": "5858 TEST ST",
+   "OwnerName": "TESTOWNER F2C05C",
+   "OwnerName2": null,
+   "PIN": 1414400002,
+   "PropertyClass": "               R              "
+  },
+  {
+   "OBJECTID": 16,
+   "OwnerAddress1": "6624 TEST ST",
+   "OwnerName": "TESTOWNER E676A2",
+   "OwnerName2": null,
+   "PIN": 1133400001,
+   "PropertyClass": "               A              "
+  },
+  {
+   "OBJECTID": 17,
+   "OwnerAddress1": "5607 TEST ST",
+   "OwnerName": "TESTOWNER F600FF",
+   "OwnerName2": null,
+   "PIN": 1316300003,
+   "PropertyClass": "               A              "
+  },
+  {
+   "OBJECTID": 18,
+   "OwnerAddress1": "3189 TEST ST",
+   "OwnerName": "TESTOWNER B2157E",
+   "OwnerName2": null,
+   "PIN": 1233400001,
+   "PropertyClass": "               R              "
+  },
+  {
+   "OBJECTID": 19,
+   "OwnerAddress1": "2659 TEST ST",
+   "OwnerName": "TESTOWNER 936FCF LLC",
+   "OwnerName2": null,
+   "PIN": 1134300001,
+   "PropertyClass": "               A              "
+  },
+  {
+   "OBJECTID": 20,
+   "OwnerAddress1": "5956 TEST ST",
+   "OwnerName": "TESTOWNER 269A35",
+   "OwnerName2": null,
+   "PIN": 1418300002,
+   "PropertyClass": "               A              "
+  },
+  {
+   "OBJECTID": 21,
+   "OwnerAddress1": "2659 TEST ST",
+   "OwnerName": "TESTOWNER 936FCF LLC",
+   "OwnerName2": null,
+   "PIN": 1134400001,
+   "PropertyClass": "               A              "
+  },
+  {
+   "OBJECTID": 22,
+   "OwnerAddress1": "5607 TEST ST",
+   "OwnerName": "TESTOWNER F600FF",
+   "OwnerName2": null,
+   "PIN": 1316400002,
+   "PropertyClass": "               A              "
+  },
+  {
+   "OBJECTID": 23,
+   "OwnerAddress1": "6373 TEST ST",
+   "OwnerName": "TESTOWNER 4C5454",
+   "OwnerName2": "TESTOWNER C6862B",
+   "PIN": 1135400001,
+   "PropertyClass": "A"
+  },
+  {
+   "OBJECTID": 24,
+   "OwnerAddress1": "8004 TEST ST",
+   "OwnerName": "TESTOWNER 3673F3",
+   "OwnerName2": null,
+   "PIN": 1414300005,
+   "PropertyClass": "               R              "
+  },
+  {
+   "OBJECTID": 25,
+   "OwnerAddress1": "2179 TEST ST",
+   "OwnerName": "TESTOWNER DD3D0B",
+   "OwnerName2": null,
+   "PIN": 1035100008,
+   "PropertyClass": "               A              "
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_MitchellIA/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -92.9632647,
+    43.2131535
+   ]
+  },
+  {
+   "centroid": [
+    -92.7647998,
+    43.2616747
+   ]
+  },
+  {
+   "centroid": [
+    -92.9588792,
+    43.2131523
+   ]
+  },
+  {
+   "centroid": [
+    -92.7592549,
+    43.2616498
+   ]
+  },
+  {
+   "centroid": [
+    -92.8390998,
+    43.262439
+   ]
+  },
+  {
+   "centroid": [
+    -92.989657,
+    43.2132992
+   ]
+  },
+  {
+   "centroid": [
+    -92.754352,
+    43.2616517
+   ]
+  },
+  {
+   "centroid": [
+    -92.9058084,
+    43.2131602
+   ]
+  },
+  {
+   "centroid": [
+    -92.7469348,
+    43.258999
+   ]
+  },
+  {
+   "centroid": [
+    -92.9104232,
+    43.2131957
+   ]
+  },
+  {
+   "centroid": [
+    -92.8102906,
+    43.2626898
+   ]
+  },
+  {
+   "centroid": [
+    -92.9061584,
+    43.2134264
+   ]
+  },
+  {
+   "centroid": [
+    -92.8282854,
+    43.2626581
+   ]
+  },
+  {
+   "centroid": [
+    -92.9353724,
+    43.21344
+   ]
+  },
+  {
+   "centroid": [
+    -92.8121432,
+    43.2131751
+   ]
+  },
+  {
+   "centroid": [
+    -92.737169,
+    43.2590059
+   ]
+  },
+  {
+   "centroid": [
+    -92.9749645,
+    43.2138837
+   ]
+  },
+  {
+   "centroid": [
+    -92.6145838,
+    43.2612691
+   ]
+  },
+  {
+   "centroid": [
+    -92.7270102,
+    43.2590125
+   ]
+  },
+  {
+   "centroid": [
+    -92.9037291,
+    43.2137506
+   ]
+  },
+  {
+   "centroid": [
+    -92.7171509,
+    43.2590317
+   ]
+  },
+  {
+   "centroid": [
+    -92.97401,
+    43.2139052
+   ]
+  },
+  {
+   "centroid": [
+    -92.6973239,
+    43.2590798
+   ]
+  },
+  {
+   "centroid": [
+    -92.8231387,
+    43.2138668
+   ]
+  },
+  {
+   "centroid": [
+    -92.8233964,
+    43.2628741
+   ]
+  }
+ ],
+ "where": "1=1"
+}

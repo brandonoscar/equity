@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "DEEDPAGE": "  264  515",
+   "DIGCLASS": "R",
+   "FID": 1,
+   "LASTNAME": "TESTOWNER B0FA27",
+   "PARCEL_NO": "0302B001",
+   "address1": "3831 TEST ST",
+   "address2": "4131 TEST ST",
+   "city": "EDEN",
+   "state": "GA",
+   "zip": "31307"
+  },
+  {
+   "DEEDPAGE": "  423  251",
+   "DIGCLASS": "R",
+   "FID": 2,
+   "LASTNAME": "TESTOWNER 94CA8E",
+   "PARCEL_NO": "0418D042",
+   "address1": " ",
+   "address2": "4327 TEST ST",
+   "city": "GUYTON",
+   "state": "GA",
+   "zip": "31312"
+  },
+  {
+   "DEEDPAGE": "  409  669",
+   "DIGCLASS": "R",
+   "FID": 3,
+   "LASTNAME": "TESTOWNER BA2D30",
+   "PARCEL_NO": "03320008",
+   "address1": "3270 TEST ST",
+   "address2": " ",
+   "city": "BLOOMINGDALE",
+   "state": "GA",
+   "zip": "31302"
+  },
+  {
+   "DEEDPAGE": "  579  022",
+   "DIGCLASS": "R",
+   "FID": 4,
+   "LASTNAME": "TESTOWNER 3941B4",
+   "PARCEL_NO": "0377A014F00",
+   "address1": "1814 TEST ST",
+   "address2": " ",
+   "city": "BLOOMINGDALE",
+   "state": "GA",
+   "zip": "31302"
+  },
+  {
+   "DEEDPAGE": " 1807  147",
+   "DIGCLASS": "R",
+   "FID": 5,
+   "LASTNAME": "TESTOWNER FC7499",
+   "PARCEL_NO": "03530010",
+   "address1": " ",
+   "address2": "2499 TEST ST",
+   "city": "GUYTON",
+   "state": "GA",
+   "zip": "31312"
+  },
+  {
+   "DEEDPAGE": " 1389  285",
+   "DIGCLASS": "R",
+   "FID": 6,
+   "LASTNAME": "TESTOWNER 22DAE3",
+   "PARCEL_NO": "0375D031",
+   "address1": " ",
+   "address2": "6981 TEST ST",
+   "city": "GUYTON",
+   "state": "GA",
+   "zip": "31312"
+  },
+  {
+   "DEEDPAGE": " ",
+   "DIGCLASS": "R",
+   "FID": 7,
+   "LASTNAME": "TESTOWNER 96DE5F",
+   "PARCEL_NO": "03320009",
+   "address1": "8455 TEST ST",
+   "address2": " ",
+   "city": "BLOOMINGDALE",
+   "state": "GA",
+   "zip": "31302"
+  },
+  {
+   "DEEDPAGE": " 3059  492",
+   "DIGCLASS": "R",
+   "FID": 8,
+   "LASTNAME": "TESTOWNER 20E57C",
+   "PARCEL_NO": "0377A013F00",
+   "address1": "6209 TEST ST",
+   "address2": " ",
+   "city": "BLOOMINGDALE",
+   "state": "GA",
+   "zip": "31302"
+  },
+  {
+   "DEEDPAGE": "  256  454",
+   "DIGCLASS": "R",
+   "FID": 9,
+   "LASTNAME": "TESTOWNER F3E3C1",
+   "PARCEL_NO": "0302B002",
+   "address1": "5281 TEST ST",
+   "address2": " ",
+   "city": "EDEN",
+   "state": "GA",
+   "zip": "31307"
+  },
+  {
+   "DEEDPAGE": " 3058  579",
+   "DIGCLASS": "R",
+   "FID": 10,
+   "LASTNAME": "TESTOWNER 845D41",
+   "PARCEL_NO": "0378B121",
+   "address1": "3979 TEST ST",
+   "address2": " ",
+   "city": "BLOOMINGDALE",
+   "state": "GA",
+   "zip": "31302"
+  },
+  {
+   "DEEDPAGE": " 2274  622",
+   "DIGCLASS": "V",
+   "FID": 11,
+   "LASTNAME": "TESTOWNER E68813",
+   "PARCEL_NO": "03320007",
+   "address1": "2656 TEST ST",
+   "address2": " ",
+   "city": "BLOOMINGDALE",
+   "state": "GA",
+   "zip": "31302"
+  },
+  {
+   "DEEDPAGE": "  981   86",
+   "DIGCLASS": "R",
+   "FID": 12,
+   "LASTNAME": "TESTOWNER 256F29",
+   "PARCEL_NO": "04360030",
+   "address1": " ",
+   "address2": "3384 TEST ST",
+   "city": "GUYTON",
+   "state": "GA",
+   "zip": "31312"
+  },
+  {
+   "DEEDPAGE": " 2482  816",
+   "DIGCLASS": "R",
+   "FID": 13,
+   "LASTNAME": "TESTOWNER 1A13BE",
+   "PARCEL_NO": "03050005",
+   "address1": "1932 TEST ST",
+   "address2": " ",
+   "city": "PALATKA",
+   "state": "FL",
+   "zip": "32177"
+  },
+  {
+   "DEEDPAGE": " 2009   87",
+   "DIGCLASS": "C",
+   "FID": 14,
+   "LASTNAME": "TESTOWNER A6CA6C LLC",
+   "PARCEL_NO": "03300047",
+   "address1": "7626 TEST ST",
+   "address2": " ",
+   "city": "SAVANNAH",
+   "state": "GA",
+   "zip": "31416"
+  },
+  {
+   "DEEDPAGE": " 2292  200",
+   "DIGCLASS": "R",
+   "FID": 15,
+   "LASTNAME": "TESTOWNER 797BAE",
+   "PARCEL_NO": "0304B008D00",
+   "address1": "8535 TEST ST",
+   "address2": " ",
+   "city": "BLOOMINGDALE",
+   "state": "GA",
+   "zip": "31302"
+  },
+  {
+   "DEEDPAGE": "  167  414",
+   "DIGCLASS": "R",
+   "FID": 16,
+   "LASTNAME": "TESTOWNER 1BAD01",
+   "PARCEL_NO": "0304B003C00",
+   "address1": "5944 TEST ST",
+   "address2": " ",
+   "city": "BLOOMINGDALE",
+   "state": "GA",
+   "zip": "31302"
+  },
+  {
+   "DEEDPAGE": "  722  441",
+   "DIGCLASS": "C",
+   "FID": 17,
+   "LASTNAME": "TESTOWNER 9970EE",
+   "PARCEL_NO": "03040012",
+   "address1": "5924 TEST ST",
+   "address2": "2366 TEST ST",
+   "city": "BLOOMINGDALE",
+   "state": "GA",
+   "zip": "31302"
+  },
+  {
+   "DEEDPAGE": " 1881  421",
+   "DIGCLASS": "R",
+   "FID": 18,
+   "LASTNAME": "TESTOWNER A4934C",
+   "PARCEL_NO": "0304B009D00",
+   "address1": " ",
+   "address2": "6057 TEST ST",
+   "city": "BLOOMINGDALE",
+   "state": "GA",
+   "zip": "31302"
+  },
+  {
+   "DEEDPAGE": " 2611  276",
+   "DIGCLASS": "R",
+   "FID": 19,
+   "LASTNAME": "TESTOWNER E4E097",
+   "PARCEL_NO": "03310016",
+   "address1": "7824 TEST ST",
+   "address2": " ",
+   "city": "BLOOMINGDALE",
+   "state": "GA",
+   "zip": "31302"
+  },
+  {
+   "DEEDPAGE": " 1588   43",
+   "DIGCLASS": "R",
+   "FID": 20,
+   "LASTNAME": "TESTOWNER 547C47",
+   "PARCEL_NO": "03310015",
+   "address1": " ",
+   "address2": "4617 TEST ST",
+   "city": "BLOOMINGDALE",
+   "state": "GA",
+   "zip": "31302"
+  },
+  {
+   "DEEDPAGE": " 2401  423",
+   "DIGCLASS": "R",
+   "FID": 21,
+   "LASTNAME": "TESTOWNER 314812",
+   "PARCEL_NO": "0304B007D00",
+   "address1": "8401 TEST ST",
+   "address2": "4206 TEST ST",
+   "city": "BLOOMINGDALE",
+   "state": "GA",
+   "zip": "31302"
+  },
+  {
+   "DEEDPAGE": " 2383  336",
+   "DIGCLASS": "R",
+   "FID": 22,
+   "LASTNAME": "TESTOWNER 383A0D",
+   "PARCEL_NO": "03040022",
+   "address1": "8896 TEST ST",
+   "address2": " ",
+   "city": "BLOOMINGDALE",
+   "state": "GA",
+   "zip": "31302"
+  },
+  {
+   "DEEDPAGE": "  242  708",
+   "DIGCLASS": "R",
+   "FID": 23,
+   "LASTNAME": "TESTOWNER 4019FC",
+   "PARCEL_NO": "03310009",
+   "address1": "5518 TEST ST",
+   "address2": " ",
+   "city": "BLOOMINGDALE",
+   "state": "GA",
+   "zip": "31302"
+  },
+  {
+   "DEEDPAGE": " 2246  931",
+   "DIGCLASS": "R",
+   "FID": 24,
+   "LASTNAME": "TESTOWNER E4E097",
+   "PARCEL_NO": "03310007",
+   "address1": "4958 TEST ST",
+   "address2": " ",
+   "city": "BLOOMINGDALE",
+   "state": "GA",
+   "zip": "31302"
+  },
+  {
+   "DEEDPAGE": " 2927  428",
+   "DIGCLASS": "R",
+   "FID": 25,
+   "LASTNAME": "TESTOWNER CABD0B",
+   "PARCEL_NO": "0304B002A00",
+   "address1": "6098 TEST ST",
+   "address2": " ",
+   "city": "BLOOMINGDALE",
+   "state": "GA",
+   "zip": "31302"
+  }
+ ],
+ "layer": "https://services.arcgis.com/9scQWTgPOi3GxJRr/arcgis/rest/services/Parcels2024/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -81.3988704,
+    32.188922
+   ]
+  },
+  {
+   "centroid": [
+    -81.2901746,
+    32.1993953
+   ]
+  },
+  {
+   "centroid": [
+    -81.3820062,
+    32.1038266
+   ]
+  },
+  {
+   "centroid": [
+    -81.3287016,
+    32.1620773
+   ]
+  },
+  {
+   "centroid": [
+    -81.3451476,
+    32.1884169
+   ]
+  },
+  {
+   "centroid": [
+    -81.3307289,
+    32.1997148
+   ]
+  },
+  {
+   "centroid": [
+    -81.3806006,
+    32.1045707
+   ]
+  },
+  {
+   "centroid": [
+    -81.3281729,
+    32.1620996
+   ]
+  },
+  {
+   "centroid": [
+    -81.3983918,
+    32.1891364
+   ]
+  },
+  {
+   "centroid": [
+    -81.3303286,
+    32.1466287
+   ]
+  },
+  {
+   "centroid": [
+    -81.3816867,
+    32.1057184
+   ]
+  },
+  {
+   "centroid": [
+    -81.2589368,
+    32.1988649
+   ]
+  },
+  {
+   "centroid": [
+    -81.4011994,
+    32.1119896
+   ]
+  },
+  {
+   "centroid": [
+    -81.3871674,
+    32.1306275
+   ]
+  },
+  {
+   "centroid": [
+    -81.3950393,
+    32.1310126
+   ]
+  },
+  {
+   "centroid": [
+    -81.3930737,
+    32.1311851
+   ]
+  },
+  {
+   "centroid": [
+    -81.3978371,
+    32.1303945
+   ]
+  },
+  {
+   "centroid": [
+    -81.3955252,
+    32.1312584
+   ]
+  },
+  {
+   "centroid": [
+    -81.3833074,
+    32.1193533
+   ]
+  },
+  {
+   "centroid": [
+    -81.3819074,
+    32.1197559
+   ]
+  },
+  {
+   "centroid": [
+    -81.3946599,
+    32.1307669
+   ]
+  },
+  {
+   "centroid": [
+    -81.3884331,
+    32.1311399
+   ]
+  },
+  {
+   "centroid": [
+    -81.3852336,
+    32.1211508
+   ]
+  },
+  {
+   "centroid": [
+    -81.386815,
+    32.1216097
+   ]
+  },
+  {
+   "centroid": [
+    -81.3896512,
+    32.1335785
+   ]
+  }
+ ],
+ "where": "1=1"
+}

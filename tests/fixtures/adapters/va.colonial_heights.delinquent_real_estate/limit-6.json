@@ -1,0 +1,71 @@
+{
+ "rows": [
+  {
+   "account": "900001",
+   "city": "COLONIAL HEIGHTS",
+   "list_as_of": "2026-11-24",
+   "name": "TESTOWNER 2B75B5",
+   "parcel_number": "99900000001",
+   "state": "VA",
+   "street": "TESTOWNER E7A15F",
+   "total_due": "1000.25",
+   "zip": "23834"
+  },
+  {
+   "account": "900002",
+   "city": "COLONIAL HEIGHTS",
+   "list_as_of": "2026-11-24",
+   "name": "TESTOWNER 199956 LLC",
+   "parcel_number": "",
+   "state": "VA",
+   "street": "TESTOWNER 9FE10E",
+   "total_due": "1001.25",
+   "zip": "23834"
+  },
+  {
+   "account": "900003",
+   "city": "COLONIAL HEIGHTS",
+   "list_as_of": "2026-11-24",
+   "name": "TESTOWNER C1666A",
+   "parcel_number": "99900000003",
+   "state": "VA",
+   "street": "TESTOWNER E7A15F",
+   "total_due": "1002.25",
+   "zip": "23834"
+  },
+  {
+   "account": "900004",
+   "city": "COLONIAL HEIGHTS",
+   "list_as_of": "2026-11-24",
+   "name": "TESTOWNER 6B50D1",
+   "parcel_number": "99900000004",
+   "state": "VA",
+   "street": "TESTOWNER E7A15F",
+   "total_due": "1003.25",
+   "zip": "23834"
+  },
+  {
+   "account": "900005",
+   "city": "COLONIAL HEIGHTS",
+   "list_as_of": "2026-11-24",
+   "name": "TESTOWNER B3154E",
+   "parcel_number": "99900000005",
+   "state": "VA",
+   "street": "TESTOWNER 984F65",
+   "total_due": "1004.25",
+   "zip": "23834"
+  },
+  {
+   "account": "900006",
+   "city": "COLONIAL HEIGHTS",
+   "list_as_of": "2026-11-24",
+   "name": "TESTOWNER 5BD4F4",
+   "parcel_number": "99900000006",
+   "state": "VA",
+   "street": "TESTOWNER E7A15F",
+   "total_due": "1005.25",
+   "zip": "23834"
+  }
+ ],
+ "url": "https://www.colonialheightsva.gov/DocumentCenter/View/15233"
+}

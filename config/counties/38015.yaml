@@ -1,0 +1,32 @@
+source_id: nd.burleigh.parcels
+state: ND
+# Burleigh County (ND) tax parcels outside the City of Bismarck, as published by the county
+# (ArcGIS Online item 'Tax_Parcels_Burleigh_County_ND', layer 'Burleigh County Parcel Data': 'Tax
+# Parcels for Burleigh County, North Dakota. Data created by Burleigh County'; 21,056 rows on
+# 2026-12-22, last edited 2026-12-21): owner, mailing address and property address. City of
+# Bismarck parcels are in nd.bismarck.parcels (38015_bismarck.yaml). Mail_Address_2/3 hold
+# extra lines on a few rows only and are not mapped.
+layer_url: https://services2.arcgis.com/8r0lsT7QHelkANsD/arcgis/rest/services/Tax_Parcels_Burleigh_County_ND/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "015"}
+fields:
+  parcel_id: PID             # '38-138-80-74-01-050' style
+  owner1: Owner
+  mail_line1: Mail_Address_1
+  mail_city: Mail_City
+  mail_state: Mail_State
+  mail_zip: Mail_Zip
+  situs_line1: Property_Address
+  situs_city: Property_City
+  situs_state: {const: ND}
+  situs_zip: Property_Zip
+value_basis: "No values mapped: the layer carries market and taxable values per class (farm land, residential and commercial land and building) but no total and no roll-year field, so no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=f33dd0bf759944f59b28def11d350897
+  summary: "Public hosted feature service published by the ArcGIS Online user BurleighCounty, item 'Tax_Parcels_Burleigh_County_ND', no login, token or fee. Item licenseInfo empty; accessInformation 'Burleigh County, North Dakota'; description 'Tax Parcels for Burleigh County, North Dakota. Data created by Burleigh County, North Dakota.' No licence, redistribution, commercial-use or consent clause on the item or service (read 2026-12-22). services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

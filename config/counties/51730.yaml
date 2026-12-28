@@ -1,0 +1,39 @@
+source_id: va.petersburg_city.parcels
+state: VA
+# City of Petersburg (VA) parcels with the assessor's record, from the city GIS office's hosted
+# map layer: owner, mailing address, land, improvement and total value (14,721 rows on
+# 2026-12-23, data last edited 2026-11).
+layer_url: https://services6.arcgis.com/7nIw60gynaQXpDji/arcgis/rest/services/Recent_Public_Hearing_Items_Map_WFL2/FeatureServer/2
+filter: "Parcel IS NOT NULL AND Parcel <> ''"
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "730"}
+fields:
+  tax_year: {as_retrieved: true}   # Valuation_ is 01/01/2026 text; values as observed on retrieval
+  parcel_id: Parcel      # '066060001'
+  owner1: Owner
+  owner2: Owner_2
+  mail_line1: Owner_Mail
+  mail_city: Owner_Ma_1
+  mail_state: Owner_Ma_2
+  mail_zip: Owner_Ma_3
+  situs_line1: Street_Nam
+  situs_city: City
+  situs_state: State
+  situs_zip: Zip
+  land_value: Land_Value
+  bldg_value: Improvemen
+  total_value: Total_Valu
+  year_built: Year_Built
+  land_use_code: Property_U
+  deed_book: Deed_Book
+  deed_page: Deed_Page
+value_basis: "Land_Value / Improvemen / Total_Valu are the assessor's values as of January 1, 2026 (Virginia assesses at 100%). Earlier years' values and the second and third latest owners are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=1f80d6edbbbf4125964ff7924359c637
+  summary: "City of Petersburg (VA) GIS ArcGIS Online organization, item 'Recent Public Hearing Items Map_WFL2' (its Parcels layer is the whole city), public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

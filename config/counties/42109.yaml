@@ -1,0 +1,39 @@
+source_id: pa.snyder.parcels
+state: PA
+# Snyder County (PA) parcels joined to the county's assessment file, ArcGIS Online item
+# 'SnyderOnlineParcels_July302025' published by the Union County Geospatial Information &
+# Technology Department (owner lsmith_unioncounty; service description 'This feature class
+# contains the parcel polygon data for Snyder County'). 24,187 rows on 2026-12-22, item
+# modified 2025-07-30; Owner empty on 204: owner names, owner mailing address, property
+# address, assessed land, improvement and total values. A July 2025 snapshot.
+layer_url: https://services1.arcgis.com/oX0kbxItOpLtURFa/arcgis/rest/services/SnyderOnlineParcels_July302025/FeatureServer/2
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "109"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PIN           # '01-05-001' (null on 6 rows, skipped)
+  owner1: Owner
+  owner2: Owner2
+  mail_line1: OwnerAddr
+  mail_line2: OwnerAddr2
+  mail_city: OwnerCity
+  mail_state: OwnerSt
+  mail_zip: OwnerZip       # an integer column
+  situs_line1: SitusDesc   # street line ('123 MIDDLE RD')
+  situs_state: {const: PA}
+  land_value: CurLandVal
+  bldg_value: CurImprVal
+  assessed_value: CurTotlVal
+  deed_book: DeedBook
+  deed_page: DeedPage
+  land_use_code: LandUseCod   # 'R', 'F', 'C', ...
+value_basis: "CurLandVal / CurImprVal / CurTotlVal = the county's current assessed land, improvement and total values (Pennsylvania county assessed values, not market value); CurMinlVal (mineral value, 0 on sampled rows) is not mapped. CurTotlVal is 0 or null on 233 rows (kept as published). No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (a July 2025 snapshot), not a guessed roll year. The sale fields (SaleAmt, SaleMo/SaleDa/SaleYr) and ClnGreen are not mapped; DeedBook / DeedPage are the latest deed reference as published."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a8313d01a1f045359c57d2fab98e6d6d
+  summary: "ArcGIS Online item 'SnyderOnlineParcels_July302025' (owner lsmith_unioncounty, the Union County PA organization, which publishes Snyder County's parcel data). Public hosted feature service, no login, token or fee. Layer copyright: 'Union County Geospatial Information & Technology Department (2025). Data is for informational purposes and should not be considered a legal document.' The item's description and licenseInfo are empty (read 2026-12-22): no resale, redistribution, commercial-use or mailing-list clause. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

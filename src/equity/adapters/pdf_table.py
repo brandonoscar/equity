@@ -20,7 +20,7 @@ import base64
 import io
 import re
 import zlib
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass
@@ -308,30 +308,39 @@ class _Resources:
 
 ENGINES = ("builtin", "pdfminer")
 _ENGINE: ContextVar[str] = ContextVar("pdf_engine", default="builtin")
+_PAGES: ContextVar[tuple[int, ...] | None] = ContextVar("pdf_pages", default=None)
 
 
 @contextmanager
-def pdf_engine(name: str) -> Iterator[None]:
+def pdf_engine(name: str, pages: Sequence[int] | None = None) -> Iterator[None]:
     """Read PDFs with `name` inside the block: 'builtin' (this module's reader, the default)
     or 'pdfminer' (pdfminer.six, for fonts and encodings the built-in reader cannot decode).
-    A source picks one with the `pdf_engine` config key; every function here follows it."""
+    A source picks one with the `pdf_engine` config key; every function here follows it.
+    `pages` (pdfminer only, counted from 1) reads just those pages, for a list inside a meeting
+    packet of hundreds of pages."""
     if name not in ENGINES:
         raise ValueError(f"pdf_engine must be one of {ENGINES}, not {name!r}")
+    if pages is not None and (name != "pdfminer" or not pages or min(pages) < 1):
+        raise ValueError(f"pages needs pdf_engine pdfminer and numbers from 1, not {pages!r}")
     token = _ENGINE.set(name)
+    chosen = _PAGES.set(None if pages is None else tuple(sorted({n - 1 for n in pages})))
     try:
         yield
     finally:
+        _PAGES.reset(chosen)
         _ENGINE.reset(token)
 
 
 @lru_cache(maxsize=1)  # a table reader asks for the same file's runs two or three times
-def _pdfminer_texts(pdf: bytes, gap: float = 1.0, space: float = 0.25) -> tuple[Text, ...]:
+def _pdfminer_texts(
+    pdf: bytes, gap: float = 1.0, only: tuple[int, ...] | None = None, space: float = 0.25
+) -> tuple[Text, ...]:
     """Text runs read with pdfminer.six (no layout analysis): glyphs in drawing order, one
     run while each glyph sits on the same baseline and starts within `gap` x the font size
     of the previous glyph's end; a space is put in a run where the step is over `space` x
     the size and the file drew no space glyph. A run's x and y are its first glyph's origin
     (the text position, as the built-in reader gives) and its end is the last glyph's right
-    edge."""
+    edge. only: the pages to read, counted from 0 (all when None)."""
     from pdfminer.high_level import extract_pages
     from pdfminer.layout import LTChar, LTContainer, LTItem
 
@@ -344,7 +353,8 @@ def _pdfminer_texts(pdf: bytes, gap: float = 1.0, space: float = 0.25) -> tuple[
             for child in item:
                 yield from glyphs(child)
 
-    for page_no, page in enumerate(extract_pages(io.BytesIO(pdf), laparams=None)):
+    for n, page in enumerate(extract_pages(io.BytesIO(pdf), page_numbers=only, laparams=None)):
+        page_no = n if only is None else only[n]
         run: list[LTChar] = []
         for ch in glyphs(page):
             if run:
@@ -372,7 +382,30 @@ def _glyph_run(run: list[Any], page: int, space: float) -> Text:
                 float(run[-1].x1))  # fmt: skip
 
 
-def page_texts(pdf: bytes, advance: bool = False) -> list[Text]:
+def _page_order(objs: dict[int, bytes]) -> list[int]:
+    """The page objects in reading order: as the page tree lists them. A web-optimized
+    ("linearized") file gives its first page the highest object numbers, so object order would
+    read it last. Object order still stands in for a file whose tree does not list every page."""
+    pages = [n for n, b in sorted(objs.items()) if re.search(rb"/Type\s*/Page(?![a-z])", b)]
+    root = next((_ref(b, b"/Pages") for b in objs.values()
+                 if re.search(rb"/Type\s*/Catalog\b", b)), None)  # fmt: skip
+    order: list[int] = []
+    seen: set[int] = set()
+    stack = [root] if root is not None else []
+    while stack:
+        n = stack.pop()
+        if n in seen or n not in objs:
+            continue
+        seen.add(n)
+        kids = re.search(rb"/Kids\s*\[([^\]]*)\]", objs[n])
+        if kids:
+            stack += [int(r[0]) for r in reversed(REF.findall(kids[1]))]
+        else:
+            order.append(n)
+    return order if sorted(order) == pages else pages
+
+
+def page_texts(pdf: bytes, advance: bool = False, gap: float = 1.0) -> list[Text]:
     """Every text run on every page, with its starting position in user space.
 
     advance=True also measures each run with its font's glyph widths (size, character and
@@ -380,12 +413,12 @@ def page_texts(pdf: bytes, advance: bool = False) -> list[Text]:
     it, as a viewer does, so a second run shown without a new position starts where the
     first ended. Off by default: callers that read columns by x keep the start positions
     they were written against. Under pdf_engine('pdfminer') the runs come from pdfminer.six
-    and always carry their end."""
+    and always carry their end; there a step over `gap` x the font size starts a new run."""
     if _ENGINE.get() == "pdfminer":
-        return list(_pdfminer_texts(pdf))
+        return list(_pdfminer_texts(pdf, gap, _PAGES.get()))
     objs = _objects(pdf)
     out: list[Text] = []
-    pages = [n for n, b in sorted(objs.items()) if re.search(rb"/Type\s*/Page(?![a-z])", b)]
+    pages = _page_order(objs)
     for page_no, n in enumerate(pages):
         body = objs[n]
         res = body
@@ -396,6 +429,9 @@ def page_texts(pdf: bytes, advance: bool = False) -> list[Text]:
         cm = re.search(rb"/Contents\s*(\[[^\]]*\]|\d+\s+\d+\s+R)", body)
         if cm:
             contents = [int(r[0]) for r in REF.findall(cm[1])]
+            # The one object named can itself be the array of streams.
+            if len(contents) == 1 and objs.get(contents[0], b"").lstrip().startswith(b"["):
+                contents = [int(r[0]) for r in REF.findall(objs[contents[0]])]
         data = b"\n".join(_split_stream(objs.get(c, b""))[1] or b"" for c in contents)
         out += _run(_tokens(data), _Resources.of(res, objs), page_no, advance=advance)
     return out

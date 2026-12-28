@@ -1,0 +1,37 @@
+source_id: ca.lassen.impending_power_to_sell
+state: CA
+county_fips: "06035"   # Lassen County
+# Lassen County Treasurer-Tax Collector 'Notice of Impending Power to Sell Tax Defaulted
+# Properties' (xlsx, 89 parcels, made June 2, 2026; Rev. & Tax. Code 3691): parcels whose taxes
+# defaulted on July 1, 2021 (three on July 1, 2020) and became subject to the power to sell on
+# July 1, 2026: parcel number, assessee, mailing address, street address and the amount due. A
+# redemption since is not marked. The bankruptcy column is empty in every row. Dated by the day
+# the tax defaulted, printed on each row (as June 30). Debt kind: tax_delinquency.
+api: xlsx
+url: https://www.lassencounty.gov/DocumentCenter/View/3247
+header_row: 0
+skip_rows: {asmt: '^\s*$'}   # the two headings that say which year defaulted
+excel_dates: [defaultdate]
+date_field: defaultdate
+uid: [asmt, defaultdate]
+append_polls: true   # one list a year, at the same address: earlier ones are kept
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Lassen County notice of impending power to sell tax-defaulted property
+amount: amtdue
+regex_fields: {situs_city: {field: situs2, pattern: '^(.*?)\s+C[Aa]\.?\s*$'}}
+property_address: {line1: situs1, city: situs_city, state_const: CA}
+extra_pii: [parceldescription]   # repeats the street address
+parties:
+  - role: debtor
+    name: payeename
+    address: {lines: [mailaddress1, mailaddress2, mailaddress3, mailaddress4]}
+  - {role: creditor, const: Lassen County Treasurer-Tax Collector, person_names: false}
+parcel: {kind: pin, field: asmt, county_fips: "06035"}
+tax_sale_events:
+  - {stage: delinquent, date: listed, amount: amount}
+terms:
+  url: https://www.lassencounty.gov/398/Treasurer-Tax-Collector
+  summary: "Lassen County CA Treasurer-Tax Collector's list, a free xlsx linked from the office's page, no login, CAPTCHA or fee; neither the page nor the file states a license or a limit on reuse (read 2026-12-23). lassencounty.gov/robots.txt lets general crawlers read /DocumentCenter/ and asks for a crawl delay of 10 seconds."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

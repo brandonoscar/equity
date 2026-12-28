@@ -1,0 +1,181 @@
+{
+ "layer": "https://services6.arcgis.com/Z4Q9ZsVmYEJy5ct5/arcgis/rest/services/Parcels_Fayette2/FeatureServer/0",
+ "rows": [
+  {
+   "DocumentNumber": "193112",
+   "NetConsideration": 0,
+   "OBJECTID": 1,
+   "ParcelNumber": "12-22-36-400-004",
+   "SaleDate": "2019-12-13 00:00:00"
+  },
+  {
+   "DocumentNumber": "261072",
+   "NetConsideration": 714000,
+   "OBJECTID": 3,
+   "ParcelNumber": "12-22-36-400-003",
+   "SaleDate": "2026-05-04 00:00:00"
+  },
+  {
+   "DocumentNumber": "113432",
+   "NetConsideration": 0,
+   "OBJECTID": 4,
+   "ParcelNumber": "12-22-36-400-002",
+   "SaleDate": "2011-11-10 00:00:00"
+  },
+  {
+   "DocumentNumber": "113432",
+   "NetConsideration": 0,
+   "OBJECTID": 6,
+   "ParcelNumber": "12-22-35-300-006",
+   "SaleDate": "2011-11-10 00:00:00"
+  },
+  {
+   "DocumentNumber": "183091",
+   "NetConsideration": 88000,
+   "OBJECTID": 7,
+   "ParcelNumber": "12-22-34-300-003",
+   "SaleDate": "2018-11-21 00:00:00"
+  },
+  {
+   "DocumentNumber": "124388",
+   "NetConsideration": 0,
+   "OBJECTID": 8,
+   "ParcelNumber": "12-22-35-400-002",
+   "SaleDate": "2012-12-21 00:00:00"
+  },
+  {
+   "DocumentNumber": "113432",
+   "NetConsideration": 0,
+   "OBJECTID": 9,
+   "ParcelNumber": "12-22-35-300-003",
+   "SaleDate": "2011-11-10 00:00:00"
+  },
+  {
+   "DocumentNumber": "113432",
+   "NetConsideration": 0,
+   "OBJECTID": 10,
+   "ParcelNumber": "12-22-35-300-005",
+   "SaleDate": "2011-11-10 00:00:00"
+  },
+  {
+   "DocumentNumber": "113432",
+   "NetConsideration": 0,
+   "OBJECTID": 11,
+   "ParcelNumber": "12-22-34-400-004",
+   "SaleDate": "2011-11-10 00:00:00"
+  },
+  {
+   "DocumentNumber": "020641",
+   "NetConsideration": 40000,
+   "OBJECTID": 12,
+   "ParcelNumber": "12-22-34-300-005",
+   "SaleDate": "2002-02-11 00:00:00"
+  },
+  {
+   "DocumentNumber": "250586",
+   "NetConsideration": 8000,
+   "OBJECTID": 13,
+   "ParcelNumber": "12-22-34-300-004",
+   "SaleDate": "2025-03-24 00:00:00"
+  },
+  {
+   "DocumentNumber": "261072",
+   "NetConsideration": 714000,
+   "OBJECTID": 14,
+   "ParcelNumber": "12-22-36-400-001",
+   "SaleDate": "2026-05-04 00:00:00"
+  },
+  {
+   "DocumentNumber": "302398",
+   "NetConsideration": 0,
+   "OBJECTID": 16,
+   "ParcelNumber": "12-22-36-300-002",
+   "SaleDate": "2016-03-31 00:00:00"
+  },
+  {
+   "DocumentNumber": "113432",
+   "NetConsideration": 0,
+   "OBJECTID": 18,
+   "ParcelNumber": "12-22-34-400-003",
+   "SaleDate": "2011-11-10 00:00:00"
+  },
+  {
+   "DocumentNumber": "CONV",
+   "NetConsideration": 144000,
+   "OBJECTID": 20,
+   "ParcelNumber": "12-22-35-400-003",
+   "SaleDate": "2004-09-01 00:00:00"
+  },
+  {
+   "DocumentNumber": "072504",
+   "NetConsideration": 0,
+   "OBJECTID": 21,
+   "ParcelNumber": "12-22-35-400-001",
+   "SaleDate": "2007-07-02 00:00:00"
+  },
+  {
+   "DocumentNumber": "190005",
+   "NetConsideration": 0,
+   "OBJECTID": 22,
+   "ParcelNumber": "12-22-36-200-004",
+   "SaleDate": "2019-01-02 00:00:00"
+  },
+  {
+   "DocumentNumber": "113432",
+   "NetConsideration": 0,
+   "OBJECTID": 25,
+   "ParcelNumber": "12-22-35-300-001",
+   "SaleDate": "2011-11-10 00:00:00"
+  },
+  {
+   "DocumentNumber": "211323",
+   "NetConsideration": 115000,
+   "OBJECTID": 26,
+   "ParcelNumber": "12-22-33-300-003",
+   "SaleDate": "2021-05-10 00:00:00"
+  },
+  {
+   "DocumentNumber": "113432",
+   "NetConsideration": 0,
+   "OBJECTID": 27,
+   "ParcelNumber": "12-22-34-400-006",
+   "SaleDate": "2011-11-10 00:00:00"
+  },
+  {
+   "DocumentNumber": "190005",
+   "NetConsideration": 0,
+   "OBJECTID": 33,
+   "ParcelNumber": "12-22-36-100-009",
+   "SaleDate": "2019-01-02 00:00:00"
+  },
+  {
+   "DocumentNumber": "041843",
+   "NetConsideration": 0,
+   "OBJECTID": 34,
+   "ParcelNumber": "08-21-33-102-001",
+   "SaleDate": "2004-05-04 00:00:00"
+  },
+  {
+   "DocumentNumber": "CONV",
+   "NetConsideration": 0,
+   "OBJECTID": 35,
+   "ParcelNumber": "12-22-34-300-002",
+   "SaleDate": "1962-02-21 00:00:00"
+  },
+  {
+   "DocumentNumber": "053335",
+   "NetConsideration": 0,
+   "OBJECTID": 39,
+   "ParcelNumber": "12-22-33-300-002",
+   "SaleDate": "2005-08-31 00:00:00"
+  },
+  {
+   "DocumentNumber": "190005",
+   "NetConsideration": 0,
+   "OBJECTID": 40,
+   "ParcelNumber": "12-22-36-200-003",
+   "SaleDate": "2019-01-02 00:00:00"
+  }
+ ],
+ "where": "(SaleDate IS NOT NULL AND SaleDate <> ' ')"
+}

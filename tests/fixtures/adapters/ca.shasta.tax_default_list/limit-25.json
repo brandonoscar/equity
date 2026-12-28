@@ -1,0 +1,130 @@
+{
+ "rows": [
+  {
+   "amount": "3,604.00",
+   "apn": "005-090-096-000",
+   "assessee": "TESTOWNER 2FE41B CORP"
+  },
+  {
+   "amount": "1,323.24",
+   "apn": "005-100-087-000",
+   "assessee": "TESTOWNER 66AB20"
+  },
+  {
+   "amount": "899.74",
+   "apn": "005-160-031-000",
+   "assessee": "TESTOWNER E1FEAE"
+  },
+  {
+   "amount": "112.21",
+   "apn": "005-220-023-000",
+   "assessee": "TESTOWNER D41628"
+  },
+  {
+   "amount": "566.33",
+   "apn": "005-260-048-000",
+   "assessee": "TESTOWNER 2D1F1F"
+  },
+  {
+   "amount": "853.49",
+   "apn": "005-260-050-000",
+   "assessee": "TESTOWNER 133250"
+  },
+  {
+   "amount": "1,811.07",
+   "apn": "005-480-035-000",
+   "assessee": "TESTOWNER 20BABC"
+  },
+  {
+   "amount": "435.54",
+   "apn": "005-490-050-000",
+   "assessee": "TESTOWNER 7CC25B"
+  },
+  {
+   "amount": "4,458.62",
+   "apn": "005-490-051-000",
+   "assessee": "TESTOWNER E2A6C8"
+  },
+  {
+   "amount": "1,914.79",
+   "apn": "005-620-025-000",
+   "assessee": "TESTOWNER 86CEAC"
+  },
+  {
+   "amount": "961.05",
+   "apn": "005-620-039-000",
+   "assessee": "TESTOWNER F0E1CE"
+  },
+  {
+   "amount": "2,537.06",
+   "apn": "005-620-051-000",
+   "assessee": "TESTOWNER 2729EF"
+  },
+  {
+   "amount": "1,313.40",
+   "apn": "005-680-023-000",
+   "assessee": "TESTOWNER 610C5B"
+  },
+  {
+   "amount": "873.90",
+   "apn": "005-690-012-000",
+   "assessee": "TESTOWNER 510AD1"
+  },
+  {
+   "amount": "13,076.53",
+   "apn": "006-120-006-000",
+   "assessee": "TESTOWNER EDCF79"
+  },
+  {
+   "amount": "833.40",
+   "apn": "006-130-066-000",
+   "assessee": "TESTOWNER E11671"
+  },
+  {
+   "amount": "1,270.88",
+   "apn": "006-150-001-000",
+   "assessee": "TESTOWNER 63651F"
+  },
+  {
+   "amount": "1,198.86",
+   "apn": "006-160-004-000",
+   "assessee": "TESTOWNER D1F9CC"
+  },
+  {
+   "amount": "1,396.62",
+   "apn": "006-160-032-000",
+   "assessee": "TESTOWNER E7E94C INC"
+  },
+  {
+   "amount": "6,288.30",
+   "apn": "006-370-015-000",
+   "assessee": "TESTOWNER 46E365"
+  },
+  {
+   "amount": "2,234.86",
+   "apn": "006-370-058-000",
+   "assessee": "TESTOWNER D731CB"
+  },
+  {
+   "amount": "2,033.60",
+   "apn": "006-390-034-000",
+   "assessee": "TESTOWNER 1582AA"
+  },
+  {
+   "amount": "3,328.01",
+   "apn": "006-470-020-000",
+   "assessee": "TESTOWNER EE6DDA"
+  },
+  {
+   "amount": "810.47",
+   "apn": "006-470-026-000",
+   "assessee": "TESTOWNER EE6DDA"
+  },
+  {
+   "amount": "1,269.96",
+   "apn": "006-610-034-000",
+   "assessee": "TESTOWNER 597BBF"
+  }
+ ],
+ "url": "https://www.shastacounty.gov/DocumentCenter/View/4630/First-Year-Delinquent-List-2025---Page-1"
+}

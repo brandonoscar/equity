@@ -1,0 +1,508 @@
+{
+ "attributes": [
+  {
+   "CamaFullNumber": "14-B-206",
+   "CoOwnerName": "TESTOWNER F93804",
+   "OBJECTID1": 1,
+   "OwnerAddress": "1235 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WINDHAM",
+   "OwnerName": "TESTOWNER 637704",
+   "OwnerState": "NH",
+   "OwnerZip": "03087",
+   "PropertyAddress": "1576 TEST ST",
+   "USE_CODE": "1010",
+   "USE_DESCRIPT": "SINGLE FAMILY"
+  },
+  {
+   "CamaFullNumber": "3-B-876",
+   "CoOwnerName": "TESTOWNER 70A392",
+   "OBJECTID1": 2,
+   "OwnerAddress": "6236 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WINDHAM",
+   "OwnerName": "TESTOWNER E6DED6",
+   "OwnerState": "NH",
+   "OwnerZip": "03087",
+   "PropertyAddress": "439 TEST ST",
+   "USE_CODE": "1010",
+   "USE_DESCRIPT": "SINGLE FAMILY"
+  },
+  {
+   "CamaFullNumber": "12-A-525",
+   "CoOwnerName": "TESTOWNER 1C69A9",
+   "OBJECTID1": 3,
+   "OwnerAddress": "6334 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WINDHAM",
+   "OwnerName": "TESTOWNER 7636CF",
+   "OwnerState": "NH",
+   "OwnerZip": "03087",
+   "PropertyAddress": "8996 TEST ST",
+   "USE_CODE": "1010",
+   "USE_DESCRIPT": "SINGLE FAMILY"
+  },
+  {
+   "CamaFullNumber": "1-C-1206",
+   "CoOwnerName": "TESTOWNER 5036AB",
+   "OBJECTID1": 4,
+   "OwnerAddress": "5127 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WINDHAM",
+   "OwnerName": "TESTOWNER 6D005A",
+   "OwnerState": "NH",
+   "OwnerZip": "03087",
+   "PropertyAddress": "7036 TEST ST",
+   "USE_CODE": "1010",
+   "USE_DESCRIPT": "SINGLE FAMILY"
+  },
+  {
+   "CamaFullNumber": "3-B-400",
+   "CoOwnerName": "TESTOWNER EF5943",
+   "OBJECTID1": 5,
+   "OwnerAddress": "1628 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "BILLERICA",
+   "OwnerName": "TESTOWNER 394E5A",
+   "OwnerState": "MA",
+   "OwnerZip": "01821",
+   "PropertyAddress": "3548 TEST ST",
+   "USE_CODE": "2000",
+   "USE_DESCRIPT": "OPEN SPACE"
+  },
+  {
+   "CamaFullNumber": "11-A-1642",
+   "CoOwnerName": "",
+   "OBJECTID1": 6,
+   "OwnerAddress": "2732 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WINDHAM",
+   "OwnerName": "TESTOWNER 532ACD",
+   "OwnerState": "NH",
+   "OwnerZip": "03087",
+   "PropertyAddress": "2242 TEST ST",
+   "USE_CODE": "1010",
+   "USE_DESCRIPT": "SINGLE FAMILY"
+  },
+  {
+   "CamaFullNumber": "1-C-531",
+   "CoOwnerName": "TESTOWNER 2E4E33",
+   "OBJECTID1": 7,
+   "OwnerAddress": "2479 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WINDHAM",
+   "OwnerName": "TESTOWNER 08596F",
+   "OwnerState": "NH",
+   "OwnerZip": "03087",
+   "PropertyAddress": "3916 TEST ST",
+   "USE_CODE": "1010",
+   "USE_DESCRIPT": "SINGLE FAMILY"
+  },
+  {
+   "CamaFullNumber": "25-G-43",
+   "CoOwnerName": "",
+   "OBJECTID1": 8,
+   "OwnerAddress": "4933 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WINDHAM",
+   "OwnerName": "TESTOWNER 62E617",
+   "OwnerState": "NH",
+   "OwnerZip": "03087",
+   "PropertyAddress": "8570 TEST ST",
+   "USE_CODE": "9606",
+   "USE_DESCRIPT": "UNPROD"
+  },
+  {
+   "CamaFullNumber": "21-F-610",
+   "CoOwnerName": "TESTOWNER EF6BE7",
+   "OBJECTID1": 9,
+   "OwnerAddress": "5523 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WINDHAM",
+   "OwnerName": "TESTOWNER 7390BB",
+   "OwnerState": "NH",
+   "OwnerZip": "03087",
+   "PropertyAddress": "2942 TEST ST",
+   "USE_CODE": "1010",
+   "USE_DESCRIPT": "SINGLE FAMILY"
+  },
+  {
+   "CamaFullNumber": "24-G-112",
+   "CoOwnerName": "TESTOWNER B28549",
+   "OBJECTID1": 10,
+   "OwnerAddress": "947 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WINDHAM",
+   "OwnerName": "TESTOWNER 5BCFE9",
+   "OwnerState": "NH",
+   "OwnerZip": "03087",
+   "PropertyAddress": "3959 TEST ST",
+   "USE_CODE": "1010",
+   "USE_DESCRIPT": "SINGLE FAMILY"
+  },
+  {
+   "CamaFullNumber": "11-A-454",
+   "CoOwnerName": "",
+   "OBJECTID1": 11,
+   "OwnerAddress": "1053 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WINDHAM",
+   "OwnerName": "TESTOWNER A356A5",
+   "OwnerState": "NH",
+   "OwnerZip": "03087",
+   "PropertyAddress": "3501 TEST ST",
+   "USE_CODE": "1010",
+   "USE_DESCRIPT": "SINGLE FAMILY"
+  },
+  {
+   "CamaFullNumber": "25-R-103",
+   "CoOwnerName": "",
+   "OBJECTID1": 12,
+   "OwnerAddress": "4263 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WINDHAM",
+   "OwnerName": "TESTOWNER 62E617",
+   "OwnerState": "NH",
+   "OwnerZip": "03087",
+   "PropertyAddress": "1237 TEST ST",
+   "USE_CODE": "9038",
+   "USE_DESCRIPT": "TOWN FOREST"
+  },
+  {
+   "CamaFullNumber": "11-A-1452",
+   "CoOwnerName": "TESTOWNER E4AED8",
+   "OBJECTID1": 13,
+   "OwnerAddress": "365 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WINDHAM",
+   "OwnerName": "TESTOWNER E24399",
+   "OwnerState": "NH",
+   "OwnerZip": "03087",
+   "PropertyAddress": "6183 TEST ST",
+   "USE_CODE": "1010",
+   "USE_DESCRIPT": "SINGLE FAMILY"
+  },
+  {
+   "CamaFullNumber": "2-B-908",
+   "CoOwnerName": "TESTOWNER 28751E",
+   "OBJECTID1": 14,
+   "OwnerAddress": "3726 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WINDHAM",
+   "OwnerName": "TESTOWNER 51F2AB",
+   "OwnerState": "NH",
+   "OwnerZip": "03087",
+   "PropertyAddress": "4919 TEST ST",
+   "USE_CODE": "1011",
+   "USE_DESCRIPT": "SFD/ADU"
+  },
+  {
+   "CamaFullNumber": "16-R-740",
+   "CoOwnerName": "",
+   "OBJECTID1": 15,
+   "OwnerAddress": "2056 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WINDHAM",
+   "OwnerName": "TESTOWNER FE3F22",
+   "OwnerState": "NH",
+   "OwnerZip": "03087",
+   "PropertyAddress": "1669 TEST ST",
+   "USE_CODE": "1060",
+   "USE_DESCRIPT": "AC LND IMP"
+  },
+  {
+   "CamaFullNumber": "25-R-9002",
+   "CoOwnerName": "TESTOWNER EB839C",
+   "OBJECTID1": 16,
+   "OwnerAddress": "1504 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WINDHAM",
+   "OwnerName": "TESTOWNER 474ECD",
+   "OwnerState": "NH",
+   "OwnerZip": "03087",
+   "PropertyAddress": "5318 TEST ST",
+   "USE_CODE": "1010",
+   "USE_DESCRIPT": "SINGLE FAMILY"
+  },
+  {
+   "CamaFullNumber": "20-D-4016",
+   "CoOwnerName": "TESTOWNER 8ED88C",
+   "OBJECTID1": 17,
+   "OwnerAddress": "6018 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WINDHAM",
+   "OwnerName": "TESTOWNER 78BBCD",
+   "OwnerState": "NH",
+   "OwnerZip": "03087",
+   "PropertyAddress": "1220 TEST ST",
+   "USE_CODE": "1010",
+   "USE_DESCRIPT": "SINGLE FAMILY"
+  },
+  {
+   "CamaFullNumber": "16-P-189",
+   "CoOwnerName": "TESTOWNER 1DAB17",
+   "OBJECTID1": 18,
+   "OwnerAddress": "8153 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "MEDFORD",
+   "OwnerName": "TESTOWNER 39188C",
+   "OwnerState": "MA",
+   "OwnerZip": "02155",
+   "PropertyAddress": "6012 TEST ST",
+   "USE_CODE": "1010",
+   "USE_DESCRIPT": "SINGLE FAMILY"
+  },
+  {
+   "CamaFullNumber": "1-C-225",
+   "CoOwnerName": "TESTOWNER 31A7C5",
+   "OBJECTID1": 19,
+   "OwnerAddress": "7454 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WINDHAM",
+   "OwnerName": "TESTOWNER 3C6940",
+   "OwnerState": "NH",
+   "OwnerZip": "03087",
+   "PropertyAddress": "4145 TEST ST",
+   "USE_CODE": "1010",
+   "USE_DESCRIPT": "SINGLE FAMILY"
+  },
+  {
+   "CamaFullNumber": "8-B-5000",
+   "CoOwnerName": "",
+   "OBJECTID1": 20,
+   "OwnerAddress": "4933 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WINDHAM",
+   "OwnerName": "TESTOWNER 62E617",
+   "OwnerState": "NH",
+   "OwnerZip": "03087",
+   "PropertyAddress": "1162 TEST ST",
+   "USE_CODE": "9036",
+   "USE_DESCRIPT": "CONSV LAND"
+  },
+  {
+   "CamaFullNumber": "22-A-32",
+   "CoOwnerName": "",
+   "OBJECTID1": 21,
+   "OwnerAddress": "4453 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WINDHAM",
+   "OwnerName": "TESTOWNER 4E4408",
+   "OwnerState": "NH",
+   "OwnerZip": "03087",
+   "PropertyAddress": "7895 TEST ST",
+   "USE_CODE": "1010",
+   "USE_DESCRIPT": "SINGLE FAMILY"
+  },
+  {
+   "CamaFullNumber": "25-R-9022",
+   "CoOwnerName": "TESTOWNER 0FE5F4",
+   "OBJECTID1": 22,
+   "OwnerAddress": "7169 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WINDHAM",
+   "OwnerName": "TESTOWNER C97BB0",
+   "OwnerState": "NH",
+   "OwnerZip": "03087",
+   "PropertyAddress": "6192 TEST ST",
+   "USE_CODE": "1010",
+   "USE_DESCRIPT": "SINGLE FAMILY"
+  },
+  {
+   "CamaFullNumber": "6-C-600",
+   "CoOwnerName": "",
+   "OBJECTID1": 23,
+   "OwnerAddress": "519 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WINDHAM",
+   "OwnerName": "TESTOWNER 96C00E",
+   "OwnerState": "NH",
+   "OwnerZip": "03087",
+   "PropertyAddress": "7980 TEST ST",
+   "USE_CODE": "1010",
+   "USE_DESCRIPT": "SINGLE FAMILY"
+  },
+  {
+   "CamaFullNumber": "1-B-40",
+   "CoOwnerName": "TESTOWNER E2A777",
+   "OBJECTID1": 24,
+   "OwnerAddress": "1315 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WINDHAM",
+   "OwnerName": "TESTOWNER 143FB3",
+   "OwnerState": "NH",
+   "OwnerZip": "03087",
+   "PropertyAddress": "1964 TEST ST",
+   "USE_CODE": "1010",
+   "USE_DESCRIPT": "SINGLE FAMILY"
+  },
+  {
+   "CamaFullNumber": "2-B-614",
+   "CoOwnerName": "TESTOWNER 6727B6",
+   "OBJECTID1": 25,
+   "OwnerAddress": "6256 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WINDHAM",
+   "OwnerName": "TESTOWNER F4DFE0",
+   "OwnerState": "NH",
+   "OwnerZip": "03087",
+   "PropertyAddress": "373 TEST ST",
+   "USE_CODE": "1010",
+   "USE_DESCRIPT": "SINGLE FAMILY"
+  }
+ ],
+ "layer": "https://services9.arcgis.com/ITGtxjR1jhiilHwY/arcgis/rest/services/AxisGISDataSync/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -71.3393632,
+    42.8026581
+   ]
+  },
+  {
+   "centroid": [
+    -71.2742754,
+    42.8470439
+   ]
+  },
+  {
+   "centroid": [
+    -71.2620058,
+    42.8082697
+   ]
+  },
+  {
+   "centroid": [
+    -71.3344277,
+    42.8328234
+   ]
+  },
+  {
+   "centroid": [
+    -71.2637515,
+    42.8392376
+   ]
+  },
+  {
+   "centroid": [
+    -71.3195635,
+    42.8098772
+   ]
+  },
+  {
+   "centroid": [
+    -71.337209,
+    42.8227627
+   ]
+  },
+  {
+   "centroid": [
+    -71.2950437,
+    42.7730984
+   ]
+  },
+  {
+   "centroid": [
+    -71.2881856,
+    42.7833107
+   ]
+  },
+  {
+   "centroid": [
+    -71.3091831,
+    42.7756653
+   ]
+  },
+  {
+   "centroid": [
+    -71.3057644,
+    42.8040389
+   ]
+  },
+  {
+   "centroid": [
+    -71.2856363,
+    42.7775867
+   ]
+  },
+  {
+   "centroid": [
+    -71.3275235,
+    42.8111285
+   ]
+  },
+  {
+   "centroid": [
+    -71.3223804,
+    42.8414423
+   ]
+  },
+  {
+   "centroid": [
+    -71.2886129,
+    42.8013734
+   ]
+  },
+  {
+   "centroid": [
+    -71.2750881,
+    42.7857358
+   ]
+  },
+  {
+   "centroid": [
+    -71.3231494,
+    42.7845738
+   ]
+  },
+  {
+   "centroid": [
+    -71.2901441,
+    42.8012608
+   ]
+  },
+  {
+   "centroid": [
+    -71.3424727,
+    42.8247971
+   ]
+  },
+  {
+   "centroid": [
+    -71.2556151,
+    42.8409907
+   ]
+  },
+  {
+   "centroid": [
+    -71.265884,
+    42.7945033
+   ]
+  },
+  {
+   "centroid": [
+    -71.2779096,
+    42.7836368
+   ]
+  },
+  {
+   "centroid": [
+    -71.2987859,
+    42.8241623
+   ]
+  },
+  {
+   "centroid": [
+    -71.3213873,
+    42.8383282
+   ]
+  },
+  {
+   "centroid": [
+    -71.3114514,
+    42.839337
+   ]
+  }
+ ],
+ "where": "(CamaFullNumber IS NOT NULL AND OwnerName > ' ') AND (1=1)"
+}

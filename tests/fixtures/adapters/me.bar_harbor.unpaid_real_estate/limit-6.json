@@ -1,0 +1,41 @@
+{
+ "rows": [
+  {
+   "amount": "726.28",
+   "list_as_of": "2025-06-30",
+   "tax_year": "2021",
+   "taxpayer": "TESTOWNER 2B5660"
+  },
+  {
+   "amount": "2,768.48",
+   "list_as_of": "2025-06-30",
+   "tax_year": "2021",
+   "taxpayer": "TESTOWNER B07D46"
+  },
+  {
+   "amount": "408.11",
+   "list_as_of": "2025-06-30",
+   "tax_year": "2021",
+   "taxpayer": "TESTOWNER 93E609"
+  },
+  {
+   "amount": "276.62",
+   "list_as_of": "2025-06-30",
+   "tax_year": "2021",
+   "taxpayer": "TESTOWNER E854C4"
+  },
+  {
+   "amount": "1,470.92",
+   "list_as_of": "2025-06-30",
+   "tax_year": "2022",
+   "taxpayer": "TESTOWNER 2B5660"
+  },
+  {
+   "amount": "2,883.19",
+   "list_as_of": "2025-06-30",
+   "tax_year": "2022",
+   "taxpayer": "TESTOWNER B07D46"
+  }
+ ],
+ "url": "https://www.barharbormaine.gov/DocumentCenter/View/8897"
+}

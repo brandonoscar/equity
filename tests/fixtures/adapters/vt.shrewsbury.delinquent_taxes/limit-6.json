@@ -1,0 +1,41 @@
+{
+ "rows": [
+  {
+   "as_of": "2026-02-03",
+   "tax_year": "2023",
+   "taxpayer": "TESTOWNER 82C86A",
+   "unpaid": "3,217.26"
+  },
+  {
+   "as_of": "2026-02-03",
+   "tax_year": "2024",
+   "taxpayer": "TESTOWNER 71B267",
+   "unpaid": "3,829.73"
+  },
+  {
+   "as_of": "2026-02-03",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 71B267",
+   "unpaid": "3,953.84"
+  },
+  {
+   "as_of": "2026-02-03",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER EB0E28",
+   "unpaid": "395.12"
+  },
+  {
+   "as_of": "2026-02-03",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 06DECA",
+   "unpaid": "818.85"
+  },
+  {
+   "as_of": "2026-02-03",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 694C4D",
+   "unpaid": "23.40"
+  }
+ ],
+ "url": "https://www.shrewsburyvt.org/wp-content/uploads/2026/02/2025-Shrewsbury-Annual-Report.pdf"
+}

@@ -1,0 +1,36 @@
+source_id: la.jefferson_davis.parcels
+state: LA
+# Jefferson Davis Parish Assessor's roll table on the Assessor's map host (TotaLand,
+# gis3.totaland.com, which serves the 'Jeff Davis Parish Tax Assessor' map site
+# jdpe.totaland.com): map service 'AEDC/JDPE_Parcels', table 1 'GISSQLUpdates' (24,797 rows on
+# 2026-12-18, one per assessment number): owner, mailing address, physical address, ward,
+# assessed value. A table with no geometry: no parcel point is written (the service's layer 0
+# 'Parcels', 26,157 polygons with ParcelID and owner name only, is not used).
+# HasEntityRedaction is 0 on every row. Legal_Description, Subdivision / Lot / Block and
+# Section / Township / Range are not mapped. SaleDate is the text '1/1/1990 12:00:00 AM' on
+# 17,139 rows (a placeholder) and DeedNumber / Book / Page are filled on 7,430 / 2,509 rows only,
+# with the date as text the adapter does not read, so no deed reference is mapped.
+layer_url: https://gis3.totaland.com/arcgis/rest/services/AEDC/JDPE_Parcels/MapServer/1
+order_by: OBJECTID
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "053"}
+extra_pii: [Legal_Description, Lot, Block, Subdivision]
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: ParcelNumber    # assessment number '100002380'
+  owner1: Owner_Name
+  mail_line1: Owner_Address
+  mail_city_state_zip: Owner_CityStateZipCode   # 'JENNINGS LA 70546-    '
+  situs_line1: {join: [Address_Number, Street_Direction, Street_Name]}   # 15,856 rows
+  situs_city: Physical_Address_City   # empty on sampled rows
+  situs_state: {const: LA}
+  situs_zip: Physical_Address_Zip_Code
+  assessed_value: Assessed_Value
+value_basis: "Assessed_Value = the Assessor's total assessed value (Louisiana assessed value: 10% of fair market value for land and residential improvements, 15% for other improvements; above 0 on 24,793 rows). No market value field. No roll-year field, so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. SalesPrice / Qualified and the deed fields are not mapped."
+terms:
+  url: https://gis3.totaland.com/arcgis/rest/services/AEDC/JDPE_Parcels/MapServer
+  summary: "Public ArcGIS Server map service on gis3.totaland.com, the host of TotaLand Technologies (Youngsville, LA), which serves the Jefferson Davis Parish Tax Assessor's public map site (jdpe.totaland.com, titled 'Jeff Davis Parish Tax Assessor'); no login, token or fee. The service, its layers and the map site carry no copyright, licence, disclaimer or use-constraint text (read 2026-12-18). gis3.totaland.com/robots.txt answers HTTP 404 (RFC 9309: no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

@@ -1,0 +1,35 @@
+source_id: md.dorchester.parcels
+state: MD
+# Dorchester County (MD) Planning and Zoning 'Property Parcels' layer with SDAT account fields
+# (23,193 rows with an owner on 2026-12-23, edited 2026-09-23): owners, owner mailing address,
+# property address, land use. md.statewide.parcels has no owner names.
+layer_url: https://services7.arcgis.com/yqhlYKSnzjiOzQig/arcgis/rest/services/PropParcels/FeatureServer/0
+filter: "ACCTID > '0' AND OWNNAME1 > ' '"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "019"}
+parcel_id_prefix: "10"   # SDAT county code: ACCTID here is '01000012', statewide '1001000012'
+fields:
+  parcel_id: ACCTID
+  owner1: OWNNAME1
+  owner2: OWNNAME2
+  mail_line1: OWNADD1
+  mail_city: OWNCITY
+  mail_state: OWNSTATE
+  mail_zip: OWNERZIP
+  situs_line1: ADDRESS
+  situs_city: CITY
+  situs_state: {const: MD}
+  situs_zip: ZIPCODE
+  land_use_code: LU
+  land_use_desc: DESCLU
+extra_pii: [NAMEKEY]
+value_basis: "No value fields in this layer; md.statewide.parcels carries SDAT's values for the same account."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=e01129a17fae48af872161a1fbd75977
+  summary: "Dorchester County, Maryland ArcGIS Online organization, item 'Property Parcels', public hosted feature service, no login, token or fee. licenseInfo (read 2026-12-23): disclaimer only ('for reference use ONLY ... The County of Dorchester provides the data within these pages for your use AS IS'); no resale, redistribution or mailing-list clause. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

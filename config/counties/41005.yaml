@@ -1,0 +1,41 @@
+source_id: or.clackamas.parcels
+state: OR
+# Clackamas County (OR) taxlots from Metro's Regional Land Information System (RLIS), ArcGIS Online
+# item 'Taxlots (Public)' (b3cabe5845ec47eab61c54e0c631313c, org Oregon Metro, owner
+# OregonMetro.RLIS; item updated 2026-11-05), layer 3, filtered to COUNTY = 'C' (164,008 rows on
+# 2026-12-18, 163,847 distinct PRIMACCNUM): 'County tax assessors tax lots with associated
+# property data, excluding ownership information ... compiled by Metro from existing records
+# created and maintained by the local county assessment and taxation offices', standardized
+# across Clackamas, Multnomah and Washington counties. NO OWNER NAMES OR MAILING ADDRESSES: the
+# public layer drops them, and the RLIS layers with owners are Metro's paid subscription data
+# (not used). Mapped: account, situs, values, property class. 162 rows have no PRIMACCNUM
+# (rights-of-way and water) and are left out by the filter; ALTACCNUM, SALEDATE / SALEPRICE (no recording
+# reference), BLDGSQFT / YEARBUILT (0 on unimproved and many improved rows), OWNERTYPE and
+# PUBLIC_OWN are not mapped.
+layer_url: https://services2.arcgis.com/McQ0OlIABe29rJJy/arcgis/rest/services/Taxlots_(Public)/FeatureServer/3
+filter: "COUNTY = 'C' AND PRIMACCNUM <> ' '"   # rights-of-way and water carry a blank account
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "005"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PRIMACCNUM  # the county's primary tax account; TLID is the map/taxlot id
+  situs_line1: SITEADDR
+  situs_city: SITECITY
+  situs_state: {const: OR}
+  situs_zip: SITEZIP
+  land_use_code: PROP_CODE   # county property class, '101'
+  land_use_desc: LANDUSE     # Metro's standardized land use, 'SFR'
+  land_value: LANDVAL
+  bldg_value: BLDGVAL
+  total_value: TOTALVAL
+  assessed_value: ASSESSVAL
+value_basis: "LANDVAL / BLDGVAL / TOTALVAL = the county Assessor's real market value of land, improvements and total as compiled by Metro (LANDVAL + BLDGVAL = TOTALVAL on sampled rows); ASSESSVAL = Oregon Measure 50 assessed value (below TOTALVAL on sampled rows). Values are 0 on rights-of-way, water and some exempt lots (160,801 of 164,008 rows have TOTALVAL > 0). The layer has no roll-year field, so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. No owner names, so no owner facts; no deed fields."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=b3cabe5845ec47eab61c54e0c631313c
+  summary: "Oregon Metro (the Portland-area regional government) RLIS Discovery, public hosted feature service, no login, token or fee. Item licenseInfo (read 2026-12-18): 'This database and GIS data are made available under the RLIS Open Database End User License Agreement' (rlisdiscovery.oregonmetro.gov/pages/open-database-license): a 'limited, worldwide, royalty-free, non-exclusive, revocable license to: Copy, publish, distribute, and share the Data; Extract, modify, and adapt the Data; and Combine it with other data, or include it in your own product or application', on condition of attribution ('Regional Land Information System data are a product of Metro and made publicly available according to the license agreement found in https://rlisdiscovery.oregonmetro.gov/pages/open-database-license'), no sublicensing and no suggestion of Metro endorsement; it does not cover personal data (this layer has no owner names). No commercial-use or automated-access ban. services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

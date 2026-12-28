@@ -1,0 +1,170 @@
+{
+ "rows": [
+  {
+   "address": "6333 TEST ST",
+   "case_number": "26FC229",
+   "city": "Aurora",
+   "file": "open",
+   "judgment": "28,649.74",
+   "sale_date": "2027-01-07",
+   "sheriff_number": "26SCH216",
+   "sold_for": "",
+   "street": "TESTOWNER 0AAD48"
+  },
+  {
+   "address": "4343 TEST ST",
+   "case_number": "25FC573",
+   "city": "Aurora",
+   "file": "open",
+   "judgment": "62,975.75",
+   "sale_date": "2027-01-07",
+   "sheriff_number": "26SCH195",
+   "sold_for": "",
+   "street": "TESTOWNER AA9A9E"
+  },
+  {
+   "address": "420 TEST ST",
+   "case_number": "26FC198",
+   "city": "South Elgin",
+   "file": "open",
+   "judgment": "73,898.05",
+   "sale_date": "2027-01-07",
+   "sheriff_number": "26SCH227",
+   "sold_for": "",
+   "street": "TESTOWNER 6FAAF5"
+  },
+  {
+   "address": "4995 TEST ST",
+   "case_number": "26FC037",
+   "city": "Sugar Grove",
+   "file": "open",
+   "judgment": "123,817.60",
+   "sale_date": "2027-01-07",
+   "sheriff_number": "26SCH218",
+   "sold_for": "",
+   "street": "TESTOWNER A46C92"
+  },
+  {
+   "address": "5867 TEST ST",
+   "case_number": "25FC125",
+   "city": "Carpentersville",
+   "file": "open",
+   "judgment": "131,688.10",
+   "sale_date": "2027-01-07",
+   "sheriff_number": "26SCH205",
+   "sold_for": "",
+   "street": "TESTOWNER 48BD51"
+  },
+  {
+   "address": "7152 TEST ST",
+   "case_number": "25FC645",
+   "city": "Aurora",
+   "file": "open",
+   "judgment": "150,222.31",
+   "sale_date": "2027-01-07",
+   "sheriff_number": "26SCH191",
+   "sold_for": "",
+   "street": "TESTOWNER 678F30"
+  },
+  {
+   "address": "6984 TEST ST",
+   "case_number": "25FC388",
+   "city": "North Aurora",
+   "file": "open",
+   "judgment": "165,822.84",
+   "sale_date": "2027-01-07",
+   "sheriff_number": "26SCH194",
+   "sold_for": "",
+   "street": "TESTOWNER 973BB7"
+  },
+  {
+   "address": "3149 TEST ST",
+   "case_number": "25FC679",
+   "city": "Elgin",
+   "file": "open",
+   "judgment": "182,957.04",
+   "sale_date": "2027-01-07",
+   "sheriff_number": "26SCH217",
+   "sold_for": "",
+   "street": "TESTOWNER A39A61"
+  },
+  {
+   "address": "567 TEST ST",
+   "case_number": "18CH710",
+   "city": "Montgomery",
+   "file": "open",
+   "judgment": "207,942.00",
+   "sale_date": "2027-01-07",
+   "sheriff_number": "26SCH231",
+   "sold_for": "",
+   "street": "TESTOWNER 357931"
+  },
+  {
+   "address": "3126 TEST ST",
+   "case_number": "24FC433",
+   "city": "Hampshire",
+   "file": "open",
+   "judgment": "215,047.64",
+   "sale_date": "2027-01-07",
+   "sheriff_number": "26SCH215",
+   "sold_for": "",
+   "street": "TESTOWNER 2909E0"
+  },
+  {
+   "address": "5203 TEST ST",
+   "case_number": "26FC096",
+   "city": "St Charles",
+   "file": "open",
+   "judgment": "225,959.25",
+   "sale_date": "2027-01-07",
+   "sheriff_number": "26SCH239",
+   "sold_for": "",
+   "street": "TESTOWNER AD4414"
+  },
+  {
+   "address": "6644 TEST ST",
+   "case_number": "26FC191",
+   "city": "Aurora",
+   "file": "open",
+   "judgment": "228,968.39",
+   "sale_date": "2027-01-07",
+   "sheriff_number": "26SCH219",
+   "sold_for": "",
+   "street": "TESTOWNER 24537C"
+  },
+  {
+   "address": "4279 TEST ST",
+   "case_number": "25FC479",
+   "city": "Aurora",
+   "file": "open",
+   "judgment": "235,590.93",
+   "sale_date": "2027-01-07",
+   "sheriff_number": "26SCH229",
+   "sold_for": "",
+   "street": "TESTOWNER 3D0999"
+  },
+  {
+   "address": "7513 TEST ST",
+   "case_number": "26FC095",
+   "city": "Aurora",
+   "file": "open",
+   "judgment": "240,419.72",
+   "sale_date": "2027-01-07",
+   "sheriff_number": "26SCH169",
+   "sold_for": "",
+   "street": "TESTOWNER A7669D"
+  },
+  {
+   "address": "3061 TEST ST",
+   "case_number": "25FC427",
+   "city": "Aurora",
+   "file": "open",
+   "judgment": "295,844.95",
+   "sale_date": "2027-01-07",
+   "sheriff_number": "26SCH203",
+   "sold_for": "",
+   "street": "TESTOWNER CEACEC"
+  }
+ ],
+ "url": "https://applications.kanecountyil.gov/foreclosures/foreclosures.pdf"
+}

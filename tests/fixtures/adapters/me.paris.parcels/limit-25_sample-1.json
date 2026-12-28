@@ -1,0 +1,508 @@
+{
+ "attributes": [
+  {
+   "Address_1": "403 TEST ST",
+   "Address_2": "7613 TEST ST",
+   "Building_Value": 1200,
+   "City": "SUN VALLEY",
+   "Land_Value": 50200,
+   "Location": "TESTOWNER 13C0CC",
+   "Map_Bk_Lot": "R-03-45",
+   "OBJECTID": 1,
+   "Owner": "TESTOWNER F54AF8",
+   "State": "NV",
+   "Total_Value": 51400,
+   "Zip": 89433
+  },
+  {
+   "Address_1": "4802 TEST ST",
+   "Address_2": null,
+   "Building_Value": 11500,
+   "City": "SOUTH PARIS",
+   "Land_Value": 46100,
+   "Location": "TESTOWNER 1D0979",
+   "Map_Bk_Lot": "U-17-12",
+   "OBJECTID": 2,
+   "Owner": "TESTOWNER F354A1",
+   "State": "ME",
+   "Total_Value": 57600,
+   "Zip": 4281
+  },
+  {
+   "Address_1": "233 TEST ST",
+   "Address_2": null,
+   "Building_Value": 41300,
+   "City": "SOUTH PARIS",
+   "Land_Value": 39900,
+   "Location": "TESTOWNER 2845E0",
+   "Map_Bk_Lot": "R-03-41",
+   "OBJECTID": 3,
+   "Owner": "TESTOWNER 64C0C8",
+   "State": "ME",
+   "Total_Value": 81200,
+   "Zip": 4281
+  },
+  {
+   "Address_1": "4023 TEST ST",
+   "Address_2": "3772 TEST ST",
+   "Building_Value": 152700,
+   "City": "GRAY",
+   "Land_Value": 48800,
+   "Location": "TESTOWNER F6BD38",
+   "Map_Bk_Lot": "U-17-19",
+   "OBJECTID": 4,
+   "Owner": "TESTOWNER F7B054",
+   "State": "ME",
+   "Total_Value": 201500,
+   "Zip": 4039
+  },
+  {
+   "Address_1": "2077 TEST ST",
+   "Address_2": null,
+   "Building_Value": 119700,
+   "City": "AUBURN",
+   "Land_Value": 41500,
+   "Location": "TESTOWNER 36EA8E",
+   "Map_Bk_Lot": "U-14-14",
+   "OBJECTID": 5,
+   "Owner": "TESTOWNER 14D8B1 LLC",
+   "State": "ME",
+   "Total_Value": 161200,
+   "Zip": 4210
+  },
+  {
+   "Address_1": "6407 TEST ST",
+   "Address_2": null,
+   "Building_Value": 0,
+   "City": "CARLISLE",
+   "Land_Value": 24900,
+   "Location": "TESTOWNER 3B1FAD",
+   "Map_Bk_Lot": "R-02-52.1",
+   "OBJECTID": 6,
+   "Owner": "TESTOWNER 5F629C",
+   "State": "PA",
+   "Total_Value": 24900,
+   "Zip": 17013
+  },
+  {
+   "Address_1": "4963 TEST ST",
+   "Address_2": null,
+   "Building_Value": 235200,
+   "City": "SOUTH PARIS",
+   "Land_Value": 54500,
+   "Location": "TESTOWNER 9C8761",
+   "Map_Bk_Lot": "R-03-48.8",
+   "OBJECTID": 7,
+   "Owner": "TESTOWNER 5EE9C0",
+   "State": "ME",
+   "Total_Value": 289700,
+   "Zip": 4281
+  },
+  {
+   "Address_1": "5985 TEST ST",
+   "Address_2": null,
+   "Building_Value": 73000,
+   "City": "SOUTH PARIS",
+   "Land_Value": 48100,
+   "Location": "TESTOWNER 799A1F",
+   "Map_Bk_Lot": "R-03-44",
+   "OBJECTID": 8,
+   "Owner": "TESTOWNER D1C78A",
+   "State": "ME",
+   "Total_Value": 121100,
+   "Zip": 4281
+  },
+  {
+   "Address_1": "7158 TEST ST",
+   "Address_2": null,
+   "Building_Value": 147900,
+   "City": "SOUTH PARIS",
+   "Land_Value": 48500,
+   "Location": "TESTOWNER E30BDD",
+   "Map_Bk_Lot": "U-17-21",
+   "OBJECTID": 9,
+   "Owner": "TESTOWNER D1078C",
+   "State": "ME",
+   "Total_Value": 196400,
+   "Zip": 4281
+  },
+  {
+   "Address_1": "124 TEST ST",
+   "Address_2": null,
+   "Building_Value": 180400,
+   "City": "SOUTH PARIS",
+   "Land_Value": 72800,
+   "Location": "TESTOWNER F4D928",
+   "Map_Bk_Lot": "R-08-38.2",
+   "OBJECTID": 10,
+   "Owner": "TESTOWNER DD16B6",
+   "State": "ME",
+   "Total_Value": 253200,
+   "Zip": 4281
+  },
+  {
+   "Address_1": "1788 TEST ST",
+   "Address_2": null,
+   "Building_Value": 32300,
+   "City": "POLAND",
+   "Land_Value": 61200,
+   "Location": "TESTOWNER B6CC96",
+   "Map_Bk_Lot": "R-16-01",
+   "OBJECTID": 11,
+   "Owner": "TESTOWNER 2B8DDA LLC",
+   "State": "ME",
+   "Total_Value": 93500,
+   "Zip": 4274
+  },
+  {
+   "Address_1": "4767 TEST ST",
+   "Address_2": null,
+   "Building_Value": 0,
+   "City": "NORWAY",
+   "Land_Value": 16100,
+   "Location": "TESTOWNER 83F56F",
+   "Map_Bk_Lot": "U-01-14",
+   "OBJECTID": 12,
+   "Owner": "TESTOWNER 2167D3",
+   "State": "ME",
+   "Total_Value": 16100,
+   "Zip": 4268
+  },
+  {
+   "Address_1": "5373 TEST ST",
+   "Address_2": null,
+   "Building_Value": 175900,
+   "City": "SOUTH PARIS",
+   "Land_Value": 47800,
+   "Location": "TESTOWNER E4D69F",
+   "Map_Bk_Lot": "U-01-22",
+   "OBJECTID": 13,
+   "Owner": "TESTOWNER D78FAC",
+   "State": "ME",
+   "Total_Value": 223700,
+   "Zip": 4281
+  },
+  {
+   "Address_1": "3115 TEST ST",
+   "Address_2": null,
+   "Building_Value": 109000,
+   "City": "SOUTH PARIS",
+   "Land_Value": 40400,
+   "Location": "TESTOWNER 6E123B",
+   "Map_Bk_Lot": "U-01-91",
+   "OBJECTID": 14,
+   "Owner": "TESTOWNER 6F84C1",
+   "State": "ME",
+   "Total_Value": 149400,
+   "Zip": 4281
+  },
+  {
+   "Address_1": "8827 TEST ST",
+   "Address_2": null,
+   "Building_Value": 231000,
+   "City": "SOUTH PARIS",
+   "Land_Value": 170200,
+   "Location": "TESTOWNER 2FD427",
+   "Map_Bk_Lot": "U-04-14",
+   "OBJECTID": 15,
+   "Owner": "TESTOWNER A261DA CO",
+   "State": "ME",
+   "Total_Value": 401200,
+   "Zip": 4281
+  },
+  {
+   "Address_1": "2971 TEST ST",
+   "Address_2": null,
+   "Building_Value": 125200,
+   "City": "SOUTH PARIS",
+   "Land_Value": 38900,
+   "Location": "TESTOWNER C49407",
+   "Map_Bk_Lot": "U-08-37",
+   "OBJECTID": 16,
+   "Owner": "TESTOWNER 1858AD",
+   "State": "ME",
+   "Total_Value": 164100,
+   "Zip": 4281
+  },
+  {
+   "Address_1": "3669 TEST ST",
+   "Address_2": null,
+   "Building_Value": 86200,
+   "City": "SOUTH PARIS",
+   "Land_Value": 30300,
+   "Location": "TESTOWNER 6F91EF",
+   "Map_Bk_Lot": "U-08-33",
+   "OBJECTID": 17,
+   "Owner": "TESTOWNER 7A108D",
+   "State": "ME",
+   "Total_Value": 116500,
+   "Zip": 4281
+  },
+  {
+   "Address_1": "8399 TEST ST",
+   "Address_2": null,
+   "Building_Value": 0,
+   "City": "SOUTH PARIS",
+   "Land_Value": 75100,
+   "Location": "TESTOWNER 3751AA",
+   "Map_Bk_Lot": "R-14-32.1",
+   "OBJECTID": 18,
+   "Owner": "TESTOWNER A53938",
+   "State": "ME",
+   "Total_Value": 75100,
+   "Zip": 4281
+  },
+  {
+   "Address_1": "8983 TEST ST",
+   "Address_2": null,
+   "Building_Value": 213700,
+   "City": "ACTON",
+   "Land_Value": 170200,
+   "Location": "TESTOWNER 6DD3C8",
+   "Map_Bk_Lot": "U-01-39",
+   "OBJECTID": 19,
+   "Owner": "TESTOWNER 6DF0BA LLC",
+   "State": "MA",
+   "Total_Value": 383900,
+   "Zip": 1720
+  },
+  {
+   "Address_1": "4029 TEST ST",
+   "Address_2": "1923 TEST ST",
+   "Building_Value": 23000,
+   "City": "SOUTH PARIS",
+   "Land_Value": 47300,
+   "Location": "TESTOWNER 4A08EA",
+   "Map_Bk_Lot": "R-10-38",
+   "OBJECTID": 20,
+   "Owner": "TESTOWNER 649591",
+   "State": "ME",
+   "Total_Value": 70300,
+   "Zip": 4281
+  },
+  {
+   "Address_1": "3272 TEST ST",
+   "Address_2": null,
+   "Building_Value": 75700,
+   "City": "SOUTH PARIS",
+   "Land_Value": 46800,
+   "Location": "TESTOWNER CF8AB7",
+   "Map_Bk_Lot": "R-10-17",
+   "OBJECTID": 21,
+   "Owner": "TESTOWNER 0EFE56",
+   "State": "ME",
+   "Total_Value": 122500,
+   "Zip": 4281
+  },
+  {
+   "Address_1": "704 TEST ST",
+   "Address_2": null,
+   "Building_Value": 244800,
+   "City": "SOUTH PARIS",
+   "Land_Value": 62900,
+   "Location": "TESTOWNER 3A7543",
+   "Map_Bk_Lot": "R-16-06",
+   "OBJECTID": 22,
+   "Owner": "TESTOWNER C1F549",
+   "State": "ME",
+   "Total_Value": 307700,
+   "Zip": 4281
+  },
+  {
+   "Address_1": "3468 TEST ST",
+   "Address_2": null,
+   "Building_Value": 287800,
+   "City": "SOUTH PARIS",
+   "Land_Value": 49800,
+   "Location": "TESTOWNER 00F03F",
+   "Map_Bk_Lot": "R-04-72.7",
+   "OBJECTID": 23,
+   "Owner": "TESTOWNER DE3320",
+   "State": "ME",
+   "Total_Value": 337600,
+   "Zip": 4281
+  },
+  {
+   "Address_1": "1554 TEST ST",
+   "Address_2": null,
+   "Building_Value": 79400,
+   "City": "SOUTH PARIS",
+   "Land_Value": 57800,
+   "Location": "TESTOWNER 134E71",
+   "Map_Bk_Lot": "R-16-04.1",
+   "OBJECTID": 24,
+   "Owner": "TESTOWNER 5641D6",
+   "State": "ME",
+   "Total_Value": 137200,
+   "Zip": 4281
+  },
+  {
+   "Address_1": "2363 TEST ST",
+   "Address_2": null,
+   "Building_Value": 0,
+   "City": "CUMBERLAND",
+   "Land_Value": 106000,
+   "Location": "TESTOWNER C7D142",
+   "Map_Bk_Lot": "U-04-11",
+   "OBJECTID": 25,
+   "Owner": "TESTOWNER 7AF893",
+   "State": "ME",
+   "Total_Value": 106000,
+   "Zip": 4021
+  }
+ ],
+ "layer": "https://services1.arcgis.com/h8T4EAVpjO8at2AQ/arcgis/rest/services/TaxParcels2026/FeatureServer/2",
+ "shapes": [
+  {
+   "centroid": [
+    -70.5227441,
+    44.2415271
+   ]
+  },
+  {
+   "centroid": [
+    -70.5072697,
+    44.241691
+   ]
+  },
+  {
+   "centroid": [
+    -70.5231596,
+    44.2410784
+   ]
+  },
+  {
+   "centroid": [
+    -70.5062905,
+    44.2416593
+   ]
+  },
+  {
+   "centroid": [
+    -70.5115601,
+    44.2318709
+   ]
+  },
+  {
+   "centroid": [
+    -70.5051349,
+    44.2071482
+   ]
+  },
+  {
+   "centroid": [
+    -70.5103093,
+    44.2428265
+   ]
+  },
+  {
+   "centroid": [
+    -70.5223865,
+    44.2409824
+   ]
+  },
+  {
+   "centroid": [
+    -70.5064966,
+    44.240692
+   ]
+  },
+  {
+   "centroid": [
+    -70.4821559,
+    44.2397072
+   ]
+  },
+  {
+   "centroid": [
+    -70.4906449,
+    44.2883385
+   ]
+  },
+  {
+   "centroid": [
+    -70.5268175,
+    44.2151677
+   ]
+  },
+  {
+   "centroid": [
+    -70.5275386,
+    44.2149125
+   ]
+  },
+  {
+   "centroid": [
+    -70.5235389,
+    44.2167908
+   ]
+  },
+  {
+   "centroid": [
+    -70.5184587,
+    44.2151499
+   ]
+  },
+  {
+   "centroid": [
+    -70.5166442,
+    44.226163
+   ]
+  },
+  {
+   "centroid": [
+    -70.5164767,
+    44.2247347
+   ]
+  },
+  {
+   "centroid": [
+    -70.4527609,
+    44.275551
+   ]
+  },
+  {
+   "centroid": [
+    -70.5202253,
+    44.2152529
+   ]
+  },
+  {
+   "centroid": [
+    -70.5215251,
+    44.2852602
+   ]
+  },
+  {
+   "centroid": [
+    -70.5144952,
+    44.2778112
+   ]
+  },
+  {
+   "centroid": [
+    -70.4854975,
+    44.2900707
+   ]
+  },
+  {
+   "centroid": [
+    -70.5313274,
+    44.2495896
+   ]
+  },
+  {
+   "centroid": [
+    -70.4907872,
+    44.2888843
+   ]
+  },
+  {
+   "centroid": [
+    -70.518049,
+    44.2153901
+   ]
+  }
+ ],
+ "where": "(Map_Bk_Lot IS NOT NULL AND Owner > ' ') AND (1=1)"
+}

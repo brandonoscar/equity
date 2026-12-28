@@ -1,0 +1,58 @@
+source_id: ma.weymouth.tax_titles
+state: MA
+county_fips: "25021"   # Norfolk County (Weymouth)
+# Town of Weymouth Collector, 'Tax Title Lien Properties List' ('Real Estate Tax Title 1964 -
+# 2023'), as of April 27, 2026. "Each parcel on this list owing property taxes has had a lien
+# recorded at the Norfolk County Registry of Deeds." 322 titles for the
+# tax years 1964-2023, $17,137,332.74 due, equal to the total the list prints. Each line has the
+# year and number of the title, the owner (cut by the report), the parcel, the location, the
+# amount taken, the daily interest and the total due. The page says "The amount listed is the
+# unpaid principal balance only" and that interest is owed on top, but the list itself carries
+# a daily interest and a total due above the title amount: the printed total due is loaded. A
+# title is redeemable until the Land Court forecloses (G.L. c. 60, s. 65). The parcel number
+# runs together the parts of the MassGIS PROP_ID (10122096 for 10_122_96_0), which is not the
+# key of ma.statewide.parcels, so rows match by name and address. The town plans to auction the
+# titles; the auction list goes on the same page.
+# Debt kind: tax_lien.
+api: pdf
+url: https://www.weymouth.ma.us/DocumentCenter/View/13624
+link_from:
+  page: https://www.weymouth.ma.us/1851/Notice-of-Delinquent-Real-Estate-Taxes
+  pattern: '/DocumentCenter/View/[0-9]+$'   # the page's one link without a file name
+min_interval_s: 20.0   # robots.txt's longest crawl delay
+header: (every line)
+pdf_blocks:
+  start: '^(?:19|20)[0-9]{2}[0-9]{7,8}'
+  drop: '^(?!(?:19|20)[0-9]{2}[0-9]{7,8})'   # every other line is a page heading or the total
+  run_sep: ' | '
+  fields:
+    title_year: '^([0-9]{4}) \|'
+    title_number: '^[0-9]{4} \| ([0-9]+)'
+    owner: '^[0-9]{4} \| [0-9]+ \| (.+?) *\| [0-9]{5,}[0-9A-Z]* *\| '
+    parcel_number: '^[0-9]{4} \| [0-9]+ \| .+?\| ([0-9]{5,}[0-9A-Z]*) *\| '
+    location: '^[0-9]{4} \| [0-9]+ \| .+?\| [0-9]{5,}[0-9A-Z]* *\| (.*?) *\| *\$'
+    title_amount: '\$[ |]*([0-9,]*\.[0-9]{2}) *\| *\$[^$]*\$[^$]*$'
+    per_diem: '\$[ |]*([0-9,]*\.[0-9]{2}) *\| *\$[^$]*$'
+    total_due: '\$[ |]*([0-9,]*\.[0-9]{2})\s*$'
+  doc_fields:
+    as_of: 'As of ([0-9]{1,2}/[0-9]{1,2}/[0-9]{2,4})'
+  require: [title_year, title_number, owner, total_due]
+us_short_dates: [as_of]
+date_field: as_of
+uid: [title_number, parcel_number]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Town of Weymouth tax title
+amount: total_due
+parties:
+  - role: debtor
+    name: owner
+    split: " & "
+    address: {line1: location, city_const: WEYMOUTH, state_const: MA}   # the parcel
+  - {role: creditor, const: Town of Weymouth, person_names: false}
+extra_pii: [owner, location]
+terms:
+  url: https://www.weymouth.ma.us/1851/Notice-of-Delinquent-Real-Estate-Taxes
+  summary: "Town of Weymouth MA tax title list, a free PDF on the Collector's page; no login, CAPTCHA or fee; no reuse restriction stated on the page. robots.txt does not bar the list and asks crawlers to wait between requests, which is kept."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

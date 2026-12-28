@@ -1,0 +1,49 @@
+source_id: nj.vineland.municipal_tax_liens
+state: NJ
+county_fips: "34011"   # Cumberland County (City of Vineland)
+# City of Vineland's tax sale certificates and overdue property tax, from the town's public tax page
+# (Edmunds WIPP), read account by account (20,964 accounts on 2026-12-23). Only debts are kept,
+# never the roll of owners:
+#   certificate: one row per tax sale certificate open on the lot, dated by its sale. amount is
+#     the sale amount plus the charges added since, as the page shows them. Interest and penalty
+#     are not in it (the page says to ask the tax office for the redemption amount). The holder is
+#     the creditor.
+#   tax: one row per account and tax year with quarters unpaid over 10 days past due, $10 or more
+#     in all. amount is their balance, interest what the page adds to it today.
+# Both are liens on the land ahead of other liens (N.J.S.A. 54:5-6, 54:5-9); not judgments.
+# pin is the PAMS_PIN of nj.statewide.parcels. starts: the first block of each run of about 400
+# accounts; a new block falls into the run it sorts in.
+api: nj_wipp
+url: https://wipp.edmundsassoc.com/Wipp
+town: "0614"
+collector: City of Vineland Tax Collector
+starts: ["0", "132.14", "304", "701", "909", "1301", "1602", "1706", "1907", "2007", "2202",
+         "2226", "2303", "2333", "2411", "2503", "2801", "3009", "3106", "3203", "3501",
+         "3603", "3813", "4006", "4116", "4212", "4401", "4408", "4601", "4706", "4810",
+         "4912", "5008", "5113", "5205", "5224", "5304", "5602", "5806", "6102", "6302",
+         "6406", "6507", "6901", "6910.03", "7104", "7202", "7501", "7705"]
+select: [ref, kind, town, account, pin, block, lot, qualifier, owner, mail_line_1, mail_line_2,
+         mail_city, mail_state, mail_zip, location, class, bankruptcy, in_tax_sale, tax_year, date,
+         amount, interest, certificate, sale_date, sale_amount, later_charges, charge_types,
+         years_in_sale, creditor, label]
+date_field: date
+uid: ref
+number: ref
+doc_type: TAX_LIEN_STATE
+doc_type_raw: {field: label}
+amount: amount
+tax_sale_events:
+  - {stage: certificate_sale, date: sale_date, amount: sale_amount, certificate: certificate}
+parties:
+  - role: debtor
+    name: owner
+    address: {line1: mail_line_1, city: mail_city, state: mail_state, zip: mail_zip}
+  - {role: creditor, name: creditor}
+parcel: {kind: pin, field: pin, county_fips: "34011"}
+extra_pii: [mail_line_1, mail_line_2, location]
+terms:
+  url: https://wipp.edmundsassoc.com/Wipp/?wippid=0614
+  summary: "City of Vineland NJ's public tax page on Edmunds WIPP (account search, no login or CAPTCHA for it; login is only for saved payments). wipp.edmundsassoc.com has no robots.txt (404); no terms of use shown on the page."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

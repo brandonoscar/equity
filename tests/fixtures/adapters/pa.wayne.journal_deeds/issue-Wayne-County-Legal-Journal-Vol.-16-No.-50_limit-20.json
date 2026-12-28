@@ -1,0 +1,421 @@
+{
+ "issues": [
+  {
+   "entries": [
+    {
+     "amount": "330400.00",
+     "information": "",
+     "into": [
+      "TESTOWNER 86B174"
+     ],
+     "kind": "MORTGAGE",
+     "odd_parcels": [],
+     "out": [
+      "TESTOWNER 5F6DCB LLC"
+     ],
+     "page": 15,
+     "parcels": [
+      "11-0-0003-0034"
+     ],
+     "places": [
+      "HONESDALE BOROUGH"
+     ]
+    },
+    {
+     "amount": "250000.00",
+     "information": "",
+     "into": [
+      "TESTOWNER 655213"
+     ],
+     "kind": "MORTGAGE",
+     "odd_parcels": [],
+     "out": [
+      "TESTOWNER 0E8DC3",
+      "TESTOWNER 98E729"
+     ],
+     "page": 15,
+     "parcels": [
+      "07-0-0205-0026-0003"
+     ],
+     "places": [
+      "DAMASCUS TOWNSHIP"
+     ]
+    },
+    {
+     "amount": "100000.00",
+     "information": "",
+     "into": [
+      "TESTOWNER 655213"
+     ],
+     "kind": "MORTGAGE",
+     "odd_parcels": [],
+     "out": [
+      "TESTOWNER 79357D",
+      "TESTOWNER 1DE965"
+     ],
+     "page": 15,
+     "parcels": [
+      "01-0-0255-0028-0002"
+     ],
+     "places": [
+      "BERLIN TOWNSHIP"
+     ]
+    },
+    {
+     "amount": "197374.00",
+     "information": "",
+     "into": [
+      "TESTOWNER A301A9",
+      "TESTOWNER 0E3958"
+     ],
+     "kind": "MORTGAGE",
+     "odd_parcels": [],
+     "out": [
+      "TESTOWNER E4374C",
+      "TESTOWNER A3E0D5"
+     ],
+     "page": 15,
+     "parcels": [
+      "18-0-0004-0011"
+     ],
+     "places": [
+      "PALMYRA TOWNSHIP"
+     ]
+    },
+    {
+     "amount": "325000.00",
+     "information": "",
+     "into": [
+      "TESTOWNER 99CDD8"
+     ],
+     "kind": "MORTGAGE",
+     "odd_parcels": [],
+     "out": [
+      "TESTOWNER 0A258B",
+      "TESTOWNER 649977"
+     ],
+     "page": 15,
+     "parcels": [
+      "28-0-0003-0093"
+     ],
+     "places": [
+      "WAYMART BOROUGH"
+     ]
+    },
+    {
+     "amount": "97300.00",
+     "information": "",
+     "into": [
+      "TESTOWNER 655213"
+     ],
+     "kind": "MORTGAGE",
+     "odd_parcels": [],
+     "out": [
+      "TESTOWNER E99B31"
+     ],
+     "page": 15,
+     "parcels": [
+      "07-0-0215-0040-0001"
+     ],
+     "places": [
+      "DAMASCUS TOWNSHIP"
+     ]
+    },
+    {
+     "amount": "525000.00",
+     "information": "",
+     "into": [
+      "TESTOWNER 655213"
+     ],
+     "kind": "MORTGAGE",
+     "odd_parcels": [],
+     "out": [
+      "TESTOWNER F0AD5F LLC"
+     ],
+     "page": 15,
+     "parcels": [
+      "11-0-0007-0004"
+     ],
+     "places": [
+      "HONESDALE BOROUGH"
+     ]
+    },
+    {
+     "amount": "700000.00",
+     "information": "",
+     "into": [
+      "TESTOWNER D944A1 INC",
+      "TESTOWNER 0E3958"
+     ],
+     "kind": "MORTGAGE",
+     "odd_parcels": [],
+     "out": [
+      "TESTOWNER F24FC3",
+      "TESTOWNER 45C985"
+     ],
+     "page": 15,
+     "parcels": [
+      "19-0-0001-0021"
+     ],
+     "places": [
+      "PAUPACK TOWNSHIP"
+     ]
+    },
+    {
+     "amount": "56000.00",
+     "information": "",
+     "into": [
+      "TESTOWNER 655213"
+     ],
+     "kind": "MORTGAGE",
+     "odd_parcels": [],
+     "out": [
+      "TESTOWNER 579462",
+      "TESTOWNER 826F57"
+     ],
+     "page": 16,
+     "parcels": [
+      "22-0-0010-0063"
+     ],
+     "places": [
+      "SALEM TOWNSHIP"
+     ]
+    },
+    {
+     "amount": "339000.00",
+     "information": "",
+     "into": [
+      "TESTOWNER DA97A5 CORP",
+      "TESTOWNER 0E3958"
+     ],
+     "kind": "MORTGAGE",
+     "odd_parcels": [],
+     "out": [
+      "TESTOWNER BCF61A LLC"
+     ],
+     "page": 16,
+     "parcels": [
+      "12-0-0028-0026"
+     ],
+     "places": [
+      "LAKE TOWNSHIP"
+     ]
+    },
+    {
+     "amount": "680000.00",
+     "information": "LOT 6",
+     "into": [
+      "TESTOWNER D34773",
+      "TESTOWNER 402965"
+     ],
+     "kind": "DEED",
+     "odd_parcels": [],
+     "out": [
+      "TESTOWNER 576FE2"
+     ],
+     "page": 21,
+     "parcels": [
+      "04-0-0005-0006"
+     ],
+     "places": [
+      "CANAAN TOWNSHIP"
+     ]
+    },
+    {
+     "amount": "57500.00",
+     "information": "",
+     "into": [
+      "TESTOWNER C2288F"
+     ],
+     "kind": "DEED",
+     "odd_parcels": [],
+     "out": [
+      "TESTOWNER 3AEC74"
+     ],
+     "page": 21,
+     "parcels": [
+      "05-0-0001-0072"
+     ],
+     "places": [
+      "CHERRY RIDGE TOWNSHIP"
+     ]
+    },
+    {
+     "amount": "285000.00",
+     "information": "LOT 3",
+     "into": [
+      "TESTOWNER F1168E"
+     ],
+     "kind": "DEED",
+     "odd_parcels": [],
+     "out": [
+      "TESTOWNER 962C76"
+     ],
+     "page": 21,
+     "parcels": [
+      "07-0-0186-0040"
+     ],
+     "places": [
+      "DAMASCUS TOWNSHIP"
+     ]
+    },
+    {
+     "amount": "1.00",
+     "information": "",
+     "into": [
+      "TESTOWNER 75110F",
+      "TESTOWNER 59E6D6",
+      "TESTOWNER C506D5",
+      "TESTOWNER 274A30"
+     ],
+     "kind": "DEED",
+     "odd_parcels": [],
+     "out": [
+      "TESTOWNER 9D786B",
+      "TESTOWNER E6A33C"
+     ],
+     "page": 21,
+     "parcels": [
+      "24-0-0281-0100",
+      "24-0-0281-0101",
+      "24-0-0281-0102"
+     ],
+     "places": [
+      "SOUTH CANAAN TOWNSHIP"
+     ]
+    },
+    {
+     "amount": "76000.00",
+     "information": "",
+     "into": [
+      "TESTOWNER 165C97"
+     ],
+     "kind": "DEED",
+     "odd_parcels": [],
+     "out": [
+      "TESTOWNER 1BDEF7",
+      "TESTOWNER 7B3D1A"
+     ],
+     "page": 21,
+     "parcels": [
+      "25-0-0001-0008",
+      "25-0-0001-0009"
+     ],
+     "places": [
+      "STARRUCCA BOROUGH"
+     ]
+    },
+    {
+     "amount": "1.00",
+     "information": "",
+     "into": [
+      "TESTOWNER 410D01",
+      "TESTOWNER 92C0D7",
+      "TESTOWNER 47AE8B",
+      "TESTOWNER E32B63"
+     ],
+     "kind": "DEED",
+     "odd_parcels": [],
+     "out": [
+      "TESTOWNER 0E2F5A",
+      "TESTOWNER 522548"
+     ],
+     "page": 21,
+     "parcels": [
+      "19-0-0054-0521",
+      "19-0-0054-0523",
+      "19-0-0054-0525"
+     ],
+     "places": [
+      "PAUPACK TOWNSHIP"
+     ]
+    },
+    {
+     "amount": "4500.00",
+     "information": "",
+     "into": [
+      "TESTOWNER 857DFA"
+     ],
+     "kind": "DEED",
+     "odd_parcels": [],
+     "out": [
+      "TESTOWNER 3657A8"
+     ],
+     "page": 21,
+     "parcels": [
+      "26-0-0005-0079"
+     ],
+     "places": [
+      "STERLING TOWNSHIP"
+     ]
+    },
+    {
+     "amount": "17000.00",
+     "information": "LOT 280",
+     "into": [
+      "TESTOWNER 8B2E22",
+      "TESTOWNER 4E065C"
+     ],
+     "kind": "DEED",
+     "odd_parcels": [],
+     "out": [
+      "TESTOWNER B3A9FA"
+     ],
+     "page": 21,
+     "parcels": [
+      "22-0-0029-0094"
+     ],
+     "places": [
+      "SALEM TOWNSHIP"
+     ]
+    },
+    {
+     "amount": "1.00",
+     "information": "LOT 113",
+     "into": [
+      "TESTOWNER 494197"
+     ],
+     "kind": "DEED",
+     "odd_parcels": [],
+     "out": [
+      "TESTOWNER 3194C5"
+     ],
+     "page": 21,
+     "parcels": [
+      "14-0-0041-0113"
+     ],
+     "places": [
+      "LEHIGH TOWNSHIP"
+     ]
+    },
+    {
+     "amount": "527500.00",
+     "information": "LOT 1E17",
+     "into": [
+      "TESTOWNER EB272A",
+      "TESTOWNER 9E1938"
+     ],
+     "kind": "DEED",
+     "odd_parcels": [],
+     "out": [
+      "TESTOWNER 4F89A0"
+     ],
+     "page": 21,
+     "parcels": [
+      "19-0-0040-0018"
+     ],
+     "places": [
+      "PAUPACK TOWNSHIP"
+     ]
+    }
+   ],
+   "issue": "Wayne-County-Legal-Journal-Vol.-16-No.-50",
+   "misprinted": false,
+   "recorded": [
+    "2026-11-23",
+    "2026-11-27"
+   ],
+   "unread": 0
+  }
+ ]
+}

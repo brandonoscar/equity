@@ -1,0 +1,32 @@
+source_id: nd.eddy.tax_foreclosure
+state: ND
+min_interval_s: 2.0
+county_fips: "38027"
+# Eddy County, ND Auditor, "Notice of Foreclosure of Tax Lien" (NDCC ch. 57-28), given July 14,
+# 2026: the 41 parcels with a delinquent 2023 tax lien that the county would foreclose on October
+# 1, 2026 unless paid: legal description, owner of the record title and the amount that must be
+# paid to satisfy the lien. No parcel number or street address is printed, so no parcel is
+# linked. The notice does not say afterwards which parcels were paid. The date is the day the
+# notice was given. Debt kind tax_delinquency.
+api: html
+url: https://eddycountynd.org/county-news/notice-of-foreclosure-of-tax-lien/
+html_text_rows:
+  names: [legal, owner, amount]
+  row: '^\s*(\S.*?)[ \xa0]{3,}(\S.*?)[ \xa0]{3,}\$?([\d,]*\d\.\d\d)\s*$'
+  more: '^(?:\s*Section\b|[ \xa0]{6,}\S)'   # the description's second line
+as_of: {field: given, after: "Given pursuant to authority of law on"}
+date_field: given
+uid: legal
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Eddy County ND notice of foreclosure of tax lien (NDCC 57-28)
+amount: amount
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Eddy County, person_names: false}
+extra_pii: [owner]
+terms:
+  url: https://eddycountynd.org/disclaimer/
+  summary: "Eddy County, ND Auditor's statutory notice of foreclosure of tax lien (NDCC ch. 57-28, a published notice) on the county's own website, no login or CAPTCHA. The site's disclaimer (read 2026-12-23) covers accuracy, viruses and links only; no licence, copying or automated-access text. robots.txt bars only system folders, not the county-news pages."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

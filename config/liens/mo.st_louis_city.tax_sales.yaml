@@ -1,0 +1,32 @@
+source_id: mo.st_louis_city.tax_sales
+state: MO
+county_fips: "29510"
+# City of St. Louis MO tax foreclosure sale lists ('Tax_Sales' of the St. Louis Development
+# Corporation on the city's GIS server; 2,200 parcels on 2026-12-23): the parcels offered at the
+# sheriff's six land tax sales from May 2024 to June 2026, with the tax suit number, the owner as
+# listed, the property address and the opening bid. A parcel is offered after judgment in the
+# Collector's land tax suit (RSMo 92.700-92.920). One TAX_LIEN_STATE per parcel and sale, dated
+# the sale day; the amount is the opening bid (taxes, interest and costs). The layer does not say
+# whether the parcel sold. ColParcelId '01270001850' is the city's parcel handle '10127000185' (1
+# + block + lot), the mo.st_louis_city.parcels key. The property address is not read as the
+# owner's. Debt kind: tax_delinquency.
+api: arcgis
+layer_url: https://maps8.stlouis-mo.gov/arcgis/rest/services/SLDC/Tax_Sales/FeatureServer/0
+single_partition: true
+order_by: [OBJECTID]
+select: [OBJECTID, ColParcelId, Suit, Tax_Sale, Owners, Opening_Bid, Sales_Date]
+date_field: Sales_Date
+uid: [ColParcelId, Sales_Date]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: St. Louis land tax sale list
+amount: Opening_Bid
+parties:
+  - {role: debtor, name: Owners}
+  - {role: creditor, const: City of St. Louis Collector of Revenue, person_names: false}
+parcel: {kind: pin, field: ColParcelId, county_fips: "29510", rewrite: {pattern: '^(\d{4})(\d{6})0$', replace: '1\1\2'}}   # = mo.st_louis_city.parcels Handle
+terms:
+  url: https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=82
+  summary: "City of St. Louis Assessor's Office parcel map service on the city's public ArcGIS Server (maps8.stlouis-mo.gov), listed in the city's open-data catalog; free, no login, token or fee. No license or use-constraint text on the dataset or distribution pages (read 2026-12-13); the catalog's DCAT metadata sits under a path robots.txt disallows and was not read. maps8.stlouis-mo.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-13
+  robots_checked_on: 2026-12-13
+  cost_model: free

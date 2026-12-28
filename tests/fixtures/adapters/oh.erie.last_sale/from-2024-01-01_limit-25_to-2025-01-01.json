@@ -1,0 +1,256 @@
+{
+ "layer": "https://arcgis.eriecounty.oh.gov/arcgisdev/rest/services/WMAS/Parcels/MapServer/0",
+ "rows": [
+  {
+   "Conveyance_Number": "265",
+   "Deed_Page": "",
+   "Deed_Volume": "202400757",
+   "Instrument": "UN - UNKNOWN",
+   "OBJECTID": 206,
+   "Parcel_Number_No_Dash": "0100062000",
+   "SaleAmount": 83838.0,
+   "SaleDate": 1706832000000
+  },
+  {
+   "Conveyance_Number": "735",
+   "Deed_Page": "",
+   "Deed_Volume": "202402040",
+   "Instrument": "DC-DEATH CERT",
+   "OBJECTID": 272,
+   "Parcel_Number_No_Dash": "0100087000",
+   "SaleAmount": 0.0,
+   "SaleDate": 1711584000000
+  },
+  {
+   "Conveyance_Number": "520",
+   "Deed_Page": "",
+   "Deed_Volume": "202401405",
+   "Instrument": "JS-JOINT SURVIVORSHIP",
+   "OBJECTID": 290,
+   "Parcel_Number_No_Dash": "0100094000",
+   "SaleAmount": 0.0,
+   "SaleDate": 1709251200000
+  },
+  {
+   "Conveyance_Number": "25",
+   "Deed_Page": "",
+   "Deed_Volume": "202400062",
+   "Instrument": "QC-QUIT CLAIM",
+   "OBJECTID": 323,
+   "Parcel_Number_No_Dash": "0100104001",
+   "SaleAmount": 0.0,
+   "SaleDate": 1704326400000
+  },
+  {
+   "Conveyance_Number": "1605",
+   "Deed_Page": "",
+   "Deed_Volume": "202404617",
+   "Instrument": "GENERAL WARRANTY DEED",
+   "OBJECTID": 367,
+   "Parcel_Number_No_Dash": "0100082002",
+   "SaleAmount": 0.0,
+   "SaleDate": 1719532800000
+  },
+  {
+   "Conveyance_Number": "735",
+   "Deed_Page": "",
+   "Deed_Volume": "202402040",
+   "Instrument": "DC-DEATH CERT",
+   "OBJECTID": 392,
+   "Parcel_Number_No_Dash": "0100087001",
+   "SaleAmount": 0.0,
+   "SaleDate": 1711584000000
+  },
+  {
+   "Conveyance_Number": "735",
+   "Deed_Page": "",
+   "Deed_Volume": "202402040",
+   "Instrument": "DC-DEATH CERT",
+   "OBJECTID": 394,
+   "Parcel_Number_No_Dash": "0100088000",
+   "SaleAmount": 0.0,
+   "SaleDate": 1711584000000
+  },
+  {
+   "Conveyance_Number": "911",
+   "Deed_Page": "",
+   "Deed_Volume": "202402573",
+   "Instrument": "JS-JOINT SURVIVORSHIP",
+   "OBJECTID": 445,
+   "Parcel_Number_No_Dash": "0100116000",
+   "SaleAmount": 0.0,
+   "SaleDate": 1713484800000
+  },
+  {
+   "Conveyance_Number": "2085",
+   "Deed_Page": "",
+   "Deed_Volume": "202405982",
+   "Instrument": "JS-JOINT SURVIVORSHIP",
+   "OBJECTID": 449,
+   "Parcel_Number_No_Dash": "0100160000",
+   "SaleAmount": 0.0,
+   "SaleDate": 1724198400000
+  },
+  {
+   "Conveyance_Number": "2503",
+   "Deed_Page": "",
+   "Deed_Volume": "202407283",
+   "Instrument": "QC-QUIT CLAIM",
+   "OBJECTID": 632,
+   "Parcel_Number_No_Dash": "0100179000",
+   "SaleAmount": 0.0,
+   "SaleDate": 1727913600000
+  },
+  {
+   "Conveyance_Number": "1602",
+   "Deed_Page": "",
+   "Deed_Volume": "202404602",
+   "Instrument": "QC-QUIT CLAIM",
+   "OBJECTID": 971,
+   "Parcel_Number_No_Dash": "0100334003",
+   "SaleAmount": 0.0,
+   "SaleDate": 1719446400000
+  },
+  {
+   "Conveyance_Number": "422",
+   "Deed_Page": "",
+   "Deed_Volume": "202401121",
+   "Instrument": "JS-JOINT SURVIVORSHIP",
+   "OBJECTID": 1031,
+   "Parcel_Number_No_Dash": "0100301000",
+   "SaleAmount": 315000.0,
+   "SaleDate": 1708387200000
+  },
+  {
+   "Conveyance_Number": "2381",
+   "Deed_Page": "",
+   "Deed_Volume": "202406941",
+   "Instrument": "CT-CERTIFICATE OF TRANSFER",
+   "OBJECTID": 1047,
+   "Parcel_Number_No_Dash": "0100353000",
+   "SaleAmount": 0.0,
+   "SaleDate": 1727049600000
+  },
+  {
+   "Conveyance_Number": "529",
+   "Deed_Page": "",
+   "Deed_Volume": "202401433",
+   "Instrument": "FD-FIDUCIARY DEED",
+   "OBJECTID": 1089,
+   "Parcel_Number_No_Dash": "0100377000",
+   "SaleAmount": 0.0,
+   "SaleDate": 1709510400000
+  },
+  {
+   "Conveyance_Number": "355",
+   "Deed_Page": "",
+   "Deed_Volume": "202400986",
+   "Instrument": "DC-DEATH CERT",
+   "OBJECTID": 1092,
+   "Parcel_Number_No_Dash": "0100325000",
+   "SaleAmount": 0.0,
+   "SaleDate": 1707782400000
+  },
+  {
+   "Conveyance_Number": "1932",
+   "Deed_Page": "",
+   "Deed_Volume": "202405525",
+   "Instrument": "GENERAL WARRANTY DEED",
+   "OBJECTID": 1150,
+   "Parcel_Number_No_Dash": "0100392000",
+   "SaleAmount": 815100.0,
+   "SaleDate": 1722556800000
+  },
+  {
+   "Conveyance_Number": "1943",
+   "Deed_Page": "",
+   "Deed_Volume": "202405548",
+   "Instrument": "JS-JOINT SURVIVORSHIP",
+   "OBJECTID": 1174,
+   "Parcel_Number_No_Dash": "0100341004",
+   "SaleAmount": 590000.0,
+   "SaleDate": 1722816000000
+  },
+  {
+   "Conveyance_Number": "2381",
+   "Deed_Page": "",
+   "Deed_Volume": "202406941",
+   "Instrument": "CT-CERTIFICATE OF TRANSFER",
+   "OBJECTID": 1198,
+   "Parcel_Number_No_Dash": "0100352000",
+   "SaleAmount": 0.0,
+   "SaleDate": 1727049600000
+  },
+  {
+   "Conveyance_Number": "477",
+   "Deed_Page": "",
+   "Deed_Volume": "202401299",
+   "Instrument": "QC-QUIT CLAIM",
+   "OBJECTID": 1226,
+   "Parcel_Number_No_Dash": "0100372000",
+   "SaleAmount": 0.0,
+   "SaleDate": 1708905600000
+  },
+  {
+   "Conveyance_Number": "529",
+   "Deed_Page": "",
+   "Deed_Volume": "202401433",
+   "Instrument": "FD-FIDUCIARY DEED",
+   "OBJECTID": 1245,
+   "Parcel_Number_No_Dash": "0100375000",
+   "SaleAmount": 0.0,
+   "SaleDate": 1709510400000
+  },
+  {
+   "Conveyance_Number": "988",
+   "Deed_Page": "",
+   "Deed_Volume": "202402760",
+   "Instrument": "JS-JOINT SURVIVORSHIP",
+   "OBJECTID": 1252,
+   "Parcel_Number_No_Dash": "0100420001",
+   "SaleAmount": 0.0,
+   "SaleDate": 1714003200000
+  },
+  {
+   "Conveyance_Number": "988",
+   "Deed_Page": "",
+   "Deed_Volume": "202402760",
+   "Instrument": "JS-JOINT SURVIVORSHIP",
+   "OBJECTID": 1258,
+   "Parcel_Number_No_Dash": "0100420003",
+   "SaleAmount": 0.0,
+   "SaleDate": 1714003200000
+  },
+  {
+   "Conveyance_Number": "988",
+   "Deed_Page": "",
+   "Deed_Volume": "202402760",
+   "Instrument": "JS-JOINT SURVIVORSHIP",
+   "OBJECTID": 1471,
+   "Parcel_Number_No_Dash": "0100420014",
+   "SaleAmount": 0.0,
+   "SaleDate": 1714003200000
+  },
+  {
+   "Conveyance_Number": "712",
+   "Deed_Page": "",
+   "Deed_Volume": "202401984",
+   "Instrument": "QC-QUIT CLAIM",
+   "OBJECTID": 1532,
+   "Parcel_Number_No_Dash": "0100488000",
+   "SaleAmount": 0.0,
+   "SaleDate": 1711497600000
+  },
+  {
+   "Conveyance_Number": "920",
+   "Deed_Page": "",
+   "Deed_Volume": "202402602",
+   "Instrument": "QC-QUIT CLAIM",
+   "OBJECTID": 1565,
+   "Parcel_Number_No_Dash": "0100489001",
+   "SaleAmount": 0.0,
+   "SaleDate": 1713484800000
+  }
+ ],
+ "where": "SaleDate >= DATE '2024-01-01' AND SaleDate < DATE '2025-01-01'"
+}

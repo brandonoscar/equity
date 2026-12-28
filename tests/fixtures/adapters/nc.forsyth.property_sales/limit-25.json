@@ -1,0 +1,256 @@
+{
+ "layer": "https://services1.arcgis.com/5Yf8nIJWE7cxpd3N/arcgis/rest/services/SalesApp_Hosted/FeatureServer/0",
+ "rows": [
+  {
+   "OBJECTID": 1,
+   "XFER_BOOK": "23",
+   "XFER_DQDESC": null,
+   "XFER_PAGE": "78",
+   "XFER_PIN": "6863-93-1742.00          ",
+   "XFER_QUALCODE": "Q         ",
+   "XFER_SALEPRICE": 35000,
+   "XFER_XFERDATE": 1679922780000
+  },
+  {
+   "OBJECTID": 2,
+   "XFER_BOOK": "42",
+   "XFER_DQDESC": null,
+   "XFER_PAGE": "29",
+   "XFER_PIN": "6838-02-2585.00          ",
+   "XFER_QUALCODE": "Q         ",
+   "XFER_SALEPRICE": 265000,
+   "XFER_XFERDATE": 1679327820000
+  },
+  {
+   "OBJECTID": 3,
+   "XFER_BOOK": "47",
+   "XFER_DQDESC": "C-Deed shows $6.00* or less in revenue stamps. *Transaction is for $3000 or less.",
+   "XFER_PAGE": "495",
+   "XFER_PIN": "6991-43-7331.00          ",
+   "XFER_QUALCODE": "DQ        ",
+   "XFER_SALEPRICE": 0,
+   "XFER_XFERDATE": 1738836300000
+  },
+  {
+   "OBJECTID": 4,
+   "XFER_BOOK": "250",
+   "XFER_DQDESC": "C-Deed shows $6.00* or less in revenue stamps. *Transaction is for $3000 or less.",
+   "XFER_PAGE": "31",
+   "XFER_PIN": "6896-29-9136.00          ",
+   "XFER_QUALCODE": "DQ        ",
+   "XFER_SALEPRICE": 0,
+   "XFER_XFERDATE": 1738842600000
+  },
+  {
+   "OBJECTID": 5,
+   "XFER_BOOK": "290",
+   "XFER_DQDESC": "C-Deed shows $6.00* or less in revenue stamps. *Transaction is for $3000 or less.",
+   "XFER_PAGE": "36",
+   "XFER_PIN": "6990-32-6105.00          ",
+   "XFER_QUALCODE": "DQ        ",
+   "XFER_SALEPRICE": 0,
+   "XFER_XFERDATE": 1738837800000
+  },
+  {
+   "OBJECTID": 6,
+   "XFER_BOOK": "384",
+   "XFER_DQDESC": "C-Deed shows $6.00* or less in revenue stamps. *Transaction is for $3000 or less.",
+   "XFER_PAGE": "538",
+   "XFER_PIN": "6838-98-0336.00          ",
+   "XFER_QUALCODE": "DQ        ",
+   "XFER_SALEPRICE": 0,
+   "XFER_XFERDATE": 1739348940000
+  },
+  {
+   "OBJECTID": 7,
+   "XFER_BOOK": "595",
+   "XFER_DQDESC": "I-One or both of the parties involved in the transaction is governmental a public utility lending institution or a relocation firm.",
+   "XFER_PAGE": "405",
+   "XFER_PIN": "6865-46-6334.00          ",
+   "XFER_QUALCODE": "DQ        ",
+   "XFER_SALEPRICE": 0,
+   "XFER_XFERDATE": 1689951600000
+  },
+  {
+   "OBJECTID": 8,
+   "XFER_BOOK": "628",
+   "XFER_DQDESC": "C-Deed shows $6.00* or less in revenue stamps. *Transaction is for $3000 or less.",
+   "XFER_PAGE": "113",
+   "XFER_PIN": "6823-31-7371.00          ",
+   "XFER_QUALCODE": "DQ        ",
+   "XFER_SALEPRICE": 0,
+   "XFER_XFERDATE": 1717671600000
+  },
+  {
+   "OBJECTID": 9,
+   "XFER_BOOK": "639",
+   "XFER_DQDESC": "C-Deed shows $6.00* or less in revenue stamps. *Transaction is for $3000 or less.",
+   "XFER_PAGE": "405",
+   "XFER_PIN": "6823-41-2390.00          ",
+   "XFER_QUALCODE": "DQ        ",
+   "XFER_SALEPRICE": 0,
+   "XFER_XFERDATE": 1717671600000
+  },
+  {
+   "OBJECTID": 10,
+   "XFER_BOOK": "690",
+   "XFER_DQDESC": "A-The transaction includes the conveyance of two (2) or more parcels.",
+   "XFER_PAGE": "269",
+   "XFER_PIN": "6836-52-7535.00          ",
+   "XFER_QUALCODE": "DQ        ",
+   "XFER_SALEPRICE": 0,
+   "XFER_XFERDATE": 1683450000000
+  },
+  {
+   "OBJECTID": 11,
+   "XFER_BOOK": "690",
+   "XFER_DQDESC": "A-The transaction includes the conveyance of two (2) or more parcels.",
+   "XFER_PAGE": "269",
+   "XFER_PIN": "6836-52-7534.00          ",
+   "XFER_QUALCODE": "DQ        ",
+   "XFER_SALEPRICE": 0,
+   "XFER_XFERDATE": 1683450000000
+  },
+  {
+   "OBJECTID": 12,
+   "XFER_BOOK": "870",
+   "XFER_DQDESC": "I-One or both of the parties involved in the transaction is governmental a public utility lending institution or a relocation firm.",
+   "XFER_PAGE": "126",
+   "XFER_PIN": "6836-50-3166.00          ",
+   "XFER_QUALCODE": "DQ        ",
+   "XFER_SALEPRICE": 0,
+   "XFER_XFERDATE": 1723028400000
+  },
+  {
+   "OBJECTID": 13,
+   "XFER_BOOK": "988",
+   "XFER_DQDESC": "C-Deed shows $6.00* or less in revenue stamps. *Transaction is for $3000 or less.",
+   "XFER_PAGE": "75",
+   "XFER_PIN": "6991-31-8729.00          ",
+   "XFER_QUALCODE": "DQ        ",
+   "XFER_SALEPRICE": 0,
+   "XFER_XFERDATE": 1738837800000
+  },
+  {
+   "OBJECTID": 14,
+   "XFER_BOOK": "1003",
+   "XFER_DQDESC": "C-Deed shows $6.00* or less in revenue stamps. *Transaction is for $3000 or less.",
+   "XFER_PAGE": "833",
+   "XFER_PIN": "6899-36-2022.00          ",
+   "XFER_QUALCODE": "DQ        ",
+   "XFER_SALEPRICE": 0,
+   "XFER_XFERDATE": 1738836000000
+  },
+  {
+   "OBJECTID": 15,
+   "XFER_BOOK": "1004",
+   "XFER_DQDESC": "C-Deed shows $6.00* or less in revenue stamps. *Transaction is for $3000 or less.",
+   "XFER_PAGE": "169",
+   "XFER_PIN": "6895-24-4662.00          ",
+   "XFER_QUALCODE": "DQ        ",
+   "XFER_SALEPRICE": 0,
+   "XFER_XFERDATE": 1738839900000
+  },
+  {
+   "OBJECTID": 16,
+   "XFER_BOOK": "1023",
+   "XFER_DQDESC": "C-Deed shows $6.00* or less in revenue stamps. *Transaction is for $3000 or less.",
+   "XFER_PAGE": "339",
+   "XFER_PIN": "6823-06-6252.00          ",
+   "XFER_QUALCODE": "DQ        ",
+   "XFER_SALEPRICE": 0,
+   "XFER_XFERDATE": 1721214000000
+  },
+  {
+   "OBJECTID": 17,
+   "XFER_BOOK": "1023",
+   "XFER_DQDESC": "C-Deed shows $6.00* or less in revenue stamps. *Transaction is for $3000 or less.",
+   "XFER_PAGE": "339",
+   "XFER_PIN": "6823-05-6867.00          ",
+   "XFER_QUALCODE": "DQ        ",
+   "XFER_SALEPRICE": 0,
+   "XFER_XFERDATE": 1721212200000
+  },
+  {
+   "OBJECTID": 18,
+   "XFER_BOOK": "1025",
+   "XFER_DQDESC": "C-Deed shows $6.00* or less in revenue stamps. *Transaction is for $3000 or less.",
+   "XFER_PAGE": "986",
+   "XFER_PIN": "6894-25-1061.00          ",
+   "XFER_QUALCODE": "DQ        ",
+   "XFER_SALEPRICE": 0,
+   "XFER_XFERDATE": 1738839900000
+  },
+  {
+   "OBJECTID": 19,
+   "XFER_BOOK": "1115",
+   "XFER_DQDESC": "C-Deed shows $6.00* or less in revenue stamps. *Transaction is for $3000 or less.",
+   "XFER_PAGE": "67",
+   "XFER_PIN": "6895-22-4976.00          ",
+   "XFER_QUALCODE": "DQ        ",
+   "XFER_SALEPRICE": 0,
+   "XFER_XFERDATE": 1738839960000
+  },
+  {
+   "OBJECTID": 20,
+   "XFER_BOOK": "1117",
+   "XFER_DQDESC": "C-Deed shows $6.00* or less in revenue stamps. *Transaction is for $3000 or less.",
+   "XFER_PAGE": "213",
+   "XFER_PIN": "5885-33-0619.00          ",
+   "XFER_QUALCODE": "DQ        ",
+   "XFER_SALEPRICE": 0,
+   "XFER_XFERDATE": 1702202400000
+  },
+  {
+   "OBJECTID": 21,
+   "XFER_BOOK": "1131",
+   "XFER_DQDESC": "C-Deed shows $6.00* or less in revenue stamps. *Transaction is for $3000 or less.",
+   "XFER_PAGE": "1731",
+   "XFER_PIN": "6823-31-5822.00          ",
+   "XFER_QUALCODE": "DQ        ",
+   "XFER_SALEPRICE": 0,
+   "XFER_XFERDATE": 1717671600000
+  },
+  {
+   "OBJECTID": 22,
+   "XFER_BOOK": "1230",
+   "XFER_DQDESC": "C-Deed shows $6.00* or less in revenue stamps. *Transaction is for $3000 or less.",
+   "XFER_PAGE": "180",
+   "XFER_PIN": "6823-31-4430.00          ",
+   "XFER_QUALCODE": "DQ        ",
+   "XFER_SALEPRICE": 0,
+   "XFER_XFERDATE": 1717671600000
+  },
+  {
+   "OBJECTID": 23,
+   "XFER_BOOK": "1417",
+   "XFER_DQDESC": "C-Deed shows $6.00* or less in revenue stamps. *Transaction is for $3000 or less.",
+   "XFER_PAGE": "1286",
+   "XFER_PIN": "6843-07-5003.00          ",
+   "XFER_QUALCODE": "DQ        ",
+   "XFER_SALEPRICE": 0,
+   "XFER_XFERDATE": 1741265460000
+  },
+  {
+   "OBJECTID": 24,
+   "XFER_BOOK": "1456",
+   "XFER_DQDESC": "C-Deed shows $6.00* or less in revenue stamps. *Transaction is for $3000 or less.",
+   "XFER_PAGE": "108",
+   "XFER_PIN": "6866-50-6701.00          ",
+   "XFER_QUALCODE": "DQ        ",
+   "XFER_SALEPRICE": 0,
+   "XFER_XFERDATE": 1694702940000
+  },
+  {
+   "OBJECTID": 25,
+   "XFER_BOOK": "1519",
+   "XFER_DQDESC": "C-Deed shows $6.00* or less in revenue stamps. *Transaction is for $3000 or less.",
+   "XFER_PAGE": "331",
+   "XFER_PIN": "6878-89-9444.00          ",
+   "XFER_QUALCODE": "DQ        ",
+   "XFER_SALEPRICE": 0,
+   "XFER_XFERDATE": 1684713900000
+  }
+ ],
+ "where": "(XFER_XFERDATE >= DATE '1901-01-01' AND XFER_XFERDATE <= CURRENT_TIMESTAMP)"
+}

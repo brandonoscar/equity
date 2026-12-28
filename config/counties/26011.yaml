@@ -1,0 +1,32 @@
+source_id: mi.arenac.parcels
+state: MI
+# Arenac County (MI) tax parcel layer, published by the County's own ArcGIS Online org (item
+# owner 'arenac'; snippet 'Tax Parcel Layer For Arenac County Updated 4/16/2026'; 18,348 rows on
+# 2026-12-18, data last edited 2026-10-09; OWNERNAME on 18,243, SEV on 17,471): owner, owner
+# mailing address, property address, property class, SEV and taxable value.
+# OWNER_ADDR is the whole mailing address in one string ('LINE, CITY, ST 12345'), read as
+# mail_full. PROPERTY_A is the street line only (no situs city or ZIP in the layer); about 50
+# rows carry a '__ ____' placeholder there. Center_X / Center_Y are 0 on sampled rows (not used).
+layer_url: https://services8.arcgis.com/SWvtgOskziun2bFF/arcgis/rest/services/Arenac_Parcels_2026/FeatureServer/34
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "011"}
+fields:
+  tax_year: {const: 2026}
+  parcel_id: PID         # '001-0-028-200-015-01'
+  owner1: OWNERNAME
+  owner2: OWNERNAME2
+  mail_full: OWNER_ADDR
+  situs_line1: PROPERTY_A
+  situs_state: {const: MI}
+  land_use_code: PROPCLASS
+  assessed_value: SEV
+value_basis: "SEV = state equalized value (Michigan: 50% of true cash value, MCL 211.27a); TV (taxable value, capped under Proposal A) is not mapped. tax_year is the const 2026: the layer is titled 'Arenac Parcels 2026' and was 'Updated 4/16/2026', after the 2026 March Board of Review; bump the const when the County publishes its 2027 layer. Legaldescr and the BS&A Tax_Info link are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=708000d27a8c44b69efe822bbc07a72a
+  summary: "Arenac County ArcGIS Online org (item owner 'arenac', whose public items are the county's GIS base map, tax parcel viewer, roads, drains and flood layers) item 'Arenac Parcels 2026', public hosted feature service, no login, token or fee. The item has no description, licenseInfo or accessInformation (read 2026-12-18); no use restriction found. services8.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

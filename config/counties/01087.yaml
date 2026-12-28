@@ -1,0 +1,37 @@
+source_id: al.macon.parcels
+state: AL
+# Macon County (AL) parcels joined to the Revenue Commissioner's records, behind the county's own
+# parcel viewer: owner, mailing address, land, improvement and total value, deed (18,517 rows on
+# 2026-12-23, data last edited 2026-07).
+layer_url: https://services7.arcgis.com/THz1mnjmEtkl0fFw/arcgis/rest/services/MaconAL_Service/FeatureServer/13
+filter: "OWNERNAME IS NOT NULL AND PARCEL_ID IS NOT NULL"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "087"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PARCEL_ID   # '1408340000001002'
+  owner1: OWNERNAME
+  owner2: CONAME
+  mail_line1: ADDRESS1
+  mail_line2: ADDRESS2
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIP
+  situs_line1: SITUS_ADDR
+  situs_state: {const: AL}
+  land_value: LAND_VAL
+  bldg_value: IMP_VAL
+  total_value: TOTALVALUE
+  year_built: YEAR_BLT
+  deed_book: DEED_BOOK
+  deed_page: DEED_PAGE
+value_basis: "LAND_VAL / IMP_VAL / TOTALVALUE are the Revenue Commissioner's appraised values; TOTALVALUE is the current-use value where land has one, so it can be below LAND_VAL. The layer states no roll year, so they are dated by retrieval."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=d7b5a7d30b0a4b3086a3064f6bf24da7
+  summary: "Macon County (AL) ArcGIS Online organization (owner MaconAL; its items are the 'Macon County, AL Parcel Viewer' and this service), item 'MaconAL_Service', public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

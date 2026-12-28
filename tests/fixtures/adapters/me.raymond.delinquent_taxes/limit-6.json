@@ -1,0 +1,53 @@
+{
+ "rows": [
+  {
+   "account": "2984",
+   "as_of": "2025-06-30",
+   "tax_2024": "",
+   "tax_2025": "1,369.12",
+   "tax_prior": "",
+   "taxpayer": "TESTOWNER 8C4508 LLC"
+  },
+  {
+   "account": "2985",
+   "as_of": "2025-06-30",
+   "tax_2024": "",
+   "tax_2025": "2,004.17",
+   "tax_prior": "",
+   "taxpayer": "TESTOWNER 8C4508 LLC"
+  },
+  {
+   "account": "3782",
+   "as_of": "2025-06-30",
+   "tax_2024": "123.58",
+   "tax_2025": "620.92",
+   "tax_prior": "",
+   "taxpayer": "TESTOWNER CF20BB LLC"
+  },
+  {
+   "account": "3809",
+   "as_of": "2025-06-30",
+   "tax_2024": "",
+   "tax_2025": "1,541.93",
+   "tax_prior": "",
+   "taxpayer": "TESTOWNER CF20BB LLC"
+  },
+  {
+   "account": "3606",
+   "as_of": "2025-06-30",
+   "tax_2024": "",
+   "tax_2025": "20,926.87",
+   "tax_prior": "",
+   "taxpayer": "TESTOWNER B14E3C LLC"
+  },
+  {
+   "account": "3320",
+   "as_of": "2025-06-30",
+   "tax_2024": "",
+   "tax_2025": "18,746.19",
+   "tax_prior": "",
+   "taxpayer": "TESTOWNER C0AC49 LLC"
+  }
+ ],
+ "url": "https://www.raymondmaine.gov/uploads/2026-town-report.pdf"
+}

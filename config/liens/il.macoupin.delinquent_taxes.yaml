@@ -1,0 +1,37 @@
+source_id: il.macoupin.delinquent_taxes
+state: IL
+county_fips: "17117"
+# Macoupin County IL unpaid property tax bills: the county parcel layer (the layer
+# il.macoupin.parcels reads, with the county tax system's bill and payment columns; data of
+# 2026-12-15) filtered to parcels whose tax-year-2025 bill (payable in 2026) shows a tax and no
+# payment on either installment (870 parcels on 2026-12-23; the newest payment in the layer is
+# dated 2026-11-22, after the second installment was due). Parcels with only the second
+# installment open are left out: the layer has no installment amounts, so what they owe cannot be
+# read. One TAX_LIEN_STATE per parcel and year; the amount is tax_billed, the year's full bill
+# without interest or costs. The lien attaches on January 1 of the tax year (35 ILCS 200/21-75),
+# which is the date. A senior lien on the parcel, not a judgment; whether the parcel was offered
+# or sold at the county's tax sale is not published. Debt kind: tax_delinquency.
+api: arcgis
+layer_url: https://services.arcgis.com/LYDdxoqTV7fw9teL/arcgis/rest/services/County_Parcels_Selectable_InHouse_Test/FeatureServer/1
+single_partition: true
+where: "tax_billed > 0 AND install_1_paid_date < DATE '1901-01-01' AND install_2_paid_date = ''"
+order_by: [OBJECTID]
+select: [OBJECTID, parcel_number, owner1_name, owner1_address1, owner1_address2, owner1_csz, tax_billed, taxbill_year]
+date_field: taxbill_year
+year_dates: [taxbill_year]
+uid: [parcel_number, taxbill_year]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Macoupin County unpaid property tax bill
+amount: tax_billed
+parties:
+  - role: debtor
+    name: owner1_name
+    address: {line1: owner1_address1, line2: owner1_address2, csz: owner1_csz}
+  - {role: creditor, const: Macoupin County Collector, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "17117"}   # = il.macoupin.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=b59b339bde1c49799fa53892542a2747
+  summary: "Macoupin County (IL) ArcGIS Online organization, public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

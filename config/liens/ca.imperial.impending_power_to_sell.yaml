@@ -1,0 +1,49 @@
+source_id: ca.imperial.impending_power_to_sell
+state: CA
+county_fips: "06025"   # Imperial County
+# Imperial County Treasurer-Tax Collector 'Notice of Impending Power to Sell Tax-Defaulted
+# Property' (Rev. & Tax. Code 3691, 3692.4; PDF, 14 pages, May 27, 2026): parcels five or more
+# years in default that became subject to the power to sell on July 1, 2026: parcel number,
+# assessee, property address, amount to redeem through June 30, 2026 and, by section, the day
+# the tax defaulted. A long assessee name prints over several lines that end at its parcel's
+# line. A redemption since is not marked. Dated by the power to sell. Debt kind:
+# tax_delinquency.
+api: pdf
+pdf_engine: pdfminer
+url: https://treasurer-taxcollector.imperialcounty.org/wp-content/uploads/2026/05/Impending-Publication-TTC-May-2026.pdf
+link_from:
+  page: https://treasurer-taxcollector.imperialcounty.org/tax-collector
+  pattern: 'https://treasurer-taxcollector\.imperialcounty\.org/wp-content/uploads/[^"]*Impending-Publication-TTC[^"]*\.pdf'
+header: (every line)
+pdf_blocks:
+  end: '\$\s*[0-9,]+\.[0-9]{2}\s*$'
+  drop: '(?i)fiscal year|other charges|^\s*$|^\s*(parcel|assessor|amount|number|property address)'
+  carry: {defaulted_on: '(?i)tax defaulted on (june 30, [0-9]{4})'}
+  regions: {owner: [200, 318], place: [318, 425]}
+  fields:
+    apn: '([0-9]{3}-[0-9]{3}-[0-9]{3}-[0-9]{3})'
+    assessee: {region: owner, pattern: '^(.+?)(?:(?<=partnership) (?:none|[0-9]).*)?$'}   # two run into the address
+    address: {region: place, pattern: '^(?!none design)(.+)$'}
+    amount: '\$\s*([0-9,]+\.[0-9]{2})\s*$'
+  require: [apn, assessee, amount]
+listed_on: power_to_sell_on
+list_date: 2026-07-01
+date_field: power_to_sell_on
+uid: [apn, power_to_sell_on]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Imperial County notice of impending power to sell tax-defaulted property
+amount: amount
+parties:
+  - {role: debtor, name: assessee, address: {line1: address, state_const: CA}}
+  - {role: creditor, const: Imperial County Treasurer-Tax Collector, person_names: false}
+parcel: {kind: pin, field: apn, county_fips: "06025"}
+extra_pii: [address]
+tax_sale_events:
+  - {stage: delinquent, date: listed, amount: amount}
+append_polls: true   # one list a year: earlier ones are kept
+terms:
+  url: https://treasurer-taxcollector.imperialcounty.org/tax-collector
+  summary: "Imperial County CA Treasurer-Tax Collector's published list, a free PDF linked from the Tax Collector page, no login, CAPTCHA or fee. The site links no terms of use, disclaimer or data license (read 2026-12-23). treasurer-taxcollector.imperialcounty.org/robots.txt has no disallow and asks for a crawl delay of 20 seconds."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

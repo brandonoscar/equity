@@ -1,0 +1,58 @@
+{
+ "attributes": [
+  {
+   "Owner": "TESTOWNER F8D7A7",
+   "Parcel": "01000040000",
+   "Site Address": "5789 TEST ST",
+   "Site City": "ASHMORE",
+   "Year": "2025",
+   "_row": "0"
+  },
+  {
+   "Owner": "TESTOWNER 8BA3DA",
+   "Parcel": "01000041000",
+   "Site Address": "",
+   "Site City": "ASHMORE",
+   "Year": "2025",
+   "_row": "1"
+  },
+  {
+   "Owner": "TESTOWNER 8BA3DA",
+   "Parcel": "01000041001",
+   "Site Address": "3301 TEST ST",
+   "Site City": "ASHMORE",
+   "Year": "2025",
+   "_row": "2"
+  },
+  {
+   "Owner": "TESTOWNER 9B95C7",
+   "Parcel": "01000042000",
+   "Site Address": "3069 TEST ST",
+   "Site City": "ASHMORE",
+   "Year": "2025",
+   "_row": "3"
+  },
+  {
+   "Owner": "TESTOWNER BCE773",
+   "Parcel": "01000043000",
+   "Site Address": "8949 TEST ST",
+   "Site City": "ASHMORE",
+   "Year": "2025",
+   "_row": "4"
+  },
+  {
+   "Owner": "TESTOWNER A58C8A",
+   "Parcel": "01000044000",
+   "Site Address": "3406 TEST ST",
+   "Site City": "ASHMORE",
+   "Year": "2025",
+   "_row": "5"
+  }
+ ],
+ "layer": "https://colesil.devnetwedge.com",
+ "member": null,
+ "rows": [
+  0,
+  6
+ ]
+}

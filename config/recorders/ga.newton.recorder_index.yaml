@@ -1,0 +1,123 @@
+# Newton County, GA (Covington): Clerk of Superior Court real-estate and lien index (Tyler "RE
+# Search") (https://clerks.ncboc.com/RESearch). Read by the generic adapter
+# src/equity/adapters/tyler_research.py (platform: tyler_research).
+#
+# Drafted on 2026-12-23 from the site's own type list, a count of every type over the window
+# (about 218,000 documents) and the newest 100 rows of each. Party directions were read from those
+# rows (organizations against people, names never printed). The first page is a sign-in form with a
+# "Continue as Guest" button: guest_path is that button's address; no name or password is sent.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - FIFA (WRIT OF FIERA FACIAS) is EXECUTION, debtor then creditor: 94 of 100 name a person first
+#    and an organization second. Of the 7,081 writs of 2024 and 2025, 4,101 name a tax office or
+#    another government as creditor, so many are tax fi. fas, not court judgments. No amounts are
+#    given. Whether to call it JUDGMENT_LIEN (O.C.G.A. 9-12-81) is the owner's call, so there is
+#    no judgment_filings.yaml entry.
+#  - A writ cites the cancellation that ended it (a later page, not loaded: the cancellation cites
+#    the writ itself) or, on an earlier page, the same writ recorded before (re_records): of 1,151
+#    found, 1,128 have the same debtor and 1,129 the same creditor.
+#  - CANCELLATION and RELEASE (liens) keep the writ's order, debtor first. LIEN (liens) does not
+#    say what kind of lien it is, so it is STATUTORY_LIEN.
+#  - SECURITY DEED is Georgia's mortgage (O.C.G.A. 44-14-60). No amount is given.
+#  - RELEASE (deeds) is often one parcel or a quitclaim release, so it stays OTHER.
+#  - Never searched: hospital liens and their releases (the H types), NOTICE (liens), which in
+#    Dougherty County was mostly a hospital's notices about patients, title registry transfers,
+#    plats, trade names and limited partnerships.
+platform: tyler_research).
+#
+# Drafted on 2026-12-23 from the site's own type list, a count of every type over the window
+# (176,880 documents) and the newest 100 rows of each. Party directions were read from those rows
+# (organizations against people, names never printed).
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - FIFA (WRIT OF FIERA FACIAS) is EXECUTION, debtor then creditor: 85 of 100 name a person first
+#    and an organization second, and the remarks give the court, case number and amount. Once on
+#    the county's execution docket a fi. fa. is what makes a Georgia money judgment bind third
+#    parties (O.C.G.A. 9-12-81); whether to call it JUDGMENT_LIEN is the owner's call, so there is
+#    no judgment_filings.yaml entry. State and county tax fi. fas are in the same type.
+#  - 842 of the 12,063 writs of 2023 to 2025 cite an earlier lien-book page, 714 of them with the
+#    remark NULLA BONA: the same writ recorded again. Of the 46 whose cited writ was in the sample,
+#    42 have the same debtor and 43 the same creditor, so a cited writ is a re_records ref.
+#  - CANCELLATION (liens) cites the document it cancels: 2,065 of 2,077 cited writs found in the
+#    sample have the same debtor. The parties keep the writ's order.
+#  - LIEN (liens) is mostly homeowner and condominium assessments with some federal restitution;
+#    the index does not say which, so it is STATUTORY_LIEN.
+#  - SECURITY DEED is Georgia's mortgage (O.C.G.A. 44-14-60). No amount is given.
+#  - RELEASE (deeds) is often one parcel or a quitclaim release, so it stays OTHER.
+#  - Never searched: hospital liens and their releases (the H types), NOTICE (liens), of which 72
+#    of 100 were a hospital's notices about patients, title registry transfers (none) and plats.
+platform: tyler_research
+source_id: ga.newton.recorder_index
+name: "Newton County GA recorder index (Clerk of Superior Court RE Search)"
+state: GA
+county_name: Newton
+county_fips: "13217"
+base_url: https://clerks.ncboc.com/
+guest_path: RESearch/Account/ContinueAsGuest  # the sign-in page's guest button; no account
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+index_lag_days: 14  # the site showed deeds and liens good through 2026-12-21 on 2026-12-23
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://clerks.ncboc.com/RESearch/RESearch
+  summary: "The clerk's RE Search opens with its Continue as Guest button (an account is only for fraud notifications) and showed no CAPTCHA; the host has no robots.txt (404). The page offers the records to the public at no charge; no clause about automated access was seen on it. The adapter sends the page's own instrument-type search, one type a calendar quarter; no image is requested. Requests are spaced min_interval_s apart (config/sources.yaml)."
+  quote: "There is no charge for this access to data or images."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
+codes:
+  # deeds
+  WD-D: {name: "WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  QCD-D: {name: "QUIT CLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  ESTD-D: {name: "DEED - FROM ESTATE", doc_type: DEED, grantors: grantor, grantees: grantee}
+  GIFD-D: {name: "DEED OF GIFT", doc_type: DEED, grantors: grantor, grantees: grantee}
+  TRSD-D: {name: "TRUSTEE'S DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  SHFD-D: {name: "SHERIFF'S DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  FCD-D: {name: "DEED - FORECLOSURE", doc_type: DEED, grantors: grantor, grantees: grantee}
+  TAXD-D: {name: "TAX SALE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  GOMD-D: {name: "DEED - GAS, OIL, MINERAL", doc_type: OTHER, grantors: other, grantees: other}
+  TIMD-D: {name: "TIMBER DEED", doc_type: OTHER, grantors: other, grantees: other}
+  RWD-D: {name: "RIGHT OF WAY DEED", doc_type: EASEMENT, grantors: other, grantees: other}
+  EASE-D: {name: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  # security deeds and what follows them
+  SD-D: {name: "SECURITY DEED", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  ASGN-D: {name: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  CANC-D: {name: "CANCELLATION", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  REL-D: {name: "RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  # writs, liens and what ends them (the debtor is the first party throughout)
+  FIFA-L: {name: "FIFA (WRIT OF FIERA FACIAS)", doc_type: EXECUTION, grantors: debtor, grantees: creditor, ref: re_records}
+  FTL-L: {name: "FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: debtor, grantees: creditor, creditor_side: us_government}
+  LIEN-L: {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  LIEN-D: {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  ML-L: {name: "MECHANIC'S AND MATERIALMENT'S LIENS", doc_type: MECHANICS_LIEN, grantors: debtor, grantees: creditor}
+  ML-D: {name: "MATERIALMANS LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
+  PPL-L: {name: "PERSONAL PROPERTY LIEN", doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  PNL-L: {name: "PRELIMINARY NOTICE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  CANC-L: {name: "CANCELLATION", doc_type: RELEASE, grantors: debtor, grantees: creditor, ref: releases}
+  REL-L: {name: "RELEASE", doc_type: RELEASE, grantors: debtor, grantees: creditor, ref: releases}
+  ASGN-L: {name: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
+  LEVY-L: {name: "LEVY", doc_type: EXECUTION, grantors: debtor, grantees: creditor}
+  LP-L: {name: "LIS PEN DENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  ORD-L: {name: "ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  AFF-L: {name: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  AGRE-L: {name: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  MISC-L: {name: "MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  # the rest of the deed book
+  AFF-D: {name: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  AGRE-D: {name: "CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  BKRP-D: {name: "NOTICE OF BANKRUPTCY", doc_type: OTHER, grantors: other, grantees: other}
+  BL-D: {name: "BOUNDARY LINE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  BOND-D: {name: "BOND", doc_type: OTHER, grantors: other, grantees: other}
+  CERT-D: {name: "CERTIFICATION", doc_type: OTHER, grantors: other, grantees: other}
+  CNDO-D: {name: "CONDOMINIUM DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
+  COVE-D: {name: "DECLARATION OF RESTRICTIVE COV", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  EST-D: {name: "ESTATE DOCUMENTATION", doc_type: OTHER, grantors: other, grantees: other}
+  GOML-D: {name: "LEASE - GAS, OIL, MINERAL", doc_type: OTHER, grantors: other, grantees: other}
+  LEAS-D: {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  MISC-D: {name: "MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  NOT-D: {name: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  OPT-D: {name: "OPTION", doc_type: OTHER, grantors: other, grantees: other}
+  ORD-D: {name: "COURT ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  POA-D: {name: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  RPOA-D: {name: "REVOCATION OF POWER OF ATT.", doc_type: OTHER, grantors: other, grantees: other}
+  TIML-D: {name: "TIMBER LEASE", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes: {}

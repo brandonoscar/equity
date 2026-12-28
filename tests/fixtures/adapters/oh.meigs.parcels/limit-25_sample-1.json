@@ -1,0 +1,383 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "OWNER_1": "TESTOWNER 7B8769",
+   "OWNER_2": "TESTOWNER F3C0AF",
+   "Page": "0401",
+   "ParcelID": "010080001",
+   "TransferDa": 519609600000,
+   "VolumeNo": "0301"
+  },
+  {
+   "FID": 2,
+   "OWNER_1": "TESTOWNER FE5C70",
+   "OWNER_2": " ",
+   "Page": "1852",
+   "ParcelID": "020020018",
+   "TransferDa": 1765497600000,
+   "VolumeNo": "0415"
+  },
+  {
+   "FID": 3,
+   "OWNER_1": "TESTOWNER 6FE11A",
+   "OWNER_2": "TESTOWNER 7D0859",
+   "Page": "0015",
+   "ParcelID": "010080005",
+   "TransferDa": 973123200000,
+   "VolumeNo": "0115"
+  },
+  {
+   "FID": 4,
+   "OWNER_1": "TESTOWNER 713347",
+   "OWNER_2": "TESTOWNER 678739",
+   "Page": "0957",
+   "ParcelID": "020020020",
+   "TransferDa": 480643200000,
+   "VolumeNo": "0295"
+  },
+  {
+   "FID": 5,
+   "OWNER_1": "TESTOWNER 6FE11A",
+   "OWNER_2": "TESTOWNER 7D0859",
+   "Page": "0015",
+   "ParcelID": "010080006",
+   "TransferDa": 973123200000,
+   "VolumeNo": "0115"
+  },
+  {
+   "FID": 6,
+   "OWNER_1": "TESTOWNER 6FE11A",
+   "OWNER_2": "TESTOWNER 7D0859",
+   "Page": "0015",
+   "ParcelID": "010080007",
+   "TransferDa": 973123200000,
+   "VolumeNo": "0115"
+  },
+  {
+   "FID": 7,
+   "OWNER_1": "TESTOWNER 5CB0B4",
+   "OWNER_2": " ",
+   "Page": "0771",
+   "ParcelID": "020020019",
+   "TransferDa": 1414972800000,
+   "VolumeNo": "0367"
+  },
+  {
+   "FID": 8,
+   "OWNER_1": "TESTOWNER 1EFF92",
+   "OWNER_2": "TESTOWNER B89F38",
+   "Page": "0985",
+   "ParcelID": "010080008",
+   "TransferDa": 1637107200000,
+   "VolumeNo": "0400"
+  },
+  {
+   "FID": 9,
+   "OWNER_1": "TESTOWNER FC769F",
+   "OWNER_2": " ",
+   "Page": "0833",
+   "ParcelID": "010080037",
+   "TransferDa": 1198108800000,
+   "VolumeNo": "0264"
+  },
+  {
+   "FID": 10,
+   "OWNER_1": "TESTOWNER 67FBAF LLC",
+   "OWNER_2": " ",
+   "Page": "2548",
+   "ParcelID": "020020021",
+   "TransferDa": 1774224000000,
+   "VolumeNo": "0416"
+  },
+  {
+   "FID": 11,
+   "OWNER_1": "TESTOWNER DF1240",
+   "OWNER_2": " ",
+   "Page": "0775",
+   "ParcelID": "010080039",
+   "TransferDa": 883353600000,
+   "VolumeNo": "0061"
+  },
+  {
+   "FID": 12,
+   "OWNER_1": "TESTOWNER 3A1521",
+   "OWNER_2": " ",
+   "Page": "0572",
+   "ParcelID": "010080079",
+   "TransferDa": 1202083200000,
+   "VolumeNo": "0266"
+  },
+  {
+   "FID": 13,
+   "OWNER_1": "TESTOWNER A079D7",
+   "OWNER_2": " ",
+   "Page": "0572",
+   "ParcelID": "020020022",
+   "TransferDa": 1777334400000,
+   "VolumeNo": "0417"
+  },
+  {
+   "FID": 14,
+   "OWNER_1": "TESTOWNER B67E0D",
+   "OWNER_2": " ",
+   "Page": "0677",
+   "ParcelID": "010080010",
+   "TransferDa": -3088800000000,
+   "VolumeNo": "0038"
+  },
+  {
+   "FID": 15,
+   "OWNER_1": "TESTOWNER 5AAFA9",
+   "OWNER_2": " ",
+   "Page": "0637",
+   "ParcelID": "010080011",
+   "TransferDa": 619142400000,
+   "VolumeNo": "0315"
+  },
+  {
+   "FID": 16,
+   "OWNER_1": "TESTOWNER EB344E",
+   "OWNER_2": " ",
+   "Page": "1190",
+   "ParcelID": "010080014",
+   "TransferDa": 1469404800000,
+   "VolumeNo": "0379"
+  },
+  {
+   "FID": 17,
+   "OWNER_1": "TESTOWNER B54564",
+   "OWNER_2": "TESTOWNER 414DA3",
+   "Page": "3206",
+   "ParcelID": "010080048",
+   "TransferDa": 1594166400000,
+   "VolumeNo": "0393"
+  },
+  {
+   "FID": 18,
+   "OWNER_1": "TESTOWNER A42F59",
+   "OWNER_2": " ",
+   "Page": "0759",
+   "ParcelID": "010080018",
+   "TransferDa": 1589155200000,
+   "VolumeNo": "0393"
+  },
+  {
+   "FID": 19,
+   "OWNER_1": "TESTOWNER A42F59",
+   "OWNER_2": " ",
+   "Page": "0762",
+   "ParcelID": "010080046",
+   "TransferDa": 1589155200000,
+   "VolumeNo": "0393"
+  },
+  {
+   "FID": 20,
+   "OWNER_1": "TESTOWNER A42F59",
+   "OWNER_2": " ",
+   "Page": "0521",
+   "ParcelID": "010080024",
+   "TransferDa": 1374710400000,
+   "VolumeNo": "0349"
+  },
+  {
+   "FID": 21,
+   "OWNER_1": "TESTOWNER 9BCFC5",
+   "OWNER_2": " ",
+   "Page": "3355",
+   "ParcelID": "010080023",
+   "TransferDa": 1465862400000,
+   "VolumeNo": "0378"
+  },
+  {
+   "FID": 22,
+   "OWNER_1": "TESTOWNER C99846",
+   "OWNER_2": "TESTOWNER 8F50C9",
+   "Page": "0501",
+   "ParcelID": "010080021",
+   "TransferDa": 1090972800000,
+   "VolumeNo": "0196"
+  },
+  {
+   "FID": 23,
+   "OWNER_1": "TESTOWNER EB344E",
+   "OWNER_2": " ",
+   "Page": "1190",
+   "ParcelID": "010080022",
+   "TransferDa": 1469404800000,
+   "VolumeNo": "0379"
+  },
+  {
+   "FID": 24,
+   "OWNER_1": "TESTOWNER 58B1A0",
+   "OWNER_2": "TESTOWNER 45423D",
+   "Page": "3351",
+   "ParcelID": "010080029",
+   "TransferDa": 1594339200000,
+   "VolumeNo": "0393"
+  },
+  {
+   "FID": 25,
+   "OWNER_1": "TESTOWNER C40741",
+   "OWNER_2": "TESTOWNER 15F462",
+   "Page": "0151",
+   "ParcelID": "010080049",
+   "TransferDa": 922924800000,
+   "VolumeNo": "0085"
+  }
+ ],
+ "layer": "https://services.arcgis.com/izF1Oz3upCFoiHfD/arcgis/rest/services/Parcel_Boundaries/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -81.9865361,
+    39.1158251
+   ]
+  },
+  {
+   "centroid": [
+    -81.8566402,
+    39.0608433
+   ]
+  },
+  {
+   "centroid": [
+    -81.993108,
+    39.1159736
+   ]
+  },
+  {
+   "centroid": [
+    -81.8544508,
+    39.0606851
+   ]
+  },
+  {
+   "centroid": [
+    -81.9930257,
+    39.1168571
+   ]
+  },
+  {
+   "centroid": [
+    -81.9925233,
+    39.1178831
+   ]
+  },
+  {
+   "centroid": [
+    -81.8561743,
+    39.0600597
+   ]
+  },
+  {
+   "centroid": [
+    -81.9909336,
+    39.1186614
+   ]
+  },
+  {
+   "centroid": [
+    -81.9880236,
+    39.1156123
+   ]
+  },
+  {
+   "centroid": [
+    -81.8540607,
+    39.0590711
+   ]
+  },
+  {
+   "centroid": [
+    -81.9863904,
+    39.1169708
+   ]
+  },
+  {
+   "centroid": [
+    -81.985785,
+    39.1255198
+   ]
+  },
+  {
+   "centroid": [
+    -81.8593939,
+    39.0593314
+   ]
+  },
+  {
+   "centroid": [
+    -81.9858338,
+    39.1213598
+   ]
+  },
+  {
+   "centroid": [
+    -81.9860177,
+    39.1205085
+   ]
+  },
+  {
+   "centroid": [
+    -81.9911078,
+    39.1220253
+   ]
+  },
+  {
+   "centroid": [
+    -81.9932876,
+    39.1225976
+   ]
+  },
+  {
+   "centroid": [
+    -81.9927543,
+    39.1234433
+   ]
+  },
+  {
+   "centroid": [
+    -81.9917377,
+    39.1231224
+   ]
+  },
+  {
+   "centroid": [
+    -81.9902668,
+    39.1278568
+   ]
+  },
+  {
+   "centroid": [
+    -81.988745,
+    39.1293134
+   ]
+  },
+  {
+   "centroid": [
+    -81.9851549,
+    39.1299369
+   ]
+  },
+  {
+   "centroid": [
+    -81.9859106,
+    39.1298987
+   ]
+  },
+  {
+   "centroid": [
+    -82.0037449,
+    39.1296065
+   ]
+  },
+  {
+   "centroid": [
+    -82.000076,
+    39.1290696
+   ]
+  }
+ ],
+ "where": "(ParcelID > ' ' AND OWNER_1 > ' ') AND (1=1)"
+}

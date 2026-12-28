@@ -1,0 +1,558 @@
+{
+ "attributes": [
+  {
+   "ADDRESSALL": "5917 TEST ST",
+   "CURRCLASS": "202",
+   "CURRHOME": 0,
+   "CURRMBORA": 0,
+   "OBJECTID": 1,
+   "OWNCITY": "KALAMAZOO",
+   "OWNERNAME": "TESTOWNER 7E2574",
+   "OWNST": "MI",
+   "OWNSTRADD": "TESTOWNER 4EC736",
+   "OWNZIP": "49009",
+   "PARCEL_NO": "80-01-024-014-60",
+   "PROPCITY": "KALAMAZOO",
+   "PROPZIP": "49009",
+   "STATE": "MI"
+  },
+  {
+   "ADDRESSALL": " ",
+   "CURRCLASS": "302",
+   "CURRHOME": 0,
+   "CURRMBORA": 2600,
+   "OBJECTID": 2,
+   "OWNCITY": "JACKSON",
+   "OWNERNAME": "TESTOWNER 62CAAE CO",
+   "OWNST": "MI",
+   "OWNSTRADD": "TESTOWNER 81CE2F",
+   "OWNZIP": "49201",
+   "PARCEL_NO": "80-01-024-006-00",
+   "PROPCITY": "MATTAWAN",
+   "PROPZIP": "49071",
+   "STATE": "MI"
+  },
+  {
+   "ADDRESSALL": "1333 TEST ST",
+   "CURRCLASS": "402",
+   "CURRHOME": 100,
+   "CURRMBORA": 33300,
+   "OBJECTID": 3,
+   "OWNCITY": "GOBLES",
+   "OWNERNAME": "TESTOWNER 292A95",
+   "OWNST": "MI",
+   "OWNSTRADD": "TESTOWNER 4F18F9",
+   "OWNZIP": "49055",
+   "PARCEL_NO": "80-01-004-020-10",
+   "PROPCITY": "GOBLES",
+   "PROPZIP": "49055",
+   "STATE": "MI"
+  },
+  {
+   "ADDRESSALL": "6728 TEST ST",
+   "CURRCLASS": "402",
+   "CURRHOME": 100,
+   "CURRMBORA": 6500,
+   "OBJECTID": 4,
+   "OWNCITY": "ZEPHYRHILLS",
+   "OWNERNAME": "TESTOWNER 137413",
+   "OWNST": "FL",
+   "OWNSTRADD": "TESTOWNER 0B447A",
+   "OWNZIP": "33542",
+   "PARCEL_NO": "80-01-013-015-40",
+   "PROPCITY": "KALAMAZOO",
+   "PROPZIP": "49009",
+   "STATE": "MI"
+  },
+  {
+   "ADDRESSALL": "777 TEST ST",
+   "CURRCLASS": "401",
+   "CURRHOME": 100,
+   "CURRMBORA": 17100,
+   "OBJECTID": 5,
+   "OWNCITY": "GOBLES",
+   "OWNERNAME": "TESTOWNER A7900E",
+   "OWNST": "MI",
+   "OWNSTRADD": "TESTOWNER A46480",
+   "OWNZIP": "49055",
+   "PARCEL_NO": "80-01-004-001-10",
+   "PROPCITY": "GOBLES",
+   "PROPZIP": "49055",
+   "STATE": "MI"
+  },
+  {
+   "ADDRESSALL": "777 TEST ST",
+   "CURRCLASS": "402",
+   "CURRHOME": 0,
+   "CURRMBORA": 18100,
+   "OBJECTID": 6,
+   "OWNCITY": "STREAMWOOD",
+   "OWNERNAME": "TESTOWNER 2B17AD",
+   "OWNST": "IL",
+   "OWNSTRADD": "TESTOWNER DBBE54",
+   "OWNZIP": "60107",
+   "PARCEL_NO": "80-01-004-001-20",
+   "PROPCITY": "GOBLES",
+   "PROPZIP": "49055",
+   "STATE": "MI"
+  },
+  {
+   "ADDRESSALL": "4721 TEST ST",
+   "CURRCLASS": "402",
+   "CURRHOME": 0,
+   "CURRMBORA": 5900,
+   "OBJECTID": 7,
+   "OWNCITY": "MATTAWAN",
+   "OWNERNAME": "TESTOWNER 3EB5D7",
+   "OWNST": "MI",
+   "OWNSTRADD": "TESTOWNER F7F99D",
+   "OWNZIP": "49071",
+   "PARCEL_NO": "80-01-034-019-50",
+   "PROPCITY": "MATTAWAN",
+   "PROPZIP": "49071",
+   "STATE": "MI"
+  },
+  {
+   "ADDRESSALL": "5917 TEST ST",
+   "CURRCLASS": "402",
+   "CURRHOME": 0,
+   "CURRMBORA": 6200,
+   "OBJECTID": 8,
+   "OWNCITY": "KALAMAZOO",
+   "OWNERNAME": "TESTOWNER 5BA420",
+   "OWNST": "MI",
+   "OWNSTRADD": "TESTOWNER 6DB00C",
+   "OWNZIP": "49009",
+   "PARCEL_NO": "80-01-013-060-01",
+   "PROPCITY": "KALAMAZOO",
+   "PROPZIP": "49009",
+   "STATE": "MI"
+  },
+  {
+   "ADDRESSALL": "1286 TEST ST",
+   "CURRCLASS": "402",
+   "CURRHOME": 0,
+   "CURRMBORA": 6000,
+   "OBJECTID": 9,
+   "OWNCITY": "PAW PAW",
+   "OWNERNAME": "TESTOWNER 80B1D0 LLC",
+   "OWNST": "MI",
+   "OWNSTRADD": "TESTOWNER 308903",
+   "OWNZIP": "49079",
+   "PARCEL_NO": "80-01-028-032-00",
+   "PROPCITY": "PAW PAW",
+   "PROPZIP": "49079",
+   "STATE": "MI"
+  },
+  {
+   "ADDRESSALL": "1286 TEST ST",
+   "CURRCLASS": "403",
+   "CURRHOME": 0,
+   "CURRMBORA": 0,
+   "OBJECTID": 10,
+   "OWNCITY": "PAW PAW",
+   "OWNERNAME": "TESTOWNER 912498",
+   "OWNST": "MI",
+   "OWNSTRADD": "TESTOWNER 2C0A4A",
+   "OWNZIP": "49079",
+   "PARCEL_NO": "80-01-032-005-20",
+   "PROPCITY": "PAW PAW",
+   "PROPZIP": "49079",
+   "STATE": "MI"
+  },
+  {
+   "ADDRESSALL": "6595 TEST ST",
+   "CURRCLASS": "401",
+   "CURRHOME": 50,
+   "CURRMBORA": 9200,
+   "OBJECTID": 11,
+   "OWNCITY": "GOBLES",
+   "OWNERNAME": "TESTOWNER 1A4DC9",
+   "OWNST": "MI",
+   "OWNSTRADD": "TESTOWNER 2B52CB",
+   "OWNZIP": "49055",
+   "PARCEL_NO": "80-01-004-001-30",
+   "PROPCITY": "GOBLES",
+   "PROPZIP": "49055",
+   "STATE": "MI"
+  },
+  {
+   "ADDRESSALL": "6490 TEST ST",
+   "CURRCLASS": "401",
+   "CURRHOME": 100,
+   "CURRMBORA": 170600,
+   "OBJECTID": 12,
+   "OWNCITY": "GOBLES",
+   "OWNERNAME": "TESTOWNER A7900E",
+   "OWNST": "MI",
+   "OWNSTRADD": "TESTOWNER A46480",
+   "OWNZIP": "49055",
+   "PARCEL_NO": "80-01-300-048-00",
+   "PROPCITY": "GOBLES",
+   "PROPZIP": "49055",
+   "STATE": "MI"
+  },
+  {
+   "ADDRESSALL": "1286 TEST ST",
+   "CURRCLASS": "402",
+   "CURRHOME": 100,
+   "CURRMBORA": 14200,
+   "OBJECTID": 13,
+   "OWNCITY": "PAW PAW",
+   "OWNERNAME": "TESTOWNER 0756F9",
+   "OWNST": "MI",
+   "OWNSTRADD": "TESTOWNER A06168",
+   "OWNZIP": "49079",
+   "PARCEL_NO": "80-01-200-001-60",
+   "PROPCITY": "PAW PAW",
+   "PROPZIP": "49079",
+   "STATE": "MI"
+  },
+  {
+   "ADDRESSALL": "5331 TEST ST",
+   "CURRCLASS": "401",
+   "CURRHOME": 100,
+   "CURRMBORA": 126900,
+   "OBJECTID": 14,
+   "OWNCITY": "GOBLES",
+   "OWNERNAME": "TESTOWNER 13E0F0",
+   "OWNST": "MI",
+   "OWNSTRADD": "TESTOWNER 2CB9B2",
+   "OWNZIP": "49055",
+   "PARCEL_NO": "80-01-300-020-00",
+   "PROPCITY": "GOBLES",
+   "PROPZIP": "49055",
+   "STATE": "MI"
+  },
+  {
+   "ADDRESSALL": "594 TEST ST",
+   "CURRCLASS": "401",
+   "CURRHOME": 100,
+   "CURRMBORA": 114700,
+   "OBJECTID": 15,
+   "OWNCITY": "MERRILLVILLE",
+   "OWNERNAME": "TESTOWNER B7CF10",
+   "OWNST": "IN",
+   "OWNSTRADD": "TESTOWNER CFB2CB",
+   "OWNZIP": "46410",
+   "PARCEL_NO": "80-01-300-044-10",
+   "PROPCITY": "GOBLES",
+   "PROPZIP": "49055",
+   "STATE": "MI"
+  },
+  {
+   "ADDRESSALL": "4577 TEST ST",
+   "CURRCLASS": "401",
+   "CURRHOME": 100,
+   "CURRMBORA": 191400,
+   "OBJECTID": 16,
+   "OWNCITY": "KALAMAZOO",
+   "OWNERNAME": "TESTOWNER E6A6C5",
+   "OWNST": "MI",
+   "OWNSTRADD": "TESTOWNER B3E678",
+   "OWNZIP": "49009",
+   "PARCEL_NO": "80-01-300-040-00",
+   "PROPCITY": "GOBLES",
+   "PROPZIP": "49055",
+   "STATE": "MI"
+  },
+  {
+   "ADDRESSALL": "8176 TEST ST",
+   "CURRCLASS": "401",
+   "CURRHOME": 100,
+   "CURRMBORA": 122000,
+   "OBJECTID": 17,
+   "OWNCITY": "GOBLES",
+   "OWNERNAME": "TESTOWNER 845836",
+   "OWNST": "MI",
+   "OWNSTRADD": "TESTOWNER 92C33C",
+   "OWNZIP": "49055",
+   "PARCEL_NO": "80-01-300-041-00",
+   "PROPCITY": "GOBLES",
+   "PROPZIP": "49055",
+   "STATE": "MI"
+  },
+  {
+   "ADDRESSALL": "3286 TEST ST",
+   "CURRCLASS": "402",
+   "CURRHOME": 100,
+   "CURRMBORA": 42500,
+   "OBJECTID": 18,
+   "OWNCITY": "GOBLES",
+   "OWNERNAME": "TESTOWNER 2825A8",
+   "OWNST": "MI",
+   "OWNSTRADD": "TESTOWNER C1025C",
+   "OWNZIP": "49055",
+   "PARCEL_NO": "80-01-300-049-00",
+   "PROPCITY": "GOBLES",
+   "PROPZIP": "49055",
+   "STATE": "MI"
+  },
+  {
+   "ADDRESSALL": "8223 TEST ST",
+   "CURRCLASS": "401",
+   "CURRHOME": 0,
+   "CURRMBORA": 184200,
+   "OBJECTID": 19,
+   "OWNCITY": "KALAMAZOO",
+   "OWNERNAME": "TESTOWNER 69243A",
+   "OWNST": "MI",
+   "OWNSTRADD": "TESTOWNER 28E91B",
+   "OWNZIP": "49009",
+   "PARCEL_NO": "80-01-300-016-00",
+   "PROPCITY": "GOBLES",
+   "PROPZIP": "49055",
+   "STATE": "MI"
+  },
+  {
+   "ADDRESSALL": "4128 TEST ST",
+   "CURRCLASS": "401",
+   "CURRHOME": 100,
+   "CURRMBORA": 73400,
+   "OBJECTID": 20,
+   "OWNCITY": "GOBLES",
+   "OWNERNAME": "TESTOWNER AAD86E",
+   "OWNST": "MI",
+   "OWNSTRADD": "TESTOWNER B8ABF8",
+   "OWNZIP": "49055",
+   "PARCEL_NO": "80-01-005-003-00",
+   "PROPCITY": "GOBLES",
+   "PROPZIP": "49055",
+   "STATE": "MI"
+  },
+  {
+   "ADDRESSALL": "7681 TEST ST",
+   "CURRCLASS": "401",
+   "CURRHOME": 100,
+   "CURRMBORA": 67700,
+   "OBJECTID": 21,
+   "OWNCITY": "Paw Paw",
+   "OWNERNAME": "TESTOWNER F6B267",
+   "OWNST": "mi",
+   "OWNSTRADD": "TESTOWNER 4D234D",
+   "OWNZIP": "49079",
+   "PARCEL_NO": "80-01-028-039-00",
+   "PROPCITY": "PAW PAW",
+   "PROPZIP": "49079",
+   "STATE": "MI"
+  },
+  {
+   "ADDRESSALL": "781 TEST ST",
+   "CURRCLASS": "402",
+   "CURRHOME": 100,
+   "CURRMBORA": 8800,
+   "OBJECTID": 22,
+   "OWNCITY": "MATTAWAN",
+   "OWNERNAME": "TESTOWNER 0DF831",
+   "OWNST": "MI",
+   "OWNSTRADD": "TESTOWNER FC5FBE",
+   "OWNZIP": "49071",
+   "PARCEL_NO": "80-01-014-026-00",
+   "PROPCITY": "MATTAWAN",
+   "PROPZIP": "49071",
+   "STATE": "MI"
+  },
+  {
+   "ADDRESSALL": "6007 TEST ST",
+   "CURRCLASS": "401",
+   "CURRHOME": 100,
+   "CURRMBORA": 64300,
+   "OBJECTID": 23,
+   "OWNCITY": "PAW PAW",
+   "OWNERNAME": "TESTOWNER 460BA2",
+   "OWNST": "MI",
+   "OWNSTRADD": "TESTOWNER 45E108",
+   "OWNZIP": "49079",
+   "PARCEL_NO": "80-01-028-031-01",
+   "PROPCITY": "PAW PAW",
+   "PROPZIP": "49079",
+   "STATE": "MI"
+  },
+  {
+   "ADDRESSALL": "1105 TEST ST",
+   "CURRCLASS": "201",
+   "CURRHOME": 0,
+   "CURRMBORA": 51300,
+   "OBJECTID": 24,
+   "OWNCITY": "PAW PAW",
+   "OWNERNAME": "TESTOWNER 42B92F",
+   "OWNST": "MI",
+   "OWNSTRADD": "TESTOWNER 2BF14E",
+   "OWNZIP": "49079",
+   "PARCEL_NO": "80-01-028-044-00",
+   "PROPCITY": "PAW PAW",
+   "PROPZIP": "49079",
+   "STATE": "MI"
+  },
+  {
+   "ADDRESSALL": "6232 TEST ST",
+   "CURRCLASS": "401",
+   "CURRHOME": 0,
+   "CURRMBORA": 172700,
+   "OBJECTID": 25,
+   "OWNCITY": "INDIANAPOLIS",
+   "OWNERNAME": "TESTOWNER 906F02",
+   "OWNST": "IN",
+   "OWNSTRADD": "TESTOWNER 45EC47",
+   "OWNZIP": "46202",
+   "PARCEL_NO": "80-01-300-015-00",
+   "PROPCITY": "GOBLES",
+   "PROPZIP": "49055",
+   "STATE": "MI"
+  }
+ ],
+ "layer": "https://services3.arcgis.com/fOViEAUKl91t9cT6/arcgis/rest/services/Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -85.7661607,
+    42.2751786
+   ]
+  },
+  {
+   "centroid": [
+    -85.7708065,
+    42.2757974
+   ]
+  },
+  {
+   "centroid": [
+    -85.8287841,
+    42.3321558
+   ]
+  },
+  {
+   "centroid": [
+    -85.7795602,
+    42.2975524
+   ]
+  },
+  {
+   "centroid": [
+    -85.828523,
+    42.3286976
+   ]
+  },
+  {
+   "centroid": [
+    -85.8282494,
+    42.3286795
+   ]
+  },
+  {
+   "centroid": [
+    -85.8049848,
+    42.2450241
+   ]
+  },
+  {
+   "centroid": [
+    -85.7662534,
+    42.2899421
+   ]
+  },
+  {
+   "centroid": [
+    -85.8251745,
+    42.2645296
+   ]
+  },
+  {
+   "centroid": [
+    -85.8629012,
+    42.2501691
+   ]
+  },
+  {
+   "centroid": [
+    -85.8287994,
+    42.3287154
+   ]
+  },
+  {
+   "centroid": [
+    -85.8284823,
+    42.3290616
+   ]
+  },
+  {
+   "centroid": [
+    -85.8619454,
+    42.2458805
+   ]
+  },
+  {
+   "centroid": [
+    -85.8235956,
+    42.3298225
+   ]
+  },
+  {
+   "centroid": [
+    -85.8278404,
+    42.3290216
+   ]
+  },
+  {
+   "centroid": [
+    -85.8270016,
+    42.329024
+   ]
+  },
+  {
+   "centroid": [
+    -85.8271868,
+    42.3290038
+   ]
+  },
+  {
+   "centroid": [
+    -85.8286671,
+    42.3290768
+   ]
+  },
+  {
+   "centroid": [
+    -85.8230876,
+    42.3302372
+   ]
+  },
+  {
+   "centroid": [
+    -85.8449955,
+    42.3249481
+   ]
+  },
+  {
+   "centroid": [
+    -85.8257053,
+    42.2644163
+   ]
+  },
+  {
+   "centroid": [
+    -85.7854985,
+    42.2913471
+   ]
+  },
+  {
+   "centroid": [
+    -85.8249702,
+    42.2643759
+   ]
+  },
+  {
+   "centroid": [
+    -85.8259994,
+    42.2666613
+   ]
+  },
+  {
+   "centroid": [
+    -85.8229915,
+    42.3303622
+   ]
+  }
+ ],
+ "where": "1=1"
+}

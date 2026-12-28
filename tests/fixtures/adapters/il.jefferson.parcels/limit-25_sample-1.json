@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "PIN": "1634300005",
+   "class": 11,
+   "mailto_address1": "1771 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "PLATTEVILLE CO 80651",
+   "owner1_name": "TESTOWNER E92E49",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 2,
+   "PIN": "1335400004",
+   "class": 11,
+   "mailto_address1": "6401 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "SCHELLER IL 62883",
+   "owner1_name": "TESTOWNER ED9C5E",
+   "site_address": "1044 TEST ST"
+  },
+  {
+   "OBJECTID": 3,
+   "PIN": "1636300003",
+   "class": 21,
+   "mailto_address1": "1162 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "BENTON IL 62812",
+   "owner1_name": "TESTOWNER 088D1F",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 4,
+   "PIN": "1635400005",
+   "class": 21,
+   "mailto_address1": "1162 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "BENTON IL 62812",
+   "owner1_name": "TESTOWNER 92BFA2",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 5,
+   "PIN": "1532300007",
+   "class": 30,
+   "mailto_address1": "1681 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "EWING IL 62836",
+   "owner1_name": "TESTOWNER 542333",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 6,
+   "PIN": "1635300008",
+   "class": 40,
+   "mailto_address1": "8465 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "BELLE RIVE IL 62810",
+   "owner1_name": "TESTOWNER 7FDF06",
+   "site_address": "2617 TEST ST"
+  },
+  {
+   "OBJECTID": 7,
+   "PIN": "1020100014",
+   "class": 40,
+   "mailto_address1": "3124 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "WALTONVILLE IL 62894",
+   "owner1_name": "TESTOWNER F839ED",
+   "site_address": "8328 TEST ST"
+  },
+  {
+   "OBJECTID": 8,
+   "PIN": "1020100005",
+   "class": 40,
+   "mailto_address1": "6252 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "WALTONVILLE IL 62894",
+   "owner1_name": "TESTOWNER DE0AD5",
+   "site_address": "5822 TEST ST"
+  },
+  {
+   "OBJECTID": 9,
+   "PIN": "1121277002",
+   "class": 21,
+   "mailto_address1": "3399 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "MT VERNON IL 62864",
+   "owner1_name": "TESTOWNER FED7EB",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 10,
+   "PIN": "1121277001",
+   "class": 21,
+   "mailto_address1": "3399 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "MT VERNON IL 62864",
+   "owner1_name": "TESTOWNER FED7EB",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 11,
+   "PIN": "1506428020",
+   "class": 40,
+   "mailto_address1": "4363 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "BONNIE IL 62816",
+   "owner1_name": "TESTOWNER 5E8345",
+   "site_address": "3099 TEST ST"
+  },
+  {
+   "OBJECTID": 12,
+   "PIN": "1022100017",
+   "class": 40,
+   "mailto_address1": "8929 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "MT VERNON IL 62864",
+   "owner1_name": "TESTOWNER 7F6DD6",
+   "site_address": "5883 TEST ST"
+  },
+  {
+   "OBJECTID": 13,
+   "PIN": "1505302005",
+   "class": 40,
+   "mailto_address1": "3242 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "BONNIE IL 62816",
+   "owner1_name": "TESTOWNER 1FFD3C",
+   "site_address": "887 TEST ST"
+  },
+  {
+   "OBJECTID": 14,
+   "PIN": "1022100015",
+   "class": 30,
+   "mailto_address1": "8929 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "MT VERNON IL 62864",
+   "owner1_name": "TESTOWNER 7F6DD6",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 15,
+   "PIN": "1121251002",
+   "class": 21,
+   "mailto_address1": "3399 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "MT VERNON IL 62864",
+   "owner1_name": "TESTOWNER BA5583",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 16,
+   "PIN": "1221503001",
+   "class": 0,
+   "mailto_address1": "",
+   "mailto_address2": "",
+   "mailto_csz": "",
+   "owner1_name": "",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 17,
+   "PIN": "1223200006",
+   "class": 90,
+   "mailto_address1": "2228 TEST ST",
+   "mailto_address2": "5114 TEST ST",
+   "mailto_csz": "SPRINGFIELD IL 62706",
+   "owner1_name": "TESTOWNER A52D53",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 18,
+   "PIN": "1223200019",
+   "class": 21,
+   "mailto_address1": "3306 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "BLUFORD IL 62814",
+   "owner1_name": "TESTOWNER 8A0AC9",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 19,
+   "PIN": "1121100003",
+   "class": 11,
+   "mailto_address1": "7455 TEST ST",
+   "mailto_address2": "657 TEST ST",
+   "mailto_csz": "MT VERNON IL 62864",
+   "owner1_name": "TESTOWNER BB32D1",
+   "site_address": "4184 TEST ST"
+  },
+  {
+   "OBJECTID": 20,
+   "PIN": "1120251002",
+   "class": 21,
+   "mailto_address1": "7455 TEST ST",
+   "mailto_address2": "657 TEST ST",
+   "mailto_csz": "MT VERNON IL 62864",
+   "owner1_name": "TESTOWNER BB32D1",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 21,
+   "PIN": "1223200025",
+   "class": 21,
+   "mailto_address1": "2372 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "WATERLOO IL 62298",
+   "owner1_name": "TESTOWNER 67D50D",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 22,
+   "PIN": "1021200005",
+   "class": 40,
+   "mailto_address1": "1396 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "MT VERNON IL 62864",
+   "owner1_name": "TESTOWNER E7B4E7",
+   "site_address": "1574 TEST ST"
+  },
+  {
+   "OBJECTID": 23,
+   "PIN": "0924200013",
+   "class": 11,
+   "mailto_address1": "6269 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "WALTONVILLE IL 62894",
+   "owner1_name": "TESTOWNER 8A917D",
+   "site_address": "2520 TEST ST"
+  },
+  {
+   "OBJECTID": 24,
+   "PIN": "0919200007",
+   "class": 21,
+   "mailto_address1": "5622 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "ASHLEY IL 62808",
+   "owner1_name": "TESTOWNER 8571F9",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 25,
+   "PIN": "1223100012",
+   "class": 21,
+   "mailto_address1": "2372 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "WATERLOO IL 62298",
+   "owner1_name": "TESTOWNER 67D50D",
+   "site_address": ""
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_JeffersonIL2/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -88.7530033,
+    38.1261404
+   ]
+  },
+  {
+   "centroid": [
+    -89.0591886,
+    38.1250924
+   ]
+  },
+  {
+   "centroid": [
+    -88.7208515,
+    38.1262872
+   ]
+  },
+  {
+   "centroid": [
+    -88.7254713,
+    38.1263368
+   ]
+  },
+  {
+   "centroid": [
+    -88.8997306,
+    38.12637
+   ]
+  },
+  {
+   "centroid": [
+    -88.7328552,
+    38.12731
+   ]
+  },
+  {
+   "centroid": [
+    -89.0156748,
+    38.2506384
+   ]
+  },
+  {
+   "centroid": [
+    -89.0163603,
+    38.2510712
+   ]
+  },
+  {
+   "centroid": [
+    -88.8709103,
+    38.2518639
+   ]
+  },
+  {
+   "centroid": [
+    -88.8738525,
+    38.2518893
+   ]
+  },
+  {
+   "centroid": [
+    -88.9083888,
+    38.2041999
+   ]
+  },
+  {
+   "centroid": [
+    -88.9839931,
+    38.2519325
+   ]
+  },
+  {
+   "centroid": [
+    -88.9057663,
+    38.2044777
+   ]
+  },
+  {
+   "centroid": [
+    -88.985434,
+    38.2519361
+   ]
+  },
+  {
+   "centroid": [
+    -88.8773808,
+    38.2519196
+   ]
+  },
+  {
+   "centroid": [
+    -88.7746501,
+    38.2517403
+   ]
+  },
+  {
+   "centroid": [
+    -88.7238667,
+    38.2497363
+   ]
+  },
+  {
+   "centroid": [
+    -88.726622,
+    38.2532439
+   ]
+  },
+  {
+   "centroid": [
+    -88.8861917,
+    38.2520022
+   ]
+  },
+  {
+   "centroid": [
+    -88.8971992,
+    38.2520814
+   ]
+  },
+  {
+   "centroid": [
+    -88.7286726,
+    38.2528388
+   ]
+  },
+  {
+   "centroid": [
+    -88.9863414,
+    38.2520726
+   ]
+  },
+  {
+   "centroid": [
+    -89.0407528,
+    38.2510261
+   ]
+  },
+  {
+   "centroid": [
+    -89.1401672,
+    38.2507421
+   ]
+  },
+  {
+   "centroid": [
+    -88.733223,
+    38.253025
+   ]
+  }
+ ],
+ "where": "1=1"
+}

@@ -1,0 +1,77 @@
+# Northern Bristol County, MA: Registry of Deeds index, the lien types (https://search.tauntondeeds.com/).
+# Read by src/equity/adapters/bristol_north.py. The registry covers Attleboro, Berkley, Dighton,
+# Easton, Mansfield, North Attleborough, Norton, Raynham, Rehoboth, Seekonk and Taunton; the rest
+# of Bristol County records at Fall River and New Bedford, which this source does not hold.
+#
+# Codes are the type names a result row shows; type_id is the site's own id in the form's list.
+# years: how many years one partition covers (absent: the whole window). cites: the linked types
+# the ref means.
+#
+# Sides checked on up to 60 live rows of each type on 2026-12-22 (names under B, M and S, whole
+# window) and on every execution of June 2026: the TOR side of an execution, attachment, tax
+# lien or tax taking is the debtor or owner and the TEE side the creditor; releases and
+# redemptions turn that around. Tax liens and takings name only the TOR side. A judgment names
+# one side only (people and companies, TOR), without saying whether it is the party that owes:
+# other/other. Every sampled federal or state tax lien release, and every redemption, links the
+# lien or taking it ends.
+#
+# INSTRUMENT OF TAKING is a town's tax taking (G.L. c. 60, s. 54): the town's lien for unpaid
+# tax, ended by an INSTRUMENT OF REDMPTION (the site's spelling).
+#
+# TODO(Brandon): confirm
+#  - ATTACHMENT is a lien taken before judgment; no doc type says that, so it loads as OTHER
+#    with debtor and creditor roles.
+#  - left out: MED TAX LIEN ASSIST OR EMRG (100591) and its release (101202), the state's lien
+#    for medical assistance paid (it says the owner had public medical benefits); child support
+#    liens (100142, 101751; family records); the farm, forest and recreation land-use liens (a
+#    tax classification, not a debt); ORDER OF TAKING (101343, eminent domain); and two types
+#    with no document in the window (101340 SUSPENSION EXON, 101201 RELEASE OF MUNICIPAL
+#    ATTACHMENT).
+platform: bristol_north
+source_id: ma.bristol_north.recorder_liens
+name: "Northern Bristol County MA Registry of Deeds: attachments, executions, liens and releases"
+state: MA
+county_name: Bristol
+county_fips: "25005"
+base_url: https://search.tauntondeeds.com/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+index_lag_days: 14
+skip_names: ["NONE"]
+terms:
+  url: https://search.tauntondeeds.com/Default.aspx
+  summary: "Read in full 2026-12-22: the search site has no terms page, only a footer saying the documents are for informational purposes and that official copies come from the registry; nothing on automated access, bulk use or commercial use. Searching needs no login and shows no CAPTCHA; images and purchases need an account and are not read. robots.txt answers 404. Requests are spaced min_interval_s apart (config/sources.yaml)."
+  quote: "The documents provided in this web site are for informational purposes only. To obtain an official copy please contact the Northern Bristol County Registry of Deeds directly."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form posts and disclaimer click-throughs (no login, no CAPTCHA)"
+codes:
+  "EXECUTION OR SEIZURE": {type_id: "100356", years: 5, doc_type: EXECUTION, grantors: debtor, grantees: creditor}
+  "ATTACHMENT": {type_id: "100045", doc_type: OTHER, grantors: debtor, grantees: creditor}
+  "JUDGEMENT": {type_id: "100493", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "FEDERAL TAX LIEN": {type_id: "100414", doc_type: TAX_LIEN_FEDERAL, grantors: debtor, grantees: creditor}
+  "MASS TAX LIEN": {type_id: "100757", years: 5, doc_type: TAX_LIEN_STATE, grantors: debtor, grantees: creditor}
+  "NOTICE OF LIEN OR MUNICIPLE CHARGE": {type_id: "100549", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
+  "LISPENDENS OR NOTICE OF SUIT": {type_id: "100560", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "INSTRUMENT OF TAKING": {type_id: "100465", years: 5, doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  "INSTRUMENT OF REDMPTION": {type_id: "101002", years: 5, doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, cites: [INSTRUMENT OF TAKING]}
+  "ATTORNEYS LIEN": {type_id: "100046", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
+  "BRINGING FORWARD ATTACHMENT": {type_id: "101745", doc_type: OTHER, grantors: other, grantees: other, ref: extends, cites: [ATTACHMENT]}
+  "BRINGING FORWARD EXEC OR SEIZURE": {type_id: "100418", doc_type: EXTENSION, grantors: debtor, grantees: creditor, ref: extends, cites: [EXECUTION OR SEIZURE]}
+  "SHERIFFS DEED": {type_id: "101226", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "FORECLOSURE DEED": {type_id: "100408", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "TREASURERS DEED": {type_id: "101346", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "RELEASE OF ATTACHMENT": {type_id: "101192", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, cites: [ATTACHMENT, EXECUTION OR SEIZURE]}
+  "RELEASE OF EXECUTION": {type_id: "101196", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, cites: [EXECUTION OR SEIZURE]}
+  "RELEASE FEDERAL TAX LIEN": {type_id: "101199", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, cites: [FEDERAL TAX LIEN]}
+  "RELEASE OF MASS TAX LIEN": {type_id: "101203", years: 5, doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, cites: [MASS TAX LIEN]}
+  "PARTIAL DIS OR RELEASE OF ATTACHMENT": {type_id: "100961", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PARTIAL DIS OR RELEASE OF EXECUTION": {type_id: "100962", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PARTIAL RELEASE MASS TAX LIEN": {type_id: "100965", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PARTIAL RELEASE OF FEDERAL TAX LIEN": {type_id: "100964", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "SUBOR OF FEDERAL TAX LIEN": {type_id: "101772", doc_type: SUBORDINATION, grantors: other, grantees: other}
+  "SUBORDINATION OF MASS TAX LIEN": {type_id: "101778", doc_type: SUBORDINATION, grantors: other, grantees: other}
+  "REVOC FTL": {type_id: "101760", doc_type: OTHER, grantors: other, grantees: other}
+  "REVOCATION OF MTL OR RLMTL": {type_id: "101804", doc_type: OTHER, grantors: other, grantees: other}
+  "CERT NON ATTCH FTL": {type_id: "101764", doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDMENT TO FEDERAL TAX LIEN": {type_id: "101774", doc_type: OTHER, grantors: other, grantees: other}

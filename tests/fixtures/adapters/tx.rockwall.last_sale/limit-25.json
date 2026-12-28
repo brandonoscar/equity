@@ -1,0 +1,206 @@
+{
+ "layer": "https://services9.arcgis.com/9RjmpzvuPPeYSNdf/arcgis/rest/services/CAD_Data_to_Address_Lookup/FeatureServer/0",
+ "rows": [
+  {
+   "FID": 1,
+   "deeddt": 1732600800000,
+   "instrument": "20240000021079",
+   "page": " ",
+   "pid": 48052,
+   "volume": " "
+  },
+  {
+   "FID": 2,
+   "deeddt": 1146200400000,
+   "instrument": "0",
+   "page": "228",
+   "pid": 55829,
+   "volume": "4537"
+  },
+  {
+   "FID": 4,
+   "deeddt": 1629954000000,
+   "instrument": " ",
+   "page": "0000023228",
+   "pid": 47229,
+   "volume": "2021"
+  },
+  {
+   "FID": 5,
+   "deeddt": 1770357600000,
+   "instrument": "20260000003094",
+   "page": " ",
+   "pid": 54101,
+   "volume": " "
+  },
+  {
+   "FID": 6,
+   "deeddt": 1202277600000,
+   "instrument": " ",
+   "page": "49",
+   "pid": 47423,
+   "volume": "5366"
+  },
+  {
+   "FID": 7,
+   "deeddt": 1495170000000,
+   "instrument": " ",
+   "page": "0000008875",
+   "pid": 51986,
+   "volume": "2017"
+  },
+  {
+   "FID": 8,
+   "deeddt": 1720501200000,
+   "instrument": "20240000013050",
+   "page": " ",
+   "pid": 48476,
+   "volume": " "
+  },
+  {
+   "FID": 10,
+   "deeddt": 1110866400000,
+   "instrument": "0",
+   "page": "00243",
+   "pid": 58922,
+   "volume": "03927"
+  },
+  {
+   "FID": 12,
+   "deeddt": 815119200000,
+   "instrument": "0",
+   "page": "183",
+   "pid": 20420,
+   "volume": "1058"
+  },
+  {
+   "FID": 13,
+   "deeddt": 1398920400000,
+   "instrument": " ",
+   "page": "0000006088",
+   "pid": 20352,
+   "volume": "2014"
+  },
+  {
+   "FID": 14,
+   "deeddt": 1625720400000,
+   "instrument": " ",
+   "page": "18496",
+   "pid": 53396,
+   "volume": "2021"
+  },
+  {
+   "FID": 15,
+   "deeddt": 1583215200000,
+   "instrument": " ",
+   "page": "0000004597",
+   "pid": 58826,
+   "volume": "2020"
+  },
+  {
+   "FID": 16,
+   "deeddt": 1060664400000,
+   "instrument": "0",
+   "page": "40",
+   "pid": 56091,
+   "volume": "3150"
+  },
+  {
+   "FID": 17,
+   "deeddt": 1377752400000,
+   "instrument": "495662",
+   "page": "175",
+   "pid": 46533,
+   "volume": "7372"
+  },
+  {
+   "FID": 18,
+   "deeddt": 1529384400000,
+   "instrument": " ",
+   "page": "0000010853",
+   "pid": 50877,
+   "volume": "2018"
+  },
+  {
+   "FID": 19,
+   "deeddt": 1009432800000,
+   "instrument": "0",
+   "page": "249",
+   "pid": 54331,
+   "volume": "2372"
+  },
+  {
+   "FID": 20,
+   "deeddt": 1764050400000,
+   "instrument": "20250000021749",
+   "page": " ",
+   "pid": 56666,
+   "volume": " "
+  },
+  {
+   "FID": 21,
+   "deeddt": 1620795600000,
+   "instrument": " ",
+   "page": "0000012970",
+   "pid": 51895,
+   "volume": "2021"
+  },
+  {
+   "FID": 22,
+   "deeddt": 1138946400000,
+   "instrument": "0",
+   "page": "109",
+   "pid": 58895,
+   "volume": "4410"
+  },
+  {
+   "FID": 23,
+   "deeddt": 1724130000000,
+   "instrument": "20240000014727",
+   "page": " ",
+   "pid": 48180,
+   "volume": " "
+  },
+  {
+   "FID": 24,
+   "deeddt": 1123218000000,
+   "instrument": "0",
+   "page": "11",
+   "pid": 57671,
+   "volume": "4145"
+  },
+  {
+   "FID": 25,
+   "deeddt": 1280898000000,
+   "instrument": " ",
+   "page": "190",
+   "pid": 57658,
+   "volume": "6191"
+  },
+  {
+   "FID": 26,
+   "deeddt": 1562648400000,
+   "instrument": " ",
+   "page": "0000011229",
+   "pid": 58841,
+   "volume": "2019"
+  },
+  {
+   "FID": 27,
+   "deeddt": 1660366800000,
+   "instrument": " ",
+   "page": "0000018614",
+   "pid": 57413,
+   "volume": " "
+  },
+  {
+   "FID": 28,
+   "deeddt": 1496293200000,
+   "instrument": " ",
+   "page": "0000009885",
+   "pid": 52695,
+   "volume": "2017"
+  }
+ ],
+ "where": "(deeddt > DATE '1900-01-02' AND deeddt <= CURRENT_TIMESTAMP)"
+}

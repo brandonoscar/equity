@@ -1,0 +1,51 @@
+{
+ "rows": [
+  {
+   "amount_due": "180.27",
+   "bill": "2022-000155223",
+   "cost": "145.00",
+   "description": "TESTOWNER C31E63",
+   "issue_date": "2022-10-21",
+   "lien_date": "2021-12-31",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "map_number": "071-00-00-033.01",
+   "market_value": "3700",
+   "notice": "000155223",
+   "owner": "TESTOWNER 47B87D",
+   "penalty": "4.60",
+   "property_address": "",
+   "status": "Unpaid",
+   "tax_id": "",
+   "tax_year": "2022"
+  },
+  {
+   "amount_due": "337.81",
+   "bill": "2022-000190223",
+   "cost": "145.00",
+   "description": "TESTOWNER 2261C2",
+   "issue_date": "2022-10-21",
+   "lien_date": "2021-12-31",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "map_number": "105-04-04-003.50",
+   "market_value": "5800",
+   "notice": "000190223",
+   "owner": "TESTOWNER 10036A",
+   "penalty": "25.15",
+   "property_address": "",
+   "status": "Unpaid",
+   "tax_id": "",
+   "tax_year": "2022"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "year": "2022"
+ },
+ "url": "https://allendaletreasurer.qpaybill.com"
+}

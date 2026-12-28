@@ -1,0 +1,181 @@
+{
+ "layer": "https://services1.arcgis.com/3wpOgOChiWXPeFWB/arcgis/rest/services/Manassas_Parcels/FeatureServer/0",
+ "rows": [
+  {
+   "DEED_BOOK_PAGE": "2478/1658",
+   "OBJECTID": 1,
+   "SALE_DATE": "08/29/1997",
+   "SALE_PRICE": 70000,
+   "TAXMAP": "    090-17-00-3-64"
+  },
+  {
+   "DEED_BOOK_PAGE": "202003060018152",
+   "OBJECTID": 2,
+   "SALE_DATE": "03/06/2020",
+   "SALE_PRICE": null,
+   "TAXMAP": "    090-17-00-3-61"
+  },
+  {
+   "DEED_BOOK_PAGE": "201407310054704",
+   "OBJECTID": 3,
+   "SALE_DATE": "07/31/2014",
+   "SALE_PRICE": 132500,
+   "TAXMAP": "    090-17-00-3-65"
+  },
+  {
+   "DEED_BOOK_PAGE": "201911190085893",
+   "OBJECTID": 4,
+   "SALE_DATE": "11/19/2019",
+   "SALE_PRICE": 165000,
+   "TAXMAP": "    090-17-00-3-62"
+  },
+  {
+   "DEED_BOOK_PAGE": "202007010052743",
+   "OBJECTID": 5,
+   "SALE_DATE": "07/01/2020",
+   "SALE_PRICE": 175000,
+   "TAXMAP": "    090-17-00-3-59"
+  },
+  {
+   "DEED_BOOK_PAGE": "201905100031245",
+   "OBJECTID": 6,
+   "SALE_DATE": "05/10/2019",
+   "SALE_PRICE": null,
+   "TAXMAP": "    090-17-00-3-56"
+  },
+  {
+   "DEED_BOOK_PAGE": "202405080023740",
+   "OBJECTID": 7,
+   "SALE_DATE": "05/08/2024",
+   "SALE_PRICE": 287500,
+   "TAXMAP": "    090-17-00-3-53"
+  },
+  {
+   "DEED_BOOK_PAGE": "202308140042251",
+   "OBJECTID": 8,
+   "SALE_DATE": "08/14/2023",
+   "SALE_PRICE": 220000,
+   "TAXMAP": "    090-17-00-3-50"
+  },
+  {
+   "DEED_BOOK_PAGE": "202106040067578",
+   "OBJECTID": 9,
+   "SALE_DATE": "06/04/2021",
+   "SALE_PRICE": 194000,
+   "TAXMAP": "    090-17-00-3-47"
+  },
+  {
+   "DEED_BOOK_PAGE": "202207270056119",
+   "OBJECTID": 10,
+   "SALE_DATE": "07/27/2022",
+   "SALE_PRICE": 221000,
+   "TAXMAP": "    090-17-00-3-44"
+  },
+  {
+   "DEED_BOOK_PAGE": "202408050040991",
+   "OBJECTID": 11,
+   "SALE_DATE": "08/05/2024",
+   "SALE_PRICE": 269800,
+   "TAXMAP": "    090-17-00-3-48"
+  },
+  {
+   "DEED_BOOK_PAGE": "201702010009086",
+   "OBJECTID": 12,
+   "SALE_DATE": "02/01/2017",
+   "SALE_PRICE": 144000,
+   "TAXMAP": "    090-17-00-3-45"
+  },
+  {
+   "DEED_BOOK_PAGE": "202112280141602",
+   "OBJECTID": 13,
+   "SALE_DATE": "12/28/2021",
+   "SALE_PRICE": 132500,
+   "TAXMAP": "    090-17-00-2-41"
+  },
+  {
+   "DEED_BOOK_PAGE": "201809200069192",
+   "OBJECTID": 14,
+   "SALE_DATE": "09/20/2018",
+   "SALE_PRICE": 153000,
+   "TAXMAP": "    090-17-00-2-38"
+  },
+  {
+   "DEED_BOOK_PAGE": "202201070001989",
+   "OBJECTID": 15,
+   "SALE_DATE": "01/07/2022",
+   "SALE_PRICE": 122500,
+   "TAXMAP": "    090-17-00-2-42"
+  },
+  {
+   "DEED_BOOK_PAGE": "202407090035420",
+   "OBJECTID": 16,
+   "SALE_DATE": "07/09/2024",
+   "SALE_PRICE": null,
+   "TAXMAP": "    090-17-00-2-39"
+  },
+  {
+   "DEED_BOOK_PAGE": "201711160086701",
+   "OBJECTID": 17,
+   "SALE_DATE": "11/16/2017",
+   "SALE_PRICE": null,
+   "TAXMAP": "    090-17-00-2-35"
+  },
+  {
+   "DEED_BOOK_PAGE": "1476/1519",
+   "OBJECTID": 18,
+   "SALE_DATE": "05/13/1987",
+   "SALE_PRICE": 68490,
+   "TAXMAP": "    090-17-00-2-32"
+  },
+  {
+   "DEED_BOOK_PAGE": "202206030043042",
+   "OBJECTID": 19,
+   "SALE_DATE": "06/03/2022",
+   "SALE_PRICE": 235000,
+   "TAXMAP": "    090-17-00-2-28"
+  },
+  {
+   "DEED_BOOK_PAGE": "201905100031247",
+   "OBJECTID": 20,
+   "SALE_DATE": "05/10/2019",
+   "SALE_PRICE": null,
+   "TAXMAP": "    090-17-00-2-25"
+  },
+  {
+   "DEED_BOOK_PAGE": "202607080041277",
+   "OBJECTID": 21,
+   "SALE_DATE": "07/08/2026",
+   "SALE_PRICE": 251400,
+   "TAXMAP": "    090-17-00-2-26"
+  },
+  {
+   "DEED_BOOK_PAGE": "201609200076101",
+   "OBJECTID": 22,
+   "SALE_DATE": "09/20/2016",
+   "SALE_PRICE": 165000,
+   "TAXMAP": "    090-17-00-1-22"
+  },
+  {
+   "DEED_BOOK_PAGE": "202308300004537",
+   "OBJECTID": 23,
+   "SALE_DATE": "08/30/2023",
+   "SALE_PRICE": null,
+   "TAXMAP": "    090-17-00-1-23"
+  },
+  {
+   "DEED_BOOK_PAGE": "202206270048161",
+   "OBJECTID": 24,
+   "SALE_DATE": "06/27/2022",
+   "SALE_PRICE": null,
+   "TAXMAP": "    090-17-00-1-19"
+  },
+  {
+   "DEED_BOOK_PAGE": "201608220066569",
+   "OBJECTID": 25,
+   "SALE_DATE": "08/22/2016",
+   "SALE_PRICE": 125000,
+   "TAXMAP": "    090-17-00-1-20"
+  }
+ ],
+ "where": "(SALE_DATE > ' ')"
+}

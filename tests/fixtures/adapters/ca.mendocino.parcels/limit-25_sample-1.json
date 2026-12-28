@@ -1,0 +1,333 @@
+{
+ "attributes": [
+  {
+   "APN": "04608040",
+   "CLASS_CD": "02",
+   "OBJECTID": 1,
+   "SITUS_ADD": "TESTOWNER ADAA5F",
+   "SITUS_CITY": "PHILO"
+  },
+  {
+   "APN": "04655088",
+   "CLASS_CD": "64",
+   "OBJECTID": 2,
+   "SITUS_ADD": "TESTOWNER D5E5A5",
+   "SITUS_CITY": "BOONVILLE"
+  },
+  {
+   "APN": "05349010",
+   "CLASS_CD": "63",
+   "OBJECTID": 3,
+   "SITUS_ADD": "TESTOWNER B1F12E",
+   "SITUS_CITY": "LAYTONVILLE"
+  },
+  {
+   "APN": "12129044",
+   "CLASS_CD": "14",
+   "OBJECTID": 4,
+   "SITUS_ADD": "TESTOWNER 5720F5",
+   "SITUS_CITY": "LITTLE RIVER"
+  },
+  {
+   "APN": "00725028",
+   "CLASS_CD": "00",
+   "OBJECTID": 5,
+   "SITUS_ADD": "TESTOWNER 05904B",
+   "SITUS_CITY": "WILLITS"
+  },
+  {
+   "APN": "00805627",
+   "CLASS_CD": "12",
+   "OBJECTID": 6,
+   "SITUS_ADD": "TESTOWNER 12B49F",
+   "SITUS_CITY": "FORT BRAGG"
+  },
+  {
+   "APN": "01271057",
+   "CLASS_CD": "64",
+   "OBJECTID": 7,
+   "SITUS_ADD": "TESTOWNER 04D9E7",
+   "SITUS_CITY": "LEGGETT"
+  },
+  {
+   "APN": "01271060",
+   "CLASS_CD": "64",
+   "OBJECTID": 8,
+   "SITUS_ADD": "TESTOWNER 04D9E7",
+   "SITUS_CITY": "LEGGETT"
+  },
+  {
+   "APN": "01355036",
+   "CLASS_CD": "54",
+   "OBJECTID": 9,
+   "SITUS_ADD": "TESTOWNER 5FC807",
+   "SITUS_CITY": " "
+  },
+  {
+   "APN": "01355033",
+   "CLASS_CD": "54",
+   "OBJECTID": 10,
+   "SITUS_ADD": "TESTOWNER 5FC807",
+   "SITUS_CITY": " "
+  },
+  {
+   "APN": "01355035",
+   "CLASS_CD": "54",
+   "OBJECTID": 11,
+   "SITUS_ADD": "TESTOWNER 5FC807",
+   "SITUS_CITY": " "
+  },
+  {
+   "APN": "01366071",
+   "CLASS_CD": "64",
+   "OBJECTID": 12,
+   "SITUS_ADD": "TESTOWNER 5FC807",
+   "SITUS_CITY": " "
+  },
+  {
+   "APN": "03719033",
+   "CLASS_CD": "67",
+   "OBJECTID": 13,
+   "SITUS_ADD": "TESTOWNER 047C1C",
+   "SITUS_CITY": "WILLITS"
+  },
+  {
+   "APN": "03727024",
+   "CLASS_CD": "55",
+   "OBJECTID": 14,
+   "SITUS_ADD": "TESTOWNER EFDB8F",
+   "SITUS_CITY": "WILLITS"
+  },
+  {
+   "APN": "02129055",
+   "CLASS_CD": "67",
+   "OBJECTID": 15,
+   "SITUS_ADD": "TESTOWNER 5FC807",
+   "SITUS_CITY": " "
+  },
+  {
+   "APN": "03222229",
+   "CLASS_CD": "54",
+   "OBJECTID": 16,
+   "SITUS_ADD": "TESTOWNER 5FC807",
+   "SITUS_CITY": " "
+  },
+  {
+   "APN": "03245044",
+   "CLASS_CD": "00",
+   "OBJECTID": 17,
+   "SITUS_ADD": "TESTOWNER 353011",
+   "SITUS_CITY": "COVELO"
+  },
+  {
+   "APN": "03317253",
+   "CLASS_CD": "54",
+   "OBJECTID": 18,
+   "SITUS_ADD": "TESTOWNER 12C7CC",
+   "SITUS_CITY": "DOS RIOS"
+  },
+  {
+   "APN": "03412181",
+   "CLASS_CD": "54",
+   "OBJECTID": 19,
+   "SITUS_ADD": "TESTOWNER 6C3A0A",
+   "SITUS_CITY": "COVELO"
+  },
+  {
+   "APN": "03412178",
+   "CLASS_CD": "54",
+   "OBJECTID": 20,
+   "SITUS_ADD": "TESTOWNER 683655",
+   "SITUS_CITY": "COVELO"
+  },
+  {
+   "APN": "03412183",
+   "CLASS_CD": "54",
+   "OBJECTID": 21,
+   "SITUS_ADD": "TESTOWNER 39DAE6",
+   "SITUS_CITY": "COVELO"
+  },
+  {
+   "APN": "03419039",
+   "CLASS_CD": "53",
+   "OBJECTID": 22,
+   "SITUS_ADD": "TESTOWNER 16F695",
+   "SITUS_CITY": "COVELO"
+  },
+  {
+   "APN": "03427066",
+   "CLASS_CD": "01",
+   "OBJECTID": 23,
+   "SITUS_ADD": "TESTOWNER D34608",
+   "SITUS_CITY": "COVELO"
+  },
+  {
+   "APN": "04606060",
+   "CLASS_CD": "32",
+   "OBJECTID": 24,
+   "SITUS_ADD": "TESTOWNER 5003E4",
+   "SITUS_CITY": "PHILO"
+  },
+  {
+   "APN": "04607026",
+   "CLASS_CD": "00",
+   "OBJECTID": 25,
+   "SITUS_ADD": "TESTOWNER 9CCFEF",
+   "SITUS_CITY": "PHILO"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/8y4r60VTvWj2wnDH/arcgis/rest/services/Parcels_Public_/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -123.4307311,
+    39.0650188
+   ]
+  },
+  {
+   "centroid": [
+    -123.3689103,
+    39.06983
+   ]
+  },
+  {
+   "centroid": [
+    -123.5771245,
+    39.8325579
+   ]
+  },
+  {
+   "centroid": [
+    -123.7878641,
+    39.2710369
+   ]
+  },
+  {
+   "centroid": [
+    -123.3425205,
+    39.3802747
+   ]
+  },
+  {
+   "centroid": [
+    -123.8050916,
+    39.445793
+   ]
+  },
+  {
+   "centroid": [
+    -123.6276474,
+    39.8188008
+   ]
+  },
+  {
+   "centroid": [
+    -123.6227007,
+    39.8164817
+   ]
+  },
+  {
+   "centroid": [
+    -123.4887777,
+    39.7738855
+   ]
+  },
+  {
+   "centroid": [
+    -123.4927131,
+    39.7920114
+   ]
+  },
+  {
+   "centroid": [
+    -123.5083405,
+    39.7909074
+   ]
+  },
+  {
+   "centroid": [
+    -123.6522793,
+    39.7076153
+   ]
+  },
+  {
+   "centroid": [
+    -123.2998472,
+    39.530914
+   ]
+  },
+  {
+   "centroid": [
+    -123.3003903,
+    39.5324534
+   ]
+  },
+  {
+   "centroid": [
+    -123.5096587,
+    39.4112575
+   ]
+  },
+  {
+   "centroid": [
+    -123.4410822,
+    39.8262131
+   ]
+  },
+  {
+   "centroid": [
+    -123.2503037,
+    39.8278033
+   ]
+  },
+  {
+   "centroid": [
+    -123.335593,
+    39.7173784
+   ]
+  },
+  {
+   "centroid": [
+    -123.2342118,
+    39.76155
+   ]
+  },
+  {
+   "centroid": [
+    -123.2382733,
+    39.7658519
+   ]
+  },
+  {
+   "centroid": [
+    -123.229287,
+    39.7631735
+   ]
+  },
+  {
+   "centroid": [
+    -123.2476126,
+    39.796026
+   ]
+  },
+  {
+   "centroid": [
+    -123.22511,
+    39.7595375
+   ]
+  },
+  {
+   "centroid": [
+    -123.4395484,
+    39.0625618
+   ]
+  },
+  {
+   "centroid": [
+    -123.4399547,
+    39.061094
+   ]
+  }
+ ],
+ "where": "1=1"
+}

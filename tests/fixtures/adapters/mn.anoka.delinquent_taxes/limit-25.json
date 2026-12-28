@@ -1,0 +1,180 @@
+{
+ "rows": [
+  {
+   "others": "TESTOWNER BE3747",
+   "owner": "TESTOWNER BCB815",
+   "parcel_id": "29-32-24-14-0016",
+   "tax_year": "2025",
+   "total": "1,870.03"
+  },
+  {
+   "others": "TESTOWNER 7263AD",
+   "owner": "TESTOWNER 339E89",
+   "parcel_id": "34-32-24-43-0009",
+   "tax_year": "2025",
+   "total": "2,492.11"
+  },
+  {
+   "others": "",
+   "owner": "TESTOWNER CF28A9",
+   "parcel_id": "09-32-24-21-0006",
+   "tax_year": "2025",
+   "total": "4,467.06"
+  },
+  {
+   "others": "TESTOWNER 54668F",
+   "owner": "TESTOWNER 52404B",
+   "parcel_id": "29-32-24-43-0043",
+   "tax_year": "2025",
+   "total": "2,371.66"
+  },
+  {
+   "others": "",
+   "owner": "TESTOWNER D30CCD",
+   "parcel_id": "15-32-24-32-0034",
+   "tax_year": "2025",
+   "total": "2,060.76"
+  },
+  {
+   "others": "",
+   "owner": "TESTOWNER CFEBE6",
+   "parcel_id": "15-32-24-22-0004",
+   "tax_year": "2025",
+   "total": "37.34"
+  },
+  {
+   "others": "TESTOWNER 428C00",
+   "owner": "TESTOWNER 794A64",
+   "parcel_id": "15-32-24-21-0001",
+   "tax_year": "2025",
+   "total": "1,779.73"
+  },
+  {
+   "others": "TESTOWNER 1C511C",
+   "owner": "TESTOWNER 8F1C36",
+   "parcel_id": "15-32-24-22-0015",
+   "tax_year": "2025",
+   "total": "1,787.72"
+  },
+  {
+   "others": "TESTOWNER 94BF28",
+   "owner": "TESTOWNER 41611B",
+   "parcel_id": "33-32-24-11-0008",
+   "tax_year": "2025",
+   "total": "491.86"
+  },
+  {
+   "others": "",
+   "owner": "TESTOWNER 805199",
+   "parcel_id": "25-32-24-41-0042",
+   "tax_year": "2025",
+   "total": "6,510.95"
+  },
+  {
+   "others": "",
+   "owner": "TESTOWNER 805199",
+   "parcel_id": "26-32-24-42-0035",
+   "tax_year": "2025",
+   "total": "3,816.80"
+  },
+  {
+   "others": "",
+   "owner": "TESTOWNER 461C1F",
+   "parcel_id": "36-32-24-22-0043",
+   "tax_year": "2025",
+   "total": "4,792.30"
+  },
+  {
+   "others": "",
+   "owner": "TESTOWNER 0EB96F LLC",
+   "parcel_id": "27-32-24-33-0087",
+   "tax_year": "2025",
+   "total": "1,186.77"
+  },
+  {
+   "others": "",
+   "owner": "TESTOWNER 72732D LLC",
+   "parcel_id": "29-32-24-24-0017",
+   "tax_year": "2025",
+   "total": "4,348.30"
+  },
+  {
+   "others": "",
+   "owner": "TESTOWNER 3DC5D2",
+   "parcel_id": "12-32-24-11-0010",
+   "tax_year": "2025",
+   "total": "7,137.28"
+  },
+  {
+   "others": "",
+   "owner": "TESTOWNER 512956 LLC",
+   "parcel_id": "32-32-24-13-0023",
+   "tax_year": "2025",
+   "total": "1,323.32"
+  },
+  {
+   "others": "",
+   "owner": "TESTOWNER B74846",
+   "parcel_id": "32-32-24-14-0071",
+   "tax_year": "2025",
+   "total": "2,300.55"
+  },
+  {
+   "others": "",
+   "owner": "TESTOWNER 350467",
+   "parcel_id": "32-32-24-41-0002",
+   "tax_year": "2025",
+   "total": "1,503.15"
+  },
+  {
+   "others": "",
+   "owner": "TESTOWNER EB9217 LLC",
+   "parcel_id": "36-32-24-22-0005",
+   "tax_year": "2025",
+   "total": "3,930.35"
+  },
+  {
+   "others": "",
+   "owner": "TESTOWNER 55E6C7",
+   "parcel_id": "32-32-24-23-0024",
+   "tax_year": "2025",
+   "total": "31.66"
+  },
+  {
+   "others": "",
+   "owner": "TESTOWNER 5FC064",
+   "parcel_id": "18-32-24-14-0009",
+   "tax_year": "2025",
+   "total": "92.71"
+  },
+  {
+   "others": "",
+   "owner": "TESTOWNER F5A92D",
+   "parcel_id": "33-32-24-34-0034",
+   "tax_year": "2025",
+   "total": "4,384.34"
+  },
+  {
+   "others": "",
+   "owner": "TESTOWNER B750F6 LLC",
+   "parcel_id": "05-32-24-33-0005",
+   "tax_year": "2025",
+   "total": "3,532.23"
+  },
+  {
+   "others": "",
+   "owner": "TESTOWNER 5D986D",
+   "parcel_id": "27-32-24-31-0014",
+   "tax_year": "2025",
+   "total": "4,648.73"
+  },
+  {
+   "others": "TESTOWNER 984BEF",
+   "owner": "TESTOWNER 6B8CB3",
+   "parcel_id": "09-32-24-31-0011",
+   "tax_year": "2025",
+   "total": "1,543.12"
+  }
+ ],
+ "url": "https://www.anokacountymn.gov/DocumentCenter/View/40068"
+}

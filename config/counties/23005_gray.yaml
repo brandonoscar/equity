@@ -1,0 +1,37 @@
+source_id: me.gray.parcels
+state: ME
+# Town of Gray (ME, Cumberland County) parcels with the assessor's records (4,997 rows with an
+# owner on 2026-12-23, data edited 2026-10-06): owner, mailing address, property address, values.
+# me.statewide.parcels also names owners, but as each town last sent them in, years ago for most
+# towns; this is the town's own current list.
+layer_url: https://services9.arcgis.com/6rdFM2yuFcLY3Shu/arcgis/rest/services/TaxParcels2026/FeatureServer/12
+filter: "MapLot IS NOT NULL AND Owner_Name > ' '"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "005"}
+# The state's id is the town geocode, '_' and the map-lot: the prefix makes the two sources
+# meet on the same parcel (me.statewide.parcels STATE_ID).
+parcel_id_prefix: "05100_"
+fields:
+  parcel_id: MapLot
+  owner1: Owner_Name
+  mail_line1: Address1
+  mail_line2: Addres2
+  mail_city: City
+  mail_state: State
+  mail_zip: Zip
+  situs_line1: Location_1
+  situs_state: {const: ME}
+  land_value: LandValue
+  bldg_value: BuildingValue
+  total_value: TotalValue
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+value_basis: "Assessor's values; the layer has no tax-year field, so they are recorded as observed on the retrieval date."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=2a03fa0b584849df9499130817eca87a
+  summary: "Town of Gray, ME ArcGIS Online item 'TaxParcels2026', public feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

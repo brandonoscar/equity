@@ -1,0 +1,43 @@
+source_id: ak.valdez.parcels
+state: AK
+# City of Valdez 'Parcels2' (ArcGIS Online item owner JPomplun_COV, City of Valdez GIS; layer 0,
+# 4,114 rows on 2026-12-18, UPDATED '12-4-2026' on every row): parcels joined with the city tax
+# roll (TAXYEAR 2027 on 2,544 rows): owners, mailing address, street address, zoning, land use,
+# assessed land/improvement/total value. Covers the City of Valdez only: the Chugach Census Area
+# has no borough; the rest of the census area is not in this layer. The older PUB_PARCELS
+# service on the same account (tax year 2022, last edited 2023-06) is not used.
+# 1,570 polygons have no tax-roll row (blank owner, address and TAXYEAR, values 0); 50 carry the
+# placeholder PIDN '<Null>' or ' ' and are left out by the filter.
+# StreetAddr (GIS street address, 3,028 rows) is the situs line; PADDRESS (the tax roll's
+# 'LINE CITY, ST ZIP' string) is not mapped. YEAR_BUILT is not mapped ('1975' on 427 of 1,348
+# filled rows, not documented). Legal, plat and flood-zone columns are not mapped.
+layer_url: https://services5.arcgis.com/pDiwEHErgACQrcA3/arcgis/rest/services/Parcels2/FeatureServer/0
+filter: "PIDN IS NOT NULL AND PIDN <> '' AND PIDN <> ' ' AND PIDN <> '<Null>'"
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "063"}
+fields:
+  parcel_id: PIDN        # '71000080210'
+  owner1: OWNER1
+  owner2: OWNER2
+  mail_line1: MADDRESS
+  mail_city: M_CITY
+  mail_state: M_ST
+  mail_zip: M_ZIP
+  situs_line1: StreetAddr
+  situs_state: {const: AK}
+  land_value: LAND_VAL
+  bldg_value: IMPR_VAL
+  total_value: TOT_VAL
+  tax_year: TAXYEAR
+  zoning: ZoningLetr
+  land_use_desc: USE_CODE
+value_basis: "LAND_VAL / IMPR_VAL / TOT_VAL = City of Valdez assessed land, improvement and total value from the city tax roll for TAXYEAR (2027 on every row with a tax-roll match; rows without one have a blank TAXYEAR and write no assessment); Alaska assesses at full and true value as of Jan 1 (AS 29.45.110). TOT_VAL is above 0 on 2,538 rows. No exemption or taxable column is published."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=91b3484e058d4c6b89da5f5faa447153
+  summary: "City of Valdez (COV) GIS public hosted feature service on ArcGIS Online, no login, token or fee. Item licenseInfo is the COV GIS terms and conditions of use (read 2026-12-18): data 'provided to the public as a courtesy', as-is, no warranty, use at own risk, user indemnifies the COV; no ban on automated access, redistribution or commercial use. services5.arcgis.com/robots.txt answers HTTP 4xx (RFC 9309: no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

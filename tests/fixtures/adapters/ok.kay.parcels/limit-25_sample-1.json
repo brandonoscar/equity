@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "account": "360020921",
+   "address2": " ",
+   "bookpage": "0000-0000",
+   "citystate": " ",
+   "ownername": "TESTOWNER 3AF363",
+   "propclass": "E",
+   "situs": " ",
+   "zipcode": "00000-0000"
+  },
+  {
+   "FID": 2,
+   "account": "360020968",
+   "address2": " ",
+   "bookpage": "0000-0000",
+   "citystate": " ",
+   "ownername": "TESTOWNER 3AF363",
+   "propclass": "E",
+   "situs": " ",
+   "zipcode": "00000-0000"
+  },
+  {
+   "FID": 3,
+   "account": "360021884",
+   "address2": " ",
+   "bookpage": "0000-0000",
+   "citystate": " ",
+   "ownername": "TESTOWNER 3AF363",
+   "propclass": "E",
+   "situs": " ",
+   "zipcode": "00000-0000"
+  },
+  {
+   "FID": 4,
+   "account": "360021886",
+   "address2": " ",
+   "bookpage": "0000-0000",
+   "citystate": " ",
+   "ownername": "TESTOWNER 3AF363",
+   "propclass": "E",
+   "situs": " ",
+   "zipcode": "00000-0000"
+  },
+  {
+   "FID": 5,
+   "account": "360021995",
+   "address2": " ",
+   "bookpage": "0000-0000",
+   "citystate": " ",
+   "ownername": "TESTOWNER 3AF363",
+   "propclass": "E",
+   "situs": " ",
+   "zipcode": "00000-0000"
+  },
+  {
+   "FID": 6,
+   "account": "360021996",
+   "address2": " ",
+   "bookpage": "0000-0000",
+   "citystate": " ",
+   "ownername": "TESTOWNER 3AF363",
+   "propclass": "E",
+   "situs": " ",
+   "zipcode": "00000-0000"
+  },
+  {
+   "FID": 7,
+   "account": "360021999",
+   "address2": " ",
+   "bookpage": "0000-0000",
+   "citystate": " ",
+   "ownername": "TESTOWNER 3AF363",
+   "propclass": "E",
+   "situs": " ",
+   "zipcode": "00000-0000"
+  },
+  {
+   "FID": 8,
+   "account": "360022000",
+   "address2": "2117 TEST ST",
+   "bookpage": "1489-0373",
+   "citystate": "SHIDLER OK",
+   "ownername": "TESTOWNER C4FBD9 LLC",
+   "propclass": "RA",
+   "situs": " ",
+   "zipcode": "74652-0000"
+  },
+  {
+   "FID": 9,
+   "account": "360021962",
+   "address2": " ",
+   "bookpage": "0000-0000",
+   "citystate": " ",
+   "ownername": "TESTOWNER 3AF363",
+   "propclass": "E",
+   "situs": " ",
+   "zipcode": "00000-0000"
+  },
+  {
+   "FID": 10,
+   "account": "360021965",
+   "address2": "4281 TEST ST",
+   "bookpage": "1825-0539",
+   "citystate": "SHILDER OK",
+   "ownername": "TESTOWNER C8EA7B",
+   "propclass": "RR",
+   "situs": "TESTOWNER AFAA94",
+   "zipcode": "74652-0000"
+  },
+  {
+   "FID": 11,
+   "account": "360021955",
+   "address2": " ",
+   "bookpage": "0000-0000",
+   "citystate": " ",
+   "ownername": "TESTOWNER 3AF363",
+   "propclass": "E",
+   "situs": " ",
+   "zipcode": "00000-0000"
+  },
+  {
+   "FID": 12,
+   "account": "360021956",
+   "address2": "2549 TEST ST",
+   "bookpage": "1515-0139",
+   "citystate": "TULSA OK",
+   "ownername": "TESTOWNER 83AEBC LLC",
+   "propclass": "RA",
+   "situs": " ",
+   "zipcode": "74120-0000"
+  },
+  {
+   "FID": 13,
+   "account": "360021959",
+   "address2": "2549 TEST ST",
+   "bookpage": "1515-0139",
+   "citystate": "TULSA OK",
+   "ownername": "TESTOWNER 83AEBC LLC",
+   "propclass": "RA",
+   "situs": " ",
+   "zipcode": "74120-0000"
+  },
+  {
+   "FID": 14,
+   "account": "360021960",
+   "address2": "2549 TEST ST",
+   "bookpage": "1515-0139",
+   "citystate": "TULSA OK",
+   "ownername": "TESTOWNER 83AEBC LLC",
+   "propclass": "RA",
+   "situs": " ",
+   "zipcode": "74120-0000"
+  },
+  {
+   "FID": 15,
+   "account": "360021961",
+   "address2": "2549 TEST ST",
+   "bookpage": "1515-0140",
+   "citystate": "TULSA OK",
+   "ownername": "TESTOWNER 83AEBC LLC",
+   "propclass": "RA",
+   "situs": " ",
+   "zipcode": "74120-0000"
+  },
+  {
+   "FID": 16,
+   "account": "360021963",
+   "address2": "2549 TEST ST",
+   "bookpage": "1515-0139",
+   "citystate": "TULSA OK",
+   "ownername": "TESTOWNER 83AEBC LLC",
+   "propclass": "RA",
+   "situs": " ",
+   "zipcode": "74120-0000"
+  },
+  {
+   "FID": 17,
+   "account": "360021964",
+   "address2": "2549 TEST ST",
+   "bookpage": "1515-0139",
+   "citystate": "TULSA OK",
+   "ownername": "TESTOWNER 83AEBC LLC",
+   "propclass": "RA",
+   "situs": " ",
+   "zipcode": "74120-0000"
+  },
+  {
+   "FID": 18,
+   "account": "360021967",
+   "address2": "2549 TEST ST",
+   "bookpage": "1515-0139",
+   "citystate": "TULSA OK",
+   "ownername": "TESTOWNER 83AEBC LLC",
+   "propclass": "RA",
+   "situs": " ",
+   "zipcode": "74120-0000"
+  },
+  {
+   "FID": 19,
+   "account": "360021968",
+   "address2": "2549 TEST ST",
+   "bookpage": "1515-0139",
+   "citystate": "TULSA OK",
+   "ownername": "TESTOWNER 83AEBC LLC",
+   "propclass": "RA",
+   "situs": "TESTOWNER 2709FE",
+   "zipcode": "74120-0000"
+  },
+  {
+   "FID": 20,
+   "account": "360021969",
+   "address2": "2549 TEST ST",
+   "bookpage": "1515-0139",
+   "citystate": "TULSA OK",
+   "ownername": "TESTOWNER 83AEBC LLC",
+   "propclass": "RA",
+   "situs": " ",
+   "zipcode": "74120-0000"
+  },
+  {
+   "FID": 21,
+   "account": "360021970",
+   "address2": "2549 TEST ST",
+   "bookpage": "1515-0139",
+   "citystate": "TULSA OK",
+   "ownername": "TESTOWNER 83AEBC LLC",
+   "propclass": "RA",
+   "situs": " ",
+   "zipcode": "74120-0000"
+  },
+  {
+   "FID": 22,
+   "account": "360021971",
+   "address2": "2549 TEST ST",
+   "bookpage": "1515-0139",
+   "citystate": "TULSA OK",
+   "ownername": "TESTOWNER 83AEBC LLC",
+   "propclass": "RA",
+   "situs": " ",
+   "zipcode": "74120-0000"
+  },
+  {
+   "FID": 23,
+   "account": "360021972",
+   "address2": "2549 TEST ST",
+   "bookpage": "1515-0139",
+   "citystate": "TULSA OK",
+   "ownername": "TESTOWNER 83AEBC LLC",
+   "propclass": "RA",
+   "situs": " ",
+   "zipcode": "74120-0000"
+  },
+  {
+   "FID": 24,
+   "account": "360021973",
+   "address2": "2549 TEST ST",
+   "bookpage": "1515-0139",
+   "citystate": "TULSA OK",
+   "ownername": "TESTOWNER 83AEBC LLC",
+   "propclass": "RA",
+   "situs": " ",
+   "zipcode": "74120-0000"
+  },
+  {
+   "FID": 25,
+   "account": "360021974",
+   "address2": "2549 TEST ST",
+   "bookpage": "1515-0139",
+   "citystate": "TULSA OK",
+   "ownername": "TESTOWNER 83AEBC LLC",
+   "propclass": "RA",
+   "situs": " ",
+   "zipcode": "74120-0000"
+  }
+ ],
+ "layer": "https://services6.arcgis.com/1096yitfwoXld7mE/arcgis/rest/services/Basemap1/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -96.8267022,
+    36.7601382
+   ]
+  },
+  {
+   "centroid": [
+    -96.8284401,
+    36.7491108
+   ]
+  },
+  {
+   "centroid": [
+    -96.8290177,
+    36.7722345
+   ]
+  },
+  {
+   "centroid": [
+    -96.8200199,
+    36.7712427
+   ]
+  },
+  {
+   "centroid": [
+    -96.8111016,
+    36.7712057
+   ]
+  },
+  {
+   "centroid": [
+    -96.8022125,
+    36.7712091
+   ]
+  },
+  {
+   "centroid": [
+    -96.7955172,
+    36.7726737
+   ]
+  },
+  {
+   "centroid": [
+    -96.7920618,
+    36.7704491
+   ]
+  },
+  {
+   "centroid": [
+    -96.7771428,
+    36.8089782
+   ]
+  },
+  {
+   "centroid": [
+    -96.7531042,
+    36.8039122
+   ]
+  },
+  {
+   "centroid": [
+    -96.786864,
+    36.8086594
+   ]
+  },
+  {
+   "centroid": [
+    -96.7847602,
+    36.8055554
+   ]
+  },
+  {
+   "centroid": [
+    -96.7841521,
+    36.800161
+   ]
+  },
+  {
+   "centroid": [
+    -96.7660476,
+    36.8074787
+   ]
+  },
+  {
+   "centroid": [
+    -96.7741101,
+    36.8066401
+   ]
+  },
+  {
+   "centroid": [
+    -96.7751091,
+    36.8001751
+   ]
+  },
+  {
+   "centroid": [
+    -96.7660175,
+    36.8002018
+   ]
+  },
+  {
+   "centroid": [
+    -96.7569744,
+    36.7984114
+   ]
+  },
+  {
+   "centroid": [
+    -96.7569666,
+    36.7929622
+   ]
+  },
+  {
+   "centroid": [
+    -96.7569405,
+    36.7857128
+   ]
+  },
+  {
+   "centroid": [
+    -96.7659945,
+    36.7929345
+   ]
+  },
+  {
+   "centroid": [
+    -96.7750746,
+    36.7929151
+   ]
+  },
+  {
+   "centroid": [
+    -96.7750887,
+    36.7857002
+   ]
+  },
+  {
+   "centroid": [
+    -96.7660028,
+    36.7857054
+   ]
+  },
+  {
+   "centroid": [
+    -96.7841338,
+    36.792908
+   ]
+  }
+ ],
+ "where": "(account IS NOT NULL AND account NOT IN ('', ' ')) AND (1=1)"
+}

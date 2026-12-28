@@ -1,0 +1,608 @@
+{
+ "attributes": [
+  {
+   "ADDR_CITY": "EL PASO",
+   "ADDR_LINE2": "TESTOWNER 953D4B",
+   "ADDR_STATE": "TX",
+   "ADDR_ZIP": "79912-2937",
+   "FILE_AS_NA": "TESTOWNER BB9D27",
+   "OBJECTID": 1,
+   "PROP_ID_PI": "364745",
+   "SITUS_CITY": "CANUTILLO",
+   "SITUS_DIR": "TESTOWNER 34BAEC",
+   "SITUS_NUM": "TESTOWNER FB9573",
+   "SITUS_STAT": "TX",
+   "SITUS_STRE": "TESTOWNER D69E7F",
+   "SITUS_UNIT": " ",
+   "SITUS_ZIP": "79932",
+   "STATE_CD": "A1",
+   "YR_BLT": 2025.0
+  },
+  {
+   "ADDR_CITY": "EL PASO",
+   "ADDR_LINE2": "TESTOWNER 01E025",
+   "ADDR_STATE": "TX",
+   "ADDR_ZIP": "79912-2937",
+   "FILE_AS_NA": "TESTOWNER 01566F INC",
+   "OBJECTID": 2,
+   "PROP_ID_PI": "151651",
+   "SITUS_CITY": "CANUTILLO",
+   "SITUS_DIR": "TESTOWNER 34BAEC",
+   "SITUS_NUM": "TESTOWNER 1E8167",
+   "SITUS_STAT": "TX",
+   "SITUS_STRE": "TESTOWNER C9172E",
+   "SITUS_UNIT": " ",
+   "SITUS_ZIP": "79932",
+   "STATE_CD": "A1",
+   "YR_BLT": 2023.0
+  },
+  {
+   "ADDR_CITY": "EL PASO",
+   "ADDR_LINE2": "TESTOWNER 01E025",
+   "ADDR_STATE": "TX",
+   "ADDR_ZIP": "79912-2937",
+   "FILE_AS_NA": "TESTOWNER 01566F INC",
+   "OBJECTID": 3,
+   "PROP_ID_PI": "284147",
+   "SITUS_CITY": "CANUTILLO",
+   "SITUS_DIR": "TESTOWNER 34BAEC",
+   "SITUS_NUM": "TESTOWNER 1D8E76",
+   "SITUS_STAT": "TX",
+   "SITUS_STRE": "TESTOWNER D69E7F",
+   "SITUS_UNIT": " ",
+   "SITUS_ZIP": "79932",
+   "STATE_CD": "C1",
+   "YR_BLT": null
+  },
+  {
+   "ADDR_CITY": "EL PASO",
+   "ADDR_LINE2": "TESTOWNER 01E025",
+   "ADDR_STATE": "TX",
+   "ADDR_ZIP": "79912-2937",
+   "FILE_AS_NA": "TESTOWNER 01566F INC",
+   "OBJECTID": 4,
+   "PROP_ID_PI": "320629",
+   "SITUS_CITY": "CANUTILLO",
+   "SITUS_DIR": "TESTOWNER 34BAEC",
+   "SITUS_NUM": "TESTOWNER 3E139C",
+   "SITUS_STAT": "TX",
+   "SITUS_STRE": "TESTOWNER C9172E",
+   "SITUS_UNIT": " ",
+   "SITUS_ZIP": "79932",
+   "STATE_CD": "C1",
+   "YR_BLT": null
+  },
+  {
+   "ADDR_CITY": "CANUTILLO",
+   "ADDR_LINE2": "TESTOWNER 60B826",
+   "ADDR_STATE": "TX",
+   "ADDR_ZIP": "79835-3121",
+   "FILE_AS_NA": "TESTOWNER 0B5ECC",
+   "OBJECTID": 5,
+   "PROP_ID_PI": "364856",
+   "SITUS_CITY": "CANUTILLO",
+   "SITUS_DIR": "TESTOWNER 1B10C8",
+   "SITUS_NUM": "TESTOWNER 1BD0F2",
+   "SITUS_STAT": "TX",
+   "SITUS_STRE": "TESTOWNER 2D38B8",
+   "SITUS_UNIT": " ",
+   "SITUS_ZIP": "79932",
+   "STATE_CD": "F1",
+   "YR_BLT": 2001.0
+  },
+  {
+   "ADDR_CITY": "EL PASO",
+   "ADDR_LINE2": "TESTOWNER A38E67",
+   "ADDR_STATE": "TX",
+   "ADDR_ZIP": "79932-2716",
+   "FILE_AS_NA": "TESTOWNER 35F22E",
+   "OBJECTID": 6,
+   "PROP_ID_PI": "123769",
+   "SITUS_CITY": "CANUTILLO",
+   "SITUS_DIR": "TESTOWNER 34BAEC",
+   "SITUS_NUM": "TESTOWNER 1BD0F2",
+   "SITUS_STAT": "TX",
+   "SITUS_STRE": "TESTOWNER 504D5D",
+   "SITUS_UNIT": " ",
+   "SITUS_ZIP": "79932",
+   "STATE_CD": "A1",
+   "YR_BLT": 1979.0
+  },
+  {
+   "ADDR_CITY": "EL PASO",
+   "ADDR_LINE2": "TESTOWNER C860DD",
+   "ADDR_STATE": "TX",
+   "ADDR_ZIP": "79932-2703",
+   "FILE_AS_NA": "TESTOWNER C6C521",
+   "OBJECTID": 7,
+   "PROP_ID_PI": "207841",
+   "SITUS_CITY": "CANUTILLO",
+   "SITUS_DIR": "TESTOWNER 34BAEC",
+   "SITUS_NUM": "TESTOWNER 53F6CD",
+   "SITUS_STAT": "TX",
+   "SITUS_STRE": "TESTOWNER D69E7F",
+   "SITUS_UNIT": " ",
+   "SITUS_ZIP": "79932",
+   "STATE_CD": "A1",
+   "YR_BLT": 2001.0
+  },
+  {
+   "ADDR_CITY": "EL PASO",
+   "ADDR_LINE2": "TESTOWNER 93DB41",
+   "ADDR_STATE": "TX",
+   "ADDR_ZIP": "79932",
+   "FILE_AS_NA": "TESTOWNER 21B194",
+   "OBJECTID": 8,
+   "PROP_ID_PI": "360974",
+   "SITUS_CITY": "CANUTILLO",
+   "SITUS_DIR": "TESTOWNER 34BAEC",
+   "SITUS_NUM": "TESTOWNER 2980B6",
+   "SITUS_STAT": "TX",
+   "SITUS_STRE": "TESTOWNER D69E7F",
+   "SITUS_UNIT": " ",
+   "SITUS_ZIP": "79932",
+   "STATE_CD": "C1",
+   "YR_BLT": null
+  },
+  {
+   "ADDR_CITY": "EL PASO",
+   "ADDR_LINE2": "TESTOWNER 16A1EA",
+   "ADDR_STATE": "TX",
+   "ADDR_ZIP": "79932-2703",
+   "FILE_AS_NA": "TESTOWNER 278C52",
+   "OBJECTID": 9,
+   "PROP_ID_PI": "153955",
+   "SITUS_CITY": "CANUTILLO",
+   "SITUS_DIR": "TESTOWNER 34BAEC",
+   "SITUS_NUM": "TESTOWNER 049CFC",
+   "SITUS_STAT": "TX",
+   "SITUS_STRE": "TESTOWNER D69E7F",
+   "SITUS_UNIT": " ",
+   "SITUS_ZIP": "79932",
+   "STATE_CD": "A1",
+   "YR_BLT": 1990.0
+  },
+  {
+   "ADDR_CITY": "EL PASO",
+   "ADDR_LINE2": "TESTOWNER FD120A",
+   "ADDR_STATE": "TX",
+   "ADDR_ZIP": "79912-5122",
+   "FILE_AS_NA": "TESTOWNER 5C154C LLC",
+   "OBJECTID": 10,
+   "PROP_ID_PI": "124151",
+   "SITUS_CITY": "CANUTILLO",
+   "SITUS_DIR": "TESTOWNER 34BAEC",
+   "SITUS_NUM": "TESTOWNER 1F6C3A",
+   "SITUS_STAT": "TX",
+   "SITUS_STRE": "TESTOWNER D69E7F",
+   "SITUS_UNIT": " ",
+   "SITUS_ZIP": "79932",
+   "STATE_CD": "A1",
+   "YR_BLT": 1982.0
+  },
+  {
+   "ADDR_CITY": "EL PASO",
+   "ADDR_LINE2": "TESTOWNER C11DA6",
+   "ADDR_STATE": "TX",
+   "ADDR_ZIP": "79932-2703",
+   "FILE_AS_NA": "TESTOWNER 98753D",
+   "OBJECTID": 11,
+   "PROP_ID_PI": "278501",
+   "SITUS_CITY": "CANUTILLO",
+   "SITUS_DIR": "TESTOWNER 34BAEC",
+   "SITUS_NUM": "TESTOWNER 126930",
+   "SITUS_STAT": "TX",
+   "SITUS_STRE": "TESTOWNER D69E7F",
+   "SITUS_UNIT": " ",
+   "SITUS_ZIP": "79932",
+   "STATE_CD": "A1",
+   "YR_BLT": 2008.0
+  },
+  {
+   "ADDR_CITY": "EL PASO",
+   "ADDR_LINE2": "TESTOWNER A38E67",
+   "ADDR_STATE": "TX",
+   "ADDR_ZIP": "79932-2716",
+   "FILE_AS_NA": "TESTOWNER 35F22E",
+   "OBJECTID": 12,
+   "PROP_ID_PI": "17463",
+   "SITUS_CITY": "CANUTILLO",
+   "SITUS_DIR": "TESTOWNER 34BAEC",
+   "SITUS_NUM": "TESTOWNER 047CDD",
+   "SITUS_STAT": "TX",
+   "SITUS_STRE": "TESTOWNER D69E7F",
+   "SITUS_UNIT": " ",
+   "SITUS_ZIP": "79932",
+   "STATE_CD": "A1",
+   "YR_BLT": 1993.0
+  },
+  {
+   "ADDR_CITY": "EL PASO",
+   "ADDR_LINE2": "TESTOWNER 01E025",
+   "ADDR_STATE": "TX",
+   "ADDR_ZIP": "79912-2937",
+   "FILE_AS_NA": "TESTOWNER 01566F INC",
+   "OBJECTID": 13,
+   "PROP_ID_PI": "88788",
+   "SITUS_CITY": "CANUTILLO",
+   "SITUS_DIR": "TESTOWNER 34BAEC",
+   "SITUS_NUM": "TESTOWNER 0C3D1D",
+   "SITUS_STAT": "TX",
+   "SITUS_STRE": "TESTOWNER C9172E",
+   "SITUS_UNIT": " ",
+   "SITUS_ZIP": "79932",
+   "STATE_CD": "C1",
+   "YR_BLT": null
+  },
+  {
+   "ADDR_CITY": "EL PASO",
+   "ADDR_LINE2": "TESTOWNER 3B057A",
+   "ADDR_STATE": "TX",
+   "ADDR_ZIP": "79932-1705",
+   "FILE_AS_NA": "TESTOWNER CBE2BE",
+   "OBJECTID": 14,
+   "PROP_ID_PI": "347041",
+   "SITUS_CITY": "CANUTILLO",
+   "SITUS_DIR": "TESTOWNER 34BAEC",
+   "SITUS_NUM": "TESTOWNER 8057F1",
+   "SITUS_STAT": "TX",
+   "SITUS_STRE": "TESTOWNER D69E7F",
+   "SITUS_UNIT": " ",
+   "SITUS_ZIP": "79932",
+   "STATE_CD": "F1",
+   "YR_BLT": 1987.0
+  },
+  {
+   "ADDR_CITY": "EL PASO",
+   "ADDR_LINE2": "TESTOWNER E73C25",
+   "ADDR_STATE": "TX",
+   "ADDR_ZIP": "79932-2718",
+   "FILE_AS_NA": "TESTOWNER BFB597",
+   "OBJECTID": 15,
+   "PROP_ID_PI": "312361",
+   "SITUS_CITY": "CANUTILLO",
+   "SITUS_DIR": "TESTOWNER D175D7",
+   "SITUS_NUM": "TESTOWNER 1BD0F2",
+   "SITUS_STAT": "TX",
+   "SITUS_STRE": "TESTOWNER E57EB3",
+   "SITUS_UNIT": " ",
+   "SITUS_ZIP": "79932",
+   "STATE_CD": "A1",
+   "YR_BLT": 1996.0
+  },
+  {
+   "ADDR_CITY": "EL PASO",
+   "ADDR_LINE2": "TESTOWNER 01E025",
+   "ADDR_STATE": "TX",
+   "ADDR_ZIP": "79912-2937",
+   "FILE_AS_NA": "TESTOWNER 01566F INC",
+   "OBJECTID": 16,
+   "PROP_ID_PI": "278779",
+   "SITUS_CITY": "CANUTILLO",
+   "SITUS_DIR": "TESTOWNER 34BAEC",
+   "SITUS_NUM": "TESTOWNER 73CD5A",
+   "SITUS_STAT": "TX",
+   "SITUS_STRE": "TESTOWNER D69E7F",
+   "SITUS_UNIT": " ",
+   "SITUS_ZIP": "79932",
+   "STATE_CD": "C1",
+   "YR_BLT": null
+  },
+  {
+   "ADDR_CITY": "EL PASO",
+   "ADDR_LINE2": "TESTOWNER 3BFABF",
+   "ADDR_STATE": "TX",
+   "ADDR_ZIP": "79932-2709",
+   "FILE_AS_NA": "TESTOWNER F7737F",
+   "OBJECTID": 17,
+   "PROP_ID_PI": "344438",
+   "SITUS_CITY": "CANUTILLO",
+   "SITUS_DIR": "TESTOWNER 34BAEC",
+   "SITUS_NUM": "TESTOWNER 1E8167",
+   "SITUS_STAT": "TX",
+   "SITUS_STRE": "TESTOWNER 79CEC6",
+   "SITUS_UNIT": " ",
+   "SITUS_ZIP": "79932",
+   "STATE_CD": "A1",
+   "YR_BLT": 1994.0
+  },
+  {
+   "ADDR_CITY": "EL PASO",
+   "ADDR_LINE2": "TESTOWNER B5F7DB",
+   "ADDR_STATE": "TX",
+   "ADDR_ZIP": "79932-2060",
+   "FILE_AS_NA": "TESTOWNER BFA2BE",
+   "OBJECTID": 18,
+   "PROP_ID_PI": "633521",
+   "SITUS_CITY": "EL PASO",
+   "SITUS_DIR": "TESTOWNER D175D7",
+   "SITUS_NUM": "TESTOWNER 1E8167",
+   "SITUS_STAT": "TX",
+   "SITUS_STRE": "TESTOWNER 2D7CEE",
+   "SITUS_UNIT": " ",
+   "SITUS_ZIP": "79932",
+   "STATE_CD": "A1",
+   "YR_BLT": 2022.0
+  },
+  {
+   "ADDR_CITY": "EL PASO",
+   "ADDR_LINE2": "TESTOWNER F8FE21",
+   "ADDR_STATE": "TX",
+   "ADDR_ZIP": "79932-2057",
+   "FILE_AS_NA": "TESTOWNER 9EF3DC",
+   "OBJECTID": 19,
+   "PROP_ID_PI": "633481",
+   "SITUS_CITY": "EL PASO",
+   "SITUS_DIR": "TESTOWNER 2E1426",
+   "SITUS_NUM": "TESTOWNER 10F75E",
+   "SITUS_STAT": "TX",
+   "SITUS_STRE": "TESTOWNER 4B0C7A",
+   "SITUS_UNIT": " ",
+   "SITUS_ZIP": "79932",
+   "STATE_CD": "A1",
+   "YR_BLT": 2014.0
+  },
+  {
+   "ADDR_CITY": "EL PASO",
+   "ADDR_LINE2": "TESTOWNER 9B5ECA",
+   "ADDR_STATE": "TX",
+   "ADDR_ZIP": "79932",
+   "FILE_AS_NA": "TESTOWNER 650ED2",
+   "OBJECTID": 20,
+   "PROP_ID_PI": "372191",
+   "SITUS_CITY": "CANUTILLO",
+   "SITUS_DIR": "TESTOWNER 34BAEC",
+   "SITUS_NUM": "TESTOWNER 287E7D",
+   "SITUS_STAT": "TX",
+   "SITUS_STRE": "TESTOWNER 504D5D",
+   "SITUS_UNIT": " ",
+   "SITUS_ZIP": "79932",
+   "STATE_CD": "A1",
+   "YR_BLT": 1979.0
+  },
+  {
+   "ADDR_CITY": "EL PASO",
+   "ADDR_LINE2": "TESTOWNER 12C152",
+   "ADDR_STATE": "TX",
+   "ADDR_ZIP": "79932-2057",
+   "FILE_AS_NA": "TESTOWNER 84238B",
+   "OBJECTID": 21,
+   "PROP_ID_PI": "633479",
+   "SITUS_CITY": "EL PASO",
+   "SITUS_DIR": "TESTOWNER 2E1426",
+   "SITUS_NUM": "TESTOWNER E540C6",
+   "SITUS_STAT": "TX",
+   "SITUS_STRE": "TESTOWNER 4B0C7A",
+   "SITUS_UNIT": " ",
+   "SITUS_ZIP": "79932",
+   "STATE_CD": "A1",
+   "YR_BLT": 2014.0
+  },
+  {
+   "ADDR_CITY": "EL PASO",
+   "ADDR_LINE2": "TESTOWNER 7566DE",
+   "ADDR_STATE": "TX",
+   "ADDR_ZIP": "79932-2057",
+   "FILE_AS_NA": "TESTOWNER 6F3011",
+   "OBJECTID": 22,
+   "PROP_ID_PI": "633478",
+   "SITUS_CITY": "EL PASO",
+   "SITUS_DIR": "TESTOWNER 2E1426",
+   "SITUS_NUM": "TESTOWNER D52A2D",
+   "SITUS_STAT": "TX",
+   "SITUS_STRE": "TESTOWNER 4B0C7A",
+   "SITUS_UNIT": " ",
+   "SITUS_ZIP": "79932",
+   "STATE_CD": "A1",
+   "YR_BLT": 2014.0
+  },
+  {
+   "ADDR_CITY": "EL PASO",
+   "ADDR_LINE2": "TESTOWNER F53776",
+   "ADDR_STATE": "TX",
+   "ADDR_ZIP": "79932-2926",
+   "FILE_AS_NA": "TESTOWNER 3D2A00",
+   "OBJECTID": 23,
+   "PROP_ID_PI": "633631",
+   "SITUS_CITY": "EL PASO",
+   "SITUS_DIR": "TESTOWNER 1B10C8",
+   "SITUS_NUM": "TESTOWNER 1BD0F2",
+   "SITUS_STAT": "TX",
+   "SITUS_STRE": "TESTOWNER 73D48E",
+   "SITUS_UNIT": " ",
+   "SITUS_ZIP": "79932",
+   "STATE_CD": "A1",
+   "YR_BLT": 2015.0
+  },
+  {
+   "ADDR_CITY": "EL PASO",
+   "ADDR_LINE2": "TESTOWNER FC0015",
+   "ADDR_STATE": "TX",
+   "ADDR_ZIP": "79932-2057",
+   "FILE_AS_NA": "TESTOWNER E71EE5",
+   "OBJECTID": 24,
+   "PROP_ID_PI": "633477",
+   "SITUS_CITY": "EL PASO",
+   "SITUS_DIR": "TESTOWNER 2E1426",
+   "SITUS_NUM": "TESTOWNER 42CD3D",
+   "SITUS_STAT": "TX",
+   "SITUS_STRE": "TESTOWNER 4B0C7A",
+   "SITUS_UNIT": " ",
+   "SITUS_ZIP": "79932",
+   "STATE_CD": "A1",
+   "YR_BLT": 2014.0
+  },
+  {
+   "ADDR_CITY": "EL PASO",
+   "ADDR_LINE2": "TESTOWNER 40E569",
+   "ADDR_STATE": "TX",
+   "ADDR_ZIP": "79932-2057",
+   "FILE_AS_NA": "TESTOWNER E144D1",
+   "OBJECTID": 25,
+   "PROP_ID_PI": "633476",
+   "SITUS_CITY": "EL PASO",
+   "SITUS_DIR": "TESTOWNER 2E1426",
+   "SITUS_NUM": "TESTOWNER 359B08",
+   "SITUS_STAT": "TX",
+   "SITUS_STRE": "TESTOWNER 4B0C7A",
+   "SITUS_UNIT": " ",
+   "SITUS_ZIP": "79932",
+   "STATE_CD": "A1",
+   "YR_BLT": 2014.0
+  }
+ ],
+ "layer": "https://gis.elpasotexas.gov/arcgis/rest/services/CachedServices/Parcels_Uncached/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -106.60478,
+    31.8861404
+   ]
+  },
+  {
+   "centroid": [
+    -106.6052605,
+    31.8861413
+   ]
+  },
+  {
+   "centroid": [
+    -106.6047851,
+    31.8864727
+   ]
+  },
+  {
+   "centroid": [
+    -106.6052686,
+    31.8864745
+   ]
+  },
+  {
+   "centroid": [
+    -106.5973556,
+    31.8866584
+   ]
+  },
+  {
+   "centroid": [
+    -106.6113781,
+    31.8861924
+   ]
+  },
+  {
+   "centroid": [
+    -106.6127648,
+    31.8862145
+   ]
+  },
+  {
+   "centroid": [
+    -106.6131732,
+    31.8862146
+   ]
+  },
+  {
+   "centroid": [
+    -106.6136,
+    31.8862067
+   ]
+  },
+  {
+   "centroid": [
+    -106.6140293,
+    31.8862047
+   ]
+  },
+  {
+   "centroid": [
+    -106.6123393,
+    31.88624
+   ]
+  },
+  {
+   "centroid": [
+    -106.6119184,
+    31.8862485
+   ]
+  },
+  {
+   "centroid": [
+    -106.6052739,
+    31.8867553
+   ]
+  },
+  {
+   "centroid": [
+    -106.6001626,
+    31.8865564
+   ]
+  },
+  {
+   "centroid": [
+    -106.6146852,
+    31.8862212
+   ]
+  },
+  {
+   "centroid": [
+    -106.6047917,
+    31.8867879
+   ]
+  },
+  {
+   "centroid": [
+    -106.6152272,
+    31.8862174
+   ]
+  },
+  {
+   "centroid": [
+    -106.6218481,
+    31.8860398
+   ]
+  },
+  {
+   "centroid": [
+    -106.6223746,
+    31.8860999
+   ]
+  },
+  {
+   "centroid": [
+    -106.6115905,
+    31.8865307
+   ]
+  },
+  {
+   "centroid": [
+    -106.6227098,
+    31.8861274
+   ]
+  },
+  {
+   "centroid": [
+    -106.6228863,
+    31.8861248
+   ]
+  },
+  {
+   "centroid": [
+    -106.6253161,
+    31.8860345
+   ]
+  },
+  {
+   "centroid": [
+    -106.6230564,
+    31.8861243
+   ]
+  },
+  {
+   "centroid": [
+    -106.6232265,
+    31.8861238
+   ]
+  }
+ ],
+ "where": "(PROP_ID > 0) AND (OBJECTID>=1 AND OBJECTID<200)"
+}

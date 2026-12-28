@@ -1,0 +1,39 @@
+source_id: al.bullock.parcels
+state: AL
+# Bullock County (AL) Revenue Commission tax parcels joined to the CAMA roll (KCS-hosted county
+# map service Bullock_Public_ISV, layer 32 'Parcels'; 10,679 rows on 2026-12-18, PID and
+# OwnerName filled on 10,464, RecordYear 2025 on every row with a roll record): owner, owner
+# mailing address, property address, appraised values, deed book/page. Same layer schema as
+# al.elmore.parcels.
+# OwnerName2 is filled on 2,060 rows, 1,181 of them a care-of line ('C/O ...'), so it is not
+# mapped as owner2.
+layer_url: https://web6.kcsgis.com/kcsgis/rest/services/Bullock/Bullock_Public_ISV/MapServer/32
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "011"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PID         # '2208280000015001'; ParcelNo is the spaced display form
+  owner1: OwnerName
+  mail_line1: MailAddress1
+  mail_line2: MailAddress2
+  mail_city: MailCity
+  mail_state: MailState
+  mail_zip: MailZip
+  situs_line1: PropertyAddr1   # filled on 2,539 rows (13 read '0 <street>', kept as published)
+  situs_state: {const: AL}
+  land_value: TotalLandValue
+  bldg_value: TotalImpValue
+  total_value: TotalValue
+  deed_book: Book1       # the most recent of two book/page pairs; zero-padded as published ('000416')
+  deed_page: Page1
+extra_pii: [OwnerName2]
+value_basis: "TotalLandValue / TotalImpValue / TotalValue = Revenue Commission appraised (market) land, improvement and total value (land + improvement = total on sampled rows); the layer has no assessed-value field. RecordYear is 2025 on every row with a roll record, but the layer does not say whether RecordYear is the tax year the values belong to (Alabama lien date is Oct 1), so tax_year is {as_retrieved: true} (as in al.jefferson.parcels): values are recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. AssessmentClass (Alabama tax class 2 or 3) is not mapped (a tax class, not a land use). Book1 / Page1 have no recording date, so no instrument is written; Book2 / Page2, the legal description and the subdivision / lot / block fields are not mapped. No exemption field, so homestead is not mapped."
+terms:
+  url: https://web6.kcsgis.com/kcsgis/rest/services/Bullock/Bullock_Public_ISV/MapServer
+  summary: "Layer 32 'Parcels' of the Revenue Commission's public interactive viewer service (Bullock_Public_ISV, document title 'Bullock County Revenue GIS (Public)'). Bullock County (AL) Revenue Commission tax-parcel map service on the public ArcGIS Server of its mapping contractor KCS (web6.kcsgis.com; copyrightText 'KCS'; keywords 'Bullock,Revenue,GIS'), public, no login, token or fee. No license, use-constraint or disclaimer text in the service or layer metadata (read 2026-12-18); no resale, redistribution or mailing-list clause found. No other service in the county's KCS folders carries licence, use-restriction or redistribution text (read 2026-12-18). web6.kcsgis.com/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

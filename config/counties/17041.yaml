@@ -1,0 +1,30 @@
+source_id: il.douglas.parcels
+state: IL
+# Douglas County (IL) tax parcels with the DEVNET wEdge roll columns joined (county ArcGIS Online
+# org 'Douglas County, IL - GIS', item 'Parcels'; 15,498 rows on 2026-12-18, data last edited
+# 2026-10-29; owner1_nam on 15,252): owner name, tax-bill (mail-to) address, property street
+# address (8,877 rows).
+# The mail-to address (mailto_*) is mapped as the owner's mailing address; owner1_add* and
+# owner2_* are not.
+layer_url: https://services3.arcgis.com/HXjsHxkFFcZquC8P/ArcGIS/rest/services/Parcels/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "041"}
+fields:
+  parcel_id: PIN        # 10-digit PIN (parcel_num is the dashed form)
+  owner1: owner1_nam
+  mail_line1: mailto_add
+  mail_line2: mailto_a_1
+  mail_city_state_zip: mailto_csz   # 'TUSCOLA IL 61953'
+  situs_line1: site_addre   # street only; site_csz is not split into the site address
+  situs_state: {const: IL}
+  land_use_code: class
+value_basis: "No value field with a roll year: farm_land, farm_build(ing), non_farm_land and non_farm_build(ing) (assessed values) are present, with no total column and no roll-year field, so no values or tax_year are mapped and no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=7a1ca00ff4774a618fbda3d1c4476291
+  summary: "Douglas County, IL - GIS ArcGIS Online organization (urlKey DCIL), item 'Parcels' (owner jasongoad), public hosted feature service, no login, token or fee. Item licenseInfo and accessInformation empty, description null (read 2026-12-18); no licence or use restriction found. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

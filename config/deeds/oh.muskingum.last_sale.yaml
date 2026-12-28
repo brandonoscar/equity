@@ -1,0 +1,28 @@
+source_id: oh.muskingum.last_sale
+state: OH
+county_fips: "39119"
+# Muskingum County OH parcel layer (the layer oh.muskingum.parcels reads; 57,710 rows, 57,363
+# with DateConvey on 2026-12-23): each parcel's latest sale as the layer carries it. DateConvey
+# is M/D/YYYY text. DeedVolume / DeedPage are the deed volume and page. No seller or buyer is
+# published. One DEED instrument per parcel and sale date, no parties, the price as consideration
+# (0 or blank = none), linked to 39119-<PARCELNUM>: the oh.muskingum.parcels key.
+api: arcgis
+layer_url: https://services5.arcgis.com/N1ybEAKiuuUIL8Mz/arcgis/rest/services/Parcel/FeatureServer/0
+order_by: [FID]
+select: [FID, PARCELNUM, DateConvey, Considerat, DeedVolume, DeedPage]
+date_field: DateConvey
+date_format: {DateConvey: mdy}
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [PARCELNUM, DateConvey]
+doc_type: DEED
+doc_type_raw: Muskingum County OH assessor last sale
+consideration: Considerat
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PARCELNUM, county_fips: "39119", strip: '-'}   # = oh.muskingum.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=aad4c1fd3f5f408499a748b84d245180
+  summary: "Muskingum County GIS ArcGIS Online organization, item 'Parcel', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

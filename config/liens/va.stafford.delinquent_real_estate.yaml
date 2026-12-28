@@ -1,0 +1,42 @@
+source_id: va.stafford.delinquent_real_estate
+state: VA
+county_fips: "51179"   # Stafford County
+# Stafford County Treasurer, "Stafford Delinquent Real Estate - Public Listing" (Code of Virginia
+# 58.1-3924), a published sheet the county embeds on its "Delinquent Tax Lists" page and updates
+# weekly: one line per map number, bill, installment and charge category still unpaid, with owner,
+# mailing address, legal description, property address, tax, penalty, interest and total. 3,454 lines
+# of 693 properties for 2006 to 2026 as of December 21, 2026: tax $3,531,435.55, total due
+# $4,585,443.05 (read 2026-12-24; the list prints no total of its own). Read as one row per property,
+# all its lines added up. Owner and address are the same on all of a property's lines. In 10 lines
+# the total is more than tax, penalty and interest together; the printed total is kept. The list
+# prints no name for the categories except that bill numbers starting 575 are the Celebrate Virginia
+# and Embrey Mill development authorities'. A paid bill drops off. Debt kind: tax_delinquency.
+api: html
+url: https://publish.smartsheet.com/1429a879356547baa5fa9ac0d79d3b8d
+header_row: 0
+skip_rows: {map: 'powered by Smartsheet'}   # the sheet's footer
+text_dates: [as_of]
+address_split: {field: address_3, prefix: mail_, form: city_state_zip}
+one_per:
+  by: [map]
+  latest: tax_year
+  sum: {balance: [total_due], tax: [tax_due], penalty: [penalty_due], interest: [interest_due]}
+  span: {years: tax_year}
+date_field: as_of
+uid: [map, as_of]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Stafford County delinquent real estate tax
+amount: balance
+parties:
+  - role: debtor
+    name: owner_name
+    address: {line1: [address_1, address_2], city: mail_city, state: mail_state, zip: mail_zip}
+  - {role: creditor, const: Stafford County Treasurer, person_names: false}
+parcel: {kind: pin, field: map, county_fips: "51179"}
+extra_pii: [owner_name, address_1, address_2, address_3, legal_description, property_address]
+terms:
+  url: https://staffordcountyva.gov/government/elected_and_appointed_officials/treasurer/taxes_search_view___pay/delinquent_tax_lists.php
+  summary: "Stafford County VA Treasurer's delinquent real estate list, published under Code of Virginia 58.1-3924 and updated weekly; the county's page explains how to copy the whole list into a spreadsheet and disclaims liability for its use. It is a sheet published on publish.smartsheet.com and embedded in the page: free, no login, CAPTCHA or fee. Smartsheet's user agreement (read 2026-12-24) says nothing of automated reading. publish.smartsheet.com and staffordcountyva.gov answer 404 for robots.txt, which means no rules."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

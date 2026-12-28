@@ -1,0 +1,181 @@
+{
+ "layer": "https://services9.arcgis.com/vfhM7woOAO8uPvIR/arcgis/rest/services/Jay2025wTrio/FeatureServer/1",
+ "rows": [
+  {
+   "BookPage": "B4726P219 05/07/25",
+   "MAPLOT": "017-024-A",
+   "OBJECTID": 2,
+   "SaleDate": 1746576000000,
+   "SalePrice": 0
+  },
+  {
+   "BookPage": "B4732P332 05/30/25",
+   "MAPLOT": "013B-022-A",
+   "OBJECTID": 3,
+   "SaleDate": 1748563200000,
+   "SalePrice": 320000
+  },
+  {
+   "BookPage": "B4817P229 03/13/26",
+   "MAPLOT": "009-053",
+   "OBJECTID": 9,
+   "SaleDate": 1773360000000,
+   "SalePrice": 30000
+  },
+  {
+   "BookPage": "B4688P239 11/21/24",
+   "MAPLOT": "007-046",
+   "OBJECTID": 11,
+   "SaleDate": 1732147200000,
+   "SalePrice": 395000
+  },
+  {
+   "BookPage": "B4332P207 06/01/21",
+   "MAPLOT": "005-093",
+   "OBJECTID": 12,
+   "SaleDate": 1622505600000,
+   "SalePrice": 79380
+  },
+  {
+   "BookPage": " ",
+   "MAPLOT": "005-106",
+   "OBJECTID": 14,
+   "SaleDate": 1352073600000,
+   "SalePrice": 5112
+  },
+  {
+   "BookPage": "B4660P296 08/19/24",
+   "MAPLOT": "005-012",
+   "OBJECTID": 15,
+   "SaleDate": 1724025600000,
+   "SalePrice": 32000
+  },
+  {
+   "BookPage": "B4660P296 08/19/24",
+   "MAPLOT": "005-012",
+   "OBJECTID": 16,
+   "SaleDate": 1724025600000,
+   "SalePrice": 32000
+  },
+  {
+   "BookPage": "B3902P298",
+   "MAPLOT": "005-022",
+   "OBJECTID": 17,
+   "SaleDate": 1492128000000,
+   "SalePrice": 360000
+  },
+  {
+   "BookPage": " ",
+   "MAPLOT": "005-106",
+   "OBJECTID": 18,
+   "SaleDate": 1352073600000,
+   "SalePrice": 5112
+  },
+  {
+   "BookPage": "B4660P54 08/15/24",
+   "MAPLOT": "004-115-B",
+   "OBJECTID": 19,
+   "SaleDate": 1723680000000,
+   "SalePrice": 359000
+  },
+  {
+   "BookPage": "B4729P212 05/19/25",
+   "MAPLOT": "004-022",
+   "OBJECTID": 20,
+   "SaleDate": 1747612800000,
+   "SalePrice": 0
+  },
+  {
+   "BookPage": "B4558P179",
+   "MAPLOT": "018-053-A",
+   "OBJECTID": 21,
+   "SaleDate": 1687737600000,
+   "SalePrice": 0
+  },
+  {
+   "BookPage": "B4623P337",
+   "MAPLOT": "014-020-B",
+   "OBJECTID": 22,
+   "SaleDate": 1709596800000,
+   "SalePrice": 0
+  },
+  {
+   "BookPage": "B4608P333 01/09/24",
+   "MAPLOT": "006-071-A",
+   "OBJECTID": 23,
+   "SaleDate": 1704758400000,
+   "SalePrice": 0
+  },
+  {
+   "BookPage": "B4618P232 03/05/24",
+   "MAPLOT": "005-023-A",
+   "OBJECTID": 24,
+   "SaleDate": 1709596800000,
+   "SalePrice": 46000
+  },
+  {
+   "BookPage": "B4779P289 11/03/25",
+   "MAPLOT": "004-043-A",
+   "OBJECTID": 25,
+   "SaleDate": 1762128000000,
+   "SalePrice": 0
+  },
+  {
+   "BookPage": "B2673P60",
+   "MAPLOT": "007A-023",
+   "OBJECTID": 33,
+   "SaleDate": 1138579200000,
+   "SalePrice": 0
+  },
+  {
+   "BookPage": "B3215P219",
+   "MAPLOT": "007A-022",
+   "OBJECTID": 34,
+   "SaleDate": 1261526400000,
+   "SalePrice": 13500
+  },
+  {
+   "BookPage": "B4315P102 04/01/21",
+   "MAPLOT": "007A-021",
+   "OBJECTID": 35,
+   "SaleDate": 1617235200000,
+   "SalePrice": 0
+  },
+  {
+   "BookPage": "B4315P102 04/01/21",
+   "MAPLOT": "007A-020",
+   "OBJECTID": 36,
+   "SaleDate": 1617235200000,
+   "SalePrice": 0
+  },
+  {
+   "BookPage": "B4315P102 04/01/21",
+   "MAPLOT": "007A-019",
+   "OBJECTID": 37,
+   "SaleDate": 1617235200000,
+   "SalePrice": 0
+  },
+  {
+   "BookPage": "B2751P321",
+   "MAPLOT": "007A-018",
+   "OBJECTID": 38,
+   "SaleDate": 1146182400000,
+   "SalePrice": 24000
+  },
+  {
+   "BookPage": "B2751P321",
+   "MAPLOT": "007A-017",
+   "OBJECTID": 39,
+   "SaleDate": 1146182400000,
+   "SalePrice": 24000
+  },
+  {
+   "BookPage": "B2751P321",
+   "MAPLOT": "007A-016",
+   "OBJECTID": 40,
+   "SaleDate": 1146182400000,
+   "SalePrice": 24000
+  }
+ ],
+ "where": "(SaleDate IS NOT NULL)"
+}

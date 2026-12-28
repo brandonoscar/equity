@@ -1,0 +1,25 @@
+source_id: il.putnam.parcels
+state: IL
+# Putnam County (IL) parcels with owner and site address (county ArcGIS Online org 'Putnam County
+# IL', item 'Parcel' owned by the Supervisor of Assessments' account, 'Parcels for Reach'; 7,538
+# rows on 2026-12-18, item modified 2026-11-05; OwnerName on 7,431): owner name, property street
+# address (5,916 rows). No owner mailing address in the layer.
+layer_url: https://services6.arcgis.com/Z2F3lckKXNBvWQZU/arcgis/rest/services/Parcel/FeatureServer/1
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "155"}
+fields:
+  parcel_id: ParcelNumber   # 10-digit PIN
+  owner1: OwnerName
+  situs_line1: SiteAddress   # street only; SiteCityStateZip is not split into the site address
+  situs_state: {const: IL}
+  land_use_code: class
+value_basis: "No value fields in the layer (LastSalePrice is a sale price, not a value): no values or tax_year are mapped and no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=5597ad4bc4ca43b98f2ac2a9c719184a
+  summary: "Putnam County IL ArcGIS Online organization (urlKey PutnamIL), item 'Parcel' (owner: the county assessor's account), public hosted feature service, no login, token or fee. Item licenseInfo, accessInformation and description empty (read 2026-12-18); no licence or use restriction found. services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

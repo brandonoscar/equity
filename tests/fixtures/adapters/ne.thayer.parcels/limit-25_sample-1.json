@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "Address_1": "5581 TEST ST",
+   "Address_City": "OHIOWA",
+   "Address_Postal_Code": "68416",
+   "Address_State": "NE",
+   "OBJECTID": 1,
+   "PID": "850012228",
+   "Taxpayer_Name_1": "TESTOWNER A24908",
+   "Taxpayer_Name_2": "",
+   "Total_Assessed_Value": 1392056
+  },
+  {
+   "Address_1": "395 TEST ST",
+   "Address_City": "LINCOLN",
+   "Address_Postal_Code": "68503",
+   "Address_State": "NE",
+   "OBJECTID": 2,
+   "PID": "850139236",
+   "Taxpayer_Name_1": "TESTOWNER ACA654",
+   "Taxpayer_Name_2": "TESTOWNER 451DC4",
+   "Total_Assessed_Value": 872651
+  },
+  {
+   "Address_1": "7200 TEST ST",
+   "Address_City": "BRUNING",
+   "Address_Postal_Code": "68322",
+   "Address_State": "NE",
+   "OBJECTID": 3,
+   "PID": "850015243",
+   "Taxpayer_Name_1": "TESTOWNER 7F978A",
+   "Taxpayer_Name_2": "",
+   "Total_Assessed_Value": 1202172
+  },
+  {
+   "Address_1": "8207 TEST ST",
+   "Address_City": "LINCOLN",
+   "Address_Postal_Code": "68506",
+   "Address_State": "NE",
+   "OBJECTID": 4,
+   "PID": "850015200",
+   "Taxpayer_Name_1": "TESTOWNER 4C8978",
+   "Taxpayer_Name_2": "",
+   "Total_Assessed_Value": 1171700
+  },
+  {
+   "Address_1": "2728 TEST ST",
+   "Address_City": "NIPOMO",
+   "Address_Postal_Code": "93444",
+   "Address_State": "CA",
+   "OBJECTID": 5,
+   "PID": "850015251",
+   "Taxpayer_Name_1": "TESTOWNER 87A105",
+   "Taxpayer_Name_2": "",
+   "Total_Assessed_Value": 1192339
+  },
+  {
+   "Address_1": "4977 TEST ST",
+   "Address_City": "LINCOLN",
+   "Address_Postal_Code": "68516",
+   "Address_State": "NE",
+   "OBJECTID": 6,
+   "PID": "850015413",
+   "Taxpayer_Name_1": "TESTOWNER 6C056B",
+   "Taxpayer_Name_2": "TESTOWNER D99AAA",
+   "Total_Assessed_Value": 1262080
+  },
+  {
+   "Address_1": "7345 TEST ST",
+   "Address_City": "LINCOLN",
+   "Address_Postal_Code": "68508",
+   "Address_State": "NE",
+   "OBJECTID": 7,
+   "PID": "850010853",
+   "Taxpayer_Name_1": "TESTOWNER 197670 INC",
+   "Taxpayer_Name_2": "",
+   "Total_Assessed_Value": 265018
+  },
+  {
+   "Address_1": "3212 TEST ST",
+   "Address_City": "HOUSTON",
+   "Address_Postal_Code": "77009",
+   "Address_State": "TX",
+   "OBJECTID": 8,
+   "PID": "850015332",
+   "Taxpayer_Name_1": "TESTOWNER 63098F LLC",
+   "Taxpayer_Name_2": "",
+   "Total_Assessed_Value": 610144
+  },
+  {
+   "Address_1": "1465 TEST ST",
+   "Address_City": "ALEXANDRIA",
+   "Address_Postal_Code": "68303",
+   "Address_State": "NE",
+   "OBJECTID": 9,
+   "PID": "850145363",
+   "Taxpayer_Name_1": "TESTOWNER BE05C5",
+   "Taxpayer_Name_2": "",
+   "Total_Assessed_Value": 80641
+  },
+  {
+   "Address_1": "4072 TEST ST",
+   "Address_City": "OMAHA",
+   "Address_Postal_Code": "68164",
+   "Address_State": "NE",
+   "OBJECTID": 10,
+   "PID": "850015464",
+   "Taxpayer_Name_1": "TESTOWNER E534DA LLC",
+   "Taxpayer_Name_2": "",
+   "Total_Assessed_Value": 1183509
+  },
+  {
+   "Address_1": "7052 TEST ST",
+   "Address_City": "OMAHA",
+   "Address_Postal_Code": "68164",
+   "Address_State": "NE",
+   "OBJECTID": 11,
+   "PID": "850033837",
+   "Taxpayer_Name_1": "TESTOWNER F29C02 INC",
+   "Taxpayer_Name_2": "",
+   "Total_Assessed_Value": 580565
+  },
+  {
+   "Address_1": "386 TEST ST",
+   "Address_City": "BRUNING",
+   "Address_Postal_Code": "68322",
+   "Address_State": "NE",
+   "OBJECTID": 12,
+   "PID": "850015448",
+   "Taxpayer_Name_1": "TESTOWNER E9B65C LLC",
+   "Taxpayer_Name_2": "",
+   "Total_Assessed_Value": 984990
+  },
+  {
+   "Address_1": "279 TEST ST",
+   "Address_City": "BRUNING",
+   "Address_Postal_Code": "68322",
+   "Address_State": "NE",
+   "OBJECTID": 13,
+   "PID": "850023475",
+   "Taxpayer_Name_1": "TESTOWNER 86055D LLC",
+   "Taxpayer_Name_2": "",
+   "Total_Assessed_Value": 1187653
+  },
+  {
+   "Address_1": "279 TEST ST",
+   "Address_City": "BRUNING",
+   "Address_Postal_Code": "68322",
+   "Address_State": "NE",
+   "OBJECTID": 14,
+   "PID": "850023432",
+   "Taxpayer_Name_1": "TESTOWNER 36CC0B LLC",
+   "Taxpayer_Name_2": "",
+   "Total_Assessed_Value": 1201875
+  },
+  {
+   "Address_1": "3016 TEST ST",
+   "Address_City": "BRUNING",
+   "Address_Postal_Code": "68322",
+   "Address_State": "NE",
+   "OBJECTID": 15,
+   "PID": "850023548",
+   "Taxpayer_Name_1": "TESTOWNER 8765BB",
+   "Taxpayer_Name_2": "",
+   "Total_Assessed_Value": 1169899
+  },
+  {
+   "Address_1": "264 TEST ST",
+   "Address_City": "CARLETON",
+   "Address_Postal_Code": "68326",
+   "Address_State": "NE",
+   "OBJECTID": 16,
+   "PID": "850023491",
+   "Taxpayer_Name_1": "TESTOWNER A0D03A LLC",
+   "Taxpayer_Name_2": "TESTOWNER F133ED",
+   "Total_Assessed_Value": 628343
+  },
+  {
+   "Address_1": "657 TEST ST",
+   "Address_City": "LODGEPOLE",
+   "Address_Postal_Code": "69149",
+   "Address_State": "NE",
+   "OBJECTID": 17,
+   "PID": "850023580",
+   "Taxpayer_Name_1": "TESTOWNER D33B52",
+   "Taxpayer_Name_2": "TESTOWNER 36D677",
+   "Total_Assessed_Value": 738589
+  },
+  {
+   "Address_1": "657 TEST ST",
+   "Address_City": "LODGEPOLE",
+   "Address_Postal_Code": "69149",
+   "Address_State": "NE",
+   "OBJECTID": 18,
+   "PID": "850023599",
+   "Taxpayer_Name_1": "TESTOWNER D33B52",
+   "Taxpayer_Name_2": "TESTOWNER 36D677",
+   "Total_Assessed_Value": 627734
+  },
+  {
+   "Address_1": "432 TEST ST",
+   "Address_City": "CARLETON",
+   "Address_Postal_Code": "68326",
+   "Address_State": "NE",
+   "OBJECTID": 19,
+   "PID": "850023556",
+   "Taxpayer_Name_1": "TESTOWNER D353DF LLC",
+   "Taxpayer_Name_2": "",
+   "Total_Assessed_Value": 612617
+  },
+  {
+   "Address_1": "103 TEST ST",
+   "Address_City": "CARLETON",
+   "Address_Postal_Code": "68326",
+   "Address_State": "NE",
+   "OBJECTID": 20,
+   "PID": "850023640",
+   "Taxpayer_Name_1": "TESTOWNER 786FED LLC",
+   "Taxpayer_Name_2": "",
+   "Total_Assessed_Value": 1159502
+  },
+  {
+   "Address_1": "5470 TEST ST",
+   "Address_City": "OMAHA",
+   "Address_Postal_Code": "68154",
+   "Address_State": "NE",
+   "OBJECTID": 21,
+   "PID": "850015154",
+   "Taxpayer_Name_1": "TESTOWNER 3EE16D",
+   "Taxpayer_Name_2": "TESTOWNER A7EF9B",
+   "Total_Assessed_Value": 851816
+  },
+  {
+   "Address_1": "264 TEST ST",
+   "Address_City": "CARLETON",
+   "Address_Postal_Code": "68326",
+   "Address_State": "NE",
+   "OBJECTID": 22,
+   "PID": "850023602",
+   "Taxpayer_Name_1": "TESTOWNER 786FED LLC",
+   "Taxpayer_Name_2": "",
+   "Total_Assessed_Value": 1280617
+  },
+  {
+   "Address_1": "6309 TEST ST",
+   "Address_City": "GENEVA",
+   "Address_Postal_Code": "68361",
+   "Address_State": "NE",
+   "OBJECTID": 23,
+   "PID": "850023718",
+   "Taxpayer_Name_1": "TESTOWNER 71DB3B",
+   "Taxpayer_Name_2": "",
+   "Total_Assessed_Value": 555839
+  },
+  {
+   "Address_1": "2988 TEST ST",
+   "Address_City": "CARLETON",
+   "Address_Postal_Code": "68326",
+   "Address_State": "NE",
+   "OBJECTID": 24,
+   "PID": "850023645",
+   "Taxpayer_Name_1": "TESTOWNER C1C726",
+   "Taxpayer_Name_2": "",
+   "Total_Assessed_Value": 500005
+  },
+  {
+   "Address_1": "8375 TEST ST",
+   "Address_City": "CARLETON",
+   "Address_Postal_Code": "68326",
+   "Address_State": "NE",
+   "OBJECTID": 25,
+   "PID": "850023769",
+   "Taxpayer_Name_1": "TESTOWNER 085B3D",
+   "Taxpayer_Name_2": "TESTOWNER ED3628",
+   "Total_Assessed_Value": 1068729
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Thayer_Parcels_2026_2/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -97.458835,
+    40.3467943
+   ]
+  },
+  {
+   "centroid": [
+    -97.5090533,
+    40.3480924
+   ]
+  },
+  {
+   "centroid": [
+    -97.524675,
+    40.3469846
+   ]
+  },
+  {
+   "centroid": [
+    -97.534229,
+    40.3469956
+   ]
+  },
+  {
+   "centroid": [
+    -97.5532539,
+    40.3470404
+   ]
+  },
+  {
+   "centroid": [
+    -97.5626702,
+    40.3470744
+   ]
+  },
+  {
+   "centroid": [
+    -97.4413429,
+    40.2685078
+   ]
+  },
+  {
+   "centroid": [
+    -97.5717899,
+    40.3486803
+   ]
+  },
+  {
+   "centroid": [
+    -97.4171829,
+    40.2679167
+   ]
+  },
+  {
+   "centroid": [
+    -97.5818573,
+    40.3470038
+   ]
+  },
+  {
+   "centroid": [
+    -97.8165277,
+    40.2761651
+   ]
+  },
+  {
+   "centroid": [
+    -97.5902414,
+    40.3470916
+   ]
+  },
+  {
+   "centroid": [
+    -97.5988905,
+    40.3470937
+   ]
+  },
+  {
+   "centroid": [
+    -97.6083917,
+    40.3471092
+   ]
+  },
+  {
+   "centroid": [
+    -97.6178395,
+    40.3471198
+   ]
+  },
+  {
+   "centroid": [
+    -97.6248806,
+    40.3471355
+   ]
+  },
+  {
+   "centroid": [
+    -97.6343387,
+    40.3471523
+   ]
+  },
+  {
+   "centroid": [
+    -97.6391159,
+    40.3471617
+   ]
+  },
+  {
+   "centroid": [
+    -97.6462958,
+    40.3488168
+   ]
+  },
+  {
+   "centroid": [
+    -97.6556705,
+    40.346911
+   ]
+  },
+  {
+   "centroid": [
+    -97.5125443,
+    40.3451997
+   ]
+  },
+  {
+   "centroid": [
+    -97.6653972,
+    40.3471179
+   ]
+  },
+  {
+   "centroid": [
+    -97.6748957,
+    40.3489125
+   ]
+  },
+  {
+   "centroid": [
+    -97.6844686,
+    40.3488997
+   ]
+  },
+  {
+   "centroid": [
+    -97.6939502,
+    40.3489048
+   ]
+  }
+ ],
+ "where": "1=1"
+}

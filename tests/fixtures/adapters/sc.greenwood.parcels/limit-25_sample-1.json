@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "Deed": "695-194",
+   "FID": 1,
+   "MailAddres": "TESTOWNER CEB8B1",
+   "MailCitySt": "GREENWOOD, SC 29648-0000",
+   "Owner": "TESTOWNER B32AFB",
+   "PIN": "6913-674-230",
+   "PropUseCod": "AC",
+   "SiteAddres": "TESTOWNER 984D26",
+   "YearBuilt": 1954
+  },
+  {
+   "Deed": "695-194",
+   "FID": 2,
+   "MailAddres": "TESTOWNER CEB8B1",
+   "MailCitySt": "GREENWOOD, SC 29648-0915",
+   "Owner": "TESTOWNER B32AFB",
+   "PIN": "6913-651-226",
+   "PropUseCod": "AC",
+   "SiteAddres": "TESTOWNER 98BB98",
+   "YearBuilt": 0
+  },
+  {
+   "Deed": "1599-480",
+   "FID": 3,
+   "MailAddres": "TESTOWNER B5CCC0",
+   "MailCitySt": "WARE SHOALS, SC 29692-0000",
+   "Owner": "TESTOWNER B6C10F",
+   "PIN": "6913-717-180",
+   "PropUseCod": "AC",
+   "SiteAddres": "TESTOWNER FC7B72",
+   "YearBuilt": 0
+  },
+  {
+   "Deed": "334-531",
+   "FID": 4,
+   "MailAddres": "TESTOWNER 68A35E",
+   "MailCitySt": "SUMTER, SC 29154-7056",
+   "Owner": "TESTOWNER 659C07",
+   "PIN": "6913-618-178",
+   "PropUseCod": "AC",
+   "SiteAddres": "TESTOWNER C176AA",
+   "YearBuilt": 0
+  },
+  {
+   "Deed": "244-864",
+   "FID": 5,
+   "MailAddres": "TESTOWNER EBE872",
+   "MailCitySt": "WARE SHOALS, SC 29692-0000",
+   "Owner": "TESTOWNER AB91B3",
+   "PIN": "6913-591-166",
+   "PropUseCod": "AC",
+   "SiteAddres": "TESTOWNER C176AA",
+   "YearBuilt": 0
+  },
+  {
+   "Deed": "251-191",
+   "FID": 6,
+   "MailAddres": "TESTOWNER 34887A",
+   "MailCitySt": "WARE SHOALS, SC 29692-1106",
+   "Owner": "TESTOWNER 5C532C",
+   "PIN": "6913-634-159",
+   "PropUseCod": "AC",
+   "SiteAddres": "TESTOWNER C176AA",
+   "YearBuilt": 0
+  },
+  {
+   "Deed": "1185-244",
+   "FID": 7,
+   "MailAddres": "TESTOWNER 2EC7BF",
+   "MailCitySt": "WARE SHOALS, SC 29692-0000",
+   "Owner": "TESTOWNER F3C5B7",
+   "PIN": "6913-876-159",
+   "PropUseCod": "AC",
+   "SiteAddres": "TESTOWNER ACD2F2",
+   "YearBuilt": 0
+  },
+  {
+   "Deed": "382-840",
+   "FID": 8,
+   "MailAddres": "TESTOWNER 68E9B2",
+   "MailCitySt": "DONALDS, SC 29638-9639",
+   "Owner": "TESTOWNER 7E9033",
+   "PIN": "6913-560-126",
+   "PropUseCod": "AC",
+   "SiteAddres": "TESTOWNER 4DF263",
+   "YearBuilt": 1959
+  },
+  {
+   "Deed": "255-965",
+   "FID": 9,
+   "MailAddres": "TESTOWNER EBE872",
+   "MailCitySt": "WARE SHOALS, SC 29692-0000",
+   "Owner": "TESTOWNER AB91B3",
+   "PIN": "6913-614-143",
+   "PropUseCod": "AC",
+   "SiteAddres": "TESTOWNER C176AA",
+   "YearBuilt": 0
+  },
+  {
+   "Deed": "1075-151",
+   "FID": 10,
+   "MailAddres": "TESTOWNER A37F6A",
+   "MailCitySt": "MILLS RIVER, NC 28759-0000",
+   "Owner": "TESTOWNER 6DC323",
+   "PIN": "6913-928-136",
+   "PropUseCod": "AC",
+   "SiteAddres": "TESTOWNER DDBCA7",
+   "YearBuilt": 0
+  },
+  {
+   "Deed": "304-94",
+   "FID": 11,
+   "MailAddres": "TESTOWNER E739B7",
+   "MailCitySt": "ACWORTH, GA 30102-0000",
+   "Owner": "TESTOWNER CA27A0",
+   "PIN": "6913-975-120",
+   "PropUseCod": "AC",
+   "SiteAddres": "TESTOWNER 1A7A4C",
+   "YearBuilt": 1930
+  },
+  {
+   "Deed": "794-144",
+   "FID": 12,
+   "MailAddres": "TESTOWNER F15E62",
+   "MailCitySt": "WARE SHOALS, SC 29692-0000",
+   "Owner": "TESTOWNER 0266F0",
+   "PIN": "6913-936-122",
+   "PropUseCod": "AC",
+   "SiteAddres": "TESTOWNER 9204C3",
+   "YearBuilt": 1952
+  },
+  {
+   "Deed": "266-610",
+   "FID": 13,
+   "MailAddres": "TESTOWNER EBE872",
+   "MailCitySt": "WARE SHOALS, SC 29692-0504",
+   "Owner": "TESTOWNER 660ED0",
+   "PIN": "6913-643-115",
+   "PropUseCod": "AC",
+   "SiteAddres": "TESTOWNER C176AA",
+   "YearBuilt": 0
+  },
+  {
+   "Deed": "423-324",
+   "FID": 14,
+   "MailAddres": "TESTOWNER ABB970",
+   "MailCitySt": "WARE SHOALS, SC 29692-0000",
+   "Owner": "TESTOWNER EDA1BB",
+   "PIN": "6913-943-112",
+   "PropUseCod": "AH",
+   "SiteAddres": "TESTOWNER D6C7DF",
+   "YearBuilt": 2000
+  },
+  {
+   "Deed": "416-349",
+   "FID": 15,
+   "MailAddres": "TESTOWNER C642F1",
+   "MailCitySt": "DUE WEST, SC 29639-0000",
+   "Owner": "TESTOWNER 60BA25",
+   "PIN": "6923-002-106",
+   "PropUseCod": "AC",
+   "SiteAddres": "TESTOWNER 69CE75",
+   "YearBuilt": 1930
+  },
+  {
+   "Deed": "1631-3434",
+   "FID": 16,
+   "MailAddres": "TESTOWNER FA6AE6",
+   "MailCitySt": "WARE SHOALS, SC 29692-0000",
+   "Owner": "TESTOWNER B52CE1",
+   "PIN": "6913-962-088",
+   "PropUseCod": "AC",
+   "SiteAddres": "TESTOWNER 48B870",
+   "YearBuilt": 1949
+  },
+  {
+   "Deed": "1522-189",
+   "FID": 17,
+   "MailAddres": "TESTOWNER D0214F",
+   "MailCitySt": "WARE SHOALS, SC 29692-0000",
+   "Owner": "TESTOWNER 4D1C74",
+   "PIN": "6913-783-101",
+   "PropUseCod": "AC",
+   "SiteAddres": "TESTOWNER 60B31F",
+   "YearBuilt": 0
+  },
+  {
+   "Deed": "1600-663",
+   "FID": 18,
+   "MailAddres": "TESTOWNER 482AA2",
+   "MailCitySt": "LEXINGTON, SC 29072-0000",
+   "Owner": "TESTOWNER 465987 LLC",
+   "PIN": "6913-945-090",
+   "PropUseCod": "MH",
+   "SiteAddres": "TESTOWNER 773FD1",
+   "YearBuilt": 1983
+  },
+  {
+   "Deed": "265-500",
+   "FID": 19,
+   "MailAddres": "TESTOWNER 1E2ECF",
+   "MailCitySt": "WARE SHOALS, SC 29692-0341",
+   "Owner": "TESTOWNER 4BEAD2",
+   "PIN": "6913-927-098",
+   "PropUseCod": "AC",
+   "SiteAddres": "TESTOWNER B5C4B7",
+   "YearBuilt": 1959
+  },
+  {
+   "Deed": "1522-189",
+   "FID": 20,
+   "MailAddres": "TESTOWNER D0214F",
+   "MailCitySt": "WARE SHOALS, SC 29692-0000",
+   "Owner": "TESTOWNER 4D1C74",
+   "PIN": "6913-788-092",
+   "PropUseCod": "AC",
+   "SiteAddres": "TESTOWNER CECAC9",
+   "YearBuilt": 0
+  },
+  {
+   "Deed": "1533-270",
+   "FID": 21,
+   "MailAddres": "TESTOWNER 4305E3",
+   "MailCitySt": "SIMPSONVILLE, SC 29680-0000",
+   "Owner": "TESTOWNER 6A7E19",
+   "PIN": "6913-776-083",
+   "PropUseCod": "AC",
+   "SiteAddres": "TESTOWNER 54CC23",
+   "YearBuilt": 0
+  },
+  {
+   "Deed": "1623-2555",
+   "FID": 22,
+   "MailAddres": "TESTOWNER 31236E",
+   "MailCitySt": "GREENWOOD, SC 29649-0000",
+   "Owner": "TESTOWNER 2FAAC9",
+   "PIN": "6913-929-088",
+   "PropUseCod": "AC",
+   "SiteAddres": "TESTOWNER CA9AB3",
+   "YearBuilt": 0
+  },
+  {
+   "Deed": "259-278",
+   "FID": 23,
+   "MailAddres": "TESTOWNER 4D6774",
+   "MailCitySt": "WARE SHOALS, SC 29692-0384",
+   "Owner": "TESTOWNER D5004B",
+   "PIN": "6913-469-030",
+   "PropUseCod": "AC",
+   "SiteAddres": "TESTOWNER 7BFA8D",
+   "YearBuilt": 1977
+  },
+  {
+   "Deed": "1616-3075",
+   "FID": 24,
+   "MailAddres": "TESTOWNER B9E42D",
+   "MailCitySt": "APOLLO BEACH, FL 33572-0000",
+   "Owner": "TESTOWNER 2650CF",
+   "PIN": "6913-707-228",
+   "PropUseCod": "AC",
+   "SiteAddres": "TESTOWNER 66081C",
+   "YearBuilt": 1956
+  },
+  {
+   "Deed": "1629-188",
+   "FID": 25,
+   "MailAddres": "TESTOWNER 88D609",
+   "MailCitySt": "WARE SHOALS, SC 29692-0000",
+   "Owner": "TESTOWNER 9D28DA",
+   "PIN": "6913-693-231",
+   "PropUseCod": "AC",
+   "SiteAddres": "TESTOWNER 3F5A6A",
+   "YearBuilt": 1950
+  }
+ ],
+ "layer": "https://services9.arcgis.com/RvqSyw3diI7dTKo5/arcgis/rest/services/Greenwood_McCormick_Web_Map_WFL1/FeatureServer/7",
+ "shapes": [
+  {
+   "centroid": [
+    -82.2704899,
+    34.3892749
+   ]
+  },
+  {
+   "centroid": [
+    -82.2712657,
+    34.3891421
+   ]
+  },
+  {
+   "centroid": [
+    -82.2690887,
+    34.3879812
+   ]
+  },
+  {
+   "centroid": [
+    -82.2722038,
+    34.3878364
+   ]
+  },
+  {
+   "centroid": [
+    -82.2731845,
+    34.387492
+   ]
+  },
+  {
+   "centroid": [
+    -82.2716322,
+    34.3872519
+   ]
+  },
+  {
+   "centroid": [
+    -82.2637523,
+    34.3873848
+   ]
+  },
+  {
+   "centroid": [
+    -82.2742195,
+    34.3863914
+   ]
+  },
+  {
+   "centroid": [
+    -82.2724244,
+    34.3868583
+   ]
+  },
+  {
+   "centroid": [
+    -82.2619947,
+    34.3867875
+   ]
+  },
+  {
+   "centroid": [
+    -82.2603378,
+    34.3863498
+   ]
+  },
+  {
+   "centroid": [
+    -82.2616961,
+    34.386399
+   ]
+  },
+  {
+   "centroid": [
+    -82.2713357,
+    34.3860939
+   ]
+  },
+  {
+   "centroid": [
+    -82.2614254,
+    34.3861094
+   ]
+  },
+  {
+   "centroid": [
+    -82.25933,
+    34.3859833
+   ]
+  },
+  {
+   "centroid": [
+    -82.2608096,
+    34.3855315
+   ]
+  },
+  {
+   "centroid": [
+    -82.2667969,
+    34.3857925
+   ]
+  },
+  {
+   "centroid": [
+    -82.2614216,
+    34.3854894
+   ]
+  },
+  {
+   "centroid": [
+    -82.2620155,
+    34.3857129
+   ]
+  },
+  {
+   "centroid": [
+    -82.2666152,
+    34.3855501
+   ]
+  },
+  {
+   "centroid": [
+    -82.2669802,
+    34.3852948
+   ]
+  },
+  {
+   "centroid": [
+    -82.261944,
+    34.3854034
+   ]
+  },
+  {
+   "centroid": [
+    -82.2771728,
+    34.3837163
+   ]
+  },
+  {
+   "centroid": [
+    -82.2693655,
+    34.3892241
+   ]
+  },
+  {
+   "centroid": [
+    -82.269844,
+    34.3892954
+   ]
+  }
+ ],
+ "where": "(PIN IS NOT NULL AND PIN NOT IN ('', ' ', '777')) AND (1=1)"
+}

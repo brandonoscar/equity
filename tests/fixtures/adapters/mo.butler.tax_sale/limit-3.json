@@ -1,0 +1,29 @@
+{
+ "rows": [
+  {
+   "advertised": "1st",
+   "dated": "2026-07-23",
+   "owner": "TESTOWNER 53313E",
+   "parcel_number": "02-02-10.0-002-001-044.000",
+   "total": "477.85",
+   "tract": "4"
+  },
+  {
+   "advertised": "1st",
+   "dated": "2026-07-23",
+   "owner": "TESTOWNER FE3200",
+   "parcel_number": "02-02-10.0-004-002-024.000",
+   "total": "138.97",
+   "tract": "5"
+  },
+  {
+   "advertised": "1st",
+   "dated": "2026-07-23",
+   "owner": "TESTOWNER 0EAB38 LLC",
+   "parcel_number": "02-04-17.0-000-000-004.000",
+   "total": "1,968.23",
+   "tract": "6"
+  }
+ ],
+ "url": "https://butlercountymo.com/wp-content/uploads/2026/08/Tax-Sale-3rd-Publication-1.pdf"
+}

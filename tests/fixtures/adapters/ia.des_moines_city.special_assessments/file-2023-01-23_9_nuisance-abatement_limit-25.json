@@ -1,0 +1,230 @@
+{
+ "rows": [
+  {
+   "address": "2386 TEST ST",
+   "amount": "485.00",
+   "file": "2023-01-23_9_nuisance-abatement",
+   "id": "HLTH-2022-001119",
+   "levied_on": "2023-01-23",
+   "parcel": "782305131024",
+   "program": "nuisance-abatement"
+  },
+  {
+   "address": "8815 TEST ST",
+   "amount": "1191.83",
+   "file": "2023-01-23_9_nuisance-abatement",
+   "id": "HLTH-2022-002805",
+   "levied_on": "2023-01-23",
+   "parcel": "782306328016",
+   "program": "nuisance-abatement"
+  },
+  {
+   "address": "4709 TEST ST",
+   "amount": "5183.93",
+   "file": "2023-01-23_9_nuisance-abatement",
+   "id": "HLTH-2022-001201",
+   "levied_on": "2023-01-23",
+   "parcel": "782329428003",
+   "program": "nuisance-abatement"
+  },
+  {
+   "address": "4748 TEST ST",
+   "amount": "541.10",
+   "file": "2023-01-23_9_nuisance-abatement",
+   "id": "EMER-2022-000220",
+   "levied_on": "2023-01-23",
+   "parcel": "782401205023",
+   "program": "nuisance-abatement"
+  },
+  {
+   "address": "3574 TEST ST",
+   "amount": "802.20",
+   "file": "2023-01-23_9_nuisance-abatement",
+   "id": "EMER-2022-000239",
+   "levied_on": "2023-01-23",
+   "parcel": "782401235010",
+   "program": "nuisance-abatement"
+  },
+  {
+   "address": "3574 TEST ST",
+   "amount": "730.00",
+   "file": "2023-01-23_9_nuisance-abatement",
+   "id": "EMER-2022-000240",
+   "levied_on": "2023-01-23",
+   "parcel": "782401235010",
+   "program": "nuisance-abatement"
+  },
+  {
+   "address": "3574 TEST ST",
+   "amount": "1660.03",
+   "file": "2023-01-23_9_nuisance-abatement",
+   "id": "HLTH-2022-003546",
+   "levied_on": "2023-01-23",
+   "parcel": "782401235010",
+   "program": "nuisance-abatement"
+  },
+  {
+   "address": "8409 TEST ST",
+   "amount": "1024.73",
+   "file": "2023-01-23_9_nuisance-abatement",
+   "id": "HLTH-2022-003453",
+   "levied_on": "2023-01-23",
+   "parcel": "782402135032",
+   "program": "nuisance-abatement"
+  },
+  {
+   "address": "891 TEST ST",
+   "amount": "1435.93",
+   "file": "2023-01-23_9_nuisance-abatement",
+   "id": "HLTH-2022-002971",
+   "levied_on": "2023-01-23",
+   "parcel": "782402158023",
+   "program": "nuisance-abatement"
+  },
+  {
+   "address": "2473 TEST ST",
+   "amount": "1619.33",
+   "file": "2023-01-23_9_nuisance-abatement",
+   "id": "HLTH-2022-003366",
+   "levied_on": "2023-01-23",
+   "parcel": "782402326018",
+   "program": "nuisance-abatement"
+  },
+  {
+   "address": "8355 TEST ST",
+   "amount": "270.00",
+   "file": "2023-01-23_9_nuisance-abatement",
+   "id": "EMER-2022-000225",
+   "levied_on": "2023-01-23",
+   "parcel": "782404126042",
+   "program": "nuisance-abatement"
+  },
+  {
+   "address": "8355 TEST ST",
+   "amount": "784.85",
+   "file": "2023-01-23_9_nuisance-abatement",
+   "id": "EMER-2022-000226",
+   "levied_on": "2023-01-23",
+   "parcel": "782404126042",
+   "program": "nuisance-abatement"
+  },
+  {
+   "address": "3383 TEST ST",
+   "amount": "310.00",
+   "file": "2023-01-23_9_nuisance-abatement",
+   "id": "EMER-2022-000235",
+   "levied_on": "2023-01-23",
+   "parcel": "782406152020",
+   "program": "nuisance-abatement"
+  },
+  {
+   "address": "1625 TEST ST",
+   "amount": "1888.93",
+   "file": "2023-01-23_9_nuisance-abatement",
+   "id": "HLTH-2022-002963",
+   "levied_on": "2023-01-23",
+   "parcel": "782406161002",
+   "program": "nuisance-abatement"
+  },
+  {
+   "address": "8127 TEST ST",
+   "amount": "700.00",
+   "file": "2023-01-23_9_nuisance-abatement",
+   "id": "EMER-2022-000210",
+   "levied_on": "2023-01-23",
+   "parcel": "782414303004",
+   "program": "nuisance-abatement"
+  },
+  {
+   "address": "7079 TEST ST",
+   "amount": "879.26",
+   "file": "2023-01-23_9_nuisance-abatement",
+   "id": "HLTH-2022-001953",
+   "levied_on": "2023-01-23",
+   "parcel": "782415401024",
+   "program": "nuisance-abatement"
+  },
+  {
+   "address": "8139 TEST ST",
+   "amount": "1818.13",
+   "file": "2023-01-23_9_nuisance-abatement",
+   "id": "HLTH-2022-002764",
+   "levied_on": "2023-01-23",
+   "parcel": "782419251012",
+   "program": "nuisance-abatement"
+  },
+  {
+   "address": "132 TEST ST",
+   "amount": "140.00",
+   "file": "2023-01-23_9_nuisance-abatement",
+   "id": "EMER-2022-000221",
+   "levied_on": "2023-01-23",
+   "parcel": "782420376016",
+   "program": "nuisance-abatement"
+  },
+  {
+   "address": "4963 TEST ST",
+   "amount": "450.00",
+   "file": "2023-01-23_9_nuisance-abatement",
+   "id": "EMER-2022-000216",
+   "levied_on": "2023-01-23",
+   "parcel": "782421180005",
+   "program": "nuisance-abatement"
+  },
+  {
+   "address": "3441 TEST ST",
+   "amount": "170.00",
+   "file": "2023-01-23_9_nuisance-abatement",
+   "id": "EMER-2022-000205",
+   "levied_on": "2023-01-23",
+   "parcel": "782421251003",
+   "program": "nuisance-abatement"
+  },
+  {
+   "address": "7845 TEST ST",
+   "amount": "670.00",
+   "file": "2023-01-23_9_nuisance-abatement",
+   "id": "EMER-2022-000222",
+   "levied_on": "2023-01-23",
+   "parcel": "782421379030",
+   "program": "nuisance-abatement"
+  },
+  {
+   "address": "3224 TEST ST",
+   "amount": "1983.32",
+   "file": "2023-01-23_9_nuisance-abatement",
+   "id": "HLTH-2022-003286",
+   "levied_on": "2023-01-23",
+   "parcel": "782422306008",
+   "program": "nuisance-abatement"
+  },
+  {
+   "address": "7345 TEST ST",
+   "amount": "240.00",
+   "file": "2023-01-23_9_nuisance-abatement",
+   "id": "EMER-2022-000199",
+   "levied_on": "2023-01-23",
+   "parcel": "782432401005",
+   "program": "nuisance-abatement"
+  },
+  {
+   "address": "8421 TEST ST",
+   "amount": "235.53",
+   "file": "2023-01-23_9_nuisance-abatement",
+   "id": "HLTH-2022-003063",
+   "levied_on": "2023-01-23",
+   "parcel": "792328104006",
+   "program": "nuisance-abatement"
+  },
+  {
+   "address": "3638 TEST ST",
+   "amount": "170.00",
+   "file": "2023-01-23_9_nuisance-abatement",
+   "id": "EMER-2022-000217",
+   "levied_on": "2023-01-23",
+   "parcel": "792331131001",
+   "program": "nuisance-abatement"
+  }
+ ],
+ "url": "https://councildocs.dsm.city/resolutions/20230123/9.pdf"
+}

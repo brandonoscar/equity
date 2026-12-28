@@ -1,0 +1,333 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "OwnerName": "TESTOWNER ACE045",
+   "ParcelNum": "19-05-13-2-00-001",
+   "Situs": " ",
+   "ZONINGDIST": null
+  },
+  {
+   "FID": 2,
+   "OwnerName": "TESTOWNER FCE46E",
+   "ParcelNum": "19-05-13-2-25-001",
+   "Situs": "TESTOWNER 98109E",
+   "ZONINGDIST": null
+  },
+  {
+   "FID": 3,
+   "OwnerName": "TESTOWNER DB4A21",
+   "ParcelNum": "19-05-13-3-00-001",
+   "Situs": " ",
+   "ZONINGDIST": null
+  },
+  {
+   "FID": 4,
+   "OwnerName": "TESTOWNER 752F83",
+   "ParcelNum": "19-05-13-3-50-002",
+   "Situs": "TESTOWNER 0F556E",
+   "ZONINGDIST": null
+  },
+  {
+   "FID": 5,
+   "OwnerName": "TESTOWNER 33B90E",
+   "ParcelNum": "19-05-13-4-00-002",
+   "Situs": "TESTOWNER 36B49B",
+   "ZONINGDIST": null
+  },
+  {
+   "FID": 6,
+   "OwnerName": "TESTOWNER ACE045",
+   "ParcelNum": "19-05-13-4-00-003",
+   "Situs": " ",
+   "ZONINGDIST": null
+  },
+  {
+   "FID": 7,
+   "OwnerName": "TESTOWNER B1E218",
+   "ParcelNum": "19-05-13-4-50-004",
+   "Situs": " ",
+   "ZONINGDIST": null
+  },
+  {
+   "FID": 8,
+   "OwnerName": "TESTOWNER 8CCC9B",
+   "ParcelNum": "19-05-13-4-50-006",
+   "Situs": " ",
+   "ZONINGDIST": null
+  },
+  {
+   "FID": 9,
+   "OwnerName": "TESTOWNER 752F83",
+   "ParcelNum": "19-05-13-4-50-009",
+   "Situs": " ",
+   "ZONINGDIST": null
+  },
+  {
+   "FID": 10,
+   "OwnerName": "TESTOWNER F27FB4",
+   "ParcelNum": "19-05-13-4-50-010",
+   "Situs": " ",
+   "ZONINGDIST": null
+  },
+  {
+   "FID": 11,
+   "OwnerName": "TESTOWNER A90F43",
+   "ParcelNum": "19-05-14-1-00-001",
+   "Situs": " ",
+   "ZONINGDIST": null
+  },
+  {
+   "FID": 12,
+   "OwnerName": "TESTOWNER DA02FA",
+   "ParcelNum": "19-05-14-1-75-001",
+   "Situs": "TESTOWNER 3DBD84",
+   "ZONINGDIST": null
+  },
+  {
+   "FID": 13,
+   "OwnerName": "TESTOWNER B04610",
+   "ParcelNum": "19-05-14-2-00-001",
+   "Situs": "TESTOWNER 0B0808",
+   "ZONINGDIST": null
+  },
+  {
+   "FID": 14,
+   "OwnerName": "TESTOWNER ECB023",
+   "ParcelNum": "19-05-14-3-00-001",
+   "Situs": "TESTOWNER BD999A",
+   "ZONINGDIST": null
+  },
+  {
+   "FID": 15,
+   "OwnerName": "TESTOWNER E7C34F LTD",
+   "ParcelNum": "19-05-14-4-50-001",
+   "Situs": " ",
+   "ZONINGDIST": null
+  },
+  {
+   "FID": 16,
+   "OwnerName": "TESTOWNER 239683",
+   "ParcelNum": "19-05-14-4-75-001",
+   "Situs": "TESTOWNER 8C63C7",
+   "ZONINGDIST": null
+  },
+  {
+   "FID": 17,
+   "OwnerName": "TESTOWNER A04C21",
+   "ParcelNum": "19-05-15-2-00-001",
+   "Situs": "TESTOWNER 76AB9D",
+   "ZONINGDIST": null
+  },
+  {
+   "FID": 18,
+   "OwnerName": "TESTOWNER 0DC17B",
+   "ParcelNum": "19-05-15-2-25-002",
+   "Situs": "TESTOWNER 165BBE",
+   "ZONINGDIST": null
+  },
+  {
+   "FID": 19,
+   "OwnerName": "TESTOWNER DDAD8D",
+   "ParcelNum": "19-05-15-3-00-001",
+   "Situs": " ",
+   "ZONINGDIST": null
+  },
+  {
+   "FID": 20,
+   "OwnerName": "TESTOWNER 84ABAA",
+   "ParcelNum": "19-10-07-4-27-005",
+   "Situs": "TESTOWNER C6EB9F",
+   "ZONINGDIST": "R-1"
+  },
+  {
+   "FID": 21,
+   "OwnerName": "TESTOWNER A928C5",
+   "ParcelNum": "19-05-15-3-50-001",
+   "Situs": "TESTOWNER BD6F01",
+   "ZONINGDIST": null
+  },
+  {
+   "FID": 22,
+   "OwnerName": "TESTOWNER F2412E",
+   "ParcelNum": "19-05-15-4-00-001",
+   "Situs": " ",
+   "ZONINGDIST": null
+  },
+  {
+   "FID": 23,
+   "OwnerName": "TESTOWNER 5AD44E",
+   "ParcelNum": "19-10-07-4-27-006",
+   "Situs": "TESTOWNER D73E47",
+   "ZONINGDIST": "R-1"
+  },
+  {
+   "FID": 24,
+   "OwnerName": "TESTOWNER F2412E",
+   "ParcelNum": "19-05-15-4-25-001",
+   "Situs": "TESTOWNER 448904",
+   "ZONINGDIST": null
+  },
+  {
+   "FID": 25,
+   "OwnerName": "TESTOWNER BA55AF",
+   "ParcelNum": "19-10-07-4-27-007",
+   "Situs": "TESTOWNER FBF245",
+   "ZONINGDIST": "R-1"
+  }
+ ],
+ "layer": "https://services6.arcgis.com/gTVQjOemHjQpAWul/arcgis/rest/services/Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -92.4506695,
+    43.1377017
+   ]
+  },
+  {
+   "centroid": [
+    -92.4534328,
+    43.1406309
+   ]
+  },
+  {
+   "centroid": [
+    -92.4482785,
+    43.132405
+   ]
+  },
+  {
+   "centroid": [
+    -92.4504498,
+    43.128265
+   ]
+  },
+  {
+   "centroid": [
+    -92.4378454,
+    43.127596
+   ]
+  },
+  {
+   "centroid": [
+    -92.4384968,
+    43.1307635
+   ]
+  },
+  {
+   "centroid": [
+    -92.4470906,
+    43.1288099
+   ]
+  },
+  {
+   "centroid": [
+    -92.4433904,
+    43.1287974
+   ]
+  },
+  {
+   "centroid": [
+    -92.4490941,
+    43.127989
+   ]
+  },
+  {
+   "centroid": [
+    -92.4526454,
+    43.1290693
+   ]
+  },
+  {
+   "centroid": [
+    -92.4607857,
+    43.1395993
+   ]
+  },
+  {
+   "centroid": [
+    -92.4607945,
+    43.134236
+   ]
+  },
+  {
+   "centroid": [
+    -92.4705907,
+    43.1377724
+   ]
+  },
+  {
+   "centroid": [
+    -92.4706005,
+    43.1306899
+   ]
+  },
+  {
+   "centroid": [
+    -92.4610802,
+    43.1287597
+   ]
+  },
+  {
+   "centroid": [
+    -92.4574748,
+    43.1301569
+   ]
+  },
+  {
+   "centroid": [
+    -92.487037,
+    43.1385725
+   ]
+  },
+  {
+   "centroid": [
+    -92.4944579,
+    43.1399895
+   ]
+  },
+  {
+   "centroid": [
+    -92.490168,
+    43.1310275
+   ]
+  },
+  {
+   "centroid": [
+    -92.3043387,
+    43.0571094
+   ]
+  },
+  {
+   "centroid": [
+    -92.4923222,
+    43.1276146
+   ]
+  },
+  {
+   "centroid": [
+    -92.4786318,
+    43.1322236
+   ]
+  },
+  {
+   "centroid": [
+    -92.3040241,
+    43.0571127
+   ]
+  },
+  {
+   "centroid": [
+    -92.4831973,
+    43.1331555
+   ]
+  },
+  {
+   "centroid": [
+    -92.3052384,
+    43.0573737
+   ]
+  }
+ ],
+ "where": "(ParcelNum IS NOT NULL AND ParcelNum <> '') AND (FID>=1 AND FID<50001)"
+}

@@ -1,0 +1,383 @@
+{
+ "attributes": [
+  {
+   "ADDRESS1": "1922 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "SPRINGER",
+   "DESIGNATIO": " ",
+   "DIRECTIONS": " ",
+   "FID": 1,
+   "IMPACT": 3300,
+   "LANDACT": 18842,
+   "LOCCITY": " ",
+   "NAME": "TESTOWNER 873609",
+   "PIN": "1127141198330",
+   "STATE": "NM",
+   "STREETNAME": " ",
+   "STREETNO": 0,
+   "TAXYEAR": 2026,
+   "TOTASD": 7381,
+   "ZIPCODE": 87747
+  },
+  {
+   "ADDRESS1": " ",
+   "ADDRESS2": " ",
+   "CITY": " ",
+   "DESIGNATIO": " ",
+   "DIRECTIONS": " ",
+   "FID": 2,
+   "IMPACT": 0,
+   "LANDACT": 0,
+   "LOCCITY": " ",
+   "NAME": " ",
+   "PIN": " ",
+   "STATE": " ",
+   "STREETNAME": " ",
+   "STREETNO": 0,
+   "TAXYEAR": 0,
+   "TOTASD": 0,
+   "ZIPCODE": 0
+  },
+  {
+   "ADDRESS1": "3528 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "MAXWELL",
+   "DESIGNATIO": " ",
+   "DIRECTIONS": " ",
+   "FID": 3,
+   "IMPACT": 6000,
+   "LANDACT": 68091,
+   "LOCCITY": "RURAL",
+   "NAME": "TESTOWNER FC872D CO",
+   "PIN": "11421582642642",
+   "STATE": "NM",
+   "STREETNAME": " ",
+   "STREETNO": 0,
+   "TAXYEAR": 2026,
+   "TOTASD": 24697,
+   "ZIPCODE": 87728
+  },
+  {
+   "ADDRESS1": "1931 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "HOUSTON",
+   "DESIGNATIO": "TESTOWNER 09D1D9",
+   "DIRECTIONS": " ",
+   "FID": 4,
+   "IMPACT": 0,
+   "LANDACT": 84001,
+   "LOCCITY": "ANGEL FIRE",
+   "NAME": "TESTOWNER 55FCE3",
+   "PIN": "1088148350512",
+   "STATE": "TX",
+   "STREETNAME": "TESTOWNER F5A9A9",
+   "STREETNO": 0,
+   "TAXYEAR": 2026,
+   "TOTASD": 28000,
+   "ZIPCODE": 77002
+  },
+  {
+   "ADDRESS1": " ",
+   "ADDRESS2": " ",
+   "CITY": " ",
+   "DESIGNATIO": " ",
+   "DIRECTIONS": " ",
+   "FID": 5,
+   "IMPACT": 0,
+   "LANDACT": 0,
+   "LOCCITY": " ",
+   "NAME": " ",
+   "PIN": " ",
+   "STATE": " ",
+   "STREETNAME": " ",
+   "STREETNO": 0,
+   "TAXYEAR": 0,
+   "TOTASD": 0,
+   "ZIPCODE": 0
+  },
+  {
+   "ADDRESS1": "559 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "JONES",
+   "DESIGNATIO": " ",
+   "DIRECTIONS": " ",
+   "FID": 6,
+   "IMPACT": 0,
+   "LANDACT": 47500,
+   "LOCCITY": "RURAL",
+   "NAME": "TESTOWNER 87488A",
+   "PIN": "1092144198113",
+   "STATE": "OK",
+   "STREETNAME": " ",
+   "STREETNO": 0,
+   "TAXYEAR": 2026,
+   "TOTASD": 15833,
+   "ZIPCODE": 73049
+  },
+  {
+   "ADDRESS1": "882 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "EL PRADO",
+   "DESIGNATIO": " ",
+   "DIRECTIONS": " ",
+   "FID": 7,
+   "IMPACT": 0,
+   "LANDACT": 20661,
+   "LOCCITY": "RURAL",
+   "NAME": "TESTOWNER 99CEF6",
+   "PIN": "1092144080116",
+   "STATE": "NM",
+   "STREETNAME": " ",
+   "STREETNO": 0,
+   "TAXYEAR": 2026,
+   "TOTASD": 6887,
+   "ZIPCODE": 87529
+  },
+  {
+   "ADDRESS1": "4864 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "CANON CITY",
+   "DESIGNATIO": "TESTOWNER E7FE19",
+   "DIRECTIONS": "TESTOWNER 4FE9AC",
+   "FID": 8,
+   "IMPACT": 192848,
+   "LANDACT": 11250,
+   "LOCCITY": "RATON",
+   "NAME": "TESTOWNER 91B704",
+   "PIN": "1134185510330",
+   "STATE": "CO",
+   "STREETNAME": "TESTOWNER EFEEFC",
+   "STREETNO": 689,
+   "TAXYEAR": 2026,
+   "TOTASD": 68033,
+   "ZIPCODE": 81212
+  },
+  {
+   "ADDRESS1": "9077 TEST ST",
+   "ADDRESS2": "3634 TEST ST",
+   "CITY": "DALLAS",
+   "DESIGNATIO": "TESTOWNER 2F8B21",
+   "DIRECTIONS": " ",
+   "FID": 9,
+   "IMPACT": 421444,
+   "LANDACT": 60000,
+   "LOCCITY": "RURAL",
+   "NAME": "TESTOWNER 089DAC LLC",
+   "PIN": "1090142145059",
+   "STATE": "TX",
+   "STREETNAME": "TESTOWNER 1327BF",
+   "STREETNO": 2351,
+   "TAXYEAR": 2026,
+   "TOTASD": 160481,
+   "ZIPCODE": 75235
+  },
+  {
+   "ADDRESS1": "3694 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "SPRINGER",
+   "DESIGNATIO": " ",
+   "DIRECTIONS": " ",
+   "FID": 10,
+   "IMPACT": 0,
+   "LANDACT": 1950,
+   "LOCCITY": "RURAL",
+   "NAME": "TESTOWNER 9FECAE LLC",
+   "PIN": "1127150491297",
+   "STATE": "NM",
+   "STREETNAME": " ",
+   "STREETNO": 0,
+   "TAXYEAR": 2026,
+   "TOTASD": 650,
+   "ZIPCODE": 87747
+  },
+  {
+   "ADDRESS1": " ",
+   "ADDRESS2": " ",
+   "CITY": " ",
+   "DESIGNATIO": " ",
+   "DIRECTIONS": " ",
+   "FID": 11,
+   "IMPACT": 0,
+   "LANDACT": 0,
+   "LOCCITY": " ",
+   "NAME": " ",
+   "PIN": " ",
+   "STATE": " ",
+   "STREETNAME": " ",
+   "STREETNO": 0,
+   "TAXYEAR": 0,
+   "TOTASD": 0,
+   "ZIPCODE": 0
+  },
+  {
+   "ADDRESS1": " ",
+   "ADDRESS2": " ",
+   "CITY": " ",
+   "DESIGNATIO": " ",
+   "DIRECTIONS": " ",
+   "FID": 12,
+   "IMPACT": 0,
+   "LANDACT": 0,
+   "LOCCITY": " ",
+   "NAME": " ",
+   "PIN": " ",
+   "STATE": " ",
+   "STREETNAME": " ",
+   "STREETNO": 0,
+   "TAXYEAR": 0,
+   "TOTASD": 0,
+   "ZIPCODE": 0
+  },
+  {
+   "ADDRESS1": " ",
+   "ADDRESS2": " ",
+   "CITY": " ",
+   "DESIGNATIO": " ",
+   "DIRECTIONS": " ",
+   "FID": 13,
+   "IMPACT": 0,
+   "LANDACT": 0,
+   "LOCCITY": " ",
+   "NAME": " ",
+   "PIN": " ",
+   "STATE": " ",
+   "STREETNAME": " ",
+   "STREETNO": 0,
+   "TAXYEAR": 0,
+   "TOTASD": 0,
+   "ZIPCODE": 0
+  },
+  {
+   "ADDRESS1": " ",
+   "ADDRESS2": " ",
+   "CITY": " ",
+   "DESIGNATIO": " ",
+   "DIRECTIONS": " ",
+   "FID": 14,
+   "IMPACT": 0,
+   "LANDACT": 0,
+   "LOCCITY": " ",
+   "NAME": " ",
+   "PIN": " ",
+   "STATE": " ",
+   "STREETNAME": " ",
+   "STREETNO": 0,
+   "TAXYEAR": 0,
+   "TOTASD": 0,
+   "ZIPCODE": 0
+  },
+  {
+   "ADDRESS1": " ",
+   "ADDRESS2": " ",
+   "CITY": " ",
+   "DESIGNATIO": " ",
+   "DIRECTIONS": " ",
+   "FID": 15,
+   "IMPACT": 0,
+   "LANDACT": 0,
+   "LOCCITY": " ",
+   "NAME": " ",
+   "PIN": " ",
+   "STATE": " ",
+   "STREETNAME": " ",
+   "STREETNO": 0,
+   "TAXYEAR": 0,
+   "TOTASD": 0,
+   "ZIPCODE": 0
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_Colfax/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -104.6263627,
+    36.2534266
+   ]
+  },
+  {
+   "centroid": [
+    -104.0584036,
+    36.461785
+   ]
+  },
+  {
+   "centroid": [
+    -104.3404457,
+    36.4907236
+   ]
+  },
+  {
+   "centroid": [
+    -105.2802816,
+    36.3634972
+   ]
+  },
+  {
+   "centroid": [
+    -105.2724887,
+    36.3947324
+   ]
+  },
+  {
+   "centroid": [
+    -105.2141658,
+    36.2943337
+   ]
+  },
+  {
+   "centroid": [
+    -105.2181377,
+    36.2944133
+   ]
+  },
+  {
+   "centroid": [
+    -104.449748,
+    36.8939011
+   ]
+  },
+  {
+   "centroid": [
+    -105.2518491,
+    36.2633639
+   ]
+  },
+  {
+   "centroid": [
+    -104.5790713,
+    36.3845297
+   ]
+  },
+  {
+   "centroid": [
+    -104.5964175,
+    36.3557988
+   ]
+  },
+  {
+   "centroid": [
+    -104.5943501,
+    36.3558297
+   ]
+  },
+  {
+   "centroid": [
+    -104.5992652,
+    36.3529163
+   ]
+  },
+  {
+   "centroid": [
+    -104.5956406,
+    36.3553684
+   ]
+  },
+  {
+   "centroid": [
+    -104.6277846,
+    36.2925782
+   ]
+  }
+ ],
+ "where": "1=1"
+}

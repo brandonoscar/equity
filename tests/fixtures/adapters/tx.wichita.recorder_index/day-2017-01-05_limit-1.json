@@ -1,0 +1,355 @@
+{
+ "cap": null,
+ "day": "2017-01-05",
+ "docs": [
+  {
+   "book": null,
+   "code": "PUBLIC MEETING",
+   "filed": "01/05/2017",
+   "grantees": [
+    "TESTOWNER 5FCC22"
+   ],
+   "grantors": [
+    "TESTOWNER D8538E"
+   ],
+   "legal": [],
+   "number": "2017-0002",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DEED",
+   "filed": "01/05/2017",
+   "grantees": [
+    "TESTOWNER 07CC1E"
+   ],
+   "grantors": [
+    "TESTOWNER 748B53"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20170208",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DT",
+   "filed": "01/05/2017",
+   "grantees": [
+    "TESTOWNER 97278E",
+    "TESTOWNER 2342FC"
+   ],
+   "grantors": [
+    "TESTOWNER B4F221"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20170209",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "REL DT",
+   "filed": "01/05/2017",
+   "grantees": [
+    "TESTOWNER 83E819"
+   ],
+   "grantors": [
+    "TESTOWNER 97278E",
+    "TESTOWNER F09AE6"
+   ],
+   "legal": [],
+   "number": "20170210",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "REMOVE TRUSTEE",
+   "filed": "01/05/2017",
+   "grantees": [
+    "TESTOWNER 5A6E55"
+   ],
+   "grantors": [
+    "TESTOWNER 9E06CE",
+    "TESTOWNER 3EF19E",
+    "TESTOWNER 68890F"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20170212",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "SUBOR DT",
+   "filed": "01/05/2017",
+   "grantees": [
+    "TESTOWNER 547314 NA"
+   ],
+   "grantors": [
+    "TESTOWNER 7D66C6",
+    "TESTOWNER 7BC939",
+    "TESTOWNER F1CFE7"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20170217",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "ML",
+   "filed": "01/05/2017",
+   "grantees": [
+    "TESTOWNER 131404"
+   ],
+   "grantors": [
+    "TESTOWNER F819AB",
+    "TESTOWNER 1521DA",
+    "TESTOWNER 7798CA"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20170219",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "REL AJ",
+   "filed": "01/05/2017",
+   "grantees": [
+    "TESTOWNER 883E26",
+    "TESTOWNER 0F2896"
+   ],
+   "grantors": [
+    "TESTOWNER 4BD741",
+    "TESTOWNER 10F462",
+    "TESTOWNER 629DC0",
+    "TESTOWNER 520F3D",
+    "TESTOWNER 88B108"
+   ],
+   "legal": [],
+   "number": "20170223",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "STATEMENT",
+   "filed": "01/05/2017",
+   "grantees": [
+    "TESTOWNER 29A4B2"
+   ],
+   "grantors": [
+    "TESTOWNER A902B0"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20170226",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "TRANS MTG",
+   "filed": "01/05/2017",
+   "grantees": [
+    "TESTOWNER 39743F LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 97278E",
+    "TESTOWNER A6D910",
+    "TESTOWNER C97F89",
+    "TESTOWNER 56304D"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20170227",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "TRANS DT",
+   "filed": "01/05/2017",
+   "grantees": [
+    "TESTOWNER 83A015"
+   ],
+   "grantors": [
+    "TESTOWNER 97278E",
+    "TESTOWNER D34628",
+    "TESTOWNER 06C310"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20170228",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "CORR DEED",
+   "filed": "01/05/2017",
+   "grantees": [
+    "TESTOWNER BD3D24 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 3A22A2"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20170230",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "ASSUMED NAME",
+   "filed": "01/05/2017",
+   "grantees": [],
+   "grantors": [],
+   "legal": [],
+   "number": "20170232",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "PARTIAL REL DT",
+   "filed": "01/05/2017",
+   "grantees": [
+    "TESTOWNER 54451D LLC"
+   ],
+   "grantors": [
+    "TESTOWNER D3A9AA"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20170240",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "AJ",
+   "filed": "01/05/2017",
+   "grantees": [
+    "TESTOWNER 3FCFE5",
+    "TESTOWNER 7FD525"
+   ],
+   "grantors": [
+    "TESTOWNER 542BB5"
+   ],
+   "legal": [],
+   "number": "20170241",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "AFFT HEIR",
+   "filed": "01/05/2017",
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER D5AEDF",
+    "TESTOWNER D3B98D",
+    "TESTOWNER 17E53E",
+    "TESTOWNER C5E83B"
+   ],
+   "legal": [],
+   "number": "20170243",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "SUB TRUSTEES DEED",
+   "filed": "01/05/2017",
+   "grantees": [
+    "TESTOWNER 0390DE"
+   ],
+   "grantors": [
+    "TESTOWNER B8D7C5",
+    "TESTOWNER EAC76A"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20170244",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "FINAL PLAT",
+   "filed": "01/05/2017",
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER D607C9"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20170245",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "REINSTATE",
+   "filed": "01/05/2017",
+   "grantees": [
+    "TESTOWNER 88865F"
+   ],
+   "grantors": [
+    "TESTOWNER AA4337",
+    "TESTOWNER 2EBFC8"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20170246",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "SUBOR AGMT",
+   "filed": "01/05/2017",
+   "grantees": [
+    "TESTOWNER F3EFA0"
+   ],
+   "grantors": [
+    "TESTOWNER D0AB55"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20170251",
+   "page": null,
+   "refs": []
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 49,
+ "total": 49,
+ "unit": "documents"
+}

@@ -116,10 +116,10 @@ class CountySuiteConfig:
     terms: Mapping[str, Any]
 
 
-def load_config(path: Path) -> CountySuiteConfig:
+def load_config(path: Path, platform: str = PLATFORM) -> CountySuiteConfig:
     d = yaml.safe_load(path.read_text(encoding="utf-8"))
-    if d.get("platform") != PLATFORM:
-        raise ValueError(f"{path}: platform is not {PLATFORM}")
+    if d.get("platform") != platform:
+        raise ValueError(f"{path}: platform is not {platform}")
     cats: dict[str, Category] = {}
     for name, spec in (d.get("categories") or {}).items():
         c = Category(**(spec or {}))
@@ -146,8 +146,8 @@ def load_config(path: Path) -> CountySuiteConfig:
     )  # fmt: skip
 
 
-def config_paths(directory: Path = COURTS_DIR) -> list[Path]:
-    rx = re.compile(rf"^platform:\s*{PLATFORM}\s*$", re.MULTILINE)
+def config_paths(directory: Path = COURTS_DIR, platform: str = PLATFORM) -> list[Path]:
+    rx = re.compile(rf"^platform:\s*{platform}\s*$", re.MULTILINE)
     return sorted(p for p in directory.glob("*.yaml") if rx.search(p.read_text(encoding="utf-8")))
 
 
@@ -395,13 +395,15 @@ class CountySuite(Adapter):
     def normalize(self, fetched: Fetched) -> Iterator[NormalizedRow]:
         data = json.loads(fetched.content)
         records: Mapping[str, Mapping[str, Any]] = data.get("judgment_records") or {}
-        if data.get("capped"):
-            day = {"day": data.get("day"), "capped": data["capped"]}
+        gaps = {"capped": "search_capped", "unread": "search_unanswered"}
+        day = {"day": data.get("day")} | {k: data[k] for k in gaps if data.get(k)}
+        if len(day) > 1:
             ctx = RecordContext(fetched, self.config.fips, f"day-{data.get('day')}",
                                 "countysuite_day", day)  # fmt: skip
             yield ctx.source_record()
-            yield ctx.fact("data_issue", issue_code="search_capped", target_table="court_case",
-                           detail=day)  # fmt: skip
+            for k in (k for k in gaps if k in day):
+                yield ctx.fact("data_issue", issue_code=gaps[k], target_table="court_case",
+                               detail={"day": day["day"], k: day[k]})  # fmt: skip
         for it in data.get("cases") or []:
             number = text(it.get("CaseNumber"))
             if number:
@@ -462,9 +464,11 @@ class CountySuite(Adapter):
         if jid_raw is None:
             return
         jid = f"{uid}:J{jid_raw}"
-        rec = records.get(str(jid_raw)) or {}
+        # countysuite_listing.py carries a judgment's record inside it, with its own filing date.
+        rec = j.get("Record") or records.get(str(jid_raw)) or {}
         amount = money(rec.get("Amount")) if "Amount" in rec else money(j.get("Amount"))
-        entered = opened if cat.opens_with_judgment else day_of(rec.get("FilingDate"))
+        own_date = not cat.opens_with_judgment or j.get("Record") is not None
+        entered = day_of(rec.get("FilingDate")) if own_date else opened
         if entered is None:
             yield ctx.fact("data_issue", issue_code="judgment_date_missing",
                            target_table="judgment",

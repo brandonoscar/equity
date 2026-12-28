@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "class": "0040",
+   "objectid": 103635,
+   "owner_addr1": "TESTOWNER 7C0080",
+   "owner_addr2": null,
+   "owner_csz": "BIG ROCK IL 60511",
+   "owner_name": "TESTOWNER 0F7413",
+   "pin": "01-06-100-006",
+   "site_address": "8374 TEST ST",
+   "total_assessed": 170650,
+   "zoning": "A-1"
+  },
+  {
+   "class": "0060",
+   "objectid": 103636,
+   "owner_addr1": "TESTOWNER A4FA53",
+   "owner_addr2": "TESTOWNER 9840E3",
+   "owner_csz": "MIDDLETOWN NY 10941",
+   "owner_name": "TESTOWNER EDECF1 LLC",
+   "pin": "01-06-100-016",
+   "site_address": "5217 TEST ST",
+   "total_assessed": 148583,
+   "zoning": "A-1"
+  },
+  {
+   "class": "0030",
+   "objectid": 103637,
+   "owner_addr1": "TESTOWNER 668264",
+   "owner_addr2": "TESTOWNER 71133D",
+   "owner_csz": "BUFFALO GROVE IL 60089",
+   "owner_name": "TESTOWNER B1885A",
+   "pin": "03-01-451-003",
+   "site_address": null,
+   "total_assessed": 1,
+   "zoning": null
+  },
+  {
+   "class": "0032",
+   "objectid": 103639,
+   "owner_addr1": "TESTOWNER 171A60",
+   "owner_addr2": null,
+   "owner_csz": "YORKVILLE IL 60560",
+   "owner_name": "TESTOWNER D8C9A6 INC",
+   "pin": "02-04-330-027",
+   "site_address": null,
+   "total_assessed": 94,
+   "zoning": null
+  },
+  {
+   "class": "0030",
+   "objectid": 103640,
+   "owner_addr1": "TESTOWNER D4217C",
+   "owner_addr2": null,
+   "owner_csz": "YORKVILLE IL 60560",
+   "owner_name": "TESTOWNER 540CC2",
+   "pin": "05-04-101-027",
+   "site_address": null,
+   "total_assessed": 1,
+   "zoning": null
+  },
+  {
+   "class": "0030",
+   "objectid": 103641,
+   "owner_addr1": "TESTOWNER 4310CA",
+   "owner_addr2": null,
+   "owner_csz": "ELMHURST IL 60126",
+   "owner_name": "TESTOWNER 7966DF CO",
+   "pin": "02-11-375-001",
+   "site_address": null,
+   "total_assessed": 1,
+   "zoning": null
+  },
+  {
+   "class": "0030",
+   "objectid": 103643,
+   "owner_addr1": "TESTOWNER 417B46",
+   "owner_addr2": null,
+   "owner_csz": "ROLLING MEADOWS IL 60008",
+   "owner_name": "TESTOWNER 4C52D0",
+   "pin": "03-12-480-009",
+   "site_address": null,
+   "total_assessed": 1,
+   "zoning": null
+  },
+  {
+   "class": "0030",
+   "objectid": 103646,
+   "owner_addr1": "TESTOWNER 9D1E48",
+   "owner_addr2": null,
+   "owner_csz": "JOLIET IL 60435",
+   "owner_name": "TESTOWNER A5C34F",
+   "pin": "03-02-457-093",
+   "site_address": null,
+   "total_assessed": 1,
+   "zoning": null
+  },
+  {
+   "class": "0040",
+   "objectid": 103647,
+   "owner_addr1": "TESTOWNER 88BC3F",
+   "owner_addr2": "TESTOWNER E4420A",
+   "owner_csz": "OSWEGO IL 60543",
+   "owner_name": "TESTOWNER ACF994 CO",
+   "pin": "03-08-103-008",
+   "site_address": "3931 TEST ST",
+   "total_assessed": 87172,
+   "zoning": "R-7"
+  },
+  {
+   "class": "0030",
+   "objectid": 103648,
+   "owner_addr1": "TESTOWNER A447DE",
+   "owner_addr2": "TESTOWNER 77668E",
+   "owner_csz": "LISLE IL 60532",
+   "owner_name": "TESTOWNER BCAA92",
+   "pin": "03-09-455-032",
+   "site_address": null,
+   "total_assessed": 1,
+   "zoning": null
+  },
+  {
+   "class": "0032",
+   "objectid": 103649,
+   "owner_addr1": "TESTOWNER 5E4653",
+   "owner_addr2": null,
+   "owner_csz": "ELMHURST IL 60126",
+   "owner_name": "TESTOWNER 2549E7 LLC",
+   "pin": "02-09-216-001",
+   "site_address": null,
+   "total_assessed": 1,
+   "zoning": null
+  },
+  {
+   "class": "0030",
+   "objectid": 103651,
+   "owner_addr1": "TESTOWNER 3F5D36",
+   "owner_addr2": "TESTOWNER 002B57",
+   "owner_csz": "LIBERTYVILLE IL 60048",
+   "owner_name": "TESTOWNER 8DCB17 INC",
+   "pin": "09-02-430-011",
+   "site_address": null,
+   "total_assessed": 1,
+   "zoning": null
+  },
+  {
+   "class": "0030",
+   "objectid": 103652,
+   "owner_addr1": "TESTOWNER 2D9BF5",
+   "owner_addr2": "TESTOWNER A9A2DC",
+   "owner_csz": "SCHAUMBURG IL 60173",
+   "owner_name": "TESTOWNER 980EE8 LLC",
+   "pin": "03-13-276-002",
+   "site_address": null,
+   "total_assessed": 1,
+   "zoning": null
+  },
+  {
+   "class": "0030",
+   "objectid": 103653,
+   "owner_addr1": "TESTOWNER 3F5D36",
+   "owner_addr2": "TESTOWNER 002B57",
+   "owner_csz": "LIBERTYVILLE IL 60048",
+   "owner_name": "TESTOWNER 8DCB17 INC",
+   "pin": "09-02-431-037",
+   "site_address": null,
+   "total_assessed": 1,
+   "zoning": null
+  },
+  {
+   "class": "0021",
+   "objectid": 103654,
+   "owner_addr1": "TESTOWNER 59F8FB",
+   "owner_addr2": "",
+   "owner_csz": "OSWEGO IL 60543",
+   "owner_name": "TESTOWNER DB9F86 LLC",
+   "pin": "06-04-100-010",
+   "site_address": null,
+   "total_assessed": 41910,
+   "zoning": "A-1"
+  },
+  {
+   "class": "0030",
+   "objectid": 103655,
+   "owner_addr1": "TESTOWNER 8AAF7A",
+   "owner_addr2": null,
+   "owner_csz": "OSWEGO IL 60543",
+   "owner_name": "TESTOWNER EC627E",
+   "pin": "03-08-360-001",
+   "site_address": null,
+   "total_assessed": 1,
+   "zoning": null
+  },
+  {
+   "class": "0032",
+   "objectid": 103656,
+   "owner_addr1": "TESTOWNER 5E4653",
+   "owner_addr2": null,
+   "owner_csz": "ELMHURST IL 60126",
+   "owner_name": "TESTOWNER 2549E7 LLC",
+   "pin": "02-09-134-002",
+   "site_address": null,
+   "total_assessed": 1,
+   "zoning": null
+  },
+  {
+   "class": "0030",
+   "objectid": 103658,
+   "owner_addr1": "TESTOWNER E81BB8",
+   "owner_addr2": null,
+   "owner_csz": "SCHAUMBURG IL 60173",
+   "owner_name": "TESTOWNER 1E5C7B LLC",
+   "pin": "05-03-379-027",
+   "site_address": null,
+   "total_assessed": 1,
+   "zoning": null
+  },
+  {
+   "class": "0030",
+   "objectid": 103659,
+   "owner_addr1": "TESTOWNER 4E3EDB",
+   "owner_addr2": "TESTOWNER 8CAEBB",
+   "owner_csz": "PLAINFIELD IL 60544",
+   "owner_name": "TESTOWNER F30431",
+   "pin": "03-01-252-054",
+   "site_address": null,
+   "total_assessed": 1,
+   "zoning": null
+  },
+  {
+   "class": "0030",
+   "objectid": 103660,
+   "owner_addr1": "TESTOWNER 9F89CB CO",
+   "owner_addr2": "TESTOWNER 45DE41",
+   "owner_csz": "NAPERVILLE IL 60564",
+   "owner_name": "TESTOWNER 615481",
+   "pin": "02-04-328-001",
+   "site_address": null,
+   "total_assessed": 1,
+   "zoning": null
+  },
+  {
+   "class": "0030",
+   "objectid": 103661,
+   "owner_addr1": "TESTOWNER 9F89CB CO",
+   "owner_addr2": "TESTOWNER 45DE41",
+   "owner_csz": "NAPERVILLE IL 60564",
+   "owner_name": "TESTOWNER 615481",
+   "pin": "02-04-325-026",
+   "site_address": null,
+   "total_assessed": 1,
+   "zoning": null
+  },
+  {
+   "class": "0032",
+   "objectid": 103662,
+   "owner_addr1": "TESTOWNER 5E4653",
+   "owner_addr2": null,
+   "owner_csz": "ELMHURST IL 60126",
+   "owner_name": "TESTOWNER 2549E7 LLC",
+   "pin": "02-09-217-001",
+   "site_address": null,
+   "total_assessed": 1,
+   "zoning": null
+  },
+  {
+   "class": "0032",
+   "objectid": 103663,
+   "owner_addr1": "TESTOWNER BDFF01",
+   "owner_addr2": "TESTOWNER 39B34F",
+   "owner_csz": "CHICAGO IL 606023374",
+   "owner_name": "TESTOWNER 71EA87",
+   "pin": "02-11-476-061",
+   "site_address": null,
+   "total_assessed": 94,
+   "zoning": null
+  },
+  {
+   "class": "0030",
+   "objectid": 103665,
+   "owner_addr1": "TESTOWNER 51A355",
+   "owner_addr2": null,
+   "owner_csz": "AURORA IL 60503",
+   "owner_name": "TESTOWNER 87903C",
+   "pin": "03-01-252-053",
+   "site_address": null,
+   "total_assessed": 1,
+   "zoning": null
+  },
+  {
+   "class": "0032",
+   "objectid": 103666,
+   "owner_addr1": "TESTOWNER 5E4653",
+   "owner_addr2": null,
+   "owner_csz": "ELMHURST IL 60126",
+   "owner_name": "TESTOWNER 2549E7 LLC",
+   "pin": "02-09-138-001",
+   "site_address": null,
+   "total_assessed": 1,
+   "zoning": null
+  }
+ ],
+ "layer": "https://maps.co.kendall.il.us/server/rest/services/Hosted/Current_Cadastral_Features/FeatureServer/1",
+ "shapes": [
+  {
+   "centroid": [
+    -88.5962654,
+    41.7151285
+   ]
+  },
+  {
+   "centroid": [
+    -88.6012366,
+    41.7134016
+   ]
+  },
+  {
+   "centroid": [
+    -88.2681798,
+    41.7108535
+   ]
+  },
+  {
+   "centroid": [
+    -88.4396627,
+    41.7127599
+   ]
+  },
+  {
+   "centroid": [
+    -88.444564,
+    41.6327747
+   ]
+  },
+  {
+   "centroid": [
+    -88.403642,
+    41.6962824
+   ]
+  },
+  {
+   "centroid": [
+    -88.2671321,
+    41.6964471
+   ]
+  },
+  {
+   "centroid": [
+    -88.2841159,
+    41.708801
+   ]
+  },
+  {
+   "centroid": [
+    -88.357422,
+    41.7044471
+   ]
+  },
+  {
+   "centroid": [
+    -88.3242337,
+    41.6969249
+   ]
+  },
+  {
+   "centroid": [
+    -88.4380877,
+    41.7049732
+   ]
+  },
+  {
+   "centroid": [
+    -88.2785172,
+    41.5417742
+   ]
+  },
+  {
+   "centroid": [
+    -88.2683502,
+    41.6886669
+   ]
+  },
+  {
+   "centroid": [
+    -88.2777159,
+    41.5394695
+   ]
+  },
+  {
+   "centroid": [
+    -88.3333374,
+    41.6318533
+   ]
+  },
+  {
+   "centroid": [
+    -88.3540203,
+    41.6951132
+   ]
+  },
+  {
+   "centroid": [
+    -88.4402267,
+    41.7050507
+   ]
+  },
+  {
+   "centroid": [
+    -88.4191292,
+    41.6205093
+   ]
+  },
+  {
+   "centroid": [
+    -88.2697501,
+    41.7171684
+   ]
+  },
+  {
+   "centroid": [
+    -88.4407935,
+    41.7116934
+   ]
+  },
+  {
+   "centroid": [
+    -88.4434775,
+    41.7114018
+   ]
+  },
+  {
+   "centroid": [
+    -88.437812,
+    41.7046061
+   ]
+  },
+  {
+   "centroid": [
+    -88.3935164,
+    41.6959355
+   ]
+  },
+  {
+   "centroid": [
+    -88.2683854,
+    41.7184309
+   ]
+  },
+  {
+   "centroid": [
+    -88.4391982,
+    41.7056946
+   ]
+  }
+ ],
+ "where": "(pin IS NOT NULL) AND (1=1)"
+}

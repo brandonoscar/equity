@@ -1,0 +1,28 @@
+source_id: la.st_bernard.last_sale
+state: LA
+county_fips: "22087"
+# St. Bernard Parish LA parcel layer (the layer la.st_bernard.parcels reads; 21,779 rows, 21,766
+# with SaleDate on 2026-12-23): each parcel's latest sale as the layer carries it. DeedNumber,
+# Book and Page are the recording reference; Qualified (0/1, the assessor's sale test) is kept as
+# doc_type_raw. No seller or buyer is published. One DEED instrument per parcel and sale date, no
+# parties, the price as consideration (0 or blank = none), linked to 22087-<AssID02>: the
+# la.st_bernard.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://lucity.sbpg.net/arcgis/rest/services/ComDev/Parcels3/FeatureServer/0
+where: "SaleDate >= DATE '1901-01-01' AND SaleDate <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, AssID02, SaleDate, SalesPrice, DeedNumber, Book, Page, Qualified]
+date_field: SaleDate
+single_partition: true
+uid: [AssID02, SaleDate]
+doc_type: DEED
+doc_type_raw: {field: Qualified}
+consideration: SalesPrice
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: AssID02, county_fips: "22087"}   # = la.st_bernard.parcels parcel_id
+terms:
+  url: https://lucity.sbpg.net/arcgis/rest/services/ComDev/Parcels3/FeatureServer
+  summary: "St. Bernard Parish Government public ArcGIS Server feature service (iteminfo 'SBPG Parcels'), no login, token or fee. iteminfo licenseInfo and accessInformation are empty and the service has no copyright text (read 2026-11-25); no use-constraint text found. lucity.sbpg.net/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-11-25
+  robots_checked_on: 2026-11-25
+  cost_model: free

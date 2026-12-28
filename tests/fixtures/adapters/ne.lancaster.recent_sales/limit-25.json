@@ -1,0 +1,281 @@
+{
+ "layer": "https://gis.lincoln.ne.gov/public/rest/services/Assessor/PropertySales/FeatureServer/1",
+ "rows": [
+  {
+   "Grantee": "TESTOWNER 800A65",
+   "Grantor": "TESTOWNER 0230F5",
+   "InstNum": "2026029445",
+   "InstType": "WDEED",
+   "OBJECTID": 5,
+   "PID": "0901126002000",
+   "SaleDate": 1784937600000,
+   "SalePrice": 299000.0,
+   "SaleValidityCode": "01"
+  },
+  {
+   "Grantee": "TESTOWNER 0A364D",
+   "Grantor": "TESTOWNER 8A82F8",
+   "InstNum": "2026010077",
+   "InstType": "WDEED",
+   "OBJECTID": 18,
+   "PID": "0901131009000",
+   "SaleDate": 1773878400000,
+   "SalePrice": 435000.0,
+   "SaleValidityCode": "01"
+  },
+  {
+   "Grantee": "TESTOWNER 9726EA",
+   "Grantor": "TESTOWNER 469EA8",
+   "InstNum": "2025044837",
+   "InstType": "WDEED",
+   "OBJECTID": 59,
+   "PID": "0901207019000",
+   "SaleDate": 1767052800000,
+   "SalePrice": 345000.0,
+   "SaleValidityCode": "01"
+  },
+  {
+   "Grantee": "TESTOWNER 82A64F",
+   "Grantor": "TESTOWNER 120F68 LLC",
+   "InstNum": "2026021468",
+   "InstType": "WDEED",
+   "OBJECTID": 95,
+   "PID": "0901309014000",
+   "SaleDate": 1780617600000,
+   "SalePrice": 185000.0,
+   "SaleValidityCode": "01"
+  },
+  {
+   "Grantee": "TESTOWNER 7678E0",
+   "Grantor": "TESTOWNER D82AC1",
+   "InstNum": "2026026541",
+   "InstType": "WDEED",
+   "OBJECTID": 114,
+   "PID": "0901318026000",
+   "SaleDate": 1783382400000,
+   "SalePrice": 267000.0,
+   "SaleValidityCode": "01"
+  },
+  {
+   "Grantee": "TESTOWNER 4D0459",
+   "Grantor": "TESTOWNER 4B0F2E",
+   "InstNum": "2026022239",
+   "InstType": "WDEED",
+   "OBJECTID": 139,
+   "PID": "0901408010000",
+   "SaleDate": 1781049600000,
+   "SalePrice": 330000.0,
+   "SaleValidityCode": "01"
+  },
+  {
+   "Grantee": "TESTOWNER 3A64E7",
+   "Grantor": "TESTOWNER CE71CB",
+   "InstNum": "2026008121",
+   "InstType": "WDEED",
+   "OBJECTID": 149,
+   "PID": "0901411009000",
+   "SaleDate": 1772150400000,
+   "SalePrice": 180000.0,
+   "SaleValidityCode": "01"
+  },
+  {
+   "Grantee": "TESTOWNER 663373",
+   "Grantor": "TESTOWNER 208F1E INC",
+   "InstNum": "2026031584",
+   "InstType": "WDEED",
+   "OBJECTID": 172,
+   "PID": "0901421001000",
+   "SaleDate": 1786406400000,
+   "SalePrice": 240000.0,
+   "SaleValidityCode": "01"
+  },
+  {
+   "Grantee": "TESTOWNER 463578",
+   "Grantor": "TESTOWNER 7A2DFB",
+   "InstNum": "2026031009",
+   "InstType": "WDEED",
+   "OBJECTID": 174,
+   "PID": "0901421005000",
+   "SaleDate": 1786579200000,
+   "SalePrice": 480000.0,
+   "SaleValidityCode": "01"
+  },
+  {
+   "Grantee": "TESTOWNER 8082D2",
+   "Grantor": "TESTOWNER 1D4B13",
+   "InstNum": "2026040768",
+   "InstType": "WDEED",
+   "OBJECTID": 180,
+   "PID": "0901421053000",
+   "SaleDate": 1793145600000,
+   "SalePrice": 625000.0,
+   "SaleValidityCode": "01"
+  },
+  {
+   "Grantee": "TESTOWNER 7008B3",
+   "Grantor": "TESTOWNER 2065A7 LLC",
+   "InstNum": "2026028106",
+   "InstType": "WDEED",
+   "OBJECTID": 186,
+   "PID": "0901433003000",
+   "SaleDate": 1784764800000,
+   "SalePrice": 238500.0,
+   "SaleValidityCode": "01"
+  },
+  {
+   "Grantee": "TESTOWNER E3850F",
+   "Grantor": "TESTOWNER 981667",
+   "InstNum": "2026010092",
+   "InstType": "WDEED",
+   "OBJECTID": 189,
+   "PID": "0901436001000",
+   "SaleDate": 1773792000000,
+   "SalePrice": 265000.0,
+   "SaleValidityCode": "01"
+  },
+  {
+   "Grantee": "TESTOWNER 95523E",
+   "Grantor": "TESTOWNER 17F95C",
+   "InstNum": "2026021059",
+   "InstType": "WDEED",
+   "OBJECTID": 199,
+   "PID": "0902203009000",
+   "SaleDate": 1778803200000,
+   "SalePrice": 215000.0,
+   "SaleValidityCode": "01"
+  },
+  {
+   "Grantee": "TESTOWNER BD288D",
+   "Grantor": "TESTOWNER FB0397 INC",
+   "InstNum": "2026035224",
+   "InstType": "WDEED",
+   "OBJECTID": 264,
+   "PID": "0915131008000",
+   "SaleDate": 1789084800000,
+   "SalePrice": 389900.0,
+   "SaleValidityCode": "01"
+  },
+  {
+   "Grantee": "TESTOWNER 49A458",
+   "Grantor": "TESTOWNER FB0397 INC",
+   "InstNum": "2026026007",
+   "InstType": "WDEED",
+   "OBJECTID": 265,
+   "PID": "0915131013000",
+   "SaleDate": 1783296000000,
+   "SalePrice": 550238.0,
+   "SaleValidityCode": "01"
+  },
+  {
+   "Grantee": "TESTOWNER 07E81A",
+   "Grantor": "TESTOWNER FB0397 INC",
+   "InstNum": "2026025807",
+   "InstType": "WDEED",
+   "OBJECTID": 266,
+   "PID": "0915131014000",
+   "SaleDate": 1782950400000,
+   "SalePrice": 645004.0,
+   "SaleValidityCode": "01"
+  },
+  {
+   "Grantee": "TESTOWNER 2819FF",
+   "Grantor": "TESTOWNER 87200E INC",
+   "InstNum": "2026025937",
+   "InstType": "WDEED",
+   "OBJECTID": 267,
+   "PID": "0915131019000",
+   "SaleDate": 1783296000000,
+   "SalePrice": 409950.0,
+   "SaleValidityCode": "01"
+  },
+  {
+   "Grantee": "TESTOWNER ED9710",
+   "Grantor": "TESTOWNER C380AB INC",
+   "InstNum": "2026020100",
+   "InstType": "WDEED",
+   "OBJECTID": 268,
+   "PID": "0915136007000",
+   "SaleDate": 1779926400000,
+   "SalePrice": 434362.0,
+   "SaleValidityCode": "01"
+  },
+  {
+   "Grantee": "TESTOWNER 77465B",
+   "Grantor": "TESTOWNER C380AB INC",
+   "InstNum": "2026029040",
+   "InstType": "WDEED",
+   "OBJECTID": 269,
+   "PID": "0915137001000",
+   "SaleDate": 1784764800000,
+   "SalePrice": 512950.0,
+   "SaleValidityCode": "01"
+  },
+  {
+   "Grantee": "TESTOWNER 46BF93",
+   "Grantor": "TESTOWNER 3AF2BF",
+   "InstNum": "2026002823",
+   "InstType": "TRDEED",
+   "OBJECTID": 311,
+   "PID": "0916402002000",
+   "SaleDate": 1768953600000,
+   "SalePrice": 1025000.0,
+   "SaleValidityCode": "01"
+  },
+  {
+   "Grantee": "TESTOWNER 244D38",
+   "Grantor": "TESTOWNER 9B5F82 LLC",
+   "InstNum": "2026037269",
+   "InstType": "WDEED",
+   "OBJECTID": 323,
+   "PID": "0919101005000",
+   "SaleDate": 1790726400000,
+   "SalePrice": 1100000.0,
+   "SaleValidityCode": "01"
+  },
+  {
+   "Grantee": "TESTOWNER 7DBF0C",
+   "Grantor": "TESTOWNER 808CD2",
+   "InstNum": "2026005148",
+   "InstType": "WDEED",
+   "OBJECTID": 331,
+   "PID": "0921201002000",
+   "SaleDate": 1770249600000,
+   "SalePrice": 590000.0,
+   "SaleValidityCode": "01"
+  },
+  {
+   "Grantee": "TESTOWNER 1F7555",
+   "Grantor": "TESTOWNER 3A9B94",
+   "InstNum": "2026026548",
+   "InstType": "TRDEED",
+   "OBJECTID": 340,
+   "PID": "0921415004000",
+   "SaleDate": 1779840000000,
+   "SalePrice": 989000.0,
+   "SaleValidityCode": "01"
+  },
+  {
+   "Grantee": "TESTOWNER 633069",
+   "Grantor": "TESTOWNER 1902BC",
+   "InstNum": "2026020737",
+   "InstType": "TRDEED",
+   "OBJECTID": 352,
+   "PID": "0901127023000",
+   "SaleDate": 1777939200000,
+   "SalePrice": 400000.0,
+   "SaleValidityCode": "01"
+  },
+  {
+   "Grantee": "TESTOWNER 431E62 LLC",
+   "Grantor": "TESTOWNER 9CEC77",
+   "InstNum": "2026003057",
+   "InstType": "WDEED",
+   "OBJECTID": 383,
+   "PID": "0901206004000",
+   "SaleDate": 1769385600000,
+   "SalePrice": 380000.0,
+   "SaleValidityCode": "01"
+  }
+ ],
+ "where": "1=1"
+}

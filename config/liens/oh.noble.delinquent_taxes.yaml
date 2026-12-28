@@ -1,0 +1,32 @@
+source_id: oh.noble.delinquent_taxes
+state: OH
+county_fips: "39121"
+# Noble County OH parcels the auditor's file marks delinquent: the county parcel layer (the layer
+# oh.noble.parcels reads; data of 2026-12-11) filtered to DELQ = 1 (981 parcels on 2026-12-23).
+# The layer gives no delinquent amount (CHARGE, the charge on the duplicate, is not one), so none
+# is recorded. DELQ has no published definition; it is read as the delinquency flag because it is
+# 0 or 1 beside the homestead and abatement columns. Delinquent taxes are a lien on the parcel
+# (ORC 5721.10): a senior lien, not a judgment. No delinquency date is published, so the date is
+# the day the list was read. Debt kind: tax_delinquency.
+api: arcgis
+layer_url: https://services3.arcgis.com/FZ09CBe0jFkql45S/arcgis/rest/services/Tax_Parcels/FeatureServer/0
+where: "DELQ = 1 AND OWNERA IS NOT NULL"
+single_partition: true
+order_by: [OBJECTID_1]
+select: [OBJECTID_1, Name, OWNERA, DELQ]
+listed_on: listed_on
+date_field: listed_on
+uid: Name
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Noble County delinquent real property tax
+parties:
+  - role: debtor
+    name: OWNERA
+  - {role: creditor, const: Noble County Treasurer, person_names: false}
+parcel: {kind: pin, field: Name, county_fips: "39121"}   # = oh.noble.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=4c27de7f73cb48528c2223f715363115
+  summary: "Noble County (OH) GIS ArcGIS Online account, item 'Tax Parcels', public hosted feature service, no login, token or fee. licenseInfo (read 2026-12-23): general information and reference only, users waive claims against the county; no resale, redistribution, bulk or automation clause. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

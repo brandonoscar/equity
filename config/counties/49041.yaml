@@ -1,0 +1,30 @@
+source_id: ut.sevier.parcels
+state: UT
+# Sevier County, UT 'Parcels 2025' (19,397 rows on 2026-12-23): the end-of-2025 parcel layer
+# joined to the county's tax system: owner, mailing and site address, 2026 market values.
+# The statewide layer (ut.statewide.parcels, a draft) carries no owner names.
+layer_url: https://services6.arcgis.com/yVGfJlcJzFU5V5RT/arcgis/rest/services/Parcels_2025/FeatureServer/76
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "041"}
+fields:
+  parcel_id: Parcel_Number
+  owner1: Owner_Name
+  mail_line1: Mailing_Address_Line_1
+  mail_city: Mailing_Address_City
+  mail_state: Mailing_Address_State
+  mail_zip: Mailing_Address_Zip
+  situs_line1: Situs_Address
+  land_value: Market_Value_Land
+  bldg_value: Market_Value_Improvements
+  assessed_value: Taxable_Value
+  tax_year: Tax_Year
+value_basis: "Market_Value_Land / Market_Value_Improvements = the county's market values; Taxable_Value = after Utah's 45% primary-residence reduction where it applies; Tax_Year 2026 on every row. Assessment_Code may join several classes with ';;;' and is not mapped."
+terms:
+  url: https://services6.arcgis.com/yVGfJlcJzFU5V5RT/arcgis/rest/services/Parcels_2025/FeatureServer
+  summary: "Sevier County, UT GIS hosted feature layer, public, no login, token or fee. Licence text (read 2026-12-23): no warranty of accuracy, not a survey, no liability; no resale or redistribution clause. The hosted arcgis.com /robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,38 @@
+# Columbia County GA superior court (Evans, Appling): judgments in civil cases, from the
+# clerk's public docket search (Icon). Read by src/equity/adapters/ga_columbia_dockets.py.
+source_id: ga.columbia.court_judgments
+base_url: https://www.columbiaclerkofcourt.com/
+first_day: 2016-12-11
+window_days: 7       # filing dates per part; 42 to 71 cases a week in five sampled weeks
+court_types: ["1"]   # 'Superior Civil'; 'State Civil' (2) gave no cases in those weeks
+# The search also returns domestic (D, EDR) and child support (CSR) cases. Only the civil series
+# are kept, by the letters of the case number: 2024ECV0221.
+case_series: [CV, ECV]
+default_codes: [DEFJUD]
+# Codes that close any kind of case: a judgment only when the docket states one.
+docket_codes: [JUDPLE, JUDPLT, SUMJUD, TRNCON, JTJVER, JURYTR]
+asked: '^(?:PROPOSED|MOTION|NOTICE|REQUEST|CERTIFICATE|BRIEF|MEMORANDUM|AFFIDAVIT|LETTER|RESPONSE|[A-Z'']+ (?:AMENDED )?MOTION)\b|DISPOSITION'
+# The first rule that fits any docket line wins. Only its label is kept, not the line.
+judgment_lines:
+  - {line: 'CONSENT (?:FINAL )?(?:ORDER AND )?(?:FINAL )?JUDGMENT|JUDGMENT BY CONSENT', label: consent judgment, type: consent, entry_method: consent}
+  - {line: '^(?!.*(?:DEN(?:Y|IED)|HEARING|VACAT|SET(?:TING)? ASIDE|SATISF))(?:FINAL |ORDER |JUDGMENT |DEFAULT ).*\bDEFAULT (?:FINAL )?JUDGMENT|^DEFAULT (?:FINAL )?JUDGMENT', label: default judgment, type: default, entry_method: default}
+  - {line: '^ORDER GRANTING (?!.*DEFENDANT).*SUMMARY JUDGMENT', label: summary judgment, type: other, entry_method: summary}
+  - {line: '^ORDER GRANTING JUDGMENT ON THE PLEADINGS', label: judgment on the pleadings, type: other, entry_method: other}
+  - {line: 'JURY VERDICT AND JUDGMENT|JUDGMENT ON (?:THE )?(?:JURY )?VERDICT', label: judgment on a verdict, type: other, entry_method: trial}
+  - {line: '^(?!.*(?:DEN(?:Y|IED)|VACAT|SET(?:TING)? ASIDE|SATISF)).*\b(?:(?:FINAL )?ORDER (?:AND|OF|&) (?:FINAL )?JUDGMENT|FINAL JUDGMENT|JUDGMENT ORDER|DEFAULT AND JUDGMENT)', label: final judgment, type: other, entry_method: unknown}
+  - {line: '^JUDGMENT$', label: judgment, type: other, entry_method: unknown}
+plaintiff_won: '^ORDER GRANTING PLAINTIFF''?S'
+one_party: '\bAS TO\b'     # a judgment as to one party: which one is not read
+garnishment: '(?i)garnish'
+events:
+  partial_satisfaction: 'PARTIAL SATISF|SATISF.*\bAS TO\b'
+  satisfied: 'SATISF(?:ACTION|IED).*(?:JUDGMENT|FI ?FA)|(?:JUDGMENT|FI ?FA) (?:PAID AND )?SATISF'
+  vacated: '^(?!.*(?:DEN(?:Y|IED)|MOTION TO|ORDER ON)).*(?:ORDER|GRANTED).*(?:SET(?:TING)? ASIDE|VACAT(?:E|ING)|(?:RE-?)?OPEN(?:ING)? (?:THE )?DEFAULT).*(?:JUDGMENT|DEFAULT)'
+  vacate_unclear: '^(?!.*DEN(?:Y|IED)).*ORDER.*(?:SET(?:TING)? ASIDE|VACAT(?:E|ING)).*JUDGMENT'
+  execution_issued: '^(?:CLERK''?S NOTE: )?.*(?:ORIGINAL FI ?FA|WRIT OF FIERI FACIAS|FI ?FA ISSUED)'
+terms:
+  url: https://www.columbiaclerkofcourt.com/Main.aspx
+  summary: "Columbia County (GA) Superior Court Clerk's public docket search, linked from the clerk's 'Court Case Info' page: search by case number, name or filing date. No login, CAPTCHA or fee; no terms of use, disclaimer, or bar on automated access or copying was found on the search or on the clerk's page (read 2026-12-23). robots.txt answers 404."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

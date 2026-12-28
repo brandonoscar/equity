@@ -1,0 +1,41 @@
+source_id: md.harford.parcels
+state: MD
+# Harford County (MD) Cadastral layer on the county's own GIS server, with SDAT account fields
+# (103,412 rows with an owner on 2026-12-23, transfers up to October 2026): owners, owner mailing
+# address, premises address, deed book and page. md.statewide.parcels has no owner names. The
+# latest transfers are in md.sdat.transfers_1 to _3 under the same parcel key.
+layer_url: https://hcggis.harfordcountymd.gov/arcgis/rest/services/County_Data/Cadastral/FeatureServer/0
+filter: "FEATURE > '0' AND OWN_1 > ' '"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "025"}
+parcel_id_prefix: "13"   # SDAT county code: FEATURE is '01000012', statewide '1301000012'
+fields:
+  parcel_id: FEATURE
+  owner1: OWN_1
+  owner2: OWN_2
+  mail_line1: OWN_AD_1
+  mail_line2: OWN_AD_2
+  mail_city: OWN_CITY
+  mail_state: OWN_STATE
+  mail_zip: OWN_Z_1
+  situs_line1: [P_ST_NO, P_ST_SUF, P_ST_DIREC, P_ST_NAME, P_ST_TYPE]
+  situs_city: P_CITY
+  situs_state: {const: MD}
+  situs_zip: P_Z_1
+  deed_book: LIBER_1
+  deed_page: FOLIO_1
+  land_use_code: LANDUSE
+  homestead:   # SDAT principal-residence code: see config/states/md.yaml
+    lookup: [OWN_OC_COD]
+    codes: {H: "Y", D: "Y", N: "N"}
+extra_pii: [ALT_INDEX, GRANTOR_1]
+value_basis: "CUR_T_M_VA / CUR_T_ASSM (SDAT values) are not mapped: the layer has no tax-year field, and md.statewide.parcels carries SDAT's current values for the same account. MORT_1 (the mortgage printed on the latest transfer) is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=e5e765763b8c4bb18167be81839035ec
+  summary: "Harford County, Maryland's own ArcGIS server (hcggis.harfordcountymd.gov), layer 'Cadastral', listed on ArcGIS Online by the county's account (Harford_County); public, no login, token or fee. No licence text or use restriction on the item, service or layer (read 2026-12-23). hcggis.harfordcountymd.gov/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

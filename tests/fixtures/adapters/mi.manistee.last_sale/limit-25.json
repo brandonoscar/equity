@@ -1,0 +1,156 @@
+{
+ "layer": "https://services5.arcgis.com/QwUGi3frbpIwhPdx/arcgis/rest/services/6_16_26_BSA_Parcels_legals/FeatureServer/0",
+ "rows": [
+  {
+   "BSA_PIN": "01-400-026-00",
+   "FID": 2,
+   "lastSaleDa": 936144000000,
+   "lastSalePr": 0
+  },
+  {
+   "BSA_PIN": "01-400-051-00",
+   "FID": 4,
+   "lastSaleDa": 1634256000000,
+   "lastSalePr": 222500
+  },
+  {
+   "BSA_PIN": "14-120-030-00",
+   "FID": 5,
+   "lastSaleDa": 1159660800000,
+   "lastSalePr": 120000
+  },
+  {
+   "BSA_PIN": "14-600-063-00",
+   "FID": 7,
+   "lastSaleDa": 418003200000,
+   "lastSalePr": 0
+  },
+  {
+   "BSA_PIN": "01-003-038-50",
+   "FID": 9,
+   "lastSaleDa": 1284508800000,
+   "lastSalePr": 623085
+  },
+  {
+   "BSA_PIN": "01-400-060-00",
+   "FID": 10,
+   "lastSaleDa": 1638144000000,
+   "lastSalePr": 235000
+  },
+  {
+   "BSA_PIN": "01-301-036-00",
+   "FID": 11,
+   "lastSaleDa": 846806400000,
+   "lastSalePr": 55000
+  },
+  {
+   "BSA_PIN": "01-700-051-00",
+   "FID": 12,
+   "lastSaleDa": 1539734400000,
+   "lastSalePr": 35000
+  },
+  {
+   "BSA_PIN": "01-300-012-00",
+   "FID": 13,
+   "lastSaleDa": 428544000000,
+   "lastSalePr": 0
+  },
+  {
+   "BSA_PIN": "01-200-023-00",
+   "FID": 17,
+   "lastSaleDa": 1709856000000,
+   "lastSalePr": 66000
+  },
+  {
+   "BSA_PIN": "01-500-011-00",
+   "FID": 18,
+   "lastSaleDa": 880934400000,
+   "lastSalePr": 0
+  },
+  {
+   "BSA_PIN": "01-700-026-10",
+   "FID": 19,
+   "lastSaleDa": 1665964800000,
+   "lastSalePr": 90000
+  },
+  {
+   "BSA_PIN": "01-033-007-00",
+   "FID": 20,
+   "lastSaleDa": 1540512000000,
+   "lastSalePr": 422500
+  },
+  {
+   "BSA_PIN": "01-400-057-00",
+   "FID": 21,
+   "lastSaleDa": 496972800000,
+   "lastSalePr": 0
+  },
+  {
+   "BSA_PIN": "01-400-046-00",
+   "FID": 23,
+   "lastSaleDa": 1339113600000,
+   "lastSalePr": 267500
+  },
+  {
+   "BSA_PIN": "01-003-044-00",
+   "FID": 24,
+   "lastSaleDa": 1682035200000,
+   "lastSalePr": 280000
+  },
+  {
+   "BSA_PIN": "01-010-021-05",
+   "FID": 25,
+   "lastSaleDa": 909878400000,
+   "lastSalePr": 0
+  },
+  {
+   "BSA_PIN": "01-500-001-00",
+   "FID": 26,
+   "lastSaleDa": 625881600000,
+   "lastSalePr": 0
+  },
+  {
+   "BSA_PIN": "01-500-016-00",
+   "FID": 27,
+   "lastSaleDa": 1607472000000,
+   "lastSalePr": 685000
+  },
+  {
+   "BSA_PIN": "01-015-006-01",
+   "FID": 28,
+   "lastSaleDa": 1295481600000,
+   "lastSalePr": 100
+  },
+  {
+   "BSA_PIN": "01-015-012-00",
+   "FID": 29,
+   "lastSaleDa": 1101859200000,
+   "lastSalePr": 0
+  },
+  {
+   "BSA_PIN": "01-600-002-00",
+   "FID": 30,
+   "lastSaleDa": 875664000000,
+   "lastSalePr": 75000
+  },
+  {
+   "BSA_PIN": "01-027-005-00",
+   "FID": 33,
+   "lastSaleDa": 862444800000,
+   "lastSalePr": 0
+  },
+  {
+   "BSA_PIN": "01-002-001-00",
+   "FID": 40,
+   "lastSaleDa": 1070236800000,
+   "lastSalePr": 0
+  },
+  {
+   "BSA_PIN": "01-023-004-20",
+   "FID": 42,
+   "lastSaleDa": 541555200000,
+   "lastSalePr": 0
+  }
+ ],
+ "where": "(lastSaleDa >= DATE '1901-01-01' AND lastSaleDa <= CURRENT_TIMESTAMP)"
+}

@@ -75,6 +75,18 @@ pa.lancaster.civil_judgments:
   min_interval_s: 4.0
 pa.york.civil_judgments:
   min_interval_s: 4.0
+# Northampton County (PA) on CountySuite's older search page (src/equity/adapters/
+# countysuite_listing.py): one search per block of 1,000 case numbers (5 to 25 seconds each to
+# answer); a case with several amounts, and every lawsuit, is then opened. No rate is stated.
+pa.northampton.civil_judgments:
+  min_interval_s: 2.0
+pa.northampton.suit_judgments:
+  min_interval_s: 2.0
+# Washington County (PA) judgment index on C-Track (src/equity/adapters/ctrack_judgments.py): two
+# searches a week of entries, then one or two small requests per kept case (about 45,000 cases in
+# ten years). No rate is stated.
+pa.washington.civil_judgments:
+  min_interval_s: 1.0
 # Ohio clerks of courts on CourtView eServices (src/equity/adapters/courtview_eservices.py): one
 # search per day filed (more over 25 parties) plus one page per case. No rate is stated.
 oh.allen.judgment_liens:
@@ -96,6 +108,20 @@ pa.bradford.civil_judgments:
   min_interval_s: 3.0
 pa.cumberland.civil_judgments:
   min_interval_s: 3.0
+# Pennsylvania legal journals on palegalads.org (src/equity/adapters/pa/legal_journal.py): an
+# issue is two requests, the PDF about 0.6 MB. No rate is stated.
+pa.montgomery.civil_judgments:
+  min_interval_s: 1.5
+pa.carbon.journal_mortgages:
+  min_interval_s: 1.5
+pa.wayne.civil_judgments:
+  min_interval_s: 1.5
+pa.wayne.journal_deeds:
+  min_interval_s: 1.5
+# Nashville (Davidson County TN) Circuit Court Clerk CaseSearch (src/equity/adapters/tn/
+# davidson_circuit.py): one search per two weeks filed plus two requests per case. No rate is stated.
+tn.davidson.circuit_judgments:
+  min_interval_s: 2.0
 # Alaska Court System "General Civil Cases Filed" PDF (src/equity/adapters/ak/
 # courts_civil_filed.py): one small file, polled once a day (config/refresh.yaml, append).
 ak.courts.general_civil_filed:
@@ -119,12 +145,15 @@ nj.union.recorder_index:
   max_searches_per_day: 450
   results_per_page: 100
   max_pages_per_search: 10
-# Pennsylvania recorder index on Tyler EagleWeb (src/equity/adapters/tyler_eagleweb.py, one config
+# Pennsylvania and Georgia recorder indexes on Tyler EagleWeb (src/equity/adapters/tyler_eagleweb.py, one config
 # per county in config/recorders/). A day costs 4 requests to open the session (once), one search
 # post and one request per further 100 results.
 
 pa.chester.recorder_index:
-  min_interval_s: 4.0
+  min_interval_s: 2.5  # tx.tom_green read 3,651 days from the same server at 2.5 s (2026-12-23)
+
+ga.muscogee.recorder_index:
+  min_interval_s: 2.5
 
 # County clerk and recorder official records indexes on Tyler Technologies Self-Service
 # (Texas, Arizona, Colorado, Idaho, Michigan, New York, Washington)
@@ -251,6 +280,8 @@ nv.nye.recorder_index:
   min_interval_s: 3.0
 tx.lavaca.recorder_index:
   min_interval_s: 3.0
+tx.wichita.recorder_index:
+  min_interval_s: 3.0
 ca.humboldt.recorder_index:
   min_interval_s: 3.0
 ca.inyo.recorder_index:
@@ -357,6 +388,10 @@ ms.copiah.recorder_index:
   min_interval_s: 3.0
 
 ms.lowndes.recorder_index:
+  min_interval_s: 3.0
+
+# Cott eSearch (cott_esearch.py), South Carolina. Built, not loaded (the owner's open question).
+sc.marlboro.recorder_index:
   min_interval_s: 3.0
 
 # Helion Software Digital Research Room (src/equity/adapters/helion_drr.py; OR, NV): one
@@ -486,6 +521,10 @@ ut.courts.weekly_judgments:
 # williamson_jp.py): civil cases by filing day, one page per case.
 tx.williamson.jp_civil_judgments:
   min_interval_s: 3.0
+# Augusta-Richmond County GA dockets (src/equity/adapters/ga/richmond_civil.py): civil cases by
+# filing day, one page per opened case.
+ga.richmond.civil_judgments:
+  min_interval_s: 3.0
 
 # Clatsop County Records (src/equity/adapters/clatsop_records.py; OR): a public GraphQL search
 # that needs a name, so a day is 36 small searches (one per letter and digit): one every 3 s.
@@ -511,6 +550,14 @@ nc.surry.recorder_index:
 # month (more when a month is over the site's maximum): one every 3 s.
 mn.statewide.ecrv:
   min_interval_s: 3.0
+
+# DTS PAXWorld recorder indexes (src/equity/adapters/dts_paxworld.py; DE, PA): one request a day.
+
+de.newcastle.recorder_index:
+  min_interval_s: 3.0
+
+pa.butler.recorder_index:
+  min_interval_s: 3.0
 # Dimensional Concepts county clerk index (src/equity/adapters/cogov_index.py; OK): 4 requests a
 # day, one of them the whole day's documents.
 
@@ -524,10 +571,26 @@ ok.canadian.recorder_index:
 tx.fayette.recorder_index:
   min_interval_s: 5.0
 
+# Tyler EagleWeb result lists (src/equity/adapters/eagleweb_list.py; Lubbock and Tom Green TX):
+# two to six requests a recording day.
+tx.lubbock.recorder_index:
+  min_interval_s: 2.5
+
+ok.county_treasurers.resale_excess:
+  min_interval_s: 2.5
+
+ok.county_treasurers.tax_resale:
+  min_interval_s: 2.5
+
+tx.tom_green.recorder_index:
+  min_interval_s: 2.5
+
 # Computer Arts Recorded Documents (src/equity/adapters/computer_arts.py; ID): one search and
 # one detail page per document a day, on a small county server: one request every 3 seconds.
 id.washington.recorder_index:
   min_interval_s: 3.0
+id.payette.recorder_index:
+  min_interval_s: 2.2
 
 # BIS name-pick register of deeds search (src/equity/adapters/bis_namepick.py; Forsyth NC): three
 # requests a day, the last about 1 MB; one request every 3 seconds.
@@ -539,11 +602,50 @@ nc.forsyth.recorder_index:
 mt.lincoln.recorder_index:
   min_interval_s: 3.0
 
+# ClerkTrack Web (src/equity/adapters/clerktrack.py; NM): one search a day, one request per
+# further page of 25 documents and one per document whose party cells are ambiguous.
+nm.hidalgo.recorder_index:
+  min_interval_s: 2.0
+nm.otero.recorder_index:
+  min_interval_s: 2.0
+
 # BIS The Lookup, Tennessee form (src/equity/adapters/bis_davidson.py; Shelby TN): three
 # requests a day, the last about 3 MB (more on a day over the 1000-row cap); one request
 # every 3 seconds.
 tn.shelby.recorder_index:
   min_interval_s: 3.0
+
+# Northern Bristol County MA Registry of Deeds (src/equity/adapters/bristol_north.py): one
+# document type is 36 searches a span plus a request per further 20 rows, and the site takes 3
+# to 10 seconds to answer each; one request at a time, 2 seconds apart.
+ma.bristol_north.recorder_liens:
+  min_interval_s: 2.0
+
+# BIS The Lookup, Kentucky layout (Henderson KY): one request a day after the menu.
+ky.henderson.recorder_index:
+  min_interval_s: 2.0
+
+# DTS PAXWorld recorder indexes (src/equity/adapters/dts_paxworld.py; OH): one request a day.
+
+oh.adams.recorder_index:
+  min_interval_s: 3.0
+
+oh.delaware.recorder_index:
+  min_interval_s: 3.0
+
+oh.lucas.recorder_index:
+  min_interval_s: 3.0
+
+oh.trumbull.recorder_index:
+  min_interval_s: 3.0
+
+oh.union.recorder_index:
+  min_interval_s: 3.0
+
+# Tyler EagleWeb with liber and page rows (src/equity/adapters/eagleweb_liber.py; Muskegon MI):
+# one request per 100 documents a day (held out: its document pages answered with a reCAPTCHA on 2026-12-23).
+mi.muskegon.recorder_index:
+  min_interval_s: 2.0
 
 # Burlington County NJ Clerk PRESS (src/equity/adapters/burlington_press.py): a month is one
 # form GET and one search POST per document type (211), plus 100-row pages; the site notes a
@@ -556,6 +658,37 @@ nj.burlington.recorder_index:
 # about 5 GET result pages of 100 party rows; one request every 2 seconds.
 ny.dutchess.clerk_index:
   min_interval_s: 2.0
+
+# Dougherty County GA superior court clerk (src/equity/adapters/tyler_research.py): one JSON
+# post per document type and quarter.
+ga.dougherty.recorder_index:
+  min_interval_s: 2.5
+# Newton County GA superior court clerk: the same adapter, after the page's guest button.
+ga.newton.recorder_index:
+  min_interval_s: 2.5
+# Georgia magistrate courts' public case search (src/equity/adapters/ga_magistrate_judgments.py):
+# one page per case, 27 counties on one host.
+ga.magistrate.civil_judgments:
+  min_interval_s: 2.5
+# Columbia County GA superior court dockets (src/equity/adapters/ga_columbia_dockets.py): the
+# clerk's own small site.
+ga.columbia.court_judgments:
+  min_interval_s: 3.0
+
+# Dougherty County GA magistrate court docket (src/equity/adapters/ga_dougherty_magistrate.py):
+# one JSON post per case number.
+ga.dougherty.magistrate_judgments:
+  min_interval_s: 2.1
+# Oconee County GA magistrate court docket: the same adapter and search.
+ga.oconee.magistrate_judgments:
+  min_interval_s: 2.1
+# Clayton County GA court case inquiry (src/equity/adapters/ga_clayton_courts.py): one page per case.
+ga.clayton.court_judgments:
+  min_interval_s: 2.1
+# DeKalb County AL Judge of Probate records (src/equity/adapters/ims_probate.py): one JSON
+# get per book, week and page of 100 documents.
+al.dekalb.recorder_index:
+  min_interval_s: 2.5
 
 # Cowlitz County WA Auditor's Public Record Search (Laserfiche WebLink; src/equity/adapters/
 # laserfiche_weblink.py): one JSON post a day, 500 documents a page.
@@ -751,3 +884,39 @@ wv.wirt.recorder_index:
 
 wv.wood.recorder_index:
   min_interval_s: 2.5
+
+ak.kodiak_island.delinquent_property_tax:
+  min_interval_s: 10.0
+
+id.valley.pending_tax_deeds:
+  min_interval_s: 2.5
+
+ak.juneau.delinquent_property_tax:
+  min_interval_s: 2.5
+
+ak.juneau.delinquent_mobile_home_tax:
+  min_interval_s: 2.5
+
+ak.juneau.delinquent_business_property_tax:
+  min_interval_s: 2.5
+
+mt.yellowstone.delinquent_taxes:
+  min_interval_s: 10.0
+
+id.kootenai.surplus_funds:
+  min_interval_s: 10.0
+
+mt.yellowstone.sheriff_sales:
+  min_interval_s: 10.0
+
+id.shoshone.excess_funds:
+  min_interval_s: 2.5
+
+ak.ketchikan_gateway.delinquent_sales_tax:
+  min_interval_s: 10.0
+
+ak.juneau.delinquent_sales_tax:
+  min_interval_s: 2.5
+
+or.tillamook.tax_foreclosures:
+  min_interval_s: 10.0

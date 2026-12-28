@@ -1,0 +1,27 @@
+source_id: sc.richland.parcels
+state: SC
+# Richland County (SC, Columbia) parcels as the City of Columbia's permitting (EnerGov) service
+# publishes them for the whole county: owner, mailing address (no site address, no values)
+# (211,071 rows on 2026-12-23, data last edited 2026-12).
+layer_url: https://services1.arcgis.com/Mnt8FoJcogKtoVBs/arcgis/rest/services/EnergovInformationPublic/FeatureServer/12
+filter: "TMS IS NOT NULL AND TMS <> '' AND Owner > ' '"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "079"}
+fields:
+  parcel_id: TMS          # '16415-02-04'
+  owner1: Owner
+  mail_line1: Address1
+  mail_line2: Address2
+  mail_city: City
+  mail_state: ST
+  mail_zip: Zip
+value_basis: "No value fields in this layer. Address3 (a third mailing line, blank on sampled rows) is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=dc5d983634c449ea89b5771339509b1c
+  summary: "City of Columbia (SC) ArcGIS Online organization (owner ColaCityGIS), item 'EnergovInformationPublic' ('Energov information service.'), public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

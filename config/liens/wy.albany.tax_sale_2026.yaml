@@ -1,0 +1,35 @@
+source_id: wy.albany.tax_sale_2026
+state: WY
+county_fips: "56001"   # Albany County (Laramie)
+# Albany County WY 2026 tax sale list as posted in the newspaper ('2026TAXSALEPROP_1STC' of the
+# county GIS office, 'per Treasurer's Office'; 139 parcels on 2026-12-23): the owner with
+# mailing address, the sale number, the tax due and the legal text. That is the list of
+# 2026-07-14, so that is its date: a parcel paid or sold since stays on it. The previous day's
+# layer '2026TAXSALEPROP_1ST' (253 parcels) holds the same 139, with the same amounts, and 114
+# more that the posted list dropped, so it is not read. Property tax is a perpetual lien on the
+# parcel (W.S. 39-13-108); a senior lien, not a judgment. pidn is the wy.statewide.parcels key
+# (139 of 139 match). Debt kind: tax_delinquency.
+api: arcgis
+layer_url: https://services1.arcgis.com/EmwrhKkmuQhTATzU/arcgis/rest/services/2026TAXSALEPROP_1STC/FeatureServer/0
+single_partition: true
+order_by: [FID]
+select: [FID, pidn, name1, name2, address1, address2, city, state, zip, TAX_SALENB, TOTAL]
+listed_on: listed_on
+list_date: 2026-07-14
+date_field: listed_on
+uid: pidn
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Albany County 2026 tax sale list
+amount: TOTAL
+parties:
+  - role: debtor
+    name: name1
+    address: {line1: address1, line2: address2, city: city, state: state, zip: zip}
+  - {role: creditor, const: Albany County Treasurer, person_names: false}
+parcel: {kind: pin, field: pidn, county_fips: "56001"}   # = wy.statewide.parcels parcel_id
+terms:
+  url: https://services1.arcgis.com/EmwrhKkmuQhTATzU/arcgis/rest/services/2026TAXSALEPROP_1STC/FeatureServer
+  summary: "Albany County GIS public ArcGIS Online feature service, no login, token or fee; no license text."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "CamaFullNumber": "021*0000*143*",
+   "CoOwnerName": "",
+   "OBJECTID1": 1,
+   "OwnerAddress": "6679 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOUTH PORTLAND",
+   "OwnerName": "TESTOWNER 89288E",
+   "OwnerState": "ME",
+   "OwnerZip": "04106",
+   "PropertyAddress": "1063 TEST ST"
+  },
+  {
+   "CamaFullNumber": "038*0000*322*",
+   "CoOwnerName": "",
+   "OBJECTID1": 2,
+   "OwnerAddress": "910 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOUTH PORTLAND",
+   "OwnerName": "TESTOWNER 19DA48",
+   "OwnerState": "ME",
+   "OwnerZip": "04106",
+   "PropertyAddress": "7625 TEST ST"
+  },
+  {
+   "CamaFullNumber": "021*0000*142*",
+   "CoOwnerName": "",
+   "OBJECTID1": 3,
+   "OwnerAddress": "6237 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOUTH PORTLAND",
+   "OwnerName": "TESTOWNER 1B5737",
+   "OwnerState": "ME",
+   "OwnerZip": "04106",
+   "PropertyAddress": "2995 TEST ST"
+  },
+  {
+   "CamaFullNumber": "056*0000*107*",
+   "CoOwnerName": "",
+   "OBJECTID1": 4,
+   "OwnerAddress": "3590 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SANIBEL",
+   "OwnerName": "TESTOWNER 5A2D29 LLC",
+   "OwnerState": "FL",
+   "OwnerZip": "33957",
+   "PropertyAddress": "4784 TEST ST"
+  },
+  {
+   "CamaFullNumber": "021*0000*044*",
+   "CoOwnerName": "",
+   "OBJECTID1": 5,
+   "OwnerAddress": "297 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOUTH PORTLAND",
+   "OwnerName": "TESTOWNER 1A1865 LLC",
+   "OwnerState": "ME",
+   "OwnerZip": "04106",
+   "PropertyAddress": "3449 TEST ST"
+  },
+  {
+   "CamaFullNumber": "038*0000*321*",
+   "CoOwnerName": "TESTOWNER 6CB569",
+   "OBJECTID1": 6,
+   "OwnerAddress": "6326 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOUTH PORTLAND",
+   "OwnerName": "TESTOWNER 4C0419",
+   "OwnerState": "ME",
+   "OwnerZip": "04106",
+   "PropertyAddress": "1395 TEST ST"
+  },
+  {
+   "CamaFullNumber": "021*0000*144*",
+   "CoOwnerName": "TESTOWNER 4204F6",
+   "OBJECTID1": 7,
+   "OwnerAddress": "718 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOUTH PORTLAND",
+   "OwnerName": "TESTOWNER 520B34",
+   "OwnerState": "ME",
+   "OwnerZip": "04106",
+   "PropertyAddress": "469 TEST ST"
+  },
+  {
+   "CamaFullNumber": "056*0000*108*",
+   "CoOwnerName": "TESTOWNER FA4185",
+   "OBJECTID1": 8,
+   "OwnerAddress": "536 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOUTH PORTLAND",
+   "OwnerName": "TESTOWNER 1622A8",
+   "OwnerState": "ME",
+   "OwnerZip": "04106",
+   "PropertyAddress": "6737 TEST ST"
+  },
+  {
+   "CamaFullNumber": "021*0000*055*",
+   "CoOwnerName": "",
+   "OBJECTID1": 9,
+   "OwnerAddress": "3025 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOUTH PORTLAND",
+   "OwnerName": "TESTOWNER 5649AC",
+   "OwnerState": "ME",
+   "OwnerZip": "04106",
+   "PropertyAddress": "4447 TEST ST"
+  },
+  {
+   "CamaFullNumber": "038*0000*320*",
+   "CoOwnerName": "",
+   "OBJECTID1": 10,
+   "OwnerAddress": "2059 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOUTH PORTLAND",
+   "OwnerName": "TESTOWNER 42CB28",
+   "OwnerState": "ME",
+   "OwnerZip": "04106",
+   "PropertyAddress": "1984 TEST ST"
+  },
+  {
+   "CamaFullNumber": "021*0000*054*",
+   "CoOwnerName": "TESTOWNER 3A1D41",
+   "OBJECTID1": 11,
+   "OwnerAddress": "5037 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOUTH PORTLAND",
+   "OwnerName": "TESTOWNER 9A6C29",
+   "OwnerState": "ME",
+   "OwnerZip": "04106",
+   "PropertyAddress": "367 TEST ST"
+  },
+  {
+   "CamaFullNumber": "056*0000*109*",
+   "CoOwnerName": "",
+   "OBJECTID1": 12,
+   "OwnerAddress": "3928 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOUTH PORTLAND",
+   "OwnerName": "TESTOWNER 078BA9",
+   "OwnerState": "ME",
+   "OwnerZip": "04106-6831",
+   "PropertyAddress": "7092 TEST ST"
+  },
+  {
+   "CamaFullNumber": "021*0000*053*",
+   "CoOwnerName": "",
+   "OBJECTID1": 13,
+   "OwnerAddress": "3765 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOUTH PORTLAND",
+   "OwnerName": "TESTOWNER 2505A6",
+   "OwnerState": "ME",
+   "OwnerZip": "04106-6621",
+   "PropertyAddress": "816 TEST ST"
+  },
+  {
+   "CamaFullNumber": "057*0000*119*",
+   "CoOwnerName": "",
+   "OBJECTID1": 14,
+   "OwnerAddress": "4598 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "PORTLAND",
+   "OwnerName": "TESTOWNER FCB556 LLC",
+   "OwnerState": "ME",
+   "OwnerZip": "04112",
+   "PropertyAddress": "438 TEST ST"
+  },
+  {
+   "CamaFullNumber": "021*0000*125*",
+   "CoOwnerName": "TESTOWNER 061BD1",
+   "OBJECTID1": 15,
+   "OwnerAddress": "2314 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOUTH PORTLAND",
+   "OwnerName": "TESTOWNER D32721",
+   "OwnerState": "ME",
+   "OwnerZip": "04106",
+   "PropertyAddress": "1739 TEST ST"
+  },
+  {
+   "CamaFullNumber": "056*0000*003A",
+   "CoOwnerName": "",
+   "OBJECTID1": 16,
+   "OwnerAddress": "7394 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOUTH PORTLAND",
+   "OwnerName": "TESTOWNER C5937C",
+   "OwnerState": "ME",
+   "OwnerZip": "04116-9422",
+   "PropertyAddress": "247 TEST ST"
+  },
+  {
+   "CamaFullNumber": "021*0000*041*",
+   "CoOwnerName": "TESTOWNER ECB15E",
+   "OBJECTID1": 17,
+   "OwnerAddress": "1701 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOUTH PORTLAND",
+   "OwnerName": "TESTOWNER 75A030",
+   "OwnerState": "ME",
+   "OwnerZip": "04106",
+   "PropertyAddress": "4478 TEST ST"
+  },
+  {
+   "CamaFullNumber": "056*0000*110*",
+   "CoOwnerName": "TESTOWNER 6D92C7",
+   "OBJECTID1": 18,
+   "OwnerAddress": "4720 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOUTH PORTLAND",
+   "OwnerName": "TESTOWNER 159ABA",
+   "OwnerState": "ME",
+   "OwnerZip": "04106",
+   "PropertyAddress": "2513 TEST ST"
+  },
+  {
+   "CamaFullNumber": "057*0000*118*",
+   "CoOwnerName": "TESTOWNER BC5DDF",
+   "OBJECTID1": 19,
+   "OwnerAddress": "4817 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOUTH PORTLAND",
+   "OwnerName": "TESTOWNER B22FAA",
+   "OwnerState": "ME",
+   "OwnerZip": "04106",
+   "PropertyAddress": "8303 TEST ST"
+  },
+  {
+   "CamaFullNumber": "057*0000*116*",
+   "CoOwnerName": "TESTOWNER C1707C",
+   "OBJECTID1": 20,
+   "OwnerAddress": "5625 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOUTH PORTLAND",
+   "OwnerName": "TESTOWNER F0F156",
+   "OwnerState": "ME",
+   "OwnerZip": "04106",
+   "PropertyAddress": "4211 TEST ST"
+  },
+  {
+   "CamaFullNumber": "057*0000*117*",
+   "CoOwnerName": "TESTOWNER D7188B",
+   "OBJECTID1": 21,
+   "OwnerAddress": "6197 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOUTH PORTLAND",
+   "OwnerName": "TESTOWNER D3D05B",
+   "OwnerState": "ME",
+   "OwnerZip": "04106",
+   "PropertyAddress": "8000 TEST ST"
+  },
+  {
+   "CamaFullNumber": "057*0000*115*",
+   "CoOwnerName": "",
+   "OBJECTID1": 22,
+   "OwnerAddress": "1873 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOUTH PORTLAND",
+   "OwnerName": "TESTOWNER 895AC6",
+   "OwnerState": "ME",
+   "OwnerZip": "04106",
+   "PropertyAddress": "7044 TEST ST"
+  },
+  {
+   "CamaFullNumber": "057*0000*211*",
+   "CoOwnerName": "",
+   "OBJECTID1": 23,
+   "OwnerAddress": "8418 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOUTH PORTLAND",
+   "OwnerName": "TESTOWNER C9CA4E",
+   "OwnerState": "ME",
+   "OwnerZip": "04106",
+   "PropertyAddress": "7760 TEST ST"
+  },
+  {
+   "CamaFullNumber": "056*0000*027*",
+   "CoOwnerName": "TESTOWNER A2B43C",
+   "OBJECTID1": 24,
+   "OwnerAddress": "5345 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOUTH PORTLAND",
+   "OwnerName": "TESTOWNER 1C1F70",
+   "OwnerState": "ME",
+   "OwnerZip": "04106",
+   "PropertyAddress": "8071 TEST ST"
+  },
+  {
+   "CamaFullNumber": "056*0000*023*",
+   "CoOwnerName": "",
+   "OBJECTID1": 25,
+   "OwnerAddress": "6300 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOUTH PORTLAND",
+   "OwnerName": "TESTOWNER 87B88F",
+   "OwnerState": "ME",
+   "OwnerZip": "04106",
+   "PropertyAddress": "8232 TEST ST"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/OpN4013XQ19WlWn4/arcgis/rest/services/Parcels_for_download/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -70.2486337,
+    43.6248098
+   ]
+  },
+  {
+   "centroid": [
+    -70.2778693,
+    43.6131051
+   ]
+  },
+  {
+   "centroid": [
+    -70.248461,
+    43.6245228
+   ]
+  },
+  {
+   "centroid": [
+    -70.278804,
+    43.6128607
+   ]
+  },
+  {
+   "centroid": [
+    -70.2495367,
+    43.6246208
+   ]
+  },
+  {
+   "centroid": [
+    -70.2780542,
+    43.6128349
+   ]
+  },
+  {
+   "centroid": [
+    -70.2490991,
+    43.6246359
+   ]
+  },
+  {
+   "centroid": [
+    -70.2789889,
+    43.6125905
+   ]
+  },
+  {
+   "centroid": [
+    -70.2480821,
+    43.6244029
+   ]
+  },
+  {
+   "centroid": [
+    -70.2782391,
+    43.6125647
+   ]
+  },
+  {
+   "centroid": [
+    -70.2482808,
+    43.6242953
+   ]
+  },
+  {
+   "centroid": [
+    -70.2791738,
+    43.6123202
+   ]
+  },
+  {
+   "centroid": [
+    -70.2485211,
+    43.6241623
+   ]
+  },
+  {
+   "centroid": [
+    -70.278424,
+    43.6122945
+   ]
+  },
+  {
+   "centroid": [
+    -70.2479244,
+    43.6245438
+   ]
+  },
+  {
+   "centroid": [
+    -70.2854143,
+    43.6114973
+   ]
+  },
+  {
+   "centroid": [
+    -70.2492473,
+    43.6249617
+   ]
+  },
+  {
+   "centroid": [
+    -70.2793559,
+    43.6120461
+   ]
+  },
+  {
+   "centroid": [
+    -70.2786091,
+    43.6120219
+   ]
+  },
+  {
+   "centroid": [
+    -70.2795085,
+    43.6117454
+   ]
+  },
+  {
+   "centroid": [
+    -70.2788764,
+    43.6117282
+   ]
+  },
+  {
+   "centroid": [
+    -70.279611,
+    43.6112561
+   ]
+  },
+  {
+   "centroid": [
+    -70.2796842,
+    43.6107762
+   ]
+  },
+  {
+   "centroid": [
+    -70.2843302,
+    43.6106781
+   ]
+  },
+  {
+   "centroid": [
+    -70.2827361,
+    43.6104668
+   ]
+  }
+ ],
+ "where": "(CamaFullNumber IS NOT NULL AND OwnerName > ' ') AND (1=1)"
+}

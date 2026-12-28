@@ -1,0 +1,558 @@
+{
+ "attributes": [
+  {
+   "Address1": "8688 TEST ST",
+   "Address2": "LINCOLNTON NC",
+   "Class1": "205",
+   "Deed_Book": "445",
+   "Deed_Page": "248",
+   "Name1": "TESTOWNER 376B24",
+   "OBJECTID": 1,
+   "Owner_Occupied": "",
+   "Street_Name_E911": "TESTOWNER F02534",
+   "Street_Number_E911": "TESTOWNER 5BEF3C",
+   "TMS": "130-00-00-027.",
+   "Tot_Assesd_Value": "400",
+   "Tot_Market_Appr": "6,600",
+   "ZIP_Code": "28092"
+  },
+  {
+   "Address1": "5491 TEST ST",
+   "Address2": "EARLY BRANCH   SC",
+   "Class1": "800",
+   "Deed_Book": "350",
+   "Deed_Page": "168",
+   "Name1": "TESTOWNER 42AAB7",
+   "OBJECTID": 2,
+   "Owner_Occupied": "",
+   "Street_Name_E911": "TESTOWNER 3C9407",
+   "Street_Number_E911": "",
+   "TMS": "095-00-00-011.",
+   "Tot_Assesd_Value": "60",
+   "Tot_Market_Appr": "23,184",
+   "ZIP_Code": "29916-3016"
+  },
+  {
+   "Address1": "748 TEST ST",
+   "Address2": "SIMPSONVILLE  S C",
+   "Class1": "800",
+   "Deed_Book": "203",
+   "Deed_Page": "256",
+   "Name1": "TESTOWNER 5FBEB6",
+   "OBJECTID": 3,
+   "Owner_Occupied": "",
+   "Street_Name_E911": "",
+   "Street_Number_E911": "",
+   "TMS": "113-00-00-020.",
+   "Tot_Assesd_Value": "280",
+   "Tot_Market_Appr": "69,207",
+   "ZIP_Code": "29681"
+  },
+  {
+   "Address1": "7531 TEST ST",
+   "Address2": "COLUMBIA S C",
+   "Class1": "800",
+   "Deed_Book": "218",
+   "Deed_Page": "64",
+   "Name1": "TESTOWNER 855DBC",
+   "OBJECTID": 4,
+   "Owner_Occupied": "",
+   "Street_Name_E911": "",
+   "Street_Number_E911": "",
+   "TMS": "113-00-00-021.",
+   "Tot_Assesd_Value": "540",
+   "Tot_Market_Appr": "117,624",
+   "ZIP_Code": "29210"
+  },
+  {
+   "Address1": "6943 TEST ST",
+   "Address2": "ESTILL   SC",
+   "Class1": "100",
+   "Deed_Book": "58",
+   "Deed_Page": "648",
+   "Name1": "TESTOWNER 1CF9C5",
+   "OBJECTID": 5,
+   "Owner_Occupied": "Y",
+   "Street_Name_E911": "TESTOWNER 5D76C7",
+   "Street_Number_E911": "TESTOWNER 647D27",
+   "TMS": "068-04-05-003.",
+   "Tot_Assesd_Value": "480",
+   "Tot_Market_Appr": "11,900",
+   "ZIP_Code": "29918"
+  },
+  {
+   "Address1": "5520 TEST ST",
+   "Address2": "EUSTIS   FL",
+   "Class1": "800",
+   "Deed_Book": "142",
+   "Deed_Page": "165",
+   "Name1": "TESTOWNER 66D84E",
+   "OBJECTID": 6,
+   "Owner_Occupied": "",
+   "Street_Name_E911": "",
+   "Street_Number_E911": "",
+   "TMS": "113-00-00-026.",
+   "Tot_Assesd_Value": "1,750",
+   "Tot_Market_Appr": "114,040",
+   "ZIP_Code": "32736-2254"
+  },
+  {
+   "Address1": "4098 TEST ST",
+   "Address2": "BRUNSON  S C",
+   "Class1": "106",
+   "Deed_Book": "183",
+   "Deed_Page": "82",
+   "Name1": "TESTOWNER 578D2A",
+   "OBJECTID": 7,
+   "Owner_Occupied": "Y",
+   "Street_Name_E911": "TESTOWNER 0F3C64",
+   "Street_Number_E911": "TESTOWNER CE86C8",
+   "TMS": "114-00-00-002.",
+   "Tot_Assesd_Value": "260",
+   "Tot_Market_Appr": "6,600",
+   "ZIP_Code": "29911"
+  },
+  {
+   "Address1": "3500 TEST ST",
+   "Address2": "BRUNSON SC",
+   "Class1": "100",
+   "Deed_Book": "79",
+   "Deed_Page": "366",
+   "Name1": "TESTOWNER 13EA7D",
+   "OBJECTID": 8,
+   "Owner_Occupied": "Y",
+   "Street_Name_E911": "TESTOWNER E0876C",
+   "Street_Number_E911": "TESTOWNER 6CA7E6",
+   "TMS": "096-00-00-038.",
+   "Tot_Assesd_Value": "1,080",
+   "Tot_Market_Appr": "27,000",
+   "ZIP_Code": "29911"
+  },
+  {
+   "Address1": "3539 TEST ST",
+   "Address2": "FAIRFAX   SC",
+   "Class1": "100",
+   "Deed_Book": "320",
+   "Deed_Page": "239",
+   "Name1": "TESTOWNER ABD4B2",
+   "OBJECTID": 9,
+   "Owner_Occupied": "Y",
+   "Street_Name_E911": "TESTOWNER 8B74C1",
+   "Street_Number_E911": "TESTOWNER 824DBB",
+   "TMS": "096-00-00-071.",
+   "Tot_Assesd_Value": "10,860",
+   "Tot_Market_Appr": "271,600",
+   "ZIP_Code": "29827"
+  },
+  {
+   "Address1": "5220 TEST ST",
+   "Address2": "PERRYSBURG   OH",
+   "Class1": "800",
+   "Deed_Book": "397",
+   "Deed_Page": "320",
+   "Name1": "TESTOWNER B3BBFC LLC",
+   "OBJECTID": 10,
+   "Owner_Occupied": "",
+   "Street_Name_E911": "TESTOWNER 976F50",
+   "Street_Number_E911": "TESTOWNER 9AAA22",
+   "TMS": "131-00-00-013.",
+   "Tot_Assesd_Value": "7,260",
+   "Tot_Market_Appr": "134,300",
+   "ZIP_Code": "43551"
+  },
+  {
+   "Address1": "3307 TEST ST",
+   "Address2": "CHARLOTTE     NC",
+   "Class1": "800",
+   "Deed_Book": "380",
+   "Deed_Page": "167",
+   "Name1": "TESTOWNER 060901 LLC",
+   "OBJECTID": 11,
+   "Owner_Occupied": "",
+   "Street_Name_E911": "TESTOWNER 2AA001",
+   "Street_Number_E911": "",
+   "TMS": "078-00-00-002.",
+   "Tot_Assesd_Value": "1,140",
+   "Tot_Market_Appr": "217,750",
+   "ZIP_Code": "28224"
+  },
+  {
+   "Address1": "5454 TEST ST",
+   "Address2": "BRUNSON   SC",
+   "Class1": "206",
+   "Deed_Book": "57",
+   "Deed_Page": "92",
+   "Name1": "TESTOWNER 17159B",
+   "OBJECTID": 12,
+   "Owner_Occupied": "",
+   "Street_Name_E911": "",
+   "Street_Number_E911": "",
+   "TMS": "114-00-00-010.",
+   "Tot_Assesd_Value": "300",
+   "Tot_Market_Appr": "5,000",
+   "ZIP_Code": "29911"
+  },
+  {
+   "Address1": "3179 TEST ST",
+   "Address2": "BRUNSON  SC",
+   "Class1": "106",
+   "Deed_Book": "268",
+   "Deed_Page": "53",
+   "Name1": "TESTOWNER E42220",
+   "OBJECTID": 13,
+   "Owner_Occupied": "Y",
+   "Street_Name_E911": "TESTOWNER 3C9407",
+   "Street_Number_E911": "TESTOWNER 6076CF",
+   "TMS": "096-00-00-070.",
+   "Tot_Assesd_Value": "260",
+   "Tot_Market_Appr": "6,600",
+   "ZIP_Code": "29911"
+  },
+  {
+   "Address1": "735 TEST ST",
+   "Address2": "VARNVILLE   SC",
+   "Class1": "106",
+   "Deed_Book": "331",
+   "Deed_Page": "351",
+   "Name1": "TESTOWNER 9D7E7E",
+   "OBJECTID": 14,
+   "Owner_Occupied": "Y",
+   "Street_Name_E911": "TESTOWNER CD5717",
+   "Street_Number_E911": "TESTOWNER 03765C",
+   "TMS": "136-00-00-297.",
+   "Tot_Assesd_Value": "430",
+   "Tot_Market_Appr": "10,800",
+   "ZIP_Code": "29944"
+  },
+  {
+   "Address1": "686 TEST ST",
+   "Address2": "VARNVILLE   SC",
+   "Class1": "205",
+   "Deed_Book": "343",
+   "Deed_Page": "208",
+   "Name1": "TESTOWNER F49398",
+   "OBJECTID": 15,
+   "Owner_Occupied": "",
+   "Street_Name_E911": "TESTOWNER CD5717",
+   "Street_Number_E911": "TESTOWNER E4EA09",
+   "TMS": "136-00-00-298.",
+   "Tot_Assesd_Value": "820",
+   "Tot_Market_Appr": "13,600",
+   "ZIP_Code": "29944"
+  },
+  {
+   "Address1": "1694 TEST ST",
+   "Address2": "BRUNSON   S C",
+   "Class1": "100",
+   "Deed_Book": "62",
+   "Deed_Page": "603",
+   "Name1": "TESTOWNER 9D8415",
+   "OBJECTID": 16,
+   "Owner_Occupied": "Y",
+   "Street_Name_E911": "TESTOWNER E15510",
+   "Street_Number_E911": "TESTOWNER 70B959",
+   "TMS": "078-00-00-021.",
+   "Tot_Assesd_Value": "1,580",
+   "Tot_Market_Appr": "39,600",
+   "ZIP_Code": "29911"
+  },
+  {
+   "Address1": "1531 TEST ST",
+   "Address2": "BRUNSON  SC",
+   "Class1": "100",
+   "Deed_Book": "333",
+   "Deed_Page": "230",
+   "Name1": "TESTOWNER 0F357A",
+   "OBJECTID": 17,
+   "Owner_Occupied": "Y",
+   "Street_Name_E911": "TESTOWNER E15510",
+   "Street_Number_E911": "TESTOWNER 1B0CF2",
+   "TMS": "078-00-00-020.",
+   "Tot_Assesd_Value": "1,200",
+   "Tot_Market_Appr": "29,900",
+   "ZIP_Code": "29911"
+  },
+  {
+   "Address1": "4858 TEST ST",
+   "Address2": "ESTILL      SC",
+   "Class1": "106",
+   "Deed_Book": "413",
+   "Deed_Page": "184",
+   "Name1": "TESTOWNER 6AAEC3",
+   "OBJECTID": 18,
+   "Owner_Occupied": "Y",
+   "Street_Name_E911": "TESTOWNER D97792",
+   "Street_Number_E911": "TESTOWNER 4241D7",
+   "TMS": "103-00-00-098.",
+   "Tot_Assesd_Value": "300",
+   "Tot_Market_Appr": "7,600",
+   "ZIP_Code": "29918"
+  },
+  {
+   "Address1": "5111 TEST ST",
+   "Address2": "BEAUFORT   SC",
+   "Class1": "820",
+   "Deed_Book": "336",
+   "Deed_Page": "199",
+   "Name1": "TESTOWNER 65AAB3 INC",
+   "OBJECTID": 19,
+   "Owner_Occupied": "",
+   "Street_Name_E911": "TESTOWNER 699AFD",
+   "Street_Number_E911": "",
+   "TMS": "134-00-00-046.",
+   "Tot_Assesd_Value": "1,720",
+   "Tot_Market_Appr": "205,148",
+   "ZIP_Code": "29901"
+  },
+  {
+   "Address1": "2041 TEST ST",
+   "Address2": "HAMPTON  SC",
+   "Class1": "800",
+   "Deed_Book": "398",
+   "Deed_Page": "336",
+   "Name1": "TESTOWNER 13C399",
+   "OBJECTID": 20,
+   "Owner_Occupied": "Y",
+   "Street_Name_E911": "TESTOWNER EEF33C",
+   "Street_Number_E911": "TESTOWNER 44F48E",
+   "TMS": "134-00-00-083.",
+   "Tot_Assesd_Value": "9,170",
+   "Tot_Market_Appr": "258,407",
+   "ZIP_Code": "29924"
+  },
+  {
+   "Address1": "2041 TEST ST",
+   "Address2": "HAMPTON  SC",
+   "Class1": "800",
+   "Deed_Book": "398",
+   "Deed_Page": "336",
+   "Name1": "TESTOWNER DDB6E4",
+   "OBJECTID": 21,
+   "Owner_Occupied": "",
+   "Street_Name_E911": "TESTOWNER EEF33C",
+   "Street_Number_E911": "",
+   "TMS": "134-00-00-082.",
+   "Tot_Assesd_Value": "730",
+   "Tot_Market_Appr": "154,309",
+   "ZIP_Code": "29924"
+  },
+  {
+   "Address1": "4000 TEST ST",
+   "Address2": "HAMPTON SC",
+   "Class1": "106",
+   "Deed_Book": "463",
+   "Deed_Page": "24",
+   "Name1": "TESTOWNER F0E9E4",
+   "OBJECTID": 22,
+   "Owner_Occupied": "Y",
+   "Street_Name_E911": "",
+   "Street_Number_E911": "",
+   "TMS": "103-00-00-037.",
+   "Tot_Assesd_Value": "840",
+   "Tot_Market_Appr": "20,900",
+   "ZIP_Code": "29924"
+  },
+  {
+   "Address1": "1689 TEST ST",
+   "Address2": "IRMO     SC",
+   "Class1": "800",
+   "Deed_Book": "415",
+   "Deed_Page": "247",
+   "Name1": "TESTOWNER D2B922",
+   "OBJECTID": 23,
+   "Owner_Occupied": "",
+   "Street_Name_E911": "TESTOWNER E0876C",
+   "Street_Number_E911": "",
+   "TMS": "096-00-00-015.",
+   "Tot_Assesd_Value": "670",
+   "Tot_Market_Appr": "76,900",
+   "ZIP_Code": "29063"
+  },
+  {
+   "Address1": "5952 TEST ST",
+   "Address2": "PIEDMONT     SC",
+   "Class1": "205",
+   "Deed_Book": "442",
+   "Deed_Page": "134",
+   "Name1": "TESTOWNER DCF9F5",
+   "OBJECTID": 24,
+   "Owner_Occupied": "",
+   "Street_Name_E911": "TESTOWNER F02534",
+   "Street_Number_E911": "TESTOWNER 29931A",
+   "TMS": "131-00-00-010.",
+   "Tot_Assesd_Value": "570",
+   "Tot_Market_Appr": "9,500",
+   "ZIP_Code": "29673"
+  },
+  {
+   "Address1": "4099 TEST ST",
+   "Address2": "BRUNSON   S C",
+   "Class1": "800",
+   "Deed_Book": "89",
+   "Deed_Page": "129",
+   "Name1": "TESTOWNER 1E3756",
+   "OBJECTID": 25,
+   "Owner_Occupied": "Y",
+   "Street_Name_E911": "",
+   "Street_Number_E911": "",
+   "TMS": "096-00-00-028.",
+   "Tot_Assesd_Value": "4,810",
+   "Tot_Market_Appr": "271,421",
+   "ZIP_Code": "29911"
+  }
+ ],
+ "layer": "https://services8.arcgis.com/6eabNhFouHU5vuYk/arcgis/rest/services/AGOL_gdb/FeatureServer/1",
+ "shapes": [
+  {
+   "centroid": [
+    -81.0741569,
+    33.0002283
+   ]
+  },
+  {
+   "centroid": [
+    -81.1197344,
+    32.9936797
+   ]
+  },
+  {
+   "centroid": [
+    -81.0944143,
+    32.997031
+   ]
+  },
+  {
+   "centroid": [
+    -81.0851851,
+    32.9970298
+   ]
+  },
+  {
+   "centroid": [
+    -81.2392287,
+    32.7521812
+   ]
+  },
+  {
+   "centroid": [
+    -81.0853016,
+    32.9895772
+   ]
+  },
+  {
+   "centroid": [
+    -81.1165441,
+    32.9825052
+   ]
+  },
+  {
+   "centroid": [
+    -81.1177733,
+    32.9824857
+   ]
+  },
+  {
+   "centroid": [
+    -81.1341185,
+    32.9817706
+   ]
+  },
+  {
+   "centroid": [
+    -81.0541276,
+    32.9813586
+   ]
+  },
+  {
+   "centroid": [
+    -81.193298,
+    32.9544978
+   ]
+  },
+  {
+   "centroid": [
+    -81.1013872,
+    32.989411
+   ]
+  },
+  {
+   "centroid": [
+    -81.1180447,
+    32.9877291
+   ]
+  },
+  {
+   "centroid": [
+    -81.0609456,
+    32.8761827
+   ]
+  },
+  {
+   "centroid": [
+    -81.0604789,
+    32.8767015
+   ]
+  },
+  {
+   "centroid": [
+    -81.1673334,
+    32.9559954
+   ]
+  },
+  {
+   "centroid": [
+    -81.1671553,
+    32.9562254
+   ]
+  },
+  {
+   "centroid": [
+    -81.1574055,
+    32.8192899
+   ]
+  },
+  {
+   "centroid": [
+    -81.0432027,
+    32.9164559
+   ]
+  },
+  {
+   "centroid": [
+    -81.050448,
+    32.913347
+   ]
+  },
+  {
+   "centroid": [
+    -81.04427,
+    32.9199821
+   ]
+  },
+  {
+   "centroid": [
+    -81.1574869,
+    32.8164956
+   ]
+  },
+  {
+   "centroid": [
+    -81.1341763,
+    32.9865661
+   ]
+  },
+  {
+   "centroid": [
+    -81.0619911,
+    32.9880043
+   ]
+  },
+  {
+   "centroid": [
+    -81.123709,
+    32.9856292
+   ]
+  }
+ ],
+ "where": "(Curr_Next = 'C') AND (1=1)"
+}

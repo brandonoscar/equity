@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "Address_1": "8708 TEST ST",
+   "Address_2": null,
+   "City": "LYNDONVILLE",
+   "Map_Lot": "019-024",
+   "OBJECTID": 1,
+   "Owner_s_Name": "TESTOWNER 961716",
+   "State": "VT",
+   "Street_Name": "TESTOWNER 3A3DF9",
+   "Street_Number": null,
+   "Zip": "05851"
+  },
+  {
+   "Address_1": "1009 TEST ST",
+   "Address_2": null,
+   "City": "LYNDONVILLE",
+   "Map_Lot": "019-025",
+   "OBJECTID": 2,
+   "Owner_s_Name": "TESTOWNER 68CCB5",
+   "State": "VT",
+   "Street_Name": "TESTOWNER 3A3DF9",
+   "Street_Number": null,
+   "Zip": "03381"
+  },
+  {
+   "Address_1": "996 TEST ST",
+   "Address_2": null,
+   "City": "PALMYRA",
+   "Map_Lot": "019-022",
+   "OBJECTID": 3,
+   "Owner_s_Name": "TESTOWNER 2060C9",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 3A3DF9",
+   "Street_Number": null,
+   "Zip": "04965 4043"
+  },
+  {
+   "Address_1": "730 TEST ST",
+   "Address_2": null,
+   "City": "CORINNA",
+   "Map_Lot": "019-021",
+   "OBJECTID": 4,
+   "Owner_s_Name": "TESTOWNER 8B577F",
+   "State": "ME",
+   "Street_Name": "TESTOWNER D24974",
+   "Street_Number": "TESTOWNER 1E6FD0",
+   "Zip": "04928"
+  },
+  {
+   "Address_1": "3909 TEST ST",
+   "Address_2": null,
+   "City": "HARTLAND",
+   "Map_Lot": "019-019",
+   "OBJECTID": 5,
+   "Owner_s_Name": "TESTOWNER A31B18",
+   "State": "ME",
+   "Street_Name": "TESTOWNER D24974",
+   "Street_Number": null,
+   "Zip": "04943 0158"
+  },
+  {
+   "Address_1": "2594 TEST ST",
+   "Address_2": null,
+   "City": "Hartland",
+   "Map_Lot": "019-018",
+   "OBJECTID": 6,
+   "Owner_s_Name": "TESTOWNER 89D750",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 9DB3CD",
+   "Street_Number": "TESTOWNER BFDAFF",
+   "Zip": "04943"
+  },
+  {
+   "Address_1": "2625 TEST ST",
+   "Address_2": null,
+   "City": "PITTSFIELD",
+   "Map_Lot": "019-014",
+   "OBJECTID": 7,
+   "Owner_s_Name": "TESTOWNER 48C370",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 7C3B9C",
+   "Street_Number": "TESTOWNER 5C4C97",
+   "Zip": "04967 9622"
+  },
+  {
+   "Address_1": "6349 TEST ST",
+   "Address_2": null,
+   "City": "PITTSFIELD",
+   "Map_Lot": "019-011",
+   "OBJECTID": 8,
+   "Owner_s_Name": "TESTOWNER C4236F",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 7C3B9C",
+   "Street_Number": "TESTOWNER 124462",
+   "Zip": "04967"
+  },
+  {
+   "Address_1": "807 TEST ST",
+   "Address_2": "3779 TEST ST",
+   "City": "PORTLAND",
+   "Map_Lot": "019-010",
+   "OBJECTID": 9,
+   "Owner_s_Name": "TESTOWNER C3FC45 CO",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 7C3B9C",
+   "Street_Number": null,
+   "Zip": "04101"
+  },
+  {
+   "Address_1": "5164 TEST ST",
+   "Address_2": null,
+   "City": "WEST PARIS",
+   "Map_Lot": "019-009",
+   "OBJECTID": 10,
+   "Owner_s_Name": "TESTOWNER 31A746",
+   "State": "ME",
+   "Street_Name": "TESTOWNER D24974",
+   "Street_Number": null,
+   "Zip": "04289"
+  },
+  {
+   "Address_1": "807 TEST ST",
+   "Address_2": "3779 TEST ST",
+   "City": "PORTLAND",
+   "Map_Lot": "019-010",
+   "OBJECTID": 11,
+   "Owner_s_Name": "TESTOWNER C3FC45 CO",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 7C3B9C",
+   "Street_Number": null,
+   "Zip": "04101"
+  },
+  {
+   "Address_1": "2625 TEST ST",
+   "Address_2": null,
+   "City": "PITTSFIELD",
+   "Map_Lot": "019-014",
+   "OBJECTID": 12,
+   "Owner_s_Name": "TESTOWNER 48C370",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 7C3B9C",
+   "Street_Number": "TESTOWNER 5C4C97",
+   "Zip": "04967 9622"
+  },
+  {
+   "Address_1": "807 TEST ST",
+   "Address_2": "3779 TEST ST",
+   "City": "PORTLAND",
+   "Map_Lot": "019-017",
+   "OBJECTID": 13,
+   "Owner_s_Name": "TESTOWNER C3FC45 CO",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 7C3B9C",
+   "Street_Number": "TESTOWNER C34A96",
+   "Zip": "04101"
+  },
+  {
+   "Address_1": "3180 TEST ST",
+   "Address_2": null,
+   "City": "PITTSFIELD",
+   "Map_Lot": "019-008",
+   "OBJECTID": 14,
+   "Owner_s_Name": "TESTOWNER 4FF2E5",
+   "State": "ME",
+   "Street_Name": "TESTOWNER D24974",
+   "Street_Number": null,
+   "Zip": "04967"
+  },
+  {
+   "Address_1": "3180 TEST ST",
+   "Address_2": null,
+   "City": "PITTSFIELD",
+   "Map_Lot": "019-006",
+   "OBJECTID": 15,
+   "Owner_s_Name": "TESTOWNER 4FF2E5",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 7C3B9C",
+   "Street_Number": "TESTOWNER 7A2594",
+   "Zip": "04967"
+  },
+  {
+   "Address_1": "4225 TEST ST",
+   "Address_2": null,
+   "City": "PALMYRA",
+   "Map_Lot": "019-027",
+   "OBJECTID": 16,
+   "Owner_s_Name": "TESTOWNER 2E4F04",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 957D8C",
+   "Street_Number": null,
+   "Zip": "04965"
+  },
+  {
+   "Address_1": "1838 TEST ST",
+   "Address_2": null,
+   "City": "PITTSFIELD",
+   "Map_Lot": "019-016",
+   "OBJECTID": 17,
+   "Owner_s_Name": "TESTOWNER 75AA64",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 7C3B9C",
+   "Street_Number": "TESTOWNER 822FD5",
+   "Zip": "04967"
+  },
+  {
+   "Address_1": "3180 TEST ST",
+   "Address_2": null,
+   "City": "PITTSFIELD",
+   "Map_Lot": "019-006",
+   "OBJECTID": 18,
+   "Owner_s_Name": "TESTOWNER 4FF2E5",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 7C3B9C",
+   "Street_Number": "TESTOWNER 7A2594",
+   "Zip": "04967"
+  },
+  {
+   "Address_1": "5508 TEST ST",
+   "Address_2": null,
+   "City": "PITTSFIELD",
+   "Map_Lot": "019-007",
+   "OBJECTID": 19,
+   "Owner_s_Name": "TESTOWNER 73367A",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 7C3B9C",
+   "Street_Number": "TESTOWNER B80D32",
+   "Zip": "04967 9750"
+  },
+  {
+   "Address_1": "2778 TEST ST",
+   "Address_2": null,
+   "City": "PITTSFIELD",
+   "Map_Lot": "019-003",
+   "OBJECTID": 20,
+   "Owner_s_Name": "TESTOWNER 0558EA",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 7C3B9C",
+   "Street_Number": "TESTOWNER 55FE51",
+   "Zip": "04967"
+  },
+  {
+   "Address_1": "3180 TEST ST",
+   "Address_2": null,
+   "City": "PITTSFIELD",
+   "Map_Lot": "019-006",
+   "OBJECTID": 21,
+   "Owner_s_Name": "TESTOWNER 4FF2E5",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 7C3B9C",
+   "Street_Number": "TESTOWNER 7A2594",
+   "Zip": "04967"
+  },
+  {
+   "Address_1": "4677 TEST ST",
+   "Address_2": null,
+   "City": "PITTSFIELD",
+   "Map_Lot": "019-005",
+   "OBJECTID": 22,
+   "Owner_s_Name": "TESTOWNER 7B55FD",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 7C3B9C",
+   "Street_Number": "TESTOWNER 1C8F1B",
+   "Zip": "04967"
+  },
+  {
+   "Address_1": "313 TEST ST",
+   "Address_2": null,
+   "City": "PALMYRA",
+   "Map_Lot": "019-023-001",
+   "OBJECTID": 23,
+   "Owner_s_Name": "TESTOWNER B0A686 INC",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 0A9403",
+   "Street_Number": null,
+   "Zip": "04965"
+  },
+  {
+   "Address_1": "7478 TEST ST",
+   "Address_2": null,
+   "City": "SMITHFIELD",
+   "Map_Lot": "019-004",
+   "OBJECTID": 24,
+   "Owner_s_Name": "TESTOWNER 3DEFCC",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 7C3B9C",
+   "Street_Number": null,
+   "Zip": "04978"
+  },
+  {
+   "Address_1": "3615 TEST ST",
+   "Address_2": null,
+   "City": "PITTSFIELD",
+   "Map_Lot": "019-028",
+   "OBJECTID": 25,
+   "Owner_s_Name": "TESTOWNER 4EC4AC",
+   "State": "ME",
+   "Street_Name": null,
+   "Street_Number": null,
+   "Zip": "04967"
+  }
+ ],
+ "layer": "https://services7.arcgis.com/8reqIUumvYktzomD/arcgis/rest/services/Pittsfield_Assessors_Parcels/FeatureServer/6",
+ "shapes": [
+  {
+   "centroid": [
+    -69.4387724,
+    44.8443206
+   ]
+  },
+  {
+   "centroid": [
+    -69.4420719,
+    44.8438526
+   ]
+  },
+  {
+   "centroid": [
+    -69.451495,
+    44.8405395
+   ]
+  },
+  {
+   "centroid": [
+    -69.4597826,
+    44.8379835
+   ]
+  },
+  {
+   "centroid": [
+    -69.4661107,
+    44.8402823
+   ]
+  },
+  {
+   "centroid": [
+    -69.4696868,
+    44.8398169
+   ]
+  },
+  {
+   "centroid": [
+    -69.4734556,
+    44.838962
+   ]
+  },
+  {
+   "centroid": [
+    -69.4796137,
+    44.8389109
+   ]
+  },
+  {
+   "centroid": [
+    -69.4809229,
+    44.8375813
+   ]
+  },
+  {
+   "centroid": [
+    -69.4821806,
+    44.8367701
+   ]
+  },
+  {
+   "centroid": [
+    -69.4777007,
+    44.8369797
+   ]
+  },
+  {
+   "centroid": [
+    -69.4754854,
+    44.8369108
+   ]
+  },
+  {
+   "centroid": [
+    -69.4644629,
+    44.8298564
+   ]
+  },
+  {
+   "centroid": [
+    -69.4806193,
+    44.8341492
+   ]
+  },
+  {
+   "centroid": [
+    -69.4778571,
+    44.8354397
+   ]
+  },
+  {
+   "centroid": [
+    -69.4383488,
+    44.8330426
+   ]
+  },
+  {
+   "centroid": [
+    -69.4751573,
+    44.8339184
+   ]
+  },
+  {
+   "centroid": [
+    -69.4774445,
+    44.8341379
+   ]
+  },
+  {
+   "centroid": [
+    -69.4771089,
+    44.8329585
+   ]
+  },
+  {
+   "centroid": [
+    -69.4767123,
+    44.8288777
+   ]
+  },
+  {
+   "centroid": [
+    -69.4784578,
+    44.8320558
+   ]
+  },
+  {
+   "centroid": [
+    -69.4808015,
+    44.8309335
+   ]
+  },
+  {
+   "centroid": [
+    -69.4644047,
+    44.8255197
+   ]
+  },
+  {
+   "centroid": [
+    -69.479491,
+    44.8273576
+   ]
+  },
+  {
+   "centroid": [
+    -69.4445221,
+    44.8272714
+   ]
+  }
+ ],
+ "where": "(Map_Lot IS NOT NULL AND Owner_s_Name > ' ') AND (1=1)"
+}

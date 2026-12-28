@@ -1,0 +1,95 @@
+{
+ "rows": [
+  {
+   "amount_due": "$354.52",
+   "parcel_number": "01-020-4200",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 256213 LP"
+  },
+  {
+   "amount_due": "$2637.13",
+   "parcel_number": "01-025-1201",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 789304"
+  },
+  {
+   "amount_due": "$838.77",
+   "parcel_number": "01-026-3000",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER B6C939"
+  },
+  {
+   "amount_due": "$59.36",
+   "parcel_number": "01-520-1160",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER A7AF6D"
+  },
+  {
+   "amount_due": "$1828.89",
+   "parcel_number": "02-014-4100",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 96D641"
+  },
+  {
+   "amount_due": "$2384.20",
+   "parcel_number": "02-014-4401",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER C31E6A"
+  },
+  {
+   "amount_due": "$2311.76",
+   "parcel_number": "02-017-3301",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 50300E"
+  },
+  {
+   "amount_due": "$751.58",
+   "parcel_number": "02-018-1000",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 962813"
+  },
+  {
+   "amount_due": "$2641.06",
+   "parcel_number": "02-024-2300",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 73B289"
+  },
+  {
+   "amount_due": "$73.35",
+   "parcel_number": "02-530-0350",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER A0A16F"
+  },
+  {
+   "amount_due": "$279.45",
+   "parcel_number": "03-002-3100",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 59C3B9 LLC"
+  },
+  {
+   "amount_due": "$276.91",
+   "parcel_number": "03-002-3300",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 59C3B9 LLC"
+  },
+  {
+   "amount_due": "$297.56",
+   "parcel_number": "03-002-4100",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 59C3B9 LLC"
+  },
+  {
+   "amount_due": "$276.12",
+   "parcel_number": "03-003-1300",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 59C3B9 LLC"
+  },
+  {
+   "amount_due": "$159.62",
+   "parcel_number": "03-011-2300",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 59C3B9 LLC"
+  }
+ ],
+ "url": "https://www.chippewacountymn.gov/DocumentCenter/View/4354"
+}

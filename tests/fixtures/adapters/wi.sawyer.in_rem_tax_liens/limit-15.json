@@ -1,0 +1,110 @@
+{
+ "rows": [
+  {
+   "list_number": "1",
+   "parcel_number": "002-109-14-2200",
+   "principal_sum": "$13.13",
+   "tax_id": "449",
+   "taxpayer": "TESTOWNER 6E835E"
+  },
+  {
+   "list_number": "2",
+   "parcel_number": "002-109-14-2800",
+   "principal_sum": "$17.52",
+   "tax_id": "451",
+   "taxpayer": "TESTOWNER 6E835E"
+  },
+  {
+   "list_number": "3",
+   "parcel_number": "002-109-19-2100",
+   "principal_sum": "$13.13",
+   "tax_id": "483",
+   "taxpayer": "TESTOWNER 73D8D2"
+  },
+  {
+   "list_number": "4",
+   "parcel_number": "002-136-05-3700",
+   "principal_sum": "$19.71",
+   "tax_id": "991",
+   "taxpayer": "TESTOWNER 7B8503"
+  },
+  {
+   "list_number": "5",
+   "parcel_number": "002-136-06-3400",
+   "principal_sum": "$6.55",
+   "tax_id": "1005",
+   "taxpayer": "TESTOWNER F0A905"
+  },
+  {
+   "list_number": "6",
+   "parcel_number": "002-136-13-1300",
+   "principal_sum": "$26.28",
+   "tax_id": "1067",
+   "taxpayer": "TESTOWNER 61CDA0"
+  },
+  {
+   "list_number": "7",
+   "parcel_number": "002-157-12-1100",
+   "principal_sum": "$2386.50",
+   "tax_id": "1460",
+   "taxpayer": "TESTOWNER A76A08"
+  },
+  {
+   "list_number": "8",
+   "parcel_number": "002-169-10-1600",
+   "principal_sum": "$507.56",
+   "tax_id": "1626",
+   "taxpayer": "TESTOWNER 85927D"
+  },
+  {
+   "list_number": "9",
+   "parcel_number": "002-169-14-2100",
+   "principal_sum": "$3.28",
+   "tax_id": "1685",
+   "taxpayer": "TESTOWNER 76F764"
+  },
+  {
+   "list_number": "10",
+   "parcel_number": "002-939-04-1203",
+   "principal_sum": "$24.09",
+   "tax_id": "2558",
+   "taxpayer": "TESTOWNER E4E2B8"
+  },
+  {
+   "list_number": "11",
+   "parcel_number": "004-738-07-3102",
+   "principal_sum": "$130.74",
+   "tax_id": "4326",
+   "taxpayer": "TESTOWNER C54EE0 LLC"
+  },
+  {
+   "list_number": "12",
+   "parcel_number": "006-146-03-1800",
+   "principal_sum": "$216.65",
+   "tax_id": "5749",
+   "taxpayer": "TESTOWNER 67105A"
+  },
+  {
+   "list_number": "13",
+   "parcel_number": "006-439-07-1201",
+   "principal_sum": "$1027.02",
+   "tax_id": "6517",
+   "taxpayer": "TESTOWNER 9FC22A"
+  },
+  {
+   "list_number": "14",
+   "parcel_number": "006-439-07-1301",
+   "principal_sum": "$958.52",
+   "tax_id": "6519",
+   "taxpayer": "TESTOWNER 9FC22A"
+  },
+  {
+   "list_number": "15",
+   "parcel_number": "006-439-31-2104",
+   "principal_sum": "$266.93",
+   "tax_id": "6980",
+   "taxpayer": "TESTOWNER 8D6397"
+  }
+ ],
+ "url": "https://www.sawyercounty.gov/DocumentCenter/View/77148/2021-2022-LIST-OF-TAX-LEINS-OF-SAWYER-COUNTY-FORCLOSED-BY-PROCEEDING-IN-REM-2026pdf"
+}

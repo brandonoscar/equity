@@ -1,0 +1,24 @@
+source_id: pa.adams.parcels
+state: PA
+# Adams County (PA) parcels as republished on PASDA ('Adams County Parcels 202610'; SQL_UPDATE
+# 10/02/2026 on 46,625 rows; 46,908 rows on 2026-12-18): parcel id, owner short name and
+# property address only. No mailing address and no values.
+layer_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/AdamsCounty/MapServer/2
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "001"}
+fields:
+  parcel_id: Parcel_ID     # '40F03-0022M--000'
+  owner1: SHORT_NAME       # the assessment office's short owner name
+  situs_line1: COMBINED_S
+  situs_state: {const: PA}
+  land_use_code: PROPERTY_T
+value_basis: "No value fields in this layer (parcel id, owner short name, property address, property type, deeded acres and last sale date only); SALE_DATE is not mapped."
+terms:
+  url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/AdamsCounty/MapServer/2
+  summary: "Adams County PA parcels served by PASDA, Pennsylvania's public geospatial clearinghouse at Penn State. Free REST, no login; 46,908 polygons on 2026-12-18. No description, licence or use-restriction text on the service or layer (read 2026-12-18). The county's own server (mapping.adamscounty.us, layer AGOL/Parcel_Owners) could not be reached from this environment. mapservices.pasda.psu.edu /robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

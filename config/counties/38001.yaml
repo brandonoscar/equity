@@ -1,0 +1,29 @@
+source_id: nd.adams.parcels
+state: ND
+# Adams County (ND) parcels with the tax roll joined, as published for the county's
+# Sidwell-built parcel site (Sidwell Company ArcGIS Online org, service Adams_County_Parcels; 5,189
+# rows on 2026-12-18, last edited 2026-03-13).
+# Item snippet 'Parcels for Adams County, ND Portico' (no county site of this org links it). Owner
+# name is TAXPAYER (the roll's taxpayer name): Legal_Owner is not mapped because some rows carry a
+# ' - NN' suffix the layer does not explain. Address1 is a care-of line on some rows.
+layer_url: https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Adams_County_Parcels/FeatureServer/0
+order_by: OBJECTID_1
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "001"}
+fields:
+  parcel_id: PIN            # '05725000' style
+  owner1: TAXPAYER
+  mail_line1: Address1
+  mail_line2: Address2
+  mail_city: City
+  mail_state: State
+  mail_zip: Zip
+value_basis: "No values: the layer has value columns for some classes only (agricultural valuation and taxable values) and no total or roll-year field, so none is mapped and no assessment facts are emitted. SourceID says the geometry came from the 2020 tax roll legal descriptions."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=8107693baefb4069b8d615eaac757bbd
+  summary: "Public hosted feature service on the Sidwell Company ArcGIS Online org (urlKey Sidwell; Sidwell hosts the county's parcel site), item 'Adams_County_Parcels', no login, token or fee. Item licenseInfo and accessInformation empty (read 2026-12-18). No county parcel site of the org links this item. The Sidwell sites' disclaimer (Archuleta County text: 'This site was created and is hosted by Sidwell on behalf of ... County. Disclaimer: This site should not be used for any legal purpose. The data on this website is provided as is without warranty ... No liability is assumed for this data') has no licence, redistribution, commercial-use or consent clause; none of the Sidwell county sites' configurations read on 2026-12-18 contains one. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

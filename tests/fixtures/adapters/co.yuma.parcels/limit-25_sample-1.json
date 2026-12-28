@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "Accttype": "Residential",
+   "Mailaddress1": null,
+   "Mailaddress2": "4754 TEST ST",
+   "Mailcity": "BURLINGTON",
+   "Mailstate": "CO",
+   "Mailzipcode": 808078810,
+   "Name1": "TESTOWNER 451BFE",
+   "Name2": null,
+   "OBJECTID": 1,
+   "PIN": "R523123"
+  },
+  {
+   "Accttype": "Exempt",
+   "Mailaddress1": null,
+   "Mailaddress2": "5314 TEST ST",
+   "Mailcity": "DENVER",
+   "Mailstate": "CO",
+   "Mailzipcode": 802032206,
+   "Name1": "TESTOWNER 46FA9A",
+   "Name2": "TESTOWNER F547BF",
+   "OBJECTID": 2,
+   "PIN": "R524126"
+  },
+  {
+   "Accttype": "Agricultural",
+   "Mailaddress1": null,
+   "Mailaddress2": "6750 TEST ST",
+   "Mailcity": "JOES",
+   "Mailstate": "CO",
+   "Mailzipcode": 808229401,
+   "Name1": "TESTOWNER 3E7DC3",
+   "Name2": null,
+   "OBJECTID": 3,
+   "PIN": "R528031"
+  },
+  {
+   "Accttype": "Agricultural",
+   "Mailaddress1": null,
+   "Mailaddress2": "3077 TEST ST",
+   "Mailcity": "BURLINGTON",
+   "Mailstate": "CO",
+   "Mailzipcode": 808071513,
+   "Name1": "TESTOWNER EF77CF",
+   "Name2": null,
+   "OBJECTID": 4,
+   "PIN": "R526127"
+  },
+  {
+   "Accttype": "Agricultural",
+   "Mailaddress1": null,
+   "Mailaddress2": "6997 TEST ST",
+   "Mailcity": "IDALIA",
+   "Mailstate": "CO",
+   "Mailzipcode": 807359647,
+   "Name1": "TESTOWNER 87F4FF",
+   "Name2": "TESTOWNER 204B82",
+   "OBJECTID": 5,
+   "PIN": "R524054"
+  },
+  {
+   "Accttype": "Agricultural",
+   "Mailaddress1": null,
+   "Mailaddress2": "4267 TEST ST",
+   "Mailcity": "KIRK",
+   "Mailstate": "CO",
+   "Mailzipcode": 808249769,
+   "Name1": "TESTOWNER 55CC39",
+   "Name2": null,
+   "OBJECTID": 6,
+   "PIN": "R528226"
+  },
+  {
+   "Accttype": "Agricultural",
+   "Mailaddress1": null,
+   "Mailaddress2": "6436 TEST ST",
+   "Mailcity": "KIRK",
+   "Mailstate": "CO",
+   "Mailzipcode": 808249723,
+   "Name1": "TESTOWNER 0128FC",
+   "Name2": null,
+   "OBJECTID": 7,
+   "PIN": "R526026"
+  },
+  {
+   "Accttype": "Agricultural",
+   "Mailaddress1": null,
+   "Mailaddress2": "2515 TEST ST",
+   "Mailcity": "JOES",
+   "Mailstate": "CO",
+   "Mailzipcode": 808229418,
+   "Name1": "TESTOWNER 59DF08",
+   "Name2": null,
+   "OBJECTID": 8,
+   "PIN": "R528033"
+  },
+  {
+   "Accttype": "Agricultural",
+   "Mailaddress1": null,
+   "Mailaddress2": "2894 TEST ST",
+   "Mailcity": "JOES",
+   "Mailstate": "CO",
+   "Mailzipcode": 808229404,
+   "Name1": "TESTOWNER 97D037",
+   "Name2": "TESTOWNER 6CDC8E",
+   "OBJECTID": 9,
+   "PIN": "R528034"
+  },
+  {
+   "Accttype": "Agricultural",
+   "Mailaddress1": null,
+   "Mailaddress2": "6145 TEST ST",
+   "Mailcity": "JOES",
+   "Mailstate": "CO",
+   "Mailzipcode": 808229303,
+   "Name1": "TESTOWNER 57F454 INC",
+   "Name2": null,
+   "OBJECTID": 10,
+   "PIN": "R528036"
+  },
+  {
+   "Accttype": "Agricultural",
+   "Mailaddress1": null,
+   "Mailaddress2": "7166 TEST ST",
+   "Mailcity": "BURLINGTON",
+   "Mailstate": "CO",
+   "Mailzipcode": 808079462,
+   "Name1": "TESTOWNER FB138D",
+   "Name2": null,
+   "OBJECTID": 11,
+   "PIN": "R524124"
+  },
+  {
+   "Accttype": "Agricultural",
+   "Mailaddress1": null,
+   "Mailaddress2": "6145 TEST ST",
+   "Mailcity": "JOES",
+   "Mailstate": "CO",
+   "Mailzipcode": 808229303,
+   "Name1": "TESTOWNER 57F454 INC",
+   "Name2": null,
+   "OBJECTID": 12,
+   "PIN": "R528037"
+  },
+  {
+   "Accttype": "Agricultural",
+   "Mailaddress1": null,
+   "Mailaddress2": "3694 TEST ST",
+   "Mailcity": "IDALIA",
+   "Mailstate": "CO",
+   "Mailzipcode": 807359732,
+   "Name1": "TESTOWNER 1713B6",
+   "Name2": null,
+   "OBJECTID": 13,
+   "PIN": "R526030"
+  },
+  {
+   "Accttype": "Agricultural",
+   "Mailaddress1": null,
+   "Mailaddress2": "8011 TEST ST",
+   "Mailcity": "IDALIA",
+   "Mailstate": "CO",
+   "Mailzipcode": 807359756,
+   "Name1": "TESTOWNER 63927F",
+   "Name2": null,
+   "OBJECTID": 14,
+   "PIN": "R523137"
+  },
+  {
+   "Accttype": "Agricultural",
+   "Mailaddress1": null,
+   "Mailaddress2": "4985 TEST ST",
+   "Mailcity": "COLORADO SPRINGS",
+   "Mailstate": "CO",
+   "Mailzipcode": 809222150,
+   "Name1": "TESTOWNER 8CCB79",
+   "Name2": null,
+   "OBJECTID": 15,
+   "PIN": "R524046"
+  },
+  {
+   "Accttype": "Exempt",
+   "Mailaddress1": null,
+   "Mailaddress2": "395 TEST ST",
+   "Mailcity": "WRAY",
+   "Mailstate": "CO",
+   "Mailzipcode": 807581850,
+   "Name1": "TESTOWNER D4BF54",
+   "Name2": null,
+   "OBJECTID": 16,
+   "PIN": "R524167"
+  },
+  {
+   "Accttype": "Agricultural",
+   "Mailaddress1": null,
+   "Mailaddress2": "8316 TEST ST",
+   "Mailcity": "COPE",
+   "Mailstate": "CO",
+   "Mailzipcode": 808120058,
+   "Name1": "TESTOWNER 302F7B",
+   "Name2": null,
+   "OBJECTID": 17,
+   "PIN": "R525023"
+  },
+  {
+   "Accttype": "MH on Res Land",
+   "Mailaddress1": null,
+   "Mailaddress2": "3248 TEST ST",
+   "Mailcity": "LITTLETON",
+   "Mailstate": "CO",
+   "Mailzipcode": 801286113,
+   "Name1": "TESTOWNER 69B1FF",
+   "Name2": null,
+   "OBJECTID": 18,
+   "PIN": "R523057"
+  },
+  {
+   "Accttype": "Agricultural",
+   "Mailaddress1": null,
+   "Mailaddress2": "7978 TEST ST",
+   "Mailcity": "JOES",
+   "Mailstate": "CO",
+   "Mailzipcode": 808229314,
+   "Name1": "TESTOWNER 019817",
+   "Name2": "TESTOWNER 98C4E1",
+   "OBJECTID": 19,
+   "PIN": "R527043"
+  },
+  {
+   "Accttype": "Agricultural",
+   "Mailaddress1": null,
+   "Mailaddress2": "4668 TEST ST",
+   "Mailcity": "BRUSH",
+   "Mailstate": "CO",
+   "Mailzipcode": 807231730,
+   "Name1": "TESTOWNER E5C686",
+   "Name2": null,
+   "OBJECTID": 20,
+   "PIN": "R525025"
+  },
+  {
+   "Accttype": "Agricultural",
+   "Mailaddress1": null,
+   "Mailaddress2": "2464 TEST ST",
+   "Mailcity": "JOES",
+   "Mailstate": "CO",
+   "Mailzipcode": 808229307,
+   "Name1": "TESTOWNER C56639",
+   "Name2": null,
+   "OBJECTID": 21,
+   "PIN": "R527044"
+  },
+  {
+   "Accttype": "Agricultural",
+   "Mailaddress1": null,
+   "Mailaddress2": "4071 TEST ST",
+   "Mailcity": "IDALIA",
+   "Mailstate": "CO",
+   "Mailzipcode": 807350036,
+   "Name1": "TESTOWNER 3AB861",
+   "Name2": "TESTOWNER E896C9",
+   "OBJECTID": 22,
+   "PIN": "R524042"
+  },
+  {
+   "Accttype": "Agricultural",
+   "Mailaddress1": null,
+   "Mailaddress2": "3335 TEST ST",
+   "Mailcity": "JOES",
+   "Mailstate": "CO",
+   "Mailzipcode": 808229315,
+   "Name1": "TESTOWNER DDD8C6",
+   "Name2": null,
+   "OBJECTID": 23,
+   "PIN": "R527047"
+  },
+  {
+   "Accttype": "Agricultural",
+   "Mailaddress1": null,
+   "Mailaddress2": "1950 TEST ST",
+   "Mailcity": "JOES",
+   "Mailstate": "CO",
+   "Mailzipcode": 808229313,
+   "Name1": "TESTOWNER 6BDE47",
+   "Name2": null,
+   "OBJECTID": 24,
+   "PIN": "R527150"
+  },
+  {
+   "Accttype": "Commercial",
+   "Mailaddress1": null,
+   "Mailaddress2": "2215 TEST ST",
+   "Mailcity": "KIRK",
+   "Mailstate": "CO",
+   "Mailzipcode": 808240017,
+   "Name1": "TESTOWNER C7A0D2 LLC",
+   "Name2": null,
+   "OBJECTID": 25,
+   "PIN": "R527051"
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcels_Yuma/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -102.1518177,
+    39.62447
+   ]
+  },
+  {
+   "centroid": [
+    -102.3025423,
+    39.6258621
+   ]
+  },
+  {
+   "centroid": [
+    -102.7404976,
+    39.6337174
+   ]
+  },
+  {
+   "centroid": [
+    -102.530534,
+    39.6324098
+   ]
+  },
+  {
+   "centroid": [
+    -102.2939135,
+    39.6235427
+   ]
+  },
+  {
+   "centroid": [
+    -102.7310278,
+    39.6301485
+   ]
+  },
+  {
+   "centroid": [
+    -102.5216319,
+    39.6323575
+   ]
+  },
+  {
+   "centroid": [
+    -102.7214998,
+    39.6375028
+   ]
+  },
+  {
+   "centroid": [
+    -102.7120144,
+    39.6375688
+   ]
+  },
+  {
+   "centroid": [
+    -102.7025667,
+    39.6339719
+   ]
+  },
+  {
+   "centroid": [
+    -102.2742635,
+    39.6226155
+   ]
+  },
+  {
+   "centroid": [
+    -102.6931013,
+    39.6340446
+   ]
+  },
+  {
+   "centroid": [
+    -102.488858,
+    39.6323876
+   ]
+  },
+  {
+   "centroid": [
+    -102.1434801,
+    39.6258736
+   ]
+  },
+  {
+   "centroid": [
+    -102.2557921,
+    39.6264026
+   ]
+  },
+  {
+   "centroid": [
+    -102.2508695,
+    39.624654
+   ]
+  },
+  {
+   "centroid": [
+    -102.4591517,
+    39.6322869
+   ]
+  },
+  {
+   "centroid": [
+    -102.1426138,
+    39.6271071
+   ]
+  },
+  {
+   "centroid": [
+    -102.6640305,
+    39.6377575
+   ]
+  },
+  {
+   "centroid": [
+    -102.4530773,
+    39.6323316
+   ]
+  },
+  {
+   "centroid": [
+    -102.6545267,
+    39.6377606
+   ]
+  },
+  {
+   "centroid": [
+    -102.2416029,
+    39.6247187
+   ]
+  },
+  {
+   "centroid": [
+    -102.6449979,
+    39.6377678
+   ]
+  },
+  {
+   "centroid": [
+    -102.6392048,
+    39.6405248
+   ]
+  },
+  {
+   "centroid": [
+    -102.6373624,
+    39.6411034
+   ]
+  }
+ ],
+ "where": "1=1"
+}

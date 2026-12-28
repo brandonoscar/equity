@@ -1,0 +1,358 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "TSC_Address": "6025 TEST ST",
+   "TSC_Owner": "TESTOWNER 741B5A",
+   "TSC_Parcel_Number": "15000015059000",
+   "TSC_True_and_Full_Value": "168760",
+   "TSC_Year": 2026
+  },
+  {
+   "OBJECTID": 2,
+   "TSC_Address": "4267 TEST ST",
+   "TSC_Owner": "TESTOWNER CF08BB",
+   "TSC_Parcel_Number": "15000015058000",
+   "TSC_True_and_Full_Value": "130680",
+   "TSC_Year": 2026
+  },
+  {
+   "OBJECTID": 3,
+   "TSC_Address": "",
+   "TSC_Owner": "",
+   "TSC_Parcel_Number": "Hihway3y 3",
+   "TSC_True_and_Full_Value": "",
+   "TSC_Year": 0
+  },
+  {
+   "OBJECTID": 4,
+   "TSC_Address": "6505 TEST ST",
+   "TSC_Owner": "TESTOWNER A48F09",
+   "TSC_Parcel_Number": "13000013115000",
+   "TSC_True_and_Full_Value": "55460",
+   "TSC_Year": 2026
+  },
+  {
+   "OBJECTID": 5,
+   "TSC_Address": "5975 TEST ST",
+   "TSC_Owner": "TESTOWNER 93B956",
+   "TSC_Parcel_Number": "15000015061000",
+   "TSC_True_and_Full_Value": "113880",
+   "TSC_Year": 2026
+  },
+  {
+   "OBJECTID": 6,
+   "TSC_Address": "",
+   "TSC_Owner": "",
+   "TSC_Parcel_Number": "Conty oadoad",
+   "TSC_True_and_Full_Value": "",
+   "TSC_Year": 0
+  },
+  {
+   "OBJECTID": 7,
+   "TSC_Address": "5975 TEST ST",
+   "TSC_Owner": "TESTOWNER 93B956",
+   "TSC_Parcel_Number": "15000015060000",
+   "TSC_True_and_Full_Value": "109900",
+   "TSC_Year": 2026
+  },
+  {
+   "OBJECTID": 8,
+   "TSC_Address": "",
+   "TSC_Owner": "",
+   "TSC_Parcel_Number": "Hihway3y 3",
+   "TSC_True_and_Full_Value": "",
+   "TSC_Year": 0
+  },
+  {
+   "OBJECTID": 9,
+   "TSC_Address": "4004 TEST ST",
+   "TSC_Owner": "TESTOWNER 0972DE",
+   "TSC_Parcel_Number": "15000015063000",
+   "TSC_True_and_Full_Value": "157480",
+   "TSC_Year": 2026
+  },
+  {
+   "OBJECTID": 10,
+   "TSC_Address": "1515 TEST ST",
+   "TSC_Owner": "TESTOWNER 7D04BC",
+   "TSC_Parcel_Number": "13000013116100",
+   "TSC_True_and_Full_Value": "20476",
+   "TSC_Year": 2026
+  },
+  {
+   "OBJECTID": 11,
+   "TSC_Address": "1484 TEST ST",
+   "TSC_Owner": "TESTOWNER EDB956",
+   "TSC_Parcel_Number": "13000013116125",
+   "TSC_True_and_Full_Value": "5840",
+   "TSC_Year": 2026
+  },
+  {
+   "OBJECTID": 12,
+   "TSC_Address": "6097 TEST ST",
+   "TSC_Owner": "TESTOWNER 49F14E",
+   "TSC_Parcel_Number": "13000013117000",
+   "TSC_True_and_Full_Value": "89040",
+   "TSC_Year": 2026
+  },
+  {
+   "OBJECTID": 13,
+   "TSC_Address": "",
+   "TSC_Owner": "",
+   "TSC_Parcel_Number": "Hihway3y 3",
+   "TSC_True_and_Full_Value": "",
+   "TSC_Year": 0
+  },
+  {
+   "OBJECTID": 14,
+   "TSC_Address": "6374 TEST ST",
+   "TSC_Owner": "TESTOWNER D85551",
+   "TSC_Parcel_Number": "13000013116075",
+   "TSC_True_and_Full_Value": "69320",
+   "TSC_Year": 2026
+  },
+  {
+   "OBJECTID": 15,
+   "TSC_Address": "",
+   "TSC_Owner": "",
+   "TSC_Parcel_Number": "Scool andand",
+   "TSC_True_and_Full_Value": "",
+   "TSC_Year": 0
+  },
+  {
+   "OBJECTID": 16,
+   "TSC_Address": "942 TEST ST",
+   "TSC_Owner": "TESTOWNER 4C6ECD",
+   "TSC_Parcel_Number": "13000013017000",
+   "TSC_True_and_Full_Value": "65020",
+   "TSC_Year": 2026
+  },
+  {
+   "OBJECTID": 17,
+   "TSC_Address": "",
+   "TSC_Owner": "",
+   "TSC_Parcel_Number": "Hihway3y 3",
+   "TSC_True_and_Full_Value": "",
+   "TSC_Year": 0
+  },
+  {
+   "OBJECTID": 18,
+   "TSC_Address": "",
+   "TSC_Owner": "",
+   "TSC_Parcel_Number": "Hihway3y 3",
+   "TSC_True_and_Full_Value": "",
+   "TSC_Year": 0
+  },
+  {
+   "OBJECTID": 19,
+   "TSC_Address": "",
+   "TSC_Owner": "",
+   "TSC_Parcel_Number": "Hihway3y 3",
+   "TSC_True_and_Full_Value": "",
+   "TSC_Year": 0
+  },
+  {
+   "OBJECTID": 20,
+   "TSC_Address": "",
+   "TSC_Owner": "",
+   "TSC_Parcel_Number": "Hihway3y 3",
+   "TSC_True_and_Full_Value": "",
+   "TSC_Year": 0
+  },
+  {
+   "OBJECTID": 21,
+   "TSC_Address": "6489 TEST ST",
+   "TSC_Owner": "TESTOWNER 430556",
+   "TSC_Parcel_Number": "13000013125002",
+   "TSC_True_and_Full_Value": "16620",
+   "TSC_Year": 2026
+  },
+  {
+   "OBJECTID": 22,
+   "TSC_Address": "8650 TEST ST",
+   "TSC_Owner": "TESTOWNER 435781",
+   "TSC_Parcel_Number": "13000013123000",
+   "TSC_True_and_Full_Value": "77140",
+   "TSC_Year": 2026
+  },
+  {
+   "OBJECTID": 23,
+   "TSC_Address": "",
+   "TSC_Owner": "",
+   "TSC_Parcel_Number": "Hihway3y 3",
+   "TSC_True_and_Full_Value": "",
+   "TSC_Year": 0
+  },
+  {
+   "OBJECTID": 24,
+   "TSC_Address": "",
+   "TSC_Owner": "",
+   "TSC_Parcel_Number": "Hihway3y 3",
+   "TSC_True_and_Full_Value": "",
+   "TSC_Year": 0
+  },
+  {
+   "OBJECTID": 25,
+   "TSC_Address": "942 TEST ST",
+   "TSC_Owner": "TESTOWNER 4C6ECD",
+   "TSC_Parcel_Number": "13000013136000",
+   "TSC_True_and_Full_Value": "83840",
+   "TSC_Year": 2026
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_RoletteND/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -99.7284591,
+    48.765656
+   ]
+  },
+  {
+   "centroid": [
+    -99.7394032,
+    48.7656602
+   ]
+  },
+  {
+   "centroid": [
+    -100.0367821,
+    48.707388
+   ]
+  },
+  {
+   "centroid": [
+    -100.0315501,
+    48.7082924
+   ]
+  },
+  {
+   "centroid": [
+    -99.7503634,
+    48.772903
+   ]
+  },
+  {
+   "centroid": [
+    -100.0373659,
+    48.7137482
+   ]
+  },
+  {
+   "centroid": [
+    -99.7503497,
+    48.7656684
+   ]
+  },
+  {
+   "centroid": [
+    -100.039348,
+    48.7138647
+   ]
+  },
+  {
+   "centroid": [
+    -99.7613243,
+    48.7729071
+   ]
+  },
+  {
+   "centroid": [
+    -100.0468397,
+    48.7124621
+   ]
+  },
+  {
+   "centroid": [
+    -100.0384862,
+    48.7145599
+   ]
+  },
+  {
+   "centroid": [
+    -100.0427745,
+    48.7082816
+   ]
+  },
+  {
+   "centroid": [
+    -100.0374857,
+    48.7089605
+   ]
+  },
+  {
+   "centroid": [
+    -100.0493511,
+    48.7116179
+   ]
+  },
+  {
+   "centroid": [
+    -100.059439,
+    48.6976914
+   ]
+  },
+  {
+   "centroid": [
+    -100.0645135,
+    48.701077
+   ]
+  },
+  {
+   "centroid": [
+    -100.0368678,
+    48.7009778
+   ]
+  },
+  {
+   "centroid": [
+    -100.0374194,
+    48.702798
+   ]
+  },
+  {
+   "centroid": [
+    -100.0374197,
+    48.6992039
+   ]
+  },
+  {
+   "centroid": [
+    -100.0361513,
+    48.6951178
+   ]
+  },
+  {
+   "centroid": [
+    -100.0339689,
+    48.6933971
+   ]
+  },
+  {
+   "centroid": [
+    -100.0427377,
+    48.6937497
+   ]
+  },
+  {
+   "centroid": [
+    -100.0374161,
+    48.6937574
+   ]
+  },
+  {
+   "centroid": [
+    -100.0368166,
+    48.6846571
+   ]
+  },
+  {
+   "centroid": [
+    -100.0441923,
+    48.6874252
+   ]
+  }
+ ],
+ "where": "1=1"
+}

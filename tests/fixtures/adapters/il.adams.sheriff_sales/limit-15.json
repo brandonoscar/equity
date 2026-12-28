@@ -1,0 +1,75 @@
+{
+ "rows": [
+  {
+   "address": "7846 TEST ST",
+   "case_number": "2026FC40",
+   "defendant": "TESTOWNER 587318",
+   "prop_city": "Quincy",
+   "prop_line1": "TESTOWNER E1495C",
+   "prop_state": "IL",
+   "prop_zip": null,
+   "sale_date": "2027-01-25"
+  },
+  {
+   "address": "8378 TEST ST",
+   "case_number": "2026FC49",
+   "defendant": "TESTOWNER B06A67",
+   "prop_city": "Golden",
+   "prop_line1": "TESTOWNER FFB473",
+   "prop_state": "IL",
+   "prop_zip": null,
+   "sale_date": "2027-01-25"
+  },
+  {
+   "address": "8870 TEST ST",
+   "case_number": "2025FC60",
+   "defendant": "TESTOWNER 3D2216",
+   "prop_city": "Quincy",
+   "prop_line1": "TESTOWNER 4CDC59",
+   "prop_state": "IL",
+   "prop_zip": null,
+   "sale_date": "2027-01-25"
+  },
+  {
+   "address": "7822 TEST ST",
+   "case_number": "2026FC30",
+   "defendant": "TESTOWNER 68E3CB",
+   "prop_city": "Quincy",
+   "prop_line1": "TESTOWNER 2B2B96",
+   "prop_state": "IL",
+   "prop_zip": null,
+   "sale_date": "2027-01-25"
+  },
+  {
+   "address": "5906 TEST ST",
+   "case_number": "2025FC26",
+   "defendant": "TESTOWNER 69A0DA",
+   "prop_city": "Quincy",
+   "prop_line1": "TESTOWNER 21F6ED",
+   "prop_state": "IL",
+   "prop_zip": null,
+   "sale_date": "2027-02-22"
+  },
+  {
+   "address": "9082 TEST ST",
+   "case_number": "2026FC52",
+   "defendant": "TESTOWNER 03265A",
+   "prop_city": "Quincy",
+   "prop_line1": "TESTOWNER 98F374",
+   "prop_state": "IL",
+   "prop_zip": null,
+   "sale_date": "2027-04-19"
+  },
+  {
+   "address": "2951 TEST ST",
+   "case_number": "2026FC59",
+   "defendant": "TESTOWNER 8BEAB5",
+   "prop_city": "Quincy",
+   "prop_line1": "TESTOWNER 0A06A8",
+   "prop_state": "IL",
+   "prop_zip": null,
+   "sale_date": "2027-05-24"
+  }
+ ],
+ "url": "https://www.adamscountyil.gov/government/departments/sheriff-jail/sheriff-sales/sheriff-sales-listings/"
+}

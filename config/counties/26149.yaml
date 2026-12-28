@@ -1,0 +1,31 @@
+source_id: mi.st_joseph.parcels
+state: MI
+# St. Joseph County (MI) parcel data (ArcGIS Online item 'StJoeCoParcelsAGOWM', snippet 'St.
+# Joseph County Parcel Data', owner JADavis4, the county GIS org that publishes the Access GIS
+# viewer, precincts, zoning and county roads; layer StJosephCoParcels061520WM, 28,346 rows on
+# 2026-12-18, data last edited 2026-06-01, latest sale date in it 2025-12-31; Tax_ID on 28,345,
+# owner on 28,239, property street on 22,869): owner, owner mailing address, property street
+# line, class, last sale date. No value fields.
+layer_url: https://services5.arcgis.com/jvZ2ldpSLd1kK0tx/arcgis/rest/services/StJoeCoParcelsAGOWM/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "149"}
+fields:
+  parcel_id: Tax_ID      # '001 001 001 00' (PIN / PARCELNUM are the same digits run together)
+  owner1: ONERNAME1
+  mail_line1: OTADDRESS
+  mail_city: OWNERCITY
+  mail_state: ONERSTATE
+  mail_zip: ORZIPCODE
+  situs_line1: PCOMBINED
+  situs_state: {const: MI}
+  land_use_code: PRTYCLASS
+value_basis: "The layer has no value or tax-year fields; no assessment facts are emitted. SSALEDATE (last sale date, no document number) and the legal description are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=1b0c22312637480f9d23de9e624d2692
+  summary: "St. Joseph County (MI) GIS ArcGIS Online org (items by JADavis4: Access GIS, PrecinctsAGOWM, ZoningAGOWM, CountyRoadsAGOWM, county aerials) item 'StJoeCoParcelsAGOWM', description 'St. Joseph County Parcel Data', public hosted feature service, no login, token or fee. No licenseInfo or accessInformation (read 2026-12-18); no use restriction found. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

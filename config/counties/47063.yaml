@@ -1,0 +1,39 @@
+source_id: tn.hamblen.parcels
+state: TN
+# Morristown-Hamblen GIS (MHGIS) public ArcGIS Server FeatureServer ParcelPublishing/Parcels,
+# layer 0 'Hamblen County Parcels' (30,983 rows on 2026-12-22, GISLINK on every row, OWNER
+# filled on 30,958, MAILADDR on 30,950, APPRAISAL above 0 on 30,953): county parcels joined to
+# the state CAMA roll: owner and co-owner, owner mailing address, property address, appraised
+# values, year built. Adds the owner mailing address that the Comptroller's statewide layers
+# (tn.owners.parcels, tn.statewide.parcels) lack; GISLINK is the same parcel key as both.
+# OWNER2 is filled on 6,687 rows, 7 of them a care-of line, so it is mapped as owner2.
+layer_url: https://services.mh-gis.com/server/rest/services/ParcelPublishing/Parcels/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "063"}
+fields:
+  parcel_id: GISLINK     # '032003    00100', the Comptroller's GISLINK form
+  owner1: OWNER
+  owner2: OWNER2
+  mail_line1: MAILADDR
+  mail_city: MAILCITY
+  mail_state: STATE
+  mail_zip: ZIP
+  situs_line1: ADDRESS   # street name first, house number last, as published
+  situs_state: {const: TN}
+  land_use_desc: LANDUSE # '74 - RECREATIONAL FACILITIES'
+  land_value: LANDVAL
+  bldg_value: IMPVAL
+  total_value: APPRAISAL
+  tax_year: {as_retrieved: true}   # no tax-year field: values as observed on retrieval
+  year_built: YRBLT      # 0 on parcels without a building (read as no year)
+extra_pii: [OWNJAN1, OWNJAN1_2]
+value_basis: "LANDVAL / IMPVAL / APPRAISAL = state CAMA appraised (market) land value, improvement value and total appraisal (APPRAISAL = LANDVAL + IMPVAL + OBYVAL, outbuilding/yard value, which is not mapped). The layer has no assessed-value or tax-year field, so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date. OWNJAN1 / OWNJAN1_2 (owner of record on January 1) are not mapped. V_DEEDBKPG, V_SALEDATE and V_PRICE are blank on most sampled rows and are not mapped. No exemption field, so homestead is not mapped."
+terms:
+  url: https://services.mh-gis.com/server/rest/services/ParcelPublishing/Parcels/FeatureServer
+  summary: "Morristown-Hamblen GIS (the City of Morristown and Hamblen County's joint GIS) public ArcGIS Server, no login, token or fee; service copyrightText 'Hamblen County, MHGIS'; service and layer descriptions empty, no licence, use-constraint, redistribution or disclaimer text (read 2026-12-22). The MHGIS ArcGIS Online organization's parcel-related items carry no licence text; www.mh-gis.com did not answer on 2026-12-22. services.mh-gis.com/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

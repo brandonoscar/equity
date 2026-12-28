@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "PIN": "1420004600",
+   "class": "0040",
+   "mailto_address1": "1388 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "WALNUT HILL IL 62893",
+   "owner1_name": "TESTOWNER 0415DD",
+   "site_address": "6495 TEST ST"
+  },
+  {
+   "OBJECTID": 2,
+   "PIN": "1731300007",
+   "class": "0021",
+   "mailto_address1": "2379 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "TEXICO IL 62889",
+   "owner1_name": "TESTOWNER 955DE1",
+   "site_address": "8527 TEST ST"
+  },
+  {
+   "OBJECTID": 3,
+   "PIN": "1731400012",
+   "class": "0040",
+   "mailto_address1": "5272 TEST ST",
+   "mailto_address2": "4464 TEST ST",
+   "mailto_csz": "BLUFORD IL 62814",
+   "owner1_name": "TESTOWNER 063CE9",
+   "site_address": "5554 TEST ST"
+  },
+  {
+   "OBJECTID": 4,
+   "PIN": "1432000017",
+   "class": "0040",
+   "mailto_address1": "5971 TEST ST",
+   "mailto_address2": "3833 TEST ST",
+   "mailto_csz": "SANDOVAL IL 62882",
+   "owner1_name": "TESTOWNER 282348",
+   "site_address": "2471 TEST ST"
+  },
+  {
+   "OBJECTID": 5,
+   "PIN": "1436000017",
+   "class": "0021",
+   "mailto_address1": "7399 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "WALNUT HILL IL 62893",
+   "owner1_name": "TESTOWNER C5A578",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 6,
+   "PIN": "1632300002",
+   "class": "0021",
+   "mailto_address1": "2796 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "SALEM IL 62881",
+   "owner1_name": "TESTOWNER 094F0B",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 7,
+   "PIN": "1435000012",
+   "class": "0011",
+   "mailto_address1": "7623 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "CENTRALIA IL 62801",
+   "owner1_name": "TESTOWNER E54791",
+   "site_address": "8267 TEST ST"
+  },
+  {
+   "OBJECTID": 8,
+   "PIN": "1536300003",
+   "class": "0021",
+   "mailto_address1": "5528 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "KELL IL 62853",
+   "owner1_name": "TESTOWNER DBC0EE LLC",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 9,
+   "PIN": "1534300003",
+   "class": "0040",
+   "mailto_address1": "4939 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "WALNUT HILL IL 62893",
+   "owner1_name": "TESTOWNER 129797",
+   "site_address": "1866 TEST ST"
+  },
+  {
+   "OBJECTID": 10,
+   "PIN": "1631300004",
+   "class": "0029",
+   "mailto_address1": "4330 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "KELL IL 62853",
+   "owner1_name": "TESTOWNER 65BE78",
+   "site_address": "6358 TEST ST"
+  },
+  {
+   "OBJECTID": 11,
+   "PIN": "1631300004",
+   "class": "0029",
+   "mailto_address1": "4330 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "KELL IL 62853",
+   "owner1_name": "TESTOWNER 65BE78",
+   "site_address": "6358 TEST ST"
+  },
+  {
+   "OBJECTID": 12,
+   "PIN": "1631300004",
+   "class": "0029",
+   "mailto_address1": "4330 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "KELL IL 62853",
+   "owner1_name": "TESTOWNER 65BE78",
+   "site_address": "6358 TEST ST"
+  },
+  {
+   "OBJECTID": 13,
+   "PIN": "1400078920",
+   "class": "0040",
+   "mailto_address1": "7623 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "CENTRALIA IL 62801",
+   "owner1_name": "TESTOWNER 5807AE",
+   "site_address": "6843 TEST ST"
+  },
+  {
+   "OBJECTID": 14,
+   "PIN": "1400078945",
+   "class": "0040",
+   "mailto_address1": "2408 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "CENTRALIA IL 62801",
+   "owner1_name": "TESTOWNER 1C4CB1",
+   "site_address": "5992 TEST ST"
+  },
+  {
+   "OBJECTID": 15,
+   "PIN": "1436000043",
+   "class": "0030",
+   "mailto_address1": "5066 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "WALNUT HILL IL 62893",
+   "owner1_name": "TESTOWNER 976276",
+   "site_address": "4803 TEST ST"
+  },
+  {
+   "OBJECTID": 16,
+   "PIN": "1436000033",
+   "class": "0011",
+   "mailto_address1": "1516 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "WALNUT HILL IL 62893",
+   "owner1_name": "TESTOWNER 540C2C",
+   "site_address": "4803 TEST ST"
+  },
+  {
+   "OBJECTID": 17,
+   "PIN": "1436000016",
+   "class": "0011",
+   "mailto_address1": "6545 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "WALNUT HILL IL 62893",
+   "owner1_name": "TESTOWNER EE7811",
+   "site_address": "7916 TEST ST"
+  },
+  {
+   "OBJECTID": 18,
+   "PIN": "1436000016",
+   "class": "0011",
+   "mailto_address1": "6545 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "WALNUT HILL IL 62893",
+   "owner1_name": "TESTOWNER EE7811",
+   "site_address": "7916 TEST ST"
+  },
+  {
+   "OBJECTID": 19,
+   "PIN": "1436000016",
+   "class": "0011",
+   "mailto_address1": "6545 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "WALNUT HILL IL 62893",
+   "owner1_name": "TESTOWNER EE7811",
+   "site_address": "7916 TEST ST"
+  },
+  {
+   "OBJECTID": 20,
+   "PIN": "1436000016",
+   "class": "0011",
+   "mailto_address1": "6545 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "WALNUT HILL IL 62893",
+   "owner1_name": "TESTOWNER EE7811",
+   "site_address": "7916 TEST ST"
+  },
+  {
+   "OBJECTID": 21,
+   "PIN": "1736300010",
+   "class": "0021",
+   "mailto_address1": "604 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "KEENES IL 62851",
+   "owner1_name": "TESTOWNER 817A5A",
+   "site_address": "8071 TEST ST"
+  },
+  {
+   "OBJECTID": 22,
+   "PIN": "1734300006",
+   "class": "0040",
+   "mailto_address1": "3269 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "TEXICO IL 62889",
+   "owner1_name": "TESTOWNER 1A9788",
+   "site_address": "6761 TEST ST"
+  },
+  {
+   "OBJECTID": 23,
+   "PIN": "1731300006",
+   "class": "0090",
+   "mailto_address1": "3330 TEST ST",
+   "mailto_address2": "4112 TEST ST",
+   "mailto_csz": "IUKA IL 62849",
+   "owner1_name": "TESTOWNER 4C6FDC",
+   "site_address": "8527 TEST ST"
+  },
+  {
+   "OBJECTID": 25,
+   "PIN": "1533300011",
+   "class": "0040",
+   "mailto_address1": "6414 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "DIX IL 62830",
+   "owner1_name": "TESTOWNER 77551C",
+   "site_address": "4617 TEST ST"
+  },
+  {
+   "OBJECTID": 26,
+   "PIN": "1436000053",
+   "class": "0040",
+   "mailto_address1": "3081 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "WALNUT HILL IL 62893",
+   "owner1_name": "TESTOWNER 2E6E56",
+   "site_address": "7914 TEST ST"
+  }
+ ],
+ "layer": "https://services8.arcgis.com/bcQYzj0jmLWRU0zq/arcgis/rest/services/REACH_Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -89.0455021,
+    38.4786916
+   ]
+  },
+  {
+   "centroid": [
+    -88.8085204,
+    38.4787177
+   ]
+  },
+  {
+   "centroid": [
+    -88.793017,
+    38.4797127
+   ]
+  },
+  {
+   "centroid": [
+    -89.1198579,
+    38.4782671
+   ]
+  },
+  {
+   "centroid": [
+    -89.0354268,
+    38.4774149
+   ]
+  },
+  {
+   "centroid": [
+    -88.9011995,
+    38.478541
+   ]
+  },
+  {
+   "centroid": [
+    -89.0587428,
+    38.4782485
+   ]
+  },
+  {
+   "centroid": [
+    -88.9342836,
+    38.4785042
+   ]
+  },
+  {
+   "centroid": [
+    -88.9771295,
+    38.4797262
+   ]
+  },
+  {
+   "centroid": [
+    -88.92006,
+    38.4796593
+   ]
+  },
+  {
+   "centroid": [
+    -88.92006,
+    38.4796593
+   ]
+  },
+  {
+   "centroid": [
+    -88.92006,
+    38.4796593
+   ]
+  },
+  {
+   "centroid": [
+    -89.0613359,
+    38.47954
+   ]
+  },
+  {
+   "centroid": [
+    -89.0620014,
+    38.4795443
+   ]
+  },
+  {
+   "centroid": [
+    -89.046766,
+    38.4743814
+   ]
+  },
+  {
+   "centroid": [
+    -89.0480299,
+    38.4746972
+   ]
+  },
+  {
+   "centroid": [
+    -89.0354792,
+    38.4747013
+   ]
+  },
+  {
+   "centroid": [
+    -89.0354792,
+    38.4747013
+   ]
+  },
+  {
+   "centroid": [
+    -89.0354792,
+    38.4747013
+   ]
+  },
+  {
+   "centroid": [
+    -89.0354792,
+    38.4747013
+   ]
+  },
+  {
+   "centroid": [
+    -88.717083,
+    38.4760672
+   ]
+  },
+  {
+   "centroid": [
+    -88.7460972,
+    38.4764193
+   ]
+  },
+  {
+   "centroid": [
+    -88.8022255,
+    38.4764627
+   ]
+  },
+  {
+   "centroid": [
+    -88.9936294,
+    38.4759035
+   ]
+  },
+  {
+   "centroid": [
+    -89.0411952,
+    38.4756103
+   ]
+  }
+ ],
+ "where": "(PIN IS NOT NULL AND PIN <> '') AND (OBJECTID>=1 AND OBJECTID<50001)"
+}

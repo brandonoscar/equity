@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "CITY": "GORHAM",
+   "CamaFullNumber": "25-1-45",
+   "CoOwner_Full_Name": null,
+   "MAILING_ADDRESS": "8920 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 1,
+   "OWNER_NAME": "TESTOWNER 86C4C4",
+   "PropertyAddress": "8404 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04038"
+  },
+  {
+   "CITY": "GORHAM",
+   "CamaFullNumber": "25-1-58",
+   "CoOwner_Full_Name": "TESTOWNER 5A6BAC",
+   "MAILING_ADDRESS": "4065 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 2,
+   "OWNER_NAME": "TESTOWNER FBCE2C",
+   "PropertyAddress": "4306 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04038"
+  },
+  {
+   "CITY": "GORHAM",
+   "CamaFullNumber": "25-1-46",
+   "CoOwner_Full_Name": "TESTOWNER D8DEF3",
+   "MAILING_ADDRESS": "445 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 3,
+   "OWNER_NAME": "TESTOWNER 928F1C",
+   "PropertyAddress": "626 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04038"
+  },
+  {
+   "CITY": "GORHAM",
+   "CamaFullNumber": "25-1-47",
+   "CoOwner_Full_Name": "TESTOWNER 10ECBF",
+   "MAILING_ADDRESS": "7727 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 4,
+   "OWNER_NAME": "TESTOWNER ECFFEE",
+   "PropertyAddress": "2726 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04038"
+  },
+  {
+   "CITY": "GORHAM",
+   "CamaFullNumber": "25-1-57",
+   "CoOwner_Full_Name": "TESTOWNER 6C1576",
+   "MAILING_ADDRESS": "2312 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 5,
+   "OWNER_NAME": "TESTOWNER 6AB0EA",
+   "PropertyAddress": "8898 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04038"
+  },
+  {
+   "CITY": "GORHAM",
+   "CamaFullNumber": "25-1-48",
+   "CoOwner_Full_Name": "TESTOWNER 74E498",
+   "MAILING_ADDRESS": "8599 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 6,
+   "OWNER_NAME": "TESTOWNER E1019C",
+   "PropertyAddress": "1999 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04038"
+  },
+  {
+   "CITY": "GORHAM",
+   "CamaFullNumber": "25-1-49",
+   "CoOwner_Full_Name": "TESTOWNER 93A739",
+   "MAILING_ADDRESS": "8536 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 7,
+   "OWNER_NAME": "TESTOWNER E6D947",
+   "PropertyAddress": "7863 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04038"
+  },
+  {
+   "CITY": "GORHAM",
+   "CamaFullNumber": "25-1-56",
+   "CoOwner_Full_Name": "TESTOWNER 02C329",
+   "MAILING_ADDRESS": "1089 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 8,
+   "OWNER_NAME": "TESTOWNER 28CBD8",
+   "PropertyAddress": "5738 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04038"
+  },
+  {
+   "CITY": "GORHAM",
+   "CamaFullNumber": "25-1-50",
+   "CoOwner_Full_Name": "TESTOWNER 5B31CB",
+   "MAILING_ADDRESS": "2534 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 9,
+   "OWNER_NAME": "TESTOWNER 4BCC24",
+   "PropertyAddress": "6456 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04038"
+  },
+  {
+   "CITY": "GORHAM",
+   "CamaFullNumber": "25-1-55",
+   "CoOwner_Full_Name": "TESTOWNER E51ADB",
+   "MAILING_ADDRESS": "7693 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 10,
+   "OWNER_NAME": "TESTOWNER 561622",
+   "PropertyAddress": "233 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04038"
+  },
+  {
+   "CITY": "GORHAM",
+   "CamaFullNumber": "25-1-51",
+   "CoOwner_Full_Name": null,
+   "MAILING_ADDRESS": "4176 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 11,
+   "OWNER_NAME": "TESTOWNER C9B8D1",
+   "PropertyAddress": "3425 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04038"
+  },
+  {
+   "CITY": "GORHAM",
+   "CamaFullNumber": "25-1-54",
+   "CoOwner_Full_Name": null,
+   "MAILING_ADDRESS": "5202 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 12,
+   "OWNER_NAME": "TESTOWNER F543F7",
+   "PropertyAddress": "7178 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04038"
+  },
+  {
+   "CITY": "GORHAM",
+   "CamaFullNumber": "25-1-52",
+   "CoOwner_Full_Name": null,
+   "MAILING_ADDRESS": "3831 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 13,
+   "OWNER_NAME": "TESTOWNER 2C6609",
+   "PropertyAddress": "3724 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04038"
+  },
+  {
+   "CITY": "GORHAM",
+   "CamaFullNumber": "25-1-53",
+   "CoOwner_Full_Name": "TESTOWNER 294436",
+   "MAILING_ADDRESS": "985 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 14,
+   "OWNER_NAME": "TESTOWNER BAFD59",
+   "PropertyAddress": "7236 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04038"
+  },
+  {
+   "CITY": "GORHAM",
+   "CamaFullNumber": "25-1-59",
+   "CoOwner_Full_Name": "TESTOWNER CD6786",
+   "MAILING_ADDRESS": "4090 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 15,
+   "OWNER_NAME": "TESTOWNER D90AC1",
+   "PropertyAddress": "8080 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04038"
+  },
+  {
+   "CITY": "GORHAM",
+   "CamaFullNumber": "104-11-1",
+   "CoOwner_Full_Name": "TESTOWNER E0D087",
+   "MAILING_ADDRESS": "8243 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 16,
+   "OWNER_NAME": "TESTOWNER DC0DC7",
+   "PropertyAddress": "3280 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04038"
+  },
+  {
+   "CITY": "GORHAM",
+   "CamaFullNumber": "25-4-2",
+   "CoOwner_Full_Name": null,
+   "MAILING_ADDRESS": "7799 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 17,
+   "OWNER_NAME": "TESTOWNER 46BAFD",
+   "PropertyAddress": "2262 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04038"
+  },
+  {
+   "CITY": "GORHAM",
+   "CamaFullNumber": "104-13",
+   "CoOwner_Full_Name": "TESTOWNER 7D518D",
+   "MAILING_ADDRESS": "3609 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 18,
+   "OWNER_NAME": "TESTOWNER 44781E LLC",
+   "PropertyAddress": "6167 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04038"
+  },
+  {
+   "CITY": "GORHAM",
+   "CamaFullNumber": "25-4-3",
+   "CoOwner_Full_Name": "TESTOWNER A814F8",
+   "MAILING_ADDRESS": "728 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 19,
+   "OWNER_NAME": "TESTOWNER 7578A6",
+   "PropertyAddress": "5372 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04038"
+  },
+  {
+   "CITY": "GORHAM",
+   "CamaFullNumber": "25-4-4",
+   "CoOwner_Full_Name": null,
+   "MAILING_ADDRESS": "7621 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 20,
+   "OWNER_NAME": "TESTOWNER 88CEF4",
+   "PropertyAddress": "8009 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04038"
+  },
+  {
+   "CITY": "GORHAM",
+   "CamaFullNumber": "104-14",
+   "CoOwner_Full_Name": null,
+   "MAILING_ADDRESS": "1131 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 21,
+   "OWNER_NAME": "TESTOWNER FC6F6F",
+   "PropertyAddress": "936 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04038"
+  },
+  {
+   "CITY": "GORHAM",
+   "CamaFullNumber": "25-4-5",
+   "CoOwner_Full_Name": "TESTOWNER AED900",
+   "MAILING_ADDRESS": "8270 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 22,
+   "OWNER_NAME": "TESTOWNER 541CCF",
+   "PropertyAddress": "5442 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04038"
+  },
+  {
+   "CITY": "GORHAM",
+   "CamaFullNumber": "25-4-6",
+   "CoOwner_Full_Name": "TESTOWNER C6DF69",
+   "MAILING_ADDRESS": "5801 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 23,
+   "OWNER_NAME": "TESTOWNER 418617",
+   "PropertyAddress": "2617 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04038"
+  },
+  {
+   "CITY": "GORHAM",
+   "CamaFullNumber": "25-4-31",
+   "CoOwner_Full_Name": null,
+   "MAILING_ADDRESS": "5373 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 24,
+   "OWNER_NAME": "TESTOWNER ACFA94",
+   "PropertyAddress": "3704 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04038"
+  },
+  {
+   "CITY": "GORHAM",
+   "CamaFullNumber": "104-16-1",
+   "CoOwner_Full_Name": "TESTOWNER 08633E",
+   "MAILING_ADDRESS": "8106 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 25,
+   "OWNER_NAME": "TESTOWNER 1686EE",
+   "PropertyAddress": "5010 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04038"
+  }
+ ],
+ "layer": "https://services2.arcgis.com/WhX8lGSdDIPBmcvx/arcgis/rest/services/AxisGISDataSync/FeatureServer/1",
+ "shapes": [
+  {
+   "centroid": [
+    -70.4448044,
+    43.6708992
+   ]
+  },
+  {
+   "centroid": [
+    -70.4451447,
+    43.6704887
+   ]
+  },
+  {
+   "centroid": [
+    -70.4452089,
+    43.6709668
+   ]
+  },
+  {
+   "centroid": [
+    -70.4456003,
+    43.671007
+   ]
+  },
+  {
+   "centroid": [
+    -70.4457225,
+    43.6704921
+   ]
+  },
+  {
+   "centroid": [
+    -70.4460095,
+    43.6709384
+   ]
+  },
+  {
+   "centroid": [
+    -70.4464363,
+    43.6708298
+   ]
+  },
+  {
+   "centroid": [
+    -70.4462118,
+    43.6704002
+   ]
+  },
+  {
+   "centroid": [
+    -70.4468624,
+    43.6707039
+   ]
+  },
+  {
+   "centroid": [
+    -70.4466378,
+    43.6702733
+   ]
+  },
+  {
+   "centroid": [
+    -70.4472847,
+    43.6705791
+   ]
+  },
+  {
+   "centroid": [
+    -70.4470549,
+    43.670146
+   ]
+  },
+  {
+   "centroid": [
+    -70.4477007,
+    43.6704308
+   ]
+  },
+  {
+   "centroid": [
+    -70.4474745,
+    43.6700275
+   ]
+  },
+  {
+   "centroid": [
+    -70.4446132,
+    43.6704703
+   ]
+  },
+  {
+   "centroid": [
+    -70.4391409,
+    43.6697844
+   ]
+  },
+  {
+   "centroid": [
+    -70.4397836,
+    43.66974
+   ]
+  },
+  {
+   "centroid": [
+    -70.4388327,
+    43.6706035
+   ]
+  },
+  {
+   "centroid": [
+    -70.4399279,
+    43.6699892
+   ]
+  },
+  {
+   "centroid": [
+    -70.4400602,
+    43.6702362
+   ]
+  },
+  {
+   "centroid": [
+    -70.4393855,
+    43.6712802
+   ]
+  },
+  {
+   "centroid": [
+    -70.4401652,
+    43.6704871
+   ]
+  },
+  {
+   "centroid": [
+    -70.4402918,
+    43.6707323
+   ]
+  },
+  {
+   "centroid": [
+    -70.4404961,
+    43.6711051
+   ]
+  },
+  {
+   "centroid": [
+    -70.4400032,
+    43.6719879
+   ]
+  }
+ ],
+ "where": "(CamaFullNumber IS NOT NULL AND OWNER_NAME > ' ') AND (1=1)"
+}

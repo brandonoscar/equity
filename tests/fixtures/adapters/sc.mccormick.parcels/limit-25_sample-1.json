@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "PIN": "232-00-00-004.",
+   "taxAddre1": "TESTOWNER BC6814",
+   "taxAddre2": "GREENWOOD, SC",
+   "taxDeedBoo": "254",
+   "taxDeedPag": "34",
+   "taxName": "TESTOWNER 84F87F LTD",
+   "taxYearBui": "0",
+   "taxZipCode": "29648"
+  },
+  {
+   "FID": 2,
+   "PIN": "014-00-00-001.",
+   "taxAddre1": "TESTOWNER BAD4E9",
+   "taxAddre2": "CHARLOTTE, NC",
+   "taxDeedBoo": "288",
+   "taxDeedPag": "2",
+   "taxName": "TESTOWNER 4F93CE LLC",
+   "taxYearBui": "0",
+   "taxZipCode": "28273"
+  },
+  {
+   "FID": 3,
+   "PIN": "027-00-00-008.",
+   "taxAddre1": " ",
+   "taxAddre2": " ",
+   "taxDeedBoo": " ",
+   "taxDeedPag": " ",
+   "taxName": "TESTOWNER 995AAA",
+   "taxYearBui": "0",
+   "taxZipCode": "00000"
+  },
+  {
+   "FID": 4,
+   "PIN": "027-00-00-008.",
+   "taxAddre1": " ",
+   "taxAddre2": " ",
+   "taxDeedBoo": " ",
+   "taxDeedPag": " ",
+   "taxName": "TESTOWNER 995AAA",
+   "taxYearBui": "0",
+   "taxZipCode": "00000"
+  },
+  {
+   "FID": 5,
+   "PIN": "027-00-00-008.",
+   "taxAddre1": " ",
+   "taxAddre2": " ",
+   "taxDeedBoo": " ",
+   "taxDeedPag": " ",
+   "taxName": "TESTOWNER 995AAA",
+   "taxYearBui": "0",
+   "taxZipCode": "00000"
+  },
+  {
+   "FID": 6,
+   "PIN": "027-00-00-008.",
+   "taxAddre1": " ",
+   "taxAddre2": " ",
+   "taxDeedBoo": " ",
+   "taxDeedPag": " ",
+   "taxName": "TESTOWNER 995AAA",
+   "taxYearBui": "0",
+   "taxZipCode": "00000"
+  },
+  {
+   "FID": 7,
+   "PIN": "027-00-00-008.",
+   "taxAddre1": " ",
+   "taxAddre2": " ",
+   "taxDeedBoo": " ",
+   "taxDeedPag": " ",
+   "taxName": "TESTOWNER 995AAA",
+   "taxYearBui": "0",
+   "taxZipCode": "00000"
+  },
+  {
+   "FID": 8,
+   "PIN": "027-00-00-008.",
+   "taxAddre1": " ",
+   "taxAddre2": " ",
+   "taxDeedBoo": " ",
+   "taxDeedPag": " ",
+   "taxName": "TESTOWNER 995AAA",
+   "taxYearBui": "0",
+   "taxZipCode": "00000"
+  },
+  {
+   "FID": 9,
+   "PIN": "027-00-00-008.",
+   "taxAddre1": " ",
+   "taxAddre2": " ",
+   "taxDeedBoo": " ",
+   "taxDeedPag": " ",
+   "taxName": "TESTOWNER 995AAA",
+   "taxYearBui": "0",
+   "taxZipCode": "00000"
+  },
+  {
+   "FID": 10,
+   "PIN": "027-00-00-008.",
+   "taxAddre1": " ",
+   "taxAddre2": " ",
+   "taxDeedBoo": " ",
+   "taxDeedPag": " ",
+   "taxName": "TESTOWNER 995AAA",
+   "taxYearBui": "0",
+   "taxZipCode": "00000"
+  },
+  {
+   "FID": 11,
+   "PIN": "027-00-00-008.",
+   "taxAddre1": " ",
+   "taxAddre2": " ",
+   "taxDeedBoo": " ",
+   "taxDeedPag": " ",
+   "taxName": "TESTOWNER 995AAA",
+   "taxYearBui": "0",
+   "taxZipCode": "00000"
+  },
+  {
+   "FID": 12,
+   "PIN": "011-00-00-002.",
+   "taxAddre1": "TESTOWNER ECAFD8",
+   "taxAddre2": "GREENWOOD, SC",
+   "taxDeedBoo": "332",
+   "taxDeedPag": "67",
+   "taxName": "TESTOWNER AC19BA LLC",
+   "taxYearBui": "0",
+   "taxZipCode": "29649"
+  },
+  {
+   "FID": 13,
+   "PIN": "011-00-00-002.",
+   "taxAddre1": "TESTOWNER ECAFD8",
+   "taxAddre2": "GREENWOOD, SC",
+   "taxDeedBoo": "332",
+   "taxDeedPag": "67",
+   "taxName": "TESTOWNER AC19BA LLC",
+   "taxYearBui": "0",
+   "taxZipCode": "29649"
+  },
+  {
+   "FID": 14,
+   "PIN": "011-00-00-002.",
+   "taxAddre1": "TESTOWNER ECAFD8",
+   "taxAddre2": "GREENWOOD, SC",
+   "taxDeedBoo": "332",
+   "taxDeedPag": "67",
+   "taxName": "TESTOWNER AC19BA LLC",
+   "taxYearBui": "0",
+   "taxZipCode": "29649"
+  },
+  {
+   "FID": 15,
+   "PIN": "011-00-00-002.",
+   "taxAddre1": "TESTOWNER ECAFD8",
+   "taxAddre2": "GREENWOOD, SC",
+   "taxDeedBoo": "332",
+   "taxDeedPag": "67",
+   "taxName": "TESTOWNER AC19BA LLC",
+   "taxYearBui": "0",
+   "taxZipCode": "29649"
+  },
+  {
+   "FID": 16,
+   "PIN": "112-00-00-005.",
+   "taxAddre1": "TESTOWNER 2C4CBE",
+   "taxAddre2": "JOHNSTON, SC",
+   "taxDeedBoo": "91",
+   "taxDeedPag": "185",
+   "taxName": "TESTOWNER C56015 INC",
+   "taxYearBui": "0",
+   "taxZipCode": "29832"
+  },
+  {
+   "FID": 17,
+   "PIN": "112-00-00-005.",
+   "taxAddre1": "TESTOWNER 2C4CBE",
+   "taxAddre2": "JOHNSTON, SC",
+   "taxDeedBoo": "91",
+   "taxDeedPag": "185",
+   "taxName": "TESTOWNER C56015 INC",
+   "taxYearBui": "0",
+   "taxZipCode": "29832"
+  },
+  {
+   "FID": 18,
+   "PIN": "112-00-00-005.",
+   "taxAddre1": "TESTOWNER 2C4CBE",
+   "taxAddre2": "JOHNSTON, SC",
+   "taxDeedBoo": "91",
+   "taxDeedPag": "185",
+   "taxName": "TESTOWNER C56015 INC",
+   "taxYearBui": "0",
+   "taxZipCode": "29832"
+  },
+  {
+   "FID": 19,
+   "PIN": "112-00-00-005.",
+   "taxAddre1": "TESTOWNER 2C4CBE",
+   "taxAddre2": "JOHNSTON, SC",
+   "taxDeedBoo": "91",
+   "taxDeedPag": "185",
+   "taxName": "TESTOWNER C56015 INC",
+   "taxYearBui": "0",
+   "taxZipCode": "29832"
+  },
+  {
+   "FID": 20,
+   "PIN": "150-00-00-012.",
+   "taxAddre1": "TESTOWNER BC6814",
+   "taxAddre2": "GREENWOOD SC",
+   "taxDeedBoo": "254",
+   "taxDeedPag": "34",
+   "taxName": "TESTOWNER EA3F72",
+   "taxYearBui": "0",
+   "taxZipCode": "29648"
+  },
+  {
+   "FID": 21,
+   "PIN": "150-00-00-012.",
+   "taxAddre1": "TESTOWNER BC6814",
+   "taxAddre2": "GREENWOOD SC",
+   "taxDeedBoo": "254",
+   "taxDeedPag": "34",
+   "taxName": "TESTOWNER EA3F72",
+   "taxYearBui": "0",
+   "taxZipCode": "29648"
+  },
+  {
+   "FID": 22,
+   "PIN": "150-00-00-012.",
+   "taxAddre1": "TESTOWNER BC6814",
+   "taxAddre2": "GREENWOOD SC",
+   "taxDeedBoo": "254",
+   "taxDeedPag": "34",
+   "taxName": "TESTOWNER EA3F72",
+   "taxYearBui": "0",
+   "taxZipCode": "29648"
+  },
+  {
+   "FID": 23,
+   "PIN": "150-00-00-012.",
+   "taxAddre1": "TESTOWNER BC6814",
+   "taxAddre2": "GREENWOOD SC",
+   "taxDeedBoo": "254",
+   "taxDeedPag": "34",
+   "taxName": "TESTOWNER EA3F72",
+   "taxYearBui": "0",
+   "taxZipCode": "29648"
+  },
+  {
+   "FID": 24,
+   "PIN": "150-00-00-012.",
+   "taxAddre1": "TESTOWNER BC6814",
+   "taxAddre2": "GREENWOOD SC",
+   "taxDeedBoo": "254",
+   "taxDeedPag": "34",
+   "taxName": "TESTOWNER EA3F72",
+   "taxYearBui": "0",
+   "taxZipCode": "29648"
+  },
+  {
+   "FID": 25,
+   "PIN": "150-00-00-012.",
+   "taxAddre1": "TESTOWNER BC6814",
+   "taxAddre2": "GREENWOOD SC",
+   "taxDeedBoo": "254",
+   "taxDeedPag": "34",
+   "taxName": "TESTOWNER EA3F72",
+   "taxYearBui": "0",
+   "taxZipCode": "29648"
+  }
+ ],
+ "layer": "https://services9.arcgis.com/RvqSyw3diI7dTKo5/arcgis/rest/services/Greenwood_McCormick_Web_Map_WFL1/FeatureServer/8",
+ "shapes": [
+  {
+   "centroid": [
+    -82.1448818,
+    33.9573575
+   ]
+  },
+  {
+   "centroid": [
+    -82.5320522,
+    34.0625527
+   ]
+  },
+  {
+   "centroid": [
+    -82.5294862,
+    33.9634758
+   ]
+  },
+  {
+   "centroid": [
+    -82.5386317,
+    33.9558385
+   ]
+  },
+  {
+   "centroid": [
+    -82.5373111,
+    33.9559796
+   ]
+  },
+  {
+   "centroid": [
+    -82.5371921,
+    33.9578664
+   ]
+  },
+  {
+   "centroid": [
+    -82.5397915,
+    33.959283
+   ]
+  },
+  {
+   "centroid": [
+    -82.5397901,
+    33.955504
+   ]
+  },
+  {
+   "centroid": [
+    -82.5573598,
+    33.9687851
+   ]
+  },
+  {
+   "centroid": [
+    -82.5790194,
+    34.0122821
+   ]
+  },
+  {
+   "centroid": [
+    -82.5592583,
+    34.0067239
+   ]
+  },
+  {
+   "centroid": [
+    -82.5538992,
+    33.96862
+   ]
+  },
+  {
+   "centroid": [
+    -82.5737908,
+    33.9864283
+   ]
+  },
+  {
+   "centroid": [
+    -82.5440607,
+    33.9755447
+   ]
+  },
+  {
+   "centroid": [
+    -82.5430751,
+    33.9973083
+   ]
+  },
+  {
+   "centroid": [
+    -82.3494466,
+    33.909911
+   ]
+  },
+  {
+   "centroid": [
+    -82.3175956,
+    33.9036713
+   ]
+  },
+  {
+   "centroid": [
+    -82.317716,
+    33.911303
+   ]
+  },
+  {
+   "centroid": [
+    -82.3349438,
+    33.9033249
+   ]
+  },
+  {
+   "centroid": [
+    -82.2203222,
+    33.9183186
+   ]
+  },
+  {
+   "centroid": [
+    -82.1578376,
+    33.9598381
+   ]
+  },
+  {
+   "centroid": [
+    -82.1684385,
+    33.9373334
+   ]
+  },
+  {
+   "centroid": [
+    -82.2269817,
+    33.9328054
+   ]
+  },
+  {
+   "centroid": [
+    -82.1779867,
+    33.9544111
+   ]
+  },
+  {
+   "centroid": [
+    -82.19936,
+    33.9449883
+   ]
+  }
+ ],
+ "where": "(PIN IS NOT NULL AND PIN NOT IN ('', ' ', 'GOV', 'UNK')) AND (1=1)"
+}

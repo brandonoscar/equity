@@ -1,0 +1,31 @@
+source_id: il.cumberland.parcels
+state: IL
+# Cumberland County (IL) tax parcels with the county tax-system (DEVNET TSC) roll joined, as
+# synced by Sidwell into the county's own ArcGIS Online org ('Cumberland County, IL GIS', item
+# 'Parcel_CumberlandIL', layer 'Parcel_Oct25'; 11,714 rows on 2026-12-18, synced 2026-12-18;
+# owner1_name on 11,622): owner name, tax-bill (mail-to) address, property street address
+# (5,496 rows).
+# The mail-to address (mailto_*) is mapped as the owner's mailing address; owner1_address* is not.
+layer_url: https://services3.arcgis.com/wLNQBWR5Fy6KPoGg/arcgis/rest/services/Parcel_CumberlandIL/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "035"}
+fields:
+  parcel_id: parcel_number   # '01-04-123-004' style
+  owner1: owner1_name
+  owner2: owner2_name
+  mail_line1: mailto_address1
+  mail_line2: mailto_address2
+  mail_city_state_zip: mailto_csz   # 'NEOGA IL 62447'
+  situs_line1: site_address   # street only; site_csz is not split into the site address
+  situs_state: {const: IL}
+  land_use_code: class
+value_basis: "No total value field: farm_land, farm_building, non_farm_land and non_farm_building (assessed values for current_assessment_year, 2026 at the Board of Review level 'BR' on 2026-12-18) are present but no total column, and the adapter does not add columns, so no values or tax_year are mapped and no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=3cf1ae0d32bf4d0f9f540b83acb0dc90
+  summary: "Public hosted feature service in the Cumberland County, IL GIS ArcGIS Online org (urlKey cumberlandcoil, item owner cumberlandcoil, 'Sidwell Leviathan Sync' from the county roll), no login, token or fee. Item licenseInfo and accessInformation empty (read 2026-12-18); the org's other items carry only Esri template licences. The county's Sidwell Portico parcel site (Experience a9b99ff31b794f79936608e22b50effa) disclaimer: 'The data on this website is provided as is without warranty of accuracy, timeliness or completeness ... The Sidwell Company and Cumberland County, IL make no warranties of merchantability or fitness ... No liability is assumed for this data.' No licence, redistribution, commercial-use or consent clause. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

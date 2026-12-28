@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "City": "BLOOMFIELD",
+   "FID": 1,
+   "Landuse_Co": "500",
+   "Location_A": "TESTOWNER 630495",
+   "MADDR1": "TESTOWNER D5F04A",
+   "Owner_Name": "TESTOWNER 919AE0",
+   "PIN_NO_DAS": "010310011400",
+   "State": "IN",
+   "Zip_Code": "47424"
+  },
+  {
+   "City": "BLOOMFIELD",
+   "FID": 2,
+   "Landuse_Co": "500",
+   "Location_A": "TESTOWNER 630495",
+   "MADDR1": "TESTOWNER D5F04A",
+   "Owner_Name": "TESTOWNER 919AE0",
+   "PIN_NO_DAS": "010310011300",
+   "State": "IN",
+   "Zip_Code": "47424"
+  },
+  {
+   "City": "SPRINGBORO",
+   "FID": 3,
+   "Landuse_Co": "500",
+   "Location_A": "TESTOWNER 630495",
+   "MADDR1": "TESTOWNER 8BEE12",
+   "Owner_Name": "TESTOWNER 3CD2D5",
+   "PIN_NO_DAS": "010310011200",
+   "State": "PA",
+   "Zip_Code": "16435"
+  },
+  {
+   "City": "SPRINGBORO",
+   "FID": 4,
+   "Landuse_Co": "500",
+   "Location_A": "TESTOWNER 630495",
+   "MADDR1": "TESTOWNER 8BEE12",
+   "Owner_Name": "TESTOWNER 3CD2D5",
+   "PIN_NO_DAS": "010310011100",
+   "State": "PA",
+   "Zip_Code": "16435"
+  },
+  {
+   "City": "MENTOR",
+   "FID": 5,
+   "Landuse_Co": "500",
+   "Location_A": "TESTOWNER 630495",
+   "MADDR1": "TESTOWNER 43F341",
+   "Owner_Name": "TESTOWNER 283174",
+   "PIN_NO_DAS": "010310011000",
+   "State": "OH",
+   "Zip_Code": "44060"
+  },
+  {
+   "City": "MENTOR",
+   "FID": 6,
+   "Landuse_Co": "500",
+   "Location_A": "TESTOWNER 630495",
+   "MADDR1": "TESTOWNER 4D8BCD",
+   "Owner_Name": "TESTOWNER 820C42",
+   "PIN_NO_DAS": "010310010900",
+   "State": "OH",
+   "Zip_Code": "44060"
+  },
+  {
+   "City": "MENTOR",
+   "FID": 7,
+   "Landuse_Co": "500",
+   "Location_A": "TESTOWNER 630495",
+   "MADDR1": "TESTOWNER 4D8BCD",
+   "Owner_Name": "TESTOWNER 820C42",
+   "PIN_NO_DAS": "010310010800",
+   "State": "OH",
+   "Zip_Code": "44060"
+  },
+  {
+   "City": "WICKLIFFE",
+   "FID": 8,
+   "Landuse_Co": "500",
+   "Location_A": "TESTOWNER 630495",
+   "MADDR1": "TESTOWNER 0FB2DF",
+   "Owner_Name": "TESTOWNER A08090",
+   "PIN_NO_DAS": "010310010700",
+   "State": "OH",
+   "Zip_Code": "44092"
+  },
+  {
+   "City": "MESOPOTAMIA",
+   "FID": 9,
+   "Landuse_Co": "500",
+   "Location_A": "TESTOWNER C2E116",
+   "MADDR1": "TESTOWNER F302D7",
+   "Owner_Name": "TESTOWNER 8B7671 LLC",
+   "PIN_NO_DAS": "010310010000",
+   "State": "OH",
+   "Zip_Code": "44439"
+  },
+  {
+   "City": "JEFFERSON",
+   "FID": 10,
+   "Landuse_Co": "500",
+   "Location_A": "TESTOWNER C2E116",
+   "MADDR1": "TESTOWNER 728D48",
+   "Owner_Name": "TESTOWNER D512BB",
+   "PIN_NO_DAS": "010310009900",
+   "State": "OH",
+   "Zip_Code": "44047"
+  },
+  {
+   "City": "JEFFERSON",
+   "FID": 11,
+   "Landuse_Co": "500",
+   "Location_A": "TESTOWNER C2E116",
+   "MADDR1": "TESTOWNER 728D48",
+   "Owner_Name": "TESTOWNER D512BB",
+   "PIN_NO_DAS": "010310009800",
+   "State": "OH",
+   "Zip_Code": "44047"
+  },
+  {
+   "City": "ANDOVER",
+   "FID": 12,
+   "Landuse_Co": "599",
+   "Location_A": "TESTOWNER C2E116",
+   "MADDR1": "TESTOWNER A15780",
+   "Owner_Name": "TESTOWNER 113F11",
+   "PIN_NO_DAS": "010310009700",
+   "State": "OH",
+   "Zip_Code": "44003"
+  },
+  {
+   "City": "ANDOVER",
+   "FID": 13,
+   "Landuse_Co": "599",
+   "Location_A": "TESTOWNER 480C1C",
+   "MADDR1": "TESTOWNER A15780",
+   "Owner_Name": "TESTOWNER 26A36F",
+   "PIN_NO_DAS": "010310009600",
+   "State": "OH",
+   "Zip_Code": "44003"
+  },
+  {
+   "City": "MENTOR",
+   "FID": 14,
+   "Landuse_Co": "500",
+   "Location_A": "TESTOWNER C2E116",
+   "MADDR1": "TESTOWNER 4D8BCD",
+   "Owner_Name": "TESTOWNER 820C42",
+   "PIN_NO_DAS": "010310009300",
+   "State": "OH",
+   "Zip_Code": "44060"
+  },
+  {
+   "City": "MENTOR",
+   "FID": 15,
+   "Landuse_Co": "500",
+   "Location_A": "TESTOWNER C2E116",
+   "MADDR1": "TESTOWNER 4D8BCD",
+   "Owner_Name": "TESTOWNER 820C42",
+   "PIN_NO_DAS": "010310009200",
+   "State": "OH",
+   "Zip_Code": "44060"
+  },
+  {
+   "City": "MENTOR",
+   "FID": 16,
+   "Landuse_Co": "500",
+   "Location_A": "TESTOWNER C2E116",
+   "MADDR1": "TESTOWNER 43F341",
+   "Owner_Name": "TESTOWNER 283174",
+   "PIN_NO_DAS": "010310009100",
+   "State": "OH",
+   "Zip_Code": "44060"
+  },
+  {
+   "City": "WICKLIFFE",
+   "FID": 17,
+   "Landuse_Co": "500",
+   "Location_A": "TESTOWNER C2E116",
+   "MADDR1": "TESTOWNER 14ED4E",
+   "Owner_Name": "TESTOWNER 5FDBBD LLC",
+   "PIN_NO_DAS": "010310009000",
+   "State": "OH",
+   "Zip_Code": "44092"
+  },
+  {
+   "City": "BRUNSWICK",
+   "FID": 18,
+   "Landuse_Co": "500",
+   "Location_A": "TESTOWNER C2E116",
+   "MADDR1": "TESTOWNER 5A4397",
+   "Owner_Name": "TESTOWNER A7C715",
+   "PIN_NO_DAS": "010310008900",
+   "State": "OH",
+   "Zip_Code": "44212"
+  },
+  {
+   "City": "BRUNSWICK",
+   "FID": 19,
+   "Landuse_Co": "500",
+   "Location_A": "TESTOWNER C2E116",
+   "MADDR1": "TESTOWNER 5A4397",
+   "Owner_Name": "TESTOWNER A7C715",
+   "PIN_NO_DAS": "010310008800",
+   "State": "OH",
+   "Zip_Code": "44212"
+  },
+  {
+   "City": "JEFFERSON",
+   "FID": 20,
+   "Landuse_Co": "500",
+   "Location_A": "TESTOWNER C2E116",
+   "MADDR1": "TESTOWNER 728D48",
+   "Owner_Name": "TESTOWNER D512BB",
+   "PIN_NO_DAS": "010310008700",
+   "State": "OH",
+   "Zip_Code": "44047"
+  },
+  {
+   "City": "LEWIS RUN",
+   "FID": 21,
+   "Landuse_Co": "599",
+   "Location_A": "TESTOWNER 55A5EA",
+   "MADDR1": "TESTOWNER 2D4C3D",
+   "Owner_Name": "TESTOWNER 742A02",
+   "PIN_NO_DAS": "010310008600",
+   "State": "PA",
+   "Zip_Code": "16738"
+  },
+  {
+   "City": "ANDOVER",
+   "FID": 22,
+   "Landuse_Co": "599",
+   "Location_A": "TESTOWNER F4A819",
+   "MADDR1": "TESTOWNER B87205",
+   "Owner_Name": "TESTOWNER 89F5C8",
+   "PIN_NO_DAS": "010310008500",
+   "State": "OH",
+   "Zip_Code": "44003"
+  },
+  {
+   "City": "ANDOVER",
+   "FID": 23,
+   "Landuse_Co": "570",
+   "Location_A": "TESTOWNER E241FB",
+   "MADDR1": "TESTOWNER BC02A7",
+   "Owner_Name": "TESTOWNER DD434F",
+   "PIN_NO_DAS": "010310008400",
+   "State": "OH",
+   "Zip_Code": "44003"
+  },
+  {
+   "City": "ANDOVER",
+   "FID": 24,
+   "Landuse_Co": "500",
+   "Location_A": "TESTOWNER C2E116",
+   "MADDR1": "TESTOWNER CF96CD",
+   "Owner_Name": "TESTOWNER 083E94",
+   "PIN_NO_DAS": "010310008300",
+   "State": "OH",
+   "Zip_Code": "44003"
+  },
+  {
+   "City": "ANDOVER",
+   "FID": 25,
+   "Landuse_Co": "570",
+   "Location_A": "TESTOWNER A54C45",
+   "MADDR1": "TESTOWNER CF96CD",
+   "Owner_Name": "TESTOWNER 083E94",
+   "PIN_NO_DAS": "010310008200",
+   "State": "OH",
+   "Zip_Code": "44003"
+  }
+ ],
+ "layer": "https://services3.arcgis.com/LbREO35fKGJZptlq/arcgis/rest/services/Tax_Mailing_Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -80.5494782,
+    41.6139005
+   ]
+  },
+  {
+   "centroid": [
+    -80.5497997,
+    41.6138989
+   ]
+  },
+  {
+   "centroid": [
+    -80.5501676,
+    41.6138993
+   ]
+  },
+  {
+   "centroid": [
+    -80.5505328,
+    41.6138987
+   ]
+  },
+  {
+   "centroid": [
+    -80.5508939,
+    41.6138973
+   ]
+  },
+  {
+   "centroid": [
+    -80.5512551,
+    41.6138975
+   ]
+  },
+  {
+   "centroid": [
+    -80.5516209,
+    41.6138972
+   ]
+  },
+  {
+   "centroid": [
+    -80.5519809,
+    41.6138958
+   ]
+  },
+  {
+   "centroid": [
+    -80.5541726,
+    41.614446
+   ]
+  },
+  {
+   "centroid": [
+    -80.5537973,
+    41.6144465
+   ]
+  },
+  {
+   "centroid": [
+    -80.5534314,
+    41.6144475
+   ]
+  },
+  {
+   "centroid": [
+    -80.5530757,
+    41.6144473
+   ]
+  },
+  {
+   "centroid": [
+    -80.5527156,
+    41.614449
+   ]
+  },
+  {
+   "centroid": [
+    -80.5516273,
+    41.6144515
+   ]
+  },
+  {
+   "centroid": [
+    -80.5512582,
+    41.6144519
+   ]
+  },
+  {
+   "centroid": [
+    -80.5508981,
+    41.6144519
+   ]
+  },
+  {
+   "centroid": [
+    -80.5505379,
+    41.6144534
+   ]
+  },
+  {
+   "centroid": [
+    -80.5501704,
+    41.6144542
+   ]
+  },
+  {
+   "centroid": [
+    -80.5498041,
+    41.614454
+   ]
+  },
+  {
+   "centroid": [
+    -80.5494842,
+    41.6144556
+   ]
+  },
+  {
+   "centroid": [
+    -80.551951,
+    41.6151352
+   ]
+  },
+  {
+   "centroid": [
+    -80.5523619,
+    41.6151368
+   ]
+  },
+  {
+   "centroid": [
+    -80.5527241,
+    41.6151359
+   ]
+  },
+  {
+   "centroid": [
+    -80.5530902,
+    41.6151368
+   ]
+  },
+  {
+   "centroid": [
+    -80.5534557,
+    41.6151357
+   ]
+  }
+ ],
+ "where": "(PIN_NO_DAS > ' ' AND Owner_Name > ' ') AND (1=1)"
+}

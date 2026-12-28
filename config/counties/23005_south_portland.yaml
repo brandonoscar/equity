@@ -1,0 +1,34 @@
+source_id: me.south_portland.parcels
+state: ME
+# City of South Portland (ME, Cumberland County) parcels with the assessor's records (10,456 rows
+# with an owner on 2026-12-23, data edited 2026-12-20): owner, mailing address, property address.
+# me.statewide.parcels also names owners, but as each town last sent them in, years ago for most
+# towns; this is the city's own current list.
+layer_url: https://services5.arcgis.com/OpN4013XQ19WlWn4/arcgis/rest/services/Parcels_for_download/FeatureServer/0
+filter: "CamaFullNumber IS NOT NULL AND OwnerName > ' '"
+order_by: OBJECTID1
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "005"}
+# The state's id is the town geocode, '_' and the map-lot: the prefix makes the two sources
+# meet on the same parcel (me.statewide.parcels STATE_ID).
+parcel_id_prefix: "05220_"
+fields:
+  parcel_id: CamaFullNumber
+  owner1: OwnerName
+  owner2: CoOwnerName
+  mail_line1: OwnerAddress
+  mail_line2: OwnerAddress2
+  mail_city: OwnerCity
+  mail_state: OwnerState
+  mail_zip: OwnerZip
+  situs_line1: PropertyAddress
+  situs_state: {const: ME}
+value_basis: "No value fields mapped from this layer."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=2d3da7e6718642bba67831d01b9a8791
+  summary: "City of South Portland, ME ArcGIS Online item 'Parcels for download', public feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

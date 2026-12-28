@@ -1,0 +1,29 @@
+source_id: nh.bristol.last_sale
+state: NH
+county_fips: "33009"
+# Bristol NH parcel layer (the layer nh.bristol.parcels reads; 2,971 rows, 1,333 with SALEDATE on
+# 2026-12-23): each parcel's latest sale as the assessor carries it, with its price. No seller is
+# published. One DEED instrument per parcel and sale date, linked to 33009-BRISTOL
+# <CamaFullNumber>: the nh.bristol.parcels key. Placeholder dates (1776 or 1900) are not read.
+api: arcgis
+layer_url: https://services1.arcgis.com/2acJNyF3661WaEz8/arcgis/rest/services/AxisGISDataSync/FeatureServer/20
+where: "SALEDATE IS NOT NULL"
+order_by: [OBJECTID]
+select: [OBJECTID, CamaFullNumber, SALEDATE, SALEPRICE]
+date_field: SALEDATE
+partition: year
+first_year: 1995
+rewrite:   # nh.bristol.parcels parcel_id_prefix
+  CamaFullNumber: {pattern: "^", replace: "BRISTOL "}
+uid: [CamaFullNumber, SALEDATE]
+doc_type: DEED
+doc_type_raw: Bristol NH assessor last sale
+consideration: SALEPRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: CamaFullNumber, county_fips: "33009"}   # = nh.bristol.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=32f13939f0bf451bb6efa1c3a5879099
+  summary: "Town of Bristol, NH ArcGIS Online account, item 'AxisGISDataSync', credit 'CAI Technologies', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

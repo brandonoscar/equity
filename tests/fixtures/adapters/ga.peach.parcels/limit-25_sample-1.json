@@ -1,0 +1,308 @@
+{
+ "attributes": [
+  {
+   "DIGCLASS": "J",
+   "F_v_ON": "TESTOWNER 48C1B4 LLC",
+   "OBJECTID": 1,
+   "PARCELS": "001    001"
+  },
+  {
+   "DIGCLASS": "V",
+   "F_v_ON": "TESTOWNER 48C1B4 LLC",
+   "OBJECTID": 2,
+   "PARCELS": "002    002"
+  },
+  {
+   "DIGCLASS": "V",
+   "F_v_ON": "TESTOWNER 48C1B4 LLC",
+   "OBJECTID": 3,
+   "PARCELS": "002    003"
+  },
+  {
+   "DIGCLASS": "A",
+   "F_v_ON": "TESTOWNER C7CE33",
+   "OBJECTID": 4,
+   "PARCELS": "002    004"
+  },
+  {
+   "DIGCLASS": "V",
+   "F_v_ON": "TESTOWNER 3E4666 LLC",
+   "OBJECTID": 5,
+   "PARCELS": "002    005"
+  },
+  {
+   "DIGCLASS": "V",
+   "F_v_ON": "TESTOWNER 3E4666 LLC",
+   "OBJECTID": 6,
+   "PARCELS": "002    006"
+  },
+  {
+   "DIGCLASS": "J",
+   "F_v_ON": "TESTOWNER 48C1B4 LLC",
+   "OBJECTID": 7,
+   "PARCELS": "003    001"
+  },
+  {
+   "DIGCLASS": "V",
+   "F_v_ON": "TESTOWNER 48C1B4 LLC",
+   "OBJECTID": 8,
+   "PARCELS": "003    003"
+  },
+  {
+   "DIGCLASS": "V",
+   "F_v_ON": "TESTOWNER 97B85C LLC",
+   "OBJECTID": 9,
+   "PARCELS": "003    004"
+  },
+  {
+   "DIGCLASS": "V",
+   "F_v_ON": "TESTOWNER 97B85C LLC",
+   "OBJECTID": 10,
+   "PARCELS": "003    005"
+  },
+  {
+   "DIGCLASS": "R",
+   "F_v_ON": "TESTOWNER 6E8DFF",
+   "OBJECTID": 11,
+   "PARCELS": "003    006"
+  },
+  {
+   "DIGCLASS": "R",
+   "F_v_ON": "TESTOWNER 3E4666 LLC",
+   "OBJECTID": 12,
+   "PARCELS": "003    007"
+  },
+  {
+   "DIGCLASS": "A",
+   "F_v_ON": "TESTOWNER 3E4666 LLC",
+   "OBJECTID": 13,
+   "PARCELS": "003    008"
+  },
+  {
+   "DIGCLASS": "A",
+   "F_v_ON": "TESTOWNER 5105C9",
+   "OBJECTID": 14,
+   "PARCELS": "003    009"
+  },
+  {
+   "DIGCLASS": "V",
+   "F_v_ON": "TESTOWNER 3E4666 LLC",
+   "OBJECTID": 15,
+   "PARCELS": "003    010"
+  },
+  {
+   "DIGCLASS": "R",
+   "F_v_ON": "TESTOWNER 3E4666 LLC",
+   "OBJECTID": 16,
+   "PARCELS": "003    011"
+  },
+  {
+   "DIGCLASS": "R",
+   "F_v_ON": "TESTOWNER 578C2B LLC",
+   "OBJECTID": 17,
+   "PARCELS": "003    011 A"
+  },
+  {
+   "DIGCLASS": "R",
+   "F_v_ON": "TESTOWNER 62C3CC",
+   "OBJECTID": 18,
+   "PARCELS": "003    012"
+  },
+  {
+   "DIGCLASS": "V",
+   "F_v_ON": "TESTOWNER 16243D LLC",
+   "OBJECTID": 19,
+   "PARCELS": "003    013"
+  },
+  {
+   "DIGCLASS": "R",
+   "F_v_ON": "TESTOWNER 3DAF68",
+   "OBJECTID": 20,
+   "PARCELS": "003    014"
+  },
+  {
+   "DIGCLASS": "A",
+   "F_v_ON": "TESTOWNER 6624B3",
+   "OBJECTID": 21,
+   "PARCELS": "003    015"
+  },
+  {
+   "DIGCLASS": "A",
+   "F_v_ON": "TESTOWNER 6EFC4E",
+   "OBJECTID": 22,
+   "PARCELS": "003    016"
+  },
+  {
+   "DIGCLASS": "A",
+   "F_v_ON": "TESTOWNER 4E2FF9",
+   "OBJECTID": 23,
+   "PARCELS": "003    017"
+  },
+  {
+   "DIGCLASS": "R",
+   "F_v_ON": "TESTOWNER 4652BC",
+   "OBJECTID": 24,
+   "PARCELS": "003    018"
+  },
+  {
+   "DIGCLASS": "V",
+   "F_v_ON": "TESTOWNER 6FBE4D",
+   "OBJECTID": 25,
+   "PARCELS": "003    019"
+  }
+ ],
+ "layer": "https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/Peach_County_Parcels/FeatureServer/5",
+ "shapes": [
+  {
+   "centroid": [
+    -84.0120255,
+    32.5098083
+   ]
+  },
+  {
+   "centroid": [
+    -84.0010222,
+    32.5125891
+   ]
+  },
+  {
+   "centroid": [
+    -83.9767256,
+    32.5228431
+   ]
+  },
+  {
+   "centroid": [
+    -83.9733794,
+    32.5230255
+   ]
+  },
+  {
+   "centroid": [
+    -83.9744603,
+    32.5178746
+   ]
+  },
+  {
+   "centroid": [
+    -83.9686314,
+    32.5228141
+   ]
+  },
+  {
+   "centroid": [
+    -83.9950003,
+    32.5322725
+   ]
+  },
+  {
+   "centroid": [
+    -83.9902437,
+    32.5219184
+   ]
+  },
+  {
+   "centroid": [
+    -83.978772,
+    32.5244394
+   ]
+  },
+  {
+   "centroid": [
+    -83.9763157,
+    32.5238198
+   ]
+  },
+  {
+   "centroid": [
+    -83.9760143,
+    32.5248601
+   ]
+  },
+  {
+   "centroid": [
+    -83.9740903,
+    32.5244338
+   ]
+  },
+  {
+   "centroid": [
+    -83.9722349,
+    32.524473
+   ]
+  },
+  {
+   "centroid": [
+    -83.9704644,
+    32.5237751
+   ]
+  },
+  {
+   "centroid": [
+    -83.9686655,
+    32.5239068
+   ]
+  },
+  {
+   "centroid": [
+    -83.9691156,
+    32.5249622
+   ]
+  },
+  {
+   "centroid": [
+    -83.9682192,
+    32.5251288
+   ]
+  },
+  {
+   "centroid": [
+    -83.9678218,
+    32.5284012
+   ]
+  },
+  {
+   "centroid": [
+    -83.9742675,
+    32.5327198
+   ]
+  },
+  {
+   "centroid": [
+    -83.9710329,
+    32.5260271
+   ]
+  },
+  {
+   "centroid": [
+    -83.9747165,
+    32.5271291
+   ]
+  },
+  {
+   "centroid": [
+    -83.9774001,
+    32.5285281
+   ]
+  },
+  {
+   "centroid": [
+    -83.9794201,
+    32.5297543
+   ]
+  },
+  {
+   "centroid": [
+    -83.979923,
+    32.5278783
+   ]
+  },
+  {
+   "centroid": [
+    -83.9833518,
+    32.5300794
+   ]
+  }
+ ],
+ "where": "1=1"
+}

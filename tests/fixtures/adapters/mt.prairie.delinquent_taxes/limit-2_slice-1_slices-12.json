@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "000RE10279",
+   "as_of": "2026-12-23",
+   "geocodes": "45217316411370000 45217316411360000",
+   "interest": "2.12",
+   "mail_city": "TERRY",
+   "mail_state": "MT",
+   "mail_street": "TESTOWNER 725B6E",
+   "mail_zip": "59349",
+   "oldest_due_date": "2026-12-20",
+   "owner": "TESTOWNER 460D59",
+   "past_due": "346.59",
+   "penalty": "6.76",
+   "site_address": "159 TEST ST",
+   "site_city": "TERRY",
+   "site_zip": "59349",
+   "status": "Delinquent",
+   "tax": "337.71",
+   "tax_years": "2026",
+   "type": "RE"
+  },
+  {
+   "account": "000RE10124",
+   "as_of": "2026-12-23",
+   "geocodes": "45217316423330000",
+   "interest": "22.84",
+   "mail_city": "TERRY",
+   "mail_state": "MT",
+   "mail_street": "TESTOWNER 9C4185",
+   "mail_zip": "59349",
+   "oldest_due_date": "2026-06-01",
+   "owner": "TESTOWNER 033E09",
+   "past_due": "765.27",
+   "penalty": "14.56",
+   "site_address": "4750 TEST ST",
+   "site_city": "TERRY",
+   "site_zip": "59349",
+   "status": "Delinquent",
+   "tax": "727.87",
+   "tax_years": "2025 2026",
+   "type": "RE"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "1",
+  "slices": "12"
+ },
+ "url": "https://itax.tylertech.com/PrairieMT"
+}

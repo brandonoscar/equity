@@ -1,0 +1,51 @@
+source_id: ca.san_joaquin.tax_default_list
+state: CA
+county_fips: "06077"   # San Joaquin County
+# San Joaquin County Treasurer-Tax Collector 'Property Tax Default (Delinquent) List' (Rev. &
+# Tax. Code 3371, 3372, 3436; PDF, 4 pages in three columns, August 26, 2026): 1,993 parcels
+# whose fiscal 2024-2025 taxes defaulted on July 1, 2025 and were still unpaid: parcel number,
+# assessee and amount to redeem in September 2026. A long assessee name goes on under its
+# parcel's line. A redemption since is not marked. Dated by the list. Debt kind:
+# tax_delinquency.
+api: pdf
+pdf_engine: pdfminer
+url: https://www.sjgov.org/docs/default-source/treasurer---tax-collector-documents/announcements/notice-of-property-tax-default-(delinquent)-listb7e43ff0dc404d2a87a906a7f08b10f8.pdf
+link_from:
+  page: https://www.sjgov.org/department/ttc/tax/general-tax/announcements
+  pattern: '/docs/[^"]*property-tax-default[^"]*\.pdf[^"]*'
+header: (every line)
+pdf_blocks:
+  columns: '^[0-9]{3}-[0-9]{3}-[0-9]{3}-[0-9]{3} *$'
+  start: '^[0-9]{3}-[0-9]{3}-[0-9]{3}-[0-9]{3}'
+  drop: "(?i)assessor's *(amount|$)|parcel number *(assessee|$)|executed at|published in the|i certify|tax collector *$|, CPA *$|^[^$]*county, state of california *$|^ *state of california *$"
+  run_sep: '|'
+  line_sep: '~'
+  fields:
+    apn: '^([0-9]{3}-[0-9]{3}-[0-9]{3}-[0-9]{3})'
+    assessee: '^[0-9-]{15} *\|([^|~]+?) ?\| ?\$[ |]*[0-9,.]+ ?(?:~([^~|]*))?'
+    amount: '\$[ |]*([0-9,]+\.[0-9]{2})'
+  require: [apn, amount]
+listed_on: list_on
+list_date: 2026-09-01
+date_field: list_on
+uid: [apn, list_on]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: San Joaquin County property tax default (delinquent) list
+amount: amount
+parties:
+  - {role: debtor, name: assessee}
+  - {role: creditor, const: San Joaquin County Treasurer-Tax Collector, person_names: false}
+parcel:   # = ca.sanjoaquin.parcels APN: the first 8 of the 12 digits, the last four being zeros
+  kind: pin
+  field: apn
+  county_fips: "06077"
+  rewrite: {pattern: '^([0-9]{3})-([0-9]{3})-([0-9]{2})0-000$', replace: '\1\2\3'}
+tax_sale_events:
+  - {stage: delinquent, date: listed, amount: amount}
+append_polls: true   # one list a year: earlier ones are kept
+terms:
+  url: https://www.sjgov.org/terms-and-conditions
+  summary: "San Joaquin County CA Treasurer-Tax Collector's published list, a free PDF linked from the Announcements page, no login, CAPTCHA or fee. The county's Conditions of Use bar unlawful activity and changing the site, and set no limit on reading or reusing its data (read 2026-12-23). www.sjgov.org has no robots.txt (404)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

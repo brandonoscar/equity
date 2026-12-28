@@ -1,0 +1,25 @@
+{
+ "rows": [
+  {
+   "amount": "28.65",
+   "name": "TESTOWNER 9D69AB",
+   "run_on": "2026-07-20",
+   "tax_id": "82000",
+   "tax_years": "10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 5; 6; 7; 8; 9",
+   "total_due": "1803.31",
+   "type": "REAL",
+   "year": "9"
+  },
+  {
+   "amount": "6.61",
+   "name": "TESTOWNER 9D69AB",
+   "run_on": "2026-07-20",
+   "tax_id": "82700",
+   "tax_years": "10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 5; 6; 7; 8; 9",
+   "total_due": "447.50",
+   "type": "REAL",
+   "year": "9"
+  }
+ ],
+ "url": "https://www.chouteaucountymt.gov/s/report.pdf"
+}

@@ -5,19 +5,28 @@ County IN), sheriff's sale notices (Douglas County CO) and the Oklahoma Tax Comm
 from __future__ import annotations
 
 import zlib
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from equity.adapters.base import FetchRequest
+import pytest
+import yaml
+
+from equity.adapters import liens
+from equity.adapters.base import Fetched, FetchRequest
 from equity.adapters.liens import (
+    LIENS_DIR,
     html_blocks,
     lien_adapter_for,
     load_lien_config,
     notice_text,
     split_address,
 )
-from equity.adapters.pdf_table import page_texts
+from equity.adapters.pdf_table import Text, page_texts
+from equity.config import CONFIG_DIR
 from tests.adapters.test_liens import _cfg, _client, _pdf, _rows_of
+
+FIX = Path(__file__).parents[1] / "fixtures" / "adapters"
 
 
 def _stream(n: int, data: bytes, extra: bytes = b"") -> bytes:
@@ -126,6 +135,19 @@ def test_morgan_style_paragraph_list(tmp_path: Path) -> None:
         "Acme Investments", "Ann Lee", "Bo Ray"]  # fmt: skip
 
 
+def test_html_blocks_reads_the_named_element() -> None:
+    """A bulleted list (tag: li) gives a row per matching <li>; the default still reads <p>."""
+    page = (b"<ul><li><a href='/x'>Home</a></li><li>ANN LEE &#8211; A010 Case 1 $5.00</li>"
+            b"<li>BO RAY &#8211; A020 Case 2 $7.50</li></ul><p>Total $12.50</p>")  # fmt: skip
+    need = {"entry": r"\$[0-9]+\.[0-9]{2}$"}
+    assert html_blocks(page, ["entry"], need, "li") == [
+        ["entry"],
+        ["ANN LEE \u2013 A010 Case 1 $5.00"],
+        ["BO RAY \u2013 A020 Case 2 $7.50"],
+    ]
+    assert html_blocks(page, ["entry"], need) == [["entry"], ["Total $12.50"]]
+
+
 def test_ok_style_warrants_group_co_obligors(tmp_path: Path) -> None:
     """A reference number is a case key plus a party suffix: the co-obligors' lines (no
     amount) and the export's repeated blocks merge into the taxpayer's one warrant."""
@@ -189,3 +211,154 @@ def test_douglas_style_notice_one_row_per_file(tmp_path: Path) -> None:
     assert sorted(r["raw_name"] for t, r in one if t == "party") == ["ANN LEE", "BO RAY"]
     scan = a.fetch(FetchRequest({"file": "26002185"}))
     assert list(a.normalize(scan)) == []
+
+
+def test_manitowoc_style_page_joins_every_sale_table(tmp_path: Path) -> None:
+    """One small table per month: html_tables joins the rows with the right number of cells
+    that match `require`, so headings and other tables on the page are left out."""
+    page = (b"<html><body><table><tr><td>Menu</td><td>x</td></tr></table>"
+            b"<table><tr><th>Date</th><th>Property</th><th>Status</th></tr>"
+            b"<tr><td>1/5/2027</td><td>1 Main St</td><td>Cancelled</td></tr></table>"
+            b"<table><tr><td>2/9/2027</td><td>2 Oak Ave</td><td></td></tr>"
+            b"<tr><td>No sales in March</td></tr></table></body></html>")  # fmt: skip
+    cfg = _list_cfg(
+        tmp_path, api="html", url="https://w.test/sales", state="WI", county_fips="55071",
+        adapter_version="2",
+        html_tables={"names": ["sale_date", "address", "status"],
+                     "require": {"sale_date": r"^[0-9]+/"}},
+        us_dates=["sale_date"], date_field="sale_date", uid=["sale_date", "address"],
+        amount=None, doc_type="EXECUTION",
+        forced_sale={"sale_type": "mortgage_judicial", "date": "sale_date",
+                     "status": {"field": "status", "map": {"cancel": "cancelled"},
+                                "default": "scheduled"}},
+        parties=[{"role": "other", "const": "CITED PROPERTY",
+                  "address": {"line1": "address", "state_const": "WI"}}],
+    )  # fmt: skip
+    out = _rows_of(lien_adapter_for(load_lien_config(cfg)), {"w.test/sales": page})
+    assert sorted((str(r["scheduled_on"]), r["status"]) for t, r in out if t == "forced_sale") == [
+        ("2027-01-05", "cancelled"), ("2027-02-09", "scheduled")]  # fmt: skip
+    assert len([r for t, r in out if t == "instrument"]) == 2
+
+
+def test_pdf_columns_may_move_from_file_to_file(tmp_path: Path) -> None:
+    """Winona County's yearly lists: `cuts` and `require` keyed by the config's `files`."""
+    cfg = _list_cfg(
+        tmp_path, api="pdf", url="https://w.test/2026.pdf", state="MN", county_fips="27169",
+        header="Date", files={"2025": "https://w.test/2025.pdf", "2026": "https://w.test/2026.pdf"},
+        pdf_columns={"names": ["listing", "name"], "cuts": {"2025": [200], "2026": [300]},
+                     "require": {"2025": {"listing": r"^[0-9/]+/2025 "},
+                                 "2026": {"listing": r"^[0-9/]+/2026 "}}},
+        regex_fields={"sold": {"field": "listing", "pattern": r"^(\S+)"}}, us_dates=["sold"],
+        date_field="sold", uid="listing", amount=None, doc_type="LIS_PENDENS",
+        parties=[{"role": "debtor", "name": "name"}],
+    )  # fmt: skip
+    old = _pdf([(36, 700, "Date"), (36, 680, "3/4/2025 1 Elm St"), (210, 680, "ANN LEE"),
+                (36, 660, "1/6/2026 2 Elm St"), (210, 660, "BO RAY")])  # fmt: skip
+    new = _pdf([(36, 700, "Date"), (36, 680, "1/6/2026 2 Elm"), (250, 680, "St"),
+                (310, 680, "BO RAY")])  # fmt: skip
+    a = lien_adapter_for(load_lien_config(cfg))(_client({"2025.pdf": old, "2026.pdf": new}))
+    got = {}
+    for part in a.partitions():
+        rows = [(r.table, dict(r.row)) for r in a.normalize(a.fetch(FetchRequest(part)))]
+        got[part["file"]] = [r["raw_name"] for t, r in rows if t == "party"]
+    assert got == {"2025": ["ANN LEE"], "2026": ["BO RAY"]}
+
+
+@pytest.mark.parametrize(
+    ("source_id", "count", "doc_type", "debtors"),
+    [
+        ("il.adams.sheriff_sales", 7, "EXECUTION", True),
+        ("in.hancock.sheriff_sales", None, "EXECUTION", True),
+        ("il.kane.sheriff_sales", 15, "EXECUTION", False),
+        ("mn.lake.foreclosure_sales", 15, "LIS_PENDENS", True),
+        ("mn.sherburne.foreclosure_sales", 15, "LIS_PENDENS", True),
+        ("mn.winona.foreclosure_sales", 15, "LIS_PENDENS", True),
+        ("mn.wright.foreclosure_sales", 15, "LIS_PENDENS", True),
+        ("wi.columbia.sheriff_sales", 5, "EXECUTION", None),
+        ("wi.manitowoc.sheriff_sales", None, "EXECUTION", False),
+        ("wi.ozaukee.sheriff_sales", 7, "EXECUTION", False),
+        ("wi.wood.sheriff_sales", 9, "EXECUTION", None),
+    ],
+)
+def test_midwest_sheriff_sale_fixtures(
+    source_id: str, count: int | None, doc_type: str, debtors: bool | None
+) -> None:
+    """Each sale is one instrument and one forced sale; a list that prints no names cites the
+    property and never makes a debtor. (None: the masked caption no longer has its 'v.'.)"""
+    cls = lien_adapter_for(load_lien_config(LIENS_DIR / f"{source_id}.yaml"))
+    out: list[tuple[str, dict[str, Any]]] = []
+    for path in sorted((FIX / source_id).glob("*.json")):
+        got = Fetched(source_id, path.as_uri(), datetime(2026, 12, 23, tzinfo=UTC), 200,
+                      path.read_bytes(), "application/json")  # fmt: skip
+        out += [(r.table, dict(r.row)) for r in cls().normalize(got)]
+    inst = [r for t, r in out if t == "instrument"]
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert inst and len(sales) == len(inst) and count in (None, len(inst))
+    assert {r["doc_type"] for r in inst} == {doc_type}
+    assert all(r["recorded_on"] and str(r["recorded_on"]) >= "2016-12-11" for r in inst)
+    assert {r["status"] for r in sales} <= {"scheduled", "postponed", "held", "cancelled",
+                                            "unknown"}  # fmt: skip
+    roles = {r["role"] for t, r in out if t == "instrument_party"}
+    if debtors is not None:
+        assert ("debtor" in roles) is debtors
+        assert [r for t, r in out if t == "address"]
+
+
+def _notice(sid: str, lines: list[str], monkeypatch: pytest.MonkeyPatch) -> dict[str, str]:
+    spec = yaml.safe_load((CONFIG_DIR / f"liens/{sid}.yaml").read_text(encoding="utf-8"))
+    monkeypatch.setattr(liens, "_block_lines",
+                        lambda *_: [[Text(0.0, 0.0, t, 0)] for t in lines])  # fmt: skip
+    head, row = liens.pdf_block_rows(b"", spec["pdf_blocks"])
+    return dict(zip(head, row, strict=True))
+
+
+def test_henry_sheriff_notice_names_run_over_the_lines_above_their_label(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    row = _notice("oh.henry.sheriff_sales", [
+        "TUESDAY, MAY 8, 2018 AND TUESDAY, MAY 22, 2018 (IF NEEDED)",
+        "FIRST FLOOR 10:00 AM", "TESTBANK ", "MORTGAGE ", "PLAINTIFF:LLC",
+        "TESTOWNER A, ", "DEFENDANT:ET AL", "CASE #:18CV0001", "ADDRESS:1 TEST ST, NAPOLEON",
+        "PARCEL #:11-222222.0100; 11-222222.0200", "APPRAISED: $1.00", "START BID:$1.00",
+        "PLAINTIFF ATTORNEY:TESTCOUNSEL", "SALE STATUS:WITHDRAWN 05/04/18",
+    ], monkeypatch)  # fmt: skip
+    assert (row["sale_day"], row["plaintiff"], row["defendant"], row["case_number"]) == (
+        "MAY 8, 2018", "TESTBANK MORTGAGE LLC", "TESTOWNER A, ET AL", "18CV0001")  # fmt: skip
+    assert (row["address"], row["outcome"]) == ("1 TEST ST, NAPOLEON", "WITHDRAWN 05/04/18")
+    assert row["parcels"] == "11-222222.0100; 11-222222.0200"
+
+
+def test_henry_tax_sale_notice(monkeypatch: pytest.MonkeyPatch) -> None:
+    row = _notice("oh.henry.tax_sales", [
+        "DELINQUENT LAND TAX SALES", "PLAINTIFFTESTCLERK, TREASURER", "DEFENDANTTESTOWNER B, ",
+        "UNKNOWN HEIRS", "CASE #:18CV0002", "FIRST SALE DATE:TUESDAY, JULY 10, 2018",
+        "SECOND SALE DATE:TUESDAY, JULY 24, 2018", "PARCEL NUMBERADDRESSAMOUNT OF JUDGMENT",
+        "11-222222.0300 1 TEST RD, NAPOLEON$1,234.56", "SALE STATUS:SOLD TO 3PARTY FOR $6,000.00",
+    ], monkeypatch)  # fmt: skip
+    assert (row["sale_day"], row["defendant"]) == ("JULY 10, 2018", "TESTOWNER B, UNKNOWN HEIRS")
+    assert (row["case_number"], row["parcel"], row["address"], row["amount"]) == (
+        "18CV0002", "11-222222.0300", "1 TEST RD, NAPOLEON", "$1,234.56")  # fmt: skip
+    assert row["outcome"] == "SOLD TO 3PARTY FOR $6,000.00"
+
+
+def test_coshocton_past_sales_name_printed_in_the_parcel_run(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    config = yaml.safe_load(
+        (CONFIG_DIR / "liens" / "oh.coshocton.sheriff_sales.yaml").read_text(encoding="utf-8")
+    )
+    page = [
+        [(3, "2020 CI 0001"), (56, "001-00000001-00-   Tester, Ann ( Del Tax )"), (262, "1 CR 1"),
+         (333, "Warsaw"), (492, "$1,000.00 9/4/2020 & 9/18/2020"), (638, "no bid")],
+        [(56, "001-00000002-00")],
+        [(3, "20CI0002"), (56, "001-00000003-00"), (126, "Tester, Bob"), (262, "2 CR 2"),
+         (333, "Warsaw"), (532, "9/4/2020 & 9/18/2020"), (638, "Buyer"), (744, "$12,34.00")],
+    ]  # fmt: skip
+    runs = [[Text(x, 100.0 - i, s, 0) for x, s in line] for i, line in enumerate(page)]
+    monkeypatch.setattr(liens, "_block_lines", lambda *_: runs)
+    head, *rows = liens.pdf_block_rows(b"", config["pdf_blocks"])
+    first, second = (dict(zip(head, r, strict=True)) for r in rows)
+    assert (first["owner"].strip(), first["second_parcel"]) == ("Tester, Ann", "001-00000002-00")
+    assert (first["purchaser"], first["price"], first["sale_day"]) == ("no bid", "", "9/4/2020")
+    assert (second["owner"].strip(), second["tax_foreclosure"]) == ("Tester, Bob", "")
+    assert second["price"] == ""  # a misprinted amount is not guessed at

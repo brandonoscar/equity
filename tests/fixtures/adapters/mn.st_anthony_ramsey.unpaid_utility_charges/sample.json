@@ -1,0 +1,85 @@
+{
+ "rows": [
+  {
+   "account": "1‐2556‐01‐01",
+   "certified": "12,770.69",
+   "customer": "",
+   "file": "2021-10-12 utilities",
+   "parcel_number": "31‐30‐23‐33‐0088",
+   "service_address": ""
+  },
+  {
+   "account": "1‐1996‐01‐03",
+   "certified": "512.24",
+   "customer": "TESTOWNER 550E8C",
+   "file": "2021-10-12 utilities",
+   "parcel_number": "31‐30‐23‐24‐0007",
+   "service_address": "7377 TEST ST"
+  },
+  {
+   "account": "1‐1785‐01‐06",
+   "certified": "299.92",
+   "customer": "TESTOWNER B6F79A",
+   "file": "2021-10-12 utilities",
+   "parcel_number": "31‐30‐23‐44‐0111",
+   "service_address": "4825 TEST ST"
+  },
+  {
+   "account": "1‐2014‐03‐04",
+   "certified": "509.38",
+   "customer": "TESTOWNER FE123D",
+   "file": "2021-10-12 utilities",
+   "parcel_number": "31‐30‐23‐43‐0004",
+   "service_address": "7701 TEST ST"
+  },
+  {
+   "account": "1‐1843‐01‐02",
+   "certified": "553.02",
+   "customer": "TESTOWNER 9BDA3C",
+   "file": "2021-10-12 utilities",
+   "parcel_number": "31‐30‐23‐42‐0060",
+   "service_address": "2672 TEST ST"
+  },
+  {
+   "account": "1‐1890‐01‐02",
+   "certified": "554.79",
+   "customer": "TESTOWNER BE2118",
+   "file": "2021-10-12 utilities",
+   "parcel_number": "31‐30‐23‐42‐0051",
+   "service_address": "7766 TEST ST"
+  },
+  {
+   "account": "1‐1949‐01‐02",
+   "certified": "297.26",
+   "customer": "TESTOWNER 8A8A7E",
+   "file": "2021-10-12 utilities",
+   "parcel_number": "31‐30‐23‐42‐0125",
+   "service_address": "4931 TEST ST"
+  },
+  {
+   "account": "1‐4035‐02‐03",
+   "certified": "529.55",
+   "customer": "TESTOWNER EDC0FB",
+   "file": "2021-10-12 utilities",
+   "parcel_number": "31‐30‐23‐42‐0136",
+   "service_address": "3498 TEST ST"
+  },
+  {
+   "account": "1‐1813‐01‐02",
+   "certified": "638.43",
+   "customer": "TESTOWNER 5389C4",
+   "file": "2021-10-12 utilities",
+   "parcel_number": "31‐30‐23‐41‐0128",
+   "service_address": "5444 TEST ST"
+  },
+  {
+   "account": "1‐1815‐02‐06",
+   "certified": "57.21",
+   "customer": "TESTOWNER 4B1413",
+   "file": "2021-10-12 utilities",
+   "parcel_number": "31‐30‐23‐41‐0130",
+   "service_address": "8020 TEST ST"
+  }
+ ],
+ "url": "https://www.savmn.gov/AgendaCenter/ViewFile/Item/264?fileID=5940"
+}

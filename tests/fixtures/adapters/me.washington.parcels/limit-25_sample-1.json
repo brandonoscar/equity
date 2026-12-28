@@ -1,0 +1,333 @@
+{
+ "attributes": [
+  {
+   "MAPBKLOT": "14-04",
+   "OBJECTID": 1,
+   "Owner_Name": "TESTOWNER FD3665",
+   "Street_Name": "TESTOWNER 45E92D",
+   "Street_Num": "TESTOWNER 1621F7"
+  },
+  {
+   "MAPBKLOT": "07-20-A",
+   "OBJECTID": 2,
+   "Owner_Name": "TESTOWNER 919150",
+   "Street_Name": "TESTOWNER CAE2ED",
+   "Street_Num": "TESTOWNER F14600"
+  },
+  {
+   "MAPBKLOT": "07-20-B",
+   "OBJECTID": 3,
+   "Owner_Name": "TESTOWNER 7799D7",
+   "Street_Name": "TESTOWNER F9319D",
+   "Street_Num": "TESTOWNER 48A553"
+  },
+  {
+   "MAPBKLOT": "07-48-H",
+   "OBJECTID": 4,
+   "Owner_Name": "TESTOWNER 553BB4",
+   "Street_Name": "TESTOWNER AFC3FA",
+   "Street_Num": ""
+  },
+  {
+   "MAPBKLOT": "07-73-A",
+   "OBJECTID": 5,
+   "Owner_Name": "TESTOWNER A2FFA9",
+   "Street_Name": "TESTOWNER 73A231",
+   "Street_Num": "TESTOWNER 74ADD1"
+  },
+  {
+   "MAPBKLOT": "07-24-B",
+   "OBJECTID": 6,
+   "Owner_Name": "TESTOWNER 31722D",
+   "Street_Name": "TESTOWNER 10352E",
+   "Street_Num": "TESTOWNER 0E1841"
+  },
+  {
+   "MAPBKLOT": "07-73-B",
+   "OBJECTID": 7,
+   "Owner_Name": "TESTOWNER C766F2",
+   "Street_Name": "TESTOWNER A6B87C",
+   "Street_Num": "TESTOWNER 03CBB2"
+  },
+  {
+   "MAPBKLOT": "07-73-C",
+   "OBJECTID": 8,
+   "Owner_Name": "TESTOWNER 50F606",
+   "Street_Name": "TESTOWNER 008367",
+   "Street_Num": "TESTOWNER 6C5036"
+  },
+  {
+   "MAPBKLOT": "07-65-A",
+   "OBJECTID": 9,
+   "Owner_Name": "TESTOWNER 9D30A8",
+   "Street_Name": "TESTOWNER 008367",
+   "Street_Num": "TESTOWNER C6A249"
+  },
+  {
+   "MAPBKLOT": "07-21-B",
+   "OBJECTID": 10,
+   "Owner_Name": "TESTOWNER 74075B",
+   "Street_Name": "TESTOWNER F9319D",
+   "Street_Num": "TESTOWNER 780BDC"
+  },
+  {
+   "MAPBKLOT": "07-21-A",
+   "OBJECTID": 11,
+   "Owner_Name": "TESTOWNER 4B3ECE",
+   "Street_Name": "TESTOWNER B28A71",
+   "Street_Num": "TESTOWNER F14600"
+  },
+  {
+   "MAPBKLOT": "07-08",
+   "OBJECTID": 12,
+   "Owner_Name": "TESTOWNER 7799D7",
+   "Street_Name": "",
+   "Street_Num": "TESTOWNER F14600"
+  },
+  {
+   "MAPBKLOT": "10-21",
+   "OBJECTID": 13,
+   "Owner_Name": "TESTOWNER 91DA97",
+   "Street_Name": "TESTOWNER 5686F6",
+   "Street_Num": "TESTOWNER F14600"
+  },
+  {
+   "MAPBKLOT": "07-04",
+   "OBJECTID": 14,
+   "Owner_Name": "TESTOWNER 020B35 INC",
+   "Street_Name": "",
+   "Street_Num": "TESTOWNER F14600"
+  },
+  {
+   "MAPBKLOT": "19-57",
+   "OBJECTID": 15,
+   "Owner_Name": "TESTOWNER D1F25E",
+   "Street_Name": "TESTOWNER 325DCE",
+   "Street_Num": "TESTOWNER 48A553"
+  },
+  {
+   "MAPBKLOT": "19-62",
+   "OBJECTID": 16,
+   "Owner_Name": "TESTOWNER C63EDB",
+   "Street_Name": "TESTOWNER 325DCE",
+   "Street_Num": "TESTOWNER C60169"
+  },
+  {
+   "MAPBKLOT": "19-60",
+   "OBJECTID": 17,
+   "Owner_Name": "TESTOWNER B3EFA5",
+   "Street_Name": "TESTOWNER 325DCE",
+   "Street_Num": "TESTOWNER FD993E"
+  },
+  {
+   "MAPBKLOT": "19-59",
+   "OBJECTID": 18,
+   "Owner_Name": "TESTOWNER 2C28F7",
+   "Street_Name": "TESTOWNER 325DCE",
+   "Street_Num": "TESTOWNER B54D3A"
+  },
+  {
+   "MAPBKLOT": "06-62-C",
+   "OBJECTID": 19,
+   "Owner_Name": "TESTOWNER 6A9DBE",
+   "Street_Name": "TESTOWNER 325DCE",
+   "Street_Num": "TESTOWNER F14600"
+  },
+  {
+   "MAPBKLOT": "07-48-C",
+   "OBJECTID": 20,
+   "Owner_Name": "TESTOWNER 2CF553",
+   "Street_Name": "TESTOWNER 10352E",
+   "Street_Num": "TESTOWNER B28373"
+  },
+  {
+   "MAPBKLOT": "07-52",
+   "OBJECTID": 21,
+   "Owner_Name": "TESTOWNER F3E15B",
+   "Street_Name": "TESTOWNER 008367",
+   "Street_Num": "TESTOWNER A751CB"
+  },
+  {
+   "MAPBKLOT": "07-48-E",
+   "OBJECTID": 22,
+   "Owner_Name": "TESTOWNER 2CF553",
+   "Street_Name": "TESTOWNER 10352E",
+   "Street_Num": "TESTOWNER F14600"
+  },
+  {
+   "MAPBKLOT": "07-51",
+   "OBJECTID": 23,
+   "Owner_Name": "TESTOWNER A9C3AD",
+   "Street_Name": "TESTOWNER 10352E",
+   "Street_Num": "TESTOWNER FB33BE"
+  },
+  {
+   "MAPBKLOT": "07-48-D",
+   "OBJECTID": 24,
+   "Owner_Name": "TESTOWNER 476A5C",
+   "Street_Name": "TESTOWNER 10352E",
+   "Street_Num": "TESTOWNER DD240C"
+  },
+  {
+   "MAPBKLOT": "07-71",
+   "OBJECTID": 25,
+   "Owner_Name": "TESTOWNER 5E9AAD",
+   "Street_Name": "TESTOWNER 10352E",
+   "Street_Num": "TESTOWNER C359D4"
+  }
+ ],
+ "layer": "https://services8.arcgis.com/EvllkkFm8v8CygAm/arcgis/rest/services/Washington_Tax_Parcels/FeatureServer/1",
+ "shapes": [
+  {
+   "centroid": [
+    -69.3630449,
+    44.313102
+   ]
+  },
+  {
+   "centroid": [
+    -69.3882437,
+    44.2491026
+   ]
+  },
+  {
+   "centroid": [
+    -69.3912796,
+    44.2528318
+   ]
+  },
+  {
+   "centroid": [
+    -69.3825765,
+    44.2480694
+   ]
+  },
+  {
+   "centroid": [
+    -69.3783128,
+    44.2467178
+   ]
+  },
+  {
+   "centroid": [
+    -69.3731371,
+    44.2669301
+   ]
+  },
+  {
+   "centroid": [
+    -69.3782958,
+    44.2462635
+   ]
+  },
+  {
+   "centroid": [
+    -69.3794329,
+    44.2462674
+   ]
+  },
+  {
+   "centroid": [
+    -69.3697822,
+    44.2476738
+   ]
+  },
+  {
+   "centroid": [
+    -69.3890798,
+    44.2480755
+   ]
+  },
+  {
+   "centroid": [
+    -69.3885159,
+    44.2465677
+   ]
+  },
+  {
+   "centroid": [
+    -69.3984914,
+    44.2553708
+   ]
+  },
+  {
+   "centroid": [
+    -69.4050061,
+    44.2595284
+   ]
+  },
+  {
+   "centroid": [
+    -69.4004103,
+    44.2615605
+   ]
+  },
+  {
+   "centroid": [
+    -69.3787832,
+    44.275691
+   ]
+  },
+  {
+   "centroid": [
+    -69.3778176,
+    44.2766745
+   ]
+  },
+  {
+   "centroid": [
+    -69.3781451,
+    44.2764124
+   ]
+  },
+  {
+   "centroid": [
+    -69.3785377,
+    44.2761864
+   ]
+  },
+  {
+   "centroid": [
+    -69.3791485,
+    44.2757206
+   ]
+  },
+  {
+   "centroid": [
+    -69.3832512,
+    44.2471717
+   ]
+  },
+  {
+   "centroid": [
+    -69.3828411,
+    44.2460995
+   ]
+  },
+  {
+   "centroid": [
+    -69.3829027,
+    44.2466727
+   ]
+  },
+  {
+   "centroid": [
+    -69.3823726,
+    44.245704
+   ]
+  },
+  {
+   "centroid": [
+    -69.3835602,
+    44.2477116
+   ]
+  },
+  {
+   "centroid": [
+    -69.3814461,
+    44.2464067
+   ]
+  }
+ ],
+ "where": "(MAPBKLOT IS NOT NULL AND Owner_Name > ' ') AND (1=1)"
+}

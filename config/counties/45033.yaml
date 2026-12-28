@@ -1,0 +1,28 @@
+source_id: sc.dillon.parcels
+state: SC
+# Dillon County (SC) 2026 parcels joined to the assessor's records, published by the Pee Dee
+# Council of Governments: owner, mailing address, class, last sale (no values) (20,921 rows on
+# 2026-12-23, data last edited 2026-11).
+layer_url: https://services3.arcgis.com/kIUSrhB16MDdazrs/arcgis/rest/services/Dillon_County_Parcels2026/FeatureServer/0
+filter: "CAMA_PIN IS NOT NULL AND CAMA_PIN <> '' AND taxName > ' '"
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "033"}
+fields:
+  parcel_id: CAMA_PIN     # '026-00-00-217'
+  owner1: taxName
+  mail_line1: taxAddre2    # full street line (taxAddress is the same, cut at 20 characters)
+  mail_city_state_zip: {join: [taxAddre3, taxZipCode]}   # 'HAMER SC' + '29547'
+  year_built: taxYearBui
+  land_use_code: taxClass1   # assessment class, 'LR4' = 4% legal residence ratio
+  deed_book: taxDeedBoo
+  deed_page: taxDeedPag
+value_basis: "taxTotMktA and the other value totals are blank on every sampled row, so no values are mapped. taxClass1 codes start LR4 / LR6 / AG4; the layer does not define them, so they are not read as a homestead."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=529352db700e4a65a5e472caf1cd7e39
+  summary: "Pee Dee Regional Council of Governments (SC) ArcGIS Online organization (owner dshaw_PDCOG), item 'Dillon County Parcels2026', public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

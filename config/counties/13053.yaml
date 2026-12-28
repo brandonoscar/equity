@@ -1,0 +1,22 @@
+source_id: ga.chattahoochee.parcels
+state: GA
+# Chattahoochee County (GA) parcels with owner names, as published by the River Valley Regional
+# Commission (item 'ParcelsChattCo', owner RVRC_ELA) on the Georgia regional commissions' shared
+# ArcGIS Online organization. 1,785 rows on 2026-12-18, data last edited 2023-05-26 (the owner
+# is as of that file, not current); Owner_name blank on 4: parcel number and owner name only.
+layer_url: https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/ParcelsChattCo/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "053"}
+fields:
+  parcel_id: Parcel_num  # '001    0001' (whitespace removed in the key)
+  owner1: Owner_name     # all owners in one string
+value_basis: "No value fields are published, so no assessment facts are emitted. No owner mailing address or site address is in the layer. Total_acre (text, '75 AC') is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=c392c74dc29d40b48e36fbf3e9662949
+  summary: "River Valley Regional Commission (GA) item 'ParcelsChattCo' (owner RVRC_ELA) on the Georgia regional commissions' shared ArcGIS Online organization, public hosted feature service, no login, token or fee. The item's description, licenseInfo and accessInformation are empty and the service has no copyright text (read 2026-12-18); none of RVRC_ELA's other parcel items states a licence, and RVRC's GIS page (rivervalleyrc.org) says it releases public information under the Georgia Open Records Act (O.C.G.A. 50-18-70) with no use restriction. GDOT's conditions of use on RVRC's road-inventory items bind GDOT's data, not the parcels. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

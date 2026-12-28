@@ -1,0 +1,51 @@
+source_id: ak.lakepen.parcels
+state: AK
+# Lake and Peninsula Borough 'Lake and Peninsula Borough Cadastral' (ArcGIS Online item owner
+# lakeandpen, 'Cadastral GIS layers for Lake and Peninsula Borough', built with Alaska Map Company,
+# LLC; layer 5 'Parcels', 4,186 rows on 2026-12-18, data edited 2026-11-15): owner names and the
+# last recorded conveyance of each parcel (State Recorder's Office number, date and type). The
+# Borough levies no property tax: the layer carries no values, mailing or site address (those
+# columns are blank on every row), zoning or land use.
+# 391 rows with no ParcelID and 167 with a placeholder id ending '-00' (e.g. 'CLG-00-00', 71
+# rows) are left out by the filter. A few remaining ids repeat ('KKN-05-15', 24 polygons) and are
+# read as one parcel. FirstOwner is filled on 3,522 of the 3,628 kept rows, SecondOwner on about
+# 980. OriginalOwner / GeneralOwner (patentee and ownership class) are not mapped.
+layer_url: https://services5.arcgis.com/WksF4eh55tBXkYCI/arcgis/rest/services/LakeandPenCadastralOnline/FeatureServer/5
+filter: "ParcelID IS NOT NULL AND ParcelID <> '' AND ParcelID NOT LIKE '%-00'"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "164"}
+fields:
+  parcel_id: ParcelID    # 'EGK-03-48'
+  owner1: FirstOwner
+  owner2: SecondOwner
+  deed_number: DeedRecordNumber   # '2001-000168-0' (number within its recording district)
+  deed_date: {date_of: DeedRecordDate}
+  deed_type: DeedType
+deed_types:
+  "WARRANTY DEED": [DEED, "Warranty deed"]
+  "STAT WARRANTY DEED": [DEED, "Statutory warranty deed"]
+  "SPECIAL WARRANTY DEED": [DEED, "Special warranty deed"]
+  "W DEED": [DEED, "Warranty deed"]
+  "DEED": [DEED, "Deed"]
+  "QUITCLAIM DEED": [DEED, "Quitclaim deed"]
+  "QUITCLAIM": [DEED, "Quitclaim deed"]
+  "QUIT CLAIM DEED": [DEED, "Quitclaim deed"]
+  "STAT QUITCLAIM DEED": [DEED, "Statutory quitclaim deed"]
+  "PERSONAL REPRESENTATIVES DEED": [DEED, "Personal representative's deed"]
+  "PERSONAL REPRESENTATIVES QUITCLAIM DEED": [DEED, "Personal representative's quitclaim deed"]
+  "PATENT": [OTHER, "Patent"]
+  "CORRECTED PATENT": [OTHER, "Corrected patent"]
+  "INTERIM CONVEYANCE": [OTHER, "Interim conveyance (ANCSA)"]
+  "NATIVE ALLOTMENT": [OTHER, "Native allotment certificate"]
+  "CERTIFICATE OF OWNERSHIP": [OTHER, "Certificate of ownership"]
+  "TRUSTEE DEED": [OTHER, "Trustee deed"]
+value_basis: "No values: the Lake and Peninsula Borough levies no property tax and the layer's LandValue / ImprovedValue / TotalValue / TaxYear columns are blank on every row. DeedRecordNumber / DeedRecordDate / DeedType = the parcel's last recorded conveyance (State Recorder's Office document number in the parcel's recording district 305, 310 or 320, recording date, document type as the Borough lists it), written as an instrument linked to the parcel (no parties, no price); the deed types listed in deed_types are read (deeds as DEED; patents, ANCSA conveyances, allotments, certificates and trustee deeds as OTHER), and the other ~95 rarer types write nothing."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=9ddfc1810ebe41bc9567973e1dd902d2
+  summary: "Lake and Peninsula Borough public hosted feature service on ArcGIS Online (accessInformation 'Lake and Peninsula Borough, Alaska Map Company, LLC'), no login, token or fee. Item licenseInfo 'Public Domain' (read 2026-12-18). services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx, no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

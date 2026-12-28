@@ -1,0 +1,58 @@
+{
+ "attributes": [
+  {
+   "Owner": "TESTOWNER 47A688",
+   "Parcel": "0102100002",
+   "Site Address": "8402 TEST ST",
+   "Site City": "BAILEYVILLE",
+   "Year": "2025",
+   "_row": "0"
+  },
+  {
+   "Owner": "TESTOWNER 688402",
+   "Parcel": "0102100003",
+   "Site Address": "",
+   "Site City": "",
+   "Year": "2025",
+   "_row": "1"
+  },
+  {
+   "Owner": "TESTOWNER E3F168",
+   "Parcel": "0102200001",
+   "Site Address": "1935 TEST ST",
+   "Site City": "BAILEYVILLE",
+   "Year": "2025",
+   "_row": "2"
+  },
+  {
+   "Owner": "TESTOWNER AE5284",
+   "Parcel": "0102300002",
+   "Site Address": "3640 TEST ST",
+   "Site City": "BAILEYVILLE",
+   "Year": "2025",
+   "_row": "3"
+  },
+  {
+   "Owner": "TESTOWNER 688402",
+   "Parcel": "0102300004",
+   "Site Address": "",
+   "Site City": "BAILEYVILLE",
+   "Year": "2025",
+   "_row": "4"
+  },
+  {
+   "Owner": "TESTOWNER 518490",
+   "Parcel": "0102300005",
+   "Site Address": "",
+   "Site City": "",
+   "Year": "2025",
+   "_row": "5"
+  }
+ ],
+ "layer": "https://ogleil.devnetwedge.com",
+ "member": null,
+ "rows": [
+  0,
+  6
+ ]
+}

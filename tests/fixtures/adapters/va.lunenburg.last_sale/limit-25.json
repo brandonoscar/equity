@@ -1,0 +1,206 @@
+{
+ "layer": "https://services.arcgis.com/4fG3YBzBoefRGq66/arcgis/rest/services/Lunenburg_WL_P/FeatureServer/10",
+ "rows": [
+  {
+   "Most_Recent_Consideration": "365000",
+   "Most_Recent_Grantor": "TESTOWNER E3D5D8",
+   "Most_Recent_Instrument": "IN-23-0001250",
+   "Most_Recent_Sale_Date": "11/13/2023 12:00:00 AM",
+   "OBJECTID": 405,
+   "ParcelID": "001-0A-0-10"
+  },
+  {
+   "Most_Recent_Consideration": "0",
+   "Most_Recent_Grantor": "TESTOWNER 1D6DFD",
+   "Most_Recent_Instrument": "IN-21-0001337",
+   "Most_Recent_Sale_Date": "10/28/2021 12:00:00 AM",
+   "OBJECTID": 408,
+   "ParcelID": "081-0A-0-17I"
+  },
+  {
+   "Most_Recent_Consideration": "0",
+   "Most_Recent_Grantor": "TESTOWNER 492CB4",
+   "Most_Recent_Instrument": "IN-24-0000630",
+   "Most_Recent_Sale_Date": "6/5/2024 12:00:00 AM",
+   "OBJECTID": 412,
+   "ParcelID": "081-0A-0-20"
+  },
+  {
+   "Most_Recent_Consideration": "0",
+   "Most_Recent_Grantor": "TESTOWNER 596DE8",
+   "Most_Recent_Instrument": "IN-23-0001094",
+   "Most_Recent_Sale_Date": "10/4/2023 12:00:00 AM",
+   "OBJECTID": 413,
+   "ParcelID": "081-0A-0-20A"
+  },
+  {
+   "Most_Recent_Consideration": "15000",
+   "Most_Recent_Grantor": "TESTOWNER 9DF4E3",
+   "Most_Recent_Instrument": "DB-372-272",
+   "Most_Recent_Sale_Date": "11/8/2013 12:00:00 AM",
+   "OBJECTID": 415,
+   "ParcelID": "004-05-0-11"
+  },
+  {
+   "Most_Recent_Consideration": "0",
+   "Most_Recent_Grantor": "TESTOWNER AB9CDE",
+   "Most_Recent_Instrument": "IN-25-0001338",
+   "Most_Recent_Sale_Date": "11/10/2025 12:00:00 AM",
+   "OBJECTID": 416,
+   "ParcelID": "081-0A-0-21B"
+  },
+  {
+   "Most_Recent_Consideration": "0",
+   "Most_Recent_Grantor": "TESTOWNER 0E8367",
+   "Most_Recent_Instrument": "IN-20-0000630",
+   "Most_Recent_Sale_Date": "5/28/2020 12:00:00 AM",
+   "OBJECTID": 417,
+   "ParcelID": "081-0A-0-22"
+  },
+  {
+   "Most_Recent_Consideration": "0",
+   "Most_Recent_Grantor": "TESTOWNER 486993",
+   "Most_Recent_Instrument": "WB-CWF-250033",
+   "Most_Recent_Sale_Date": "4/4/2025 12:00:00 AM",
+   "OBJECTID": 420,
+   "ParcelID": "081-0A-0-25"
+  },
+  {
+   "Most_Recent_Consideration": "206000",
+   "Most_Recent_Grantor": "TESTOWNER CEEE65",
+   "Most_Recent_Instrument": "DB-412-719",
+   "Most_Recent_Sale_Date": "12/26/2019 12:00:00 AM",
+   "OBJECTID": 421,
+   "ParcelID": "081-0A-0-24"
+  },
+  {
+   "Most_Recent_Consideration": "325000",
+   "Most_Recent_Grantor": "TESTOWNER B64289",
+   "Most_Recent_Instrument": "IN-20-0000940",
+   "Most_Recent_Sale_Date": "8/7/2020 12:00:00 AM",
+   "OBJECTID": 422,
+   "ParcelID": "081-0A-0-27"
+  },
+  {
+   "Most_Recent_Consideration": "325000",
+   "Most_Recent_Grantor": "TESTOWNER B64289",
+   "Most_Recent_Instrument": "IN-20-0000940",
+   "Most_Recent_Sale_Date": "8/7/2020 12:00:00 AM",
+   "OBJECTID": 423,
+   "ParcelID": "081-0A-0-29B"
+  },
+  {
+   "Most_Recent_Consideration": "325000",
+   "Most_Recent_Grantor": "TESTOWNER D1C0F6",
+   "Most_Recent_Instrument": "IN-24-0000602",
+   "Most_Recent_Sale_Date": "5/30/2024 12:00:00 AM",
+   "OBJECTID": 425,
+   "ParcelID": "081-0A-0-27A"
+  },
+  {
+   "Most_Recent_Consideration": "325000",
+   "Most_Recent_Grantor": "TESTOWNER D1C0F6",
+   "Most_Recent_Instrument": "IN-24-0000602",
+   "Most_Recent_Sale_Date": "5/30/2024 12:00:00 AM",
+   "OBJECTID": 426,
+   "ParcelID": "081-0A-0-29"
+  },
+  {
+   "Most_Recent_Consideration": "27000",
+   "Most_Recent_Grantor": "TESTOWNER D9FD85",
+   "Most_Recent_Instrument": "IN-20-0001047",
+   "Most_Recent_Sale_Date": "8/28/2020 12:00:00 AM",
+   "OBJECTID": 428,
+   "ParcelID": "011-04-0-8"
+  },
+  {
+   "Most_Recent_Consideration": "0",
+   "Most_Recent_Grantor": "TESTOWNER 689A9D",
+   "Most_Recent_Instrument": "DB-377-464",
+   "Most_Recent_Sale_Date": "9/25/2014 12:00:00 AM",
+   "OBJECTID": 430,
+   "ParcelID": "081-0A-0-30A"
+  },
+  {
+   "Most_Recent_Consideration": "0",
+   "Most_Recent_Grantor": "TESTOWNER D8F617",
+   "Most_Recent_Instrument": "IN-24-0000396",
+   "Most_Recent_Sale_Date": "4/15/2024 12:00:00 AM",
+   "OBJECTID": 434,
+   "ParcelID": "081-0A-0-34"
+  },
+  {
+   "Most_Recent_Consideration": "20000",
+   "Most_Recent_Grantor": "TESTOWNER 1DF6AF",
+   "Most_Recent_Instrument": "IN-24-0000605",
+   "Most_Recent_Sale_Date": "5/31/2024 12:00:00 AM",
+   "OBJECTID": 439,
+   "ParcelID": "011-04-0-9"
+  },
+  {
+   "Most_Recent_Consideration": "0",
+   "Most_Recent_Grantor": "TESTOWNER 59F81E",
+   "Most_Recent_Instrument": "WB-35-5838",
+   "Most_Recent_Sale_Date": "5/19/2015 12:00:00 AM",
+   "OBJECTID": 440,
+   "ParcelID": "081-0A-0-37"
+  },
+  {
+   "Most_Recent_Consideration": "0",
+   "Most_Recent_Grantor": "TESTOWNER 416048",
+   "Most_Recent_Instrument": "IN-22-0000199",
+   "Most_Recent_Sale_Date": "2/25/2022 12:00:00 AM",
+   "OBJECTID": 442,
+   "ParcelID": "081-0A-0-37B"
+  },
+  {
+   "Most_Recent_Consideration": "0",
+   "Most_Recent_Grantor": "TESTOWNER 593292",
+   "Most_Recent_Instrument": "DB-364-542",
+   "Most_Recent_Sale_Date": "10/23/2012 12:00:00 AM",
+   "OBJECTID": 443,
+   "ParcelID": "081-0A-0-37C"
+  },
+  {
+   "Most_Recent_Consideration": "15000",
+   "Most_Recent_Grantor": "TESTOWNER 370CDC INC",
+   "Most_Recent_Instrument": "DB-321-803",
+   "Most_Recent_Sale_Date": "12/4/2006 12:00:00 AM",
+   "OBJECTID": 444,
+   "ParcelID": "081-0A-0-37D"
+  },
+  {
+   "Most_Recent_Consideration": "210000",
+   "Most_Recent_Grantor": "TESTOWNER 56C871",
+   "Most_Recent_Instrument": "DB-293-254",
+   "Most_Recent_Sale_Date": "3/24/2004 12:00:00 AM",
+   "OBJECTID": 445,
+   "ParcelID": "081-0A-0-38"
+  },
+  {
+   "Most_Recent_Consideration": "0",
+   "Most_Recent_Grantor": "TESTOWNER 761899",
+   "Most_Recent_Instrument": "IN-24-0000607",
+   "Most_Recent_Sale_Date": "6/3/2024 12:00:00 AM",
+   "OBJECTID": 446,
+   "ParcelID": "081-0A-0-38A"
+  },
+  {
+   "Most_Recent_Consideration": "0",
+   "Most_Recent_Grantor": "TESTOWNER 416048",
+   "Most_Recent_Instrument": "IN-22-0000201",
+   "Most_Recent_Sale_Date": "2/25/2022 12:00:00 AM",
+   "OBJECTID": 447,
+   "ParcelID": "081-0A-0-39"
+  },
+  {
+   "Most_Recent_Consideration": "0",
+   "Most_Recent_Grantor": "TESTOWNER 978A8B",
+   "Most_Recent_Instrument": "IN-25-0000258",
+   "Most_Recent_Sale_Date": "3/10/2025 12:00:00 AM",
+   "OBJECTID": 448,
+   "ParcelID": "081-0A-0-39A"
+  }
+ ],
+ "where": "(Most_Recent_Sale_Date > ' ')"
+}

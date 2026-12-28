@@ -1,0 +1,633 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "deeddt": 1732600800000,
+   "fileasname": "TESTOWNER 2ABA16",
+   "instrument": "20240000021079",
+   "ownerimpro": 356918,
+   "ownerland": 130000,
+   "ownermarke": 486918,
+   "page": " ",
+   "pid": 48052,
+   "streetcity": " ",
+   "streetnam": "TESTOWNER DD939C",
+   "streetnum": "TESTOWNER F7FF74",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER C7D0EA",
+   "streetzip": " ",
+   "valueyear": 2026,
+   "volume": " "
+  },
+  {
+   "FID": 2,
+   "deeddt": 1146200400000,
+   "fileasname": "TESTOWNER B20711",
+   "instrument": "0",
+   "ownerimpro": 646235,
+   "ownerland": 266900,
+   "ownermarke": 913135,
+   "page": "228",
+   "pid": 55829,
+   "streetcity": " ",
+   "streetnam": "TESTOWNER 3D2ECF",
+   "streetnum": "TESTOWNER BE41F2",
+   "streetpre": " ",
+   "streetsuf": " ",
+   "streetzip": " ",
+   "valueyear": 2026,
+   "volume": "4537"
+  },
+  {
+   "FID": 3,
+   "deeddt": null,
+   "fileasname": "TESTOWNER 669B23 LLC",
+   "instrument": " ",
+   "ownerimpro": 0,
+   "ownerland": 0,
+   "ownermarke": 0,
+   "page": " ",
+   "pid": 340772,
+   "streetcity": " ",
+   "streetnam": "TESTOWNER 67C12D",
+   "streetnum": "TESTOWNER 238FB0",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER C7D0EA",
+   "streetzip": " ",
+   "valueyear": 0,
+   "volume": " "
+  },
+  {
+   "FID": 4,
+   "deeddt": 1629954000000,
+   "fileasname": "TESTOWNER A0B9D5",
+   "instrument": " ",
+   "ownerimpro": 415784,
+   "ownerland": 135600,
+   "ownermarke": 551384,
+   "page": "0000023228",
+   "pid": 47229,
+   "streetcity": " ",
+   "streetnam": "TESTOWNER AA8093",
+   "streetnum": "TESTOWNER 1F2744",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER C7D0EA",
+   "streetzip": " ",
+   "valueyear": 2026,
+   "volume": "2021"
+  },
+  {
+   "FID": 5,
+   "deeddt": 1770357600000,
+   "fileasname": "TESTOWNER AF4C0D",
+   "instrument": "20260000003094",
+   "ownerimpro": 437682,
+   "ownerland": 195000,
+   "ownermarke": 632682,
+   "page": " ",
+   "pid": 54101,
+   "streetcity": "HEATH",
+   "streetnam": "TESTOWNER 35FCAF",
+   "streetnum": "TESTOWNER 342E18",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER C7D0EA",
+   "streetzip": "75032",
+   "valueyear": 2026,
+   "volume": " "
+  },
+  {
+   "FID": 6,
+   "deeddt": 1202277600000,
+   "fileasname": "TESTOWNER FC6651 LTD",
+   "instrument": " ",
+   "ownerimpro": 0,
+   "ownerland": 362245,
+   "ownermarke": 362245,
+   "page": "49",
+   "pid": 47423,
+   "streetcity": " ",
+   "streetnam": "TESTOWNER 0678F6",
+   "streetnum": " ",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER 302227",
+   "streetzip": " ",
+   "valueyear": 2026,
+   "volume": "5366"
+  },
+  {
+   "FID": 7,
+   "deeddt": 1495170000000,
+   "fileasname": "TESTOWNER 5341BE",
+   "instrument": " ",
+   "ownerimpro": 146614,
+   "ownerland": 85000,
+   "ownermarke": 231614,
+   "page": "0000008875",
+   "pid": 51986,
+   "streetcity": " ",
+   "streetnam": "TESTOWNER B5C0FC",
+   "streetnum": "TESTOWNER D6184B",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER C7D0EA",
+   "streetzip": " ",
+   "valueyear": 2026,
+   "volume": "2017"
+  },
+  {
+   "FID": 8,
+   "deeddt": 1720501200000,
+   "fileasname": "TESTOWNER BB2597",
+   "instrument": "20240000013050",
+   "ownerimpro": 747627,
+   "ownerland": 461887,
+   "ownermarke": 1209514,
+   "page": " ",
+   "pid": 48476,
+   "streetcity": " ",
+   "streetnam": "TESTOWNER 21693E",
+   "streetnum": "TESTOWNER A9CB14",
+   "streetpre": " ",
+   "streetsuf": " ",
+   "streetzip": " ",
+   "valueyear": 2026,
+   "volume": " "
+  },
+  {
+   "FID": 9,
+   "deeddt": null,
+   "fileasname": "TESTOWNER 443A0D LLC",
+   "instrument": " ",
+   "ownerimpro": 0,
+   "ownerland": 0,
+   "ownermarke": 0,
+   "page": " ",
+   "pid": 340053,
+   "streetcity": "ROCKWALL",
+   "streetnam": "TESTOWNER 7376FC",
+   "streetnum": "TESTOWNER 53134D",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER 650C10",
+   "streetzip": "75087",
+   "valueyear": 0,
+   "volume": " "
+  },
+  {
+   "FID": 10,
+   "deeddt": 1110866400000,
+   "fileasname": "TESTOWNER D8B820",
+   "instrument": "0",
+   "ownerimpro": 203154,
+   "ownerland": 123300,
+   "ownermarke": 326454,
+   "page": "00243",
+   "pid": 58922,
+   "streetcity": " ",
+   "streetnam": "TESTOWNER 27D184",
+   "streetnum": "TESTOWNER 5A01F5",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER C7D0EA",
+   "streetzip": " ",
+   "valueyear": 2026,
+   "volume": "03927"
+  },
+  {
+   "FID": 11,
+   "deeddt": null,
+   "fileasname": "TESTOWNER 669B23 LLC",
+   "instrument": " ",
+   "ownerimpro": 0,
+   "ownerland": 0,
+   "ownermarke": 0,
+   "page": " ",
+   "pid": 340774,
+   "streetcity": " ",
+   "streetnam": "TESTOWNER 67C12D",
+   "streetnum": "TESTOWNER E852C9",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER C7D0EA",
+   "streetzip": " ",
+   "valueyear": 0,
+   "volume": " "
+  },
+  {
+   "FID": 12,
+   "deeddt": 815119200000,
+   "fileasname": "TESTOWNER 86A14E",
+   "instrument": "0",
+   "ownerimpro": 284419,
+   "ownerland": 202000,
+   "ownermarke": 486419,
+   "page": "183",
+   "pid": 20420,
+   "streetcity": " ",
+   "streetnam": "TESTOWNER 9632DE",
+   "streetnum": "TESTOWNER DF3A5D",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER C7D0EA",
+   "streetzip": " ",
+   "valueyear": 2026,
+   "volume": "1058"
+  },
+  {
+   "FID": 13,
+   "deeddt": 1398920400000,
+   "fileasname": "TESTOWNER 5FAEC0",
+   "instrument": " ",
+   "ownerimpro": 218000,
+   "ownerland": 224000,
+   "ownermarke": 442000,
+   "page": "0000006088",
+   "pid": 20352,
+   "streetcity": " ",
+   "streetnam": "TESTOWNER 13BADA",
+   "streetnum": "TESTOWNER 425FC4",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER C7D0EA",
+   "streetzip": " ",
+   "valueyear": 2026,
+   "volume": "2014"
+  },
+  {
+   "FID": 14,
+   "deeddt": 1625720400000,
+   "fileasname": "TESTOWNER 7439EA",
+   "instrument": " ",
+   "ownerimpro": 144837,
+   "ownerland": 183600,
+   "ownermarke": 328437,
+   "page": "18496",
+   "pid": 53396,
+   "streetcity": " ",
+   "streetnam": "TESTOWNER 4633EE",
+   "streetnum": "TESTOWNER 893D23",
+   "streetpre": " ",
+   "streetsuf": " ",
+   "streetzip": " ",
+   "valueyear": 2026,
+   "volume": "2021"
+  },
+  {
+   "FID": 15,
+   "deeddt": 1583215200000,
+   "fileasname": "TESTOWNER 623B2D",
+   "instrument": " ",
+   "ownerimpro": 828664,
+   "ownerland": 300000,
+   "ownermarke": 1128664,
+   "page": "0000004597",
+   "pid": 58826,
+   "streetcity": "HEATH",
+   "streetnam": "TESTOWNER 8744DD",
+   "streetnum": "TESTOWNER E0546A",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER 2064BD",
+   "streetzip": "75032",
+   "valueyear": 2026,
+   "volume": "2020"
+  },
+  {
+   "FID": 16,
+   "deeddt": 1060664400000,
+   "fileasname": "TESTOWNER 859AAF",
+   "instrument": "0",
+   "ownerimpro": 403880,
+   "ownerland": 145000,
+   "ownermarke": 548880,
+   "page": "40",
+   "pid": 56091,
+   "streetcity": " ",
+   "streetnam": "TESTOWNER 3D10F6",
+   "streetnum": "TESTOWNER CFA76C",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER 650C10",
+   "streetzip": " ",
+   "valueyear": 2026,
+   "volume": "3150"
+  },
+  {
+   "FID": 17,
+   "deeddt": 1377752400000,
+   "fileasname": "TESTOWNER 0DE3C3",
+   "instrument": "495662",
+   "ownerimpro": 428907,
+   "ownerland": 242000,
+   "ownermarke": 670907,
+   "page": "175",
+   "pid": 46533,
+   "streetcity": "HEATH",
+   "streetnam": "TESTOWNER E72489",
+   "streetnum": "TESTOWNER A8A471",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER C7D0EA",
+   "streetzip": "75032",
+   "valueyear": 2026,
+   "volume": "7372"
+  },
+  {
+   "FID": 18,
+   "deeddt": 1529384400000,
+   "fileasname": " ",
+   "instrument": " ",
+   "ownerimpro": 366530,
+   "ownerland": 192500,
+   "ownermarke": 559030,
+   "page": "0000010853",
+   "pid": 50877,
+   "streetcity": " ",
+   "streetnam": "TESTOWNER 17D7BE",
+   "streetnum": "TESTOWNER 0463F9",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER C7D0EA",
+   "streetzip": " ",
+   "valueyear": 2026,
+   "volume": "2018"
+  },
+  {
+   "FID": 19,
+   "deeddt": 1009432800000,
+   "fileasname": "TESTOWNER 2F485D",
+   "instrument": "0",
+   "ownerimpro": 145461,
+   "ownerland": 134400,
+   "ownermarke": 279861,
+   "page": "249",
+   "pid": 54331,
+   "streetcity": " ",
+   "streetnam": "TESTOWNER 8C5364",
+   "streetnum": "TESTOWNER 3A67D2",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER 650C10",
+   "streetzip": " ",
+   "valueyear": 2026,
+   "volume": "2372"
+  },
+  {
+   "FID": 20,
+   "deeddt": 1764050400000,
+   "fileasname": "TESTOWNER 31C488",
+   "instrument": "20250000021749",
+   "ownerimpro": 295611,
+   "ownerland": 130950,
+   "ownermarke": 426561,
+   "page": " ",
+   "pid": 56666,
+   "streetcity": " ",
+   "streetnam": "TESTOWNER B89267",
+   "streetnum": "TESTOWNER 9A2B26",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER 650C10",
+   "streetzip": " ",
+   "valueyear": 2026,
+   "volume": " "
+  },
+  {
+   "FID": 21,
+   "deeddt": 1620795600000,
+   "fileasname": "TESTOWNER C36500 LLC",
+   "instrument": " ",
+   "ownerimpro": 0,
+   "ownerland": 720970,
+   "ownermarke": 720970,
+   "page": "0000012970",
+   "pid": 51895,
+   "streetcity": " ",
+   "streetnam": "TESTOWNER 3CE6C5",
+   "streetnum": " ",
+   "streetpre": "TESTOWNER E95B23",
+   "streetsuf": " ",
+   "streetzip": " ",
+   "valueyear": 2026,
+   "volume": "2021"
+  },
+  {
+   "FID": 22,
+   "deeddt": 1138946400000,
+   "fileasname": "TESTOWNER 8D291C",
+   "instrument": "0",
+   "ownerimpro": 199483,
+   "ownerland": 123300,
+   "ownermarke": 322783,
+   "page": "109",
+   "pid": 58895,
+   "streetcity": " ",
+   "streetnam": "TESTOWNER AE397D",
+   "streetnum": "TESTOWNER 5FDDD7",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER C7D0EA",
+   "streetzip": " ",
+   "valueyear": 2026,
+   "volume": "4410"
+  },
+  {
+   "FID": 23,
+   "deeddt": 1724130000000,
+   "fileasname": "TESTOWNER 8D4B0D",
+   "instrument": "20240000014727",
+   "ownerimpro": 232820,
+   "ownerland": 140000,
+   "ownermarke": 372820,
+   "page": " ",
+   "pid": 48180,
+   "streetcity": " ",
+   "streetnam": "TESTOWNER D2E36A",
+   "streetnum": "TESTOWNER 9F090A",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER C7D0EA",
+   "streetzip": " ",
+   "valueyear": 2026,
+   "volume": " "
+  },
+  {
+   "FID": 24,
+   "deeddt": 1123218000000,
+   "fileasname": "TESTOWNER DFDE8D",
+   "instrument": "0",
+   "ownerimpro": 588443,
+   "ownerland": 130000,
+   "ownermarke": 718443,
+   "page": "11",
+   "pid": 57671,
+   "streetcity": " ",
+   "streetnam": "TESTOWNER ADDD1B",
+   "streetnum": "TESTOWNER A3497E",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER C7D0EA",
+   "streetzip": " ",
+   "valueyear": 2026,
+   "volume": "4145"
+  },
+  {
+   "FID": 25,
+   "deeddt": 1280898000000,
+   "fileasname": "TESTOWNER 6A2C60",
+   "instrument": " ",
+   "ownerimpro": 328685,
+   "ownerland": 130000,
+   "ownermarke": 458685,
+   "page": "190",
+   "pid": 57658,
+   "streetcity": " ",
+   "streetnam": "TESTOWNER ADDD1B",
+   "streetnum": "TESTOWNER 721C10",
+   "streetpre": " ",
+   "streetsuf": "TESTOWNER C7D0EA",
+   "streetzip": " ",
+   "valueyear": 2026,
+   "volume": "6191"
+  }
+ ],
+ "layer": "https://services9.arcgis.com/9RjmpzvuPPeYSNdf/arcgis/rest/services/CAD_Data_to_Address_Lookup/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -96.4780458,
+    32.9462431
+   ]
+  },
+  {
+   "centroid": [
+    -96.3154498,
+    32.8453062
+   ]
+  },
+  {
+   "centroid": [
+    -96.5167244,
+    32.9678267
+   ]
+  },
+  {
+   "centroid": [
+    -96.5150219,
+    32.8986414
+   ]
+  },
+  {
+   "centroid": [
+    -96.4526944,
+    32.8729688
+   ]
+  },
+  {
+   "centroid": [
+    -96.4534845,
+    32.9189053
+   ]
+  },
+  {
+   "centroid": [
+    -96.3427494,
+    32.9575628
+   ]
+  },
+  {
+   "centroid": [
+    -96.428602,
+    32.9784089
+   ]
+  },
+  {
+   "centroid": [
+    -96.4109623,
+    32.8845479
+   ]
+  },
+  {
+   "centroid": [
+    -96.4334419,
+    32.8976152
+   ]
+  },
+  {
+   "centroid": [
+    -96.5167142,
+    32.9680758
+   ]
+  },
+  {
+   "centroid": [
+    -96.4695774,
+    32.9328687
+   ]
+  },
+  {
+   "centroid": [
+    -96.4758835,
+    32.9323154
+   ]
+  },
+  {
+   "centroid": [
+    -96.3536659,
+    32.8861868
+   ]
+  },
+  {
+   "centroid": [
+    -96.4763264,
+    32.8512048
+   ]
+  },
+  {
+   "centroid": [
+    -96.330285,
+    32.9518379
+   ]
+  },
+  {
+   "centroid": [
+    -96.4722042,
+    32.8737791
+   ]
+  },
+  {
+   "centroid": [
+    -96.4795758,
+    32.897698
+   ]
+  },
+  {
+   "centroid": [
+    -96.4408116,
+    32.9003561
+   ]
+  },
+  {
+   "centroid": [
+    -96.4707621,
+    32.9637145
+   ]
+  },
+  {
+   "centroid": [
+    -96.3450255,
+    32.9604043
+   ]
+  },
+  {
+   "centroid": [
+    -96.4375727,
+    32.8924545
+   ]
+  },
+  {
+   "centroid": [
+    -96.480652,
+    32.9449047
+   ]
+  },
+  {
+   "centroid": [
+    -96.4828583,
+    32.9424899
+   ]
+  },
+  {
+   "centroid": [
+    -96.4777762,
+    32.9431799
+   ]
+  }
+ ],
+ "where": "1=1"
+}

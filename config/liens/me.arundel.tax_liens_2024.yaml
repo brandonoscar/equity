@@ -1,0 +1,41 @@
+source_id: me.arundel.tax_liens_2024
+state: ME
+county_fips: "23031"   # York County (Arundel)
+# Town of Arundel 2024-2025 annual report, 'Outstanding taxes, liens & foreclosures, as of May 15,
+# 2025': the '2024 tax liens' table, 40 rows of name, map/lot and unpaid principal, $61,798.47 in
+# all; no total is printed. The date is the list's own. Maine tax liens foreclose on their own 18
+# months after filing (36 M.R.S. s. 943); the list is a snapshot, so a lien on it may have been
+# paid since. The report's personal property lists ($6,438.36) and its one foreclosure row are not
+# read. Debt kind: tax_delinquency.
+api: pdf
+url: https://arundelmaine.org/vertical/sites/%7BD63E0E70-9926-49A9-AFBA-B7C340B02A1F%7D/uploads/Town_of_Arundel_Annual_Report_2024-2025.pdf
+header: 'MAP/LOT'
+pdf_engine: pdfminer
+pdf_blocks:
+  pages: '^12 .{8,20}OUTSTANDING TAXES'
+  run_sep: ' | '
+  min_x: '0'
+  drop: '^(?!.*[0-9]{3}-[0-9]{3})'
+  start: '[0-9]{3}-[0-9]{3}'
+  fields:
+    taxpayer: '^\s*(\S.*?)\s*\|\s*[0-9]{3}-[0-9]{3}'
+    map_lot: '\|\s*([0-9]{3}-[0-9]{3}[0-9A-Z-]*)'
+    amount: '\$\s*([0-9][0-9,]*\.[0-9]{2})'
+listed_on: listed_on
+list_date: 2025-05-15
+date_field: listed_on
+positive_amount: true
+uid: [map_lot, taxpayer, amount]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Town of Arundel 2024 tax lien
+amount: amount
+parties:
+  - {role: debtor, name: taxpayer}
+  - {role: creditor, const: Town of Arundel, person_names: false}
+parcel: {kind: pin, field: map_lot, rewrite: {pattern: '^', replace: '31030_'}}   # = me.statewide.parcels STATE_ID; 28 of the 40 match
+terms:
+  url: https://arundelmaine.org/
+  summary: "Town of Arundel ME annual report, a free PDF, no login, CAPTCHA or fee. No terms of use found on the site (home page links read 2026-12-23: none on automated access, scraping, data mining, bulk copying or non-commercial use); robots.txt allows the path."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

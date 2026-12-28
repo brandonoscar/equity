@@ -1,0 +1,206 @@
+{
+ "layer": "https://taxmaps.traviscountytx.gov/arcgis/rest/services/Parcels/MapServer/0",
+ "rows": [
+  {
+   "OBJECTID": 369992,
+   "PROP_ID": 100008,
+   "deed_book_id": null,
+   "deed_book_page": " ",
+   "deed_date": 1388469600000,
+   "deed_num": "2014035621TR"
+  },
+  {
+   "OBJECTID": 369993,
+   "PROP_ID": 100012,
+   "deed_book_id": null,
+   "deed_book_page": " ",
+   "deed_date": 1321941600000,
+   "deed_num": "2011172140TR"
+  },
+  {
+   "OBJECTID": 369994,
+   "PROP_ID": 100015,
+   "deed_book_id": null,
+   "deed_book_page": "00000",
+   "deed_date": 992322000000,
+   "deed_num": "2001096152TR"
+  },
+  {
+   "OBJECTID": 369995,
+   "PROP_ID": 100018,
+   "deed_book_id": null,
+   "deed_book_page": " ",
+   "deed_date": 1395723600000,
+   "deed_num": "2014043470TR"
+  },
+  {
+   "OBJECTID": 369996,
+   "PROP_ID": 100020,
+   "deed_book_id": null,
+   "deed_book_page": " ",
+   "deed_date": 1169100000000,
+   "deed_num": "2007035338TR"
+  },
+  {
+   "OBJECTID": 369997,
+   "PROP_ID": 100022,
+   "deed_book_id": null,
+   "deed_book_page": "01225",
+   "deed_date": 812610000000,
+   "deed_num": " "
+  },
+  {
+   "OBJECTID": 369998,
+   "PROP_ID": 100023,
+   "deed_book_id": null,
+   "deed_book_page": "01225",
+   "deed_date": 812610000000,
+   "deed_num": " "
+  },
+  {
+   "OBJECTID": 369999,
+   "PROP_ID": 100024,
+   "deed_book_id": null,
+   "deed_book_page": "01225",
+   "deed_date": 812610000000,
+   "deed_num": " "
+  },
+  {
+   "OBJECTID": 370000,
+   "PROP_ID": 100025,
+   "deed_book_id": null,
+   "deed_book_page": "01225",
+   "deed_date": 812610000000,
+   "deed_num": " "
+  },
+  {
+   "OBJECTID": 370001,
+   "PROP_ID": 100026,
+   "deed_book_id": null,
+   "deed_book_page": " ",
+   "deed_date": 1393912800000,
+   "deed_num": "2014042588TR"
+  },
+  {
+   "OBJECTID": 370002,
+   "PROP_ID": 100027,
+   "deed_book_id": null,
+   "deed_book_page": " ",
+   "deed_date": 1337490000000,
+   "deed_num": "2012094380TR"
+  },
+  {
+   "OBJECTID": 370003,
+   "PROP_ID": 100028,
+   "deed_book_id": null,
+   "deed_book_page": " ",
+   "deed_date": 1378184400000,
+   "deed_num": "2013189866TR"
+  },
+  {
+   "OBJECTID": 370004,
+   "PROP_ID": 100029,
+   "deed_book_id": null,
+   "deed_book_page": " ",
+   "deed_date": 1692248400000,
+   "deed_num": "2023094559"
+  },
+  {
+   "OBJECTID": 370005,
+   "PROP_ID": 100030,
+   "deed_book_id": null,
+   "deed_book_page": " ",
+   "deed_date": 1386050400000,
+   "deed_num": "2014021939TR"
+  },
+  {
+   "OBJECTID": 370006,
+   "PROP_ID": 100033,
+   "deed_book_id": null,
+   "deed_book_page": " ",
+   "deed_date": 1170136800000,
+   "deed_num": "2007023029TR"
+  },
+  {
+   "OBJECTID": 370007,
+   "PROP_ID": 100036,
+   "deed_book_id": null,
+   "deed_book_page": " ",
+   "deed_date": 1170136800000,
+   "deed_num": "2007023029TR"
+  },
+  {
+   "OBJECTID": 370008,
+   "PROP_ID": 100037,
+   "deed_book_id": null,
+   "deed_book_page": " ",
+   "deed_date": 1456466400000,
+   "deed_num": "2016029139"
+  },
+  {
+   "OBJECTID": 370009,
+   "PROP_ID": 100038,
+   "deed_book_id": null,
+   "deed_book_page": " ",
+   "deed_date": 1664168400000,
+   "deed_num": "2022161286"
+  },
+  {
+   "OBJECTID": 370010,
+   "PROP_ID": 100039,
+   "deed_book_id": null,
+   "deed_book_page": " ",
+   "deed_date": 1600059600000,
+   "deed_num": "2020168441"
+  },
+  {
+   "OBJECTID": 370011,
+   "PROP_ID": 100040,
+   "deed_book_id": null,
+   "deed_book_page": " ",
+   "deed_date": 1536901200000,
+   "deed_num": "2018150347"
+  },
+  {
+   "OBJECTID": 370012,
+   "PROP_ID": 100041,
+   "deed_book_id": null,
+   "deed_book_page": "01602",
+   "deed_date": 884930400000,
+   "deed_num": " "
+  },
+  {
+   "OBJECTID": 370013,
+   "PROP_ID": 100042,
+   "deed_book_id": null,
+   "deed_book_page": "00807",
+   "deed_date": 236581200000,
+   "deed_num": " "
+  },
+  {
+   "OBJECTID": 370014,
+   "PROP_ID": 100044,
+   "deed_book_id": null,
+   "deed_book_page": "00222",
+   "deed_date": 1114750800000,
+   "deed_num": " "
+  },
+  {
+   "OBJECTID": 370015,
+   "PROP_ID": 100045,
+   "deed_book_id": null,
+   "deed_book_page": " ",
+   "deed_date": 1603861200000,
+   "deed_num": "2020208153"
+  },
+  {
+   "OBJECTID": 370016,
+   "PROP_ID": 100046,
+   "deed_book_id": null,
+   "deed_book_page": " ",
+   "deed_date": 1387432800000,
+   "deed_num": "2013222821TR"
+  }
+ ],
+ "where": "(deed_date >= DATE '1901-01-01' AND deed_date <= CURRENT_TIMESTAMP)"
+}

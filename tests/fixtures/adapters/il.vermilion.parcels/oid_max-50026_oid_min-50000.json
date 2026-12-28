@@ -1,0 +1,502 @@
+{
+ "attributes": [
+  {
+   "class_code": "0040",
+   "objectid": 50000,
+   "owner_address": "2891 TEST ST",
+   "owner_city": "TILTON",
+   "owner_name": "TESTOWNER 64E208",
+   "owner_state": "IL",
+   "owner_zip": "61833",
+   "parcel_id": "23-20-102-012",
+   "site_address": "6880 TEST ST",
+   "site_city": "TILTON",
+   "site_zip": "61833"
+  },
+  {
+   "class_code": "0030",
+   "objectid": 50001,
+   "owner_address": "8298 TEST ST",
+   "owner_city": "TILTON",
+   "owner_name": "TESTOWNER D7DE29",
+   "owner_state": "IL",
+   "owner_zip": "61833",
+   "parcel_id": "23-20-102-015",
+   "site_address": "4403 TEST ST",
+   "site_city": "TILTON",
+   "site_zip": "61833"
+  },
+  {
+   "class_code": "0040",
+   "objectid": 50002,
+   "owner_address": "8298 TEST ST",
+   "owner_city": "TILTON",
+   "owner_name": "TESTOWNER D7DE29",
+   "owner_state": "IL",
+   "owner_zip": "61833",
+   "parcel_id": "23-20-102-054",
+   "site_address": "4403 TEST ST",
+   "site_city": "TILTON",
+   "site_zip": "61833"
+  },
+  {
+   "class_code": "0040",
+   "objectid": 50003,
+   "owner_address": "935 TEST ST",
+   "owner_city": "WESTVILLE",
+   "owner_name": "TESTOWNER 94E5C7",
+   "owner_state": "IL",
+   "owner_zip": "61883",
+   "parcel_id": "23-20-103-025",
+   "site_address": "1432 TEST ST",
+   "site_city": "TILTON",
+   "site_zip": "61833"
+  },
+  {
+   "class_code": "0030",
+   "objectid": 50004,
+   "owner_address": "935 TEST ST",
+   "owner_city": "WESTVILLE",
+   "owner_name": "TESTOWNER 94E5C7",
+   "owner_state": "IL",
+   "owner_zip": "61883",
+   "parcel_id": "23-20-103-026",
+   "site_address": "",
+   "site_city": null,
+   "site_zip": null
+  },
+  {
+   "class_code": "0030",
+   "objectid": 50005,
+   "owner_address": "8281 TEST ST",
+   "owner_city": "TILTON",
+   "owner_name": "TESTOWNER FC60E1",
+   "owner_state": "IL",
+   "owner_zip": "61833",
+   "parcel_id": "23-20-103-028",
+   "site_address": "",
+   "site_city": null,
+   "site_zip": null
+  },
+  {
+   "class_code": "0060",
+   "objectid": 50006,
+   "owner_address": "702 TEST ST",
+   "owner_city": "TILTON",
+   "owner_name": "TESTOWNER EBE1AB LLC",
+   "owner_state": "IL",
+   "owner_zip": "61833",
+   "parcel_id": "23-19-201-040",
+   "site_address": "3036 TEST ST",
+   "site_city": "TILTON",
+   "site_zip": "61833"
+  },
+  {
+   "class_code": "0040",
+   "objectid": 50007,
+   "owner_address": "4283 TEST ST",
+   "owner_city": "TILTON",
+   "owner_name": "TESTOWNER 085412",
+   "owner_state": "IL",
+   "owner_zip": "61833",
+   "parcel_id": "23-19-201-076",
+   "site_address": "7017 TEST ST",
+   "site_city": "TILTON",
+   "site_zip": "61833"
+  },
+  {
+   "class_code": "0060",
+   "objectid": 50008,
+   "owner_address": "6670 TEST ST",
+   "owner_city": "WESTVILLE",
+   "owner_name": "TESTOWNER 911693 CO",
+   "owner_state": "IL",
+   "owner_zip": "61883",
+   "parcel_id": "23-19-201-084",
+   "site_address": "6127 TEST ST",
+   "site_city": "TILTON",
+   "site_zip": "61833"
+  },
+  {
+   "class_code": "0040",
+   "objectid": 50009,
+   "owner_address": "877 TEST ST",
+   "owner_city": "TILTON",
+   "owner_name": "TESTOWNER 0526A0",
+   "owner_state": "IL",
+   "owner_zip": "61833",
+   "parcel_id": "23-19-201-086",
+   "site_address": "7231 TEST ST",
+   "site_city": "TILTON",
+   "site_zip": "61833"
+  },
+  {
+   "class_code": "0060",
+   "objectid": 50010,
+   "owner_address": "3459 TEST ST",
+   "owner_city": "TILTON",
+   "owner_name": "TESTOWNER D40865 INC",
+   "owner_state": "IL",
+   "owner_zip": "61833",
+   "parcel_id": "23-19-201-090",
+   "site_address": "5725 TEST ST",
+   "site_city": "TILTON",
+   "site_zip": "61833"
+  },
+  {
+   "class_code": "0090",
+   "objectid": 50011,
+   "owner_address": "476 TEST ST",
+   "owner_city": "TILTON",
+   "owner_name": "TESTOWNER 1BC611",
+   "owner_state": "IL",
+   "owner_zip": "61833",
+   "parcel_id": "23-20-604-015",
+   "site_address": "1434 TEST ST",
+   "site_city": "TILTON",
+   "site_zip": "61833"
+  },
+  {
+   "class_code": "0090",
+   "objectid": 50012,
+   "owner_address": "8778 TEST ST",
+   "owner_city": "DANVILLE",
+   "owner_name": "TESTOWNER E3E42B",
+   "owner_state": "IL",
+   "owner_zip": "61834",
+   "parcel_id": "23-20-605-001",
+   "site_address": "3123 TEST ST",
+   "site_city": "DANVILLE",
+   "site_zip": "61832"
+  },
+  {
+   "class_code": "0090",
+   "objectid": 50013,
+   "owner_address": "4031 TEST ST",
+   "owner_city": "TILTON",
+   "owner_name": "TESTOWNER 59D83B",
+   "owner_state": "IL",
+   "owner_zip": "61833",
+   "parcel_id": "23-20-609-022",
+   "site_address": "",
+   "site_city": null,
+   "site_zip": null
+  },
+  {
+   "class_code": "0090",
+   "objectid": 50014,
+   "owner_address": "4031 TEST ST",
+   "owner_city": "TILTON",
+   "owner_name": "TESTOWNER 59D83B",
+   "owner_state": "IL",
+   "owner_zip": "61833",
+   "parcel_id": "23-20-609-024",
+   "site_address": "",
+   "site_city": null,
+   "site_zip": null
+  },
+  {
+   "class_code": "0030",
+   "objectid": 50015,
+   "owner_address": "345 TEST ST",
+   "owner_city": "DANVILLE",
+   "owner_name": "TESTOWNER A7EC79",
+   "owner_state": "IL",
+   "owner_zip": "61832",
+   "parcel_id": "23-21-100-004",
+   "site_address": "7861 TEST ST",
+   "site_city": "DANVILLE",
+   "site_zip": "61832"
+  },
+  {
+   "class_code": "0040",
+   "objectid": 50016,
+   "owner_address": "5244 TEST ST",
+   "owner_city": "DANVILLE",
+   "owner_name": "TESTOWNER 3A5C71",
+   "owner_state": "IL",
+   "owner_zip": "61832",
+   "parcel_id": "23-21-100-010",
+   "site_address": "8479 TEST ST",
+   "site_city": "DANVILLE",
+   "site_zip": "61832"
+  },
+  {
+   "class_code": "0011",
+   "objectid": 50017,
+   "owner_address": "2025 TEST ST",
+   "owner_city": "COUNTRY CLUB HILLS",
+   "owner_name": "TESTOWNER 699807",
+   "owner_state": "IL",
+   "owner_zip": "60478",
+   "parcel_id": "23-21-100-012",
+   "site_address": "1359 TEST ST",
+   "site_city": "DANVILLE",
+   "site_zip": "61832"
+  },
+  {
+   "class_code": "0040",
+   "objectid": 50018,
+   "owner_address": "6945 TEST ST",
+   "owner_city": "DANVILLE",
+   "owner_name": "TESTOWNER A8D390",
+   "owner_state": "IL",
+   "owner_zip": "61832",
+   "parcel_id": "23-21-100-026",
+   "site_address": "6574 TEST ST",
+   "site_city": "DANVILLE",
+   "site_zip": "61832"
+  },
+  {
+   "class_code": "0040",
+   "objectid": 50019,
+   "owner_address": "3630 TEST ST",
+   "owner_city": "DANVILLE",
+   "owner_name": "TESTOWNER 41D7F5",
+   "owner_state": "IL",
+   "owner_zip": "61832",
+   "parcel_id": "23-21-101-005",
+   "site_address": "145 TEST ST",
+   "site_city": "DANVILLE",
+   "site_zip": "61832"
+  },
+  {
+   "class_code": "0040",
+   "objectid": 50020,
+   "owner_address": "907 TEST ST",
+   "owner_city": "DANVILLE",
+   "owner_name": "TESTOWNER 78B2CC",
+   "owner_state": "IL",
+   "owner_zip": "61832",
+   "parcel_id": "23-21-101-006",
+   "site_address": "6659 TEST ST",
+   "site_city": "DANVILLE",
+   "site_zip": "61832"
+  },
+  {
+   "class_code": "0040",
+   "objectid": 50021,
+   "owner_address": "513 TEST ST",
+   "owner_city": "DANVILLE",
+   "owner_name": "TESTOWNER E3EEDF",
+   "owner_state": "IL",
+   "owner_zip": "61832",
+   "parcel_id": "23-21-101-013",
+   "site_address": "6364 TEST ST",
+   "site_city": "DANVILLE",
+   "site_zip": "61832"
+  },
+  {
+   "class_code": "0040",
+   "objectid": 50022,
+   "owner_address": "3550 TEST ST",
+   "owner_city": "DANVILLE",
+   "owner_name": "TESTOWNER AB9D96",
+   "owner_state": "IL",
+   "owner_zip": "61832",
+   "parcel_id": "23-21-101-019",
+   "site_address": "6434 TEST ST",
+   "site_city": "DANVILLE",
+   "site_zip": "61832"
+  },
+  {
+   "class_code": "0030",
+   "objectid": 50023,
+   "owner_address": "531 TEST ST",
+   "owner_city": "DANVILLE",
+   "owner_name": "TESTOWNER 47A69B",
+   "owner_state": "IL",
+   "owner_zip": "61832",
+   "parcel_id": "23-21-101-020",
+   "site_address": "8148 TEST ST",
+   "site_city": "DANVILLE",
+   "site_zip": "61832"
+  },
+  {
+   "class_code": "0040",
+   "objectid": 50024,
+   "owner_address": "1801 TEST ST",
+   "owner_city": "DANVILLE",
+   "owner_name": "TESTOWNER 670572",
+   "owner_state": "IL",
+   "owner_zip": "61832",
+   "parcel_id": "23-21-101-021",
+   "site_address": "8518 TEST ST",
+   "site_city": "DANVILLE",
+   "site_zip": "61832"
+  },
+  {
+   "class_code": "0040",
+   "objectid": 50025,
+   "owner_address": "557 TEST ST",
+   "owner_city": "GEORGETOWN",
+   "owner_name": "TESTOWNER C79DAD",
+   "owner_state": "IL",
+   "owner_zip": "61846",
+   "parcel_id": "23-21-101-022",
+   "site_address": "6366 TEST ST",
+   "site_city": "DANVILLE",
+   "site_zip": "61832"
+  }
+ ],
+ "layer": "https://gis.cityofdanville.org/arcgis/rest/services/Hosted/Tax_Parcels_Public/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -87.6389139,
+    40.100761
+   ]
+  },
+  {
+   "centroid": [
+    -87.6383914,
+    40.1006309
+   ]
+  },
+  {
+   "centroid": [
+    -87.6384003,
+    40.1007999
+   ]
+  },
+  {
+   "centroid": [
+    -87.6376784,
+    40.099369
+   ]
+  },
+  {
+   "centroid": [
+    -87.637221,
+    40.099375
+   ]
+  },
+  {
+   "centroid": [
+    -87.6372143,
+    40.0992444
+   ]
+  },
+  {
+   "centroid": [
+    -87.6486958,
+    40.0993006
+   ]
+  },
+  {
+   "centroid": [
+    -87.6458455,
+    40.1003282
+   ]
+  },
+  {
+   "centroid": [
+    -87.6443165,
+    40.1012862
+   ]
+  },
+  {
+   "centroid": [
+    -87.6483523,
+    40.0995211
+   ]
+  },
+  {
+   "centroid": [
+    -87.6482518,
+    40.0987844
+   ]
+  },
+  {
+   "centroid": [
+    -87.6372204,
+    40.0969377
+   ]
+  },
+  {
+   "centroid": [
+    -87.6267458,
+    40.1012989
+   ]
+  },
+  {
+   "centroid": [
+    -87.6303546,
+    40.0969213
+   ]
+  },
+  {
+   "centroid": [
+    -87.635864,
+    40.0874731
+   ]
+  },
+  {
+   "centroid": [
+    -87.6191894,
+    40.0986582
+   ]
+  },
+  {
+   "centroid": [
+    -87.618825,
+    40.0975332
+   ]
+  },
+  {
+   "centroid": [
+    -87.6154131,
+    40.0982688
+   ]
+  },
+  {
+   "centroid": [
+    -87.6206584,
+    40.098855
+   ]
+  },
+  {
+   "centroid": [
+    -87.6187507,
+    40.1001226
+   ]
+  },
+  {
+   "centroid": [
+    -87.6183681,
+    40.1001281
+   ]
+  },
+  {
+   "centroid": [
+    -87.6147985,
+    40.1016963
+   ]
+  },
+  {
+   "centroid": [
+    -87.6135093,
+    40.1011999
+   ]
+  },
+  {
+   "centroid": [
+    -87.6124338,
+    40.100598
+   ]
+  },
+  {
+   "centroid": [
+    -87.6164102,
+    40.0998256
+   ]
+  },
+  {
+   "centroid": [
+    -87.6160276,
+    40.099831
+   ]
+  }
+ ],
+ "where": "objectid>=50000 AND objectid<50026"
+}

@@ -1,0 +1,206 @@
+{
+ "layer": "https://gis.cobbcounty.org/gisserver/rest/services/tax/taxassessorsdaily/MapServer/9",
+ "rows": [
+  {
+   "INSTRTYP": "MP",
+   "OBJECTID": 1,
+   "PIN": "01000100010",
+   "PRICE": 850000,
+   "SALEDT": 1553817600000,
+   "SALEVAL": "17"
+  },
+  {
+   "INSTRTYP": "DOG",
+   "OBJECTID": 2,
+   "PIN": "01000100010",
+   "PRICE": 0,
+   "SALEDT": 1553817600000,
+   "SALEVAL": "08"
+  },
+  {
+   "INSTRTYP": null,
+   "OBJECTID": 3,
+   "PIN": "01000100030",
+   "PRICE": 550000,
+   "SALEDT": 837561600000,
+   "SALEVAL": "00"
+  },
+  {
+   "INSTRTYP": "SW",
+   "OBJECTID": 4,
+   "PIN": "01000100030",
+   "PRICE": 1077500,
+   "SALEDT": 1515369600000,
+   "SALEVAL": "00"
+  },
+  {
+   "INSTRTYP": null,
+   "OBJECTID": 5,
+   "PIN": "01000100030",
+   "PRICE": 620000,
+   "SALEDT": 967507200000,
+   "SALEVAL": "00"
+  },
+  {
+   "INSTRTYP": null,
+   "OBJECTID": 6,
+   "PIN": "01000100030",
+   "PRICE": null,
+   "SALEDT": 946944000000,
+   "SALEVAL": "08"
+  },
+  {
+   "INSTRTYP": null,
+   "OBJECTID": 7,
+   "PIN": "01000100030",
+   "PRICE": 0,
+   "SALEDT": 854928000000,
+   "SALEVAL": "08"
+  },
+  {
+   "INSTRTYP": null,
+   "OBJECTID": 8,
+   "PIN": "01000100030",
+   "PRICE": null,
+   "SALEDT": 946944000000,
+   "SALEVAL": "08"
+  },
+  {
+   "INSTRTYP": null,
+   "OBJECTID": 9,
+   "PIN": "01000100030",
+   "PRICE": 260000,
+   "SALEDT": 854928000000,
+   "SALEVAL": "00"
+  },
+  {
+   "INSTRTYP": null,
+   "OBJECTID": 10,
+   "PIN": "01000100030",
+   "PRICE": null,
+   "SALEDT": 878688000000,
+   "SALEVAL": "08"
+  },
+  {
+   "INSTRTYP": null,
+   "OBJECTID": 11,
+   "PIN": "01000100030",
+   "PRICE": 300000,
+   "SALEDT": 916272000000,
+   "SALEVAL": "08"
+  },
+  {
+   "INSTRTYP": "DOG",
+   "OBJECTID": 12,
+   "PIN": "01000100030",
+   "PRICE": 0,
+   "SALEDT": 1521504000000,
+   "SALEVAL": "08"
+  },
+  {
+   "INSTRTYP": "DOG",
+   "OBJECTID": 13,
+   "PIN": "01000100040",
+   "PRICE": 0,
+   "SALEDT": 1553817600000,
+   "SALEVAL": "08"
+  },
+  {
+   "INSTRTYP": null,
+   "OBJECTID": 14,
+   "PIN": "01000100040",
+   "PRICE": 573500,
+   "SALEDT": 850089600000,
+   "SALEVAL": "00"
+  },
+  {
+   "INSTRTYP": "MP",
+   "OBJECTID": 15,
+   "PIN": "01000100040",
+   "PRICE": 850000,
+   "SALEDT": 1553817600000,
+   "SALEVAL": "17"
+  },
+  {
+   "INSTRTYP": "DOC",
+   "OBJECTID": 16,
+   "PIN": "01000100050",
+   "PRICE": 0,
+   "SALEDT": 1232496000000,
+   "SALEVAL": "08"
+  },
+  {
+   "INSTRTYP": "ESTD",
+   "OBJECTID": 17,
+   "PIN": "01000100050",
+   "PRICE": 1400000,
+   "SALEDT": 1713139200000,
+   "SALEVAL": "00"
+  },
+  {
+   "INSTRTYP": "DBT",
+   "OBJECTID": 18,
+   "PIN": "01000100050",
+   "PRICE": 0,
+   "SALEDT": 1332288000000,
+   "SALEVAL": "08"
+  },
+  {
+   "INSTRTYP": null,
+   "OBJECTID": 19,
+   "PIN": "01000100050",
+   "PRICE": null,
+   "SALEDT": 991180800000,
+   "SALEVAL": "MC"
+  },
+  {
+   "INSTRTYP": "QC",
+   "OBJECTID": 20,
+   "PIN": "01000100050",
+   "PRICE": 0,
+   "SALEDT": 1767571200000,
+   "SALEVAL": "08"
+  },
+  {
+   "INSTRTYP": null,
+   "OBJECTID": 21,
+   "PIN": "01000100060",
+   "PRICE": 337500,
+   "SALEDT": 1545091200000,
+   "SALEVAL": "12"
+  },
+  {
+   "INSTRTYP": null,
+   "OBJECTID": 22,
+   "PIN": "01000100060",
+   "PRICE": 815000,
+   "SALEDT": 1536883200000,
+   "SALEVAL": "LP"
+  },
+  {
+   "INSTRTYP": null,
+   "OBJECTID": 23,
+   "PIN": "01000100060",
+   "PRICE": 337500,
+   "SALEDT": 1545091200000,
+   "SALEVAL": "12"
+  },
+  {
+   "INSTRTYP": null,
+   "OBJECTID": 24,
+   "PIN": "01000100060",
+   "PRICE": 2149999,
+   "SALEDT": 1781568000000,
+   "SALEVAL": "LP"
+  },
+  {
+   "INSTRTYP": null,
+   "OBJECTID": 25,
+   "PIN": "01000100060",
+   "PRICE": 1185000,
+   "SALEDT": 1646956800000,
+   "SALEVAL": "00"
+  }
+ ],
+ "where": "(SALEDT >= DATE '1901-01-01' AND SALEDT <= CURRENT_TIMESTAMP)"
+}

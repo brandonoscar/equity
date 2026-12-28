@@ -1,0 +1,29 @@
+source_id: me.jay.last_sale
+state: ME
+county_fips: "23007"
+# Jay ME parcel layer (the layer me.jay.parcels reads; 3,046 rows, 1,841 with a real SaleDate on
+# 2026-12-23): each parcel's latest sale as the assessor carries it, with its price. No seller is
+# published. One DEED instrument per parcel and sale date, linked to 23007-01080_<MAPLOT>: the
+# me.jay.parcels key.
+api: arcgis
+layer_url: https://services9.arcgis.com/vfhM7woOAO8uPvIR/arcgis/rest/services/Jay2025wTrio/FeatureServer/1
+where: "SaleDate IS NOT NULL"
+order_by: [OBJECTID]
+select: [OBJECTID, MAPLOT, SaleDate, SalePrice, BookPage]
+date_field: SaleDate
+partition: year
+first_year: 1974
+rewrite:   # me.jay.parcels parcel_id_prefix
+  MAPLOT: {pattern: "^", replace: "01080_"}
+uid: [MAPLOT, SaleDate]
+doc_type: DEED
+doc_type_raw: Jay ME assessor last sale
+consideration: SalePrice
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: MAPLOT, county_fips: "23007"}   # = me.jay.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=9cb7cdd3fbd24ec791b91667bc45d79f
+  summary: "Town of Jay, ME ArcGIS Online item 'Jay Parcel Viewer', public feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

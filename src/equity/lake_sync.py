@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import http.client
 import json
 import os
 import re
@@ -66,6 +67,9 @@ FAILED = "_refresh_failed.json"
 LOCAL_ONLY = (PULLED, START_FAILED, UNACCEPTED)
 # Requests in flight at once. Storage answers 429 now and then; each call retries with backoff.
 WORKERS = 12
+# A match run's thousands of small parts: GitHub's runners took about 10 seconds a file, so New
+# York's 14,264 files took 3.5 hours at 12 at a time. Files are up to 34 MB, held in memory.
+PULL_WORKERS = 48
 OFFLOADED_NOTE = "parquet parts are in object storage under this source id\n"
 
 # A request body is bytes, or a Path whose file is streamed from disk (opened afresh on each
@@ -117,7 +121,9 @@ class Store:
         for attempt in range(self.retries + 1):
             try:
                 return self.transport(method, url, data, self._headers(headers))
-            except (OSError, urllib.error.HTTPError) as exc:
+            # HTTPException: a connection cut off partway through a file (IncompleteRead) is
+            # not an OSError.
+            except (OSError, http.client.HTTPException) as exc:
                 if attempt == self.retries:
                     raise
                 self.log(f"retry {method} {url}: {exc}")
@@ -207,7 +213,7 @@ def _upload_order(src: Path) -> Iterator[tuple[Path, list[Path]]]:
                              key=lambda p: (last.get(p.name, 0), p.name))  # fmt: skip
 
 
-def download_all(store: Store, jobs: Iterable[tuple[str, Path]]) -> int:
+def download_all(store: Store, jobs: Iterable[tuple[str, Path]], workers: int | None = None) -> int:
     """Download (key, destination) pairs, several at a time. Each file appears under its name
     only when complete. Returns files written; the first failure is raised."""
 
@@ -218,7 +224,7 @@ def download_all(store: Store, jobs: Iterable[tuple[str, Path]]) -> int:
         tmp.write_bytes(store.download(key))
         tmp.replace(dest)
 
-    with ThreadPoolExecutor(WORKERS) as pool:
+    with ThreadPoolExecutor(workers or WORKERS) as pool:
         return sum(1 for _ in pool.map(one, list(jobs)))
 
 
@@ -382,19 +388,21 @@ def pull_parts(
     store: Store, lake: Path, sources: list[str], tables: list[str] | None = None
 ) -> int:
     """Download a source's stored Parquet parts that are missing locally (or differ in size),
-    for analysis on a machine that did not build them. Returns files written."""
+    for analysis on a machine that did not build them. Returns files written.
+
+    Every stored file is taken, whatever its part's marker counts: a marker can be of an older
+    build and count no rows in a table whose files are current (the addresses of az.pima,
+    az.pinal and nh.statewide parcels, 2026-12-25). The price: a part made again with no rows
+    in a table still brings its old file, which storage keeps."""
     jobs: list[tuple[str, Path]] = []
     for src in sources:
         top, folders = store.list_dir(f"{src}/")
         counts = lake / src / "_counts.json"
-        made: dict[str, dict[str, int]] = {}  # rows per table of each finished part
-        if BUNDLE in top:
-            bundle: dict[str, str] = json.loads(store.download(f"{src}/{BUNDLE}"))
-            made = {Path(rel).stem: json.loads(text).get("counts", {})
-                    for rel, text in bundle.items() if rel.startswith("_parts/")}  # fmt: skip
+        if BUNDLE in top and not counts.exists():
             # The finished-build marker, from the state bundle: a match run counts a source
             # without it as missing (a build that did not finish).
-            if "_counts.json" in bundle and not counts.exists():
+            bundle: dict[str, str] = json.loads(store.download(f"{src}/{BUNDLE}"))
+            if "_counts.json" in bundle:
                 counts.parent.mkdir(parents=True, exist_ok=True)
                 counts.write_text(bundle["_counts.json"])
         if folders:
@@ -406,14 +414,10 @@ def pull_parts(
             remote, _ = store.list_dir(f"{src}/{table}/")
             for name, size in sorted(remote.items()):
                 dest = lake / src / table / name
-                # A part re-made with no rows in this table leaves its old file in storage.
-                part = re.split(r"[_.]", name)[0]
-                if part in made and not made[part].get(table):
-                    continue
                 if not name.endswith(".parquet") or (dest.exists() and dest.stat().st_size == size):
                     continue
                 jobs.append((f"{src}/{table}/{name}", dest))
-    return download_all(store, jobs)
+    return download_all(store, jobs, PULL_WORKERS)
 
 
 def pull_dir(store: Store, prefix: str, local: Path) -> int:

@@ -1,0 +1,35 @@
+{
+ "rows": [
+  {
+   "amount": "3,036.59",
+   "tax_year": "2024-2025",
+   "taxpayer": "TESTOWNER 7F0829"
+  },
+  {
+   "amount": "348.13",
+   "tax_year": "2024-2025",
+   "taxpayer": "TESTOWNER 87B082"
+  },
+  {
+   "amount": "4,854.58",
+   "tax_year": "2024-2025",
+   "taxpayer": "TESTOWNER C362D5 INC"
+  },
+  {
+   "amount": "3,279.48",
+   "tax_year": "2023-2024",
+   "taxpayer": "TESTOWNER 9C82B2"
+  },
+  {
+   "amount": "149.36",
+   "tax_year": "2024-2025",
+   "taxpayer": "TESTOWNER 9C82B2"
+  },
+  {
+   "amount": "2,271.63",
+   "tax_year": "2023-2024",
+   "taxpayer": "TESTOWNER 3FBCC7"
+  }
+ ],
+ "url": "https://rochestervermont.org/wp-content/uploads/2026/02/Rochester-Town-Report-FY-2025.pdf"
+}

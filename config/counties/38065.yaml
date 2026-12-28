@@ -1,0 +1,29 @@
+source_id: nd.oliver.parcels
+state: ND
+# Oliver County (ND) parcels with the tax roll joined, as published for the county's
+# Sidwell-built parcel site (Sidwell Company ArcGIS Online org, service Parcel_OliverND; 4,246
+# rows on 2026-12-18, last edited 2026-09-11).
+# Owner name is TAXPAYER (the roll's taxpayer name): Legal_Owner is not mapped because some rows
+# carry a ' - NN' suffix the layer does not explain.
+layer_url: https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_OliverND/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "065"}
+fields:
+  parcel_id: PARCEL         # '24122000' style
+  owner1: TAXPAYER
+  mail_line1: Address1
+  mail_line2: Address2
+  mail_city: City
+  mail_state: State
+  mail_zip: Zip
+  land_use_desc: Class_Description
+value_basis: "No total value: the layer has agricultural valuation and taxable-value columns by class but no total, so no values are mapped and no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=e12ce085eafd4daeaf2a1ed8ae7cbb9a
+  summary: "Public hosted feature service on the Sidwell Company ArcGIS Online org (urlKey Sidwell; Sidwell hosts the county's parcel site), item 'Parcel_OliverND', no login, token or fee. Item licenseInfo and accessInformation empty (read 2026-12-18). The county's Sidwell parcel site (Experience item c4a0a1f7f9c64ea3844e6031f1afe042) shows only its own disclaimer. The Sidwell sites' disclaimer (Archuleta County text: 'This site was created and is hosted by Sidwell on behalf of ... County. Disclaimer: This site should not be used for any legal purpose. The data on this website is provided as is without warranty ... No liability is assumed for this data') has no licence, redistribution, commercial-use or consent clause; none of the Sidwell county sites' configurations read on 2026-12-18 contains one. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

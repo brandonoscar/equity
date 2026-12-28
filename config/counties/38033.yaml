@@ -1,0 +1,28 @@
+source_id: nd.goldenvalley.parcels
+state: ND
+# Golden Valley County (ND) parcels with the tax roll joined, as published for the county's
+# Sidwell-built parcel site (county's own ArcGIS Online account, service Parcel_GoldenValley; 3,751
+# rows on 2026-12-18, last edited 2026-12-18).
+# Owner name is NEW_TAXPAYER (the roll's taxpayer name); NEW_Legal_Owner is not mapped (some ND
+# roll exports add a ' - NN' suffix to it).
+layer_url: https://services3.arcgis.com/76nlXFTSlGlXbeVU/arcgis/rest/services/Parcel_GoldenValley/FeatureServer/0
+order_by: OBJECTID_1
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "033"}
+fields:
+  parcel_id: PID            # '02230000' style
+  owner1: NEW_TAXPAYER
+  mail_line1: NEW_Address1
+  mail_line2: NEW_Address2
+  mail_city: NEW_City
+  mail_state: NEW_State
+  mail_zip: NEW_Zip
+value_basis: "No values: the layer has value columns for some classes only (agricultural valuation and taxable values) and no total or roll-year field, so none is mapped and no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=fee4359813d448e496062a24f4e41962
+  summary: "Public hosted feature service of the county's own ArcGIS Online account (item owner goldenvalley; layer arcGoldenValleyND_11112024), linked from the county's Sidwell parcel site, item 'Parcel_GoldenValley' (owner goldenvalley), no login, token or fee. Item licenseInfo and accessInformation empty (read 2026-12-18). The county's Sidwell parcel site (Experience item 4f200736b6e049e6ad382cdbcbb0f2e4) shows only its own disclaimer. The Sidwell sites' disclaimer (no warranty, not for legal purposes, no liability) has no licence, redistribution, commercial-use or consent clause. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free
