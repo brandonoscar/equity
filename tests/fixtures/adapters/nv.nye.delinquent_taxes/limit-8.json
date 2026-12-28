@@ -1,0 +1,77 @@
+{
+ "rows": [
+  {
+   "apn": "021-211-01",
+   "assessed_owner": "TESTOWNER 022219",
+   "del_uns": "0.00",
+   "fees": "5.99",
+   "p_i": "11.82",
+   "tax": "53.74",
+   "total": "71.55"
+  },
+  {
+   "apn": "021-216-01",
+   "assessed_owner": "TESTOWNER 022219",
+   "del_uns": "0.00",
+   "fees": "5.99",
+   "p_i": "14.88",
+   "tax": "67.63",
+   "total": "88.50"
+  },
+  {
+   "apn": "021-231-03",
+   "assessed_owner": "TESTOWNER 022219",
+   "del_uns": "0.00",
+   "fees": "5.99",
+   "p_i": "3.91",
+   "tax": "17.78",
+   "total": "27.68"
+  },
+  {
+   "apn": "021-234-01",
+   "assessed_owner": "TESTOWNER 022219",
+   "del_uns": "0.00",
+   "fees": "5.99",
+   "p_i": "15.74",
+   "tax": "71.58",
+   "total": "93.31"
+  },
+  {
+   "apn": "021-236-01",
+   "assessed_owner": "TESTOWNER 022219",
+   "del_uns": "0.00",
+   "fees": "5.99",
+   "p_i": "14.88",
+   "tax": "67.63",
+   "total": "88.50"
+  },
+  {
+   "apn": "021-243-02",
+   "assessed_owner": "TESTOWNER 022219",
+   "del_uns": "0.00",
+   "fees": "5.99",
+   "p_i": "11.82",
+   "tax": "53.74",
+   "total": "71.55"
+  },
+  {
+   "apn": "021-271-01",
+   "assessed_owner": "TESTOWNER 022219",
+   "del_uns": "0.00",
+   "fees": "5.99",
+   "p_i": "18.96",
+   "tax": "105.27",
+   "total": "130.22"
+  },
+  {
+   "apn": "035-232-08",
+   "assessed_owner": "TESTOWNER 97DB12 INC",
+   "del_uns": "0.00",
+   "fees": "5.99",
+   "p_i": "35.48",
+   "tax": "215.99",
+   "total": "257.46"
+  }
+ ],
+ "url": "https://www.nyecountynv.gov/DocumentCenter/View/51024/2026-Delinquent-Tax-List-Nye-County-"
+}

@@ -1,0 +1,148 @@
+{
+ "cases": [
+  {
+   "amount": "$2,071",
+   "cause": "CONTRACT/NOTE",
+   "claimed": "$2,071.37",
+   "docket": [
+    {
+     "day": "04/09/2024",
+     "text": "TEST FEE FOR CERTIFICATE OF JUDGMENT $15.00"
+    },
+    {
+     "day": "04/09/2024",
+     "text": "CERTIFICATE OF JUDGMENT"
+    },
+    {
+     "day": "11/27/2023",
+     "text": "MOTION TO DEFAULT JUDGEMENT FILED"
+    },
+    {
+     "day": "11/27/2023",
+     "text": "JUDGMENT: TEST-FOR TEST TEST IN THE AMOUNT OF $2071.37. INTEREST FROM 11/27/2023 AT THE RATE OF 5.000%"
+    },
+    {
+     "day": "11/27/2023",
+     "text": "JUDGMENT: TEST-AGAINST TEST, TEST IN THE AMOUNT OF $2071.37. INTEREST FROM 11/27/2023 AT THE RATE OF 5.000%"
+    }
+   ],
+   "filed": "06/13/2023",
+   "judged": "11/27/2023",
+   "number": "CVF 2300078",
+   "parties": [
+    {
+     "address": "4238 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 790E33",
+     "outcome": "J-FOR",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "1222 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER E7077B",
+     "outcome": "J-AGAINST",
+     "side": "Defendant"
+    }
+   ],
+   "rate": "5.000",
+   "satisfied": ""
+  },
+  {
+   "amount": "$10,368",
+   "cause": "CONTRACT/NOTE",
+   "claimed": "$10,188.65",
+   "docket": [
+    {
+     "day": "09/11/2024",
+     "text": "TEST FEE FOR CERTIFICATE OF JUDGMENT $15.00 -TEST FILED"
+    },
+    {
+     "day": "09/11/2024",
+     "text": "CERTIFICATE OF JUDGMENT"
+    },
+    {
+     "day": "08/23/2024",
+     "text": "TEST- TEST TEST FOR TEST JUDGMENT"
+    },
+    {
+     "day": "08/23/2024",
+     "text": "JUDGMENT: TEST-AGAINST TEST, TEST IN THE AMOUNT OF $10367.65."
+    },
+    {
+     "day": "08/23/2024",
+     "text": "TEST- TEST MOTION FOR TEST JUDGMENT"
+    },
+    {
+     "day": "08/05/2024",
+     "text": "TEST TEST ON MOTION FOR TEST JUDGMENT"
+    },
+    {
+     "day": "05/08/2024",
+     "text": "JUDGMENT: TEST-TEST TEST TEST TEST TEST IN THE TEST OF $."
+    },
+    {
+     "day": "05/08/2024",
+     "text": "JUDGMENT: TEST-TEST TEST, TEST IN THE AMOUNT OF $."
+    },
+    {
+     "day": "04/11/2024",
+     "text": "TEST TEST TO TEST TEST FOR TEST JUDGMENT"
+    },
+    {
+     "day": "03/07/2024",
+     "text": "TEST TEST TEST IN TEST TO TEST TEST FOR TEST JUDGMENT"
+    },
+    {
+     "day": "03/07/2024",
+     "text": "MOTION FOR TEST JUDGMENT"
+    },
+    {
+     "day": "03/07/2024",
+     "text": "TEST TEST ON MOTION FOR TEST JUDGMENT TEST. TEST BY 4-11-2023 TEST. TEST BY 04/25/2024"
+    },
+    {
+     "day": "03/06/2024",
+     "text": "TEST TEST IN TEST TO TEST TEST FOR TEST JUDGMENT"
+    },
+    {
+     "day": "02/16/2024",
+     "text": "TEST FILED MOTION FOR TEST JUDGMENT"
+    },
+    {
+     "day": "02/16/2024",
+     "text": "TEST TEST ON TEST FOR TEST JUDGMENT"
+    }
+   ],
+   "filed": "06/13/2023",
+   "judged": "08/23/2024",
+   "number": "CVF 2300079",
+   "parties": [
+    {
+     "address": "1079 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER BCCB48",
+     "outcome": "IJ-OTHER",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "7417 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER BB66A3",
+     "outcome": "CT-AGAINST",
+     "side": "Defendant"
+    }
+   ],
+   "rate": "",
+   "satisfied": ""
+  }
+ ],
+ "cases_opened": 2,
+ "day": "2023-06-13",
+ "left_out": {
+  "creditor": 0,
+  "no_judgment": 0
+ },
+ "listed": 3,
+ "total": 3
+}

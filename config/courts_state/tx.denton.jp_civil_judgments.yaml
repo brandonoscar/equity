@@ -1,0 +1,31 @@
+# Denton County (TX) Justice Courts: civil cases and their judgments from the county's Tyler
+# Odyssey Public Access (src/equity/adapters/odyssey_public_access.py). Case pages print each
+# judgment's amount and whom it is awarded to and against.
+platform: odyssey_public_access
+source_id: tx.denton.jp_civil_judgments
+county: Denton
+county_fips: "48121"
+base_url: https://justice1.dentoncounty.gov/PublicAccess/
+search_id: 200
+# Location names as the landing page lists them (each stands for a list of court nodes).
+# The district courts' own search (PublicAccessDC) is not read: its case pages print no
+# dispositions, only "Final Order/Judgment/Decree (closes entire case)", which a dismissal
+# gets too.
+locations: ["------ All JP Courts ------"]
+uid_prefix: tx.denton.jp
+result_cap: 400  # a five-day search stopped at exactly 400 on its fourth day (2026-12-22)
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# Judgments come weeks or months after filing; one entered later than this is not seen.
+index_lag_days: 150
+# Case types as the search lists them: money, eviction, tax or foreclosure. Evictions are kept
+# as for the Harris County justice courts (a judgment for unpaid rent is a money judgment).
+case_types:
+  Debt Claims: money
+  Small Claims: money
+  Evictions: eviction
+terms:
+  url: https://justice1.dentoncounty.gov/PublicAccess/default.aspx
+  summary: "Denton County Records Inquiry (Tyler Odyssey Public Access): anonymous case search, no login, account, CAPTCHA or fee. The landing page says records are subject to limitations of data entry; the county's records page (www.dentoncounty.gov/920) adds a disclaimer of warranty (\"compiled and made available as a public service\"). No clause on automated access, scraping, bulk or commercial use there or in the county's privacy page (checked 2026-12-22). robots.txt is 404 on justice1.dentoncounty.gov (RFC 9309: no restrictions). Family, probate and criminal cases are never opened."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

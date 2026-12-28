@@ -1,0 +1,140 @@
+{
+ "rows": [
+  {
+   "block": "1",
+   "location": "TESTOWNER F449D3",
+   "lot": "36",
+   "owner": "TESTOWNER FF3F10 INC",
+   "qualifier": "",
+   "report_date": "2025-11-18",
+   "total": "907.28"
+  },
+  {
+   "block": "1",
+   "location": "TESTOWNER C444C9",
+   "lot": "161",
+   "owner": "TESTOWNER 439B77 LP",
+   "qualifier": "",
+   "report_date": "2025-11-18",
+   "total": "61,225.14"
+  },
+  {
+   "block": "3",
+   "location": "TESTOWNER 17C6A8",
+   "lot": "1",
+   "owner": "TESTOWNER 4AECD7",
+   "qualifier": "",
+   "report_date": "2025-11-18",
+   "total": "4,349.25"
+  },
+  {
+   "block": "3",
+   "location": "TESTOWNER 1553D9",
+   "lot": "6",
+   "owner": "TESTOWNER A3A39F",
+   "qualifier": "",
+   "report_date": "2025-11-18",
+   "total": "2,229.53"
+  },
+  {
+   "block": "4",
+   "location": "TESTOWNER 36EBFF",
+   "lot": "1",
+   "owner": "TESTOWNER DD0071 LLC",
+   "qualifier": "",
+   "report_date": "2025-11-18",
+   "total": "269.60"
+  },
+  {
+   "block": "5",
+   "location": "TESTOWNER A97E38",
+   "lot": "1",
+   "owner": "TESTOWNER BEB332",
+   "qualifier": "C0404",
+   "report_date": "2025-11-18",
+   "total": "3,097.63"
+  },
+  {
+   "block": "5",
+   "location": "TESTOWNER BA404C",
+   "lot": "1",
+   "owner": "TESTOWNER 21EE36 LLC",
+   "qualifier": "C0504",
+   "report_date": "2025-11-18",
+   "total": "5,414.09"
+  },
+  {
+   "block": "5",
+   "location": "TESTOWNER E618AA",
+   "lot": "1",
+   "owner": "TESTOWNER C2A85B",
+   "qualifier": "C0505",
+   "report_date": "2025-11-18",
+   "total": "1,084.59"
+  },
+  {
+   "block": "5",
+   "location": "TESTOWNER BEC520",
+   "lot": "1",
+   "owner": "TESTOWNER E40312",
+   "qualifier": "C0507",
+   "report_date": "2025-11-18",
+   "total": "2,167.47"
+  },
+  {
+   "block": "5",
+   "location": "TESTOWNER 05944C",
+   "lot": "1",
+   "owner": "TESTOWNER 11D87C",
+   "qualifier": "C0510",
+   "report_date": "2025-11-18",
+   "total": "1,745.80"
+  },
+  {
+   "block": "5",
+   "location": "TESTOWNER E3EABC",
+   "lot": "1",
+   "owner": "TESTOWNER E34454",
+   "qualifier": "C0611",
+   "report_date": "2025-11-18",
+   "total": "1,370.19"
+  },
+  {
+   "block": "5",
+   "location": "TESTOWNER 422858",
+   "lot": "1",
+   "owner": "TESTOWNER 38FDD4",
+   "qualifier": "C0712",
+   "report_date": "2025-11-18",
+   "total": "848.44"
+  },
+  {
+   "block": "5",
+   "location": "TESTOWNER CFFDEE",
+   "lot": "1",
+   "owner": "TESTOWNER B7A8ED",
+   "qualifier": "C0713",
+   "report_date": "2025-11-18",
+   "total": "841.61"
+  },
+  {
+   "block": "5",
+   "location": "TESTOWNER 9FEE2C",
+   "lot": "1",
+   "owner": "TESTOWNER F50F96",
+   "qualifier": "C0806",
+   "report_date": "2025-11-18",
+   "total": "1,125.02"
+  },
+  {
+   "block": "5",
+   "location": "TESTOWNER FAFE49",
+   "lot": "1",
+   "owner": "TESTOWNER 85CBEC",
+   "qualifier": "C0905",
+   "report_date": "2025-11-18",
+   "total": "1,194.56"
+  }
+ ],
+ "url": "https://www.acnj.gov/_Content/pdf/Final-Tax-Sale-List-Nov-2025.pdf"
+}

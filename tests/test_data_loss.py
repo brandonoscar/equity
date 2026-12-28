@@ -160,11 +160,11 @@ def test_an_upload_that_fails_anywhere_never_promises_a_part_it_lacks(
     class Stops(Planned):
         def fetch(self, request: FetchRequest) -> Fetched:
             if request.params["ids"] in down:
-                raise RuntimeError("the job ended")
+                raise Killed
             return super().fetch(request)
 
     where = machine("builder", Stops)
-    with pytest.raises(RuntimeError, match="job ended"):
+    with pytest.raises(Killed):
         build(where)
     first = FakeBucket()
     push(make_store(first), where)
@@ -422,6 +422,7 @@ OWN_COUNT = {
     "bis_davidson", "bristol_north", "burlington_press", "clatsop_records", "clerktrack",
     "cogov_index", "computer_arts", "dutchess_clerk", "edoctec_webforms", "missoula_research",
     "mtcounty_webx",
+    "volusia_or",  # no total over several pages; every page's own row numbers are checked
 }  # fmt: skip
 
 

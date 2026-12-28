@@ -1,0 +1,36 @@
+source_id: nv.nye.excess_proceeds_2025_10
+state: NV
+county_fips: "32023"   # Nye County
+# Nye County (NV) Treasurer 'Nye County Trust Sale Parcels October 2025 Online Auction' (PDF, one page, 9
+# trust parcels sold for unpaid taxes): parcel number, property address, minimum bid and excess
+# proceeds. The 4 with an excess ($14,830.02 in all) are loaded; rows with $0.00 are left out.
+# Deeds were recorded 2025-11-19, and claims were due within one year of that (NRS 361.610), so
+# the claim window has closed. SURPLUS FUNDS: OTHER, as in nv.nye.excess_proceeds (the May 2026
+# sale). The list prints the minimum bid, not the price, and no former owner. A finished sale's list: loaded once, not refreshed.
+api: pdf
+pdf_engine: pdfminer
+url: https://www.nyecountynv.gov/DocumentCenter/View/50801/October-2025-Online-Auction-Excess-Proceeds-PDF
+header: (every line)
+pdf_columns:
+  names: [apn, legal, property_address, minimum_bid, excess]
+  cuts: [85, 370, 600, 660]
+  require: {apn: '^[0-9]{3}-[0-9]{3}-[0-9]{2}$', excess: '^\$[0-9,]+\.[0-9]{2}$'}
+listed_on: deeds_recorded_on
+list_date: 2025-11-19
+date_field: deeds_recorded_on
+uid: [apn, deeds_recorded_on]
+doc_type: OTHER
+doc_type_raw: Nye County October 2025 tax auction excess proceeds
+amount: excess
+positive_amount: true
+surplus: {sale_type: tax_deed, holder: county}
+parties:
+  - {role: other, const: Nye County Treasurer, person_names: false}
+parcel: {kind: pin, field: apn, county_fips: "32023"}
+extra_pii: [property_address]
+terms:
+  url: https://www.nyecountynv.gov/1037/Excess-Proceeds
+  summary: "Nye County NV Treasurer's auction results, a free PDF linked from Excess Proceeds, no login, CAPTCHA or fee; no license or reuse restriction there. The site's Copyright Notices page (/site/copyright) shows only navigation and no terms, so no site terms could be read. www.nyecountynv.gov/robots.txt (CivicPlus) disallows /admin, /search and calendar pages, not /DocumentCenter/View (read 2026-12-23)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

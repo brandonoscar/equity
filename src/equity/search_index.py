@@ -60,6 +60,7 @@ import yaml
 from equity import bankruptcy_facts, chain_of_title, docket_events, parcel_context
 from equity.matching.resolve import DEBT_KINDS, STOP
 from equity.matching.review import WORDS
+from equity.mortgage_search import county_sql
 
 DEFAULT_DB = Path("data/search_index.duckdb")
 STORAGE_VERSION = "v1.5.0"
@@ -205,6 +206,11 @@ CREATE TABLE IF NOT EXISTS ownership_sales (source_id VARCHAR, parcel_uid VARCHA
 -- market_estimate, sale_price, broker_opinion), as given, never adjusted.
 CREATE TABLE IF NOT EXISTS value_estimates (source_id VARCHAR, parcel_uid VARCHAR,
     basis VARCHAR, provider VARCHAR, as_of DATE, value DECIMAL(14,2));
+-- What a recorded judgment's index entry says it is (judgment_lien_filing.judgment_class, V0064,
+-- config/judgment_classes.yaml): state or federal money judgment, judgment lien, criminal case's
+-- fines and costs, ..., or unclear. Only sources a rule set covers have rows.
+CREATE TABLE IF NOT EXISTS judgment_classes (source_id VARCHAR, instrument_uid VARCHAR,
+    judgment_class VARCHAR);
 -- What a source publishes about one instrument beyond its columns (instrument_fact, V0029 and
 -- V0048): a sale's qualified flag, validity code and parcel count, a PTAX-203 declaration's
 -- outstanding mortgage and boxes, an administrative judgment's status. As the source gives it.
@@ -486,15 +492,15 @@ FROM debt d JOIN dnames n USING (name_key, state) JOIN own o USING (name_key, st
 LEFT JOIN mm USING (name_key, state);
 -- Net equity per parcel where recorder data exists: the latest value minus mortgages and
 -- deeds of trust recorded against the parcel that no recorded release points at. Only
--- counties with recorded mortgages or releases in the index get a row: elsewhere senior
--- debt is unknown, not zero. Delinquent property tax is its own column
+-- counties where a recorded mortgage is tied to a parcel get a row: elsewhere senior debt is
+-- unknown, not zero. mortgage_search says how well the county was searched (the rule is in
+-- equity.mortgage_search): `partly_searched` leaves equity_est NULL, and equity_partial_est
+-- holds the value less the mortgages that were found. Delinquent property tax is its own column
 -- (tax_delinquency_listings: the parcel's listings in tax_delinquencies), never netted: the
 -- listings print no amount.
 CREATE OR REPLACE VIEW v_parcel_equity AS
 WITH covered AS (
-    SELECT DISTINCT left(x.parcel_uid, 5) AS fips
-    FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
-    WHERE i.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST', 'RELEASE')
+    FROM v_mortgage_search
 ), mort AS (
     SELECT x.parcel_uid, i.source_id, i.instrument_uid, i.amount, i.recorded_on
     FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
@@ -525,10 +531,13 @@ WITH covered AS (
 SELECT v.parcel_uid, v.value, v.tax_year, coalesce(s.mortgages, 0) AS mortgages,
        coalesce(s.open_mortgages, 0) AS open_mortgages, coalesce(s.open_principal, 0)
          AS open_principal, s.oldest_open_on,
-       CASE WHEN coalesce(s.open_without_amount, 0) = 0
+       CASE WHEN coalesce(s.open_without_amount, 0) = 0 AND c.status = 'searched'
             THEN v.value - coalesce(s.open_principal, 0) END AS equity_est,
        coalesce(s.open_without_amount, 0) > 0 AS principal_unknown,
-       coalesce(t.listings, 0) AS tax_delinquency_listings
+       coalesce(t.listings, 0) AS tax_delinquency_listings,
+       c.status AS mortgage_search,
+       CASE WHEN coalesce(s.open_without_amount, 0) = 0 AND c.status = 'partly_searched'
+            THEN v.value - coalesce(s.open_principal, 0) END AS equity_partial_est
 FROM val v JOIN covered c ON c.fips = left(v.parcel_uid, 5)
 LEFT JOIN mstat s USING (parcel_uid) LEFT JOIN dtax t USING (parcel_uid);
 -- Facts per parcel that anyone applying the written definition to the index gets
@@ -583,6 +592,12 @@ LEFT JOIN deeds d USING (parcel_uid);
 """
 # Every value of a parcel by basis, source and year (VALUE_HISTORY_PARTS; docs/definitions.md
 # "Value history"). Filter on parcel_uid.
+VIEWS = (
+    "CREATE OR REPLACE VIEW v_mortgage_search AS "
+    + county_sql("instruments", "instrument_parcels", "source_id, instrument_uid")
+    + ";\n"
+    + VIEWS
+)
 VIEWS += f"CREATE OR REPLACE VIEW v_value_history AS {value_history_sql()};\n"
 
 # Catalog table -> (lake table, {catalog column: SQL over the lake row}, current): current=True
@@ -772,8 +787,8 @@ SORT_KEYS = (("names", "name_key"), ("name_words", "word"), ("owners", "party_id
              ("tax_delinquencies", "parcel_uid"), ("parcel_links", "from_parcel_uid"),
              ("judgment_terms", "case_uid"), ("house_prices", "geo_id"),
              ("assessment_ratios", "geo_id"), ("business_addresses", "sos_id"),
-             ("instrument_facts", "instrument_uid"), ("bankruptcy_events", "case_uid"),
-             ("lender_listings", "parcel_uid"),
+             ("instrument_facts", "instrument_uid"), ("judgment_classes", "instrument_uid"),
+             ("bankruptcy_events", "case_uid"), ("lender_listings", "parcel_uid"),
              ("tax_sale_events", "parcel_uid"), ("forced_sales", "parcel_uid"),
              ("ownership_sales", "parcel_uid"),
              ("value_estimates", "parcel_uid"), ("parcel_points", "parcel_uid"),
@@ -1257,6 +1272,8 @@ SUPPLEMENTS: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {
                            "mailing_address_id"), ("principal_address_id", "mailing_address_id")),
     "instrument_facts": ("instrument_fact", ("source_id", "instrument_uid", "fact", "value_num",
                          "value_text", "source_field"), ()),
+    "judgment_classes": ("judgment_lien_filing", ("source_id", "instrument_uid",
+                         "judgment_class"), ("judgment_class",)),
     "bankruptcy_events": ("bankruptcy_event", ("source_id", "case_uid", "event", "event_date",
                           "chapter_to"), ()),
     "judgment_ids": ("judgment", ("source_id", "case_uid", "judgment_uid", "entered_on",
@@ -1284,7 +1301,7 @@ SUPPLEMENTS: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {
 }  # fmt: skip
 # Lake tables rules write after a source's build (not in its _counts.json, and not part of its
 # version): their supplements load whenever the files a table reads change (Source.stamp).
-RULE_TABLES = frozenset({"instrument_case", "rule_output"})
+RULE_TABLES = frozenset({"instrument_case", "judgment_lien_filing", "rule_output"})
 # Supplements that read only some files of their lake table (by file name).
 SUPPLEMENT_FILES: dict[str, str] = {"court_land": "court_land.parquet"}
 # Supplements read from only some sources (the rest get no rows): the listing numbers of the

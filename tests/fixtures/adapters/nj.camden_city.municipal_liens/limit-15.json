@@ -1,0 +1,170 @@
+{
+ "rows": [
+  {
+   "block": "2",
+   "certificate": "7A-00001",
+   "location": "TESTOWNER 1E0F55",
+   "lot": "16",
+   "qualifier": "",
+   "report_date": "2026-08-24",
+   "sale_amount": "54.30",
+   "sale_date": "2007-06-19",
+   "total": "9,679.36"
+  },
+  {
+   "block": "2",
+   "certificate": "88-2",
+   "location": "TESTOWNER 00F508",
+   "lot": "17",
+   "qualifier": "",
+   "report_date": "2026-08-24",
+   "sale_amount": "43.66",
+   "sale_date": "1988-12-01",
+   "total": "17,260.06"
+  },
+  {
+   "block": "2",
+   "certificate": "90-9",
+   "location": "TESTOWNER 97B20C",
+   "lot": "18",
+   "qualifier": "",
+   "report_date": "2026-08-24",
+   "sale_amount": "312.96",
+   "sale_date": "1990-09-06",
+   "total": "7,752.41"
+  },
+  {
+   "block": "2",
+   "certificate": "90-10",
+   "location": "TESTOWNER 4DFB34",
+   "lot": "20",
+   "qualifier": "",
+   "report_date": "2026-08-24",
+   "sale_amount": "322.27",
+   "sale_date": "1990-09-06",
+   "total": "16,779.66"
+  },
+  {
+   "block": "2",
+   "certificate": "90-11",
+   "location": "TESTOWNER 99FDAD",
+   "lot": "21",
+   "qualifier": "",
+   "report_date": "2026-08-24",
+   "sale_amount": "312.96",
+   "sale_date": "1990-09-06",
+   "total": "16,578.58"
+  },
+  {
+   "block": "2",
+   "certificate": "90-12",
+   "location": "TESTOWNER D2E4A9",
+   "lot": "22",
+   "qualifier": "",
+   "report_date": "2026-08-24",
+   "sale_amount": "415.39",
+   "sale_date": "1990-09-06",
+   "total": "18,503.22"
+  },
+  {
+   "block": "2",
+   "certificate": "28975",
+   "location": "TESTOWNER 98C6E9",
+   "lot": "23",
+   "qualifier": "",
+   "report_date": "2026-08-24",
+   "sale_amount": "11.00",
+   "sale_date": "1982-08-13",
+   "total": "49,735.61"
+  },
+  {
+   "block": "2",
+   "certificate": "94-1",
+   "location": "TESTOWNER 8DB8B7",
+   "lot": "24",
+   "qualifier": "",
+   "report_date": "2026-08-24",
+   "sale_amount": "2,592.50",
+   "sale_date": "1994-06-27",
+   "total": "32,637.33"
+  },
+  {
+   "block": "2",
+   "certificate": "990008",
+   "location": "TESTOWNER EB921F",
+   "lot": "25",
+   "qualifier": "",
+   "report_date": "2026-08-24",
+   "sale_amount": "73.47",
+   "sale_date": "1999-06-07",
+   "total": "10,070.54"
+  },
+  {
+   "block": "2",
+   "certificate": "970003",
+   "location": "TESTOWNER 464158",
+   "lot": "26",
+   "qualifier": "",
+   "report_date": "2026-08-24",
+   "sale_amount": "829.56",
+   "sale_date": "1997-03-17",
+   "total": "34,243.67"
+  },
+  {
+   "block": "2",
+   "certificate": "990009",
+   "location": "TESTOWNER 0AB0DD",
+   "lot": "27",
+   "qualifier": "",
+   "report_date": "2026-08-24",
+   "sale_amount": "106.95",
+   "sale_date": "1999-06-07",
+   "total": "11,891.17"
+  },
+  {
+   "block": "2",
+   "certificate": "990010",
+   "location": "TESTOWNER 42EB7E",
+   "lot": "28",
+   "qualifier": "",
+   "report_date": "2026-08-24",
+   "sale_amount": "68.70",
+   "sale_date": "1999-06-07",
+   "total": "9,816.71"
+  },
+  {
+   "block": "2",
+   "certificate": "990011",
+   "location": "TESTOWNER CD4F2E",
+   "lot": "29",
+   "qualifier": "",
+   "report_date": "2026-08-24",
+   "sale_amount": "63.93",
+   "sale_date": "1999-06-07",
+   "total": "9,564.52"
+  },
+  {
+   "block": "2",
+   "certificate": "990012",
+   "location": "TESTOWNER AEF972",
+   "lot": "30",
+   "qualifier": "",
+   "report_date": "2026-08-24",
+   "sale_amount": "63.93",
+   "sale_date": "1999-06-07",
+   "total": "9,564.52"
+  },
+  {
+   "block": "2",
+   "certificate": "990013",
+   "location": "TESTOWNER CD152D",
+   "lot": "31",
+   "qualifier": "",
+   "report_date": "2026-08-24",
+   "sale_amount": "68.70",
+   "sale_date": "1999-06-07",
+   "total": "9,816.71"
+  }
+ ],
+ "url": "https://www.camdennj.gov/wp-content/uploads/2026/08/municipal-liens-1.pdf"
+}

@@ -13,6 +13,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import urllib.robotparser
+import zlib
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -39,9 +40,13 @@ class Response:
     retrieved_at: datetime
 
 
-def decode_body(body: bytes, content_encoding: str | None) -> bytes:
-    """Undo gzip transfer compression. Stored raw bytes are always the decoded body."""
+def decode_body(body: bytes, content_encoding: str | None, partial: bool = False) -> bytes:
+    """Undo gzip transfer compression. Stored raw bytes are always the decoded body. `partial`:
+    the answer to a Range request may be the first bytes of the compressed file (data.cms.gov
+    answers so), which decode to the start of the file; in any other answer a cut is an error."""
     if (content_encoding or "").strip().lower() == "gzip":
+        if partial:
+            return zlib.decompressobj(wbits=zlib.MAX_WBITS | 16).decompress(body)
         return gzip.decompress(body)
     return body
 
@@ -87,7 +92,8 @@ def _urlopen(
     req = urllib.request.Request(url, data=data, headers=hdrs)  # noqa: S310 - https only
     try:
         with _OPENER.open(req, timeout=timeout) as resp:
-            body = decode_body(resp.read(), resp.headers.get("Content-Encoding"))
+            body = decode_body(resp.read(), resp.headers.get("Content-Encoding"),
+                               partial=resp.status == 206)  # fmt: skip
             return int(resp.status), body, str(resp.headers.get("Content-Type", ""))
     except urllib.error.HTTPError as err:
         body = decode_body(err.read(), err.headers.get("Content-Encoding"))
