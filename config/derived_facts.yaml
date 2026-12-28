@@ -160,6 +160,8 @@ residential_land_use:
   tx.yoakum.cad_roll: *texas_ptad
   tx.trinity.cad_roll: *texas_ptad
   tx.walker.cad_roll: *texas_ptad
+  tx.gregg.cad_roll: *texas_ptad
+  tx.wilson.cad_roll: *texas_ptad
   tx.hardin.cad_roll: *texas_ptad
   tx.hill.cad_roll: *texas_ptad
   tx.medina.cad_roll: *texas_ptad
