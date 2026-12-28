@@ -1,0 +1,129 @@
+{
+ "rows": [
+  {
+   "applicant": "TESTOWNER DCDB0F",
+   "case_no": "2025-003",
+   "certificate": "2022-318",
+   "listing_url": "https://www.gulfclerk.com/courts/tax-deeds/",
+   "owner": "TESTOWNER 999ADA",
+   "parcel_id": "02154-001R",
+   "property_address": "3666 TEST ST",
+   "sale_date": "2025-08-27",
+   "surplus": "$5,788.56"
+  },
+  {
+   "applicant": "TESTOWNER 98589F",
+   "case_no": "2025-010",
+   "certificate": "2022-683",
+   "listing_url": "https://www.gulfclerk.com/courts/tax-deeds/",
+   "owner": "TESTOWNER AF4578",
+   "parcel_id": "05762-000R",
+   "property_address": "348 TEST ST",
+   "sale_date": "2025-11-19",
+   "surplus": "$9,963.71"
+  },
+  {
+   "applicant": "TESTOWNER 604FDA",
+   "case_no": "2025-011",
+   "certificate": "2022-419",
+   "listing_url": "https://www.gulfclerk.com/courts/tax-deeds/",
+   "owner": "TESTOWNER 9B4720",
+   "parcel_id": "02722-200R",
+   "property_address": "811 TEST ST",
+   "sale_date": "2025-11-19",
+   "surplus": "$5,238.47"
+  },
+  {
+   "applicant": "TESTOWNER 9D6B53",
+   "case_no": "2025-017",
+   "certificate": "2023-551",
+   "listing_url": "https://www.gulfclerk.com/courts/tax-deeds/",
+   "owner": "TESTOWNER EF6A42 PA",
+   "parcel_id": "03426-604R",
+   "property_address": "1839 TEST ST",
+   "sale_date": "2025-12-17",
+   "surplus": "$39.14"
+  },
+  {
+   "applicant": "TESTOWNER AB00D4",
+   "case_no": "2025-021",
+   "certificate": "2023-110",
+   "listing_url": "https://www.gulfclerk.com/courts/tax-deeds/",
+   "owner": "TESTOWNER 056DC4",
+   "parcel_id": "00629-010R",
+   "property_address": "6534 TEST ST",
+   "sale_date": "2026-01-21",
+   "surplus": "$4,161.58"
+  },
+  {
+   "applicant": "TESTOWNER 11AEB8 INC",
+   "case_no": "2025-022",
+   "certificate": "2023-108",
+   "listing_url": "https://www.gulfclerk.com/courts/tax-deeds/",
+   "owner": "TESTOWNER ACBB2E",
+   "parcel_id": "00627-000R",
+   "property_address": "7040 TEST ST",
+   "sale_date": "2026-03-04",
+   "surplus": "$3,885.62"
+  },
+  {
+   "applicant": "TESTOWNER 11AEB8 INC",
+   "case_no": "2025-023",
+   "certificate": "2023-85",
+   "listing_url": "https://www.gulfclerk.com/courts/tax-deeds/",
+   "owner": "TESTOWNER EC22AF",
+   "parcel_id": "00469-000R",
+   "property_address": "6098 TEST ST",
+   "sale_date": "2026-03-18",
+   "surplus": "$600.99"
+  },
+  {
+   "applicant": "TESTOWNER DAF1E7",
+   "case_no": "TD#2026-13",
+   "certificate": "2024-615",
+   "listing_url": "https://www.gulfclerk.com/courts/tax-deeds/",
+   "owner": "TESTOWNER B2EB2B",
+   "parcel_id": "03391-003R",
+   "property_address": "7018 TEST ST",
+   "sale_date": "2026-11-04",
+   "surplus": "$61,673.45"
+  },
+  {
+   "applicant": "TESTOWNER E10D17 LLC",
+   "case_no": "TD#2026-06",
+   "certificate": "2024-639",
+   "listing_url": "https://www.gulfclerk.com/courts/tax-deeds/",
+   "owner": "TESTOWNER B21272",
+   "parcel_id": "03450-710R",
+   "property_address": "6345 TEST ST",
+   "sale_date": "2026-11-18",
+   "surplus": "$11,696.76"
+  },
+  {
+   "applicant": "TESTOWNER AE4C40 LLC",
+   "case_no": "TD#2026-10",
+   "certificate": "2024-282",
+   "listing_url": "https://www.gulfclerk.com/courts/tax-deeds/",
+   "owner": "TESTOWNER 07A9C9",
+   "parcel_id": "01575-520R",
+   "property_address": "1944 TEST ST",
+   "sale_date": "2026-12-02",
+   "surplus": "$13,048.58"
+  },
+  {
+   "applicant": "TESTOWNER DAF1E7",
+   "case_no": "TD#2026-14",
+   "certificate": "2024-880",
+   "listing_url": "https://www.gulfclerk.com/courts/tax-deeds/",
+   "owner": "TESTOWNER 3198A5",
+   "parcel_id": "05984-000R",
+   "property_address": "4405 TEST ST",
+   "sale_date": "2026-12-02",
+   "surplus": "$17,749.12"
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://www.gulfclerk.com/courts/tax-deeds/"
+ ]
+}

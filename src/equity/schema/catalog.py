@@ -246,7 +246,7 @@ OTHER_TABLES: dict[str, str] = {
     "instrument_case": "row_id",
     # V0050: HMDA loans that could be a recorded mortgage (equity.hmda_candidates).
     "mortgage_loan_candidate": "row_id",
-    # V0064: documents read page by page so their text can be searched (equity.documents). The
+    # V0065: documents read page by page so their text can be searched (equity.documents). The
     # PDF is never stored, only its scrubbed text per page.
     "document": "document_uid",
     "document_page": "row_id",
