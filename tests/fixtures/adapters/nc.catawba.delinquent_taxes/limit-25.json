@@ -1,0 +1,183 @@
+{
+ "rows": [
+  {
+   "account": "33566",
+   "amount": "23.44",
+   "listing_url": "https://www.catawbacountync.gov/site/assets/files/11653/delinquent_advertisement_list-hdr_2026.pdf",
+   "owner": "TESTOWNER EB673E",
+   "pin": "371318205507"
+  },
+  {
+   "account": "26326",
+   "amount": "12693.24",
+   "listing_url": "https://www.catawbacountync.gov/site/assets/files/11653/delinquent_advertisement_list-hdr_2026.pdf",
+   "owner": "TESTOWNER 910F9E LLC",
+   "pin": "370317008115"
+  },
+  {
+   "account": "30751",
+   "amount": "378.44",
+   "listing_url": "https://www.catawbacountync.gov/site/assets/files/11653/delinquent_advertisement_list-hdr_2026.pdf",
+   "owner": "TESTOWNER 910F9E LLC",
+   "pin": "370205095925"
+  },
+  {
+   "account": "33616",
+   "amount": "1162.13",
+   "listing_url": "https://www.catawbacountync.gov/site/assets/files/11653/delinquent_advertisement_list-hdr_2026.pdf",
+   "owner": "TESTOWNER 399E0B LLC",
+   "pin": "371206494990"
+  },
+  {
+   "account": "27012",
+   "amount": "5700.75",
+   "listing_url": "https://www.catawbacountync.gov/site/assets/files/11653/delinquent_advertisement_list-hdr_2026.pdf",
+   "owner": "TESTOWNER DF3453 LLC",
+   "pin": "374117104352"
+  },
+  {
+   "account": "604025",
+   "amount": "3112.02",
+   "listing_url": "https://www.catawbacountync.gov/site/assets/files/11653/delinquent_advertisement_list-hdr_2026.pdf",
+   "owner": "TESTOWNER 4AFC39 LLC",
+   "pin": null
+  },
+  {
+   "account": "604026",
+   "amount": "5723.93",
+   "listing_url": "https://www.catawbacountync.gov/site/assets/files/11653/delinquent_advertisement_list-hdr_2026.pdf",
+   "owner": "TESTOWNER 4AFC39 LLC",
+   "pin": null
+  },
+  {
+   "account": "8025",
+   "amount": "568.49",
+   "listing_url": "https://www.catawbacountync.gov/site/assets/files/11653/delinquent_advertisement_list-hdr_2026.pdf",
+   "owner": "TESTOWNER 46CE56",
+   "pin": "367703048924"
+  },
+  {
+   "account": "8026",
+   "amount": "48.92",
+   "listing_url": "https://www.catawbacountync.gov/site/assets/files/11653/delinquent_advertisement_list-hdr_2026.pdf",
+   "owner": "TESTOWNER 46CE56",
+   "pin": "367703049818"
+  },
+  {
+   "account": "57878",
+   "amount": "640.19",
+   "listing_url": "https://www.catawbacountync.gov/site/assets/files/11653/delinquent_advertisement_list-hdr_2026.pdf",
+   "owner": "TESTOWNER 2CD1CF LLC",
+   "pin": "372113031098"
+  },
+  {
+   "account": "13578",
+   "amount": "1031.36",
+   "listing_url": "https://www.catawbacountync.gov/site/assets/files/11653/delinquent_advertisement_list-hdr_2026.pdf",
+   "owner": "TESTOWNER 1E6BAC LLC",
+   "pin": "373016848975"
+  },
+  {
+   "account": "403752",
+   "amount": "26374.88",
+   "listing_url": "https://www.catawbacountync.gov/site/assets/files/11653/delinquent_advertisement_list-hdr_2026.pdf",
+   "owner": "TESTOWNER 99AA11 LLC",
+   "pin": "375311663494"
+  },
+  {
+   "account": "18161",
+   "amount": "148.21",
+   "listing_url": "https://www.catawbacountync.gov/site/assets/files/11653/delinquent_advertisement_list-hdr_2026.pdf",
+   "owner": "TESTOWNER 2442C4 LLC",
+   "pin": "460604644130"
+  },
+  {
+   "account": "57536",
+   "amount": "18094.28",
+   "listing_url": "https://www.catawbacountync.gov/site/assets/files/11653/delinquent_advertisement_list-hdr_2026.pdf",
+   "owner": "TESTOWNER 0401A1 LLC",
+   "pin": "372210355663"
+  },
+  {
+   "account": "200360",
+   "amount": "121.68",
+   "listing_url": "https://www.catawbacountync.gov/site/assets/files/11653/delinquent_advertisement_list-hdr_2026.pdf",
+   "owner": "TESTOWNER 4FE3FC",
+   "pin": "368703014331"
+  },
+  {
+   "account": "404474",
+   "amount": "79723.6",
+   "listing_url": "https://www.catawbacountync.gov/site/assets/files/11653/delinquent_advertisement_list-hdr_2026.pdf",
+   "owner": "TESTOWNER 608222 LLC",
+   "pin": "375112978179"
+  },
+  {
+   "account": "57152",
+   "amount": "4806.49",
+   "listing_url": "https://www.catawbacountync.gov/site/assets/files/11653/delinquent_advertisement_list-hdr_2026.pdf",
+   "owner": "TESTOWNER 887546 INC",
+   "pin": "372108895780"
+  },
+  {
+   "account": "16853",
+   "amount": "114.73",
+   "listing_url": "https://www.catawbacountync.gov/site/assets/files/11653/delinquent_advertisement_list-hdr_2026.pdf",
+   "owner": "TESTOWNER 24E184 LLC",
+   "pin": "369607590494"
+  },
+  {
+   "account": "92915",
+   "amount": "126.58",
+   "listing_url": "https://www.catawbacountync.gov/site/assets/files/11653/delinquent_advertisement_list-hdr_2026.pdf",
+   "owner": "TESTOWNER 24E184 LLC",
+   "pin": "460704807160"
+  },
+  {
+   "account": "803023",
+   "amount": "1239.06",
+   "listing_url": "https://www.catawbacountync.gov/site/assets/files/11653/delinquent_advertisement_list-hdr_2026.pdf",
+   "owner": "TESTOWNER 24E184 LLC",
+   "pin": "460704809034"
+  },
+  {
+   "account": "19032",
+   "amount": "4359.91",
+   "listing_url": "https://www.catawbacountync.gov/site/assets/files/11653/delinquent_advertisement_list-hdr_2026.pdf",
+   "owner": "TESTOWNER D2F240 LLC",
+   "pin": "378104800891"
+  },
+  {
+   "account": "19034",
+   "amount": "1517.19",
+   "listing_url": "https://www.catawbacountync.gov/site/assets/files/11653/delinquent_advertisement_list-hdr_2026.pdf",
+   "owner": "TESTOWNER D2F240 LLC",
+   "pin": "378104816027"
+  },
+  {
+   "account": "301479",
+   "amount": "802.78",
+   "listing_url": "https://www.catawbacountync.gov/site/assets/files/11653/delinquent_advertisement_list-hdr_2026.pdf",
+   "owner": "TESTOWNER D2F240 LLC",
+   "pin": "378104701639"
+  },
+  {
+   "account": "301480",
+   "amount": "445.02",
+   "listing_url": "https://www.catawbacountync.gov/site/assets/files/11653/delinquent_advertisement_list-hdr_2026.pdf",
+   "owner": "TESTOWNER D2F240 LLC",
+   "pin": "378104704045"
+  },
+  {
+   "account": "905302",
+   "amount": "207.37",
+   "listing_url": "https://www.catawbacountync.gov/site/assets/files/11653/delinquent_advertisement_list-hdr_2026.pdf",
+   "owner": "TESTOWNER 69632C LLC",
+   "pin": "372119506816"
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://www.catawbacountync.gov/site/assets/files/11653/delinquent_advertisement_list-hdr_2026.pdf"
+ ]
+}

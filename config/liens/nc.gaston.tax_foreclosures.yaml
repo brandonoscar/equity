@@ -1,0 +1,48 @@
+source_id: nc.gaston.tax_foreclosures
+state: NC
+county_fips: "37071"   # Gaston County (Gastonia)
+# Gaston County Tax Office, 'Tax Foreclosure Sales' and 'Previous Tax Foreclosure Sales': each
+# parcel put up in an in rem tax foreclosure (G.S. 105-375) with owner, sale date, court file,
+# last bid and outcome, November 2016 on. Read 2026-12-23: 1 open sale, 96 parcels in 82 earlier
+# ones. Only an open sale is loaded as a tax lien; a sold, settled, redeemed or cancelled one is
+# OTHER with its outcome as a tax_sale_event, so a finished sale is not counted as a debt. The
+# bids are sale bids, not the tax owed, so they go on the event and no debt amount is loaded. A
+# sale of several parcels at one bid has no bid per parcel. A few rows print no usable sale date.
+# Parcels: the page prints the county's own number, which is altparno in the NC OneMap statewide
+# layer; the lookup below adds its parno, the key of nc.statewide.parcels (58 of 60 sampled).
+# Debt kind: tax_delinquency.
+api: listing
+parser: gaston_tax_sales
+min_interval_s: 2.0
+url: https://www.gastongov.com/669/Tax-Foreclosure-Sales
+sites:
+  gaston:
+    county: Gaston County
+    urls:
+      - https://www.gastongov.com/669/Tax-Foreclosure-Sales
+      - https://www.gastongov.com/671/Previous-Tax-Foreclosure-Sales
+enrich:
+  arcgis: https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/1
+  key: altparno
+  field: parcel
+  columns: [parno]
+  where: "stcntyfips = '37071'"
+  unique: true
+date_field: sale_day
+uid: [file_no, parcel]
+doc_type: {field: outcome, map: {OPEN: TAX_LIEN_STATE}, default: OTHER}
+doc_type_raw: Gaston County tax foreclosure sale
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Gaston County Tax Collector, person_names: false}
+parcel: {kind: pin, field: parno, county_fips: "37071"}
+tax_sale_events:
+  - {stage: deed_sale, date: sale_day, amount: current_bid, status: status, when: {outcome: SOLD}}
+  - {stage: offered, date: sale_day, amount: current_bid, status: status, when: {outcome: "OPEN|ENDED|UNSTATED"}}
+extra_pii: [address]
+terms:
+  url: https://www.gastongov.com/site/copyright
+  summary: "Gaston County NC website (CivicPlus), public pages, no login, CAPTCHA or fee. Its Copyright Notices page says only 'All rights reserved'; the sale pages link no terms of use or disclaimer, and nothing on automated access or reuse was found (read 2026-12-23). robots.txt disallows admin, search, map, calendar and similar paths, also for a group naming ClaudeBot, not these two pages. Parcel lookup: NC OneMap, as nc.statewide.parcels."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

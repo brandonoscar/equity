@@ -1,0 +1,43 @@
+source_id: nc.davidson.tax_liens_2025
+state: NC
+county_fips: "37057"   # Davidson County (Lexington, Thomasville)
+# Davidson County Tax Department, '2025 Delinquent Tax Listing': the unpaid 2025 real estate
+# taxes advertised as liens in March 2026 (the newspaper's pages, as the county posts them),
+# with account, owner, legal description, parcel and amount. Read 2026-12-23: 6,126 liens,
+# $4,056,561.19; bills paid since are still on it. An unpaid property tax is a lien on the
+# parcel from 1 January of the tax year (G.S. 105-355), a senior lien. The county's spreadsheet
+# cut the leading zero off some parcel numbers (restored) and turned others into '1.13E+12'
+# (151 numbers unusable: those liens tie no parcel). The lookup adds the state roll's parno.
+# Debt kind: tax_delinquency.
+api: listing
+parser: davidson_tax_liens
+min_interval_s: 10.0   # robots.txt Crawl-delay
+url: https://www.co.davidson.nc.us/DocumentCenter/View/5034
+enrich:   # the county's own number is altparno in the NC OneMap statewide layer
+  arcgis: https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/1
+  key: altparno
+  field: parcel
+  columns: [parno]
+  where: "stcntyfips = '37057'"
+  unique: true
+  whole_layer: true   # one read of the county's rows, not a query per 50 parcels
+  order_by: objectid
+  page_size: 5000
+listed_on: tax_year_start
+list_date: 2025-01-01
+date_field: tax_year_start
+uid: [parcel_no, account, amount]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Davidson County 2025 tax lien (advertised 2026)
+amount: amount
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Davidson County Tax Department, person_names: false}
+parcel: {kind: pin, field: parno, county_fips: "37057"}
+extra_pii: [legal]
+terms:
+  url: https://www.co.davidson.nc.us/site/copyright
+  summary: "Davidson County NC website (CivicPlus), public PDF, no login, CAPTCHA or fee. No terms of use found; the Copyright Notices page says only 'All rights reserved' (checked 2026-12-23). robots.txt disallows admin, search and calendar paths, also for a group naming ClaudeBot, not /DocumentCenter/View/; Crawl-delay 10. The list is a newspaper's printing of the county's legal notice. Parcel lookup: NC OneMap, as nc.statewide.parcels."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

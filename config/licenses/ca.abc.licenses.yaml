@@ -1,0 +1,27 @@
+# California Department of Alcoholic Beverage Control, daily export of every licence and pending
+# application: 129,416 rows on 2026-12-27, one per file number and licence type. The first line of
+# the file is the time it was made. "Primary Name" is the licensee.
+source_id: ca.abc.licenses
+state: CA
+jurisdiction: "06"
+fetch: csv
+urls: [https://www.abc.ca.gov/wp-content/uploads/DailyExport-CSV.zip]
+zip_member: ABC-DailyDataExport.csv
+skip_lines: 1
+key: File Number
+id_prefix: "CA-ABC:"
+terms_url: https://www.abc.ca.gov/licensing/licensing-reports/
+terms_summary: "Public data export offered for download by the department; no terms are printed on the page. robots.txt allows the path."
+checked_on: 2026-12-27
+license:
+  name: [DBA Name, Primary Name]
+  type: License Type
+  status: Type Status
+  issued_on: Type Orig Iss Date
+  expires_on: Expir Date
+  address: {street: [Prem Addr 1, Prem Addr 2], city: Prem City, state: Prem State, zip: Prem Zip}
+  mailing: {street: [Mail Addr 1, Mail Addr 2], city: Mail City, state: Mail State, zip: Mail Zip}
+join_titles: true
+holders:
+  - {role: other, title: LICENSEE, name: Primary Name, last_first: true, address: {street: [Mail Addr 1, Mail Addr 2], city: Mail City, state: Mail State, zip: Mail Zip}}
+pii_fields: [Primary Name, DBA Name, Prem Addr 1, Prem Addr 2, Mail Addr 1, Mail Addr 2]

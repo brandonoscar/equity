@@ -1,0 +1,26 @@
+{
+ "rows": [
+  {
+   "full_cash_value": "2,850",
+   "minimum_bid": "225",
+   "owner": "TESTOWNER F3000C",
+   "pin": "10263048",
+   "total_due": "1,332.27"
+  },
+  {
+   "full_cash_value": "1,261",
+   "minimum_bid": "125",
+   "owner": "TESTOWNER 2FCF6D",
+   "pin": "12207177",
+   "total_due": "1,402.71"
+  },
+  {
+   "full_cash_value": "1,216",
+   "minimum_bid": "125",
+   "owner": "TESTOWNER 2FCF6D",
+   "pin": "12207178",
+   "total_due": "1,372.43"
+  }
+ ],
+ "url": "https://www.mohave.gov/media/ohrdymxw/2026tds-parcellist.pdf"
+}
