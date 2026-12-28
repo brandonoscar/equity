@@ -513,6 +513,7 @@ rules:
             oh.ashtabula.delinquent_manufactured_homes, ky.owensboro.city_delinquent_taxes,
             ky.owensboro.city_delinquent_personal_property, in.indianapolis.weed_trash_liens,
             ky.leitchfield.city_delinquent_taxes, mn.sibley.delinquent_taxes, oh.wood.delinquent_water_sewer,
+            ca.el_dorado.south_tahoe_delinquent_water_sewer,
             ar.cosl.excess_proceeds, ar.hot_springs.housing_liens, ca.santa_cruz.excess_proceeds,
             ga.chatham.excess_funds, ga.cobb.excess_funds, ga.grady.excess_funds,
             mo.independence.code_assessment_liens, oh.franklin.excess_sales_proceeds,

@@ -110,6 +110,8 @@ Config keys:
                       after its rows are checked
   pdf_pages           pdf: {file: [first, last]}: read only these pages (from 1) of that file of
                       `files`, for a list inside a long meeting packet; pdfminer only
+  pdf_drop_struck     pdf: true leaves out text with a line drawn through it (accounts crossed
+                      out as paid, which read like any other); pdfminer only
   pdf_fields          pdf: {fields: {name: regex}, require: [names]}: a notice printed one per
                       file (a sheriff's sale notice), read as one row: each field is the
                       regex's first group in the document text, whose runs are joined line by
@@ -2538,7 +2540,8 @@ class LienAdapter(Adapter):
         elif self.api == "pdf":
             span = (cfg.get("pdf_pages") or {}).get(name)
             pages = range(int(span[0]), int(span[1]) + 1) if span else None
-            with pdf_engine(str(cfg.get("pdf_engine", "builtin")), pages):
+            struck = bool(cfg.get("pdf_drop_struck"))
+            with pdf_engine(str(cfg.get("pdf_engine", "builtin")), pages, struck):
                 table, banner = self._pdf_table(content, name)
         elif self.api == "csv":
             keep = {str(k): str(v) for k, v in (cfg.get("keep_rows") or {}).items()}
