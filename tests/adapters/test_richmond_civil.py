@@ -195,6 +195,68 @@ def test_entry_rules(entry: str, read: str | None) -> None:
     assert found["unread"] == (1 if "LIABILITY" in entry else 0)
 
 
+def _paged(*pages: list[str], shown: Mapping[int, int] | None = None) -> list[str]:
+    """Results pages as the site draws them: a pager row with the page shown as plain text."""
+    out = []
+    for n, rows in enumerate(pages, 1):
+        now = (shown or {}).get(n, n)
+        cells = "".join(
+            f"<td><font><b><span>{i}</span></b></font></td>" if i == now
+            else f"<td><a href=\"javascript:__doPostBack('g','Page${i}')\">{i}</a></td>"
+            for i in range(1, len(pages) + 1)
+        )  # fmt: skip
+        out.append(_results(*rows, pager=f"<tr>{cells}</tr>"))
+    return out
+
+
+class PagedSite(Site):
+    """A search answers its first page; a postback of that page's form answers another."""
+
+    def __init__(self, pages: list[str]) -> None:
+        super().__init__(state=pages[0])
+        self.pages = pages
+
+    def post(self, url: str, headers: Mapping[str, str], body: bytes, timeout: float
+             ) -> tuple[int, bytes, str]:  # fmt: skip
+        form = {k: v[0] for k, v in parse_qs(body.decode(), keep_blank_values=True).items()}
+        if form.get("__EVENTTARGET") != rc.GRID_TARGET:
+            return super().post(url, headers, body, timeout)
+        assert rc.FIELD + "btnSearch.x" not in form and form["__VIEWSTATE"] == "VS1"
+        self.searches.append(form)
+        page = int(form["__EVENTARGUMENT"].removeprefix("Page$"))
+        return 200, self.pages[page - 1].encode(), "text/html"
+
+
+def _garnishments(first: int, n: int) -> list[str]:
+    return [
+        _listed(i, f"2018RCSC{i:05d}", "GARNISHMENT", "DISMIS") for i in range(first, first + n)
+    ]
+
+
+def test_every_page_of_a_busy_day_is_read() -> None:
+    last = [_listed(11, "2018RCSC00011", "CONTRACT", "DEFJUD")]
+    site = PagedSite(_paged(_garnishments(100, 3), _garnishments(200, 3), last))
+    body, _ = _day(site)
+    assert body["listed"] == {"RCSC": 7, "RCCV": 2}
+    assert [c["id"] for c in body["cases"]] == ["11", "22"]  # the case on the last page
+    assert [f["__EVENTARGUMENT"] for f in site.searches if "__EVENTARGUMENT" in f] == [
+        "Page$2", "Page$3"]  # fmt: skip
+
+
+@pytest.mark.parametrize(
+    ("pages", "why"),
+    [
+        (_paged(_garnishments(1, 3), _garnishments(4, 2), _garnishments(6, 3)), "lists 2 cases"),
+        (_paged(_garnishments(1, 3), _garnishments(3, 2)), "listed twice"),
+        (_paged(_garnishments(1, 3), _garnishments(4, 2), shown={2: 1}), "page 1 shown"),
+        ([_paged(_garnishments(1, 3), [])[0], _results()], "page 2 lists 0 cases"),
+    ],
+)
+def test_pages_that_do_not_add_up_are_refused(pages: list[str], why: str) -> None:
+    with pytest.raises(RuntimeError, match=why):
+        _day(PagedSite(pages))
+
+
 def test_an_entry_no_rule_reads_is_counted() -> None:
     for entry in ("FINAL JUDGMENT & DECREE FOR DEFENDANT", "FI. FA. RETURNED",
                   "DECISION FROM THE COURT OF APPEALS - JUDGMENT AFFIRMED"):  # fmt: skip
@@ -206,7 +268,7 @@ def test_answers_that_are_incomplete_are_refused() -> None:
     pager = "<tr><td><a href=\"javascript:__doPostBack('g','Page$2')\">2</a></td></tr>"
     row = _listed(11, "2018RCSC00011", "CONTRACT", "DEFJUD")
     for state, why in (
-        (_results(row, pager=pager), "more than one page"),
+        (_results(row, pager=pager), "does not show which page"),
         (_results(row.replace("<td>NT</td>", "")), "1 cases listed, 0 read"),
         ("We're sorry, an internal error has occurred.", "no search answer"),
     ):

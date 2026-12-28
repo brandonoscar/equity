@@ -14,6 +14,7 @@ parallel: 25     # builds at once in a job, at most one per site
 push_every_s: 1800
 
 sources:
+  - ca.orange.recorder_index
   - co.eagle.recorder_index
   - co.grand.recorder_index
   - fl.brevard.recorder_index
