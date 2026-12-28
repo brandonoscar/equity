@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (3472). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (3473). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -17,7 +17,7 @@ Cost model as the source rows state it: free (3472). Adapters never log in or pa
 | AR | 75 | 3 | 7 | 2 | parcels (2), tax (5) | parcels (1), tax (1) |
 | AZ | 15 | 15 | 40 | 0 | parcels (15), recorder (2), sales (2), court (3), tax (7), liens (1), other (10) | — |
 | CA | 58 | 43 | 106 | 13 | parcels (30), recorder (14), sales (1), court (5), tax (16), other (40) | parcels (3), tax (3), other (7) |
-| CO | 64 | 34 | 58 | 14 | parcels (13), recorder (7), sales (10), court (2), tax (16), other (10) | parcels (1), sales (1), tax (1), liens (1), business (1), other (9) |
+| CO | 64 | 34 | 58 | 12 | parcels (13), recorder (7), sales (10), court (2), tax (16), other (10) | parcels (1), sales (1), tax (1), liens (1), business (1), other (7) |
 | CT | 8 | 1 | 1 | 9 | tax (1) | parcels (1), sales (1), liens (1), business (1), other (5) |
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
 | DE | 3 | 3 | 8 | 12 | parcels (3), recorder (2), court (3) | parcels (1), tax (2), other (9) |
@@ -29,7 +29,7 @@ Cost model as the source rows state it: free (3472). Adapters never log in or pa
 | IL | 102 | 70 | 131 | 6 | parcels (60), recorder (8), sales (17), court (4), tax (22), liens (3), other (17) | sales (1), other (5) |
 | IN | 92 | 13 | 20 | 5 | parcels (4), sales (3), court (4), tax (6), other (3) | parcels (2), sales (1), tax (2) |
 | KS | 105 | 31 | 42 | 2 | parcels (26), recorder (1), sales (5), court (1), tax (9) | tax (1), other (1) |
-| KY | 120 | 14 | 33 | 3 | parcels (13), recorder (3), sales (5), court (3), tax (5), liens (3), other (1) | tax (2), other (1) |
+| KY | 120 | 15 | 34 | 3 | parcels (13), recorder (3), sales (5), court (3), tax (6), liens (3), other (1) | tax (2), other (1) |
 | LA | 64 | 22 | 52 | 0 | parcels (19), sales (13), court (2), tax (4), liens (1), other (13) | — |
 | MA | 14 | 8 | 26 | 4 | sales (1), tax (21), liens (1), other (3) | parcels (1), sales (1), tax (2) |
 | MD | 24 | 20 | 48 | 7 | parcels (12), sales (2), court (2), tax (15), liens (1), other (16) | parcels (1), sales (3), liens (1), other (2) |
@@ -39,7 +39,7 @@ Cost model as the source rows state it: free (3472). Adapters never log in or pa
 | MO | 115 | 70 | 126 | 12 | parcels (67), sales (31), court (1), tax (10), other (17) | other (12) |
 | MS | 82 | 9 | 15 | 1 | recorder (3), tax (12) | parcels (1) |
 | MT | 56 | 18 | 20 | 2 | recorder (5), court (1), tax (14) | parcels (1), other (1) |
-| NC | 100 | 26 | 43 | 4 | parcels (3), recorder (9), sales (8), tax (14), liens (1), other (8) | parcels (1), sales (1), other (2) |
+| NC | 100 | 27 | 44 | 4 | parcels (3), recorder (9), sales (8), tax (15), liens (1), other (8) | parcels (1), sales (1), other (2) |
 | ND | 53 | 35 | 56 | 3 | parcels (24), sales (2), tax (29), other (1) | parcels (2), other (1) |
 | NE | 93 | 73 | 102 | 4 | parcels (36), recorder (61), sales (3), tax (1), other (1) | parcels (1), sales (1), tax (2) |
 | NH | 10 | 5 | 6 | 20 | recorder (1), sales (5) | parcels (19), other (1) |
@@ -49,7 +49,7 @@ Cost model as the source rows state it: free (3472). Adapters never log in or pa
 | NY | 62 | 15 | 47 | 51 | recorder (4), sales (2), court (4), tax (12), liens (5), other (20) | parcels (5), recorder (2), tax (1), business (1), other (42) |
 | OH | 88 | 79 | 283 | 3 | parcels (72), recorder (10), sales (54), court (45), tax (69), liens (3), other (30) | parcels (1), other (2) |
 | OK | 77 | 12 | 27 | 5 | parcels (10), recorder (3), sales (4), court (3), tax (2), other (5) | court (1), tax (1), other (3) |
-| OR | 36 | 28 | 45 | 13 | parcels (18), recorder (12), sales (11), court (2), tax (1), other (1) | court (1), tax (1), liens (2), business (1), other (8) |
+| OR | 36 | 28 | 46 | 13 | parcels (18), recorder (12), sales (11), court (2), tax (2), other (1) | court (1), tax (1), liens (2), business (1), other (8) |
 | PA | 67 | 57 | 200 | 6 | parcels (50), recorder (11), sales (37), court (47), tax (42), liens (1), other (12) | tax (1), liens (2), business (1), other (2) |
 | PR | 78 | 1 | 1 | 2 | sales (1) | parcels (2) |
 | RI | 5 | 2 | 9 | 14 | parcels (1), recorder (1), sales (4), tax (2), other (1) | parcels (10), tax (2), business (1), other (1) |
@@ -365,10 +365,8 @@ Cost model as the source rows state it: free (3472). Adapters never log in or pa
 | (state) | 08 | Other | `co.dora.licenses` | api | free | by hand |  |  |  |  |  |
 | (state) | 08 | Other | `co.dre.real_estate` | api | free | by hand |  |  |  |  |  |
 | (state) | 08 | Other | `co.sos.charities` | api | free | by hand |  |  |  |  |  |
-| (state) | 08 | Other | `co.sos.charity_people` | api | free | by hand |  |  |  |  |  |
 | (state) | 08 | Other | `co.sos.name_changes` | api | free | by hand |  |  |  |  |  |
 | (state) | 08 | Other | `co.sos.notaries` | api | free | by hand |  |  |  |  |  |
-| (state) | 08 | Other | `co.sos.trade_names` | api | free | by hand |  |  |  |  |  |
 | Adams County | 08001 | Sales / transfers | `co.adams.property_sales` | arcgis | free | by hand |  |  |  |  |  |
 | Arapahoe County | 08005 | Tax | `co.arapahoe.delinquent_personal_property` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | Archuleta County | 08007 | Parcels / owners | `co.archuleta.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1009,6 +1007,7 @@ Cost model as the source rows state it: free (3472). Adapters never log in or pa
 | (state) | 21 | Tax | `ky.county_clerks.delinquent_tax_bills` | html | free | every 720 h, listing |  |  |  |  |  |
 | (state) | 21 | Tax | `ky.dor.delinquent_tax_bills` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | (state) | 21 | Other | `ky.kgs.wells` | arcgis | free | every 720 h, rebuild |  |  |  |  |  |
+| Anderson County | 21005 | Tax | `ky.lawrenceburg.city_delinquent_taxes` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | Boone County | 21015 | Parcels / owners | `ky.boone.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Boone County | 21015 | Sales / transfers | `ky.boone.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Boone County | 21015 | Sales / transfers | `ky.boone.sales_history` | arcgis | free | by hand |  |  |  |  |  |
@@ -1667,6 +1666,7 @@ Cost model as the source rows state it: free (3472). Adapters never log in or pa
 | Transylvania County | 37175 | Recorder index | `nc.transylvania.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Wake County | 37183 | Other | `nc.raleigh.building_permits` | arcgis | free | by hand |  |  |  |  |  |
 | Wake County | 37183 | Other | `nc.raleigh.uncashed_checks` | arcgis | free | by hand |  |  |  |  |  |
+| Wilkes County | 37193 | Tax | `nc.wilkesboro.tax_liens_2025` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | Yancey County | 37199 | Recorder index | `nc.yancey.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 
 ## ND
@@ -2466,6 +2466,7 @@ Cost model as the source rows state it: free (3472). Adapters never log in or pa
 | Klamath County | 41035 | Recorder index | `or.klamath.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Klamath County | 41035 | Sales / transfers | `or.klamath.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Lake County | 41037 | Parcels / owners | `or.lake.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Lake County | 41037 | Tax | `or.lake.tax_foreclosures` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | Lane County | 41039 | Parcels / owners | `or.lane.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lincoln County | 41041 | Recorder index | `or.lincoln.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Malheur County | 41045 | Recorder index | `or.malheur.recorder_index` | html | free | by hand | not stated |  |  |  |  |

@@ -785,6 +785,9 @@ sources:
   nc.pasquotank.delinquent_taxes: tax_delinquency
   nc.surry.tax_liens_2025: tax_delinquency
   nc.stanly.tax_liens_2025: tax_delinquency
+  nc.wilkesboro.tax_liens_2025: tax_delinquency
+  or.lake.tax_foreclosures: tax_delinquency
+  ky.lawrenceburg.city_delinquent_taxes: tax_delinquency
   nc.edgecombe.tax_liens_2025: tax_delinquency
   nc.elkin.delinquent_taxes: tax_delinquency
   mt.chouteau.delinquent_taxes: tax_delinquency
