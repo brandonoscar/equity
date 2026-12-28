@@ -1,0 +1,10 @@
+# Tax debt lists added to IL-COUNTIES on 2026-12-28: stored, registered on main, given a debt kind in
+# config/debt_kinds.yaml, and read by no run before. Each is limited to its debt document type
+# (TAX_LIEN_STATE, or EXECUTION for a sheriff's sale), so a release or court order in the same
+# list is never read as a debt. Counts are the stored records of that type; "named" is how many
+# name a debtor, "parcel" how many are tied to a parcel id. See docs/tax_debt_lists.md.
+sources:
+  il.boone.tax_sale_certificates: [TAX_LIEN_STATE]  # 278 debts, named 0, parcel 278
+  il.cumberland.delinquent_taxes: [TAX_LIEN_STATE]  # 92 debts, named 92, parcel 92
+  il.schuyler.delinquent_taxes: [TAX_LIEN_STATE]  # 96 debts, named 96, parcel 96
+  il.stclair.tax_sale_certificates: [TAX_LIEN_STATE]  # 35,338 debts, named 0, parcel 35,338

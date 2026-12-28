@@ -1,0 +1,24 @@
+# Tax debt lists added to PA on 2026-12-28: stored, registered on main, given a debt kind in
+# config/debt_kinds.yaml, and read by no run before. Each is limited to its debt document type
+# (TAX_LIEN_STATE, or EXECUTION for a sheriff's sale), so a release or court order in the same
+# list is never read as a debt. Counts are the stored records of that type; "named" is how many
+# name a debtor, "parcel" how many are tied to a parcel id. See docs/tax_debt_lists.md.
+sources:
+  pa.berks.tax_sale_sold: [TAX_LIEN_STATE]  # 408 debts, named 287, parcel 408
+  pa.bucks.tax_sale_results: [TAX_LIEN_STATE]  # 161 debts, named 0, parcel 161
+  pa.bucks.upset_sale: [TAX_LIEN_STATE]  # 23 debts, named 23, parcel 23
+  pa.butler.judicial_sales: [TAX_LIEN_STATE]  # 105 debts, named 105, parcel 105
+  pa.butler.repository_list: [TAX_LIEN_STATE]  # 34 debts, named 34, parcel 34
+  pa.butler.upset_sale: [TAX_LIEN_STATE]  # 133 debts, named 133, parcel 133
+  pa.carbon.repository_parcels: [TAX_LIEN_STATE]  # 455 debts, named 455, parcel 455
+  pa.centre.upset_sale_results: [TAX_LIEN_STATE]  # 59 debts, named 59, parcel 59
+  pa.franklin.upset_sale: [TAX_LIEN_STATE]  # 46 debts, named 46, parcel 46
+  pa.indiana.upset_sale: [TAX_LIEN_STATE]  # 475 debts, named 475, parcel 475
+  pa.lancaster.delinquent_taxes: [TAX_LIEN_STATE]  # 1,947 debts, named 1,947, parcel 1,947
+  pa.luzerne.tax_sale_results: [TAX_LIEN_STATE]  # 7,371 debts, named 7,353, parcel 7,371
+  pa.lycoming.judicial_sale: [TAX_LIEN_STATE]  # 16 debts, named 16, parcel 0
+  pa.schuylkill.delinquent_taxes: [TAX_LIEN_STATE]  # 5,515 debts, named 0, parcel 5,515
+  pa.schuylkill.tax_sale_results: [TAX_LIEN_STATE]  # 1,578 debts, named 1,574, parcel 1,578
+  pa.warren.repository_list: [TAX_LIEN_STATE]  # 28 debts, named 28, parcel 28
+  pa.warren.upset_sale: [TAX_LIEN_STATE]  # 60 debts, named 60, parcel 60
+  pa.york.delinquent_taxes: [TAX_LIEN_STATE]  # 3,969 debts, named 3,969, parcel 3,969

@@ -3222,7 +3222,10 @@ STATES: dict[str, dict[str, Any]] = {
     # Sheriff sales on the 26 OKCounties.org county sites and Bryan County's own list, and
     # the Oklahoma Tax Commission Top 100 delinquencies (a tax warrant filed on each, with the
     # co-obligors made personally liable).
-    "OK": {"debtors": ["ok.bryan.sheriff_sales", "ok.okcounties.sheriff_sales",
+    # parcel_on_lien: the Oklahoma County tax roll (config/match_sources/debtors/OK.yaml) names
+    # each delinquent parcel; tested 2026-12-28: 19,044 new auto matches, all from that list.
+    "OK": {"parcel_on_lien": True,
+           "debtors": ["ok.bryan.sheriff_sales", "ok.okcounties.sheriff_sales",
                        "ok.otc.top100_delinquencies"],
            "courts": FEDERAL_COURTS,
            "owners": ["ok.canadian.parcels", "ok.cleveland.parcels", "ok.oklahoma.parcels",

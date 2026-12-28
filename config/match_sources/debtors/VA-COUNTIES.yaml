@@ -1,0 +1,11 @@
+# Tax debt lists added to VA-COUNTIES on 2026-12-28: stored, registered on main, given a debt kind in
+# config/debt_kinds.yaml, and read by no run before. Each is limited to its debt document type
+# (TAX_LIEN_STATE, or EXECUTION for a sheriff's sale), so a release or court order in the same
+# list is never read as a debt. Counts are the stored records of that type; "named" is how many
+# name a debtor, "parcel" how many are tied to a parcel id. See docs/tax_debt_lists.md.
+sources:
+  va.greene.delinquent_taxes: [TAX_LIEN_STATE]  # 2,931 debts, named 2,931, parcel 2,931
+  va.hopewell_city.delinquent_real_estate: [TAX_LIEN_STATE]  # 2,518 debts, named 0, parcel 2,518
+  va.lunenburg.delinquent_taxes: [TAX_LIEN_STATE]  # 4,100 debts, named 4,100, parcel 4,100
+  va.page.delinquent_taxes: [TAX_LIEN_STATE]  # 7,923 debts, named 7,923, parcel 7,923
+  va.prince_edward.delinquent_taxes: [TAX_LIEN_STATE]  # 6,944 debts, named 6,943, parcel 6,944
