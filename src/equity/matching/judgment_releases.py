@@ -184,53 +184,93 @@ def link(con: duckdb.DuckDBPyConnection, paid: str = PAID_STATUS) -> None:
         con.executemany("INSERT INTO jr_link VALUES (?, ?, ?, ?, ?, ?)", rows)
 
 
-def inputs_sql(lake: str, sources: list[str], hidden: str = "") -> str:
-    """SQL building the jr_* inputs from sources' lake tables (folder <lake>/<source_id>/<table>/).
-    hidden: a SQL predicate on instrument_ref r; citations matching it are left out."""
+def build_inputs(
+    con: duckdb.DuckDBPyConnection,
+    inst: str,
+    ip: str,
+    party: str,
+    ref: str,
+    judgments: str = "true",
+) -> None:
+    """The jr_* inputs from tables or views shaped like the lake's instrument(instrument_uid,
+    doc_type, doc_type_raw, recorded_on), instrument_party(instrument_uid, party_id, role),
+    party(party_id, raw_name) and instrument_ref(from_uid, to_uid, ref_type). judgments: a SQL
+    predicate on instrument_uid choosing the judgments to settle. Satisfactions and mortgages are
+    read only when a debtor-side name is one of those judgments' debtors, so a whole state's
+    records stay a small join."""
+    jt = ", ".join(f"'{x}'" for x in JUDGMENT_TYPES)
+    dr = ", ".join(f"'{x}'" for x in DEBTOR_ROLES)
+    cr = ", ".join(f"'{x}'" for x in CREDITOR_ROLES)
+    con.execute(f"""
+CREATE OR REPLACE TEMP TABLE jr_docs AS
+SELECT instrument_uid,
+       CASE WHEN doc_type IN ({jt}) THEN 'JUDGMENT'
+            WHEN doc_type = 'RELEASE' THEN 'RELEASE' ELSE 'MORTGAGE' END AS doc_type,
+       recorded_on, doc_type_raw AS raw
+FROM {inst}
+WHERE recorded_on IS NOT NULL
+  AND ((doc_type IN ({jt}) AND {judgments})
+       OR doc_type IN ('RELEASE', 'MORTGAGE', 'DEED_OF_TRUST'));
+CREATE OR REPLACE TEMP TABLE jr_all_names AS
+SELECT DISTINCT ip.instrument_uid,
+       CASE WHEN ip.role IN ({dr}) THEN 'debtor' ELSE 'creditor' END AS role,
+       name_key(p.raw_name) AS k
+FROM {ip} ip JOIN {party} p USING (party_id)
+JOIN jr_docs d USING (instrument_uid)
+WHERE ip.role IN ({dr}, {cr}) AND name_words(name_key(p.raw_name)) >= 2;
+-- the judgments' debtors; only documents naming one of them as debtor or borrower are kept
+CREATE OR REPLACE TEMP TABLE jr_keys AS
+SELECT DISTINCT n.k FROM jr_all_names n JOIN jr_docs d USING (instrument_uid)
+WHERE d.doc_type = 'JUDGMENT' AND n.role = 'debtor';
+CREATE OR REPLACE TEMP TABLE jr_names AS
+SELECT n.* FROM jr_all_names n
+WHERE n.instrument_uid IN (SELECT instrument_uid FROM jr_docs WHERE doc_type = 'JUDGMENT')
+   OR n.instrument_uid IN (SELECT a.instrument_uid FROM jr_all_names a
+                           WHERE a.role = 'debtor' AND a.k IN (SELECT k FROM jr_keys));
+DELETE FROM jr_docs WHERE doc_type <> 'JUDGMENT'
+  AND instrument_uid NOT IN (SELECT instrument_uid FROM jr_names);
+DROP TABLE jr_all_names;
+DROP TABLE jr_keys;
+CREATE OR REPLACE TEMP TABLE jr_ref AS
+SELECT from_uid, to_uid, ref_type FROM {ref}
+WHERE from_uid IN (SELECT instrument_uid FROM jr_docs)
+   OR to_uid IN (SELECT instrument_uid FROM jr_docs);
+CREATE OR REPLACE TEMP TABLE jr_cited AS
+SELECT DISTINCT r.from_uid, r.to_uid FROM jr_ref r JOIN jr_docs d ON d.instrument_uid = r.from_uid
+WHERE d.doc_type = 'RELEASE';
+CREATE OR REPLACE TEMP TABLE jr_assignee AS
+SELECT DISTINCT r.to_uid AS judgment_uid, name_key(p.raw_name) AS k
+FROM jr_ref r JOIN jr_docs j ON j.instrument_uid = r.to_uid AND j.doc_type = 'JUDGMENT'
+JOIN {ip} ip ON ip.instrument_uid = r.from_uid AND ip.role = 'assignee'
+JOIN {party} p USING (party_id)
+WHERE r.ref_type = 'assigns' AND name_words(name_key(p.raw_name)) >= 2;
+""")  # noqa: S608 - fixed role and type lists, and the caller's table names
+
+
+def inputs_from_lake(con: duckdb.DuckDBPyConnection, lake: str, sources: list[str]) -> None:
+    """build_inputs from sources' lake tables (<lake>/<source_id>/<table>/*.parquet), current
+    rows only; ids are prefixed with the source id."""
 
     def t(table: str) -> str:
         globs = ", ".join(f"'{lake}/{s}/{table}/*.parquet'" for s in sources)
         return f"read_parquet([{globs}], union_by_name = true)"
 
-    keep = f"AND NOT ({hidden})" if hidden else ""
-    jt = ", ".join(f"'{x}'" for x in JUDGMENT_TYPES)
-    dr = ", ".join(f"'{x}'" for x in DEBTOR_ROLES)
-    cr = ", ".join(f"'{x}'" for x in CREDITOR_ROLES)
-    return f"""
-CREATE OR REPLACE TEMP TABLE jr_inst AS
-SELECT source_id, instrument_uid, doc_type AS schema_type, doc_type_raw AS raw, recorded_on
-FROM {t("instrument")} WHERE superseded_at IS NULL AND recorded_on IS NOT NULL;
-CREATE OR REPLACE TEMP TABLE jr_docs AS
-SELECT source_id || ':' || instrument_uid AS instrument_uid,
-       CASE WHEN schema_type IN ({jt}) THEN 'JUDGMENT'
-            WHEN schema_type = 'RELEASE' THEN 'RELEASE' ELSE 'MORTGAGE' END AS doc_type,
-       recorded_on, raw
-FROM jr_inst WHERE schema_type IN ({jt}, 'RELEASE', 'MORTGAGE', 'DEED_OF_TRUST');
-CREATE OR REPLACE TEMP TABLE jr_ref AS
-SELECT r.source_id || ':' || r.from_uid AS from_uid, r.source_id || ':' || r.to_uid AS to_uid,
-       r.ref_type
-FROM {t("instrument_ref")} r WHERE r.superseded_at IS NULL {keep};
-CREATE OR REPLACE TEMP TABLE jr_cited AS
-SELECT DISTINCT r.from_uid, r.to_uid FROM jr_ref r JOIN jr_docs d ON d.instrument_uid = r.from_uid
-WHERE d.doc_type = 'RELEASE';
-CREATE OR REPLACE TEMP TABLE jr_names AS
-SELECT DISTINCT ip.source_id || ':' || ip.instrument_uid AS instrument_uid,
-       CASE WHEN ip.role IN ({dr}) THEN 'debtor' ELSE 'creditor' END AS role,
-       name_key(p.raw_name) AS k
-FROM {t("instrument_party")} ip
-JOIN {t("party")} p ON p.source_id = ip.source_id AND p.party_id = ip.party_id
-WHERE ip.role IN ({dr}, {cr}) AND ip.superseded_at IS NULL AND p.superseded_at IS NULL
-  AND ip.source_id || ':' || ip.instrument_uid IN (SELECT instrument_uid FROM jr_docs)
-  AND name_words(name_key(p.raw_name)) >= 2;
-CREATE OR REPLACE TEMP TABLE jr_assignee AS
-SELECT DISTINCT r.to_uid AS judgment_uid, n.k FROM jr_ref r
-JOIN jr_docs j ON j.instrument_uid = r.to_uid AND j.doc_type = 'JUDGMENT'
-JOIN (SELECT ip.source_id || ':' || ip.instrument_uid AS instrument_uid, name_key(p.raw_name) AS k
-      FROM {t("instrument_party")} ip
-      JOIN {t("party")} p ON p.source_id = ip.source_id AND p.party_id = ip.party_id
-      WHERE ip.role = 'assignee') n ON n.instrument_uid = r.from_uid
-WHERE r.ref_type = 'assigns' AND name_words(n.k) >= 2;
-"""  # noqa: S608 - fixed role and type lists, and the caller's paths
+    con.execute(f"""
+CREATE OR REPLACE TEMP VIEW jr_v_inst AS
+SELECT source_id || ':' || instrument_uid AS instrument_uid, doc_type, doc_type_raw, recorded_on
+FROM {t("instrument")} WHERE superseded_at IS NULL;
+CREATE OR REPLACE TEMP VIEW jr_v_ip AS
+SELECT source_id || ':' || instrument_uid AS instrument_uid, source_id || ':' || party_id
+       AS party_id, role
+FROM {t("instrument_party")} WHERE superseded_at IS NULL;
+CREATE OR REPLACE TEMP VIEW jr_v_party AS
+SELECT source_id || ':' || party_id AS party_id, raw_name
+FROM {t("party")} WHERE superseded_at IS NULL;
+CREATE OR REPLACE TEMP VIEW jr_v_ref AS
+SELECT source_id || ':' || from_uid AS from_uid, source_id || ':' || to_uid AS to_uid, ref_type
+FROM {t("instrument_ref")} WHERE superseded_at IS NULL;
+""")  # noqa: S608 - the caller's paths
+    build_inputs(con, "jr_v_inst", "jr_v_ip", "jr_v_party", "jr_v_ref")
 
 
 # The hidden-citation test: satisfactions that cite exactly one judgment are the answer key.
@@ -283,7 +323,7 @@ def hidden_test(lake: str, sources: list[str], hide_all: bool = False) -> dict[s
     citations of satisfactions that cite exactly one judgment; with hide_all, every citation
     from a satisfaction is hidden (as in a county whose satisfactions cite nothing)."""
     con = release_links.connect()
-    con.execute(inputs_sql(lake, sources))
+    inputs_from_lake(con, lake, sources)
     con.execute("CREATE TEMP TABLE jr_ref_all AS SELECT * FROM jr_ref")
     con.execute(TEST_SQL)
     if hide_all:

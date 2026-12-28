@@ -2780,3 +2780,40 @@ def test_compact_gives_temp_space_back_and_keeps_the_tables(tmp_path: Path) -> N
     assert con.execute(size).fetchall()[0][0] < before / 2
     assert con.execute(digest).fetchall() == want
     assert not list(tmp_path.glob("compact*"))
+
+
+def test_a_judgment_paid_by_a_satisfaction_that_cites_nothing(lake: Path, tmp_path: Path) -> None:
+    """equity.matching.judgment_releases in the match: the debtor's judgment is paid by matching
+    parties; the debtor stays (nothing is dropped) and open_amount still counts it."""
+    _recorder(lake)
+    d = lake / "zz.debts"
+    _write(d / "instrument" / "0.parquet", [
+        {"instrument_uid": f"i{n}", "source_id": "zz.debts",
+         "doc_type": "ABSTRACT_OF_JUDGMENT" if n == 1 else "TAX_LIEN_STATE",
+         "recorded_on": "2025-01-01", "principal_amount": 100.0 * n} for n in range(1, 6)
+    ] + [{"instrument_uid": "sat1", "source_id": "zz.debts", "doc_type": "RELEASE",
+          "recorded_on": "2025-06-01", "principal_amount": None}])  # fmt: skip
+    parties = duckdb.connect().execute(
+        f"SELECT * FROM '{(d / 'party' / '0.parquet').as_posix()}'").fetchall()  # fmt: skip
+    _write(d / "party" / "0.parquet", [
+        {"party_id": p[0], "raw_name": p[1], "party_kind": p[2], "org_name_norm": p[3],
+         "address_id": p[4]} for p in parties
+    ] + [{"party_id": "c1", "raw_name": "TESTCREDITOR FUNDING LLC", "party_kind": "org",
+          "org_name_norm": None, "address_id": None}])  # fmt: skip
+    _write(d / "instrument_party" / "0.parquet", [
+        {"instrument_uid": f"i{n}", "party_id": f"d{n}", "role": "debtor"} for n in range(1, 6)
+    ] + [{"instrument_uid": "i1", "party_id": "c1", "role": "creditor"},
+         {"instrument_uid": "sat1", "party_id": "d1", "role": "borrower"},
+         {"instrument_uid": "sat1", "party_id": "c1", "role": "lender"}])  # fmt: skip
+    out = tmp_path / "out"
+    run(lake, out, ["zz.debts"], ["zz.parcels"], ["zz.recorder"])
+    row = duckdb.connect().execute(
+        "SELECT open_amount, judgments_paid_parties, judgments_paid_unclear, "
+        "judgment_release_links "
+        f"FROM '{out.as_posix()}/debtor_summary.parquet' WHERE debtor_party_id = 'd1'"
+    ).fetchone()  # fmt: skip
+    assert row is not None
+    assert row[1:3] == (1, 0)
+    assert row[3] == [{"instrument_uid": "i1", "status": "paid_parties", "release_uid": "sat1",
+                       "basis": "creditor", "candidates": 1}]  # fmt: skip
+    assert row[0] >= 100.0  # still counted: the label says paid, nothing is dropped
