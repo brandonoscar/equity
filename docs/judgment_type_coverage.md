@@ -6,7 +6,7 @@ A recorded judgment is labelled by `config/judgment_classes.yaml`: a rule set, c
 `criminal_case_judgment`) or leaves it `unclear`. The owner's rule: *label by the exact type the
 entry prints; when it does not say, mark unclear, never guess.*
 
-## The gap (from config, no download — `quality/judgment_coverage.py`)
+## The gap (from config, no download — `quality/judgment_type_coverage.py`)
 
 - **140** judgment sources in `config/judgment_filings.yaml`.
 - **36** have a rule set — all under three prefixes: `wv.` (34 WV counties), `fl.walton.`,
@@ -14,7 +14,7 @@ entry prints; when it does not say, mark unclear, never guess.*
 - **104** have none, so every one of their judgments is currently `unclear`.
 
 Untyped sources by state: tx 37 · ca 11 · or 10 · co 8 · id 5 · fl 14 · nv 4 · ny 3 · ok 3 ·
-wa 3 · az 2 · ut 2 · nm 1 · tn 1. Run `uv run python quality/judgment_coverage.py` for the full
+wa 3 · az 2 · ut 2 · nm 1 · tn 1. Run `uv run python quality/judgment_type_coverage.py` for the full
 list with each family's printed types, or `--json`.
 
 ## Why the rules are not written here
