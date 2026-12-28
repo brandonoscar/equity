@@ -27,8 +27,8 @@ already stored, so stopping loses nothing. York shows the risk: its progress lis
 while 2,641 were stored, most likely because each loader saves over the other's list.
 
 **Utah County UT is stuck.** The GitHub loader tries it every 6 hours and the build stops with an error after about
-15 minutes. It moved 5 days in the last few runs and has 3,132 of 4,718 parts left. PR 341 stops one bad part from
-blocking a whole source, which should free it (not tested on Utah). It is the fourth biggest gain below.
+15 minutes. It moved 5 days in the last few runs and has 3,132 of 4,718 parts left. PR 341 went in on
+28 December and did not free it: the site still answers HTTP 500 and nothing new was stored. It is the fourth biggest gain below.
 
 ## What each session does tonight and next
 
@@ -81,7 +81,7 @@ its 3,652 days are stored. Delaware OH and seven Texas counties (Aransas, Burnet
 | 1 | Oklahoma OK (Tyler) | 272,000 | 354,000 | 0 | 626,000 | 3,410 | free | Tyler line |
 | 2 | Orange CA | 283,000 | 302,000 | 39,000 | 624,000 | 1,129 | US real estate data coverage |  |
 | 3 | Osceola FL | 120,000 | 277,000 | 130,000 | 527,000 | 2,294 | GitHub loader |  |
-| 4 | Utah UT | 245,000 | 223,000 | 6,200 | 474,000 | 2,058 | GitHub loader | PR 341 went in 28 December; check that it moves |
+| 4 | Utah UT | 245,000 | 223,000 | 6,200 | 474,000 | 2,058 | GitHub loader | still stuck after PR 341: the site answers HTTP 500. See job 6 in next_week.md |
 | 5 | Williamson TX (Tyler) | 192,000 | 177,000 | 13,000 | 382,000 | 3,522 | free | Tyler line |
 | 6 | Spokane WA | 200,000 | 162,000 | 0 | 362,000 | 3,348 | Loop endpoint task |  |
 | 7 | Lancaster PA (Tyler) | 203,000 | 115,000 | 0 | 318,000 | 3,597 | free | Tyler line |
