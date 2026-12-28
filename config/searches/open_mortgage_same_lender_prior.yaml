@@ -1,0 +1,95 @@
+# Open mortgage with an earlier mortgage from the same lender on the same parcel
+# (docs/definitions.md "Searches"; buyer's case answers #117): an unreleased MORTGAGE or
+# DEED_OF_TRUST of the state (no release or satisfaction pointing at it, not marked
+# "(satisfied)") recorded against a parcel (instrument_parcels) on which an earlier MORTGAGE or
+# DEED_OF_TRUST (recorded on a day before it, any source of the state) names a lender of the
+# same name. Lender parties are those in lender_roles. Names compare as lender_sued_mortgagor
+# compares them: two organizations by org_key (name_key's sorted words with punctuation and
+# legal-form words dropped; not a placeholder), two other records by name_key when the name
+# carries no name_flag. One row per (open mortgage, parcel, earlier mortgage), with whether the
+# earlier one is released of record and when. Computed when the search runs (no stored fact).
+# What the pair means is not decided here: a same-lender refinance often pays the earlier loan
+# off (its release may be missing or late, so it wrongly looks open), or the two loans stack
+# (a first and a home-equity second); each row cites both mortgages to read.
+# max_days_between (null: any gap) is a setting, not a rule. Over the search index; state is
+# required. parcels (null: every parcel) narrows the search to a list of parcel_uids
+# (equity.facts uses it for a lead's parcels).
+name: open_mortgage_same_lender_prior
+description: Open mortgages whose lender recorded an earlier mortgage on the same parcel
+over: index
+requires: [instruments, instrument_parties, instrument_parcels, instrument_refs, names, sources,
+           restricted_sources]
+params:
+  state: null
+  parcels: null
+  lender_roles: [lender, beneficiary]
+  max_days_between: null
+sql: |
+  WITH st AS (
+      SELECT source_id FROM sources
+      WHERE state = $state AND source_id NOT IN (SELECT source_id FROM restricted_sources)
+  ), rel AS (
+      SELECT r.source_id, r.to_uid, min(ri.recorded_on) AS release_on,
+             min(r.source_id || ':' || r.from_uid) AS release_ref
+      FROM instrument_refs r
+      LEFT JOIN instruments ri ON ri.source_id = r.source_id AND ri.instrument_uid = r.from_uid
+      WHERE r.source_id IN (SELECT source_id FROM st)
+        AND r.ref_type IN ('releases', 'satisfies_judgment')
+      GROUP BY r.source_id, r.to_uid
+  ), m AS (
+      SELECT i.source_id, i.instrument_uid, i.doc_type, i.recorded_on, i.amount, x.parcel_uid,
+             rel.release_ref, rel.release_on,
+             rel.to_uid IS NOT NULL OR coalesce(i.doc_type_raw, '') LIKE '%(satisfied)'
+                 AS released
+      FROM instruments i
+      JOIN instrument_parcels x
+        ON x.source_id = i.source_id AND x.instrument_uid = i.instrument_uid
+      LEFT JOIN rel ON rel.source_id = i.source_id AND rel.to_uid = i.instrument_uid
+      WHERE i.source_id IN (SELECT source_id FROM st)
+        AND i.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST') AND i.recorded_on IS NOT NULL
+        AND x.parcel_uid IS NOT NULL
+        AND ($parcels IS NULL OR list_contains($parcels, x.parcel_uid))
+  ), lender AS (
+      SELECT DISTINCT m.source_id, m.instrument_uid, ip.source_id || ':' || ip.party_id AS ref,
+             n.raw_name,
+             CASE WHEN n.party_kind = 'org' THEN
+                       CASE WHEN coalesce(n.name_flag, '') <> 'placeholder'
+                                 AND org_key(n.raw_name) <> ''
+                            THEN 'org:' || org_key(n.raw_name) END
+                  WHEN n.name_flag IS NULL AND coalesce(n.name_key, '') <> ''
+                  THEN 'person:' || n.name_key END AS mkey
+      FROM (SELECT DISTINCT source_id, instrument_uid FROM m) m
+      JOIN instrument_parties ip
+        ON ip.source_id = m.source_id AND ip.instrument_uid = m.instrument_uid
+      JOIN names n ON n.source_id = ip.source_id AND n.party_id = ip.party_id
+      WHERE list_contains($lender_roles, ip.role)
+  ), hit AS (
+      SELECT o.source_id || ':' || o.instrument_uid AS mortgage_ref, o.source_id,
+             o.instrument_uid, o.doc_type, o.recorded_on AS mortgage_recorded_on,
+             o.amount AS mortgage_amount, o.parcel_uid,
+             p.source_id || ':' || p.instrument_uid AS prior_ref, p.doc_type AS prior_doc_type,
+             p.recorded_on AS prior_recorded_on, p.amount AS prior_amount,
+             date_diff('day', p.recorded_on, o.recorded_on) AS days_prior_to_mortgage,
+             p.released AS prior_released, p.release_ref AS prior_release_ref,
+             p.release_on AS prior_release_on,
+             date_diff('day', o.recorded_on, p.release_on) AS days_mortgage_to_prior_release,
+             lo.ref AS lender_ref, lo.raw_name AS lender_name, lp.ref AS prior_lender_ref,
+             lp.raw_name AS prior_lender_name,
+             CASE WHEN starts_with(lo.mkey, 'org:') THEN 'org_name' ELSE 'person_name' END
+                 AS lender_match_rule
+      FROM m o
+      JOIN m p ON p.parcel_uid = o.parcel_uid AND p.recorded_on < o.recorded_on
+      JOIN lender lo ON lo.source_id = o.source_id AND lo.instrument_uid = o.instrument_uid
+      JOIN lender lp ON lp.source_id = p.source_id AND lp.instrument_uid = p.instrument_uid
+       AND lp.mkey = lo.mkey
+      WHERE NOT o.released AND lo.mkey IS NOT NULL
+        AND ($max_days_between IS NULL
+             OR date_diff('day', p.recorded_on, o.recorded_on) <= $max_days_between)
+      QUALIFY row_number() OVER (PARTITION BY o.source_id, o.instrument_uid, o.parcel_uid,
+                                              p.source_id, p.instrument_uid
+                                 ORDER BY lo.ref, lp.ref) = 1
+  )
+  SELECT h.*, 'same_lender_name' AS match_label
+  FROM hit h
+  ORDER BY h.parcel_uid, h.mortgage_recorded_on DESC, h.mortgage_ref, h.prior_recorded_on DESC,
+           h.prior_ref
