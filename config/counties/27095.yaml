@@ -1,0 +1,27 @@
+source_id: mn.mille_lacs.parcels
+state: MN
+# Mille Lacs County (MN) tax parcels, the county's ArcGIS Online org (parcel layer of item 'Short Term
+# Rentals_WFL1'; 20,083 rows with a taxpayer on 2026-12-23, tax year 2026, data last edited 2026-09): taxpayer
+# name and address, property address and class. The statewide layer (mn.statewide.parcels) carries this county's parcels under the same ids, without owner names.
+layer_url: https://services6.arcgis.com/msGTRvdwc9dcDoMX/arcgis/rest/services/Short_Term_Rentals_WFL1/FeatureServer/2
+filter: "PARCELID IS NOT NULL"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "095"}
+fields:
+  parcel_id: PARCELID        # '09-031-0201'
+  owner1: TAXPAYER_NAME      # 'LAST/FIRST & SPOUSE'
+  mail_full: {lines: [TAXPAYER_ADDRESS_1, TAXPAYER_ADDRESS_2, TAXPAYER_ADDRESS_3, TAXPAYER_ADDRESS_4]}
+  situs_line1: PROPERTY_ADDRESS
+  situs_state: {const: MN}
+  situs_zip: PROPERTY_ZIP
+  land_use_desc: CLASSIFICATION
+value_basis: "No values are mapped: the layer has none. HOMESTEAD is not mapped: homestead is only recorded with an assessment fact. owner1 is the taxpayer of record; the county leaves the separate OWNER_* (fee owner, mostly contracts for deed) block blank on most rows, and it is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=8cca7dcad57d4c729f2cdfd06306be1c
+  summary: "Mille Lacs County (MN) ArcGIS Online organization, public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

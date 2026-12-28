@@ -1,0 +1,206 @@
+{
+ "layer": "https://services6.arcgis.com/NJ301WM8YIZ0BsTK/arcgis/rest/services/Parcels/FeatureServer/0",
+ "rows": [
+  {
+   "Deed": "634-497",
+   "OBJECTID": 1,
+   "PARCEL_ID": "063-00-00-009.25",
+   "Sale1Date": "1/11/2008",
+   "Sale1Price": 56000,
+   "Sale1Reason": "Partial Sale (A)"
+  },
+  {
+   "Deed": "781-690",
+   "OBJECTID": 2,
+   "PARCEL_ID": "063-00-00-010.00",
+   "Sale1Date": "10/12/2021",
+   "Sale1Price": 225000,
+   "Sale1Reason": "Arms-Length Transaction (Z)"
+  },
+  {
+   "Deed": "308-229",
+   "OBJECTID": 3,
+   "PARCEL_ID": "063-30-00-003.00",
+   "Sale1Date": "11/1/1982",
+   "Sale1Price": 87500,
+   "Sale1Reason": "n/a"
+  },
+  {
+   "Deed": "767-104",
+   "OBJECTID": 4,
+   "PARCEL_ID": "063-30-00-004.00",
+   "Sale1Date": "8/19/2020",
+   "Sale1Price": 480000,
+   "Sale1Reason": "Arms-Length Transaction (Z)"
+  },
+  {
+   "Deed": "394-544",
+   "OBJECTID": 5,
+   "PARCEL_ID": "063-30-00-009.25",
+   "Sale1Date": "10/1/1991",
+   "Sale1Price": 110000,
+   "Sale1Reason": "n/a"
+  },
+  {
+   "Deed": "839-102",
+   "OBJECTID": 6,
+   "PARCEL_ID": "063-30-00-002.00",
+   "Sale1Date": "2/14/2026",
+   "Sale1Price": 275000,
+   "Sale1Reason": "Arms-Length Transaction (Z)"
+  },
+  {
+   "Deed": "635-279",
+   "OBJECTID": 7,
+   "PARCEL_ID": "063-30-00-078.00",
+   "Sale1Date": "3/21/2008",
+   "Sale1Price": 265000,
+   "Sale1Reason": "Arms-Length Transaction (Z)"
+  },
+  {
+   "Deed": "840-363",
+   "OBJECTID": 8,
+   "PARCEL_ID": "063-30-00-001.00",
+   "Sale1Date": "7/21/2026",
+   "Sale1Price": 165000,
+   "Sale1Reason": "Arms-Length Transaction (Z)"
+  },
+  {
+   "Deed": "714-088",
+   "OBJECTID": 9,
+   "PARCEL_ID": "063-30-00-006.00",
+   "Sale1Date": "9/25/2015",
+   "Sale1Price": 390000,
+   "Sale1Reason": "Arms-Length Transaction (Z)"
+  },
+  {
+   "Deed": "714-084",
+   "OBJECTID": 10,
+   "PARCEL_ID": "063-30-00-081.00",
+   "Sale1Date": "9/25/2015",
+   "Sale1Price": 0,
+   "Sale1Reason": "Master Commissioner (N)"
+  },
+  {
+   "Deed": "458-229",
+   "OBJECTID": 11,
+   "PARCEL_ID": "063-30-00-080.00",
+   "Sale1Date": "6/1/1996",
+   "Sale1Price": 9000,
+   "Sale1Reason": "n/a"
+  },
+  {
+   "Deed": "563-370",
+   "OBJECTID": 12,
+   "PARCEL_ID": "063-30-00-002.02",
+   "Sale1Date": "10/8/2003",
+   "Sale1Price": 44000,
+   "Sale1Reason": "Close Relative Sale (B)"
+  },
+  {
+   "Deed": "563-367",
+   "OBJECTID": 13,
+   "PARCEL_ID": "063-30-00-002.03",
+   "Sale1Date": "10/8/2003",
+   "Sale1Price": 44000,
+   "Sale1Reason": "Close Relative Sale (B)"
+  },
+  {
+   "Deed": "617-616",
+   "OBJECTID": 14,
+   "PARCEL_ID": "063-00-00-009.33",
+   "Sale1Date": "1/2/2007",
+   "Sale1Price": 53200,
+   "Sale1Reason": "Partial Sale (A)"
+  },
+  {
+   "Deed": "599-382",
+   "OBJECTID": 15,
+   "PARCEL_ID": "063-00-00-009.32",
+   "Sale1Date": "12/15/2005",
+   "Sale1Price": 118000,
+   "Sale1Reason": "Partial Sale (A)"
+  },
+  {
+   "Deed": "460-134",
+   "OBJECTID": 16,
+   "PARCEL_ID": "063-00-00-009.30",
+   "Sale1Date": "8/1/1996",
+   "Sale1Price": 0,
+   "Sale1Reason": "Affiliated Organizations (R)"
+  },
+  {
+   "Deed": "617-612",
+   "OBJECTID": 17,
+   "PARCEL_ID": "063-00-00-009.31",
+   "Sale1Date": "1/2/2007",
+   "Sale1Price": 49500,
+   "Sale1Reason": "Partial Sale (A)"
+  },
+  {
+   "Deed": "565-491",
+   "OBJECTID": 18,
+   "PARCEL_ID": "063-00-00-009.38",
+   "Sale1Date": "12/3/2003",
+   "Sale1Price": 106400,
+   "Sale1Reason": "Partial Sale (A)"
+  },
+  {
+   "Deed": "600-409",
+   "OBJECTID": 19,
+   "PARCEL_ID": "063-00-00-009.40",
+   "Sale1Date": "12/20/2005",
+   "Sale1Price": 56000,
+   "Sale1Reason": "Partial Sale (A)"
+  },
+  {
+   "Deed": "814-739",
+   "OBJECTID": 20,
+   "PARCEL_ID": "063-00-00-009.42",
+   "Sale1Date": "6/14/2024",
+   "Sale1Price": 299000,
+   "Sale1Reason": "Arms-Length Transaction (Z)"
+  },
+  {
+   "Deed": "460-134",
+   "OBJECTID": 21,
+   "PARCEL_ID": "063-00-00-009.41",
+   "Sale1Date": "8/1/1996",
+   "Sale1Price": 0,
+   "Sale1Reason": "Affiliated Organizations (R)"
+  },
+  {
+   "Deed": "460-134",
+   "OBJECTID": 22,
+   "PARCEL_ID": "063-00-00-009.44",
+   "Sale1Date": "8/1/1996",
+   "Sale1Price": 0,
+   "Sale1Reason": "Affiliated Organizations (R)"
+  },
+  {
+   "Deed": "460-134",
+   "OBJECTID": 23,
+   "PARCEL_ID": "063-00-00-009.43",
+   "Sale1Date": "8/1/1996",
+   "Sale1Price": 0,
+   "Sale1Reason": "Affiliated Organizations (R)"
+  },
+  {
+   "Deed": "460-134",
+   "OBJECTID": 24,
+   "PARCEL_ID": "063-00-00-009.36",
+   "Sale1Date": "8/1/1996",
+   "Sale1Price": 0,
+   "Sale1Reason": "Affiliated Organizations (R)"
+  },
+  {
+   "Deed": "791-345",
+   "OBJECTID": 25,
+   "PARCEL_ID": "063-00-00-009.35",
+   "Sale1Date": "7/12/2022",
+   "Sale1Price": 572500,
+   "Sale1Reason": "Arms-Length Transaction (Z)"
+  }
+ ],
+ "where": "(Sale1Date > ' ' AND Sale1Date <> '1/1/1900')"
+}

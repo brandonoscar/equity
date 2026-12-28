@@ -1,0 +1,30 @@
+source_id: va.manassas_park.last_sale
+state: VA
+county_fips: "51685"
+# City of Manassas Park VA parcel layer (the layer va.manassas_park.parcels reads; 5,417 rows,
+# 5,142 with SALE_DATE_1 on 2026-12-23): each parcel's latest sale as the layer carries it.
+# SALE_DATE_1 is a YYYYMMDD number. VALIDITY_1 (the city's sale test) is kept as doc_type_raw. No
+# seller or buyer is published. One DEED instrument per parcel and sale date, no parties, the
+# price as consideration (0 or blank = none), linked to 51685-<MAP_BLOCK_LOT__>: the
+# va.manassas_park.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://services7.arcgis.com/ma9pWVMuT9vmGH9G/arcgis/rest/services/Parcel_PublicView/FeatureServer/0
+where: "SALE_DATE_1 >= 19010101"
+order_by: [OBJECTID]
+select: [OBJECTID, MAP_BLOCK_LOT__, SALE_DATE_1, SALE_PRICE_1, DEED_BOOK, DEED_PAGE,
+         VALIDITY_1]
+date_field: SALE_DATE_1
+date_format: {SALE_DATE_1: ymd}
+single_partition: true
+uid: [MAP_BLOCK_LOT__, SALE_DATE_1]
+doc_type: DEED
+doc_type_raw: {field: VALIDITY_1}
+consideration: SALE_PRICE_1
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: MAP_BLOCK_LOT__, county_fips: "51685"}   # = va.manassas_park.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=456fb193774a45ecbb71d26fe6283aa3
+  summary: "City of Manassas Park, Virginia ArcGIS Online organization (ManassasPark.maps.arcgis.com), hosted feature service Parcel_PublicView (item 456fb193774a45ecbb71d26fe6283aa3, tagged 'parcel', 'open data'), public, query and extract, free, no login, token or fee. The manassasparkva.gov homepage 'GIS map' link opens the 'City Property Map' experience (64873535) whose web map 'City Property Map - Public' (f062bbce) uses this layer. No licenseInfo, accessInformation or description on the item, web map or experience and no copyrightText on the layer (read 2026-12-15); the experience has no disclaimer text and the homepage footer is a generic site copyright only; no redistribution, mailing-list or data-sale wording found (research notes county_check29.md). services7.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); www.manassasparkva.gov/robots.txt answers 200 (read in the research pass)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

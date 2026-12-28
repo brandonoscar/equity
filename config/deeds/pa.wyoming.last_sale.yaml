@@ -1,0 +1,27 @@
+source_id: pa.wyoming.last_sale
+state: PA
+county_fips: "42131"
+# Wyoming County PA parcel layer (the layer pa.wyoming.parcels reads; 16,796 rows, 16,564 with
+# Sale_Date on 2026-12-23): each parcel's latest sale as the layer carries it. Deed_Book_ is the
+# deed book and page. No seller or buyer is published. One DEED instrument per parcel and sale
+# date, no parties, the price as consideration (0 or blank = none), linked to 42131-<Pin>: the
+# pa.wyoming.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://services.arcgis.com/0POQ0PQT9pHLMnL2/arcgis/rest/services/WyomingCountyParcels/FeatureServer/0
+where: "Sale_Date >= DATE '1901-01-01' AND Sale_Date <= CURRENT_TIMESTAMP"
+order_by: [FID]
+select: [FID, Pin, Sale_Date, Sale_Price, Deed_Book_]
+date_field: Sale_Date
+single_partition: true
+uid: [Pin, Sale_Date]
+doc_type: DEED
+doc_type_raw: Wyoming County PA assessor last sale
+consideration: Sale_Price
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: Pin, county_fips: "42131"}   # = pa.wyoming.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=45aa357b25604a598ff1646fd88d6805
+  summary: "Wyoming County PA ArcGIS Online org (urlKey Wycopa, item owner WyomingCounty), item 'WyomingCountyParcels', public hosted feature service, no login, token or fee; data last edited 2026-11-04. licenseInfo (read 2026-12-18): 'Tax Parcel data is for display purposes only, NO ACCURACIES IMPLIED.' accessInformation: 'Parcel files are created by Wyoming County PA - Tax Assessment Office.' No resale, redistribution, commercial-use or mailing-list clause. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

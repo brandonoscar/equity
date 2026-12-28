@@ -1,0 +1,32 @@
+source_id: me.auburn.previous_sale
+state: ME
+county_fips: "23001"
+# City of Auburn ME parcel layer (the layer me.auburn.parcels reads; 9,464 rows, 7,027 with
+# Assess_Previous_Legal_Reference_Sale_Date on 2026-12-23): each parcel's sale before the latest
+# as the assessor carries it, with its book-page, price, seller and, for sales that are not
+# ordinary market sales, the reason (FORECLOSURE, TAX ACQUIRED, COURT JUDG, FAMILY, DIVORCE).
+# One DEED instrument per parcel and sale date, linked to 23001-01010_<map-lot>.
+api: arcgis
+layer_url: https://services1.arcgis.com/4nU7cbKqLfftauX2/arcgis/rest/services/Parcels_Current_/FeatureServer/0
+where: "Assess_Previous_Legal_Reference_Sale_Date LIKE '%/%'"
+order_by: [OBJECTID]
+select: [OBJECTID, Assess_Parcel_ID_Number, Assess_Previous_Legal_Reference_Sale_Date, Assess_Previous_Legal_Reference_Number,
+         Assess_Previous_Sale_Price, Assess_Previous_Grantor, Assess_Previous_NAL_Description]
+date_field: Assess_Previous_Legal_Reference_Sale_Date
+date_format: {Assess_Previous_Legal_Reference_Sale_Date: mdy}
+single_partition: true
+rewrite:   # me.auburn.parcels parcel_id_prefix
+  Assess_Parcel_ID_Number: {pattern: "^", replace: "01010_"}
+uid: [Assess_Parcel_ID_Number, Assess_Previous_Legal_Reference_Sale_Date]
+doc_type: DEED
+doc_type_raw: Auburn ME assessor previous sale
+consideration: Assess_Previous_Sale_Price
+parties:
+  - {role: grantor, name: Assess_Previous_Grantor}
+parcel: {kind: pin, field: Assess_Parcel_ID_Number, county_fips: "23001"}   # = me.auburn.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=00f6d887cedc4e98a0fabeea2299b2b1
+  summary: "City of Auburn, ME ArcGIS Online item 'Parcels Current', public feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

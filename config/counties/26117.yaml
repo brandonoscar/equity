@@ -1,0 +1,35 @@
+source_id: mi.montcalm.parcels
+state: MI
+# Montcalm County (MI) tax parcels joined to the BS&A assessing export ('a representation of
+# Montcalm County's tax parcels'; ArcGIS Online item owner mattwoolford, in the county org whose
+# items include the Public Tax Parcel Viewer and the Equalization field maps; 44,005 rows on
+# 2026-12-18, data last edited 2026-12-13; owner on 41,961, property address on 39,390, assessed
+# value above 0 on 40,309): owner, owner mailing address, property address, class, assessed and
+# taxable value, principal residence exemption percent.
+layer_url: https://services6.arcgis.com/GJ2uZAPsEvtmqpe1/arcgis/rest/services/Tax_Parcels/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "117"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: TaxParcel_PARCELID   # '017-031-004-50'
+  owner1: BSAEXPORT_ONERNAME1
+  owner2: BSAEXPORT_ONERNAME2
+  mail_line1: BSAEXPORT_OTADDRESS
+  mail_city: BSAEXPORT_OWNERCITY
+  mail_state: BSAEXPORT_ONERSTATE
+  mail_zip: BSAEXPORT_ORZIPCODE
+  situs_line1: BSAEXPORT_PCOMBINED
+  situs_state: {const: MI}
+  land_use_code: BSAEXPORT_PRTYCLASS
+  assessed_value: BSAEXPORT_AAR1_MBOR
+  homestead: BSAEXPORT_P_PERCENT
+value_basis: "BSAEXPORT_AAR1_MBOR = assessed value after the March Board of Review (Michigan: 50% of true cash value); BSAEXPORT_TAR1_MBOR (taxable value, capped under Proposal A) is not mapped. BSAEXPORT_P_PERCENT = principal residence exemption percent, mapped as homestead (> 0). The layer has no roll-year field, so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. BSAEXPORT_LRANDPAGE (last recorded document number, e.g. '2026R-06695') has no recording date in the layer, so no instrument is written."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=85081fa743134c378493a26a272f22cb
+  summary: "Montcalm County ArcGIS Online org (items by mattwoolford and montcalm5: the county's tax parcels, municipalities, drains, Public Tax Parcel Viewer and Equalization field maps) item 'Tax_Parcels', public hosted feature service, no login, token or fee. Description: 'This is a representation of Montcalm County's tax parcels. It is provided as-is and is not guaranteed to be accurate.' No licenseInfo or accessInformation (read 2026-12-18); no resale, redistribution or automated-access clause. services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

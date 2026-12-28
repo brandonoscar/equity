@@ -1,0 +1,29 @@
+source_id: sc.mccormick.last_sale
+state: SC
+county_fips: "45065"
+# McCormick County SC parcel layer (the layer sc.mccormick.parcels reads; 12,729 rows, 12,538
+# with taxInstrmn on 2026-12-23): each parcel's latest sale as the layer carries it. taxInstrmn
+# is M/D/YYYY text. Field names are cut to ten characters (a shapefile export): taxInstrmn is
+# read as the deed's instrument date, taxDeedBoo / taxDeedPag its book and page. No seller or
+# buyer is published. One DEED instrument per parcel and sale date, no parties, the price as
+# consideration (0 or blank = none), linked to 45065-<PIN>: the sc.mccormick.parcels key.
+api: arcgis
+layer_url: https://services9.arcgis.com/RvqSyw3diI7dTKo5/arcgis/rest/services/Greenwood_McCormick_Web_Map_WFL1/FeatureServer/8
+order_by: [FID]
+select: [FID, PIN, taxInstrmn, taxConside, taxDeedBoo, taxDeedPag]
+date_field: taxInstrmn
+date_format: {taxInstrmn: mdy}
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [PIN, taxInstrmn]
+doc_type: DEED
+doc_type_raw: McCormick County SC assessor last sale
+consideration: taxConside
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PIN, county_fips: "45065"}   # = sc.mccormick.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=38c7227554a84491b9faedf4ac55b807
+  summary: "South Carolina Revenue and Fiscal Affairs Office (state agency) ArcGIS Online organization, public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

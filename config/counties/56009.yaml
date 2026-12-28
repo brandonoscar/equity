@@ -1,0 +1,35 @@
+source_id: wy.converse.parcels
+state: WY
+# Converse County WY (Douglas) 'Ownership' table in the county's own ArcGIS Online organisation (the
+# layer its property map reads, republished daily): owners, mailing address, situs, values and tax
+# year; 11,604 rows on 2026-12-23, 1,742 of them without an account or an owner (roads and
+# the like). It has the owner on parcels wy.statewide.parcels leaves blank (2,059 of its 13,964
+# Converse rows name no owner; of 80 parcels tested, 75 are here, all named). pidn is the same
+# 14 digits as the state layer's parcelnb, so both give 56009-<number>. The deeds on the same
+# table are wy.converse.last_deed.
+layer_url: https://services8.arcgis.com/bYfYRqfEIT1288d1/arcgis/rest/services/ConverseCountyWY_BeaconUpdated/FeatureServer/3
+order_by: OBJECTID
+location: point   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000
+min_interval_s: 2.0
+county: {constant: "009"}
+fields:
+  parcel_id: pidn           # 14 digits (= wy.statewide.parcels parcelnb)
+  owner1: name1
+  owner2: name2
+  mail_line1: address       # address1, address2, city, state and zip are blank
+  mail_city_state_zip: addresscsz   # 'DOUGLAS, WY 82633'
+  situs_line1: st_address
+  situs_state: {const: WY}
+  land_value: totallandval
+  bldg_value: totalimpsval
+  total_value: totalacctval
+  assessed_value: totalassdval
+  tax_year: taxyear
+value_basis: "totalacctval, totallandval and totalimpsval are the account, land and improvement values; totalassdval the assessed value after Wyoming's statutory ratios (about a tenth of the account value). The layer has no text on them; on 87 sampled rows totalacctval is 1.01 times (median) the 2025 actual value on wy.statewide.parcels."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=fa97a0158ea94e06980ed0460aec1649
+  summary: "Public feature service in Converse County's own ArcGIS Online organisation (urlKey ConverseCountyWY), free, no login, token or CAPTCHA. The item states no licence, terms or access note, so none was found that bars automated reading (read 2026-12-23). services8.arcgis.com/robots.txt answers 403 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

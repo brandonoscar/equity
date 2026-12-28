@@ -1,0 +1,61 @@
+{
+ "rows": [
+  {
+   "acres": "28.40000",
+   "city": "",
+   "date": "2026-11-30",
+   "document_number": "2026-002012",
+   "document_type": "",
+   "parcel_number": "02063130010000",
+   "price": "0",
+   "statecode": "12 - Residential - 2-4 Units",
+   "street": "TESTOWNER 9075B9",
+   "unnumbered_parcel": "",
+   "zip": ""
+  },
+  {
+   "acres": "0.06000",
+   "city": "",
+   "date": "2026-11-30",
+   "document_number": "2026-002024",
+   "document_type": "",
+   "parcel_number": "02072912022800",
+   "price": "427400",
+   "statecode": "11 - Residential - Single Fami",
+   "street": "TESTOWNER B2BD7D",
+   "unnumbered_parcel": "",
+   "zip": ""
+  },
+  {
+   "acres": "28.40000",
+   "city": "",
+   "date": "2026-11-24",
+   "document_number": "2026-001989",
+   "document_type": "",
+   "parcel_number": "02063130010000",
+   "price": "0",
+   "statecode": "12 - Residential - 2-4 Units",
+   "street": "TESTOWNER 9075B9",
+   "unnumbered_parcel": "",
+   "zip": ""
+  },
+  {
+   "acres": "11.34000",
+   "city": "",
+   "date": "2026-11-24",
+   "document_number": "2026-002004",
+   "document_type": "",
+   "parcel_number": "04071500011000",
+   "price": "0",
+   "statecode": "88 - Resource - Designated For",
+   "street": "TESTOWNER E2F1F4",
+   "unnumbered_parcel": "",
+   "zip": ""
+  }
+ ],
+ "search": {
+  "from": "2026-11-20",
+  "to": "2026-12-01"
+ },
+ "url": "https://skamaniawa-taxsifter.publicaccessnow.com"
+}

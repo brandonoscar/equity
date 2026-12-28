@@ -1,0 +1,46 @@
+source_id: md.caroline.surplus_funds
+state: MD
+county_fips: "24011"   # Caroline County
+# Caroline County (MD) Tax Office tax sale surplus and excess funds, 'Current List' (PDF, one page,
+# 'AS OF 7/1/2026'): checks the county wrote for money left over after a tax sale foreclosure and
+# that are still outstanding: check date, payee, check number, amount, tax account, the payee's
+# address and the month of the tax sale. Each row is OTHER with the payee as role 'other' (a
+# possible claimant, not a debtor), dated by the check.
+api: pdf
+url: https://www.carolinemd.org/DocumentCenter/View/7812
+header: Amt of
+pdf_engine: pdfminer
+pdf_blocks:
+  start: '^\s*[0-9]{1,2}/[0-9]{1,2}/[0-9]{4}'
+  drop: 'Amt of|^\s*This is|Tax Office|@|AS OF'
+  run_sep: ' '
+  regions: {left: [40, 290], check: [290, 460], mail: [460, 780], city: [780, 910], sale: [910, 1100]}
+  fields:
+    check_date: {region: left, pattern: '^\s*([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'}
+    payee: {region: left, pattern: '^\s*[0-9]{1,2}/[0-9]{1,2}/[0-9]{4}\s*(\S.*?)\s*$'}
+    check_no: {region: check, pattern: '^\s*([0-9]{4})\b'}
+    surplus: {region: check, pattern: '^\s*[0-9]{4}\s+\$?\s*([0-9,]+\.[0-9]{2})'}
+    account_no: {region: check, pattern: '([0-9]{2}-[0-9]{6})\s*$'}
+    pay_line1: {region: mail, pattern: '^\s*(\S.*?)\s*$'}
+    pay_city: {region: city, pattern: '^\s*([^,]+),'}
+    pay_state: {region: city, pattern: ',\s*([A-Z]{2})\s+[0-9]{5}'}
+    pay_zip: {region: city, pattern: ',\s*[A-Z]{2}\s+([0-9]{5})'}
+  require: [check_date, check_no, surplus, account_no]
+us_dates: [check_date]
+date_field: check_date
+uid: [account_no, check_no]
+doc_type: OTHER
+doc_type_raw: Caroline County tax sale surplus
+amount: surplus
+surplus: {sale_type: tax_lien_certificate, holder: county}
+parties:
+  - {role: other, name: payee, address: {line1: pay_line1, city: pay_city, state: pay_state, zip: pay_zip}}
+  - {role: other, const: Caroline County Office of Finance, person_names: false}
+parcel: {kind: pin, field: account_no, county_fips: "24011", rewrite: {pattern: '^([0-9]{2})-([0-9]{6})$', replace: '06\1\2'}}
+extra_pii: [payee, pay_line1]
+terms:
+  url: https://www.carolinemd.org/170/Tax-Sale
+  summary: "Caroline County MD tax sale surplus list, a free PDF linked from the county's tax sale page, no login, CAPTCHA or fee; no licence or reuse restriction on the page, in the file or on the site's copyright page (read 2026-12-23). carolinemd.org/robots.txt allows the page and the file with a 10 second crawl delay."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "CamaFullNumber": "S25-27-H-1",
+   "CoOwnerName": "TESTOWNER 0C7237",
+   "OBJECTID": 1,
+   "OwnerAddress": "4809 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "MEREDITH",
+   "OwnerName": "TESTOWNER 9E516C",
+   "OwnerState": "NH",
+   "OwnerZip": "03253",
+   "PropertyAddress": "4990 TEST ST"
+  },
+  {
+   "CamaFullNumber": "R30-4-B",
+   "CoOwnerName": "TESTOWNER 3BD5C5",
+   "OBJECTID": 2,
+   "OwnerAddress": "1924 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SANBORNTON",
+   "OwnerName": "TESTOWNER 222294",
+   "OwnerState": "NH",
+   "OwnerZip": "03269",
+   "PropertyAddress": "2336 TEST ST"
+  },
+  {
+   "CamaFullNumber": "R06-3-B",
+   "CoOwnerName": "TESTOWNER A2903D",
+   "OBJECTID": 3,
+   "OwnerAddress": "6338 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "MEREDITH",
+   "OwnerName": "TESTOWNER 422008",
+   "OwnerState": "NH",
+   "OwnerZip": "03253",
+   "PropertyAddress": "7540 TEST ST"
+  },
+  {
+   "CamaFullNumber": "R06-3",
+   "CoOwnerName": "",
+   "OBJECTID": 4,
+   "OwnerAddress": "2252 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "MEREDITH",
+   "OwnerName": "TESTOWNER 7D1701",
+   "OwnerState": "NH",
+   "OwnerZip": "03253",
+   "PropertyAddress": "2015 TEST ST"
+  },
+  {
+   "CamaFullNumber": "R10-6-A",
+   "CoOwnerName": "",
+   "OBJECTID": 5,
+   "OwnerAddress": "2507 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "MEREDITH",
+   "OwnerName": "TESTOWNER 651D86",
+   "OwnerState": "NH",
+   "OwnerZip": "03253",
+   "PropertyAddress": "8423 TEST ST"
+  },
+  {
+   "CamaFullNumber": "S19-61-10",
+   "CoOwnerName": "TESTOWNER 05C041",
+   "OBJECTID": 6,
+   "OwnerAddress": "4566 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "MEREDITH",
+   "OwnerName": "TESTOWNER 1A7306",
+   "OwnerState": "NH",
+   "OwnerZip": "03253",
+   "PropertyAddress": "3160 TEST ST"
+  },
+  {
+   "CamaFullNumber": "S19-61-45",
+   "CoOwnerName": "TESTOWNER 589270",
+   "OBJECTID": 7,
+   "OwnerAddress": "6958 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "MEREDITH",
+   "OwnerName": "TESTOWNER 8D09B1",
+   "OwnerState": "NH",
+   "OwnerZip": "03253",
+   "PropertyAddress": "7258 TEST ST"
+  },
+  {
+   "CamaFullNumber": "S19-61-40",
+   "CoOwnerName": "",
+   "OBJECTID": 8,
+   "OwnerAddress": "7250 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "MEREDITH",
+   "OwnerName": "TESTOWNER 34065D LLC",
+   "OwnerState": "NH",
+   "OwnerZip": "03253",
+   "PropertyAddress": "1612 TEST ST"
+  },
+  {
+   "CamaFullNumber": "S19-61-39",
+   "CoOwnerName": "",
+   "OBJECTID": 9,
+   "OwnerAddress": "6797 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "AUBURN",
+   "OwnerName": "TESTOWNER 4635ED",
+   "OwnerState": "NH",
+   "OwnerZip": "03032",
+   "PropertyAddress": "4800 TEST ST"
+  },
+  {
+   "CamaFullNumber": "S19-61-27",
+   "CoOwnerName": "",
+   "OBJECTID": 10,
+   "OwnerAddress": "7718 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "MEREDITH",
+   "OwnerName": "TESTOWNER 228D5F",
+   "OwnerState": "NH",
+   "OwnerZip": "03253",
+   "PropertyAddress": "5568 TEST ST"
+  },
+  {
+   "CamaFullNumber": "S19-61-26",
+   "CoOwnerName": "",
+   "OBJECTID": 11,
+   "OwnerAddress": "4236 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "BURLINGTON",
+   "OwnerName": "TESTOWNER 06045D",
+   "OwnerState": "MA",
+   "OwnerZip": "01803",
+   "PropertyAddress": "7529 TEST ST"
+  },
+  {
+   "CamaFullNumber": "S19-61-25",
+   "CoOwnerName": "",
+   "OBJECTID": 12,
+   "OwnerAddress": "406 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "MEREDITH",
+   "OwnerName": "TESTOWNER CDA963",
+   "OwnerState": "NH",
+   "OwnerZip": "03253",
+   "PropertyAddress": "7132 TEST ST"
+  },
+  {
+   "CamaFullNumber": "S19-61-24",
+   "CoOwnerName": "",
+   "OBJECTID": 13,
+   "OwnerAddress": "3339 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SAUGUS",
+   "OwnerName": "TESTOWNER 845379",
+   "OwnerState": "MA",
+   "OwnerZip": "01906",
+   "PropertyAddress": "8284 TEST ST"
+  },
+  {
+   "CamaFullNumber": "S19-61-31",
+   "CoOwnerName": "",
+   "OBJECTID": 14,
+   "OwnerAddress": "1339 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "MEREDITH",
+   "OwnerName": "TESTOWNER 4CD530",
+   "OwnerState": "NH",
+   "OwnerZip": "03253",
+   "PropertyAddress": "8961 TEST ST"
+  },
+  {
+   "CamaFullNumber": "S19-61-30",
+   "CoOwnerName": "",
+   "OBJECTID": 15,
+   "OwnerAddress": "3723 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "MEREDITH",
+   "OwnerName": "TESTOWNER 9002A1",
+   "OwnerState": "NH",
+   "OwnerZip": "03253",
+   "PropertyAddress": "7844 TEST ST"
+  },
+  {
+   "CamaFullNumber": "S19-61-29",
+   "CoOwnerName": "",
+   "OBJECTID": 16,
+   "OwnerAddress": "1023 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "MEREDITH",
+   "OwnerName": "TESTOWNER 59590B",
+   "OwnerState": "NH",
+   "OwnerZip": "03253",
+   "PropertyAddress": "2338 TEST ST"
+  },
+  {
+   "CamaFullNumber": "S19-61-28",
+   "CoOwnerName": "",
+   "OBJECTID": 17,
+   "OwnerAddress": "4011 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "MOULTONBOROUGH",
+   "OwnerName": "TESTOWNER 9766C4",
+   "OwnerState": "NH",
+   "OwnerZip": "03254",
+   "PropertyAddress": "8168 TEST ST"
+  },
+  {
+   "CamaFullNumber": "S19-61-48",
+   "CoOwnerName": "",
+   "OBJECTID": 18,
+   "OwnerAddress": "5187 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "MEREDITH",
+   "OwnerName": "TESTOWNER 49195A",
+   "OwnerState": "NH",
+   "OwnerZip": "03253",
+   "PropertyAddress": "5781 TEST ST"
+  },
+  {
+   "CamaFullNumber": "S19-61-49",
+   "CoOwnerName": "",
+   "OBJECTID": 19,
+   "OwnerAddress": "101 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "STONINGTON",
+   "OwnerName": "TESTOWNER 9DFFF5",
+   "OwnerState": "CT",
+   "OwnerZip": "06378",
+   "PropertyAddress": "1951 TEST ST"
+  },
+  {
+   "CamaFullNumber": "S19-61-50",
+   "CoOwnerName": "",
+   "OBJECTID": 20,
+   "OwnerAddress": "5432 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "MEREDITH",
+   "OwnerName": "TESTOWNER 1D5A82",
+   "OwnerState": "NH",
+   "OwnerZip": "03253",
+   "PropertyAddress": "8723 TEST ST"
+  },
+  {
+   "CamaFullNumber": "S19-61-51",
+   "CoOwnerName": "",
+   "OBJECTID": 21,
+   "OwnerAddress": "555 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "MEREDITH",
+   "OwnerName": "TESTOWNER BD4DB6",
+   "OwnerState": "NH",
+   "OwnerZip": "03253",
+   "PropertyAddress": "8738 TEST ST"
+  },
+  {
+   "CamaFullNumber": "S19-61-52",
+   "CoOwnerName": "",
+   "OBJECTID": 22,
+   "OwnerAddress": "1759 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "MEREDITH",
+   "OwnerName": "TESTOWNER 70EC73",
+   "OwnerState": "NH",
+   "OwnerZip": "03253",
+   "PropertyAddress": "5181 TEST ST"
+  },
+  {
+   "CamaFullNumber": "S19-61-53",
+   "CoOwnerName": "",
+   "OBJECTID": 23,
+   "OwnerAddress": "3128 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "MEREDITH",
+   "OwnerName": "TESTOWNER 7DE2F0",
+   "OwnerState": "NH",
+   "OwnerZip": "03253",
+   "PropertyAddress": "3986 TEST ST"
+  },
+  {
+   "CamaFullNumber": "S19-61-54",
+   "CoOwnerName": "TESTOWNER F0563C",
+   "OBJECTID": 24,
+   "OwnerAddress": "1810 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "CENTER HARBOR",
+   "OwnerName": "TESTOWNER ACB7C2",
+   "OwnerState": "NH",
+   "OwnerZip": "03226",
+   "PropertyAddress": "5790 TEST ST"
+  },
+  {
+   "CamaFullNumber": "S19-61-55",
+   "CoOwnerName": "TESTOWNER DEEBB0",
+   "OBJECTID": 25,
+   "OwnerAddress": "5797 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "MEREDITH",
+   "OwnerName": "TESTOWNER A984A4",
+   "OwnerState": "NH",
+   "OwnerZip": "03253",
+   "PropertyAddress": "3337 TEST ST"
+  }
+ ],
+ "layer": "https://services7.arcgis.com/6QHuozjZVCqiTWrc/arcgis/rest/services/AxisGISDataSync/FeatureServer/1",
+ "shapes": [
+  {
+   "centroid": [
+    -71.5236146,
+    43.6455422
+   ]
+  },
+  {
+   "centroid": [
+    -71.5566047,
+    43.5667173
+   ]
+  },
+  {
+   "centroid": [
+    -71.5204088,
+    43.6079035
+   ]
+  },
+  {
+   "centroid": [
+    -71.5216383,
+    43.6070894
+   ]
+  },
+  {
+   "centroid": [
+    -71.5462764,
+    43.6210756
+   ]
+  },
+  {
+   "centroid": [
+    -71.4905352,
+    43.6265535
+   ]
+  },
+  {
+   "centroid": [
+    -71.4901273,
+    43.6235634
+   ]
+  },
+  {
+   "centroid": [
+    -71.4900874,
+    43.6240866
+   ]
+  },
+  {
+   "centroid": [
+    -71.4899672,
+    43.6241595
+   ]
+  },
+  {
+   "centroid": [
+    -71.4899571,
+    43.6248509
+   ]
+  },
+  {
+   "centroid": [
+    -71.4900622,
+    43.6249294
+   ]
+  },
+  {
+   "centroid": [
+    -71.4901673,
+    43.625008
+   ]
+  },
+  {
+   "centroid": [
+    -71.4902729,
+    43.6250868
+   ]
+  },
+  {
+   "centroid": [
+    -71.4898545,
+    43.625227
+   ]
+  },
+  {
+   "centroid": [
+    -71.4897489,
+    43.6251539
+   ]
+  },
+  {
+   "centroid": [
+    -71.4896355,
+    43.6250754
+   ]
+  },
+  {
+   "centroid": [
+    -71.489526,
+    43.6249996
+   ]
+  },
+  {
+   "centroid": [
+    -71.4889225,
+    43.6247156
+   ]
+  },
+  {
+   "centroid": [
+    -71.4889389,
+    43.6248245
+   ]
+  },
+  {
+   "centroid": [
+    -71.4889552,
+    43.6249333
+   ]
+  },
+  {
+   "centroid": [
+    -71.4889716,
+    43.6250426
+   ]
+  },
+  {
+   "centroid": [
+    -71.4890216,
+    43.6252387
+   ]
+  },
+  {
+   "centroid": [
+    -71.4890487,
+    43.6253465
+   ]
+  },
+  {
+   "centroid": [
+    -71.4890758,
+    43.6254542
+   ]
+  },
+  {
+   "centroid": [
+    -71.489103,
+    43.6255623
+   ]
+  }
+ ],
+ "where": "(CamaFullNumber IS NOT NULL AND OwnerName > ' ') AND (1=1)"
+}

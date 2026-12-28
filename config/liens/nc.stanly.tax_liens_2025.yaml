@@ -1,0 +1,48 @@
+source_id: nc.stanly.tax_liens_2025
+state: NC
+county_fips: "37167"   # Stanly County (Albemarle)
+# Stanly County Tax Administrator, 'Advertisement of Tax Liens on Real Property' for the 2025
+# taxes (G.S. 105-369), dated March 22, 2026, payments through March 6, for the county and its
+# towns. 3,112 lines, $2,413,902.18 as added from the file; it prints no total, and five
+# lines repeat another in full and are read once. Two columns a page: owner, the county's
+# record number, the property (type and street) and the amount due, no interest. The file also carries copies of whole columns placed off the left
+# edge of a page, not visible to a reader: they are skipped (min_x). The record number is the
+# altparno of NC OneMap, not the parno that nc.statewide.parcels loads, so no parcel id is
+# loaded and rows match by name and the property's street. Debt kind: tax_delinquency.
+api: pdf
+url: https://www.stanlycountync.gov/DocumentCenter/View/1309/2025-Advertisement-of-Tax-Liens
+min_interval_s: 20.0   # robots.txt's longest crawl delay
+header: (every line)
+pdf_blocks:
+  start: '[0-9]\s*$'
+  drop: '^(?!.*[0-9]\s*$)'   # every other line is prose or a heading
+  columns: '^\s*CONAM1'
+  min_x: 0
+  run_sep: ' | '
+  fields:
+    owner: '^([^|]+?) *\|'
+    record_number: '^[^|]+\| *([0-9][0-9A-Z]*) *\|'
+    property: '^[^|]+\| *[0-9][0-9A-Z]* *\| *(.*?) *\| *[0-9,]*\.?[0-9]* *$'
+    street: '^[^|]+\| *[0-9][0-9A-Z]* *\| *(?:(?!NC |US |HWY |SR |OFF |LO?TS? )[^| ]+ (?:IMPRV )?)?([0-9]+[0-9A-Z/]* [^|]+?) *\| *[0-9,]*\.?[0-9]* *$'
+    amount_due: '\| *([0-9,]*\.?[0-9]*) *$'
+  doc_fields:
+    paid_through: 'payments made after ([A-Z][a-z]+ [0-9]{1,2}, [0-9]{4})'
+  require: [owner, record_number, property, amount_due]
+text_dates: [paid_through]
+date_field: paid_through
+uid: [record_number, owner, amount_due]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Stanly County 2025 real estate tax lien (advertised March 2026)
+amount: amount_due
+parties:
+  - role: debtor
+    name: owner
+    address: {line1: street, state_const: NC}   # the property
+  - {role: creditor, const: Stanly County Tax Administrator, person_names: false}
+extra_pii: [owner, property, street]
+terms:
+  url: https://www.stanlycountync.gov/DocumentCenter/View/1309/2025-Advertisement-of-Tax-Liens
+  summary: "Stanly County NC Tax Administrator's statutory tax lien advertisement, a free PDF on the county site; no login, CAPTCHA or fee; no reuse restriction stated in the file. robots.txt does not bar the file and asks crawlers to wait between requests, which is kept."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

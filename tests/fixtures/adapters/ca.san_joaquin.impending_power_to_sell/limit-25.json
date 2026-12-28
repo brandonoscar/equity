@@ -1,0 +1,180 @@
+{
+ "rows": [
+  {
+   "amount": "26,422.58",
+   "apn": "122-040-130-000",
+   "assessee": "",
+   "defaulted_on": "JULY 1, 2018",
+   "item_no": "1"
+  },
+  {
+   "amount": "2,945.30",
+   "apn": "155-220-540-000",
+   "assessee": "TESTOWNER 1B70DF",
+   "defaulted_on": "JULY 1, 2018",
+   "item_no": "2"
+  },
+  {
+   "amount": "7,128.08",
+   "apn": "147-201-070-000",
+   "assessee": "TESTOWNER 16D5A2",
+   "defaulted_on": "JULY 1, 2019",
+   "item_no": "3"
+  },
+  {
+   "amount": "4,524.68",
+   "apn": "159-053-230-000",
+   "assessee": "TESTOWNER C7FF95",
+   "defaulted_on": "JULY 1, 2019",
+   "item_no": "4"
+  },
+  {
+   "amount": "718.41",
+   "apn": "234-040-510-000",
+   "assessee": "TESTOWNER 754219",
+   "defaulted_on": "JULY 1, 2019",
+   "item_no": "5"
+  },
+  {
+   "amount": "13,704.46",
+   "apn": "013-200-040-000",
+   "assessee": "TESTOWNER 987B89",
+   "defaulted_on": "JULY 1, 2020",
+   "item_no": "6"
+  },
+  {
+   "amount": "20,496.67",
+   "apn": "035-253-020-000",
+   "assessee": "TESTOWNER 6989CC",
+   "defaulted_on": "JULY 1, 2020",
+   "item_no": "7"
+  },
+  {
+   "amount": "22,644.97",
+   "apn": "045-150-460-000",
+   "assessee": "TESTOWNER CA99C8",
+   "defaulted_on": "JULY 1, 2020",
+   "item_no": "8"
+  },
+  {
+   "amount": "23,386.53",
+   "apn": "063-290-180-000",
+   "assessee": "TESTOWNER 15CE0E",
+   "defaulted_on": "JULY 1, 2020",
+   "item_no": "9"
+  },
+  {
+   "amount": "23,925.84",
+   "apn": "075-390-030-000",
+   "assessee": "TESTOWNER 4E1169",
+   "defaulted_on": "JULY 1, 2020",
+   "item_no": "10"
+  },
+  {
+   "amount": "11,515.79",
+   "apn": "080-140-090-000",
+   "assessee": "TESTOWNER 064420",
+   "defaulted_on": "JULY 1, 2020",
+   "item_no": "11"
+  },
+  {
+   "amount": "30,992.11",
+   "apn": "128-090-070-000",
+   "assessee": "TESTOWNER D91749",
+   "defaulted_on": "JULY 1, 2020",
+   "item_no": "12"
+  },
+  {
+   "amount": "4,128.66",
+   "apn": "133-330-200-000",
+   "assessee": "TESTOWNER A7ECBE",
+   "defaulted_on": "JULY 1, 2020",
+   "item_no": "13"
+  },
+  {
+   "amount": "4,660.05",
+   "apn": "137-180-080-000",
+   "assessee": "TESTOWNER 0A2493 INC",
+   "defaulted_on": "JULY 1, 2020",
+   "item_no": "14"
+  },
+  {
+   "amount": "3,621.02",
+   "apn": "141-234-010-000",
+   "assessee": "TESTOWNER 6BDD81",
+   "defaulted_on": "JULY 1, 2020",
+   "item_no": "15"
+  },
+  {
+   "amount": "3,167.04",
+   "apn": "151-350-230-000",
+   "assessee": "TESTOWNER DE0B96",
+   "defaulted_on": "JULY 1, 2020",
+   "item_no": "16"
+  },
+  {
+   "amount": "3,422.22",
+   "apn": "163-113-240-000",
+   "assessee": "TESTOWNER 33445A",
+   "defaulted_on": "JULY 1, 2020",
+   "item_no": "17"
+  },
+  {
+   "amount": "1,426.13",
+   "apn": "163-470-480-000",
+   "assessee": "TESTOWNER C08E46",
+   "defaulted_on": "JULY 1, 2020",
+   "item_no": "18"
+  },
+  {
+   "amount": "2,419.98",
+   "apn": "165-170-450-000",
+   "assessee": "TESTOWNER F99987",
+   "defaulted_on": "JULY 1, 2020",
+   "item_no": "19"
+  },
+  {
+   "amount": "9,305.57",
+   "apn": "165-280-350-000",
+   "assessee": "TESTOWNER 344378",
+   "defaulted_on": "JULY 1, 2020",
+   "item_no": "20"
+  },
+  {
+   "amount": "9,492.27",
+   "apn": "169-212-040-000",
+   "assessee": "TESTOWNER 6735D9",
+   "defaulted_on": "JULY 1, 2020",
+   "item_no": "21"
+  },
+  {
+   "amount": "7,013.17",
+   "apn": "173-170-480-000",
+   "assessee": "TESTOWNER C953F8",
+   "defaulted_on": "JULY 1, 2020",
+   "item_no": "22"
+  },
+  {
+   "amount": "14,473.96",
+   "apn": "179-330-610-000",
+   "assessee": "TESTOWNER B42861",
+   "defaulted_on": "JULY 1, 2020",
+   "item_no": "23"
+  },
+  {
+   "amount": "6,224.31",
+   "apn": "193-330-010-000",
+   "assessee": "TESTOWNER 74C06E",
+   "defaulted_on": "JULY 1, 2020",
+   "item_no": "24"
+  },
+  {
+   "amount": "4,952.00",
+   "apn": "217-680-250-000",
+   "assessee": "TESTOWNER 01DAB3",
+   "defaulted_on": "JULY 1, 2020",
+   "item_no": "25"
+  }
+ ],
+ "url": "https://www.sjgov.org/docs/default-source/treasurer---tax-collector-documents/announcements/notice-of-property-tax-delinquency-impending-default-and-impending-power-to-sell-2026.pdf?sfvrsn=f85069d_8"
+}

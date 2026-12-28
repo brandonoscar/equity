@@ -1,0 +1,73 @@
+{
+ "attributes": [
+  {
+   "DEED": "529-1",
+   "OBJECTID": 1,
+   "ONAME": "TESTOWNER CA8B23",
+   "ONAME2": "TESTOWNER A380B7",
+   "PIN": "0020000000802"
+  },
+  {
+   "DEED": "718-616",
+   "OBJECTID": 2,
+   "ONAME": "TESTOWNER 9EEE56",
+   "ONAME2": null,
+   "PIN": "0020000000602"
+  },
+  {
+   "DEED": "529-1",
+   "OBJECTID": 3,
+   "ONAME": "TESTOWNER CA8B23",
+   "ONAME2": "TESTOWNER A380B7",
+   "PIN": "0020000000604"
+  },
+  {
+   "DEED": "529-1",
+   "OBJECTID": 4,
+   "ONAME": "TESTOWNER CA8B23",
+   "ONAME2": "TESTOWNER A380B7",
+   "PIN": "0020000000605"
+  },
+  {
+   "DEED": "529-1",
+   "OBJECTID": 5,
+   "ONAME": "TESTOWNER CA8B23",
+   "ONAME2": "TESTOWNER A380B7",
+   "PIN": "0020000000606"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/zhyAQE7C1EXFJ6bG/arcgis/rest/services/Parcels_View/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -81.665753,
+    40.3013601
+   ]
+  },
+  {
+   "centroid": [
+    -81.6693054,
+    40.3012099
+   ]
+  },
+  {
+   "centroid": [
+    -81.6693692,
+    40.2998147
+   ]
+  },
+  {
+   "centroid": [
+    -81.667265,
+    40.2991919
+   ]
+  },
+  {
+   "centroid": [
+    -81.6693682,
+    40.2987715
+   ]
+  }
+ ],
+ "where": "1=1"
+}

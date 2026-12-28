@@ -1,0 +1,25 @@
+source_id: oh.auglaize.parcels
+state: OH
+# Auglaize County (OH) parcels on the county's own server (29,035 rows on 2026-12-23, transfers up to 2026-12-18):
+# owner, owner address, site address.
+# Ohio's statewide layer (oh.statewide.parcels) has no owner names.
+layer_url: https://gis.auglaizecounty.org/arcgis/rest/services/BasemapServices/Parcels_and_Addresses_2019/MapServer/0
+order_by: OBJECTID
+location: rings   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "011"}
+fields:
+  parcel_id: PARID           # 'B0708101100'
+  owner1: OWNER              # 'LAST, FIRST M. & FIRST M.'; MAIL_OWNER is the tax-bill form of the same name
+  mail_line1: PADDR1
+  mail_line2: PADDR2
+  mail_city_state_zip: PADDR3   # 'ST MARYS OH 45885'
+  situs_line1: PARCEL_ADDR
+value_basis: "The layer has no value fields; no assessment facts are emitted. VOL / PAGE / Transfer_Date (last deed) are not mapped."
+terms:
+  url: https://gis.auglaizecounty.org/arcgis/rest/services/BasemapServices/Parcels_and_Addresses_2019/MapServer
+  summary: "Auglaize County (OH) public ArcGIS Server, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). gis.auglaizecounty.org/robots.txt answers HTTP 404: no rules."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

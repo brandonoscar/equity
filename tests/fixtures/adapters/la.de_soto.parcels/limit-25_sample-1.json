@@ -1,0 +1,533 @@
+{
+ "attributes": [
+  {
+   "Address_Number": "4801 TEST ST",
+   "Assessed_Value": 60128,
+   "Book": "1185      ",
+   "DeedNumber": "702986              ",
+   "OBJECTID": 1,
+   "Owner_Address": "6444 TEST ST",
+   "Owner_CityStateZipCode": "STONEWALL LA 71078-0000",
+   "Owner_Name": "TESTOWNER 96562B",
+   "Page": "492       ",
+   "ParcelNumber": "0200211912B",
+   "SaleDate": 1322006400000,
+   "Street_Direction": "  ",
+   "Street_Name": "TESTOWNER 1D9F4C"
+  },
+  {
+   "Address_Number": "3686 TEST ST",
+   "Assessed_Value": 8000,
+   "Book": null,
+   "DeedNumber": "744753              ",
+   "OBJECTID": 2,
+   "Owner_Address": "450 TEST ST",
+   "Owner_CityStateZipCode": "LOGANSPORT LA 71049-0000",
+   "Owner_Name": "TESTOWNER DCBDC5",
+   "Page": null,
+   "ParcelNumber": "0801121400A",
+   "SaleDate": 1496188800000,
+   "Street_Direction": "  ",
+   "Street_Name": "TESTOWNER 6F20F6"
+  },
+  {
+   "Address_Number": "          ",
+   "Assessed_Value": 1484,
+   "Book": null,
+   "DeedNumber": "771153              ",
+   "OBJECTID": 3,
+   "Owner_Address": "2957 TEST ST",
+   "Owner_CityStateZipCode": "CONVERSE LA 71419-0000",
+   "Owner_Name": "TESTOWNER ED97CD LLC",
+   "Page": null,
+   "ParcelNumber": "0200178270AAQ",
+   "SaleDate": 1609891200000,
+   "Street_Direction": "  ",
+   "Street_Name": "                                        "
+  },
+  {
+   "Address_Number": "          ",
+   "Assessed_Value": 111,
+   "Book": null,
+   "DeedNumber": "750163              ",
+   "OBJECTID": 4,
+   "Owner_Address": "671 TEST ST",
+   "Owner_CityStateZipCode": "LOGANSPORT LA 71049-0000",
+   "Owner_Name": "TESTOWNER 0B2C09",
+   "Page": null,
+   "ParcelNumber": "0300285176",
+   "SaleDate": 1519689600000,
+   "Street_Direction": "  ",
+   "Street_Name": "                                        "
+  },
+  {
+   "Address_Number": "          ",
+   "Assessed_Value": 161227,
+   "Book": "791       ",
+   "DeedNumber": "588664              ",
+   "OBJECTID": 5,
+   "Owner_Address": "1559 TEST ST",
+   "Owner_CityStateZipCode": "RIDGELAND MS 39157-0000",
+   "Owner_Name": "TESTOWNER B1AEB6 LLC",
+   "Page": "815       ",
+   "ParcelNumber": "0300383151E",
+   "SaleDate": 998438400000,
+   "Street_Direction": "  ",
+   "Street_Name": "                                        "
+  },
+  {
+   "Address_Number": "          ",
+   "Assessed_Value": 161227,
+   "Book": "791       ",
+   "DeedNumber": "588664              ",
+   "OBJECTID": 6,
+   "Owner_Address": "1559 TEST ST",
+   "Owner_CityStateZipCode": "RIDGELAND MS 39157-0000",
+   "Owner_Name": "TESTOWNER B1AEB6 LLC",
+   "Page": "815       ",
+   "ParcelNumber": "0300383151E",
+   "SaleDate": 998438400000,
+   "Street_Direction": "  ",
+   "Street_Name": "                                        "
+  },
+  {
+   "Address_Number": "4445 TEST ST",
+   "Assessed_Value": 13000,
+   "Book": "772       ",
+   "DeedNumber": "577228              ",
+   "OBJECTID": 7,
+   "Owner_Address": "1443 TEST ST",
+   "Owner_CityStateZipCode": "LOGANSPORT LA 71049-0000",
+   "Owner_Name": "TESTOWNER 1D428D",
+   "Page": "148       ",
+   "ParcelNumber": "0801135321",
+   "SaleDate": 947462400000,
+   "Street_Direction": "  ",
+   "Street_Name": "TESTOWNER 0A9AC1"
+  },
+  {
+   "Address_Number": "          ",
+   "Assessed_Value": 2428,
+   "Book": "1254      ",
+   "DeedNumber": "723669              ",
+   "OBJECTID": 8,
+   "Owner_Address": "4067 TEST ST",
+   "Owner_CityStateZipCode": "ALEXANDRIA LA 71307-6115",
+   "Owner_Name": "TESTOWNER 845667 LLC",
+   "Page": "582       ",
+   "ParcelNumber": "0801141895",
+   "SaleDate": 1402531200000,
+   "Street_Direction": "  ",
+   "Street_Name": "                                        "
+  },
+  {
+   "Address_Number": "          ",
+   "Assessed_Value": 100,
+   "Book": "940       ",
+   "DeedNumber": "647151              ",
+   "OBJECTID": 9,
+   "Owner_Address": "492 TEST ST",
+   "Owner_CityStateZipCode": "LOGANSPORT LA 71049-0000",
+   "Owner_Name": "TESTOWNER E20935",
+   "Page": "661       ",
+   "ParcelNumber": "0801141895A",
+   "SaleDate": 1207612800000,
+   "Street_Direction": "  ",
+   "Street_Name": "                                        "
+  },
+  {
+   "Address_Number": "          ",
+   "Assessed_Value": 6600,
+   "Book": null,
+   "DeedNumber": "                    ",
+   "OBJECTID": 10,
+   "Owner_Address": "4067 TEST ST",
+   "Owner_CityStateZipCode": "ALEXANDRIA LA 71307-6115",
+   "Owner_Name": "TESTOWNER 845667 LLC",
+   "Page": null,
+   "ParcelNumber": "0801141851",
+   "SaleDate": null,
+   "Street_Direction": "  ",
+   "Street_Name": "                                        "
+  },
+  {
+   "Address_Number": "          ",
+   "Assessed_Value": 6600,
+   "Book": null,
+   "DeedNumber": "                    ",
+   "OBJECTID": 11,
+   "Owner_Address": "4067 TEST ST",
+   "Owner_CityStateZipCode": "ALEXANDRIA LA 71307-6115",
+   "Owner_Name": "TESTOWNER 845667 LLC",
+   "Page": null,
+   "ParcelNumber": "0801141851",
+   "SaleDate": null,
+   "Street_Direction": "  ",
+   "Street_Name": "                                        "
+  },
+  {
+   "Address_Number": "          ",
+   "Assessed_Value": 6400,
+   "Book": "772       ",
+   "DeedNumber": "577228              ",
+   "OBJECTID": 12,
+   "Owner_Address": "4787 TEST ST",
+   "Owner_CityStateZipCode": "LOGANSPORT LA 71049-    ",
+   "Owner_Name": "TESTOWNER A2A4A7",
+   "Page": "148       ",
+   "ParcelNumber": "0801135401",
+   "SaleDate": 947462400000,
+   "Street_Direction": "  ",
+   "Street_Name": "                                        "
+  },
+  {
+   "Address_Number": "          ",
+   "Assessed_Value": 2428,
+   "Book": "1254      ",
+   "DeedNumber": "723669              ",
+   "OBJECTID": 13,
+   "Owner_Address": "4067 TEST ST",
+   "Owner_CityStateZipCode": "ALEXANDRIA LA 71307-6115",
+   "Owner_Name": "TESTOWNER 845667 LLC",
+   "Page": "582       ",
+   "ParcelNumber": "0801141895",
+   "SaleDate": 1402531200000,
+   "Street_Direction": "  ",
+   "Street_Name": "                                        "
+  },
+  {
+   "Address_Number": "          ",
+   "Assessed_Value": 3931,
+   "Book": "1252      ",
+   "DeedNumber": "723233              ",
+   "OBJECTID": 14,
+   "Owner_Address": "4353 TEST ST",
+   "Owner_CityStateZipCode": "BENTON LA 71006-0000",
+   "Owner_Name": "TESTOWNER F74816",
+   "Page": "446       ",
+   "ParcelNumber": "0801132800",
+   "SaleDate": 1401235200000,
+   "Street_Direction": "  ",
+   "Street_Name": "                                        "
+  },
+  {
+   "Address_Number": "3786 TEST ST",
+   "Assessed_Value": 9210,
+   "Book": "791       ",
+   "DeedNumber": "588329              ",
+   "OBJECTID": 15,
+   "Owner_Address": "164 TEST ST",
+   "Owner_CityStateZipCode": "LOGANSPORT LA 71049-    ",
+   "Owner_Name": "TESTOWNER D01425",
+   "Page": "444       ",
+   "ParcelNumber": "0801181170",
+   "SaleDate": 997056000000,
+   "Street_Direction": "  ",
+   "Street_Name": "TESTOWNER 9C6896"
+  },
+  {
+   "Address_Number": "          ",
+   "Assessed_Value": 350,
+   "Book": null,
+   "DeedNumber": "                    ",
+   "OBJECTID": 16,
+   "Owner_Address": "2687 TEST ST",
+   "Owner_CityStateZipCode": "LOGANSPORT LA 71049-0000",
+   "Owner_Name": "TESTOWNER 9E00FA",
+   "Page": null,
+   "ParcelNumber": "0801273500",
+   "SaleDate": null,
+   "Street_Direction": "  ",
+   "Street_Name": "                                        "
+  },
+  {
+   "Address_Number": "5323 TEST ST",
+   "Assessed_Value": 500,
+   "Book": "1291      ",
+   "DeedNumber": "735821              ",
+   "OBJECTID": 17,
+   "Owner_Address": "5975 TEST ST",
+   "Owner_CityStateZipCode": "PEARLAND TX 77584-0000",
+   "Owner_Name": "TESTOWNER 09CCBE LLC",
+   "Page": "581       ",
+   "ParcelNumber": "0801277640",
+   "SaleDate": 1459468800000,
+   "Street_Direction": "  ",
+   "Street_Name": "TESTOWNER B54A5D"
+  },
+  {
+   "Address_Number": "476 TEST ST",
+   "Assessed_Value": 8800,
+   "Book": "852       ",
+   "DeedNumber": "620227              ",
+   "OBJECTID": 18,
+   "Owner_Address": "7373 TEST ST",
+   "Owner_CityStateZipCode": "LOGANSPORT LA 71049-    ",
+   "Owner_Name": "TESTOWNER 06957D",
+   "Page": "3         ",
+   "ParcelNumber": "0801169050",
+   "SaleDate": 1124841600000,
+   "Street_Direction": "  ",
+   "Street_Name": "TESTOWNER AC775F"
+  },
+  {
+   "Address_Number": "1502 TEST ST",
+   "Assessed_Value": 6896,
+   "Book": "1036      ",
+   "DeedNumber": "669872              ",
+   "OBJECTID": 19,
+   "Owner_Address": "7830 TEST ST",
+   "Owner_CityStateZipCode": "LOGANSPORT LA 71049-0000",
+   "Owner_Name": "TESTOWNER B659E1",
+   "Page": "44        ",
+   "ParcelNumber": "0801119600",
+   "SaleDate": 1254268800000,
+   "Street_Direction": "  ",
+   "Street_Name": "TESTOWNER AF1B6C"
+  },
+  {
+   "Address_Number": "143 TEST ST",
+   "Assessed_Value": 7164,
+   "Book": "1283      ",
+   "DeedNumber": "733485              ",
+   "OBJECTID": 20,
+   "Owner_Address": "8106 TEST ST",
+   "Owner_CityStateZipCode": "KEATCHIE LA 71046-    ",
+   "Owner_Name": "TESTOWNER 0E00B1",
+   "Page": "788       ",
+   "ParcelNumber": "0100083050",
+   "SaleDate": 1447891200000,
+   "Street_Direction": "  ",
+   "Street_Name": "TESTOWNER 9CE6BE"
+  },
+  {
+   "Address_Number": "6496 TEST ST",
+   "Assessed_Value": 10757,
+   "Book": "826       ",
+   "DeedNumber": "608565              ",
+   "OBJECTID": 21,
+   "Owner_Address": "2971 TEST ST",
+   "Owner_CityStateZipCode": "LOGANSPORT LA 71049-    ",
+   "Owner_Name": "TESTOWNER B1A4D7",
+   "Page": "360       ",
+   "ParcelNumber": "0801155101",
+   "SaleDate": 1084838400000,
+   "Street_Direction": "  ",
+   "Street_Name": "TESTOWNER 72FE1E"
+  },
+  {
+   "Address_Number": null,
+   "Assessed_Value": null,
+   "Book": null,
+   "DeedNumber": null,
+   "OBJECTID": 22,
+   "Owner_Address": null,
+   "Owner_CityStateZipCode": null,
+   "Owner_Name": null,
+   "Page": null,
+   "ParcelNumber": null,
+   "SaleDate": null,
+   "Street_Direction": null,
+   "Street_Name": null
+  },
+  {
+   "Address_Number": "          ",
+   "Assessed_Value": 1530,
+   "Book": "852       ",
+   "DeedNumber": "620294              ",
+   "OBJECTID": 23,
+   "Owner_Address": "5529 TEST ST",
+   "Owner_CityStateZipCode": "MANSFIELD LA 71052-0000",
+   "Owner_Name": "TESTOWNER FCBA2F",
+   "Page": "150       ",
+   "ParcelNumber": "0400636069",
+   "SaleDate": 1125014400000,
+   "Street_Direction": "  ",
+   "Street_Name": "                                        "
+  },
+  {
+   "Address_Number": "          ",
+   "Assessed_Value": 0,
+   "Book": null,
+   "DeedNumber": "806637              ",
+   "OBJECTID": 24,
+   "Owner_Address": "7545 TEST ST",
+   "Owner_CityStateZipCode": "GRAND CANE LA 71032-0000",
+   "Owner_Name": "TESTOWNER 7C164F",
+   "Page": null,
+   "ParcelNumber": "7600003700",
+   "SaleDate": 1752105600000,
+   "Street_Direction": "  ",
+   "Street_Name": "                                        "
+  },
+  {
+   "Address_Number": "          ",
+   "Assessed_Value": 644,
+   "Book": "739       ",
+   "DeedNumber": "584540              ",
+   "OBJECTID": 25,
+   "Owner_Address": "4203 TEST ST",
+   "Owner_CityStateZipCode": "SHREVEPORT LA 71164-1392",
+   "Owner_Name": "TESTOWNER 140285 LLC",
+   "Page": "721       ",
+   "ParcelNumber": "0300369000",
+   "SaleDate": 979603200000,
+   "Street_Direction": "  ",
+   "Street_Name": "                                        "
+  }
+ ],
+ "layer": "https://services6.arcgis.com/pbafaqRkYgys7ElS/arcgis/rest/services/Parcels_AGOL_view/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -93.8462394,
+    32.2875616
+   ]
+  },
+  {
+   "centroid": [
+    -93.9874827,
+    31.9735453
+   ]
+  },
+  {
+   "centroid": [
+    -93.66931,
+    32.2519417
+   ]
+  },
+  {
+   "centroid": [
+    -93.8099739,
+    31.9391156
+   ]
+  },
+  {
+   "centroid": [
+    -93.8414676,
+    31.8520976
+   ]
+  },
+  {
+   "centroid": [
+    -93.8420928,
+    31.8519018
+   ]
+  },
+  {
+   "centroid": [
+    -93.9793506,
+    31.9816143
+   ]
+  },
+  {
+   "centroid": [
+    -93.9803919,
+    31.9830442
+   ]
+  },
+  {
+   "centroid": [
+    -93.9803919,
+    31.9830442
+   ]
+  },
+  {
+   "centroid": [
+    -93.9820493,
+    31.9816152
+   ]
+  },
+  {
+   "centroid": [
+    -93.9827148,
+    31.9816151
+   ]
+  },
+  {
+   "centroid": [
+    -93.9832682,
+    31.9816735
+   ]
+  },
+  {
+   "centroid": [
+    -93.9851767,
+    31.9828348
+   ]
+  },
+  {
+   "centroid": [
+    -93.9891457,
+    31.9829588
+   ]
+  },
+  {
+   "centroid": [
+    -93.9876055,
+    31.9814525
+   ]
+  },
+  {
+   "centroid": [
+    -93.9885603,
+    31.9814146
+   ]
+  },
+  {
+   "centroid": [
+    -93.9920781,
+    31.9816494
+   ]
+  },
+  {
+   "centroid": [
+    -93.9993892,
+    31.9815954
+   ]
+  },
+  {
+   "centroid": [
+    -93.9980674,
+    31.983351
+   ]
+  },
+  {
+   "centroid": [
+    -93.9525024,
+    32.1689072
+   ]
+  },
+  {
+   "centroid": [
+    -94.0066559,
+    31.9814705
+   ]
+  },
+  {
+   "centroid": [
+    -94.0148156,
+    31.9814523
+   ]
+  },
+  {
+   "centroid": [
+    -93.7224276,
+    32.0155026
+   ]
+  },
+  {
+   "centroid": [
+    -93.7221257,
+    32.103628
+   ]
+  },
+  {
+   "centroid": [
+    -93.7674575,
+    31.9269225
+   ]
+  }
+ ],
+ "where": "1=1"
+}

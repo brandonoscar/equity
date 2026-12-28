@@ -1,0 +1,30 @@
+source_id: il.bond.parcels
+state: IL
+# Bond County (IL) parcels, the county GIS office's layer: owner, mailing address, site address,
+# class and tax status (no total value) (14,467 rows on 2026-12-23, data last edited 2026-12).
+layer_url: https://services.arcgis.com/VbP0KHITyLTMBTy3/arcgis/rest/services/Parcels/FeatureServer/0
+filter: "parcel_number IS NOT NULL AND parcel_number <> '' AND owner1_name > ' '"
+order_by: OBJECTID_1
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "005"}
+fields:
+  parcel_id: parcel_number   # '071232201001'
+  owner1: owner1_name
+  owner2: owner2_name
+  mail_line1: owner1_address1   # sometimes the rest of the name, then line 2 is the street
+  mail_line2: owner1_address2
+  mail_city_state_zip: owner1_csz   # 'HIGHLAND IL 62249'
+  situs_line1: site_address
+  situs_city: SiteCity
+  situs_state: {const: IL}
+  situs_zip: SiteZip
+  land_use_code: class
+value_basis: "farm_land, farm_building, non_farm_land and non_farm_building are the assessor's assessed parts with no total and no roll year; not mapped, nor is tax_billed."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a6f7881ef6ec424b9fceffabf0bc264f
+  summary: "Bond County (IL) GIS ArcGIS Online organization (its items are the county's parcels, zoning and cemetery maps), item 'Parcels' ('Updated Parcels Feature Class'), public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

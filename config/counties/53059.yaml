@@ -1,0 +1,32 @@
+source_id: wa.skamania.parcels
+state: WA
+# Skamania County, WA 'Parcel' (8,385 rows on 2026-12-23; attributes dated 2026-12-07): owner,
+# mailing and site address, market value. Owner name is split into last and first; the mailing
+# street is usually on line 2.
+layer_url: https://services3.arcgis.com/uKh72TYBlxpm42Cm/arcgis/rest/services/Parcel/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "059"}
+use_restrictions: [no_commercial_name_address_lists]
+fields:
+  parcel_id: PARCEL_ID
+  owner1: {join: [OwnerLast, OwnerFirst]}
+  mail_line1: {first_of: [MailAdd2, MailAdd1]}
+  mail_city: City
+  mail_state: State
+  mail_zip: Zip
+  situs_line1: Situs
+  land_value: MrkLndVal
+  bldg_value: MrkImpVal
+  total_value: MrkTotVal
+  tax_year: {as_retrieved: true}
+  land_use_desc: DOR_Code
+value_basis: "MrkLndVal / MrkImpVal / MrkTotVal = the assessor's current market values. The layer has no roll-year field, so they are recorded as observed on the retrieval date. Pri* (prior year) fields are not mapped."
+terms:
+  url: https://services3.arcgis.com/uKh72TYBlxpm42Cm/arcgis/rest/services/Parcel/FeatureServer
+  summary: "Skamania County Department of Assessment and GIS, public hosted feature service, no login, token or fee. Licence text (read 2026-12-23): for information purposes only, consult the primary records; no resale or redistribution clause. The hosted arcgis.com /robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed). Washington's Public Records Act, RCW 42.56.070(8), bars agencies from providing lists of individuals for commercial purposes (recorded as no_commercial_name_address_lists, as for the other WA counties)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,29 @@
+source_id: ca.sacramento.parcels
+state: CA
+# Sacramento County GIS 'Parcels' (ArcGIS Online org Sacramento County GIS; 502,840 rows for
+# 501,975 APNs on 2026-12-18, item modified 2026-12-15): APN, situs (house number, street,
+# postal city, ZIP), lot size, tax rate area, land use. NO OWNER NAMES, NO MAILING ADDRESS and
+# NO VALUES: the county's public layer carries none. Added for parcel id + situs so recorded
+# documents can be tied to a Sacramento parcel and its address. PRCL_TYPE 'LND' (484,039) are
+# land parcels; the rest are other parcel types (kept, as published).
+layer_url: https://services1.arcgis.com/5NARefyPVtAeuJPU/arcgis/rest/services/Parcels/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "067"}
+fields:
+  parcel_id: APN
+  situs_line1: [STREET_NBR, STREET_NAM]
+  situs_city: CITY
+  situs_state: {const: CA}
+  situs_zip: ZIP
+  land_use_code: LANDUSE
+  land_use_desc: LU_SPECIF
+value_basis: "No values are emitted: the layer has no Assessor value, owner or mailing fields. LOT_SIZE, NEIBRHC, JURISDICTION, TRA, SUBDIVISIO and LOT are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=8d011b99aebc46d48060b2e5bdd7f4a0
+  summary: "Public hosted feature service in the Sacramento County GIS ArcGIS Online organization (item owner SCGISAdmin), free, no login, token or fee. Item licenseInfo (read 2026-12-18): 'This work is licensed under a Creative Commons Public Domain Dedication License.' services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

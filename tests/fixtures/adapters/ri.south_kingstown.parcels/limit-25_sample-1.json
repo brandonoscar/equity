@@ -1,0 +1,508 @@
+{
+ "attributes": [
+  {
+   "CamaFullNumber": "56-4:83",
+   "CoOwnerName": "TESTOWNER 59106E",
+   "Land_Use_Code": "1010",
+   "Land_Use_Description": "Single Fam  MDL-01",
+   "OBJECTID": 1,
+   "OwnerAddress": "1261 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WAKEFIELD",
+   "OwnerName": "TESTOWNER 4DE7AD",
+   "OwnerState": "RI",
+   "OwnerZip": "02879",
+   "PropertyAddress": "7368 TEST ST"
+  },
+  {
+   "CamaFullNumber": "1-3:3",
+   "CoOwnerName": "",
+   "Land_Use_Code": "7300",
+   "Land_Use_Description": "FARM-FORST",
+   "OBJECTID": 2,
+   "OwnerAddress": "237 TEST ST",
+   "OwnerAddress2": "997 TEST ST",
+   "OwnerCity": "EXETER",
+   "OwnerName": "TESTOWNER EACA47 LLC",
+   "OwnerState": "RI",
+   "OwnerZip": "02822",
+   "PropertyAddress": "5044 TEST ST"
+  },
+  {
+   "CamaFullNumber": "1-3:4",
+   "CoOwnerName": "TESTOWNER 226B46",
+   "Land_Use_Code": "1010",
+   "Land_Use_Description": "Single Fam  MDL-01",
+   "OBJECTID": 3,
+   "OwnerAddress": "748 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "W KINGSTON",
+   "OwnerName": "TESTOWNER 5C8C00",
+   "OwnerState": "RI",
+   "OwnerZip": "02892-1028",
+   "PropertyAddress": "7679 TEST ST"
+  },
+  {
+   "CamaFullNumber": "1-3:5",
+   "CoOwnerName": "",
+   "Land_Use_Code": "1010",
+   "Land_Use_Description": "Single Fam  MDL-01",
+   "OBJECTID": 4,
+   "OwnerAddress": "6944 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "W KINGSTON",
+   "OwnerName": "TESTOWNER 551471",
+   "OwnerState": "RI",
+   "OwnerZip": "02892",
+   "PropertyAddress": "433 TEST ST"
+  },
+  {
+   "CamaFullNumber": "4-1:12",
+   "CoOwnerName": "",
+   "Land_Use_Code": "1310",
+   "Land_Use_Description": "VAC POT DV  M-00",
+   "OBJECTID": 5,
+   "OwnerAddress": "9076 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEST KINGSTON",
+   "OwnerName": "TESTOWNER 0FDC46",
+   "OwnerState": "RI",
+   "OwnerZip": "02892",
+   "PropertyAddress": "6547 TEST ST"
+  },
+  {
+   "CamaFullNumber": "3-2:4",
+   "CoOwnerName": "",
+   "Land_Use_Code": "1310",
+   "Land_Use_Description": "VAC POT DV  M-00",
+   "OBJECTID": 6,
+   "OwnerAddress": "444 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "BARRINGTON",
+   "OwnerName": "TESTOWNER E0897B",
+   "OwnerState": "RI",
+   "OwnerZip": "02806",
+   "PropertyAddress": "137 TEST ST"
+  },
+  {
+   "CamaFullNumber": "3-2:3",
+   "CoOwnerName": "",
+   "Land_Use_Code": "1010",
+   "Land_Use_Description": "Single Fam  MDL-01",
+   "OBJECTID": 7,
+   "OwnerAddress": "7107 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEST KINGSTON",
+   "OwnerName": "TESTOWNER 1F2818",
+   "OwnerState": "RI",
+   "OwnerZip": "02892",
+   "PropertyAddress": "4642 TEST ST"
+  },
+  {
+   "CamaFullNumber": "4-1:8",
+   "CoOwnerName": "",
+   "Land_Use_Code": "1040",
+   "Land_Use_Description": "TWO FAMILY",
+   "OBJECTID": 8,
+   "OwnerAddress": "2123 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEST KINGSTON",
+   "OwnerName": "TESTOWNER D43684",
+   "OwnerState": "RI",
+   "OwnerZip": "02892",
+   "PropertyAddress": "2761 TEST ST"
+  },
+  {
+   "CamaFullNumber": "4-1:11",
+   "CoOwnerName": "",
+   "Land_Use_Code": "1010",
+   "Land_Use_Description": "Single Fam  MDL-01",
+   "OBJECTID": 9,
+   "OwnerAddress": "5424 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEST KINGSTON",
+   "OwnerName": "TESTOWNER 18909B",
+   "OwnerState": "RI",
+   "OwnerZip": "02892",
+   "PropertyAddress": "5314 TEST ST"
+  },
+  {
+   "CamaFullNumber": "4-1:9",
+   "CoOwnerName": "",
+   "Land_Use_Code": "1010",
+   "Land_Use_Description": "Single Fam  MDL-01",
+   "OBJECTID": 10,
+   "OwnerAddress": "3021 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEST KINGSTON",
+   "OwnerName": "TESTOWNER 4E67DB",
+   "OwnerState": "RI",
+   "OwnerZip": "02892",
+   "PropertyAddress": "2069 TEST ST"
+  },
+  {
+   "CamaFullNumber": "4-2:2",
+   "CoOwnerName": "TESTOWNER 4286BF",
+   "Land_Use_Code": "1010",
+   "Land_Use_Description": "Single Fam  MDL-01",
+   "OBJECTID": 11,
+   "OwnerAddress": "2056 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEST KINGSTON",
+   "OwnerName": "TESTOWNER 830935",
+   "OwnerState": "RI",
+   "OwnerZip": "02892",
+   "PropertyAddress": "6788 TEST ST"
+  },
+  {
+   "CamaFullNumber": "4-2:1",
+   "CoOwnerName": "TESTOWNER CB4198",
+   "Land_Use_Code": "1010",
+   "Land_Use_Description": "Single Fam  MDL-01",
+   "OBJECTID": 12,
+   "OwnerAddress": "6144 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "W KINGSTON",
+   "OwnerName": "TESTOWNER B9D1F1",
+   "OwnerState": "RI",
+   "OwnerZip": "02892",
+   "PropertyAddress": "2343 TEST ST"
+  },
+  {
+   "CamaFullNumber": "4-1:1",
+   "CoOwnerName": "TESTOWNER A19960",
+   "Land_Use_Code": "044I",
+   "Land_Use_Description": "MIXED USE  M96",
+   "OBJECTID": 13,
+   "OwnerAddress": "100 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "W KINGSTON",
+   "OwnerName": "TESTOWNER C9ADDC",
+   "OwnerState": "RI",
+   "OwnerZip": "02892",
+   "PropertyAddress": "5627 TEST ST"
+  },
+  {
+   "CamaFullNumber": "4-2:3",
+   "CoOwnerName": "TESTOWNER 252F1D",
+   "Land_Use_Code": "1300",
+   "Land_Use_Description": "VAC RES LD",
+   "OBJECTID": 14,
+   "OwnerAddress": "4709 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "NARRAGANSETT",
+   "OwnerName": "TESTOWNER 7B788D",
+   "OwnerState": "RI",
+   "OwnerZip": "02882-3033",
+   "PropertyAddress": "1432 TEST ST"
+  },
+  {
+   "CamaFullNumber": "4-3:13",
+   "CoOwnerName": "",
+   "Land_Use_Code": "910B",
+   "Land_Use_Description": "EX-CHARTER  RES",
+   "OBJECTID": 15,
+   "OwnerAddress": "8028 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SMITHFIELD",
+   "OwnerName": "TESTOWNER EF9EE5",
+   "OwnerState": "RI",
+   "OwnerZip": "02917",
+   "PropertyAddress": "8567 TEST ST"
+  },
+  {
+   "CamaFullNumber": "4-1:10",
+   "CoOwnerName": "TESTOWNER B63AB3",
+   "Land_Use_Code": "1010",
+   "Land_Use_Description": "Single Fam  MDL-01",
+   "OBJECTID": 16,
+   "OwnerAddress": "5261 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEST KINGSTON",
+   "OwnerName": "TESTOWNER C890F0",
+   "OwnerState": "RI",
+   "OwnerZip": "02892",
+   "PropertyAddress": "3613 TEST ST"
+  },
+  {
+   "CamaFullNumber": "4-2:4",
+   "CoOwnerName": "",
+   "Land_Use_Code": "1010",
+   "Land_Use_Description": "Single Fam  MDL-01",
+   "OBJECTID": 17,
+   "OwnerAddress": "8989 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "ORMOND BEACH",
+   "OwnerName": "TESTOWNER 38858D",
+   "OwnerState": "FL",
+   "OwnerZip": "32176",
+   "PropertyAddress": "1650 TEST ST"
+  },
+  {
+   "CamaFullNumber": "4-1:2",
+   "CoOwnerName": "",
+   "Land_Use_Code": "1010",
+   "Land_Use_Description": "Single Fam  MDL-01",
+   "OBJECTID": 18,
+   "OwnerAddress": "1994 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEST KINGSTON",
+   "OwnerName": "TESTOWNER 9604DE",
+   "OwnerState": "RI",
+   "OwnerZip": "02892",
+   "PropertyAddress": "6116 TEST ST"
+  },
+  {
+   "CamaFullNumber": "4-1:13",
+   "CoOwnerName": "",
+   "Land_Use_Code": "1010",
+   "Land_Use_Description": "Single Fam  MDL-01",
+   "OBJECTID": 19,
+   "OwnerAddress": "513 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEST KINGSTON",
+   "OwnerName": "TESTOWNER 8E7AAE",
+   "OwnerState": "RI",
+   "OwnerZip": "02892",
+   "PropertyAddress": "4888 TEST ST"
+  },
+  {
+   "CamaFullNumber": "3-2:2",
+   "CoOwnerName": "",
+   "Land_Use_Code": "9030",
+   "Land_Use_Description": "MNCPL,LIBR  M-00",
+   "OBJECTID": 20,
+   "OwnerAddress": "5553 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WAKEFIELD",
+   "OwnerName": "TESTOWNER 4798AE",
+   "OwnerState": "RI",
+   "OwnerZip": "02879",
+   "PropertyAddress": "264 TEST ST"
+  },
+  {
+   "CamaFullNumber": "4-4:20",
+   "CoOwnerName": "TESTOWNER A19960",
+   "Land_Use_Code": "333S",
+   "Land_Use_Description": "LARGE BUS  M-95",
+   "OBJECTID": 21,
+   "OwnerAddress": "100 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "W KINGSTON",
+   "OwnerName": "TESTOWNER C9ADDC",
+   "OwnerState": "RI",
+   "OwnerZip": "02892",
+   "PropertyAddress": "1152 TEST ST"
+  },
+  {
+   "CamaFullNumber": "3-2:1",
+   "CoOwnerName": "",
+   "Land_Use_Code": "1010",
+   "Land_Use_Description": "Single Fam  MDL-01",
+   "OBJECTID": 22,
+   "OwnerAddress": "8402 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEST KINGSTON",
+   "OwnerName": "TESTOWNER 692B62",
+   "OwnerState": "RI",
+   "OwnerZip": "02892",
+   "PropertyAddress": "8280 TEST ST"
+  },
+  {
+   "CamaFullNumber": "4-4:21",
+   "CoOwnerName": "",
+   "Land_Use_Code": "200R",
+   "Land_Use_Description": "OPEN SPACE",
+   "OBJECTID": 23,
+   "OwnerAddress": "8700 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "W KINGSTON",
+   "OwnerName": "TESTOWNER 5C2B54",
+   "OwnerState": "RI",
+   "OwnerZip": "02892",
+   "PropertyAddress": "4261 TEST ST"
+  },
+  {
+   "CamaFullNumber": "4-1:7",
+   "CoOwnerName": "TESTOWNER 8B0824",
+   "Land_Use_Code": "1010",
+   "Land_Use_Description": "Single Fam  MDL-01",
+   "OBJECTID": 24,
+   "OwnerAddress": "4539 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEST KINGSTON",
+   "OwnerName": "TESTOWNER EB2887",
+   "OwnerState": "RI",
+   "OwnerZip": "02892-0722",
+   "PropertyAddress": "6028 TEST ST"
+  },
+  {
+   "CamaFullNumber": "4-4:17",
+   "CoOwnerName": "",
+   "Land_Use_Code": "1310",
+   "Land_Use_Description": "VAC POT DV  M-00",
+   "OBJECTID": 25,
+   "OwnerAddress": "3838 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEST KINGSTON",
+   "OwnerName": "TESTOWNER 2C657B",
+   "OwnerState": "RI",
+   "OwnerZip": "02892-9800",
+   "PropertyAddress": "6547 TEST ST"
+  }
+ ],
+ "layer": "https://services2.arcgis.com/zDoaAaxknjHlpdti/arcgis/rest/services/AxisGISDataSync/FeatureServer/86",
+ "shapes": [
+  {
+   "point": [
+    -71.5209635,
+    41.4390756
+   ]
+  },
+  {
+   "point": [
+    -71.6124495,
+    41.5248299
+   ]
+  },
+  {
+   "point": [
+    -71.6114146,
+    41.5243854
+   ]
+  },
+  {
+   "point": [
+    -71.6100005,
+    41.5237881
+   ]
+  },
+  {
+   "point": [
+    -71.5999844,
+    41.5217152
+   ]
+  },
+  {
+   "point": [
+    -71.611328,
+    41.5219485
+   ]
+  },
+  {
+   "point": [
+    -71.6092764,
+    41.5213882
+   ]
+  },
+  {
+   "point": [
+    -71.6025753,
+    41.5206154
+   ]
+  },
+  {
+   "point": [
+    -71.5987887,
+    41.5208968
+   ]
+  },
+  {
+   "point": [
+    -71.5993979,
+    41.5199722
+   ]
+  },
+  {
+   "point": [
+    -71.5965102,
+    41.5208548
+   ]
+  },
+  {
+   "point": [
+    -71.5981369,
+    41.520809
+   ]
+  },
+  {
+   "point": [
+    -71.6082904,
+    41.5192421
+   ]
+  },
+  {
+   "point": [
+    -71.5969094,
+    41.5203732
+   ]
+  },
+  {
+   "point": [
+    -71.5908476,
+    41.5148505
+   ]
+  },
+  {
+   "point": [
+    -71.5987453,
+    41.520288
+   ]
+  },
+  {
+   "point": [
+    -71.5974548,
+    41.5198575
+   ]
+  },
+  {
+   "point": [
+    -71.6044489,
+    41.5186711
+   ]
+  },
+  {
+   "point": [
+    -71.6035457,
+    41.5182409
+   ]
+  },
+  {
+   "point": [
+    -71.6111767,
+    41.5185798
+   ]
+  },
+  {
+   "point": [
+    -71.6062584,
+    41.5168938
+   ]
+  },
+  {
+   "point": [
+    -71.611042,
+    41.5178474
+   ]
+  },
+  {
+   "point": [
+    -71.6092803,
+    41.5158437
+   ]
+  },
+  {
+   "point": [
+    -71.6001136,
+    41.5179877
+   ]
+  },
+  {
+   "point": [
+    -71.6039678,
+    41.5167806
+   ]
+  }
+ ],
+ "where": "(CamaFullNumber IS NOT NULL AND OwnerName > ' ') AND (1=1)"
+}

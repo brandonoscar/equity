@@ -1,0 +1,42 @@
+source_id: me.orono.parcels
+state: ME
+# Town of Orono (ME, Penobscot County) parcels with the assessor's records (2,206 rows with an
+# owner on 2026-12-23, data edited 2026-12-19): owner, mailing address, property address, values.
+# me.statewide.parcels also names owners, but as each town last sent them in, years ago for most
+# towns; this is the town's own current list.
+layer_url: https://services.arcgis.com/42HL8w3LvBbvPLB3/arcgis/rest/services/OronoCurrentParcels2023/FeatureServer/0
+filter: "MAP_LOT IS NOT NULL AND OWN_NAME1 > ' '"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "019"}
+# The state's id is the town geocode, '_' and the map-lot. The town writes its map-lots
+# differently from the state table, so the two do not meet on one parcel id.
+parcel_id_prefix: "19490_"
+fields:
+  parcel_id: MAP_LOT
+  owner1: OWN_NAME1
+  owner2: OWN_NAME2
+  mail_line1: MAD_MAIL_ADDR1
+  mail_line2: MAD_MAIL_ADDR2
+  mail_city: MAD_MAIL_CITY
+  mail_state: MAD_MAIL_STATE
+  mail_zip: MAD_MAIL_ZIP
+  situs_line1: REM_PRCL_LOCN
+  situs_state: {const: ME}
+  deed_book: SLH_BOOK
+  deed_page: SLH_PAGE
+  land_use_code: LND_USE_CODE
+  land_use_desc: LND_USE_DESC
+  land_value: PRC_TTL_ASSESS_LND
+  bldg_value: PRC_TTL_ASSESS_IMPROVEMENTS
+  total_value: PRC_TTL_ASSESS
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+value_basis: "Assessor's values; the layer has no tax-year field, so they are recorded as observed on the retrieval date."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=35a9508009524ca9a72aa63e28b80d28
+  summary: "Town of Orono, ME ArcGIS Online item 'OronoCurrentParcels2023', public feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,34 @@
+source_id: ri.south_kingstown.parcels
+state: RI
+# Town of South Kingstown (RI, Washington County) parcels with the assessor's records (14,560
+# rows with an owner on 2026-12-23, edited 2026-12-20): owner, co-owner, mailing address,
+# property address. ri.statewide.parcels has no owner names.
+layer_url: https://services2.arcgis.com/zDoaAaxknjHlpdti/arcgis/rest/services/AxisGISDataSync/FeatureServer/86
+filter: "CamaFullNumber IS NOT NULL AND OwnerName > ' '"
+order_by: OBJECTID
+location: point             # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "009"}
+# CamaFullNumber is unique only within the town: 'SK ' is its code in RIDEM's ids.
+parcel_id_prefix: "SK "
+fields:
+  parcel_id: CamaFullNumber
+  owner1: OwnerName
+  owner2: CoOwnerName
+  mail_line1: OwnerAddress
+  mail_line2: OwnerAddress2
+  mail_city: OwnerCity
+  mail_state: OwnerState
+  mail_zip: OwnerZip
+  situs_line1: PropertyAddress
+  situs_state: {const: RI}
+  land_use_code: Land_Use_Code
+  land_use_desc: Land_Use_Description
+value_basis: "No value fields mapped from this layer."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=ab10b8b29b7546c18c31328dc0afa19c
+  summary: "Town of South Kingstown, RI ArcGIS Online account, item 'AxisGISDataSync', credit 'CAI Technologies', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

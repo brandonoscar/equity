@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "ADDRESS": "9091 TEST ST",
+   "DEEDADDR1": "TESTOWNER F10DDF",
+   "DEEDADDR2": " ",
+   "DEEDADDR3": "VINTON IA 52349",
+   "DEEDHOLD": "TESTOWNER 0FE146",
+   "FID": 1,
+   "PARCELID": "39023050",
+   "PROPCLASS": "A"
+  },
+  {
+   "ADDRESS": "6421 TEST ST",
+   "DEEDADDR1": "TESTOWNER F75BCE",
+   "DEEDADDR2": "TESTOWNER E619F3",
+   "DEEDADDR3": "MT VERNON IA 52314",
+   "DEEDHOLD": "TESTOWNER E9907E LLC",
+   "FID": 2,
+   "PARCELID": "58005400",
+   "PROPCLASS": "A"
+  },
+  {
+   "ADDRESS": "4775 TEST ST",
+   "DEEDADDR1": "TESTOWNER 562B2B",
+   "DEEDADDR2": " ",
+   "DEEDADDR3": "LA PORTE CITY IA 50651",
+   "DEEDHOLD": "TESTOWNER 7D5E9F",
+   "FID": 3,
+   "PARCELID": "35012251",
+   "PROPCLASS": "R"
+  },
+  {
+   "ADDRESS": " ",
+   "DEEDADDR1": "TESTOWNER F10DDF",
+   "DEEDADDR2": " ",
+   "DEEDADDR3": "VINTON IA 52349",
+   "DEEDHOLD": "TESTOWNER 0FE146",
+   "FID": 4,
+   "PARCELID": "39024410",
+   "PROPCLASS": "R"
+  },
+  {
+   "ADDRESS": "1313 TEST ST",
+   "DEEDADDR1": "TESTOWNER A76C7E",
+   "DEEDADDR2": " ",
+   "DEEDADDR3": "VINTON IA 52349",
+   "DEEDHOLD": "TESTOWNER 69F187",
+   "FID": 5,
+   "PARCELID": "58007000",
+   "PROPCLASS": "R"
+  },
+  {
+   "ADDRESS": " ",
+   "DEEDADDR1": "TESTOWNER DD74BF",
+   "DEEDADDR2": " ",
+   "DEEDADDR3": "LA PORTE CITY IA 50651",
+   "DEEDHOLD": "TESTOWNER 3D43E2",
+   "FID": 6,
+   "PARCELID": "35012261",
+   "PROPCLASS": "A"
+  },
+  {
+   "ADDRESS": " ",
+   "DEEDADDR1": "TESTOWNER F10DDF",
+   "DEEDADDR2": " ",
+   "DEEDADDR3": "VINTON IA 52349",
+   "DEEDHOLD": "TESTOWNER 0FE146",
+   "FID": 7,
+   "PARCELID": "39024440",
+   "PROPCLASS": "R"
+  },
+  {
+   "ADDRESS": " ",
+   "DEEDADDR1": "TESTOWNER F75BCE",
+   "DEEDADDR2": "TESTOWNER E619F3",
+   "DEEDADDR3": "MT VERNON IA 52314",
+   "DEEDHOLD": "TESTOWNER E9907E LLC",
+   "FID": 8,
+   "PARCELID": "58007500",
+   "PROPCLASS": "A"
+  },
+  {
+   "ADDRESS": "3903 TEST ST",
+   "DEEDADDR1": "TESTOWNER FFC98E",
+   "DEEDADDR2": " ",
+   "DEEDADDR3": "DYSART IA 52224",
+   "DEEDHOLD": "TESTOWNER 290D6F",
+   "FID": 9,
+   "PARCELID": "34101950",
+   "PROPCLASS": "R"
+  },
+  {
+   "ADDRESS": "4790 TEST ST",
+   "DEEDADDR1": "TESTOWNER D7A5D4",
+   "DEEDADDR2": " ",
+   "DEEDADDR3": "URBANA IA 52345",
+   "DEEDHOLD": "TESTOWNER FAB1E2",
+   "FID": 10,
+   "PARCELID": "20003130",
+   "PROPCLASS": "R"
+  },
+  {
+   "ADDRESS": " ",
+   "DEEDADDR1": "TESTOWNER F10DDF",
+   "DEEDADDR2": " ",
+   "DEEDADDR3": "VINTON IA 52349",
+   "DEEDHOLD": "TESTOWNER 0FE146",
+   "FID": 11,
+   "PARCELID": "39024450",
+   "PROPCLASS": "R"
+  },
+  {
+   "ADDRESS": " ",
+   "DEEDADDR1": "TESTOWNER 1789ED",
+   "DEEDADDR2": " ",
+   "DEEDADDR3": "VINTON IA 52349",
+   "DEEDHOLD": "TESTOWNER FFD423",
+   "FID": 12,
+   "PARCELID": "58012150",
+   "PROPCLASS": "A"
+  },
+  {
+   "ADDRESS": " ",
+   "DEEDADDR1": "TESTOWNER 7D611B",
+   "DEEDADDR2": " ",
+   "DEEDADDR3": "Waterloo IA 50702",
+   "DEEDHOLD": "TESTOWNER 5E1AC3",
+   "FID": 13,
+   "PARCELID": "34114700",
+   "PROPCLASS": "A"
+  },
+  {
+   "ADDRESS": "4548 TEST ST",
+   "DEEDADDR1": "TESTOWNER 98A16E",
+   "DEEDADDR2": " ",
+   "DEEDADDR3": "DYSART IA 52224",
+   "DEEDHOLD": "TESTOWNER EF2753",
+   "FID": 14,
+   "PARCELID": "34106100",
+   "PROPCLASS": "A, AD"
+  },
+  {
+   "ADDRESS": " ",
+   "DEEDADDR1": "TESTOWNER 467F91",
+   "DEEDADDR2": " ",
+   "DEEDADDR3": "LA PORTE CITY IA 50651",
+   "DEEDHOLD": "TESTOWNER E92FD8",
+   "FID": 15,
+   "PARCELID": "35008551",
+   "PROPCLASS": "A"
+  },
+  {
+   "ADDRESS": "2577 TEST ST",
+   "DEEDADDR1": "TESTOWNER 7EFEED",
+   "DEEDADDR2": " ",
+   "DEEDADDR3": "DYSART IA 52224",
+   "DEEDHOLD": "TESTOWNER DBF787",
+   "FID": 16,
+   "PARCELID": "34114580",
+   "PROPCLASS": "R"
+  },
+  {
+   "ADDRESS": " ",
+   "DEEDADDR1": "TESTOWNER F797A4",
+   "DEEDADDR2": " ",
+   "DEEDADDR3": "DYSART IA 52224",
+   "DEEDHOLD": "TESTOWNER 4AEB46 INC",
+   "FID": 17,
+   "PARCELID": "35012551",
+   "PROPCLASS": "A"
+  },
+  {
+   "ADDRESS": " ",
+   "DEEDADDR1": "TESTOWNER ED82EC",
+   "DEEDADDR2": " ",
+   "DEEDADDR3": "LA PORTE CITY IA 50651",
+   "DEEDHOLD": "TESTOWNER 10EC4A",
+   "FID": 18,
+   "PARCELID": "35012801",
+   "PROPCLASS": "A"
+  },
+  {
+   "ADDRESS": " ",
+   "DEEDADDR1": "TESTOWNER ED82EC",
+   "DEEDADDR2": " ",
+   "DEEDADDR3": "LA PORTE CITY IA 50651",
+   "DEEDHOLD": "TESTOWNER 10EC4A",
+   "FID": 19,
+   "PARCELID": "35012951",
+   "PROPCLASS": "A"
+  },
+  {
+   "ADDRESS": " ",
+   "DEEDADDR1": "TESTOWNER 7D611B",
+   "DEEDADDR2": " ",
+   "DEEDADDR3": "Waterloo IA 50702",
+   "DEEDHOLD": "TESTOWNER 5E1AC3",
+   "FID": 20,
+   "PARCELID": "35014951",
+   "PROPCLASS": "A"
+  },
+  {
+   "ADDRESS": " ",
+   "DEEDADDR1": "TESTOWNER 25452D",
+   "DEEDADDR2": " ",
+   "DEEDADDR3": "WATERLOO IA 50701",
+   "DEEDHOLD": "TESTOWNER 25F005",
+   "FID": 21,
+   "PARCELID": "34114550",
+   "PROPCLASS": "C"
+  },
+  {
+   "ADDRESS": " ",
+   "DEEDADDR1": "TESTOWNER A60C4B",
+   "DEEDADDR2": " ",
+   "DEEDADDR3": "BUCKINGHAM IA 50612",
+   "DEEDHOLD": "TESTOWNER 9E47A3",
+   "FID": 22,
+   "PARCELID": "34114620",
+   "PROPCLASS": "A"
+  },
+  {
+   "ADDRESS": " ",
+   "DEEDADDR1": "TESTOWNER 7D611B",
+   "DEEDADDR2": " ",
+   "DEEDADDR3": "Waterloo IA 50702",
+   "DEEDHOLD": "TESTOWNER 5E1AC3",
+   "FID": 23,
+   "PARCELID": "34114650",
+   "PROPCLASS": "A"
+  },
+  {
+   "ADDRESS": " ",
+   "DEEDADDR1": "TESTOWNER 00EBAA",
+   "DEEDADDR2": " ",
+   "DEEDADDR3": "ROSEVILLE CA 95747",
+   "DEEDHOLD": "TESTOWNER 8B37C4",
+   "FID": 24,
+   "PARCELID": "35017450",
+   "PROPCLASS": "A"
+  },
+  {
+   "ADDRESS": " ",
+   "DEEDADDR1": "TESTOWNER 04ABDF",
+   "DEEDADDR2": " ",
+   "DEEDADDR3": "LA PORTE CITY IA 50651",
+   "DEEDHOLD": "TESTOWNER 3A2D7B",
+   "FID": 25,
+   "PARCELID": "35001850",
+   "PROPCLASS": "A"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/9Z9r3rLUCq0SjsRb/arcgis/rest/services/Benton_County_IA_Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -92.0613478,
+    42.2294397
+   ]
+  },
+  {
+   "centroid": [
+    -91.9733594,
+    42.2908163
+   ]
+  },
+  {
+   "centroid": [
+    -92.2848864,
+    42.2684456
+   ]
+  },
+  {
+   "centroid": [
+    -92.0543091,
+    42.2301282
+   ]
+  },
+  {
+   "centroid": [
+    -91.9716116,
+    42.2830066
+   ]
+  },
+  {
+   "centroid": [
+    -92.2870108,
+    42.2663639
+   ]
+  },
+  {
+   "centroid": [
+    -92.0540894,
+    42.2296027
+   ]
+  },
+  {
+   "centroid": [
+    -91.9700804,
+    42.284554
+   ]
+  },
+  {
+   "centroid": [
+    -92.2977388,
+    42.2549968
+   ]
+  },
+  {
+   "centroid": [
+    -91.8853868,
+    42.2224045
+   ]
+  },
+  {
+   "centroid": [
+    -92.0545639,
+    42.2295316
+   ]
+  },
+  {
+   "centroid": [
+    -91.9823244,
+    42.2792335
+   ]
+  },
+  {
+   "centroid": [
+    -92.2916648,
+    42.2553114
+   ]
+  },
+  {
+   "centroid": [
+    -92.2960748,
+    42.2562769
+   ]
+  },
+  {
+   "centroid": [
+    -92.2816789,
+    42.2554145
+   ]
+  },
+  {
+   "centroid": [
+    -92.2981778,
+    42.2630106
+   ]
+  },
+  {
+   "centroid": [
+    -92.2874903,
+    42.2611351
+   ]
+  },
+  {
+   "centroid": [
+    -92.2827701,
+    42.2615873
+   ]
+  },
+  {
+   "centroid": [
+    -92.2825413,
+    42.2574656
+   ]
+  },
+  {
+   "centroid": [
+    -92.2866248,
+    42.2553126
+   ]
+  },
+  {
+   "centroid": [
+    -92.296354,
+    42.2523952
+   ]
+  },
+  {
+   "centroid": [
+    -92.296556,
+    42.2481738
+   ]
+  },
+  {
+   "centroid": [
+    -92.2890494,
+    42.2506739
+   ]
+  },
+  {
+   "centroid": [
+    -92.1936923,
+    42.2948781
+   ]
+  },
+  {
+   "centroid": [
+    -92.1937148,
+    42.2913697
+   ]
+  }
+ ],
+ "where": "(DEEDHOLD IS NOT NULL AND DEEDHOLD <> '') AND (FID>=1 AND FID<50001)"
+}

@@ -1,0 +1,36 @@
+source_id: mo.warren.parcels
+state: MO
+# Warren County (MO) Assessor parcels as published on the county's public IntegrityGIS web map
+# (Geocortex Essentials site Warren_County_MO, hosted by Surveying And Mapping, LLC /
+# IntegrityGIS), layer 'Parcel' (27,295 rows on 2026-12-18). The layer is read through
+# Geocortex's public REST pass-through of the site's ArcGIS map service (the URL below), which
+# the public viewer itself uses; no login for this site. Mapped: parcel id, owner name, owner
+# mailing address, site address, values. POSTAL_CODE (site ZIP) is '00000-0000' on about 4% of
+# sampled rows (kept as published).
+layer_url: https://warrengis.integritygis.com/Geocortex/Essentials/REST/sites/Warren_County_MO/map/mapservices/2/rest/services/x/MapServer/6
+order_by: OBJECTID
+location: rings             # MapServer layer (no returnCentroid): docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 5000; supportsPagination true
+min_interval_s: 2.0   # 53 MO counties share the IntegrityGIS servers
+county: {constant: "219"}
+fields:
+  parcel_id: PID
+  owner1: OWNER_NAME
+  mail_line1: MAILTO_ADDRESS1
+  mail_city: MAILTO_CITY
+  mail_state: MAILTO_STATE
+  mail_zip: MAILTO_ZIP
+  situs_line1: SITUS_ADDRESS
+  situs_city: CITY
+  situs_state: {const: MO}
+  situs_zip: POSTAL_CODE
+  tax_year: PRIOR_YEAR
+  total_value: PY_TOTAL_VAL
+  assessed_value: PY_TOTAL_ASSESSED_VAL
+value_basis: "PY_TOTAL_VAL = the Assessor's total appraised value (market value; agricultural land at its productive value) and PY_TOTAL_ASSESSED_VAL = total assessed value (Missouri: 19% residential, 12% agricultural, 32% commercial of appraised) for roll year PRIOR_YEAR (2026 on every sampled row). TOTALVAL / TOTALASSESSEDVAL (same amounts on sampled rows), class splits, sale fields and RECORDING are not mapped."
+terms:
+  url: https://warrengis.integritygis.com/Geocortex/Essentials/REST/sites/Warren_County_MO
+  summary: "Warren County (MO) Assessor's public web map on IntegrityGIS / Surveying And Mapping (SAM), Geocortex site Warren_County_MO; public, no login, token or fee (guest access; sibling county sites on the same servers that require login answer 403 to guests and are not used). Map service copyrightText and description are empty; the site's public viewer configuration (read 2026-12-18) carries no licence, copyright, redistribution or commercial-use text, and a scan of every public viewer configuration on the IntegrityGIS servers (2026-12-18) found no no-reproduction, no-redistribution or consent-required clause. warrengis.integritygis.com/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

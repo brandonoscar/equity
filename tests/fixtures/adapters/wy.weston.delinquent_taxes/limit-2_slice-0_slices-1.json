@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "000000M0003042",
+   "as_of": "2026-12-23",
+   "geocodes": "",
+   "interest": "25.76",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "oldest_due_date": "2017-11-10",
+   "owner": "",
+   "past_due": "41.88",
+   "penalty": "0.00",
+   "site_address": "1599 TEST ST",
+   "site_city": "NEWCASTLE",
+   "site_zip": "82701",
+   "status": "Delinquent",
+   "tax": "16.12",
+   "tax_years": "2017",
+   "type": "MH"
+  },
+  {
+   "account": "000000M0004287",
+   "as_of": "2026-12-23",
+   "geocodes": "",
+   "interest": "41.01",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "oldest_due_date": "2018-11-10",
+   "owner": "",
+   "past_due": "69.94",
+   "penalty": "0.00",
+   "site_address": "6647 TEST ST",
+   "site_city": "UPTON",
+   "site_zip": "82730",
+   "status": "Delinquent",
+   "tax": "28.93",
+   "tax_years": "2018",
+   "type": "MH"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "0",
+  "slices": "1"
+ },
+ "url": "https://itax.tylertech.com/WestonWY"
+}

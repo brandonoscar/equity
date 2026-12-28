@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "Address_1": "8878 TEST ST",
+   "Address_2": "280 TEST ST",
+   "City_Mailing": "FINLEY",
+   "OBJECTID": 1,
+   "ParcelNumb": "24000005408000",
+   "State": "ND",
+   "TL": 115424,
+   "Tax_List_Name": "TESTOWNER 80DF4F",
+   "Year": 2025,
+   "Zip": "58230"
+  },
+  {
+   "Address_1": "8165 TEST ST",
+   "Address_2": "4771 TEST ST",
+   "City_Mailing": "FINLEY",
+   "OBJECTID": 2,
+   "ParcelNumb": "24000005410000",
+   "State": "ND",
+   "TL": 61108,
+   "Tax_List_Name": "TESTOWNER 0A3644",
+   "Year": 2025,
+   "Zip": "58230"
+  },
+  {
+   "Address_1": "4719 TEST ST",
+   "Address_2": "2791 TEST ST",
+   "City_Mailing": "LAKEVILLE",
+   "OBJECTID": 3,
+   "ParcelNumb": "12000002372000",
+   "State": "MN",
+   "TL": 26504,
+   "Tax_List_Name": "TESTOWNER 5E3A70",
+   "Year": 2025,
+   "Zip": "55044"
+  },
+  {
+   "Address_1": "1634 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "FINLEY",
+   "OBJECTID": 4,
+   "ParcelNumb": "24000005415050",
+   "State": "ND",
+   "TL": 68685,
+   "Tax_List_Name": "TESTOWNER 03D071",
+   "Year": 2025,
+   "Zip": "58230"
+  },
+  {
+   "Address_1": "355 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "FERGUS FALLS",
+   "OBJECTID": 5,
+   "ParcelNumb": "24000005427100",
+   "State": "MN",
+   "TL": 0,
+   "Tax_List_Name": "TESTOWNER DF3401 CO",
+   "Year": 2025,
+   "Zip": "56538"
+  },
+  {
+   "Address_1": "4528 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "HOPE",
+   "OBJECTID": 6,
+   "ParcelNumb": "24000005420000",
+   "State": "ND",
+   "TL": 18547,
+   "Tax_List_Name": "TESTOWNER 8B4D28",
+   "Year": 2025,
+   "Zip": "58046"
+  },
+  {
+   "Address_1": "2819 TEST ST",
+   "Address_2": "990 TEST ST",
+   "City_Mailing": "FINLEY",
+   "OBJECTID": 7,
+   "ParcelNumb": "12000002374000",
+   "State": "ND",
+   "TL": 14742,
+   "Tax_List_Name": "TESTOWNER 412CEC",
+   "Year": 2025,
+   "Zip": "58230"
+  },
+  {
+   "Address_1": "7955 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "FARGO",
+   "OBJECTID": 8,
+   "ParcelNumb": "24000005422000",
+   "State": "ND",
+   "TL": 108616,
+   "Tax_List_Name": "TESTOWNER 44BB0C",
+   "Year": 2025,
+   "Zip": "58103"
+  },
+  {
+   "Address_1": "2819 TEST ST",
+   "Address_2": "990 TEST ST",
+   "City_Mailing": "FINLEY",
+   "OBJECTID": 9,
+   "ParcelNumb": "12000002375100",
+   "State": "ND",
+   "TL": 35761,
+   "Tax_List_Name": "TESTOWNER 412CEC",
+   "Year": 2025,
+   "Zip": "58230"
+  },
+  {
+   "Address_1": "1555 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "FINLEY",
+   "OBJECTID": 10,
+   "ParcelNumb": "24000005418050",
+   "State": "ND",
+   "TL": 25410,
+   "Tax_List_Name": "TESTOWNER 916221 CO",
+   "Year": 2025,
+   "Zip": "58230"
+  },
+  {
+   "Address_1": "4719 TEST ST",
+   "Address_2": "5566 TEST ST",
+   "City_Mailing": "LAKEVILLE",
+   "OBJECTID": 11,
+   "ParcelNumb": "12000002375000",
+   "State": "MN",
+   "TL": 38457,
+   "Tax_List_Name": "TESTOWNER 5E3A70",
+   "Year": 2025,
+   "Zip": "55044"
+  },
+  {
+   "Address_1": "7955 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "FARGO",
+   "OBJECTID": 12,
+   "ParcelNumb": "24000005418000",
+   "State": "ND",
+   "TL": 37004,
+   "Tax_List_Name": "TESTOWNER 44BB0C",
+   "Year": 2025,
+   "Zip": "58103"
+  },
+  {
+   "Address_1": "2819 TEST ST",
+   "Address_2": "990 TEST ST",
+   "City_Mailing": "FINLEY",
+   "OBJECTID": 13,
+   "ParcelNumb": "12000002376000",
+   "State": "ND",
+   "TL": 83073,
+   "Tax_List_Name": "TESTOWNER 412CEC",
+   "Year": 2025,
+   "Zip": "58230"
+  },
+  {
+   "Address_1": "5913 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "FINLEY",
+   "OBJECTID": 14,
+   "ParcelNumb": "24000005419010",
+   "State": "ND",
+   "TL": 152494,
+   "Tax_List_Name": "TESTOWNER B8D322",
+   "Year": 2025,
+   "Zip": "58230"
+  },
+  {
+   "Address_1": "7519 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "FARGO",
+   "OBJECTID": 15,
+   "ParcelNumb": "12000002378000",
+   "State": "ND",
+   "TL": 115740,
+   "Tax_List_Name": "TESTOWNER E80470 LLLP",
+   "Year": 2025,
+   "Zip": "58104"
+  },
+  {
+   "Address_1": "5429 TEST ST",
+   "Address_2": "2361 TEST ST",
+   "City_Mailing": "SPOKANE",
+   "OBJECTID": 16,
+   "ParcelNumb": "12000002377000",
+   "State": "WA",
+   "TL": 143295,
+   "Tax_List_Name": "TESTOWNER E80868",
+   "Year": 2025,
+   "Zip": "99208"
+  },
+  {
+   "Address_1": "3940 TEST ST",
+   "Address_2": "5544 TEST ST",
+   "City_Mailing": "BISMARCK",
+   "OBJECTID": 17,
+   "ParcelNumb": "12000002380000",
+   "State": "ND",
+   "TL": 45403,
+   "Tax_List_Name": "TESTOWNER EF51A3",
+   "Year": 2025,
+   "Zip": "58504"
+  },
+  {
+   "Address_1": "4565 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "HOPE",
+   "OBJECTID": 18,
+   "ParcelNumb": "12000002430010",
+   "State": "ND",
+   "TL": 7467,
+   "Tax_List_Name": "TESTOWNER FDB936",
+   "Year": 2025,
+   "Zip": "58046"
+  },
+  {
+   "Address_1": "4565 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "HOPE",
+   "OBJECTID": 19,
+   "ParcelNumb": "12000002430000",
+   "State": "ND",
+   "TL": 42209,
+   "Tax_List_Name": "TESTOWNER FDB936",
+   "Year": 2025,
+   "Zip": "58046"
+  },
+  {
+   "Address_1": "8015 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "LANGDON",
+   "OBJECTID": 20,
+   "ParcelNumb": "12000002431000",
+   "State": "ND",
+   "TL": 103571,
+   "Tax_List_Name": "TESTOWNER FEEF92 LLLP",
+   "Year": 2025,
+   "Zip": "58249"
+  },
+  {
+   "Address_1": "1460 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "PORTLAND",
+   "OBJECTID": 21,
+   "ParcelNumb": "12000002433000",
+   "State": "ND",
+   "TL": 93096,
+   "Tax_List_Name": "TESTOWNER 37DFB9",
+   "Year": 2025,
+   "Zip": "58274"
+  },
+  {
+   "Address_1": "7519 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "FARGO",
+   "OBJECTID": 22,
+   "ParcelNumb": "12000002432000",
+   "State": "ND",
+   "TL": 153652,
+   "Tax_List_Name": "TESTOWNER E80470 LLLP",
+   "Year": 2025,
+   "Zip": "58104"
+  },
+  {
+   "Address_1": "5508 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "FINLEY",
+   "OBJECTID": 23,
+   "ParcelNumb": "12000002435000",
+   "State": "ND",
+   "TL": 115031,
+   "Tax_List_Name": "TESTOWNER 393543",
+   "Year": 2025,
+   "Zip": "58230"
+  },
+  {
+   "Address_1": "5330 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "COOPERSTOWN",
+   "OBJECTID": 24,
+   "ParcelNumb": "12000002436000",
+   "State": "ND",
+   "TL": 175876,
+   "Tax_List_Name": "TESTOWNER 28985B",
+   "Year": 2025,
+   "Zip": "58425"
+  },
+  {
+   "Address_1": "5330 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "COOPERSTOWN",
+   "OBJECTID": 25,
+   "ParcelNumb": "12000002437000",
+   "State": "ND",
+   "TL": 174453,
+   "Tax_List_Name": "TESTOWNER 28985B",
+   "Year": 2025,
+   "Zip": "58425"
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/SteeleND_Parcels1/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -97.8338571,
+    47.5153736
+   ]
+  },
+  {
+   "centroid": [
+    -97.8333209,
+    47.5153719
+   ]
+  },
+  {
+   "centroid": [
+    -97.9659925,
+    47.4654291
+   ]
+  },
+  {
+   "centroid": [
+    -97.8277537,
+    47.5147903
+   ]
+  },
+  {
+   "centroid": [
+    -97.8403685,
+    47.5153262
+   ]
+  },
+  {
+   "centroid": [
+    -97.8500653,
+    47.5184726
+   ]
+  },
+  {
+   "centroid": [
+    -97.9800462,
+    47.4654667
+   ]
+  },
+  {
+   "centroid": [
+    -97.8522602,
+    47.5217253
+   ]
+  },
+  {
+   "centroid": [
+    -97.9713112,
+    47.4600165
+   ]
+  },
+  {
+   "centroid": [
+    -97.8479074,
+    47.5266144
+   ]
+  },
+  {
+   "centroid": [
+    -97.9659081,
+    47.4600125
+   ]
+  },
+  {
+   "centroid": [
+    -97.853337,
+    47.5267086
+   ]
+  },
+  {
+   "centroid": [
+    -97.9800231,
+    47.4600345
+   ]
+  },
+  {
+   "centroid": [
+    -97.8455849,
+    47.5151612
+   ]
+  },
+  {
+   "centroid": [
+    -97.9746446,
+    47.4545905
+   ]
+  },
+  {
+   "centroid": [
+    -97.9747257,
+    47.4509475
+   ]
+  },
+  {
+   "centroid": [
+    -97.9841524,
+    47.4454957
+   ]
+  },
+  {
+   "centroid": [
+    -97.9670297,
+    47.4283181
+   ]
+  },
+  {
+   "centroid": [
+    -97.9700687,
+    47.4314356
+   ]
+  },
+  {
+   "centroid": [
+    -97.9803013,
+    47.4310769
+   ]
+  },
+  {
+   "centroid": [
+    -97.980334,
+    47.4238263
+   ]
+  },
+  {
+   "centroid": [
+    -97.969718,
+    47.4237943
+   ]
+  },
+  {
+   "centroid": [
+    -97.9803517,
+    47.4165708
+   ]
+  },
+  {
+   "centroid": [
+    -97.9483795,
+    47.4237286
+   ]
+  },
+  {
+   "centroid": [
+    -97.9590488,
+    47.4237604
+   ]
+  }
+ ],
+ "where": "1=1"
+}

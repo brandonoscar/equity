@@ -1,0 +1,34 @@
+source_id: nm.colfax.parcels
+state: NM
+# Colfax County NM (Raton, Angel Fire) parcels with the assessor's roll joined, hosted for the
+# county by Sidwell (last edited 2026-05-25): 24,766 polygons on 2026-12-23, 12,841 of them joined
+# to the roll with an owner (11,200 accounts, tax year 2026); lot lines and other polygons without
+# an account have no PIN and are not loaded. The dated deeds on the layer are nm.colfax.last_deed.
+layer_url: https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_Colfax/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000
+min_interval_s: 2.0
+county: {constant: "007"}
+fields:
+  parcel_id: PIN            # 13 or 14 digits, the UPC
+  owner1: NAME
+  mail_line1: ADDRESS1
+  mail_line2: ADDRESS2
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIPCODE
+  situs_line1: {join: [STREETNO, DIRECTIONS, STREETNAME, DESIGNATIO]}
+  situs_city: LOCCITY
+  situs_state: {const: NM}
+  land_value: LANDACT
+  bldg_value: IMPACT
+  assessed_value: TOTASD
+  tax_year: TAXYEAR
+value_basis: "LANDACT and IMPACT are the actual land and improvement values, TOTASD the assessed value: a third of the two together on 12,467 rows (New Mexico's one-third ratio). The layer has no actual total, so none is mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=50dfec5bbe5141f2994fd722a0ad6d1f
+  summary: "Public hosted feature service in the Sidwell Company's ArcGIS Online organisation (urlKey Sidwell, the company that hosts county parcel sites), item 'Parcel_Colfax', free, no login, token or CAPTCHA. The item states no licence, terms or access note, so none was found that bars automated reading (read 2026-12-23). services.arcgis.com/robots.txt answers 403 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

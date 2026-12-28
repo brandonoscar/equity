@@ -1,0 +1,132 @@
+# Orange County, TX parcels: Orange County Appraisal District's 2026 certified appraisal roll,
+# '2026 Certified Roll' on the district's Data Downloads page (https://orangecad.net/data-downloads/;
+# file posted 2026-07, exports dated 2026-07-29). The download is a zip of zips: a Tyler Orion
+# vendor export and six 'Property Data Export' zips (Property, Owner, Land, Improvement,
+# Segment, Sales), one comma-delimited, quoted text file each. Read by
+# src/equity/adapters/csv_parcels.py from the Owner file (one row per owner of an account), with
+# five columns of the Sales file (the district's sale history) and the values and situs of the
+# Property file (one row per account) joined on the account; each is named 'inner zip!file'
+# (csv.member). The other files are not read. Point layer_url and the three member names at
+# next year's file (the PropertyDataExport numbers change with each export).
+#
+# Why a separate source: StratMap 2026 (tx.statewide.parcels) has Orange's parcels with owners
+# and values but no deed, keyed on PROP_ID = this file's QuickRefID without its 'R'
+# ('R12345' -> '12345', the {match} form; the Sales file's QuickRefID is read the same way by
+# key_pattern). parcel_uid (48361-<id>) is then the same in both: 45,653 of the 48,464 real
+# property ids here are StratMap PROP_IDs (StratMap has 45,829; 2026-12-23). This source adds
+# each parcel's last deed, linked to it, and the district's own 2026 certified values.
+#
+# Checked 2026-12-23: the Owner file has 70,038 rows for 65,061 accounts. Kept: QuickRefID R
+# (real property) 53,307 rows for 48,464 accounts; dropped by exclude_prefix: N 7,283 (mineral
+# and utility interests, Comptroller categories G1 and XC), P 5,925 (business personal
+# property), M 3,523 (mobile homes). 3,148 kept accounts have two or more owner rows (co-owners
+# by percentage): the first row in the file wins (order_by _row); the others are not read.
+# Confidential owners (Tax Code 25.025, ConfidentialOwner 'True', 184 kept rows) are named
+# 'Unknown Owner' with a mailing address; null_values reads them as no owner, which also
+# withholds that address. No other row has that name.
+#
+# Deeds: the Sales file has 107,485 rows for 46,221 accounts (44,913 real), mostly oldest first
+# per account (20,498 ascending, 295 descending, 366 mixed), so keep: {latest: DeedDate} takes
+# the row with the greatest deed date; a row without a date (on 40,485 rows) never wins.
+# TODO(Brandon): on 715 accounts an undated row with a later SaleDate follows the latest dated
+# row (a newer transfer without a deed date); the latest dated deed is written for them.
+# InstrumentType has no published code table: only codes that plainly name a deed are kept.
+# Codes on the latest dated row of the 44,898 real accounts that have sale rows:
+#   kept: GWD 9,126 (general warranty deed), SWD 3,728 (special warranty deed), WD 3,098,
+#     QCD 465 (quitclaim deed)
+#   dropped: WV 10,905, blank 10,309, LE 1,138, GIFT 711, D 664, COR 479, DE 475, AFF 469,
+#     O 416, W 405, EXD 393, M 296, TAX 250, SOL 248, DD 233, S 192, DT 167, SUB 149, ...
+#     TODO(Brandon): WV (the largest; 'GEN.WD W/VL' appears in OtherRef, so possibly warranty
+#     deed with vendor's lien), D, DE and EXD are probably deeds but the district does not
+#     say; they are left out, not guessed.
+# InstrumentNumber is read only as the county clerk's 6-digit instrument number (sequential by
+# year: about 272000 in 2004 to 567000 in 2026); words, 'NNN-NN-NNNNNN' and other forms are not.
+# Book and Page (5-digit, zero-padded volume and page of older deeds) are read as volume/page
+# without the zeros. 1/1/1900 and earlier dates are left out (deed_date_min; none found).
+# DeedType (D, B, ML, R, T...: no published meaning) and SaleDate are not mapped.
+#
+# Values and situs: the Property file has one row per account (65,098 rows, 48,501 'R'; every
+# kept account joins one). It carries two sets of values with no published layout: Curr* and
+# the unprefixed ones. CurrMarketValue is the 2026 certified market value: it equals the market
+# value of the same account in the vendor export's EntityExport (2026 certified, entity X40) on
+# 48,033 of 48,328 accounts, the unprefixed MarketValue on 19,306 (the prior roll, probably).
+# CurrLandValue + CurrImprovmentValue = CurrMarketValue on every R row. CurrAssessedValue (after
+# the homestead cap), the ag/timber use value and the unprefixed set are not mapped. 48,454
+# kept accounts have a market value above 0 (2026-12-23). Situs: street number, directionals,
+# name and suffix, city and state (SitusZip is filled on 429 R rows only); the 'Situs' column
+# is the same address as one string, not read.
+#
+# Homestead: the Owner file's ExemptionList, the account's exemption codes comma-separated
+# ('HS', 'HS,OA', 'DV,HS'...). Only 'HS' sets the flag: the residence homestead exemption (Tax
+# Code 11.13), which the district lists apart from OA (over 65), DP (disabled), DV (disabled
+# veteran) and the rest in its Partial Exemptions reports; the Orion export layout names 'HS'
+# as an exemption code. The district publishes no code legend. An account without HS is
+# unknown, never 'not a homestead' (every kept account with OA, OAS, DP, DPS, O65TD or DPTD also
+# has HS). The {match} reads 'HS' as a whole code anywhere in the list and yields 'H', which
+# parse_homestead reads as yes. Of 48,464 kept accounts, 19,855 have HS on their first owner
+# row (20,419 on any row: on 564 co-owned accounts only a later owner's row has it, which is
+# not read).
+#
+# Not mapped: legal description, acreage and state category (the Property file has no state
+# category; the vendor export does), the vendor export, OwnershipPercent and the cap
+# adjustments.
+source_id: tx.orange.parcels
+state: TX
+layer_url: "https://orangecad.net/wp-content/uploads/2026/07/2026-Certified-Appraisal-Roll-Export-Files.zip"
+order_by: _row                 # a co-owned account's first owner row wins
+min_interval_s: 1.0
+county: {constant: "361"}      # FIPS 48361
+csv:
+  member: "Property Data Export - Owner.zip!PropertyDataExport856469.txt"
+  encoding: cp1252             # ASCII in this export
+  exclude_prefix:
+    QuickRefID: [N, P, M]      # mineral/utility, business personal, mobile homes
+  null_values: ["Unknown Owner"]   # Tax Code 25.025 confidential owners
+  join:
+  - member: "Property Data Export - Sales.zip!PropertyDataExport856473.txt"
+    key: QuickRefID            # 'R12345'
+    key_pattern: "R0*([1-9][0-9]*)"   # read like parcel_id below
+    columns: [InstrumentNumber, Book, Page, DeedDate, InstrumentType]
+    keep: {latest: DeedDate}   # the history is mostly, not always, oldest first
+  - member: "Property Data Export - Property.zip!PropertyDataExport856468.txt"
+    key: QuickRefID            # 'R12345', one row per account
+    key_pattern: "R0*([1-9][0-9]*)"
+    columns: [CurrMarketValue, CurrLandValue, CurrImprovmentValue, SitusStreetNumber,
+              SitusPreDirectional, SitusStreetName, SitusStreetSuffix, SitusPostDirectional,
+              SitusCity, SitusState, SitusZip]
+fields:
+  parcel_id: {match: QuickRefID, pattern: "R0*([1-9][0-9]*)"}   # = StratMap PROP_ID
+  owner1: OwnerName
+  mail_line1: Address1
+  mail_line2: {join: [Address2, Address3]}
+  mail_city: City
+  mail_state: State
+  mail_zip: Zip
+  deed_number: {match: InstrumentNumber, pattern: "([0-9]{6})"}   # clerk instrument number
+  deed_book: {match: Book, pattern: "0*([1-9][0-9]{0,3})"}        # '00448' -> volume 448
+  deed_page: {match: Page, pattern: "0*([1-9][0-9]{0,3})"}
+  deed_date: {mdyyyy: DeedDate}  # '9/29/2022 12:00:00 AM'
+  deed_type: InstrumentType
+  total_value: CurrMarketValue   # 2026 certified market value ('83101.000000')
+  land_value: CurrLandValue
+  bldg_value: CurrImprovmentValue
+  tax_year: {const: 2026}
+  situs_line1: {join: [SitusStreetNumber, SitusPreDirectional, SitusStreetName,
+                       SitusStreetSuffix, SitusPostDirectional]}
+  situs_city: SitusCity
+  situs_state: SitusState
+  situs_zip: SitusZip
+  homestead: {match: ExemptionList, pattern: "(?:[^,]*,)*(H)S(?:,[^,]*)*"}   # 'HS' anywhere -> 'H' = yes
+deed_types:
+  "GWD": [DEED, "General warranty deed"]
+  "SWD": [DEED, "Special warranty deed"]
+  "WD": [DEED, "Warranty deed"]
+  "QCD": [DEED, "Quitclaim deed"]
+deed_date_min: "1900-01-02"
+value_basis: "total_value = Orange County Appraisal District 2026 certified market value (the Property file's CurrMarketValue; land_value = CurrLandValue, bldg_value = CurrImprovmentValue, which sum to it), stored as appraised total. The assessed value (after the homestead cap), the ag and timber use values and the prior roll's values are not mapped. tax_year = 2026 (the certified roll of that year; Texas appraises as of January 1)."
+terms:
+  url: https://orangecad.net/data-downloads/
+  summary: "Orange County Appraisal District 'Data Downloads' page: zips of the certified roll (2015-2026), the certified mineral roll and the preliminary roll, plus the Orion export layout, free, no login, no form. The site's Disclaimer page only disclaims warranty and liability ('makes no warranties or representations whatsoever regarding the quality, content, completeness, accuracy or adequacy of such information and data ... Verification of information on source documents is recommended'); no license, reuse, redistribution, commercial-use or automated-access clause on it, the download page or the home page, and no paid tier for the roll ('Purchase GIS Data' links to a third-party GIS vendor, not used) (read 2026-12-23). Footer '© 2026 Copyright Orange County Appraisal District - Official Site'. orangecad.net/robots.txt: 'User-agent: * Disallow: /wp-admin/' (the wp-content files are allowed). The host serves byte ranges (only the two inner zips are read, whole)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

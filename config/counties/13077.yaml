@@ -1,0 +1,31 @@
+source_id: ga.coweta.parcels
+state: GA
+# Coweta County (GA) parcels joined to the Tax Assessors' WinGAP roll, published weekly by the
+# county GIS office on ArcGIS Online (WeeklyUpdate_WinGapParcels; 66,248 rows on 2026-12-18,
+# data edited 2026-12-14; OwnerName on every sampled row): owner name, owner mailing address,
+# current and previous fair market value. A parcel with several improvements is published once
+# per improvement (3,915 parcel numbers in the first 4,000 rows); the adapter keeps the lowest
+# OBJECTID row, so per-improvement fields (YearBuilt, HeatedSquareFeet, ImprovementValue) are
+# not mapped. (The county's own server cccjcgiswa.coweta.ga.us did not answer on 2026-12-18.)
+layer_url: https://services1.arcgis.com/AaPyNbrJpNGryRqh/arcgis/rest/services/WeeklyUpdate_WinGapParcels/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "077"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: ParcelNumber  # '001  4176 002' (whitespace removed in the key)
+  owner1: OwnerName
+  mail_line1: StreetAddress
+  mail_city: City
+  mail_state: State
+  mail_zip: Zip
+  total_value: CurrentValue
+value_basis: "CurrentValue = the WinGAP current value (total fair market value, 100%; Georgia assesses at 40% of it). PreviousValue (prior year) and ImprovementValue (per improvement row) are not mapped. CurrentValue is 1 on about 2% of sampled rows (kept as published). No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (the layer is refreshed weekly), not a guessed roll year. AdditionalOwnerInfo (a second owner name or a suite line, mixed) is not mapped. The site address (HouseNumber, StreetName, StreetType) is not mapped: HouseNumber is 0 on 907 of the first 4,000 rows, which would put a false house number on the line."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=6743227fe5fb40f489ff2ebc93703383
+  summary: "Coweta County (GA) GIS ArcGIS Online item 'WeeklyUpdate_WinGapParcels' (owner tforeman_coweta_county, tag 'weekly update'), public hosted feature service (Query, Extract), no login, token or fee. The item's description, accessInformation and licenseInfo are empty (read 2026-12-18): no copyright, resale, redistribution or mailing-list clause. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

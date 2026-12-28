@@ -1,0 +1,23 @@
+source_id: oh.columbiana.parcels
+state: OH
+# Columbiana County (OH) public parcel layer (73,416 rows on 2026-12-23): owner and site address. The newest sale on the
+# layer is from December 2024, so owners may be up to two years old. No owner mailing address.
+# Ohio's statewide layer (oh.statewide.parcels) has no owner names.
+layer_url: https://services8.arcgis.com/234WKrCI77bh5yOY/arcgis/rest/services/Parcels_Public/FeatureServer/0
+filter: "OwnerName IS NOT NULL"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "029"}
+fields:
+  parcel_id: ParcelNumber    # '37-04728.000'
+  owner1: OwnerName
+  situs_line1: PropertyLocation
+value_basis: "MKT_Land_Value / MKT_Impr_Value / MKT_Total_Value are present without a tax year and look like 2024 values, so no values or tax_year are mapped and no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=3a00cf36bfda416ea34fab7544f65eca
+  summary: "Columbiana County (OH) GIS ArcGIS Online account, item 'Parcels_Public', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

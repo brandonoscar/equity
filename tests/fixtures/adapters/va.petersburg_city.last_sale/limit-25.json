@@ -1,0 +1,206 @@
+{
+ "layer": "https://services6.arcgis.com/7nIw60gynaQXpDji/arcgis/rest/services/Recent_Public_Hearing_Items_Map_WFL2/FeatureServer/2",
+ "rows": [
+  {
+   "Document": "2025/1494",
+   "FID": 2,
+   "Parcel": "083050008",
+   "Sale_Date": 1745812800000,
+   "Sale_Price": 0,
+   "Sale_Type": "01"
+  },
+  {
+   "Document": "363/401",
+   "FID": 3,
+   "Parcel": "083010003",
+   "Sale_Date": 286693200000,
+   "Sale_Price": 45900,
+   "Sale_Type": "Q"
+  },
+  {
+   "Document": "2025/3264",
+   "FID": 4,
+   "Parcel": "066110801",
+   "Sale_Date": 1757476800000,
+   "Sale_Price": 9300000,
+   "Sale_Type": "20"
+  },
+  {
+   "Document": "2026/2189",
+   "FID": 5,
+   "Parcel": "080120014",
+   "Sale_Date": 1779940800000,
+   "Sale_Price": 96000,
+   "Sale_Type": " "
+  },
+  {
+   "Document": "2010/1801",
+   "FID": 6,
+   "Parcel": "067280011",
+   "Sale_Date": 1279166400000,
+   "Sale_Price": 0,
+   "Sale_Type": " "
+  },
+  {
+   "Document": "2025/3902",
+   "FID": 7,
+   "Parcel": "089010003",
+   "Sale_Date": 1762146000000,
+   "Sale_Price": 0,
+   "Sale_Type": "01"
+  },
+  {
+   "Document": "2024/4318",
+   "FID": 8,
+   "Parcel": "067240007",
+   "Sale_Date": 1733979600000,
+   "Sale_Price": 395000,
+   "Sale_Type": "00"
+  },
+  {
+   "Document": "541/59",
+   "FID": 9,
+   "Parcel": "080120009",
+   "Sale_Date": 804916800000,
+   "Sale_Price": 76700,
+   "Sale_Type": "Q"
+  },
+  {
+   "Document": "2023/1271",
+   "FID": 10,
+   "Parcel": "066110053",
+   "Sale_Date": 1681444800000,
+   "Sale_Price": 267000,
+   "Sale_Type": "Q"
+  },
+  {
+   "Document": "2022/1931",
+   "FID": 11,
+   "Parcel": "067040007",
+   "Sale_Date": 1652328000000,
+   "Sale_Price": 200000,
+   "Sale_Type": "Q"
+  },
+  {
+   "Document": "2012/0752",
+   "FID": 12,
+   "Parcel": "067240012",
+   "Sale_Date": 1332475200000,
+   "Sale_Price": 0,
+   "Sale_Type": "X"
+  },
+  {
+   "Document": "2020/0846",
+   "FID": 13,
+   "Parcel": "067160033",
+   "Sale_Date": 1585627200000,
+   "Sale_Price": 165000,
+   "Sale_Type": "Q"
+  },
+  {
+   "Document": "2020/2869",
+   "FID": 14,
+   "Parcel": "066080015",
+   "Sale_Date": 1603944000000,
+   "Sale_Price": 64000,
+   "Sale_Type": "Q"
+  },
+  {
+   "Document": "2004/1182",
+   "FID": 15,
+   "Parcel": "066080014",
+   "Sale_Date": 1079931600000,
+   "Sale_Price": 135500,
+   "Sale_Type": "Q"
+  },
+  {
+   "Document": "565/402",
+   "FID": 16,
+   "Parcel": "066080012",
+   "Sale_Date": 853131600000,
+   "Sale_Price": 65000,
+   "Sale_Type": "X"
+  },
+  {
+   "Document": "572/350",
+   "FID": 17,
+   "Parcel": "067230011",
+   "Sale_Date": 864100800000,
+   "Sale_Price": 79000,
+   "Sale_Type": "X"
+  },
+  {
+   "Document": "2014/0926",
+   "FID": 18,
+   "Parcel": "067300004",
+   "Sale_Date": 1398830400000,
+   "Sale_Price": 43900,
+   "Sale_Type": "X"
+  },
+  {
+   "Document": "2003/2707",
+   "FID": 19,
+   "Parcel": "067240008",
+   "Sale_Date": 1056340800000,
+   "Sale_Price": 182500,
+   "Sale_Type": "Q"
+  },
+  {
+   "Document": "631/482",
+   "FID": 20,
+   "Parcel": "067280010",
+   "Sale_Date": 949986000000,
+   "Sale_Price": 54000,
+   "Sale_Type": "Q"
+  },
+  {
+   "Document": "2009/3659",
+   "FID": 21,
+   "Parcel": "067230002",
+   "Sale_Date": 1261544400000,
+   "Sale_Price": 214400,
+   "Sale_Type": "X"
+  },
+  {
+   "Document": "2009/2042",
+   "FID": 22,
+   "Parcel": "068120006",
+   "Sale_Date": 1248062400000,
+   "Sale_Price": 225000,
+   "Sale_Type": "Q"
+  },
+  {
+   "Document": "2008/4504",
+   "FID": 23,
+   "Parcel": "065120013",
+   "Sale_Date": 1226984400000,
+   "Sale_Price": 376000,
+   "Sale_Type": "Q"
+  },
+  {
+   "Document": "2023/4163",
+   "FID": 24,
+   "Parcel": "067160032",
+   "Sale_Date": 1701666000000,
+   "Sale_Price": 221500,
+   "Sale_Type": "Q"
+  },
+  {
+   "Document": "636/514",
+   "FID": 25,
+   "Parcel": "067230010",
+   "Sale_Date": 957153600000,
+   "Sale_Price": 135000,
+   "Sale_Type": "X"
+  },
+  {
+   "Document": "2026/1550",
+   "FID": 26,
+   "Parcel": "067280009",
+   "Sale_Date": 1776398400000,
+   "Sale_Price": 195000,
+   "Sale_Type": " "
+  }
+ ],
+ "where": "(Parcel IS NOT NULL AND Parcel <> '' AND Sale_Date >= DATE '1901-01-01' AND Sale_Date <= CURRENT_TIMESTAMP)"
+}

@@ -1,0 +1,37 @@
+source_id: il.ogle.parcels
+state: IL
+# Ogle County (IL) parcels: the whole parcel list of the county's DEVNET wEdge property tax
+# inquiry, as its search exports it: parcel number, owner, site address, roll year
+# (31,812 current parcels on 2026-12-23, 23,538 with a house number).
+# Owner and site address only. Mailing address, values, tax due, tax sales and sales history are
+# on the property pages, which robots.txt disallows (/parcel/*, /taxbill): not read.
+layer_url: https://ogleil.devnetwedge.com
+order_by: _row
+min_interval_s: 2.0
+county: {constant: "141"}      # FIPS 17141
+csv:
+  wedge_search:
+    prefixes: ["0", "1", "2"]
+    sample: ["01-02"]
+    cities: [ROCHELLE, OREGON, BYRON, POLO, DIXON, MT MORRIS, MOUNT MORRIS, STILLMAN VALLEY,
+             GERMAN VALLEY, DAVIS JUNCTION, FORRESTON, LEAF RIVER, MONROE CENTER, CHANA, CRESTON,
+             LINDENWOOD, BAILEYVILLE, KINGS, ASHTON, HOLCOMB, ROCKFORD, ESMOND, WOOSUNG,
+             GRAND DETOUR, SHANNON, ADELINE, DAYSVILLE, HILLCREST, MILLEDGEVILLE, WINNEBAGO,
+             BROOKVILLE, EGAN, KIRKLAND, HALDANE, FREEPORT]
+  # As il.ptax.transfers writes them: 10,273 of 11,043 Ogle deeds there (2017 on) are on
+  # one of these parcels.
+  remove: {Parcel: "-"}
+fields:
+  parcel_id: Parcel
+  owner1: Owner
+  situs_line1: Site Address
+  situs_city: Site City
+  situs_state: {const: IL}
+  tax_year: Year
+value_basis: "No values: the parcel list has none, and the property pages that do are closed to robots. Year is the tax year of the roll (2025 = payable 2026); Illinois assesses as of January 1."
+terms:
+  url: https://ogleil.devnetwedge.com/
+  summary: "Ogle County IL Property Tax Inquiry, hosted by DEVNET, Inc.; free, no login or CAPTCHA. No disclaimer or terms of use on the search pages. robots.txt disallows /parcel/*, /taxbill, /mobile_home/*, /view/*, /personalproperty/* and image folders; the search and its export are not listed."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

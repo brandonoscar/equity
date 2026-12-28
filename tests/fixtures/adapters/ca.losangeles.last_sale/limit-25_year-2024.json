@@ -1,0 +1,131 @@
+{
+ "layer": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Assessor%20Parcel%20Data%20Roll%202026/FeatureServer/0",
+ "rows": [
+  {
+   "AIN": "2004001003",
+   "OBJECTID": 1,
+   "RecordingDate": 1243580400000
+  },
+  {
+   "AIN": "2004001004",
+   "OBJECTID": 2,
+   "RecordingDate": 1638345600000
+  },
+  {
+   "AIN": "2004001005",
+   "OBJECTID": 3,
+   "RecordingDate": 1503039600000
+  },
+  {
+   "AIN": "2004001008",
+   "OBJECTID": 4,
+   "RecordingDate": 299746800000
+  },
+  {
+   "AIN": "2004001009",
+   "OBJECTID": 5,
+   "RecordingDate": 1693292400000
+  },
+  {
+   "AIN": "2004001010",
+   "OBJECTID": 6,
+   "RecordingDate": 290764800000
+  },
+  {
+   "AIN": "2004001011",
+   "OBJECTID": 7,
+   "RecordingDate": 1682578800000
+  },
+  {
+   "AIN": "2004001012",
+   "OBJECTID": 8,
+   "RecordingDate": 1247727600000
+  },
+  {
+   "AIN": "2004001013",
+   "OBJECTID": 9,
+   "RecordingDate": 1380265200000
+  },
+  {
+   "AIN": "2004001014",
+   "OBJECTID": 10,
+   "RecordingDate": 1327046400000
+  },
+  {
+   "AIN": "2004001015",
+   "OBJECTID": 11,
+   "RecordingDate": 1630047600000
+  },
+  {
+   "AIN": "2004001016",
+   "OBJECTID": 12,
+   "RecordingDate": 918806400000
+  },
+  {
+   "AIN": "2004001017",
+   "OBJECTID": 13,
+   "RecordingDate": 962175600000
+  },
+  {
+   "AIN": "2004020028",
+   "OBJECTID": 14,
+   "RecordingDate": 881913600000
+  },
+  {
+   "AIN": "2005009027",
+   "OBJECTID": 15,
+   "RecordingDate": 1560409200000
+  },
+  {
+   "AIN": "2004001018",
+   "OBJECTID": 16,
+   "RecordingDate": 1645776000000
+  },
+  {
+   "AIN": "2004001019",
+   "OBJECTID": 17,
+   "RecordingDate": 1524121200000
+  },
+  {
+   "AIN": "2004001022",
+   "OBJECTID": 18,
+   "RecordingDate": 711961200000
+  },
+  {
+   "AIN": "2004001025",
+   "OBJECTID": 19,
+   "RecordingDate": 475747200000
+  },
+  {
+   "AIN": "2004001026",
+   "OBJECTID": 20,
+   "RecordingDate": 1237791600000
+  },
+  {
+   "AIN": "2004001027",
+   "OBJECTID": 21,
+   "RecordingDate": 1627887600000
+  },
+  {
+   "AIN": "2004001028",
+   "OBJECTID": 22,
+   "RecordingDate": 1758697200000
+  },
+  {
+   "AIN": "2004001029",
+   "OBJECTID": 23,
+   "RecordingDate": 1657609200000
+  },
+  {
+   "AIN": "2004001030",
+   "OBJECTID": 24,
+   "RecordingDate": 1101888000000
+  },
+  {
+   "AIN": "2004001031",
+   "OBJECTID": 25,
+   "RecordingDate": 1722841200000
+  }
+ ],
+ "where": "((RollYear = '2026') AND RecordingDate > DATE '1900-01-02' AND RecordingDate <= CURRENT_TIMESTAMP)"
+}

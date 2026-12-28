@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "000000000504",
+   "as_of": "2026-12-23",
+   "geocodes": "",
+   "interest": "34.18",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "oldest_due_date": "2019-11-10",
+   "owner": "",
+   "past_due": "64.00",
+   "penalty": "0.00",
+   "site_address": "8789 TEST ST",
+   "site_city": "MOORCROFT",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "29.82",
+   "tax_years": "2019 2020",
+   "type": "MH"
+  },
+  {
+   "account": "000000000700",
+   "as_of": "2026-12-23",
+   "geocodes": "",
+   "interest": "123.94",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "oldest_due_date": "2016-11-10",
+   "owner": "",
+   "past_due": "206.08",
+   "penalty": "0.00",
+   "site_address": "4862 TEST ST",
+   "site_city": "SUNDANCE",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "82.14",
+   "tax_years": "2016 2017 2018 2019",
+   "type": "MH"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "0",
+  "slices": "1"
+ },
+ "url": "https://itax.tylertech.com/CrookWY"
+}

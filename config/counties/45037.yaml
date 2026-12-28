@@ -1,0 +1,30 @@
+source_id: sc.edgefield.parcels
+state: SC
+# Edgefield County (SC) parcels joined to the assessor's records, published by the state's
+# Revenue and Fiscal Affairs Office for its county boundary program: owner, mailing address, last
+# deed (no values) (19,438 rows on 2026-12-23, data last edited 2025-11).
+layer_url: https://services9.arcgis.com/RvqSyw3diI7dTKo5/arcgis/rest/services/Edgefield_McCormick_Greenwood_Web_Map_WFL1/FeatureServer/9
+filter: "PIN IS NOT NULL AND PIN <> '' AND Name > ' '"
+order_by: OBJECTID_1
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "037"}
+fields:
+  parcel_id: PIN          # '018-00-00-024-000'
+  owner1: Name
+  owner2: Name_2
+  mail_line1: Address_1   # sometimes 'NAME, STREET'
+  mail_city_state_zip: {join: [Address_2, Zip_Code]}   # 'Modoc SC' + '298380011'
+  situs_line1: [Street_Num, Street_Nam]
+  situs_state: {const: SC}
+  year_built: Year_Built
+  deed_book: Deed_Book
+  deed_page: Deed_Page
+value_basis: "The Tot_* columns mix acres, market, capped and assessed totals under cut-off names, so no values are mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=12bf9e8964314a4490f8b8b156d6ebba
+  summary: "South Carolina Revenue and Fiscal Affairs Office ArcGIS Online organization (urlKey RFA), item 'Edgefield McCormick Greenwood Web Map_WFL1' (its Edgefield Parcels layer is the whole county), public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

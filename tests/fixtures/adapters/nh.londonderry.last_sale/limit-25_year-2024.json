@@ -1,0 +1,156 @@
+{
+ "layer": "https://services2.arcgis.com/r6DCOO5nDt5tIToY/arcgis/rest/services/OpenGov_MAT/FeatureServer/0",
+ "rows": [
+  {
+   "BookPage": "6030/887",
+   "GIS_ID": "001 002 1",
+   "OID": 1,
+   "SaleDate": 1567036800000
+  },
+  {
+   "BookPage": "6296/2064",
+   "GIS_ID": "001 002 2",
+   "OID": 2,
+   "SaleDate": 1624924800000
+  },
+  {
+   "BookPage": "4828/1456",
+   "GIS_ID": "001 002 0",
+   "OID": 3,
+   "SaleDate": 1185840000000
+  },
+  {
+   "BookPage": "4198/0419",
+   "GIS_ID": "001 003 2",
+   "OID": 4,
+   "SaleDate": 1069718400000
+  },
+  {
+   "BookPage": "5571/1932",
+   "GIS_ID": "001 003 0",
+   "OID": 5,
+   "SaleDate": 1414713600000
+  },
+  {
+   "BookPage": "4330/0107",
+   "GIS_ID": "001 004 2",
+   "OID": 6,
+   "SaleDate": 1089936000000
+  },
+  {
+   "BookPage": "6534/2963",
+   "GIS_ID": "001 004 0",
+   "OID": 7,
+   "SaleDate": 1709510400000
+  },
+  {
+   "BookPage": "6021/2006",
+   "GIS_ID": "001 003 1",
+   "OID": 8,
+   "SaleDate": 1564444800000
+  },
+  {
+   "BookPage": "6637/1462",
+   "GIS_ID": "001 004 3",
+   "OID": 9,
+   "SaleDate": 1753660800000
+  },
+  {
+   "BookPage": "6521/2238",
+   "GIS_ID": "001 005 7",
+   "OID": 10,
+   "SaleDate": 1701907200000
+  },
+  {
+   "BookPage": "2961/2272",
+   "GIS_ID": "001 004 4",
+   "OID": 11,
+   "SaleDate": 724636800000
+  },
+  {
+   "BookPage": "6694/1343",
+   "GIS_ID": "001 004 11",
+   "OID": 12,
+   "SaleDate": 1774915200000
+  },
+  {
+   "BookPage": "6378/561",
+   "GIS_ID": "001 005 6",
+   "OID": 13,
+   "SaleDate": 1643241600000
+  },
+  {
+   "BookPage": "4777/2905",
+   "GIS_ID": "001 004 1",
+   "OID": 14,
+   "SaleDate": 1174348800000
+  },
+  {
+   "BookPage": "6021/1986",
+   "GIS_ID": "001 005 5",
+   "OID": 15,
+   "SaleDate": 1564444800000
+  },
+  {
+   "BookPage": "5787/2957",
+   "GIS_ID": "001 004 5",
+   "OID": 16,
+   "SaleDate": 1483401600000
+  },
+  {
+   "BookPage": "5882/0192",
+   "GIS_ID": "001 004 10",
+   "OID": 17,
+   "SaleDate": 1513900800000
+  },
+  {
+   "BookPage": "6735/232",
+   "GIS_ID": "001 005 4",
+   "OID": 18,
+   "SaleDate": 1788998400000
+  },
+  {
+   "BookPage": "6742/1809",
+   "GIS_ID": "001 004 9",
+   "OID": 19,
+   "SaleDate": 1791936000000
+  },
+  {
+   "BookPage": "4838/0787",
+   "GIS_ID": "001 004 6",
+   "OID": 20,
+   "SaleDate": 1188345600000
+  },
+  {
+   "BookPage": "6642/615",
+   "GIS_ID": "001 005 3",
+   "OID": 21,
+   "SaleDate": 1755216000000
+  },
+  {
+   "BookPage": "4394/0950",
+   "GIS_ID": "001 004 8",
+   "OID": 22,
+   "SaleDate": 1100476800000
+  },
+  {
+   "BookPage": "5150/0347",
+   "GIS_ID": "001 005 2",
+   "OID": 23,
+   "SaleDate": 1285977600000
+  },
+  {
+   "BookPage": "5798/1703",
+   "GIS_ID": "001 004 7",
+   "OID": 24,
+   "SaleDate": 1487203200000
+  },
+  {
+   "BookPage": "5931/715",
+   "GIS_ID": "001 005 1",
+   "OID": 25,
+   "SaleDate": 1532044800000
+  }
+ ],
+ "where": "(SaleDate > DATE '1901-01-01')"
+}

@@ -1,0 +1,41 @@
+{
+ "rows": [
+  {
+   "interest_due": "100.00",
+   "location": "TESTOWNER 00FCCA",
+   "owner": "TESTOWNER A003B5 LLC",
+   "parcel_number": "000000011",
+   "subsequent_owner": "",
+   "taking_date": "2026-11-05",
+   "tax_due": "1,000.00"
+  },
+  {
+   "interest_due": "200.00",
+   "location": "TESTOWNER BD17F2",
+   "owner": "TESTOWNER 688DF8 LLC",
+   "parcel_number": "000000022",
+   "subsequent_owner": "",
+   "taking_date": "2026-11-05",
+   "tax_due": "2,000.00"
+  },
+  {
+   "interest_due": "300.00",
+   "location": "TESTOWNER 9F9145",
+   "owner": "TESTOWNER 4C2BEA LLC",
+   "parcel_number": "000000033",
+   "subsequent_owner": "",
+   "taking_date": "2026-11-05",
+   "tax_due": "3,000.00"
+  },
+  {
+   "interest_due": "400.00",
+   "location": "TESTOWNER 23A939",
+   "owner": "TESTOWNER 87E855",
+   "parcel_number": "000000044",
+   "subsequent_owner": "",
+   "taking_date": "2026-11-05",
+   "tax_due": "4,000.00"
+  }
+ ],
+ "url": "https://www.springfield-ma.gov/finance/fileadmin/collector/JDR/TAX_TAKING_2023_FILES/2023_Commercial_Tax_Taking_10.2026.pdf"
+}

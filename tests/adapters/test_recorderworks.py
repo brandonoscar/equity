@@ -247,10 +247,11 @@ def test_county_mappings_and_exclusions() -> None:
 
 def test_config_is_checked() -> None:
     raw = yaml.safe_load((CONFIG_DIR / "recorders" / f"{SM}.yaml").read_text())
-    dup = {
-        **raw,
-        "codes": {**raw["codes"], "AW": {**raw["codes"]["AW"], "name": raw["codes"]["AJ"]["name"]}},
-    }
+    # Codes may share a type name only when they map alike (AJ and AW both map as abstracts).
+    same = {**raw["codes"]["AW"], "name": raw["codes"]["AJ"]["name"]}
+    shared = load_config({**raw, "codes": {**raw["codes"], "AW": same}})
+    assert shared.codes["AW"].name == shared.codes["AJ"].name
+    dup = {**raw, "codes": {**raw["codes"], "AW": {**same, "doc_type": "DEED"}}}
     with pytest.raises(ValueError, match="own type name"):
         load_config(dup)
     unsearched = {**raw, "search_groups": raw["search_groups"][1:]}

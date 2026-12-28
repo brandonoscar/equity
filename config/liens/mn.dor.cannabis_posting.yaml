@@ -1,0 +1,53 @@
+source_id: mn.dor.cannabis_posting
+state: MN
+county_fips: "27"   # statewide; the list gives a street and city, no county
+# Minnesota Department of Revenue, "Posting of Tax Delinquencies", cannabis sales: businesses 10
+# days or more late filing or paying their taxes, which suppliers may not sell to while they are
+# on the list (Minn. Stat. 270C.726): legal name, trade name, address, month posted and, for those
+# just taken off, the date. 83 rows on December 22, 2026, 15 of them taken off, one for every
+# month posted that the list prints (read 2026-12-24). No amount and no kind of tax is printed,
+# and nothing of a lien. Names stay "until they have taken care of their delinquencies", so one
+# taken off gets a release on that date. Each row is dated the first of the month it was posted.
+# The list is reissued each business day under a new name, so each poll is added to the ones
+# before. Debt kind: tax_delinquency.
+api: pdf
+min_interval_s: 2.0
+url: https://www.revenue.state.mn.us/sites/default/files/2026-12/cannabisposting12232026.pdf
+link_from: {page: "https://www.revenue.state.mn.us/cannabis-posting", pattern: 'cannabisposting[0-9]+[^/]*\.pdf$'}
+header: (every line)
+pdf_blocks:
+  start: '[A-Z][a-z]{2}-[0-9]{2}(?:[0-9]{1,2}/[0-9]{1,2}/[0-9]{4})?\s*$'   # the line with the month posted
+  drop: 'Minnesota Statutes|^\s*(?:Previously Posted|Recently Removed|of their delinq|care of their delinq|these taxpayers|have been removed|their taxes|are Monday|combination business|them beginning|Non-Delivery)|Month/Year|^\s*Posting\s*Date|^\s*[0-9]{1,2} [A-Z][a-z]+ 20[0-9]{2}|Posting of Tax|^\s*(?:Liquor, Wine|Cannabis Sales|Tax Delinquencies|This report)'
+  line_sep: ' // '
+  regions: {name: [30, 238], dba: [238, 387], street: [387, 531], city: [531, 634], month: [634, 702], removed: [702, 800]}
+  fields:
+    legal_name: {region: name, pattern: '^(.+)$'}
+    dba_name: {region: dba, pattern: '^(.+)$'}
+    street: {region: street, pattern: '^(.+)$'}
+    city: {region: city, pattern: '^(.+)$'}
+    posted: {region: month, pattern: '^([A-Z][a-z]{2}-[0-9]{2})'}
+    removed: {region: removed, pattern: '^([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'}
+  one_line: [legal_name, dba_name, street, city]
+  full_line: 1
+  doc_fields: {as_of: '([0-9]{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December) 20[0-9]{2})'}
+  require: [legal_name, posted]
+text_dates: [as_of]
+us_dates: [removed]
+regex_fields: {posted_on: {field: posted, pattern: '(.+)'}}
+month_dates: [posted_on]
+date_field: posted_on   # the first of the month posted, so a release never comes before it
+released_on: removed
+uid: [legal_name, dba_name, street, posted]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Minnesota cannabis tax delinquency posting
+append_polls: true
+parties:
+  - {role: debtor, name: legal_name, address: {line1: street, city: city, state_const: MN}}
+  - {role: creditor, const: Minnesota Department of Revenue, person_names: false}
+extra_pii: [dba_name, street]
+terms:
+  url: https://www.revenue.state.mn.us/cannabis-posting
+  summary: "MN Department of Revenue posts the list as a free PDF on revenue.state.mn.us, no login or CAPTCHA; no limit on reuse stated on the page. robots.txt (Drupal default, no crawler named) bars /profiles/, admin and search paths, not /sites/default/files/."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

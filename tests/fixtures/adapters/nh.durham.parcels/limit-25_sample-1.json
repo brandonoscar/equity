@@ -1,0 +1,508 @@
+{
+ "attributes": [
+  {
+   "LandUseCode": "1010",
+   "LandUseDescription": "Single Fam  MDL-01",
+   "Location": "TESTOWNER AF0EDE",
+   "MAIL_ADDR1": "TESTOWNER A71091",
+   "MAIL_ADDR2": null,
+   "MAIL_CITY": "DURHAM",
+   "MAIL_NAME1": "TESTOWNER AC7FB0",
+   "MAIL_NAME2": "TESTOWNER 931C95",
+   "MAIL_STATE": "NH",
+   "MAIL_ZIP": "03824",
+   "OBJECTID": 5199,
+   "REM_PID": 52
+  },
+  {
+   "LandUseCode": "1010",
+   "LandUseDescription": "Single Fam  MDL-01",
+   "Location": "TESTOWNER 8042F4",
+   "MAIL_ADDR1": "TESTOWNER 95CBA4",
+   "MAIL_ADDR2": null,
+   "MAIL_CITY": "DURHAM",
+   "MAIL_NAME1": "TESTOWNER CF7BA0",
+   "MAIL_NAME2": "TESTOWNER D769C6",
+   "MAIL_STATE": "NH",
+   "MAIL_ZIP": "03824",
+   "OBJECTID": 5200,
+   "REM_PID": 72
+  },
+  {
+   "LandUseCode": "1010",
+   "LandUseDescription": "Single Fam  MDL-01",
+   "Location": "TESTOWNER 5F09E2",
+   "MAIL_ADDR1": "TESTOWNER CA26EC",
+   "MAIL_ADDR2": null,
+   "MAIL_CITY": "DURHAM",
+   "MAIL_NAME1": "TESTOWNER 8BEA15",
+   "MAIL_NAME2": "TESTOWNER 92432A",
+   "MAIL_STATE": "NH",
+   "MAIL_ZIP": "03824",
+   "OBJECTID": 5201,
+   "REM_PID": 71
+  },
+  {
+   "LandUseCode": "1010",
+   "LandUseDescription": "Single Fam  MDL-01",
+   "Location": "TESTOWNER 69371A",
+   "MAIL_ADDR1": "TESTOWNER 0F274F",
+   "MAIL_ADDR2": null,
+   "MAIL_CITY": "DOVER",
+   "MAIL_NAME1": "TESTOWNER B50C8B",
+   "MAIL_NAME2": null,
+   "MAIL_STATE": "NH",
+   "MAIL_ZIP": "03820",
+   "OBJECTID": 5202,
+   "REM_PID": 70
+  },
+  {
+   "LandUseCode": "1010",
+   "LandUseDescription": "Single Fam  MDL-01",
+   "Location": "TESTOWNER E9B82E",
+   "MAIL_ADDR1": "TESTOWNER 075C4D",
+   "MAIL_ADDR2": null,
+   "MAIL_CITY": "DURHAM",
+   "MAIL_NAME1": "TESTOWNER 9296C0",
+   "MAIL_NAME2": null,
+   "MAIL_STATE": "NH",
+   "MAIL_ZIP": "03824",
+   "OBJECTID": 5203,
+   "REM_PID": 67
+  },
+  {
+   "LandUseCode": "1010",
+   "LandUseDescription": "Single Fam  MDL-01",
+   "Location": "TESTOWNER FAC038",
+   "MAIL_ADDR1": "TESTOWNER 9266A6",
+   "MAIL_ADDR2": null,
+   "MAIL_CITY": "DURHAM",
+   "MAIL_NAME1": "TESTOWNER 0424E4",
+   "MAIL_NAME2": null,
+   "MAIL_STATE": "NH",
+   "MAIL_ZIP": "03824",
+   "OBJECTID": 5204,
+   "REM_PID": 69
+  },
+  {
+   "LandUseCode": "1300",
+   "LandUseDescription": "RES ACLNDV  MDL-00",
+   "Location": "TESTOWNER 49E8CB",
+   "MAIL_ADDR1": "TESTOWNER FBE82D",
+   "MAIL_ADDR2": null,
+   "MAIL_CITY": "DURHAM",
+   "MAIL_NAME1": "TESTOWNER 83A5DD",
+   "MAIL_NAME2": "TESTOWNER E42E19",
+   "MAIL_STATE": "NH",
+   "MAIL_ZIP": "03824",
+   "OBJECTID": 5205,
+   "REM_PID": 75
+  },
+  {
+   "LandUseCode": "1010",
+   "LandUseDescription": "Single Fam  MDL-01",
+   "Location": "TESTOWNER F380D9",
+   "MAIL_ADDR1": "TESTOWNER FBE82D",
+   "MAIL_ADDR2": null,
+   "MAIL_CITY": "DURHAM",
+   "MAIL_NAME1": "TESTOWNER 83A5DD",
+   "MAIL_NAME2": "TESTOWNER E42E19",
+   "MAIL_STATE": "NH",
+   "MAIL_ZIP": "03824",
+   "OBJECTID": 5206,
+   "REM_PID": 76
+  },
+  {
+   "LandUseCode": "1010",
+   "LandUseDescription": "Single Fam  MDL-01",
+   "Location": "TESTOWNER 7E211A",
+   "MAIL_ADDR1": "TESTOWNER 194BCA",
+   "MAIL_ADDR2": null,
+   "MAIL_CITY": "DURHAM",
+   "MAIL_NAME1": "TESTOWNER 4AAC6E",
+   "MAIL_NAME2": null,
+   "MAIL_STATE": "NH",
+   "MAIL_ZIP": "03824",
+   "OBJECTID": 5207,
+   "REM_PID": 1010
+  },
+  {
+   "LandUseCode": "1011",
+   "LandUseDescription": "SFR AC APT",
+   "Location": "TESTOWNER 7B9667",
+   "MAIL_ADDR1": "TESTOWNER E60485",
+   "MAIL_ADDR2": null,
+   "MAIL_CITY": "DURHAM",
+   "MAIL_NAME1": "TESTOWNER 12FF9F",
+   "MAIL_NAME2": null,
+   "MAIL_STATE": "NH",
+   "MAIL_ZIP": "03824",
+   "OBJECTID": 5208,
+   "REM_PID": 55
+  },
+  {
+   "LandUseCode": "1011",
+   "LandUseDescription": "SFR AC APT",
+   "Location": "TESTOWNER 5F2424",
+   "MAIL_ADDR1": "TESTOWNER 0E4AA5",
+   "MAIL_ADDR2": null,
+   "MAIL_CITY": "DURHAM",
+   "MAIL_NAME1": "TESTOWNER 550B83",
+   "MAIL_NAME2": null,
+   "MAIL_STATE": "NH",
+   "MAIL_ZIP": "03824",
+   "OBJECTID": 5209,
+   "REM_PID": 1012
+  },
+  {
+   "LandUseCode": "9020",
+   "LandUseDescription": "STATE MDL-00",
+   "Location": "TESTOWNER 36ECDD",
+   "MAIL_ADDR1": "TESTOWNER 717733",
+   "MAIL_ADDR2": null,
+   "MAIL_CITY": "DURHAM",
+   "MAIL_NAME1": "TESTOWNER 3D9C06",
+   "MAIL_NAME2": null,
+   "MAIL_STATE": "NH",
+   "MAIL_ZIP": "03824",
+   "OBJECTID": 5210,
+   "REM_PID": 2024
+  },
+  {
+   "LandUseCode": "1320",
+   "LandUseDescription": "RES ACLNUD",
+   "Location": "TESTOWNER 920D92",
+   "MAIL_ADDR1": "TESTOWNER 43D39E",
+   "MAIL_ADDR2": null,
+   "MAIL_CITY": "MADBURY",
+   "MAIL_NAME1": "TESTOWNER D582BE",
+   "MAIL_NAME2": null,
+   "MAIL_STATE": "NH",
+   "MAIL_ZIP": "03823",
+   "OBJECTID": 5211,
+   "REM_PID": 103561
+  },
+  {
+   "LandUseCode": "1320",
+   "LandUseDescription": "RES ACLNUD",
+   "Location": "TESTOWNER 98EB5B",
+   "MAIL_ADDR1": "TESTOWNER E6303F",
+   "MAIL_ADDR2": null,
+   "MAIL_CITY": "MADBURY",
+   "MAIL_NAME1": "TESTOWNER 050274",
+   "MAIL_NAME2": "TESTOWNER 3740C7",
+   "MAIL_STATE": "NH",
+   "MAIL_ZIP": "03823",
+   "OBJECTID": 5212,
+   "REM_PID": 102442
+  },
+  {
+   "LandUseCode": "1320",
+   "LandUseDescription": "RES ACLNUD",
+   "Location": "TESTOWNER 8B027F",
+   "MAIL_ADDR1": "TESTOWNER 115243",
+   "MAIL_ADDR2": null,
+   "MAIL_CITY": "MADBURY",
+   "MAIL_NAME1": "TESTOWNER 3DC9E7",
+   "MAIL_NAME2": "TESTOWNER 9978EC",
+   "MAIL_STATE": "NH",
+   "MAIL_ZIP": "03823",
+   "OBJECTID": 5213,
+   "REM_PID": 101243
+  },
+  {
+   "LandUseCode": "1320",
+   "LandUseDescription": "RES ACLNDV  MDL-00",
+   "Location": "TESTOWNER 634D55",
+   "MAIL_ADDR1": "TESTOWNER 45181C",
+   "MAIL_ADDR2": null,
+   "MAIL_CITY": "MADBURY",
+   "MAIL_NAME1": "TESTOWNER 5F4BE9",
+   "MAIL_NAME2": "TESTOWNER 9EE493",
+   "MAIL_STATE": "NH",
+   "MAIL_ZIP": "03823",
+   "OBJECTID": 5214,
+   "REM_PID": 1021
+  },
+  {
+   "LandUseCode": "1010",
+   "LandUseDescription": "Single Fam  MDL-01",
+   "Location": "TESTOWNER CCA3F6",
+   "MAIL_ADDR1": "TESTOWNER 3195F9",
+   "MAIL_ADDR2": null,
+   "MAIL_CITY": "DURHAM",
+   "MAIL_NAME1": "TESTOWNER E4A04D",
+   "MAIL_NAME2": "TESTOWNER C407C9",
+   "MAIL_STATE": "NH",
+   "MAIL_ZIP": "03824",
+   "OBJECTID": 5215,
+   "REM_PID": 82
+  },
+  {
+   "LandUseCode": "1010",
+   "LandUseDescription": "Single Fam  MDL-01",
+   "Location": "TESTOWNER 477597",
+   "MAIL_ADDR1": "TESTOWNER D8FD8F",
+   "MAIL_ADDR2": null,
+   "MAIL_CITY": "DURHAM",
+   "MAIL_NAME1": "TESTOWNER E5F58D",
+   "MAIL_NAME2": "TESTOWNER 18A219",
+   "MAIL_STATE": "NH",
+   "MAIL_ZIP": "03824",
+   "OBJECTID": 5216,
+   "REM_PID": 81
+  },
+  {
+   "LandUseCode": "1011",
+   "LandUseDescription": "SFR AC APT",
+   "Location": "TESTOWNER E17D43",
+   "MAIL_ADDR1": "TESTOWNER 1D1ED1",
+   "MAIL_ADDR2": null,
+   "MAIL_CITY": "DURHAM",
+   "MAIL_NAME1": "TESTOWNER 2DD63B",
+   "MAIL_NAME2": null,
+   "MAIL_STATE": "NH",
+   "MAIL_ZIP": "03824",
+   "OBJECTID": 5217,
+   "REM_PID": 83
+  },
+  {
+   "LandUseCode": "1010",
+   "LandUseDescription": "Single Fam  MDL-01",
+   "Location": "TESTOWNER C79170",
+   "MAIL_ADDR1": "TESTOWNER C5A485",
+   "MAIL_ADDR2": null,
+   "MAIL_CITY": "DURHAM",
+   "MAIL_NAME1": "TESTOWNER 999F0B",
+   "MAIL_NAME2": "TESTOWNER 193A76",
+   "MAIL_STATE": "NH",
+   "MAIL_ZIP": "03824",
+   "OBJECTID": 5218,
+   "REM_PID": 78
+  },
+  {
+   "LandUseCode": "1010",
+   "LandUseDescription": "Single Fam  MDL-01",
+   "Location": "TESTOWNER 88CBA5",
+   "MAIL_ADDR1": "TESTOWNER 200AF7",
+   "MAIL_ADDR2": null,
+   "MAIL_CITY": "DURHAM",
+   "MAIL_NAME1": "TESTOWNER 66974C",
+   "MAIL_NAME2": "TESTOWNER BF2F7E",
+   "MAIL_STATE": "NH",
+   "MAIL_ZIP": "03824",
+   "OBJECTID": 5219,
+   "REM_PID": 56
+  },
+  {
+   "LandUseCode": "1010",
+   "LandUseDescription": "Single Fam  MDL-01",
+   "Location": "TESTOWNER 9FB89A",
+   "MAIL_ADDR1": "TESTOWNER C99091",
+   "MAIL_ADDR2": null,
+   "MAIL_CITY": "DURHAM",
+   "MAIL_NAME1": "TESTOWNER EB7EA9",
+   "MAIL_NAME2": null,
+   "MAIL_STATE": "NH",
+   "MAIL_ZIP": "03824",
+   "OBJECTID": 5220,
+   "REM_PID": 79
+  },
+  {
+   "LandUseCode": "1010",
+   "LandUseDescription": "Single Fam  MDL-01",
+   "Location": "TESTOWNER 838D43",
+   "MAIL_ADDR1": "TESTOWNER 056D2F",
+   "MAIL_ADDR2": null,
+   "MAIL_CITY": "DURHAM",
+   "MAIL_NAME1": "TESTOWNER 016B9F",
+   "MAIL_NAME2": null,
+   "MAIL_STATE": "NH",
+   "MAIL_ZIP": "03824",
+   "OBJECTID": 5221,
+   "REM_PID": 80
+  },
+  {
+   "LandUseCode": "1300",
+   "LandUseDescription": "RES ACLNDV  MDL-00",
+   "Location": "TESTOWNER C28C5F",
+   "MAIL_ADDR1": "TESTOWNER 870868",
+   "MAIL_ADDR2": null,
+   "MAIL_CITY": "GREENLAND",
+   "MAIL_NAME1": "TESTOWNER 58F335 LLC",
+   "MAIL_NAME2": null,
+   "MAIL_STATE": "NH",
+   "MAIL_ZIP": "03840",
+   "OBJECTID": 5222,
+   "REM_PID": 2329
+  },
+  {
+   "LandUseCode": "3600",
+   "LandUseDescription": "APT OVER 8  MDL-94",
+   "Location": "TESTOWNER E8D970",
+   "MAIL_ADDR1": "TESTOWNER 870868",
+   "MAIL_ADDR2": null,
+   "MAIL_CITY": "GREENLAND",
+   "MAIL_NAME1": "TESTOWNER 58F335 LLC",
+   "MAIL_NAME2": null,
+   "MAIL_STATE": "NH",
+   "MAIL_ZIP": "03840",
+   "OBJECTID": 5223,
+   "REM_PID": 77
+  }
+ ],
+ "layer": "https://services3.arcgis.com/UqDvtuTcaWV6ztHb/arcgis/rest/services/Parcels_Current/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -70.930712,
+    43.1514121
+   ]
+  },
+  {
+   "centroid": [
+    -70.9323136,
+    43.1529494
+   ]
+  },
+  {
+   "centroid": [
+    -70.9317773,
+    43.1525519
+   ]
+  },
+  {
+   "centroid": [
+    -70.9317981,
+    43.1521621
+   ]
+  },
+  {
+   "centroid": [
+    -70.9312141,
+    43.1522351
+   ]
+  },
+  {
+   "centroid": [
+    -70.9313541,
+    43.1525626
+   ]
+  },
+  {
+   "centroid": [
+    -70.9318134,
+    43.153967
+   ]
+  },
+  {
+   "centroid": [
+    -70.931699,
+    43.1543925
+   ]
+  },
+  {
+   "centroid": [
+    -70.9333852,
+    43.1550806
+   ]
+  },
+  {
+   "centroid": [
+    -70.9308491,
+    43.1518096
+   ]
+  },
+  {
+   "centroid": [
+    -70.9343777,
+    43.1561511
+   ]
+  },
+  {
+   "centroid": [
+    -70.9305789,
+    43.155141
+   ]
+  },
+  {
+   "centroid": [
+    -70.9286984,
+    43.1548376
+   ]
+  },
+  {
+   "centroid": [
+    -70.9281981,
+    43.1546775
+   ]
+  },
+  {
+   "centroid": [
+    -70.9277782,
+    43.1545593
+   ]
+  },
+  {
+   "centroid": [
+    -70.9262848,
+    43.1535862
+   ]
+  },
+  {
+   "centroid": [
+    -70.9282612,
+    43.1532495
+   ]
+  },
+  {
+   "centroid": [
+    -70.9289854,
+    43.1532183
+   ]
+  },
+  {
+   "centroid": [
+    -70.9301268,
+    43.1534381
+   ]
+  },
+  {
+   "centroid": [
+    -70.9297851,
+    43.153783
+   ]
+  },
+  {
+   "centroid": [
+    -70.9315254,
+    43.1516769
+   ]
+  },
+  {
+   "centroid": [
+    -70.9295149,
+    43.1541922
+   ]
+  },
+  {
+   "centroid": [
+    -70.9289619,
+    43.1543675
+   ]
+  },
+  {
+   "centroid": [
+    -70.9303952,
+    43.1545419
+   ]
+  },
+  {
+   "centroid": [
+    -70.9304428,
+    43.1540316
+   ]
+  }
+ ],
+ "where": "(REM_PID IS NOT NULL AND MAIL_NAME1 > ' ') AND (1=1)"
+}

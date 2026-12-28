@@ -1,0 +1,59 @@
+{
+ "rows": [
+  {
+   "amount_due": "27,316.95",
+   "business_name": "TESTOWNER CDFBD8 CO",
+   "delinquent_for": "7 MOS",
+   "estimated": "",
+   "owner_name": "TESTOWNER B36DDC LLC",
+   "section": "BUSINESSES NOT IN COMPLIANCE",
+   "updated": "2026-06-22"
+  },
+  {
+   "amount_due": "25,957.80",
+   "business_name": "TESTOWNER 4EB559",
+   "delinquent_for": "10+ QTRS",
+   "estimated": "*",
+   "owner_name": "TESTOWNER 63465B",
+   "section": "BUSINESSES NOT IN COMPLIANCE",
+   "updated": "2026-06-22"
+  },
+  {
+   "amount_due": "22,591.29",
+   "business_name": "TESTOWNER 931F73",
+   "delinquent_for": "1 QTRS",
+   "estimated": "*",
+   "owner_name": "",
+   "section": "BUSINESSES NOT IN COMPLIANCE",
+   "updated": "2026-06-22"
+  },
+  {
+   "amount_due": "18,000.00",
+   "business_name": "TESTOWNER CC7142",
+   "delinquent_for": "10+ QTRS",
+   "estimated": "*",
+   "owner_name": "TESTOWNER 73D47B",
+   "section": "BUSINESSES NOT IN COMPLIANCE",
+   "updated": "2026-06-22"
+  },
+  {
+   "amount_due": "9,000.00",
+   "business_name": "TESTOWNER 715027",
+   "delinquent_for": "5 QTRS",
+   "estimated": "*",
+   "owner_name": "TESTOWNER 6812E4 LLC",
+   "section": "BUSINESSES NOT IN COMPLIANCE",
+   "updated": "2026-06-22"
+  },
+  {
+   "amount_due": "8,504.88",
+   "business_name": "TESTOWNER 1E6C08 INC",
+   "delinquent_for": "3 QTRS",
+   "estimated": "*",
+   "owner_name": "",
+   "section": "BUSINESSES NOT IN COMPLIANCE",
+   "updated": "2026-06-22"
+  }
+ ],
+ "url": "https://www.kgbak.us/DocumentCenter/View/16489/Delinquent-Publication-Both-Listing-March-26-Number"
+}

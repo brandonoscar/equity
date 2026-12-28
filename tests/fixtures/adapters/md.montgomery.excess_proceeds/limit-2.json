@@ -1,0 +1,19 @@
+{
+ "rows": [
+  {
+   "account_id_mdp_field_acctid": "160200029350",
+   "account_no": "00029350",
+   "property_address": "1472 TEST ST",
+   "surplus": "292.05",
+   "tax_sale_date": "2003-06-15"
+  },
+  {
+   "account_id_mdp_field_acctid": "160300035588",
+   "account_no": "00035588",
+   "property_address": "4865 TEST ST",
+   "surplus": "18,637.33",
+   "tax_sale_date": "2012-06-11"
+  }
+ ],
+ "url": "https://assets.montgomerycountymd.gov/files/2026-11/AVAILABLE%20SURPLUS%20LIST.pdf"
+}

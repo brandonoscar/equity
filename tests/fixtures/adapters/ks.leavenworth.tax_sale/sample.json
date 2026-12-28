@@ -1,0 +1,104 @@
+{
+ "rows": [
+  {
+   "auction": "2026-06-15",
+   "cause": "01",
+   "judgment": "19,264.67",
+   "owner": "TESTOWNER 3BC6FD",
+   "parcel_number": "077-35-0-10-15-006.00-0",
+   "situs": "TESTOWNER 64FC7D",
+   "tax_id": "1-03727"
+  },
+  {
+   "auction": "2026-06-15",
+   "cause": "02",
+   "judgment": "33,510.33",
+   "owner": "TESTOWNER 3BC6FD",
+   "parcel_number": "077-26-0-14-07-004.00-0",
+   "situs": "TESTOWNER 960C48",
+   "tax_id": "1-02298"
+  },
+  {
+   "auction": "2026-06-15",
+   "cause": "03",
+   "judgment": "41,078.08",
+   "owner": "TESTOWNER AC2C83",
+   "parcel_number": "077-35-0-20-10-005.00-0",
+   "situs": "TESTOWNER EF221E",
+   "tax_id": "1-04067"
+  },
+  {
+   "auction": "2026-06-15",
+   "cause": "04",
+   "judgment": "8,351.42",
+   "owner": "TESTOWNER 2BC6AE",
+   "parcel_number": "077-26-0-30-11-005.00-0",
+   "situs": "TESTOWNER C7871D",
+   "tax_id": "1-02720"
+  },
+  {
+   "auction": "2026-06-15",
+   "cause": "05",
+   "judgment": "2,241.58",
+   "owner": "TESTOWNER AF8E44",
+   "parcel_number": "077-36-0-30-36-004.00-0",
+   "situs": "TESTOWNER 9640E6",
+   "tax_id": "1-06090"
+  },
+  {
+   "auction": "2026-06-15",
+   "cause": "06",
+   "judgment": "33,611.40",
+   "owner": "TESTOWNER 5B6497",
+   "parcel_number": "078-27-0-30-03-042.00-0",
+   "situs": "TESTOWNER 07A6B8",
+   "tax_id": "1-06572"
+  },
+  {
+   "auction": "2026-06-15",
+   "cause": "07",
+   "judgment": "5,699.21",
+   "owner": "TESTOWNER B2F61B",
+   "parcel_number": "077-26-0-43-03-010.00-0",
+   "situs": "TESTOWNER 89CCC4",
+   "tax_id": "1-03399"
+  },
+  {
+   "auction": "2026-06-15",
+   "cause": "15",
+   "judgment": "115.18",
+   "owner": "TESTOWNER C68C12 LLC",
+   "parcel_number": "106-24-0-10-07-078.67-0",
+   "situs": "TESTOWNER 56F764",
+   "tax_id": "1-34822"
+  },
+  {
+   "auction": "2026-06-15",
+   "cause": "16",
+   "judgment": "184.81",
+   "owner": "TESTOWNER D5435B INC",
+   "parcel_number": "077-26-0-43-14-001.00-0",
+   "situs": "TESTOWNER 0A5107",
+   "tax_id": "1-03504"
+  },
+  {
+   "auction": "2026-06-15",
+   "cause": "17",
+   "judgment": "28,722.03",
+   "owner": "TESTOWNER 484B50",
+   "parcel_number": "193-05-0-40-01-001.00-0",
+   "situs": "TESTOWNER 201C7F",
+   "tax_id": "1-18769"
+  },
+  {
+   "auction": "2026-06-15",
+   "cause": "18",
+   "judgment": "213.37",
+   "owner": "TESTOWNER CF31CF",
+   "parcel_number": "192-09-0-30-17-004.00-0",
+   "situs": "TESTOWNER 5125E9",
+   "tax_id": "1-18373"
+  }
+ ],
+ "url": "https://www.leavenworthcounty.gov/TaxSaleResults_20260615.pdf"
+}

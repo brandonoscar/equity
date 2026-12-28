@@ -1,0 +1,30 @@
+source_id: ga.douglas.delinquent_taxes
+state: GA
+county_fips: "13097"   # Douglas County (Douglasville)
+# Douglas County GA Tax Commissioner 'Delinquent Property Tax List' (an HTML table replaced each
+# month; December 2026: 544 bills on 398 parcels, $795,585.47): one row per parcel and tax year
+# with the owner, situs and total owed. The same page links the list as a PDF with the same 398
+# parcels. Unpaid Georgia property tax is a lien on the parcel from January 1 of the tax year
+# (O.C.G.A. 48-2-56), so that is the date. The county's June 2026 tax sale table (172 parcels) is
+# not read: 151 of its parcels are no longer on this list. Parcel ids ('0017015B014') have no
+# owner roll here to check them against. Debt kind: tax_delinquency.
+api: html
+url: https://douglastax.org/delinquent-tax-list
+year_dates: [prioryr]
+date_field: prioryr
+uid: [parid, prioryr]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Douglas County delinquent property tax
+amount: total_amt
+positive_amount: true
+parties:
+  - {role: debtor, name: crh_own1}
+  - {role: creditor, const: Douglas County Tax Commissioner, person_names: false}
+parcel: {kind: pin, field: parid, county_fips: "13097"}
+extra_pii: [crh_own1, situs]
+terms:
+  url: https://douglastax.org/delinquent-tax-list
+  summary: "Douglas County GA Tax Commissioner's Delinquent Property Tax List, an HTML table, no login, CAPTCHA or fee; no licence, terms of use or bar on automated access or copying found on the page (read 2026-12-23). robots.txt disallows only /cgi-bin/."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

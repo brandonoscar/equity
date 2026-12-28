@@ -1,0 +1,27 @@
+source_id: mo.pulaski.last_sale
+state: MO
+county_fips: "29169"
+# Pulaski County MO parcel layer (the layer mo.pulaski.parcels reads; 20,158 rows, 19,409 with
+# SALEDATE on 2026-12-23): each parcel's latest sale as the layer carries it. RECORDING is the
+# deed book and page. No seller or buyer is published. One DEED instrument per parcel and sale
+# date, no parties, the price as consideration (0 or blank = none), linked to
+# 29169-<ACCOUNT_NUMBER>: the mo.pulaski.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://pulaskigis.integritygis.com/Geocortex/Essentials/REST/sites/Pulaski_County_MO/map/mapservices/0/rest/services/x/MapServer/10
+where: "ACCOUNT_NUMBER IS NOT NULL AND SALEDATE >= DATE '1901-01-01' AND SALEDATE <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, ACCOUNT_NUMBER, SALEDATE, SALEAMT, RECORDING]
+date_field: SALEDATE
+single_partition: true
+uid: [ACCOUNT_NUMBER, SALEDATE]
+doc_type: DEED
+doc_type_raw: Pulaski County MO assessor last sale
+consideration: SALEAMT
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: ACCOUNT_NUMBER, county_fips: "29169"}   # = mo.pulaski.parcels parcel_id
+terms:
+  url: https://pulaskigis.integritygis.com/Geocortex/Essentials/REST/sites/Pulaski_County_MO
+  summary: "Pulaski County (MO) Assessor's public web map on IntegrityGIS / Surveying And Mapping (SAM), Geocortex site Pulaski_County_MO; public, no login, token or fee (guest access; sibling county sites on the same servers that require login answer 403 to guests and are not used). Map service copyrightText and description are empty; the site's public viewer configuration (read 2026-12-18) carries no licence, copyright, redistribution or commercial-use text, and a scan of every public viewer configuration on the IntegrityGIS servers (2026-12-18) found no no-reproduction, no-redistribution or consent-required clause. pulaskigis.integritygis.com/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

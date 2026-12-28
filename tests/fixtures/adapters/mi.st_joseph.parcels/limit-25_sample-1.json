@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "ONERNAME1": "TESTOWNER 49F314",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "48813",
+   "OTADDRESS": "7700 TEST ST",
+   "OWNERCITY": "CHARLOTTE",
+   "PCOMBINED": "TESTOWNER 3A6A89",
+   "PRTYCLASS": "102",
+   "Tax_ID": "001 001 001 00"
+  },
+  {
+   "OBJECTID": 2,
+   "ONERNAME1": "TESTOWNER 0FB4C2",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "49091",
+   "OTADDRESS": "772 TEST ST",
+   "OWNERCITY": "STURGIS",
+   "PCOMBINED": "TESTOWNER 3A6A89",
+   "PRTYCLASS": "102",
+   "Tax_ID": "001 001 002 00"
+  },
+  {
+   "OBJECTID": 3,
+   "ONERNAME1": "TESTOWNER 73A58F",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "49002",
+   "OTADDRESS": "7563 TEST ST",
+   "OWNERCITY": "PORTAGE",
+   "PCOMBINED": " ",
+   "PRTYCLASS": "402",
+   "Tax_ID": "001 001 002 10"
+  },
+  {
+   "OBJECTID": 4,
+   "ONERNAME1": "TESTOWNER 015A10",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "49091",
+   "OTADDRESS": "229 TEST ST",
+   "OWNERCITY": "STURGIS",
+   "PCOMBINED": "TESTOWNER 7C5A74",
+   "PRTYCLASS": "102",
+   "Tax_ID": "001 001 002 20"
+  },
+  {
+   "OBJECTID": 5,
+   "ONERNAME1": "TESTOWNER D96425",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "49030",
+   "OTADDRESS": "407 TEST ST",
+   "OWNERCITY": "BURR OAK",
+   "PCOMBINED": "TESTOWNER E6F6E5",
+   "PRTYCLASS": "402",
+   "Tax_ID": "001 001 002 30"
+  },
+  {
+   "OBJECTID": 6,
+   "ONERNAME1": "TESTOWNER 0FB4C2",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "49091",
+   "OTADDRESS": "772 TEST ST",
+   "OWNERCITY": "STURGIS",
+   "PCOMBINED": "TESTOWNER 3A6A89",
+   "PRTYCLASS": "101",
+   "Tax_ID": "001 001 003 00"
+  },
+  {
+   "OBJECTID": 7,
+   "ONERNAME1": "TESTOWNER 015A10",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "49091",
+   "OTADDRESS": "229 TEST ST",
+   "OWNERCITY": "STURGIS",
+   "PCOMBINED": "TESTOWNER 12E379",
+   "PRTYCLASS": "401",
+   "Tax_ID": "001 001 003 10"
+  },
+  {
+   "OBJECTID": 8,
+   "ONERNAME1": "TESTOWNER 5F8800",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "49030",
+   "OTADDRESS": "4061 TEST ST",
+   "OWNERCITY": "BURR OAK",
+   "PCOMBINED": "TESTOWNER 7031F0",
+   "PRTYCLASS": "101",
+   "Tax_ID": "001 001 004 00"
+  },
+  {
+   "OBJECTID": 9,
+   "ONERNAME1": "TESTOWNER 5F8800",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "49030",
+   "OTADDRESS": "4061 TEST ST",
+   "OWNERCITY": "BURR OAK",
+   "PCOMBINED": "TESTOWNER 6A6230",
+   "PRTYCLASS": "102",
+   "Tax_ID": "001 001 005 00"
+  },
+  {
+   "OBJECTID": 10,
+   "ONERNAME1": "TESTOWNER A13308",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "49036",
+   "OTADDRESS": "722 TEST ST",
+   "OWNERCITY": "COLDWATER",
+   "PCOMBINED": " ",
+   "PRTYCLASS": "102",
+   "Tax_ID": "001 001 006 00"
+  },
+  {
+   "OBJECTID": 11,
+   "ONERNAME1": "TESTOWNER B1110D",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "49030",
+   "OTADDRESS": "4690 TEST ST",
+   "OWNERCITY": "BURR OAK",
+   "PCOMBINED": "TESTOWNER 4A43F7",
+   "PRTYCLASS": "101",
+   "Tax_ID": "001 001 008 00"
+  },
+  {
+   "OBJECTID": 12,
+   "ONERNAME1": "TESTOWNER A1EF9F LLC",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "49036",
+   "OTADDRESS": "722 TEST ST",
+   "OWNERCITY": "COLDWATER",
+   "PCOMBINED": "TESTOWNER 6CD445",
+   "PRTYCLASS": "101",
+   "Tax_ID": "001 001 009 00"
+  },
+  {
+   "OBJECTID": 13,
+   "ONERNAME1": "TESTOWNER 9DE071",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "49030",
+   "OTADDRESS": "672 TEST ST",
+   "OWNERCITY": "BURR OAK",
+   "PCOMBINED": "TESTOWNER 417228",
+   "PRTYCLASS": "101",
+   "Tax_ID": "001 001 011 00"
+  },
+  {
+   "OBJECTID": 14,
+   "ONERNAME1": "TESTOWNER B1110D",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "49030",
+   "OTADDRESS": "4690 TEST ST",
+   "OWNERCITY": "BURR OAK",
+   "PCOMBINED": " ",
+   "PRTYCLASS": "102",
+   "Tax_ID": "001 002 001 00"
+  },
+  {
+   "OBJECTID": 15,
+   "ONERNAME1": "TESTOWNER EB3A48",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "49030",
+   "OTADDRESS": "643 TEST ST",
+   "OWNERCITY": "BURR OAK",
+   "PCOMBINED": "TESTOWNER 20C7E5",
+   "PRTYCLASS": "401",
+   "Tax_ID": "001 002 001 10"
+  },
+  {
+   "OBJECTID": 16,
+   "ONERNAME1": "TESTOWNER 677E9C",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "49089",
+   "OTADDRESS": "907 TEST ST",
+   "OWNERCITY": "SHERWOOD",
+   "PCOMBINED": "TESTOWNER BDA4DE",
+   "PRTYCLASS": "401",
+   "Tax_ID": "001 002 001 20"
+  },
+  {
+   "OBJECTID": 17,
+   "ONERNAME1": "TESTOWNER D7D6DF",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "49030",
+   "OTADDRESS": "5207 TEST ST",
+   "OWNERCITY": "BURR OAK",
+   "PCOMBINED": "TESTOWNER 76ECB4",
+   "PRTYCLASS": "401",
+   "Tax_ID": "001 002 001 30"
+  },
+  {
+   "OBJECTID": 18,
+   "ONERNAME1": "TESTOWNER B1110D",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "49030",
+   "OTADDRESS": "4690 TEST ST",
+   "OWNERCITY": "BURR OAK",
+   "PCOMBINED": "TESTOWNER A9FBA1",
+   "PRTYCLASS": "401",
+   "Tax_ID": "001 002 001 40"
+  },
+  {
+   "OBJECTID": 19,
+   "ONERNAME1": "TESTOWNER 6930EA",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "49030",
+   "OTADDRESS": "4948 TEST ST",
+   "OWNERCITY": "BURR OAK",
+   "PCOMBINED": "TESTOWNER A59CE2",
+   "PRTYCLASS": "101",
+   "Tax_ID": "001 002 002 00"
+  },
+  {
+   "OBJECTID": 20,
+   "ONERNAME1": "TESTOWNER 709D1B",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "49091",
+   "OTADDRESS": "3324 TEST ST",
+   "OWNERCITY": "STURGIS",
+   "PCOMBINED": "TESTOWNER 42D22A",
+   "PRTYCLASS": "102",
+   "Tax_ID": "001 002 003 00"
+  },
+  {
+   "OBJECTID": 21,
+   "ONERNAME1": "TESTOWNER 2A74CE",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "49030",
+   "OTADDRESS": "6140 TEST ST",
+   "OWNERCITY": "BURR OAK",
+   "PCOMBINED": "TESTOWNER D42740",
+   "PRTYCLASS": "401",
+   "Tax_ID": "001 002 004 00"
+  },
+  {
+   "OBJECTID": 22,
+   "ONERNAME1": "TESTOWNER AEE4D4",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "49030",
+   "OTADDRESS": "6621 TEST ST",
+   "OWNERCITY": "BURR OAK",
+   "PCOMBINED": "TESTOWNER 1D08D3",
+   "PRTYCLASS": "401",
+   "Tax_ID": "001 002 004 10"
+  },
+  {
+   "OBJECTID": 23,
+   "ONERNAME1": "TESTOWNER 1BD2A5",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "49030",
+   "OTADDRESS": "7072 TEST ST",
+   "OWNERCITY": "BURR OAK",
+   "PCOMBINED": "TESTOWNER 8AA21F",
+   "PRTYCLASS": "401",
+   "Tax_ID": "001 002 004 20"
+  },
+  {
+   "OBJECTID": 24,
+   "ONERNAME1": "TESTOWNER 6558F3 LLC",
+   "ONERSTATE": "CA",
+   "ORZIPCODE": "92657",
+   "OTADDRESS": "3368 TEST ST",
+   "OWNERCITY": "NEWPORT COAST",
+   "PCOMBINED": " ",
+   "PRTYCLASS": "102",
+   "Tax_ID": "001 002 004 30"
+  },
+  {
+   "OBJECTID": 25,
+   "ONERNAME1": "TESTOWNER 73D3EE",
+   "ONERSTATE": "MI",
+   "ORZIPCODE": "49030",
+   "OTADDRESS": "4813 TEST ST",
+   "OWNERCITY": "BURR OAK",
+   "PCOMBINED": "TESTOWNER EC265C",
+   "PRTYCLASS": "102",
+   "Tax_ID": "001 002 005 00"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/jvZ2ldpSLd1kK0tx/arcgis/rest/services/StJoeCoParcelsAGOWM/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -85.294148,
+    41.8959455
+   ]
+  },
+  {
+   "centroid": [
+    -85.299353,
+    41.8946846
+   ]
+  },
+  {
+   "centroid": [
+    -85.2961744,
+    41.8923759
+   ]
+  },
+  {
+   "centroid": [
+    -85.2933268,
+    41.8921105
+   ]
+  },
+  {
+   "centroid": [
+    -85.2936902,
+    41.8909477
+   ]
+  },
+  {
+   "centroid": [
+    -85.3066145,
+    41.89589
+   ]
+  },
+  {
+   "centroid": [
+    -85.3103808,
+    41.8972423
+   ]
+  },
+  {
+   "centroid": [
+    -85.3092067,
+    41.8925475
+   ]
+  },
+  {
+   "centroid": [
+    -85.3043876,
+    41.8925312
+   ]
+  },
+  {
+   "centroid": [
+    -85.3079786,
+    41.8889217
+   ]
+  },
+  {
+   "centroid": [
+    -85.3079669,
+    41.8853018
+   ]
+  },
+  {
+   "centroid": [
+    -85.2985273,
+    41.8849482
+   ]
+  },
+  {
+   "centroid": [
+    -85.2947152,
+    41.8888398
+   ]
+  },
+  {
+   "centroid": [
+    -85.3147454,
+    41.8965523
+   ]
+  },
+  {
+   "centroid": [
+    -85.3161802,
+    41.89724
+   ]
+  },
+  {
+   "centroid": [
+    -85.3125345,
+    41.8972732
+   ]
+  },
+  {
+   "centroid": [
+    -85.312528,
+    41.8967244
+   ]
+  },
+  {
+   "centroid": [
+    -85.31225,
+    41.8960935
+   ]
+  },
+  {
+   "centroid": [
+    -85.3156836,
+    41.8941542
+   ]
+  },
+  {
+   "centroid": [
+    -85.3189601,
+    41.8925705
+   ]
+  },
+  {
+   "centroid": [
+    -85.3258667,
+    41.8971188
+   ]
+  },
+  {
+   "centroid": [
+    -85.3306557,
+    41.8950433
+   ]
+  },
+  {
+   "centroid": [
+    -85.3208164,
+    41.8966222
+   ]
+  },
+  {
+   "centroid": [
+    -85.3261138,
+    41.8959227
+   ]
+  },
+  {
+   "centroid": [
+    -85.3287002,
+    41.8910909
+   ]
+  }
+ ],
+ "where": "1=1"
+}

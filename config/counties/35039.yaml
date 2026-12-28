@@ -1,0 +1,35 @@
+source_id: nm.rio_arriba.parcels
+state: NM
+# Rio Arriba County (Tierra Amarilla) parcels joined to the Assessor's Tyler account roll, hosted
+# feature service 'RAC_Parcels_2026_Tyler' on the County's ArcGIS Online org (item owner
+# EGutierrez13, who also publishes the County's commission districts, precincts and 911
+# addresses; rows link to the Assessor's taxweb at rac-ew-asr.rio-arriba.org), layer 0 (35,015 rows
+# for 33,313 UPCs on 2026-12-18, NAME filled on 34,257, data last edited 2026-12-09): owner name,
+# mailing address and situs (filled on 15,007 rows). No values.
+# A UPC with several rows (several accounts or polygons) uses the lowest OBJECTID row.
+# CAREOF, BUSINESSNAME and LAGENT are not mapped.
+layer_url: https://services6.arcgis.com/6gDz3aQl2Pya7uIo/arcgis/rest/services/RAC_Parcels_2026/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "039"}
+fields:
+  parcel_id: PARCELNB    # the 13-digit UPC ('1008164384296'; UPC is the dashed form); ACCOUNTNO ('R001381') is the tax account
+  owner1: NAME
+  mail_line1: ADDRESS1
+  mail_line2: ADDRESS2
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIPCODE      # a number (87103)
+  situs_line1: [STREETNO, DIRECTION, STREETNAME, DESIGNATION, DIRECTIONSUFFIX, UNITNUMBER]
+  situs_city: LOCCITY
+  situs_state: {const: NM}
+  situs_zip: ZIPCODE1
+value_basis: "No value or tax-year fields in this layer. BOOK (a number, '541.0') / PAGE are filled on few rows and are not mapped; LAT / LONG are not used (the polygon centroid is)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a892fadf6cbd4a919940f5c37eba1cff
+  summary: "Rio Arriba County ArcGIS Online organization (item owner EGutierrez13, whose items are the County's RAC_* layers: commission districts, precincts, 911 addresses, school districts), public hosted feature service 'RAC_Parcels_2026_Tyler'; no login, token or fee. The item has no description, licenseInfo or accessInformation (read 2026-12-18), so no use restriction was found. services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

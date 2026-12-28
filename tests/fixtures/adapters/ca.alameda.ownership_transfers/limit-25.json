@@ -1,0 +1,231 @@
+{
+ "layer": "https://services5.arcgis.com/ROBnTHSNjoZ2Wm1P/arcgis/rest/services/Assessor_Office_Ownership_Transfer_List/FeatureServer/1",
+ "rows": [
+  {
+   "OBJECTID": 1,
+   "apn": "1-201-28       ",
+   "doc_parcel_count": "1",
+   "doc_prefix": "2026",
+   "doc_series": "41985",
+   "transfer_dt": 1774915200000,
+   "value_from_trans_tax": "285000"
+  },
+  {
+   "OBJECTID": 2,
+   "apn": "1-201-28       ",
+   "doc_parcel_count": "1",
+   "doc_prefix": "2026",
+   "doc_series": "41985",
+   "transfer_dt": 1774915200000,
+   "value_from_trans_tax": "285000"
+  },
+  {
+   "OBJECTID": 3,
+   "apn": "1-201-28       ",
+   "doc_parcel_count": "1",
+   "doc_prefix": "2026",
+   "doc_series": "41985",
+   "transfer_dt": 1774915200000,
+   "value_from_trans_tax": "285000"
+  },
+  {
+   "OBJECTID": 4,
+   "apn": "5-456-42       ",
+   "doc_parcel_count": "1",
+   "doc_prefix": "2026",
+   "doc_series": "41606",
+   "transfer_dt": 1774915200000,
+   "value_from_trans_tax": "              "
+  },
+  {
+   "OBJECTID": 5,
+   "apn": "5-456-42       ",
+   "doc_parcel_count": "1",
+   "doc_prefix": "2026",
+   "doc_series": "41606",
+   "transfer_dt": 1774915200000,
+   "value_from_trans_tax": "              "
+  },
+  {
+   "OBJECTID": 6,
+   "apn": "6-35-31        ",
+   "doc_parcel_count": "1",
+   "doc_prefix": "2026",
+   "doc_series": "41766",
+   "transfer_dt": 1774915200000,
+   "value_from_trans_tax": "710000"
+  },
+  {
+   "OBJECTID": 7,
+   "apn": "6-35-31        ",
+   "doc_parcel_count": "1",
+   "doc_prefix": "2026",
+   "doc_series": "41766",
+   "transfer_dt": 1774915200000,
+   "value_from_trans_tax": "710000"
+  },
+  {
+   "OBJECTID": 8,
+   "apn": "6-35-31        ",
+   "doc_parcel_count": "1",
+   "doc_prefix": "2026",
+   "doc_series": "41766",
+   "transfer_dt": 1774915200000,
+   "value_from_trans_tax": "710000"
+  },
+  {
+   "OBJECTID": 9,
+   "apn": "6-57-58        ",
+   "doc_parcel_count": "1",
+   "doc_prefix": "2026",
+   "doc_series": "41614",
+   "transfer_dt": 1774915200000,
+   "value_from_trans_tax": "460000"
+  },
+  {
+   "OBJECTID": 10,
+   "apn": "6-57-58        ",
+   "doc_parcel_count": "1",
+   "doc_prefix": "2026",
+   "doc_series": "41614",
+   "transfer_dt": 1774915200000,
+   "value_from_trans_tax": "460000"
+  },
+  {
+   "OBJECTID": 11,
+   "apn": "8-678-6        ",
+   "doc_parcel_count": "1",
+   "doc_prefix": "2026",
+   "doc_series": "41787",
+   "transfer_dt": 1774915200000,
+   "value_from_trans_tax": "              "
+  },
+  {
+   "OBJECTID": 12,
+   "apn": "8-678-6        ",
+   "doc_parcel_count": "1",
+   "doc_prefix": "2026",
+   "doc_series": "41787",
+   "transfer_dt": 1774915200000,
+   "value_from_trans_tax": "              "
+  },
+  {
+   "OBJECTID": 13,
+   "apn": "9-696-56       ",
+   "doc_parcel_count": "1",
+   "doc_prefix": "2026",
+   "doc_series": "41753",
+   "transfer_dt": 1774915200000,
+   "value_from_trans_tax": "395000"
+  },
+  {
+   "OBJECTID": 14,
+   "apn": "9-696-56       ",
+   "doc_parcel_count": "1",
+   "doc_prefix": "2026",
+   "doc_series": "41753",
+   "transfer_dt": 1774915200000,
+   "value_from_trans_tax": "395000"
+  },
+  {
+   "OBJECTID": 15,
+   "apn": "9-696-56       ",
+   "doc_parcel_count": "1",
+   "doc_prefix": "2026",
+   "doc_series": "41753",
+   "transfer_dt": 1774915200000,
+   "value_from_trans_tax": "395000"
+  },
+  {
+   "OBJECTID": 16,
+   "apn": "10-776-6       ",
+   "doc_parcel_count": "1",
+   "doc_prefix": "2026",
+   "doc_series": "41806",
+   "transfer_dt": 1774915200000,
+   "value_from_trans_tax": "2800000"
+  },
+  {
+   "OBJECTID": 17,
+   "apn": "10-776-6       ",
+   "doc_parcel_count": "1",
+   "doc_prefix": "2026",
+   "doc_series": "41806",
+   "transfer_dt": 1774915200000,
+   "value_from_trans_tax": "2800000"
+  },
+  {
+   "OBJECTID": 18,
+   "apn": "10-787-27      ",
+   "doc_parcel_count": "1",
+   "doc_prefix": "2026",
+   "doc_series": "41697",
+   "transfer_dt": 1774915200000,
+   "value_from_trans_tax": "800000"
+  },
+  {
+   "OBJECTID": 19,
+   "apn": "10-787-27      ",
+   "doc_parcel_count": "1",
+   "doc_prefix": "2026",
+   "doc_series": "41697",
+   "transfer_dt": 1774915200000,
+   "value_from_trans_tax": "800000"
+  },
+  {
+   "OBJECTID": 20,
+   "apn": "11-890-19      ",
+   "doc_parcel_count": "1",
+   "doc_prefix": "2026",
+   "doc_series": "41967",
+   "transfer_dt": 1774915200000,
+   "value_from_trans_tax": "              "
+  },
+  {
+   "OBJECTID": 21,
+   "apn": "11-890-19      ",
+   "doc_parcel_count": "1",
+   "doc_prefix": "2026",
+   "doc_series": "41967",
+   "transfer_dt": 1774915200000,
+   "value_from_trans_tax": "              "
+  },
+  {
+   "OBJECTID": 22,
+   "apn": "11-890-19      ",
+   "doc_parcel_count": "1",
+   "doc_prefix": "2026",
+   "doc_series": "41967",
+   "transfer_dt": 1774915200000,
+   "value_from_trans_tax": "              "
+  },
+  {
+   "OBJECTID": 23,
+   "apn": "11-890-19      ",
+   "doc_parcel_count": "1",
+   "doc_prefix": "2026",
+   "doc_series": "41967",
+   "transfer_dt": 1774915200000,
+   "value_from_trans_tax": "              "
+  },
+  {
+   "OBJECTID": 24,
+   "apn": "11-893-18      ",
+   "doc_parcel_count": "1",
+   "doc_prefix": "2026",
+   "doc_series": "41510",
+   "transfer_dt": 1774915200000,
+   "value_from_trans_tax": "2600000"
+  },
+  {
+   "OBJECTID": 25,
+   "apn": "11-893-18      ",
+   "doc_parcel_count": "1",
+   "doc_prefix": "2026",
+   "doc_series": "41510",
+   "transfer_dt": 1774915200000,
+   "value_from_trans_tax": "2600000"
+  }
+ ],
+ "where": "(doc_prefix IS NOT NULL AND transfer_dt >= DATE '1901-01-01')"
+}

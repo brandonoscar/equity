@@ -1,0 +1,156 @@
+{
+ "layer": "https://services6.arcgis.com/Z2F3lckKXNBvWQZU/arcgis/rest/services/Parcel/FeatureServer/1",
+ "rows": [
+  {
+   "LastSaleDate": 1742480550000,
+   "LastSalePrice": 51250,
+   "OBJECTID": 2,
+   "ParcelNumber": "0426261000"
+  },
+  {
+   "LastSaleDate": 986774400000,
+   "LastSalePrice": 118750,
+   "OBJECTID": 4,
+   "ParcelNumber": "0419040000"
+  },
+  {
+   "LastSaleDate": 1007942400000,
+   "LastSalePrice": 80000,
+   "OBJECTID": 6,
+   "ParcelNumber": "0426170000"
+  },
+  {
+   "LastSaleDate": 1540598400000,
+   "LastSalePrice": 280000,
+   "OBJECTID": 7,
+   "ParcelNumber": "0426259000"
+  },
+  {
+   "LastSaleDate": 970185600000,
+   "LastSalePrice": 74550,
+   "OBJECTID": 8,
+   "ParcelNumber": "0424260000"
+  },
+  {
+   "LastSaleDate": 986774400000,
+   "LastSalePrice": 118750,
+   "OBJECTID": 10,
+   "ParcelNumber": "0419110000"
+  },
+  {
+   "LastSaleDate": 1058918400000,
+   "LastSalePrice": 96000,
+   "OBJECTID": 12,
+   "ParcelNumber": "0419072000"
+  },
+  {
+   "LastSaleDate": 1029888000000,
+   "LastSalePrice": 123500,
+   "OBJECTID": 13,
+   "ParcelNumber": "0420175000"
+  },
+  {
+   "LastSaleDate": 1545264000000,
+   "LastSalePrice": 40000,
+   "OBJECTID": 16,
+   "ParcelNumber": "0426258000"
+  },
+  {
+   "LastSaleDate": 970185600000,
+   "LastSalePrice": 74550,
+   "OBJECTID": 18,
+   "ParcelNumber": "0424250000"
+  },
+  {
+   "LastSaleDate": 1506038400000,
+   "LastSalePrice": 94500,
+   "OBJECTID": 22,
+   "ParcelNumber": "0426262000"
+  },
+  {
+   "LastSaleDate": 1173139200000,
+   "LastSalePrice": 195000,
+   "OBJECTID": 23,
+   "ParcelNumber": "0426253000"
+  },
+  {
+   "LastSaleDate": 1332460800000,
+   "LastSalePrice": 44000,
+   "OBJECTID": 24,
+   "ParcelNumber": "0426254000"
+  },
+  {
+   "LastSaleDate": 1288224000000,
+   "LastSalePrice": 55000,
+   "OBJECTID": 26,
+   "ParcelNumber": "0426255000"
+  },
+  {
+   "LastSaleDate": 1287100800000,
+   "LastSalePrice": 38000,
+   "OBJECTID": 27,
+   "ParcelNumber": "0426257000"
+  },
+  {
+   "LastSaleDate": 1730851200000,
+   "LastSalePrice": 193000,
+   "OBJECTID": 28,
+   "ParcelNumber": "0426256000"
+  },
+  {
+   "LastSaleDate": 1009929600000,
+   "LastSalePrice": 70000,
+   "OBJECTID": 38,
+   "ParcelNumber": "0420174000"
+  },
+  {
+   "LastSaleDate": 1778668207000,
+   "LastSalePrice": 242190,
+   "OBJECTID": 43,
+   "ParcelNumber": "0425192000"
+  },
+  {
+   "LastSaleDate": 1502323200000,
+   "LastSalePrice": 230000,
+   "OBJECTID": 48,
+   "ParcelNumber": "0426215000"
+  },
+  {
+   "LastSaleDate": 1600646400000,
+   "LastSalePrice": 200000,
+   "OBJECTID": 54,
+   "ParcelNumber": "0400039311"
+  },
+  {
+   "LastSaleDate": 1559260800000,
+   "LastSalePrice": 114000,
+   "OBJECTID": 56,
+   "ParcelNumber": "0400039141"
+  },
+  {
+   "LastSaleDate": 1100476800000,
+   "LastSalePrice": 55000,
+   "OBJECTID": 58,
+   "ParcelNumber": "0425152000"
+  },
+  {
+   "LastSaleDate": 1600646400000,
+   "LastSalePrice": 200000,
+   "OBJECTID": 60,
+   "ParcelNumber": "0400039275"
+  },
+  {
+   "LastSaleDate": 1035158400000,
+   "LastSalePrice": 105000,
+   "OBJECTID": 64,
+   "ParcelNumber": "0420271000"
+  },
+  {
+   "LastSaleDate": 1119484800000,
+   "LastSalePrice": 25000,
+   "OBJECTID": 65,
+   "ParcelNumber": "0400039220"
+  }
+ ],
+ "where": "(LastSaleDate > DATE '1900-01-02' AND LastSaleDate <= CURRENT_TIMESTAMP)"
+}

@@ -1,0 +1,28 @@
+source_id: va.manassas.last_sale
+state: VA
+county_fips: "51683"
+# City of Manassas VA parcel layer (the layer va.manassas.parcels reads; 13,646 rows, 13,503 with
+# SALE_DATE on 2026-12-23): each parcel's latest sale as the layer carries it. SALE_DATE is
+# M/D/YYYY text. DEED_BOOK_PAGE is the deed's instrument number. No seller or buyer is published.
+# One DEED instrument per parcel and sale date, no parties, the price as consideration (0 or
+# blank = none), linked to 51683-<TAXMAP>: the va.manassas.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://services1.arcgis.com/3wpOgOChiWXPeFWB/arcgis/rest/services/Manassas_Parcels/FeatureServer/0
+where: "SALE_DATE > ' '"
+order_by: [OBJECTID]
+select: [OBJECTID, TAXMAP, SALE_DATE, SALE_PRICE, DEED_BOOK_PAGE]
+date_field: SALE_DATE
+date_format: {SALE_DATE: mdy}
+single_partition: true
+uid: [TAXMAP, SALE_DATE]
+doc_type: DEED
+doc_type_raw: City of Manassas VA assessor last sale
+consideration: SALE_PRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: TAXMAP, county_fips: "51683"}   # = va.manassas.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=3f284bf109364ab98dda9473a907f3dc
+  summary: "City of Manassas, Virginia ArcGIS Online organization (urlKey cityofmanassas, accessInformation 'City of Manassas'), hosted feature service Manassas_Parcels (item 3f284bf109364ab98dda9473a907f3dc 'City of Manassas Taxable Parcels'), public, query and extract, free, no login, token or fee. The city GIS & Mapping page (manassasva.gov) links the Manassas GeoHub, whose Applications page lists the 'Manassas Parcel & Assessment Finder App' (c4fd75a2; splash is information plus 'Enter', no agreement gate) whose web map uses this layer. Item licenseInfo (read 2026-12-15) is a reference-only disclaimer ('This map is intended for reference purposes only. The City of Manassas does not provide any guarantee of the accuracy or completeness regarding the map information.' plus Va. Code 54.1-402 text); no copy, redistribution or data-sale limits (research notes county_check29.md). gis-cityofmanassas.hub.arcgis.com/llms.txt 404; its robots.txt (200) sets a crawl delay of 60 s (the hub is not queried). services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed). The city's older on-prem server manassasgis.manassasva.gov failed its robots.txt fetch (treated as disallow-all) and is not used."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

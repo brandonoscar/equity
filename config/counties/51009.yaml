@@ -1,0 +1,50 @@
+source_id: va.amherst.parcels
+state: VA
+# Amherst County (VA) WebLogistics parcel layer ('Amherst_WL_P', layer 30 'Parcels') on the
+# County's ArcGIS Online organization (item owner AmherstCounty; WebLogistics is Timmons Group's
+# county GIS viewer; 26,323 rows on 2026-12-18, data last edited 2026-12-15; MLNAM on 26,220):
+# tax map polygons joined to the Commissioner of the Revenue's real estate (CAMA) record: owner,
+# owner mailing address, property address, land / improvement / total values with their
+# assessment year, land use, zoning and the last recorded deed.
+# One CAMA account can cover several tax-map polygons: MAP_NO is the account's map number
+# ('2 A 7,8,9') and GIS_ACCOUNT the polygon's ('2 A 7'); every polygon of an account carries the
+# account's values. MAP_NO is the parcel id, so an account is one parcel (its lowest OBJECTID
+# row is used) and its value is counted once. 2 rows without MAP_NO are skipped.
+# MFNAM (3,035 rows) mixes a second owner and care-of lines ('C/O ...'): not mapped as an
+# owner. ParcelAddress2 ('AMHERST, VA 24521', 18,894 rows) has no situs field that takes city,
+# state and ZIP in one string, so only ParcelAddress1 (19,503 rows) is mapped.
+layer_url: https://services8.arcgis.com/TvqqWejphpVuqRec/arcgis/rest/services/Amherst_WL_P/FeatureServer/30
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "009"}
+fields:
+  parcel_id: MAP_NO      # '2 1 1'; the CAMA account's map number
+  owner1: MLNAM
+  mail_line1: OwnerAddress1
+  mail_city_state_zip: OwnerAddress2   # 'MADISON HEIGHTS, VA 24572-2845'
+  situs_line1: ParcelAddress1
+  situs_state: {const: VA}
+  land_value: MTOTLD
+  bldg_value: MTOTB
+  total_value: MTOTPR
+  tax_year: AssessedYear  # 2026 on every row
+  land_use_desc: MLUSE    # 'SINGLE FAMILY SUBURB'
+  zoning: MZONE
+  # The last recorded deed: an instrument number ('260001234', 12,308 rows) or a deed book and
+  # page ('1017/273', 13,912 rows; never both), and RecordedDate, its recording date.
+  deed_number: InstrumentNumber
+  deed_ref: DeedBookPage
+  deed_date: {date_of: RecordedDate}
+deed_ref_pattern: '^\s*(?P<book>\d+)\s*/\s*(?P<page>\d+)\s*$'
+# 2,840 rows carry RecordedDate 1900-01-01: a placeholder, written as no date.
+deed_date_min: 1900-01-02
+extra_pii: [MFNAM, MDESC1, ParcelAddress2, ImageName]
+value_basis: "MTOTLD / MTOTB / MTOTPR = the Commissioner of the Revenue's real estate assessment of land, buildings and total for AssessedYear (2026 on every row; Virginia assesses real estate at 100% of fair market value, Va. Code 58.1-3201). MTOTPR is above 0 on 26,217 rows. MIMPRV (0 on sampled improved rows while MTOTB holds the building value), MASSLU (land-use value), MSELLP (last sale price) and the building fields are not mapped. The last deed is written as an instrument (no parties, no price) linked to the parcel: InstrumentNumber or the book and page in DeedBookPage, dated by RecordedDate (1900-01-01 placeholders skipped)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=c40c5e160d6645f98afaafc58a8c3dfc
+  summary: "ArcGIS Online organization 'Amherst County' (urlKey AmherstCOVA, item owner AmherstCounty, the only owner of the organization's 10 public items), item 'Amherst_WL_P' (snippet 'GIS Map'; the data service of the County's Timmons Group WebLogistics viewer), public hosted feature service, no login, token or fee. The item has no description, licenseInfo or accessInformation (read 2026-12-18) and no other item of the organization states a licence, resale, redistribution or mailing-list restriction. services8.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

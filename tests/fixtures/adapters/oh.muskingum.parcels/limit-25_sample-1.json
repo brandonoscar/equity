@@ -1,0 +1,558 @@
+{
+ "attributes": [
+  {
+   "AppraisedI": 372900,
+   "AppraisedL": 27800,
+   "AppraisedT": 400700,
+   "FID": 1,
+   "LandUseCod": 401,
+   "LandUseNam": "APARTMENTS - 4 TO 19 RENTAL UNITS",
+   "LocationAd": "TESTOWNER FE3808",
+   "OwnerCon_1": "TESTOWNER 4160DE",
+   "OwnerCon_2": "ROSEVILLE",
+   "OwnerCon_3": "OH",
+   "OwnerCon_4": "43777-9631",
+   "OwnerConta": "TESTOWNER 225894 LLC",
+   "PARCELNUM": "86-32-01-44-705",
+   "TaxYear": 2025
+  },
+  {
+   "AppraisedI": 372900,
+   "AppraisedL": 27800,
+   "AppraisedT": 400700,
+   "FID": 2,
+   "LandUseCod": 401,
+   "LandUseNam": "APARTMENTS - 4 TO 19 RENTAL UNITS",
+   "LocationAd": "TESTOWNER 34E114",
+   "OwnerCon_1": "TESTOWNER A9E898",
+   "OwnerCon_2": "ZANESVILLE",
+   "OwnerCon_3": "OH",
+   "OwnerCon_4": "43701-2849",
+   "OwnerConta": "TESTOWNER 68D4D0 LLC",
+   "PARCELNUM": "86-32-01-44-704",
+   "TaxYear": 2025
+  },
+  {
+   "AppraisedI": 372900,
+   "AppraisedL": 27800,
+   "AppraisedT": 400700,
+   "FID": 3,
+   "LandUseCod": 401,
+   "LandUseNam": "APARTMENTS - 4 TO 19 RENTAL UNITS",
+   "LocationAd": "TESTOWNER 8553A4",
+   "OwnerCon_1": "TESTOWNER A9E898",
+   "OwnerCon_2": "ZANESVILLE",
+   "OwnerCon_3": "OH",
+   "OwnerCon_4": "43701-2849",
+   "OwnerConta": "TESTOWNER 68D4D0 LLC",
+   "PARCELNUM": "86-32-01-44-706",
+   "TaxYear": 2025
+  },
+  {
+   "AppraisedI": 262600,
+   "AppraisedL": 19300,
+   "AppraisedT": 281900,
+   "FID": 4,
+   "LandUseCod": 401,
+   "LandUseNam": "APARTMENTS - 4 TO 19 RENTAL UNITS",
+   "LocationAd": "TESTOWNER 9E75F2",
+   "OwnerCon_1": "TESTOWNER 4F41BA",
+   "OwnerCon_2": "COLUMBUS",
+   "OwnerCon_3": "OH",
+   "OwnerCon_4": "43211-1931",
+   "OwnerConta": "TESTOWNER 475779 LLC",
+   "PARCELNUM": "86-32-01-44-701",
+   "TaxYear": 2025
+  },
+  {
+   "AppraisedI": 414300,
+   "AppraisedL": 27800,
+   "AppraisedT": 442100,
+   "FID": 5,
+   "LandUseCod": 401,
+   "LandUseNam": "APARTMENTS - 4 TO 19 RENTAL UNITS",
+   "LocationAd": "TESTOWNER 82839D",
+   "OwnerCon_1": "TESTOWNER 5421D8",
+   "OwnerCon_2": "ZANESVILLE",
+   "OwnerCon_3": "OH",
+   "OwnerCon_4": "43702-0141",
+   "OwnerConta": "TESTOWNER 825C43 LLC",
+   "PARCELNUM": "86-32-01-44-702",
+   "TaxYear": 2025
+  },
+  {
+   "AppraisedI": 263400,
+   "AppraisedL": 19300,
+   "AppraisedT": 282700,
+   "FID": 6,
+   "LandUseCod": 401,
+   "LandUseNam": "APARTMENTS - 4 TO 19 RENTAL UNITS",
+   "LocationAd": "TESTOWNER 869E15",
+   "OwnerCon_1": "TESTOWNER 4F41BA",
+   "OwnerCon_2": "COLUMBUS",
+   "OwnerCon_3": "OH",
+   "OwnerCon_4": "43211-1931",
+   "OwnerConta": "TESTOWNER 475779 LLC",
+   "PARCELNUM": "86-32-01-44-703",
+   "TaxYear": 2025
+  },
+  {
+   "AppraisedI": 84900,
+   "AppraisedL": 28700,
+   "AppraisedT": 113600,
+   "FID": 7,
+   "LandUseCod": 561,
+   "LandUseNam": "HOUSE TRAILERS OR MOBILE HOMES AFFIXED TO REAL ESTATE - UNPLATTED 0 - 9.99 ACRES",
+   "LocationAd": "TESTOWNER 715989",
+   "OwnerCon_1": "TESTOWNER 499ADD",
+   "OwnerCon_2": "ZANESVILLE",
+   "OwnerCon_3": "OH",
+   "OwnerCon_4": "43701-8558",
+   "OwnerConta": "TESTOWNER 2BE085",
+   "PARCELNUM": "73-63-19-24-003",
+   "TaxYear": 2025
+  },
+  {
+   "AppraisedI": 0,
+   "AppraisedL": 19100,
+   "AppraisedT": 19100,
+   "FID": 8,
+   "LandUseCod": 400,
+   "LandUseNam": "COMMERCIAL - VACANT LAND",
+   "LocationAd": "TESTOWNER 294C08",
+   "OwnerCon_1": "TESTOWNER 9DB7F7",
+   "OwnerCon_2": "PERRYSBURG",
+   "OwnerCon_3": "OH",
+   "OwnerCon_4": "43551",
+   "OwnerConta": "TESTOWNER 44DF68 CORP",
+   "PARCELNUM": "62-56-02-06-000",
+   "TaxYear": 2025
+  },
+  {
+   "AppraisedI": 0,
+   "AppraisedL": 400,
+   "AppraisedT": 400,
+   "FID": 9,
+   "LandUseCod": 501,
+   "LandUseNam": "RESIDENTIAL VACANT LAND - UNPLATTED 0 - 9.99 ACRES",
+   "LocationAd": "TESTOWNER 104DF1",
+   "OwnerCon_1": "TESTOWNER EBD898",
+   "OwnerCon_2": "ROSEVILLE",
+   "OwnerCon_3": "OH",
+   "OwnerCon_4": "43777-9542",
+   "OwnerConta": "TESTOWNER 8ED6E5",
+   "PARCELNUM": "47-76-36-03-002",
+   "TaxYear": 2025
+  },
+  {
+   "AppraisedI": 0,
+   "AppraisedL": 400,
+   "AppraisedT": 400,
+   "FID": 10,
+   "LandUseCod": 501,
+   "LandUseNam": "RESIDENTIAL VACANT LAND - UNPLATTED 0 - 9.99 ACRES",
+   "LocationAd": "TESTOWNER 605406",
+   "OwnerCon_1": "TESTOWNER C694DC",
+   "OwnerCon_2": "NASHPORT",
+   "OwnerCon_3": "OH",
+   "OwnerCon_4": "43830",
+   "OwnerConta": "TESTOWNER 5166EE",
+   "PARCELNUM": "44-14-02-19-001",
+   "TaxYear": 2025
+  },
+  {
+   "AppraisedI": 0,
+   "AppraisedL": 5900,
+   "AppraisedT": 5900,
+   "FID": 11,
+   "LandUseCod": 501,
+   "LandUseNam": "RESIDENTIAL VACANT LAND - UNPLATTED 0 - 9.99 ACRES",
+   "LocationAd": "TESTOWNER 9D5A08",
+   "OwnerCon_1": "TESTOWNER 300A23",
+   "OwnerCon_2": "ZANESVILLE",
+   "OwnerCon_3": "OH",
+   "OwnerCon_4": "43701",
+   "OwnerConta": "TESTOWNER 6D815A",
+   "PARCELNUM": "17-63-02-04-003",
+   "TaxYear": 2025
+  },
+  {
+   "AppraisedI": 72800,
+   "AppraisedL": 407500,
+   "AppraisedT": 480300,
+   "FID": 12,
+   "LandUseCod": 111,
+   "LandUseNam": "CASH-GRAIN OR GENERAL FARM \"QUALIFIED FOR CURRENT AGRICULTURAL USE VALUE\"",
+   "LocationAd": "TESTOWNER 8528D1",
+   "OwnerCon_1": "TESTOWNER 625CDA",
+   "OwnerCon_2": "NEW CONCORD",
+   "OwnerCon_3": "OH",
+   "OwnerCon_4": "43762",
+   "OwnerConta": "TESTOWNER 592699",
+   "PARCELNUM": "42-50-03-14-000",
+   "TaxYear": 2025
+  },
+  {
+   "AppraisedI": 0,
+   "AppraisedL": 2900,
+   "AppraisedT": 2900,
+   "FID": 13,
+   "LandUseCod": 100,
+   "LandUseNam": "AGRICULTURAL VACANT LAND",
+   "LocationAd": "TESTOWNER 9444D9",
+   "OwnerCon_1": "TESTOWNER 5E7DF2",
+   "OwnerCon_2": "ZANESVILLE",
+   "OwnerCon_3": "OH",
+   "OwnerCon_4": "43701-8240",
+   "OwnerConta": "TESTOWNER 05C207",
+   "PARCELNUM": "51-30-14-09-006",
+   "TaxYear": 2025
+  },
+  {
+   "AppraisedI": 0,
+   "AppraisedL": 7900,
+   "AppraisedT": 7900,
+   "FID": 14,
+   "LandUseCod": 500,
+   "LandUseNam": "RESIDENTIAL VACANT LAND",
+   "LocationAd": "TESTOWNER 4F2D79",
+   "OwnerCon_1": "TESTOWNER B77258",
+   "OwnerCon_2": "COLUMBUS",
+   "OwnerCon_3": "OH",
+   "OwnerCon_4": "43221-3201",
+   "OwnerConta": "TESTOWNER 948F28",
+   "PARCELNUM": "73-33-01-58-000",
+   "TaxYear": 2025
+  },
+  {
+   "AppraisedI": 0,
+   "AppraisedL": 4900,
+   "AppraisedT": 4900,
+   "FID": 15,
+   "LandUseCod": 500,
+   "LandUseNam": "RESIDENTIAL VACANT LAND",
+   "LocationAd": "TESTOWNER 4F2D79",
+   "OwnerCon_1": "TESTOWNER B77258",
+   "OwnerCon_2": "COLUMBUS",
+   "OwnerCon_3": "OH",
+   "OwnerCon_4": "43221-3201",
+   "OwnerConta": "TESTOWNER 948F28",
+   "PARCELNUM": "73-33-01-52-000",
+   "TaxYear": 2025
+  },
+  {
+   "AppraisedI": 0,
+   "AppraisedL": 11000,
+   "AppraisedT": 11000,
+   "FID": 16,
+   "LandUseCod": 500,
+   "LandUseNam": "RESIDENTIAL VACANT LAND",
+   "LocationAd": "TESTOWNER 7F6BEA",
+   "OwnerCon_1": "TESTOWNER B77258",
+   "OwnerCon_2": "COLUMBUS",
+   "OwnerCon_3": "OH",
+   "OwnerCon_4": "43221-3201",
+   "OwnerConta": "TESTOWNER 948F28",
+   "PARCELNUM": "73-33-01-16-000",
+   "TaxYear": 2025
+  },
+  {
+   "AppraisedI": 0,
+   "AppraisedL": 0,
+   "AppraisedT": 0,
+   "FID": 17,
+   "LandUseCod": 400,
+   "LandUseNam": "COMMERCIAL - VACANT LAND",
+   "LocationAd": "TESTOWNER CB3EA8",
+   "OwnerCon_1": " ",
+   "OwnerCon_2": " ",
+   "OwnerCon_3": " ",
+   "OwnerCon_4": " ",
+   "OwnerConta": "TESTOWNER 8064E7",
+   "PARCELNUM": "35-46-03-06-000",
+   "TaxYear": 2025
+  },
+  {
+   "AppraisedI": 336200,
+   "AppraisedL": 36400,
+   "AppraisedT": 372600,
+   "FID": 18,
+   "LandUseCod": 111,
+   "LandUseNam": "CASH-GRAIN OR GENERAL FARM \"QUALIFIED FOR CURRENT AGRICULTURAL USE VALUE\"",
+   "LocationAd": "TESTOWNER B927F0",
+   "OwnerCon_1": "TESTOWNER C7C997",
+   "OwnerCon_2": "DRESDEN",
+   "OwnerCon_3": "OH",
+   "OwnerCon_4": "43821",
+   "OwnerConta": "TESTOWNER D27457",
+   "PARCELNUM": "10-30-51-43-002",
+   "TaxYear": 2025
+  },
+  {
+   "AppraisedI": 0,
+   "AppraisedL": 4800,
+   "AppraisedT": 4800,
+   "FID": 19,
+   "LandUseCod": 400,
+   "LandUseNam": "COMMERCIAL - VACANT LAND",
+   "LocationAd": "TESTOWNER 600B25",
+   "OwnerCon_1": "TESTOWNER 7220D0",
+   "OwnerCon_2": "JACKSONVILLE",
+   "OwnerCon_3": "FL",
+   "OwnerCon_4": "32202",
+   "OwnerConta": "TESTOWNER FB95DE INC",
+   "PARCELNUM": "62-58-00-00-900",
+   "TaxYear": 2025
+  },
+  {
+   "AppraisedI": 0,
+   "AppraisedL": 3400,
+   "AppraisedT": 3400,
+   "FID": 20,
+   "LandUseCod": 400,
+   "LandUseNam": "COMMERCIAL - VACANT LAND",
+   "LocationAd": "TESTOWNER 6AA9B4",
+   "OwnerCon_1": "TESTOWNER 7220D0",
+   "OwnerCon_2": "JACKSONVILLE",
+   "OwnerCon_3": "FL",
+   "OwnerCon_4": "32202",
+   "OwnerConta": "TESTOWNER FB95DE INC",
+   "PARCELNUM": "62-57-02-16-900",
+   "TaxYear": 2025
+  },
+  {
+   "AppraisedI": 0,
+   "AppraisedL": 5200,
+   "AppraisedT": 5200,
+   "FID": 21,
+   "LandUseCod": 400,
+   "LandUseNam": "COMMERCIAL - VACANT LAND",
+   "LocationAd": "TESTOWNER 6AA9B4",
+   "OwnerCon_1": "TESTOWNER 7220D0",
+   "OwnerCon_2": "JACKSONVILLE",
+   "OwnerCon_3": "FL",
+   "OwnerCon_4": "32202",
+   "OwnerConta": "TESTOWNER FB95DE INC",
+   "PARCELNUM": "62-57-02-03-900",
+   "TaxYear": 2025
+  },
+  {
+   "AppraisedI": 0,
+   "AppraisedL": 4300,
+   "AppraisedT": 4300,
+   "FID": 22,
+   "LandUseCod": 400,
+   "LandUseNam": "COMMERCIAL - VACANT LAND",
+   "LocationAd": "TESTOWNER 992F74",
+   "OwnerCon_1": "TESTOWNER 7220D0",
+   "OwnerCon_2": "JACKSONVILLE",
+   "OwnerCon_3": "FL",
+   "OwnerCon_4": "32202",
+   "OwnerConta": "TESTOWNER FB95DE INC",
+   "PARCELNUM": "62-57-01-02-900",
+   "TaxYear": 2025
+  },
+  {
+   "AppraisedI": 0,
+   "AppraisedL": 6700,
+   "AppraisedT": 6700,
+   "FID": 23,
+   "LandUseCod": 400,
+   "LandUseNam": "COMMERCIAL - VACANT LAND",
+   "LocationAd": "TESTOWNER 992F74",
+   "OwnerCon_1": "TESTOWNER 7220D0",
+   "OwnerCon_2": "JACKSONVILLE",
+   "OwnerCon_3": "FL",
+   "OwnerCon_4": "32202",
+   "OwnerConta": "TESTOWNER FB95DE INC",
+   "PARCELNUM": "62-57-01-05-900",
+   "TaxYear": 2025
+  },
+  {
+   "AppraisedI": 0,
+   "AppraisedL": 100,
+   "AppraisedT": 100,
+   "FID": 24,
+   "LandUseCod": 499,
+   "LandUseNam": "OTHER COMMERCIAL STRUCTURES",
+   "LocationAd": "TESTOWNER 404BB9",
+   "OwnerCon_1": "TESTOWNER 0E2820",
+   "OwnerCon_2": "NEW CONCORD",
+   "OwnerCon_3": "OH",
+   "OwnerCon_4": "43762-1020",
+   "OwnerConta": "TESTOWNER 7D4CDA",
+   "PARCELNUM": "66-90-04-68-000",
+   "TaxYear": 2025
+  },
+  {
+   "AppraisedI": 0,
+   "AppraisedL": 300,
+   "AppraisedT": 300,
+   "FID": 25,
+   "LandUseCod": 101,
+   "LandUseNam": "CASH-GRAIN OR GENERAL FARM",
+   "LocationAd": "TESTOWNER 587DBB",
+   "OwnerCon_1": "TESTOWNER F7438B",
+   "OwnerCon_2": "NORWICH",
+   "OwnerCon_3": "OH",
+   "OwnerCon_4": "43767",
+   "OwnerConta": "TESTOWNER DFE462",
+   "PARCELNUM": "70-18-04-01-000",
+   "TaxYear": 2025
+  }
+ ],
+ "layer": "https://services5.arcgis.com/N1ybEAKiuuUIL8Mz/arcgis/rest/services/Parcel/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -82.0161223,
+    39.9848892
+   ]
+  },
+  {
+   "centroid": [
+    -82.0156827,
+    39.9849127
+   ]
+  },
+  {
+   "centroid": [
+    -82.0163153,
+    39.9851473
+   ]
+  },
+  {
+   "centroid": [
+    -82.0157605,
+    39.9854146
+   ]
+  },
+  {
+   "centroid": [
+    -82.0152894,
+    39.9853596
+   ]
+  },
+  {
+   "centroid": [
+    -82.0153575,
+    39.9850514
+   ]
+  },
+  {
+   "centroid": [
+    -81.9040086,
+    39.8809167
+   ]
+  },
+  {
+   "centroid": [
+    -82.0173999,
+    39.9063734
+   ]
+  },
+  {
+   "centroid": [
+    -82.1471139,
+    39.8340783
+   ]
+  },
+  {
+   "centroid": [
+    -82.0625771,
+    40.0414978
+   ]
+  },
+  {
+   "centroid": [
+    -81.9979754,
+    39.9776406
+   ]
+  },
+  {
+   "centroid": [
+    -81.77086,
+    40.1057703
+   ]
+  },
+  {
+   "centroid": [
+    -81.8830265,
+    39.9802748
+   ]
+  },
+  {
+   "centroid": [
+    -81.9995825,
+    39.9104439
+   ]
+  },
+  {
+   "centroid": [
+    -81.9986857,
+    39.9105449
+   ]
+  },
+  {
+   "centroid": [
+    -81.9987231,
+    39.912614
+   ]
+  },
+  {
+   "centroid": [
+    -82.1017957,
+    40.0327931
+   ]
+  },
+  {
+   "centroid": [
+    -82.0876382,
+    40.1092329
+   ]
+  },
+  {
+   "centroid": [
+    -82.0057303,
+    39.9090965
+   ]
+  },
+  {
+   "centroid": [
+    -82.0100358,
+    39.9102423
+   ]
+  },
+  {
+   "centroid": [
+    -82.0099735,
+    39.9121112
+   ]
+  },
+  {
+   "centroid": [
+    -82.0089722,
+    39.912381
+   ]
+  },
+  {
+   "centroid": [
+    -82.0094054,
+    39.9121081
+   ]
+  },
+  {
+   "centroid": [
+    -81.752647,
+    39.9404395
+   ]
+  },
+  {
+   "centroid": [
+    -81.9128407,
+    40.0067923
+   ]
+  }
+ ],
+ "where": "(TaxYear > 0) AND (1=1)"
+}

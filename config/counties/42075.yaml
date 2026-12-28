@@ -1,0 +1,30 @@
+source_id: pa.lebanon.parcels
+state: PA
+# Lebanon County (PA) tax parcels from the Lebanon City Authority/County GIS Department (ArcGIS
+# Online item LebCoTaxParcels, 52,276 rows; data last edited 2017-06-01; owner on 52,014): owner,
+# mailing address, situs address, assessed land / building / total values (total mapped). The layer has not
+# been refreshed since 2017: owners and values are those of mid-2017.
+layer_url: https://services1.arcgis.com/9TQ9L457YNtHSPdi/arcgis/rest/services/LebCoTaxParcels/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "075"}
+fields:
+  parcel_id: MAP_NUMBER    # '33-2315794-437480-0000'
+  owner1: OWNER
+  mail_line1: MAILING_AD
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIP_CODE
+  situs_line1: SITUS_ADDR
+  situs_state: {const: PA}
+  tax_year: {const: "2017"}   # data last edited 2017-06-01: the 2017 roll values
+  assessed_value: TOTAL_ASSE
+value_basis: "LAND_ASSES / BUILDING_A / TOTAL_ASSE = Lebanon County assessed land, building and total values (not market value). The layer's data were last edited 2017-06-01 and it has no roll-year field, so tax_year is the constant 2017, not the retrieval year. SALE_DATE / SALE_PRICE are not mapped. Only the total is mapped, as assessed_value: the adapter's land_value / bldg_value / total_value columns are appraised (market) values, so the assessed land and building parts are left out (as the Berks, Bucks and Chester configs do)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=4d3a5ed737b94505acb87eecbfd428c6
+  summary: "Lebanon County (PA) ArcGIS Online item 'LebCoTaxParcels' (owner lccgis; accessInformation 'LCCGIS'), public hosted feature service, no login, token or fee; 52,276 rows, data last edited 2017-06-01. licenseInfo (read 2026-12-18): 'Lebanon City Authority/County GIS Department. GIS Data Layers - All data, information, and maps are provided as is without warranty or any representation of accuracy, timeliness of completeness ... The County of Lebanon makes no warranties'; no resale, redistribution, commercial-use or mailing-list clause. The county's current TaxParcels service is reached only through a utility.arcgis.com credential proxy and is not used. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

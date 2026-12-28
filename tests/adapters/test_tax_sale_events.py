@@ -4,7 +4,7 @@ list prints, dated as printed or as of the list, on the lien's parcels."""
 from __future__ import annotations
 
 import json
-from datetime import date
+from datetime import UTC, date, datetime
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
@@ -21,6 +21,9 @@ from .test_liens import AT, _cfg
 
 FIX = Path(__file__).parents[1] / "fixtures" / "adapters"
 
+# Read after the last day any fixture prints: an event dated after the read is not written.
+AFTER_EVERY_LIST = datetime(2027, 12, 31, tzinfo=UTC)
+
 
 def _events(cls: Any, rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     body = json.dumps({"dataset": "abcd-1234", "where": "1=1", "rows": rows}).encode()
@@ -28,11 +31,12 @@ def _events(cls: Any, rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return [dict(r.row) for r in out if r.table == "tax_sale_event"]
 
 
-def _fixture_events(source_id: str) -> list[dict[str, Any]]:
+def _fixture_events(source_id: str, at: datetime = AT) -> list[dict[str, Any]]:
     cls = lien_adapter_for(load_lien_config(LIENS_DIR / f"{source_id}.yaml"))
     out = []
-    for path in sorted((FIX / source_id).glob("*.json")):
-        fetched = Fetched(source_id, path.as_uri(), AT, 200, path.read_bytes(), "")
+    held = FIX.parent / "held" / source_id  # a source that is held, so not registered
+    for path in sorted((held if held.exists() else FIX / source_id).glob("*.json")):
+        fetched = Fetched(source_id, path.as_uri(), at, 200, path.read_bytes(), "")
         out += [dict(r.row) for r in cls().normalize(fetched) if r.table == "tax_sale_event"]
     return out
 
@@ -149,7 +153,7 @@ def test_every_tax_sale_list_config_writes_events_from_its_fixtures() -> None:
                      if "tax_sale_events" in (yaml.safe_load(p.read_text()) or {}))  # fmt: skip
     assert len(configs) >= 30
     for source_id in configs:
-        ev = _fixture_events(source_id)
+        ev = _fixture_events(source_id, AFTER_EVERY_LIST)
         assert ev, source_id
         assert all(e["event"] in TAX_SALE_EVENTS and e["status_raw"].split(":")[0] in STAGES
                    for e in ev), source_id  # fmt: skip

@@ -1,0 +1,36 @@
+source_id: wa.grays_harbor.parcels
+state: WA
+# Grays Harbor County (WA) parcels with the assessor's record (61,732 rows, 60,889 with an owner,
+# on 2026-12-23, edited 2026-11-03), published by the county's Noxious Weed Control Board: owner,
+# mailing and property address, values, land use.
+layer_url: https://services3.arcgis.com/DFyRaSpv1Dj5z8yi/arcgis/rest/services/Parcels/FeatureServer/0
+filter: "PARCELATT > ' ' AND OWNER > ' '"
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "027"}
+use_restrictions: [no_commercial_name_address_lists]
+fields:
+  parcel_id: PARCELATT       # the 12-digit parcel number
+  tax_year: APR_YEAR
+  owner1: OWNER
+  mail_line1: ADDRESS
+  mail_line2: ADDRESS2
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIPCODE
+  situs_line1: SITUS
+  situs_state: {const: WA}
+  land_value: LANDVALUE
+  bldg_value: BLDGVALUE
+  total_value: MRKTVALUE
+  land_use_desc: LANDUSE     # '11 - Household - Single Unit' form
+  zoning: ZONING
+value_basis: "LANDVALUE / BLDGVALUE / MRKTVALUE = the Assessor's market land, building and total values (Washington assesses at 100% of true and fair value, RCW 84.40.030) for APR_YEAR."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=f451976f1cf34427b9c1046689f49936
+  summary: "Grays Harbor County Noxious Weed Control Board ArcGIS Online account, item 'Parcels' ('Grays Harbor county parcel layer'), public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed). Washington's Public Records Act, RCW 42.56.070(8), bars agencies from providing lists of individuals for commercial purposes (recorded as no_commercial_name_address_lists, as for the other WA counties)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

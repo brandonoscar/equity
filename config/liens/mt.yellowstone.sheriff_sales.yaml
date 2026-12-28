@@ -1,0 +1,39 @@
+source_id: mt.yellowstone.sheriff_sales
+state: MT
+county_fips: "30111"   # Yellowstone County (Billings)
+# Yellowstone County, MT Sheriff's 'Current Sheriff's Sale Schedule': every sale under a writ of
+# execution, a foreclosure decree or the abandoned mobile home law since January 2026, with the
+# control number, status, date, address, district court case number and what is sold (real
+# property, a mobile home, vehicles). The parties are only in the notice PDFs, which are not
+# read, so the property is found by its address (CITED PROPERTY). One EXECUTION instrument per
+# control number, dated by its latest sale date; earlier dates of a postponed sale are kept in
+# the source record. The opening bid, where the notes print one, stays there too: it is not
+# stated to be the debt. Refreshed whole and snapshotted daily ("*.sheriff_sales").
+# Debt kind: foreclosure.
+api: listing
+parser: yellowstone_sales
+url: https://www.yellowstonecountymt.gov/sheriff/sheriffsales.asp
+address_split: {field: address, prefix: prop_, form: street_city}   # 'STREET, City'
+date_field: sale_date
+uid: control_number
+doc_type: EXECUTION
+doc_type_raw: {field: kind}
+forced_sale:
+  sale_type: other   # the page does not say which lien each sale forecloses
+  date: sale_date
+  status:
+    field: outcome
+    map: {'POSTPONE': postponed, 'CANCELL?ED': cancelled, 'SALE COMPLETED': held}
+    default: scheduled
+    unmatched: unknown
+parties:
+  - role: other                 # the property for sale; the debtors are not named on the page
+    const: CITED PROPERTY
+    address: {line1: prop_line1, city: prop_city, state_const: MT}
+extra_pii: [address, notes]
+terms:
+  url: https://www.yellowstonecountymt.gov/TermsOfService.asp
+  summary: "Yellowstone County MT Sheriff's sale schedule on yellowstonecountymt.gov, no login, CAPTCHA or fee. The site's Terms of Service (read 2026-12-23) cover warranty, liability, links and passwords and say nothing about automated access, copying or reuse. robots.txt allows the paths read, for all agents, with Crawl-delay: 10 (kept in config/sources.yaml)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

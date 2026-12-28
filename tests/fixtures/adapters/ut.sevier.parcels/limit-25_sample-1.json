@@ -1,0 +1,508 @@
+{
+ "attributes": [
+  {
+   "Mailing_Address_City": "SIGURD",
+   "Mailing_Address_Line_1": "7334 TEST ST",
+   "Mailing_Address_State": "UT",
+   "Mailing_Address_Zip": "846570157",
+   "Market_Value_Improvements": "0.00",
+   "Market_Value_Land": "146880.00",
+   "OBJECTID": 1,
+   "Owner_Name": "TESTOWNER 40C5EE",
+   "Parcel_Number": "4-108-6",
+   "Situs_Address": "",
+   "Tax_Year": "2026",
+   "Taxable_Value": "5954.00"
+  },
+  {
+   "Mailing_Address_City": "SAINT GEORGE",
+   "Mailing_Address_Line_1": "2780 TEST ST",
+   "Mailing_Address_State": "UT",
+   "Mailing_Address_Zip": "84790",
+   "Market_Value_Improvements": "0.00",
+   "Market_Value_Land": "96390.00",
+   "OBJECTID": 2,
+   "Owner_Name": "TESTOWNER D6CB22",
+   "Parcel_Number": "4-108-7",
+   "Situs_Address": "",
+   "Tax_Year": "2026",
+   "Taxable_Value": "96390.00"
+  },
+  {
+   "Mailing_Address_City": "AMERICAN FORK",
+   "Mailing_Address_Line_1": "5300 TEST ST",
+   "Mailing_Address_State": "UT",
+   "Mailing_Address_Zip": "84003",
+   "Market_Value_Improvements": "0.00",
+   "Market_Value_Land": "56568.00",
+   "OBJECTID": 3,
+   "Owner_Name": "TESTOWNER 4DCFA2",
+   "Parcel_Number": "4-108-2",
+   "Situs_Address": "",
+   "Tax_Year": "2026",
+   "Taxable_Value": "1961.00"
+  },
+  {
+   "Mailing_Address_City": "RICHFIELD",
+   "Mailing_Address_Line_1": "5453 TEST ST",
+   "Mailing_Address_State": "UT",
+   "Mailing_Address_Zip": "84701",
+   "Market_Value_Improvements": "0.00",
+   "Market_Value_Land": "42216.00",
+   "OBJECTID": 4,
+   "Owner_Name": "TESTOWNER BDA999 LLC",
+   "Parcel_Number": "4-107-4",
+   "Situs_Address": "",
+   "Tax_Year": "2026",
+   "Taxable_Value": "500.00"
+  },
+  {
+   "Mailing_Address_City": "SIGURD",
+   "Mailing_Address_Line_1": "3067 TEST ST",
+   "Mailing_Address_State": "UT",
+   "Mailing_Address_Zip": "84657",
+   "Market_Value_Improvements": "203671.00",
+   "Market_Value_Land": "46549.00",
+   "OBJECTID": 5,
+   "Owner_Name": "TESTOWNER D914D3",
+   "Parcel_Number": "3-171-1",
+   "Situs_Address": "4855 TEST ST",
+   "Tax_Year": "2026",
+   "Taxable_Value": "137621.00"
+  },
+  {
+   "Mailing_Address_City": "SIGURD",
+   "Mailing_Address_Line_1": "2981 TEST ST",
+   "Mailing_Address_State": "UT",
+   "Mailing_Address_Zip": "84657",
+   "Market_Value_Improvements": "160599.00",
+   "Market_Value_Land": "48264.00",
+   "OBJECTID": 6,
+   "Owner_Name": "TESTOWNER 51743E",
+   "Parcel_Number": "3-171-3",
+   "Situs_Address": "4177 TEST ST",
+   "Tax_Year": "2026",
+   "Taxable_Value": "114874.00"
+  },
+  {
+   "Mailing_Address_City": "SIGURD",
+   "Mailing_Address_Line_1": "1263 TEST ST",
+   "Mailing_Address_State": "UT",
+   "Mailing_Address_Zip": "84657",
+   "Market_Value_Improvements": "170144.00",
+   "Market_Value_Land": "46549.00",
+   "OBJECTID": 7,
+   "Owner_Name": "TESTOWNER 14C09B",
+   "Parcel_Number": "3-171-2",
+   "Situs_Address": "3904 TEST ST",
+   "Tax_Year": "2026",
+   "Taxable_Value": "119181.00"
+  },
+  {
+   "Mailing_Address_City": "FREDONIA",
+   "Mailing_Address_Line_1": "317 TEST ST",
+   "Mailing_Address_State": "AZ",
+   "Mailing_Address_Zip": "86022",
+   "Market_Value_Improvements": "0.00",
+   "Market_Value_Land": "47794.00",
+   "OBJECTID": 8,
+   "Owner_Name": "TESTOWNER 2EF53E",
+   "Parcel_Number": "3-171-5",
+   "Situs_Address": "6474 TEST ST",
+   "Tax_Year": "2026",
+   "Taxable_Value": "47794.00"
+  },
+  {
+   "Mailing_Address_City": "SIGURD",
+   "Mailing_Address_Line_1": "946 TEST ST",
+   "Mailing_Address_State": "UT",
+   "Mailing_Address_Zip": "84657",
+   "Market_Value_Improvements": "173551.00",
+   "Market_Value_Land": "46287.00",
+   "OBJECTID": 9,
+   "Owner_Name": "TESTOWNER 8CEB37",
+   "Parcel_Number": "3-171-4",
+   "Situs_Address": "5868 TEST ST",
+   "Tax_Year": "2026",
+   "Taxable_Value": "120911.00"
+  },
+  {
+   "Mailing_Address_City": "FREDONIA",
+   "Mailing_Address_Line_1": "317 TEST ST",
+   "Mailing_Address_State": "AZ",
+   "Mailing_Address_Zip": "86022",
+   "Market_Value_Improvements": "219493.00",
+   "Market_Value_Land": "49164.00",
+   "OBJECTID": 10,
+   "Owner_Name": "TESTOWNER 2EF53E",
+   "Parcel_Number": "3-171-6",
+   "Situs_Address": "3826 TEST ST",
+   "Tax_Year": "2026",
+   "Taxable_Value": "268657.00"
+  },
+  {
+   "Mailing_Address_City": "SIGURD",
+   "Mailing_Address_Line_1": "2414 TEST ST",
+   "Mailing_Address_State": "UT",
+   "Mailing_Address_Zip": "84657",
+   "Market_Value_Improvements": "0.00",
+   "Market_Value_Land": "297950.00",
+   "OBJECTID": 11,
+   "Owner_Name": "TESTOWNER D7E350",
+   "Parcel_Number": "4-186-12",
+   "Situs_Address": "",
+   "Tax_Year": "2026",
+   "Taxable_Value": "10883.00"
+  },
+  {
+   "Mailing_Address_City": "SIGURD",
+   "Mailing_Address_Line_1": "2414 TEST ST",
+   "Mailing_Address_State": "UT",
+   "Mailing_Address_Zip": "84657",
+   "Market_Value_Improvements": "541955.00",
+   "Market_Value_Land": "58639.00",
+   "OBJECTID": 12,
+   "Owner_Name": "TESTOWNER D7E350",
+   "Parcel_Number": "2-S10-43",
+   "Situs_Address": "4526 TEST ST",
+   "Tax_Year": "2026",
+   "Taxable_Value": "367240.00"
+  },
+  {
+   "Mailing_Address_City": "SIGURD",
+   "Mailing_Address_Line_1": "2414 TEST ST",
+   "Mailing_Address_State": "UT",
+   "Mailing_Address_Zip": "84657",
+   "Market_Value_Improvements": "0.00",
+   "Market_Value_Land": "13375.00",
+   "OBJECTID": 13,
+   "Owner_Name": "TESTOWNER D7E350",
+   "Parcel_Number": "2-S10-22",
+   "Situs_Address": "",
+   "Tax_Year": "2026",
+   "Taxable_Value": "1062.00"
+  },
+  {
+   "Mailing_Address_City": "SIGURD",
+   "Mailing_Address_Line_1": "4587 TEST ST",
+   "Mailing_Address_State": "UT",
+   "Mailing_Address_Zip": "84657",
+   "Market_Value_Improvements": "0.00",
+   "Market_Value_Land": "182432.00",
+   "OBJECTID": 14,
+   "Owner_Name": "TESTOWNER B30FDE",
+   "Parcel_Number": "4-108-4",
+   "Situs_Address": "",
+   "Tax_Year": "2026",
+   "Taxable_Value": "6942.00"
+  },
+  {
+   "Mailing_Address_City": "SIGURD",
+   "Mailing_Address_Line_1": "9035 TEST ST",
+   "Mailing_Address_State": "UT",
+   "Mailing_Address_Zip": "84657",
+   "Market_Value_Improvements": "0.00",
+   "Market_Value_Land": "82756.00",
+   "OBJECTID": 15,
+   "Owner_Name": "TESTOWNER 51BE07",
+   "Parcel_Number": "4-108-3",
+   "Situs_Address": "",
+   "Tax_Year": "2026",
+   "Taxable_Value": "2342.00"
+  },
+  {
+   "Mailing_Address_City": "SIGURD",
+   "Mailing_Address_Line_1": "2414 TEST ST",
+   "Mailing_Address_State": "UT",
+   "Mailing_Address_Zip": "84657",
+   "Market_Value_Improvements": "0.00",
+   "Market_Value_Land": "99674.00",
+   "OBJECTID": 16,
+   "Owner_Name": "TESTOWNER 5F4A52",
+   "Parcel_Number": "4-186-11",
+   "Situs_Address": "",
+   "Tax_Year": "2026",
+   "Taxable_Value": "2957.00"
+  },
+  {
+   "Mailing_Address_City": "RICHFIELD",
+   "Mailing_Address_Line_1": "727 TEST ST",
+   "Mailing_Address_State": "UT",
+   "Mailing_Address_Zip": "84701",
+   "Market_Value_Improvements": "265979.00",
+   "Market_Value_Land": "151460.00",
+   "OBJECTID": 17,
+   "Owner_Name": "TESTOWNER 39C8E5",
+   "Parcel_Number": "2-S10-3",
+   "Situs_Address": "3048 TEST ST",
+   "Tax_Year": "2026",
+   "Taxable_Value": "188533.00"
+  },
+  {
+   "Mailing_Address_City": "SALT LAKE CITY",
+   "Mailing_Address_Line_1": "7214 TEST ST",
+   "Mailing_Address_State": "UT",
+   "Mailing_Address_Zip": "84150",
+   "Market_Value_Improvements": "0.00",
+   "Market_Value_Land": "43362.00",
+   "OBJECTID": 18,
+   "Owner_Name": "TESTOWNER 9103F8",
+   "Parcel_Number": "2-S10-29",
+   "Situs_Address": "",
+   "Tax_Year": "2026",
+   "Taxable_Value": "43362.00"
+  },
+  {
+   "Mailing_Address_City": "SIGURD",
+   "Mailing_Address_Line_1": "8192 TEST ST",
+   "Mailing_Address_State": "UT",
+   "Mailing_Address_Zip": "84657",
+   "Market_Value_Improvements": "67605.00",
+   "Market_Value_Land": "55428.00",
+   "OBJECTID": 19,
+   "Owner_Name": "TESTOWNER 7751D9",
+   "Parcel_Number": "2-S10-28",
+   "Situs_Address": "4798 TEST ST",
+   "Tax_Year": "2026",
+   "Taxable_Value": "67668.00"
+  },
+  {
+   "Mailing_Address_City": "NUEVO",
+   "Mailing_Address_Line_1": "8264 TEST ST",
+   "Mailing_Address_State": "CA",
+   "Mailing_Address_Zip": "92567",
+   "Market_Value_Improvements": "168042.00",
+   "Market_Value_Land": "52502.00",
+   "OBJECTID": 20,
+   "Owner_Name": "TESTOWNER F9A747",
+   "Parcel_Number": "2-S10-27",
+   "Situs_Address": "1878 TEST ST",
+   "Tax_Year": "2026",
+   "Taxable_Value": "220544.00"
+  },
+  {
+   "Mailing_Address_City": "SALT LAKE CITY",
+   "Mailing_Address_Line_1": "6871 TEST ST",
+   "Mailing_Address_State": "UT",
+   "Mailing_Address_Zip": "84150",
+   "Market_Value_Improvements": "0.00",
+   "Market_Value_Land": "52502.00",
+   "OBJECTID": 21,
+   "Owner_Name": "TESTOWNER 082829",
+   "Parcel_Number": "2-S10-30",
+   "Situs_Address": "8324 TEST ST",
+   "Tax_Year": "2026",
+   "Taxable_Value": "52502.00"
+  },
+  {
+   "Mailing_Address_City": "SIGURD",
+   "Mailing_Address_Line_1": "3396 TEST ST",
+   "Mailing_Address_State": "UT",
+   "Mailing_Address_Zip": "84657",
+   "Market_Value_Improvements": "35786.00",
+   "Market_Value_Land": "53197.00",
+   "OBJECTID": 22,
+   "Owner_Name": "TESTOWNER AD049C",
+   "Parcel_Number": "2-S10-26",
+   "Situs_Address": "4261 TEST ST",
+   "Tax_Year": "2026",
+   "Taxable_Value": "48940.00"
+  },
+  {
+   "Mailing_Address_City": "SIGURD",
+   "Mailing_Address_Line_1": "8686 TEST ST",
+   "Mailing_Address_State": "UT",
+   "Mailing_Address_Zip": "84657",
+   "Market_Value_Improvements": "459729.00",
+   "Market_Value_Land": "87992.00",
+   "OBJECTID": 23,
+   "Owner_Name": "TESTOWNER B94B06",
+   "Parcel_Number": "2-S10-20",
+   "Situs_Address": "3604 TEST ST",
+   "Tax_Year": "2026",
+   "Taxable_Value": "315193.00"
+  },
+  {
+   "Mailing_Address_City": "SIGURD",
+   "Mailing_Address_Line_1": "5779 TEST ST",
+   "Mailing_Address_State": "UT",
+   "Mailing_Address_Zip": "84657",
+   "Market_Value_Improvements": "0.00",
+   "Market_Value_Land": "162905.00",
+   "OBJECTID": 24,
+   "Owner_Name": "TESTOWNER 8A17D5",
+   "Parcel_Number": "2-S10-44",
+   "Situs_Address": "",
+   "Tax_Year": "2026",
+   "Taxable_Value": "4056.00"
+  },
+  {
+   "Mailing_Address_City": "RICHFIELD",
+   "Mailing_Address_Line_1": "1335 TEST ST",
+   "Mailing_Address_State": "UT",
+   "Mailing_Address_Zip": "847012158",
+   "Market_Value_Improvements": "0.00",
+   "Market_Value_Land": "6800.00",
+   "OBJECTID": 25,
+   "Owner_Name": "TESTOWNER 4F9661",
+   "Parcel_Number": "4-108-1",
+   "Situs_Address": "",
+   "Tax_Year": "2026",
+   "Taxable_Value": "6800.00"
+  }
+ ],
+ "layer": "https://services6.arcgis.com/yVGfJlcJzFU5V5RT/arcgis/rest/services/Parcels_2025/FeatureServer/76",
+ "shapes": [
+  {
+   "centroid": [
+    -111.9592186,
+    38.8679177
+   ]
+  },
+  {
+   "centroid": [
+    -111.9593816,
+    38.8658283
+   ]
+  },
+  {
+   "centroid": [
+    -111.9594875,
+    38.8587673
+   ]
+  },
+  {
+   "centroid": [
+    -111.9583255,
+    38.8415619
+   ]
+  },
+  {
+   "centroid": [
+    -111.9765426,
+    38.8337475
+   ]
+  },
+  {
+   "centroid": [
+    -111.9761724,
+    38.834128
+   ]
+  },
+  {
+   "centroid": [
+    -111.9761024,
+    38.8337866
+   ]
+  },
+  {
+   "centroid": [
+    -111.9759072,
+    38.8344478
+   ]
+  },
+  {
+   "centroid": [
+    -111.9756418,
+    38.83411
+   ]
+  },
+  {
+   "centroid": [
+    -111.9752374,
+    38.8344574
+   ]
+  },
+  {
+   "centroid": [
+    -111.9773338,
+    38.8373786
+   ]
+  },
+  {
+   "centroid": [
+    -111.975088,
+    38.8388466
+   ]
+  },
+  {
+   "centroid": [
+    -111.9751711,
+    38.8376246
+   ]
+  },
+  {
+   "centroid": [
+    -111.9587123,
+    38.8617672
+   ]
+  },
+  {
+   "centroid": [
+    -111.9588192,
+    38.8601295
+   ]
+  },
+  {
+   "centroid": [
+    -111.9783502,
+    38.8339589
+   ]
+  },
+  {
+   "centroid": [
+    -111.9770802,
+    38.8348182
+   ]
+  },
+  {
+   "centroid": [
+    -111.9702458,
+    38.8388674
+   ]
+  },
+  {
+   "centroid": [
+    -111.9706692,
+    38.8388461
+   ]
+  },
+  {
+   "centroid": [
+    -111.9712007,
+    38.8388486
+   ]
+  },
+  {
+   "centroid": [
+    -111.9699059,
+    38.8388721
+   ]
+  },
+  {
+   "centroid": [
+    -111.9717164,
+    38.8388087
+   ]
+  },
+  {
+   "centroid": [
+    -111.9706259,
+    38.8381843
+   ]
+  },
+  {
+   "centroid": [
+    -111.9727267,
+    38.8377289
+   ]
+  },
+  {
+   "centroid": [
+    -111.9568502,
+    38.8546303
+   ]
+  }
+ ],
+ "where": "1=1"
+}

@@ -1,0 +1,37 @@
+source_id: mi.muskegon.parcels
+state: MI
+# Muskegon County (MI) 'Parcel Points' (Layers/Parcels_Base FeatureServer layer 9 on the
+# County's own gis.muskegoncountygis.com server; 84,818 rows on 2026-12-22, PIN on every row,
+# Owner_Name1 on 84,809, Owner_Address on 84,484, Property_Address_Combined on 84,201): one
+# point per tax parcel with the equalization record: owner, owner mailing address, property
+# address, assessed value, SEV, taxable value, principal residence exemption percent and
+# property class. The polygon layers of the same service (6-8) carry the same attributes.
+layer_url: https://gis.muskegoncountygis.com/arcgis/rest/services/Layers/Parcels_Base/FeatureServer/9
+order_by: OBJECTID
+location: point             # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "121"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PIN         # '61-08-016-200-0004-00' (PIN_No_Cnty drops the county prefix)
+  owner1: Owner_Name1
+  mail_line1: Owner_Address
+  mail_city: Owner_Address_City
+  mail_state: Owner_Address_State
+  mail_zip: Owner_Address_ZipCode
+  situs_line1: Property_Address_Combined
+  situs_city: Property_Address_City
+  situs_state: Property_Address_State
+  situs_zip: Property_Address_ZipCode
+  land_use_code: Property_Class_Code       # '401'
+  land_use_desc: Property_Class_Description
+  assessed_value: State_Equalized_Value
+  homestead: PRE_Homestead_Pct
+value_basis: "State_Equalized_Value = state equalized value (Michigan: 50% of true cash value, MCL 211.27a); above 0 on 79,704 rows. Assessed_Value (equal to SEV where the county equalization factor is 1.0) and Taxable_Value (capped under Proposal A) are not mapped. PRE_Homestead_Pct = principal residence exemption percent (above 0 on 55,086 rows), mapped as homestead (> 0). The layer has no roll-year field, so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year."
+terms:
+  url: https://gis.muskegoncountygis.com/portal/home/item.html?id=dfb591f914fb41139cfd96277b2480eb
+  summary: "Muskegon County GIS Enterprise Portal (the County's own ArcGIS Enterprise on gis.muskegoncountygis.com) item 'Parcels_Base' ('Web and Feature service for the Parcel Base services', owner AGSAdmin), public, no login, token or fee; the same server's Property_Viewer folder needs a token and is not used. The item, the service and the portal have no description, licenseInfo, accessInformation or copyright text (read 2026-12-22); no use restriction found. gis.muskegoncountygis.com/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

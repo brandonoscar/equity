@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "Deed_Book": "67",
+   "Deed_Page": "23",
+   "Homestead": 0,
+   "OBJECTID": 15017113,
+   "Owner_Name": "TESTOWNER DBD098 INC",
+   "Property_A": "TESTOWNER C7A5C1",
+   "SaleDate2": null,
+   "TAXIDNUM": "17-02-01.2",
+   "Total_Valu": 40560
+  },
+  {
+   "Deed_Book": "64",
+   "Deed_Page": "445",
+   "Homestead": 2018,
+   "OBJECTID": 15017114,
+   "Owner_Name": "TESTOWNER CB7559",
+   "Property_A": "TESTOWNER F4C541",
+   "SaleDate2": null,
+   "TAXIDNUM": "28-01-26.1",
+   "Total_Valu": 25280
+  },
+  {
+   "Deed_Book": "74",
+   "Deed_Page": "357",
+   "Homestead": 2010,
+   "OBJECTID": 15017115,
+   "Owner_Name": "TESTOWNER A859EA",
+   "Property_A": "TESTOWNER 241705",
+   "SaleDate2": null,
+   "TAXIDNUM": "52-07-05.3",
+   "Total_Valu": 26800
+  },
+  {
+   "Deed_Book": "60",
+   "Deed_Page": "162",
+   "Homestead": 2018,
+   "OBJECTID": 15017116,
+   "Owner_Name": "TESTOWNER 33A7C0",
+   "Property_A": "TESTOWNER 96D01B",
+   "SaleDate2": null,
+   "TAXIDNUM": "14-14-09",
+   "Total_Valu": 13920
+  },
+  {
+   "Deed_Book": "19",
+   "Deed_Page": "103",
+   "Homestead": 0,
+   "OBJECTID": 15017117,
+   "Owner_Name": "TESTOWNER 3A72A8",
+   "Property_A": " ",
+   "SaleDate2": null,
+   "TAXIDNUM": "14-10-01",
+   "Total_Valu": 5840
+  },
+  {
+   "Deed_Book": "0",
+   "Deed_Page": "0",
+   "Homestead": 0,
+   "OBJECTID": 15017118,
+   "Owner_Name": "TESTOWNER 7ACA0D",
+   "Property_A": "TESTOWNER B3E15C",
+   "SaleDate2": null,
+   "TAXIDNUM": "14-09-05",
+   "Total_Valu": 82960
+  },
+  {
+   "Deed_Book": "0",
+   "Deed_Page": "0",
+   "Homestead": 0,
+   "OBJECTID": 15017119,
+   "Owner_Name": "TESTOWNER 7ACA0D",
+   "Property_A": " ",
+   "SaleDate2": null,
+   "TAXIDNUM": "14-09-06",
+   "Total_Valu": 4800
+  },
+  {
+   "Deed_Book": "T",
+   "Deed_Page": "7-538",
+   "Homestead": 0,
+   "OBJECTID": 15017120,
+   "Owner_Name": "TESTOWNER BE8305",
+   "Property_A": "TESTOWNER E0900E",
+   "SaleDate2": null,
+   "TAXIDNUM": "22-08-03",
+   "Total_Valu": 12000
+  },
+  {
+   "Deed_Book": "E5",
+   "Deed_Page": "595",
+   "Homestead": 0,
+   "OBJECTID": 15017121,
+   "Owner_Name": "TESTOWNER 0E06BA",
+   "Property_A": "TESTOWNER FBC62A",
+   "SaleDate2": null,
+   "TAXIDNUM": "22-08-05",
+   "Total_Valu": 66800
+  },
+  {
+   "Deed_Book": "Z",
+   "Deed_Page": "6-121",
+   "Homestead": 0,
+   "OBJECTID": 15017122,
+   "Owner_Name": "TESTOWNER E7A692",
+   "Property_A": "TESTOWNER B7D100",
+   "SaleDate2": null,
+   "TAXIDNUM": "22-13-03",
+   "Total_Valu": 12480
+  },
+  {
+   "Deed_Book": "53",
+   "Deed_Page": "446",
+   "Homestead": 2018,
+   "OBJECTID": 15017123,
+   "Owner_Name": "TESTOWNER 92683A",
+   "Property_A": "TESTOWNER 5102A7",
+   "SaleDate2": null,
+   "TAXIDNUM": "25-05-14",
+   "Total_Valu": 18320
+  },
+  {
+   "Deed_Book": " ",
+   "Deed_Page": " ",
+   "Homestead": 0,
+   "OBJECTID": 15017124,
+   "Owner_Name": " ",
+   "Property_A": " ",
+   "SaleDate2": null,
+   "TAXIDNUM": "25-05-08",
+   "Total_Valu": 0
+  },
+  {
+   "Deed_Book": "384",
+   "Deed_Page": "750",
+   "Homestead": 2010,
+   "OBJECTID": 15017125,
+   "Owner_Name": "TESTOWNER 8805C5",
+   "Property_A": "TESTOWNER 2786BC",
+   "SaleDate2": null,
+   "TAXIDNUM": "04-10-31",
+   "Total_Valu": 14480
+  },
+  {
+   "Deed_Book": "F",
+   "Deed_Page": "8-595",
+   "Homestead": 0,
+   "OBJECTID": 15017126,
+   "Owner_Name": "TESTOWNER 1804C4 CO",
+   "Property_A": " ",
+   "SaleDate2": null,
+   "TAXIDNUM": "04-12-49",
+   "Total_Valu": 1200
+  },
+  {
+   "Deed_Book": "T",
+   "Deed_Page": "7-218",
+   "Homestead": 0,
+   "OBJECTID": 15017127,
+   "Owner_Name": "TESTOWNER A00EDB CORP",
+   "Property_A": " ",
+   "SaleDate2": null,
+   "TAXIDNUM": "04-12-54",
+   "Total_Valu": 2160
+  },
+  {
+   "Deed_Book": "375",
+   "Deed_Page": "30",
+   "Homestead": 0,
+   "OBJECTID": 15017128,
+   "Owner_Name": "TESTOWNER 8A00D0",
+   "Property_A": " ",
+   "SaleDate2": null,
+   "TAXIDNUM": "04-07-02",
+   "Total_Valu": 20480
+  },
+  {
+   "Deed_Book": "83",
+   "Deed_Page": "403",
+   "Homestead": 2018,
+   "OBJECTID": 15017129,
+   "Owner_Name": "TESTOWNER E9B2D3",
+   "Property_A": "TESTOWNER C6705D",
+   "SaleDate2": null,
+   "TAXIDNUM": "34-05-32.1",
+   "Total_Valu": 27040
+  },
+  {
+   "Deed_Book": "12",
+   "Deed_Page": "18",
+   "Homestead": 0,
+   "OBJECTID": 15017130,
+   "Owner_Name": "TESTOWNER 446F26",
+   "Property_A": "TESTOWNER 2DE6DB",
+   "SaleDate2": null,
+   "TAXIDNUM": "34-03-03",
+   "Total_Valu": 28320
+  },
+  {
+   "Deed_Book": "Z",
+   "Deed_Page": "7-105",
+   "Homestead": 0,
+   "OBJECTID": 15017131,
+   "Owner_Name": "TESTOWNER 886A1C",
+   "Property_A": "TESTOWNER 1995A7",
+   "SaleDate2": null,
+   "TAXIDNUM": "34-05-11",
+   "Total_Valu": 2960
+  },
+  {
+   "Deed_Book": "85",
+   "Deed_Page": "606",
+   "Homestead": 2018,
+   "OBJECTID": 15017132,
+   "Owner_Name": "TESTOWNER 847C7E",
+   "Property_A": "TESTOWNER 181D8D",
+   "SaleDate2": null,
+   "TAXIDNUM": "34-08-47.2",
+   "Total_Valu": 39360
+  },
+  {
+   "Deed_Book": "84",
+   "Deed_Page": "54",
+   "Homestead": 0,
+   "OBJECTID": 15017133,
+   "Owner_Name": "TESTOWNER ED29DC",
+   "Property_A": " ",
+   "SaleDate2": null,
+   "TAXIDNUM": "36-01-04.1",
+   "Total_Valu": 320
+  },
+  {
+   "Deed_Book": "59",
+   "Deed_Page": "67",
+   "Homestead": 0,
+   "OBJECTID": 15017134,
+   "Owner_Name": "TESTOWNER C50519",
+   "Property_A": " ",
+   "SaleDate2": null,
+   "TAXIDNUM": "23-02-07",
+   "Total_Valu": 8560
+  },
+  {
+   "Deed_Book": "47",
+   "Deed_Page": "340",
+   "Homestead": 2010,
+   "OBJECTID": 15017135,
+   "Owner_Name": "TESTOWNER 7A8D53",
+   "Property_A": "TESTOWNER BE7B82",
+   "SaleDate2": null,
+   "TAXIDNUM": "23-05-15",
+   "Total_Valu": 20800
+  },
+  {
+   "Deed_Book": "79",
+   "Deed_Page": "358",
+   "Homestead": 2018,
+   "OBJECTID": 15017136,
+   "Owner_Name": "TESTOWNER A06F70",
+   "Property_A": "TESTOWNER 202790",
+   "SaleDate2": null,
+   "TAXIDNUM": "38-08-23.1",
+   "Total_Valu": 25760
+  },
+  {
+   "Deed_Book": "64",
+   "Deed_Page": "395",
+   "Homestead": 2018,
+   "OBJECTID": 15017137,
+   "Owner_Name": "TESTOWNER 045881",
+   "Property_A": "TESTOWNER 94FC1F",
+   "SaleDate2": null,
+   "TAXIDNUM": "51-11-71",
+   "Total_Valu": 11600
+  }
+ ],
+ "layer": "https://services3.arcgis.com/liWtJPxLI3mlx8pH/arcgis/rest/services/Property_Lines/FeatureServer/1",
+ "shapes": [
+  {
+   "centroid": [
+    -77.997555,
+    40.4909716
+   ]
+  },
+  {
+   "centroid": [
+    -77.9275014,
+    40.4386759
+   ]
+  },
+  {
+   "centroid": [
+    -78.0721391,
+    40.7145277
+   ]
+  },
+  {
+   "centroid": [
+    -78.1033781,
+    40.6364522
+   ]
+  },
+  {
+   "centroid": [
+    -78.0126191,
+    40.6814295
+   ]
+  },
+  {
+   "centroid": [
+    -78.0482889,
+    40.6739393
+   ]
+  },
+  {
+   "centroid": [
+    -78.0450788,
+    40.6740987
+   ]
+  },
+  {
+   "centroid": [
+    -77.8775653,
+    40.6952521
+   ]
+  },
+  {
+   "centroid": [
+    -77.8665913,
+    40.6956915
+   ]
+  },
+  {
+   "centroid": [
+    -77.8795532,
+    40.6806935
+   ]
+  },
+  {
+   "centroid": [
+    -78.0257487,
+    40.6032306
+   ]
+  },
+  {
+   "centroid": [
+    -78.0582573,
+    40.6018286
+   ]
+  },
+  {
+   "centroid": [
+    -77.9203501,
+    40.4501036
+   ]
+  },
+  {
+   "centroid": [
+    -77.917911,
+    40.4334997
+   ]
+  },
+  {
+   "centroid": [
+    -77.9212436,
+    40.4289227
+   ]
+  },
+  {
+   "centroid": [
+    -77.9051491,
+    40.4853149
+   ]
+  },
+  {
+   "centroid": [
+    -77.9603105,
+    40.5464621
+   ]
+  },
+  {
+   "centroid": [
+    -77.9254243,
+    40.579745
+   ]
+  },
+  {
+   "centroid": [
+    -77.9622861,
+    40.5565853
+   ]
+  },
+  {
+   "centroid": [
+    -77.9727128,
+    40.5268114
+   ]
+  },
+  {
+   "centroid": [
+    -78.1350672,
+    40.4449984
+   ]
+  },
+  {
+   "centroid": [
+    -78.0034673,
+    40.4577088
+   ]
+  },
+  {
+   "centroid": [
+    -78.0634208,
+    40.4401545
+   ]
+  },
+  {
+   "centroid": [
+    -78.1111026,
+    40.5414964
+   ]
+  },
+  {
+   "centroid": [
+    -78.0794525,
+    40.4546249
+   ]
+  }
+ ],
+ "where": "1=1"
+}

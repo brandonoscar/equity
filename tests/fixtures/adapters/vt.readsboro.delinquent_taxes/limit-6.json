@@ -1,0 +1,35 @@
+{
+ "rows": [
+  {
+   "parcel_no": "ALPS050-254",
+   "taxpayer": "TESTOWNER E1F289 LLC",
+   "unpaid": "392.67"
+  },
+  {
+   "parcel_no": "VEMN504-",
+   "taxpayer": "TESTOWNER 19CCB0",
+   "unpaid": "572.72"
+  },
+  {
+   "parcel_no": "ALPS080-017",
+   "taxpayer": "TESTOWNER C1CF55",
+   "unpaid": "412.27"
+  },
+  {
+   "parcel_no": "T25X310-",
+   "taxpayer": "TESTOWNER 0BA3E0",
+   "unpaid": "1,050.08"
+  },
+  {
+   "parcel_no": "ALPS010-015",
+   "taxpayer": "TESTOWNER DC4F0C",
+   "unpaid": "2,343.87"
+  },
+  {
+   "parcel_no": "T32X250-",
+   "taxpayer": "TESTOWNER 29F2BF",
+   "unpaid": "1,192.18"
+  }
+ ],
+ "url": "https://readsborovt.org/uploads/2025-town-report-final.pdf"
+}

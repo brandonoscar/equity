@@ -1,0 +1,61 @@
+source_id: mo.greene.excess_proceeds
+state: MO
+county_fips: "29077"   # Greene County (Springfield)
+# Greene County Collector, tax sale 'Status' files for the sales still open (now August 2025 and
+# August 2026): each certificate sold, with parcel, owner, certificate number, tax and cost, bid,
+# surplus (bid less tax and cost), buyer and what happened since (redeemed, or a collector's deed
+# issued, with the date). The county updates them; a closed year's file is marked 'final' and is no
+# longer read. SURPLUS FUNDS: held by the county for the publicized owner (RSMo 140.230) and, the
+# county says, 'not disbursable if the certificate is redeemed', so redeemed (and cancelled) certificates are left
+# out. While the redemption period runs (to August 24, 2027 for the 2026 sale) the rest may still
+# be redeemed; claims are taken after the deed period ends (dates on each file). No doc type holds
+# money owed back to an owner, so each row is OTHER with the surplus as amount and the owner in
+# role 'other' (a possible claimant, not a debtor). The parcel number without dashes is
+# mo.greene.parcels' PIN.
+api: pdf
+url: https://greenecountymo.gov/files/file.php?id=46642
+link_from:
+  page: https://greenecountymo.gov/collector/tax_sale/reports.php
+  pattern: 'files/file\.php\?id=([0-9]+)'
+  text: 'Status \([0-9]'
+  all: true
+header: (every line)
+min_interval_s: 5.0
+pdf_blocks:
+  start: '^\s*88-[0-9]{2}-[0-9]{2}-[0-9]{3}-\s*[0-9]{3}'
+  drop: '^\s*(?:Page|Tax ID|TAX ID|Parcels|Certificate|Redeemed|Deed|Rescinded|Released|Surplus|website|property|bid)'
+  run_sep: ''
+  line_sep: ' | '
+  fields:
+    parcel_no: '^\s*(88-[0-9]{2}-[0-9]{2}-[0-9]{3}-[0-9]{3})'
+    owner: '^\s*88-[0-9-]+\s+(.+?)\s+[0-9]{5}\s+\$'
+    certificate_no: '\s([0-9]{5})\s+\$'
+    tax_and_cost: '\s[0-9]{5}\s+\$([0-9,]+\.[0-9]{2})'
+    winning_bid: '\s[0-9]{5}\s+\$[0-9,.]+\s+\$([0-9,]+\.[0-9]{2})'
+    surplus: '\s[0-9]{5}\s+\$[0-9,.]+\s+\$[0-9,.]+\s+\$([0-9,]+\.[0-9]{2})'
+    post_sale_action: '\s(Redeemed|Deed Issued|Rescinded|Released|Cancell?ed|Void)\b'
+    action_date: '\s(?:Redeemed|Deed Issued|Rescinded|Released|Cancell?ed|Void)\s*:?\s*([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'
+  doc_fields:
+    sale_date: 'Sale Date\s*:\s*([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'
+  require: [parcel_no, certificate_no, surplus]
+skip_rows: {post_sale_action: '^(Redeemed|Cancel)'}
+us_dates: [sale_date, action_date]
+date_field: sale_date
+uid: [certificate_no, parcel_no]
+doc_type: OTHER
+doc_type_raw: Greene County tax sale surplus
+amount: surplus
+positive_amount: true
+# Each row is also a forced_sale (tax certificate sale, surplus held for claimants).
+surplus: {sale_type: tax_lien_certificate, holder: county, winning_bid: winning_bid, held_on: sale_date}
+parties:
+  - {role: other, name: owner}
+  - {role: other, const: Greene County Collector, person_names: false}
+parcel: {kind: pin, field: parcel_no, county_fips: "29077", strip: "-"}
+extra_pii: [owner]
+terms:
+  url: https://greenecountymo.gov/collector/
+  summary: "Greene County MO's tax sale status files, free PDFs linked from the Collector's Tax Sale Records and Reports page; no login, CAPTCHA or fee; no reuse restriction stated. greenecountymo.gov/robots.txt does not bar /files (the line is commented out) or the Collector's tax sale pages."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

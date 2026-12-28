@@ -1,0 +1,60 @@
+source_id: sd.beadle.last_deed
+state: SD
+min_interval_s: 2.0
+county_fips: "46005"
+# Beadle County SD parcel layer of the First District Association of Local Governments (the
+# county's public GIS application; 16,910 rows, 13,729 with FILED_DATE on 2026-12-23): the deed
+# of record of each parcel, with the day it was filed (recorded_on), the Register of Deeds
+# book and page, the instrument's own date and the assessor's sale number. Rows without a filing
+# date are not loaded. SALE_PR is read as the price only when the sale number (SALE_SEQUE,
+# '24-0431') is of the filing year: some rows keep an earlier sale's price beside a later deed.
+# DEED_TYPE is typed by hand, mostly with the codes of the state's "Deed Types and Codes for
+# Sales Ratio" (https://dor.sd.gov/media/hnfdhdtu/deed-types-and-codes.pdf, read 2026-12-23):
+# its deed codes and the plain deed names below load as DEED, DD (transfer on death deed) as
+# its own type. The rest load as OTHER with their text kept, among them CD (contract for deed),
+# C (contract), PR (probate), TJ (termination of joint tenancy), TR (trust deed), MD (mineral
+# deed), P (patent), OT (other), blanks, and AT and TL, which the list does not have. The
+# layer names the current owner, not the parties to the deed, so no party is loaded.
+api: arcgis
+layer_url: https://www.1stdistrict.org/arcgis/rest/services/Beadle/beadlemapnetpro/FeatureServer/1
+order_by: [OBJECTID]
+select: [OBJECTID, RECORD, FILED_DATE, INSTRUMENT, BOOK, PAGE, DEED_TYPE, SALE_PR, SALE_SEQUE, SALE_TYPE, SALE_YEAR]
+date_field: FILED_DATE
+date_format: {FILED_DATE: mdy}   # text '12/01/2022'; '/  /' = none
+where: "FILED_DATE LIKE '%/19__' OR FILED_DATE LIKE '%/20__'"   # mistyped years (6202) are not read
+partition: oid
+rewrite:   # whole numbers are stored as decimals in some layers (7522.0)
+  RECORD: {pattern: '\.0$', replace: ''}
+  BOOK: {pattern: '\.0$', replace: ''}
+  PAGE: {pattern: '\.0$', replace: ''}
+uid: [RECORD, FILED_DATE, BOOK, PAGE]   # a parcel drawn as several shapes repeats
+doc_type:
+  field: DEED_TYPE
+  default: OTHER
+  map: {"TD": DEED, "PD": DEED, "CR": DEED, "CP": DEED, "SD": DEED, "SW": DEED,
+        "TX": DEED, "ED": DEED, "AD": DEED, "GD": DEED, "DD": TRANSFER_ON_DEATH_DEED,
+        "WD": DEED, "W/D": DEED, "QD": DEED, "QCD": DEED, "QC": DEED, "QT CL": DEED,
+        "QTCL": DEED, "WARRANTY DEED": DEED, "QUIT CLAIM": DEED, "QUIT CLAIM DEED": DEED,
+        "QC DEED": DEED, "PR DEED": DEED, "P/R DEED": DEED, "PER REP DEED": DEED,
+        "PER REPS DEED": DEED, "PERS REP DEED": DEED, "TRUSTEE DEED": DEED,
+        "TRUSTEES DEED": DEED, "TRUSTEE'S DEED": DEED, "EXEC DEED": DEED,
+        "EXECUTORS DEED": DEED, "EXECUTOR'S DEED": DEED, "GUARDIANS DEED": DEED,
+        "COUNTY DEED": DEED, "SHERIFFS DEED": DEED, "SHERIFF'S DEED": DEED,
+        "SHERIFF DEED": DEED, "TAX DEED": DEED, "TREAS TAX DEED": DEED, "GRANT DEED": DEED,
+        "SPECIAL WD": DEED, "SPECIAL WARRANT": DEED, "SPECIAL DEED": DEED, "LIMITED WD": DEED,
+        "CORR WD": DEED, "CORR DEED": DEED, "CORR QCD": DEED, "CORR QUIT CLAIM": DEED,
+        "CORRECTIVE DEED": DEED, "CORRECTIVE W/D": DEED, "CORRECTIVE WD": DEED,
+        "CORRECTIVE QTCL": DEED, "QCD - CORR DEED": DEED, "WD (2 PARCELS)": DEED,
+        "WD (3 PARCELS)": DEED, "WD (8 PARCELS)": DEED, "WD (10 PARCELS)": DEED,
+        "QCD (2 PARCELS)": DEED, "QCD (3 PARCELS)": DEED, "DEED": DEED}
+doc_type_raw: {field: DEED_TYPE}
+consideration: SALE_PR
+price_needs_year: SALE_SEQUE
+parties: []   # the layer names the current owner, not the parties to the deed
+parcel: {kind: pin, field: RECORD, county_fips: "46005"}   # the county record number, = sd.beadle.parcels parcel_id
+terms:
+  url: https://www.1stdistrict.org/arcgis/rest/services/Beadle/beadlemapnetpro/FeatureServer
+  summary: "First District Association of Local Governments (Watertown, SD) public ArcGIS Server for Beadle County, free, no login, token or CAPTCHA. No licence, use limit or terms were found on the service, on www.1stdistrict.org or on the 1stdistrictmapnet.com page that lists the county applications. www.1stdistrict.org/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

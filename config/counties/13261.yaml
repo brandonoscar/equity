@@ -1,0 +1,35 @@
+source_id: ga.sumter.parcels
+state: GA
+# Sumter County (GA) tax parcels in the assessment web map 'Sumter_Web_Map_WFL1' layer
+# 'SumterTaxParcels', on the ArcGIS Online organization that publishes the GMASS_* (Georgia
+# mass-appraisal project) layers (16,367 rows on 2026-12-18, last edited 2026-12-16; FULLOWNERN
+# blank on 61): parcels in the Esri local-government parcel schema filled from the Tax
+# Assessors' WinGAP file: owner name, owner mailing address, site address, land and total value.
+layer_url: https://services.arcgis.com/ISpzx3B5ZsVA6e1Z/arcgis/rest/services/Sumter_Web_Map_WFL1/FeatureServer/2
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "261"}
+fields:
+  parcel_id: PARCELID    # '1503   249   5' (whitespace removed in the key)
+  owner1: FULLOWNERN     # all owners in one string (OWNERNME1..4 hold name pieces, not mapped)
+  mail_line1: PSTLADDRES
+  mail_line2: PSTLADDR_1 # the street when PSTLADDRES is blank (996 rows)
+  mail_city: PSTLCITY
+  mail_state: PSTLSTATE
+  mail_zip: PSTLZIP5
+  situs_line1: SITEADDRES  # '323 MAIN RD' (blank on 1,838 rows; '0 ...' on 22)
+  situs_state: {const: GA}
+  situs_zip: ZIP
+  land_value: LNDVALUE
+  total_value: CNTASSDVAL
+  tax_year: {as_retrieved: true}
+  land_use_desc: CVTTXDSCRP  # tax district ('AMERICUS', 'UNINCORPORATED COUNTY')
+value_basis: "LNDVALUE = land value; CNTASSDVAL ('current assessed value' in the Esri parcel schema) = total value. LNDVALUE is never above CNTASSDVAL and equals it on 3,377 rows (vacant land), so both are on the same basis: the 100% fair market value Georgia assessors appraise, not the 40% assessed value (which would fall below land value on vacant parcels); mapped as land_value and total_value. PRVASSDVAL (prior value) is not mapped. The layer has no roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. Last sale (GRANTOR, GRANTEE, SALEPRICE, SALEDATE as M/D/YYYY text) has no deed book/page or document number and is not mapped. EXEMPT (Yes/No) is a tax-exemption flag, not homestead, and is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=fd3eecf2160740298477c6cb8e595f8a
+  summary: "ArcGIS Online item 'Sumter_Web_Map_WFL1' (owner Trudy_Umfuhrer), a public hosted feature service in the organization that also publishes the GMASS_* project and rural-land layers for Georgia county assessment offices; no login, token or fee. Item description, licenseInfo and accessInformation are empty and the service has no copyright text (read 2026-12-18); no resale, redistribution or mailing-list clause. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

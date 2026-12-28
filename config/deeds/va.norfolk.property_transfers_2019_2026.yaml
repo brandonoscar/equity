@@ -1,0 +1,79 @@
+source_id: va.norfolk.property_transfers_2019_2026
+state: VA
+county_fips: "51710"
+# City of Norfolk Office of the Real Estate Assessor, "Property Assessment and Sales" for the
+# past fiscal years FY19 .. FY26 (data.norfolk.gov, one dataset a year, about 74,500 parcels
+# each): the last transfer of every parcel as it stood when that year's file closed. A parcel
+# sold again since has a newer transfer in the current file (va.norfolk.property_transfers,
+# FY27), so the sale before it is only here: 46,371 of them on 2026-12-24, mostly 2012 to 2024,
+# with seller, buyer, price and the Clerk's document number. The current file is read for its
+# keys only and a transfer it still lists is left out, so the two sources never repeat one.
+# FY19 (closed 2019-10-15) is read whole; each later file from a year before the one ahead of it
+# closed, which keeps 46,371 of the 46,552 transfers the files hold in all (the rest were
+# recorded or corrected more than a year late).
+# One DEED instrument per parcel and transfer on 51710-<GPIN>, as in the current file. The
+# parcel's owner of the day, address and values are not taken.
+portal: https://data.norfolk.gov
+dataset: th3n-jr9u   # FY19
+order_by: [gpin, extension, ":id"]
+select: [gpin, extension, transfer_date, grantor, grantee, consideration, document_number]
+single_partition: true
+also_datasets:
+  - dataset: pdf2-gh9c   # FY20
+    where: "transfer_date > '2018-10-15'"
+    order_by: [gpin, extension, ":id"]
+    select: [gpin, extension, transfer_date, grantor, grantee, consideration, document_number]
+    rename: &same {gpin: gpin, extension: extension, transfer_date: transfer_date, grantor: grantor,
+                   grantee: grantee, consideration: consideration, document_number: document_number}
+  - dataset: 8bfx-a5g8   # FY21
+    where: "transfer_date > '2019-03-20'"
+    order_by: [gpin, extension, ":id"]
+    select: [gpin, extension, transfer_date, grantor, grantee, consideration, document_number]
+    rename: *same
+  - dataset: 7tu9-2ytx   # FY22
+    where: "transfer_date > '2020-02-18'"
+    order_by: [gpin, extension, ":id"]
+    select: [gpin, extension, transfer_date, grantor, grantee, consideration, document_number]
+    rename: *same
+  - dataset: yvpm-8aid   # FY23
+    where: "transfer_date > '2021-03-15'"
+    order_by: [gpin, extension, ":id"]
+    select: [gpin, extension, transfer_date, grantor, grantee, consideration, document_number]
+    rename: *same
+  - dataset: 9gmp-9x4c   # FY24
+    where: "transfer_date > '2022-03-30'"
+    order_by: [gpin, extension, ":id"]
+    select: [gpin, extension, transfer_date, grantor, grantee, consideration, document_number]
+    rename: *same
+  - dataset: g7sg-tivf   # FY25
+    where: "transfer_date > '2023-03-12'"
+    order_by: [gpin, extension, ":id"]
+    select: [gpin, extension, transfer_date, grantor, grantee, consideration, document_number]
+    rename: *same
+  - dataset: m5ya-5grb   # FY26
+    where: "transfer_date > '2024-02-28'"
+    order_by: [gpin, extension, ":id"]
+    select: [gpin, extension, transfer_date, grantor, grantee, consideration, document_number]
+    rename: *same
+  - dataset: qva7-tzrf   # FY27, the current file: its transfers are left out
+    exclude: true
+    order_by: [gpin, extension, ":id"]
+    select: [gpin, transfer_date, document_number]
+    rename: {gpin: gpin, transfer_date: transfer_date, document_number: document_number}
+date_field: transfer_date
+uid: [gpin, transfer_date, document_number]
+doc_type: DEED
+doc_type_raw: Norfolk assessor past transfer
+consideration: consideration
+parties:
+  - role: grantor
+    name: grantor
+  - role: grantee
+    name: grantee
+parcel: {kind: pin, field: gpin, county_fips: "51710"}   # = va.norfolk_city.parcels PARCELID
+terms:
+  url: https://data.norfolk.gov/d/m5ya-5grb
+  summary: "City of Norfolk, VA open data (Socrata), Office of the Real Estate Assessor; public, free, no login; FY23 is marked Public Domain, the other years carry no license. robots.txt allows the API paths and asks Crawl-delay: 1."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

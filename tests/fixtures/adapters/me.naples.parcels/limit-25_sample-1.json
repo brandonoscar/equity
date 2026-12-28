@@ -1,0 +1,533 @@
+{
+ "attributes": [
+  {
+   "Address1": "4135 TEST ST",
+   "Address2": " ",
+   "Building": 194973,
+   "City": "NAPLES",
+   "FID": 1,
+   "Land": 69857,
+   "MapLot": "R11-072",
+   "Owner": "TESTOWNER 075981",
+   "SecondOwne": "TESTOWNER FAF8E9",
+   "State": "ME",
+   "StreetAddr": "TESTOWNER B30EF7",
+   "Total": 264830,
+   "Zip": "04055"
+  },
+  {
+   "Address1": "7058 TEST ST",
+   "Address2": " ",
+   "Building": 240245,
+   "City": "NAPLES",
+   "FID": 2,
+   "Land": 95320,
+   "MapLot": "R12-039-003",
+   "Owner": "TESTOWNER C9F1EE",
+   "SecondOwne": " ",
+   "State": "ME",
+   "StreetAddr": "TESTOWNER 3D2376",
+   "Total": 335565,
+   "Zip": "04055"
+  },
+  {
+   "Address1": "150 TEST ST",
+   "Address2": " ",
+   "Building": 201008,
+   "City": "NAPLES",
+   "FID": 3,
+   "Land": 90360,
+   "MapLot": "R12-039-002",
+   "Owner": "TESTOWNER 347209",
+   "SecondOwne": "TESTOWNER B7CF4A",
+   "State": "ME",
+   "StreetAddr": "TESTOWNER B30B89",
+   "Total": 291368,
+   "Zip": "04055"
+  },
+  {
+   "Address1": "7585 TEST ST",
+   "Address2": " ",
+   "Building": 215525,
+   "City": "HAMILTON",
+   "FID": 4,
+   "Land": 90080,
+   "MapLot": "R12-039-001",
+   "Owner": "TESTOWNER 12DE17",
+   "SecondOwne": "TESTOWNER DA0ED6",
+   "State": "MA",
+   "StreetAddr": "TESTOWNER 9B496F",
+   "Total": 305605,
+   "Zip": "01982"
+  },
+  {
+   "Address1": "2982 TEST ST",
+   "Address2": " ",
+   "Building": 237241,
+   "City": "NAPLES",
+   "FID": 5,
+   "Land": 83360,
+   "MapLot": "R11-016-A-001",
+   "Owner": "TESTOWNER 47E3D0",
+   "SecondOwne": "TESTOWNER 3EB86F",
+   "State": "ME",
+   "StreetAddr": "TESTOWNER 03F6D7",
+   "Total": 320601,
+   "Zip": "04055"
+  },
+  {
+   "Address1": "5127 TEST ST",
+   "Address2": " ",
+   "Building": 171136,
+   "City": "NAPLES",
+   "FID": 6,
+   "Land": 59596,
+   "MapLot": "R11-006-Y",
+   "Owner": "TESTOWNER 7086F3",
+   "SecondOwne": "TESTOWNER C0FF27",
+   "State": "ME",
+   "StreetAddr": "TESTOWNER 00AC6D",
+   "Total": 230732,
+   "Zip": "04055"
+  },
+  {
+   "Address1": "3970 TEST ST",
+   "Address2": " ",
+   "Building": 218435,
+   "City": "NAPLES",
+   "FID": 7,
+   "Land": 58224,
+   "MapLot": "R11-006-Z",
+   "Owner": "TESTOWNER 9719AB",
+   "SecondOwne": " ",
+   "State": "ME",
+   "StreetAddr": "TESTOWNER 2A127F",
+   "Total": 276659,
+   "Zip": "04055"
+  },
+  {
+   "Address1": "8703 TEST ST",
+   "Address2": " ",
+   "Building": 99062,
+   "City": "NAPLES",
+   "FID": 8,
+   "Land": 59512,
+   "MapLot": "R07-053-A",
+   "Owner": "TESTOWNER 818659",
+   "SecondOwne": " ",
+   "State": "ME",
+   "StreetAddr": "TESTOWNER 49F944",
+   "Total": 158574,
+   "Zip": "04055"
+  },
+  {
+   "Address1": "8325 TEST ST",
+   "Address2": " ",
+   "Building": 0,
+   "City": "NAPLES",
+   "FID": 9,
+   "Land": 29316,
+   "MapLot": "R02-003-C",
+   "Owner": "TESTOWNER A4D6C3",
+   "SecondOwne": " ",
+   "State": "ME",
+   "StreetAddr": "TESTOWNER 42BE46",
+   "Total": 29316,
+   "Zip": "04055"
+  },
+  {
+   "Address1": "7754 TEST ST",
+   "Address2": " ",
+   "Building": 408168,
+   "City": "NAPLES",
+   "FID": 10,
+   "Land": 192650,
+   "MapLot": "U24-001-010",
+   "Owner": "TESTOWNER 64BB4A",
+   "SecondOwne": "TESTOWNER 58974C",
+   "State": "ME",
+   "StreetAddr": "TESTOWNER 21E517",
+   "Total": 600818,
+   "Zip": "04055"
+  },
+  {
+   "Address1": "2792 TEST ST",
+   "Address2": " ",
+   "Building": 0,
+   "City": "NAPLES",
+   "FID": 11,
+   "Land": 2800,
+   "MapLot": "U16-056",
+   "Owner": "TESTOWNER BA1E41",
+   "SecondOwne": " ",
+   "State": "ME",
+   "StreetAddr": " ",
+   "Total": 2800,
+   "Zip": "04055"
+  },
+  {
+   "Address1": "5883 TEST ST",
+   "Address2": " ",
+   "Building": 0,
+   "City": "NATICK",
+   "FID": 12,
+   "Land": 193740,
+   "MapLot": "U12-026-D",
+   "Owner": "TESTOWNER 49DDF6",
+   "SecondOwne": " ",
+   "State": "MA",
+   "StreetAddr": " ",
+   "Total": 193740,
+   "Zip": "01760"
+  },
+  {
+   "Address1": "5883 TEST ST",
+   "Address2": " ",
+   "Building": 5000,
+   "City": "NATICK",
+   "FID": 13,
+   "Land": 216125,
+   "MapLot": "U12-027-A",
+   "Owner": "TESTOWNER FAAB42",
+   "SecondOwne": "TESTOWNER 9A92F3",
+   "State": "MA",
+   "StreetAddr": "TESTOWNER 81F3F6",
+   "Total": 221125,
+   "Zip": "01760"
+  },
+  {
+   "Address1": "8107 TEST ST",
+   "Address2": " ",
+   "Building": 618447,
+   "City": "WINDHAM",
+   "FID": 14,
+   "Land": 157935,
+   "MapLot": "U10-001-002",
+   "Owner": "TESTOWNER DAFDAA LLC",
+   "SecondOwne": " ",
+   "State": "ME",
+   "StreetAddr": "TESTOWNER C84F30",
+   "Total": 776382,
+   "Zip": "04062"
+  },
+  {
+   "Address1": "4065 TEST ST",
+   "Address2": " ",
+   "Building": 197327,
+   "City": "NAPLES",
+   "FID": 15,
+   "Land": 70720,
+   "MapLot": "R12-006-A",
+   "Owner": "TESTOWNER 69A68C",
+   "SecondOwne": " ",
+   "State": "ME",
+   "StreetAddr": "TESTOWNER 63AB93",
+   "Total": 268047,
+   "Zip": "04055"
+  },
+  {
+   "Address1": "6646 TEST ST",
+   "Address2": " ",
+   "Building": 2500,
+   "City": "NAPLES",
+   "FID": 16,
+   "Land": 47120,
+   "MapLot": "R03-049",
+   "Owner": "TESTOWNER 45FD85",
+   "SecondOwne": "TESTOWNER 31FDBB",
+   "State": "ME",
+   "StreetAddr": "TESTOWNER 1C3272",
+   "Total": 49620,
+   "Zip": "04055"
+  },
+  {
+   "Address1": "6046 TEST ST",
+   "Address2": " ",
+   "Building": 0,
+   "City": "NAPLES",
+   "FID": 17,
+   "Land": 58640,
+   "MapLot": "R02-088-001-A",
+   "Owner": "TESTOWNER 9236B7",
+   "SecondOwne": "TESTOWNER F00872",
+   "State": "ME",
+   "StreetAddr": " ",
+   "Total": 58640,
+   "Zip": "04055"
+  },
+  {
+   "Address1": "3468 TEST ST",
+   "Address2": " ",
+   "Building": 16952,
+   "City": "NAPLES",
+   "FID": 18,
+   "Land": 48100,
+   "MapLot": "R02-085-D",
+   "Owner": "TESTOWNER F02408",
+   "SecondOwne": " ",
+   "State": "ME",
+   "StreetAddr": "TESTOWNER 0737D0",
+   "Total": 65052,
+   "Zip": "04055"
+  },
+  {
+   "Address1": "4782 TEST ST",
+   "Address2": " ",
+   "Building": 209193,
+   "City": "NAPLES",
+   "FID": 19,
+   "Land": 58140,
+   "MapLot": "R02-040-B",
+   "Owner": "TESTOWNER 7A680C",
+   "SecondOwne": " ",
+   "State": "ME",
+   "StreetAddr": "TESTOWNER 135D67",
+   "Total": 267333,
+   "Zip": "04055"
+  },
+  {
+   "Address1": "7198 TEST ST",
+   "Address2": " ",
+   "Building": 0,
+   "City": "NAPLES",
+   "FID": 20,
+   "Land": 16184,
+   "MapLot": "R02-016-004-A",
+   "Owner": "TESTOWNER 1885C7",
+   "SecondOwne": " ",
+   "State": "ME",
+   "StreetAddr": " ",
+   "Total": 16184,
+   "Zip": "04055"
+  },
+  {
+   "Address1": "1657 TEST ST",
+   "Address2": " ",
+   "Building": 0,
+   "City": "NAPLES",
+   "FID": 21,
+   "Land": 0,
+   "MapLot": "R01-008-K",
+   "Owner": "TESTOWNER FDC240",
+   "SecondOwne": " ",
+   "State": "ME",
+   "StreetAddr": "TESTOWNER 682C01",
+   "Total": 0,
+   "Zip": "04055"
+  },
+  {
+   "Address1": "497 TEST ST",
+   "Address2": " ",
+   "Building": 0,
+   "City": "NAPLES",
+   "FID": 22,
+   "Land": 73740,
+   "MapLot": "U35-016-A",
+   "Owner": "TESTOWNER E6DF79",
+   "SecondOwne": "TESTOWNER 2AA2BB",
+   "State": "ME",
+   "StreetAddr": " ",
+   "Total": 73740,
+   "Zip": "04055"
+  },
+  {
+   "Address1": "1014 TEST ST",
+   "Address2": " ",
+   "Building": 229200,
+   "City": "NAPLES",
+   "FID": 23,
+   "Land": 2950060,
+   "MapLot": "U39-007",
+   "Owner": "TESTOWNER EE8A73 LLC",
+   "SecondOwne": " ",
+   "State": "ME",
+   "StreetAddr": "TESTOWNER A23A40",
+   "Total": 3179260,
+   "Zip": "04055"
+  },
+  {
+   "Address1": "8956 TEST ST",
+   "Address2": " ",
+   "Building": 146295,
+   "City": "NAPLES",
+   "FID": 24,
+   "Land": 396100,
+   "MapLot": "U17-001",
+   "Owner": "TESTOWNER 3BAE6A",
+   "SecondOwne": " ",
+   "State": "ME",
+   "StreetAddr": "TESTOWNER 4B5046",
+   "Total": 542395,
+   "Zip": "04055"
+  },
+  {
+   "Address1": "8354 TEST ST",
+   "Address2": " ",
+   "Building": 474790,
+   "City": "NAPLES",
+   "FID": 25,
+   "Land": 94800,
+   "MapLot": "R11-041-B",
+   "Owner": "TESTOWNER 4294BF",
+   "SecondOwne": "TESTOWNER 535D31",
+   "State": "ME",
+   "StreetAddr": "TESTOWNER A89A3C",
+   "Total": 569590,
+   "Zip": "04055"
+  }
+ ],
+ "layer": "https://services9.arcgis.com/vfhM7woOAO8uPvIR/arcgis/rest/services/Naples_Tax_Parcel_Viewer_Test/FeatureServer/11",
+ "shapes": [
+  {
+   "centroid": [
+    -70.5870164,
+    44.0128854
+   ]
+  },
+  {
+   "centroid": [
+    -70.5750605,
+    43.9969612
+   ]
+  },
+  {
+   "centroid": [
+    -70.5743235,
+    43.9967609
+   ]
+  },
+  {
+   "centroid": [
+    -70.5738568,
+    43.996717
+   ]
+  },
+  {
+   "centroid": [
+    -70.6088725,
+    43.9963473
+   ]
+  },
+  {
+   "centroid": [
+    -70.6142758,
+    44.0123543
+   ]
+  },
+  {
+   "centroid": [
+    -70.6139654,
+    44.0128763
+   ]
+  },
+  {
+   "centroid": [
+    -70.5906252,
+    43.9451561
+   ]
+  },
+  {
+   "centroid": [
+    -70.6313707,
+    43.9489133
+   ]
+  },
+  {
+   "centroid": [
+    -70.604582,
+    43.9577066
+   ]
+  },
+  {
+   "centroid": [
+    -70.5757777,
+    43.9368631
+   ]
+  },
+  {
+   "centroid": [
+    -70.5761321,
+    43.9592402
+   ]
+  },
+  {
+   "centroid": [
+    -70.577244,
+    43.9587865
+   ]
+  },
+  {
+   "centroid": [
+    -70.5809586,
+    43.96498
+   ]
+  },
+  {
+   "centroid": [
+    -70.5772535,
+    43.9927714
+   ]
+  },
+  {
+   "centroid": [
+    -70.6529594,
+    43.9928523
+   ]
+  },
+  {
+   "centroid": [
+    -70.6443341,
+    43.9644816
+   ]
+  },
+  {
+   "centroid": [
+    -70.6451572,
+    43.9620482
+   ]
+  },
+  {
+   "centroid": [
+    -70.6675306,
+    43.9524895
+   ]
+  },
+  {
+   "centroid": [
+    -70.6604229,
+    43.9418489
+   ]
+  },
+  {
+   "centroid": [
+    -70.6486726,
+    43.9350415
+   ]
+  },
+  {
+   "centroid": [
+    -70.625826,
+    43.9785613
+   ]
+  },
+  {
+   "centroid": [
+    -70.6475842,
+    43.9909273
+   ]
+  },
+  {
+   "centroid": [
+    -70.5805985,
+    43.9322358
+   ]
+  },
+  {
+   "centroid": [
+    -70.6075413,
+    43.9995098
+   ]
+  }
+ ],
+ "where": "(MapLot IS NOT NULL AND Owner > ' ') AND (1=1)"
+}

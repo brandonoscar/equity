@@ -1,0 +1,113 @@
+{
+ "rows": [
+  {
+   "book": "",
+   "buyer_name": "TESTOWNER CD64E1",
+   "instrument_code": "WD",
+   "instrument_description": "Warranty Deed",
+   "instrument_number": "202621003624",
+   "page": "",
+   "property_id": "13-08-14-0309-0000-0030",
+   "reason_description": "Qualified by Deed",
+   "sale_date": "2026-06-30",
+   "sale_price": "90000",
+   "seller_name": "TESTOWNER 3F99F0"
+  },
+  {
+   "book": "",
+   "buyer_name": "TESTOWNER C61029",
+   "instrument_code": "WD",
+   "instrument_description": "Warranty Deed",
+   "instrument_number": "202621003400",
+   "page": "",
+   "property_id": "35-08-14-0305-0000-0040",
+   "reason_description": "Qualified by Deed",
+   "sale_date": "2026-06-30",
+   "sale_price": "440000",
+   "seller_name": "TESTOWNER CDF97E"
+  },
+  {
+   "book": "",
+   "buyer_name": "TESTOWNER F5912C",
+   "instrument_code": "QC",
+   "instrument_description": "Quit Claim Deed",
+   "instrument_number": "202621003491",
+   "page": "",
+   "property_id": "03-09-14-2402-0000-0010",
+   "reason_description": "Corrective, Quit Claim, Tax Deed, Min Doc Stamps",
+   "sale_date": "2026-06-30",
+   "sale_price": "100",
+   "seller_name": "TESTOWNER 58095C"
+  },
+  {
+   "book": "",
+   "buyer_name": "TESTOWNER 74F268",
+   "instrument_code": "WD",
+   "instrument_description": "Warranty Deed",
+   "instrument_number": "202621003590",
+   "page": "",
+   "property_id": "08-09-15-0075-0000-0400",
+   "reason_description": "Qualified by Deed",
+   "sale_date": "2026-06-30",
+   "sale_price": "410000",
+   "seller_name": "TESTOWNER FFD262"
+  },
+  {
+   "book": "",
+   "buyer_name": "TESTOWNER 5B2100",
+   "instrument_code": "WD",
+   "instrument_description": "Warranty Deed",
+   "instrument_number": "202621003411",
+   "page": "",
+   "property_id": "15-10-16-0561-2730-0000",
+   "reason_description": "Qualified by Deed",
+   "sale_date": "2026-06-30",
+   "sale_price": "159400",
+   "seller_name": "TESTOWNER CFF0E9"
+  },
+  {
+   "book": "",
+   "buyer_name": "TESTOWNER FA55EC LLC",
+   "instrument_code": "WD",
+   "instrument_description": "Warranty Deed",
+   "instrument_number": "202621003390",
+   "page": "",
+   "property_id": "22-08-14-0000-0004-0000",
+   "reason_description": "Qual ATS, Multiple Parcel",
+   "sale_date": "2026-06-29",
+   "sale_price": "753900",
+   "seller_name": "TESTOWNER DDD163"
+  },
+  {
+   "book": "",
+   "buyer_name": "TESTOWNER FA55EC LLC",
+   "instrument_code": "WD",
+   "instrument_description": "Warranty Deed",
+   "instrument_number": "202621003390",
+   "page": "",
+   "property_id": "22-08-14-0000-0004-0020",
+   "reason_description": "Qual ATS, Multiple Parcel",
+   "sale_date": "2026-06-29",
+   "sale_price": "753900",
+   "seller_name": "TESTOWNER DDD163"
+  },
+  {
+   "book": "",
+   "buyer_name": "TESTOWNER FA55EC LLC",
+   "instrument_code": "WD",
+   "instrument_description": "Warranty Deed",
+   "instrument_number": "202621003390",
+   "page": "",
+   "property_id": "22-08-14-0000-0004-0030",
+   "reason_description": "Qual ATS, Multiple Parcel",
+   "sale_date": "2026-06-29",
+   "sale_price": "753900",
+   "seller_name": "TESTOWNER DDD163"
+  }
+ ],
+ "search": {
+  "query[sale][dos_max]": "2026-06-30",
+  "query[sale][dos_min]": "2026-06-01"
+ },
+ "url": "https://gilchrist-search.gsacorp.io"
+}

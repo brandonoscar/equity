@@ -1,0 +1,29 @@
+source_id: ga.decatur.parcels
+state: GA
+# Decatur County (GA) parcels joined to the Tax Assessors' WinGAP roll, published countywide by
+# the City of Bainbridge for its SmartGov permitting system (ArcGIS Online item 'SmartGov Parcel
+# Layer 6_2025', owner BainbridgeGA; 19,046 rows on 2026-12-18, data edited 2025-07-16; OWNER
+# empty on 251): owner name and owner mailing address. Mailing ZIPs span the county (Bainbridge
+# 39817/39819, Brinson 39825, Climax 39834...).
+layer_url: https://services5.arcgis.com/TIhHfn6hMXyrVHu4/arcgis/rest/services/SmartGov_Parcel_Layer_6_2025/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "087"}
+fields:
+  parcel_id: PARCEL_NUM  # '0016B054'; PIN '16B-54' is the map label
+  owner1: OWNER
+  mail_line1: ADDRESS2   # the street or PO box line (the layer publishes no ADDRESS1)
+  mail_line2: ADDRESS3
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIP
+  land_use_code: DIGCLASS  # digest class: R, V, A, E...
+value_basis: "The layer has no value fields, so no assessment facts are emitted. The site address (HOUSE_NO / ADDRESS_NU, STREET_NAM / STREET) is not mapped: the house number is 0 on 1,806 of the first 4,000 rows, which would put a false house number on the line. LAT and LON are not mapped. Data were last edited 2025-07-16: owner rows are that roll snapshot, recorded with the retrieval date."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=7481bb0f21bf4665a733d1dced3cc7bc
+  summary: "City of Bainbridge (GA) ArcGIS Online item 'SmartGov Parcel Layer 6_2025' (owner BainbridgeGA), public hosted feature service, no login, token or fee. The item's description, accessInformation and licenseInfo are empty (read 2026-12-18): no copyright, resale, redistribution or mailing-list clause. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

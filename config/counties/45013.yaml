@@ -22,8 +22,17 @@ fields:
   situs_state: {const: SC}
   deed_book: GisFile_Book
   deed_page: GisFile_Page
+  # The last deed (GisFile_Book / GisFile_Page), dated by GisFile_RecordDate (M/D/YYYY text;
+  # the layer names it the record date and documents no field), written as an instrument
+  # (DEED, no parties, no price) linked to the parcel. Book numbers track that date (book
+  # 4260 median in 2022-2024, 1618 in 2001-2003). 1/1/1980 is a stand-in (1,225 rows) and
+  # 12/31/1776 another (deed_date_min); both are left out.
+  deed_date: {mdyyyy: GisFile_RecordDate}
   land_use_desc: GisFile_ClassCode # 'ResImp CondominiumUnit SglFam'
-value_basis: "GisFile_Land / GisFile_Improvemen / GisFile_Appraised, GisFile_Capped (Act 388 capped value), GisFile_Assessed and GisFile_Taxable are present but the layer has no tax-year field, so no values or tax_year are mapped and no assessment facts are emitted. GisFile_SaleDate / SalePrice (last sale) and GisFile_Exemption are not mapped. GisFile_Status is 'A' on most rows and 'C' on 1,184 (meaning not documented); no status filter is applied."
+deed_date_min: "1800-01-01"
+deed_date_exclude: ["1980-01-01"]
+deed_label: "last deed of record (GisFile_Book / GisFile_Page; dated by GisFile_RecordDate)"
+value_basis: "GisFile_Land / GisFile_Improvemen / GisFile_Appraised, GisFile_Capped (Act 388 capped value), GisFile_Assessed and GisFile_Taxable are present but the layer has no tax-year field, so no values or tax_year are mapped and no assessment facts are emitted. GisFile_Book / GisFile_Page are written as the last deed dated by GisFile_RecordDate (the record date; 1/1/1980 and 12/31/1776 are stand-ins and write nothing). GisFile_SaleDate / SalePrice (last sale) and GisFile_Exemption are not mapped. GisFile_Status is 'A' on most rows and 'C' on 1,184 (meaning not documented); no status filter is applied."
 terms:
   url: https://gis.beaufortcountysc.gov/server/rest/services/EnerGov/MapServer
   summary: "Beaufort County (SC) ArcGIS Server, EnerGov map service layer 1 'Parcels' (the county's permitting map; the same server's Hosted folder needs a token, this service does not); public, no login, token or fee. No copyright, licence or use-restriction text on the service or its item info (read 2026-11-25). gis.beaufortcountysc.gov/robots.txt answers 404 (no rules)."

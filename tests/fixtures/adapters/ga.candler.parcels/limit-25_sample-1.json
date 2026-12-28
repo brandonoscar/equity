@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "city": "METTER",
+   "curr_val": 10250,
+   "homeexempt": "S0",
+   "lastname": "TESTOWNER 1FD6A1",
+   "parcel_no": "001    001",
+   "seiownerstreetaddress": "5357 TEST ST",
+   "seiparcelstreetaddress": "8732 TEST ST",
+   "state": "GA",
+   "zip": "30439"
+  },
+  {
+   "OBJECTID": 2,
+   "city": "SAVANNAH",
+   "curr_val": 250177,
+   "homeexempt": "S0",
+   "lastname": "TESTOWNER B97805",
+   "parcel_no": "001    003",
+   "seiownerstreetaddress": "7317 TEST ST",
+   "seiparcelstreetaddress": "4317 TEST ST",
+   "state": "GA",
+   "zip": "314068904"
+  },
+  {
+   "OBJECTID": 3,
+   "city": "METTER",
+   "curr_val": 67390,
+   "homeexempt": "S0",
+   "lastname": "TESTOWNER 5BA246",
+   "parcel_no": "001    004",
+   "seiownerstreetaddress": "2448 TEST ST",
+   "seiparcelstreetaddress": "2898 TEST ST",
+   "state": "GA",
+   "zip": "30439"
+  },
+  {
+   "OBJECTID": 4,
+   "city": "SAVANNAH",
+   "curr_val": 528435,
+   "homeexempt": "S0",
+   "lastname": "TESTOWNER A0F231",
+   "parcel_no": "001    006",
+   "seiownerstreetaddress": "5606 TEST ST",
+   "seiparcelstreetaddress": "5514 TEST ST",
+   "state": "GA",
+   "zip": "31405"
+  },
+  {
+   "OBJECTID": 5,
+   "city": "SAVANNAH",
+   "curr_val": 162464,
+   "homeexempt": "S0",
+   "lastname": "TESTOWNER 808B9E",
+   "parcel_no": "001    006 002",
+   "seiownerstreetaddress": "5606 TEST ST",
+   "seiparcelstreetaddress": "2883 TEST ST",
+   "state": "GA",
+   "zip": "31405"
+  },
+  {
+   "OBJECTID": 6,
+   "city": "SAVANNAH",
+   "curr_val": 61290,
+   "homeexempt": "S0",
+   "lastname": "TESTOWNER A0F231",
+   "parcel_no": "001    006 003",
+   "seiownerstreetaddress": "5606 TEST ST",
+   "seiparcelstreetaddress": "6674 TEST ST",
+   "state": "GA",
+   "zip": "31405"
+  },
+  {
+   "OBJECTID": 7,
+   "city": "METTER",
+   "curr_val": 271113,
+   "homeexempt": "S1",
+   "lastname": "TESTOWNER 857A92",
+   "parcel_no": "001    007",
+   "seiownerstreetaddress": "8055 TEST ST",
+   "seiparcelstreetaddress": "4607 TEST ST",
+   "state": "GA",
+   "zip": "30439"
+  },
+  {
+   "OBJECTID": 8,
+   "city": "TYBEE ISLAND",
+   "curr_val": 403437,
+   "homeexempt": "S0",
+   "lastname": "TESTOWNER E44EC3 LLC",
+   "parcel_no": "001    008",
+   "seiownerstreetaddress": "7745 TEST ST",
+   "seiparcelstreetaddress": "4345 TEST ST",
+   "state": "GA",
+   "zip": "31328"
+  },
+  {
+   "OBJECTID": 9,
+   "city": "BOTHELL",
+   "curr_val": 22757,
+   "homeexempt": "S0",
+   "lastname": "TESTOWNER 0C82FB",
+   "parcel_no": "001    009",
+   "seiownerstreetaddress": "5659 TEST ST",
+   "seiparcelstreetaddress": "8732 TEST ST",
+   "state": "WA",
+   "zip": "98012"
+  },
+  {
+   "OBJECTID": 10,
+   "city": "METTER",
+   "curr_val": 92801,
+   "homeexempt": "S1",
+   "lastname": "TESTOWNER CC7DA9",
+   "parcel_no": "001    010",
+   "seiownerstreetaddress": "1807 TEST ST",
+   "seiparcelstreetaddress": "209 TEST ST",
+   "state": "GA",
+   "zip": "304391432"
+  },
+  {
+   "OBJECTID": 11,
+   "city": "SAVANNAH",
+   "curr_val": 16600,
+   "homeexempt": "S0",
+   "lastname": "TESTOWNER 6F2764",
+   "parcel_no": "001    011",
+   "seiownerstreetaddress": "3695 TEST ST",
+   "seiparcelstreetaddress": "8732 TEST ST",
+   "state": "GA",
+   "zip": "31410"
+  },
+  {
+   "OBJECTID": 12,
+   "city": "METTER",
+   "curr_val": 584737,
+   "homeexempt": "S0",
+   "lastname": "TESTOWNER FD49F0",
+   "parcel_no": "002    001",
+   "seiownerstreetaddress": "6608 TEST ST",
+   "seiparcelstreetaddress": "1688 TEST ST",
+   "state": "GA",
+   "zip": "30439"
+  },
+  {
+   "OBJECTID": 13,
+   "city": "STATESBORO",
+   "curr_val": 162242,
+   "homeexempt": "S0",
+   "lastname": "TESTOWNER C9DBD5",
+   "parcel_no": "002    005",
+   "seiownerstreetaddress": "827 TEST ST",
+   "seiparcelstreetaddress": "6372 TEST ST",
+   "state": "GA",
+   "zip": "30459"
+  },
+  {
+   "OBJECTID": 14,
+   "city": "METTER",
+   "curr_val": 897254,
+   "homeexempt": "S0",
+   "lastname": "TESTOWNER C1E571",
+   "parcel_no": "002    006",
+   "seiownerstreetaddress": "6388 TEST ST",
+   "seiparcelstreetaddress": "6674 TEST ST",
+   "state": "GA",
+   "zip": "30439"
+  },
+  {
+   "OBJECTID": 15,
+   "city": "METTER",
+   "curr_val": 65255,
+   "homeexempt": "S1",
+   "lastname": "TESTOWNER A4D759",
+   "parcel_no": "002    021",
+   "seiownerstreetaddress": "1462 TEST ST",
+   "seiparcelstreetaddress": "5857 TEST ST",
+   "state": "GA",
+   "zip": "304399715"
+  },
+  {
+   "OBJECTID": 16,
+   "city": "AILEY",
+   "curr_val": 115702,
+   "homeexempt": "S0",
+   "lastname": "TESTOWNER 99CDBD",
+   "parcel_no": "002    002",
+   "seiownerstreetaddress": "2633 TEST ST",
+   "seiparcelstreetaddress": "2841 TEST ST",
+   "state": "GA",
+   "zip": "30410"
+  },
+  {
+   "OBJECTID": 17,
+   "city": "SAVANNAH",
+   "curr_val": 33632,
+   "homeexempt": "S0",
+   "lastname": "TESTOWNER B8E698",
+   "parcel_no": "002    003",
+   "seiownerstreetaddress": "4140 TEST ST",
+   "seiparcelstreetaddress": "2292 TEST ST",
+   "state": "GA",
+   "zip": "314068904"
+  },
+  {
+   "OBJECTID": 18,
+   "city": "SAVANNAH",
+   "curr_val": 25841,
+   "homeexempt": "S0",
+   "lastname": "TESTOWNER B8E698",
+   "parcel_no": "002    003 001",
+   "seiownerstreetaddress": "4140 TEST ST",
+   "seiparcelstreetaddress": "1883 TEST ST",
+   "state": "GA",
+   "zip": "314068904"
+  },
+  {
+   "OBJECTID": 19,
+   "city": "METTER",
+   "curr_val": 245062,
+   "homeexempt": "S1",
+   "lastname": "TESTOWNER F2654F",
+   "parcel_no": "002    004",
+   "seiownerstreetaddress": "3452 TEST ST",
+   "seiparcelstreetaddress": "3186 TEST ST",
+   "state": "GA",
+   "zip": "304391420"
+  },
+  {
+   "OBJECTID": 20,
+   "city": "TWIN CITY",
+   "curr_val": 1700114,
+   "homeexempt": "S0",
+   "lastname": "TESTOWNER A57D8F LLC",
+   "parcel_no": "010    004",
+   "seiownerstreetaddress": "6688 TEST ST",
+   "seiparcelstreetaddress": "6874 TEST ST",
+   "state": "GA",
+   "zip": "30471"
+  },
+  {
+   "OBJECTID": 21,
+   "city": "METTER",
+   "curr_val": 694972,
+   "homeexempt": "S1",
+   "lastname": "TESTOWNER 3CE4B3",
+   "parcel_no": "002    007",
+   "seiownerstreetaddress": "476 TEST ST",
+   "seiparcelstreetaddress": "6504 TEST ST",
+   "state": "GA",
+   "zip": "304391482"
+  },
+  {
+   "OBJECTID": 22,
+   "city": "METTER",
+   "curr_val": 130076,
+   "homeexempt": "S0",
+   "lastname": "TESTOWNER C1E571",
+   "parcel_no": "002    008",
+   "seiownerstreetaddress": "6388 TEST ST",
+   "seiparcelstreetaddress": "8503 TEST ST",
+   "state": "GA",
+   "zip": "30439"
+  },
+  {
+   "OBJECTID": 23,
+   "city": "METTER",
+   "curr_val": 362687,
+   "homeexempt": "S1",
+   "lastname": "TESTOWNER CAC105",
+   "parcel_no": "002    009",
+   "seiownerstreetaddress": "5638 TEST ST",
+   "seiparcelstreetaddress": "867 TEST ST",
+   "state": "GA",
+   "zip": "30439"
+  },
+  {
+   "OBJECTID": 24,
+   "city": "MIAMI",
+   "curr_val": 337804,
+   "homeexempt": "S0",
+   "lastname": "TESTOWNER 1F9DAD LLC",
+   "parcel_no": "002    020",
+   "seiownerstreetaddress": "2246 TEST ST",
+   "seiparcelstreetaddress": "2463 TEST ST",
+   "state": "FL",
+   "zip": "33187"
+  },
+  {
+   "OBJECTID": 25,
+   "city": "MIAMI",
+   "curr_val": 1586445,
+   "homeexempt": "S0",
+   "lastname": "TESTOWNER 1F9DAD LLC",
+   "parcel_no": "002    010",
+   "seiownerstreetaddress": "2246 TEST ST",
+   "seiparcelstreetaddress": "6674 TEST ST",
+   "state": "FL",
+   "zip": "33187"
+  }
+ ],
+ "layer": "https://services3.arcgis.com/iG8fhK5OCgXOEoXg/arcgis/rest/services/Parcel/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -82.2224824,
+    32.3854086
+   ]
+  },
+  {
+   "centroid": [
+    -82.2407687,
+    32.3705922
+   ]
+  },
+  {
+   "centroid": [
+    -82.2275383,
+    32.3664223
+   ]
+  },
+  {
+   "centroid": [
+    -82.2242303,
+    32.3714965
+   ]
+  },
+  {
+   "centroid": [
+    -82.2251194,
+    32.3707059
+   ]
+  },
+  {
+   "centroid": [
+    -82.2269912,
+    32.3687353
+   ]
+  },
+  {
+   "centroid": [
+    -82.227149,
+    32.3728726
+   ]
+  },
+  {
+   "centroid": [
+    -82.2329743,
+    32.3785282
+   ]
+  },
+  {
+   "centroid": [
+    -82.2221421,
+    32.3834406
+   ]
+  },
+  {
+   "centroid": [
+    -82.2330329,
+    32.3670078
+   ]
+  },
+  {
+   "centroid": [
+    -82.2207929,
+    32.3857808
+   ]
+  },
+  {
+   "centroid": [
+    -82.2330705,
+    32.364757
+   ]
+  },
+  {
+   "centroid": [
+    -82.2452367,
+    32.3522324
+   ]
+  },
+  {
+   "centroid": [
+    -82.2276105,
+    32.3388029
+   ]
+  },
+  {
+   "centroid": [
+    -82.2393311,
+    32.3574825
+   ]
+  },
+  {
+   "centroid": [
+    -82.2398514,
+    32.3600564
+   ]
+  },
+  {
+   "centroid": [
+    -82.244571,
+    32.3576752
+   ]
+  },
+  {
+   "centroid": [
+    -82.2416101,
+    32.3561961
+   ]
+  },
+  {
+   "centroid": [
+    -82.2437713,
+    32.3546607
+   ]
+  },
+  {
+   "centroid": [
+    -82.1789064,
+    32.4445517
+   ]
+  },
+  {
+   "centroid": [
+    -82.233835,
+    32.3318232
+   ]
+  },
+  {
+   "centroid": [
+    -82.235521,
+    32.3344231
+   ]
+  },
+  {
+   "centroid": [
+    -82.241223,
+    32.3550459
+   ]
+  },
+  {
+   "centroid": [
+    -82.2372432,
+    32.3524052
+   ]
+  },
+  {
+   "centroid": [
+    -82.228151,
+    32.3461953
+   ]
+  }
+ ],
+ "where": "(parcel_no > ' ' AND lastname > ' ' AND no_release = 0 AND classification NOT IN ('NonDisclosure', 'NotCandler')) AND (1=1)"
+}

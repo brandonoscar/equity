@@ -1,0 +1,113 @@
+{
+ "attributes": [
+  {
+   "address1": "3409 TEST ST",
+   "city": "CHEYENNE",
+   "name1": "TESTOWNER AD680D",
+   "name2": null,
+   "objectid": 33478418,
+   "state": "WY",
+   "statepidn": "14663541001100",
+   "streetdir": "TESTOWNER F13782",
+   "streetname": "TESTOWNER 95E878",
+   "streetno": "TESTOWNER 010B28",
+   "streetsuf": "TESTOWNER 209E3C",
+   "taxyear": "2027",
+   "zipcode": "820017475"
+  },
+  {
+   "address1": "8116 TEST ST",
+   "city": "CHEYENNE",
+   "name1": "TESTOWNER FF4EC3 LLC",
+   "name2": null,
+   "objectid": 33478419,
+   "state": "WY",
+   "statepidn": "14673613600700",
+   "streetdir": null,
+   "streetname": "TESTOWNER 2620C9",
+   "streetno": "TESTOWNER 0CD6EF",
+   "streetsuf": "TESTOWNER 2064BD",
+   "taxyear": "2027",
+   "zipcode": "82001"
+  },
+  {
+   "address1": "4955 TEST ST",
+   "city": "CHEYENNE",
+   "name1": "TESTOWNER 590CAA",
+   "name2": null,
+   "objectid": 33478420,
+   "state": "WY",
+   "statepidn": "14671231600600",
+   "streetdir": null,
+   "streetname": "TESTOWNER 892847",
+   "streetno": "TESTOWNER 06A8F7",
+   "streetsuf": "TESTOWNER C7D0EA",
+   "taxyear": "2027",
+   "zipcode": "82009-5803"
+  },
+  {
+   "address1": "3173 TEST ST",
+   "city": "CHEYENNE",
+   "name1": "TESTOWNER 4FF731",
+   "name2": null,
+   "objectid": 33478421,
+   "state": "WY",
+   "statepidn": "13660730101100",
+   "streetdir": null,
+   "streetname": "TESTOWNER 9DE5D2",
+   "streetno": "TESTOWNER E02ACF",
+   "streetsuf": "TESTOWNER 650C10",
+   "taxyear": "2027",
+   "zipcode": "82007"
+  },
+  {
+   "address1": "6905 TEST ST",
+   "city": "CHEYENNE",
+   "name1": "TESTOWNER E5EACF",
+   "name2": null,
+   "objectid": 33478422,
+   "state": "WY",
+   "statepidn": "15671220000500",
+   "streetdir": null,
+   "streetname": "TESTOWNER 949E3D",
+   "streetno": "TESTOWNER AE1C90",
+   "streetsuf": null,
+   "taxyear": "2027",
+   "zipcode": "82009"
+  }
+ ],
+ "layer": "https://services1.arcgis.com/e5t4ywWgRBNUuDeU/arcgis/rest/services/LaramieCountyWY_BeaconUpdated/FeatureServer/10",
+ "shapes": [
+  {
+   "centroid": [
+    -104.7393301,
+    41.1374655
+   ]
+  },
+  {
+   "centroid": [
+    -104.8339614,
+    41.1416489
+   ]
+  },
+  {
+   "centroid": [
+    -104.8411748,
+    41.1922703
+   ]
+  },
+  {
+   "centroid": [
+    -104.8245572,
+    41.1091768
+   ]
+  },
+  {
+   "centroid": [
+    -104.8443892,
+    41.2874656
+   ]
+  }
+ ],
+ "where": "1=1"
+}

@@ -1,0 +1,29 @@
+source_id: ca.santacruz.parcels
+state: CA
+# Santa Cruz County (CA) 'Assessor_Parcels' (ArcGIS Online item owner SantaCruzCountyGIS,
+# accessInformation "County of Santa Cruz, Assessor's Office, Information Services Department";
+# layer 10, 97,183 rows on 2026-12-18, item 'Last updated 10/15/2026', published about
+# quarterly): APN, site address, Assessor use code and many planning overlays. NO owner names,
+# mailing addresses or values. SITEADD is filled on 82,199 rows. SITEADD2 is 'CITY,  ST  ZIP'
+# with the city first, which the adapter's ZIP reader cannot take, so it is not mapped (no
+# site city or ZIP). USECDDESC is code and label in one string ('020-SINGLE RESIDENCE'), kept
+# whole as the use description. ZONING is 'n/a' on 36,514 rows (cities and placeholders) and
+# is not mapped. Planning, district and hazard columns are not mapped.
+layer_url: https://services1.arcgis.com/jJfZghspGKh8J9Jm/arcgis/rest/services/Assessor_Parcels/FeatureServer/10
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "087"}
+fields:
+  parcel_id: APN         # '001-141-35' (APNNODASH '00114135')
+  situs_line1: SITEADD
+  situs_state: {const: CA}
+  land_use_desc: USECDDESC
+value_basis: "No values: the layer carries no assessed or market values, so no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=bc2db3b0ba8b441b84e38f54e6d441b2
+  summary: "County of Santa Cruz GIS ArcGIS Online item 'Assessor_Parcels' (owner SantaCruzCountyGIS), public hosted feature service, no login, token or fee. Item licence (read 2026-12-18) is a liability disclaimer: the County 'shall not be liable to users of the digital map layers and tabular data ... for any loss or damage', and users agree to indemnify and hold the County harmless; no resale, redistribution, commercial-use or automated-access clause. No owner names are in this layer. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

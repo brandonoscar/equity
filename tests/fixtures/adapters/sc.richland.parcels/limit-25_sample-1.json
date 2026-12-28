@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "Address1": "8248 TEST ST",
+   "Address2": "",
+   "City": "COLUMBIA ",
+   "OBJECTID": 1,
+   "Owner": "TESTOWNER 20B46C",
+   "ST": "SC",
+   "TMS": "14203-01-01",
+   "Zip": "29203"
+  },
+  {
+   "Address1": "5193 TEST ST",
+   "Address2": "",
+   "City": "COLUMBIA ",
+   "OBJECTID": 2,
+   "Owner": "TESTOWNER 8B4137",
+   "ST": "SC",
+   "TMS": "06203-03-02",
+   "Zip": "29212"
+  },
+  {
+   "Address1": "3675 TEST ST",
+   "Address2": "",
+   "City": "COLUMBIA ",
+   "OBJECTID": 3,
+   "Owner": "TESTOWNER C9B953",
+   "ST": "SC",
+   "TMS": "11515-11-04",
+   "Zip": "29204"
+  },
+  {
+   "Address1": "2326 TEST ST",
+   "Address2": "",
+   "City": "COLUMBIA ",
+   "OBJECTID": 4,
+   "Owner": "TESTOWNER B14BEE LLC",
+   "ST": "SC",
+   "TMS": "14107-04-18",
+   "Zip": "29223"
+  },
+  {
+   "Address1": "8734 TEST ST",
+   "Address2": "",
+   "City": "LEXINGTON ",
+   "OBJECTID": 5,
+   "Owner": "TESTOWNER CC883E LLC",
+   "ST": "SC",
+   "TMS": "07505-10-13",
+   "Zip": "29072"
+  },
+  {
+   "Address1": "8588 TEST ST",
+   "Address2": "",
+   "City": "LEXINGTON ",
+   "OBJECTID": 6,
+   "Owner": "TESTOWNER 6C19D2",
+   "ST": "SC",
+   "TMS": "11504-08-03",
+   "Zip": "29073"
+  },
+  {
+   "Address1": "5943 TEST ST",
+   "Address2": "",
+   "City": "COLUMBIA ",
+   "OBJECTID": 7,
+   "Owner": "TESTOWNER BEE8EE",
+   "ST": "SC",
+   "TMS": "14115-02-28",
+   "Zip": "29206"
+  },
+  {
+   "Address1": "8445 TEST ST",
+   "Address2": "",
+   "City": "Columbia ",
+   "OBJECTID": 8,
+   "Owner": "TESTOWNER E8FD05",
+   "ST": "SC",
+   "TMS": "11515-11-05",
+   "Zip": "29204"
+  },
+  {
+   "Address1": "7665 TEST ST",
+   "Address2": "",
+   "City": "HOPKINS ",
+   "OBJECTID": 9,
+   "Owner": "TESTOWNER 647A9F",
+   "ST": "SC",
+   "TMS": "27200-03-33",
+   "Zip": "29061"
+  },
+  {
+   "Address1": "8339 TEST ST",
+   "Address2": "",
+   "City": "IRMO ",
+   "OBJECTID": 10,
+   "Owner": "TESTOWNER E1F631",
+   "ST": "SC",
+   "TMS": "05010-04-62",
+   "Zip": "29063"
+  },
+  {
+   "Address1": "3032 TEST ST",
+   "Address2": "",
+   "City": "COLUMBIA ",
+   "OBJECTID": 11,
+   "Owner": "TESTOWNER D6FDC3",
+   "ST": "SC",
+   "TMS": "19000-04-02",
+   "Zip": "29206"
+  },
+  {
+   "Address1": "2449 TEST ST",
+   "Address2": "",
+   "City": "COLUMBIA ",
+   "OBJECTID": 12,
+   "Owner": "TESTOWNER AA2D9B",
+   "ST": "SC",
+   "TMS": "06209-01-14",
+   "Zip": "29210"
+  },
+  {
+   "Address1": "523 TEST ST",
+   "Address2": "",
+   "City": "LITHIA ",
+   "OBJECTID": 13,
+   "Owner": "TESTOWNER 618848",
+   "ST": "FL",
+   "TMS": "32400-06-10",
+   "Zip": "33547"
+  },
+  {
+   "Address1": "1417 TEST ST",
+   "Address2": "",
+   "City": "PARRISH ",
+   "OBJECTID": 14,
+   "Owner": "TESTOWNER A81232",
+   "ST": "FL",
+   "TMS": "19813-01-25",
+   "Zip": "34219"
+  },
+  {
+   "Address1": "1341 TEST ST",
+   "Address2": "",
+   "City": "COLUMBIA ",
+   "OBJECTID": 15,
+   "Owner": "TESTOWNER B802BA",
+   "ST": "SC",
+   "TMS": "06162-01-10",
+   "Zip": "29210"
+  },
+  {
+   "Address1": "8801 TEST ST",
+   "Address2": "",
+   "City": "LAKE STEVENS ",
+   "OBJECTID": 16,
+   "Owner": "TESTOWNER F1A0C8 LLC",
+   "ST": "WA",
+   "TMS": "06106-01-30",
+   "Zip": "98258"
+  },
+  {
+   "Address1": "4647 TEST ST",
+   "Address2": "",
+   "City": "COLUMBIA ",
+   "OBJECTID": 17,
+   "Owner": "TESTOWNER 8B6D87",
+   "ST": "SC",
+   "TMS": "09105-14-08",
+   "Zip": "29201"
+  },
+  {
+   "Address1": "3278 TEST ST",
+   "Address2": "",
+   "City": "COLUMBIA ",
+   "OBJECTID": 18,
+   "Owner": "TESTOWNER 2ECA3E",
+   "ST": "SC",
+   "TMS": "04915-07-02",
+   "Zip": "29212"
+  },
+  {
+   "Address1": "5456 TEST ST",
+   "Address2": "",
+   "City": "COLUMBIA ",
+   "OBJECTID": 19,
+   "Owner": "TESTOWNER ECAE4C",
+   "ST": "SC",
+   "TMS": "06203-05-29",
+   "Zip": "29212"
+  },
+  {
+   "Address1": "2283 TEST ST",
+   "Address2": "",
+   "City": "COLUMBIA ",
+   "OBJECTID": 20,
+   "Owner": "TESTOWNER DA4EAA LLC",
+   "ST": "SC",
+   "TMS": "16816-06-04",
+   "Zip": "29223"
+  },
+  {
+   "Address1": "2705 TEST ST",
+   "Address2": "",
+   "City": "COLUMBIA ",
+   "OBJECTID": 21,
+   "Owner": "TESTOWNER 9D1858",
+   "ST": "SC",
+   "TMS": "09310-04-13",
+   "Zip": "29210"
+  },
+  {
+   "Address1": "7925 TEST ST",
+   "Address2": "",
+   "City": "NORTH CHARLESTON ",
+   "OBJECTID": 22,
+   "Owner": "TESTOWNER 7B5909",
+   "ST": "SC",
+   "TMS": "06161-01-21",
+   "Zip": "29418"
+  },
+  {
+   "Address1": "4395 TEST ST",
+   "Address2": "",
+   "City": "Columbia ",
+   "OBJECTID": 23,
+   "Owner": "TESTOWNER 55A6A4",
+   "ST": "SC",
+   "TMS": "14301-13-07",
+   "Zip": "29203"
+  },
+  {
+   "Address1": "1238 TEST ST",
+   "Address2": "",
+   "City": "COLUMBIA ",
+   "OBJECTID": 24,
+   "Owner": "TESTOWNER DCB6CB",
+   "ST": "SC",
+   "TMS": "19809-07-01",
+   "Zip": "29223"
+  },
+  {
+   "Address1": "1832 TEST ST",
+   "Address2": "",
+   "City": "COLUMBIA ",
+   "OBJECTID": 25,
+   "Owner": "TESTOWNER 6E9069",
+   "ST": "SC",
+   "TMS": "19708-05-12",
+   "Zip": "29223"
+  }
+ ],
+ "layer": "https://services1.arcgis.com/Mnt8FoJcogKtoVBs/arcgis/rest/services/EnergovInformationPublic/FeatureServer/12",
+ "shapes": [
+  {
+   "centroid": [
+    -80.9986187,
+    34.0621197
+   ]
+  },
+  {
+   "centroid": [
+    -81.131861,
+    34.0771973
+   ]
+  },
+  {
+   "centroid": [
+    -81.0047191,
+    34.0274753
+   ]
+  },
+  {
+   "centroid": [
+    -80.987019,
+    34.0435798
+   ]
+  },
+  {
+   "centroid": [
+    -81.0885737,
+    34.0519473
+   ]
+  },
+  {
+   "centroid": [
+    -81.0264844,
+    34.0334837
+   ]
+  },
+  {
+   "centroid": [
+    -80.9717142,
+    34.0425949
+   ]
+  },
+  {
+   "centroid": [
+    -81.0047225,
+    34.0272577
+   ]
+  },
+  {
+   "centroid": [
+    -80.8223563,
+    33.841158
+   ]
+  },
+  {
+   "centroid": [
+    -81.1464596,
+    34.0880819
+   ]
+  },
+  {
+   "centroid": [
+    -80.9047155,
+    33.9411685
+   ]
+  },
+  {
+   "centroid": [
+    -81.1094498,
+    34.0678436
+   ]
+  },
+  {
+   "centroid": [
+    -80.7571593,
+    33.840925
+   ]
+  },
+  {
+   "centroid": [
+    -80.9084753,
+    34.0683778
+   ]
+  },
+  {
+   "centroid": [
+    -81.1193844,
+    34.0543058
+   ]
+  },
+  {
+   "centroid": [
+    -81.1206985,
+    34.0550653
+   ]
+  },
+  {
+   "centroid": [
+    -81.0531904,
+    34.0189761
+   ]
+  },
+  {
+   "centroid": [
+    -81.1344324,
+    34.07752
+   ]
+  },
+  {
+   "centroid": [
+    -81.1304433,
+    34.0768127
+   ]
+  },
+  {
+   "centroid": [
+    -80.9345806,
+    34.0492257
+   ]
+  },
+  {
+   "centroid": [
+    -81.0420708,
+    34.0566701
+   ]
+  },
+  {
+   "centroid": [
+    -81.1188985,
+    34.0543933
+   ]
+  },
+  {
+   "centroid": [
+    -80.9954094,
+    34.0678843
+   ]
+  },
+  {
+   "centroid": [
+    -80.90926,
+    34.0675791
+   ]
+  },
+  {
+   "centroid": [
+    -80.9182903,
+    34.0635306
+   ]
+  }
+ ],
+ "where": "(TMS IS NOT NULL AND TMS <> '' AND Owner > ' ') AND (1=1)"
+}

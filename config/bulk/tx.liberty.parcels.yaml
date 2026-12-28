@@ -1,0 +1,93 @@
+# Liberty County, TX parcels: Liberty Central Appraisal District's 2026 certified appraisal roll as
+# of supplement 15, a zip of True Automation PACS 8.0 appraisal export files (export of
+# 2026-12-02, with the 8.0.34 layout) linked from the district's home page
+# (https://libertycad.com/, '2026 CERTIFIED APPRAISAL ROLL'). The district replaces the file as
+# it posts supplements: point layer_url and csv.member at the newest file.
+#
+# Read by src/equity/adapters/csv_parcels.py like tx.guadalupe.parcels (same True Automation PACS
+# 8.0 appraisal export, the same 9,714-character APPRAISAL_INFO.TXT record; positions from the
+# 'Appraisal Export Layout - 8.0.34'): the other members of the zip are not read. Owner, mailing,
+# situs, market value, homestead flag and state category are mapped exactly as there, and so are
+# the deed rules: deed_dt 'MMDDYYYY', the instrument number only when it is one number or 'N-N',
+# volume and page only as 1-4 digits each and together, dates before 1900-01-02 left out, no type
+# column (the label is 'last deed of record'). prop_type_cd P (business personal), M (mobile
+# home, mineral) and A rows are dropped, and sup_action 'D' rows. Confidential owners (Tax Code
+# 25.025) have a blank current-owner block, so they read as no owner; parcel, value and deed stay.
+# The file is cp1252 (accented letters in a few names; one byte per character, as the layout
+# counts). The parcel id is prop_id without its leading zeros, as StratMap 2026 PROP_ID
+# (tx.statewide.parcels) writes it, so parcel_uid is the same in both; this source adds what
+# StratMap lacks: each parcel's deed of record, linked to the parcel.
+#
+# Checked 2026-12-23: 162,234 records, all 2026; 123,890 real property records kept (one per
+# prop_id), 38,344 others (minerals 17,969, mobile homes 15,654, business personal 4,721)
+# dropped. Owner name blank on 128 (no owner). deed_dt is set on 101,437, blank on 22,453. The
+# instrument number ('YYYYNNNNNN') is in deed_num on 41,551 records but in the volume column,
+# with a blank page, on 87,243: deed_number reads the first of the two that is one 9-10 digit
+# number (a list {match}); real volumes and pages (1-4 digits each, deed_ref) are on ~10,000.
+# deed_num is '0'-style on 15,502 and text on a few ('AFF HEIRSHIP' style: not read). Written:
+# 95,432 deeds (88,116 by number, 7,316 by volume/page only), dated 1900s to 2026.
+# 111,845 of the 123,890 parcel ids are StratMap PROP_IDs (StratMap has 114,197).
+source_id: tx.liberty.parcels
+state: TX
+layer_url: "https://libertycad.com/wp-content/uploads/2026/12/2026-CERTIFIED-APPRAISAL-ROLL-AS-OF-SUPP-15.zip"
+order_by: _row
+min_interval_s: 1.0
+county: {constant: "291"}      # FIPS 48291
+csv:
+  member: 2026-12-02_002289_APPRAISAL_INFO.TXT
+  encoding: cp1252           # one byte per character (the layout counts bytes); accented names
+  fixed_width:                 # [start, length], 1-based (Appraisal Export Layout 8.0.34)
+    prop_id: [1, 12]
+    prop_type_cd: [13, 5]
+    prop_val_yr: [18, 5]
+    sup_action: [35, 2]
+    situs_street_prefx: [1040, 10]
+    situs_street: [1050, 50]
+    situs_street_suffix: [1100, 10]
+    situs_city: [1110, 30]
+    situs_zip: [1140, 10]
+    deed_book_id: [1994, 20]
+    deed_book_page: [2014, 20]
+    deed_dt: [2034, 25]
+    hs_exempt: [2609, 1]
+    land_state_cd: [2742, 10]
+    market_value: [4214, 14]
+    situs_num: [4460, 15]
+    appr_owner_name: [4492, 70]
+    appr_addr_line1: [4562, 60]
+    appr_addr_line2: [4622, 60]
+    appr_addr_line3: [4682, 60]
+    appr_addr_city: [4742, 50]
+    appr_addr_state: [4792, 50]
+    appr_addr_zip: [4847, 5]
+    deed_num: [5358, 50]
+  exclude_prefix:
+    prop_type_cd: [P, M, A]    # business personal, mobile home, mineral, automobile
+    sup_action: [D]            # deleted by a supplement
+fields:
+  parcel_id: {match: prop_id, pattern: "0*([1-9][0-9]*)"}   # = StratMap PROP_ID
+  owner1: appr_owner_name
+  mail_line1: appr_addr_line1
+  mail_line2: {join: [appr_addr_line2, appr_addr_line3]}
+  mail_city: appr_addr_city
+  mail_state: appr_addr_state
+  mail_zip: appr_addr_zip
+  situs_line1: [situs_num, situs_street_prefx, situs_street, situs_street_suffix]
+  situs_city: situs_city
+  situs_zip: situs_zip
+  total_value: market_value
+  tax_year: prop_val_yr        # '02026'
+  land_use_code: land_state_cd # Comptroller state property category (A1, C1, D1...)
+  homestead: {lookup: [hs_exempt], codes: {"T": "Y"}}   # 'T' = has the homestead exemption; 'F' = unknown, not 'no'
+  deed_number: {match: [deed_num, deed_book_id], pattern: "([0-9]{9,10})"}   # 'YYYYNNNNNN', in deed_num or (most rows) the volume column
+  deed_ref: [deed_book_id, deed_book_page]   # volume and page, both or neither (pattern below)
+  deed_date: {mmddyyyy: deed_dt}
+deed_ref_pattern: "^(?P<book>[0-9]{1,4})-(?P<page>[0-9]{1,4})$"
+deed_date_min: "1900-01-02"
+value_basis: "market_value = Liberty Central Appraisal District 2026 market value (land, improvements, ag and timber market value; the layout's 'Property market value'), stored as appraised total. appraised_val, assessed_val (after the homestead cap) and the productivity values are not mapped. tax_year = prop_val_yr (2026 on every kept record); Texas appraises as of January 1."
+terms:
+  url: https://libertycad.com/
+  summary: "Liberty Central Appraisal District home page link '2026 CERTIFIED APPRAISAL ROLL' (zip of the PACS appraisal export with its layout), free, no login. No license, use, redistribution, commercial-use or automated-access clause on the home page, and no paid tier (read 2026-12-23); footer '© Copyright Liberty CAD – Official Site'. libertycad.com/robots.txt: 'User-agent: * Disallow: /wp-admin/' (the wp-content files are allowed). The host serves byte ranges (only the one member is read)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

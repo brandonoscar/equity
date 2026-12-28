@@ -1,0 +1,181 @@
+{
+ "layer": "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/1",
+ "rows": [
+  {
+   "objectid": 10114109,
+   "parno": "5032-41-4749",
+   "saledate": 1727326800000,
+   "sourceref": "1113/533",
+   "stcntyfips": "37131"
+  },
+  {
+   "objectid": 10114110,
+   "parno": "5032-71-5345",
+   "saledate": 1607922000000,
+   "sourceref": "1067/853",
+   "stcntyfips": "37131"
+  },
+  {
+   "objectid": 10114111,
+   "parno": "5032-90-7934",
+   "saledate": 1716181200000,
+   "sourceref": "1110/131",
+   "stcntyfips": "37131"
+  },
+  {
+   "objectid": 10114112,
+   "parno": "5012-61-4274",
+   "saledate": 1419224400000,
+   "sourceref": "14E/166",
+   "stcntyfips": "37131"
+  },
+  {
+   "objectid": 10114113,
+   "parno": "5011-29-8561",
+   "saledate": 1333083600000,
+   "sourceref": "964/176",
+   "stcntyfips": "37131"
+  },
+  {
+   "objectid": 10114114,
+   "parno": "5012-01-7106",
+   "saledate": 875509200000,
+   "sourceref": "735/778",
+   "stcntyfips": "37131"
+  },
+  {
+   "objectid": 10114115,
+   "parno": "5002-91-7222",
+   "saledate": 1356930000000,
+   "sourceref": "973/731",
+   "stcntyfips": "37131"
+  },
+  {
+   "objectid": 10114116,
+   "parno": "4001-09-7940",
+   "saledate": 1641272400000,
+   "sourceref": "1082/829",
+   "stcntyfips": "37131"
+  },
+  {
+   "objectid": 10114118,
+   "parno": "5012-91-4563",
+   "saledate": 1418965200000,
+   "sourceref": "997/300",
+   "stcntyfips": "37131"
+  },
+  {
+   "objectid": 10114119,
+   "parno": "5001-69-3475",
+   "saledate": 1371790800000,
+   "sourceref": "980/344",
+   "stcntyfips": "37131"
+  },
+  {
+   "objectid": 10114120,
+   "parno": "5002-30-3206",
+   "saledate": 1354078800000,
+   "sourceref": "12E/107",
+   "stcntyfips": "37131"
+  },
+  {
+   "objectid": 10114121,
+   "parno": "5002-10-7649",
+   "saledate": 1371790800000,
+   "sourceref": "980/344",
+   "stcntyfips": "37131"
+  },
+  {
+   "objectid": 10114122,
+   "parno": "4092-71-7123",
+   "saledate": 1654146000000,
+   "sourceref": "22E/145",
+   "stcntyfips": "37131"
+  },
+  {
+   "objectid": 10114123,
+   "parno": "3092-80-2069",
+   "saledate": 1207026000000,
+   "sourceref": "912/736",
+   "stcntyfips": "37131"
+  },
+  {
+   "objectid": 10114124,
+   "parno": "4092-40-7900",
+   "saledate": 534747600000,
+   "sourceref": "643/240",
+   "stcntyfips": "37131"
+  },
+  {
+   "objectid": 10114125,
+   "parno": "4092-20-5530",
+   "saledate": 1356930000000,
+   "sourceref": "973/731",
+   "stcntyfips": "37131"
+  },
+  {
+   "objectid": 10114126,
+   "parno": "4081-09-3538",
+   "saledate": 1735275600000,
+   "sourceref": "1115/754",
+   "stcntyfips": "37131"
+  },
+  {
+   "objectid": 10114127,
+   "parno": "4072-50-6459",
+   "saledate": 1248325200000,
+   "sourceref": "931/850",
+   "stcntyfips": "37131"
+  },
+  {
+   "objectid": 10114128,
+   "parno": "5926-56-4856",
+   "saledate": 1468213200000,
+   "sourceref": "1015/746",
+   "stcntyfips": "37131"
+  },
+  {
+   "objectid": 10114129,
+   "parno": "4071-09-5654",
+   "saledate": 1181192400000,
+   "sourceref": "899/1",
+   "stcntyfips": "37131"
+  },
+  {
+   "objectid": 10114131,
+   "parno": "4062-80-3154",
+   "saledate": 1649912400000,
+   "sourceref": "1086/655",
+   "stcntyfips": "37131"
+  },
+  {
+   "objectid": 10114134,
+   "parno": "4062-70-1069",
+   "saledate": 503125200000,
+   "sourceref": "636/94",
+   "stcntyfips": "37131"
+  },
+  {
+   "objectid": 10114135,
+   "parno": "4062-70-6540",
+   "saledate": 1017291600000,
+   "sourceref": "798/858",
+   "stcntyfips": "37131"
+  },
+  {
+   "objectid": 10114136,
+   "parno": "4062-60-8162",
+   "saledate": 723358800000,
+   "sourceref": "689/375",
+   "stcntyfips": "37131"
+  },
+  {
+   "objectid": 10114137,
+   "parno": "4062-60-5141",
+   "saledate": 1150088400000,
+   "sourceref": "881/55",
+   "stcntyfips": "37131"
+  }
+ ],
+ "where": "(NOT (EXTRACT(MONTH FROM saledate) = 1 AND EXTRACT(DAY FROM saledate) = 1))"
+}

@@ -1,0 +1,508 @@
+{
+ "attributes": [
+  {
+   "ACCTTYPE": "Agricultural",
+   "ADDRESS": "6927 TEST ST",
+   "CITY": "KIT CARSON",
+   "MAILADDRESS1": "",
+   "MAILADDRESS2": "5943 TEST ST",
+   "MAILCITY": "KIT CARSON",
+   "MAILSTATE": "CO",
+   "MAILZIPCODE": "808259507",
+   "NAME1": "TESTOWNER 0A3EC6",
+   "NAME2": "",
+   "OBJECTID": 1,
+   "PARCEL_NUM": "310303100005"
+  },
+  {
+   "ACCTTYPE": "Agricultural",
+   "ADDRESS": "4164 TEST ST",
+   "CITY": "",
+   "MAILADDRESS1": "",
+   "MAILADDRESS2": "8216 TEST ST",
+   "MAILCITY": "CHEYENNE WELLS",
+   "MAILSTATE": "CO",
+   "MAILZIPCODE": "808109725",
+   "NAME1": "TESTOWNER 8CC0DF",
+   "NAME2": "TESTOWNER F6566D",
+   "OBJECTID": 2,
+   "PARCEL_NUM": "335530200037"
+  },
+  {
+   "ACCTTYPE": "Agricultural",
+   "ADDRESS": "4164 TEST ST",
+   "CITY": "",
+   "MAILADDRESS1": "",
+   "MAILADDRESS2": "8216 TEST ST",
+   "MAILCITY": "CHEYENNE WELLS",
+   "MAILSTATE": "CO",
+   "MAILZIPCODE": "808109725",
+   "NAME1": "TESTOWNER F32707",
+   "NAME2": "",
+   "OBJECTID": 3,
+   "PARCEL_NUM": "335530200038"
+  },
+  {
+   "ACCTTYPE": "Agricultural",
+   "ADDRESS": "548 TEST ST",
+   "CITY": "",
+   "MAILADDRESS1": "",
+   "MAILADDRESS2": "8216 TEST ST",
+   "MAILCITY": "CHEYENNE WELLS",
+   "MAILSTATE": "CO",
+   "MAILZIPCODE": "808109725",
+   "NAME1": "TESTOWNER F32707",
+   "NAME2": "",
+   "OBJECTID": 4,
+   "PARCEL_NUM": "335519300039"
+  },
+  {
+   "ACCTTYPE": "Agricultural",
+   "ADDRESS": "548 TEST ST",
+   "CITY": "",
+   "MAILADDRESS1": "",
+   "MAILADDRESS2": "8216 TEST ST",
+   "MAILCITY": "CHEYENNE WELLS",
+   "MAILSTATE": "CO",
+   "MAILZIPCODE": "808109725",
+   "NAME1": "TESTOWNER 8CC0DF",
+   "NAME2": "TESTOWNER F6566D",
+   "OBJECTID": 5,
+   "PARCEL_NUM": "335519300038"
+  },
+  {
+   "ACCTTYPE": "Residential",
+   "ADDRESS": "7833 TEST ST",
+   "CITY": "CHEYENNE WELLS",
+   "MAILADDRESS1": "",
+   "MAILADDRESS2": "7956 TEST ST",
+   "MAILCITY": "CHEYENNE WELLS",
+   "MAILSTATE": "CO",
+   "MAILZIPCODE": "808109503",
+   "NAME1": "TESTOWNER 897C6C",
+   "NAME2": "",
+   "OBJECTID": 6,
+   "PARCEL_NUM": "333921496178"
+  },
+  {
+   "ACCTTYPE": "Residential",
+   "ADDRESS": "8064 TEST ST",
+   "CITY": "CHEYENNE WELLS",
+   "MAILADDRESS1": "",
+   "MAILADDRESS2": "3387 TEST ST",
+   "MAILCITY": "CHEYENNE WELLS",
+   "MAILSTATE": "CO",
+   "MAILZIPCODE": "808100792",
+   "NAME1": "TESTOWNER 783C28",
+   "NAME2": "",
+   "OBJECTID": 7,
+   "PARCEL_NUM": "333916400170"
+  },
+  {
+   "ACCTTYPE": "Residential",
+   "ADDRESS": "8772 TEST ST",
+   "CITY": "CHEYENNE WELLS",
+   "MAILADDRESS1": "",
+   "MAILADDRESS2": "4382 TEST ST",
+   "MAILCITY": "LAKEWOOD",
+   "MAILSTATE": "CO",
+   "MAILZIPCODE": "802352831",
+   "NAME1": "TESTOWNER 3D7723 LLC",
+   "NAME2": "",
+   "OBJECTID": 8,
+   "PARCEL_NUM": "333920121005"
+  },
+  {
+   "ACCTTYPE": "Residential",
+   "ADDRESS": "7866 TEST ST",
+   "CITY": "CHEYENNE WELLS",
+   "MAILADDRESS1": "",
+   "MAILADDRESS2": "4673 TEST ST",
+   "MAILCITY": "CHEYENNE WELLS",
+   "MAILSTATE": "CO",
+   "MAILZIPCODE": "808100282",
+   "NAME1": "TESTOWNER AB4623",
+   "NAME2": "",
+   "OBJECTID": 9,
+   "PARCEL_NUM": "333920433010"
+  },
+  {
+   "ACCTTYPE": "Residential",
+   "ADDRESS": "3417 TEST ST",
+   "CITY": "CHEYENNE WELLS",
+   "MAILADDRESS1": "",
+   "MAILADDRESS2": "4644 TEST ST",
+   "MAILCITY": "CHEYENNE WELLS",
+   "MAILSTATE": "CO",
+   "MAILZIPCODE": "808100697",
+   "NAME1": "TESTOWNER F415C0",
+   "NAME2": "",
+   "OBJECTID": 10,
+   "PARCEL_NUM": "333920109001"
+  },
+  {
+   "ACCTTYPE": "Residential",
+   "ADDRESS": "2342 TEST ST",
+   "CITY": "CHEYENNE WELLS",
+   "MAILADDRESS1": "",
+   "MAILADDRESS2": "3203 TEST ST",
+   "MAILCITY": "CHEYENNE WELLS",
+   "MAILSTATE": "CO",
+   "MAILZIPCODE": "808100274",
+   "NAME1": "TESTOWNER 4E68F1",
+   "NAME2": "",
+   "OBJECTID": 11,
+   "PARCEL_NUM": "333921120030"
+  },
+  {
+   "ACCTTYPE": "Residential",
+   "ADDRESS": "2342 TEST ST",
+   "CITY": "CHEYENNE WELLS",
+   "MAILADDRESS1": "",
+   "MAILADDRESS2": "8487 TEST ST",
+   "MAILCITY": "CHEYENNE WELLS",
+   "MAILSTATE": "CO",
+   "MAILZIPCODE": "808100751",
+   "NAME1": "TESTOWNER 46FD94",
+   "NAME2": "",
+   "OBJECTID": 12,
+   "PARCEL_NUM": "333921120001"
+  },
+  {
+   "ACCTTYPE": "Agricultural",
+   "ADDRESS": "7490 TEST ST",
+   "CITY": "",
+   "MAILADDRESS1": "",
+   "MAILADDRESS2": "6583 TEST ST",
+   "MAILCITY": "KIT CARSON",
+   "MAILSTATE": "CO",
+   "MAILZIPCODE": "808250116",
+   "NAME1": "TESTOWNER 718D98",
+   "NAME2": "",
+   "OBJECTID": 13,
+   "PARCEL_NUM": "336121100042"
+  },
+  {
+   "ACCTTYPE": "Residential",
+   "ADDRESS": "7269 TEST ST",
+   "CITY": "CHEYENNE WELLS",
+   "MAILADDRESS1": "",
+   "MAILADDRESS2": "4682 TEST ST",
+   "MAILCITY": "CHEYENNE WELLS",
+   "MAILSTATE": "CO",
+   "MAILZIPCODE": "808105097",
+   "NAME1": "TESTOWNER 7DB545",
+   "NAME2": "",
+   "OBJECTID": 14,
+   "PARCEL_NUM": "333921227002"
+  },
+  {
+   "ACCTTYPE": "Residential",
+   "ADDRESS": "3285 TEST ST",
+   "CITY": "CHEYENNE WELLS",
+   "MAILADDRESS1": "",
+   "MAILADDRESS2": "5795 TEST ST",
+   "MAILCITY": "CHEYENNE WELLS",
+   "MAILSTATE": "CO",
+   "MAILZIPCODE": "808100558",
+   "NAME1": "TESTOWNER D23884",
+   "NAME2": "",
+   "OBJECTID": 15,
+   "PARCEL_NUM": "333921496128"
+  },
+  {
+   "ACCTTYPE": "Agricultural",
+   "ADDRESS": "7083 TEST ST",
+   "CITY": "",
+   "MAILADDRESS1": "",
+   "MAILADDRESS2": "2844 TEST ST",
+   "MAILCITY": "CHEYENNE WELLS",
+   "MAILSTATE": "CO",
+   "MAILZIPCODE": "808100478",
+   "NAME1": "TESTOWNER B9F4E8",
+   "NAME2": "",
+   "OBJECTID": 16,
+   "PARCEL_NUM": "335108200057"
+  },
+  {
+   "ACCTTYPE": "Residential",
+   "ADDRESS": "839 TEST ST",
+   "CITY": "CHEYENNE WELLS",
+   "MAILADDRESS1": "",
+   "MAILADDRESS2": "3330 TEST ST",
+   "MAILCITY": "SALEM",
+   "MAILSTATE": "OR",
+   "MAILZIPCODE": "973061440",
+   "NAME1": "TESTOWNER 23B2AC",
+   "NAME2": "",
+   "OBJECTID": 17,
+   "PARCEL_NUM": "333920131008"
+  },
+  {
+   "ACCTTYPE": "Residential",
+   "ADDRESS": "8510 TEST ST",
+   "CITY": "KIT CARSON",
+   "MAILADDRESS1": "",
+   "MAILADDRESS2": "4122 TEST ST",
+   "MAILCITY": "KIT CARSON",
+   "MAILSTATE": "CO",
+   "MAILZIPCODE": "808250036",
+   "NAME1": "TESTOWNER AD0824",
+   "NAME2": "",
+   "OBJECTID": 18,
+   "PARCEL_NUM": "336104305012"
+  },
+  {
+   "ACCTTYPE": "Agricultural",
+   "ADDRESS": "3529 TEST ST",
+   "CITY": "",
+   "MAILADDRESS1": "262 TEST ST",
+   "MAILADDRESS2": "2307 TEST ST",
+   "MAILCITY": "WILD HORSE",
+   "MAILSTATE": "CO",
+   "MAILZIPCODE": "808620206",
+   "NAME1": "TESTOWNER B734F5",
+   "NAME2": "",
+   "OBJECTID": 19,
+   "PARCEL_NUM": "336504200005"
+  },
+  {
+   "ACCTTYPE": "Agricultural",
+   "ADDRESS": "3529 TEST ST",
+   "CITY": "",
+   "MAILADDRESS1": "",
+   "MAILADDRESS2": "5201 TEST ST",
+   "MAILCITY": "WILD HORSE",
+   "MAILSTATE": "CO",
+   "MAILZIPCODE": "808620184",
+   "NAME1": "TESTOWNER AB1427",
+   "NAME2": "",
+   "OBJECTID": 20,
+   "PARCEL_NUM": "336504200004"
+  },
+  {
+   "ACCTTYPE": "Agricultural",
+   "ADDRESS": "     ",
+   "CITY": "WILD HORSE",
+   "MAILADDRESS1": "262 TEST ST",
+   "MAILADDRESS2": "2307 TEST ST",
+   "MAILCITY": "WILD HORSE",
+   "MAILSTATE": "CO",
+   "MAILZIPCODE": "808620206",
+   "NAME1": "TESTOWNER B734F5",
+   "NAME2": "",
+   "OBJECTID": 21,
+   "PARCEL_NUM": "332731100037"
+  },
+  {
+   "ACCTTYPE": "Agricultural",
+   "ADDRESS": "     ",
+   "CITY": "WILD HORSE",
+   "MAILADDRESS1": "",
+   "MAILADDRESS2": "5201 TEST ST",
+   "MAILCITY": "WILD HORSE",
+   "MAILSTATE": "CO",
+   "MAILZIPCODE": "808620184",
+   "NAME1": "TESTOWNER AB1427",
+   "NAME2": "",
+   "OBJECTID": 22,
+   "PARCEL_NUM": "332731100036"
+  },
+  {
+   "ACCTTYPE": "Agricultural",
+   "ADDRESS": "     ",
+   "CITY": "WILD HORSE",
+   "MAILADDRESS1": "262 TEST ST",
+   "MAILADDRESS2": "2307 TEST ST",
+   "MAILCITY": "WILD HORSE",
+   "MAILSTATE": "CO",
+   "MAILZIPCODE": "808620206",
+   "NAME1": "TESTOWNER B734F5",
+   "NAME2": "",
+   "OBJECTID": 23,
+   "PARCEL_NUM": "332723300032"
+  },
+  {
+   "ACCTTYPE": "Agricultural",
+   "ADDRESS": "     ",
+   "CITY": "WILD HORSE",
+   "MAILADDRESS1": "",
+   "MAILADDRESS2": "5201 TEST ST",
+   "MAILCITY": "WILD HORSE",
+   "MAILSTATE": "CO",
+   "MAILZIPCODE": "808620184",
+   "NAME1": "TESTOWNER AB1427",
+   "NAME2": "",
+   "OBJECTID": 24,
+   "PARCEL_NUM": "332723300031"
+  },
+  {
+   "ACCTTYPE": "Agricultural",
+   "ADDRESS": "2038 TEST ST",
+   "CITY": "",
+   "MAILADDRESS1": "262 TEST ST",
+   "MAILADDRESS2": "2307 TEST ST",
+   "MAILCITY": "WILD HORSE",
+   "MAILSTATE": "CO",
+   "MAILZIPCODE": "808620206",
+   "NAME1": "TESTOWNER B734F5",
+   "NAME2": "",
+   "OBJECTID": 25,
+   "PARCEL_NUM": "336515100008"
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_Cheyenne/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -102.8684247,
+    38.9505547
+   ]
+  },
+  {
+   "centroid": [
+    -102.4938339,
+    38.7162598
+   ]
+  },
+  {
+   "centroid": [
+    -102.4938339,
+    38.7162598
+   ]
+  },
+  {
+   "centroid": [
+    -102.4940831,
+    38.7271528
+   ]
+  },
+  {
+   "centroid": [
+    -102.4940831,
+    38.7271528
+   ]
+  },
+  {
+   "centroid": [
+    -102.3367366,
+    38.8134807
+   ]
+  },
+  {
+   "centroid": [
+    -102.3335464,
+    38.8286674
+   ]
+  },
+  {
+   "centroid": [
+    -102.3563399,
+    38.8215517
+   ]
+  },
+  {
+   "centroid": [
+    -102.3517334,
+    38.8191557
+   ]
+  },
+  {
+   "centroid": [
+    -102.3596115,
+    38.8224232
+   ]
+  },
+  {
+   "centroid": [
+    -102.3372114,
+    38.8225862
+   ]
+  },
+  {
+   "centroid": [
+    -102.3372114,
+    38.8225862
+   ]
+  },
+  {
+   "centroid": [
+    -102.785577,
+    38.7279761
+   ]
+  },
+  {
+   "centroid": [
+    -102.3446403,
+    38.8208107
+   ]
+  },
+  {
+   "centroid": [
+    -102.3388074,
+    38.8154251
+   ]
+  },
+  {
+   "centroid": [
+    -102.2538413,
+    38.7631801
+   ]
+  },
+  {
+   "centroid": [
+    -102.3529041,
+    38.820574
+   ]
+  },
+  {
+   "centroid": [
+    -102.7886731,
+    38.7656785
+   ]
+  },
+  {
+   "centroid": [
+    -103.0113221,
+    38.7707131
+   ]
+  },
+  {
+   "centroid": [
+    -103.0113221,
+    38.7707131
+   ]
+  },
+  {
+   "centroid": [
+    -103.0437029,
+    38.7851237
+   ]
+  },
+  {
+   "centroid": [
+    -103.0437029,
+    38.7851237
+   ]
+  },
+  {
+   "centroid": [
+    -102.9761325,
+    38.8093886
+   ]
+  },
+  {
+   "centroid": [
+    -102.9761325,
+    38.8093886
+   ]
+  },
+  {
+   "centroid": [
+    -102.9882783,
+    38.7416652
+   ]
+  }
+ ],
+ "where": "1=1"
+}

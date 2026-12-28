@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "class": 40,
+   "mailto_a_1": "",
+   "mailto_add": "TESTOWNER 55F9D0",
+   "mailto_csz": "ROYALTON IL 62983",
+   "owner1_nam": "TESTOWNER E1DA95",
+   "parcel_num": "10-29-484-009",
+   "site_addre": "TESTOWNER 6C5CD3"
+  },
+  {
+   "OBJECTID": 2,
+   "class": 40,
+   "mailto_a_1": "",
+   "mailto_add": "TESTOWNER B8C9B3",
+   "mailto_csz": "WEST FRANKFORT IL 62896",
+   "owner1_nam": "TESTOWNER 3A8CD0",
+   "parcel_num": "12-31-351-008",
+   "site_addre": "TESTOWNER F24E13"
+  },
+  {
+   "OBJECTID": 3,
+   "class": 40,
+   "mailto_a_1": "",
+   "mailto_add": "TESTOWNER 85FD63",
+   "mailto_csz": "ROYALTON IL 62983",
+   "owner1_nam": "TESTOWNER 19A12A",
+   "parcel_num": "10-28-361-003",
+   "site_addre": "TESTOWNER 511C42"
+  },
+  {
+   "OBJECTID": 4,
+   "class": 40,
+   "mailto_a_1": "",
+   "mailto_add": "TESTOWNER 2F0E16",
+   "mailto_csz": "WEST FRANKFORT IL 62896",
+   "owner1_nam": "TESTOWNER FCC537",
+   "parcel_num": "12-31-351-010",
+   "site_addre": "TESTOWNER 4A54CD"
+  },
+  {
+   "OBJECTID": 5,
+   "class": 40,
+   "mailto_a_1": "",
+   "mailto_add": "TESTOWNER 621CB1",
+   "mailto_csz": "ROYALTON IL 62983",
+   "owner1_nam": "TESTOWNER D113C5",
+   "parcel_num": "10-28-386-002",
+   "site_addre": "TESTOWNER AD31CB"
+  },
+  {
+   "OBJECTID": 6,
+   "class": 90,
+   "mailto_a_1": "",
+   "mailto_add": "TESTOWNER 4B0016",
+   "mailto_csz": "WEST FRANKFORT IL 62896",
+   "owner1_nam": "TESTOWNER 0E3F63",
+   "parcel_num": "12-33-300-005",
+   "site_addre": ""
+  },
+  {
+   "OBJECTID": 7,
+   "class": 30,
+   "mailto_a_1": "",
+   "mailto_add": "TESTOWNER E5F879",
+   "mailto_csz": "ROYALTON IL 62983",
+   "owner1_nam": "TESTOWNER 698F25",
+   "parcel_num": "10-29-486-016",
+   "site_addre": "TESTOWNER 145832"
+  },
+  {
+   "OBJECTID": 8,
+   "class": 40,
+   "mailto_a_1": "",
+   "mailto_add": "TESTOWNER BB19A0",
+   "mailto_csz": "WEST FRANKFORT IL 62896",
+   "owner1_nam": "TESTOWNER 354F11",
+   "parcel_num": "11-32-484-008",
+   "site_addre": "TESTOWNER 694B34"
+  },
+  {
+   "OBJECTID": 9,
+   "class": 40,
+   "mailto_a_1": "",
+   "mailto_add": "TESTOWNER 7EA5E5",
+   "mailto_csz": "ROYALTON IL 62983",
+   "owner1_nam": "TESTOWNER 67D5B5",
+   "parcel_num": "10-28-360-015",
+   "site_addre": "TESTOWNER 49FE46"
+  },
+  {
+   "OBJECTID": 10,
+   "class": 40,
+   "mailto_a_1": "",
+   "mailto_add": "TESTOWNER 05694B",
+   "mailto_csz": "FREEMAN SPUR IL 62841",
+   "owner1_nam": "TESTOWNER 55B610",
+   "parcel_num": "11-32-484-007",
+   "site_addre": "TESTOWNER 2D47C6"
+  },
+  {
+   "OBJECTID": 11,
+   "class": 40,
+   "mailto_a_1": "",
+   "mailto_add": "TESTOWNER 6C4F7F",
+   "mailto_csz": "WEST FRANKFORT IL 62896",
+   "owner1_nam": "TESTOWNER 7FC6AE",
+   "parcel_num": "11-25-379-006",
+   "site_addre": "TESTOWNER 79B379"
+  },
+  {
+   "OBJECTID": 12,
+   "class": 40,
+   "mailto_a_1": "",
+   "mailto_add": "TESTOWNER E5F879",
+   "mailto_csz": "ROYALTON IL 62983",
+   "owner1_nam": "TESTOWNER 698F25",
+   "parcel_num": "10-29-487-011",
+   "site_addre": "TESTOWNER 5890E3"
+  },
+  {
+   "OBJECTID": 13,
+   "class": 30,
+   "mailto_a_1": "",
+   "mailto_add": "TESTOWNER 11FB96",
+   "mailto_csz": "ROYALTON IL 62983",
+   "owner1_nam": "TESTOWNER E1401E",
+   "parcel_num": "10-28-387-002",
+   "site_addre": "TESTOWNER F01B65"
+  },
+  {
+   "OBJECTID": 14,
+   "class": 40,
+   "mailto_a_1": "",
+   "mailto_add": "TESTOWNER 560F6F",
+   "mailto_csz": "ROYALTON IL 62983",
+   "owner1_nam": "TESTOWNER 213D00",
+   "parcel_num": "10-28-387-005",
+   "site_addre": ""
+  },
+  {
+   "OBJECTID": 15,
+   "class": 40,
+   "mailto_a_1": "",
+   "mailto_add": "TESTOWNER AD37B5",
+   "mailto_csz": "ZEIGLER IL 62999",
+   "owner1_nam": "TESTOWNER 6FBD30",
+   "parcel_num": "10-24-330-001",
+   "site_addre": "TESTOWNER BC5692"
+  },
+  {
+   "OBJECTID": 16,
+   "class": 40,
+   "mailto_a_1": "",
+   "mailto_add": "TESTOWNER 4B99AD",
+   "mailto_csz": "WEST FRANKFORT IL 62896",
+   "owner1_nam": "TESTOWNER 9B9821",
+   "parcel_num": "11-26-476-005",
+   "site_addre": "TESTOWNER DCF4FE"
+  },
+  {
+   "OBJECTID": 17,
+   "class": 40,
+   "mailto_a_1": "",
+   "mailto_add": "TESTOWNER F44625",
+   "mailto_csz": "WEST FRANKFORT IL 62896",
+   "owner1_nam": "TESTOWNER 1A291C",
+   "parcel_num": "11-26-476-003",
+   "site_addre": "TESTOWNER 5E2A6D"
+  },
+  {
+   "OBJECTID": 18,
+   "class": 40,
+   "mailto_a_1": "",
+   "mailto_add": "TESTOWNER E7E19C",
+   "mailto_csz": "ROYALTON IL 62983",
+   "owner1_nam": "TESTOWNER 213D00",
+   "parcel_num": "10-28-388-002",
+   "site_addre": "TESTOWNER 68E561"
+  },
+  {
+   "OBJECTID": 19,
+   "class": 40,
+   "mailto_a_1": "",
+   "mailto_add": "TESTOWNER 45BBAD",
+   "mailto_csz": "ROYALTON IL 62983",
+   "owner1_nam": "TESTOWNER FD3390",
+   "parcel_num": "10-28-388-004",
+   "site_addre": "TESTOWNER D7608D"
+  },
+  {
+   "OBJECTID": 20,
+   "class": 40,
+   "mailto_a_1": "",
+   "mailto_add": "TESTOWNER C6C9B9",
+   "mailto_csz": "WEST FRANKFORT IL 62896",
+   "owner1_nam": "TESTOWNER 292EEF",
+   "parcel_num": "11-25-457-006",
+   "site_addre": "TESTOWNER C30E9E"
+  },
+  {
+   "OBJECTID": 21,
+   "class": 30,
+   "mailto_a_1": "",
+   "mailto_add": "TESTOWNER A994FC",
+   "mailto_csz": "WEST FRANKFORT IL 62896",
+   "owner1_nam": "TESTOWNER 3C5B50",
+   "parcel_num": "11-26-277-003",
+   "site_addre": ""
+  },
+  {
+   "OBJECTID": 22,
+   "class": 30,
+   "mailto_a_1": "",
+   "mailto_add": "TESTOWNER A3B46F",
+   "mailto_csz": "WEST FRANKFORT IL 62896",
+   "owner1_nam": "TESTOWNER 1C1E0D",
+   "parcel_num": "11-25-457-002",
+   "site_addre": ""
+  },
+  {
+   "OBJECTID": 23,
+   "class": 30,
+   "mailto_a_1": "",
+   "mailto_add": "TESTOWNER C39F41",
+   "mailto_csz": "HERRIN IL 62948",
+   "owner1_nam": "TESTOWNER DBBF0F",
+   "parcel_num": "10-28-389-009",
+   "site_addre": "TESTOWNER A8D4DC"
+  },
+  {
+   "OBJECTID": 24,
+   "class": 50,
+   "mailto_a_1": "",
+   "mailto_add": "TESTOWNER F74652",
+   "mailto_csz": "ST LOUIS MO 631666149",
+   "owner1_nam": "TESTOWNER B51D10 CO",
+   "parcel_num": "12-27-400-002",
+   "site_addre": ""
+  },
+  {
+   "OBJECTID": 25,
+   "class": 40,
+   "mailto_a_1": "",
+   "mailto_add": "TESTOWNER A61ABA",
+   "mailto_csz": "ROYALTON IL 62983",
+   "owner1_nam": "TESTOWNER AE4019",
+   "parcel_num": "10-28-390-003",
+   "site_addre": "TESTOWNER 5734A7"
+  }
+ ],
+ "layer": "https://services7.arcgis.com/gb3yKpyyBmugDAn1/arcgis/rest/services/Parcel_Franklin/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -89.1181764,
+    37.8776976
+   ]
+  },
+  {
+   "centroid": [
+    -88.9251409,
+    37.862397
+   ]
+  },
+  {
+   "centroid": [
+    -89.111208,
+    37.8777092
+   ]
+  },
+  {
+   "centroid": [
+    -88.9239673,
+    37.8624688
+   ]
+  },
+  {
+   "centroid": [
+    -89.1093707,
+    37.8776401
+   ]
+  },
+  {
+   "centroid": [
+    -88.882543,
+    37.8627385
+   ]
+  },
+  {
+   "centroid": [
+    -89.1157981,
+    37.8777054
+   ]
+  },
+  {
+   "centroid": [
+    -89.0033094,
+    37.862308
+   ]
+  },
+  {
+   "centroid": [
+    -89.1119319,
+    37.8776411
+   ]
+  },
+  {
+   "centroid": [
+    -89.0044914,
+    37.8622984
+   ]
+  },
+  {
+   "centroid": [
+    -88.9388446,
+    37.8783381
+   ]
+  },
+  {
+   "centroid": [
+    -89.1146104,
+    37.8777091
+   ]
+  },
+  {
+   "centroid": [
+    -89.1087117,
+    37.8775745
+   ]
+  },
+  {
+   "centroid": [
+    -89.1081878,
+    37.8774262
+   ]
+  },
+  {
+   "centroid": [
+    -89.053817,
+    37.8955444
+   ]
+  },
+  {
+   "centroid": [
+    -88.9489212,
+    37.8781904
+   ]
+  },
+  {
+   "centroid": [
+    -88.9507628,
+    37.8782068
+   ]
+  },
+  {
+   "centroid": [
+    -89.1074999,
+    37.877427
+   ]
+  },
+  {
+   "centroid": [
+    -89.1069759,
+    37.8775757
+   ]
+  },
+  {
+   "centroid": [
+    -88.9341084,
+    37.8786873
+   ]
+  },
+  {
+   "centroid": [
+    -88.9503888,
+    37.8863065
+   ]
+  },
+  {
+   "centroid": [
+    -88.9345427,
+    37.8785522
+   ]
+  },
+  {
+   "centroid": [
+    -89.1057933,
+    37.877712
+   ]
+  },
+  {
+   "centroid": [
+    -88.8599427,
+    37.8785738
+   ]
+  },
+  {
+   "centroid": [
+    -89.1051356,
+    37.8774309
+   ]
+  }
+ ],
+ "where": "1=1"
+}

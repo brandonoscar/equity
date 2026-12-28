@@ -1,0 +1,231 @@
+{
+ "layer": "https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/Walkability_Plan__DRAFT__WFL1/FeatureServer/1",
+ "rows": [
+  {
+   "DeedBook": " 2989",
+   "DeedPage": "  310",
+   "OBJECTID": 1,
+   "PARCEL_NO": "00010-00000-001-000",
+   "Qualifying": "Unqualified - Vacant",
+   "SaleDate": "03-20-2012",
+   "SalesPrice": 0
+  },
+  {
+   "DeedBook": "  283",
+   "DeedPage": "  158",
+   "OBJECTID": 2,
+   "PARCEL_NO": "00010-00000-002-A00",
+   "Qualifying": "Unqualified Sale",
+   "SaleDate": "--",
+   "SalesPrice": 0
+  },
+  {
+   "DeedBook": "  256",
+   "DeedPage": "  591",
+   "OBJECTID": 3,
+   "PARCEL_NO": "00010-00000-003-000",
+   "Qualifying": "Fair Market - Improved (2Q)",
+   "SaleDate": "--",
+   "SalesPrice": 0
+  },
+  {
+   "DeedBook": " 2653",
+   "DeedPage": "  601",
+   "OBJECTID": 4,
+   "PARCEL_NO": "00010-00000-004-000",
+   "Qualifying": "Unqualified - Improved",
+   "SaleDate": "10-06-2008",
+   "SalesPrice": 0
+  },
+  {
+   "DeedBook": "  337",
+   "DeedPage": "  645",
+   "OBJECTID": 5,
+   "PARCEL_NO": "00010-00000-004-A00",
+   "Qualifying": "Fair Market - Improved (2Q)",
+   "SaleDate": "--",
+   "SalesPrice": 0
+  },
+  {
+   "DeedBook": " 4230",
+   "DeedPage": "  204",
+   "OBJECTID": 6,
+   "PARCEL_NO": "00010-00000-005-000",
+   "Qualifying": "Sales Under $1,000/Quit Claim Deeds",
+   "SaleDate": "10-16-2020",
+   "SalesPrice": 0
+  },
+  {
+   "DeedBook": " 1570",
+   "DeedPage": "  314",
+   "OBJECTID": 7,
+   "PARCEL_NO": "00010-00000-006-000",
+   "Qualifying": "Fair Market - Improved (2Q)",
+   "SaleDate": "11-19-2003",
+   "SalesPrice": 117500
+  },
+  {
+   "DeedBook": " 4578",
+   "DeedPage": "  113",
+   "OBJECTID": 8,
+   "PARCEL_NO": "00010-00000-007-000",
+   "Qualifying": "Sales Conveying Partial Interest or Lnd Contract",
+   "SaleDate": "12-15-2023",
+   "SalesPrice": 714000
+  },
+  {
+   "DeedBook": "  700",
+   "DeedPage": "  525",
+   "OBJECTID": 9,
+   "PARCEL_NO": "00010-00000-008-000",
+   "Qualifying": "Unqualified - Improved",
+   "SaleDate": "01-06-1998",
+   "SalesPrice": 0
+  },
+  {
+   "DeedBook": " 4101",
+   "DeedPage": "  258",
+   "OBJECTID": 10,
+   "PARCEL_NO": "00010-00000-008-A00",
+   "Qualifying": "Fair Market - Improved (2Q)",
+   "SaleDate": "10-11-1978",
+   "SalesPrice": 18400
+  },
+  {
+   "DeedBook": "  282",
+   "DeedPage": "  584",
+   "OBJECTID": 11,
+   "PARCEL_NO": "00010-00000-008-C00",
+   "Qualifying": "Fair Market - Improved (2Q)",
+   "SaleDate": "02-27-1987",
+   "SalesPrice": 30000
+  },
+  {
+   "DeedBook": " 2635",
+   "DeedPage": "  339",
+   "OBJECTID": 12,
+   "PARCEL_NO": "00010-00000-009-000",
+   "Qualifying": "Unqualified - Improved",
+   "SaleDate": "07-23-2008",
+   "SalesPrice": 130000
+  },
+  {
+   "DeedBook": " 4468",
+   "DeedPage": "   51",
+   "OBJECTID": 13,
+   "PARCEL_NO": "00010-00000-010-000",
+   "Qualifying": "Sales Under $1,000/Quit Claim Deeds",
+   "SaleDate": "12-29-2022",
+   "SalesPrice": 0
+  },
+  {
+   "DeedBook": " 3823",
+   "DeedPage": "   25",
+   "OBJECTID": 14,
+   "PARCEL_NO": "00010-00000-011-000",
+   "Qualifying": "Sales Between Relatives or Corp Affliates",
+   "SaleDate": "04-14-2019",
+   "SalesPrice": 0
+  },
+  {
+   "DeedBook": " 1178",
+   "DeedPage": "  355",
+   "OBJECTID": 15,
+   "PARCEL_NO": "00010-00000-012-000",
+   "Qualifying": "Unqualified - Vacant",
+   "SaleDate": "02-01-2002",
+   "SalesPrice": 0
+  },
+  {
+   "DeedBook": " 3711",
+   "DeedPage": "  531",
+   "OBJECTID": 16,
+   "PARCEL_NO": "00010-00000-013-000",
+   "Qualifying": "Fair Market - Improved (2Q)",
+   "SaleDate": "06-04-2018",
+   "SalesPrice": 89000
+  },
+  {
+   "DeedBook": " 4293",
+   "DeedPage": "  261",
+   "OBJECTID": 17,
+   "PARCEL_NO": "00010-00000-014-000",
+   "Qualifying": "Questionable price based on recent sales",
+   "SaleDate": "10-22-2021",
+   "SalesPrice": 252000
+  },
+  {
+   "DeedBook": " 4283",
+   "DeedPage": "  315",
+   "OBJECTID": 18,
+   "PARCEL_NO": "00010-00000-015-000",
+   "Qualifying": "Fair Market - Improved (2Q)",
+   "SaleDate": "09-17-2021",
+   "SalesPrice": 240000
+  },
+  {
+   "DeedBook": " 3567",
+   "DeedPage": "  352",
+   "OBJECTID": 19,
+   "PARCEL_NO": "00010-00000-016-000",
+   "Qualifying": "Sales Between Relatives or Corp Affliates",
+   "SaleDate": "05-19-2017",
+   "SalesPrice": 0
+  },
+  {
+   "DeedBook": " 2436",
+   "DeedPage": "    6",
+   "OBJECTID": 20,
+   "PARCEL_NO": "00010-00000-017-000",
+   "Qualifying": "Unqualified - Improved",
+   "SaleDate": "05-11-2007",
+   "SalesPrice": 0
+  },
+  {
+   "DeedBook": " 4493",
+   "DeedPage": "  387",
+   "OBJECTID": 21,
+   "PARCEL_NO": "00010-00000-018-000",
+   "Qualifying": "Settling of an Estate",
+   "SaleDate": "03-24-2023",
+   "SalesPrice": 0
+  },
+  {
+   "DeedBook": " 4517",
+   "DeedPage": "  747",
+   "OBJECTID": 22,
+   "PARCEL_NO": "00010-00000-019-000",
+   "Qualifying": "Sales Between Relatives or Corp Affliates",
+   "SaleDate": "05-05-2023",
+   "SalesPrice": 0
+  },
+  {
+   "DeedBook": " 4329",
+   "DeedPage": "   45",
+   "OBJECTID": 23,
+   "PARCEL_NO": "00010-00000-020-000",
+   "Qualifying": "Sale Price Influenced By Financing",
+   "SaleDate": "01-13-2022",
+   "SalesPrice": 700000
+  },
+  {
+   "DeedBook": " 4437",
+   "DeedPage": "  756",
+   "OBJECTID": 24,
+   "PARCEL_NO": "00010-00000-021-000",
+   "Qualifying": "Fair Market - Improved (2Q)",
+   "SaleDate": "09-02-2022",
+   "SalesPrice": 410000
+  },
+  {
+   "DeedBook": " 3192",
+   "DeedPage": "  246",
+   "OBJECTID": 25,
+   "PARCEL_NO": "00010-00000-023-000",
+   "Qualifying": "Unqualified - Improved",
+   "SaleDate": "12-06-2013",
+   "SalesPrice": 0
+  }
+ ],
+ "where": "(SaleDate > ' ') AND OBJECTID >= 0 AND OBJECTID < 2000"
+}

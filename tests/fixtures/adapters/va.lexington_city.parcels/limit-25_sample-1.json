@@ -1,0 +1,508 @@
+{
+ "attributes": [
+  {
+   "MPGISPIN": "14 2 10",
+   "OBJECTID": 1,
+   "OwnerAddress1": "5221 TEST ST",
+   "OwnerAddress2": "LEXINGTON, VA 24450-2620",
+   "OwnerName1": "TESTOWNER B2F044",
+   "OwnerName2": null,
+   "PRC_TTL_APPRAIS": 148780,
+   "PRC_TTL_APPRAIS_BLDG": 104400,
+   "PRC_TTL_APPRAIS_LND": 42500,
+   "ParcelAddress1": "4175 TEST ST",
+   "SLH_BOOK": 988,
+   "SLH_PAGE": 0
+  },
+  {
+   "MPGISPIN": "14 2 10A",
+   "OBJECTID": 2,
+   "OwnerAddress1": "1232 TEST ST",
+   "OwnerAddress2": "LEXINGTON, VA 24450",
+   "OwnerName1": "TESTOWNER FE8843",
+   "OwnerName2": null,
+   "PRC_TTL_APPRAIS": 2000,
+   "PRC_TTL_APPRAIS_BLDG": 0,
+   "PRC_TTL_APPRAIS_LND": 2000,
+   "ParcelAddress1": "457 TEST ST",
+   "SLH_BOOK": 850,
+   "SLH_PAGE": 98
+  },
+  {
+   "MPGISPIN": "14 2 11",
+   "OBJECTID": 3,
+   "OwnerAddress1": "6767 TEST ST",
+   "OwnerAddress2": "LEXINGTON, VA 24450",
+   "OwnerName1": "TESTOWNER 5A54D7",
+   "OwnerName2": null,
+   "PRC_TTL_APPRAIS": 230400,
+   "PRC_TTL_APPRAIS_BLDG": 186000,
+   "PRC_TTL_APPRAIS_LND": 42000,
+   "ParcelAddress1": "2824 TEST ST",
+   "SLH_BOOK": 821,
+   "SLH_PAGE": 44
+  },
+  {
+   "MPGISPIN": "14 3 1",
+   "OBJECTID": 4,
+   "OwnerAddress1": "7916 TEST ST",
+   "OwnerAddress2": "LEXINGTON, VA 24450",
+   "OwnerName1": "TESTOWNER 97A373",
+   "OwnerName2": null,
+   "PRC_TTL_APPRAIS": 292685,
+   "PRC_TTL_APPRAIS_BLDG": 247900,
+   "PRC_TTL_APPRAIS_LND": 42000,
+   "ParcelAddress1": "314 TEST ST",
+   "SLH_BOOK": 292,
+   "SLH_PAGE": 1
+  },
+  {
+   "MPGISPIN": "14 3 2",
+   "OBJECTID": 5,
+   "OwnerAddress1": "7916 TEST ST",
+   "OwnerAddress2": "LEXINGTON, VA 24450-6149",
+   "OwnerName1": "TESTOWNER 7E33FE",
+   "OwnerName2": null,
+   "PRC_TTL_APPRAIS": 289900,
+   "PRC_TTL_APPRAIS_BLDG": 246000,
+   "PRC_TTL_APPRAIS_LND": 42000,
+   "ParcelAddress1": "4128 TEST ST",
+   "SLH_BOOK": 613,
+   "SLH_PAGE": 521
+  },
+  {
+   "MPGISPIN": "14 3 3",
+   "OBJECTID": 6,
+   "OwnerAddress1": "798 TEST ST",
+   "OwnerAddress2": "LEXINGTON, VA 24450",
+   "OwnerName1": "TESTOWNER 3F2B75",
+   "OwnerName2": null,
+   "PRC_TTL_APPRAIS": 230019,
+   "PRC_TTL_APPRAIS_BLDG": 181400,
+   "PRC_TTL_APPRAIS_LND": 45000,
+   "ParcelAddress1": "8259 TEST ST",
+   "SLH_BOOK": 1668,
+   "SLH_PAGE": 33
+  },
+  {
+   "MPGISPIN": "14 3 4",
+   "OBJECTID": 7,
+   "OwnerAddress1": "2118 TEST ST",
+   "OwnerAddress2": "WILMINGTON, NC 28409-9102",
+   "OwnerName1": "TESTOWNER 2B7649",
+   "OwnerName2": null,
+   "PRC_TTL_APPRAIS": 238600,
+   "PRC_TTL_APPRAIS_BLDG": 191000,
+   "PRC_TTL_APPRAIS_LND": 45000,
+   "ParcelAddress1": "5231 TEST ST",
+   "SLH_BOOK": 552,
+   "SLH_PAGE": 472
+  },
+  {
+   "MPGISPIN": "14 3 5",
+   "OBJECTID": 8,
+   "OwnerAddress1": "5842 TEST ST",
+   "OwnerAddress2": "LEXINGTON, VA 24450",
+   "OwnerName1": "TESTOWNER 0EAF31",
+   "OwnerName2": null,
+   "PRC_TTL_APPRAIS": 261300,
+   "PRC_TTL_APPRAIS_BLDG": 215000,
+   "PRC_TTL_APPRAIS_LND": 45000,
+   "ParcelAddress1": "5058 TEST ST",
+   "SLH_BOOK": 320,
+   "SLH_PAGE": 670
+  },
+  {
+   "MPGISPIN": "14 3 6",
+   "OBJECTID": 9,
+   "OwnerAddress1": "3436 TEST ST",
+   "OwnerAddress2": "FAYETTEVILLE, NC 28311-4100",
+   "OwnerName1": "TESTOWNER 7ED06C",
+   "OwnerName2": null,
+   "PRC_TTL_APPRAIS": 242504,
+   "PRC_TTL_APPRAIS_BLDG": 193200,
+   "PRC_TTL_APPRAIS_LND": 45000,
+   "ParcelAddress1": "7871 TEST ST",
+   "SLH_BOOK": 2621,
+   "SLH_PAGE": 44
+  },
+  {
+   "MPGISPIN": "14 3 8A",
+   "OBJECTID": 10,
+   "OwnerAddress1": "3779 TEST ST",
+   "OwnerAddress2": "LEXINGTON, VA 24450",
+   "OwnerName1": "TESTOWNER 52BB52",
+   "OwnerName2": null,
+   "PRC_TTL_APPRAIS": 245360,
+   "PRC_TTL_APPRAIS_BLDG": 197400,
+   "PRC_TTL_APPRAIS_LND": 45000,
+   "ParcelAddress1": "7083 TEST ST",
+   "SLH_BOOK": 962,
+   "SLH_PAGE": 22
+  },
+  {
+   "MPGISPIN": "14 3 7",
+   "OBJECTID": 11,
+   "OwnerAddress1": "3779 TEST ST",
+   "OwnerAddress2": "LEXINGTON, VA 24450",
+   "OwnerName1": "TESTOWNER 52BB52",
+   "OwnerName2": null,
+   "PRC_TTL_APPRAIS": 245360,
+   "PRC_TTL_APPRAIS_BLDG": 197400,
+   "PRC_TTL_APPRAIS_LND": 45000,
+   "ParcelAddress1": "7083 TEST ST",
+   "SLH_BOOK": 962,
+   "SLH_PAGE": 22
+  },
+  {
+   "MPGISPIN": "14 3 9",
+   "OBJECTID": 12,
+   "OwnerAddress1": "6774 TEST ST",
+   "OwnerAddress2": "LEXINGTON, VA 24450",
+   "OwnerName1": "TESTOWNER 257430",
+   "OwnerName2": null,
+   "PRC_TTL_APPRAIS": 235820,
+   "PRC_TTL_APPRAIS_BLDG": 183800,
+   "PRC_TTL_APPRAIS_LND": 45000,
+   "ParcelAddress1": "4074 TEST ST",
+   "SLH_BOOK": 312,
+   "SLH_PAGE": 137
+  },
+  {
+   "MPGISPIN": "14 3 8",
+   "OBJECTID": 13,
+   "OwnerAddress1": "6774 TEST ST",
+   "OwnerAddress2": "LEXINGTON, VA 24450",
+   "OwnerName1": "TESTOWNER 257430",
+   "OwnerName2": null,
+   "PRC_TTL_APPRAIS": 235820,
+   "PRC_TTL_APPRAIS_BLDG": 183800,
+   "PRC_TTL_APPRAIS_LND": 45000,
+   "ParcelAddress1": "4074 TEST ST",
+   "SLH_BOOK": 312,
+   "SLH_PAGE": 137
+  },
+  {
+   "MPGISPIN": "14 3 10",
+   "OBJECTID": 14,
+   "OwnerAddress1": "1454 TEST ST",
+   "OwnerAddress2": "LONGMONT, CO 80503",
+   "OwnerName1": "TESTOWNER CDE84A",
+   "OwnerName2": "TESTOWNER DEFAD3",
+   "PRC_TTL_APPRAIS": 625749,
+   "PRC_TTL_APPRAIS_BLDG": 501500,
+   "PRC_TTL_APPRAIS_LND": 70000,
+   "ParcelAddress1": "7203 TEST ST",
+   "SLH_BOOK": 3378,
+   "SLH_PAGE": 2
+  },
+  {
+   "MPGISPIN": "14 3 10A",
+   "OBJECTID": 15,
+   "OwnerAddress1": "1454 TEST ST",
+   "OwnerAddress2": "LONGMONT, CO 80503",
+   "OwnerName1": "TESTOWNER CDE84A",
+   "OwnerName2": "TESTOWNER DEFAD3",
+   "PRC_TTL_APPRAIS": 7000,
+   "PRC_TTL_APPRAIS_BLDG": 0,
+   "PRC_TTL_APPRAIS_LND": 7000,
+   "ParcelAddress1": "6023 TEST ST",
+   "SLH_BOOK": 3378,
+   "SLH_PAGE": 2
+  },
+  {
+   "MPGISPIN": "14 3 10B",
+   "OBJECTID": 16,
+   "OwnerAddress1": "5513 TEST ST",
+   "OwnerAddress2": "LEXINGTON, VA 24450",
+   "OwnerName1": "TESTOWNER 20E9A8",
+   "OwnerName2": null,
+   "PRC_TTL_APPRAIS": 248800,
+   "PRC_TTL_APPRAIS_BLDG": 212500,
+   "PRC_TTL_APPRAIS_LND": 36000,
+   "ParcelAddress1": "6142 TEST ST",
+   "SLH_BOOK": 873,
+   "SLH_PAGE": 16
+  },
+  {
+   "MPGISPIN": "14 4 1",
+   "OBJECTID": 17,
+   "OwnerAddress1": "949 TEST ST",
+   "OwnerAddress2": "LEXINGTON, VA 24450",
+   "OwnerName1": "TESTOWNER EBA363",
+   "OwnerName2": null,
+   "PRC_TTL_APPRAIS": 281100,
+   "PRC_TTL_APPRAIS_BLDG": 237900,
+   "PRC_TTL_APPRAIS_LND": 40000,
+   "ParcelAddress1": "897 TEST ST",
+   "SLH_BOOK": 767,
+   "SLH_PAGE": 76
+  },
+  {
+   "MPGISPIN": "14 4 2",
+   "OBJECTID": 18,
+   "OwnerAddress1": "8916 TEST ST",
+   "OwnerAddress2": "LEXINGTON, VA 24450",
+   "OwnerName1": "TESTOWNER 945303",
+   "OwnerName2": null,
+   "PRC_TTL_APPRAIS": 296800,
+   "PRC_TTL_APPRAIS_BLDG": 256500,
+   "PRC_TTL_APPRAIS_LND": 40000,
+   "ParcelAddress1": "5213 TEST ST",
+   "SLH_BOOK": 527,
+   "SLH_PAGE": 500
+  },
+  {
+   "MPGISPIN": "14 4 3",
+   "OBJECTID": 19,
+   "OwnerAddress1": "3550 TEST ST",
+   "OwnerAddress2": "LEXINGTON, VA 24450",
+   "OwnerName1": "TESTOWNER A0C005",
+   "OwnerName2": null,
+   "PRC_TTL_APPRAIS": 234300,
+   "PRC_TTL_APPRAIS_BLDG": 192000,
+   "PRC_TTL_APPRAIS_LND": 40000,
+   "ParcelAddress1": "2482 TEST ST",
+   "SLH_BOOK": 3982,
+   "SLH_PAGE": 0
+  },
+  {
+   "MPGISPIN": "14 4 4",
+   "OBJECTID": 20,
+   "OwnerAddress1": "8100 TEST ST",
+   "OwnerAddress2": "LEXINGTON, VA 24450",
+   "OwnerName1": "TESTOWNER D1A23A",
+   "OwnerName2": null,
+   "PRC_TTL_APPRAIS": 263300,
+   "PRC_TTL_APPRAIS_BLDG": 209000,
+   "PRC_TTL_APPRAIS_LND": 40000,
+   "ParcelAddress1": "4578 TEST ST",
+   "SLH_BOOK": 1190,
+   "SLH_PAGE": 9
+  },
+  {
+   "MPGISPIN": "14 4 5",
+   "OBJECTID": 21,
+   "OwnerAddress1": "475 TEST ST",
+   "OwnerAddress2": "LEXINGTON, VA 24450",
+   "OwnerName1": "TESTOWNER 5F801C",
+   "OwnerName2": null,
+   "PRC_TTL_APPRAIS": 336700,
+   "PRC_TTL_APPRAIS_BLDG": 293900,
+   "PRC_TTL_APPRAIS_LND": 40000,
+   "ParcelAddress1": "770 TEST ST",
+   "SLH_BOOK": 362,
+   "SLH_PAGE": 175
+  },
+  {
+   "MPGISPIN": "14 4 6",
+   "OBJECTID": 22,
+   "OwnerAddress1": "4391 TEST ST",
+   "OwnerAddress2": "LEXINGTON, VA 24450",
+   "OwnerName1": "TESTOWNER 08D02F",
+   "OwnerName2": null,
+   "PRC_TTL_APPRAIS": 254500,
+   "PRC_TTL_APPRAIS_BLDG": 209100,
+   "PRC_TTL_APPRAIS_LND": 42000,
+   "ParcelAddress1": "5425 TEST ST",
+   "SLH_BOOK": 1171,
+   "SLH_PAGE": 17
+  },
+  {
+   "MPGISPIN": "14 4 7",
+   "OBJECTID": 23,
+   "OwnerAddress1": "4185 TEST ST",
+   "OwnerAddress2": "GROTTOES, VA 24441",
+   "OwnerName1": "TESTOWNER 659515",
+   "OwnerName2": "TESTOWNER 684D54",
+   "PRC_TTL_APPRAIS": 273800,
+   "PRC_TTL_APPRAIS_BLDG": 233500,
+   "PRC_TTL_APPRAIS_LND": 40000,
+   "ParcelAddress1": "3770 TEST ST",
+   "SLH_BOOK": 189,
+   "SLH_PAGE": 10
+  },
+  {
+   "MPGISPIN": "14 4 8",
+   "OBJECTID": 24,
+   "OwnerAddress1": "1633 TEST ST",
+   "OwnerAddress2": "LEXINGTON, VA 24450",
+   "OwnerName1": "TESTOWNER 8C6963",
+   "OwnerName2": null,
+   "PRC_TTL_APPRAIS": 259700,
+   "PRC_TTL_APPRAIS_BLDG": 223700,
+   "PRC_TTL_APPRAIS_LND": 36000,
+   "ParcelAddress1": "5749 TEST ST",
+   "SLH_BOOK": 3055,
+   "SLH_PAGE": 43
+  },
+  {
+   "MPGISPIN": "14 4 9",
+   "OBJECTID": 25,
+   "OwnerAddress1": "8676 TEST ST",
+   "OwnerAddress2": "LEXINGTON, VA 24450",
+   "OwnerName1": "TESTOWNER BF1C0A",
+   "OwnerName2": null,
+   "PRC_TTL_APPRAIS": 302700,
+   "PRC_TTL_APPRAIS_BLDG": 260200,
+   "PRC_TTL_APPRAIS_LND": 40000,
+   "ParcelAddress1": "5971 TEST ST",
+   "SLH_BOOK": 1862,
+   "SLH_PAGE": 38
+  }
+ ],
+ "layer": "https://services1.arcgis.com/yfkLAAFHvfaQckH1/arcgis/rest/services/Lexington_WL_P/FeatureServer/22",
+ "shapes": [
+  {
+   "centroid": [
+    -79.4564331,
+    37.7907672
+   ]
+  },
+  {
+   "centroid": [
+    -79.4566706,
+    37.7909487
+   ]
+  },
+  {
+   "centroid": [
+    -79.4563417,
+    37.7909599
+   ]
+  },
+  {
+   "centroid": [
+    -79.457068,
+    37.7884688
+   ]
+  },
+  {
+   "centroid": [
+    -79.456927,
+    37.7883513
+   ]
+  },
+  {
+   "centroid": [
+    -79.4567472,
+    37.7882084
+   ]
+  },
+  {
+   "centroid": [
+    -79.4565633,
+    37.7880547
+   ]
+  },
+  {
+   "centroid": [
+    -79.4563925,
+    37.7879121
+   ]
+  },
+  {
+   "centroid": [
+    -79.4562143,
+    37.7877548
+   ]
+  },
+  {
+   "centroid": [
+    -79.4559089,
+    37.7875115
+   ]
+  },
+  {
+   "centroid": [
+    -79.4560194,
+    37.7875984
+   ]
+  },
+  {
+   "centroid": [
+    -79.4557079,
+    37.7874248
+   ]
+  },
+  {
+   "centroid": [
+    -79.4557557,
+    37.7875399
+   ]
+  },
+  {
+   "centroid": [
+    -79.4548901,
+    37.7870084
+   ]
+  },
+  {
+   "centroid": [
+    -79.4551794,
+    37.7872281
+   ]
+  },
+  {
+   "centroid": [
+    -79.4553527,
+    37.7873926
+   ]
+  },
+  {
+   "centroid": [
+    -79.4552295,
+    37.7867646
+   ]
+  },
+  {
+   "centroid": [
+    -79.4554874,
+    37.7866691
+   ]
+  },
+  {
+   "centroid": [
+    -79.4558859,
+    37.7865057
+   ]
+  },
+  {
+   "centroid": [
+    -79.4561332,
+    37.786397
+   ]
+  },
+  {
+   "centroid": [
+    -79.4561906,
+    37.786688
+   ]
+  },
+  {
+   "centroid": [
+    -79.4563719,
+    37.7869677
+   ]
+  },
+  {
+   "centroid": [
+    -79.4560989,
+    37.7871387
+   ]
+  },
+  {
+   "centroid": [
+    -79.4556757,
+    37.7871681
+   ]
+  },
+  {
+   "centroid": [
+    -79.4555246,
+    37.7869628
+   ]
+  }
+ ],
+ "where": "1=1"
+}

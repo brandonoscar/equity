@@ -1,0 +1,633 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "FULLADDR": "TESTOWNER 5B0202",
+   "PIN": "0050009900",
+   "ZipCode": "24101",
+   "deed_book": "1173",
+   "deed_page": "3064",
+   "improvemen": 220400,
+   "land_use_1": "SINGLE FAMILY SUBURB - RES",
+   "land_use_c": "20",
+   "land_value": 32700,
+   "owner_addr": "TESTOWNER 05660F",
+   "owner_city": "HARDY",
+   "owner_name": "TESTOWNER 0328BB",
+   "owner_stat": "VA",
+   "owner_zip": "24101",
+   "total_asse": 253100,
+   "zoning": "A1"
+  },
+  {
+   "FID": 2,
+   "FULLADDR": "TESTOWNER EF6E2D",
+   "PIN": "0050010600",
+   "ZipCode": "24101",
+   "deed_book": "1096",
+   "deed_page": "1632",
+   "improvemen": 369200,
+   "land_use_1": "AGR/UNDDEV 20-99 ACR - RES",
+   "land_use_c": "50",
+   "land_value": 102000,
+   "owner_addr": "TESTOWNER 0EDBC4",
+   "owner_city": "HARDY",
+   "owner_name": "TESTOWNER CC7DF6",
+   "owner_stat": "VA",
+   "owner_zip": "24101",
+   "total_asse": 471200,
+   "zoning": "A1"
+  },
+  {
+   "FID": 3,
+   "FULLADDR": "TESTOWNER F06DC2",
+   "PIN": "0050013215",
+   "ZipCode": "24101",
+   "deed_book": "1167",
+   "deed_page": "124",
+   "improvemen": 254724,
+   "land_use_1": "SINGLE FAMILY SUBURB - RES",
+   "land_use_c": "20",
+   "land_value": 42000,
+   "owner_addr": "TESTOWNER ED95A7",
+   "owner_city": "HARDY",
+   "owner_name": "TESTOWNER 425663",
+   "owner_stat": "VA",
+   "owner_zip": "24101",
+   "total_asse": 296724,
+   "zoning": "A1"
+  },
+  {
+   "FID": 4,
+   "FULLADDR": " ",
+   "PIN": "0050013500",
+   "ZipCode": " ",
+   "deed_book": "644",
+   "deed_page": "135",
+   "improvemen": 0,
+   "land_use_1": "SINGLE FAMILY SUBURB - VAC",
+   "land_use_c": "20",
+   "land_value": 2000,
+   "owner_addr": "TESTOWNER 57C0AB",
+   "owner_city": "HARDY",
+   "owner_name": "TESTOWNER 84EA00",
+   "owner_stat": "VA",
+   "owner_zip": "24101",
+   "total_asse": 2000,
+   "zoning": "A1"
+  },
+  {
+   "FID": 5,
+   "FULLADDR": " ",
+   "PIN": "0050100200",
+   "ZipCode": " ",
+   "deed_book": "905",
+   "deed_page": "445",
+   "improvemen": 0,
+   "land_use_1": "SINGLE FAMILY SUBURB - VAC",
+   "land_use_c": "20",
+   "land_value": 34000,
+   "owner_addr": "TESTOWNER 8E5E34",
+   "owner_city": "BOONES MILL",
+   "owner_name": "TESTOWNER FE0D8B",
+   "owner_stat": "VA",
+   "owner_zip": "24065",
+   "total_asse": 34000,
+   "zoning": "RE"
+  },
+  {
+   "FID": 6,
+   "FULLADDR": "TESTOWNER D23B31",
+   "PIN": "0060006902",
+   "ZipCode": "24101",
+   "deed_book": "1061",
+   "deed_page": "2006",
+   "improvemen": 0,
+   "land_use_1": "SINGLE FAMILY SUBURB - VAC",
+   "land_use_c": "20",
+   "land_value": 24000,
+   "owner_addr": "TESTOWNER CFA1C1",
+   "owner_city": "BOONES MILL",
+   "owner_name": "TESTOWNER 5B7206",
+   "owner_stat": "VA",
+   "owner_zip": "24065",
+   "total_asse": 24000,
+   "zoning": "A1"
+  },
+  {
+   "FID": 7,
+   "FULLADDR": " ",
+   "PIN": "0060007703",
+   "ZipCode": " ",
+   "deed_book": "375",
+   "deed_page": "678",
+   "improvemen": 0,
+   "land_use_1": "SINGLE FAMILY SUBURB - VAC",
+   "land_use_c": "20",
+   "land_value": 67500,
+   "owner_addr": "TESTOWNER 048573",
+   "owner_city": "BEDFORD",
+   "owner_name": "TESTOWNER 307F7F",
+   "owner_stat": "VA",
+   "owner_zip": "24523",
+   "total_asse": 67500,
+   "zoning": "A1"
+  },
+  {
+   "FID": 8,
+   "FULLADDR": "TESTOWNER F595DF",
+   "PIN": "0060007906",
+   "ZipCode": "24101",
+   "deed_book": "1115",
+   "deed_page": "785",
+   "improvemen": 239100,
+   "land_use_1": "SINGLE FAMILY SUBURB - RES",
+   "land_use_c": "20",
+   "land_value": 53000,
+   "owner_addr": "TESTOWNER 8C555E",
+   "owner_city": "HARDY",
+   "owner_name": "TESTOWNER 9DC143",
+   "owner_stat": "VA",
+   "owner_zip": "24101",
+   "total_asse": 292100,
+   "zoning": "A1"
+  },
+  {
+   "FID": 9,
+   "FULLADDR": "TESTOWNER 4F62E1",
+   "PIN": "0050102400",
+   "ZipCode": "24101",
+   "deed_book": "1165",
+   "deed_page": "2251",
+   "improvemen": 227200,
+   "land_use_1": "SINGLE FAMILY SUBURB - RES",
+   "land_use_c": "20",
+   "land_value": 36400,
+   "owner_addr": "TESTOWNER CE7164",
+   "owner_city": "HARDY",
+   "owner_name": "TESTOWNER 850D99",
+   "owner_stat": "VA",
+   "owner_zip": "24101",
+   "total_asse": 263600,
+   "zoning": "R1"
+  },
+  {
+   "FID": 10,
+   "FULLADDR": "TESTOWNER EB741E",
+   "PIN": "0050103200",
+   "ZipCode": "24101",
+   "deed_book": "357",
+   "deed_page": "1270",
+   "improvemen": 222300,
+   "land_use_1": "SINGLE FAMILY SUBURB - RES",
+   "land_use_c": "20",
+   "land_value": 34000,
+   "owner_addr": "TESTOWNER B3C589",
+   "owner_city": "HARDY",
+   "owner_name": "TESTOWNER FB114D",
+   "owner_stat": "VA",
+   "owner_zip": "24101",
+   "total_asse": 256300,
+   "zoning": "R1"
+  },
+  {
+   "FID": 11,
+   "FULLADDR": "TESTOWNER BAF9E7",
+   "PIN": "0070000400",
+   "ZipCode": "24059",
+   "deed_book": " ",
+   "deed_page": "0",
+   "improvemen": 1500,
+   "land_use_1": "AGR/UNDEV 100 UP ACR - RES",
+   "land_use_c": "60",
+   "land_value": 199100,
+   "owner_addr": "TESTOWNER 422156",
+   "owner_city": "BENT MOUNTAIN",
+   "owner_name": "TESTOWNER 58522E",
+   "owner_stat": "VA",
+   "owner_zip": "24059",
+   "total_asse": 200600,
+   "zoning": "SM"
+  },
+  {
+   "FID": 12,
+   "FULLADDR": "TESTOWNER 720360",
+   "PIN": "0070000400",
+   "ZipCode": "24059",
+   "deed_book": " ",
+   "deed_page": "0",
+   "improvemen": 1500,
+   "land_use_1": "AGR/UNDEV 100 UP ACR - RES",
+   "land_use_c": "60",
+   "land_value": 199100,
+   "owner_addr": "TESTOWNER 422156",
+   "owner_city": "BENT MOUNTAIN",
+   "owner_name": "TESTOWNER 58522E",
+   "owner_stat": "VA",
+   "owner_zip": "24059",
+   "total_asse": 200600,
+   "zoning": "SM"
+  },
+  {
+   "FID": 13,
+   "FULLADDR": "TESTOWNER 37E8E6",
+   "PIN": "0070000400",
+   "ZipCode": "24059",
+   "deed_book": " ",
+   "deed_page": "0",
+   "improvemen": 1500,
+   "land_use_1": "AGR/UNDEV 100 UP ACR - RES",
+   "land_use_c": "60",
+   "land_value": 199100,
+   "owner_addr": "TESTOWNER 422156",
+   "owner_city": "BENT MOUNTAIN",
+   "owner_name": "TESTOWNER 58522E",
+   "owner_stat": "VA",
+   "owner_zip": "24059",
+   "total_asse": 200600,
+   "zoning": "SM"
+  },
+  {
+   "FID": 14,
+   "FULLADDR": "TESTOWNER F664B5",
+   "PIN": "0050008313",
+   "ZipCode": "24101",
+   "deed_book": "484",
+   "deed_page": "533",
+   "improvemen": 149900,
+   "land_use_1": "SINGLE FAMILY SUBURB - RES",
+   "land_use_c": "20",
+   "land_value": 46400,
+   "owner_addr": "TESTOWNER 319FC7",
+   "owner_city": "HARDY",
+   "owner_name": "TESTOWNER 658555",
+   "owner_stat": "VA",
+   "owner_zip": "24101",
+   "total_asse": 196300,
+   "zoning": "A1"
+  },
+  {
+   "FID": 15,
+   "FULLADDR": "TESTOWNER B41A92",
+   "PIN": "0050009400",
+   "ZipCode": "24101",
+   "deed_book": "274",
+   "deed_page": "388",
+   "improvemen": 2600,
+   "land_use_1": "SINGLE FAMILY SUBURB - VAC",
+   "land_use_c": "20",
+   "land_value": 8100,
+   "owner_addr": "TESTOWNER D6D32C",
+   "owner_city": "HARDY",
+   "owner_name": "TESTOWNER D30C22",
+   "owner_stat": "VA",
+   "owner_zip": "24101",
+   "total_asse": 10700,
+   "zoning": "A1"
+  },
+  {
+   "FID": 16,
+   "FULLADDR": "TESTOWNER 87CA3C",
+   "PIN": "0050013000",
+   "ZipCode": "24101",
+   "deed_book": "969",
+   "deed_page": "892",
+   "improvemen": 72100,
+   "land_use_1": "SINGLE FAMILY SUBURB - RES",
+   "land_use_c": "20",
+   "land_value": 46000,
+   "owner_addr": "TESTOWNER 5C59BE",
+   "owner_city": "HARDY",
+   "owner_name": "TESTOWNER D56E95",
+   "owner_stat": "VA",
+   "owner_zip": "24101",
+   "total_asse": 118100,
+   "zoning": "RE"
+  },
+  {
+   "FID": 17,
+   "FULLADDR": " ",
+   "PIN": "0050100300",
+   "ZipCode": " ",
+   "deed_book": "857",
+   "deed_page": "219",
+   "improvemen": 0,
+   "land_use_1": "SINGLE FAMILY SUBURB - VAC",
+   "land_use_c": "20",
+   "land_value": 34000,
+   "owner_addr": " ",
+   "owner_city": " ",
+   "owner_name": "TESTOWNER D619A9",
+   "owner_stat": " ",
+   "owner_zip": "00000",
+   "total_asse": 34000,
+   "zoning": "RE"
+  },
+  {
+   "FID": 18,
+   "FULLADDR": " ",
+   "PIN": "0050400400",
+   "ZipCode": " ",
+   "deed_book": "1169",
+   "deed_page": "231",
+   "improvemen": 0,
+   "land_use_1": "SINGLE FAMILY SUBURB - VAC",
+   "land_use_c": "20",
+   "land_value": 22000,
+   "owner_addr": "TESTOWNER 40EACD",
+   "owner_city": "VINTON",
+   "owner_name": "TESTOWNER 61AB55",
+   "owner_stat": "VA",
+   "owner_zip": "24179",
+   "total_asse": 22000,
+   "zoning": "A1"
+  },
+  {
+   "FID": 19,
+   "FULLADDR": " ",
+   "PIN": "0060000200",
+   "ZipCode": " ",
+   "deed_book": "1138",
+   "deed_page": "2549",
+   "improvemen": 0,
+   "land_use_1": "SINGLE FAMILY SUBURB - VAC",
+   "land_use_c": "20",
+   "land_value": 24000,
+   "owner_addr": "TESTOWNER AC2B43",
+   "owner_city": "SALEM",
+   "owner_name": "TESTOWNER 3E862E",
+   "owner_stat": "VA",
+   "owner_zip": "24153",
+   "total_asse": 24000,
+   "zoning": "RE"
+  },
+  {
+   "FID": 20,
+   "FULLADDR": " ",
+   "PIN": "0060002500",
+   "ZipCode": " ",
+   "deed_book": "382",
+   "deed_page": "186",
+   "improvemen": 19200,
+   "land_use_1": "SINGLE FAMILY SUBURB - VAC",
+   "land_use_c": "20",
+   "land_value": 44900,
+   "owner_addr": "TESTOWNER 75254F",
+   "owner_city": "HARDY",
+   "owner_name": "TESTOWNER F2695F",
+   "owner_stat": "VA",
+   "owner_zip": "24101",
+   "total_asse": 64100,
+   "zoning": "A1"
+  },
+  {
+   "FID": 21,
+   "FULLADDR": "TESTOWNER 6EBCDE",
+   "PIN": "0060003900",
+   "ZipCode": "24101",
+   "deed_book": "209",
+   "deed_page": "118",
+   "improvemen": 172700,
+   "land_use_1": "SINGLE FAMILY SUBURB - RES",
+   "land_use_c": "20",
+   "land_value": 57200,
+   "owner_addr": "TESTOWNER 80C3A6",
+   "owner_city": "HARDY",
+   "owner_name": "TESTOWNER 761F1A",
+   "owner_stat": "VA",
+   "owner_zip": "24101",
+   "total_asse": 229900,
+   "zoning": "A1"
+  },
+  {
+   "FID": 22,
+   "FULLADDR": "TESTOWNER D61500",
+   "PIN": "0060004900",
+   "ZipCode": "24101",
+   "deed_book": "595",
+   "deed_page": "1800",
+   "improvemen": 213100,
+   "land_use_1": "SINGLE FAMILY SUBURB - RES",
+   "land_use_c": "20",
+   "land_value": 42300,
+   "owner_addr": "TESTOWNER F43E85",
+   "owner_city": "HARDY",
+   "owner_name": "TESTOWNER 24C2E0",
+   "owner_stat": "VA",
+   "owner_zip": "24101",
+   "total_asse": 255400,
+   "zoning": "A1"
+  },
+  {
+   "FID": 23,
+   "FULLADDR": "TESTOWNER 890577",
+   "PIN": "0050201000",
+   "ZipCode": "24101",
+   "deed_book": "1020",
+   "deed_page": "564",
+   "improvemen": 228500,
+   "land_use_1": "SINGLE FAMILY SUBURB - RES",
+   "land_use_c": "20",
+   "land_value": 56000,
+   "owner_addr": "TESTOWNER 235EC8",
+   "owner_city": "HARDY",
+   "owner_name": "TESTOWNER C06498",
+   "owner_stat": "VA",
+   "owner_zip": "24101",
+   "total_asse": 284500,
+   "zoning": "RE"
+  },
+  {
+   "FID": 24,
+   "FULLADDR": "TESTOWNER 12EC09",
+   "PIN": "0050300100",
+   "ZipCode": "24101",
+   "deed_book": "1066",
+   "deed_page": "2928",
+   "improvemen": 244400,
+   "land_use_1": "SINGLE FAMILY SUBURB - RES",
+   "land_use_c": "20",
+   "land_value": 37000,
+   "owner_addr": "TESTOWNER B2D992",
+   "owner_city": "HARDY",
+   "owner_name": "TESTOWNER 783C93",
+   "owner_stat": "VA",
+   "owner_zip": "24101",
+   "total_asse": 281400,
+   "zoning": "A1"
+  },
+  {
+   "FID": 25,
+   "FULLADDR": " ",
+   "PIN": "0050400700",
+   "ZipCode": " ",
+   "deed_book": "1238",
+   "deed_page": "382",
+   "improvemen": 0,
+   "land_use_1": "SINGLE FAMILY SUBURB - VAC",
+   "land_use_c": "20",
+   "land_value": 22600,
+   "owner_addr": "TESTOWNER 633C3A",
+   "owner_city": "HARDY",
+   "owner_name": "TESTOWNER 83FF6B",
+   "owner_stat": "VA",
+   "owner_zip": "24101",
+   "total_asse": 22600,
+   "zoning": "A1"
+  }
+ ],
+ "layer": "https://services9.arcgis.com/AzdpqVmJ5GjGWCoI/arcgis/rest/services/FranklinCoVA_TaxParcels_View/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -79.8131052,
+    37.1938029
+   ]
+  },
+  {
+   "centroid": [
+    -79.8033229,
+    37.1997167
+   ]
+  },
+  {
+   "centroid": [
+    -79.8110941,
+    37.1949584
+   ]
+  },
+  {
+   "centroid": [
+    -79.8127506,
+    37.1923074
+   ]
+  },
+  {
+   "centroid": [
+    -79.8144512,
+    37.2143496
+   ]
+  },
+  {
+   "centroid": [
+    -79.8786977,
+    37.2047456
+   ]
+  },
+  {
+   "centroid": [
+    -79.8886345,
+    37.1994265
+   ]
+  },
+  {
+   "centroid": [
+    -79.8792989,
+    37.1960805
+   ]
+  },
+  {
+   "centroid": [
+    -79.820933,
+    37.194847
+   ]
+  },
+  {
+   "centroid": [
+    -79.7999654,
+    37.2145125
+   ]
+  },
+  {
+   "centroid": [
+    -80.0673166,
+    37.1596279
+   ]
+  },
+  {
+   "centroid": [
+    -80.0673166,
+    37.1596279
+   ]
+  },
+  {
+   "centroid": [
+    -80.0673166,
+    37.1596279
+   ]
+  },
+  {
+   "centroid": [
+    -79.8323931,
+    37.1967135
+   ]
+  },
+  {
+   "centroid": [
+    -79.8161214,
+    37.1929322
+   ]
+  },
+  {
+   "centroid": [
+    -79.806554,
+    37.1960097
+   ]
+  },
+  {
+   "centroid": [
+    -79.8148166,
+    37.2134639
+   ]
+  },
+  {
+   "centroid": [
+    -79.8498019,
+    37.2140017
+   ]
+  },
+  {
+   "centroid": [
+    -79.8790554,
+    37.2095072
+   ]
+  },
+  {
+   "centroid": [
+    -79.8607224,
+    37.2140627
+   ]
+  },
+  {
+   "centroid": [
+    -79.8559063,
+    37.2081953
+   ]
+  },
+  {
+   "centroid": [
+    -79.8618814,
+    37.2093762
+   ]
+  },
+  {
+   "centroid": [
+    -79.8255562,
+    37.2056587
+   ]
+  },
+  {
+   "centroid": [
+    -79.8552508,
+    37.2139427
+   ]
+  },
+  {
+   "centroid": [
+    -79.8514992,
+    37.2142769
+   ]
+  }
+ ],
+ "where": "1=1"
+}

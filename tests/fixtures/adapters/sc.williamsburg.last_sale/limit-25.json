@@ -1,0 +1,206 @@
+{
+ "layer": "https://services9.arcgis.com/RvqSyw3diI7dTKo5/arcgis/rest/services/Georgetown_Williamsburg_Web_Map_WFL1/FeatureServer/4",
+ "rows": [
+  {
+   "MapNumber": "45-017-002",
+   "OBJECTID": 1,
+   "taxDeedBoo": "564",
+   "taxDeedPag": "157",
+   "taxSaleDat": "3/31/2009 12:00:00 AM",
+   "taxSalesPr": "40947095"
+  },
+  {
+   "MapNumber": "45-280-010",
+   "OBJECTID": 2,
+   "taxDeedBoo": "701",
+   "taxDeedPag": "022",
+   "taxSaleDat": "11/3/2021 12:00:00 AM",
+   "taxSalesPr": "475000"
+  },
+  {
+   "MapNumber": "45-138-001",
+   "OBJECTID": 4,
+   "taxDeedBoo": "605",
+   "taxDeedPag": "226",
+   "taxSaleDat": "6/13/2017 12:00:00 AM",
+   "taxSalesPr": "169715"
+  },
+  {
+   "MapNumber": "45-155-003",
+   "OBJECTID": 6,
+   "taxDeedBoo": "055",
+   "taxDeedPag": "019",
+   "taxSaleDat": "8/24/2006 12:00:00 AM",
+   "taxSalesPr": "3256000"
+  },
+  {
+   "MapNumber": "45-196-001",
+   "OBJECTID": 8,
+   "taxDeedBoo": "109",
+   "taxDeedPag": "038",
+   "taxSaleDat": "12/30/2002 12:00:00 AM",
+   "taxSalesPr": "10"
+  },
+  {
+   "MapNumber": "45-221-002",
+   "OBJECTID": 9,
+   "taxDeedBoo": "752",
+   "taxDeedPag": "144",
+   "taxSaleDat": "11/22/2022 12:00:00 AM",
+   "taxSalesPr": "5"
+  },
+  {
+   "MapNumber": "45-298-003",
+   "OBJECTID": 10,
+   "taxDeedBoo": "208",
+   "taxDeedPag": "066",
+   "taxSaleDat": "7/28/1997 11:00:00 PM",
+   "taxSalesPr": "5"
+  },
+  {
+   "MapNumber": "45-063-007",
+   "OBJECTID": 12,
+   "taxDeedBoo": "A479",
+   "taxDeedPag": "161",
+   "taxSaleDat": "4/8/2001 11:00:00 PM",
+   "taxSalesPr": "5"
+  },
+  {
+   "MapNumber": "45-299-001",
+   "OBJECTID": 14,
+   "taxDeedBoo": "208",
+   "taxDeedPag": "073",
+   "taxSaleDat": "9/30/2002 11:00:00 PM",
+   "taxSalesPr": "5"
+  },
+  {
+   "MapNumber": "45-127-003",
+   "OBJECTID": 15,
+   "taxDeedBoo": "255",
+   "taxDeedPag": "263",
+   "taxSaleDat": "1/6/1999 12:00:00 AM",
+   "taxSalesPr": "5"
+  },
+  {
+   "MapNumber": "45-328-004",
+   "OBJECTID": 16,
+   "taxDeedBoo": "728",
+   "taxDeedPag": "240",
+   "taxSaleDat": "11/30/1995 12:00:00 AM",
+   "taxSalesPr": "5"
+  },
+  {
+   "MapNumber": "45-330-006",
+   "OBJECTID": 18,
+   "taxDeedBoo": "A586",
+   "taxDeedPag": "275",
+   "taxSaleDat": "9/6/2005 11:00:00 PM",
+   "taxSalesPr": "5"
+  },
+  {
+   "MapNumber": "45-397-001",
+   "OBJECTID": 19,
+   "taxDeedBoo": "647",
+   "taxDeedPag": "115",
+   "taxSaleDat": "12/8/2009 12:00:00 AM",
+   "taxSalesPr": "10"
+  },
+  {
+   "MapNumber": "45-068-003",
+   "OBJECTID": 20,
+   "taxDeedBoo": "A472",
+   "taxDeedPag": "074",
+   "taxSaleDat": "8/20/1991 11:00:00 PM",
+   "taxSalesPr": "5"
+  },
+  {
+   "MapNumber": "45-280-003",
+   "OBJECTID": 21,
+   "taxDeedBoo": "190",
+   "taxDeedPag": "223",
+   "taxSaleDat": "7/29/1963 11:00:00 PM",
+   "taxSalesPr": "5"
+  },
+  {
+   "MapNumber": "45-358-001",
+   "OBJECTID": 23,
+   "taxDeedBoo": "706",
+   "taxDeedPag": "046",
+   "taxSaleDat": "8/27/2021 12:00:00 AM",
+   "taxSalesPr": "10"
+  },
+  {
+   "MapNumber": "45-001-006",
+   "OBJECTID": 24,
+   "taxDeedBoo": "360",
+   "taxDeedPag": "239",
+   "taxSaleDat": "5/31/2006 12:00:00 AM",
+   "taxSalesPr": "1"
+  },
+  {
+   "MapNumber": "12-014-001",
+   "OBJECTID": 25,
+   "taxDeedBoo": "142",
+   "taxDeedPag": "001",
+   "taxSaleDat": "12/8/2009 12:00:00 AM",
+   "taxSalesPr": "10"
+  },
+  {
+   "MapNumber": "45-185-001",
+   "OBJECTID": 26,
+   "taxDeedBoo": "268",
+   "taxDeedPag": "110",
+   "taxSaleDat": "10/16/1984 11:00:00 PM",
+   "taxSalesPr": "0"
+  },
+  {
+   "MapNumber": "45-209-001",
+   "OBJECTID": 27,
+   "taxDeedBoo": "272",
+   "taxDeedPag": "011",
+   "taxSaleDat": "12/28/2012 12:00:00 AM",
+   "taxSalesPr": "5"
+  },
+  {
+   "MapNumber": "45-260-001",
+   "OBJECTID": 28,
+   "taxDeedBoo": "647",
+   "taxDeedPag": "115",
+   "taxSaleDat": "12/8/2009 12:00:00 AM",
+   "taxSalesPr": "10"
+  },
+  {
+   "MapNumber": "45-210-002",
+   "OBJECTID": 29,
+   "taxDeedBoo": "360",
+   "taxDeedPag": "239",
+   "taxSaleDat": "5/31/2006 12:00:00 AM",
+   "taxSalesPr": "1"
+  },
+  {
+   "MapNumber": "45-286-001",
+   "OBJECTID": 30,
+   "taxDeedBoo": "A586",
+   "taxDeedPag": "137",
+   "taxSaleDat": "2/5/2004 12:00:00 AM",
+   "taxSalesPr": "759932"
+  },
+  {
+   "MapNumber": "45-212-001",
+   "OBJECTID": 31,
+   "taxDeedBoo": "351",
+   "taxDeedPag": "227",
+   "taxSaleDat": "2/11/1970 12:00:00 AM",
+   "taxSalesPr": "980000"
+  },
+  {
+   "MapNumber": "45-340-001",
+   "OBJECTID": 32,
+   "taxDeedBoo": "656",
+   "taxDeedPag": "065",
+   "taxSaleDat": "12/15/2020 12:00:00 AM",
+   "taxSalesPr": "10"
+  }
+ ],
+ "where": "(MapNumber IS NOT NULL AND MapNumber <> '' AND taxName > ' ' AND taxSaleDat > ' ' AND taxSaleDat NOT LIKE '1/1/1900%')"
+}

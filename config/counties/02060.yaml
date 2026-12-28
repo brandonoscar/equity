@@ -1,0 +1,37 @@
+source_id: ak.bristolbay.parcels
+state: AK
+# Bristol Bay Borough 'MARS' table (ArcGIS Online item owner service_bbbak, the Borough's service
+# account: 'This table contains the latest MARS information for Tax Parcels. It is used by the
+# public-facing Tax Parcel Viewer.'; 2,176 rows on 2026-12-18, data edited 2026-11-16, one row
+# per Parcel_ID): owners, owner mailing address, Borough assessed land/improvement/total value
+# for Tax_Year_Current. The table has no geometry, so no parcel location is written; the Borough's
+# 'Parcels' polygon layer carries no tax-roll values and is not used.
+# First_Owner_Name (1,043 rows) is the first owner; the second owner name is Second_Owner_Name
+# (319) or, when that is blank, Company_Owner_Name (1,151; the entity name, with no first owner on
+# most of those rows). On 2 rows with both a second owner and a company name the company name is
+# not read. Owner_Type is blank on every row. There is no situs address column.
+layer_url: https://services8.arcgis.com/MqzStQjDmKoNl0E6/ArcGIS/rest/services/MARS/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "060"}
+extra_pii: [Second_Owner_Name, Company_Owner_Name]
+fields:
+  parcel_id: Parcel_ID   # '05-059-764'
+  owner1: First_Owner_Name
+  owner2: {first_of: [Second_Owner_Name, Company_Owner_Name]}
+  mail_line1: First_Owner_Postal_Address
+  mail_city: First_Owner_Postal_City
+  mail_state: First_Owner_Postal_State
+  mail_zip: First_Owner_Postal_Zip
+  land_value: Land_Assessed_Current
+  bldg_value: Improvements_Current
+  total_value: Total_Assessment_Value
+  tax_year: Tax_Year_Current
+value_basis: "Land_Assessed_Current / Improvements_Current / Total_Assessment_Value ('Total Assessment Value Current') = Bristol Bay Borough assessed land, improvement and total value for Tax_Year_Current (2026 on every row); Alaska assesses at full and true value as of Jan 1 (AS 29.45.110). Total_Assessment_Value is above 0 on 1,940 rows. The prior-year columns, the adjustment (exemption, possessory) columns and the *_Taxable_* columns (value net of adjustments) are not mapped; no exemption is documented as homestead."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=6efb5897d6054927939a60b9101af9de
+  summary: "Bristol Bay Borough public hosted table on ArcGIS Online (owner service_bbbak, the Borough account that publishes its public Tax Parcel Viewer), no login, token or fee. The item has no licenseInfo or use-constraint text (read 2026-12-18), so no use restriction was found. services8.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx, no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

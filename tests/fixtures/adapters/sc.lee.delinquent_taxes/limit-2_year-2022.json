@@ -1,0 +1,51 @@
+{
+ "rows": [
+  {
+   "amount_due": "11.50",
+   "bill": "2022-009890223",
+   "cost": "0.00",
+   "description": "",
+   "issue_date": "2022-09-28",
+   "lien_date": "2021-12-31",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "map_number": "030-11-00-074-000",
+   "market_value": "26440",
+   "notice": "009890223",
+   "owner": "TESTOWNER C96E7A",
+   "penalty": "1.50",
+   "property_address": "",
+   "status": "Unpaid",
+   "tax_id": "",
+   "tax_year": "2022"
+  },
+  {
+   "amount_due": "307.39",
+   "bill": "2022-010768225",
+   "cost": "0.00",
+   "description": "",
+   "issue_date": "2024-02-13",
+   "lien_date": "2021-12-31",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "map_number": "025-00-00-115-001",
+   "market_value": "14540",
+   "notice": "010768225",
+   "owner": "TESTOWNER 0B84AD",
+   "penalty": "0.00",
+   "property_address": "",
+   "status": "Unpaid",
+   "tax_id": "",
+   "tax_year": "2022"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "year": "2022"
+ },
+ "url": "https://leetreasurer.qpaybill.com"
+}

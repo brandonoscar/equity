@@ -1,0 +1,34 @@
+source_id: il.coles.parcels
+state: IL
+# Coles County (IL) parcels: the whole parcel list of the county's DEVNET wEdge property tax
+# inquiry, as its search exports it: parcel number, owner, site address, roll year
+# (25,271 current parcels on 2026-12-23, 18,171 with a house number).
+# Owner and site address only. Mailing address, values, tax due, tax sales and sales history are
+# on the property pages, which robots.txt disallows (/parcel/*, /taxbill): not read.
+layer_url: https://colesil.devnetwedge.com
+order_by: _row
+min_interval_s: 2.0
+county: {constant: "029"}      # FIPS 17029
+csv:
+  wedge_search:
+    prefixes: ["0"]
+    sample: ["01-0-0004"]
+    cities: [MATTOON, CHARLESTON, OAKLAND, ASHMORE, HUMBOLDT, ARCOLA, LERNA, WESTFIELD, CASEY,
+             ARTHUR, SULLIVAN, HINDSBORO, KANSAS, GAYS]
+  # As il.ptax.transfers writes them: 8,731 of 9,778 Coles deeds there (2017 on) are on
+  # one of these parcels.
+  remove: {Parcel: "-"}
+fields:
+  parcel_id: Parcel
+  owner1: Owner
+  situs_line1: Site Address
+  situs_city: Site City
+  situs_state: {const: IL}
+  tax_year: Year
+value_basis: "No values: the parcel list has none, and the property pages that do are closed to robots. Year is the tax year of the roll (2025 = payable 2026); Illinois assesses as of January 1."
+terms:
+  url: https://colesil.devnetwedge.com/
+  summary: "Coles County IL Property Tax Inquiry, hosted by DEVNET, Inc.; free, no login or CAPTCHA. A notice that a printout is not a tax bill, that accuracy is not warranted, and that searching accepts it; nothing on automated access, copying or commercial use. robots.txt disallows /parcel/*, /taxbill, /mobile_home/*, /view/*, /personalproperty/* and image folders; the search and its export are not listed."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

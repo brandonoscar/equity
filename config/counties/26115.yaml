@@ -1,0 +1,33 @@
+source_id: mi.monroe.parcels
+state: MI
+# Monroe County (MI) tax parcels, the County GIS's 'View layer of the most recent export of Monroe
+# County's Tax Parcel layer. 11/12/2026' (county ArcGIS Enterprise gis.mocogeo.org, Hosted
+# July2026_Tax_Parcel_Update_view; 140,817 rows on 2026-12-18 but 70,075 distinct parcel_number:
+# the export repeats most parcels, and the lowest objectid row is used; owner_name_1 on 140,673,
+# assesses_value above 0 on 131,129): owner names, property address, municipality, class,
+# assessed and taxable value.
+# owner_address is one string with no comma between street and city ('LINE CITY, ST 12345') and
+# on some rows the street only, so it cannot be split without guessing and is not mapped.
+# property_address is the street line; the layer has no situs city or ZIP field.
+layer_url: https://gis.mocogeo.org/server/rest/services/Hosted/July2026_Tax_Parcel_Update_view/FeatureServer/0
+order_by: objectid
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "115"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: parcel_number   # '03 018 011 00'
+  owner1: owner_name_1
+  owner2: owner_name_2
+  situs_line1: property_address
+  situs_state: {const: MI}
+  land_use_desc: current_class_type
+  assessed_value: assesses_value
+value_basis: "assesses_value = assessed value (Michigan: 50% of true cash value; equals SEV where the county equalization factor is 1.0); taxable_value (capped under Proposal A) is not mapped. The layer has no roll-year field, so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. year_built fields are 0 on most sampled rows and are not mapped; the legal description is not mapped."
+terms:
+  url: https://gis.mocogeo.org/portal/home/item.html?id=730276d14c5c4dfcaac7ee318b22ce47
+  summary: "Monroe County (MI) GIS's own ArcGIS Enterprise (gis.mocogeo.org, the server that also hosts the county's aerial imagery and property-information services), item '2026 Tax Parcel Update view' (owner apotoff; snippet 'View layer of the most recent export of Monroe County's Tax Parcel layer. 11/12/2026'), public, no login, token or fee. No description, licenseInfo or accessInformation (read 2026-12-18); no use restriction found. gis.mocogeo.org/robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

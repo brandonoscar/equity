@@ -1,0 +1,76 @@
+{
+ "attributes": [
+  {
+   "Mail Street": "TESTOWNER 842DC1",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 515861",
+   "Owner 2": "",
+   "Parcel": "0000334.00",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "0"
+  },
+  {
+   "Mail Street": "TESTOWNER 842DC1",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 602137",
+   "Owner 2": "TESTOWNER 941E92",
+   "Parcel": "0000356.00",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "1"
+  },
+  {
+   "Mail Street": "TESTOWNER 9CF426",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER BC2D09",
+   "Owner 2": "TESTOWNER 2A07BE",
+   "Parcel": "0000668.00",
+   "Site Address": "5365 TEST ST",
+   "Site City": "CHAPPELL",
+   "Site Zip": "69129",
+   "_row": "2"
+  },
+  {
+   "Mail Street": "TESTOWNER 9CF426",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER BC2D09",
+   "Owner 2": "TESTOWNER 2A07BE",
+   "Parcel": "0000668.10",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "3"
+  },
+  {
+   "Mail Street": "TESTOWNER 537842",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 027046",
+   "Owner 2": "",
+   "Parcel": "0000719.00",
+   "Site Address": "6520 TEST ST",
+   "Site City": "CHAPPELL",
+   "Site Zip": "69129",
+   "_row": "4"
+  },
+  {
+   "Mail Street": "TESTOWNER 842DC1",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 602137",
+   "Owner 2": "TESTOWNER 941E92",
+   "Parcel": "0000826.00",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "5"
+  }
+ ],
+ "layer": "https://nebraskaassessorsonline.us",
+ "member": null,
+ "rows": [
+  0,
+  6
+ ]
+}

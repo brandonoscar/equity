@@ -1,0 +1,256 @@
+{
+ "layer": "https://gis.luzernecounty.org/server/rest/services/Hosted/December2024Parcels_SheriffSale/FeatureServer/0",
+ "rows": [
+  {
+   "adddate": 1730678400000,
+   "case_no_": "1638/2023 (2406-28)",
+   "defendant": "TESTOWNER F0F31E",
+   "fid": 1,
+   "judgment": 70233.14,
+   "pin": "01I9SE4 012005000",
+   "plaintiff": "TESTOWNER 31E22B INC",
+   "status": "Postponed"
+  },
+  {
+   "adddate": 1730678400000,
+   "case_no_": "2245/2024 (2412-33)",
+   "defendant": "TESTOWNER 730917",
+   "fid": 2,
+   "judgment": 165957.08,
+   "pin": "02D12SE3005008000",
+   "plaintiff": "TESTOWNER 35DF30 LLC",
+   "status": "Active"
+  },
+  {
+   "adddate": 1730678400000,
+   "case_no_": "488/2022 (2412-1)",
+   "defendant": "TESTOWNER 0F6D5F",
+   "fid": 3,
+   "judgment": 151607.23,
+   "pin": "06P8S3  005009000",
+   "plaintiff": "TESTOWNER F0A005 CORP",
+   "status": "Active"
+  },
+  {
+   "adddate": 1730678400000,
+   "case_no_": "5900/2023 (2406-17)",
+   "defendant": "TESTOWNER 8578E5",
+   "fid": 4,
+   "judgment": 197103.16,
+   "pin": "06Q8S10 004008000",
+   "plaintiff": "TESTOWNER 70B11A CORP",
+   "status": "Cancelled (12/3/2024)"
+  },
+  {
+   "adddate": 1730678400000,
+   "case_no_": "7276/2022 (2406-5)",
+   "defendant": "TESTOWNER F42F81",
+   "fid": 5,
+   "judgment": 247829.9,
+   "pin": "10D8S1  005004000",
+   "plaintiff": "TESTOWNER DA260D",
+   "status": "Postponed"
+  },
+  {
+   "adddate": 1730678400000,
+   "case_no_": "4582/2024 (2412-17)",
+   "defendant": "TESTOWNER 23DF54",
+   "fid": 6,
+   "judgment": 115023.8,
+   "pin": "10D8S2  005004000",
+   "plaintiff": "TESTOWNER 395827",
+   "status": "Active"
+  },
+  {
+   "adddate": 1730678400000,
+   "case_no_": "6391/2023 (2412-31)",
+   "defendant": "TESTOWNER 84A525",
+   "fid": 7,
+   "judgment": 98448.59,
+   "pin": "14D12NE1001002000",
+   "plaintiff": "TESTOWNER B962E3",
+   "status": "Active"
+  },
+  {
+   "adddate": 1730678400000,
+   "case_no_": "4485/2024 (2412-11)",
+   "defendant": "TESTOWNER 6DA7EB",
+   "fid": 8,
+   "judgment": 34860.51,
+   "pin": "14D12S1 001003000",
+   "plaintiff": "TESTOWNER FC1213",
+   "status": "Active"
+  },
+  {
+   "adddate": 1730678400000,
+   "case_no_": "5464/2024 (2412-9)",
+   "defendant": "TESTOWNER BF9742",
+   "fid": 9,
+   "judgment": 268002.67,
+   "pin": "14D12S3 001036000",
+   "plaintiff": "TESTOWNER A5530C",
+   "status": "Postponed"
+  },
+  {
+   "adddate": 1730678400000,
+   "case_no_": "2103/2021 (2408-27)",
+   "defendant": "TESTOWNER C2260E",
+   "fid": 10,
+   "judgment": 120375.77,
+   "pin": "15E12NE3006016000",
+   "plaintiff": "TESTOWNER FF2821",
+   "status": "Active (P)"
+  },
+  {
+   "adddate": 1730678400000,
+   "case_no_": "6974/2023 (2406-40)",
+   "defendant": "TESTOWNER D84ED7",
+   "fid": 11,
+   "judgment": 287170.1,
+   "pin": "16D11S2 006015000",
+   "plaintiff": "TESTOWNER 338BAF LP",
+   "status": "Postponed"
+  },
+  {
+   "adddate": 1730678400000,
+   "case_no_": "959/2020 (2410-1)",
+   "defendant": "TESTOWNER 3335D5",
+   "fid": 12,
+   "judgment": 121591.86,
+   "pin": "16E11NW4014026000",
+   "plaintiff": "TESTOWNER 395827",
+   "status": "Postponed"
+  },
+  {
+   "adddate": 1730678400000,
+   "case_no_": "13222/2023 (2412-18)",
+   "defendant": "TESTOWNER B968E6",
+   "fid": 13,
+   "judgment": 157645.13,
+   "pin": "20K10S3 002004000",
+   "plaintiff": "TESTOWNER 66EC7C",
+   "status": "Postponed"
+  },
+  {
+   "adddate": 1730678400000,
+   "case_no_": "11670/2022 (2310-15)",
+   "defendant": "TESTOWNER AD0089",
+   "fid": 14,
+   "judgment": 334671.56,
+   "pin": "20L10S2 002006000",
+   "plaintiff": "TESTOWNER D554E9 LLC",
+   "status": "Active (P)"
+  },
+  {
+   "adddate": 1730678400000,
+   "case_no_": "7735/2019 (2002-49)",
+   "defendant": "TESTOWNER 064941",
+   "fid": 15,
+   "judgment": 142085.57,
+   "pin": "21F10SW1006013000",
+   "plaintiff": "TESTOWNER 5A60EC CORP",
+   "status": "Postponed"
+  },
+  {
+   "adddate": 1730678400000,
+   "case_no_": "8317/2022 (2306-26)",
+   "defendant": "TESTOWNER 0744B1",
+   "fid": 16,
+   "judgment": 27043.61,
+   "pin": "21F10SW2002012000",
+   "plaintiff": "TESTOWNER D9EB9F NA",
+   "status": "Postponed"
+  },
+  {
+   "adddate": 1730678400000,
+   "case_no_": "8678/2022 (2312-29)",
+   "defendant": "TESTOWNER E5F354",
+   "fid": 17,
+   "judgment": 173427.99,
+   "pin": "21G10NW4005013000",
+   "plaintiff": "TESTOWNER 324AE7 LLC",
+   "status": "Active (P)"
+  },
+  {
+   "adddate": 1730678400000,
+   "case_no_": "108/2018 (2412-2)",
+   "defendant": "TESTOWNER 436C96",
+   "fid": 18,
+   "judgment": 5020.77,
+   "pin": "21G10NW4006057000",
+   "plaintiff": "TESTOWNER AE07E7",
+   "status": "Cancelled ( 9/11/2024 )"
+  },
+  {
+   "adddate": 1730678400000,
+   "case_no_": "9992/2023 (2408-38)",
+   "defendant": "TESTOWNER F91BE6",
+   "fid": 19,
+   "judgment": 81048.51,
+   "pin": "21G9NE2 006002000",
+   "plaintiff": "TESTOWNER D9EB9F NA",
+   "status": "Postponed"
+  },
+  {
+   "adddate": 1730678400000,
+   "case_no_": "7239/2023 (2408-3)",
+   "defendant": "TESTOWNER D04D16",
+   "fid": 20,
+   "judgment": 49454.5,
+   "pin": "23Q10   00A08H000",
+   "plaintiff": "TESTOWNER E0FFA2",
+   "status": "Active (P)"
+  },
+  {
+   "adddate": 1730678400000,
+   "case_no_": "4007/2020 (2412-30)",
+   "defendant": "TESTOWNER D984F1",
+   "fid": 21,
+   "judgment": 135935.04,
+   "pin": "24B9    00A79A000",
+   "plaintiff": "TESTOWNER 89ED27 LLC",
+   "status": "Active"
+  },
+  {
+   "adddate": 1730678400000,
+   "case_no_": "11168/2022 (2412-10)",
+   "defendant": "TESTOWNER EFC229",
+   "fid": 22,
+   "judgment": 51676.87,
+   "pin": "25J8S1  004005000",
+   "plaintiff": "TESTOWNER 8E0726",
+   "status": "Postponed"
+  },
+  {
+   "adddate": 1730678400000,
+   "case_no_": "12373/2021 (2412-16)",
+   "defendant": "TESTOWNER 210A5A",
+   "fid": 23,
+   "judgment": 104364.66,
+   "pin": "26S8S4  015006000",
+   "plaintiff": "TESTOWNER D28F02",
+   "status": "Active"
+  },
+  {
+   "adddate": 1730678400000,
+   "case_no_": "12373/2021 (2412-16)",
+   "defendant": "TESTOWNER 210A5A",
+   "fid": 24,
+   "judgment": 104364.66,
+   "pin": "26S8S4  015007000",
+   "plaintiff": "TESTOWNER D28F02",
+   "status": "Active"
+  },
+  {
+   "adddate": 1730678400000,
+   "case_no_": "1946/2024 (2408-29)",
+   "defendant": "TESTOWNER 5D5123",
+   "fid": 25,
+   "judgment": 314343.41,
+   "pin": "26U5    00A01C000",
+   "plaintiff": "TESTOWNER F94BB2",
+   "status": "Active (P)"
+  }
+ ],
+ "where": "1=1"
+}

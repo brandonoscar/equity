@@ -1,0 +1,36 @@
+source_id: al.autauga.parcels
+state: AL
+# City of Prattville (AL) ArcGIS Online hosted layer 'Autauga Parcels 2025'
+# (2025_Parcels_With_Data_shp; 33,825 rows on 2026-12-22, PARCELID filled on 33,483,
+# OWNER_NAME on 32,379, MAILING_AD on 32,355, PROPERTY_A on 29,372; Record_Yea 2025 on 32,378
+# rows and 0 on the rest): countywide Autauga County tax parcels joined to the Revenue
+# Commission roll: owner, owner mailing address, property address. No value fields.
+# OWNER_NA_1 is filled on 7,704 rows, 2,488 of them a care-of line ('C/O ...'), so it is not
+# mapped as owner2 (as in al.bullock.parcels).
+# The county's own hosted layer (Autauga County org, 'ParcelData', 33,550 rows) carries values
+# but its roll is RecordYear 2024 on 31,934 rows and was last updated 2024-01; this newer city
+# copy is used instead.
+layer_url: https://services1.arcgis.com/fWUhmUATXl9W5CJW/arcgis/rest/services/2025_Parcels_With_Data_shp/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "001"}
+fields:
+  parcel_id: PARCELID    # '06010100010030010'; PARCEL_NUM is the spaced display form
+  owner1: OWNER_NAME
+  mail_line1: MAILING_AD
+  mail_line2: MAILING__1
+  mail_city: MAILING_CI
+  mail_state: MAILING_ST
+  mail_zip: MAILING_ZI
+  situs_line1: PROPERTY_A  # E-911 street address; no site city or ZIP
+  situs_state: {const: AL}
+extra_pii: [OWNER_NA_1]
+value_basis: "The layer has no value fields, so no values, tax_year or assessment facts are emitted. Record_Yea (2025) is the roll year of the owner record. OWNER_NA_1 (second owner line or care-of), PROPERTY_1 and the TRS / block fields are not mapped."
+terms:
+  url: https://services1.arcgis.com/fWUhmUATXl9W5CJW/arcgis/rest/services/2025_Parcels_With_Data_shp/FeatureServer
+  summary: "Public hosted feature layer of the City of Prattville, AL ArcGIS Online organization (prattvilleal; item 4c5d73e205a746e38d7c3df2236189d3, owner a city GIS account, modified 2026-03), no login, token or fee. Service description, copyrightText, item licenseInfo, accessInformation and description are empty (read 2026-12-22); no licence, redistribution or commercial-use clause found. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

@@ -1,0 +1,308 @@
+{
+ "attributes": [
+  {
+   "GIS_Parcel_Number": "3706218019",
+   "OBJECTID": 1,
+   "TSC_OWNER1": "TESTOWNER 71C255",
+   "TSC_Site_Address": "445 TEST ST"
+  },
+  {
+   "GIS_Parcel_Number": "3706218027",
+   "OBJECTID": 2,
+   "TSC_OWNER1": "TESTOWNER 20F472",
+   "TSC_Site_Address": "3190 TEST ST"
+  },
+  {
+   "GIS_Parcel_Number": "3706217010",
+   "OBJECTID": 3,
+   "TSC_OWNER1": "TESTOWNER 5E4045",
+   "TSC_Site_Address": "559 TEST ST"
+  },
+  {
+   "GIS_Parcel_Number": "3706221009",
+   "OBJECTID": 4,
+   "TSC_OWNER1": "TESTOWNER 53AA07",
+   "TSC_Site_Address": "6791 TEST ST"
+  },
+  {
+   "GIS_Parcel_Number": "3706225040",
+   "OBJECTID": 5,
+   "TSC_OWNER1": "TESTOWNER 98440C",
+   "TSC_Site_Address": "105 TEST ST"
+  },
+  {
+   "GIS_Parcel_Number": "3706224012",
+   "OBJECTID": 6,
+   "TSC_OWNER1": "TESTOWNER 1E6A81",
+   "TSC_Site_Address": "2611 TEST ST"
+  },
+  {
+   "GIS_Parcel_Number": "3704200123",
+   "OBJECTID": 7,
+   "TSC_OWNER1": "TESTOWNER D0E14F LLC",
+   "TSC_Site_Address": "8818 TEST ST"
+  },
+  {
+   "GIS_Parcel_Number": "3706222015",
+   "OBJECTID": 8,
+   "TSC_OWNER1": "TESTOWNER 23E86D",
+   "TSC_Site_Address": "5735 TEST ST"
+  },
+  {
+   "GIS_Parcel_Number": "3706222006",
+   "OBJECTID": 9,
+   "TSC_OWNER1": "TESTOWNER 35CBEB",
+   "TSC_Site_Address": "3082 TEST ST"
+  },
+  {
+   "GIS_Parcel_Number": "3704200156",
+   "OBJECTID": 10,
+   "TSC_OWNER1": "TESTOWNER 1A131B",
+   "TSC_Site_Address": "8818 TEST ST"
+  },
+  {
+   "GIS_Parcel_Number": "3901202005",
+   "OBJECTID": 11,
+   "TSC_OWNER1": "TESTOWNER 3EADFC",
+   "TSC_Site_Address": "4743 TEST ST"
+  },
+  {
+   "GIS_Parcel_Number": "3706226016",
+   "OBJECTID": 12,
+   "TSC_OWNER1": "TESTOWNER DE5928",
+   "TSC_Site_Address": "7377 TEST ST"
+  },
+  {
+   "GIS_Parcel_Number": "3706226015",
+   "OBJECTID": 13,
+   "TSC_OWNER1": "TESTOWNER 0921E3",
+   "TSC_Site_Address": "8724 TEST ST"
+  },
+  {
+   "GIS_Parcel_Number": "3706224005",
+   "OBJECTID": 14,
+   "TSC_OWNER1": "TESTOWNER D021EB",
+   "TSC_Site_Address": "5579 TEST ST"
+  },
+  {
+   "GIS_Parcel_Number": "3706223005",
+   "OBJECTID": 15,
+   "TSC_OWNER1": "TESTOWNER 907D38",
+   "TSC_Site_Address": "5270 TEST ST"
+  },
+  {
+   "GIS_Parcel_Number": "3706111004",
+   "OBJECTID": 16,
+   "TSC_OWNER1": "TESTOWNER 405684",
+   "TSC_Site_Address": "6584 TEST ST"
+  },
+  {
+   "GIS_Parcel_Number": "3705100013",
+   "OBJECTID": 17,
+   "TSC_OWNER1": "TESTOWNER BF81DB",
+   "TSC_Site_Address": "7136 TEST ST"
+  },
+  {
+   "GIS_Parcel_Number": "3706220005",
+   "OBJECTID": 18,
+   "TSC_OWNER1": "TESTOWNER CB9584",
+   "TSC_Site_Address": "7396 TEST ST"
+  },
+  {
+   "GIS_Parcel_Number": "3706111007",
+   "OBJECTID": 19,
+   "TSC_OWNER1": "TESTOWNER 7A9B27",
+   "TSC_Site_Address": "4238 TEST ST"
+  },
+  {
+   "GIS_Parcel_Number": "3706219007",
+   "OBJECTID": 20,
+   "TSC_OWNER1": "TESTOWNER 0DBE67 LLC",
+   "TSC_Site_Address": "1207 TEST ST"
+  },
+  {
+   "GIS_Parcel_Number": "3706000002",
+   "OBJECTID": 21,
+   "TSC_OWNER1": "TESTOWNER 4B71AB",
+   "TSC_Site_Address": "6503 TEST ST"
+  },
+  {
+   "GIS_Parcel_Number": "3706225039",
+   "OBJECTID": 22,
+   "TSC_OWNER1": "TESTOWNER 806BED",
+   "TSC_Site_Address": "1412 TEST ST"
+  },
+  {
+   "GIS_Parcel_Number": "3704200057",
+   "OBJECTID": 23,
+   "TSC_OWNER1": "TESTOWNER 6A60BA",
+   "TSC_Site_Address": "8818 TEST ST"
+  },
+  {
+   "GIS_Parcel_Number": "3706110004",
+   "OBJECTID": 24,
+   "TSC_OWNER1": "TESTOWNER 56F99C",
+   "TSC_Site_Address": "2077 TEST ST"
+  },
+  {
+   "GIS_Parcel_Number": "3706218003",
+   "OBJECTID": 25,
+   "TSC_OWNER1": "TESTOWNER 0CD853",
+   "TSC_Site_Address": "7487 TEST ST"
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_RioGrandeCO_April/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -106.1511941,
+    37.5717745
+   ]
+  },
+  {
+   "centroid": [
+    -106.1517402,
+    37.571776
+   ]
+  },
+  {
+   "centroid": [
+    -106.1525074,
+    37.5718471
+   ]
+  },
+  {
+   "centroid": [
+    -106.1471307,
+    37.5718615
+   ]
+  },
+  {
+   "centroid": [
+    -106.1417757,
+    37.5719102
+   ]
+  },
+  {
+   "centroid": [
+    -106.1430799,
+    37.5718766
+   ]
+  },
+  {
+   "centroid": [
+    -106.1116302,
+    37.5720646
+   ]
+  },
+  {
+   "centroid": [
+    -106.1457572,
+    37.5717029
+   ]
+  },
+  {
+   "centroid": [
+    -106.1463372,
+    37.5718852
+   ]
+  },
+  {
+   "centroid": [
+    -106.1124632,
+    37.5720806
+   ]
+  },
+  {
+   "centroid": [
+    -106.1709993,
+    37.5704382
+   ]
+  },
+  {
+   "centroid": [
+    -106.1405444,
+    37.5717073
+   ]
+  },
+  {
+   "centroid": [
+    -106.1410668,
+    37.5719716
+   ]
+  },
+  {
+   "centroid": [
+    -106.1436598,
+    37.5719799
+   ]
+  },
+  {
+   "centroid": [
+    -106.1449641,
+    37.5719806
+   ]
+  },
+  {
+   "centroid": [
+    -106.1377865,
+    37.5720091
+   ]
+  },
+  {
+   "centroid": [
+    -106.1222006,
+    37.5718431
+   ]
+  },
+  {
+   "centroid": [
+    -106.148504,
+    37.5718794
+   ]
+  },
+  {
+   "centroid": [
+    -106.1373736,
+    37.5720221
+   ]
+  },
+  {
+   "centroid": [
+    -106.1504275,
+    37.5719789
+   ]
+  },
+  {
+   "centroid": [
+    -106.1314662,
+    37.5719538
+   ]
+  },
+  {
+   "centroid": [
+    -106.1417759,
+    37.5720393
+   ]
+  },
+  {
+   "centroid": [
+    -106.112446,
+    37.572191
+   ]
+  },
+  {
+   "centroid": [
+    -106.136856,
+    37.572038
+   ]
+  },
+  {
+   "centroid": [
+    -106.1517406,
+    37.5719827
+   ]
+  }
+ ],
+ "where": "1=1"
+}

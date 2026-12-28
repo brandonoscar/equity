@@ -1,0 +1,256 @@
+{
+ "layer": "https://services5.arcgis.com/cnJiyVVCFyUslPPa/arcgis/rest/services/ParcelUpdate_2026/FeatureServer/2",
+ "rows": [
+  {
+   "OBJECTID": 1,
+   "considerat": 0,
+   "deed_book": "D 2016",
+   "deed_page": "D 2778",
+   "deed_type": "IT",
+   "grantor": "TESTOWNER 8CF310",
+   "parcel_id": "003-001-0000-0001",
+   "pxfer_date": 1473638400000
+  },
+  {
+   "OBJECTID": 2,
+   "considerat": 0,
+   "deed_book": "D 2016",
+   "deed_page": "D 2778",
+   "deed_type": "IT",
+   "grantor": "TESTOWNER 8CF310",
+   "parcel_id": "003-001-0000-0002",
+   "pxfer_date": 1473638400000
+  },
+  {
+   "OBJECTID": 3,
+   "considerat": 0,
+   "deed_book": "W 2012",
+   "deed_page": "W 0149",
+   "deed_type": " ",
+   "grantor": "TESTOWNER 7ACD17",
+   "parcel_id": "003-001-0000-0004",
+   "pxfer_date": 1339372800000
+  },
+  {
+   "OBJECTID": 5,
+   "considerat": 0,
+   "deed_book": "D 0163",
+   "deed_page": "D 0376",
+   "deed_type": " ",
+   "grantor": "TESTOWNER 8C09ED",
+   "parcel_id": "003-001-0000-0006",
+   "pxfer_date": -480384000000
+  },
+  {
+   "OBJECTID": 6,
+   "considerat": 0,
+   "deed_book": "W 2002",
+   "deed_page": "W 0252",
+   "deed_type": " ",
+   "grantor": "TESTOWNER 9F3F84",
+   "parcel_id": "003-001-0000-0007",
+   "pxfer_date": 1035417600000
+  },
+  {
+   "OBJECTID": 7,
+   "considerat": 0,
+   "deed_book": "W 2002",
+   "deed_page": "W 0252",
+   "deed_type": " ",
+   "grantor": "TESTOWNER 197E65",
+   "parcel_id": "003-001-0000-0008",
+   "pxfer_date": 1035417600000
+  },
+  {
+   "OBJECTID": 8,
+   "considerat": 13000,
+   "deed_book": "D 0539",
+   "deed_page": "D 0605",
+   "deed_type": " ",
+   "grantor": "TESTOWNER EACB13",
+   "parcel_id": "003-001-0000-0009",
+   "pxfer_date": 772675200000
+  },
+  {
+   "OBJECTID": 9,
+   "considerat": 0,
+   "deed_book": "D 2016",
+   "deed_page": "D 2780",
+   "deed_type": " ",
+   "grantor": "TESTOWNER 8CF310",
+   "parcel_id": "003-001-0000-0010",
+   "pxfer_date": 1473638400000
+  },
+  {
+   "OBJECTID": 10,
+   "considerat": 0,
+   "deed_book": "D 2016",
+   "deed_page": "D 2779",
+   "deed_type": "IT",
+   "grantor": "TESTOWNER 8CF310",
+   "parcel_id": "003-001-0000-0011",
+   "pxfer_date": 1473638400000
+  },
+  {
+   "OBJECTID": 11,
+   "considerat": 0,
+   "deed_book": "D 2016",
+   "deed_page": "D 2776",
+   "deed_type": "IT",
+   "grantor": "TESTOWNER 8CF310",
+   "parcel_id": "003-001-0000-0012",
+   "pxfer_date": 1473638400000
+  },
+  {
+   "OBJECTID": 12,
+   "considerat": 0,
+   "deed_book": "W 2025",
+   "deed_page": "W 0254",
+   "deed_type": "W",
+   "grantor": "TESTOWNER 9715BA",
+   "parcel_id": "003-001-0000-0013",
+   "pxfer_date": 1756080000000
+  },
+  {
+   "OBJECTID": 13,
+   "considerat": 0,
+   "deed_book": "D 2016",
+   "deed_page": "D 2775",
+   "deed_type": "IT",
+   "grantor": "TESTOWNER 8CF310",
+   "parcel_id": "003-001-0000-0014",
+   "pxfer_date": 1473638400000
+  },
+  {
+   "OBJECTID": 14,
+   "considerat": 0,
+   "deed_book": "D 2016",
+   "deed_page": "D 2777",
+   "deed_type": "IT",
+   "grantor": "TESTOWNER 8CF310",
+   "parcel_id": "003-001-0000-0015",
+   "pxfer_date": 1473638400000
+  },
+  {
+   "OBJECTID": 15,
+   "considerat": 0,
+   "deed_book": "D 2016",
+   "deed_page": "D 2777",
+   "deed_type": "IT",
+   "grantor": "TESTOWNER 8CF310",
+   "parcel_id": "003-001-0000-0016",
+   "pxfer_date": 1473638400000
+  },
+  {
+   "OBJECTID": 16,
+   "considerat": 0,
+   "deed_book": "D 2016",
+   "deed_page": "D 2779",
+   "deed_type": "IT",
+   "grantor": "TESTOWNER 8CF310",
+   "parcel_id": "003-001-0000-0017",
+   "pxfer_date": 1473638400000
+  },
+  {
+   "OBJECTID": 17,
+   "considerat": 0,
+   "deed_book": "D 2016",
+   "deed_page": "D 2779",
+   "deed_type": "IT",
+   "grantor": "TESTOWNER 8CF310",
+   "parcel_id": "003-001-0000-0018",
+   "pxfer_date": 1473638400000
+  },
+  {
+   "OBJECTID": 18,
+   "considerat": 0,
+   "deed_book": "D 0253",
+   "deed_page": "D 0596",
+   "deed_type": " ",
+   "grantor": "TESTOWNER A2A942",
+   "parcel_id": "003-001-0000-001A",
+   "pxfer_date": -18057600000
+  },
+  {
+   "OBJECTID": 19,
+   "considerat": 25,
+   "deed_book": "D 0348",
+   "deed_page": "D 0834",
+   "deed_type": " ",
+   "grantor": "TESTOWNER A0ABFF",
+   "parcel_id": "003-001-0000-004A",
+   "pxfer_date": 317520000000
+  },
+  {
+   "OBJECTID": 20,
+   "considerat": 0,
+   "deed_book": "W 2002",
+   "deed_page": "W 0252",
+   "deed_type": " ",
+   "grantor": "TESTOWNER 197E65",
+   "parcel_id": "003-001-0000-006A",
+   "pxfer_date": 1035417600000
+  },
+  {
+   "OBJECTID": 21,
+   "considerat": 0,
+   "deed_book": "W 2015",
+   "deed_page": "W 3208",
+   "deed_type": " ",
+   "grantor": "TESTOWNER 94DBD5",
+   "parcel_id": "003-001-0000-010A",
+   "pxfer_date": 1444262400000
+  },
+  {
+   "OBJECTID": 22,
+   "considerat": 19000,
+   "deed_book": "D 2011",
+   "deed_page": "D 1816",
+   "deed_type": " ",
+   "grantor": "TESTOWNER F477D4",
+   "parcel_id": "003-001-0000-010B",
+   "pxfer_date": 1307664000000
+  },
+  {
+   "OBJECTID": 23,
+   "considerat": 0,
+   "deed_book": "D 2008",
+   "deed_page": "D 1425",
+   "deed_type": " ",
+   "grantor": "TESTOWNER 8CEEBE",
+   "parcel_id": "006-001-0000-0001",
+   "pxfer_date": 1206489600000
+  },
+  {
+   "OBJECTID": 24,
+   "considerat": 0,
+   "deed_book": "D 2014",
+   "deed_page": "D 2679",
+   "deed_type": "DG",
+   "grantor": "TESTOWNER CB58B0",
+   "parcel_id": "006-001-0000-0002",
+   "pxfer_date": 1409875200000
+  },
+  {
+   "OBJECTID": 25,
+   "considerat": 0,
+   "deed_book": "D 2014",
+   "deed_page": "D 2679",
+   "deed_type": "DG",
+   "grantor": "TESTOWNER CB58B0",
+   "parcel_id": "006-001-0000-0003",
+   "pxfer_date": 1409875200000
+  },
+  {
+   "OBJECTID": 26,
+   "considerat": 0,
+   "deed_book": "D 2006",
+   "deed_page": "D 3991",
+   "deed_type": " ",
+   "grantor": "TESTOWNER 65528F",
+   "parcel_id": "006-001-0000-0004",
+   "pxfer_date": 1155600000000
+  }
+ ],
+ "where": "(pxfer_date >= DATE '1901-01-01' AND pxfer_date <= CURRENT_TIMESTAMP)"
+}

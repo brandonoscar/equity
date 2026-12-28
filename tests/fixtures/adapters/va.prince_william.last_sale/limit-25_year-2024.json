@@ -1,0 +1,181 @@
+{
+ "layer": "https://gisweb.pwcva.gov/arcgis/rest/services/OpenData/OpenData/MapServer/0",
+ "rows": [
+  {
+   "DEED_BOOK": null,
+   "DEED_PAGE": null,
+   "GPIN": "7202-85-9380",
+   "RECORD_DATE": 690699600000,
+   "objectid": 693
+  },
+  {
+   "DEED_BOOK": null,
+   "DEED_PAGE": null,
+   "GPIN": "7202-95-0436",
+   "RECORD_DATE": 690699600000,
+   "objectid": 694
+  },
+  {
+   "DEED_BOOK": "2615",
+   "DEED_PAGE": "0776",
+   "GPIN": "7202-94-6388",
+   "RECORD_DATE": 785480400000,
+   "objectid": 695
+  },
+  {
+   "DEED_BOOK": "2592",
+   "DEED_PAGE": "0695",
+   "GPIN": "7202-84-8831",
+   "RECORD_DATE": 870325200000,
+   "objectid": 696
+  },
+  {
+   "DEED_BOOK": null,
+   "DEED_PAGE": null,
+   "GPIN": "7202-84-1880",
+   "RECORD_DATE": 870325200000,
+   "objectid": 697
+  },
+  {
+   "DEED_BOOK": "2763",
+   "DEED_PAGE": "1434",
+   "GPIN": "7202-64-6764",
+   "RECORD_DATE": 875768400000,
+   "objectid": 698
+  },
+  {
+   "DEED_BOOK": null,
+   "DEED_PAGE": null,
+   "GPIN": "7202-84-1121",
+   "RECORD_DATE": 870325200000,
+   "objectid": 699
+  },
+  {
+   "DEED_BOOK": "2675",
+   "DEED_PAGE": "0715",
+   "GPIN": "7202-64-6709",
+   "RECORD_DATE": 875768400000,
+   "objectid": 700
+  },
+  {
+   "DEED_BOOK": null,
+   "DEED_PAGE": null,
+   "GPIN": "7202-93-7589",
+   "RECORD_DATE": 870325200000,
+   "objectid": 701
+  },
+  {
+   "DEED_BOOK": null,
+   "DEED_PAGE": null,
+   "GPIN": "7302-03-9126",
+   "RECORD_DATE": 1547528400000,
+   "objectid": 702
+  },
+  {
+   "DEED_BOOK": "2867",
+   "DEED_PAGE": "1182",
+   "GPIN": "7202-82-9381",
+   "RECORD_DATE": 880520400000,
+   "objectid": 703
+  },
+  {
+   "DEED_BOOK": null,
+   "DEED_PAGE": null,
+   "GPIN": "7202-83-5017",
+   "RECORD_DATE": 870325200000,
+   "objectid": 704
+  },
+  {
+   "DEED_BOOK": null,
+   "DEED_PAGE": null,
+   "GPIN": "7202-93-1904",
+   "RECORD_DATE": 870325200000,
+   "objectid": 705
+  },
+  {
+   "DEED_BOOK": "2519",
+   "DEED_PAGE": "1763",
+   "GPIN": "7202-93-7924",
+   "RECORD_DATE": 870325200000,
+   "objectid": 706
+  },
+  {
+   "DEED_BOOK": "2519",
+   "DEED_PAGE": "0999",
+   "GPIN": "7202-83-1707",
+   "RECORD_DATE": 870325200000,
+   "objectid": 707
+  },
+  {
+   "DEED_BOOK": "WB76",
+   "DEED_PAGE": "0138",
+   "GPIN": "7202-83-9758",
+   "RECORD_DATE": 756450000000,
+   "objectid": 708
+  },
+  {
+   "DEED_BOOK": "2724",
+   "DEED_PAGE": "1366",
+   "GPIN": "7202-53-9139",
+   "RECORD_DATE": 875768400000,
+   "objectid": 709
+  },
+  {
+   "DEED_BOOK": null,
+   "DEED_PAGE": null,
+   "GPIN": "7202-73-7503",
+   "RECORD_DATE": 870325200000,
+   "objectid": 710
+  },
+  {
+   "DEED_BOOK": null,
+   "DEED_PAGE": null,
+   "GPIN": "7302-22-8943",
+   "RECORD_DATE": 1043125200000,
+   "objectid": 711
+  },
+  {
+   "DEED_BOOK": null,
+   "DEED_PAGE": null,
+   "GPIN": "7302-23-9200",
+   "RECORD_DATE": 1043125200000,
+   "objectid": 712
+  },
+  {
+   "DEED_BOOK": null,
+   "DEED_PAGE": null,
+   "GPIN": "7202-53-9500",
+   "RECORD_DATE": 875768400000,
+   "objectid": 713
+  },
+  {
+   "DEED_BOOK": "2757",
+   "DEED_PAGE": "1852",
+   "GPIN": "7202-52-3772",
+   "RECORD_DATE": 602312400000,
+   "objectid": 714
+  },
+  {
+   "DEED_BOOK": "2183",
+   "DEED_PAGE": "1620",
+   "GPIN": "7202-52-7175",
+   "RECORD_DATE": 425883600000,
+   "objectid": 715
+  },
+  {
+   "DEED_BOOK": "1968",
+   "DEED_PAGE": "1714",
+   "GPIN": "7202-42-8075",
+   "RECORD_DATE": 730530000000,
+   "objectid": 716
+  },
+  {
+   "DEED_BOOK": "1599",
+   "DEED_PAGE": "1135",
+   "GPIN": "7202-62-1371",
+   "RECORD_DATE": 589093200000,
+   "objectid": 717
+  }
+ ],
+ "where": "(RECORD_DATE > DATE '1900-01-02' AND RECORD_DATE <= CURRENT_TIMESTAMP)"
+}

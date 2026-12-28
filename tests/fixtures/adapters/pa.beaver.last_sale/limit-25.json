@@ -1,0 +1,206 @@
+{
+ "layer": "https://services7.arcgis.com/l2BIXyqwNP1AZou5/arcgis/rest/services/Parcels_Tyler/FeatureServer/0",
+ "rows": [
+  {
+   "Book": 3329,
+   "OBJECTID": 1,
+   "Page": 839,
+   "Parcel_ID": "59-134-0266.000",
+   "Sale_Amount": 1,
+   "Sale_Date": 1219233600000
+  },
+  {
+   "Book": 3666,
+   "OBJECTID": 2,
+   "Page": 639,
+   "Parcel_ID": "26-001-0719.000",
+   "Sale_Amount": 23000,
+   "Sale_Date": 1660651200000
+  },
+  {
+   "Book": 1554,
+   "OBJECTID": 3,
+   "Page": 678,
+   "Parcel_ID": "13-009-0126.000",
+   "Sale_Amount": 53000,
+   "Sale_Date": 751896000000
+  },
+  {
+   "Book": 3478,
+   "OBJECTID": 4,
+   "Page": 343,
+   "Parcel_ID": "60-002-0810.000",
+   "Sale_Amount": 1,
+   "Sale_Date": 1400241600000
+  },
+  {
+   "Book": 3056,
+   "OBJECTID": 5,
+   "Page": 979,
+   "Parcel_ID": "78-002-0406.000",
+   "Sale_Amount": 39900,
+   "Sale_Date": 951825600000
+  },
+  {
+   "Book": 3663,
+   "OBJECTID": 6,
+   "Page": 232,
+   "Parcel_ID": "65-007-0254.000",
+   "Sale_Amount": 43000,
+   "Sale_Date": 1656072000000
+  },
+  {
+   "Book": 1331,
+   "OBJECTID": 7,
+   "Page": 364,
+   "Parcel_ID": "06-008-0107.000",
+   "Sale_Amount": 1,
+   "Sale_Date": 573307200000
+  },
+  {
+   "Book": 3583,
+   "OBJECTID": 8,
+   "Page": 492,
+   "Parcel_ID": "57-122-0218.024",
+   "Sale_Amount": 200000,
+   "Sale_Date": 1542801600000
+  },
+  {
+   "Book": 3562,
+   "OBJECTID": 9,
+   "Page": 592,
+   "Parcel_ID": "63-222-0166.007",
+   "Sale_Amount": 275000,
+   "Sale_Date": 1512475200000
+  },
+  {
+   "Book": 771,
+   "OBJECTID": 10,
+   "Page": 405,
+   "Parcel_ID": "56-037-1102.000",
+   "Sale_Amount": 1,
+   "Sale_Date": -318254400000
+  },
+  {
+   "Book": 3490,
+   "OBJECTID": 11,
+   "Page": 512,
+   "Parcel_ID": "57-018-0503.000",
+   "Sale_Amount": 168000,
+   "Sale_Date": 1410177600000
+  },
+  {
+   "Book": 1438,
+   "OBJECTID": 12,
+   "Page": 92,
+   "Parcel_ID": "60-002-0807.000",
+   "Sale_Amount": 140000,
+   "Sale_Date": 671371200000
+  },
+  {
+   "Book": 3272,
+   "OBJECTID": 13,
+   "Page": 539,
+   "Parcel_ID": "07-002-0217.001",
+   "Sale_Amount": 53500,
+   "Sale_Date": 1150286400000
+  },
+  {
+   "Book": 3231,
+   "OBJECTID": 14,
+   "Page": 571,
+   "Parcel_ID": "57-010-0803.007",
+   "Sale_Amount": 1,
+   "Sale_Date": 936014400000
+  },
+  {
+   "Book": 3556,
+   "OBJECTID": 15,
+   "Page": 216,
+   "Parcel_ID": "65-042-0244.000",
+   "Sale_Amount": 107000,
+   "Sale_Date": 1500984000000
+  },
+  {
+   "Book": 3057,
+   "OBJECTID": 16,
+   "Page": 361,
+   "Parcel_ID": "60-175-0117.000",
+   "Sale_Amount": 17500,
+   "Sale_Date": 952430400000
+  },
+  {
+   "Book": 3673,
+   "OBJECTID": 17,
+   "Page": 94,
+   "Parcel_ID": "12-001-1124.000",
+   "Sale_Amount": 70000,
+   "Sale_Date": 1672833600000
+  },
+  {
+   "Book": 3291,
+   "OBJECTID": 18,
+   "Page": 917,
+   "Parcel_ID": "63-011-0102.P00",
+   "Sale_Amount": 290000,
+   "Sale_Date": 1171281600000
+  },
+  {
+   "Book": 1520,
+   "OBJECTID": 19,
+   "Page": 590,
+   "Parcel_ID": "62-007-0110.000",
+   "Sale_Amount": 8500,
+   "Sale_Date": 725544000000
+  },
+  {
+   "Book": 3582,
+   "OBJECTID": 20,
+   "Page": 875,
+   "Parcel_ID": "17-004-0216.000",
+   "Sale_Amount": 0,
+   "Sale_Date": 1541419200000
+  },
+  {
+   "Book": 3507,
+   "OBJECTID": 21,
+   "Page": 861,
+   "Parcel_ID": "66-203-0234.P00",
+   "Sale_Amount": 287500,
+   "Sale_Date": 1432900800000
+  },
+  {
+   "Book": 3428,
+   "OBJECTID": 22,
+   "Page": 577,
+   "Parcel_ID": "06-008-0601.002",
+   "Sale_Amount": 46500,
+   "Sale_Date": 1351080000000
+  },
+  {
+   "Book": 3519,
+   "OBJECTID": 23,
+   "Page": 284,
+   "Parcel_ID": "70-124-0172.003",
+   "Sale_Amount": 1,
+   "Sale_Date": 1447848000000
+  },
+  {
+   "Book": 3270,
+   "OBJECTID": 24,
+   "Page": 143,
+   "Parcel_ID": "09-002-0231.000",
+   "Sale_Amount": 1,
+   "Sale_Date": 1147694400000
+  },
+  {
+   "Book": 3464,
+   "OBJECTID": 25,
+   "Page": 880,
+   "Parcel_ID": "65-015-0506.000",
+   "Sale_Amount": 1,
+   "Sale_Date": 1390996800000
+  }
+ ],
+ "where": "(Parcel_ID > ' ' AND Sale_Date IS NOT NULL)"
+}

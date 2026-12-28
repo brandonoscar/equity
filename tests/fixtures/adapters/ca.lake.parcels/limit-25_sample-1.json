@@ -1,0 +1,533 @@
+{
+ "attributes": [
+  {
+   "APN": "00202552",
+   "LAND": 232440,
+   "MAILADD": "TESTOWNER C418E3",
+   "MAILCITY": "WITTER SPRINGS",
+   "MAILST": "CA",
+   "MAILZIP": "95493",
+   "NETVAL": 232440,
+   "OBJECTID": 1,
+   "SITUS1": "TESTOWNER 90C11E",
+   "SITUSFULL": "WITTER SPRINGS",
+   "SITUSZIP": "95493",
+   "STRUC": 0,
+   "TAXYEAR": 2026
+  },
+  {
+   "APN": "00204723",
+   "LAND": 303418,
+   "MAILADD": "TESTOWNER A760E4",
+   "MAILCITY": "PLAYA DEL REY",
+   "MAILST": "CA",
+   "MAILZIP": "90293",
+   "NETVAL": 303418,
+   "OBJECTID": 2,
+   "SITUS1": "TESTOWNER 6E63C7",
+   "SITUSFULL": "UPPER LAKE",
+   "SITUSZIP": "95485",
+   "STRUC": 0,
+   "TAXYEAR": 2026
+  },
+  {
+   "APN": "00204850",
+   "LAND": 377879,
+   "MAILADD": "TESTOWNER 53E1A3",
+   "MAILCITY": "UPPER LAKE",
+   "MAILST": "CA",
+   "MAILZIP": "95485",
+   "NETVAL": 851197,
+   "OBJECTID": 3,
+   "SITUS1": "TESTOWNER C42FD2",
+   "SITUSFULL": "UPPER LAKE",
+   "SITUSZIP": "95485",
+   "STRUC": 422611,
+   "TAXYEAR": 2026
+  },
+  {
+   "APN": "00400628",
+   "LAND": 130050,
+   "MAILADD": "TESTOWNER BD8201",
+   "MAILCITY": "UPPER LAKE",
+   "MAILST": "CA",
+   "MAILZIP": "95485",
+   "NETVAL": 130050,
+   "OBJECTID": 4,
+   "SITUS1": "TESTOWNER E87465",
+   "SITUSFULL": "UPPER LAKE",
+   "SITUSZIP": "95485",
+   "STRUC": 0,
+   "TAXYEAR": 2026
+  },
+  {
+   "APN": "00401138",
+   "LAND": 9205,
+   "MAILADD": "TESTOWNER AF2D52",
+   "MAILCITY": "UPPER LAKE",
+   "MAILST": "CA",
+   "MAILZIP": "95485",
+   "NETVAL": 9205,
+   "OBJECTID": 5,
+   "SITUS1": "TESTOWNER 3B83DD",
+   "SITUSFULL": "UPPER LAKE",
+   "SITUSZIP": "95485",
+   "STRUC": 0,
+   "TAXYEAR": 2026
+  },
+  {
+   "APN": "00900695",
+   "LAND": 241628,
+   "MAILADD": "TESTOWNER 1F76E8",
+   "MAILCITY": "RUTHERFORD",
+   "MAILST": "CA",
+   "MAILZIP": "94573",
+   "NETVAL": 247759,
+   "OBJECTID": 6,
+   "SITUS1": "TESTOWNER 469A9D",
+   "SITUSFULL": "KELSEYVILLE",
+   "SITUSZIP": "95451",
+   "STRUC": 6131,
+   "TAXYEAR": 2026
+  },
+  {
+   "APN": "00900842",
+   "LAND": 21120,
+   "MAILADD": "TESTOWNER B76079",
+   "MAILCITY": "GLEN ELLEN",
+   "MAILST": "CA",
+   "MAILZIP": "95442",
+   "NETVAL": 21120,
+   "OBJECTID": 7,
+   "SITUS1": "TESTOWNER 2F637E",
+   "SITUSFULL": "KELSEYVILLE",
+   "SITUSZIP": "95451",
+   "STRUC": 0,
+   "TAXYEAR": 2026
+  },
+  {
+   "APN": "01306203",
+   "LAND": 354641,
+   "MAILADD": "TESTOWNER 9F0A1F",
+   "MAILCITY": "SAN FRANCISCO",
+   "MAILST": "CA",
+   "MAILZIP": "94114",
+   "NETVAL": 965163,
+   "OBJECTID": 8,
+   "SITUS1": "TESTOWNER 57754B",
+   "SITUSFULL": "MIDDLETOWN",
+   "SITUSZIP": "95461",
+   "STRUC": 610522,
+   "TAXYEAR": 2026
+  },
+  {
+   "APN": "01411127",
+   "LAND": 10971,
+   "MAILADD": "TESTOWNER 82EEB5",
+   "MAILCITY": "DAIRY",
+   "MAILST": "OR",
+   "MAILZIP": "97625",
+   "NETVAL": 10971,
+   "OBJECTID": 9,
+   "SITUS1": "TESTOWNER 1F7E73",
+   "SITUSFULL": "MIDDLETOWN",
+   "SITUSZIP": "95461",
+   "STRUC": 0,
+   "TAXYEAR": 2026
+  },
+  {
+   "APN": "01411126",
+   "LAND": 91935,
+   "MAILADD": "TESTOWNER A95EA0",
+   "MAILCITY": "MIDDLETOWN",
+   "MAILST": "CA",
+   "MAILZIP": "95461",
+   "NETVAL": 397530,
+   "OBJECTID": 10,
+   "SITUS1": "TESTOWNER D844AC",
+   "SITUSFULL": "MIDDLETOWN",
+   "SITUSZIP": "95461",
+   "STRUC": 312595,
+   "TAXYEAR": 2026
+  },
+  {
+   "APN": "01411125",
+   "LAND": 33740,
+   "MAILADD": "TESTOWNER A1F625",
+   "MAILCITY": "SANTA ROSA",
+   "MAILST": "CA",
+   "MAILZIP": "95404",
+   "NETVAL": 38639,
+   "OBJECTID": 11,
+   "SITUS1": "TESTOWNER 99FE14",
+   "SITUSFULL": "MIDDLETOWN",
+   "SITUSZIP": "95461",
+   "STRUC": 4899,
+   "TAXYEAR": 2026
+  },
+  {
+   "APN": "04103352",
+   "LAND": 21648,
+   "MAILADD": "TESTOWNER E5C397",
+   "MAILCITY": "CLEARLAKE",
+   "MAILST": "CA",
+   "MAILZIP": "95422",
+   "NETVAL": 221897,
+   "OBJECTID": 12,
+   "SITUS1": "TESTOWNER 1EF2BB",
+   "SITUSFULL": "CLEARLAKE",
+   "SITUSZIP": "95422",
+   "STRUC": 200249,
+   "TAXYEAR": 2026
+  },
+  {
+   "APN": "04114445",
+   "LAND": 14485,
+   "MAILADD": "TESTOWNER CE19BC",
+   "MAILCITY": "CLEARLAKE",
+   "MAILST": "CA",
+   "MAILZIP": "95422",
+   "NETVAL": 163002,
+   "OBJECTID": 13,
+   "SITUS1": "TESTOWNER 4A8583",
+   "SITUSFULL": "CLEARLAKE",
+   "SITUSZIP": "95422",
+   "STRUC": 148517,
+   "TAXYEAR": 2026
+  },
+  {
+   "APN": "04116342",
+   "LAND": 22374,
+   "MAILADD": "TESTOWNER 64D3B4",
+   "MAILCITY": "CLEARLAKE",
+   "MAILST": "CA",
+   "MAILZIP": "95422",
+   "NETVAL": 61207,
+   "OBJECTID": 14,
+   "SITUS1": "TESTOWNER D0DD41",
+   "SITUSFULL": "CLEARLAKE",
+   "SITUSZIP": "95422",
+   "STRUC": 38833,
+   "TAXYEAR": 2026
+  },
+  {
+   "APN": "04127464",
+   "LAND": 20400,
+   "MAILADD": "TESTOWNER 3A2B66",
+   "MAILCITY": "CLEARLAKE",
+   "MAILST": "CA",
+   "MAILZIP": "95422",
+   "NETVAL": 311100,
+   "OBJECTID": 15,
+   "SITUS1": "TESTOWNER 0D24DD",
+   "SITUSFULL": "CLEARLAKE",
+   "SITUSZIP": "95422",
+   "STRUC": 290700,
+   "TAXYEAR": 2026
+  },
+  {
+   "APN": "04220634",
+   "LAND": 13127,
+   "MAILADD": "TESTOWNER AB45E8",
+   "MAILCITY": "NYSSA",
+   "MAILST": "OR",
+   "MAILZIP": "97913",
+   "NETVAL": 13127,
+   "OBJECTID": 16,
+   "SITUS1": "TESTOWNER 59B2D4",
+   "SITUSFULL": "CLEARLAKE",
+   "SITUSZIP": "95422",
+   "STRUC": 0,
+   "TAXYEAR": 2026
+  },
+  {
+   "APN": "04412158",
+   "LAND": 263519,
+   "MAILADD": "TESTOWNER 287E0E",
+   "MAILCITY": "KELSEYVILLE",
+   "MAILST": "CA",
+   "MAILZIP": "95451",
+   "NETVAL": 263519,
+   "OBJECTID": 17,
+   "SITUS1": "TESTOWNER 5F1E86",
+   "SITUSFULL": "KELSEYVILLE",
+   "SITUSZIP": "95451",
+   "STRUC": 0,
+   "TAXYEAR": 2026
+  },
+  {
+   "APN": "05006311",
+   "LAND": 28443,
+   "MAILADD": "TESTOWNER 0A6F8E",
+   "MAILCITY": "COBB",
+   "MAILST": "CA",
+   "MAILZIP": "95426",
+   "NETVAL": 339067,
+   "OBJECTID": 18,
+   "SITUS1": "TESTOWNER F8D8F7",
+   "SITUSFULL": "LOCH LOMOND",
+   "SITUSZIP": "95461",
+   "STRUC": 310624,
+   "TAXYEAR": 2026
+  },
+  {
+   "APN": "05006310",
+   "LAND": 59211,
+   "MAILADD": "TESTOWNER 0A6F8E",
+   "MAILCITY": "COBB",
+   "MAILST": "CA",
+   "MAILZIP": "95426",
+   "NETVAL": 350806,
+   "OBJECTID": 19,
+   "SITUS1": "TESTOWNER 5F16EE",
+   "SITUSFULL": "LOCH LOMOND",
+   "SITUSZIP": "95461",
+   "STRUC": 291595,
+   "TAXYEAR": 2026
+  },
+  {
+   "APN": "00803642",
+   "LAND": 411894,
+   "MAILADD": "TESTOWNER 92D689",
+   "MAILCITY": "MANTECA",
+   "MAILST": "CA",
+   "MAILZIP": "95337",
+   "NETVAL": 597359,
+   "OBJECTID": 20,
+   "SITUS1": "TESTOWNER 197EEA",
+   "SITUSFULL": "KELSEYVILLE",
+   "SITUSZIP": "95451",
+   "STRUC": 82496,
+   "TAXYEAR": 2026
+  },
+  {
+   "APN": "03735273",
+   "LAND": 18837,
+   "MAILADD": "TESTOWNER B5A1D4",
+   "MAILCITY": "UKIAH",
+   "MAILST": "CA",
+   "MAILZIP": "95482",
+   "NETVAL": 50231,
+   "OBJECTID": 21,
+   "SITUS1": "TESTOWNER 0429B6",
+   "SITUSFULL": "CLEARLAKE",
+   "SITUSZIP": "95422",
+   "STRUC": 31394,
+   "TAXYEAR": 2026
+  },
+  {
+   "APN": "03830329",
+   "LAND": 36571,
+   "MAILADD": "TESTOWNER ACC4D9",
+   "MAILCITY": "CLEARLAKE",
+   "MAILST": "CA",
+   "MAILZIP": "95422",
+   "NETVAL": 125018,
+   "OBJECTID": 22,
+   "SITUS1": "TESTOWNER 23ACC1",
+   "SITUSFULL": "CLEARLAKE",
+   "SITUSZIP": "95422",
+   "STRUC": 95447,
+   "TAXYEAR": 2026
+  },
+  {
+   "APN": "03929140",
+   "LAND": 13143,
+   "MAILADD": "TESTOWNER C9CC73",
+   "MAILCITY": "SANTA ROSA",
+   "MAILST": "CA",
+   "MAILZIP": "95403",
+   "NETVAL": 13143,
+   "OBJECTID": 23,
+   "SITUS1": "TESTOWNER BB2C7E",
+   "SITUSFULL": "CLEARLAKE",
+   "SITUSZIP": "95422",
+   "STRUC": 0,
+   "TAXYEAR": 2026
+  },
+  {
+   "APN": "03965123",
+   "LAND": 8000,
+   "MAILADD": "TESTOWNER D1D158",
+   "MAILCITY": "HALF MOON BAY",
+   "MAILST": "CA",
+   "MAILZIP": "94019",
+   "NETVAL": 8000,
+   "OBJECTID": 24,
+   "SITUS1": "TESTOWNER 76C47D",
+   "SITUSFULL": "CLEARLAKE",
+   "SITUSZIP": "95422",
+   "STRUC": 0,
+   "TAXYEAR": 2026
+  },
+  {
+   "APN": "04030322",
+   "LAND": 6366,
+   "MAILADD": "TESTOWNER BB8425",
+   "MAILCITY": "ORANGEVALE",
+   "MAILST": "CA",
+   "MAILZIP": "95662",
+   "NETVAL": 12640,
+   "OBJECTID": 25,
+   "SITUS1": "TESTOWNER BF3B51",
+   "SITUSFULL": "CLEARLAKE",
+   "SITUSZIP": "95422",
+   "STRUC": 6274,
+   "TAXYEAR": 2026
+  }
+ ],
+ "layer": "https://services.arcgis.com/W9F9wfM5YRkBzUKB/arcgis/rest/services/Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -122.962045,
+    39.2051298
+   ]
+  },
+  {
+   "centroid": [
+    -122.9091326,
+    39.2004139
+   ]
+  },
+  {
+   "centroid": [
+    -122.8994469,
+    39.1971598
+   ]
+  },
+  {
+   "centroid": [
+    -122.8891837,
+    39.1730363
+   ]
+  },
+  {
+   "centroid": [
+    -122.8895065,
+    39.1709805
+   ]
+  },
+  {
+   "centroid": [
+    -122.7390625,
+    38.9455179
+   ]
+  },
+  {
+   "centroid": [
+    -122.7892311,
+    39.0009374
+   ]
+  },
+  {
+   "centroid": [
+    -122.530045,
+    38.7994577
+   ]
+  },
+  {
+   "centroid": [
+    -122.6237249,
+    38.7495062
+   ]
+  },
+  {
+   "centroid": [
+    -122.6245805,
+    38.7499811
+   ]
+  },
+  {
+   "centroid": [
+    -122.6254128,
+    38.7500381
+   ]
+  },
+  {
+   "centroid": [
+    -122.6294477,
+    38.9532736
+   ]
+  },
+  {
+   "centroid": [
+    -122.6145761,
+    38.9477655
+   ]
+  },
+  {
+   "centroid": [
+    -122.6169917,
+    38.943561
+   ]
+  },
+  {
+   "centroid": [
+    -122.6102337,
+    38.9516604
+   ]
+  },
+  {
+   "centroid": [
+    -122.6087239,
+    38.936477
+   ]
+  },
+  {
+   "centroid": [
+    -122.7824997,
+    39.008294
+   ]
+  },
+  {
+   "centroid": [
+    -122.7144848,
+    38.8619793
+   ]
+  },
+  {
+   "centroid": [
+    -122.7147242,
+    38.8620981
+   ]
+  },
+  {
+   "centroid": [
+    -122.8750846,
+    38.9846011
+   ]
+  },
+  {
+   "centroid": [
+    -122.6547976,
+    38.968965
+   ]
+  },
+  {
+   "centroid": [
+    -122.6575579,
+    38.9724575
+   ]
+  },
+  {
+   "centroid": [
+    -122.6344761,
+    38.9552436
+   ]
+  },
+  {
+   "centroid": [
+    -122.6496904,
+    38.9665954
+   ]
+  },
+  {
+   "centroid": [
+    -122.633218,
+    38.944561
+   ]
+  }
+ ],
+ "where": "1=1"
+}

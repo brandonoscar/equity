@@ -1,0 +1,583 @@
+{
+ "attributes": [
+  {
+   "Assessed_V": 4600,
+   "Book": 476,
+   "FID": 1,
+   "Instrume_1": "SUCCESION",
+   "Instrument": 168453,
+   "Owner_Ad_1": " ",
+   "Owner_Addr": "TESTOWNER C71DB9",
+   "Owner_City": "LUTCHER",
+   "Owner_Stat": "LA",
+   "Owner_Zip": 70071,
+   "PIN": "0100032600",
+   "Page": 682,
+   "Physical_A": "TESTOWNER 2FBDC6",
+   "TAXPAYER": "TESTOWNER 5B72F7",
+   "TransferDa": 1455235200000
+  },
+  {
+   "Assessed_V": 1632,
+   "Book": 496,
+   "FID": 2,
+   "Instrume_1": "ACT OF CONVEYANCE",
+   "Instrument": 178306,
+   "Owner_Ad_1": " ",
+   "Owner_Addr": "TESTOWNER 9EF498",
+   "Owner_City": "KENNER",
+   "Owner_Stat": "LA",
+   "Owner_Zip": 70065,
+   "PIN": "0100102901",
+   "Page": 633,
+   "Physical_A": "TESTOWNER F8BE5D",
+   "TAXPAYER": "TESTOWNER F4DF9D LLC",
+   "TransferDa": 1550534400000
+  },
+  {
+   "Assessed_V": 10410,
+   "Book": 0,
+   "FID": 3,
+   "Instrume_1": " ",
+   "Instrument": 0,
+   "Owner_Ad_1": "TESTOWNER A92109",
+   "Owner_Addr": "TESTOWNER 352757",
+   "Owner_City": "GRAMERCY",
+   "Owner_Stat": "LA",
+   "Owner_Zip": 70052,
+   "PIN": "0100032700",
+   "Page": 0,
+   "Physical_A": "TESTOWNER F912CB",
+   "TAXPAYER": "TESTOWNER 847C19",
+   "TransferDa": 631152000000
+  },
+  {
+   "Assessed_V": 17950,
+   "Book": 517,
+   "FID": 4,
+   "Instrume_1": "COMMUNITY PROPERTY SETTLEMENT",
+   "Instrument": 190320,
+   "Owner_Ad_1": " ",
+   "Owner_Addr": "TESTOWNER D2D175",
+   "Owner_City": "GRAMERCY",
+   "Owner_Stat": "LA",
+   "Owner_Zip": 70052,
+   "PIN": "0100103000",
+   "Page": 513,
+   "Physical_A": "TESTOWNER A4249F",
+   "TAXPAYER": "TESTOWNER BA8F3E",
+   "TransferDa": 1679529600000
+  },
+  {
+   "Assessed_V": 18614,
+   "Book": 0,
+   "FID": 5,
+   "Instrume_1": " ",
+   "Instrument": 0,
+   "Owner_Ad_1": "TESTOWNER D54FCC",
+   "Owner_Addr": "TESTOWNER 1E50A2",
+   "Owner_City": "GRAMERCY",
+   "Owner_Stat": "LA",
+   "Owner_Zip": 70052,
+   "PIN": "0100032890",
+   "Page": 0,
+   "Physical_A": "TESTOWNER D0A316",
+   "TAXPAYER": "TESTOWNER D9539D",
+   "TransferDa": 631152000000
+  },
+  {
+   "Assessed_V": 10948,
+   "Book": 0,
+   "FID": 6,
+   "Instrume_1": " ",
+   "Instrument": 0,
+   "Owner_Ad_1": " ",
+   "Owner_Addr": "TESTOWNER 4853B0",
+   "Owner_City": "GRAMERCY",
+   "Owner_Stat": "LA",
+   "Owner_Zip": 70052,
+   "PIN": "0100103600",
+   "Page": 0,
+   "Physical_A": "TESTOWNER AF4F4C",
+   "TAXPAYER": "TESTOWNER 1FD61C",
+   "TransferDa": 631152000000
+  },
+  {
+   "Assessed_V": 13239,
+   "Book": 0,
+   "FID": 7,
+   "Instrume_1": " ",
+   "Instrument": 0,
+   "Owner_Ad_1": " ",
+   "Owner_Addr": "TESTOWNER 916DB5",
+   "Owner_City": "GRAMERCY",
+   "Owner_Stat": "LA",
+   "Owner_Zip": 70051,
+   "PIN": "0100032900",
+   "Page": 0,
+   "Physical_A": "TESTOWNER 47EB93",
+   "TAXPAYER": "TESTOWNER BB72C1",
+   "TransferDa": 631152000000
+  },
+  {
+   "Assessed_V": 8938,
+   "Book": 519,
+   "FID": 8,
+   "Instrume_1": "SUCCESION",
+   "Instrument": 191320,
+   "Owner_Ad_1": " ",
+   "Owner_Addr": "TESTOWNER 71290A",
+   "Owner_City": "GRAMERCY",
+   "Owner_Stat": "LA",
+   "Owner_Zip": 70052,
+   "PIN": "0100103624",
+   "Page": 493,
+   "Physical_A": "TESTOWNER 2C45FB",
+   "TAXPAYER": "TESTOWNER B1CBBD",
+   "TransferDa": 1692144000000
+  },
+  {
+   "Assessed_V": 31490,
+   "Book": 0,
+   "FID": 9,
+   "Instrume_1": " ",
+   "Instrument": 0,
+   "Owner_Ad_1": " ",
+   "Owner_Addr": "TESTOWNER F35434",
+   "Owner_City": "GRAMERCY",
+   "Owner_Stat": "LA",
+   "Owner_Zip": 70052,
+   "PIN": "0100033000",
+   "Page": 0,
+   "Physical_A": "TESTOWNER 464B21",
+   "TAXPAYER": "TESTOWNER 91AE28",
+   "TransferDa": 631152000000
+  },
+  {
+   "Assessed_V": 19500,
+   "Book": 476,
+   "FID": 10,
+   "Instrume_1": "ACT OF CONVEYANCE",
+   "Instrument": 168279,
+   "Owner_Ad_1": " ",
+   "Owner_Addr": "TESTOWNER 0F0F73",
+   "Owner_City": "HAHNVILLE",
+   "Owner_Stat": "LA",
+   "Owner_Zip": 70057,
+   "PIN": "0100106000",
+   "Page": 270,
+   "Physical_A": "TESTOWNER 7A8379",
+   "TAXPAYER": "TESTOWNER D2BAD0 LLC",
+   "TransferDa": 1453680000000
+  },
+  {
+   "Assessed_V": 31456,
+   "Book": 0,
+   "FID": 11,
+   "Instrume_1": " ",
+   "Instrument": 0,
+   "Owner_Ad_1": " ",
+   "Owner_Addr": "TESTOWNER A08B24",
+   "Owner_City": "GRAMERCY",
+   "Owner_Stat": "LA",
+   "Owner_Zip": 70052,
+   "PIN": "0100106200",
+   "Page": 0,
+   "Physical_A": "TESTOWNER B2A5E0",
+   "TAXPAYER": "TESTOWNER 6D2905",
+   "TransferDa": 631152000000
+  },
+  {
+   "Assessed_V": 11677,
+   "Book": 0,
+   "FID": 12,
+   "Instrume_1": " ",
+   "Instrument": 0,
+   "Owner_Ad_1": " ",
+   "Owner_Addr": "TESTOWNER F87A7F",
+   "Owner_City": "GRAMERCY",
+   "Owner_Stat": "LA",
+   "Owner_Zip": 70052,
+   "PIN": "0100106290",
+   "Page": 0,
+   "Physical_A": "TESTOWNER 88E279",
+   "TAXPAYER": "TESTOWNER 0B11B2",
+   "TransferDa": 631152000000
+  },
+  {
+   "Assessed_V": 15255,
+   "Book": 0,
+   "FID": 13,
+   "Instrume_1": " ",
+   "Instrument": 0,
+   "Owner_Ad_1": " ",
+   "Owner_Addr": "TESTOWNER DE10FA",
+   "Owner_City": "GRAMERCY",
+   "Owner_Stat": "LA",
+   "Owner_Zip": 70052,
+   "PIN": "0100106400",
+   "Page": 0,
+   "Physical_A": "TESTOWNER CE0A93",
+   "TAXPAYER": "TESTOWNER 69E33A",
+   "TransferDa": 631152000000
+  },
+  {
+   "Assessed_V": 37251,
+   "Book": 0,
+   "FID": 14,
+   "Instrume_1": " ",
+   "Instrument": 0,
+   "Owner_Ad_1": " ",
+   "Owner_Addr": "TESTOWNER C548EF",
+   "Owner_City": "GRAMERCY",
+   "Owner_Stat": "LA",
+   "Owner_Zip": 70052,
+   "PIN": "0100106410",
+   "Page": 0,
+   "Physical_A": "TESTOWNER 5B94A4",
+   "TAXPAYER": "TESTOWNER B933C3",
+   "TransferDa": 631152000000
+  },
+  {
+   "Assessed_V": 17627,
+   "Book": 519,
+   "FID": 15,
+   "Instrume_1": "ACT OF CONVEYANCE",
+   "Instrument": 191322,
+   "Owner_Ad_1": " ",
+   "Owner_Addr": "TESTOWNER 2E23BB",
+   "Owner_City": "GRAMERCY",
+   "Owner_Stat": "LA",
+   "Owner_Zip": 70052,
+   "PIN": "0100106500",
+   "Page": 504,
+   "Physical_A": "TESTOWNER 5E3863",
+   "TAXPAYER": "TESTOWNER 991016",
+   "TransferDa": 1692144000000
+  },
+  {
+   "Assessed_V": 6216,
+   "Book": 446,
+   "FID": 16,
+   "Instrume_1": "DONATION",
+   "Instrument": 153151,
+   "Owner_Ad_1": "TESTOWNER BBDFFC",
+   "Owner_Addr": "TESTOWNER 95E76A",
+   "Owner_City": "GRAMERCY",
+   "Owner_Stat": "LA",
+   "Owner_Zip": 70052,
+   "PIN": "0100106700",
+   "Page": 828,
+   "Physical_A": "TESTOWNER C5CFF5",
+   "TAXPAYER": "TESTOWNER B1C02C",
+   "TransferDa": 1305504000000
+  },
+  {
+   "Assessed_V": 20806,
+   "Book": 0,
+   "FID": 17,
+   "Instrume_1": " ",
+   "Instrument": 0,
+   "Owner_Ad_1": "TESTOWNER 7DF028",
+   "Owner_Addr": "TESTOWNER B59B56",
+   "Owner_City": "GRAMERCY",
+   "Owner_Stat": "LA",
+   "Owner_Zip": 70052,
+   "PIN": "0100106800",
+   "Page": 0,
+   "Physical_A": "TESTOWNER 084F9E",
+   "TAXPAYER": "TESTOWNER 13CDD3",
+   "TransferDa": 631152000000
+  },
+  {
+   "Assessed_V": 28912,
+   "Book": 498,
+   "FID": 18,
+   "Instrume_1": "ACT OF CONVEYANCE",
+   "Instrument": 179054,
+   "Owner_Ad_1": " ",
+   "Owner_Addr": "TESTOWNER 0E8859",
+   "Owner_City": "GRAMERCY",
+   "Owner_Stat": "LA",
+   "Owner_Zip": 70052,
+   "PIN": "0100107000",
+   "Page": 71,
+   "Physical_A": "TESTOWNER 7BA9A6",
+   "TAXPAYER": "TESTOWNER D0C62F",
+   "TransferDa": 1559692800000
+  },
+  {
+   "Assessed_V": 1770,
+   "Book": 437,
+   "FID": 19,
+   "Instrume_1": "MORTGAGE",
+   "Instrument": 161201,
+   "Owner_Ad_1": "TESTOWNER 273952",
+   "Owner_Addr": "TESTOWNER 53A063",
+   "Owner_City": "GONZALES",
+   "Owner_Stat": "LA",
+   "Owner_Zip": 70737,
+   "PIN": "0100107190",
+   "Page": 250,
+   "Physical_A": "TESTOWNER 10365D",
+   "TAXPAYER": "TESTOWNER 01B28C",
+   "TransferDa": 1378425600000
+  },
+  {
+   "Assessed_V": 4120,
+   "Book": 501,
+   "FID": 20,
+   "Instrume_1": "ACT OF CONVEYANCE",
+   "Instrument": 180644,
+   "Owner_Ad_1": " ",
+   "Owner_Addr": "TESTOWNER CD7A43",
+   "Owner_City": "LUTCHER",
+   "Owner_Stat": "LA",
+   "Owner_Zip": 70071,
+   "PIN": "0100107200",
+   "Page": 46,
+   "Physical_A": "TESTOWNER A22C30",
+   "TAXPAYER": "TESTOWNER 4415B8",
+   "TransferDa": 1576713600000
+  },
+  {
+   "Assessed_V": 7500,
+   "Book": 0,
+   "FID": 21,
+   "Instrume_1": " ",
+   "Instrument": 0,
+   "Owner_Ad_1": " ",
+   "Owner_Addr": "TESTOWNER 570B81",
+   "Owner_City": "GRAMERCY",
+   "Owner_Stat": "LA",
+   "Owner_Zip": 70052,
+   "PIN": "0100107210",
+   "Page": 0,
+   "Physical_A": "TESTOWNER 31C998",
+   "TAXPAYER": "TESTOWNER 4EDCFF",
+   "TransferDa": 631152000000
+  },
+  {
+   "Assessed_V": 25832,
+   "Book": 466,
+   "FID": 22,
+   "Instrume_1": "ACT OF CONVEYANCE",
+   "Instrument": 163707,
+   "Owner_Ad_1": " ",
+   "Owner_Addr": "TESTOWNER 1D8D96",
+   "Owner_City": "LUTCHER",
+   "Owner_Stat": "LA",
+   "Owner_Zip": 70071,
+   "PIN": "0100107300",
+   "Page": 783,
+   "Physical_A": "TESTOWNER ADF279",
+   "TAXPAYER": "TESTOWNER 453050 INC",
+   "TransferDa": 1405468800000
+  },
+  {
+   "Assessed_V": 20125,
+   "Book": 384,
+   "FID": 23,
+   "Instrume_1": "ACT OF CONVEYANCE",
+   "Instrument": 124623,
+   "Owner_Ad_1": " ",
+   "Owner_Addr": "TESTOWNER 006C54",
+   "Owner_City": "GRAMERCY",
+   "Owner_Stat": "LA",
+   "Owner_Zip": 70052,
+   "PIN": "0100107400",
+   "Page": 670,
+   "Physical_A": "TESTOWNER 5AD16B",
+   "TAXPAYER": "TESTOWNER 917DFC",
+   "TransferDa": 1089849600000
+  },
+  {
+   "Assessed_V": 7500,
+   "Book": 449,
+   "FID": 24,
+   "Instrume_1": "SUCCESION",
+   "Instrument": 154237,
+   "Owner_Ad_1": " ",
+   "Owner_Addr": "TESTOWNER 2C0B61",
+   "Owner_City": "GRAMERCY",
+   "Owner_Stat": "LA",
+   "Owner_Zip": 70052,
+   "PIN": "0100107600",
+   "Page": 312,
+   "Physical_A": "TESTOWNER 2D7364",
+   "TAXPAYER": "TESTOWNER 9DB521",
+   "TransferDa": 1314576000000
+  },
+  {
+   "Assessed_V": 24931,
+   "Book": 0,
+   "FID": 25,
+   "Instrume_1": " ",
+   "Instrument": 0,
+   "Owner_Ad_1": " ",
+   "Owner_Addr": "TESTOWNER CC8EB4",
+   "Owner_City": "GRAMERCY",
+   "Owner_Stat": "LA",
+   "Owner_Zip": 70052,
+   "PIN": "0100107700",
+   "Page": 0,
+   "Physical_A": "TESTOWNER B8AB3F",
+   "TAXPAYER": "TESTOWNER 51DCE2",
+   "TransferDa": 631152000000
+  }
+ ],
+ "layer": "https://services7.arcgis.com/UgFir2NPOBP6GiJV/arcgis/rest/services/Tax_Parcels_View_2/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -90.6860769,
+    30.0468397
+   ]
+  },
+  {
+   "centroid": [
+    -90.6874809,
+    30.0491593
+   ]
+  },
+  {
+   "centroid": [
+    -90.6944452,
+    30.0557825
+   ]
+  },
+  {
+   "centroid": [
+    -90.6888332,
+    30.0539347
+   ]
+  },
+  {
+   "centroid": [
+    -90.6899903,
+    30.0501755
+   ]
+  },
+  {
+   "centroid": [
+    -90.6906481,
+    30.0479469
+   ]
+  },
+  {
+   "centroid": [
+    -90.6937088,
+    30.0555473
+   ]
+  },
+  {
+   "centroid": [
+    -90.6952877,
+    30.0571512
+   ]
+  },
+  {
+   "centroid": [
+    -90.7021333,
+    30.0636267
+   ]
+  },
+  {
+   "centroid": [
+    -90.6902954,
+    30.0473713
+   ]
+  },
+  {
+   "centroid": [
+    -90.7032802,
+    30.0662186
+   ]
+  },
+  {
+   "centroid": [
+    -90.7029823,
+    30.0670129
+   ]
+  },
+  {
+   "centroid": [
+    -90.6917542,
+    30.0523717
+   ]
+  },
+  {
+   "centroid": [
+    -90.7010011,
+    30.0638124
+   ]
+  },
+  {
+   "centroid": [
+    -90.6926572,
+    30.0545088
+   ]
+  },
+  {
+   "centroid": [
+    -90.6856677,
+    30.0446594
+   ]
+  },
+  {
+   "centroid": [
+    -90.6885402,
+    30.0545075
+   ]
+  },
+  {
+   "centroid": [
+    -90.7024201,
+    30.0661051
+   ]
+  },
+  {
+   "centroid": [
+    -90.6838917,
+    30.0478662
+   ]
+  },
+  {
+   "centroid": [
+    -90.6844133,
+    30.0479616
+   ]
+  },
+  {
+   "centroid": [
+    -90.6933798,
+    30.0566207
+   ]
+  },
+  {
+   "centroid": [
+    -90.6889778,
+    30.047453
+   ]
+  },
+  {
+   "centroid": [
+    -90.6880366,
+    30.0486279
+   ]
+  },
+  {
+   "centroid": [
+    -90.6903929,
+    30.0535515
+   ]
+  },
+  {
+   "centroid": [
+    -90.689388,
+    30.0548382
+   ]
+  }
+ ],
+ "where": "1=1"
+}

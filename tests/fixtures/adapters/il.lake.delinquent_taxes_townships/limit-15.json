@@ -1,0 +1,110 @@
+{
+ "rows": [
+  {
+   "address": "785 TEST ST",
+   "amount_due": "$2,554.94",
+   "file": "Benton",
+   "owner": "TESTOWNER 44268E",
+   "parcel_number": "04-03-300-072"
+  },
+  {
+   "address": "8685 TEST ST",
+   "amount_due": "$2,749.96",
+   "file": "Benton",
+   "owner": "TESTOWNER C05235",
+   "parcel_number": "04-03-301-005"
+  },
+  {
+   "address": "3981 TEST ST",
+   "amount_due": "$2,736.13",
+   "file": "Benton",
+   "owner": "TESTOWNER B71D73",
+   "parcel_number": "04-03-301-007"
+  },
+  {
+   "address": "7594 TEST ST",
+   "amount_due": "$8,347.91",
+   "file": "Benton",
+   "owner": "TESTOWNER E475ED",
+   "parcel_number": "04-03-303-023"
+  },
+  {
+   "address": "6735 TEST ST",
+   "amount_due": "$121.26",
+   "file": "Benton",
+   "owner": "TESTOWNER 6B208F",
+   "parcel_number": "04-03-311-003"
+  },
+  {
+   "address": "4150 TEST ST",
+   "amount_due": "$10,305.09",
+   "file": "Benton",
+   "owner": "TESTOWNER 991C75 LLC",
+   "parcel_number": "04-04-300-031"
+  },
+  {
+   "address": "7107 TEST ST",
+   "amount_due": "$4,272.06",
+   "file": "Benton",
+   "owner": "TESTOWNER 612252",
+   "parcel_number": "04-04-304-005"
+  },
+  {
+   "address": "9074 TEST ST",
+   "amount_due": "$1,007.75",
+   "file": "Benton",
+   "owner": "TESTOWNER A94D9B",
+   "parcel_number": "04-04-306-005"
+  },
+  {
+   "address": "1811 TEST ST",
+   "amount_due": "$2,382.86",
+   "file": "Benton",
+   "owner": "TESTOWNER 5D4020",
+   "parcel_number": "04-04-406-013"
+  },
+  {
+   "address": "1391 TEST ST",
+   "amount_due": "$525.50",
+   "file": "Benton",
+   "owner": "TESTOWNER 22146F",
+   "parcel_number": "04-04-407-004"
+  },
+  {
+   "address": "1391 TEST ST",
+   "amount_due": "$608.11",
+   "file": "Benton",
+   "owner": "TESTOWNER 22146F",
+   "parcel_number": "04-04-407-005"
+  },
+  {
+   "address": "9089 TEST ST",
+   "amount_due": "$1,312.66",
+   "file": "Benton",
+   "owner": "TESTOWNER D40171",
+   "parcel_number": "04-04-409-014"
+  },
+  {
+   "address": "6564 TEST ST",
+   "amount_due": "$957.56",
+   "file": "Benton",
+   "owner": "TESTOWNER CA9874",
+   "parcel_number": "04-04-410-008"
+  },
+  {
+   "address": "6058 TEST ST",
+   "amount_due": "$2,077.76",
+   "file": "Benton",
+   "owner": "TESTOWNER C0E600",
+   "parcel_number": "04-04-416-018"
+  },
+  {
+   "address": "8543 TEST ST",
+   "amount_due": "$13,481.60",
+   "file": "Benton",
+   "owner": "TESTOWNER D45085 CORP",
+   "parcel_number": "04-04-420-005"
+  }
+ ],
+ "url": "https://www.lakecountyil.gov/DocumentCenter/View/43678"
+}

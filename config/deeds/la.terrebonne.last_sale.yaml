@@ -1,0 +1,28 @@
+source_id: la.terrebonne.last_sale
+state: LA
+county_fips: "22109"
+# Terrebonne Parish LA parcel layer (the layer la.terrebonne.parcels reads; 55,552 rows, 54,451
+# with SaleDate on 2026-12-23): each parcel's latest sale as the layer carries it. DeedNumber,
+# Book and Page are the recording reference; Qualified (0/1, the assessor's sale test) is kept as
+# doc_type_raw. No seller or buyer is published. One DEED instrument per parcel and sale date, no
+# parties, the price as consideration (0 or blank = none), linked to 22109-<ParcelNumber>: the
+# la.terrebonne.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://gis.tpcg.org/server/rest/services/Assessor/Parcel_Join/FeatureServer/0
+where: "SaleDate >= DATE '1901-01-01' AND SaleDate <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, ParcelNumber, SaleDate, SalesPrice, DeedNumber, Book, Page, Qualified]
+date_field: SaleDate
+single_partition: true
+uid: [ParcelNumber, SaleDate]
+doc_type: DEED
+doc_type_raw: {field: Qualified}
+consideration: SalesPrice
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: ParcelNumber, county_fips: "22109"}   # = la.terrebonne.parcels parcel_id
+terms:
+  url: https://gis.tpcg.org/server/rest/services/Assessor/Parcel_Join/FeatureServer
+  summary: "Terrebonne Parish Consolidated Government ArcGIS Server, 'Assessor' folder, public feature service, no login, token or fee. Service, layer and item-info descriptions, copyright and licence text are empty (read 2026-12-18); no use-constraint, resale, redistribution or automated-access text found. gis.tpcg.org/robots.txt answers HTTP 404 (RFC 9309: no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

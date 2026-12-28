@@ -1,0 +1,358 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "OWNER": "TESTOWNER CBAC2F LLC",
+   "PARCEL_ID": "029-011-01-0-00-00-001.00-0",
+   "PROP_CITY": "Offerle",
+   "PROP_ZIP": 67563,
+   "siteaddres": "TESTOWNER B3EB1C"
+  },
+  {
+   "FID": 2,
+   "OWNER": "TESTOWNER 738942",
+   "PARCEL_ID": "029-011-01-0-00-00-002.00-0",
+   "PROP_CITY": "Offerle",
+   "PROP_ZIP": 67563,
+   "siteaddres": "TESTOWNER B3EB1C"
+  },
+  {
+   "FID": 3,
+   "OWNER": "TESTOWNER 738942",
+   "PARCEL_ID": "029-011-01-0-00-00-003.00-0",
+   "PROP_CITY": "Offerle",
+   "PROP_ZIP": 67563,
+   "siteaddres": "TESTOWNER B3EB1C"
+  },
+  {
+   "FID": 4,
+   "OWNER": "TESTOWNER 738942",
+   "PARCEL_ID": "029-011-01-0-00-00-004.00-0",
+   "PROP_CITY": "Offerle",
+   "PROP_ZIP": 67563,
+   "siteaddres": "TESTOWNER A6DF65"
+  },
+  {
+   "FID": 5,
+   "OWNER": "TESTOWNER 738942",
+   "PARCEL_ID": "029-011-01-0-00-00-004.01-0",
+   "PROP_CITY": "Offerle",
+   "PROP_ZIP": 67563,
+   "siteaddres": "TESTOWNER 4F87C7"
+  },
+  {
+   "FID": 6,
+   "OWNER": "TESTOWNER CD7B0B",
+   "PARCEL_ID": "029-011-01-0-00-00-005.00-0",
+   "PROP_CITY": "Offerle",
+   "PROP_ZIP": 67563,
+   "siteaddres": "TESTOWNER 9E403A"
+  },
+  {
+   "FID": 7,
+   "OWNER": "TESTOWNER 4874C7",
+   "PARCEL_ID": "029-011-01-0-00-00-006.00-0",
+   "PROP_CITY": "Offerle",
+   "PROP_ZIP": 67563,
+   "siteaddres": "TESTOWNER DE573B"
+  },
+  {
+   "FID": 8,
+   "OWNER": "TESTOWNER 738942",
+   "PARCEL_ID": "029-011-01-0-00-00-006.01-0",
+   "PROP_CITY": "Offerle",
+   "PROP_ZIP": 67563,
+   "siteaddres": "TESTOWNER DE573B"
+  },
+  {
+   "FID": 9,
+   "OWNER": "TESTOWNER 51A21F",
+   "PARCEL_ID": "029-011-02-0-00-00-001.00-0",
+   "PROP_CITY": "Offerle",
+   "PROP_ZIP": 67563,
+   "siteaddres": "TESTOWNER B3EB1C"
+  },
+  {
+   "FID": 10,
+   "OWNER": "TESTOWNER 4881F4",
+   "PARCEL_ID": "029-011-02-0-00-00-002.00-0",
+   "PROP_CITY": "Offerle",
+   "PROP_ZIP": 67563,
+   "siteaddres": "TESTOWNER B3EB1C"
+  },
+  {
+   "FID": 11,
+   "OWNER": "TESTOWNER 1762B0",
+   "PARCEL_ID": "029-011-02-0-00-00-003.01-0",
+   "PROP_CITY": "Offerle",
+   "PROP_ZIP": 67563,
+   "siteaddres": "TESTOWNER 0A16EC"
+  },
+  {
+   "FID": 12,
+   "OWNER": "TESTOWNER 8C9A7B",
+   "PARCEL_ID": "029-011-02-0-00-00-004.00-0",
+   "PROP_CITY": "Offerle",
+   "PROP_ZIP": 67563,
+   "siteaddres": "TESTOWNER EE6ECD"
+  },
+  {
+   "FID": 13,
+   "OWNER": "TESTOWNER 738942",
+   "PARCEL_ID": "029-011-11-0-00-00-001.00-0",
+   "PROP_CITY": "Offerle",
+   "PROP_ZIP": 67563,
+   "siteaddres": "TESTOWNER EE6ECD"
+  },
+  {
+   "FID": 14,
+   "OWNER": "TESTOWNER 95743A",
+   "PARCEL_ID": "029-011-11-0-00-00-001.01-0",
+   "PROP_CITY": "Offerle",
+   "PROP_ZIP": 67563,
+   "siteaddres": "TESTOWNER 786322"
+  },
+  {
+   "FID": 15,
+   "OWNER": "TESTOWNER 23E8B0",
+   "PARCEL_ID": "029-011-11-0-00-00-002.00-0",
+   "PROP_CITY": "Offerle",
+   "PROP_ZIP": 67563,
+   "siteaddres": "TESTOWNER 9E403A"
+  },
+  {
+   "FID": 16,
+   "OWNER": "TESTOWNER 18D102",
+   "PARCEL_ID": "029-011-11-0-00-00-003.00-0",
+   "PROP_CITY": "Offerle",
+   "PROP_ZIP": 67563,
+   "siteaddres": "TESTOWNER 9E403A"
+  },
+  {
+   "FID": 17,
+   "OWNER": "TESTOWNER 79AFE9",
+   "PARCEL_ID": "029-011-11-0-00-00-004.00-0",
+   "PROP_CITY": "Offerle",
+   "PROP_ZIP": 67563,
+   "siteaddres": "TESTOWNER 0A16EC"
+  },
+  {
+   "FID": 18,
+   "OWNER": "TESTOWNER 79AFE9",
+   "PARCEL_ID": "029-011-11-0-00-00-005.00-0",
+   "PROP_CITY": "Offerle",
+   "PROP_ZIP": 67563,
+   "siteaddres": "TESTOWNER EE6ECD"
+  },
+  {
+   "FID": 19,
+   "OWNER": "TESTOWNER 59D744 INC",
+   "PARCEL_ID": "029-011-11-0-00-00-006.00-0",
+   "PROP_CITY": "Offerle",
+   "PROP_ZIP": 67563,
+   "siteaddres": "TESTOWNER EE6ECD"
+  },
+  {
+   "FID": 20,
+   "OWNER": "TESTOWNER 1D4CAD",
+   "PARCEL_ID": "029-011-12-0-00-00-001.00-0",
+   "PROP_CITY": "Offerle",
+   "PROP_ZIP": 67563,
+   "siteaddres": "TESTOWNER 9E403A"
+  },
+  {
+   "FID": 21,
+   "OWNER": "TESTOWNER 3E6C64",
+   "PARCEL_ID": "029-011-12-0-00-00-002.00-0",
+   "PROP_CITY": "Offerle",
+   "PROP_ZIP": 67563,
+   "siteaddres": "TESTOWNER 9E403A"
+  },
+  {
+   "FID": 22,
+   "OWNER": "TESTOWNER EA438F",
+   "PARCEL_ID": "029-011-12-0-00-00-003.00-0",
+   "PROP_CITY": "Offerle",
+   "PROP_ZIP": 67563,
+   "siteaddres": "TESTOWNER EE6ECD"
+  },
+  {
+   "FID": 23,
+   "OWNER": "TESTOWNER 738942",
+   "PARCEL_ID": "029-011-12-0-00-00-003.01-0",
+   "PROP_CITY": "Marienthal",
+   "PROP_ZIP": 67863,
+   "siteaddres": "TESTOWNER EE6ECD"
+  },
+  {
+   "FID": 24,
+   "OWNER": "TESTOWNER EA438F",
+   "PARCEL_ID": "029-011-12-0-00-00-004.00-0",
+   "PROP_CITY": "Offerle",
+   "PROP_ZIP": 67563,
+   "siteaddres": "TESTOWNER 733E37"
+  },
+  {
+   "FID": 25,
+   "OWNER": "TESTOWNER 1D4CAD",
+   "PARCEL_ID": "029-011-12-0-00-00-005.00-0",
+   "PROP_CITY": "Offerle",
+   "PROP_ZIP": 67563,
+   "siteaddres": "TESTOWNER 21ABAD"
+  }
+ ],
+ "layer": "https://services7.arcgis.com/QfD34vvHtHcH5kGh/arcgis/rest/services/Parcel_Mosaic_Ford_County/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -99.5745724,
+    37.9091502
+   ]
+  },
+  {
+   "centroid": [
+    -99.5813902,
+    37.9091543
+   ]
+  },
+  {
+   "centroid": [
+    -99.585925,
+    37.9091561
+   ]
+  },
+  {
+   "centroid": [
+    -99.5835374,
+    37.9018924
+   ]
+  },
+  {
+   "centroid": [
+    -99.5863154,
+    37.902243
+   ]
+  },
+  {
+   "centroid": [
+    -99.5761365,
+    37.8986482
+   ]
+  },
+  {
+   "centroid": [
+    -99.5745928,
+    37.9001174
+   ]
+  },
+  {
+   "centroid": [
+    -99.5746031,
+    37.9037155
+   ]
+  },
+  {
+   "centroid": [
+    -99.5928754,
+    37.9091747
+   ]
+  },
+  {
+   "centroid": [
+    -99.6019195,
+    37.9110169
+   ]
+  },
+  {
+   "centroid": [
+    -99.6019891,
+    37.9020108
+   ]
+  },
+  {
+   "centroid": [
+    -99.5929252,
+    37.9019433
+   ]
+  },
+  {
+   "centroid": [
+    -99.5930632,
+    37.8946547
+   ]
+  },
+  {
+   "centroid": [
+    -99.5893364,
+    37.8925962
+   ]
+  },
+  {
+   "centroid": [
+    -99.6018427,
+    37.894521
+   ]
+  },
+  {
+   "centroid": [
+    -99.605463,
+    37.8974296
+   ]
+  },
+  {
+   "centroid": [
+    -99.602275,
+    37.8847541
+   ]
+  },
+  {
+   "centroid": [
+    -99.5908455,
+    37.884145
+   ]
+  },
+  {
+   "centroid": [
+    -99.5975088,
+    37.8882085
+   ]
+  },
+  {
+   "centroid": [
+    -99.5746793,
+    37.8945546
+   ]
+  },
+  {
+   "centroid": [
+    -99.5837468,
+    37.8945688
+   ]
+  },
+  {
+   "centroid": [
+    -99.5829675,
+    37.8848903
+   ]
+  },
+  {
+   "centroid": [
+    -99.5841023,
+    37.8888568
+   ]
+  },
+  {
+   "centroid": [
+    -99.5873963,
+    37.8840316
+   ]
+  },
+  {
+   "centroid": [
+    -99.5747538,
+    37.8872619
+   ]
+  }
+ ],
+ "where": "1=1"
+}

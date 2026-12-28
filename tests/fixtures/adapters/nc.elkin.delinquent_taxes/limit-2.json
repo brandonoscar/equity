@@ -1,0 +1,23 @@
+{
+ "rows": [
+  {
+   "account": "000100122985",
+   "amount_due": "3,400.88",
+   "owner": "TESTOWNER 285949 LLC",
+   "parcel_number": "495106495367",
+   "property": "TESTOWNER 94CB60",
+   "reference": "495106495367",
+   "tax_year": "2025"
+  },
+  {
+   "account": "000100115807",
+   "amount_due": "349.08",
+   "owner": "TESTOWNER C886F2",
+   "parcel_number": "495210462531",
+   "property": "TESTOWNER 2DA0F2",
+   "reference": "495210462531",
+   "tax_year": "2025"
+  }
+ ],
+ "url": "https://cms6.revize.com/revize/elkinnc/FEBRUARY%202026%20DELINQUENT%20TAX%20LIST.pdf"
+}

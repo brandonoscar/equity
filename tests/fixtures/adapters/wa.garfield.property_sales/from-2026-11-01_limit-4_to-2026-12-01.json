@@ -1,0 +1,61 @@
+{
+ "rows": [
+  {
+   "acres": "0.18000",
+   "city": "",
+   "date": "2026-11-25",
+   "document_number": "20260448",
+   "document_type": "",
+   "parcel_number": "10703105113900000",
+   "price": "265000",
+   "statecode": "11 - Residential - Single Fami",
+   "street": "TESTOWNER 625E06",
+   "unnumbered_parcel": "",
+   "zip": ""
+  },
+  {
+   "acres": "0.08000",
+   "city": "",
+   "date": "2026-11-25",
+   "document_number": "20260448",
+   "document_type": "",
+   "parcel_number": "10703108617300000",
+   "price": "265000",
+   "statecode": "18 - Residential - All other",
+   "street": "TESTOWNER A03C25",
+   "unnumbered_parcel": "",
+   "zip": ""
+  },
+  {
+   "acres": "0.00000",
+   "city": "",
+   "date": "2026-11-24",
+   "document_number": "20260447",
+   "document_type": "",
+   "parcel_number": "10546401030400000",
+   "price": "0",
+   "statecode": "11 - Residential - Single Fami",
+   "street": "TESTOWNER F448E3",
+   "unnumbered_parcel": "",
+   "zip": ""
+  },
+  {
+   "acres": "0.00000",
+   "city": "",
+   "date": "2026-11-18",
+   "document_number": "20260438",
+   "document_type": "",
+   "parcel_number": "10546801521400000",
+   "price": "5000",
+   "statecode": "11 - Residential - Single Fami",
+   "street": "TESTOWNER 1C6E67",
+   "unnumbered_parcel": "",
+   "zip": ""
+  }
+ ],
+ "search": {
+  "from": "2026-11-01",
+  "to": "2026-12-01"
+ },
+ "url": "https://garfieldwa-taxsifter.publicaccessnow.com"
+}

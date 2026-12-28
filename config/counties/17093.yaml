@@ -1,0 +1,32 @@
+source_id: il.kendall.parcels
+state: IL
+# Kendall County (IL) GIS 'Current Cadastral Features' on the county's own server (layer 1;
+# 59,273 rows on 2026-12-23, owner on 59,175): owner, owner address, site address, class, zoning and
+# assessed total, 'the most recent assessment attributes from the County's assessment and property
+# tax database' (layer description).
+layer_url: https://maps.co.kendall.il.us/server/rest/services/Hosted/Current_Cadastral_Features/FeatureServer/1
+filter: "pin IS NOT NULL"
+order_by: objectid
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "093"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: pin             # '04-13-251-020'
+  owner1: owner_name
+  mail_line1: owner_addr1
+  mail_line2: owner_addr2
+  mail_city_state_zip: owner_csz
+  situs_line1: site_address
+  situs_state: {const: IL}
+  assessed_value: total_assessed
+  land_use_code: class       # Illinois property class code ('0040')
+  zoning: zoning
+value_basis: "total_assessed is the county's assessed value (Illinois assesses non-farm property at one third of market value; farmland by its use-value formula), recorded as assessed and never scaled to market. The layer states no roll year, so it is dated by retrieval."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=b3dce2bf0f49437c8bfb70a61d9aecea
+  summary: "Kendall County (IL) GIS public ArcGIS Server, no login, token or fee. The layer description and the item that uses it (Village of Oswego) carry no licence or use-restriction text (read 2026-12-23). maps.co.kendall.il.us/robots.txt answers with the portal HTML page (HTTP 200), not a robots file: no rules."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,41 @@
+source_id: al.macon.tax_lien_auction_2026
+state: AL
+county_fips: "01087"   # Macon County (Tuskegee)
+# Macon County AL tax lien sale notice, 2026 (PDF, 188 pages, 822 liens): the Revenue
+# Commissioner's list for the online auction of 12 May 2026 (Ala. Code 40-10-182). Each lien
+# prints the account, the owner, the parcel, the legal description and the total due; trailing
+# zeros are dropped ('$210.4'). The list is what was owed when it was published: a lien paid
+# before the auction, sold or since redeemed is still on it, and the file gives no result.
+# The date is the printed auction date. Parcels ('08 02 10 0 000 001.000') have no parcel source
+# here to check them against. Debt kind: tax_delinquency.
+api: pdf
+url: https://maconcountyal.com/wp-content/uploads/2025/04/Tax-Lien-Sale-Newspaper-List-2026-Revised.pdf
+header: ACCOUNT#
+listed_on: listed_on
+list_date: 2026-05-12
+pdf_blocks:
+  start: '^ACCOUNT# *[0-9]'
+  line_sep: ' // '
+  fields:
+    account_number: '^ACCOUNT# *([0-9]+)'
+    owner: '^ACCOUNT# *[0-9]+ *// *(.+?) *// *PARCEL#'
+    parcel_number: 'PARCEL# *([0-9][0-9 .]*[0-9])'
+    legal: 'PARCEL# *[0-9][0-9 .]*[0-9] *// *(.+?) *// *TOTAL DUE'
+    amount_due: 'TOTAL DUE *\$ *([0-9,]+(?:\.[0-9]{1,2})?)'
+  require: [account_number, owner, parcel_number, amount_due]
+date_field: listed_on
+uid: parcel_number
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Macon County tax lien sale notice 2026
+amount: amount_due
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Macon County Revenue Commissioner, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "01087"}
+extra_pii: [legal]   # a legal description can carry an earlier owner's name
+terms:
+  url: https://maconcountyal.com/
+  summary: "Macon County (AL) Revenue Commissioner's site, which links the tax lien sale notice as a PDF, no login, CAPTCHA or fee. No terms of use, licence or bar on automated access or copying was found on the home page or in the file (read 2026-12-23). robots.txt allows the page and the file."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

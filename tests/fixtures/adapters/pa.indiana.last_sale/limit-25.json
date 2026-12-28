@@ -1,0 +1,181 @@
+{
+ "layer": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/IndianaCounty/MapServer/5",
+ "rows": [
+  {
+   "DEED_REF": "1141-000027",
+   "OBJECTID": 2,
+   "PARCEL_ID": "39-001-101.01..-000",
+   "SALE_DATE": "01/14/2001",
+   "SALE_PRICE": " "
+  },
+  {
+   "DEED_REF": "2013-245296",
+   "OBJECTID": 3,
+   "PARCEL_ID": "39-001-101.00..-000",
+   "SALE_DATE": "07/22/2013",
+   "SALE_PRICE": "0"
+  },
+  {
+   "DEED_REF": "2013-245629",
+   "OBJECTID": 4,
+   "PARCEL_ID": "39-001-100.01..-000",
+   "SALE_DATE": "08/08/2013",
+   "SALE_PRICE": "100000"
+  },
+  {
+   "DEED_REF": "2016-278701",
+   "OBJECTID": 8,
+   "PARCEL_ID": "39-001-129.00..-000",
+   "SALE_DATE": "11/08/2016",
+   "SALE_PRICE": "97940"
+  },
+  {
+   "DEED_REF": "1191-000082",
+   "OBJECTID": 9,
+   "PARCEL_ID": "39-001-128.00..-000",
+   "SALE_DATE": "01/19/2001",
+   "SALE_PRICE": " "
+  },
+  {
+   "DEED_REF": "2018-294297",
+   "OBJECTID": 12,
+   "PARCEL_ID": "39-001-107.01..-000",
+   "SALE_DATE": "08/27/2018",
+   "SALE_PRICE": "0"
+  },
+  {
+   "DEED_REF": "2021-316215",
+   "OBJECTID": 17,
+   "PARCEL_ID": "39-001-108.03..-000",
+   "SALE_DATE": "02/19/2021",
+   "SALE_PRICE": "0"
+  },
+  {
+   "DEED_REF": "2016-272213",
+   "OBJECTID": 18,
+   "PARCEL_ID": "39-001-108.00..-000",
+   "SALE_DATE": "03/21/2016",
+   "SALE_PRICE": "0"
+  },
+  {
+   "DEED_REF": "2018-294683",
+   "OBJECTID": 20,
+   "PARCEL_ID": "39-001-108.04..-000",
+   "SALE_DATE": "09/13/2018",
+   "SALE_PRICE": "0"
+  },
+  {
+   "DEED_REF": "2018-292710",
+   "OBJECTID": 21,
+   "PARCEL_ID": "39-002-123.00..-000",
+   "SALE_DATE": "06/22/2018",
+   "SALE_PRICE": "0"
+  },
+  {
+   "DEED_REF": "2013-248047",
+   "OBJECTID": 25,
+   "PARCEL_ID": "39-002-103.01..-000",
+   "SALE_DATE": "11/25/2013",
+   "SALE_PRICE": "154500"
+  },
+  {
+   "DEED_REF": "2019-302320",
+   "OBJECTID": 32,
+   "PARCEL_ID": "39-001-104.00..-000",
+   "SALE_DATE": "07/26/2019",
+   "SALE_PRICE": "14000"
+  },
+  {
+   "DEED_REF": "2013-248055",
+   "OBJECTID": 33,
+   "PARCEL_ID": "39-001-124.00..-000",
+   "SALE_DATE": "10/10/2013",
+   "SALE_PRICE": "165000"
+  },
+  {
+   "DEED_REF": "2017-280108",
+   "OBJECTID": 37,
+   "PARCEL_ID": "39-001-119.00..-000",
+   "SALE_DATE": "01/18/2017",
+   "SALE_PRICE": "176000"
+  },
+  {
+   "DEED_REF": "2011-220743",
+   "OBJECTID": 39,
+   "PARCEL_ID": "39-006-135.02..-000",
+   "SALE_DATE": "06/14/2011",
+   "SALE_PRICE": "115000"
+  },
+  {
+   "DEED_REF": "2018-294519",
+   "OBJECTID": 40,
+   "PARCEL_ID": "39-006-135.00..-000",
+   "SALE_DATE": "09/05/2018",
+   "SALE_PRICE": "21000"
+  },
+  {
+   "DEED_REF": "2017-281543",
+   "OBJECTID": 44,
+   "PARCEL_ID": "39-006-134.00..-000",
+   "SALE_DATE": "03/23/2017",
+   "SALE_PRICE": "100000"
+  },
+  {
+   "DEED_REF": "2016-274907",
+   "OBJECTID": 46,
+   "PARCEL_ID": "39-006-129.01..-000",
+   "SALE_DATE": "06/17/2016",
+   "SALE_PRICE": "80000"
+  },
+  {
+   "DEED_REF": "2016-274739",
+   "OBJECTID": 48,
+   "PARCEL_ID": "39-006-129.02..-000",
+   "SALE_DATE": "06/28/2016",
+   "SALE_PRICE": "0"
+  },
+  {
+   "DEED_REF": "2016-274739",
+   "OBJECTID": 49,
+   "PARCEL_ID": "39-006-129.00..-000",
+   "SALE_DATE": "06/28/2016",
+   "SALE_PRICE": "0"
+  },
+  {
+   "DEED_REF": "2010-214461",
+   "OBJECTID": 50,
+   "PARCEL_ID": "39-006-129.01A.-000",
+   "SALE_DATE": "10/20/2010",
+   "SALE_PRICE": "24000"
+  },
+  {
+   "DEED_REF": "2016-270707",
+   "OBJECTID": 51,
+   "PARCEL_ID": "39-006-126.00..-000",
+   "SALE_DATE": "01/19/2016",
+   "SALE_PRICE": "50000"
+  },
+  {
+   "DEED_REF": "2019-297416",
+   "OBJECTID": 52,
+   "PARCEL_ID": "39-007-100.00..-000",
+   "SALE_DATE": "01/02/2019",
+   "SALE_PRICE": "0"
+  },
+  {
+   "DEED_REF": "2019-297416",
+   "OBJECTID": 53,
+   "PARCEL_ID": "39-007-101.00..-000",
+   "SALE_DATE": "01/02/2019",
+   "SALE_PRICE": "0"
+  },
+  {
+   "DEED_REF": "2013-247292",
+   "OBJECTID": 60,
+   "PARCEL_ID": "39-007-102.00..-000",
+   "SALE_DATE": "10/25/2013",
+   "SALE_PRICE": "0"
+  }
+ ],
+ "where": "(SALE_DATE > ' ')"
+}
