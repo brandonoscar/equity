@@ -419,6 +419,19 @@ hand otherwise). With two or more snapshots, `lake` writes
 The search index loads every `business_role` row with a `valid_to` as the supplement
 `role_last_seen`; `--show` prints it as `role_valid_to` beside the role.
 
+### Colorado charity people (`co.sos.charity_people`; `equity.adapters.co_charity_people`)
+
+Who runs or acts for an organization in Colorado's charity register. The state prints everyone
+named in every filing; one `business_role` is stored per person, role and organization, on the
+organization's `co.sos.charities` row (`sos_id` = `CO-CHAR:<entity id>`).
+
+| Column | Definition |
+|---|---|
+| `role` | `registered_agent` for the register's person type REGAGNT; for the others the printed title, read as for Form 990 officers: an office is `officer`, a board seat `director`, anything else `other`; the board's chair (BODCHR) without such a title is `director` |
+| `title` | as printed in the last filing that names the person in that role |
+| `valid_from` | the day the register approved the first filing that names the person in that role (the day of reading when the filing has no date) |
+| `valid_to` | the day it approved the organization's first later filing that lists people and not this one; empty while the last such filing names them. The role ended, if it did, some time before that day. Someone who left and came back has one role over the whole time |
+
 ### Business name changes (`co.sos.name_changes`, `ct.sos.name_changes`; `equity.adapters.name_changes`)
 
 A name change as the state's open-data filing history prints it, stored as `business` rows

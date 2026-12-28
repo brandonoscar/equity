@@ -1,0 +1,26 @@
+# Los Angeles County fictitious business name statements (ArcGIS item
+# 2401223c34864b7b9e5884b6229a1d3c, Registrar-Recorder/County Clerk, updated daily): 291,757 rows,
+# one per filing and registered owner, 200,331 filings, on 2026-12-27; filed since 2024-02 and not
+# expired. An abandonment or a withdrawal is a filing of its own, kept in status: it says that its
+# owner stopped using the name.
+source_id: ca.los_angeles.fictitious_names
+state: CA
+jurisdiction: "06037"
+fetch: arcgis
+urls: [https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Fictitious_Business_Name/FeatureServer/0]
+columns: [FilingNumber, FiledTS, FilingType, BusinessType, BusinessName, BusinessAddress, BusinessAddressAdditional, BusinessCity, BusinessState, BusinessZipCode, RegisteredOwnerName]
+key: FilingNumber
+id_prefix: "LAC-FBN:"
+terms_url: https://egis-lacounty.hub.arcgis.com/pages/terms-of-use/
+terms_summary: "LA County GIS portal terms: a licence to copy, publish, distribute, adapt and use the data commercially; no suggestion of the County's endorsement."
+checked_on: 2026-12-27
+license:
+  name: BusinessName
+  type: BusinessType
+  status: FilingType
+  issued_on: FiledTS
+  address: {street: [BusinessAddress, BusinessAddressAdditional], city: BusinessCity, state: BusinessState, zip: BusinessZipCode}
+join_titles: true
+holders:
+  - {role: member, title: REGISTERED OWNER, name: RegisteredOwnerName}
+pii_fields: [BusinessName, BusinessAddress, BusinessAddressAdditional, RegisteredOwnerName]
