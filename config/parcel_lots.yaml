@@ -1,0 +1,15 @@
+# Counties whose parcel numbers hold the lot, and the recorder source whose legal descriptions
+# print it (equity.legal_lots). Each field is [first digit, digits] of the parcel number after
+# the county's FIPS code, punctuation dropped. Add a county only after measuring it the way
+# docs/mortgage_search.md does.
+#   section       section, township and range, two digits each, in the order a metes-and-bounds
+#                 legal prints them (12/33/39)
+#   subdivision   everything up to and including the subdivision
+#   block, lot    the block (its first digits; the last is a suffix) and the lot
+counties:
+  "12061":  # Indian River FL: SSTTRR SSSSS BBBB LLLLL.S, measured 2026-12-28
+    source_id: fl.indian_river.recorder_index
+    section: [0, 6]
+    subdivision: [0, 11]
+    block: [11, 3]
+    lot: [15, 5]
