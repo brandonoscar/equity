@@ -1,0 +1,37 @@
+source_id: ks.cloud.parcels
+state: KS
+# Cloud County (Concordia) 'CloudCoKS_ParcelsOpenRecords' hosted feature service on ArcGIS
+# Online, layer 0 (titled 'Parcels with Owner Information' in the county's 'Cloud County Public
+# Web Map', 9f0374dced5347dc9fb8ee35d073566d, used by the 'Cloud County GIS Website' Experience
+# f4dfca2dcac044b489ee1e7db1663ff9 that the county Parcel/Tax Search page links; data last edited
+# 2026-12-10; 9,391 rows on 2026-12-15, PartyName blank on 5): owner name and property type.
+# PID is the 16-digit Kansas PIN without the county number ('0172500000004020'); it repeats
+# (9,367 distinct on 9,391 rows, at most 3 each; PartyName identical within each): the lowest
+# FID wins.
+# PartyName carries a trailing ' #N' on 160 rows (an account or trust number, meaning not
+# documented). The adapter has no per-config rule for trimming owner text, so it is kept as
+# published. IsSecured = 'True' on 8 rows, all with an ordinary owner name (not a withheld-owner
+# placeholder as in ks.leavenworth.parcels), so no filter.
+# The mailing address is not mapped: Address1 is a care-of line ('Attn: ...', 'C/O', '%') on
+# 925 rows, with the street on Address2 there (Address2 filled on 1,083 rows, Address3 on 23).
+# No fixed field split holds, and a care-of name must never become a street line.
+# SitusAddre ('LINE, City, KS  ZIP') is not mapped: its house number is the placeholder '0' or
+# '00000' on 1,197 rows, and a one-string field cannot drop it.
+layer_url: https://services9.arcgis.com/yGerJCngvNpaN2km/arcgis/rest/services/CloudCoKS_ParcelsOpenRecords/FeatureServer/0
+order_by: FID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0       # shared *.arcgis.com host: at least 10 s between requests
+county: {constant: "029"}
+use_restrictions: [no_mailing_list, no_resale]
+fields:
+  parcel_id: PID           # QuickRefID (a letter and digits) and PropertyNu (dashed PIN with county number) not mapped
+  owner1: PartyName        # all owners in one string: 'LAST, FIRST M & FIRST M'; PrimaryOwn is 'True' on every owned row
+  land_use_code: PropTypeCo   # 'R', 'A', 'F', 'V', 'C', 'E', 'U' ...
+  land_use_desc: PropTypeDe   # 'Residential', 'Agricultural Use', ...
+value_basis: "The layer has no value fields, so no assessment facts are emitted (AdHocTaxYe is 2027 on 9,386 rows and 0 on the 5 blank rows, but with nothing to attach it to it is not mapped). No deed, zoning or homestead fields. The mailing address and SitusAddre are not mapped (see the header). TaxingUnit / TaxUnitGro / SchoolTaxi, NbhdCode / NbhdDesc, the legal description, subdivision and section/township/range fields and ACRES are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=6cdb5239d7894e54983d6c004d5b95c5
+  summary: "Cloud County, Kansas hosted feature service on ArcGIS Online (CloudCoKS_ParcelsOpenRecords, item created 2024-10-18), public, free, no login, token or fee; the county Parcel/Tax Search page (cloudcountyks.org/appointed/appraiser/parcel_search.php) links the Experience that shows it. The item's snippet and description are unfilled template text and no license is stated (research notes county_check21.md, entry 20029). The Appraiser's 'Public Records' page charges a per-copy fee for records about parcels the requester does not own, a KORA copy fee, not a sale of the data. Kansas K.S.A. 45-230 bars using names and addresses from public records to sell or offer property or services: recorded as no_mailing_list and no_resale. services9.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed; re-checked 2026-12-15); cloudcountyks.org redirects robots.txt to a Revize file that answers 404 (no rules); www.arcgis.com and experience.arcgis.com have no /llms.txt."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

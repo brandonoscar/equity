@@ -1,0 +1,46 @@
+source_id: mo.cole.parcels
+state: MO
+# Cole County (MO) assessor parcels ('Parcels', layer 10 of the ColeCO/Assessor map service on
+# www.midmogis.org, the Mid-MO GIS server shared by Jefferson City and Cole County; 35,735 rows
+# on 2026-12-14, Owner1 filled on all but about 0.1% of sampled rows; ParcelYear 2026 on every
+# row): owner, owner mailing address, assessor class and the last deed book/page with its date.
+# PID repeats on a few rows (35,728 distinct): the lowest OBJECTID wins.
+# Owner2 (5,854 rows) is not mapped: it mixes co-owner names with care-of lines (20 start or
+# contain 'C/O', 'ATTN' or 'CARE OF', and about 5% of sampled values start with '%', a
+# care-of mark), and a care-of line must never become an owner party. DBA is empty.
+# Location ('123 MAIN ST MO 65101' in form) is not mapped: it ends with the state and ZIP but has
+# no city and no commas, so the adapter cannot split it.
+# Book1 / Page1 / Date1 are the newest entry of DEED_HIS, the deed history ('{book-page
+# m/d/yyyy}' entries, newest first): on 1,958 of 1,963 sampled rows the first entry is
+# Book1-Page1 and on 1,959 its date is Date1, and book numbers rise with Date1 year.
+# 1900-01-01 is a placeholder date. A few Page1 values end in '&' ('123&', about 1% of sampled
+# rows) and are kept as published.
+# Robots: www.midmogis.org/robots.txt redirects to the Mid-MO GIS hub's robots.txt, which sets
+# Crawl-delay: 60 (and allows /server/). PoliteClient applies the robots Crawl-delay when it is
+# longer than min_interval_s, so requests are 60 s apart; page_size is the server's maximum
+# (2000), so a full load is about 18 pages plus 2-3 planning queries (roughly 20 minutes).
+layer_url: https://www.midmogis.org/server/rest/services/ColeCO/Assessor/MapServer/10
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 60       # robots.txt Crawl-delay: 60
+county: {constant: "051"}
+fields:
+  parcel_id: PID         # '0901020002001017' (ParcelNumber is the same; PID_LABEL has dashes)
+  owner1: Owner1
+  mail_line1: OwnerAddress1
+  mail_line2: OwnerAddress2
+  mail_city: OwnerMailCity
+  mail_state: OwnerMailState
+  mail_zip: OwnerMailZip  # '65101-1234'
+  land_use_code: ClassCode    # 'R', 'F', 'C', 'X', 'CR' ...
+  deed_book: Book1
+  deed_page: Page1
+  deed_date: {date_of: Date1}
+deed_date_min: "1900-01-02"
+value_basis: "PriorTotalAppraised is the prior total appraised value: the layer does not say which tax year it belongs to (ParcelYear 2026 is the parcel record's year), so no values or tax_year are mapped and no assessment facts are emitted. No zoning or homestead fields. Book1 / Page1 / Date1 are the last deed of record (one instrument per parcel; 1900-01-01 placeholder dates write nothing)."
+terms:
+  url: https://www.midmogis.org/server/rest/services/ColeCO/Assessor/MapServer
+  summary: "Cole County, Missouri assessor parcel layer on the public Mid-MO GIS ArcGIS Server (www.midmogis.org, joint Jefferson City / Cole County GIS, ColeCO/Assessor folder), free, no login, token or fee. The service and layer carry no copyright, description, license or use-constraint text (read 2026-12-14). www.midmogis.org/robots.txt redirects to midmogis-jeffcitymogis.hub.arcgis.com/robots.txt: User-agent * with Crawl-delay: 60, Disallow /sites/, /admin/, /sessions/, /groups/, /people/, /workspace/ only, so /server/ is allowed; requests are spaced 60 s apart."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

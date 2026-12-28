@@ -1,0 +1,60 @@
+source_id: il.wayne.parcels
+state: IL
+# Wayne County (IL) parcels: hosted feature layer 'Parcel_Join_WayneIL' (layer 0 of
+# Parcel_WayneIL) in the ArcGIS Online org of the county Supervisor of Assessments (urlKey
+# WAYNECOSOA, item f1a3308b885c45c4989a9f79863c7b63), kept current by the county's GIS vendor
+# Sidwell (snippet 'Last automated update' 2026-12-09) and the map and report data source of
+# the Sidwell Portico experience (a7af1ce1) that waynecountyil.gov links as 'Online Mapping'.
+# Data last edited 2026-12-09; TaxYear is 2026 on every owner row and SaleDate runs into 2026.
+# 20,542 rows on 2026-12-15, Name1 filled on 20,128: owner, owner mailing address, site
+# address, property class and the 2026 total assessed value (Devnet schema like
+# il.hamilton.parcels).
+# Owner vs taxpayer: the experience labels Name1 'Owner Name' (results title and the parcel
+# card 'Owner Name : {Name1}', read 2026-12-15), and the layer has no separate taxpayer name.
+# ParcelNumber (the dashed tax-system number, 'NN-NN-NNN-NNN' on 16,820 owner rows) is on every
+# owner row and repeats (19,839 distinct on 20,128; split and multipart shapes): the lowest
+# OBJECTID row wins. Only owner rows are read (the filter); the 414 nameless polygons carry
+# TaxYear 0. PIN is the same number without dashes and is not used.
+layer_url: https://services3.arcgis.com/uPUVi2srVxNIkSU7/arcgis/rest/services/Parcel_WayneIL/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "191"}
+filter: "Name1 IS NOT NULL AND Name1 <> '' AND Name1 <> ' '"
+fields:
+  parcel_id: ParcelNumber
+  owner1: Name1          # whole owner line; 11 owner rows carry a care-of or ATTN part, kept as published
+  # Name2 (filled on 6,753 owner rows) is not mapped as owner2: 148 are care-of or ATTN lines
+  # ('C/O', 'ATTN', 'CARE OF', '%'), and it often continues a name list that Name1 leaves open
+  # with a trailing '&' (194 rows). CareOf (3,209 owner rows) is a care-of line: never an
+  # owner, not mapped.
+  # MailingAddress1 / MailingCity / MailingState / MailingPostalCode are the owner's mailing
+  # address (MailingAddress1 on 20,059 owner rows, none starting with a care-of or ATTN line).
+  # MailingPostalCode is an integer: 5 digits on 20,051 owner rows; 15 out-of-state ZIPs lost
+  # their leading zero and give no ZIP. MailingAddress2 is the composite 'CITY, ST  ZIP-PLUS4'
+  # line of the same parts and is not mapped.
+  mail_line1: MailingAddress1
+  mail_city: MailingCity
+  mail_state: MailingState
+  mail_zip: MailingPostalCode
+  # SitusAddress1 is the street line: 7,437 owner rows start with a house number (none with a
+  # '0' house number) and 10 carry only the road name. On the 12,674 owner rows without a site
+  # number (SitusStreetNumber 0) it is the placeholder '-' with no city or ZIP, which the
+  # adapter cleans to nothing, so those parcels get no site address. SitusCity / SitusState /
+  # SitusPostalCode (integer) are filled only on numbered rows (7,448); SitusState is blank
+  # elsewhere, where the config's state is used.
+  situs_line1: SitusAddress1
+  situs_city: SitusCity
+  situs_state: SitusState
+  situs_zip: SitusPostalCode
+  land_use_code: StateCodeClass   # Illinois property class without leading zeros: 21, 40, 11, 30, 60, 90 ...
+  land_use_desc: PropertyClassDescription   # 'Residential Improved', 'Residential Land / Lots', 'Commercial' ...
+  assessed_value: TotalAssessedValue
+  tax_year: TaxYear      # 2026 on every owner row (0 only on the 414 nameless polygons)
+value_basis: "TotalAssessedValue = the total assessed value (Illinois assesses at 33.33% of market; farmland and farm buildings by the farm formula) for TaxYear, the assessment year, 2026 on every owner row on 2026-12-15 (AssessmentLevelCode 'TA' on all). It equals NonFarmLandAssessedValue + NonFarmImprovAssessedValue + FarmLandAssessedValue + FarmImprovAssessedValue + MineralAssessedValue on every owner row (0 on 621, e.g. exempt parcels); the parts are not mapped. Deed fields are not mapped: SaleDate (13,545 owner rows) is a sale date written as text 'M/D/YYYY 12:00:00 AM' (not a recording date, and not a form the adapter's deed_date reads), so DocumentNumber (13,465) and BookPage (94) have no readable date beside them; NetConsideration is a price. The exemption codes and dates (ExemptionTypeCode1-10 ...), drainage districts, the tax bill and payment fields (StatementNumber, TaxValue*, TaxAmountPaid*, PaidDateTime* ...), TIFBaseValue, ShortLegal, the subdivision, neighborhood and acreage fields are not mapped. The layer has no homestead or zoning field."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=f1a3308b885c45c4989a9f79863c7b63
+  summary: "Wayne County, Illinois Supervisor of Assessments ArcGIS Online organization (urlKey WAYNECOSOA), hosted feature service Parcel_WayneIL kept current by Sidwell, the county's GIS vendor (item f1a3308b885c45c4989a9f79863c7b63, 'Last automated update' 2026-12-09), public, query only, free, no login, token or fee. The waynecountyil.gov 'Online Mapping' link opens the Sidwell Portico experience on portico.sidwellco.com (a7af1ce1) whose map and parcel report use this layer. No licenseInfo, accessInformation or description beyond the sync log on the item and no description or copyrightText on the layer (read 2026-12-15); the experience disclaimer (January 2026) is as-is / no-warranty only, with no data-sale, redistribution or bulk-use wording (research notes county_check30.md). No /llms.txt on portico.sidwellco.com (404). services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); portico.sidwellco.com/robots.txt 404 (no rules); waynecountyil.gov/robots.txt allows these pages (research pass)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

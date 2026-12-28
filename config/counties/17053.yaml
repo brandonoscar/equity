@@ -1,0 +1,42 @@
+source_id: il.ford.parcels
+state: IL
+# Ford County (IL) parcels: hosted feature layer 'Parcels' (layer 2 of the Parcels service on
+# ArcGIS Online, org services6 rdrF6CgpwvNG5KF2), the data source of the REACH Assessor Map that
+# Bruce Harris & Associates (BHA) runs for the county at ford-il.bhamaps.com, which the
+# fordcounty.illinois.gov homepage links (AGOL experience d5d2fbaab0c541b8ad23a5b96479e2c8).
+# 10,691 rows on 2026-12-15, FirstOwnerName filled on 10,606: owner, site street line and
+# property class. A SNAPSHOT: the layer was last edited 2026-08-24 and its newest LastSaleDate is
+# 2026-01-28, so owners are as of early-to-mid 2026.
+# Owner vs taxpayer: Taxpayer (the tax-bill name) differs from FirstOwnerName on 404 rows, so
+# the owner of record, FirstOwnerName, is owner1 and Taxpayer is not mapped. 105 FirstOwnerName
+# rows hold a care-of, ATTN or '%' part; there is no other owner field, so they are kept as
+# published.
+# ParcelNumber repeats (10,439 distinct on the 10,606 owner rows; split and multipart shapes):
+# the lowest OBJECTID row wins. Rows without an owner (85, 73 of them with a ParcelNumber) are
+# left out (the filter), so no parcel loses its owner to a nameless shape.
+layer_url: https://services6.arcgis.com/rdrF6CgpwvNG5KF2/arcgis/rest/services/Parcels/FeatureServer/2
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "053"}
+filter: "FirstOwnerName IS NOT NULL AND FirstOwnerName <> ''"
+fields:
+  parcel_id: ParcelNumber   # '121631300002' (12-digit PIN)
+  owner1: FirstOwnerName
+  # MailingAddress is NOT mapped: it is the taxpayer's address (beside Taxpayer, which differs
+  # from the owner on 404 rows), and it is one string with ' | ' between lines ('STREET | CITY
+  # ST ZIP', 10,594 rows; 569 carry a care-of, ATTN or '%' line), which the adapter cannot
+  # split.
+  # SiteAddress is the street line (filled on 10,603 rows; none starts with a 0 house number).
+  # SiteCityStateZip ('CITY IL ZIP') has no canonical slot and is not split.
+  situs_line1: SiteAddress
+  situs_state: {const: IL}
+  land_use_code: PropertyUseCode   # Illinois property class, '0040', '0021', '0011' ...
+  land_use_desc: PropertyUseName   # 'Residential with Dwelling', 'Farmland without Buildings' ...
+value_basis: "LandValue, ImprovementValue, FarmLandValue, FarmImprovementValue and TotalAssessedValue are present but the layer has no tax-year or assessment-year field, so no values or tax_year are mapped and no assessment facts are emitted. Deed fields are not mapped: LastSaleDate (5,714 rows, 1962-01-12 to 2026-01-28) has no document number, book or page beside it. LastSaleGrossPrice / LastSaleNetPrice, TaxCode, the school, fire, road, multi-township, community-college and TIF district fields, Municipality, Township, Description (legal) and the acreage fields are not mapped."
+terms:
+  url: https://services6.arcgis.com/rdrF6CgpwvNG5KF2/arcgis/rest/services/Parcels/FeatureServer
+  summary: "Ford County, Illinois parcels on ArcGIS Online (hosted feature service 'Parcels', layer 2), public, query and extract, free, no login, token or fee; the data source of the BHA REACH Assessor Map ford-il.bhamaps.com that the county homepage (fordcounty.illinois.gov) and sitemap link. The owning org is private (name not readable), so hosting by the county's vendor Bruce Harris & Associates is inferred from the viewer. The layer has no description, copyrightText or license text (read 2026-12-15), and the county Supervisor of Assessments pages carry no data-sale, redistribution or mailing-list wording (research notes county_check22.md; unlike Edgar County, also a BHA client, Ford offers no paid GIS data package). ford-il.bhamaps.com/llms.txt answers 403, fordcounty.illinois.gov/llms.txt 404. services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); fordcounty.illinois.gov/robots.txt (200) allows these pages; ford-il.bhamaps.com/robots.txt 403 (no rules)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free
