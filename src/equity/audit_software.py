@@ -444,7 +444,8 @@ def compare_lien_order(exp: Mapping[str, Any], sw: Mapping[str, Any], city: str)
     no miss when listed: if it is the only difference, the order cannot be known.
 
     A lien the stack takes from a source other than the recorder is outside the recorded truth
-    and is never called a satisfied mortgage. More than one open NYC tax lien sale notice on the
+    and is never called a satisfied mortgage, nor is a recorded sold tax lien (TLS) a DTL
+    discharged. More than one open NYC tax lien sale notice on the
     lot is a miss: they are one unpaid tax, listed once per notice. Otherwise such liens leave
     the order unknown when they are the only difference."""
     if not sw.get("parcel_found"):
@@ -468,10 +469,15 @@ def compare_lien_order(exp: Mapping[str, Any], sw: Mapping[str, Any], city: str)
         and d not in outside_ids
         and any(_doc_id(e["uid"]) == d and e["doc_type"] in lien_types for e in opn)
     ]
+    # a recorded sold tax lien the truth shows discharged (a DTL on the lot) is not a mortgage
+    taxes = {_doc_id(e["uid"]) for e in opn if e["doc_type"] == "TAX_LIEN_STATE"}
+    extra_tax = [d for d in extra if d in taxes]
+    extra = [d for d in extra if d not in taxes]
     missing = [d for d in want if d not in have]
     common_w = [d for d in want if d in have]
     common_h = [d for d in have if d in want]
     checks = {"expected_open": len(want), "software_open": len(have), "extra_open": len(extra),
+              "extra_tax_liens": len(extra_tax),
               "missing": len(missing), "unsettled_listed": len(unsettled),
               "other_source_liens": len(outside), "lien_sale_notices": len(notices),
               "first_expected": want[:1], "first_software": have[:1]}  # fmt: skip
@@ -497,6 +503,9 @@ def compare_lien_order(exp: Mapping[str, Any], sw: Mapping[str, Any], city: str)
             + ("(the satisfaction names no mortgage)" if city == "PHL"
                else "(its satisfaction or consolidation is not linked)"),
         ))  # fmt: skip
+    if extra_tax:
+        misses.append(("wrong_rule", f"{city}: a sold tax lien the records show discharged on "
+                       "this lot (a DTL) is still in the stack"))  # fmt: skip
     if len(notices) > 1:
         misses.append(("wrong_rule", f"{city}: one unpaid tax is listed as an open lien once per "
                        "tax lien sale notice (90/60/30/10-day, final), and nothing closes "

@@ -583,6 +583,22 @@ def build() -> tuple[World, list[dict[str, Any]]]:
         "unverifiable",
     )
 
+    # lot 32: a sold tax lien as the ACRIS reload loads it (TLS a tax lien, DTL a partial
+    # release of its own lot), discharged by its DTL; the stack still lists it
+    w.parcel(NYC_PARCELS, nyc(32), "TESTOWNER LOT32", "36061", situs=nyc_zip)
+    w.doc(ACRIS, "3201", "MORTGAGE", "2015-01-01", [("borrower", "TESTOWNER LOT32"),
+          ("lender", "TESTBANK ONE NA")], [nyc(32)], raw="MTGE")  # fmt: skip
+    w.doc(ACRIS, "3202", "TAX_LIEN_STATE", "2018-06-01", [("other", "TESTCITY OF NEW YORK"),
+          ("lienholder", "TESTLIEN TRUST 2018")], [nyc(32)], raw="TLS")  # fmt: skip
+    w.doc(ACRIS, "3203", "PARTIAL_RELEASE", "2020-01-01", [("other", "TESTLIEN TRUST 2018")],
+          [nyc(32)], raw="DTL")  # fmt: skip
+    w.ref(ACRIS, "3203", "3202", "partial_release")
+    case("nyc-lienorder-tls-discharged", "lien_order", {"bbl": lot(32)},
+         {"order": [{"document_id": "3201", "kind": "MTGE"}]},
+         "NYC: a sold tax lien its DTL discharged on the lot, still in the stack", "miss",
+         "NYC: a sold tax lien the records show discharged on this lot (a DTL) is still in "
+         "the stack")  # fmt: skip
+
     # identity of a company: its active entity and the person named for service of process
     firm = "TESTOWNER XRAY HOLDINGS LLC"
     agent = w.party(SOS, "TESTOWNER YANKEE AGENT")
