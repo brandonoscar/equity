@@ -1,0 +1,47 @@
+source_id: nj.west_new_york.tax_sale
+state: NJ
+county_fips: "34017"   # Hudson County (Town of West New York)
+# Town of West New York Tax Collector's tax sale listing for the December 17, 2026 sale (report of
+# December 8, 2026): 362 properties, $2,848,595.26. Unpaid municipal charges are a lien on the
+# land, which the Collector sells as a tax sale certificate. The date is the report date. The file
+# sets each letter apart with no spaces between words, so the owner's name is not read: the parcel
+# layer has it. A unit listed twice (its taxes, and another account marked X) is two rows. Block,
+# lot and qualifier with the municipality code make the PAMS_PIN of nj.statewide.parcels. One list
+# per sale: a later sale's list is another file.
+api: pdf
+min_interval_s: 2.5
+url: https://www.westnewyorknj.org/wp-content/uploads/2026/12/Tax-Sale-List.pdf
+header: Block
+pdf_blocks:
+  start: '^ *[0-9]+[0-9. ]*[^a-z]*[0-9]\.[0-9]{2}'
+  drop: '^ *(?:Grand )?Totals?(?![A-Z])|^BlockLot|^TaxSale|^List|^Prop|^Water|^Sewer|^Note|^Other|^Electric|^(?:December|0[0-9]:|TaxSale|CodeS|Codes)'
+  regions: {block: [40, 80], lot: [80, 110], qual: [110, 155], owner: [155, 385], amount: [385, 437]}   # the columns' x positions
+  line_sep: " >> "
+  fields:
+    block: {region: block, pattern: '^ *([0-9]+(?:\.[0-9]+)?)\.? *(?: >> |$)'}
+    lot: {region: lot, pattern: '^ *([0-9]+(?:\.[0-9]+)?)\.? *(?:,[^>]*)?(?: >> |$)'}
+    qualifier: {region: qual, pattern: '^[ -]*([A-Z][A-Z0-9]*)[ -]*(?:X-)?(?: >> |$)'}
+    total: {region: amount, pattern: '^[ $]*([0-9][0-9,]*\.[0-9]{2})'}
+  doc_fields:
+    list_date: '^ *([A-Z][a-z]+ [0-9]{1,2}, [0-9]{4})'
+  require: [block, lot, total, list_date]
+text_dates: [list_date]
+date_field: list_date
+join_fields:
+  pin: {fields: [block, lot, qualifier], sep: _, prefix: "0912_", optional: [qualifier]}
+uid: [block, lot, qualifier, total]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Town of West New York NJ tax sale list (unpaid municipal charges)
+amount: total
+tax_sale_events:
+  - {stage: offered, date: list_date, amount: total}
+parties:
+  - {role: creditor, const: Town of West New York Tax Collector, person_names: false}
+extra_pii: []
+parcel: {kind: pin, field: pin, county_fips: "34017"}   # nj.statewide.parcels PAMS_PIN
+terms:
+  url: https://www.westnewyorknj.org/legal-advertisement/
+  summary: "Town of West New York NJ Tax Collector's advertised tax sale list (N.J.S.A. 54:5-25 notice), a free PDF on the municipality's own site, no login, CAPTCHA or fee; no license or reuse restriction stated in the file. www.westnewyorknj.org/robots.txt does not disallow the file's path."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

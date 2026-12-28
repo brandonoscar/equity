@@ -1,0 +1,88 @@
+{
+ "rows": [
+  {
+   "case_no": "TD 2024-378",
+   "listing_url": "https://holmesclerk.com/courts/foreclosures-tax-deeds/tax-deeds/",
+   "name": "TESTOWNER 3E15EF",
+   "opening_bid": "2,901.07",
+   "parcel_id": "0929.00-000-000-008.000",
+   "sale_date": "2027-01-05"
+  },
+  {
+   "case_no": "TD 2024-666",
+   "listing_url": "https://holmesclerk.com/courts/foreclosures-tax-deeds/tax-deeds/",
+   "name": "TESTOWNER 41F924",
+   "opening_bid": null,
+   "parcel_id": "1705.00-001-000-016.000",
+   "sale_date": "2027-01-12"
+  },
+  {
+   "case_no": "TD 2024-301",
+   "listing_url": "https://holmesclerk.com/courts/foreclosures-tax-deeds/tax-deeds/",
+   "name": "TESTOWNER 2816F0 LLC",
+   "opening_bid": null,
+   "parcel_id": "0829.00-000-000-001.000",
+   "sale_date": "2027-01-12"
+  },
+  {
+   "case_no": "TD 2024-595",
+   "listing_url": "https://holmesclerk.com/courts/foreclosures-tax-deeds/tax-deeds/",
+   "name": "TESTOWNER 49AA18",
+   "opening_bid": null,
+   "parcel_id": "1406.00-001-000-019.000",
+   "sale_date": null
+  },
+  {
+   "case_no": "TD 2024-350",
+   "listing_url": "https://holmesclerk.com/courts/foreclosures-tax-deeds/tax-deeds/",
+   "name": "TESTOWNER FBAE18",
+   "opening_bid": null,
+   "parcel_id": "0909.03-002-000-024.000",
+   "sale_date": "2027-01-12"
+  },
+  {
+   "case_no": "TD 2024-407",
+   "listing_url": "https://holmesclerk.com/courts/foreclosures-tax-deeds/tax-deeds/",
+   "name": "TESTOWNER ADCD78",
+   "opening_bid": null,
+   "parcel_id": "0936.04-001-00B-003.000",
+   "sale_date": "2027-01-19"
+  },
+  {
+   "case_no": "TD 2024-737",
+   "listing_url": "https://holmesclerk.com/courts/foreclosures-tax-deeds/tax-deeds/",
+   "name": "TESTOWNER 597458",
+   "opening_bid": null,
+   "parcel_id": "1817.00-000-000-013.000",
+   "sale_date": "2027-01-19"
+  },
+  {
+   "case_no": "TD 2024-783",
+   "listing_url": "https://holmesclerk.com/courts/foreclosures-tax-deeds/tax-deeds/",
+   "name": "TESTOWNER F2861E",
+   "opening_bid": null,
+   "parcel_id": "1829.00-000-000-003.800",
+   "sale_date": "2027-01-19"
+  },
+  {
+   "case_no": "TD 2024-596",
+   "listing_url": "https://holmesclerk.com/courts/foreclosures-tax-deeds/tax-deeds/",
+   "name": "TESTOWNER 49AA18",
+   "opening_bid": null,
+   "parcel_id": "1406.00-001-000-020.000",
+   "sale_date": "2027-01-19"
+  },
+  {
+   "case_no": "TD 2024-316",
+   "listing_url": "https://holmesclerk.com/courts/foreclosures-tax-deeds/tax-deeds/",
+   "name": "TESTOWNER 42FA1E",
+   "opening_bid": null,
+   "parcel_id": "0832.00-001-000-085.000",
+   "sale_date": "2027-01-19"
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://holmesclerk.com/courts/foreclosures-tax-deeds/tax-deeds/"
+ ]
+}

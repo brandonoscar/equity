@@ -1,0 +1,71 @@
+{
+ "rows": [
+  {
+   "attorney": "TESTOWNER 505222 PC",
+   "case_note": null,
+   "city": "Hallstead",
+   "defendant": "TESTOWNER 78C712",
+   "docket": null,
+   "first_listed": "2027-03-09",
+   "judgment": "$162,252.12",
+   "listing_url": "https://sheriff.susqco.com/sheriff.salelisting/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id=294&searchAllSales=false&searchText=",
+   "municipality": "Franklin Township",
+   "parcels": null,
+   "plaintiff": "TESTOWNER 802960 LLC",
+   "sale_date": "2027-03-09",
+   "sale_no": "2026-0519 CP",
+   "sold_for": null,
+   "status": "Active",
+   "status_date": null,
+   "street": "TESTOWNER 71B440",
+   "upi": "087.00-1,033.00,000",
+   "zip": "18822"
+  },
+  {
+   "attorney": "TESTOWNER 5BEE99 LLC",
+   "case_note": null,
+   "city": "Montrose",
+   "defendant": "TESTOWNER B7C648",
+   "docket": null,
+   "first_listed": "2027-02-23",
+   "judgment": "$39,476.07",
+   "listing_url": "https://sheriff.susqco.com/sheriff.salelisting/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id=290&searchAllSales=false&searchText=",
+   "municipality": "Rush Township",
+   "parcels": null,
+   "plaintiff": "TESTOWNER F6DE6C",
+   "sale_date": "2027-02-23",
+   "sale_no": "2026-0342 CP",
+   "sold_for": null,
+   "status": "Active",
+   "status_date": null,
+   "street": "TESTOWNER 299DC2",
+   "upi": "157.00-1,087.00",
+   "zip": "18801"
+  },
+  {
+   "attorney": "TESTOWNER 0BA1FA LLP",
+   "case_note": null,
+   "city": "Montrose",
+   "defendant": "TESTOWNER B6122E",
+   "docket": null,
+   "first_listed": "2027-02-23",
+   "judgment": "$33,201.80",
+   "listing_url": "https://sheriff.susqco.com/sheriff.salelisting/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id=290&searchAllSales=false&searchText=",
+   "municipality": "Bridgewater Township",
+   "parcels": null,
+   "plaintiff": "TESTOWNER 34C029",
+   "sale_date": "2027-02-23",
+   "sale_no": "2026-0650 CP",
+   "sold_for": null,
+   "status": "Active",
+   "status_date": null,
+   "street": "TESTOWNER 94E29C",
+   "upi": "126.03-1,023.00,000",
+   "zip": "18801"
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://sheriff.susqco.com/sheriff.salelisting/"
+ ]
+}

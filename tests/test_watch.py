@@ -332,7 +332,7 @@ def test_recheck_never_says_nothing_changed_when_no_source_was_read_since(
     assert lead_recheck.NOT_KNOWN in text and lead_recheck.NOTHING_NEW not in text
     assert "- zz.county.liens: not checked since 2026-10-01" in text
     assert "- zz.county.parcels: not checked since its first load" in text
-    assert "- county 99001: no recorder index here" in text
+    assert "- county 99001: no mortgage or release records held here" in text
     read = lead_recheck.recheck(
         con, "c1", derived, log, since,
         read=_read_on({liens: "2026-12-01", parcels: "2026-10-01"}))  # fmt: skip

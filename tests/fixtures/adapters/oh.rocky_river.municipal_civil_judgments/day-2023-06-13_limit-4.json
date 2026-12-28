@@ -1,0 +1,223 @@
+{
+ "cases": [
+  {
+   "amount": "$0",
+   "cause": "CONTRACT/NOTE",
+   "claimed": "$969.14",
+   "docket": [],
+   "filed": "06/13/2023",
+   "judged": "12/22/2023",
+   "number": "CVF 2301066",
+   "parties": [
+    {
+     "address": "8748 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER D116A1 INC",
+     "outcome": "",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "6148 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 0FE539",
+     "outcome": "",
+     "side": "Defendant"
+    }
+   ],
+   "rate": "",
+   "satisfied": ""
+  },
+  {
+   "amount": "$0",
+   "cause": "CONTRACT/NOTE",
+   "claimed": "$872.45",
+   "docket": [
+    {
+     "day": "08/01/2023",
+     "text": "TEST TEST TO TEST DEFAULT JUDGMENT (1TEST TEST). TEST TEST TEST TEST. (TEST) TEST FOR DEFAULT (TEST TEST) TEST ON: 08/01/2023 15:05:38.02"
+    }
+   ],
+   "filed": "06/13/2023",
+   "judged": "10/27/2023",
+   "number": "CVF 2301067",
+   "parties": [
+    {
+     "address": "8748 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER D116A1 INC",
+     "outcome": "",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "4567 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 3BBBB1",
+     "outcome": "",
+     "side": "Defendant"
+    }
+   ],
+   "rate": "",
+   "satisfied": ""
+  },
+  {
+   "amount": "$0",
+   "cause": "CONTRACT/NOTE",
+   "claimed": "$1,737.98",
+   "docket": [
+    {
+     "day": "09/09/2025",
+     "text": "TEST ENTRY (TEST TEST) (TEST SATISFACTION)"
+    },
+    {
+     "day": "09/08/2025",
+     "text": "SATISFACTION FILED TEST: 284510 TEST: 09/08/2025 TEST 121202"
+    },
+    {
+     "day": "10/18/2023",
+     "text": "TEST JUDGMENT TEST ENTRY (TEST TEST)"
+    }
+   ],
+   "filed": "06/13/2023",
+   "judged": "10/18/2023",
+   "number": "CVF 2301069",
+   "parties": [
+    {
+     "address": "3412 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER D235A3 LLC",
+     "outcome": "",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "4866 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 0657B0",
+     "outcome": "",
+     "side": "Defendant"
+    }
+   ],
+   "rate": "",
+   "satisfied": "09/08/2025"
+  },
+  {
+   "amount": "$2,544",
+   "cause": "CONTRACT/NOTE",
+   "claimed": "$2,543.95",
+   "docket": [
+    {
+     "day": "01/16/2025",
+     "text": "RELEASE OF TEST/TEST TEST TEST TO TEST TEST TEST TEST. (TEST)RELEASE OF TEST/TEST TEST (TEST) TEST ON: 01/16/2025 09:07:16.47"
+    },
+    {
+     "day": "11/19/2024",
+     "text": "SATISFACTION FILED TEST: TEST, TEST TEST (0081119) TEST TEST: 275833 TEST: 11/19/2024"
+    },
+    {
+     "day": "11/18/2024",
+     "text": "RELEASE OF TEST/TEST TEST TEST TEST: TEST, TEST TEST TEST (0081119) TEST: 275774 TEST: 11/18/2024 TEST 115858"
+    },
+    {
+     "day": "10/10/2024",
+     "text": "2% TEST FEE ON JUDGMENT TEST TEST TO TEST TEST TEST ENTRY #090043 AND TEST TEST 2303.20(TEST). TEST TEST: 274604 TEST: 10/10/2024"
+    },
+    {
+     "day": "08/13/2024",
+     "text": "2% TEST FEE ON JUDGMENT TEST TEST TO TEST TEST TEST ENTRY #090043 AND TEST TEST 2303.20(TEST). TEST TEST: 272806 TEST: 08/13/2024"
+    },
+    {
+     "day": "06/21/2024",
+     "text": "2% TEST FEE ON JUDGMENT TEST TEST TO TEST TEST TEST ENTRY #090043 AND TEST TEST 2303.20(TEST). TEST TEST: 271381 TEST: 06/21/2024"
+    },
+    {
+     "day": "06/21/2024",
+     "text": "2% TEST FEE ON JUDGMENT TEST TEST TO TEST TEST TEST ENTRY #090043 AND TEST TEST 2303.20(TEST). TEST TEST: 271383 TEST: 06/21/2024"
+    },
+    {
+     "day": "06/21/2024",
+     "text": "2% TEST FEE ON JUDGMENT TEST TEST TO TEST TEST TEST ENTRY #090043 AND TEST TEST 2303.20(TEST). TEST TEST: 271382 TEST: 06/21/2024"
+    },
+    {
+     "day": "06/21/2024",
+     "text": "2% TEST FEE ON JUDGMENT TEST TEST TO TEST TEST TEST ENTRY #090043 AND TEST TEST 2303.20(TEST). TEST TEST: 271380 TEST: 06/21/2024"
+    },
+    {
+     "day": "06/21/2024",
+     "text": "2% TEST FEE ON JUDGMENT TEST TEST TO TEST TEST TEST ENTRY #090043 AND TEST TEST 2303.20(TEST). TEST TEST: 271384 TEST: 06/21/2024"
+    },
+    {
+     "day": "05/30/2024",
+     "text": "2% TEST FEE ON JUDGMENT TEST TEST TO TEST TEST TEST ENTRY #090043 AND TEST TEST 2303.20(TEST). TEST TEST: 270708 TEST: 05/30/2024"
+    },
+    {
+     "day": "05/30/2024",
+     "text": "2% TEST FEE ON JUDGMENT TEST TEST TO TEST TEST TEST ENTRY #090043 AND TEST TEST 2303.20(TEST). TEST TEST: 270707 TEST: 05/30/2024"
+    },
+    {
+     "day": "05/29/2024",
+     "text": "2% TEST FEE ON JUDGMENT TEST TEST TO TEST TEST TEST ENTRY #090043 AND TEST TEST 2303.20(TEST). TEST TEST: 270684 TEST: 05/29/2024"
+    },
+    {
+     "day": "05/29/2024",
+     "text": "2% TEST FEE ON JUDGMENT TEST TEST TO TEST TEST TEST ENTRY #090043 AND TEST TEST 2303.20(TEST). TEST TEST: 270690 TEST: 05/29/2024"
+    },
+    {
+     "day": "05/29/2024",
+     "text": "2% TEST FEE ON JUDGMENT TEST TEST TO TEST TEST TEST ENTRY #090043 AND TEST TEST 2303.20(TEST). TEST TEST: 270691 TEST: 05/29/2024"
+    },
+    {
+     "day": "03/21/2024",
+     "text": "CERTIFICATE OF JUDGMENT LIEN TEST TEST TEST TEST BY THE COURT OF COMMON PLEAS."
+    },
+    {
+     "day": "10/16/2023",
+     "text": "CERTIFICATE OF JUDGMENT FOR LIEN TEST TEST TO: TEST, TEST TEST JUDGMENT LIEN (TEST) TEST ON: 10/16/2023 14:23:20.06"
+    },
+    {
+     "day": "10/11/2023",
+     "text": "CERTIFICATE OF JUDGMENT FOR LIEN FILED TEST: 264386 TEST TEST: 10/11/2023"
+    },
+    {
+     "day": "09/22/2023",
+     "text": "DEFAULT JUDGMENT TEST ENTRY (TEST TEST)"
+    },
+    {
+     "day": "09/12/2023",
+     "text": "MOTION FOR DEFAULT JUDGMENT TEST/TEST FILED TEST: 263635 TEST: 09/12/2023"
+    },
+    {
+     "day": "08/01/2023",
+     "text": "TEST TEST TO TEST DEFAULT JUDGMENT (1TEST TEST). TEST TEST TEST TEST. (TEST) TEST FOR DEFAULT (TEST TEST) TEST ON: 08/01/2023 15:05:38.37"
+    }
+   ],
+   "filed": "06/13/2023",
+   "judged": "09/22/2023",
+   "number": "CVF 2301070",
+   "parties": [
+    {
+     "address": "7240 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER F04EB4 NA",
+     "outcome": "",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "474 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER B0D91D",
+     "outcome": "",
+     "side": "Defendant"
+    }
+   ],
+   "rate": "",
+   "satisfied": "11/20/2024"
+  }
+ ],
+ "cases_opened": 11,
+ "day": "2023-06-13",
+ "left_out": {
+  "creditor": 0,
+  "no_judgment": 0
+ },
+ "listed": 23,
+ "total": 23
+}

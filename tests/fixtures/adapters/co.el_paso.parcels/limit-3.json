@@ -1,0 +1,70 @@
+{
+ "attributes": [
+  {
+   "ASSESSEDVALUE_NONSCHOOL": "5650",
+   "IMPCOUNT": " ",
+   "LANDCODE": "4143",
+   "LANDCODEDESCR": "GRAZING - 35 ACRES PER ANIMAL UNIT",
+   "LOCATION": "TESTOWNER E45419",
+   "LOCATIONZIP": "80835",
+   "MAILADR": "TESTOWNER 69626B",
+   "MAILCITY": "SIMLA",
+   "MAILSTATE": "CO",
+   "MAILZIPCODE": "80835-9500",
+   "MARKETVALUE": "22592",
+   "OWNER1": "TESTOWNER FC1040",
+   "OWNER2": " ",
+   "PARCEL": " 100000001",
+   "TotalFinishedArea": " ",
+   "YearBlt": " ",
+   "ZONING": "A-35",
+   "_row": "0"
+  },
+  {
+   "ASSESSEDVALUE_NONSCHOOL": "20920",
+   "IMPCOUNT": "2",
+   "LANDCODE": "1112",
+   "LANDCODEDESCR": "SINGLE FAMILY RESIDENTIAL",
+   "LOCATION": "TESTOWNER CA30E8",
+   "LOCATIONZIP": "80835",
+   "MAILADR": "TESTOWNER D9E1D5",
+   "MAILCITY": "SIMLA",
+   "MAILSTATE": "CO",
+   "MAILZIPCODE": "80835-9522",
+   "MARKETVALUE": "341936",
+   "OWNER1": "TESTOWNER 6B8890",
+   "OWNER2": " ",
+   "PARCEL": " 100000002",
+   "TotalFinishedArea": "1314",
+   "YearBlt": "1909",
+   "ZONING": "A-35",
+   "_row": "1"
+  },
+  {
+   "ASSESSEDVALUE_NONSCHOOL": "0",
+   "IMPCOUNT": " ",
+   "LANDCODE": "9199",
+   "LANDCODEDESCR": "EXEMPT NONRESIDENTIAL LAND - ALL OTHER",
+   "LOCATION": "TESTOWNER 859236 CO",
+   "LOCATIONZIP": "80835",
+   "MAILADR": "TESTOWNER EBC267",
+   "MAILCITY": "SIMLA",
+   "MAILSTATE": "CO",
+   "MAILZIPCODE": "80835-9500",
+   "MARKETVALUE": "20473",
+   "OWNER1": "TESTOWNER F52426",
+   "OWNER2": "TESTOWNER 2B6AAE",
+   "PARCEL": " 100000005",
+   "TotalFinishedArea": " ",
+   "YearBlt": " ",
+   "ZONING": "A-35",
+   "_row": "2"
+  }
+ ],
+ "layer": "https://epc-assets.elpasoco.com/wp-content/uploads/sites/4/Data/EPC-Parcel-Data-20261222.zip",
+ "member": "EPC Parcel Data.txt",
+ "rows": [
+  0,
+  3
+ ]
+}

@@ -1,0 +1,177 @@
+{
+ "cap": null,
+ "day": "2025-03-04",
+ "docs": [
+  {
+   "book": null,
+   "code": "OATH",
+   "filed": "03/04/2025",
+   "grantees": [
+    "TESTOWNER 972025",
+    "TESTOWNER 14A96A",
+    "TESTOWNER 98B3D8"
+   ],
+   "grantors": [
+    "TESTOWNER 972025",
+    "TESTOWNER 14A96A",
+    "TESTOWNER 98B3D8"
+   ],
+   "legal": [],
+   "number": "2025-000667",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DEED",
+   "filed": "03/04/2025",
+   "grantees": [
+    "TESTOWNER 1D0BC2",
+    "TESTOWNER F2CA30",
+    "TESTOWNER B4127F",
+    "TESTOWNER 52C52D"
+   ],
+   "grantors": [
+    "TESTOWNER D0CF13",
+    "TESTOWNER 7D478D"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-000666",
+   "page": null,
+   "refs": [
+    "1990-317375"
+   ]
+  },
+  {
+   "book": null,
+   "code": "DEED",
+   "filed": "03/04/2025",
+   "grantees": [
+    "TESTOWNER DA0A59",
+    "TESTOWNER 0C0974"
+   ],
+   "grantors": [
+    "TESTOWNER DA0A59"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-000665",
+   "page": null,
+   "refs": [
+    "1975-170723",
+    "1981-214304"
+   ]
+  },
+  {
+   "book": null,
+   "code": "MISCELLANEOUS",
+   "filed": "03/04/2025",
+   "grantees": [
+    "TESTOWNER 4DC4B8",
+    "TESTOWNER BF9B9C"
+   ],
+   "grantors": [
+    "TESTOWNER BF9B9C",
+    "TESTOWNER 4DC4B8"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-000664",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DEED OF TRUST",
+   "filed": "03/04/2025",
+   "grantees": [
+    "TESTOWNER 90BC1D CO",
+    "TESTOWNER 836379",
+    "TESTOWNER 755CDD",
+    "TESTOWNER 794F87 INC",
+    "TESTOWNER 15BEEA INC",
+    "TESTOWNER C92414"
+   ],
+   "grantors": [
+    "TESTOWNER 413E3F"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-000662",
+   "page": null,
+   "refs": [
+    "1996-005527",
+    "2021-009910"
+   ]
+  },
+  {
+   "book": null,
+   "code": "ORDINANCE",
+   "filed": "03/04/2025",
+   "grantees": [
+    "TESTOWNER 53A825",
+    "TESTOWNER 64BFA1",
+    "TESTOWNER 66F10D"
+   ],
+   "grantors": [
+    "TESTOWNER 64BFA1",
+    "TESTOWNER 53A825",
+    "TESTOWNER 66F10D"
+   ],
+   "legal": [],
+   "number": "2025-000661",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "RECORD SURVEY",
+   "filed": "03/04/2025",
+   "grantees": [
+    "TESTOWNER 7B48CA"
+   ],
+   "grantors": [
+    "TESTOWNER 7B48CA"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-000660",
+   "page": null,
+   "refs": [
+    "1958-105273",
+    "1995-360734",
+    "2019-006206"
+   ]
+  },
+  {
+   "book": null,
+   "code": "ASSIGNMENT",
+   "filed": "03/04/2025",
+   "grantees": [
+    "TESTOWNER F1803A LLC",
+    "TESTOWNER 7C9260 INC"
+   ],
+   "grantors": [
+    "TESTOWNER 7C9260 INC",
+    "TESTOWNER F1803A LLC"
+   ],
+   "legal": [],
+   "number": "2025-000659",
+   "page": null,
+   "refs": [
+    "1992-336712"
+   ]
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 11,
+ "total": 11,
+ "unit": "documents"
+}

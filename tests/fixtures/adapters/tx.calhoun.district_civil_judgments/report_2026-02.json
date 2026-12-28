@@ -1,0 +1,88 @@
+{
+ "reports": [
+  {
+   "judgments": [
+    {
+     "date": "02/20/2026",
+     "kind": "Injury or Damage: Other Injury or Damage",
+     "number": "TEST-0001-DC",
+     "section": "DEFAULT JUDGMENTS",
+     "style": [
+      "TESTOWNER 8669BE",
+      "vs.",
+      "TESTOWNER A95AF8; TESTOWNER 15B880 LLC"
+     ]
+    },
+    {
+     "date": "02/09/2026",
+     "kind": "Civil Cases Relating to Criminal Matters",
+     "number": "TEST-0002-DC",
+     "section": "DEFAULT JUDGMENTS",
+     "style": [
+      "TESTOWNER A2EBA6",
+      "vs.",
+      "TESTOWNER 7004F6; TESTOWNER CCFABF; TESTOWNER 025859"
+     ]
+    },
+    {
+     "date": "02/11/2026",
+     "kind": "Civil Cases Relating to Criminal Matters",
+     "number": "TEST-0003-DC",
+     "section": "DEFAULT JUDGMENTS",
+     "style": [
+      "TESTOWNER 3E85F6",
+      "vs.",
+      "TESTOWNER D9A6FF; TESTOWNER 042983"
+     ]
+    },
+    {
+     "date": "02/04/2026",
+     "kind": "Tax Cases",
+     "number": "TEST-0004-99",
+     "section": "DEFAULT JUDGMENTS",
+     "style": [
+      "TESTOWNER DC5E46",
+      "vs.",
+      "TESTOWNER 00B64C"
+     ]
+    },
+    {
+     "date": "02/04/2026",
+     "kind": "Tax Cases",
+     "number": "TEST-0005-64",
+     "section": "DEFAULT JUDGMENTS",
+     "style": [
+      "TESTOWNER DC5E46",
+      "vs.",
+      "TESTOWNER 1C909F INC"
+     ]
+    },
+    {
+     "date": "02/11/2026",
+     "kind": "All Other Civil Cases",
+     "number": "TEST-0006-DC",
+     "section": "AGREED JUDGMENTS",
+     "style": [
+      "TESTOWNER FC3CEE",
+      "vs.",
+      "TESTOWNER 39CF74 LLC"
+     ]
+    },
+    {
+     "date": "02/20/2026",
+     "kind": "Contract: Consumer/Commercial/Debt",
+     "number": "TEST-0007-",
+     "section": "FINAL JUDGMENTS AFTER NON-JURY TRIAL",
+     "style": [
+      "TESTOWNER 309B61 LLC",
+      "vs.",
+      "TESTOWNER 1C63AF LLC"
+     ]
+    }
+   ],
+   "period": "February 2026",
+   "url": "https://www.calhouncotx.org/dc/February%202026%20Civil%20OCA%20Report.pdf",
+   "without_sides": 0
+  }
+ ]
+}

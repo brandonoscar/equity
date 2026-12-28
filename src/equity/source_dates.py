@@ -11,7 +11,7 @@ county and a county nobody read look the same there):
   a source read day by day (each part names its day): the day before the first day still unread,
       or the last day of its plan
   a source rebuilt or polled on a schedule: its last accepted refresh, or its newest poll
-  anything else was loaded once and carries no read date: "no read date on record"
+  anything else was loaded once: the day its first or last part was fetched, the earlier one
 
 State is read from data/lake/<source_id>/ when it is there, else from object storage.
 """
@@ -24,16 +24,54 @@ from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from functools import cache
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import duckdb
 
 from equity.lake_sync import BUNDLE, Store
 
 LAKE = Path("data") / "lake"
+RECORDERS = (".recorder_index", ".archive_land_records")  # a county's recorded documents
 STATE_FILES = ("_plan.json", "_refreshed.json", "_counts.json")
 
+FETCHED = "_fetched"  # added by reader(): the day a source loaded once was fetched
+NO_RECORDS = "no mortgage or release records held here, so a new one would not be seen"
+NO_DATE = "mortgage and release records are held, but how far they were read is not known"
 # source id -> its state files by relative path (as in _state.json), {} when there is none
 StateReader = Callable[[str], Mapping[str, str]]
+
+
+def _fetched(
+    source_id: str, state: Mapping[str, str], lake: Path, store: Store | None
+) -> str | None:
+    """When a source loaded once was fetched: the earlier of its first and last finished part,
+    from their fetch logs (a few KB each)."""
+    parts = sorted(k.removeprefix("_parts/").removesuffix(".json") for k in state
+                   if k.startswith("_parts/"))  # fmt: skip
+    seen = []
+    for part in dict.fromkeys(parts[:1] + parts[-1:]):
+        rel = f"{source_id}/fetch_log/{part}.parquet"
+        try:
+            path = lake / rel
+            if not path.exists():
+                if store is None:
+                    continue
+                with TemporaryDirectory() as tmp:
+                    path = Path(tmp) / "f.parquet"
+                    path.write_bytes(store.download(rel))
+                    seen.append(_first_fetch(path))
+            else:
+                seen.append(_first_fetch(path))
+        except (OSError, duckdb.Error):
+            continue
+    return min((s for s in seen if s), default=None)
+
+
+def _first_fetch(path: Path) -> str | None:
+    row = duckdb.connect().execute(
+        "SELECT strftime(min(retrieved_at)::TIMESTAMP, '%Y-%m-%d') FROM read_parquet(?)",
+        [path.as_posix()]).fetchone()  # fmt: skip
+    return str(row[0]) if row and row[0] else None
 
 
 def reader(lake: Path = LAKE, store: Store | None = None) -> StateReader:
@@ -44,15 +82,20 @@ def reader(lake: Path = LAKE, store: Store | None = None) -> StateReader:
     def read(source_id: str) -> Mapping[str, str]:
         src = lake / source_id
         if (src / "_plan.json").exists():
-            files = {n: (src / n).read_text() for n in STATE_FILES if (src / n).exists()}
-            return files | {f"_parts/{m.name}": "" for m in (src / "_parts").glob("*.json")}
-        if store is None:
+            state = {n: (src / n).read_text() for n in STATE_FILES if (src / n).exists()}
+            state |= {f"_parts/{m.name}": "" for m in (src / "_parts").glob("*.json")}
+        elif store is None:
             return {}
-        try:
-            found: dict[str, str] = json.loads(store.download(f"{source_id}/{BUNDLE}"))
-        except (OSError, ValueError):
-            return {}
-        return found
+        else:
+            try:
+                state = json.loads(store.download(f"{source_id}/{BUNDLE}"))
+            except (OSError, ValueError):
+                return {}
+        if read_through(state, date.min) is None:
+            fetched = _fetched(source_id, state, lake, store)
+            if fetched:
+                state[FETCHED] = fetched
+        return state
 
     return read
 
@@ -78,6 +121,8 @@ def read_through(state: Mapping[str, str], since: date) -> date | None:
             if "poll" in p and f"{i:05d}" in done]  # fmt: skip
     if refreshed := state.get("_refreshed.json"):
         seen.append(datetime.fromisoformat(json.loads(refreshed)["at"]).date())
+    if not seen and (fetched := state.get(FETCHED)):
+        seen.append(date.fromisoformat(fetched))
     return max(seen) if seen else None
 
 
@@ -118,7 +163,7 @@ def county_records() -> Mapping[str, tuple[str, ...]]:
 
     found: dict[str, list[str]] = {}
     for cls in REGISTRY:
-        if cls.source_id.endswith(".recorder_index"):
+        if cls.source_id.endswith(RECORDERS):
             fips = str(cls().source_row().get("jurisdiction") or "")
             found.setdefault(fips, []).append(cls.source_id)
     return {k: tuple(sorted(v)) for k, v in found.items()}
@@ -130,8 +175,9 @@ def behind(
 ) -> tuple[list[str], list[str]]:  # fmt: skip
     """The sources an answer about these records and parcels rests on: the records' own, those
     with an owner or a document on a parcel, and the recorder index of each parcel's county.
-    Also the counties (FIPS) whose recorder is not in the index: nothing recorded there would
-    be seen."""
+    Also one line per county whose recorded documents have no source here to date: the index
+    holds none of its mortgages or releases (recorder_counties), or holds some that no source
+    of its own explains."""
     uids = sorted({str(p) for p in parcels})
     found = {r.partition(":")[0] for r in refs}
     if uids:
@@ -141,20 +187,21 @@ def behind(
                                f"WHERE parcel_uid IN ({marks})", uids).fetchall()  # fmt: skip
             found |= {str(r[0]) for r in rows}
     held = {str(r[0]) for r in con.execute("SELECT source_id FROM sources").fetchall()}
-    missing = []
+    tables = {str(r[0]) for r in con.execute("SELECT table_name FROM duckdb_tables()").fetchall()}
+    covered = ({str(r[0]) for r in con.execute("SELECT fips FROM recorder_counties").fetchall()}
+               if "recorder_counties" in tables else set())  # fmt: skip
+    notes = []
     for fips in sorted({p[:5] for p in uids}):
         recorders = [s for s in counties().get(fips, ()) if s in held]
         found |= set(recorders)
         if not recorders:
-            missing.append(fips)
-    return sorted(found), missing
+            notes.append(f"county {fips}: " + (NO_DATE if fips in covered else NO_RECORDS))
+    return sorted(found), notes
 
 
-def summary(rows: list[Checked], missing: list[str], since: date) -> list[str]:
+def summary(rows: list[Checked], notes: list[str], since: date) -> list[str]:
     """The lines printed under an answer."""
-    lines = [c.line for c in rows]
-    lines += [f"county {fips}: no recorder index here, so a deed, mortgage or release recorded "
-              "there would not be seen" for fips in missing]  # fmt: skip
+    lines = [*(c.line for c in rows), *notes]
     if not any(c.covers for c in rows):
         lines.append(f"no source behind this answer has been read since {since}: it cannot say "
                      "that nothing changed")  # fmt: skip

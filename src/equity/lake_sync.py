@@ -10,6 +10,9 @@ machine and continue on another.
 `pull-state` is all a fresh machine needs to resume: a source's plan and its finished-part
 markers say what is left to build. Parquet parts stay in storage until something reads them.
 
+With LAKE_LOCKS=1, push takes a source's lock (equity.source_lock) before it changes anything
+stored of it, so of two loaders of one source the second is refused and told who holds it.
+
 Credentials: the bucket's secret key comes from SUPABASE_SECRET_KEY. When it is unset, requests
 go out without one (a proxy that injects the key, as in the cloud session, still works).
 """
@@ -18,9 +21,11 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import http.client
 import json
 import os
 import re
+import socket
 import ssl
 import sys
 import time
@@ -63,9 +68,15 @@ START_FAILED = "_start_failed"
 UNACCEPTED = "_unaccepted"
 ADDS = "poll"
 FAILED = "_refresh_failed.json"
-LOCAL_ONLY = (PULLED, START_FAILED, UNACCEPTED)
+# The lock this folder's loader holds on its source (equity.source_lock), so each push of a
+# --watch, and the last push after it, is known to be the same loader's.
+LOCK = "_lock.json"
+LOCAL_ONLY = (PULLED, START_FAILED, UNACCEPTED, LOCK)
 # Requests in flight at once. Storage answers 429 now and then; each call retries with backoff.
 WORKERS = 12
+# A match run's thousands of small parts: GitHub's runners took about 10 seconds a file, so New
+# York's 14,264 files took 3.5 hours at 12 at a time. Files are up to 34 MB, held in memory.
+PULL_WORKERS = 48
 OFFLOADED_NOTE = "parquet parts are in object storage under this source id\n"
 
 # A request body is bytes, or a Path whose file is streamed from disk (opened afresh on each
@@ -117,7 +128,9 @@ class Store:
         for attempt in range(self.retries + 1):
             try:
                 return self.transport(method, url, data, self._headers(headers))
-            except (OSError, urllib.error.HTTPError) as exc:
+            # HTTPException: a connection cut off partway through a file (IncompleteRead) is
+            # not an OSError.
+            except (OSError, http.client.HTTPException) as exc:
                 if attempt == self.retries:
                     raise
                 self.log(f"retry {method} {url}: {exc}")
@@ -132,7 +145,14 @@ class Store:
     def list_files(self, prefix: str) -> tuple[dict[str, tuple[int, str | None]], list[str]]:
         """list_dir with each file's MD5 beside its size (None when storage gives none: the
         eTag of a file sent in several pieces is not an MD5)."""
-        files: dict[str, tuple[int, str | None]] = {}
+        files, dirs = self.list_tags(prefix)
+        return {n: (size, tag if re.fullmatch(r"[0-9a-f]{32}", tag) else None)
+                for n, (size, tag) in files.items()}, dirs  # fmt: skip
+
+    def list_tags(self, prefix: str) -> tuple[dict[str, tuple[int, str]], list[str]]:
+        """list_dir with each file's eTag beside its size ('' when storage gives none): it
+        changes whenever the file's content does."""
+        files: dict[str, tuple[int, str]] = {}
         dirs: list[str] = []
         offset = 0
         while True:
@@ -143,8 +163,7 @@ class Store:
                 meta = r.get("metadata")
                 if meta:
                     etag = str(meta.get("eTag") or "").strip('"')
-                    md5 = etag if re.fullmatch(r"[0-9a-f]{32}", etag) else None
-                    files[r["name"]] = (int(meta.get("size") or 0), md5)
+                    files[r["name"]] = (int(meta.get("size") or 0), etag)
                 else:
                     dirs.append(r["name"])
             if len(rows) < 1000:
@@ -166,6 +185,41 @@ class Store:
                        {"Content-Type": "application/json"})  # fmt: skip
 
 
+class LockedError(RuntimeError):
+    """Another loader holds the source."""
+
+
+@dataclass
+class Guard:
+    """This loader's lock on one source: taken at its first change, checked and pushed forward
+    as the push goes on, and remembered in the source's folder between pushes."""
+
+    store: Store
+    src: Path
+    holder: str
+    checked: float = float("-inf")
+    clock: Callable[[], float] = time.monotonic
+
+    def hold(self) -> None:
+        from equity import source_lock
+
+        if self.clock() - self.checked < source_lock.RECHECK:
+            return
+        note = self.src / LOCK
+        mine = source_lock.Lock(**json.loads(note.read_text())) if note.exists() else None
+        lock = source_lock.keep(self.store, self.src.name, self.holder, mine)
+        write_whole(note, lock.dump().decode())
+        self.checked = self.clock()
+
+    def release(self) -> None:
+        from equity import source_lock
+
+        note = self.src / LOCK
+        if note.exists():
+            source_lock.release(self.store, source_lock.Lock(**json.loads(note.read_text())))
+            note.unlink()
+
+
 @dataclass
 class PushReport:
     uploaded: int = 0
@@ -174,6 +228,7 @@ class PushReport:
     held: list[str] = field(default_factory=list)  # refresh not accepted: stored build kept
     too_big: list[str] = field(default_factory=list)
     pruned: list[str] = field(default_factory=list)
+    locked: list[str] = field(default_factory=list)  # another loader holds these: not stored
 
 
 def _same(path: Path, size: int, stored: tuple[int, str | None] | None) -> bool:
@@ -207,7 +262,7 @@ def _upload_order(src: Path) -> Iterator[tuple[Path, list[Path]]]:
                              key=lambda p: (last.get(p.name, 0), p.name))  # fmt: skip
 
 
-def download_all(store: Store, jobs: Iterable[tuple[str, Path]]) -> int:
+def download_all(store: Store, jobs: Iterable[tuple[str, Path]], workers: int | None = None) -> int:
     """Download (key, destination) pairs, several at a time. Each file appears under its name
     only when complete. Returns files written; the first failure is raised."""
 
@@ -218,7 +273,7 @@ def download_all(store: Store, jobs: Iterable[tuple[str, Path]]) -> int:
         tmp.write_bytes(store.download(key))
         tmp.replace(dest)
 
-    with ThreadPoolExecutor(WORKERS) as pool:
+    with ThreadPoolExecutor(workers or WORKERS) as pool:
         return sum(1 for _ in pool.map(one, list(jobs)))
 
 
@@ -282,6 +337,8 @@ def push(
     prune_finished: bool = False,
     only: frozenset[str] | None = None,
     mirror: bool = False,
+    holder: str | None = None,
+    keep_locks: bool = False,
 ) -> PushReport:
     """Upload every lake file that storage lacks or holds with other content. With
     prune_finished, a finished source (has _counts.json) whose Parquet parts are all stored
@@ -292,7 +349,10 @@ def push(
     (equity.refresh), so storage holds no part the new build did not make. A source whose
     Parquet was pulled (PULLED) is never mirrored: a file missing locally may only not have been
     downloaded. A source whose refresh has not been accepted (is_held) keeps its stored build:
-    only the record of the failed try is stored."""
+    only the record of the failed try is stored. With holder (who is loading, for others to read),
+    each source is changed only under its lock: one that another loader holds is left as it is and
+    reported. keep_locks holds the locks after an unfinished source's push, for a loader that will
+    push it again (--watch)."""
     if mirror and only is None:
         raise ValueError("mirror needs `only`: it deletes stored parts missing locally")
     report = PushReport()
@@ -306,11 +366,24 @@ def push(
 
     def push_source(src: Path) -> PushReport:
         done = PushReport()
+        guard = Guard(store, src, holder) if holder else None
+        try:
+            _push_source(src, done, guard)
+        except LockedError as exc:
+            done.locked.append(str(exc))
+        else:
+            if guard and not (keep_locks and not (src / "_counts.json").exists()):
+                guard.release()
+        return done
+
+    def _push_source(src: Path, done: PushReport, guard: Guard | None) -> None:
         # Offloaded or Parquet-less local copies are not a full build: never mirror those.
         whole = (mirror and (src / "_counts.json").exists() and any(src.glob("*/*.parquet"))
                  and not (src / "_offloaded").exists() and not (src / PULLED).exists())  # fmt: skip
         for folder, files in _upload_order(src):
             if whole and folder == src:  # the data is stored, the state that names it is not yet
+                if guard:
+                    guard.hold()
                 done.deleted = _delete_stale(store, src)
             rel = folder.relative_to(lake).as_posix()
             stored, _ = store.list_files(rel + "/")
@@ -325,24 +398,28 @@ def push(
                 if size > MAX_BYTES:
                     done.too_big.append(f"{rel}/{p.name}")
                     continue
+                if guard:
+                    guard.hold()
                 store.upload(f"{rel}/{p.name}", p)
                 have[p.name] = size
                 done.uploaded += 1
-        return done
 
     with ThreadPoolExecutor(WORKERS) as pool:
         # Not pool.map: when one source fails it cancels the sources not yet started.
         pushes = [pool.submit(push_source, src) for src in sources]
         wait(pushes)
-        for done in (p.result() for p in pushes):
+        done_of = {src: p.result() for src, p in zip(sources, pushes, strict=True)}
+        for done in done_of.values():
             report.uploaded += done.uploaded
             report.unchanged += done.unchanged
             report.too_big.extend(done.too_big)
             report.deleted.extend(done.deleted)
+            report.locked.extend(done.locked)
     for src in held:
         _store_failure(store, src)
     if prune_finished:
-        for src in (d for d in sources if (d / "_counts.json").exists()):
+        for src in (d for d in sources if (d / "_counts.json").exists()
+                    and not done_of[d].locked):  # fmt: skip
             parts = list(src.glob("*/*.parquet"))
             if parts and all(remote.get(p.parent, {}).get(p.name) == p.stat().st_size
                              for p in parts):  # fmt: skip
@@ -411,7 +488,7 @@ def pull_parts(
                 if not name.endswith(".parquet") or (dest.exists() and dest.stat().st_size == size):
                     continue
                 jobs.append((f"{src}/{table}/{name}", dest))
-    return download_all(store, jobs)
+    return download_all(store, jobs, PULL_WORKERS)
 
 
 def pull_dir(store: Store, prefix: str, local: Path) -> int:
@@ -487,6 +564,10 @@ def main(argv: list[str]) -> int:
     store = Store(base_url=os.environ.get("SUPABASE_STORAGE_URL", DEFAULT_URL),
                   key=os.environ.get("SUPABASE_SECRET_KEY") or None)  # fmt: skip
     lake = Path(args.lake)
+    holder = None
+    if os.environ.get("LAKE_LOCKS") == "1":
+        run = os.environ.get("GITHUB_RUN_ID")
+        holder = f"GitHub run {run}" if run else f"a load on {socket.gethostname()}"
     if args.cmd == "pull-parts":
         print(f"pulled {pull_parts(store, lake, args.sources, args.tables)} parquet files")
         return 0
@@ -507,15 +588,17 @@ def main(argv: list[str]) -> int:
         print(f"pulled {pull_state(store, lake, only)} state files")
         return 0
     while True:
-        r = push(store, lake, args.prune_finished, only, args.mirror)
+        r = push(store, lake, args.prune_finished, only, args.mirror, holder, bool(args.watch))
         print(f"uploaded {r.uploaded}, unchanged {r.unchanged}, too big {len(r.too_big)}, "
               f"pruned {r.pruned}, deleted {len(r.deleted)}", flush=True)  # fmt: skip
         for name in r.too_big:
             print(f"too big for storage: {name}", flush=True)
         if r.held:
             print(f"refresh not accepted, stored build kept: {' '.join(r.held)}", flush=True)
+        for why in r.locked:
+            print(f"not stored: {why}", flush=True)
         if not args.watch:
-            return 0
+            return 1 if r.locked else 0
         time.sleep(args.watch)
 
 

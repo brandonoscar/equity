@@ -1,0 +1,32 @@
+{
+ "rows": [
+  {
+   "address": "1025 TEST ST",
+   "buyer": "",
+   "case_number": "23IR0073",
+   "outcome": "CANCELLED",
+   "parcel": "3400700034203011",
+   "price": "",
+   "sale_date": "2026-12-04"
+  },
+  {
+   "address": "8113 TEST ST",
+   "buyer": "",
+   "case_number": "23IR0073",
+   "outcome": "",
+   "parcel": "3400700034203013",
+   "price": "",
+   "sale_date": "2026-12-04"
+  },
+  {
+   "address": "2398 TEST ST",
+   "buyer": "",
+   "case_number": "23IR0073",
+   "outcome": "",
+   "parcel": "3400700034203014",
+   "price": "",
+   "sale_date": "2026-12-04"
+  }
+ ],
+ "url": "https://www.clarkcountyohio.gov/DocumentCenter/View/9615"
+}

@@ -1,0 +1,137 @@
+{
+ "rows": [
+  {
+   "approx_price": "1,072.46",
+   "buyer": "",
+   "map_number": "563-4-46-0000",
+   "note": "",
+   "owner": "TESTOWNER FD3641",
+   "property_desc": "TESTOWNER 400B82",
+   "result": "Butler County judicial tax sale, not sold",
+   "sale_date": "2020-06-29",
+   "sale_number": "2019-40378",
+   "sold_price": ""
+  },
+  {
+   "approx_price": "1,652.10",
+   "buyer": "",
+   "map_number": "563-26-19-0000",
+   "note": "",
+   "owner": "TESTOWNER FCA2E9 LLC",
+   "property_desc": "TESTOWNER 7B4BBC",
+   "result": "Butler County judicial tax sale, not sold",
+   "sale_date": "2020-06-29",
+   "sale_number": "2019-40379",
+   "sold_price": ""
+  },
+  {
+   "approx_price": "1,303.86",
+   "buyer": "",
+   "map_number": "563-8-168-0000",
+   "note": "",
+   "owner": "TESTOWNER FEE4CE",
+   "property_desc": "TESTOWNER 5F5549",
+   "result": "Butler County judicial tax sale, not sold",
+   "sale_date": "2020-06-29",
+   "sale_number": "2019-40380",
+   "sold_price": ""
+  },
+  {
+   "approx_price": "2,469.20",
+   "buyer": "",
+   "map_number": "565-10-33-0000",
+   "note": "",
+   "owner": "TESTOWNER A4F58F LLC",
+   "property_desc": "TESTOWNER D197AB",
+   "result": "Butler County judicial tax sale, not sold",
+   "sale_date": "2020-06-29",
+   "sale_number": "2019-40381",
+   "sold_price": ""
+  },
+  {
+   "approx_price": "1,307.96",
+   "buyer": "",
+   "map_number": "565-10-213-0000",
+   "note": "",
+   "owner": "TESTOWNER DD3242",
+   "property_desc": "TESTOWNER 53D6A7",
+   "result": "Butler County judicial tax sale, not sold",
+   "sale_date": "2020-06-29",
+   "sale_number": "2019-40382",
+   "sold_price": ""
+  },
+  {
+   "approx_price": "2,061.12",
+   "buyer": "TESTOWNER FC6B85",
+   "map_number": "562-23-220A-0000",
+   "note": "",
+   "owner": "TESTOWNER 909F0A",
+   "property_desc": "TESTOWNER EF467A",
+   "result": "Butler County judicial tax sale, sold",
+   "sale_date": "2020-06-29",
+   "sale_number": "2019-40383",
+   "sold_price": "8500.00"
+  },
+  {
+   "approx_price": "3,086.86",
+   "buyer": "",
+   "map_number": "563-24-245-0000",
+   "note": "",
+   "owner": "TESTOWNER B63E6C",
+   "property_desc": "TESTOWNER 568DE0",
+   "result": "Butler County judicial tax sale, not sold",
+   "sale_date": "2020-06-29",
+   "sale_number": "2019-40384",
+   "sold_price": ""
+  },
+  {
+   "approx_price": "1,305.82",
+   "buyer": "",
+   "map_number": "563-24-246B-0000",
+   "note": "",
+   "owner": "TESTOWNER B63E6C",
+   "property_desc": "TESTOWNER 9D00DD",
+   "result": "Butler County judicial tax sale, not sold",
+   "sale_date": "2020-06-29",
+   "sale_number": "2019-40385",
+   "sold_price": ""
+  },
+  {
+   "approx_price": "1,276.36",
+   "buyer": "",
+   "map_number": "561-37-132-0000",
+   "note": "",
+   "owner": "TESTOWNER EDC8AB LLC",
+   "property_desc": "TESTOWNER 3B137C",
+   "result": "Butler County judicial tax sale, not sold",
+   "sale_date": "2020-06-29",
+   "sale_number": "2019-40389",
+   "sold_price": ""
+  },
+  {
+   "approx_price": "1,195.00",
+   "buyer": "",
+   "map_number": "563-4-8-0000",
+   "note": "",
+   "owner": "TESTOWNER 766C67",
+   "property_desc": "TESTOWNER 31362A",
+   "result": "Butler County judicial tax sale, not sold",
+   "sale_date": "2020-06-29",
+   "sale_number": "2019-40390",
+   "sold_price": ""
+  },
+  {
+   "approx_price": "2,774.75",
+   "buyer": "TESTOWNER 788715",
+   "map_number": "340-S3-7-0000",
+   "note": "",
+   "owner": "TESTOWNER 23BF95",
+   "property_desc": "TESTOWNER 3ED5E5",
+   "result": "Butler County judicial tax sale, sold",
+   "sale_date": "2020-06-29",
+   "sale_number": "2019-40391",
+   "sold_price": "4500.00"
+  }
+ ],
+ "url": "https://www.butlercountypa.gov/356/Tax-Claim-Bureau"
+}

@@ -1,0 +1,36 @@
+source_id: ct.hartford.code_enforcement_archive
+state: CT
+county_fips: "09003"   # Hartford County (City of Hartford)
+# City of Hartford "Code Enforcement 20110101 to 20191231" (data.hartford.gov, HartfordData on ArcGIS
+# Online; 42,498 rows on 2026-12-23; a closed file, read from 2016 on):
+# building, zoning, blight, housing and health cases with the case number, type, status
+# (closed, in violation, citation issued, lien), open and close dates, the property's street
+# address, its 9-digit parcel id and the property owner's name. The contact and inspector names
+# are not read. One OTHER instrument per case and parcel with the owner as a party of role other,
+# in no match run. '37070-' + the parcel id is ct.statewide.parcels CAMA_Link.
+api: arcgis
+layer_url: https://services2.arcgis.com/WM6ZNcwewSWH8Mo9/arcgis/rest/services/HartfordOpenData_CodeEnforcement_20110101_20191231/FeatureServer/0
+min_interval_s: 2.0
+order_by: [OBJECTID0]
+select: [OBJECTID0, Case_Number, ParcelID, Address, Unit, Dept_Division, Record_Name, Record_Type,
+         Record_Status, Date_Opened, Date_Closed, Global_Entity_Name, City, State, ZIP]
+date_field: Date_Opened
+date_is_text: true
+partition: year
+first_year: 2016
+join_fields:
+  link: {fields: [ParcelID], prefix: "37070-"}
+uid: [Case_Number, ParcelID]
+doc_type: OTHER
+doc_type_raw: {field: [Record_Type, Record_Name]}
+parties:
+  - role: other
+    name: Global_Entity_Name
+extra_pii: [Address, Unit]
+parcel: {kind: pin, field: link, county_fips: "09003", match: '^37070-[0-9]{9}$'}
+terms:
+  url: https://www.arcgis.com/home/item.html?id=c448db0d1b854b1e814f22df5476661e
+  summary: "City of Hartford public feature service listed on data.hartford.gov, free, no login. Item licenseInfo (read 2026-12-23): 'This work is licensed under a Creative Commons Attribution 1.0 Public Domain License'. www.arcgis.com/robots.txt disallows nothing."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

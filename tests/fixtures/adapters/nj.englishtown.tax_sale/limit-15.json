@@ -1,0 +1,140 @@
+{
+ "rows": [
+  {
+   "block": "1",
+   "list_date": "2026-12-14",
+   "location": "TESTOWNER 9808B9",
+   "lot": "5.01",
+   "owner": "TESTOWNER 96CF2B",
+   "qualifier": "",
+   "total": "899.44"
+  },
+  {
+   "block": "2",
+   "list_date": "2026-12-14",
+   "location": "TESTOWNER 222473",
+   "lot": "18",
+   "owner": "TESTOWNER FE2C93",
+   "qualifier": "",
+   "total": "11,480.53"
+  },
+  {
+   "block": "2",
+   "list_date": "2026-12-14",
+   "location": "TESTOWNER 3F740A",
+   "lot": "20.10",
+   "owner": "TESTOWNER EF3EFC",
+   "qualifier": "",
+   "total": "403.10"
+  },
+  {
+   "block": "2",
+   "list_date": "2026-12-14",
+   "location": "TESTOWNER 782C68",
+   "lot": "20.34",
+   "owner": "TESTOWNER 83BFF2",
+   "qualifier": "",
+   "total": "271.44"
+  },
+  {
+   "block": "2",
+   "list_date": "2026-12-14",
+   "location": "TESTOWNER F04DA8",
+   "lot": "22",
+   "owner": "TESTOWNER 4CEAA3",
+   "qualifier": "C0014",
+   "total": "882.28"
+  },
+  {
+   "block": "2",
+   "list_date": "2026-12-14",
+   "location": "TESTOWNER 6AD019",
+   "lot": "22",
+   "owner": "TESTOWNER 1DE2AC LLC",
+   "qualifier": "C0030",
+   "total": "299.76"
+  },
+  {
+   "block": "2",
+   "list_date": "2026-12-14",
+   "location": "TESTOWNER 9A42DB",
+   "lot": "22",
+   "owner": "TESTOWNER 6C65F7",
+   "qualifier": "C0077",
+   "total": "536.09"
+  },
+  {
+   "block": "3.01",
+   "list_date": "2026-12-14",
+   "location": "TESTOWNER A053D2",
+   "lot": "7",
+   "owner": "TESTOWNER 0AC04D LLC",
+   "qualifier": "",
+   "total": "271.44"
+  },
+  {
+   "block": "3.01",
+   "list_date": "2026-12-14",
+   "location": "TESTOWNER 005EB0",
+   "lot": "8",
+   "owner": "TESTOWNER 37496D LLC",
+   "qualifier": "",
+   "total": "3,551.43"
+  },
+  {
+   "block": "4",
+   "list_date": "2026-12-14",
+   "location": "TESTOWNER 0B68BE",
+   "lot": "17",
+   "owner": "TESTOWNER C0765B",
+   "qualifier": "",
+   "total": "671.29"
+  },
+  {
+   "block": "5",
+   "list_date": "2026-12-14",
+   "location": "TESTOWNER 95E4D2",
+   "lot": "2",
+   "owner": "TESTOWNER 90A7D2",
+   "qualifier": "",
+   "total": "301.18"
+  },
+  {
+   "block": "6",
+   "list_date": "2026-12-14",
+   "location": "TESTOWNER 7862D5",
+   "lot": "14",
+   "owner": "TESTOWNER BA85FF",
+   "qualifier": "C0014",
+   "total": "1,015.08"
+  },
+  {
+   "block": "6",
+   "list_date": "2026-12-14",
+   "location": "TESTOWNER 371EB3",
+   "lot": "14",
+   "owner": "TESTOWNER BB85DC",
+   "qualifier": "C0024",
+   "total": "469.45"
+  },
+  {
+   "block": "6",
+   "list_date": "2026-12-14",
+   "location": "TESTOWNER 30FEB0",
+   "lot": "14",
+   "owner": "TESTOWNER ECA14E",
+   "qualifier": "C0038",
+   "total": "271.44"
+  },
+  {
+   "block": "6",
+   "list_date": "2026-12-14",
+   "location": "TESTOWNER 7A9FA9",
+   "lot": "14",
+   "owner": "TESTOWNER DD9C79",
+   "qualifier": "C0040",
+   "total": "485.16"
+  }
+ ],
+ "url": "https://www.englishtownnj.com/DocumentCenter/View/524"
+}

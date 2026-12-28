@@ -100,8 +100,8 @@ The check stops starting new ones after 90 minutes. A few: ignore. Many, several
 
 - `checked through DATE`: everything recorded up to that day has been read.
 - `not checked since DATE`: nothing after that day has been read. A new lien would not show.
-- `no read date on record`: loaded once, never read again. Treat it as not checked.
-- `no recorder index here`: we do not collect that county's recorded documents at all.
+- `no read date on record`: we cannot tell when it was read. Treat it as not checked.
+- `no mortgage or release records held here`: we do not collect that county's recorder at all.
 
 If no source has been read since the date you asked about, the answer says "Not known". Before acting on a
 lead, look up every "not checked" county on its own website.

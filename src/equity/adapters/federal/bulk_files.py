@@ -92,13 +92,27 @@ def zip_size(tail: bytes) -> int:
     if at < 0 or len(tail) - at < 22:
         raise ValueError("no end-of-central-directory record in the zip tail")
     cd_size, cd_offset = struct.unpack("<II", tail[at + 12 : at + 20])
-    if cd_offset == 0xFFFFFFFF or cd_size == 0xFFFFFFFF:
+    # A zip64 locator right before the EOCD: zip64 records follow the central directory even
+    # where the size and offset still fit 32 bits (more than 65,535 members).
+    zip64 = tail[max(at - 20, 0) : at].startswith(b"PK\x06\x07")
+    if zip64 or cd_offset == 0xFFFFFFFF or cd_size == 0xFFFFFFFF:
         z = tail.rfind(b"PK\x06\x06", 0, at)
         if z < 0:
             raise ValueError("zip64 end record not in the zip tail")
         size64, offset64 = struct.unpack("<QQ", tail[z + 40 : z + 56])
         return int(offset64 + size64 + (len(tail) - z))
     return int(cd_offset + cd_size + (len(tail) - at))
+
+
+def zip_members(tail: bytes) -> int:
+    """How many members a zip file holds, from its last bytes."""
+    at = tail.rfind(b"PK\x05\x06")
+    if at < 0 or len(tail) - at < 22:
+        raise ValueError("no end-of-central-directory record in the zip tail")
+    z = tail.rfind(b"PK\x06\x06", 0, at)
+    if tail[max(at - 20, 0) : at].startswith(b"PK\x06\x07") and z >= 0:
+        return int(struct.unpack("<Q", tail[z + 32 : z + 40])[0])
+    return int(struct.unpack("<H", tail[at + 10 : at + 12])[0])
 
 
 class RangeFile(io.RawIOBase):

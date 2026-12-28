@@ -60,7 +60,7 @@ def test_an_answer_names_every_source_behind_it(con: duckdb.DuckDBPyConnection) 
     found, missing = sd.behind(con, ["zz.county.liens:d1"], ["99001-1", "99003-7"],
                                lambda: counties)  # fmt: skip
     assert found == ["zz.county.liens", "zz.county.parcels", "zz.county.recorder_index"]
-    assert missing == ["99003"]
+    assert missing == ["county 99003: " + sd.NO_RECORDS]
     states = {"zz.county.liens": {"_refreshed.json": '{"at": "2026-12-10T05:00:00+00:00"}'},
               "zz.county.parcels": {"_refreshed.json": '{"at": "2026-12-10T05:00:00+00:00"}'},
               "zz.county.recorder_index": _days(["2026-10-01", "2026-10-02"], [0, 1])}  # fmt: skip
@@ -71,7 +71,10 @@ def test_an_answer_names_every_source_behind_it(con: duckdb.DuckDBPyConnection) 
         "zz.county.parcels: checked through 2026-12-05",  # as far as the index has it
         "zz.county.recorder_index: not checked since 2026-10-02",
     ]
-    assert lines[3].startswith("county 99003: no recorder index here") and len(lines) == 4
+    assert lines[3:] == missing
+    con.execute("CREATE OR REPLACE TABLE recorder_counties AS SELECT '99003' AS fips")
+    assert sd.behind(con, [], ["99003-7"], lambda: counties) == (
+        [], ["county 99003: " + sd.NO_DATE])  # fmt: skip
     unread = sd.checked(con, ["zz.county.liens"], SINCE, lambda _s: {})
     lines = sd.summary(unread, [], SINCE)
     assert "no read date on record" in lines[0] and "cannot say" in lines[1]
@@ -87,15 +90,47 @@ def test_state_is_read_locally_then_from_storage(tmp_path: Path) -> None:
     class Fake:
         def download(self, key: str) -> bytes:
             if key.startswith("zz.b/"):
-                return b'{"_refreshed.json": "{}"}'
+                return b'{"_counts.json": "{}"}'
             raise OSError("not found")
 
     fake: Any = Fake()
     read = sd.reader(tmp_path, fake)
     assert sd.read_through(read("zz.a"), SINCE) == date(2026, 11, 5)
-    assert read("zz.b") == {"_refreshed.json": "{}"} and read("zz.c") == {}
+    assert read("zz.b") == {"_counts.json": "{}"} and read("zz.c") == {}
     assert sd.reader(tmp_path)("zz.b") == {}  # no store: nothing is fetched
     assert callable(sd.stored_reader())
+
+
+def test_a_source_loaded_once_is_dated_by_its_fetch_log(tmp_path: Path) -> None:
+    def log(path: Path, day: str) -> Path:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        duckdb.sql(f"COPY (SELECT TIMESTAMPTZ '{day} 05:00:00+00' AS retrieved_at) "
+                   f"TO '{path.as_posix()}' (FORMAT PARQUET)")  # fmt: skip
+        return path
+
+    files = {f"zz.b/fetch_log/{n}.parquet": log(tmp_path / f"{n}.parquet", day).read_bytes()
+             for n, day in (("00000", "2026-10-09"), ("00002", "2026-10-07"))}  # fmt: skip
+    state = {"_plan.json": "[{}, {}, {}]", "_parts/00000.json": "", "_parts/00002.json": ""}
+    files["zz.b/_state.json"] = json.dumps(state).encode()
+    files["zz.c/_state.json"] = json.dumps(state).encode()  # its logs are gone
+
+    class Fake:
+        def download(self, key: str) -> bytes:
+            if key not in files:
+                raise OSError("not found")
+            return files[key]
+
+    fake: Any = Fake()
+    read = sd.reader(tmp_path / "lake", fake)
+    assert sd.read_through(read("zz.b"), SINCE) == date(2026, 10, 7)
+    assert sd.read_through(read("zz.c"), SINCE) is None
+    src = tmp_path / "lake" / "zz.d"
+    (src / "_parts").mkdir(parents=True)
+    (src / "_plan.json").write_text("[{}, {}]")
+    for n in ("00000", "00001"):
+        (src / "_parts" / f"{n}.json").write_text("{}")
+    log(src / "fetch_log" / "00000.parquet", "2026-10-03")
+    assert sd.read_through(sd.reader(tmp_path / "lake")("zz.d"), SINCE) == date(2026, 10, 3)
 
 
 def test_registered_recorders_are_found_by_county() -> None:
