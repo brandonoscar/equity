@@ -11,21 +11,21 @@ correction on — rewriting a `codes:` table, or retyping stored documents — i
 
 ## The numbers (from the configs' own code tables, no download)
 
-- **1,957** clear lien/release codes sit in OTHER, across **232** counties.
-- **977** get a confident exact type; **980** go to a review list.
-- Confident by how the type was read: **260 learned** (other counties already map the same name
-  to one lien/release type, ≥90% agreement) · **717 name** (the name itself states the kind).
+- **2,080** clear lien/release codes sit in OTHER, across **232** counties.
+- **1,084** get a confident exact type; **996** go to a review list.
+- Confident by how the type was read: **262 learned** (other counties already map the same name
+  to one lien/release type, ≥90% agreement) · **822 name** (the name itself states the kind).
 
 Proposed types:
 
 | type | codes |
 |---|---:|
-| RELEASE | 538 |
+| RELEASE | 646 |
 | STATUTORY_LIEN | 112 |
-| JUDGMENT_LIEN | 108 |
-| PARTIAL_RELEASE | 78 |
-| TAX_LIEN_FEDERAL | 59 |
-| MECHANICS_LIEN | 42 |
+| JUDGMENT_LIEN | 98 |
+| PARTIAL_RELEASE | 91 |
+| TAX_LIEN_FEDERAL | 56 |
+| MECHANICS_LIEN | 41 |
 | HOA_LIEN | 17 |
 | TAX_LIEN_STATE | 13 |
 | ABSTRACT_OF_JUDGMENT | 10 |

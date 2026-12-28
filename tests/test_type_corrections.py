@@ -42,6 +42,32 @@ def test_release_of_a_lien_is_release_partial_is_partial() -> None:
     assert name_exact_type("PARTIAL RELEASE OF MORTGAGE", "release") == "PARTIAL_RELEASE"
 
 
+def test_release_spelling_variants_read_as_release_not_a_lien() -> None:
+    # County labels spell the release word in their own way (truncated, British, abbreviated) next
+    # to a lien/judgment word. The payoff must win over the lien noun, else a satisfied lien is
+    # typed as an active one. Regression for the hidden_types verdict() word lists.
+    from quality.hidden_types import verdict
+
+    for name in [
+        "RELEASE TRANSCRIPT OF JUDGEMENT",  # JUDGEMENT (British) was missed by LIEN_OBJECT
+        "COUNTY CLERK JUDGEMENT-RELEASE",
+        "JUDGMENT SATISFACTN",  # SATISFACTION truncated
+        "CANCEL JUDGMENT",  # CANCEL, not CANCELLATION
+        "FEDERAL ESTATE TAX LIEN RELEAS",  # RELEASE truncated
+        "FEDERAL TAX LIEN REVOKED",  # REVOKE, not REVOCATION
+        "FULL RECONVEYENCE",  # RECONVEYANCE misspelled
+    ]:
+        assert verdict(name) == "release", name
+        assert name_exact_type(name, "release") == "RELEASE", name
+    for name in ["PARTIAL RELEASE OF JUDGEMENT", "JUDGMENT SATISFATION PARTIAL"]:
+        assert name_exact_type(name, "release") == "PARTIAL_RELEASE", name
+    # a real lien with no payoff word stays a lien; a non-lien "release" stays unclear
+    assert verdict("FEDERAL TAX LIEN") == "lien"
+    assert verdict("CONSTRUCTION LIEN") == "lien"
+    assert verdict("RELEASE OF MAINTENANCE JURISDICTION") == "unclear"
+    assert name_exact_type("UCC RELEASE", "release") is None
+
+
 def test_ambiguous_or_non_lien_names_are_not_guessed() -> None:
     # Bare "TAX LIEN" does not say state or federal.
     assert name_exact_type("TAX LIEN", "lien") is None

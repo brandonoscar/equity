@@ -56,10 +56,10 @@ LIEN_WORD = re.compile(r"\b(LIEN|JUDGMENT|JUDGEMENT)\b")
 # The release/satisfaction of a lien. RECONVEYANCE and SATISFACTION are inherently lien payoffs;
 # RELEASE/DISCHARGE/CANCELLATION/TERMINATION/REVOCATION count only beside a lien object, so the
 # NY DOT "Release of Maintenance Jurisdiction" (a road record) stays "unclear".
-INHERENT_RELEASE = re.compile(r"\b(RECONVEYANCE|SATISFACTION)\b")
-RELEASE_TERMS = re.compile(r"\b(RELEASE|DISCHARGE|CANCELLATION|TERMINATION|REVOCATION)\b")
+INHERENT_RELEASE = re.compile(r"\b(RECONVEY\w*|SATISF\w*)\b")
+RELEASE_TERMS = re.compile(r"\b(RELEAS\w*|DISCHARG\w*|CANCEL\w*|TERMINAT\w*|REVOC\w*|REVOK\w*)\b")
 LIEN_OBJECT = re.compile(
-    r"\b(LIEN|MORTGAGE|DEED|TRUST|TAX|MECHANIC|HOA|UCC|SECURITY|ENCUMBRANCE|JUDGMENT)\b"
+    r"\b(LIEN|MORTGAGE|DEED|TRUST|TAX|MECHANIC|HOA|UCC|SECURITY|ENCUMBRANCE|JUDGMENT|JUDGEMENT)\b"
 )
 # Deeds and mortgages: also missed when left in OTHER, but reported (not failed) because a
 # config may deliberately park blank master forms there ("MASTER FORM DEED OF TRUST").
@@ -401,7 +401,9 @@ def name_exact_type(name: str, says: str) -> str | None:
         if "PARTIAL" in n:
             return "PARTIAL_RELEASE"
         if re.search(
-            r"\b(RELEASE|SATISFACTION|RECONVEY\w*|DISCHARGE|TERMINATION|CANCELLATION)\b", n
+            r"\b(RELEAS\w*|SATISF\w*|RECONVEY\w*|DISCHARG\w*|TERMINAT\w*|CANCEL\w*|REVOC\w*|"
+            r"REVOK\w*)\b",
+            n,
         ):
             return "RELEASE"
     return None
