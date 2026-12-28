@@ -58,6 +58,7 @@ LOADED_ONCE = ("fl.hernando.or", "fl.hillsborough.or", "fl.putnam.or", "ny.nyc.a
                # config/refresh.yaml: null, continued by hand with a new month range.
                "fl.duval.recorder_index", "fl.santa_rosa.recorder_index",
                "fl.brevard.recorder_index",
+               "tx.lubbock.recorder_index", "tx.tom_green.recorder_index",
                "ny.nyc.acris.personal", "mi.kalamazoo.foreclosed_*",
                "mi.kalamazoo.forfeited_20*", "il.cook.recorder_foreclosures_201*",
                # Layer taken down by its owner (HTTP 400 "Invalid URL", 2026-12-22): the last
