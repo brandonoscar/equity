@@ -448,8 +448,11 @@ Config keys:
                       with a uid it holds is dropped (Norfolk's past sales files, less the
                       sales its current file, a source of its own, still lists)
   satisfied_flag      optional field: a value in satisfied_values (default true/1/yes/y) marks
-                      the lien satisfied when no satisfaction date is published
-  parties             list of {role, name: field|[fields] | const: text, split (optional
+                      the lien satisfied when no satisfaction date is published.
+                      satisfied_needs_no_balance: true marks it only when the amount (a
+                      balance due) is blank or 0: a status that can say "terms met" beside
+                      a balance still owed (NYC OATH: 257 of 1,618,364 rows)
+  parties           list of {role, name: field|[fields] | const: text, split (optional
                                separator, or a list of them: one field holding several names,
                                e.g. ' | '), strip (optional characters trimmed from each
                                name, e.g. '"' around '"DOE, JANE","ROE, JOHN"'), cut_at
@@ -3075,12 +3078,13 @@ class LienAdapter(Adapter):
                                 rows[0] if len(rows) == 1 else {"rows": rows})  # fmt: skip
             uid = stable_id(self.source_id, "lien", uid_raw)
             doc_raw = self._doc_type_raw(first)
-            flag = cfg.get("satisfied_flag")
-            done = tuple(v.lower() for v in cfg.get("satisfied_values") or SATISFIED)
-            if flag and any(str(r.get(flag)).strip().lower() in done for r in rows):
-                doc_raw += " (satisfied)"  # no satisfaction date is published: marked only
             amounts = [a for a in (self._row_amount(r) for r in rows) if a is not None]
             amount = amounts[0] if amounts else None
+            flag = cfg.get("satisfied_flag")
+            done = tuple(v.lower() for v in cfg.get("satisfied_values") or SATISFIED)
+            if (flag and any(str(r.get(flag)).strip().lower() in done for r in rows)
+                    and not (cfg.get("satisfied_needs_no_balance") and amount)):
+                doc_raw += " (satisfied)"  # no satisfaction date is published: marked only
             if amount == 0 and cfg.get("zero_amount_is_blank"):
                 amount = None  # 0.00 printed for 'no judgment yet', not a judgment of $0
             lapse_field = cfg.get("lapse_date")

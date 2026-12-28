@@ -679,6 +679,33 @@ def test_xlsx_source_reads_one_workbook(tmp_path: Path) -> None:
     assert (addr["state"], addr["zip5"]) == ("NJ", "07102")
 
 
+def test_a_terms_met_status_beside_a_balance_owed_is_not_satisfied(tmp_path: Path) -> None:
+    """NYC OATH prints 'All Terms Met' on 257 of 1,618,364 judgments that still show a
+    balance due: with satisfied_needs_no_balance only a blank or 0 balance marks it paid."""
+    def run(**over: Any) -> dict[str, str]:
+        cfg = _cfg(tmp_path, api="xlsx", url="https://x.test/list.xlsx", portal=None,
+                   dataset=None, parcel=None, county_fips="36061", released_on=None,
+                   date_field="docketed", excel_dates=["docketed"], uid="ticket",
+                   amount="balance", satisfied_flag="compliance",
+                   satisfied_values=["All Terms Met"],
+                   parties=[{"role": "debtor", "name": "name"}], **over)  # fmt: skip
+        book = _xlsx([["Ticket", "Docketed", "Balance", "Compliance", "Name"],
+                      ["T1", "45478", "0", "All Terms Met", "ACME LLC"],
+                      ["T2", "45478", "", "All Terms Met", "BEE INC"],
+                      ["T3", "45478", "250", "All Terms Met", "CEE CORP"],
+                      ["T4", "45478", "0", "Penalty Due", "DEE CO"]])  # fmt: skip
+        a = lien_adapter_for(load_lien_config(cfg))(_client({"list.xlsx": book}))
+        return {r.row["instrument_number"]: r.row["doc_type_raw"]
+                for r in a.normalize(a.fetch(FetchRequest({"file": "all"})))
+                if r.table == "instrument"}  # fmt: skip
+
+    def paid(raws: dict[str, str]) -> list[str]:
+        return sorted(k for k, v in raws.items() if v.endswith("(satisfied)"))
+
+    assert paid(run()) == ["T1", "T2", "T3"]  # the status alone, as before
+    assert paid(run(satisfied_needs_no_balance=True)) == ["T1", "T2"]
+
+
 def test_header_names_name_a_column_the_sheet_leaves_blank(tmp_path: Path) -> None:
     cfg = _cfg(tmp_path, api="xlsx", url="https://x.test/list.xlsx", portal=None, dataset=None,
                parcel=None, county_fips="28", released_on=None, header_row=1,
@@ -2766,3 +2793,25 @@ def test_list_parcel_numbers_use_the_parcel_layers_key(
     path = Path(__file__).parents[2] / "config" / "liens" / f"{source}.yaml"
     adapter = lien_adapter_for(load_lien_config(path))()
     assert [uid for uid, _ in adapter._parcels(row)] == uids
+
+
+def test_oath_judgments_paid_in_full_are_marked_satisfied() -> None:
+    """The real config: 'All Terms Met' with no balance left is paid; a balance or another
+    status is still owed."""
+    cls = lien_adapter_for(load_lien_config(Path("config/liens/ny.nyc.oath.judgments.yaml")))
+
+    def row(ticket: str, balance: str | None, compliance: str | None) -> dict[str, Any]:
+        return {"ticket_number": ticket, "date_judgment_docketed": "2025-01-15T00:00:00.000",
+                "balance_due": balance, "compliance_status": compliance,
+                "respondent_last_name": "ACME LLC", "issuing_agency": "DEPT OF SANITATION"}
+
+    rows = [row("1", "0", "All Terms Met"), row("2", None, "All Terms Met"),
+            row("3", "250.00", "All Terms Met"), row("4", "300.00", "Penalty Due"),
+            row("5", "0", None)]  # fmt: skip
+    a = cls(_client({"/resource/jz4z-kudi": json.dumps(rows).encode()}))
+    f = a.fetch(FetchRequest({"from": "2025-01-01", "to": "2025-02-01"}))
+    raw = {r.row["instrument_number"]: r.row["doc_type_raw"] for r in a.normalize(f)
+           if r.table == "instrument"}  # fmt: skip
+    assert raw == {"1": "OATH docketed judgment (satisfied)",
+                   "2": "OATH docketed judgment (satisfied)", "3": "OATH docketed judgment",
+                   "4": "OATH docketed judgment", "5": "OATH docketed judgment"}  # fmt: skip
