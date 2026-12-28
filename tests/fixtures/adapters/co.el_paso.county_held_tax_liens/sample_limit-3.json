@@ -1,0 +1,23 @@
+{
+ "rows": [
+  {
+   "amount": "2,071.54",
+   "certificate": "126-1544",
+   "sale_date": "2019-10-23",
+   "schedule": "6507205018"
+  },
+  {
+   "amount": "770.38",
+   "certificate": "126-1586",
+   "sale_date": "2019-10-23",
+   "schedule": "6524305028"
+  },
+  {
+   "amount": "770.38",
+   "certificate": "126-1587",
+   "sale_date": "2019-10-23",
+   "schedule": "6524305029"
+  }
+ ],
+ "url": "https://epc-assets.elpasoco.com/wp-content/uploads/sites/16/County-Held-Tax-Liens.pdf"
+}

@@ -1,0 +1,155 @@
+{
+ "rows": [
+  {
+   "block": "29.02",
+   "charge_types": "S",
+   "location": "TESTOWNER 27E8BA",
+   "lot": "1.06",
+   "owner": "TESTOWNER 7B119A",
+   "qualifier": "",
+   "sale_date": "2025-09-18",
+   "total": "419.40"
+  },
+  {
+   "block": "29.03",
+   "charge_types": "S",
+   "location": "TESTOWNER E22850",
+   "lot": "1.02",
+   "owner": "TESTOWNER 5DCDEE",
+   "qualifier": "",
+   "sale_date": "2025-09-18",
+   "total": "310.01"
+  },
+  {
+   "block": "29.03",
+   "charge_types": "S",
+   "location": "TESTOWNER AC0597",
+   "lot": "1.17",
+   "owner": "TESTOWNER 96CAED",
+   "qualifier": "",
+   "sale_date": "2025-09-18",
+   "total": "321.28"
+  },
+  {
+   "block": "29.04",
+   "charge_types": "S",
+   "location": "TESTOWNER 7DECDD",
+   "lot": "1.01",
+   "owner": "TESTOWNER 793005",
+   "qualifier": "",
+   "sale_date": "2025-09-18",
+   "total": "554.19"
+  },
+  {
+   "block": "29.04",
+   "charge_types": "S",
+   "location": "TESTOWNER FA0F97",
+   "lot": "1.08",
+   "owner": "TESTOWNER 88DF93",
+   "qualifier": "",
+   "sale_date": "2025-09-18",
+   "total": "426.98"
+  },
+  {
+   "block": "29.04",
+   "charge_types": "S",
+   "location": "TESTOWNER 45A0B7",
+   "lot": "1.14",
+   "owner": "TESTOWNER EB3355",
+   "qualifier": "",
+   "sale_date": "2025-09-18",
+   "total": "174.60"
+  },
+  {
+   "block": "29.04",
+   "charge_types": "S",
+   "location": "TESTOWNER A14128",
+   "lot": "1.18",
+   "owner": "TESTOWNER CF121F",
+   "qualifier": "",
+   "sale_date": "2025-09-18",
+   "total": "571.28"
+  },
+  {
+   "block": "32",
+   "charge_types": "T",
+   "location": "TESTOWNER 7813E9",
+   "lot": "1",
+   "owner": "TESTOWNER 0D6420",
+   "qualifier": "",
+   "sale_date": "2025-09-18",
+   "total": "2,222.96"
+  },
+  {
+   "block": "32",
+   "charge_types": "T",
+   "location": "TESTOWNER 69C3AD",
+   "lot": "2",
+   "owner": "TESTOWNER 0D6420",
+   "qualifier": "",
+   "sale_date": "2025-09-18",
+   "total": "2,022.04"
+  },
+  {
+   "block": "39",
+   "charge_types": "S",
+   "location": "TESTOWNER 93118C",
+   "lot": "3.01",
+   "owner": "TESTOWNER 5CDC13",
+   "qualifier": "",
+   "sale_date": "2025-09-18",
+   "total": "627.26"
+  },
+  {
+   "block": "39",
+   "charge_types": "S",
+   "location": "TESTOWNER 5B40C5",
+   "lot": "5.01",
+   "owner": "TESTOWNER 6623E4",
+   "qualifier": "",
+   "sale_date": "2025-09-18",
+   "total": "548.76"
+  },
+  {
+   "block": "40",
+   "charge_types": "S",
+   "location": "TESTOWNER EA7C6F",
+   "lot": "4.026",
+   "owner": "TESTOWNER E4D874",
+   "qualifier": "",
+   "sale_date": "2025-09-18",
+   "total": "712.16"
+  },
+  {
+   "block": "47",
+   "charge_types": "S",
+   "location": "TESTOWNER 1902BC",
+   "lot": "10.01",
+   "owner": "TESTOWNER B6D9E8 LLC",
+   "qualifier": "",
+   "sale_date": "2025-09-18",
+   "total": "281.89"
+  },
+  {
+   "block": "47",
+   "charge_types": "T",
+   "location": "TESTOWNER AF35F9",
+   "lot": "35",
+   "owner": "TESTOWNER CE610D",
+   "qualifier": "",
+   "sale_date": "2025-09-18",
+   "total": "5,942.67"
+  },
+  {
+   "block": "47.02",
+   "charge_types": "S",
+   "location": "TESTOWNER BBFBE9",
+   "lot": "7",
+   "owner": "TESTOWNER D86BBA",
+   "qualifier": "",
+   "sale_date": "2025-09-18",
+   "total": "433.22"
+  }
+ ],
+ "url": "https://mtnj.org/wp-content/uploads/2025/08/Tax-Sale-Ad-08-21-25-002.pdf"
+}

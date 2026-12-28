@@ -1,0 +1,42 @@
+source_id: az.mohave.affidavit_sales
+state: AZ
+county_fips: "04015"
+# Mohave County AZ Assessor "Affidavit Of Value Search" (Assessor page, checked 2026-12-23): one
+# row per affidavit of property value, with the parcel, the other parcels in the same deed, the
+# property type, the sale price and the recorder's reception number. No buyer, seller or address.
+# The form searches one parcel book (the first three digits of the parcel number) and returns
+# every match with no cap seen (1,951 rows for book 110). The books below are the 116 in
+# the parcel layer that az.mohave.parcels reads, a late 2023 copy: a book opened since then is missed.
+# 119,872 sales on 2026-12-23. Most sale dates are printed as the first of the month (5,852 are
+# not, chiefly 2017 and 2018), so read the date as the month. 170 rows have no price. No row
+# names more than five parcels, so a larger deed may be missing some.
+# A deed over several parcels is one instrument with one price, linked to each parcel.
+api: html
+url: https://appsweb.mohave.gov/data_apps/affidavit_of_value_search
+book_search:
+  date_from: 12/11/2016
+  books: [
+    "101", "102", "104", "105", "106", "107", "108", "109", "110", "111", "112", "113", "114",
+    "115", "120", "121", "122", "123", "124", "125", "201", "203", "204", "206", "207", "208",
+    "209", "210", "213", "214", "215", "216", "217", "218", "219", "220", "221", "222", "224",
+    "225", "226", "227", "228", "229", "230", "241", "242", "243", "244", "245", "251", "252",
+    "253", "254", "301", "302", "303", "304", "305", "306", "308", "310", "311", "312", "313",
+    "314", "316", "317", "318", "319", "320", "321", "322", "324", "326", "327", "328", "329",
+    "330", "331", "332", "333", "334", "335", "336", "337", "338", "339", "340", "341", "342",
+    "343", "344", "345", "346", "347", "348", "349", "350", "351", "352", "353", "354", "401",
+    "402", "403", "404", "405", "406", "804", "809", "810", "814", "815", "816", "825"
+  ]
+date_field: saleDate
+date_format: {saleDate: mdy}
+uid: receptionNumber
+doc_type: DEED
+doc_type_raw: Mohave County AZ affidavit of property value (sale)
+consideration: salePrice
+parties: []   # the search names neither side of the sale
+parcel: {kind: pin, field: parcels, split: ";", strip: "-", county_fips: "04015"}   # 110-04-030 -> 11004030, = az.mohave.parcels
+terms:
+  url: https://www.mohave.gov/common-links/privacy-policy/
+  summary: "Mohave County AZ Assessor public search form, no login, fee or CAPTCHA (the county page that frames it carries a reCAPTCHA script; the form's own host has none). The privacy policy covers visitor data and use of the county seal; nothing on automated access or copying of records. appsweb.mohave.gov/robots.txt answers 404 (no rules); www.mohave.gov's does not disallow the page. A.R.S. 39-121.03 (commercial-purpose public-records requests) is the Arizona backdrop."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

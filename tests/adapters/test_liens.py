@@ -12,6 +12,7 @@ from decimal import InvalidOperation
 from pathlib import Path
 from typing import Any
 
+import duckdb
 import pytest
 import yaml
 
@@ -26,10 +27,14 @@ from equity.adapters.liens import (
     load_lien_config,
     nyc_bbl,
     pdf_block_rows,
+    same_header_tables,
     us_short_date,
     xml_table,
 )
+from equity.adapters.pdf_lists import pdf_rows
 from equity.adapters.pdf_table import Text
+from equity.ingest import load_fetched
+from equity.schema.migrate import migrate
 
 AT = datetime(2026, 11, 21, tzinfo=UTC)
 
@@ -1425,6 +1430,22 @@ def test_pdf_source(tmp_path: Path) -> None:
         load_lien_config(_cfg(tmp_path, api="pdf", url="https://d.test/x.pdf"))
 
 
+def test_a_list_printed_as_many_tables_is_read_as_one() -> None:
+    head = ["APN", "TOTAL"]
+    tables = [[head, ["1", "2.00"]], [["NOTE"], ["x"]], [], [head, ["2", "3.00"]]]
+    assert same_header_tables(tables) == [head, ["1", "2.00"], ["2", "3.00"]]
+    assert same_header_tables([]) == []
+
+
+def test_pdf_rows_reads_side_by_side_panels() -> None:
+    page = _pdf([(40, 700, "001-1"), (100, 700, "$1.00"), (340, 700, "002-1"), (400, 700, "$2.00"),
+                 (340, 680, "002-2"), (400, 680, "$3.00")])  # fmt: skip
+    got = [r for panel in ((30.0, 330.0), (330.0, 600.0)) for r in
+           pdf_rows(page, ["apn", "amount"], [40], "none", panel=panel)]  # fmt: skip
+    assert [(r["apn"], r["amount"]) for r in got] == [
+        ("001-1", "$1.00"), ("002-1", "$2.00"), ("002-2", "$3.00")]  # fmt: skip
+
+
 def test_pdf_source_with_fixed_columns(tmp_path: Path) -> None:
     """pdf_columns: a two-line header and right-aligned amounts (the amount starts left of its
     header word) are cut at fixed x positions; a row needs a name and a dollar total, so the
@@ -2288,6 +2309,32 @@ def test_amendments_are_instruments_linked_to_their_original(tmp_path: Path) -> 
                for role, _ in ps)  # fmt: skip
     kinds = {r.row["record_key"]: r.row["record_type"] for r in out if r.table == "source_record"}
     assert kinds["0001"] == "lien" and kinds["0015"] == "amendment"
+
+
+def test_a_partial_release_with_no_parcel_loads_without_a_link(tmp_path: Path) -> None:
+    """Connecticut: 49 UCC rows are partial releases of collateral and name no parcel; the
+    schema refuses such a link, and one of them stopped the whole source (1985)."""
+    from equity.schema.ids import stable_id
+
+    cfg = yaml.safe_load(_ucc_cfg(tmp_path).read_text())
+    cfg["amendments"]["map"]["PARTIAL RELEASE"] = ["PARTIAL_RELEASE", "partial_release"]
+    cls = lien_adapter_for(load_lien_config(_ucc_cfg(tmp_path, amendments=cfg["amendments"])))
+    row = {"orig": "0001", "debtor": "ACME LLC", "secured": "FIRST BANK"}
+    rows = [
+        {**row, "kind": "ORIG FIN STMT", "number": "0001", "accepted": "1984-02-09"},
+        {**row, "kind": "PARTIAL RELEASE", "number": "0009", "accepted": "1985-06-11"},
+        {**row, "kind": "CONTINUATION", "number": "0010", "accepted": "1985-07-11"},
+    ]
+    fetched = Fetched(cls.source_id, "x", AT, 200, json.dumps({"rows": rows}).encode(), "")
+    con = duckdb.connect()
+    migrate(con, lambda: AT)
+    load_fetched(con, cls(), fetched, tmp_path / "raw", lambda: AT)
+    kinds = dict(con.execute("SELECT instrument_number, doc_type FROM instrument").fetchall())
+    assert kinds["0009"] == "PARTIAL_RELEASE" and len(kinds) == 3
+    assert con.execute("SELECT ref_type FROM instrument_ref").fetchall() == [("extends",)]
+    ((code, detail),) = con.execute("SELECT issue_code, detail FROM data_issue").fetchall()
+    assert code == "partial_release_scope_ambiguous"
+    assert json.loads(detail)["target"] == stable_id(cls.source_id, "lien", "0001")
 
 
 def test_a_filing_s_maturity_date_is_the_latest_lapse_its_rows_print(tmp_path: Path) -> None:

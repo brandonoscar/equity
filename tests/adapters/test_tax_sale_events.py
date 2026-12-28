@@ -23,6 +23,11 @@ FIX = Path(__file__).parents[1] / "fixtures" / "adapters"
 
 # Read after the last day any fixture prints: an event dated after the read is not written.
 AFTER_EVERY_LIST = datetime(2027, 12, 31, tzinfo=UTC)
+# Lists of suits whose fixture has no sale day set on any row -> the field that prints it.
+NO_SALE_DAY_YET = {
+    "nc.cabarrus.tax_foreclosures": "SD",
+    "nc.davidson.tax_foreclosures": "sale_date",
+}
 
 
 def _events(cls: Any, rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -39,6 +44,13 @@ def _fixture_events(source_id: str, at: datetime = AT) -> list[dict[str, Any]]:
         fetched = Fetched(source_id, path.as_uri(), at, 200, path.read_bytes(), "")
         out += [dict(r.row) for r in cls().normalize(fetched) if r.table == "tax_sale_event"]
     return out
+
+
+def _events_once_a_sale_is_set(source_id: str, date_field: str) -> list[dict[str, Any]]:
+    path = min((FIX / source_id).glob("*.json"))
+    rows = json.loads(path.read_text())["rows"]
+    return _events(lien_adapter_for(load_lien_config(LIENS_DIR / f"{source_id}.yaml")),
+                   [{**rows[0], date_field: "11/05/2026"}])  # fmt: skip
 
 
 def test_every_stage_maps_to_an_event_the_schema_allows() -> None:
@@ -154,6 +166,9 @@ def test_every_tax_sale_list_config_writes_events_from_its_fixtures() -> None:
     assert len(configs) >= 30
     for source_id in configs:
         ev = _fixture_events(source_id, AFTER_EVERY_LIST)
+        if source_id in NO_SALE_DAY_YET:  # none until a sale is set, then one
+            assert not ev, source_id
+            ev = _events_once_a_sale_is_set(source_id, NO_SALE_DAY_YET[source_id])
         assert ev, source_id
         assert all(e["event"] in TAX_SALE_EVENTS and e["status_raw"].split(":")[0] in STAGES
                    for e in ev), source_id  # fmt: skip

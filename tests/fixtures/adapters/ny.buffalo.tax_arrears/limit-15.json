@@ -1,0 +1,156 @@
+{
+ "dataset": "u2tj-xe34",
+ "rows": [
+  {
+   "arrears_ta": "T/A",
+   "billnum": "05357500",
+   "housefrom": "TESTOWNER 664CF2",
+   "parcelname": "TESTOWNER A2151A",
+   "sbl": "0658100001005000",
+   "sewerarrears": "235.94",
+   "swis": "140200",
+   "taxarrears": "1682.45"
+  },
+  {
+   "arrears_ta": "T/A",
+   "billnum": "05357900",
+   "housefrom": "TESTOWNER 6364AA",
+   "parcelname": "TESTOWNER A2151A",
+   "sbl": "0658100001009000",
+   "sewerarrears": "251.26",
+   "swis": "140200",
+   "taxarrears": "1285.87"
+  },
+  {
+   "arrears_ta": "A",
+   "billnum": "04904200",
+   "housefrom": "TESTOWNER D3DB8E",
+   "parcelname": "TESTOWNER 0D609D",
+   "sbl": "0658100001016000",
+   "sewerarrears": "83.21",
+   "swis": "140200",
+   "taxarrears": "0"
+  },
+  {
+   "arrears_ta": "T/A",
+   "billnum": "05306500",
+   "housefrom": "TESTOWNER CC5F05",
+   "parcelname": "TESTOWNER 990CC8",
+   "sbl": "0658100002007000",
+   "sewerarrears": "291.09",
+   "swis": "140200",
+   "taxarrears": "1485.77"
+  },
+  {
+   "arrears_ta": "T/A",
+   "billnum": "05307300",
+   "housefrom": "TESTOWNER 6DD46C",
+   "parcelname": "TESTOWNER 990CC8",
+   "sbl": "0658200001009000",
+   "sewerarrears": "301.82",
+   "swis": "140200",
+   "taxarrears": "693.4"
+  },
+  {
+   "arrears_ta": "T/A",
+   "billnum": "05316900",
+   "housefrom": "TESTOWNER 15E588",
+   "parcelname": "TESTOWNER 990CC8",
+   "sbl": "0658200002012000",
+   "sewerarrears": "829.27",
+   "swis": "140200",
+   "taxarrears": "2202.42"
+  },
+  {
+   "arrears_ta": "T/A",
+   "billnum": "05043300",
+   "housefrom": "TESTOWNER 0D3000",
+   "parcelname": "TESTOWNER F42C73",
+   "sbl": "0772500001004000",
+   "sewerarrears": "286.5",
+   "swis": "140200",
+   "taxarrears": "1462.71"
+  },
+  {
+   "arrears_ta": "T/A",
+   "billnum": "05042100",
+   "housefrom": "TESTOWNER 8C840B",
+   "parcelname": "TESTOWNER F42C73",
+   "sbl": "0772500001016000",
+   "sewerarrears": "595.72",
+   "swis": "140200",
+   "taxarrears": "3404.83"
+  },
+  {
+   "arrears_ta": "T/A",
+   "billnum": "05321700",
+   "housefrom": "TESTOWNER 9EF24B",
+   "parcelname": "TESTOWNER 5CED3F",
+   "sbl": "0772500002006000",
+   "sewerarrears": "271.18",
+   "swis": "140200",
+   "taxarrears": "1208.07"
+  },
+  {
+   "arrears_ta": "T/A",
+   "billnum": "05320800",
+   "housefrom": "TESTOWNER 8C840B",
+   "parcelname": "TESTOWNER 5CED3F",
+   "sbl": "0772500002015000",
+   "sewerarrears": "229.82",
+   "swis": "140200",
+   "taxarrears": "1178.24"
+  },
+  {
+   "arrears_ta": "T",
+   "billnum": "05304300",
+   "housefrom": "TESTOWNER AD26C0",
+   "parcelname": "TESTOWNER 990CC8",
+   "sbl": "0772500002021000",
+   "sewerarrears": "0",
+   "swis": "140200",
+   "taxarrears": "25"
+  },
+  {
+   "arrears_ta": "T/A",
+   "billnum": "05202900",
+   "housefrom": "TESTOWNER 8BD1CE",
+   "parcelname": "TESTOWNER AA45FE",
+   "sbl": "0772500003009000",
+   "sewerarrears": "507.27",
+   "swis": "140200",
+   "taxarrears": "2707.65"
+  },
+  {
+   "arrears_ta": "T/A",
+   "billnum": "05318900",
+   "housefrom": "TESTOWNER 2D4A1F",
+   "parcelname": "TESTOWNER 5CED3F",
+   "sbl": "0772500003030000",
+   "sewerarrears": "307.94",
+   "swis": "140200",
+   "taxarrears": "797.67"
+  },
+  {
+   "arrears_ta": "T",
+   "billnum": "05319200",
+   "housefrom": "TESTOWNER 7F7160",
+   "parcelname": "TESTOWNER 5CED3F",
+   "sbl": "0772500003033000",
+   "sewerarrears": "0",
+   "swis": "140200",
+   "taxarrears": "801.5"
+  },
+  {
+   "arrears_ta": "T/A",
+   "billnum": "05362400",
+   "housefrom": "TESTOWNER 961547",
+   "parcelname": "TESTOWNER A2151A",
+   "sbl": "0772500004007000",
+   "sewerarrears": "1422.36",
+   "swis": "140200",
+   "taxarrears": "18259.89"
+  }
+ ],
+ "where": "(taxarrears > 0 OR sewerarrears > 0)"
+}
