@@ -1,0 +1,26 @@
+{
+ "rows": [
+  {
+   "account": "R0012052",
+   "certificate": "2019-00089",
+   "parcel_id": "12052",
+   "sale_date": "2019-11-08",
+   "situs": "TESTOWNER 099F1B"
+  },
+  {
+   "account": "R0011054",
+   "certificate": "2024-01149",
+   "parcel_id": "11054",
+   "sale_date": "2024-11-08",
+   "situs": "TESTOWNER 0A6555"
+  },
+  {
+   "account": "R0011664",
+   "certificate": "2024-01150",
+   "parcel_id": "11664",
+   "sale_date": "2024-11-08",
+   "situs": "TESTOWNER 99F24E"
+  }
+ ],
+ "url": "https://www.parkcountyco.gov/DocumentCenter/View/441"
+}

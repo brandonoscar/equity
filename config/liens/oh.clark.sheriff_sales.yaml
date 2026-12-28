@@ -1,0 +1,61 @@
+source_id: oh.clark.sheriff_sales
+state: OH
+county_fips: "39023"   # Clark County OH (Springfield)
+# Clark County OH Sheriff's Office "Mortgage Foreclosure Auction - Past Sales & Results" (one
+# PDF, 173 pages, sales from 2010 on, replaced as sales are held): sale date, common pleas case
+# number, address, city, minimum bid, appraised value, status (Sold, Cancel, No Bid, Withdrawn,
+# Postponed), sale price, buyer, the plaintiff's attorney, and whether the buyer is the
+# plaintiff or an outside bidder. No owner and no parcel number is printed, so a row joins by
+# its address. One EXECUTION per case, address and sale date, the price as consideration, the
+# buyer as a party (creditor when the list says it is the plaintiff). Each is also a
+# forced_sale. Sales before December 11, 2016 are left out, as are a few rows whose date is cut
+# off. Debt kind: foreclosure.
+api: pdf
+url: https://www.clarkcountyohio.gov/DocumentCenter/View/9603
+header: Sale Date
+pdf_blocks:
+  run_sep: ' '
+  start: '^\s*\d{1,2}/\d{1,2}/\d{2}'
+  drop: '^\s*(?:Mortgage Foreclosure|Sale Date|Number|Page \d+|Because|There were|The above|The property|Received)'
+  regions:
+    sold: [0, 70]
+    case: [70, 122]
+    place: [122, 250]
+    city: [250, 318]
+    result: [428, 715]
+    who: [900, 9999]
+  fields:
+    sale_date: {region: sold, pattern: '^\s*(\d{1,2}/\d{1,2}/\d{2})\s*$'}
+    case_number: {region: case, pattern: '(\d{2}\s*-?[A-Z]{2}\s*-?\d{3,4})'}
+    address: {region: place, pattern: '^\s*(.+?)\s*$'}
+    city: {region: city, pattern: '^\s*(.+?)\s*$'}
+    outcome: {region: result, pattern: '^\s*(Not Sold|No Bids?|[A-Za-z]+)'}
+    price: {region: result, pattern: '^\s*Sold\s*\$?\s*([1-9][0-9,]*(?:\.[0-9]{2})?)'}
+    buyer: {region: result, pattern: '^\s*Sold\s*\$?\s*[1-9][0-9,.]*\*?\s+([A-Za-z0-9].*?)\s*$'}
+    buyer_is: {region: who, pattern: '(Plaintiff)'}
+  require: [sale_date, case_number]
+skip_rows:
+  sale_date: '/(?:0\d|1[0-5])$|^(?:\d|0\d|1[01])/\d{1,2}/16$|^12/(?:\d|0\d|10)/16$'
+us_short_dates: [sale_date]
+date_field: sale_date
+uid: [case_number, sale_date, address]
+number: case_number
+doc_type: EXECUTION
+doc_type_raw: Clark County OH sheriff's mortgage foreclosure sale
+consideration: price
+forced_sale:
+  sale_type: other
+  date: sale_date
+  status: {field: outcome, map: {'^sold': held, '^no': held, '^cancel': cancelled, '^withdr': cancelled, '^postpon': postponed}, default: unknown}
+parties:
+  - {role: creditor, name: buyer, when: {buyer_is: Plaintiff}}
+  - {role: other, name: buyer, when: {buyer_is: ""}}
+  - {role: other, const: Clark County OH Sheriff, person_names: false}
+property_address: {line1: address, city: city, state_const: OH}
+extra_pii: [address, buyer]
+terms:
+  url: https://www.clarkcountyohio.gov/disclaimer
+  summary: "Clark County OH government site (CivicPlus), a free text PDF, no login, CAPTCHA or fee. The Disclaimer (read 2026-12-23 before the download) says as-is, no warranty and no liability, including for copying or distribution, and the Copyright page only 'All rights reserved'; neither limits copying, resale or automated reading. robots.txt asks for a 10 s delay (kept) and does not disallow /DocumentCenter for any crawler group."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

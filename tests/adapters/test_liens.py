@@ -12,6 +12,7 @@ from decimal import InvalidOperation
 from pathlib import Path
 from typing import Any
 
+import duckdb
 import pytest
 import yaml
 
@@ -26,10 +27,14 @@ from equity.adapters.liens import (
     load_lien_config,
     nyc_bbl,
     pdf_block_rows,
+    same_header_tables,
     us_short_date,
     xml_table,
 )
+from equity.adapters.pdf_lists import pdf_rows
 from equity.adapters.pdf_table import Text
+from equity.ingest import load_fetched
+from equity.schema.migrate import migrate
 
 AT = datetime(2026, 11, 21, tzinfo=UTC)
 
@@ -1087,6 +1092,22 @@ def test_pin_rewrites_apply_in_turn(tmp_path: Path) -> None:
     ]
 
 
+def test_pin_rewrite_steps_run_in_order(tmp_path: Path) -> None:
+    steps = [
+        {"pattern": "^(\\d\\d)(?=\\D)", "replace": "0\\1"},
+        {"pattern": "_(\\d)\\.", "replace": "_00\\1."},
+        {"pattern": "^(\\w+)_(\\w)_(\\d+)\\.(\\d+)$", "replace": "018\\1\\2\\3\\4"},
+    ]
+    cfg = _cfg(tmp_path, api="xlsx", url="https://f.test/l.xlsx", portal=None, dataset=None,
+               county_fips="47035", state="TN", released_on=None, listed_on="listed",
+               date_field="listed", uid="pin",
+               parcel={"kind": "pin", "field": "pin", "county_fips": "47035", "rewrite": steps},
+               parties=[{"role": "debtor", "name": "owner"}])  # fmt: skip
+    book = _xlsx([["Pin", "Owner"], ["77M_L_6.00", "A SMITH PROPERTIES LLC"]])
+    out = _rows_of(lien_adapter_for(load_lien_config(cfg)), {"l.xlsx": book})
+    assert [r["parcel_uid"] for t, r in out if t == "instrument_parcel"] == ["47035-018077ML00600"]
+
+
 def test_links_resolve_against_the_page_base_href(tmp_path: Path) -> None:
     cfg = _cfg(tmp_path, api="xlsx", url="https://c.test/p/d/index.php", portal=None,
                dataset=None, county_fips="13067", state="GA", released_on=None,
@@ -1407,6 +1428,22 @@ def test_pdf_source(tmp_path: Path) -> None:
     assert (str(inst["recorded_on"]), str(inst["principal_amount"])) == ("2026-09-30", "1000.00")
     with pytest.raises(LienConfigError, match="missing"):
         load_lien_config(_cfg(tmp_path, api="pdf", url="https://d.test/x.pdf"))
+
+
+def test_a_list_printed_as_many_tables_is_read_as_one() -> None:
+    head = ["APN", "TOTAL"]
+    tables = [[head, ["1", "2.00"]], [["NOTE"], ["x"]], [], [head, ["2", "3.00"]]]
+    assert same_header_tables(tables) == [head, ["1", "2.00"], ["2", "3.00"]]
+    assert same_header_tables([]) == []
+
+
+def test_pdf_rows_reads_side_by_side_panels() -> None:
+    page = _pdf([(40, 700, "001-1"), (100, 700, "$1.00"), (340, 700, "002-1"), (400, 700, "$2.00"),
+                 (340, 680, "002-2"), (400, 680, "$3.00")])  # fmt: skip
+    got = [r for panel in ((30.0, 330.0), (330.0, 600.0)) for r in
+           pdf_rows(page, ["apn", "amount"], [40], "none", panel=panel)]  # fmt: skip
+    assert [(r["apn"], r["amount"]) for r in got] == [
+        ("001-1", "$1.00"), ("002-1", "$2.00"), ("002-2", "$3.00")]  # fmt: skip
 
 
 def test_pdf_source_with_fixed_columns(tmp_path: Path) -> None:
@@ -2274,6 +2311,32 @@ def test_amendments_are_instruments_linked_to_their_original(tmp_path: Path) -> 
     assert kinds["0001"] == "lien" and kinds["0015"] == "amendment"
 
 
+def test_a_partial_release_with_no_parcel_loads_without_a_link(tmp_path: Path) -> None:
+    """Connecticut: 49 UCC rows are partial releases of collateral and name no parcel; the
+    schema refuses such a link, and one of them stopped the whole source (1985)."""
+    from equity.schema.ids import stable_id
+
+    cfg = yaml.safe_load(_ucc_cfg(tmp_path).read_text())
+    cfg["amendments"]["map"]["PARTIAL RELEASE"] = ["PARTIAL_RELEASE", "partial_release"]
+    cls = lien_adapter_for(load_lien_config(_ucc_cfg(tmp_path, amendments=cfg["amendments"])))
+    row = {"orig": "0001", "debtor": "ACME LLC", "secured": "FIRST BANK"}
+    rows = [
+        {**row, "kind": "ORIG FIN STMT", "number": "0001", "accepted": "1984-02-09"},
+        {**row, "kind": "PARTIAL RELEASE", "number": "0009", "accepted": "1985-06-11"},
+        {**row, "kind": "CONTINUATION", "number": "0010", "accepted": "1985-07-11"},
+    ]
+    fetched = Fetched(cls.source_id, "x", AT, 200, json.dumps({"rows": rows}).encode(), "")
+    con = duckdb.connect()
+    migrate(con, lambda: AT)
+    load_fetched(con, cls(), fetched, tmp_path / "raw", lambda: AT)
+    kinds = dict(con.execute("SELECT instrument_number, doc_type FROM instrument").fetchall())
+    assert kinds["0009"] == "PARTIAL_RELEASE" and len(kinds) == 3
+    assert con.execute("SELECT ref_type FROM instrument_ref").fetchall() == [("extends",)]
+    ((code, detail),) = con.execute("SELECT issue_code, detail FROM data_issue").fetchall()
+    assert code == "partial_release_scope_ambiguous"
+    assert json.loads(detail)["target"] == stable_id(cls.source_id, "lien", "0001")
+
+
 def test_a_filing_s_maturity_date_is_the_latest_lapse_its_rows_print(tmp_path: Path) -> None:
     """Oregon: the filing's first entry (monthly list) and the current secured-party list
     print different lapse dates once a continuation is filed: the later one is the filing's."""
@@ -2697,3 +2760,26 @@ def test_pdf_costs_keeps_only_lines_that_add_up(monkeypatch: pytest.MonkeyPatch)
         ["file", "id", "parcel", "address", "amount"],
         ["s1", "HLTH-2022-000001", "782305131024", "12 TEST ST", "1485.00"],
     ]
+
+
+@pytest.mark.parametrize(
+    ("source", "row", "uids"),
+    [
+        # the same key as the county's own parcel layer; made-up numbers
+        ("oh.guernsey.delinquent_taxes", {"property_number": "99-0001234.500"},
+         ["39059-990001234500"]),
+        ("oh.guernsey.delinquent_taxes", {"property_number": "99-0012"}, [None]),
+        ("oh.marion.sheriff_sales", {"parcel": "99-000123.4500", "parcel_2": "990001234600"},
+         ["39101-99-000123.4500", "39101-99-000123.4600", None, None]),
+        ("tn.montgomery.tax_sale_results", {"map_parcel": "099Z A 001.00"},
+         ["47125-063099ZA00100"]),
+        ("tn.chattanooga.delinquent_tax_suit_2024", {"map_parcel": "999Z Z 016"},
+         ["47065-033999ZZ01600"]),
+    ],
+)  # fmt: skip
+def test_list_parcel_numbers_use_the_parcel_layers_key(
+    source: str, row: dict[str, str], uids: list[str | None]
+) -> None:
+    path = Path(__file__).parents[2] / "config" / "liens" / f"{source}.yaml"
+    adapter = lien_adapter_for(load_lien_config(path))()
+    assert [uid for uid, _ in adapter._parcels(row)] == uids

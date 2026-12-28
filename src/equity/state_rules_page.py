@@ -43,11 +43,30 @@ LABELS = {
     "federal_judgment_lien": "Federal judgment as a lien on land",
     "religious_property_enforcement": "Enforcing against religious-corporation property",
     "admin_judgment_assignment": "Administrative judgments: assignable or saleable",
+    "garnishee_default": "Garnishee fails to answer (default)",
+    "garnishment_traverse_days": "Days to contest the garnishee's answer",
+    "garnishment_wage_exemption": "Wage garnishment exemption",
+    "bank_account_exemption": "Bank account exemption",
+    "charging_order_exclusive": "Charging order is the exclusive remedy (LLC interest)",
+    "single_member_llc_exception": "LLC interest can be foreclosed or sold (single-member)",
     "federal_tax_lien_refiling": "Federal tax lien refiling",
     "federal_tax_collection_period": "Federal tax collection period (years)",
     "bankruptcy_stay_extension": "Bankruptcy stay extension (11 U.S.C. 108(c))",
     "federal_judgment_lien_28usc1962": "Federal judgment lien (28 U.S.C. 1962)",
+    "federal_wage_garnishment_limit": "Federal wage garnishment limit (15 U.S.C. 1673)",
+    "federal_benefit_bank_protection": "Federal benefits in a bank account (31 C.F.R. 212)",
 }
+
+# Garnishment and charging-order keys added 2026-12-25 (buy states first); the page shows
+# which states have a draft value for each.
+GARNISHMENT_KEYS = (
+    "garnishee_default",
+    "garnishment_traverse_days",
+    "garnishment_wage_exemption",
+    "bank_account_exemption",
+    "charging_order_exclusive",
+    "single_member_llc_exception",
+)
 
 _PARAGRAPHS = (
     ("# State rule tables: drafts for the buyer's approval"),
@@ -131,6 +150,29 @@ def _section(title: str, rules: Mapping[str, Mapping[str, Any]]) -> list[str]:
     return out
 
 
+def _coverage(states: Mapping[str, Mapping[str, Any]]) -> list[str]:
+    """Which states have a draft value (not null) for each garnishment / charging-order key."""
+    out = [
+        "## Garnishment and charging orders: which states have a draft value",
+        "",
+        "Draft keys added 2026-12-25, the buy states first. A state not listed is **unknown** "
+        "(null with a note in its section below), not a rule that does not exist.",
+        "",
+        "| Rule | States with a draft value | Unknown |",
+        "|---|---|---|",
+    ]
+    for key in GARNISHMENT_KEYS:
+        filled = sorted(
+            code
+            for code, block in states.items()
+            if key in block["rules"] and block["rules"][key].get("value") is not None
+        )
+        unknown = sum(1 for block in states.values() if key in block["rules"]) - len(filled)
+        out.append(f"| {LABELS[key]} | {', '.join(filled) or '—'} | {unknown} |")
+    out.append("")
+    return out
+
+
 def render(data: Mapping[str, Any], generator_note: bool = True) -> str:
     dates = data.get("researched_on_all") or str(data["researched_on"])
     gen = (
@@ -140,6 +182,8 @@ def render(data: Mapping[str, Any], generator_note: bool = True) -> str:
     )
     lines = [HEADER.format(dates=dates, gen=gen)]
     lines += _section("Federal rules (all states)", data["federal"])
+    if any(key in block["rules"] for block in data["states"].values() for key in GARNISHMENT_KEYS):
+        lines += _coverage(data["states"])
     for code, block in data["states"].items():
         lines += _section(f"{block['name']} ({code})", block["rules"])
     return "\n".join(lines).rstrip("\n") + "\n"

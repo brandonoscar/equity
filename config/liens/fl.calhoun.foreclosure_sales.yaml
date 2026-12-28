@@ -1,0 +1,30 @@
+source_id: fl.calhoun.foreclosure_sales
+state: FL
+county_fips: "12013"
+# Calhoun County Clerk of the Circuit Court (Blountstown), 'Foreclosure Sales': each foreclosure
+# case set for sale, with status, sale date, case number, judgment amount, address and parcel id.
+# Read 2026-12-23: 3 cases, $687,092.61. A foreclosure sale list is LIS_PENDENS dated the day it
+# was read (no filing date is printed). No party is printed: the owner comes from the parcel.
+api: listing
+parser: calhoun_foreclosures
+min_interval_s: 2.0
+url: https://calhounclerk.com/court-services/property-sales/foreclosure-sales/
+listed_on: listed_on
+date_field: listed_on
+uid: case_no
+doc_type: LIS_PENDENS
+doc_type_raw: Calhoun County foreclosure sale
+amount: judgment
+parties: []   # none printed
+parcel:   # '29-1N-08-0000-0002-0100' is '291N08000000020100' in fl.statewide.parcels (2026-12-23)
+  kind: pin
+  field: parcel_id
+  county_fips: "12013"
+  strip: "-"
+extra_pii: [address]
+terms:
+  url: https://calhounclerk.com/privacy-policy/
+  summary: "Calhoun County FL Clerk of the Circuit Court website, public page, no login, CAPTCHA or fee. The privacy policy's terms of use require lawful, intended use, forbid false information, viruses, breaking laws, getting around security and interfering with service, and have the user indemnify the Clerk; nothing on automated access, copying or reuse (read 2026-12-23). robots.txt disallows only /wordpress/wp-admin/, no group for named AI crawlers."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

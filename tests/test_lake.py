@@ -8,10 +8,11 @@ from pathlib import Path
 import pytest
 
 from equity import lake
+from equity.adapters.registry import by_source_id
 from equity.config import doc_types
 from equity.pipeline import run_manifest
 from equity.quality.gates import invariant_violations, provenance_violations
-from equity.schema.migrate import connect
+from equity.schema.migrate import connect, migrate
 
 from .conftest import SYNTHETIC_MANIFEST
 
@@ -81,13 +82,13 @@ def test_build_leaves_a_failed_partition_for_the_next_run(
     monkeypatch.setattr(lake, "WORK", tmp_path / "work")
     monkeypatch.setattr("equity.adapters.registry.by_source_id", lambda sid: Flaky)
     out = tmp_path / "lake" / "test.tiny"
-    with pytest.raises(lake.PartitionsLeft, match="1 partitions left: 00000"):
+    with pytest.raises(lake.PartitionsLeft, match=r"1 parts left \(00000\)"):
         lake.build("test.tiny", raw_dir=tmp_path / "raw")
     assert (out / "_parts" / "00001.json").exists()
     assert not (out / "_counts.json").exists()
     assert not list((tmp_path / "work").glob("*.duckdb*"))
     monkeypatch.setattr(lake, "MAX_SKIPS_IN_A_ROW", 1)
-    with pytest.raises(Refused):
+    with pytest.raises(lake.PartitionsLeft):  # nothing after it to try the site with
         lake.build("test.tiny", raw_dir=tmp_path / "raw")
     down["now"] = False
     assert lake.build("test.tiny", raw_dir=tmp_path / "raw")["parcel"] == 3
@@ -126,17 +127,172 @@ def test_days_left_by_earlier_builds_do_not_stop_the_next_one(
     # Stuck, finished, stuck, new: the finished one between them keeps the count at one.
     (out / "_plan.json").write_text(json.dumps([stuck, first, stuck, second]))
     finished("00001").write_text('{"counts": {}}')
-    with pytest.raises(lake.PartitionsLeft, match="2 partitions left: 00000, 00002"):
+    with pytest.raises(lake.PartitionsLeft, match=r"2 parts left \(00000, 00002\)"):
         lake.build("test.tiny", raw_dir=tmp_path / "raw")
     assert finished("00003").exists()
-    # Two neighbours failing still stop the build before the one after them.
+    # Two neighbours failing: the last of the plan is tried, and it loads, so the site is up and
+    # the days after the bad ones are read.
     finished("00003").unlink()
     (out / "_plan.json").write_text(json.dumps([first, stuck, stuck, second]))
     finished("00000").write_text('{"counts": {}}')
     finished("00001").unlink()
+    with pytest.raises(lake.PartitionsLeft, match=r"2 parts left \(00001, 00002\)"):
+        lake.build("test.tiny", raw_dir=tmp_path / "raw")
+    assert finished("00003").exists()
+    # The last one fails too: the site is down, and nothing between is asked for.
+    finished("00003").unlink()
+    (out / "_plan.json").write_text(json.dumps([first, stuck, stuck, second, stuck]))
     with pytest.raises(Refused):
         lake.build("test.tiny", raw_dir=tmp_path / "raw")
     assert not finished("00003").exists()
+
+
+class _Bad:
+    """A source of `n` partitions; `errors` says which fail, and with what."""
+
+    def __init__(self, n: int, errors: dict[int, Exception], **attrs: object) -> None:
+        from .test_ingest import Planned
+
+        first = next(iter(Planned().partitions()))
+        asked: list[int] = []
+        self.asked = asked
+
+        class Source(Planned):
+            def partitions(self):  # type: ignore[no-untyped-def]
+                yield from ({**first, "n": str(i)} for i in range(n))
+
+            def fetch(self, request):  # type: ignore[no-untyped-def]
+                i = int(request.params["n"])
+                asked.append(i)
+                if i in errors:
+                    raise errors[i]
+                return super().fetch(request)
+
+        for name, value in attrs.items():
+            setattr(Source, name, value)
+        self.source = Source
+
+
+@pytest.fixture
+def bad(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):  # type: ignore[no-untyped-def]
+    """bad(n, errors, **attrs): build such a source; (its error, the parts asked, its folder)."""
+
+    def go(n: int, errors: dict[int, Exception], **attrs: object):  # type: ignore[no-untyped-def]
+        made = _Bad(n, errors, **attrs)
+        monkeypatch.setattr(lake, "LAKE", tmp_path / "lake")
+        monkeypatch.setattr(lake, "WORK", tmp_path / "work")
+        monkeypatch.setattr("equity.adapters.registry.by_source_id", lambda sid: made.source)
+        with pytest.raises(Exception) as caught:  # noqa: PT011 - the test looks at it
+            lake.build("test.tiny", raw_dir=tmp_path / "raw")
+        return caught.value, made.asked, tmp_path / "lake" / "test.tiny"
+
+    return go
+
+
+def test_a_bad_part_is_recorded_and_does_not_block_the_rest(bad) -> None:  # type: ignore[no-untyped-def]
+    error, asked, out = bad(5, {1: ValueError("TESTOWNER ANN has no date")})
+    assert isinstance(error, lake.PartitionsLeft) and asked == [0, 1, 2, 3, 4]
+    done = sorted(p.stem for p in (out / "_parts").iterdir())
+    assert done == ["00000", "00002", "00003", "00004"]
+    assert not (out / "_counts.json").exists()  # never finished with a part missing
+    (left,) = json.loads((out / "_quality" / "left.json").read_text())
+    assert left["part"] == "00001" and left["error"].startswith("ValueError at ")
+    assert "TESTOWNER" not in str(error) + str(left)
+    _, asked, _ = bad(5, {1: ValueError("x")})
+    assert asked == [1]  # the next build asks only for the bad one
+
+
+def test_many_bad_neighbours_do_not_hide_the_parts_after_them(bad) -> None:  # type: ignore[no-untyped-def]
+    error, asked, out = bad(9, {i: ValueError("x") for i in range(1, 6)})
+    assert isinstance(error, lake.PartitionsLeft)
+    assert asked == [0, 1, 2, 3, 8, 4, 5, 6, 7]  # the last one answers, so the rest are read
+    assert len(list((out / "_parts").iterdir())) == 4
+
+
+def test_a_site_that_is_down_is_asked_four_times_and_no_more(bad) -> None:  # type: ignore[no-untyped-def]
+    error, asked, _ = bad(30, {i: TimeoutError("timed out") for i in range(30)})
+    assert isinstance(error, TimeoutError) and asked == [0, 1, 2, 29]
+
+
+@pytest.mark.parametrize("error", [RuntimeError("HTTP 403 from https://x"), MemoryError()])
+def test_a_refusal_or_a_full_machine_stops_at_once(bad, error: Exception) -> None:  # type: ignore[no-untyped-def]
+    raised, asked, _ = bad(5, {1: error})
+    assert raised is error and asked == [0, 1]
+
+
+def test_a_polled_feed_is_read_in_order_or_not_at_all(bad) -> None:  # type: ignore[no-untyped-def]
+    raised, asked, _ = bad(5, {1: ValueError("x")}, append_polls=True)
+    assert isinstance(raised, ValueError) and asked == [0, 1]
+
+
+def test_a_source_that_fails_all_over_stops(bad, monkeypatch: pytest.MonkeyPatch) -> None:  # type: ignore[no-untyped-def]
+    monkeypatch.setattr(lake, "MAX_LEFT", 3)
+    odd = {i: ValueError("x") for i in range(1, 20, 2)}
+    error, asked, _ = bad(20, odd)
+    assert isinstance(error, lake.PartitionsLeft) and asked == [0, 1, 2, 3, 4, 5]
+    # Not when the adapter says such failures are expected: the later parts are still read.
+    error, asked, _ = bad(20, odd, skip_errors=(ValueError,))
+    assert isinstance(error, lake.PartitionsLeft) and asked[-1] == 19
+
+
+def test_a_failed_build_is_named_with_its_reason_and_no_record(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys,  # type: ignore[no-untyped-def]
+) -> None:
+    """run_all prints why a build failed and lists it for lake.yml; the log's own text, which can
+    quote a record, stays out of both."""
+    code = (
+        "import sys; from equity import lake\n"
+        "def build(sid): raise ValueError('TESTOWNER ANN, 1 TEST ST: HTTP 503')\n"
+        "lake.build = build; sys.exit(lake.main(sys.argv[1:]))"
+    )
+    popen = lake.subprocess.Popen
+
+    def planted(argv: list[str], **kw: object):  # type: ignore[no-untyped-def]
+        source = argv[-1]
+        end = {"wv.killed.parcels": "print('TESTOWNER BOB'); import os; os._exit(9)",
+               "wv.good.parcels": "print('fine')"}.get(source, code)  # fmt: skip
+        return popen([argv[0], "-c", end, "build", source], **kw)
+
+    monkeypatch.setattr(lake.subprocess, "Popen", planted)
+    monkeypatch.setattr(lake, "DATA", tmp_path)
+    monkeypatch.setattr(lake, "LAKE", tmp_path / "lake")
+    monkeypatch.setattr(lake, "_host", lambda sid: sid)
+    monkeypatch.setattr(lake, "build_catalog", list)
+    monkeypatch.setattr(lake.time, "sleep", lambda s: None)
+    lake.run_all(3, 0, ["wv.bad.parcels", "wv.good.parcels", "wv.killed.parcels"])
+    out = capsys.readouterr().out
+    listed = (tmp_path / "logs" / lake.FAILED_BUILDS).read_text()
+    assert "done wv.good.parcels rc=0" in out and "wv.good" not in listed
+    assert "wv.bad.parcels: ValueError HTTP 503" in listed and listed.count("\n") == 2
+    assert "wv.killed.parcels: no reason in its log" in listed
+    assert "TESTOWNER" not in out + listed
+    assert "TESTOWNER ANN" in (tmp_path / "logs" / "lake_wv.bad.parcels.log").read_text()
+
+
+def test_lists_saved_by_hand_are_not_hosted() -> None:
+    by_hand = lake.manual_sources()
+    assert {"ca.sco.unclaimed_property", "tx.comptroller.unclaimed_property"} <= by_hand
+    hosted = " ".join(g["sources"] for g in lake.host_groups(Path("no-such-folder"))).split()
+    assert hosted and by_hand.isdisjoint(hosted)
+
+
+def test_a_source_held_for_the_owner_is_not_hosted() -> None:
+    held = "wa.courts.superior_judgments"  # enabled: false until ruled on
+    with pytest.raises(RuntimeError, match="owner ruling pending"):
+        list(by_source_id(held)().partitions())  # type: ignore[abstract]
+    assert held not in lake.match_run_sources() and held not in lake.parcel_sources()
+
+
+def test_a_run_may_name_a_source_before_it_is_registered(
+        monkeypatch: pytest.MonkeyPatch) -> None:  # fmt: skip
+    """Main wired two Ohio lists into a run ahead of their registration (#329)."""
+    from equity.matching.resolve import STATES
+
+    monkeypatch.setitem(STATES["OH-COUNTIES"], "writs", ["oh.nowhere.not_registered"])
+    assert "oh.nowhere.not_registered" not in lake.match_run_sources()
+    assert "oh.nowhere.not_registered" not in lake.parcel_sources()
 
 
 def test_plan_orders_by_priority() -> None:
@@ -334,15 +490,16 @@ def test_only_a_refusal_stops_a_hosted_recorder(
 
     recs = lake.HostedRecorders(frozenset({"wv.a.recorder_index"}), 2, 25, 1800)
     monkeypatch.setattr(lake, "hosted_recorders", lambda: recs)
-    for sid in ("wv.a.recorder_index", "wv.other.recorder_index"):
+    for sid in ("wv.a.recorder_index", "wv.other.recorder_index", "wv.other.parcels"):
         (tmp_path / sid).mkdir()
     mark = tmp_path / "wv.a.recorder_index" / "_stopped.json"
     for passing in (RuntimeError("HTTP 503 from https://x"), TimeoutError("timed out"),
                     AccessDenied("robots.txt disallows https://x")):  # fmt: skip
         lake.note_refusal("wv.a.recorder_index", passing, tmp_path)
         assert not mark.exists(), passing
-    lake.note_refusal("wv.other.recorder_index", RuntimeError("HTTP 403 from https://x"), tmp_path)
-    assert not (tmp_path / "wv.other.recorder_index" / "_stopped.json").exists()  # not listed
+    for sid, stops in (("wv.other.recorder_index", True), ("wv.other.parcels", False)):
+        lake.note_refusal(sid, RuntimeError("HTTP 403 from https://x"), tmp_path)
+        assert (tmp_path / sid / "_stopped.json").exists() is stops  # neither is listed
     for refused in (CaptchaRequired("asks"), RuntimeError("HTTP 403 from https://x")):
         mark.unlink(missing_ok=True)
         lake.note_refusal("wv.a.recorder_index", refused, tmp_path)
@@ -393,7 +550,7 @@ def test_replan_renames_split_parts(tmp_path: Path, monkeypatch: pytest.MonkeyPa
 
 def test_a_part_whose_facts_lack_provenance_is_not_exported(tmp_path: Path) -> None:
     from equity.lake import QualityError, export_part
-    from equity.schema.migrate import connect, migrate
+    from equity.schema.migrate import connect
     from tests.conftest import T0, fixed_clock
 
     db = tmp_path / "w.duckdb"
@@ -417,7 +574,7 @@ def test_a_part_whose_facts_lack_provenance_is_not_exported(tmp_path: Path) -> N
 
 def test_a_clean_part_exports_without_a_quality_report(tmp_path: Path) -> None:
     from equity.lake import export_part
-    from equity.schema.migrate import connect, migrate
+    from equity.schema.migrate import connect
     from tests.conftest import T0, fixed_clock
 
     db = tmp_path / "w.duckdb"

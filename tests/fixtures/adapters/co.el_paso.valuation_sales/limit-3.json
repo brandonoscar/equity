@@ -1,0 +1,23 @@
+{
+ "rows": [
+  {
+   "asr_sale_comment": "Vacant Land; Related Parties / Business",
+   "parcel": "200000348",
+   "saledate": "2022-09-01",
+   "saleprice": "31500"
+  },
+  {
+   "asr_sale_comment": "Vacant Land; Land Classified As Agricult",
+   "parcel": "200000535",
+   "saledate": "2022-09-15",
+   "saleprice": "97000"
+  },
+  {
+   "asr_sale_comment": "Vacant Land; Land Classified As Agricult",
+   "parcel": "200000536",
+   "saledate": "2022-09-15",
+   "saleprice": "80000"
+  }
+ ],
+ "url": "recorded columns: only those the config reads"
+}

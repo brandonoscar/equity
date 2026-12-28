@@ -1463,3 +1463,23 @@ def test_title_report_of_a_parcel(forensic: duckdb.DuckDBPyConnection, tmp_path:
     assert md.startswith("# Title report: 39049-010-1")
     assert "| 2025-09-01 | `oh.cuyahoga.liens:dd1` QUIT CLAIM DEED |" in md
     assert title_report.report(forensic, "no-such-parcel") is None
+
+
+def test_a_recorded_judgment_shows_what_its_entry_says_it_is(tmp_path: Path) -> None:
+    from equity.search import judgment_classes
+    from equity.search_index import index_supplements
+
+    lake, wv = tmp_path / "lake", "wv.testcounty.recorder_index"
+    row = {"filing_kind": "docketed", "source_id": wv, "superseded_at": None}
+    _write(lake, wv, "judgment_lien_filing", [
+        {**row, "instrument_uid": "i1", "judgment_class": "state_money_judgment"},
+        {**row, "instrument_uid": "i2", "judgment_class": "unclear"},
+        {**row, "instrument_uid": "i3", "judgment_class": None},  # no labelling rule
+    ])  # fmt: skip
+    _finish(lake, wv, {"instrument": 3})  # the filings come from a backfill, after the build
+    con = connect(tmp_path / "s.duckdb")
+    index_supplements(con, FileSource(lake), log=lambda _m: None)
+    docs = [(wv, "i1"), (wv, "i2"), (wv, "i3"), ("other", "i1")]
+    assert judgment_classes(con, docs) == {(wv, "i1"): "state_money_judgment",
+                                           (wv, "i2"): "unclear"}  # fmt: skip
+    assert judgment_classes(con, []) == {}

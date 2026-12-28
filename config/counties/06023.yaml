@@ -1,0 +1,28 @@
+source_id: ca.humboldt.parcels
+state: CA
+# Humboldt County Parcel Layer (the county GIS server's public Parcels service; 72,712 rows for
+# 72,275 APNs on 2026-12-23): APN, situs address, Assessor use code and description, year
+# built. NO OWNER NAMES, mailing address or values. Rows sharing an APN keep the lowest OBJECTID.
+layer_url: https://cty-gis-web.co.humboldt.ca.us/server/rest/services/Parcels/Parcels/MapServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.0
+county: {constant: "023"}
+fields:
+  parcel_id: APN_12        # '500-121-001-000' (APN12 '500121001000')
+  situs_line1: FULLADDR
+  situs_city: SITCITY
+  situs_state: {const: CA}
+  situs_zip: SITZIP
+  land_use_code: USECODE
+  land_use_desc: DESCRIPTIO
+  year_built: YEAR_BUILT
+  lat: LAT
+  lon: LON
+value_basis: "The layer has no owner, mailing, value or exemption fields; no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=11cf6a0606ba465fb6b46f256c609110
+  summary: "Humboldt County CA public ArcGIS Server map service (cty-gis-web.co.humboldt.ca.us); free, no login, token or fee. The layer and item descriptions only warn that the data is for planning, not for boundaries or project design; no license, resale or use restriction (read 2026-12-23). cty-gis-web.co.humboldt.ca.us/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

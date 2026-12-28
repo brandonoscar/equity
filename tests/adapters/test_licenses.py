@@ -13,6 +13,7 @@ import pytest
 import yaml
 
 from equity.adapters.base import REGISTRY, Fetched, FetchRequest, register
+from equity.adapters.business_registry import all_registry_adapters
 from equity.adapters.http import Response
 from equity.adapters.licenses import (
     LICENSE_DIR,
@@ -71,8 +72,11 @@ def test_every_config_loads_with_unique_prefixes() -> None:
     prefixes = Counter(c.config.id_prefix for c in adapters if c.config.roles_for is None)
     assert max(prefixes.values()) == 1
     by_id = {c.source_id: c for c in adapters}
+    registries = {c.source_id for c in all_registry_adapters()}
     for cls in adapters:
-        if cls.config.roles_for is not None:
+        if cls.config.roles_for in registries:
+            assert cls.config.id_prefix == ""  # a state registry's ids are stored bare
+        elif cls.config.roles_for is not None:
             owner = by_id[cls.config.roles_for].config
             assert owner.roles_for is None and owner.id_prefix == cls.config.id_prefix
     for cls in adapters:
@@ -644,3 +648,218 @@ def test_chicago_owners_map_to_roles() -> None:
     f = Fetched(cls.source_id, path.as_uri(), AT, 200, path.read_bytes(), "")
     roles = Counter(r.row["role"] for r in cls().normalize(f) if r.table == "business_role")
     assert roles["officer"] > 0 and roles["other"] > 0
+
+
+# -- ArcGIS layers, "C/O" cells and printed titles -------------------------------------------------
+
+LAYER = "https://x.test/arcgis/rest/services/Lic/FeatureServer/0"
+ARC = {
+    "fetch": "arcgis", "urls": [LAYER], "columns": ["num", "dba", "owner", "issued"],
+    "portal": None, "dataset": None, "chunk_rows": 2, "license": {"name": "dba",
+                                                                  "issued_on": "issued"},
+    "holders": [
+        {"role": "other", "title": "OWNER", "name": "owner", "with_type": False,
+         "cut": {"at": "C/O", "keep": "before"}},
+        {"role": "other", "title": "CARE OF", "name": "owner", "last_first": True,
+         "with_type": False, "cut": {"at": "C/O", "keep": "after"},
+         "titles": {"sep": " ", "words": {"PRES": "officer", "MGR": "manager"}}},
+    ],
+    "pii_fields": ["owner", "dba"],
+}  # fmt: skip
+ROWS = [
+    ("L1", "TEST ONE", "TESTCO ALPHA INC C/O TESTOWNER, ANN Q PRES", 1_735_689_600_000),
+    ("L2", "TEST TWO", "TESTOWNER BETA", -86_400_000),
+    ("L2", "TEST TWO", "TESTCO GAMMA LLC C/O TESTOWNER DELTA MGR", -86_400_000),
+    ("L2", "TEST TWO", "TESTCO GAMMA LLC C/O TESTOWNER EPSILON BOSS", None),
+    ("L3", "TEST THREE", "C/O TESTOWNER ZETA", None),
+]
+
+
+class Layer:
+    """An ArcGIS layer of ROWS that answers counts, ordered pages and key ranges."""
+
+    retries = 0
+    backoff_s = 0.0
+
+    def __init__(self) -> None:
+        self.asked: list[dict[str, str]] = []
+        self.keyless = 0  # rows with no key, counted only by "1=1"
+        self.fields = ["OID", "num", "dba", "owner", "issued", "phone"]
+
+    def sleep(self, _s: float) -> None:
+        return None
+
+    def get(self, url: str, params: Any = None) -> Response:
+        p = dict(params or {})
+        self.asked.append(p)
+        if not url.endswith("/query"):
+            types = {"OID": "esriFieldTypeOID", "issued": "esriFieldTypeDate"}
+            meta = {"objectIdField": "OID", "maxRecordCount": 2,
+                    "fields": [{"name": f, "type": types.get(f, "esriFieldTypeString")}
+                               for f in self.fields]}  # fmt: skip
+            return Response(url, 200, json.dumps(meta).encode(), "application/json", AT)
+        rows = [dict(zip(("num", "dba", "owner", "issued"), r, strict=True)) for r in ROWS]
+        for part in p["where"].split(" AND "):
+            if " >= " in part:
+                rows = [r for r in rows if r["num"] >= part.split("'")[1]]
+            elif " < " in part:
+                rows = [r for r in rows if r["num"] < part.split("'")[1]]
+        if p.get("returnCountOnly"):
+            return Response(
+                url,
+                200,
+                json.dumps(
+                    {"count": len(rows) + (self.keyless if p["where"] == "1=1" else 0)}
+                ).encode(),
+                "application/json",
+                AT,
+            )
+        at, n = int(p["resultOffset"]), int(p["resultRecordCount"])
+        want = p["outFields"].split(",")
+        body = {"features": [{"attributes": {k: r[k] for k in want}} for r in rows[at : at + n]],
+                "exceededTransferLimit": at + n < len(rows)}  # fmt: skip
+        return Response(url, 200, json.dumps(body).encode(), "application/json", AT)
+
+
+def test_an_arcgis_row_gives_a_company_a_person_and_a_role(tmp_path: Path) -> None:
+    layer = Layer()
+    a = _adapter(tmp_path, **ARC)(layer)  # type: ignore[arg-type]
+    parts = list(a.partitions())
+    # L2's three rows stay together although a range is about two rows
+    assert [(p["lo"], p["hi"]) for p in parts] == [("L1", "L2"), ("L2", "L3"), ("L3", "")]
+    out = [r for p in parts for r in a.normalize(a.fetch(FetchRequest(p)))]
+    firms = {r.row["sos_id"]: r.row for r in out if r.table == "business"}
+    assert set(firms) == {"ZZ:L1", "ZZ:L2", "ZZ:L3"}
+    assert firms["ZZ:L1"]["formed_on"] == date(2025, 1, 1)
+    who = {r.row["party_id"]: r.row for r in out if r.table == "party"}
+    roles = sorted((r.row["sos_id"], who[r.row["party_id"]]["raw_name"], r.row["role"],
+                    r.row["title"]) for r in out if r.table == "business_role")  # fmt: skip
+    assert roles == [
+        ("ZZ:L1", "TESTCO ALPHA INC", "other", "OWNER"),
+        ("ZZ:L1", "TESTOWNER, ANN Q", "officer", "PRES"),
+        ("ZZ:L2", "TESTCO GAMMA LLC", "other", "OWNER"),
+        ("ZZ:L2", "TESTOWNER BETA", "other", "OWNER"),
+        ("ZZ:L2", "TESTOWNER DELTA", "manager", "MGR"),
+        ("ZZ:L2", "TESTOWNER EPSILON BOSS", "other", "CARE OF"),  # BOSS is not a listed title
+        ("ZZ:L3", "TESTOWNER ZETA", "other", "CARE OF"),
+    ]
+    ann = next(p for p in who.values() if p["raw_name"] == "TESTOWNER, ANN Q")
+    assert (ann["first_name"], ann["middle"], ann["last_name"]) == ("ANN", "Q", "TESTOWNER")
+    assert not any("phone" in p.get("outFields", "") for p in layer.asked)
+    assert a.health().ok and a.source_row()["access_method"] == "arcgis"
+
+
+def test_a_layer_that_lost_a_field_or_a_key_is_refused(tmp_path: Path) -> None:
+    layer = Layer()
+    layer.keyless = 1
+    with pytest.raises(RuntimeError, match="1 rows have no num"):
+        list(_adapter(tmp_path, **ARC)(layer).partitions())  # type: ignore[arg-type]
+    layer = Layer()
+    layer.fields.remove("owner")
+    a = _adapter(tmp_path, **ARC)(layer)  # type: ignore[arg-type]
+    with pytest.raises(RuntimeError, match=r"no field \['owner'\]"):
+        list(a.partitions())
+    assert not a.health().ok
+
+
+@pytest.mark.parametrize(
+    ("change", "problem"),
+    [
+        ({"columns": ["num", "Phone_No"]}, "never ask for phone"),
+        ({"columns": ["num", "EMail"]}, "never ask for phone"),
+        ({"columns": ["dba"]}, "the key among them"),
+        ({"holders": [{"name": "owner", "cut": {"at": "C/O"}}]}, "cut is"),
+        ({"holders": [{"name": "owner", "titles": {"sep": "-", "words": {"X": "boss"}}}]},
+         "titles is"),
+        ({"holders": [{"parts": {"last": "dba"}, "cut": {"at": "C/O", "keep": "after"}}]},
+         "work on name columns"),
+    ],
+)  # fmt: skip
+def test_bad_arcgis_configs_are_refused(
+    tmp_path: Path, change: dict[str, Any], problem: str
+) -> None:
+    with pytest.raises(LicenseConfigError, match=problem):
+        _adapter(tmp_path, **{**ARC, **change})
+
+
+def test_several_titles_are_split_only_when_every_one_is_listed() -> None:
+    spec = HolderSpec.parse({"name": "n", "last_first": True, "titles": {
+        "sep": " - ", "words": {"MANAGER": "manager", "MANAGING MEMBER": "manager"}}})  # fmt: skip
+    got, row = spec.titled({"n": "TESTOWNER, ANN - Manager, Managing Member, Manager"})
+    assert (row["n"], got.role, got.title) == (
+        "TESTOWNER, ANN", "manager", "MANAGER, MANAGING MEMBER")  # fmt: skip
+    comma = HolderSpec.parse({"name": "n", "titles": {
+        "sep": ",", "words": {"PRESIDENT": "officer", "OWNER": "member"}}})  # fmt: skip
+    got, row = comma.titled({"n": "ANN TESTOWNER, President, Owner"})
+    assert (row["n"], got.role, got.title) == ("ANN TESTOWNER", "officer", "PRESIDENT, OWNER")
+    assert comma.titled({"n": "TESTOWNER, JR"})[1]["n"] == "TESTOWNER, JR"
+    for cell in ("TESTCO - WEST", "TESTOWNER, ANN - Manager, Wizard", "TESTOWNER"):
+        got, row = spec.titled({"n": cell})
+        assert row["n"] == cell and got.title is None
+    assert spec.titled({"n": None})[0] is spec
+
+
+def test_a_company_in_the_last_name_column_has_no_name_parts() -> None:
+    spec = HolderSpec.parse({"parts": {"first": "f", "last": "l"}})
+    got = holder_of({"l": "TESTCO ALPHA LLC"}, spec)
+    assert got is not None and got[0] == "TESTCO ALPHA LLC" and got[1]["last_name"] is None
+    person = holder_of({"f": "ANN", "l": "TESTOWNER"}, spec)
+    assert person is not None and person[1]["last_name"] == "TESTOWNER"
+
+
+def test_a_fixture_keeps_the_mark_and_the_title_but_no_name(tmp_path: Path) -> None:
+    cls = _adapter(tmp_path, **ARC)
+    rows = [{"num": n, "dba": d, "owner": o, "issued": None} for n, d, o, _ in ROWS]
+    out = json.loads(cls.scrub_fixture(canonical_json({"rows": rows})))["rows"]
+    assert " C/O TESTOWNER " in out[0]["owner"] and out[0]["owner"].endswith(" PRES")
+    text = json.dumps(out)
+    assert not any(x in text for x in ("ALPHA", "ANN", "BETA", "DELTA", "ZETA", "TEST ONE"))
+
+
+def test_oregon_officers_join_the_registry_business() -> None:
+    cls = next(c for c in all_license_adapters() if c.source_id == "or.sos.nonprofit_officers")
+    path = next((FIX / cls.source_id).glob("*.json"))
+    out = list(cls().normalize(Fetched(cls.source_id, "x", AT, 200, path.read_bytes(),
+                                       "application/json")))  # fmt: skip
+    roles = [r.row for r in out if r.table == "business_role"]
+    assert roles and {r["role"] for r in roles} == {"officer"}
+    assert {r["title"] for r in roles} == {"PRESIDENT", "SECRETARY"}
+    printed = {r["registry_number"] for r in json.loads(path.read_bytes())["rows"]}
+    assert {r["sos_id"] for r in roles} <= printed  # the registry's own id, no prefix
+    assert not any(r.table == "business" for r in out)
+
+
+def test_a_line_printed_before_the_header_is_skipped(tmp_path: Path) -> None:
+    text = b'"Updated Sunday"\nnum,dba,holder\n1,TEST ONE,"TESTOWNER, ANN"\n\n'
+    over: dict[str, Any] = {"fetch": "csv", "urls": ["https://x.test/f.csv"], "portal": None,
+                            "dataset": None, "skip_lines": 1}  # fmt: skip
+
+    class File:
+        def get(self, url: str, params: Any = None) -> Response:
+            return Response(url, 200, text, "text/csv", AT)
+
+    a = _adapter(tmp_path, **over)(File())  # type: ignore[arg-type]
+    (part,) = a.partitions()
+    rows = json.loads(a.fetch(FetchRequest(part)).content)["rows"]
+    assert rows == [{"num": "1", "dba": "TEST ONE", "holder": "TESTOWNER, ANN"}]
+    with pytest.raises(LicenseConfigError, match="skip_lines"):
+        _adapter(tmp_path, **{**over, "chunk_bytes": 100})
+
+
+def test_a_person_with_two_offices_keeps_both_titles_when_asked(tmp_path: Path) -> None:
+    rows = [{"num": "1", "dba": "TEST ONE", "holder": "TESTOWNER, ANN", "office": o}
+            for o in ("PRESIDENT", "SECRETARY", "PRESIDENT")]  # fmt: skip
+    over: dict[str, Any] = {
+        "license": {"name": "dba"},
+        "holders": [
+            {"role": "officer", "title_field": "office", "name": "holder", "with_type": False}
+        ],
+    }
+    f = Fetched("zz.test.licenses", "x", AT, 200, canonical_json({"rows": rows}), "")
+
+    def titles(**more: Any) -> list[str]:
+        got = _adapter(tmp_path, **over, **more)().normalize(f)
+        return [r.row["title"] for r in got if r.table == "business_role"]
+
+    assert titles() == ["PRESIDENT"]  # lists stored before stay as they were
+    assert titles(join_titles=True) == ["PRESIDENT; SECRETARY"]

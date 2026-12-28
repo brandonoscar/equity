@@ -1,0 +1,85 @@
+{
+ "rows": [
+  {
+   "buyer": "TESTOWNER 34B4B6",
+   "case_number": "24-01204",
+   "parcel_ids": "70449302885913",
+   "property_address": "8336 TEST ST",
+   "result": "Sheriff's sale, sold to a buyer",
+   "sale_date": "2026-01-09",
+   "sold_for": "233,000.00",
+   "sold_to": "TESTOWNER F452A3"
+  },
+  {
+   "buyer": "TESTOWNER A4B59A LLC",
+   "case_number": "24-01789",
+   "parcel_ids": "66530908982624",
+   "property_address": "6588 TEST ST",
+   "result": "Sheriff's sale, sold to a buyer",
+   "sale_date": "2026-01-09",
+   "sold_for": "161,000.00",
+   "sold_to": "TESTOWNER 9C52FE LLC"
+  },
+  {
+   "buyer": "TESTOWNER 6242C6 LLC",
+   "case_number": "24-02705",
+   "parcel_ids": "15530748358257",
+   "property_address": "8772 TEST ST",
+   "result": "Sheriff's sale, sold to a buyer",
+   "sale_date": "2026-01-09",
+   "sold_for": "85,000.00",
+   "sold_to": "TESTOWNER 6C570A LLC"
+  },
+  {
+   "buyer": "",
+   "case_number": "24-13811",
+   "parcel_ids": "53445000271531",
+   "property_address": "3232 TEST ST",
+   "result": "Sheriff's sale, sold to the plaintiff",
+   "sale_date": "2026-01-09",
+   "sold_for": "236,500.00",
+   "sold_to": "TESTOWNER 4E7F9C"
+  },
+  {
+   "buyer": "TESTOWNER 3C92CE LLC",
+   "case_number": "25-00271",
+   "parcel_ids": "43533703124108",
+   "property_address": "833 TEST ST",
+   "result": "Sheriff's sale, sold to a buyer",
+   "sale_date": "2026-01-09",
+   "sold_for": "442,000.00",
+   "sold_to": "TESTOWNER 1C5C62 LLC"
+  },
+  {
+   "buyer": "TESTOWNER 1C4810",
+   "case_number": "25-01879",
+   "parcel_ids": "66439916947385",
+   "property_address": "8656 TEST ST",
+   "result": "Sheriff's sale, sold to a buyer",
+   "sale_date": "2026-01-09",
+   "sold_for": "280,555.00",
+   "sold_to": "TESTOWNER 63E4F4"
+  },
+  {
+   "buyer": "",
+   "case_number": "25-04030",
+   "parcel_ids": "76542008786273",
+   "property_address": "7514 TEST ST",
+   "result": "Sheriff's sale, sold to the plaintiff",
+   "sale_date": "2026-01-09",
+   "sold_for": "32,000.00",
+   "sold_to": "TESTOWNER 4E7F9C"
+  },
+  {
+   "buyer": "TESTOWNER 653ED4 INC",
+   "case_number": "25-11924",
+   "parcel_ids": "17531738273192",
+   "property_address": "1958 TEST ST",
+   "result": "Sheriff's sale, sold to a buyer",
+   "sale_date": "2026-01-09",
+   "sold_for": "161,000.00",
+   "sold_to": "TESTOWNER C022D9 INC"
+  }
+ ],
+ "url": "https://www.berkspa.gov/departments/sheriff/real-estate-executions"
+}

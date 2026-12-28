@@ -296,6 +296,50 @@ def test_listing_snapshots_build_a_day_to_day_history(tmp_path: Path) -> None:
     assert hist["c"] == ("P-c", "2026-11-23", 1, True, 300.0, 0)
 
 
+def _empty(src: Path) -> None:
+    for table in ("instrument", "instrument_parcel"):
+        for f in (src / table).iterdir():
+            f.unlink()
+
+
+def _saved_day(lake: Path, day: str, rows: list[tuple[str, int]]) -> None:
+    """A list's snapshot of one day, written by the refresh itself; no rows: an empty list."""
+    src = lake / "zz.sale"
+    _listing_day(src, rows or [("x", 1)])
+    if not rows:
+        _empty(src)
+    for table in ("instrument", "instrument_parcel"):
+        refresh.snapshot_table(src, table, src / "_snapshots" / day / f"{table}.parquet")
+
+
+def test_a_day_with_an_empty_list_does_not_break_the_history(tmp_path: Path) -> None:
+    """It is a day like any other: what was listed the day before dropped, and what is listed
+    the day after appeared."""
+    rule = refresh.Rule(("zz.sale",), (), timedelta(hours=24), "listing", "instrument")
+    _built(tmp_path / "zz.sale")
+    out = tmp_path / "d"
+
+    def seen() -> tuple[object, object]:
+        summary = refresh.listings(tmp_path, [rule], out)["sources"]["zz.sale"]
+        rows = duckdb.sql(
+            "SELECT listing_key, on_latest, days_seen FROM "
+            f"'{out}/sale_listing_history.parquet' ORDER BY 1"
+        )
+        return summary, rows.fetchall()
+
+    _saved_day(tmp_path, "2026-12-01", [])
+    assert seen() == ({"latest": "2026-12-01", "listed": 0, "appeared": 0, "dropped": 0}, [])
+    _saved_day(tmp_path, "2026-12-02", [("a", 100), ("b", 200)])
+    assert seen() == ({"latest": "2026-12-02", "listed": 2, "appeared": 2, "dropped": 0},
+                      [("a", True, 1), ("b", True, 1)])  # fmt: skip
+    _saved_day(tmp_path, "2026-12-03", [])
+    assert seen() == ({"latest": "2026-12-03", "listed": 0, "appeared": 0, "dropped": 2},
+                      [("a", False, 1), ("b", False, 1)])  # fmt: skip
+    _saved_day(tmp_path, "2026-12-04", [("b", 200)])
+    assert seen() == ({"latest": "2026-12-04", "listed": 1, "appeared": 1, "dropped": 0},
+                      [("a", False, 1), ("b", True, 2)])  # fmt: skip
+
+
 def test_listing_without_parcel_links_still_snapshots(tmp_path: Path) -> None:
     rule = refresh.Rule(("zz.sale",), (), timedelta(hours=24), "listing", "instrument")
     src = tmp_path / "zz.sale"
@@ -340,6 +384,11 @@ def test_main_due_start_finish_listings(
 
     monkeypatch.setattr("equity.adapters.registry.by_source_id", lambda sid: Planned)
     _built(tmp_path / "ny.dtf.tax_warrants")
+
+    def nothing_stored(key: str, n: int) -> bytes:
+        raise FileNotFoundError(key)
+
+    monkeypatch.setattr(refresh, "StoredTail", lambda store: nothing_stored)
     args = ["--lake", str(tmp_path), "--now", "2026-11-23T12:00:00"]
     assert refresh.main([*args, "due", "--mode", "rebuild", "--limit", "5"]) == 0
     assert capsys.readouterr().out.strip() == "ny.dtf.tax_warrants"
@@ -363,11 +412,44 @@ def test_finish_records_the_counts_it_replaced(
     src = tmp_path / "test.tiny"
     _built(src, NOW - timedelta(days=8))
     refresh.start("test.tiny", tmp_path, NOW, _rule())
-    (src / "_counts.json").write_text('{"instrument": 3}')  # the rebuild finished
+    _listing_day(src, [("a", 1), ("b", 2), ("c", 3)])  # the rebuild finished
+    (src / "_counts.json").write_text('{"instrument": 3, "instrument_parcel": 3}')
     rec = refresh.finish("test.tiny", tmp_path, NOW, _rule())
     assert rec is not None
     assert rec["previous"] == {"at": (NOW - timedelta(days=8)).isoformat(),
                                "counts": {"instrument": 1}}  # fmt: skip
     assert not (src / refresh.BEFORE).exists()
     again = refresh.finish("test.tiny", tmp_path, NOW + timedelta(days=7), _rule())
-    assert again is not None and again["previous"]["counts"] == {"instrument": 3}
+    assert again is not None and again["previous"]["counts"]["instrument"] == 3
+
+
+def test_sources_whose_last_build_did_not_finish_go_in_the_second_lane(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    now = datetime(2026, 12, 27, tzinfo=UTC)
+    for sid in ("zz.slow", "zz.empty", "zz.new"):
+        (tmp_path / sid).mkdir()
+    refresh.record_failure(tmp_path / "zz.slow", now, "build not finished", "0 of 18 parts built")
+    refresh.record_failure(tmp_path / "zz.empty", now, "empty", "instrument: 104 -> 0 rows")
+    ids = ["zz.slow", "zz.empty", "zz.new"]
+    assert refresh.lanes(tmp_path, ids) == (["zz.empty", "zz.new"], ["zz.slow"])
+    args = ["--lake", str(tmp_path), "lane"]
+    assert refresh.main([*args, "first", *ids]) == 0
+    assert capsys.readouterr().out == "zz.empty zz.new\n"
+    assert refresh.main([*args, "retry", *ids]) == 0
+    assert capsys.readouterr().out == "zz.slow\n"
+
+
+def test_held_sources_are_never_listed_as_due(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """The refresh workflow builds what `due` prints: a held source keeps its cadence but is
+    left alone, and every held id is a registered source with a rule."""
+    held = refresh.held()
+    rules = refresh.rules()
+    assert held <= set(refresh.registered())
+    assert all(refresh.rule_for(s, rules) for s in held)
+    monkeypatch.setattr(refresh, "due", lambda *_: ["a.free", "b.held"])
+    monkeypatch.setattr(refresh, "held", lambda: frozenset({"b.held"}))
+    assert refresh.main(["--lake", str(tmp_path), "due"]) == 0
+    assert capsys.readouterr().out.split() == ["a.free"]

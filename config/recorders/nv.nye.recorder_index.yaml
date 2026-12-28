@@ -24,8 +24,8 @@
 #    configs have it), state tax liens, and federal tax liens with the United States as
 #    creditor. Reviewed lexicon mappings are kept as they are (a full reconveyance and a bare
 #    satisfaction stay OTHER);
-#  - NV: which recorded documents are judgment liens under NV law is not
-#    settled here; no judgment_filings.yaml entry until it is.
+#  - NV: a recorded judgment is the lien (NRS 17.150(2)); it is listed in
+#    config/judgment_filings.yaml.
 platform: tyler_selfservice
 source_id: nv.nye.recorder_index
 name: Nye County, NV official public records index (Tyler Self-Service)

@@ -1,0 +1,230 @@
+{
+ "rows": [
+  {
+   "amount": "$ 6,793.92",
+   "certificate": "849 of 2019",
+   "note": "",
+   "owner_s_name": "TESTOWNER 6F7E42",
+   "parcel_number": "R05725-553",
+   "sale_date": "2022-12-12",
+   "tda": "22-034"
+  },
+  {
+   "amount": "$ 2,269.01",
+   "certificate": "518 of 2019",
+   "note": "",
+   "owner_s_name": "TESTOWNER 0C580C",
+   "parcel_number": "R04145-000",
+   "sale_date": "2023-01-09",
+   "tda": "22-036"
+  },
+  {
+   "amount": "$ 5,429.44",
+   "certificate": "1222 of 2020",
+   "note": "",
+   "owner_s_name": "TESTOWNER 30ED19",
+   "parcel_number": "R08161-000",
+   "sale_date": "2023-04-10",
+   "tda": "23-001"
+  },
+  {
+   "amount": "$ 3,427.23",
+   "certificate": "1223 of 2020",
+   "note": "",
+   "owner_s_name": "TESTOWNER 6878E6",
+   "parcel_number": "R08162-000",
+   "sale_date": "2023-04-10",
+   "tda": "23-002"
+  },
+  {
+   "amount": "$ 1,962.44",
+   "certificate": "1224 of 2020",
+   "note": "",
+   "owner_s_name": "TESTOWNER 6878E6",
+   "parcel_number": "R08163-000",
+   "sale_date": "2023-04-10",
+   "tda": "23-003"
+  },
+  {
+   "amount": "$ 3,465.20",
+   "certificate": "681 of 2020",
+   "note": "",
+   "owner_s_name": "TESTOWNER 32F5F3",
+   "parcel_number": "R05328-000",
+   "sale_date": "2023-04-10",
+   "tda": "23-004"
+  },
+  {
+   "amount": "$ 22,263.16",
+   "certificate": "",
+   "note": "",
+   "owner_s_name": "TESTOWNER A67191",
+   "parcel_number": "R10184-215",
+   "sale_date": "2023-06-12",
+   "tda": "23-009"
+  },
+  {
+   "amount": "$ 24,971.76",
+   "certificate": "",
+   "note": "",
+   "owner_s_name": "TESTOWNER 0F2D4A",
+   "parcel_number": "R06560-336",
+   "sale_date": "2023-06-12",
+   "tda": "23-010"
+  },
+  {
+   "amount": "$ 6,481.22",
+   "certificate": "",
+   "note": "",
+   "owner_s_name": "TESTOWNER 2CF25E",
+   "parcel_number": "R08323-300",
+   "sale_date": "2023-06-12",
+   "tda": "23-013"
+  },
+  {
+   "amount": "$ 655.77",
+   "certificate": "",
+   "note": "",
+   "owner_s_name": "TESTOWNER 5CF088",
+   "parcel_number": "R01766-556",
+   "sale_date": "2023-06-12",
+   "tda": "23-018"
+  },
+  {
+   "amount": "$ 2,236.10",
+   "certificate": "",
+   "note": "",
+   "owner_s_name": "TESTOWNER 83B9C1",
+   "parcel_number": "R03191-000",
+   "sale_date": "2023-06-12",
+   "tda": "23-019"
+  },
+  {
+   "amount": "$ 5,685.13",
+   "certificate": "",
+   "note": "",
+   "owner_s_name": "TESTOWNER 637953",
+   "parcel_number": "R03142-500",
+   "sale_date": "2023-08-14",
+   "tda": "23-029"
+  },
+  {
+   "amount": "$ 1,298.97",
+   "certificate": "",
+   "note": "",
+   "owner_s_name": "TESTOWNER 33230E",
+   "parcel_number": "R05098-000",
+   "sale_date": "2023-12-11",
+   "tda": "23-037"
+  },
+  {
+   "amount": "$ 1,954.71",
+   "certificate": "",
+   "note": "",
+   "owner_s_name": "TESTOWNER ACCC1D",
+   "parcel_number": "R08142-000",
+   "sale_date": "2024-01-08",
+   "tda": "23-043"
+  },
+  {
+   "amount": "$ 5,090.03",
+   "certificate": "",
+   "note": "",
+   "owner_s_name": "TESTOWNER DC004B",
+   "parcel_number": "R01098-136",
+   "sale_date": "2024-01-08",
+   "tda": "23-044"
+  },
+  {
+   "amount": "$ 2,624.99",
+   "certificate": "",
+   "note": "",
+   "owner_s_name": "TESTOWNER 17CDBF",
+   "parcel_number": "R01771-450",
+   "sale_date": "2024-05-13",
+   "tda": "24-004"
+  },
+  {
+   "amount": "$ 3,940.95",
+   "certificate": "",
+   "note": "",
+   "owner_s_name": "TESTOWNER E4FB42 LLC",
+   "parcel_number": "R01766-532",
+   "sale_date": "2024-05-13",
+   "tda": "24-005"
+  },
+  {
+   "amount": "$ 5,913.50",
+   "certificate": "",
+   "note": "",
+   "owner_s_name": "TESTOWNER 771794",
+   "parcel_number": "R02801-000",
+   "sale_date": "2024-06-10",
+   "tda": "24-008"
+  },
+  {
+   "amount": "$ 106.38",
+   "certificate": "",
+   "note": "",
+   "owner_s_name": "TESTOWNER 3CC6C8",
+   "parcel_number": "R03930-200",
+   "sale_date": "2024-06-10",
+   "tda": "24-010"
+  },
+  {
+   "amount": "$ 1,577.62",
+   "certificate": "",
+   "note": "",
+   "owner_s_name": "TESTOWNER 515DB9",
+   "parcel_number": "R09595-916",
+   "sale_date": "2024-07-08",
+   "tda": "24-012"
+  },
+  {
+   "amount": "$ 437.57",
+   "certificate": "",
+   "note": "",
+   "owner_s_name": "TESTOWNER 85D57D LLC",
+   "parcel_number": "R01766-534",
+   "sale_date": "2024-07-08",
+   "tda": "24-013"
+  },
+  {
+   "amount": "$ 21,413.07",
+   "certificate": "",
+   "note": "",
+   "owner_s_name": "TESTOWNER 853820",
+   "parcel_number": "R05686-150",
+   "sale_date": "2024-07-08",
+   "tda": "24-015"
+  },
+  {
+   "amount": "$ 19,701.30",
+   "certificate": "",
+   "note": "",
+   "owner_s_name": "TESTOWNER F59143",
+   "parcel_number": "R06562-309",
+   "sale_date": "2024-08-12",
+   "tda": "24-024"
+  },
+  {
+   "amount": "$ 22,934.32",
+   "certificate": "",
+   "note": "",
+   "owner_s_name": "TESTOWNER F59143",
+   "parcel_number": "R06562-312",
+   "sale_date": "2024-08-12",
+   "tda": "24-025"
+  },
+  {
+   "amount": "$ 22,144.86",
+   "certificate": "",
+   "note": "",
+   "owner_s_name": "TESTOWNER CE3BA8",
+   "parcel_number": "R09486-752",
+   "sale_date": "2024-08-12",
+   "tda": "24-026"
+  }
+ ],
+ "url": "https://taylorclerk.com/departments/tax-deeds-surplus/"
+}
