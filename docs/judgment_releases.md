@@ -14,7 +14,8 @@ A satisfaction can pay a judgment when all of these hold:
 - it was recorded on or after the judgment;
 - it cites nothing, and nothing cites the judgment;
 - its wording does not say it pays something else: mortgage, deed of trust, tax lien (`FTL`,
-  `STL`), mechanic's lien, or a termination (`OTHER_WORDING`);
+  `STL`), mechanic's lien, lis pendens, tax certificate (delinquency), or a termination
+  (`OTHER_WORDING`);
 - the judgment does not read `(satisfied)`.
 
 Each such pair gets a tie level:
@@ -89,6 +90,27 @@ Command: `python -m equity.matching.judgment_releases <lake> <sources...>`.
 - **The wrong call** checked by hand (test citations hidden) was a satisfaction that paid
   another judgment between the same two parties.
 
+## Second hidden-citation test: Okeechobee FL
+
+Okeechobee is the one Florida clerk index on hand whose satisfactions cite what they release
+(13,876 citations), so the same test runs there.
+
+| | test citations hidden | every citation hidden |
+|---|---:|---:|
+| test satisfactions / judgments | 202 / 198 | 202 / 198 |
+| judgments called paid | 235 | 261 |
+| right / wrong | 108 / 2 | 106 / 2 |
+| **precision where scorable** | **98.2%** | **98.1%** |
+| one_of_n / unclear | 326 / 11 | 501 / 28 |
+| satisfaction named: right of named | 97 of 97 | 95 of 95 |
+
+- **Hand check of the 127 unscorable calls:**
+  - all generic SATISFACTION or RELEASE;
+  - none could pay another lien or paper of the same parties;
+  - 18 share their parties with another judgment: 15 of those were in the same group and
+    also called paid, and the other 4 judgments were already paid by a citing satisfaction.
+- So both tests pass the 97% bar: Texas 99.8%, Okeechobee 98.2%.
+
 ## Hand check of the calls the test can't score
 
 Every one of the 218 Texas judgments called paid but not in the truth set (217 unscorable plus
@@ -162,11 +184,42 @@ Hand check of the Florida paid calls:
   - 8 Santa Rosa creditors are government bodies.
 - **Not scored in Florida.** Florida has no citations to hide, so precision there isn't
   measured. Texas is the only score.
+- **Texas: a random 100** paid calls read the same way:
+  - debtor names identical: 90;
+  - creditor names identical: 84. The rest are spelling variants of the same business ("&"
+    vs "AND", "BANK OF" vs "BANK", a missing "NA" or "LP") or add a second co-creditor;
+  - 23 satisfactions are worded as judgment releases;
+  - gaps from 1 day to years, median about 430 days;
+  - 9 creditors are government bodies.
 - **Duval** needs its party tables (3.9 GB). That is past the 5 GB download limit for this
   piece, so only its wording is counted.
 - **Brevard's one_of_n groups** are mostly two or three judgments by one debt buyer against
   one debtor with a single satisfaction. A masked sample of 8 were all like this. They stay
   one of N.
+
+## Five more Florida counties
+
+The same rule on the five smallest Florida clerk indexes in storage (small enough for the
+download limit):
+
+| | Martin | Gadsden | Okaloosa | Wakulla | Okeechobee |
+|---|---:|---:|---:|---:|---:|
+| satisfactions and releases | 291 | 9,977 | 17,573 | 13,965 | 13,894 |
+| judgments | 76 | 7,188 | 6,635 | 4,463 | 6,733 |
+| satisfactions in a judgment pair | 0 | 473 | 127 | 498 | 226 |
+| paid, by matching parties | 0 | 249 | 87 | 210 | 125 |
+| one of N paid | 0 | 422 | 74 | 567 | 152 |
+| unclear | 0 | 5 | 0 | 16 | 6 |
+
+- Okeechobee's figures here use every citation; its paid calls are on judgments no
+  satisfaction cites.
+- Martin's index is partial (1.3 MB stored), so it has no pairs.
+- Gadsden's wording names the paper ("SATISFACTION OF MORTGAGE", "SATISFACTION OF
+  JUDGMENT"), so its mortgage payoffs are excluded by wording.
+- Okaloosa's wording includes "RELEASE LIS PENDENS" and "CERTIFICATE OF DELINQUENCY RELEASE".
+  These now count as paying something else. No judgment's status changed.
+- Still not run, because their data would pass the download limit: Highlands, Osceola,
+  Walton, Indian River, Citrus, Volusia and Duval.
 
 ## Known limits
 

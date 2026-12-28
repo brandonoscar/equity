@@ -138,7 +138,15 @@ def test_a_satisfaction_of_mortgage_by_name_pays_no_judgment():
 
 
 @pytest.mark.parametrize(
-    "wording", ["RELEASE FTL", "RELEASE STATE TAX LIEN", "RELEASE OF MECHANICS LIEN", "TERMINATION"]
+    "wording",
+    [
+        "RELEASE FTL",
+        "RELEASE STATE TAX LIEN",
+        "RELEASE OF MECHANICS LIEN",
+        "TERMINATION",
+        "RELEASE LIS PENDENS",
+        "CERTIFICATE OF DELINQUENCY RELEASE",
+    ],
 )
 def test_a_release_worded_for_another_lien_pays_no_judgment(wording):
     # Lubbock TX: tax-lien releases between a judgment's parties were tied to the judgment

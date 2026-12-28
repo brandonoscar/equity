@@ -16,8 +16,8 @@ A satisfaction S may pay a judgment J (a candidate pair) when all of these hold:
     recorded assignment that cites J;
   - neither is already tied by a citation (a satisfaction that cites anything, and a judgment
     a satisfaction cites, take no part), J is not already printed as satisfied, and S's own
-    wording does not name a mortgage, deed of trust, tax lien or mechanic's lien, nor read as a
-    termination (OTHER_WORDING).
+    wording does not name a mortgage, deed of trust, tax lien, mechanic's lien, lis pendens or
+    tax certificate (delinquency), nor read as a termination (OTHER_WORDING).
 
 One satisfaction closes one judgment, and one judgment is closed by at most one. Pairings are
 resolved as release_links does: a judgment is called paid only when every pairing that ties the
@@ -83,15 +83,17 @@ OTHER_LIENS = (
 # satisfaction and after the judgment (a lawsuit's earlier papers are not paid), or whose wording
 # says judgment, may be what it pays.
 OTHER_PAPERS = ("OTHER",)
-OTHER_WORDING = r"MORTG|MTG|DEED OF TRUST|TAX LIEN|\bFTL\b|\bSTL\b|MECHANIC|TERMINAT"
+OTHER_WORDING = (
+    r"MORTG|MTG|DEED OF TRUST|TAX LIEN|\bFTL\b|\bSTL\b|MECHANIC|TERMINAT|LIS PENDENS|DELINQUEN"
+)
 # Roles naming each side, as sources print them on judgments, satisfactions and other liens.
 DEBTOR_ROLES = ("debtor", "borrower", "defendant", "grantor")
 CREDITOR_ROLES = ("creditor", "lender", "plaintiff", "grantee")
 
 # The hidden-citation test's result decides the paid label (docs/judgment_releases.md):
 # 'paid_parties' once at least 97% of judgments called paid are right, else 'maybe_paid'.
-# Lubbock and Tom Green TX, 2026-12-28: 658 of 659 scored right (99.8%); 661 of 664 (99.5%)
-# with every satisfaction's citation hidden.
+# 2026-12-28: Lubbock and Tom Green TX 653 of 654 scored right (99.8%), Okeechobee FL 108 of
+# 110 (98.2%); about the same with every satisfaction's citation hidden.
 PAID_STATUS = "paid_parties"
 
 BASIS = {1: "creditor", 2: "assignee", 4: "doubt", 6: "other_lien"}
