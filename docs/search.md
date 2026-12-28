@@ -263,7 +263,10 @@ can have hundreds): the right name comes back, and `--state` or `--kind` narrows
   gets no row: senior debt there is unknown, not zero. Where under 95% of the loaded mortgages
   are tied to a parcel (`mortgage_search` = `partly_searched`; rule in
   `equity.mortgage_search`, counts per county in `v_mortgage_search`), `equity_est` is NULL
-  too, and `equity_partial_est` holds the value less the mortgages that were found. Net equity stays gross value minus recorded open
+  too, and `equity_partial_est` holds the value less the mortgages that were found.
+  `mortgage_check` answers for the one property: `searched`, `possible_mortgage` (a mortgage that
+  names no parcel could be on it: `v_possible_mortgages`, filtered on `parcel_uid`) or `unknown`
+  (`docs/mortgage_search.md`). It does not change `equity_est`. Net equity stays gross value minus recorded open
   mortgages: delinquent property tax is shown beside it, never netted from it
   (`parcel_equity.tax_delinquency_listings`, `leads.tax_delinquent_parcels`: counts of the
   `tax_delinquencies` listings, which print no amount).

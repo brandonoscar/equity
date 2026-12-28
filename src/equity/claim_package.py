@@ -171,6 +171,26 @@ def _open_mortgages_on(con: duckdb.DuckDBPyConnection, uid: str, on: date,
             "without_amount": sum(r["amount"] is None for r in rows)}  # fmt: skip
 
 
+def _possible_mortgages(
+    con: duckdb.DuckDBPyConnection, uids: set[str]
+) -> dict[str, list[dict[str, Any]]]:
+    """Mortgages that name no parcel and could be on each parcel (equity.mortgage_search), asked
+    once for all of them. {} on an index built before the view existed."""
+    has = con.execute(
+        "SELECT count(*) FROM duckdb_views() WHERE view_name = 'v_possible_mortgages'"
+    ).fetchone()  # fmt: skip
+    if not uids or not has or not has[0]:
+        return {}
+    out: dict[str, list[dict[str, Any]]] = {}
+    for r in _rows(con, f"""
+        SELECT parcel_uid, source_id || ':' || instrument_uid AS ref, any_value(recorded_on)
+               AS recorded_on, list(reason ORDER BY reason) AS reasons
+        FROM v_possible_mortgages WHERE parcel_uid IN {_in(uids)}
+        GROUP BY ALL ORDER BY parcel_uid, recorded_on, ref""", []):  # noqa: S608  # fmt: skip
+        out.setdefault(r.pop("parcel_uid"), []).append(r)
+    return out
+
+
 def asset_rollup(
     con: duckdb.DuckDBPyConnection,
     obligors: list[dict[str, Any]],
@@ -231,6 +251,11 @@ def asset_rollup(
                     "consideration": d["consideration"], "parcel_uid": uid,
                     "value_at_transfer": v, "open_mortgages_at_transfer": m,
                     "equity_at_transfer": equity})  # fmt: skip
+    maybe = _possible_mortgages(con, {t["parcel_uid"] for t in transfers if t["parcel_uid"]})
+    for t in transfers:  # not found on the parcel, and not ruled out of it
+        t["possible_mortgages_at_transfer"] = [
+            m for m in maybe.get(t["parcel_uid"], []) if m["recorded_on"] <= t["recorded_on"]
+        ]
     eq = _equity_rows(con, set(owned))
     today = date(9999, 12, 31)
     for uid, p in owned.items():
@@ -240,6 +265,7 @@ def asset_rollup(
         p["value_basis"] = v["basis"] if v else None
         p["tax_year"] = v["tax_year"] if v else None
         p["equity_est"] = e.get("equity_est") if e else None
+        p["mortgage_check"] = e.get("mortgage_check") if e else None
         p["owner_refs"] = sorted(set(p["owner_refs"]))
     parcels = sorted(owned.values(), key=lambda p: p["parcel_uid"])
     seen: set[tuple[str, str | None]] = set()
