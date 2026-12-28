@@ -38,13 +38,13 @@ from equity.search_index import FileSource, RemoteSource
 CONFIG = "federal_keys.yaml"
 OUT = Path("data/derived/federal_keys")
 COLS = {
-    "court_case": ("case_uid", "court_id", "case_number_norm", "filed_on"),
+    "court_case": ("case_uid", "court_id", "case_number_norm", "filed_on", "nature_of_suit"),
     "case_party": ("case_uid", "party_id", "role"),
     "party": ("party_id", "raw_name", "party_kind"),
     "judgment": ("judgment_uid", "case_uid", "entered_on", "principal"),
     "judgment_obligor": ("judgment_uid", "party_id"),
     "owner_snapshot": ("parcel_uid", "party_id"),
-    "business": ("sos_id", "name"),
+    "business": ("sos_id", "name", "status"),
     "instrument": ("instrument_uid", "doc_type", "recorded_on", "legal_desc_raw"),
     "instrument_party": ("instrument_uid", "party_id", "role"),
 }
@@ -161,6 +161,7 @@ def _sides(r: Reader, name: str, sources: list[str]) -> None:
               FROM v_cp c JOIN p USING (source_id, party_id) GROUP BY ALL)
         SELECT source_id, case_uid, any_value(court_id) AS court_id,
                any_value(case_number_norm) AS number, min(filed_on) AS filed_on,
+               any_value(nature_of_suit) AS nature_of_suit,
                any_value(creditor) AS creditor, any_value(debtor) AS debtor
         FROM v_case LEFT JOIN s USING (source_id, case_uid) GROUP BY ALL
     """)

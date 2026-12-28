@@ -28,7 +28,7 @@ proof that someone is liable or owns a property.
 
 | Key | Matches | Wrong-match check | Grade |
 |---|---|---|---|
-| Court + case number | 345,229 of 430,845 federal judgments tied to a docket | 0.12% share a name when the court is wrong | proven, or possible when no name agrees |
+| Court + case number | 363,292 of 430,845 federal judgments tied to a docket | 0.12% share a name when the court is wrong | proven, or possible when no name agrees |
 | Two people on a bankruptcy, both owners of one parcel | 12,003 matches in 10 counties | by county, below | likely or possible |
 | EIN inside a Texas taxpayer number | 34,929 companies shared with Form 5500, 26,548 with IRS nonprofits | with the number off by one, 0.4% have the same name | proven with the same name, likely with a shared word |
 | Federal judgment recorded at a county | 26 in Westchester NY, 0 in Warren OH | 0 with creditors shuffled | likely |
@@ -40,23 +40,24 @@ At least one name must agree before a match is proven; "United States" does not 
 is in thousands of cases. Of 30 `possible` rows read, most were the same case with a misspelled,
 cut or missing name.
 
-**Judgments entered after June 2021 have almost no docket.** Through June 2021 more than 99%
-match. From July 2021 almost none of about 17,800 do:
+**Judgments entered after June 2021 had almost no docket until 2026-12-28.** The first docket
+load kept only cases on an older list of judgments, which ends there. The loader now reads the
+judgments already in storage and adds only the dockets storage lacks
+(`courtlistener_dockets.py plan-new`):
 
-| Entered | Judgments | With a docket |
-|---|---|---|
-| 2019 | 3,942 | 99.7% |
-| 2020 | 3,377 | 99.6% |
-| January to June 2021 | 1,678 | 99.5% |
-| July to December 2021 | 1,854 | 1.0% |
-| 2022 | 3,266 | 0.3% |
-| 2023 to June 2026 | 12,672 | 0.2% |
+| Entered | Judgments | Docket before | Docket after |
+|---|---|---|---|
+| Through June 2021 | 413,040 | 345,161 (83.6%) | 345,497 (83.6%) |
+| July to December 2021 | 1,854 | 18 | 1,854 |
+| 2022 | 3,266 | 8 | 3,266 |
+| 2023 | 3,391 | 7 | 3,389 |
+| 2024 | 3,570 | 7 | 3,569 |
+| 2025 | 3,864 | 6 | 3,861 |
+| January to June 2026 | 1,847 | 0 | 1,842 |
+| **After June 2021, all** | **17,792** | **46** | **17,781 (99.9%)** |
 
-The dockets exist: 10 of 10 newer judgments looked up on CourtListener had one. Our docket load
-keeps only cases on a list of judgments, and the cutoff fits the older copy of that list, which
-ends there. The loader already accepts the court research center's newer file
-(`direct_judgment_keys` in `courtlistener_dockets.py`). Loading again with it should fill the
-gap; that reads a 5.1 GB file. Until then, a missing docket on a newer judgment means nothing.
+It added 18,044 dockets in 34 parts and changed no stored data file. 20 of 20 sampled new dockets
+agree with CourtListener's own site on court, number, filing date and case name.
 
 ### Two people together
 
@@ -117,6 +118,28 @@ prints a judgment amount.
 Dougherty and Newton GA, Clatsop OR, Calhoun and Williamson TX. 1,008 documents print something
 shaped like a federal number, 37 match a number in the right court, and no name agrees on any.
 Those read were the counties' own case numbers, such as child support cases. Dropped.
+
+## Newest judgments first
+
+```
+uv run python -m equity.federal_recent --remote      # every judgment since July 2021
+```
+
+Writes `data/derived/federal_recent/judgments.csv` (private). Each of the 17,792 judgments
+entered since July 2021 has its full names from the docket when a name agrees (17,554 do).
+
+- **Order:** the buyer's own rule in `config/buy_box.yaml`: how many of the buyer's flags it
+  meets, then the amount, then oldest first. No new score.
+- **Shown apart, with the reason:** the intake screens (intellectual property 2,879, placeholder
+  debtors 1,417, solvent debtors 701, mega-bank creditors 407, debtor column naming the
+  creditor's side 36), governments 612 and seized property 104. Some have two reasons. 13,098
+  are left in the ranking, and 1,101 of them meet all four flags that can be checked here.
+- **Not checked, and counted for no row:** linked property, a bankruptcy under the name, a
+  release. Some of these judgments are already paid.
+- **Amounts are not the award.** They are the statistics file's, in thousands. 2,542 ranked rows
+  have only its top code, so they rank as if they had no amount.
+- Insurers and large private companies are not all caught by the solvent list. Pull the docket
+  before acting on a row.
 
 ## Limits
 

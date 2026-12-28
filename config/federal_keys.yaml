@@ -71,3 +71,22 @@ printed:
     or.clatsop.recorder_index: [us.ord]
     tx.calhoun.recorder_index: [us.txsd, us.txwd]
     tx.williamson.recorder_index: [us.txwd, us.txsd]
+
+# equity.federal_recent: debtors shown apart from the ranked list, with the reason. Read against
+# the upper-case name. A government pays its judgments; its names are search_index.GOVERNMENT
+# plus these. Seized property is a thing the government took, not someone who owes.
+recent:
+  government_debtor:
+    - '\bCOUNTY(,.*)?$'
+    - ',\s*(CITY|COUNTY|STATE|TOWN|VILLAGE) OF$'
+    - '\bCITY OF\b'
+    - '\bSHERIFF\b'
+    - '^(U\.?\s?S\.?\s?A?\.?|USA)$'
+    - '^(COMMISSIONER|SECRETARY) OF\b'
+    - '\b(SCHOOL|POLICE) (DISTRICT|DEPARTMENT|DEPT\.?)\b'
+  seized_property:
+    - '^\$\s?[0-9]'
+    - '\b(U\.?S\.?|UNITED STATES|AMERICAN) (CURRENCY|FUNDS)\b'
+    - '\bREAL PROPERTY\b'
+    - '\bPARCELS? OF (LAND|REAL)\b'
+    - '\b(CURRENCY|FUNDS) (SEIZED|ON DEPOSIT|IN THE AMOUNT)\b'
