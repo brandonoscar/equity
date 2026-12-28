@@ -38,9 +38,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
-from collections.abc import Mapping
+import tempfile
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
@@ -212,39 +214,54 @@ def write(rows: list[dict[str, Any]], src: Path) -> int:
 
 
 def write_rows(rows: list[dict[str, Any]], src: Path, file: str) -> int:
-    """Check the rows against the schema (an in-memory migrated database), write them as one
+    """Check the rows against the schema (a migrated scratch database), write them as one
     zstd Parquet file in place of an earlier run's, and count them in a finished build's
     _counts.json, with the rows of the other link files beside it (equity.mortgage_links). No
     rows: no file."""
+    return write_batches([rows], src, TABLE, file)
+
+
+def write_batches(batches: Iterable[list[dict[str, Any]]], src: Path, table: str,
+                  file: str) -> int:  # fmt: skip
+    """write() for rows that come in batches (equity.ref_links: millions of references), into
+    src/<table>/<file>. Each batch is loaded on its own into a scratch database on disk, so a
+    large output never sits in memory whole."""
     from equity.schema.bulk import load_bulk
     from equity.schema.clock import system_clock
     from equity.schema.migrate import migrate
 
-    out = src / TABLE / file
-    con = duckdb.connect()
-    try:
-        if rows:
+    out = src / table / file
+    n = 0
+    with tempfile.TemporaryDirectory(prefix="equity-links-") as tmp:
+        con = duckdb.connect(str(Path(tmp) / "w.duckdb"))
+        try:
+            con.execute(f"SET memory_limit = '{os.environ.get('EQUITY_DUCKDB_MEMORY', '4GB')}'")
             migrate(con, system_clock)
-            load_bulk(con, TABLE, rows, system_clock)
-            out.parent.mkdir(parents=True, exist_ok=True)
-            tmp = out.with_suffix(".parquet.tmp")
-            con.execute(f"COPY (SELECT * FROM {TABLE} ORDER BY row_id) TO '{tmp.as_posix()}' "  # noqa: S608
-                        "(FORMAT PARQUET, COMPRESSION ZSTD)")  # fmt: skip
-            tmp.replace(out)
-        else:
-            out.unlink(missing_ok=True)
-    finally:
-        con.close()
+            for rows in batches:
+                if rows:
+                    load_bulk(con, table, rows, system_clock)
+                    n += len(rows)
+            if n:
+                out.parent.mkdir(parents=True, exist_ok=True)
+                part = out.with_suffix(".parquet.tmp")
+                con.execute(f"COPY (SELECT * FROM {table} ORDER BY row_id) TO "  # noqa: S608
+                            f"'{part.as_posix()}' (FORMAT PARQUET, COMPRESSION ZSTD)")  # fmt: skip
+                part.replace(out)
+            else:
+                out.unlink(missing_ok=True)
+        finally:
+            con.close()
     counts_path = src / "_counts.json"
     if counts_path.exists():
         counts = json.loads(counts_path.read_text())
-        built = sum(json.loads(m.read_text())["counts"].get(TABLE, 0)
+        built = sum(json.loads(m.read_text())["counts"].get(table, 0)
                     for m in (src / "_parts").glob("*.json"))  # fmt: skip
-        counts[TABLE] = built + sum(_rows(src / TABLE / f) for f in LINK_FILES)
-        if not counts[TABLE]:
-            del counts[TABLE]
+        beside = sum(_rows(src / TABLE / f) for f in LINK_FILES) if table == TABLE else n
+        counts[table] = built + beside
+        if not counts[table]:
+            del counts[table]
         counts_path.write_text(json.dumps(counts, indent=2, sort_keys=True))
-    return len(rows)
+    return n
 
 
 def run(lake: Path = LAKE, only: list[str] | None = None, log: Any = print) -> dict[str, int]:

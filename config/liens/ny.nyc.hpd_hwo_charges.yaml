@@ -24,6 +24,9 @@ uid: hwoid
 doc_type: STATUTORY_LIEN
 doc_type_raw: {field: worktypegeneral}
 amount: chargeamount
+facts:
+  compliance_status: hwostatusreason   # how the work order ended
+adapter_version: "2"   # 2: the status as facts
 parties:
   - {role: creditor, const: "NYC DEPARTMENT OF HOUSING PRESERVATION AND DEVELOPMENT", person_names: false}
 parcel: {kind: nyc_bbl10, field: bbl}
