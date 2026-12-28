@@ -1,0 +1,38 @@
+source_id: co.alamosa.county_held_tax_liens
+state: CO
+county_fips: "08003"
+# Alamosa County CO treasurer's county-held tax lien list ('Alamosa County Held Tax Lien List
+# 10.30.26'): tax liens struck off to the county because no bidder took them and still held, a
+# text PDF, one line per lien: the county's investor number, lien number, account (= parcel
+# number), lien date and owner. No amount is printed (the page says to ask the treasurer for the
+# current total). Each lien is dated by its lien date, the sale's. The page says the list is
+# updated quarterly, at the same address.
+api: pdf
+url: https://www.alamosacounty.org/DocumentCenter/View/1918
+header: INVESTOR
+pdf_blocks:
+  start: '^\s*[0-9]{6}[0-9-]+[0-9]{12}[0-9]{1,2}/'
+  run_sep: ' '
+  fields:
+    lien_no: '^\s*[0-9]{6}\s+([0-9-]+)\s'
+    pin: '^\s*[0-9]{6}\s+[0-9-]+\s+([0-9]{12})\s'
+    lien_date: '\s([0-9]{1,2}/[0-9]{1,2}/20[0-9]{2})\s'
+    owner: '/20[0-9]{2}\s+(.+)$'
+  require: [lien_no, pin, lien_date, owner]
+us_dates: [lien_date]
+date_field: lien_date
+uid: lien_no
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Alamosa County tax lien held by the county (unsold at the tax lien sale)
+tax_sale_events:
+  - {stage: struck_off, date: lien_date, certificate: lien_no}
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Alamosa County (county-held tax lien), person_names: false}
+parcel: {kind: pin, field: pin, county_fips: "08003"}
+terms:
+  url: https://www.alamosacounty.org/privacy
+  summary: "Alamosa County CO treasurer's public document on the county's CivicPlus site, no login, CAPTCHA or fee. The site's privacy policy covers visitor data only; no terms on automated access or reuse found. robots.txt disallows admin, search and calendar paths, not /DocumentCenter."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,206 @@
+{
+ "layer": "https://services5.arcgis.com/B3Zo1xqTw8CidOoF/arcgis/rest/services/WebParcels/FeatureServer/0",
+ "rows": [
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "OBJECTID": 1,
+   "Sale_Date": null,
+   "Sale_Price": null,
+   "TMS": " "
+  },
+  {
+   "Deed_Book": "346",
+   "Deed_Page": "449",
+   "OBJECTID": 2,
+   "Sale_Date": "20231102",
+   "Sale_Price": "7,500",
+   "TMS": "157-00-00-052"
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "OBJECTID": 3,
+   "Sale_Date": null,
+   "Sale_Price": null,
+   "TMS": "220-00-00-040"
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "OBJECTID": 4,
+   "Sale_Date": null,
+   "Sale_Price": null,
+   "TMS": "051-00-00-023"
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "OBJECTID": 5,
+   "Sale_Date": null,
+   "Sale_Price": null,
+   "TMS": "144-00-00-038"
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "OBJECTID": 6,
+   "Sale_Date": null,
+   "Sale_Price": null,
+   "TMS": "088-00-00-035"
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "OBJECTID": 7,
+   "Sale_Date": null,
+   "Sale_Price": null,
+   "TMS": "088-00-00-036"
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "OBJECTID": 8,
+   "Sale_Date": null,
+   "Sale_Price": null,
+   "TMS": "021-00-00-064"
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "OBJECTID": 9,
+   "Sale_Date": null,
+   "Sale_Price": null,
+   "TMS": "090-00-00-048"
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "OBJECTID": 10,
+   "Sale_Date": null,
+   "Sale_Price": null,
+   "TMS": "160-00-00-016"
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "OBJECTID": 11,
+   "Sale_Date": null,
+   "Sale_Price": null,
+   "TMS": "182-00-00-013"
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "OBJECTID": 12,
+   "Sale_Date": null,
+   "Sale_Price": null,
+   "TMS": "101-00-00-048"
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "OBJECTID": 13,
+   "Sale_Date": null,
+   "Sale_Price": null,
+   "TMS": "078-00-02-075"
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "OBJECTID": 14,
+   "Sale_Date": null,
+   "Sale_Price": null,
+   "TMS": "040-00-00-079"
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "OBJECTID": 15,
+   "Sale_Date": null,
+   "Sale_Price": null,
+   "TMS": "040-00-00-080"
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "OBJECTID": 16,
+   "Sale_Date": null,
+   "Sale_Price": null,
+   "TMS": "101-00-00-049"
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "OBJECTID": 17,
+   "Sale_Date": null,
+   "Sale_Price": null,
+   "TMS": "069-00-04-041"
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "OBJECTID": 18,
+   "Sale_Date": null,
+   "Sale_Price": null,
+   "TMS": "020-00-00-106"
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "OBJECTID": 19,
+   "Sale_Date": null,
+   "Sale_Price": null,
+   "TMS": "163-00-00-013"
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "OBJECTID": 20,
+   "Sale_Date": null,
+   "Sale_Price": null,
+   "TMS": "015-00-00-070"
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "OBJECTID": 21,
+   "Sale_Date": null,
+   "Sale_Price": null,
+   "TMS": "080-00-01-046"
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "OBJECTID": 22,
+   "Sale_Date": null,
+   "Sale_Price": null,
+   "TMS": "014-00-02-163"
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "OBJECTID": 23,
+   "Sale_Date": null,
+   "Sale_Price": null,
+   "TMS": "221-00-00-034"
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "OBJECTID": 24,
+   "Sale_Date": null,
+   "Sale_Price": null,
+   "TMS": "201-00-00-070"
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "OBJECTID": 25,
+   "Sale_Date": null,
+   "Sale_Price": null,
+   "TMS": "062-00-00-079"
+  }
+ ],
+ "where": "1=1"
+}

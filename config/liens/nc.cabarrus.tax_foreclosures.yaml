@@ -1,0 +1,37 @@
+source_id: nc.cabarrus.tax_foreclosures
+state: NC
+county_fips: "37025"   # Cabarrus County (Concord, Kannapolis)
+# Cabarrus County 'Foreclosure Listings' (the tax office's own page, filled from the JSON file
+# below): the parcels in a county tax foreclosure suit, with owner, court file, parcel, minimum
+# bid and status (complaint/judgment, or upset bid period after a sale). Read 2026-12-23: 66
+# parcels, 61 suits, minimum bids $835,545. The county's foreclosure page says bidding opens at
+# 'the amount equal to delinquent taxes, interest and legal costs', so the minimum bid is the debt.
+# An unpaid NC property tax is a lien on the parcel (G.S. 105-355), foreclosed in court
+# (G.S. 105-374); a senior lien. No date a row but the sale's, often 'PENDING': the day the list
+# was read is used. A few suits have no file number yet ('FILE ...'), so the list's own id is the
+# key. The real id is nc.statewide.parcels' parno. Debt kind: tax_delinquency.
+# Fields: O owner, C court file, R real id, TM township map parcel, T tax value, M minimum bid,
+# S status, SD sale date, ST time, D description, A attorney, SL sale place.
+api: listing
+parser: json
+min_interval_s: 2.0
+url: https://foreclosures.cabarruscounty.us/dataForeclosures.json
+listed_on: listed_on
+date_field: listed_on
+uid: ID
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Cabarrus County tax foreclosure
+amount: M
+parties:
+  - {role: debtor, name: O}
+  - {role: creditor, const: Cabarrus County Tax Collector, person_names: false}
+parcel: {kind: pin, field: R, county_fips: "37025"}
+tax_sale_events:
+  - {stage: offered, date: SD, status: S}
+extra_pii: [D]
+terms:
+  url: https://foreclosures.cabarruscounty.us/
+  summary: "Cabarrus County NC foreclosure listing, public, no login, CAPTCHA or fee. The listing links no terms of use, only a copyright line; the county home page and its foreclosure page link no terms, privacy policy or disclaimer either, and state no limit on automated access or reuse (read 2026-12-23): terms not found. foreclosures.cabarruscounty.us/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
