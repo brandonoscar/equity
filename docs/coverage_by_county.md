@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (3662). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (3665). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -30,7 +30,7 @@ Cost model as the source rows state it: free (3662). Adapters never log in or pa
 | IN | 92 | 13 | 20 | 5 | parcels (4), sales (3), court (4), tax (6), other (3) | parcels (2), sales (1), tax (2) |
 | KS | 105 | 31 | 42 | 2 | parcels (26), recorder (1), sales (5), court (1), tax (9) | tax (1), other (1) |
 | KY | 120 | 14 | 33 | 3 | parcels (13), recorder (3), sales (5), court (3), tax (5), liens (3), other (1) | tax (2), other (1) |
-| LA | 64 | 22 | 52 | 0 | parcels (19), sales (13), court (2), tax (4), liens (1), other (13) | — |
+| LA | 64 | 22 | 53 | 0 | parcels (20), sales (13), court (2), tax (4), liens (1), other (13) | — |
 | MA | 14 | 8 | 26 | 4 | sales (1), tax (21), liens (1), other (3) | parcels (1), sales (1), tax (2) |
 | MD | 24 | 20 | 48 | 7 | parcels (12), sales (2), court (2), tax (15), liens (1), other (16) | parcels (1), sales (3), liens (1), other (2) |
 | ME | 16 | 10 | 24 | 25 | parcels (1), sales (6), tax (16), other (1) | parcels (24), sales (1) |
@@ -47,7 +47,7 @@ Cost model as the source rows state it: free (3662). Adapters never log in or pa
 | NM | 33 | 18 | 27 | 1 | parcels (17), recorder (4), sales (3), tax (1), other (2) | tax (1) |
 | NV | 17 | 16 | 48 | 0 | parcels (13), recorder (5), sales (7), court (3), tax (7), other (13) | — |
 | NY | 62 | 20 | 57 | 51 | recorder (4), sales (3), court (4), tax (19), liens (5), other (22) | parcels (5), recorder (2), tax (1), business (1), other (42) |
-| OH | 88 | 79 | 283 | 3 | parcels (72), recorder (10), sales (54), court (45), tax (69), liens (3), other (30) | parcels (1), other (2) |
+| OH | 88 | 80 | 285 | 3 | parcels (72), recorder (10), sales (55), court (45), tax (70), liens (3), other (30) | parcels (1), other (2) |
 | OK | 77 | 12 | 27 | 5 | parcels (10), recorder (3), sales (4), court (3), tax (2), other (5) | court (1), tax (1), other (3) |
 | OR | 36 | 28 | 45 | 13 | parcels (18), recorder (12), sales (11), court (2), tax (1), other (1) | court (1), tax (1), liens (2), business (1), other (8) |
 | PA | 67 | 57 | 200 | 6 | parcels (50), recorder (11), sales (37), court (47), tax (42), liens (1), other (12) | tax (1), liens (2), business (1), other (2) |
@@ -1128,6 +1128,7 @@ Cost model as the source rows state it: free (3662). Adapters never log in or pa
 | Ascension Parish | 22005 | Parcels / owners | `la.ascension.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Ascension Parish | 22005 | Sales / transfers | `la.ascension.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Ascension Parish | 22005 | Court cases | `la.ascension.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
+| Caddo Parish | 22017 | Parcels / owners | `la.caddo.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Caddo Parish | 22017 | Tax | `la.shreveport.adjudicated_property` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Calcasieu Parish | 22019 | Parcels / owners | `la.calcasieu.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | De Soto Parish | 22031 | Parcels / owners | `la.de_soto.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -2374,6 +2375,7 @@ Cost model as the source rows state it: free (3662). Adapters never log in or pa
 | Franklin County | 39049 | Other | `oh.columbus.code_enforcement` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Franklin County | 39049 | Other | `oh.franklin.auditor_permits` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Franklin County | 39049 | Other | `oh.franklin.rental_contacts` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Fulton County | 39051 | Sales / transfers | `oh.fulton.property_sales` | arcgis | free | by hand |  |  |  |  |  |
 | Gallia County | 39053 | Parcels / owners | `oh.gallia.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Gallia County | 39053 | Recorder index | `oh.gallia.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Gallia County | 39053 | Sales / transfers | `oh.gallia.last_sale` | arcgis | free | by hand |  |  |  |  |  |
@@ -2478,6 +2480,7 @@ Cost model as the source rows state it: free (3662). Adapters never log in or pa
 | Monroe County | 39111 | Parcels / owners | `oh.monroe.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Monroe County | 39111 | Sales / transfers | `oh.monroe.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Montgomery County | 39113 | Parcels / owners | `oh.montgomery.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Montgomery County | 39113 | Tax | `oh.washington_twp_montgomery.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Morgan County | 39115 | Parcels / owners | `oh.morgan.parcels` | bulk | free | by hand |  |  |  |  |  |
 | Morgan County | 39115 | Tax | `oh.morgan.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Morgan County | 39115 | Tax | `oh.morgan.manufactured_home_delinquent` | bulk | free | every 720 h, rebuild |  |  |  |  |  |

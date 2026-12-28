@@ -21,7 +21,7 @@ env:
 jobs:
   discover:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 60   # about 25 minutes: data.gov asks 10 seconds between requests
     env:
       SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
     steps:

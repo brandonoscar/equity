@@ -1,0 +1,29 @@
+source_id: oh.fulton.property_sales
+state: OH
+county_fips: "39051"
+# Fulton County (OH) property sales, 2023 to early 2026: 2,687 rows on 2026-12-28 (438, 516, 1,664
+# and 69), one per parcel and year, with the sale date and price. 983 sales in 2025 and 2026 have
+# no price (a transfer without one). No seller or buyer is mapped: the names are the parcel's
+# owner when the layer was made. One DEED instrument per parcel and sale date.
+api: arcgis
+layer_urls:
+  - https://services.arcgis.com/0hnEVNXvIdqgRR0s/arcgis/rest/services/Property_Sales_2023/FeatureServer/20
+  - https://services.arcgis.com/0hnEVNXvIdqgRR0s/arcgis/rest/services/Property_Sales_2024/FeatureServer/19
+  - https://services.arcgis.com/0hnEVNXvIdqgRR0s/arcgis/rest/services/Property_Sales_2025/FeatureServer/0
+  - https://services.arcgis.com/0hnEVNXvIdqgRR0s/arcgis/rest/services/Property_Sales_2026/FeatureServer/43
+single_partition: true
+order_by: [PARCELID]
+select: [PARCELID, SaleDate, SaleAmount, ValidSale]
+date_field: SaleDate         # text, M/D/YYYY
+uid: [PARCELID, SaleDate]
+doc_type: DEED
+doc_type_raw: Fulton County OH property sale
+consideration: SaleAmount
+parties: []
+parcel: {kind: pin, field: PARCELID, county_fips: "39051"}
+terms:
+  url: https://www.arcgis.com/home/item.html?id=c0576ddf9d154395a4b584c9bccd2e8b
+  summary: "Fulton County (OH) items 'Property Sales 2023' to '2026', shared with everyone: 'provided as is and for reference only', no warranty, users indemnify the county; no bar on use, reuse or automation (read 2026-12-28; the 2026 item has no text). services.arcgis.com/robots.txt answers 403 (RFC 9309: no rules). Free, no login."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free
