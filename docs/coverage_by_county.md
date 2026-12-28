@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (3555). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (3556). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -47,7 +47,7 @@ Cost model as the source rows state it: free (3555). Adapters never log in or pa
 | NM | 33 | 18 | 27 | 1 | parcels (17), recorder (4), sales (3), tax (1), other (2) | tax (1) |
 | NV | 17 | 16 | 38 | 0 | parcels (11), recorder (4), sales (7), court (3), tax (6), other (7) | — |
 | NY | 62 | 15 | 47 | 51 | recorder (4), sales (2), court (4), tax (12), liens (5), other (20) | parcels (5), recorder (2), tax (1), business (1), other (42) |
-| OH | 88 | 79 | 294 | 3 | parcels (72), recorder (10), sales (57), court (45), tax (73), liens (3), other (34) | parcels (1), other (2) |
+| OH | 88 | 79 | 295 | 3 | parcels (72), recorder (10), sales (57), court (45), tax (74), liens (3), other (34) | parcels (1), other (2) |
 | OK | 77 | 12 | 28 | 5 | parcels (10), recorder (3), sales (5), court (3), tax (2), other (5) | court (1), tax (1), other (3) |
 | OR | 36 | 28 | 49 | 13 | parcels (18), recorder (12), sales (11), court (2), tax (2), other (4) | court (1), tax (1), liens (2), business (1), other (8) |
 | PA | 67 | 57 | 208 | 6 | parcels (50), recorder (11), sales (37), court (47), tax (47), liens (1), other (15) | tax (1), liens (2), business (1), other (2) |
@@ -2428,6 +2428,7 @@ Cost model as the source rows state it: free (3555). Adapters never log in or pa
 | Williams County | 39171 | Sales / transfers | `oh.williams.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Williams County | 39171 | Tax | `oh.williams.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Wood County | 39173 | Court cases | `oh.perrysburg.municipal_civil_judgments` | html | free | by hand |  |  |  |  |  |
+| Wood County | 39173 | Tax | `oh.wood.delinquent_water_sewer` | bulk | free | every 720 h, listing |  |  |  |  |  |
 
 ## OK
 
