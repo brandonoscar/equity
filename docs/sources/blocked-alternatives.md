@@ -600,3 +600,20 @@ Not built:
 | MI, PA, OK | Marquette MI (2023), Lackawanna PA (2018), Payne OK (2016), Calhoun MI (August 2024) | stale owners. |
 | SC | Fairfield | the layer has no owner names. |
 | MI, MO, UT, KS, NC, TX | Midland MI delinquent (273) and foreclosures (14), Franklin MO tax sales 2023 and 2024, Sevier UT, McPherson, Harvey and Franklin KS, Burke and Rocky Mount NC, Paris TX | tax-sale layers of a few rows, or years old. |
+
+## Large counties with no debt list, checked 2026-12-28
+
+Built: `sc.florence.delinquent_tax_sale` (717 parcels and 263 mobile homes).
+
+| County | What it posts | Why not |
+|---|---|---|
+| Johnston NC | Delinquent tax file as of December 1, 2026 (`/files/taxoffice/`) | robots.txt disallows `/files/` |
+| Cumberland NC | Delinquent tax page | robots.txt names ClaudeBot and disallows `/` |
+| Solano CA | Power-to-sell parcels (PDF) | robots.txt disallows `*.pdf` |
+| Carbon UT | Tax sale notices, 2023 to 2026 | robots.txt disallows `/wp-content/`, where the files are |
+| Ida IA | 2026 publication list on iowatreasurers.org | robots.txt names ClaudeBot and disallows `/` |
+| Muscogee GA (Columbus) | Tax sale list with owner, taxes and opening bid, as a page table | Empty between sales on 2026-12-28; worth another look before a sale |
+| Oconee SC | Sale list | Taken down after the November 9, 2026 sale |
+| Redwood MN | 2026 delinquent list | The file is gone from the county's new site |
+| Marin CA | Power-to-sell notice of 2024 | Two years old; no sale scheduled |
+| Davis UT | Minutes of the May 2026 sale | Results of parcels sold, not a list of debts |

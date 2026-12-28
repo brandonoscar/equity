@@ -9,7 +9,7 @@ Sources are the registered sources that feed a rule; states are their two-letter
 | 1 | `money_judgments` Money judgments | yes | 232 | 30 | 3 | — |
 | 2 | `dormant_mortgages` Lapsed or dormant mortgages (zombie seconds) | yes | 328 | 35 | 1 | — |
 | 3 | `deficiency_judgments` Deficiency judgments | yes | 8 | 2 | 2 | — |
-| 4 | `tax_liens` Tax liens | yes | 1032 | 50 | 3 | — |
+| 4 | `tax_liens` Tax liens | yes | 1033 | 50 | 3 | — |
 | 5 | `tax_deeds` Tax deeds | yes | 82 | 24 | 1 | — |
 | 6 | `surplus_funds` Surplus funds | yes | 54 | 14 | 1 | — |
 | 7 | `unclaimed_property` Unclaimed property | yes | 14 | 10 | 1 | — |
@@ -68,8 +68,8 @@ Unpaid property or other taxes, as a lien certificate, a docketed warrant or a c
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `tax_debt_source` | source_records | ok | `ak.fairbanks_north_star.tax_foreclosures`, `ak.juneau.delinquent_business_property_tax`, `ak.juneau.delinquent_mobile_home_tax`, `ak.juneau.delinquent_property_tax`, `ak.juneau.delinquent_sales_tax`, `ak.ketchikan_gateway.delinquent_sales_tax`, `ak.kodiak_island.delinquent_property_tax`, `al.coosa.tax_lien_list`, `al.dor.state_held_tax_land`, `al.houston.tax_liens`, `al.macon.tax_lien_auction_2026`, `al.mobile.tax_lien_auction_2021` and 754 more | AK, AL, AR, AZ, CA, CO, CT, DC, DE, FL, GA, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MI, MN, MO, MS, MT, NC, ND, NE, NJ, NM, NV, NY, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV, WY |
-| `tax_lien_recorded_open` | doc_type | ok | `ak.fairbanks_north_star.tax_foreclosures`, `ak.juneau.delinquent_business_property_tax`, `ak.juneau.delinquent_mobile_home_tax`, `ak.juneau.delinquent_property_tax`, `ak.juneau.delinquent_sales_tax`, `ak.ketchikan_gateway.delinquent_sales_tax`, `ak.kodiak_island.delinquent_property_tax`, `al.coosa.tax_lien_list`, `al.dekalb.recorder_index`, `al.houston.tax_liens`, `al.macon.tax_lien_auction_2026`, `al.mobile.tax_lien_auction_2021` and 954 more | AK, AL, AR, AZ, CA, CO, CT, DC, DE, FL, GA, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MI, MN, MO, MS, MT, NC, ND, NE, NH, NJ, NM, NV, NY, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV, WY |
+| `tax_debt_source` | source_records | ok | `ak.fairbanks_north_star.tax_foreclosures`, `ak.juneau.delinquent_business_property_tax`, `ak.juneau.delinquent_mobile_home_tax`, `ak.juneau.delinquent_property_tax`, `ak.juneau.delinquent_sales_tax`, `ak.ketchikan_gateway.delinquent_sales_tax`, `ak.kodiak_island.delinquent_property_tax`, `al.coosa.tax_lien_list`, `al.dor.state_held_tax_land`, `al.houston.tax_liens`, `al.macon.tax_lien_auction_2026`, `al.mobile.tax_lien_auction_2021` and 755 more | AK, AL, AR, AZ, CA, CO, CT, DC, DE, FL, GA, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MI, MN, MO, MS, MT, NC, ND, NE, NJ, NM, NV, NY, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV, WY |
+| `tax_lien_recorded_open` | doc_type | ok | `ak.fairbanks_north_star.tax_foreclosures`, `ak.juneau.delinquent_business_property_tax`, `ak.juneau.delinquent_mobile_home_tax`, `ak.juneau.delinquent_property_tax`, `ak.juneau.delinquent_sales_tax`, `ak.ketchikan_gateway.delinquent_sales_tax`, `ak.kodiak_island.delinquent_property_tax`, `al.coosa.tax_lien_list`, `al.dekalb.recorder_index`, `al.houston.tax_liens`, `al.macon.tax_lien_auction_2026`, `al.mobile.tax_lien_auction_2021` and 955 more | AK, AL, AR, AZ, CA, CO, CT, DC, DE, FL, GA, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MI, MN, MO, MS, MT, NC, ND, NE, NH, NJ, NM, NV, NY, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV, WY |
 | `tax_delinquency_listing` | tax_delinquency_listed | ok | `wv.statewide.delinquent` | WV |
 
 ## 5. Tax deeds (`tax_deeds`)

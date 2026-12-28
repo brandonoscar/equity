@@ -1099,6 +1099,7 @@ sources:
   oh.stark.foreclosures: foreclosure
   sc.horry.delinquent_tax_sale: tax_delinquency
   sc.york.tax_sale: tax_delinquency
+  sc.florence.delinquent_tax_sale: tax_delinquency
   sc.colleton.delinquent_tax_sale: tax_delinquency
   sc.georgetown.delinquent_tax_sale: tax_delinquency
   sc.georgetown.tax_sale_sold: tax_delinquency

@@ -1266,6 +1266,8 @@ def test_url_date_reads_the_date_in_a_files_address() -> None:
     pattern = "as-of-([0-9]{1,2})-([0-9]{1,2})-([0-9]{4})"
     assert liens.url_date("https://x.test/roll-as-of-12-16-2026.xlsm", pattern) == "2026-12-16"
     assert liens.url_date("https://x.test/roll.xlsm", pattern) is None
+    short = "%20([0-9]{1,2})-([0-9]{1,2})-([0-9]{2}).pdf"  # a two-digit year is this century's
+    assert liens.url_date("https://x.test/List%20Real%209-01-26.pdf", short) == "2026-09-01"
 
 
 def test_link_from_text_picks_a_link_by_its_words(tmp_path: Path) -> None:
