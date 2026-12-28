@@ -11,6 +11,10 @@ Before each run, the sources it does not read are deleted, so the disk never hol
 run needs. A run that fails or takes too long does not stop the ones after it; the exit status is
 1 when any failed or was not started.
 
+Each run also rebuilds its part of the owner lookup from the lists it has just downloaded, for the
+next week's runs. The very first lookup has to be built before (equity.matching.crossstate build
+--from-storage, once per run): without it every run stops at "reading the owner lookup".
+
 A run whose data is incomplete or whose matches collapsed is held: the last good result stays in
 storage (equity.matching.run_gate says why). Once a person has read the reasons,
 `run STATE --accept STATE` publishes it.
@@ -32,6 +36,8 @@ LANES = 8
 RUN_MINUTES = 150  # New York, the longest, takes 47 minutes plus its download
 LANE_MINUTES = 330  # GitHub ends a job at 360
 HELD = 3  # equity.matching.run_gate's exit status for a run that must not be uploaded
+
+FOLDER = "_national/owners_elsewhere"  # equity.matching.crossstate, in derived/
 
 Step = Callable[[list[str], float], int]
 
@@ -97,12 +103,21 @@ def run(
         # The stored decision log, before matching and again before the upload replaces it: a
         # person's decisions are kept, those saved while the match ran included.
         join = [*py, "equity.matching.decisions", "join", "--run", name, "--derived", str(derived)]
+        lookup = derived / FOLDER  # last week's owner lookup; this run's part of the next one
+        part = derived / "_lookup_part"
+        cross = [*py, "equity.matching.crossstate"]
         for what, cmd in (
             ("download", [*py, "equity.lake_sync", "--lake", str(lake), "pull-parts", *sources,
                           "--tables", *TABLES_READ]),
+            ("reading the owner lookup", [*cross, "pull", "--run", state, "--out", str(lookup)]),
             ("reading the stored decisions", join),
             ("match", [*py, "equity.matching.resolve", "--state", state, "--lake", str(lake),
                        "--out", str(derived)]),
+            ("this run's part of the owner lookup",
+             [*cross, "build", "--run", state, "--lake", str(lake), "--out", str(part),
+              "--before", str(lookup)]),
+            ("storing the owner lookup",
+             [*py, "equity.lake_sync", "push-dir", str(part), f"derived/{FOLDER}"]),
             ("keeping the stored decisions", join),
             ("the check against the stored run",
              [*py, "equity.matching.run_gate", "--run", state, "--lake", str(lake),
@@ -121,6 +136,9 @@ def run(
             _summary(state, out / "summary.json")
         print(f"{state}: {failed.get(state, 'done')}", flush=True)
         shutil.rmtree(out, ignore_errors=True)
+        shutil.rmtree(part, ignore_errors=True)
+        shutil.rmtree(derived / "_gate", ignore_errors=True)  # run_gate has read it
+    shutil.rmtree(derived / FOLDER, ignore_errors=True)  # kept until now: Texas's runs share it
     return failed
 
 

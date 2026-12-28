@@ -47,6 +47,11 @@ class Machine:
                     self.downloaded.append(s)
                     (self.lake / s).mkdir(parents=True)
             assert {p.name for p in self.lake.iterdir()} == set(sources)
+        elif "equity.matching.crossstate" in cmd:
+            self.steps.append(f"lookup {cmd[cmd.index('--run') - 1]}")
+            return 1 if self.fail == "lookup" and "pull" in cmd else 0
+        elif cmd[-1] == f"derived/{match_lanes.FOLDER}":
+            self.steps.append("store lookup")
         elif "push-dir" in cmd:
             self.pushed.append(cmd[-1])
             self.steps.append("upload")
@@ -90,7 +95,8 @@ def test_decisions_are_joined_before_the_match_and_before_the_upload(tmp_path: P
     m = Machine(tmp_path / "lake", tmp_path / "derived")
     assert match_lanes.run(["AK"], m.lake, m.derived, m) == {}
     join = f"join --run ak --derived {m.derived}"
-    assert m.steps == [join, "match", join, "check", "upload"]
+    assert m.steps == ["lookup pull", join, "match", "lookup build", "store lookup", join,
+                       "check", "upload"]  # fmt: skip
 
 
 def test_a_held_run_is_not_uploaded_unless_a_person_accepts_it(tmp_path: Path) -> None:
@@ -99,6 +105,13 @@ def test_a_held_run_is_not_uploaded_unless_a_person_accepts_it(tmp_path: Path) -
     assert list(failed) == ["AK"]
     assert "held, not uploaded" in failed["AK"]
     assert m.pushed == ["derived/ut"]
+
+
+def test_a_run_without_the_owner_lookup_stops(tmp_path: Path) -> None:
+    m = Machine(tmp_path / "lake", tmp_path / "derived", fail="lookup")
+    failed = match_lanes.run(["AK"], m.lake, m.derived, m)
+    assert failed == {"AK": "reading the owner lookup failed (exit 1)"}
+    assert (m.matched, m.pushed) == ([], [])
 
 
 def test_a_log_that_cannot_be_read_stops_the_upload(tmp_path: Path) -> None:

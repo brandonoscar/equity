@@ -136,7 +136,7 @@ def test_missing_sources_give_empty_results(tmp_path: Path) -> None:
 def test_cli_runs_a_state(tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
                           capsys: pytest.CaptureFixture[str]) -> None:  # fmt: skip
     argv = ["resolve", "--state", "NY", "--lake", str(tmp_path / "lake"),
-            "--out", str(tmp_path / "out")]  # fmt: skip
+            "--out", str(tmp_path / "out"), "--without-lookup"]  # fmt: skip
     monkeypatch.setattr(sys, "argv", argv)
     # resolve stays in sys.modules, so runpy warns. Taking it out would make the modules main()
     # imports (derived_facts, lien_status...) load a second copy of resolve. That copy would
