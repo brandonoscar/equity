@@ -4,7 +4,7 @@
 -- the mortgage it cites.
 
 -- DuckDB cannot alter a CHECK constraint: rebuild instrument_parcel with the wider list.
-CREATE TABLE instrument_parcel_v0065 (
+CREATE TABLE instrument_parcel_v0066 (
     row_id           VARCHAR PRIMARY KEY,
     instrument_uid    VARCHAR NOT NULL CHECK (instrument_uid <> ''),
     parcel_uid        VARCHAR NOT NULL CHECK (parcel_uid <> ''),
@@ -25,6 +25,6 @@ CREATE TABLE instrument_parcel_v0065 (
     fact_hash        VARCHAR,
     CHECK (superseded_at IS NULL OR superseded_at >= ingested_at)
 );
-INSERT INTO instrument_parcel_v0065 BY NAME SELECT * FROM instrument_parcel;
+INSERT INTO instrument_parcel_v0066 BY NAME SELECT * FROM instrument_parcel;
 DROP TABLE instrument_parcel;
-ALTER TABLE instrument_parcel_v0065 RENAME TO instrument_parcel;
+ALTER TABLE instrument_parcel_v0066 RENAME TO instrument_parcel;

@@ -749,7 +749,7 @@ of `config/mortgage_links.yaml`. These parcels are worked out, never printed on 
 they are shown that way. Provenance is the linked document's own. How they were tested and how
 far they reach: `docs/mortgage_links.md`.
 
-| Rule and `method` (V0065) | A document is linked when |
+| Rule and `method` (V0066) | A document is linked when |
 |---|---|
 | `mortgage_link.same_day_deed` v1, `same_day_deed` | a current MORTGAGE or DEED_OF_TRUST with no parcel of its own; exactly one current DEED of the same source and county, recorded the same day, names as grantee the exact name key of one of its borrowers (two or more words, not also its lender), counting deeds tied to a parcel or not; that deed is tied to exactly one parcel; and the two legal descriptions, where both print a number, have one in common (`legal_descriptions`: `same words`, `share a number` or `not compared`) |
 | `mortgage_link.cited_mortgage` v1, `cited_document` | a current assignment, payoff, partial release, modification, extension, subordination or trustee substitution with no parcel of its own that cites a mortgage (`instrument_ref`) recorded on or before it: it takes that mortgage's parcels (`mortgage_parcel` says whether those are printed in the index or linked by rule). A partial release takes one only when the mortgage has a single parcel |
