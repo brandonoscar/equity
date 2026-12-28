@@ -1087,7 +1087,8 @@ def test_list_sources_names_every_source_a_state_reads(
                                           "ny.nyc.dof.condo_units", "ny.niagara.last_sale",
                                           "us.nynb.rss", "us.nysb.rss", "us.nywb.rss",  # NY bankr.
                                           "us.courtlistener.bankruptcy_dockets",
-                                          *FEDERAL_COURTS, *FEDERAL_DEBTS})  # fmt: skip
+                                          *STATES["NY"]["courts"], *FEDERAL_DEBTS})  # fmt: skip
+    assert set(FEDERAL_COURTS) <= set(STATES["NY"]["courts"])
     assert main(["--state", "TX-TRAVIS", "--list-sources"]) == 0
     got = json.loads(capsys.readouterr().out)
     assert got == {"sources": sorted(["tx.statewide.parcels", "tx.travis.cad_roll",
