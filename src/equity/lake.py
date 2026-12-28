@@ -26,21 +26,25 @@ import time
 import traceback
 import urllib.parse
 import uuid
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import duckdb
 import yaml
 
+from equity import site_lease
 from equity.build_report import describe, failure_in, failure_line, left_summary
 from equity.config import CONFIG_DIR
-from equity.lake_sync import START_FAILED, STOPPED, write_whole
+from equity.lake_sync import DEFAULT_URL, START_FAILED, STOPPED, write_whole
 from equity.schema.catalog import FACT_TABLES, all_tables
 from equity.schema.clock import system_clock
 from equity.schema.migrate import connect, migrate
+
+if TYPE_CHECKING:
+    from equity.lake_sync import Store
 
 DATA = Path("data")
 LAKE = DATA / "lake"
@@ -690,6 +694,7 @@ def hosted_recorders() -> HostedRecorders:
                            cfg["push_every_s"])  # fmt: skip
 
 
+BUSY_WAIT_S = 300.0  # before a site that another machine is reading is asked for again
 _REFUSED = re.compile(r"\bHTTP 40[13]\b|captcha", re.I)
 
 
@@ -799,17 +804,21 @@ def parcel_sources() -> list[str]:
 
 
 def run_all(max_parallel: int, min_free_gb: float, only: list[str] | None = None) -> None:
-    """Build sources in priority order, at most one per host at a time, stopping new builds
-    when free disk drops below min_free_gb. The end of a failed build's log is printed as
-    equity.build_report words it (the hosted loader's log is public), and the source is added
-    to data/logs/failed_builds.txt, which is emptied first."""
+    """Build sources in priority order, at most one per host at a time and no more of a vendor's
+    than config/site_limits.yaml allows, stopping new builds when free disk drops below
+    min_free_gb. A source whose site another machine is reading (equity.site_lease) is tried
+    again while other builds run, and left for the next run after that. The end of a failed
+    build's log is printed as equity.build_report words it (the hosted loader's log is public),
+    and the source is added to data/logs/failed_builds.txt, which is emptied first."""
     queue = plan(only or parcel_sources())
     queue = [s for s in queue if not (LAKE / s / "_counts.json").exists()
              and not (LAKE / s / START_FAILED).exists()
              and not (LAKE / s / STOPPED).exists()]  # fmt: skip
     running: dict[str, tuple[subprocess.Popen[bytes], str]] = {}
-    busy_hosts: set[str] = set()
     hosts = {s: _host(s) for s in queue}
+    needs = {s: site_lease.groups(s) for s in queue}
+    in_use: Counter[str] = Counter()
+    again: dict[str, float] = {}  # source: when its site may be asked for again
     logs = DATA / "logs"
     logs.mkdir(parents=True, exist_ok=True)
     failed = logs / FAILED_BUILDS
@@ -818,25 +827,34 @@ def run_all(max_parallel: int, min_free_gb: float, only: list[str] | None = None
         for sid, (proc, host) in list(running.items()):
             if proc.poll() is not None:
                 print(f"done {sid} rc={proc.returncode}", flush=True)
-                if proc.returncode:
+                if proc.returncode == site_lease.BUSY:
+                    print(f"busy {sid}: another loader is reading {host}", flush=True)
+                    again[sid] = time.monotonic() + BUSY_WAIT_S
+                    queue.append(sid)
+                elif proc.returncode:
                     why = f"{sid}: {failure_in(logs / f'lake_{sid}.log')}"
                     print(f"failed {why}", flush=True)
                     with failed.open("a") as fh:
                         fh.write(why + "\n")
-                busy_hosts.discard(host)
+                in_use.subtract(g.name for g in needs[sid])
                 del running[sid]
+        if queue and not running and all(s in again for s in queue):
+            print(f"stopping: other loaders are reading the sites of {queue}", flush=True)
+            break
         free_gb = shutil.disk_usage(DATA).free / 1e9
         for sid in list(queue):
             if len(running) >= max_parallel or free_gb < min_free_gb:
                 break
-            if hosts[sid] in busy_hosts:
+            if any(in_use[g.name] >= g.at_once for g in needs[sid]):
+                continue
+            if time.monotonic() < again.get(sid, 0.0):
                 continue
             log = (logs / f"lake_{sid}.log").open("wb")
             proc = subprocess.Popen(  # noqa: S603
                 [sys.executable, "-m", "equity.lake", "build", sid], stdout=log, stderr=log
             )
             running[sid] = (proc, hosts[sid])
-            busy_hosts.add(hosts[sid])
+            in_use.update(g.name for g in needs[sid])
             queue.remove(sid)
             print(f"start {sid} on {hosts[sid]} (free {free_gb:.1f} GB)", flush=True)
         if free_gb < min_free_gb and not running:
@@ -853,25 +871,49 @@ def status(lake: Path = LAKE) -> dict[str, dict[str, int]]:
     return out
 
 
+def _store() -> Store:
+    from equity.lake_sync import Store
+
+    return Store(base_url=os.environ.get("SUPABASE_STORAGE_URL", DEFAULT_URL),
+                 key=os.environ.get("SUPABASE_SECRET_KEY") or None)  # fmt: skip
+
+
 def storage_ahead(source_id: str, lake: Path | None = None) -> list[str]:
     """lake_sync.stored_ahead for one source, from the storage the loaders push to. Storage
     that can't be reached counts as holding nothing: a build here uploads nothing, and push
     makes the same check before it does. A source a refresh is rebuilding whole (it has
     cleared its parts and marked them unaccepted) is not asked: storage is meant to be ahead."""
-    from equity.lake_sync import DEFAULT_URL, UNACCEPTED, Store, stored_ahead
+    from equity.lake_sync import UNACCEPTED, stored_ahead
 
     src = (lake or LAKE) / source_id
     if (src / UNACCEPTED).exists():
         return []
 
-    store = Store(base_url=os.environ.get("SUPABASE_STORAGE_URL", DEFAULT_URL),
-                  key=os.environ.get("SUPABASE_SECRET_KEY") or None)  # fmt: skip
     try:
-        return stored_ahead(store, src)
+        return stored_ahead(_store(), src)
     except Exception as e:  # offline or no access: push checks again
         print(f"{source_id}: could not ask storage what it holds ({e}); building",
               file=sys.stderr)  # fmt: skip
         return []
+
+
+def build_command(source_id: str, storage_check: bool = True) -> int:
+    """`lake build`: returns its exit code."""
+    if storage_check and (ahead := storage_ahead(source_id)):
+        print(f"{source_id}: storage holds {len(ahead)} finished parts this copy lacks "
+              f"(first {ahead[0]}); building would fetch them again and the push would "
+              f"replace the stored ones. Run `equity.lake_sync pull-state --only "
+              f"{source_id}` first.", file=sys.stderr)  # fmt: skip
+        return 3
+    try:
+        print(json.dumps(build(source_id), indent=2, sort_keys=True))
+    except Exception as e:
+        note_refusal(source_id, e, LAKE)
+        traceback.print_exc()
+        mine = isinstance(e, PartitionsLeft)  # its message is build_report's own
+        print(failure_line(str(e).partition(": ")[2] if mine else describe(e)), flush=True)
+        return 1
+    return 0
 
 
 def main(argv: list[str]) -> int:
@@ -897,21 +939,13 @@ def main(argv: list[str]) -> int:
     sub.add_parser("hosts", help="unfinished sources grouped by host, as JSON")
     args = ap.parse_args(argv)
     if args.cmd == "build":
-        if not args.no_storage_check and (ahead := storage_ahead(args.source_id)):
-            print(f"{args.source_id}: storage holds {len(ahead)} finished parts this copy lacks "
-                  f"(first {ahead[0]}); building would fetch them again and the push would "
-                  f"replace the stored ones. Run `equity.lake_sync pull-state --only "
-                  f"{args.source_id}` first.", file=sys.stderr)  # fmt: skip
-            return 3
-        try:
-            print(json.dumps(build(args.source_id), indent=2, sort_keys=True))
-        except Exception as e:
-            note_refusal(args.source_id, e, LAKE)
-            traceback.print_exc()
-            mine = isinstance(e, PartitionsLeft)  # its message is build_report's own
-            print(failure_line(str(e).partition(": ")[2] if mine else describe(e)), flush=True)
-            return 1
-    elif args.cmd == "run":
+        check = not args.no_storage_check
+        if not site_lease.is_on():
+            return build_command(args.source_id, check)
+        # The site first: what storage holds may have changed until it is ours.
+        return site_lease.guarded(_store(), args.source_id,
+                                  lambda: build_command(args.source_id, check))  # fmt: skip
+    if args.cmd == "run":
         run_all(args.max_parallel, args.min_free_gb, args.only)
     elif args.cmd == "plan":
         extra = dict(kv.split("=", 1) for kv in args.set)
