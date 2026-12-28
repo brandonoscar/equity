@@ -1,0 +1,46 @@
+name: alarms
+
+# Keeps one issue, "Data alarms (this issue updates itself)", with everything that is wrong:
+# scheduled jobs that were cancelled, failed, are late or did no work, and what the nightly source
+# check found (equity.alarms, config/alarms.yaml, docs/ops/runbook.md). Rewritten on every run,
+# a comment only for a new problem, closed when nothing is wrong. Source ids and counts only:
+# issues are public.
+# Runs when a watched job ends, whatever the result, and on its own schedule, because a job that
+# never starts ends nothing.
+
+on:
+  workflow_run:
+    workflows: [nightly, refresh, lake, match, discovery]
+    types: [completed]
+  schedule:
+    - cron: "11 5,11,17,23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read     # the runs and logs of the watched jobs
+  issues: write     # the one issue
+
+concurrency:
+  group: alarms            # two at once could each open the issue
+  cancel-in-progress: false
+
+env:
+  UV_VERSION: "0.11.32"
+
+jobs:
+  alarms:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      # Always the default branch, never the branch of the run that ended.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { ref: "${{ github.event.repository.default_branch }}" }
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+        with: { version: "${{ env.UV_VERSION }}" }
+      - run: make sync
+      - name: update the alert issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: uv run --locked python -m equity.alarms --fetch --post
