@@ -791,6 +791,7 @@ sources:
   or.lake.tax_foreclosures: tax_delinquency
   ky.lawrenceburg.city_delinquent_taxes: tax_delinquency
   ky.owensboro.city_delinquent_taxes: tax_delinquency
+  ky.leitchfield.city_delinquent_taxes: tax_delinquency
   ky.owensboro.city_delinquent_personal_property: tax_delinquency
   nc.edgecombe.tax_liens_2025: tax_delinquency
   nc.elkin.delinquent_taxes: tax_delinquency
@@ -902,6 +903,7 @@ sources:
   il.adams.sheriff_sales: foreclosure
   mn.big_lake.unpaid_utility_charges: utility_lien
   mn.big_lake.weed_snow_charges: code_enforcement_charge
+  in.indianapolis.weed_trash_liens: code_enforcement_charge
   mn.hopkins.certified_charges: code_enforcement_charge
   mn.hopkins.unpaid_utility_charges: utility_lien
   mn.mendota_heights.unpaid_utility_charges: utility_lien

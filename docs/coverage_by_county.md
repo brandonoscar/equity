@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (3478). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (3480). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -27,9 +27,9 @@ Cost model as the source rows state it: free (3478). Adapters never log in or pa
 | IA | 99 | 37 | 64 | 4 | parcels (30), recorder (2), sales (9), court (4), tax (18), other (1) | court (2), liens (1), business (1) |
 | ID | 44 | 15 | 20 | 1 | parcels (6), recorder (7), sales (3), court (1), tax (1), other (2) | parcels (1) |
 | IL | 102 | 70 | 131 | 6 | parcels (60), recorder (8), sales (17), court (4), tax (22), liens (3), other (17) | sales (1), other (5) |
-| IN | 92 | 13 | 20 | 5 | parcels (4), sales (3), court (4), tax (6), other (3) | parcels (2), sales (1), tax (2) |
+| IN | 92 | 13 | 21 | 5 | parcels (4), sales (3), court (4), tax (6), liens (1), other (3) | parcels (2), sales (1), tax (2) |
 | KS | 105 | 31 | 42 | 2 | parcels (26), recorder (1), sales (5), court (1), tax (9) | tax (1), other (1) |
-| KY | 120 | 16 | 36 | 3 | parcels (13), recorder (3), sales (5), court (3), tax (8), liens (3), other (1) | tax (2), other (1) |
+| KY | 120 | 17 | 37 | 3 | parcels (13), recorder (3), sales (5), court (3), tax (9), liens (3), other (1) | tax (2), other (1) |
 | LA | 64 | 22 | 52 | 0 | parcels (19), sales (13), court (2), tax (4), liens (1), other (13) | — |
 | MA | 14 | 8 | 26 | 4 | sales (1), tax (21), liens (1), other (3) | parcels (1), sales (1), tax (2) |
 | MD | 24 | 20 | 48 | 7 | parcels (12), sales (2), court (2), tax (15), liens (1), other (16) | parcels (1), sales (3), liens (1), other (2) |
@@ -941,6 +941,7 @@ Cost model as the source rows state it: free (3478). Adapters never log in or pa
 | Lake County | 18089 | Parcels / owners | `in.lake.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lake County | 18089 | Tax | `in.hammond.tax_sale_2027` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Marion County | 18097 | Parcels / owners | `in.marion.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Marion County | 18097 | Liens / other debts | `in.indianapolis.weed_trash_liens` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | Marion County | 18097 | Other | `in.indianapolis.code_enforcement` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Monroe County | 18105 | Sales / transfers | `in.monroe.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Monroe County | 18105 | Other | `in.bloomington.rental_permits` | api | free | every 168 h, rebuild |  |  |  |  |  |
@@ -1019,6 +1020,7 @@ Cost model as the source rows state it: free (3478). Adapters never log in or pa
 | Fayette County | 21067 | Parcels / owners | `ky.fayette.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Fayette County | 21067 | Recorder index | `ky.fayette.recorder_daily_notebook` | html | free | every 24 h, append |  |  |  |  |  |
 | Fayette County | 21067 | Recorder index | `ky.fayette.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Grayson County | 21085 | Tax | `ky.leitchfield.city_delinquent_taxes` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | Henderson County | 21101 | Recorder index | `ky.henderson.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Jefferson County | 21111 | Parcels / owners | `ky.jefferson.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Jefferson County | 21111 | Court cases | `ky.jefferson.commissioner_sale_results` | bulk | free | every 168 h, rebuild |  |  |  |  |  |

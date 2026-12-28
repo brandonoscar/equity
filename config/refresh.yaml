@@ -511,7 +511,8 @@ rules:
             nc.elkin.delinquent_taxes, nc.wilkesboro.tax_liens_2025, or.lake.tax_foreclosures,
             ky.lawrenceburg.city_delinquent_taxes, oh.ashtabula.delinquent_taxes,
             oh.ashtabula.delinquent_manufactured_homes, ky.owensboro.city_delinquent_taxes,
-            ky.owensboro.city_delinquent_personal_property]
+            ky.owensboro.city_delinquent_personal_property, in.indianapolis.weed_trash_liens,
+            ky.leitchfield.city_delinquent_taxes]
     every_hours: 720
     mode: listing
     listing_table: instrument
