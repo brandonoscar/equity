@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -752,11 +753,34 @@ def status(lake: Path = LAKE) -> dict[str, dict[str, int]]:
     return out
 
 
+def storage_ahead(source_id: str, lake: Path | None = None) -> list[str]:
+    """lake_sync.stored_ahead for one source, from the storage the loaders push to. Storage
+    that can't be reached counts as holding nothing: a build here uploads nothing, and push
+    makes the same check before it does. A source a refresh is rebuilding whole (it has
+    cleared its parts and marked them unaccepted) is not asked: storage is meant to be ahead."""
+    from equity.lake_sync import DEFAULT_URL, UNACCEPTED, Store, stored_ahead
+
+    src = (lake or LAKE) / source_id
+    if (src / UNACCEPTED).exists():
+        return []
+
+    store = Store(base_url=os.environ.get("SUPABASE_STORAGE_URL", DEFAULT_URL),
+                  key=os.environ.get("SUPABASE_SECRET_KEY") or None)  # fmt: skip
+    try:
+        return stored_ahead(store, src)
+    except Exception as e:  # offline or no access: push checks again
+        print(f"{source_id}: could not ask storage what it holds ({e}); building",
+              file=sys.stderr)  # fmt: skip
+        return []
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="equity.lake")
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build")
     b.add_argument("source_id")
+    b.add_argument("--no-storage-check", action="store_true",
+                   help="build even if storage cannot be asked what it holds")  # fmt: skip
     r = sub.add_parser("run")
     r.add_argument("--max-parallel", type=int, default=6)
     r.add_argument("--min-free-gb", type=float, default=5.0)
@@ -773,6 +797,12 @@ def main(argv: list[str]) -> int:
     sub.add_parser("hosts", help="unfinished sources grouped by host, as JSON")
     args = ap.parse_args(argv)
     if args.cmd == "build":
+        if not args.no_storage_check and (ahead := storage_ahead(args.source_id)):
+            print(f"{args.source_id}: storage holds {len(ahead)} finished parts this copy lacks "
+                  f"(first {ahead[0]}); building would fetch them again and the push would "
+                  f"replace the stored ones. Run `equity.lake_sync pull-state --only "
+                  f"{args.source_id}` first.", file=sys.stderr)  # fmt: skip
+            return 3
         try:
             print(json.dumps(build(args.source_id), indent=2, sort_keys=True))
         except Exception as e:

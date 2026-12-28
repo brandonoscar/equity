@@ -180,6 +180,8 @@ class PushReport:
     held: list[str] = field(default_factory=list)  # refresh not accepted: stored build kept
     too_big: list[str] = field(default_factory=list)
     pruned: list[str] = field(default_factory=list)
+    # Storage holds finished parts this copy lacks: nothing of the source was uploaded.
+    behind: dict[str, list[str]] = field(default_factory=dict)
 
 
 def _same(path: Path, size: int, stored: tuple[int, str | None] | None) -> bool:
@@ -248,6 +250,18 @@ def is_held(src: Path) -> bool:
     return f.exists() and not (f.read_text() == ADDS and (src / "_counts.json").exists())
 
 
+def stored_ahead(store: Store, src: Path) -> list[str]:
+    """The finished-part markers storage holds for this source that the local copy lacks.
+
+    A copy that lacks them is partial (a new machine, a queue restarted after a stop). Built
+    and pushed, it would fetch those days again and upload them over the fuller stored build:
+    six sources lost their earlier fetches that way on 2026-12-25. `pull-state --only <id>`
+    brings the markers, after which the build skips those days."""
+    stored, _ = store.list_files(f"{src.name}/_parts/")
+    local = {m.name for m in (src / "_parts").glob("*.json")}
+    return sorted(n for n in stored if n.endswith(".json") and n not in local)
+
+
 def write_bundle(src: Path) -> None:
     """Write src/_state.json: every state file and _parts marker, by relative path. A part
     with a file too big for storage is left out, as if unfinished."""
@@ -298,7 +312,9 @@ def push(
     (equity.refresh), so storage holds no part the new build did not make. A source whose
     Parquet was pulled (PULLED) is never mirrored: a file missing locally may only not have been
     downloaded. A source whose refresh has not been accepted (is_held) keeps its stored build:
-    only the record of the failed try is stored."""
+    only the record of the failed try is stored. A source whose stored build has finished
+    parts the local copy lacks (stored_ahead) is not pushed at all, so a partial copy never
+    replaces a fuller stored one; a mirror push is exempt, being a whole rebuild by design."""
     if mirror and only is None:
         raise ValueError("mirror needs `only`: it deletes stored parts missing locally")
     report = PushReport()
@@ -312,6 +328,9 @@ def push(
 
     def push_source(src: Path) -> PushReport:
         done = PushReport()
+        if not mirror and (ahead := stored_ahead(store, src)):
+            done.behind[src.name] = ahead
+            return done
         # Offloaded or Parquet-less local copies are not a full build: never mirror those.
         whole = (mirror and (src / "_counts.json").exists() and any(src.glob("*/*.parquet"))
                  and not (src / "_offloaded").exists() and not (src / PULLED).exists())  # fmt: skip
@@ -345,6 +364,7 @@ def push(
             report.unchanged += done.unchanged
             report.too_big.extend(done.too_big)
             report.deleted.extend(done.deleted)
+            report.behind |= done.behind
     for src in held:
         _store_failure(store, src)
     if prune_finished:
@@ -518,10 +538,14 @@ def main(argv: list[str]) -> int:
               f"pruned {r.pruned}, deleted {len(r.deleted)}", flush=True)  # fmt: skip
         for name in r.too_big:
             print(f"too big for storage: {name}", flush=True)
+        for name, ahead in sorted(r.behind.items()):
+            print(f"not pushed: storage holds {len(ahead)} finished parts of {name} this copy "
+                  f"lacks (first {ahead[0]}); run `equity.lake_sync pull-state --only {name}`",
+                  flush=True)  # fmt: skip
         if r.held:
             print(f"refresh not accepted, stored build kept: {' '.join(r.held)}", flush=True)
         if not args.watch:
-            return 0
+            return 3 if r.behind else 0
         time.sleep(args.watch)
 
 

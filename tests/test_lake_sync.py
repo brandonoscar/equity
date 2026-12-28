@@ -426,3 +426,69 @@ def test_mirror_never_touches_a_source_whose_parts_were_pulled(tmp_path: Path) -
     (fresh / "aa.parcels" / "parcel" / "00001.parquet").unlink()
     r = push(make_store(bucket), fresh, only=frozenset({"aa.parcels"}), mirror=True)
     assert r.deleted == [] and bucket.objects == before  # and the local marker is not stored
+
+
+def fuller_stored_build(bucket: FakeBucket, tmp_path: Path) -> Path:
+    """Storage holds days 0-2 of cc.recorder from another machine; this copy has only day 0,
+    fetched again: the six sources overwritten on 2026-12-25."""
+    for i in range(3):
+        bucket.objects[f"cc.recorder/instrument/{i:05d}.parquet"] = b"FULL" + bytes([i])
+        bucket.objects[f"cc.recorder/_parts/{i:05d}.json"] = b'{"counts": {"instrument": 1}}'
+    bucket.objects["cc.recorder/_plan.json"] = b"[{}, {}, {}]"
+    src = tmp_path / "lake" / "cc.recorder"
+    (src / "instrument").mkdir(parents=True)
+    (src / "_parts").mkdir()
+    (src / "instrument" / "00000.parquet").write_bytes(b"REFETCHED")
+    (src / "_parts" / "00000.json").write_text('{"counts": {"instrument": 1}}')
+    (src / "_plan.json").write_text("[{}, {}, {}]")
+    return tmp_path / "lake"
+
+
+def test_a_partial_copy_is_never_pushed_over_a_fuller_stored_build(tmp_path: Path) -> None:
+    bucket = FakeBucket()
+    lake = fuller_stored_build(bucket, tmp_path)
+    before = dict(bucket.objects)
+    r = push(make_store(bucket), lake)
+    assert r.behind == {"cc.recorder": ["00001.json", "00002.json"]}
+    assert r.uploaded == 0
+    assert bucket.objects == before  # not the data, not the markers, not the state bundle
+
+
+def test_after_pull_state_the_copy_is_no_longer_behind(tmp_path: Path) -> None:
+    bucket = FakeBucket()
+    lake = fuller_stored_build(bucket, tmp_path)
+    store = make_store(bucket)
+    assert lake_sync.stored_ahead(store, lake / "cc.recorder") == ["00001.json", "00002.json"]
+    push(store, lake)  # behind: stores nothing, not even a bundle to pull
+    bucket.objects["cc.recorder/_state.json"] = json.dumps({
+        f"_parts/{i:05d}.json": '{"counts": {"instrument": 1}}' for i in range(3)
+    }).encode()  # fmt: skip
+    pull_state(store, lake, frozenset({"cc.recorder"}))
+    assert lake_sync.stored_ahead(store, lake / "cc.recorder") == []
+    r = push(store, lake)
+    assert r.behind == {}
+    assert bucket.objects["cc.recorder/instrument/00001.parquet"] == b"FULL\x01"  # untouched
+
+
+def test_a_mirror_push_of_a_whole_rebuild_is_not_held_back(tmp_path: Path) -> None:
+    bucket = FakeBucket()
+    lake = fuller_stored_build(bucket, tmp_path)
+    (lake / "cc.recorder" / "_plan.json").write_text("[{}]")  # the new plan: one day
+    (lake / "cc.recorder" / "_counts.json").write_text('{"instrument": 1}')
+    r = push(make_store(bucket), lake, only=frozenset({"cc.recorder"}), mirror=True)
+    assert r.behind == {}
+    assert bucket.objects["cc.recorder/instrument/00000.parquet"] == b"REFETCHED"
+
+
+def test_main_push_exits_3_and_says_how_to_catch_up(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    bucket = FakeBucket()
+    lake = fuller_stored_build(bucket, tmp_path)
+    real = lake_sync.Store
+    monkeypatch.setattr(lake_sync, "Store", lambda **kw: real(**{**kw, "transport": bucket,
+                        "sleep": lambda s: None, "log": lambda m: None}))  # fmt: skip
+    assert lake_sync.main(["--lake", str(lake), "push"]) == 3
+    out = capsys.readouterr().out
+    assert "not pushed: storage holds 2 finished parts of cc.recorder" in out
+    assert "pull-state --only cc.recorder" in out
