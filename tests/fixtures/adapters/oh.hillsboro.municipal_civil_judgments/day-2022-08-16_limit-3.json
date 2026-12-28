@@ -1,0 +1,184 @@
+{
+ "cases": [
+  {
+   "amount": "$0",
+   "cause": "CONTRACT/NOTE",
+   "claimed": "$731.94",
+   "docket": [
+    {
+     "day": "10/04/2022",
+     "text": "JUDGMENT: TEST TEST TEST TEST, IN THE TEST OF $."
+    },
+    {
+     "day": "10/04/2022",
+     "text": "JUDGMENT: TEST TEST, TEST IN THE AMOUNT OF $."
+    }
+   ],
+   "filed": "08/16/2022",
+   "judged": "10/04/2022",
+   "number": "CVF 2200513",
+   "parties": [
+    {
+     "address": "4229 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 71A72C",
+     "outcome": "DISMISSED",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "7098 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER E5770A",
+     "outcome": "DISMISSED",
+     "side": "Defendant"
+    }
+   ],
+   "rate": "",
+   "satisfied": ""
+  },
+  {
+   "amount": "$4,890",
+   "cause": "CONTRACT/NOTE",
+   "claimed": "$4,890.29",
+   "docket": [
+    {
+     "day": "03/05/2025",
+     "text": "CASE SATISFIED AS TO TEST, TEST."
+    },
+    {
+     "day": "02/26/2025",
+     "text": "SATISFACTION OF JUDGMENT ENTRY FILED"
+    },
+    {
+     "day": "02/25/2025",
+     "text": "TEST FOR RELEASE OF TEST"
+    },
+    {
+     "day": "02/06/2025",
+     "text": "JUDGMENT/TEST TEST $564.02"
+    },
+    {
+     "day": "01/03/2025",
+     "text": "JUDGMENT/TEST TEST $122.08"
+    },
+    {
+     "day": "01/03/2025",
+     "text": "JUDGMENT/TEST TEST $-124.57"
+    },
+    {
+     "day": "01/03/2025",
+     "text": "JUDGMENT/TEST TEST $2.44"
+    },
+    {
+     "day": "01/03/2025",
+     "text": "JUDGMENT/TEST TEST $.05"
+    },
+    {
+     "day": "01/03/2025",
+     "text": "JUDGMENT/TEST TEST $828.32"
+    },
+    {
+     "day": "12/05/2024",
+     "text": "JUDGMENT/TEST TEST $875.50"
+    },
+    {
+     "day": "11/05/2024",
+     "text": "JUDGMENT/TEST TEST $818.79"
+    },
+    {
+     "day": "10/04/2024",
+     "text": "JUDGMENT/TEST TEST $745.00"
+    },
+    {
+     "day": "09/06/2024",
+     "text": "JUDGMENT/TEST TEST $729.09"
+    },
+    {
+     "day": "08/09/2024",
+     "text": "JUDGMENT/TEST TEST $654.81"
+    },
+    {
+     "day": "11/01/2022",
+     "text": "JUDGMENT: TEST-FOR TEST TEST TEST IN THE AMOUNT OF $4890.29. INTEREST FROM 12/04/2021 AT THE RATE OF 3.000% TEST112TEST457"
+    },
+    {
+     "day": "11/01/2022",
+     "text": "JUDGMENT: TEST-DEFAULT TEST, TEST IN THE AMOUNT OF $4890.29. INTEREST FROM 12/04/2021 AT THE RATE OF 3.000% TEST112TEST457"
+    },
+    {
+     "day": "10/28/2022",
+     "text": "MOTION FOR DEFAULT JUDGMENT FILED"
+    }
+   ],
+   "filed": "08/16/2022",
+   "judged": "11/01/2022",
+   "number": "CVF 2200514",
+   "parties": [
+    {
+     "address": "8334 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 2517A4 CORP",
+     "outcome": "J-FOR",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "2732 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER EAA9D7",
+     "outcome": "J-DEFAULT",
+     "side": "Defendant"
+    }
+   ],
+   "rate": "3.000",
+   "satisfied": "03/05/2025"
+  },
+  {
+   "amount": "$9,552",
+   "cause": "CONTRACT/NOTE",
+   "claimed": "$9,551.74",
+   "docket": [
+    {
+     "day": "11/18/2022",
+     "text": "JUDGMENT: TEST-AGAINST TEST, TEST IN THE AMOUNT OF $9551.74. INTEREST FROM 10-28-2021 AT THE RATE OF 3.000%"
+    },
+    {
+     "day": "11/18/2022",
+     "text": "JUDGMENT: TEST-FOR TEST TEST TEST IN THE AMOUNT OF $9551.74. INTEREST FROM 10-28-2021 AT THE RATE OF 3.000% TEST112, TEST. 497"
+    },
+    {
+     "day": "11/17/2022",
+     "text": "MOTION FOR DEFAULT JUDGMENT AND ENTRY FILED."
+    }
+   ],
+   "filed": "08/16/2022",
+   "judged": "11/18/2022",
+   "number": "CVF 2200515",
+   "parties": [
+    {
+     "address": "8334 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 2517A4 CORP",
+     "outcome": "J-FOR",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "7364 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER EDA7B9",
+     "outcome": "J-AGAINST",
+     "side": "Defendant"
+    }
+   ],
+   "rate": "3.000",
+   "satisfied": ""
+  }
+ ],
+ "cases_opened": 6,
+ "day": "2022-08-16",
+ "left_out": {
+  "creditor": 0,
+  "no_judgment": 0
+ },
+ "listed": 12,
+ "total": 12
+}

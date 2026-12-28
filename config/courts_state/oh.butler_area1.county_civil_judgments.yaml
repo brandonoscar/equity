@@ -1,0 +1,27 @@
+# Butler County Area Court 1: civil and small-claims judgments, on the older CaseLook (Henschen &
+# Associates). Read by src/equity/adapters/caselook_forms.py (see its docstring). The three Area
+# Courts share one site: load them one at a time.
+platform: caselook_forms
+source_id: oh.butler_area1.county_civil_judgments
+name: Butler County Area Court 1
+county_fips: "39017"  # Butler County
+base_url: https://docket.bcohio.gov/
+court: "0910"  # the site's number for the court
+kind: trial
+court_level: county
+case_types: [CVE, CVF, CVG, CVH, CVI, CVR, CVT]
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+index_lag_days: 1
+# Creditors whose judgments are counted, not kept (data minimization): child support, and court
+# costs and fines of criminal cases (certificates of the State alone or of a clerk of courts).
+excluded_creditors:
+  - '\bCHILD\s+SUPPORT|\bSUPPORT\s+ENFORCEMENT|\bCSEA\b'
+  - '^(THE\s+)?STATE\s+OF\s+OHIO$'
+  - '\bCLERK\s+OF\s+COURTS?\b'
+  - '\bVICTIMS?\b|\bPROBATION\b'
+terms:
+  url: https://docket.bcohio.gov/
+  summary: "The Butler County Area Courts' public record search. Its notice says the records are not guaranteed to be accurate or complete; nothing in it limits automated reading, reuse or commercial use. Accepting the notice needs no account, fee or CAPTCHA. robots.txt closes only /quickCheck.php, which is not used."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

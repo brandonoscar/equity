@@ -1,0 +1,31 @@
+# Wise County (TX) justice, county and district courts: civil cases and their judgments from the
+# county's Tyler Odyssey Public Access (src/equity/adapters/odyssey_public_access.py). Case
+# pages print the judgment's kind and date, no amount and no address.
+platform: odyssey_public_access
+source_id: tx.wise.civil_judgments
+county: Wise
+county_fips: "48497"
+base_url: https://odyssey.co.wise.tx.us/PublicAccess/
+search_id: 200
+locations: [All Courts]
+uid_prefix: tx.wise
+result_cap: 200  # a month's search stopped at exactly 200 (2026-12-22)
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+index_lag_days: 150
+# The county and district courts print no disposition: their judgments are events with the
+# state's reporting codes ("JUDGMENT DEFAULT (OCA)").
+event_judgments: true
+case_types:
+  Debt Claim: money
+  Small Claims: money
+  Eviction: eviction
+  Contract - Consumer/Commercial Debt: money
+  "01 - Accounts, Contracts, Notes": money
+  "04 - Contract - Other": money
+  "02 - Home Equity - Expedited Foreclosure": foreclosure
+terms:
+  url: https://odyssey.co.wise.tx.us/PublicAccess/default.aspx
+  summary: "Wise County TX court records search (Tyler Odyssey Public Access): anonymous, no login, account, CAPTCHA or fee. The page shows a Tyler copyright line and no terms of use or disclaimer (checked 2026-12-22). robots.txt is 404 on odyssey.co.wise.tx.us (RFC 9309: no restrictions). Family, probate, inquest and criminal cases are never opened."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

@@ -422,6 +422,7 @@ OWN_COUNT = {
     "bis_davidson", "bristol_north", "burlington_press", "clatsop_records", "clerktrack",
     "cogov_index", "computer_arts", "dutchess_clerk", "edoctec_webforms", "missoula_research",
     "mtcounty_webx",
+    "volusia_or",  # no total over several pages; every page's own row numbers are checked
 }  # fmt: skip
 
 
