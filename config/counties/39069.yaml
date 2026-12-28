@@ -1,0 +1,33 @@
+source_id: oh.henry.parcels
+state: OH
+# Henry County (OH) tax parcels, hosted layer HenryParcels of the County Engineer, linked from the
+# county's own GIS page (19,833 rows and 19,827 parcel numbers on 2026-12-23, last edited
+# 2026-12-16; the few repeated numbers are identical rows): owner, mailing and property address,
+# class code and assessed value for tax year 2025. The number is the 12-digit form of the
+# number on the county's tax lists (41-009061.0080 = 410090610080).
+layer_url: https://services.arcgis.com/osmyvTbXDC07yFxn/arcgis/rest/services/HenryParcels/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid      # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000
+min_interval_s: 2.0
+county: {constant: "069"}
+fields:
+  parcel_id: PARCEL
+  owner1: DEEDEDNAME           # 'LAST, FIRST M, ETUX'
+  mail_full: MAILADD           # 'LINE, CITY ST ZIP'
+  situs_line1: PROPERTYLOCATION
+  situs_state: {const: OH}
+  assessed_value: ASSESSEDVAL
+  tax_year: YEAR
+  deed_book: BOOK
+  deed_page: PAGE
+  land_use_code: CLASS
+mail_form: line_csz
+extra_pii: [PLATNAME, LASTNAME, FIRSTNAME, INT, LEGAL1, LEGAL2, LEGAL3]
+value_basis: "ASSESSEDVAL = the assessed value of tax year YEAR (2025; 75 rows print year 0 and give no value). It is meant to be 35% of market value (Ohio R.C. 5715.01), less for farm land taxed on current use. MKTVALTOT100, LANDVAL100 and MKTVALL100 are NOT mapped: they are an older valuation (the median house sale of 2024 and 2025 was 1.03 and 1.08 times the value implied by the assessed value, but 1.32 and 1.37 times MKTVALTOT100, and the assessed value is about 43% of it), and LANDVAL100 is 0 on nearly every vacant lot, so the land and building labels look swapped. TOTALTAX, SALEDATE and PURPRICE are not mapped here (the last sale is oh.henry.last_sale)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=4cfb4340c43545e1acd5dc118cb76d6d
+  summary: "Item HenryParcels (owner HenryCountyEngineer), public hosted feature service, no login, token or fee. NO USE TERMS FOUND: the item has no licence text, the county's Copyright page says only All rights reserved and its Privacy Policy page says to contact the county (read 2026-12-23). services.arcgis.com/robots.txt answers 4xx (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

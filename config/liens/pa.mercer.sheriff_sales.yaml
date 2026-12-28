@@ -1,0 +1,49 @@
+source_id: pa.mercer.sheriff_sales
+state: PA
+county_fips: "42085"
+# Mercer County (Mercer) PA Sheriff: the current real estate sale listing, one PDF replaced in place:
+# writ of execution number, status, property address, judgment, defendants, plaintiff's attorney (not read) and
+# plaintiff. 24 properties in the file updated 2026-11-17, all with status SALE, as read 2026-12-23.
+# The listing prints no sale date and no parcel id: rows carry the day the file was updated, and a
+# sale's outcome is unknown. Two writs on one owner print the same judgment for two properties. Earlier listings are not kept on the site. Debt kind: foreclosure.
+api: pdf
+url: https://www.mercercountypa.gov/sheriff/divisions/Sheriff.Sale.Listing.pdf
+header: Writ of Execution Number
+pdf_blocks:
+  start: '^\s*Writ of Execution Number'
+  drop: '^\s*-{20,}|^\s*updated '
+  run_sep: ' '
+  fields:
+    writ_number: 'Writ of Execution Number ?([0-9]{4}-[0-9]+)'
+    listing_status: 'Status ?(.+?) ?Property known as'
+    sale_address: 'Property known as ?(.+?) ?Judgment'
+    sale_street: 'Property known as ?([^,]+), [^,0-9]+ PA [0-9]{5} ?Judgment'
+    sale_city: 'Property known as ?[^,]+, ([^,0-9]+) PA [0-9]{5} ?Judgment'
+    sale_zip: 'Property known as ?[^,]+, [^,0-9]+ PA ([0-9]{5}) ?Judgment'
+    judgment: 'Judgment ?(\$[0-9,]+\.[0-9]{2})'
+    defendant: 'Defendant\(s\) ?(.+?) ?Attorney for the Plaintiff'
+    plaintiff: 'Attorney for the Plaintiff ?.+? ?Plaintiff (.+)$'
+  doc_fields:
+    updated_on: 'updated ?[A-Z][a-z]+, ([A-Z][a-z]+ [0-9]{1,2}, 20[0-9]{2})'
+  require: [writ_number, judgment, defendant, plaintiff, updated_on]
+min_interval_s: 2.0
+text_dates: [updated_on]
+date_field: updated_on
+uid: [writ_number]
+doc_type: EXECUTION
+doc_type_raw: Mercer County PA sheriff real estate sale listing
+amount: judgment
+parties:
+  - role: debtor
+    name: defendant
+    split: [";", " AND "]
+    cut_at: [", AS ADMINISTRATOR", ", ADMINISTRATOR", ", SOLELY", ", DECEASED", " A/K/A ", " AKA "]
+    address: {line1: sale_street, city: sale_city, zip: sale_zip, state_const: PA}
+  - {role: creditor, name: plaintiff}
+extra_pii: [sale_address, sale_street, sale_city]
+terms:
+  url: https://www.mercercountypa.gov/sheriff/divisions/realestate.htm
+  summary: "Mercer County PA Sheriff's current sale listing, a free PDF on the county site, no login, CAPTCHA or fee. No terms-of-use, copying or automated-access clause found on the home page or the Sheriff's real estate page; the page's Terms of Sale PDF covers bidding only (read 2026-12-23). www.mercercountypa.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

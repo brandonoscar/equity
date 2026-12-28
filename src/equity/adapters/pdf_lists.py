@@ -21,11 +21,14 @@ from equity.adapters.pdf_table import Text, page_texts
 TOLERANCE = 2.0  # points: runs whose baselines differ by less are one line
 
 
-def pdf_lines(pdf: bytes, tolerance: float = TOLERANCE) -> list[tuple[int, list[Text]]]:
-    """(page, runs left to right) for each text line, pages in order, top to bottom."""
+def pdf_lines(
+    pdf: bytes, tolerance: float = TOLERANCE, advance: bool = False
+) -> list[tuple[int, list[Text]]]:
+    """(page, runs left to right) for each text line, pages in order, top to bottom. advance:
+    measure where each run ends (Text.end), as page_texts does."""
     out: list[tuple[int, list[Text]]] = []
     top: float | None = None  # baseline of the line being built
-    for t in sorted(page_texts(pdf), key=lambda t: (t.page, -t.y)):
+    for t in sorted(page_texts(pdf, advance=advance), key=lambda t: (t.page, -t.y)):
         if out and out[-1][0] == t.page and top is not None and top - t.y <= tolerance:
             out[-1][1].append(t)
         else:

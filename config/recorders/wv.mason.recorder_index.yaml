@@ -1,5 +1,5 @@
 # Mason County, WV: the county clerk's index on Compiled
-# Technologies IDX Search (http://129.71.206.28/Default.aspx).
+# Technologies IDX Search (http://45.52.192.171/Default.aspx).
 # Read by the generic adapter
 # src/equity/adapters/compiled_idx.py (platform: compiled_idx).
 #
@@ -28,7 +28,7 @@ source_id: wv.mason.recorder_index
 name: Mason County WV Clerk index (Compiled Technologies IDX Search)
 county_name: Mason
 county_fips: "54053"
-base_url: http://129.71.206.28/
+base_url: http://45.52.192.171/
 first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
 # A window is loaded once its last day is this many days old (names are indexed after
 # recording; a built window is not re-read).
@@ -37,10 +37,10 @@ span_days: 7
 min_interval_s: 2.5
 skip_names: ["PUBLIC", "THE PUBLIC", "UNKNOWN"]
 terms:
-  url: http://129.71.206.28/Default.aspx
+  url: http://45.52.192.171/Default.aspx
   summary: "The Mason County Clerk's IDX Search (Compiled Technologies) shows no terms of use, disclaimer or automated-access clause on its search page (checked 2026-12-17); compiled-technologies.com has no terms page and its robots.txt allows all. The index search is free and opens without a login; no CAPTCHA or bot challenge was served. robots.txt is not found (HTTP 404, an HTML page: RFC 9309, no restrictions). The page posts a browser fingerprint to Default.aspx/setsession: under the owner's 2026-12-17 ruling the adapter sends one fixed value, the SHA-256 of the project's declared user agent. Requests are spaced min_interval_s apart."
-  checked_on: 2026-12-17
-  robots_checked_on: 2026-12-17
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
   cost_model: free
   owner_decision: "2026-12-17: owner allowed Compiled Technologies IDX although each page fingerprints the browser and posts a hash to Default.aspx/setsession, sending one fixed value derived from the declared user agent (never a real fingerprint, never rotated); every office gate (terms, robots.txt, logins, CAPTCHAs) still applies"
 codes:

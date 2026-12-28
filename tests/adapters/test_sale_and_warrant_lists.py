@@ -10,7 +10,9 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+import yaml
 
+from equity.adapters import liens
 from equity.adapters.base import Fetched, FetchRequest
 from equity.adapters.liens import (
     LIENS_DIR,
@@ -20,7 +22,8 @@ from equity.adapters.liens import (
     notice_text,
     split_address,
 )
-from equity.adapters.pdf_table import page_texts
+from equity.adapters.pdf_table import Text, page_texts
+from equity.config import CONFIG_DIR
 from tests.adapters.test_liens import _cfg, _client, _pdf, _rows_of
 
 FIX = Path(__file__).parents[1] / "fixtures" / "adapters"
@@ -130,6 +133,19 @@ def test_morgan_style_paragraph_list(tmp_path: Path) -> None:
         ("2027-01-25", "170387.77"), ("2026-11-09", "107563.33")]  # fmt: skip
     assert sorted(r["raw_name"] for t, r in out if t == "party") == [
         "Acme Investments", "Ann Lee", "Bo Ray"]  # fmt: skip
+
+
+def test_html_blocks_reads_the_named_element() -> None:
+    """A bulleted list (tag: li) gives a row per matching <li>; the default still reads <p>."""
+    page = (b"<ul><li><a href='/x'>Home</a></li><li>ANN LEE &#8211; A010 Case 1 $5.00</li>"
+            b"<li>BO RAY &#8211; A020 Case 2 $7.50</li></ul><p>Total $12.50</p>")  # fmt: skip
+    need = {"entry": r"\$[0-9]+\.[0-9]{2}$"}
+    assert html_blocks(page, ["entry"], need, "li") == [
+        ["entry"],
+        ["ANN LEE \u2013 A010 Case 1 $5.00"],
+        ["BO RAY \u2013 A020 Case 2 $7.50"],
+    ]
+    assert html_blocks(page, ["entry"], need) == [["entry"], ["Total $12.50"]]
 
 
 def test_ok_style_warrants_group_co_obligors(tmp_path: Path) -> None:
@@ -286,3 +302,63 @@ def test_midwest_sheriff_sale_fixtures(
     if debtors is not None:
         assert ("debtor" in roles) is debtors
         assert [r for t, r in out if t == "address"]
+
+
+def _notice(sid: str, lines: list[str], monkeypatch: pytest.MonkeyPatch) -> dict[str, str]:
+    spec = yaml.safe_load((CONFIG_DIR / f"liens/{sid}.yaml").read_text(encoding="utf-8"))
+    monkeypatch.setattr(liens, "_block_lines",
+                        lambda *_: [[Text(0.0, 0.0, t, 0)] for t in lines])  # fmt: skip
+    head, row = liens.pdf_block_rows(b"", spec["pdf_blocks"])
+    return dict(zip(head, row, strict=True))
+
+
+def test_henry_sheriff_notice_names_run_over_the_lines_above_their_label(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    row = _notice("oh.henry.sheriff_sales", [
+        "TUESDAY, MAY 8, 2018 AND TUESDAY, MAY 22, 2018 (IF NEEDED)",
+        "FIRST FLOOR 10:00 AM", "TESTBANK ", "MORTGAGE ", "PLAINTIFF:LLC",
+        "TESTOWNER A, ", "DEFENDANT:ET AL", "CASE #:18CV0001", "ADDRESS:1 TEST ST, NAPOLEON",
+        "PARCEL #:11-222222.0100; 11-222222.0200", "APPRAISED: $1.00", "START BID:$1.00",
+        "PLAINTIFF ATTORNEY:TESTCOUNSEL", "SALE STATUS:WITHDRAWN 05/04/18",
+    ], monkeypatch)  # fmt: skip
+    assert (row["sale_day"], row["plaintiff"], row["defendant"], row["case_number"]) == (
+        "MAY 8, 2018", "TESTBANK MORTGAGE LLC", "TESTOWNER A, ET AL", "18CV0001")  # fmt: skip
+    assert (row["address"], row["outcome"]) == ("1 TEST ST, NAPOLEON", "WITHDRAWN 05/04/18")
+    assert row["parcels"] == "11-222222.0100; 11-222222.0200"
+
+
+def test_henry_tax_sale_notice(monkeypatch: pytest.MonkeyPatch) -> None:
+    row = _notice("oh.henry.tax_sales", [
+        "DELINQUENT LAND TAX SALES", "PLAINTIFFTESTCLERK, TREASURER", "DEFENDANTTESTOWNER B, ",
+        "UNKNOWN HEIRS", "CASE #:18CV0002", "FIRST SALE DATE:TUESDAY, JULY 10, 2018",
+        "SECOND SALE DATE:TUESDAY, JULY 24, 2018", "PARCEL NUMBERADDRESSAMOUNT OF JUDGMENT",
+        "11-222222.0300 1 TEST RD, NAPOLEON$1,234.56", "SALE STATUS:SOLD TO 3PARTY FOR $6,000.00",
+    ], monkeypatch)  # fmt: skip
+    assert (row["sale_day"], row["defendant"]) == ("JULY 10, 2018", "TESTOWNER B, UNKNOWN HEIRS")
+    assert (row["case_number"], row["parcel"], row["address"], row["amount"]) == (
+        "18CV0002", "11-222222.0300", "1 TEST RD, NAPOLEON", "$1,234.56")  # fmt: skip
+    assert row["outcome"] == "SOLD TO 3PARTY FOR $6,000.00"
+
+
+def test_coshocton_past_sales_name_printed_in_the_parcel_run(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    config = yaml.safe_load(
+        (CONFIG_DIR / "liens" / "oh.coshocton.sheriff_sales.yaml").read_text(encoding="utf-8")
+    )
+    page = [
+        [(3, "2020 CI 0001"), (56, "001-00000001-00-   Tester, Ann ( Del Tax )"), (262, "1 CR 1"),
+         (333, "Warsaw"), (492, "$1,000.00 9/4/2020 & 9/18/2020"), (638, "no bid")],
+        [(56, "001-00000002-00")],
+        [(3, "20CI0002"), (56, "001-00000003-00"), (126, "Tester, Bob"), (262, "2 CR 2"),
+         (333, "Warsaw"), (532, "9/4/2020 & 9/18/2020"), (638, "Buyer"), (744, "$12,34.00")],
+    ]  # fmt: skip
+    runs = [[Text(x, 100.0 - i, s, 0) for x, s in line] for i, line in enumerate(page)]
+    monkeypatch.setattr(liens, "_block_lines", lambda *_: runs)
+    head, *rows = liens.pdf_block_rows(b"", config["pdf_blocks"])
+    first, second = (dict(zip(head, r, strict=True)) for r in rows)
+    assert (first["owner"].strip(), first["second_parcel"]) == ("Tester, Ann", "001-00000002-00")
+    assert (first["purchaser"], first["price"], first["sale_day"]) == ("no bid", "", "9/4/2020")
+    assert (second["owner"].strip(), second["tax_foreclosure"]) == ("Tester, Bob", "")
+    assert second["price"] == ""  # a misprinted amount is not guessed at

@@ -1,0 +1,226 @@
+{
+ "layer": "https://services1.arcgis.com/Fw15y9AZK02r2ZNA/arcgis/rest/services/Tax_Claims/FeatureServer/0",
+ "rows": [
+  {
+   "LandUseCode": "M000",
+   "MapNumber": "01-000. -000.000         ",
+   "OwnerName": "TESTOWNER 4EE5BE CO",
+   "ParcelType": "N",
+   "SaleType": "Upset Unsold",
+   "SitusDescription": "TESTOWNER 5835F3",
+   "TDPK": 142,
+   "TaxClaimStatus": "U",
+   "TxControlID": "1-35476"
+  },
+  {
+   "LandUseCode": "M000",
+   "MapNumber": "01-000. -000.000         ",
+   "OwnerName": "TESTOWNER 4EE5BE CO",
+   "ParcelType": "N",
+   "SaleType": "Upset Unsold",
+   "SitusDescription": "TESTOWNER 758787",
+   "TDPK": 216,
+   "TaxClaimStatus": "U",
+   "TxControlID": "1-35477"
+  },
+  {
+   "LandUseCode": "M000",
+   "MapNumber": "17-001. -031.000         ",
+   "OwnerName": "TESTOWNER 4459C5 INC",
+   "ParcelType": "M",
+   "SaleType": "Upset Unsold",
+   "SitusDescription": "TESTOWNER 41B5D2",
+   "TDPK": 237,
+   "TaxClaimStatus": "U",
+   "TxControlID": "1-35478"
+  },
+  {
+   "LandUseCode": "M000",
+   "MapNumber": "01-000. -000.000         ",
+   "OwnerName": "TESTOWNER 4EE5BE CO",
+   "ParcelType": "N",
+   "SaleType": "Upset Unsold",
+   "SitusDescription": "TESTOWNER 319761",
+   "TDPK": 311,
+   "TaxClaimStatus": "U",
+   "TxControlID": "1-35479"
+  },
+  {
+   "LandUseCode": "M000",
+   "MapNumber": "17-001. -034.000         ",
+   "OwnerName": "TESTOWNER 4EE5BE CO",
+   "ParcelType": "M",
+   "SaleType": "Upset Unsold",
+   "SitusDescription": "TESTOWNER DC1F87 CO",
+   "TDPK": 385,
+   "TaxClaimStatus": "U",
+   "TxControlID": "1-35483"
+  },
+  {
+   "LandUseCode": "M000",
+   "MapNumber": "17-001. -022.000         ",
+   "OwnerName": "TESTOWNER 4459C5 INC",
+   "ParcelType": "M",
+   "SaleType": "Upset Unsold",
+   "SitusDescription": "TESTOWNER 0A744B",
+   "TDPK": 406,
+   "TaxClaimStatus": "U",
+   "TxControlID": "1-35484"
+  },
+  {
+   "LandUseCode": "M000",
+   "MapNumber": "01-000. -000.000         ",
+   "OwnerName": "TESTOWNER 4EE5BE CO",
+   "ParcelType": "N",
+   "SaleType": "Upset Unsold",
+   "SitusDescription": "TESTOWNER 41DB2A",
+   "TDPK": 480,
+   "TaxClaimStatus": "U",
+   "TxControlID": "1-35486"
+  },
+  {
+   "LandUseCode": "M000",
+   "MapNumber": "01-000. -000.000         ",
+   "OwnerName": "TESTOWNER 4EE5BE CO",
+   "ParcelType": "N",
+   "SaleType": "Upset Unsold",
+   "SitusDescription": "TESTOWNER 72EB98 CO",
+   "TDPK": 554,
+   "TaxClaimStatus": "U",
+   "TxControlID": "1-35487"
+  },
+  {
+   "LandUseCode": "M000",
+   "MapNumber": "17-001. -023.000         ",
+   "OwnerName": "TESTOWNER 4459C5 INC",
+   "ParcelType": "M",
+   "SaleType": "Upset Unsold",
+   "SitusDescription": "TESTOWNER 13FD67",
+   "TDPK": 575,
+   "TaxClaimStatus": "U",
+   "TxControlID": "1-35488"
+  },
+  {
+   "LandUseCode": "M000",
+   "MapNumber": "01-000. -000.000         ",
+   "OwnerName": "TESTOWNER 4EE5BE CO",
+   "ParcelType": "N",
+   "SaleType": "Upset Unsold",
+   "SitusDescription": "TESTOWNER 9E6233",
+   "TDPK": 649,
+   "TaxClaimStatus": "U",
+   "TxControlID": "1-35489"
+  },
+  {
+   "LandUseCode": "M000",
+   "MapNumber": "01-000. -000.000         ",
+   "OwnerName": "TESTOWNER 127F56 CO",
+   "ParcelType": "N",
+   "SaleType": "Upset Unsold",
+   "SitusDescription": "TESTOWNER E0D907",
+   "TDPK": 723,
+   "TaxClaimStatus": "U",
+   "TxControlID": "1-35491"
+  },
+  {
+   "LandUseCode": "M000",
+   "MapNumber": "17-001. -064.000         ",
+   "OwnerName": "TESTOWNER D7CD47 LLC",
+   "ParcelType": "M",
+   "SaleType": "Upset Unsold",
+   "SitusDescription": "TESTOWNER 5232D8",
+   "TDPK": 760,
+   "TaxClaimStatus": "U",
+   "TxControlID": "1-35492"
+  },
+  {
+   "LandUseCode": "M000",
+   "MapNumber": "17-001. -063.000         ",
+   "OwnerName": "TESTOWNER D7CD47 LLC",
+   "ParcelType": "M",
+   "SaleType": "Upset Unsold",
+   "SitusDescription": "TESTOWNER 5232D8",
+   "TDPK": 797,
+   "TaxClaimStatus": "U",
+   "TxControlID": "1-35493"
+  },
+  {
+   "LandUseCode": "M000",
+   "MapNumber": "17-001. -049.000         ",
+   "OwnerName": "TESTOWNER 4459C5 INC",
+   "ParcelType": "M",
+   "SaleType": "Upset Unsold",
+   "SitusDescription": "TESTOWNER 040FC4 CO",
+   "TDPK": 803,
+   "TaxClaimStatus": "U",
+   "TxControlID": "1-35494"
+  },
+  {
+   "LandUseCode": "M000",
+   "MapNumber": "17-001. -028.000         ",
+   "OwnerName": "TESTOWNER 4459C5 INC",
+   "ParcelType": "M",
+   "SaleType": "Upset Unsold",
+   "SitusDescription": "TESTOWNER CE8250",
+   "TDPK": 824,
+   "TaxClaimStatus": "U",
+   "TxControlID": "1-35496"
+  },
+  {
+   "LandUseCode": "M000",
+   "MapNumber": "17-001. -026.000         ",
+   "OwnerName": "TESTOWNER 4459C5 INC",
+   "ParcelType": "M",
+   "SaleType": "Upset Unsold",
+   "SitusDescription": "TESTOWNER 91FE55",
+   "TDPK": 845,
+   "TaxClaimStatus": "U",
+   "TxControlID": "1-35497"
+  },
+  {
+   "LandUseCode": "M000",
+   "MapNumber": "17-001. -029.000         ",
+   "OwnerName": "TESTOWNER 4459C5 INC",
+   "ParcelType": "M",
+   "SaleType": "Upset Unsold",
+   "SitusDescription": "TESTOWNER CE8250",
+   "TDPK": 866,
+   "TaxClaimStatus": "U",
+   "TxControlID": "1-35499"
+  },
+  {
+   "LandUseCode": "M000",
+   "MapNumber": "17-001. -025.000         ",
+   "OwnerName": "TESTOWNER 4459C5 INC",
+   "ParcelType": "M",
+   "SaleType": "Upset Unsold",
+   "SitusDescription": "TESTOWNER A3C16C",
+   "TDPK": 872,
+   "TaxClaimStatus": "U",
+   "TxControlID": "1-35500"
+  },
+  {
+   "LandUseCode": "R100",
+   "MapNumber": "01-012. -153.004         ",
+   "OwnerName": "TESTOWNER 3A0FA1",
+   "ParcelType": "S",
+   "SaleType": "Upset Unsold",
+   "SitusDescription": "TESTOWNER F950A1",
+   "TDPK": 984,
+   "TaxClaimStatus": "U",
+   "TxControlID": "1-35931"
+  },
+  {
+   "LandUseCode": "M000",
+   "MapNumber": "17-001. -017.000         ",
+   "OwnerName": "TESTOWNER 5A06B0 CO",
+   "ParcelType": "M",
+   "SaleType": "Upset Unsold",
+   "SitusDescription": "TESTOWNER 7149DA",
+   "TDPK": 1087,
+   "TaxClaimStatus": "U",
+   "TxControlID": "1-36172"
+  }
+ ],
+ "where": "(1=1)"
+}

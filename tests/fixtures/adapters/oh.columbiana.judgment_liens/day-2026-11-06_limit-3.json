@@ -1,0 +1,85 @@
+{
+ "broken": [],
+ "cases": [
+  {
+   "cause": "OTHER COURTS",
+   "docket": [],
+   "filed": "11/6/2026",
+   "judged": "",
+   "number": "2026 JL 01152",
+   "parties": [
+    {
+     "address": "8398 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 3D70C1 NA",
+     "outcome": "",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "4805 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 979DFF",
+     "outcome": "",
+     "side": "Defendant"
+    }
+   ],
+   "status": "OPEN"
+  },
+  {
+   "cause": "OTHER COURTS",
+   "docket": [],
+   "filed": "11/6/2026",
+   "judged": "",
+   "number": "2026 JL 01153",
+   "parties": [
+    {
+     "address": "475 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER D50E2D",
+     "outcome": "",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "8980 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER B9DA26",
+     "outcome": "",
+     "side": "Defendant"
+    }
+   ],
+   "status": "OPEN"
+  },
+  {
+   "cause": "OTHER COURTS",
+   "docket": [],
+   "filed": "11/6/2026",
+   "judged": "",
+   "number": "2026 JL 01154",
+   "parties": [
+    {
+     "address": "8398 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 3D70C1 NA",
+     "outcome": "",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "5170 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER B7FCA4",
+     "outcome": "",
+     "side": "Defendant"
+    }
+   ],
+   "status": "OPEN"
+  }
+ ],
+ "cases_opened": 11,
+ "day": "2026-11-06",
+ "left_out": {
+  "creditor": 0,
+  "no_judgment": 0
+ },
+ "listed": 46,
+ "total": 46
+}

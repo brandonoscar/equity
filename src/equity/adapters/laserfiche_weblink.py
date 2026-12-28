@@ -32,7 +32,7 @@ from __future__ import annotations
 
 import json
 import re
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from datetime import date
 from typing import Any, ClassVar
 
@@ -124,6 +124,32 @@ def to_doc(entry: Mapping[str, Any], fields: Mapping[str, str]) -> dict[str, Any
             "grantees": names["grantee"], "refs": list(dict.fromkeys(refs))}  # fmt: skip
 
 
+def merge_entries(docs: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    """The site can list one recording number more than once on its day (Cowlitz: 1,154 entries
+    of 2,200 days that add something). An entry is the same document when its type is the
+    first's, or one of a combined type ("RECON" of "RECON, SUB"), and it shares a name with it or
+    one of the two has none: its names, legal descriptions and citations are added to the first.
+    Any other entry is kept as a document of its own, with "key" set to number-2, number-3..."""
+    out: dict[str, list[dict[str, Any]]] = {}
+    lists = ("grantors", "grantees", "legal", "refs")
+    for d in docs:
+        new = {**d, **{k: list(d[k] or ()) for k in lists}}
+        same = out.setdefault(str(d["number"]), [])
+        for first in same if str(d["number"]).strip() else ():
+            mine, others = ({*x["grantors"], *x["grantees"]} for x in (new, first))
+            types = [{t.strip() for t in str(x["code"]).split(",")} for x in (new, first)]
+            if (new["filed"] == first["filed"] and types[0] <= types[1]
+                    and (mine & others or not mine or not others)):  # fmt: skip
+                for k in lists:
+                    first[k] = list(dict.fromkeys([*first[k], *new[k]]))
+                break
+        else:
+            if same and str(d["number"]).strip():
+                new["key"] = f"{d['number']}-{len(same) + 1}"
+            same.append(new)
+    return [d for same in out.values() for d in same]
+
+
 class LaserficheWeblink(DayIndexAdapter):
     """Base class: laserfiche_weblink_adapters() makes one subclass per config."""
 
@@ -131,6 +157,13 @@ class LaserficheWeblink(DayIndexAdapter):
     repository: ClassVar[str]
     template: ClassVar[str]
     fields: ClassVar[Mapping[str, str]]
+
+    def stored_docs(self, data: Mapping[str, Any]) -> Iterable[Mapping[str, Any]]:
+        return merge_entries(data["docs"])
+
+    @classmethod
+    def record_id(cls, d: Mapping[str, Any]) -> str:
+        return str(d.get("key") or d["number"]).strip()
 
     @property
     def search_url(self) -> str:

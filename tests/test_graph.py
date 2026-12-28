@@ -95,6 +95,21 @@ def test_chains_across_steps_reach_parcels(tmp_path: Path) -> None:
     assert g["people_reaching_parcels_by_chain_auto"] == 1 and g["hubs"] == 0
 
 
+def test_a_set_too_big_lists_its_automatic_reach_only(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Over the limit, BO RAY's review reach (p2) is not listed; ANN LEE's automatic one (p1)
+    is, and the summary counts the sets cut."""
+    monkeypatch.setattr(graph, "REACH_PAIRS_MAX", 0)
+    out = tmp_path / "out"
+    result = run(_lake(tmp_path), out, ["s.debts"], ["s.parcels"], registry_sources=["s.sos"])
+    sql = f"SELECT parcel_uid, strength FROM '{(out / 'person_reach.parquet').as_posix()}'"
+    assert duckdb.connect().execute(sql).fetchall() == [("p1", "auto")]
+    g = result["graph"]
+    assert isinstance(g, dict)
+    assert g["sets_with_review_reach_not_listed"] == 2
+
+
 def test_a_hub_is_not_a_chain(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """The registered agent serves B1 and four CLIENT companies. Above the hub limit, ANN
     LEE's chain through B1 does not run on through the agent to the clients' parcels."""

@@ -1,0 +1,289 @@
+{
+ "cases": [
+  {
+   "case_id": "9000001",
+   "court": "County Court at Law #6",
+   "dispositions": [
+    {
+     "amount": null,
+     "awarded_against": [],
+     "awarded_to": [],
+     "date": "08/16/2024",
+     "label": "Agreed Judgment"
+    }
+   ],
+   "events": [],
+   "filed": "04/08/2024",
+   "number": "TEST-0001",
+   "parties": [
+    {
+     "address": "7305 TEST ST",
+     "city_state_zip": "TESTVILLE, TX 75000",
+     "name": "TESTOWNER AD92EF",
+     "role": "Defendant"
+    },
+    {
+     "address": "809 TEST ST",
+     "city_state_zip": "TESTVILLE, TX 75000",
+     "name": "TESTOWNER F499F3 NA",
+     "role": "Plaintiff"
+    }
+   ],
+   "status": "Disposed",
+   "type": "Consumer/Commercial Debt - Under $250,000"
+  },
+  {
+   "case_id": "9000002",
+   "court": "284th Judicial District Court",
+   "dispositions": [
+    {
+     "amount": null,
+     "awarded_against": [],
+     "awarded_to": [],
+     "date": "12/20/2024",
+     "label": "Dismissed for Want of Prosecution"
+    },
+    {
+     "amount": null,
+     "awarded_against": [],
+     "awarded_to": [],
+     "date": "07/17/2025",
+     "label": "Default Judgment"
+    }
+   ],
+   "events": [],
+   "filed": "04/08/2024",
+   "number": "TEST-0002",
+   "parties": [
+    {
+     "address": "134 TEST ST",
+     "city_state_zip": "TESTVILLE, TX 75000",
+     "name": "TESTOWNER DAE585",
+     "role": "Defendant"
+    },
+    {
+     "address": "2152 TEST ST",
+     "city_state_zip": "TESTVILLE, TX 75000",
+     "name": "TESTOWNER FFAFDE NA",
+     "role": "Plaintiff"
+    }
+   ],
+   "status": "Disposed",
+   "type": "Consumer/Commercial Debt - Under $250,000"
+  },
+  {
+   "case_id": "9000003",
+   "court": "457th Judicial District Court",
+   "dispositions": [
+    {
+     "amount": null,
+     "awarded_against": [],
+     "awarded_to": [],
+     "date": "06/21/2024",
+     "label": "Dismissed for Want of Prosecution"
+    }
+   ],
+   "events": [],
+   "filed": "04/08/2024",
+   "number": "TEST-0003",
+   "parties": [
+    {
+     "address": "5914 TEST ST",
+     "city_state_zip": "TESTVILLE, TX 75000",
+     "name": "TESTOWNER 594C4D",
+     "role": "Defendant"
+    },
+    {
+     "address": "8313 TEST ST",
+     "city_state_zip": "TESTVILLE, TX 75000",
+     "name": "TESTOWNER D6DA0C",
+     "role": "Plaintiff"
+    }
+   ],
+   "status": "Disposed",
+   "type": "Consumer/Commercial Debt - Under $250,000"
+  },
+  {
+   "case_id": "9000004",
+   "court": "County Court at Law #6",
+   "dispositions": [
+    {
+     "amount": null,
+     "awarded_against": [],
+     "awarded_to": [],
+     "date": "05/02/2025",
+     "label": "Final Judgment by Jury Verdict"
+    }
+   ],
+   "events": [],
+   "filed": "04/08/2024",
+   "number": "TEST-0004",
+   "parties": [
+    {
+     "address": "112 TEST ST",
+     "city_state_zip": "TESTVILLE, TX 75000",
+     "name": "TESTOWNER 8CF006 CO",
+     "role": "Defendant"
+    },
+    {
+     "address": "",
+     "city_state_zip": "",
+     "name": "TESTOWNER 8A9BD3",
+     "role": "Plaintiff"
+    },
+    {
+     "address": "",
+     "city_state_zip": "",
+     "name": "TESTOWNER B187CC",
+     "role": "Plaintiff"
+    }
+   ],
+   "status": "Disposed",
+   "type": "Other Contract - Under $250,000"
+  },
+  {
+   "case_id": "9000005",
+   "court": "284th Judicial District Court",
+   "dispositions": [
+    {
+     "amount": null,
+     "awarded_against": [],
+     "awarded_to": [],
+     "date": "09/24/2024",
+     "label": "Dismissed"
+    }
+   ],
+   "events": [],
+   "filed": "04/08/2024",
+   "number": "TEST-0005",
+   "parties": [
+    {
+     "address": "8597 TEST ST",
+     "city_state_zip": "TESTVILLE, TX 75000",
+     "name": "TESTOWNER 70F4DC",
+     "role": "Defendant"
+    },
+    {
+     "address": "2359 TEST ST",
+     "city_state_zip": "TESTVILLE, TX 75000",
+     "name": "TESTOWNER B53E7C",
+     "role": "Defendant"
+    },
+    {
+     "address": "6064 TEST ST",
+     "city_state_zip": "TESTVILLE, TX 75000",
+     "name": "TESTOWNER F85A2C LLC",
+     "role": "Defendant"
+    },
+    {
+     "address": "4066 TEST ST",
+     "city_state_zip": "TESTVILLE, TX 75000",
+     "name": "TESTOWNER 996F19 LLC",
+     "role": "Defendant"
+    },
+    {
+     "address": "",
+     "city_state_zip": "",
+     "name": "TESTOWNER 2E1FA3 INC",
+     "role": "Plaintiff"
+    }
+   ],
+   "status": "Disposed",
+   "type": "Other Contract - Under $250,000"
+  },
+  {
+   "case_id": "9000006",
+   "court": "284th Judicial District Court",
+   "dispositions": [
+    {
+     "amount": null,
+     "awarded_against": [],
+     "awarded_to": [],
+     "date": "09/27/2024",
+     "label": "Default Judgment"
+    }
+   ],
+   "events": [
+    {
+     "date": "04/14/2025",
+     "label": "Writ of Execution"
+    }
+   ],
+   "filed": "04/08/2024",
+   "number": "TEST-0006",
+   "parties": [
+    {
+     "address": "4590 TEST ST",
+     "city_state_zip": "TESTVILLE, TX 75000",
+     "name": "TESTOWNER 1953EB LLC",
+     "role": "Defendant"
+    },
+    {
+     "address": "",
+     "city_state_zip": "",
+     "name": "TESTOWNER 5FB249 LTD",
+     "role": "Plaintiff"
+    }
+   ],
+   "status": "Disposed",
+   "type": "Consumer/Commerical Debt - Over $250,000"
+  },
+  {
+   "case_id": "9000007",
+   "court": "457th Judicial District Court",
+   "dispositions": [
+    {
+     "amount": null,
+     "awarded_against": [],
+     "awarded_to": [],
+     "date": "05/17/2024",
+     "label": "Removed to Federal Court"
+    }
+   ],
+   "events": [],
+   "filed": "04/08/2024",
+   "number": "TEST-0007",
+   "parties": [
+    {
+     "address": "2975 TEST ST",
+     "city_state_zip": "TESTVILLE, TX 75000",
+     "name": "TESTOWNER A9E5BC CO",
+     "role": "Defendant"
+    },
+    {
+     "address": "2739 TEST ST",
+     "city_state_zip": "TESTVILLE, TX 75000",
+     "name": "TESTOWNER F0724F LP",
+     "role": "Plaintiff"
+    },
+    {
+     "address": "",
+     "city_state_zip": "",
+     "name": "TESTOWNER 7F0476 INC",
+     "role": "Plaintiff"
+    }
+   ],
+   "status": "Removed to Federal Court",
+   "type": "Other Contract - Over $250,000"
+  }
+ ],
+ "day": "2024-04-08",
+ "kept": 7,
+ "listed": {
+  "All Courts": 40
+ },
+ "skipped_statuses": {},
+ "skipped_types": {
+  "(Title IV-D OAG Use Only) Establishment": 11,
+  "Adoption (adult)": 1,
+  "Divorce - No Children": 6,
+  "Divorce with Children": 4,
+  "Motor Vehicle Accident - Over $250,000": 4,
+  "Parent Child Relationship - Conservatorship, Access, Support": 1,
+  "Post Judgment Action Modification Custody": 1,
+  "Post Judgment Action Modification Other": 1,
+  "Post Judgment Actions Enforcement": 1,
+  "Protective Orders": 2,
+  "Real Property - Other": 1
+ }
+}

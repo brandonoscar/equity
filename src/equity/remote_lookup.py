@@ -161,7 +161,7 @@ def lookup(
             keycol = mp["key"]
             cmp = f"{keycol} LIKE ? || '%'" if prefix else f"{keycol} = ?"
             sql = (
-                f"SELECT value, value_key, kind, role, record, source, "  # noqa: S608
+                f"SELECT value, value_key, kind, role, record, party, source, "  # noqa: S608
                 f"CAST(date AS VARCHAR) AS date, n_records FROM read_parquet('{fh.name}') "
                 f"WHERE {cmp}"
             )
@@ -175,6 +175,7 @@ def lookup(
                                 "kind",
                                 "role",
                                 "record",
+                                "party",
                                 "source",
                                 "date",
                                 "n_records",
@@ -187,6 +188,74 @@ def lookup(
             if limit and len(rows) >= limit:
                 break
     return Fetched(rows[:limit] if limit else rows, read_bytes, len(want), time.perf_counter() - t0)
+
+
+def load_manifest(blocks: Blocks, build: str) -> dict[str, object] | None:
+    """The build's manifest (sources, coverage), or None if this build is not present here."""
+    rel = f"{build}/_manifest.json"
+    if not blocks.exists(rel):
+        return None
+    data: dict[str, object] = json.loads(blocks.read(rel))
+    return data
+
+
+def _coverage_note(cover: dict[str, object]) -> str:
+    states_raw = cover.get("states") or []
+    per = cover.get("per_source") or {}
+    states = [str(s) for s in states_raw] if isinstance(states_raw, list) else []
+    spans: list[str] = []
+    if isinstance(per, dict):
+        for d in per.values():
+            if isinstance(d, dict):
+                for field in ("date_min", "date_max"):
+                    v = d.get(field)
+                    if isinstance(v, str):
+                        spans.append(v)
+    n_sources = len(per) if isinstance(per, dict) else 0
+    span = f" data dated {min(spans)}..{max(spans)}" if spans else ""
+    return (
+        f"This build covers {n_sources} sources in states {', '.join(states) or '(none)'};"
+        f"{span}. A value outside these sources is NOT in this build: 'no match' here means "
+        f"'not collected here', not 'does not exist'. The covered sources are listed under "
+        f"'coverage'."
+    )
+
+
+def answer(
+    blocks: Blocks,
+    build: str,
+    kind: str,
+    raw: str,
+    *,
+    con: duckdb.DuckDBPyConnection | None = None,
+    limit: int = 50,
+) -> dict[str, object]:
+    """Answer one query straight from storage and say what the build covers, so a caller can
+    tell 'nothing found' from 'this build does not cover that'. `kind` is name, business,
+    address, parcel, document or case."""
+    con = con or _con()
+    manifest = load_manifest(blocks, build)
+    if manifest is None:
+        return {"build": build, "present": False, "note": f"build {build!r} not found here"}
+    cover = manifest.get("coverage") or {}
+    assert isinstance(cover, dict)
+    order = "address" if kind == "address" else "value"
+    key = normalize(con, kind, raw)
+    res = lookup(blocks, build, order, key, con=con, limit=limit)
+    hit_sources = sorted({str(r["source"]) for r in res.rows})
+    return {
+        "build": build,
+        "present": True,
+        "query": {"kind": kind, "raw": raw, "key": key},
+        "found": len(res.rows),
+        "hit_sources": hit_sources,
+        "rows": res.rows,
+        "bytes_read": res.bytes_read,
+        "mb": round(res.bytes_read / 1e6, 3),
+        "seconds": round(res.seconds, 4),
+        "coverage": cover,
+        "note": _coverage_note(cover),
+    }
 
 
 def probe_range(store: StoreBlocks, build: str) -> dict[str, object]:
@@ -223,9 +292,17 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--value")
     ap.add_argument("--address")
     ap.add_argument("--record")
+    ap.add_argument("--parcel")
+    ap.add_argument("--case")
+    ap.add_argument("--document")
     ap.add_argument("--kind", default="name", help="how to normalise --value")
     ap.add_argument("--prefix", action="store_true")
     ap.add_argument("--probe-range", action="store_true")
+    ap.add_argument(
+        "--answer",
+        action="store_true",
+        help="answer from storage and report what the build covers (name/address/parcel/case)",
+    )
     args = ap.parse_args(argv)
     if args.probe_range:
         store = args.store_prefix and StoreBlocks(prefix=args.store_prefix, base_url=args.base_url)
@@ -235,6 +312,23 @@ def main(argv: list[str]) -> int:
         print(json.dumps(probe_range(store, args.build), indent=2))
         return 0
     con = _con()
+    if args.answer:
+        picks = {
+            "parcel": args.parcel,
+            "case": args.case,
+            "document": args.document,
+            "address": args.address,
+        }
+        kind, raw = next(((k, v) for k, v in picks.items() if v is not None), (None, None))
+        if raw is None and args.value is not None:
+            kind, raw = args.kind, args.value
+        if raw is None or kind is None:
+            print(
+                "--answer needs --value, --address, --parcel, --case or --document", file=sys.stderr
+            )
+            return 2
+        print(json.dumps(answer(_blocks(args), args.build, kind, raw, con=con), indent=2))
+        return 0
     if args.record is not None:
         res = lookup(_blocks(args), args.build, "record", args.record, con=con, prefix=args.prefix)
     elif args.address is not None:
