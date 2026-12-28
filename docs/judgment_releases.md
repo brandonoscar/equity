@@ -13,7 +13,8 @@ A satisfaction can pay a judgment when all of these hold:
 - it names one of the judgment's debtors (debtor, borrower, defendant or grantor), by name key;
 - it was recorded on or after the judgment;
 - it cites nothing, and nothing cites the judgment;
-- its wording does not say mortgage (`MORTG`, `MTG`, `DEED OF TRUST`);
+- its wording does not say it pays something else: mortgage, deed of trust, tax lien (`FTL`,
+  `STL`), mechanic's lien, or a termination (`OTHER_WORDING`);
 - the judgment does not read `(satisfied)`.
 
 Each such pair gets a tie level:
@@ -23,7 +24,17 @@ Each such pair gets a tie level:
 | 1 | creditor | the satisfaction's creditor is the judgment's creditor | yes |
 | 2 | assignee | it is a recorded assignee of the judgment | yes |
 | 4 | doubt | the names only share a distinctive word, or the satisfaction names no creditor | no |
-| 6 | mortgage | a mortgage of that debtor by that same creditor could be what it pays, and the wording does not say judgment | no |
+| 6 | other_lien | something else of that debtor and that same creditor could be what it pays, and the wording does not say judgment (below) | no |
+
+"Something else" (tie 6) is, recorded on or before the satisfaction:
+
+- another lien or obligation at any date (`OTHER_LIENS`): mortgage, deed of trust, federal or
+  state tax lien, mechanic's, HOA or statutory lien, modification, financing statement,
+  contract for deed;
+- a paper the index doesn't describe (doc type OTHER, such as Santa Rosa's COURT PAPER) dated
+  after the earliest judgment the satisfaction could pay. Earlier papers of the lawsuit are
+  not what a satisfaction pays;
+- such a paper worded as a judgment at any date (Brevard's JUDGMENT REAL PROPERTY).
 
 One satisfaction closes one judgment. The judgments and satisfactions that touch each other
 form a group, which is matched as a whole:
@@ -33,7 +44,7 @@ form a group, which is matched as a whole:
 - **one_of_n**: the group pays some of its judgments, but the records can't say which. The
   rule never picks by date. With two judgments by one creditor and one satisfaction, both
   are left one of two.
-- **unclear**: the only satisfaction could pay a mortgage instead.
+- **unclear**: the only satisfaction could pay something else instead (tie 6).
 - **maybe_paid**: the label used instead of paid_parties if the test below falls under 97%.
   It is one constant, `PAID_STATUS`.
 
@@ -58,29 +69,50 @@ Command: `python -m equity.matching.judgment_releases <lake> <sources...>`.
 
 - The truth set is the satisfactions that cite exactly one judgment and nothing else.
 - Their citations are hidden and the rule is run on the rest.
-- A judgment counts as right when it is called paid and its own satisfaction is in its
-  group. It is scorable only when the truth says it was paid.
+- A judgment called paid is right when the truth says it was paid. It is wrong when every
+  satisfaction that could pay it is a test satisfaction that paid another judgment. Otherwise
+  it can't be scored.
 - Two runs: only the test's citations hidden, then every citation in the county hidden.
 
 | | test citations hidden | every citation hidden |
 |---|---:|---:|
 | test satisfactions / judgments | 906 / 881 | 906 / 881 |
-| judgments called paid | 878 | 905 |
-| right / wrong | 658 / 1 | 660 / 3 |
-| **precision where scorable** | **99.8%** | **99.5%** |
-| unscorable calls | 219 | 242 |
-| one_of_n / unclear | 225 / 3 | 306 / 17 |
-| satisfaction named: right of named | 597 of 599 | 569 of 573 |
+| judgments called paid | 871 | 894 |
+| right / wrong | 653 / 1 | 651 / 2 |
+| **precision where scorable** | **99.8%** | **99.7%** |
+| unscorable calls | 217 | 241 |
+| one_of_n / unclear | 211 / 9 | 275 / 39 |
+| satisfaction named: right of named | 594 of 596 | 570 of 572 |
 
 - **The 97% bar is met where the answer is known**, so the label is `paid_parties`.
-- **Floor:** counting every unscorable call as wrong gives 658/878, which is 75%.
-  - A hand sample of 6 unscorable calls all looked right: uncited satisfactions with the
-    judgment's creditor and debtor, one reading "RELEASE OF ABSTRACT JUDGMENT".
-  - The sample is small. Switching to `maybe_paid` is one constant if the owner wants the
-    floor to rule.
+- **Floor:** counting every unscorable call as wrong gives 653/871, which is 75%.
 - **The wrong call** checked by hand (test citations hidden) was a satisfaction that paid
-  another judgment between the same two parties. The 2 extra wrong calls with every citation
-  hidden weren't checked.
+  another judgment between the same two parties.
+
+## Hand check of the calls the test can't score
+
+Every one of the 218 Texas judgments called paid but not in the truth set (217 unscorable plus
+the 1 wrong) was read against the county's stored records: the satisfaction's wording,
+citations anywhere in the county, and every other document, of any type, between the same
+debtor and creditor recorded before the satisfaction.
+
+| finding | judgments |
+|---|---:|
+| contradicted by the records | 0 |
+| a release elsewhere cites the judgment | 1 |
+| wording says judgment ("RELEASE OF ABSTRACT JUDGMENT", "RELEASE AJ STATE") | 64 |
+| generic "RELEASE", and nothing else of those parties it could pay | 153 |
+
+- **The first pass found 2 defects, now fixed:**
+  - Tax-lien releases (RELEASE FTL, RELEASE STATE TAX LIEN) were tied to judgments of the same
+    parties: 3 wrong calls.
+  - A satisfaction whose own names weren't indexed lost its citation, so the judgment it cites
+    looked uncited.
+- **What the generic ones rest on:** no stored record contradicts them, but none proves them
+  either. The index holds no text beyond the type (legal descriptions read "SEE INSTRUMENT").
+- **Measured rate:** 653 right, 1 wrong, 64 supported by wording, 153 consistent and unproven.
+  So between 75% (unproven counted wrong) and 99.8% (scored only). No call is known wrong
+  beyond the 1 the test found.
 
 ## Florida: payoffs that cite nothing
 
@@ -95,8 +127,8 @@ the parties can tell.
 | judgments | 1,853,256 | 119,812 | 74,705 |
 | satisfactions naming a judgment debtor | not measured | 54,393 | 17,875 |
 | satisfactions in a judgment pair | not measured | 12,038 | 7,002 |
-| of which could close (creditor or assignee) | not measured | 9,469 | 6,794 |
-| of which could pay a mortgage instead | not measured | 574 | 13 |
+| of which could close (creditor or assignee) | not measured | 8,174 | 6,724 |
+| of which could pay something else instead | not measured | 2,041 | 150 |
 
 Satisfaction wording:
 
@@ -109,24 +141,39 @@ Judgments before and after the rule (before, every one reads open, since nothing
 
 | | Santa Rosa | Brevard |
 |---|---:|---:|
-| paid, by matching parties | 5,071 | 3,365 |
-| one of N paid | 12,025 | 7,415 |
-| unclear (could pay a mortgage) | 456 | 21 |
+| paid, by matching parties | 4,436 | 3,329 |
+| one of N paid | 10,485 | 7,370 |
+| unclear (could pay something else) | 2,631 | 102 |
 | open, no satisfaction fits | 102,260 | 63,904 |
 
+Hand check of the Florida paid calls:
+
+- **Every paid call** was checked against every other document between the same debtor and
+  creditor recorded before its satisfaction.
+  - Brevard: none left.
+  - Santa Rosa: 512 of 4,436 have a COURT PAPER of the same parties dated before the
+    judgment, most likely papers of the same lawsuit. The rule doesn't treat those as
+    something a satisfaction pays. The index can't confirm it.
+- **A random 100** (50 per county) were read for spelling, gap and creditor:
+  - debtor names identical on judgment and satisfaction: 99;
+  - creditor names identical: 98, with one trustee suffix and one "III" suffix (a related
+    company, uncertain);
+  - every satisfaction came 10 or more days after its judgment (median about 450 days);
+  - 8 Santa Rosa creditors are government bodies.
+- **Not scored in Florida.** Florida has no citations to hide, so precision there isn't
+  measured. Texas is the only score.
 - **Duval** needs its party tables (3.9 GB). That is past the 5 GB download limit for this
   piece, so only its wording is counted.
 - **Brevard's one_of_n groups** are mostly two or three judgments by one debt buyer against
-  one debtor with a single satisfaction.
-  - A masked sample of 8 two-judgment groups were all like this.
-  - Florida records don't say which judgment the satisfaction pays, so they stay one of N.
-- **Not scored in Florida.** Florida has no citations to hide, so precision there isn't
-  measured. The Texas figure is the only test.
+  one debtor with a single satisfaction. A masked sample of 8 were all like this. They stay
+  one of N.
 
 ## Known limits
 
 - A satisfaction filed against a debtor name the judgment spells differently is missed
   (open, not wrong).
+- A paper indexed as OTHER is judged only by its date and wording; what it is isn't in the
+  index.
 - A creditor renamed by merger, with no recorded assignment, gives doubt (never closes).
 - PR 336's test case `judgment-paid-uncited` can't pass honestly:
   - its satisfaction (J2-SAT) names only the creditor, and an open control judgment (J1) has

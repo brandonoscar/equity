@@ -138,7 +138,7 @@ def test_a_satisfaction_of_mortgage_by_name_pays_no_judgment():
 
 
 @pytest.mark.parametrize(
-    "wording", ["RELEASE FTL", "RELEASE STATE TAX LIEN", "RELEASE OF MECHANICS LIEN"]
+    "wording", ["RELEASE FTL", "RELEASE STATE TAX LIEN", "RELEASE OF MECHANICS LIEN", "TERMINATION"]
 )
 def test_a_release_worded_for_another_lien_pays_no_judgment(wording):
     # Lubbock TX: tax-lien releases between a judgment's parties were tied to the judgment
@@ -157,6 +157,51 @@ def test_a_tax_lien_of_the_same_parties_leaves_a_bare_release_unclear():
             ("S1", "RELEASE", "2021-05-01", "RELEASE"),
         ],
         [debtor("J1"), debtor("T1"), debtor("S1"), creditor("J1"), creditor("T1"), creditor("S1")],
+    )
+    assert out == {"J1": ("unclear", None, "other_lien", 1, 1)}
+
+
+@pytest.mark.parametrize(
+    ("paper_on", "expect"),
+    [
+        ("2018-03-04", ("unclear", None, "other_lien", 1, 1)),  # after the judgment: it may be paid
+        ("2016-03-04", ("paid_parties", "S1", "creditor", 1, 1)),  # the lawsuit's earlier papers
+    ],
+)
+def test_an_undescribed_paper_of_the_same_parties_after_the_judgment(paper_on, expect):
+    # Santa Rosa FL: COURT PAPER between the judgment's parties, what it is not indexed
+    out = run(
+        [
+            ("J1", "JUDGMENT", "2017-01-02"),
+            ("P1", "PAPER", paper_on, "COURT PAPER"),
+            ("S1", "RELEASE", "2021-05-01", "SATISFACTION"),
+        ],
+        [debtor("J1"), debtor("P1"), debtor("S1"), creditor("J1"), creditor("P1"), creditor("S1")],
+    )
+    assert out == {"J1": expect}
+
+
+def test_an_undescribed_paper_worded_as_a_judgment_is_another_judgment_it_may_pay():
+    # Brevard FL: JUDGMENT REAL PROPERTY is indexed as OTHER, not as a judgment
+    out = run(
+        [
+            ("J1", "JUDGMENT", "2017-01-02"),
+            ("P1", "PAPER", "2016-03-04", "JUDGMENT REAL PROPERTY"),
+            ("S1", "RELEASE", "2021-05-01", "SATISFACTION"),
+        ],
+        [debtor("J1"), debtor("P1"), debtor("S1"), creditor("J1"), creditor("P1"), creditor("S1")],
+    )
+    assert out == {"J1": ("unclear", None, "other_lien", 1, 1)}
+
+
+def test_a_financing_statement_of_the_same_parties_leaves_a_bare_satisfaction_unclear():
+    out = run(
+        [
+            ("J1", "JUDGMENT", "2017-01-02"),
+            ("F1", "LIEN", "2015-03-04", "FINANCING STATEMENT"),
+            ("S1", "RELEASE", "2021-05-01", "SATISFACTION"),
+        ],
+        [debtor("J1"), debtor("F1"), debtor("S1"), creditor("J1"), creditor("F1"), creditor("S1")],
     )
     assert out == {"J1": ("unclear", None, "other_lien", 1, 1)}
 

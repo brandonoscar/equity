@@ -361,7 +361,7 @@ def _judgment_party_releases(
     if not same:
         return
     cut = "" if as_of is None else "AND i.recorded_on <= ?"
-    kinds = (*jr.JUDGMENT_TYPES, "RELEASE", *jr.OTHER_LIENS)
+    kinds = (*jr.JUDGMENT_TYPES, "RELEASE", *jr.OTHER_LIENS, *jr.OTHER_PAPERS)
     sql = f"""
         SELECT DISTINCT i.source_id, i.instrument_uid, i.doc_type, i.doc_type_raw, i.recorded_on
         FROM instrument_parties ip JOIN instruments i USING (source_id, instrument_uid)
@@ -389,7 +389,8 @@ def _judgment_party_releases(
     links = jr.for_records(
         [(r["instrument_uid"],
           "JUDGMENT" if r["doc_type"] in jr.JUDGMENT_TYPES
-          else "RELEASE" if r["doc_type"] == "RELEASE" else "LIEN",
+          else "RELEASE" if r["doc_type"] == "RELEASE"
+          else "PAPER" if r["doc_type"] in jr.OTHER_PAPERS else "LIEN",
           r["recorded_on"], r["doc_type_raw"]) for r in recs],
         [(r["instrument_uid"], "debtor" if r["role"] in jr.DEBTOR_ROLES else "creditor",
           who[(r["source_id"], r["party_id"])])
@@ -409,7 +410,7 @@ def _judgment_party_releases(
             "label": {"paid_parties": "paid, by matching parties",
                       "maybe_paid": "maybe paid, by matching parties",
                       "one_of_n": f"one of {candidates} judgments is paid, which one is unknown",
-                      "unclear": "a satisfaction may pay it or another lien"}[status],
+                      "unclear": "a satisfaction may pay it or another recorded paper"}[status],
         }  # fmt: skip
         if status == "paid_parties":
             d["released"] = True

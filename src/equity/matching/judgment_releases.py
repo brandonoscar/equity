@@ -16,7 +16,8 @@ A satisfaction S may pay a judgment J (a candidate pair) when all of these hold:
     recorded assignment that cites J;
   - neither is already tied by a citation (a satisfaction that cites anything, and a judgment
     a satisfaction cites, take no part), J is not already printed as satisfied, and S's own
-    wording does not name a mortgage, deed of trust, tax lien or mechanic's lien (OTHER_WORDING).
+    wording does not name a mortgage, deed of trust, tax lien or mechanic's lien, nor read as a
+    termination (OTHER_WORDING).
 
 One satisfaction closes one judgment, and one judgment is closed by at most one. Pairings are
 resolved as release_links does: a judgment is called paid only when every pairing that ties the
@@ -28,9 +29,12 @@ Two kinds of tie never close a judgment, though they keep the answer open:
   - doubt: the releasing party shares only a distinctive word with the creditor (a spelling
     variant, a shortened name), or one side names no creditor;
   - other_lien: the satisfaction could as well pay another lien (a mortgage, deed of trust,
-    tax, mechanic's, HOA or statutory lien: OTHER_LIENS). Its wording names no judgment, and
+    tax, mechanic's, HOA or statutory lien, a modification, financing statement or contract for
+    deed: OTHER_LIENS). Its wording names no judgment, and
     such a lien recorded on or before it, in the same records, has one of its debtors as
-    debtor and its releasing party as creditor. A satisfaction like that stays unclear.
+    debtor and its releasing party as creditor. So does a paper the index does not describe
+    (OTHER_PAPERS) between them, recorded after the earliest judgment the satisfaction could
+    pay or worded as a judgment. A satisfaction like that stays unclear.
 
 Statuses (jr_link.status):
   paid_parties  every reading needs this judgment paid; release_uid set when one satisfaction
@@ -41,7 +45,7 @@ Statuses (jr_link.status):
   unclear       its only candidates are satisfactions that could pay another lien instead
 
 Inputs, as tables on the connection:
-  jr_docs(instrument_uid, doc_type, recorded_on, raw)   doc_type JUDGMENT, RELEASE or LIEN
+  jr_docs(instrument_uid, doc_type, recorded_on, raw)   doc_type JUDGMENT, RELEASE, LIEN or PAPER
   jr_names(instrument_uid, role, k)     role debtor or creditor; k a name_key of 2+ words
   jr_assignee(judgment_uid, k)          assignee name keys of assignments that cite it
   jr_cited(from_uid, to_uid)            citations from satisfactions (either side is settled)
@@ -70,8 +74,16 @@ OTHER_LIENS = (
     "MECHANICS_LIEN",
     "HOA_LIEN",
     "STATUTORY_LIEN",
+    "MODIFICATION",
+    "FIXTURE_FILING",
+    "LAND_CONTRACT",
 )
-OTHER_WORDING = r"MORTG|MTG|DEED OF TRUST|TAX LIEN|\bFTL\b|\bSTL\b|MECHANIC"
+# Papers whose index says nothing of what they are (OTHER: Santa Rosa FL's COURT PAPER, Brevard's
+# JUDGMENT REAL PROPERTY): one of the same debtor and creditor, recorded on or before the
+# satisfaction and after the judgment (a lawsuit's earlier papers are not paid), or whose wording
+# says judgment, may be what it pays.
+OTHER_PAPERS = ("OTHER",)
+OTHER_WORDING = r"MORTG|MTG|DEED OF TRUST|TAX LIEN|\bFTL\b|\bSTL\b|MECHANIC|TERMINAT"
 # Roles naming each side, as sources print them on judgments, satisfactions and other liens.
 DEBTOR_ROLES = ("debtor", "borrower", "defendant", "grantor")
 CREDITOR_ROLES = ("creditor", "lender", "plaintiff", "grantee")
@@ -146,7 +158,9 @@ tie AS (
     GROUP BY ALL),
 -- satisfactions that could pay another lien instead: no judgment in their wording, and such a
 -- lien on or before them with one of their debtors as debtor and their releasing party as creditor
-mtg AS (SELECT * FROM jr_docs WHERE doc_type = 'LIEN'
+first_jud AS (SELECT p.release_uid, min(j.recorded_on) AS on_ FROM pair p
+              JOIN jud j ON j.instrument_uid = p.judgment_uid GROUP BY 1),
+mtg AS (SELECT * FROM jr_docs WHERE doc_type IN ('LIEN', 'PAPER')
         AND instrument_uid NOT IN (SELECT to_uid FROM jr_cited)),
 could_other AS (
     SELECT DISTINCT sd.release_uid
@@ -155,7 +169,10 @@ could_other AS (
     JOIN jr_names mb ON mb.k = sd.k AND mb.role = 'debtor'
     JOIN mtg m ON m.instrument_uid = mb.instrument_uid AND m.recorded_on <= sd.recorded_on
     JOIN jr_names ml ON ml.instrument_uid = m.instrument_uid AND ml.role = 'creditor'
-    JOIN rk ON rk.release_uid = sd.release_uid AND rk.k = ml.k)
+    JOIN rk ON rk.release_uid = sd.release_uid AND rk.k = ml.k
+    JOIN first_jud f ON f.release_uid = sd.release_uid
+    WHERE m.doc_type = 'LIEN' OR m.recorded_on > f.on_
+       OR regexp_matches(upper(coalesce(m.raw, '')), 'JUDG'))
 -- tie 1 creditor, 2 assignee: the satisfaction may close it. 4 (doubt) and 6 (it could pay
 -- another lien): a possible answer that never closes it, as is a pair where either side names no
 -- creditor. 9: the creditor names differ; not a candidate.
@@ -215,16 +232,18 @@ def build_inputs(
     dr = ", ".join(f"'{x}'" for x in DEBTOR_ROLES)
     cr = ", ".join(f"'{x}'" for x in CREDITOR_ROLES)
     ol = ", ".join(f"'{x}'" for x in OTHER_LIENS)
+    op = ", ".join(f"'{x}'" for x in OTHER_PAPERS)
     con.execute(f"""
 CREATE OR REPLACE TEMP TABLE jr_docs AS
 SELECT instrument_uid,
        CASE WHEN doc_type IN ({jt}) THEN 'JUDGMENT'
-            WHEN doc_type = 'RELEASE' THEN 'RELEASE' ELSE 'LIEN' END AS doc_type,
+            WHEN doc_type = 'RELEASE' THEN 'RELEASE'
+            WHEN doc_type IN ({op}) THEN 'PAPER' ELSE 'LIEN' END AS doc_type,
        recorded_on, doc_type_raw AS raw
 FROM {inst}
 WHERE recorded_on IS NOT NULL
   AND ((doc_type IN ({jt}) AND {judgments})
-       OR doc_type IN ('RELEASE', {ol}));
+       OR doc_type IN ('RELEASE', {ol}, {op}));
 CREATE OR REPLACE TEMP TABLE jr_all_names AS
 SELECT DISTINCT ip.instrument_uid,
        CASE WHEN ip.role IN ({dr}) THEN 'debtor' ELSE 'creditor' END AS role,
@@ -307,7 +326,7 @@ def for_records(
     cited: list[tuple[str, str]],
 ) -> dict[str, tuple[str, str | None, str, int, int]]:
     """link() on one debtor's records, from printed names: docs as (uid, doc_type JUDGMENT,
-    RELEASE or LIEN (another lien: OTHER_LIENS), recorded_on, raw wording); names as (uid,
+    RELEASE, LIEN (OTHER_LIENS) or PAPER (OTHER_PAPERS), recorded_on, raw wording); names as (uid,
     role debtor or creditor, raw name); assignees as (judgment uid, raw name); cited as (from
     uid, to uid) citations from satisfactions. Returns {judgment uid: (status, release_uid,
     basis, candidates, releases)}."""
