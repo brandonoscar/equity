@@ -1,0 +1,27 @@
+# Colorado Department of State, "Trade Names for Businesses in Colorado" (data.colorado.gov
+# u7sb-g482, Public Domain, updated daily): 291,082 rows on 2026-12-27, one per registered trade
+# name with the person or company that registered it and their addresses.
+# - `entityid` is the registrant's own id in co.sos.business (its sos_id) when the registrant is a
+#   company in that register: checked on six rows, the names agree. It is empty for a person.
+# - `entitystatus` is that company's status, not the trade name's (it is empty for a person), so no
+#   status is stored on the trade name. The list does not say whether a trade name has expired.
+# - A registrant can be a person whose name is printed in `registrantorganization`: the holder is
+#   that column as printed, else the name parts.
+source_id: co.sos.trade_names
+state: CO
+jurisdiction: "08"
+portal: https://data.colorado.gov
+dataset: u7sb-g482
+key: mastertradenameid
+id_prefix: "CO-TN:"
+terms_url: https://data.colorado.gov/Business/Trade-Names-for-Businesses-in-Colorado/u7sb-g482
+terms_summary: "Public Domain (dataset license field)."
+checked_on: 2026-12-27
+license:
+  name: tradenamedescription
+  issued_on: effectivedate
+  address: {street: [address1, address2], city: city, state: state, zip: zipcode}
+  mailing: {street: [mailingaddress1, mailingaddress2], city: mailingcity, state: mailingstate, zip: mailingzipcode}
+holders:
+  - {role: other, title: TRADE NAME REGISTRANT, name: registrantorganization, parts: {first: firstname, middle: middlename, last: lastname, suffix: suffix}, address: {street: [address1, address2], city: city, state: state, zip: zipcode}}
+pii_fields: [tradenamedescription, registrantorganization, firstname, middlename, lastname, address1, address2, mailingaddress1, mailingaddress2]
