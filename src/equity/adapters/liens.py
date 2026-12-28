@@ -3082,8 +3082,11 @@ class LienAdapter(Adapter):
             amount = amounts[0] if amounts else None
             flag = cfg.get("satisfied_flag")
             done = tuple(v.lower() for v in cfg.get("satisfied_values") or SATISFIED)
-            if (flag and any(str(r.get(flag)).strip().lower() in done for r in rows)
-                    and not (cfg.get("satisfied_needs_no_balance") and amount)):
+            if (
+                flag
+                and any(str(r.get(flag)).strip().lower() in done for r in rows)
+                and not (cfg.get("satisfied_needs_no_balance") and amount)
+            ):
                 doc_raw += " (satisfied)"  # no satisfaction date is published: marked only
             if amount == 0 and cfg.get("zero_amount_is_blank"):
                 amount = None  # 0.00 printed for 'no judgment yet', not a judgment of $0

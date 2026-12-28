@@ -682,6 +682,7 @@ def test_xlsx_source_reads_one_workbook(tmp_path: Path) -> None:
 def test_a_terms_met_status_beside_a_balance_owed_is_not_satisfied(tmp_path: Path) -> None:
     """NYC OATH prints 'All Terms Met' on 257 of 1,618,364 judgments that still show a
     balance due: with satisfied_needs_no_balance only a blank or 0 balance marks it paid."""
+
     def run(**over: Any) -> dict[str, str]:
         cfg = _cfg(tmp_path, api="xlsx", url="https://x.test/list.xlsx", portal=None,
                    dataset=None, parcel=None, county_fips="36061", released_on=None,
@@ -2801,9 +2802,14 @@ def test_oath_judgments_paid_in_full_are_marked_satisfied() -> None:
     cls = lien_adapter_for(load_lien_config(Path("config/liens/ny.nyc.oath.judgments.yaml")))
 
     def row(ticket: str, balance: str | None, compliance: str | None) -> dict[str, Any]:
-        return {"ticket_number": ticket, "date_judgment_docketed": "2025-01-15T00:00:00.000",
-                "balance_due": balance, "compliance_status": compliance,
-                "respondent_last_name": "ACME LLC", "issuing_agency": "DEPT OF SANITATION"}
+        return {
+            "ticket_number": ticket,
+            "date_judgment_docketed": "2025-01-15T00:00:00.000",
+            "balance_due": balance,
+            "compliance_status": compliance,
+            "respondent_last_name": "ACME LLC",
+            "issuing_agency": "DEPT OF SANITATION",
+        }
 
     rows = [row("1", "0", "All Terms Met"), row("2", None, "All Terms Met"),
             row("3", "250.00", "All Terms Met"), row("4", "300.00", "Penalty Due"),
