@@ -7,10 +7,10 @@ from pathlib import Path
 import duckdb
 import pytest
 
-from equity.legal_lots import County, Layout, Legal, layouts, parse, parts, store
+from equity.legal_lots import County, Layout, Legal, layouts, parse, parts, section, store
 from equity.search_index import connect
 
-LAY = Layout("12061", "rec", (0, 6), (0, 11), (11, 3), (15, 5))
+LAY = Layout("12061", "rec", ((0, 2), (2, 2), (4, 2)), (0, 11), ((11, 3),), ((15, 5),))
 OAK, PINE, CONDO = "12333900001", "12333900002", "12333900003"
 
 
@@ -41,7 +41,16 @@ def county() -> County:
         ("TEST OAKS LOT 4 PT LOT 5", ("TEST OAKS", "", {4, 5}, set(), "")),
         ("TEST TOWERS UNIT 03-B BLDG 2", ("TEST TOWERS", "", set(), {"3B"}, "2")),
         ("TEST ACRES", ("TEST ACRES", "", set(), set(), "")),
+        # the same lot, as other counties order it
+        ("L5 BLK 10 TEST OAKS UNIT 2", ("TEST OAKS UNIT 2", "10", {5}, set(), "")),
+        ("L: 5 BLK: 10 SUB: TEST OAKS U: 2", ("TEST OAKS UNIT 2", "10", {5}, set(), "")),
+        ("L5 BLK10 UN2 TEST OAKS S T R", ("UNIT 2 TEST OAKS", "10", {5}, set(), "")),
+        ("LT 5 BLK 10 PB 12 PG 34 TEST OAKS SUBD", ("TEST OAKS", "10", {5}, set(), "")),
+        ("PT L5 & 6 TEST ESTATES PHASE 1", ("TEST EST PH 1", "", {5, 6}, set(), "")),
+        ("UNIT 101 TEST TOWERS CONDO", ("TEST TOWERS", "", set(), {"101"}, "")),
+        ("TRACT 7 TEST RANCHES", ("TEST RANCHES", "", set(), {"T7"}, "")),
         ("LOT 5", None),
+        ("SE4 OF NW4 SEC 12-33S-39E", None),
         ("METES/BOUNDS IN/NEAR, 12/33/39", None),
         ("SOMETHING, SEE INSTRUMENT", None),
     ],
@@ -53,9 +62,35 @@ def test_parse(text: str, want: tuple[str, str, set[int], set[str], str] | None)
     )
 
 
-def test_a_printed_parcel_number_is_not_a_part() -> None:
+def test_parts() -> None:
+    # a printed parcel number is not a part
     assert parts("12333900001001000001.0; TEST OAKS LOT 1; ") == [" TEST OAKS LOT 1"]
     assert parts(None) == []
+    # a lot with no name of its own goes with its neighbour
+    assert parts("L: 4 SUB: TEST OAKS; PT L5; L: 1 SUB: TEST PINES") == [
+        "L: 4 SUB: TEST OAKS  PT L5", " L: 1 SUB: TEST PINES"]  # fmt: skip
+    assert parts("PT L4; SUB: TEST OAKS") == ["PT L4  SUB: TEST OAKS"]
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["METES/BOUNDS IN/NEAR, 12/33/39", "SE4 OF NW4 SEC 12-33S-39E", "PT OF SEC 12 33 39",
+     "S: 12 T: 33S R: 39E", "PTN LAND S12 T33 R39"],
+)  # fmt: skip
+def test_section(text: str) -> None:
+    assert section(text) == (12, 33, 39)
+
+
+def test_a_date_or_a_lot_range_is_not_a_section() -> None:
+    assert section("TEST OAKS LOT 5-7 BLK 2") == ()
+    assert section("L99/100 BLK 2 TEST OAKS") == ()
+
+
+def test_numbers_read_each_way() -> None:
+    """0120 is lot 12 or 120, 1204 is lot 1204 or 120: a doubt adds properties."""
+    lay = Layout("1", "r", (), (0, 1), ((1, 2),), ((3, 4), (3, 3)))
+    assert lay.numbers("1-A021204", lay.lot) == {1204, 120}
+    assert lay.numbers("1-A0B1204", lay.block) == set()
 
 
 @pytest.mark.parametrize(
@@ -70,11 +105,13 @@ def test_a_printed_parcel_number_is_not_a_part() -> None:
         # no lot: the whole subdivision
         ("TEST PINES", {uid(PINE, 1), uid(PINE, 2)}, True),
         # a name nothing tied prints: the names that start the same, held to the lot
-        ("TEST PINES REPLAT LOT 2", {uid(PINE, 2)}, True),
+        ("TEST PINES NORTH LOT 2", {uid(PINE, 2)}, False),
         ("UNHEARD OF LOT 2", set(), False),
         # a section reaches its parcels, less those known only by a lot
         ("METES/BOUNDS IN/NEAR, 12/33/39", set(ROLL) - {
             uid(OAK, 1, 1), uid(PINE, 1), uid(CONDO, 1), uid(CONDO, 2)}, True),
+        # ETC: the document covers more than is printed
+        ("TEST PINES LOT 1; ETC", {uid(PINE, 1)}, False),
         # one part that can't be read leaves the mortgage open
         ("TEST PINES LOT 1; UNHEARD OF LOT 2", {uid(PINE, 1)}, False),
         (None, set(), False),
@@ -104,8 +141,8 @@ def _load(con: duckdb.DuckDBPyConnection, no: str, legal: str, parcel: str | Non
 
 def test_stored_and_read_by_the_views(tmp_path: Path) -> None:
     (tmp_path / "parcel_lots.yaml").write_text(
-        "counties:\n  '12061':\n    source_id: rec\n    section: [0, 6]\n"
-        "    subdivision: [0, 11]\n    block: [11, 3]\n    lot: [15, 5]\n")  # fmt: skip
+        "counties:\n  '12061':\n    source_id: rec\n    section: [[0, 2], [2, 2], [4, 2]]\n"
+        "    subdivision: [0, 11]\n    block: [[11, 3]]\n    lot: [[15, 5]]\n")  # fmt: skip
     con = connect(tmp_path / "i.duckdb")
     for p in ROLL:
         con.execute("INSERT INTO parcels (source_id, parcel_uid) VALUES ('roll', ?)", [p])
@@ -129,4 +166,4 @@ def test_stored_and_read_by_the_views(tmp_path: Path) -> None:
 
 
 def test_the_shipped_layout_loads() -> None:
-    assert {x.fips for x in layouts()} == {"12061"}
+    assert {x.fips for x in layouts()} == {"12061", "12093", "12055", "12131", "12017", "12053"}
