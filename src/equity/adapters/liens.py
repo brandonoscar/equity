@@ -617,6 +617,7 @@ import yaml
 from python_calamine import CalamineWorkbook
 
 from equity.adapters import (
+    bgky_fines,
     eagle_treasurer,
     nj_wipp,
     qpaybill,
@@ -670,6 +671,7 @@ API_KEYS = {"socrata": ("portal", "dataset"), "ckan": ("portal", "resource_id"),
             "wv_sheriff": ("url", "districts"), "va_treasurer": ("url", "accounts"),
             "nj_wipp": ("url", "town", "starts", "collector"),
             "salt_lake_tax": ("url",), "ut_tax_liens": ("url",),
+            "bgky_fines": ("url",),
             "xml": ("url", "xml_row"),
             "nd_cpt": ("url", "cid", "slices")}  # fmt: skip
 FILE_APIS = ("xlsx", "csv", "html", "pdf", "xml")
@@ -687,13 +689,14 @@ SEARCH_APIS = (
     "nj_wipp",
     "salt_lake_tax",
     "ut_tax_liens",
+    "bgky_fines",
 )  # a search read whole, session by session
 ACCESS = {"arcgis": "arcgis", "xlsx": "bulk", "csv": "bulk", "html": "html", "pdf": "bulk",
           "listing": "html", "gsa_export": "html", "taxsifter": "html",
           "itax": "html", "eagle_treasurer": "html", "tn_trustee": "html", "qpaybill": "html",
           "wv_sheriff": "html", "va_treasurer": "html", "nj_wipp": "html",
           "salt_lake_tax": "html", "ut_tax_liens": "bulk", "xml": "bulk",
-          "nd_cpt": "html"}  # fmt: skip
+          "bgky_fines": "html", "nd_cpt": "html"}  # fmt: skip
 MONTHS = {m: i for i, m in enumerate(("january", "february", "march", "april", "may", "june",
           "july", "august", "september", "october", "november", "december"), start=1)}  # fmt: skip
 US_DATE = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b")
@@ -3056,6 +3059,9 @@ class LienAdapter(Adapter):
         elif self.api == "ut_tax_liens":
             search = dict(params)
             found = ut_tax_liens.export_liens(self.client, self.base_url, params)
+        elif self.api == "bgky_fines":
+            search = dict(params)
+            found = bgky_fines.export_fines(self.client, self.base_url, dict(params))
         elif self.api == "itax":
             search = dict(params)
             found = export_delinquent(self.client, self.base_url, params)
