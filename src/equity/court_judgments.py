@@ -52,7 +52,7 @@ from typing import Any
 
 import duckdb
 
-from equity import bankruptcy_facts
+from equity import bankruptcy_facts, debt_status
 
 MAX_PARCELS = 25
 # A docket entry that satisfies a judgment only in part: it says partial, or it names whom it
@@ -152,6 +152,7 @@ SELECT j.source_id, j.case_uid, j.entered_on, j.judgment_type,
             ELSE dk.partial_satisfaction_text END AS partial_satisfaction_text,
        coalesce(ev.vacated_on, dk.vacated_on) AS vacated_on,
        c.court_id, c.case_number, c.case_type, c.nature_of_suit, c.status AS case_status,
+       printed_status(j.source_id, 'court_case', 'status', c.status) AS printed_status,
        CASE WHEN s.state = 'US' THEN upper(substr(c.court_id, 4, 2)) ELSE s.state END AS state,
        src.county_fips
 FROM j LEFT JOIN jt USING (source_id, case_uid) LEFT JOIN dk USING (source_id, case_uid)
@@ -290,7 +291,7 @@ WITH cred AS (
       AND NOT EXISTS (SELECT 1 FROM instrument_refs f WHERE f.source_id = m.source_id
                       AND f.to_uid = m.instrument_uid
                       AND f.ref_type IN ('releases', 'satisfies_judgment'))
-      AND coalesce(m.doc_type_raw, '') NOT LIKE '%(satisfied)'
+      AND NOT debt_closed(m.doc_type_raw)  -- marked paid, vacated or released (debt_status)
     UNION ALL  -- property tax listed delinquent on the parcel (no amount printed)
     SELECT DISTINCT r.source_id, r.case_uid, r.parcel_uid, t.source_id || ':' || t.certificate_no,
            'delinquent_property_tax', CAST(NULL AS VARCHAR), CAST(NULL AS DATE), t.observed_on,
@@ -362,7 +363,15 @@ SELECT r.source_id || ':' || r.case_uid AS judgment_ref,
        cj.amount_basis, cj.satisfied_on, cj.satisfaction_text, cj.partial_satisfied_on,
        cj.partial_satisfaction_text, cj.vacated_on,
        r.street_key AS debtor_street_key, r.zip5 AS debtor_zip,
-       coalesce(ob.obligor_count, 0) AS obligor_count, ob.obligors
+       coalesce(ob.obligor_count, 0) AS obligor_count, ob.obligors,
+       -- one status, with its reason (equity.debt_status): a dated ending, else the printed word
+       CASE WHEN cj.satisfied_on IS NOT NULL THEN 'paid'
+            WHEN cj.vacated_on IS NOT NULL THEN 'vacated'
+            ELSE coalesce(cj.printed_status, 'open') END AS debt_status,
+       CASE WHEN cj.satisfied_on IS NOT NULL THEN cj.satisfaction_text
+            WHEN cj.vacated_on IS NOT NULL THEN 'vacated on ' || cj.vacated_on
+            WHEN cj.printed_status IS NOT NULL THEN 'status=' || cj.case_status
+       END AS debt_status_reason
 FROM rows r JOIN _cj cj USING (source_id, case_uid)
 LEFT JOIN cred c USING (source_id, case_uid)
 LEFT JOIN _cj_obligors ob ON ob.source_id = r.source_id AND ob.case_uid = r.case_uid
@@ -426,8 +435,19 @@ def store_court_judgments(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: 
     log(f"court judgments from {len(srcs)} sources")
     tables = {str(r[0]) for r in con.execute("SELECT table_name FROM duckdb_tables()").fetchall()}
     con.execute(_EV_SQL if {"judgment_events", "judgment_ids"} <= tables else _EV_EMPTY)
+    debt_status.install(con)
     for stmt in (s for s in _SQL.replace("__PARTIAL__", PARTIAL).split(";\n") if s.strip()):
         con.execute(stmt)
+    unknown = con.execute("""
+        SELECT DISTINCT cj.source_id, cj.case_status FROM _cj cj
+        WHERE cj.printed_status IS NULL AND cj.source_id IN (
+            SELECT source_id FROM debt_status_word WHERE tbl = 'court_case')
+        ORDER BY ALL LIMIT 10""").fetchall()  # a printed word the config does not list
+    if unknown:
+        raise debt_status.UnknownStatusWord(
+            "court case statuses not in config/debt_status.yaml: "
+            + ", ".join(f"{src} {word!r}" for src, word in unknown)
+        )
     log("court judgments: matched to owners")
     debt = ", ".join(f"'{t}'" for t in DEBT_TYPES)
     bankruptcy_facts.begin_coverage(con, "court_judgments")
