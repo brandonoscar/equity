@@ -54,7 +54,7 @@ import duckdb
 from equity.collect import judgment_sheet
 from equity.forensic import AS_OF_RULE, _same_name, priority_stack
 from equity.forensic import value_on as _value_on
-from equity.mortgage_search import county_sql
+from equity.mortgage_search import EQUITY_LABEL, county_sql
 from equity.search import (
     _doc_table,
     _equity_rows,
@@ -266,6 +266,9 @@ def asset_rollup(
         p["tax_year"] = v["tax_year"] if v else None
         p["equity_est"] = e.get("equity_est") if e else None
         p["mortgage_check"] = e.get("mortgage_check") if e else None
+        if e and e.get("equity_checked_est") is not None:  # never without its label
+            p["equity_checked_est"] = e["equity_checked_est"]
+            p["equity_label"] = e["equity_label"]
         p["owner_refs"] = sorted(set(p["owner_refs"]))
     parcels = sorted(owned.values(), key=lambda p: p["parcel_uid"])
     seen: set[tuple[str, str | None]] = set()
@@ -274,6 +277,7 @@ def asset_rollup(
         if (t["deed"], t["parcel_uid"]) not in seen:
             seen.add((t["deed"], t["parcel_uid"]))
             once.append(t)
+    checked = [p for p in parcels if "equity_checked_est" in p]  # apart, never in the total
     return {
         "basis": "same name_key in the state as an obligor (lead, not identity)",
         "owned": parcels,
@@ -284,6 +288,15 @@ def asset_rollup(
             float(p["equity_est"]) for p in parcels if p["equity_est"] is not None
         ),
         "owned_equity_unknown": sum(p["equity_est"] is None for p in parcels),
+        **(
+            {
+                "owned_equity_checked_est": sum(float(p["equity_checked_est"]) for p in checked),
+                "owned_equity_checked_parcels": len(checked),
+                "equity_label": EQUITY_LABEL,
+            }
+            if checked
+            else {}
+        ),
         "transferred_after_judgment": once,
         "obligors_not_searched": skipped,
         "note": "each parcel and each deed is counted once across obligors; values are the "
@@ -495,6 +508,16 @@ def _money(v: Any) -> str:
     return "unknown" if v is None else f"${float(v):,.0f}"
 
 
+def _checked_line(roll: dict[str, Any]) -> list[str]:
+    """The parcels whose equity is only an estimate (equity.mortgage_search), and why."""
+    if not roll.get("owned_equity_checked_parcels"):
+        return []
+    return [
+        f"Of those, {roll['owned_equity_checked_parcels']} parcels worth "
+        f"{_money(roll['owned_equity_checked_est'])}: {roll['equity_label']}."
+    ]
+
+
 def markdown(p: dict[str, Any]) -> str:
     """The package as a file note: the eight questions in order, every line with its ref."""
     q = p["questions"]
@@ -600,6 +623,7 @@ def markdown(p: dict[str, Any]) -> str:
               f"{_money(roll['owned_value_known'])} value known, "
               f"{_money(roll['owned_equity_known'])} equity known "
               f"({roll['owned_equity_unknown']} parcels equity unknown)."]  # fmt: skip
+    lines += _checked_line(roll)
     lines += [
         f"- Deed `{t['deed']}` {t['recorded_on']} ({t['days_after_judgment']} days after), "
         f"{t['parcel_uid'] or 'no parcel'}: equity at transfer "

@@ -122,6 +122,14 @@ def test_places(county: County, legal: str | None, found: set[str], read: bool) 
     assert (set(got), fully) == (found, read)
 
 
+def test_a_legal_that_fits_too_many_is_not_read(
+    county: County, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr("equity.legal_lots.MAX_PLACES", 1)
+    assert county.places("TEST PINES") == ({}, False)
+    assert county.places("TEST PINES LOT 1") == ({uid(PINE, 1): "lot"}, True)
+
+
 def test_the_same_words_on_a_tied_record_always_count() -> None:
     """A parcel number that does not follow the plat's lot is still found."""
     odd = uid(OAK, 99, 9)

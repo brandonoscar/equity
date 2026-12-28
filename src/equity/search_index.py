@@ -60,7 +60,7 @@ import yaml
 from equity import bankruptcy_facts, chain_of_title, docket_events, legal_lots, parcel_context
 from equity.matching.resolve import DEBT_KINDS, STOP
 from equity.matching.review import WORDS
-from equity.mortgage_search import POSSIBLE_VIEWS, address_macros, county_sql
+from equity.mortgage_search import EQUITY_LABEL, POSSIBLE_VIEWS, address_macros, county_sql
 
 DEFAULT_DB = Path("data/search_index.duckdb")
 STORAGE_VERSION = "v1.5.0"
@@ -506,7 +506,13 @@ LEFT JOIN mm USING (name_key, state);
 -- possible_by_lot and possible_by_owner, listed in v_possible_mortgages) or unknown;
 -- mortgages_anywhere counts the county's mortgages that could be on any property. It never
 -- changes equity_est.
+-- equity_checked_est is the value of a property that reads `searched` in a partly searched county
+-- and has no mortgage on record, never without equity_label (an estimate, and why).
 CREATE OR REPLACE VIEW v_parcel_equity AS
+SELECT *, CASE WHEN mortgage_search = 'partly_searched' AND mortgage_check = 'searched'
+               AND mortgages = 0 THEN value END AS equity_checked_est,
+       CASE WHEN equity_checked_est IS NOT NULL THEN '@EQUITY_LABEL@' END AS equity_label
+FROM (
 WITH covered AS (
     FROM v_mortgage_search
 ), mort AS (
@@ -560,7 +566,7 @@ SELECT v.parcel_uid, v.value, v.tax_year, coalesce(s.mortgages, 0) AS mortgages,
 FROM val v JOIN covered c ON c.fips = left(v.parcel_uid, 5)
 JOIN v_mortgage_places w USING (fips)
 LEFT JOIN poss q USING (parcel_uid) LEFT JOIN known k USING (parcel_uid)
-LEFT JOIN mstat s USING (parcel_uid) LEFT JOIN dtax t USING (parcel_uid);
+LEFT JOIN mstat s USING (parcel_uid) LEFT JOIN dtax t USING (parcel_uid));
 -- Facts per parcel that anyone applying the written definition to the index gets
 -- (docs/definitions.md, "Parcel facts"). No row decides anything: a screen ("absentee owners
 -- who bought before 2010") is a saved search over these columns.
@@ -618,7 +624,7 @@ VIEWS = (
     + county_sql("instruments", "instrument_parcels", "source_id, instrument_uid")
     + ";\n"
     + POSSIBLE_VIEWS
-    + VIEWS
+    + VIEWS.replace("@EQUITY_LABEL@", EQUITY_LABEL)
 )
 VIEWS += f"CREATE OR REPLACE VIEW v_value_history AS {value_history_sql()};\n"
 

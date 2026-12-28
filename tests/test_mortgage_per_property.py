@@ -10,7 +10,8 @@ from pathlib import Path
 import duckdb
 import pytest
 
-from equity.claim_package import _possible_mortgages
+from equity.claim_package import _checked_line, _possible_mortgages, asset_rollup
+from equity.mortgage_search import EQUITY_LABEL
 from equity.search_index import connect
 
 SRC = "rec"
@@ -178,3 +179,44 @@ def test_claim_package_lists_possible_mortgages(con: duckdb.DuckDBPyConnection) 
          "reasons": ["address", "owner_name"]}]}  # fmt: skip
     con.execute("DROP VIEW v_possible_mortgages CASCADE")
     assert _possible_mortgages(con, {uid}) == {}  # an index built before the view
+
+
+def test_a_clear_property_shows_a_labelled_estimate(con: duckdb.DuckDBPyConnection) -> None:
+    """Only a searched property with no mortgage on record, and never without its label."""
+    for i, line in enumerate(("1 OAK ST", "2 OAK ST", "3 OAK ST", None), start=1):
+        _parcel(con, str(i), line, f"TESTOWNER NUMBER{i}")
+    _doc(con, "tied", lot="1")  # a mortgage on record: no estimate
+    _doc(con, "m", line="2 OAK ST")  # one could be on it
+    rows = con.execute("SELECT right(parcel_uid, 1), mortgage_check, equity_est, "
+                       "equity_checked_est, equity_label FROM v_parcel_equity ORDER BY 1"
+                       ).fetchall()  # fmt: skip
+    assert rows == [
+        ("1", "searched", None, None, None),
+        ("2", "possible_mortgage", None, None, None),
+        ("3", "searched", None, 100000.0, EQUITY_LABEL),
+        ("4", "unknown", None, None, None),
+    ]
+
+
+def test_a_searched_county_needs_no_estimate(con: duckdb.DuckDBPyConnection) -> None:
+    _parcel(con, "1", "1 OAK ST", "TESTOWNER ONE")
+    _parcel(con, "2", "2 OAK ST", "TESTOWNER TWO")
+    _doc(con, "tied", lot="1")
+    assert con.execute(
+        "SELECT equity_est, equity_checked_est, equity_label FROM v_parcel_equity "
+        "WHERE parcel_uid = '42101-2'"
+    ).fetchone() == (100000.0, None, None)
+
+
+def test_claim_package_keeps_the_estimate_apart(con: duckdb.DuckDBPyConnection) -> None:
+    con.execute("INSERT INTO sources VALUES ('roll', 'PA', '1', now(), '{}')")
+    _parcel(con, "1", "1 OAK ST", "TESTOWNER ONE")
+    _parcel(con, "2", "2 OAK ST", "TESTOWNER TWO")
+    _doc(con, "tied", lot="2")
+    _doc(con, "m", line="2 OAK ST")
+    roll = asset_rollup(con, [{"ref": "r:d", "name": "TESTOWNER ONE"}], "PA", None)
+    assert roll["owned_equity_known"] == 0  # never added into the known total
+    assert (roll["owned_equity_checked_est"], roll["owned_equity_checked_parcels"]) == (100000, 1)
+    assert roll["owned"][0]["equity_label"] == roll["equity_label"] == EQUITY_LABEL
+    assert EQUITY_LABEL in _checked_line(roll)[0]
+    assert _checked_line({}) == []
