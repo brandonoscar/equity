@@ -252,6 +252,7 @@ from equity.adapters.tyler_research import tyler_research_adapters
 from equity.adapters.tyler_selfservice import all_tyler_selfservice_adapters
 from equity.adapters.ut.utah_recorder_index import UtahRecorderIndex
 from equity.adapters.ut_judgments import UtWeeklyJudgments
+from equity.adapters.va_property_cards import property_card_adapters
 from equity.adapters.vendor_payments import all_vendor_payment_adapters
 from equity.adapters.voter_files import BoulderCountyVoterFile, NorthCarolinaVoterFile
 from equity.adapters.vt_probate_calendars import VermontProbateCalendars
@@ -284,6 +285,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *all_lien_adapters(),
     *all_well_adapters(),
     *all_deed_adapters(),
+    *property_card_adapters(),  # Virginia commissioners' property cards: owner lists
     LocalZoningAdapter,
     NJMunicipalCodeLinks,
     ColoradoUCC,

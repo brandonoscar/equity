@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (3662). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (3668). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -50,7 +50,7 @@ Cost model as the source rows state it: free (3662). Adapters never log in or pa
 | OH | 88 | 79 | 283 | 3 | parcels (72), recorder (10), sales (54), court (45), tax (69), liens (3), other (30) | parcels (1), other (2) |
 | OK | 77 | 12 | 27 | 5 | parcels (10), recorder (3), sales (4), court (3), tax (2), other (5) | court (1), tax (1), other (3) |
 | OR | 36 | 28 | 45 | 13 | parcels (18), recorder (12), sales (11), court (2), tax (1), other (1) | court (1), tax (1), liens (2), business (1), other (8) |
-| PA | 67 | 57 | 200 | 6 | parcels (50), recorder (11), sales (37), court (47), tax (42), liens (1), other (12) | tax (1), liens (2), business (1), other (2) |
+| PA | 67 | 57 | 201 | 7 | parcels (51), recorder (11), sales (37), court (47), tax (42), liens (1), other (12) | parcels (1), tax (1), liens (2), business (1), other (2) |
 | PR | 78 | 1 | 1 | 2 | sales (1) | parcels (2) |
 | RI | 5 | 2 | 9 | 14 | parcels (1), recorder (1), sales (4), tax (2), other (1) | parcels (10), tax (2), business (1), other (1) |
 | SC | 46 | 39 | 88 | 0 | parcels (29), recorder (4), sales (21), court (4), tax (29), other (1) | — |
@@ -58,7 +58,7 @@ Cost model as the source rows state it: free (3662). Adapters never log in or pa
 | TN | 95 | 28 | 57 | 2 | parcels (9), recorder (1), sales (8), court (2), tax (30), other (7) | parcels (2) |
 | TX | 254 | 103 | 205 | 24 | parcels (74), recorder (39), sales (11), court (21), tax (30), other (30) | parcels (2), court (2), tax (2), liens (1), other (17) |
 | UT | 29 | 17 | 27 | 5 | parcels (5), recorder (9), tax (13) | parcels (2), court (1), tax (1), other (1) |
-| VA | 133 | 88 | 163 | 4 | parcels (66), sales (49), tax (37), other (11) | other (4) |
+| VA | 133 | 88 | 167 | 4 | parcels (70), sales (49), tax (37), other (11) | other (4) |
 | VT | 14 | 8 | 13 | 9 | tax (13) | parcels (1), sales (1), court (1), tax (2), other (4) |
 | WA | 39 | 33 | 90 | 12 | parcels (17), recorder (40), sales (16), court (2), tax (2), other (13) | parcels (1), court (1), tax (1), other (9) |
 | WI | 72 | 10 | 13 | 2 | sales (1), court (6), tax (4), other (2) | parcels (1), other (1) |
@@ -2654,6 +2654,7 @@ Cost model as the source rows state it: free (3662). Adapters never log in or pa
 
 | County | FIPS | Group | Source | Access | Cost | Refresh | Publisher | First record | Last record | Last fetch | Last refresh |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| (state) | 42 | Parcels / owners | `pa.scranton.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 42 | Tax | `pa.dli.uc_liens` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | (state) | 42 | Liens / other debts | `pa.dli.bllc_noncompliance` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | (state) | 42 | Liens / other debts | `pa.dli.bwc_noncompliance` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
@@ -2708,6 +2709,7 @@ Cost model as the source rows state it: free (3662). Adapters never log in or pa
 | Butler County | 42019 | Tax | `pa.butler.repository_list` | bulk | free | every 168 h, append |  |  |  |  |  |
 | Butler County | 42019 | Tax | `pa.butler.tax_sale_surplus` | bulk | free | every 168 h, append |  |  |  |  |  |
 | Butler County | 42019 | Tax | `pa.butler.upset_sale` | bulk | free | every 168 h, append |  |  |  |  |  |
+| Cambria County | 42021 | Parcels / owners | `pa.cambria.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Cambria County | 42021 | Recorder index | `pa.cambria.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Cambria County | 42021 | Tax | `pa.cambria.tax_sale_surplus` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Cambria County | 42021 | Tax | `pa.cambria.unsold_tax_properties` | arcgis | free | every 24 h, listing |  |  |  |  |  |
@@ -3398,6 +3400,7 @@ Cost model as the source rows state it: free (3662). Adapters never log in or pa
 | Bristol city | 51520 | Sales / transfers | `va.bristol.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Bristol city | 51520 | Tax | `va.bristol_city.delinquent_personal_property` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Bristol city | 51520 | Tax | `va.bristol_city.delinquent_real_estate` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Buchanan County | 51027 | Parcels / owners | `va.buchanan.property_cards` | html | free | by hand |  |  |  |  |  |
 | Buchanan County | 51027 | Tax | `va.buchanan.delinquent_taxes` | html | free | every 2160 h, listing |  |  |  |  |  |
 | Campbell County | 51031 | Parcels / owners | `va.campbell.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Campbell County | 51031 | Sales / transfers | `va.campbell.last_sale` | arcgis | free | by hand |  |  |  |  |  |
@@ -3414,6 +3417,7 @@ Cost model as the source rows state it: free (3662). Adapters never log in or pa
 | Colonial Heights city | 51570 | Tax | `va.colonial_heights.delinquent_real_estate` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Culpeper County | 51047 | Parcels / owners | `va.culpeper.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Culpeper County | 51047 | Sales / transfers | `va.culpeper.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Cumberland County | 51049 | Parcels / owners | `va.cumberland.property_cards` | html | free | by hand |  |  |  |  |  |
 | Cumberland County | 51049 | Tax | `va.cumberland.delinquent_taxes` | html | free | every 2160 h, listing |  |  |  |  |  |
 | Danville city | 51590 | Parcels / owners | `va.danville_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Danville city | 51590 | Sales / transfers | `va.danville_city.last_sale` | arcgis | free | by hand |  |  |  |  |  |
@@ -3526,7 +3530,9 @@ Cost model as the source rows state it: free (3662). Adapters never log in or pa
 | Staunton city | 51790 | Parcels / owners | `va.staunton_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Staunton city | 51790 | Tax | `va.staunton_city.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Suffolk city | 51800 | Parcels / owners | `va.suffolk_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Surry County | 51181 | Parcels / owners | `va.surry.parcel_owners` | html | free | by hand |  |  |  |  |  |
 | Surry County | 51181 | Tax | `va.surry.delinquent_taxes` | html | free | every 2160 h, listing |  |  |  |  |  |
+| Sussex County | 51183 | Parcels / owners | `va.sussex.property_cards` | html | free | by hand |  |  |  |  |  |
 | Sussex County | 51183 | Tax | `va.sussex.delinquent_taxes` | html | free | every 2160 h, listing |  |  |  |  |  |
 | Virginia Beach city | 51810 | Parcels / owners | `va.virginia_beach_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Virginia Beach city | 51810 | Sales / transfers | `va.virginia_beach.property_sales` | arcgis | free | by hand |  |  |  |  |  |

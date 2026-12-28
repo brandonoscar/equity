@@ -1,0 +1,14 @@
+source_id: va.surry.parcel_owners
+county_fips: "51181"   # Surry County
+# The owner on the newest real estate tax ticket of every account of Surry County, VA: the owner
+# list for va.surry.delinquent_taxes, whose map numbers these are. The county's property card
+# search answers HTTP 500 (2026-12-28), so the treasurer's site is read account by account
+# (equity.adapters.va_treasurer.export_owners), about 5 seconds each.
+url: https://eservices.surrycountyva.gov/applications
+accounts: 9000   # as va.surry.delinquent_taxes: numbers run past 6,500
+terms:
+  url: https://eservices.surrycountyva.gov/applications/TRdisclaimer/Webform1.aspx
+  summary: "Surry County Treasurer's Real Estate Public Inquiry; free, no login or CAPTCHA, robots.txt allows the path. The disclaimer accepted before the search (read 2026-12-23) covers accuracy, liability and payment timing; it has no limit on automated or commercial use."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

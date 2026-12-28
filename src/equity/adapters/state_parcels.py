@@ -37,6 +37,9 @@ Config keys (see config/states/README.md):
            and listed codes that disagree across the fields give nothing)
            or {undashed: field} (a parcel number without its punctuation, so it equals the
            plain form the statewide layer or the county's tax lists use)
+           or {dashed: field, groups: [5, 3]} (the other way: a dash after the first 5
+           characters and after the next 3; a number too short to fill the groups and
+           leave a rest stays as printed)
   value_basis: what the source's value fields mean (free text, recorded in source terms)
   assessment_valid_from: tax_year_jan1 | prior_july1
   mail_form: line_csz when fields.mail_full prints 'LINE, CITY ST ZIP'
@@ -462,7 +465,7 @@ class StateConfig:
         names |= {str(x) for v in self.fields.values() if isinstance(v, dict) and "match" in v
                   for x in _match_columns(v["match"])}  # fmt: skip
         names |= {str(v[k]) for v in self.fields.values() if isinstance(v, dict)
-                  for k in ("undouble", "undashed", "part_of") if k in v}  # fmt: skip
+                  for k in ("undouble", "undashed", "dashed", "part_of") if k in v}  # fmt: skip
         names |= {str(v[k]) for v in self.fields.values() if isinstance(v, dict)
                   for k in _DATE_FORMS if k in v}  # fmt: skip
         names |= {str(y) for v in self.fields.values() if isinstance(v, dict) and "ymd_parts" in v
@@ -1268,6 +1271,17 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             return (
                 re.sub(r"[^0-9A-Za-z]", "", _text(attrs.get(str(spec["undashed"]))) or "") or None
             )
+        if isinstance(spec, dict) and "dashed" in spec:
+            # A number printed without its dashes, where the county's lists write them
+            # ('11203020002' -> '11203-020-002').
+            rest = _text(attrs.get(str(spec["dashed"])))
+            if rest is None or len(rest) <= sum(spec["groups"]):
+                return rest
+            parts = []
+            for size in spec["groups"]:
+                parts.append(rest[:size])
+                rest = rest[size:]
+            return "-".join([*parts, rest])
         if isinstance(spec, dict) and "join" in spec:
             # Name parts in separate fields (e.g. [LASTNAME, FIRSTNAME]): the non-empty ones,
             # space-joined; None when all are empty.

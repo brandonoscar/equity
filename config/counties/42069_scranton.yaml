@@ -1,0 +1,32 @@
+source_id: pa.scranton.parcels
+state: PA
+# City of Scranton (Lackawanna County, PA) parcels, the city's own open data layer 'Parcel Data
+# (01-2023)', updated 2023-01-05: 26,824 parcels with the county's parcel number, owner, owner
+# mailing address and assessed values. The city only, not the county. The owner list for
+# pa.scranton.delinquent_refuse_fees, whose parcel numbers have dashes and these do not. Owners are
+# as of January 2023: a later sale does not show. Name is the parcel number (PIN is a map
+# coordinate number, empty on some rows).
+layer_url: https://services7.arcgis.com/c8axx5qqzVWAC8iN/arcgis/rest/services/Parcel_Data_012023/FeatureServer/4
+order_by: OBJECTID_1
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000
+min_interval_s: 1.0
+county: {constant: "069"}
+fields:
+  parcel_id: {dashed: Name, groups: [5, 3]}   # '11203020002' -> '11203-020-002', the city's debt list's form
+  owner1: OWN1
+  mail_line1: ADDR1
+  mail_city: CITYNAME
+  mail_state: STATECODE
+  mail_zip: Zip_Code
+  situs_line1: Location_1
+  situs_city: {const: SCRANTON}
+  situs_state: {const: PA}
+  land_use_code: Land_Use_Code_
+value_basis: "LandValu_1 / Improved_1 / TotalVal_1 (assessed) are present but the layer names no tax year, so no values are mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=0b75b75514aa4c82a5e5826384fe9490
+  summary: "City of Scranton PA 'Parcel Data (01-2023)', published by the city's planning office for its GIS open data site: 'PDDL | This item is meant for public access and use' (Public Domain Dedication and License), then a disclaimer of accuracy and liability; read 2026-12-28. Free REST, no login."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free

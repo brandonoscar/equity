@@ -1637,6 +1637,17 @@ def test_undashed_parcel_id_equals_the_plain_form(tmp_path: Path) -> None:
     assert adapter._get({"PIN": " - "}, "parcel_id") is None
 
 
+def test_dashed_parcel_id_equals_the_form_the_debt_list_prints(tmp_path: Path) -> None:
+    dashed = {"dashed": "PIN", "groups": [5, 3]}
+    cfg = load_config(_cfg(tmp_path, fields={"parcel_id": dashed, "owner1": "OWN"}))
+    adapter = adapter_for(cfg)()
+    assert "PIN" in cfg.source_fields
+    assert adapter._get({"PIN": "11203020002"}, "parcel_id") == "11203-020-002"
+    assert adapter._get({"PIN": "1120302000203"}, "parcel_id") == "11203-020-00203"
+    assert adapter._get({"PIN": "11203020"}, "parcel_id") == "11203020"  # no rest: as printed
+    assert adapter._get({"PIN": " "}, "parcel_id") is None
+
+
 def test_parse_mon_d_yyyy() -> None:
     from equity.adapters.state_parcels import parse_mon_d_yyyy
 
