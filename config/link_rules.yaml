@@ -56,6 +56,7 @@ link_types:
   on_parcel_document: {strength: 2, follow: false, label: "on a document against the parcel"}
   runs_company: {strength: 2, follow: true, label: "company it has a role in"}
   later_company: {strength: 2, follow: true, label: "company formed after the debt"}
+  successor_company: {strength: 2, follow: true, label: "later company run by the same people"}
   company_officer: {strength: 2, follow: true, label: "runs the company"}
   trustee: {strength: 2, follow: false, label: "trustee"}
   registered_agent: {strength: 2, follow: false, label: "registered agent"}
