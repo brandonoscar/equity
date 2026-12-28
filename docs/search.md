@@ -501,8 +501,8 @@ the case ended: the source's own `judgment_event` rows first (satisfied or vacat
 judgment of the case has ended; `satisfaction_text` then reads `judgment_event: satisfied`;
 a partial payment, or a case where only some judgments ended, is a partial satisfaction with
 the amount paid where the source prints it), else the first docket entry mentioning a
-satisfaction or vacatur. The index reads the events from `judgment_events`; until it loads
-that table, only the docket text counts. A partial satisfaction (the entry
+satisfaction or vacatur. The index reads the events from `judgment_events`, loaded from the
+lake's `judgment_event` table; a source with no such events falls back to the docket text. A partial satisfaction (the entry
 says partial, or "AS TO <one defendant>", not "AS TO ALL") is `partial_satisfied_on` /
 `partial_satisfaction_text` instead: the judgment stands against the others and stays on the
 list. `obligors` lists every party the source prints as owing the case's judgments

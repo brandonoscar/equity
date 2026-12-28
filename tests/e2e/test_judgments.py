@@ -493,6 +493,36 @@ def test_court_judgments_read_the_sources_own_endings(tmp_path: Path) -> None:
     assert f"{CIV}:c1" not in open_refs and f"{CIV}:c3" in open_refs
 
 
+def test_the_build_loads_judgment_events_from_the_lake(tmp_path: Path) -> None:
+    """The real index build (not a hand-made table) loads the lake's judgment_event into
+    judgment_events, so court_judgments reads the source's own endings. Without the loader the
+    table stays empty and a satisfied judgment is listed as open."""
+    import copy
+
+    world = copy.deepcopy(COURT)
+    world[CIV]["judgment_event"] = [
+        {"judgment_uid": "j1", "event": "satisfied", "event_date": "2025-03-01"},
+        {"judgment_uid": "j6", "event": "vacated", "event_date": "2025-04-01"},
+        {"judgment_uid": "j3", "event": "partial_satisfaction", "event_date": "2025-05-01",
+         "amount": 1000}]  # fmt: skip
+    write_sources(tmp_path / "lake", world)
+    con = _index(tmp_path / "lake", tmp_path / "c.duckdb")
+    # the build loaded the events; no CREATE/store by hand
+    loaded = con.execute("SELECT count(*) FROM judgment_events").fetchone()
+    assert loaded and loaded[0] == 3
+    got = {r[0]: r[1:] for r in con.execute("""
+        SELECT DISTINCT judgment_ref, CAST(satisfied_on AS VARCHAR), satisfaction_text,
+               CAST(vacated_on AS VARCHAR), CAST(partial_satisfied_on AS VARCHAR)
+        FROM court_judgments""").fetchall()}  # fmt: skip
+    assert got[f"{CIV}:c1"][:3] == ("2025-03-01", "judgment_event: satisfied", None)
+    assert got[f"{CIV}:c6"][:3] == (None, None, "2025-04-01")
+    assert got[f"{CIV}:c3"][3] == "2025-05-01"
+    open_refs = {r["judgment_ref"] for r in search.judgments(
+        con, "FL", grades=("A", "B", "C"), collect_grades="ABCDF")}  # fmt: skip
+    assert f"{CIV}:c1" not in open_refs  # satisfied, no longer an open lead
+    assert f"{CIV}:c3" in open_refs  # only partly satisfied, still open
+
+
 def test_court_judgment_lists_delinquent_tax_ahead(tmp_path: Path) -> None:
     """A court judgment's senior items carry the same delinquent-tax line as judgments_ranked."""
     from equity.court_judgments import store_court_judgments
