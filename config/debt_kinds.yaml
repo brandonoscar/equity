@@ -400,7 +400,6 @@ sources:
   ca.modoc.recorder_index: recorded_judgment_or_lien
   ca.siskiyou.recorder_index: recorded_judgment_or_lien
   fl.brevard.recorder_index: recorded_judgment_or_lien
-  ca.dir.labor_judgments: court_judgment      # Labor Commissioner awards entered as judgments
   ut.courts.judgment_documents: court_judgment
   fl.highlands.recorder_index: recorded_judgment_or_lien
   fl.volusia.recorder_index: recorded_judgment_or_lien
