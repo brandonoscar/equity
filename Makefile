@@ -4,7 +4,7 @@
 UV  ?= uv
 RUN := $(UV) run --locked
 
-.PHONY: check sync lint format types noai secrets hygiene audit workflows test coverage fixtures mutation health
+.PHONY: check sync lint format types noai secrets hygiene audit workflows test coverage pages fixtures mutation health
 
 check: sync lint types noai secrets hygiene workflows audit test coverage
 
@@ -37,11 +37,17 @@ workflows:
 audit:
 	$(RUN) python ci/audit_deps.py
 
+# On every core (pytest-xdist); PYTEST_WORKERS=0 runs the tests one after another.
+PYTEST_WORKERS ?= auto
 test:
-	$(RUN) pytest --cov=equity --cov-branch --cov-report=term-missing:skip-covered --cov-report=json:coverage.json
+	$(RUN) pytest -n $(PYTEST_WORKERS) --dist worksteal --cov=equity --cov-branch --cov-report=term-missing:skip-covered --cov-report=json:coverage.json
 
 coverage:
 	$(RUN) python ci/check_coverage.py coverage.json ci/coverage_floors.toml
+
+# docs/coverage*.md, docs/gaps.md, docs/categories.md: built, never committed.
+pages:
+	$(RUN) python -m equity.coverage_pages
 
 fixtures:
 	$(RUN) python tests/fixtures/build_synthetic.py
