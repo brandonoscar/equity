@@ -6,7 +6,7 @@ Parquet under data/derived/documents/ (git-ignored, because the repository is pu
 SQLite FTS5 index is built from the Parquet for fast phrase search. The PDF itself is never
 stored: only its text, page by page.
 
-The Parquet mirrors the document and document_page tables (schema migration V0064). One file per
+The Parquet mirrors the document and document_page tables (schema migration V0065). One file per
 document under meta/ and pages/, so a court paper can be removed later by deleting its pages file
 while its meta row stays as a record that it was read.
 
