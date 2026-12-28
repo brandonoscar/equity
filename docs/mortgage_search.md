@@ -102,9 +102,10 @@ was tuned on; earlier tuning sets were not kept, so some overlap with those is p
 
 Their parcel numbers hold the lot too, but only Okeechobee's recorder prints parcel numbers. For the
 other four the names were learned from deeds, tied by the book and page the state's tax roll gives
-for each property's last sale. **No mortgage is tied to a property there**, so the index has no
-answer for these counties until `equity.deed_links` ties their deeds and a mortgage; the layouts are
-in `config/parcel_lots.yaml`, ready for that. (Okeechobee's mortgages are partly tied already.)
+for each property's last sale. **No mortgage is tied to a property in those four**, so the index has
+no answer for them until `equity.deed_links` ties their deeds and a mortgage; the layouts are
+in `config/parcel_lots.yaml`, ready for that. Okeechobee's works now: 6,451 of its
+11,420 mortgages (56.5%) are already tied. Its shares of all mortgages below include those.
 
 Two tests, by lot alone (no owner names): deeds with a known parcel, hidden; and real mortgages whose
 borrower is the buyer on a deed recorded the same day, which should reach that deed's property.
