@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import http.client
 import json
 from pathlib import Path
 
@@ -136,6 +137,21 @@ def test_pull_state_fetches_markers_not_parquet_and_never_overwrites(tmp_path: P
     assert (fresh / "aa.parcels" / "_parts" / "00000.json").exists()
     assert (fresh / "bb.parcels" / "_plan.json").read_text() == "local"
     assert not list(fresh.rglob("*.parquet"))
+
+
+def test_a_download_cut_off_partway_is_retried() -> None:
+    """MI-DETROIT's weekly match died on this: IncompleteRead is not an OSError."""
+    calls = []
+
+    def cut_off_once(method: str, url: str, data: lake_sync.Body, headers: dict[str, str]) -> bytes:
+        calls.append(url)
+        if len(calls) == 1:
+            raise http.client.IncompleteRead(b"half", 4)
+        return b"whole"
+
+    store = Store(transport=cut_off_once, sleep=lambda s: None, log=lambda m: None)
+    assert store.download("x/party/00000.parquet") == b"whole"
+    assert len(calls) == 2
 
 
 def test_transient_errors_are_retried(tmp_path: Path) -> None:

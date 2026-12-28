@@ -1,0 +1,49 @@
+source_id: id.shoshone.excess_funds
+state: ID
+county_fips: "16079"   # Shoshone County (Wallace)
+# Shoshone County's 'Tax Deeded Property Excess Funds List': money left over from its yearly tax
+# deed auction (Idaho Code 31-808), one block per parcel: item number, auction date, parcel
+# number, former owner, property address, excess amount and the county trust account. A parcel
+# with no amount of its own (none printed, or a note naming the parcel it was combined with) is
+# not loaded. SURPLUS FUNDS: no doc type holds money owed back to an owner, so each row is OTHER
+# (amount = the excess). Whether a claim has since been paid is not printed.
+api: pdf
+url: https://shoshonecounty.id.gov/wp-content/uploads/2026/11/Tax-Deeded-Property-Excess-Funds-List.pdf
+link_from: {page: "https://shoshonecounty.id.gov/tax-deed-auction/", pattern: '/Tax-Deeded-Property-Excess-Funds-List[^/]*\.pdf$'}
+header: Parcel
+pdf_blocks:
+  start: '^\s*20[0-9]{2}-[0-9]+\s*[0-9]{1,2}/[0-9]{1,2}/20[0-9]{2}'
+  run_sep: "|"
+  line_sep: " "
+  regions:
+    ids: [0, 228]
+    owner: [228, 300]
+    address: [300, 440]
+    amount: [440, 515]
+  fields:
+    item: {region: ids, pattern: '^(20[0-9]{2}-[0-9]+)'}
+    sale_date: {region: ids, pattern: '\|\s*([0-9]{1,2}/[0-9]{1,2}/20[0-9]{2})'}
+    parcel_number: {region: ids, pattern: '20[0-9]{2}\s*\|\s*([0-9A-Z]+-[0-9A-Z-]+)'}
+    former_owner: {region: owner, pattern: '^(.+)$'}
+    situs: {region: address, pattern: '^(.+)$'}
+    excess_amount: {region: amount, pattern: '\$?\s*([0-9,]+\.[0-9]{2})'}
+  require: [item, sale_date, parcel_number, excess_amount]
+us_dates: [sale_date]
+date_field: sale_date
+uid: item
+doc_type: OTHER
+doc_type_raw: Shoshone County excess funds from a tax deed auction
+amount: excess_amount
+# Each row is also a forced_sale (tax deed sale, surplus held by the county).
+surplus: {sale_type: tax_deed, holder: county, held_on: sale_date}
+parties:
+  - {role: other, const: Shoshone County, person_names: false}
+  - {role: borrower, name: former_owner, cut_at: [' c/o ']}
+parcel: {kind: pin, field: parcel_number, county_fips: "16079"}
+extra_pii: [former_owner, situs]
+terms:
+  url: https://shoshonecounty.id.gov/tax-deed-auction/
+  summary: "Shoshone County ID's excess funds list, a free PDF linked from its tax deed auction page, no login, CAPTCHA or fee (the page template carries contact form CAPTCHA code; no form is used). No terms of use page was found, so no term on automated access was found either way. shoshonecounty.id.gov/robots.txt allows the page and /wp-content/uploads/."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

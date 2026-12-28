@@ -254,6 +254,7 @@ sales. "Not read yet": the county's owner layer is on another branch, or publish
 | OH | `oh.gallia.last_sale` | `oh.gallia.parcels` | 1,967 (27,398) | `PPSaleDate` (date field) | `PPAmount` | none | none | `OH` |
 | OH | `oh.greene.last_sale` | `oh.greene.parcels` | 77,825 (77,955) | `Sale_Date` (date field) | `Sale_Price` | none | none | `OH-COUNTIES` |
 | OH | `oh.guernsey.last_sale` | `oh.guernsey.parcels` | 3,938 (40,751) | `PPSaleDate` (date field) | `PPAmount` | none | none | `OH` |
+| OH | `oh.henry.last_sale` | `oh.henry.parcels` | 18,975 (19,833) | `SALEDATE` (date field; 858 rows are 1900-01-01) | `PURPRICE` | `BOOK`, `PAGE` | none | `OH-COUNTIES` |
 | OH | `oh.highland.last_sale` | `oh.highland.parcels` | 3,210 (32,073) | `PPSaleDate` (date field) | `PPAmount` | none | none | `OH` |
 | OH | `oh.holmes.last_sale` | `oh.holmes.parcels` | 28,548 (28,902) | `Sales_Date` (date field) | `Sales_Amount` | `Conveyance_Number`, `Sales_Count` | none | `OH-COUNTIES` |
 | OH | `oh.logan.last_sale` | `oh.logan.parcels` | 37,162 (37,296) | `Date_Conve` (M/D/YYYY text) | `Considerat` | `Deed_Volum`, `Deed_Page`, `Valid_Sale` | none | `OH` |
@@ -286,7 +287,10 @@ sales. "Not read yet": the county's owner layer is on another branch, or publish
 | PA | `pa.bradford.last_sale` | `pa.bradford.parcels` | 35,020 (35,020) | `SALEDATE` (M/D/YYYY text) | `PRICE` | `DEEDBOOK`, `DEEDPAGE`, `Instrument` | none | none yet |
 | PA | `pa.butler.last_sale` | `pa.butler.parcels` | 95,401 (96,584) | `LastSaleDa` (date field) | `LastSalePr` | `Instruno` | none | not read yet |
 | PA | `pa.cameron.last_sale` | `pa.cameron.parcels` | 3,604 (5,425) | `SaleCn`, `Saleyr`, `SaleMo`, `SaleDa` (number columns (id windows)) | `SaleAmt` | `DeedBook`, `DeedPage` | seller | not read yet |
+| PA | `pa.carbon.last_sale` | `pa.carbon.parcels` | 43,250 | `DeedDate` (date field) | `SalePrice` | `DeedBook` | none | none |
 | PA | `pa.centre.last_sale` | `pa.centre.parcels` | 61,394 (62,247) | `DateSale` (M/D/YYYY text (id windows)) | `SalePrice` | none | none | not read yet |
+| PA | `pa.lancaster.last_sale` | `pa.lancaster.parcels` | 189,150 | `SALE_DATE` (yyyymmdd number, id windows) | `SALE_PRICE` | `DEED_BK_PG` | none | none |
+| PA | `pa.pike.last_sale` | `pa.pike.parcels` | 61,527 | `StebDate` (id windows) | `StebCon` | `DeedBook`, `DeedPage` | seller | none |
 | PA | `pa.chester.last_sale` | `pa.chester.parcels` | 194,771 (194,771) | `DEED_REC_D` (ISO text) | `LAST_SALE_` | `BOOK`, `PAGE` | none | `PA` |
 | PA | `pa.clearfield.last_sale` | `pa.clearfield.parcels` | 69,274 (69,274) | `sale_date` (ISO text) | `sale_amoun` | `deed`, `doc_number` | `grantor` | none yet |
 | PA | `pa.cumberland.last_sale` | `pa.cumberland.parcels` | 100,222 (104,605) | `SALEDATE` (date field) | `SALEPRICE` | `DB_PG` | none | `PA` |

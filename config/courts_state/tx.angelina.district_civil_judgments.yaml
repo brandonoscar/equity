@@ -1,0 +1,26 @@
+# Angelina County (TX) District Clerk: civil judgments of the district courts, from the clerk's
+# monthly activity reports to the state (src/equity/adapters/tx/oca_reports.py). The clerk's page
+# links one month; the others are published files found by search (2026-12-23). No amounts and no
+# addresses.
+platform: tx_oca_reports
+source_id: tx.angelina.district_civil_judgments
+name: Angelina County District Courts
+county_fips: "48005"
+court_level: district
+uid_prefix: tx.angelina.district
+files:
+  - https://www.angelinacounty.net/files/pdf/dc/OCACV0624.pdf
+  - https://www.angelinacounty.net/files/pdf/dc/OCACV0124.pdf
+  - https://www.angelinacounty.net/files/pdf/dc/OCACV0922.pdf
+  - https://www.angelinacounty.net/files/pdf/dc/OCACV0421.pdf
+  - https://www.angelinacounty.net/files/pdf/dc/OCACV1220.pdf
+  - https://www.angelinacounty.net/files/pdf/dc/OCACV0920.pdf
+  - https://www.angelinacounty.net/files/pdf/dc/OCACV720.pdf
+money_kinds: [Consumer/Commercial/Debt, Other Contract, Motor Vehicle, Medical Malpractice, Other Professional Malpractice, Product Liability, Other Injury or Damage]
+skip_kinds: [Other Civil Cases Related to Criminal Matters]
+terms:
+  url: https://www.angelinacounty.net/districtclerk/
+  summary: "Angelina County District Clerk monthly reports to the Office of Court Administration (Government Code 71.035): public PDF files, no login, fee or CAPTCHA. The clerk's page links no terms of use (checked 2026-12-23). robots.txt allows the files. Family, criminal and juvenile reports are not read."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

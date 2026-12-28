@@ -1,0 +1,44 @@
+{
+ "rows": [
+  {
+   "acres": "0",
+   "amount": "627.16",
+   "bankruptcy": "0",
+   "contract": "0",
+   "district": "MULTIPLE DISTRICTS",
+   "legal_description": "TESTOWNER E386C5",
+   "owner": "TESTOWNER 128361 LLC",
+   "property_number": "9349",
+   "property_type": "Oil And Gas",
+   "tsc_code": "",
+   "tsc_name": ""
+  },
+  {
+   "acres": "0",
+   "amount": "0.79",
+   "bankruptcy": "0",
+   "contract": "0",
+   "district": "MULTIPLE DISTRICTS",
+   "legal_description": "TESTOWNER 77D030",
+   "owner": "TESTOWNER 6B37CA INC",
+   "property_number": "490",
+   "property_type": "Oil And Gas",
+   "tsc_code": "",
+   "tsc_name": ""
+  },
+  {
+   "acres": "0",
+   "amount": "642.4",
+   "bankruptcy": "0",
+   "contract": "0",
+   "district": "MULTIPLE DISTRICTS",
+   "legal_description": "TESTOWNER 33A57A",
+   "owner": "TESTOWNER BD9E51 CORP",
+   "property_number": "4031",
+   "property_type": "Oil And Gas",
+   "tsc_code": "",
+   "tsc_name": ""
+  }
+ ],
+ "url": "https://www.coshoctoncounty.net/auditor/wp-content/uploads/sites/3/2026/11/1st-Advertising-RE.xlsx"
+}

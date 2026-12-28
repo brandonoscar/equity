@@ -93,11 +93,25 @@ sources:
   - ne.york.recorder_index
   - nh.merrimack.recorder_index
   - nv.churchill.recorder_index
+  - nv.clark.justice_civil_judgments
   - nv.elko.recorder_index
   - nv.esmeralda.recorder_index
+  - ny.westchester.civil_judgments
+  - oh.butler_area2.county_civil_judgments
+  - oh.butler_area3.county_civil_judgments
+  - oh.columbiana.municipal_civil_judgments
   - oh.crawford.recorder_index
+  - oh.hancock.judgment_liens
+  - oh.lebanon.municipal_civil_judgments
   - oh.meigs.recorder_index
   - oh.noble.recorder_index
+  - oh.portsmouth.municipal_civil_judgments
+  - oh.rocky_river.municipal_civil_judgments
+  - oh.sandusky.county_civil_judgments
+  - oh.sandusky.judgment_liens
+  - oh.warren.county_civil_judgments
+  - oh.wayne.judgment_liens
+  - oh.wayne.municipal_civil_judgments
   - or.benton.recorder_index
   - or.harney.recorder_index
   - or.klamath.recorder_index
@@ -112,6 +126,7 @@ sources:
   - pa.butler.civil_judgments
   - pa.dauphin.civil_judgments
   - pa.dauphin.recorder_index
+  - pa.lackawanna.civil_judgments
   - pa.lancaster.civil_judgments
   - pa.york.civil_judgments
   - sc.pickens.recorder_index
@@ -119,11 +134,14 @@ sources:
   - tx.camp.recorder_index
   - tx.comanche.recorder_index
   - tx.coryell.recorder_index
+  - tx.denton.county_civil_judgments
+  - tx.denton.jp_civil_judgments
   - tx.falls.recorder_index
   - tx.hardeman.recorder_index
   - tx.lampasas.recorder_index
   - tx.llano.recorder_index
   - tx.mitchell.recorder_index
+  - tx.travis.jp_civil_judgments
   - tx.washington.recorder_index
   - wa.chelan.recorder_index
   - wa.douglas.recorder_index

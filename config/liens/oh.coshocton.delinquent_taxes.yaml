@@ -1,0 +1,34 @@
+source_id: oh.coshocton.delinquent_taxes
+state: OH
+county_fips: "39031"   # Coshocton County OH
+# Coshocton County Auditor "Delinquent Taxes" page, the real estate list published under ORC
+# 5721.03 (.xlsx, first advertising of November 2026: 1,017 accounts, $763,703.68): owner,
+# property number, legal description, acres and amount. 1,007 are real estate parcels
+# (999-99999999-99), nine are oil and gas accounts and one a public utility account, whose
+# numbers are not parcels and link to none. Delinquent taxes are a lien on the parcel (ORC
+# 5721.10). The list prints no date per row, so the date is the day it was read. A new file each
+# year. Debt kind: tax_delinquency.
+api: xlsx
+url: https://www.coshoctoncounty.net/auditor/delinquent-taxes/
+link_from:
+  page: https://www.coshoctoncounty.net/auditor/delinquent-taxes/
+  pattern: '(?i)/uploads/sites/3/(\d{4}/\d{2})/[^/]*Advertising[^/]*RE[^/]*\.xlsx$'
+listed_on: listed_on
+date_field: listed_on
+uid: [property_number]
+number: property_number
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Coshocton County OH delinquent real property tax (delinquent land list)
+amount: amount
+positive_amount: true
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Coshocton County OH Treasurer, person_names: false}
+parcel: {kind: pin, field: property_number, county_fips: "39031", strip: "-", match: "[0-9]{13}"}
+extra_pii: [legal_description]
+terms:
+  url: https://www.coshoctoncounty.net/disclaimer/
+  summary: "Coshocton County OH government site, free file, no login, CAPTCHA or fee. The site's Disclaimer covers accuracy and liability only, with no limit on copying, resale or automated reading (read 2026-12-23 before any list). robots.txt bars /wp-admin/ only; no Claude or Anthropic crawler is named."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

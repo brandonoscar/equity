@@ -73,6 +73,8 @@ AJAX = "Presentors/AjaxPresentor.aspx"
 # CAPTCHAs sit on the paid order and download pages, which are never requested).
 _CAPTCHA_WORD = re.compile(r"captcha", re.I)
 _TOO_LARGE = re.compile(r"large range of documents|narrow down the search", re.I)
+# Said above the first rows of a search that found more than the site shows (455 on Orange).
+_CAPPED = re.compile(r"results have exceeded \d+ records", re.I)
 _EXPIRED = re.compile(r"session has expired", re.I)
 _ROW_SPLIT = 'class="searchResultRow"'
 _TOTAL = re.compile(r'id="SearchResultsTitle1_resultCount"[^>]*>\s*(\d+)\s*<')
@@ -83,6 +85,10 @@ _P = re.compile(r"<p[^>]*>(.*?)</p>", re.S)
 _TAG = re.compile(r"<[^>]+>")
 # Fixed sample used by health(): a weekday.
 HEALTH_DAY = date(2026, 12, 1)
+
+
+# Blocks of document numbers a day may take (Orange: about 25 of 100 numbers on a busy day).
+MAX_BLOCKS = 200
 
 
 class SearchTooLarge(RuntimeError):
@@ -109,6 +115,9 @@ class RecorderWorksConfig:
     terms: Mapping[str, Any]
     # Rows naming a party that matches are dropped unstored (None: keep every row).
     exclude_parties: re.Pattern[str] | None = None
+    # Codes read by walking the day's document numbers instead of by type: a type search shows
+    # only so many documents, or never answers, for the codes a big county records most.
+    number_codes: frozenset[str] = frozenset()
 
     def by_name(self) -> dict[str, str]:
         return {spec.name: code for code, spec in self.codes.items() if spec.name}
@@ -132,6 +141,9 @@ def load_config(d: Mapping[str, Any]) -> RecorderWorksConfig:
         raise ValueError(f"{where}: min_interval_s must be at least 2 s")
     patterns = [str(p) for p in d.get("exclude_parties") or ()]
     exclude = re.compile("|".join(f"(?:{p})" for p in patterns), re.I) if patterns else None
+    walked = frozenset(str(c) for c in d.get("number_codes") or ())
+    if walked - codes.keys():
+        raise ValueError(f"{where}: number_codes not in codes: {sorted(walked - codes.keys())}")
     return RecorderWorksConfig(
         source_id=str(d["source_id"]),
         name=str(d["name"]),
@@ -146,6 +158,7 @@ def load_config(d: Mapping[str, Any]) -> RecorderWorksConfig:
         codes=codes,
         terms=d["terms"],
         exclude_parties=exclude,
+        number_codes=walked,
     )
 
 
@@ -203,6 +216,7 @@ class RecorderWorks(Adapter):
     access_method: ClassVar[str] = "html"
     config: ClassVar[RecorderWorksConfig]
     pii_fields: ClassVar[tuple[str, ...]] = ("grantors", "grantees")
+    capped = False  # whether the last search found more documents than the site shows
 
     def __init__(self, client: PoliteClient | None = None) -> None:
         self._jar = None
@@ -279,6 +293,9 @@ class RecorderWorks(Adapter):
             return 0, []
         if head.strip():
             message = _text(head)[:200]
+            if _CAPPED.search(message):
+                self.capped = True
+                return parse_results(text)
             if _EXPIRED.search(message):
                 raise SessionExpired(f"{self.source_id}: server message: {message}")
             raise RuntimeError(f"{self.source_id}: server message: {message}")
@@ -305,6 +322,7 @@ class RecorderWorks(Adapter):
                  "DocumentTypes": "".join(f"{c}," for c in codes),
                  "DocumentNames": "".join(f"{cfg.codes[c].name}," for c in codes),
                  "ERetrievalGroup": "1", "SearchMode": "3"}  # fmt: skip
+        self.capped = False
         total, rows = self._page(query, 1)
         pages = math.ceil(total / cfg.rows_per_page) if total else 0
         read = min(pages, 1)
@@ -329,7 +347,13 @@ class RecorderWorks(Adapter):
                 return
             searches.append({"codes": list(codes), "status": "too_large"})
             return
-        entry: dict[str, Any] = {"codes": list(codes), "status": "ok", "total": total,
+        if self.capped and len(codes) > 1:
+            searches.append({"codes": list(codes), "status": "split"})
+            for code in codes:
+                self._search_group(day, (code,), all_pages, rows, searches)
+            return
+        status = "capped" if self.capped else "ok"
+        entry: dict[str, Any] = {"codes": list(codes), "status": status, "total": total,
                                  "rows": len(got), "pages": pages}  # fmt: skip
         drop = self.config.exclude_parties
         if drop is not None:
@@ -341,6 +365,63 @@ class RecorderWorks(Adapter):
         searches.append(entry)
         rows.extend({**r, "found_by": list(codes)} for r in got)
 
+    def _numbers(self, first: int, last: int) -> list[dict[str, Any]]:
+        """Every document numbered first..last: one page, so nothing is paged or capped."""
+        query = {"FromDocNum": str(first), "ToDocNum": str(last), "ERetrievalGroup": "1",
+                 "SearchMode": "2"}  # fmt: skip
+        try:
+            total, rows = self._page(query, 1)
+        except SessionExpired:
+            self.open_session()
+            total, rows = self._page(query, 1)
+        if total != len(rows):
+            raise RuntimeError(f"{self.source_id}: numbers {first}-{last}: {len(rows)} of {total}")
+        return rows
+
+    def _walk_numbers(
+        self, day: date, all_blocks: bool, rows: list[dict[str, Any]],
+        searches: list[dict[str, Any]],
+    ) -> None:  # fmt: skip
+        """The day's documents of number_codes: document numbers run in recording order, so
+        blocks of them are read up and down from one of the day's until the day ends."""
+        cfg = self.config
+        size = cfg.rows_per_page
+        known = [r["number"] for r in rows]
+        if not known:  # a day without liens may still have deeds of trust; closed days have none
+            for code in sorted(cfg.number_codes)[:3]:
+                known = [r["number"] for r in self.search(day, (code,), False)[1]]
+                if known:
+                    break
+        if not known:
+            return
+        start = int(known[0])
+        ours: dict[str, dict[str, Any]] = {}
+        blocks = 0
+        for step in (size, -size):
+            first, blank = start if step > 0 else start - size, 0
+            while blank < 2:
+                got = self._numbers(first, first + size - 1)
+                blocks += 1
+                if blocks > MAX_BLOCKS:
+                    raise RuntimeError(f"{self.source_id}: {day} does not end in {blocks} blocks")
+                mine = [r for r in got if us_date(str(r["recorded"])) == day]
+                if got and not mine:
+                    break  # another day's documents
+                blank = 0 if mine else blank + 1
+                ours.update((r["number"], r) for r in mine)
+                first += step
+                if not all_blocks:
+                    break
+        names = {str(cfg.codes[c].name) for c in cfg.number_codes}
+        kept = [r for r in ours.values() if names & set(r["types"])]
+        if (drop := cfg.exclude_parties) is not None:
+            kept = [r for r in kept
+                    if not any(drop.search(n) for n in r["grantors"] + r["grantees"])]  # fmt: skip
+        searches.append({"codes": sorted(cfg.number_codes), "status": "ok", "by": "number",
+                         "total": len(ours), "rows": len(ours), "kept": len(kept),
+                         "pages": blocks})  # fmt: skip
+        rows.extend({**r, "found_by": []} for r in kept)
+
     def fetch(self, request: FetchRequest) -> Fetched:
         """params: day (YYYY-MM-DD); limit (fixtures): read only the first page of each search
         and keep at most N documents of each type."""
@@ -351,7 +432,10 @@ class RecorderWorks(Adapter):
         rows: list[dict[str, Any]] = []
         searches: list[dict[str, Any]] = []
         for group in cfg.search_groups:
-            self._search_group(day, group, limit is None, rows, searches)
+            if typed := tuple(c for c in group if c not in cfg.number_codes):
+                self._search_group(day, typed, limit is None, rows, searches)
+        if cfg.number_codes:
+            self._walk_numbers(day, limit is None, rows, searches)
         if limit is not None:
             seen: dict[str, int] = defaultdict(int)
             kept = []
@@ -391,7 +475,7 @@ class RecorderWorks(Adapter):
         today = fetched.retrieved_at.astimezone(UTC).date()
         county = self.config.county_fips
         for s in data["searches"]:
-            short = s["status"] == "too_large" or (
+            short = s["status"] in ("too_large", "capped") or (
                 s["status"] == "ok" and not data.get("partial") and s["rows"] < s["total"]
             )
             if not short:
@@ -399,7 +483,8 @@ class RecorderWorks(Adapter):
             key = f"search-{data['day']}-{','.join(s['codes'])}"
             ctx = RecordContext(fetched, county, key, "search", s)
             yield ctx.source_record()
-            code = "search_too_large" if s["status"] == "too_large" else "search_rows_missing"
+            code = {"too_large": "search_too_large", "capped": "search_capped"}.get(
+                s["status"], "search_rows_missing")  # fmt: skip
             yield ctx.fact("data_issue", issue_code=code, target_table="instrument",
                            detail={"day": data["day"], **s})  # fmt: skip
         done: set[str] = set()

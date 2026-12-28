@@ -25,6 +25,8 @@ from equity.adapters import cott_esearch as cott
 from equity.adapters import day_index as di
 from equity.adapters import duprocess as dup
 from equity.adapters import dutchess_clerk as dc
+from equity.adapters import eagleweb_liber as ewb
+from equity.adapters import eagleweb_list as ewl
 from equity.adapters import edoctec_records as edt
 from equity.adapters import edoctec_webforms as ewf
 from equity.adapters import helion_drr as hel
@@ -34,6 +36,7 @@ from equity.adapters import mtcounty_webx as mtw
 from equity.adapters import tyler_research as tr
 from equity.adapters.base import Fetched, FetchRequest
 from equity.adapters.http import PoliteClient, Response
+from equity.adapters.ny import westchester_land as wl
 from equity.adapters.recorder_platform import ChallengeError, CodeSpec
 from equity.adapters.registry import REGISTRY, by_source_id
 from equity.adapters.rows import canonical_json
@@ -176,11 +179,13 @@ FACTORIES = (
     bd.bis_davidson_adapters,
     bp.burlington_press_adapters,
     dc.dutchess_clerk_adapters,
+    wl.westchester_land_adapters,
     ims.ims_probate_adapters,
     tr.tyler_research_adapters,
     lf.laserfiche_weblink_adapters,
     cg.cogov_index_adapters,
     ewf.edoctec_webforms_adapters,
+    ewl.eagleweb_list_adapters,
 )
 
 
@@ -836,6 +841,23 @@ def test_computer_arts_reads_an_empty_day_and_refuses_other_answers() -> None:
         c.search(DAY)
 
 
+def test_computer_arts_keeps_a_blank_index_entry_as_a_data_issue() -> None:
+    """A row with no type, no description and no document page does not stop the day."""
+
+    def handler(method: str, url: str, form: Any) -> tuple[int, str]:
+        return 200, ("<p>nothing</p>" if "InstDetails" in url else _ca_day([_ca_row(5, "", "")]))
+
+    a, _ = _adapter(ca.ComputerArts, handler, base_url=CA_BASE, state="ID",
+                    county_fips="16087")  # fmt: skip
+    found = a.search(DAY)
+    assert (found.total, found.read) == (1, 1)
+    rows = list(a.normalize(a.fetch(FetchRequest({"day": DAY.isoformat()}))))
+    assert [r.row["issue_code"] for r in rows if r.table == "data_issue"] == [
+        "missing_doc_type_or_recorded_date"
+    ]
+    assert not [r for r in rows if r.table == "instrument"]
+
+
 # --- BIS name-pick (Forsyth) ----------------------------------------------------------------
 
 BNP_BASE = "https://deeds.test/"
@@ -1011,7 +1033,7 @@ def test_mtcounty_webx_reads_the_day_and_details_only_for_cited_types() -> None:
         assert url.startswith(MTW_BASE + "bmsrdl.php?customer_id=188&")
         if form.get("func") == "webdoc2":
             return 200, _mtw_detail(int(form["doc_numb"]), [313548])
-        assert form["LDSTARTDATE"] == form["LDENDDATE"] == "06/02/2025"
+        assert (form["LDSTARTDATE"], form["LDENDDATE"]) == ("06/01/2025", "06/30/2025")
         assert form["body_include"] == "doc_search_list"
         return 500, _mtw_day([
             _mtw_row(101, "DEED", ["TESTOWNER, ANNE", "TESTOWNER, BOB"], ["TESTOWNER, CAROL"]),
@@ -1031,6 +1053,27 @@ def test_mtcounty_webx_reads_the_day_and_details_only_for_cited_types() -> None:
     read = [f.get("doc_numb") for _m, _u, f in site.calls if f.get("func") == "webdoc2"]
     assert read == ["102"]  # only the type with a ref is opened
     assert a.search_url == MTW_BASE + "bmsrdl.php?customer_id=188"
+
+
+def test_mtcounty_webx_asks_a_month_once_and_checks_it() -> None:
+    def asked(site: FakeSite) -> list[str]:
+        return [f["LDSTARTDATE"] for _m, _u, f in site.calls if "LDSTARTDATE" in f]
+
+    other = _mtw_row(9, "DEED", ["TESTOWNER, A"], ["TESTOWNER, B"])
+    june = [_mtw_row(5, "DEED", ["TESTOWNER, A"], ["TESTOWNER, B"]),
+            other.replace("06-02-2025", "06-04-2025")]  # fmt: skip
+    a, site = _mtw_adapter(lambda m, u, f: (500, _mtw_day(june)))
+    days = [a.search(date(2025, 6, d)) for d in (2, 3, 4)]
+    assert [[d["number"] for d in x.docs] for x in days] == [["5"], [], ["9"]]
+    assert ([x.total for x in days], asked(site)) == ([1, 0, 1], ["06/01/2025"])
+    a.search(date(2025, 7, 1))  # another month is another list, and June's rows do not fit it
+    assert asked(site)[1:] == ["07/01/2025", "07/01/2025"]
+    # A month that answers no records may have met the site's hidden cap: ask each day.
+    b, site = _mtw_adapter(
+        lambda m, u, f: (500, _mtw_day(june[:1] if f["LDSTARTDATE"] == f["LDENDDATE"] else []))
+    )
+    assert [d["number"] for d in b.search(DAY).docs] == ["5"]
+    assert asked(site) == ["06/01/2025", "06/02/2025"]
 
 
 def test_mtcounty_webx_reads_an_empty_day_and_refuses_cut_or_other_answers() -> None:
@@ -1756,6 +1799,30 @@ def test_unmapped_vital_and_military_types_are_dropped() -> None:
         assert not di.dropped(name, cfg), name
 
 
+def test_laserfiche_keeps_every_name_of_a_number_listed_twice() -> None:
+    entries = [
+        _lf_entry(3800571, "RECON, SUB", "TESTOWNER BANK", "TESTOWNER ANN"),
+        _lf_entry(3800571, "RECON", "TESTOWNER BANK", "TESTOWNER ANN B, TESTOWNER CARL"),
+        _lf_entry(3800571, "RECON", "", ""),  # no names: nothing to add
+        _lf_entry(3800571, "RECON", "TESTOWNER DORA", "TESTOWNER EARL"),  # another document
+        _lf_entry(3800571, "D/T", "TESTOWNER ANN", "TESTOWNER BANK"),  # another type
+        _lf_entry(3800572, "D/T", "TESTOWNER FAY", "TESTOWNER BANK"),
+    ]  # fmt: skip
+    a, _ = _lf_adapter(lambda m, u, f: (200, _lf_answer(6, entries)))
+    out = _norm(a, _body(a.search(DAY).docs, total=6, read=6))
+    names = {p["party_id"]: p["raw_name"] for p in _of(out, "party")}
+    held: dict[str, list[str]] = {}
+    for p in _of(out, "instrument_party"):
+        held.setdefault(p["instrument_uid"].rsplit(":", 1)[-1], []).append(names[p["party_id"]])
+    assert {k: sorted(v) for k, v in held.items()} == {
+        "3800571": ["TESTOWNER ANN", "TESTOWNER ANN B", "TESTOWNER BANK", "TESTOWNER CARL"],
+        "3800571-2": ["TESTOWNER DORA", "TESTOWNER EARL"],
+        "3800571-3": ["TESTOWNER ANN", "TESTOWNER BANK"],
+        "3800572": ["TESTOWNER BANK", "TESTOWNER FAY"],
+    }
+    assert [i["issue_code"] for i in _of(out, "data_issue")] == ["unknown_doc_code"]  # RECON, SUB
+
+
 # -- IMS Probate Records (DeKalb AL Judge of Probate) ------------------------------------------
 
 IMS_CODES = {
@@ -1831,3 +1898,162 @@ def test_ims_probate_drops_private_documents_and_refuses_other_answers() -> None
                     platform=ims.PLATFORM, state="AL", county_fips="01049")  # fmt: skip
     with pytest.raises(di.SearchRefused, match="not a result"):
         a.search(DAY)
+
+
+# --- BIS The Lookup, Kentucky layout ----------------------------------------------------------
+
+BK_BASE = "https://ky.test/landrecords/"
+BK_MENU = (
+    '<form method="post" id="davidson_form"><input class="form-control" type="text"'
+    ' name="both_last_name"/><input type="checkbox" name="instType[DEEDS]" value="DEEDS"/>'
+    '<input type="checkbox" name="instDocType[$k][DEED]" value="DEED"/></form>'
+)
+
+
+def _bk_row(number: int, kind: str, refs: tuple[int, ...] = (), amount: str = "",
+            filed: str = "2025/06/02") -> str:  # fmt: skip
+    links = "".join(f"<a href='javascript: loadDetailsScreen(\"{r}\")'>9/9-MTG</a><br>"
+                    for r in refs)  # fmt: skip
+    cells = ("", "1471/456", filed, "TESTOWNER ANNE<br/><br/>TESTOWNER BOB<br/><br/>",
+             "TESTOWNER BANK<br/><br/>", kind, "LOT 1 TEST SUBDIVISION",
+             links, amount, "TIF")  # fmt: skip
+    return f'<tr id="{number}" class="">' + "".join(f"<td>{c}</td>" for c in cells) + "</tr>"
+
+
+def _bk_adapter(answers: list[str]) -> tuple[bd.BisKentucky, FakeSite]:
+    left = list(answers)
+
+    def site(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        assert url == BK_BASE + "index.php"
+        if method == "GET":
+            return 200, BK_MENU
+        assert form["start_date"] == form["end_date"] and form["InstGroupSelect"] == "DocType"
+        assert form["instDocType[ALL]"] == "ALL" and form["instDocType[$k][DEED]"] == "DEED"
+        assert form["instType[DEEDS]"] == "DEEDS" and form["both_last_name"] == ""
+        return 200, left.pop(0)
+
+    fake = FakeSite(site)
+    config = dataclasses.replace(CONFIG, platform=bd.PLATFORM, base_url=BK_BASE, state="KY",
+                                 county_fips="21101")  # fmt: skip
+    cls = type("K", (bd.BisKentucky,), {"source_id": config.source_id, "config": config})
+    client = PoliteClient(min_interval_s=0, retries=0, transport=fake.get,
+                          post_transport=fake.post, sleep=lambda _s: None,
+                          now=lambda: AT)  # fmt: skip
+    return cls(client=client), fake
+
+
+def test_bis_kentucky_reads_rows_and_keeps_only_earlier_references() -> None:
+    page = "Record Count: 2" + _bk_row(2025005023, "Mortgage Release", (2024010510, 2026000001))
+    a, _ = _bk_adapter([page + _bk_row(2025005036, "Deed", (), "$300,000.00")])
+    found = a.search(DAY)
+    assert (found.total, found.read, found.cap, found.pages) == (2, 2, None, 1)
+    release, deed = found.docs
+    assert (release["number"], release["filed"], release["code"]) == (
+        "2025005023", "06/02/2025", "MORTGAGE RELEASE")  # fmt: skip
+    assert (release["book"], release["page"]) == ("1471", "456")
+    assert release["grantors"] == ["TESTOWNER ANNE", "TESTOWNER BOB"]
+    assert release["grantees"] == ["TESTOWNER BANK"]
+    assert release["refs"] == ["2024010510"]  # the site also lists later documents
+    assert (release["amount"], deed["amount"]) == (None, "$300,000.00")
+
+
+def test_bis_kentucky_opens_the_menu_again_once_then_refuses() -> None:
+    a, _ = _bk_adapter(["<p>Search</p>", "Record Count: 0"])
+    assert (a.search(DAY).total, a.search_url) == (0, BK_BASE)
+    b, _ = _bk_adapter(["<p>Search</p>", "<p>Search</p>"])
+    with pytest.raises(di.SearchRefused, match="not a results page"):
+        b.search(DAY)
+    c, _ = _bk_adapter(["Record Count: 1" + _bk_row(1, "DEED", filed="2025/06/03")])
+    with pytest.raises(di.SearchRefused, match="another day"):
+        c.search(DAY)
+    d, _ = _bk_adapter(["Record Count: 1"])
+    with pytest.raises(di.SearchRefused, match="no row read"):
+        d.search(DAY)
+
+
+def test_bis_davidson_layout_is_a_known_one(monkeypatch: pytest.MonkeyPatch) -> None:
+    raw = _raw(platform=bd.PLATFORM, state="KY", county_fips="21101", layout="kentucky")
+    monkeypatch.setattr(bd, "platform_configs", lambda _p: [raw])
+    (cls,) = bd.bis_davidson_adapters()
+    assert issubclass(cls, bd.BisKentucky)
+    raw["layout"] = "ohio"
+    with pytest.raises(ValueError, match="layout ohio is not one"):
+        bd.bis_davidson_adapters()
+
+
+# --- Tyler EagleWeb, liber and page rows ------------------------------------------------------
+
+EL_BASE = "https://mi.test/recorder/"
+
+
+def _el_row(number: int, kind: str, page: int, grantee: str = "TESTOWNER BOB",
+            filed: str = "06/02/2025") -> str:  # fmt: skip
+    return (
+        f'<tr class="odd"><td><strong>{kind}<br/> {number}</strong></td><td>'
+        f"<a href='../eagleweb/viewDoc.jsp?node=DOC{number}'><b>{filed} 08:27:12 AM Liber: 4387"
+        f" Page: {page}</b> <table><tr><td><b>Grantor:</b> TESTOWNER ANNE, TESTOWNER LLC </td>"
+        f"<td>LOT 1 TEST SUBDIVISION, Parcel: 00-000 </td></tr><tr><td><b>Grantee:</b> {grantee}"
+        "</td></tr></table></a></td></tr>"
+    )
+
+
+def _el_adapter(rows: str, total: int) -> ewb.EagleWebLiber:
+    def site(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        path = url.removeprefix(EL_BASE)
+        if path == "web/splash.jsp":
+            return 200, "DISCLAIMER"
+        if path == "web/login.jsp":
+            return 200, '<form action="../web/loginPOST.jsp;jsessionid=1"></form>'
+        if path.startswith("web/loginPOST.jsp"):
+            assert form["guest"] == "true"
+            return 200, ('<input name="RecordingDateIDStart">'
+                         '<input name="docTypeTotal" value="9">')  # fmt: skip
+        # Document pages carry a reCAPTCHA: nothing but the day search is asked for.
+        assert path == "eagleweb/docSearchPOST.jsp"
+        return 200, f"<b>*{total} results</b><table>{rows}</table>"
+
+    fake = FakeSite(site)
+    config = dataclasses.replace(CONFIG, platform=ewb.PLATFORM, base_url=EL_BASE, state="MI",
+                                 county_fips="26121")  # fmt: skip
+    cls = type("L", (ewb.EagleWebLiber,), {"source_id": config.source_id, "config": config})
+    client = PoliteClient(min_interval_s=0, retries=0, transport=fake.get,
+                          post_transport=fake.post, sleep=lambda _s: None,
+                          now=lambda: AT)  # fmt: skip
+    return cls(client=client)
+
+
+def test_eagleweb_liber_reads_the_row_and_drops_a_cut_name() -> None:
+    rows = _el_row(1, "WARRANTY DEED", 979) + _el_row(
+        3, "QUIT CLAIM DEED", 981, "TESTOWNER BOB, TESTOW..."
+    )
+    found = _el_adapter(rows, 2).search(DAY)
+    assert (found.total, found.read, found.pages) == (2, 2, 1)
+    deed, cut = found.docs
+    assert (deed["number"], deed["key"], deed["book"], deed["page"], deed["code"]) == (
+        "1", "L4387-979", "4387", "979", "WARRANTY DEED")  # fmt: skip
+    assert deed["grantors"] == ["TESTOWNER ANNE", "TESTOWNER LLC"]
+    assert deed["grantees"] == cut["grantees"] == ["TESTOWNER BOB"]
+    assert deed["legal"] == ["LOT 1 TEST SUBDIVISION, Parcel: 00-000"]
+    assert (deed["split_ambiguous"], cut["split_ambiguous"]) == (False, True)
+
+
+def test_eagleweb_liber_refuses_an_answer_it_cannot_read() -> None:
+    with pytest.raises(di.SearchRefused, match="another day"):
+        _el_adapter(_el_row(1, "DEED", 979, filed="06/03/2025"), 1).search(DAY)
+    with pytest.raises(di.SearchRefused, match="no row read"):
+        _el_adapter("", 3).search(DAY)
+
+
+def test_muskegon_is_held_out_after_the_recaptcha() -> None:
+    assert ewb.eagleweb_liber_adapters() == ()
+    raw = yaml.safe_load((CONFIG_DIR / "recorders/mi.muskegon.recorder_index.yaml").read_text())
+    assert raw["enabled"] is False
+    assert "HELD: this site serves a CAPTCHA" in raw["terms"]["summary"]
+
+
+def test_eagleweb_liber_configs_name_a_known_style(monkeypatch: pytest.MonkeyPatch) -> None:
+    raw = _raw(platform=ewb.PLATFORM, state="MI", county_fips="26121", name_style="sideways",
+               date_field="RecordingDateID")  # fmt: skip
+    monkeypatch.setattr(ewb, "platform_configs", lambda _p: [raw])
+    with pytest.raises(ValueError, match="name_style sideways"):
+        ewb.eagleweb_liber_adapters()
