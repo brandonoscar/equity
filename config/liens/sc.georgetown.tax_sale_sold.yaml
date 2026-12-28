@@ -1,0 +1,52 @@
+source_id: sc.georgetown.tax_sale_sold
+state: SC
+county_fips: "45043"   # Georgetown County
+# Georgetown County Treasurer's lists of properties sold at the 2024 and 2025 annual tax sales
+# (two text PDFs, sales of 2024-12-09 and 2025-11-03): the defaulting taxpayer's name and the tax
+# map number, no amount or buyer. Each prints three columns: real property, unpaid water/sewer,
+# mobile homes; the mobile homes (map numbers ending '.001' and up) are personal property and
+# are not read. A sale is for unpaid property tax, a first lien on the land (S.C. Code 12-49-10),
+# so each row is TAX_LIEN_STATE dated the day of the sale, with a deed_sale event; the
+# owner may redeem for a year (12-51-90), and redemptions are not on the list. In 2025 '**' marks
+# a name tied to the properties after it. sc.georgetown.delinquent_tax_sale is the 2026 list. The
+# map number '05-0027-0960000' is written as sc.georgetown.parcels' ParcelID, '05-0027-096-00-00'.
+min_interval_s: 2.0
+api: pdf
+url: https://www.gtcountysc.gov/DocumentCenter/View/3796
+link_from:   # each year's list has its own document number: add the new one each November
+  page: https://www.gtcountysc.gov/408/Tax-Sale
+  pattern: '/DocumentCenter/View/(3796|3882)(?:/|$)'
+  all: true
+header: Tax Map Number
+pdf_blocks:
+  columns: "^Defaulting Taxpayer's Name"
+  columns_repeat: true   # the headings are on the first page only
+  start: '\d\d-\d{4}[A-Z]?-\d{7}\s*$'
+  drop: "\\d{7}\\.\\d{3}\\s*$|^Defaulting|^REAL PROPERTY|^WATER/SEWER|^MOBILE HOMES|^PROPERTIES SOLD|^\\(PLEASE"
+  run_sep: " "
+  fields:
+    owner: '^\**\s*(.+?)\s+\d\d-\d{4}[A-Z]?-\d{7}$'
+    map_number: '(\d\d-\d{4}[A-Z]?-\d{7})$'
+  doc_fields:
+    sold_on: 'SOLD AT TAX SALE\s+(\d{1,2}/\d{1,2}/\d{4})'
+us_dates: [sold_on]
+date_field: sold_on
+uid: [map_number, sold_on]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Georgetown County property sold at tax sale
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Georgetown County Treasurer, person_names: false}
+parcel:
+  kind: pin
+  field: map_number
+  county_fips: "45043"
+  rewrite: {pattern: '^(.+)-(\d{3})(\d\d)(\d\d)$', replace: '\1-\2-\3-\4'}
+tax_sale_events:
+  - {stage: deed_sale, date: sold_on}
+terms:
+  url: https://www.gtcountysc.gov/408/Tax-Sale
+  summary: "Georgetown County SC tax sale page (gtcountysc.gov, CivicPlus), the lists of properties sold as free PDFs, no login, CAPTCHA or fee. The tax sale page states no use restriction; the site's copyright page is empty (read 2026-12-23). robots.txt disallows only CivicPlus admin, search and calendar paths for all agents, not /DocumentCenter/View/."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

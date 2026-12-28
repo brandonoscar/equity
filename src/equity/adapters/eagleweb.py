@@ -36,17 +36,20 @@ from urllib.parse import urljoin
 
 from equity.adapters.day_index import DayIndexAdapter, DaySearch, SearchRefused
 from equity.adapters.day_index import platform_adapters as _platform_adapters
+from equity.adapters.recorder_platform import challenge_marker
 
 PLATFORM = "eagleweb"
 MAX_PAGES = 200
 
 _TOTAL = re.compile(r"(\d[\d,]*)\s+items?\s+found", re.I)
+# A day with one document says so in words (Kane UT 2026-02-18: "One item found.").
+_ONE = re.compile(r"\bOne\s+item\s+found", re.I)
 _NONE = re.compile(r"No\s+(?:results|documents|items|records)\s+(?:were\s+)?found", re.I)
 _SEARCH_ID = re.compile(r"docSearchResults\.jsp\?searchId=(\d+)")
 # A row opens with a cell <td><strong>TYPE<br/>NUMBER</strong>; the type and number are a link to
 # the document on some counties, plain text on others (the link is then in the next cell).
 _ROW = re.compile(r"<td>\s*<strong>(.*?)</strong>", re.S)
-_NODE = re.compile(r"viewDoc\.jsp\?node=([A-Za-z0-9]+)")
+_NODE = re.compile(r"viewDoc\.jsp\?node=([A-Za-z0-9_-]+)")
 _BR = re.compile(r"<br\s*/?>", re.I)
 _DOC_TYPE_TOTAL = re.compile(
     r'name="docTypeTotal"[^>]*value="(\d+)"|value="(\d+)"[^>]*name="docTypeTotal"'
@@ -67,6 +70,8 @@ def parse_total(page: str) -> int | None:
     m = _TOTAL.search(_text(page))
     if m is not None:
         return int(m.group(1).replace(",", ""))
+    if _ONE.search(_text(page)):
+        return 1
     return 0 if _NONE.search(_text(page)) else None
 
 
@@ -103,6 +108,7 @@ _SIDES = {
               "township", "range", "quarter", "tract"},
 }  # fmt: skip
 _SKIP = {"book", "page", "account number", "vesting deed", "pages", "# of pages"}
+_NAMES = {"names", "parties"}  # a legend over a first-party and a second-party column
 
 
 def _side(label: str) -> str | None:
@@ -167,12 +173,68 @@ _FIELD = re.compile(
 )
 
 
+def _by_place(done: list[tuple[str, list[list[tuple[str, str]]]]]) -> dict[tuple[int, int], str]:
+    """Party columns read by place: Broomfield CO heads them by role, per type ("DEBTOR",
+    "SECURED PARTY"; "SIGNER", "PARTY NAMED"; "ALL", "ALL") under a "Names" legend, either as
+    one two-column table or as two one-column tables. The first column is the first party,
+    the second the second party; any other count of columns there is left unread."""
+    cols: list[tuple[int, int]] = []  # (table, column) of unlabelled party columns, in order
+    group: list[list[tuple[int, int]]] = []
+    for n, (heading, rows) in enumerate(done):
+        head = next((r for r in rows if r and all(t == "th" for t, _ in r)), None)
+        named = heading.strip().lower() in _NAMES and _side(heading) is None and head is not None
+        if not named:
+            if cols:
+                group.append(cols)
+            cols = []
+            continue
+        cols += [(n, i) for i, (_, label) in enumerate(head or ()) if _side(label) is None]
+    if cols:
+        group.append(cols)
+    return {
+        c: side
+        for g in group
+        if len(g) == 2
+        for c, side in zip(g, ("grantors", "grantees"), strict=True)
+    }
+
+
+# Fields and columns some counties add (Sanpete UT): the price or the sum secured, the date the
+# document was signed, and the parcels it is indexed on.
+_AMOUNT = {"consideration", "consideration amount"}
+_EXECUTED = {"document date", "instrument date"}
+_PARCEL = {"parcel number", "parcel id", "apn"}
+
+
+def parse_extras(page: str) -> dict[str, Any]:
+    """A detail page's amount and document date (as printed, or None) and its parcel numbers."""
+    out: dict[str, Any] = {"amount": None, "executed": None, "parcels": []}
+    for label, value in _FIELD.findall(page):
+        name, v = " ".join(_text(label).lower().replace(":", " ").split()), _text(value)
+        key = "amount" if name in _AMOUNT else "executed" if name in _EXECUTED else None
+        if key is not None and v and out[key] is None:
+            out[key] = v
+    tables = _Tables()
+    tables.feed(page)
+    for _, rows in tables.done:
+        head = next((i for i, r in enumerate(rows) if r and all(t == "th" for t, _ in r)), None)
+        if head is None:
+            continue
+        cols = [i for i, (_, v) in enumerate(rows[head]) if v.strip().lower() in _PARCEL]
+        for row in rows[head + 1 :]:
+            for i in cols:
+                if i < len(row) and row[i][1] and row[i][1] not in out["parcels"]:
+                    out["parcels"].append(row[i][1])
+    return out
+
+
 def parse_detail(page: str) -> dict[str, list[str]]:
     """A document's detail page: grantors, grantees, related numbers, legal lines."""
     out: dict[str, list[str]] = {"grantors": [], "grantees": [], "refs": [], "legal": []}
     tables = _Tables()
     tables.feed(page)
-    for heading, rows in tables.done:
+    place = _by_place(tables.done)
+    for n, (heading, rows) in enumerate(tables.done):
         head = next((i for i, r in enumerate(rows) if r and all(t == "th" for t, _ in r)), None)
         if head is None:
             continue
@@ -182,7 +244,7 @@ def parse_detail(page: str) -> dict[str, list[str]]:
                 label = labels[i] if i < len(labels) else ""
                 if tag != "td" or not value or label.lower() in _SKIP:
                     continue
-                side = _side(label) or _side(heading)
+                side = _side(label) or _side(heading) or place.get((n, i))
                 if side is not None and value not in out[side]:
                     out[side].append(value)
     for label, value in _FIELD.findall(page):
@@ -243,7 +305,8 @@ class EagleWeb(DayIndexAdapter):
             if not new:
                 break
             rows += new
-        docs = []
+        docs: list[dict[str, Any]] = []
+        failed = 0
         seen_types: set[str] = set()
         for r in rows:
             if self.config.is_excluded(r["type"]):
@@ -253,20 +316,38 @@ class EagleWeb(DayIndexAdapter):
                 if r["type"] in seen_types:
                     continue
                 seen_types.add(r["type"])
-            d = parse_detail(self._get(f"{eagle}viewDoc.jsp?node={r['node']}"))
             filed = day.strftime("%m/%d/%Y")
+            url = f"{eagle}viewDoc.jsp?node={r['node']}"
+            resp = self.client.get(url)
+            text = resp.content.decode("utf-8", "replace")
+            if (resp.status == 404 or resp.status >= 500) and challenge_marker(text) is None:
+                # One document's page fails (Box Elder's DOC1746S29: HTTP 500, DOC1746S30:
+                # 404; a 403 or 429 still stops the build): the document
+                # is kept from its result row (number, type, day) with a data issue, not
+                # retried; too many such pages refuse the day below.
+                failed += 1
+                docs.append({"number": r["number"], "filed": filed, "code": r["type"],
+                             "book": None, "page": None, "legal": [], "grantors": [],
+                             "grantees": [], "refs": [],
+                             "detail_error": f"HTTP {resp.status}"})  # fmt: skip
+                continue
+            detail = self.page(url, resp)
+            d = parse_detail(detail)
             docs.append({"number": r["number"], "filed": filed, "code": r["type"],
                          "book": None, "page": None,
                          "legal": [" ".join(d["legal"])] if d["legal"] else [],
                          "grantors": d["grantors"], "grantees": d["grantees"],
-                         "refs": d["refs"]})  # fmt: skip
+                         "refs": d["refs"], **parse_extras(detail)})  # fmt: skip
+        if failed > max(2, len(docs) // 10):
+            raise SearchRefused(f"{self.source_id}: {day}: {failed} of {len(docs)} document "
+                                "pages failed")  # fmt: skip
         # A detail layout the parser does not read: refuse rather than store no parties.
         # Counted on typed instruments only (a code mapped to a doc type other than OTHER:
         # deeds, mortgages, liens always name parties); a batch of back-scanned images typed
         # OTHER (Tooele's 2017-01-01: 1,055 "SCANNED IMAGES" with legal lines only) is not
         # a broken layout.
         typed = [d for d in docs if (spec := self.config.codes.get(str(d["code"]))) is not None
-                 and spec.doc_type != "OTHER"]  # fmt: skip
+                 and spec.doc_type != "OTHER" and "detail_error" not in d]  # fmt: skip
         if all_pages and len(typed) >= 5 and not any(d["grantors"] or d["grantees"]
                                                      for d in typed):  # fmt: skip
             raise SearchRefused(f"{self.source_id}: {day}: no party read from {len(typed)} "

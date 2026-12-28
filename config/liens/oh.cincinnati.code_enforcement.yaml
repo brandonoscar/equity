@@ -29,6 +29,9 @@ doc_type:
   map: {ASSESSED: STATUTORY_LIEN, TAX BILL: STATUTORY_LIEN, HZASSESS: STATUTORY_LIEN}
   default: OTHER
 doc_type_raw: {field: comp_type_desc}
+facts:
+  case_status: data_status_display   # the case's status as the city prints it (e.g. Closed, Costs have been Assessed on Tax Bill)
+adapter_version: "2"   # 2: the status as facts
 parties:
   - role: other                 # the cited property; the matcher finds its parcel by address
     const: CITED PROPERTY

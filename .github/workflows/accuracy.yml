@@ -1,0 +1,51 @@
+name: accuracy
+
+# The full accuracy audit, nightly, from main only: the private cases (answered from public
+# records) run against a private slice of the index holding only the rows they read
+# (equity.audit_software slice), then a counts-only report of the 30% of cases held out by
+# hash, and the per-kind floors (config/accuracy_floors.yaml, group full).
+#
+# Nothing private leaves the runner: no artifact, no cache, no upload. The log and the step
+# summary carry counts per kind and cause only (audit_software report): no case id, name,
+# address, document number or error text. Runs only once a private prefix is set
+# (repository variable ACCURACY_PREFIX: where the case files and the slice are kept, which is
+# the owner's decision); until then the job is skipped.
+
+on:
+  schedule:
+    - cron: "17 9 * * *"   # 09:17 UTC daily, after the nightly health check
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  UV_VERSION: "0.11.32"
+
+jobs:
+  full-audit:
+    if: github.ref == 'refs/heads/main' && vars.ACCURACY_PREFIX != ''
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+        with: { version: "${{ env.UV_VERSION }}" }
+      - run: make sync
+      - name: fetch the private cases and slice
+        env:
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          PREFIX: ${{ vars.ACCURACY_PREFIX }}
+        run: uv run --locked python -m equity.lake_sync pull-dir "$PREFIX" data/private/accuracy > /dev/null 2>&1 || { echo "could not fetch the private files"; exit 1; }
+      - name: run the cases
+        run: |
+          n=0
+          for f in data/private/accuracy/cases/*.yaml; do
+            n=$((n + 1))
+            uv run --locked python -m equity.audit_software run --again "$f" \
+              --db data/private/accuracy/slice.duckdb > /dev/null 2>&1 \
+              || { echo "case file $n failed (output withheld: it can name a case)"; exit 1; }
+          done
+      - name: report (held-out cases, counts only)
+        run: uv run --locked python -m equity.audit_software report data/private/accuracy/cases/*.yaml | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: floors
+        run: uv run --locked python -m equity.audit_software floors --group full data/private/accuracy/cases/*.yaml

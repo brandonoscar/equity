@@ -1,0 +1,31 @@
+source_id: ca.sonoma.prior_sale
+state: CA
+county_fips: "06097"
+# Sonoma County (CA) 'Parcels Public' (county ArcGIS Server, CRAPublic/ParcelsPublic, updated
+# monthly): each parcel's sale before the last as the Assessor's extract carries it: recording date,
+# recorder document number, price and transfer type.
+# Since 2016-12-11 only. One DEED instrument per document number, linked to every APN that
+# names it (a deed conveying several parcels is one instrument, and its price is for all of
+# them). No seller or buyer is published. SalePriorTransferType ('FV' = full value) is not mapped.
+# The other half of ca.sonoma.last_sale, which holds the latest sale of the same parcels.
+api: arcgis
+layer_url: https://socogis.sonomacounty.ca.gov/map/rest/services/CRAPublic/ParcelsPublic/FeatureServer/0
+where: "SalePriorDocNum IS NOT NULL AND SalePriorRecordingDate >= DATE '2016-12-11'"
+order_by: [OBJECTID]
+select: [OBJECTID, APN, SalePriorRecordingDate, SalePriorDocNum, SalePriorSalesPrice]
+date_field: SalePriorRecordingDate
+partition: year
+first_year: 2016
+min_interval_s: 2.0
+uid: SalePriorDocNum     # '2023R018668'
+doc_type: DEED
+doc_type_raw: Sonoma County assessor sale before the last
+consideration: SalePriorSalesPrice
+parties: []
+parcel: {kind: pin, field: APN, county_fips: "06097"}   # = the layer's APN, '001-011-004'
+terms:
+  url: https://www.arcgis.com/home/item.html?id=4b231e8ffbac47abb9a78296e550ffa1
+  summary: "County of Sonoma public ArcGIS Server feature service 'Parcels Public', no login, token or fee. Item licence as recorded 2026-12-18: Creative Commons Attribution-ShareAlike 3.0 US (copy, redistribute and adapt for any purpose, even commercial, with attribution 'County of Sonoma' and share-alike). The layer's own copyright text (read 2026-12-23) asks for the same attribution. No owner names are in this layer. socogis.sonomacounty.ca.gov/robots.txt answers HTTP 404, no rules (read 2026-12-23)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,33 @@
+{
+ "rows": [
+  {
+   "apn": "019-241-04",
+   "excess": "$5,870.28",
+   "legal": "T16S R48E S10 B.3 L.12 SATURN RANCH COUNTRY CLUB ESTATES 1.1AC",
+   "minimum_bid": "$1,150.00",
+   "property_address": "4827 TEST ST"
+  },
+  {
+   "apn": "028-603-05",
+   "excess": "$6,778.40",
+   "legal": "T20S R52E S26 U.2 P.119 VEGAS ACRES",
+   "minimum_bid": "$2,050.00",
+   "property_address": "6714 TEST ST"
+  },
+  {
+   "apn": "033-271-01",
+   "excess": "$533.66",
+   "legal": "T19S R53E S27 U.2 B.11 L.38 CALVADA MEADOWS 20,000SF",
+   "minimum_bid": "$3,900.00",
+   "property_address": "6528 TEST ST"
+  },
+  {
+   "apn": "038-605-01",
+   "excess": "$1,647.68",
+   "legal": "T20S R53E S23 U.7 B.24 L.6 CALVADA VALLEY",
+   "minimum_bid": "$5,750.00",
+   "property_address": "1356 TEST ST"
+  }
+ ],
+ "url": "https://www.nyecountynv.gov/DocumentCenter/View/50801/October-2025-Online-Auction-Excess-Proceeds-PDF"
+}

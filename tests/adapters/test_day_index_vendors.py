@@ -6,8 +6,10 @@ from __future__ import annotations
 
 import dataclasses
 import json
+from collections import Counter
 from collections.abc import Callable, Mapping
 from datetime import UTC, date, datetime
+from decimal import Decimal
 from typing import Any
 from urllib.parse import parse_qs, urlsplit
 
@@ -25,6 +27,7 @@ from equity.adapters import cott_esearch as cott
 from equity.adapters import day_index as di
 from equity.adapters import duprocess as dup
 from equity.adapters import dutchess_clerk as dc
+from equity.adapters import eagleweb_filing as ew
 from equity.adapters import eagleweb_liber as ewb
 from equity.adapters import eagleweb_list as ewl
 from equity.adapters import edoctec_records as edt
@@ -170,6 +173,7 @@ def test_load_config_and_its_checks() -> None:
 FACTORIES = (
     bis.bis_lookup_adapters,
     edt.edoctec_records_adapters,
+    ew.eagleweb_filing_adapters,
     dup.duprocess_adapters,
     cott.cott_esearch_adapters,
     hel.helion_drr_adapters,
@@ -719,6 +723,52 @@ def test_cited_documents_become_instrument_refs_where_the_type_has_a_ref() -> No
     assert [(r["from_uid"], r["to_uid"], r["ref_type"]) for r in refs] == [
         ("nc.testcounty.recorder_index:2025-004001",
          "nc.testcounty.recorder_index:2023-009317", "releases")]  # fmt: skip
+
+
+def test_helion_reads_month_windows_then_days() -> None:
+    dates: list[tuple[str, str]] = []
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if method == "POST":
+            dates.append((form["Criteria.Filter.RecordingDateStart"],
+                          form["Criteria.Filter.RecordingDateEnd"]))  # fmt: skip
+            return 200, "1 Results Found" + _hel_block(1)  # recorded 06/02/2025
+        return 200, HEL_HOME
+
+    a, _ = _adapter(hel.HelionDrr, handler, base_url=HEL_BASE, state="OR", county_fips="41053",
+                    first_day=date(2025, 5, 20), months_through=date(2025, 6, 30))  # fmt: skip
+    parts = [dict(p) for p in a.partitions()]
+    assert parts[:3] == [{"day": "2025-05-20", "to": "2025-05-31"},
+                         {"day": "2025-06-01", "to": "2025-06-30"},
+                         {"day": "2025-07-01"}]  # fmt: skip
+    body = json.loads(a.fetch(FetchRequest(parts[1])).content)
+    assert dates == [("06/01/2025", "06/30/2025")]
+    assert (body["day"], body["to"], len(body["docs"])) == ("2025-06-01", "2025-06-30", 1)
+    with pytest.raises(di.SearchRefused, match="outside"):  # a filing outside the window asked
+        a.fetch(FetchRequest(parts[0]))
+
+
+def test_month_windows_end_on_a_month_end() -> None:
+    assert di.month_end(date(2024, 2, 29), "x") == date(2024, 2, 29)
+    with pytest.raises(ValueError, match="month"):
+        di.month_end(date(2025, 2, 27), "x")
+
+
+def test_names_on_both_sides_split_by_the_creditor() -> None:
+    irs, tax, who = "IRS", "NEVADA STATE OF", "TESTOWNER A"
+    assert di.split_by_creditor("us_government", [irs, who], [who, irs]) == ([who], [irs])
+    assert di.split_by_creditor("nevada_state", [tax, who], [who, tax]) == ([who], [tax])
+    assert di.split_by_creditor("us_government", [irs], [who]) is None  # one side each
+    assert di.split_by_creditor("us_government", [irs], [irs]) is None  # nobody else named
+    assert di.split_by_creditor("nevada_state", ["NEVADA GOLD LLC"], ["NEVADA GOLD LLC"]) is None
+
+    a, _ = _adapter(hel.HelionDrr, lambda *_: (200, ""), names_on_both_sides=True)
+    doc = {"number": "1", "filed": "06/02/2025", "code": "FTL", "book": None, "page": None,
+           "legal": [], "grantors": [irs, who], "grantees": [irs, who], "refs": []}  # fmt: skip
+    out = _norm(a, _body([doc]))
+    names = {r["party_id"]: r["raw_name"] for t, r in out if t == "party"}
+    roles = {(names[r["party_id"]], r["role"]) for t, r in out if t == "instrument_party"}
+    assert roles == {(who, "debtor"), (irs, "creditor")}
 
 
 def test_helion_reads_an_empty_day() -> None:
@@ -1516,6 +1566,117 @@ def test_burlington_splits_a_capped_range_and_marks_a_capped_day(
     assert (found.cap, found.read) == (2, 4)
 
 
+def _bp_capped_site(
+    docs: dict[date, list[tuple[int, str]]], cap: int, towns: tuple[str, ...] = ("ONE", "TWO")
+) -> Handler:
+    """A PRESS site that offers 2000 rows, returns `cap` at most and never says so."""
+    box = "".join(f'<option value="{t}">{t}</option>'
+                  for t in ("Please Select a Municipality", *towns, "COUNTY WIDE"))  # fmt: skip
+    form_page = f'<select name="{bp._P}ddlMunTab2" id="m">{box}</select>' + _bp_form(("DEED",))
+    held: list[str] = []
+
+    def answer(cur: int) -> str:
+        last = (len(held) + bp.PAGE_SIZE - 1) // bp.PAGE_SIZE
+        pager = "".join(f"<span>{i}</span>" if i == cur else _bp_link(i, str(i))
+                        for i in range(1, last + 1))  # fmt: skip
+        return _bp_page(held[(cur - 1) * bp.PAGE_SIZE : cur * bp.PAGE_SIZE], pager=pager)
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if method == "GET":
+            return 200, form_page
+        if form.get("__EVENTTARGET"):
+            return 200, answer(int(form["__EVENTTARGET"][-2:]))
+        if number := form.get(bp._P + "txtInstrumentTab3"):
+            held[:] = [_bp_row(n, "DEED", "TESTOWNER A", "TESTOWNER B").replace(
+                           "6/2/2025", f"{d.month}/{d.day}/{d.year}")
+                       for d in docs for n, _ in docs[d] if str(n) == number][:cap]  # fmt: skip
+            return 200, answer(1) if held else "<html>nothing found</html>"
+        a, b = (datetime.strptime(form[bp._P + k] + "+0000", "%m/%d/%Y%z").date()
+                for k in ("txtFromTab2", "txtToTab2"))  # fmt: skip
+        town = form[bp._P + "ddlMunTab2"]
+        rows = [_bp_row(n, "DEED", "TESTOWNER A", "TESTOWNER B").replace(
+                    "6/2/2025", f"{d.month}/{d.day}/{d.year}")
+                for d in sorted(docs) if a <= d <= b
+                for n, t in docs[d] if town in ("COUNTY WIDE", t)]  # fmt: skip
+        held[:] = rows[:cap]
+        return 200, answer(1) if held else "<html>nothing found</html>"
+
+    return handler
+
+
+def _bp_monmouth(handler: Handler) -> tuple[di.DayIndexAdapter, FakeSite]:
+    return _adapter(bp.BurlingtonPress, handler, platform=bp.PLATFORM, base_url=BP_BASE,
+                    state="NJ", county_fips="34025", answer_cap=1000)  # fmt: skip
+
+
+def _per_day(docs: list[dict[str, Any]]) -> Counter[str]:
+    return Counter(d["filed"] for d in docs)
+
+
+def test_burlington_press_reads_every_day_of_a_site_that_cuts_answers_in_silence() -> None:
+    first, last = date(2025, 6, 1), date(2025, 6, 30)
+    docs = {date(2025, 6, d): [(d * 10000 + i, "ONE") for i in range(120)] for d in range(1, 31)}
+    want = Counter({f"06/{d:02d}/2025": 120 for d in range(1, 31)})
+    a, _ = _bp_monmouth(_bp_capped_site(docs, 1000))
+    found = a.search_range(first, last)  # type: ignore[attr-defined]
+    assert _per_day(found.docs) == want and found.cap is None
+    # without answer_cap the cut goes unseen: only the first days come back, with no flag
+    old, _ = _bp_adapter(_bp_capped_site(docs, 1000))
+    cut = old.search_range(first, last)  # type: ignore[attr-defined]
+    assert len(cut.docs) == 1000 and cut.cap is None and _per_day(cut.docs) != want
+
+
+def test_burlington_press_splits_an_answer_of_a_round_number_of_rows() -> None:
+    # the site starts to return 500 rows at most: below answer_cap, but a round number
+    docs = {date(2025, 6, d): [(d * 10000 + i, "ONE") for i in range(120)] for d in range(1, 11)}
+    a, _ = _bp_monmouth(_bp_capped_site(docs, 500))
+    found = a.search_range(date(2025, 6, 1), date(2025, 6, 10))  # type: ignore[attr-defined]
+    assert set(_per_day(found.docs).values()) == {120} and len(found.docs) == 1200
+
+
+def test_burlington_press_reads_a_cut_day_by_town_or_stops() -> None:
+    day = date(2025, 6, 2)
+    towns = [(i, "ONE" if i % 2 else "TWO") for i in range(1400)]
+    a, _ = _bp_monmouth(_bp_capped_site({day: towns}, 1000))
+    assert len(a.search(day).docs) == 1400
+    no_town, _ = _bp_monmouth(
+        _bp_capped_site({day: [(i, "ONE" if i % 2 else "ELSEWHERE") for i in range(1400)]}, 1000)
+    )
+    with pytest.raises(di.SearchRefused, match="in no town's answer"):
+        no_town.search(day)
+
+
+def test_burlington_press_finds_by_number_what_one_large_document_hides() -> None:
+    # number 5010 fills the town's answer by itself; the site shows nothing of 5011..5030
+    day, before, after = date(2025, 6, 3), date(2025, 6, 2), date(2025, 6, 4)
+    docs = {before: [(4990 + i, "ONE") for i in range(5)],
+            day: [(n, "ONE") for n in range(5000, 5010)] + [(5010, "ONE")] * 1200
+            + [(n, "ONE") for n in range(5030, 5040)],
+            after: [(5050 + i, "ONE") for i in range(5)]}  # fmt: skip
+    a, _ = _bp_monmouth(_bp_capped_site(docs, 1000))
+    found = a.search(day)
+    want = [str(n) for n in [*range(5000, 5011), *range(5030, 5040)]]
+    assert sorted(d["number"] for d in found.docs) == want and found.cap is None
+    # 5010's own search is cut as well: flagged. 5009, whole by number, is not.
+    assert [d["number"] for d in found.docs if d.get("rows_cut")] == ["5010"]
+    out = a.normalize(a.fetch(FetchRequest({"day": "2025-06-03"})))
+    issues = [r.row for r in out if r.table == "data_issue"]
+    issues = [r for r in issues if r["issue_code"] == "document_rows_cut"]
+    assert len(issues) == 1 and "5010" in str(issues[0]["detail"])
+
+
+def test_burlington_press_reads_a_cut_document_again_by_number() -> None:
+    # 5010 has 60 rows of which the town's answer shows 50: the rest come from its own search
+    day = date(2025, 6, 3)
+    docs = {day: [(n, "ONE") for n in range(5000, 5010) for _ in range(95)]
+            + [(5010, "ONE")] * 60}  # fmt: skip
+    a, _ = _bp_monmouth(_bp_capped_site(docs, 1000))
+    form = a.page(a.search_url, a.client.get(a.search_url))
+    rows, _n = a._by_town(form, "DEED", day, [], set())  # type: ignore[attr-defined]
+    assert sum(r["number"] == "5010" for r in rows) == 50 + 60
+    assert not any(r.get("cut") for r in rows)
+
+
 def test_burlington_partitions_by_month_and_refuses_other_answers() -> None:
     assert list(bp.month_partitions(date(2016, 12, 11), date(2017, 2, 27))) == [
         {"month": "2016-12"}, {"month": "2017-01"}]  # fmt: skip
@@ -1534,6 +1695,57 @@ def test_burlington_partitions_by_month_and_refuses_other_answers() -> None:
     b, _ = _bp_adapter(lambda m, u, f: (200, _bp_form() if m == "GET" else bad))
     with pytest.raises(di.SearchRefused, match=r"DEED .* is not a results page"):
         b.search(DAY)
+
+
+def test_burlington_reads_a_header_in_another_letter_case() -> None:
+    """The county's LSE99 grid says "indirect Party"."""
+
+    def grid(*heads: str) -> str:
+        cells = (*heads, "Town Name", "Block", "Lot", "Qualifier", "Book", "Page", "Action")
+        row = ("LEASE", "TESTOWNER ONE", "TESTOWNER TWO", "123", "4/3/2017", "", "", "", "",
+               "DB-1", "2", "")  # fmt: skip
+        body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>"
+                       for r in (("1",), cells, row))  # fmt: skip
+        return f'<table id="ctl00_ContentPlaceHolder1_dgdDeedMort">{body}</table>'
+
+    found = bp.parse_grid(grid("Type", "Direct Party", "indirect Party", "Instrument #",
+                               "Recorded"))  # fmt: skip
+    assert found is not None
+    assert [(r["grantor"], r["grantee"]) for r in found[1]] == [("TESTOWNER ONE", "TESTOWNER TWO")]
+    assert bp.parse_grid(grid("Type", "Indirect Party", "Direct Party", "Instrument #",
+                              "Recorded")) is None  # fmt: skip
+
+
+def test_monmouth_grid_heads_the_parties_by_type_and_has_no_qualifier() -> None:
+    heads = ("Type", "MORTGAGOR", "MORTGAGEE", "Instrument #", "Recorded", "Town Name", "Block",
+             "Lot", "Book", "Page", "Action")  # fmt: skip
+    cells = ("MORTGAGE", "TESTOWNER A", "TESTOWNER BANK", "2025042570", "6/2/2025", "TEST TWP",
+             "100", "1.02", "OR-9740", "4835", "View")  # fmt: skip
+    rows = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in (heads, cells))
+    page = ('<input name="__VIEWSTATE" type="hidden" id="__VIEWSTATE" value="s&amp;1" />'
+            '<table id="ctl00_ContentPlaceHolder1_dgdDeedMort">'
+            f"<tr><td><span>1</span></td></tr>{rows}</table>")  # fmt: skip
+    assert bp.hidden_fields(page) == {"__VIEWSTATE": "s&1"}
+    grid = bp.parse_grid(page)
+    assert grid is not None
+    [row] = grid[1]
+    assert (row["grantor"], row["grantee"]) == ("TESTOWNER A", "TESTOWNER BANK")
+    assert row["legal"] == "TEST TWP BLOCK 100 LOT 1.02"
+    assert (row["book_type"], row["book"], row["page"]) == ("OR", "9740", "4835")
+    assert bp.parse_grid(page.replace("Block", "Odd")) is None  # a column missing: refused
+
+
+def test_monmouth_fixture_types_and_directions() -> None:
+    cls = next(c for c in bp.burlington_press_adapters()
+               if c.source_id == "nj.monmouth.recorder_index")  # fmt: skip
+    codes = cls.config.codes
+    assert (codes["MTG"].first, codes["MTG"].second) == ("borrower", "lender")
+    assert (codes["ILIEN"].doc_type, codes["ILIEN"].first) == ("TAX_LIEN_FEDERAL", "debtor")
+    assert codes["MTGDIS"].doc_type == "RELEASE" and codes["LISPENFO"].doc_type == "LIS_PENDENS"
+    fixture = CONFIG_DIR.parent / "tests/fixtures/adapters/nj.monmouth.recorder_index"
+    body = json.loads((fixture / "day-2025-06-02_limit-2.json").read_text())
+    assert {d["code"] for d in body["docs"]} <= set(codes)
+    assert all(d["number"] and d["filed"] for d in body["docs"])
 
 
 DC_BASE = "https://search.test/County-Clerk-Document-Search/"
@@ -2057,3 +2269,85 @@ def test_eagleweb_liber_configs_name_a_known_style(monkeypatch: pytest.MonkeyPat
     monkeypatch.setattr(ewb, "platform_configs", lambda _p: [raw])
     with pytest.raises(ValueError, match="name_style sideways"):
         ewb.eagleweb_liber_adapters()
+
+
+# ---- eagleweb_filing (NE Lancaster) ------------------------------------------------------
+
+EW_FORM = '<input name="FilingDateStart"/><input type="hidden" name="docTypeTotal" value="212"/>'
+
+
+def _ew_row(number: str, kind: str, grantor: str, grantee: str, last: str) -> str:
+    return (f'<tr class="odd"><td><a href="x"><strong>{kind}<br/>{number}</strong></a></td><td>'
+            f'<a href="x"><table><tr><td><b>Mon Jun 02 08:00:14 CDT 2025</b></td>'
+            f'<td><b>Grantor:</b> {grantor}</td><td><b>Grantee:</b> {grantee}</td></tr>'
+            f'<tr><td valign="top" colspan="2">LOT 1 TEST SUB</td></tr></table>{last}</a></td>'
+            "</tr>")  # fmt: skip
+
+
+def _ew_site(total: int, rows: list[str], fail_first: bool = False) -> Handler:
+    seen = {"posts": 0}
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if url.endswith("splash.jsp"):
+            return 200, "<a>notice</a>"
+        if url.endswith("login.jsp"):
+            return 200, '<form action="../web/loginPOST.jsp;jsessionid=1">Public Login</form>'
+        if "loginPOST" in url:
+            assert form == {"submit": "Public Login", "guest": "true"}
+            return 200, EW_FORM
+        if url.endswith("docSearchPOST.jsp"):
+            seen["posts"] += 1
+            assert (form["FilingDateStart"], form["FilingDateEnd"]) == ("06/02/2025", "06/02/2025")
+            assert form["docTypeTotal"] == "212"
+            if fail_first and seen["posts"] == 1:
+                return 200, "<p>Please log in</p>"
+            return 200, (f'<p>*{total} items</p><a href="docSearchResults.jsp?searchId=7&page=2">'
+                         f"</a><table>{rows[0]}</table>")  # fmt: skip
+        assert (form["searchId"], form["page"]) == ("7", "2")
+        return 200, f"<table>{rows[1]}</table>"
+
+    return handler
+
+
+EW_ROWS = [
+    _ew_row("2025017012", "Deed of Trust", "OWNER TEST &amp; HSB, OWNER ANN", "TESTBANK",
+            "FA$260,000.00&nbsp; $260,000.00"),
+    _ew_row("2025017013", "Deed of Reconveyance", "TESTBANK", "OWNER TEST, ...",
+            "2022-041638, 2022-041639"),
+]  # fmt: skip
+
+
+def test_eagleweb_filing_pages_and_reads_amounts_and_refs() -> None:
+    a, _site = _adapter(ew.EagleWebFiling, _ew_site(2, EW_ROWS))
+    s = a.search(DAY)
+    assert (s.total, s.read, s.pages) == (2, 2, 2)
+    dot, rec = s.docs
+    assert (dot["code"], dot["filed"], dot["printed_amount"]) == (
+        "DEED OF TRUST", "06/02/2025", "260,000.00")  # fmt: skip
+    assert (dot["grantors"], dot["grantees"]) == (["OWNER TEST", "OWNER ANN"], ["TESTBANK"])
+    assert dot["legal"] == ["LOT 1 TEST SUB"] and not dot["cut"]
+    assert rec["refs"] == ["2022041638", "2022041639"]
+    assert rec["cut"] and rec["grantees"] == ["OWNER TEST"]
+
+
+def test_eagleweb_filing_logs_in_again_once_when_the_session_expired() -> None:
+    a, site = _adapter(ew.EagleWebFiling, _ew_site(2, EW_ROWS, fail_first=True))
+    assert a.search(DAY).read == 2
+    assert sum("loginPOST" in url for _m, url, _f in site.calls) == 2
+
+
+def test_eagleweb_filing_never_loads_a_deeds_stamp_tax_as_its_price() -> None:
+    codes = {"DEED": CODES["DEED"], "DEED OF TRUST": CODES["D/T"],
+             "REC": CodeSpec("RELEASE", "trustee", "borrower", "releases", "REC")}  # fmt: skip
+    a, _site = _adapter(ew.EagleWebFiling, _ew_site(0, EW_ROWS), codes=codes)
+    more = {"printed_amount": "585.00", "refs": [], "cut": False}
+    out = _norm(a, _body([
+        {**_doc("2025000001", "DEED", ["OWNER A"], ["OWNER B"]), **more},
+        {**_doc("2025000002", "DEED OF TRUST", ["OWNER B"], ["TESTBANK"]), **more},
+        {**_doc("2025000003", "REC", ["TESTBANK"], ["OWNER B"]), **more,
+         "refs": ["2022000009"], "cut": True}]))  # fmt: skip
+    by = {i["doc_type"]: i for i in _of(out, "instrument")}
+    assert by["DEED"]["consideration"] is None and by["DEED"]["principal_amount"] is None
+    assert by["DEED_OF_TRUST"]["principal_amount"] == Decimal("585.00")
+    assert [r["ref_type"] for r in _of(out, "instrument_ref")] == ["releases"]
+    assert [d["issue_code"] for d in _of(out, "data_issue")] == ["party_list_truncated"]

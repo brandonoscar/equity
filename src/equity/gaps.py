@@ -40,6 +40,8 @@ from equity.adapters.computer_arts import PLATFORM as COMPUTER_ARTS_PLATFORM
 from equity.adapters.cott_esearch import PLATFORM as COTT_ESEARCH_PLATFORM
 from equity.adapters.duprocess import PLATFORM as DUPROCESS_PLATFORM
 from equity.adapters.dutchess_clerk import PLATFORM as DUTCHESS_PLATFORM
+from equity.adapters.eagleweb import PLATFORM as EAGLEWEB_PLATFORM
+from equity.adapters.eagleweb_filing import PLATFORM as EAGLEWEB_FILING_PLATFORM
 from equity.adapters.eagleweb_liber import PLATFORM as EAGLEWEB_LIBER_PLATFORM
 from equity.adapters.eagleweb_list import PLATFORM as EAGLEWEB_LIST_PLATFORM
 from equity.adapters.edoctec_records import PLATFORM as EDOCTEC_PLATFORM
@@ -87,7 +89,7 @@ _LISTED = ("ny.nyc.acris.", "pa.philadelphia.rtt", "pa.susquehanna.journal_deeds
            "az.yuma.recorder_index", "co.montrose.recorder_index",
            "id.ada.recorder_index", "id.blaine.recorder_index",
            "id.teton.recorder_index", "id.valley.recorder_index",
-           "mi.wexford.recorder_index", "ny.orleans.recorder_index",
+           "mi.wexford.recorder_index", "ny.orleans.recorder_index", "ny.wayne.recorder_index",
            "wa.garfield.recorder_index", "wa.lincoln.recorder_index",
            "ca.san_luis_obispo.recorder_index", "ok.cleveland.recorder_index",
            "ok.oklahoma.recorder_index", "nm.rio_arriba.recorder_index",
@@ -140,6 +142,7 @@ INSTRUMENT_SOURCES = _LISTED + tuple(
         BIS_PLATFORM,
         EDOCTEC_PLATFORM,
         DUPROCESS_PLATFORM,
+        EAGLEWEB_PLATFORM,
         VOLUSIA_PLATFORM,
         COTT_ESEARCH_PLATFORM,
         HELION_PLATFORM,
@@ -148,6 +151,7 @@ INSTRUMENT_SOURCES = _LISTED + tuple(
         GREENWOOD_PLATFORM,
         NC_NWPUB_PLATFORM,
         COMPUTER_ARTS_PLATFORM,
+        EAGLEWEB_FILING_PLATFORM,
         BIS_NAMEPICK_PLATFORM,
         MTCOUNTY_WEBX_PLATFORM,
         BIS_DAVIDSON_PLATFORM,
