@@ -468,25 +468,33 @@ def _whole(
     return out
 
 
-@pytest.mark.parametrize("pages", [(1, 2), (2, 40), (500, 5000)])
+@pytest.mark.parametrize(("pages", "few"), [((1, 2), 0), ((2, 40), 1_000), ((3, 9), 0),
+                                            ((500, 5000), 0)])  # fmt: skip
 def test_reading_the_newest_records_first_gives_the_whole_tables_answer(
-    idx: duckdb.DuckDBPyConnection, monkeypatch: pytest.MonkeyPatch, pages: tuple[int, int]
+    idx: duckdb.DuckDBPyConnection,
+    monkeypatch: pytest.MonkeyPatch,
+    pages: tuple[int, int],
+    few: int,
 ) -> None:
-    """Liens and cases by the hundred: shared dates, undated ones, two parcels and two debtors on
-    one, a national source whose state is the debtor's address. Every page size, state, name and
-    limit gives what reading everything gives."""
+    """Liens and cases by the hundred: shared dates, a list of one day, undated ones, some naming
+    nobody, two parcels and two debtors on one, a national source whose state is the debtor's
+    address. Every page size, state, name and limit gives what reading everything gives."""
     monkeypatch.setattr(opportunities, "PAGES", pages)
+    monkeypatch.setattr(opportunities, "FEW", few)
     for src, kind in ((REC, "MECHANICS_LIEN"), (FED, "JUDGMENT_LIEN")):
         idx.execute(f"""
             INSERT INTO instruments (source_id, instrument_uid, doc_type, recorded_on, amount)
             SELECT '{src}', 'z' || i, '{kind}', CASE WHEN i % 11 = 0 THEN NULL
+                   WHEN i BETWEEN 90 AND 170 THEN DATE '2020-03-01'
                    ELSE DATE '2020-01-01' + (i // 4)::INTEGER END, i FROM range(200) t(i)""")
         idx.execute(f"""
             INSERT INTO names SELECT '{src}', 'z' || i, 'TESTOWNER Z' || (i % 9), 'person', NULL,
                    name_key('TESTOWNER Z' || (i % 9)), NULL, CASE WHEN i % 3 = 0 THEN 'a2'
-                   ELSE 'a1' END, NULL FROM range(200) t(i)""")
+                   ELSE 'a1' END, CASE WHEN i % 5 = 0 THEN 'government' END
+            FROM range(200) t(i)""")
         idx.execute(f"""
-            INSERT INTO instrument_parties SELECT '{src}', 'z' || i, 'z' || (i + k) % 200, 'debtor'
+            INSERT INTO instrument_parties SELECT '{src}', 'z' || i, 'z' || (i * 7 + k) % 200,
+                   CASE WHEN i % 13 < 2 THEN 'creditor' ELSE 'debtor' END
             FROM range(200) t(i), range(2) u(k) WHERE i % 7 <> 0""")
         idx.execute(f"""
             INSERT INTO instrument_parcels (source_id, instrument_uid, parcel_uid) SELECT

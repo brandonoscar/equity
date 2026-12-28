@@ -27,7 +27,7 @@ import argparse
 import os
 import re
 import sys
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
 from fnmatch import fnmatchcase
@@ -265,6 +265,7 @@ class Ctx:
     state: str | None = None  # the state asked for (two letters), when one was
     tables: set[str] = field(default_factory=set)
     cols: dict[str, set[str]] = field(default_factory=dict)
+    placed: set[str] = field(default_factory=set)  # national sources read into _here (_in_state)
 
     def table_cols(self, table: str) -> set[str]:
         return self.cols.get(table, set())
@@ -287,7 +288,8 @@ class Part:
     """One SELECT (ROW_COLS) of a selector. When its rows are dated by a record it starts from,
     base says which: ("instruments" or "cases", the condition on them), or ("parcels", a SELECT
     of the parcel_uid, base_source, on_date, amount and detail its rows are built from). The
-    people or registered businesses of a list: ("listed" or "businesses", its sources)."""
+    people or registered businesses of a list: ("listed" or "businesses", its sources). For the
+    owners of some name: ("owner_name", the condition on names n)."""
 
     sql: str
     base: tuple[str, str] | None = None
@@ -557,22 +559,30 @@ def build_parts(sel: Selector, ctx: Ctx) -> list[Part] | None:
         if k == "owner_type":
             frm = "owner_types o"
             cond = f"regexp_matches(o.owner_type, '{pat}', 'i')"
-            detail, day = "'owner type: ' || o.owner_type", "NULL::DATE"
+            detail, day, names = "'owner type: ' || o.owner_type", "NULL::DATE", ""
         else:
             frm = "owners o"
             cond = f"regexp_matches(upper(n.raw_name), '{pat}')"
             detail, day = "'owner of record named ' || n.raw_name", "o.observed_on"
+            names = cond
         only = ctx.within(None, national=False)  # these rows take their source's state
         if only is not None:
             cond += f" AND o.source_id IN {_lit(only)} AND n.source_id IN {_lit(only)}"
+            # a join, so the pattern is tried on these sources' names, not the country's
+            names = names and (
+                f"n.source_id IN (SELECT source_id FROM sources WHERE source_id IN {_lit(only)}) "  # noqa: S608
+                f"AND {names}")  # fmt: skip
         return [
-            Part(f"""
+            Part(
+                f"""
             SELECT o.source_id, o.party_id, n.raw_name, n.name_key, s.state, o.parcel_uid,
                    NULL::VARCHAR AS instrument_uid, NULL::VARCHAR AS case_uid, {day} AS on_date,
                    NULL::DOUBLE AS amount, {detail} AS detail
             FROM {frm} JOIN names n USING (source_id, party_id) JOIN sources s USING (source_id)
             WHERE {cond}
-        """)  # noqa: S608
+        """,  # noqa: S608
+                ("owner_name", names) if names else None,
+            )  # noqa: RUF100, S608
         ]
     if k == "assessment_ratio":
         gap = float(sel.params["min_gap_points"])
@@ -739,7 +749,8 @@ def _newest_first(r: Row) -> tuple[Any, ...]:
 
 
 PAGES = (12, 120)  # records read first, per row asked for; then all of them
-LITERALS = 5_000  # more keys than this: join a table of them, not a list in the SQL
+FEW = 1_000  # national records whose parties are looked up; more: one pass over the names
+LITERALS = 10_000  # more keys than this: join a table of them, not a list in the SQL
 # kind of Part.base: its key, the table naming its parties, and its records with their dates
 _BASE = {
     "instruments": ("instrument_uid", "instrument_parties",
@@ -785,7 +796,7 @@ def _with(tables: Iterable[str]) -> str:
 def _page(con: duckdb.DuckDBPyConnection, kind: str, uids: str) -> str:
     """A WITH clause that cuts the big tables to these instruments, cases or parcels (a SELECT
     of their ids) and everyone named on them, as _scope does for one party."""
-    key, parties, _day = _BASE[kind]
+    key, parties, _dated = _BASE[kind]
     if kind == "instruments":
         cuts = [_cut(con, t, key, uids) for t in ("instruments", "instrument_parcels", parties)]
         cuts.append(_cut(con, "instrument_refs", "to_uid", uids))
@@ -812,37 +823,43 @@ def _in_state(con: duckdb.DuckDBPyConnection, kind: str, ctx: Ctx) -> None:
                 SELECT parcel_uid FROM owners WHERE source_id IN {local}
                 AND parcel_uid IN (SELECT uid FROM _page_all))""")  # noqa: S608
         return
-    key, parties, _day = _BASE[kind]
+    key, parties, _dated = _BASE[kind]
     far = f"SELECT source_id, uid FROM _page_all WHERE source_id NOT IN {local}"  # noqa: S608
-    if ctx.state == "US" or not _temp(con, "_far", far):
+    st = _lit([str(ctx.state)])[1:-1]
+    if ctx.state == "US" or not (n := _temp(con, "_far", far)):
         return
-    nat = _lit(str(r[0]) for r in con.execute("SELECT DISTINCT source_id FROM _far").fetchall())
-    _temp(
-        con,
-        "_far_party",
-        f"""
-        SELECT source_id, {key} AS uid, party_id FROM {parties}
-        WHERE source_id IN {nat} AND {key} IN (SELECT uid FROM _far)""",  # noqa: S608
-    )
-    _temp(
-        con,
-        "_far_name",
-        f"""
-        SELECT source_id, party_id, address_id FROM names WHERE source_id IN {nat}
-        AND address_id IS NOT NULL AND party_id IN (SELECT party_id FROM _far_party)""",  # noqa: S608
-    )
-    _temp(
-        con,
-        "_far_here",
-        f"""
-        SELECT address_id FROM addresses WHERE state = {_lit([str(ctx.state)])[1:-1]}
-        AND address_id IN (SELECT address_id FROM _far_name)""",  # noqa: S608
-    )
+    if n <= FEW:  # look them up; else one pass finds everyone in the state, for every rule
+        _cut(con, parties, key, "SELECT uid FROM _far")
+        _cut(con, "names", "party_id", f"SELECT party_id FROM _page_{parties}")  # noqa: S608
+        _cut(con, "addresses", "address_id", "SELECT address_id FROM _page_names")
+        _temp(
+            con,
+            "_far_here",
+            f"""
+            SELECT p.source_id, p.{key} AS uid FROM _page_{parties} p
+            JOIN _page_names n USING (source_id, party_id)
+            JOIN _page_addresses a USING (address_id) WHERE a.state = {st}""",  # noqa: S608
+        )
+    else:
+        nat = {str(r[0]) for r in con.execute("SELECT DISTINCT source_id FROM _far").fetchall()}
+        if new := nat - ctx.placed:
+            if not ctx.placed:
+                _temp(con, "_here", "SELECT source_id, party_id FROM names WHERE false")
+            con.execute(f"""
+                INSERT INTO _here SELECT source_id, party_id FROM names
+                WHERE source_id IN {_lit(new)} AND address_id IN (
+                    SELECT address_id FROM addresses WHERE state = {st})""")  # noqa: S608
+            ctx.placed |= new
+        _temp(
+            con,
+            "_far_here",
+            f"""
+            SELECT source_id, {key} AS uid FROM {parties} WHERE source_id IN {_lit(nat)}
+            AND (source_id, party_id) IN (SELECT (source_id, party_id) FROM _here)""",  # noqa: S608
+        )
     con.execute(f"""
-        DELETE FROM _page_all WHERE source_id NOT IN {local} AND (source_id, uid) NOT IN (
-            SELECT (p.source_id, p.uid) FROM _far_party p
-            JOIN _far_name n USING (source_id, party_id)
-            WHERE n.address_id IN (SELECT address_id FROM _far_here))""")  # noqa: S608
+        DELETE FROM _page_all WHERE source_id NOT IN {local}
+        AND (source_id, uid) NOT IN (SELECT (source_id, uid) FROM _far_here)""")  # noqa: S608
 
 
 def _newest(con: duckdb.DuckDBPyConnection, part: Part, where: str, params: list[Any],
@@ -856,6 +873,14 @@ def _newest(con: duckdb.DuckDBPyConnection, part: Part, where: str, params: list
     if part.base is None:
         return _rows(con, part.sql, where, params, limit)
     kind, cond = part.base
+    if kind == "owner_name":  # the names that fit first, then only their parcels
+        only = " AND n.party_id IN (SELECT party_id FROM _named)" if named else ""
+        fits = f"SELECT source_id, party_id FROM names n WHERE {cond}{only}"  # noqa: S608
+        if not _temp(con, "_page_fits", fits):
+            return []
+        found = "SELECT party_id FROM _page_fits"
+        cuts = [_cut(con, "owners", "party_id", found), _cut(con, "names", "party_id", found)]
+        return _rows(con, part.sql, where, params, limit, _with(cuts))
     if kind in ("listed", "businesses"):
         return _listed(con, part, where, params, limit, named)
     key, parties, day = _BASE[kind]
@@ -871,33 +896,91 @@ def _newest(con: duckdb.DuckDBPyConnection, part: Part, where: str, params: list
         _in_state(con, kind, ctx)
     got = con.execute("SELECT uid, day FROM _page_all ORDER BY day DESC NULLS LAST "  # noqa: S608
                       f"LIMIT {limit * PAGES[-1] + 1}").fetchall()  # fmt: skip
-    if not got:
-        return []
+    at = ROW_COLS.index(key)
+    tied: tuple[Any] | None = None  # the day whose records' parties are in _page_who
     for n in (limit * page for page in PAGES):
         if len(got) <= n:
             break
         floor = got[n][1]
         uids = {str(u) for u, d in got[:n] if d is not None and (floor is None or d > floor)}
+        after: tuple[Any, ...] | None = ()  # the first party of that day left out
+        if len(uids) < n / 2:  # a list dated one day, or not at all: its first parties
+            if tied != (floor,):
+                _who(con, kind, f"day IS NOT DISTINCT FROM {_day(floor)}", ctx)
+                tied = (floor,)
+            who = con.execute("SELECT * FROM _page_who "  # noqa: S608
+                              f"ORDER BY source_id, party_id NULLS LAST, uid LIMIT {n + 1}").fetchall()  # fmt: skip  # noqa: E501
+            after = _place_of(who[n]) if len(who) > n else None
+            uids |= {str(u) for *w, u in who if after is None or _place_of((*w, u)) < after}
         some = f"SELECT unnest([{_lit(uids)[1:-1]}]::VARCHAR[])"
         rows = _rows(con, sql, where, params, limit, _page(con, kind, some))
-        last = rows[-1][_ON] if len(rows) == limit else None
-        if last is not None and (floor is None or last > floor):
+        if floor is None and after is None:
+            return rows  # that was all of them
+        if len(rows) < limit:
+            continue
+        day_ = rows[-1][_ON]
+        if day_ == floor:
+            if after is None or _place_of((*rows[-1][:2], rows[-1][at])) < after:
+                return rows
+        elif day_ is not None and (floor is None or day_ > floor):
             return rows
+    if not got:
+        return []
     return _rows(con, sql, where, params, limit, _page(con, kind, "SELECT uid FROM _page_all"))
 
 
 _ON = ROW_COLS.index("on_date")
 
 
+def _who(con: duckdb.DuckDBPyConnection, kind: str, on: str, ctx: Ctx) -> None:
+    """Put in _page_who every (source, party, record) of the records of one day in _page_all.
+    A record that names nobody has a row too, after its source's parties: so has one that names
+    only creditors or governments, which the rules leave out (_party_rows)."""
+    key, parties, _dated = _BASE[kind]
+    cut = _cut(con, parties, key, f"SELECT uid FROM _page_all WHERE {on}")  # noqa: S608
+    same = ""
+    if kind != "parcels":
+        same = " AND p.source_id = a.source_id"
+        con.execute(f"DELETE FROM _page_{cut} WHERE role IN {_lit(ctx.exclude_roles)}")  # noqa: S608
+        con.execute(f"""
+            DELETE FROM _page_{cut} WHERE (source_id, party_id) IN (
+                SELECT (source_id, party_id) FROM names WHERE name_flag = 'government'
+                AND source_id IN (SELECT DISTINCT source_id FROM _page_all WHERE {on}))""")  # noqa: S608
+    _temp(
+        con,
+        "_page_who",
+        f"""
+        SELECT coalesce(p.source_id, a.source_id) AS source_id, p.party_id, a.uid
+        FROM _page_all a LEFT JOIN _page_{cut} p ON p.{key} = a.uid{same} WHERE a.{on}""",  # noqa: S608
+    )  # noqa: RUF100, S608
+
+
+def _place_of(who: Sequence[Any]) -> tuple[Any, ...]:
+    """Where a source_id, party_id and record id stand in ORDER: no party comes last. (Of the
+    three kinds of id only the record's own kind differs between its rows.)"""
+    return (who[0], who[1] is None, who[1] or "", who[2])
+
+
+def _day(day: date | None) -> str:
+    return "NULL" if day is None else f"DATE '{day.isoformat()}'"
+
+
 def _listed(con: duckdb.DuckDBPyConnection, part: Part, where: str, params: list[Any],
             limit: int, named: bool) -> list[Row]:  # fmt: skip
     """The rows of the people a list names outside any document or case, or of a list's
     registered businesses: those first, then what the index holds on just them."""
+    from equity.search_index import unlinked_sources
+
     kind, own = part.base or ("", "")
     if kind == "businesses":
         some = con.execute(f"SELECT 1 FROM businesses WHERE source_id IN {own} LIMIT 1")  # noqa: S608
         return _rows(con, part.sql, where, params, limit) if some.fetchone() else []
     only = " AND n.party_id IN (SELECT party_id FROM _named)" if named else ""
+    if (unlinked := unlinked_sources(con)) is not None:
+        mine = con.execute(f"SELECT source_id FROM sources WHERE source_id IN {own}").fetchall()  # noqa: S608
+        if not (some_of := unlinked & {str(r[0]) for r in mine}):
+            return []
+        own = _lit(some_of)
     if not _temp(con, "_page_names", f"SELECT * FROM names n WHERE {_unlinked(own)}{only}"):  # noqa: S608
         return []
     who = "SELECT party_id FROM _page_names"

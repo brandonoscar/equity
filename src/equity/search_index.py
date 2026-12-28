@@ -1801,7 +1801,58 @@ def build_locators(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None) -
                     [table, col])  # fmt: skip
         con.execute("CHECKPOINT")
         log(f"located {table} by {col}")
+    _store_unlinked(con)
+    log("listed the sources that name someone outside their documents and cases")
     return len(LOCATED) + len(_LOCATE_SQL)
+
+
+UNLINKED = ("names", "unlinked")
+
+
+def _store_unlinked(con: duckdb.DuckDBPyConnection) -> None:
+    """at_names_unlinked: the sources with a name (governments aside) that is on none of their
+    documents and cases, so equity.opportunities does not read every name to find that out.
+    Compared a part at a time: all names at once do not fit the memory."""
+    con.execute("""
+        CREATE OR REPLACE TEMP TABLE _unlinked AS SELECT DISTINCT source_id FROM names
+        WHERE source_id NOT IN (SELECT source_id FROM instrument_parties
+                                UNION SELECT source_id FROM case_parties)""")
+    row = con.execute("SELECT count(*) FROM names").fetchone()
+    parts = 1 + (int(row[0]) if row else 0) // 30_000_000
+    for i in range(parts):
+        mine = f"hash(party_id) % {parts} = {i}"
+        con.execute(f"""
+            INSERT INTO _unlinked SELECT DISTINCT source_id FROM names n
+            WHERE {mine} AND name_flag IS DISTINCT FROM 'government'
+              AND source_id NOT IN (SELECT source_id FROM _unlinked)
+              AND NOT EXISTS (SELECT 1 FROM (SELECT source_id, party_id FROM instrument_parties
+                                             WHERE {mine}) d
+                              WHERE d.source_id = n.source_id AND d.party_id = n.party_id)
+              AND NOT EXISTS (SELECT 1 FROM (SELECT source_id, party_id FROM case_parties
+                                             WHERE {mine}) d
+                              WHERE d.source_id = n.source_id AND d.party_id = n.party_id)""")  # noqa: S608
+    con.execute("CREATE TABLE at_names_unlinked AS SELECT DISTINCT source_id FROM _unlinked")
+    con.execute(f"INSERT INTO locators SELECT ?, ?, count(*), {_PROBE} FROM names", [*UNLINKED])  # noqa: S608
+    con.execute("DROP TABLE _unlinked")
+    con.execute("CHECKPOINT")
+
+
+def _located(con: duckdb.DuckDBPyConnection, table: str, col: str) -> bool:
+    """Whether the index has this locator and it fits the table as it is."""
+    if "locators" not in _tables(con):
+        return False
+    fits = con.execute(f"""
+        SELECT probe = {_PROBE} AND rows = (SELECT count(*) FROM {table})
+        FROM locators WHERE tbl = ? AND col = ?""", [table, col]).fetchone()  # noqa: S608  # fmt: skip
+    return fits is not None and bool(fits[0])
+
+
+def unlinked_sources(con: duckdb.DuckDBPyConnection) -> set[str] | None:
+    """The sources that name someone outside their documents and cases (_store_unlinked), or
+    None when the index does not say."""
+    if not _located(con, *UNLINKED):
+        return None
+    return {str(r[0]) for r in con.execute("SELECT source_id FROM at_names_unlinked").fetchall()}
 
 
 def drop_locators(con: duckdb.DuckDBPyConnection) -> None:
@@ -1810,7 +1861,7 @@ def drop_locators(con: duckdb.DuckDBPyConnection) -> None:
         for table, col in con.execute("SELECT tbl, col FROM locators").fetchall():
             con.execute(f"DROP TABLE IF EXISTS at_{table}_{col}")
         con.execute("DROP TABLE locators")
-    for table, col in (*LOCATED, *_LOCATE_SQL):  # a build of them that was cut off
+    for table, col in (*LOCATED, *_LOCATE_SQL, UNLINKED):  # a build of them that was cut off
         con.execute(f"DROP TABLE IF EXISTS at_{table}_{col}")
 
 
@@ -1819,12 +1870,7 @@ def positions(con: duckdb.DuckDBPyConnection, table: str, col: str,
     """The rows of table whose col may be one of keys (a 32-bit hash finds them: check the
     value too), or None when the index has no locator that fits the table as it is, or it
     finds more than LOCATOR_MAX."""
-    if not keys or "locators" not in _tables(con):
-        return None
-    fits = con.execute(f"""
-        SELECT probe = {_PROBE} AND rows = (SELECT count(*) FROM {table})
-        FROM locators WHERE tbl = ? AND col = ?""", [table, col]).fetchone()  # noqa: S608  # fmt: skip
-    if fits is None or not fits[0]:
+    if not keys or not _located(con, table, col):
         return None
     hashes = con.execute("SELECT DISTINCT (hash(v) >> 32)::UINTEGER FROM unnest(?::VARCHAR[]) t(v)",
                          [keys]).fetchall()  # fmt: skip
