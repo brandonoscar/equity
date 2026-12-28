@@ -458,6 +458,12 @@ Config keys:
                       when}]: the tax-sale stages the list prints, as tax_sale_event rows on
                       the lien's parcels (equity.adapters.tax_sale_events)
   released_on         optional field: satisfaction date -> RELEASE + instrument_ref
+  closed_on           optional [{field, reason}]: other dates the source prints that close the
+                      lien, each with the reason it gives (a NYS tax warrant's vacate and
+                      expiration dates): one RELEASE instrument per reason with the earliest
+                      such date on or after filing and not after retrieval, its doc_type_raw
+                      '<doc_type_raw> <reason>' (the reason kept, not turned into 'satisfied'),
+                      its number '<uid>-<REASON>', and a releases instrument_ref
   lapse_date          optional field: the filing's lapse date as the filing office states it
                       (a UCC financing statement's), loaded as maturity_date; a year-9999 date
                       means none (ct.sots.liens). When a filing's rows print different dates
@@ -483,8 +489,11 @@ Config keys:
                       with a uid it holds is dropped (Norfolk's past sales files, less the
                       sales its current file, a source of its own, still lists)
   satisfied_flag      optional field: a value in satisfied_values (default true/1/yes/y) marks
-                      the lien satisfied when no satisfaction date is published
-  parties             list of {role, name: field|[fields] | const: text, split (optional
+                      the lien satisfied when no satisfaction date is published.
+                      satisfied_needs_no_balance: true marks it only when the amount (a
+                      balance due) is blank or 0: a status that can say "terms met" beside
+                      a balance still owed (NYC OATH: 257 of 1,618,364 rows)
+  parties           list of {role, name: field|[fields] | const: text, split (optional
                                separator, or a list of them: one field holding several names,
                                e.g. ' | '), strip (optional characters trimmed from each
                                name, e.g. '"' around '"DOE, JANE","ROE, JOHN"'), cut_at
@@ -846,6 +855,10 @@ def load_lien_config(path: Path) -> LienConfig:
     missing = [k for k in need if k not in data]
     if missing:
         raise LienConfigError(f"{path.name}: missing {missing}")
+    for spec in data.get("closed_on") or []:
+        if not (isinstance(spec, dict) and spec.get("field")
+                and re.fullmatch(r"[a-z_]+", str(spec.get("reason") or ""))):  # fmt: skip
+            raise LienConfigError(f"{path.name}: closed_on needs a field and a lower-case reason")
     if data.get("partition", "year") not in ("year", "month", "none", "oid"):
         raise LienConfigError(f"{path.name}: partition must be year, month, none or oid")
     if data.get("partition") == "oid" and (api != "arcgis" or "layer_url" not in data):
@@ -2651,6 +2664,8 @@ class LienAdapter(Adapter):
             if cfg.get("text_blocks"):
                 table = text_blocks(banner, cfg["text_blocks"])
         elif self.api == "pdf":
+            if b"%PDF" not in content[:1024]:  # a waiting or error page sent with status 200
+                raise LienConfigError(f"{self.source_id}: the download is not a PDF")
             span = (cfg.get("pdf_pages") or {}).get(name)
             pages = range(int(span[0]), int(span[1]) + 1) if span else None
             with pdf_engine(str(cfg.get("pdf_engine", "builtin")), pages):
@@ -3257,12 +3272,16 @@ class LienAdapter(Adapter):
                                 rows[0] if len(rows) == 1 else {"rows": rows})  # fmt: skip
             uid = stable_id(self.source_id, "lien", uid_raw)
             doc_raw = self._doc_type_raw(first)
-            flag = cfg.get("satisfied_flag")
-            done = tuple(v.lower() for v in cfg.get("satisfied_values") or SATISFIED)
-            if flag and any(str(r.get(flag)).strip().lower() in done for r in rows):
-                doc_raw += " (satisfied)"  # no satisfaction date is published: marked only
             amounts = [a for a in (self._row_amount(r) for r in rows) if a is not None]
             amount = amounts[0] if amounts else None
+            flag = cfg.get("satisfied_flag")
+            done = tuple(v.lower() for v in cfg.get("satisfied_values") or SATISFIED)
+            if (
+                flag
+                and any(str(r.get(flag)).strip().lower() in done for r in rows)
+                and not (cfg.get("satisfied_needs_no_balance") and amount)
+            ):
+                doc_raw += " (satisfied)"  # no satisfaction date is published: marked only
             if amount == 0 and cfg.get("zero_amount_is_blank"):
                 amount = None  # 0.00 printed for 'no judgment yet', not a judgment of $0
             lapse_field = cfg.get("lapse_date")
@@ -3353,8 +3372,33 @@ class LienAdapter(Adapter):
                 yield ctx.fact("instrument_ref", from_uid=rel_uid, to_uid=uid,
                                ref_type="releases", scope_parcel_uid=None,
                                method="index_xref")  # fmt: skip
+            yield from self._closings(ctx, uid, uid_raw, rows, recorded, doc_raw,
+                                      fetched.retrieved_at.date())  # fmt: skip
         for number in sorted(amended):
             yield from self._amendment(fetched, number, amended[number])
+
+    def _closings(self, ctx: RecordContext, uid: str, uid_raw: str,
+                  rows: list[Mapping[str, Any]], recorded: date, doc_raw: str,
+                  today: date) -> Iterator[NormalizedRow]:  # fmt: skip
+        """Config closed_on: each closing date the source prints, as a release that keeps its
+        reason (module docstring)."""
+        for spec in self.config.get("closed_on") or []:
+            reason = str(spec["reason"])
+            days = [d for d in (_date(r.get(spec["field"])) for r in rows)
+                    if d is not None and recorded <= d <= today]  # fmt: skip
+            if not days:
+                continue
+            rel_uid = stable_id(self.source_id, reason, uid_raw)
+            yield ctx.fact(
+                "instrument", instrument_uid=rel_uid,
+                instrument_number=f"{uid_raw}-{reason.upper()}", book_type=None, book=None,
+                page=None, doc_type_raw=f"{doc_raw} {reason}", doc_type="RELEASE",
+                recorded_on=min(days), recorded_seq=None, executed_on=None, consideration=None,
+                principal_amount=None, max_secured_amount=None, maturity_date=None,
+                amount_source=None, legal_desc_raw=None,
+            )  # fmt: skip
+            yield ctx.fact("instrument_ref", from_uid=rel_uid, to_uid=uid, ref_type="releases",
+                           scope_parcel_uid=None, method="index_xref")  # fmt: skip
 
     def _link_evidence(
         self, rows: list[Mapping[str, Any]], parcel_uid: str | None
