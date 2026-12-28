@@ -55,9 +55,6 @@ recorders:
   fl.duval.recorder_index:
     parcels: fl.statewide.parcels
     doc_types: [DEED]
-  fl.hernando.or:
-    parcels: fl.statewide.parcels
-    doc_types: [DEED]
   fl.santa_rosa.recorder_index:
     parcels: fl.statewide.parcels
     doc_types: [DEED]
@@ -66,6 +63,9 @@ recorders:
     doc_types: [DEED]
   ms.desoto.recorder_index:
     parcels: ms.statewide.parcels
+    doc_types: [DEED]
+  fl.hernando.or:
+    parcels: fl.statewide.parcels
     doc_types: [DEED]
   nc.avery.recorder_index:
     parcels: nc.statewide.parcels
