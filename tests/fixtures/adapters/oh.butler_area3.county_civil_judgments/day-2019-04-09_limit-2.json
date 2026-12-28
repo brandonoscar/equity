@@ -1,0 +1,131 @@
+{
+ "broken": [],
+ "cases": [
+  {
+   "amount": "$ 4,617.20",
+   "cause": "CONTRACT/NOTE",
+   "claimed": "$ 4,617.20",
+   "disposition": "J-DEFAULT",
+   "docket": [
+    {
+     "day": "09/08/2020",
+     "text": "TEST SATISFACTION; TEST TO TEST"
+    },
+    {
+     "day": "07/28/2020",
+     "text": "TEST ENTRY TEST RELEASE TEST TO TEST AND TEST."
+    },
+    {
+     "day": "06/13/2019",
+     "text": "DEFAULT JUDGMENT TEST"
+    },
+    {
+     "day": "06/13/2019",
+     "text": "JUDGMENT: TEST-FOR TEST TEST TEST, TEST IN THE AMOUNT OF $4617.20. INTEREST FROM 06/13/2019 AT THE RATE OF .000%"
+    },
+    {
+     "day": "06/13/2019",
+     "text": "JUDGMENT: TEST-DEFAULT TEST, TEST TEST IN THE AMOUNT OF $4617.20. INTEREST FROM 06/13/2019 AT THE RATE OF .000%"
+    },
+    {
+     "day": "06/13/2019",
+     "text": "TEST OF TEST OF TEST JUDGEMENT ENTRY FILED."
+    },
+    {
+     "day": "06/11/2019",
+     "text": "MOTION FOR DEFAULT JUDGEMENT AND TEST"
+    }
+   ],
+   "filed": "04/09/2019",
+   "judged": "06/13/2019",
+   "number": "CVF1900465",
+   "parties": [
+    {
+     "address": "7542 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER C12751 LLC",
+     "outcome": "J-FOR",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "3338 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 636EB7",
+     "outcome": "J-DEFAULT",
+     "side": "Defendant"
+    }
+   ],
+   "rate": ".000",
+   "satisfied": ""
+  },
+  {
+   "amount": "$ 4,936.70",
+   "cause": "CONTRACT/NOTE",
+   "claimed": "$ 4,936.70",
+   "disposition": "J-DEFAULT",
+   "docket": [
+    {
+     "day": "04/10/2026",
+     "text": "JUDGMENT TEST $ 2191.50"
+    },
+    {
+     "day": "09/11/2025",
+     "text": "TEST OF JUDGMENT MOTION $50.00"
+    },
+    {
+     "day": "09/11/2025",
+     "text": "TEST IN TEST TEST FOR MOTION TO TEST TEST JUDGMENT"
+    },
+    {
+     "day": "09/09/2019",
+     "text": "DEFAULT JUDGMENT TEST"
+    },
+    {
+     "day": "09/09/2019",
+     "text": "JUDGMENT: TEST-FOR TEST TEST TEST, TEST IN THE AMOUNT OF $4936.70. INTEREST FROM 09/09/2019 AT THE RATE OF .000%"
+    },
+    {
+     "day": "09/09/2019",
+     "text": "JUDGMENT: TEST-DEFAULT TEST, TEST TEST IN THE AMOUNT OF $4936.70. INTEREST FROM 09/09/2019 AT THE RATE OF .000%"
+    },
+    {
+     "day": "09/09/2019",
+     "text": "TEST OF TEST OF TEST JUDGEMENT ENTRY FILED."
+    },
+    {
+     "day": "08/29/2019",
+     "text": "MOTION FOR DEFAULT JUDGMENT FILED"
+    }
+   ],
+   "filed": "04/09/2019",
+   "judged": "09/09/2019",
+   "number": "CVF1900467",
+   "parties": [
+    {
+     "address": "7542 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER C12751 LLC",
+     "outcome": "J-FOR",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "6345 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 875409",
+     "outcome": "J-DEFAULT",
+     "side": "Defendant"
+    }
+   ],
+   "rate": ".000",
+   "satisfied": ""
+  }
+ ],
+ "cases_opened": 10,
+ "day": "2019-04-09",
+ "left_out": {
+  "creditor": 0,
+  "no_judgment": 1
+ },
+ "listed": 33,
+ "total": 33
+}

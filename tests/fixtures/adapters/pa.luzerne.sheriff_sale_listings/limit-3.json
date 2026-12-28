@@ -1,0 +1,71 @@
+{
+ "rows": [
+  {
+   "attorney": "TESTOWNER 3E525B LLC",
+   "case_note": "TESTOWNER 786C8F",
+   "city": "HAZLETON",
+   "defendant": "TESTOWNER 6A750B",
+   "docket": null,
+   "first_listed": "2027-02-05",
+   "judgment": "$79,377.72",
+   "listing_url": "https://sheriffsale.luzernecounty.org/Sheriff.Salelisting/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id=89&searchAllSales=false&searchText=",
+   "municipality": "HAZLETON CITY",
+   "parcels": "71-T8NE41-009-004-000",
+   "plaintiff": "TESTOWNER E142F3 NA",
+   "sale_date": "2027-04-02",
+   "sale_no": "3788/2025",
+   "sold_for": null,
+   "status": "Active (P)",
+   "status_date": null,
+   "street": "TESTOWNER 01D61B",
+   "upi": "71-T8NE41-009-004-000",
+   "zip": "18201"
+  },
+  {
+   "attorney": "TESTOWNER 6D07C6 LTD",
+   "case_note": "TESTOWNER CB7ADC",
+   "city": "FORTY FORT",
+   "defendant": "TESTOWNER 763F3D LLC",
+   "docket": null,
+   "first_listed": "2027-02-05",
+   "judgment": "$5,253.50",
+   "listing_url": "https://sheriffsale.luzernecounty.org/Sheriff.Salelisting/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id=80&searchAllSales=false&searchText=",
+   "municipality": "FORTY FORT BOROUGH",
+   "parcels": "21-G9NE3",
+   "plaintiff": "TESTOWNER AE07E7",
+   "sale_date": "2027-02-05",
+   "sale_no": "6590/2018",
+   "sold_for": null,
+   "status": "Cancelled",
+   "status_date": "2026-12-24",
+   "street": "TESTOWNER 67A9E5",
+   "upi": "21-G9NE3 -001-023-000",
+   "zip": "18704"
+  },
+  {
+   "attorney": "TESTOWNER 57B232 LLC",
+   "case_note": "TESTOWNER F60948",
+   "city": "DURYEA",
+   "defendant": "TESTOWNER 37CBFC",
+   "docket": null,
+   "first_listed": "2027-02-05",
+   "judgment": "$205,097.20",
+   "listing_url": "https://sheriffsale.luzernecounty.org/Sheriff.Salelisting/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id=80&searchAllSales=false&searchText=",
+   "municipality": "DURYEA BOROUGH",
+   "parcels": "14-D12SW2-007-007-000",
+   "plaintiff": "TESTOWNER 89ED27 LLC",
+   "sale_date": "2027-02-05",
+   "sale_no": "10170/2025",
+   "sold_for": null,
+   "status": "Cancelled",
+   "status_date": "2026-12-24",
+   "street": "TESTOWNER 81C4A4",
+   "upi": "14-D12SW2-007-007-000",
+   "zip": "18642"
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://sheriffsale.luzernecounty.org/Sheriff.Salelisting/"
+ ]
+}
