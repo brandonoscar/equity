@@ -12,7 +12,9 @@ page_size: 1000
 min_interval_s: 1.0
 county: {constant: "077"}
 fields:
-  parcel_id: PIN            # '549684782238', = CNTYPIN
+  # '02-549684782238-0000001' (district, PIN, parcel number): how pa.lehigh.tax_sale_results
+  # writes it. The 704 rows without a district are left out.
+  parcel_id: {padded: [DIST, PIN, PARNUM], widths: [2, 12, 7]}
   owner1: NAMOWN
   mail_line1: AD1OWN
   mail_city_state_zip: {join: [AD2OWN, ZIPOWN]}   # 'ALLENTOWN PA' + '18101-1234'

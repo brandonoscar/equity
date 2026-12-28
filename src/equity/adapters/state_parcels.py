@@ -18,6 +18,8 @@ Config keys (see config/states/README.md):
            or {undouble: field} (a street line printing its house number twice, read once);
            or {part_of: field, pattern: regex} (the pattern's one group, for a column that
            holds a whole address: 'URB X, 5 CALLE 2, PR, Puerto Rico, 00956'; no match, no value);
+           parcel_id may be {padded: [fields], widths: [2, 12, 7]}: the parts of the number,
+           each with leading zeros to its width, joined with '-'; all are needed;
            mail_full may be {lines: [fields]}: address lines in print order, the last filled one
            being 'CITY ST ZIP' whichever column it is in (Minnesota tax-roll exports);
            mail_form / situs_form: line_city_state_zip splits a one-string address without
@@ -451,6 +453,8 @@ class StateConfig:
                   for x in [*v["first_of"], *(v.get("beside") or [])]}  # fmt: skip
         names |= {str(x) for v in self.fields.values()
                   if isinstance(v, dict) and "lines" in v for x in v["lines"]}  # fmt: skip
+        names |= {str(x) for v in self.fields.values()
+                  if isinstance(v, dict) and "padded" in v for x in v["padded"]}  # fmt: skip
         names |= {str(v["nyc_bbl10"]) for v in self.fields.values()
                   if isinstance(v, dict) and "nyc_bbl10" in v}  # fmt: skip
         names |= {str(v["present"]) for v in self.fields.values()
@@ -1275,6 +1279,10 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             return " ".join(words) or None
         if isinstance(spec, dict) and "lines" in spec:
             return "\n".join(t for f in spec["lines"] if (t := _text(attrs.get(str(f))))) or None
+        if isinstance(spec, dict) and "padded" in spec:
+            parts = [_text(attrs.get(str(f))) for f in spec["padded"]]
+            sized = zip(parts, spec["widths"], strict=True)
+            return None if None in parts else "-".join(str(t).zfill(w) for t, w in sized)
         if isinstance(spec, str):
             return attrs.get(spec)
         if isinstance(spec, list):
