@@ -1350,6 +1350,7 @@ sources:
   ca.tuolumne.groveland_delinquent_charges: utility_lien
   oh.kent.delinquent_utility_charges: utility_lien
   ca.riverside.weed_abatement_charges: code_enforcement_charge
+  ca.riverside.weed_abatement_charges_2024: code_enforcement_charge
   ca.san_bernardino.west_valley_delinquent_water: utility_lien
   ca.riverside.delinquent_trash_charges: utility_lien
   mn.norman.delinquent_taxes: tax_delinquency

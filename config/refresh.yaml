@@ -515,6 +515,7 @@ rules:
             ky.leitchfield.city_delinquent_taxes, mn.sibley.delinquent_taxes, oh.wood.delinquent_water_sewer,
             ca.el_dorado.south_tahoe_delinquent_water_sewer,
             ca.riverside.delinquent_trash_charges, ca.riverside.weed_abatement_charges,
+            ca.riverside.weed_abatement_charges_2024,
             ca.san_bernardino.west_valley_delinquent_water, oh.kent.delinquent_utility_charges,
             ca.tuolumne.groveland_delinquent_charges,
             ar.cosl.excess_proceeds, ar.hot_springs.housing_liens, ca.santa_cruz.excess_proceeds,
