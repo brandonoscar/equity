@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (3665). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (3668). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -46,11 +46,11 @@ Cost model as the source rows state it: free (3665). Adapters never log in or pa
 | NJ | 21 | 21 | 72 | 10 | parcels (1), recorder (4), court (18), tax (49) | parcels (2), sales (1), tax (2), liens (2), other (3) |
 | NM | 33 | 18 | 27 | 1 | parcels (17), recorder (4), sales (3), tax (1), other (2) | tax (1) |
 | NV | 17 | 16 | 48 | 0 | parcels (13), recorder (5), sales (7), court (3), tax (7), other (13) | — |
-| NY | 62 | 20 | 57 | 51 | recorder (4), sales (3), court (4), tax (19), liens (5), other (22) | parcels (5), recorder (2), tax (1), business (1), other (42) |
+| NY | 62 | 21 | 58 | 51 | recorder (5), sales (3), court (4), tax (19), liens (5), other (22) | parcels (5), recorder (2), tax (1), business (1), other (42) |
 | OH | 88 | 80 | 285 | 3 | parcels (72), recorder (10), sales (55), court (45), tax (70), liens (3), other (30) | parcels (1), other (2) |
 | OK | 77 | 12 | 27 | 5 | parcels (10), recorder (3), sales (4), court (3), tax (2), other (5) | court (1), tax (1), other (3) |
 | OR | 36 | 28 | 45 | 13 | parcels (18), recorder (12), sales (11), court (2), tax (1), other (1) | court (1), tax (1), liens (2), business (1), other (8) |
-| PA | 67 | 57 | 200 | 6 | parcels (50), recorder (11), sales (37), court (47), tax (42), liens (1), other (12) | tax (1), liens (2), business (1), other (2) |
+| PA | 67 | 57 | 200 | 7 | parcels (50), recorder (11), sales (37), court (47), tax (42), liens (1), other (12) | parcels (1), tax (1), liens (2), business (1), other (2) |
 | PR | 78 | 1 | 1 | 2 | sales (1) | parcels (2) |
 | RI | 5 | 2 | 9 | 14 | parcels (1), recorder (1), sales (4), tax (2), other (1) | parcels (10), tax (2), business (1), other (1) |
 | SC | 46 | 39 | 88 | 0 | parcels (29), recorder (4), sales (21), court (4), tax (29), other (1) | — |
@@ -58,7 +58,7 @@ Cost model as the source rows state it: free (3665). Adapters never log in or pa
 | TN | 95 | 28 | 57 | 2 | parcels (9), recorder (1), sales (8), court (2), tax (30), other (7) | parcels (2) |
 | TX | 254 | 103 | 205 | 24 | parcels (74), recorder (39), sales (11), court (21), tax (30), other (30) | parcels (2), court (2), tax (2), liens (1), other (17) |
 | UT | 29 | 17 | 27 | 5 | parcels (5), recorder (9), tax (13) | parcels (2), court (1), tax (1), other (1) |
-| VA | 133 | 88 | 163 | 4 | parcels (66), sales (49), tax (37), other (11) | other (4) |
+| VA | 133 | 88 | 164 | 4 | parcels (67), sales (49), tax (37), other (11) | other (4) |
 | VT | 14 | 8 | 13 | 9 | tax (13) | parcels (1), sales (1), court (1), tax (2), other (4) |
 | WA | 39 | 33 | 90 | 12 | parcels (17), recorder (40), sales (16), court (2), tax (2), other (13) | parcels (1), court (1), tax (1), other (9) |
 | WI | 72 | 10 | 13 | 2 | sales (1), court (6), tax (4), other (2) | parcels (1), other (1) |
@@ -2256,6 +2256,7 @@ Cost model as the source rows state it: free (3665). Adapters never log in or pa
 | Tioga County | 36107 | Tax | `ny.tioga.unpaid_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Tompkins County | 36109 | Tax | `ny.tompkins.foreclosure_parcels` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Ulster County | 36111 | Tax | `ny.ulster.tax_foreclosure_petition` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Wayne County | 36117 | Recorder index | `ny.wayne.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Westchester County | 36119 | Recorder index | `ny.westchester.clerk_index` | html | free | by hand | not stated |  |  |  |  |
 | Westchester County | 36119 | Court cases | `ny.westchester.civil_judgments` | html | free | by hand |  |  |  |  |  |
 | Westchester County | 36119 | Court cases | `ny.westchester.notices_of_pendency` | html | free | by hand |  |  |  |  |  |
@@ -2657,6 +2658,7 @@ Cost model as the source rows state it: free (3665). Adapters never log in or pa
 
 | County | FIPS | Group | Source | Access | Cost | Refresh | Publisher | First record | Last record | Last fetch | Last refresh |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| (state) | 42 | Parcels / owners | `pa.allentown.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 42 | Tax | `pa.dli.uc_liens` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | (state) | 42 | Liens / other debts | `pa.dli.bllc_noncompliance` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | (state) | 42 | Liens / other debts | `pa.dli.bwc_noncompliance` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
@@ -3425,6 +3427,7 @@ Cost model as the source rows state it: free (3665). Adapters never log in or pa
 | Essex County | 51057 | Parcels / owners | `va.essex.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Fairfax County | 51059 | Other | `va.fairfax.building_records` | arcgis | free | by hand |  |  |  |  |  |
 | Fairfax County | 51059 | Other | `va.fairfax.real_estate_sales` | arcgis | free | by hand |  |  |  |  |  |
+| Fairfax city | 51600 | Parcels / owners | `va.fairfax_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Fairfax city | 51600 | Tax | `va.fairfax_city.delinquent_personal_property` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Fairfax city | 51600 | Tax | `va.fairfax_city.delinquent_real_estate` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Fauquier County | 51061 | Parcels / owners | `va.fauquier.parcels` | arcgis | free | by hand |  |  |  |  |  |
