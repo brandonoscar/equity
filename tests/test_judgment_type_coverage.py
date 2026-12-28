@@ -11,10 +11,10 @@ from quality.judgment_type_coverage import coverage
 
 def test_counts_match_the_configs() -> None:
     cov = coverage()
-    assert cov.total == 140
+    assert cov.total == 141
     # wv. (34) + fl.walton. + fl.gadsden. + or. (the Oregon clerk's-lien rule set, task 7).
     assert len(cov.typed) == 46
-    assert len(cov.untyped) == 94
+    assert len(cov.untyped) == 95
     assert cov.total == len(cov.typed) + len(cov.untyped)
 
 

@@ -8,12 +8,12 @@ entry prints; when it does not say, mark unclear, never guess.*
 
 ## The gap (from config — `quality/judgment_type_coverage.py`)
 
-- **140** judgment sources in `config/judgment_filings.yaml`.
+- **141** judgment sources in `config/judgment_filings.yaml`.
 - **46** have a rule set — `wv.` (34 WV counties), `fl.walton.`, `fl.gadsden.`, and now `or.`
   (the Oregon clerk's-lien rule added below).
-- **94** have none, so every one of their judgments is `unclear`.
+- **95** have none, so every one of their judgments is `unclear`.
 
-Untyped sources by state: tx 37 · ca 11 · fl 14 · co 8 · id 5 · nv 4 · ny 3 · ok 3 · wa 3 ·
+Untyped sources by state: tx 37 · ca 11 · fl 14 · co 8 · id 5 · nv 4 · ny 4 · ok 3 · wa 3 ·
 az 2 · ut 2 · nm 1 · tn 1. Run `uv run python quality/judgment_type_coverage.py` for the full
 list with each family's printed types, or `--json`. A rule set does not mean every entry is
 classified — most Oregon entries still resolve to `unclear` (see below).
@@ -60,7 +60,7 @@ as does every other Oregon judgment type. This is the only rule set the stored t
 adding; `tests/test_judgment_classes_families.py` pins it and proves it leaves `wv.`/`fl.walton.`/
 `fl.gadsden.` untouched.
 
-## Why the other 94 stay unclear (not a deferral — a finding)
+## Why the other 95 stay unclear (not a deferral — a finding)
 
 For the remaining families the stored text does not say what kind of judgment each entry is, so
 labelling them would be guessing — which the owner's rule forbids. A few printed types *look*
