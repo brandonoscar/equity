@@ -251,8 +251,17 @@ def inputs_from_lake(con: duckdb.DuckDBPyConnection, lake: str, sources: list[st
     """build_inputs from sources' lake tables (<lake>/<source_id>/<table>/*.parquet), current
     rows only; ids are prefixed with the source id."""
 
+    from pathlib import Path
+
     def t(table: str) -> str:
-        globs = ", ".join(f"'{lake}/{s}/{table}/*.parquet'" for s in sources)
+        have = [s for s in sources if any(Path(lake, s, table).glob("*.parquet"))]
+        if not have:  # a source that stores no citations at all (Duval, Santa Rosa, Brevard FL)
+            return (
+                "(SELECT NULL::VARCHAR AS source_id, NULL::VARCHAR AS from_uid, NULL::VARCHAR "
+                "AS to_uid, NULL::VARCHAR AS ref_type, NULL::TIMESTAMP AS superseded_at "
+                "WHERE false)"
+            )
+        globs = ", ".join(f"'{lake}/{s}/{table}/*.parquet'" for s in have)
         return f"read_parquet([{globs}], union_by_name = true)"
 
     con.execute(f"""
@@ -271,6 +280,45 @@ SELECT source_id || ':' || from_uid AS from_uid, source_id || ':' || to_uid AS t
 FROM {t("instrument_ref")} WHERE superseded_at IS NULL;
 """)  # noqa: S608 - the caller's paths
     build_inputs(con, "jr_v_inst", "jr_v_ip", "jr_v_party", "jr_v_ref")
+
+
+def for_records(
+    docs: list[tuple[str, str, Any, str | None]],
+    names: list[tuple[str, str, str]],
+    assignees: list[tuple[str, str]],
+    cited: list[tuple[str, str]],
+) -> dict[str, tuple[str, str | None, str, int, int]]:
+    """link() on one debtor's records, from printed names: docs as (uid, doc_type JUDGMENT,
+    RELEASE or MORTGAGE, recorded_on, raw wording); names as (uid, role debtor or creditor,
+    raw name); assignees as (judgment uid, raw name); cited as (from uid, to uid) citations
+    from satisfactions. Returns {judgment uid: (status, release_uid, basis, candidates,
+    releases)}."""
+    con = release_links.connect()
+    con.execute(
+        "CREATE TABLE jr_docs (instrument_uid VARCHAR, doc_type VARCHAR, recorded_on DATE, "
+        "raw VARCHAR)"
+    )
+    con.execute("CREATE TABLE raw_names (instrument_uid VARCHAR, role VARCHAR, n VARCHAR)")
+    con.execute("CREATE TABLE raw_assignee (judgment_uid VARCHAR, n VARCHAR)")
+    con.execute("CREATE TABLE jr_cited (from_uid VARCHAR, to_uid VARCHAR)")
+    rows = [d for d in docs if d[2] is not None]
+    for table, data, marks in (
+        ("jr_docs", rows, 4),
+        ("raw_names", names, 3),
+        ("raw_assignee", assignees, 2),
+        ("jr_cited", cited, 2),
+    ):
+        if data:
+            sql = f"INSERT INTO {table} VALUES ({', '.join('?' * marks)})"  # noqa: S608 - fixed names
+            con.executemany(sql, data)
+    con.execute("""
+        CREATE TABLE jr_names AS SELECT DISTINCT instrument_uid, role, name_key(n) AS k
+        FROM raw_names WHERE name_words(name_key(n)) >= 2;
+        CREATE TABLE jr_assignee AS SELECT DISTINCT judgment_uid, name_key(n) AS k
+        FROM raw_assignee WHERE name_words(name_key(n)) >= 2;""")
+    link(con)
+    return {str(r[0]): (str(r[1]), r[2], str(r[3]), int(r[4]), int(r[5]))
+            for r in con.execute("SELECT * FROM jr_link").fetchall()}  # fmt: skip
 
 
 # The hidden-citation test: satisfactions that cite exactly one judgment are the answer key.
