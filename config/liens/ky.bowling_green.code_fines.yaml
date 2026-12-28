@@ -13,6 +13,17 @@ county_fips: "21227"   # Warren County (City of Bowling Green)
 # Bowling Green; the address is the cited (situs) property, not a confirmed mailing address.
 # Status is kept as the raw doc type, so a Final Order (a lien) is distinguishable from a
 # Pending citation or one marked Paid/Fees Waived. Debt kind: code_enforcement_lien.
+#
+# PAUSED 2026-12-28 — bars reuse under the site's own terms. bgky.org/web/site-policies
+# (Copyright Statement): "The City of Bowling Green, KY retains the copyright for all web
+# site content ... you may not distribute, mirror, modify or re-use the text, graphics,
+# photos, or videos without the express written permission of the City of Bowling Green, KY.
+# You may print copies of the information for your own personal use." Storing and
+# redistributing this content in the shared index is exactly the distribution/reuse the
+# policy bars without written permission. robots.txt allows crawling, but the Terms of Use
+# govern reuse and they do not. The adapter and config are kept (code, not data) so the
+# source can be revived if the City grants written permission; until then it loads nothing.
+enabled: false
 api: bgky_fines
 url: https://bgky.org/code-enforcement-nuisance-board/final-orders
 single_partition: true
@@ -30,7 +41,7 @@ parties:
 extra_pii: [property_address]
 terms:
   url: https://bgky.org/code-enforcement-nuisance-board/final-orders
-  summary: "City of Bowling Green public web page listing code-enforcement final orders, free, no login, token, CAPTCHA or fee. bgky.org/robots.txt answers 200 with an empty Disallow (nothing disallowed), read 2026-12-28. The page is a server-rendered table; each citation's own page is a public detail page at a fixed path. No terms of use restrict reading or reuse."
+  summary: "PAUSED — barred by the site's Terms of Use. bgky.org/web/site-policies (Copyright Statement, read 2026-12-28) says the City retains copyright on all site content and 'you may not distribute, mirror, modify or re-use the text, graphics, photos, or videos without the express written permission of the City of Bowling Green, KY. You may print copies of the information for your own personal use.' robots.txt answers 200 with an empty Disallow (crawling allowed), but the Terms of Use govern reuse and bar storing/redistributing this content in the shared index without the City's written permission. No login, token, CAPTCHA or fee. enabled: false until the City grants permission."
   checked_on: 2026-12-28
   robots_checked_on: 2026-12-28
   cost_model: free

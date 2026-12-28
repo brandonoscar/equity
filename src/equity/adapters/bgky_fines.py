@@ -17,8 +17,12 @@ raw doc type so a not-yet-final citation is distinguishable from a recorded lien
 row carries the date, citation number, address and status; only the person's name and the
 amount need the citation's own page.
 
-No login, CAPTCHA, token or fee; bgky.org/robots.txt answers 200 with `Disallow:` (nothing
-disallowed), checked 2026-12-28. Used by equity.adapters.liens (`api: bgky_fines`).
+No login, CAPTCHA, token or fee, and bgky.org/robots.txt answers 200 with `Disallow:` (crawling
+allowed). But the source is PAUSED (`enabled: false` in config/liens/ky.bowling_green.code_fines
+.yaml): bgky.org/web/site-policies bars distributing or re-using site content without the City's
+written permission, which is what storing it in the shared index would do. The adapter is kept
+as code so the source can be revived if the City grants permission; until then it loads nothing.
+Used by equity.adapters.liens (`api: bgky_fines`).
 """
 
 from __future__ import annotations
