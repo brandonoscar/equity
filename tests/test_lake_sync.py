@@ -5,6 +5,8 @@ from __future__ import annotations
 import hashlib
 import http.client
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -492,3 +494,9 @@ def test_main_push_exits_3_and_says_how_to_catch_up(
     out = capsys.readouterr().out
     assert "not pushed: storage holds 2 finished parts of cc.recorder" in out
     assert "pull-state --only cc.recorder" in out
+
+
+def test_the_matcher_loads_where_there_is_no_fcntl() -> None:
+    """Windows has no fcntl, and the matcher imports lake_sync."""
+    code = "import sys; sys.modules['fcntl'] = None; import equity.matching.decisions"
+    subprocess.run([sys.executable, "-c", code], check=True)  # noqa: S603 - our own code
