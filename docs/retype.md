@@ -51,6 +51,7 @@ When `lake.py` writes a part, stamp it with the rule-config version:
 
 ```python
 from equity.retype import config_version
+
 # in the part's manifest / metadata, alongside the adapter_version already recorded:
 manifest["rule_config_version"] = config_version()
 ```
