@@ -80,13 +80,28 @@ def _view(con: duckdb.DuckDBPyConnection, name: str, lake: Path, sources: Iterab
     files = _files(lake, sources, table)
     if files is None:
         return False
+    # Same name, same data: a few names (m_party) are requested from more than one part. Since
+    # these are now tables, and a view already built on one would block replacing it, reuse the
+    # table already materialised in this connection. stage_source uses a fresh connection per
+    # source, so a name never carries another source's rows.
+    if con.execute(
+        "SELECT 1 FROM (SELECT table_name AS nm FROM duckdb_tables() "
+        "UNION ALL SELECT view_name FROM duckdb_views()) WHERE nm = ?",
+        [name],
+    ).fetchone():
+        return True
     rel = f"read_parquet({files}, union_by_name=true)"
     have = {r[0] for r in con.execute(f"DESCRIBE SELECT * FROM {rel}").fetchall()}  # noqa: S608
     cols = ", ".join(
         f"TRY_CAST({c} AS {t}) AS {c}" if c in have else f"NULL::{t} AS {c}"
         for c, t in WANT[table].items()
     )
-    con.execute(f"CREATE OR REPLACE TEMP VIEW {name} AS SELECT {cols} FROM {rel}")  # noqa: S608
+    # A TABLE, not a VIEW: a lake table is split into ~1,800 small Parquet files, and the parts
+    # reference the same table several times (party three ways, court_case and case_party twice).
+    # A view re-scans every file on each reference and holds a read buffer per file open at once,
+    # which on a county's judgment tables ran the temp space to tens of GB. Reading each table
+    # once into a small temp table makes every later reference free.
+    con.execute(f"CREATE OR REPLACE TEMP TABLE {name} AS SELECT {cols} FROM {rel}")  # noqa: S608
     return True
 
 
@@ -181,8 +196,18 @@ def _name_parts(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]) 
 
 
 def _addr_parts(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]) -> list[str]:
-    if not _view(con, "m_addr", lake, sources, "address"):
+    if not _view(con, "m_addr_raw", lake, sources, "address"):
         return []
+    # An address_id is a content hash, but a source's address table can repeat it many times
+    # (one source had 17k rows for 8k ids, one id on 268 rows). Every copy carries the same
+    # line/zip, so a join on address_id would fan a party's one mailing address into hundreds of
+    # identical rows that the final DISTINCT then collapses anyway. Keep one row per id so the
+    # intermediate never explodes; the output is unchanged.
+    con.execute(
+        "CREATE OR REPLACE TEMP VIEW m_addr AS SELECT address_id, line1, line2, city, state, "
+        "zip5 FROM m_addr_raw QUALIFY row_number() OVER (PARTITION BY address_id "
+        "ORDER BY line1, line2, city, state, zip5) = 1"
+    )
     out: list[str] = []
     val = "addr_value(a.line1, a.line2, a.city, a.state, a.zip5)"
     key = "addr_key(a.line1, a.zip5)"
@@ -420,8 +445,12 @@ def coverage(con: duckdb.DuckDBPyConnection) -> dict[str, object]:
     of dates the mentions carry (how old the data is), and which kinds it holds; plus the set of
     state prefixes present."""
     per_source: dict[str, dict[str, object]] = {}
+    # Date span is "how old the data is", so compute it only over plausible dates: county feeds
+    # carry stray values like year 0205 or 9926 that would otherwise make the span meaningless.
     for s, n, dmin, dmax in con.execute(
-        "SELECT source, count(*), CAST(min(date) AS VARCHAR), CAST(max(date) AS VARCHAR) "
+        "SELECT source, count(*), "
+        "CAST(min(date) FILTER (date BETWEEN DATE '1900-01-01' AND DATE '2100-01-01') AS VARCHAR), "
+        "CAST(max(date) FILTER (date BETWEEN DATE '1900-01-01' AND DATE '2100-01-01') AS VARCHAR) "
         "FROM mentions GROUP BY source ORDER BY source"
     ).fetchall():
         per_source[s] = {"rows": int(n), "date_min": dmin, "date_max": dmax, "kinds": []}
