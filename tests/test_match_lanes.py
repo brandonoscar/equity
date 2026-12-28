@@ -53,6 +53,9 @@ class Machine:
         elif "equity.matching.decisions" in cmd:
             self.steps.append(" ".join(cmd[cmd.index("join") :]))
             return 1 if self.fail == "join" else 0
+        elif "equity.matching.run_gate" in cmd:
+            self.steps.append("accept" if "--accept" in cmd else "check")
+            return match_lanes.HELD if self.fail == "gate" and "--accept" not in cmd else 0
         else:
             state = cmd[cmd.index("--state") + 1]
             if state == self.fail:
@@ -87,7 +90,15 @@ def test_decisions_are_joined_before_the_match_and_before_the_upload(tmp_path: P
     m = Machine(tmp_path / "lake", tmp_path / "derived")
     assert match_lanes.run(["AK"], m.lake, m.derived, m) == {}
     join = f"join --run ak --derived {m.derived}"
-    assert m.steps == [join, "match", join, "upload"]
+    assert m.steps == [join, "match", join, "check", "upload"]
+
+
+def test_a_held_run_is_not_uploaded_unless_a_person_accepts_it(tmp_path: Path) -> None:
+    m = Machine(tmp_path / "lake", tmp_path / "derived", fail="gate")
+    failed = match_lanes.run(["AK", "UT"], m.lake, m.derived, m, accept=["UT"])
+    assert list(failed) == ["AK"]
+    assert "held, not uploaded" in failed["AK"]
+    assert m.pushed == ["derived/ut"]
 
 
 def test_a_log_that_cannot_be_read_stops_the_upload(tmp_path: Path) -> None:

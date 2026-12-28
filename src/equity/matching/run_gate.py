@@ -1,0 +1,187 @@
+"""Hold a match run's upload when its data is incomplete or its matches collapsed.
+
+A run reads a source that is not in the lake as empty, so its matches vanish without an error, and
+the upload then replaces last week's good result. After the match and before the upload:
+
+    uv run python -m equity.matching.run_gate --run NH [--lake ...] [--derived ...]
+
+compares the run with the one in storage (equity.matching.explain_changes) and exits 3 (held)
+when any of these is true:
+
+  - a source the run needs is not in the lake, its build never finished, or a table its build
+    counted rows in has no file. A source that finished with no rows is not missing. A source its
+    owner has paused (config: enabled: false) and that was never stored is not needed, and one
+    listed in config/match_gate.yaml is a gap the owner has accepted.
+  - a stored match was lost because its source is missing or now empty
+  - the open matches, the confirmed ones, or those of one source or one rule fell by more than half
+    (from MIN_MATCHES or more)
+
+Everything else is reported and passes, including a run with nothing stored to compare. A person
+who has read why can publish a held run with --accept (match_lanes run --accept STATE); the reasons
+stay in the report. Results: run_gate.json (counts only) and match_changes.parquet, one row per
+match gained or lost with its cause, both in the run's folder.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import tempfile
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+from equity.config import CONFIG_DIR
+from equity.lake_sync import DEFAULT_URL, Store
+from equity.matching import explain_changes
+from equity.matching.resolve import (
+    DERIVED,
+    FEDERAL_DEBTS,
+    LAKE,
+    STATES,
+    TABLES_READ,
+    state_sources,
+)
+
+HELD = 3  # exit status
+MIN_MATCHES = 10  # a drop from fewer is listed, not held
+KEPT_SHARE = 0.5
+REPORT = "run_gate.json"
+
+
+def absent(lake: Path, sources: list[str]) -> dict[str, str]:
+    """{source: why} for the sources the lake does not hold whole."""
+    found: dict[str, str] = {}
+    for s in sources:
+        marker = lake / s / "_counts.json"
+        if not (lake / s).is_dir():
+            found[s] = "not in the lake"
+        elif not marker.exists():
+            found[s] = "its build did not finish"
+        else:
+            counts = json.loads(marker.read_text())
+            gone = [t for t in TABLES_READ
+                    if counts.get(t) and not any((lake / s / t).glob("*.parquet"))]  # fmt: skip
+            if gone:
+                found[s] = f"no file for {', '.join(gone)}"
+    return found
+
+
+def paused(source: str) -> bool:
+    """The owner has paused this source's adapter (enabled: false in its config)."""
+    from equity.adapters.registry import REGISTRY
+
+    return any(not getattr(getattr(c(), "config", None), "enabled", True)
+               for c in REGISTRY if c.source_id == source)  # fmt: skip
+
+
+def known_gaps() -> set[str]:
+    """Sources the owner lets a run be published without (config/match_gate.yaml)."""
+    data = yaml.safe_load((CONFIG_DIR / "match_gate.yaml").read_text()) or {}
+    return set(data.get("known_gaps") or [])
+
+
+def fetch_stored(store: Store, run: str, to: Path) -> bool:
+    """Copy what the comparison reads of the stored run to `to`. False when nothing is stored.
+    claims.parquet (70 MB) only for a run stored before run_debts.parquet existed."""
+    files, _ = store.list_dir(f"derived/{run}/")
+    if not {"summary.json", "matches.parquet"} <= set(files):
+        return False
+    debts = explain_changes.RUN_DEBTS
+    for name in ("summary.json", "matches.parquet", debts if debts in files else "claims.parquet"):
+        if name in files:
+            (to / name).write_bytes(store.download(f"derived/{run}/{name}"))
+    return True
+
+
+def _collapsed(what: str, counts: list[int]) -> list[str]:
+    was, now = counts
+    if was >= MIN_MATCHES and now < was * KEPT_SHARE:
+        return [f"{what} fell from {was:,} to {now:,}"]
+    return []
+
+
+def check(
+    state: str, lake: Path, derived: Path, stored: Path | None, accept: bool = False
+) -> dict[str, Any]:
+    """The gate's report on the run in derived/<state>, `held` true when it must not be uploaded.
+    `stored` is a folder with the last run, None when there is none."""
+    out = derived / state.lower()
+    needed = state_sources(state)
+    gone = absent(lake, needed)
+    skipped = sorted(s for s in gone if gone[s] == "not in the lake" and paused(s))
+    missing = {s: why for s, why in gone.items() if s not in skipped}
+    known = known_gaps() & set(missing)
+    reasons = [f"needed source {s}: {why}" for s, why in missing.items() if s not in known]
+    report: dict[str, Any] = {"run": state, "missing": missing, "paused": skipped,
+                              "known_gaps": sorted(known)}  # fmt: skip
+    if stored is None:
+        report["compared_with"] = None
+    else:
+        spec = STATES[state]
+        debts = {*spec["debtors"], *FEDERAL_DEBTS, *(spec.get("courts") or []),
+                 *(spec.get("writs") or [])}  # fmt: skip
+        found = explain_changes.compare(
+            stored, out, sources=needed, missing=sorted(missing),
+            owners_missing=any(s not in debts or s in spec["owners"] for s in missing),
+        )  # fmt: skip
+        report["compared_with"] = "the stored run"
+        report |= found
+        for source, n in found["lost_with_source"].items():
+            if source not in missing or source in known:
+                reasons.append(f"{n:,} matches lost with their source: {source}")
+        reasons += _collapsed("matches", found["matches"])
+        reasons += _collapsed("confirmed matches", found["confirmed"])
+        for kind in ("source", "rule"):
+            for name, counts in found[f"by_{kind}"].items():
+                reasons += _collapsed(f"matches of {kind} {name}", counts)
+    report["reasons"] = reasons
+    report["accepted"] = bool(reasons) and accept
+    report["held"] = bool(reasons) and not accept
+    (out / REPORT).write_text(json.dumps(report, indent=2))
+    return report
+
+
+def text(report: dict[str, Any]) -> str:
+    """The report in a few lines, counts only."""
+    verdict = "HELD" if report["held"] else "ACCEPTED" if report["accepted"] else "passed"
+    lines = [f"{report['run']}: {verdict}", *(f"  - {r}" for r in report["reasons"])]
+    if report["compared_with"] is None:
+        return "\n".join([*lines, "  no stored run to compare with"])
+    was, now = report["matches"]
+    lines.append(f"  open matches {was:,} -> {now:,}")
+    for change in ("lost", "gained"):
+        causes = ", ".join(f"{c} {n:,}" for c, n in report[change].items() if n)
+        lines.append(f"  {change}: {causes or 'none'}")
+    return "\n".join(lines)
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="equity.matching.run_gate")
+    ap.add_argument("--run", required=True, choices=sorted(STATES))
+    ap.add_argument("--lake", type=Path, default=LAKE)
+    ap.add_argument("--derived", type=Path, default=DERIVED)
+    ap.add_argument("--stored", type=Path, help="a folder with the last run, not storage's")
+    ap.add_argument("--accept", action="store_true",
+                    help="a person has read the reasons: publish anyway")  # fmt: skip
+    args = ap.parse_args(argv)
+    with tempfile.TemporaryDirectory() as d:
+        stored: Path | None = args.stored
+        if stored is None:
+            store = Store(base_url=os.environ.get("SUPABASE_STORAGE_URL", DEFAULT_URL),
+                          key=os.environ.get("SUPABASE_SECRET_KEY") or None)  # fmt: skip
+            stored = Path(d) if fetch_stored(store, args.run.lower(), Path(d)) else None
+        report = check(args.run, args.lake, args.derived, stored, args.accept)
+    print(text(report))
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with Path(summary).open("a") as fh:
+            fh.write(f"```\n{text(report)}\n```\n")
+    return HELD if report["held"] else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

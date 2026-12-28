@@ -10,6 +10,10 @@ charges for every download.
 Before each run, the sources it does not read are deleted, so the disk never holds more than one
 run needs. A run that fails or takes too long does not stop the ones after it; the exit status is
 1 when any failed or was not started.
+
+A run whose data is incomplete or whose matches collapsed is held: the last good result stays in
+storage (equity.matching.run_gate says why). Once a person has read the reasons,
+`run STATE --accept STATE` publishes it.
 """
 
 from __future__ import annotations
@@ -27,6 +31,7 @@ from pathlib import Path
 LANES = 8
 RUN_MINUTES = 150  # New York, the longest, takes 47 minutes plus its download
 LANE_MINUTES = 330  # GitHub ends a job at 360
+HELD = 3  # equity.matching.run_gate's exit status for a run that must not be uploaded
 
 Step = Callable[[list[str], float], int]
 
@@ -73,6 +78,7 @@ def run(
     derived: Path = Path("data/derived"),
     step: Step = _step,
     clock: Callable[[], float] = time.monotonic,
+    accept: Sequence[str] = (),
 ) -> dict[str, str]:
     """Match each run in turn. Returns {run: why} for those that did not finish."""
     from equity.matching.resolve import TABLES_READ, state_sources
@@ -98,11 +104,18 @@ def run(
             ("match", [*py, "equity.matching.resolve", "--state", state, "--lake", str(lake),
                        "--out", str(derived)]),
             ("keeping the stored decisions", join),
+            ("the check against the stored run",
+             [*py, "equity.matching.run_gate", "--run", state, "--lake", str(lake),
+              "--derived", str(derived), *(["--accept"] if state in accept else [])]),
             ("upload", [*py, "equity.lake_sync", "push-dir", str(out), f"derived/{name}"]),
         ):  # fmt: skip
             code = step(cmd, max(end - clock(), 1))
             if code:
-                failed[state] = f"{what} failed (exit {code})"
+                failed[state] = (
+                    "held, not uploaded: its data is incomplete or its matches collapsed"
+                    if code == HELD and "equity.matching.run_gate" in cmd
+                    else f"{what} failed (exit {code})"
+                )
                 break
         else:
             _summary(state, out / "summary.json")
@@ -117,14 +130,16 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="equity.match_lanes")
     ap.add_argument("cmd", choices=("plan", "run"))
     ap.add_argument("states", nargs="*", metavar="STATE")
+    ap.add_argument("--accept", nargs="*", default=[], metavar="STATE",
+                    help="publish these even if held: a person has read the reasons")  # fmt: skip
     args = ap.parse_args(argv)
-    unknown = sorted(set(args.states) - set(STATES))
+    unknown = sorted({*args.states, *args.accept} - set(STATES))
     if unknown:
         ap.error(f"not STATES keys: {', '.join(unknown)}")
     if args.cmd == "plan":
         print(json.dumps(plan(args.states or sorted(STATES))))
         return 0
-    failed = run(args.states)
+    failed = run(args.states, accept=args.accept)
     for state, why in failed.items():
         print(f"::error::{state}: {why}")
     return 1 if failed else 0
