@@ -31,6 +31,7 @@ from collections import Counter
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 import yaml
 
@@ -264,6 +265,69 @@ def clear_misses(entries: Iterable[CodeEntry]) -> list[CodeEntry]:
     return [e for e in audit_code_tables(entries) if e.says in ("lien", "release")]
 
 
+# A canonical doc_type to propose for each verdict. "lien" stays deliberately open: the subtype
+# (JUDGMENT_LIEN, TAX_LIEN_FEDERAL, MECHANICS_LIEN, ...) is read from the name by a human, never
+# guessed here. None means "leave in OTHER / needs a human".
+PROPOSED_TYPE: dict[str, str | None] = {
+    "lien": "a lien type (subtype from the name)",
+    "release": "RELEASE",
+    "deed": "DEED or MORTGAGE (from the name)",
+    "unclear": None,
+}
+
+
+@dataclass(frozen=True)
+class UnreadName:
+    """A document name that no config reads as a type (it sits in OTHER), with how widespread it
+    is and the type its words suggest. ``counties`` is cross-county prevalence, countable from
+    config with no download; document-level counts need a lake sample and are not included."""
+
+    name: str
+    counties: int
+    codes: int
+    says: str
+    proposed: str | None
+    examples: tuple[str, ...]
+
+    def as_row(self) -> dict[str, object]:
+        return {
+            "name": self.name,
+            "counties": self.counties,
+            "codes": self.codes,
+            "says": self.says,
+            "proposed": self.proposed,
+            "examples": list(self.examples),
+        }
+
+
+def common_unread_names(entries: Iterable[CodeEntry], top: int = 200) -> list[UnreadName]:
+    """The most common document names filed under OTHER, by how many counties use each (then by
+    how many code rows), largest first. Each carries the type its words suggest, for review."""
+    agg: dict[str, dict[str, Any]] = {}
+    for e in entries:
+        if e.doc_type != OTHER:
+            continue
+        key = " ".join(e.name.upper().split())
+        if not key:
+            continue
+        a = agg.setdefault(key, {"counties": set(), "codes": 0})
+        a["counties"].add(e.source_id)
+        a["codes"] += 1
+    rows = [
+        UnreadName(
+            name=key,
+            counties=len(a["counties"]),
+            codes=int(a["codes"]),
+            says=verdict(key),
+            proposed=PROPOSED_TYPE[verdict(key)],
+            examples=tuple(sorted(a["counties"])[:3]),
+        )
+        for key, a in agg.items()
+    ]
+    rows.sort(key=lambda r: (-r.counties, -r.codes, r.name))
+    return rows[:top]
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="List recorded-document labels hidden in OTHER.")
     ap.add_argument(
@@ -273,7 +337,28 @@ def main(argv: list[str] | None = None) -> int:
     )
     ap.add_argument("--limit", type=int, default=50, help="how many rows to print")
     ap.add_argument("--json", action="store_true", help="print rows as JSON")
+    ap.add_argument(
+        "--names",
+        type=int,
+        metavar="N",
+        help="instead, list the N most common document names filed under OTHER, by county, "
+        "each with the type its words suggest (for review)",
+    )
     args = ap.parse_args(argv)
+
+    if args.names is not None:
+        names = common_unread_names(load_code_tables(), args.names)
+        if args.json:
+            print(json.dumps([n.as_row() for n in names], indent=2))
+        else:
+            print(f"{len(names)} most common document names filed under OTHER (by county):")
+            print(f"{'counties':>8}  {'codes':>6}  {'says':<8}  name  ->  proposed")
+            for n in names:
+                print(
+                    f"{n.counties:>8}  {n.codes:>6}  {n.says:<8}  "
+                    f"{n.name}  ->  {n.proposed or 'review / leave OTHER'}"
+                )
+        return 0
 
     # Primary source: the code tables each config declares (covers every such county, no
     # download). Secondary: the field/map/default family recounted over stored samples.

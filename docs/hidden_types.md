@@ -88,12 +88,22 @@ counts** (how many records each change moves) still need a bounded lake sample (
 not in this pass. `config/doc_types.yaml` and every adapter config stay unchanged until Brandon
 says yes.
 
-## Still to do (in this PR)
+## The 200 most common unread names
 
-- **`tests/formats/`** — hand-written tests for the ten most-used reader kinds: for one saved
-  sample each, assert the fields, who owes, who is owed, the dates, amounts and parcel.
-  Swapping the two sides must fail the test.
-- A bounded lake sample for the per-code document counts.
+Beyond the clear lien/release misses, `docs/unread_names.md` lists the 200 document names most
+widely filed under OTHER (by county), each with the type its words suggest, for review. Most are
+genuinely `unclear` (PLAT, AGREEMENT, NOTICE, ORDINANCE) and rightly stay OTHER; a handful read
+as deed, lien or release. Regenerate with `uv run python -m quality.hidden_types --names 200`.
+
+## Done elsewhere in this PR
+
+- **`tests/formats/`** (+ `docs/formats.md`) — the real readers driven over hand-built samples:
+  who owes, who is owed, date, amount, parcel, with swap-the-sides and role_by_type checks.
+
+## Still to do
+
+- A bounded lake sample for the per-code document counts (turns county prevalence into "how many
+  documents each change would move").
 
 ## Running it
 

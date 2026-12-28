@@ -11,6 +11,7 @@ from quality.hidden_types import (
     audit_code_tables,
     classify,
     clear_misses,
+    common_unread_names,
     load_code_tables,
     load_specs,
     misfiled,
@@ -182,3 +183,31 @@ def test_real_code_tables_cover_100_plus_counties() -> None:
     for e in clear[:300]:
         assert e.doc_type == OTHER
         assert e.says in ("lien", "release")
+
+
+# --- the 200-most-common unread names list ---------------------------------------------------
+
+
+def test_common_unread_names_ranks_by_county_and_keeps_the_verdict() -> None:
+    entries = [
+        CodeEntry("a.x.recorder_index", "PL", "PLAT", OTHER),
+        CodeEntry("b.y.recorder_index", "PL", "Plat", OTHER),  # same name, second county
+        CodeEntry("c.z.recorder_index", "L", "LIEN", OTHER),
+        CodeEntry("a.x.recorder_index", "WD", "WARRANTY DEED", "DEED"),  # mapped, not unread
+    ]
+    rows = common_unread_names(entries, top=10)
+    names = [r.name for r in rows]
+    assert names[0] == "PLAT"  # two counties -> ranks first
+    assert "WARRANTY DEED" not in names  # it is read as DEED, not OTHER
+    plat = next(r for r in rows if r.name == "PLAT")
+    assert plat.counties == 2
+    assert plat.says == "unclear" and plat.proposed is None
+    lien = next(r for r in rows if r.name == "LIEN")
+    assert lien.says == "lien" and lien.proposed is not None
+
+
+def test_common_unread_names_is_bounded_and_covers_real_configs() -> None:
+    rows = common_unread_names(load_code_tables(), top=200)
+    assert 0 < len(rows) <= 200
+    assert rows == sorted(rows, key=lambda r: (-r.counties, -r.codes, r.name))
+    assert all(r.counties >= 1 for r in rows)
