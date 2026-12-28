@@ -1,0 +1,231 @@
+{
+ "attributes": [
+  {
+   "APN": "005050001000",
+   "Assessee": "TESTOWNER 58D312 CORP",
+   "Assessee_Address": "8510 TEST ST",
+   "Current_Doc_Date": 1585526400000,
+   "Current_Doc_Num": "2020R0010052",
+   "OBJECTID": 1,
+   "Situs_Address": "7859 TEST ST"
+  },
+  {
+   "APN": "005050002000",
+   "Assessee": "TESTOWNER 28F83B LLC",
+   "Assessee_Address": "4478 TEST ST",
+   "Current_Doc_Date": 1786924800000,
+   "Current_Doc_Num": "2026R0018690",
+   "OBJECTID": 2,
+   "Situs_Address": "4677 TEST ST"
+  },
+  {
+   "APN": "005050003000",
+   "Assessee": "TESTOWNER 53D718 INC",
+   "Assessee_Address": "8897 TEST ST",
+   "Current_Doc_Date": 757209600000,
+   "Current_Doc_Num": "1993R0058330",
+   "OBJECTID": 3,
+   "Situs_Address": "380 TEST ST"
+  },
+  {
+   "APN": "005050004000",
+   "Assessee": "TESTOWNER E4EABB",
+   "Assessee_Address": "6286 TEST ST",
+   "Current_Doc_Date": 1361923200000,
+   "Current_Doc_Num": "2013R0007438",
+   "OBJECTID": 4,
+   "Situs_Address": "243 TEST ST"
+  },
+  {
+   "APN": "005050005000",
+   "Assessee": "TESTOWNER 7FBEEA",
+   "Assessee_Address": "3731 TEST ST",
+   "Current_Doc_Date": 1447977600000,
+   "Current_Doc_Num": "2015R0034445",
+   "OBJECTID": 5,
+   "Situs_Address": "8196 TEST ST"
+  },
+  {
+   "APN": "005050006000",
+   "Assessee": "TESTOWNER ABA195",
+   "Assessee_Address": "6712 TEST ST",
+   "Current_Doc_Date": 1693526400000,
+   "Current_Doc_Num": "2023R0019054",
+   "OBJECTID": 6,
+   "Situs_Address": "8934 TEST ST"
+  },
+  {
+   "APN": "005050007000",
+   "Assessee": "TESTOWNER A1A50A",
+   "Assessee_Address": "1017 TEST ST",
+   "Current_Doc_Date": 1625616000000,
+   "Current_Doc_Num": "2021R0028088",
+   "OBJECTID": 7,
+   "Situs_Address": "5844 TEST ST"
+  },
+  {
+   "APN": "005050009000",
+   "Assessee": "TESTOWNER D8053D",
+   "Assessee_Address": "7170 TEST ST",
+   "Current_Doc_Date": 1284595200000,
+   "Current_Doc_Num": "2010R0028313",
+   "OBJECTID": 8,
+   "Situs_Address": "7088 TEST ST"
+  },
+  {
+   "APN": "005050012000",
+   "Assessee": "TESTOWNER B009B7",
+   "Assessee_Address": "2135 TEST ST",
+   "Current_Doc_Date": 1246320000000,
+   "Current_Doc_Num": "2009R0021390",
+   "OBJECTID": 9,
+   "Situs_Address": "5107 TEST ST"
+  },
+  {
+   "APN": "005050014000",
+   "Assessee": "TESTOWNER ABA195",
+   "Assessee_Address": "6712 TEST ST",
+   "Current_Doc_Date": 1693526400000,
+   "Current_Doc_Num": "2023R0019054",
+   "OBJECTID": 10,
+   "Situs_Address": "8907 TEST ST"
+  },
+  {
+   "APN": "005050015000",
+   "Assessee": "TESTOWNER 112090",
+   "Assessee_Address": "4571 TEST ST",
+   "Current_Doc_Date": 1794441600000,
+   "Current_Doc_Num": "2026R0025979",
+   "OBJECTID": 11,
+   "Situs_Address": "7506 TEST ST"
+  },
+  {
+   "APN": "005050016000",
+   "Assessee": "TESTOWNER F387E3",
+   "Assessee_Address": "4838 TEST ST",
+   "Current_Doc_Date": 1608508800000,
+   "Current_Doc_Num": "2020R0046289",
+   "OBJECTID": 12,
+   "Situs_Address": "8454 TEST ST"
+  },
+  {
+   "APN": "005050017000",
+   "Assessee": "TESTOWNER 82F8EE",
+   "Assessee_Address": "2524 TEST ST",
+   "Current_Doc_Date": 1615939200000,
+   "Current_Doc_Num": "2021R0011085",
+   "OBJECTID": 13,
+   "Situs_Address": "8671 TEST ST"
+  },
+  {
+   "APN": "005050018000",
+   "Assessee": "TESTOWNER 1C7076",
+   "Assessee_Address": "2235 TEST ST",
+   "Current_Doc_Date": 1761091200000,
+   "Current_Doc_Num": "2025R0023362",
+   "OBJECTID": 14,
+   "Situs_Address": "7437 TEST ST"
+  },
+  {
+   "APN": "005050019000",
+   "Assessee": "TESTOWNER 0B82EC",
+   "Assessee_Address": "4048 TEST ST",
+   "Current_Doc_Date": 1615334400000,
+   "Current_Doc_Num": "2021R0009920",
+   "OBJECTID": 15,
+   "Situs_Address": "6592 TEST ST"
+  },
+  {
+   "APN": "005050020000",
+   "Assessee": "TESTOWNER FE4523",
+   "Assessee_Address": "4895 TEST ST",
+   "Current_Doc_Date": 1629244800000,
+   "Current_Doc_Num": "2021R0034738",
+   "OBJECTID": 16,
+   "Situs_Address": "103 TEST ST"
+  },
+  {
+   "APN": "005050021000",
+   "Assessee": "TESTOWNER 36C2AF",
+   "Assessee_Address": "4131 TEST ST",
+   "Current_Doc_Date": 1438300800000,
+   "Current_Doc_Num": "2015R0022536",
+   "OBJECTID": 17,
+   "Situs_Address": "5854 TEST ST"
+  },
+  {
+   "APN": "005050022000",
+   "Assessee": "TESTOWNER DA9A9D",
+   "Assessee_Address": "5660 TEST ST",
+   "Current_Doc_Date": 1635897600000,
+   "Current_Doc_Num": "2021R0044899",
+   "OBJECTID": 18,
+   "Situs_Address": "2815 TEST ST"
+  },
+  {
+   "APN": "005050023000",
+   "Assessee": "TESTOWNER B22511",
+   "Assessee_Address": "6393 TEST ST",
+   "Current_Doc_Date": 1362960000000,
+   "Current_Doc_Num": "2013R0008971",
+   "OBJECTID": 19,
+   "Situs_Address": "3133 TEST ST"
+  },
+  {
+   "APN": "005050025000",
+   "Assessee": "TESTOWNER 777C76",
+   "Assessee_Address": "6763 TEST ST",
+   "Current_Doc_Date": 1538092800000,
+   "Current_Doc_Num": "2018R0027082",
+   "OBJECTID": 20,
+   "Situs_Address": "3495 TEST ST"
+  },
+  {
+   "APN": "005050026000",
+   "Assessee": "TESTOWNER 91A1A1",
+   "Assessee_Address": "5563 TEST ST",
+   "Current_Doc_Date": 1526256000000,
+   "Current_Doc_Num": "2018R0012779",
+   "OBJECTID": 21,
+   "Situs_Address": "3635 TEST ST"
+  },
+  {
+   "APN": "005050027000",
+   "Assessee": "TESTOWNER 463EB4",
+   "Assessee_Address": "5563 TEST ST",
+   "Current_Doc_Date": 1526256000000,
+   "Current_Doc_Num": "2018R0012780",
+   "OBJECTID": 22,
+   "Situs_Address": "3975 TEST ST"
+  },
+  {
+   "APN": "005050028000",
+   "Assessee": "TESTOWNER 62192E",
+   "Assessee_Address": "4060 TEST ST",
+   "Current_Doc_Date": 1323388800000,
+   "Current_Doc_Num": "2011R0037571",
+   "OBJECTID": 23,
+   "Situs_Address": "4987 TEST ST"
+  },
+  {
+   "APN": "005050029000",
+   "Assessee": "TESTOWNER 463EB4",
+   "Assessee_Address": "5563 TEST ST",
+   "Current_Doc_Date": 1526256000000,
+   "Current_Doc_Num": "2018R0012780",
+   "OBJECTID": 24,
+   "Situs_Address": "4015 TEST ST"
+  },
+  {
+   "APN": "005050031000",
+   "Assessee": "TESTOWNER 0B4F01",
+   "Assessee_Address": "5699 TEST ST",
+   "Current_Doc_Date": 1710115200000,
+   "Current_Doc_Num": "2024R0004996",
+   "OBJECTID": 25,
+   "Situs_Address": "1332 TEST ST"
+  }
+ ],
+ "layer": "https://gis.shastacounty.gov/arcgis/rest/services/OpenData/ParcelAssesseeSitus/FeatureServer/0",
+ "where": "1=1"
+}
