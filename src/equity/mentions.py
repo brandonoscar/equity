@@ -414,6 +414,27 @@ def assemble_table(con: duckdb.DuckDBPyConnection, staging: Path, sources: list[
     return int(row[0]) if row else 0
 
 
+def coverage(con: duckdb.DuckDBPyConnection) -> dict[str, object]:
+    """What the built table actually covers, for the reader to show alongside every answer so a
+    'nothing found' is never mistaken for 'not collected here'. Per source: row count, the span
+    of dates the mentions carry (how old the data is), and which kinds it holds; plus the set of
+    state prefixes present."""
+    per_source: dict[str, dict[str, object]] = {}
+    for s, n, dmin, dmax in con.execute(
+        "SELECT source, count(*), CAST(min(date) AS VARCHAR), CAST(max(date) AS VARCHAR) "
+        "FROM mentions GROUP BY source ORDER BY source"
+    ).fetchall():
+        per_source[s] = {"rows": int(n), "date_min": dmin, "date_max": dmax, "kinds": []}
+    for s, k in con.execute(
+        "SELECT DISTINCT source, kind FROM mentions ORDER BY source, kind"
+    ).fetchall():
+        kinds = per_source[s]["kinds"]
+        assert isinstance(kinds, list)
+        kinds.append(k)
+    states = sorted({s.split(".")[0] for s in per_source})
+    return {"states": states, "per_source": per_source}
+
+
 def build(
     lake: Path,
     sources: list[str],
@@ -438,6 +459,7 @@ def build(
             "SELECT kind, count(*) FROM mentions GROUP BY kind ORDER BY kind"
         ).fetchall()
     }
+    cover = coverage(con)
     orders = {o: write_order(con, o, root) for o in ORDERS}
     manifest = {
         "build": build_id,
@@ -448,6 +470,7 @@ def build(
         "block_rows": BLOCK_ROWS,
         "orders": orders,
         "restaged": sorted(staged_rows),
+        "coverage": cover,
     }
     (root / "_manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True))
     con.close()

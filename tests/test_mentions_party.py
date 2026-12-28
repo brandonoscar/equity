@@ -109,3 +109,43 @@ def test_lookup_returns_party_and_reaches_both_records(tmp_path: Path) -> None:
     assert p1_records == {"i1", "par1"}
     # The same-named p2 stays separate.
     assert {r["record"] for r in res.rows if r["party"] == "oh.test.recorder_index:p2"} == {"i2"}
+
+
+def test_manifest_has_coverage(tmp_path: Path) -> None:
+    import json
+
+    lake = _lake(tmp_path)
+    out = tmp_path / "mentions"
+    mentions.build(lake, ["oh.test.recorder_index"], out, "v1")
+    manifest = json.loads((out / "v1" / "_manifest.json").read_text())
+    cover = manifest["coverage"]
+    assert cover["states"] == ["oh"]
+    src = cover["per_source"]["oh.test.recorder_index"]
+    assert src["rows"] > 0
+    # kinds present in the synthetic source
+    assert "business" in src["kinds"] and "parcel" in src["kinds"]
+
+
+def test_answer_distinguishes_not_covered_from_nothing_found(tmp_path: Path) -> None:
+    lake = _lake(tmp_path)
+    out = tmp_path / "mentions"
+    mentions.build(lake, ["oh.test.recorder_index"], out, "v1")
+    blocks = remote_lookup.LocalBlocks(root=out)
+
+    hit = remote_lookup.answer(blocks, "v1", "business", "ACME LLC")
+    assert hit["present"] is True
+    assert hit["found"] > 0
+    assert hit["hit_sources"] == ["oh.test.recorder_index"]
+    assert "coverage" in hit and "not collected here" in hit["note"]
+
+    # A name the build does not contain: found == 0, but coverage + note are still there, so a
+    # caller can see this is "not in the covered sources", not "proven absent".
+    miss = remote_lookup.answer(blocks, "v1", "name", "NOBODY MCNOWHERE")
+    assert miss["present"] is True
+    assert miss["found"] == 0
+    assert miss["coverage"]["states"] == ["oh"]
+    assert "not collected here" in miss["note"]
+
+    # A build that is not present here reports present=False, never a bare empty result.
+    absent = remote_lookup.answer(blocks, "v9", "name", "ACME LLC")
+    assert absent["present"] is False
