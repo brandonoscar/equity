@@ -1773,6 +1773,12 @@ SENIOR_ITEMS_SQL = ("list({'ref': ref, 'kind': kind, 'doc_type': doc_type, "
 # (the same order as equity.search.grade_pair, best pair wins), net equity over the owned
 # parcels, homestead, bankruptcy, transfers after the debt, and the debt's age. Ranked by
 # grade, then known net equity, then debt amount: an ordering of facts, not a score.
+# The parcels, value, equity, homestead and owner-occupied columns count only the graded
+# owners (graded_owner_refs): the owner records whose own pair with the debtor reaches the
+# lead's grade. For a name-only lead that is every same-name owner, and parcels and
+# parcel_value stay the state-wide sum. Every same-name owner in the state stays in
+# owner_refs, parcel_uids, same_name_parcels and same_name_parcel_value. Transfers and liens
+# on owned parcels still look at every same-name owner: they are warnings, not value.
 LEADS_SQL = """
 WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (every state)
     SELECT * FROM (SELECT row_number() OVER (ORDER BY state, name_key) AS lead_id, *
@@ -1787,11 +1793,14 @@ WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (ever
 ), owned AS (
     SELECT DISTINCT op.lead_id, op.src, op.pid, o.parcel_uid
     FROM op JOIN owners o ON o.source_id = op.src AND o.party_id = op.pid
-), lien AS (  -- A lien_names_parcel: a document of the debtor recorded against an owned parcel
-    SELECT DISTINCT dp.lead_id FROM dp
+), lien_o AS (  -- A lien_names_parcel: a debtor's document recorded against a parcel the
+    -- owner record holds
+    SELECT DISTINCT owned.lead_id, owned.src, owned.pid FROM dp
     JOIN instrument_parties ip ON ip.source_id = dp.src AND ip.party_id = dp.pid
     JOIN instrument_parcels x ON x.source_id = ip.source_id AND x.instrument_uid = ip.instrument_uid
     JOIN owned ON owned.lead_id = dp.lead_id AND owned.parcel_uid = x.parcel_uid
+), lien AS (
+    SELECT DISTINCT lead_id FROM lien_o
 ), lien_docs AS (  -- the debtor's own open debt documents recorded against owned parcels
     SELECT DISTINCT dp.lead_id, x.parcel_uid, i.source_id, i.instrument_uid, i.recorded_on
     FROM dp
@@ -1849,36 +1858,67 @@ WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (ever
                       AND r.ref_type IN ('releases', 'satisfies_judgment'))
       AND coalesce(i.doc_type_raw, '') NOT LIKE '%(satisfied)')  -- marked paid
     GROUP BY lead_id
-), mm AS (
-    SELECT dp.lead_id, bool_or(m.decision = 'auto') AS auto, bool_or(m.decision <> 'auto') AS review
+), mm_o AS (  -- the matcher's pairs, by owner record
+    SELECT DISTINCT dp.lead_id, op.src, op.pid, m.decision = 'auto' AS auto
     FROM dp JOIN m_matches m ON m.debtor_party_id = dp.pid
     JOIN op ON op.lead_id = dp.lead_id AND op.pid = m.owner_party_id
-    GROUP BY dp.lead_id
+), mm AS (
+    SELECT lead_id, bool_or(auto) AS auto, bool_or(NOT auto) AS review FROM mm_o GROUP BY lead_id
 ), dn AS (
     SELECT dp.lead_id, n.address_id, a.zip5, name_suffix(n.raw_name) AS sfx
     FROM dp JOIN names n ON n.source_id = dp.src AND n.party_id = dp.pid
     LEFT JOIN addresses a ON a.address_id = n.address_id
 ), oaddr AS (  -- owners' mailing addresses and owned parcels' property addresses
-    SELECT op.lead_id, n.address_id, name_suffix(n.raw_name) AS sfx
+    SELECT op.lead_id, op.src, op.pid, n.address_id, name_suffix(n.raw_name) AS sfx
     FROM op JOIN names n ON n.source_id = op.src AND n.party_id = op.pid
     WHERE n.address_id IS NOT NULL
     UNION
-    SELECT owned.lead_id, p.situs_address_id, name_suffix(n.raw_name) FROM owned
+    SELECT owned.lead_id, owned.src, owned.pid, p.situs_address_id, name_suffix(n.raw_name)
+    FROM owned
     JOIN parcels p ON p.source_id = owned.src AND p.parcel_uid = owned.parcel_uid
     JOIN names n ON n.source_id = owned.src AND n.party_id = owned.pid
     WHERE p.situs_address_id IS NOT NULL
-), addr AS (  -- a JR and a SR at one address are two people: conflicting suffixes never pair
-    SELECT DISTINCT dn.lead_id FROM dn JOIN oaddr USING (lead_id, address_id)
+), addr_o AS (  -- a JR and a SR at one address are two people: conflicting suffixes never pair
+    SELECT DISTINCT dn.lead_id, oaddr.src, oaddr.pid FROM dn JOIN oaddr USING (lead_id, address_id)
     WHERE dn.sfx IS NULL OR oaddr.sfx IS NULL OR dn.sfx = oaddr.sfx
+), addr AS (
+    SELECT DISTINCT lead_id FROM addr_o
 ), ozip AS (
-    SELECT DISTINCT oaddr.lead_id, a.zip5, oaddr.sfx
+    SELECT DISTINCT oaddr.lead_id, oaddr.src, oaddr.pid, a.zip5, oaddr.sfx
     FROM oaddr JOIN addresses a USING (address_id)
     WHERE a.zip5 IS NOT NULL
-), zip AS (
-    SELECT DISTINCT dn.lead_id FROM dn JOIN ozip USING (lead_id, zip5)
+), zip_o AS (
+    SELECT DISTINCT dn.lead_id, ozip.src, ozip.pid FROM dn JOIN ozip USING (lead_id, zip5)
     WHERE dn.sfx IS NULL OR ozip.sfx IS NULL OR dn.sfx = ozip.sfx
-), lp AS (  -- each owned parcel once per lead, however many owner records list it
-    SELECT DISTINCT lead_id, parcel_uid FROM owned
+), zip AS (
+    SELECT DISTINCT lead_id FROM zip_o
+), og AS (  -- each owner record's own grade against the lead's debtor records, by the rules above
+    SELECT lead_id, src, pid, min(g) AS g FROM (
+        SELECT lead_id, src, pid, 'A' AS g FROM lien_o
+        UNION ALL SELECT lead_id, src, pid, CASE WHEN auto THEN 'A' WHEN NOT auto THEN 'B' END
+                  FROM mm_o
+        UNION ALL SELECT lead_id, src, pid, 'A' FROM addr_o
+        UNION ALL SELECT lead_id, src, pid, 'B' FROM zip_o
+        UNION ALL SELECT lead_id, src, pid, 'C' FROM op)
+    GROUP BY lead_id, src, pid
+), mo AS (  -- the graded owner records: those whose own grade is the lead's. Same-name owners
+    -- graded lower are other people until shown otherwise: their parcels are not counted
+    SELECT lead_id, src, pid, g FROM og QUALIFY g = min(g) OVER (PARTITION BY lead_id)
+), mowned AS (
+    SELECT owned.* FROM owned JOIN (SELECT lead_id, src, pid FROM mo) USING (lead_id, src, pid)
+), lp AS (  -- each graded owner's parcel once per lead, however many owner records list it
+    SELECT DISTINCT lead_id, parcel_uid FROM mowned
+), mval AS (  -- their value: one per parcel, as debtor_owner_candidates counts it
+    SELECT lp.lead_id, count(*) AS parcels, sum(pv.value) AS parcel_value
+    FROM lp LEFT JOIN (
+        SELECT parcel_uid, max(coalesce(appraised_total, assessed_value)) AS value
+        FROM parcel_values WHERE parcel_uid IN (SELECT parcel_uid FROM lp) GROUP BY parcel_uid
+    ) pv USING (parcel_uid)
+    GROUP BY lp.lead_id
+), graded AS (
+    SELECT lead_id, any_value(g) AS g,
+           list(DISTINCT src || ':' || pid ORDER BY src || ':' || pid) AS graded_owner_refs
+    FROM mo GROUP BY lead_id
 ), eq AS (
     SELECT lp.lead_id, count(*) AS owned_parcels,
            count(pe.equity_est) AS equity_known,
@@ -1888,21 +1928,21 @@ WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (ever
     FROM lp LEFT JOIN parcel_equity pe USING (parcel_uid)
     LEFT JOIN dtax USING (parcel_uid)
     GROUP BY lp.lead_id
-), hv AS (
-    SELECT owned.lead_id, bool_or(v.homestead) AS homestead_any,
+), hv AS (  -- the graded owners' parcels
+    SELECT mowned.lead_id, bool_or(v.homestead) AS homestead_any,
            max(v.tax_year) AS value_tax_year
-    FROM owned
-    JOIN parcel_values v ON v.source_id = owned.src AND v.parcel_uid = owned.parcel_uid
-    GROUP BY owned.lead_id
-), occ AS (  -- an owner record mailed at the owned parcel's own address (owner-occupied)
-    SELECT owned.lead_id, bool_or(oa.address_id = sa.address_id OR (oa.zip5 = sa.zip5
+    FROM mowned
+    JOIN parcel_values v ON v.source_id = mowned.src AND v.parcel_uid = mowned.parcel_uid
+    GROUP BY mowned.lead_id
+), occ AS (  -- a graded owner record mailed at its parcel's own address (owner-occupied)
+    SELECT mowned.lead_id, bool_or(oa.address_id = sa.address_id OR (oa.zip5 = sa.zip5
            AND street_norm(oa.line1) = street_norm(sa.line1))) AS owner_occupied_any
-    FROM owned
-    JOIN names n ON n.source_id = owned.src AND n.party_id = owned.pid
+    FROM mowned
+    JOIN names n ON n.source_id = mowned.src AND n.party_id = mowned.pid
     JOIN addresses oa ON oa.address_id = n.address_id
-    JOIN parcels p ON p.source_id = owned.src AND p.parcel_uid = owned.parcel_uid
+    JOIN parcels p ON p.source_id = mowned.src AND p.parcel_uid = mowned.parcel_uid
     JOIN addresses sa ON sa.address_id = p.situs_address_id
-    GROUP BY owned.lead_id
+    GROUP BY mowned.lead_id
 ), xfer AS (  -- deeds recorded against an owned parcel after the first debt
     SELECT owned.lead_id, count(DISTINCT i.instrument_uid) AS deeds_after_debt,
            max(i.recorded_on) AS last_deed_on
@@ -1944,7 +1984,12 @@ SELECT c.lead_id, c.state, c.debtor_name, c.name_key,
        dopen.open_debt_amount, c.doc_types, c.first_debt_on, c.last_debt_on,
        date_diff('day', c.first_debt_on, current_date) AS first_debt_age_days,
        date_diff('day', c.last_debt_on, current_date) AS last_debt_age_days,
-       c.parcels, c.parcel_value, hv.value_tax_year, eq.owned_parcels,
+       -- name-only: every same-name owner is graded alike, so the state-wide sum stands (the
+       -- lead's owner_refs keep only 20 of them: a sum over those would be an arbitrary part)
+       CASE WHEN graded.g = 'C' THEN c.parcels ELSE coalesce(mval.parcels, 0) END AS parcels,
+       CASE WHEN graded.g = 'C' THEN c.parcel_value ELSE mval.parcel_value END AS parcel_value,
+       hv.value_tax_year,
+       coalesce(eq.owned_parcels, 0) AS owned_parcels,
        eq.equity_known AS parcels_with_net_equity, eq.net_equity_known,
        eq.open_mortgage_principal, coalesce(eq.tax_delinquent_parcels, 0)
          AS tax_delinquent_parcels, coalesce(behind.liens_on_owned_parcels, 0)
@@ -1957,7 +2002,10 @@ SELECT c.lead_id, c.state, c.debtor_name, c.name_key,
        bkname.any_discharge AS same_name_any_discharge,
        gate.gate_eligible, gate.gate_blocks, dead.lead_id IS NOT NULL AS deceased_flag,
        dead.death_date, c.matcher_auto_debtors, c.matcher_rules, c.debtor_refs,
-       c.owner_refs, c.parcel_uids
+       c.owner_refs, c.parcel_uids,
+       -- every same-name owner in the state, as debtor_owner_candidates sums them (a lead)
+       c.parcels AS same_name_parcels, c.parcel_value AS same_name_parcel_value,
+       graded.graded_owner_refs
 FROM c
 LEFT JOIN lien USING (lead_id) LEFT JOIN mm USING (lead_id) LEFT JOIN addr USING (lead_id)
 LEFT JOIN zip USING (lead_id) LEFT JOIN eq USING (lead_id) LEFT JOIN hv USING (lead_id)
@@ -1965,6 +2013,7 @@ LEFT JOIN xfer USING (lead_id)
 LEFT JOIN bk USING (lead_id) LEFT JOIN bkname USING (lead_id) LEFT JOIN behind USING (lead_id)
 LEFT JOIN occ USING (lead_id) LEFT JOIN dopen USING (lead_id)
 LEFT JOIN gate USING (lead_id) LEFT JOIN dead USING (lead_id)
+LEFT JOIN mval USING (lead_id) LEFT JOIN graded USING (lead_id)
 ORDER BY state, grade, coalesce(equity_behind_lien, net_equity_known) DESC NULLS LAST,
          debt_amount DESC NULLS LAST
 """.replace("__DEBT__", ", ".join(f"'{t}'" for t in DEBT_TYPES))
@@ -2436,6 +2485,11 @@ def store_leads(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None,
         (str(st), max(1, -(-int(n) // LEADS_BUCKET))) for st, n in con.execute(sql).fetchall()
     ]
     have = {str(r[0]) for r in con.execute("SELECT table_name FROM duckdb_tables()").fetchall()}
+    if "_leads_new" in have:  # a run of an older LEADS_SQL is not resumed: its columns differ
+        none = {"state": "", "buckets": 1, "bucket": 0}
+        want = [str(r[0]) for r in con.execute("DESCRIBE " + LEADS_SQL, none).fetchall()]
+        got = [str(r[0]) for r in con.execute("DESCRIBE _leads_new").fetchall()]
+        resume = resume and want == got
     if not (resume and {"_leads_new", "_leads_done"} <= have):
         con.execute("DROP TABLE IF EXISTS _leads_new")
         con.execute("CREATE OR REPLACE TABLE _leads_done (state VARCHAR, bucket INTEGER, "
