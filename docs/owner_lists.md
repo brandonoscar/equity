@@ -4,18 +4,18 @@ Piece 23 of `docs/next_five.md`. Counted from the lake bucket on 2026-12-28 agai
 `src/equity/matching/resolve.py` on PR 338's branch: **136** stored sources with an `owner_snapshot`
 table were read by no match run, holding **6,387,651** owner rows.
 
-- **Added:** 119 lists, 5,264,018 owner rows, through the files in
+- **Added:** 113 lists, 5,162,533 owner rows, through the files in
   `config/match_sources/owners/` (one per run).
-- **Left out:** 17 duplicates, 1,123,633 rows. Each repeats the owners of a
+- **Left out:** 23 duplicates, 1,225,118 rows. Each repeats the owners of a
   list a run already reads, or of the list added in its place, so no owner is left unread by them.
-  Unread rows fall from 6,387,651 to 1,123,633; the rest are these duplicates.
+  Unread rows fall from 6,387,651 to 1,225,118; the rest are these duplicates.
 - **No names:** none. Every one of the 136 has an owner name on every row.
 - **Held for terms:** none. Each list's terms note (the `source` table's `terms_summary`) was read.
   The use limits it records (no resale, no commercial name and address lists, no mailing lists, one
   internal use only) are the same as on lists the runs already read (for example 22 Kansas rolls
   with `no_mailing_list,no_resale`, 15 Washington rolls with `no_commercial_name_address_lists`);
   matching debts to owners for the owner's own recovery is none of those uses.
-- **Not registered:** 87 of the added lists are registered neither on `main` nor in PR 343.
+- **Not registered:** 81 of the added lists are registered neither on `main` nor in PR 343.
   The match reads them from storage all the same; the hosted loader only builds registered
   sources, so these are not refreshed until registered. Listed below for the session that
   registers sources.
@@ -24,8 +24,9 @@ table were read by no match run, holding **6,387,651** owner rows.
 
 - A list joins its state's general run: the only run of the state, or `TX-COUNTIES`,
   `IL-COUNTIES`, `VA-COUNTIES`, `NV-COUNTIES`, `MI-COUNTIES`, `MD-COUNTIES`, `NE-COUNTIES` or `PA`.
-- **Duplicate:** a run already reads a list for the same county (same name, or the same owner
-  count and county code), or two unread lists cover one county. The one kept has mailing addresses;
+- **Duplicate:** a run already reads a list for the same county (same name, the same county code
+  in `config/counties/` on main, PR 343 or PR 338's branch, or the same owner count and county
+  code), or two unread lists cover one county. The one kept has mailing addresses;
   with both mailing, the larger and newer.
 - **County list and statewide list:** where the run reads a statewide roll that covers the county,
   the statewide roll's owners in that county were checked for mailing addresses (the county's parts
@@ -40,7 +41,7 @@ table were read by no match run, holding **6,387,651** owner rows.
   - Texas: `tx.statewide.parcels` holds Bexar's owners with mailing on 100%. The 27 Texas county
     rolls go to `TX-COUNTIES`, which reads county rolls and not the statewide one; the county-named
     runs (TX-BEXAR and the others) already read the statewide roll and are left as they are.
-- Duplicate choices: `tn.rutherford.parcels`: duplicate of tn.rutherford.cama, which TN reads (both 100% mailing; the cama roll is larger and newer); `il.st_clair.parcels`: duplicate of il.stclair.parcels, which IL-COUNTIES reads (same county, same owners, both mailing); `il.danville.parcels`: duplicate of il.vermilion.parcels, which IL-COUNTIES reads (the same 25,004 owners); `il.de_witt.parcels`: duplicate of il.dewitt.parcels, which IL-COUNTIES reads (the same 10,543 owners); `tx.guadalupe.cad_roll`: duplicate of tx.guadalupe.parcels, which TX-COUNTIES reads (same county, both mailing); `tx.gregg.parcels`: duplicate of tx.gregg.cad_roll, added here instead (both mailing; the CAD roll has 2,026 more owners); `nv.carson_city.parcels`: duplicate of nv.carsoncity.parcels, which NV-COUNTIES reads; `nv.white_pine.parcels`: duplicate of nv.whitepine.parcels, which NV-COUNTIES reads; `nv.elko.parcels`: duplicate of nv.elko.assessor_roll, which NV-COUNTIES reads (this one has no mailing addresses); `nv.humboldt.parcels`: duplicate of nv.humboldt.assessor_roll, added here instead (this one has no mailing addresses); `nv.lander.parcels`: duplicate of nv.lander.assessor_roll, added here instead (same mailing share; the roll is larger and newer); `in.allen.parcels`: duplicate of in.dlgf.parcels, which IN reads (statewide, mailing on 100% of Allen's owners); `in.delaware.parcels`: duplicate of in.dlgf.parcels, which IN reads (statewide, mailing on 100% of Delaware's owners); `in.monroe.parcels`: duplicate of in.dlgf.parcels, which IN reads (statewide, mailing on 99% of Monroe's owners); `in.adams.parcels`: duplicate of in.dlgf.parcels, which IN reads (statewide, mailing on 100% of Adams's owners); `ny.saratoga.parcels`: duplicate of ny.local_rolls.parcels, which NY reads (statewide, mailing on 100% of Saratoga's owners); `ny.niagara.parcels`: duplicate of ny.local_rolls.parcels, which NY reads (statewide, mailing on 100% of Niagara's owners).
+- Duplicate choices: `tn.rutherford.parcels`: duplicate of tn.rutherford.cama, which TN reads (both 100% mailing; the cama roll is larger and newer); `il.st_clair.parcels`: duplicate of il.stclair.parcels, which IL-COUNTIES reads (same county, same owners, both mailing); `il.danville.parcels`: duplicate of il.vermilion.parcels, which IL-COUNTIES reads (the same 25,004 owners); `il.de_witt.parcels`: duplicate of il.dewitt.parcels, which IL-COUNTIES reads (the same 10,543 owners); `tx.guadalupe.cad_roll`: duplicate of tx.guadalupe.parcels, which TX-COUNTIES reads (same county, both mailing); `tx.gregg.parcels`: duplicate of tx.gregg.cad_roll, added here instead (both mailing; the CAD roll has 2,026 more owners); `nv.carson_city.parcels`: duplicate of nv.carsoncity.parcels, which NV-COUNTIES reads; `nv.white_pine.parcels`: duplicate of nv.whitepine.parcels, which NV-COUNTIES reads; `nv.elko.parcels`: duplicate of nv.elko.assessor_roll, which NV-COUNTIES reads (this one has no mailing addresses); `nv.humboldt.parcels`: duplicate of nv.humboldt.assessor_roll, added here instead (this one has no mailing addresses); `nv.lander.parcels`: duplicate of nv.lander.assessor_roll, added here instead (same mailing share; the roll is larger and newer); `in.allen.parcels`: duplicate of in.dlgf.parcels, which IN reads (statewide, mailing on 100% of Allen's owners); `in.delaware.parcels`: duplicate of in.dlgf.parcels, which IN reads (statewide, mailing on 100% of Delaware's owners); `in.monroe.parcels`: duplicate of in.dlgf.parcels, which IN reads (statewide, mailing on 99% of Monroe's owners); `in.adams.parcels`: duplicate of in.dlgf.parcels, which IN reads (statewide, mailing on 100% of Adams's owners); `ny.saratoga.parcels`: duplicate of ny.local_rolls.parcels, which NY reads (statewide, mailing on 100% of Saratoga's owners); `ny.niagara.parcels`: duplicate of ny.local_rolls.parcels, which NY reads (statewide, mailing on 100% of Niagara's owners); `ak.ketchikan_gateway.parcels`: duplicate of ak.ketchikan.parcels, which AK reads (county 02130; 9,281 owners there); `ak.kodiak_island.parcels`: duplicate of ak.kodiak.parcels, which AK reads (county 02150; 6,841 owners there); `va.franklin.parcels`: duplicate of va.franklin_county.parcels, which VA-COUNTIES reads (county 51067); `va.charlottesville.parcels`: duplicate of va.charlottesville_city.parcels, which VA-COUNTIES reads (county 51540; the same 15,792 owners); `va.winchester.parcels`: duplicate of va.winchester_city.parcels, which VA-COUNTIES reads (county 51840); `va.harrisonburg.parcels`: duplicate of va.harrisonburg_city.parcels, which VA-COUNTIES reads (county 51660).
 
 ## All 136, largest first
 
@@ -91,7 +92,7 @@ neither.
 | `tx.hardin.cad_roll` | 47,435 | 100% | 100% | 2026-12-23 | main | none recorded | added to TX-COUNTIES |
 | `nv.elko.parcels` | 45,434 | 100% | 0% | 2026-12-24 | no | none recorded | left out: duplicate |
 | `ut.summit.parcels` | 43,866 | 100% | 100% | 2026-12-14 | no | none recorded | added to UT |
-| `va.franklin.parcels` | 43,144 | 100% | 98% | 2026-12-14 | no | none recorded | added to VA-COUNTIES |
+| `va.franklin.parcels` | 43,144 | 100% | 98% | 2026-12-14 | no | none recorded | left out: duplicate |
 | `il.dekalb.parcels` | 43,129 | 100% | 93% | 2026-12-14 | no | none recorded | added to IL-COUNTIES |
 | `or.coos.parcels` | 42,477 | 100% | 0% | 2026-12-14 | no | none recorded | added to OR |
 | `al.colbert.parcels` | 42,469 | 100% | 100% | 2026-12-14 | no | none recorded | added to AL |
@@ -148,15 +149,15 @@ neither.
 | `mn.nicollet.parcels` | 16,507 | 100% | 100% | 2026-12-14 | no | none recorded | added to MN |
 | `tx.newton.cad_roll` | 16,506 | 100% | 99% | 2026-12-23 | main | none recorded | added to TX-COUNTIES |
 | `va.waynesboro.parcels` | 15,851 | 100% | 100% | 2026-12-14 | no | none recorded | added to VA-COUNTIES |
-| `va.charlottesville.parcels` | 15,792 | 100% | 100% | 2026-12-14 | no | attribution_required | added to VA-COUNTIES |
+| `va.charlottesville.parcels` | 15,792 | 100% | 100% | 2026-12-14 | no | attribution_required | left out: duplicate |
 | `sc.barnwell.parcels` | 15,532 | 100% | 99% | 2026-12-15 | no | none recorded | added to SC |
 | `or.wasco.parcels` | 15,407 | 100% | 100% | 2026-12-24 | no | none recorded | added to OR |
 | `il.lawrence.parcels` | 14,617 | 100% | 0% | 2026-12-15 | no | none recorded | added to IL-COUNTIES |
 | `va.king_george.parcels` | 14,594 | 100% | 100% | 2026-12-15 | no | none recorded | added to VA-COUNTIES |
-| `va.winchester.parcels` | 13,866 | 100% | 100% | 2026-12-14 | no | none recorded | added to VA-COUNTIES |
+| `va.winchester.parcels` | 13,866 | 100% | 100% | 2026-12-14 | no | none recorded | left out: duplicate |
 | `nv.churchill.parcels` | 13,848 | 100% | 100% | 2026-12-24 | no | none recorded | added to NV-COUNTIES |
 | `wa.asotin.parcels` | 13,571 | 100% | 98% | 2026-12-14 | no | no_commercial_name_address_lists, no_resale | added to WA |
-| `va.harrisonburg.parcels` | 13,507 | 100% | 100% | 2026-12-14 | no | none recorded | added to VA-COUNTIES |
+| `va.harrisonburg.parcels` | 13,507 | 100% | 100% | 2026-12-14 | no | none recorded | left out: duplicate |
 | `va.manassas.parcels` | 13,505 | 100% | 0% | 2026-12-15 | no | none recorded | added to VA-COUNTIES |
 | `va.bristol.parcels` | 13,412 | 100% | 100% | 2026-12-15 | no | none recorded | added to VA-COUNTIES |
 | `ia.clinton.parcels` | 12,275 | 100% | 99% | 2026-12-23 | main | none recorded | added to IA |
@@ -172,13 +173,13 @@ neither.
 | `ks.cloud.parcels` | 9,362 | 100% | 0% | 2026-12-15 | no | no_mailing_list, no_resale | added to KS |
 | `va.fredericksburg.parcels` | 9,246 | 100% | 100% | 2026-12-14 | no | none recorded | added to VA-COUNTIES |
 | `va.martinsville.parcels` | 8,618 | 100% | 100% | 2026-12-15 | no | none recorded | added to VA-COUNTIES |
-| `ak.ketchikan_gateway.parcels` | 8,333 | 100% | 99% | 2026-12-15 | no | none recorded | added to AK |
+| `ak.ketchikan_gateway.parcels` | 8,333 | 100% | 99% | 2026-12-15 | no | none recorded | left out: duplicate |
 | `ut.morgan.parcels` | 8,287 | 100% | 97% | 2026-12-15 | no | none recorded | added to UT |
 | `nv.lander.assessor_roll` | 7,925 | 100% | 93% | 2026-12-23 | no | none recorded | added to NV-COUNTIES |
 | `nv.lander.parcels` | 7,802 | 100% | 93% | 2026-12-15 | no | none recorded | left out: duplicate |
 | `nv.white_pine.parcels` | 7,694 | 100% | 100% | 2026-12-15 | no | none recorded | left out: duplicate |
 | `tx.yoakum.cad_roll` | 6,992 | 100% | 100% | 2026-12-23 | main | none recorded | added to TX-COUNTIES |
-| `ak.kodiak_island.parcels` | 6,843 | 100% | 100% | 2026-12-15 | no | none recorded | added to AK |
+| `ak.kodiak_island.parcels` | 6,843 | 100% | 100% | 2026-12-15 | no | none recorded | left out: duplicate |
 | `tx.shackelford.cad_roll` | 5,964 | 100% | 100% | 2026-12-23 | main | none recorded | added to TX-COUNTIES |
 | `mn.mahnomen.parcels` | 5,391 | 100% | 0% | 2026-12-15 | no | none recorded | added to MN |
 | `va.manassas_park.parcels` | 5,113 | 100% | 99% | 2026-12-15 | no | none recorded | added to VA-COUNTIES |
@@ -189,27 +190,30 @@ neither.
 
 ## Added but not registered (for PR 343's session)
 
-`ak.ketchikan_gateway.parcels`, `ak.kodiak_island.parcels`, `al.colbert.parcels`, `ar.benton.parcels`, `ca.butte.parcels`, `ca.shasta.parcels`, `ia.muscatine.parcels`, `il.dekalb.parcels`, `il.ford.parcels`, `il.iroquois.parcels`, `il.jackson.parcels`, `il.jasper.parcels`, `il.lawrence.parcels`, `il.rock_island.parcels`, `il.sangamon.parcels`, `il.shelby.parcels`, `il.wayne.parcels`, `il.woodford.parcels`, `ks.atchison.parcels`, `ks.cloud.parcels`, `ks.crawford.parcels`, `ks.mcpherson.parcels`, `ks.pottawatomie.parcels`, `md.cecil.parcels`, `md.queen_annes.parcels`, `mi.berrien.parcels`, `mi.cheboygan.parcels`, `mi.st_clair.parcels`, `mn.mahnomen.parcels`, `mn.meeker.parcels`, `mn.nicollet.parcels`, `mn.sibley.parcels`, `mn.todd.parcels`, `mo.clay.parcels`, `mo.cole.parcels`, `ms.winston.parcels`, `ne.adams.parcels`, `nm.eddy.parcels`, `nm.san_miguel.parcels`, `nm.taos.parcels`, `nv.churchill.parcels`, `nv.humboldt.assessor_roll`, `nv.lander.assessor_roll`, `or.benton.parcels`, `or.coos.parcels`, `or.douglas.parcels`, `or.harney.parcels`, `or.polk.parcels`, `or.wasco.parcels`, `or.wheeler.parcels`, `pa.perry.parcels`, `sc.barnwell.parcels`, `sc.darlington.parcels`, `sc.oconee.parcels`, `tx.bexar.parcels`, `tx.gregg.cad_roll`, `tx.nueces.cad_roll`, `tx.wilson.cad_roll`, `ut.juab.parcels`, `ut.morgan.parcels`, `ut.summit.parcels`, `ut.tooele.parcels`, `va.bedford.parcels`, `va.botetourt.parcels`, `va.bristol.parcels`, `va.charlottesville.parcels`, `va.franklin.parcels`, `va.fredericksburg.parcels`, `va.harrisonburg.parcels`, `va.king_george.parcels`, `va.manassas.parcels`, `va.manassas_park.parcels`, `va.martinsville.parcels`, `va.orange.parcels`, `va.pittsylvania.parcels`, `va.roanoke_city.parcels`, `va.smyth.parcels`, `va.waynesboro.parcels`, `va.winchester.parcels`, `va.wise.parcels`, `wa.asotin.parcels`, `wa.clallam.parcels`, `wa.columbia.parcels`, `wa.cowlitz.parcels`, `wa.jefferson.parcels`, `wa.skagit.parcels`, `wa.yakima.parcels`
+`al.colbert.parcels`, `ar.benton.parcels`, `ca.butte.parcels`, `ca.shasta.parcels`, `ia.muscatine.parcels`, `il.dekalb.parcels`, `il.ford.parcels`, `il.iroquois.parcels`, `il.jackson.parcels`, `il.jasper.parcels`, `il.lawrence.parcels`, `il.rock_island.parcels`, `il.sangamon.parcels`, `il.shelby.parcels`, `il.wayne.parcels`, `il.woodford.parcels`, `ks.atchison.parcels`, `ks.cloud.parcels`, `ks.crawford.parcels`, `ks.mcpherson.parcels`, `ks.pottawatomie.parcels`, `md.cecil.parcels`, `md.queen_annes.parcels`, `mi.berrien.parcels`, `mi.cheboygan.parcels`, `mi.st_clair.parcels`, `mn.mahnomen.parcels`, `mn.meeker.parcels`, `mn.nicollet.parcels`, `mn.sibley.parcels`, `mn.todd.parcels`, `mo.clay.parcels`, `mo.cole.parcels`, `ms.winston.parcels`, `ne.adams.parcels`, `nm.eddy.parcels`, `nm.san_miguel.parcels`, `nm.taos.parcels`, `nv.churchill.parcels`, `nv.humboldt.assessor_roll`, `nv.lander.assessor_roll`, `or.benton.parcels`, `or.coos.parcels`, `or.douglas.parcels`, `or.harney.parcels`, `or.polk.parcels`, `or.wasco.parcels`, `or.wheeler.parcels`, `pa.perry.parcels`, `sc.barnwell.parcels`, `sc.darlington.parcels`, `sc.oconee.parcels`, `tx.bexar.parcels`, `tx.gregg.cad_roll`, `tx.nueces.cad_roll`, `tx.wilson.cad_roll`, `ut.juab.parcels`, `ut.morgan.parcels`, `ut.summit.parcels`, `ut.tooele.parcels`, `va.bedford.parcels`, `va.botetourt.parcels`, `va.bristol.parcels`, `va.fredericksburg.parcels`, `va.king_george.parcels`, `va.manassas.parcels`, `va.manassas_park.parcels`, `va.martinsville.parcels`, `va.orange.parcels`, `va.pittsylvania.parcels`, `va.roanoke_city.parcels`, `va.smyth.parcels`, `va.waynesboro.parcels`, `va.wise.parcels`, `wa.asotin.parcels`, `wa.clallam.parcels`, `wa.columbia.parcels`, `wa.cowlitz.parcels`, `wa.jefferson.parcels`, `wa.skagit.parcels`, `wa.yakima.parcels`
 
 ## Before and after: Kansas, New Mexico, Alaska
 
 Run on one machine (4 CPUs) on PR 338's branch as it stands and on this branch, against the same
 downloaded copy of each run's sources (2.3 GB). Left out of both runs to stay under the 5 GB
 download limit: `us.courtlistener.bankruptcy_dockets` (11.3 GB), `us.courtlistener.dockets` and the
-optional national people registries, which the matcher reads as empty when absent. The test adds 10
-lists: 5 Kansas (3 with no mailing address), 3 New Mexico, 2 Alaska.
+optional national people registries, which the matcher reads as empty when absent. The test first added 10
+lists: 5 Kansas (3 with no mailing address), 3 New Mexico, 2 Alaska. A later check by county code
+found both Alaska lists to repeat lists AK already reads under other ids (`ak.ketchikan.parcels`,
+`ak.kodiak.parcels`), so they were taken out and AK run again: it now adds no list, and its matches
+are the same 2,192 before and after.
 
 | Run | Owner parties | Matches | New | Lost | Seconds | Output | Peak memory |
 |---|---|---:|---:|---:|---|---|---|
 | KS | 800,711 → 880,903 | 407,086 → 407,415 | 331 | 0 (2 changed decision) | 72 → 68 | 484 MB → 484 MB | 4.1 → 4.2 GB |
 | NM | 1,029,617 → 1,171,997 | 16,078 → 16,802 | 730 | 6 | 64 → 65 | 440 MB → 441 MB | 3.9 → 4.1 GB |
-| AK | 404,149 → 419,325 | 2,192 → 2,245 | 53 | 0 | 50 → 50 | 438 MB → 438 MB | 3.6 → 3.7 GB |
+| AK (first try, with the 2 duplicate lists) | 404,149 → 419,325 | 2,192 → 2,245 | 53 | 0 | 50 → 50 | 438 MB → 438 MB | 3.6 → 3.7 GB |
+| AK (duplicates taken out) | 404,149 → 404,149 | 2,192 → 2,192 | 0 | 0 | 50 → 74 | 438 MB → 438 MB | 3.6 → 3.7 GB |
 
 New matches by rule (decision): KS org_name_county 208 (review), person_at_org_owner_mailing 70
 (review), org_name_address 32 (auto), org_name_zip 8 (auto), person_name_address 4 (auto) and 1
 (review), 8 more review; NM org_name_zip 339 (auto), org_name_county 225 (review),
-person_at_org_owner_mailing 129 (review), person_name_address 30 (auto), 6 more; AK org_name_county
-32 (review), org_name_zip 14 (auto), 7 more. Debts matched automatically: KS 751 → 761 (open amount
+person_at_org_owner_mailing 129 (review), person_name_address 30 (auto), 6 more. (The first AK try's 53 came from the two duplicate lists.) Debts matched automatically: KS 751 → 761 (open amount
 $16,239,520 → $16,388,262), NM 76 → 85 ($4,036,770 → $5,303,445), AK unchanged.
 
 **Lost or changed, and why** (the matcher's own rules, not a fault in a list):
@@ -229,7 +233,9 @@ Sampled across the three runs (up to 3 per rule in each), each checked on the st
 address, parcel and debt rows: is the debtor's name (or company name) the owner's, and is the
 address, ZIP or county the rule names the same?
 
-**29 of 30 hold up.** The one that does not: a New Mexico `person_at_org_owner_mailing` lead where
+**29 of 30 hold up.** The 8 Alaska ones came from the two lists later found to be duplicates: they
+hold up on the records, but repeat leads AK already had through the other lists. Of the 22 from Kansas
+and New Mexico, 21 hold up. The one that does not: a New Mexico `person_at_org_owner_mailing` lead where
 the debtor's address has no unit and the company's mailing address names a unit in the same
 building (a large building, so not the same mailbox). Six more looked different at first and hold
 up on reading: "HIGHWAY" for "HWY", "NORTH ... SUITE" for "N ... STE", a joint owner record naming

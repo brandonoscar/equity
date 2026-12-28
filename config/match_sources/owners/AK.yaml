@@ -1,5 +1,0 @@
-# Stored owner lists no run read before (docs/owner_lists.md): owners, share with a mailing
-# address, and the date the source was last read.
-sources:
-  - ak.ketchikan_gateway.parcels  # 8,333 owners, mailing 99%, read 2026-12-15
-  - ak.kodiak_island.parcels  # 6,843 owners, mailing 100%, read 2026-12-15
