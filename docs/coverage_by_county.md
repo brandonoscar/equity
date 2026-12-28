@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (3664). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (3666). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -38,7 +38,7 @@ Cost model as the source rows state it: free (3664). Adapters never log in or pa
 | MN | 87 | 39 | 79 | 8 | parcels (21), recorder (1), sales (11), court (7), tax (15), liens (19), other (5) | parcels (2), sales (1), tax (3), other (2) |
 | MO | 115 | 70 | 126 | 12 | parcels (67), sales (31), court (1), tax (10), other (17) | other (12) |
 | MS | 82 | 9 | 15 | 1 | recorder (3), tax (12) | parcels (1) |
-| MT | 56 | 18 | 20 | 2 | recorder (5), court (1), tax (14) | parcels (1), other (1) |
+| MT | 56 | 20 | 22 | 2 | recorder (5), court (1), tax (16) | parcels (1), other (1) |
 | NC | 100 | 38 | 62 | 5 | parcels (3), recorder (9), sales (11), tax (30), liens (1), other (8) | parcels (1), sales (1), tax (1), other (2) |
 | ND | 53 | 35 | 56 | 3 | parcels (24), sales (2), tax (29), other (1) | parcels (2), other (1) |
 | NE | 93 | 73 | 104 | 4 | parcels (37), recorder (62), sales (3), tax (1), other (1) | parcels (1), sales (1), tax (2) |
@@ -1687,7 +1687,9 @@ Cost model as the source rows state it: free (3664). Adapters never log in or pa
 | Park County | 30067 | Tax | `mt.park.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Powell County | 30077 | Tax | `mt.powell.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Prairie County | 30079 | Tax | `mt.prairie.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Sanders County | 30089 | Tax | `mt.sanders.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Silver Bow County | 30093 | Tax | `mt.silver_bow.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Stillwater County | 30095 | Tax | `mt.stillwater.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Sweet Grass County | 30097 | Tax | `mt.sweet_grass.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Teton County | 30099 | Tax | `mt.teton.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Yellowstone County | 30111 | Court cases | `mt.yellowstone.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |

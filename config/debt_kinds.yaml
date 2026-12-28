@@ -816,7 +816,9 @@ sources:
   mt.lewis_and_clark.delinquent_taxes: tax_delinquency
   mt.park.delinquent_taxes: tax_delinquency
   mt.powell.delinquent_taxes: tax_delinquency
+  mt.sanders.delinquent_taxes: tax_delinquency
   mt.silver_bow.delinquent_taxes: tax_delinquency
+  mt.stillwater.delinquent_taxes: tax_delinquency
   mt.sweet_grass.delinquent_taxes: tax_delinquency
   mt.daniels.delinquent_taxes: tax_delinquency
   mt.prairie.delinquent_taxes: tax_delinquency

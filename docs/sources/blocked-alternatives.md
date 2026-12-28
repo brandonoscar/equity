@@ -601,9 +601,11 @@ Not built:
 | SC | Fairfield | the layer has no owner names. |
 | MI, MO, UT, KS, NC, TX | Midland MI delinquent (273) and foreclosures (14), Franklin MO tax sales 2023 and 2024, Sevier UT, McPherson, Harvey and Franklin KS, Burke and Rocky Mount NC, Paris TX | tax-sale layers of a few rows, or years old. |
 
-## Large counties with no debt list, checked 2026-12-28
+## Counties with no debt list, checked 2026-12-28
 
-Built: `sc.florence.delinquent_tax_sale` (717 parcels and 263 mobile homes).
+Built: `sc.florence.delinquent_tax_sale` (717 parcels and 263 mobile homes),
+`mt.stillwater.delinquent_taxes` (636 accounts, $638,639.05) and `mt.sanders.delinquent_taxes`
+(208 accounts, $342,513.96).
 
 | County | What it posts | Why not |
 |---|---|---|
@@ -617,3 +619,13 @@ Built: `sc.florence.delinquent_tax_sale` (717 parcels and 263 mobile homes).
 | Redwood MN | 2026 delinquent list | The file is gone from the county's new site |
 | Marin CA | Power-to-sell notice of 2024 | Two years old; no sale scheduled |
 | Davis UT | Minutes of the May 2026 sale | Results of parcels sold, not a list of debts |
+| Saline KS | Tax foreclosure petition list (120 items, updated November 10, 2026) | The site answers its pages with a bot check ("Just a moment..."), so its terms cannot be read |
+| Buffalo NE | 2026 delinquent tax list | The site's disclaimer prohibits commercial use without the county's written consent |
+| Greene MO | 2026 tax sale delinquent property list | The list says "for research purposes only" and prohibits any use the Collector has not authorized |
+| Pierce WA | Foreclosure parcel list with owners and tax owed | Taken down after each sale; the 2027 list is due by the end of August 2027 |
+| Mayes, Bryan, Beckham OK | June 2026 resale notices on oktaxrolls.com | The resale is over: parcels were redeemed or sold |
+| Flathead MT | Delinquent real estate and personal property tax lists | robots.txt bars `/smbstorage`, the folder both files are in |
+| Glacier MT, Newton GA | Delinquent tax lists | The sites answer 403 to every request, robots.txt included |
+| Knox TN | Tax Sale 25 results and confirming decree (June 2026) | Results of parcels sold, not a list of debts; the next sale's list is published when the court sets a date |
+| Warren OH | Auditor's 2026 delinquent tax list | robots.txt bars ClaudeBot by name from the whole site |
+| Dodge WI | October 2026 in rem petition (48 parcels) | The page answers with a bot check |
