@@ -11,11 +11,12 @@ from __future__ import annotations
 import contextlib
 import json
 import os
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
 
-from equity import lake, lake_sync
+from equity import lake, lake_sync, source_lock
 from equity.lake_sync import Store, pull_state, push
 
 from .loader_sim import play
@@ -289,3 +290,24 @@ def test_two_real_builds_of_one_source(tmp_path: Path, monkeypatch: pytest.Monke
     monkeypatch.setattr(lake, "LAKE", tmp_path / "one")
     lake.replay("test.tiny", raw_dir=tmp_path / "raw")
     assert push(make_store(bucket), tmp_path / "one").behind == {}
+
+
+def test_a_machine_that_slept_looks_at_its_lock_again(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The time since the last look was read from a clock that stands still while a machine is
+    suspended, so a loader that slept past its lock went on storing."""
+    now = [datetime(2026, 1, 10, tzinfo=UTC)]
+    looks: list[datetime] = []
+    lock = source_lock.Lock(SRC, 1, "me", "t", "", "")
+    monkeypatch.setattr(source_lock, "_now", lambda: now[0])
+    monkeypatch.setattr(source_lock, "keep", lambda *a: looks.append(now[0]) or lock)
+    (tmp_path / SRC).mkdir()
+    guard = lake_sync.Guard(make_store(FakeBucket()), tmp_path / SRC, "me")
+    guard.hold()
+    now[0] += timedelta(minutes=9)
+    guard.hold()
+    assert len(looks) == 1
+    now[0] += timedelta(hours=4)  # asleep: no program ran, and no other clock moved
+    guard.hold()
+    assert len(looks) == 2
