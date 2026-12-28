@@ -8,7 +8,7 @@ from pathlib import Path
 import duckdb
 import pytest
 
-from equity import search_timing
+from equity import search, search_timing
 from equity.search_index import connect
 from equity.search_timing import KINDS, differing, drop_file_cache, fingerprint, main, pick, run
 
@@ -116,3 +116,21 @@ def test_fingerprint_ignores_order_of_sets_and_the_cache_drop_can_fail(
     assert drop_file_cache() is False
     monkeypatch.setattr(search_timing, "DROP_CACHES", tmp_path / "drop")
     assert drop_file_cache() is True
+
+
+def test_a_capped_search_gives_the_same_names_every_time(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    con = connect(tmp_path / "c.duckdb")
+    con.execute("""
+        INSERT INTO names SELECT 'oh.t.parcels', 'p' || i, n, 'person', NULL, name_key(n), '39049',
+            NULL, NULL FROM (SELECT i, 'TESTOWNER ' || chr(65 + i // 25) || chr(65 + i % 25)
+                || 'XQ' AS n FROM (SELECT i::INTEGER AS i FROM range(300) r(i)))""")
+    con.execute("""
+        CREATE OR REPLACE TABLE name_words AS SELECT DISTINCT unnest(string_split(name_key, ' '))
+            AS word, name_key, source_id FROM names""")
+    monkeypatch.setattr(search, "_CAPPED", search._CAPPED.replace(str(search.MAX_CANDIDATES), "20"))
+    want = search.candidate_keys(con, "TESTOWNER ZZTOP")
+    con.execute("CREATE OR REPLACE TABLE name_words AS SELECT * FROM name_words ORDER BY random()")
+    assert search.candidate_keys(con, "TESTOWNER ZZTOP") == want
+    assert len(want) == 21  # the cut, and the name searched for

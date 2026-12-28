@@ -562,20 +562,16 @@ def build_parts(sel: Selector, ctx: Ctx) -> list[Part] | None:
         if k == "owner_type":
             frm = "owner_types o"
             cond = f"regexp_matches(o.owner_type, '{pat}', 'i')"
-            detail, day, names = "'owner type: ' || o.owner_type", "NULL::DATE", ""
-            fits = cond
+            detail, day = "'owner type: ' || o.owner_type", "NULL::DATE"
         else:
             frm = "owners o"
             cond = f"regexp_matches(upper(n.raw_name), '{pat}')"
             detail, day = "'owner of record named ' || n.raw_name", "o.observed_on"
-            names = fits = cond
+        fits = cond  # _owners reads it for a few sources at a time, never with a second filter
+        # on the source: with two, the pattern is tried on every source's names (9 s, not 1)
         only = ctx.within(None, national=False)  # these rows take their source's state
         if only is not None:
             cond += f" AND o.source_id IN {_lit(only)} AND n.source_id IN {_lit(only)}"
-            # a join, so the pattern is tried on these sources' names, not the country's
-            names = names and (
-                f"n.source_id IN (SELECT source_id FROM sources WHERE source_id IN {_lit(only)}) "  # noqa: S608
-                f"AND {names}")  # fmt: skip
         return [
             Part(
                 f"""
@@ -585,12 +581,16 @@ def build_parts(sel: Selector, ctx: Ctx) -> list[Part] | None:
             FROM {frm} JOIN names n USING (source_id, party_id) JOIN sources s USING (source_id)
             WHERE {cond}
         """,  # noqa: S608
-                (k, names or fits),
+                (k, fits),
                 only,
             )  # noqa: RUF100, S608
         ]
     if k == "assessment_ratio":
         gap = float(sel.params["min_gap_points"])
+        mine = ""
+        if ctx.state not in (None, "NY", "CT"):  # rows of another state: its owners' parcels
+            mine = ("AND v.parcel_uid IN (SELECT parcel_uid FROM owners WHERE source_id IN "  # noqa: S608
+                    f"{_lit(ctx.within(None, national=False) or [])})")  # fmt: skip
         return [
             _parcel_part(f"""
             WITH pv AS (
@@ -600,7 +600,7 @@ def build_parts(sel: Selector, ctx: Ctx) -> list[Part] | None:
                 FROM parcel_values v JOIN parcels p USING (source_id, parcel_uid)
                 JOIN addresses a ON a.address_id = p.situs_address_id
                 WHERE split_part(v.source_id, '.', 1) IN ('ny', 'ct')
-                  AND v.assessed_value > 0 AND v.appraised_total > 0
+                  AND v.assessed_value > 0 AND v.appraised_total > 0 {mine}
             ), r AS (
                 SELECT split_part(source_id, '.', 1) AS st, upper(trim(geo_name)) AS city, year,
                        max(ratio_pct) AS ratio_pct
@@ -940,6 +940,8 @@ def _owners(con: duckdb.DuckDBPyConnection, part: Part, where: str, params: list
     """The first `limit` owners of a name or a type. Rows sort by day, then source, then party,
     so whole sources are read in that order (a few, then more) until they give enough rows, and
     of each only the first parties, whose names are looked up last."""
+    from equity.search_index import by_key
+
     kind, cond = part.base or ("", "")
     table, day = ("owners", "observed_on") if kind == "owner_name" else (
         "owner_types", "NULL::DATE")  # fmt: skip
@@ -963,10 +965,13 @@ def _owners(con: duckdb.DuckDBPyConnection, part: Part, where: str, params: list
         these = f"source_id IN (SELECT source_id FROM sources WHERE source_id IN {some})"  # noqa: S608
         pairs = ", ".join(f"({_day(d)}, {_lit([str(src)])[1:-1]})" for d, src, _n in batch)
         if kind == "owner_name":
-            fits = f"SELECT * FROM names n WHERE n.{these} AND {cond}{mine}"  # noqa: S608
-            if not _temp(con, "_page_fits", fits):
+            fits = f"SELECT source_id, party_id FROM names n WHERE n.{these} AND {cond}{mine}"  # noqa: S608
+            if not (n := _temp(con, "_page_fits", fits)):
                 continue
             of = "(source_id, party_id) IN (SELECT (source_id, party_id) FROM _page_fits)"
+            if n <= LITERALS:
+                found = con.execute("SELECT DISTINCT party_id FROM _page_fits").fetchall()
+                of += f" AND o.{by_key(con, table, 'party_id', (str(x[0]) for x in found))}"
         else:
             of = f"{cond}{mine}"
         _temp(
@@ -995,11 +1000,7 @@ def _first_owners(con: duckdb.DuckDBPyConnection, part: Part, table: str, day: s
                     _page_{table} ORDER BY {order} LIMIT 1 OFFSET {n})) AND (source_id, party_id) IN
                     (SELECT (source_id, party_id) FROM _page_{table} ORDER BY {order}
                      LIMIT 1 OFFSET {n})""")  # noqa: S608
-        if table == "owners":
-            _temp(con, "_page_names", "SELECT * FROM _page_fits WHERE party_id IN "  # noqa: S608
-                                      f"(SELECT party_id FROM _page_{table})")  # fmt: skip
-        else:
-            _cut(con, "names", "party_id", f"SELECT party_id FROM _page_{table}")  # noqa: S608
+        _cut(con, "names", "party_id", f"SELECT party_id FROM _page_{table}")  # noqa: S608
         rows = _rows(con, part.sql, where, params, limit, _with([table, "names"]))
         if len(rows) >= limit or not cut:
             return rows

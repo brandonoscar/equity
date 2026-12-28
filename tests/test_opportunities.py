@@ -516,7 +516,8 @@ def test_reading_the_newest_records_first_gives_the_whole_tables_answer(
         idx.execute(f"""
             INSERT INTO owners (source_id, party_id, parcel_uid, observed_on) SELECT
                    '{src}', 'e' || (i * 11) % 60, '39001-E' || (i % 40 + k),
-                   CASE i % 3 WHEN 0 THEN NULL ELSE DATE '2026-01-01' + ({j} % 3 + i % 3)::INTEGER END
+                   CASE i % 3 WHEN 0 THEN NULL
+                        ELSE DATE '2026-01-01' + ({j} % 3 + i % 3)::INTEGER END
             FROM range(60) t(i), range(2) u(k)""")
         idx.execute(f"""
             INSERT INTO owner_types (source_id, party_id, parcel_uid, owner_type) SELECT
@@ -525,9 +526,23 @@ def test_reading_the_newest_records_first_gives_the_whole_tables_answer(
     idx.execute(f"""
         INSERT INTO tax_delinquencies (source_id, parcel_uid, observed_on) SELECT '{PAR}',
                '39001-E' || i, CASE WHEN i < 30 THEN DATE '2026-02-01' END FROM range(60) t(i)""")
+    # New York parcels assessed over their town's ratio, some owned in Ohio's records too
+    ny = "ny.testtown.parcels"
+    idx.execute("INSERT INTO sources (source_id, state, version, indexed_at) "
+                f"VALUES ('{ny}', 'NY', 'v', now())")  # fmt: skip
+    idx.execute("INSERT INTO addresses (address_id, city, state) VALUES ('ny', 'Testtown', 'NY')")
+    idx.execute("INSERT INTO parcels (source_id, parcel_uid, situs_address_id) "
+                f"SELECT '{ny}', '39001-E' || i, 'ny' FROM range(41) t(i)")  # fmt: skip
+    idx.execute(f"""
+        INSERT INTO parcel_values (source_id, parcel_uid, tax_year, assessed_value,
+            appraised_total) SELECT '{ny}', '39001-E' || i, 2025, i, 40 FROM range(41) t(i)""")
+    idx.execute("INSERT INTO assessment_ratios (source_id, geo_name, year, ratio_kind, "
+                "property_class, ratio_pct) VALUES ('ny.testratios', 'TESTTOWN', 2025, "
+                "'equalized_ratio', 'all', 30)")  # fmt: skip
+    assert category_rows(idx, "overpaid_property_taxes", "OH")["rows"]
     for cat in ("money_judgments", "mechanics_liens", "tax_liens", "charged_off_business_loans",
                 "dormant_mortgages", "bankruptcy_claims", "inherited_property",
-                "abandoned_property"):  # fmt: skip
+                "abandoned_property", "overpaid_property_taxes"):  # fmt: skip
         for state, name in ((None, None), ("OH", None), ("PA", None), ("FL", None),
                             (None, "Testowner Z4"), ("OH", "Testowner Z4")):  # fmt: skip
             for limit in (1, 7, 60):

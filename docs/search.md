@@ -307,11 +307,23 @@ beside part of the "before" run, so its cold times are high; the warm ones compa
 | a category | 17 of 36 failed | 7.1 s (60.9) | 17 of 36 failed | 3.4 s (54.9) |
 
 17 of the 36 category questions (18 categories, in Ohio and in every state) used to fill the
-memory and then the disk (2.6 GB free) and answer nothing. All 36 now answer. The 19 that did answer went
-from up to 40 s to at most 6.5 s warm. Slowest now, warm: abandoned property in every state (55 s),
-overpaid property taxes (34 s) and inherited property (33 s). On a
-machine just started, with none of the file in memory (55 MB/s disk), the first overpaid-taxes question took 539 s;
-the next took 34 s. No lookup filters by county, so none was timed.
+memory and then the disk (2.6 GB free) and answer nothing. All 36 now answer. The 19 that did
+answer went from up to 40 s to at most 6.5 s warm. The slowest left were every-state questions;
+they now pick the first rows before any name is read (below). Each category asked once, before
+and now:
+
+| Category | Every state | One state, median (slowest) |
+|---|---|---|
+| Abandoned property | 60 s, now 16 s | 13.7 s (44), now 6.4 s (26) |
+| Inherited property | 38 s, now 5 s | 7.0 s (24), now 3.0 s (7) |
+| Overpaid property taxes | 37 s, now 14 s | 8.5 s (30), now 1.7 s (14) |
+| Tax liens | 37 s, now 15 s | 14.3 s (40), now 7.4 s (17) |
+| Tax deeds | 17 s, now 3 s | 0.1 s (17), now 0.1 s (6) |
+
+These five and patents (no rows in this index) gave the same rows before and now in all 318
+questions: each category in every state together and in each of 52. On a machine just started,
+with none of the file in memory (55 MB/s disk), the first overpaid-taxes question took 539 s,
+before this last change. No lookup filters by county, so none was timed.
 
 Every answer is the same as before, but for one that was never stable: a case's judgment types
 were listed in no fixed order. For the 17 that failed, the old code with 13 GB finished 6, all
@@ -323,6 +335,10 @@ matching record instead of the newest. What made the difference:
   hundred. They are the answer when the last row shown comes before every record left out;
   else ten times as many are read, then all (`opportunities._newest`). A list dated one day, or
   not dated, is read in the order of its parties, as it is shown.
+- **Owners of a name or type: whole sources at a time.** Such rows sort by day, source and party,
+  so the most recently observed sources come first; their matching names are read until they give enough
+  rows, not all 273M names (`opportunities._owners`). A one-day or undated list of documents is
+  read by the first parties of its first source (`_who_first`).
 - **`at_names_unlinked`**, stored with the locators: the 371 sources that name somebody outside
   their documents and cases. A category looked through every name to find that out (17 s). It
   takes about a minute to store. An index without it answers the same, slower.
@@ -686,6 +702,9 @@ what the record says. `--limit` applies per rule. A rule whose owner parameter i
 many years make a mortgage dormant; how far above the town ratio counts as over-assessed) is
 not run and is listed under `skipped` as "parameter not set". Creditor roles and government
 names are never tagged, and restricted debt kinds never come back.
+
+A rule shows its first rows (25, or `--limit`), newest first. When it has more, `cut` in the
+answer names the rule and the text output says "cut: the first 25 are shown".
 
 `--show <ref>` and `--parcel <id>` carry `categories`: each category the record's own
 documents, cases, list entries and matcher rows (and, for a party, the parcels it owns) fall
