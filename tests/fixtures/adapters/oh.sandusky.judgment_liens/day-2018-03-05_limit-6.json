@@ -1,0 +1,227 @@
+{
+ "cases": [
+  {
+   "amount": "",
+   "cause": "",
+   "claimed": "$0.00",
+   "docket": [
+    {
+     "day": "02/25/2019",
+     "text": "AND SATISFACTION OF LIEN FILED."
+    },
+    {
+     "day": "02/28/2018",
+     "text": "CERTIFICATE OF JUDGMENT FILED FROM TEST MUNICIPAL COURT TEST1300532 JUDGMENT RENDERED ON 1/29/2014 IN THE AMOUNT OF $13,470.49 WITH 0% INTEREST AND $99.00 IN COURT COSTS. CLERK FEE OF $50.00 PAID BY TEST FOR TEST TEST. TEST"
+    }
+   ],
+   "filed": "03/05/2018",
+   "judged": "",
+   "number": "JL 20180237",
+   "parties": [
+    {
+     "address": "8956 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 529911",
+     "outcome": "",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "6335 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 37E729",
+     "outcome": "",
+     "side": "Defendant"
+    }
+   ],
+   "rate": "",
+   "satisfied": ""
+  },
+  {
+   "amount": "",
+   "cause": "",
+   "claimed": "$0.00",
+   "docket": [
+    {
+     "day": "06/21/2021",
+     "text": "AND SATISFACTION OF LIEN FILED."
+    },
+    {
+     "day": "02/28/2018",
+     "text": "CERTIFICATE OF JUDGMENT FILED FROM TEST MUNICIPAL COURT TEST TEST1700535 JUDGMENT RENDERED ON 11/6/2017 IN THE AMOUNT OF $623.56 WITH 4% INTEREST TEST ON 11/6/2017 WITH $124.00 TEST TEST COURT COSTS. CLERK FEE OF $50.00 PAID BY TEST TEST"
+    }
+   ],
+   "filed": "03/05/2018",
+   "judged": "",
+   "number": "JL 20180238",
+   "parties": [
+    {
+     "address": "8914 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER D235A3 LLC",
+     "outcome": "",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "",
+     "city": "",
+     "name": "",
+     "outcome": "",
+     "side": "Defendant"
+    }
+   ],
+   "rate": "",
+   "satisfied": ""
+  },
+  {
+   "amount": "",
+   "cause": "",
+   "claimed": "$0.00",
+   "docket": [
+    {
+     "day": "04/16/2021",
+     "text": "AND SATISFACTION OF LIEN FILED."
+    },
+    {
+     "day": "02/28/2018",
+     "text": "CERTIFICATE OF JUDGMENT FILED FROM TEST MUNICIPAL COURT 1700537 JUDGMENT RENDERED ON 11/6/2017 IN THE AMOUNT OF $605.26 WITH 4% INTEREST TEST ON 11/6/2017 AND $124.00 IN TEST TEST COSTS. CLERK FEE OF $50.00 PAID BY TEST TEST & TEST"
+    }
+   ],
+   "filed": "03/05/2018",
+   "judged": "",
+   "number": "JL 20180239",
+   "parties": [
+    {
+     "address": "8071 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER D235A3 LLC",
+     "outcome": "",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "1939 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER D2A1BE",
+     "outcome": "",
+     "side": "Defendant"
+    }
+   ],
+   "rate": "",
+   "satisfied": ""
+  },
+  {
+   "amount": "",
+   "cause": "",
+   "claimed": "$0.00",
+   "docket": [
+    {
+     "day": "02/28/2018",
+     "text": "CERTIFICATE OF JUDGMENT FILED FROM TEST TEST COURT TEST1300014 JUDGMENT RENDERED ON 2/26/2013 IN THE AMOUNT OF $1460.67 WITH 3% INTEREST TEST ON 2/26/2013 AND $141.00 IN TEST TEST COSTS. CLERK FEE OF $55.00 PAID BY TEST TEST TEST"
+    }
+   ],
+   "filed": "03/05/2018",
+   "judged": "",
+   "number": "JL 20180240",
+   "parties": [
+    {
+     "address": "8948 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 0DDE3A NA",
+     "outcome": "",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "5289 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 9CAFDE",
+     "outcome": "",
+     "side": "Defendant"
+    },
+    {
+     "address": "2274 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 4FAFFD LLC",
+     "outcome": "",
+     "side": "Defendant"
+    }
+   ],
+   "rate": "",
+   "satisfied": ""
+  },
+  {
+   "amount": "",
+   "cause": "",
+   "claimed": "$0.00",
+   "docket": [
+    {
+     "day": "03/05/2018",
+     "text": "CERTIFICATE OF JUDGMENT FILED FROM TEST MUNICIPAL COURT TEST TEST NUMBER TEST 1700314 JUDGMENT RENDERED ON 8/16/17 IN THE TEST TEST OF $1150.00 WITH 4% INTEREST TEST 8/16/17 PLUS $234.00 COURT COSTS. CLERK FEES $50.00 PAID BY TEST TEST."
+    }
+   ],
+   "filed": "03/05/2018",
+   "judged": "",
+   "number": "JL 20180241",
+   "parties": [
+    {
+     "address": "3795 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 811761",
+     "outcome": "",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "7666 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 8F24C2",
+     "outcome": "",
+     "side": "Defendant"
+    }
+   ],
+   "rate": "",
+   "satisfied": ""
+  },
+  {
+   "amount": "",
+   "cause": "",
+   "claimed": "$0.00",
+   "docket": [
+    {
+     "day": "06/26/2023",
+     "text": "AND SATISFACTION OF LIEN FILED."
+    },
+    {
+     "day": "03/05/2018",
+     "text": "CERTIFICATE OF JUDGMENT FILED FROM TEST COUNTY COURT #1 TEST 17TEST308 JUDGMENT RENDERED ON 1/26/2018 IN THE AMOUNT OF $2,598.68 WITH 0% INTEREST AND $100.00 IN COURT COSTS. TEST TEST FEE OF $55.00 PAID BY TEST TEST TEST & TEST"
+    }
+   ],
+   "filed": "03/05/2018",
+   "judged": "",
+   "number": "JL 20180242",
+   "parties": [
+    {
+     "address": "5709 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER BD5D7B NA",
+     "outcome": "",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "6146 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 6D097E",
+     "outcome": "",
+     "side": "Defendant"
+    }
+   ],
+   "rate": "",
+   "satisfied": ""
+  }
+ ],
+ "cases_opened": 6,
+ "day": "2018-03-05",
+ "left_out": {
+  "creditor": 0,
+  "no_judgment": 0
+ },
+ "listed": 12,
+ "total": 12
+}
