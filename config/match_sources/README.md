@@ -1,8 +1,8 @@
 # Extra sources for the weekly match
 
 One file per run, named after its key in `STATES` (`src/equity/matching/resolve.py`), such as
-`debtors/FL.yaml`, `courts/UT.yaml` or `owners/PA-ALLEGHENY.yaml`. Each is added to that run's own list when the
-matcher starts. A mistake (an unknown run, a source the run already reads, a missing
+`debtors/FL.yaml`, `courts/UT.yaml` or `owners/PA-ALLEGHENY.yaml`. Each is added to that run's own
+list when the matcher starts. A mistake (an unknown run, a source the run already reads, a missing
 `doc_types`) stops the matcher with the file's name.
 
 `debtors/<RUN>.yaml`:
