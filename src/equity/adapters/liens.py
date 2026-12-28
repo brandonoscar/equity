@@ -86,6 +86,13 @@ Config keys:
                       repeats the one before (at most max_pages, default 100)
   postback_grid       listing: the name of an ASP.NET grid on the page: its page 2, 3, ... are
                       read by posting the form back, as its page links do
+  options             listing: {select, url, into, since}: the page at `url` has a drop-down (the
+                      <select> with that name) whose options are the pages to read: `url` with
+                      '{option}' = the option's value, its text read as a date into the field
+                      `into`; dates before `since` are not read. Newest first
+  latest_listing      listing: {key, date, first}: a sale listed again under a later date is one
+                      sale: only the rows of each key's latest date are kept, and `first` is set
+                      to the first date that listed it
   post                listing: {form field: value}: the page is read with a form POST of these
                       fields instead of a GET (a search button that answers with the whole list)
   row_key             listing: fields joined with '-' into the field `row_key`, set only when
@@ -589,7 +596,7 @@ from equity.adapters.pdf_centered import centered_rows
 from equity.adapters.pdf_lists import TOLERANCE, pdf_lines, pdf_rows
 from equity.adapters.pdf_table import Text, page_texts, pdf_engine, pdf_table, pdf_text
 from equity.adapters.rows import RecordContext, canonical_json
-from equity.adapters.sale_listings import PARSERS, json_rows
+from equity.adapters.sale_listings import PARSERS, json_rows, latest_rows, select_dates
 from equity.adapters.socrata import SocrataQuery, fetch_all
 from equity.adapters.state_parcels import (
     county_from_spec,
@@ -803,6 +810,10 @@ def load_lien_config(path: Path) -> LienConfig:
         raise LienConfigError(f"{path.name}: partition must be year, month, none or oid")
     if data.get("partition") == "oid" and (api != "arcgis" or "layer_url" not in data):
         raise LienConfigError(f"{path.name}: partition oid needs api arcgis and layer_url")
+    for name, keys in (("options", {"select", "url", "into", "since"}),
+                       ("latest_listing", {"key", "date", "first"})):  # fmt: skip
+        if name in data and (api != "listing" or set(data[name] or {}) != keys):
+            raise LienConfigError(f"{path.name}: {name} needs api listing and {sorted(keys)}")
     if api == "gsa_export" and (
         data["export"] not in GSA_SEARCH or ("date_fields" in data) != ("first_day" in data)
     ):
@@ -2655,7 +2666,9 @@ class LienAdapter(Adapter):
         site = (self.config.get("sites") or {}).get(key)
         many = isinstance(site, dict) and bool(site.get("all"))
         rows: list[dict[str, Any]] = []
-        for template in urls:
+        spec = self.config.get("options")
+        dates = self._option_pages(urls[0], spec) if spec else {}
+        for template in dates or urls:
             pages = range(1, int(self.config.get("max_pages", 100)) + 1)
             before: list[dict[str, Any]] | None = None
             for n in pages if "{page}" in template else [0]:
@@ -2667,7 +2680,8 @@ class LienAdapter(Adapter):
                 if not got or got == before:
                     break
                 before = got
-                rows += [{**r, "listing_url": url, **({"county": county} if county else {})}
+                day = {str(spec["into"]): dates[template]} if spec else {}
+                rows += [{**r, "listing_url": url, **({"county": county} if county else {}), **day}
                          for r in got]  # fmt: skip
                 if limit and len(rows) >= limit:
                     break
@@ -2691,7 +2705,21 @@ class LienAdapter(Adapter):
                 r.update({f"{split['prefix']}{k}": v for k, v in addr.items()})
             for f in self.config.get("us_dates") or ():
                 r[f] = us_date(r.get(f))
+        if self.config.get("latest_listing"):
+            rows = latest_rows(rows, self.config["latest_listing"])
         return rows[:limit] if limit else rows
+
+    def _option_pages(self, url: str, spec: Mapping[str, Any]) -> dict[str, str]:
+        """{page url: ISO date} for each dated option of the page's drop-down, newest first."""
+        resp = self.client.get(url)
+        if resp.status != 200:
+            raise LienConfigError(f"{self.source_id}: HTTP {resp.status} from {resp.url}")
+        found = select_dates(resp.content, str(spec["select"]))
+        if not found:
+            raise LienConfigError(f"{self.source_id}: no dates in drop-down {spec['select']!r}")
+        kept = [x for x in found.items() if x[1] >= str(spec["since"])]
+        newest = sorted(kept, key=lambda x: x[1], reverse=True)
+        return {str(spec["url"]).replace("{option}", o): day for o, day in newest}
 
     def fetch(self, request: FetchRequest) -> Fetched:
         limit = request.params.get("limit")

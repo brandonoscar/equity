@@ -1,0 +1,263 @@
+{
+ "cases": [
+  {
+   "case_id": "9000001",
+   "court": "Justice of the Peace Pct #6",
+   "dispositions": [
+    {
+     "amount": "2,931.15",
+     "awarded_against": [
+      "TESTOWNER DCE314"
+     ],
+     "awarded_to": [
+      "TESTOWNER 361EE5 INC"
+     ],
+     "date": "06/14/2024",
+     "label": "Default Judgment to Plaintiff"
+    }
+   ],
+   "events": [],
+   "filed": "04/10/2024",
+   "number": "TEST-0001",
+   "parties": [
+    {
+     "address": "",
+     "city_state_zip": "",
+     "name": "TESTOWNER DCE314",
+     "role": "Defendant"
+    },
+    {
+     "address": "",
+     "city_state_zip": "",
+     "name": "TESTOWNER 361EE5 INC",
+     "role": "Plaintiff"
+    }
+   ],
+   "status": "Disposed",
+   "type": "Debt Claims"
+  },
+  {
+   "case_id": "9000002",
+   "court": "Justice of the Peace Pct #4",
+   "dispositions": [
+    {
+     "amount": "20,000.00",
+     "awarded_against": [
+      "TESTOWNER EEC069 LLC"
+     ],
+     "awarded_to": [
+      "TESTOWNER ADAC82"
+     ],
+     "date": "07/31/2024",
+     "label": "Default Judgment to Plaintiff"
+    }
+   ],
+   "events": [],
+   "filed": "04/10/2024",
+   "number": "TEST-0002",
+   "parties": [
+    {
+     "address": "",
+     "city_state_zip": "",
+     "name": "TESTOWNER EEC069 LLC",
+     "role": "Defendant"
+    },
+    {
+     "address": "252 TEST ST",
+     "city_state_zip": "TESTVILLE, TX 75000",
+     "name": "TESTOWNER A2C35F",
+     "role": "Plaintiff"
+    },
+    {
+     "address": "252 TEST ST",
+     "city_state_zip": "TESTVILLE, TX 75000",
+     "name": "TESTOWNER 470B81",
+     "role": "Plaintiff"
+    }
+   ],
+   "status": "Disposed",
+   "type": "Small Claims"
+  },
+  {
+   "case_id": "9000003",
+   "court": "Justice of the Peace Pct #3",
+   "dispositions": [
+    {
+     "amount": "4,004.00",
+     "awarded_against": [
+      "TESTOWNER DA54D1"
+     ],
+     "awarded_to": [
+      "TESTOWNER 4094D6"
+     ],
+     "date": "05/23/2024",
+     "label": "Default Judgment to Plaintiff"
+    }
+   ],
+   "events": [],
+   "filed": "04/10/2024",
+   "number": "TEST-0003",
+   "parties": [
+    {
+     "address": "",
+     "city_state_zip": "",
+     "name": "TESTOWNER E54FDB LLC",
+     "role": "Defendant"
+    },
+    {
+     "address": "",
+     "city_state_zip": "",
+     "name": "TESTOWNER D658D1",
+     "role": "Defendant"
+    },
+    {
+     "address": "",
+     "city_state_zip": "",
+     "name": "TESTOWNER 18ADE1",
+     "role": "Defendant"
+    },
+    {
+     "address": "1968 TEST ST",
+     "city_state_zip": "TESTVILLE, TX 75000",
+     "name": "TESTOWNER 4094D6",
+     "role": "Plaintiff"
+    }
+   ],
+   "status": "Disposed",
+   "type": "Evictions"
+  },
+  {
+   "case_id": "9000004",
+   "court": "Justice of the Peace Pct #3",
+   "dispositions": [
+    {
+     "amount": "2,479.00",
+     "awarded_against": [
+      "TESTOWNER 6DC357"
+     ],
+     "awarded_to": [
+      "TESTOWNER E480FD"
+     ],
+     "date": "04/25/2024",
+     "label": "Default Judgment to Plaintiff"
+    }
+   ],
+   "events": [],
+   "filed": "04/10/2024",
+   "number": "TEST-0004",
+   "parties": [
+    {
+     "address": "",
+     "city_state_zip": "",
+     "name": "TESTOWNER 6DC357",
+     "role": "Defendant"
+    },
+    {
+     "address": "2425 TEST ST",
+     "city_state_zip": "TESTVILLE, TX 75000",
+     "name": "TESTOWNER E480FD",
+     "role": "Plaintiff"
+    }
+   ],
+   "status": "Disposed",
+   "type": "Evictions"
+  },
+  {
+   "case_id": "9000005",
+   "court": "Justice of the Peace Pct #3",
+   "dispositions": [
+    {
+     "amount": "1,926.00",
+     "awarded_against": [
+      "TESTOWNER 206479"
+     ],
+     "awarded_to": [
+      "TESTOWNER E480FD"
+     ],
+     "date": "04/25/2024",
+     "label": "Judgment for Plaintiff"
+    }
+   ],
+   "events": [
+    {
+     "date": "05/02/2024",
+     "label": "Release of Judgment"
+    }
+   ],
+   "filed": "04/10/2024",
+   "number": "TEST-0005",
+   "parties": [
+    {
+     "address": "",
+     "city_state_zip": "",
+     "name": "TESTOWNER 206479",
+     "role": "Defendant"
+    },
+    {
+     "address": "2425 TEST ST",
+     "city_state_zip": "TESTVILLE, TX 75000",
+     "name": "TESTOWNER E480FD",
+     "role": "Plaintiff"
+    }
+   ],
+   "status": "Release of Judgment",
+   "type": "Evictions"
+  },
+  {
+   "case_id": "9000006",
+   "court": "Justice of the Peace Pct #6",
+   "dispositions": [
+    {
+     "amount": "1,941.10",
+     "awarded_against": [
+      "TESTOWNER 7ADF5D"
+     ],
+     "awarded_to": [
+      "TESTOWNER 747A51"
+     ],
+     "date": "04/29/2024",
+     "label": "Default Judgment to Plaintiff"
+    }
+   ],
+   "events": [
+    {
+     "date": "05/08/2024",
+     "label": "Writ of Execution Issued"
+    }
+   ],
+   "filed": "04/10/2024",
+   "number": "TEST-0006",
+   "parties": [
+    {
+     "address": "",
+     "city_state_zip": "",
+     "name": "TESTOWNER 7ADF5D",
+     "role": "Defendant"
+    },
+    {
+     "address": "3071 TEST ST",
+     "city_state_zip": "TESTVILLE, TX 75000",
+     "name": "TESTOWNER 747A51",
+     "role": "Plaintiff"
+    }
+   ],
+   "status": "Disposed",
+   "type": "Evictions"
+  }
+ ],
+ "day": "2024-04-10",
+ "kept": 6,
+ "listed": {
+  "------ All JP Courts ------": 172
+ },
+ "skipped_statuses": {
+  "Dismissed": 95,
+  "Dismissed - WOP": 2,
+  "Dismissed for Want of Prosecution": 2,
+  "Non-Suit": 2,
+  "Nonsuit": 2
+ },
+ "skipped_types": {
+  "Occupational License Hearing": 1
+ }
+}
