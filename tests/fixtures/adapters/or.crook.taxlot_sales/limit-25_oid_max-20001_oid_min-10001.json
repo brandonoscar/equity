@@ -2,18 +2,6 @@
  "layer": "https://gis.crookcountyor.gov/server/rest/services/OpenData/TaxlotandTables/MapServer/6",
  "rows": [
   {
-   "ACCOUNT": "12352",
-   "BOOK": 2014,
-   "GRANTEE_NAME": "TESTOWNER 98379C",
-   "GRANTOR_NAME": "TESTOWNER A326D6",
-   "MAPTAXLOT": "131534BD06700",
-   "NUMBER": 263612,
-   "OBJECTID": 10001,
-   "SALES_DATE": 1403827200000,
-   "SALES_PRICE": 113000.0,
-   "SALE_ID": "-6877"
-  },
-  {
    "ACCOUNT": "15155",
    "BOOK": 2014,
    "GRANTEE_NAME": "TESTOWNER ADECFD",
@@ -84,18 +72,6 @@
    "SALES_DATE": 1404086400000,
    "SALES_PRICE": 105000.0,
    "SALE_ID": "-6862"
-  },
-  {
-   "ACCOUNT": "14186",
-   "BOOK": 2014,
-   "GRANTEE_NAME": "TESTOWNER A0A018",
-   "GRANTOR_NAME": "TESTOWNER 74E9E3",
-   "MAPTAXLOT": "141629AC04500",
-   "NUMBER": 263665,
-   "OBJECTID": 10008,
-   "SALES_DATE": 1404172800000,
-   "SALES_PRICE": 221900.0,
-   "SALE_ID": "-6860"
   },
   {
    "ACCOUNT": "14643",

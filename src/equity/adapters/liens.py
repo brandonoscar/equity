@@ -1076,19 +1076,7 @@ def _cell_text(value: Any) -> str:
     return str(value)
 
 
-_HIDDEN_INPUT = re.compile(r"<input\b[^>]*\btype=\"hidden\"[^>]*>", re.IGNORECASE)
-_ATTR = re.compile(r'\b(name|value)="([^"]*)"')
 EXPORT_URL = re.compile(r'"ExportUrlBase":"([^"]+)"')
-
-
-def form_hidden_fields(page: str) -> dict[str, str]:
-    """An ASP.NET form's hidden fields (__VIEWSTATE, __EVENTVALIDATION, ...), unescaped."""
-    out: dict[str, str] = {}
-    for tag in _HIDDEN_INPUT.findall(page):
-        attrs = dict(_ATTR.findall(tag))
-        if "name" in attrs:
-            out[html.unescape(attrs["name"])] = html.unescape(attrs.get("value", ""))
-    return out
 
 
 def xlsx_table(content: bytes, sheet: int = 0) -> list[list[str]]:
@@ -2282,8 +2270,9 @@ class LienAdapter(Adapter):
         page_text = page.content.decode("utf-8", errors="replace")
         # Relative links resolve against the page's <base href> when it has one, as browsers
         # resolve them (Cobb County's page links its PDF relative to its base).
-        base_tag = re.search(r"""<base\s[^>]*href\s*=\s*["']([^"']+)["']""", page_text,
-                             re.IGNORECASE)
+        base_tag = re.search(
+            r"""<base\s[^>]*href\s*=\s*["']([^"']+)["']""", page_text, re.IGNORECASE
+        )
         base = urllib.parse.urljoin(page_url, base_tag.group(1)) if base_tag else page_url
         out: list[tuple[str, str]] = []
         for link in re.finditer(r"""href\s*=\s*["']([^"']+)["']""", page_text, re.IGNORECASE):
@@ -2499,8 +2488,10 @@ class LienAdapter(Adapter):
         for step in spec.get("steps") or ():
             if page.status != 200:
                 break
-            fields = {**form_hidden_fields(page.content.decode("utf-8", "replace")),
-                      **{str(k): str(v).replace("{today}", today) for k, v in step.items()}}
+            fields = {
+                **form_hidden_fields(page.content.decode("utf-8", "replace")),
+                **{str(k): str(v).replace("{today}", today) for k, v in step.items()},
+            }
             page = self.client.post_form(url, fields)
         if page.status != 200:
             raise LienConfigError(f"{self.source_id}: HTTP {page.status} from {page.url}")
@@ -2508,8 +2499,9 @@ class LienAdapter(Adapter):
         if m is None:
             raise LienConfigError(f"{self.source_id}: no report export link on {url}")
         base = m.group(1).replace("\\u0026", "&")
-        return self.client.get(urllib.parse.urljoin(url, base)
-                               + str(spec.get("format", "EXCELOPENXML")))
+        return self.client.get(
+            urllib.parse.urljoin(url, base) + str(spec.get("format", "EXCELOPENXML"))
+        )
 
     def _file_rows(self, content: bytes, name: str | None = None) -> list[dict[str, Any]]:
         """Rows of a downloaded workbook, text file or page with Excel and M/D/YYYY dates as
