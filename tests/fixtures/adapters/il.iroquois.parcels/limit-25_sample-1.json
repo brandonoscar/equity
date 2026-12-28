@@ -1,0 +1,181 @@
+{
+ "attributes": [
+  {
+   "ClassCode": "0021",
+   "OBJECTID": 1,
+   "Owner": "TESTOWNER FBC6EF",
+   "ParcelNumber": "08-02-100-001",
+   "SiteAddress": " "
+  },
+  {
+   "ClassCode": "0040",
+   "OBJECTID": 2,
+   "Owner": "TESTOWNER E4AAFB",
+   "ParcelNumber": "06-27-100-002",
+   "SiteAddress": "3382 TEST ST"
+  },
+  {
+   "ClassCode": "0021",
+   "OBJECTID": 3,
+   "Owner": "TESTOWNER 54653F",
+   "ParcelNumber": "25-01-100-007",
+   "SiteAddress": " "
+  },
+  {
+   "ClassCode": "0021",
+   "OBJECTID": 4,
+   "Owner": "TESTOWNER 0E44AE",
+   "ParcelNumber": "25-01-100-008",
+   "SiteAddress": " "
+  },
+  {
+   "ClassCode": "0011",
+   "OBJECTID": 5,
+   "Owner": "TESTOWNER 0E44AE",
+   "ParcelNumber": "25-01-201-004",
+   "SiteAddress": "6390 TEST ST"
+  },
+  {
+   "ClassCode": "0040",
+   "OBJECTID": 6,
+   "Owner": "TESTOWNER FB27F2",
+   "ParcelNumber": "25-01-226-006",
+   "SiteAddress": "785 TEST ST"
+  },
+  {
+   "ClassCode": "0021",
+   "OBJECTID": 7,
+   "Owner": "TESTOWNER 1AF9C0",
+   "ParcelNumber": "06-27-200-001",
+   "SiteAddress": " "
+  },
+  {
+   "ClassCode": "0040",
+   "OBJECTID": 8,
+   "Owner": "TESTOWNER BE5D38",
+   "ParcelNumber": "25-01-227-016",
+   "SiteAddress": "7081 TEST ST"
+  },
+  {
+   "ClassCode": "0030",
+   "OBJECTID": 9,
+   "Owner": "TESTOWNER B0A6A1 CORP",
+   "ParcelNumber": "25-01-227-020",
+   "SiteAddress": " "
+  },
+  {
+   "ClassCode": "0040",
+   "OBJECTID": 10,
+   "Owner": "TESTOWNER A00EBE",
+   "ParcelNumber": "25-01-227-021",
+   "SiteAddress": "4001 TEST ST"
+  },
+  {
+   "ClassCode": "0040",
+   "OBJECTID": 11,
+   "Owner": "TESTOWNER A65668 LLC",
+   "ParcelNumber": "25-01-228-002",
+   "SiteAddress": "5850 TEST ST"
+  },
+  {
+   "ClassCode": "0040",
+   "OBJECTID": 12,
+   "Owner": "TESTOWNER D43572",
+   "ParcelNumber": "25-01-228-008",
+   "SiteAddress": "8607 TEST ST"
+  },
+  {
+   "ClassCode": "0040",
+   "OBJECTID": 13,
+   "Owner": "TESTOWNER C92508",
+   "ParcelNumber": "25-01-228-006",
+   "SiteAddress": "1847 TEST ST"
+  },
+  {
+   "ClassCode": "0021",
+   "OBJECTID": 14,
+   "Owner": "TESTOWNER 970D1A",
+   "ParcelNumber": "25-01-251-001",
+   "SiteAddress": " "
+  },
+  {
+   "ClassCode": "0011",
+   "OBJECTID": 15,
+   "Owner": "TESTOWNER A04012",
+   "ParcelNumber": "25-01-300-002",
+   "SiteAddress": "8817 TEST ST"
+  },
+  {
+   "ClassCode": "0011",
+   "OBJECTID": 16,
+   "Owner": "TESTOWNER 9A4D03",
+   "ParcelNumber": "06-27-200-004",
+   "SiteAddress": "3466 TEST ST"
+  },
+  {
+   "ClassCode": "0070",
+   "OBJECTID": 17,
+   "Owner": "TESTOWNER 158CD7",
+   "ParcelNumber": "25-02-200-004",
+   "SiteAddress": " "
+  },
+  {
+   "ClassCode": "0021",
+   "OBJECTID": 18,
+   "Owner": "TESTOWNER 9C0FCE",
+   "ParcelNumber": "25-02-300-001",
+   "SiteAddress": " "
+  },
+  {
+   "ClassCode": "0040",
+   "OBJECTID": 19,
+   "Owner": "TESTOWNER 303A28",
+   "ParcelNumber": "25-02-426-003",
+   "SiteAddress": "4587 TEST ST"
+  },
+  {
+   "ClassCode": "0040",
+   "OBJECTID": 20,
+   "Owner": "TESTOWNER 887677",
+   "ParcelNumber": "25-03-100-008",
+   "SiteAddress": "8356 TEST ST"
+  },
+  {
+   "ClassCode": "0021",
+   "OBJECTID": 21,
+   "Owner": "TESTOWNER B8DBC2",
+   "ParcelNumber": "25-04-400-003",
+   "SiteAddress": " "
+  },
+  {
+   "ClassCode": "0070",
+   "OBJECTID": 23,
+   "Owner": "TESTOWNER A46863",
+   "ParcelNumber": "25-05-101-001",
+   "SiteAddress": " "
+  },
+  {
+   "ClassCode": "0090",
+   "OBJECTID": 24,
+   "Owner": "TESTOWNER 59B196",
+   "ParcelNumber": "25-05-102-001",
+   "SiteAddress": " "
+  },
+  {
+   "ClassCode": "0070",
+   "OBJECTID": 25,
+   "Owner": "TESTOWNER F3C76D LLC",
+   "ParcelNumber": "25-05-104-001",
+   "SiteAddress": "2379 TEST ST"
+  },
+  {
+   "ClassCode": "0070",
+   "OBJECTID": 26,
+   "Owner": "TESTOWNER 94C2AF",
+   "ParcelNumber": "25-05-104-017",
+   "SiteAddress": " "
+  }
+ ],
+ "layer": "https://services6.arcgis.com/6FZQl5a5SiSFMv8P/arcgis/rest/services/Parcels/FeatureServer/0",
+ "where": "(Owner IS NOT NULL AND Owner <> '') AND (1=1)"
+}

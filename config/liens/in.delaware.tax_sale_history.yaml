@@ -32,7 +32,7 @@ parcel: {kind: pin, field: Property_ID, county_fips: "18035"}   # state parcel n
 extra_pii: [Property_Address]
 terms:
   url: https://www.arcgis.com/home/item.html?id=abfd545082614bbc8fd825f5fb94231b
-  summary: "Muncie Land Bank, Inc. (owner z_gullion) public ArcGIS Online layer, free, no login; this item has no licenseInfo and no description (read 2026-12-28). The same owner's 2026 results item says informational only and no redistribution without written permission: treated the same here. services6.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed)."
+  summary: "Muncie Land Bank, Inc. (owner z_gullion) public ArcGIS Online layer, free, no login; this item has no licenseInfo and no description (read 2026-12-28). The same owner's 2026 results item bars reproducing the compilation without written permission, so this source is paused (config/paused_sources.yaml). services6.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed)."
   robots_checked_on: 2026-12-28
   checked_on: 2026-12-28
   cost_model: free

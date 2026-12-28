@@ -1,0 +1,37 @@
+source_id: wa.jefferson.parcels
+state: WA
+# Jefferson County (WA) 'Tax Parcels' MapServer layer 4 of the OpenData service on the county's
+# own ArcGIS Server (published as open data under CC BY 4.0; 32,830 rows on 2026-12-14, Down_Date
+# 2026-12-10): owner name, owner type, DOR land-use code and the Assessor's certified market
+# values. PIN_STRING (the 9-digit parcel number) is filled on every row; a grouped count found
+# no repeats (any would go to the lowest OBJECTID).
+# Owner_Name is empty on 747 rows (as many rows have no AV_Year or CertifiedFMV_Year) and
+# carries no 'C/O', 'ATTN' or 'CARE OF' text. Owner_Type is the roll's owner-type code (I 25,784, B 3,181,
+# G 2,322, N 793, C 2), mapped as published.
+# The site address is not mapped: Situs_Addr starts with a '0 ' placeholder house number on 542
+# of its 20,402 filled rows, which would give vacant lots on one road a false shared address.
+# The mailing address is not mapped: only Mailing_Line2 ('CITY,ST', no street or ZIP) is
+# published.
+layer_url: https://gisweb.jeffcowa.us/server/rest/services/OpenData/OpenData/MapServer/4
+order_by: OBJECTID
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 3.1
+county: {constant: "031"}
+use_restrictions: [attribution_required, no_commercial_name_address_lists, no_resale]
+fields:
+  parcel_id: PIN_STRING  # '944400215' (PIN is the same number)
+  owner1: Owner_Name
+  owner_type: Owner_Type
+  land_use_code: Land_Use    # '1100'
+  land_use_desc: LU_Desc     # '1100 - Residential - House w/wo ADU'
+  land_value: CFMV_Land
+  bldg_value: CFMV_Imps
+  total_value: CFMV_Total
+  tax_year: CertifiedFMV_Year
+value_basis: "CFMV_Land / CFMV_Imps / CFMV_Total = the Assessor's certified fair market land, improvement and total values (Washington assesses at 100% of true and fair value, RCW 84.40.030) for CertifiedFMV_Year (2025 on every row with a roll record on 2026-12-14), mapped as tax_year: the certified assessment year. CTaxable_Total (taxable value) is for a different year (AV_Year 2026) and is not mapped, to keep one year per assessment. No deed fields: Sale_Reet is the real estate excise tax affidavit number (not a recording number), Sale_Deed a deed-type code and Sale_Date the last sale date, which stops at 2024-12-31, so the sale is not mapped as the last deed. No homestead or zoning fields; Legal_Desc, Tax_Code and the neighborhood / subdivision codes are not mapped."
+terms:
+  url: https://gisdata-jeffcowa.opendata.arcgis.com/
+  summary: "Jefferson County (WA) public ArcGIS Server MapServer OpenData/OpenData (layer 4 'Tax Parcels') on gisweb.jeffcowa.us, free, no login, token or fee. Per the 2026-12-14 research notes the county open-data hub (gisdata-jeffcowa) publishes the parcel data under Creative Commons Attribution 4.0 (CC BY 4.0, DCAT modified 2026-05-26): reuse is allowed with attribution to Jefferson County, recorded as attribution_required. Washington's Public Records Act, RCW 42.56.070(8), bars agencies from providing lists of individuals for commercial purposes: recorded as no_commercial_name_address_lists and no_resale (as for the other WA counties). gisweb.jeffcowa.us/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

@@ -1,0 +1,137 @@
+# Sources this project no longer reads, because the site's terms, licence or robots.txt do not
+# fit how the project collects or uses them (owner, 2026-12-28).
+#
+# Nothing reads the site of a source listed here: `equity.lake build|run|plan`, the hosted loader
+# (`lake hosts`), the refresh, the nightly health check and `equity.ingest` all leave it alone
+# (equity.paused). The list stops reading only; it removes nothing. To resume a source, take it
+# out of this list with the owner's yes.
+#
+# `says` is this project's short reading of the text, not a legal conclusion. `sure`: high = the
+# text was read again on checked_on, or names this use outright; medium = read earlier, or its
+# reach to this data is a judgement.
+pauses:
+  # robots.txt closes the whole site to Claude's crawler by name (owner's rule of 2026-12-17:
+  # a bar where it closes the paths used). The configs were written when only `*` was read.
+  - sources: [ne.lancaster.parcels, ne.lancaster.recent_sales]
+    says: "robots.txt closes the whole site to ClaudeBot"
+    published: "robots.txt of the Lincoln and Lancaster County map server"
+    sure: high
+    checked_on: 2026-12-28
+  - sources: [va.lynchburg.building_permits, va.lynchburg.code_violations, va.lynchburg.last_sale,
+              va.lynchburg_city.last_sale, va.lynchburg_city.parcels]
+    says: "robots.txt closes the whole site to ClaudeBot"
+    published: "robots.txt of the City of Lynchburg map server"
+    sure: high
+    checked_on: 2026-12-28
+  - sources: [mi.kalamazoo.parcels]
+    says: "robots.txt closes the whole site to ClaudeBot"
+    published: "robots.txt of the Kalamazoo County map server"
+    sure: high
+    checked_on: 2026-12-28
+  - sources: [tx.smith.parcels]
+    says: "robots.txt closes the whole site to ClaudeBot"
+    published: "robots.txt of the Smith County Appraisal District site"
+    sure: high
+    checked_on: 2026-12-28
+  - sources: [mo.st_francois.delinquent_taxes]
+    says: "robots.txt closes the whole site to ClaudeBot"
+    published: "robots.txt of the St. Francois County site"
+    sure: high
+    checked_on: 2026-12-28
+  - sources: [nc.mecklenburg.building_permits]
+    says: "robots.txt closes the whole site to ClaudeBot"
+    published: "robots.txt of the Mecklenburg County map server"
+    sure: high
+    checked_on: 2026-12-28
+
+  # Noncommercial or personal use only.
+  - sources: [ca.san_luis_obispo.defaulted_tax]
+    says: "the site's material is for noncommercial use by the public"
+    published: "the county site's Conditions of Use"
+    sure: high
+    checked_on: 2026-12-28
+  # Nine of this source's 16 county sites are barred: Carroll, Cass, Crawford, Grant, Harrison,
+  # Noble and Randolph (the state portal's terms), Kosciusko and Whitley (their own terms). The
+  # whole source waits, because one rebuild covers all 16.
+  - sources: [in.county_sites.tax_sales]
+    says: "nine of 16 county sites: personal or noncommercial use only; the state portal also bars
+      copying into a retrieval system"
+    published: "the Indiana state portal's Terms of Use; Kosciusko and Whitley counties' own"
+    sure: high
+    checked_on: 2026-12-28
+  - sources: [in.grant.sheriff_sales, in.morgan.sheriff_sales]
+    says: "personal use only; no copying into a retrieval system, no commercial use"
+    published: "the Indiana state portal's Terms of Use"
+    sure: high
+    checked_on: 2026-12-28
+
+  # No copy without the publisher's written consent.
+  - sources: [ga.richmond.parcels, ga.richmond.property_sales]
+    says: "the data may not be sold or reproduced for any reason without written consent"
+    published: "the licence of Augusta's map service"
+    sure: high
+    checked_on: 2026-12-28
+  - sources: [nj.monmouth.parcels]
+    says: "no part may be reproduced by any means without written authorization"
+    published: "the county map office's Terms of Use, linked from the parcel layer"
+    sure: medium
+    checked_on: 2026-11-24
+  - sources: [in.delaware.tax_sale_results]
+    says: "the compilation may not be reproduced without written permission"
+    published: "the licence of the Muncie Land Bank's layer"
+    sure: high
+    checked_on: 2026-12-28
+  - sources: [in.delaware.tax_sale_results_2025, in.delaware.tax_sale_history]
+    says: "earlier editions of the same compilation; these two layers print no licence of their own"
+    published: "the licence of the Muncie Land Bank's 2026 layer"
+    sure: medium
+    checked_on: 2026-12-28
+
+  # For the government's own use only.
+  - sources: [az.maricopa.delinquent_tax_parcels, az.maricopa.unsold_tax_liens]
+    says: "county internal use only; outside use needs written authorization; no commercial intent"
+    published: "the licence of the county's lien layers"
+    sure: medium
+    checked_on: 2026-11-23
+  - sources: [tn.owners.parcels]
+    says: "meant for state agencies with approved access"
+    published: "the description of the state Comptroller's parcel layer"
+    sure: medium
+    checked_on: 2026-12-28
+
+  # The licence rules out collection work, which is what this project's lists are for.
+  - sources: [ny.albany.delinquent_parcels]
+    says: "not for use with collection or enforcement"
+    published: "the licence of the county's delinquent parcel layer"
+    sure: high
+    checked_on: 2026-11-28
+
+  # Whoever takes the data agrees not to use lists of people for commercial purposes.
+  - sources: [wa.king.rp_sales]
+    says: "the download asks for agreement not to use lists of people for commercial purposes"
+    published: "the notice on the Assessor's download page"
+    sure: high
+    checked_on: 2026-12-13
+  - sources: [wa.snohomish.parcels]
+    says: "using the data agrees not to use lists of people for any commercial purpose"
+    published: "the Terms of Use on the county's parcel layer"
+    sure: high
+    checked_on: 2026-12-28
+  - sources: [wa.thurston.last_sale, wa.thurston.parcels]
+    says: "the data may not be used to make sales leads of property owners"
+    published: "the Terms of Use on the county's parcel layer"
+    sure: high
+    checked_on: 2026-12-28
+
+  # Ruled out by an earlier session, with no adapter on main. Listed so that no branch
+  # brings them back.
+  - sources: [co.denver.delinquent_real_property, fl.sumter.excess_funds]
+    says: "an earlier session found that the site's terms bar this use; the text was not kept"
+    published: "session report of 2026-12-24"
+    sure: medium
+    checked_on: 2026-12-24
+  - sources: [ky.bowling_green.code_fines]
+    says: "no reuse without the city's written permission"
+    published: "the city's site policies page"
+    sure: high
+    checked_on: 2026-12-28
