@@ -64,8 +64,8 @@ from equity.lake_sync import DEFAULT_URL, Body, Store, Transport, urllib_transpo
 KEEP_DAYS = 30
 # The search index can be rebuilt from the lake and locks lapse: left out unless named.
 REBUILDABLE = ("_search_index", "_locks")
-# What the owner approved, once and for all runs: $33 at the storage provider's $0.09 per GB.
-READ_LIMIT = 366_000_000_000
+# What the owner approved, once and for all runs: $35 at the storage provider's $0.09 per GB.
+READ_LIMIT = 388_000_000_000
 READS = "_reads"  # the vault's folder with one record per run: the bytes it may have read
 BLOCK = 256_000_000  # bytes set aside in the vault at a time
 OVERHEAD = 1_000  # counted for each request, for its headers

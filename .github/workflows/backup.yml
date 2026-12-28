@@ -44,7 +44,7 @@ jobs:
       SHARD: ${{ matrix.shard }}
       # All runs together stop at the limit in equity.backup (READ_LIMIT); one run of named
       # sources stops at 10 GB.
-      MAX_GB: ${{ inputs.sources != '' && 10 || 366 }}
+      MAX_GB: ${{ inputs.sources != '' && 10 || 388 }}
     steps:
       - name: check inputs
         run: |
