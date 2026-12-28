@@ -27,7 +27,6 @@ go out without one (a proxy that injects the key, as in the cloud session, still
 from __future__ import annotations
 
 import argparse
-import fcntl
 import hashlib
 import http.client
 import json
@@ -46,7 +45,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from functools import cache
 from pathlib import Path
-from typing import Any
+from typing import IO, Any
 
 DEFAULT_URL = "https://xxdygfwpeijrrpggqpbi.supabase.co/storage/v1"
 BUCKET = "lake"
@@ -397,6 +396,19 @@ def another_fetch(marker: str, other: str) -> bool:
     return bool(a.get("build") != b.get("build"))
 
 
+def _try_lock(fh: IO[str]) -> None:
+    """Take the system's lock on an open file; OSError when another program holds it. The matcher
+    imports this module on Windows too, which has no fcntl."""
+    if sys.platform == "win32":
+        import msvcrt
+
+        msvcrt.locking(fh.fileno(), msvcrt.LK_NBLCK, 1)
+    else:
+        import fcntl
+
+        fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+
 @contextmanager
 def _folder(store: Store, src: Path) -> Iterator[None]:
     """One push or pull-state of a source at a time on this machine: each reads the folder and
@@ -405,9 +417,9 @@ def _folder(store: Store, src: Path) -> Iterator[None]:
     with (src.parent / f".{src.name}.lock").open("w") as fh:
         while True:
             try:
-                fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                _try_lock(fh)
                 break
-            except BlockingIOError:
+            except (BlockingIOError, PermissionError):  # Linux's answer, Windows's
                 store.sleep(1)
         yield
 
