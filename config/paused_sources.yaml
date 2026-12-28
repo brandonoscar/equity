@@ -94,6 +94,13 @@ pauses:
     sure: medium
     checked_on: 2026-12-28
 
+  # The licence rules out collection work, which is what this project's lists are for.
+  - sources: [ny.albany.delinquent_parcels]
+    says: "not for use with collection or enforcement"
+    published: "the licence of the county's delinquent parcel layer"
+    sure: high
+    checked_on: 2026-11-28
+
   # Whoever takes the data agrees not to use lists of people for commercial purposes.
   - sources: [wa.king.rp_sales]
     says: "the download asks for agreement not to use lists of people for commercial purposes"
