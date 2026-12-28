@@ -1,0 +1,33 @@
+source_id: sc.georgetown.delinquent_tax_sale
+state: SC
+county_fips: "45043"   # Georgetown County
+# Georgetown County Treasurer's '2026 Tax Sale List' (a text PDF, sale of 2026-12-07; 424 real
+# property rows on 2026-12-23): taxpayer name and tax map number, no amount. The mobile home
+# section (123 rows, map numbers ending '.001' and up, with a serial number) is personal
+# property and is not read. A property on the list has unpaid property tax, a first lien on
+# the land (S.C. Code 12-49-10), so each row is TAX_LIEN_STATE dated the day the list was read.
+# The map number is sc.georgetown.parcels ParcelID. The county posts each year's list under a
+# new DocumentCenter number, so the url needs changing each November.
+min_interval_s: 2.0
+api: pdf
+url: https://www.gtcountysc.gov/DocumentCenter/View/4278
+header: Tax Map Number
+pdf_columns:
+  names: [owner, map_number]
+  cuts: [400]
+  require: {map_number: '^\d{2}-[0-9A-Z]{4,5}-\d{3}-\d{2}-\d{2}\s*$'}
+listed_on: listed_on
+date_field: listed_on
+uid: map_number
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Georgetown County delinquent tax sale list
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Georgetown County Treasurer, person_names: false}
+parcel: {kind: pin, field: map_number, county_fips: "45043"}
+terms:
+  url: https://www.gtcountysc.gov/408/Tax-Sale
+  summary: "Georgetown County SC tax sale page (gtcountysc.gov, CivicPlus), the 2026 tax sale list as a free PDF, no login, CAPTCHA or fee. The tax sale page states no use restriction; the site's copyright page is empty (read 2026-12-23). robots.txt disallows only CivicPlus admin, search and calendar paths for all agents, not /DocumentCenter/View/."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

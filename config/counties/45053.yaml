@@ -1,0 +1,33 @@
+source_id: sc.jasper.parcels
+state: SC
+# Jasper County (SC) tax parcels, the City of Hardeeville's public hosted layer 'Jasper County
+# Parcels View' ('All parcels located within Jasper County'; 20,257 polygons and 19,509 parcel
+# numbers on 2026-12-23, edited 2026-10-22; an owner on 19,620): owner name (column Expr3), owner
+# mailing address, deed book and page. The parcel number is printed '029-38 -04-022'; its space is
+# dropped. The mailing ZIP is printed as ten digits, '0299070000'. Its market values and
+# consideration are not mapped: no unit, date or meaning is stated for them.
+layer_url: https://services6.arcgis.com/UXJOITFCLbn0Ibm0/arcgis/rest/services/Jasper_County_Parcels_View/FeatureServer/2
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000
+min_interval_s: 2.0
+county: {constant: "053"}
+fields:
+  parcel_id: TaxPIN
+  owner1: Expr3
+  mail_line1: Address2
+  mail_city: {part_of: Address3, pattern: '^(.+?)\s+[A-Za-z]{2}\s*$'}
+  mail_state: {part_of: Address3, pattern: '\s([A-Za-z]{2})\s*$'}
+  mail_zip: {part_of: ZipCode, pattern: '^0(?!00000)([0-9]{5})[0-9]{4}$'}
+  situs_line1: [StreetNumberE911, StreetNameE911]
+  situs_state: {const: SC}
+  deed_book: DeedBook
+  deed_page: DeedPage
+extra_pii: [Address3]   # mostly 'TOWN ST', but some rows hold a name
+value_basis: "NO VALUES: TotMarketAppr, TotMarketAcres, TotMarketBldgs and TotMarketLots carry no description of what they measure, so none is mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=8052edccbcb84a858e68929d2b67caac
+  summary: "'Jasper County Parcels View', a public hosted feature service on ArcGIS Online in the City of Hardeeville's organization, no login, token or fee. licenseInfo, credits and copyright text are empty (read 2026-12-23); no use restriction found. services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

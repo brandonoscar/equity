@@ -1,0 +1,51 @@
+source_id: sc.pickens.foreclosure_sales
+state: SC
+county_fips: "45077"   # Pickens County
+# Pickens County Master-in-Equity monthly foreclosure sale rosters, one text-layer PDF a sale
+# (38 on the page from January 2024 to February 2027, read 2026-12-23): case number, caption,
+# property address, tax map number and what happened (SOLD TO ..., CANCELLED). Columns are read by
+# x position. The tax map number ('4171-00-27-1259') is the sc.pickens.parcels PIN format. Rows
+# are dated the day the roster says it was updated and typed LIS_PENDENS, as the other
+# foreclosure sale lists are; a cancelled sale stays on its roster, so a row says a foreclosure
+# sale was set, not that it was held, and a case put off to a later month gives a row for each
+# roster. Not read: the 2023 rosters and the deficiency re-sale lists (their columns sit
+# elsewhere), and a few rows whose plaintiff is printed in the case number's column.
+api: pdf
+min_interval_s: 2.0
+url: https://www.co.pickens.sc.us/JANUARY%202027%20-%2012.11.26.pdf
+link_from:
+  page: https://www.co.pickens.sc.us/departments/master_in_equity/sales_rosters.php
+  pattern: '(?i)/((?:(?!def)[^/])*20(?:2[4-9]|[3-9]\d)(?:(?!def)[^/])*)\.pdf\?t=\d+$'
+  all: true
+header: CASE NO
+pdf_blocks:
+  start: '^\d{1,3}\.\s*20\d\d\s*-?\s*CP'
+  run_sep: " "
+  doc_run_sep: ""
+  regions: {case: [20, 130], caption: [130, 285], property: [285, 390], tms: [390, 490], status: [490, 9999]}
+  fields:
+    case_no: {region: case, pattern: '(20\d\d)[\s-]*(CP)[\s-]*(\d\d)[\s-]*(\d{5})', join: '-'}
+    # a case at the foot of a page runs into the next page's heading ('APRIL 6, 2026 PICKENS COUNTY ...')
+    plaintiff: {region: caption, pattern: '^(.+?)\s+VS?\.?\s+\S'}
+    defendant: {region: caption, pattern: '^.+?\s+VS?\.?\s+(.+?)(?:,?\s+et\.?\s*al\b.*?)?(?:\s+(?:JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER)\s+\d{1,2}\b.*)?$'}
+    tms: {region: tms, pattern: '^\s*(\d{4})[\s-]*(\d\d)[\s-]*(\d\d)[\s-]*(\d{4})', join: '-'}
+    status: {region: status, pattern: '^(.+)$'}   # SOLD ..., CANCELLED, a bid: kept, not mapped
+  doc_fields:
+    updated: 'Updated\s*(?:[A-Z][a-z]+day)?\s*,?\s*([A-Z][a-z]+)\s*(\d{1,2})\s*,\s*(\d{4})'
+  require: [case_no, plaintiff, defendant]
+text_dates: [updated]
+date_field: updated
+uid: [case_no, updated]
+doc_type: LIS_PENDENS
+doc_type_raw: Pickens County Master-in-Equity foreclosure sale roster
+parties:
+  - {role: creditor, name: plaintiff}
+  - {role: debtor, name: defendant}
+parcel: {kind: pin, field: tms, county_fips: "45077"}
+extra_pii: [status]
+terms:
+  url: https://www.co.pickens.sc.us/departments/master_in_equity/sales_rosters.php
+  summary: "Pickens County SC Master-in-Equity sales roster page and its PDFs, public, no login, CAPTCHA or fee. The site links only a privacy policy (/about_us/privacy_policy.php), which states no restriction on reuse or automated access, and no terms of use (read 2026-12-23). robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
