@@ -277,3 +277,37 @@ def test_one_number_printed_two_ways_is_not_a_collision(tmp_path: Path) -> None:
     )
     assert got["roll_numbers_from_two_printed"] == 0
     assert got["one_to_one"]
+
+
+# One made-up number per committed rule, in the list's format, and the roll's format it must
+# become. Every committed rule needs one (test below), so a rule can't go in untested.
+NE_PAD = ("12345678", "012345678")
+NE_POINT = ("1234500", "0012345.00")
+EXAMPLES: dict[str, tuple[str, str]] = {
+    "21111": ("25999900990000", "999900990000"),
+    "29195": ("0102030405060070080", "01-02-03-04-05-060-070.080"),
+    "27015": ("00100200300400", "001.002.003.00.400"),
+    "17081": ("12-34-567-890", "1234567890"),
+    "17005": ("12-34-567-890", "1234567890"),
+    "01087": ("1234567890123.456", "1234567890123456"),
+    "06017": ("123-456-789-000", "123456789"),
+    "45075": ("01230004005006", "0123-00-04-005.006"),
+    **{c: NE_PAD for c in ("31153", "31157", "31041", "31035", "31017", "31181", "31007")},
+    **{c: NE_POINT for c in ("31129", "31061", "31037", "31121", "31137", "31099", "31049")},
+}
+
+
+def test_every_committed_rule_has_an_example() -> None:
+    assert sorted(r["county"] for r in pc.load_rules()) == sorted(EXAMPLES)
+
+
+@pytest.mark.parametrize("rule", pc.load_rules(), ids=lambda r: r["county"])
+def test_each_committed_rule_turns_its_list_format_into_the_roll_format(
+    rule: dict[str, Any],
+) -> None:
+    printed, roll = EXAMPLES[rule["county"]]
+    assert printed != roll  # as printed it would not join
+    assert pc.rewrite(printed, rule["steps"]) == roll
+    con = duckdb.connect()
+    sql = pc.sql_rewrite("?", rule["steps"])
+    assert con.execute(f"SELECT {sql}", [printed] * sql.count("?")).fetchall()[0][0] == roll
