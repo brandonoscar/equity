@@ -328,6 +328,25 @@ matching record instead of the newest. What made the difference:
   and addresses by id (`at_addresses_address_id`, new: 0.8 GB). `addresses` is sorted by id, but
   300 of them lie all over it.
 
+**Saved searches over the index** (`config/searches/`, `over: index`; second run, 4 GB, the
+state with the most to read; the machine had 1.8 GB of disk free):
+
+| Saved search | State | Before | Now | Rows |
+|---|---|---|---|---|
+| `lender_sued_mortgagor` | FL | failed, disk full | 31 s | 52 |
+| `debtor_holds_mortgage_or_contract` | FL | failed, disk full | 34 s | 12,725 |
+| `debtor_plaintiff_pending` | FL | 13 s | 12 s (not changed) | 14,648 |
+| `tax_lien_vs_value` | PA | 3.8 s | 3.3 s | 169,788 |
+| `upcoming_sale_with_junior` | all tried | under 0.1 s | under 0.1 s | 0: this copy has no scheduled sale |
+
+The two that failed did so in every state tried, even one with nothing to find: they listed the
+parcels of every document in the index to look up a few. They now start from the state's few
+matching names and read only those documents. The old SQL, given only Florida's records, returns
+the same rows in the same order; so do 400 sets of made-up records with parcels, owners and
+releases, which Florida's mortgages here lack (none is tied to a parcel). `tax_lien_vs_value`
+added its amounts in no fixed order, so the last digits of a sum, and with them the order of
+rows, changed between runs: the sum is now rounded to the cent.
+
 Before the uncapped all-words candidates and `word_edits`, one-typo name recall at this size was
 0.68 (a typo in a surname held by 100,000 names fell outside the capped lists), and fetching
 every record of all 500 scored names put the median at 3.4 s; records are now fetched one score
