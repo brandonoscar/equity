@@ -790,6 +790,7 @@ sources:
   nc.wilkesboro.tax_liens_2025: tax_delinquency
   or.lake.tax_foreclosures: tax_delinquency
   ky.lawrenceburg.city_delinquent_taxes: tax_delinquency
+  ky.radcliff.city_delinquent_taxes: tax_delinquency
   ky.owensboro.city_delinquent_taxes: tax_delinquency
   ky.leitchfield.city_delinquent_taxes: tax_delinquency
   wi.milwaukee.delinquent_personal_property: tax_delinquency  # business personal property
@@ -1347,6 +1348,7 @@ sources:
   mn.sibley.delinquent_taxes: tax_delinquency
   oh.wood.delinquent_water_sewer: utility_lien
   ca.el_dorado.south_tahoe_delinquent_water_sewer: utility_lien
+  ca.calaveras.water_district_delinquent_charges: utility_lien
   ca.tuolumne.groveland_delinquent_charges: utility_lien
   oh.kent.delinquent_utility_charges: utility_lien
   ca.riverside.weed_abatement_charges: code_enforcement_charge

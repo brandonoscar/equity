@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (3563). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (3565). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -16,7 +16,7 @@ Cost model as the source rows state it: free (3563). Adapters never log in or pa
 | AL | 67 | 31 | 56 | 1 | parcels (28), recorder (2), sales (16), tax (9), liens (1) | tax (1) |
 | AR | 75 | 3 | 8 | 3 | parcels (2), tax (5), liens (1) | parcels (1), tax (1), other (1) |
 | AZ | 15 | 15 | 41 | 0 | parcels (15), recorder (2), sales (3), court (3), tax (7), liens (1), other (10) | — |
-| CA | 58 | 44 | 113 | 13 | parcels (30), recorder (14), sales (1), court (5), tax (20), liens (2), other (41) | parcels (3), tax (3), other (7) |
+| CA | 58 | 44 | 114 | 13 | parcels (30), recorder (14), sales (1), court (5), tax (21), liens (2), other (41) | parcels (3), tax (3), other (7) |
 | CO | 64 | 34 | 60 | 12 | parcels (13), recorder (7), sales (10), court (2), tax (16), other (12) | parcels (1), sales (1), tax (1), liens (1), business (1), other (7) |
 | CT | 8 | 1 | 1 | 10 | tax (1) | parcels (1), sales (1), liens (1), business (1), other (6) |
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
@@ -29,7 +29,7 @@ Cost model as the source rows state it: free (3563). Adapters never log in or pa
 | IL | 102 | 70 | 134 | 6 | parcels (60), recorder (8), sales (19), court (4), tax (22), liens (3), other (18) | sales (1), other (5) |
 | IN | 92 | 13 | 21 | 5 | parcels (4), sales (3), court (4), tax (6), liens (1), other (3) | parcels (2), sales (1), tax (2) |
 | KS | 105 | 31 | 42 | 2 | parcels (26), recorder (1), sales (5), court (1), tax (9) | tax (1), other (1) |
-| KY | 120 | 17 | 37 | 3 | parcels (13), recorder (3), sales (5), court (3), tax (9), liens (3), other (1) | tax (2), other (1) |
+| KY | 120 | 18 | 38 | 3 | parcels (13), recorder (3), sales (5), court (3), tax (10), liens (3), other (1) | tax (2), other (1) |
 | LA | 64 | 22 | 52 | 0 | parcels (19), sales (13), court (2), tax (4), liens (1), other (13) | — |
 | MA | 14 | 8 | 26 | 4 | sales (1), tax (21), liens (1), other (3) | parcels (1), sales (1), tax (2) |
 | MD | 24 | 20 | 48 | 7 | parcels (12), sales (2), court (2), tax (15), liens (1), other (16) | parcels (1), sales (3), liens (1), other (2) |
@@ -253,6 +253,7 @@ Cost model as the source rows state it: free (3563). Adapters never log in or pa
 | Alameda County | 06001 | Other | `ca.berkeley.business_licenses` | api | free | by hand |  |  |  |  |  |
 | Amador County | 06005 | Parcels / owners | `ca.amador.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Calaveras County | 06009 | Recorder index | `ca.calaveras.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Calaveras County | 06009 | Tax | `ca.calaveras.water_district_delinquent_charges` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | Colusa County | 06011 | Parcels / owners | `ca.colusa.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Del Norte County | 06015 | Recorder index | `ca.del_norte.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | El Dorado County | 06017 | Parcels / owners | `ca.el_dorado.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1043,6 +1044,7 @@ Cost model as the source rows state it: free (3563). Adapters never log in or pa
 | Fayette County | 21067 | Recorder index | `ky.fayette.recorder_daily_notebook` | html | free | every 24 h, append |  |  |  |  |  |
 | Fayette County | 21067 | Recorder index | `ky.fayette.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Grayson County | 21085 | Tax | `ky.leitchfield.city_delinquent_taxes` | bulk | free | every 720 h, listing |  |  |  |  |  |
+| Hardin County | 21093 | Tax | `ky.radcliff.city_delinquent_taxes` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | Henderson County | 21101 | Recorder index | `ky.henderson.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Jefferson County | 21111 | Parcels / owners | `ky.jefferson.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Jefferson County | 21111 | Court cases | `ky.jefferson.commissioner_sale_results` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
