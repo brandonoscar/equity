@@ -20,6 +20,13 @@ doc_type: TAX_LIEN_STATE
 doc_type_raw: NYS tax warrant
 amount: warrant_filed_amount
 released_on: warrant_satisfaction_date
+# A closed warrant (status_code Closed) prints one of three dates: satisfaction, vacate or
+# expiration (data.ny.gov on 2026-12-27: 317,762 closed; 204,170 satisfied, 34,290 vacated,
+# 79,302 expired). Each closes the warrant with the reason the Department gives.
+closed_on:
+  - {field: warrant_vacate_date, reason: vacated}
+  - {field: warrant_expiration_date, reason: expired}
+adapter_version: "2"   # 2: vacated and expired warrants closed (closed_on)
 skip_names: ["AND/OR", "AND", "OR", "&"]
 parties:
   - {role: debtor, name: debtor_name_1, address: {line1: [debtor_address_1, debtor_address_2], city: city, state: state, zip: zip_code}}
