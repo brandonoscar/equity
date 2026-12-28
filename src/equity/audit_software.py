@@ -429,12 +429,24 @@ def compare_mortgage(exp: Mapping[str, Any], sw: Mapping[str, Any], city: str) -
     return verdict(misses, checks, unknown, question)
 
 
+# The recorder whose documents the lien order truth is read from, per city; a lien the stack
+# takes from another source (a tax lien sale list, a charges snapshot) is outside that truth.
+RECORDERS = {"NYC": ("ny.nyc.acris.real", "ny.nyc.acris.personal"),
+             "PHL": ("pa.philadelphia.rtt",)}  # fmt: skip
+LIEN_SALE_NOTICES = "ny.nyc.tax_lien_sale"
+
+
 def compare_lien_order(exp: Mapping[str, Any], sw: Mapping[str, Any], city: str) -> dict[str, Any]:
     """Every difference: the order of what both list, open sold tax liens left out, other open
     encumbrances missing or shown released, and mortgages still listed that the records show
     satisfied. A mortgage the public record cannot settle (exp.cannot_know: recorded before
     ACRIS cross-references with no satisfaction found, or a payoff that fits several loans) is
-    no miss when listed: if it is the only difference, the order cannot be known."""
+    no miss when listed: if it is the only difference, the order cannot be known.
+
+    A lien the stack takes from a source other than the recorder is outside the recorded truth
+    and is never called a satisfied mortgage. More than one open NYC tax lien sale notice on the
+    lot is a miss: they are one unpaid tax, listed once per notice. Otherwise such liens leave
+    the order unknown when they are the only difference."""
     if not sw.get("parcel_found"):
         return verdict([("missing_data", f"{city}: parcel not in index")])
     want = [str(x["document_id"]) for x in exp.get("order") or []]
@@ -442,22 +454,26 @@ def compare_lien_order(exp: Mapping[str, Any], sw: Mapping[str, Any], city: str)
     opn = [e for e in sw.get("encumbrances", []) if not e["released"]]
     have = [_doc_id(e["uid"]) for e in opn]
     unsettled = [d for d in have if d in cannot and d not in want]
+    recorded = set(RECORDERS.get(city, ()))
+    lien_types = ("MORTGAGE", "TAX_LIEN_FEDERAL", "TAX_LIEN_STATE")
+    outside = [e for e in opn if e.get("source_id") and e["source_id"] not in recorded
+               and e["doc_type"] in lien_types and _doc_id(e["uid"]) not in want]  # fmt: skip
+    outside_ids = {_doc_id(e["uid"]) for e in outside}
+    notices = [e for e in outside if e["source_id"] == LIEN_SALE_NOTICES]
     extra = [
         d
         for d in have
         if d not in want
         and d not in cannot
-        and any(
-            _doc_id(e["uid"]) == d
-            and e["doc_type"] in ("MORTGAGE", "TAX_LIEN_FEDERAL", "TAX_LIEN_STATE")
-            for e in opn
-        )
+        and d not in outside_ids
+        and any(_doc_id(e["uid"]) == d and e["doc_type"] in lien_types for e in opn)
     ]
     missing = [d for d in want if d not in have]
     common_w = [d for d in want if d in have]
     common_h = [d for d in have if d in want]
     checks = {"expected_open": len(want), "software_open": len(have), "extra_open": len(extra),
               "missing": len(missing), "unsettled_listed": len(unsettled),
+              "other_source_liens": len(outside), "lien_sale_notices": len(notices),
               "first_expected": want[:1], "first_software": have[:1]}  # fmt: skip
     misses: list[tuple[str, str]] = []
     question = None
@@ -481,6 +497,17 @@ def compare_lien_order(exp: Mapping[str, Any], sw: Mapping[str, Any], city: str)
             + ("(the satisfaction names no mortgage)" if city == "PHL"
                else "(its satisfaction or consolidation is not linked)"),
         ))  # fmt: skip
+    if len(notices) > 1:
+        misses.append(("wrong_rule", f"{city}: one unpaid tax is listed as an open lien once per "
+                       "tax lien sale notice (90/60/30/10-day, final), and nothing closes "
+                       "them"))  # fmt: skip
+    if not misses and outside:
+        return {
+            "outcome": "unverifiable",
+            "checks": checks,
+            "cause": f"{city}: the stack lists liens from outside the recorded documents (a tax "
+            "lien sale notice, a charges snapshot), which the recorded record cannot settle",
+        }
     if not misses and unsettled:
         return {
             "outcome": "unverifiable",

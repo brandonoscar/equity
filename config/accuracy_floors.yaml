@@ -8,7 +8,7 @@
 fast:
   title: 0.133
   mortgage: 0.272
-  lien_order: 0.166
+  lien_order: 0.142
   tax_sale: 0.5
   judgment: 0.4
   identity: 0.5

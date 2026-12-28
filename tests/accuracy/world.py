@@ -25,6 +25,8 @@ JUDGMENTS = "ny.testcounty.judgments"
 NO_RECORDER = "oh.testcounty.parcels"  # a county with parcels and no recorded mortgages
 BK = "us.courtlistener.bankruptcy_dockets"
 SOS = "ny.sos.business"
+LIEN_SALE = "ny.nyc.tax_lien_sale"
+DOF_CHARGES = "ny.nyc.dof.past_due_charges"
 
 
 class World:
@@ -556,6 +558,30 @@ def build() -> tuple[World, list[dict[str, Any]]]:
          "the debtor's address is the owner's own on a deed to the lot, graded C", "miss",
          "the debtor's address or ZIP is the owner's own on a deed to the lot, graded C: deed "
          "party addresses are not compared")  # fmt: skip
+
+    # lots 30 and 31: liens the stack takes from outside the recorded documents
+    for n in (30, 31):
+        w.parcel(NYC_PARCELS, nyc(n), f"TESTOWNER LOT{n}", "36061", situs=nyc_zip)
+        w.doc(ACRIS, f"{n}01", "MORTGAGE", "2015-01-01", [("borrower", f"TESTOWNER LOT{n}"),
+              ("lender", "TESTBANK ONE NA")], [nyc(n)], raw="MTGE")  # fmt: skip
+    for uid, cycle, month in (("LS-1", "90 Day Notice", "2024-02-01"),
+                              ("LS-2", "30 Day Notice", "2024-04-01")):  # fmt: skip
+        w.doc(LIEN_SALE, uid, "TAX_LIEN_STATE", month, [], [nyc(30)], raw=cycle)
+    case("nyc-lienorder-lien-sale-notices", "lien_order", {"bbl": lot(30)},
+         {"order": [{"document_id": "3001", "kind": "MTGE"}]},
+         "NYC: one unpaid tax listed once per tax lien sale notice", "miss",
+         "NYC: one unpaid tax is listed as an open lien once per tax lien sale notice "
+         "(90/60/30/10-day, final), and nothing closes them")  # fmt: skip
+    w.doc(DOF_CHARGES, "DOF-1", "TAX_LIEN_STATE", "2026-11-15", [], [nyc(31)],
+          raw="NYC DOF past-due property tax (snapshot 2026-11-15)")  # fmt: skip
+    case(
+        "nyc-lienorder-charges-snapshot",
+        "lien_order",
+        {"bbl": lot(31)},
+        {"order": [{"document_id": "3101", "kind": "MTGE"}]},
+        "NYC: a lien from a charges snapshot, outside the recorded truth",
+        "unverifiable",
+    )
 
     # identity of a company: its active entity and the person named for service of process
     firm = "TESTOWNER XRAY HOLDINGS LLC"
