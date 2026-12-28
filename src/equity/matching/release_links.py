@@ -189,10 +189,12 @@ def _max_matching(
 
 
 def resolve(
-    pairs: Iterable[tuple[str, str, int]],
+    pairs: Iterable[tuple[str, str, int]], basis: dict[int, str] | None = None
 ) -> list[tuple[str, str, str | None, str, int, int]]:
     """Rows (mortgage_uid, status, release_uid, basis, candidates, releases) from candidate
-    pairs (release_uid, mortgage_uid, tie)."""
+    pairs (release_uid, mortgage_uid, tie); basis names each tie (default BASIS). A pair whose
+    tie is above 3 never closes its debt (equity.matching.judgment_releases reuses this)."""
+    names = BASIS if basis is None else basis
     adj: dict[str, list[str]] = defaultdict(list)
     radj: dict[str, list[str]] = defaultdict(list)
     tie: dict[tuple[str, str], int] = {}
@@ -248,7 +250,7 @@ def resolve(
                     m,
                     "released_parties" if paid else "one_of_n",
                     release if paid else None,
-                    BASIS[min(ties)],
+                    names[min(ties)],
                     len(mtgs),
                     len(rels),
                 )
