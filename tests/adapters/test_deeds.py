@@ -560,3 +560,9 @@ def test_south_dakota_state_sales() -> None:
         "LAND_CONTRACT", "DEED", "OTHER"]  # fmt: skip
     assert [r["parcel_uid"] for t, r in out if t == "instrument_parcel"] == [
         "46033-12", "46033-13"]  # fmt: skip
+
+
+def test_single_store_is_read_from_the_config(tmp_path: Path) -> None:
+    """Overlapping yearly layers (single_store: true) load into one store: a sale counts once."""
+    assert deed_adapter_for(load_deed_config(_cfg(tmp_path, single_store=True))).single_store
+    assert deed_adapter_for(load_deed_config(_cfg(tmp_path))).single_store is False

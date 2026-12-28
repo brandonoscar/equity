@@ -1948,6 +1948,12 @@ def test_party_when_reads_a_party_only_from_its_rows_and_append_polls(tmp_path: 
     assert lien_adapter_for(load_lien_config(_cfg(tmp_path))).append_polls is False
 
 
+def test_single_store_is_read_from_the_config(tmp_path: Path) -> None:
+    """A source whose uid can come back in another partition is loaded into one store."""
+    assert lien_adapter_for(load_lien_config(_cfg(tmp_path, single_store=True))).single_store
+    assert lien_adapter_for(load_lien_config(_cfg(tmp_path))).single_store is False
+
+
 def test_zero_pins_name_no_lot_and_restrictions_reach_the_source_row(tmp_path: Path) -> None:
     pin = {"kind": "pin", "field": "pin", "county_fips": "17031"}
     terms = {"summary": "s", "checked_on": "2026-11-25", "cost_model": "free",

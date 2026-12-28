@@ -17,6 +17,7 @@ select: [OBJECTID, PARCEL_NUM, SALE_DATE, SALE_PRICE, SALE_TYPE, DEED_BOOK, DEED
 date_field: SALE_DATE
 partition: oid                 # object ids run about 303.16M to 303.45M
 oid_window: 20000
+single_store: true             # a sale can come back in another partition: count it once
 uid: [DEED_REF, PARCEL_NUM, SALE_DATE]
 doc_type: DEED
 doc_type_raw: {field: SALE_TYPE}

@@ -18,6 +18,7 @@ order_by: [FID]
 select: [FID, ASSESSOR_N, EXCISE_NUM, GRANTOR_NA, SALE_PRICE, SALE_DATE, PORTION_IN]
 date_field: SALE_DATE
 date_format: {SALE_DATE: mdy}
+single_store: true             # a sale can come back in another partition: count it once
 uid: [EXCISE_NUM, ASSESSOR_N]
 doc_type: DEED
 doc_type_raw: Yakima County WA assessor sale (excise affidavit)

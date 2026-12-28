@@ -363,6 +363,7 @@ def deed_adapter_for(cfg: LienConfig) -> type[DeedAdapter]:
     return type("Deeds_" + sid.replace(".", "_"), (DeedAdapter,),
                 {"config": cfg, "source_id": sid, "pii_fields": cfg.pii_fields,
                  "append_polls": bool(cfg.get("append_polls")),
+                 "single_store": bool(cfg.get("single_store")),
                  "__module__": __name__})  # fmt: skip
 
 

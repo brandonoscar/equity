@@ -18,6 +18,7 @@ select: [ObjectId, PINN, DeedBook, DeedPage, DeedDate, SellDate, SellNo, Selling
 date_field: DeedDate
 partition: oid                 # object ids run 2 to about 4.6 million, sparse
 oid_window: 100000
+single_store: true             # a sale can come back in another partition: count it once
 uid: [DeedBook, DeedPage, PINN]
 doc_type: DEED
 doc_type_raw: Buncombe County NC property sale

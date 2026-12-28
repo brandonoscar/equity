@@ -14,6 +14,7 @@ select: [OBJECTID, RECORDID, PARCELID, RECORDEDDATE, DOC_NUM, CONSIDERATION, SEL
 date_field: RECORDEDDATE
 partition: oid
 oid_window: 10000
+single_store: true             # a sale can come back in another partition: count it once
 uid: RECORDID
 doc_type: DEED
 doc_type_raw: Outagamie County WI recorded sale

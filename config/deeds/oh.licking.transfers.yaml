@@ -27,6 +27,7 @@ order_by: [OBJECTID]
 select: [OBJECTID, Parcel, T1From, T1To, T1Date, T1TransferType, T1InstrumentType, T1Instrument,
          T1SaleAmount, T1Valid, T1Parcels]
 date_field: T1Date
+single_store: true             # a sale can come back in another partition: count it once
 uid: [T1Instrument, Parcel]
 doc_type: DEED
 doc_type_raw: {field: T1InstrumentType}

@@ -19,6 +19,7 @@ select: [OBJECTID, parcel_number, book, page, document_number, sale_type_desc, d
 date_field: date_of_sale
 partition: oid
 oid_window: 10000
+single_store: true             # a sale can come back in another partition: count it once
 uid: [document_number, parcel_number]
 doc_type:
   field: sale_type_desc

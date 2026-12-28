@@ -548,6 +548,9 @@ Config keys:
   append_polls        true: a rolling list (e.g. last month's filings) that drops old rows:
                       refresh.yaml polls it in append mode, each poll a new part, rows already
                       stored dropped (equity.lake.drop_known), so no month is lost
+  single_store        true: the same uid can come back in another partition (yearly layers that
+                      overlap, a sale listed twice far apart), so every partition is loaded into
+                      one store, where it counts once (equity.lake._build_single_store)
   min_interval_s      optional seconds between requests to a host (default 1.0)
   user_agent          optional identifying User-Agent for a host whose firewall refuses the
                       default one (it still names this project; robots.txt is still obeyed)
@@ -1973,6 +1976,7 @@ class LienAdapter(Adapter):
     page_size: ClassVar[int] = 50_000
     pii_fields: ClassVar[tuple[str, ...]] = ()  # set per source from its config
     append_polls: ClassVar[bool] = False  # config append_polls (equity.lake.drop_known)
+    single_store: ClassVar[bool] = False  # config single_store (equity.lake.build)
 
     def __init__(self, client: PoliteClient | None = None) -> None:
         ua = str(self.config.get("user_agent") or USER_AGENT)
@@ -3594,6 +3598,7 @@ def lien_adapter_for(cfg: LienConfig) -> type[LienAdapter]:
     return type("Liens_" + sid.replace(".", "_"), (LienAdapter,),
                 {"config": cfg, "source_id": sid, "pii_fields": cfg.pii_fields,
                  "append_polls": bool(cfg.get("append_polls")),
+                 "single_store": bool(cfg.get("single_store")),
                  "adapter_version": str(cfg.get("adapter_version") or "1"),
                  "__module__": __name__})  # fmt: skip
 

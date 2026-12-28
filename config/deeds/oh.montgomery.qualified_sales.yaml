@@ -16,6 +16,7 @@ layer_urls:
 order_by: [OBJECTID]
 select: [OBJECTID, parcelid, transdt, saleamnt, saleyear]
 date_field: transdt
+single_store: true             # a sale can come back in another partition: count it once
 uid: [parcelid, transdt]
 doc_type: DEED
 doc_type_raw: Montgomery County OH Auditor qualified sale

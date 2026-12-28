@@ -28,6 +28,7 @@ layer_urls:
 order_by: [FID]
 select: [FID, pin, document_n, date_last_, gross_sale]
 date_field: date_last_
+single_store: true             # a sale can come back in another partition: count it once
 uid: [document_n, pin]
 doc_type: DEED
 doc_type_raw: Morgan County IL assessor sale

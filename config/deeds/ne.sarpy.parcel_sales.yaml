@@ -16,6 +16,7 @@ select: [ROWID, PIN, SaleDate, SalePrice, BookPage, Qualified]
 date_field: SaleDate
 partition: oid
 oid_window: 20000
+single_store: true             # a sale can come back in another partition: count it once
 uid: [PIN, SaleDate]
 doc_type: DEED
 doc_type_raw: Sarpy County NE latest sale

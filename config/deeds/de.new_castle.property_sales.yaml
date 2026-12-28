@@ -28,6 +28,7 @@ layer_urls:
 order_by: [NEW_OID]
 select: [NEW_OID, PARCELID, SALESAMT, SALESDTTM, DEEDBOOK, DEEDPAGE, MULTIDEED, CURDEED]
 date_field: SALESDTTM
+single_store: true             # a sale can come back in another partition: count it once
 uid: [DEEDBOOK, DEEDPAGE, PARCELID]
 doc_type: DEED
 doc_type_raw: New Castle County DE residential sale

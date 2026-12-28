@@ -16,6 +16,7 @@ select: [OBJECTID, PAR_NUM, DocumentNumber, InstrumentTypeName, RecordedDate, Tr
 date_field: RecordedDate
 partition: oid
 oid_window: 10000
+single_store: true             # a sale can come back in another partition: count it once
 uid: [DocumentNumber, PAR_NUM]
 doc_type: DEED
 doc_type_raw: {field: InstrumentTypeName}
