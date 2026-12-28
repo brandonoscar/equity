@@ -64,6 +64,14 @@ pauses:
     published: "the Indiana state portal's Terms of Use"
     sure: high
     checked_on: 2026-12-28
+  # The map service itself states nothing, but the city's open data portal publishes these same
+  # layers (its data source link is the address the adapter reads) under a noncommercial licence.
+  - sources: [nc.charlotte.code_enforcement_cases, nc.charlotte.demolition_orders,
+              nc.charlotte.municipal_liens]
+    says: "noncommercial use only, and copies must carry the same licence"
+    published: "the CC BY-NC-SA 4.0 licence on the City of Charlotte Open Data Portal"
+    sure: high
+    checked_on: 2026-12-28
 
   # No copy without the publisher's written consent.
   - sources: [ga.richmond.parcels, ga.richmond.property_sales]
