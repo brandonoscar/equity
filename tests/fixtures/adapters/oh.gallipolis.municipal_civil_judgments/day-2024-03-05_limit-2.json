@@ -1,0 +1,52 @@
+{
+ "cases": [
+  {
+   "amount": "$550",
+   "cause": "ACCOUNT",
+   "claimed": "$1,117.70",
+   "docket": [
+    {
+     "day": "03/21/2025",
+     "text": "TEST/ENTRY - JUDGMENT TEST TEST SATISFIED"
+    },
+    {
+     "day": "08/29/2024",
+     "text": "MOTION FOR DEFAULT JUDGMENT - FILED BY TEST"
+    },
+    {
+     "day": "08/29/2024",
+     "text": "JUDGMENT: TEST-DEFAULT TEST, TEST IN THE AMOUNT OF $550.00. INTEREST FROM 08/29/2024 AND COURT COSTS."
+    }
+   ],
+   "filed": "03/05/2024",
+   "judged": "08/29/2024",
+   "number": "CVF 2400124",
+   "parties": [
+    {
+     "address": "2802 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER D116A1 INC",
+     "outcome": "",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "7540 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 99EAE0",
+     "outcome": "J-DEFAULT",
+     "side": "Defendant"
+    }
+   ],
+   "rate": "8.000",
+   "satisfied": ""
+  }
+ ],
+ "cases_opened": 2,
+ "day": "2024-03-05",
+ "left_out": {
+  "creditor": 0,
+  "no_judgment": 1
+ },
+ "listed": 4,
+ "total": 4
+}

@@ -26,8 +26,8 @@
 #    federal tax lien releases with the United States as creditor. Support judgments and their
 #    releases, a child-support lien withdrawal, and conservatorship and guardianship letters are
 #    excluded (family and guardianship records);
-#  - CA: which recorded documents are judgment liens under CA law is not
-#    settled here; no judgment_filings.yaml entry until it is.
+#  - CA: a recorded abstract of judgment is the lien (CCP 697.310); it is listed in
+#    config/judgment_filings.yaml.
 platform: tyler_selfservice
 source_id: ca.calaveras.recorder_index
 name: "Calaveras County Clerk-Recorder official public records index (Tyler Self-Service)"
