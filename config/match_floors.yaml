@@ -1,0 +1,22 @@
+# Per-rule floors for the end-to-end match test (tests/match_runs/): in how many of the match
+# runs (equity.matching.resolve STATES) each rule must still fire on its planted case, with that
+# run's own settings. A floor may rise; it may not fall below the number of runs set up for the
+# case (the test checks both), so a rule that stops working in one run fails the build.
+#
+#   case            rule that must fire    runs set up for it
+#   true_match      person_name_address    every run
+#   parcel_on_lien  lien_names_parcel      runs with parcel_on_lien
+#   old_parcel      lien_names_parcel      runs with parcel_on_lien that read parcel links
+#   joint           person_name_address    every run (the joint owner who owes, not the other)
+#
+# Cases that must NOT produce an auto match, in every run: namesake, creditor (the creditor named
+# as debtor; held while the matcher has no such rule, see docs/match_runs.md). Cases that must
+# leave nothing open: released, vacated.
+seconds_per_run: 20
+floors:
+  true_match: {rule: person_name_address, runs: 85}
+  parcel_on_lien: {rule: lien_names_parcel, runs: 51}
+  # No run reads both parcel links and parcel_on_lien yet (NY reads links only); the test
+  # raises this the day one does. tests/match_runs proves the case on OH with links added.
+  old_parcel: {rule: lien_names_parcel, runs: 0}
+  joint: {rule: person_name_address, runs: 85}
