@@ -7,6 +7,7 @@ county_fips: "13131"   # Grady County
 # each row is OTHER with the owner as role 'other' (a possible claimant, not a debtor); the
 # purchaser is kept in the raw row. A new list has a new address: point url at it.
 api: pdf
+min_interval_s: 30.0   # robots.txt Crawl-delay: 30
 url: https://gradycountyga.gov/wp-content/uploads/2025/11/Excess-Funds-2025-Excess.pdf
 header: Date
 pdf_columns:

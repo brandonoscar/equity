@@ -46,7 +46,7 @@ parcel: {kind: pin, field: parcel_number, county_fips: "27143"}
 extra_pii: [owner, second_owner]
 terms:
   url: https://sibleycounty.gov/DocumentCenter/View/3534/2026-Delinquent-Tax-List
-  summary: "Sibley County MN's delinquent tax list, a statutory public notice (Minn. Stat. 279.05-279.09) posted as a free PDF on the county's site, no login, CAPTCHA or fee; no reuse limit stated in the file. robots.txt bars two other crawlers and asks for 10 seconds between requests, which this keeps."
+  summary: "Sibley County MN's delinquent tax list, a statutory public notice (Minn. Stat. 279.05-279.09) posted as a free PDF on the county's site, no login, CAPTCHA or fee; no reuse limit stated in the file. robots.txt does not bar document pages to any general or AI crawler and asks for 10 seconds between requests, which this keeps."
   checked_on: 2026-12-28
   robots_checked_on: 2026-12-28
   cost_model: free
