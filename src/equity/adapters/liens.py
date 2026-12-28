@@ -507,7 +507,10 @@ Config keys:
                                name, e.g. '"' around '"DOE, JANE","ROE, JOHN"'), cut_at
                                (optional text, or a list of them: keep only what comes
                                before it in each name, e.g. ',' for 'DOE LLC, 1 MAIN ST,
-                               CANTON OH;'), split_people (optional, true: a cell of people
+                               CANTON OH;'), skip_match (optional regex: a name it finds is
+                               no party, e.g. 'ADJUDICATION' for the note 'PARISH
+                               ADJUDICATION 2012' among a lot's owners),
+                               split_people (optional, true: a cell of people
                                'Jane A Doe, John Doe Jr and Ann Roe' is one party each, an
                                organization stays whole: see split_people),
                                address: {line1: field|[fields], city | city_const, state |
@@ -3700,6 +3703,8 @@ class LienAdapter(Adapter):
                 cuts = p.get("cut_at") or []  # 'DOE LLC, 1 MAIN ST, CANTON OH' -> 'DOE LLC'
                 for cut in cuts if isinstance(cuts, list) else [cuts]:
                     names = [n.split(str(cut), 1)[0].strip() if n else n for n in names]
+                if p.get("skip_match"):  # 'PARISH ADJUDICATION 2012' among the owners
+                    names = [n for n in names if not (n and re.search(str(p["skip_match"]), n))]
                 a = p.get("address") or {}
                 zipc = _text(row.get(a["zip"])) if a.get("zip") else None
                 zip5 = zipc[:5] if zipc and re.fullmatch(r"[0-9]{5}", zipc[:5]) else None

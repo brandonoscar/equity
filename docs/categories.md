@@ -9,15 +9,15 @@ Sources are the registered sources that feed a rule; states are their two-letter
 | 1 | `money_judgments` Money judgments | yes | 230 | 30 | 3 | — |
 | 2 | `dormant_mortgages` Lapsed or dormant mortgages (zombie seconds) | yes | 327 | 35 | 1 | — |
 | 3 | `deficiency_judgments` Deficiency judgments | yes | 8 | 2 | 2 | — |
-| 4 | `tax_liens` Tax liens | yes | 1071 | 50 | 3 | — |
-| 5 | `tax_deeds` Tax deeds | yes | 85 | 24 | 1 | — |
+| 4 | `tax_liens` Tax liens | yes | 1079 | 50 | 3 | — |
+| 5 | `tax_deeds` Tax deeds | yes | 86 | 24 | 1 | — |
 | 6 | `surplus_funds` Surplus funds | yes | 64 | 16 | 1 | — |
 | 7 | `unclaimed_property` Unclaimed property | yes | 14 | 10 | 1 | — |
 | 8 | `overpaid_property_taxes` Overpaid property taxes | yes | 9 | 4 | 4 | — |
 | 9 | `mechanics_liens` Mechanic's liens | yes | 190 | 24 | 1 | — |
 | 10 | `bankruptcy_claims` Bankruptcy claims and payouts | yes | 76 | 48 | 2 | — |
 | 11 | `fraudulent_transfers` Fraudulent transfers | yes | 868 | 50 | 2 | — |
-| 12 | `abandoned_property` Abandoned or vacant property | yes | 110 | 29 | 3 | 1 |
+| 12 | `abandoned_property` Abandoned or vacant property | yes | 111 | 29 | 3 | 1 |
 | 13 | `inherited_property` Inherited property | yes | 5 | 2 | 4 | 2 |
 | 14 | `mineral_rights` Mineral and royalty rights | yes | 4 | 1 | 2 | 1 |
 | 15 | `revivable_liens` Expired liens that can be revived | yes | 0 | 52 | 2 | — |
@@ -68,8 +68,8 @@ Unpaid property or other taxes, as a lien certificate, a docketed warrant or a c
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `tax_debt_source` | source_records | ok | `ak.fairbanks_north_star.tax_foreclosures`, `ak.juneau.delinquent_business_property_tax`, `ak.juneau.delinquent_mobile_home_tax`, `ak.juneau.delinquent_property_tax`, `ak.juneau.delinquent_sales_tax`, `ak.ketchikan_gateway.delinquent_sales_tax`, `ak.kodiak_island.delinquent_property_tax`, `al.coosa.tax_lien_list`, `al.dor.state_held_tax_land`, `al.houston.tax_liens`, `al.macon.tax_lien_auction_2026`, `al.mobile.tax_lien_auction_2021` and 794 more | AK, AL, AR, AZ, CA, CO, CT, DC, DE, FL, GA, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MI, MN, MO, MS, MT, NC, ND, NE, NJ, NM, NV, NY, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV, WY |
-| `tax_lien_recorded_open` | doc_type | ok | `ak.fairbanks_north_star.tax_foreclosures`, `ak.juneau.delinquent_business_property_tax`, `ak.juneau.delinquent_mobile_home_tax`, `ak.juneau.delinquent_property_tax`, `ak.juneau.delinquent_sales_tax`, `ak.ketchikan_gateway.delinquent_sales_tax`, `ak.kodiak_island.delinquent_property_tax`, `al.coosa.tax_lien_list`, `al.dekalb.recorder_index`, `al.houston.tax_liens`, `al.macon.tax_lien_auction_2026`, `al.mobile.tax_lien_auction_2021` and 993 more | AK, AL, AR, AZ, CA, CO, CT, DC, DE, FL, GA, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MI, MN, MO, MS, MT, NC, ND, NE, NH, NJ, NM, NV, NY, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV, WY |
+| `tax_debt_source` | source_records | ok | `ak.fairbanks_north_star.tax_foreclosures`, `ak.juneau.delinquent_business_property_tax`, `ak.juneau.delinquent_mobile_home_tax`, `ak.juneau.delinquent_property_tax`, `ak.juneau.delinquent_sales_tax`, `ak.ketchikan_gateway.delinquent_sales_tax`, `ak.kodiak_island.delinquent_property_tax`, `al.coosa.tax_lien_list`, `al.dor.state_held_tax_land`, `al.houston.tax_liens`, `al.macon.tax_lien_auction_2026`, `al.mobile.tax_lien_auction_2021` and 802 more | AK, AL, AR, AZ, CA, CO, CT, DC, DE, FL, GA, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MI, MN, MO, MS, MT, NC, ND, NE, NJ, NM, NV, NY, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV, WY |
+| `tax_lien_recorded_open` | doc_type | ok | `ak.fairbanks_north_star.tax_foreclosures`, `ak.juneau.delinquent_business_property_tax`, `ak.juneau.delinquent_mobile_home_tax`, `ak.juneau.delinquent_property_tax`, `ak.juneau.delinquent_sales_tax`, `ak.ketchikan_gateway.delinquent_sales_tax`, `ak.kodiak_island.delinquent_property_tax`, `al.coosa.tax_lien_list`, `al.dekalb.recorder_index`, `al.houston.tax_liens`, `al.macon.tax_lien_auction_2026`, `al.mobile.tax_lien_auction_2021` and 1001 more | AK, AL, AR, AZ, CA, CO, CT, DC, DE, FL, GA, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MI, MN, MO, MS, MT, NC, ND, NE, NH, NJ, NM, NV, NY, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV, WY |
 | `tax_delinquency_listing` | tax_delinquency_listed | ok | `wv.statewide.delinquent` | WV |
 
 ## 5. Tax deeds (`tax_deeds`)
@@ -78,7 +78,7 @@ A county or state sale, forfeiture or taking that conveys title for unpaid taxes
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `tax_deed_sale_source` | source_records | ok | `ak.fairbanks_north_star.tax_foreclosures`, `al.dor.state_held_tax_land`, `ar.cosl.unsold_tax_parcels`, `az.cochise.tax_deed_auction`, `az.mohave.tax_deed_auction`, `az.navajo.back_tax_auction`, `ca.humboldt.tax_auction_results`, `ca.inyo.tax_auction`, `ca.lake.tax_auction`, `ca.shasta.tax_auction`, `ct.towns.tax_deed_notices`, `fl.holmes.tax_deed_sales` and 73 more | AK, AL, AR, AZ, CA, CT, FL, KS, LA, MA, MD, MI, MN, MO, NC, ND, NM, NY, OH, OR, PA, TX, WA, WI |
+| `tax_deed_sale_source` | source_records | ok | `ak.fairbanks_north_star.tax_foreclosures`, `al.dor.state_held_tax_land`, `ar.cosl.unsold_tax_parcels`, `az.cochise.tax_deed_auction`, `az.mohave.tax_deed_auction`, `az.navajo.back_tax_auction`, `ca.humboldt.tax_auction_results`, `ca.inyo.tax_auction`, `ca.lake.tax_auction`, `ca.shasta.tax_auction`, `ct.towns.tax_deed_notices`, `fl.holmes.tax_deed_sales` and 74 more | AK, AL, AR, AZ, CA, CT, FL, KS, LA, MA, MD, MI, MN, MO, NC, ND, NM, NY, OH, OR, PA, TX, WA, WI |
 
 Sources are chosen by what their names say the sale is (deed, forfeiture, taking, tax foreclosure, upset or judicial sale, repository). A plain "tax_sale" list is a lien certificate sale in some states and a deed sale in others; those stay in tax_liens until the owner classifies them by state (TODO(Brandon)).
 
@@ -153,7 +153,7 @@ A parcel the records show as vacant, condemned, under code enforcement, held by 
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `vacant_or_code_source` | source_records | ok | `al.montgomery.code_violations`, `ar.hot_springs.housing_liens`, `az.glendale.code_compliance`, `az.maricopa.code_violations`, `az.mesa.code_compliance`, `az.scottsdale.code_violations`, `az.tucson.code_cases`, `az.tucson.code_liens`, `ca.los_angeles.code_cases_closed`, `ca.los_angeles.code_cases_open`, `ca.riverside.weed_abatement_charges`, `ca.riverside.weed_abatement_charges_2024` and 97 more | AL, AR, AZ, CA, CO, CT, DC, FL, GA, IL, IN, KY, LA, MA, MD, MI, MN, MO, NC, NV, NY, OH, PA, TN, TX, VA, WA, WI |
+| `vacant_or_code_source` | source_records | ok | `al.montgomery.code_violations`, `ar.hot_springs.housing_liens`, `az.glendale.code_compliance`, `az.maricopa.code_violations`, `az.mesa.code_compliance`, `az.scottsdale.code_violations`, `az.tucson.code_cases`, `az.tucson.code_liens`, `ca.los_angeles.code_cases_closed`, `ca.los_angeles.code_cases_open`, `ca.riverside.weed_abatement_charges`, `ca.riverside.weed_abatement_charges_2024` and 98 more | AL, AR, AZ, CA, CO, CT, DC, FL, GA, IL, IN, KY, LA, MA, MD, MI, MN, MO, NC, NV, NY, OH, PA, TN, TX, VA, WA, WI |
 | `tax_delinquency_listing` | tax_delinquency_listed | ok | `wv.statewide.delinquent` | WV |
 | `owner_of_record_is_estate` | owner_name | ok | every parcel and owner roll | — |
 
