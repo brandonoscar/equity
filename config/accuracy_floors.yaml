@@ -14,3 +14,17 @@ fast:
   identity: 0.5
   bankruptcy: 0.333
   coverage: 1.0
+#
+# full: the 600 private cases answered from public records (nightly, .github/workflows/
+# accuracy.yml), scored under audit rules version 2 on main's code and the 2026-12-25 index,
+# on 2026-12-28 (right / knowable): title 29/100, judgment 71/100, mortgage 32/80,
+# identity 79/96, lien_order 6/49, bankruptcy 33/46, tax_sale 15/50, clean 44/44.
+full:
+  title: 0.29
+  judgment: 0.71
+  mortgage: 0.4
+  identity: 0.822
+  lien_order: 0.122
+  bankruptcy: 0.717
+  tax_sale: 0.3
+  clean: 1.0
