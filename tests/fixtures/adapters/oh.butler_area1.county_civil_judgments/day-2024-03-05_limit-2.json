@@ -1,0 +1,111 @@
+{
+ "broken": [],
+ "cases": [
+  {
+   "amount": "$ 2,218.40",
+   "cause": "CONTRACT/NOTE",
+   "claimed": "$ 2,218.40",
+   "disposition": "J-BOTH",
+   "docket": [
+    {
+     "day": "05/27/2025",
+     "text": "ENTRY OF SATISFACTION FILED"
+    },
+    {
+     "day": "05/27/2025",
+     "text": "CASE SATISFIED AS TO TEST, TEST TEST."
+    },
+    {
+     "day": "05/31/2024",
+     "text": "TEST JUDGMENT ENTRY TEST/TEST"
+    },
+    {
+     "day": "05/31/2024",
+     "text": "JUDGMENT: TEST-TEST TEST, TEST IN THE AMOUNT OF $2218.40. INTEREST FROM 05/31/2024 AT THE RATE OF 8.000%"
+    },
+    {
+     "day": "05/31/2024",
+     "text": "JUDGMENT: TEST-TEST TEST, TEST TEST IN THE AMOUNT OF $2218.40. INTEREST FROM 05/31/2024 AT THE RATE OF 8.000%"
+    },
+    {
+     "day": "05/14/2024",
+     "text": "TEST JUDGMENT ENTRY TO TEST TO TEST"
+    }
+   ],
+   "filed": "03/05/2024",
+   "judged": "05/31/2024",
+   "number": "CVF2400124",
+   "parties": [
+    {
+     "address": "740 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 9E1894 INC",
+     "outcome": "J-BOTH",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "5347 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER D08E9E",
+     "outcome": "J-BOTH",
+     "side": "Defendant"
+    }
+   ],
+   "rate": "8.000",
+   "satisfied": "05/27/2025"
+  },
+  {
+   "amount": "$ 920.00",
+   "cause": "CONTRACT/NOTE",
+   "claimed": "$ 920.80",
+   "disposition": "J-DEFAULT",
+   "docket": [
+    {
+     "day": "05/20/2024",
+     "text": "DEFAULT JUDGMENT ENTRY TEST TEST/TEST OF TEST"
+    },
+    {
+     "day": "05/20/2024",
+     "text": "JUDGMENT: TEST-FOR TEST TEST TEST IN THE AMOUNT OF $920.00. INTEREST FROM 05/20/2024 AT THE RATE OF 8.000%"
+    },
+    {
+     "day": "05/20/2024",
+     "text": "JUDGMENT: TEST-DEFAULT TEST, TEST A IN THE AMOUNT OF $920.00. INTEREST FROM 05/20/2024 AT THE RATE OF 8.000%"
+    },
+    {
+     "day": "05/01/2024",
+     "text": "MOTION FOR DEFAULT JUDGMENT FILED TEST/TEST"
+    }
+   ],
+   "filed": "03/05/2024",
+   "judged": "05/20/2024",
+   "number": "CVF2400125",
+   "parties": [
+    {
+     "address": "2802 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER F0FAB4",
+     "outcome": "J-FOR",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "2647 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER AB6D04",
+     "outcome": "J-DEFAULT",
+     "side": "Defendant"
+    }
+   ],
+   "rate": "8.000",
+   "satisfied": ""
+  }
+ ],
+ "cases_opened": 3,
+ "day": "2024-03-05",
+ "left_out": {
+  "creditor": 0,
+  "no_judgment": 0
+ },
+ "listed": 20,
+ "total": 20
+}

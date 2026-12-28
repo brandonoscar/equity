@@ -44,6 +44,7 @@ LABELS: dict[str, tuple[str, str]] = {
     "RESTRICTIVE_COVENANT": (
         r"RESTRICT|COVENANT",
         r"CORR|RELEASE|\bREL\b|AMEND|\bAMD\b|AMDMNT|MODIF|PET TO ALTER|^DEED WITH|\bTERM|WAIV"
+        r"|^COVENANT DEED$"  # Michigan's limited warranty deed: a deed
         r"|WAVIER|REPEAL|CANCEL|REVO|VARIANCE|NOT TO (?:COMPETE|SUE)",
     ),
 }

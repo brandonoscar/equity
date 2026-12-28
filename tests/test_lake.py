@@ -11,7 +11,7 @@ from equity import lake
 from equity.config import doc_types
 from equity.pipeline import run_manifest
 from equity.quality.gates import invariant_violations, provenance_violations
-from equity.schema.migrate import connect
+from equity.schema.migrate import connect, migrate
 
 from .conftest import SYNTHETIC_MANIFEST
 
@@ -393,7 +393,7 @@ def test_replan_renames_split_parts(tmp_path: Path, monkeypatch: pytest.MonkeyPa
 
 def test_a_part_whose_facts_lack_provenance_is_not_exported(tmp_path: Path) -> None:
     from equity.lake import QualityError, export_part
-    from equity.schema.migrate import connect, migrate
+    from equity.schema.migrate import connect
     from tests.conftest import T0, fixed_clock
 
     db = tmp_path / "w.duckdb"
@@ -417,7 +417,7 @@ def test_a_part_whose_facts_lack_provenance_is_not_exported(tmp_path: Path) -> N
 
 def test_a_clean_part_exports_without_a_quality_report(tmp_path: Path) -> None:
     from equity.lake import export_part
-    from equity.schema.migrate import connect, migrate
+    from equity.schema.migrate import connect
     from tests.conftest import T0, fixed_clock
 
     db = tmp_path / "w.duckdb"

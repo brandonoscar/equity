@@ -628,6 +628,18 @@ def test_sparse_object_ids_get_dense_windows(tmp_path: Path) -> None:
     assert "returnIdsOnly" in seen[-1]
 
 
+def test_ids_of_another_field_do_not_cut_the_windows(tmp_path: Path) -> None:
+    """Sangamon IL lists its ESRI_OID, 1 to 104,868, while its order_by field runs to 1,012,316:
+    windows cut from that list missed 8,740 parcels."""
+    cls = adapter_for(load_config(_cfg(tmp_path, county={"constant": "061"})))
+    ids = {"objectIdFieldName": "ESRI_OID", "objectIds": [1, 2, 3]}
+    stats = {"features": [{"attributes": {"LO": 1, "HI": 90}}]}
+    plan = list(cls(_fake_server([stats, {"count": 3}, ids], [])).partitions(window=50))
+    assert plan == [{"oid_min": "1", "oid_max": "51"}, {"oid_min": "51", "oid_max": "101"}]
+    with pytest.raises(StateConfigError, match="id list refused"):
+        list(cls(_fake_server([{"error": {"code": 400}}, ids], [])).partitions())
+
+
 def test_address_rows_are_normalized_value_objects() -> None:
     from equity.adapters.state_parcels import normalized_address
 
@@ -938,6 +950,23 @@ def test_a_situs_that_ends_in_the_state_without_a_zip_is_split() -> None:
         "5345 COUNTY RD 39", None, "OH", None)  # fmt: skip
     assert parse_line_city_state_zip("7 LAKE RD OH", "OH") == ("7 LAKE RD", None, "OH", None)
     assert parse_line_city_state_zip("7 LAKE RD OH") == ("7 LAKE RD OH", None, None, None)
+
+
+def test_line_csz_mail_form_reads_a_city_with_no_comma_before_the_state(tmp_path: Path) -> None:
+    fields = {"parcel_id": "PID", "owner1": "OWN", "mail_full": "MF"}
+    text = "12-345 COUNTY ROAD Z, NAPOLEON OH 43545"
+    cls = adapter_for(load_config(_cfg(tmp_path, fields=fields, mail_form="line_csz")))
+    row = {"OID": 1, "PID": "1", "CO": "061", "OWN": "TESTER ANN"}
+    got = [r for t, r in _rows(cls, [{**row, "MF": text}]) if t == "address"]
+    assert [(r["line1"], r["city"], r["state"], r["zip5"]) for r in got] == [
+        ("12 345 COUNTY ROAD Z", "NAPOLEON", "OH", "43545")]  # fmt: skip
+    # no ZIP after the last comma: the whole text stays on the line, nothing is guessed
+    odd = [r for t, r in _rows(cls, [{**row, "MF": "PO BOX 1, C/O BANK"}]) if t == "address"]
+    assert (odd[0]["city"], odd[0]["zip5"]) == (None, None) and "BANK" in odd[0]["line1"]
+    plain = adapter_for(load_config(_cfg(tmp_path, fields=fields)))  # opt-in only
+    assert [r["zip5"] for t, r in _rows(plain, [{**row, "MF": text}]) if t == "address"] == [None]
+    with pytest.raises(StateConfigError, match="mail_form"):
+        load_config(_cfg(tmp_path, fields=fields, mail_form="other"))
 
 
 def test_columns_listed_for_a_pii_field_are_all_pii(tmp_path: Path) -> None:

@@ -26,6 +26,12 @@ recording date (YYYY/MM/DD), the grantors and grantees, the type code, the prope
 description lines, the cross-references (<number>-<code>: the instruments it cites), the
 consideration and image links (not read). The menu names every code; a config maps them,
 and a code not in it loads as OTHER.
+
+A config with `layout: kentucky` (Henderson KY) is the same form on one page: <base>index.php
+is the menu and the page the form posts to, nothing else is asked for first, and one menu
+serves many days. Its rows have one more column (book/page after the row's first cell), name
+the type instead of giving its code, list the names two line breaks apart, link the
+cross-references by instrument number, and print "Record Count: N".
 """
 
 from __future__ import annotations
@@ -53,6 +59,11 @@ _REF = re.compile(r">\s*(\d+)-[^<]*<")
 _BR = re.compile(r"<br\s*/?>", re.I)
 _TAG = re.compile(r"<[^>]+>")
 _EMPTY = "No results found."
+_KY_COUNT = re.compile(r"Record Count:\s*([\d,]+)")
+_KY_REF = re.compile(r"loadDetailsScreen\(\s*[\"'](\d+)[\"']")
+_KY_NAMES = re.compile(r"(?:<br\s*/?>\s*){2}", re.I)
+_KY_INPUT = re.compile(r'<input class="form-control"[^>]*name="([^"]+)"')
+LAYOUTS = ("tennessee", "kentucky")
 # The menu form's other fields as a browser sends them for a search with no name.
 _FIXED = (("searchType", "davidson"), ("show_pick_list", "on"), ("party_type", ""),
           ("search_type", "Both"), ("wildcard", "beginsWith"), ("nameEntity", ""))  # fmt: skip
@@ -135,6 +146,38 @@ def parse_answer(page: str) -> list[dict[str, Any]] | None:
     return rows
 
 
+def parse_kentucky(page: str) -> tuple[int, list[dict[str, Any]]] | None:
+    """The page's record count and one dict per document row (the instrument type is a name).
+    None when the page is not a results page."""
+    count = _KY_COUNT.search(page)
+    if count is None:
+        return None
+    rows = []
+    for number, body in _ROW.findall(page):
+        cells = _CELL.findall(body)
+        filed = _FILED.search(_text(cells[2])) if len(cells) >= 9 else None
+        if filed is None:
+            continue
+        y, m, d = filed.groups()
+        book, _, first_page = _text(cells[1]).partition("/")
+        names = [[t for t in (_text(p) for p in _KY_NAMES.split(c)) if t] for c in cells[3:5]]
+        rows.append({
+            "number": number,
+            "filed": f"{m}/{d}/{y}",
+            "code": _text(cells[5]).upper(),
+            "book": book.strip() or None,
+            "page": first_page.strip() or None,
+            "legal": _lines(cells[6]),
+            "grantors": list(dict.fromkeys(names[0])),
+            "grantees": list(dict.fromkeys(names[1])),
+            # The site links both ways (a mortgage also lists its later release): keep the
+            # earlier instruments, which are the ones this document acts on.
+            "refs": [r for r in dict.fromkeys(_KY_REF.findall(cells[7])) if int(r) < int(number)],
+            "amount": _text(cells[8]) or None,
+        })  # fmt: skip
+    return int(count.group(1).replace(",", "")), rows
+
+
 class BisDavidson(DayIndexAdapter):
     """Base class: bis_davidson_adapters() makes one subclass per county config."""
 
@@ -196,11 +239,72 @@ class BisDavidson(DayIndexAdapter):
                          docs=list(docs.values()))  # fmt: skip
 
 
+class BisKentucky(DayIndexAdapter):
+    """The one-page Kentucky layout (layout: kentucky)."""
+
+    source_id: ClassVar[str] = PLATFORM
+
+    _menu: dict[str, str] | None = None
+
+    def new_session(self) -> None:
+        """Keep the session and its menu between days; search() reads the menu again when the
+        answer is not a results page."""
+
+    def _read_menu(self) -> dict[str, str]:
+        if self._transport is not None:
+            self._transport.jar.clear()
+        url = self.config.base_url + "index.php"
+        page = self.page(url, self.client.get(url))
+        codes = list(dict.fromkeys(_CODE.findall(page)))
+        categories = dict(_CATEGORY.findall(page))
+        if 'id="davidson_form"' not in page or not codes or not categories:
+            raise SearchRefused(f"{self.source_id}: the search menu has no type form")
+        fields = {"searchType": "davidson", "show_pick_list": "off", "party_type": "",
+                  "search_type": "Both", "wildcard": "beginsWith",
+                  "InstGroupSelect": "DocType"}  # fmt: skip
+        for name in _KY_INPUT.findall(page):
+            fields.setdefault(name, "")
+        fields |= categories
+        fields["instDocType[ALL]"] = "ALL"
+        fields |= {f"instDocType[$k][{c}]": c for c in codes}
+        return fields
+
+    def search(self, day: date, all_pages: bool = True) -> DaySearch:
+        url = self.config.base_url + "index.php"
+        us = day.strftime("%m/%d/%Y")
+        for _ in range(2):
+            if self._menu is None:
+                self._menu = self._read_menu()
+            fields = {**self._menu, "start_date": us, "end_date": us}
+            answer = parse_kentucky(self.page(url, self.client.post_form(url, fields)))
+            if answer is not None:
+                break
+            self._menu = None  # the session expired: open the menu again once
+        else:
+            raise SearchRefused(f"{self.source_id}: the answer to {day} is not a results page")
+        total, docs = answer
+        if total and not docs:
+            raise SearchRefused(f"{self.source_id}: no row read from the answer to {day}")
+        if any(d["filed"] != us for d in docs):
+            raise SearchRefused(f"{self.source_id}: the answer to {day} lists another day")
+        return DaySearch(total=total, unit="documents", read=len(docs),
+                         cap=ANSWER_CAP if len(docs) >= ANSWER_CAP else None, pages=1,
+                         docs=docs)  # fmt: skip
+
+
 def bis_davidson_adapters() -> tuple[type[DayIndexAdapter], ...]:
     """One adapter class per config/recorders/*.yaml with platform: bis_davidson."""
-    out = []
+    out: list[type[DayIndexAdapter]] = []
     for d in platform_configs(PLATFORM):
         cfg = load_config(d)
+        layout = str(d.get("layout", LAYOUTS[0]))
+        if layout not in LAYOUTS:
+            raise ValueError(f"config/recorders/{cfg.source_id}.yaml: layout {layout} is not one "
+                             f"of {LAYOUTS}")  # fmt: skip
+        if layout == "kentucky":
+            out.append(type("BisKentucky_" + cfg.source_id.replace(".", "_"), (BisKentucky,),
+                            {"source_id": cfg.source_id, "config": cfg}))  # fmt: skip
+            continue
         key = str(d.get("county_key", ""))
         if not re.fullmatch(r"[a-z]+", key):
             raise ValueError(f"config/recorders/{cfg.source_id}.yaml: county_key must be a-z")
