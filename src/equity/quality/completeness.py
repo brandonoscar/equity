@@ -9,7 +9,8 @@ warning marks, from the counts in the build records:
 
   warned    the adapter's own warning (SHORT_CODES) is stored with the day
   pinned    several days hold exactly the same round number of records, far more of them than hold
-            a number near it: the read stopped there
+            a number near it: the read stopped there; or they pile up just under one and all but
+            stop beyond it: the read stopped there and the loader dropped repeats
   empty     a working day stored with nothing, whose neighbours normally hold several records
 
 A pinned or empty day is a suspicion (a closed office looks the same) until the day is read again.
@@ -66,6 +67,8 @@ ROUND = 50  # sites stop at a multiple of this
 PIN_FROM = 50
 PIN_DAYS = 3  # this many days at one number...
 PIN_TIMES = 5  # ...and this many times as many as hold a number close to it
+CLIFF_DAYS = 15  # this many days just under a number...
+CLIFF_TIMES = 4  # ...and this many times as many as lie just past it
 FILE_LIMIT = 1 << 20  # one warning file is a few KB; the tail read returns the whole of it
 SAMPLE = 200  # parts read of a source whose warnings are too large to read whole
 
@@ -125,7 +128,8 @@ def warned(source_id: str, day: str, stored: int, issues: Iterable[tuple[str, st
 
 def pins(counts: Iterable[int]) -> dict[int, int]:
     """{number: days} of the round numbers the days stop at: at least PIN_DAYS days hold exactly
-    that many, and PIN_TIMES as many as hold each number near it on average."""
+    that many, PIN_TIMES as many as hold each number near it on average, and fewer go past it (a
+    site that stops at n gives more only when it is asked in parts)."""
     seen = Counter(counts)
     out = {}
     for n, days in seen.items():
@@ -133,9 +137,27 @@ def pins(counts: Iterable[int]) -> dict[int, int]:
             continue
         reach = max(5, n // 20)
         near = sum(seen[n + d] + seen[n - d] for d in range(1, reach + 1)) / (2 * reach)
-        if days >= PIN_TIMES * near:
+        past = sum(d for m, d in seen.items() if m > n)
+        if days >= PIN_TIMES * near and past < days:
             out[n] = days
     return dict(sorted(out.items()))
+
+
+def cliffs(counts: Iterable[int]) -> dict[int, range]:
+    """{number: the counts just under it} where days pile up to a round number and all but stop
+    beyond it: a site stops at 50, the loader drops a repeat or two, and the day is stored as 48.
+    Unlike a county that is simply small, its days get more common up to the number."""
+    seen = Counter(counts)
+    out = {}
+    for n in range(PIN_FROM, max(seen, default=0) + ROUND, ROUND):
+        reach = max(5, n // 50)
+        under = range(n - reach + 1, n + 1)
+        pile = sum(seen[m] for m in under)
+        before = sum(seen[m - reach] for m in under)
+        past = sum(seen[m + reach] for m in under)
+        if pile >= CLIFF_DAYS and pile >= CLIFF_TIMES * past and pile > before:
+            out[n] = under
+    return out
 
 
 @cache
@@ -232,11 +254,16 @@ def scan_source(
                     found += warned(source_id, parts[p][0].isoformat(), held[p], issues)
                 out["warning_parts_read"] += len(batch)
 
-    # 2. days that stop at one round number
-    stop = pins(held.values())
+    # 2. days that stop at one round number, or pile up just under it
+    stop, under = pins(held.values()), cliffs(held.values())
     out["pins"] = {str(n): d for n, d in stop.items()}
-    found += [Short(source_id, parts[p][0].isoformat(), "pinned", f"stops at {n}", n)
-              for p, n in held.items() if n in stop]  # fmt: skip
+    out["cliffs"] = {str(n): sum(h in r for h in held.values()) for n, r in under.items()}
+    for p, n in held.items():
+        day = parts[p][0].isoformat()
+        if (at := next((c for c, r in under.items() if n in r), None)) is not None:
+            found.append(Short(source_id, day, "pinned", f"at or just under {at}", n))
+        elif n in stop:
+            found.append(Short(source_id, day, "pinned", f"stops at {n}", n))
 
     # 3. working days with nothing, among days that have something
     days = {a: held[p] for p, (a, b, _) in parts.items() if a == b}
@@ -264,6 +291,14 @@ def scan(store: Store, out: Path, only: list[str], today: date, max_mb: float,
     return failed
 
 
+def missing(short: Iterable[Short]) -> int:
+    """Rows known missing in all: a day whose adapter stores two warnings counts once."""
+    by_day: dict[str, int] = {}
+    for s in short:
+        by_day[s.day] = max(by_day.get(s.day, 0), s.missing)
+    return sum(by_day.values())
+
+
 def shorts(found: Mapping[str, Any]) -> list[Short]:
     return [Short(**s) for s in found["short"]]
 
@@ -271,7 +306,7 @@ def shorts(found: Mapping[str, Any]) -> list[Short]:
 def _rank(found: Mapping[str, Any]) -> tuple[int, int, int, str]:
     s = shorts(found)
     by = Counter(x.why for x in s)
-    return (-sum(x.missing for x in s), -len({x.day for x in s if x.why != "empty"}),
+    return (-missing(s), -len({x.day for x in s if x.why != "empty"}),
             -by["empty"], found["source_id"])  # fmt: skip
 
 
@@ -288,11 +323,13 @@ def report(scans: list[dict[str, Any]], today: date) -> str:
         "one. Every day is in the CSV beside this page.", "",
         "- **Warned**: the loader itself noted that the site held more, or that the answer was as "
         "long as the site allows.",
-        "- **Pinned**: several days stop at one round number.",
+        "- **Pinned**: days that stop at one round number, or pile up just under it with next to "
+        "none beyond. Not every such day is short.",
         "- **Empty**: a working day with nothing, among days that hold several. A closed office "
         "looks the same.",
-        "- **Known missing**: rows the site counted and the loader did not read. Blank where the "
-        "site gives no count, which does not mean none.", "",
+        "- **Known missing**: rows the site counted and the loader did not read. Some sites count "
+        "a row per name, so a document can be several. Blank where the site gives no count, which "
+        "does not mean none.", "",
         "| Source | Warned | Pinned | Empty | Known missing | Days read | What the loader said |",
         "|---|---:|---:|---:|---:|---:|---|",
     ]  # fmt: skip
@@ -300,10 +337,13 @@ def report(scans: list[dict[str, Any]], today: date) -> str:
         x = shorts(s)
         said = Counter(SHORT_CODES[i.code] for i in x if i.why == "warned")
         say = [f"{m} ({n:,})" for m, n in said.most_common()]
-        say += [f"{d:,} days stop at {int(n):,}" for n, d in s.get("pins", {}).items()]
+        near = s.get("cliffs", {})
+        say += [f"{d:,} days lie at or just under {int(n):,}" for n, d in near.items()]
+        say += [f"{d:,} days stop at {int(n):,}" for n, d in s.get("pins", {}).items()
+                if n not in near]  # fmt: skip
         days = {w: len({i.day for i in x if i.why == w}) for w in ("warned", "pinned", "empty")}
         cells = [f"{days[w]:,}" if days[w] else "" for w in ("warned", "pinned", "empty")]
-        gone = sum(i.missing for i in x)
+        gone = missing(x)
         lines.append(f"| `{s['source_id']}` | {' | '.join(cells)} | {f'{gone:,}' if gone else ''} "
                      f"| {s['parts']:,} | {'; '.join(say)} |")  # fmt: skip
     if partly:

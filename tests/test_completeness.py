@@ -134,11 +134,30 @@ def test_a_day_searched_in_pieces_adds_them_up() -> None:
 def test_days_that_stop_at_one_number_are_pins() -> None:
     ordinary = [n for n in range(20, 80) for _ in range(3)]
     assert c.pins([*ordinary]) == {}  # 50 is held as often as its neighbours
-    assert c.pins([*ordinary, *[50] * 30]) == {50: 33}
+    below = [n for n in ordinary if n < 50]
+    assert c.pins([*below, *[50] * 30, 114, 288]) == {50: 30}  # two days were asked in parts
+    assert c.pins([*below, *[50] * 4, *range(60, 80)]) == {}  # the site gives more than 50
     assert c.pins([*range(400, 480), 500, 500, 500]) == {500: 3}
     assert c.pins([*range(400, 480), 500, 500]) == {}  # twice is chance
     assert c.pins([37] * 40) == {}  # no site stops at 37
     assert c.pins([0] * 400) == {}
+
+
+def test_days_that_pile_up_just_under_a_number_are_a_cliff() -> None:
+    """Klamath OR as stored: the site stopped at 50 and repeats were dropped, so no one number
+    stood out."""
+    stored = {44: 57, 45: 66, 46: 77, 47: 98, 48: 178, 49: 253, 50: 249, 51: 32, 52: 27, 53: 31}
+    days = [n for n, d in stored.items() for _ in range(d)]
+    assert c.pins(days) == {}
+    assert c.cliffs(days) == {50: range(46, 51)}
+    small = [n for n in range(5, 60) for _ in range(max(0, 60 - n))]  # rarer the fuller
+    assert c.cliffs(small) == {}
+    assert c.cliffs([n for n in range(30, 70) for _ in range(20)]) == {}
+    assert c.cliffs([48, 49, 50] * 4) == {}  # twelve days are too few to say
+    assert c.cliffs([]) == {}
+    found = _scan(_store([48, 49, 50] * 8 + [20] * 10))
+    assert found["cliffs"] == {"50": 24}
+    assert sum(s.why == "pinned" for s in c.shorts(found)) == 24
 
 
 def test_pinned_and_empty_days_are_listed() -> None:
@@ -151,8 +170,10 @@ def test_pinned_and_empty_days_are_listed() -> None:
 
 def test_every_warning_an_adapter_stores_about_a_short_answer_is_read() -> None:
     """A new adapter's own word for "there was more" must not go unread."""
-    like = re.compile(r'"((?:search|day|result|page|list|row)s?_[a-z_]*(?:cap|capped|missing|large'
-                      r'|unanswered|truncated|paginated|not_read|mismatch|incomplete|short))"')
+    like = re.compile(
+        r'"((?:search|day|result|page|list|row)s?_[a-z_]*(?:cap|capped|missing|large'
+        r'|unanswered|truncated|paginated|not_read|mismatch|incomplete|short))"'
+    )
     settings = {"result_cap"}  # a config key, not a warning
     seen = set()
     for p in Path("src/equity/adapters").rglob("*.py"):
@@ -166,6 +187,13 @@ def test_every_warning_an_adapter_stores_about_a_short_answer_is_read() -> None:
 def test_a_sources_own_adapter_says_which_warnings_it_can_store() -> None:
     assert c.codes_of("mt.missoula.recorder_index") >= {"search_capped", "search_rows_missing"}
     assert c.codes_of("zz.not.a_source") == frozenset()
+
+
+def test_a_day_with_two_warnings_is_short_once() -> None:
+    """As Westchester NY's: one search over the limit and the rows it left out."""
+    two = [c.Short(SID, "2020-10-14", "warned", code, 653, 2115, 2088)
+           for code in ("search_capped", "search_rows_missing")]  # fmt: skip
+    assert c.missing([*two, c.Short(SID, "2020-10-15", "warned", "search_capped", 5, 9, 8)]) == 28
 
 
 def test_the_report_ranks_known_missing_first_and_lists_every_day(tmp_path: Path) -> None:

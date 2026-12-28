@@ -52,6 +52,24 @@ Detroit: `equity.search_index` keeps rows by `superseded_at IS NULL`, and no row
 of files is superseded, so both copies of a ticket can be read. Whether doubled tickets
 reached the leads was not measured.
 
+## Cut short, not reread
+
+From [short_days.md](short_days.md), which lists every day. "Missing" is rows the site counted and
+the loader did not read. These sites count a row per name, so a document can be several rows.
+
+| Source | Days | Missing | Why |
+|---|---:|---:|---|
+| `fl.osceola.recorder_index` | 124 | 93,067 | The site gives 1,000 rows a search and no second page. The loader already asks one document type at a time; on these days one type alone is over 1,000. Two days in July 2020 miss 18,112 |
+| `ut.tooele.recorder_index` | 1 | 10,500 | The site counted 10,500 rows for Saturday 2017-06-10 and none were read. Not explained |
+| `ny.erie.clerk_index` | 23 | 5,317 | As Osceola, the same software |
+| `ny.westchester.clerk_index` | 19 | 1,535 | The answer was as long as the site allows |
+| `oh.sandusky.judgment_liens` | 10 | 1,451 | The site gives 250 rows a search |
+
+`co.grand`, `fl.santa_rosa`, `fl.duval` and `ca.nevada` miss one or two rows a day on 2,142 days in
+all. That may be how the sites count; it was not traced.
+
+Reading any of these again needs the owner's yes.
+
 ## Looked into, not damage
 
 - `ny.nyc.oath.judgments`: November 2026 is stored with 58,003 judgments and the city now lists
