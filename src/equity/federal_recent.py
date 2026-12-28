@@ -8,16 +8,23 @@ the names at about 30 characters. This joins it to the CourtListener docket of t
 and case number (equity.federal_keys) and takes the docket's names, once a name agrees.
 
 Order: the rows the intake screens keep (config/intake_screens.yaml), less debtors that are a
-government or seized property (config/federal_keys.yaml, recent), by the buyer's buy box
-(config/buy_box.yaml, equity.buy_box): flags met, then amount, then oldest first. Screened rows
-follow, unranked, each with its reason; none is dropped.
+government, seized property, an insurer or a big company (config/federal_keys.yaml, recent),
+by the buyer's buy box (config/buy_box.yaml, equity.buy_box): flags met, then amount, then
+oldest first. Screened rows follow, unranked, each with its reason; none is dropped.
 
 Three buy-box flags cannot be read from these files, so they are shown as not checked and count
 for no row: a linked property, a bankruptcy under the name, a release. The amount is the
 statistics file's, in thousands, not the award: pull the docket before acting on a row
 (equity.docket_pull).
 
-Output (private, it names people): data/derived/federal_recent/judgments.csv and summary.json.
+    uv run python -m equity.federal_recent --dockets 100 [--wait]   # then, the top 100's dockets
+
+--dockets reads the CourtListener entries of the ranked rows from their judgment on, within the
+account's free limits (config/courtlistener.yaml). It stops when the day's budget is spent;
+run it again to go on, since every page read is cached. "None held" never means "none filed".
+
+Output (private, it names people): data/derived/federal_recent/judgments.csv, summary.json,
+top_dockets.csv and dockets/.
 """
 
 # ruff: noqa: S608 (SQL is built from the repo's own config and column lists)
@@ -29,13 +36,13 @@ import json
 import re
 import sys
 from collections import Counter
-from datetime import date
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
 import duckdb
 
-from equity import big_creditors, buy_box, intake_screen
+from equity import big_creditors, buy_box, docket_pull, intake_screen
 from equity.config import _load
 from equity.federal_keys import CONFIG, MACROS, Reader, _federal
 from equity.matching.orgs import classify
@@ -78,11 +85,14 @@ def judgments(r: Reader, cfg: dict[str, Any], since: date) -> list[dict[str, Any
 
 
 def not_collectible(name: str, cfg: dict[str, Any]) -> list[str]:
-    """A government, or seized property named as the defendant ("$5,000 in U.S. currency")."""
-    n = name.upper()
-    seized = any(re.search(p, n) for p in cfg["seized_property"])
-    gov = any(re.search(p, n) for p in (GOVERNMENT, *cfg["government_debtor"]))
-    return ["seized_property"] if seized else ["government_debtor"] if gov else []
+    """Why the debtor is not one to chase: the first reason of config `recent` whose pattern
+    matches (seized property, a government, an insurer, a big company)."""
+    n = re.sub(r"[.,]+(?=\s|$)", "", name.upper())
+    for why in ("seized_property", "government_debtor", "insurer", "big_company"):
+        patterns = [*cfg[why], GOVERNMENT] if why == "government_debtor" else cfg[why]
+        if any(re.search(p, x) for p in patterns for x in (name.upper(), n)):
+            return [why]
+    return []
 
 
 def order(
@@ -164,6 +174,87 @@ def run(lake: Path, out: Path = OUT, store: Any = None, since: date = SINCE) -> 
     return summary
 
 
+TOP = ("priority", "judgment_ref", "docket_url", "debtor_names", "creditor_names", "state",
+       "entry_date", "amount_about", "read", "entries_read", "all_entries_read", "judgment_entries",
+       "award_stated", "payoff", "payoff_partial_or_motion", "assignment", "bankruptcy",
+       "execution", "class_settlement", "last_entry_on")  # fmt: skip
+
+
+def docket_row(row: dict[str, str], facts: dict[str, Any] | None) -> dict[str, Any]:
+    """A ranked row beside what its docket's entries say from the judgment on."""
+    out: dict[str, Any] = {k: row.get(k, "") for k in TOP}
+    did = row["docket_ref"].rsplit(":", 1)[-1]
+    out["docket_url"] = f"{docket_pull.SITE}/docket/{did}/x/" if did else ""
+    out["read"] = "no docket" if not did else "not yet" if facts is None else "yes"
+    if facts is None:
+        return out
+    if not facts["entries_held"]:
+        out["read"] = "no entries held"
+    since = (date.fromisoformat(row["entry_date"]) - timedelta(days=30)).isoformat()
+    events = [e for e in facts["events"] if e["kind"] == "judgment" or (e["date"] or "") >= since]
+
+    def listed(*kinds: str) -> str:
+        hits = (f"#{e['entry'] or '?'} {e['date']}" for e in events if e["kind"] in kinds)
+        return "; ".join(hits)
+
+    stated = (f"{a['amount']} ({a['where']})" for a in facts["amounts_stated"])
+    return out | {
+        "entries_read": facts["entries_held"],
+        "all_entries_read": "yes" if facts["complete"] else "no, back to the judgment",
+        "judgment_entries": listed("judgment"),
+        "award_stated": "; ".join(dict.fromkeys(stated)),
+        "payoff": listed("satisfaction"),
+        "payoff_partial_or_motion": listed("partial_satisfaction", "satisfaction_motion"),
+        "assignment": listed("assignment"),
+        "bankruptcy": listed("bankruptcy"),
+        "execution": listed("execution"),
+        "class_settlement": listed("class_settlement"),
+        "last_entry_on": facts["last_entry_on"],
+    }
+
+
+def pull_dockets(out: Path, top: int, client: docket_pull.Client) -> dict[str, Any]:
+    """Read the top rows' docket entries, as far as the request budget goes; write the table."""
+    cfg = docket_pull.load()
+    with (out / "judgments.csv").open(newline="", encoding="utf-8") as fh:
+        rows = [r for r in csv.DictReader(fh) if r["priority"]][:top]
+    (out / "dockets").mkdir(parents=True, exist_ok=True)
+    table = []
+    resume: float | None = None
+    failed = []
+    for row in rows:
+        did = row["docket_ref"].rsplit(":", 1)[-1]
+        path = out / "dockets" / f"{did}.json"
+        facts = None
+        if did and resume is None:
+            try:
+                entries, complete = docket_pull.recent_entries(client, did, row["entry_date"], cfg)
+            except docket_pull.BudgetSpent as exc:
+                resume = exc.resume_at
+            except OSError as exc:  # one docket the site would not give does not end the run
+                failed.append(f"{did}: {exc}")
+            else:
+                facts = docket_pull.read_entries(entries, cfg) | {"complete": complete}
+                dates = [str(e["date_filed"]) for e in entries if e.get("date_filed")]
+                facts["last_entry_on"] = max(dates, default="")
+                path.write_text(json.dumps(facts, indent=1), encoding="utf-8")
+        table.append(docket_row(row, facts))
+    with (out / "top_dockets.csv").open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, TOP)
+        w.writeheader()
+        w.writerows(table)
+    return {
+        "top": len(rows),
+        "read": dict(Counter(r["read"] for r in table)),
+        "award_stated": sum(bool(r["award_stated"]) for r in table),
+        "payoff": sum(bool(r["payoff"]) for r in table),
+        "requests": client.live,
+        "failed": failed,
+        "resume_at": None if resume is None
+        else datetime.fromtimestamp(resume, UTC).isoformat(timespec="minutes"),
+    }  # fmt: skip
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="equity.federal_recent")
     ap.add_argument("--since", type=date.fromisoformat, default=SINCE)
@@ -171,7 +262,17 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", type=Path, default=OUT)
     ap.add_argument("--remote", action="store_true",
                     help="read sources missing from --lake from storage")  # fmt: skip
+    ap.add_argument("--dockets", type=int, metavar="N", help="read the top N rows' dockets")
+    ap.add_argument(
+        "--wait", action="store_true", help="with --dockets: wait out each hour's limit"
+    )
     args = ap.parse_args(argv)
+    if args.dockets:
+        cfg = docket_pull.load()
+        budget = docket_pull.Budget(cfg.per_minute, cfg.per_hour, cfg.per_day, wait=args.wait)
+        client = docket_pull.Client(budget, api=cfg.api)
+        print(json.dumps(pull_dockets(args.out, args.dockets, client)))
+        return 0
     store = None
     if args.remote:
         import os

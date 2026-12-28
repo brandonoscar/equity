@@ -132,14 +132,18 @@ entered since July 2021 has its full names from the docket when a name agrees (1
   meets, then the amount, then oldest first. No new score.
 - **Shown apart, with the reason:** the intake screens (intellectual property 2,879, placeholder
   debtors 1,417, solvent debtors 701, mega-bank creditors 407, debtor column naming the
-  creditor's side 36), governments 612 and seized property 104. Some have two reasons. 13,098
-  are left in the ranking, and 1,101 of them meet all four flags that can be checked here.
+  creditor's side 36), governments 613, big companies 329, insurers 262 and seized property
+  104. Some have two reasons. 12,595 are left in the ranking, and 1,030 of them meet all four flags that can be checked here.
 - **Not checked, and counted for no row:** linked property, a bankruptcy under the name, a
   release. Some of these judgments are already paid.
-- **Amounts are not the award.** They are the statistics file's, in thousands. 2,542 ranked rows
+- **Amounts are not the award.** They are the statistics file's, in thousands. 2,408 ranked rows
   have only its top code, so they rank as if they had no amount.
-- Insurers and large private companies are not all caught by the solvent list. Pull the docket
-  before acting on a row.
+- The big-company names are a short list made by hand from the ranked rows
+  (`config/federal_keys.yaml`, `recent`), so some big companies are still in the ranking.
+
+`--dockets 100` then reads the free CourtListener entries of the top 100, newest first, back to
+the judgment: `top_dockets.csv` has each award, payoff, assignment and bankruptcy entry found.
+The account allows 125 requests a day, so run it again the next day to finish.
 
 ## Limits
 
