@@ -1,0 +1,33 @@
+source_id: va.wise.parcels
+state: VA
+# Wise County (VA) public layer 'Parcels with Database' (38,345 rows on 2026-12-23, owner on
+# 37,607; one row per map piece, 26,202 accounts, no account with two owners): owner, owner mailing address, property address, last deed number, land value and
+# total assessment. The City of Norton is separate (its own assessor). LatestDeed has no date.
+layer_url: https://services7.arcgis.com/Ae2apjWUMm5bph7e/arcgis/rest/services/Parcels_with_Database/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 2.0
+county: {constant: "195"}
+fields:
+  parcel_id: AccountNum             # 'R040556'; MapNumber ('055 () 318E') is the map number
+  owner1: PrimaryOwn
+  owner2: SecondaryO
+  mail_line1: Address2
+  mail_line2: Address
+  mail_city: City
+  mail_state: State
+  mail_zip: Zip
+  situs_line1: SitusAddre
+  situs_state: {const: VA}
+  deed_number: LatestDeed
+  land_value: Land
+  total_value: TotalAsses
+  tax_year: {as_retrieved: true}  # no roll-year field: the values as published on that day
+value_basis: "Land / TotalAsses = the assessor's values as the public layer showed them on the retrieval date; the layer has no tax-year field."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=18ceea208d1a4ffeab19e20be041e713
+  summary: "Wise County (VA) GIS (owner gio_wisecogis, 'Wise County Parcels with Database') public hosted ArcGIS Online feature service, no login, token or fee. The item has no license, access information or use clause (read 2026-12-23), and no separate terms page was found, so no clause on automated access, scraping, bulk copying, resale or redistribution is known. The host's robots.txt does not disallow the path (PoliteClient, 2026-12-23)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

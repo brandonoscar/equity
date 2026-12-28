@@ -1,0 +1,260 @@
+{
+ "attributes": [
+  {
+   "AccountNum": "R040556",
+   "Address": " ",
+   "Address2": "443 TEST ST",
+   "City": "HOLLY HILL",
+   "FID": 1,
+   "Land": 3000,
+   "LatestDeed": 200702443,
+   "PrimaryOwn": "TESTOWNER 72E80A",
+   "SecondaryO": "TESTOWNER 369C15",
+   "SitusAddre": "TESTOWNER 574CB3",
+   "State": "SC",
+   "TotalAsses": 3000,
+   "Zip": "29059"
+  },
+  {
+   "AccountNum": "R040402",
+   "Address": " ",
+   "Address2": "8123 TEST ST",
+   "City": "WISE",
+   "FID": 2,
+   "Land": 1500,
+   "LatestDeed": 0,
+   "PrimaryOwn": "TESTOWNER D83CB3",
+   "SecondaryO": " ",
+   "SitusAddre": "TESTOWNER 6C643B",
+   "State": "VA",
+   "TotalAsses": 1500,
+   "Zip": "24293"
+  },
+  {
+   "AccountNum": "R040403",
+   "Address": " ",
+   "Address2": "5702 TEST ST",
+   "City": "COEBURN",
+   "FID": 3,
+   "Land": 9000,
+   "LatestDeed": 200700204,
+   "PrimaryOwn": "TESTOWNER DB6581",
+   "SecondaryO": " ",
+   "SitusAddre": "TESTOWNER A3A330",
+   "State": "VA",
+   "TotalAsses": 43000,
+   "Zip": "24230"
+  },
+  {
+   "AccountNum": "R012568",
+   "Address": " ",
+   "Address2": "9003 TEST ST",
+   "City": "WISE",
+   "FID": 4,
+   "Land": 142700,
+   "LatestDeed": 0,
+   "PrimaryOwn": "TESTOWNER E47FC6 CORP",
+   "SecondaryO": " ",
+   "SitusAddre": " ",
+   "State": "VA",
+   "TotalAsses": 142700,
+   "Zip": "24293"
+  },
+  {
+   "AccountNum": "R035889",
+   "Address": " ",
+   "Address2": "7439 TEST ST",
+   "City": "WISE",
+   "FID": 5,
+   "Land": 337400,
+   "LatestDeed": 201606015,
+   "PrimaryOwn": "TESTOWNER 306699",
+   "SecondaryO": "TESTOWNER F7804A",
+   "SitusAddre": "TESTOWNER 5D7CA6",
+   "State": "VA",
+   "TotalAsses": 2490300,
+   "Zip": "24293-1667"
+  },
+  {
+   "AccountNum": "R035888",
+   "Address": " ",
+   "Address2": "2674 TEST ST",
+   "City": "WISE",
+   "FID": 6,
+   "Land": 9300,
+   "LatestDeed": 201103515,
+   "PrimaryOwn": "TESTOWNER D5C9E8 LLC",
+   "SecondaryO": " ",
+   "SitusAddre": "TESTOWNER C348EF",
+   "State": "VA",
+   "TotalAsses": 9300,
+   "Zip": "24293-1190"
+  },
+  {
+   "AccountNum": "R042442",
+   "Address": " ",
+   "Address2": "4921 TEST ST",
+   "City": "COEBURN",
+   "FID": 7,
+   "Land": 3600,
+   "LatestDeed": 201302390,
+   "PrimaryOwn": "TESTOWNER DB6581",
+   "SecondaryO": " ",
+   "SitusAddre": "TESTOWNER 58345C",
+   "State": "VA",
+   "TotalAsses": 3600,
+   "Zip": "24230"
+  },
+  {
+   "AccountNum": "R040555",
+   "Address": " ",
+   "Address2": "7940 TEST ST",
+   "City": "COEBURN",
+   "FID": 8,
+   "Land": 3000,
+   "LatestDeed": 200702442,
+   "PrimaryOwn": "TESTOWNER ECCD50",
+   "SecondaryO": "TESTOWNER 3FAB00",
+   "SitusAddre": "TESTOWNER 4347E6",
+   "State": "VA",
+   "TotalAsses": 3000,
+   "Zip": "24230"
+  },
+  {
+   "AccountNum": "R034889",
+   "Address": " ",
+   "Address2": "2685 TEST ST",
+   "City": "DORTON",
+   "FID": 9,
+   "Land": 61000,
+   "LatestDeed": 202104805,
+   "PrimaryOwn": "TESTOWNER 70CD99 INC",
+   "SecondaryO": " ",
+   "SitusAddre": "TESTOWNER CC2F29",
+   "State": "KY",
+   "TotalAsses": 217025,
+   "Zip": "41520"
+  },
+  {
+   "AccountNum": "R004240",
+   "Address": " ",
+   "Address2": "2985 TEST ST",
+   "City": "BRISTOL",
+   "FID": 10,
+   "Land": 28000,
+   "LatestDeed": 202400365,
+   "PrimaryOwn": "TESTOWNER 452A33",
+   "SecondaryO": " ",
+   "SitusAddre": "TESTOWNER 600850",
+   "State": "TN",
+   "TotalAsses": 28000,
+   "Zip": "37620"
+  },
+  {
+   "AccountNum": "R004011",
+   "Address": " ",
+   "Address2": "5659 TEST ST",
+   "City": "POUND",
+   "FID": 11,
+   "Land": 25300,
+   "LatestDeed": 0,
+   "PrimaryOwn": "TESTOWNER 2A7A17",
+   "SecondaryO": " ",
+   "SitusAddre": "TESTOWNER CAE18C",
+   "State": "VA",
+   "TotalAsses": 73400,
+   "Zip": "24279"
+  },
+  {
+   "AccountNum": "R003533",
+   "Address": " ",
+   "Address2": "8536 TEST ST",
+   "City": "POUND",
+   "FID": 12,
+   "Land": 14500,
+   "LatestDeed": 0,
+   "PrimaryOwn": "TESTOWNER 065519",
+   "SecondaryO": " ",
+   "SitusAddre": "TESTOWNER 9AA93D",
+   "State": "VA",
+   "TotalAsses": 14500,
+   "Zip": "24279"
+  }
+ ],
+ "layer": "https://services7.arcgis.com/Ae2apjWUMm5bph7e/arcgis/rest/services/Parcels_with_Database/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -82.4505013,
+    36.9247727
+   ]
+  },
+  {
+   "centroid": [
+    -82.5092988,
+    36.9894395
+   ]
+  },
+  {
+   "centroid": [
+    -82.4719977,
+    36.9378268
+   ]
+  },
+  {
+   "centroid": [
+    -82.5956894,
+    36.97879
+   ]
+  },
+  {
+   "centroid": [
+    -82.5962701,
+    36.9751143
+   ]
+  },
+  {
+   "centroid": [
+    -82.5967661,
+    36.9749338
+   ]
+  },
+  {
+   "centroid": [
+    -82.472014,
+    36.9376333
+   ]
+  },
+  {
+   "centroid": [
+    -82.4479253,
+    36.9244557
+   ]
+  },
+  {
+   "centroid": [
+    -82.5894483,
+    37.0203664
+   ]
+  },
+  {
+   "centroid": [
+    -82.5855456,
+    37.0849936
+   ]
+  },
+  {
+   "centroid": [
+    -82.5798741,
+    37.0838666
+   ]
+  },
+  {
+   "centroid": [
+    -82.5810951,
+    37.0852942
+   ]
+  }
+ ],
+ "where": "FID>=0 AND FID<500"
+}
