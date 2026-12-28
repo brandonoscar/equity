@@ -19,11 +19,15 @@ A source that cannot be prepared is logged and skipped; `finish` does not record
 Until `finish` accepts the new build, `lake_sync push` stores nothing of it and storage keeps the
 last good one (lake_sync.UNACCEPTED). `finish` refuses a build that did not complete, whose main
 table (or any other of 50 rows or more) came back empty, or (rebuild mode) with fewer than half
-its rows; see `refusal`. A refused
-source is tried again after a growing wait (retry_at), and _refresh_failed.json counts the tries.
+its rows; see `refusal`. It also refuses one in which a column that was filled came back
+blank or mostly blank (equity.quality.fill), or whose files do not hold the rows it counted. A
+column the source stopped publishing for good is accepted by naming it in refresh.yaml under
+`may_blank`, as "<source id>:<table>.<column>" (patterns allowed). A refused source is tried
+again after a growing wait (retry_at), and _refresh_failed.json counts the tries.
 `finish` writes, for a source whose build completed:
   _refreshed.json              when and how it was last refreshed, with the counts before
-                               ("previous"); synced with the state, read by health_history
+                               ("previous") and how full each column is ("filled"); synced with
+                               the state, read by health_history
   _snapshots/<date>.json       row counts per table that day: the source's history
   _snapshots/<date>/<t>.parquet  listing mode only: the listing table as it stood that day
   _snapshots/<date>/tax_balance.parquet  other delinquent-tax and tax-lien sources: each open
@@ -67,6 +71,8 @@ from equity.lake_sync import (
     pull_parts,
     write_whole,
 )
+from equity.quality import fill
+from equity.quality.footers import StoredTail, Tail
 from equity.schema.catalog import FACT_TABLES
 
 LAKE = Path("data") / "lake"
@@ -212,6 +218,27 @@ def refusal(
     return "empty" if empty else "shrank", detail
 
 
+def may_blank(source_id: str, column: fill.Lost, config_dir: Path | None = None) -> bool:
+    """refresh.yaml `may_blank`: "<source id>:<table>.<column>" patterns the owner accepts blank."""
+    name = f"{source_id}:{column.table}.{column.column}"
+    patterns = _load("refresh.yaml", config_dir).get("may_blank") or []
+    return any(fnmatch.fnmatchcase(name, str(p)) for p in patterns)
+
+
+def last_fill(src: Path, counts: dict[str, int], tail: Tail | None) -> fill.Profile | None:
+    """How full the columns of the last good build are: as its refresh recorded them, else read
+    from its files here, else from storage (`tail`). None when there is nothing to read."""
+    if (src / REFRESHED).exists():
+        rec = json.loads((src / REFRESHED).read_text())
+        if rec.get("filled") and rec.get("counts") == counts:  # else rebuilt since, by hand
+            found: fill.Profile = rec["filled"]
+            return found
+    try:
+        return fill.of_build(src, counts)
+    except fill.DamagedBuild:
+        return fill.of_stored(src, tail) if tail is not None else None
+
+
 def due(
     lake: Path, now: datetime, rule_list: list[Rule], source_ids: list[str] | None = None
 ) -> list[str]:
@@ -260,16 +287,19 @@ def shared_extra(old: list[dict[str, str]], fresh: list[dict[str, str]]) -> dict
     return {k: v for k, v in common.items() if all(p.get(k) == v for p in old[1:])}
 
 
-def start(source_id: str, lake: Path, now: datetime, rule: Rule) -> str:
-    """Prepare one source for its refresh build. Returns what was done."""
+def start(source_id: str, lake: Path, now: datetime, rule: Rule, tail: Tail | None = None) -> str:
+    """Prepare one source for its refresh build. Returns what was done. `tail` reads the ends of
+    stored files: without it, a build that is only in storage is not compared column by column."""
     src = lake / source_id
     plan_path = src / "_plan.json"
     built = (src / "_counts.json").exists()
     if built and not (src / BEFORE).exists():  # what finish() compares the new counts with
         last = last_refresh(src)
-        (src / BEFORE).write_text(json.dumps({
-            "at": last.isoformat() if last else None,
-            "counts": json.loads((src / "_counts.json").read_text())}, sort_keys=True))  # fmt: skip
+        counts = json.loads((src / "_counts.json").read_text())
+        write_whole(src / BEFORE, json.dumps({
+            "at": last.isoformat() if last else None, "counts": counts,
+            "filled": last_fill(src, counts, tail) if rule.mode != "append" else None,
+        }, sort_keys=True))  # fmt: skip
     if rule.mode == "append":
         if not plan_path.exists():
             return "first poll"  # build writes the adapter's plan
@@ -300,9 +330,37 @@ def start(source_id: str, lake: Path, now: datetime, rule: Rule) -> str:
     return f"re-planned {len(fresh)} partitions"
 
 
+def blanked(source_id: str, before: dict[str, Any], after: fill.Profile) -> tuple[str, str] | None:
+    """(reason, detail) when the new build lost columns the last good one (BEFORE) filled."""
+    if not before.get("filled"):
+        print(f"::warning::{source_id}: no record of how full the last build was: a column that "
+              "went blank in this one would not be noticed")  # fmt: skip
+        return None
+    gone = [x for x in fill.lost(before["filled"], after, before["counts"])
+            if not may_blank(source_id, x)]  # fmt: skip
+    if not gone:
+        return None
+    more = f" and {len(gone) - 3} more" if len(gone) > 3 else ""
+    return "blank", "; ".join(str(x) for x in gone[:3]) + more
+
+
 def _listing_tables(listing_table: str) -> list[str]:
     return (
         [listing_table, "instrument_parcel"] if listing_table == "instrument" else [listing_table]
+    )
+
+
+def snapshot_table(src: Path, table: str, dest: Path) -> None:
+    """Copy one table of a list as it stands to one file. A table with no files (an empty list,
+    or a list with no parcel links) gives a file with no rows and only the two link columns."""
+    files = sorted((src / table).glob("*.parquet"))
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    paths = ", ".join(f"'{p.as_posix()}'" for p in files)
+    query = (f"SELECT * FROM read_parquet([{paths}], union_by_name = true)" if files  # noqa: S608
+             else "SELECT NULL::VARCHAR AS instrument_uid, NULL::VARCHAR AS parcel_uid "
+             "WHERE false")  # fmt: skip
+    duckdb.connect().execute(
+        f"COPY ({query}) TO '{dest.as_posix()}' (FORMAT PARQUET, COMPRESSION ZSTD)"
     )
 
 
@@ -321,11 +379,22 @@ def finish(source_id: str, lake: Path, now: datetime, rule: Rule) -> dict[str, A
             record_failure(src, now, "build not finished", f"{done:,} of {planned:,} parts built")
         return None
     counts = json.loads(counts_path.read_text())
+    filled: fill.Profile | None = None
+    if rule.mode != "append" and (src / UNACCEPTED).exists():
+        try:
+            filled = fill.of_build(src, counts)
+        except fill.DamagedBuild as exc:
+            record_failure(src, now, "damaged", str(exc))
+            return None
     if (src / BEFORE).exists():
-        before = json.loads((src / BEFORE).read_text())["counts"]
-        if (no := refusal(source_id, rule, before, counts)) is not None:
+        old_build = json.loads((src / BEFORE).read_text())
+        before = old_build["counts"]
+        no = refusal(source_id, rule, before, counts)
+        if no is None and filled is not None:
+            no = blanked(source_id, old_build, filled)
+        if no is not None:
             rec = record_failure(src, now, *no)
-            believed = (rule.mode == "listing" and rec["same"] >= EMPTY_TRIES
+            believed = (rule.mode == "listing" and no[0] == "empty" and rec["same"] >= EMPTY_TRIES
                         and now - datetime.fromisoformat(rec["since"]) >= EMPTY_FOR)  # fmt: skip
             if not believed:
                 return None
@@ -336,8 +405,11 @@ def finish(source_id: str, lake: Path, now: datetime, rule: Rule) -> dict[str, A
     record: dict[str, Any] = {
         "at": now.astimezone(UTC).isoformat(timespec="seconds"), "mode": rule.mode,
         "parts": len(list((src / "_parts").glob("*.json"))), "counts": counts}  # fmt: skip
+    if filled is not None:
+        record["filled"] = filled
     if (src / BEFORE).exists():
-        record["previous"] = json.loads((src / BEFORE).read_text())
+        was = json.loads((src / BEFORE).read_text())
+        record["previous"] = {"at": was.get("at"), "counts": was["counts"]}
     elif (src / REFRESHED).exists():
         old = json.loads((src / REFRESHED).read_text())
         record["previous"] = {"at": old.get("at"), "counts": old.get("counts", {})}
@@ -349,17 +421,7 @@ def finish(source_id: str, lake: Path, now: datetime, rule: Rule) -> dict[str, A
     (snaps / f"{day}.json").write_text(json.dumps(record, indent=1, sort_keys=True))
     if rule.mode == "listing" and rule.listing_table:
         for table in _listing_tables(rule.listing_table):
-            files = sorted((src / table).glob("*.parquet"))
-            dest = snaps / day / f"{table}.parquet"
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            paths = ", ".join(f"'{p.as_posix()}'" for p in files)
-            # A listing with no parcel links still gets an (empty) instrument_parcel file.
-            query = (f"SELECT * FROM read_parquet([{paths}], union_by_name = true)" if files  # noqa: S608
-                     else "SELECT NULL::VARCHAR AS instrument_uid, NULL::VARCHAR AS parcel_uid "
-                     "WHERE false")  # fmt: skip
-            duckdb.connect().execute(
-                f"COPY ({query}) TO '{dest.as_posix()}' (FORMAT PARQUET, COMPRESSION ZSTD)"
-            )
+            snapshot_table(src, table, snaps / day / f"{table}.parquet")
     elif source_id in tax_balances.tax_sources():  # amounts per snapshot (equity.tax_balances)
         tax_balances.snapshot(src, day)
     else:
@@ -408,6 +470,8 @@ def carry(
     if (src / REFRESHED).exists():
         old = json.loads((src / REFRESHED).read_text())
         record["previous"] = {"at": old.get("at"), "counts": old.get("counts", {})}
+        if old.get("filled") and old.get("counts") == record["counts"]:
+            record["filled"] = old["filled"]
     snaps.mkdir(parents=True, exist_ok=True)
     (snaps / f"{day}.json").write_text(json.dumps(record, indent=1, sort_keys=True))
     (src / REFRESHED).write_text(json.dumps(record, indent=1, sort_keys=True))
@@ -472,7 +536,7 @@ LISTING_SELECT = {
 
 HISTORY_SQL = """
 WITH s AS (SELECT * FROM sale_listing_snapshot),
-latest AS (SELECT source_id, max(snapshot_date) AS d FROM s GROUP BY 1)
+latest AS (SELECT source_id, max(snapshot_date) AS d FROM snapshot_day GROUP BY 1)
 SELECT s.source_id, s.listing_key, any_value(s.parcel_uid) AS parcel_uid,
        min(s.snapshot_date) AS first_seen, max(s.snapshot_date) AS last_seen,
        count(*) AS days_seen, max(s.snapshot_date) = any_value(l.d) AS on_latest,
@@ -489,48 +553,58 @@ ORDER BY s.source_id, s.listing_key
 def listings(lake: Path, rule_list: list[Rule], out: Path) -> dict[str, Any]:
     """Union every listing snapshot into sale_listing_snapshot (one row per listing per day)
     and sale_listing_history (first/last seen, on the latest list, changes), and count, per
-    source, what appeared and dropped between its last two snapshot days."""
+    source, what appeared and dropped between its last two snapshot days. A day whose list was
+    empty has no rows but is still a day: everything listed before it has dropped."""
     con = duckdb.connect()
+    con.execute("CREATE TABLE snapshot_day (source_id VARCHAR, snapshot_date DATE)")
+    con.execute("CREATE TABLE sale_listing_snapshot (snapshot_date DATE, source_id VARCHAR, "
+                "listing_key VARCHAR, parcel_uid VARCHAR, listed_date DATE, "
+                "amount DECIMAL(14,2), status VARCHAR)")  # fmt: skip
+    days: list[list[str]] = []
     parts: list[str] = []
     for src in sorted(p for p in lake.iterdir() if (p / SNAPSHOTS).is_dir()):
         rule = rule_for(src.name, rule_list)
         if rule is None or rule.mode != "listing" or rule.listing_table not in LISTING_SELECT:
             continue
         for day_dir in sorted(d for d in (src / SNAPSHOTS).iterdir() if d.is_dir()):
-            if not (day_dir / f"{rule.listing_table}.parquet").exists():
+            file = day_dir / f"{rule.listing_table}.parquet"
+            if not file.exists():
+                continue
+            days.append([src.name, day_dir.name])
+            rows_ = con.execute("SELECT count(*) FROM read_parquet(?)", [file.as_posix()])
+            if not rows_.fetchall()[0][0]:  # an empty list: its file lacks the table's columns
                 continue
             sql = LISTING_SELECT[rule.listing_table].format(dir=day_dir.as_posix())
             day = day_dir.name  # a YYYY-MM-DD folder written by finish()
             parts.append(f"SELECT DATE '{day}' AS snapshot_date, * FROM ({sql})")  # noqa: S608
-    if not parts:
+    if not days:
         return {"snapshots": 0}
-    con.execute("CREATE TABLE sale_listing_snapshot AS " + " UNION ALL BY NAME ".join(parts))
+    con.executemany("INSERT INTO snapshot_day VALUES (?, ?)", days)
+    if parts:
+        con.execute("INSERT INTO sale_listing_snapshot BY NAME "
+                    + " UNION ALL BY NAME ".join(parts))  # fmt: skip
     con.execute(f"CREATE TABLE sale_listing_history AS {HISTORY_SQL}")
     out.mkdir(parents=True, exist_ok=True)
     for t in ("sale_listing_snapshot", "sale_listing_history"):
         con.execute(f"COPY {t} TO '{(out / t).as_posix()}.parquet' (FORMAT PARQUET)")
     by_source: dict[str, Any] = {}
     rows = con.execute("""
-        WITH days AS (SELECT source_id, snapshot_date,
-                             dense_rank() OVER (PARTITION BY source_id
-                                                ORDER BY snapshot_date DESC) AS r
-                      FROM (SELECT DISTINCT source_id, snapshot_date
-                            FROM sale_listing_snapshot)),
-        cur AS (SELECT s.* FROM sale_listing_snapshot s JOIN days d USING (source_id,
-                snapshot_date) WHERE d.r = 1),
-        prev AS (SELECT s.* FROM sale_listing_snapshot s JOIN days d USING (source_id,
-                 snapshot_date) WHERE d.r = 2)
-        SELECT source_id, (SELECT max(snapshot_date) FROM cur c2
-                           WHERE c2.source_id = c.source_id) AS latest,
-               count(*) AS listed,
-               count(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM prev p WHERE
-                   p.source_id = c.source_id AND p.listing_key = c.listing_key)
-                   AND EXISTS (SELECT 1 FROM prev p2 WHERE p2.source_id = c.source_id))
-                   AS appeared,
-               (SELECT count(*) FROM prev p WHERE p.source_id = c.source_id AND NOT EXISTS
-                   (SELECT 1 FROM cur c3 WHERE c3.source_id = p.source_id
-                    AND c3.listing_key = p.listing_key)) AS dropped
-        FROM cur c GROUP BY source_id ORDER BY source_id""").fetchall()  # fmt: skip
+        WITH d AS (SELECT source_id, snapshot_date,
+                          dense_rank() OVER (PARTITION BY source_id
+                                             ORDER BY snapshot_date DESC) AS r
+                   FROM snapshot_day),
+        k AS (SELECT s.source_id, s.listing_key, bool_or(d.r = 1) AS now, bool_or(d.r = 2) AS was
+              FROM sale_listing_snapshot s JOIN d USING (source_id, snapshot_date)
+              WHERE d.r <= 2 GROUP BY ALL),
+        n AS (SELECT s.source_id, count(*) AS listed FROM sale_listing_snapshot s
+              JOIN d USING (source_id, snapshot_date) WHERE d.r = 1 GROUP BY ALL)
+        SELECT d.source_id, max(d.snapshot_date), coalesce(any_value(n.listed), 0),
+               CASE WHEN max(d.r) > 1  -- the first day read is not news
+                    THEN count(DISTINCT k.listing_key) FILTER (WHERE k.now AND NOT k.was)
+                    ELSE 0 END,
+               count(DISTINCT k.listing_key) FILTER (WHERE k.was AND NOT k.now)
+        FROM d LEFT JOIN k USING (source_id) LEFT JOIN n USING (source_id)
+        GROUP BY d.source_id ORDER BY d.source_id""").fetchall()
     for sid, latest, listed, appeared, dropped in rows:
         by_source[sid] = {"latest": str(latest), "listed": listed, "appeared": appeared,
                           "dropped": dropped}  # fmt: skip
@@ -598,6 +672,8 @@ def main(argv: list[str] | None = None) -> int:
              args.lake, args.source_ids)  # fmt: skip
         return 0
     refreshed = 0
+    tail = StoredTail(Store(base_url=os.environ.get("SUPABASE_STORAGE_URL", DEFAULT_URL),
+                            key=os.environ.get("SUPABASE_SECRET_KEY") or None))  # fmt: skip
     for sid in args.source_ids:
         rule = rule_for(sid, rule_list)
         if rule is None:
@@ -609,7 +685,7 @@ def main(argv: list[str] | None = None) -> int:
                 if failed.exists():
                     print(f"{sid}: skipped, its stored parts could not be pulled")
                     continue
-                print(f"{sid}: {start(sid, args.lake, now, rule)}")
+                print(f"{sid}: {start(sid, args.lake, now, rule, tail)}")
             else:
                 rec = finish(sid, args.lake, now, rule)
                 refreshed += rec is not None
