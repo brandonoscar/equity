@@ -1,0 +1,72 @@
+# How equity.connections labels a link between two names, and how far it follows one.
+#
+# A strength says what the records show about a link. It is one of five fixed labels, never a
+# score, and never says that anyone is liable. A path is as strong as its weakest link: the
+# highest number on it. "Owes" also needs every link to cite the same debt: the debtor's
+# co-borrower on another loan is strength 2 to this one. A shared name or a shared address is always strength 5 and is never
+# followed further.
+strengths:
+  1: {label: owes, means: "printed as a debtor, borrower or obligor on the same debt"}
+  2: {label: same record, means: "named on one record together; not shown to owe"}
+  3: {label: same identity, means: "the matcher's grade A, or the one registered company of that name in the state"}
+  4: {label: review, means: "the matcher's grade B, or one of several registered companies of that name"}
+  5: {label: lead only, means: "a shared address or name and nothing else"}
+
+limits:
+  max_records: 50        # a name, address or record tied to more than this is listed, not followed
+  max_grades: 200        # identity grades worked out per answer; the rest are counted, not dropped quietly
+  transfer_days_before: 180   # land that left the debtor from this long before a debt
+  transfer_days_after: 365    # to this long after it
+  block_links: 10        # links in the short "related names" block
+  block_tokens: 400      # the block's size limit (equity.connections.tokens counts high)
+  block_seconds: 8       # the block stops here and says so
+
+# Doc types that are a debt of the party printed as debtor or borrower. A lis pendens and a
+# court order are notices, so the parties on them are only on the same record.
+debt_doc_types: [JUDGMENT_LIEN, ABSTRACT_OF_JUDGMENT, EXECUTION, MECHANICS_LIEN, STATUTORY_LIEN,
+                 TAX_LIEN_STATE, TAX_LIEN_FEDERAL, FIXTURE_FILING]
+loan_doc_types: [MORTGAGE, DEED_OF_TRUST, LAND_CONTRACT]
+owing_roles: [debtor, borrower]
+
+# Parties in these roles serve many records: listed, never followed.
+not_followed_roles: [registered_agent, lender, creditor, plaintiff, beneficiary, trustee,
+                     assignor, assignee, attorney]
+
+# type: {strength, follow, label}. `follow: false` lists the name and stops there.
+link_types:
+  # on one debt
+  on_this_debt: {strength: 1, follow: true, label: "on this debt"}
+  co_debtor: {strength: 1, follow: true, label: "co-debtor"}
+  co_borrower: {strength: 1, follow: true, label: "co-borrower"}
+  co_obligor: {strength: 1, follow: true, label: "owes the same judgment"}
+  # on one record
+  on_this_record: {strength: 2, follow: true, label: "named on this record"}
+  co_signer: {strength: 2, follow: true, label: "signed the same loan or lien"}
+  co_owner: {strength: 2, follow: true, label: "co-owner of a parcel"}
+  co_grantee: {strength: 2, follow: true, label: "took title together"}
+  co_grantor: {strength: 2, follow: true, label: "gave title together"}
+  joint_name: {strength: 2, follow: false, label: "second name in one printed name"}
+  got_land: {strength: 2, follow: true, label: "got land near the debt"}
+  deed_other_side: {strength: 2, follow: false, label: "other side of a deed"}
+  same_case: {strength: 2, follow: true, label: "same court case"}
+  joint_bankruptcy: {strength: 2, follow: true, label: "joint bankruptcy"}
+  same_document: {strength: 2, follow: true, label: "same document"}
+  owner_of_liened_parcel: {strength: 2, follow: true, label: "owns the parcel the debt names"}
+  other_owner_record: {strength: 2, follow: false, label: "owner in another list of the parcel"}
+  on_parcel_document: {strength: 2, follow: false, label: "on a document against the parcel"}
+  runs_company: {strength: 2, follow: true, label: "company it has a role in"}
+  later_company: {strength: 2, follow: true, label: "company formed after the debt"}
+  company_officer: {strength: 2, follow: true, label: "runs the company"}
+  trustee: {strength: 2, follow: false, label: "trustee"}
+  registered_agent: {strength: 2, follow: false, label: "registered agent"}
+  not_followed_party: {strength: 2, follow: false, label: "lender, creditor or plaintiff"}
+  related_document: {strength: 2, follow: false, label: "on a related document"}
+  # one identity
+  same_identity: {strength: 3, follow: true, label: "same person or company, grade A"}
+  company_record: {strength: 3, follow: true, label: "the company's own record"}
+  same_identity_review: {strength: 4, follow: true, label: "maybe the same, grade B"}
+  company_record_review: {strength: 4, follow: true, label: "one of several companies of that name"}
+  # leads
+  same_name: {strength: 5, follow: false, label: "same name only"}
+  same_address: {strength: 5, follow: false, label: "same address only"}
+  company_at_address: {strength: 5, follow: false, label: "company at the same address"}

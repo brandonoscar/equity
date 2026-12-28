@@ -34,6 +34,12 @@
     }
    },
    "desc": "DEED",
+   "detail": {
+    "fields": {
+     "Consideration": "$20,000.00"
+    },
+    "parties": []
+   },
    "docid": "DOC456S111",
    "number": "202508215",
    "related": null,
@@ -110,6 +116,12 @@
     }
    },
    "desc": "MORTGAGE",
+   "detail": {
+    "fields": {
+     "Consideration": "$28,450.38"
+    },
+    "parties": []
+   },
    "docid": "DOC456S108",
    "number": "202508211",
    "related": null,
@@ -145,6 +157,12 @@
     }
    },
    "desc": "MORTGAGE & SECURITY AGREEMENT",
+   "detail": {
+    "fields": {
+     "Consideration": "$100,000.00"
+    },
+    "parties": []
+   },
    "docid": "DOC456S105",
    "number": "202508209",
    "related": null,
@@ -295,7 +313,7 @@
    "number": "202508194",
    "related": null,
    "stamp": null,
-   "volref": null
+   "volref": "BT: MAP B: 6AM P: 13300"
   },
   {
    "cols": {
