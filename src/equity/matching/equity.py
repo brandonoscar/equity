@@ -19,6 +19,10 @@ replacing the 2026-11-22 payoff and sale rules), matched to it in one of two way
                     is broken by date (the rule until 2026-12-27 took the newest mortgage;
                     on the New York test it was right on 391 of 602, release_links on 345 of
                     354 it could score: docs/release_links.md).
+                    In counties whose payoffs print no lot (config/county_payoffs.yaml) the
+                    payoff is found in the whole county index instead, under the stricter
+                    rule of equity.matching.county_payoffs (release_basis county_lender or
+                    county_assignee; docs/county_payoffs.md).
 
 Recorded judgments of the run's debtors get the same treatment from the debt sources' own
 records (equity.matching.judgment_releases): judgment_status per judgment, and in
@@ -153,8 +157,13 @@ SELECT m.instrument_uid, m.lot_uid, m.parcel_uid, m.via_unit, m.recorded_on, m.p
     -- pays one of them and the records do not say which (the mortgage stays open)
     l.basis AS release_basis, l.candidates AS release_candidates,
     l.releases AS release_group_releases,
-    CASE WHEN l.status = 'one_of_n' AND m.instrument_uid NOT IN (SELECT mortgage_uid FROM cited)
-         THEN 'one_of_n' END AS release_note
+    -- the uncited release that pays it, when one release does in every reading
+    l.release_uid AS party_release_uid,
+    -- 'maybe_older' (county_payoffs only): the payoffs that could pay it may pay a loan made
+    -- before the county's index starts, or another lien (the mortgage stays open)
+    CASE WHEN l.status IN ('one_of_n', 'maybe_older')
+              AND m.instrument_uid NOT IN (SELECT mortgage_uid FROM cited)
+         THEN l.status END AS release_note
 FROM m_docs m LEFT JOIN sold ON sold.instrument_uid = m.instrument_uid
                             AND sold.lot_uid = m.lot_uid
 LEFT JOIN rl_link l ON l.mortgage_uid = m.instrument_uid
@@ -250,6 +259,34 @@ def judgments(con: duckdb.DuckDBPyConnection) -> None:
         con.execute(f"DROP TABLE IF EXISTS {t}")
 
 
+def county_links(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]) -> None:
+    """Payoffs that print no lot (config/county_payoffs.yaml), tied to the matched lots'
+    mortgages by equity.matching.county_payoffs: its rows join rl_link for mortgages the lot
+    rule has nothing on, with basis county_<tie>. Papers the lot rule paired take no part."""
+    from equity.matching import county_payoffs
+    from equity.matching.resolve import COLUMNS, _view
+
+    use = {s: r for s, r in county_payoffs.rules().items() if s in sources}
+    if not use:
+        return
+    cols = {**COLUMNS["instrument"], "legal_desc_raw": "VARCHAR"}
+    for name, table in (("cp_inst", "instrument"), ("cp_ip", "instrument_party"),
+                        ("cp_party", "party"), ("cp_ref", "instrument_ref")):  # fmt: skip
+        _view(con, name, lake, sorted(use), table, cols if table == "instrument" else None)
+    county_payoffs.build_inputs(con, "cp_inst", "cp_ip", "cp_party", "cp_ref", use)
+    con.execute("INSERT INTO cp_cited SELECT release_uid, mortgage_uid FROM rl_pair")
+    county_payoffs.link(con)
+    con.execute("""
+        INSERT INTO rl_link
+        SELECT mortgage_uid, status, release_uid, 'county_' || basis, candidates, releases
+        FROM cp_link WHERE mortgage_uid IN (SELECT instrument_uid FROM rl_docs)
+          AND mortgage_uid NOT IN (SELECT mortgage_uid FROM rl_link)""")
+    for v in ("cp_inst", "cp_ip", "cp_party", "cp_ref"):
+        con.execute(f"DROP VIEW {v}")
+    for v in ("cp_docs", "cp_names", "cp_lots", "cp_cited", "cp_assigns", "cp_pair", "cp_link"):
+        con.execute(f"DROP TABLE {v}")
+
+
 def compute(
     con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str], link_sources: list[str]
 ) -> None:
@@ -258,6 +295,7 @@ def compute(
     attach(con, lake, sources, link_sources)
     con.execute(SQL)
     release_links.link(con)
+    county_links(con, lake, sources)
     con.execute(STATUS_SQL)
     con.execute(
         "DROP TABLE IF EXISTS rl_names; DROP TABLE IF EXISTS rl_assignee; "

@@ -325,6 +325,51 @@ def _party_releases(
             d["released"] = True
 
 
+def _county_payoffs(
+    con: duckdb.DuckDBPyConnection, docs: list[dict[str, Any]], as_of: date | None = None
+) -> None:
+    """Payoffs that print no lot (equity.matching.county_payoffs, the counties of
+    config/county_payoffs.yaml). The rule needs the printed legal text and the whole county, so
+    the stack reads the weekly match's answer (m_mortgage_status, basis county_*) instead of
+    working one out: a mortgage with no release_link gets it, with status released_parties
+    (`released` is set), one_of_n or maybe_older (its payoffs may pay an older loan: it stays
+    unreleased). With as_of, only a payoff recorded on or before it."""
+    from equity.matching import county_payoffs
+
+    use = county_payoffs.rules()
+    mtgs = [d for d in docs if d["doc_type"] in MORTGAGES and d["source_id"] in use
+            and d.get("release_link") is None and not d["released"]]  # fmt: skip
+    have = {str(r[0]) for r in con.execute(
+        "SELECT column_name FROM duckdb_columns() WHERE table_name = 'm_mortgage_status'"
+    ).fetchall()}  # fmt: skip
+    if not mtgs or not {"release_basis", "release_note", "party_release_uid"} <= have:
+        return
+    rows = _rows(con, f"""
+        SELECT DISTINCT s.instrument_uid, s.status, s.release_note, s.release_basis,
+               s.release_candidates, s.release_group_releases, s.party_release_uid, r.recorded_on
+        FROM m_mortgage_status s
+        LEFT JOIN instruments r ON r.instrument_uid = s.party_release_uid
+        WHERE s.release_basis LIKE 'county_%'
+          AND s.instrument_uid IN {_in(d["instrument_uid"] for d in mtgs)}
+        ORDER BY ALL""", [])  # noqa: S608  # fmt: skip
+    for d in mtgs:
+        got = next((r for r in rows if r["instrument_uid"] == d["instrument_uid"]), None)
+        if got is None:
+            continue
+        paid = got["status"] == "released_parties"
+        if as_of is not None and (
+            not paid or got["recorded_on"] is None or got["recorded_on"] > as_of
+        ):
+            continue
+        d["release_link"] = {
+            "status": "released_parties" if paid else got["release_note"],
+            "release_uid": got["party_release_uid"], "basis": got["release_basis"],
+            "candidates": got["release_candidates"], "releases": got["release_group_releases"],
+        }  # fmt: skip
+        if paid:
+            d["released"] = True
+
+
 def _judgment_party_releases(
     con: duckdb.DuckDBPyConnection, docs: list[dict[str, Any]], as_of: date | None = None
 ) -> None:
@@ -495,7 +540,8 @@ def _release_and_renewal(
       release_status  released                  a release or satisfaction points at it, or
                                                 its raw type reads '(satisfied)'
                       released_by_parties       a release that cites nothing pays it, by
-                                                release_links (_party_releases), or a
+                                                release_links (_party_releases) or
+                                                county_payoffs (_county_payoffs), or a
                                                 satisfaction pays the judgment, by
                                                 judgment_releases (_judgment_party_releases):
                                                 "paid, by matching parties"
@@ -750,6 +796,7 @@ def priority_stack(
             d["debtor_side"] = sorted(n for role, n in named if role == "grantee")
     _assignment_chains(con, docs, as_of)
     _party_releases(con, docs, parcel, as_of)
+    _county_payoffs(con, docs, as_of)
     _judgment_party_releases(con, docs, as_of)
     _release_and_renewal(con, docs, as_of)
     _mortgages_between_recordings(con, docs)

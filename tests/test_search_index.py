@@ -1238,6 +1238,42 @@ def test_priority_stack_ties_an_uncited_release_like_the_weekly_match(
     assert docs["m0"]["release_link"]["candidates"] == 2
 
 
+def test_priority_stack_reads_the_matchs_county_payoffs(
+    forensic: duckdb.DuckDBPyConnection,
+) -> None:
+    """In a county of config/county_payoffs.yaml a payoff prints no lot, so the stack takes the
+    weekly match's answer (m_mortgage_status); before the payoff's date nothing is released."""
+    from equity.forensic import priority_stack
+
+    d, parcel = "fl.hernando.or", "39049-010-1"
+    for table in ("instruments", "instrument_parcels", "instrument_parties"):
+        forensic.execute(f"UPDATE {table} SET source_id = ? WHERE instrument_uid IN ('m0', 'm2')",
+                         [d])  # fmt: skip
+    forensic.execute("""INSERT INTO instruments VALUES
+        (?, 'r1', 'RELEASE', 'SATISFACTION', DATE '2026-03-01', NULL, NULL)""", [d])  # fmt: skip
+    docs = {x["instrument_uid"]: x for x in priority_stack(forensic, parcel)["encumbrances"]}
+    assert docs["m0"]["release_link"] is None  # a match run before this rule: no such columns
+    forensic.execute("DROP TABLE IF EXISTS m_mortgage_status")
+    forensic.execute("""CREATE TABLE m_mortgage_status AS SELECT * FROM (VALUES
+        ('FL', 'm0', 'released_parties', NULL, 'county_lender', 1, 1, 'r1'),
+        ('FL', 'm2', 'open', 'maybe_older', 'county_older_loan', 1, 1, NULL))
+        t(state, instrument_uid, status, release_note, release_basis, release_candidates,
+          release_group_releases, party_release_uid)""")
+    docs = {x["instrument_uid"]: x for x in priority_stack(forensic, parcel)["encumbrances"]}
+    assert docs["m0"]["released"] and docs["m0"]["release_status"] == "released_by_parties"
+    assert docs["m0"]["release_link"] == {
+        "status": "released_parties",
+        "release_uid": "r1",
+        "basis": "county_lender",
+        "candidates": 1,
+        "releases": 1,
+    }
+    assert not docs["m2"]["released"] and docs["m2"]["release_link"]["status"] == "maybe_older"
+    past = {x["instrument_uid"]: x for x in priority_stack(
+        forensic, parcel, as_of=date(2026, 2, 1))["encumbrances"]}  # fmt: skip
+    assert not past["m0"]["released"] and past["m0"]["release_link"] is None
+
+
 def test_priority_stack_lists_a_land_contract_with_vendor_and_vendee(
     forensic: duckdb.DuckDBPyConnection,
 ) -> None:

@@ -8,6 +8,9 @@ mortgage. A mortgage is called paid only when every pairing that ties the most r
 Otherwise it is `one_of_n`: one of the group's N candidate mortgages is paid, and the records
 don't say which. No tie is broken by date.
 
+Payoffs that name no lot at all are tied county-wide by their parties: see
+[county_payoffs](county_payoffs.md).
+
 Mortgages whose lender is only loosely tied to the release still count as possible answers
 (tie `doubt`), but a release never closes one. Loose ties are: MERS on one side only, the two
 lender names share a word that isn't generic (`BANK CITIZENS NA` and `BANK CITIZENS`), or either
