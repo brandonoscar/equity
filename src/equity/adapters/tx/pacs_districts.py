@@ -599,8 +599,6 @@ class WalkerCadRoll(PacsCadRoll):
 
 
 class WilsonCadRoll(PacsCadRoll):
-    # On hold, not registered: the same roll was also built as tx.wilson.parcels, and the owner
-    # picks which to keep.
     source_id: ClassVar[str] = "tx.wilson.cad_roll"
     county: ClassVar[str] = "48493"
     label: ClassVar[str] = "Wilson CAD"
@@ -620,5 +618,5 @@ PACS_ROLLS = (
     DimmitCadRoll, GillespieCadRoll, HardinCadRoll, HillCadRoll, HowardCadRoll, KaufmanCadRoll,
     KenedyCadRoll, KimbleCadRoll, LavacaCadRoll, MasonCadRoll, MedinaCadRoll, NewtonCadRoll,
     SanPatricioCadRoll, ShackelfordCadRoll, ShelbyCadRoll, TitusCadRoll, TrinityCadRoll,
-    UpshurCadRoll, WalkerCadRoll, WallerCadRoll, WashingtonCadRoll,
-    YoakumCadRoll)  # WilsonCadRoll is held: see it  # fmt: skip
+    UpshurCadRoll, WalkerCadRoll, WallerCadRoll, WashingtonCadRoll, WilsonCadRoll,
+    YoakumCadRoll)  # fmt: skip
