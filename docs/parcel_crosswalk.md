@@ -1,0 +1,139 @@
+# Parcel numbers that don't line up between lists
+
+A debt that names its parcel (`instrument_parcel`) is matched to the parcel's owner
+(`lien_names_parcel`, grade A) only when its `parcel_uid` equals the owner roll's. Some lists
+print a county's numbers another way: extra leading digits, separators, missing zeros, or a
+different layout. `src/equity/matching/parcel_crosswalk.py` measures how often each list's
+numbers reach the roll, and `config/parcel_id_rules.yaml` holds the per-county rules that
+rewrite them.
+
+```bash
+uv run python -m equity.matching.parcel_crosswalk rates --lake data/lake --run KY
+```
+
+```bash
+uv run python -m equity.matching.parcel_crosswalk search --lake data/lake --source ky.jefferson.tax_sale_bills --owners ky.jefferson.parcels --county 21111
+```
+
+```bash
+uv run python -m equity.matching.parcel_crosswalk check --lake data/lake --source ky.jefferson.tax_sale_bills --owners ky.jefferson.parcels --county 21111 --steps '[{"drop_left": 2}]'
+```
+
+- `rates` prints each debt list's join rate by county. It exits 1 with an `ALARM` line when a
+  list names 100 or more parcels of a county that has a roll and fewer than 2% of them join.
+- `search` tries the plain rules (drop leading or trailing characters, drop separators, strip
+  or pad zeros) and lists those that join the most numbers.
+- `check` tests one rule. It must be **one-to-one** (no two different printed numbers land on
+  one roll number). It must also be **confirmed**: the pairs it joins share a debtor name with
+  the owner, or a street address with the situs. They must do so about as often as pairs
+  joined as printed, and at least 5 times as often as random pairs.
+
+The rewritten number is joined **beside** the printed one (a `UNION`), never in its place, so a
+rule never loses a match. Taking a rule out of the file takes it out of the match.
+
+## Accepted: Jefferson County KY (Louisville)
+
+`ky.jefferson.tax_sale_bills` prints 14 characters, two leading district digits and then the
+roll's 12-character id (`DD` + `NNNNNNNNNNNN`). The county roll and the delinquent tax bills both
+print 12. Rule: `drop_left: 2`.
+
+| Measured on the full stored list | Count |
+|---|---:|
+| Numbers printed | 3,569 |
+| Join the roll as printed | 0 |
+| Join with the rule | 1,985 |
+| Different printed numbers landing on one roll number | 0 |
+| Rule pairs whose debtor street address is the parcel's situs | 1,826 of 1,985 (92%) |
+| Same, for `ky.jefferson.delinquent_tax_bills` (no rule needed) | 1,825 of 1,984 (92%) |
+| Same, random pairs | 0 of 3,569 |
+
+KY run on the stored data (`resolve --state KY`). The rule needs the two lines below, so these
+counts come from a local, uncommitted copy of `resolve.py` with them applied:
+
+| Run | Matches | Auto | `lien_names_parcel` |
+|---|---:|---:|---:|
+| Before (PR 361) | 13,339 | 271 | 0 |
+| `parcel_on_lien: True` for KY | 21,169 | 8,196 | 7,925 |
+| plus the Jefferson rule | 23,154 | 10,181 | 9,910 |
+
+The rule adds 1,985 auto matches and removes none. 1,984 of those 1,985 parcels were already
+matched through the delinquent tax bills. So the rule ties a second debt, the tax-sale bill,
+to parcels we already had, and adds one new parcel.
+
+## Lines for the owner (`src/equity/matching/resolve.py`, cross-linking session)
+
+1. In `connect()`, replace the `d_lot` view with the crosswalk's, which is the same view plus
+   one `UNION` branch per rule:
+
+   ```python
+   from equity.matching.parcel_crosswalk import d_lot_sql
+
+   con.execute(d_lot_sql())
+   ```
+
+   in place of
+
+   ```python
+   con.execute("CREATE TEMP VIEW d_lot AS SELECT instrument_uid, parcel_uid FROM d_lot_raw "
+               "UNION SELECT l.instrument_uid, s.b FROM d_lot_raw l "
+               "JOIN parcel_succ s ON s.a = l.parcel_uid")  # fmt: skip
+   ```
+
+2. In `STATES["KY"]`, add `"parcel_on_lien": True`. Without it KY reads no `instrument_parcel`
+   at all, and the rule has nothing to act on. On its own this adds the 7,925 matches above.
+   PR 361 left it off because it adds matches only to lists KY already read.
+
+## Candidates found but not confirmed
+
+These were found on one stored part of each list (`search`). Confirming one needs the list's
+party and address tables and the roll's owners. Those were not downloaded: this work's 2 GB
+download budget was used up (see the PR). None of them is in `config/parcel_id_rules.yaml`.
+
+| Debt list | County | Printed | Roll | Rule found | Joins in the sample |
+|---|---|---|---|---|---|
+| `pa.adams.sheriff_sales` | 42001 | `99-999-9999-999`, `99999-9999-999` | `99999-9999---999` | 4 `replace` steps to the roll's fixed layout (below) | 509 of 618, against 295 as printed; 0 collisions |
+| `al.macon.tax_lien_auction_2026` | 01087 | `9999999999999.999` | `9999999999999999` | `keep_alnum` | 817 of 822 |
+| `il.bond.tax_sale_certificates` | 17005 | `99-99-99-999-999` | `999999999999` | `keep_alnum` | 183 of 183 |
+| `il.boone.tax_sale_certificates` | 17007 | `99-99-999-999` | `9999999999` | `keep_alnum` | 271 of 278 |
+| `il.jefferson.tax_sale_certificates` | 17081 | `99-99-999-999` | `9999999999` | `keep_alnum` | 600 of 643 |
+| `pa.bradford.sheriff_sales` | 42015 | `99-999.99-999-999-999` | `9999999999999999` | `keep_alnum` | 83 of 165 |
+| `ne.dor.delinquent_real_property` | 31153 and 6 more | `99999999` | `999999999` | `pad_left: 9` | 418 of 792 (31153) |
+
+Adams PA steps (the form with no extension, `NNNNN-NNNN`, is left alone, because assuming `---000`
+for it is a guess):
+
+```yaml
+steps:
+  - {replace: {pattern: '^(\d\d)-([0-9A-Z]{3})-', with: '\1\2-'}}
+  - {replace: {pattern: '^([0-9A-Z]{5}-\d{4})-+(\d{3})$', with: '\1---\2'}}
+  - {replace: {pattern: '^([0-9A-Z]{5}-\d{4}[A-Z])-+(\d{3})$', with: '\1--\2'}}
+  - {replace: {pattern: '^([0-9A-Z]{5}-\d{4}[A-Z]{2})-+(\d{3})$', with: '\1-\2'}}
+```
+
+## Lists whose numbers share no pattern with their roll
+
+The scan read one stored part of every debt list that names parcels, and one part of each owner
+roll. It found 32 debt list and county pairs whose sampled number shapes (a digit as 9, a letter
+as A) match none of the roll's. The table above has those where a rule was found. No plain rule
+was found for:
+
+- `ar.cosl.unsold_tax_parcels` (05051)
+- `ca.el_dorado.tax_sale` (06017)
+- `ca.nevada.recorder_index` (06057)
+- `ca.sonoma.defaulted_tax` (06097)
+- `mn.brown.delinquent_taxes` (27015)
+- `mn.wadena.delinquent_taxes` (27159)
+- `mo.saline.tax_sale` (29195)
+- `nd.grand_forks.delinquent_taxes` (38035)
+- `ri.east_providence.tax_sale` (44007)
+- `ri.pawtucket.tax_sale` (44007)
+- `sc.orangeburg.delinquent_taxes` (45075)
+- `ne.dor.delinquent_real_property` in 31037, 31039, 31049, 31061, 31007, 31099, 31121, 31129
+  and 31137. The roll prints `9999999.99` (a decimal suffix) and the list prints 6 to 9 digits.
+
+Not checked:
+
+- The one-part sample. A statewide roll's part holds only some counties, and for 619 list and
+  county pairs it held none of the list's county.
+- Counties outside the four runs held whole (OK, KY, MT, AK). There `rates` and the alarm were
+  run on the full data.
