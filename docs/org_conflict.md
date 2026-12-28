@@ -71,8 +71,14 @@ partnership. The working files, with names, stay under `data/derived/org_conflic
 
    ```python
    from equity.matching.org_conflict import org_pair_check, conversions_from_history
-   ORG_RULES = {"org_name_address", "org_name_address_unit", "org_name_zip",
-                "org_name_street_town", "org_name_loose_address"}
+
+   ORG_RULES = {
+       "org_name_address",
+       "org_name_address_unit",
+       "org_name_zip",
+       "org_name_street_town",
+       "org_name_loose_address",
+   }
    CORROBORATED = {"org_name_address", "org_name_address_unit", "org_name_loose_address"}
    # rows: DISTINCT d.raw_name, o.raw_name, c.rule_id FROM candidates c JOIN debtors d ... JOIN owners o ...
    #       WHERE c.rule_id IN ORG_RULES
