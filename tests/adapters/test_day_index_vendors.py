@@ -444,6 +444,63 @@ def test_duprocess_search_and_criteria() -> None:
     assert "CLERK USER" not in json.dumps(found.docs)
 
 
+def _dup_site(filed: list[dict[str, Any]], cap: int, codes: Mapping[str, str],
+              asked: list[str]) -> di.DayIndexAdapter:  # fmt: skip
+    """A county whose answers stop at `cap` rows, whose count does not, and which takes a list of
+    type codes, as DuProcess does."""
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if "isLoginRequired" in url:
+            return 200, _OPEN
+        if "InstrumentTypeLookup" in url:
+            return 200, json.dumps(codes)
+        kinds = json.loads(form["criteria_array"])[0]["inst_type"]
+        want = {k.strip("'") for k in kinds.split(",")} if kinds else set(codes.values())
+        rows = [r for r in filed if codes.get(r["instrument_type"], "?") in want or not kinds]
+        if "CriteriaSearchCount" in url:
+            asked.append(kinds)
+            return 200, json.dumps(json.dumps({"Count": len(rows), "Max": cap}))
+        return 200, json.dumps(rows[:cap])
+
+    a, _ = _adapter(dup.DuProcess, handler, base_url="https://x.test/D/", state="MS",
+                    county_fips="28029")  # fmt: skip
+    return a
+
+
+def test_duprocess_splits_a_full_day_by_type_until_the_sites_count_is_met() -> None:
+    codes = {"Deed Of Trust": "DT", "Warranty Deed": "WD", "Cancellation": "CAN", "Lease": "L"}
+    kinds = ["Deed Of Trust"] * 6 + ["Warranty Deed"] * 5 + ["Cancellation"] * 5 + ["Lease"]
+    filed = [_dup_row(n, k) for n, k in enumerate(kinds)]
+    asked: list[str] = []
+    found = _dup_site(filed, 8, codes, asked).search(DAY)
+    assert (found.total, found.read, found.full_types) == (17, 17, ())
+    assert len({d["number"] for d in found.docs}) == 17
+    # The list is halved only while its answer is full, and asking stops at the site's count.
+    assert asked == ["", "'DT','WD','CAN','L'", "'DT','WD'", "'DT'", "'WD'", "'CAN','L'"]
+
+
+def test_duprocess_says_which_type_is_still_full_and_what_the_type_list_lacks() -> None:
+    a = _dup_site([_dup_row(n, "Lease") for n in range(9)], 4, {"Lease": "L"}, [])
+    out = _norm(a, json.loads(a.fetch(FetchRequest({"day": "2025-06-02"})).content))
+    issues = {i["issue_code"]: i["detail"] for i in _of(out, "data_issue")
+              if str(i["issue_code"]).startswith("search")}  # fmt: skip
+    assert set(issues) == {"search_capped", "search_rows_missing"}
+    assert issues["search_capped"]["full_types"] == ["L"]
+    assert (issues["search_rows_missing"]["read"], issues["search_rows_missing"]["total"]) == (4, 9)
+    # A type the lookup does not list is never asked for: the count shows it is missing.
+    rows = [_dup_row(n, "Lease") for n in range(4)] + [_dup_row(9, "New Kind")]
+    found = _dup_site(rows, 4, {"Lease": "L"}, []).search(DAY)
+    assert (found.total, found.read) == (5, 4)
+
+
+def test_two_alike_documents_of_one_answer_stay_two_and_none_is_added_twice() -> None:
+    d = _doc("1", "DT", ["TESTOWNER A"], [])
+    docs = [d, d, _doc("2", "DT", [], [])]
+    whole = di.DaySearch(total=4, unit="documents", read=3, cap=3, pages=1, docs=docs)
+    got = di.by_type(whole, ["DT"], lambda _t: (4, [d, d, d]), counted=True, together=True)
+    assert [x["number"] for x in got.docs] == ["1", "1", "2", "1"] and got.full_types == ()
+
+
 def test_duprocess_skips_the_list_on_an_empty_day_and_refuses_bad_answers() -> None:
     calls: list[str] = []
 

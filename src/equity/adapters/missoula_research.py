@@ -10,7 +10,10 @@ automated access; robots.txt answers 404):
         ?recname=&docCode=&startdate=MMDDYYYY&enddate=MMDDYYYY
 
 A blank name and type answer every document filed in the range, at most 500 (the page says
-"Limited to 500 results"), so one recording day is one request. A document gives its number
+"Limited to 500 results"), so one recording day is one request. A day that reaches 500 (seven
+of 2016-12 to 2026-12, five of them the county's yearly tax liens) is asked again one document
+type at a time; the site gives no count, so a type that fills an answer by itself leaves the day
+search_capped. A document gives its number
 (DocumentTitle, 202506949: year and a sequence), filing date, type code (DT, WD, FTL, ...;
 the names are the API's recorder.DocumentType lookup), book type, book and page, page count,
 every grantor and every grantee ("|"-separated), the county tax ids of its parcels, a legal
@@ -21,11 +24,11 @@ instrument refs are by number, so they are not loaded as refs).
 from __future__ import annotations
 
 import json
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from datetime import date
 from typing import Any
 
-from equity.adapters.day_index import DayIndexAdapter, DaySearch, SearchRefused
+from equity.adapters.day_index import DayIndexAdapter, DaySearch, SearchRefused, by_type
 from equity.adapters.day_index import platform_adapters as _platform_adapters
 
 PLATFORM = "missoula_research"
@@ -90,10 +93,10 @@ class MissoulaResearch(DayIndexAdapter):
     def search_url(self) -> str:
         return self.config.base_url + API
 
-    def _rows(self, day: date) -> list[Any]:
+    def _rows(self, day: date, code: str = "") -> list[Any]:
         us = day.strftime("%m%d%Y")
         url = self.search_url
-        params = {"recname": "", "docCode": "", "startdate": us, "enddate": us}
+        params = {"recname": "", "docCode": code, "startdate": us, "enddate": us}
         text = self.page(url, self.client.get(url, params))
         try:
             rows = json.loads(text)
@@ -111,8 +114,19 @@ class MissoulaResearch(DayIndexAdapter):
         if not rows and day != self.health_day and not self._rows(self.health_day):
             raise SearchRefused(f"{self.source_id}: {day} is empty, and so is a day that is not")
         docs = [parse_doc(r) for r in rows if isinstance(r, Mapping)]
-        return DaySearch(total=len(docs), unit="documents", read=len(docs), cap=CAP, pages=1,
-                         docs=docs)  # fmt: skip
+        whole = DaySearch(total=len(docs), unit="documents", read=len(docs), cap=CAP, pages=1,
+                          docs=docs)  # fmt: skip
+        if len(docs) < CAP or not all_pages:
+            return whole
+        types = [*(str(d["code"]) for d in docs), *self.config.codes]
+
+        def ask(some: Sequence[str]) -> tuple[int, list[dict[str, Any]]]:
+            (code,) = some  # the search takes one type
+            got = [parse_doc(r) for r in self._rows(day, code) if isinstance(r, Mapping)]
+            return len(got), got
+
+        return by_type(whole, [t for t in types if t and not self.config.is_excluded(t)], ask,
+                       counted=False, together=False)  # fmt: skip
 
 
 def missoula_research_adapters() -> tuple[type[DayIndexAdapter], ...]:

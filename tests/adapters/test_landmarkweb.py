@@ -121,8 +121,10 @@ class FakeServer:
     """Answers the LandmarkWeb endpoints in order; records every call."""
 
     def __init__(self, grid: list[dict[str, str]], search: str = SEARCH,
-                 shells: list[str] | None = None, disclaimer: bytes = b"") -> None:  # fmt: skip
+                 shells: list[str] | None = None, disclaimer: bytes = b"",
+                 most: int = 10**6, more: int = 0) -> None:  # fmt: skip
         self.grid = grid
+        self.most, self.more = most, more  # rows a page holds at most; documents never listed
         self.search = search
         self.shells = shells if shells is not None else [_shell(COLUMNS)]
         self.disclaimer = disclaimer
@@ -152,8 +154,8 @@ class FakeServer:
             shell = self.shells.pop(0) if len(self.shells) > 1 else self.shells[0]
             return 200, shell.encode(), "text/html"
         if path.endswith("/Search/GetSearchResults"):
-            start, length = int(form["start"]), int(form["length"])
-            total = len(self.grid)
+            start, length = int(form["start"]), min(self.most, int(form["length"]))
+            total = len(self.grid) + self.more
             page = {"draw": int(form["draw"]), "recordsTotal": total, "recordsFiltered": total,
                     "data": self.grid[start : start + length]}  # fmt: skip
             return 200, json.dumps(page).encode(), "application/json"
@@ -512,6 +514,26 @@ def test_disclaimer_session_then_record_date_search_and_paging() -> None:
     assert [p.rsplit("/", 1)[1] for _, p, _ in server.calls] == ["RecordDateSearch",
                                                                  "GetSearchResults",
                                                                  "GetSearchResults"]  # fmt: skip
+
+
+def test_a_page_cut_short_by_the_site_is_read_on_from_where_it_stopped() -> None:
+    server = FakeServer(GRID, most=2)
+    a = _adapter(server, page_size=3)
+    body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    assert body["read"] == body["records_total"] == 4
+    starts = [c[2]["start"] for c in server.calls if c[1].endswith("GetSearchResults")]
+    assert starts == ["0", "2"]
+
+
+def test_fewer_rows_than_the_site_counted_is_a_data_issue() -> None:
+    server = FakeServer(GRID, more=3)  # counts three documents it never lists
+    body = json.loads(_adapter(server).fetch(FetchRequest({"day": "2026-12-01"})).content)
+    assert (body["read"], body["records_total"]) == (4, 7)
+    out = _norm(SUSSEX, body)
+    assert _issues(out).count("day_rows_missing") == 1
+    # A body stored before `read` was kept says nothing either way.
+    del body["read"]
+    assert "day_rows_missing" not in _issues(_norm(SUSSEX, body))
 
 
 def test_fetch_leaves_out_rows_whose_legal_line_is_excluded() -> None:

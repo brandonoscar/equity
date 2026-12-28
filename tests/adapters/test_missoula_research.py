@@ -140,3 +140,41 @@ def test_an_empty_day_is_believed_only_while_a_day_with_documents_still_answers(
     filed = []
     with pytest.raises(di.SearchRefused, match="empty, and so is a day that is not"):
         a.search(DAY)
+
+
+def _capped_site(filed: list[dict[str, Any]], cap: int) -> tuple[di.DayIndexAdapter, JsonSite]:
+    """A site that answers at most `cap` documents, as the county's does, and takes a type."""
+    a, site = _adapter([])
+
+    def get(url: str, headers: Mapping[str, str], timeout: float) -> tuple[int, bytes, str]:
+        site.get(url, headers, timeout)
+        code = parse_qs(urlsplit(url).query).get("docCode", [""])[0]
+        rows = [r for r in filed if code in ("", r["DocumentType"])][:cap]
+        return 200, json.dumps(rows).encode(), "application/json"
+
+    a.client.transport = get
+    return a, site
+
+
+def test_a_full_day_is_read_again_type_by_type(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(mr, "CAP", 5)
+    filed = [_api(f"20250{n:04d}", code, f"TESTOWNER {n}", "TESTBANK NA")
+             for n, code in enumerate(["DT"] * 4 + ["FTL"] * 3 + ["DT", "ZZ"])]  # fmt: skip
+    a, site = _capped_site(filed, 5)
+    fetched = a.fetch(FetchRequest({"day": "2025-06-02"}))
+    out = list(a.normalize(fetched))
+    # Everything of the types the site was asked for; DT alone fills an answer, so the day is
+    # still flagged, with the type that is short.
+    assert {r.row["instrument_number"] for r in out if r.table == "instrument"} == {
+        f"20250{n:04d}" for n in range(8)
+    }
+    (issue,) = [r.row for r in out if r.table == "data_issue"]
+    assert issue["issue_code"] == "search_capped" and issue["detail"]["full_types"] == ["DT"]
+    asked = [q["docCode"] for _, q in site.asked]
+    assert asked[:2] == ["", "DT"] and len(asked) == len(set(asked))
+    assert not set(asked) & set(CONFIG.excluded)
+
+    a, _ = _capped_site(filed[1:7], 5)
+    out = list(a.normalize(a.fetch(FetchRequest({"day": "2025-06-02"}))))
+    assert [r for r in out if r.table == "data_issue"] == []  # six documents, no type full
+    assert sum(r.table == "instrument" for r in out) == 6

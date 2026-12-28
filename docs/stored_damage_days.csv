@@ -9,13 +9,43 @@ ms.madison.recorder_index,2023-08-29,at the site result limit,2000,
 ms.madison.recorder_index,2024-08-27,at the site result limit,2000,
 ms.madison.recorder_index,2025-11-24,at the site result limit,2000,
 ms.madison.recorder_index,2026-10-20,at the site result limit,2000,
-mt.missoula.recorder_index,2017-06-20,at the site result limit,500,
-mt.missoula.recorder_index,2018-08-01,at the site result limit,500,
-mt.missoula.recorder_index,2018-08-31,at the site result limit,500,
-mt.missoula.recorder_index,2024-08-02,at the site result limit,500,
-mt.missoula.recorder_index,2025-08-01,at the site result limit,500,
-mt.missoula.recorder_index,2025-09-26,at the site result limit,500,
-mt.missoula.recorder_index,2026-08-03,at the site result limit,500,
+mt.missoula.recorder_index,2017-06-20,"at the site result limit, reread still short",500,565
+mt.missoula.recorder_index,2018-08-01,"at the site result limit, reread still short",500,633
+mt.missoula.recorder_index,2018-08-31,at the site result limit,500,678
+mt.missoula.recorder_index,2021-04-12,"stored empty, the site holds documents",0,164
+mt.missoula.recorder_index,2021-04-13,"stored empty, the site holds documents",0,123
+mt.missoula.recorder_index,2021-04-14,"stored empty, the site holds documents",0,94
+mt.missoula.recorder_index,2021-04-15,"stored empty, the site holds documents",0,93
+mt.missoula.recorder_index,2021-04-16,"stored empty, the site holds documents",0,136
+mt.missoula.recorder_index,2021-04-19,"stored empty, the site holds documents",0,214
+mt.missoula.recorder_index,2021-04-20,"stored empty, the site holds documents",0,66
+mt.missoula.recorder_index,2021-04-21,"stored empty, the site holds documents",0,113
+mt.missoula.recorder_index,2021-04-22,"stored empty, the site holds documents",0,89
+mt.missoula.recorder_index,2021-04-23,"stored empty, the site holds documents",0,107
+mt.missoula.recorder_index,2021-04-26,"stored empty, the site holds documents",0,125
+mt.missoula.recorder_index,2021-04-27,"stored empty, the site holds documents",0,178
+mt.missoula.recorder_index,2021-04-28,"stored empty, the site holds documents",0,83
+mt.missoula.recorder_index,2021-04-29,"stored empty, the site holds documents",0,118
+mt.missoula.recorder_index,2021-04-30,"stored empty, the site holds documents",0,246
+mt.missoula.recorder_index,2021-05-03,"stored empty, the site holds documents",0,136
+mt.missoula.recorder_index,2021-05-04,"stored empty, the site holds documents",0,86
+mt.missoula.recorder_index,2021-05-05,"stored empty, the site holds documents",0,105
+mt.missoula.recorder_index,2021-05-06,"stored empty, the site holds documents",0,80
+mt.missoula.recorder_index,2021-05-07,"stored empty, the site holds documents",0,135
+mt.missoula.recorder_index,2021-05-10,"stored empty, the site holds documents",0,120
+mt.missoula.recorder_index,2021-05-11,"stored empty, the site holds documents",0,107
+mt.missoula.recorder_index,2021-05-12,"stored empty, the site holds documents",0,156
+mt.missoula.recorder_index,2021-05-13,"stored empty, the site holds documents",0,90
+mt.missoula.recorder_index,2021-05-14,"stored empty, the site holds documents",0,134
+mt.missoula.recorder_index,2024-08-02,at the site result limit,500,507
+mt.missoula.recorder_index,2025-08-01,"at the site result limit, reread still short",500,714
+mt.missoula.recorder_index,2025-09-26,at the site result limit,500,539
+mt.missoula.recorder_index,2026-08-03,"at the site result limit, reread still short",500,668
+mt.missoula.recorder_index,2026-08-26,"stored empty, the site holds documents",0,108
+mt.missoula.recorder_index,2026-08-27,"stored empty, the site holds documents",0,59
+mt.missoula.recorder_index,2026-08-28,"stored empty, the site holds documents",0,105
+mt.missoula.recorder_index,2026-08-31,"stored empty, the site holds documents",0,134
+mt.missoula.recorder_index,2026-09-01,"stored empty, the site holds documents",0,82
 or.klamath.recorder_index,2016-12-13,cut off at 50,50,62
 or.klamath.recorder_index,2016-12-15,cut off at 50,49,70
 or.klamath.recorder_index,2016-12-16,cut off at 50,49,52

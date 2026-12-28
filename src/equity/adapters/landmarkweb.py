@@ -20,7 +20,8 @@ The flow is the browser's own, read from the instances' scripts (Scripts/search/
 The first three run once per session; a day is one RecordDateSearch plus its grid pages. A
 record-date search returns at most `record_count` documents (the largest "Show first N
 records" option); a day that reaches it is stored with `capped: true` and a day_capped
-data_issue (never seen: 66 to 246 documents on 2026-12-01 in the enabled counties).
+data_issue (never seen: 66 to 246 documents on 2026-12-01 in the enabled counties). Fewer rows
+read than the site's recordsTotal is a day_rows_missing data_issue.
 
 A grid row carries: verified/provisional status, direct and reverse names, record date, doc
 type (the county's description), book type, book, page, instrument (clerk file) number,
@@ -56,6 +57,7 @@ from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
 from functools import cache
+from itertools import count
 from pathlib import Path
 from typing import Any, ClassVar
 
@@ -494,8 +496,8 @@ class LandmarkWebRecorder(Adapter):
         rows: list[dict[str, Any]] = []
         total = 0
         start = 0
-        while True:
-            paging = {"draw": str(start // self.config.page_size + 1), "start": str(start),
+        for draw in count(1):
+            paging = {"draw": str(draw), "start": str(start),
                       "length": str(self.config.page_size), "search[value]": "",
                       "search[regex]": "false"}  # fmt: skip
             resp = self.client.post_xhr(self._url("/Search/GetSearchResults"), paging)
@@ -506,7 +508,9 @@ class LandmarkWebRecorder(Adapter):
                 raise _SessionLost("results grid is not JSON") from None
             total = int(grid["recordsTotal"])
             rows += list(grid["data"])
-            start += self.config.page_size
+            # From the rows that came, not the page asked for: a page the site cuts short would
+            # else leave the rows between unread.
+            start = len(rows)
             if start >= total or not grid["data"]:
                 break
         return columns, rows, total
@@ -537,7 +541,7 @@ class LandmarkWebRecorder(Adapter):
             rows = kept
         mdy = day.strftime("%m/%d/%Y")
         body = {"day": day.isoformat(), "columns": columns, "records_total": total,
-                "record_count": self.config.record_count,
+                "record_count": self.config.record_count, "read": len(grid),
                 "capped": total >= self.config.record_count, "rows": rows}  # fmt: skip
         return Fetched(
             source_id=self.source_id,
@@ -582,6 +586,12 @@ class LandmarkWebRecorder(Adapter):
             yield ctx.fact("data_issue", issue_code="day_capped", target_table="instrument",
                            detail={"day": data["day"], "records_total": data["records_total"],
                                    "record_count": data["record_count"]})  # fmt: skip
+        if "read" in data and data["read"] < data["records_total"]:
+            counts = {k: data[k] for k in ("day", "records_total", "read")}
+            ctx = RecordContext(fetched, fips, f"short-{data['day']}", "day_search", counts)
+            yield ctx.source_record()
+            yield ctx.fact("data_issue", issue_code="day_rows_missing",
+                           target_table="instrument", detail=counts)  # fmt: skip
         done: set[str] = set()
         for row in data["rows"]:
             if self.config.excluded_row(row):
