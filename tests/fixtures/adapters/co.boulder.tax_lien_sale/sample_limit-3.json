@@ -1,0 +1,38 @@
+{
+ "rows": [
+  {
+   "account_number": "R0141855",
+   "actual_value": "1246800",
+   "balance": "32841.87",
+   "city": "LOUISVILLE",
+   "legal": "TESTOWNER 0EA97B",
+   "owner": "TESTOWNER 8DBC60 LLC",
+   "paid_or_removed": "SUBJECT TO SALE",
+   "parcel_number": "157520000033",
+   "situs": "TESTOWNER 06A4DA"
+  },
+  {
+   "account_number": "R0618069",
+   "actual_value": "1146000",
+   "balance": "32324.72",
+   "city": "LONGMONT",
+   "legal": "TESTOWNER 38CF30",
+   "owner": "TESTOWNER 3BCEBE LLC",
+   "paid_or_removed": "SUBJECT TO SALE",
+   "parcel_number": "131510248001",
+   "situs": "TESTOWNER BD8154"
+  },
+  {
+   "account_number": "R0611012",
+   "actual_value": "100",
+   "balance": "17.82",
+   "city": "LONGMONT",
+   "legal": "TESTOWNER BF9758",
+   "owner": "TESTOWNER F195E1",
+   "paid_or_removed": "SUBJECT TO SALE",
+   "parcel_number": "120535205015",
+   "situs": "TESTOWNER EDEBE8"
+  }
+ ],
+ "url": "https://assets.bouldercounty.gov/wp-content/uploads/2026/10/TR-tax-lien-web.xlsx"
+}

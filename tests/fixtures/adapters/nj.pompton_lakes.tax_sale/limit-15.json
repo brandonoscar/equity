@@ -1,0 +1,110 @@
+{
+ "rows": [
+  {
+   "block": "100",
+   "lot": "1.501",
+   "owner": "TESTOWNER A7273E",
+   "qualifier": "",
+   "total": "5,873.31"
+  },
+  {
+   "block": "100",
+   "lot": "8.0156",
+   "owner": "TESTOWNER 2A1BBF",
+   "qualifier": "",
+   "total": "466.93"
+  },
+  {
+   "block": "100",
+   "lot": "25.026",
+   "owner": "TESTOWNER B40A49",
+   "qualifier": "",
+   "total": "5,253.37"
+  },
+  {
+   "block": "1600",
+   "lot": "6",
+   "owner": "TESTOWNER D63FCE LLC",
+   "qualifier": "",
+   "total": "77.72"
+  },
+  {
+   "block": "2000",
+   "lot": "9.111",
+   "owner": "TESTOWNER 287EA5",
+   "qualifier": "",
+   "total": "1,591.56"
+  },
+  {
+   "block": "2100",
+   "lot": "1",
+   "owner": "TESTOWNER F7E9D6 LLC",
+   "qualifier": "",
+   "total": "13,292.83"
+  },
+  {
+   "block": "2100",
+   "lot": "25",
+   "owner": "TESTOWNER 7EB1F3 LLC",
+   "qualifier": "",
+   "total": "69.64"
+  },
+  {
+   "block": "2905",
+   "lot": "9",
+   "owner": "TESTOWNER 16FB23",
+   "qualifier": "",
+   "total": "2,120.23"
+  },
+  {
+   "block": "3100",
+   "lot": "10",
+   "owner": "TESTOWNER 6F0D53 LLC",
+   "qualifier": "",
+   "total": "373.95"
+  },
+  {
+   "block": "3201",
+   "lot": "5",
+   "owner": "TESTOWNER EC599B",
+   "qualifier": "",
+   "total": "3,307.30"
+  },
+  {
+   "block": "3900.01",
+   "lot": "1.11",
+   "owner": "TESTOWNER 5F8F16",
+   "qualifier": "",
+   "total": "2,981.54"
+  },
+  {
+   "block": "6300",
+   "lot": "30",
+   "owner": "TESTOWNER 11079F LLC",
+   "qualifier": "",
+   "total": "5496.56"
+  },
+  {
+   "block": "6703",
+   "lot": "8.2505",
+   "owner": "TESTOWNER F1ABFF",
+   "qualifier": "",
+   "total": "15,306.78"
+  },
+  {
+   "block": "7807",
+   "lot": "4",
+   "owner": "TESTOWNER 8B80A5",
+   "qualifier": "",
+   "total": "14,989.53"
+  },
+  {
+   "block": "8300",
+   "lot": "1.03",
+   "owner": "TESTOWNER BE581A LLC",
+   "qualifier": "",
+   "total": "441.86"
+  }
+ ],
+ "url": "https://www.pomptonlakes-nj.gov/DocumentCenter/View/3456"
+}

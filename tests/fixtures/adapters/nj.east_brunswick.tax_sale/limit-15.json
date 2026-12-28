@@ -1,0 +1,125 @@
+{
+ "rows": [
+  {
+   "block": "2.03",
+   "list_date": "2026-12-02",
+   "lot": "6.09",
+   "owner": "TESTOWNER E827FA",
+   "qualifier": "",
+   "total": "1,919.88"
+  },
+  {
+   "block": "2.03",
+   "list_date": "2026-12-02",
+   "lot": "8.06",
+   "owner": "TESTOWNER 63B34B",
+   "qualifier": "",
+   "total": "409.42"
+  },
+  {
+   "block": "5.02",
+   "list_date": "2026-12-02",
+   "lot": "1",
+   "owner": "TESTOWNER 6F4269",
+   "qualifier": "",
+   "total": "467.00"
+  },
+  {
+   "block": "5.03",
+   "list_date": "2026-12-02",
+   "lot": "18",
+   "owner": "TESTOWNER C0638E LLC",
+   "qualifier": "",
+   "total": "966.11"
+  },
+  {
+   "block": "17.20",
+   "list_date": "2026-12-02",
+   "lot": "8",
+   "owner": "TESTOWNER 28BFCF",
+   "qualifier": "",
+   "total": "403.65"
+  },
+  {
+   "block": "17.23",
+   "list_date": "2026-12-02",
+   "lot": "24.02",
+   "owner": "TESTOWNER 745BE6 LLC",
+   "qualifier": "",
+   "total": "282.66"
+  },
+  {
+   "block": "22",
+   "list_date": "2026-12-02",
+   "lot": "4",
+   "owner": "TESTOWNER 4E8CC0",
+   "qualifier": "",
+   "total": "1,122.46"
+  },
+  {
+   "block": "24",
+   "list_date": "2026-12-02",
+   "lot": "3",
+   "owner": "TESTOWNER 47CD45 LLC",
+   "qualifier": "",
+   "total": "717.92"
+  },
+  {
+   "block": "26",
+   "list_date": "2026-12-02",
+   "lot": "1",
+   "owner": "TESTOWNER 4EC2A4",
+   "qualifier": "C0001",
+   "total": "701.82"
+  },
+  {
+   "block": "26",
+   "list_date": "2026-12-02",
+   "lot": "1",
+   "owner": "TESTOWNER 9A8999",
+   "qualifier": "C0073",
+   "total": "1,016.55"
+  },
+  {
+   "block": "26",
+   "list_date": "2026-12-02",
+   "lot": "1",
+   "owner": "TESTOWNER 8A92F6",
+   "qualifier": "C0178",
+   "total": "766.96"
+  },
+  {
+   "block": "26",
+   "list_date": "2026-12-02",
+   "lot": "1",
+   "owner": "TESTOWNER B99605",
+   "qualifier": "C0269",
+   "total": "388.41"
+  },
+  {
+   "block": "26.01",
+   "list_date": "2026-12-02",
+   "lot": "1",
+   "owner": "TESTOWNER CFB051",
+   "qualifier": "C0116",
+   "total": "238.37"
+  },
+  {
+   "block": "26.01",
+   "list_date": "2026-12-02",
+   "lot": "1",
+   "owner": "TESTOWNER 1BC487",
+   "qualifier": "C0118",
+   "total": "3,396.19"
+  },
+  {
+   "block": "26.02",
+   "list_date": "2026-12-02",
+   "lot": "2",
+   "owner": "TESTOWNER 94970C",
+   "qualifier": "C0604",
+   "total": "347.29"
+  }
+ ],
+ "url": "https://www.eastbrunswick.org/DocumentCenter/View/11920"
+}

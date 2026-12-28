@@ -63,6 +63,7 @@ MIN_INTERVAL_S = 2.0
 
 # The legal text a fixture's legal lines become (they can locate a home).
 TEST_LEGAL = "LOT 1 TEST SUBDIVISION"
+TEST_PARCEL = "TESTPARCEL"  # and the parcel numbers
 
 # Names that mark the creditor side of a tax lien (creditor_side in a code).
 CREDITOR_NAMES: dict[str, re.Pattern[str]] = {
@@ -88,6 +89,11 @@ CREDITOR_NAMES: dict[str, re.Pattern[str]] = {
         r"|(?:NEW MEXICO|\bN\.?M\.?) (?:STATE )?(?:DEP(?:ARTMEN)?T|TAX)"
         r"|\bTAX(?:ATION)? ?(?:&|AND) ?REV"
         r"|WORKFORCE SOLUTIONS"
+    ),
+    "nevada_state": re.compile(
+        r"\bSTATE OF NEVADA\b|\bNEVADA,? STATE OF\b|\bNEVADA (?:STATE )?DEP\w*T\b"
+        r"|\bDEP\w*T OF (?:TAXATION|MOTOR VEHICLES|EMPLOYMENT)|\bTAXATION DEP\w*T"
+        r"|\bMOTOR VEHICLES DEP\w*T|\bEMPLOYMENT SECURITY DIVISION\b"
     ),
     "tennessee_state": re.compile(
         r"\bSTATE OF TENNESSEE\b|\bTENNESSEE,? STATE OF\b|TENNESSEE DEP(?:ARTMEN)?T OF REVENUE"
@@ -155,6 +161,20 @@ class DayIndexConfig:
 
     def is_excluded(self, code: str) -> bool:
         return dropped(code, self) or any(p.search(code) for p in self.exclude_patterns)
+
+    # Leading zeros cut from a document's parcel numbers, where the county's parcel layer
+    # writes them without (only read where the documents carry `parcels`).
+    parcel_strip_zeros: bool = False
+    # Read whole calendar months in one search through this month end, then single days after
+    # it (a fixed date, so the plan of a built source never changes). None: single days only.
+    # For a vendor whose rows print their recording date and whose site shows no result cap.
+    months_through: date | None = None
+    # The office indexes every name on both sides, so a side says nothing on a tax lien: with a
+    # creditor_side the government's names are the creditor and all the others the debtor.
+    names_on_both_sides: bool = False
+    # The rows this site really returns at most, where that is less than its form offers
+    # (read by burlington_press).
+    answer_cap: int | None = None
 
     def drops(self, d: Mapping[str, Any]) -> bool:
         """Whether this document is left out before anything is stored."""
@@ -228,7 +248,25 @@ def load_config(d: Mapping[str, Any]) -> DayIndexConfig:
         title_rule=title_rule,
         excluded_prefixes=frozenset(str(x).upper() for x in d.get("exclude_prefixes") or ()),
         guest_path=str(d["guest_path"]) if d.get("guest_path") else None,
+        parcel_strip_zeros=bool(d.get("parcel_strip_zeros", False)),
+        months_through=month_end(optional_day(d.get("months_through")), where),
+        names_on_both_sides=bool(d.get("names_on_both_sides", False)),
+        answer_cap=int(d["answer_cap"]) if d.get("answer_cap") is not None else None,
     )
+
+
+def month_end(day: date | None, where: str) -> date | None:
+    if day is not None and (day + timedelta(days=1)).day != 1:
+        raise ValueError(f"{where}: months_through {day} is not the last day of a month")
+    return day
+
+
+def month_windows(first: date, through: date) -> Iterator[dict[str, str]]:
+    """{day, to} windows: first to its month's end, then whole months to `through`."""
+    while first <= through:
+        following = (first.replace(day=1) + timedelta(days=32)).replace(day=1)
+        yield {"day": first.isoformat(), "to": (following - timedelta(days=1)).isoformat()}
+        first = following
 
 
 @dataclass(frozen=True)
@@ -308,6 +346,20 @@ def side_roles(
     return spec.first, spec.second
 
 
+def split_by_creditor(
+    side: str, grantors: Sequence[str], grantees: Sequence[str]
+) -> tuple[list[str], list[str]] | None:
+    """(debtors, creditors) from names indexed on both sides: None unless each side names the
+    government and somebody else is named."""
+    pat = CREDITOR_NAMES[side]
+    if not all(any(pat.search(n.upper()) for n in names) for names in (grantors, grantees)):
+        return None
+    names = list(dict.fromkeys([*grantors, *grantees]))
+    creditors = [n for n in names if pat.search(n.upper())]
+    debtors = [n for n in names if n not in creditors]
+    return (debtors, creditors) if debtors else None
+
+
 class DayIndexAdapter(Adapter):
     """Base class of the vendor adapters; each vendor makes one subclass per county config."""
 
@@ -321,6 +373,8 @@ class DayIndexAdapter(Adapter):
     # The site's search includes its end date, so a day's answer holds the next day's documents
     # too: they are that day's to load.
     end_day_included: ClassVar[bool] = False
+    # Whether _document links a document's `parcels`; False where the platform links its own.
+    links_parcels: ClassVar[bool] = True
     # A fixed day health() searches (a weekday the site has documents for).
     health_day: ClassVar[date] = date(2026, 12, 1)
 
@@ -352,7 +406,11 @@ class DayIndexAdapter(Adapter):
     def partitions(self) -> Iterator[dict[str, str]]:
         cfg = self.config
         today = self.client.now().astimezone(UTC).date()
-        yield from day_partitions(self.source_id, cfg.first_day, today, cfg.index_lag_days)
+        first = cfg.first_day
+        if first is not None and cfg.months_through is not None:
+            yield from month_windows(first, cfg.months_through)
+            first = max(first, cfg.months_through + timedelta(days=1))
+        yield from day_partitions(self.source_id, first, today, cfg.index_lag_days)
 
     def new_session(self) -> None:
         if self._transport is not None:
@@ -388,13 +446,23 @@ class DayIndexAdapter(Adapter):
         self.new_session()
         return self.search(day, all_pages=all_pages)
 
+    def search_window(self, first: date, last: date) -> DaySearch:
+        """Every document recorded from `first` through `last`, in one search."""
+        raise NotImplementedError(f"{self.source_id}: {self.config.platform} reads single days")
+
     def fetch(self, request: FetchRequest) -> Fetched:
-        """params: day (YYYY-MM-DD); limit (fixtures): read only the first page and keep at
-        most N documents of each code."""
+        """params: day (YYYY-MM-DD); to: the window's last day (months_through); limit
+        (fixtures): read only the first page and keep at most N documents of each code."""
         cfg = self.config
         day = date.fromisoformat(request.params["day"])
+        # Vendors that span days their own way (ims_probate) read `to` in their search().
+        last = request.params.get("to") if self.config.months_through else None
         limit = request.params.get("limit")
-        found = self._search_with_retry(day, all_pages=limit is None)
+        if last is None:
+            found = self._search_with_retry(day, all_pages=limit is None)
+        else:
+            self.new_session()
+            found = self.search_window(day, date.fromisoformat(last))
         kept = [d for d in found.docs if not cfg.drops(d)]
         if limit is not None:
             seen: dict[str, int] = defaultdict(int)
@@ -407,9 +475,11 @@ class DayIndexAdapter(Adapter):
         body = {"day": day.isoformat(), "total": found.total, "unit": found.unit,
                 "read": found.read, "cap": found.cap, "pages": found.pages,
                 "partial": limit is not None, "docs": kept}  # fmt: skip
+        if last is not None:
+            body["to"] = last
         return Fetched(
             source_id=self.source_id,
-            request=f"{self.search_url}#day={day.isoformat()}",
+            request=f"{self.search_url}#day={day.isoformat()}" + (f"&to={last}" if last else ""),
             retrieved_at=self.client.now(),
             http_status=200,
             content=canonical_json(body),
@@ -427,6 +497,8 @@ class DayIndexAdapter(Adapter):
                 d[side] = [n if n.strip().upper() in cls.config.skip_names
                            else pseudonym("name", n) for n in d[side]]  # fmt: skip
             d["legal"] = [TEST_LEGAL for _ in d["legal"]]
+            if d.get("parcels"):
+                d["parcels"] = [f"{TEST_PARCEL}{i}" for i, _ in enumerate(d["parcels"], 1)]
         return canonical_json(data)
 
     # --- rows -----------------------------------------------------------------------------
@@ -449,7 +521,7 @@ class DayIndexAdapter(Adapter):
         # site numbers per type or keys by book and page.
         first_day, last_day = self.searched(data)
         done: dict[str, Mapping[str, Any]] = {}
-        for n, d in enumerate(data["docs"]):
+        for n, d in enumerate(self.stored_docs(data)):
             ident = str(d.get("key") or d["number"])
             filed = us_date(str(d["filed"] or ""))
             after = last_day + timedelta(days=1)
@@ -476,10 +548,17 @@ class DayIndexAdapter(Adapter):
             if first is d:
                 yield from self._document(fetched, today, d)
 
+    def stored_docs(self, data: Mapping[str, Any]) -> Iterable[Mapping[str, Any]]:
+        """The documents of a stored response. A site that files a later document under an
+        earlier one's number overrides this to give it a key of its own."""
+        docs: list[dict[str, Any]] = data["docs"]
+        return docs
+
     def searched(self, data: Mapping[str, Any]) -> tuple[date, date]:
         """The first and last recording day the fetched body covers: its `day`, to its `last`
-        where the vendor reads a span at a time."""
-        return date.fromisoformat(data["day"]), date.fromisoformat(data.get("last", data["day"]))
+        (or `to`, months_through) where the vendor reads a span at a time."""
+        last = data.get("last") or data.get("to") or data["day"]
+        return date.fromisoformat(data["day"]), date.fromisoformat(last)
 
     @classmethod
     def record_id(cls, d: Mapping[str, Any]) -> str:
@@ -506,9 +585,15 @@ class DayIndexAdapter(Adapter):
         if not number or not code or recorded_on is None:
             yield issue("missing_doc_type_or_recorded_date", code=code, filed=d["filed"])
             return
+        if d.get("rows_cut"):  # the site cut this document's own rows: parties, lots may lack
+            yield issue("document_rows_cut", grantors=len(d["grantors"]),
+                        grantees=len(d["grantees"]), legal=len(d["legal"]))  # fmt: skip
         if recorded_on > today:
             yield issue("recorded_after_retrieval", recorded=str(recorded_on))
             return
+        if d.get("detail_error"):
+            # The document's own page failed: loaded from its result row, parties unread.
+            yield issue("detail_page_unavailable", error=str(d["detail_error"]))
         spec = cfg.codes.get(code)
         if spec is None:
             yield issue("unknown_doc_code", code=code)
@@ -552,12 +637,27 @@ class DayIndexAdapter(Adapter):
             # A document the index cites (Helion's References: a reconveyance's deed of
             # trust), by its number (or key) in this same index.
             for ref in dict.fromkeys(str(r).strip() for r in d.get("refs") or ()):
-                if ref and ref not in (number, key):
+                # A later document filed under the original's own number ("later") cites it.
+                if ref and ref != key and (ref != number or d.get("later")):
                     yield ctx.fact("instrument_ref", from_uid=uid, to_uid=f"{self.source_id}:{ref}",
                                    ref_type=spec.ref, scope_parcel_uid=None,
                                    method="index_xref")  # fmt: skip
+        parcels = d.get("parcels") or () if self.links_parcels else ()
+        for parcel in dict.fromkeys(str(p).strip() for p in parcels):
+            # the state layer drops the zeros of an all-digit id and keeps a lettered one whole
+            plain = cfg.parcel_strip_zeros and parcel.isdigit()
+            local = parcel.lstrip("0") if plain else parcel
+            if local:
+                yield ctx.fact("instrument_parcel", instrument_uid=uid,
+                               parcel_uid=f"{cfg.county_fips}-{local}", method="index_parcel_id",
+                               evidence={"parcel_number": parcel})  # fmt: skip
         grantors, grantees = list(d["grantors"]), list(d["grantees"])
-        first, second = side_roles(cfg.creditor_sides.get(code), spec, grantors, grantees)
+        side = cfg.creditor_sides.get(code)
+        first, second = side_roles(side, spec, grantors, grantees)
+        if side is not None and cfg.names_on_both_sides:
+            split = split_by_creditor(side, grantors, grantees)
+            if split is not None:
+                (grantors, grantees), (first, second) = split, ("debtor", "creditor")
         yield from party_rows(
             ctx,
             self.source_id,

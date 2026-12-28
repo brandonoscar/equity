@@ -24,8 +24,8 @@
 #    configs have it), state tax liens, and federal tax liens with the United States as
 #    creditor. Reviewed lexicon mappings are kept as they are (a full reconveyance and a bare
 #    satisfaction stay OTHER);
-#  - CA: which recorded documents are judgment liens under CA law is not
-#    settled here; no judgment_filings.yaml entry until it is.
+#  - CA: a recorded abstract of judgment is the lien (CCP 697.310); it is listed in
+#    config/judgment_filings.yaml.
 platform: tyler_selfservice
 source_id: ca.humboldt.recorder_index
 name: Humboldt County Clerk Recorder official public records index (Tyler Self-Service)

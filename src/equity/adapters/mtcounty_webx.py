@@ -16,6 +16,10 @@ copyright footer) and robots.txt 404. One partition is one recording day:
          numbers of the documents it acts on. Read only for types whose code has a ref
          (releases, assignments, modifications...), so most days cost one request plus a few.
 
+The list is asked for a calendar month at a time and kept for that month's other days, so a
+small county's empty days cost nothing. A month that answers no records (which is also how the
+hidden cap answers), or a row dated outside it, is not trusted: its days are searched one by one.
+
 The site answers every search, results or none, with HTTP 500: the page stops right after the
 results table (the footer never renders). The adapter's transport passes such a 500 on as a 200
 only when the body is a whole answer (it ends at the table's closing tag, after the table's
@@ -34,7 +38,7 @@ from __future__ import annotations
 import html
 import re
 from collections.abc import Mapping
-from datetime import date
+from datetime import date, timedelta
 from typing import Any, ClassVar
 from urllib.parse import urlencode
 
@@ -141,6 +145,8 @@ class MtcountyWebx(DayIndexAdapter):
     source_id: ClassVar[str] = PLATFORM
     # The county's account on the shared host (the config's customer_id).
     customer_id: ClassVar[str] = ""
+    # The last month searched: its first day, and its rows by the site's date (None: not usable).
+    _month: tuple[date, dict[str, list[dict[str, Any]]] | None] | None = None
 
     def __init__(self, client: PoliteClient | None = None) -> None:
         super().__init__(client)
@@ -151,17 +157,36 @@ class MtcountyWebx(DayIndexAdapter):
     def search_url(self) -> str:
         return f"{self.config.base_url}bmsrdl.php?customer_id={self.customer_id}"
 
-    def search(self, day: date, all_pages: bool = True) -> DaySearch:
-        base = self.search_url
-        when = day.strftime("%m/%d/%Y")
-        query = {"DOC_NUMB": "", "GRANTOR": "", "GRANTEE": "", "LDSTARTDATE": when,
-                 "LDENDDATE": when, "cbook": "", "cpage": "", "ctown": "", "crange": "",
-                 "csection": "", "btnTaxSearch": "Search", "header_text": "Doc Search List",
-                 "body_include": "doc_search_list", "current_app": "doc"}  # fmt: skip
-        url = base + "&" + urlencode(query)
+    def _listed(self, first: date, last: date) -> list[dict[str, Any]]:
+        """The rows of the documents received from `first` to `last`."""
+        query = {"DOC_NUMB": "", "GRANTOR": "", "GRANTEE": "",
+                 "LDSTARTDATE": first.strftime("%m/%d/%Y"),
+                 "LDENDDATE": last.strftime("%m/%d/%Y"), "cbook": "", "cpage": "", "ctown": "",
+                 "crange": "", "csection": "", "btnTaxSearch": "Search",
+                 "header_text": "Doc Search List", "body_include": "doc_search_list",
+                 "current_app": "doc"}  # fmt: skip
+        url = self.search_url + "&" + urlencode(query)
         rows = parse_day(self.page(url, self.client.get(url)))
         if rows is None:
-            raise SearchRefused(f"{self.source_id}: the answer to {day} is not a results page")
+            raise SearchRefused(f"{self.source_id}: the answer to {first} is not a results page")
+        return rows
+
+    def _day_rows(self, day: date) -> list[dict[str, Any]]:
+        """The day's rows, from its month's list where that can be trusted."""
+        first = day.replace(day=1)
+        if self._month is None or self._month[0] != first:
+            last = (first + timedelta(days=32)).replace(day=1) - timedelta(days=1)
+            by_day: dict[str, list[dict[str, Any]]] = {}
+            for row in self._listed(first, last):
+                by_day.setdefault(row["filed"], []).append(row)
+            inside = {f"{first:%m}/{n:02d}/{first:%Y}" for n in range(1, last.day + 1)}
+            self._month = (first, by_day if by_day and set(by_day) <= inside else None)
+        found = self._month[1]
+        return self._listed(day, day) if found is None else found.get(f"{day:%m/%d/%Y}", [])
+
+    def search(self, day: date, all_pages: bool = True) -> DaySearch:
+        base = self.search_url
+        rows = self._day_rows(day)
         docs = []
         for row in rows:
             code = row["code"]

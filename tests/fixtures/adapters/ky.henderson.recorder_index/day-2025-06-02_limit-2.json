@@ -1,0 +1,351 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "amount": null,
+   "book": "1471",
+   "code": "MORTGAGE RELEASE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER F6F8B3",
+    "TESTOWNER C239CA"
+   ],
+   "grantors": [
+    "TESTOWNER C7CF59",
+    "TESTOWNER D9C9C9 LLC"
+   ],
+   "legal": [],
+   "number": "2025005023",
+   "page": "456",
+   "refs": [
+    "2024010510"
+   ]
+  },
+  {
+   "amount": null,
+   "book": "17",
+   "code": "FIXTURE FILING",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER C48358 CO"
+   ],
+   "grantors": [
+    "TESTOWNER 6E0CCD",
+    "TESTOWNER F7106D"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025005024",
+   "page": "527",
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": "1471",
+   "code": "MORTGAGE ASSIGNMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER E57676 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 880557 INC",
+    "TESTOWNER C7CF59"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025005025",
+   "page": "457",
+   "refs": [
+    "2014011525"
+   ]
+  },
+  {
+   "amount": null,
+   "book": "1471",
+   "code": "MORTGAGE RELEASE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 8AEBAC"
+   ],
+   "grantors": [
+    "TESTOWNER 7A3745",
+    "TESTOWNER 1ABB77",
+    "TESTOWNER 45B897"
+   ],
+   "legal": [],
+   "number": "2025005026",
+   "page": "458",
+   "refs": [
+    "2007006402"
+   ]
+  },
+  {
+   "amount": null,
+   "book": "111",
+   "code": "STATE TAX LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 17D96C"
+   ],
+   "grantors": [
+    "TESTOWNER 5C4EEC",
+    "TESTOWNER 6D5945"
+   ],
+   "legal": [],
+   "number": "2025005029",
+   "page": "783",
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": "1471",
+   "code": "MORTGAGE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2670EB"
+   ],
+   "grantors": [
+    "TESTOWNER F4751A",
+    "TESTOWNER 77715C",
+    "TESTOWNER 29FB4E"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025005030",
+   "page": "461",
+   "refs": [
+    "1999007874",
+    "1997010621",
+    "2009001609"
+   ]
+  },
+  {
+   "amount": null,
+   "book": "1471",
+   "code": "MORTGAGE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 927D08"
+   ],
+   "grantors": [
+    "TESTOWNER 0494E4"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025005031",
+   "page": "478",
+   "refs": [
+    "2018006103",
+    "2006000963"
+   ]
+  },
+  {
+   "amount": "$300000.00",
+   "book": "683",
+   "code": "DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 6DF189",
+    "TESTOWNER 96AEF7",
+    "TESTOWNER A80A4A"
+   ],
+   "grantors": [
+    "TESTOWNER 95043B"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025005036",
+   "page": "485",
+   "refs": [
+    "2019007146"
+   ]
+  },
+  {
+   "amount": null,
+   "book": "1471",
+   "code": "MORTAGE - ASSIGNMENT WITHIN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER C7CF59",
+    "TESTOWNER 1A9226"
+   ],
+   "grantors": [
+    "TESTOWNER A80A4A",
+    "TESTOWNER 96AEF7",
+    "TESTOWNER 6DF189",
+    "TESTOWNER 1A9226"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025005037",
+   "page": "491",
+   "refs": [
+    "2025005036"
+   ]
+  },
+  {
+   "amount": null,
+   "book": "40",
+   "code": "POWER OF ATTORNEY",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER F9F83D",
+    "TESTOWNER CB55D9"
+   ],
+   "grantors": [
+    "TESTOWNER 55DE58"
+   ],
+   "legal": [],
+   "number": "2025005041",
+   "page": "743",
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": "40",
+   "code": "POWER OF ATTORNEY",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 55DE58",
+    "TESTOWNER CB55D9"
+   ],
+   "grantors": [
+    "TESTOWNER D41016",
+    "TESTOWNER F9F83D"
+   ],
+   "legal": [],
+   "number": "2025005042",
+   "page": "750",
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": "111",
+   "code": "ENCUMBRANCE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2B6634 CORP"
+   ],
+   "grantors": [
+    "TESTOWNER 701BE1"
+   ],
+   "legal": [],
+   "number": "2025005076",
+   "page": "784",
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": "683",
+   "code": "AFFIDAVIT OF DESCENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER DE06D3",
+    "TESTOWNER 5D0B66"
+   ],
+   "grantors": [
+    "TESTOWNER 40A857"
+   ],
+   "legal": [],
+   "number": "2025005077",
+   "page": "490",
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": "683",
+   "code": "DEED RELEASE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 356CEB INC"
+   ],
+   "grantors": [
+    "TESTOWNER 914688 LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025005079",
+   "page": "492",
+   "refs": [
+    "2009007982"
+   ]
+  },
+  {
+   "amount": null,
+   "book": "683",
+   "code": "DEED RELEASE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 356CEB INC"
+   ],
+   "grantors": [
+    "TESTOWNER 914688 LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025005080",
+   "page": "494",
+   "refs": [
+    "2010004495"
+   ]
+  },
+  {
+   "amount": "$4000.00",
+   "book": "683",
+   "code": "DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 43E756 LLC",
+    "TESTOWNER 8E7EF8",
+    "TESTOWNER 0BF917 LLC",
+    "TESTOWNER E85309"
+   ],
+   "grantors": [
+    "TESTOWNER 21CC73",
+    "TESTOWNER 614615"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025005081",
+   "page": "496",
+   "refs": [
+    "2009004781"
+   ]
+  },
+  {
+   "amount": null,
+   "book": "683",
+   "code": "AFFIDAVIT OF DESCENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 592BEA"
+   ],
+   "grantors": [
+    "TESTOWNER 4B01CC"
+   ],
+   "legal": [],
+   "number": "2025005082",
+   "page": "500",
+   "refs": []
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 35,
+ "total": 35,
+ "unit": "documents"
+}

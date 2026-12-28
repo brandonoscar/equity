@@ -1,0 +1,29 @@
+# Wayne County Municipal Court: civil and small-claims judgments,
+# on Benchmark (Pioneer Technology Group). Read by src/equity/adapters/benchmark_courts.py.
+platform: benchmark_courts
+source_id: oh.wayne.municipal_civil_judgments
+name: Wayne County Municipal Court
+county_fips: "39169"  # Wayne County
+base_url: https://courtsweb.waynecourts.org/publicaccess/
+court: publicaccess
+kind: trial
+court_level: municipal
+case_types:  # the site's court types, as it spells them
+  - "CIVIL (MUNI)"
+  - "SMALL CLAIMS"
+addresses: true  # the case page gives each party's address
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+index_lag_days: 1
+# Creditors whose judgments are counted, not kept (data minimization): child support, and court
+# costs and fines of criminal cases (certificates of the State alone or of a clerk of courts).
+excluded_creditors:
+  - '\bCHILD\s+SUPPORT|\bSUPPORT\s+ENFORCEMENT|\bCSEA\b'
+  - '^(THE\s+)?STATE\s+OF\s+OHIO$'
+  - '\bCLERK\s+OF\s+COURTS?\b'
+  - '\bVICTIMS?\b|\bPROBATION\b'
+terms:
+  url: https://courtsweb.waynecourts.org/publicaccess/Home.aspx/Search
+  summary: "The clerk's public case search. It loads the reCAPTCHA library but shows no CAPTCHA on the search, the results or a case (the adapter stops if one appears). No account or fee, and no terms on its pages. There is no robots.txt (404)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

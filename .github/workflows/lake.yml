@@ -96,7 +96,7 @@ jobs:
         run: |
           # shellcheck disable=SC2086
           timeout 300m uv run --locked python -m equity.lake run --max-parallel "$PARALLEL" \
-            --min-free-gb 4 --only $SOURCES || true
+            --min-free-gb 4 --only $SOURCES || [ $? -eq 124 ]
       - name: stop builds and push what finished
         if: always()
         run: |
@@ -106,3 +106,13 @@ jobs:
           # shellcheck disable=SC2086
           uv run --locked python -m equity.lake_sync push --prune-finished --only $SOURCES
           uv run --locked python -m equity.lake status | tail -3
+      # Last, so what did load is stored first. Each line is a source, the error's type and the
+      # line of our code that raised it (equity.build_report): no record, as this log is public.
+      - name: fail when a source failed to build
+        if: always()
+        run: |
+          if [ -s data/logs/failed_builds.txt ]; then
+            while IFS= read -r line; do echo "::error title=build failed::$line"; done \
+              < data/logs/failed_builds.txt
+            exit 1
+          fi

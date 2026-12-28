@@ -1,0 +1,170 @@
+{
+ "rows": [
+  {
+   "bill_no": "200021",
+   "bill_year": "2025",
+   "filed": "2026-11-03",
+   "location": "TESTOWNER A33CFF",
+   "owner": "TESTOWNER 7FA40F",
+   "print_key": "87.12-1-22",
+   "sbl": "08701200010220000000",
+   "swis": "442001",
+   "total": "481.22"
+  },
+  {
+   "bill_no": "200025",
+   "bill_year": "2025",
+   "filed": "2026-11-03",
+   "location": "TESTOWNER 6F6697",
+   "owner": "TESTOWNER 8739A9 LLC",
+   "print_key": "87.16-2-1.1",
+   "sbl": "08701600020010010000",
+   "swis": "442001",
+   "total": "658.65"
+  },
+  {
+   "bill_no": "200033",
+   "bill_year": "2025",
+   "filed": "2026-11-03",
+   "location": "TESTOWNER 42E599",
+   "owner": "TESTOWNER 43E7A8",
+   "print_key": "87.16-2-13.2",
+   "sbl": "08701600020130020000",
+   "swis": "442001",
+   "total": "1,424.97"
+  },
+  {
+   "bill_no": "200083",
+   "bill_year": "2025",
+   "filed": "2026-11-03",
+   "location": "TESTOWNER 31CAAA",
+   "owner": "TESTOWNER 87E677",
+   "print_key": "87.20-2-10.2",
+   "sbl": "08702000020100020000",
+   "swis": "442001",
+   "total": "1,494.93"
+  },
+  {
+   "bill_no": "200092",
+   "bill_year": "2025",
+   "filed": "2026-11-03",
+   "location": "TESTOWNER 438C66",
+   "owner": "TESTOWNER AD9655",
+   "print_key": "87.20-2-19.1",
+   "sbl": "08702000020190010000",
+   "swis": "442001",
+   "total": "364.49"
+  },
+  {
+   "bill_no": "200154",
+   "bill_year": "2025",
+   "filed": "2026-11-03",
+   "location": "TESTOWNER F750F8",
+   "owner": "TESTOWNER E676A9",
+   "print_key": "88.13-3-17",
+   "sbl": "08801300030170000000",
+   "swis": "442001",
+   "total": "3,071.27"
+  },
+  {
+   "bill_no": "200173",
+   "bill_year": "2025",
+   "filed": "2026-11-03",
+   "location": "TESTOWNER 2C71F8",
+   "owner": "TESTOWNER E6B05D",
+   "print_key": "88.13-3-39",
+   "sbl": "08801300030390000000",
+   "swis": "442001",
+   "total": "961.05"
+  },
+  {
+   "bill_no": "200193",
+   "bill_year": "2025",
+   "filed": "2026-11-03",
+   "location": "TESTOWNER D42EEA",
+   "owner": "TESTOWNER EF9FFE",
+   "print_key": "88.13-4-11",
+   "sbl": "08801300040110000000",
+   "swis": "442001",
+   "total": "1,607.79"
+  },
+  {
+   "bill_no": "200236",
+   "bill_year": "2025",
+   "filed": "2026-11-03",
+   "location": "TESTOWNER 475030",
+   "owner": "TESTOWNER 0DDDA2",
+   "print_key": "67.00-1-1.1",
+   "sbl": "06700000010010010000",
+   "swis": "442089",
+   "total": "2,754.80"
+  },
+  {
+   "bill_no": "200249",
+   "bill_year": "2025",
+   "filed": "2026-11-03",
+   "location": "TESTOWNER 9320C5",
+   "owner": "TESTOWNER FDC714",
+   "print_key": "67.00-1-7.131",
+   "sbl": "06700000010071310000",
+   "swis": "442089",
+   "total": "2,381.18"
+  },
+  {
+   "bill_no": "200293",
+   "bill_year": "2025",
+   "filed": "2026-11-03",
+   "location": "TESTOWNER B67295",
+   "owner": "TESTOWNER DEF091",
+   "print_key": "67.00-1-29.2",
+   "sbl": "06700000010290020000",
+   "swis": "442089",
+   "total": "399.20"
+  },
+  {
+   "bill_no": "200334",
+   "bill_year": "2025",
+   "filed": "2026-11-03",
+   "location": "TESTOWNER A5DB3D",
+   "owner": "TESTOWNER 3809AC",
+   "print_key": "68.00-1-27.112",
+   "sbl": "06800000010271120000",
+   "swis": "442089",
+   "total": "4,545.27"
+  },
+  {
+   "bill_no": "200341",
+   "bill_year": "2025",
+   "filed": "2026-11-03",
+   "location": "TESTOWNER 23DD2E",
+   "owner": "TESTOWNER A5C4C1",
+   "print_key": "68.00-1-33.1",
+   "sbl": "06800000010330010000",
+   "swis": "442089",
+   "total": "9,505.50"
+  },
+  {
+   "bill_no": "200358",
+   "bill_year": "2025",
+   "filed": "2026-11-03",
+   "location": "TESTOWNER 9664E0",
+   "owner": "TESTOWNER 6AD33A",
+   "print_key": "68.00-1-44.1",
+   "sbl": "06800000010440010000",
+   "swis": "442089",
+   "total": "1,602.80"
+  },
+  {
+   "bill_no": "200412",
+   "bill_year": "2025",
+   "filed": "2026-11-03",
+   "location": "TESTOWNER 09470B",
+   "owner": "TESTOWNER 59908C",
+   "print_key": "78.00-3-11",
+   "sbl": "07800000030110000000",
+   "swis": "442089",
+   "total": "9,475.87"
+  }
+ ],
+ "url": "https://www.schuylercounty.us/DocumentCenter/View/16803/List-of-Delinquent-Taxes-2026"
+}

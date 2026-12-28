@@ -1,0 +1,60 @@
+source_id: oh.henry.tax_sales
+state: OH
+county_fips: "39069"   # Henry County OH (Napoleon)
+# Henry County OH Sheriff "Tax Sale Dates": one text PDF of delinquent land tax sale notices per
+# sale day since September 2017 (older ones are outside the data window). Per notice: treasurer,
+# defendant, common pleas case number, first and second sale day, parcel, address, amount of the
+# judgment, attorney and status. One EXECUTION per parcel and first sale day, defendant as
+# debtor, the Treasurer as creditor; each is also a forced_sale. Most files were last changed
+# before the sale (status "UPCOMING"), so whether a past sale was held is often not known.
+# One 2025 notice prints the parcel number as its case number; the id keeps what is printed.
+# Debt kind: foreclosure.
+api: pdf
+url: https://www.henrycountyohio.gov/199/Tax-Sale-Dates
+link_from:
+  page: https://www.henrycountyohio.gov/199/Tax-Sale-Dates
+  pattern: '(?i)^/DocumentCenter/View/(?!33[7-9]/|34[0-2]/|3547/)\d+/'
+  all: true
+header: PARCEL
+pdf_blocks:
+  start: '(?i)DELINQUENT LAND TAX SALE'
+  drop: '^\s*_+\s*$'
+  line_sep: " ¦ "
+  fields:
+    defendant: 'DEFENDANTS?:? ?([^¦]+)(?: ¦ ([^¦]+))??(?: ¦ ([^¦]+))??(?: ¦ ([^¦]+))?? ¦ CASE #'
+    case_number: 'CASE #:\s*([^¦]*[^¦\s])'
+    sale_day: 'FIRST SALE DATE[^¦]*?((?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)[A-Z]*\.?\s*\d{1,2},?\s*20\d{2})'
+    parcel: '¦ (\d{2}-\d{5,6}\.\d{4})'
+    second_parcel: '¦ \d{2}-\d{5,6}\.\d{4}[^¦]*¦ (\d{2}-\d{5,6}\.\d{4})|$'
+    address: '¦ \d{2}-\d{5,6}\.\d{4}([^¦$]*)'
+    amount: '¦ \d{2}-\d{5,6}\.\d{4}[^¦$]*(\$[^¦]*)'
+    outcome: 'SALE ?STATUS:\s*([^¦]*)'
+  require: [sale_day, case_number, parcel]
+regex_fields:
+  price: {field: outcome, pattern: '(?i)^sold.*?(\$[0-9,]+(?:\.[0-9]{2})?)'}
+text_dates: [sale_day]
+date_field: sale_day
+uid: [case_number, parcel, sale_day]
+number: case_number
+doc_type: EXECUTION
+doc_type_raw: Henry County OH delinquent land tax sale
+amount: amount
+consideration: price
+forced_sale:
+  sale_type: tax_deed
+  date: sale_day
+  status: {field: outcome, map: {'(?i)^bid withdrawn': unknown, '(?i)withdrawn|cancel|vacated|dismiss|redeem': cancelled, '(?i)resched|postpon|continued': postponed, '(?i)no bid|no sale|not sold|^sold|^purchased': held}, default: unknown}
+parties:
+  - role: debtor
+    name: defendant
+    cut_at: [", ET AL", " ET AL", ", et al", " et al"]
+    address: {line1: address, state_const: OH}
+  - {role: creditor, const: Henry County OH Treasurer, person_names: false}
+parcel: {kind: pin, field: [parcel, second_parcel], county_fips: "39069", strip: "-.", match: "[0-9]{12}"}
+extra_pii: [address]
+terms:
+  url: https://www.henrycountyohio.gov/copyright
+  summary: "Henry County OH government site (CivicPlus), free text PDFs, no login, CAPTCHA or fee. NO USE TERMS FOUND: the Copyright page says only All rights reserved and the Privacy Policy page says to contact the county (both read 2026-12-23 before any list); neither limits copying, resale or automated reading. robots.txt asks for a 10 s delay (kept) and disallows neither /DocumentCenter nor these pages for any crawler group, ClaudeBot included."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

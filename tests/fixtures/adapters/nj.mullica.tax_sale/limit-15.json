@@ -1,0 +1,140 @@
+{
+ "rows": [
+  {
+   "block": "1001",
+   "charge_types": "T",
+   "lot": "36",
+   "owner": "TESTOWNER E7D47E",
+   "qualifier": "",
+   "report_date": "2026-04-20",
+   "total": "6,173.92"
+  },
+  {
+   "block": "1101",
+   "charge_types": "T",
+   "lot": "19",
+   "owner": "TESTOWNER 6476CD",
+   "qualifier": "",
+   "report_date": "2026-04-20",
+   "total": "2,332.88"
+  },
+  {
+   "block": "2501",
+   "charge_types": "T",
+   "lot": "1",
+   "owner": "TESTOWNER 8EAC99",
+   "qualifier": "",
+   "report_date": "2026-04-20",
+   "total": "387.94"
+  },
+  {
+   "block": "2901",
+   "charge_types": "T",
+   "lot": "4",
+   "owner": "TESTOWNER 9114E2",
+   "qualifier": "",
+   "report_date": "2026-04-20",
+   "total": "4,442.16"
+  },
+  {
+   "block": "2901",
+   "charge_types": "T",
+   "lot": "7",
+   "owner": "TESTOWNER 13C6B0",
+   "qualifier": "",
+   "report_date": "2026-04-20",
+   "total": "4,164.55"
+  },
+  {
+   "block": "2901",
+   "charge_types": "T",
+   "lot": "8",
+   "owner": "TESTOWNER C2F1C6",
+   "qualifier": "",
+   "report_date": "2026-04-20",
+   "total": "204.54"
+  },
+  {
+   "block": "3027",
+   "charge_types": "T",
+   "lot": "21",
+   "owner": "TESTOWNER DE8BD3",
+   "qualifier": "",
+   "report_date": "2026-04-20",
+   "total": "2,450.17"
+  },
+  {
+   "block": "3031",
+   "charge_types": "T",
+   "lot": "2",
+   "owner": "TESTOWNER 91B305",
+   "qualifier": "",
+   "report_date": "2026-04-20",
+   "total": "1,700.42"
+  },
+  {
+   "block": "3034",
+   "charge_types": "T",
+   "lot": "10",
+   "owner": "TESTOWNER 572D61",
+   "qualifier": "",
+   "report_date": "2026-04-20",
+   "total": "1,895.48"
+  },
+  {
+   "block": "3036",
+   "charge_types": "T",
+   "lot": "17",
+   "owner": "TESTOWNER FC7D5D",
+   "qualifier": "",
+   "report_date": "2026-04-20",
+   "total": "1,994.65"
+  },
+  {
+   "block": "3038",
+   "charge_types": "T",
+   "lot": "3",
+   "owner": "TESTOWNER FD4641",
+   "qualifier": "",
+   "report_date": "2026-04-20",
+   "total": "8,214.44"
+  },
+  {
+   "block": "3401",
+   "charge_types": "T",
+   "lot": "3",
+   "owner": "TESTOWNER 615823 LLC",
+   "qualifier": "",
+   "report_date": "2026-04-20",
+   "total": "1,433.22"
+  },
+  {
+   "block": "3513",
+   "charge_types": "T",
+   "lot": "17",
+   "owner": "TESTOWNER 580149",
+   "qualifier": "",
+   "report_date": "2026-04-20",
+   "total": "607.77"
+  },
+  {
+   "block": "4201",
+   "charge_types": "T",
+   "lot": "7",
+   "owner": "TESTOWNER 369D73",
+   "qualifier": "",
+   "report_date": "2026-04-20",
+   "total": "932.62"
+  },
+  {
+   "block": "4203",
+   "charge_types": "T",
+   "lot": "3",
+   "owner": "TESTOWNER 369D73",
+   "qualifier": "",
+   "report_date": "2026-04-20",
+   "total": "294.38"
+  }
+ ],
+ "url": "https://mullicatownship.org/wp-content/uploads/2026/04/Tax-Sale-List-Update-4-20-2026.pdf"
+}

@@ -1,0 +1,35 @@
+{
+ "rows": [
+  {
+   "amount": "837.90",
+   "docket": "11252",
+   "item": "1",
+   "location": "TESTOWNER 018EF8",
+   "mail_address": "7144 TEST ST",
+   "mail_csz": "CHATTANOOGA TN 37408",
+   "map_parcel": "146H F 008",
+   "owner": "TESTOWNER E67FA7 LLC"
+  },
+  {
+   "amount": "5,860.80",
+   "docket": "11252",
+   "item": "2",
+   "location": "TESTOWNER D66655",
+   "mail_address": "9009 TEST ST",
+   "mail_csz": "CHATTANOOGA TN 37408",
+   "map_parcel": "145LDE 001",
+   "owner": "TESTOWNER 3099E5 LLC"
+  },
+  {
+   "amount": "3,603.60",
+   "docket": "11252",
+   "item": "3",
+   "location": "TESTOWNER F236DB",
+   "mail_address": "9009 TEST ST",
+   "mail_csz": "CHATTANOOGA TN 37408",
+   "map_parcel": "145LDE 002",
+   "owner": "TESTOWNER 3099E5 LLC"
+  }
+ ],
+ "url": "https://chattanooga.gov/sites/default/files/2024-10/2021-CITY-TAX---EXHIBIT-A--REAL-PROPERTY-.pdf"
+}

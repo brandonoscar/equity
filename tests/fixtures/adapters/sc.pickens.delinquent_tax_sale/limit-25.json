@@ -1,0 +1,156 @@
+{
+ "layer": "https://services1.arcgis.com/59960rq18IxUcAVI/arcgis/rest/services/DELQ_TAX_WEEK1_2026/FeatureServer/0",
+ "rows": [
+  {
+   "FID": 1,
+   "T_WEEK_1_1": "TESTOWNER 94CE23 LLC",
+   "T_WEEK_1_2": 849.64,
+   "T_WEEK_1__": "4130-00-60-5077"
+  },
+  {
+   "FID": 2,
+   "T_WEEK_1_1": "TESTOWNER 91EBA2",
+   "T_WEEK_1_2": 16750.58,
+   "T_WEEK_1__": "4044-15-63-0262"
+  },
+  {
+   "FID": 3,
+   "T_WEEK_1_1": "TESTOWNER 2C45CA",
+   "T_WEEK_1_2": 5620.81,
+   "T_WEEK_1__": "4044-16-93-2319"
+  },
+  {
+   "FID": 4,
+   "T_WEEK_1_1": "TESTOWNER 305804",
+   "T_WEEK_1_2": 261.47,
+   "T_WEEK_1__": "4047-00-92-5006"
+  },
+  {
+   "FID": 5,
+   "T_WEEK_1_1": "TESTOWNER E8F19C",
+   "T_WEEK_1_2": 501.26,
+   "T_WEEK_1__": "4047-00-69-7682"
+  },
+  {
+   "FID": 6,
+   "T_WEEK_1_1": "TESTOWNER FC1FDE",
+   "T_WEEK_1_2": 849.64,
+   "T_WEEK_1__": "4047-00-06-2805"
+  },
+  {
+   "FID": 7,
+   "T_WEEK_1_1": "TESTOWNER 19635A",
+   "T_WEEK_1_2": 201.78,
+   "T_WEEK_1__": "4048-16-74-6648"
+  },
+  {
+   "FID": 8,
+   "T_WEEK_1_1": "TESTOWNER ECD998",
+   "T_WEEK_1_2": 353.86,
+   "T_WEEK_1__": "4048-16-84-0811"
+  },
+  {
+   "FID": 9,
+   "T_WEEK_1_1": "TESTOWNER F26F4F",
+   "T_WEEK_1_2": 2737.09,
+   "T_WEEK_1__": "4048-16-94-2045"
+  },
+  {
+   "FID": 10,
+   "T_WEEK_1_1": "TESTOWNER 80C8F0",
+   "T_WEEK_1_2": 2318.64,
+   "T_WEEK_1__": "4048-16-83-8887"
+  },
+  {
+   "FID": 11,
+   "T_WEEK_1_1": "TESTOWNER 4605C2",
+   "T_WEEK_1_2": 351.33,
+   "T_WEEK_1__": "4049-20-90-8632"
+  },
+  {
+   "FID": 12,
+   "T_WEEK_1_1": "TESTOWNER 264842 LLC",
+   "T_WEEK_1_2": 2425.28,
+   "T_WEEK_1__": "4053-07-69-1370"
+  },
+  {
+   "FID": 13,
+   "T_WEEK_1_1": "TESTOWNER 7B0B9C LLC",
+   "T_WEEK_1_2": 2597.08,
+   "T_WEEK_1__": "4053-10-36-6077"
+  },
+  {
+   "FID": 14,
+   "T_WEEK_1_1": "TESTOWNER 365C69",
+   "T_WEEK_1_2": 732.49,
+   "T_WEEK_1__": "4053-10-46-6417"
+  },
+  {
+   "FID": 15,
+   "T_WEEK_1_1": "TESTOWNER DEA5EA",
+   "T_WEEK_1_2": 3229.07,
+   "T_WEEK_1__": "4053-10-47-2218"
+  },
+  {
+   "FID": 16,
+   "T_WEEK_1_1": "TESTOWNER 45D51C",
+   "T_WEEK_1_2": 201.97,
+   "T_WEEK_1__": "4053-10-47-8104"
+  },
+  {
+   "FID": 17,
+   "T_WEEK_1_1": "TESTOWNER 4D22EC",
+   "T_WEEK_1_2": 2968.7,
+   "T_WEEK_1__": "4053-07-57-6565"
+  },
+  {
+   "FID": 18,
+   "T_WEEK_1_1": "TESTOWNER 3650EF",
+   "T_WEEK_1_2": 3695.98,
+   "T_WEEK_1__": "4053-12-96-7314"
+  },
+  {
+   "FID": 19,
+   "T_WEEK_1_1": "TESTOWNER A3E15D LLC",
+   "T_WEEK_1_2": 6869.11,
+   "T_WEEK_1__": "4053-12-95-2260"
+  },
+  {
+   "FID": 20,
+   "T_WEEK_1_1": "TESTOWNER 3E3EE8",
+   "T_WEEK_1_2": 424.21,
+   "T_WEEK_1__": "4053-14-43-9554"
+  },
+  {
+   "FID": 21,
+   "T_WEEK_1_1": "TESTOWNER D129CC",
+   "T_WEEK_1_2": 99.83,
+   "T_WEEK_1__": "4054-06-38-9763"
+  },
+  {
+   "FID": 22,
+   "T_WEEK_1_1": "TESTOWNER EE99A1",
+   "T_WEEK_1_2": 1567.38,
+   "T_WEEK_1__": "4054-08-99-4145"
+  },
+  {
+   "FID": 23,
+   "T_WEEK_1_1": "TESTOWNER 06D317",
+   "T_WEEK_1_2": 109.33,
+   "T_WEEK_1__": "4054-08-88-5890"
+  },
+  {
+   "FID": 24,
+   "T_WEEK_1_1": "TESTOWNER D323ED",
+   "T_WEEK_1_2": 463.18,
+   "T_WEEK_1__": "4054-11-77-1147"
+  },
+  {
+   "FID": 25,
+   "T_WEEK_1_1": "TESTOWNER AA7EDA",
+   "T_WEEK_1_2": 1278.99,
+   "T_WEEK_1__": "4054-11-77-3176"
+  }
+ ],
+ "where": "1=1"
+}
