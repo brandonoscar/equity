@@ -32,16 +32,31 @@ decide). No row is ever changed after it is written: a person's later row on the
 supersedes the earlier one, and an undo row ('undoes': the decision_id it withdraws, the same
 level, and superseded_at = its own decided_at, since it carries no decision of its own) takes a
 decision back. person_in_force reads the person's decision in force on each pair from that.
+
+The stored log (derived/<run>/ in the lake bucket) outlives the machines that run the match:
+
+    uv run python -m equity.matching.decisions join --run OH   # stored rows into the local log
+    uv run python -m equity.matching.decisions save --run OH   # ...then store the joined log
+
+A weekly run joins before matching, so this run's rows are added to the log and not to an empty
+one, and again before it uploads, for what a person saved meanwhile. A person who recorded
+decisions on their own machine saves them. A stored log that cannot be read stops the run: going
+on would store a log without it.
 """
 
 from __future__ import annotations
 
+import argparse
 import os
+import re
+import tempfile
 from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
 import duckdb
+
+from equity.lake_sync import DEFAULT_URL, Store
 
 MATCH_RULE_VERSION = "1"
 TABLES = ["match_decision"]
@@ -144,6 +159,10 @@ def append_log(con: duckdb.DuckDBPyConnection, out: Path) -> dict[str, int]:
     """,
         {"as_of": as_of(con)},
     )
+    # A decision an earlier run dropped and this one makes again is in force again.
+    con.execute("UPDATE md_log SET superseded_at = NULL WHERE superseded_at IS NOT NULL AND "
+                "decided_by LIKE 'rule:%' AND decision_id IN "
+                "(SELECT decision_id FROM match_decision)")  # fmt: skip
     con.execute("INSERT INTO md_log SELECT * FROM match_decision "
                 "WHERE decision_id NOT IN (SELECT decision_id FROM md_log)")  # fmt: skip
     out.mkdir(parents=True, exist_ok=True)
@@ -219,3 +238,55 @@ def append_rows(out: Path, rows: Iterable[dict[str, Any]]) -> int:
     con.close()
     os.replace(tmp, path)
     return len(new)
+
+
+def join_log(store: Store, run: str, out: Path) -> int:
+    """Add the stored log's rows that the log in `out` lacks to it, and return how many. A row
+    both hold stays as it is here: this machine's run is the later one. No stored log (a run's
+    first time) adds nothing; one that is there and cannot be read raises."""
+    if not re.fullmatch(r"[a-z0-9_-]+", run):
+        raise ValueError(f"bad run name {run!r}")
+    if LOG not in store.list_dir(f"derived/{run}/")[0]:
+        return 0
+    out.mkdir(parents=True, exist_ok=True)
+    path, tmp = out / LOG, out / (LOG + ".tmp")
+    with tempfile.TemporaryDirectory() as d:
+        stored = Path(d) / LOG
+        stored.write_bytes(store.download(f"derived/{run}/{LOG}"))
+        con = duckdb.connect()
+        con.execute("SET TimeZone = 'UTC'")
+        read_log(con, out)
+        cols = ", ".join(LOG_COLUMNS)
+        added = con.execute(f"INSERT INTO md_log ({cols}) SELECT {cols} FROM read_parquet(?) "  # noqa: S608
+                            "WHERE decision_id NOT IN (SELECT decision_id FROM md_log)",
+                            [stored.as_posix()]).fetchone()  # fmt: skip
+        con.execute(f"COPY (SELECT * FROM md_log ORDER BY decided_at, decision_id) "  # noqa: S608
+                    f"TO '{tmp.as_posix()}' (FORMAT PARQUET, COMPRESSION ZSTD)")  # fmt: skip
+        con.close()
+    os.replace(tmp, path)
+    return int(added[0]) if added else 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="equity.matching.decisions")
+    ap.add_argument("cmd", choices=("join", "save"))
+    ap.add_argument("--run", required=True, help="a match run, e.g. OH")
+    ap.add_argument("--derived", type=Path, default=Path("data/derived"))
+    args = ap.parse_args(argv)
+    run = str(args.run).lower()
+    out = args.derived / run
+    store = Store(base_url=os.environ.get("SUPABASE_STORAGE_URL", DEFAULT_URL),
+                  key=os.environ.get("SUPABASE_SECRET_KEY") or None)  # fmt: skip
+    added = join_log(store, run, out)
+    print(f"{run}: {added} stored decisions added to the local log")
+    if args.cmd == "save":
+        if not (out / LOG).exists():
+            print(f"{run}: no decision log to store")
+            return 1
+        store.upload(f"derived/{run}/{LOG}", out / LOG)
+        print(f"{run}: log stored")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
