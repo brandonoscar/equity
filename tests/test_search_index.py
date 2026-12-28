@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import shutil
 from datetime import date
 from pathlib import Path
@@ -1521,6 +1522,10 @@ def test_title_report_of_a_parcel(forensic: duckdb.DuckDBPyConnection, tmp_path:
     assert r["gaps"] == ["documents recorded after each source's last load, and in sources "
                          "not loaded, are not in this report"]  # fmt: skip
     md = title_report.write(r, tmp_path).read_text()
+    # each cited ref carries the date its source was last read (equity.freshness); the rest of
+    # the report is checked with those dates taken out
+    assert "`oh.cuyahoga.liens:dd1` [read on or before " in md and "## Data dates" in md
+    md = re.sub(r" \[(read |source not known)[^\]]*\]", "", md)
     assert md.startswith("# Title report: 39049-010-1")
     assert "| 2025-09-01 | `oh.cuyahoga.liens:dd1` QUIT CLAIM DEED |" in md
     assert title_report.report(forensic, "no-such-parcel") is None
