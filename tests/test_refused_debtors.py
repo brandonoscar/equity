@@ -1,0 +1,121 @@
+"""A debtor that is really the creditor is refused, and a Louisville tax-sale bill reaches its
+parcel by the checked number rule. Invented names and parcel numbers only."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+import duckdb
+import pytest
+
+from equity.matching import resolve
+from equity.matching.refused import GOVERNMENT, PRIVATE
+from tests.test_entities import _write
+
+BILLS = "ky.jefferson.tax_sale_bills"
+
+
+@pytest.mark.parametrize(
+    ("name", "public"),
+    [
+        ("CITY OF TESTVILLE", True),
+        ("The City of Testville, Kentucky", True),
+        ("CITY OF TESTVILLE A MUNICIPAL CORPORATION", True),
+        ("City of Cut Bank", True),
+        ("TEST COUNTY TREASURER", True),
+        ("UNITED STATES OF AMERICA, ET AL", True),
+        ("UNITED STATES DEPARTMENT OF THE ARMY", True),
+        ("COMMONWEALTH OF KENTUCKY", True),
+        ("UNITED STATES STEEL CORPORATION", False),
+        ("CITY OF BRIDGES PIZZA LLC", False),
+        ("CITY OF LIGHT", False),
+        ("STATE OF THE ART GREETING CARD", False),
+        ("VILLAGE OF TESTVILLE HOMEOWNERS ASSOCIATION", False),
+        ("COMMONWEALTH OF KENTUCKY AS GUARDIAN FOR TESTOWNER ALPHA", False),
+        ("TESTOWNER CITY OF", False),
+    ],
+)
+def test_a_public_body_is_told_from_a_private_name(name: str, public: bool) -> None:
+    row = duckdb.connect().execute(
+        "SELECT regexp_matches(upper($n), $g) AND NOT regexp_matches(upper($n), $p)",
+        {"n": name, "g": GOVERNMENT, "p": PRIVATE},
+    ).fetchone()  # fmt: skip
+    assert row == (public,)
+
+
+def _party(pid: str, name: str, kind: str, addr: str | None = None) -> dict[str, Any]:
+    return {"party_id": pid, "raw_name": name, "party_kind": kind,
+            "org_name_norm": name if kind == "org" else None, "address_id": addr}  # fmt: skip
+
+
+def _run(tmp_path: Path, source: str, debts: dict[str, list[tuple[str, str, str]]],
+         lots: dict[str, str]) -> duckdb.DuckDBPyConnection:  # fmt: skip
+    """debts: {uid: [(role, name, kind)]}. Every name owns the parcel 21111-<name> at 1 TEST ST,
+    where each party is also addressed; lots: {uid: the parcel the debt names}."""
+    lake, src, own = tmp_path / "lake", tmp_path / "lake" / source, tmp_path / "lake" / "zz.p"
+    addr = {"address_id": "a", "line1": "1 TEST ST", "city": "TESTVILLE", "state": "KY",
+            "zip5": "00001"}  # fmt: skip
+    who = {(n, k) for rows in debts.values() for _, n, k in rows}
+    _write(src / "address" / "1.parquet", [addr])
+    _write(src / "party" / "1.parquet", [_party(n, n, k, "a") for n, k in sorted(who)])
+    _write(src / "instrument" / "1.parquet", [
+        {"instrument_uid": u, "source_id": source, "doc_type": "TAX_LIEN_STATE",
+         "doc_type_raw": "BILL", "recorded_on": "2026-01-02", "principal_amount": 500.0,
+         "jurisdiction": "21111"} for u in debts])  # fmt: skip
+    _write(src / "instrument_party" / "1.parquet", [
+        {"instrument_uid": u, "party_id": n, "role": r}
+        for u, rows in debts.items() for r, n, _ in rows])  # fmt: skip
+    if lots:
+        _write(src / "instrument_parcel" / "1.parquet", [
+            {"instrument_uid": u, "parcel_uid": p} for u, p in lots.items()])  # fmt: skip
+    _write(own / "address" / "1.parquet", [{**addr, "address_id": "oa"}])
+    _write(own / "party" / "1.parquet", [_party(f"o:{n}", n, k, "oa") for n, k in sorted(who)])
+    parcels = [f"21111-{n}" for n, _ in sorted(who)] + ["21111-000000000012"]
+    _write(own / "parcel" / "1.parquet",
+           [{"parcel_uid": p, "situs_address_id": "oa"} for p in parcels])  # fmt: skip
+    _write(own / "owner_snapshot" / "1.parquet", [
+        {"parcel_uid": f"21111-{n}", "party_id": f"o:{n}", "source_id": "zz.p"}
+        for n, _ in sorted(who)])  # fmt: skip
+    resolve.run(lake, tmp_path / "out", [source], ["zz.p"], parcel_on_lien=True)
+    con = duckdb.connect()
+    for t in ("matches", "claims", "refused_debtors"):
+        con.execute(f"CREATE VIEW {t} AS FROM '{(tmp_path / 'out' / t).as_posix()}.parquet'")
+    return con
+
+
+def test_the_creditor_named_as_debtor_is_refused_and_the_other_debtor_stays(
+    tmp_path: Path,
+) -> None:
+    con = _run(tmp_path, "zz.liens", {
+        "city": [("debtor", "CITY OF TESTVILLE", "org")],
+        "both": [("debtor", "CITY OF TESTVILLE", "org"), ("debtor", "TESTOWNER ALPHA", "person")],
+        "own": [("debtor", "TESTLENDER GROUP", "org"), ("creditor", "TESTLENDER GROUP", "org"),
+                ("debtor", "TESTOWNER BRAVO", "person")],
+        "pizza": [("debtor", "CITY OF BRIDGES PIZZA LLC", "org")],
+    }, {})  # fmt: skip
+    hits = con.execute("SELECT DISTINCT instrument_uid, debtor_party_id FROM matches "
+                       "WHERE decision = 'auto' ORDER BY 1").fetchall()  # fmt: skip
+    assert hits == [("both", "TESTOWNER ALPHA"), ("own", "TESTOWNER BRAVO"),
+                    ("pizza", "CITY OF BRIDGES PIZZA LLC")]  # fmt: skip
+    assert con.execute(
+        "SELECT instrument_uid, raw_name, reason FROM refused_debtors ORDER BY 1"
+    ).fetchall() == [
+        ("both", "CITY OF TESTVILLE", "government"),
+        ("city", "CITY OF TESTVILLE", "government"),
+        ("own", "TESTLENDER GROUP", "own_creditor"),
+    ]
+
+
+def test_a_louisville_tax_sale_bill_reaches_its_parcel(tmp_path: Path) -> None:
+    """The bill prints two district digits before the roll's 12."""
+    con = _run(tmp_path, BILLS, {"bill": [("debtor", "TESTOWNER CHARLIE", "person")]},
+               {"bill": "21111-07000000000012"})  # fmt: skip
+    assert ("bill", "21111-000000000012", "auto") in con.execute(
+        "SELECT instrument_uid, parcel_uid, decision FROM matches WHERE rule_id = "
+        "'lien_names_parcel'").fetchall()  # fmt: skip
+
+
+def test_kentucky_reads_the_parcel_a_lien_names() -> None:
+    assert resolve.STATES["KY"]["parcel_on_lien"] is True
+    assert BILLS in resolve.STATES["KY"]["debtors"]  # type: ignore[operator]

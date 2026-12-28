@@ -70,8 +70,6 @@ def test_run_gets_its_planted_cases_right(run: str, results: dict[str, dict[str,
     assert r["seconds"] < limit, f"{run} took {r['seconds']:.1f}s, limit {limit}s"
 
 
-@pytest.mark.xfail(strict=True, reason="the matcher has no rule refusing a creditor named as "
-                   "the debtor (docs/match_runs.md); remove this mark when it does")  # fmt: skip
 def test_no_run_matches_the_creditor_named_as_debtor(results: dict[str, dict[str, Any]]) -> None:
     matched = [run for run, r in results.items() if r["got"]["creditor"]["decision"] == "auto"]
     assert matched == []
