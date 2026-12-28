@@ -24,6 +24,7 @@ OATH = "ny.nyc.oath.judgments"
 JUDGMENTS = "ny.testcounty.judgments"
 NO_RECORDER = "oh.testcounty.parcels"  # a county with parcels and no recorded mortgages
 BK = "us.courtlistener.bankruptcy_dockets"
+SOS = "ny.sos.business"
 
 
 class World:
@@ -555,6 +556,27 @@ def build() -> tuple[World, list[dict[str, Any]]]:
          "the debtor's address is the owner's own on a deed to the lot, graded C", "miss",
          "the debtor's address or ZIP is the owner's own on a deed to the lot, graded C: deed "
          "party addresses are not compared")  # fmt: skip
+
+    # identity of a company: its active entity and the person named for service of process
+    firm = "TESTOWNER XRAY HOLDINGS LLC"
+    agent = w.party(SOS, "TESTOWNER YANKEE AGENT")
+    w.rows(SOS, "business").append({"sos_id": "9000001", "name": firm, "org_form": "LLC",
+                                    "status": "ACTIVE", "formed_on": "2015-01-01"})  # fmt: skip
+    w.rows(SOS, "business_role").append({"sos_id": "9000001", "party_id": agent,
+                                         "role": "process", "title": None})  # fmt: skip
+    case("identity-llc-process", "identity", {"llc": firm},
+         {"found_active": True, "dos_ids": ["9000001"], "names": [firm],
+          "process_names": ["TESTOWNER YANKEE AGENT"]},
+         "control: the active entity and its process name", "match")  # fmt: skip
+    # an owner with no active entity of its name, tied to one whose legal form differs
+    w.rows(SOS, "business").append({"sos_id": "9000002", "name": "TESTOWNER ZULU REALTY INC",
+                                    "org_form": "CORP", "status": "ACTIVE",
+                                    "formed_on": "2016-01-01"})  # fmt: skip
+    case("identity-llc-other-form", "identity", {"llc": "TESTOWNER ZULU REALTY LLC"},
+         {"found_active": False, "dos_ids": [], "names": []},
+         "owner tied to a differently named entity (another legal form)", "miss",
+         "owner tied to a differently named entity (the name key drops the legal form and "
+         "numerals like II) when no active entity has its name")  # fmt: skip
 
     # bankruptcy: cases and the outcome dates the feed states
     def bk(docket: str, filed: str, closed: str | None, chapter: str = "7",

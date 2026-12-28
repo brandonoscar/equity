@@ -1249,6 +1249,21 @@ def write_slice(con: duckdb.DuckDBPyConnection, cases: list[dict[str, Any]], out
     ):  # fmt: skip
         if params:
             con.executemany(sql, params)
+    # a company is looked up by org key (software_llc), which drops the legal form and
+    # numerals: the name keys of every record and entity it finds that way
+    from equity.forensic import org_records
+
+    for c in cases:
+        llc = (c.get("subject") or {}).get("llc")
+        if not llc:
+            continue
+        parties, firms = org_records(con, str(llc), str(c.get("state") or "NY"))
+        if parties:
+            con.executemany("INSERT INTO sl_k SELECT name_key FROM names WHERE source_id = ? "
+                            "AND party_id = ?", [list(p) for p in parties])  # fmt: skip
+        if firms:
+            con.executemany("INSERT INTO sl_k SELECT name_key FROM businesses WHERE "
+                            "source_id = ? AND sos_id = ?", [list(f) for f in firms])  # fmt: skip
     # the people the reads look up by name: the identity refs (and their own parcels), the
     # parcels' owners, the debtors of the cases' debt records and court cases. Lenders and
     # other parties on the parcels' documents are copied by party, never widened by name.
@@ -1271,6 +1286,11 @@ def write_slice(con: duckdb.DuckDBPyConnection, cases: list[dict[str, Any]], out
                    JOIN sl_party USING (source_id, party_id)""")
     # every record under those exact names (title report same-name reads, grade_pair)
     con.execute("""INSERT INTO sl_party SELECT DISTINCT n.source_id, n.party_id FROM names n
+                   JOIN sl_k USING (name_key)""")
+    # the people holding roles in the businesses under those names (software_llc: officers,
+    # agents, the process name): copied by party, not widened by their names
+    con.execute("""INSERT INTO sl_party SELECT DISTINCT r.source_id, r.party_id
+                   FROM business_roles r JOIN businesses b USING (source_id, sos_id)
                    JOIN sl_k USING (name_key)""")
     con.execute("""INSERT INTO sl_i SELECT DISTINCT ip.instrument_uid FROM instrument_parties ip
                    JOIN sl_party USING (source_id, party_id)""")
