@@ -12,18 +12,18 @@ correction on — rewriting a `codes:` table, or retyping stored documents — i
 ## The numbers (from the configs' own code tables, no download)
 
 - **2,080** clear lien/release codes sit in OTHER, across **232** counties.
-- **1,084** get a confident exact type; **996** go to a review list.
+- **1,059** get a confident exact type; **1,021** go to a review list.
 - Confident by how the type was read: **262 learned** (other counties already map the same name
-  to one lien/release type, ≥90% agreement) · **822 name** (the name itself states the kind).
+  to one lien/release type, ≥90% agreement) · **797 name** (the name itself states the kind).
 
 Proposed types:
 
 | type | codes |
 |---|---:|
-| RELEASE | 646 |
+| RELEASE | 623 |
 | STATUTORY_LIEN | 112 |
 | JUDGMENT_LIEN | 98 |
-| PARTIAL_RELEASE | 91 |
+| PARTIAL_RELEASE | 89 |
 | TAX_LIEN_FEDERAL | 56 |
 | MECHANICS_LIEN | 41 |
 | HOA_LIEN | 17 |
@@ -49,7 +49,8 @@ uv run python quality/hidden_types.py --corrections config/type_corrections.yaml
    `ABSTRACT_OF_JUDGMENT`, a bare recorded judgment → `JUDGMENT_LIEN`; a release/satisfaction/
    reconveyance of a lien/mortgage/deed-of-trust/judgment → `RELEASE`, `PARTIAL` → `PARTIAL_RELEASE`.
 
-Anything the words do not settle is **left in OTHER for review**, e.g. a bare `TAX LIEN` (state
+Anything the words do not settle is **left in OTHER for review**, e.g. a revoked or rescinded release
+(it puts the lien back in force), a bare `TAX LIEN` (state
 or federal?), a `RENEWAL`/`CONTINUATION`/`CORRECTION` of a lien (a change, not the lien itself),
 an `ASSIGNMENT OF JUDGMENT`, and a `UCC`/financing-statement or transfer-on-death-deed "release"
 (not the release of a real-property lien).

@@ -365,6 +365,10 @@ NOT_A_LIEN_RELEASE = re.compile(
     r"DEATH DEED|\bTOD\b|REVOCATION OF TRUST|\bCONTRACT\b"
 )
 
+# Undoing a release puts the lien back in force ("REVOCATION OF RELEASE OF FED TAX LIEN"), and a
+# bare "TAX LIEN REVOKED" does not say which of the two was undone: review, never RELEASE.
+UNDOES_A_RELEASE = re.compile(r"\bREVO[CK]\w*|\bRESCI\w*|REINSTAT")
+
 
 def _norm(name: str) -> str:
     return " ".join((name or "").upper().split())
@@ -394,7 +398,7 @@ def name_exact_type(name: str, says: str) -> str | None:
             return "JUDGMENT_LIEN"
         return None
     if says == "release":
-        if NOT_A_LIEN_RELEASE.search(n):
+        if NOT_A_LIEN_RELEASE.search(n) or UNDOES_A_RELEASE.search(n):
             return None
         if not re.search(r"\b(LIEN|MORTGAGE|DEED OF TRUST|JUDG\w*|RECONVEY\w*)\b", n):
             return None

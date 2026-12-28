@@ -54,7 +54,6 @@ def test_release_spelling_variants_read_as_release_not_a_lien() -> None:
         "JUDGMENT SATISFACTN",  # SATISFACTION truncated
         "CANCEL JUDGMENT",  # CANCEL, not CANCELLATION
         "FEDERAL ESTATE TAX LIEN RELEAS",  # RELEASE truncated
-        "FEDERAL TAX LIEN REVOKED",  # REVOKE, not REVOCATION
         "FULL RECONVEYENCE",  # RECONVEYANCE misspelled
     ]:
         assert verdict(name) == "release", name
@@ -66,6 +65,19 @@ def test_release_spelling_variants_read_as_release_not_a_lien() -> None:
     assert verdict("CONSTRUCTION LIEN") == "lien"
     assert verdict("RELEASE OF MAINTENANCE JURISDICTION") == "unclear"
     assert name_exact_type("UCC RELEASE", "release") is None
+
+
+def test_undoing_a_release_is_never_a_release() -> None:
+    # These put the lien back in force, or do not say whether the lien or its release was undone.
+    for name in [
+        "REVOCATION OF RELEASE OF FED TAX LIEN",
+        "RESCISSION OF RECONVEYANCE - MTGS",
+        "TRUST DEED - PARTIAL RECONVEYANCE RESCISSION",
+        "US-IRS REVOCATION OF TAX LIEN SATISFACTION",
+        "REVOCAT/REINSTATE TAX LIEN",
+        "FEDERAL TAX LIEN REVOKED",
+    ]:
+        assert name_exact_type(name, "release") is None, name
 
 
 def test_ambiguous_or_non_lien_names_are_not_guessed() -> None:

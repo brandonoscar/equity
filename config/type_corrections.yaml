@@ -7,15 +7,15 @@ summary:
     and is flagged for review. Regenerate with: uv run python quality/hidden_types.py --corrections config/type_corrections.yaml'
   clear_codes: 2080
   counties: 232
-  confident: 1084
-  review: 996
+  confident: 1059
+  review: 1021
   by_type:
     ABSTRACT_OF_JUDGMENT: 10
     HOA_LIEN: 17
     JUDGMENT_LIEN: 98
     MECHANICS_LIEN: 41
-    PARTIAL_RELEASE: 91
-    RELEASE: 646
+    PARTIAL_RELEASE: 89
+    RELEASE: 623
     STATUTORY_LIEN: 112
     TAX_LIEN_FEDERAL: 56
     TAX_LIEN_STATE: 13
@@ -1395,12 +1395,6 @@ corrections:
   to: PARTIAL_RELEASE
   basis: name
 - source_id: or.umatilla.recorder_index
-  code: TRUST DEED - PARTIAL RECONVEYANCE RESCISSION
-  name: TRUST DEED - PARTIAL RECONVEYANCE RESCISSION
-  from: OTHER
-  to: PARTIAL_RELEASE
-  basis: name
-- source_id: or.umatilla.recorder_index
   code: TRUST DEED - RECONVEYANCE OR SATISFACTION (FULL OR PARTIAL)
   name: TRUST DEED - RECONVEYANCE OR SATISFACTION (FULL OR PARTIAL)
   from: OTHER
@@ -1469,12 +1463,6 @@ corrections:
 - source_id: ut.summit.recorder_index
   code: PARTIAL RECONVEYENCE
   name: PARTIAL RECONVEYENCE
-  from: OTHER
-  to: PARTIAL_RELEASE
-  basis: name
-- source_id: ut.summit.recorder_index
-  code: PARTIAL REVOCATION OF FEDERAL TAX LIEN
-  name: PARTIAL REVOCATION OF FEDERAL TAX LIEN
   from: OTHER
   to: PARTIAL_RELEASE
   basis: name
@@ -1592,12 +1580,6 @@ corrections:
   from: OTHER
   to: RELEASE
   basis: name
-- source_id: id.payette.recorder_index
-  code: RESCISSION OF RECONVEYANCE - MTGS
-  name: RESCISSION OF RECONVEYANCE - MTGS
-  from: OTHER
-  to: RELEASE
-  basis: name
 - source_id: id.washington.recorder_index
   code: MORTGAGE - AFFIDAVITS AND RELEASES
   name: MORTGAGE - AFFIDAVITS AND RELEASES
@@ -1637,12 +1619,6 @@ corrections:
 - source_id: mt.lewis_and_clark.recorder_index
   code: RELEASE OF RIGHT TO CLAIM LIEN
   name: RELEASE OF RIGHT TO CLAIM LIEN
-  from: OTHER
-  to: RELEASE
-  basis: name
-- source_id: mt.lewis_and_clark.recorder_index
-  code: REVOCATION OF RELEASE OF FED TAX LIEN
-  name: REVOCATION OF RELEASE OF FED TAX LIEN
   from: OTHER
   to: RELEASE
   basis: name
@@ -2121,12 +2097,6 @@ corrections:
   to: RELEASE
   basis: name
 - source_id: ne.fillmore.recorder_index
-  code: REV/FE
-  name: REVOCATION FEDERAL TAX LIEN
-  from: OTHER
-  to: RELEASE
-  basis: name
-- source_id: ne.fillmore.recorder_index
   code: STREC
   name: SUB OF TRUSTEE/RECONVEYANCE
   from: OTHER
@@ -2391,12 +2361,6 @@ corrections:
   to: RELEASE
   basis: name
 - source_id: ne.jefferson.recorder_index
-  code: FEDREV
-  name: REVOCATION OF RLS FED TAX LIEN
-  from: OTHER
-  to: RELEASE
-  basis: name
-- source_id: ne.jefferson.recorder_index
   code: RDOR
   name: REQUEST FOR DEED OF RECONVEYAN
   from: OTHER
@@ -2439,12 +2403,6 @@ corrections:
   to: RELEASE
   basis: name
 - source_id: ne.kearney.recorder_index
-  code: FEDREV
-  name: FEDERAL TAX LIEN REVOKE RELEAS
-  from: OTHER
-  to: RELEASE
-  basis: name
-- source_id: ne.kearney.recorder_index
   code: LIENT
   name: LIEN TERMINATION
   from: OTHER
@@ -2483,12 +2441,6 @@ corrections:
 - source_id: ne.keith.recorder_index
   code: RDOR
   name: REQUEST FOR DEED OF RECONVEYAN
-  from: OTHER
-  to: RELEASE
-  basis: name
-- source_id: ne.keith.recorder_index
-  code: RVFTLR
-  name: REVOCATION OF FED TAX LIEN RLS
   from: OTHER
   to: RELEASE
   basis: name
@@ -3057,12 +3009,6 @@ corrections:
   to: RELEASE
   basis: name
 - source_id: nj.burlington.recorder_index
-  code: FTLV
-  name: FEDERAL TAX LIEN - REVOCATION
-  from: OTHER
-  to: RELEASE
-  basis: name
-- source_id: nj.burlington.recorder_index
   code: MCLD
   name: MECHANICS LIEN - DISCHARGE
   from: OTHER
@@ -3077,12 +3023,6 @@ corrections:
 - source_id: nj.burlington.recorder_index
   code: NUD
   name: DISCHARGE NOTICE OF UNPAID BALANCE/RIGHT TO FILE LIEN CLAIM
-  from: OTHER
-  to: RELEASE
-  basis: name
-- source_id: nj.burlington.recorder_index
-  code: RRFTL
-  name: REVOKING RELEASE OF FEDERAL TAX LIEN
   from: OTHER
   to: RELEASE
   basis: name
@@ -3134,12 +3074,6 @@ corrections:
   from: OTHER
   to: RELEASE
   basis: learned
-- source_id: ny.westchester.clerk_index
-  code: RDF
-  name: Revocation Of Discharge Of Federal Tax Lien
-  from: OTHER
-  to: RELEASE
-  basis: name
 - source_id: ny.westchester.clerk_index
   code: UTC
   name: Ucc Termination
@@ -3266,12 +3200,6 @@ corrections:
   from: OTHER
   to: RELEASE
   basis: name
-- source_id: oh.lucas.recorder_index
-  code: REVOCATION OF FEDERAL TAX LIEN
-  name: REVOCATION OF FEDERAL TAX LIEN
-  from: OTHER
-  to: RELEASE
-  basis: name
 - source_id: oh.noble.recorder_index
   code: LIEN REL
   name: LIEN REL
@@ -3365,12 +3293,6 @@ corrections:
 - source_id: ok.canadian.recorder_index
   code: RPL
   name: Release of Personal Property Lien
-  from: OTHER
-  to: RELEASE
-  basis: name
-- source_id: ok.canadian.recorder_index
-  code: RRM
-  name: Rescission of Release of Mortgage
   from: OTHER
   to: RELEASE
   basis: name
@@ -3551,12 +3473,6 @@ corrections:
 - source_id: or.harney.recorder_index
   code: FEDERAL LIEN RELEASE
   name: FEDERAL LIEN RELEASE
-  from: OTHER
-  to: RELEASE
-  basis: name
-- source_id: or.harney.recorder_index
-  code: FEDERAL LIEN REVOCATION
-  name: FEDERAL LIEN REVOCATION
   from: OTHER
   to: RELEASE
   basis: name
@@ -3839,12 +3755,6 @@ corrections:
 - source_id: or.tillamook.recorder_index
   code: RERECORD RELEASE PERSONAL PROPERTY TAX LIEN
   name: RERECORD RELEASE PERSONAL PROPERTY TAX LIEN
-  from: OTHER
-  to: RELEASE
-  basis: name
-- source_id: or.tillamook.recorder_index
-  code: RESCISSION RECONVEYA
-  name: RESCISSION RECONVEYA
   from: OTHER
   to: RELEASE
   basis: name
@@ -4281,12 +4191,6 @@ corrections:
   to: RELEASE
   basis: name
 - source_id: or.umatilla.recorder_index
-  code: TRUST DEED - RECONVEYANCE RESCISSION & REINSTATEMENT OF TRUST DEED
-  name: TRUST DEED - RECONVEYANCE RESCISSION & REINSTATEMENT OF TRUST DEED
-  from: OTHER
-  to: RELEASE
-  basis: name
-- source_id: or.umatilla.recorder_index
   code: TRUST DEED-APPT SUCC TRUSTEE/DEED OF RECONVEYANCE
   name: TRUST DEED-APPT SUCC TRUSTEE/DEED OF RECONVEYANCE
   from: OTHER
@@ -4307,12 +4211,6 @@ corrections:
 - source_id: or.umatilla.recorder_index
   code: US GOVERNMENT JUDGMENT, LIEN OR MISC. TRANSACTION RELEASE OR SATISFACTION (FULL/PART.)
   name: US GOVERNMENT JUDGMENT, LIEN OR MISC. TRANSACTION RELEASE OR SATISFACTION (FULL/PART.)
-  from: OTHER
-  to: RELEASE
-  basis: name
-- source_id: or.umatilla.recorder_index
-  code: US-IRS REVOCATION OF TAX LIEN SATISFACTION
-  name: US-IRS REVOCATION OF TAX LIEN SATISFACTION
   from: OTHER
   to: RELEASE
   basis: name
@@ -4469,12 +4367,6 @@ corrections:
 - source_id: tx.fayette.recorder_index
   code: RELEASE OF HOSPITAL LIEN
   name: RELEASE OF HOSPITAL LIEN
-  from: OTHER
-  to: RELEASE
-  basis: name
-- source_id: tx.fayette.recorder_index
-  code: RESCISSION OF RELEASE OF LIEN
-  name: RESCISSION OF RELEASE OF LIEN
   from: OTHER
   to: RELEASE
   basis: name
@@ -4713,12 +4605,6 @@ corrections:
   to: RELEASE
   basis: name
 - source_id: ut.sevier.recorder_index
-  code: REVOCATION CERTIFICATE RELEASE OF FEDERAL TAX LIEN
-  name: REVOCATION CERTIFICATE RELEASE OF FEDERAL TAX LIEN
-  from: OTHER
-  to: RELEASE
-  basis: name
-- source_id: ut.sevier.recorder_index
   code: SATISFACTION
   name: SATISFACTION
   from: OTHER
@@ -4763,12 +4649,6 @@ corrections:
 - source_id: ut.summit.recorder_index
   code: REQUEST FOR FULL RECONVEYENCE
   name: REQUEST FOR FULL RECONVEYENCE
-  from: OTHER
-  to: RELEASE
-  basis: name
-- source_id: ut.summit.recorder_index
-  code: REVOCATION RELEASE FEDERAL TAX LIEN
-  name: REVOCATION RELEASE FEDERAL TAX LIEN
   from: OTHER
   to: RELEASE
   basis: name
@@ -5049,18 +4929,6 @@ corrections:
   to: RELEASE
   basis: name
 - source_id: wa.kitsap.recorder_index
-  code: REVOCATION OF FEDERAL TAX LIEN
-  name: REVOCATION OF FEDERAL TAX LIEN
-  from: OTHER
-  to: RELEASE
-  basis: name
-- source_id: wa.kitsap.recorder_index
-  code: REVOCATION OF RECONVEYANCE
-  name: REVOCATION OF RECONVEYANCE
-  from: OTHER
-  to: RELEASE
-  basis: name
-- source_id: wa.kitsap.recorder_index
   code: SATISFACTION
   name: SATISFACTION
   from: OTHER
@@ -5300,12 +5168,6 @@ corrections:
   from: OTHER
   to: RELEASE
   basis: name
-- source_id: wa.whatcom.recorder_index
-  code: REVOCAT/REINSTATE TAX LIEN
-  name: REVOCAT/REINSTATE TAX LIEN
-  from: OTHER
-  to: RELEASE
-  basis: name
 - source_id: wa.whitman.archive_land_records
   code: Sat/reconveyance
   name: Sat/reconveyance
@@ -5415,23 +5277,11 @@ corrections:
   to: RELEASE
   basis: learned
 - source_id: wv.wood.recorder_index
-  code: FEDERAL TAX LIEN REVOKED
-  name: FEDERAL TAX LIEN REVOKED
-  from: OTHER
-  to: RELEASE
-  basis: name
-- source_id: wv.wood.recorder_index
   code: RELEASE DEED
   name: RELEASE DEED
   from: OTHER
   to: RELEASE
   basis: learned
-- source_id: wv.wood.recorder_index
-  code: REVOKE TAX LIEN RELEASE
-  name: REVOKE TAX LIEN RELEASE
-  from: OTHER
-  to: RELEASE
-  basis: name
 - source_id: wy.fremont.recorder_index
   code: TAX LIEN RELEASE
   name: TAX LIEN RELEASE
@@ -9686,6 +9536,11 @@ review:
   says: release
   reason: exact type not stated by the name
 - source_id: id.payette.recorder_index
+  code: RESCISSION OF RECONVEYANCE - MTGS
+  name: RESCISSION OF RECONVEYANCE - MTGS
+  says: release
+  reason: exact type not stated by the name
+- source_id: id.payette.recorder_index
   code: REVOCATION OF TRUST - MISC
   name: REVOCATION OF TRUST - MISC
   says: release
@@ -9733,6 +9588,11 @@ review:
 - source_id: mt.lewis_and_clark.recorder_index
   code: REVOCATION OF A TRUST
   name: REVOCATION OF A TRUST
+  says: release
+  reason: exact type not stated by the name
+- source_id: mt.lewis_and_clark.recorder_index
+  code: REVOCATION OF RELEASE OF FED TAX LIEN
+  name: REVOCATION OF RELEASE OF FED TAX LIEN
   says: release
   reason: exact type not stated by the name
 - source_id: mt.lewis_and_clark.recorder_index
@@ -9893,6 +9753,11 @@ review:
 - source_id: ne.fillmore.recorder_index
   code: PFREL
   name: PARTIAL FEDERAL TAX RELEASE
+  says: release
+  reason: exact type not stated by the name
+- source_id: ne.fillmore.recorder_index
+  code: REV/FE
+  name: REVOCATION FEDERAL TAX LIEN
   says: release
   reason: exact type not stated by the name
 - source_id: ne.furnas.recorder_index
@@ -10066,6 +9931,11 @@ review:
   says: release
   reason: exact type not stated by the name
 - source_id: ne.jefferson.recorder_index
+  code: FEDREV
+  name: REVOCATION OF RLS FED TAX LIEN
+  says: release
+  reason: exact type not stated by the name
+- source_id: ne.jefferson.recorder_index
   code: UFSTER
   name: UCC-FINANCE STMNT TERMINATION
   says: release
@@ -10086,6 +9956,11 @@ review:
   says: release
   reason: exact type not stated by the name
 - source_id: ne.kearney.recorder_index
+  code: FEDREV
+  name: FEDERAL TAX LIEN REVOKE RELEAS
+  says: release
+  reason: exact type not stated by the name
+- source_id: ne.kearney.recorder_index
   code: FULLDO
   name: FULL DEED OF RELEASE AND RECON
   says: release
@@ -10093,6 +9968,11 @@ review:
 - source_id: ne.kearney.recorder_index
   code: SATCON
   name: SATISFACTION OF CONTRACT
+  says: release
+  reason: exact type not stated by the name
+- source_id: ne.keith.recorder_index
+  code: RVFTLR
+  name: REVOCATION OF FED TAX LIEN RLS
   says: release
   reason: exact type not stated by the name
 - source_id: ne.knox.recorder_index
@@ -10356,6 +10236,11 @@ review:
   says: release
   reason: exact type not stated by the name
 - source_id: nj.burlington.recorder_index
+  code: FTLV
+  name: FEDERAL TAX LIEN - REVOCATION
+  says: release
+  reason: exact type not stated by the name
+- source_id: nj.burlington.recorder_index
   code: REL
   name: RELEASE OF UCC
   says: release
@@ -10368,6 +10253,11 @@ review:
 - source_id: nj.burlington.recorder_index
   code: RVTR
   name: REVOCATION OF TRUST
+  says: release
+  reason: exact type not stated by the name
+- source_id: nj.burlington.recorder_index
+  code: RRFTL
+  name: REVOKING RELEASE OF FEDERAL TAX LIEN
   says: release
   reason: exact type not stated by the name
 - source_id: nj.burlington.recorder_index
@@ -10423,6 +10313,11 @@ review:
 - source_id: ny.westchester.clerk_index
   code: ROT
   name: Release Of Estate Tax
+  says: release
+  reason: exact type not stated by the name
+- source_id: ny.westchester.clerk_index
+  code: RDF
+  name: Revocation Of Discharge Of Federal Tax Lien
   says: release
   reason: exact type not stated by the name
 - source_id: oh.crawford.recorder_index
@@ -10501,6 +10396,11 @@ review:
   says: release
   reason: exact type not stated by the name
 - source_id: oh.lucas.recorder_index
+  code: REVOCATION OF FEDERAL TAX LIEN
+  name: REVOCATION OF FEDERAL TAX LIEN
+  says: release
+  reason: exact type not stated by the name
+- source_id: oh.lucas.recorder_index
   code: TERMINATION UCC
   name: TERMINATION UCC
   says: release
@@ -10538,6 +10438,11 @@ review:
 - source_id: ok.canadian.recorder_index
   code: RUP
   name: Release of UCC, Partial
+  says: release
+  reason: exact type not stated by the name
+- source_id: ok.canadian.recorder_index
+  code: RRM
+  name: Rescission of Release of Mortgage
   says: release
   reason: exact type not stated by the name
 - source_id: or.benton.recorder_index
@@ -10583,6 +10488,11 @@ review:
 - source_id: or.clatsop.recorder_index
   code: UCC Financing Statement - TERMINATION
   name: UCC Financing Statement - TERMINATION
+  says: release
+  reason: exact type not stated by the name
+- source_id: or.harney.recorder_index
+  code: FEDERAL LIEN REVOCATION
+  name: FEDERAL LIEN REVOCATION
   says: release
   reason: exact type not stated by the name
 - source_id: or.harney.recorder_index
@@ -10711,6 +10621,11 @@ review:
   says: release
   reason: exact type not stated by the name
 - source_id: or.tillamook.recorder_index
+  code: RESCISSION RECONVEYA
+  name: RESCISSION RECONVEYA
+  says: release
+  reason: exact type not stated by the name
+- source_id: or.tillamook.recorder_index
   code: REVOC DECLAR TRUST
   name: REVOC DECLAR TRUST
   says: release
@@ -10801,8 +10716,18 @@ review:
   says: release
   reason: exact type not stated by the name
 - source_id: or.umatilla.recorder_index
+  code: TRUST DEED - PARTIAL RECONVEYANCE RESCISSION
+  name: TRUST DEED - PARTIAL RECONVEYANCE RESCISSION
+  says: release
+  reason: exact type not stated by the name
+- source_id: or.umatilla.recorder_index
   code: TRUST DEED - PARTIAL RELEASE
   name: TRUST DEED - PARTIAL RELEASE
+  says: release
+  reason: exact type not stated by the name
+- source_id: or.umatilla.recorder_index
+  code: TRUST DEED - RECONVEYANCE RESCISSION & REINSTATEMENT OF TRUST DEED
+  name: TRUST DEED - RECONVEYANCE RESCISSION & REINSTATEMENT OF TRUST DEED
   says: release
   reason: exact type not stated by the name
 - source_id: or.umatilla.recorder_index
@@ -10848,6 +10773,11 @@ review:
 - source_id: or.umatilla.recorder_index
   code: UMATILLA COUNTY PERSONAL PROPERTY TAX WARRANT PARTIAL RELEASE OR SATISFACTION
   name: UMATILLA COUNTY PERSONAL PROPERTY TAX WARRANT PARTIAL RELEASE OR SATISFACTION
+  says: release
+  reason: exact type not stated by the name
+- source_id: or.umatilla.recorder_index
+  code: US-IRS REVOCATION OF TAX LIEN SATISFACTION
+  name: US-IRS REVOCATION OF TAX LIEN SATISFACTION
   says: release
   reason: exact type not stated by the name
 - source_id: or.wasco.recorder_index
@@ -10976,6 +10906,11 @@ review:
   says: release
   reason: exact type not stated by the name
 - source_id: tx.fayette.recorder_index
+  code: RESCISSION OF RELEASE OF LIEN
+  name: RESCISSION OF RELEASE OF LIEN
+  says: release
+  reason: exact type not stated by the name
+- source_id: tx.fayette.recorder_index
   code: REVOCABLE LIVING TRUST
   name: REVOCABLE LIVING TRUST
   says: release
@@ -11061,6 +10996,11 @@ review:
   says: release
   reason: exact type not stated by the name
 - source_id: ut.sevier.recorder_index
+  code: REVOCATION CERTIFICATE RELEASE OF FEDERAL TAX LIEN
+  name: REVOCATION CERTIFICATE RELEASE OF FEDERAL TAX LIEN
+  says: release
+  reason: exact type not stated by the name
+- source_id: ut.sevier.recorder_index
   code: REVOCATION OF TRANSFER UPON DEATH DEED
   name: REVOCATION OF TRANSFER UPON DEATH DEED
   says: release
@@ -11073,6 +11013,16 @@ review:
 - source_id: ut.sevier.recorder_index
   code: TRANSFER UPON DEATH DEED REVOC
   name: TRANSFER UPON DEATH DEED REVOC
+  says: release
+  reason: exact type not stated by the name
+- source_id: ut.summit.recorder_index
+  code: PARTIAL REVOCATION OF FEDERAL TAX LIEN
+  name: PARTIAL REVOCATION OF FEDERAL TAX LIEN
+  says: release
+  reason: exact type not stated by the name
+- source_id: ut.summit.recorder_index
+  code: REVOCATION RELEASE FEDERAL TAX LIEN
+  name: REVOCATION RELEASE FEDERAL TAX LIEN
   says: release
   reason: exact type not stated by the name
 - source_id: ut.summit.recorder_index
@@ -11181,6 +11131,16 @@ review:
   says: release
   reason: exact type not stated by the name
 - source_id: wa.kitsap.recorder_index
+  code: REVOCATION OF FEDERAL TAX LIEN
+  name: REVOCATION OF FEDERAL TAX LIEN
+  says: release
+  reason: exact type not stated by the name
+- source_id: wa.kitsap.recorder_index
+  code: REVOCATION OF RECONVEYANCE
+  name: REVOCATION OF RECONVEYANCE
+  says: release
+  reason: exact type not stated by the name
+- source_id: wa.kitsap.recorder_index
   code: REVOCATION OF TRANSFER OF DEATH DEED
   name: REVOCATION OF TRANSFER OF DEATH DEED
   says: release
@@ -11268,6 +11228,11 @@ review:
 - source_id: wa.whatcom.recorder_index
   code: PARTIAL RELEASE OF UCC
   name: PARTIAL RELEASE OF UCC
+  says: release
+  reason: exact type not stated by the name
+- source_id: wa.whatcom.recorder_index
+  code: REVOCAT/REINSTATE TAX LIEN
+  name: REVOCAT/REINSTATE TAX LIEN
   says: release
   reason: exact type not stated by the name
 - source_id: wa.whatcom.recorder_index
@@ -11501,7 +11466,17 @@ review:
   says: release
   reason: exact type not stated by the name
 - source_id: wv.wood.recorder_index
+  code: FEDERAL TAX LIEN REVOKED
+  name: FEDERAL TAX LIEN REVOKED
+  says: release
+  reason: exact type not stated by the name
+- source_id: wv.wood.recorder_index
   code: REVOCATION OF LIVING REVOCABLE TRUST
   name: REVOCATION OF LIVING REVOCABLE TRUST
+  says: release
+  reason: exact type not stated by the name
+- source_id: wv.wood.recorder_index
+  code: REVOKE TAX LIEN RELEASE
+  name: REVOKE TAX LIEN RELEASE
   says: release
   reason: exact type not stated by the name
