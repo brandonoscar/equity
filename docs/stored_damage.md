@@ -68,8 +68,7 @@ the loader did not read. These sites count a row per name, so a document can be 
 `nj.hudson`, `co.grand`, `fl.santa_rosa`, `fl.duval` and `ca.nevada` miss a few rows a day, most often
 one, on 2,627 days in all. That may be how the sites count; it was not traced.
 
-Not scanned: `wa.douglas.recorder_index` and `wa.pend_oreille.recorder_index` (the scan ran out of
-time). For `oh.hamilton.recorder_index` and `sc.horry.recorder_index` a sample of about 400 warning
+For `oh.hamilton.recorder_index` and `sc.horry.recorder_index` a sample of about 400 warning
 files each was read.
 
 Reading any of these again needs the owner's yes.

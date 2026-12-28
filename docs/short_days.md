@@ -1,6 +1,6 @@
 # Days a county site cut short
 
-Read 2026-12-28 by `python -m equity.quality.completeness`, which changes nothing in storage. 693 sources built by date, 823,422 days or periods; 173 sources have a short one. Every day is in the CSV beside this page.
+Read 2026-12-28 by `python -m equity.quality.completeness`, which changes nothing in storage. 695 sources built by date, 846,900 days or periods; 175 sources have a short one. Every day is in the CSV beside this page.
 
 - **Warned**: the loader itself noted that the site held more, or that the answer was as long as the site allows.
 - **Pinned**: days that stop at one round number, or pile up just under it with next to none beyond. Not every such day is short.
@@ -20,6 +20,7 @@ Read 2026-12-28 by `python -m equity.quality.completeness`, which changes nothin
 | `fl.duval.recorder_index` | 553 |  | 63 | 666 | 16,382 | fewer rows read than the site counted (553) |
 | `ca.nevada.recorder_index` | 170 |  | 27 | 254 | 14,587 | fewer rows read than the site counted (170) |
 | `oh.butler_area2.county_civil_judgments` | 2 |  | 19 | 59 | 3,664 | the answer was as long as the site allows (2) |
+| `wa.douglas.recorder_index` | 30 |  | 29 | 42 | 19,821 | fewer rows read than the site counted (30) |
 | `sc.pickens.recorder_index` | 37 |  | 11 | 38 | 3,651 | fewer rows read than the site counted (37) |
 | `pa.dauphin.recorder_index` | 13 |  | 3 | 13 | 3,654 | fewer rows read than the site counted (13) |
 | `sc.horry.recorder_index` | 8 |  | 62 | 11 | 20,188 | fewer rows read than the site counted (8) |
@@ -131,6 +132,7 @@ Read 2026-12-28 by `python -m equity.quality.completeness`, which changes nothin
 | `oh.rocky_river.municipal_civil_judgments` |  |  | 9 |  | 3,664 |  |
 | `ut.washington.recorder_index` |  |  | 9 |  | 3,651 |  |
 | `ca.trinity.recorder_index` |  |  | 8 |  | 851 |  |
+| `wa.pend_oreille.recorder_index` |  |  | 8 |  | 3,657 |  |
 | `co.garfield.recorder_index` |  |  | 7 |  | 3,651 |  |
 | `oh.crawford.judgment_liens` |  |  | 7 |  | 3,662 |  |
 | `oh.trumbull.recorder_index` |  |  | 7 |  | 3,651 |  |
