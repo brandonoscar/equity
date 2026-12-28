@@ -14,7 +14,10 @@ Cadence and mode per source come from config/refresh.yaml. `start` prepares a so
                      finished part is cleared;
   append             a new poll partition is added to the plan; finished parts stay, and the
                      build drops rows already stored (equity.lake.drop_known), read from the
-                     small key files `pull` downloads (equity.poll_index), not every old part.
+                     small key files `pull` downloads (equity.poll_index), not every old part;
+  extend             (switched off) a finished recorder or court index: the days since its last
+                     read are added to the plan, finished parts stay, and the newest finished
+                     days are read a second time to a version set aside (equity.extend).
 A source that cannot be prepared is logged and skipped; `finish` does not record it.
 Until `finish` accepts the new build, `lake_sync push` stores nothing of it and storage keeps the
 last good one (lake_sync.UNACCEPTED). `finish` refuses a build that did not complete, whose main
@@ -58,14 +61,16 @@ from typing import Any
 
 import duckdb
 
-from equity import change_gate, poll_index, tax_balances
+from equity import change_gate, extend, poll_index, tax_balances
 from equity.config import _load
 from equity.lake_sync import (
     ADDS,
+    BASE,
     DEFAULT_URL,
     FAILED,
     PULLED,
     START_FAILED,
+    STOPPED,
     UNACCEPTED,
     Store,
     pull_parts,
@@ -77,7 +82,8 @@ from equity.schema.catalog import FACT_TABLES
 
 LAKE = Path("data") / "lake"
 DERIVED = Path("data") / "derived"
-MODES = ("rebuild", "listing", "append")
+MODES = ("rebuild", "listing", "append", extend.MODE)
+ONLY_ADD = ("append", extend.MODE)  # the finished parts stay as they are
 REFRESHED = "_refreshed.json"
 BEFORE = "_before_refresh.json"  # counts as they stood when the refresh started
 SNAPSHOTS = "_snapshots"
@@ -105,6 +111,8 @@ class Rule:
     every: timedelta
     mode: str
     listing_table: str | None = None
+    max_new: int = 0  # extend: partitions added in one run at most
+    reread_days: int = 0  # extend: how far back the finished days are read a second time
 
     def covers(self, source_id: str) -> bool:
         return any(fnmatch.fnmatchcase(source_id, p) for p in self.match) and not any(
@@ -112,7 +120,9 @@ class Rule:
         )
 
 
-def rules(config_dir: Path | None = None) -> list[Rule]:
+def rules(config_dir: Path | None = None, trial: bool = False) -> list[Rule]:
+    """The refresh rules, first match first. Those of `extend` count once it is switched on, or
+    with `trial`, for a run by hand."""
     out: list[Rule] = []
     for i, r in enumerate(_load("refresh.yaml", config_dir)["rules"]):
         mode = r.get("mode", "rebuild")
@@ -125,6 +135,18 @@ def rules(config_dir: Path | None = None) -> list[Rule]:
             raise ValueError(f"refresh.yaml rule {i}: every_hours must be positive")
         out.append(Rule(tuple(r["match"]), tuple(r.get("exclude") or ()),
                         timedelta(hours=hours), mode, r.get("listing_table")))  # fmt: skip
+    ext = _load("refresh.yaml", config_dir).get(extend.MODE) or {}
+    if ext.get("on") is True or (trial and ext):
+        out.append(
+            Rule(
+                match=tuple(ext["match"]),
+                exclude=tuple(ext.get("exclude") or ()),
+                every=timedelta(hours=float(ext["every_hours"])),
+                mode=extend.MODE,
+                max_new=int(ext["max_new"]),
+                reread_days=int(ext["reread_days"]),
+            )
+        )
     return out
 
 
@@ -214,7 +236,7 @@ def refusal(
     only adds rows, so it is never refused; nor is a listing that shrinks (sales are held and
     drop off)."""
     facts = {t: n for t, n in before.items() if t in FACT_TABLES and t != "data_issue" and n}
-    if rule.mode == "append" or not facts:
+    if rule.mode in ONLY_ADD or not facts:
         return None
     order = sorted(facts, key=lambda t: (t != rule.listing_table, -facts[t], t))
     checked = [t for t in order if t == order[0] or facts[t] >= MIN_ROWS]
@@ -248,7 +270,7 @@ def emptied(
     """(reason, detail) when a file that gave FILE_ROWS rows or more in the last good build gave
     none in this one: the publisher put a blank file in its place, or what came was not the file.
     A file no longer in the plan is not judged here."""
-    if rule.mode == "append" or may_shrink(source_id):
+    if rule.mode in ONLY_ADD or may_shrink(source_id):
         return None
     gone = [(p, max(n.values())) for p, n in sorted(before.items())
             if n and max(n.values()) >= FILE_ROWS and p in after and not after[p]]  # fmt: skip
@@ -295,7 +317,9 @@ def due(
             continue
         src = lake / sid
         built = (src / "_counts.json").exists()
-        if rule.mode != "append" and not built:
+        if rule.mode == extend.MODE and (src / STOPPED).exists():
+            continue  # its site refused the loader: not asked again until the owner says so
+        if rule.mode != "append" and not built and not _is_extending(rule, src):
             continue
         last = last_refresh(src)
         if last is None or now - last >= rule.every or (rule.mode == "append" and not built):
@@ -305,6 +329,10 @@ def due(
                 last = max(last or floor, datetime.fromisoformat(rec["at"]))
             found.append((last or floor, sid))
     return [sid for _, sid in sorted(found)]
+
+
+def _is_extending(rule: Rule, src: Path) -> bool:
+    return rule.mode == extend.MODE and extend.is_extending(src) is not None
 
 
 def lanes(lake: Path, source_ids: list[str]) -> tuple[list[str], list[str]]:
@@ -349,8 +377,8 @@ def start(source_id: str, lake: Path, now: datetime, rule: Rule, tail: Tail | No
         counts = json.loads((src / "_counts.json").read_text())
         write_whole(src / BEFORE, json.dumps({
             "at": last.isoformat() if last else None, "counts": counts,
-            "filled": last_fill(src, counts, tail) if rule.mode != "append" else None,
-            "files": file_rows(src) if rule.mode != "append" else {},
+            "filled": last_fill(src, counts, tail) if rule.mode not in ONLY_ADD else None,
+            "files": file_rows(src) if rule.mode not in ONLY_ADD else {},
         }, sort_keys=True))  # fmt: skip
     if rule.mode == "append":
         if not plan_path.exists():
@@ -369,9 +397,27 @@ def start(source_id: str, lake: Path, now: datetime, rule: Rule, tail: Tail | No
         (src / "_counts.json").unlink()
         return f"poll {len(plan) - 1} added"
     if not built:
-        return "not built yet"
+        return "new days pending" if _is_extending(rule, src) else "not built yet"
     from equity.adapters.registry import by_source_id
     from equity.ingest import partitions
+
+    if rule.mode == extend.MODE:
+        if (src / STOPPED).exists():
+            raise RuntimeError(
+                "its site refused the loader; not asked again until the owner says so"
+            )
+        if (src / UNACCEPTED).exists() and extend.is_extending(src) is None:
+            raise RuntimeError("a rebuild made here was never accepted: finish it, or start afresh")
+        base = json.loads((src / BASE).read_text()) if (src / BASE).exists() else {}
+        kept = json.loads((src / REFRESHED).read_text()) if (src / REFRESHED).exists() else {}
+        if kept.get("mode", extend.MODE) != extend.MODE and kept["at"] != base.get("refreshed"):
+            raise RuntimeError("a rebuild made here is not stored yet: push it first")
+        adapter = by_source_id(source_id)()
+        for kind in ("single_store", "append_polls", "rolling_plan"):
+            if getattr(adapter, kind, False):
+                raise RuntimeError(f"cannot be kept up to date by adding days: {kind}")
+        return extend.start(source_id, lake, list(partitions(adapter)), now, rule.max_new,
+                            rule.reread_days)  # fmt: skip
 
     old = json.loads(plan_path.read_text()) if plan_path.exists() else []
     fresh = list(partitions(by_source_id(source_id)()))
@@ -424,6 +470,14 @@ def finish(source_id: str, lake: Path, now: datetime, rule: Rule) -> dict[str, A
     if (src / START_FAILED).exists():
         record_failure(src, now, "not started", (src / START_FAILED).read_text().strip())
         return None
+    reread: dict[str, Any] | None = None
+    if _is_extending(rule, src):
+        if (why := extend.settle(src)) is not None:
+            record_failure(src, now, *why)
+            (src / BEFORE).unlink(missing_ok=True)  # the source is as it was: nothing to compare
+            return None
+        reread = extend.compare(src, extend.reread_folder(lake, source_id),
+                                now.astimezone(UTC).strftime("%Y-%m-%dT%H%M%SZ"))  # fmt: skip
     if not counts_path.exists():
         if (src / UNACCEPTED).exists():
             done = len(list((src / "_parts").glob("*.json")))
@@ -432,7 +486,7 @@ def finish(source_id: str, lake: Path, now: datetime, rule: Rule) -> dict[str, A
         return None
     counts = json.loads(counts_path.read_text())
     filled: fill.Profile | None = None
-    if rule.mode != "append" and (src / UNACCEPTED).exists():
+    if rule.mode not in ONLY_ADD and (src / UNACCEPTED).exists():
         try:
             filled = fill.of_build(src, counts)
         except fill.DamagedBuild as exc:
@@ -464,6 +518,9 @@ def finish(source_id: str, lake: Path, now: datetime, rule: Rule) -> dict[str, A
         "parts": len(list((src / "_parts").glob("*.json"))), "counts": counts}  # fmt: skip
     if filled is not None:
         record["filled"] = filled
+    if reread is not None:
+        record["reread"] = {t: {k: n for k, n in found.items() if k != "gone_keys"}
+                            for t, found in reread["tables"].items()}  # fmt: skip
     if (src / BEFORE).exists():
         was = json.loads((src / BEFORE).read_text())
         record["previous"] = {"at": was.get("at"), "counts": was["counts"]}
@@ -689,11 +746,25 @@ def pull(store: Store, lake: Path, source_ids: list[str]) -> None:
     poll_index.pull_polls(store, lake, ready)
 
 
+def pull_tails(store: Store, lake: Path, source_ids: list[str], rule_list: list[Rule]) -> None:
+    """Download the newest finished parts of each source that new days are added to."""
+    for sid in source_ids:
+        rule = rule_for(sid, rule_list)
+        if rule is None or rule.mode != extend.MODE:
+            continue
+        try:
+            print(f"{sid}: {extend.pull_tail(store, lake, sid, rule.reread_days)} files")
+        except Exception as exc:  # its new days can still be read; its old ones are not compared
+            print(f"::warning::{sid}: its newest parts were not pulled: {exc}")
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="equity.refresh")
     ap.add_argument("--lake", type=Path, default=LAKE)
     ap.add_argument("--now", type=datetime.fromisoformat, default=None,
                     help="ISO time to act as now (default: the current UTC time)")  # fmt: skip
+    ap.add_argument("--trial", action="store_true",
+                    help="use the `extend` rules though they are switched off")  # fmt: skip
     sub = ap.add_subparsers(dest="cmd", required=True)
     d = sub.add_parser("due")
     d.add_argument("--limit", type=int, default=0, help="at most this many (0: all)")
@@ -711,7 +782,7 @@ def main(argv: list[str] | None = None) -> int:
     now = args.now or datetime.now(UTC)
     if now.tzinfo is None:
         now = now.replace(tzinfo=UTC)
-    rule_list = rules()
+    rule_list = rules(trial=args.trial)
     if args.cmd == "due":
         skip = held()
         ids = [s for s in due(args.lake, now, rule_list) if s not in skip]
@@ -732,9 +803,12 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(listings(args.lake, rule_list, args.out), indent=1, sort_keys=True))
         return 0
     if args.cmd == "pull":
-        pull(Store(base_url=os.environ.get("SUPABASE_STORAGE_URL", DEFAULT_URL),
-                   key=os.environ.get("SUPABASE_SECRET_KEY") or None),
-             args.lake, args.source_ids)  # fmt: skip
+        store = Store(base_url=os.environ.get("SUPABASE_STORAGE_URL", DEFAULT_URL),
+                      key=os.environ.get("SUPABASE_SECRET_KEY") or None)  # fmt: skip
+        extended = {s for s in args.source_ids
+                    if (r := rule_for(s, rule_list)) and r.mode == extend.MODE}  # fmt: skip
+        pull(store, args.lake, [s for s in args.source_ids if s not in extended])
+        pull_tails(store, args.lake, sorted(extended), rule_list)
         return 0
     refreshed = 0
     tail = StoredTail(Store(base_url=os.environ.get("SUPABASE_STORAGE_URL", DEFAULT_URL),

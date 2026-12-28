@@ -269,7 +269,7 @@ def _leaves_the_rest(adapter: Any, error: Exception) -> bool:
     return not (refused(error) or isinstance(error, machine) or disk or polls)
 
 
-def build(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
+def build(source_id: str, raw_dir: Path = DATA / "raw", lake: Path | None = None) -> dict[str, int]:
     """Ingest one source partition by partition. Each partition gets a small scratch DB,
     is exported to its own Parquet part and marked done, so disk stays bounded and an
     interrupted build resumes where it stopped. (First-load semantics: partitions of one
@@ -286,7 +286,7 @@ def build(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
     from equity.ingest import partitions, run
 
     WORK.mkdir(parents=True, exist_ok=True)
-    out = LAKE / source_id
+    out = (lake or LAKE) / source_id
     done_dir = out / "_parts"
     done_dir.mkdir(parents=True, exist_ok=True)
     adapter = by_source_id(source_id)()
@@ -378,6 +378,16 @@ def build(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
         note_repeats(out)
     (out / "_counts.json").write_text(json.dumps(dict(total), indent=2, sort_keys=True))
     return dict(total)
+
+
+def build_reread(source_id: str) -> None:
+    """Read the newest finished days a second time, when a refresh asked for it (equity.extend),
+    into the folder beside the lake that its `finish` compares with the stored parts."""
+    from equity.extend import reread_folder
+
+    aside = reread_folder(LAKE, source_id)
+    if (aside / "_plan.json").exists() and not (aside / "_counts.json").exists():
+        build(source_id, aside.parent / "_raw", aside.parent)
 
 
 # Rows of one table that note_repeats compares: a hosted runner has 16 GB of memory.
@@ -904,7 +914,12 @@ def main(argv: list[str]) -> int:
                   f"{args.source_id}` first.", file=sys.stderr)  # fmt: skip
             return 3
         try:
-            print(json.dumps(build(args.source_id), indent=2, sort_keys=True))
+            try:
+                print(json.dumps(build(args.source_id), indent=2, sort_keys=True))
+            except PartitionsLeft:  # the site answers, only not for some days
+                build_reread(args.source_id)
+                raise
+            build_reread(args.source_id)
         except Exception as e:
             note_refusal(args.source_id, e, LAKE)
             traceback.print_exc()
