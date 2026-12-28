@@ -189,6 +189,11 @@ def retry_at(rec: dict[str, Any], rule: Rule) -> datetime:
     return datetime.fromisoformat(rec["at"]) + min(FIRST_RETRY * (1 << doublings), rule.every)
 
 
+def held(config_dir: Path | None = None) -> frozenset[str]:
+    """refresh.yaml `held`: sources the schedule leaves alone until the owner says otherwise."""
+    return frozenset(str(s) for s in _load("refresh.yaml", config_dir).get("held") or [])
+
+
 def may_shrink(source_id: str, config_dir: Path | None = None) -> bool:
     """refresh.yaml `may_shrink`: sources whose smaller or empty rebuild the owner accepts."""
     patterns = _load("refresh.yaml", config_dir).get("may_shrink") or []
@@ -667,7 +672,8 @@ def main(argv: list[str] | None = None) -> int:
         now = now.replace(tzinfo=UTC)
     rule_list = rules()
     if args.cmd == "due":
-        ids = due(args.lake, now, rule_list)
+        skip = held()
+        ids = [s for s in due(args.lake, now, rule_list) if s not in skip]
         if args.mode:
             ids = [s for s in ids if (r := rule_for(s, rule_list)) and r.mode == args.mode]
         print(" ".join(ids[: args.limit] if args.limit else ids))

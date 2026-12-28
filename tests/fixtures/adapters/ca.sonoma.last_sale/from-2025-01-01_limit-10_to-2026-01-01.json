@@ -1,0 +1,76 @@
+{
+ "layer": "https://socogis.sonomacounty.ca.gov/map/rest/services/CRAPublic/ParcelsPublic/FeatureServer/0",
+ "rows": [
+  {
+   "APN": "001-021-006",
+   "OBJECTID": 25,
+   "SaleDocNum": "2025R040748",
+   "SaleRecordingDate": 1756191600000,
+   "SaleSalesPrice": 489000
+  },
+  {
+   "APN": "001-021-058",
+   "OBJECTID": 61,
+   "SaleDocNum": "2025R018292",
+   "SaleRecordingDate": 1745564400000,
+   "SaleSalesPrice": 525000
+  },
+  {
+   "APN": "001-021-062",
+   "OBJECTID": 65,
+   "SaleDocNum": "2025R029335",
+   "SaleRecordingDate": 1750921200000,
+   "SaleSalesPrice": 500000
+  },
+  {
+   "APN": "001-032-029",
+   "OBJECTID": 108,
+   "SaleDocNum": "2025R013568",
+   "SaleRecordingDate": 1743145200000,
+   "SaleSalesPrice": 470000
+  },
+  {
+   "APN": "001-033-009",
+   "OBJECTID": 116,
+   "SaleDocNum": "2025R027417",
+   "SaleRecordingDate": 1750057200000,
+   "SaleSalesPrice": 735305
+  },
+  {
+   "APN": "001-052-005",
+   "OBJECTID": 216,
+   "SaleDocNum": "2025R010367",
+   "SaleRecordingDate": 1741676400000,
+   "SaleSalesPrice": 545000
+  },
+  {
+   "APN": "001-083-020",
+   "OBJECTID": 301,
+   "SaleDocNum": "2025R012098",
+   "SaleRecordingDate": 1742540400000,
+   "SaleSalesPrice": 565000
+  },
+  {
+   "APN": "001-085-007",
+   "OBJECTID": 332,
+   "SaleDocNum": "2025R055708",
+   "SaleRecordingDate": 1761894000000,
+   "SaleSalesPrice": 565000
+  },
+  {
+   "APN": "001-091-003",
+   "OBJECTID": 354,
+   "SaleDocNum": "2025R040705",
+   "SaleRecordingDate": 1756191600000,
+   "SaleSalesPrice": 490000
+  },
+  {
+   "APN": "001-095-011",
+   "OBJECTID": 411,
+   "SaleDocNum": "2025R034608",
+   "SaleRecordingDate": 1753340400000,
+   "SaleSalesPrice": 520000
+  }
+ ],
+ "where": "(SaleDocNum IS NOT NULL AND SaleRecordingDate >= DATE '2016-12-11') AND SaleRecordingDate >= DATE '2025-01-01' AND SaleRecordingDate < DATE '2026-01-01'"
+}

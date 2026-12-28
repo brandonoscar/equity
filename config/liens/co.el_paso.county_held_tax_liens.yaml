@@ -1,0 +1,39 @@
+source_id: co.el_paso.county_held_tax_liens
+state: CO
+county_fips: "08041"
+# El Paso County CO (Colorado Springs) treasurer's county-held tax liens: tax lien certificates
+# struck off to the county because no bidder took them and still outstanding, a text PDF
+# updated as liens are assigned. Two lines per certificate: certificate number, schedule
+# number (= the parcel number), sale date, rate, status and amount. No owner is printed. Each
+# certificate is dated by its sale. A certificate reprinted at the top of the next page is the
+# same instrument.
+api: pdf
+url: https://epc-assets.elpasoco.com/wp-content/uploads/sites/16/County-Held-Tax-Liens.pdf
+header: El Paso
+pdf_blocks:
+  start: '^\s*[0-9]+-[0-9]+-'
+  run_sep: ' '
+  line_sep: ' // '
+  fields:
+    certificate: '^\s*([0-9]+-[0-9]+)-'
+    schedule: '\sR([0-9]{10})\s'
+    sale_date: '([0-9]{2}/[0-9]{2}/[0-9]{2})\s'
+    amount: '\$([0-9][0-9,]*\.[0-9]{2})'
+  require: [certificate, sale_date, amount]
+us_short_dates: [sale_date]
+date_field: sale_date
+uid: certificate
+doc_type: TAX_LIEN_STATE
+doc_type_raw: El Paso County tax lien certificate held by the county (unsold at the tax lien sale)
+amount: amount
+parties:
+  - {role: creditor, const: El Paso County (county-held tax lien), person_names: false}
+tax_sale_events:
+  - {stage: struck_off, date: sale_date, amount: amount, certificate: certificate}
+parcel: {kind: pin, field: schedule, county_fips: "08041"}
+terms:
+  url: https://www.elpasoco.com/general-disclaimer/
+  summary: "El Paso County CO treasurer's public document, no login, CAPTCHA or fee on the file. The county's General Disclaimer covers accuracy, liability and copyright and states no bar on automated access, copying or reuse. The file host answers robots.txt with a 4xx; the treasurer site's robots.txt disallows nothing."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

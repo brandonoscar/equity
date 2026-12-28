@@ -1,0 +1,155 @@
+{
+ "rows": [
+  {
+   "address": "863 TEST ST",
+   "amount": "1,107.84",
+   "owner": "TESTOWNER 4D3ED9 LLC",
+   "parcel": "021365"
+  },
+  {
+   "address": "7519 TEST ST",
+   "amount": "332.00",
+   "owner": "TESTOWNER DC0BA8",
+   "parcel": "030450"
+  },
+  {
+   "address": "5935 TEST ST",
+   "amount": "4,380.18",
+   "owner": "TESTOWNER E286CC LLC",
+   "parcel": "018515"
+  },
+  {
+   "address": "7008 TEST ST",
+   "amount": "2,678.07",
+   "owner": "TESTOWNER 6C1D99",
+   "parcel": "019541"
+  },
+  {
+   "address": "8945 TEST ST",
+   "amount": "401.62",
+   "owner": "TESTOWNER 06E000",
+   "parcel": "012587"
+  },
+  {
+   "address": "3416 TEST ST",
+   "amount": "1,031.86",
+   "owner": "TESTOWNER EDF114 LLC",
+   "parcel": "045560"
+  },
+  {
+   "address": "8377 TEST ST",
+   "amount": "1,089.99",
+   "owner": "TESTOWNER C2056D LLC",
+   "parcel": "015029"
+  },
+  {
+   "address": "2097 TEST ST",
+   "amount": "7.50",
+   "owner": "TESTOWNER C2056D LLC",
+   "parcel": "020150"
+  },
+  {
+   "address": "6380 TEST ST",
+   "amount": "6.00",
+   "owner": "TESTOWNER 4B03BF LLC",
+   "parcel": "321260"
+  },
+  {
+   "address": "2157 TEST ST",
+   "amount": "1,282.97",
+   "owner": "TESTOWNER 0FC3CB LLC",
+   "parcel": "345447"
+  },
+  {
+   "address": "2578 TEST ST",
+   "amount": "413.11",
+   "owner": "TESTOWNER 4C29AC CORP",
+   "parcel": "027792"
+  },
+  {
+   "address": "5848 TEST ST",
+   "amount": "519.45",
+   "owner": "TESTOWNER F22722 CORP",
+   "parcel": "011009"
+  },
+  {
+   "address": "8771 TEST ST",
+   "amount": "708.20",
+   "owner": "TESTOWNER F22722 CORP",
+   "parcel": "011380"
+  },
+  {
+   "address": "2787 TEST ST",
+   "amount": "584.86",
+   "owner": "TESTOWNER F22722 CORP",
+   "parcel": "011394"
+  },
+  {
+   "address": "2722 TEST ST",
+   "amount": "548.21",
+   "owner": "TESTOWNER F22722 CORP",
+   "parcel": "011884"
+  },
+  {
+   "address": "2947 TEST ST",
+   "amount": "549.98",
+   "owner": "TESTOWNER F22722 CORP",
+   "parcel": "012689"
+  },
+  {
+   "address": "1351 TEST ST",
+   "amount": "735.53",
+   "owner": "TESTOWNER F22722 CORP",
+   "parcel": "018901"
+  },
+  {
+   "address": "6366 TEST ST",
+   "amount": "406.74",
+   "owner": "TESTOWNER F22722 CORP",
+   "parcel": "025429"
+  },
+  {
+   "address": "8168 TEST ST",
+   "amount": "617.43",
+   "owner": "TESTOWNER F22722 CORP",
+   "parcel": "025713"
+  },
+  {
+   "address": "3915 TEST ST",
+   "amount": "445.63",
+   "owner": "TESTOWNER F22722 CORP",
+   "parcel": "025744"
+  },
+  {
+   "address": "8424 TEST ST",
+   "amount": "598.19",
+   "owner": "TESTOWNER F22722 CORP",
+   "parcel": "027483"
+  },
+  {
+   "address": "6138 TEST ST",
+   "amount": "604.30",
+   "owner": "TESTOWNER F22722 CORP",
+   "parcel": "030517"
+  },
+  {
+   "address": "1437 TEST ST",
+   "amount": "443.06",
+   "owner": "TESTOWNER F22722 CORP",
+   "parcel": "030691"
+  },
+  {
+   "address": "4827 TEST ST",
+   "amount": "713.91",
+   "owner": "TESTOWNER F22722 CORP",
+   "parcel": "011605"
+  },
+  {
+   "address": "4252 TEST ST",
+   "amount": "204.98",
+   "owner": "TESTOWNER 4A880E LLC",
+   "parcel": "030174"
+  }
+ ],
+ "url": "https://nashcountync.gov/646/Delinquent-Tax-List"
+}

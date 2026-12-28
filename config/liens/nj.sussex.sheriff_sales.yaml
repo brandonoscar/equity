@@ -1,0 +1,38 @@
+source_id: nj.sussex.sheriff_sales
+state: NJ
+county_fips: "34037"
+# Sussex County, NJ Sheriff's Office foreclosure listings, one HTML table of the sales set to be
+# held on the first Wednesday of a month (10 on 2026-12-23): the sheriff's case number, Superior
+# Court docket, sale date, plaintiff, defendant, approximate judgment, upset price and the
+# property's address. One EXECUTION instrument per case number, dated by the sale date; the
+# amount is the approximate judgment. Status is the page's own: 'Open', or 'Defendant Adjourned to' a new day (the
+# new day is not read into a date). No parcel number is printed.
+api: html
+url: https://www.sussexcountysheriff.com/foreclosure-listings
+table: 0
+us_dates: [scheduled_sale_date]
+date_field: scheduled_sale_date
+uid: case_number_advertisement
+doc_type: EXECUTION
+doc_type_raw: Sheriff's sale (foreclosure listing)
+amount: approx_judgement
+forced_sale:
+  sale_type: other   # the page does not say which lien each sale forecloses
+  date: scheduled_sale_date
+  status:
+    field: complete_status
+    map: {'^OPEN$': scheduled, ADJOURN: postponed, 'CANCELL?ED': cancelled, '\bSOLD\b': held, REDEEM: redeemed}
+    default: unknown
+parties:
+  - role: debtor
+    name: defendant
+    address: {line1: address, city: city, state_const: NJ}
+  - role: creditor
+    name: plaintiff
+extra_pii: [address, docket_number, plaintiff_attorney, plaintiff_attorney_telephone, buyer]
+terms:
+  url: https://www.sussexcountysheriff.com/foreclosure-listings
+  summary: "Sussex County, NJ Sheriff's Office listing, plain HTML, no login or CAPTCHA. No terms of use, disclaimer or copyright restriction on use is linked on the page or in its footer. robots.txt allows every path but '?lightbox=' links, names no Claude or Anthropic group and signals search, ai-input and ai-train = yes."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,53 @@
+{
+ "rows": [
+  {
+   "apn": "001-251-01",
+   "excess": "$1,245.49",
+   "property_address": "2471 TEST ST",
+   "winning_bid": "$2,900.00"
+  },
+  {
+   "apn": "001-251-02",
+   "excess": "$3,077.31",
+   "property_address": "3582 TEST ST",
+   "winning_bid": "$4,900.00"
+  },
+  {
+   "apn": "001-251-15",
+   "excess": "$3,931.58",
+   "property_address": "7938 TEST ST",
+   "winning_bid": "$6,100.00"
+  },
+  {
+   "apn": "001-271-02",
+   "excess": "$8,631.60",
+   "property_address": "491 TEST ST",
+   "winning_bid": "$12,300.00"
+  },
+  {
+   "apn": "008-134-07",
+   "excess": "$26,122.75",
+   "property_address": "4564 TEST ST",
+   "winning_bid": "$32,700.00"
+  },
+  {
+   "apn": "019-441-01",
+   "excess": "$7,046.06",
+   "property_address": "3604 TEST ST",
+   "winning_bid": "$9,400.00"
+  },
+  {
+   "apn": "021-235-02",
+   "excess": "$830.66",
+   "property_address": "5604 TEST ST",
+   "winning_bid": "$3,800.00"
+  },
+  {
+   "apn": "021-251-01",
+   "excess": "$13.19",
+   "property_address": "415 TEST ST",
+   "winning_bid": "$3,700.00"
+  }
+ ],
+ "url": "https://www.nyecountynv.gov/DocumentCenter/View/51305/May-2026-Online-Auction-Excess-Proceeds-PDF"
+}

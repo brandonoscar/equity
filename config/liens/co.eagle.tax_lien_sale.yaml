@@ -1,0 +1,41 @@
+source_id: co.eagle.tax_lien_sale
+state: CO
+county_fips: "08037"
+# Eagle County CO treasurer's 'Delinquent Real Property List', a public Google Sheet linked from
+# the county's tax lien sale page and read as an Excel export: 2025 property taxes due in 2026,
+# amounts good through the online sale of 2026-11-10. One row per account: account, total due,
+# actual value, owner and mailing address, situs, area and legal description (117 accounts on
+# the list of 2026-11-10). One instrument per account, dated by the sale. The county posts each
+# year's list as a new sheet; the mobile-home list is not read. The parcel number (the statewide
+# roll's key) is looked up by account in the state's public parcel layer.
+api: xlsx
+url: https://docs.google.com/spreadsheets/d/1dsmCFaUJXYKph8wkH8FA1BMfs0E7O1krht2zEZdioTI/export?format=xlsx
+header_row: 3
+skip_rows: {accountno: '^$'}   # the total line
+enrich:
+  arcgis: https://gis.colorado.gov/Public/rest/services/Address_and_Parcel/Colorado_Public_Parcels/MapServer/0
+  key: account
+  field: accountno
+  columns: [parcel_id]
+  where: "countyFips IN ('037', '37')"
+  unique: true
+listed_on: listed_on
+list_date: "2026-11-10"
+date_field: listed_on
+uid: accountno
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Eagle County 2026 delinquent real property tax list
+amount: totaldue
+parties:
+  - role: debtor
+    name: ownername
+    address: {line1: owneraddress, csz: ownercitystatezip}
+  - {role: creditor, const: Eagle County Treasurer}
+parcel: {kind: pin, field: parcel_id, county_fips: "08037"}
+extra_pii: [owneraddress, streetno, streetname, legal]
+terms:
+  url: https://www.eaglecounty.us/departments___services/office_of_the_treasurer/tax_lien_sale.php
+  summary: "Eagle County CO public Google Sheet, linked from the treasurer's page, no login, CAPTCHA or fee. The sheet says it is for information only; the county's site links no terms of use, and nothing on automated access or reuse was found. www.eaglecounty.us/robots.txt answers 4xx (no rules); docs.google.com/robots.txt allows the export path."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

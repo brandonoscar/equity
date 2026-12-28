@@ -246,6 +246,7 @@ class DtsPaxworld(DayIndexAdapter):
 
     source_id: ClassVar[str] = PLATFORM
     extra: ClassVar[PaxExtra]
+    links_parcels: ClassVar[bool] = False  # by the county's own pattern, in _document below
 
     _session: dict[str, str] | None = None
 
