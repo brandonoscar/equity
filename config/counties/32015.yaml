@@ -1,0 +1,47 @@
+source_id: nv.lander.parcels
+state: NV
+# Lander County (NV) parcels as hosted by the County's GIS contractor, The Sidwell Company
+# (ArcGIS Online org 'The Sidwell Company', item 'Parcel_LanderNV2', owner webgeeks; 'Last
+# automated update: 2026-11-17', the Sidwell sync of the Assessor roll; Sidwell also publishes
+# the County's 'Lander County' web experience), layer 0 'Staging': 7,855 rows on 2026-12-18:
+# owner, second owner, owner mailing address, physical address, land use, zoning, Nevada
+# assessed values for roll year 2027, deed book and page.
+# Owner1 is filled on 7,833 rows, Owner2 on 592. city_State is city and state without a ZIP
+# ('MERIDIAN,ID') and is not mapped; zip_1 is the mailing ZIP (7,293 rows). str_full is filled
+# on 6,367 rows: 3,830 with a house number; on the rest it holds a legal description
+# ('SE4NW4NE4 7/30/47'), not an address, kept as published. city (the situs town) is blank on
+# 3,733 rows. The older columns ASSESSED / MAILING / CITYSTATE / ZIP / STREET are blank on
+# this layer and are not mapped. DocDate (the vesting deed's recording date) is text
+# 'M/D/YYYY', which the adapter does not read, so DocBk / DocPg are written on the owner rows
+# without an instrument. The older snapshot 'Parcel_LanderNV' (data edited 2026-08) is not used.
+layer_url: https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_LanderNV2/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "015"}
+fields:
+  parcel_id: dsp_strap   # '010-580-14' (APN '01058014')
+  owner1: Owner1
+  owner2: Owner2
+  mail_line1: addr1
+  mail_line2: addr2
+  mail_zip: zip_1
+  situs_line1: str_full
+  situs_city: city
+  situs_state: {const: NV}
+  land_value: LandValue
+  bldg_value: ImprovementValue
+  assessed_value: Asd_NetValue
+  tax_year: TaxYear
+  land_use_code: LandUseCd
+  zoning: zone_cd1
+  deed_book: DocBk
+  deed_page: DocPg
+value_basis: "LandValue / ImprovementValue / Asd_NetValue = Nevada assessed values (35% of taxable value, NRS 361.225; Asd_NetValue is net of exemptions, LandValue + ImprovementValue = Asd_NetValue on 5,427 rows, the rest carry agricultural land or exemptions); 6,681 rows above 0. TaxYear is the roll year, 2027 on 7,833 rows (0 on 22, which write no assessment), read like Churchill's last_year_assessed (2027 = the 2027-28 fiscal year roll); valid_from follows the project default (Jan 1 of that year). Ag_landValue, ExValue, New_* and the personal-property columns are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=194877fc22b043b78e4596a0dc9e49d0
+  summary: "The Sidwell Company's ArcGIS Online organization (Sidwell, Lander County's parcel-mapping and GIS contractor, also hosts Nye County's parcels), item 'Parcel_LanderNV2', public hosted feature service, no login, token or fee. The item has no licenseInfo or accessInformation (read 2026-12-18); its description is the sync log. Sidwell's published terms (sidwellco.com/terms-and-conditions, read 2026-12-18) are its software licence and subscription agreement with its customers, not terms on published parcel data; no data-use restriction was found. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

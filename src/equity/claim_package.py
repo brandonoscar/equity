@@ -54,6 +54,7 @@ import duckdb
 from equity.collect import judgment_sheet
 from equity.forensic import AS_OF_RULE, _same_name, priority_stack
 from equity.forensic import value_on as _value_on
+from equity.mortgage_search import county_sql
 from equity.search import (
     _doc_table,
     _equity_rows,
@@ -137,13 +138,24 @@ def _other_judgments(con: duckdb.DuckDBPyConnection, ref: str,
 MORTGAGES = ("MORTGAGE", "DEED_OF_TRUST")
 
 
-def _open_mortgages_on(con: duckdb.DuckDBPyConnection, uid: str, on: date) -> dict[str, Any]:
+def _county_searched(con: duckdb.DuckDBPyConnection, fips: str, known: dict[str, bool]) -> bool:
+    """Whether the county's mortgages can be found by parcel (equity.mortgage_search
+    `searched`), asked once per county. Reads the tables, not v_mortgage_search: an index
+    built before the view existed has none."""
+    if fips not in known:
+        docs = ("(SELECT * FROM instruments WHERE source_id IN (SELECT DISTINCT source_id "
+                "FROM instrument_parcels WHERE left(parcel_uid, 5) = $1))")  # fmt: skip
+        rule = county_sql(docs, "instrument_parcels", "source_id, instrument_uid")
+        row = con.execute(f"SELECT status FROM ({rule}) WHERE fips = $1", [fips]).fetchone()  # noqa: S608
+        known[fips] = row is not None and row[0] == "searched"
+    return known[fips]
+
+
+def _open_mortgages_on(con: duckdb.DuckDBPyConnection, uid: str, on: date,
+                       searched: dict[str, bool]) -> dict[str, Any]:  # fmt: skip
     """Mortgages recorded against the parcel by a date with no release recorded by then;
-    covered is False when the parcel's county has no mortgage records loaded."""
-    covered = con.execute(f"""
-        SELECT 1 FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
-        WHERE left(x.parcel_uid, 5) = left(?, 5) AND i.doc_type IN {_in(MORTGAGES)}
-        LIMIT 1""", [uid]).fetchone() is not None  # noqa: S608  # fmt: skip
+    covered is False when not all of the county's mortgages can be found by parcel."""
+    covered = _county_searched(con, uid[:5], searched)
     rows = _rows(con, f"""
         SELECT i.source_id || ':' || i.instrument_uid AS ref, i.recorded_on, i.amount
         FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
@@ -171,6 +183,7 @@ def asset_rollup(
     only: a lead, never a finding that the record is the obligor."""
     owned: dict[str, dict[str, Any]] = {}
     transfers: list[dict[str, Any]] = []
+    searched: dict[str, bool] = {}
     skipped: list[str] = []
     for o in obligors:
         row = con.execute("SELECT name_key(?)", [o.get("name") or ""]).fetchone()
@@ -208,7 +221,7 @@ def asset_rollup(
                 continue
             for uid in d["parcels"] or [None]:
                 v = _value_on(con, uid, d["recorded_on"]) if uid else None
-                m = _open_mortgages_on(con, uid, d["recorded_on"]) if uid else None
+                m = _open_mortgages_on(con, uid, d["recorded_on"], searched) if uid else None
                 closed = v is None or m is None or not m["covered"] or m["without_amount"]
                 equity = None if closed else v["value"] - m["principal_known"]  # type: ignore[index]
                 transfers.append({

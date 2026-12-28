@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (3735). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (3738). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -45,7 +45,7 @@ Cost model as the source rows state it: free (3735). Adapters never log in or pa
 | NH | 10 | 5 | 6 | 20 | recorder (1), sales (5) | parcels (19), other (1) |
 | NJ | 21 | 21 | 72 | 10 | parcels (1), recorder (4), court (18), tax (49) | parcels (2), sales (1), tax (2), liens (2), other (3) |
 | NM | 33 | 21 | 30 | 1 | parcels (20), recorder (4), sales (3), tax (1), other (2) | tax (1) |
-| NV | 17 | 16 | 49 | 0 | parcels (14), recorder (5), sales (7), court (3), tax (7), other (13) | — |
+| NV | 17 | 16 | 50 | 0 | parcels (15), recorder (5), sales (7), court (3), tax (7), other (13) | — |
 | NY | 62 | 20 | 57 | 51 | recorder (4), sales (3), court (4), tax (19), liens (5), other (22) | parcels (5), recorder (2), tax (1), business (1), other (42) |
 | OH | 88 | 79 | 283 | 3 | parcels (72), recorder (10), sales (54), court (45), tax (69), liens (3), other (30) | parcels (1), other (2) |
 | OK | 77 | 12 | 27 | 5 | parcels (10), recorder (3), sales (4), court (3), tax (2), other (5) | court (1), tax (1), other (3) |
@@ -53,7 +53,7 @@ Cost model as the source rows state it: free (3735). Adapters never log in or pa
 | PA | 67 | 57 | 201 | 6 | parcels (51), recorder (11), sales (37), court (47), tax (42), liens (1), other (12) | tax (1), liens (2), business (1), other (2) |
 | PR | 78 | 1 | 1 | 2 | sales (1) | parcels (2) |
 | RI | 5 | 2 | 9 | 14 | parcels (1), recorder (1), sales (4), tax (2), other (1) | parcels (10), tax (2), business (1), other (1) |
-| SC | 46 | 40 | 89 | 0 | parcels (32), recorder (4), sales (19), court (4), tax (29), other (1) | — |
+| SC | 46 | 40 | 91 | 0 | parcels (32), recorder (4), sales (21), court (4), tax (29), other (1) | — |
 | SD | 66 | 19 | 39 | 3 | parcels (18), sales (16), tax (2), other (3) | sales (2), tax (1) |
 | TN | 95 | 28 | 57 | 2 | parcels (9), recorder (1), sales (8), court (2), tax (30), other (7) | parcels (2) |
 | TX | 254 | 104 | 207 | 24 | parcels (76), recorder (39), sales (11), court (21), tax (30), other (30) | parcels (2), court (2), tax (2), liens (1), other (17) |
@@ -2164,6 +2164,7 @@ Cost model as the source rows state it: free (3735). Adapters never log in or pa
 | Humboldt County | 32013 | Sales / transfers | `nv.humboldt.property_sales` | html | free | every 720 h, rebuild |  |  |  |  |  |
 | Humboldt County | 32013 | Tax | `nv.humboldt.delinquent_taxes` | html | free | every 168 h, listing |  |  |  |  |  |
 | Lander County | 32015 | Parcels / owners | `nv.lander.assessor_roll` | bulk | free | by hand |  |  |  |  |  |
+| Lander County | 32015 | Parcels / owners | `nv.lander.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lander County | 32015 | Sales / transfers | `nv.lander.property_sales` | html | free | every 720 h, rebuild |  |  |  |  |  |
 | Lander County | 32015 | Tax | `nv.lander.delinquent_taxes` | html | free | every 168 h, listing |  |  |  |  |  |
 | Lander County | 32015 | Other | `nv.lander.excess_proceeds` | bulk | free | every 168 h, append |  |  |  |  |  |
@@ -2949,6 +2950,7 @@ Cost model as the source rows state it: free (3735). Adapters never log in or pa
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Allendale County | 45005 | Tax | `sc.allendale.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Anderson County | 45007 | Parcels / owners | `sc.anderson.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Anderson County | 45007 | Sales / transfers | `sc.anderson.property_sales` | arcgis | free | by hand |  |  |  |  |  |
 | Anderson County | 45007 | Court cases | `sc.anderson.foreclosure_sales` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Bamberg County | 45009 | Tax | `sc.bamberg.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Barnwell County | 45011 | Parcels / owners | `sc.barnwell.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -3002,6 +3004,7 @@ Cost model as the source rows state it: free (3735). Adapters never log in or pa
 | Kershaw County | 45055 | Tax | `sc.kershaw.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Lancaster County | 45057 | Parcels / owners | `sc.lancaster.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Laurens County | 45059 | Parcels / owners | `sc.laurens.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Laurens County | 45059 | Sales / transfers | `sc.laurens.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Laurens County | 45059 | Tax | `sc.laurens.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Lee County | 45061 | Tax | `sc.lee.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Lexington County | 45063 | Parcels / owners | `sc.lexington.parcels` | arcgis | free | by hand |  |  |  |  |  |

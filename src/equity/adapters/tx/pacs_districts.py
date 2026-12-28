@@ -599,8 +599,6 @@ class WalkerCadRoll(PacsCadRoll):
 
 
 class WilsonCadRoll(PacsCadRoll):
-    # Registered at the owner's word on 2026-12-28: tx.wilson.parcels, named as another build of
-    # the same roll, was never stored, so this is the only copy.
     source_id: ClassVar[str] = "tx.wilson.cad_roll"
     county: ClassVar[str] = "48493"
     label: ClassVar[str] = "Wilson CAD"

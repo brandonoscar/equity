@@ -2,9 +2,7 @@ source_id: nv.humboldt.assessor_roll
 state: NV
 # Humboldt County (NV) Assessor's roll: every parcel of the county's GSA records search, exported as
 # CSV (18,013 parcels on 2026-12-23): owner, mailing address, site address, 2026/27 values.
-# Parcel numbers without dashes ('02001101'), as stored on 2026-12-23.
-# Written again on 2026-12-28 from the stored build's source row: the config it was built with
-# was never pushed. Same GSA layout as nv.elko.assessor_roll.
+# Parcel numbers without dashes, as in the county's parcel layer ('13033202').
 layer_url: https://humboldt-search.gsacorp.io
 order_by: _row
 min_interval_s: 2.0
@@ -12,7 +10,7 @@ county: {constant: "013"}      # FIPS 32013
 csv:
   gsa_search:                # a search needs a filter: parcel numbers from '000' up are all of them
     all: {"query[parcel][strap_min]": "000"}
-    sample: {"query[parcel][strap_min]": "050-291-00", "query[parcel][strap_max]": "050-291-20"}
+    sample: {"query[parcel][strap_min]": "13-0332-00", "query[parcel][strap_max]": "13-0332-20"}
   remove: {Property ID: "-"}
   blank_if: {Site Address: "0( .*)?"}   # house number 0: no street address
 fields:
