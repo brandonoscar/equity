@@ -59,8 +59,8 @@ shifted 115 of 115.
 
 `src/equity/lake_sync.py`, in `STATE_FILES`, so each machine starts with the source's last days:
 
-```python
-("_shape.json",)  # equity.quality.shape: the last good days, as counts
+```text
+    "_shape.json",  # equity.quality.shape: the last good days, as counts
 ```
 
 `src/equity/lake.py`, in `build`'s `load`, just before `counts = export_part(work_db, out, part)`:
