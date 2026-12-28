@@ -193,7 +193,11 @@ def test_run_writes_once_counts_and_never_reads_its_own_rows(
     for _ in range(2):
         assert mortgage_links.run(lake.root, log=log.append) == {REC: share}
         assert json.loads((src / "_counts.json").read_text())["instrument_parcel"] == 2
-    got = duckdb.execute(f"SELECT instrument_uid, evidence->>'label' FROM '{out}'").fetchall()
+    got = (
+        duckdb.connect()
+        .execute(f"SELECT instrument_uid, evidence->>'label' FROM '{out}'")
+        .fetchall()
+    )
     assert got == [("m1", "linked by rule")]
     # The deed links are counted beside them, whichever ran last.
     deed_links.write([], src)

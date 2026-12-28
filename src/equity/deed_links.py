@@ -265,7 +265,9 @@ def _sales(con: duckdb.DuckDBPyConnection, lake: Path, source_id: str,
 def _rows(file: Path) -> int:
     if not file.exists():
         return 0
-    row = duckdb.execute("SELECT count(*) FROM read_parquet(?)", [file.as_posix()]).fetchone()
+    # Its own connection: one row read on duckdb's shared one leaves it busy for everyone else.
+    with duckdb.connect() as con:
+        row = con.execute("SELECT count(*) FROM read_parquet(?)", [file.as_posix()]).fetchone()
     return int(row[0]) if row else 0
 
 

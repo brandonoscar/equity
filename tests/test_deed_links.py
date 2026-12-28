@@ -231,3 +231,10 @@ def test_a_sales_file_ties_the_deeds_the_roll_does_not_print(lake: Path) -> None
     (lake / sales / "instrument_parcel/00000.parquet").unlink()
     with pytest.raises(RuntimeError, match=r"zz\.sales"):
         deed_links.links(lake, REC, spec)
+
+
+def test_counting_rows_leaves_the_shared_connection_free(tmp_path: Path) -> None:
+    file = tmp_path / "a.parquet"
+    duckdb.connect().execute(f"COPY (SELECT 1 AS a) TO '{file.as_posix()}' (FORMAT parquet)")
+    assert deed_links._rows(file) == 1
+    assert duckdb.sql("SELECT 2").fetchall() == [(2,)]
