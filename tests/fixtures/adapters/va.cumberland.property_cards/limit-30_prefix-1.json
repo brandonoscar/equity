@@ -3,7 +3,7 @@
   {
    "Map ID": "100 A 1",
    "Name": "TESTOWNER DAFF03",
-   "Property Address": "0",
+   "Property Address": "5806 TEST ST",
    "Seq": "1"
   },
   {
@@ -15,19 +15,19 @@
   {
    "Map ID": "100 A 3",
    "Name": "TESTOWNER 16DE19",
-   "Property Address": "0",
+   "Property Address": "5806 TEST ST",
    "Seq": "1"
   },
   {
    "Map ID": "100 A 3 A",
    "Name": "TESTOWNER 597389",
-   "Property Address": "0",
+   "Property Address": "5806 TEST ST",
    "Seq": "1"
   },
   {
    "Map ID": "100 A 4",
    "Name": "TESTOWNER B95D5C",
-   "Property Address": "0",
+   "Property Address": "5806 TEST ST",
    "Seq": "1"
   },
   {
@@ -45,25 +45,25 @@
   {
    "Map ID": "100 A 5",
    "Name": "TESTOWNER 7A0EC9 LLC",
-   "Property Address": "0",
+   "Property Address": "5806 TEST ST",
    "Seq": "1"
   },
   {
    "Map ID": "100 A 6",
    "Name": "TESTOWNER 7A0EC9 LLC",
-   "Property Address": "0",
+   "Property Address": "5806 TEST ST",
    "Seq": "1"
   },
   {
    "Map ID": "100 A 7",
    "Name": "TESTOWNER E7226D",
-   "Property Address": "0",
+   "Property Address": "5806 TEST ST",
    "Seq": "1"
   },
   {
    "Map ID": "100 A 8",
    "Name": "TESTOWNER 7D512D",
-   "Property Address": "0",
+   "Property Address": "5806 TEST ST",
    "Seq": "1"
   },
   {
@@ -135,7 +135,7 @@
   {
    "Map ID": "100 A 13",
    "Name": "TESTOWNER EF1D2B",
-   "Property Address": "0",
+   "Property Address": "5806 TEST ST",
    "Seq": "1"
   },
   {
@@ -147,7 +147,7 @@
   {
    "Map ID": "100 A 13 A1",
    "Name": "TESTOWNER 34E09A",
-   "Property Address": "0",
+   "Property Address": "5806 TEST ST",
    "Seq": "1"
   },
   {
@@ -177,7 +177,7 @@
   {
    "Map ID": "100 A 14",
    "Name": "TESTOWNER C1F933",
-   "Property Address": "0",
+   "Property Address": "5806 TEST ST",
    "Seq": "1"
   }
  ]

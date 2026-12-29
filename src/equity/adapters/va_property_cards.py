@@ -185,7 +185,7 @@ class PropertyCards(Adapter):
         data = json.loads(content)
         for r in data["cards"]:
             for f in cls.pii_fields:
-                if r[f].strip("0 "):
+                if r[f].strip():
                     r[f] = pseudonym(f, r[f])
         return canonical_json(data)
 
