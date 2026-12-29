@@ -17,6 +17,18 @@ same docket (DOCKET_NAME_SOURCES).
 The 5 GB bz2 snapshot is read in byte ranges and decompressed as it arrives (`stream_lines`);
 one pass writes the kept rows, split by docket year, to a small local extract, as the IDB
 adapter does, and each partition reads its year from there.
+
+Adding dockets later, without touching a stored part (a longer judgment list, or a new
+snapshot): `plan-new` appends one partition per docket year to the stored plan. Those read the
+judgments from the lake's own us.fjc.idb.direct.civil_judgments cases and leave out every docket
+the lake already holds, so a build only adds parts.
+
+    uv run python -m equity.lake_sync pull-state --only us.courtlistener.dockets
+    uv run python -m equity.lake_sync pull-parts us.courtlistener.dockets \\
+        us.fjc.idb.direct.civil_judgments --tables court_case
+    uv run python -m equity.adapters.federal.courtlistener_dockets plan-new
+    uv run python -m equity.lake build us.courtlistener.dockets
+    uv run python -m equity.lake_sync push --only us.courtlistener.dockets
 """
 
 from __future__ import annotations
@@ -27,12 +39,15 @@ import io
 import json
 import re
 import shutil
+import sys
 from collections.abc import Callable, Iterable, Iterator, Mapping
 from dataclasses import dataclass
 from datetime import date, datetime
 from functools import cache
 from pathlib import Path
 from typing import IO, Any, ClassVar
+
+import duckdb
 
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
 from equity.adapters.federal.fjc_idb import (
@@ -55,6 +70,8 @@ SNAPSHOT = re.compile(r"/dockets-(\d{4})-(\d{2})-(\d{2})\.csv\.bz2$")
 _DOCKET = re.compile(r"^(\d+):(\d{2})-([A-Za-z]+)-(\d+)")
 _VS = re.compile(r"\s+vs?\.?\s+", re.IGNORECASE)
 _NOS = re.compile(r"^(\d{3})\b")
+DIRECT = "us.fjc.idb.direct.civil_judgments"
+LAKE = Path("data") / "lake"
 _PIECE = 1 << 20  # compressed bytes handed to the decompressor at a time
 
 
@@ -213,6 +230,35 @@ def direct_judgment_keys() -> tuple[str, frozenset[str]] | None:
     return f"us.fjc.idb.direct.civil_judgments:{stem}", frozenset(k.rsplit(":", 1)[0] for k in keys)
 
 
+def _stored(lake: Path, source_id: str, columns: str) -> list[tuple[Any, ...]] | None:
+    """Distinct `columns` of a source's court_case parts in the local lake; None without any."""
+    folder = lake / source_id / "court_case"
+    if not any(folder.glob("*.parquet")):
+        return None
+    with duckdb.connect() as con:
+        return con.execute(
+            f"SELECT DISTINCT {columns} FROM read_parquet(?, union_by_name = true) "  # noqa: S608
+            "WHERE superseded_at IS NULL",
+            [(folder / "*.parquet").as_posix()],
+        ).fetchall()
+
+
+def stored_judgment_keys(lake: Path) -> tuple[str, frozenset[str]] | None:
+    """Docket keys of the FJC file's judgments as the lake holds them (pulled court_case)."""
+    rows = _stored(lake, DIRECT, "court_id, case_number_norm")
+    if rows is None:
+        return None
+    return f"{DIRECT}:lake", frozenset(f"{c}:{n}" for c, n in rows if c and n)
+
+
+def stored_docket_ids(lake: Path) -> frozenset[str] | None:
+    """CourtListener ids of the dockets the lake already holds."""
+    rows = _stored(lake, CourtListenerDockets.source_id, "case_uid")
+    return (
+        None if rows is None else frozenset(str(u).removeprefix("courtlistener:") for (u,) in rows)
+    )
+
+
 class CourtListenerDockets(Adapter):
     source_id: ClassVar[str] = "us.courtlistener.dockets"
     adapter_version: ClassVar[str] = "1"
@@ -221,6 +267,7 @@ class CourtListenerDockets(Adapter):
         "case_name", "case_name_short", "case_name_full", "slug",
     )  # fmt: skip
     cache_dir: ClassVar[Path] = Path("data") / "work" / "us_courtlistener_dockets"
+    lake_dir: ClassVar[Path] = LAKE
 
     def __init__(
         self,
@@ -228,17 +275,20 @@ class CourtListenerDockets(Adapter):
         judgment_keys: Callable[[], tuple[str, frozenset[str]]] | None = None,
     ) -> None:
         """judgment_keys: (name, docket keys) of the FJC money judgments whose dockets are kept
-        (default: the latest IDB snapshot, plus the FJC's own file when present)."""
+        (default: the latest IDB snapshot, plus the FJC's own judgments: its manual file, else
+        the lake's copy)."""
         self.config = load_config()
         self.client = client or RangeClient(min_interval_s=1.0, timeout_s=600.0)
         self.judgment_keys = judgment_keys or self._default_keys
 
     def _default_keys(self) -> tuple[str, frozenset[str]]:
         names, keys = idb_judgment_keys(self.client)
-        direct = direct_judgment_keys()
-        if direct is not None:
-            names, keys = f"{names}+{direct[0]}", keys | direct[1]
-        return names, keys
+        direct = direct_judgment_keys() or stored_judgment_keys(self.lake_dir)
+        if direct is None:
+            print(f"{self.source_id}: no {DIRECT} here, so judgments after the IDB copy's end "
+                  "get no docket", flush=True)  # fmt: skip
+            return names, keys
+        return f"{names}+{direct[0]}", keys | direct[1]
 
     def source_row(self) -> Mapping[str, Any]:
         t = self.config.terms
@@ -285,17 +335,36 @@ class CourtListenerDockets(Adapter):
         for year in range(self.config.first_year, snapshot_date(key).year + 1):
             yield {"key": key, "size": str(size), "year": str(year)}
 
-    # -- the local extract --------------------------------------------------------------
-    def _extract_dir(self, key: str) -> Path:
-        return self.cache_dir / Path(key).name.removesuffix(".csv.bz2")
+    def new_partitions(self) -> Iterator[dict[str, str]]:
+        """The latest snapshot's partitions again, each keeping only dockets not yet stored."""
+        for params in self.partitions():
+            yield {**params, "only": "new"}
 
-    def extract(self, key: str, size: int) -> Path:
+    # -- the local extract --------------------------------------------------------------
+    def _extract_dir(self, key: str, new: bool = False) -> Path:
+        return self.cache_dir / (Path(key).name.removesuffix(".csv.bz2") + ("-new" * new))
+
+    def _new_only(self) -> tuple[str, frozenset[str], frozenset[str]]:
+        """(name, judgment docket keys, stored docket ids), both read from the lake."""
+        found, ids = stored_judgment_keys(self.lake_dir), stored_docket_ids(self.lake_dir)
+        if found is None or ids is None:
+            raise ValueError(
+                f"adding only new dockets needs the court_case parts of {DIRECT} "
+                f"and {self.source_id} in {self.lake_dir} (lake_sync pull-parts)"
+            )
+        return *found, ids
+
+    def extract(self, key: str, size: int, new: bool = False) -> Path:
         """One streamed pass over the snapshot: kept dockets to <year>.jsonl files."""
-        out = self._extract_dir(key)
+        out = self._extract_dir(key, new)
         if (out / "_manifest.json").exists():
             return out
         cfg, snap = self.config, snapshot_date(key)
-        keys_name, keys = self.judgment_keys()
+        ids: frozenset[str] = frozenset()
+        if new:
+            keys_name, keys, ids = self._new_only()
+        else:
+            keys_name, keys = self.judgment_keys()
         retrieved_at = self.client.now()
         tmp = out.with_name(out.name + ".part")
         shutil.rmtree(tmp, ignore_errors=True)
@@ -303,7 +372,7 @@ class CourtListenerDockets(Adapter):
         files: dict[int, IO[str]] = {}
         matched: set[str] = set()
         counts = {"rows": 0, "bad_rows": 0, "case_type": 0, "joined": 0, "idb_only": 0,
-                  "kept": 0}  # fmt: skip
+                  "stored": 0, "kept": 0}  # fmt: skip
         lines = stream_lines(self.client, cfg.bucket + key, size, cfg.chunk_bytes)
         try:
             for row in read_rows(lines):
@@ -321,6 +390,9 @@ class CourtListenerDockets(Adapter):
                 counts["joined"] += 1
                 if not has_own_names(row, cfg):
                     counts["idb_only"] += 1
+                    continue
+                if (row.get("id") or "").strip() in ids:
+                    counts["stored"] += 1
                     continue
                 matched.add(dk)
                 year = max(docket_year(parsed[1], snap), cfg.first_year)
@@ -341,11 +413,12 @@ class CourtListenerDockets(Adapter):
 
     # -- fetching -----------------------------------------------------------------------
     def fetch(self, request: FetchRequest) -> Fetched:
-        """params: key and year (from partitions); size (else looked up); limit (fixtures)."""
+        """params: key and year (from partitions); size (else looked up); limit (fixtures);
+        only=new (from new_partitions): dockets the lake does not hold."""
         p = request.params
-        key, year = p["key"], int(p["year"])
+        key, year, new = p["key"], int(p["year"]), p.get("only") == "new"
         size = int(p["size"]) if "size" in p else dict(self.snapshots())[key]
-        out = self.extract(key, size)
+        out = self.extract(key, size, new)
         manifest = json.loads((out / "_manifest.json").read_text())
         path = out / f"{year}.jsonl"
         lines = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
@@ -356,7 +429,7 @@ class CourtListenerDockets(Adapter):
             shutil.rmtree(out, ignore_errors=True)  # the last partition: free the disk
         body = canonical_json({"key": key, "year": year, "rows": rows,
                                "judgment_keys": manifest.get("judgment_keys")})  # fmt: skip
-        url = f"{self.config.bucket}{key}#docket_year={year}"
+        url = f"{self.config.bucket}{key}#docket_year={year}" + ("&only=new" * new)
         at = datetime.fromisoformat(manifest["retrieved_at"])
         return Fetched(self.source_id, url, at, 200, body, "application/json")
 
@@ -412,3 +485,25 @@ class CourtListenerDockets(Adapter):
             org_form=nc.org_form, org_name_norm=nc.org_name_norm, address_id=None,
         )  # fmt: skip
         yield ctx.fact("case_party", case_uid=uid, party_id=party_id, role=role)
+
+
+def plan_new(lake: Path = LAKE, adapter: CourtListenerDockets | None = None) -> int:
+    """Append new_partitions to the source's pulled plan; the finished parts keep their numbers.
+    Refuses without the stored plan, or while an earlier plan is unfinished."""
+    a = adapter or CourtListenerDockets()
+    out = lake / a.source_id
+    path = out / "_plan.json"
+    if not path.exists():
+        raise ValueError(f"{path}: pull the stored state first (lake_sync pull-state)")
+    plan = json.loads(path.read_text())
+    if len(list((out / "_parts").glob("*.json"))) != len(plan):
+        raise ValueError(f"{a.source_id}: its {len(plan)} planned parts are not all built")
+    new = list(a.new_partitions())
+    path.write_text(json.dumps(plan + new, indent=1))
+    return len(new)
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] != ["plan-new"]:
+        raise SystemExit("usage: python -m equity.adapters.federal.courtlistener_dockets plan-new")
+    print(f"planned {plan_new()} new partitions")
