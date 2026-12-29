@@ -221,3 +221,16 @@ def test_claim_package_keeps_the_estimate_apart(con: duckdb.DuckDBPyConnection) 
     line = _checked_line(roll, "TEST:d1")[0]
     assert EQUITY_LABEL in line and line.endswith("`TEST:d1`")
     assert _checked_line({}, "TEST:d1") == []
+
+
+def test_every_view_still_reads_after_the_index_is_reopened(tmp_path: Path) -> None:
+    """A view is saved as text: what DuckDB writes back must be SQL it can read again."""
+    db = tmp_path / "saved.duckdb"
+    connect(db).close()
+    for read_only in (True, False):
+        con = duckdb.connect(str(db)) if not read_only else connect(db, read_only=True)
+        views = con.execute("SELECT view_name FROM duckdb_views() WHERE NOT internal").fetchall()
+        assert ("v_untied_mortgages",) in views
+        for (view,) in views:
+            con.execute(f'SELECT * FROM "{view}" LIMIT 1').fetchall()
+        con.close()
