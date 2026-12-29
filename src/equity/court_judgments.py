@@ -14,10 +14,15 @@ Per judgment (one row per matched parcel, or one row with no parcel):
   amount        the judgment's principal; else the judgment terms' principal; else the largest
                 dollar figure in a docket entry that mentions a judgment (amount_basis says
                 which: judgment, judgment_terms, docket_text)
-  satisfied_on  the first docket entry that mentions a satisfaction of the judgment, with its
-                text; vacated_on likewise for a vacatur (facts; the search decides what to hide).
-                A partial satisfaction (PARTIAL: it says partial, or "AS TO <one defendant>")
-                is partial_satisfied_on instead: the judgment stands
+  satisfied_on  the source's own judgment_event 'satisfied' (search_index loads them as
+                judgment_events) once every judgment of the case has ended, else the first
+                docket entry that mentions a satisfaction of the judgment, with its text
+                (satisfaction_text names the event row when the event decided);
+                vacated_on likewise for a judgment_event 'vacated' or a vacatur in the docket
+                (facts; the search decides what to hide). A partial satisfaction (an event
+                'partial_satisfaction', with its amount in the text; or a docket entry that
+                says partial, or "AS TO <one defendant>"; or a case where only some of its
+                judgments ended) is partial_satisfied_on instead: the judgment stands
   obligors      every party of the case the source prints as owing its judgments
                 (judgment_obligors: ref, name, role, liability), else, for a source that writes
                 none, the debtor side with role empty; released_on on an obligor whose name key
@@ -56,6 +61,55 @@ MAX_PARCELS = 25
 PARTIAL = ("(text ILIKE '%partial%' OR (regexp_matches(upper(text), '\\bAS T[OI]\\s')"
            " AND upper(text) NOT LIKE '%AS TO ALL%'))")  # fmt: skip
 
+# The source's own judgment events, by case: a case's judgments all ended (satisfied or
+# vacated, the latest date; satisfied when any ended so) end it; some ended, or a partial
+# satisfaction, leave it standing as partly satisfied. Built from judgment_events and
+# judgment_ids when the index holds them (search_index), else empty.
+_EV_SQL = """
+CREATE OR REPLACE TEMP TABLE _cj_ev AS
+WITH e AS (
+    SELECT i.source_id, i.case_uid, i.judgment_uid, e.event, e.event_date, e.amount
+    FROM judgment_events e JOIN judgment_ids i USING (source_id, judgment_uid)
+    WHERE e.source_id IN (SELECT source_id FROM _cj_src) AND e.event_date IS NOT NULL
+), per AS (  -- each judgment: its first ending, and its partial payments
+    SELECT source_id, case_uid, judgment_uid,
+           min(event_date) FILTER (WHERE event IN ('satisfied', 'vacated')) AS ended_on,
+           bool_or(event = 'satisfied') AS satisfied,
+           min(event_date) FILTER (WHERE event = 'partial_satisfaction') AS partial_on,
+           sum(amount) FILTER (WHERE event = 'partial_satisfaction') AS partly_paid
+    FROM e GROUP BY ALL
+), n AS (
+    SELECT source_id, case_uid, count(DISTINCT judgment_uid) AS judgments
+    FROM judgment_ids WHERE source_id IN (SELECT source_id FROM _cj_src) GROUP BY ALL
+), c AS (
+    SELECT per.source_id, per.case_uid, any_value(n.judgments) AS judgments,
+           count(per.ended_on) AS ended, max(per.ended_on) AS ended_on,
+           bool_or(per.satisfied) AS satisfied,
+           least(min(per.partial_on), min(per.ended_on)) AS first_on,
+           sum(per.partly_paid) AS partly_paid
+    FROM per JOIN n USING (source_id, case_uid) GROUP BY ALL
+)
+SELECT source_id, case_uid,
+       CASE WHEN ended = judgments AND satisfied THEN ended_on END AS satisfied_on,
+       CASE WHEN ended = judgments AND satisfied THEN 'judgment_event: satisfied' END
+         AS satisfaction_text,
+       CASE WHEN ended = judgments AND NOT satisfied THEN ended_on END AS vacated_on,
+       CASE WHEN ended < judgments AND first_on IS NOT NULL THEN first_on END
+         AS partial_satisfied_on,
+       CASE WHEN ended < judgments AND first_on IS NOT NULL
+            THEN 'judgment_event: ' || CASE WHEN ended > 0
+                 THEN ended || ' of ' || judgments || ' judgments ended'
+                 ELSE 'partial_satisfaction' END
+                 || coalesce(', ' || CAST(partly_paid AS VARCHAR) || ' paid', '') END
+         AS partial_satisfaction_text
+FROM c
+"""
+_EV_EMPTY = """
+CREATE OR REPLACE TEMP TABLE _cj_ev (source_id VARCHAR, case_uid VARCHAR, satisfied_on DATE,
+    satisfaction_text VARCHAR, vacated_on DATE, partial_satisfied_on DATE,
+    partial_satisfaction_text VARCHAR)
+"""
+
 _SQL = """
 CREATE OR REPLACE TEMP TABLE _cj AS
 WITH j AS (
@@ -89,12 +143,19 @@ SELECT j.source_id, j.case_uid, j.entered_on, j.judgment_type,
        CASE WHEN j.principal IS NOT NULL THEN 'judgment'
             WHEN jt.principal IS NOT NULL THEN 'judgment_terms'
             WHEN dk.amount IS NOT NULL THEN 'docket_text' END AS amount_basis,
-       dk.satisfied_on, dk.satisfaction_text, dk.partial_satisfied_on,
-       dk.partial_satisfaction_text, dk.vacated_on,
+       -- the source's own events first (_cj_ev), then the docket text
+       coalesce(ev.satisfied_on, dk.satisfied_on) AS satisfied_on,
+       CASE WHEN ev.satisfied_on IS NOT NULL THEN ev.satisfaction_text
+            ELSE dk.satisfaction_text END AS satisfaction_text,
+       coalesce(ev.partial_satisfied_on, dk.partial_satisfied_on) AS partial_satisfied_on,
+       CASE WHEN ev.partial_satisfied_on IS NOT NULL THEN ev.partial_satisfaction_text
+            ELSE dk.partial_satisfaction_text END AS partial_satisfaction_text,
+       coalesce(ev.vacated_on, dk.vacated_on) AS vacated_on,
        c.court_id, c.case_number, c.case_type, c.nature_of_suit, c.status AS case_status,
        CASE WHEN s.state = 'US' THEN upper(substr(c.court_id, 4, 2)) ELSE s.state END AS state,
        src.county_fips
 FROM j LEFT JOIN jt USING (source_id, case_uid) LEFT JOIN dk USING (source_id, case_uid)
+LEFT JOIN _cj_ev ev USING (source_id, case_uid)
 LEFT JOIN cases c USING (source_id, case_uid)
 JOIN sources s USING (source_id) JOIN _cj_src src USING (source_id)
 WHERE j.entered_on IS NOT NULL;
@@ -363,6 +424,8 @@ def store_court_judgments(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: 
     if sol:
         con.executemany("INSERT INTO _j_sol VALUES (?, ?)", [list(r) for r in sol])
     log(f"court judgments from {len(srcs)} sources")
+    tables = {str(r[0]) for r in con.execute("SELECT table_name FROM duckdb_tables()").fetchall()}
+    con.execute(_EV_SQL if {"judgment_events", "judgment_ids"} <= tables else _EV_EMPTY)
     for stmt in (s for s in _SQL.replace("__PARTIAL__", PARTIAL).split(";\n") if s.strip()):
         con.execute(stmt)
     log("court judgments: matched to owners")

@@ -1,0 +1,32 @@
+source_id: ar.benton.parcels
+state: AR
+# Benton County (AR) GIS, Assessor/ParcelPopUps layer 0 'Parcels' (176,878 rows on 2026-12-23):
+# owner name, owner mailing address in one line, site address and values. Adds the owner mailing
+# address that the state CAMP layer (ar.statewide.parcels) lacks. The server reset connections
+# when Arkansas was first built (2026-11); it answers since 2026-12-23. The regional planning
+# commission's copy (NWARPC, ArcGIS Online) is not used: its first 300 rows are all blank.
+layer_url: https://gis.bentoncountyar.gov/arcgis/rest/services/Assessor/ParcelPopUps/MapServer/0
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 2.0
+county: {constant: "007"}
+fields:
+  parcel_id: PARCELID    # '18-14977-000'
+  owner1: OW_NAME
+  mail_full: OW_ADD      # 'STREET CITY ST 99999[-9999]', no commas: kept as the street line
+  situs_line1: PH_ADD
+  situs_state: {const: AR}
+  land_use_code: TYPE_   # 'RI', 'RV', 'AV' ...
+  land_value: LAND_VAL
+  bldg_value: IMP_VAL
+  total_value: TOTAL_VAL
+  assessed_value: ASSESS_VAL
+  tax_year: {as_retrieved: true}   # the layer states no tax year
+value_basis: "LAND_VAL / IMP_VAL / TOTAL_VAL = county appraised values; ASSESS_VAL = assessed (Arkansas assesses at 20% of market, e.g. 30,400 -> 6,080; agricultural and capped parcels differ). The layer states no tax year: rows carry the year they were retrieved."
+terms:
+  url: https://gis.bentoncountyar.gov/arcgis/rest/services/Assessor/ParcelPopUps/MapServer
+  summary: "Benton County, Arkansas public ArcGIS Server MapServer, no login, token or fee. The service, layer and GIS landing page carry no copyright, licence or use-constraint text (read 2026-12-23). gis.bentoncountyar.gov/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
