@@ -396,6 +396,7 @@ class Citation:
     document: DocReader | None  # None: the county's own cross-reference, instrument_ref
     finds: frozenset[str] = frozenset()
     book_type: str | None = None
+    amount: re.Pattern[str] | None = None  # an amount both papers print, to test the citation
 
 
 @dataclass(frozen=True)
@@ -469,8 +470,8 @@ def _rule(where: str, d: Any, tables: Mapping[str, Mapping[str, str]], check: bo
 
 
 def _citation(where: str, d: Any, tables: Mapping[str, Mapping[str, str]]) -> Citation:
-    _keys(where, d, ("id", "stored", "document", "doc_types", "finds", "book_type", "why"),
-          ("id",))  # fmt: skip
+    _keys(where, d, ("id", "stored", "document", "doc_types", "finds", "book_type", "amount",
+                     "why"), ("id",))  # fmt: skip
     if (d.get("stored") is True) == ("document" in d):
         raise GuideError(f"{where}: give either stored: true or document")
     acts = d.get("doc_types") or {}
@@ -481,8 +482,11 @@ def _citation(where: str, d: Any, tables: Mapping[str, Mapping[str, str]]) -> Ci
     if reader and not ({"number"} <= set(reader.pattern.groupindex)
                        or {"book", "page"} <= set(reader.pattern.groupindex)):  # fmt: skip
         raise GuideError(f"{where}.document.pattern: needs groups book and page, or number")
+    amount = _rx(f"{where}.amount", d["amount"]) if d.get("amount") else None
+    if amount and amount.groups != 1:
+        raise GuideError(f"{where}.amount: needs one group")
     return Citation(str(d["id"]), {str(k): str(v) for k, v in acts.items()}, reader,
-                    _types(where, d, "finds"), d.get("book_type"))  # fmt: skip
+                    _types(where, d, "finds"), d.get("book_type"), amount)  # fmt: skip
 
 
 def parse(data: Any) -> Guide:

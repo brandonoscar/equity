@@ -358,6 +358,39 @@ def test_what_the_owner_check_cannot_say(tmp_path: Path) -> None:
     assert got == {"d1": None, "d2": None, "d4": None, "d5": False}
 
 
+def test_a_citation_is_tested_by_names_and_by_the_amount(tmp_path: Path) -> None:
+    """`paid` and its lien share the debtor and the amount; `moved` shares only a lender, on
+    the other side; `typo` cites a lien of someone else with another amount."""
+    _roll(tmp_path, [_parcel("1")])
+    _part(tmp_path, REC, "instrument", [
+        _doc("lien", "Amount 1,484.27", "MORTGAGE", "2020-01-01", "50/7"),
+        _doc("lien2", "Amount 5.00", "MORTGAGE", "2020-01-01", "50/8"),
+        _doc("paid", "OR 50/7 amount 1484.27", "RELEASE"),
+        _doc("moved", "OR 50/8", "RELEASE"), _doc("typo", "OR 50/8 amount 9.00", "RELEASE"),
+        *(_doc(f"x{i}", "", "RELEASE") for i in range(20))])  # fmt: skip
+    _people(tmp_path, [
+        ("lien", "borrower", "TESTOWNER, ANNA"), ("lien2", "borrower", "TESTOWNER, BERTA"),
+        ("lien2", "lender", "TESTCO LOANS INC"), ("paid", "borrower", "TESTOWNER, ANNA"),
+        ("moved", "borrower", "TESTOWNER, CARLA"), ("moved", "assignor", "TESTCO LOANS INC"),
+        ("typo", "borrower", "TESTOWNER, DORA")])  # fmt: skip
+    cites = [{**CITES["citations"][0], "amount": r"AMOUNT ([\d,]+\.\d\d)"}]
+    s = _score(tmp_path, _guide([NUMBER], citations=cites))
+    row = s.report()["citations"]["page"]["RELEASE"]
+    assert {k: (c["right"], c["of"]) for k, c in row["checks"].items()} == {
+        "same_name": (1, 3), "any_name": (2, 3), "amount": (1, 2)}  # fmt: skip
+    assert row["verdict"] == "possible" and row["found"] == 3
+
+
+def test_what_chance_would_give_is_taken_off_first() -> None:
+    for chance, want in ((0.0, "links"), (0.2, "possible")):
+        verdict = score.Verdict()
+        verdict.add(score.Tally(right=196, wrong=4, chance=chance))  # 98.0%
+        assert str(verdict) == want
+    verdict.add(score.Tally(right=200))
+    verdict.add(score.Tally(right=180, wrong=20))  # one check of this size under 95% spoils it
+    assert str(verdict) == "possible"
+
+
 def test_the_day_the_owner_list_runs_to(tmp_path: Path) -> None:
     """Forty deeds, two a day: the list, read on June 30, knows the buyers of May only."""
     n = 40

@@ -33,11 +33,18 @@ Each check looks at documents one rule tied to exactly one parcel:
                other (Rule.facts, or the rule's own `fact`), and a learned rule does not test
                the rules above it, which taught it
 
-`chance` is the share right after shuffling the parcels among the same documents. A rule is
-`links` for a document type with 150 or more checked documents and at least 98% right on one
-check, and no check of that size under 95%. Otherwise `possible`. A citation (a release that
-prints the loan's book and page) is checked by its own names: the borrower on the release is the
-borrower on the paper it found, with the same bar.
+A citation (a release that prints the loan's book and page) is checked against the one paper it
+found:
+
+  same_name    the owner side of both (the borrower of the release is the borrower of the loan)
+  any_name     any name of both, on either side: an assignment often names the two lenders
+               alone. Names that more than one document in fifty has are left out
+  amount       the guide's `amount` pattern reads the same amount on both
+
+`chance` is the share right after shuffling the parcels (or the papers found) among the same
+documents. A rule is `links` for a document type with 150 or more checked documents and at least
+98% right on one check, and no check of that size under 95%, after taking off what chance alone
+would give. Otherwise `possible`.
 """
 
 from __future__ import annotations
@@ -61,6 +68,7 @@ import yaml
 from equity.county_guides import (
     LAKE,
     LEARNED,
+    Citation,
     Doc,
     Guide,
     Result,
@@ -72,6 +80,7 @@ from equity.county_guides import (
     load,
     parse,
     path_of,
+    tidy,
 )
 from equity.deed_links import _current
 from equity.matching.orgs import classify
@@ -178,6 +187,23 @@ class Tally:
         return {**out, "chance": round(self.chance, 4)}
 
 
+@dataclass
+class Verdict:
+    """`links` when one check of 150 or more says at least 98 in 100, and none under 95. What
+    chance alone would give is taken off first: (share - chance) / (1 - chance)."""
+
+    good: bool = False
+    bad: bool = False
+
+    def add(self, t: Tally) -> None:
+        if t.n >= ENOUGH:
+            share = (t.right / t.n - t.chance) / (1 - t.chance) if t.chance < 1 else 0.0
+            self.good, self.bad = self.good or share >= RIGHT, self.bad or share < NEVER_UNDER
+
+    def __str__(self) -> str:
+        return "links" if self.good and not self.bad else "possible"
+
+
 Judge = Callable[[Doc, str], bool | None]  # right, wrong, or None: the check says nothing
 
 
@@ -217,6 +243,7 @@ class Scorer:
         self.as_of = guide.owners_as_of or self._read_on(con, lake)
         self._sides: dict[str, list[Name]] = {}
         self._results: dict[tuple[str, str], Result] = {}
+        self._common: set[Name] | None = None
         self.ties: Ties = build(con, lake, guide, owned=self.owned)
         self.docs = [d for d in self.ties.docs if self.scored(d)]
         self.sold = self._sold()
@@ -417,7 +444,7 @@ class Scorer:
             "no_single_fit": sum(bool(r.several) and not r.parcels for r in spread),
         }  # fmt: skip
         checks: dict[str, Any] = {}
-        good = bad = False
+        verdict = Verdict()
         for name, judge in self.checks(rule):
             pairs = [p for p in one if self.in_window(p[0])] if name == "owner" else one
             result = tally(pairs, judge)
@@ -425,35 +452,64 @@ class Scorer:
                 continue
             checks[name] = result.row()
             self.wrong[(rule.id, t, name)] = result.wrong_docs
-            if result.n >= ENOUGH:
-                share = result.right / result.n
-                good, bad = good or share >= RIGHT, bad or share < NEVER_UNDER
+            verdict.add(result)
         row["checks"] = checks
-        row["verdict"] = "links" if good and not bad else "possible"
+        row["verdict"] = str(verdict)
         return row
 
-    def _citation_row(self, c: Any, docs: Sequence[Doc]) -> dict[str, Any] | None:
+    def _citation_row(self, c: Citation, docs: Sequence[Doc]) -> dict[str, Any] | None:
         lib = self.ties.library
         cited = [(d, x) for d in docs if (x := lib.cites(c, d))]
         if not cited:
             return None
         pairs = [(d, x.found[0]) for d, x in cited if len(x.found) == 1]
+        near = [x for d, x in cited if self.in_spread(d)]
+        checks: dict[str, Any] = {}
+        verdict = Verdict()
+        for name, judge in self.citation_checks(c):
+            result = tally(pairs, judge)
+            if result.n:
+                checks[name] = result.row()
+                verdict.add(result)
+                self.wrong[(c.id, docs[0].doc_type, name)] = result.wrong_docs
+        return {"documents": sum(map(self.in_spread, docs)), "printed": len(near),
+                "found": sum(bool(x.found) for x in near),
+                "several": sum(bool(x.several) and not x.found for x in near),
+                "checks": checks, "verdict": str(verdict)}  # fmt: skip
 
-        def judge(doc: Doc, target: str) -> bool | None:
-            mine, theirs = self.side(doc), self.side(lib.docs[target])
+    def citation_checks(self, c: Citation) -> list[tuple[str, Judge]]:
+        lib = self.ties.library
+
+        def shared(mine: Sequence[Name], theirs: Sequence[Name]) -> bool | None:
             if not mine or not theirs:
                 return None
             return any(same(n, o) for n in mine for o in theirs)
 
-        near = [x for d, x in cited if self.in_spread(d)]
-        names = tally(pairs, judge)
-        self.wrong[(c.id, docs[0].doc_type, "same_name")] = names.wrong_docs
-        good = names.n >= ENOUGH and names.right / names.n >= RIGHT
-        return {"documents": sum(map(self.in_spread, docs)), "printed": len(near),
-                "found": sum(bool(x.found) for x in near),
-                "several": sum(bool(x.several) and not x.found for x in near),
-                "checks": {"same_name": names.row()},
-                "verdict": "links" if good else "possible"}  # fmt: skip
+        def same_name(doc: Doc, target: str) -> bool | None:
+            return shared(self.side(doc), self.side(lib.docs[target]))
+
+        def any_name(doc: Doc, target: str) -> bool | None:
+            return shared(self.rare(doc.uid), self.rare(target))
+
+        def amount(doc: Doc, target: str) -> bool | None:
+            assert c.amount is not None
+            mine, theirs = (
+                {a.replace(",", "") for a in c.amount.findall(tidy(d.legal or ""))}
+                for d in (doc, lib.docs[target])
+            )
+            return bool(mine & theirs) if mine and theirs else None
+
+        out: list[tuple[str, Judge]] = [("same_name", same_name), ("any_name", any_name)]
+        return [*out, ("amount", amount)] if c.amount else out
+
+    def rare(self, uid: str) -> list[Name]:
+        """Every name of a document, without those that more than one document in fifty has."""
+        if self._common is None:
+            seen = Counter(n for d in self.ties.docs for n in {
+                words(r) for rs in self.names.get(d.uid, {}).values() for r in rs})  # fmt: skip
+            self._common = {n for n, k in seen.items() if k > max(5, len(self.ties.docs) / 50)}
+        got = {words(r) for rs in self.names.get(uid, {}).values() for r in rs}
+        return [n for n in got if n.text and n not in self._common]
 
 
 def save(path: Path, report: Mapping[str, Any], on: date) -> Path:
@@ -528,26 +584,27 @@ def lines(report: Mapping[str, Any]) -> Iterable[str]:
     for rule, types in report["ties"].items():
         for t, m in types.items():
             n = m["documents"]
-            checks = "; ".join(
-                f"{k} {c['right']}/{c['of']} ({c['right'] / c['of']:.1%}, chance {c['chance']:.1%})"
-                for k, c in m["checks"].items())  # fmt: skip
             yield (
                 f"  {rule:18} {t:20} {n:6,} printed {m['printed'] / n:6.1%} one parcel "
                 f"{m['one_parcel'] / n:6.1%} more {m['more_parcels'] / n:5.1%} no single fit "
-                f"{m['no_single_fit'] / n:5.1%} | {m['verdict']} | {checks}"
+                f"{m['no_single_fit'] / n:5.1%} | {m['verdict']} | {_checks(m['checks'])}"
             )
     for t, m in report["first_rule"].items():
         by = ", ".join(f"{k} {v:,}" for k, v in m.items() if k not in ("documents", "tied"))
         yield f"  ALL RULES {t:22} {m['documents']:6,} tied {m['tied'] / m['documents']:.1%} ({by})"
     for cid, types in report["citations"].items():
         for t, m in types.items():
-            c = m["checks"]["same_name"]
             yield (
                 f"  cites {cid:14} {t:20} {m['documents']:6,} printed "
                 f"{m['printed'] / m['documents']:.1%} found {m['found']:,} several "
-                f"{m['several']:,} | {m['verdict']} | same name {c['right']}/{c['of']} "
-                f"(chance {c['chance']:.1%})"
+                f"{m['several']:,} | {m['verdict']} | {_checks(m['checks'])}"
             )
+
+
+def _checks(checks: Mapping[str, Any]) -> str:
+    return "; ".join(
+        f"{k} {c['right']}/{c['of']} ({c['right'] / c['of']:.1%}, chance {c['chance']:.1%})"
+        for k, c in checks.items())  # fmt: skip
 
 
 def main(argv: list[str]) -> int:
