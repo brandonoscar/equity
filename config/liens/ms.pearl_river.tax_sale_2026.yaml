@@ -1,0 +1,50 @@
+source_id: ms.pearl_river.tax_sale_2026
+state: MS
+county_fips: "28109"   # Pearl River County (Poplarville, Picayune)
+# Pearl River County MS tax collector's notice of the August 2026 land sale for unpaid 2025
+# property taxes (Miss. Code 27-41-55), as printed in the Picayune Item of August 19, 2026 and
+# posted by the county: 4,397 parcels, $2,698,949.32 in
+# all (no total is printed). Each record: owner, PPIN, section-township-range, tax
+# district, legal description, deed book and page, parcel number, acres and the total tax and
+# cost. The notice is what was owed then: taxes paid before the sale, or redeemed since, are still
+# on it. It does not say what was sold, so no sale event is written. Debt kind: tax_delinquency.
+api: pdf
+url: https://pearlrivercounty.net/DocumentCenter/View/2010/2026-Tax-Sale-List--Publication-PDF
+min_interval_s: 20.0   # robots.txt's longest crawl delay
+header: TAX SALE
+pdf_blocks:
+  columns: [36, 158, 279, 401, 522, 644]
+  start: '^ *-{20,}|^2 *B *$'
+  drop: '^ *LEGAL NOTICES -|^ *(?!2 *B)[0-9]+ *[A-Z] *$|DAY, AUGUST 6, 2026|Pine Belt NEWS|(?i:^ *continued *$|page [0-9]+[bc] *$)|hubcityspokes\.com|^ *(?:—|L|LAMARCO|AMARCO\.|LAMARCO\.T|AXSALE|\.?TAXSALE) *$'
+  line_sep: ' // '
+  fields:
+    owner: '^(?:-{20,}|2 *B) // (?:.* TAX SALE // .*? UNTIL COMPLETED.*?-{20,} // )?((?:(?! // ).)+)(?: // (?!Receipt No)((?:(?! // ).)+)(?: // (?!Receipt No)((?:(?! // ).)+)(?: // (?!Receipt No)((?:(?! // ).)+))?)?)? // Receipt No'
+    ppin: 'PPIN +([0-9]+(?: +[0-9]+)?) //'
+    str: '(Sec-.+?) *TD-'
+    tax_district: 'TD- *// *([0-9]+)'
+    legal: 'TD- *// *[0-9]+ // (.+?) // (?:Deed Book|Parcel#)'
+    deed: '(Deed Book-.*?Deed Page-[^ ]*)'
+    parcel_number: 'Parcel# - (.+?) //'
+    acres: 'Acres +([0-9.,]+)'
+    # an amount of $1,000 or more is broken over two lines: 'COST   154' // '2.51' = 1542.51
+    total_due: 'TOTAL TAX & COST +(?:([0-9,]+\.[0-9]{2})|([0-9]{1,6}) // ([0-9]{0,3}\.[0-9]{2})(?: //|$))'
+  squeeze: [total_due]
+  require: [owner, ppin, parcel_number, total_due]
+listed_on: listed_on
+list_date: 2026-08-19
+date_field: listed_on
+uid: [ppin, parcel_number]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Pearl River County MS land sale notice, 2025 taxes
+amount: total_due
+parcel: {kind: pin, field: parcel_number, county_fips: "28109", rewrite: {pattern: ' +', replace: ''}}
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Pearl River County Tax Collector, person_names: false}
+extra_pii: [owner, legal]
+terms:
+  url: https://pearlrivercounty.net/privacy
+  summary: "Pearl River County MS tax sale notice, the newspaper's pages as a free PDF in the county's document center; no login, CAPTCHA or fee. The site's privacy page states no license or limit on reuse or automated access, and no terms of use were found. robots.txt allows /DocumentCenter/ and asks for a crawl delay of 10 to 20 seconds, kept here."
+  checked_on: 2026-12-29
+  robots_checked_on: 2026-12-29
+  cost_model: free

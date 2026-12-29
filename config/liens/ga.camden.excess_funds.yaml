@@ -1,0 +1,61 @@
+source_id: ga.camden.excess_funds
+state: GA
+county_fips: "13039"   # Camden County (Woodbine, St. Marys, Kingsland)
+# Camden County GA Tax Commissioner 'Excess Funds List' (PDF): money left over from tax sales and
+# held for the owner and other recorded interests (O.C.G.A. 48-4-5): name, map and parcel,
+# taxes due, winning bid, overage, sale date, amounts paid out and the balance still held. Only
+# sales with a balance above zero are kept (125 of 139), and the balance is the amount: they add
+# up to the total the list prints, $780,094.29 ('updated - 10/8/2026'). Sales run
+# back to 2016: after five years the law sends unclaimed excess to the state, and the list
+# does not say whether the oldest were sent. SURPLUS FUNDS: no doc type holds money owed back to
+# an owner, so each row is OTHER; the owner is named with role 'other' (a possible claimant, not
+# a debtor). There is no Camden parcel source here to check the parcels against.
+api: pdf
+pdf_engine: pdfminer
+url: https://www.camdencountyga.gov/DocumentCenter/View/11718/Excess-Funds-List
+link_from:
+  page: https://www.camdencountyga.gov/1195/Excess-Funds
+  pattern: '/DocumentCenter/View/[0-9]+/Excess-Funds-List'
+min_interval_s: 20.0   # robots.txt's longest crawl delay
+header: OVERAGE
+pdf_blocks:
+  start: '[0-9]{1,2}/[0-9]{1,2}/[0-9]{4}'
+  runs_on: '^[A-Z][^0-9$]*\s$'   # a long name's first line, printed above its row
+  drop: '^NAME|^updated|millage|^\s*$'
+  pages: 'OVERAGE'   # claim papers are scanned in behind the list
+  line_tolerance: 9   # a name or an amount can sit half a row above its own row
+  run_sep: ' '
+  regions: {who: [0, 224], mid: [224, 369], left: [224, 435], over: [435, 505], sold: [505, 570], rest: [570, 9999]}
+  fields:
+    # one name runs into its parcel ('... D 058A-430'); some amounts have no '$', and a wide one runs
+    # into the next
+    owner: {region: who, pattern: '^(.+?)(?:\s+[0-9]{3}[A-Z]?-[0-9]{3}[A-Z]?)?\s*$'}
+    map_in_name: {region: who, pattern: '\s([0-9]{3}[A-Z]?-[0-9]{3}[A-Z]?)\s*$'}
+    map_column: {region: mid, pattern: '^((?!\$|[0-9,]+\.[0-9]{2}).+?)\s*(?:\$?\s*[0-9][0-9,]*\.[0-9]{2}.*)?$'}
+    taxes_due: {region: left, pattern: '([0-9][0-9,]*\.[0-9]{2})\s+\$?\s*[0-9][0-9,]*\.[0-9]{2}\s*$'}
+    bid: {region: left, pattern: '([0-9][0-9,]*\.[0-9]{2})\s*$'}
+    overage: {region: over, pattern: '([0-9][0-9,]*\.[0-9]{2})'}
+    sale_date: {region: sold, pattern: '([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'}
+    balance: {region: rest, pattern: '([0-9][0-9,]*\.[0-9]{2})\s*$'}
+  require: [sale_date, balance]
+first_filled: {map_parcel: [map_column, map_in_name]}
+us_dates: [sale_date]
+date_field: sale_date
+uid: [map_parcel, sale_date]
+doc_type: OTHER
+doc_type_raw: Camden County tax sale excess funds
+amount: balance
+consideration: bid
+positive_amount: true
+# Each row is also a forced_sale (tax sale, excess held by the Tax Commissioner).
+surplus: {sale_type: tax_deed, holder: county, winning_bid: bid}
+parties:
+  - {role: other, name: owner}
+  - {role: other, const: Camden County Tax Commissioner, person_names: false}
+parcel: {kind: pin, field: map_parcel, county_fips: "13039", rewrite: [{pattern: '^([0-9]{3}) ([A-Z])\b', replace: '\1\2'}, {pattern: '[ -]+', replace: '-'}]}
+terms:
+  url: https://www.camdencountyga.gov/1195/Excess-Funds
+  summary: "Camden County GA Tax Commissioner's excess funds list, a free PDF linked from the county's Excess Funds page; no login, CAPTCHA or fee. The site's privacy policy covers what visitors post and states no limit on reuse or automated access. robots.txt allows /DocumentCenter/ and asks for a crawl delay of 10 to 20 seconds, kept here."
+  checked_on: 2026-12-29
+  robots_checked_on: 2026-12-29
+  cost_model: free

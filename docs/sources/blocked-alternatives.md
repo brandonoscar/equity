@@ -685,3 +685,11 @@ not finished. Only one debt list was new:
 | Cape Girardeau MO tax sale list (`capecounty.us`) | the server answers 403 to us, robots.txt included; not retried |
 | Jasper MO 2025 and 2026 tax sale surplus lists | open, but the files are scanned pictures with no text; only the 2024 file has text, and it is a printed ledger. Ask the Collector for the text version |
 | MassGIS parcel layer behind `ma.statewide.parcels` (`Massachusetts_Property_Tax_Parcels`) | answers "Item does not exist or is inaccessible" (2026-12-29): the stored copy stays, but its next refresh fails until a new public address is found |
+| Paulding GA excess funds list | the file still posted was made on 2013-12-31, past the five years after which Georgia moves the money to the State |
+| Rockdale GA excess funds list (2026-12-01) | open, but the file is two scanned pictures with no text |
+| Madison GA excess funds list | on Google Drive only, not on a county site: not read |
+| Buchanan and Taney MO, and the Camden and Miller MO collector sites | robots.txt bars Claude or every robot from the site |
+| Springfield MA lien search, Brockton MA tax taking notice, Daviess MO tax sale notice | the pages or files answer 404 (2026-12-29) |
+| Cambridge MA tax taking notices | one file per house; the folder that lists them closed the connection and was not retried |
+| Fairhaven MA tax title page, Ann Arbor MI (`a2gov.legistar.com`) | a bot wall answers instead of the page; not retried |
+| Carroll MD tax sale notice 2026 | one page of rules, with no list of properties |

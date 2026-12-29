@@ -496,6 +496,7 @@ sources:
   ma.gloucester.tax_takings: tax_lien
   ma.wareham.tax_takings: tax_lien
   ma.holyoke.tax_takings_2025: tax_lien
+  ma.salem.tax_takings_2026: tax_lien
   ma.fitchburg.water_sewer_liens_2026: utility_lien  # unpaid water and sewer charges
   md.cecil.tax_sale_2026: tax_lien
   md.anne_arundel.tax_sale_2026: tax_lien
@@ -908,6 +909,7 @@ sources:
   nc.mcdowell.tax_liens_2025: tax_delinquency
   nc.davie.tax_liens_2025: tax_delinquency
   nc.lincoln.tax_liens_2024: tax_delinquency
+  nc.lincoln.tax_liens_2025: tax_delinquency
   nc.edgecombe.tax_foreclosures: tax_delinquency
   nc.kania.tax_foreclosures: tax_delinquency
   nc.harnett.delinquent_taxes: tax_delinquency
@@ -1049,6 +1051,7 @@ sources:
   ar.garland.delinquent_personal_property: tax_delinquency
   ar.garland.delinquent_real_estate: tax_delinquency
   ms.lamar.tax_sale_2026: tax_delinquency
+  ms.pearl_river.tax_sale_2026: tax_delinquency
   ga.albany.delinquent_taxes: tax_delinquency
   ga.gwinnett.delinquent_taxes: tax_delinquency
   ga.sugar_hill.tax_sale: tax_delinquency
@@ -1246,6 +1249,7 @@ sources:
   mo.butler.tax_sale: tax_delinquency
   mo.macon.tax_sale: tax_delinquency
   mo.pettis.tax_sale: tax_delinquency
+  mo.barry.tax_sale_2026: tax_delinquency
   mo.saline.tax_sale: tax_delinquency
   mo.ste_genevieve.tax_sale: tax_delinquency
   mo.ste_genevieve.tax_sale_2025: tax_delinquency

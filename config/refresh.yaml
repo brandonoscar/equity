@@ -1104,6 +1104,17 @@ rules:
             fl.santa_rosa.tax_deed_surplus]
     every_hours: 8760
     mode: rebuild
+  # Troup and Camden GA update their one excess funds list after each tax sale.
+  - match: [ga.troup.excess_funds, ga.camden.excess_funds]
+    every_hours: 730
+    mode: rebuild
+  # Also one list a year, each a new file or page: Salem MA's takings (June), Lincoln NC's lien
+  # advertisement (May), Barry MO's and Pearl River MS's tax sale notices (August). White GA's list
+  # prints no date, so its list_date is set by hand when a new one is read.
+  - match: [ma.salem.tax_takings_2026, nc.lincoln.tax_liens_2025, mo.barry.tax_sale_2026,
+            ms.pearl_river.tax_sale_2026, ga.white.excess_funds]
+    every_hours: 8760
+    mode: rebuild
   # Unpaid-tax lists printed in Maine and Vermont annual town reports: a new report each year.
   - match: [me.cushing.unpaid_taxes, me.cushing.tax_liens_2024,
             me.mapleton.delinquent_taxes,
