@@ -1,0 +1,44 @@
+source_id: mi.cheboygan.parcels
+state: MI
+# Cheboygan County (MI) 'Parcels_legals2' (layer 0 of the hosted feature service
+# Relationship_class in a county ArcGIS Online org; used by the 'Cheboygan County Parcel Map'
+# experience linked from the county Property Info & Maps page; 30,576 rows on 2026-12-14, data
+# last edited 2026-12-08): owner, owner mailing address, property address, 2026 SEV, principal
+# residence exemption, last liber/page. PARCEL_NO is filled on every row (pnum is the same
+# value) and repeats on 261 rows (30,315 distinct): the lowest OBJECTID wins.
+# ownercareof (10,533 rows) is the care-of line and is never an owner. ownername2 (3,661 rows)
+# is not mapped as owner2 either: 2 of its values are care-of lines ('C/O', 'ATTN'), and care-of
+# lines never become owners. ownername1 is filled on every row.
+layer_url: https://services6.arcgis.com/j6ueqNZduqQcCpQQ/arcgis/rest/services/Relationship_class/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "031"}
+fields:
+  parcel_id: PARCEL_NO   # '012-V07-070-013-00'
+  owner1: ownername1     # 'LAST, FIRST & LAST, FIRST' (35 characters, so long names are cut)
+  mail_line1: ownerstreetaddr
+  mail_city: ownercity
+  mail_state: ownerstate
+  mail_zip: ownerzip
+  situs_line1: propstreetcombined   # blank on 6,848 rows; no '0 ' house numbers
+  situs_city: propcity
+  situs_state: {const: MI}
+  situs_zip: propzip
+  assessed_value: SEV_2026
+  tax_year: {const: 2026}
+  homestead: MayPRE      # principal residence exemption percent (0-100) as of May: > 0 = homestead
+  # Liber/page of the parcel's last recorded transfer: on the 5 parcels compared (2026-12-14) it
+  # equals the LIBERPAGE of the latest row in the related WEBEXSAL sales table (warranty deed,
+  # quit claim; other rows there are land contracts). Written 'BOOK/PAGE' ('1345/909'), on a
+  # few hundred rows 'BOOK /PAGE' or 'BOOK-PAGE'; bare numbers ('1241640', 174 rows) and blanks
+  # (973) match nothing and give no reference.
+  deed_ref: liberpage
+deed_ref_pattern: '^\s*(?P<book>\d+)\s*[/-]\s*(?P<page>\d+)\s*$'
+value_basis: "SEV_2026 = state equalized value on the 2026 roll (Michigan SEV = 50% of true cash value, MCL 211.27a); the column name carries the year, mapped as the const tax_year 2026 (0 or null on 1,623 rows). Taxable_2026 (taxable value, capped under Proposal A) is not mapped. MayPRE = principal residence exemption percent as of May (100 on 12,476 rows, 0 on 17,907, partial on the rest), mapped as homestead (> 0). Bump the column names and the const when the county publishes the 2027 roll. The Summer/Winter/Village tax-bill amounts (2023-2026), oldprop (an undocumented class code), schooldist and legal are not mapped. No deed date: liberpage is mapped as the deed book/page on owner rows only, so no instrument rows are written; the related WEBEXSAL sales table (grantee, grantor, sale date, price) is not read."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=983b0f8d7f154e9f8692e882fd56783a
+  summary: "Cheboygan County (MI) ArcGIS Online hosted feature service 'Relationship_class' (layer Parcels_legals2 and related table WEBEXSAL), public, Query and Extract, free, no login, token or fee. It backs the 'Cheboygan County Parcel Map' experience linked from the county Property Info & Maps page, whose GIS page offers the data '24 hour/7 days a week'. Per the 2026-12-14 research notes the item license is a surveying disclaimer only (not a survey; no warranty), with no resale, redistribution, mailing-list or other use restriction. www.cheboygancounty.net/robots.txt (200) allows access (its Crawl-delay 20 applies to that host, which this source does not read); services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

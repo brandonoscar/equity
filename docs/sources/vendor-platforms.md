@@ -274,8 +274,8 @@ pooled samples do not show stays other/other, and anything unclear loads as OTHE
 Results menu offers only a PDF export is written with `results: grid` (the results grid,
 paged). Then
 wire it in `config/sources.yaml`, `config/debt_kinds.yaml` and `config/refresh.yaml`, record its
-fixture (`uv run python -m equity.adapters.record <source_id> day=2026-11-02 limit=1`) and
-regenerate `docs/gaps.md`, `docs/coverage_by_county.md` and `docs/categories.md`. No
+fixture (`uv run python -m equity.adapters.record <source_id> day=2026-11-02 limit=1`).
+The coverage pages are built after the merge (`make pages` shows them locally). No
 `judgment_filings.yaml` entry for OH until the owner rules on judgment liens there (WV: decided
 2026-12-23, every recorded judgment counts, labelled by type in `config/judgment_classes.yaml`).
 

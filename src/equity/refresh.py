@@ -71,6 +71,7 @@ from equity.lake_sync import (
     pull_parts,
     write_whole,
 )
+from equity.paused import paused
 from equity.quality import fill
 from equity.quality.footers import StoredTail, Tail
 from equity.schema.catalog import FACT_TABLES
@@ -713,7 +714,7 @@ def main(argv: list[str] | None = None) -> int:
         now = now.replace(tzinfo=UTC)
     rule_list = rules()
     if args.cmd == "due":
-        skip = held()
+        skip = held() | paused().keys()
         ids = [s for s in due(args.lake, now, rule_list) if s not in skip]
         if args.mode:
             ids = [s for s in ids if (r := rule_for(s, rule_list)) and r.mode == args.mode]
@@ -740,6 +741,9 @@ def main(argv: list[str] | None = None) -> int:
     tail = StoredTail(Store(base_url=os.environ.get("SUPABASE_STORAGE_URL", DEFAULT_URL),
                             key=os.environ.get("SUPABASE_SECRET_KEY") or None))  # fmt: skip
     for sid in args.source_ids:
+        if sid in paused():  # a start would clear its finished parts for a build that is refused
+            print(f"{sid}: paused, left as it is")
+            continue
         rule = rule_for(sid, rule_list)
         if rule is None:
             print(f"{sid}: no refresh rule", file=sys.stderr)

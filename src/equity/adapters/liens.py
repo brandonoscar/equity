@@ -492,7 +492,11 @@ Config keys:
                       the lien satisfied when no satisfaction date is published.
                       satisfied_needs_no_balance: true marks it only when the amount (a
                       balance due) is blank or 0: a status that can say "terms met" beside
-                      a balance still owed (NYC OATH: 257 of 1,618,364 rows)
+                      a balance still owed. A source listed in config/debt_status.yaml
+                      takes its status from there instead (equity.debt_status: every
+                      printed word mapped, an unlisted word stops the load), and the
+                      record carries that status's mark: " (satisfied)" for paid,
+                      " (vacated)", " (released)", " (dismissed)", " (written off)"
   parties           list of {role, name: field|[fields] | const: text, split (optional
                                separator, or a list of them: one field holding several names,
                                e.g. ' | '), strip (optional characters trimmed from each
@@ -625,6 +629,7 @@ from typing import Any, ClassVar
 import yaml
 from python_calamine import CalamineWorkbook
 
+from equity import debt_status
 from equity.adapters import (
     eagle_treasurer,
     nj_wipp,
@@ -900,6 +905,15 @@ def load_lien_config(path: Path) -> LienConfig:
             raise LienConfigError(f"{path.name}: enrich where: need an arcgis or socrata table")
     if not data.get("parcel") and not data.get("county_fips"):
         raise LienConfigError(f"{path.name}: needs parcel or county_fips")
+    if data.get("source_id") in debt_status.sources():
+        if data.get("satisfied_flag"):
+            raise LienConfigError(f"{path.name}: its status is read from config/debt_status.yaml:"
+                                  " drop satisfied_flag")  # fmt: skip
+        status_fields = {f["field"] for f in
+                         debt_status.load()["sources"][data["source_id"]]["fields"]}  # fmt: skip
+        missing = sorted(status_fields - set(data["select"])) if data.get("select") else []
+        if missing:
+            raise LienConfigError(f"{path.name}: debt_status.yaml reads {missing}, not selected")
     unknown = set(data.get("facts") or {}) - set(VOCABULARIES[("instrument_fact", "fact")])
     if unknown:
         raise LienConfigError(f"{path.name}: unknown facts {sorted(unknown)}")
@@ -3276,7 +3290,10 @@ class LienAdapter(Adapter):
             amount = amounts[0] if amounts else None
             flag = cfg.get("satisfied_flag")
             done = tuple(v.lower() for v in cfg.get("satisfied_values") or SATISFIED)
-            if (
+            if self.source_id in debt_status.sources():  # the printed status words decide
+                doc_raw += debt_status.mark(
+                    debt_status.status_of(self.source_id, rows, amount).status)  # fmt: skip
+            elif (
                 flag
                 and any(str(r.get(flag)).strip().lower() in done for r in rows)
                 and not (cfg.get("satisfied_needs_no_balance") and amount)

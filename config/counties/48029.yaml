@@ -1,0 +1,37 @@
+source_id: tx.bexar.parcels
+state: TX
+# Bexar County, TX parcels (San Antonio), from the county's public "Parcels" ArcGIS map service
+# (maps.bexar.org Parcels, layer 0; 729,183 parcels on 2026-12-24), sourced from the Bexar
+# Appraisal District. Each parcel carries the owner name, the owner's mailing address (lines,
+# city, state, ZIP as separate fields), the situs address, and the BCAD appraised land,
+# improvement and total value. PropID is the appraisal-district account number; it is a numeric
+# (Double) field, so the id is stored with a trailing ".0" as the layer returns it. AcctNumb (a
+# geographic account string) is null on ~5,500 rows, so PropID is the parcel key to keep every
+# parcel. AddrLn3 (a rare third mailing line) and Exempts (exemption codes, e.g. "HS,OV65") are
+# not mapped. This is a separate service from the permission-gated "ParcelsHistoric" archive.
+layer_url: https://maps.bexar.org/arcgis/rest/services/Parcels/MapServer/0
+order_by: OBJECTID
+page_size: 1000
+min_interval_s: 1.0
+county: {constant: "029"}
+fields:
+  parcel_id: PropID
+  owner1: Owner
+  mail_line1: AddrLn1
+  mail_line2: AddrLn2
+  mail_city: AddrCity
+  mail_state: AddrSt
+  mail_zip: Zip
+  situs_full: Situs
+  land_value: LandVal
+  bldg_value: ImprVal
+  total_value: TotVal
+  land_use_code: State_cd
+  tax_year: {as_retrieved: true}
+value_basis: "LandVal, ImprVal and TotVal are the Bexar Appraisal District's appraised values (land, improvements, and their sum) as the parcel layer publishes them, not an assessed or taxable value (Texas taxes appraised value less exemptions, carried here only as the Exempts codes) and not adjusted by any ratio. The layer exposes no roll-year field (Roll is null on every row) and no edit date, so the value's vintage is not published; tax_year is {as_retrieved: true}: the value is recorded as observed on the retrieval date (Texas appraisal date January 1)."
+terms:
+  url: https://maps.bexar.org/arcgis/rest/services/Parcels/MapServer
+  summary: "Bexar County, TX public ArcGIS map service 'Parcels' (layer 0), served by the county GIS (maps.bexar.org) from Bexar Appraisal District data and used in the county's public parcel viewer; free, no login, token or fee. The service's copyrightText and description are empty and it carries no licenseInfo or use-constraint text (read 2026-12-24); no resale or redistribution clause found. This is not the separate 'ParcelsHistoric' archive, whose item requires BCAD permission. maps.bexar.org/robots.txt returns HTTP 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

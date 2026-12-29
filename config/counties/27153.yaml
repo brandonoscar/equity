@@ -1,0 +1,31 @@
+source_id: mn.todd.parcels
+state: MN
+# Todd County (MN) 'Parcels' (layer 80 of the MapLayers hosted feature service in the county's
+# ArcGIS Online org 'County of Todd': 'Addresses, roads, parcels, and driveways which are the
+# most commonly updated layers'; 24,889 rows on 2026-12-14, layer last edited 2026-11-25): the
+# taxpayer name. The same schema is on the county server
+# (gis.mytoddcounty.com/.../PublicViewerServer/MapServer/80), not used.
+# Owner vs taxpayer: TAXNAME (the taxpayer, 'LAST/FIRST & ...', filled on 24,873 rows) is on
+# every row; OWNNAM / OWNNAM2 hold a separate owner only where the owner is not the taxpayer
+# (1,150 rows; '0' elsewhere), as on a Minnesota tax statement. So owner1 is TAXNAME, and only
+# rows with no separate owner are kept (the filter): there the taxpayer of record is the owner.
+# The 1,150 rows whose owner differs are skipped rather than credit the taxpayer with
+# ownership; 23,723 rows are kept, PARCEL unique among them. PROPNAME is the same taxpayer
+# name in first-name-first order (token-identical to TAXNAME on all 49 compared rows) and is
+# not mapped.
+layer_url: https://services2.arcgis.com/rtnOAlmDm3Ccekyo/arcgis/rest/services/MapLayers/FeatureServer/80
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "153"}
+filter: "TAXNAME IS NOT NULL AND TAXNAME <> '' AND (OWNNAM IS NULL OR OWNNAM = '' OR OWNNAM = '0')"
+fields:
+  parcel_id: PARCEL      # '01-0000100' (par_id is the same; TAXNUM is the tax account number)
+  owner1: TAXNAME
+value_basis: "AVLAND / AVBLDG / AVSITE / AVHOUS / AVTMKT (assessor's land, building, site, house and total market values) are present but the layer has no tax-year or assessment-year field (Tax_Assess is a link to the tax record), so no values or tax_year are mapped and no assessment facts are emitted; TPHST1 (homestead code) and TPASM1 (an undocumented numeric class code) are not mapped either. The taxpayer mailing address is not mapped: OWADR1 / OWADR2 / OWADR3 hold the block with the placeholder '0' in empty lines (OWADR1 '0' on 18,285 rows, OWADR2 on 12,429, OWADR3 on 11,594) and the street is in OWADR3 on some rows and OWADR2 on others, so no fixed field is the street line and joining them would put '0' on it; TAXPAYCITY / TXPAYSTATE / zipcode alone are not an address. OWNERADD1-2 / OWNERCITY / OWNERSTATE / OWNERZIP are mostly '0'. The site address is not mapped: PHYSADD is '0' or starts with a '0 ' house number on 10,581 of 24,870 filled rows. Deed fields are not mapped: FIRST_Deed ('<number>.<n> <type>') has no date and its name does not say whether it is the current deed, and DocInfo is null. No zoning on this layer (separate Zoning layer 310)."
+terms:
+  url: https://services2.arcgis.com/rtnOAlmDm3Ccekyo/arcgis/rest/services/MapLayers/FeatureServer
+  summary: "Todd County, Minnesota ArcGIS Online organization 'County of Todd', hosted feature service MapLayers ('Addresses, roads, parcels, and driveways which are the most commonly updated layers'), public, query only, free, no login, token or fee. No description, copyrightText, licenseInfo or use-constraint text on the layer or item (read 2026-12-14). The county GIS page's disclaimer: 'The information on this web site is made available as a public service. The drawing is neither a legally recorded map nor a survey and is not intended to be used as one. ... makes no representation or warranties expressed or implied with respect to the reuse of the data provided herewith.' No redistribution, resale, bulk or mailing-list clause. services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); www.toddcountymn.gov and gis.mytoddcounty.com robots.txt answer 404 (no rules)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

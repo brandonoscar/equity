@@ -28,6 +28,7 @@ from collections.abc import Callable, Iterable
 from typing import Any
 
 from equity.adapters.registry import REGISTRY
+from equity.paused import paused
 
 NOT_CHECKED = "not checked"
 PAGE_ONLY = "page answers; rows not checked"
@@ -115,7 +116,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--workers", type=int, default=WORKERS, help="hosts checked at once")
     ap.add_argument("--only", nargs="*", help="only these source ids")
     args = ap.parse_args([] if argv is None else argv)
-    classes = [c for c in REGISTRY if not args.only or c.source_id in set(args.only)]
+    classes = [c for c in REGISTRY if c.source_id not in paused()
+               and (not args.only or c.source_id in set(args.only))]  # fmt: skip
     results = check_all(classes, args.minutes, args.workers)
     json.dump({"adapters": len(classes), "results": results}, sys.stdout, indent=2)
     sys.stdout.write("\n")

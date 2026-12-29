@@ -78,6 +78,11 @@ means the claim is released or a statement of release is stored for it (`claim_e
 `no_release_found` means its source states a release of some claim on or before this one's
 date (coverage by source, not county); otherwise `releases_not_loaded`.
 
+`claims.payoffs` reads `payoffs not checked` on an unreleased Florida debt whose own source states
+no release of any claim on or before its date, unless the source is a list its publisher keeps to
+what is still owed (`config/payoffs.yaml`, `matching/payoffs.py`); empty otherwise. The lead export,
+the intake sheet (notes and lead flags) and the `open_claims` search show it. The debt stays listed.
+
 `release_problem` (yes/no): the matched release cites the lien but was recorded before it.
 `statutory_deadline` (date, may be empty) and `deadline_rule_ref`: the last day of the lien's
 life under the cited, owner-approved state rule. Empty when no rule is loaded.
@@ -747,6 +752,28 @@ series per kind and prints no book and page: Dutchess NY's deed `2022-1234` is b
 page `1234` on the state's assessment roll. The recorder's `number` and `roll_book` patterns
 say which parts are compared, and only documents of the listed doc_types are looked at (a
 mortgage may carry the same number).
+
+Rule `deed_link.sale_book_page` v1 is the same comparison against a sales file, which prints the
+book and page of every sale it holds, not only each parcel's latest deed (Florida's
+`fl.dor.sdf`: sales of 2025 and 2026). The deed must be the only document at the sale's book and
+page and be recorded in the sale's month or the three after it; the file prints no day. It takes
+every parcel of the sale. `evidence` holds `sales_source_id`, `sale_source_record_id` and
+`sale_month` in place of the roll's three. A deed and parcel the roll ties keep the roll's row.
+
+### Recorded mortgage ↔ parcel, linked by rule (`instrument_parcel`, `equity.mortgage_links`)
+Written to `data/lake/<recorder source>/instrument_parcel/mortgage_links.parquet` for the sources
+of `config/mortgage_links.yaml`. These parcels are worked out, never printed on the record:
+`evidence.label` is always `linked by rule`, with the rule and both documents' references, and
+they are shown that way. Provenance is the linked document's own. How they were tested and how
+far they reach: `docs/mortgage_links.md`.
+
+| Rule and `method` (V0066) | A document is linked when |
+|---|---|
+| `mortgage_link.same_day_deed` v1, `same_day_deed` | a current MORTGAGE or DEED_OF_TRUST with no parcel of its own; exactly one current DEED of the same source and county, recorded the same day, names as grantee the exact name key of one of its borrowers (two or more words, not also its lender), counting deeds tied to a parcel or not; that deed is tied to exactly one parcel; and the two legal descriptions, where both print a number, have one in common (`legal_descriptions`: `same words`, `share a number` or `not compared`) |
+| `mortgage_link.cited_mortgage` v1, `cited_document` | a current assignment, payoff, partial release, modification, extension, subordination or trustee substitution with no parcel of its own that cites a mortgage (`instrument_ref`) recorded on or before it: it takes that mortgage's parcels (`mortgage_parcel` says whether those are printed in the index or linked by rule). A partial release takes one only when the mortgage has a single parcel |
+
+A mortgage without a link says nothing about any parcel: a refinance has no deed beside it. An
+index that prints no loan amount still shows that a mortgage exists, amount unknown.
 
 ### ACRIS citation by CRFN or reel and page (`instrument_ref`, `equity.ref_links`)
 Rule `ref_link.acris_citation` v1, written to

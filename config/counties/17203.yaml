@@ -1,0 +1,49 @@
+source_id: il.woodford.parcels
+state: IL
+# Woodford County (IL) parcels: hosted feature layer 'Parcels_with_Devnet_Public_View' layer 36
+# on ArcGIS Online (item 8e0bbbb811cd4c67ae476bbe44a1631c, 'Woodford County Parcels, with
+# Devnet attributes, for public view', the layer behind the county's Public Map Viewer; data
+# last edited 2026-11-17; 26,016 rows on 2026-12-14, Owner_Name_1 filled on 25,812): owner,
+# owner mailing address, site address, property class, land use and the last recorded deed.
+# PIN repeats (25,672 distinct; 217 parcels on more than one row): the lowest OBJECTID row
+# wins, and no parcel loses its owner that way (checked 2026-12-14); 95 rows have no PIN and
+# are skipped. Parcel_Status is '*' on 182 rows (meaning undocumented); they are kept.
+layer_url: https://services1.arcgis.com/iOG1OLysrxLAswZi/arcgis/rest/services/Parcels_with_Devnet_Public_View/FeatureServer/36
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.5
+county: {constant: "203"}
+fields:
+  parcel_id: PIN         # '1822108007' (Parcel_Number is the same on all but 2 rows)
+  # Owner_Name_1 holds a care-of or attention line on 19 rows; there is no other owner field
+  # on those rows, so it is kept as published.
+  owner1: Owner_Name_1
+  # Owner_Name_2 (filled on 2,205 rows) carries care-of lines on 3 of them, so it is not
+  # mapped as owner2. Billing_Name / Billing_* (the tax-bill addressee, a different name on
+  # about 5,000 rows) and Grantee (the deed grantee) are not mapped.
+  mail_line1: Address
+  mail_line2: Address_2
+  # City_State runs the city and state together ('CONGERVILLEIL') on 21,888 rows, so it is
+  # not mapped and the mailing address has no city or state. Zip_Code is numeric: a 9-digit
+  # ZIP+4 on 1,049 rows and a 6-digit value starting 60-62 on 279 (the first five digits
+  # are the ZIP); 9 rows are ZIP+4 with the leading zero lost and 2 are short ZIPs.
+  mail_zip: Zip_Code
+  # Site_Address_1 is the street line (blank on 9,335 rows; none starts with a '0' house
+  # number). Site_Address_2 ('CITY IL ZIP') has no canonical slot and is not split.
+  situs_line1: Site_Address_1
+  situs_state: {const: IL}
+  land_use_code: Property_Class   # Illinois property class, '0040' ...
+  land_use_desc: Land_Use_Code    # 'RES', 'FARMLND', 'COMM' ...
+  # Document_Number is the recorder's document number of the sale: 7 digits (two-digit year +
+  # sequence) or 8; its leading two digits match the Sale_Date year on 95% of the 11,790
+  # rows that have both. Sale_Date alone (3,175 more rows) writes nothing.
+  deed_number: Document_Number
+  deed_date: {date_of: Sale_Date}
+deed_label: "last deed of record (recorder Document_Number; dated by Sale_Date, the sale date)"
+value_basis: "No values are mapped: Non_Farm_Land, Non_Farm_Building, Farm_Homesite, Farm_Land, Farm_Dwelling, Farm_Building and Mineral split the assessment with no total and the layer names no tax or assessment year (HIE_Year is the home-improvement exemption year). Owner_Occupied_Exemption and Home_Owner_Exemption_Flag are not mapped since homestead is only written with an assessment. Net_Sale_Price is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=8e0bbbb811cd4c67ae476bbe44a1631c
+  summary: "Woodford County, Illinois hosted feature layer on ArcGIS Online (public item 8e0bbbb811cd4c67ae476bbe44a1631c), free, no login, token or fee; licenseInfo, accessInformation and description are empty (read 2026-12-14). The county's Public Map Viewer (linked from woodford-county.org/172/Maps) shows a click-through splash, a disclaimer that gates only the viewer, not this REST endpoint, word for word: 'The Woodford County Map Viewer is here to help you explore information about your County. Please keep in mind: The data may not always be up to date or perfectly accurate. The application is meant for general reference only, not for legal or official purposes. For important decisions, always check with the appropriate office or official records. Woodford County assumes no liability for decisions made based on this data. By clicking Accept, you understand that you're using this mapping application at your own discretion.' A county PDF says 'Acknowledge the terms and conditions to use the GIS system.' No commercial, mailing-list or resale limit found. services1.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed); woodford-county.org robots allows."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

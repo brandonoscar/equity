@@ -264,6 +264,7 @@
      "owned": [
       {
        "equity_est": 170000.0,
+       "mortgage_check": "searched",
        "obligors": [
         "fl.testcounty.or:d1"
        ],
@@ -440,6 +441,7 @@
      "TESTOWNER BUYER LLC"
     ],
     "instrument_uid": "i1",
+    "judgment_release_link": null,
     "kind": "debt",
     "mortgages_between_recordings": [],
     "partial_releases": [],
@@ -846,6 +848,7 @@
      "TESTOWNER BUYER LLC"
     ],
     "instrument_uid": "i1",
+    "judgment_release_link": null,
     "kind": "debt",
     "mortgages_between_recordings": [],
     "partial_releases": [],
@@ -1300,6 +1303,7 @@
      "TESTOWNER BUYER LLC"
     ],
     "instrument_uid": "i1",
+    "judgment_release_link": null,
     "kind": "debt",
     "linked_cases": [],
     "mortgages_between_recordings": [],
