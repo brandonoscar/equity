@@ -1,0 +1,583 @@
+{
+ "attributes": [
+  {
+   "AcctTable_AstImpVal": 0.0,
+   "AcctTable_AstLndVal": 12180.0,
+   "AcctTable_AstValue": 12180.0,
+   "AcctTable_MailAdd1": "TESTOWNER E672B9",
+   "AcctTable_MailCity": "WILLAMINA",
+   "AcctTable_MailState": "OR",
+   "AcctTable_MailZip": "97396",
+   "AcctTable_OwnerLine1": "TESTOWNER 1824CA",
+   "AcctTable_PrimAccNum": "457770",
+   "AcctTable_PrpClass": "940",
+   "AcctTable_PrpClsDsc": "CITY OWNED - VACANT",
+   "AcctTable_SiteAddCty": "",
+   "AcctTable_SiteAddNam": "",
+   "AcctTable_SiteZip": "",
+   "OBJECTID": 1
+  },
+  {
+   "AcctTable_AstImpVal": 16670.0,
+   "AcctTable_AstLndVal": 14191.0,
+   "AcctTable_AstValue": 30861.0,
+   "AcctTable_MailAdd1": "TESTOWNER EBC7CB",
+   "AcctTable_MailCity": "DALLAS",
+   "AcctTable_MailState": "OR",
+   "AcctTable_MailZip": "97338",
+   "AcctTable_OwnerLine1": "TESTOWNER D609A9",
+   "AcctTable_PrimAccNum": "162036",
+   "AcctTable_PrpClass": "481",
+   "AcctTable_PrpClsDsc": "IMPRVD H&B TRACT, MLTPL SPEC ASMT, ZONING NOT SIGNIFICANT",
+   "AcctTable_SiteAddCty": "",
+   "AcctTable_SiteAddNam": "",
+   "AcctTable_SiteZip": "",
+   "OBJECTID": 2
+  },
+  {
+   "AcctTable_AstImpVal": 0.0,
+   "AcctTable_AstLndVal": 1280.0,
+   "AcctTable_AstValue": 1280.0,
+   "AcctTable_MailAdd1": "TESTOWNER 73F8C8",
+   "AcctTable_MailCity": "SALEM",
+   "AcctTable_MailState": "OR",
+   "AcctTable_MailZip": "97302",
+   "AcctTable_OwnerLine1": "TESTOWNER B7B6AF LLC",
+   "AcctTable_PrimAccNum": "130954",
+   "AcctTable_PrpClass": "440",
+   "AcctTable_PrpClsDsc": "VACANT H&B USE TRACT LAND, FARM DEF ZONED NON-EFU",
+   "AcctTable_SiteAddCty": "",
+   "AcctTable_SiteAddNam": "",
+   "AcctTable_SiteZip": "",
+   "OBJECTID": 3
+  },
+  {
+   "AcctTable_AstImpVal": 0.0,
+   "AcctTable_AstLndVal": 55039.0,
+   "AcctTable_AstValue": 55039.0,
+   "AcctTable_MailAdd1": "TESTOWNER 9263F4",
+   "AcctTable_MailCity": "SALEM",
+   "AcctTable_MailState": "OR",
+   "AcctTable_MailZip": "97317",
+   "AcctTable_OwnerLine1": "TESTOWNER B7B6AF LLC",
+   "AcctTable_PrimAccNum": "363592",
+   "AcctTable_PrpClass": "480",
+   "AcctTable_PrpClsDsc": "VACANT H&B TRACT,MLTPL SPEC ASMT, ZONING NOT SIGNIFICANT",
+   "AcctTable_SiteAddCty": "DALLAS",
+   "AcctTable_SiteAddNam": "TESTOWNER 42C6EA",
+   "AcctTable_SiteZip": "97338",
+   "OBJECTID": 4
+  },
+  {
+   "AcctTable_AstImpVal": null,
+   "AcctTable_AstLndVal": null,
+   "AcctTable_AstValue": null,
+   "AcctTable_MailAdd1": null,
+   "AcctTable_MailCity": null,
+   "AcctTable_MailState": null,
+   "AcctTable_MailZip": null,
+   "AcctTable_OwnerLine1": null,
+   "AcctTable_PrimAccNum": null,
+   "AcctTable_PrpClass": null,
+   "AcctTable_PrpClsDsc": null,
+   "AcctTable_SiteAddCty": null,
+   "AcctTable_SiteAddNam": null,
+   "AcctTable_SiteZip": null,
+   "OBJECTID": 5
+  },
+  {
+   "AcctTable_AstImpVal": 156730.0,
+   "AcctTable_AstLndVal": 52170.0,
+   "AcctTable_AstValue": 208900.0,
+   "AcctTable_MailAdd1": "TESTOWNER 53DC14",
+   "AcctTable_MailCity": "DALLAS",
+   "AcctTable_MailState": "OR",
+   "AcctTable_MailZip": "97338",
+   "AcctTable_OwnerLine1": "TESTOWNER D8E026",
+   "AcctTable_PrimAccNum": "163822",
+   "AcctTable_PrpClass": "101",
+   "AcctTable_PrpClsDsc": "RESIDENTIAL IMPROVED, ZONED RESIDENTIAL",
+   "AcctTable_SiteAddCty": "DALLAS",
+   "AcctTable_SiteAddNam": "TESTOWNER A589D6",
+   "AcctTable_SiteZip": "97338",
+   "OBJECTID": 6
+  },
+  {
+   "AcctTable_AstImpVal": 167010.0,
+   "AcctTable_AstLndVal": 52170.0,
+   "AcctTable_AstValue": 219180.0,
+   "AcctTable_MailAdd1": "TESTOWNER C1DCEA",
+   "AcctTable_MailCity": "DALLAS",
+   "AcctTable_MailState": "OR",
+   "AcctTable_MailZip": "97338",
+   "AcctTable_OwnerLine1": "TESTOWNER 654D8D",
+   "AcctTable_PrimAccNum": "163835",
+   "AcctTable_PrpClass": "101",
+   "AcctTable_PrpClsDsc": "RESIDENTIAL IMPROVED, ZONED RESIDENTIAL",
+   "AcctTable_SiteAddCty": "DALLAS",
+   "AcctTable_SiteAddNam": "TESTOWNER EF0BF8",
+   "AcctTable_SiteZip": "97338",
+   "OBJECTID": 7
+  },
+  {
+   "AcctTable_AstImpVal": 183060.0,
+   "AcctTable_AstLndVal": 21629.0,
+   "AcctTable_AstValue": 204689.0,
+   "AcctTable_MailAdd1": "TESTOWNER A767D4",
+   "AcctTable_MailCity": "DALLAS",
+   "AcctTable_MailState": "OR",
+   "AcctTable_MailZip": "97338",
+   "AcctTable_OwnerLine1": "TESTOWNER F8EB33",
+   "AcctTable_PrimAccNum": "163848",
+   "AcctTable_PrpClass": "441",
+   "AcctTable_PrpClsDsc": "IMPRVD H&B USE TRACT, FARM DEF,  ZONED NON-EFU",
+   "AcctTable_SiteAddCty": "DALLAS",
+   "AcctTable_SiteAddNam": "TESTOWNER 77D132",
+   "AcctTable_SiteZip": "97338",
+   "OBJECTID": 8
+  },
+  {
+   "AcctTable_AstImpVal": 0.0,
+   "AcctTable_AstLndVal": 3689.0,
+   "AcctTable_AstValue": 3689.0,
+   "AcctTable_MailAdd1": "TESTOWNER AA953B",
+   "AcctTable_MailCity": "DALLAS",
+   "AcctTable_MailState": "OR",
+   "AcctTable_MailZip": "97338",
+   "AcctTable_OwnerLine1": "TESTOWNER 979AA0 LLC",
+   "AcctTable_PrimAccNum": "163749",
+   "AcctTable_PrpClass": "440",
+   "AcctTable_PrpClsDsc": "VACANT H&B USE TRACT LAND, FARM DEF ZONED NON-EFU",
+   "AcctTable_SiteAddCty": "",
+   "AcctTable_SiteAddNam": "",
+   "AcctTable_SiteZip": "",
+   "OBJECTID": 9
+  },
+  {
+   "AcctTable_AstImpVal": 193330.0,
+   "AcctTable_AstLndVal": 52930.0,
+   "AcctTable_AstValue": 246260.0,
+   "AcctTable_MailAdd1": "TESTOWNER 5D17F6",
+   "AcctTable_MailCity": "DALLAS",
+   "AcctTable_MailState": "OR",
+   "AcctTable_MailZip": "97338",
+   "AcctTable_OwnerLine1": "TESTOWNER 6D79B8",
+   "AcctTable_PrimAccNum": "163778",
+   "AcctTable_PrpClass": "101",
+   "AcctTable_PrpClsDsc": "RESIDENTIAL IMPROVED, ZONED RESIDENTIAL",
+   "AcctTable_SiteAddCty": "DALLAS",
+   "AcctTable_SiteAddNam": "TESTOWNER D2B850",
+   "AcctTable_SiteZip": "97338",
+   "OBJECTID": 10
+  },
+  {
+   "AcctTable_AstImpVal": 0.0,
+   "AcctTable_AstLndVal": 0.0,
+   "AcctTable_AstValue": 0.0,
+   "AcctTable_MailAdd1": "TESTOWNER EBC7CB",
+   "AcctTable_MailCity": "DALLAS",
+   "AcctTable_MailState": "OR",
+   "AcctTable_MailZip": "97338",
+   "AcctTable_OwnerLine1": "TESTOWNER D609A9",
+   "AcctTable_PrimAccNum": "163819",
+   "AcctTable_PrpClass": "941",
+   "AcctTable_PrpClsDsc": "CITY OWNED - IMPROVED",
+   "AcctTable_SiteAddCty": "DALLAS",
+   "AcctTable_SiteAddNam": "TESTOWNER 28577A",
+   "AcctTable_SiteZip": "97338",
+   "OBJECTID": 11
+  },
+  {
+   "AcctTable_AstImpVal": 0.0,
+   "AcctTable_AstLndVal": 0.0,
+   "AcctTable_AstValue": 0.0,
+   "AcctTable_MailAdd1": "TESTOWNER EBC7CB",
+   "AcctTable_MailCity": "DALLAS",
+   "AcctTable_MailState": "OR",
+   "AcctTable_MailZip": "97338",
+   "AcctTable_OwnerLine1": "TESTOWNER D609A9",
+   "AcctTable_PrimAccNum": "584100",
+   "AcctTable_PrpClass": "941",
+   "AcctTable_PrpClsDsc": "CITY OWNED - IMPROVED",
+   "AcctTable_SiteAddCty": "",
+   "AcctTable_SiteAddNam": "",
+   "AcctTable_SiteZip": "",
+   "OBJECTID": 12
+  },
+  {
+   "AcctTable_AstImpVal": null,
+   "AcctTable_AstLndVal": null,
+   "AcctTable_AstValue": null,
+   "AcctTable_MailAdd1": null,
+   "AcctTable_MailCity": null,
+   "AcctTable_MailState": null,
+   "AcctTable_MailZip": null,
+   "AcctTable_OwnerLine1": null,
+   "AcctTable_PrimAccNum": null,
+   "AcctTable_PrpClass": null,
+   "AcctTable_PrpClsDsc": null,
+   "AcctTable_SiteAddCty": null,
+   "AcctTable_SiteAddNam": null,
+   "AcctTable_SiteZip": null,
+   "OBJECTID": 13
+  },
+  {
+   "AcctTable_AstImpVal": 0.0,
+   "AcctTable_AstLndVal": 116960.0,
+   "AcctTable_AstValue": 116960.0,
+   "AcctTable_MailAdd1": "TESTOWNER AA953B",
+   "AcctTable_MailCity": "DALLAS",
+   "AcctTable_MailState": "OR",
+   "AcctTable_MailZip": "97338",
+   "AcctTable_OwnerLine1": "TESTOWNER 979AA0 LLC",
+   "AcctTable_PrimAccNum": "164030",
+   "AcctTable_PrpClass": "100",
+   "AcctTable_PrpClsDsc": "VACANT LAND, ZONED RESIDENTIAL",
+   "AcctTable_SiteAddCty": "",
+   "AcctTable_SiteAddNam": "",
+   "AcctTable_SiteZip": "",
+   "OBJECTID": 14
+  },
+  {
+   "AcctTable_AstImpVal": 0.0,
+   "AcctTable_AstLndVal": 20680.0,
+   "AcctTable_AstValue": 20680.0,
+   "AcctTable_MailAdd1": "TESTOWNER AD1828",
+   "AcctTable_MailCity": "SALEM",
+   "AcctTable_MailState": "OR",
+   "AcctTable_MailZip": "97301",
+   "AcctTable_OwnerLine1": "TESTOWNER 727BC6",
+   "AcctTable_PrimAccNum": "325822",
+   "AcctTable_PrpClass": "960 ",
+   "AcctTable_PrpClsDsc": "STATE OWNED - VACANT",
+   "AcctTable_SiteAddCty": "",
+   "AcctTable_SiteAddNam": "",
+   "AcctTable_SiteZip": "",
+   "OBJECTID": 15
+  },
+  {
+   "AcctTable_AstImpVal": 0.0,
+   "AcctTable_AstLndVal": 0.0,
+   "AcctTable_AstValue": 0.0,
+   "AcctTable_MailAdd1": "TESTOWNER AD1828",
+   "AcctTable_MailCity": "SALEM",
+   "AcctTable_MailState": "OR",
+   "AcctTable_MailZip": "97301",
+   "AcctTable_OwnerLine1": "TESTOWNER 727BC6",
+   "AcctTable_PrimAccNum": "214591",
+   "AcctTable_PrpClass": "960 ",
+   "AcctTable_PrpClsDsc": "STATE OWNED - VACANT",
+   "AcctTable_SiteAddCty": "",
+   "AcctTable_SiteAddNam": "",
+   "AcctTable_SiteZip": "",
+   "OBJECTID": 16
+  },
+  {
+   "AcctTable_AstImpVal": null,
+   "AcctTable_AstLndVal": null,
+   "AcctTable_AstValue": null,
+   "AcctTable_MailAdd1": null,
+   "AcctTable_MailCity": null,
+   "AcctTable_MailState": null,
+   "AcctTable_MailZip": null,
+   "AcctTable_OwnerLine1": null,
+   "AcctTable_PrimAccNum": null,
+   "AcctTable_PrpClass": null,
+   "AcctTable_PrpClsDsc": null,
+   "AcctTable_SiteAddCty": null,
+   "AcctTable_SiteAddNam": null,
+   "AcctTable_SiteZip": null,
+   "OBJECTID": 17
+  },
+  {
+   "AcctTable_AstImpVal": 0.0,
+   "AcctTable_AstLndVal": 218490.0,
+   "AcctTable_AstValue": 218490.0,
+   "AcctTable_MailAdd1": "TESTOWNER AD1828",
+   "AcctTable_MailCity": "SALEM",
+   "AcctTable_MailState": "OR",
+   "AcctTable_MailZip": "97301",
+   "AcctTable_OwnerLine1": "TESTOWNER 727BC6",
+   "AcctTable_PrimAccNum": "214603",
+   "AcctTable_PrpClass": "960 ",
+   "AcctTable_PrpClsDsc": "STATE OWNED - VACANT",
+   "AcctTable_SiteAddCty": "",
+   "AcctTable_SiteAddNam": "",
+   "AcctTable_SiteZip": "",
+   "OBJECTID": 18
+  },
+  {
+   "AcctTable_AstImpVal": 0.0,
+   "AcctTable_AstLndVal": 70424.0,
+   "AcctTable_AstValue": 70424.0,
+   "AcctTable_MailAdd1": "TESTOWNER B4EC67",
+   "AcctTable_MailCity": "SALEM",
+   "AcctTable_MailState": "OR",
+   "AcctTable_MailZip": "97302",
+   "AcctTable_OwnerLine1": "TESTOWNER 8353EE",
+   "AcctTable_PrimAccNum": "214616",
+   "AcctTable_PrpClass": "550",
+   "AcctTable_PrpClsDsc": "VACANT H&B USE FARM, RECVNG FARM DEF,  ZONED EFU",
+   "AcctTable_SiteAddCty": "",
+   "AcctTable_SiteAddNam": "",
+   "AcctTable_SiteZip": "",
+   "OBJECTID": 19
+  },
+  {
+   "AcctTable_AstImpVal": 0.0,
+   "AcctTable_AstLndVal": 10028.0,
+   "AcctTable_AstValue": 10028.0,
+   "AcctTable_MailAdd1": "TESTOWNER B4EC67",
+   "AcctTable_MailCity": "SALEM",
+   "AcctTable_MailState": "OR",
+   "AcctTable_MailZip": "97302",
+   "AcctTable_OwnerLine1": "TESTOWNER 37BD9B",
+   "AcctTable_PrimAccNum": "567006",
+   "AcctTable_PrpClass": "960 ",
+   "AcctTable_PrpClsDsc": "STATE OWNED - VACANT",
+   "AcctTable_SiteAddCty": "",
+   "AcctTable_SiteAddNam": "",
+   "AcctTable_SiteZip": "",
+   "OBJECTID": 20
+  },
+  {
+   "AcctTable_AstImpVal": 0.0,
+   "AcctTable_AstLndVal": 174386.0,
+   "AcctTable_AstValue": 174386.0,
+   "AcctTable_MailAdd1": "TESTOWNER 7B23E0",
+   "AcctTable_MailCity": "MONMOUTH",
+   "AcctTable_MailState": "OR",
+   "AcctTable_MailZip": "97361",
+   "AcctTable_OwnerLine1": "TESTOWNER E5C394",
+   "AcctTable_PrimAccNum": "214629",
+   "AcctTable_PrpClass": "550",
+   "AcctTable_PrpClsDsc": "VACANT H&B USE FARM, RECVNG FARM DEF,  ZONED EFU",
+   "AcctTable_SiteAddCty": "",
+   "AcctTable_SiteAddNam": "",
+   "AcctTable_SiteZip": "",
+   "OBJECTID": 21
+  },
+  {
+   "AcctTable_AstImpVal": 0.0,
+   "AcctTable_AstLndVal": 67088.0,
+   "AcctTable_AstValue": 67088.0,
+   "AcctTable_MailAdd1": "TESTOWNER 8AC19E",
+   "AcctTable_MailCity": "MONMOUTH",
+   "AcctTable_MailState": "OR",
+   "AcctTable_MailZip": "97361",
+   "AcctTable_OwnerLine1": "TESTOWNER 16B9EE",
+   "AcctTable_PrimAccNum": "214632",
+   "AcctTable_PrpClass": "550",
+   "AcctTable_PrpClsDsc": "VACANT H&B USE FARM, RECVNG FARM DEF,  ZONED EFU",
+   "AcctTable_SiteAddCty": "",
+   "AcctTable_SiteAddNam": "",
+   "AcctTable_SiteZip": "",
+   "OBJECTID": 22
+  },
+  {
+   "AcctTable_AstImpVal": 141280.0,
+   "AcctTable_AstLndVal": 85830.0,
+   "AcctTable_AstValue": 227110.0,
+   "AcctTable_MailAdd1": "TESTOWNER A591DC",
+   "AcctTable_MailCity": "ALBANY",
+   "AcctTable_MailState": "OR",
+   "AcctTable_MailZip": "97321",
+   "AcctTable_OwnerLine1": "TESTOWNER 5970D4",
+   "AcctTable_PrimAccNum": "446369",
+   "AcctTable_PrpClass": "451",
+   "AcctTable_PrpClsDsc": "IMPROVED H&B USE TRACT, FARM DEF,  ZONED EFU",
+   "AcctTable_SiteAddCty": "INDEPENDENCE",
+   "AcctTable_SiteAddNam": "TESTOWNER 2A1DDB",
+   "AcctTable_SiteZip": "97351",
+   "OBJECTID": 23
+  },
+  {
+   "AcctTable_AstImpVal": 0.0,
+   "AcctTable_AstLndVal": 99036.0,
+   "AcctTable_AstValue": 99036.0,
+   "AcctTable_MailAdd1": "TESTOWNER 8AC19E",
+   "AcctTable_MailCity": "MONMOUTH",
+   "AcctTable_MailState": "OR",
+   "AcctTable_MailZip": "97361",
+   "AcctTable_OwnerLine1": "TESTOWNER 16B9EE",
+   "AcctTable_PrimAccNum": "576589",
+   "AcctTable_PrpClass": "550",
+   "AcctTable_PrpClsDsc": "VACANT H&B USE FARM, RECVNG FARM DEF,  ZONED EFU",
+   "AcctTable_SiteAddCty": "",
+   "AcctTable_SiteAddNam": "",
+   "AcctTable_SiteZip": "",
+   "OBJECTID": 24
+  },
+  {
+   "AcctTable_AstImpVal": 256790.0,
+   "AcctTable_AstLndVal": 98337.0,
+   "AcctTable_AstValue": 355127.0,
+   "AcctTable_MailAdd1": "TESTOWNER AD1828",
+   "AcctTable_MailCity": "SALEM",
+   "AcctTable_MailState": "OR",
+   "AcctTable_MailZip": "97301",
+   "AcctTable_OwnerLine1": "TESTOWNER F681FD",
+   "AcctTable_PrimAccNum": "214645",
+   "AcctTable_PrpClass": "451",
+   "AcctTable_PrpClsDsc": "IMPROVED H&B USE TRACT, FARM DEF,  ZONED EFU",
+   "AcctTable_SiteAddCty": "INDEPENDENCE",
+   "AcctTable_SiteAddNam": "TESTOWNER AF4DE4",
+   "AcctTable_SiteZip": "97351",
+   "OBJECTID": 25
+  }
+ ],
+ "layer": "https://maps.co.polk.or.us/arcserv2/rest/services/Klop_core/Acct_35/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -123.4822915,
+    45.0737343
+   ]
+  },
+  {
+   "centroid": [
+    -123.3339316,
+    44.9393354
+   ]
+  },
+  {
+   "centroid": [
+    -123.3319733,
+    44.9300213
+   ]
+  },
+  {
+   "centroid": [
+    -123.3336928,
+    44.9337305
+   ]
+  },
+  {
+   "centroid": [
+    -123.3316155,
+    44.9344871
+   ]
+  },
+  {
+   "centroid": [
+    -123.281555,
+    44.9225716
+   ]
+  },
+  {
+   "centroid": [
+    -123.2815534,
+    44.9222973
+   ]
+  },
+  {
+   "centroid": [
+    -123.2832199,
+    44.9219354
+   ]
+  },
+  {
+   "centroid": [
+    -123.2860259,
+    44.9262497
+   ]
+  },
+  {
+   "centroid": [
+    -123.2813867,
+    44.923116
+   ]
+  },
+  {
+   "centroid": [
+    -123.2813857,
+    44.9228462
+   ]
+  },
+  {
+   "centroid": [
+    -123.2833958,
+    44.9226438
+   ]
+  },
+  {
+   "centroid": [
+    -123.280954,
+    44.9229806
+   ]
+  },
+  {
+   "centroid": [
+    -123.2878189,
+    44.9265459
+   ]
+  },
+  {
+   "centroid": [
+    -123.1482981,
+    44.7344879
+   ]
+  },
+  {
+   "centroid": [
+    -123.1466202,
+    44.7346401
+   ]
+  },
+  {
+   "centroid": [
+    -123.142799,
+    44.7337401
+   ]
+  },
+  {
+   "centroid": [
+    -123.154155,
+    44.7363752
+   ]
+  },
+  {
+   "centroid": [
+    -123.1608897,
+    44.7360505
+   ]
+  },
+  {
+   "centroid": [
+    -123.1608897,
+    44.7360505
+   ]
+  },
+  {
+   "centroid": [
+    -123.1690533,
+    44.734074
+   ]
+  },
+  {
+   "centroid": [
+    -123.1719435,
+    44.7239649
+   ]
+  },
+  {
+   "centroid": [
+    -123.1673578,
+    44.7223433
+   ]
+  },
+  {
+   "centroid": [
+    -123.1681704,
+    44.7284313
+   ]
+  },
+  {
+   "centroid": [
+    -123.1569514,
+    44.7214949
+   ]
+  }
+ ],
+ "where": "1=1"
+}

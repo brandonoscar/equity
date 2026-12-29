@@ -1,0 +1,37 @@
+source_id: ut.morgan.parcels
+state: UT
+# Morgan County (UT) 'ParcelService' hosted feature service on ArcGIS Online, layer 0
+# 'Tax_Parcels' (used by the 'Ownership Map' app on morgancounty.maps.arcgis.com, which the county
+# Assessor page links; item snippet 'updated 6/19/2025', data last edited 2025-06-19, LASTUPDATE
+# runs to 2025-06-12 and is 2024 or later on 8,315 rows) (8,319 rows on 2026-12-15, OWNERNME1
+# blank on 23): owner name, owner mailing address and situs street.
+# STALE-ISH: the layer was last refreshed in June 2025, about 18 months before this check; owner
+# names are as of that date. An older 2017 'TaxParcelQuery' layer also exists and is not used.
+# PARCELID ('01-003-077-26') repeats (8,310 distinct on 8,319 rows; one owner within each but
+# one): the lowest OBJECTID wins.
+# OWNERNME2 (4,838 rows) is not mapped: 38 of its values are care-of text
+# ('C/O', 'ATTN', '%'), and a care-of line must never become an owner party.
+# PSTLADDRES holds 5 care-of lines in 8,319 (kept as published); it is blank on 282 owned rows.
+# CNVYNAME is the subdivision or condo name, not an owner.
+layer_url: https://services5.arcgis.com/9zdKz4c9IFXMrlCe/arcgis/rest/services/ParcelService/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0       # shared *.arcgis.com host: at least 10 s between requests
+county: {constant: "029"}
+fields:
+  parcel_id: PARCELID    # '01-003-077-26'; LOWPARCELI ('00-0000-5015') not mapped
+  owner1: OWNERNME1
+  mail_line1: PSTLADDRES
+  mail_city: PSTLCITY
+  mail_state: PSTLSTATE
+  mail_zip: PSTLZIP5     # PSTLZIP4 not mapped
+  situs_line1: SITEADDRES    # street line only (5,527 rows); no '0' house numbers
+  situs_state: {const: UT}
+extra_pii: [OWNERNME2]
+value_basis: "LNDVALUE, PRVASSDVAL / CNTASSDVAL (prior and current assessed value) and PRVTXBLVAL / CNTTXBLVAL (taxable value) are present, but the layer has no tax-year field and the item names only an update date (6/19/2025), not a roll year, so no values or tax_year are mapped and no assessment facts are emitted (CNTASSDVAL is filled on only 60 rows, PRVASSDVAL on 7,046). USECD / USEDSCRP are filled on 61 rows and CLASSCD on 1, so no land use is mapped. No zoning, homestead or deed fields. The tax-notice columns (PRVWNTTXOD ... TXODPCNTCH), building columns and Link are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=d24657a2950a4760941fde86d0b57d56
+  summary: "Morgan County, Utah hosted feature service on ArcGIS Online ('ParcelService' / Tax_Parcels, the layer of the County's 'Ownership Map' app on morgancounty.maps.arcgis.com, linked from the county Assessor page), public, free, no login, token or fee. The item credits a GIS contractor in its access information; no license, use-constraint, resale or mailing-list text on the item or layer, and the county site has only a privacy statement and no sale of parcel data (research notes county_check20.md, entry 49029; read 2026-12-14). services5.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed; re-checked 2026-12-15)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free
