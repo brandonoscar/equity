@@ -17,6 +17,7 @@ uv run python -m equity.search_index build --remote --states OH NY --workers 8
 uv run python -m equity.search_index compact                 # sort the lookup tables (faster)
 uv run python -m equity.search_index compact --only addresses # re-sort one table
 uv run python -m equity.search_index status
+uv run python -m equity.search_index leftovers        # rows of sources the index no longer lists
 uv run python -m equity.search_index export            # share: sorted Parquet parts in storage
 uv run python -m equity.search_index copy-index        # once: lake bucket -> config/index_store.yaml
 uv run python -m equity.search_index pull              # another machine: load the shared index
@@ -39,6 +40,18 @@ re-indexes only the sources that changed since the export. A `pull` that is cut 
 where it stopped when run again: the tables already loaded are not downloaded again, and the
 stored tables keep the states they finished (`_pull_state` in the half-loaded
 `data/search_index.pull.duckdb`).
+
+**An export never replaces a better one by accident.** Its parts go into a folder of their own
+(`_search_index/export-<time>/`), are listed back and their sizes compared, and the manifest names
+that folder last: until then, or if the export stops, a `pull` gets the last export whole. The last
+export's files stay in storage (about 34 GB; deleting them is the owner's call). `export` is
+refused, before anything is uploaded, when the shared index has a source this one lacks (unless it
+was dropped because its folder is gone, below), when a source has none of its rows left, or when a
+table has over 5% fewer rows; `--accept-losses` overrides, on the owner's word. `pull` checks each
+part's SHA-256 (a damaged one is downloaded once more, then refused) and each table's row count.
+`refresh` stops when the shared index cannot be read, where it used to build a new one from
+scratch. A checkout from before 2026-12-28 cannot pull an export in a folder: it stops at the
+first part, and its index is left as it was.
 
 **How long a pull takes** (the 2026-11-28 export, 4 CPUs, 16 GB of memory, 2026-12-24): 19
 minutes to download and load 33.6 GB of Parquet (845 parts), then the stored tables, which the
@@ -109,8 +122,14 @@ The 250 GB is shared with everything else the project downloads.
 [R2](https://developers.cloudflare.com/r2/pricing/). The build machine is not priced here.
 
 A source is re-indexed only when its version changed (the `_state.json` bundle remotely, the
-part markers locally), and sources gone from the lake are dropped, so `build` is cheap to
-re-run. Each source is replaced in one transaction. The file (`data/search_index.duckdb`, git-ignored)
+part markers locally), so `build` is cheap to re-run. A source is dropped only when its folder is
+confirmed gone (storage lists nothing under it): one that could not be read, is being built again,
+or whose Parquet is not there (`_offloaded`) keeps its rows, and the log says so. When more than 2%
+of the sources (at least 5) look gone at once, none is dropped. A drop clears every table with a
+`source_id`, and the addresses and words only that source used, and is noted in `dropped_sources`;
+`compact` then stores the leads again. The matcher's tables (`m_*`) are per state, not per source:
+they change with the state's next match. `leftovers` lists rows of unlisted sources (the 2026-11-28
+export has none; 2.4M of its 134M addresses are of no record, and lead nowhere; 1 to 3 minutes). Each source is replaced in one transaction. The file (`data/search_index.duckdb`, git-ignored)
 is written in DuckDB's v1.5 storage format so the MCP server, which pins its own DuckDB, can
 open it.
 
@@ -192,6 +211,35 @@ same key. Rules, best first:
 | `initial` | all query words but one are in the name, that one is an initial of a name word (or the reverse), and every full name word is accounted for | 0.85 |
 | `sounds_like` | every query word is in the name or has the same Soundex code and Jaro-Winkler similarity of at least 0.80 with a name word (3+ letters), word counts within one | 0.82, less 0.03 for an extra name word |
 | `similar` | each query word's best Jaro-Winkler match among the name's words, averaged, is at least 0.90, and the word counts differ by at most one | 0.80 × similarity |
+
+**Written another way** (`equity.name_spellings`). `name_key` splits a word at every character
+that is not a letter or a digit, so O'BRIEN is `BRIEN O`, L.L.C. is `C L` and MUÑOZ is `MU OZ`,
+and none meets OBRIEN, LLC or MUNOZ. The matcher links records by that key, so it stays; search
+reads the question in the other ways a record may be written instead, which needs no new column
+and no rebuilt index. Each hit says what was changed (`change`, printed as "read as: BILL ->
+WILLIAM"):
+
+| Rule | The record is written | Score |
+|---|---|---|
+| `accent` | without the accents typed, or with one or two that were not | 0.97 |
+| `joined_word` | as one word or as two: OBRIEN and O'BRIEN, MCDONALD, DELACRUZ, VAN DYKE, SMITHJONES | 0.96 |
+| `company_form` | with the same legal form in other words: LLC, L.L.C., LIMITED LIABILITY COMPANY | 0.96 |
+| `abbreviation` | with a word cut short or in full: WM, CHAS, PROPS, MGMT, NATL, 1ST | 0.93 |
+| `nickname` | with an equivalent given name: BILL for WILLIAM | 0.90 |
+| `other_form` | with another legal form or none (ACME LLC, ACME INC): it may well be another company | 0.80 |
+| `fewer_words` | without one of the three or four words typed (a middle name) | 0.74 |
+
+One or two extra words in the record cost 0.05 each, an initial typed for a name 0.05, and each
+change after the first 0.03; the least certain change names the rule. A record must bear the rule
+out as printed: JOHN C L SMITH is not JOHN SMITH LLC. A hit is a lead whatever its score.
+
+`uv run python -m equity.search_benchmark` asks for 34 made-up names written another way, each
+with a least score and namesakes that must rank below it; `--db FILE --real 15` asks the index at
+hand for its own names, written another way, and prints how many come back in the first ten and
+how long that took (no name is printed). On the 2026-11-28 index (273M names, 4 CPUs,
+4 GB), 177 names asked for in eleven other ways and as written: 159 in the first ten, against 91
+before; the other 18 match too, behind ten or more records spelled exactly as asked. The median
+search took 1.9 to 3.3 s by kind of change, against 1.2 to 3.5 s before.
 
 Candidates come first from every name holding all the query's words in some form: the word,
 an equivalent given name, an indexed word with the same Soundex code and Jaro-Winkler
@@ -572,8 +620,13 @@ case records (Citrus and Hillsborough FL civil, Harris TX district, FJC federal 
 judicial cases), one row per parcel of an owner with the debtor's exact name key in the same
 state, graded A (same address), B (same ZIP, or a business on a parcel in the court's county)
 or C (same name in the state). Each row carries the court, case number, case type, status,
-the amount and where it came from (`judgment`, `judgment_terms` or `docket_text`), and the
-first docket entry mentioning a satisfaction or vacatur. A partial satisfaction (the entry
+the amount and where it came from (`judgment`, `judgment_terms` or `docket_text`), and how
+the case ended: the source's own `judgment_event` rows first (satisfied or vacated once every
+judgment of the case has ended; `satisfaction_text` then reads `judgment_event: satisfied`;
+a partial payment, or a case where only some judgments ended, is a partial satisfaction with
+the amount paid where the source prints it), else the first docket entry mentioning a
+satisfaction or vacatur. The index reads the events from `judgment_events`; until it loads
+that table, only the docket text counts. A partial satisfaction (the entry
 says partial, or "AS TO <one defendant>", not "AS TO ALL") is `partial_satisfied_on` /
 `partial_satisfaction_text` instead: the judgment stands against the others and stays on the
 list. `obligors` lists every party the source prints as owing the case's judgments
@@ -711,7 +764,7 @@ documents, cases, list entries and matcher rows (and, for a party, the parcels i
 in, with the rule and up to five records. The `equity-tools` MCP server has the same as the
 `category` tool (no `category`: the list). Which sources feed each category, in how many
 states, and the gaps are in the generated `docs/categories.md`
-(`uv run python -m equity.opportunities --coverage > docs/categories.md`, checked in CI).
+(`uv run python -m equity.opportunities --coverage > docs/categories.md`; built, not committed).
 A category tag is a reason to look, never a finding or a score.
 
 ## Docket text search
@@ -867,7 +920,7 @@ The catalog keeps `name_key()` and `street_norm()` as macros, plus these views:
 | `trust_facts` | stored by `compact` and `pull` (`compact --only trust_facts` rebuilds it): per indexed name that prints them, its trust name, revocability and trust date, with the text read, `source_field` and `rule_version`; filter on `party_id` (`docs/definitions.md`, "Trust facts") |
 | `docket_events` | stored by `compact` and `pull`: each docket entry of a court with a `docket_events` table in its config (Citrus and Hillsborough garnishment, FL), classified as printed: clock events, writs of execution and garnishment and their returns, answers and outcomes, motions to vacate and their results, appellate decisions (`docs/definitions.md`, "Docket events"); `--show` lists those of the record's cases |
 | `v_parcel_facts` / `parcel_facts` | per parcel: owner mailing address is the situs (yes/no), owner mailing address in the parcel's state (yes/no), deeds loaded, last deed date (`docs/definitions.md`, "Parcel facts"); stored by `compact` |
-| `leads` | stored by `compact`: one ranked row per debtor_owner_candidates row with the identity grade (best debtor-owner pair by the matcher's rules: `lien_names_parcel`, `matcher_auto`, `name_address`, `matcher_review`, `name_zip`, `name_only`), net equity over owned parcels where recorder data exists, open mortgage principal, homestead, deeds recorded after the first debt, the matcher's bankruptcy flags and same-name bankruptcy cases, and the debt's age. Ranked by grade, known net equity, then debt amount |
+| `leads` | stored by `compact`: one ranked row per debtor_owner_candidates row with the identity grade (best debtor-owner pair by the matcher's rules: `lien_names_parcel`, `matcher_auto`, `name_address`, `matcher_review`, `name_zip`, `name_only`), net equity over owned parcels where recorder data exists, open mortgage principal, homestead, deeds recorded after the first debt, the matcher's bankruptcy flags and same-name bankruptcy cases, and the debt's age. Ranked by grade, known net equity, then debt amount. `parcels`, `parcel_value`, `owned_parcels`, net equity, open mortgage principal, homestead and owner-occupied count only the graded owners (`graded_owner_refs`: the owner records whose own pair with the debtor reaches the lead's grade); same-name owners who grade lower are other people until shown otherwise. A name-only lead grades every same-name owner alike and keeps the state-wide sum. `same_name_parcels` and `same_name_parcel_value` keep that sum for every lead; transfers and liens on owned parcels still look at every same-name owner |
 | `v_debtor_owner_candidates` | one row per name and state: debtor-side parties (debtor, borrower, grantor) on a judgment, lien or lis pendens whose exact name also owns parcels in the same state, with debts and parcels aggregated (name-only leads; on Ohio, Kentucky and Louisiana: 53,252 names, about 2 s) |
 
 ```sql

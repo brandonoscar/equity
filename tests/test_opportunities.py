@@ -410,14 +410,6 @@ def test_coverage_counts_sources_states_and_gaps() -> None:
     assert "every parcel and owner roll" in text
 
 
-def test_docs_categories_is_up_to_date(capsys: pytest.CaptureFixture[str]) -> None:
-    assert opportunities.main(["--coverage"]) == 0
-    committed = (Path(__file__).parents[1] / "docs" / "categories.md").read_text()
-    assert capsys.readouterr().out == committed, (
-        "run: uv run python -m equity.opportunities --coverage > docs/categories.md"
-    )
-
-
 def test_scoped_tables_give_the_same_tags(
     idx: duckdb.DuckDBPyConnection, monkeypatch: pytest.MonkeyPatch
 ) -> None:

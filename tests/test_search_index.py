@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
+import re
+import shutil
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -33,6 +36,24 @@ def _json(lake: Path, rows: list[dict[str, Any]]) -> str:
 
 def _finish(lake: Path, source_id: str, counts: dict[str, int]) -> None:
     (lake / source_id / "_counts.json").write_text(json.dumps(counts))
+
+
+class MemStore:
+    """An object store in memory, with the calls equity.search_index makes of a real one."""
+
+    def __init__(self) -> None:
+        self.objects: dict[str, bytes] = {}
+
+    def upload(self, key: str, data: bytes) -> None:
+        self.objects[key] = data
+
+    def download(self, key: str) -> bytes:
+        return self.objects[key]
+
+    def list_dir(self, prefix: str) -> tuple[dict[str, int], list[str]]:
+        rest = {k[len(prefix) :]: len(v) for k, v in self.objects.items() if k.startswith(prefix)}
+        return ({k: n for k, n in rest.items() if "/" not in k},
+                sorted({k.split("/")[0] for k in rest if "/" in k}))  # fmt: skip
 
 
 def _party(pid: str, name: str, kind: str, sid: str, addr: str | None = None) -> dict[str, Any]:
@@ -195,10 +216,10 @@ def test_rebuild_only_reindexes_changed_sources(cat: duckdb.DuckDBPyConnection, 
     assert build(cat, src, log=lambda _m: None) == ["oh.cuyahoga.liens"]
     assert cat.execute("SELECT count(*) FROM names WHERE source_id = 'oh.cuyahoga.liens'"
                        ).fetchone() == (1,)  # fmt: skip
-    (lake / "oh.cuyahoga.liens" / "_counts.json").unlink()
+    shutil.rmtree(lake / "oh.cuyahoga.liens")
     logs: list[str] = []
     build(cat, src, log=logs.append)
-    assert logs == ["dropped oh.cuyahoga.liens (no longer in the lake)"]
+    assert logs[0].startswith("dropped oh.cuyahoga.liens (no longer in the lake)")
     assert {h.source_id for h in search(cat, "john a smith")} == {
         "oh.franklin.parcels", "oh.sos.business"}  # fmt: skip
 
@@ -380,16 +401,6 @@ def test_benchmark_reports_recall_and_latency(cat: duckdb.DuckDBPyConnection) ->
 def test_export_and_pull_round_trip(cat: duckdb.DuckDBPyConnection, tmp_path: Path) -> None:
     from equity.search_index import export, pull
 
-    class MemStore:
-        def __init__(self) -> None:
-            self.objects: dict[str, bytes] = {}
-
-        def upload(self, key: str, data: bytes) -> None:
-            self.objects[key] = data
-
-        def download(self, key: str) -> bytes:
-            return self.objects[key]
-
     store = MemStore()
     sent = export(cat, store, tmp_path / "exp", log=lambda _m: None)
     assert sent == len(store.objects) and "_search_index/manifest.json" in store.objects
@@ -412,13 +423,10 @@ def test_pull_skips_a_current_index_and_reuses_cached_parts(cat: duckdb.DuckDBPy
 
     from equity.search_index import SHARE_PREFIX, export, manifest_path, pull
 
-    class CountingStore:
+    class CountingStore(MemStore):
         def __init__(self) -> None:
-            self.objects: dict[str, bytes] = {}
+            super().__init__()
             self.downloads: list[str] = []
-
-        def upload(self, key: str, data: bytes) -> None:
-            self.objects[key] = data
 
         def download(self, key: str) -> bytes:
             self.downloads.append(key)
@@ -457,14 +465,11 @@ def test_an_interrupted_pull_goes_on_where_it_stopped(
     from equity import search_index
     from equity.search_index import SHARE_PREFIX, export, pull
 
-    class FailingStore:
+    class FailingStore(MemStore):
         def __init__(self) -> None:
-            self.objects: dict[str, bytes] = {}
+            super().__init__()
             self.downloads: list[str] = []
             self.fail = ""
-
-        def upload(self, key: str, data: bytes) -> None:
-            self.objects[key] = data
 
         def download(self, key: str) -> bytes:
             if self.fail and key.startswith(self.fail):
@@ -478,7 +483,7 @@ def test_an_interrupted_pull_goes_on_where_it_stopped(
     parts = sum(len(f) for f in manifest["tables"].values())
     db, work = tmp_path / "pulled.duckdb", tmp_path / "w"
 
-    store.fail = f"{SHARE_PREFIX}/owners/"
+    store.fail = f"{SHARE_PREFIX}/{manifest['folder']}/owners/"
     with pytest.raises(OSError, match="cut off"):
         pull(store, db, work, log=lambda _m: None)
     store.fail = ""
@@ -520,26 +525,18 @@ def test_pull_adds_columns_the_export_carries(cat: duckdb.DuckDBPyConnection,
 
     from equity.search_index import SHARE_PREFIX, export, pull
 
-    class MemStore:
-        def __init__(self) -> None:
-            self.objects: dict[str, bytes] = {}
-
-        def upload(self, key: str, data: bytes) -> None:
-            self.objects[key] = data
-
-        def download(self, key: str) -> bytes:
-            return self.objects[key]
-
     store = MemStore()
     export(cat, store, tmp_path / "exp", log=lambda _m: None)
     manifest = json.loads(store.objects[f"{SHARE_PREFIX}/manifest.json"])
     part = manifest["tables"]["names"][0]
-    key = f"{SHARE_PREFIX}/names/{part}"
+    key = f"{SHARE_PREFIX}/{manifest['folder']}/names/{part}"
     src, out = tmp_path / "in.parquet", tmp_path / "out.parquet"
     src.write_bytes(store.objects[key])
     duckdb.execute(f"COPY (SELECT *, 'extra' AS person_name FROM read_parquet('{src}')) "
                    f"TO '{out}' (FORMAT parquet)")  # fmt: skip
     store.objects[key] = out.read_bytes()
+    manifest["sha256"][f"names/{part}"] = hashlib.sha256(out.read_bytes()).hexdigest()
+    store.objects[f"{SHARE_PREFIX}/manifest.json"] = json.dumps(manifest).encode()
     pull(store, tmp_path / "pulled.duckdb", tmp_path / "pull", log=lambda _m: None)
     other = connect(tmp_path / "pulled.duckdb", read_only=True)
     row = other.execute("SELECT count(*) FILTER (WHERE person_name = 'extra') FROM names"
@@ -1026,6 +1023,28 @@ def test_leads_table_grades_and_ranks(cat: duckdb.DuckDBPyConnection) -> None:
     assert homestead in (True, False)
 
 
+def test_leads_count_only_the_graded_owners_value(cat: duckdb.DuckDBPyConnection) -> None:
+    compact(cat)
+    row = cat.execute("""SELECT parcels, parcel_value, same_name_parcels, same_name_parcel_value,
+                                graded_owner_refs, owner_refs FROM leads""").fetchone()  # fmt: skip
+    assert row is not None
+    parcels, value, sn_parcels, sn_value, graded, owners = row
+    assert graded and set(graded) <= set(owners)
+    assert parcels <= sn_parcels and (value or 0) <= (sn_value or 0)
+
+
+def test_a_leads_build_of_older_columns_is_not_resumed(cat: duckdb.DuckDBPyConnection) -> None:
+    from equity.search_index import store_leads
+
+    compact(cat)
+    want = cat.execute("SELECT * FROM leads ORDER BY lead_id").fetchall()
+    # an interrupted run of an older LEADS_SQL: other columns, one chunk marked done
+    cat.execute("CREATE TABLE _leads_new AS SELECT lead_id, state FROM leads WHERE false")
+    cat.execute("CREATE TABLE _leads_done AS SELECT 'OH' AS state, 0 AS bucket, 1 AS buckets")
+    store_leads(cat)
+    assert cat.execute("SELECT * FROM leads ORDER BY lead_id").fetchall() == want
+
+
 def test_fact_sheet_for_a_lead(cat: duckdb.DuckDBPyConnection, tmp_path: Path) -> None:
     from datetime import date
 
@@ -1425,17 +1444,7 @@ def test_leads_carry_equity_behind_the_lien(forensic: duckdb.DuckDBPyConnection)
 def test_refresh_builds_compacts_and_exports_only_when_changed(lake: Path, tmp_path: Path) -> None:
     from equity.search_index import refresh
 
-    class Store:
-        def __init__(self) -> None:
-            self.objects: dict[str, bytes] = {}
-
-        def upload(self, key: str, data: bytes) -> None:
-            self.objects[key] = data
-
-        def download(self, key: str) -> bytes:
-            return self.objects[key]
-
-    store, db, logs = Store(), tmp_path / "r.duckdb", []
+    store, db, logs = MemStore(), tmp_path / "r.duckdb", []
     assert refresh(db, workers=1, min_free_gb=0, log=logs.append,
                    source=FileSource(lake), store=store) == 0  # fmt: skip
     assert "_search_index/manifest.json" in store.objects  # changed: compacted and exported
@@ -1535,6 +1544,10 @@ def test_title_report_of_a_parcel(forensic: duckdb.DuckDBPyConnection, tmp_path:
     assert r["gaps"] == ["documents recorded after each source's last load, and in sources "
                          "not loaded, are not in this report"]  # fmt: skip
     md = title_report.write(r, tmp_path).read_text()
+    # each cited ref carries the date its source was last read (equity.freshness); the rest of
+    # the report is checked with those dates taken out
+    assert "`oh.cuyahoga.liens:dd1` [read on or before " in md and "## Data dates" in md
+    md = re.sub(r" \[(read |source not known)[^\]]*\]", "", md)
     assert md.startswith("# Title report: 39049-010-1")
     assert "| 2025-09-01 | `oh.cuyahoga.liens:dd1` QUIT CLAIM DEED |" in md
     assert title_report.report(forensic, "no-such-parcel") is None
