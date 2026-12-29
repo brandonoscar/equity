@@ -105,6 +105,7 @@ not_possible:          # counts are from the even files of the spread sample
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
+  rules: 1021878958
   half: held
   files: 9
   documents: 1155
@@ -134,7 +135,7 @@ measured:
         more_parcels: 11
         no_single_fit: 37
         checks:
-          owner: {right: 13, of: 15, unknown: 5, chance: 0.0}
+          owner: {right: 10, of: 12, unknown: 8, chance: 0.0}
           deed: {right: 1440, of: 1503, unknown: 1033, chance: 0.0}
           list_deed: {right: 1378, of: 1437, unknown: 1099, chance: 0.0}
         verdict: possible
@@ -162,6 +163,7 @@ measured:
           deed: {right: 110, of: 114, unknown: 83, chance: 0.0}
           list_deed: {right: 102, of: 106, unknown: 91, chance: 0.0}
         verdict: possible
+  alone: {}
   first_rule:
     DEED: {documents: 272, tied: 215, list_deed: 147, printed_number: 59, printed_number_two_districts: 2, printed_sub: 7}
   citations:

@@ -34,7 +34,9 @@ not_possible:
     why: >-
       the state's list has no owner names, no legal description and no sales, and the index prints no street, so the rule stays
       "possible". What can be said: the first four digits go with the township and range printed beside them on 996 of 1,025
-      parcels (chance 5%), which tests four of the twelve digits and no more
+      parcels (chance 5%), which tests four of the twelve digits. And where a release, assignment, subordination or change of
+      trustee and the paper it names both print a number, 100 of 102 pairs (all files) agree. The scorer has no such check for
+      a printed number, and it would need 150 pairs; 865 papers of the sample could be tested once every day is loaded
   - what: the parcel of a release, assignment or change of trustee that prints no land
     why: >-
       text on 598 of 1,298, 139 of 187 and 528 of 804. The county names an earlier paper on nine in ten releases and changes of
@@ -49,6 +51,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
+  rules: 1245239359
   half: held
   files: 60
   documents: 4920
@@ -183,6 +186,7 @@ measured:
         checks:
           printed_number: {right: 7, of: 7, unknown: 3, chance: 0.0}
         verdict: possible
+  alone: {}
   first_rule:
     RELEASE: {documents: 1123, tied: 530, cited_loan: 12, printed_number: 518}
     DEED_OF_TRUST: {documents: 1020, tied: 990, printed_number: 990}

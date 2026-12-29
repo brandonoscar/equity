@@ -72,6 +72,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
+  rules: 3668117813
   half: held
   files: 40
   documents: 18986
@@ -93,11 +94,11 @@ measured:
       AFFIDAVIT:
         documents: 1060
         printed: 1060
-        one_parcel: 83
+        one_parcel: 82
         more_parcels: 9
         no_single_fit: 0
         checks:
-          town: {right: 3, of: 3, unknown: 80, chance: 0.3333}
+          town: {right: 2, of: 2, unknown: 80, chance: 0.0}
         verdict: possible
     same_lot:
       RELEASE:
@@ -331,11 +332,14 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: possible
+  alone:
+    same_lot:
+      town: {right: 155, of: 155}
   first_rule:
     RELEASE: {documents: 4293, tied: 161, cited_paper: 6, same_lot: 151, same_tract: 4}
     DEED_OF_TRUST: {documents: 3735, tied: 1954, same_lot: 1924, same_tract: 30}
     DEED: {documents: 3517, tied: 3322, same_lot: 44, same_tract: 2, transfers_list: 3276}
-    AFFIDAVIT: {documents: 1060, tied: 230, same_lot: 135, same_tract: 3, transfers_list: 92}
+    AFFIDAVIT: {documents: 1060, tied: 229, same_lot: 135, same_tract: 3, transfers_list: 91}
     PARTIAL_RELEASE: {documents: 734, tied: 213, same_lot: 212, same_tract: 1}
     ASSIGNMENT: {documents: 520, tied: 36, cited_paper: 4, same_lot: 30, same_tract: 2}
     POWER_OF_ATTORNEY: {documents: 224, tied: 108, same_lot: 107, same_tract: 1}

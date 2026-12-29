@@ -258,6 +258,7 @@ not_possible:                        # counts over every file, 2016-12-12 to 202
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
+  rules: 579914665
   half: held
   files: 20
   documents: 120143
@@ -274,7 +275,7 @@ measured:
         more_parcels: 351
         no_single_fit: 62
         checks:
-          owner: {right: 535, of: 538, unknown: 180, chance: 0.0}
+          owner: {right: 538, of: 539, unknown: 179, chance: 0.0}
           printed_street: {right: 2124, of: 2143, unknown: 7659, chance: 0.0}
         verdict: links
       AFFIDAVIT:
@@ -379,8 +380,7 @@ measured:
         no_single_fit: 0
         checks:
           printed_street: {right: 277, of: 286, unknown: 235, chance: 0.0}
-        verdict: links
-        tested_on: *id001
+        verdict: possible
       MECHANICS_LIEN:
         documents: 615
         printed: 166
@@ -447,7 +447,7 @@ measured:
         more_parcels: 13
         no_single_fit: 36
         checks:
-          owner: {right: 198, of: 200, unknown: 80, chance: 0.0017}
+          owner: {right: 200, of: 200, unknown: 80, chance: 0.0}
           deed: {right: 2165, of: 2186, unknown: 3143, chance: 0.0}
           list_deed: {right: 2124, of: 2143, unknown: 3186, chance: 0.0}
         verdict: links
@@ -586,7 +586,7 @@ measured:
         more_parcels: 0
         no_single_fit: 106
         checks:
-          owner: {right: 206, of: 211, unknown: 86, chance: 0.0}
+          owner: {right: 222, of: 223, unknown: 74, chance: 0.0}
           deed: {right: 2170, of: 2213, unknown: 6143, chance: 0.0}
           list_deed: {right: 2166, of: 2208, unknown: 6148, chance: 0.0}
           printed_street: {right: 1780, of: 1792, unknown: 6564, chance: 0.0}
@@ -734,7 +734,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          owner: {right: 93, of: 95, unknown: 25, chance: 0.0}
+          owner: {right: 97, of: 97, unknown: 23, chance: 0.0}
           deed: {right: 1491, of: 1496, unknown: 1717, chance: 0.0}
           list_deed: {right: 1489, of: 1494, unknown: 1719, chance: 0.0}
           printed_street: {right: 194, of: 198, unknown: 3015, chance: 0.0}
@@ -871,7 +871,7 @@ measured:
         more_parcels: 351
         no_single_fit: 109
         checks:
-          owner: {right: 206, of: 211, unknown: 90, chance: 0.0}
+          owner: {right: 222, of: 223, unknown: 78, chance: 0.0}
           deed: {right: 2214, of: 2283, unknown: 6235, chance: 0.0001}
           list_deed: {right: 2184, of: 2246, unknown: 6272, chance: 0.0}
           printed_street: {right: 1780, of: 1792, unknown: 6726, chance: 0.0}
@@ -1018,6 +1018,18 @@ measured:
           lot_in_number: {right: 89, of: 90, unknown: 2124, chance: 0.0}
           same_lot_several: {right: 260, of: 261, unknown: 1953, chance: 0.0}
         verdict: links
+  alone:
+    printed_number:
+      owner: {right: 12, of: 13}
+      printed_street: {right: 332, of: 337}
+    printed_street:
+      owner: {right: 469, of: 471}
+    same_lot:
+      owner: {right: 373, of: 374}
+    lot_in_number:
+      owner: {right: 13, of: 13}
+    cited_paper:
+      owner: {right: 67, of: 67}
   first_rule:
     RELEASE: {documents: 36015, tied: 21347, cited_paper: 4166, lot_in_number: 88, printed_number: 3978, printed_street: 12470, same_lot: 632, same_lot_several: 13}
     MORTGAGE: {documents: 24900, tied: 19689, lot_in_number: 769, printed_street: 10553, same_lot: 8026, same_lot_several: 341}
@@ -1042,8 +1054,8 @@ measured:
         found: 20424
         several: 0
         checks:
-          same_name: {right: 19448, of: 19667, unknown: 385, chance: 0.0002}
-          any_name: {right: 19920, of: 20051, unknown: 1, chance: 0.0039}
+          same_name: {right: 19448, of: 19619, unknown: 433, chance: 0.0002}
+          any_name: {right: 19920, of: 20022, unknown: 30, chance: 0.0041}
         verdict: links
       ASSIGNMENT:
         documents: 6990
@@ -1051,6 +1063,6 @@ measured:
         found: 2821
         several: 0
         checks:
-          same_name: {right: 2417, of: 2477, unknown: 25, chance: 0.0023}
+          same_name: {right: 2417, of: 2471, unknown: 31, chance: 0.0013}
           any_name: {right: 2484, of: 2502, chance: 0.0153}
         verdict: links

@@ -142,6 +142,33 @@ def test_write_passes_the_schema_and_counts_a_finished_build(lake: Path) -> None
     assert json.loads((src / "_counts.json").read_text()) == {"instrument": 9}
 
 
+def test_counts_are_left_alone_where_the_parts_are_not_recorded(lake: Path) -> None:
+    """pull-parts alone brings no markers: nothing here says how many links the build holds."""
+    src = lake / REC
+    (src / "_counts.json").write_text('{"instrument": 9, "instrument_parcel": 800}')
+    deed_links.write(deed_links.links(lake, REC, SPEC), src)
+    assert json.loads((src / "_counts.json").read_text())["instrument_parcel"] == 800
+
+
+def test_a_pair_is_stored_once_whichever_builder_ran_last(
+    lake: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """equity.county_guides leaves out the pairs that are here; run after it, this takes them
+    out of its file."""
+    src = lake / REC
+    rows = deed_links.links(lake, REC, SPEC)
+    other = [rows[0], {**rows[1], "parcel_uid": "99001-Z"}]
+    beside = src / "instrument_parcel" / "county_guides.parquet"
+    monkeypatch.setattr(deed_links, "load", lambda: {REC: SPEC})
+    for pairs, left in ((other, 1), (rows[:1], 0)):
+        deed_links.write_batches([pairs], src, "instrument_parcel", beside.name)
+        deed_links.run(lake, log=lambda _: None)
+        got = duckdb.connect().execute(
+            f"SELECT instrument_uid, parcel_uid FROM '{src / 'instrument_parcel'}/*.parquet'"
+        ).fetchall()  # fmt: skip
+        assert len(got) == len(set(got)) == 3 + left and beside.exists() == bool(left)
+
+
 def test_parcel_data_that_is_not_here_is_an_error_not_zero_links(lake: Path) -> None:
     _part(lake, REC, "instrument", [_doc("x1", "1", "1", county="99003")])
     with pytest.raises(RuntimeError, match="no deed reference for county 99003"):

@@ -114,6 +114,7 @@ not_possible:          # counts are from the even files
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
+  rules: 1540566319
   half: held
   files: 260
   documents: 79514
@@ -130,7 +131,7 @@ measured:
         more_parcels: 533
         no_single_fit: 0
         checks:
-          owner: {right: 488, of: 488, unknown: 57, chance: 0.0}
+          owner: {right: 485, of: 485, unknown: 60, chance: 0.0}
         verdict: links
     phase_and_lot:
       DEED_OF_TRUST:
@@ -149,7 +150,7 @@ measured:
         more_parcels: 0
         no_single_fit: 410
         checks:
-          owner: {right: 136, of: 136, unknown: 16, chance: 0.0}
+          owner: {right: 135, of: 135, unknown: 17, chance: 0.0}
           deed: {right: 1002, of: 1009, unknown: 514, chance: 0.0}
           list_deed: {right: 997, of: 1004, unknown: 519, chance: 0.0}
         verdict: links
@@ -203,7 +204,7 @@ measured:
         more_parcels: 0
         no_single_fit: 1
         checks:
-          owner: {right: 0, of: 1, unknown: 1, chance: 0.0}
+          owner: {right: 1, of: 1, unknown: 1, chance: 0.0}
           deed: {right: 0, of: 6, unknown: 319, chance: 0.0625}
           list_deed: {right: 0, of: 6, unknown: 319, chance: 0.0625}
         verdict: possible
@@ -353,6 +354,11 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: possible
+  alone:
+    phase_and_lot:
+      owner: {right: 153, of: 153}
+    same_phase_lot:
+      owner: {right: 96, of: 97}
   first_rule:
     RELEASE: {documents: 21808, tied: 2019, cited: 2019}
     DEED_OF_TRUST: {documents: 14551, tied: 5184, phase_and_lot: 2068, same_lot_and_acres: 1092, same_phase_lot: 2024}

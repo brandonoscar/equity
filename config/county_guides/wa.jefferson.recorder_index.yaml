@@ -129,6 +129,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
+  rules: 3620993882
   half: held
   files: 63
   documents: 2196
@@ -221,6 +222,7 @@ measured:
           printed_section: {right: 1, of: 1, unknown: 10, chance: 0.0}
           printed_number: {right: 10, of: 10, unknown: 1, chance: 0.0}
         verdict: possible
+  alone: {}
   first_rule:
     DEED_OF_TRUST: {documents: 372, tied: 362, printed_number: 362}
     DEED: {documents: 247, tied: 236, printed_number: 236}

@@ -13,12 +13,13 @@ ties:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
+  rules: 2065509888
   half: held
   files: 51
   documents: 7664
   first_day: 2016-12-12
   last_day: 2026-10-01
-  files_checked: 108
+  files_checked: 116
   owners_as_of: 2026-11-03
   ties:
     printed_number:
@@ -29,7 +30,7 @@ measured:
         more_parcels: 62
         no_single_fit: 0
         checks:
-          owner: {right: 903, of: 909, unknown: 110, chance: 0.0004}
+          owner: {right: 904, of: 910, unknown: 109, chance: 0.0004}
         verdict: links
       DEED:
         documents: 1652
@@ -38,7 +39,7 @@ measured:
         more_parcels: 81
         no_single_fit: 0
         checks:
-          owner: {right: 957, of: 972, unknown: 153, chance: 0.0}
+          owner: {right: 958, of: 971, unknown: 154, chance: 0.0}
         verdict: links
       SUBSTITUTE_TRUSTEE:
         documents: 1448
@@ -85,15 +86,6 @@ measured:
         checks: {}
         verdict: links
         tested_on: *id001
-      RESTRICTIVE_COVENANT:
-        documents: 71
-        printed: 71
-        one_parcel: 50
-        more_parcels: 1
-        no_single_fit: 0
-        checks: {}
-        verdict: links
-        tested_on: *id001
       STATUTORY_LIEN:
         documents: 74
         printed: 70
@@ -102,6 +94,15 @@ measured:
         no_single_fit: 0
         checks:
           owner: {right: 34, of: 35, unknown: 11, chance: 0.0}
+        verdict: links
+        tested_on: *id001
+      RESTRICTIVE_COVENANT:
+        documents: 71
+        printed: 71
+        one_parcel: 50
+        more_parcels: 1
+        no_single_fit: 0
+        checks: {}
         verdict: links
         tested_on: *id001
       TRANSFER_ON_DEATH_DEED:
@@ -196,6 +197,7 @@ measured:
           owner: {right: 3, of: 3, unknown: 1, chance: 0.0}
         verdict: links
         tested_on: *id001
+  alone: {}
   first_rule:
     DEED_OF_TRUST: {documents: 1887, tied: 1832, printed_number: 1832}
     DEED: {documents: 1652, tied: 1554, printed_number: 1554}
@@ -204,8 +206,8 @@ measured:
     ASSIGNMENT: {documents: 124, tied: 103, printed_number: 103}
     EASEMENT: {documents: 139, tied: 112, printed_number: 112}
     POWER_OF_ATTORNEY: {documents: 103, tied: 28, printed_number: 28}
-    RESTRICTIVE_COVENANT: {documents: 71, tied: 51, printed_number: 51}
     STATUTORY_LIEN: {documents: 74, tied: 61, printed_number: 61}
+    RESTRICTIVE_COVENANT: {documents: 71, tied: 51, printed_number: 51}
     TRANSFER_ON_DEATH_DEED: {documents: 34, tied: 34, printed_number: 34}
     PARTIAL_RELEASE: {documents: 43, tied: 34, printed_number: 34}
     MODIFICATION: {documents: 40, tied: 35, printed_number: 35}

@@ -68,6 +68,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
+  rules: 2312722442
   half: held
   files: 260
   documents: 14445
@@ -80,18 +81,18 @@ measured:
       DEED:
         documents: 4238
         printed: 4238
-        one_parcel: 2235
-        more_parcels: 1480
-        no_single_fit: 0
+        one_parcel: 2230
+        more_parcels: 1440
+        no_single_fit: 43
         checks:
-          town: {right: 2164, of: 2168, unknown: 67, chance: 0.1029}
+          town: {right: 2159, of: 2163, unknown: 67, chance: 0.1053}
         verdict: links
       AFFIDAVIT:
         documents: 1521
         printed: 1521
         one_parcel: 352
-        more_parcels: 304
-        no_single_fit: 0
+        more_parcels: 297
+        no_single_fit: 7
         checks:
           town: {right: 329, of: 332, unknown: 20, chance: 0.1033}
         verdict: links
@@ -103,7 +104,7 @@ measured:
         more_parcels: 1117
         no_single_fit: 0
         checks:
-          owner: {right: 107, of: 110, unknown: 23, chance: 0.0}
+          owner: {right: 106, of: 109, unknown: 24, chance: 0.0}
           town: {right: 1690, of: 1696, unknown: 55, chance: 0.1017}
         verdict: links
       AFFIDAVIT:
@@ -115,9 +116,12 @@ measured:
         checks:
           town: {right: 151, of: 155, unknown: 5, chance: 0.1145}
         verdict: possible
+  alone:
+    list_deed:
+      town: {right: 168, of: 169}
   first_rule:
-    DEED: {documents: 4238, tied: 3998, list_deed: 283, transfers: 3715}
-    AFFIDAVIT: {documents: 1521, tied: 706, list_deed: 50, transfers: 656}
+    DEED: {documents: 4238, tied: 3979, list_deed: 309, transfers: 3670}
+    AFFIDAVIT: {documents: 1521, tied: 701, list_deed: 52, transfers: 649}
   citations:
     printed_page:
       RELEASE:

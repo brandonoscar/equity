@@ -1,0 +1,1263 @@
+version: 1
+source_id: fl.duval.recorder_index
+# Jacksonville. The parcel number has no lot in it (084616-0000), and the clerk printed it only from November 2017 to 24 March 2026.
+# So the papers of those years teach which parcel each lot is, and the lot places the papers recorded before and after them.
+roll:
+  source_id: fl.statewide.parcels
+  county: "12031"
+  owners_as_of: 2026-05-26
+  owners_as_of_how: the last day the list has the buyer of the county's own deeds (deeds without a printed number, tied by their lot); the list was read from 2026-11-21 to 2026-12-18
+sides:
+  RELEASE: [debtor]
+  PARTIAL_RELEASE: [debtor]
+  ASSIGNMENT: [borrower]      # none: an assignment names its two lenders here
+  MODIFICATION: [borrower, other]
+  LIS_PENDENS: [other]
+ties:
+  - id: printed_number
+    kind: number
+    why: PIN 084616-0000, PARCEL ID 084616 0000, RE# 0846160000; printed from November 2017 to 24 March 2026, on hardly any paper before or after
+    document:
+      pattern: '(?<![0-9/.-])(?P<a>\d{6})[ /-]{0,3}(?P<b>\d{4})R?(?![0-9])'
+      key: '{a}{b}'
+    roll:
+      fields:
+        n: {from: parid_raw, pattern: '^(\d{10})'}
+      key: '{n}'
+  - id: list_deed
+    kind: list_deed
+    why: the state's list prints the book and page of a parcel's last sale, for sales since 2025
+  - id: printed_street
+    kind: number
+    fact: street
+    why: PHYSICAL STREET ADDRESS and a street that only one parcel has, printed mostly from November 2017 to 2021
+    document:
+      pattern: '(?:^|\b(?:PHYSICAL|PROPERTY)(?: STREET)? ADD?RESS:? ?)(?P<street>[1-9]\d{0,5} [A-Z0-9][A-Z0-9 .,#/-]*?)(?=[ ,.]*(?:$|\b(?:JACKSONVILLE|JAX|ATLANTIC BEACH|NEPTUNE BEACH|BALDWIN|PLAT BOOK|OR BOOK|FL|FLORIDA)\b))'
+      steps:
+        street:
+          - {replace: {pattern: '\b(?:UNIT|APT|APARTMENT|STE|SUITE|NO|U)\b\.? ?(?=[A-Z]?\d)|[#,.]', with: ' '}}
+          - street
+          - words
+      key: '{street}'
+    roll:
+      fields:
+        street: {from: situs_line1, pattern: '^([1-9]\d* .+)$', steps: [street, words]}
+      key: '{street}'
+  - id: same_lot
+    kind: same_lot
+    min_teachers: 2
+    why: L77 HIGHLAND LK ON ARGYLE UN1, the lot, block and plat as printed on two or more documents that also print the parcel number
+    document: &lot
+      # government lots belong to a section, not to a plat
+      skip: '\bGOV(?:T|ERNMENT)?\b|\bGVT\b'
+      part: '& ?C\b'
+      pattern: '(?:^|(?<=[ ,;#]))(?<!PT )(?<!PART )(?<!PORTION )(?<!OF )(?<!\d/\d )(?<! FT )(?<!FEET )(?:LOTS?|L) ?(?:NOS?\.? )?(?P<lot>\d{1,4}(?:-?(?!PT\b)[A-Z]{1,2})?(?![0-9A-Z/])(?:(?: ?[,&-] ?| )(?:(?:AND|TO|THRU|THROUGH|&) )?(?:(?:PT|PART|ALL|OF|[NSEW] ?1/2)\.? )*(?:LOTS? |L ?)?\d{1,4}(?:-?(?!PT\b)[A-Z]{1,2})?(?![0-9A-Z/]))*),? ?(?:(?:BLOCK|BLK|BL|B) ?(?P<block>\d{1,4}[A-Z]{0,2}(?![0-9A-Z])|[A-Z]{1,2}(?![0-9A-Z]))[, ]*)?(?P<plat>(?:&C )?[A-Z0-9].*?)(?:[ ,;.]*& ?C\b|(?=[ ,;.]*(?:$|& ?C(?:HTS?)?\b|\bETC\b|\bO ?R ?(?:BOOK |BK |B )?\d|\bPLAT (?:BOOK|BK)|\bP ?B ?\d|\bBOOK \d|\bPHYSICAL|\bPROPERTY ADD|\bSEC(?:TION)? ?\d+[ ,-]+\d|\bSEC(?:TION)? \d+ T|\bPIN\b|\bPARCEL ID|\bRE ?#|\bCORRECT|\bRE-?REC|\bJACKSONVILLE,? FL|\(|\bTWN \d|\bTOWNSHIP|\bDUVAL C|\bAKA\b|\bLESS\b|\bEXC)))'
+      steps:
+        lot:
+          - {replace: {pattern: '\b(?:LOTS?|L) ?(?=\d)', with: ''}}
+          - {replace: {pattern: '(?<=\d)-(?=[A-Z])', with: ''}}
+          - {replace: {pattern: ' ?[&,] ?| AND ', with: ' '}}
+          - {replace: {pattern: '\b0+(?=\d)', with: ''}}
+          - {replace: {pattern: '\b(?:THRU|THROUGH)\b|(?<=\d) ?- ?(?=\d)', with: ' TO '}}
+          - {replace: {pattern: '\bPART\b', with: 'PT'}}
+          - {replace: {pattern: ' +', with: ' '}}
+        plat: &plat
+          - {replace: {pattern: '[.''`]', with: ''}}
+          - {replace: {pattern: '\bS/D\b', with: ' '}}
+          - {replace: {pattern: '\bP ?/ ?R\b|\bP R\b', with: 'REPLAT'}}
+          - {replace: {pattern: '[^A-Z0-9]+', with: ' '}}
+          - {replace: {pattern: '\bTWENTY (?=(?:ONE|TWO|THREE|FOUR|FIVE|SIX|SEVEN|EIGHT|NINE)\b)', with: '2~'}}
+          - {replace: {pattern: '\bONE\b', with: '1'}}
+          - {replace: {pattern: '\bTWO\b', with: '2'}}
+          - {replace: {pattern: '\bTHREE\b', with: '3'}}
+          - {replace: {pattern: '\bFOUR\b', with: '4'}}
+          - {replace: {pattern: '\bFIVE\b', with: '5'}}
+          - {replace: {pattern: '\bSIX\b', with: '6'}}
+          - {replace: {pattern: '\bSEVEN\b', with: '7'}}
+          - {replace: {pattern: '\bEIGHT\b', with: '8'}}
+          - {replace: {pattern: '\bNINE\b', with: '9'}}
+          - {replace: {pattern: '\bTEN\b', with: '10'}}
+          - {replace: {pattern: '\bELEVEN\b', with: '11'}}
+          - {replace: {pattern: '\bTWELVE\b', with: '12'}}
+          - {replace: {pattern: '\bTHIRTEEN\b', with: '13'}}
+          - {replace: {pattern: '\bFOURTEEN\b', with: '14'}}
+          - {replace: {pattern: '\bFIFTEEN\b', with: '15'}}
+          - {replace: {pattern: '\bSIXTEEN\b', with: '16'}}
+          - {replace: {pattern: '\bSEVENTEEN\b', with: '17'}}
+          - {replace: {pattern: '\bEIGHTEEN\b', with: '18'}}
+          - {replace: {pattern: '\bNINETEEN\b', with: '19'}}
+          - {replace: {pattern: '\bTWENTY\b', with: '20'}}
+          - {replace: {pattern: '~', with: ''}}
+          - {replace: {pattern: '\bVIII(?=[A-F]?\b)', with: '8'}}
+          - {replace: {pattern: '\bVII(?=[A-F]?\b)', with: '7'}}
+          - {replace: {pattern: '\bVI(?=[A-F]?\b)', with: '6'}}
+          - {replace: {pattern: '\bIV(?=[A-F]?\b)', with: '4'}}
+          - {replace: {pattern: '\bU? ?III(?=[A-F]?\b)', with: '3'}}
+          - {replace: {pattern: '\bII(?=[A-F]?\b)', with: '2'}}
+          - {replace: {pattern: '\bIX\b', with: '9'}}
+          - {replace: {pattern: '\bXII\b', with: '12'}}
+          - {replace: {pattern: '\bXI\b', with: '11'}}
+          - {replace: {pattern: '\bXIV\b', with: '14'}}
+          - {replace: {pattern: '\bFIRST\b', with: '1ST'}}
+          - {replace: {pattern: '\bSECOND\b', with: '2ND'}}
+          - {replace: {pattern: '\bTHIRD\b', with: '3RD'}}
+          - {replace: {pattern: '\b(?:EST|ESTS|ESTATES|ESTAES|ESTTES|ESTATS|ESATES)\b', with: 'ESTATE'}}
+          - {replace: {pattern: '\bPK\b', with: 'PARK'}}
+          - {replace: {pattern: '\b(?:LK|LKS|LAKES)\b', with: 'LAKE'}}
+          - {replace: {pattern: '\b(?:PT|PART)(?: OF)? (?=REPL|RP\b|RE PLAT)', with: ''}}
+          - {replace: {pattern: '\b(?:REPL|RP|RPLAT|RE PLAT|REPLT|REPLA|REPLATS|REPLAT)\b(?: OF)?(?: (?:PT|PART|PORTION|PARTS)\b)?', with: 'REPLAT'}}
+          - {replace: {pattern: '\b(?:PT|POINTE|PNT)\b', with: 'POINT'}}
+          - {replace: {pattern: '\b(?:TER|TERR|TERRANCE|TERACE)\b', with: 'TERRACE'}}
+          - {replace: {pattern: '\b(?:GDN|GDNS|GARDENS|GRDNS)\b', with: 'GARDEN'}}
+          - {replace: {pattern: '\b(?:PL|PALCE)\b', with: 'PLACE'}}
+          - {replace: {pattern: '\b(?:HTS|HGTS|HEIGHTS|HGHTS)\b', with: 'HEIGHT'}}
+          - {replace: {pattern: '\b(?:VIL|VILLAGES|VILLAGE|VLG|VILAGE)\b', with: 'VILLAGE'}}
+          - {replace: {pattern: '\b(?:SPG|SPGS|SPRINGS)\b', with: 'SPRING'}}
+          - {replace: {pattern: '\bSO\b', with: 'SOUTH'}}
+          - {replace: {pattern: '\b(?:ADD|ADDN|ADDITON|ADN|ADDITIONS)\b', with: 'ADDITION'}}
+          - {replace: {pattern: '\bIS\b', with: 'ISLAND'}}
+          - {replace: {pattern: '\bBRCH\b', with: 'BRANCH'}}
+          - {replace: {pattern: '\bBCH\b', with: 'BEACH'}}
+          - {replace: {pattern: '\bCT\b', with: 'COURT'}}
+          - {replace: {pattern: '\bARL\b', with: 'ARLINGTON'}}
+          - {replace: {pattern: '\b(?:RIVSD|RVSD)\b', with: 'RIVERSIDE'}}
+          - {replace: {pattern: '\bSTA\b', with: 'STATION'}}
+          - {replace: {pattern: '\b(?:SPFLD|SPGFLD)\b', with: 'SPRINGFIELD'}}
+          - {replace: {pattern: '\bCC\b', with: 'COUNTRY CLUB'}}
+          - {replace: {pattern: '\bCOUNTRYCLUB\b', with: 'COUNTRY CLUB'}}
+          - {replace: {pattern: '\bCTRY\b', with: 'COUNTRY'}}
+          - {replace: {pattern: '\bSQ\b', with: 'SQUARE'}}
+          - {replace: {pattern: '\bJCT\b', with: 'JUNCTION'}}
+          - {replace: {pattern: '\bHM\b', with: 'HOME'}}
+          - {replace: {pattern: '\b(?:HMST|HMSTD|HOMESITES)\b', with: 'HOMESITE'}}
+          - {replace: {pattern: '\bGR\b', with: 'GRANT'}}
+          - {replace: {pattern: '\b(?:TNHM|TNHMS|TOWNHOMES|TOWNHOUSES|TONWHOMES)\b', with: 'TOWNHOME'}}
+          - {replace: {pattern: '\b(?:NORTH|SOUTH) (?:HALF|1 2)(?: OF)?\b', with: ' '}}
+          - {replace: {pattern: '\b(?:TNST|TOWN SITE)\b', with: 'TOWNSITE'}}
+          - {replace: {pattern: '\bJAX\b', with: 'JACKSONVILLE'}}
+          - {replace: {pattern: '\b(?:MAR)\b', with: 'MARINA'}}
+          - {replace: {pattern: '\bIMP\b', with: 'IMPROVEMENT'}}
+          - {replace: {pattern: '\bRLTY\b', with: 'REALTY'}}
+          - {replace: {pattern: '\bRIV\b', with: 'RIVER'}}
+          - {replace: {pattern: '\bFT\b', with: 'FORT'}}
+          - {replace: {pattern: '\bBOULEVARD\b', with: 'BLVD'}}
+          - {replace: {pattern: '\bHWY\b', with: 'HIGHWAY'}}
+          - {replace: {pattern: '\bHARBOUR\b', with: 'HARBOR'}}
+          - {replace: {pattern: '\bFORREST\b', with: 'FOREST'}}
+          - {replace: {pattern: '\bMANDRIN\b', with: 'MANDARIN'}}
+          - {replace: {pattern: '\bSAINT\b', with: 'ST'}}
+          - {replace: {pattern: '\bCO\b', with: 'COMPANY'}}
+          - {replace: {pattern: '\bCTR\b', with: 'CENTER'}}
+          - {replace: {pattern: '\bBUS\b', with: 'BUSINESS'}}
+          - {replace: {pattern: '\b(?:STHSD|SOUTHSDE)\b', with: 'SOUTHSIDE'}}
+          - {replace: {pattern: '\bALLOT\b', with: 'ALLOTMENT'}}
+          - {replace: {pattern: '\bGRND\b', with: 'GROUND'}}
+          - {replace: {pattern: '\bRESD\b', with: 'RESUBDIVISION'}}
+          - {replace: {pattern: '\bCHTS?\b', with: ' '}}
+          - {replace: {pattern: '\bINV\b', with: 'INVESTMENT'}}
+          - {replace: {pattern: '\bNW\b', with: 'NORTHWEST'}}
+          - {replace: {pattern: '\bUNIV\b', with: 'UNIVERSITY'}}
+          - {replace: {pattern: '\bRID\b', with: 'RIDGE'}}
+          - {replace: {pattern: '\bBRADYWINE\b', with: 'BRANDYWINE'}}
+          - {replace: {pattern: '\bTR\b', with: 'TRACT'}}
+          - {replace: {pattern: '\bH ?G (?=U)', with: 'HGPLAT '}}
+          - {replace: {pattern: '\b(?:UNIT|UNITE|UNT|UNTI|UINT|UN|U) ?(?:NO |NUMBER )?0*(?=\d|[A-Z]\b)', with: 'U'}}
+          - {replace: {pattern: '\b(?:PHASE|PHAS|PHSE|PHS|PH) ?(?:NO |NUMBER )?0*(?=\d|[A-Z]\b)', with: 'PH'}}
+          - {replace: {pattern: '\b(?:SECTION|SECT|SEC) ?(?:NO |NUMBER )?0*(?=\d|[A-Z]\b)', with: 'SEC'}}
+          - {replace: {pattern: '\b(U|PH|SEC)(\d+) ([A-Z])\b', with: '\1\2\3'}}
+          - {replace: {pattern: '\b(U|PH|SEC)I(?=[A-F]?\b)', with: '\g<1>1'}}
+          - {replace: {pattern: '\b(U|PH|SEC)V\b', with: '\g<1>5'}}
+          - {replace: {pattern: '\b(?:SUBDIVISIONS?|SUBDIVISON|SUBDIV|SUBD|SUB|SD|THE|OF|AND|AT|TO|NO|NUMBER|A|IN|PLAT|PLAN|MAP|C|UNREC|UNRECORDED|INCLUSIVE)\b', with: ' '}}
+          - {replace: {pattern: '\b([A-Z]{3,})S\b', with: '\1'}}
+          - {keep: '(?=.*[A-Z]{3})(?!(?:[0-9NSEW]+ )*SEC\d+\w?$).*'}
+          - words
+      key: '{plat}|{block?}|{lot}'
+  - id: same_lot_once
+    kind: same_lot
+    why: the same rule where only one other document teaches the lot; single lots only, a list of lots (L8 9) needs two
+    document:
+      <<: *lot
+      steps:
+        lot:
+          - {replace: {pattern: '\b(?:LOTS?|L) ?(?=\d)', with: ''}}
+          - {replace: {pattern: '(?<=\d)-(?=[A-Z])', with: ''}}
+          - {replace: {pattern: ' ?[&,] ?| AND ', with: ' '}}
+          - {replace: {pattern: '\b0+(?=\d)', with: ''}}
+          - {replace: {pattern: '\b(?:THRU|THROUGH)\b|(?<=\d) ?- ?(?=\d)', with: ' TO '}}
+          - {replace: {pattern: '\bPART\b', with: 'PT'}}
+          - {replace: {pattern: ' +', with: ' '}}
+          - {keep: '\S+'}
+        plat: *plat
+  - id: same_unit
+    kind: same_lot
+    why: UN2201 HAMMOCK GROVE CONDM, a condominium unit, by its building, its number and the name
+    document:
+      skip: '^(?:PT|PART|PORTION) |(?:^|[ ,;])(?:(?:LOTS?|L) ?\d|TR(?:ACTS?)?\b|(?:BLOCK|BLK|B) ?\d|(?:BLOCK|BLK|B) [A-Z]\b|GOV)|SHERIFF|MOBILE|^NONE'
+      part: '& ?C\b'
+      pattern: '^(?=(?:.*\b(?:BUILDING|BUILDIING|BLDG|BLDR|BLG|GLDG|BLD)S? ?(?:NO )?(?P<bldg>[A-Z]?\d+[A-Z]?|[A-Z])\b)?)(?:(?:(?:PIN|PARCEL ID|RE|PARCEL NO)\b)?[ #:]*\d{4,7}[ /-]{0,3}\d{3,6}R? )*(?P<plat>(?:[A-Z0-9][A-Z0-9 .,''&/-]*? ?)??\b(?:UNIT|UN|U|APT)S? ?(?:NOS?\.? ?|# ?)?(?P<unit>(?:[A-Z]{0,2}-?\d{1,5}(?:[ -]\d{1,4}(?![0-9A-Z]))?-?[A-Z]?|[A-Z]-?[A-Z]?)(?![0-9A-Z-]))(?:(?: ?& ?C\b)?.*?))(?:[ ,;.]*& ?C\b|(?=[ ,;.]*(?:$|\bETC\b|\bO ?R ?(?:BOOK |BK |B )?\d|\bPLAT (?:BOOK|BK)|\bP ?B ?\d|\bBOOK \d|\bPHYSICAL|\bPROPERTY ADD|\bSEC(?:TION)? ?\d+[ ,-]+\d|\bSEC(?:TION)? \d+ T|\bPIN\b|\bPARCEL ID|\bRE ?#|\bCORRECT|\bRE-?REC|\bJACKSONVILLE,? FL|\(|\bPARKING|\bGARAGE|\bSTORAGE|\bCARPORT|\bBOAT|\bDOCK|\bTOGETHER|\bOFFICIAL|\bWITH |\bAKA\b|\bLESS\b|\bEXC)))'
+      steps:
+        unit:
+          - {replace: {pattern: '[ -]+', with: '-'}}
+        plat:
+          - {replace: {pattern: '^DWELLING |& ?C\b', with: ' '}}
+          - {replace: {pattern: '\b(?:UNIT|UN|U|APT)S? ?(?:NOS?\.? ?|# ?)?(?:[A-Z]{0,2}-?\d{1,5}(?:[ -]\d{1,4}(?![0-9A-Z]))?-?[A-Z]?|[A-Z]-?[A-Z]?)(?![0-9A-Z-])', with: ' '}}
+          - {replace: {pattern: '\b(?:PHASE|PHS|PH) ?(?:NO )?(?:[0-9]+|[IVX]+|ONE|TWO|THREE|FOUR|FIVE)[A-Z]?\b', with: ' '}}
+          - {replace: {pattern: '\b(?:BUILDING|BUILDIING|BLDG|BLDR|BLG|GLDG|BLD)S? ?(?:NO )?[A-Z]?[0-9]*[A-Z]?\b', with: ' '}}
+          - {replace: {pattern: '\b(?:CONDOMINIUMS?|CONDOMINUMS?|CONDOMINUIM|CONDOMINIM|CONDOS?|CONDM|CONDMS|COML|COMMERCIAL)\b', with: ' '}}
+          - {replace: {pattern: '[.''`]', with: ''}}
+          - {replace: {pattern: '\bS/D\b', with: ' '}}
+          - {replace: {pattern: '\bP ?/ ?R\b|\bP R\b', with: 'REPLAT'}}
+          - {replace: {pattern: '[^A-Z0-9]+', with: ' '}}
+          - {replace: {pattern: '\bTWENTY (?=(?:ONE|TWO|THREE|FOUR|FIVE|SIX|SEVEN|EIGHT|NINE)\b)', with: '2~'}}
+          - {replace: {pattern: '\bONE\b', with: '1'}}
+          - {replace: {pattern: '\bTWO\b', with: '2'}}
+          - {replace: {pattern: '\bTHREE\b', with: '3'}}
+          - {replace: {pattern: '\bFOUR\b', with: '4'}}
+          - {replace: {pattern: '\bFIVE\b', with: '5'}}
+          - {replace: {pattern: '\bSIX\b', with: '6'}}
+          - {replace: {pattern: '\bSEVEN\b', with: '7'}}
+          - {replace: {pattern: '\bEIGHT\b', with: '8'}}
+          - {replace: {pattern: '\bNINE\b', with: '9'}}
+          - {replace: {pattern: '\bTEN\b', with: '10'}}
+          - {replace: {pattern: '\bELEVEN\b', with: '11'}}
+          - {replace: {pattern: '\bTWELVE\b', with: '12'}}
+          - {replace: {pattern: '\bTHIRTEEN\b', with: '13'}}
+          - {replace: {pattern: '\bFOURTEEN\b', with: '14'}}
+          - {replace: {pattern: '\bFIFTEEN\b', with: '15'}}
+          - {replace: {pattern: '\bSIXTEEN\b', with: '16'}}
+          - {replace: {pattern: '\bSEVENTEEN\b', with: '17'}}
+          - {replace: {pattern: '\bEIGHTEEN\b', with: '18'}}
+          - {replace: {pattern: '\bNINETEEN\b', with: '19'}}
+          - {replace: {pattern: '\bTWENTY\b', with: '20'}}
+          - {replace: {pattern: '~', with: ''}}
+          - {replace: {pattern: '\bVIII(?=[A-F]?\b)', with: '8'}}
+          - {replace: {pattern: '\bVII(?=[A-F]?\b)', with: '7'}}
+          - {replace: {pattern: '\bVI(?=[A-F]?\b)', with: '6'}}
+          - {replace: {pattern: '\bIV(?=[A-F]?\b)', with: '4'}}
+          - {replace: {pattern: '\bU? ?III(?=[A-F]?\b)', with: '3'}}
+          - {replace: {pattern: '\bII(?=[A-F]?\b)', with: '2'}}
+          - {replace: {pattern: '\bIX\b', with: '9'}}
+          - {replace: {pattern: '\bXII\b', with: '12'}}
+          - {replace: {pattern: '\bXI\b', with: '11'}}
+          - {replace: {pattern: '\bXIV\b', with: '14'}}
+          - {replace: {pattern: '\bFIRST\b', with: '1ST'}}
+          - {replace: {pattern: '\bSECOND\b', with: '2ND'}}
+          - {replace: {pattern: '\bTHIRD\b', with: '3RD'}}
+          - {replace: {pattern: '\b(?:EST|ESTS|ESTATES|ESTAES|ESTTES|ESTATS|ESATES)\b', with: 'ESTATE'}}
+          - {replace: {pattern: '\bPK\b', with: 'PARK'}}
+          - {replace: {pattern: '\b(?:LK|LKS|LAKES)\b', with: 'LAKE'}}
+          - {replace: {pattern: '\b(?:PT|PART)(?: OF)? (?=REPL|RP\b|RE PLAT)', with: ''}}
+          - {replace: {pattern: '\b(?:REPL|RP|RPLAT|RE PLAT|REPLT|REPLA|REPLATS|REPLAT)\b(?: OF)?(?: (?:PT|PART|PORTION|PARTS)\b)?', with: 'REPLAT'}}
+          - {replace: {pattern: '\b(?:PT|POINTE|PNT)\b', with: 'POINT'}}
+          - {replace: {pattern: '\b(?:TER|TERR|TERRANCE|TERACE)\b', with: 'TERRACE'}}
+          - {replace: {pattern: '\b(?:GDN|GDNS|GARDENS|GRDNS)\b', with: 'GARDEN'}}
+          - {replace: {pattern: '\b(?:PL|PALCE)\b', with: 'PLACE'}}
+          - {replace: {pattern: '\b(?:HTS|HGTS|HEIGHTS|HGHTS)\b', with: 'HEIGHT'}}
+          - {replace: {pattern: '\b(?:VIL|VILLAGES|VILLAGE|VLG|VILAGE)\b', with: 'VILLAGE'}}
+          - {replace: {pattern: '\b(?:SPG|SPGS|SPRINGS)\b', with: 'SPRING'}}
+          - {replace: {pattern: '\bSO\b', with: 'SOUTH'}}
+          - {replace: {pattern: '\b(?:ADD|ADDN|ADDITON|ADN|ADDITIONS)\b', with: 'ADDITION'}}
+          - {replace: {pattern: '\bIS\b', with: 'ISLAND'}}
+          - {replace: {pattern: '\bBRCH\b', with: 'BRANCH'}}
+          - {replace: {pattern: '\bBCH\b', with: 'BEACH'}}
+          - {replace: {pattern: '\bCT\b', with: 'COURT'}}
+          - {replace: {pattern: '\bARL\b', with: 'ARLINGTON'}}
+          - {replace: {pattern: '\b(?:RIVSD|RVSD)\b', with: 'RIVERSIDE'}}
+          - {replace: {pattern: '\bSTA\b', with: 'STATION'}}
+          - {replace: {pattern: '\b(?:SPFLD|SPGFLD)\b', with: 'SPRINGFIELD'}}
+          - {replace: {pattern: '\bCC\b', with: 'COUNTRY CLUB'}}
+          - {replace: {pattern: '\bCOUNTRYCLUB\b', with: 'COUNTRY CLUB'}}
+          - {replace: {pattern: '\bCTRY\b', with: 'COUNTRY'}}
+          - {replace: {pattern: '\bSQ\b', with: 'SQUARE'}}
+          - {replace: {pattern: '\bJCT\b', with: 'JUNCTION'}}
+          - {replace: {pattern: '\bHM\b', with: 'HOME'}}
+          - {replace: {pattern: '\b(?:HMST|HMSTD|HOMESITES)\b', with: 'HOMESITE'}}
+          - {replace: {pattern: '\bGR\b', with: 'GRANT'}}
+          - {replace: {pattern: '\b(?:TNHM|TNHMS|TOWNHOMES|TOWNHOUSES|TONWHOMES)\b', with: 'TOWNHOME'}}
+          - {replace: {pattern: '\b(?:NORTH|SOUTH) (?:HALF|1 2)(?: OF)?\b', with: ' '}}
+          - {replace: {pattern: '\b(?:TNST|TOWN SITE)\b', with: 'TOWNSITE'}}
+          - {replace: {pattern: '\bJAX\b', with: 'JACKSONVILLE'}}
+          - {replace: {pattern: '\b(?:MAR)\b', with: 'MARINA'}}
+          - {replace: {pattern: '\bIMP\b', with: 'IMPROVEMENT'}}
+          - {replace: {pattern: '\bRLTY\b', with: 'REALTY'}}
+          - {replace: {pattern: '\bRIV\b', with: 'RIVER'}}
+          - {replace: {pattern: '\bFT\b', with: 'FORT'}}
+          - {replace: {pattern: '\bBOULEVARD\b', with: 'BLVD'}}
+          - {replace: {pattern: '\bHWY\b', with: 'HIGHWAY'}}
+          - {replace: {pattern: '\bHARBOUR\b', with: 'HARBOR'}}
+          - {replace: {pattern: '\bFORREST\b', with: 'FOREST'}}
+          - {replace: {pattern: '\bMANDRIN\b', with: 'MANDARIN'}}
+          - {replace: {pattern: '\bSAINT\b', with: 'ST'}}
+          - {replace: {pattern: '\bCO\b', with: 'COMPANY'}}
+          - {replace: {pattern: '\bCTR\b', with: 'CENTER'}}
+          - {replace: {pattern: '\bBUS\b', with: 'BUSINESS'}}
+          - {replace: {pattern: '\b(?:STHSD|SOUTHSDE)\b', with: 'SOUTHSIDE'}}
+          - {replace: {pattern: '\bALLOT\b', with: 'ALLOTMENT'}}
+          - {replace: {pattern: '\bGRND\b', with: 'GROUND'}}
+          - {replace: {pattern: '\bRESD\b', with: 'RESUBDIVISION'}}
+          - {replace: {pattern: '\bCHTS?\b', with: ' '}}
+          - {replace: {pattern: '\bINV\b', with: 'INVESTMENT'}}
+          - {replace: {pattern: '\bNW\b', with: 'NORTHWEST'}}
+          - {replace: {pattern: '\bUNIV\b', with: 'UNIVERSITY'}}
+          - {replace: {pattern: '\bRID\b', with: 'RIDGE'}}
+          - {replace: {pattern: '\bBRADYWINE\b', with: 'BRANDYWINE'}}
+          - {replace: {pattern: '\bTR\b', with: 'TRACT'}}
+          - {replace: {pattern: '\bH ?G (?=U)', with: 'HGPLAT '}}
+          - {replace: {pattern: '\b(?:UNIT|UNITE|UNT|UNTI|UINT|UN|U) ?(?:NO |NUMBER )?0*(?=\d|[A-Z]\b)', with: 'U'}}
+          - {replace: {pattern: '\b(?:PHASE|PHAS|PHSE|PHS|PH) ?(?:NO |NUMBER )?0*(?=\d|[A-Z]\b)', with: 'PH'}}
+          - {replace: {pattern: '\b(?:SECTION|SECT|SEC) ?(?:NO |NUMBER )?0*(?=\d|[A-Z]\b)', with: 'SEC'}}
+          - {replace: {pattern: '\b(U|PH|SEC)(\d+) ([A-Z])\b', with: '\1\2\3'}}
+          - {replace: {pattern: '\b(U|PH|SEC)I(?=[A-F]?\b)', with: '\g<1>1'}}
+          - {replace: {pattern: '\b(U|PH|SEC)V\b', with: '\g<1>5'}}
+          - {replace: {pattern: '\b(?:SUBDIVISIONS?|SUBDIVISON|SUBDIV|SUBD|SUB|SD|THE|OF|AND|AT|TO|NO|NUMBER|A|IN|PLAT|PLAN|MAP|C|UNREC|UNRECORDED|INCLUSIVE)\b', with: ' '}}
+          - {replace: {pattern: '\b([A-Z]{3,})S\b', with: '\1'}}
+          - {keep: '.*[A-Z]{3}.*'}
+          - words
+      key: '{plat}|{bldg?}|{unit}'
+  - id: cited
+    kind: cited
+    doc_types: [RELEASE, ASSIGNMENT]    # not modifications: they often name a builder's loan on many lots, and its first lot is not theirs
+    why: O R 7554 1580 is the book and page of the loan, printed up to 2004, so the paper takes the loan's parcel
+citations:
+  - id: printed_page
+    # O R 7554 1580; L72 OCEAN CAY UN1 OR 10767 1168; OR BOOK 18210 OR PAGE 330
+    document: &page {pattern: '(?<![A-Z0-9])O ?R ?(?:BOOK ?|BK ?|B ?)?(?P<book>\d{2,5})(?: ?[-/,] ?-?| )(?:O ?R )?(?:PAGE ?|PG ?|P ?)?(?P<page>\d{1,4})(?![0-9])'}
+    doc_types: {RELEASE: releases, ASSIGNMENT: assigns}
+    finds: &loans [MORTGAGE, JUDGMENT_LIEN, STATUTORY_LIEN, TAX_LIEN_STATE, TAX_LIEN_FEDERAL, LIS_PENDENS, ASSIGNMENT_OF_RENTS, FIXTURE_FILING, LAND_CONTRACT]
+    # no amounts are printed here; this compares the lot numbers where both papers print a lot (L72 OCEAN CAY UN1 on both)
+    amount: '(?:^|[ ,;])(?:LOTS?|L) ?(\d+)(?![0-9/])'
+  - id: printed_page_part
+    # a builder's loan: the paper names one of its lots, the loan the first few, so their lots differ
+    document: *page
+    doc_types: {MODIFICATION: modifies, PARTIAL_RELEASE: partial_release}
+    finds: *loans
+checks: []
+not_possible:                      # counts from the 57 tuning days of the 120 spread days (5,219 deeds, 5,792 mortgages, 7,800 releases), with every teacher of the index
+  - what: lots of known plats that no paper since November 2017 prints next to its parcel number
+    why: 987 deeds and 1,132 mortgages. The list has no lot and no legal text, and the number does not hold the lot. Inside a plat the numbers run evenly with the lots, mostly 5 or 2 apart, but the steps have no arithmetic
+  - what: papers recorded from January 1989 to May 1994
+    why: our copy has no legal text for them, though it has it before and after (14 of 51,967 loaded papers of those years have one); they are 465 of the 472 deeds and 473 of the 489 mortgages without text
+  - what: a part of a lot, or lots of two plats or blocks in one text
+    why: 382 deeds and 343 mortgages. Old lots were cut and sold in pieces, and the text does not say which piece has which number. The whole lot's parcel is the right one only 75 to 88 times in 100, so parts are not tied
+  - what: land outside a plat, such as sections, tracts, government lots and Spanish grants
+    why: PT SEC 24 2 24 names no parcel; 330 deeds and 297 mortgages
+  - what: plats that no later paper names, or names in another spelling
+    why: 151 deeds and 182 mortgages
+  - what: condominium units that no later paper teaches
+    why: 146 deeds and 110 mortgages
+  - what: releases that name no land
+    why: 3,273 of 7,800 are blank, 1,247 say NONE (nearly all from 2004 to 2016) and 1,756 print only the loan's book and page (up to 2004)
+  - what: the loan behind a release recorded since 2005
+    why: the clerk printed the loan's book and page from 1988 to 2004; later releases seldom do
+  - what: the loan behind a release coded TERMINATION
+    why: it ends a notice of commencement or a fixture filing, not a loan, though it is stored as a release; of 762 that cite a loaded page 460 cite a notice of commencement, 130 a fixture filing and 2 a mortgage
+  - what: judgments
+    why: 7,378 of 7,888 have no text and 159 say NONE
+  - what: the borrower on an assignment
+    why: the index stores the two lenders, so names cannot test an assignment; the lot printed on both papers can
+  - what: the loan behind a release or an assignment as a sure link
+    why: the printed page is read right, since the lot printed on both papers is nearly always the same one (the check called amount), but too few names agree. The index keeps one name for each side and spells names in more than one way, later owners pay off older loans, and an assignment often names later lenders. One of a couple on each paper is not counted against a citation
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-29
+  rules: 4293896293
+  half: held
+  files: 63
+  documents: 59085
+  first_day: 1987-08-28
+  last_day: 2026-12-06
+  files_checked: 1688
+  owners_as_of: 2026-05-26
+  ties:
+    printed_number:
+      DEED:
+        documents: 7602
+        printed: 1160
+        one_parcel: 1084
+        more_parcels: 7
+        no_single_fit: 0
+        checks:
+          owner: {right: 3091, of: 3150, unknown: 2098, chance: 0.0}
+          deed: {right: 14935, of: 15049, unknown: 91553, chance: 0.0}
+          list_deed: {right: 14671, of: 14774, unknown: 91828, chance: 0.0}
+          printed_street: {right: 5997, of: 6139, unknown: 100463, chance: 0.0}
+        verdict: links
+      MORTGAGE:
+        documents: 8816
+        printed: 898
+        one_parcel: 855
+        more_parcels: 2
+        no_single_fit: 0
+        checks:
+          owner: {right: 2924, of: 2972, unknown: 786, chance: 0.0}
+          printed_street: {right: 24384, of: 24621, unknown: 64538, chance: 0.0}
+        verdict: links
+      RELEASE:
+        documents: 10679
+        printed: 263
+        one_parcel: 231
+        more_parcels: 1
+        no_single_fit: 0
+        checks:
+          printed_street: {right: 3403, of: 3453, unknown: 14999, chance: 0.0}
+        verdict: links
+      STATUTORY_LIEN:
+        documents: 3127
+        printed: 139
+        one_parcel: 135
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 163, of: 172, unknown: 154, chance: 0.0}
+          printed_street: {right: 2002, of: 2026, unknown: 8885, chance: 0.0}
+        verdict: possible
+      AFFIDAVIT:
+        documents: 2414
+        printed: 61
+        one_parcel: 56
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_street: {right: 393, of: 401, unknown: 4776, chance: 0.0}
+        verdict: links
+      JUDGMENT_LIEN:
+        documents: 9575
+        printed: 2
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 15, of: 18, unknown: 8, chance: 0.0}
+          printed_street: {right: 156, of: 160, unknown: 434, chance: 0.0}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 3858
+        printed: 47
+        one_parcel: 35
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_street: {right: 574, of: 576, unknown: 2112, chance: 0.0}
+        verdict: links
+      FIXTURE_FILING:
+        documents: 621
+        printed: 24
+        one_parcel: 22
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 197, of: 207, unknown: 140, chance: 0.0}
+          printed_street: {right: 314, of: 315, unknown: 4086, chance: 0.0}
+        verdict: links
+      MODIFICATION:
+        documents: 867
+        printed: 41
+        one_parcel: 36
+        more_parcels: 1
+        no_single_fit: 0
+        checks:
+          owner: {right: 64, of: 65, unknown: 18, chance: 0.0}
+          printed_street: {right: 976, of: 981, unknown: 2558, chance: 0.0}
+        verdict: links
+      COURT_ORDER:
+        documents: 2618
+        printed: 19
+        one_parcel: 18
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_street: {right: 347, of: 354, unknown: 1712, chance: 0.0}
+        verdict: links
+      LIS_PENDENS:
+        documents: 826
+        printed: 8
+        one_parcel: 6
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 29, of: 30, unknown: 7, chance: 0.0}
+          printed_street: {right: 189, of: 191, unknown: 641, chance: 0.0}
+        verdict: links
+      POWER_OF_ATTORNEY:
+        documents: 444
+        printed: 17
+        one_parcel: 16
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_street: {right: 262, of: 269, unknown: 697, chance: 0.0}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 744
+        printed: 8
+        one_parcel: 7
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_street: {right: 67, of: 70, unknown: 342, chance: 0.0}
+        verdict: links
+        tested_on: [DEED, MORTGAGE, RELEASE, AFFIDAVIT, ASSIGNMENT, FIXTURE_FILING, MODIFICATION, COURT_ORDER, LIS_PENDENS]
+    list_deed:
+      DEED:
+        documents: 7602
+        printed: 7602
+        one_parcel: 132
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 4073, of: 4126, unknown: 2669, chance: 0.0001}
+          printed_number: {right: 14671, of: 14774, unknown: 4059, chance: 0.0}
+          printed_street: {right: 27, of: 29, unknown: 18804, chance: 0.0}
+        verdict: links
+      MORTGAGE:
+        documents: 8816
+        printed: 8816
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      RELEASE:
+        documents: 10679
+        printed: 10679
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      STATUTORY_LIEN:
+        documents: 3127
+        printed: 3127
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      AFFIDAVIT:
+        documents: 2414
+        printed: 2414
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      JUDGMENT_LIEN:
+        documents: 9575
+        printed: 9575
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 2
+        checks: {}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 3858
+        printed: 3858
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      FIXTURE_FILING:
+        documents: 621
+        printed: 621
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      MODIFICATION:
+        documents: 867
+        printed: 867
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      COURT_ORDER:
+        documents: 2618
+        printed: 2618
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 3
+        checks: {}
+        verdict: possible
+      LIS_PENDENS:
+        documents: 826
+        printed: 826
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      POWER_OF_ATTORNEY:
+        documents: 444
+        printed: 444
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 744
+        printed: 744
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      TAX_LIEN_STATE:
+        documents: 165
+        printed: 165
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+    printed_street:
+      DEED:
+        documents: 7602
+        printed: 132
+        one_parcel: 114
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 14, of: 14, unknown: 15, chance: 0.0}
+          deed: {right: 29, of: 31, unknown: 9717, chance: 0.0}
+          printed_number: {right: 5997, of: 6139, unknown: 3609, chance: 0.0}
+          list_deed: {right: 27, of: 29, unknown: 9719, chance: 0.0}
+        verdict: possible
+      MORTGAGE:
+        documents: 8816
+        printed: 508
+        one_parcel: 460
+        more_parcels: 0
+        no_single_fit: 3
+        checks:
+          owner: {right: 13, of: 13, unknown: 2, chance: 0.0}
+          printed_number: {right: 24384, of: 24621, unknown: 11061, chance: 0.0}
+        verdict: possible
+        fails: alone
+      RELEASE:
+        documents: 10679
+        printed: 265
+        one_parcel: 205
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 3403, of: 3453, unknown: 6889, chance: 0.0}
+        verdict: possible
+        fails: alone
+      STATUTORY_LIEN:
+        documents: 3127
+        printed: 232
+        one_parcel: 79
+        more_parcels: 0
+        no_single_fit: 1
+        checks:
+          owner: {right: 4, of: 7, unknown: 37, chance: 0.0}
+          printed_number: {right: 2002, of: 2026, unknown: 2580, chance: 0.0}
+        verdict: possible
+        fails: alone
+      AFFIDAVIT:
+        documents: 2414
+        printed: 96
+        one_parcel: 49
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 393, of: 401, unknown: 2610, chance: 0.0}
+        verdict: possible
+        fails: alone
+      JUDGMENT_LIEN:
+        documents: 9575
+        printed: 33
+        one_parcel: 17
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 156, of: 160, unknown: 1030, chance: 0.0}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 3858
+        printed: 30
+        one_parcel: 24
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 574, of: 576, unknown: 933, chance: 0.0}
+        verdict: possible
+        fails: alone
+      FIXTURE_FILING:
+        documents: 621
+        printed: 3
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 5, of: 5, unknown: 7, chance: 0.0}
+          printed_number: {right: 314, of: 315, unknown: 263, chance: 0.0}
+        verdict: possible
+        fails: alone
+      MODIFICATION:
+        documents: 867
+        printed: 28
+        one_parcel: 22
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 976, of: 981, unknown: 619, chance: 0.0}
+        verdict: possible
+        fails: alone
+      COURT_ORDER:
+        documents: 2618
+        printed: 21
+        one_parcel: 15
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 347, of: 354, unknown: 420, chance: 0.0}
+        verdict: possible
+        fails: alone
+      LIS_PENDENS:
+        documents: 826
+        printed: 35
+        one_parcel: 32
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 1, of: 1, unknown: 1, chance: 0.0}
+          printed_number: {right: 189, of: 191, unknown: 1143, chance: 0.0}
+        verdict: possible
+        fails: alone
+      POWER_OF_ATTORNEY:
+        documents: 444
+        printed: 14
+        one_parcel: 10
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 262, of: 269, unknown: 732, chance: 0.0}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 744
+        printed: 6
+        one_parcel: 4
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 67, of: 70, unknown: 108, chance: 0.0}
+        verdict: possible
+    same_lot:
+      DEED:
+        documents: 7602
+        printed: 4879
+        one_parcel: 2004
+        more_parcels: 0
+        no_single_fit: 80
+        checks:
+          owner: {right: 2143, of: 2161, unknown: 1181, chance: 0.0002}
+          deed: {right: 7459, of: 7483, unknown: 63387, chance: 0.0}
+          printed_number: {right: 50135, of: 50447, unknown: 20423, chance: 0.0}
+          list_deed: {right: 7417, of: 7439, unknown: 63431, chance: 0.0}
+          printed_street: {right: 5207, of: 5254, unknown: 65616, chance: 0.0}
+        verdict: links
+      MORTGAGE:
+        documents: 8816
+        printed: 6232
+        one_parcel: 2623
+        more_parcels: 0
+        no_single_fit: 88
+        checks:
+          owner: {right: 3098, of: 3156, unknown: 676, chance: 0.0}
+          printed_number: {right: 48689, of: 49004, unknown: 13961, chance: 0.0}
+          printed_street: {right: 20602, of: 20689, unknown: 42276, chance: 0.0}
+        verdict: links
+      RELEASE:
+        documents: 10679
+        printed: 1223
+        one_parcel: 566
+        more_parcels: 0
+        no_single_fit: 23
+        checks:
+          printed_number: {right: 11244, of: 11324, unknown: 5812, chance: 0.0}
+          printed_street: {right: 6496, of: 6550, unknown: 10586, chance: 0.0}
+        verdict: links
+      STATUTORY_LIEN:
+        documents: 3127
+        printed: 400
+        one_parcel: 170
+        more_parcels: 0
+        no_single_fit: 11
+        checks:
+          owner: {right: 186, of: 191, unknown: 103, chance: 0.0018}
+          printed_number: {right: 4887, of: 4939, unknown: 1922, chance: 0.0}
+          printed_street: {right: 2270, of: 2288, unknown: 4573, chance: 0.0}
+        verdict: links
+      AFFIDAVIT:
+        documents: 2414
+        printed: 1004
+        one_parcel: 491
+        more_parcels: 0
+        no_single_fit: 28
+        checks:
+          printed_number: {right: 3280, of: 3297, unknown: 3274, chance: 0.0}
+          printed_street: {right: 1862, of: 1874, unknown: 4697, chance: 0.0}
+        verdict: links
+      JUDGMENT_LIEN:
+        documents: 9575
+        printed: 158
+        one_parcel: 75
+        more_parcels: 0
+        no_single_fit: 1
+        checks:
+          owner: {right: 40, of: 44, unknown: 16, chance: 0.0}
+          printed_number: {right: 316, of: 320, unknown: 867, chance: 0.0}
+          printed_street: {right: 735, of: 738, unknown: 449, chance: 0.0}
+        verdict: links
+      ASSIGNMENT:
+        documents: 3858
+        printed: 817
+        one_parcel: 285
+        more_parcels: 0
+        no_single_fit: 12
+        checks:
+          printed_number: {right: 1376, of: 1382, unknown: 1171, chance: 0.0}
+          printed_street: {right: 716, of: 717, unknown: 1836, chance: 0.0}
+        verdict: links
+      FIXTURE_FILING:
+        documents: 621
+        printed: 132
+        one_parcel: 51
+        more_parcels: 0
+        no_single_fit: 1
+        checks:
+          owner: {right: 214, of: 234, unknown: 143, chance: 0.0}
+          printed_number: {right: 2218, of: 2236, unknown: 625, chance: 0.0}
+          printed_street: {right: 324, of: 326, unknown: 2535, chance: 0.0}
+        verdict: possible
+      MODIFICATION:
+        documents: 867
+        printed: 261
+        one_parcel: 105
+        more_parcels: 0
+        no_single_fit: 5
+        checks:
+          owner: {right: 72, of: 73, unknown: 11, chance: 0.0}
+          printed_number: {right: 1930, of: 1946, unknown: 630, chance: 0.0}
+          printed_street: {right: 831, of: 836, unknown: 1740, chance: 0.0}
+        verdict: links
+      COURT_ORDER:
+        documents: 2618
+        printed: 82
+        one_parcel: 41
+        more_parcels: 0
+        no_single_fit: 1
+        checks:
+          printed_number: {right: 850, of: 864, unknown: 315, chance: 0.0}
+          printed_street: {right: 383, of: 390, unknown: 789, chance: 0.0}
+        verdict: links
+      LIS_PENDENS:
+        documents: 826
+        printed: 536
+        one_parcel: 229
+        more_parcels: 0
+        no_single_fit: 12
+        checks:
+          owner: {right: 203, of: 219, unknown: 47, chance: 0.0}
+          printed_number: {right: 474, of: 478, unknown: 1378, chance: 0.0}
+          printed_street: {right: 805, of: 807, unknown: 1049, chance: 0.0}
+        verdict: possible
+      POWER_OF_ATTORNEY:
+        documents: 444
+        printed: 158
+        one_parcel: 73
+        more_parcels: 0
+        no_single_fit: 4
+        checks:
+          printed_number: {right: 706, of: 709, unknown: 733, chance: 0.0}
+          printed_street: {right: 737, of: 741, unknown: 701, chance: 0.0}
+        verdict: links
+      PARTIAL_RELEASE:
+        documents: 744
+        printed: 475
+        one_parcel: 170
+        more_parcels: 0
+        no_single_fit: 3
+        checks:
+          printed_number: {right: 210, of: 220, unknown: 477, chance: 0.0}
+          printed_street: {right: 79, of: 80, unknown: 617, chance: 0.0}
+        verdict: possible
+    same_lot_once:
+      DEED:
+        documents: 7602
+        printed: 4451
+        one_parcel: 2844
+        more_parcels: 0
+        no_single_fit: 74
+        checks:
+          owner: {right: 2986, of: 3040, unknown: 1676, chance: 0.0}
+          deed: {right: 10387, of: 10467, unknown: 82241, chance: 0.0}
+          printed_number: {right: 64189, of: 64828, unknown: 27880, chance: 0.0}
+          list_deed: {right: 10325, of: 10404, unknown: 82304, chance: 0.0}
+          printed_street: {right: 5908, of: 6002, unknown: 86706, chance: 0.0}
+        verdict: links
+      MORTGAGE:
+        documents: 8816
+        printed: 5886
+        one_parcel: 3817
+        more_parcels: 0
+        no_single_fit: 86
+        checks:
+          owner: {right: 3989, of: 4062, unknown: 859, chance: 0.0}
+          printed_number: {right: 61120, of: 61652, unknown: 18975, chance: 0.0}
+          printed_street: {right: 25296, of: 25458, unknown: 55169, chance: 0.0}
+        verdict: links
+      RELEASE:
+        documents: 10679
+        printed: 1134
+        one_parcel: 730
+        more_parcels: 0
+        no_single_fit: 22
+        checks:
+          printed_number: {right: 12002, of: 12123, unknown: 6908, chance: 0.0}
+          printed_street: {right: 7133, of: 7202, unknown: 11829, chance: 0.0}
+        verdict: links
+      STATUTORY_LIEN:
+        documents: 3127
+        printed: 358
+        one_parcel: 211
+        more_parcels: 0
+        no_single_fit: 11
+        checks:
+          owner: {right: 224, of: 232, unknown: 118, chance: 0.0}
+          printed_number: {right: 5104, of: 5201, unknown: 2320, chance: 0.0}
+          printed_street: {right: 2573, of: 2607, unknown: 4914, chance: 0.0}
+        verdict: links
+      AFFIDAVIT:
+        documents: 2414
+        printed: 917
+        one_parcel: 629
+        more_parcels: 0
+        no_single_fit: 25
+        checks:
+          printed_number: {right: 3536, of: 3557, unknown: 3805, chance: 0.0}
+          printed_street: {right: 1972, of: 1989, unknown: 5373, chance: 0.0}
+        verdict: links
+      JUDGMENT_LIEN:
+        documents: 9575
+        printed: 143
+        one_parcel: 94
+        more_parcels: 0
+        no_single_fit: 1
+        checks:
+          owner: {right: 49, of: 55, unknown: 22, chance: 0.0}
+          printed_number: {right: 355, of: 361, unknown: 961, chance: 0.0}
+          printed_street: {right: 784, of: 788, unknown: 534, chance: 0.0}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 3858
+        printed: 746
+        one_parcel: 415
+        more_parcels: 0
+        no_single_fit: 11
+        checks:
+          printed_number: {right: 1493, of: 1510, unknown: 1545, chance: 0.0}
+          printed_street: {right: 783, of: 790, unknown: 2265, chance: 0.0}
+        verdict: links
+      FIXTURE_FILING:
+        documents: 621
+        printed: 116
+        one_parcel: 65
+        more_parcels: 0
+        no_single_fit: 1
+        checks:
+          owner: {right: 254, of: 277, unknown: 178, chance: 0.0}
+          printed_number: {right: 2621, of: 2657, unknown: 748, chance: 0.0}
+          printed_street: {right: 357, of: 362, unknown: 3043, chance: 0.0}
+        verdict: possible
+      MODIFICATION:
+        documents: 867
+        printed: 221
+        one_parcel: 145
+        more_parcels: 0
+        no_single_fit: 5
+        checks:
+          owner: {right: 86, of: 88, unknown: 17, chance: 0.0}
+          printed_number: {right: 2331, of: 2360, unknown: 825, chance: 0.0}
+          printed_street: {right: 1061, of: 1070, unknown: 2115, chance: 0.0}
+        verdict: links
+      COURT_ORDER:
+        documents: 2618
+        printed: 69
+        one_parcel: 46
+        more_parcels: 0
+        no_single_fit: 1
+        checks:
+          printed_number: {right: 1058, of: 1083, unknown: 389, chance: 0.0}
+          printed_street: {right: 436, of: 447, unknown: 1025, chance: 0.0}
+        verdict: possible
+      LIS_PENDENS:
+        documents: 826
+        printed: 482
+        one_parcel: 305
+        more_parcels: 0
+        no_single_fit: 11
+        checks:
+          owner: {right: 238, of: 257, unknown: 59, chance: 0.0}
+          printed_number: {right: 514, of: 519, unknown: 1582, chance: 0.0}
+          printed_street: {right: 850, of: 853, unknown: 1248, chance: 0.0}
+        verdict: possible
+      POWER_OF_ATTORNEY:
+        documents: 444
+        printed: 152
+        one_parcel: 107
+        more_parcels: 0
+        no_single_fit: 4
+        checks:
+          printed_number: {right: 744, of: 746, unknown: 816, chance: 0.0}
+          printed_street: {right: 759, of: 763, unknown: 799, chance: 0.0}
+        verdict: links
+      PARTIAL_RELEASE:
+        documents: 744
+        printed: 412
+        one_parcel: 268
+        more_parcels: 0
+        no_single_fit: 3
+        checks:
+          printed_number: {right: 230, of: 241, unknown: 719, chance: 0.0}
+          printed_street: {right: 97, of: 100, unknown: 860, chance: 0.0}
+        verdict: possible
+    same_unit:
+      DEED:
+        documents: 7602
+        printed: 561
+        one_parcel: 288
+        more_parcels: 0
+        no_single_fit: 7
+        checks:
+          owner: {right: 239, of: 243, unknown: 126, chance: 0.0}
+          deed: {right: 798, of: 813, unknown: 7804, chance: 0.0}
+          printed_number: {right: 6042, of: 6141, unknown: 2476, chance: 0.0}
+          list_deed: {right: 763, of: 778, unknown: 7839, chance: 0.0}
+          printed_street: {right: 358, of: 372, unknown: 8245, chance: 0.0}
+        verdict: links
+      MORTGAGE:
+        documents: 8816
+        printed: 416
+        one_parcel: 209
+        more_parcels: 0
+        no_single_fit: 5
+        checks:
+          owner: {right: 177, of: 177, unknown: 34, chance: 0.0}
+          printed_number: {right: 3541, of: 3590, unknown: 816, chance: 0.0}
+          printed_street: {right: 1328, of: 1352, unknown: 3054, chance: 0.0}
+        verdict: links
+      RELEASE:
+        documents: 10679
+        printed: 120
+        one_parcel: 15
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 242, of: 249, unknown: 284, chance: 0.0}
+          printed_street: {right: 233, of: 238, unknown: 295, chance: 0.0}
+        verdict: possible
+      STATUTORY_LIEN:
+        documents: 3127
+        printed: 158
+        one_parcel: 35
+        more_parcels: 0
+        no_single_fit: 2
+        checks:
+          owner: {right: 31, of: 32, unknown: 4, chance: 0.0}
+          printed_number: {right: 118, of: 120, unknown: 274, chance: 0.0}
+          printed_street: {right: 159, of: 162, unknown: 232, chance: 0.0}
+        verdict: possible
+      AFFIDAVIT:
+        documents: 2414
+        printed: 76
+        one_parcel: 46
+        more_parcels: 0
+        no_single_fit: 3
+        checks:
+          printed_number: {right: 273, of: 277, unknown: 312, chance: 0.0}
+          printed_street: {right: 150, of: 155, unknown: 434, chance: 0.0}
+        verdict: links
+      JUDGMENT_LIEN:
+        documents: 9575
+        printed: 18
+        one_parcel: 7
+        more_parcels: 0
+        no_single_fit: 1
+        checks:
+          owner: {right: 3, of: 3, unknown: 1, chance: 0.0}
+          printed_number: {right: 23, of: 23, unknown: 70, chance: 0.0}
+          printed_street: {right: 51, of: 52, unknown: 41, chance: 0.0}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 3858
+        printed: 52
+        one_parcel: 18
+        more_parcels: 0
+        no_single_fit: 1
+        checks:
+          printed_number: {right: 101, of: 102, unknown: 76, chance: 0.0}
+          printed_street: {right: 48, of: 49, unknown: 129, chance: 0.0}
+        verdict: possible
+      FIXTURE_FILING:
+        documents: 621
+        printed: 4
+        one_parcel: 3
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 2, of: 3, unknown: 4, chance: 0.0}
+          printed_number: {right: 29, of: 33, unknown: 12, chance: 0.0}
+          printed_street: {right: 1, of: 2, unknown: 43, chance: 0.0}
+        verdict: possible
+      MODIFICATION:
+        documents: 867
+        printed: 3
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 1, of: 1, chance: 0.0}
+          printed_number: {right: 34, of: 36, unknown: 17, chance: 0.0}
+          printed_street: {right: 16, of: 17, unknown: 36, chance: 0.0}
+        verdict: possible
+      COURT_ORDER:
+        documents: 2618
+        printed: 6
+        one_parcel: 5
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 83, of: 84, unknown: 24, chance: 0.0}
+          printed_street: {right: 33, of: 33, unknown: 75, chance: 0.0}
+        verdict: possible
+      LIS_PENDENS:
+        documents: 826
+        printed: 31
+        one_parcel: 21
+        more_parcels: 0
+        no_single_fit: 1
+        checks:
+          owner: {right: 16, of: 19, unknown: 4, chance: 0.0}
+          printed_number: {right: 42, of: 43, unknown: 124, chance: 0.0}
+          printed_street: {right: 72, of: 73, unknown: 94, chance: 0.0}
+        verdict: possible
+      POWER_OF_ATTORNEY:
+        documents: 444
+        printed: 27
+        one_parcel: 11
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 47, of: 47, unknown: 86, chance: 0.0}
+          printed_street: {right: 69, of: 69, unknown: 64, chance: 0.0}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 744
+        printed: 41
+        one_parcel: 6
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 8, of: 8, unknown: 9, chance: 0.0}
+          printed_street: {right: 2, of: 2, unknown: 15, chance: 0.0}
+        verdict: possible
+    cited:
+      RELEASE:
+        documents: 10679
+        printed: 2817
+        one_parcel: 175
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 12, of: 12, unknown: 1997, chance: 0.0}
+          printed_street: {right: 12, of: 12, unknown: 1997, chance: 0.0}
+          same_lot: {right: 151, of: 152, unknown: 1857, chance: 0.0}
+          same_lot_once: {right: 234, of: 240, unknown: 1769, chance: 0.0}
+          same_unit: {right: 4, of: 4, unknown: 2005, chance: 0.0}
+        verdict: links
+      ASSIGNMENT:
+        documents: 3858
+        printed: 1432
+        one_parcel: 185
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 1, of: 1, unknown: 1590, chance: 0.0}
+          printed_street: {right: 2, of: 2, unknown: 1589, chance: 0.0}
+          same_lot: {right: 383, of: 388, unknown: 1203, chance: 0.0}
+          same_lot_once: {right: 578, of: 583, unknown: 1008, chance: 0.0}
+          same_unit: {right: 7, of: 7, unknown: 1584, chance: 0.0}
+        verdict: links
+  alone:
+    list_deed:
+      owner: {right: 1680, of: 1704}
+      printed_street: {right: 16, of: 18}
+    printed_street:
+      owner: {right: 19, of: 22}
+    same_lot:
+      owner: {right: 1556, of: 1600}
+    same_lot_once:
+      owner: {right: 535, of: 547}
+    same_unit:
+      owner: {right: 90, of: 90}
+  first_rule:
+    DEED: {documents: 7602, tied: 3697, list_deed: 121, printed_number: 1091, printed_street: 39, same_lot: 1476, same_lot_once: 751, same_unit: 219}
+    MORTGAGE: {documents: 8816, tied: 4474, printed_number: 857, printed_street: 152, same_lot: 2189, same_lot_once: 1115, same_unit: 161}
+    RELEASE: {documents: 10679, tied: 1129, cited: 148, printed_number: 232, printed_street: 169, same_lot: 402, same_lot_once: 164, same_unit: 14}
+    STATUTORY_LIEN: {documents: 3127, tied: 374, printed_number: 135, printed_street: 63, same_lot: 102, same_lot_once: 40, same_unit: 34}
+    AFFIDAVIT: {documents: 2414, tied: 749, printed_number: 56, printed_street: 40, same_lot: 450, same_lot_once: 164, same_unit: 39}
+    JUDGMENT_LIEN: {documents: 9575, tied: 112, printed_number: 1, printed_street: 17, same_lot: 67, same_lot_once: 22, same_unit: 5}
+    ASSIGNMENT: {documents: 3858, tied: 585, cited: 110, printed_number: 35, printed_street: 15, same_lot: 271, same_lot_once: 136, same_unit: 18}
+    FIXTURE_FILING: {documents: 621, tied: 78, printed_number: 22, same_lot: 43, same_lot_once: 11, same_unit: 2}
+    MODIFICATION: {documents: 867, tied: 172, printed_number: 37, printed_street: 8, same_lot: 89, same_lot_once: 37, same_unit: 1}
+    COURT_ORDER: {documents: 2618, tied: 68, printed_number: 18, printed_street: 7, same_lot: 30, same_lot_once: 9, same_unit: 4}
+    LIS_PENDENS: {documents: 826, tied: 343, printed_number: 6, printed_street: 28, same_lot: 206, same_lot_once: 83, same_unit: 20}
+    POWER_OF_ATTORNEY: {documents: 444, tied: 130, printed_number: 16, printed_street: 9, same_lot: 63, same_lot_once: 34, same_unit: 8}
+    PARTIAL_RELEASE: {documents: 744, tied: 279, printed_number: 7, printed_street: 2, same_lot: 167, same_lot_once: 97, same_unit: 6}
+  citations:
+    printed_page:
+      RELEASE:
+        documents: 10679
+        printed: 2817
+        found: 493
+        several: 0
+        checks:
+          same_name: {right: 407, of: 452, unknown: 4952, chance: 0.0}
+          any_name: {right: 510, of: 525, unknown: 4879, chance: 0.0267}
+          amount: {right: 467, of: 476, unknown: 4928, chance: 0.0119}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 3858
+        printed: 1432
+        found: 396
+        several: 0
+        checks:
+          any_name: {right: 533, of: 644, unknown: 2948, chance: 0.0212}
+          amount: {right: 1172, of: 1187, unknown: 2405, chance: 0.0197}
+        verdict: possible
+    printed_page_part:
+      MODIFICATION:
+        documents: 867
+        printed: 164
+        found: 29
+        several: 0
+        checks:
+          same_name: {right: 32, of: 33, unknown: 354, chance: 0.0316}
+          any_name: {right: 37, of: 37, unknown: 350, chance: 0.0826}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 744
+        printed: 253
+        found: 154
+        several: 0
+        checks:
+          same_name: {right: 182, of: 213, unknown: 394, chance: 0.0399}
+          any_name: {right: 194, of: 214, unknown: 393, chance: 0.1313}
+        verdict: possible

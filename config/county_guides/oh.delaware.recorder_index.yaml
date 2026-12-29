@@ -79,12 +79,13 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
+  rules: 3507499317
   half: held
   files: 60
   documents: 9028
   first_day: 2016-12-12
   last_day: 2026-11-06
-  files_checked: 220
+  files_checked: 225
   owners_as_of: 2026-09-30
   ties:
     stored:
@@ -104,7 +105,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          owner: {right: 1393, of: 1400, unknown: 199, chance: 0.0}
+          owner: {right: 1395, of: 1399, unknown: 200, chance: 0.0}
         verdict: links
       TRANSFER_ON_DEATH_DEED:
         documents: 309
@@ -163,7 +164,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          stored: {right: 1, of: 1, unknown: 1039, chance: 0.0}
+          stored: {right: 1, of: 1, unknown: 1043, chance: 0.0}
         verdict: possible
       MORTGAGE:
         documents: 2460
@@ -173,7 +174,7 @@ measured:
         no_single_fit: 4
         checks:
           owner: {right: 936, of: 940, unknown: 40, chance: 0.0004}
-          stored: {right: 3, of: 3, unknown: 3905, chance: 0.0}
+          stored: {right: 3, of: 3, unknown: 3924, chance: 0.0}
         verdict: links
       DEED:
         documents: 1687
@@ -182,8 +183,8 @@ measured:
         more_parcels: 1
         no_single_fit: 0
         checks:
-          owner: {right: 222, of: 228, unknown: 60, chance: 0.0}
-          stored: {right: 927, of: 939, unknown: 26, chance: 0.0}
+          owner: {right: 227, of: 231, unknown: 57, chance: 0.0}
+          stored: {right: 927, of: 939, unknown: 38, chance: 0.0}
         verdict: links
       TRANSFER_ON_DEATH_DEED:
         documents: 309
@@ -193,7 +194,7 @@ measured:
         no_single_fit: 0
         checks:
           owner: {right: 79, of: 81, chance: 0.0}
-          stored: {right: 185, of: 188, unknown: 13, chance: 0.0}
+          stored: {right: 185, of: 188, unknown: 18, chance: 0.0}
         verdict: links
       EASEMENT:
         documents: 213
@@ -211,7 +212,7 @@ measured:
         more_parcels: 0
         no_single_fit: 1
         checks:
-          stored: {right: 178, of: 181, unknown: 31, chance: 0.0}
+          stored: {right: 178, of: 181, unknown: 33, chance: 0.0}
         verdict: links
       ASSIGNMENT:
         documents: 139
@@ -245,7 +246,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          stored: {right: 4, of: 4, unknown: 110, chance: 0.0}
+          stored: {right: 4, of: 4, unknown: 111, chance: 0.0}
         verdict: possible
       HOA_LIEN:
         documents: 93
@@ -327,11 +328,11 @@ measured:
       RELEASE:
         documents: 2914
         printed: 2861
-        one_parcel: 89
+        one_parcel: 91
         more_parcels: 0
         no_single_fit: 0
         checks:
-          same_lot: {right: 203, of: 203, unknown: 226, chance: 0.0}
+          same_lot: {right: 205, of: 205, unknown: 229, chance: 0.0}
         verdict: links
       ASSIGNMENT:
         documents: 139
@@ -351,8 +352,11 @@ measured:
         checks:
           same_lot: {right: 3, of: 3, chance: 0.0}
         verdict: possible
+  alone:
+    same_lot:
+      owner: {right: 941, of: 945}
   first_rule:
-    RELEASE: {documents: 2914, tied: 255, cited_loan: 32, same_lot: 223}
+    RELEASE: {documents: 2914, tied: 256, cited_loan: 33, same_lot: 223}
     MORTGAGE: {documents: 2460, tied: 932, same_lot: 931, stored: 1}
     DEED: {documents: 1687, tied: 1499, same_lot: 9, stored: 1490}
     TRANSFER_ON_DEATH_DEED: {documents: 309, tied: 274, same_lot: 3, stored: 271}
@@ -375,11 +379,11 @@ measured:
       RELEASE:
         documents: 2914
         printed: 2861
-        found: 191
+        found: 199
         several: 0
         checks:
-          same_name: {right: 839, of: 842, unknown: 83, chance: 0.0}
-          any_name: {right: 899, of: 900, unknown: 25, chance: 0.0122}
+          same_name: {right: 839, of: 842, unknown: 111, chance: 0.0}
+          any_name: {right: 899, of: 900, unknown: 53, chance: 0.0122}
         verdict: links
       ASSIGNMENT:
         documents: 139
@@ -387,7 +391,7 @@ measured:
         found: 15
         several: 0
         checks:
-          any_name: {right: 55, of: 55, unknown: 2, chance: 0.0061}
+          any_name: {right: 55, of: 55, unknown: 3, chance: 0.0061}
         verdict: possible
       MODIFICATION:
         documents: 43
@@ -395,5 +399,5 @@ measured:
         found: 6
         several: 0
         checks:
-          any_name: {right: 12, of: 12, unknown: 1, chance: 0.0}
+          any_name: {right: 12, of: 12, unknown: 2, chance: 0.0}
         verdict: possible

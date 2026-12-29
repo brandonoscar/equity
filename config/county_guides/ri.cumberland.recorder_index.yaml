@@ -20,17 +20,6 @@ ties:
     document:
       pattern: '^(?P<n>\d{3}-\d{4}-\d{3})$'
       key: 'CU{n}'
-  - id: same_street
-    kind: same_lot
-    fact: street
-    why: >-
-      the number other documents of the same street have. The list has no street, so a street can only be
-      learned from the documents. It is here to test the stored number: on the tuning half it tied 1 of 1,089
-      documents by itself
-    document:
-      pattern: '^(?P<street>[1-9]\d*[A-Z]?(?:-\d+[A-Z]?)? .+)$'
-      steps:
-        street: [street]
 citations: []
 checks: []
 # Counts below: 2,096 documents of 120 days (even files): 61 days spread over ten years and 59 more of 2026.
@@ -38,7 +27,10 @@ not_possible:
   - what: condominium units
     why: "the list has one parcel for the whole condominium (number ending in 000). 71 documents have a unit's own number, which is not on the list, and 101 a unit's street address and no number; neither is put on the whole condominium"
   - what: documents with a street and no number
-    why: 25 documents; no other document of the sample teaches their street
+    why: >-
+      25 documents. A street can only be learned from other documents, and the units of a condominium share one: a
+      rule by street was tried, tied 7 of 1,253 held-out documents by itself, and in a second check by hand put all 7
+      condominium and split-off documents that print a number on another parcel than that number
   - what: lots newer than the list or gone from it
     why: "16 documents have a whole lot's number that the list does not have"
   - what: the mortgage a discharge pays off
@@ -49,12 +41,13 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
+  rules: 302276428
   half: held
   files: 59
   documents: 1253
   first_day: 2016-12-12
   last_day: 2026-10-29
-  files_checked: 118
+  files_checked: 124
   owners_as_of: null
   ties:
     stored_number:
@@ -99,46 +92,10 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: possible
-    same_street:
-      RELEASE:
-        documents: 489
-        printed: 477
-        one_parcel: 158
-        more_parcels: 0
-        no_single_fit: 0
-        checks:
-          stored_number: {right: 402, of: 407, unknown: 2, chance: 0.0}
-        verdict: links
-      MORTGAGE:
-        documents: 359
-        printed: 347
-        one_parcel: 182
-        more_parcels: 0
-        no_single_fit: 2
-        checks:
-          stored_number: {right: 393, of: 398, unknown: 7, chance: 0.0}
-        verdict: links
-      DEED:
-        documents: 259
-        printed: 252
-        one_parcel: 143
-        more_parcels: 0
-        no_single_fit: 2
-        checks:
-          stored_number: {right: 289, of: 292, unknown: 4, chance: 0.0}
-        verdict: links
-      ASSIGNMENT:
-        documents: 42
-        printed: 42
-        one_parcel: 19
-        more_parcels: 0
-        no_single_fit: 0
-        checks:
-          stored_number: {right: 34, of: 34, unknown: 1, chance: 0.0}
-        verdict: possible
+  alone: {}
   first_rule:
-    RELEASE: {documents: 489, tied: 431, same_street: 1, stored_number: 430}
-    MORTGAGE: {documents: 359, tied: 323, printed_number: 2, same_street: 3, stored_number: 318}
-    DEED: {documents: 259, tied: 223, same_street: 3, stored_number: 220}
+    RELEASE: {documents: 489, tied: 430, stored_number: 430}
+    MORTGAGE: {documents: 359, tied: 320, printed_number: 2, stored_number: 318}
+    DEED: {documents: 259, tied: 220, stored_number: 220}
     ASSIGNMENT: {documents: 42, tied: 39, stored_number: 39}
   citations: {}

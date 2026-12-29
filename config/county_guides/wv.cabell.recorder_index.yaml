@@ -161,6 +161,7 @@ not_possible:          # counts are from the even files
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
+  rules: 3601909163
   half: held
   files: 260
   documents: 89468
@@ -177,7 +178,7 @@ measured:
         more_parcels: 791
         no_single_fit: 0
         checks:
-          owner: {right: 411, of: 413, unknown: 123, chance: 0.0008}
+          owner: {right: 401, of: 403, unknown: 133, chance: 0.0}
           printed_number: {right: 3528, of: 3587, unknown: 3759, chance: 0.0}
           printed_number_two_districts: {right: 1081, of: 1096, unknown: 6250, chance: 0.0}
           printed_sub: {right: 1118, of: 1174, unknown: 6172, chance: 0.0}
@@ -190,7 +191,7 @@ measured:
         more_parcels: 230
         no_single_fit: 1030
         checks:
-          owner: {right: 213, of: 219, unknown: 101, chance: 0.0}
+          owner: {right: 209, of: 214, unknown: 106, chance: 0.0}
           deed: {right: 3605, of: 3665, unknown: 2875, chance: 0.0}
           list_deed: {right: 3528, of: 3587, unknown: 2953, chance: 0.0}
           owners_deed_page: {right: 0, of: 1, unknown: 6539, chance: 0.0}
@@ -274,7 +275,7 @@ measured:
         more_parcels: 119
         no_single_fit: 0
         checks:
-          owner: {right: 85, of: 88, unknown: 13, chance: 0.0}
+          owner: {right: 80, of: 83, unknown: 18, chance: 0.0}
           deed: {right: 1240, of: 1303, unknown: 937, chance: 0.0}
           list_deed: {right: 1118, of: 1174, unknown: 1066, chance: 0.0}
           owners_deed_page: {right: 0, of: 2, unknown: 2238, chance: 0.0}
@@ -617,7 +618,7 @@ measured:
         more_parcels: 3
         no_single_fit: 0
         checks:
-          owner: {right: 2, of: 2, unknown: 1, chance: 0.0}
+          owner: {right: 1, of: 1, unknown: 2, chance: 0.0}
           deed: {right: 71, of: 76, unknown: 167, chance: 0.0}
           list_deed: {right: 69, of: 74, unknown: 169, chance: 0.0}
           printed_number: {right: 167, of: 172, unknown: 71, chance: 0.0}
@@ -810,6 +811,13 @@ measured:
           same_plat_lot: {right: 1, of: 1, unknown: 36, chance: 0.0}
           same_address: {right: 1, of: 1, unknown: 36, chance: 0.0}
         verdict: possible
+  alone:
+    printed_number:
+      owner: {right: 24, of: 26}
+      owners_deed_page: {right: 6, of: 7}
+    printed_number_two_districts:
+      owner: {right: 4, of: 4}
+      owners_deed_page: {right: 3, of: 3}
   first_rule:
     RELEASE: {documents: 22632, tied: 1041, cited: 979, owners_deed_page: 10, same_address: 52}
     DEED: {documents: 14101, tied: 12887, list_deed: 8137, owners_deed_page: 3, printed_number: 2957, printed_number_two_districts: 785, printed_sub: 936,

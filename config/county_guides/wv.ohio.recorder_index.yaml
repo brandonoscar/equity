@@ -59,6 +59,7 @@ not_possible:          # counts are from the even files of the spread sample
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
+  rules: 1475707639
   half: held
   files: 8
   documents: 1466
@@ -77,6 +78,7 @@ measured:
         checks:
           owner: {right: 13, of: 13, unknown: 7, chance: 0.0}
         verdict: possible
+  alone: {}
   first_rule:
     DEED: {documents: 206, tied: 125, list_deed: 125}
   citations:

@@ -24,15 +24,25 @@ ties:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
+  rules: 1238704423
   half: held
   files: 56
   documents: 9162
   first_day: 2016-12-12
   last_day: 2026-11-04
-  files_checked: 135
+  files_checked: 141
   owners_as_of: 2026-10-07
   ties:
     lot_in_number:
+      DEED:
+        documents: 2050
+        printed: 1719
+        one_parcel: 1463
+        more_parcels: 58
+        no_single_fit: 16
+        checks:
+          owner: {right: 611, of: 616, unknown: 418, chance: 0.0}
+        verdict: links
       RELEASE:
         documents: 1998
         printed: 1444
@@ -41,15 +51,6 @@ measured:
         no_single_fit: 11
         checks: {}
         verdict: possible
-      DEED:
-        documents: 2050
-        printed: 1719
-        one_parcel: 1463
-        more_parcels: 58
-        no_single_fit: 16
-        checks:
-          owner: {right: 623, of: 631, unknown: 403, chance: 0.0005}
-        verdict: links
       MORTGAGE:
         documents: 1928
         printed: 1700
@@ -141,20 +142,20 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: possible
-      LIS_PENDENS:
-        documents: 54
-        printed: 46
-        one_parcel: 40
-        more_parcels: 0
-        no_single_fit: 0
-        checks: {}
-        verdict: possible
       ASSIGNMENT_OF_RENTS:
         documents: 54
         printed: 38
         one_parcel: 27
         more_parcels: 5
         no_single_fit: 2
+        checks: {}
+        verdict: possible
+      LIS_PENDENS:
+        documents: 54
+        printed: 46
+        one_parcel: 40
+        more_parcels: 0
+        no_single_fit: 0
         checks: {}
         verdict: possible
       MECHANICS_LIEN:
@@ -189,9 +190,10 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: possible
+  alone: {}
   first_rule:
-    RELEASE: {documents: 1998, tied: 1321, lot_in_number: 1321}
     DEED: {documents: 2050, tied: 1521, lot_in_number: 1521}
+    RELEASE: {documents: 1998, tied: 1321, lot_in_number: 1321}
     MORTGAGE: {documents: 1928, tied: 1554, lot_in_number: 1554}
     ASSIGNMENT: {documents: 237, tied: 179, lot_in_number: 179}
     ABSTRACT_OF_JUDGMENT: {documents: 152, tied: 1, lot_in_number: 1}
@@ -203,8 +205,8 @@ measured:
     LEASE: {documents: 119, tied: 21, lot_in_number: 21}
     TRANSFER_ON_DEATH_DEED: {documents: 67, tied: 36, lot_in_number: 36}
     POWER_OF_ATTORNEY: {documents: 78, tied: 20, lot_in_number: 20}
-    LIS_PENDENS: {documents: 54, tied: 40, lot_in_number: 40}
     ASSIGNMENT_OF_RENTS: {documents: 54, tied: 32, lot_in_number: 32}
+    LIS_PENDENS: {documents: 54, tied: 40, lot_in_number: 40}
     MECHANICS_LIEN: {documents: 90, tied: 17, lot_in_number: 17}
     COURT_ORDER: {documents: 12, tied: 1, lot_in_number: 1}
     FIXTURE_FILING: {documents: 21, tied: 18, lot_in_number: 18}

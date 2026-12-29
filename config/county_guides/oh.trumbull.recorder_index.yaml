@@ -81,6 +81,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
+  rules: 146607485
   half: held
   files: 56
   documents: 5142
@@ -97,9 +98,8 @@ measured:
         more_parcels: 289
         no_single_fit: 0
         checks:
-          owner: {right: 1244, of: 1273, unknown: 233, chance: 0.0}
+          owner: {right: 1270, of: 1280, unknown: 226, chance: 0.0}
         verdict: links
-        tested_on: &id001 [MORTGAGE]
       MORTGAGE:
         documents: 1204
         printed: 1067
@@ -107,7 +107,7 @@ measured:
         more_parcels: 120
         no_single_fit: 0
         checks:
-          owner: {right: 1124, of: 1132, unknown: 95, chance: 0.0006}
+          owner: {right: 1125, of: 1133, unknown: 94, chance: 0.0}
         verdict: links
       RELEASE:
         documents: 1125
@@ -117,7 +117,7 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: links
-        tested_on: *id001
+        tested_on: &id001 [DEED, MORTGAGE]
       AFFIDAVIT:
         documents: 338
         printed: 316
@@ -265,7 +265,7 @@ measured:
         more_parcels: 2
         no_single_fit: 6
         checks:
-          owner: {right: 442, of: 459, unknown: 65, chance: 0.0}
+          owner: {right: 459, of: 465, unknown: 59, chance: 0.0007}
           printed_number: {right: 2629, of: 2652, unknown: 79, chance: 0.0}
         verdict: links
       MORTGAGE:
@@ -446,6 +446,9 @@ measured:
           printed_number: {right: 32, of: 32, chance: 0.0}
           same_lot: {right: 16, of: 16, unknown: 16, chance: 0.0}
         verdict: possible
+  alone:
+    same_lot:
+      owner: {right: 13, of: 13}
   first_rule:
     DEED: {documents: 1731, tied: 1706, printed_number: 1704, same_lot: 2}
     MORTGAGE: {documents: 1204, tied: 1085, printed_number: 1066, same_lot: 19}

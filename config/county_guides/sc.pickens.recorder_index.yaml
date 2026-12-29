@@ -130,6 +130,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
+  rules: 769870903
   half: held
   files: 1246
   documents: 99490
@@ -146,7 +147,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          owner: {right: 995, of: 1018, unknown: 350, chance: 0.0}
+          owner: {right: 972, of: 992, unknown: 376, chance: 0.0}
         verdict: possible
       RELEASE:
         documents: 20600
@@ -163,7 +164,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          owner: {right: 728, of: 736, unknown: 198, chance: 0.0005}
+          owner: {right: 729, of: 737, unknown: 197, chance: 0.0}
         verdict: links
       ASSIGNMENT:
         documents: 2783
@@ -273,7 +274,7 @@ measured:
         more_parcels: 0
         no_single_fit: 265
         checks:
-          owner: {right: 378, of: 384, unknown: 79, chance: 0.0017}
+          owner: {right: 375, of: 380, unknown: 83, chance: 0.0}
           stored_number: {right: 8457, of: 8567, unknown: 316, chance: 0.0}
         verdict: links
       RELEASE:
@@ -492,6 +493,11 @@ measured:
         checks:
           stored_number: {right: 18, of: 18, unknown: 36, chance: 0.0}
         verdict: possible
+  alone:
+    same_lot:
+      owner: {right: 33, of: 33}
+    its_loan:
+      owner: {right: 7, of: 7}
   first_rule:
     DEED: {documents: 29516, tied: 24591, same_lot: 316, stored_number: 24275}
     RELEASE: {documents: 20600, tied: 7475, its_loan: 6591, same_lot: 2, stored_number: 882}

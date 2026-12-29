@@ -19,7 +19,7 @@ not_possible:
     why: >-
       the list has no plat, lot, legal text, street or deed number. An earlier draft placed lots by the order of the parcel numbers inside a plat (parcel
       number minus lot number). That is an inference and was right only 83 to 86 times in 100, so it is not used
-  - what: releases of loans made before the index begins (end of December 2016)
+  - what: releases of loans made before the index begins (12 December 2016)
     why: 972 of the 2,513 releases with a usable number name a paper of 2016 or earlier; 243 of 2,770 releases have no number stored
   - what: the loan behind half of the assignments
     why: >-
@@ -35,6 +35,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
+  rules: 90153338
   half: held
   files: 65
   documents: 14639
@@ -43,6 +44,7 @@ measured:
   files_checked: 204
   owners_as_of: 2026-11-19
   ties: {}
+  alone: {}
   first_rule: {}
   citations:
     stored:

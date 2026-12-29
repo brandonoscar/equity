@@ -149,6 +149,7 @@ not_possible:  # counts are of the tuning half
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
+  rules: 1566219847
   half: held
   files: 20
   documents: 90151
@@ -167,8 +168,7 @@ measured:
         checks:
           street: {right: 88, of: 89, unknown: 39, chance: 0.0}
           street_bare: {right: 86, of: 87, unknown: 41, chance: 0.0}
-        verdict: links
-        tested_on: &id001 [MORTGAGE]
+        verdict: possible
       DEED:
         documents: 13578
         printed: 1723
@@ -179,8 +179,7 @@ measured:
           owner: {right: 42, of: 42, unknown: 12, chance: 0.0}
           street: {right: 125, of: 126, unknown: 1078, chance: 0.0}
           street_bare: {right: 123, of: 123, unknown: 1081, chance: 0.0}
-        verdict: links
-        tested_on: *id001
+        verdict: possible
       MORTGAGE:
         documents: 9283
         printed: 1744
@@ -201,8 +200,7 @@ measured:
         checks:
           street: {right: 84, of: 85, unknown: 30, chance: 0.0}
           street_bare: {right: 81, of: 83, unknown: 32, chance: 0.0}
-        verdict: links
-        tested_on: *id001
+        verdict: possible
       AFFIDAVIT:
         documents: 1411
         printed: 98
@@ -212,8 +210,7 @@ measured:
         checks:
           street: {right: 14, of: 14, unknown: 52, chance: 0.0}
           street_bare: {right: 12, of: 12, unknown: 54, chance: 0.0}
-        verdict: links
-        tested_on: *id001
+        verdict: possible
       POWER_OF_ATTORNEY:
         documents: 832
         printed: 26
@@ -223,8 +220,7 @@ measured:
         checks:
           street: {right: 6, of: 6, unknown: 10, chance: 0.0}
           street_bare: {right: 6, of: 6, unknown: 10, chance: 0.0}
-        verdict: links
-        tested_on: *id001
+        verdict: possible
       LIS_PENDENS:
         documents: 468
         printed: 9
@@ -234,8 +230,7 @@ measured:
         checks:
           street: {right: 3, of: 3, unknown: 1, chance: 0.0}
           street_bare: {right: 3, of: 3, unknown: 1, chance: 0.0}
-        verdict: links
-        tested_on: *id001
+        verdict: possible
       COURT_ORDER:
         documents: 448
         printed: 32
@@ -245,8 +240,7 @@ measured:
         checks:
           street: {right: 16, of: 16, unknown: 10, chance: 0.0}
           street_bare: {right: 14, of: 14, unknown: 12, chance: 0.0}
-        verdict: links
-        tested_on: *id001
+        verdict: possible
       MECHANICS_LIEN:
         documents: 202
         printed: 11
@@ -256,8 +250,7 @@ measured:
         checks:
           street: {right: 6, of: 6, unknown: 2, chance: 0.0}
           street_bare: {right: 5, of: 5, unknown: 3, chance: 0.0}
-        verdict: links
-        tested_on: *id001
+        verdict: possible
       STATUTORY_LIEN:
         documents: 87
         printed: 7
@@ -267,8 +260,7 @@ measured:
         checks:
           street: {right: 4, of: 6, unknown: 1, chance: 0.0}
           street_bare: {right: 4, of: 6, unknown: 1, chance: 0.0}
-        verdict: links
-        tested_on: *id001
+        verdict: possible
     street:
       RELEASE:
         documents: 32404
@@ -295,7 +287,7 @@ measured:
         more_parcels: 90
         no_single_fit: 15
         checks:
-          owner: {right: 47, of: 48, unknown: 33, chance: 0.0}
+          owner: {right: 52, of: 52, unknown: 29, chance: 0.0066}
           plat_lot: {right: 125, of: 126, unknown: 1279, chance: 0.0}
         verdict: possible
       MORTGAGE:
@@ -420,7 +412,7 @@ measured:
         more_parcels: 75
         no_single_fit: 25
         checks:
-          owner: {right: 43, of: 43, unknown: 27, chance: 0.0}
+          owner: {right: 47, of: 47, unknown: 23, chance: 0.0071}
           plat_lot: {right: 123, of: 123, unknown: 1154, chance: 0.0}
         verdict: possible
       MORTGAGE:
@@ -531,7 +523,8 @@ measured:
           plat_lot: {right: 112, of: 112, unknown: 149, chance: 0.0}
           street: {right: 182, of: 182, unknown: 79, chance: 0.0}
           street_bare: {right: 179, of: 179, unknown: 82, chance: 0.0}
-        verdict: links
+        verdict: possible
+        fails: alone
       EXECUTION:
         documents: 24299
         printed: 18
@@ -547,11 +540,12 @@ measured:
         more_parcels: 0
         no_single_fit: 56
         checks:
-          owner: {right: 88, of: 96, unknown: 27, chance: 0.0}
+          owner: {right: 89, of: 96, unknown: 27, chance: 0.0}
           plat_lot: {right: 1060, of: 1060, unknown: 1591, chance: 0.0}
           street: {right: 479, of: 482, unknown: 2169, chance: 0.0}
           street_bare: {right: 458, of: 460, unknown: 2191, chance: 0.0}
-        verdict: links
+        verdict: possible
+        fails: alone
       MORTGAGE:
         documents: 9283
         printed: 6972
@@ -563,7 +557,8 @@ measured:
           plat_lot: {right: 1184, of: 1184, unknown: 1290, chance: 0.0}
           street: {right: 2007, of: 2023, unknown: 451, chance: 0.0}
           street_bare: {right: 1937, of: 1956, unknown: 518, chance: 0.0}
-        verdict: links
+        verdict: possible
+        fails: alone
       ASSIGNMENT:
         documents: 4138
         printed: 1266
@@ -574,7 +569,8 @@ measured:
           plat_lot: {right: 108, of: 108, unknown: 262, chance: 0.0}
           street: {right: 289, of: 290, unknown: 80, chance: 0.0}
           street_bare: {right: 270, of: 272, unknown: 98, chance: 0.0}
-        verdict: links
+        verdict: possible
+        fails: alone
       AFFIDAVIT:
         documents: 1411
         printed: 501
@@ -690,6 +686,11 @@ measured:
           street_bare: {right: 148, of: 149, unknown: 293, chance: 0.0}
           same_lot: {right: 60, of: 61, unknown: 381, chance: 0.0}
         verdict: links
+  alone:
+    street:
+      owner: {right: 99, of: 102}
+    same_lot:
+      owner: {right: 41, of: 51}
   first_rule:
     RELEASE: {documents: 32404, tied: 21612, cited_paper: 861, plat_lot: 128, same_lot: 43, street: 18962, street_bare: 1618}
     EXECUTION: {documents: 24299, tied: 11954, street: 10996, street_bare: 958}
@@ -713,8 +714,8 @@ measured:
         found: 23249
         several: 0
         checks:
-          same_name: {right: 2691, of: 2729, unknown: 20291, chance: 0.0007}
-          any_name: {right: 22944, of: 23018, unknown: 2, chance: 0.0013}
+          same_name: {right: 2691, of: 2720, unknown: 20300, chance: 0.0004}
+          any_name: {right: 22944, of: 22994, unknown: 26, chance: 0.0014}
           amount: {right: 18378, of: 18511, unknown: 4509, chance: 0.0002}
         verdict: links
       EXECUTION:
@@ -723,7 +724,7 @@ measured:
         found: 894
         several: 0
         checks:
-          same_name: {right: 724, of: 730, unknown: 150, chance: 0.0}
+          same_name: {right: 724, of: 729, unknown: 151, chance: 0.0}
           any_name: {right: 877, of: 880, chance: 0.0667}
           amount: {right: 667, of: 730, unknown: 150, chance: 0.0}
         verdict: possible
@@ -733,5 +734,5 @@ measured:
         found: 940
         several: 0
         checks:
-          any_name: {right: 813, of: 829, chance: 0.0173}
+          any_name: {right: 813, of: 827, unknown: 2, chance: 0.0182}
         verdict: links

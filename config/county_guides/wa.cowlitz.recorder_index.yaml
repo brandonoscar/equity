@@ -13,12 +13,13 @@ ties:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
+  rules: 2849006903
   half: held
   files: 61
   documents: 5351
   first_day: 2016-12-12
   last_day: 2026-10-05
-  files_checked: 110
+  files_checked: 117
   owners_as_of: 2026-11-05
   ties:
     printed_number:
@@ -47,7 +48,7 @@ measured:
         more_parcels: 96
         no_single_fit: 0
         checks:
-          owner: {right: 355, of: 359, unknown: 45, chance: 0.0009}
+          owner: {right: 353, of: 357, unknown: 47, chance: 0.0009}
         verdict: links
       SUBSTITUTE_TRUSTEE:
         documents: 694
@@ -104,6 +105,15 @@ measured:
         checks: {}
         verdict: links
         tested_on: *id001
+      POWER_OF_ATTORNEY:
+        documents: 38
+        printed: 22
+        one_parcel: 18
+        more_parcels: 3
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: *id001
       MODIFICATION:
         documents: 32
         printed: 32
@@ -118,15 +128,6 @@ measured:
         printed: 28
         one_parcel: 27
         more_parcels: 1
-        no_single_fit: 0
-        checks: {}
-        verdict: links
-        tested_on: *id001
-      POWER_OF_ATTORNEY:
-        documents: 38
-        printed: 22
-        one_parcel: 18
-        more_parcels: 3
         no_single_fit: 0
         checks: {}
         verdict: links
@@ -167,6 +168,7 @@ measured:
         checks: {}
         verdict: links
         tested_on: *id001
+  alone: {}
   first_rule:
     RELEASE: {documents: 1449, tied: 500, printed_number: 500}
     DEED_OF_TRUST: {documents: 1245, tied: 1219, printed_number: 1219}
@@ -177,9 +179,9 @@ measured:
     EASEMENT: {documents: 73, tied: 68, printed_number: 68}
     AFFIDAVIT: {documents: 42, tied: 38, printed_number: 38}
     RESTRICTIVE_COVENANT: {documents: 46, tied: 44, printed_number: 44}
+    POWER_OF_ATTORNEY: {documents: 38, tied: 21, printed_number: 21}
     MODIFICATION: {documents: 32, tied: 32, printed_number: 32}
     FIXTURE_FILING: {documents: 29, tied: 28, printed_number: 28}
-    POWER_OF_ATTORNEY: {documents: 38, tied: 21, printed_number: 21}
     NOTICE_OF_SALE: {documents: 18, tied: 17, printed_number: 17}
     ASSIGNMENT_OF_RENTS: {documents: 27, tied: 27, printed_number: 27}
     COURT_ORDER: {documents: 11, tied: 6, printed_number: 6}

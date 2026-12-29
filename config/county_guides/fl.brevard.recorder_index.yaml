@@ -193,6 +193,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
+  rules: 2968162353
   half: held
   files: 66
   documents: 54538
@@ -209,7 +210,7 @@ measured:
         more_parcels: 19
         no_single_fit: 0
         checks:
-          owner: {right: 5335, of: 5426, unknown: 1297, chance: 0.0001}
+          owner: {right: 5249, of: 5338, unknown: 1385, chance: 0.0001}
           lot: {right: 14321, of: 14434, unknown: 5116, chance: 0.0}
           unit: {right: 839, of: 848, unknown: 18702, chance: 0.0}
           unit_is_lot: {right: 445, of: 452, unknown: 19098, chance: 0.0}
@@ -356,7 +357,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          owner: {right: 5077, of: 5223, unknown: 1288, chance: 0.0001}
+          owner: {right: 4977, of: 5106, unknown: 1405, chance: 0.0}
           deed: {right: 14535, of: 14660, unknown: 9911, chance: 0.0}
           list_deed: {right: 14321, of: 14434, unknown: 10137, chance: 0.0}
         verdict: links
@@ -367,8 +368,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks: {}
-        verdict: links
-        tested_on: &id001 [DEED]
+        verdict: possible
       MORTGAGE:
         documents: 7035
         printed: 5619
@@ -376,9 +376,8 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          owner: {right: 3849, of: 3946, unknown: 713, chance: 0.0}
-        verdict: links
-        tested_on: *id001
+          owner: {right: 3855, of: 3951, unknown: 708, chance: 0.0}
+        verdict: possible
       AFFIDAVIT:
         documents: 3516
         printed: 1441
@@ -386,8 +385,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks: {}
-        verdict: links
-        tested_on: *id001
+        verdict: possible
       JUDGMENT_LIEN:
         documents: 1964
         printed: 6
@@ -395,8 +393,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks: {}
-        verdict: links
-        tested_on: *id001
+        verdict: possible
       STATUTORY_LIEN:
         documents: 1091
         printed: 485
@@ -405,8 +402,7 @@ measured:
         no_single_fit: 0
         checks:
           owner: {right: 576, of: 597, unknown: 158, chance: 0.0}
-        verdict: links
-        tested_on: *id001
+        verdict: possible
       ASSIGNMENT:
         documents: 1145
         printed: 246
@@ -414,8 +410,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks: {}
-        verdict: links
-        tested_on: *id001
+        verdict: possible
       FIXTURE_FILING:
         documents: 525
         printed: 334
@@ -424,8 +419,7 @@ measured:
         no_single_fit: 0
         checks:
           owner: {right: 357, of: 375, unknown: 172, chance: 0.0}
-        verdict: links
-        tested_on: *id001
+        verdict: possible
       MODIFICATION:
         documents: 396
         printed: 261
@@ -433,7 +427,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          owner: {right: 152, of: 163, unknown: 47, chance: 0.0}
+          owner: {right: 155, of: 163, unknown: 47, chance: 0.0}
         verdict: possible
       LIS_PENDENS:
         documents: 287
@@ -442,8 +436,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks: {}
-        verdict: links
-        tested_on: *id001
+        verdict: possible
       COURT_ORDER:
         documents: 317
         printed: 6
@@ -451,8 +444,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks: {}
-        verdict: links
-        tested_on: *id001
+        verdict: possible
       POWER_OF_ATTORNEY:
         documents: 373
         printed: 153
@@ -460,8 +452,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks: {}
-        verdict: links
-        tested_on: *id001
+        verdict: possible
       EASEMENT:
         documents: 153
         printed: 13
@@ -469,8 +460,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks: {}
-        verdict: links
-        tested_on: *id001
+        verdict: possible
       PARTIAL_RELEASE:
         documents: 217
         printed: 146
@@ -478,8 +468,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks: {}
-        verdict: links
-        tested_on: *id001
+        verdict: possible
       SUBORDINATION:
         documents: 77
         printed: 40
@@ -487,8 +476,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks: {}
-        verdict: links
-        tested_on: *id001
+        verdict: possible
       RESTRICTIVE_COVENANT:
         documents: 30
         printed: 4
@@ -496,8 +484,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks: {}
-        verdict: links
-        tested_on: *id001
+        verdict: possible
       LEASE:
         documents: 16
         printed: 1
@@ -505,8 +492,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks: {}
-        verdict: links
-        tested_on: *id001
+        verdict: possible
     unit:
       DEED:
         documents: 9854
@@ -515,7 +501,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          owner: {right: 285, of: 295, unknown: 89, chance: 0.0}
+          owner: {right: 283, of: 292, unknown: 92, chance: 0.0}
           deed: {right: 864, of: 875, unknown: 540, chance: 0.0}
           list_deed: {right: 839, of: 848, unknown: 567, chance: 0.0}
         verdict: links
@@ -526,8 +512,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks: {}
-        verdict: links
-        tested_on: &id002 [DEED]
+        verdict: possible
       MORTGAGE:
         documents: 7035
         printed: 140
@@ -536,8 +521,7 @@ measured:
         no_single_fit: 0
         checks:
           owner: {right: 88, of: 89, unknown: 27, chance: 0.0}
-        verdict: links
-        tested_on: *id002
+        verdict: possible
       AFFIDAVIT:
         documents: 3516
         printed: 50
@@ -545,8 +529,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks: {}
-        verdict: links
-        tested_on: *id002
+        verdict: possible
       JUDGMENT_LIEN:
         documents: 1964
         printed: 1
@@ -554,8 +537,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks: {}
-        verdict: links
-        tested_on: *id002
+        verdict: possible
       STATUTORY_LIEN:
         documents: 1091
         printed: 10
@@ -564,8 +546,7 @@ measured:
         no_single_fit: 0
         checks:
           owner: {right: 8, of: 9, unknown: 11, chance: 0.0}
-        verdict: links
-        tested_on: *id002
+        verdict: possible
       ASSIGNMENT:
         documents: 1145
         printed: 7
@@ -573,8 +554,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks: {}
-        verdict: links
-        tested_on: *id002
+        verdict: possible
       MODIFICATION:
         documents: 396
         printed: 3
@@ -583,8 +563,7 @@ measured:
         no_single_fit: 0
         checks:
           owner: {right: 1, of: 1, unknown: 1, chance: 0.0}
-        verdict: links
-        tested_on: *id002
+        verdict: possible
       LIS_PENDENS:
         documents: 287
         printed: 7
@@ -592,8 +571,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks: {}
-        verdict: links
-        tested_on: *id002
+        verdict: possible
       POWER_OF_ATTORNEY:
         documents: 373
         printed: 4
@@ -601,8 +579,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks: {}
-        verdict: links
-        tested_on: *id002
+        verdict: possible
       EASEMENT:
         documents: 153
         printed: 1
@@ -610,8 +587,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks: {}
-        verdict: links
-        tested_on: *id002
+        verdict: possible
       PARTIAL_RELEASE:
         documents: 217
         printed: 3
@@ -619,8 +595,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks: {}
-        verdict: links
-        tested_on: *id002
+        verdict: possible
     unit_is_lot:
       DEED:
         documents: 9854
@@ -629,10 +604,10 @@ measured:
         more_parcels: 0
         no_single_fit: 2
         checks:
-          owner: {right: 158, of: 167, unknown: 48, chance: 0.0}
+          owner: {right: 156, of: 164, unknown: 51, chance: 0.0}
           deed: {right: 448, of: 455, unknown: 244, chance: 0.0}
           list_deed: {right: 445, of: 452, unknown: 247, chance: 0.0}
-        verdict: possible
+        verdict: links
       RELEASE:
         documents: 9566
         printed: 57
@@ -749,7 +724,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          owner: {right: 408, of: 426, unknown: 88, chance: 0.0008}
+          owner: {right: 396, of: 413, unknown: 101, chance: 0.0}
           deed: {right: 1059, of: 1086, unknown: 639, chance: 0.0}
           list_deed: {right: 1033, of: 1057, unknown: 668, chance: 0.0}
         verdict: possible
@@ -802,7 +777,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          owner: {right: 2, of: 3, unknown: 6, chance: 0.0}
+          owner: {right: 3, of: 4, unknown: 5, chance: 0.0}
         verdict: possible
       MODIFICATION:
         documents: 396
@@ -853,7 +828,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          owner: {right: 127, of: 135, unknown: 57, chance: 0.0}
+          owner: {right: 128, of: 135, unknown: 57, chance: 0.0}
           deed: {right: 419, of: 429, unknown: 278, chance: 0.0}
           list_deed: {right: 408, of: 417, unknown: 290, chance: 0.0}
         verdict: possible
@@ -1225,10 +1200,10 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          owner: {right: 58, of: 65, unknown: 17, chance: 0.0}
+          owner: {right: 57, of: 64, unknown: 18, chance: 0.0}
           deed: {right: 158, of: 161, unknown: 80, chance: 0.0}
           list_deed: {right: 147, of: 150, unknown: 91, chance: 0.0}
-        verdict: links
+        verdict: possible
       RELEASE:
         documents: 9566
         printed: 6
@@ -1236,8 +1211,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks: {}
-        verdict: links
-        tested_on: &id003 [DEED]
+        verdict: possible
       MORTGAGE:
         documents: 7035
         printed: 30
@@ -1246,8 +1220,7 @@ measured:
         no_single_fit: 0
         checks:
           owner: {right: 15, of: 18, unknown: 6, chance: 0.0}
-        verdict: links
-        tested_on: *id003
+        verdict: possible
       AFFIDAVIT:
         documents: 3516
         printed: 6
@@ -1255,8 +1228,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks: {}
-        verdict: links
-        tested_on: *id003
+        verdict: possible
       STATUTORY_LIEN:
         documents: 1091
         printed: 1
@@ -1265,8 +1237,7 @@ measured:
         no_single_fit: 0
         checks:
           owner: {right: 1, of: 1, chance: 0.0}
-        verdict: links
-        tested_on: *id003
+        verdict: possible
       ASSIGNMENT:
         documents: 1145
         printed: 2
@@ -1274,8 +1245,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks: {}
-        verdict: links
-        tested_on: *id003
+        verdict: possible
       FIXTURE_FILING:
         documents: 525
         printed: 1
@@ -1284,8 +1254,7 @@ measured:
         no_single_fit: 0
         checks:
           owner: {right: 1, of: 1, unknown: 3, chance: 0.0}
-        verdict: links
-        tested_on: *id003
+        verdict: possible
       MODIFICATION:
         documents: 396
         printed: 1
@@ -1293,8 +1262,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks: {}
-        verdict: links
-        tested_on: *id003
+        verdict: possible
       LIS_PENDENS:
         documents: 287
         printed: 1
@@ -1302,8 +1270,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks: {}
-        verdict: links
-        tested_on: *id003
+        verdict: possible
       EASEMENT:
         documents: 153
         printed: 6
@@ -1311,8 +1278,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks: {}
-        verdict: links
-        tested_on: *id003
+        verdict: possible
     part_lot:
       DEED:
         documents: 9854
@@ -1321,7 +1287,7 @@ measured:
         more_parcels: 0
         no_single_fit: 148
         checks:
-          owner: {right: 193, of: 224, unknown: 76, chance: 0.0}
+          owner: {right: 185, of: 216, unknown: 84, chance: 0.0015}
           deed: {right: 600, of: 679, unknown: 461, chance: 0.0}
           list_deed: {right: 581, of: 656, unknown: 484, chance: 0.0}
         verdict: possible
@@ -1465,7 +1431,7 @@ measured:
         more_parcels: 0
         no_single_fit: 16
         checks:
-          owner: {right: 454, of: 485, unknown: 115, chance: 0.0}
+          owner: {right: 448, of: 477, unknown: 123, chance: 0.0}
           deed: {right: 1122, of: 1171, unknown: 983, chance: 0.0}
           list_deed: {right: 1093, of: 1137, unknown: 1017, chance: 0.0}
           unit: {right: 792, of: 803, unknown: 1351, chance: 0.0}
@@ -1555,7 +1521,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          owner: {right: 3, of: 3, unknown: 6, chance: 0.0}
+          owner: {right: 4, of: 4, unknown: 5, chance: 0.0}
           unit: {right: 6, of: 6, unknown: 24, chance: 0.0}
           unit_is_lot: {right: 5, of: 6, unknown: 24, chance: 0.0}
           section_unit: {right: 15, of: 15, unknown: 15, chance: 0.0}
@@ -1634,7 +1600,7 @@ measured:
         more_parcels: 0
         no_single_fit: 8
         checks:
-          owner: {right: 3879, of: 3977, unknown: 974, chance: 0.0002}
+          owner: {right: 3828, of: 3909, unknown: 1042, chance: 0.0}
           deed: {right: 10764, of: 10846, unknown: 7864, chance: 0.0}
           list_deed: {right: 10623, of: 10694, unknown: 8016, chance: 0.0}
           lot: {right: 18656, of: 18666, unknown: 44, chance: 0.0}
@@ -1655,7 +1621,7 @@ measured:
         more_parcels: 0
         no_single_fit: 5
         checks:
-          owner: {right: 3158, of: 3222, unknown: 598, chance: 0.0002}
+          owner: {right: 3164, of: 3227, unknown: 593, chance: 0.0}
           lot: {right: 14532, of: 14544, unknown: 54, chance: 0.0}
         verdict: links
       AFFIDAVIT:
@@ -1712,7 +1678,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          owner: {right: 105, of: 113, unknown: 39, chance: 0.0}
+          owner: {right: 108, of: 113, unknown: 39, chance: 0.0}
           lot: {right: 667, of: 667, unknown: 2, chance: 0.0}
         verdict: links
       LIS_PENDENS:
@@ -1876,6 +1842,11 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: possible
+  alone:
+    same_unit:
+      owner: {right: 14, of: 16}
+    same_plat_lot:
+      owner: {right: 14, of: 14}
   first_rule:
     DEED: {documents: 9854, tied: 8289, list_deed: 761, lot: 6002, part_lot: 262, part_lot_numbered: 46, same_plat_lot: 27, same_unit: 20, section_parcel: 139,
       section_parcel_with_lot: 7, section_pcl: 2, section_unit: 396, section_unit_no_dot: 72, unit: 347, unit_is_lot: 136, unit_no_dot: 72}

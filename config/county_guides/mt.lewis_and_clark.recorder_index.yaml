@@ -83,12 +83,13 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
+  rules: 3056772946
   half: held
   files: 59
   documents: 3989
   first_day: 2016-12-12
   last_day: 2022-12-23
-  files_checked: 255
+  files_checked: 258
   owners_as_of: 2026-11-24
   ties:
     geo_code:
@@ -99,7 +100,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          section: {right: 143, of: 145, unknown: 331, chance: 0.0092}
+          section: {right: 144, of: 146, unknown: 334, chance: 0.0161}
         verdict: possible
       DEED:
         documents: 749
@@ -144,7 +145,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          section: {right: 20, of: 21, unknown: 47, chance: 0.0}
+          section: {right: 20, of: 21, unknown: 48, chance: 0.0}
         verdict: possible
       AFFIDAVIT:
         documents: 93
@@ -194,12 +195,12 @@ measured:
       MORTGAGE:
         documents: 826
         printed: 636
-        one_parcel: 62
+        one_parcel: 63
         more_parcels: 0
         no_single_fit: 0
         checks:
-          section: {right: 38, of: 38, unknown: 201, chance: 0.0741}
-          geo_code: {right: 106, of: 107, unknown: 132, chance: 0.0}
+          section: {right: 39, of: 39, unknown: 203, chance: 0.0261}
+          geo_code: {right: 106, of: 107, unknown: 135, chance: 0.0}
         verdict: possible
       DEED:
         documents: 749
@@ -208,8 +209,8 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          section: {right: 43, of: 43, unknown: 174, chance: 0.0078}
-          geo_code: {right: 13, of: 13, unknown: 204, chance: 0.0}
+          section: {right: 45, of: 45, unknown: 178, chance: 0.015}
+          geo_code: {right: 13, of: 13, unknown: 210, chance: 0.0}
         verdict: possible
       SUBSTITUTE_TRUSTEE:
         documents: 408
@@ -218,8 +219,8 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          section: {right: 37, of: 37, unknown: 122, chance: 0.027}
-          geo_code: {right: 31, of: 31, unknown: 128, chance: 0.0}
+          section: {right: 37, of: 37, unknown: 129, chance: 0.027}
+          geo_code: {right: 31, of: 31, unknown: 135, chance: 0.0}
         verdict: possible
       HOMESTEAD_DECLARATION:
         documents: 249
@@ -228,7 +229,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          section: {right: 21, of: 21, unknown: 79, chance: 0.0328}
+          section: {right: 21, of: 21, unknown: 82, chance: 0.0328}
         verdict: possible
       RELEASE:
         documents: 132
@@ -237,7 +238,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          section: {right: 8, of: 8, unknown: 21, chance: 0.0}
+          section: {right: 8, of: 8, unknown: 23, chance: 0.0}
         verdict: possible
       ASSIGNMENT:
         documents: 85
@@ -354,8 +355,8 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          section: {right: 78, of: 79, unknown: 58, chance: 0.0129}
-          geo_code: {right: 58, of: 58, unknown: 79, chance: 0.0}
+          section: {right: 79, of: 80, unknown: 59, chance: 0.0254}
+          geo_code: {right: 58, of: 58, unknown: 81, chance: 0.0}
         verdict: possible
       DEED:
         documents: 749
@@ -364,8 +365,8 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          section: {right: 65, of: 65, unknown: 41, chance: 0.0104}
-          geo_code: {right: 6, of: 6, unknown: 100, chance: 0.0}
+          section: {right: 67, of: 67, unknown: 41, chance: 0.0202}
+          geo_code: {right: 6, of: 6, unknown: 102, chance: 0.0}
         verdict: possible
       SUBSTITUTE_TRUSTEE:
         documents: 408
@@ -374,8 +375,8 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          section: {right: 52, of: 53, unknown: 26, chance: 0.0064}
-          geo_code: {right: 18, of: 18, unknown: 61, chance: 0.0}
+          section: {right: 52, of: 53, unknown: 27, chance: 0.0064}
+          geo_code: {right: 18, of: 18, unknown: 62, chance: 0.0}
         verdict: possible
       HOMESTEAD_DECLARATION:
         documents: 249
@@ -384,7 +385,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          section: {right: 30, of: 31, unknown: 15, chance: 0.0}
+          section: {right: 30, of: 31, unknown: 16, chance: 0.0}
         verdict: possible
       RELEASE:
         documents: 132
@@ -393,7 +394,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          section: {right: 9, of: 9, unknown: 2, chance: 0.0}
+          section: {right: 10, of: 10, unknown: 3, chance: 0.0}
         verdict: possible
       ASSIGNMENT:
         documents: 85
@@ -511,10 +512,10 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          section: {right: 19, of: 19, unknown: 21, chance: 0.0}
-          geo_code: {right: 1, of: 1, unknown: 39, chance: 0.0}
-          same_land: {right: 31, of: 31, unknown: 9, chance: 0.0}
-          same_tract: {right: 19, of: 19, unknown: 21, chance: 0.0}
+          section: {right: 19, of: 19, unknown: 22, chance: 0.0}
+          geo_code: {right: 1, of: 1, unknown: 40, chance: 0.0}
+          same_land: {right: 32, of: 32, unknown: 9, chance: 0.0}
+          same_tract: {right: 19, of: 19, unknown: 22, chance: 0.0}
         verdict: possible
       RELEASE:
         documents: 132
@@ -561,8 +562,9 @@ measured:
           same_land: {right: 1, of: 1, chance: 0.0}
           same_tract: {right: 1, of: 1, chance: 0.0}
         verdict: possible
+  alone: {}
   first_rule:
-    MORTGAGE: {documents: 826, tied: 152, geo_code: 112, same_land: 32, same_tract: 8}
+    MORTGAGE: {documents: 826, tied: 153, geo_code: 112, same_land: 33, same_tract: 8}
     DEED: {documents: 749, tied: 63, geo_code: 6, same_land: 49, same_tract: 8}
     SUBSTITUTE_TRUSTEE: {documents: 408, tied: 45, cited_paper: 1, geo_code: 9, same_land: 29, same_tract: 6}
     HOMESTEAD_DECLARATION: {documents: 249, tied: 26, geo_code: 2, same_land: 21, same_tract: 3}
@@ -582,7 +584,7 @@ measured:
         found: 49
         several: 0
         checks:
-          any_name: {right: 12, of: 13, unknown: 158, chance: 0.0263}
+          any_name: {right: 12, of: 13, unknown: 160, chance: 0.0263}
         verdict: possible
       RELEASE:
         documents: 132
@@ -614,5 +616,5 @@ measured:
         found: 1
         several: 0
         checks:
-          any_name: {right: 1, of: 1, unknown: 9, chance: 0.0}
+          any_name: {right: 1, of: 1, unknown: 10, chance: 0.0}
         verdict: possible

@@ -62,6 +62,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
+  rules: 2890819432
   half: held
   files: 56
   documents: 11608
@@ -75,10 +76,10 @@ measured:
         documents: 3830
         printed: 3601
         one_parcel: 983
-        more_parcels: 79
-        no_single_fit: 14
+        more_parcels: 77
+        no_single_fit: 16
         checks:
-          owner: {right: 1294, of: 1308, unknown: 415, chance: 0.0}
+          owner: {right: 1291, of: 1303, unknown: 415, chance: 0.0}
         verdict: links
     cited_loan:
       RELEASE:
@@ -97,8 +98,9 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: possible
+  alone: {}
   first_rule:
-    DEED: {documents: 3830, tied: 1062, sales_list: 1062}
+    DEED: {documents: 3830, tied: 1060, sales_list: 1060}
   citations:
     stored:
       RELEASE:

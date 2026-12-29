@@ -28,12 +28,13 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
+  rules: 3130929382
   half: held
   files: 60
   documents: 8517
   first_day: 1987-12-14
   last_day: 2026-04-28
-  files_checked: 77
+  files_checked: 82
   owners_as_of: null
   ties:
     stored_number:
@@ -53,6 +54,7 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: possible
+  alone: {}
   first_rule:
     DEED: {documents: 1875, tied: 372, stored_number: 372}
     AFFIDAVIT: {documents: 132, tied: 27, stored_number: 27}

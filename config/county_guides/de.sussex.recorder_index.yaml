@@ -173,6 +173,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
+  rules: 4143953083
   half: held
   files: 65
   documents: 14855
@@ -189,7 +190,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          owner: {right: 2479, of: 2665, unknown: 978, chance: 0.0014}
+          owner: {right: 2444, of: 2621, unknown: 1022, chance: 0.0003}
           deed: {right: 4963, of: 5004, unknown: 2951, chance: 0.0}
           list_deed: {right: 4750, of: 4783, unknown: 3172, chance: 0.0}
         verdict: possible
@@ -313,7 +314,7 @@ measured:
         more_parcels: 73
         no_single_fit: 0
         checks:
-          owner: {right: 2291, of: 2298, unknown: 512, chance: 0.001}
+          owner: {right: 2280, of: 2287, unknown: 523, chance: 0.0006}
           number_column: {right: 4750, of: 4783, unknown: 1106, chance: 0.0}
           number_in_text: {right: 834, of: 854, unknown: 5035, chance: 0.0}
         verdict: links
@@ -325,7 +326,7 @@ measured:
         more_parcels: 0
         no_single_fit: 16
         checks:
-          owner: {right: 847, of: 877, unknown: 129, chance: 0.0107}
+          owner: {right: 839, of: 867, unknown: 139, chance: 0.0042}
           deed: {right: 1532, of: 1591, unknown: 809, chance: 0.0}
           number_column: {right: 2108, of: 2169, unknown: 231, chance: 0.0}
           number_in_text: {right: 172, of: 196, unknown: 2204, chance: 0.0}
@@ -377,12 +378,12 @@ measured:
         more_parcels: 0
         no_single_fit: 1
         checks:
-          owner: {right: 31, of: 101, unknown: 120, chance: 0.0}
+          owner: {right: 24, of: 94, unknown: 127, chance: 0.0}
           deed: {right: 43, of: 44, unknown: 559, chance: 0.0}
           number_column: {right: 546, of: 550, unknown: 53, chance: 0.0}
           number_in_text: {right: 39, of: 40, unknown: 563, chance: 0.0}
           list_deed: {right: 43, of: 44, unknown: 559, chance: 0.0}
-        verdict: links
+        verdict: possible
       MORTGAGE:
         documents: 3331
         printed: 395
@@ -392,7 +393,7 @@ measured:
         checks:
           owner: {right: 19, of: 74, unknown: 103, chance: 0.0}
           number_column: {right: 461, of: 470, unknown: 12, chance: 0.0}
-        verdict: links
+        verdict: possible
       FIXTURE_FILING:
         documents: 295
         printed: 3
@@ -431,6 +432,9 @@ measured:
         checks:
           number_column: {right: 46, of: 47, unknown: 5, chance: 0.0}
         verdict: possible
+  alone:
+    list_deed:
+      owner: {right: 15, of: 15}
   first_rule:
     DEED: {documents: 4361, tied: 4288, list_deed: 38, number_column: 3546, number_in_text: 696, same_lot: 4, same_unit: 4}
     RELEASE: {documents: 3009, tied: 2446, cited_loan: 3, number_column: 2411, number_in_text: 32}

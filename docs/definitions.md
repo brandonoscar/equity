@@ -759,7 +759,8 @@ written to `data/lake/<recorder source>/instrument_parcel/county_guides.parquet`
   parcel roll. A key that two parcels of the county share links nothing.
 - `method` `assessor_deed_ref`: a second stored source of the same county (an assessor's sales
   list) holds this very paper, by its number or its book and page, with its parcel. The document
-  must be the only one of the index with that number or place.
+  must be the only one of the index with that number or place, and the second source must date the
+  paper within 366 days of the index (book numbers start again).
 
 Only current rolls and sales lists are read. A document takes the parcels of the first rule of its
 guide that gives it any; a stored link of the same document and parcel is not repeated. `evidence`
@@ -769,8 +770,12 @@ holds `rule` (`county_guide.<rule>@1`), `key` (what both sides hold), `parcel_so
 The rows of a rule are written for a document type only when the guide's `measured` block calls it
 `links`: on held-out files, over 150 or more documents that something other than the rule can check,
 at least 98 in 100 of its parcels were right after what chance alone would give is taken off, and no
-check of that size was under 95. A county's own printed number that passes on one type is read the
-same on its others, unless 20 or more of their own checks say under 95. A rule that reads a lot out
+check of that size was under 95 and none of 20 or more under 90. The documents that no earlier rule
+ties, the ones a rule adds, are also checked by themselves, and must not fall under the same two
+limits. A county's own printed number that passes on one type is read the same on its others, unless
+they have a check of their own: 150 or more documents, or 20 or more under 95. The figures carry the
+number of the rules they were measured with, and a guide whose rules changed since writes nothing. A
+county with a stored file missing on the machine is not run. A rule that reads a lot out
 of legal text (`same_lot`, `lot_in_number`, and a `number` rule marked `reads_lot`, whose key holds a
 printed lot or block) is legal-description matching, which needs an approved rule: it is measured,
 and written (`method` `legal_desc_rule`) only while `config/lot_rule.yaml` holds the day the owner
@@ -779,8 +784,13 @@ approved it. It holds none yet.
 `method` `notation` rows of `instrument_ref` (`.../instrument_ref/county_guides.parquet`) link a
 release, assignment or modification to the one earlier document of the same index whose number, or
 book and page, it prints, when the guide's citation rule passed the same test (the same person on
-both papers, or the same amount). A partial release has a row only with its own single parcel,
-which is its `scope_parcel_uid`. A pair the source already holds is not repeated.
+both papers, or the same amount). A partial release has a row only with its own single whole parcel,
+by a stored link or a rule that passed, which is its `scope_parcel_uid`. A pair the source already
+holds is not repeated. No row, because a loan wrongly read as paid looks like equity, for: a release
+that names less land than the loan (the loan has a parcel, or prints a number, that the release does
+not, or the release speaks of a part of a parcel); a partial release of a parcel that is not one of
+the loan's; two papers that both have parcels and none in common; and, for a type whose check by the
+owners' names passed, two papers whose owner sides have names and none in common.
 
 Provenance is the instrument's. No link says nothing about the parcel: the county may print none, or
 one that is not on the roll. Rewritten by each run; run it again after each recorder or roll build.

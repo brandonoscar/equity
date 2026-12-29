@@ -27,6 +27,7 @@ import yaml
 
 from equity.config import CONFIG_DIR
 from equity.county_guides import FOLDER, METHODS
+from equity.deed_links import load as deed_links
 from equity.geo import counties_in, norm_county_name
 
 PAGE = Path("docs/county_guides.md")
@@ -125,6 +126,16 @@ def paper_rows(guides: Mapping[str, Mapping[str, Any]]) -> Iterator[str]:
                 )
 
 
+def not_yet_linked(guides: Mapping[str, Mapping[str, Any]]) -> str:
+    """The counties whose `stored` column has deeds that no run writes yet."""
+    by_page = [s for s, g in guides.items() if any(r["kind"] == "list_deed" for r in g["ties"])]
+    names = ", ".join(county(s) for s in by_page if s not in deed_links()) or "none"
+    return (
+        "`stored` counts the deeds `equity.deed_links` ties by the page the owner list prints. "
+        f"Not in `config/deed_links.yaml` yet, so not written: {names}."
+    )
+
+
 def tables(config_dir: Path | None = None) -> str:
     folder = (config_dir or CONFIG_DIR) / FOLDER
     raw = {p.stem: yaml.safe_load(p.read_text()) for p in sorted(folder.glob("*.yaml"))}
@@ -134,6 +145,8 @@ def tables(config_dir: Path | None = None) -> str:
             "### Documents tied to a parcel, held-out half",
             "",
             *tie_rows(guides),
+            "",
+            not_yet_linked(guides),
             "",
             "### Papers tied to the earlier paper they name, held-out half",
             "",

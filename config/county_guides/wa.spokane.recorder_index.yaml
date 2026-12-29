@@ -61,6 +61,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
+  rules: 3531260250
   half: held
   files: 55
   documents: 23098
@@ -87,8 +88,7 @@ measured:
         no_single_fit: 0
         checks:
           printed_section: {right: 474, of: 485, unknown: 4114, chance: 0.0021}
-        verdict: links
-        tested_on: &id001 [DEED_OF_TRUST]
+        verdict: possible
       SUBSTITUTE_TRUSTEE:
         documents: 3080
         printed: 1
@@ -97,7 +97,7 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: links
-        tested_on: *id001
+        tested_on: &id001 [DEED_OF_TRUST]
       RELEASE:
         documents: 1207
         printed: 15
@@ -126,8 +126,7 @@ measured:
         no_single_fit: 0
         checks:
           printed_section: {right: 200, of: 206, unknown: 42, chance: 0.0049}
-        verdict: links
-        tested_on: *id001
+        verdict: possible
       POWER_OF_ATTORNEY:
         documents: 214
         printed: 114
@@ -300,6 +299,7 @@ measured:
         checks:
           printed_number: {right: 1, of: 1, unknown: 29, chance: 0.0}
         verdict: possible
+  alone: {}
   first_rule:
     DEED_OF_TRUST: {documents: 5202, tied: 5001, printed_number: 5001}
     DEED: {documents: 4395, tied: 4061, printed_number: 4061}

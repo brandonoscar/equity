@@ -121,3 +121,13 @@ def test_the_page_shows_the_figures_the_guides_carry() -> None:
     page = table.PAGE.read_text()
     shown = page.split(table.START)[1].split(table.END)[0].strip()
     assert shown == table.tables(), "run: uv run python -m equity.county_guide_table --write"
+
+
+def test_the_page_says_whose_deeds_are_not_linked_yet() -> None:
+    """`stored` counts deeds by the list's page: only a county in config/deed_links.yaml has
+    them written."""
+    by_page = {"ties": [{"id": "list_deed", "kind": "list_deed"}]}
+    said = table.not_yet_linked({"wv.cabell.recorder_index": by_page,
+                                 "ga.newton.recorder_index": by_page,
+                                 "pa.butler.recorder_index": _guide()})  # fmt: skip
+    assert said.endswith("so not written: Newton GA.")

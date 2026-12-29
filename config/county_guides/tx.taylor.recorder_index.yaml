@@ -41,6 +41,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
+  rules: 3241176806
   half: held
   files: 152
   documents: 12801
@@ -49,6 +50,7 @@ measured:
   files_checked: 152
   owners_as_of: 2026-11-19
   ties: {}
+  alone: {}
   first_rule: {}
   citations:
     printed_number:

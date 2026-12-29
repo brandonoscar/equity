@@ -2,10 +2,15 @@
 instrument_parcel rows (method book_page_xref) written beside the recorder source's own
 tables, so every reader of parcel links sees them. Exact comparisons, no AI.
 
+    uv run python -m equity.lake_sync pull-state --only nc.forsyth.recorder_index
+    uv run python -m equity.lake_sync pull-parts nc.forsyth.recorder_index
     uv run python -m equity.lake_sync pull-parts nc.statewide.parcels --tables owner_snapshot
     uv run python -m equity.deed_links run                    # every recorder configured
     uv run python -m equity.deed_links run --source nc.forsyth.recorder_index
     uv run python -m equity.lake_sync push --only nc.forsyth.recorder_index
+
+pull-state first: it brings the record of the index's finished parts. push stores the record it
+finds here, so without it the stored one would be lost.
 
 Rule deed_link.book_page, version 1 (config/deed_links.yaml):
   * A deed is a current instrument of a listed recorder source with a doc_type listed for it,
@@ -243,18 +248,46 @@ def write_batches(batches: Iterable[list[dict[str, Any]]], src: Path, table: str
                 out.unlink(missing_ok=True)
         finally:
             con.close()
-    counts_path = src / "_counts.json"
-    if counts_path.exists():
-        counts = json.loads(counts_path.read_text())
-        built = sum(json.loads(m.read_text())["counts"].get(table, 0)
-                    for m in (src / "_parts").glob("*.json"))  # fmt: skip
-        # another link builder's file in the same table (deed_links, equity.county_guides)
-        beside = [p.as_posix() for p in out.parent.glob("*_*.parquet") if p != out]
-        counts[table] = built + n + (_rows(beside) if beside else 0)
-        if not counts[table]:
-            del counts[table]
-        counts_path.write_text(json.dumps(counts, indent=2, sort_keys=True))
+    count_links(src, table)
     return n
+
+
+def count_links(src: Path, table: str) -> None:
+    """A finished build's _counts.json counts the rows of the link builders' files (deed_links,
+    equity.county_guides, equity.ref_links) with its own parts'. Without the parts' markers here
+    (pull-parts alone does not bring them) nothing says what the build holds: left as it is."""
+    counts_path, markers = src / "_counts.json", list((src / "_parts").glob("*.json"))
+    if not (counts_path.exists() and markers):
+        return
+    counts = json.loads(counts_path.read_text())
+    linked = [p.as_posix() for p in (src / table).glob("*_*.parquet")]
+    counts[table] = sum(json.loads(m.read_text())["counts"].get(table, 0) for m in markers) + (
+        _rows(linked) if linked else 0)  # fmt: skip
+    if not counts[table]:
+        del counts[table]
+    counts_path.write_text(json.dumps(counts, indent=2, sort_keys=True))
+
+
+def _keep_once(src: Path) -> None:
+    """Take the pairs of our file out of equity.county_guides', which leaves them out itself when
+    it runs after this: one row per document and parcel, whichever ran last."""
+    mine, other = (src / TABLE / f for f in (FILE, "county_guides.parquet"))
+    if not (mine.exists() and other.exists()):
+        return
+    part = other.with_suffix(".parquet.tmp")
+    with duckdb.connect() as con:
+        ours, theirs = (f"read_parquet('{p.as_posix()}')" for p in (mine, other))
+        con.execute(f"""CREATE TEMP TABLE kept AS SELECT o.* FROM {theirs} o
+            ANTI JOIN {ours} m USING (instrument_uid, parcel_uid)""")  # noqa: S608
+        left = con.execute("SELECT count(*) FROM kept").fetchall()[0][0]
+        con.execute(f"COPY (SELECT * FROM kept ORDER BY row_id) TO '{part.as_posix()}' "  # noqa: S608
+                    "(FORMAT PARQUET, COMPRESSION ZSTD)")  # fmt: skip
+    if left:
+        part.replace(other)
+    else:
+        part.unlink()
+        other.unlink()
+    count_links(src, TABLE)
 
 
 def run(lake: Path = LAKE, only: list[str] | None = None, log: Any = print) -> dict[str, int]:
@@ -265,6 +298,7 @@ def run(lake: Path = LAKE, only: list[str] | None = None, log: Any = print) -> d
             raise SystemExit(f"{source_id}: not in config/{CONFIG}")
         rows = links(lake, source_id, specs[source_id])
         written[source_id] = write(rows, lake / source_id)
+        _keep_once(lake / source_id)
         deeds, parcels = ({r[k] for r in rows} for k in ("instrument_uid", "parcel_uid"))
         state = "" if (lake / source_id / "_counts.json").exists() else (
             " (build not finished: run again when it is)")  # fmt: skip

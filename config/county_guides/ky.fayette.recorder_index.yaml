@@ -87,12 +87,13 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
+  rules: 2661267436
   half: held
   files: 61
   documents: 13263
   first_day: 2016-12-12
   last_day: 2026-11-10
-  files_checked: 133
+  files_checked: 140
   owners_as_of: null
   ties:
     printed_street:
@@ -160,19 +161,19 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: possible
-      AFFIDAVIT:
-        documents: 29
-        printed: 20
-        one_parcel: 19
-        more_parcels: 1
-        no_single_fit: 0
-        checks: {}
-        verdict: possible
       TAX_LIEN_FEDERAL:
         documents: 67
         printed: 1
         one_parcel: 1
         more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      AFFIDAVIT:
+        documents: 29
+        printed: 20
+        one_parcel: 19
+        more_parcels: 1
         no_single_fit: 0
         checks: {}
         verdict: possible
@@ -257,19 +258,19 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: possible
-      AFFIDAVIT:
-        documents: 29
-        printed: 20
-        one_parcel: 19
-        more_parcels: 1
-        no_single_fit: 0
-        checks: {}
-        verdict: possible
       TAX_LIEN_FEDERAL:
         documents: 67
         printed: 1
         one_parcel: 1
         more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      AFFIDAVIT:
+        documents: 29
+        printed: 20
+        one_parcel: 19
+        more_parcels: 1
         no_single_fit: 0
         checks: {}
         verdict: possible
@@ -297,29 +298,29 @@ measured:
         more_parcels: 4
         no_single_fit: 0
         checks:
-          printed_street: {right: 59, of: 59, unknown: 4, chance: 0.0}
-          street_name_alone: {right: 57, of: 57, unknown: 6, chance: 0.0}
+          printed_street: {right: 61, of: 61, unknown: 4, chance: 0.0}
+          street_name_alone: {right: 59, of: 59, unknown: 6, chance: 0.0}
         verdict: possible
       MORTGAGE:
         documents: 3024
         printed: 2638
-        one_parcel: 1321
+        one_parcel: 1338
         more_parcels: 3
         no_single_fit: 2
         checks:
-          printed_street: {right: 2547, of: 2552, unknown: 85, chance: 0.0}
-          street_name_alone: {right: 2551, of: 2556, unknown: 81, chance: 0.0}
-        verdict: links
+          printed_street: {right: 2681, of: 2687, unknown: 88, chance: 0.0}
+          street_name_alone: {right: 2685, of: 2691, unknown: 84, chance: 0.0}
+        verdict: possible
       DEED:
         documents: 2080
         printed: 1735
-        one_parcel: 1119
+        one_parcel: 1122
         more_parcels: 2
         no_single_fit: 1
         checks:
-          printed_street: {right: 2100, of: 2100, unknown: 292, chance: 0.0}
-          street_name_alone: {right: 2112, of: 2112, unknown: 280, chance: 0.0}
-        verdict: links
+          printed_street: {right: 2195, of: 2196, unknown: 296, chance: 0.0}
+          street_name_alone: {right: 2207, of: 2208, unknown: 284, chance: 0.0}
+        verdict: possible
       POWER_OF_ATTORNEY:
         documents: 312
         printed: 4
@@ -337,8 +338,8 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          printed_street: {right: 26, of: 26, chance: 0.0}
-          street_name_alone: {right: 26, of: 26, chance: 0.0}
+          printed_street: {right: 29, of: 29, unknown: 1, chance: 0.0}
+          street_name_alone: {right: 29, of: 29, unknown: 1, chance: 0.0}
         verdict: possible
       FIXTURE_FILING:
         documents: 56
@@ -357,8 +358,8 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          printed_street: {right: 15, of: 15, unknown: 1, chance: 0.0}
-          street_name_alone: {right: 15, of: 15, unknown: 1, chance: 0.0}
+          printed_street: {right: 16, of: 16, unknown: 1, chance: 0.0}
+          street_name_alone: {right: 16, of: 16, unknown: 1, chance: 0.0}
         verdict: possible
       MECHANICS_LIEN:
         documents: 35
@@ -374,12 +375,13 @@ measured:
       RELEASE:
         documents: 4574
         printed: 4571
-        one_parcel: 82
-        more_parcels: 7
+        one_parcel: 89
+        more_parcels: 8
         no_single_fit: 0
         checks:
-          printed_street: {right: 224, of: 225, unknown: 156, chance: 0.0}
-          street_name_alone: {right: 220, of: 221, unknown: 160, chance: 0.0}
+          printed_street: {right: 247, of: 248, unknown: 165, chance: 0.0}
+          street_name_alone: {right: 243, of: 244, unknown: 169, chance: 0.0}
+          same_lot: {right: 1, of: 1, unknown: 412, chance: 0.0}
         verdict: links
       ASSIGNMENT:
         documents: 254
@@ -392,8 +394,9 @@ measured:
           street_name_alone: {right: 17, of: 17, unknown: 12, chance: 0.0}
           same_lot: {right: 1, of: 1, unknown: 28, chance: 0.0}
         verdict: possible
+  alone: {}
   first_rule:
-    RELEASE: {documents: 4574, tied: 2224, cited_loan: 34, printed_street: 2151, street_name_alone: 39}
+    RELEASE: {documents: 4574, tied: 2230, cited_loan: 40, printed_street: 2151, street_name_alone: 39}
     MORTGAGE: {documents: 3024, tied: 2853, printed_street: 2806, same_lot: 8, street_name_alone: 39}
     DEED: {documents: 2080, tied: 1871, printed_street: 1778, same_lot: 47, street_name_alone: 46}
     STATUTORY_LIEN: {documents: 121, tied: 118, printed_street: 118}
@@ -401,8 +404,8 @@ measured:
     ASSIGNMENT: {documents: 254, tied: 180, cited_loan: 2, printed_street: 177, street_name_alone: 1}
     LIS_PENDENS: {documents: 63, tied: 59, printed_street: 59}
     FIXTURE_FILING: {documents: 56, tied: 41, printed_street: 39, same_lot: 1, street_name_alone: 1}
-    AFFIDAVIT: {documents: 29, tied: 20, printed_street: 20}
     TAX_LIEN_FEDERAL: {documents: 67, tied: 1, printed_street: 1}
+    AFFIDAVIT: {documents: 29, tied: 20, printed_street: 20}
     MECHANICS_LIEN: {documents: 35, tied: 30, printed_street: 27, street_name_alone: 3}
     LEASE: {documents: 10, tied: 4, printed_street: 4}
   citations:
@@ -410,11 +413,11 @@ measured:
       RELEASE:
         documents: 4574
         printed: 4571
-        found: 101
+        found: 111
         several: 0
         checks:
-          same_name: {right: 260, of: 265, unknown: 201, chance: 0.0}
-          any_name: {right: 453, of: 458, unknown: 8, chance: 0.0073}
+          same_name: {right: 260, of: 265, unknown: 243, chance: 0.0}
+          any_name: {right: 453, of: 458, unknown: 50, chance: 0.0073}
         verdict: links
       ASSIGNMENT:
         documents: 254

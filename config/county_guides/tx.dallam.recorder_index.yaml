@@ -1,0 +1,84 @@
+# How Dallam County, TX (Dalhart) prints the land on a recorded document. Format: docs/county_guides.md. The numbers in the examples are made up.
+# A deed prints a section or a town lot, or SEE INSTRUMENT. A release prints the number of the loan, in many ways of writing:
+#   #165432      165432      INST #165432 OPR      CLERK'S FILE #165432 OPR      #165432 & #165433      #165432 - $1,234.56      #165432 V153 P706
+# The clerk numbers all papers in one row of six digits. The index begins on 12 December 2016 with number 171646.
+# The state's owner list has a running number, an owner, a mailing address and a value, and nothing that says section, block or lot. So this guide
+# ties no document to a parcel, and reads the number of the loan only.
+version: 1
+source_id: tx.dallam.recorder_index
+roll:
+  source_id: tx.statewide.parcels
+  county: "48111"
+ties: []
+citations:
+  - id: printed_number
+    why: a number of six digits that begins with 1 is the clerk's number. Amounts begin with $ and are not read
+    document: {pattern: '(?<![\d$./-])(?P<number>1\d{5})(?!\d|[./-]\d)'}
+    doc_types: {RELEASE: releases, PARTIAL_RELEASE: partial_release, ASSIGNMENT: assigns, MODIFICATION: modifies, EXTENSION: extends, SUBORDINATION: subordinates, SUBSTITUTE_TRUSTEE: substitutes_trustee}
+    amount: '\$ ?([\d,]+)'  # whole dollars: the lien says $150, its release $150.00
+checks: []
+# Counts below: the tuning half (even files) of the whole index, 3,624 documents, 12 December 2016 to 12 May 2022.
+not_possible:
+  - what: notices of trustee's sale
+    why: they have no number. All 25 in the index share one id in our storage (number 00000000000), so their names are mixed
+  - what: the parcel of any document
+    why: the index prints sections and town lots or SEE INSTRUMENT, and the list has no legal text, section, lot, street or deed number
+  - what: loans made before the index begins (number 171646)
+    why: 321 of 711 releases name only older numbers. Of the 206 that name a newer one, every one was found
+  - what: releases by volume and page
+    why: 110 of 711 print only the volume and page of an old paper, and the index stores neither
+  - what: releases that name no paper
+    why: 46 of 711 say SEE INSTRUMENT and 28 print land or a few words
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-29
+  rules: 3884731361
+  half: held
+  files: 630
+  documents: 3547
+  first_day: 2016-12-12
+  last_day: 2022-05-11
+  files_checked: 630
+  owners_as_of: 2026-11-19
+  ties: {}
+  alone: {}
+  first_rule: {}
+  citations:
+    printed_number:
+      RELEASE:
+        documents: 706
+        printed: 515
+        found: 226
+        several: 0
+        checks:
+          same_name: {right: 104, of: 117, unknown: 57, chance: 0.0086}
+          any_name: {right: 166, of: 172, unknown: 2, chance: 0.0175}
+          amount: {right: 18, of: 19, unknown: 155, chance: 0.0196}
+        verdict: possible
+      MODIFICATION:
+        documents: 85
+        printed: 61
+        found: 41
+        several: 0
+        checks:
+          same_name: {right: 35, of: 35, unknown: 4, chance: 0.0485}
+          any_name: {right: 39, of: 39, chance: 0.1316}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 77
+        printed: 30
+        found: 15
+        several: 0
+        checks:
+          any_name: {right: 13, of: 14, chance: 0.1026}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 43
+        printed: 33
+        found: 20
+        several: 0
+        checks:
+          same_name: {right: 14, of: 14, chance: 0.0278}
+          any_name: {right: 14, of: 14, chance: 0.0833}
+        verdict: possible

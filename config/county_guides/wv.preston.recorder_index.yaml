@@ -88,6 +88,7 @@ not_possible:          # counts are from the even files of the spread sample
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
+  rules: 900460887
   half: held
   files: 9
   documents: 1287
@@ -146,7 +147,7 @@ measured:
         more_parcels: 7
         no_single_fit: 0
         checks:
-          owner: {right: 8, of: 8, chance: 0.0}
+          owner: {right: 7, of: 7, unknown: 1, chance: 0.0}
           deed: {right: 598, of: 636, unknown: 364, chance: 0.0}
           list_deed: {right: 533, of: 569, unknown: 431, chance: 0.0}
         verdict: possible
@@ -166,6 +167,7 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: possible
+  alone: {}
   first_rule:
     DEED: {documents: 265, tied: 245, list_deed: 195, printed_number: 29, printed_sub: 21}
     TRANSFER_ON_DEATH_DEED: {documents: 24, tied: 19, printed_number: 10, printed_sub: 9}

@@ -122,81 +122,82 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
+  rules: 2982360727
   half: held
-  files: 12
-  documents: 78938
+  files: 16
+  documents: 102541
   first_day: 2017-04-03
   last_day: 2026-06-30
-  files_checked: 12
+  files_checked: 16
   owners_as_of: null
   ties:
     unit:
       MORTGAGE:
-        documents: 16282
-        printed: 1097
-        one_parcel: 992
-        more_parcels: 6
+        documents: 20724
+        printed: 1420
+        one_parcel: 1275
+        more_parcels: 11
         no_single_fit: 0
         checks: {}
         verdict: possible
       RELEASE:
-        documents: 16006
-        printed: 190
-        one_parcel: 136
-        more_parcels: 9
+        documents: 20575
+        printed: 242
+        one_parcel: 183
+        more_parcels: 11
         no_single_fit: 0
         checks: {}
         verdict: possible
       DEED:
-        documents: 12082
-        printed: 1314
-        one_parcel: 1176
-        more_parcels: 3
+        documents: 15850
+        printed: 1698
+        one_parcel: 1518
+        more_parcels: 5
         no_single_fit: 0
         checks: {}
         verdict: possible
       ASSIGNMENT:
-        documents: 3801
-        printed: 68
-        one_parcel: 65
-        more_parcels: 0
+        documents: 5243
+        printed: 84
+        one_parcel: 77
+        more_parcels: 2
         no_single_fit: 0
         checks: {}
         verdict: possible
       LIS_PENDENS:
-        documents: 1077
-        printed: 84
-        one_parcel: 68
+        documents: 1563
+        printed: 124
+        one_parcel: 103
         more_parcels: 1
         no_single_fit: 0
         checks: {}
         verdict: possible
       POWER_OF_ATTORNEY:
-        documents: 773
-        printed: 10
-        one_parcel: 8
+        documents: 1020
+        printed: 12
+        one_parcel: 10
         more_parcels: 0
         no_single_fit: 0
         checks: {}
         verdict: possible
       MODIFICATION:
-        documents: 725
-        printed: 33
-        one_parcel: 31
+        documents: 963
+        printed: 36
+        one_parcel: 33
         more_parcels: 0
         no_single_fit: 0
         checks: {}
         verdict: possible
       SUBORDINATION:
-        documents: 213
-        printed: 3
-        one_parcel: 1
+        documents: 252
+        printed: 6
+        one_parcel: 3
         more_parcels: 0
         no_single_fit: 0
         checks: {}
         verdict: possible
       EASEMENT:
-        documents: 155
+        documents: 214
         printed: 1
         one_parcel: 0
         more_parcels: 1
@@ -204,15 +205,15 @@ measured:
         checks: {}
         verdict: possible
       RESTRICTIVE_COVENANT:
-        documents: 94
-        printed: 11
-        one_parcel: 10
+        documents: 136
+        printed: 14
+        one_parcel: 13
         more_parcels: 0
         no_single_fit: 0
         checks: {}
         verdict: possible
       MECHANICS_LIEN:
-        documents: 90
+        documents: 113
         printed: 17
         one_parcel: 0
         more_parcels: 1
@@ -220,121 +221,122 @@ measured:
         checks: {}
         verdict: possible
       COURT_ORDER:
-        documents: 69
-        printed: 8
-        one_parcel: 7
+        documents: 89
+        printed: 9
+        one_parcel: 8
         more_parcels: 0
         no_single_fit: 0
         checks: {}
         verdict: possible
     lot:
       MORTGAGE:
-        documents: 16282
-        printed: 14207
-        one_parcel: 13289
-        more_parcels: 477
-        no_single_fit: 68
+        documents: 20724
+        printed: 18040
+        one_parcel: 16836
+        more_parcels: 619
+        no_single_fit: 91
         checks: {}
         verdict: possible
       RELEASE:
-        documents: 16006
-        printed: 3547
-        one_parcel: 3129
-        more_parcels: 176
-        no_single_fit: 40
+        documents: 20575
+        printed: 4598
+        one_parcel: 4045
+        more_parcels: 222
+        no_single_fit: 51
         checks: {}
         verdict: possible
       DEED:
-        documents: 12082
-        printed: 10770
-        one_parcel: 9911
-        more_parcels: 522
-        no_single_fit: 28
+        documents: 15850
+        printed: 14153
+        one_parcel: 12937
+        more_parcels: 699
+        no_single_fit: 39
         checks: {}
         verdict: possible
       ASSIGNMENT:
-        documents: 3801
-        printed: 903
-        one_parcel: 785
-        more_parcels: 45
-        no_single_fit: 8
+        documents: 5243
+        printed: 1175
+        one_parcel: 1017
+        more_parcels: 66
+        no_single_fit: 10
         checks: {}
         verdict: possible
       LIS_PENDENS:
-        documents: 1077
-        printed: 972
-        one_parcel: 900
-        more_parcels: 38
-        no_single_fit: 3
+        documents: 1563
+        printed: 1408
+        one_parcel: 1302
+        more_parcels: 60
+        no_single_fit: 7
         checks: {}
         verdict: possible
       POWER_OF_ATTORNEY:
-        documents: 773
-        printed: 101
-        one_parcel: 96
-        more_parcels: 3
-        no_single_fit: 0
+        documents: 1020
+        printed: 126
+        one_parcel: 119
+        more_parcels: 4
+        no_single_fit: 1
         checks: {}
         verdict: possible
       MODIFICATION:
-        documents: 725
-        printed: 586
-        one_parcel: 529
-        more_parcels: 31
-        no_single_fit: 4
+        documents: 963
+        printed: 786
+        one_parcel: 712
+        more_parcels: 40
+        no_single_fit: 7
         checks: {}
         verdict: possible
       SUBORDINATION:
-        documents: 213
-        printed: 159
-        one_parcel: 149
+        documents: 252
+        printed: 181
+        one_parcel: 169
         more_parcels: 5
-        no_single_fit: 0
+        no_single_fit: 1
         checks: {}
         verdict: possible
       EASEMENT:
-        documents: 155
-        printed: 154
-        one_parcel: 99
-        more_parcels: 44
+        documents: 214
+        printed: 213
+        one_parcel: 138
+        more_parcels: 62
         no_single_fit: 0
         checks: {}
         verdict: possible
       RESTRICTIVE_COVENANT:
-        documents: 94
-        printed: 79
-        one_parcel: 51
-        more_parcels: 16
+        documents: 136
+        printed: 117
+        one_parcel: 73
+        more_parcels: 28
         no_single_fit: 2
         checks: {}
         verdict: possible
       MECHANICS_LIEN:
-        documents: 90
-        printed: 67
-        one_parcel: 56
-        more_parcels: 4
-        no_single_fit: 0
+        documents: 113
+        printed: 85
+        one_parcel: 69
+        more_parcels: 5
+        no_single_fit: 2
         checks: {}
         verdict: possible
       COURT_ORDER:
-        documents: 69
-        printed: 59
-        one_parcel: 50
-        more_parcels: 8
+        documents: 89
+        printed: 77
+        one_parcel: 67
+        more_parcels: 9
         no_single_fit: 1
         checks: {}
         verdict: possible
+  alone: {}
   first_rule:
-    MORTGAGE: {documents: 16282, tied: 14761, lot: 13763, unit: 998}
-    RELEASE: {documents: 16006, tied: 3449, lot: 3304, unit: 145}
-    DEED: {documents: 12082, tied: 11609, lot: 10430, unit: 1179}
-    ASSIGNMENT: {documents: 3801, tied: 893, lot: 828, unit: 65}
-    LIS_PENDENS: {documents: 1077, tied: 1007, lot: 938, unit: 69}
-    POWER_OF_ATTORNEY: {documents: 773, tied: 107, lot: 99, unit: 8}
-    MODIFICATION: {documents: 725, tied: 591, lot: 560, unit: 31}
-    SUBORDINATION: {documents: 213, tied: 155, lot: 154, unit: 1}
-    EASEMENT: {documents: 155, tied: 144, lot: 143, unit: 1}
-    RESTRICTIVE_COVENANT: {documents: 94, tied: 77, lot: 67, unit: 10}
-    MECHANICS_LIEN: {documents: 90, tied: 61, lot: 60, unit: 1}
-    COURT_ORDER: {documents: 69, tied: 65, lot: 58, unit: 7}
+    MORTGAGE: {documents: 20724, tied: 18737, lot: 17451, unit: 1286}
+    RELEASE: {documents: 20575, tied: 4460, lot: 4266, unit: 194}
+    DEED: {documents: 15850, tied: 15156, lot: 13633, unit: 1523}
+    ASSIGNMENT: {documents: 5243, tied: 1158, lot: 1079, unit: 79}
+    LIS_PENDENS: {documents: 1563, tied: 1466, lot: 1362, unit: 104}
+    POWER_OF_ATTORNEY: {documents: 1020, tied: 133, lot: 123, unit: 10}
+    MODIFICATION: {documents: 963, tied: 785, lot: 752, unit: 33}
+    SUBORDINATION: {documents: 252, tied: 177, lot: 174, unit: 3}
+    EASEMENT: {documents: 214, tied: 201, lot: 200, unit: 1}
+    RESTRICTIVE_COVENANT: {documents: 136, tied: 114, lot: 101, unit: 13}
+    MECHANICS_LIEN: {documents: 113, tied: 75, lot: 74, unit: 1}
+    COURT_ORDER: {documents: 89, tied: 84, lot: 76, unit: 8}
   citations: {}

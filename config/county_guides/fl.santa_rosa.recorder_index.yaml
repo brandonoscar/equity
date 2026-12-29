@@ -153,6 +153,7 @@ not_possible:                      # counts from the 59 tuning days of the sampl
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
+  rules: 4246489941
   half: held
   files: 61
   documents: 10075
@@ -169,7 +170,7 @@ measured:
         more_parcels: 3
         no_single_fit: 0
         checks:
-          owner: {right: 1538, of: 1541, unknown: 723, chance: 0.0}
+          owner: {right: 1431, of: 1434, unknown: 830, chance: 0.0}
         verdict: links
       RELEASE:
         documents: 1942
@@ -291,7 +292,7 @@ measured:
         more_parcels: 2
         no_single_fit: 53
         checks:
-          owner: {right: 1223, of: 1232, unknown: 471, chance: 0.0}
+          owner: {right: 1167, of: 1176, unknown: 527, chance: 0.0}
           deed: {right: 3722, of: 3768, unknown: 7973, chance: 0.0}
           list_deed: {right: 3677, of: 3718, unknown: 8023, chance: 0.0}
         verdict: links
@@ -310,7 +311,7 @@ measured:
         more_parcels: 0
         no_single_fit: 35
         checks:
-          owner: {right: 1275, of: 1294, unknown: 235, chance: 0.0}
+          owner: {right: 1276, of: 1295, unknown: 234, chance: 0.0}
         verdict: links
       ASSIGNMENT:
         documents: 488
@@ -413,7 +414,7 @@ measured:
         more_parcels: 3
         no_single_fit: 74
         checks:
-          owner: {right: 1231, of: 1240, unknown: 479, chance: 0.0003}
+          owner: {right: 1175, of: 1184, unknown: 535, chance: 0.0}
           deed: {right: 3775, of: 3820, unknown: 8101, chance: 0.0}
           list_deed: {right: 3729, of: 3769, unknown: 8152, chance: 0.0}
         verdict: links
@@ -432,7 +433,7 @@ measured:
         more_parcels: 0
         no_single_fit: 51
         checks:
-          owner: {right: 1282, of: 1302, unknown: 239, chance: 0.0}
+          owner: {right: 1283, of: 1303, unknown: 238, chance: 0.0}
         verdict: links
       ASSIGNMENT:
         documents: 488
@@ -604,7 +605,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          owner: {right: 2, of: 2, chance: 0.0}
+          owner: {right: 1, of: 1, unknown: 1, chance: 0.0}
           deed: {right: 6, of: 6, unknown: 7, chance: 0.0}
           list_deed: {right: 6, of: 6, unknown: 7, chance: 0.0}
         verdict: possible
@@ -673,7 +674,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          owner: {right: 152, of: 158, unknown: 75, chance: 0.0}
+          owner: {right: 144, of: 149, unknown: 84, chance: 0.0}
           deed: {right: 0, of: 25, unknown: 1279, chance: 0.0}
           list_deed: {right: 0, of: 20, unknown: 1284, chance: 0.0}
         verdict: possible
@@ -692,7 +693,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          owner: {right: 800, of: 808, unknown: 151, chance: 0.0}
+          owner: {right: 801, of: 809, unknown: 150, chance: 0.0}
         verdict: links
       ASSIGNMENT:
         documents: 488
@@ -820,6 +821,13 @@ measured:
           lot: {right: 5, of: 5, unknown: 30, chance: 0.0}
           lot_few: {right: 6, of: 6, unknown: 29, chance: 0.0}
         verdict: possible
+  alone:
+    lot:
+      owner: {right: 1276, of: 1295}
+    lot_few:
+      owner: {right: 19, of: 20}
+    same_lot:
+      owner: {right: 56, of: 57}
   first_rule:
     DEED: {documents: 2069, tied: 1028, condo_unit: 4, condo_unit_4: 4, list_deed: 126, lot: 868, lot_few: 18, same_lot: 8}
     RELEASE: {documents: 1942, tied: 263, cited: 81, lot: 179, lot_few: 3}

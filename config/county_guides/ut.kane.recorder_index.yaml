@@ -42,12 +42,13 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
+  rules: 1148027316
   half: held
   files: 64
   documents: 1096
   first_day: 2017-01-11
   last_day: 2026-11-06
-  files_checked: 141
+  files_checked: 150
   owners_as_of: null
   ties:
     parcel_number:
@@ -127,6 +128,7 @@ measured:
         checks:
           parcel_number: {right: 2, of: 2, chance: 0.0}
         verdict: possible
+  alone: {}
   first_rule:
     DEED: {documents: 403, tied: 401, parcel_number: 401}
     DEED_OF_TRUST: {documents: 119, tied: 119, parcel_number: 119}
@@ -158,5 +160,5 @@ measured:
         found: 5
         several: 0
         checks:
-          any_name: {right: 2, of: 4, chance: 0.0909}
+          any_name: {right: 2, of: 3, unknown: 1, chance: 0.2222}
         verdict: possible

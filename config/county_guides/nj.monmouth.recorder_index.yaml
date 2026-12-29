@@ -151,6 +151,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
+  rules: 3352252235
   half: held
   files: 13
   documents: 28914
@@ -167,8 +168,7 @@ measured:
         more_parcels: 82
         no_single_fit: 69
         checks: {}
-        verdict: links
-        tested_on: &id001 [MORTGAGE, DEED]
+        verdict: possible
       MORTGAGE:
         documents: 4664
         printed: 4273
@@ -185,7 +185,7 @@ measured:
         more_parcels: 153
         no_single_fit: 370
         checks:
-          owner: {right: 574, of: 585, unknown: 201, chance: 0.0}
+          owner: {right: 558, of: 569, unknown: 217, chance: 0.0}
         verdict: links
       ASSIGNMENT:
         documents: 2712
@@ -194,8 +194,7 @@ measured:
         more_parcels: 23
         no_single_fit: 38
         checks: {}
-        verdict: links
-        tested_on: *id001
+        verdict: possible
       FIXTURE_FILING:
         documents: 1407
         printed: 1180
@@ -222,8 +221,7 @@ measured:
         no_single_fit: 18
         checks:
           owner: {right: 10, of: 10, unknown: 119, chance: 0.0}
-        verdict: links
-        tested_on: *id001
+        verdict: possible
       POWER_OF_ATTORNEY:
         documents: 711
         printed: 95
@@ -231,8 +229,7 @@ measured:
         more_parcels: 1
         no_single_fit: 10
         checks: {}
-        verdict: links
-        tested_on: *id001
+        verdict: possible
       MODIFICATION:
         documents: 679
         printed: 487
@@ -241,8 +238,7 @@ measured:
         no_single_fit: 15
         checks:
           owner: {right: 79, of: 80, unknown: 7, chance: 0.0}
-        verdict: links
-        tested_on: *id001
+        verdict: possible
       PARTIAL_RELEASE:
         documents: 664
         printed: 373
@@ -250,8 +246,7 @@ measured:
         more_parcels: 26
         no_single_fit: 139
         checks: {}
-        verdict: links
-        tested_on: *id001
+        verdict: possible
       SUBORDINATION:
         documents: 90
         printed: 58
@@ -259,8 +254,7 @@ measured:
         more_parcels: 8
         no_single_fit: 0
         checks: {}
-        verdict: links
-        tested_on: *id001
+        verdict: possible
       LEASE:
         documents: 78
         printed: 72
@@ -268,8 +262,7 @@ measured:
         more_parcels: 9
         no_single_fit: 1
         checks: {}
-        verdict: links
-        tested_on: *id001
+        verdict: possible
       MECHANICS_LIEN:
         documents: 77
         printed: 76
@@ -278,8 +271,7 @@ measured:
         no_single_fit: 2
         checks:
           owner: {right: 1, of: 1, unknown: 9, chance: 0.0}
-        verdict: links
-        tested_on: *id001
+        verdict: possible
       COURT_ORDER:
         documents: 75
         printed: 55
@@ -287,8 +279,7 @@ measured:
         more_parcels: 5
         no_single_fit: 2
         checks: {}
-        verdict: links
-        tested_on: *id001
+        verdict: possible
     unit:
       RELEASE:
         documents: 6627
@@ -314,7 +305,7 @@ measured:
         more_parcels: 2
         no_single_fit: 0
         checks:
-          owner: {right: 5, of: 5, unknown: 10, chance: 0.0}
+          owner: {right: 4, of: 4, unknown: 11, chance: 0.0}
         verdict: possible
       ASSIGNMENT:
         documents: 2712
@@ -389,6 +380,7 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: possible
+  alone: {}
   first_rule:
     RELEASE: {documents: 6627, tied: 1403, lot: 1399, unit: 4}
     MORTGAGE: {documents: 4664, tied: 3785, lot: 3777, unit: 8}

@@ -151,12 +151,13 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
+  rules: 3769016280
   half: held
   files: 73
   documents: 27140
   first_day: 1972-08-22
   last_day: 2026-09-03
-  files_checked: 171
+  files_checked: 178
   owners_as_of: 2026-11-20
   ties:
     stored_number:
@@ -167,10 +168,10 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          owner: {right: 6555, of: 6637, unknown: 1423, chance: 0.0002}
-          deed: {right: 10615, of: 10650, unknown: 1633, chance: 0.0}
+          owner: {right: 6514, of: 6574, unknown: 1486, chance: 0.0001}
+          deed: {right: 10609, of: 10644, unknown: 1639, chance: 0.0}
           deed_page: {right: 10270, of: 10292, unknown: 1991, chance: 0.0}
-          last_deed: {right: 10241, of: 10262, unknown: 2021, chance: 0.0}
+          last_deed: {right: 10235, of: 10256, unknown: 2027, chance: 0.0}
         verdict: links
       MORTGAGE:
         documents: 6862
@@ -204,8 +205,8 @@ measured:
         more_parcels: 0
         no_single_fit: 32
         checks:
-          owner: {right: 6036, of: 6069, unknown: 1014, chance: 0.0001}
-          stored_number: {right: 10270, of: 10292, unknown: 742, chance: 0.0}
+          owner: {right: 5977, of: 6009, unknown: 1074, chance: 0.0001}
+          stored_number: {right: 10270, of: 10292, unknown: 778, chance: 0.0}
         verdict: links
     last_deed:
       DEED:
@@ -215,8 +216,8 @@ measured:
         more_parcels: 32
         no_single_fit: 0
         checks:
-          owner: {right: 6021, of: 6054, unknown: 1012, chance: 0.0}
-          stored_number: {right: 10241, of: 10262, unknown: 742, chance: 0.0}
+          owner: {right: 5957, of: 5989, unknown: 1071, chance: 0.0001}
+          stored_number: {right: 10235, of: 10256, unknown: 778, chance: 0.0}
         verdict: links
     same_lot:
       DEED:
@@ -226,11 +227,11 @@ measured:
         more_parcels: 0
         no_single_fit: 2
         checks:
-          owner: {right: 327, of: 349, unknown: 125, chance: 0.001}
-          deed: {right: 313, of: 327, unknown: 518, chance: 0.0}
-          stored_number: {right: 678, of: 696, unknown: 149, chance: 0.0}
-          deed_page: {right: 315, of: 329, unknown: 516, chance: 0.0}
-          last_deed: {right: 313, of: 327, unknown: 518, chance: 0.0}
+          owner: {right: 342, of: 359, unknown: 116, chance: 0.0}
+          deed: {right: 313, of: 328, unknown: 523, chance: 0.0}
+          stored_number: {right: 678, of: 697, unknown: 154, chance: 0.0}
+          deed_page: {right: 315, of: 330, unknown: 521, chance: 0.0}
+          last_deed: {right: 313, of: 328, unknown: 523, chance: 0.0}
         verdict: possible
       MORTGAGE:
         documents: 6862
@@ -239,7 +240,7 @@ measured:
         more_parcels: 0
         no_single_fit: 2
         checks:
-          owner: {right: 1951, of: 1988, unknown: 450, chance: 0.0002}
+          owner: {right: 1956, of: 1992, unknown: 448, chance: 0.0}
         verdict: links
       RELEASE:
         documents: 4846
@@ -290,6 +291,11 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: possible
+  alone:
+    deed_page:
+      owner: {right: 12, of: 12}
+    same_lot:
+      owner: {right: 1956, of: 1992}
   first_rule:
     DEED: {documents: 9360, tied: 1694, deed_page: 581, last_deed: 14, same_lot: 116, stored_number: 983}
     MORTGAGE: {documents: 6862, tied: 624, same_lot: 620, stored_number: 4}

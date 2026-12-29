@@ -62,14 +62,16 @@ not_possible:          # counts are from the even files of the spread sample
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
+  rules: 3180661949
   half: held
   files: 3
   documents: 1211
   first_day: 2016-12-19
   last_day: 2023-08-11
-  files_checked: 109
+  files_checked: 112
   owners_as_of: 2025-07-01
   ties: {}
+  alone: {}
   first_rule: {}
   citations:
     trust_deed_book:
@@ -79,8 +81,8 @@ measured:
         found: 14
         several: 0
         checks:
-          same_name: {right: 394, of: 400, unknown: 1, chance: 0.0}
-          any_name: {right: 398, of: 401, chance: 0.0175}
+          same_name: {right: 394, of: 400, unknown: 24, chance: 0.0}
+          any_name: {right: 399, of: 401, unknown: 23, chance: 0.0317}
         verdict: links
       ASSIGNMENT:
         documents: 10
@@ -97,8 +99,8 @@ measured:
         found: 1
         several: 0
         checks:
-          same_name: {right: 9, of: 9, chance: 0.0}
-          any_name: {right: 9, of: 9, chance: 0.0769}
+          same_name: {right: 9, of: 9, unknown: 2, chance: 0.0}
+          any_name: {right: 9, of: 9, unknown: 2, chance: 0.0769}
         verdict: possible
       PARTIAL_RELEASE:
         documents: 2
@@ -107,7 +109,7 @@ measured:
         several: 0
         checks:
           same_name: {right: 21, of: 21, chance: 0.082}
-          any_name: {right: 21, of: 21, chance: 0.082}
+          any_name: {right: 21, of: 21, chance: 0.2131}
         verdict: possible
     tax_lien_book:
       RELEASE:
@@ -116,8 +118,8 @@ measured:
         found: 23
         several: 0
         checks:
-          any_name: {right: 708, of: 725, unknown: 3, chance: 0.0014}
-          amount: {right: 374, of: 377, unknown: 351, chance: 0.0}
+          any_name: {right: 708, of: 725, unknown: 6, chance: 0.0014}
+          amount: {right: 375, of: 378, unknown: 353, chance: 0.0}
         verdict: links
     judgment_book:
       RELEASE:
@@ -126,9 +128,9 @@ measured:
         found: 2
         several: 0
         checks:
-          same_name: {right: 25, of: 25, chance: 0.0676}
-          any_name: {right: 25, of: 25, chance: 0.0676}
-          amount: {right: 4, of: 5, unknown: 20, chance: 0.0}
+          same_name: {right: 25, of: 25, unknown: 6, chance: 0.0676}
+          any_name: {right: 25, of: 25, unknown: 6, chance: 0.0676}
+          amount: {right: 5, of: 6, unknown: 25, chance: 0.0}
         verdict: possible
       PARTIAL_RELEASE:
         documents: 2
@@ -144,8 +146,8 @@ measured:
         found: 0
         several: 0
         checks:
-          same_name: {right: 25, of: 26, unknown: 1, chance: 0.0132}
-          any_name: {right: 27, of: 27, chance: 0.1646}
+          same_name: {right: 25, of: 26, unknown: 2, chance: 0.0132}
+          any_name: {right: 27, of: 27, unknown: 1, chance: 0.1646}
         verdict: possible
       ASSIGNMENT:
         documents: 10
@@ -177,7 +179,7 @@ measured:
         found: 0
         several: 0
         checks:
-          any_name: {right: 26, of: 27, chance: 0.3165}
+          any_name: {right: 26, of: 27, unknown: 1, chance: 0.3165}
         verdict: possible
       ASSIGNMENT:
         documents: 10

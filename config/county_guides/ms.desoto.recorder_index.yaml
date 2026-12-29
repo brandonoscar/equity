@@ -64,6 +64,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
+  rules: 1963911897
   half: held
   files: 63
   documents: 8721
@@ -80,7 +81,7 @@ measured:
         more_parcels: 35
         no_single_fit: 0
         checks:
-          owner: {right: 1072, of: 1074, unknown: 316, chance: 0.0003}
+          owner: {right: 1068, of: 1070, unknown: 320, chance: 0.0003}
           printed_number: {right: 2018, of: 2028, unknown: 244, chance: 0.0}
         verdict: links
     printed_number:
@@ -100,7 +101,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          owner: {right: 1437, of: 1447, unknown: 259, chance: 0.0}
+          owner: {right: 1438, of: 1448, unknown: 258, chance: 0.0}
         verdict: links
       DEED:
         documents: 1849
@@ -109,7 +110,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          owner: {right: 1046, of: 1052, unknown: 368, chance: 0.0}
+          owner: {right: 1046, of: 1051, unknown: 369, chance: 0.0}
           deed: {right: 2098, of: 2110, unknown: 1390, chance: 0.0}
           stored_deed: {right: 2018, of: 2028, unknown: 1472, chance: 0.0}
         verdict: links
@@ -215,7 +216,7 @@ measured:
         more_parcels: 0
         no_single_fit: 4
         checks:
-          owner: {right: 1355, of: 1363, unknown: 235, chance: 0.0002}
+          owner: {right: 1356, of: 1364, unknown: 234, chance: 0.0002}
           printed_number: {right: 4252, of: 4260, unknown: 13, chance: 0.0}
         verdict: links
       DEED:
@@ -225,7 +226,7 @@ measured:
         more_parcels: 0
         no_single_fit: 5
         checks:
-          owner: {right: 984, of: 987, unknown: 334, chance: 0.0}
+          owner: {right: 983, of: 985, unknown: 336, chance: 0.0}
           deed: {right: 1975, of: 1981, unknown: 1309, chance: 0.0}
           stored_deed: {right: 1908, of: 1912, unknown: 1378, chance: 0.0}
           printed_number: {right: 3277, of: 3283, unknown: 7, chance: 0.0}
@@ -332,7 +333,7 @@ measured:
         more_parcels: 0
         no_single_fit: 4
         checks:
-          owner: {right: 908, of: 913, unknown: 185, chance: 0.0}
+          owner: {right: 909, of: 914, unknown: 184, chance: 0.0}
           printed_number: {right: 2738, of: 2743, unknown: 19, chance: 0.0}
         verdict: links
       DEED:
@@ -342,7 +343,7 @@ measured:
         more_parcels: 0
         no_single_fit: 3
         checks:
-          owner: {right: 797, of: 800, unknown: 247, chance: 0.0004}
+          owner: {right: 798, of: 800, unknown: 247, chance: 0.0}
           deed: {right: 1532, of: 1539, unknown: 952, chance: 0.0}
           stored_deed: {right: 1478, of: 1483, unknown: 1008, chance: 0.0}
           printed_number: {right: 2484, of: 2485, unknown: 6, chance: 0.0}
@@ -431,6 +432,13 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: possible
+  alone:
+    printed_number:
+      owner: {right: 1518, of: 1529}
+    plat_lot:
+      owner: {right: 2, of: 2}
+    same_lot:
+      owner: {right: 2, of: 2}
   first_rule:
     RELEASE: {documents: 2548, tied: 345, printed_number: 345}
     DEED_OF_TRUST: {documents: 2371, tied: 2088, plat_lot: 7, printed_number: 2075, same_lot: 6}

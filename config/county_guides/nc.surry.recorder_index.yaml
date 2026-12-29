@@ -76,5 +76,170 @@ not_possible:
     why: 1,492 of 2,310 releases name an older book, and so do 246 of 396 assignments
   - what: assignments of rents
     why: 84 of 396 assignments say only that; they name no loan
-  - what: requests for notice, notices, foreclosures and terminations
-    why: nearly all print the book and page of a loan, but they are stored as OTHER, a type that is not read for citations
+  - what: the codes REQUEST, NOTICE and FORECLOSURE
+    why: >-
+      most print a book and page, and nearly every one that could be looked up is a loan. They are stored as OTHER, a type that is not read for
+      citations. TERMINATION and AMENDMENT print a page too, but of an agreement or a declaration, not of a loan
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-29
+  rules: 4120389636
+  half: held
+  files: 239
+  documents: 9517
+  first_day: 2016-12-12
+  last_day: 2026-11-20
+  files_checked: 507
+  owners_as_of: 2026-05-21
+  ties:
+    list_deed:
+      DEED:
+        documents: 2502
+        printed: 2502
+        one_parcel: 1420
+        more_parcels: 181
+        no_single_fit: 0
+        checks:
+          owner: {right: 9, of: 9, unknown: 488, chance: 0.0}
+          street: {right: 32, of: 32, unknown: 3017, chance: 0.0}
+        verdict: possible
+      AFFIDAVIT:
+        documents: 100
+        printed: 100
+        one_parcel: 12
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 0, of: 1, unknown: 2, chance: 0.0}
+        verdict: possible
+      COURT_ORDER:
+        documents: 15
+        printed: 15
+        one_parcel: 1
+        more_parcels: 2
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+    street:
+      DEED:
+        documents: 2502
+        printed: 35
+        one_parcel: 22
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          deed: {right: 32, of: 32, unknown: 17, chance: 0.0}
+          list_deed: {right: 32, of: 32, unknown: 17, chance: 0.0}
+        verdict: possible
+      DEED_OF_TRUST:
+        documents: 1876
+        printed: 2
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      EASEMENT:
+        documents: 412
+        printed: 1
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 1
+        checks: {}
+        verdict: possible
+    plat_lot:
+      DEED:
+        documents: 2502
+        printed: 435
+        one_parcel: 34
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          deed: {right: 0, of: 1, unknown: 72, chance: 0.0}
+          list_deed: {right: 0, of: 1, unknown: 72, chance: 0.0}
+        verdict: possible
+      DEED_OF_TRUST:
+        documents: 1876
+        printed: 416
+        one_parcel: 165
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+    plat_acres:
+      DEED:
+        documents: 2502
+        printed: 376
+        one_parcel: 30
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      DEED_OF_TRUST:
+        documents: 1876
+        printed: 288
+        one_parcel: 116
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+  alone: {}
+  first_rule:
+    DEED: {documents: 2502, tied: 1667, list_deed: 1601, plat_acres: 25, plat_lot: 33, street: 8}
+    DEED_OF_TRUST: {documents: 1876, tied: 248, plat_acres: 82, plat_lot: 165, street: 1}
+    AFFIDAVIT: {documents: 100, tied: 12, list_deed: 12}
+    COURT_ORDER: {documents: 15, tied: 3, list_deed: 3}
+  citations:
+    printed_page:
+      RELEASE:
+        documents: 2240
+        printed: 2230
+        found: 265
+        several: 0
+        checks:
+          same_name: {right: 592, of: 594, unknown: 37, chance: 0.0022}
+          any_name: {right: 619, of: 620, unknown: 11, chance: 0.0178}
+        verdict: links
+      ASSIGNMENT:
+        documents: 312
+        printed: 232
+        found: 24
+        several: 0
+        checks:
+          any_name: {right: 63, of: 64, unknown: 2, chance: 0.0158}
+        verdict: possible
+      SUBSTITUTE_TRUSTEE:
+        documents: 73
+        printed: 73
+        found: 10
+        several: 0
+        checks:
+          any_name: {right: 22, of: 22, chance: 0.0317}
+        verdict: possible
+      MODIFICATION:
+        documents: 73
+        printed: 72
+        found: 13
+        several: 0
+        checks:
+          same_name: {right: 30, of: 31, unknown: 1, chance: 0.0}
+          any_name: {right: 29, of: 30, unknown: 2, chance: 0.0}
+        verdict: possible
+      SUBORDINATION:
+        documents: 30
+        printed: 24
+        found: 6
+        several: 0
+        checks:
+          any_name: {right: 13, of: 13, chance: 0.0}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 20
+        printed: 20
+        found: 4
+        several: 0
+        checks:
+          same_name: {right: 14, of: 14, chance: 0.0}
+          any_name: {right: 14, of: 14, chance: 0.1026}
+        verdict: possible
