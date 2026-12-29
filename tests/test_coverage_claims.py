@@ -151,14 +151,15 @@ def test_a_cut_answer_does_not_give_the_limit_as_the_count(db: Path) -> None:
     assert not text.startswith("Coverage: found 1 in"), text
 
 
-def test_a_coverage_connection_that_fails_never_costs_the_answer(
-    db: Path, monkeypatch: pytest.MonkeyPatch
+@pytest.mark.parametrize("fails", [2, 3])
+def test_a_later_connection_that_fails_never_costs_the_answer(
+    db: Path, monkeypatch: pytest.MonkeyPatch, fails: int
 ) -> None:
     real, calls = mcp_server.connect, [0]
 
     def flaky(*a: Any, **k: Any) -> Any:
         calls[0] += 1
-        if calls[0] == 3:  # the answer, the related names, then the coverage
+        if calls[0] == fails:  # after the answer: the related names and the coverage
             raise OSError("locked by a writer")
         return real(*a, **k)
 
@@ -213,7 +214,7 @@ def test_a_limit_below_one_is_refused_not_answered_with_nothing(db: Path) -> Non
 
 def test_a_full_answer_says_at_least_and_a_short_one_does_not(db: Path) -> None:
     for tool, args in (("address", {"address": "1 ELM TEST ST", "zip": "43001"}),
-                       ("category", {"category": "money_judgments", "state": "OH"})):  # fmt: skip
+                       ("search", {"name": ALPHA, "state": "OH"})):  # fmt: skip
         assert "found at least" not in ask(db, tool, args)
         assert "found at least" in ask(db, tool, {**args, "limit": 1})
 

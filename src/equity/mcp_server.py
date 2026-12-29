@@ -316,13 +316,14 @@ def related(name: str, a: dict[str, Any], result: Any, db: Path = DEFAULT_DB) ->
     answer is about no record. A failure here is said and never costs the answer itself."""
     if not result:
         return ""
-    con = connect(db, read_only=True)
     try:
-        return cx.related(con, _about(name, a, result, con))
+        con = connect(db, read_only=True)
+        try:
+            return cx.related(con, _about(name, a, result, con))
+        finally:
+            con.close()
     except Exception as exc:
         return f"Related names: not available for this answer ({type(exc).__name__})"
-    finally:
-        con.close()
 
 
 def coverage(name: str, a: dict[str, Any], result: Any, db: Path = DEFAULT_DB) -> str:
