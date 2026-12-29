@@ -652,9 +652,9 @@ debt word in the name, four are built: `la.terrebonne.adjudicated_properties`,
 
 ### Layer names inside county map services, 2026-12-29
 
-The search above read service names only. This one read the layer names inside 5,126 parcel, tax,
-housing and planning services on 381 of those servers; six more services failed, one server was
-not finished, and on the 24 largest only the first 45 such services were read. Only one debt list was new:
+The search above read service names only. This one read the layer names inside 5,917 parcel, tax,
+housing and planning services on 381 of those servers; ten more services failed and one server was
+not finished. Only one debt list was new:
 `ks.wyandotte.tax_sale_eligible`. The other debt-named layers are held already or are out:
 
 | Layer | Finding |
@@ -665,3 +665,5 @@ not finished, and on the 24 largest only the first 45 such services were read. O
 | Bemidji MN `Unpaid Connection Charges` (190) | charges due if a lot connects or is annexed, not past-due debts |
 | Greene MO delinquent lists | the lists bar any use the Collector has not authorized |
 | Utah County UT excess-fund lists (2014 to 2024) | not loaded: the site allows copying "for personal or informational use"; the owner chose on 2026-12-29 to skip them |
+| Weld CO county-held lien list (monthly workbook) | the site's notice: using its information "for personal or commercial purposes is prohibited" |
+| Union NC, Baltimore County MD, Scott IA, Chatham NC, Kings and Madera CA, Carver MN tax sale pages | a bot wall answers instead of the page; not retried |

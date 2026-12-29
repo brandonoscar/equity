@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (3751). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (3752). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -55,7 +55,7 @@ Cost model as the source rows state it: free (3751). Adapters never log in or pa
 | RI | 5 | 2 | 9 | 14 | parcels (1), recorder (1), sales (4), tax (2), other (1) | parcels (10), tax (2), business (1), other (1) |
 | SC | 46 | 40 | 91 | 0 | parcels (32), recorder (4), sales (21), court (4), tax (29), other (1) | — |
 | SD | 66 | 19 | 39 | 3 | parcels (18), sales (16), tax (2), other (3) | sales (2), tax (1) |
-| TN | 95 | 28 | 57 | 2 | parcels (9), recorder (1), sales (8), court (2), tax (30), other (7) | parcels (2) |
+| TN | 95 | 29 | 58 | 2 | parcels (9), recorder (1), sales (8), court (2), tax (30), other (8) | parcels (2) |
 | TX | 254 | 104 | 207 | 24 | parcels (76), recorder (39), sales (11), court (21), tax (30), other (30) | parcels (2), court (2), tax (2), liens (1), other (17) |
 | UT | 29 | 17 | 31 | 5 | parcels (9), recorder (9), tax (13) | parcels (2), court (1), tax (1), other (1) |
 | VA | 133 | 91 | 176 | 4 | parcels (79), sales (49), tax (37), other (11) | other (4) |
@@ -3134,6 +3134,7 @@ Cost model as the source rows state it: free (3751). Adapters never log in or pa
 | Hamilton County | 47065 | Tax | `tn.hamilton.personal_property_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Hamilton County | 47065 | Tax | `tn.hamilton.tax_sale_parcels` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Humphreys County | 47085 | Tax | `tn.waverly.city_delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Knox County | 47093 | Other | `tn.knox.excess_proceeds` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Lawrence County | 47099 | Tax | `tn.lawrence.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Loudon County | 47105 | Tax | `tn.loudon.city_delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Macon County | 47111 | Tax | `tn.macon.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |

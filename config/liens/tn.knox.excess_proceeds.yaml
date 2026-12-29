@@ -1,0 +1,69 @@
+source_id: tn.knox.excess_proceeds
+state: TN
+county_fips: "47093"   # Knox County TN (Knoxville)
+# Knox County TN Trustee, 'Tax Sale 25 - Final Results' (Chancery Court docket 210628-3, Report of
+# Sale, Exhibit CM-3): the parcels sold on June 2, 2026, with the trustee's file number, tax id,
+# property address, defendant (the owner sued for the tax), deed instrument, winning bidder, bid,
+# minimum bid and excess proceeds, and the redemption periods for the county and the city tax.
+# amount = the excess proceeds: the bid over the minimum bid, held by the court for the former owner
+# and other claimants (T.C.A. 67-5-2702). 195 parcels in the file and $3,471,467.20 of excess in its
+# own total. A parcel redeemed since, or excess paid out since, still shows here, and nothing in the
+# file says so. A parcel sold for its minimum bid has no excess and gives no row. The sale date is
+# printed on the Trustee's tax sale page, not in the file. Neither Tennessee parcel layer covers Knox
+# County, so tax_id matches no parcel yet. Debt kind: other.
+api: pdf
+url: https://trustee.knoxcounty.org/assets/pdfs/TaxSale25-FiNAL_RESULTS_PDF.pdf
+header: Tax ID No.
+pdf_blocks:
+  start: '^\s*\d{4,6}[A-Z]{0,2}-[0-9]'   # file number and tax id, read as one run ('3004-050')
+  drop: '^\s*Tax Sale 25|^\s*Docket No|^\s*Report of Sale|^\s*Exhibit|^\s*Page|TOTALS'
+  runs_on: '^[A-Z][A-Za-z &%]+$'   # the first line of a long name, printed above its row
+  run_sep: " "
+  line_sep: " "
+  regions:
+    file: [0, 70]
+    tax: [70, 113]
+    address: [113, 203]
+    owner: [203, 349]
+    instrument: [349, 400]
+    bidder: [427, 503]
+    bid: [503, 548]
+    minimum: [548, 588]
+    excess: [588, 630]
+    county: [665, 712]
+    city: [742, 9999]
+  fields:
+    file_number: {region: file, pattern: '^\s*(\d{1,3})\s*$'}
+    tax_id: {region: tax, pattern: '^\s*(\S+)\s*$'}
+    property_address: {region: address, pattern: '^\s*(.+?)\s*$'}
+    owner: {region: owner, pattern: '^\s*(.+?)\s*$'}
+    deed_instrument: {region: instrument, pattern: '^\s*(\d+)\s*$'}
+    winning_bidder: {region: bidder, pattern: '^\s*(.+?)\s*$'}
+    winning_bid: {region: bid, pattern: '(\$[0-9,]+\.\d{2})'}
+    minimum_bid: {region: minimum, pattern: '(\$[0-9,]+\.\d{2})'}
+    excess: {region: excess, pattern: '(\$[0-9,]+\.\d{2})'}
+    county_redemption: {region: county, pattern: '^\s*(\d+ \w+)\s*$'}
+    city_redemption: {region: city, pattern: '^\s*(\d+ \w+)\s*$'}
+  require: [file_number, tax_id, owner, excess]
+listed_on: sale_date
+list_date: "2026-06-02"
+date_field: sale_date
+uid: [file_number, tax_id]
+number: tax_id
+doc_type: OTHER
+doc_type_raw: Knox County TN tax sale 25 excess proceeds held for the former owner
+amount: excess
+positive_amount: true
+surplus: {sale_type: tax_deed, holder: clerk, winning_bid: winning_bid, held_on: sale_date}
+parties:
+  - {role: other, name: owner, cut_at: [" % "]}   # '% NAME' is care of; '&' pairs share a surname, so no split
+  - {role: other, const: Knox County TN Chancery Court Clerk and Master, person_names: false}
+property_address: {line1: property_address, state_const: TN}
+parcel: {kind: pin, field: tax_id, county_fips: "47093"}
+extra_pii: [owner, property_address, winning_bidder]
+terms:
+  url: https://trustee.knoxcounty.org/services/tax-sale
+  summary: "Knox County TN Trustee's own results file, a free text PDF linked from the tax sale page; no login, CAPTCHA or fee. No terms, licence or use limit on the page, in the file or in the sale's own terms and conditions (read 2026-12-29; those cover bidding only). trustee.knoxcounty.org/robots.txt answers a 404 page (no rules)."
+  checked_on: 2026-12-29
+  robots_checked_on: 2026-12-29
+  cost_model: free

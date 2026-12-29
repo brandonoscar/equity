@@ -600,6 +600,7 @@ rules:
             ak.juneau.delinquent_business_property_tax, mt.yellowstone.delinquent_taxes,
             id.kootenai.surplus_funds, id.shoshone.excess_funds,
             oh.fairfield.tax_sale_excess_funds, oh.athens.tax_sale_excess_funds,
+            tn.knox.excess_proceeds,
             tn.davidson.excess_proceeds, tn.cumberland.delinquent_tax_properties,
             de.superior_court.sheriff_sale_surplus,
             nj.atlantic_city.tax_sale, nj.camden_city.municipal_liens, nj.ewing.tax_sale,
