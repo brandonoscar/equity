@@ -196,7 +196,10 @@ def idx(tmp_path: Path, kinds: Path) -> duckdb.DuckDBPyConnection:
     con.execute("""CREATE TABLE leads AS SELECT 1 AS lead_id, 'OH' AS state,
         'TESTOWNER ALPHA SMITH' AS debtor_name, 'ALPHA SMITH TESTOWNER' AS name_key,
         ['oh.testcounty.recorder:d1'] AS debtor_refs, 2 AS deeds_after_debt,
-        DATE '2024-03-01' AS first_debt_on, 25000.0 AS debt_amount""")
+        DATE '2024-03-01' AS first_debt_on, 25000.0 AS debt_amount, 'B' AS grade
+        UNION ALL SELECT 2, 'OH', 'TESTOWNER BETA SMITH JR', 'BETA SMITH TESTOWNER',
+        ['oh.testcounty.recorder:d2'], 1, DATE '2024-03-01', 9000.0, 'reject'  -- the wrong SMITH
+        """)
     con.execute("""CREATE OR REPLACE TABLE m_transfer_flags AS SELECT 'OH' AS state,
         'd1' AS debtor_party_id, 'j1' AS debt_uid, DATE '2024-03-01' AS debt_on,
         'dd1' AS deed_uid, DATE '2025-01-01' AS deed_on, 10.0 AS consideration,

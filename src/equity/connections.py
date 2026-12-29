@@ -230,7 +230,7 @@ def _doc_type(d: dict[str, Any], a: str, b: str, dates: Iterable[date]) -> tuple
     if b == "trustee":
         return "trustee", ""
     if a in quiet or b in quiet:
-        return "not_followed_party", ""
+        return ("not_followed_party" if b in quiet else "named_with_it"), ""
     kind = d["doc_type"]
     if kind in cfg["debt_doc_types"] or kind in cfg["loan_doc_types"]:
         if a in owing and b in owing:
@@ -263,7 +263,7 @@ def _case_type(a: str, b: str, bankrupt: bool) -> str:
     if b == "trustee":
         return "trustee"
     if a in quiet or b in quiet:
-        return "not_followed_party"
+        return "not_followed_party" if b in quiet else "named_with_it"
     return "joint_bankruptcy" if bankrupt and a == b == "debtor" else "same_case"
 
 
@@ -984,15 +984,30 @@ def _related_names(
 
 
 def resolve(con: duckdb.DuckDBPyConnection, ref: str) -> str:
-    """The node a ref names. A `party:`, `doc:`, `case:`, `parcel:` or `business:` prefix is
-    taken as given; otherwise a document, a case, then a party with that id."""
-    if ref.split(":", 1)[0] in ("party", "doc", "case", "parcel", "business"):
-        return ref
+    """The node a ref names. A `party:`, `doc:`, `case:`, `parcel:` or `business:` prefix
+    says which kind; otherwise a document, a case, then a party with that id. A ref the index
+    does not hold is a LookupError: no links would read as "tied to no one"."""
+    kinds = {
+        "doc": ("instruments", "instrument_uid"),
+        "case": ("cases", "case_uid"),
+        "party": ("names", "party_id"),
+        "business": ("businesses", "sos_id"),
+    }
     if ":business:" in ref:
-        src, _, sos = ref.partition(":business:")
-        return _node("business", src, sos)
+        ref = "business:" + ref.replace(":business:", ":", 1)
+    said, _, rest = ref.partition(":")
+    if said in kinds:
+        src, _, ident = rest.partition(":")
+        table, col = kinds[said]
+        # a mentions walk numbers a party's records "#1", "#2"; a court prints # in case ids
+        whole = [(src, ident), *([(src, ident.partition("#")[0])] if said == "party" else [])]
+        if _fetch(con, table, col, col, whole):
+            return ref
+        raise LookupError(f"no {said} {rest} in this index")
+    if said == "parcel":
+        ref = rest
     src, sep, ident = ref.partition(":")
-    if not sep:
+    if not sep or said == "parcel":
         row = con.execute(
             "SELECT parcel_uid FROM parcels WHERE parcel_uid = ? OR parid_raw = ? "
             "ORDER BY parcel_uid = ? DESC LIMIT 1",
@@ -1001,11 +1016,8 @@ def resolve(con: duckdb.DuckDBPyConnection, ref: str) -> str:
         if row:
             return f"parcel:{row[0]}"
         raise LookupError(f"no parcel {ref}")
-    for kind, table, col in (
-        ("doc", "instruments", "instrument_uid"),
-        ("case", "cases", "case_uid"),
-        ("party", "names", "party_id"),
-    ):
+    for kind in ("doc", "case", "party"):
+        table, col = kinds[kind]
         if _fetch(con, table, col, col, [(src, ident)]):
             return _node(kind, src, ident)
     raise LookupError(f"no record {ref}")
@@ -1387,12 +1399,13 @@ def _drawing(con: duckdb.DuckDBPyConnection, net: Net, order: list[str], cut: li
     if len(order) > len(keep):
         cut.append(f"{len(order) - len(keep)} nodes left out, the farthest first")
     there = set(keep)
+    _annotate(con, net.w, [n for n in keep if n.startswith("business:")])
     nodes = []
     for n in keep:
         kind = n.split(":", 1)[0]
         name = net.w.names.get(n, {})
         row = {"id": n, "kind": kind, "step": net.step[n],
-               "label": name["raw_name"] if kind == "party"
+               "label": name["raw_name"] if kind in ("party", "business") and name
                else n.split(":", 1 if kind == "parcel" else 2)[-1]}  # fmt: skip
         nodes.append(row | ({"party_kind": name["party_kind"]} if kind == "party" else {}))
     return {

@@ -1,0 +1,295 @@
+# connections: who is tied to this debt or person, and how strongly
+- ask: Who signed the 2016 First Bank mortgage on 2 Elm, and who else has a claim there?
+  tool: connections
+  args: {ref: 'oh.testcounty.recorder:m02'}
+  has:
+    people[ref=oh.testcounty.recorder:ben-r].strength: 1
+    people[ref=oh.testcounty.recorder:cara-r].strength: 1
+    people[ref=oh.testcounty.recorder:bank].strength: 2
+    people[ref=oh.testcounty.recorder:credit].strength: 2
+- ask: Who is named in 24-CA-3, the 48,000 judgment?
+  tool: connections
+  args: {ref: 'fl.citrus.civil:24-ca-3'}
+  lists: {people.ref: ['fl.citrus.civil:wes-c', 'fl.citrus.civil:xan-c', 'fl.citrus.civil:fund', 'fl.citrus.parcels:wes']}
+  has:
+    people[ref=fl.citrus.civil:wes-c].strength_label: same record
+    people[ref=fl.citrus.civil:xan-c].strength_label: same record
+  why: the court source lists defendants, not who the judgment is printed against (docs/connections.md)
+- ask: XAN ZANE owns nothing in his name. Who was sued with him, and do they own?
+  tool: connections
+  args: {ref: 'fl.citrus.civil:xan-c'}
+  lists: {people.ref: ['fl.citrus.civil:wes-c', 'fl.citrus.civil:fund', 'fl.citrus.parcels:wes']}
+  has:
+    people[ref=fl.citrus.civil:wes-c].type: same_case
+    people[ref=fl.citrus.civil:wes-c].strength: 2
+    people[ref=fl.citrus.parcels:wes].strength: 3
+  why: the owner record of WES is grade A (same name, same address), so the path's weakest link is 3
+- ask: Did FINN HART move land or start a company after our judgment?
+  tool: connections
+  args: {ref: 'oh.testcounty.recorder:finn-r'}
+  has:
+    people[ref=oh.testcounty.recorder:hh-r].type: got_land
+    people[ref=oh.testcounty.recorder:hh-r].document: 'oh.testcounty.recorder:d05'
+    people[ref=oh.testcounty.recorder:hh-r].path.0.note: 106 days after a debt
+    people[ref=oh.test.sos:business:b1].type: later_company
+  why: judgment 2021-03-01, deed 2021-06-15, company formed 2021-05-20
+- ask: Is the ADA BELL in Florida tied to the Ohio debtor?
+  tool: connections
+  args: {ref: 'oh.testcounty.recorder:ada-r'}
+  has:
+    people[ref=fl.citrus.parcels:ada-f].strength: 5
+    people[ref=fl.citrus.parcels:ada-f].followed: false
+    people[ref=oh.testcounty.parcels:ada].strength: 3
+- ask: Everyone the records tie to parcel 39001-23
+  tool: connections
+  args: {ref: 39001-23}
+  lists: {people.ref: ['oh.testcounty.parcels:uma', 'oh.testcounty.recorder:uma-r', 'oh.testcounty.recorder:credit', 'oh.testcounty.recorder:buyer']}
+- ask: Who holds the 2022 judgment against UMA WEST now?
+  tool: connections
+  args: {ref: 'oh.testcounty.recorder:j23', steps: 1}
+  has:
+    people[ref=oh.testcounty.recorder:uma-r].strength: 1
+    people[ref=oh.testcounty.recorder:buyer].document: 'oh.testcounty.recorder:a23'
+    people[ref=oh.testcounty.recorder:buyer].dated: '2024-03-01'
+    people[ref=oh.testcounty.recorder:buyer].path.0.to_role: assignee
+- ask: Who runs QUILL SUPPLY, which owes the roofer 90,000?
+  tool: connections
+  args: {ref: 'oh.testcounty.recorder:quill-r'}
+  lists: {people.ref: ['oh.testcounty.parcels:quill', 'oh.cincinnati.vendor_payments:quill-v', 'oh.test.sos:business:b2', 'oh.test.sos:owen-s', 'oh.test.sos:pat-s', 'oh.testcounty.recorder:roofer']}
+  has: {'people[ref=oh.test.sos:owen-s].type': company_officer}
+- ask: DEE FOX SR owes us. Is the JR who owns 3 Elm the same man?
+  tool: connections
+  args: {ref: 'oh.testcounty.recorder:deesr'}
+  lists: {people.ref: ['oh.testcounty.parcels:dee', 'oh.testcounty.recorder:credit']}
+  has: {'people[ref=oh.testcounty.parcels:dee].type': same_address, 'people[ref=oh.testcounty.parcels:dee].strength': 5}
+- ask: Everyone CREDIT LLC's own paper names
+  tool: connections
+  args: {ref: 'oh.testcounty.recorder:credit', steps: 1}
+  lists:
+    people.ref: ['oh.testcounty.recorder:ada-r', 'oh.testcounty.recorder:ben-r', 'oh.testcounty.recorder:deesr', 'oh.testcounty.recorder:eve-r', 'oh.testcounty.recorder:finn-r', 'oh.testcounty.recorder:gil-r', 'oh.testcounty.recorder:jan-r', 'oh.testcounty.recorder:mia-r', 'oh.testcounty.recorder:ned-r', 'oh.testcounty.recorder:pam-r', 'oh.testcounty.recorder:quin-r', 'oh.testcounty.recorder:ray-r', 'oh.testcounty.recorder:uma-r', 'oh.testcounty.recorder:buyer', 'oh.testcounty.civil:credit-c']
+  has:
+    people[ref=oh.testcounty.recorder:ada-r].label: named with it on a lien, loan or case
+    people[ref=oh.testcounty.recorder:buyer].label: 'lender, creditor, plaintiff or buyer of the debt'
+  why: the start is the creditor; the people found are its debtors (and a buyer of its paper)
+- ask: Who owes BIGCO LLC in Kentucky?
+  tool: connections
+  args: {ref: 'ky.testcounty.recorder:bigco', steps: 1}
+  count: {people: 50}
+  has: {cut.0: 'ky.testcounty.recorder:bigco: newest 50 of 150 documents read'}
+  why: at most 50 documents of one name are read (docs/connections.md), and the cut must be said
+- ask: Everyone tied to a company number we mistyped
+  tool: connections
+  args: {ref: 'oh.test.sos:business:b99'}
+  fails: b99
+- ask: Ties of ADA BELL, minus one step out
+  tool: connections
+  args: {ref: 'oh.testcounty.recorder:ada-r', steps: -1}
+  fails: steps
+
+# network
+- ask: Draw what is one step from LEO NASH
+  tool: network
+  args: {ref: 'oh.testcounty.parcels:leo', hops: 1}
+  lists: {nodes.id: ['party:oh.testcounty.parcels:leo', 'parcel:39001-11', 'parcel:39001-12', 'parcel:39001-13', 'party:oh.testcounty.recorder:leo-r', 'party:oh.testcounty.civil:leo-c']}
+- ask: Who shares title or an address with BEN COLE?
+  tool: network
+  args: {ref: 'oh.testcounty.parcels:ben', hops: 1}
+  lists: {nodes.id: ['party:oh.testcounty.parcels:ben', 'parcel:39001-02', 'party:oh.testcounty.parcels:cara', 'party:oh.testcounty.recorder:ben-r', 'party:oh.testcounty.recorder:cara-r']}
+  has: {'edges[kind=co_owner].to': 'party:oh.testcounty.parcels:cara'}
+- ask: Draw FINN HART's deed and judgment
+  tool: network
+  args: {ref: 'oh.testcounty.recorder:finn-r', hops: 1}
+  lists: {nodes.id: ['party:oh.testcounty.recorder:finn-r', 'doc:oh.testcounty.recorder:j05', 'doc:oh.testcounty.recorder:d05', 'party:oh.testcounty.recorder:credit', 'party:oh.testcounty.recorder:hh-r', 'parcel:39001-05', 'party:oh.test.sos:finn-s', 'party:oh.testcounty.parcels:hh']}
+  has: {'edges[kind=got_land].to': 'party:oh.testcounty.recorder:hh-r'}
+- ask: Two steps from one Kentucky debtor. Does the big creditor drag in the other 149?
+  tool: network
+  args: {ref: 'ky.testcounty.recorder:kr0', hops: 2}
+  lists: {nodes.id: ['party:ky.testcounty.recorder:kr0', 'doc:ky.testcounty.recorder:kj0', 'parcel:21001-000', 'party:ky.testcounty.recorder:bigco', 'party:ky.testcounty.parcels:k0']}
+- ask: Draw everyone one step from BIGCO LLC
+  tool: network
+  args: {ref: 'ky.testcounty.recorder:bigco', hops: 1}
+  count: {nodes: 200}
+  has: {showing: '200 of 451 nodes, up to 1 steps out', cut.0: '251 nodes left out, the farthest first', nodes.0.id: 'party:ky.testcounty.recorder:bigco'}
+  why: itself, 150 judgments, 150 debtors, 150 parcels; a drawing stops at 200
+- ask: Does GIL IVES's network reach his bankruptcy?
+  tool: network
+  args: {ref: 'oh.testcounty.parcels:gil', hops: 2}
+  lists: {nodes.id: ['party:oh.testcounty.parcels:gil', 'parcel:39001-06', 'party:oh.testcounty.recorder:gil-r', 'party:us.ohnb.rss:gil-b', 'doc:oh.testcounty.recorder:j06', 'party:oh.testcounty.recorder:credit', 'case:us.ohnb.rss:ohnb:1:25-bk-6']}
+- ask: Which company is OWEN QUILL in?
+  tool: network
+  args: {ref: 'oh.test.sos:owen-s', hops: 1}
+  has: {'nodes[id=business:oh.test.sos:b2].label': TESTOWNER QUILL SUPPLY LLC}
+  why: a drawing that calls the company "b2" does not answer the question
+- ask: Draw the network of the company itself
+  tool: network
+  args: {ref: 'oh.test.sos:business:b2'}
+  fails: connections takes a company
+- ask: Network of a record that is not there
+  tool: network
+  args: {ref: 'oh.testcounty.recorder:nobody'}
+  fails: 'no party oh.testcounty.recorder:nobody'
+
+# grade
+- ask: Is the ADA BELL who owes 40,000 the owner of 1 Elm?
+  tool: grade
+  args: {debtor_ref: 'oh.testcounty.recorder:ada-r', owner_ref: 'oh.testcounty.parcels:ada'}
+  has: {grade: A, rule: lien_names_parcel}
+- ask: Is the QUIN SHAW at 88 Near the owner of 18 Elm?
+  tool: grade
+  args: {debtor_ref: 'oh.testcounty.recorder:quin-r', owner_ref: 'oh.testcounty.parcels:quin'}
+  has: {grade: B, rule: name_zip}
+- ask: Is the PAM ROSS at 77 Far the owner of 17 Elm?
+  tool: grade
+  args: {debtor_ref: 'oh.testcounty.recorder:pam-r', owner_ref: 'oh.testcounty.parcels:pam'}
+  has: {grade: C, rule: name_only}
+- ask: Is DEE FOX SR the DEE FOX JR who owns 3 Elm?
+  tool: grade
+  args: {debtor_ref: 'oh.testcounty.recorder:deesr', owner_ref: 'oh.testcounty.parcels:dee'}
+  has: {grade: reject, rule: suffix_conflict}
+- ask: Is the GIL IVES in the bankruptcy the owner of 6 Elm?
+  tool: grade
+  args: {debtor_ref: 'us.ohnb.rss:gil-b', owner_ref: 'oh.testcounty.parcels:gil'}
+  has: {grade: C}
+  why: the court gives no address, so it is the name and nothing else
+- ask: Is CREDIT LLC, the creditor, the owner of 1 Elm?
+  tool: grade
+  args: {debtor_ref: 'oh.testcounty.recorder:credit', owner_ref: 'oh.testcounty.parcels:ada'}
+  has: {grade: reject}
+  why: CLAUDE.md rejects the creditor itself; its judgment names the parcel, but it is not the debtor
+- ask: FINN HART owes; is he the same party as HART HOLDINGS LLC, the owner of 5 Elm?
+  tool: grade
+  args: {debtor_ref: 'oh.testcounty.recorder:finn-r', owner_ref: 'oh.testcounty.parcels:hh'}
+  has: {grade: reject, rule: different_names}
+  why: only his deed names 5 Elm; a deed is not a debt recorded against the parcel (docs/search.md)
+- ask: Could the owner the county left blank be LEO NASH?
+  tool: grade
+  args: {debtor_ref: 'oh.testcounty.recorder:leo-r', owner_ref: 'oh.testcounty.parcels:blank'}
+  has: {grade: reject, rule: flag_placeholder}
+- ask: Grade ADA BELL against an owner record that does not exist
+  tool: grade
+  args: {debtor_ref: 'oh.testcounty.recorder:ada-r', owner_ref: 'oh.testcounty.parcels:adda'}
+  has: {rule: not_found}
+  says: [nothing found]
+- ask: Grade ADA BELL (no owner given)
+  tool: grade
+  args: {debtor_ref: 'oh.testcounty.recorder:ada-r'}
+  fails: owner_ref
+
+# coverage
+- ask: What do you hold for Ohio?
+  tool: coverage
+  args: {state: OH}
+  lists: {sources.source_id: [oh.testcounty.parcels, oh.testcounty.recorder, oh.testcounty.taxlist, oh.testcounty.sheriff_sales, oh.test.sos, oh.testcounty.civil, oh.testcounty.excess_proceeds, oh.testcounty.unclaimed_funds_owners, oh.testcounty.forfeited_land, oh.cincinnati.vendor_payments, us.ohnb.rss]}
+  why: the tax list and the sheriff sales are in the index and answer other tools
+- ask: What do you hold for Florida, and through when?
+  tool: coverage
+  args: {state: FL}
+  lists: {sources.source_id: [fl.citrus.parcels, fl.citrus.civil]}
+  has:
+    sources[source_id=fl.citrus.civil].records: 3
+    sources[source_id=fl.citrus.civil].first_on: '2024-01-10'
+    sources[source_id=fl.citrus.civil].last_on: '2024-03-10'
+- ask: Can Indiana show a debt at all?
+  tool: coverage
+  args: {state: IN}
+  lists: {sources.kind: [owners]}
+- ask: Kentucky recorded documents, how many and from when
+  tool: coverage
+  args: {state: ky, kind: documents}
+  count: {sources: 1}
+  has: {sources.0.source_id: ky.testcounty.recorder, sources.0.records: 150, sources.0.first_on: '2024-01-15', sources.0.last_on: '2024-01-15'}
+- ask: What covers citrus county, Florida?
+  tool: coverage
+  args: {state: FL, county: citrus}
+  has: {county: Citrus County (12017)}
+  lists: {sources.source_id: [fl.citrus.parcels, fl.citrus.civil]}
+- ask: Which Ohio courts are loaded?
+  tool: coverage
+  args: {state: OH, kind: cases}
+  lists: {sources.source_id: [oh.testcounty.civil, us.ohnb.rss]}
+  has: {'sources[source_id=us.ohnb.rss].last_on': '2025-08-01'}
+- ask: What covers Nowhere County, Ohio?
+  tool: coverage
+  args: {state: OH, county: Nowhere}
+  fails: 0 counties match 'Nowhere'
+- ask: What do you hold for "Ohio"? (spelled out)
+  tool: coverage
+  args: {state: Ohio}
+  fails: state
+  why: an empty list would read as "we hold nothing for Ohio"
+- ask: Adams County, Ohio (39001), asked with the wrong state
+  tool: coverage
+  args: {state: FL, county: '39001'}
+  fails: FL
+
+# the envelope round any tool
+- ask: Every Kentucky lead, in full
+  tool: leads
+  args: {state: KY, limit: 500}
+  count: {'.': 150}
+  says: [of 150., found 150 in 2 sources for KY]
+  never: [More than]
+- ask: The first five Kentucky leads
+  tool: leads
+  args: {state: KY, limit: 5, form: short}
+  count: {'.': 5}
+  says: ['records 1-5 of 5.', More than 5 match; ask for limit up to 500.]
+- ask: Exactly 150 Kentucky judgments (there are 150)
+  tool: judgments
+  args: {state: KY, limit: 150, form: short}
+  count: {'.': 150}
+  never: [More than]
+- ask: Minus five leads
+  tool: leads
+  args: {state: KY, limit: -5}
+  fails: limit
+- ask: All records named CROWD in Kentucky
+  tool: search
+  args: {name: CROWD, state: ky, limit: 500, form: short}
+  count: {'.': 300}
+  says: [found 300 in 2 sources for KY]
+- ask: Look up "Moss, Kim" in Ohio
+  tool: search
+  args: {name: 'Moss, Kim', state: OH}
+  lists: {ref: ['oh.testcounty.parcels:kim', 'oh.testcounty.excess_proceeds:kim-x']}
+  says: [found 2 in 9 sources for OH]
+  why: nine Ohio sources hold names; the tax list and the sheriff sales hold none
+- ask: Look up GIL IVES in "Ohio" (spelled out)
+  tool: search
+  args: {name: GIL IVES, state: Ohio}
+  fails: state
+- ask: What is on 39001-08, and where did you look?
+  tool: parcel
+  args: {parcel: 39001-08, form: short}
+  says: [documents (1, owners (1]
+  why: the sheet shows recorded documents and the tax list, so Coverage must name them
+- ask: GIL IVES's dated events, and where did you look?
+  tool: timeline
+  args: {ref: 'oh.testcounty.parcels:gil'}
+  says: [cases (2]
+  why: the bankruptcy comes from the federal court, a second source of cases beside the county's
+- ask: Any lien on 18001-01 in Indiana?
+  tool: lien_stack
+  args: {parcel: 18001-01}
+  count: {encumbrances: 0}
+  says: [no source of recorded documents for Adams County, IN is in this index]
+- ask: Who is tied to BEN COLE, in the names beside his record?
+  tool: show
+  args: {ref: 'oh.testcounty.parcels:ben', form: short}
+  says: [2 TESTOWNER CARA COLE | co-owner of a parcel | 39001-02]
+- ask: Everything on BIGCO LLC, in short
+  tool: show
+  args: {ref: 'ky.testcounty.recorder:bigco', form: short}
+  count: {documents: 150}
+- ask: Show a record of a source you do not have
+  tool: show
+  args: {ref: 'oh.adams.recorder_index:1'}
+  says: [oh.adams.recorder_index is registered but not in this index]
+- ask: Who owned 39001-22 on 01/02/2018?
+  tool: parcel
+  args: {parcel: 39001-22, as_of: 01/02/2018}
+  fails: YYYY-MM-DD
+- ask: Kentucky leads in a "tiny" form
+  tool: leads
+  args: {state: KY, form: tiny}
+  fails: form is full or short

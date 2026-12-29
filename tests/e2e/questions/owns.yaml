@@ -1,0 +1,376 @@
+# Who is this, what do they own, what is it worth, who owned it when, what sits at this address,
+# what is about to be sold or was, what tax trouble. Answers worked out by hand from town.py.
+
+# --- search
+- ask: Who is LEO NASH, and does he own anything?
+  tool: search
+  args: {name: TESTOWNER LEO NASH}
+  lists: {ref: ['oh.testcounty.parcels:leo', 'oh.testcounty.recorder:leo-r', 'oh.testcounty.civil:leo-c']}
+  has:
+    '[ref=oh.testcounty.parcels:leo].parcels': 3
+    '[ref=oh.testcounty.parcels:leo].parcel_value': 330000
+    '[ref=oh.testcounty.recorder:leo-r].debts': 0
+    '[ref=oh.testcounty.civil:leo-c].cases': 1
+- ask: Find "Bell, Testowner Ada" in Ohio, and what does she owe?
+  tool: search
+  args: {name: 'Bell, Testowner Ada', state: OH}
+  lists: {ref: ['oh.testcounty.parcels:ada', 'oh.testcounty.recorder:ada-r']}
+  has:
+    '[ref=oh.testcounty.recorder:ada-r].debts': 2
+    '[ref=oh.testcounty.recorder:ada-r].debt_amount': 55000
+    '[ref=oh.testcounty.recorder:ada-r].documents': 3
+  why: the mortgage is a document, not one of the two debts
+- ask: Is there an ADA BELL in any other state?
+  tool: search
+  args: {name: ADA BELL}
+  lists: {ref: ['oh.testcounty.parcels:ada', 'oh.testcounty.recorder:ada-r', 'fl.citrus.parcels:ada-f']}
+  has: {'[ref=fl.citrus.parcels:ada-f].state': FL}
+- ask: IDA KERR in "oh", typed in lower case
+  tool: search
+  args: {name: testowner ida kerr, state: oh}
+  lists: {ref: ['oh.testcounty.parcels:ida']}
+  has: {0.parcel_value: 70000, 0.address: '8 ELM TEST ST, TESTVILLE, OH 43001'}
+- ask: Is HART HOLDINGS LLC a registered company?
+  tool: search
+  args: {name: TESTOWNER HART HOLDINGS LLC, kind: business}
+  lists: {ref: ['oh.test.sos:business:b1']}
+  has: {0.officers: 1}
+- ask: Every record of QUILL SUPPLY LLC
+  tool: search
+  args: {name: TESTOWNER QUILL SUPPLY LLC}
+  lists: {ref: ['oh.testcounty.parcels:quill', 'oh.testcounty.recorder:quill-r', 'oh.cincinnati.vendor_payments:quill-v', 'oh.test.sos:business:b2']}
+  has: {'[ref=oh.testcounty.recorder:quill-r].debt_amount': 90000}
+- ask: Find the roofer, spelled "Roofng"
+  tool: search
+  args: {name: Testowner Roofng Inc}
+  has: {0.ref: 'oh.testcounty.recorder:roofer', 0.rule: typo}
+- ask: BENJAMIN COLE (the records say BEN)
+  tool: search
+  args: {name: TESTOWNER BENJAMIN COLE}
+  lists: {ref: ['oh.testcounty.parcels:ben', 'oh.testcounty.recorder:ben-r']}
+  has: {0.rule: nickname}
+- ask: Did anyone called ZEBULON QUARTERMAINE ever own land here?
+  tool: search
+  args: {name: ZEBULON QUARTERMAINE, state: OH}
+  count: {'.': 0}
+  says: [nothing found]
+- ask: What does VIC YORK own in Florida?
+  tool: search
+  args: {name: TESTOWNER VIC YORK, state: FL}
+  lists: {ref: ['fl.citrus.parcels:vic', 'fl.citrus.civil:vic-c']}
+  has:
+    '[ref=fl.citrus.parcels:vic].parcels': 2
+    '[ref=fl.citrus.parcels:vic].parcel_value': 400000
+    '[ref=fl.citrus.civil:vic-c].cases': 1
+- ask: ZED BOYD in Nevada, where nothing is loaded
+  tool: search
+  args: {name: TESTOWNER ZED BOYD, state: NV}
+  count: {'.': 0}
+  says: [not covered]
+- ask: DEE FOX, father or son?
+  tool: search
+  args: {name: TESTOWNER DEE FOX}
+  lists: {raw_name: [TESTOWNER DEE FOX JR, TESTOWNER DEE FOX SR]}
+  has:
+    '[ref=oh.testcounty.parcels:dee].debts': 0
+    '[ref=oh.testcounty.recorder:deesr].debt_amount': 12000
+- ask: What does MIA OTT owe?
+  tool: search
+  args: {name: TESTOWNER MIA OTT}
+  lists: {ref: ['oh.testcounty.parcels:mia', 'oh.testcounty.recorder:mia-r']}
+  has:
+    '[ref=oh.testcounty.recorder:mia-r].debts': 1
+    '[ref=oh.testcounty.recorder:mia-r].debt_amount': null
+  why: the record gives no amount; it is unknown, not zero
+- ask: Is GIL IVES bankrupt?
+  tool: search
+  args: {name: TESTOWNER GIL IVES}
+  lists: {ref: ['oh.testcounty.parcels:gil', 'oh.testcounty.recorder:gil-r', 'us.ohnb.rss:gil-b']}
+  has: {'[ref=us.ohnb.rss:gil-b].bankruptcy': true}
+  why: this very record is the debtor of the chapter 7
+- ask: Five of the CROWD family in Kentucky
+  tool: search
+  args: {name: CROWD, state: KY, limit: 5}
+  count: {'.': 5}
+  says: [More than 5 match]
+- ask: LEO NASH, minus three results
+  tool: search
+  args: {name: TESTOWNER LEO NASH, limit: -3}
+  fails: limit
+- ask: LEO NASH, people only
+  tool: search
+  args: {name: TESTOWNER LEO NASH, kind: person}
+  says: ['Filters used: kind']
+  why: his records do not say person or company, so the filter drops all three and must be named
+- ask: LEO NASH, with a kind that does not exist
+  tool: search
+  args: {name: TESTOWNER LEO NASH, kind: company}
+  fails: kind
+- ask: LEO NASH in "Ohio", spelled out
+  tool: search
+  args: {name: TESTOWNER LEO NASH, state: Ohio}
+  fails: state
+  why: or find him; "no source is registered for OHIO" is false
+- ask: Search with no name
+  tool: search
+  args: {state: OH}
+  fails: name
+
+# --- show
+- ask: What does LEO NASH own?
+  tool: show
+  args: {ref: 'oh.testcounty.parcels:leo'}
+  lists: {parcels.parcel_uid: [39001-11, 39001-12, 39001-13], same_name.ref: ['oh.testcounty.recorder:leo-r', 'oh.testcounty.civil:leo-c']}
+  has: {'parcels[parcel_uid=39001-13].appraised_total': 120000, 'parcels[parcel_uid=39001-12].situs_line1': 12 ELM TEST ST}
+  count: {documents: 0}
+- ask: How much equity does ADA BELL have in her home?
+  tool: show
+  args: {ref: 'oh.testcounty.parcels:ada'}
+  lists: {parcels.parcel_uid: [39001-01], same_name.ref: ['oh.testcounty.recorder:ada-r', 'fl.citrus.parcels:ada-f']}
+  has: {parcels.0.homestead: true, parcels.0.tax_year: 2025, parcels.0.equity.open_principal: 120000, parcels.0.equity.equity_est: 180000}
+- ask: Does NED PARR still owe the 18,000 judgment?
+  tool: show
+  args: {ref: 'oh.testcounty.recorder:ned-r'}
+  lists: {documents.instrument_uid: [j15]}
+  has: {documents.0.amount: 18000, documents.0.released: true}
+  why: released 2022-02-01; the same document on the parcel says released
+- ask: What did FINN HART sign away?
+  tool: show
+  args: {ref: 'oh.testcounty.recorder:finn-r'}
+  order: {documents.instrument_uid: [d05, j05]}
+  has: {documents.0.role: grantor, documents.0.consideration: 10, documents.0.parcels: [39001-05], documents.1.amount: 75000}
+  lists: {same_name.ref: ['oh.test.sos:finn-s']}
+- ask: Which companies does FINN HART run?
+  tool: show
+  args: {ref: 'oh.test.sos:finn-s'}
+  has: {businesses.0.sos_id: b1, businesses.0.role: manager, businesses.0.status: ACTIVE}
+  count: {businesses: 1}
+- ask: Who runs QUILL SUPPLY LLC?
+  tool: show
+  args: {ref: 'oh.test.sos:business:b2'}
+  lists: {people.ref: ['oh.test.sos:owen-s', 'oh.test.sos:pat-s'], people.title: [PRESIDENT, REGISTERED AGENT]}
+  has: {formed_on: '2010-01-01', status: ACTIVE}
+- ask: What is RAY TODD's parcel worth?
+  tool: show
+  args: {ref: 'oh.testcounty.parcels:ray'}
+  lists: {parcels.parcel_uid: [39001-20], parcels.appraised_total: [null], parcels.equity: [null]}
+  why: no value on record, so no equity either
+- ask: Which debts does CREDIT LLC hold?
+  tool: show
+  args: {ref: 'oh.testcounty.recorder:credit'}
+  lists: {held_as_creditor.record_uid: [j01a, j02, j03, m04b, j05, j06, j09, j14, j15, j17, j18, j20, j23, 24-cv-11]}
+  count: {documents: 14}
+  why: 12 judgments, one mortgage and one suit; the 14th document is its assignment of j23
+- ask: What is the judgment against VIC YORK?
+  tool: show
+  args: {ref: 'fl.citrus.civil:vic-c'}
+  lists: {cases.case_uid: [24-ca-1]}
+  has: {cases.0.judgment_principal: 35000, cases.0.judgment_on: '2024-06-01', cases.0.role: defendant}
+- ask: Does XAN ZANE own anything to back the 48,000 judgment?
+  tool: show
+  args: {ref: 'fl.citrus.civil:xan-c'}
+  count: {parcels: 0, same_name: 0, cases: 1}
+  has: {cases.0.judgment_principal: 48000}
+- ask: Does YUL AMES owe anything?
+  tool: show
+  args: {ref: 'fl.citrus.civil:yul-c'}
+  has: {cases.0.status: DISMISSED, cases.0.judgment_principal: null, cases.0.judgment_on: null}
+- ask: What is the bankruptcy of GIL IVES?
+  tool: show
+  args: {ref: 'us.ohnb.rss:gil-b'}
+  has: {cases.0.bankruptcy_chapter: '7', cases.0.petition_on: '2025-08-01', cases.0.discharge_on: null}
+- ask: What equity has ADA BELL of Florida?
+  tool: show
+  args: {ref: 'fl.citrus.parcels:ada-f'}
+  has: {parcels.0.appraised_total: 95000, parcels.0.equity: null, parcels.0.homestead: false}
+  why: no recorder is loaded there, so the mortgages are unknown
+- ask: What does KIM MOSS have on the county's excess-proceeds list?
+  tool: show
+  args: {ref: 'oh.testcounty.excess_proceeds:kim-x'}
+  lists: {same_name.ref: ['oh.testcounty.parcels:kim'], categories.category: [surplus_funds]}
+- ask: Everything on BIGCO LLC, the Kentucky creditor
+  tool: show
+  args: {ref: 'ky.testcounty.recorder:bigco'}
+  count: {documents: 150, held_as_creditor: 150}
+- ask: Who owes the roofer?
+  tool: show
+  args: {ref: 'oh.testcounty.recorder:roofer'}
+  lists: {documents.instrument_uid: [j01b, j16, l22, p22]}
+  never: ['ADA BELL | lender', 'QUILL SUPPLY LLC | lender', 'TED VOSS | lender']
+  why: they owe the roofer; none of them is a lender, creditor or plaintiff
+- ask: Is JAN LOTT about to lose what she owns?
+  tool: show
+  args: {ref: 'oh.testcounty.parcels:jan'}
+  has: {parcels.0.equity.equity_est: 70000, parcels.0.forced_sales.0.scheduled_on: '2099-01-15'}
+  why: 70,000 of equity must not be shown without the foreclosure sale set on the parcel
+- ask: What is on record for the owner of 5 Elm, HART HOLDINGS LLC?
+  tool: show
+  args: {ref: 'oh.testcounty.parcels:hh'}
+  lists: {parcels.parcel_uid: [39001-05], same_name.ref: ['oh.testcounty.recorder:hh-r', 'oh.test.sos:business:b1']}
+  has: {parcels.0.equity.equity_est: 400000}
+  why: the registered company of the same name is a same-name record too
+- ask: Where is the company HART HOLDINGS LLC, and when was it formed?
+  tool: show
+  args: {ref: 'oh.test.sos:business:b1'}
+  has: {formed_on: '2021-05-20', address: '50 OAK TEST ST, TESTVILLE, OH 43001', people.0.raw_name: TESTOWNER FINN HART}
+- ask: Show a person who is not there
+  tool: show
+  args: {ref: 'oh.testcounty.parcels:nobody'}
+  says: [nothing found]
+  never: [TESTOWNER]
+- ask: Show LEO without saying which source
+  tool: show
+  args: {ref: leo}
+  fails: source
+  why: a ref is source_id:party_id; "nothing found" would read as "LEO is not in the records"
+
+# --- parcel
+- ask: What is on ADA BELL's parcel?
+  tool: parcel
+  args: {parcel: 39001-01}
+  order: {0.documents.instrument_uid: [j01b, j01a, m01], 0.documents.released: [false, false, false]}
+  lists: {0.owners.raw_name: [TESTOWNER ADA BELL]}
+  has: {0.appraised_total: 300000, 0.homestead: true, 0.equity.equity_est: 180000}
+- ask: Who owns 39001-02, and is the mortgage still open?
+  tool: parcel
+  args: {parcel: 39001-02}
+  lists: {0.owners.raw_name: [TESTOWNER BEN COLE, TESTOWNER CARA COLE]}
+  has: {'0.documents[instrument_uid=m02].released': true, '0.documents[instrument_uid=j02].released': false, 0.equity.open_mortgages: 0, 0.equity.equity_est: 180000}
+- ask: Is JAN LOTT's house about to be sold?
+  tool: parcel
+  args: {parcel: 39001-09}
+  count: {0.forced_sales: 1}
+  has: {0.forced_sales.0.scheduled_on: '2099-01-15', 0.forced_sales.0.status: scheduled, 0.forced_sales.0.opening_bid: 95000, 0.forced_sales.0.held_on: null, 0.equity.equity_est: 70000}
+- ask: What did 39001-10 sell for, and was money left over?
+  tool: parcel
+  args: {parcel: 39001-10}
+  count: {0.forced_sales: 1}
+  has: {0.forced_sales.0.status: held, 0.forced_sales.0.held_on: '2025-03-10', 0.forced_sales.0.winning_bid: 175000, 0.forced_sales.0.surplus_amount: 55000}
+- ask: What tax trouble does IDA KERR's parcel have?
+  tool: parcel
+  args: {parcel: 39001-08}
+  count: {0.tax_delinquency: 1, 0.documents: 0, 0.forced_sales: 0}
+  has: {0.tax_delinquency.0.certificate_no: TC-8, 0.tax_delinquency.0.status_raw: DELINQUENT, 0.tax_delinquency.0.times_listed: 3, 0.equity.tax_delinquency_listings: 1}
+- ask: What is EVE GRAY's equity, and does she have tax trouble? (short form)
+  tool: parcel
+  args: {parcel: 39001-04, form: short}
+  has: {0.equity.open_principal: 230000, 0.equity.equity_est: 20000, '0.documents[instrument_uid=t04].amount': 60000}
+  never: [DELINQUENT]
+  why: 250,000 less 200,000 and 30,000; the IRS lien is shown and is not a mortgage
+- ask: Who owned 39001-22 in mid-2020?
+  tool: parcel
+  args: {parcel: 39001-22, as_of: '2020-06-30'}
+  has: {0.as_of.last_deed.instrument_uid: d22, 0.as_of.last_deed.grantees: [TESTOWNER TED VOSS], 0.as_of.last_deed.consideration: 230000}
+  lists: {0.as_of.chain_owners.ref: ['oh.testcounty.recorder:ted-r']}
+- ask: Who owned 39001-22 in 2018, before TED VOSS bought it?
+  tool: parcel
+  args: {parcel: 39001-22, as_of: '2018-01-01'}
+  has: {0.as_of: {date: '2018-01-01'}}
+  why: before the first deed the answer is empty, not a guess (docs/search.md, History)
+- ask: Who owned 39001-05 on the day of the quitclaim?
+  tool: parcel
+  args: {parcel: 39001-05, as_of: '2021-06-15'}
+  has: {0.as_of.last_deed.grantees: [TESTOWNER HART HOLDINGS LLC], 0.as_of.last_deed.consideration: 10}
+- ask: Who owned 39001-12 last month, by the owner list?
+  tool: parcel
+  args: {parcel: 39001-12, as_of: '2026-11-15'}
+  lists: {0.as_of.snapshot_owners.ref: ['oh.testcounty.parcels:leo']}
+- ask: What is 39001-20 worth?
+  tool: parcel
+  args: {parcel: 39001-20}
+  has: {0.appraised_total: null, 0.equity: null}
+  count: {0.values_by_year: 0, 0.documents: 1}
+- ask: What equity is in 39001-14?
+  tool: parcel
+  args: {parcel: 39001-14}
+  has: {0.equity.equity_est: null, 0.equity.principal_unknown: true, 0.equity.open_mortgages: 1, 0.equity.value: 150000}
+  why: the mortgage gives no amount, so equity is unknown
+- ask: What is recorded against VIC YORK's home in Florida?
+  tool: parcel
+  args: {parcel: 12017-01}
+  count: {0.documents: 0}
+  has: {0.homestead: true, 0.appraised_total: 320000, 0.equity: null}
+  says: [Not in this index]
+  why: no recorder is loaded for the county; an empty list must not read as a clean title
+- ask: Who holds the judgment on UMA WEST's parcel now?
+  tool: parcel
+  args: {parcel: 39001-23}
+  has: {'0.documents[instrument_uid=a23].parties': ['TESTOWNER PAPER BUYER LLC (assignee)', 'TESTOWNER CREDIT LLC (assignor)'], '0.documents[instrument_uid=j23].released': false}
+- ask: What is 39001-99?
+  tool: parcel
+  args: {parcel: 39001-99}
+  count: {'.': 0}
+  says: [nothing found]
+- ask: Parcel 3900101, typed without the dash
+  tool: parcel
+  args: {parcel: '3900101'}
+  count: {'.': 0}
+  says: [nothing found]
+  why: only the parcel_uid or the county's own id (01) is looked up
+- ask: Parcel 01, the county's own id, with no county given
+  tool: parcel
+  args: {parcel: '01'}
+  lists: {parcel_uid: [39001-01, 12017-01, 18001-01]}
+  why: three counties number a parcel 01; all are shown, none is picked
+- ask: Parcel 39001-01, pasted with a space on each end
+  tool: parcel
+  args: {parcel: ' 39001-01 '}
+  lists: {parcel_uid: [39001-01]}
+- ask: Who owned 39001-22 on 06/30/2020?
+  tool: parcel
+  args: {parcel: 39001-22, as_of: 06/30/2020}
+  fails: YYYY-MM-DD
+
+# --- address
+- ask: What is at 16 Elm Test Street?
+  tool: address
+  args: {address: 16 Elm Test Street, zip: '43001'}
+  lists: {parcels.parcel_uid: [39001-16], parties.ref: ['oh.testcounty.parcels:quill', 'oh.testcounty.recorder:quill-r', 'oh.cincinnati.vendor_payments:quill-v', 'oh.test.sos:business:b2']}
+  has: {parcels.0.appraised_total: 500000, parcels.0.owners: [TESTOWNER QUILL SUPPLY LLC]}
+  why: the registry gives this as the company's principal address
+- ask: Who is at 50 Oak?
+  tool: address
+  args: {address: 50 OAK TEST ST}
+  count: {parcels: 0}
+  has: {'parties[ref=oh.testcounty.recorder:finn-r].raw_name': TESTOWNER FINN HART, 'parties[ref=oh.testcounty.parcels:hh].raw_name': TESTOWNER HART HOLDINGS LLC, 'parties[ref=oh.test.sos:finn-s].raw_name': TESTOWNER FINN HART}
+- ask: Who lives at 3 Palm in Florida?
+  tool: address
+  args: {address: 3 palm test st., zip: '34450'}
+  lists: {parcels.parcel_uid: [12017-03], parties.raw_name: [TESTOWNER WES ZANE, TESTOWNER WES ZANE, TESTOWNER XAN ZANE]}
+- ask: What is at 12 Elm, where LEO NASH does not get his mail?
+  tool: address
+  args: {address: 12 ELM TEST ST}
+  lists: {parcels.parcel_uid: [39001-12]}
+  has: {parcels.0.owners: [TESTOWNER LEO NASH]}
+  count: {parties: 0}
+- ask: Who is at 24 Elm?
+  tool: address
+  args: {address: 24 ELM TEST ST, city: testville}
+  count: {parcels: 0}
+  lists: {parties.ref: ['oh.testcounty.forfeited_land:seth']}
+- ask: 1 Crowd, and not 11 or 100 Crowd
+  tool: address
+  args: {address: 1 CROWD TEST ST, zip: '40001'}
+  lists: {parcels.parcel_uid: [21001-000], parties.ref: ['ky.testcounty.parcels:k0', 'ky.testcounty.recorder:kr0']}
+- ask: The whole address as printed on an envelope
+  tool: address
+  args: {address: '17 ELM TEST ST, TESTVILLE, OH 43001'}
+  lists: {parcels.parcel_uid: [39001-17], parties.ref: ['oh.testcounty.parcels:pam', 'oh.testcounty.unclaimed_funds_owners:pam-u']}
+- ask: 1 Elm in a ZIP with no records
+  tool: address
+  args: {address: 1 ELM TEST ST, zip: '90210'}
+  count: {parcels: 0, parties: 0}
+  says: [not covered]
+- ask: One name at 50 Oak
+  tool: address
+  args: {address: 50 OAK TEST ST, limit: 1}
+  count: {parties: 1}
+  says: [More than 1 match]
+- ask: 50 Oak, minus one result
+  tool: address
+  args: {address: 50 OAK TEST ST, limit: -1}
+  fails: limit
+- ask: Address search with an empty address
+  tool: address
+  args: {address: ''}
+  fails: address

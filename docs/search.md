@@ -720,7 +720,13 @@ deadline alerts: those wait on approved rules (`config/rules.yaml`, `config/sol.
 in order and returns the grade with its evidence: A `lien_names_parcel` (a debt document of the
 debtor is recorded against a parcel the owner record owns), A `matcher_auto`, A `name_address`,
 B `matcher_review`, B `name_zip`, C `name_only`, or `reject` (different names, or a flagged
-name). Agents use it instead of grading by eye.
+name). Agents use it instead of grading by eye. A row of `leads` whose debtor and owner records
+carry different generations (a JR's debt, a SR's parcel) is graded `reject`, rule
+`suffix_conflict`; the `leads` tool leaves it out unless `grades` asks for it.
+
+`tests/e2e/questions/*.yaml` holds 267 questions put to every tool over a made-up town
+(`tests/e2e/town.py`), each with the answer the town's records give. `pytest
+tests/e2e/test_questions.py` asks them all. Add a question there when a tool answers wrongly.
 
 `uv run python -m equity.search_golden` scores hand-verified cases from
 `config/private/golden_search/` (git-ignored: cases name real people; template

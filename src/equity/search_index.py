@@ -1887,9 +1887,13 @@ WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (ever
 ), owned AS (
     SELECT DISTINCT op.lead_id, op.src, op.pid, o.parcel_uid
     FROM op JOIN owners o ON o.source_id = op.src AND o.party_id = op.pid
-), lien AS (  -- A lien_names_parcel: a document of the debtor recorded against an owned parcel
+), lien AS (  -- A lien_names_parcel: a debt the debtor owes, recorded against an owned parcel
+    -- (search.grade_pair's roles and types: a deed the debtor gave away names the new owner)
     SELECT DISTINCT dp.lead_id FROM dp
     JOIN instrument_parties ip ON ip.source_id = dp.src AND ip.party_id = dp.pid
+         AND ip.role IN ('debtor', 'borrower', 'grantor', 'defendant')
+    JOIN instruments i ON i.source_id = ip.source_id AND i.instrument_uid = ip.instrument_uid
+         AND i.doc_type IN (__DEBT__, 'MORTGAGE', 'DEED_OF_TRUST')
     JOIN instrument_parcels x ON x.source_id = ip.source_id AND x.instrument_uid = ip.instrument_uid
     JOIN owned ON owned.lead_id = dp.lead_id AND owned.parcel_uid = x.parcel_uid
 ), lien_docs AS (  -- the debtor's own open debt documents recorded against owned parcels
@@ -1970,6 +1974,15 @@ WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (ever
 ), addr AS (  -- a JR and a SR at one address are two people: conflicting suffixes never pair
     SELECT DISTINCT dn.lead_id FROM dn JOIN oaddr USING (lead_id, address_id)
     WHERE dn.sfx IS NULL OR oaddr.sfx IS NULL OR dn.sfx = oaddr.sfx
+), osfx AS (
+    SELECT DISTINCT op.lead_id, name_suffix(n.raw_name) AS sfx
+    FROM op JOIN names n ON n.source_id = op.src AND n.party_id = op.pid
+), fits AS (  -- a debtor and an owner record that can be one person by their suffixes
+    SELECT DISTINCT d.lead_id FROM (SELECT DISTINCT lead_id, sfx FROM dn) d
+    JOIN osfx USING (lead_id)
+    WHERE d.sfx IS NULL OR osfx.sfx IS NULL OR d.sfx = osfx.sfx
+    UNION  -- the lists of refs stop at 20: the record that fits may be past the cut
+    SELECT lead_id FROM c WHERE len(debtor_refs) >= 20 OR len(owner_refs) >= 20
 ), ozip AS (
     SELECT DISTINCT oaddr.lead_id, a.zip5, oaddr.sfx
     FROM oaddr JOIN addresses a USING (address_id)
@@ -2034,12 +2047,16 @@ WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (ever
 )
 SELECT c.lead_id, c.state, c.debtor_name, c.name_key,
        CASE WHEN lien.lead_id IS NOT NULL OR mm.auto OR addr.lead_id IS NOT NULL THEN 'A'
-            WHEN mm.review OR zip.lead_id IS NOT NULL THEN 'B' ELSE 'C' END AS grade,
+            WHEN mm.review OR zip.lead_id IS NOT NULL THEN 'B'
+            WHEN fits.lead_id IS NULL THEN 'reject'  -- a JR's debt and a SR's parcel
+            ELSE 'C' END AS grade,
        CASE WHEN lien.lead_id IS NOT NULL THEN 'lien_names_parcel'
             WHEN mm.auto THEN 'matcher_auto'
             WHEN addr.lead_id IS NOT NULL THEN 'name_address'
             WHEN mm.review THEN 'matcher_review'
-            WHEN zip.lead_id IS NOT NULL THEN 'name_zip' ELSE 'name_only' END AS grade_rule,
+            WHEN zip.lead_id IS NOT NULL THEN 'name_zip'
+            WHEN fits.lead_id IS NULL THEN 'suffix_conflict'
+            ELSE 'name_only' END AS grade_rule,
        c.debts, c.debt_amount, coalesce(dopen.open_debts, 0) AS open_debts,
        dopen.open_debt_amount, c.doc_types, c.first_debt_on, c.last_debt_on,
        date_diff('day', c.first_debt_on, current_date) AS first_debt_age_days,
@@ -2064,7 +2081,7 @@ LEFT JOIN zip USING (lead_id) LEFT JOIN eq USING (lead_id) LEFT JOIN hv USING (l
 LEFT JOIN xfer USING (lead_id)
 LEFT JOIN bk USING (lead_id) LEFT JOIN bkname USING (lead_id) LEFT JOIN behind USING (lead_id)
 LEFT JOIN occ USING (lead_id) LEFT JOIN dopen USING (lead_id)
-LEFT JOIN gate USING (lead_id) LEFT JOIN dead USING (lead_id)
+LEFT JOIN gate USING (lead_id) LEFT JOIN dead USING (lead_id) LEFT JOIN fits USING (lead_id)
 ORDER BY state, grade, coalesce(equity_behind_lien, net_equity_known) DESC NULLS LAST,
          debt_amount DESC NULLS LAST
 """.replace("__DEBT__", ", ".join(f"'{t}'" for t in DEBT_TYPES))

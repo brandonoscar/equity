@@ -484,7 +484,9 @@ READ_IN = {"co_borrower", "got_land", "later_company"}  # edges search.network n
 
 
 def _nodes(net: dict[str, Any]) -> dict[str, tuple[Any, ...]]:
-    return {n["id"]: (n["kind"], n["label"], n.get("party_kind")) for n in net["nodes"]}
+    """Each node, less a company's label: the old network printed its number, the new its name."""
+    return {n["id"]: (n["kind"], n["label"] if n["kind"] != "business" else "", n.get("party_kind"))
+            for n in net["nodes"]}  # fmt: skip
 
 
 def _edges(net: dict[str, Any]) -> set[tuple[str, str, str]]:

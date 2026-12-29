@@ -60,7 +60,9 @@ link_types:
   company_officer: {strength: 2, follow: true, label: "runs the company"}
   trustee: {strength: 2, follow: false, label: "trustee"}
   registered_agent: {strength: 2, follow: false, label: "registered agent"}
-  not_followed_party: {strength: 2, follow: false, label: "lender, creditor or plaintiff"}
+  not_followed_party: {strength: 2, follow: false, label: "lender, creditor, plaintiff or buyer of the debt"}
+  # the start is the lender, creditor, plaintiff or trustee, and this is the other name
+  named_with_it: {strength: 2, follow: false, label: "named with it on a lien, loan or case"}
   related_document: {strength: 2, follow: false, label: "on a related document"}
   # one identity
   same_identity: {strength: 3, follow: true, label: "same person or company, grade A"}

@@ -89,8 +89,9 @@ def _assignments(con: duckdb.DuckDBPyConnection, rows: list[dict[str, Any]]
     was loaded, or from runs that predate it)."""
     have = con.execute("SELECT count(*) FROM duckdb_tables() "
                        "WHERE table_name = 'm_claim_assignment'").fetchone()  # fmt: skip
+    recorded = _recorded_assignments(con, rows)
     if not (have and have[0]):
-        return None
+        return recorded or None
     keys = sorted({_claim_key(r)[1].removeprefix("case:") for r in rows
                    if r.get("judgment_ref")})  # fmt: skip
     if not keys:
@@ -108,6 +109,53 @@ def _assignments(con: duckdb.DuckDBPyConnection, rows: list[dict[str, Any]]
         out.setdefault((str(a["state"]), str(a["uid"])), []).append(a)
         if a.get("case_uid"):
             out.setdefault((str(a["state"]), "case:" + str(a["case_uid"])), []).append(a)
+    for k, found in recorded.items():  # holders.chain merges the same document read twice
+        out.setdefault(k, []).extend(found)
+    return out
+
+
+def _recorded_assignments(con: duckdb.DuckDBPyConnection, rows: list[dict[str, Any]]
+                          ) -> dict[tuple[str, str], list[dict[str, Any]]]:  # fmt: skip
+    """The recorded assignments that cite each recorded judgment (instrument_refs), so a sale
+    on record is seen for a state no match run has covered. Same shape as m_claim_assignment.
+    Read step by step by literal ids: a join would scan the party tables."""
+    from equity.search import _doc_table, _has, _in, _rows, names_by_party
+    from equity.search_index import by_key
+
+    at = {(str(r.get("source_id")), _claim_key(r)[1]): str(r.get("state") or "") for r in rows
+          if r.get("judgment_ref") and r.get("doc_type") != "COURT_JUDGMENT"}  # fmt: skip
+    if not at or not _has(con, "instrument_refs"):
+        return {}
+    sql = ("SELECT DISTINCT source_id, to_uid, from_uid FROM instrument_refs "  # noqa: S608
+           "WHERE ref_type = 'assigns' AND from_uid IS NOT NULL "
+           f"AND to_uid IN {_in(uid for _src, uid in at)}")  # fmt: skip
+    refs = [r for r in _rows(con, sql, []) if (r["source_id"], r["to_uid"]) in at]
+    if not refs:
+        return {}
+    docs = {str(r["from_uid"]) for r in refs}
+    dated = {(r["source_id"], r["instrument_uid"]): r["recorded_on"] for r in _rows(con, f"""
+        SELECT source_id, instrument_uid, recorded_on FROM instruments
+        WHERE instrument_uid IN {_in(docs)}""", [])}  # noqa: S608  # fmt: skip
+    table = _doc_table(con)
+    parties = _rows(con, f"""
+        SELECT source_id, instrument_uid, party_id, role FROM {table}
+        WHERE role IN ('assignor', 'assignee')
+          AND {by_key(con, table, "instrument_uid", docs)}""", [])  # noqa: S608  # fmt: skip
+    who = names_by_party(con, {(r["source_id"], r["party_id"]) for r in parties})
+
+    def named(src: str, doc: str, role: str) -> list[str]:
+        return sorted({who[(p["source_id"], p["party_id"])] for p in parties
+                       if (p["source_id"], p["instrument_uid"], p["role"]) == (src, doc, role)
+                       and (p["source_id"], p["party_id"]) in who})  # fmt: skip
+
+    out: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for r in refs:
+        src, uid, doc = str(r["source_id"]), str(r["to_uid"]), str(r["from_uid"])
+        out.setdefault((at[(src, uid)], uid), []).append({
+            "state": at[(src, uid)], "uid": uid, "assigned_on": dated.get((src, doc)),
+            "basis": "recorded", "origin": "instrument_ref", "from_uid": doc,
+            "assignors": named(src, doc, "assignor"), "assignees": named(src, doc, "assignee"),
+            "case_uid": None})  # fmt: skip
     return out
 
 
@@ -226,7 +274,11 @@ def checks(
     out.append(_holder(assigned))
     eq = r.get("equity_behind_lien")
     why = "the county's mortgages are not loaded"
-    if eq is None and r.get("mortgages_recorded") and r.get("senior_unknown"):
+    if not r.get("parcel_uid"):
+        why = "no parcel"
+    elif r.get("mortgages_recorded") and r.get("parcel_value") is None:
+        why = "the county gives no value for the parcel"
+    elif eq is None and r.get("mortgages_recorded") and r.get("senior_unknown"):
         kinds = sorted({str(s.get("kind")) for s in r.get("senior_items") or []
                         if s.get("amount") is None})  # fmt: skip
         why = f"{r['senior_unknown']} items ahead with no amount ({', '.join(kinds)})"
@@ -289,12 +341,17 @@ def grade(cl: list[dict[str, str]], identity: str | None, cfg: dict[str, Any]) -
 
 
 def add_collect_grade(con: duckdb.DuckDBPyConnection, rows: list[dict[str, Any]],
-                      path: Path | None = None) -> list[dict[str, Any]]:  # fmt: skip
+                      path: Path | None = None, as_of: date | None = None
+                      ) -> list[dict[str, Any]]:  # fmt: skip
     """Adds collect_grade, collect_checks and collect_missing (the unknown checks) to each
-    row, and collect_rubric (draft or approved)."""
+    row, and collect_rubric (draft or approved). With as_of, only the assignments dated on or
+    before it name a holder."""
     cfg = rubric(path)
     owners = _co_owners(con, rows)
     assigned = _assignments(con, rows)
+    if as_of is not None and assigned is not None:
+        assigned = {k: [a for a in found if a["assigned_on"] and a["assigned_on"] <= as_of]
+                    for k, found in assigned.items()}  # fmt: skip
     covered = bankruptcy_facts.checked_through(con)
     for r in rows:
         cl = checks(

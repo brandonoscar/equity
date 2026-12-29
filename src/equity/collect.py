@@ -34,7 +34,7 @@ from typing import Any
 import duckdb
 
 from equity.search import _rows, judgments_from, show_parcel
-from equity.search_index import not_restricted
+from equity.search_index import not_restricted, restricted_ref
 
 # The draft rules shown per state, in this order (state_rules_proposed.yaml rule keys).
 RULES = ("judgment_enforceable_years", "judgment_lien_years", "judgment_lien_method",
@@ -165,7 +165,7 @@ def judgment_sheet(con: duckdb.DuckDBPyConnection, ref: str, as_of: date | None 
     if not rows:
         return None
     j = rows[0]
-    as_of = as_of or datetime.now(UTC).date()
+    cut, as_of = as_of, as_of or datetime.now(UTC).date()
     record = {k: j.get(k) for k in (
         "judgment_ref", "state", "source_id", "debt_kind", "doc_type", "doc_type_raw",
         "recorded_on", "age_days", "amount", "creditors", "creditor_type", "debtor_ref",
@@ -216,7 +216,7 @@ def judgment_sheet(con: duckdb.DuckDBPyConnection, ref: str, as_of: date | None 
     from equity.collect_grade import add_collect_grade
     from equity.search import add_clock
 
-    graded = add_collect_grade(con, add_clock([dict(r) for r in rows], as_of))
+    graded = add_collect_grade(con, add_clock([dict(r) for r in rows], as_of), as_of=cut)
     best = min(graded, key=lambda r: "ABCDF".index(r["collect_grade"]))
     sheet["collect"] = {
         "grade": best["collect_grade"],
@@ -228,6 +228,44 @@ def judgment_sheet(con: duckdb.DuckDBPyConnection, ref: str, as_of: date | None 
     if bk["status"] == "unknown" and not flags["same_name_bankruptcies"]:
         sheet["unknown"].append(bk["fact"])  # a count of 0 is not "none"
     return sheet
+
+
+def why_no_sheet(con: duckdb.DuckDBPyConnection, ref: str) -> str:
+    """Why judgment_sheet has nothing for a ref that is in the index, or "" for one that is
+    not: the judgments table holds open judgments of debtors who may own a parcel."""
+    from equity.search import OWING_ROLES, _doc_table, _has, _in, released_docs
+
+    if restricted_ref(ref):  # a kind kept out of searches: not even that it is on file
+        return ""
+    src, _, uid = ref.partition(":")
+    doc = con.execute("SELECT doc_type, doc_type_raw FROM instruments "
+                      "WHERE source_id = ? AND instrument_uid = ?",
+                      [src, uid]).fetchone()  # fmt: skip
+    if doc is None:
+        case = con.execute("SELECT status FROM cases WHERE source_id = ? AND case_uid = ?",
+                           [src, uid]).fetchone()  # fmt: skip
+        return "" if case is None else (
+            f"{ref} is a court case (status {case[0] or 'not given'}) with no judgment matched "
+            "to an owner of a parcel: `show` its parties for the case itself")  # fmt: skip
+    if str(doc[0]) not in ("JUDGMENT_LIEN", "ABSTRACT_OF_JUDGMENT"):
+        return f"{ref} is a {doc[0]}, not a judgment"
+    if (src, uid) in released_docs(con, [uid]) or str(doc[1] or "").endswith("(satisfied)"):
+        return f"{ref} was released: a recorded release or satisfaction points at it"
+    table = _doc_table(con)
+    sql = (f"SELECT source_id, party_id FROM {table} WHERE instrument_uid = ? "  # noqa: S608
+           f"AND role IN {_in(OWING_ROLES)}")  # fmt: skip
+    owing = {f"{src}:{p['party_id']}" for p in _rows(con, sql, [uid]) if p["source_id"] == src}
+    leads = _rows(con, "SELECT lead_id, grade, grade_rule FROM leads "
+                       "WHERE list_has_any(debtor_refs, ?::VARCHAR[]) ORDER BY lead_id",
+                  [sorted(owing)]) if owing and _has(con, "leads") else []  # fmt: skip
+    if leads:
+        why = "; ".join(f"lead {x['lead_id']}: grade {x['grade']}, {x['grade_rule']}"
+                        for x in leads)  # fmt: skip
+        return (f"{ref} is an open judgment. A parcel is owned under its debtor's name, but the "
+                f"match is too weak for a collection sheet ({why}): see `facts`")  # fmt: skip
+    return (f"{ref} is an open judgment, and no parcel is owned under its debtor's name in the "
+            "loaded records, so it has no collection sheet: `show` its parties for the "
+            "record")  # fmt: skip
 
 
 def unknowns(sheet: dict[str, Any]) -> list[str]:
@@ -246,8 +284,10 @@ def unknowns(sheet: dict[str, Any]) -> list[str]:
         out.append("homestead exemption is proposed research, not verified")
     for m in sheet["money"]:
         if m["equity_behind_lien"] is None:
-            why = ("the county's mortgages are not loaded" if m["mortgages_recorded"] is False
-                   else "no parcel value or no parcel")  # fmt: skip
+            why = ("no parcel" if not m["parcel_uid"]
+                   else "the county's mortgages are not loaded" if not m["mortgages_recorded"]
+                   else "no value of the parcel" if m["parcel_value"] is None
+                   else "an item ahead of it states no amount")  # fmt: skip
             out.append(f"equity behind the lien on {m['parcel_uid'] or 'no parcel'}: {why}")
         if m["parcel_uid"] and m["value_tax_year"] is None:
             out.append(f"tax year of the value of {m['parcel_uid']}")
@@ -266,6 +306,8 @@ def unknowns(sheet: dict[str, Any]) -> list[str]:
         out.append("action gate (licensing, identifiers) not run")
     if f.get("matcher_bankruptcy") is None:
         out.append("bankruptcy check by the matcher not run (same-name count only)")
+    if sheet["record"].get("amount") is None:
+        out.append("amount of the judgment")
     if not sheet["record"].get("creditors"):
         out.append("creditor name")
     out.append("payment or vacatur after the source's last extract (re-pull before acting)")

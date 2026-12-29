@@ -200,7 +200,7 @@ def asset_rollup(
         if not state or len(key.split()) < 2:
             skipped.append(o["ref"])
             continue
-        records = set(_same_name(con, key, state))
+        records = set(_same_name(con, key, state, o.get("name")))
         ids = {p for _s, p in records}
         if not ids:
             continue
