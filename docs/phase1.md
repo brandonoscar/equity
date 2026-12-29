@@ -8,8 +8,8 @@ Date: 2026-11-15. Cost: $0. No paid source, login, CAPTCHA or signed agreement w
   and the coverage floors. Locally: **149 passed**, coverage **99%** overall
   (`rules/` and `matching/` have no code yet, so their 95% floors pass trivially).
 - **GitHub Actions** (`.github/workflows/ci.yml`) runs on every PR and on pushes to `main`, as separate jobs
-  (lint, types, no-ai-guard, secrets, tests) plus one aggregate job, **`all-green`**, which is
-  the single check to require in branch protection.
+  (lint, types, no-ai-guard, secrets, tests) plus one aggregate job, **`all-green`**.
+  Branch protection must require every job, not only that one (see "Branch protection" below).
 - **Nightly** (`nightly.yml`): live adapter health (opens an issue on failure) and mutmut on
   `rules/` + `matching/` (opens an issue listing survivors). Both run but have nothing to check
   until Phases 2–4 add code.
@@ -42,8 +42,10 @@ Date: 2026-11-15. Cost: $0. No paid source, login, CAPTCHA or signed agreement w
 ## What doesn't work yet / needs you
 1. **Branch protection is not on.** I can't set it, and `main` doesn't exist yet (the repo only
    has this branch). To set it up: create `main` from this branch (or merge a PR), then go to Settings → Branches →
-   rule for `main` → require status check **`all-green`**, require PR review, **require review
-   from Code Owners**, include administrators.
+   rule for `main` → require status check **`all-green`** and every other job in `ci.yml` by name
+   (both `tests` versions too), require PR review, **require review from Code Owners**, include
+   administrators. `all-green` alone is not enough: a cancelled run skips it, and GitHub counts a
+   skipped check as passed. A cancelled job does not count as passed.
 2. **The repo is public.** Two early commits on this branch (`d5a3f01`, `d1ea8b9`) contain
    private business details from your partner's memo. I removed them from the current file, but
    a history rewrite (force-push) was blocked. Options: make the repo private (recommended
