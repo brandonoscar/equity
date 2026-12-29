@@ -311,6 +311,8 @@ Config keys:
   month_dates         file apis: fields holding a month ('Dec-26', 'December 2026'), turned
                       into the ISO date of its first day
   year_dates          fields holding a year (levy / tax year), read as Jan 1 of that year
+  date_years          {new field: a date field}: the 4-digit year of that date, for a uid that
+                      holds one debt a year (New York City's lien sale notices)
   number_dates        fields holding a YYYYMMDD number (20211130), turned into ISO dates
   year_end_dates      the same, read as Dec 31 of that year (Utah counties' lists of taxes
                       delinquent at the year's end, published by December 31)
@@ -919,6 +921,9 @@ def load_lien_config(path: Path) -> LienConfig:
     except LienConfigError as e:
         raise LienConfigError(f"{path.name}: {e}") from e
     _check_forced_sale(path, data.get("forced_sale"), surplus is not None)
+    date_years = data.get("date_years") or {}
+    if not isinstance(date_years, dict) or any(not f or f == n for n, f in date_years.items()):
+        raise LienConfigError(f"{path.name}: date_years needs a new field for each date field")
     if "tax_sale_events" in data:
         try:
             tax_sale_events.check(data["tax_sale_events"], data.get("year_dates") or (),
@@ -3571,6 +3576,9 @@ class LienAdapter(Adapter):
             for f in years:
                 y = str(row.get(f) or "").strip()[:4]
                 row[f] = f"{y}-01-01" if y.isdigit() and len(y) == 4 else None
+        for name, f in (self.config.get("date_years") or {}).items():
+            day = _date(row.get(f))
+            row = {**row, name: str(day.year) if day else None}
         for f in self.config.get("number_dates") or ():
             n = str(row.get(f) or "").strip()
             row = {**row, f: f"{n[:4]}-{n[4:6]}-{n[6:]}" if n.isdigit() and len(n) == 8 else None}
