@@ -281,7 +281,7 @@ def _score(lake: Path, guide: cg.Guide, half: str = "held", **more: Any) -> scor
 
 
 def test_the_owner_check_counts_right_wrong_and_unknown(tmp_path: Path) -> None:
-    names = [f"TESTOWNER, {chr(65 + i)}{chr(65 + i)}NA" for i in range(26)]
+    names = [f"TESTOWNER{chr(65 + i)}, {chr(65 + i)}NNA" for i in range(26)]
     _roll(tmp_path, [_parcel(str(i), n) for i, n in enumerate(names)])
     docs = [_doc(f"d{i}", f"Parcel: {i}", "MORTGAGE", "2026-05-01") for i in range(24)]
     docs[0]["legal_desc_raw"] = "Parcel: 1"  # its borrower is on parcel 0
@@ -304,7 +304,7 @@ def test_the_owner_check_counts_right_wrong_and_unknown(tmp_path: Path) -> None:
 @pytest.mark.parametrize(("bad", "verdict"), [(3, "links"), (4, "possible")])
 def test_links_needs_enough_checks_and_98_in_100(tmp_path: Path, bad: int, verdict: str) -> None:
     n = 160
-    names = [f"TESTOWNER, {'ABCDEFGH'[i // 26]}{chr(65 + i % 26)}X" for i in range(n)]
+    names = [f"TESTOWNER{'ABCDEFGH'[i // 26]}{chr(65 + i % 26)}, ANNA" for i in range(n)]
     _roll(tmp_path, [_parcel(str(i), who) for i, who in enumerate(names)])
     docs = [_doc(f"d{i}", f"Parcel: {(i + 1) % n if i < bad else i}") for i in range(n)]
     _part(tmp_path, REC, "instrument", docs)
@@ -379,6 +379,19 @@ def test_a_citation_is_tested_by_names_and_by_the_amount(tmp_path: Path) -> None
     assert {k: (c["right"], c["of"]) for k, c in row["checks"].items()} == {
         "same_name": (1, 3), "any_name": (2, 3), "amount": (1, 2)}  # fmt: skip
     assert row["verdict"] == "possible" and row["found"] == 3
+
+
+def test_a_check_looks_only_at_its_own_document_types(tmp_path: Path) -> None:
+    check = {"id": "town", "doc_types": ["DEED"], "document": {"pattern": r"TOWN (?P<t>\d)"},
+             "roll": {"fields": {"t": {"from": "parid_raw", "pattern": r"^(\d)"}}}}  # fmt: skip
+    _roll(tmp_path, [_parcel("1"), _parcel("2")])
+    _part(tmp_path, REC, "instrument", [
+        _doc("deed", "Town 1 Parcel: 1"), _doc("typo", "Town 2 Parcel: 1"),
+        _doc("loan", "Town 2 Parcel: 1", "MORTGAGE")])  # fmt: skip
+    s = _score(tmp_path, _guide([NUMBER], checks=[check]))
+    judge = dict(s.checks(s.guide.ties[0]))["town"]
+    assert {d.uid: judge(d, "99001-1") for d in s.docs} == {
+        "deed": True, "typo": False, "loan": None}  # fmt: skip
 
 
 def test_what_chance_would_give_is_taken_off_first() -> None:
@@ -512,6 +525,37 @@ def test_a_tax_writ_may_name_the_owner_of_the_tax_year(tmp_path: Path) -> None:
     s = _score(tmp_path, _guide([NUMBER]))
     got = {d.uid: s.judge_owner(d, "99001-1") for d in s.docs if d.uid in days}
     assert got == {"writ": True, "loan": False, "late": False}
+
+
+def test_a_spouse_on_the_list_is_neither_right_nor_wrong(tmp_path: Path) -> None:
+    """The index keeps one borrower. HUGO is on parcel 2; parcel 1 is his wife's, parcel 3 is a
+    trust with the surname alone, parcel 4 a stranger's, parcel 5 a company with the name."""
+    _roll(tmp_path, [
+        _parcel("1", "TESTOWNER, WILMA"), _parcel("2", "TESTOWNER, HUGO"),
+        _parcel("3", "TESTOWNER TRUST"), _parcel("4", "OTHERTEST, HUGO"),
+        _parcel("5", "TESTOWNER PLUMBING LLC")])  # fmt: skip
+    _part(tmp_path, REC, "instrument", [_doc("m", "Parcel: 1", "MORTGAGE")])
+    _people(tmp_path, [("m", "borrower", "TESTOWNER, HUGO")])
+    s = _score(tmp_path, _guide([NUMBER]))
+    got = [s.judge_owner(s.docs[0], f"99001-{n}") for n in "12345"]
+    assert got == [None, True, None, False, False]
+
+
+def test_a_number_that_passes_on_one_type_is_read_the_same_on_the_others() -> None:
+    def row(verdict: str, right: int, of: int) -> dict[str, Any]:
+        return {"verdict": verdict, "checks": {"owner": {"right": right, "of": of}} if of else {}}
+
+    rows = {"DEED": row("links", 990, 1000), "RELEASE": row("possible", 0, 0),
+            "MORTGAGE": row("possible", 960, 1000), "HOA_LIEN": row("possible", 18, 20),
+            "MODIFICATION": row("possible", 9, 10)}  # fmt: skip
+    score._carry(rows)
+    assert {t: r["verdict"] for t, r in rows.items()} == {
+        "DEED": "links", "RELEASE": "links", "MORTGAGE": "links", "HOA_LIEN": "possible",
+        "MODIFICATION": "links"}  # fmt: skip
+    assert rows["RELEASE"]["tested_on"] == ["DEED"] and "tested_on" not in rows["DEED"]
+    alone = {"DEED": row("possible", 9, 10), "RELEASE": row("possible", 0, 0)}
+    score._carry(alone)
+    assert {r["verdict"] for r in alone.values()} == {"possible"}
 
 
 def test_an_owner_of_many_parcels_teaches_no_plat_code(tmp_path: Path) -> None:

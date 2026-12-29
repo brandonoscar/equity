@@ -23,9 +23,10 @@ Each check looks at documents one rule tied to exactly one parcel:
                lien may name the owner of the tax year, so there a sale since January 1 of the
                year before counts too. wrong: they are
                on another parcel of the county and not on this one. unknown: on no parcel (the
-               land was sold, or the person moved away), or the list prints only the family's
-               surname. A floor: someone who sold this parcel and bought another, or has a
-               namesake, counts as wrong. Documents with companies alone are left out (builders
+               land was sold, or the person moved away), or the list has the same surname with
+               another first name, or alone (many indexes keep one name of a couple). A floor:
+               someone who sold this parcel and bought another, or has a namesake, counts as
+               wrong. Documents with companies alone are left out (builders
                and landlords sell quickly), and so are releases (a loan is often paid off
                because the land was sold)
   deed         the list prints this document as the last deed of some parcel (not for rules
@@ -47,7 +48,9 @@ found:
 `chance` is the share right after shuffling the parcels (or the papers found) among the same
 documents. A rule is `links` for a document type with 150 or more checked documents and at least
 98% right on one check, and no check of that size under 95%, after taking off what chance alone
-would give. Otherwise `possible`.
+would give. Otherwise `possible`. A rule that reads the county's own parcel number reads it the
+same way on every type: once it passes on one type it is `links` for the others too
+(`tested_on`), unless 20 or more of a type's own papers are right less than 95 times in 100.
 """
 
 from __future__ import annotations
@@ -139,6 +142,15 @@ def same(name: Name, other: Name) -> bool:
         return len(name.words & other.words) >= 2
     small, big = sorted((name.words, other.words), key=len)
     return bool(small) and (small == big or (len(small) >= 2 and small <= big))
+
+
+def _family(name: Name, listed: Name) -> bool:
+    """The list prints one of the name's words alone (a family's trust), or both begin with the
+    same surname: neither right nor wrong. Many indexes keep one of two borrowers."""
+    if len(listed.words) == 1:
+        return listed.words <= name.words
+    a, b = name.text.split()[0], listed.text.split()[0]
+    return a == b and a in name.words and not listed.org
 
 
 class Owners:
@@ -373,8 +385,8 @@ class Scorer:
             day = date(day.year - 2, 12, 31)  # sold on or after January 1 of the year before
         if self.held(parcel, names, day) or self.owners.has(parcel, map(words, sellers)):
             return True
-        if any(len(o.words) == 1 and o.words <= n.words for o in listed for n in names):
-            return None  # the list prints a family's surname alone, as for its trust
+        if any(_family(n, o) for n in people for o in listed):
+            return None  # the husband on the paper, the wife on the list
         return False if self.owners.parcels(names) else None
 
     def judge_deed(self, doc: Doc, parcel: str) -> bool | None:
@@ -400,7 +412,7 @@ class Scorer:
             return roll.read(self.ties.roll.rows.get(parcel, {}))[0]
 
         def judge(doc: Doc, parcel: str) -> bool | None:
-            got = keys(doc.uid)
+            got = keys(doc.uid) if check.takes(doc) else None
             return None if not got or want(parcel) is None else want(parcel) in got
 
         return judge
@@ -442,6 +454,8 @@ class Scorer:
         self.wrong: dict[tuple[str, str, str], list[str]] = {}
         for rule in self.guide.ties:
             got = {t: row for t, ds in kinds.items() if (row := self._rule_row(rule, t, ds))}
+            if rule.kind == "number" and rule.facts == {"number"}:
+                _carry(got)
             if got:
                 out["ties"][rule.id] = got
         for t, ds in kinds.items():
@@ -535,6 +549,18 @@ class Scorer:
             self._common = {n for n, k in seen.items() if k > max(5, len(self.ties.docs) / 50)}
         got = {words(r) for rs in self.names.get(uid, {}).values() for r in rs}
         return [n for n in got if n.text and n not in self._common]
+
+
+def _carry(rows: Mapping[str, dict[str, Any]]) -> None:
+    """The county's own parcel number is read in the same way on every type of document, so a
+    type without a check of its own takes the verdict of the types that passed (`tested_on`),
+    unless 20 or more of its own papers are right less than 95 times in 100."""
+    passed = [t for t, row in rows.items() if row["verdict"] == "links"]
+    for t, row in rows.items():
+        low = any(c["of"] >= MIN_DOCS and c["right"] < NEVER_UNDER * c["of"]
+                  for c in row["checks"].values())  # fmt: skip
+        if passed and t not in passed and not low:
+            row |= {"verdict": "links", "tested_on": passed}
 
 
 def save(path: Path, report: Mapping[str, Any], on: date) -> Path:
