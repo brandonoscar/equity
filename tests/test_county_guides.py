@@ -497,6 +497,23 @@ def test_a_later_sale_to_the_listed_owner_explains_an_earlier_document(tmp_path:
     assert got == {"m1": True, "d1": True, "d2": True, "m3": False, "d3": None}
 
 
+def test_a_tax_writ_may_name_the_owner_of_the_tax_year(tmp_path: Path) -> None:
+    """ANNA sold the parcel in March 2025. A writ of 2026 for the taxes of 2025 names her
+    rightly, a mortgage of 2026 does not, and neither does a writ of 2027."""
+    anna = "TESTOWNER, ANNA"
+    _roll(tmp_path, [_parcel("1", "BUYERTEST, NEW", "12/34"), _parcel("2", anna)])
+    days = {"writ": ("EXECUTION", "2026-04-01"), "loan": ("MORTGAGE", "2026-04-01"),
+            "late": ("EXECUTION", "2027-04-01")}  # fmt: skip
+    _part(tmp_path, REC, "instrument", [
+        _doc("sale", "", on="2025-03-01", place="12/34"),
+        *(_doc(uid, "Parcel: 1", kind, on=day) for uid, (kind, day) in days.items())])  # fmt: skip
+    _people(tmp_path, [("sale", "grantor", anna), ("writ", "debtor", anna),
+                       ("loan", "borrower", anna), ("late", "debtor", anna)])  # fmt: skip
+    s = _score(tmp_path, _guide([NUMBER]))
+    got = {d.uid: s.judge_owner(d, "99001-1") for d in s.docs if d.uid in days}
+    assert got == {"writ": True, "loan": False, "late": False}
+
+
 def test_an_owner_of_many_parcels_teaches_no_plat_code(tmp_path: Path) -> None:
     """The builder's only lot 5 on the list lies in another plat than the deed's new one."""
     rule = {"id": "code", "kind": "lot_in_number", "owner_teaches": True,

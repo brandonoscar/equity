@@ -19,7 +19,9 @@ Each check looks at documents one rule tied to exactly one parcel:
                (owners_as_of, else the day it was read). right: one of its names is on it (on a
                deed, the buyer, or the seller when the list has not caught up), or they sold the
                parcel later: by a deed that the county's own list prints for it, or whose buyer
-               is the owner on the list (or sold it on in the same way). wrong: they are
+               is the owner on the list (or sold it on in the same way). A writ or a statutory
+               lien may name the owner of the tax year, so there a sale since January 1 of the
+               year before counts too. wrong: they are
                on another parcel of the county and not on this one. unknown: on no parcel (the
                land was sold, or the person moved away), or the list prints only the family's
                surname. A floor: someone who sold this parcel and bought another, or has a
@@ -104,6 +106,9 @@ _NOT_NAME = frozenset({
 # The borrower of a loan just paid off has often just sold the land, so the owner list cannot
 # test a release. A deed is right when the list names its buyer, or still names its seller.
 _NO_OWNER_CHECK = frozenset({"RELEASE", "PARTIAL_RELEASE"})
+
+# A tax writ or lien names whoever owned the land in the tax year, often the year before.
+_LAST_YEARS_OWNER = frozenset({"EXECUTION", "STATUTORY_LIEN"})
 
 # A company's ending written letter by letter: 'L L C', 'P C', 'N A'.
 _SPELLED = re.compile(r"\b(?:L L C|P L L C|L L P|L P|P C|N A|F S B|L T D|I N C)\b")
@@ -363,9 +368,10 @@ class Scorer:
         if not people:
             return None
         sellers = self.names[doc.uid].get("grantor", []) if doc.doc_type == "DEED" else []
-        if self.held(parcel, names, doc.recorded_on) or self.owners.has(
-            parcel, map(words, sellers)
-        ):
+        day = doc.recorded_on
+        if doc.doc_type in _LAST_YEARS_OWNER:
+            day = date(day.year - 2, 12, 31)  # sold on or after January 1 of the year before
+        if self.held(parcel, names, day) or self.owners.has(parcel, map(words, sellers)):
             return True
         if any(len(o.words) == 1 and o.words <= n.words for o in listed for n in names):
             return None  # the list prints a family's surname alone, as for its trust
