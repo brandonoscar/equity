@@ -179,6 +179,16 @@ def test_a_slice_answers_every_case_as_the_index_does(
         assert got[cid]["result"] == c["result"], cid
 
 
+def test_views_are_copied_whatever_order_the_catalog_lists_them_in() -> None:
+    views = ["CREATE VIEW a AS SELECT * FROM b", "CREATE VIEW b AS SELECT * FROM c",
+             "CREATE VIEW c AS SELECT 1 AS x"]  # fmt: skip
+    con = duckdb.connect()
+    audit_software._create_views(con, views)
+    assert con.execute("SELECT x FROM a").fetchall() == [(1,)]
+    with pytest.raises(duckdb.CatalogException, match="missing"):
+        audit_software._create_views(con, ["CREATE VIEW d AS SELECT * FROM missing"])
+
+
 def test_counts_report_names_no_case() -> None:
     cases = [{"id": f"case-{i}", "kind": "title",
               "result": {"outcome": "miss", "misses": [
