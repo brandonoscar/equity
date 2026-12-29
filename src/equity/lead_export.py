@@ -78,6 +78,7 @@ from equity import (
     buy_box,
     facts,
     forensic,
+    freshness,
     intake_docket,
     intake_liens,
     intake_screen,
@@ -344,9 +345,10 @@ def _add_context(cols: list[str], data: list[tuple[Any, ...]], index: Path
 def export(run: str, out: Path, *, derived: Path = DERIVED, lake: Path = LAKE,
            min_amount: float = 0.0, county: str | None = None, search: str | None = None,
            registry: list[str] | None = None, log: Path = CONTACT_LOG,
-           index: Path | None = None) -> int:  # fmt: skip
+           index: Path | None = None, as_of: dt.date | None = None,
+           freshness_cache: Path = freshness.CACHE) -> int:  # fmt: skip
     """Write the run's unpaid claims to `out` as CSV; returns the row count. With `index` (a
-    search index), CONTEXT_COLUMNS follow the run's columns."""
+    search index), CONTEXT_COLUMNS follow the run's columns; DATE_COLUMNS close every row."""
     folder = derived / run.lower()
     con, sql_summary = _open(folder, lake, registry or [], log)
     only = ""
@@ -363,12 +365,40 @@ def export(run: str, out: Path, *, derived: Path = DERIVED, lake: Path = LAKE,
     cols, data = _query(con, sql_summary, only, True, min_amount, county)
     if index is not None:
         cols, data = _add_context(cols, data, index)
+    cols, data = add_dates(cols, data, as_of or dt.datetime.now(dt.UTC).date(), lake,
+                           freshness_cache)  # fmt: skip
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", newline="") as f:
         w = csv.writer(f)
         w.writerow(cols)
         w.writerows(data)
     return len(data)
+
+
+# The columns every export ends with: when the claim's source was last read
+# (equity.freshness: the lake's fetch log, or the saved dates of `freshness refresh`), and a
+# warning when that debt source is over STALE_DAYS old on the export's date.
+DATE_COLUMNS: dict[str, str] = {
+    "source_read_on": "the date the claim's source was last read; blank when not known",
+    "source_read_basis": "how that date is known: fetched (the source's fetch log) or not known",
+    "source_stale": "a warning when the source was read over 30 days before the export, or "
+    "its read date is not known; blank otherwise",
+}
+
+
+def add_dates(cols: list[str], data: list[tuple[Any, ...]], on: dt.date, lake: Path,
+              cache: Path) -> tuple[list[str], list[tuple[Any, ...]]]:  # fmt: skip
+    """DATE_COLUMNS after the row's own, by its source_id."""
+    at = cols.index("source_id")
+    reads = freshness.last_read({r[at] for r in data if r[at]}, None, lake, cache)
+    out = []
+    for r in data:
+        read = reads.get(r[at]) if r[at] else None
+        if read is None:
+            out.append((*r, None, "not known", "source not named"))
+            continue
+        out.append((*r, read.read_on, read.basis, freshness.stale(read, on) or None))
+    return [*cols, *DATE_COLUMNS], out
 
 
 # How each intake field is read from the run's tables (config/intake_template.yaml names
