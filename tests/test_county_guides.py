@@ -476,6 +476,49 @@ def test_the_owner_check_knows_who_sold_the_parcel_later(tmp_path: Path) -> None
     assert got == {"may": True, "june": True, "july": False}
 
 
+def test_a_later_sale_to_the_listed_owner_explains_an_earlier_document(tmp_path: Path) -> None:
+    """Parcel 1 went from ANNA (May) to BERTA (June) to the listed owner (July), each deed read
+    by the rule under test: ANNA's and BERTA's papers are right. Parcel 3 also passed from
+    CARLA, but to nobody the list knows: her mortgage stays wrong."""
+    anna, berta, carla, owner = (f"TESTOWNER, {n}" for n in ("ANNA", "BERTA", "CARLA", "OWEN"))
+    _roll(tmp_path, [_parcel("1", owner), _parcel("2", anna), _parcel("3", "OTHERTEST, NAME"),
+                     _parcel("4", berta), _parcel("5", carla)])  # fmt: skip
+    _part(tmp_path, REC, "instrument", [
+        _doc("m1", "Parcel: 1", "MORTGAGE", on="2026-05-01"),
+        _doc("d1", "Parcel: 1", on="2026-06-01"), _doc("d2", "Parcel: 1", on="2026-06-10"),
+        _doc("m3", "Parcel: 3", "MORTGAGE", on="2026-05-01"),
+        _doc("d3", "Parcel: 3", on="2026-06-01")])  # fmt: skip
+    _people(tmp_path, [
+        ("m1", "borrower", anna), ("d1", "grantor", anna), ("d1", "grantee", berta),
+        ("d2", "grantor", berta), ("d2", "grantee", owner), ("m3", "borrower", carla),
+        ("d3", "grantor", carla), ("d3", "grantee", "TESTOWNER, UNLISTED")])  # fmt: skip
+    s = _score(tmp_path, _guide([NUMBER]))
+    got = {d.uid: s.judge_owner(d, s.first(d)[1].parcels[0]) for d in s.docs}
+    assert got == {"m1": True, "d1": True, "d2": True, "m3": False, "d3": None}
+
+
+def test_an_owner_of_many_parcels_teaches_no_plat_code(tmp_path: Path) -> None:
+    """The builder's only lot 5 on the list lies in another plat than the deed's new one."""
+    rule = {"id": "code", "kind": "lot_in_number", "owner_teaches": True,
+            "document": {"pattern": r"(?P<plat>[A-Z]+) LOT (?P<lot>\d+)"},
+            "roll": {"fields": {"code": {"from": "parid_raw", "pattern": r"^(\d\d)-"},
+                                "lot": {"from": "parid_raw", "pattern": r"-(\d+)$"}}}}  # fmt: skip
+    for many, want in ((score.MANY, {"deed": ("775",)}), (score.MANY + 1, {})):
+        lake = tmp_path / str(many)
+        _roll(
+            lake,
+            [
+                _parcel("77-5", "TESTCO HOMES LLC"),
+                *(_parcel(f"77-{100 + i}", "TESTCO HOMES LLC") for i in range(many - 1)),
+            ],
+        )
+        _part(lake, REC, "instrument", [_doc("teacher", "New lot 5"), _doc("deed", "New lot 5")])
+        _people(lake, [("teacher", "grantee", "TESTCO HOMES LLC")])
+        s = _score(lake, _guide([rule]))
+        assert {d.uid: tuple(p[6:] for p in s.first(d)[1].parcels)
+                for d in s.docs if s.first(d)[1].parcels} == want  # fmt: skip
+
+
 # --- files --------------------------------------------------------------------------------
 
 

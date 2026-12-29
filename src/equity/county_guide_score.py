@@ -17,8 +17,9 @@ Each check looks at documents one rule tied to exactly one parcel:
   owner        the owner side of the document against the names the owner list has for the
                parcel, on documents recorded in the 6 months before the list's date
                (owners_as_of, else the day it was read). right: one of its names is on it (on a
-               deed, the buyer, or the seller when the list has not caught up), or a later deed
-               that the county's own list puts on the parcel has them as seller. wrong: they are
+               deed, the buyer, or the seller when the list has not caught up), or they sold the
+               parcel later: by a deed that the county's own list prints for it, or whose buyer
+               is the owner on the list (or sold it on in the same way). wrong: they are
                on another parcel of the county and not on this one. unknown: on no parcel (the
                land was sold, or the person moved away), or the list prints only the family's
                surname. A floor: someone who sold this parcel and bought another, or has a
@@ -89,6 +90,7 @@ from equity.schema.clock import system_clock
 MARK = "# --- written by equity.county_guide_score; do not edit below this line ---"
 ENOUGH, RIGHT, NEVER_UNDER = 150, 0.98, 0.95
 WINDOW_DAYS = 183  # the older the document, the more often the land was sold since
+MANY = 30  # an owner of more parcels than this, a builder say, teaches no plat code
 MIN_DOCS = 20  # a document type with fewer documents is not reported
 # Words that are not part of a person's or a company's own name.
 _NOT_NAME = frozenset({
@@ -246,7 +248,7 @@ class Scorer:
         self._common: set[Name] | None = None
         self.ties: Ties = build(con, lake, guide, owned=self.owned)
         self.docs = [d for d in self.ties.docs if self.scored(d)]
-        self.sold = self._sold()
+        self._find_sales()
 
     def scored(self, doc: Doc) -> bool:
         return self.half == "all" or (doc.part >= 0 and doc.part % 2 == (self.half == "held"))
@@ -296,30 +298,48 @@ class Scorer:
             got = self._results[(rule.id, doc.uid)] = self.ties.result(rule, doc)
         return got
 
-    def _sold(self) -> dict[str, list[tuple[date, list[Name]]]]:
-        """Who sold each parcel, and when, by the deeds that the county's own lists put on it."""
-        out: dict[str, list[tuple[date, list[Name]]]] = defaultdict(list)
+    def first(self, doc: Doc) -> tuple[Rule | None, Result]:
+        """Ties.first, without working anything out twice."""
+        for rule in self.guide.ties:
+            got = self.result(rule, doc)
+            if got.parcels:
+                return rule, got
+        return None, Result()
+
+    def _find_sales(self) -> None:
+        """Who sold each parcel, and when, by deeds that something besides the printed text puts
+        on it: the county's own list prints the deed for the parcel, or the deed's buyer is the
+        parcel's owner on the list, or is the seller of a later deed of this kind."""
+        self.sold: dict[str, list[tuple[date, list[Name]]]] = defaultdict(list)
         lists = [r for r in self.guide.ties if r.kind == "same_paper"]
-        for d in self.ties.docs:
+        deeds = [d for d in self.ties.docs if d.doc_type == "DEED"]
+        for d in sorted(deeds, key=lambda d: (d.recorded_on, d.uid), reverse=True):
             place = self.ties.place_of(d)
-            if d.doc_type != "DEED":
-                continue
             on = (
                 set(self.ties.roll.deeds.get(place, ()))
-                if place and self.ties.alone(place)
+                if self.ties.alone(place) and place
                 else set()
             )
             on |= {p for r in lists for p in self.result(r, d).parcels}
-            sellers = [words(n) for n in self.names.get(d.uid, {}).get("grantor", [])] if on else []
+            got = self.first(d)[1].parcels
+            if len(got) == 1 and self.held(got[0], self.side(d), d.recorded_on):
+                on.add(got[0])
+            sellers = [words(n) for n in self.names.get(d.uid, {}).get("grantor", [])]
             for p in on if sellers else ():
-                out[p].append((d.recorded_on, sellers))
-        return out
+                self.sold[p].append((d.recorded_on, sellers))
+
+    def held(self, parcel: str, names: Sequence[Name], day: date) -> bool:
+        """The list has one of these names on the parcel, or they sold it after that day."""
+        return self.owners.has(parcel, names) or any(
+            day < sold and any(same(n, o) for n in names for o in sellers)
+            for sold, sellers in self.sold.get(parcel, ()))  # fmt: skip
 
     def owned(self, doc: Doc) -> set[str]:
         """The parcels of the owner side of a document of any age (owner_teaches: the lot and
         block must be equal too, so an old document teaches as well as a new one)."""
         names = self.side(doc) if self.as_of and doc.recorded_on <= self.as_of else []
-        return self.owners.parcels(names) if names else set()
+        got = self.owners.parcels(names) if names else set()
+        return got if len(got) <= MANY else set()
 
     def in_window(self, doc: Doc) -> bool:
         return self.as_of is not None and (
@@ -343,10 +363,9 @@ class Scorer:
         if not people:
             return None
         sellers = self.names[doc.uid].get("grantor", []) if doc.doc_type == "DEED" else []
-        if self.owners.has(parcel, [*names, *map(words, sellers)]):
-            return True
-        if any(doc.recorded_on < day and any(same(n, o) for n in names for o in later)
-               for day, later in self.sold.get(parcel, ())):  # fmt: skip
+        if self.held(parcel, names, doc.recorded_on) or self.owners.has(
+            parcel, map(words, sellers)
+        ):
             return True
         if any(len(o.words) == 1 and o.words <= n.words for o in listed for n in names):
             return None  # the list prints a family's surname alone, as for its trust
@@ -420,7 +439,7 @@ class Scorer:
             if got:
                 out["ties"][rule.id] = got
         for t, ds in kinds.items():
-            firsts = [self.ties.first(d)[0] for d in ds if self.in_spread(d)]
+            firsts = [self.first(d)[0] for d in ds if self.in_spread(d)]
             tied = Counter(r.id for r in firsts if r)
             if tied:
                 out["first_rule"][t] = {"documents": len(firsts), "tied": sum(tied.values()),
@@ -527,7 +546,7 @@ def list_day(s: Scorer) -> tuple[date | None, dict[date, list[int]]]:
     A list is often read weeks after the last sale it knows."""
     days: dict[date, list[int]] = defaultdict(lambda: [0, 0])
     for d in s.docs:
-        parcels = s.ties.first(d)[1].parcels if d.doc_type == "DEED" else ()
+        parcels = s.first(d)[1].parcels if d.doc_type == "DEED" else ()
         if len(parcels) != 1:
             continue
         buyers = s.side(d)
@@ -570,7 +589,7 @@ def show(s: Scorer, what: str, limit: int, log: Any = print) -> None:
         return
     seen: Counter[str] = Counter()
     for d in s.docs:
-        rule, _ = s.ties.first(d)
+        rule, _ = s.first(d)
         if rule is None and d.doc_type != "OTHER" and seen[d.doc_type] < limit:
             seen[d.doc_type] += 1
             log(f"MISS {d.doc_type} <- {d.raw}: {d.recorded_on} {d.legal or d.stored}")
