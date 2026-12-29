@@ -643,8 +643,13 @@ case records (Citrus and Hillsborough FL civil, Harris TX district, FJC federal 
 judicial cases), one row per parcel of an owner with the debtor's exact name key in the same
 state, graded A (same address), B (same ZIP, or a business on a parcel in the court's county)
 or C (same name in the state). Each row carries the court, case number, case type, status,
-the amount and where it came from (`judgment`, `judgment_terms` or `docket_text`), and the
-first docket entry mentioning a satisfaction or vacatur. A partial satisfaction (the entry
+the amount and where it came from (`judgment`, `judgment_terms` or `docket_text`), and how
+the case ended: the source's own `judgment_event` rows first (satisfied or vacated once every
+judgment of the case has ended; `satisfaction_text` then reads `judgment_event: satisfied`;
+a partial payment, or a case where only some judgments ended, is a partial satisfaction with
+the amount paid where the source prints it), else the first docket entry mentioning a
+satisfaction or vacatur. The index reads the events from `judgment_events`; until it loads
+that table, only the docket text counts. A partial satisfaction (the entry
 says partial, or "AS TO <one defendant>", not "AS TO ALL") is `partial_satisfied_on` /
 `partial_satisfaction_text` instead: the judgment stands against the others and stays on the
 list. `obligors` lists every party the source prints as owing the case's judgments
@@ -938,7 +943,7 @@ The catalog keeps `name_key()` and `street_norm()` as macros, plus these views:
 | `trust_facts` | stored by `compact` and `pull` (`compact --only trust_facts` rebuilds it): per indexed name that prints them, its trust name, revocability and trust date, with the text read, `source_field` and `rule_version`; filter on `party_id` (`docs/definitions.md`, "Trust facts") |
 | `docket_events` | stored by `compact` and `pull`: each docket entry of a court with a `docket_events` table in its config (Citrus and Hillsborough garnishment, FL), classified as printed: clock events, writs of execution and garnishment and their returns, answers and outcomes, motions to vacate and their results, appellate decisions (`docs/definitions.md`, "Docket events"); `--show` lists those of the record's cases |
 | `v_parcel_facts` / `parcel_facts` | per parcel: owner mailing address is the situs (yes/no), owner mailing address in the parcel's state (yes/no), deeds loaded, last deed date (`docs/definitions.md`, "Parcel facts"); stored by `compact` |
-| `leads` | stored by `compact`: one ranked row per debtor_owner_candidates row with the identity grade (best debtor-owner pair by the matcher's rules: `lien_names_parcel`, `matcher_auto`, `name_address`, `matcher_review`, `name_zip`, `name_only`), net equity over owned parcels where recorder data exists, open mortgage principal, homestead, deeds recorded after the first debt, the matcher's bankruptcy flags and same-name bankruptcy cases, and the debt's age. Ranked by grade, known net equity, then debt amount |
+| `leads` | stored by `compact`: one ranked row per debtor_owner_candidates row with the identity grade (best debtor-owner pair by the matcher's rules: `lien_names_parcel`, `matcher_auto`, `name_address`, `matcher_review`, `name_zip`, `name_only`), net equity over owned parcels where recorder data exists, open mortgage principal, homestead, deeds recorded after the first debt, the matcher's bankruptcy flags and same-name bankruptcy cases, and the debt's age. Ranked by grade, known net equity, then debt amount. `parcels`, `parcel_value`, `owned_parcels`, net equity, open mortgage principal, homestead and owner-occupied count only the graded owners (`graded_owner_refs`: the owner records whose own pair with the debtor reaches the lead's grade); same-name owners who grade lower are other people until shown otherwise. A name-only lead grades every same-name owner alike and keeps the state-wide sum. `same_name_parcels` and `same_name_parcel_value` keep that sum for every lead; transfers and liens on owned parcels still look at every same-name owner |
 | `v_debtor_owner_candidates` | one row per name and state: debtor-side parties (debtor, borrower, grantor) on a judgment, lien or lis pendens whose exact name also owns parcels in the same state, with debts and parcels aggregated (name-only leads; on Ohio, Kentucky and Louisiana: 53,252 names, about 2 s) |
 
 ```sql
