@@ -707,3 +707,5 @@ not finished. Only one debt list was new:
 | Gila AZ treasurer | robots.txt bars Claude by name |
 | Apache AZ, Santa Cruz AZ treasurers; Knoxville TN; San Benito CA; Calcasieu LA | a bot wall or 403 answers instead of the page; not retried |
 | Bell, Hood, Bee, Jackson TX district clerks' excess proceeds | no list found on an official site (two searches, 2026-12-29) |
+| Los Angeles County CA excess proceeds lists (`ttc.lacounty.gov`, 2018 to 2026) | robots.txt allows the files, but the Terms of Use (6, Limitations on Use) bar spiders, robots and "intelligent agents"; read 2026-12-29, no list downloaded. A person can save the PDFs in a browser |
+| Sumter FL clerk surplus funds list (`sumterclerk.com`) | robots.txt bars Claude by name |
