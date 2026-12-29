@@ -23,8 +23,8 @@ all.
   are given below. They agreed on 133 of 137.
 - Plain GETs only, user agent `equity-records (terms check)`, one request at a time per host and at
   least 3 to 5 seconds apart. No login, no CAPTCHA, no form posts, no terms accepted. Checked
-  2026-12-28 between 22:40 and 23:20 UTC; the three unreachable sites were tried once more at
-  23:17 UTC.
+  2026-12-28 between 22:40 and 23:20 UTC; the three unreachable sites (Tucker WV, Georgetown SC,
+  Dallas TX) were retried about every 30 minutes from 23:17 to 04:28 UTC on 29 December and never answered.
 
 ## Barred (1)
 
