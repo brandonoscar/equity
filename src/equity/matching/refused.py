@@ -6,13 +6,15 @@ debt's own creditor. CLAUDE.md: "Reject: the creditor itself (cities, treasurers
 `refuse` takes such debtor rows out of the run's `debtors` before anything is matched and keeps
 each in `refused_debtors` with the reason, so nothing goes missing silently:
 
-  government    the printed name is a public body's (GOVERNMENT) and holds no word of a private
-                one (PRIVATE): CITY OF BRIDGES PIZZA LLC and a church stay debtors. A party the
-                source calls a person is never refused by this rule.
+  government    the printed name is a public body's (GOVERNMENT, OFFICE) and holds no word of a
+                private one (PRIVATE): CITY OF BRIDGES PIZZA LLC and a church stay debtors. A
+                party the source calls a person is never refused by this rule.
   own_creditor  the debtor has the same name words as a creditor of the same debt (a recorded
                 document's creditor, or the creditor of the judgment's case; two words or more)
 
-Only that party's row goes: the debt's other debtors stay and match as before.
+Only that party's row goes: the debt's other debtors stay and match as before. A real judgment
+against a public body goes too: owner's ruling, 2026-12-28 ("Yes, keep them out"). Each one is
+kept in refused_debtors with its reason.
 """
 
 from __future__ import annotations
@@ -21,13 +23,21 @@ import duckdb
 
 GOVERNMENT = (
     r"^(THE )?(CITY|COUNTY|STATE|TOWN|VILLAGE|TOWNSHIP|BOROUGH|COMMONWEALTH) OF |"
-    r"\b(COUNTY|CITY|STATE|TOWN|TOWNSHIP|PARISH|TAX|OF) (\w+ )?TREASURER\b|"
-    r"^(THE )?TREASURER\b|\bDEPARTMENT OF REVENUE\b|\bINTERNAL REVENUE SERVICE\b|"
     # The United States itself or one of its agencies: "UNITED STATES STEEL" is a company.
     r"^(THE )?UNITED STATES( OF AMERICA)?( THE| ET AL)?($|[,.;:(])|"
     r"^(THE )?UNITED STATES (DEPARTMENT|DEPT|GOVERNMENT|TREASURY|POSTAL SERVICE|ARMY|NAVY|"
     r"AIR FORCE|COAST GUARD|MARSHALS?|FOREST SERVICE|GENERAL SERVICES|VETERANS|"
     r"ENVIRONMENTAL PROTECTION|TRUSTEE|ATTORNEY)\b"
+)
+# An office named anywhere in the string, unless someone is named before it: "TESTOWNER ALPHA AND
+# UNITED STATES OF AMERICA (INTERNAL REVENUE SERVICE)" is an owner and a junior lienholder.
+OFFICE = (
+    r"\b(COUNTY|CITY|STATE|TOWN|TOWNSHIP|PARISH|TAX|OF) (\w+ )?TREASURER\b|"
+    r"^(THE )?TREASURER\b|\bDEPARTMENT OF REVENUE\b|\bINTERNAL REVENUE SERVICE\b"
+)
+JOINED = (
+    r"(\bAND\b|&|;|\bA/?K/?A\b).*"
+    r"(\bUNITED STATES\b|\bINTERNAL REVENUE\b|\bDEPARTMENT OF REVENUE\b|\bTREASURER\b)"
 )
 # CORPORATION is not here: cities print "A MUNICIPAL CORPORATION". A public guardian is named for
 # the person who owes.
@@ -41,6 +51,16 @@ PRIVATE = (
 )
 # A name after "c/o" is only where the mail goes.
 CARE_OF = r"(\s+C\s?/\s?[O0]\s|\s+%\s?).*$"
+
+
+def is_public(name: str) -> str:
+    """SQL: whether the printed name in the SQL expression `name` is a public body's."""
+    owner = f"upper(trim(regexp_replace({name}, '{CARE_OF}', '', 'i')))"
+    return (
+        f"(regexp_matches({owner}, '{GOVERNMENT}') OR regexp_matches({owner}, '{OFFICE}')"
+        f" AND NOT regexp_matches({owner}, '{JOINED}'))"
+        f" AND NOT regexp_matches({owner}, '{PRIVATE}')"
+    )
 
 
 # A court case's creditor; its plaintiff only where it names none, for a plaintiff can lose and owe
@@ -87,17 +107,14 @@ def refuse(con: duckdb.DuckDBPyConnection) -> None:
         ), named AS (
             SELECT DISTINCT d.instrument_uid, d.party_id, d.source_id, d.raw_name,
                    d.party_kind IS DISTINCT FROM 'person'
-                   AND regexp_matches(d.owner, $government)
-                   AND NOT regexp_matches(d.owner, $private) AS government
-            FROM (SELECT *, upper(trim(regexp_replace(raw_name, $care_of, '', 'i'))) AS owner
-                  FROM debtors WHERE raw_name IS NOT NULL) d
+                   AND {is_public("d.raw_name")} AS government
+            FROM debtors d WHERE d.raw_name IS NOT NULL
         )
         SELECT n.instrument_uid, n.party_id, n.source_id, n.raw_name,
                CASE WHEN n.government THEN 'government' ELSE 'own_creditor' END AS reason
         FROM named n LEFT JOIN own o USING (instrument_uid, party_id)
         WHERE n.government OR o.party_id IS NOT NULL
         """,  # noqa: S608 - fixed text
-        {"government": GOVERNMENT, "private": PRIVATE, "care_of": CARE_OF},
     )
     con.execute(
         "DELETE FROM debtors USING refused_debtors r"

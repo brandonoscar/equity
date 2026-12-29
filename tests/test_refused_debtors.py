@@ -10,7 +10,6 @@ import duckdb
 import pytest
 
 from equity.matching import refused, resolve
-from equity.matching.refused import CARE_OF, GOVERNMENT, PRIVATE
 from tests.test_entities import _write
 
 BILLS = "ky.jefferson.tax_sale_bills"
@@ -34,6 +33,9 @@ BILLS = "ky.jefferson.tax_sale_bills"
         ("VILLAGE OF TESTVILLE HOMEOWNERS ASSOCIATION", False),
         ("COMMONWEALTH OF KENTUCKY AS GUARDIAN FOR TESTOWNER ALPHA", False),
         ("TESTOWNER CITY OF", False),
+        ("DEPARTMENT OF THE TREASURY - INTERNAL REVENUE SERVICE", True),
+        ("TESTOWNER ALPHA and UNITED STATES OF AMERICA (Internal Revenue Service)", False),
+        ("TESTOWNER ALPHA, AKA TESTOWNER A The United States, Internal Revenue Service", False),
         ("JANE TESTOWNER TREASURER", False),
         ("TESTOWNER HERON CO C/O CITY OF TESTVILLE TREASURER", False),
         ("TESTOWNER HERON CO % TEST COUNTY TREASURER", False),
@@ -43,11 +45,7 @@ BILLS = "ky.jefferson.tax_sale_bills"
     ],
 )
 def test_a_public_body_is_told_from_a_private_name(name: str, public: bool) -> None:
-    row = duckdb.connect().execute(
-        "SELECT regexp_matches(o, $g) AND NOT regexp_matches(o, $p) "
-        "FROM (SELECT upper(regexp_replace($n, $c, '', 'i')) AS o)",
-        {"n": name, "g": GOVERNMENT, "p": PRIVATE, "c": CARE_OF},
-    ).fetchone()  # fmt: skip
+    row = duckdb.connect().execute(f"SELECT {refused.is_public('$n')}", {"n": name}).fetchone()
     assert row == (public,)
 
 
