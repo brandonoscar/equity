@@ -19,17 +19,21 @@ the source was last read. It is worked out from the index, or read from its
                    out of searches, or the table the tool reads was never built
 
 "No match" means not collected here, not "does not exist" (the wording of docs/mentions.md).
-What is registered comes from docs/coverage_by_county.md, which CI keeps equal to the adapter
-registry: loading the registry itself takes about 11 seconds.
+What is registered comes from the adapter registry, as equity.county_coverage places it. Loading
+that takes about 10 seconds, so the list is kept in data/derived/ (git-ignored) and built again
+when a file it is read from has changed.
 """
 
 from __future__ import annotations
 
 import argparse
+import contextlib
+import hashlib
 import json
+import os
 import re
 from collections.abc import Iterable, Mapping
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, astuple, dataclass, field
 from datetime import date
 from functools import cache
 from pathlib import Path
@@ -37,12 +41,14 @@ from typing import Any
 
 import duckdb
 
-from equity.county_coverage import GROUPS
+from equity import county_coverage
+from equity.config import CONFIG_DIR
 from equity.geo import counties
+from equity.matching.resolve import debt_kinds
 from equity.search import _has, _in, _rows
 from equity.search_index import DEFAULT_DB, connect, restricted_sources
 
-REGISTERED = Path(__file__).resolve().parents[2] / "docs" / "coverage_by_county.md"
+REGISTERED = Path(__file__).resolve().parents[2] / "data" / "derived" / "registered_sources.json"
 NOTE = "No match here means not collected here, not that it does not exist."
 # kind of record -> (index table, its date column)
 KINDS: dict[str, tuple[str, str]] = {
@@ -90,21 +96,49 @@ def _county_names() -> dict[str, str]:
     return {c.fips5: c.name for c in counties()}
 
 
+def _registry_key() -> str:
+    """A digest that changes when a file the registered list is read from does (its name, size
+    or time): the code and the configs."""
+    root = Path(__file__).resolve().parent
+    h = hashlib.sha256()
+    for top in (root, CONFIG_DIR):
+        for f in sorted(
+            f for f in top.rglob("*") if f.suffix in (".py", ".yaml", ".toml", ".json")
+        ):
+            st = f.stat()
+            h.update(f"{f.relative_to(top)} {st.st_size} {st.st_mtime_ns}\n".encode())
+    return h.hexdigest()
+
+
+def _from_registry() -> dict[str, Registered]:
+    """Every registered source, from the adapter registry itself (about 10 seconds)."""
+    rows = county_coverage.registry_rows()
+    infos = county_coverage.build(rows, debt_kinds(),
+                                  county_coverage.recorder_ids(str(r["source_id"]) for r in rows),
+                                  [], {})  # fmt: skip
+    return {i.source_id: Registered(i.source_id, i.state, i.fips if len(i.fips) == 5 else "",
+                                    i.group) for i in infos}  # fmt: skip
+
+
 @cache
-def registered(path: Path = REGISTERED) -> dict[str, Registered]:
-    """Every registered source with its place and group, from docs/coverage_by_county.md."""
-    group = {title: g for g, title in GROUPS}
-    out: dict[str, Registered] = {}
-    state = ""
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if line.startswith("## "):
-            state = line[3:] if re.fullmatch(r"## [A-Z]{2}", line) else ""
-        elif state and (m := re.match(r"\| [^|]+ \| (\d+) \| ([^|]+) \| `([^`]+)` \|", line)):
-            fips, title, sid = m.groups()
-            out[sid] = Registered(sid, state, fips if len(fips) == 5 else "", group[title])
-        elif not state and (m := re.match(r"- (.+) \(\d+\): (`.*)", line)):
-            for sid in re.findall(r"`([^`]+)`", m.group(2)):
-                out[sid] = Registered(sid, "US", "", group[m.group(1)])
+def registered(path: Path | None = None) -> dict[str, Registered]:
+    """Every registered source with its place and group: the copy at `path` when it is of
+    today's code and configs, else read from the registry and kept there."""
+    path = path or REGISTERED
+    key = _registry_key()
+    try:
+        kept = json.loads(path.read_text(encoding="utf-8"))
+        if kept["key"] == key:
+            return {r[0]: Registered(*r) for r in kept["sources"]}
+    except (OSError, ValueError, KeyError, TypeError):  # none yet, or not a whole one
+        pass
+    out = _from_registry()
+    with contextlib.suppress(OSError):  # a disk that is full or read-only: read it again next time
+        path.parent.mkdir(parents=True, exist_ok=True)
+        part = path.with_name(f"{path.name}.{os.getpid()}")
+        part.write_text(json.dumps({"key": key, "sources": [astuple(r) for r in out.values()]}),
+                        encoding="utf-8")  # fmt: skip
+        part.replace(path)
     return out
 
 
