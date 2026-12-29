@@ -496,8 +496,13 @@ case records (Citrus and Hillsborough FL civil, Harris TX district, FJC federal 
 judicial cases), one row per parcel of an owner with the debtor's exact name key in the same
 state, graded A (same address), B (same ZIP, or a business on a parcel in the court's county)
 or C (same name in the state). Each row carries the court, case number, case type, status,
-the amount and where it came from (`judgment`, `judgment_terms` or `docket_text`), and the
-first docket entry mentioning a satisfaction or vacatur. A partial satisfaction (the entry
+the amount and where it came from (`judgment`, `judgment_terms` or `docket_text`), and how
+the case ended: the source's own `judgment_event` rows first (satisfied or vacated once every
+judgment of the case has ended; `satisfaction_text` then reads `judgment_event: satisfied`;
+a partial payment, or a case where only some judgments ended, is a partial satisfaction with
+the amount paid where the source prints it), else the first docket entry mentioning a
+satisfaction or vacatur. The index reads the events from `judgment_events`; until it loads
+that table, only the docket text counts. A partial satisfaction (the entry
 says partial, or "AS TO <one defendant>", not "AS TO ALL") is `partial_satisfied_on` /
 `partial_satisfaction_text` instead: the judgment stands against the others and stays on the
 list. `obligors` lists every party the source prints as owing the case's judgments
