@@ -1,0 +1,43 @@
+source_id: wa.yakima.parcels
+state: WA
+# Yakima County (WA) Assessor 'Taxlots' FeatureServer layer 2 on the county's own ArcGIS Server
+# (99,238 rows on 2026-12-14, one per ASSESSOR_N, no repeats): owner name parts, owner mailing
+# address, site address, use code and market land / improvement values for TAX_YEAR 2027.
+# OWNER FILL IS PARTIAL: only 19,122 rows (19%) carry an owner name and mailing address
+# (14,464 with a person's LAST_NAME, 4,732 with an ORG_NAME, 74 with both); the other 80,116
+# have neither. The layer does not say why; the related Party table (21,665 rows) is of
+# similar size, so the gap is in the published data, not a query limit.
+# Person names come as LAST / FIRST / MIDDLE parts (joined last-first as in other configs);
+# ORG_NAME is mapped as owner2, so it is the only owner on org-only rows and the second owner
+# on the 74 rows with both. No owner part holds a care-of line ('C/O', 'ATTN', 'CARE OF': 0).
+# yakimacounty.us/robots.txt asks for Crawl-delay 10 (maps.yakimacounty.us/robots.txt answers
+# 404): honored here for the map host too.
+layer_url: https://maps.yakimacounty.us/server/rest/services/Assessor/Taxlots/FeatureServer/2
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "077"}
+use_restrictions: [no_commercial_name_address_lists, no_mailing_list, no_resale]
+fields:
+  parcel_id: ASSESSOR_N  # 11-digit parcel number, '18132942449'
+  owner1: {join: [LAST_NAME, FIRST_NAME, MIDDLE_NAME]}
+  owner2: ORG_NAME
+  mail_line1: MAILING_AD # 2 rows start 'C/O' / 'ATTN'
+  mail_city: MAILING_CI
+  mail_state: MAILING_STATE
+  mail_zip: MAILING_ZIP
+  situs_line1: SITUS_ADDR   # never '0 ...'; blank on 73 rows
+  situs_city: SITUS_CITY
+  situs_state: {const: WA}
+  situs_zip: SITUS_ZIP
+  land_use_code: USE_CODE   # code and label, '11 Single Unit'
+  land_value: MKT_LAND
+  bldg_value: MKT_IMPVT
+  tax_year: TAX_YEAR
+value_basis: "MKT_LAND / MKT_IMPVT = the Assessor's market land and improvement values (Washington assesses at 100% of true and fair value, RCW 84.40.030); TAX_YEAR (2027 on 99,220 rows on 2026-12-14) is mapped as tax_year; the layer does not say whether it is the assessment or the taxes-payable year. No total is published. CU_LAND / CU_IMPVT / CU_VALUE (current-use values) are not mapped. INS_NUM is a small integer and INS_DATE has no date before 2015 and 42,907 rows dated 2025 or later, so neither is a recorded deed and no deed fields are mapped. Zoning is split across jurisdiction-specific columns (CNYZONE, UAZO_ZONE, CYAK_ZONG, UG_ZONING) and is not mapped. No homestead field."
+terms:
+  url: https://maps.yakimacounty.us/server/rest/services/Assessor/Taxlots/FeatureServer
+  summary: "Yakima County public ArcGIS Server FeatureServer 'Yakima County Tax Parcels' (Assessor folder), free, no login, token or fee. The service and layer carry no license, copyright or use-constraint text (read 2026-12-14). Washington's Public Records Act, RCW 42.56.070(8), bars agencies from providing lists of individuals for commercial purposes: recorded as no_commercial_name_address_lists (as for the other WA counties) and no_mailing_list, no_resale. maps.yakimacounty.us/robots.txt answers HTTP 404 (no rules); yakimacounty.us/robots.txt (200) sets Crawl-delay 10, honored as min_interval_s."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

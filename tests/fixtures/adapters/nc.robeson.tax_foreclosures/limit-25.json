@@ -1,0 +1,58 @@
+{
+ "rows": [
+  {
+   "assessed": "30,400.00",
+   "file_no": "24M000392-770",
+   "listing_url": "https://www.robesoncountync.gov/public-auction-taxes",
+   "opening_bid": "8,200.00",
+   "owner": "TESTOWNER DF697C",
+   "parcel": "090803014",
+   "parno": "947036107500",
+   "sale_date": "2026-12-01"
+  },
+  {
+   "assessed": "5,500.00",
+   "file_no": "24M000391-770",
+   "listing_url": "https://www.robesoncountync.gov/public-auction-taxes",
+   "opening_bid": "3,400.00",
+   "owner": "TESTOWNER 3B2083",
+   "parcel": "361703006",
+   "parno": "934876001600",
+   "sale_date": "2026-12-01"
+  },
+  {
+   "assessed": "21,000.00",
+   "file_no": "26M000056-770",
+   "listing_url": "https://www.robesoncountync.gov/public-auction-taxes",
+   "opening_bid": "6,565.00",
+   "owner": "TESTOWNER 05DA1D",
+   "parcel": "16020103004",
+   "parno": "936343351000",
+   "sale_date": "2026-12-01"
+  },
+  {
+   "assessed": "11,000.00",
+   "file_no": "26M000101-770",
+   "listing_url": "https://www.robesoncountync.gov/public-auction-taxes",
+   "opening_bid": "3,430.00",
+   "owner": "TESTOWNER BE6BF1",
+   "parcel": "381103028",
+   "parno": "031804873000",
+   "sale_date": "2026-12-01"
+  },
+  {
+   "assessed": "1,100.00",
+   "file_no": "26M000102-770",
+   "listing_url": "https://www.robesoncountync.gov/public-auction-taxes",
+   "opening_bid": "2,405.00",
+   "owner": "TESTOWNER 2412D6",
+   "parcel": "22050100503C",
+   "parno": "936928285100",
+   "sale_date": "2026-12-01"
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://www.robesoncountync.gov/public-auction-taxes"
+ ]
+}

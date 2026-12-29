@@ -599,8 +599,6 @@ class WalkerCadRoll(PacsCadRoll):
 
 
 class WilsonCadRoll(PacsCadRoll):
-    # On hold, not registered: the same roll was also built as tx.wilson.parcels, and the owner
-    # picks which to keep.
     source_id: ClassVar[str] = "tx.wilson.cad_roll"
     county: ClassVar[str] = "48493"
     label: ClassVar[str] = "Wilson CAD"
@@ -615,10 +613,35 @@ class WilsonCadRoll(PacsCadRoll):
     checked: ClassVar[str] = "2026-12-23"
 
 
+class NuecesCadRoll(PacsCadRoll):
+    # The certified export for the year ('2026 Nueces County Certified Appraisal Roll Export',
+    # Certified-Public-Export-2026.zip, 175 MB, run 10/09/2026; 213,286 records). No supplement
+    # exports are posted: owners and values are as of that run until the next year's export.
+    # Built on 2026-12-15 by an earlier class on a branch that was never merged; this one reads
+    # the same zip.
+    source_id: ClassVar[str] = "tx.nueces.cad_roll"
+    county: ClassVar[str] = "48355"
+    label: ClassVar[str] = "Nueces CAD"
+    slices: ClassVar[int] = 5  # ~40,000 properties a slice
+    page: ClassVar[str] = "https://nuecescad.net/downloads-reports/"
+    # 2023's two exports carry a homestead note after the title and are never the newest.
+    title: ClassVar[re.Pattern[str]] = re.compile(
+        r"^(20\d\d) Nueces County Certified Appraisal Roll Export$", re.I
+    )
+    terms: ClassVar[str] = (
+        "Nueces Central Appraisal District 'Downloads & Reports' page: certified appraisal roll "
+        "exports 2021-2026 and the export layout, free, no login, CAPTCHA or fee ('cannot offer "
+        "technical support for reading, loading, or manipulating our data exports'); no license "
+        "or use restriction stated. robots.txt (2xx) disallows only /wp-admin/."
+    )
+    checked: ClassVar[str] = "2026-12-28"
+
+
 PACS_ROLLS = (
     AngelinaCadRoll, AransasCadRoll, BeeCadRoll, BrazosCadRoll, CalhounCadRoll, CampCadRoll,
     DimmitCadRoll, GillespieCadRoll, HardinCadRoll, HillCadRoll, HowardCadRoll, KaufmanCadRoll,
     KenedyCadRoll, KimbleCadRoll, LavacaCadRoll, MasonCadRoll, MedinaCadRoll, NewtonCadRoll,
+    NuecesCadRoll,
     SanPatricioCadRoll, ShackelfordCadRoll, ShelbyCadRoll, TitusCadRoll, TrinityCadRoll,
-    UpshurCadRoll, WalkerCadRoll, WallerCadRoll, WashingtonCadRoll,
-    YoakumCadRoll)  # WilsonCadRoll is held: see it  # fmt: skip
+    UpshurCadRoll, WalkerCadRoll, WallerCadRoll, WashingtonCadRoll, WilsonCadRoll,
+    YoakumCadRoll)  # fmt: skip

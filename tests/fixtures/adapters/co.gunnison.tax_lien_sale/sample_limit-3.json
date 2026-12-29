@@ -1,0 +1,23 @@
+{
+ "rows": [
+  {
+   "account": "R001663",
+   "legal": "TESTOWNER D06F1E",
+   "owner": "TESTOWNER C4B072 INC",
+   "total_due": "4,515.75"
+  },
+  {
+   "account": "R043090",
+   "legal": "TESTOWNER 1C3814",
+   "owner": "TESTOWNER A257CB LLC",
+   "total_due": "1,213.77"
+  },
+  {
+   "account": "R004985",
+   "legal": "TESTOWNER D0012B",
+   "owner": "TESTOWNER ACBE18",
+   "total_due": "6,018.14"
+  }
+ ],
+ "url": "https://www.gunnisoncounty.org/DocumentCenter/View/17408"
+}

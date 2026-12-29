@@ -1,0 +1,38 @@
+source_id: ca.santa_cruz.excess_proceeds
+state: CA
+county_fips: "06087"   # Santa Cruz County
+# Santa Cruz County CA Treasurer-Tax Collector list of excess proceeds of the June 2026 sale
+# of tax-defaulted property (a text PDF): parcel, situs, assessee and the money left for
+# parties of interest, claimable for a year (Revenue and Taxation Code 4675). The money is
+# owed to former owners and lienholders, so each row is OTHER with the assessee as role
+# 'other'. The list prints no sale day; rows are dated by the fetch.
+api: pdf
+url: https://santacruzcountyca.gov/Portals/0/County/ttc/PublicNotices/Santa%20Cruz%20County%20June%202026%20Excess%20Proceeds%20List%20Accessible.pdf
+link_from:
+  page: https://santacruzcountyca.gov/Departments/TaxCollector/PropertyTaxSale.aspx
+  pattern: 'Excess Proceeds List[^"]*\.pdf'
+header: APN
+pdf_columns:
+  names: [parcel, situs, assessee, dollar, excess_proceeds]
+  cuts: [85, 280, 480, 530]
+  wrap_around: assessee   # a long name starts on the line above its row
+  require: {parcel: '^[0-9]{8}$', excess_proceeds: '^[0-9,]+\.[0-9]{2}$'}
+listed_on: listed_on
+date_field: listed_on
+uid: [parcel, excess_proceeds]
+doc_type: OTHER
+doc_type_raw: Santa Cruz County CA tax sale excess proceeds
+amount: excess_proceeds
+positive_amount: true
+surplus: {sale_type: tax_deed, holder: county}
+parties:
+  - {role: other, name: assessee}
+  - {role: other, const: Santa Cruz County Treasurer-Tax Collector, person_names: false}
+parcel: {kind: pin, field: parcel, county_fips: "06087"}
+extra_pii: [situs]
+terms:
+  url: https://www.santacruzcountyca.gov/Home/TermsofUse.aspx
+  summary: "Santa Cruz County CA Treasurer-Tax Collector excess proceeds list, a free text PDF linked from the Property Tax Sale page, no login, CAPTCHA or fee. The county's Terms of Use bar interfering with the site and getting materials by means not made available through it; nothing on automated access or commercial use (read 2026-12-23). santacruzcountyca.gov/robots.txt answers 404, which means no rules (docs/ops/robots_policy.md)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

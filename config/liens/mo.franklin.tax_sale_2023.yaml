@@ -1,0 +1,36 @@
+source_id: mo.franklin.tax_sale_2023
+state: MO
+county_fips: "29071"   # Franklin County (Union, Washington)
+# Franklin County MO Collector's 2023 delinquent land tax sale (RSMo 140.150), as the county GIS
+# office mapped it: 248 parcels with an amount on 2026-12-28 ($460,694.56 in all), each with
+# the parcel number, owner and total due. 31 more parcels
+# are drawn with no amount and are left out.
+# Missouri property tax is a lien on the land (RSMo 140.010); a senior lien, not a judgment.
+# HISTORY, not a live balance: the layer was last edited 2023-08-15, before that year's sale (the
+# fourth Monday in August), and does not say which parcels were paid, sold or redeemed since.
+# That edit date is the row date. The parcel number is the one mo.franklin.parcels uses. No
+# address is on the layer. Debt kind: tax_delinquency.
+api: arcgis
+layer_url: https://services7.arcgis.com/HM4C7tGF5KT34U6h/arcgis/rest/services/2023_TAX_SALE_PARCELS/FeatureServer/0
+where: "Total_Due > 0"
+single_partition: true
+order_by: [FID]
+select: [FID, PID_1, Owner1, Owner2, Total_Due]
+listed_on: listed_on
+list_date: 2023-08-15
+date_field: listed_on
+uid: PID_1
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Franklin County MO 2023 delinquent land tax sale parcel
+amount: Total_Due
+parties:
+  - {role: debtor, name: Owner1}
+  - {role: debtor, name: Owner2}
+  - {role: creditor, const: Franklin County Collector, person_names: false}
+parcel: {kind: pin, field: PID_1, county_fips: "29071"}
+terms:
+  url: https://www.arcgis.com/home/item.html?id=2b39f927daf84e51b063cd682c5558ea
+  summary: "Franklin County (MO) GIS (item owner rjbailey_FCMO), public hosted feature service, no login, token or fee. Item licenseInfo and accessInformation are empty and none of the owner's items states a restriction (read 2026-12-28). services7.arcgis.com/robots.txt answers HTTP 403 for every non-service path (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free

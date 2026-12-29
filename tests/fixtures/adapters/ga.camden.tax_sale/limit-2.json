@@ -1,0 +1,17 @@
+{
+ "rows": [
+  {
+   "opening_bid": "1,043.14",
+   "owner": "TESTOWNER 202829",
+   "parcel": "S04 04 007",
+   "sale_date": "2026-10-06"
+  },
+  {
+   "opening_bid": "1,072.95",
+   "owner": "TESTOWNER 725A76",
+   "parcel": "043 005B",
+   "sale_date": "2026-10-06"
+  }
+ ],
+ "url": "https://www.camdencountyga.gov/DocumentCenter/View/19498/October-2026-Tax-Sale-List"
+}

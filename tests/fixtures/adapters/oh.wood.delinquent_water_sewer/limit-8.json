@@ -1,0 +1,53 @@
+{
+ "rows": [
+  {
+   "balance": "80.80",
+   "customer": "TESTOWNER 2F3A68",
+   "parcel_number": "A03300330303011000",
+   "service_address": "2931 TEST ST"
+  },
+  {
+   "balance": "165.94",
+   "customer": "TESTOWNER 2E9124",
+   "parcel_number": "A03311330303004000",
+   "service_address": "1824 TEST ST"
+  },
+  {
+   "balance": "96.00",
+   "customer": "TESTOWNER 81910C NA",
+   "parcel_number": "A03311330303016000",
+   "service_address": "3206 TEST ST"
+  },
+  {
+   "balance": "70.00",
+   "customer": "TESTOWNER 282008",
+   "parcel_number": "A03311330303016000",
+   "service_address": "3206 TEST ST"
+  },
+  {
+   "balance": "140.00",
+   "customer": "TESTOWNER B8BA8A",
+   "parcel_number": "A03311330306011000",
+   "service_address": "783 TEST ST"
+  },
+  {
+   "balance": "200.00",
+   "customer": "TESTOWNER 7D785D",
+   "parcel_number": "A03311330311009000",
+   "service_address": "7194 TEST ST"
+  },
+  {
+   "balance": "175.00",
+   "customer": "TESTOWNER CC411B",
+   "parcel_number": "A03311330312011000",
+   "service_address": "5884 TEST ST"
+  },
+  {
+   "balance": "332.56",
+   "customer": "TESTOWNER F2B7A0",
+   "parcel_number": "A04311350408011000",
+   "service_address": "337 TEST ST"
+  }
+ ],
+ "url": "https://auditor.co.wood.oh.us/wp-content/uploads/2026/12/SPA-PENDING-FILE12.23.2026.pdf"
+}

@@ -1,5 +1,6 @@
-"""Burlington County (NJ) Clerk's Public Records Electronic Search System (PRESS): one
-adapter, one config (config/recorders/*.yaml with platform: burlington_press).
+"""Burlington County (NJ) Clerk's Public Records Electronic Search System (PRESS), and
+Monmouth's copy of it (OPRS): one adapter, one config per county (config/recorders/*.yaml with
+platform: burlington_press).
 
 PRESS (press.burlingtoncountynj.gov/Press/clerk/ClerkHome.aspx?op=basic) is an ASP.NET page
 with no CAPTCHA and robots.txt 404; a login exists but searching needs none. Its terms of use
@@ -28,6 +29,19 @@ nothing that month costs one POST, so a month is one GET and about 211 POSTs, pl
 (June 2025: see docs/sources/vendor-platforms.md). A type that reaches the 2000-row cap in a
 range is searched again in two halves, down to one day; a day that still reaches it marks the
 partition search_capped. The site shows no count of its own: total is the rows read.
+
+Monmouth (oprs.co.monmouth.nj.us/oprs/clerk/) has 82 types, heads the two party columns by type
+(MORTGAGOR and MORTGAGEE), shows no qualifier, and allows at most 90 days a search. It
+returns at most 1000 rows whatever "Total Records" asks for, and says nothing when it cuts an
+answer (measured 2026-12-23: mortgages of 2026-10-01..31 stopped at 10-06). Its config sets
+answer_cap, which turns on the strict reading: a range whose answer reaches the cap, or holds
+an exact multiple of 500 rows, is halved; a single day like that is searched town by town; and
+a day one town's answer still cuts is completed number by number: the form's "By Instrument
+Number" search is asked for every number of the day that no answer has shown (one deed of
+2026-11-19 fills 1000 rows by itself and hides the town's other deeds). The documents of a cut
+answer are read again by number too, since the cut may have taken some of their own rows; one
+whose own answer is cut as well keeps the parties and lots read and gets a document_rows_cut
+data_issue. A day that still cannot be read whole stops the build.
 """
 
 from __future__ import annotations
@@ -47,10 +61,19 @@ PLATFORM = "burlington_press"
 # The most rows one search returns (the form's largest "Total Records" choice).
 ANSWER_CAP = 2000
 PAGE_SIZE = 100
+# The form's row limits are multiples of this: an answer of exactly so many rows may be cut.
+ROUND_ROWS = 500
+COUNTY_WIDE = "COUNTY WIDE"
+# _by_number: this many numbers in a row with no document end a day (measured on July 2026:
+# 15% of the numbers show nothing, at most 11 together)
+EMPTY_RUN = 40
 
 _FORM = "ClerkHome.aspx?op=basic"
 _P = "ctl00$ContentPlaceHolder1$"
-_HIDDEN = re.compile(r'<input type="hidden" name="([^"]+)" id="[^"]*" value="([^"]*)"')
+_HIDDEN = re.compile(
+    r'<input (?:type="hidden" name="([^"]+)"|name="([^"]+)" type="hidden")'
+    r' id="[^"]*" value="([^"]*)"'
+)
 _TYPES = re.compile(r'<select[^>]*name="ctl00\$ContentPlaceHolder1\$ddlDocTypeTab2"[^>]*>(.*?)'
                     r"</select>", re.S)  # fmt: skip
 _OPTION = re.compile(r'<option[^>]*value="([^"]*)"[^>]*>([^<]*)')
@@ -64,6 +87,12 @@ _PAGER_LINK = re.compile(
     r"&#39;&#39;\)\"><font[^>]*>([^<]*)</font>"
 )
 _HEADER = ("Type", "Direct Party", "Indirect Party", "Instrument #", "Recorded")
+# The grid's columns by heading. Columns 1 and 2 are the two parties, whatever they are called:
+# "Direct Party" and "Indirect Party" at Burlington; at Monmouth the heading follows the type
+# searched (GRANTOR and GRANTEE, MORTGAGOR and MORTGAGEE).
+_COLUMNS = {"Type": "type", "Instrument #": "number", "Recorded": "filed", "Block": "block",
+            "Town": "town", "Town Name": "town", "Lot": "lot", "Qualifier": "qual",
+            "Qual": "qual", "Book": "book", "Page": "page"}  # fmt: skip
 
 
 def _text(fragment: str) -> str:
@@ -71,7 +100,7 @@ def _text(fragment: str) -> str:
 
 
 def hidden_fields(page: str) -> dict[str, str]:
-    return {n: html.unescape(v) for n, v in _HIDDEN.findall(page)}
+    return {a or b: html.unescape(v) for a, b, v in _HIDDEN.findall(page)}
 
 
 def type_codes(page: str) -> list[tuple[str, str]]:
@@ -89,19 +118,32 @@ def parse_grid(page: str) -> tuple[str, list[dict[str, Any]]] | None:
     if m is None:
         return "", []
     trs = _TR.findall(m.group(1))
-    if len(trs) < 2 or tuple(_text(c) for c in _TD.findall(trs[1]))[:5] != _HEADER:
+    head = [_text(c) for c in _TD.findall(trs[1])] if len(trs) > 1 else []
+    at = {_COLUMNS[h]: i for i, h in enumerate(head) if h in _COLUMNS}
+    if (head[:1], head[3:5]) != ([_HEADER[0]], list(_HEADER[3:])) or not {
+        "town",
+        "block",
+        "lot",
+        "book",
+        "page",
+    } <= set(at):
+        return None
+    # The parties the other way round would be read backwards.
+    if [h.lower() for h in head[1:3]] == ["indirect party", "direct party"]:
         return None
     rows = []
     for tr in trs[2:]:
         cells = [_text(c) for c in _TD.findall(tr)]
-        if len(cells) < 11 or not cells[3]:
+        if len(cells) <= max(at.values()) or not cells[3]:
             continue
         filed = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{4})", cells[4])
-        town, block, lot, qual = cells[5:9]
+        town, block, lot = (cells[at[k]] for k in ("town", "block", "lot"))
+        qual = cells[at["qual"]] if "qual" in at else ""
         legal = " ".join(x for x in (town, f"BLOCK {block}" if block else "",
                                      f"LOT {lot}" if lot else "",
                                      f"QUAL {qual}" if qual else "") if x)  # fmt: skip
-        book = re.fullmatch(r"([A-Z]+)-(\d+)", cells[9])
+        volume = cells[at["book"]]
+        book = re.fullmatch(r"([A-Z]+)-(\d+)", volume)
         rows.append({
             "name": cells[0].upper(),
             "grantor": cells[1],
@@ -111,10 +153,18 @@ def parse_grid(page: str) -> tuple[str, list[dict[str, Any]]] | None:
                       if filed else None),
             "legal": legal,
             "book_type": book.group(1) if book else None,
-            "book": book.group(2) if book else (cells[9] or None),
-            "page": cells[10] or None,
+            "book": book.group(2) if book else (volume or None),
+            "page": cells[at["page"]] or None,
         })  # fmt: skip
     return trs[0], rows
+
+
+def municipalities(form: str) -> list[str]:
+    """The towns of the form's municipality list, without its prompt and the county-wide entry."""
+    box = re.search(r'(?s)<select[^>]*name="[^"]*ddlMunTab2".*?</select>', form)
+    names = re.findall(r'<option[^>]*value="([^"]*)"', box.group()) if box else []
+    towns = [html.unescape(n) for n in names]
+    return [t for t in towns if t and t != COUNTY_WIDE and not t.startswith("Please Select")]
 
 
 def next_page(pager: str, current: int) -> str | None:
@@ -146,6 +196,8 @@ def merge_rows(rows: list[dict[str, Any]], code: str) -> list[dict[str, Any]]:
                             ("legal", r["legal"])):  # fmt: skip
             if value and value not in doc[side]:
                 doc[side].append(value)
+        if r.get("cut"):
+            doc["rows_cut"] = True
     return list(docs.values())
 
 
@@ -219,24 +271,34 @@ class BurlingtonPress(DayIndexAdapter):
         return self.search_range(day, day, all_pages)
 
     def _type_rows(
-        self, form: str, code: str, first: date, last: date, all_pages: bool
-    ) -> tuple[list[dict[str, Any]], int]:
-        """Every row of one type in [first, last], and the requests it took."""
-        url = self.search_url
+        self, form: str, code: str, first: date, last: date, all_pages: bool,
+        town: str = COUNTY_WIDE, stop_at_page: int | None = None,
+    ) -> tuple[list[dict[str, Any]], int, bool]:  # fmt: skip
+        """Every row of one type in [first, last], the requests it took, and whether reading
+        stopped because the first page already links to page `stop_at_page`."""
         fields = hidden_fields(form)
         fields.update({
-            _P + "ddlMunTab2": "COUNTY WIDE", _P + "ddlDocTypeTab2": code,
+            _P + "ddlMunTab2": town, _P + "ddlDocTypeTab2": code,
             _P + "txtFromTab2": first.strftime("%m/%d/%Y"),
             _P + "txtToTab2": last.strftime("%m/%d/%Y"),
             _P + "ddlShowRecTab2": str(PAGE_SIZE), _P + "ddlTotalRecTab2": str(ANSWER_CAP),
             _P + "btnSearchTab2": "Search", "hidCurrTab": "2",
         })  # fmt: skip
+        return self._answer(fields, f"{code} {first}..{last}", all_pages, stop_at_page)
+
+    def _answer(
+        self, fields: dict[str, str], what: str, all_pages: bool, stop_at_page: int | None = None
+    ) -> tuple[list[dict[str, Any]], int, bool]:
+        """Post one search and read its pages (returns as _type_rows)."""
+        url = self.search_url
         page = self.page(url, self.client.post_form(url, fields))
         requests, current = 1, 1
         parsed = parse_grid(page)
         if parsed is None:
-            raise SearchRefused(f"{self.source_id}: {code} {first}..{last} is not a results page")
+            raise SearchRefused(f"{self.source_id}: {what} is not a results page")
         pager, rows = parsed
+        if stop_at_page is not None and re.search(rf">{stop_at_page}</", pager):
+            return rows, requests, True
         while all_pages and rows:
             target = next_page(pager, current)
             if target is None:
@@ -247,10 +309,99 @@ class BurlingtonPress(DayIndexAdapter):
             current += 1
             parsed = parse_grid(page)
             if parsed is None or not parsed[1]:
-                raise SearchRefused(f"{self.source_id}: page {current} of {code} {first}..{last}"
+                raise SearchRefused(f"{self.source_id}: page {current} of {what}"
                                     " is not a results page")  # fmt: skip
             pager = parsed[0]
             rows = rows + parsed[1]
+        return rows, requests, False
+
+    def _maybe_cut(self, n: int) -> bool:
+        """Whether an answer of n rows may be missing some."""
+        cap = self.config.answer_cap
+        if cap is None:
+            return n >= ANSWER_CAP
+        return n >= cap or (n > 0 and n % ROUND_ROWS == 0)
+
+    def _by_town(
+        self, form: str, code: str, day: date, county: list[dict[str, Any]], seen: set[str]
+    ) -> tuple[list[dict[str, Any]], int]:
+        """One type's rows of one day, town by town, for a day the county-wide search cuts
+        (its rows are `county`); number by number if a town is cut too (`seen`: numbers already
+        read under other types). Refused if a document the county-wide search did return is in
+        no answer."""
+        rows: list[dict[str, Any]] = []
+        requests = 0
+        doubtful: set[str] = set()  # numbers in a cut answer: their own rows may be cut off
+        for town in municipalities(form):
+            got, n, _ = self._type_rows(form, code, day, day, True, town=town)
+            requests += n
+            if self._maybe_cut(len(got)):
+                doubtful |= {r["number"] for r in got}
+            rows += got
+        if doubtful:
+            got, n = self._by_number(form, code, day, rows, seen, doubtful)
+            requests += n
+            rows += got
+        lost = {r["number"] for r in county} - {r["number"] for r in rows}
+        if lost:
+            raise SearchRefused(f"{self.source_id}: {code} {day} is cut and {len(lost)} of its"
+                                " documents are in no town's answer")  # fmt: skip
+        return rows, requests
+
+    def _by_number(
+        self,
+        form: str,
+        code: str,
+        day: date,
+        shown: list[dict[str, Any]],
+        seen: set[str],
+        doubtful: set[str],
+    ) -> tuple[list[dict[str, Any]], int]:
+        """The rows of one type and day that no answer has shown in full: the `doubtful`
+        numbers, each number between the first and last one `shown`, and the numbers before
+        and after them until one of another day, or EMPTY_RUN numbers that show nothing.
+        Refused if a doubtful number's own search does not show it."""
+        names, known = {r["name"] for r in shown}, {r["number"] for r in shown}
+        if not known or not all(n.isdigit() for n in known):
+            raise SearchRefused(f"{self.source_id}: {code} {day} is cut and has no plain numbers")
+        rows: list[dict[str, Any]] = []
+        requests = 0
+
+        def look(number: int) -> str | None:
+            """The day the number's document was recorded; None when there is none."""
+            nonlocal requests
+            fields = hidden_fields(form)
+            fields.update({
+                _P + "txtInstrumentTab3": str(number), _P + "txtBookNumberTab3": "",
+                _P + "txtPageNumberTab3": "", _P + "btnSearchTab3": "Search", "hidCurrTab": "3",
+            })  # fmt: skip
+            got, n, _ = self._answer(fields, f"number {number}", True)
+            requests += n
+            if self._maybe_cut(len(got)):  # one document longer than an answer
+                got = [{**r, "cut": True} for r in got]
+            rows.extend(r for r in got
+                        if r["name"] in names and r["filed"] == wanted)  # fmt: skip
+            return next((str(r["filed"]) for r in got if r["filed"]), None)
+
+        wanted = day.strftime("%m/%d/%Y")
+        for doubt in sorted(doubtful):
+            look(int(doubt))
+        lost = doubtful - {r["number"] for r in rows}
+        if lost:
+            raise SearchRefused(f"{self.source_id}: {code} {day} is cut and {len(lost)} of its"
+                                " documents are not found by number")  # fmt: skip
+        low, high = min(map(int, known)), max(map(int, known))
+        for number in range(low + 1, high):
+            if str(number) not in known and str(number) not in seen:
+                look(number)
+        for start, step in ((low, -1), (high, 1)):
+            number, empty = start + step, 0
+            while empty < EMPTY_RUN:
+                filed = look(number)
+                if filed not in (None, wanted):
+                    break
+                empty = 0 if filed else empty + 1
+                number += step
         return rows, requests
 
     def search_range(self, first: date, last: date, all_pages: bool = True) -> DaySearch:
@@ -261,19 +412,42 @@ class BurlingtonPress(DayIndexAdapter):
             raise SearchRefused(f"{self.source_id}: the form names no document types")
         requests, capped, read = 1, False, 0
         docs: list[dict[str, Any]] = []
+        cap = self.config.answer_cap
+        cut_days: list[tuple[str, date, list[dict[str, Any]]]] = []
+        full = cap // PAGE_SIZE if cap is not None and all_pages else None
         for code in codes:
             ranges = [(first, last)]
             while ranges:
                 a, b = ranges.pop(0)
-                rows, n = self._type_rows(form, code, a, b, all_pages)
+                rows, n, over = self._type_rows(form, code, a, b, all_pages,
+                                                stop_at_page=full if a < b else None)  # fmt: skip
                 requests += n
-                if all_pages and len(rows) >= ANSWER_CAP and a < b:
+                cut = over or (all_pages and self._maybe_cut(len(rows)))
+                if cut and a < b:
                     mid = a + (b - a) // 2
                     ranges[:0] = [(a, mid), (mid + timedelta(days=1), b)]
                     continue
-                capped = capped or (all_pages and len(rows) >= ANSWER_CAP)
+                if cut and cap is not None:
+                    cut_days.append((code, a, rows))
+                    continue
+                capped = capped or cut
                 read += len(rows)
                 docs.extend(merge_rows(rows, code))
+        # last, so that _by_number need not ask for numbers the other types have shown; of the
+        # excluded types only the numbers are used (one search a type, where the site takes up
+        # to minutes to look up one of their numbers)
+        others: dict[date, set[str]] = {}
+        for code, a, rows in cut_days:
+            if a not in others:
+                others[a] = set()
+                for skip in (c for c, _ in type_codes(form) if c in self.config.excluded):
+                    hidden, n, _ = self._type_rows(form, skip, a, a, True)
+                    requests += n
+                    others[a] |= {r["number"] for r in hidden}
+            rows, n = self._by_town(form, code, a, rows, others[a] | {d["number"] for d in docs})
+            requests += n
+            read += len(rows)
+            docs.extend(merge_rows(rows, code))
         return DaySearch(total=read, unit="party rows", read=read,
                          cap=ANSWER_CAP if capped else None, pages=requests,
                          docs=docs)  # fmt: skip

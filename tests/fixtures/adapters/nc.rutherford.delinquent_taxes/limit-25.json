@@ -1,0 +1,230 @@
+{
+ "rows": [
+  {
+   "amount_due": "3061.92",
+   "bill": "0000000003-2025-2025-0000-00-REG",
+   "bill_description": "TESTOWNER ADD60A",
+   "parcel_id": "1646174",
+   "source_type": "REI",
+   "tax_year": "2025",
+   "taxpayer_name": "TESTOWNER 5CA2E6 LLC"
+  },
+  {
+   "amount_due": "143.37",
+   "bill": "0000000004-2025-2025-0000-00-REG",
+   "bill_description": "TESTOWNER A4B341",
+   "parcel_id": "1640084",
+   "source_type": "REI",
+   "tax_year": "2025",
+   "taxpayer_name": "TESTOWNER 0CA571"
+  },
+  {
+   "amount_due": "577.68",
+   "bill": "0000000013-2025-2025-0000-00-REG",
+   "bill_description": "TESTOWNER 54F25A",
+   "parcel_id": "905691",
+   "source_type": "REI",
+   "tax_year": "2025",
+   "taxpayer_name": "TESTOWNER 57D49A"
+  },
+  {
+   "amount_due": "1027.4",
+   "bill": "0000000014-2025-2025-0000-00-REG",
+   "bill_description": "TESTOWNER 5DED3A",
+   "parcel_id": "422620",
+   "source_type": "REI",
+   "tax_year": "2025",
+   "taxpayer_name": "TESTOWNER C5F385"
+  },
+  {
+   "amount_due": "46.03",
+   "bill": "0000000021-2025-2025-0000-00-REG",
+   "bill_description": "TESTOWNER 2A8957",
+   "parcel_id": "1204791",
+   "source_type": "REI",
+   "tax_year": "2025",
+   "taxpayer_name": "TESTOWNER 2456FF"
+  },
+  {
+   "amount_due": "4275.29",
+   "bill": "0000000022-2025-2025-0000-00-REG",
+   "bill_description": "TESTOWNER A2753D",
+   "parcel_id": "425508",
+   "source_type": "REI",
+   "tax_year": "2025",
+   "taxpayer_name": "TESTOWNER 2456FF"
+  },
+  {
+   "amount_due": "372.71",
+   "bill": "0000000024-2025-2025-0000-00-REG",
+   "bill_description": "TESTOWNER B010B8",
+   "parcel_id": "421904",
+   "source_type": "REI",
+   "tax_year": "2025",
+   "taxpayer_name": "TESTOWNER 2456FF"
+  },
+  {
+   "amount_due": "336.17",
+   "bill": "0000000025-2025-2025-0000-00-REG",
+   "bill_description": "TESTOWNER B010B8",
+   "parcel_id": "426770",
+   "source_type": "REI",
+   "tax_year": "2025",
+   "taxpayer_name": "TESTOWNER 2456FF"
+  },
+  {
+   "amount_due": "550.28",
+   "bill": "0000000040-2025-2025-0000-00-REG",
+   "bill_description": "TESTOWNER C4BCEE",
+   "parcel_id": "1201522",
+   "source_type": "REI",
+   "tax_year": "2025",
+   "taxpayer_name": "TESTOWNER C351E7"
+  },
+  {
+   "amount_due": "64.3",
+   "bill": "0000000041-2025-2025-0000-00-REG",
+   "bill_description": "TESTOWNER 9F1843",
+   "parcel_id": "1201521",
+   "source_type": "REI",
+   "tax_year": "2025",
+   "taxpayer_name": "TESTOWNER C351E7"
+  },
+  {
+   "amount_due": "1444.94",
+   "bill": "0000000071-2025-2025-0000-00-REG",
+   "bill_description": "TESTOWNER 6BB1C3",
+   "parcel_id": "1622403",
+   "source_type": "REI",
+   "tax_year": "2025",
+   "taxpayer_name": "TESTOWNER EBFA8F"
+  },
+  {
+   "amount_due": "74.79",
+   "bill": "0000000072-2025-2025-0000-00-REG",
+   "bill_description": "TESTOWNER 721C18",
+   "parcel_id": "1011181",
+   "source_type": "REI",
+   "tax_year": "2025",
+   "taxpayer_name": "TESTOWNER EBFA8F"
+  },
+  {
+   "amount_due": "935.81",
+   "bill": "0000000073-2025-2025-0000-00-REG",
+   "bill_description": "TESTOWNER 8C1A54",
+   "parcel_id": "1011180",
+   "source_type": "REI",
+   "tax_year": "2025",
+   "taxpayer_name": "TESTOWNER EBFA8F"
+  },
+  {
+   "amount_due": "193.24",
+   "bill": "0000000083-2025-2025-0000-00-REG",
+   "bill_description": "TESTOWNER 8222FF",
+   "parcel_id": "1609682",
+   "source_type": "REI",
+   "tax_year": "2025",
+   "taxpayer_name": "TESTOWNER 8254CE"
+  },
+  {
+   "amount_due": "699.25",
+   "bill": "0000000085-2025-2025-0000-00-REG",
+   "bill_description": "TESTOWNER 1C0DAD",
+   "parcel_id": "906436",
+   "source_type": "REI",
+   "tax_year": "2025",
+   "taxpayer_name": "TESTOWNER EE2E50"
+  },
+  {
+   "amount_due": "3573.73",
+   "bill": "0000000090-2025-2025-0000-00-REG",
+   "bill_description": "TESTOWNER 9ABCE6",
+   "parcel_id": "1616443",
+   "source_type": "REI",
+   "tax_year": "2025",
+   "taxpayer_name": "TESTOWNER 2BAA73"
+  },
+  {
+   "amount_due": "521.6",
+   "bill": "0000000140-2025-2025-0000-00-REG",
+   "bill_description": "TESTOWNER C4387B",
+   "parcel_id": "1604945",
+   "source_type": "REI",
+   "tax_year": "2025",
+   "taxpayer_name": "TESTOWNER 426834"
+  },
+  {
+   "amount_due": "57.84",
+   "bill": "0000000152-2025-2025-0000-00-REG",
+   "bill_description": "TESTOWNER 4506FD",
+   "parcel_id": "1201991",
+   "source_type": "REI",
+   "tax_year": "2025",
+   "taxpayer_name": "TESTOWNER 9C7DC1"
+  },
+  {
+   "amount_due": "54.95",
+   "bill": "0000000153-2025-2025-0000-00-REG",
+   "bill_description": "TESTOWNER 4506FD",
+   "parcel_id": "1201989",
+   "source_type": "REI",
+   "tax_year": "2025",
+   "taxpayer_name": "TESTOWNER 9C7DC1"
+  },
+  {
+   "amount_due": "1010.89",
+   "bill": "0000000156-2025-2025-0000-00-REG",
+   "bill_description": "TESTOWNER 47A5D6",
+   "parcel_id": "1215019",
+   "source_type": "REI",
+   "tax_year": "2025",
+   "taxpayer_name": "TESTOWNER EFBEA3"
+  },
+  {
+   "amount_due": "87.02",
+   "bill": "0000000159-2025-2025-0000-00-REG",
+   "bill_description": "TESTOWNER D834A9",
+   "parcel_id": "1642187",
+   "source_type": "REI",
+   "tax_year": "2025",
+   "taxpayer_name": "TESTOWNER 057A18"
+  },
+  {
+   "amount_due": "988.94",
+   "bill": "0000000160-2025-2025-0000-00-REG",
+   "bill_description": "TESTOWNER 5CC94A",
+   "parcel_id": "327646",
+   "source_type": "REI",
+   "tax_year": "2025",
+   "taxpayer_name": "TESTOWNER 057A18"
+  },
+  {
+   "amount_due": "286.8",
+   "bill": "0000000170-2025-2025-0000-00-REG",
+   "bill_description": "TESTOWNER A4EC2A",
+   "parcel_id": "513966",
+   "source_type": "REI",
+   "tax_year": "2025",
+   "taxpayer_name": "TESTOWNER 028322"
+  },
+  {
+   "amount_due": "50.89",
+   "bill": "0000000179-2025-2025-0000-00-REG",
+   "bill_description": "TESTOWNER 5CA0CE",
+   "parcel_id": "117477",
+   "source_type": "REI",
+   "tax_year": "2025",
+   "taxpayer_name": "TESTOWNER CA700E"
+  },
+  {
+   "amount_due": "2722.17",
+   "bill": "0000000195-2025-2025-0000-00-REG",
+   "bill_description": "TESTOWNER 3AF425",
+   "parcel_id": "1625896",
+   "source_type": "REI",
+   "tax_year": "2025",
+   "taxpayer_name": "TESTOWNER AAB146"
+  }
+ ],
+ "url": "https://rutherfordcountync.gov/TR-452%20Delinquent%20Bills%20Report%20w%20Parcel%20Id.xlsx?t=202602011040510"
+}

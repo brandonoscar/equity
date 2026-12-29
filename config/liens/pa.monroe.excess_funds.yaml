@@ -1,0 +1,52 @@
+source_id: pa.monroe.excess_funds
+state: PA
+county_fips: "42089"   # Monroe County
+# Monroe County PA Tax Claim Bureau 'Unclaimed distribution of overbid for all tax claim sales
+# held' (a text PDF): under each sale, the parcels sold for more than the taxes and costs,
+# with the former owner, the whole overbid, and one or more distributees (owner, lender or
+# creditor) with the share each has not claimed. One row per distributee and share; the
+# parcel's own overbid is kept in the raw row. The bureau holds the money for three years,
+# so each row is OTHER with the distributee and former owner as role 'other' (possible
+# claimants, not debtors). The report is replaced under a new link that carries its date.
+api: pdf
+url: https://www.monroecountypa.gov/getmedia/b1a9d5c2-f94a-49d0-a18e-0406220d7363/20260803_OverbidReport.pdf
+link_from:
+  page: https://www.monroecountypa.gov/departments/tax-claim/resources/overbids
+  pattern: '/[0-9]{8}_OverbidReport\.pdf$'
+header: OVERBID
+pdf_blocks:
+  start: '\$[0-9,]+\.[0-9]{2}\s*$'
+  drop: '^Distributee|^UNCLAIMED|^FOR ALL|Page [0-9]+ of|^SALE DATE:\s*$'
+  run_sep: ' '
+  carry:
+    sale_date: '^SALE DATE:\s*([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'
+    parcel_line: '^Parcel No:\s*(.+)$'
+    owner: '^Name:\s*(.+)$'
+  fields:
+    distributee: '^(.+?)\s*\$[0-9,]+\.[0-9]{2}'
+    amount: '(\$[0-9,]+\.[0-9]{2})'
+    address: '\$[0-9,]+\.[0-9]{2}\s+(.+)$'
+  require: [distributee, amount]
+regex_fields:
+  parcel: {field: parcel_line, pattern: '^([0-9A-Z./-]+?)\s*Overbid'}
+  overbid: {field: parcel_line, pattern: '(\$[0-9,]+\.[0-9]{2})'}
+us_dates: [sale_date]
+date_field: sale_date
+uid: [parcel, sale_date, distributee, amount]
+doc_type: OTHER
+doc_type_raw: Monroe County PA tax sale overbid, unclaimed distribution
+amount: amount
+positive_amount: true
+surplus: {sale_type: tax_deed, holder: county}
+parties:
+  - {role: other, name: distributee, address: {line1: address}}
+  - {role: other, name: owner}
+  - {role: other, const: Monroe County Tax Claim Bureau, person_names: false}
+parcel: {kind: pin, field: parcel, county_fips: "42089"}
+extra_pii: [address]
+terms:
+  url: https://www.monroecountypa.gov/departments/tax-claim/resources/overbids
+  summary: "Monroe County PA Tax Claim Bureau overbid report, a free text PDF on monroecountypa.gov, no login, CAPTCHA or fee. The page and the report disclaim warranty on properties sold and say the list changes without notice; nothing on automated access, reuse or commercial use (read 2026-12-23). monroecountypa.gov/robots.txt allows the path."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

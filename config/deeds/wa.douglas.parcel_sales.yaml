@@ -1,0 +1,28 @@
+source_id: wa.douglas.parcel_sales
+state: WA
+county_fips: "53017"
+# Douglas County WA "All Parcel Sales view" (ArcGIS Online, owner tlarsen_DouglasWA; 28,636
+# rows on 2026-12-19, sale dates 1997-04 to 2026-11): "every parcel sold or divided in Douglas
+# County going back to 1997", with the parcel, the auditor's file number (AFN), roll year, sale
+# date and sale price (text). No names. Loaded as DEED instruments with no parties on
+# 53017-<ParcelNumb> ('03500004703' = wa.statewide.parcels ORIG_PARCEL_ID, county 17).
+# ParcelID is '0' on the rows read and is not used. Some AFNs end in '-' as published.
+api: arcgis
+layer_url: https://services2.arcgis.com/fjst9C4kBtvXuiLQ/arcgis/rest/services/All_Parcel_Sales_view/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, ParcelNumb, AFN, RollYr, SaleDate, SalePrice]
+date_field: SaleDate
+partition: oid                 # object ids run 1 to about 328,000, sparse
+oid_window: 20000
+uid: [AFN, ParcelNumb, SaleDate]
+doc_type: DEED
+doc_type_raw: Douglas County WA parcel sale
+consideration: SalePrice
+parties: []   # no names in the layer
+parcel: {kind: pin, field: ParcelNumb, county_fips: "53017"}   # = wa.statewide.parcels ORIG_PARCEL_ID
+terms:
+  url: https://www.arcgis.com/home/item.html?id=7ff09b2159be4fff85394895474d121b
+  summary: "Douglas County WA public ArcGIS Online layer 'All Parcel Sales view' (owner tlarsen_DouglasWA), free, no login, token or fee. Item licenseInfo and accessInformation are empty (read 2026-12-19); the snippet says only 'This shapefile shows every parcel sold or divided in Douglas County going back to 1997.' No license grant, use, resale or redistribution clause. services2.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-19
+  robots_checked_on: 2026-12-19
+  cost_model: free

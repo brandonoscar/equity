@@ -1,0 +1,58 @@
+source_id: ny.schuyler.delinquent_taxes
+state: NY
+county_fips: "36097"   # Schuyler County (Watkins Glen)
+# Schuyler County NY List of Delinquent Taxes 2026 (RPTL s. 1122), as filed with the County
+# Clerk on November 3, 2026 (Index No. e2026-0300) and posted by the Treasurer: the report of
+# October 31, 2026 balances, 604 parcels in every town and village, each a block with the bill
+# (year, sequence), SWIS code, tax map number, bill number, owner, property location, the
+# unpaid taxes line by line with the 5% penalty, and the bill total, which is the amount. The
+# date is the filing date. Filing the list starts the in rem foreclosure; the parcels not
+# redeemed go into a later Notice and Petition of Foreclosure. The file is a scan whose text
+# the County's scanner read (so a letter of a name can be off); 'Bill Total' and the parcel's
+# own total, printed separately, agree on every parcel that has both (checked 2026-12-23:
+# 548 of 548). SWIS + the State's SBL (ny_sbl) is the parcel, found for 590 of 604 in the
+# State's parcel layer. One list a year, each another file.
+api: pdf
+min_interval_s: 2.0
+url: https://www.schuylercounty.us/DocumentCenter/View/16803/List-of-Delinquent-Taxes-2026
+header: SWIS
+pdf_blocks:
+  start: '^20[0-9]{2} *[0-9]{2} *44[0-9]{4} *(?:[0-9]+\.|-)'
+  run_sep: " "
+  line_sep: " // "
+  drop: '^(?:INDEX NO|FILED:|NYSCEF|Report *Date|Purpose *Table|Prepared *By|Year *Seq|Bill *No|Location|Bal\S* *To|Payment */|Balance *as|COL[0-9]+$|[0-9]+ of [0-9]+$|T$)'
+  regions: {left: [0, 300], right: [300, 700]}
+  fields:
+    bill_year: {region: left, pattern: '^(20[0-9]{2}) '}
+    swis: {region: left, pattern: '^20[0-9]{2} [0-9]{2} (44[0-9]{4}) '}
+    print_key: {region: left, pattern: '^20[0-9]{2} [0-9]{2} 44[0-9]{4} (\S+)'}
+    bill_no: {region: left, pattern: '^[^/]+(?:/[0-9]+)? // ([0-9]+) '}
+    owner: {region: left, pattern: '^[^/]+(?:/[0-9]+)? // [0-9]+ (.+?)(?= // |$)'}
+    location: {region: left, pattern: '^[^/]+(?:/[0-9]+)? // [0-9]+ .+? // (?!44[0-9]{4} )(.+?)(?= // |$)'}
+    total: {region: right, pattern: 'Bill Total ([0-9,]+\.[0-9]{2})'}
+  doc_fields:
+    filed: 'FILED: SCHUYLER COUNTY CLERK ([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'
+  require: [bill_year, swis, print_key, total, filed]
+ny_sbl_fields: {sbl: print_key}
+text_dates: [filed]
+join_fields:
+  swis_sbl: {fields: [swis, sbl]}
+date_field: filed
+uid: [filed, swis, print_key, bill_no]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Schuyler County NY list of delinquent taxes 2026 (RPTL s. 1122)
+amount: total
+parties:
+  - role: debtor
+    name: owner
+    split: [" / "]
+    address: {line1: location, state_const: NY}   # the property
+  - {role: creditor, const: County of Schuyler, person_names: false}
+parcel: {kind: pin, field: swis_sbl, county_fips: "36097"}
+extra_pii: [location]
+terms:
+  url: https://www.schuylercounty.us/site/copyright
+  summary: "Schuyler County NY Treasurer's filed List of Delinquent Taxes, a free PDF on www.schuylercounty.us, no login, CAPTCHA or fee. The site's copyright page says all rights reserved, with no bar on automated access, copying or reuse. robots.txt does not name /DocumentCenter/View."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

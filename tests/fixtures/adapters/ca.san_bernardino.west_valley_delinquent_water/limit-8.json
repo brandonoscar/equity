@@ -1,0 +1,53 @@
+{
+ "rows": [
+  {
+   "amount_due": "124.26",
+   "file": "2026-07-13",
+   "line_number": "1",
+   "parcel_number": "0257-133-19-0000"
+  },
+  {
+   "amount_due": "126.37",
+   "file": "2026-07-13",
+   "line_number": "2",
+   "parcel_number": "0257-221-34-0000"
+  },
+  {
+   "amount_due": "274.44",
+   "file": "2026-07-13",
+   "line_number": "3",
+   "parcel_number": "0259-091-14-0000"
+  },
+  {
+   "amount_due": "118.12",
+   "file": "2026-07-13",
+   "line_number": "4",
+   "parcel_number": "0259-161-19-0000"
+  },
+  {
+   "amount_due": "1,108.23",
+   "file": "2026-07-13",
+   "line_number": "5",
+   "parcel_number": "0259-034-26-P000"
+  },
+  {
+   "amount_due": "139.59",
+   "file": "2026-07-13",
+   "line_number": "6",
+   "parcel_number": "0259-134-06-0000"
+  },
+  {
+   "amount_due": "611.74",
+   "file": "2026-07-13",
+   "line_number": "7",
+   "parcel_number": "0259-142-30-P002"
+  },
+  {
+   "amount_due": "170.62",
+   "file": "2026-07-13",
+   "line_number": "8",
+   "parcel_number": "0259-145-21-0000"
+  }
+ ],
+ "url": "https://wvwd.org/sites/default/files/2026-07/special-finance-committee-meeting_monday-july-13-2026-6_00-pm_packet.pdf"
+}

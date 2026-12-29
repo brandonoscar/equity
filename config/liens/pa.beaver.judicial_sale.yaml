@@ -1,0 +1,31 @@
+source_id: pa.beaver.judicial_sale
+state: PA
+county_fips: "42007"   # Beaver County
+# Beaver County PA judicial tax sale list (a text PDF): parcels unsold at the upset sale and
+# exposed next at the judicial sale (Real Estate Tax Sale Law, 72 P.S. 5860.610-612), with
+# parcel id, owner, location, legal description and the opening bid, which is the county's
+# costs and not the tax debt: it is kept in the raw row and not loaded as an amount owed. The
+# file prints no date; it is replaced for each sale at the same address.
+api: pdf
+url: https://taxclaimvbx.beavercountypa.gov/SaleLists/Judicial%20Sale%20List.pdf
+header: PARID
+pdf_columns:
+  names: [parcel, owner, address, city, legal_description, dollar, opening_bid]
+  cuts: [95, 330, 435, 520, 640, 690]
+  require: {parcel: '^[0-9]{9,}[0-9A-Z]*$'}
+listed_on: listed_on
+date_field: listed_on
+uid: parcel
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Beaver County PA judicial tax sale parcel
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Beaver County Tax Claim Bureau, person_names: false}
+parcel: {kind: pin, field: parcel, county_fips: "42007"}
+extra_pii: [address, legal_description]
+terms:
+  url: https://beavercountypa.gov/departments/assessment-office/tax-claim-overview-cost-schedule
+  summary: "Beaver County PA judicial tax sale list, a free text PDF linked from the county's tax claim page, no login, CAPTCHA or fee; no license or reuse restriction stated on the page or in the file (read 2026-12-23). taxclaimvbx.beavercountypa.gov/robots.txt answers 404, which means no rules (docs/ops/robots_policy.md)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
