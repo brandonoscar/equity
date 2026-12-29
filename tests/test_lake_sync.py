@@ -7,6 +7,7 @@ import http.client
 import json
 import subprocess
 import sys
+import threading
 from pathlib import Path
 
 import pytest
@@ -35,7 +36,7 @@ class FakeBucket:
             req = json.loads(data or b"{}")
             prefix, off, lim = req["prefix"], req["offset"], req["limit"]
             names: dict[str, dict[str, object] | None] = {}
-            for key, blob in list(self.objects.items()):  # other uploads add to it meanwhile
+            for key, blob in list(self.objects.items()):  # other sources' pushes add to it
                 if key.startswith(prefix):
                     rest = key[len(prefix) :]
                     head, sep, _ = rest.partition("/")
@@ -97,24 +98,6 @@ def test_push_uploads_changed_files_and_skips_unchanged(tmp_path: Path) -> None:
     assert "apikey" not in bucket.calls[-1][2]  # no key: left to a proxy
     (lake / "bb.parcels" / "parcel" / "00000.parquet").write_bytes(b"Q0-changed")
     assert push(make_store(bucket), lake).uploaded == 1
-
-
-def test_sources_pushed_at_once_share_no_listing(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    """A source that read a listing another was still adding to stopped the whole push
-    ("dictionary changed size during iteration")."""
-    seen: dict[str, set[str]] = {}
-    unstored = lake_sync._SourcePush._unstored
-
-    def spy(self: lake_sync._SourcePush, state: dict[str, str], stored: lake_sync.Stored
-            ) -> list[str]:  # fmt: skip
-        seen[self.src.name] = {folder.parent.name for folder in self.remote}
-        return unstored(self, state, stored)
-
-    monkeypatch.setattr(lake_sync._SourcePush, "_unstored", spy)
-    push(make_store(FakeBucket()), lake_with(tmp_path))
-    assert seen == {"aa.parcels": {"aa.parcels"}, "bb.parcels": {"bb.parcels"}}
 
 
 def test_push_reports_files_too_big(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -222,6 +205,24 @@ def test_only_limits_push_and_pull_to_the_named_sources(tmp_path: Path) -> None:
     fresh = tmp_path / "b" / "lake"
     assert pull_state(make_store(bucket), fresh, only=frozenset({"aa.parcels"})) == 3
     assert not (fresh / "bb.parcels").exists()
+
+
+def test_sources_pushed_together_share_no_listing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Sources are pushed side by side. Each reads through its own listing of storage: reading
+    one that another source is adding to stops the push ("dictionary changed size")."""
+    both_listed = threading.Barrier(2, timeout=30)
+    seen: dict[str, set[str]] = {}
+
+    def run(self: lake_sync._SourcePush) -> None:
+        self.remote[self.src / "parcel"] = {}
+        both_listed.wait()
+        seen[self.src.name] = {folder.parent.name for folder in self.remote}
+
+    monkeypatch.setattr(lake_sync._SourcePush, "run", run)
+    push(make_store(FakeBucket()), lake_with(tmp_path))
+    assert seen == {"aa.parcels": {"aa.parcels"}, "bb.parcels": {"bb.parcels"}}
 
 
 def test_pull_parts_downloads_missing_parquet_only(tmp_path: Path) -> None:

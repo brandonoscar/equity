@@ -617,8 +617,8 @@ def push(
 
     def push_source(src: Path) -> PushReport:
         done = PushReport()
-        remote: dict[Path, dict[str, int]] = {}
         guard = Guard(store, src, holder) if holder else None
+        remote: dict[Path, dict[str, int]] = {}
         for attempt in range(3):
             try:
                 with _folder(store, src):
@@ -676,8 +676,7 @@ class _SourcePush:
     guard: Guard | None
     done: PushReport
     remote: dict[Path, dict[str, int]]  # this source's: {folder: {stored file: size}}
-    # Shared by the push's sources, which only add to it: {file storage holds as it is here: when
-    # it was written}.
+    # shared by the push: {file storage holds as it is here: when it was written}
     sent: dict[Path, int]
 
     def run(self) -> None:

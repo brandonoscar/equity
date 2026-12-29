@@ -852,10 +852,7 @@ def _in_state(con: duckdb.DuckDBPyConnection, kind: str, ctx: Ctx) -> None:
         if new := nat - ctx.placed:
             if not ctx.placed:
                 _temp(con, "_here", "SELECT source_id, party_id FROM names WHERE false")
-            con.execute(f"""
-                INSERT INTO _here SELECT source_id, party_id FROM names
-                WHERE source_id IN {_lit(new)} AND address_id IN (
-                    SELECT address_id FROM addresses WHERE state = {st})""")  # noqa: S608
+            _put_here(con, _lit(new), st)
             ctx.placed |= new
         _temp(
             con,
@@ -867,6 +864,31 @@ def _in_state(con: duckdb.DuckDBPyConnection, kind: str, ctx: Ctx) -> None:
     con.execute(f"""
         DELETE FROM _page_all WHERE source_id NOT IN {local}
         AND (source_id, uid) NOT IN (SELECT (source_id, uid) FROM _far_here)""")  # noqa: S608
+
+
+def _put_here(con: duckdb.DuckDBPyConnection, sources: str, state: str) -> None:
+    """Add the parties of these sources whose address is in the state to _here. Most national
+    records print no address, so their few addresses are looked up; else one pass over both."""
+    from equity.search_index import by_key
+
+    n = _temp(con, "_at_nat", f"""
+        SELECT rowid AS pos, address_id FROM names
+        WHERE source_id IN {sources} AND address_id IS NOT NULL""")  # noqa: S608  # fmt: skip
+    if n > LITERALS:
+        con.execute(f"""
+            INSERT INTO _here SELECT source_id, party_id FROM names
+            WHERE source_id IN {sources} AND address_id IN (
+                SELECT address_id FROM addresses WHERE state = {state})""")  # noqa: S608
+        return
+    ids = [str(r[0]) for r in con.execute("SELECT DISTINCT address_id FROM _at_nat").fetchall()]
+    _temp(con, "_nat_addr", f"""
+        SELECT address_id FROM addresses
+        WHERE {by_key(con, "addresses", "address_id", ids)} AND state = {state}""")  # noqa: S608  # fmt: skip
+    at = con.execute("SELECT pos FROM _at_nat SEMI JOIN _nat_addr USING (address_id)").fetchall()
+    if at:
+        con.execute(f"""
+            INSERT INTO _here SELECT source_id, party_id FROM names
+            WHERE rowid IN ({", ".join(str(r[0]) for r in at)})""")  # noqa: S608
 
 
 def _newest(con: duckdb.DuckDBPyConnection, part: Part, where: str, params: list[Any],
