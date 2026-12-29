@@ -18,14 +18,17 @@ from the index, or read from its `source_coverage` table when a build stored one
                    out of searches, or the table the tool reads was never built
 
 "No match" means not collected here, not "does not exist" (the wording of docs/mentions.md).
-What is registered comes from docs/coverage_by_county.md, which CI keeps equal to the adapter
-registry: loading the registry itself takes about 11 seconds.
+What is registered comes from the adapter registry. Loading that takes about 10 seconds, so the
+list is kept in data/derived/registered_sources.json until a config or a source file changes.
 """
 
 from __future__ import annotations
 
 import argparse
+import contextlib
+import hashlib
 import json
+import os
 import re
 from collections.abc import Iterable, Mapping
 from dataclasses import asdict, dataclass, field
@@ -36,12 +39,13 @@ from typing import Any
 
 import duckdb
 
-from equity.county_coverage import GROUPS
+from equity import county_coverage, refresh
 from equity.geo import counties
 from equity.search import _has, _in, _rows
 from equity.search_index import DEFAULT_DB, connect, restricted_sources
 
-REGISTERED = Path(__file__).resolve().parents[2] / "docs" / "coverage_by_county.md"
+ROOT = Path(__file__).resolve().parents[2]
+KEPT = ROOT / "data" / "derived" / "registered_sources.json"
 NOTE = "No match here means not collected here, not that it does not exist."
 # kind of record -> (index table, its date)
 KINDS: dict[str, tuple[str, str]] = {
@@ -90,22 +94,44 @@ def _county_names() -> dict[str, str]:
     return {c.fips5: c.name for c in counties()}
 
 
+def _inputs() -> str:
+    """A key of the files the registry is built from: it changes when one of them does."""
+    files = [*(ROOT / "config").rglob("*"), *(ROOT / "src" / "equity").rglob("*.py")]
+    at = sorted((str(f.relative_to(ROOT)), s.st_size, s.st_mtime_ns)
+                for f in files if f.is_file() for s in (f.stat(),))  # fmt: skip
+    return hashlib.sha256(json.dumps(at).encode()).hexdigest()
+
+
+def _from_registry() -> list[Registered]:
+    from equity.matching.resolve import debt_kinds
+
+    rows = county_coverage.registry_rows()
+    infos = county_coverage.build(
+        rows, debt_kinds(),
+        county_coverage.recorder_ids([str(r["source_id"]) for r in rows]),
+        refresh.rules(), refresh.publisher_updates())  # fmt: skip
+    return [Registered(i.source_id, i.state, i.fips if i.scope == "county" else "", i.group)
+            for i in infos]  # fmt: skip
+
+
 @cache
-def registered(path: Path = REGISTERED) -> dict[str, Registered]:
-    """Every registered source with its place and group, from docs/coverage_by_county.md."""
-    group = {title: g for g, title in GROUPS}
-    out: dict[str, Registered] = {}
-    state = ""
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if line.startswith("## "):
-            state = line[3:] if re.fullmatch(r"## [A-Z]{2}", line) else ""
-        elif state and (m := re.match(r"\| [^|]+ \| (\d+) \| ([^|]+) \| `([^`]+)` \|", line)):
-            fips, title, sid = m.groups()
-            out[sid] = Registered(sid, state, fips if len(fips) == 5 else "", group[title])
-        elif not state and (m := re.match(r"- (.+) \(\d+\): (`.*)", line)):
-            for sid in re.findall(r"`([^`]+)`", m.group(2)):
-                out[sid] = Registered(sid, "US", "", group[m.group(1)])
-    return out
+def registered(kept: Path = KEPT) -> dict[str, Registered]:
+    """Every registered source with its place and group: the kept list when it is of today's
+    configs and code, else the adapter registry's, which is then kept."""
+    key = _inputs()
+    with contextlib.suppress(OSError, ValueError, KeyError, TypeError):
+        stored = json.loads(kept.read_text(encoding="utf-8"))
+        if stored["key"] == key:
+            return {r[0]: Registered(*r) for r in stored["sources"]}
+    found = _from_registry()
+    text = json.dumps({"key": key, "sources": [[r.source_id, r.state, r.fips, r.group]
+                                               for r in found]})  # fmt: skip
+    with contextlib.suppress(OSError):  # a read-only checkout: read the registry each time
+        kept.parent.mkdir(parents=True, exist_ok=True)
+        tmp = kept.with_name(f"{kept.name}.{os.getpid()}.tmp")
+        tmp.write_text(text, encoding="utf-8")
+        tmp.replace(kept)
+    return {r.source_id: r for r in found}
 
 
 # -- the coverage list ---------------------------------------------------------------------------

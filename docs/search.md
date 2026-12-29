@@ -17,6 +17,7 @@ uv run python -m equity.search_index build --remote --states OH NY --workers 8
 uv run python -m equity.search_index compact                 # sort the lookup tables (faster)
 uv run python -m equity.search_index compact --only addresses # re-sort one table
 uv run python -m equity.search_index status
+uv run python -m equity.search_index leftovers        # rows of sources the index no longer lists
 uv run python -m equity.search_index export            # share: sorted Parquet parts in storage
 uv run python -m equity.search_index copy-index        # once: lake bucket -> config/index_store.yaml
 uv run python -m equity.search_index pull              # another machine: load the shared index
@@ -39,6 +40,18 @@ re-indexes only the sources that changed since the export. A `pull` that is cut 
 where it stopped when run again: the tables already loaded are not downloaded again, and the
 stored tables keep the states they finished (`_pull_state` in the half-loaded
 `data/search_index.pull.duckdb`).
+
+**An export never replaces a better one by accident.** Its parts go into a folder of their own
+(`_search_index/export-<time>/`), are listed back and their sizes compared, and the manifest names
+that folder last: until then, or if the export stops, a `pull` gets the last export whole. The last
+export's files stay in storage (about 34 GB; deleting them is the owner's call). `export` is
+refused, before anything is uploaded, when the shared index has a source this one lacks (unless it
+was dropped because its folder is gone, below), when a source has none of its rows left, or when a
+table has over 5% fewer rows; `--accept-losses` overrides, on the owner's word. `pull` checks each
+part's SHA-256 (a damaged one is downloaded once more, then refused) and each table's row count.
+`refresh` stops when the shared index cannot be read, where it used to build a new one from
+scratch. A checkout from before 2026-12-28 cannot pull an export in a folder: it stops at the
+first part, and its index is left as it was.
 
 **How long a pull takes** (the 2026-11-28 export, 4 CPUs, 16 GB of memory, 2026-12-24): 19
 minutes to download and load 33.6 GB of Parquet (845 parts), then the stored tables, which the
@@ -109,8 +122,14 @@ The 250 GB is shared with everything else the project downloads.
 [R2](https://developers.cloudflare.com/r2/pricing/). The build machine is not priced here.
 
 A source is re-indexed only when its version changed (the `_state.json` bundle remotely, the
-part markers locally), and sources gone from the lake are dropped, so `build` is cheap to
-re-run. Each source is replaced in one transaction. The file (`data/search_index.duckdb`, git-ignored)
+part markers locally), so `build` is cheap to re-run. A source is dropped only when its folder is
+confirmed gone (storage lists nothing under it): one that could not be read, is being built again,
+or whose Parquet is not there (`_offloaded`) keeps its rows, and the log says so. When more than 2%
+of the sources (at least 5) look gone at once, none is dropped. A drop clears every table with a
+`source_id`, and the addresses and words only that source used, and is noted in `dropped_sources`;
+`compact` then stores the leads again. The matcher's tables (`m_*`) are per state, not per source:
+they change with the state's next match. `leftovers` lists rows of unlisted sources (the 2026-11-28
+export has none; 2.4M of its 134M addresses are of no record, and lead nowhere; 1 to 3 minutes). Each source is replaced in one transaction. The file (`data/search_index.duckdb`, git-ignored)
 is written in DuckDB's v1.5 storage format so the MCP server, which pins its own DuckDB, can
 open it.
 
@@ -317,6 +336,82 @@ fact sheet costs about 1.3 s per parcel on it. Every answer both versions gave i
 - **Category tags on the party's own rows.** `--show`, `--parcel` and the fact sheet tag a party
   or parcel with the 28 category queries. Each used to read the whole country's tables; they
   now read temp tables of the rows tied to that party or parcel (`opportunities._scope`).
+
+**Judgments, businesses and categories** (the same index with its locators, the same machine at
+4 GB, 2026-12-28; medians of 6 questions, 36 for categories, the slowest in brackets). Tests ran
+beside part of the "before" run, so its cold times are high; the warm ones compare.
+
+| Lookup | Cold, before | Cold, now | Warm, before | Warm, now |
+|---|---|---|---|---|
+| name as written | 22.7 s (38.1) | 3.1 s (3.9) | 1.3 s (1.9) | 1.1 s (1.9) |
+| name, one typo | 7.2 s | 3.5 s (4.4) | 1.7 s (2.2) | 1.4 s (2.0) |
+| address | 0.4 s | 0.2 s (0.3) | 0.1 s (0.2) | 0.1 s (0.2) |
+| one party | 3.2 s | 1.3 s (2.0) | 0.7 s (0.9) | 0.5 s (0.7) |
+| one parcel | 4.6 s | 1.3 s (1.6) | 0.9 s (0.9) | 0.7 s (0.8) |
+| fact sheet | 7.1 s | 3.2 s (7.4) | 2.6 s (6.0) | 1.9 s (5.2) |
+| a state's or a debt type's judgments | 6.9 s (7.3) | 0.5 s (0.6) | 1.9 s (2.3) | 0.2 s (0.3) |
+| one judgment | 0.1 s (13.8) | 0.1 s (5.7) | under 0.1 s (8.4) | under 0.1 s (4.0) |
+| one business | 14.1 s (20.7) | 2.1 s (8.5) | 4.2 s (15.4) | 0.6 s (3.0) |
+| a category | 17 of 36 failed | 7.1 s (60.9) | 17 of 36 failed | 3.4 s (54.9) |
+
+17 of the 36 category questions (18 categories, in Ohio and in every state) used to fill the
+memory and then the disk (2.6 GB free) and answer nothing. All 36 now answer. The 19 that did
+answer went from up to 40 s to at most 6.5 s warm. The slowest left were every-state questions;
+they now pick the first rows before any name is read (below). Each category asked once, before
+and now:
+
+| Category | Every state | One state, median (slowest) |
+|---|---|---|
+| Abandoned property | 60 s, now 16 s | 13.7 s (44), now 6.4 s (26) |
+| Inherited property | 38 s, now 5 s | 7.0 s (24), now 3.0 s (7) |
+| Overpaid property taxes | 37 s, now 14 s | 8.5 s (30), now 1.7 s (14) |
+| Tax liens | 37 s, now 15 s | 14.3 s (40), now 7.4 s (17) |
+| Tax deeds | 17 s, now 3 s | 0.1 s (17), now 0.1 s (6) |
+
+These five and patents (no rows in this index) gave the same rows before and now in all 318
+questions: each category in every state together and in each of 52. On a machine just started,
+with none of the file in memory (55 MB/s disk), the first overpaid-taxes question took 539 s,
+before this last change. No lookup filters by county, so none was timed.
+
+Every answer is the same as before, but for one that was never stable: a case's judgment types
+were listed in no fixed order. For the 17 that failed, the old code with 13 GB finished 6, all
+the same; the other 11 have no old answer, and were compared with the new code reading every
+matching record instead of the newest. What made the difference:
+
+- **Categories read the newest records first.** A rule shows its newest rows, so the rule's
+  record ids and dates are read, then only the parties, names and addresses of the first few
+  hundred. They are the answer when the last row shown comes before every record left out;
+  else ten times as many are read, then all (`opportunities._newest`). A list dated one day, or
+  not dated, is read in the order of its parties, as it is shown.
+- **Owners of a name or type: whole sources at a time.** Such rows sort by day, source and party,
+  so the most recently observed sources come first; their matching names are read until they give enough
+  rows, not all 273M names (`opportunities._owners`). A one-day or undated list of documents is
+  read by the first parties of its first source (`_who_first`).
+- **`at_names_unlinked`**, stored with the locators: the 371 sources that name somebody outside
+  their documents and cases. A category looked through every name to find that out (17 s). It
+  takes about a minute to store. An index without it answers the same, slower.
+- **Locators where they were not used**: the owners of a judgment's parcels, a business's roles,
+  and addresses by id (`at_addresses_address_id`, new: 0.8 GB). `addresses` is sorted by id, but
+  300 of them lie all over it.
+
+**Saved searches over the index** (`config/searches/`, `over: index`; second run, 4 GB, the
+state with the most to read; the machine had 1.8 GB of disk free):
+
+| Saved search | State | Before | Now | Rows |
+|---|---|---|---|---|
+| `lender_sued_mortgagor` | FL | failed, disk full | 31 s | 52 |
+| `debtor_holds_mortgage_or_contract` | FL | failed, disk full | 34 s | 12,725 |
+| `debtor_plaintiff_pending` | FL | 13 s | 12 s (not changed) | 14,648 |
+| `tax_lien_vs_value` | PA | 3.8 s | 3.3 s | 169,788 |
+| `upcoming_sale_with_junior` | all tried | under 0.1 s | under 0.1 s | 0: this copy has no scheduled sale |
+
+The two that failed did so in every state tried, even one with nothing to find: they listed the
+parcels of every document in the index to look up a few. They now start from the state's few
+matching names and read only those documents. The old SQL, given only Florida's records, returns
+the same rows in the same order; so do 400 sets of made-up records with parcels, owners and
+releases, which Florida's mortgages here lack (none is tied to a parcel). `tax_lien_vs_value`
+added its amounts in no fixed order, so the last digits of a sum, and with them the order of
+rows, changed between runs: the sum is now rounded to the cent.
 
 Before the uncapped all-words candidates and `word_edits`, one-typo name recall at this size was
 0.68 (a typo in a surname held by 100,000 names fell outside the capped lists), and fetching
@@ -661,12 +756,15 @@ many years make a mortgage dormant; how far above the town ratio counts as over-
 not run and is listed under `skipped` as "parameter not set". Creditor roles and government
 names are never tagged, and restricted debt kinds never come back.
 
+A rule shows its first rows (25, or `--limit`), newest first. When it has more, `cut` in the
+answer names the rule and the text output says "cut: the first 25 are shown".
+
 `--show <ref>` and `--parcel <id>` carry `categories`: each category the record's own
 documents, cases, list entries and matcher rows (and, for a party, the parcels it owns) fall
 in, with the rule and up to five records. The `equity-tools` MCP server has the same as the
 `category` tool (no `category`: the list). Which sources feed each category, in how many
 states, and the gaps are in the generated `docs/categories.md`
-(`uv run python -m equity.opportunities --coverage > docs/categories.md`, checked in CI).
+(`uv run python -m equity.opportunities --coverage > docs/categories.md`; built, not committed).
 A category tag is a reason to look, never a finding or a score.
 
 ## Docket text search
@@ -921,7 +1019,9 @@ uv run python -m equity.search_coverage --state OH --county Trumbull
 Dates before 1700 or after the build are typos in the record and are left out. "indexed" in
 place of "read" means the build did not store the day the source was read (`note_read`). The
 list is measured from the index once per process, or read from its `source_coverage` table when
-a build stored one (`store`). What is registered comes from `docs/coverage_by_county.md`.
+a build stored one (`store`). What is registered comes from the adapter registry; that list is
+kept in `data/derived/registered_sources.json` until a config or source file changes, and the
+first answer after that takes about 10 seconds longer.
 
 ## Licenses of what this uses
 

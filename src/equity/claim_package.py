@@ -37,8 +37,8 @@ recorded after it are listed apart, not counted. Without it the package is today
 
 Every fact carries the date its source was last read (equity.freshness), with a warning when a
 source of the debt itself is over 30 days old. The package also gives the chain of assignments
-with its gaps named, service of process ("not checked" with no docket), the payoff (from
-equity.payoff once it exists; "not calculated" until then), the statute behind each rule and
+with its gaps named, service of process ("not checked" with no docket), the payoff ("not
+calculated" until an interest rate is approved for equity.payoff), the statute behind each rule and
 whether it is approved, and the documents to order.
 
 Output: data/derived/claim_packages/<ref>.json, .md (with a file-note template) and .html (one
@@ -358,23 +358,12 @@ def service_of_process(case: dict[str, Any] | None) -> dict[str, Any]:
     }
 
 
-def payoff(judgment_ref: str, as_of: date, con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
-    """What is owed on the date, from equity.payoff (state rules, payoff and renewal calendar)
-    when that module exists; until then, "not calculated". Never estimated here."""
-    try:
-        from equity import payoff as payoff_mod  # type: ignore[attr-defined]
-    except ImportError:
-        return {"status": "not calculated", "amount": None,
-                "fact": "payoff: not calculated (equity.payoff is not built yet)"}  # fmt: skip
-    fn = getattr(payoff_mod, "payoff", None)
-    if fn is None:
-        return {
-            "status": "not calculated",
-            "amount": None,
-            "fact": "payoff: not calculated (equity.payoff has no payoff function)",
-        }
-    got = fn(con, judgment_ref, as_of)
-    return {"status": "calculated by equity.payoff", **(got or {})}
+def payoff() -> dict[str, Any]:
+    """What is owed on the date: "not calculated". equity.payoff computes it from the amount, the
+    entry date and an annual rate, and refuses without a rate; no state rate is approved
+    (config/state_rules_proposed.yaml), so none is passed. Never estimated here."""
+    return {"status": "not calculated", "amount": None,
+            "fact": "payoff: not calculated (no approved interest rate)"}  # fmt: skip
 
 
 def statutes(clock: dict[str, Any], state_law: dict[str, Any]) -> list[dict[str, Any]]:
@@ -635,7 +624,7 @@ def package(
                 }
                 for p in property_
             ],
-            "payoff": payoff(ref, as_of, con),
+            "payoff": payoff(),
             "collect_grade": {
                 **sheet["collect"],
                 "label": "DRAFT search setting (config/collect_grade.yaml), not a score",

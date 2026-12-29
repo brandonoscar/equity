@@ -245,10 +245,37 @@ def test_the_coverage_tool_and_command(db: Path, capsys: pytest.CaptureFixture[s
     assert '"kind": "names"' in capsys.readouterr().out
 
 
-def test_the_registered_list_reads_every_source_of_the_document() -> None:
-    text = sc.REGISTERED.read_text(encoding="utf-8")
-    known = sc.registered()
-    assert f"free ({len(known)})" in text  # the document's own count of its sources
+def test_the_registered_list_holds_every_source_of_the_registry(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from equity.adapters.registry import REGISTRY
+
+    kept = tmp_path / "new" / "kept.json"
+    known = sc.registered(kept)
+    assert set(known) == {cls.source_id for cls in REGISTRY}
     assert known["ky.henderson.recorder_index"] == sc.Registered(
         "ky.henderson.recorder_index", "KY", "21101", "recorder")  # fmt: skip
     assert known["us.sba.chargeoffs"].state == "US"
+    assert known["us.sba.chargeoffs"].fips == ""
+
+    # kept: the next process reads the file, not the registry
+    def loads() -> list[sc.Registered]:
+        return [sc.Registered("zz.new", "ZZ", "", "other")]
+
+    monkeypatch.setattr(sc, "_from_registry", loads)
+    sc.registered.cache_clear()
+    assert sc.registered(kept) == known
+    # a changed config, a damaged file or a file of another shape: read again and kept
+    for spoil in ("", "[]", '{"key": "k"}', None):
+        if spoil is None:
+            monkeypatch.setattr(sc, "_inputs", lambda: "another")
+        else:
+            kept.write_text(spoil, encoding="utf-8")
+        sc.registered.cache_clear()
+        assert set(sc.registered(kept)) == {"zz.new"}
+        assert "zz.new" in kept.read_text(encoding="utf-8")
+    # nowhere to keep it: still answered
+    sc.registered.cache_clear()
+    assert set(sc.registered(kept / "under_a_file.json")) == {"zz.new"}
+    assert [f.name for f in kept.parent.iterdir()] == ["kept.json"]
+    sc.registered.cache_clear()

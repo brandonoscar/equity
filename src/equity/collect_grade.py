@@ -70,14 +70,14 @@ def rubric(path: Path | None = None) -> dict[str, Any]:
 
 def _co_owners(con: duckdb.DuckDBPyConnection, rows: list[dict[str, Any]]) -> dict[str, int]:
     """Owners of record per parcel: parcel_uid -> number of owner parties."""
-    uids = sorted({str(r["parcel_uid"]) for r in rows if r.get("parcel_uid")})
+    from equity.search_index import by_key
+
+    uids = {str(r["parcel_uid"]) for r in rows if r.get("parcel_uid")}
     if not uids:
         return {}
-    marks = ", ".join("?" for _ in uids)
     got = con.execute(
-        f"SELECT parcel_uid, count(DISTINCT source_id || ':' || party_id) FROM owners "  # noqa: S608
-        f"WHERE parcel_uid IN ({marks}) GROUP BY parcel_uid",
-        uids,
+        "SELECT parcel_uid, count(DISTINCT source_id || ':' || party_id) FROM owners "  # noqa: S608
+        f"WHERE {by_key(con, 'owners', 'parcel_uid', uids)} GROUP BY parcel_uid"
     ).fetchall()
     return {str(u): int(n) for u, n in got}
 

@@ -26,6 +26,7 @@ Sections:
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from datetime import UTC, date, datetime
 from functools import cache
 from pathlib import Path
@@ -85,6 +86,56 @@ def clock(state: str, start: date | None, as_of: date,
         out[f"{key}_until"] = until
         out[f"{key}_days_left"] = (until - as_of).days if until else None
     return out
+
+
+def renewal(state: str, start: date | None, as_of: date,
+            config_dir: Path | None = None) -> dict[str, Any]:  # fmt: skip
+    """The last day to renew a judgment and the days left, from the confirmed rule (sol.yaml).
+
+    The deadline is the first expiry a renewal must beat: the lien's end if the state has a
+    lien term, else the enforcement end. Every field is null with a ``status`` reason where the
+    state's rule is not confirmed, not renewable, or missing a term: an unapproved state answers
+    "unknown". States no legal conclusion; it reports the confirmed dates only.
+    """
+    c = clock(state, start, as_of, config_dir)
+    deadline = c["lien_until"] or c["enforce_until"]
+    out: dict[str, Any] = {
+        "rule_file": "config/sol.yaml", "state": state, "starts_on": start,
+        "confirmed": c["confirmed"], "renewable": c["renewable"],
+        "renewal_years": c["renewal_years"], "renewal_keeps_priority": c["renewal_keeps_priority"],
+        "statute": c["statute"], "confirmed_by": c["confirmed_by"],
+        "renew_by": None, "renew_days_left": None, "status": None,
+    }  # fmt: skip
+    if not c["confirmed"]:
+        out["status"] = "unknown: state rule not confirmed"
+    elif c["renewable"] is None:
+        out["status"] = "unknown: renewable not set"
+    elif not c["renewable"]:
+        out["status"] = "not renewable"
+    elif deadline is None:
+        out["status"] = "unknown: no enforcement or lien term confirmed"
+    else:
+        out["renew_by"] = deadline
+        out["renew_days_left"] = (deadline - as_of).days
+        out["status"] = "renew on or before renew_by"
+    return out
+
+
+def renewal_calendar(rows: Iterable[tuple[str, str, date | None]], as_of: date,
+                     config_dir: Path | None = None) -> dict[str, Any]:  # fmt: skip
+    """A renewal calendar over judgments.
+
+    ``rows`` are ``(ref, state, start_date)``. Judgments whose confirmed rule gives a renewal
+    deadline go in ``due`` (soonest first); every other judgment goes in ``unknown`` with its
+    reason, so an unapproved or non-renewable state is never given a false deadline.
+    """
+    due: list[dict[str, Any]] = []
+    unknown: list[dict[str, Any]] = []
+    for ref, state, start in rows:
+        entry = {"ref": ref, **renewal(state, start, as_of, config_dir)}
+        (due if entry["renew_days_left"] is not None else unknown).append(entry)
+    due.sort(key=lambda e: e["renew_days_left"])
+    return {"as_of": as_of, "due": due, "unknown": unknown}
 
 
 def state_law(state: str, config_dir: Path | None = None) -> dict[str, Any]:
