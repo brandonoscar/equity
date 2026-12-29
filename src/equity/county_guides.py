@@ -816,8 +816,8 @@ class Ties:
             if rule.kind == "number" and rule.roll:
                 self._keyed[rule.id] = roll.keyed(rule.roll)
         for i, rule in enumerate(guide.ties):
-            if rule.kind in LEARNED:
-                self._learn(rule, guide.ties[:i])
+            if rule.kind in LEARNED:  # never from another learned rule: its lessons would come back
+                self._learn(rule, [r for r in guide.ties[:i] if r.kind not in LEARNED])
 
     # what one document says, before anything is learned
     def _above(self, rules: Iterable[Rule], doc: Doc) -> tuple[str, ...]:

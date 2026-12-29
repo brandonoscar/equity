@@ -17,7 +17,8 @@ Each check looks at documents one rule tied to exactly one parcel:
   owner        the owner side of the document against the names the owner list has for the
                parcel, on documents recorded in the 6 months before the list's date
                (owners_as_of, else the day it was read). right: one of its names is on it (on a
-               deed, the buyer, or the seller when the list has not caught up). wrong: they are
+               deed, the buyer, or the seller when the list has not caught up), or a later deed
+               that the county's own list puts on the parcel has them as seller. wrong: they are
                on another parcel of the county and not on this one. unknown: on no parcel (the
                land was sold, or the person moved away), or the list prints only the family's
                surname. A floor: someone who sold this parcel and bought another, or has a
@@ -29,7 +30,8 @@ Each check looks at documents one rule tied to exactly one parcel:
   <check id>   a key of the guide's `checks`, printed on the document and known for the parcel
   <rule id>    another rule that ties the same document to exactly one parcel by another fact.
                Rules that read the same fact (two spellings of one number) do not test each
-               other: Rule.facts, or the rule's own `fact`
+               other (Rule.facts, or the rule's own `fact`), and a learned rule does not test
+               the rules above it, which taught it
 
 `chance` is the share right after shuffling the parcels among the same documents. A rule is
 `links` for a document type with 150 or more checked documents and at least 98% right on one
@@ -49,6 +51,7 @@ from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import date
+from functools import cache
 from pathlib import Path
 from typing import Any, NamedTuple
 
@@ -57,6 +60,7 @@ import yaml
 
 from equity.county_guides import (
     LAKE,
+    LEARNED,
     Doc,
     Guide,
     Result,
@@ -100,11 +104,14 @@ class Name(NamedTuple):
     text: str  # the whole name in capitals, without punctuation or a trailing THE
 
 
+@cache
 def words(raw: str) -> Name:
-    text = " ".join(re.sub(r"[^A-Z0-9 ]+", " ", re.sub(r"[.']", "", raw.upper())).split())
-    text = _SPELLED.sub(lambda m: m[0].replace(" ", ""), text).removesuffix(" THE")
+    bare_text = " ".join(re.sub(r"[^A-Z0-9 ]+", " ", re.sub(r"[.']", "", raw.upper())).split())
+    text = _SPELLED.sub(lambda m: m[0].replace(" ", ""), bare_text).removesuffix(" THE")
     got = frozenset(w for w in text.split() if len(w) > 1 and w not in _NOT_NAME)
-    return Name(got, "org" in (classify(raw).party_kind, classify(text).party_kind), text)
+    org = classify(raw).party_kind == "org" or (
+        text != bare_text and classify(text).party_kind == "org")  # fmt: skip
+    return Name(got, org, text)
 
 
 def same(name: Name, other: Name) -> bool:
@@ -123,11 +130,12 @@ class Owners:
 
     def __init__(self, names: Mapping[str, Iterable[str]]) -> None:
         self.of: dict[str, tuple[Name, ...]] = {}
-        self._by_word: dict[str, list[str]] = defaultdict(list)
+        self._by_word: dict[str, set[str]] = defaultdict(set)
+        self._found: dict[Name, set[str]] = {}
         for uid, raw in names.items():
             self.of[uid] = tuple(map(words, raw))
             for w in frozenset().union(*(n.words for n in self.of[uid])):
-                self._by_word[w].append(uid)
+                self._by_word[w].add(uid)
 
     def has(self, parcel: str, names: Iterable[Name]) -> bool:
         return any(same(n, o) for n in names for o in self.of.get(parcel, ()))
@@ -136,11 +144,19 @@ class Owners:
         """Every parcel one of these names is on."""
         out: set[str] = set()
         for name in names:
-            seen = Counter(p for w in name.words for p in self._by_word.get(w, ()))
-            need = 1 if name.org else 2
-            out |= {p for p, n in seen.items() if n >= need
-                    and any(same(name, o) for o in self.of[p])}  # fmt: skip
+            if name not in self._found:
+                self._found[name] = self._search(name)
+            out |= self._found[name]
         return out
+
+    def _search(self, name: Name) -> set[str]:
+        """same() needs two shared words from a name of two or more, so a parcel must be on the
+        lists of two of them: start from the rarer ones."""
+        lists = sorted((self._by_word.get(w, set()) for w in name.words), key=len)
+        near = set(lists[0]) if len(lists) == 1 else set()
+        for i, some in enumerate(lists[:-1]):
+            near |= {p for p in some if any(p in other for other in lists[i + 1 :])}
+        return {p for p in near if any(same(name, o) for o in self.of[p])}
 
 
 @dataclass
@@ -199,8 +215,11 @@ class Scorer:
         self.names = self._parties(con, lake)
         self.owners = Owners(self._owner_names(con, lake))
         self.as_of = guide.owners_as_of or self._read_on(con, lake)
+        self._sides: dict[str, list[Name]] = {}
+        self._results: dict[tuple[str, str], Result] = {}
         self.ties: Ties = build(con, lake, guide, owned=self.owned)
         self.docs = [d for d in self.ties.docs if self.scored(d)]
+        self.sold = self._sold()
 
     def scored(self, doc: Doc) -> bool:
         return self.half == "all" or (doc.part >= 0 and doc.part % 2 == (self.half == "held"))
@@ -238,11 +257,36 @@ class Scorer:
 
     def side(self, doc: Doc) -> list[Name]:
         """The owner-side names of a document: the first listed role that has any."""
-        got = self.names.get(doc.uid, {})
-        for role in self.guide.owner_roles(doc):
-            if got.get(role):
-                return [n for n in map(words, got[role]) if n.text]
-        return []
+        if doc.uid not in self._sides:
+            got = self.names.get(doc.uid, {})
+            role = next((r for r in self.guide.owner_roles(doc) if got.get(r)), None)
+            self._sides[doc.uid] = [n for n in map(words, got[role]) if n.text] if role else []
+        return self._sides[doc.uid]
+
+    def result(self, rule: Rule, doc: Doc) -> Result:
+        got = self._results.get((rule.id, doc.uid))
+        if got is None:
+            got = self._results[(rule.id, doc.uid)] = self.ties.result(rule, doc)
+        return got
+
+    def _sold(self) -> dict[str, list[tuple[date, list[Name]]]]:
+        """Who sold each parcel, and when, by the deeds that the county's own lists put on it."""
+        out: dict[str, list[tuple[date, list[Name]]]] = defaultdict(list)
+        lists = [r for r in self.guide.ties if r.kind == "same_paper"]
+        for d in self.ties.docs:
+            place = self.ties.place_of(d)
+            if d.doc_type != "DEED":
+                continue
+            on = (
+                set(self.ties.roll.deeds.get(place, ()))
+                if place and self.ties.alone(place)
+                else set()
+            )
+            on |= {p for r in lists for p in self.result(r, d).parcels}
+            sellers = [words(n) for n in self.names.get(d.uid, {}).get("grantor", [])] if on else []
+            for p in on if sellers else ():
+                out[p].append((d.recorded_on, sellers))
+        return out
 
     def owned(self, doc: Doc) -> set[str]:
         """The parcels of the owner side of a document of any age (owner_teaches: the lot and
@@ -274,6 +318,9 @@ class Scorer:
         sellers = self.names[doc.uid].get("grantor", []) if doc.doc_type == "DEED" else []
         if self.owners.has(parcel, [*names, *map(words, sellers)]):
             return True
+        if any(doc.recorded_on < day and any(same(n, o) for n in names for o in later)
+               for day, later in self.sold.get(parcel, ())):  # fmt: skip
+            return True
         if any(len(o.words) == 1 and o.words <= n.words for o in listed for n in names):
             return None  # the list prints a family's surname alone, as for its trust
         return False if self.owners.parcels(names) else None
@@ -291,16 +338,24 @@ class Scorer:
         if reader is None or roll is None:
             raise ValueError(f"check {check.id}: needs document and roll")
 
+        @cache
+        def keys(uid: str) -> set[str]:
+            doc = self.ties.library.docs[uid]
+            return {r.key for r in reader.read(doc.values(reader.source))}
+
+        @cache
+        def want(parcel: str) -> str | None:
+            return roll.read(self.ties.roll.rows.get(parcel, {}))[0]
+
         def judge(doc: Doc, parcel: str) -> bool | None:
-            keys = {r.key for r in reader.read(doc.values(reader.source))}
-            want, _ = roll.read(self.ties.roll.rows.get(parcel, {}))
-            return None if not keys or want is None else want in keys
+            got = keys(doc.uid)
+            return None if not got or want(parcel) is None else want(parcel) in got
 
         return judge
 
     def judge_rule(self, other: Rule) -> Judge:
         def judge(doc: Doc, parcel: str) -> bool | None:
-            got = self.ties.result(other, doc).parcels
+            got = self.result(other, doc).parcels
             return got[0] == parcel if len(got) == 1 else None
 
         return judge
@@ -310,8 +365,10 @@ class Scorer:
         if "deed" not in rule.facts:
             out.append(("deed", self.judge_deed))
         out += [(c.id, self.judge_key(c)) for c in self.guide.checks]
-        out += [(other.id, self.judge_rule(other)) for other in self.guide.ties
-                if other.kind != "cited" and rule.facts.isdisjoint(other.facts)]  # fmt: skip
+        for i, other in enumerate(self.guide.ties):
+            learned_here = other.kind in LEARNED and self.guide.ties.index(rule) < i
+            if other.kind != "cited" and not learned_here and rule.facts.isdisjoint(other.facts):
+                out.append((other.id, self.judge_rule(other)))
         return out
 
     # --- the report
@@ -348,7 +405,7 @@ class Scorer:
         return out
 
     def _rule_row(self, rule: Rule, t: str, docs: Sequence[Doc]) -> dict[str, Any] | None:
-        got: list[tuple[Doc, Result]] = [(d, self.ties.result(rule, d)) for d in docs]
+        got: list[tuple[Doc, Result]] = [(d, self.result(rule, d)) for d in docs]
         spread = [r for d, r in got if self.in_spread(d)]
         if not any(r.read for r in spread):
             return None

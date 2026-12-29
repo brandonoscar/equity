@@ -398,17 +398,49 @@ def test_the_same_paper_in_a_second_source(
     assert _tied(tmp_path, guide) == {"deed": ("1",)}
 
 
-def test_two_rules_that_read_one_fact_do_not_test_each_other(tmp_path: Path) -> None:
+def test_which_rules_test_a_rule(tmp_path: Path) -> None:
+    """Not one that reads the same fact, and not one that learned its lots from it."""
     _roll(tmp_path, [_parcel("1", street="5 OAK ST")])
     _part(tmp_path, REC, "instrument", [_doc("a", "Parcel: 1")])
     again = {**NUMBER, "id": "again"}
     street = {"id": "street", "document": {"pattern": "(?P<n>.+)"},
               "roll": {"fields": {"n": {"from": "situs_line1"}}}}  # fmt: skip
-    s = _score(
-        tmp_path, _guide([NUMBER, again, street, LOT, {**again, "id": "own", "fact": "tag"}])
-    )
-    assert [name for name, _ in s.checks(s.guide.ties[0])] == [
-        "owner", "deed", "street", "lot", "own"]  # fmt: skip
+    own = {**again, "id": "own", "fact": "tag"}
+    s = _score(tmp_path, _guide([NUMBER, again, street, LOT, own]))
+    number, _, _, lot, below = s.guide.ties
+    assert [name for name, _ in s.checks(number)] == ["owner", "deed", "street", "own"]
+    assert [name for name, _ in s.checks(lot)] == [
+        "owner", "deed", "printed", "again", "street", "own"]  # fmt: skip
+    assert "lot" in [name for name, _ in s.checks(below)]  # it stands below the lot rule
+
+
+def test_a_learned_rule_teaches_no_other(tmp_path: Path) -> None:
+    """`a` prints the number and teaches lot 5; `b` takes the parcel from it. A second learned
+    rule may learn from `a`, never from `b`, or `a` would be confirmed by its own lesson."""
+    _roll(tmp_path, [_parcel("1")])
+    _part(tmp_path, REC, "instrument", [
+        _doc("a", "Oak lot 5 Parcel: 1"), _doc("b", "Oak lot 5")])  # fmt: skip
+    ties = _ties(tmp_path, _guide([NUMBER, LOT, {**LOT, "id": "lot2"}]))
+    a, b = ties.docs
+    lot, lot2 = ties.guide.ties[1:]
+    assert ties.result(lot, b).parcels == ties.result(lot2, b).parcels == ("99001-1",)
+    assert ties.result(lot2, a).parcels == ()
+
+
+def test_the_owner_check_knows_who_sold_the_parcel_later(tmp_path: Path) -> None:
+    """The list prints a deed of June by TESTOWNER as the parcel's last: their mortgage of May
+    is right though the list names the buyer; one of July is not."""
+    _roll(tmp_path, [_parcel("1", "BUYERTEST, NEW", "12/34"), _parcel("2", "TESTOWNER, ANNA")])
+    _part(tmp_path, REC, "instrument", [
+        _doc("may", "Parcel: 1", "MORTGAGE", on="2026-05-01"),
+        _doc("june", "", on="2026-06-01", place="12/34"),
+        _doc("july", "Parcel: 1", "MORTGAGE", on="2026-06-20")])  # fmt: skip
+    seller, buyer = "TESTOWNER, ANNA", "BUYERTEST, NEW"
+    _people(tmp_path, [("may", "borrower", seller), ("july", "borrower", seller),
+                       ("june", "grantor", seller), ("june", "grantee", buyer)])  # fmt: skip
+    s = _score(tmp_path, _guide([NUMBER]))
+    got = {d.uid: s.judge_owner(d, "99001-1") for d in s.docs}
+    assert got == {"may": True, "june": True, "july": False}
 
 
 # --- files --------------------------------------------------------------------------------
