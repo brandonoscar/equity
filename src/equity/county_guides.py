@@ -15,6 +15,9 @@ A guide's `ties` are tried in order; a document takes the first rule that gives 
   list_deed      the list prints this document's book and page as a parcel's last deed. The
                  document must be the only one at that place, and recorded by the day the list
                  was read. A deed of several parcels ties to each
+  same_paper     a second stored source of the county (an assessor's sales list) holds this very
+                 paper, by book and page or by number, with its parcels. The document must be
+                 the only one of this index at that place
   same_lot       the document prints the same lot as documents the rules above tied. Each
                  teacher prints one lot and has one parcel; a lot whose teachers disagree ties
                  nothing
@@ -26,9 +29,10 @@ A guide's `ties` are tried in order; a document takes the first rule that gives 
 `run` writes what the guide's `measured` block calls `links` (right at least 98% of the time
 over 150 or more held-out checks), and nothing else, on this machine only:
 
-  data/lake/<source>/instrument_parcel/county_guides.parquet   (method index_parcel_id) the
-      `number` rules, for the document types that passed. Rules that read a lot out of legal
-      text are measured but not written: docs/definitions.md asks for an approved rule first
+  data/lake/<source>/instrument_parcel/county_guides.parquet   the `number` rules (method
+      index_parcel_id) and the `same_paper` rules (method assessor_deed_ref), for the document
+      types that passed. Rules that read a lot out of legal text are measured but not written:
+      docs/definitions.md asks for an approved rule first. `list_deed` is equity.deed_links'
   data/lake/<source>/instrument_ref/county_guides.parquet      (method notation) the papers a
       release, assignment and so on names by book and page or number. A partial release needs
       its own single parcel. A pair the source already holds is not repeated
@@ -61,12 +65,14 @@ from equity.schema.enums import DOC_TYPES
 FOLDER = "county_guides"
 LAKE = Path("data/lake")
 FILE = "county_guides.parquet"
-METHOD = "index_parcel_id"
+METHODS = {"number": "index_parcel_id", "same_paper": "assessor_deed_ref"}  # kinds `run` writes
 REF_METHOD = "notation"
-KINDS = ("number", "stored", "list_deed", "same_lot", "lot_in_number", "cited")
+KINDS = ("number", "stored", "list_deed", "same_paper", "same_lot", "lot_in_number", "cited")
 LEARNED = ("same_lot", "lot_in_number")
 DOC_FROM = ("legal_desc_raw", "stored_parcel", "instrument_number", "book_page")
 ROLL_FROM = ("parid_raw", "parcel_tail", "situs_line1", "situs_city", "situs_zip5", "deed")
+_FACT = {"parid_raw": "number", "parcel_tail": "number", "deed": "deed",
+         "situs_line1": "street", "situs_city": "street", "situs_zip5": "street"}  # fmt: skip
 REF_TYPES = ("releases", "partial_release", "assigns", "modifies", "extends", "subordinates",
              "substitutes_trustee")  # fmt: skip
 # Which stored role is the owner of the land. A guide's `sides` replaces a line.
@@ -346,6 +352,14 @@ def _roll_reader(where: str, d: Any, tables: Mapping[str, Mapping[str, str]]) ->
 
 
 @dataclass(frozen=True)
+class Paper:
+    """A second source that stores the same recorded papers with their parcels."""
+
+    source: str
+    pattern: re.Pattern[str] | None  # its instrument_number holds our number, or book and page
+
+
+@dataclass(frozen=True)
 class Rule:
     id: str
     kind: str
@@ -356,6 +370,19 @@ class Rule:
     min_teachers: int = 1
     owner_teaches: bool = False
     methods: frozenset[str] = frozenset()
+    paper: Paper | None = None
+    fact: str | None = None
+
+    @property
+    def facts(self) -> frozenset[str]:
+        """What the rule reads. Two rules that read the same fact do not test each other."""
+        if self.fact:
+            return frozenset({self.fact})
+        if self.kind == "number" and self.roll:
+            return frozenset(_FACT[f.source] for f in self.roll.fields)
+        if self.kind == "stored" and not self.methods <= {"book_page_xref", "assessor_deed_ref"}:
+            return frozenset({"number", "deed"})
+        return frozenset({"lot" if self.kind in LEARNED else "deed"})
 
     def takes(self, doc: Doc) -> bool:
         return (not self.doc_types or doc.doc_type in self.doc_types) and (
@@ -400,9 +427,19 @@ def _types(where: str, d: Mapping[str, Any], key: str) -> frozenset[str]:
     return frozenset(str(t) for t in got)
 
 
+def _paper(where: str, d: Any) -> Paper | None:
+    if d is None:
+        return None
+    _keys(where, d, ("source_id", "pattern"), ("source_id",))
+    rx = _rx(f"{where}.pattern", d["pattern"]) if d.get("pattern") else None
+    if rx and set(rx.groupindex) not in ({"number"}, {"book", "page"}):
+        raise GuideError(f"{where}.pattern: needs the groups book and page, or number")
+    return Paper(str(d["source_id"]), rx)
+
+
 def _rule(where: str, d: Any, tables: Mapping[str, Mapping[str, str]], check: bool) -> Rule:
     _keys(where, d, ("id", "kind", "doc_types", "raw", "document", "roll", "min_teachers",
-                     "owner_teaches", "methods", "why"), ("id",))  # fmt: skip
+                     "owner_teaches", "methods", "paper", "fact", "why"), ("id",))  # fmt: skip
     kind = d.get("kind", "number")
     if kind not in KINDS or (check and kind != "number"):
         raise GuideError(f"{where}.kind: must be one of {', '.join(KINDS)}")
@@ -421,11 +458,14 @@ def _rule(where: str, d: Any, tables: Mapping[str, Mapping[str, str]], check: bo
     roll = None
     if kind in ("number", "lot_in_number") or d.get("roll"):
         roll = _roll_reader(f"{where}.roll", d.get("roll"), tables)
+    if (kind == "same_paper") != ("paper" in d):
+        raise GuideError(f"{where}: paper goes with the kind same_paper")
     if kind == "lot_in_number" and roll and "code" not in {f.name for f in roll.fields}:
         raise GuideError(f"{where}.roll.fields: lot_in_number needs a field named code")
     return Rule(str(d["id"]), kind, types, _types(where, d, "raw"), doc, roll,
                 int(d.get("min_teachers", 1)), d.get("owner_teaches") is True,
-                frozenset(d.get("methods") or ()))  # fmt: skip
+                frozenset(d.get("methods") or ()), _paper(f"{where}.paper", d.get("paper")),
+                str(d["fact"]) if d.get("fact") else None)  # fmt: skip
 
 
 def _citation(where: str, d: Any, tables: Mapping[str, Mapping[str, str]]) -> Citation:
@@ -625,6 +665,30 @@ def roll_of(con: duckdb.DuckDBPyConnection, lake: Path, guide: Guide) -> Roll:
     return Roll(rows, deeds, read_on)
 
 
+Place = tuple[str, str]  # (book, page), or ("", number)
+
+
+def papers_of(con: duckdb.DuckDBPyConnection, lake: Path, county: str,
+              paper: Paper) -> dict[Place, set[str]]:  # fmt: skip
+    """The parcels a second source stores for each recorded paper."""
+    docs, links = (files(lake, paper.source, t) for t in ("instrument", "instrument_parcel"))
+    if not docs or not links:
+        raise RuntimeError(f"{paper.source}: no instrument and instrument_parcel in {lake}")
+    out: dict[Place, set[str]] = defaultdict(set)
+    sql = f"""SELECT DISTINCT i.instrument_number, i.book, i.page, p.parcel_uid
+        FROM {_current(con, docs)} i JOIN {_current(con, links)} p USING (instrument_uid)
+        WHERE left(p.parcel_uid, 5) = ?"""  # noqa: S608
+    for number, book, page, uid in con.execute(sql, [county]).fetchall():
+        place = (bare(book), bare(page))
+        if paper.pattern:
+            m = paper.pattern.search(number or "")
+            got = m.groupdict() if m else {}
+            place = (bare(got.get("book")), bare(got.get("page") or got.get("number")))
+        if place[1] and (place[0] or (paper.pattern and "number" in paper.pattern.groupindex)):
+            out[place].add(uid)
+    return out
+
+
 def _add_streets(con: duckdb.DuckDBPyConnection, lake: Path, source: str,
                  rows: Mapping[str, dict[str, str | None]]) -> None:  # fmt: skip
     by_address: dict[str, list[dict[str, str | None]]] = defaultdict(list)
@@ -737,9 +801,11 @@ class Ties:
     takes: the first rule, in the guide's order, that gives it a parcel."""
 
     def __init__(self, guide: Guide, docs: Sequence[Doc], roll: Roll, library: Library,
-                 owned: OwnerParcels | None = None) -> None:  # fmt: skip
+                 owned: OwnerParcels | None = None,
+                 papers: Mapping[str, Mapping[Place, set[str]]] | None = None,
+                 ) -> None:  # fmt: skip
         self.guide, self.roll, self.library, self.owned = guide, roll, library, owned
-        self.docs = docs
+        self.docs, self.papers = docs, papers or {}
         self._keyed: dict[str, dict[str, list[str]]] = {}
         self._fields: dict[str, dict[str, Fields]] = {}
         self._taught: dict[str, dict[str, Counter[str]]] = {}
@@ -815,7 +881,9 @@ class Ties:
             on_list = tuple(p for p in got if p in self.roll.rows)
             return Result(on_list, len(got), 0, False, on_list)
         if rule.kind == "list_deed":
-            return self._list_deed(doc)
+            return self._list_deed(rule, doc)
+        if rule.kind == "same_paper":
+            return self._same_paper(rule, doc)
         if rule.kind == "cited":
             return self._cited(rule, doc)
         assert rule.document is not None
@@ -855,13 +923,29 @@ class Ties:
     def alone(self, place: tuple[str, str] | None) -> bool:
         return place is not None and self._place[place] == 1
 
-    def _list_deed(self, doc: Doc) -> Result:
+    def _same_paper(self, rule: Rule, doc: Doc) -> Result:
+        assert rule.paper is not None  # _rule() makes sure
+        rx = rule.paper.pattern
+        if rx and "number" in rx.groupindex:
+            place: Place | None = ("", bare(doc.number)) if bare(doc.number) else None
+            alone = len(self.library.numbers.get(bare(doc.number), ())) == 1
+        else:
+            place = self.place_of(doc)
+            alone = self.alone(place)
+        if place is None:
+            return Result()
+        got = tuple(sorted(p for p in self.papers[rule.id].get(place, ()) if p in self.roll.rows))
+        ok = got if alone and (rule.doc_types or doc.doc_type == "DEED") else ()
+        return Result(ok, 1, int(bool(got) and not ok), False, ("/".join(place),) * len(ok))
+
+    def _list_deed(self, rule: Rule, doc: Doc) -> Result:
         place = self.place_of(doc)
         if place is None:
             return Result()
         got = tuple(sorted(self.roll.deeds.get(place, ())))
         in_time = self.roll.read_on is None or doc.recorded_on <= self.roll.read_on
-        ok = got if self.alone(place) and in_time and doc.doc_type == "DEED" else ()
+        kind = bool(rule.doc_types) or doc.doc_type == "DEED"
+        ok = got if self.alone(place) and in_time and kind else ()
         return Result(ok, 1, int(bool(got) and not ok), False, ("/".join(place),) * len(ok))
 
     def _cited(self, rule: Rule, doc: Doc) -> Result:
@@ -890,7 +974,8 @@ def build(con: duckdb.DuckDBPyConnection, lake: Path, guide: Guide,
           owned: OwnerParcels | None = None) -> Ties:  # fmt: skip
     docs = documents(con, lake, guide.source_id, only)
     refs = references(con, lake, guide.source_id) if guide.citations else {}
-    return Ties(guide, docs, roll_of(con, lake, guide), Library(docs, refs), owned)
+    papers = {r.id: papers_of(con, lake, guide.county, r.paper) for r in guide.ties if r.paper}
+    return Ties(guide, docs, roll_of(con, lake, guide), Library(docs, refs), owned, papers)
 
 
 # --- writing ------------------------------------------------------------------------------
@@ -900,9 +985,10 @@ Row = dict[str, Any]
 
 
 def _passed(ties: Ties, doc: Doc) -> tuple[Rule, Result] | None:
-    """The document's parcels, when a measured number rule or a stored link gives them."""
+    """The document's parcels, when a stored link or a measured rule of a kind in METHODS
+    gives them."""
     rule, got = ties.first(doc)
-    if rule is None or rule.kind not in ("number", "stored"):
+    if rule is None or (rule.kind != "stored" and rule.kind not in METHODS):
         return None
     ok = rule.kind == "stored" or doc.doc_type in ties.guide.links.get(rule.id, ())
     return (rule, got) if ok else None
@@ -918,10 +1004,11 @@ def parcel_rows(ties: Ties) -> Iterator[Row]:
         have = {p for _, p in doc.stored}
         for parcel, key in zip(got.parcels, got.keys, strict=True):
             if parcel not in have:
+                source = rule.paper.source if rule.paper else guide.roll
                 evidence = {"rule": f"county_guide.{rule.id}@{guide.version}", "key": key,
-                            "parcel_source_id": guide.roll, "part_of_parcel": got.part}  # fmt: skip
-                yield {"instrument_uid": doc.uid, "parcel_uid": parcel, "method": METHOD,
-                       "evidence": evidence}  # fmt: skip
+                            "parcel_source_id": source, "part_of_parcel": got.part}  # fmt: skip
+                yield {"instrument_uid": doc.uid, "parcel_uid": parcel,
+                       "method": METHODS[rule.kind], "evidence": evidence}  # fmt: skip
 
 
 def paper_rows(ties: Ties) -> Iterator[Row]:

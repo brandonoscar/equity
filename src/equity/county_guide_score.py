@@ -4,6 +4,7 @@ debt, and nothing is written but the guide's own `measured` block (with --save).
 
     uv run python -m equity.county_guide_score pa.butler.recorder_index            # held-out half
     uv run python -m equity.county_guide_score pa.butler.recorder_index --half tune --show wrong
+    uv run python -m equity.county_guide_score pa.butler.recorder_index --half all --show list-day
     uv run python -m equity.county_guide_score pa.butler.recorder_index --save
 
 Files with an even number are for tuning a guide, files with an odd number for the numbers it
@@ -13,19 +14,22 @@ the shares tied on those files alone, for when extra days were loaded to have mo
 
 Each check looks at documents one rule tied to exactly one parcel:
 
-  owner        the people on the owner side against the names the owner list has for the
+  owner        the owner side of the document against the names the owner list has for the
                parcel, on documents recorded in the 6 months before the list's date
-               (owners_as_of, else the day it was read). right: one of them is on it (on a
+               (owners_as_of, else the day it was read). right: one of its names is on it (on a
                deed, the buyer, or the seller when the list has not caught up). wrong: they are
                on another parcel of the county and not on this one. unknown: on no parcel (the
-               land was sold, or the person moved away). A floor: someone who sold this parcel
-               and bought another, or has a namesake, counts as wrong. Companies are left out
-               (builders and landlords sell quickly), and so are releases (a loan is often
-               paid off because the land was sold)
-  deed         the list prints this document as the last deed of some parcel (not for the rules
-               that read that fact). right: it is the tied one
+               land was sold, or the person moved away), or the list prints only the family's
+               surname. A floor: someone who sold this parcel and bought another, or has a
+               namesake, counts as wrong. Documents with companies alone are left out (builders
+               and landlords sell quickly), and so are releases (a loan is often paid off
+               because the land was sold)
+  deed         the list prints this document as the last deed of some parcel (not for rules
+               that read the assessor's own deed reference). right: it is the tied one
   <check id>   a key of the guide's `checks`, printed on the document and known for the parcel
-  <rule id>    another rule that ties the same document to exactly one parcel by another fact
+  <rule id>    another rule that ties the same document to exactly one parcel by another fact.
+               Rules that read the same fact (two spellings of one number) do not test each
+               other: Rule.facts, or the rule's own `fact`
 
 `chance` is the share right after shuffling the parcels among the same documents. A rule is
 `links` for a document type with 150 or more checked documents and at least 98% right on one
@@ -46,14 +50,13 @@ from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
-from typing import Any
+from typing import Any, NamedTuple
 
 import duckdb
 import yaml
 
 from equity.county_guides import (
     LAKE,
-    LEARNED,
     Doc,
     Guide,
     Result,
@@ -87,22 +90,31 @@ _NOT_NAME = frozenset({
 # test a release. A deed is right when the list names its buyer, or still names its seller.
 _NO_OWNER_CHECK = frozenset({"RELEASE", "PARTIAL_RELEASE"})
 
-Names = tuple[frozenset[str], bool]  # the words of a name, and whether it is an organization
+# A company's ending written letter by letter: 'L L C', 'P C', 'N A'.
+_SPELLED = re.compile(r"\b(?:L L C|P L L C|L L P|L P|P C|N A|F S B|L T D|I N C)\b")
 
 
-def words(raw: str) -> Names:
-    text = re.sub(r"[^A-Z0-9 ]+", " ", re.sub(r"[.']", "", raw.upper()))
+class Name(NamedTuple):
+    words: frozenset[str]  # its own words, without suffixes, titles and single letters
+    org: bool
+    text: str  # the whole name in capitals, without punctuation or a trailing THE
+
+
+def words(raw: str) -> Name:
+    text = " ".join(re.sub(r"[^A-Z0-9 ]+", " ", re.sub(r"[.']", "", raw.upper())).split())
+    text = _SPELLED.sub(lambda m: m[0].replace(" ", ""), text).removesuffix(" THE")
     got = frozenset(w for w in text.split() if len(w) > 1 and w not in _NOT_NAME)
-    return got, classify(raw).party_kind == "org"
+    return Name(got, "org" in (classify(raw).party_kind, classify(text).party_kind), text)
 
 
-def same(name: Names, other: frozenset[str]) -> bool:
-    """A person: two of the name's words are in the other. A company: the same words, or two
-    or more words that the other holds in full (or the other way round)."""
-    mine, org = name
-    if not org:
-        return len(mine & other) >= 2
-    small, big = sorted((mine, other), key=len)
+def same(name: Name, other: Name) -> bool:
+    """The same text; or, for a person, two of the name's words in the other; or, for a
+    company, the same words, or two or more words that the other holds in full."""
+    if name.text and name.text == other.text:
+        return True
+    if not name.org:
+        return len(name.words & other.words) >= 2
+    small, big = sorted((name.words, other.words), key=len)
     return bool(small) and (small == big or (len(small) >= 2 and small <= big))
 
 
@@ -110,22 +122,22 @@ class Owners:
     """The names on one county's owner list."""
 
     def __init__(self, names: Mapping[str, Iterable[str]]) -> None:
-        self.of: dict[str, tuple[frozenset[str], ...]] = {}
+        self.of: dict[str, tuple[Name, ...]] = {}
         self._by_word: dict[str, list[str]] = defaultdict(list)
         for uid, raw in names.items():
-            self.of[uid] = tuple(words(n)[0] for n in raw)
-            for w in frozenset().union(*self.of[uid]):
+            self.of[uid] = tuple(map(words, raw))
+            for w in frozenset().union(*(n.words for n in self.of[uid])):
                 self._by_word[w].append(uid)
 
-    def has(self, parcel: str, names: Iterable[Names]) -> bool:
+    def has(self, parcel: str, names: Iterable[Name]) -> bool:
         return any(same(n, o) for n in names for o in self.of.get(parcel, ()))
 
-    def parcels(self, names: Iterable[Names]) -> set[str]:
+    def parcels(self, names: Iterable[Name]) -> set[str]:
         """Every parcel one of these names is on."""
         out: set[str] = set()
         for name in names:
-            seen = Counter(p for w in name[0] for p in self._by_word.get(w, ()))
-            need = 1 if name[1] else 2
+            seen = Counter(p for w in name.words for p in self._by_word.get(w, ()))
+            need = 1 if name.org else 2
             out |= {p for p, n in seen.items() if n >= need
                     and any(same(name, o) for o in self.of[p])}  # fmt: skip
         return out
@@ -224,16 +236,18 @@ class Scorer:
                     out[uid].append(raw)
         return out
 
-    def side(self, doc: Doc) -> list[Names]:
+    def side(self, doc: Doc) -> list[Name]:
         """The owner-side names of a document: the first listed role that has any."""
         got = self.names.get(doc.uid, {})
         for role in self.guide.owner_roles(doc):
             if got.get(role):
-                return [n for n in map(words, got[role]) if n[0]]
+                return [n for n in map(words, got[role]) if n.text]
         return []
 
     def owned(self, doc: Doc) -> set[str]:
-        names = self.side(doc) if self.in_window(doc) else []
+        """The parcels of the owner side of a document of any age (owner_teaches: the lot and
+        block must be equal too, so an old document teaches as well as a new one)."""
+        names = self.side(doc) if self.as_of and doc.recorded_on <= self.as_of else []
         return self.owners.parcels(names) if names else set()
 
     def in_window(self, doc: Doc) -> bool:
@@ -250,12 +264,18 @@ class Scorer:
     # --- the checks
 
     def judge_owner(self, doc: Doc, parcel: str) -> bool | None:
-        names = [n for n in self.side(doc) if not n[1] and len(n[0]) > 1]
-        if not names or not self.owners.of.get(parcel) or doc.doc_type in _NO_OWNER_CHECK:
+        names = self.side(doc)
+        listed = self.owners.of.get(parcel)
+        if not listed or doc.doc_type in _NO_OWNER_CHECK:
+            return None
+        people = [n for n in names if not n.org and len(n.words) > 1]
+        if not people:
             return None
         sellers = self.names[doc.uid].get("grantor", []) if doc.doc_type == "DEED" else []
         if self.owners.has(parcel, [*names, *map(words, sellers)]):
             return True
+        if any(len(o.words) == 1 and o.words <= n.words for o in listed for n in names):
+            return None  # the list prints a family's surname alone, as for its trust
         return False if self.owners.parcels(names) else None
 
     def judge_deed(self, doc: Doc, parcel: str) -> bool | None:
@@ -287,14 +307,11 @@ class Scorer:
 
     def checks(self, rule: Rule) -> list[tuple[str, Judge]]:
         out: list[tuple[str, Judge]] = [("owner", self.judge_owner)]
-        if rule.kind not in ("stored", "list_deed"):
+        if "deed" not in rule.facts:
             out.append(("deed", self.judge_deed))
         out += [(c.id, self.judge_key(c)) for c in self.guide.checks]
-        for other in self.guide.ties:
-            learned = rule.kind in LEARNED and other.kind in LEARNED
-            deeds = {"stored", "list_deed"}
-            if other.id != rule.id and not learned and not {rule.kind, other.kind} <= deeds:
-                out.append((other.id, self.judge_rule(other)))
+        out += [(other.id, self.judge_rule(other)) for other in self.guide.ties
+                if other.kind != "cited" and rule.facts.isdisjoint(other.facts)]  # fmt: skip
         return out
 
     # --- the report
@@ -369,7 +386,7 @@ class Scorer:
             mine, theirs = self.side(doc), self.side(lib.docs[target])
             if not mine or not theirs:
                 return None
-            return any(same(n, o[0]) for n in mine for o in theirs)
+            return any(same(n, o) for n in mine for o in theirs)
 
         near = [x for d, x in cited if self.in_spread(d)]
         names = tally(pairs, judge)
@@ -390,9 +407,38 @@ def save(path: Path, report: Mapping[str, Any], on: date) -> Path:
     return path
 
 
+def list_day(s: Scorer) -> tuple[date | None, dict[date, list[int]]]:
+    """The day the owner list's names run to, from the deeds themselves: the last day whose 14
+    days up to it have the buyer on the tied parcel in at least 90 of 100 deeds (20 or more
+    deeds) that have the buyer or still the seller there. And per recording day [buyer, seller].
+    A list is often read weeks after the last sale it knows."""
+    days: dict[date, list[int]] = defaultdict(lambda: [0, 0])
+    for d in s.docs:
+        parcels = s.ties.first(d)[1].parcels if d.doc_type == "DEED" else ()
+        if len(parcels) != 1:
+            continue
+        buyers = s.side(d)
+        sellers = [words(n) for n in s.names.get(d.uid, {}).get("grantor", [])]
+        on, off = (s.owners.has(parcels[0], names) for names in (buyers, sellers))
+        if on != off:
+            days[d.recorded_on][off] += 1
+    for last in sorted(days, reverse=True):
+        got = [n for day, n in days.items() if 0 <= (last - day).days < 14]
+        buyers_on, both = sum(n[0] for n in got), sum(map(sum, got))
+        if both >= 20 and buyers_on >= 0.9 * both and days[last][0]:
+            return last, dict(sorted(days.items()))
+    return None, dict(sorted(days.items()))
+
+
 def show(s: Scorer, what: str, limit: int, log: Any = print) -> None:
     """Raw lines to read by eye. They hold names: for the screen only, never for a file."""
     lib = s.ties.library.docs
+    if what == "list-day":
+        day, days = list_day(s)
+        for on, (buyer, seller) in list(days.items())[-10 * limit :]:
+            log(f"  deeds of {on}: the list has the buyer on {buyer}, still the seller on {seller}")
+        log(f"owners_as_of: {day}")
+        return
     if what == "wrong":
         for (rule_id, t, check), uids in s.wrong.items():
             rule = next((r for r in s.guide.ties if r.id == rule_id), None)
@@ -406,7 +452,7 @@ def show(s: Scorer, what: str, limit: int, log: Any = print) -> None:
                 log(
                     f"WRONG {rule_id} {t} by {check}: {d.recorded_on} {got.keys} {got.parcels}\n"
                     f"   text {d.legal}\n   side {dict(s.names.get(uid, {}))}\n"
-                    f"   list {[sorted(o) for p in got.parcels for o in s.owners.of.get(p, ())]}"
+                    f"   list {[o.text for p in got.parcels for o in s.owners.of.get(p, ())]}"
                 )
         return
     seen: Counter[str] = Counter()
@@ -453,7 +499,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--lake", type=Path, default=LAKE)
     ap.add_argument("--guide", type=Path, default=None, help="a draft guide outside config/")
     ap.add_argument("--half", choices=("held", "tune", "all"), default="held")
-    ap.add_argument("--show", choices=("wrong", "misses"), default=None)
+    ap.add_argument("--show", choices=("wrong", "misses", "list-day"), default=None)
     ap.add_argument("--limit", type=int, default=5)
     ap.add_argument("--shares-from", type=Path, default=None)
     ap.add_argument("--save", action="store_true",

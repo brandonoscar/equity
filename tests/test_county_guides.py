@@ -329,9 +329,86 @@ def test_shares_can_come_from_the_spread_files_alone(tmp_path: Path) -> None:
     ("TESTOWNER", "TESTOWNER ANNA", False),  # a surname alone is nobody
     ("TESTCO HOMES LLC", "TESTCO HOMES INC", True),
     ("TESTCO LLC", "TESTCO HOMES LLC", False),
+    ("T & R INC", "T & R Inc", True),  # nothing but single letters: the same text
+    ("TESTCO COMPANY LLC THE", "TESTCO COMPANY LLC", True),
 ])  # fmt: skip
 def test_the_same_name(name: str, other: str, want: bool) -> None:
-    assert score.same(score.words(name), score.words(other)[0]) is want
+    assert score.same(score.words(name), score.words(other)) is want
+
+
+def test_a_company_spelled_letter_by_letter_is_a_company() -> None:
+    spelled = score.words("Testco Home Buyers L L C")
+    assert spelled.org and spelled.words == {"TESTCO", "HOME", "BUYERS"}
+    assert not score.words("TESTOWNER, ANNA L").org
+
+
+def test_what_the_owner_check_cannot_say(tmp_path: Path) -> None:
+    """A deed to a family trust is right when the list names the trust; a list that prints the
+    surname alone says nothing; so does a document with companies alone."""
+    _roll(tmp_path, [_parcel("1", "TESTOWNER FAMILY TRUST"), _parcel("2", "OTHERTEST TRUST"),
+                     _parcel("3", "TESTOWNER, ANNA"), _parcel("4", "TESTCO LLC"),
+                     _parcel("5", "NOBODY, NEW")])  # fmt: skip
+    _part(tmp_path, REC, "instrument", [
+        _doc(f"d{i}", f"Parcel: {i}", "MORTGAGE") for i in (1, 2, 4, 5)])  # fmt: skip
+    _people(tmp_path, [
+        ("d1", "borrower", "TESTOWNER, ANNA TRUSTEE"), ("d2", "borrower", "OTHERTEST, ANNA"),
+        ("d4", "borrower", "TESTCO LLC"), ("d5", "borrower", "TESTOWNER, ANNA")])  # fmt: skip
+    s = _score(tmp_path, _guide([NUMBER]))
+    got = {d.uid: s.judge_owner(d, s.ties.result(s.guide.ties[0], d).parcels[0]) for d in s.docs}
+    assert got == {"d1": None, "d2": None, "d4": None, "d5": False}
+
+
+def test_the_day_the_owner_list_runs_to(tmp_path: Path) -> None:
+    """Forty deeds, two a day: the list, read on June 30, knows the buyers of May only."""
+    n = 40
+    buyers = [f"TESTOWNER, {'AB'[i // 26]}{chr(65 + i % 26)}X" for i in range(n)]
+    knows = [i < 30 for i in range(n)]
+    _roll(tmp_path, [_parcel(str(i), buyers[i] if knows[i] else f"SELLERTEST, X{i}Y")
+                     for i in range(n)])  # fmt: skip
+    _part(tmp_path, REC, "instrument", [
+        _doc(f"d{i}", f"Parcel: {i}", on=f"2026-05-{10 + i // 2}") for i in range(n)])  # fmt: skip
+    _people(tmp_path, [(f"d{i}", role, who) for i in range(n) for role, who in (
+        ("grantee", buyers[i]), ("grantor", f"SELLERTEST, X{i}Y"))])  # fmt: skip
+    day, days = score.list_day(_score(tmp_path, _guide([NUMBER])))
+    assert day == date(2026, 5, 24) and days[date(2026, 5, 25)] == [0, 2]
+
+
+# --- the second source --------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(("paper", "place", "number"), [
+    ({"source_id": "zz.sales"}, "12/34", None),
+    ({"source_id": "zz.sales", "pattern": r"-(?P<book>\d+)-(?P<page>\d+)$"}, "12/34", None),
+    ({"source_id": "zz.sales", "pattern": r"^S(?P<number>\d+)-"}, None, "2026001"),
+])  # fmt: skip
+def test_the_same_paper_in_a_second_source(
+    tmp_path: Path, paper: dict[str, Any], place: str | None, number: str | None
+) -> None:
+    _roll(tmp_path, [_parcel("1"), _parcel("2")])
+    sale = _doc("s1", place="0012/034", number="S2026001-X-12-34")
+    _part(tmp_path, "zz.sales", "instrument", [sale, _doc("s2", place="12/99", number="S9-1-2")])
+    _part(tmp_path, "zz.sales", "instrument_parcel", [
+        {"instrument_uid": "s1", "parcel_uid": "99001-1", "superseded_at": None},
+        {"instrument_uid": "s1", "parcel_uid": "99001-9", "superseded_at": None},  # not listed
+        {"instrument_uid": "s2", "parcel_uid": "99001-2", "superseded_at": None}])  # fmt: skip
+    _part(tmp_path, REC, "instrument", [
+        _doc("deed", place=place, number=number), _doc("other", place="12/35", number="77"),
+        _doc("loan", kind="MORTGAGE", place="12/99", number="9")])  # fmt: skip
+    guide = _guide([{"id": "sales", "kind": "same_paper", "paper": paper}])
+    assert _tied(tmp_path, guide) == {"deed": ("1",)}
+
+
+def test_two_rules_that_read_one_fact_do_not_test_each_other(tmp_path: Path) -> None:
+    _roll(tmp_path, [_parcel("1", street="5 OAK ST")])
+    _part(tmp_path, REC, "instrument", [_doc("a", "Parcel: 1")])
+    again = {**NUMBER, "id": "again"}
+    street = {"id": "street", "document": {"pattern": "(?P<n>.+)"},
+              "roll": {"fields": {"n": {"from": "situs_line1"}}}}  # fmt: skip
+    s = _score(
+        tmp_path, _guide([NUMBER, again, street, LOT, {**again, "id": "own", "fact": "tag"}])
+    )
+    assert [name for name, _ in s.checks(s.guide.ties[0])] == [
+        "owner", "deed", "street", "lot", "own"]  # fmt: skip
 
 
 # --- files --------------------------------------------------------------------------------
