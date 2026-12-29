@@ -1,0 +1,206 @@
+{
+ "attributes": [
+  {
+   "GIS_PIN": "02-25-328-001",
+   "MailToAddress": "7972 TEST ST",
+   "OBJECTID": 1,
+   "Owner": "TESTOWNER 0F85DD",
+   "SiteAddress": "",
+   "class": "0090"
+  },
+  {
+   "GIS_PIN": "02-25-402-012",
+   "MailToAddress": "4560 TEST ST",
+   "OBJECTID": 2,
+   "Owner": "TESTOWNER 53F0DC",
+   "SiteAddress": "3010 TEST ST",
+   "class": "0040"
+  },
+  {
+   "GIS_PIN": "02-25-404-008",
+   "MailToAddress": "7862 TEST ST",
+   "OBJECTID": 3,
+   "Owner": "TESTOWNER A80528",
+   "SiteAddress": "",
+   "class": "0030"
+  },
+  {
+   "GIS_PIN": "02-25-404-012",
+   "MailToAddress": "3103 TEST ST",
+   "OBJECTID": 4,
+   "Owner": "TESTOWNER 7C07AF",
+   "SiteAddress": "",
+   "class": "0030"
+  },
+  {
+   "GIS_PIN": "02-25-404-014",
+   "MailToAddress": "4777 TEST ST",
+   "OBJECTID": 5,
+   "Owner": "TESTOWNER A7A6B3",
+   "SiteAddress": "4932 TEST ST",
+   "class": "0040"
+  },
+  {
+   "GIS_PIN": "02-25-405-007",
+   "MailToAddress": "4714 TEST ST",
+   "OBJECTID": 6,
+   "Owner": "TESTOWNER C6FF02",
+   "SiteAddress": "",
+   "class": "0040"
+  },
+  {
+   "GIS_PIN": "02-25-410-002",
+   "MailToAddress": "4714 TEST ST",
+   "OBJECTID": 7,
+   "Owner": "TESTOWNER C6FF02",
+   "SiteAddress": "",
+   "class": "0060"
+  },
+  {
+   "GIS_PIN": "02-25-430-004",
+   "MailToAddress": "5252 TEST ST",
+   "OBJECTID": 8,
+   "Owner": "TESTOWNER C3C974",
+   "SiteAddress": "5455 TEST ST",
+   "class": "0040"
+  },
+  {
+   "GIS_PIN": "02-25-428-008",
+   "MailToAddress": "6148 TEST ST",
+   "OBJECTID": 9,
+   "Owner": "TESTOWNER 89EF7E",
+   "SiteAddress": "1063 TEST ST",
+   "class": "0040"
+  },
+  {
+   "GIS_PIN": "02-25-429-005",
+   "MailToAddress": "2768 TEST ST",
+   "OBJECTID": 10,
+   "Owner": "TESTOWNER 921BED",
+   "SiteAddress": "3785 TEST ST",
+   "class": "0040"
+  },
+  {
+   "GIS_PIN": "02-25-451-009",
+   "MailToAddress": "4714 TEST ST",
+   "OBJECTID": 11,
+   "Owner": "TESTOWNER 2E684D",
+   "SiteAddress": "",
+   "class": "0030"
+  },
+  {
+   "GIS_PIN": "02-25-430-009",
+   "MailToAddress": "4301 TEST ST",
+   "OBJECTID": 12,
+   "Owner": "TESTOWNER 53239D",
+   "SiteAddress": "8396 TEST ST",
+   "class": "0040"
+  },
+  {
+   "GIS_PIN": "02-25-430-011",
+   "MailToAddress": "4527 TEST ST",
+   "OBJECTID": 13,
+   "Owner": "TESTOWNER 1748DB",
+   "SiteAddress": "5042 TEST ST",
+   "class": "0040"
+  },
+  {
+   "GIS_PIN": "02-25-453-007",
+   "MailToAddress": "6857 TEST ST",
+   "OBJECTID": 14,
+   "Owner": "TESTOWNER D9846A",
+   "SiteAddress": "3708 TEST ST",
+   "class": "0040"
+  },
+  {
+   "GIS_PIN": "02-25-455-013",
+   "MailToAddress": "1489 TEST ST",
+   "OBJECTID": 15,
+   "Owner": "TESTOWNER 021959",
+   "SiteAddress": "6507 TEST ST",
+   "class": "0040"
+  },
+  {
+   "GIS_PIN": "02-25-456-003",
+   "MailToAddress": "249 TEST ST",
+   "OBJECTID": 16,
+   "Owner": "TESTOWNER A54146",
+   "SiteAddress": "",
+   "class": "0011"
+  },
+  {
+   "GIS_PIN": "02-26-100-004",
+   "MailToAddress": "1855 TEST ST",
+   "OBJECTID": 17,
+   "Owner": "TESTOWNER DB19A4",
+   "SiteAddress": "2844 TEST ST",
+   "class": "0021"
+  },
+  {
+   "GIS_PIN": "02-26-201-005",
+   "MailToAddress": "4223 TEST ST",
+   "OBJECTID": 18,
+   "Owner": "TESTOWNER FF48B4",
+   "SiteAddress": "7731 TEST ST",
+   "class": "0011"
+  },
+  {
+   "GIS_PIN": "02-26-277-008",
+   "MailToAddress": "4864 TEST ST",
+   "OBJECTID": 19,
+   "Owner": "TESTOWNER 9D9D8D",
+   "SiteAddress": "8373 TEST ST",
+   "class": "0040"
+  },
+  {
+   "GIS_PIN": "02-26-277-009",
+   "MailToAddress": "6271 TEST ST",
+   "OBJECTID": 20,
+   "Owner": "TESTOWNER 0DD098",
+   "SiteAddress": "",
+   "class": "0040"
+  },
+  {
+   "GIS_PIN": "02-26-278-002",
+   "MailToAddress": "736 TEST ST",
+   "OBJECTID": 21,
+   "Owner": "TESTOWNER D4164A",
+   "SiteAddress": "",
+   "class": "0040"
+  },
+  {
+   "GIS_PIN": "02-26-300-001",
+   "MailToAddress": "7036 TEST ST",
+   "OBJECTID": 22,
+   "Owner": "TESTOWNER 2E7722",
+   "SiteAddress": "",
+   "class": "0020"
+  },
+  {
+   "GIS_PIN": "02-26-300-003",
+   "MailToAddress": "7036 TEST ST",
+   "OBJECTID": 23,
+   "Owner": "TESTOWNER 2E7722",
+   "SiteAddress": "3384 TEST ST",
+   "class": "0040"
+  },
+  {
+   "GIS_PIN": "02-26-400-003",
+   "MailToAddress": "5416 TEST ST",
+   "OBJECTID": 24,
+   "Owner": "TESTOWNER 3C8740 INC",
+   "SiteAddress": "2898 TEST ST",
+   "class": "0011"
+  },
+  {
+   "GIS_PIN": "02-28-400-002",
+   "MailToAddress": "2592 TEST ST",
+   "OBJECTID": 25,
+   "Owner": "TESTOWNER 4D1C5F",
+   "SiteAddress": "",
+   "class": "0021"
+  }
+ ],
+ "layer": "https://services1.arcgis.com/23PZWuLADSqYBEO7/arcgis/rest/services/Reach_Parcels/FeatureServer/2",
+ "where": "1=1"
+}

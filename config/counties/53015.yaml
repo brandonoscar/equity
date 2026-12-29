@@ -1,0 +1,37 @@
+source_id: wa.cowlitz.parcels
+state: WA
+# Cowlitz County (WA) Assessor 'Parcels' MapServer layer 0 on the county's own ArcGIS Server
+# ('Shapefile of tax parcels which represents legal ownership of real property'; 57,996 rows
+# on 2026-12-14, DEED_HOLDER_NAME on all but 41): the deed holder's name and mailing address,
+# site address and use code. CONTRACT_PURCHASER is empty on every row and is not mapped. Some
+# PARCNO values repeat (one has 102 shapes, a few more up to 13): the lowest OBJECTID wins.
+# DEED_HOLDER_ADDRESS_1 (4,710 rows) is a care-of / attention line (1,836 start 'C/O', 'ATTN'
+# or 'CARE OF', most others are names) above the street, which is in DEED_HOLDER_ADDRESS_2
+# (57,633 rows, 178 of them 'C/O' / 'ATTN'); only ADDRESS_2 is mapped, so on the few rows
+# where ADDRESS_1 is the only line the mailing address has no street.
+layer_url: https://gis.cowlitzwa.gov/ccserver/rest/services/Assessor/Parcels/MapServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.5
+county: {constant: "015"}
+use_restrictions: [no_commercial_name_address_lists, no_mailing_list, no_resale]
+fields:
+  parcel_id: PARCNO      # '90293', 'WC0507003'
+  owner1: DEED_HOLDER_NAME
+  mail_line1: DEED_HOLDER_ADDRESS_2
+  mail_city: DEED_HOLDER_CITY
+  mail_state: DEED_HOLDER_STATE
+  mail_zip: DEED_HOLDER_ZIPCODE
+  situs_line1: [SITUS_STREET_NUMBER, SITUS_STREET_DIRECTION, SITUS_STREET_NAME, SITUS_STREET_SUFFIX, SITUS_STREET_UNIT]   # number '0' on 4 rows, blank on 11,991
+  situs_city: SITUS_CITY
+  situs_state: {const: WA}
+  situs_zip: SITUS_ZIP_CODE
+  land_use_code: USE_CODE
+  land_use_desc: USE_CODE_DESCRIPTION
+value_basis: "No values are mapped: LAND_ASSESSED_VALUE / IMPR_ASSESSED_VALUE are present but the layer has no tax-year or assessment-year field, so no assessment facts are emitted. No deed, sale, zoning or homestead fields (TAX_STATUS is blank on every row); last sales are in the separate Assessor/Sales_By_Parcel service, not read."
+terms:
+  url: https://gis.cowlitzwa.gov/ccserver/rest/services/Assessor/Parcels/MapServer
+  summary: "Cowlitz County public ArcGIS Server MapServer (Assessor folder), free, no login, token or fee. The service and layer carry no copyright, license or use-constraint text (read 2026-12-14); the county's GIS disclaimer (per the 2026-12-14 research notes) begins 'GIS maps do not carry legal authority ...' and provides the information 'on an \"as is\" basis without warranty'; no resale, redistribution or mailing-list clause seen. Washington's Public Records Act, RCW 42.56.070(8), bars agencies from providing lists of individuals for commercial purposes: recorded as no_commercial_name_address_lists (as for the other WA counties) and no_mailing_list, no_resale. gis.cowlitzwa.gov/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free
