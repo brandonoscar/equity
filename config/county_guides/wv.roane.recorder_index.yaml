@@ -1,0 +1,184 @@
+version: 1
+source_id: wv.roane.recorder_index
+roll:
+  source_id: wv.statewide.parcels
+  county: "54087"
+  owners_as_of: 2025-07-01
+  owners_as_of_how: too few deeds of this county around that day to measure it here; the deeds of Cabell, Jefferson, Wood and Ohio show it for the same statewide list, read on 2026-11-25
+names:
+  skip: ['\b(?:AIF|MEMBER|PRESIDENT|OFFICER)$']       # people who sign for somebody else
+sides:                         # who owes or owns on the papers whose roles differ from a deed
+  RELEASE: [debtor, other]
+  PARTIAL_RELEASE: [debtor, other]
+  COURT_ORDER: [debtor, other]
+  MECHANICS_LIEN: [debtor]
+  LIS_PENDENS: [debtor]
+  SUBSTITUTE_TRUSTEE: [debtor, other]
+  ASSIGNMENT: [debtor, other]
+tables:
+  # learned by counting: deeds whose book and page, map and parcel are one and the same parcel of the list (57 deeds of the even files)
+  district: {CURTIS: "01", GEARY: "02", HARPER: "03", REEDY: "04", SMITHFIELD: "06", SPENCER: "07", SPENCER CORP: "08", WALTON: "09"}
+ties:
+  - id: list_deed
+    kind: list_deed
+    doc_types: [DEED]
+    why: the state's list prints the book and page of the parcel's last deed
+  - id: printed_number
+    kind: number
+    why: 'SPENCER DISTRICT ... MAP 12 PARCEL 34 is 07 0012 0034 on the list: district 2, map 4, parcel 4, then the sub-parcel'
+    document:
+      # a text the site cut (Additional...) is never split and so never read: its number is the first of several
+      split: ' (?=(?:DISTRICT|MAP(?! SUFFIX)|PARCEL(?! SUFFIX)|CONSIDERATION|DESCRIPTION|AMOUNT)\b)(?!.*ADDITIONAL\.\.\.)'
+      carry: {new: '((?:PLATS?|MAPS?|SURVEYS?|SURV|DESCRIPTION|DESC)(?:[ &,]+(?:AND|PLATS?|MAPS?|SURVEYS?|DESCRIPTION))* (?:IS |ARE )?ATT(?:ACHED|CHD|CH|D)?\b|ATT(?:ACHED|CHD)? (?:PLAT|MAP|SURVEY|SURV)|(?:SEE|W/|WITH) (?:PLAT|SURVEY|SURV)\b(?! (?:IN|BOOK|BK|CAB)))', district: '\b((?:SPENCER CORP|SMITHFIELD|SPENCER|CURTIS|HARPER|WALTON|GEARY|REEDY)(?: DISTRICT| DIST| CORP))\b', map: '^MAP (.+)$'}
+      pattern: '^PARCEL (?P<p>\d{1,4})(?! PARCEL SUFFIX)(?= |$)'
+      steps:
+        district: [{replace: {pattern: ' DIST(?:RICT)?$', with: ''}}, {table: district}]
+        map: [{replace: {pattern: ' ?MAP SUFFIX ', with: ''}}, keep_alnum, {keep: '\d{1,4}[A-Z]?'}, strip_zeros, {pad_left: 4}]
+        # a new survey (PLAT ATTACHED) will get a new number: it is given a key the list does not have
+        p: [{pad_left: 4}, {prefix: {when: '.*', with: '{new}'}}]
+      key: '{district}{map}{p}'
+    roll: {fields: {n: {from: parid_raw, pattern: '^(\d\d[0-9A-Z]{8})'}}}
+  - id: printed_sub
+    kind: number
+    why: 'PARCEL 34.1 is parcel 0034 0001 on the list'
+    document:
+      # a text the site cut (Additional...) is never split and so never read: its number is the first of several
+      split: ' (?=(?:DISTRICT|MAP(?! SUFFIX)|PARCEL(?! SUFFIX)|CONSIDERATION|DESCRIPTION|AMOUNT)\b)(?!.*ADDITIONAL\.\.\.)'
+      carry: {new: '((?:PLATS?|MAPS?|SURVEYS?|SURV|DESCRIPTION|DESC)(?:[ &,]+(?:AND|PLATS?|MAPS?|SURVEYS?|DESCRIPTION))* (?:IS |ARE )?ATT(?:ACHED|CHD|CH|D)?\b|ATT(?:ACHED|CHD)? (?:PLAT|MAP|SURVEY|SURV)|(?:SEE|W/|WITH) (?:PLAT|SURVEY|SURV)\b(?! (?:IN|BOOK|BK|CAB)))', district: '\b((?:SPENCER CORP|SMITHFIELD|SPENCER|CURTIS|HARPER|WALTON|GEARY|REEDY)(?: DISTRICT| DIST| CORP))\b', map: '^MAP (.+)$'}
+      pattern: '^PARCEL (?P<p>\d{1,4})(?:\.| PARCEL SUFFIX \.?)(?P<s>\d{1,4})(?= |$)'
+      steps:
+        district: [{replace: {pattern: ' DIST(?:RICT)?$', with: ''}}, {table: district}]
+        map: [{replace: {pattern: ' ?MAP SUFFIX ', with: ''}}, keep_alnum, {keep: '\d{1,4}[A-Z]?'}, strip_zeros, {pad_left: 4}]
+        # a new survey (PLAT ATTACHED) will get a new number: it is given a key the list does not have
+        p: [{pad_left: 4}, {prefix: {when: '.*', with: '{new}'}}]
+        s: [{pad_left: 4}]
+      key: '{district}{map}{p}{s}'
+    roll: {fields: {n: {from: parid_raw, pattern: '^(\d\d[0-9A-Z]{8}(?!0000)\d{4})0000$'}}}
+citations:
+  - id: trust_deed_book
+    # DEED OF TRUST BK 9 PG 9; DEED OF TRUST BOOK 9 PAGE 9; DEED OF TRUST BOOK NO. 9 PAGE 9
+    document: {pattern: '\b(?:DEEDS? OF TRUST|TRUST ?DEEDS?|TRUST|T/?D|D/?T|DOT)(?:,? ?(?:SEE|IN|OR|RECORDED(?: IN)?|RELEASE)\b)?[ -]*(?:(?:BOO+KS?|BKS?|BL)(?![A-Z])\.?)?(?: NO\.?)?[ -]*(?P<book>\d+)[ ,]*(?:/|-|@|(?:AT )?(?:PAGES?|AGE|PGS?|P)(?![A-Z])\.?)[ -]*(?P<page>\d+)\b(?![-/]\d)'}
+    doc_types: {RELEASE: releases, PARTIAL_RELEASE: partial_release, ASSIGNMENT: assigns, MODIFICATION: modifies, SUBSTITUTE_TRUSTEE: substitutes_trustee}
+    finds: [DEED_OF_TRUST, TAX_LIEN_STATE, TAX_LIEN_FEDERAL, STATUTORY_LIEN]
+  - id: judgment_book
+    # JUDGMENT BK 9 PG 9; JUDGMENT BOOK 9 PAGE 9; JUDGMENTBK 9 PG 9
+    document: {pattern: '\b(?:JUDGE?MENTS?(?: LIENS?)?|JUDGE?|JUD|JDG)(?:,? ?(?:SEE|IN|OR|RECORDED(?: IN)?|RELEASE)\b)?[ -]*(?:(?:BOO+KS?|BKS?|BL)(?![A-Z])\.?)?(?: NO\.?)?[ -]*(?P<book>\d+)[ ,]*(?:/|-|@|(?:AT )?(?:PAGES?|AGE|PGS?|P)(?![A-Z])\.?)[ -]*(?P<page>\d+)\b(?![-/]\d)'}
+    doc_types: {RELEASE: releases, PARTIAL_RELEASE: partial_release, ASSIGNMENT: assigns, MODIFICATION: modifies, SUBSTITUTE_TRUSTEE: substitutes_trustee}
+    finds: [COURT_ORDER, JUDGMENT_LIEN, EXECUTION, LIS_PENDENS, MECHANICS_LIEN, TAX_LIEN_STATE, TAX_LIEN_FEDERAL, STATUTORY_LIEN]
+  - id: assignment_book
+    # ASSIGNMENT BK 9 PG 9; ASSIGNMENT BOOK 9 PAGE 9
+    document: {pattern: '\b(?:ASSIGNMENTS?(?: OF RENTS)?|ASSIGN|ASGN?|ASSN|ASR|AS)(?:,? ?(?:SEE|IN|OR|RECORDED(?: IN)?|RELEASE)\b)?[ -]*(?:(?:BOO+KS?|BKS?|BL)(?![A-Z])\.?)?(?: NO\.?)?[ -]*(?P<book>\d+)[ ,]*(?:/|-|@|(?:AT )?(?:PAGES?|AGE|PGS?|P)(?![A-Z])\.?)[ -]*(?P<page>\d+)\b(?![-/]\d)'}
+    doc_types: {RELEASE: releases, PARTIAL_RELEASE: partial_release, ASSIGNMENT: assigns, MODIFICATION: modifies, SUBSTITUTE_TRUSTEE: substitutes_trustee}
+    finds: [ASSIGNMENT, ASSIGNMENT_OF_RENTS]
+not_possible:          # counts are from the even files of the spread sample
+  - what: 'the paper behind releases of older loans and liens'
+    why: '68 of the 133 releases that print a book and page name one from before 2016-12-12, where this index starts'
+  - what: 'releases that print no book and page'
+    why: '42 of 175 releases print neither'
+  - what: 'trust deeds to a parcel'
+    why: '62 of 62 print no map and parcel number that can be read, and the list has no property address or lot'
+  - what: 'tax liens and judgments to a parcel'
+    why: '76 of 76 print a name, an amount or a case, and no parcel number'
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-29
+  half: held
+  files: 9
+  documents: 558
+  first_day: 2016-12-19
+  last_day: 2023-08-25
+  files_checked: 97
+  owners_as_of: 2025-07-01
+  ties:
+    list_deed:
+      DEED:
+        documents: 150
+        printed: 150
+        one_parcel: 64
+        more_parcels: 17
+        no_single_fit: 0
+        checks:
+          owner: {right: 9, of: 9, chance: 0.0}
+          printed_number: {right: 143, of: 151, unknown: 289, chance: 0.0}
+          printed_sub: {right: 104, of: 113, unknown: 327, chance: 0.0}
+        verdict: possible
+    printed_number:
+      DEED:
+        documents: 150
+        printed: 61
+        one_parcel: 44
+        more_parcels: 3
+        no_single_fit: 12
+        checks:
+          deed: {right: 159, of: 167, unknown: 109, chance: 0.0}
+          list_deed: {right: 143, of: 151, unknown: 125, chance: 0.0}
+        verdict: possible
+      TRANSFER_ON_DEATH_DEED:
+        documents: 8
+        printed: 3
+        one_parcel: 2
+        more_parcels: 1
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+    printed_sub:
+      DEED:
+        documents: 150
+        printed: 26
+        one_parcel: 22
+        more_parcels: 3
+        no_single_fit: 0
+        checks:
+          deed: {right: 110, of: 119, unknown: 83, chance: 0.0}
+          list_deed: {right: 104, of: 113, unknown: 89, chance: 0.0}
+        verdict: possible
+      TRANSFER_ON_DEATH_DEED:
+        documents: 8
+        printed: 1
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+  first_rule:
+    DEED: {documents: 150, tied: 101, list_deed: 81, printed_number: 10, printed_sub: 10}
+    TRANSFER_ON_DEATH_DEED: {documents: 8, tied: 3, printed_number: 3}
+  citations:
+    trust_deed_book:
+      RELEASE:
+        documents: 107
+        printed: 64
+        found: 23
+        several: 0
+        checks:
+          same_name: {right: 188, of: 198, chance: 0.0017}
+          any_name: {right: 192, of: 198, chance: 0.0034}
+        verdict: possible
+      SUBSTITUTE_TRUSTEE:
+        documents: 6
+        printed: 3
+        found: 1
+        several: 0
+        checks:
+          same_name: {right: 1, of: 1, chance: 0.0}
+          any_name: {right: 1, of: 1, chance: 0.0}
+        verdict: possible
+    judgment_book:
+      RELEASE:
+        documents: 107
+        printed: 10
+        found: 4
+        several: 0
+        checks:
+          same_name: {right: 120, of: 124, chance: 0.0027}
+          any_name: {right: 120, of: 124, chance: 0.0027}
+        verdict: possible
+    assignment_book:
+      RELEASE:
+        documents: 107
+        printed: 2
+        found: 0
+        several: 0
+        checks: {}
+        verdict: possible

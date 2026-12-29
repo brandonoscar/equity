@@ -68,7 +68,7 @@ That suggests about 2,900 in Dauphin, 2,200 in Lancaster and 800 in Butler. Thes
 | Lubbock TX, Gadsden and Wakulla FL | Buyer's states, weak or untested |
 | Eight others, such as Whatcom WA | Outside the buyer's states; useful as proof |
 
-**The rule: sort by large company judgments, then share of mortgages tied, then whether payoffs can be linked.** Document count only breaks ties. The first job is to run the same sample on all 64 stored judgment files, about 25 minutes (estimate). Florida cannot be ranked by size yet: only 18% of 9,335 sampled debts in county indexes show an amount.
+**The rule: sort by large company judgments, then share of mortgages tied, then whether payoffs can be linked.** Document count only breaks ties. The first job is to run the same sample on all 64 stored judgment files, about 25 minutes (estimate). Done on 29 December: see [the count](../research_notes/Heaviest%20parallel%20build%20for%20equity/judgment_count.md). Florida cannot be ranked by size yet: only 18% of 9,335 sampled debts in county indexes show an amount.
 
 ## Shared code first, then one file per county
 
@@ -136,7 +136,7 @@ Counts are measured unless marked, and come from the [federal](../research_notes
 | Not measured | Why it matters |
 |---|---|
 | Time for a typical county | Three hand-picked counties are a thin base |
-| Large company judgments beyond four counties | They set the order |
+| Large company judgments beyond four counties | They set the order. Counted since, on 29 December ([the count](../research_notes/Heaviest%20parallel%20build%20for%20equity/judgment_count.md)) |
 | Right parcel, not just a listed one, in Burlington, Whatcom and Cowlitz | A wrong town code can still land on a real parcel |
 | Whole counties (all but Newton are sampled days) | Shares may shift |
 | Volusia, Santa Rosa, Wakulla FL; Missoula MT; Kane UT | "Likely" is not tested |

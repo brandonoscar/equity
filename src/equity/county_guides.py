@@ -16,8 +16,9 @@ A guide's `ties` are tried in order; a document takes the first rule that gives 
                  document must be the only one at that place, and recorded by the day the list
                  was read. A deed of several parcels ties to each
   same_paper     a second stored source of the county (an assessor's sales list) holds this very
-                 paper, by book and page or by number, with its parcels. The document must be
-                 the only one of this index at that place
+                 paper with its parcels: by book and page, by our number, or by a number of its
+                 own that our text prints (`document`). The document must be the only one of
+                 this index at that place, or the only one that prints that number
   same_lot       the document prints the same lot as documents the rules above tied. Each
                  teacher prints one lot and has one parcel; a lot whose teachers disagree ties
                  nothing
@@ -38,7 +39,8 @@ over 150 or more held-out checks), and nothing else, on this machine only:
       release, assignment and so on names by book and page or number. A partial release needs
       its own single parcel. A pair the source already holds is not repeated
 
-No rows, no file. The rows of a finished build are counted in its _counts.json.
+No rows, no file. The rows of a finished build are counted in its _counts.json. A county whose
+files are not all here is not run: the links it has stay, and the command ends with 1.
 """
 
 from __future__ import annotations
@@ -471,11 +473,15 @@ def _rule(where: str, d: Any, tables: Mapping[str, Mapping[str, str]], check: bo
         roll = _roll_reader(f"{where}.roll", d.get("roll"), tables)
     if (kind == "same_paper") != ("paper" in d):
         raise GuideError(f"{where}: paper goes with the kind same_paper")
+    paper = _paper(f"{where}.paper", d.get("paper"))
+    by_number = paper and paper.pattern and "number" in paper.pattern.groupindex
+    if kind == "same_paper" and "document" in d and not by_number:
+        raise GuideError(f"{where}.paper.pattern: a printed number needs the group number")
     if kind == "lot_in_number" and roll and "code" not in {f.name for f in roll.fields}:
         raise GuideError(f"{where}.roll.fields: lot_in_number needs a field named code")
     return Rule(str(d["id"]), kind, types, _types(where, d, "raw"), doc, roll,
                 int(d.get("min_teachers", 1)), d.get("owner_teaches") is True,
-                frozenset(d.get("methods") or ()), _paper(f"{where}.paper", d.get("paper")),
+                frozenset(d.get("methods") or ()), paper,
                 str(d["fact"]) if d.get("fact") else None, d.get("reads_lot") is True)  # fmt: skip
 
 
@@ -841,6 +847,8 @@ class Ties:
         self._lessons: dict[str, dict[str, tuple[str, str]]] = {}
         self._at: dict[tuple[str, ...], dict[tuple[str, ...], list[str]]] = {}
         self._place = Counter((bare(d.book), bare(d.page)) for d in docs)
+        self._prints = {r.id: Counter(x for d in docs for x in self._numbers_of(r, d))
+                        for r in guide.ties if r.kind == "same_paper" and r.document}  # fmt: skip
         for rule in (*guide.ties, *guide.checks):
             if rule.kind == "number" and rule.roll:
                 self._keyed[rule.id] = roll.keyed(rule.roll)
@@ -952,8 +960,33 @@ class Ties:
     def alone(self, place: tuple[str, str] | None) -> bool:
         return place is not None and self._place[place] == 1
 
+    @staticmethod
+    def _numbers_of(rule: Rule, doc: Doc) -> list[str]:
+        """The second list's own numbers, printed in our text (an auditor's transfer number)."""
+        if rule.document is None or not rule.takes(doc):
+            return []
+        if not rule.doc_types and doc.doc_type != "DEED":
+            return []
+        read = rule.document.read(doc.values(rule.document.source))
+        return list(dict.fromkeys(bare(r.key) for r in read if bare(r.key)))
+
+    def _printed_paper(self, rule: Rule, doc: Doc) -> Result:
+        numbers = self._numbers_of(rule, doc)
+        parcels: dict[str, str] = {}
+        several = 0
+        for n in numbers:
+            got = sorted(p for p in self.papers[rule.id].get(("", n), ()) if p in self.roll.rows)
+            if self._prints[rule.id][n] > 1:  # two papers print it: which one is on the list?
+                several += bool(got)
+                continue
+            for p in got:
+                parcels.setdefault(p, n)
+        return Result(tuple(parcels), len(numbers), several, False, tuple(parcels.values()))
+
     def _same_paper(self, rule: Rule, doc: Doc) -> Result:
         assert rule.paper is not None  # _rule() makes sure
+        if rule.document:
+            return self._printed_paper(rule, doc)
         rx = rule.paper.pattern
         if rx and "number" in rx.groupindex:
             place: Place | None = ("", bare(doc.number)) if bare(doc.number) else None
@@ -1078,24 +1111,35 @@ def outputs(con: duckdb.DuckDBPyConnection, lake: Path, guide: Guide) -> dict[st
     return {t: [{**r, **came[r[key[t]]]} for r in rows] for t, rows in out.items()}
 
 
+def _run_one(lake: Path, guide: Guide) -> dict[str, int]:
+    src = lake / guide.source_id
+    absent = _absent(src)
+    if absent:
+        raise RuntimeError(f"{len(absent)} finished parts are not in {lake} "
+                           f"({absent[0]} first); pull them first")  # fmt: skip
+    con = duckdb.connect()
+    try:
+        got = outputs(con, lake, guide)
+    finally:
+        con.close()
+    return {t: write_batches([rows], src, t, FILE) for t, rows in got.items()}
+
+
 def run(lake: Path, only: Sequence[str] | None = None,
-        log: Any = print) -> dict[str, dict[str, int]]:  # fmt: skip
-    written: dict[str, dict[str, int]] = {}
+        log: Any = print) -> dict[str, dict[str, int] | None]:  # fmt: skip
+    """Rows written per county and table. None: a file it needs is not here, so nothing was
+    changed and the links it already has stay; the other counties still run."""
+    written: dict[str, dict[str, int] | None] = {}
     for guide in all_guides() if only is None else [load(s) for s in only]:
-        src = lake / guide.source_id
-        absent = _absent(src)
-        if absent:
-            raise RuntimeError(f"{guide.source_id}: {len(absent)} finished parts are not in "
-                               f"{lake} ({absent[0]} first); pull them first")  # fmt: skip
-        con = duckdb.connect()
         try:
-            got = outputs(con, lake, guide)
-        finally:
-            con.close()
-        written[guide.source_id] = {t: write_batches([rows], src, t, FILE)
-                                    for t, rows in got.items()}  # fmt: skip
-        log(f"{guide.source_id}: {len(got['instrument_parcel'])} parcel links, "
-            f"{len(got['instrument_ref'])} links to an earlier paper")  # fmt: skip
+            n = _run_one(lake, guide)
+        except RuntimeError as e:
+            written[guide.source_id] = None
+            log(f"{guide.source_id}: NOT RUN, its stored links stay as they are: {e}")
+            continue
+        written[guide.source_id] = n
+        log(f"{guide.source_id}: {n['instrument_parcel']} parcel links, "
+            f"{n['instrument_ref']} links to an earlier paper")  # fmt: skip
     return written
 
 
@@ -1107,8 +1151,7 @@ def main(argv: list[str]) -> int:
                     help="a source_id with a guide (repeatable)")  # fmt: skip
     args = ap.parse_args(argv)
     if args.command == "run":
-        run(args.lake, args.source)
-        return 0
+        return int(None in run(args.lake, args.source).values())
     bad = 0
     for p in sorted((CONFIG_DIR / FOLDER).glob("*.yaml")):
         if args.source and p.stem not in args.source:

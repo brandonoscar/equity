@@ -49,7 +49,7 @@ measured:
   documents: 1328
   first_day: 2016-12-19
   last_day: 2023-08-25
-  files_checked: 122
+  files_checked: 126
   owners_as_of: 2025-07-01
   ties:
     list_deed:
@@ -60,7 +60,7 @@ measured:
         more_parcels: 14
         no_single_fit: 0
         checks:
-          owner: {right: 11, of: 11, unknown: 1, chance: 0.0}
+          owner: {right: 21, of: 21, unknown: 2, chance: 0.0}
         verdict: possible
   first_rule:
     DEED: {documents: 145, tied: 62, list_deed: 62}
@@ -69,20 +69,20 @@ measured:
       RELEASE:
         documents: 148
         printed: 65
-        found: 6
+        found: 9
         several: 0
         checks:
-          same_name: {right: 148, of: 149, chance: 0.0}
-          any_name: {right: 149, of: 149, chance: 0.0519}
-        verdict: possible
+          same_name: {right: 169, of: 171, unknown: 1, chance: 0.0058}
+          any_name: {right: 172, of: 172, chance: 0.072}
+        verdict: links
       ASSIGNMENT:
         documents: 7
         printed: 7
         found: 2
         several: 0
         checks:
-          same_name: {right: 24, of: 25, chance: 0.0}
-          any_name: {right: 25, of: 25, chance: 0.1892}
+          same_name: {right: 25, of: 26, chance: 0.0}
+          any_name: {right: 26, of: 26, chance: 0.2105}
         verdict: possible
       MODIFICATION:
         documents: 4
@@ -106,9 +106,9 @@ measured:
       RELEASE:
         documents: 148
         printed: 77
-        found: 27
+        found: 29
         several: 0
         checks:
-          same_name: {right: 369, of: 371, chance: 0.0009}
-          any_name: {right: 369, of: 371, chance: 0.0027}
+          same_name: {right: 392, of: 394, chance: 0.0025}
+          any_name: {right: 392, of: 394, chance: 0.0034}
         verdict: links

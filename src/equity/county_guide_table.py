@@ -27,6 +27,7 @@ import yaml
 
 from equity.config import CONFIG_DIR
 from equity.county_guides import FOLDER, METHODS
+from equity.geo import counties_in, norm_county_name
 
 PAGE = Path("docs/county_guides.md")
 START, END = "<!-- tables: equity.county_guide_table -->", "<!-- end of tables -->"
@@ -41,8 +42,12 @@ ENOUGH_TO_SHOW = 20  # documents of a kind; fewer say nothing
 
 
 def county(source_id: str) -> str:
-    """'pa.dauphin.recorder_index' -> 'Dauphin PA'."""
+    """'de.newcastle.recorder_index' -> 'New Castle DE': the census name, or the source's own
+    where it is not a county (a Rhode Island town)."""
     state, name = source_id.split(".")[:2]
+    for c in counties_in(state):
+        if norm_county_name(c.name).replace(" ", "").lower() == name.replace("_", ""):
+            return f"{c.name.removesuffix(' County').removesuffix(' Parish')} {state.upper()}"
     return f"{name.replace('_', ' ').title()} {state.upper()}"
 
 

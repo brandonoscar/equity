@@ -93,7 +93,7 @@ measured:
   documents: 1287
   first_day: 2016-12-19
   last_day: 2023-08-25
-  files_checked: 107
+  files_checked: 108
   owners_as_of: 2025-07-02
   ties:
     list_deed:
@@ -105,8 +105,8 @@ measured:
         no_single_fit: 0
         checks:
           owner: {right: 32, of: 32, unknown: 4, chance: 0.0}
-          printed_number: {right: 540, of: 543, unknown: 826, chance: 0.0}
-          printed_sub: {right: 398, of: 426, unknown: 943, chance: 0.0}
+          printed_number: {right: 544, of: 547, unknown: 835, chance: 0.0}
+          printed_sub: {right: 401, of: 430, unknown: 952, chance: 0.0}
         verdict: possible
     printed_number:
       DEED:
@@ -117,8 +117,8 @@ measured:
         no_single_fit: 34
         checks:
           owner: {right: 20, of: 20, chance: 0.0}
-          deed: {right: 622, of: 625, unknown: 479, chance: 0.0}
-          list_deed: {right: 540, of: 543, unknown: 561, chance: 0.0}
+          deed: {right: 628, of: 631, unknown: 486, chance: 0.0}
+          list_deed: {right: 544, of: 547, unknown: 570, chance: 0.0}
         verdict: links
       TRANSFER_ON_DEATH_DEED:
         documents: 24
@@ -147,8 +147,8 @@ measured:
         no_single_fit: 0
         checks:
           owner: {right: 8, of: 8, chance: 0.0}
-          deed: {right: 445, of: 474, unknown: 309, chance: 0.0}
-          list_deed: {right: 398, of: 426, unknown: 357, chance: 0.0}
+          deed: {right: 450, of: 480, unknown: 312, chance: 0.0}
+          list_deed: {right: 401, of: 430, unknown: 362, chance: 0.0}
         verdict: possible
       TRANSFER_ON_DEATH_DEED:
         documents: 24
@@ -175,11 +175,11 @@ measured:
       RELEASE:
         documents: 253
         printed: 116
-        found: 16
+        found: 18
         several: 0
         checks:
-          same_name: {right: 181, of: 182, chance: 0.0}
-          any_name: {right: 182, of: 182, chance: 0.0092}
+          same_name: {right: 194, of: 195, chance: 0.0}
+          any_name: {right: 195, of: 195, chance: 0.0103}
         verdict: links
       PARTIAL_RELEASE:
         documents: 5
@@ -194,12 +194,12 @@ measured:
       RELEASE:
         documents: 253
         printed: 95
-        found: 30
+        found: 32
         several: 0
         checks:
-          same_name: {right: 262, of: 267, chance: 0.0}
-          any_name: {right: 262, of: 267, chance: 0.0013}
-        verdict: links
+          same_name: {right: 283, of: 289, chance: 0.0035}
+          any_name: {right: 283, of: 289, chance: 0.0046}
+        verdict: possible
       PARTIAL_RELEASE:
         documents: 5
         printed: 0
@@ -211,12 +211,12 @@ measured:
       RELEASE:
         documents: 253
         printed: 39
-        found: 2
+        found: 5
         several: 0
         checks:
-          same_name: {right: 138, of: 138, chance: 0.0024}
-          any_name: {right: 138, of: 138, chance: 0.0024}
-        verdict: possible
+          same_name: {right: 199, of: 200, chance: 0.0}
+          any_name: {right: 199, of: 200, chance: 0.0}
+        verdict: links
       PARTIAL_RELEASE:
         documents: 5
         printed: 0
@@ -233,6 +233,6 @@ measured:
         found: 0
         several: 0
         checks:
-          same_name: {right: 3, of: 3, chance: 0.0}
-          any_name: {right: 3, of: 3, chance: 0.0}
+          same_name: {right: 4, of: 4, chance: 0.0}
+          any_name: {right: 4, of: 4, chance: 0.0}
         verdict: possible

@@ -83,7 +83,7 @@ measured:                         # written by --save
 |---|---|
 | `stored` | the loader already gave it one |
 | `list_deed` | the owner list prints this document's book and page as a parcel's last deed |
-| `same_paper` | a second stored list (`paper: {source_id, pattern}`) holds this very paper with its parcels |
+| `same_paper` | a second stored list (`paper: {source_id, pattern}`) holds this very paper with its parcels: by book and page, by our document number, or (with a `document` reader) by a number of that list printed in our text |
 | `number` | a key read from the document equals a key read from the owner list: a parcel number, town + block + lot, a street address |
 | `same_lot` | it prints the same lot as documents the rules above tied to one parcel each |
 | `lot_in_number` | the parcel number holds the lot, and the plat only as a code that documents tied above teach |
@@ -159,10 +159,15 @@ would: lots are taught by other documents, and a release needs its loan.
 | County | Kind | Documents | stored | run | lot rule | its loan | unproven | no parcel | main rule right |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|
 | Nevada CA | deeds | 1,875 |  |  |  |  | 20% | 80% | no check |
-| Newcastle DE | deeds | 3,098 | 92% | 1% | 0% |  |  | 8% | 4,002 of 4,040 (street_loose) |
-| Newcastle DE | loans | 4,509 | 1% | 91% | 1% |  |  | 7% | 2,562 of 2,576 (owner) |
-| Newcastle DE | releases | 4,817 | 0% |  |  | 0% | 89% | 11% | 1 of 1 (printed_number) |
-| Newcastle DE | assignments | 857 | 0% |  |  |  | 66% | 34% | no check |
+| San Miguel CO | deeds | 203 |  |  |  |  | 90% | 10% | no check |
+| New Castle DE | deeds | 3,098 | 92% | 1% | 0% |  |  | 8% | 4,002 of 4,040 (street_loose) |
+| New Castle DE | loans | 4,509 | 1% | 91% | 1% |  |  | 7% | 2,562 of 2,576 (owner) |
+| New Castle DE | releases | 4,817 | 0% |  |  | 0% | 89% | 11% | 1 of 1 (printed_number) |
+| New Castle DE | assignments | 857 | 0% |  |  |  | 66% | 34% | no check |
+| Sussex DE | deeds | 4,361 | 1% |  | 0% |  | 97% | 2% | 4,963 of 5,004 (deed) |
+| Sussex DE | loans | 3,331 |  |  | 0% |  | 98% | 2% | 2,430 of 2,561 (owner) |
+| Sussex DE | releases | 3,009 |  |  |  | 0% | 81% | 19% | no check |
+| Sussex DE | assignments | 456 |  |  |  |  | 80% | 20% | no check |
 | Brevard FL | deeds | 9,854 | 8% |  | 65% |  | 11% | 16% | 14,535 of 14,660 (deed) |
 | Brevard FL | loans | 7,035 |  |  | 81% |  | 9% | 10% | 3,849 of 3,946 (owner) |
 | Brevard FL | releases | 9,566 |  |  | 23% |  | 4% | 73% | as on deed |
@@ -182,6 +187,10 @@ would: lots are taught by other documents, and a release needs its loan.
 | Wakulla FL | deeds | 12,051 | 0% | 93% | 1% |  |  | 6% | 452 of 453 (owner) |
 | Wakulla FL | loans | 7,068 |  |  |  |  | 1% | 99% | no check |
 | Wakulla FL | releases | 6,904 |  |  |  |  | 0% | 100% | no check |
+| Dougherty GA | deeds | 13,578 |  |  | 18% |  | 11% | 71% | 125 of 126 (plat_lot) |
+| Dougherty GA | loans | 9,283 |  | 33% | 16% |  |  | 51% | 1,025 of 1,034 (plat_lot) |
+| Dougherty GA | releases | 32,404 |  |  | 1% | 3% | 64% | 33% | 88 of 89 (plat_lot) |
+| Dougherty GA | assignments | 4,138 |  |  | 4% | 6% | 33% | 57% | 84 of 85 (plat_lot) |
 | Newton GA | deeds | 24,052 | 42% | 13% | 24% |  |  | 21% | 2,124 of 2,143 (printed_street) |
 | Newton GA | loans | 24,900 |  | 42% | 37% |  |  | 21% | 469 of 471 (owner) |
 | Newton GA | releases | 36,015 |  | 46% | 2% | 12% | 0% | 41% | 192 of 194 (printed_number) |
@@ -190,11 +199,15 @@ would: lots are taught by other documents, and a release needs its loan.
 | Fayette KY | loans | 3,024 |  |  | 0% |  | 94% | 6% | no check |
 | Fayette KY | releases | 4,574 |  |  |  | 1% | 48% | 51% | no check |
 | Fayette KY | assignments | 254 |  |  |  |  | 71% | 29% | no check |
-| Desoto MS | deeds | 1,849 | 43% | 45% | 0% |  |  | 12% | 2,098 of 2,110 (deed) |
-| Desoto MS | loans | 2,371 |  | 88% | 1% |  |  | 12% | 1,437 of 1,447 (owner) |
-| Desoto MS | releases | 2,548 |  | 14% |  |  |  | 86% | as on deed of trust, deed |
-| Missoula MT | deeds | 1,004 |  | 3% |  |  | 11% | 86% | 70 of 71 (owner) |
-| Missoula MT | loans | 1,025 |  | 8% |  |  | 9% | 82% | 97 of 99 (owner) |
+| DeSoto MS | deeds | 1,849 | 43% | 45% | 0% |  |  | 12% | 2,098 of 2,110 (deed) |
+| DeSoto MS | loans | 2,371 |  | 88% | 1% |  |  | 12% | 1,437 of 1,447 (owner) |
+| DeSoto MS | releases | 2,548 |  | 14% |  |  |  | 86% | as on deed of trust, deed |
+| Lewis and Clark MT | deeds | 749 |  |  |  |  | 8% | 92% | 43 of 43 (section) |
+| Lewis and Clark MT | loans | 826 |  |  |  |  | 18% | 82% | 143 of 145 (section) |
+| Lewis and Clark MT | releases | 132 |  |  |  |  | 8% | 92% | 8 of 8 (section) |
+| Lewis and Clark MT | assignments | 85 |  |  |  |  | 26% | 74% | 20 of 21 (section) |
+| Missoula MT | deeds | 1,004 |  | 3% |  |  | 11% | 86% | 65 of 66 (owner) |
+| Missoula MT | loans | 1,025 |  | 8% |  |  | 9% | 82% | 96 of 98 (owner) |
 | Missoula MT | releases | 1,133 |  | 1% |  |  | 10% | 90% | 10 of 10 (geo_code) |
 | Missoula MT | assignments | 86 |  | 3% |  |  | 9% | 87% | 2 of 2 (geo_code) |
 | Burlington NJ | deeds | 12,082 |  |  |  |  | 96% | 4% | no check |
@@ -205,10 +218,18 @@ would: lots are taught by other documents, and a release needs its loan.
 | Monmouth NJ | loans | 4,664 |  |  | 81% |  | 0% | 19% | 822 of 831 (owner) |
 | Monmouth NJ | releases | 6,627 |  |  | 21% |  | 0% | 79% | as on mortgage, deed |
 | Monmouth NJ | assignments | 2,712 |  |  | 23% |  |  | 77% | as on mortgage, deed |
+| Delaware OH | deeds | 1,687 | 88% |  | 1% |  |  | 11% | 1,393 of 1,400 (owner) |
+| Delaware OH | loans | 2,460 | 0% |  | 38% |  |  | 62% | 936 of 940 (owner) |
+| Delaware OH | releases | 2,914 |  |  |  | 1% | 8% | 91% | 1 of 1 (stored) |
+| Delaware OH | assignments | 139 |  |  |  |  | 8% | 92% | no check |
 | Hamilton OH | deeds | 3,205 | 51% | 0% | 1% |  | 0% | 48% | 3,815 of 3,923 (owner) |
 | Hamilton OH | loans | 4,716 | 40% | 0% | 1% |  | 0% | 59% | 1 of 1 (owner) |
 | Hamilton OH | releases | 4,827 | 23% |  | 2% |  | 0% | 75% | no check |
 | Hamilton OH | assignments | 1,115 | 13% |  |  |  | 1% | 86% | no check |
+| Trumbull OH | deeds | 1,731 |  | 98% | 0% |  |  | 1% | 1,244 of 1,273 (owner) |
+| Trumbull OH | loans | 1,204 |  | 89% | 1% |  |  | 10% | 1,124 of 1,132 (owner) |
+| Trumbull OH | releases | 1,125 |  | 10% |  |  | 9% | 81% | as on mortgage |
+| Trumbull OH | assignments | 204 |  | 21% |  |  | 5% | 74% | as on mortgage |
 | Canadian OK | deeds | 2,050 |  |  | 74% |  |  | 26% | 623 of 631 (owner) |
 | Canadian OK | loans | 1,928 |  |  | 81% |  |  | 19% | 784 of 793 (owner) |
 | Canadian OK | releases | 1,998 |  |  |  |  | 66% | 34% | no check |
@@ -229,6 +250,9 @@ would: lots are taught by other documents, and a release needs its loan.
 | Cumberland RI | loans | 359 | 89% |  | 1% |  | 1% | 10% | no check |
 | Cumberland RI | releases | 489 | 88% |  | 0% |  |  | 12% | no check |
 | Cumberland RI | assignments | 42 | 93% |  |  |  |  | 7% | no check |
+| Horry SC | deeds | 9,360 | 11% | 6% |  |  | 1% | 82% | 10,615 of 10,650 (deed) |
+| Horry SC | loans | 6,862 | 0% |  | 9% |  |  | 91% | 1,951 of 1,988 (owner) |
+| Horry SC | releases | 4,846 | 0% |  |  |  |  | 100% | no check |
 | Williamson TX | deeds | 3,517 |  | 93% | 1% |  | 0% | 6% | 310 of 310 (town) |
 | Williamson TX | loans | 3,735 |  |  | 52% |  | 1% | 48% | 152 of 152 (town) |
 | Williamson TX | releases | 4,293 |  |  |  |  | 4% | 96% | 14 of 14 (town) |
@@ -240,6 +264,7 @@ would: lots are taught by other documents, and a release needs its loan.
 | Cowlitz WA | loans | 1,245 |  | 98% |  |  |  | 2% | 503 of 503 (owner) |
 | Cowlitz WA | releases | 1,449 |  | 35% |  |  |  | 65% | as on deed of trust, deed |
 | Cowlitz WA | assignments | 126 |  | 56% |  |  |  | 44% | as on deed of trust, deed |
+| Pacific WA | deeds | 517 |  |  |  |  | 80% | 20% | no check |
 | Whatcom WA | deeds | 1,652 |  | 94% |  |  |  | 6% | 957 of 972 (owner) |
 | Whatcom WA | loans | 1,902 |  | 97% |  |  |  | 3% | 903 of 909 (owner) |
 | Whatcom WA | releases | 1,327 |  | 68% |  |  |  | 32% | as on deed of trust, deed |
@@ -248,27 +273,59 @@ would: lots are taught by other documents, and a release needs its loan.
 | Cabell WV | loans | 11,281 |  |  |  |  | 20% | 80% | 79 of 83 (owner) |
 | Cabell WV | releases | 22,632 |  |  |  |  | 5% | 95% | 45 of 46 (same_address) |
 | Cabell WV | assignments | 3,256 |  |  |  |  | 6% | 94% | 13 of 13 (owner) |
+| Fayette WV | deeds | 238 | 68% |  |  |  |  | 32% | 37 of 37 (owner) |
+| Grant WV | deeds | 92 | 71% | 11% |  |  | 8% | 11% | 212 of 214 (printed_number) |
+| Grant WV | loans | 44 |  |  |  |  | 2% | 98% | no check |
+| Greenbrier WV | deeds | 272 | 54% |  |  |  | 25% | 21% | 836 of 864 (printed_number) |
+| Hancock WV | deeds | 162 | 66% |  |  |  |  | 34% | 11 of 11 (owner) |
 | Jefferson WV | deeds | 12,493 | 54% |  | 4% |  | 8% | 34% | 488 of 488 (owner) |
 | Jefferson WV | loans | 14,551 |  |  | 28% |  | 8% | 64% | 153 of 153 (owner) |
 | Jefferson WV | releases | 21,808 |  |  |  |  | 9% | 91% | no check |
 | Jefferson WV | assignments | 1,729 |  |  |  |  | 12% | 88% | 16 of 16 (owner) |
+| Lewis WV | deeds | 145 | 43% |  |  |  |  | 57% | 21 of 21 (owner) |
+| Mineral WV | deeds | 145 | 68% |  |  |  | 21% | 11% | 461 of 485 (printed_number) |
+| Nicholas WV | deeds | 162 | 52% |  |  |  |  | 48% | 11 of 11 (owner) |
+| Ohio WV | deeds | 206 | 61% |  |  |  |  | 39% | 13 of 13 (owner) |
+| Pocahontas WV | deeds | 167 | 63% |  |  |  |  | 37% | 11 of 11 (owner) |
+| Preston WV | deeds | 265 | 74% | 11% |  |  | 8% | 8% | 544 of 547 (printed_number) |
+| Randolph WV | deeds | 189 | 59% |  |  |  |  | 41% | 8 of 8 (owner) |
+| Roane WV | deeds | 150 | 54% |  |  |  | 13% | 33% | 143 of 151 (printed_number) |
+| Taylor WV | deeds | 106 | 53% |  |  |  |  | 47% | 6 of 6 (owner) |
+| Wayne WV | deeds | 199 | 75% |  |  |  |  | 25% | 21 of 21 (owner) |
+| Wirt WV | deeds | 1,785 | 49% |  |  |  |  | 51% | 22 of 23 (owner) |
+| Wood WV | deeds | 329 | 59% |  |  |  |  | 41% | 56 of 56 (owner) |
 
 ### Papers tied to the earlier paper they name, held-out half
 
 | County | Kind | Rule | Documents | name a paper | found | same person on both | result |
 |---|---|---|---:|---:|---:|---|---|
-| Newcastle DE | release | stored | 4,817 | 95% | 1% | 266 of 267 (any_name) | links |
-| Newcastle DE | assignment | stored | 857 | 95% | 2% | 133 of 134 (any_name) | possible |
+| San Miguel CO | release | stored | 204 | 97% | 5% | 9 of 9 (any_name) | possible |
+| New Castle DE | release | stored | 4,817 | 95% | 1% | 266 of 267 (any_name) | links |
+| New Castle DE | assignment | stored | 857 | 95% | 2% | 133 of 134 (any_name) | possible |
+| Sussex DE | release | stored | 3,009 | 79% | 4% | 239 of 241 (any_name) | links |
+| Sussex DE | assignment | stored | 456 | 47% | 3% | 41 of 43 (any_name) | possible |
+| Sussex DE | partial release | stored | 174 | 59% | 6% | 13 of 13 (same_name) | possible |
+| Sussex DE | release | printed_loan | 3,009 | 95% | 5% | 243 of 245 (any_name) | links |
+| Sussex DE | assignment | printed_loan_assigned | 456 | 67% | 3% | 39 of 41 (any_name) | possible |
+| Sussex DE | partial release | printed_statement | 174 | 97% | 6% | 17 of 17 (same_name) | possible |
 | Gadsden FL | release | printed_page | 4,940 | 94% | 34% | 1,586 of 1,590 (any_name) | links |
 | Gadsden FL | assignment | printed_page | 1,422 | 95% | 21% | 301 of 301 (any_name) | links |
 | Gadsden FL | partial release | printed_page | 110 | 95% | 39% | 35 of 35 (any_name) | possible |
 | Santa Rosa FL | release | printed_page | 1,942 | 19% | 12% | 1,010 of 1,080 (any_name) | possible |
 | Santa Rosa FL | assignment | printed_page | 488 | 27% | 9% | 733 of 847 (any_name) | possible |
 | Santa Rosa FL | partial release | printed_page | 149 | 26% | 3% | 75 of 86 (same_name) | possible |
+| Dougherty GA | release | stored | 32,404 | 100% | 72% | 22,944 of 23,018 (any_name) | links |
+| Dougherty GA | assignment | stored | 4,138 | 72% | 23% | 813 of 829 (any_name) | links |
 | Newton GA | release | stored | 36,015 | 100% | 57% | 19,920 of 20,051 (any_name) | links |
 | Newton GA | assignment | stored | 6,990 | 89% | 40% | 2,484 of 2,502 (any_name) | links |
 | Fayette KY | release | stored | 4,574 | 100% | 2% | 453 of 458 (any_name) | links |
 | Fayette KY | assignment | stored | 254 | 100% | 4% | 34 of 43 (any_name) | possible |
+| Lewis and Clark MT | release | stored | 132 | 31% | 3% | no check | possible |
+| Lewis and Clark MT | assignment | stored | 85 | 60% | 13% | 8 of 9 (any_name) | possible |
+| Delaware OH | release | stored | 2,914 | 98% | 7% | 899 of 900 (any_name) | links |
+| Delaware OH | assignment | stored | 139 | 96% | 11% | 55 of 55 (any_name) | possible |
+| Trumbull OH | release | stored | 1,125 | 96% | 14% | 646 of 649 (any_name) | links |
+| Trumbull OH | assignment | stored | 204 | 89% | 4% | 79 of 80 (any_name) | possible |
 | Butler PA | release | stored | 2,072 | 85% | 6% | 192 of 192 (any_name) | links |
 | Butler PA | assignment | stored | 192 | 97% | 6% | 39 of 40 (same_name) | possible |
 | Chester PA | release | stored | 5,998 | 99% | 7% | 413 of 414 (any_name) | links |
@@ -284,11 +341,67 @@ would: lots are taught by other documents, and a release needs its loan.
 | Cabell WV | assignment | assignment_book | 3,256 | 5% | 1% | 29 of 34 (same_name) | possible |
 | Cabell WV | partial release | assignment_book | 160 | 35% | 22% | 34 of 34 (same_name) | possible |
 | Cabell WV | partial release | deed_book | 160 | 2% | 1% | 2 of 2 (same_name) | possible |
+| Fayette WV | release | trust_deed_book | 312 | 41% | 5% | 224 of 227 (any_name) | links |
+| Fayette WV | assignment | trust_deed_book | 30 | 90% | 20% | 176 of 178 (any_name) | links |
+| Fayette WV | release | tax_lien_book | 312 | 42% | 12% | 434 of 440 (any_name) | links |
+| Fayette WV | release | judgment_book | 312 | 9% | 1% | 177 of 181 (any_name) | possible |
+| Grant WV | release | trust_deed_book | 128 | 49% | 6% | 168 of 169 (any_name) | links |
+| Grant WV | release | tax_lien_book | 128 | 16% | 5% | 169 of 174 (any_name) | possible |
+| Grant WV | release | judgment_book | 128 | 34% | 9% | 223 of 225 (any_name) | links |
+| Greenbrier WV | release | trust_deed_book | 340 | 50% | 3% | 192 of 195 (same_name) | links |
+| Greenbrier WV | assignment | trust_deed_book | 21 | 95% | 10% | 36 of 39 (same_name) | possible |
+| Greenbrier WV | release | judgment_book | 340 | 41% | 8% | 323 of 331 (same_name) | possible |
+| Hancock WV | release | record_book | 206 | 49% | 3% | 254 of 254 (same_name) | links |
+| Hancock WV | assignment | record_book | 25 | 64% | 12% | 48 of 50 (same_name) | possible |
 | Jefferson WV | release | trust_book | 21,808 | 58% | 26% | 5,572 of 5,581 (any_name) | links |
 | Jefferson WV | assignment | trust_book | 1,729 | 98% | 32% | 529 of 532 (same_name) | links |
 | Jefferson WV | partial release | trust_book | 794 | 79% | 60% | 452 of 475 (same_name) | possible |
 | Jefferson WV | release | judgment_book | 21,808 | 40% | 27% | 5,887 of 5,948 (any_name) | links |
 | Jefferson WV | release | deed_book | 21,808 | 2% | 1% | 324 of 324 (any_name) | links |
 | Jefferson WV | partial release | deed_book | 794 | 11% | 8% | 64 of 66 (any_name) | possible |
+| Lewis WV | release | trust_deed_book | 148 | 44% | 6% | 172 of 172 (any_name) | links |
+| Lewis WV | release | judgment_book | 148 | 52% | 20% | 392 of 394 (same_name) | links |
+| Marion WV | release | trust_deed_book | 166 | 57% | 8% | 394 of 401 (same_name) | links |
+| Marion WV | release | tax_lien_book | 166 | 36% | 14% | 708 of 728 (any_name) | links |
+| Marion WV | release | judgment_book | 166 | 3% | 1% | 25 of 25 (same_name) | possible |
+| Marshall WV | release | trust_deed_book | 137 | 33% | 3% | 200 of 204 (any_name) | links |
+| Marshall WV | release | tax_lien_book | 137 | 38% | 12% | 288 of 295 (same_name) | possible |
+| Mason WV | release | tax_lien_book | 74 | 38% | 14% | 361 of 368 (any_name) | links |
+| Mason WV | release | judgment_book | 74 | 15% | 1% | 213 of 213 (same_name) | links |
+| Mineral WV | release | trust_deed_book | 208 | 63% | 5% | 196 of 196 (any_name) | links |
+| Mineral WV | release | judgment_book | 208 | 35% | 11% | 349 of 355 (any_name) | links |
+| Nicholas WV | release | trust_deed_book | 193 | 25% | 6% | 170 of 173 (same_name) | links |
+| Nicholas WV | release | tax_lien_book | 193 | 10% | 3% | 174 of 181 (same_name) | possible |
+| Ohio WV | release | trust_deed_book | 363 | 48% | 6% | 217 of 220 (same_name) | links |
+| Ohio WV | assignment | trust_deed_book | 21 | 95% | 24% | 120 of 120 (same_name) | possible |
+| Ohio WV | release | judgment_book | 363 | 18% | 5% | 321 of 330 (same_name) | possible |
+| Ohio WV | release | tax_lien_book | 363 | 32% | 10% | 312 of 318 (same_name) | links |
+| Pocahontas WV | release | trust_deed_book | 151 | 56% | 11% | 169 of 171 (same_name) | links |
+| Pocahontas WV | release | tax_lien_book | 151 | 13% | 9% | 71 of 73 (any_name) | possible |
+| Pocahontas WV | release | judgment_book | 151 | 23% | 7% | 163 of 163 (same_name) | links |
+| Pocahontas WV | release | assignment_book | 151 | 8% | 3% | 29 of 31 (same_name) | possible |
+| Pocahontas WV | release | miscellaneous_book | 151 | 7% | 4% | 101 of 102 (any_name) | possible |
+| Preston WV | release | trust_deed_book | 253 | 46% | 7% | 194 of 195 (same_name) | links |
+| Preston WV | release | tax_lien_book | 253 | 38% | 13% | 283 of 289 (same_name) | possible |
+| Preston WV | release | judgment_book | 253 | 15% | 2% | 199 of 200 (same_name) | links |
+| Randolph WV | release | trust_deed_book | 244 | 40% | 5% | 171 of 174 (same_name) | links |
+| Randolph WV | assignment | trust_deed_book | 31 | 26% | 6% | 53 of 53 (same_name) | possible |
+| Randolph WV | release | tax_lien_book | 244 | 38% | 12% | 287 of 289 (same_name) | links |
+| Randolph WV | release | judgment_book | 244 | 13% | 3% | 208 of 211 (same_name) | links |
+| Roane WV | release | trust_deed_book | 107 | 60% | 21% | 188 of 198 (same_name) | possible |
+| Roane WV | release | judgment_book | 107 | 9% | 4% | 120 of 124 (same_name) | possible |
+| Taylor WV | release | trust_deed_book | 140 | 56% | 7% | 167 of 174 (same_name) | links |
+| Taylor WV | release | tax_lien_book | 140 | 23% | 10% | 204 of 205 (any_name) | links |
+| Taylor WV | release | judgment_book | 140 | 16% | 7% | 174 of 177 (same_name) | links |
+| Wayne WV | release | trust_deed_book | 334 | 28% | 4% | 213 of 214 (any_name) | links |
+| Wayne WV | assignment | trust_deed_book | 23 | 83% | 4% | 43 of 44 (any_name) | possible |
+| Wayne WV | release | judgment_book | 334 | 44% | 13% | 542 of 574 (same_name) | possible |
+| Wayne WV | release | no_series | 334 | 19% | 1% | 58 of 60 (same_name) | possible |
+| Wayne WV | assignment | no_series | 23 | 4% | 4% | 1 of 1 (same_name) | possible |
+| Wirt WV | release | trust_deed_book | 1,137 | 37% | 14% | 158 of 163 (same_name) | links |
+| Wirt WV | assignment | trust_deed_book | 114 | 24% | 2% | 2 of 2 (same_name) | possible |
+| Wirt WV | release | lien_book | 1,137 | 19% | 15% | 170 of 174 (same_name) | possible |
+| Wood WV | release | record_book | 744 | 100% | 12% | 971 of 987 (any_name) | links |
+| Wood WV | assignment | record_book | 65 | 74% | 5% | 77 of 78 (same_name) | possible |
 
 <!-- end of tables -->

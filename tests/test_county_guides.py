@@ -477,6 +477,30 @@ def test_the_same_paper_in_a_second_source(
     assert _tied(tmp_path, guide) == {"deed": ("1",)}
 
 
+def test_a_second_list_is_met_by_its_own_number_printed_in_our_text(tmp_path: Path) -> None:
+    _roll(tmp_path, [_parcel("1"), _parcel("2"), _parcel("3")])
+    _part(tmp_path, "zz.sales", "instrument", [
+        _doc(f"s{i}", number=f"2024-00{i}-X") for i in (1, 2, 3)])  # fmt: skip
+    _part(tmp_path, "zz.sales", "instrument_parcel", [
+        {"instrument_uid": f"s{i}", "parcel_uid": f"99001-{i}", "superseded_at": None}
+        for i in (1, 2, 3)])  # fmt: skip
+    _part(tmp_path, REC, "instrument", [
+        _doc("one", "Elm TransNo:2024-001"), _doc("two", "TransNo:2024-02 TransNo:2024-9"),
+        _doc("again", "TransNo:2024-002"),  # two papers print number 2
+        _doc("loan", "TransNo:2024-003", "MORTGAGE")])  # not a deed  # fmt: skip
+    rule = {
+        "id": "transfer",
+        "kind": "same_paper",
+        "paper": {"source_id": "zz.sales", "pattern": r"^(?P<number>\d{4}-\d+)-X$"},
+        "document": {"pattern": r"TRANSNO:(?P<y>\d{4})-0*(?P<n>\d+)", "key": "{y}-00{n}"},
+    }
+    assert _tied(tmp_path, _guide([rule])) == {"one": ("1",)}
+    loans = {**rule, "doc_types": ["MORTGAGE"]}
+    assert _tied(tmp_path, _guide([loans])) == {"loan": ("3",)}
+    with pytest.raises(cg.GuideError, match="the group number"):
+        _guide([{**rule, "paper": {"source_id": "zz.sales"}}])
+
+
 def test_which_rules_test_a_rule(tmp_path: Path) -> None:
     """Not one that reads the same fact, and not one that learned its lots from it."""
     _roll(tmp_path, [_parcel("1", street="5 OAK ST")])
@@ -708,6 +732,30 @@ def test_a_measured_citation_writes_the_paper_it_ends(tmp_path: Path, config: Pa
     assert got == [("lot", "loan", "partial_release", "99001-2", "notation"),
                    ("paid", "loan", "releases", None, "notation")]  # fmt: skip
     assert json.loads((lake / REC / "_counts.json").read_text())["instrument_ref"] == 3
+
+
+def test_a_county_whose_files_are_not_here_does_not_stop_the_others(
+    tmp_path: Path, config: Path
+) -> None:
+    """And its own links from an earlier run stay as they are."""
+    lake = tmp_path / "lake"
+    _roll(lake, [_parcel("1")])
+    ties = {"printed": {"DEED": {"verdict": "links"}}}
+    for source in (REC, "zz.other"):
+        _part(lake, source, "instrument", [_doc("a", "Parcel: 1")])
+    text = _write_guide(config, [NUMBER], measured={"ties": ties}).read_text()
+    (config / cg.FOLDER / "zz.other.yaml").write_text(text.replace(REC, "zz.other"))
+    assert cg.main(["run", "--lake", str(lake)]) == 0
+    kept = (lake / REC / "instrument_parcel" / cg.FILE).read_bytes()
+    parts = lake / REC / "_parts"
+    parts.mkdir()
+    (parts / "00002.json").write_text('{"counts": {"instrument": 5}}')  # finished, not pulled
+    said: list[str] = []
+    got = cg.run(lake, log=said.append)
+    assert got[REC] is None and got["zz.other"] == {"instrument_parcel": 1, "instrument_ref": 0}
+    assert any("NOT RUN" in x and "pull them first" in x for x in said)
+    assert (lake / REC / "instrument_parcel" / cg.FILE).read_bytes() == kept
+    assert cg.main(["run", "--lake", str(lake)]) == 1
 
 
 def test_an_unmeasured_guide_writes_nothing(tmp_path: Path, config: Path) -> None:

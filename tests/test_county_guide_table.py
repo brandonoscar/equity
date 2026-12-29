@@ -12,6 +12,15 @@ from equity import county_guide_table as table
 from equity.county_guides import FOLDER
 
 
+@pytest.mark.parametrize(("source", "name"), [
+    ("pa.dauphin.recorder_index", "Dauphin PA"), ("de.newcastle.recorder_index", "New Castle DE"),
+    ("ms.desoto.recorder_index", "DeSoto MS"), ("ri.cumberland.recorder_index", "Cumberland RI"),
+    ("mt.lewis_and_clark.recorder_index", "Lewis and Clark MT"),
+])  # fmt: skip
+def test_a_county_is_called_by_its_census_name(source: str, name: str) -> None:
+    assert table.county(source) == name
+
+
 def _check(right: int, of: int) -> dict[str, int]:
     return {"right": right, "of": of}
 
