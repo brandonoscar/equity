@@ -21,8 +21,8 @@ missing is not run and keeps the links it has. One file has no record to compare
 what `pull` says first.
 
 `--sample` runs on part of a county in a folder of its own, never in `data/lake`. `run` writes only on
-this machine (`data/lake/<source>/`), after `equity.deed_links` has run. Publishing is a separate step
-for the owner.
+this machine (`data/lake/<source>/`), after `equity.deed_links` and before `equity.mortgage_links`,
+which ties only documents that have no parcel yet. Publishing is a separate step for the owner.
 
 ## What a result means
 
@@ -582,7 +582,7 @@ would: lots are taught by other documents, and a release needs its loan.
 | Wood WV | releases | 744 |  |  |  |  |  | 100% |  |
 | Wood WV | assignments | 65 |  |  |  |  |  | 100% |  |
 
-`stored` counts the deeds `equity.deed_links` ties by the page the owner list prints. Not in `config/deed_links.yaml` yet, so not written: Citrus FL, Gadsden FL, Highlands FL, Osceola FL, Volusia FL, Newton GA, Meigs OH, Horry SC.
+`stored` counts the deeds `equity.deed_links` ties by the page the owner list prints. Not in `config/deed_links.yaml` yet, so not written: Citrus FL, Osceola FL.
 
 ### Papers tied to the earlier paper they name, held-out half
 

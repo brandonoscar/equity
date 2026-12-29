@@ -62,8 +62,9 @@ files are not all here (every table its rules read, of each source; lake_sync pu
 the record of what there is) is not run: the links it has stay, and the command ends with 1.
 --sample runs on part of a county, in a folder of its own, never in data/lake.
 
-Order after a load: equity.deed_links, then this, then lake_sync push. Storage keeps a file that
-a county no longer has here; `run` says so, and removing it is the owner's step.
+Order after a load: equity.deed_links, then this, then equity.mortgage_links (which ties only
+documents that have no parcel yet), then lake_sync push. Storage keeps a file that a county no
+longer has here; `run` says so, and removing it is the owner's step.
 """
 
 from __future__ import annotations

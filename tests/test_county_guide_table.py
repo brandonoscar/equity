@@ -128,6 +128,6 @@ def test_the_page_says_whose_deeds_are_not_linked_yet() -> None:
     them written."""
     by_page = {"ties": [{"id": "list_deed", "kind": "list_deed"}]}
     said = table.not_yet_linked({"wv.cabell.recorder_index": by_page,
-                                 "ga.newton.recorder_index": by_page,
+                                 "fl.osceola.recorder_index": by_page,
                                  "pa.butler.recorder_index": _guide()})  # fmt: skip
-    assert said.endswith("so not written: Newton GA.")
+    assert said.endswith("so not written: Osceola FL.")

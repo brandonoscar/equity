@@ -34,6 +34,17 @@ matched on the whole instrument_number and `roll_book` on the whole deed_book; t
 capture stand for the book and page above. Another kind of document may carry the same number,
 so only documents of the listed doc_types are looked at. Everything else is as above.
 
+A clerk who names the series in the book ('Deed 1559', Greenwood SC) has `book`: the group it
+captures in the recorder's whole book stands for the book above, and a document of another
+series ('Mortgage 1559') is not at that book.
+
+Rule deed_link.sale_book_page, version 1 (a recorder with `sales`): a roll prints one deed per
+parcel, its latest; a sales file (Florida's SDF) prints the book and page of every sale it holds
+with the parcel sold. A deed takes the parcels of the sales at its book and page when it is the
+only document there, as above, and was recorded in the sale's month or the SALE_MONTHS after it
+(the file prints the month of the sale, not a day). A sale number the state made up for a sale
+without a book is not a reference. A deed and parcel the roll already ties keep the roll's row.
+
 Output: data/lake/<recorder source>/instrument_parcel/deed_links.parquet (rewritten each run;
 no rows, no file). When the recorder's build is finished, _counts.json counts these rows, which
 is how the search index learns the table is there: run this again after each build.
@@ -67,6 +78,8 @@ METHOD = "book_page_xref"
 BY_DEED = frozenset({METHOD, "assessor_deed_ref"})  # links by the deed that an owner list prints
 RULE_ID = "deed_link.book_page"
 NUMBER_RULE_ID = "deed_link.deed_number"
+SALE_RULE_ID = "deed_link.sale_book_page"
+SALE_MONTHS = 3
 RULE_VERSION = "1"
 PROVENANCE = ("source_record_id", "source_id", "jurisdiction", "record_key", "source_uri",
               "retrieved_at", "content_sha256")  # fmt: skip
@@ -78,6 +91,8 @@ class RecorderSpec:
     doc_types: tuple[str, ...]
     number: str | None = None  # regex on instrument_number: (book group)(page group)
     roll_book: str | None = None  # regex on the roll's deed_book: (book group)
+    book: str | None = None  # regex on the recorder's book: (the roll's book)
+    sales: str | None = None  # a sales source whose instruments carry book, page and parcels
 
     @property
     def rule_id(self) -> str:
@@ -112,8 +127,15 @@ def parse(data: Mapping[str, Any]) -> dict[str, RecorderSpec]:
         number, roll = _regex(source_id, d, "number", 2), _regex(source_id, d, "roll_book", 1)
         if (number is None) != (roll is None):
             raise ValueError(f"{CONFIG}: {source_id}: number and roll_book go together")
+        book = _regex(source_id, d, "book", 1)
+        if book and number:
+            raise ValueError(f"{CONFIG}: {source_id}: book is for a recorder with books")
+        sales = d.get("sales")
+        if sales is not None and (not isinstance(sales, str) or not sales or number):
+            raise ValueError(f"{CONFIG}: {source_id}: sales must be a sales source_id, and needs "
+                             "a recorder with books and pages")  # fmt: skip
         out[str(source_id)] = RecorderSpec(d["parcels"], tuple(str(t) for t in types), number,
-                                           roll)  # fmt: skip
+                                           roll, book, sales)  # fmt: skip
     return out
 
 
@@ -162,6 +184,8 @@ def links(lake: Path, source_id: str, spec: RecorderSpec) -> list[dict[str, Any]
         bk, pg = (f"regexp_extract(trim(instrument_number), '{number}', {i})" for i in (1, 2))
         roll_bk = f"regexp_extract(trim(deed_book), '{roll}', 1)"
         wanted = "doc_type IN (SELECT unnest(?))"
+    if spec.book:
+        bk = "regexp_extract(trim(book), '{}', 1)".format(spec.book.replace("'", "''"))
     con = duckdb.connect()
     try:
         con.execute("CREATE MACRO dl_ref(v) AS nullif(ltrim(trim(v), '0'), '')")
@@ -198,29 +222,76 @@ def links(lake: Path, source_id: str, spec: RecorderSpec) -> list[dict[str, Any]
             WHERE d.n = 1 AND d.doc_type IN (SELECT unnest(?)) AND d.recorded_on <= r.observed_on
             GROUP BY ALL ORDER BY ALL"""  # noqa: S608
         got = con.execute(sql, [list(spec.doc_types)]).fetchall()
+        sold = _sales(con, lake, source_id, spec) if spec.sales else []
     finally:
         con.close()
-    return [{"instrument_uid": uid, "parcel_uid": parcel, "method": METHOD,
+    rows = [{"instrument_uid": uid, "parcel_uid": parcel, "method": METHOD,
              "evidence": {"rule": f"{spec.rule_id}@{RULE_VERSION}", "book": book, "page": page,
                           "parcel_source_id": spec.parcels, "parcel_source_record_id": record,
                           "parcel_observed_on": seen.isoformat()},
              **dict(zip(PROVENANCE, own, strict=True))}
             for uid, parcel, book, page, record, seen, *own in got]  # fmt: skip
+    tied = {(r["instrument_uid"], r["parcel_uid"]) for r in rows}
+    return rows + [r for r in sold if (r["instrument_uid"], r["parcel_uid"]) not in tied]
+
+
+def _sales(con: duckdb.DuckDBPyConnection, lake: Path, source_id: str,
+           spec: RecorderSpec) -> list[dict[str, Any]]:  # fmt: skip
+    """Rule deed_link.sale_book_page over dl_docs. Raises like links() when the sales source has
+    no book and page for the recorder's county here."""
+    sales = str(spec.sales)
+    docs, lots = (_files(lake, t, [sales]) for t in ("instrument", TABLE))
+    if not docs or not lots:
+        raise RuntimeError(f"{sales}: no instrument or {TABLE} parts in {lake}; pull them first")
+    con.execute(f"""CREATE TEMP TABLE dl_sales AS
+        SELECT s.jurisdiction, dl_ref(s.book) AS bk, dl_ref(s.page) AS pg, s.recorded_on AS month,
+               l.parcel_uid, min(s.source_record_id) AS record
+        FROM {_current(con, docs)} s JOIN {_current(con, lots)} l
+          ON l.instrument_uid = s.instrument_uid AND left(l.parcel_uid, 5) = s.jurisdiction
+        WHERE s.jurisdiction IN (SELECT DISTINCT jurisdiction FROM dl_docs)
+          AND dl_ref(s.book) IS NOT NULL AND dl_ref(s.page) IS NOT NULL
+        GROUP BY ALL""")  # noqa: S608
+    missing = con.execute("""SELECT DISTINCT jurisdiction FROM dl_docs
+        WHERE jurisdiction NOT IN (SELECT jurisdiction FROM dl_sales) ORDER BY 1""").fetchall()
+    if missing:
+        raise RuntimeError(f"{source_id}: {sales} here has no book and page for county "
+                           f"{', '.join(m[0] for m in missing)}")  # fmt: skip
+    prov = ", ".join("d." + c for c in PROVENANCE)
+    sql = f"""
+        SELECT d.instrument_uid, s.parcel_uid, d.bk, d.pg, min(s.record), min(s.month), {prov}
+        FROM dl_docs d JOIN dl_sales s
+          ON s.jurisdiction = d.jurisdiction AND s.bk = d.bk AND s.pg = d.pg
+        WHERE d.n = 1 AND d.doc_type IN (SELECT unnest(?)) AND d.recorded_on >= s.month
+          AND d.recorded_on < s.month + to_months({SALE_MONTHS + 1})
+        GROUP BY ALL ORDER BY ALL"""  # noqa: S608
+    got = con.execute(sql, [list(spec.doc_types)]).fetchall()
+    return [{"instrument_uid": uid, "parcel_uid": parcel, "method": METHOD,
+             "evidence": {"rule": f"{SALE_RULE_ID}@{RULE_VERSION}", "book": book, "page": page,
+                          "sales_source_id": sales, "sale_source_record_id": record,
+                          "sale_month": month.isoformat()[:7]},
+             **dict(zip(PROVENANCE, own, strict=True))}
+            for uid, parcel, book, page, record, month, *own in got]  # fmt: skip
+
+
+def _rows(file: Path) -> int:
+    if not file.exists():
+        return 0
+    # Its own connection: one row read on duckdb's shared one leaves it busy for everyone else.
+    with duckdb.connect() as con:
+        row = con.execute("SELECT count(*) FROM read_parquet(?)", [file.as_posix()]).fetchone()
+    return int(row[0]) if row else 0
 
 
 def write(rows: list[dict[str, Any]], src: Path) -> int:
+    return write_rows(rows, src, FILE)
+
+
+def write_rows(rows: list[dict[str, Any]], src: Path, file: str) -> int:
     """Check the rows against the schema (a migrated scratch database), write them as one
     zstd Parquet file in place of an earlier run's, and count them in a finished build's
-    _counts.json. No rows: no file."""
-    return write_batches([rows], src, TABLE, FILE)
-
-
-def _rows(files: list[str]) -> int:
-    """Rows in these files, on a connection of its own: duckdb's shared one stays busy, for every
-    later caller in the process, until a result is read to its end."""
-    with duckdb.connect() as con:
-        got = con.execute("SELECT count(*) FROM read_parquet(?, union_by_name = true)", [files])
-        return int(got.fetchall()[0][0])
+    _counts.json, with the rows of the other link files beside it (count_links). No rows: no
+    file."""
+    return write_batches([rows], src, TABLE, file)
 
 
 def write_batches(batches: Iterable[list[dict[str, Any]]], src: Path, table: str,
@@ -259,15 +330,15 @@ def write_batches(batches: Iterable[list[dict[str, Any]]], src: Path, table: str
 
 def count_links(src: Path, table: str) -> None:
     """A finished build's _counts.json counts the rows of the link builders' files (deed_links,
-    equity.county_guides, equity.ref_links) with its own parts'. Without the parts' markers here
-    (pull-parts alone does not bring them) nothing says what the build holds: left as it is."""
+    equity.mortgage_links, equity.county_guides, equity.ref_links) with its own parts'. Without the
+    parts' markers here (pull-parts alone does not bring them) nothing says what the build holds:
+    left as it is."""
     counts_path, markers = src / "_counts.json", list((src / "_parts").glob("*.json"))
     if not (counts_path.exists() and markers):
         return
-    counts = json.loads(counts_path.read_text())
-    linked = [p.as_posix() for p in (src / table).glob("*_*.parquet")]
-    counts[table] = sum(json.loads(m.read_text())["counts"].get(table, 0) for m in markers) + (
-        _rows(linked) if linked else 0)  # fmt: skip
+    counts, parts = json.loads(counts_path.read_text()), {m.stem for m in markers}
+    counts[table] = sum(json.loads(m.read_text())["counts"].get(table, 0) for m in markers) + sum(
+        _rows(p) for p in (src / table).glob("*_*.parquet") if p.stem not in parts)  # fmt: skip
     if not counts[table]:
         del counts[table]
     counts_path.write_text(json.dumps(counts, indent=2, sort_keys=True))
