@@ -104,7 +104,7 @@ codes:
   "AMEND CC&R'S": {name: "AMEND CC&R'S", doc_type: OTHER, grantors: other, grantees: other}
   "AMEND ESMT NO A & T": {name: "AMEND ESMT NO A & T", doc_type: OTHER, grantors: other, grantees: other}
   "AMEND LIEN REC ABST": {name: "AMEND LIEN REC ABST", doc_type: OTHER, grantors: other, grantees: other}
-  "AMEND NOT DEFAULT": {name: "AMEND NOT DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "AMEND NOT DEFAULT": {name: "AMEND NOT DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "AMEND NOTICE DEFAULT": {name: "AMEND NOTICE DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "AMEND SECURTIY AGREEMENT": {name: "AMEND SECURTIY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "AMEND TRU NOTICE/SAL": {name: "AMEND TRU NOTICE/SAL", doc_type: OTHER, grantors: other, grantees: other}
@@ -336,7 +336,7 @@ codes:
   "DISCLAIMER OF TSFER": {name: "DISCLAIMER OF TSFER", doc_type: OTHER, grantors: other, grantees: other}
   "DISCLAIMER STATEMENT": {name: "DISCLAIMER STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "DISCONTIN FORECL SAL": {name: "DISCONTIN FORECL SAL", doc_type: OTHER, grantors: other, grantees: other}
-  "DISMISSAL FOR NOTICE OF DEFAULT": {name: "DISMISSAL FOR NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
+  "DISMISSAL FOR NOTICE OF DEFAULT": {name: "DISMISSAL FOR NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
   "DISSOLUTION-LIEN": {name: "DISSOLUTION-LIEN", doc_type: OTHER, grantors: other, grantees: other}
   "DISTRAINT WARRANT": {name: "DISTRAINT WARRANT", doc_type: OTHER, grantors: other, grantees: other}
   "DWELLING STATEMENT/AFFIDAVIT": {name: "DWELLING STATEMENT/AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
@@ -606,7 +606,7 @@ codes:
   "REASSIGN OF CONTRACT": {name: "REASSIGN OF CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "REASSIGNMENT OF RENTS": {name: "REASSIGNMENT OF RENTS", doc_type: OTHER, grantors: other, grantees: other}
   "RECIPROCAL EASEMENT": {name: "RECIPROCAL EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "RECIS NOTICE DEFAULT": {name: "RECIS NOTICE DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
+  "RECIS NOTICE DEFAULT": {name: "RECIS NOTICE DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
   "RECON RECISION": {name: "RECON RECISION", doc_type: OTHER, grantors: other, grantees: other}
   "RECONVEYANCE": {name: "RECONVEYANCE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "RECONVEYANCE NO FEE": {name: "RECONVEYANCE NO FEE", doc_type: OTHER, grantors: other, grantees: other}
@@ -841,7 +841,7 @@ codes:
   "TRUST DEED FORECLOSURE": {name: "TRUST DEED FORECLOSURE", doc_type: OTHER, grantors: other, grantees: other}
   "TRUST DEED MASTR FRM": {name: "TRUST DEED MASTR FRM", doc_type: OTHER, grantors: other, grantees: other}
   "TRUST DEED REINSTATE": {name: "TRUST DEED REINSTATE", doc_type: OTHER, grantors: other, grantees: other}
-  "TRUSTEE NOTICE SALE": {name: "TRUSTEE NOTICE SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "TRUSTEE NOTICE SALE": {name: "TRUSTEE NOTICE SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "TRUSTEE'S AFF NON-OC": {name: "TRUSTEE'S AFF NON-OC", doc_type: OTHER, grantors: other, grantees: other}
   "TRUSTEES DEED": {name: "TRUSTEES DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "TRUSTEES DEED W/OA&T": {name: "TRUSTEES DEED W/OA&T", doc_type: OTHER, grantors: other, grantees: other}
