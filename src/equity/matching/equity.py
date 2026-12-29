@@ -138,6 +138,14 @@ SELECT DISTINCT a.to_uid AS mortgage_uid, name_key(p.raw_name) AS k
 FROM a JOIN m_ip ip ON ip.instrument_uid = a.from_uid AND ip.role = 'assignee'
 JOIN m_party p ON p.party_id = ip.party_id
 WHERE name_words(name_key(p.raw_name)) >= 2;
+CREATE TEMP TABLE rl_deeds AS
+SELECT DISTINCT d.instrument_uid, d.lot_uid, d.recorded_on, ip.role AS side,
+       name_key(p.raw_name) AS k
+FROM m_docs d JOIN m_ip ip ON ip.instrument_uid = d.instrument_uid
+                          AND ip.role IN ('grantee', 'grantor')
+JOIN m_party p ON p.party_id = ip.party_id
+WHERE d.doc_type = 'DEED' AND name_words(name_key(p.raw_name)) >= 2
+  AND d.lot_uid IN (SELECT lot_uid FROM rl_docs WHERE doc_type = 'RELEASE');
 """
 
 STATUS_SQL = """
@@ -161,7 +169,7 @@ SELECT m.instrument_uid, m.lot_uid, m.parcel_uid, m.via_unit, m.recorded_on, m.p
     WHEN l.status = 'released_parties' THEN 'released_parties'
     ELSE 'open' END AS status,
     CASE WHEN sold.lot_uid IS NOT NULL THEN 'sold_since' END AS signal,
-    -- release_links: how the release side is tied to it (lender, assignee, mers, doubt), the
+    -- release_links: how the release side is tied to it (release_links.BASIS), the
     -- candidate mortgages and releases of its group; 'one_of_n' when a release in the group
     -- pays one of them and the records do not say which (the mortgage stays open)
     l.basis AS release_basis, l.candidates AS release_candidates,
@@ -369,18 +377,25 @@ def one_debt(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]) -> 
             uid=uid, kind=kind, on=on, amount=amount, raw=raw,
             released=bool(released.get(uid)) or uid in paid, released_on=paid.get(uid),
             debtors=frozenset(debtors or ()), creditors=frozenset(creditors or ()),
-            lots=frozenset(lots or ()), signed_on=signed,
+            lots=frozenset(lots or ()), signed_on=signed, parties=frozenset(parties or ()),
         )
-        for uid, kind, on, amount, raw, signed, debtors, creditors, lots in con.execute("""
+        for (uid, kind, on, amount, raw, signed, debtors, creditors, lots,
+             parties) in con.execute("""
             SELECT d.instrument_uid, any_value(d.kind), min(i.recorded_on),
                    any_value(i.principal_amount), any_value(i.doc_type_raw), min(i.executed_on),
-                   any_value(b.ks), any_value(l.ks), any_value(t.lots)
+                   any_value(b.ks), any_value(l.ks), any_value(t.lots), any_value(n.ks)
             FROM sd_doc d JOIN sd_inst i ON i.instrument_uid = d.instrument_uid
             LEFT JOIN m_ks b ON b.instrument_uid = d.instrument_uid AND b.role = 'borrower'
             LEFT JOIN m_ks l ON l.instrument_uid = d.instrument_uid AND l.role = 'lender'
             LEFT JOIN (SELECT instrument_uid, list(DISTINCT parcel_uid) AS lots FROM m_lot
                        WHERE instrument_uid IN (SELECT instrument_uid FROM sd_doc)
                        GROUP BY 1) t ON t.instrument_uid = d.instrument_uid
+            LEFT JOIN (SELECT ip.instrument_uid, list(DISTINCT name_key(p.raw_name)) AS ks
+                       FROM m_ip ip JOIN m_party p ON p.party_id = ip.party_id
+                       WHERE ip.instrument_uid IN (SELECT instrument_uid FROM sd_doc
+                                                   WHERE kind = 'agreement')
+                         AND name_words(name_key(p.raw_name)) >= 2
+                       GROUP BY 1) n ON n.instrument_uid = d.instrument_uid
             GROUP BY d.instrument_uid ORDER BY d.instrument_uid""").fetchall()
     ]  # fmt: skip
     marks = ", ".join(f"'{r}'" for r in same_debt.REFS)
@@ -441,7 +456,9 @@ def compute(
     con.execute(
         "DROP TABLE IF EXISTS rl_names; DROP TABLE IF EXISTS rl_assignee; "
         "DROP TABLE IF EXISTS rl_pair; DROP TABLE IF EXISTS rl_docs; "
-        "DROP TABLE IF EXISTS rl_link; DROP TABLE IF EXISTS rl_cited"
+        "DROP TABLE IF EXISTS rl_deeds; DROP TABLE IF EXISTS rl_bought; "
+        "DROP TABLE IF EXISTS rl_soon; DROP TABLE IF EXISTS rl_age; "
+        "DROP TABLE IF EXISTS rl_new; DROP TABLE IF EXISTS rl_link; DROP TABLE IF EXISTS rl_cited"
     )
     judgments(con)
 

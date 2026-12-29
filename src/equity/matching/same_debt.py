@@ -20,6 +20,9 @@ One debt, recorded again (every reason needs its own evidence; a shared amount a
                    half, or is that of an agreement signed the same day, or is not stated)
   same_paper       same signing date, amount, borrowers and lots and a shared lender, recorded
                    on different days, and no two of them on one day
+  hud_copy         a reverse mortgage's second paper, given to HUD: the same signing date,
+                   recording day, amount, borrowers and lots as exactly one mortgage to a
+                   lender that is not HUD
 
 Two papers alike in every way but recorded on one day are two debts here: people do take two
 loans of one amount on one day. So are two judgments of one amount, debtor and creditor that
@@ -29,6 +32,10 @@ Agreements (a recorded consolidation, modification or extension) join the mortga
 
   modifies, extends     the agreement cites the mortgage
   assignment            it cites an assignment, which cites the mortgage
+  signed_together       it ties itself to no loaded mortgage, and exactly one mortgage was signed
+                        and recorded on its own days, on a shared lot, by a borrower it names.
+                        Among New York agreements that do cite a mortgage, the one this rule
+                        picks is the one cited 99.8% of the time (docs/same_debt.md)
   earlier_agreement     an earlier agreement joined that mortgage to one this agreement covers
   amounts_add_up        its amount is exactly the named mortgages plus every other open mortgage
                         of the borrower on the lot by then
@@ -40,6 +47,10 @@ Otherwise the mortgages are counted as recorded and `note` says why:
 
   agreement_states_more      it states more than the mortgages it names: it covers a loan the
                              record does not name, perhaps another one on this lot
+  agreement_covers_unheld_loan  it states more than the mortgages it names and every other
+                             open mortgage of the lot put together, so some of it is a loan the
+                             record does not hold. Its amount is counted, and the others stay
+                             counted beside it: whether it covers them too is not recorded
   agreement_states_far_less  it states less than half of what they add up to: a slip in the
                              index, or an agreement about part of the debt
   agreement_states_no_amount
@@ -68,6 +79,8 @@ REFS = (*SAME_REFS, "modifies", "assigns")
 AGAIN = re.compile(r"\bCORR(?:ECT\w*|M|MTG|TD|DT|AJ|AOJ)?\b|\bRE-? ?REC(?:ORD\w*)?\b")
 # For judgments: a type that says it renews or revives one.
 RENEWS = re.compile(r"\bRENEW\w*|\bREVIV\w*")
+# HUD's name key: the second mortgage of a federally insured reverse mortgage is given to it.
+HUD = ({"HOUSING", "URBAN", "DEVELOPMENT"}, {"HUD"})
 CENT = 0.005
 FAR_LESS = 0.5
 
@@ -90,6 +103,7 @@ class Paper:
     signed_on: date | None = None
     cases: frozenset[str] = frozenset()  # court cases with one judgment that it is tied to
     court: bool = False
+    parties: frozenset[str] = frozenset()  # an agreement's names, whatever their role
 
 
 @dataclass
@@ -144,6 +158,10 @@ def _alike(a: Paper, b: Paper) -> bool:
     x, y = _amount(a), _amount(b)
     return bool(x is not None and y is not None and abs(x - y) < CENT
                 and a.debtors & b.debtors and a.creditors & b.creditors)  # fmt: skip
+
+
+def _to_hud(p: Paper) -> bool:
+    return any(name <= set(k.split()) for k in p.creditors for name in HUD)
 
 
 def _identity(
@@ -240,6 +258,15 @@ def _identity(
             for p in same:
                 if p is not first:
                     g.join(first, p, "same_paper")
+    # a reverse mortgage and the copy of it given to HUD
+    for p in papers:
+        if p.kind != "mortgage" or not _to_hud(p) or None in (p.on, p.signed_on, _amount(p)):
+            continue
+        twins = [q for q in neighbours(p) if q.on == p.on and q.signed_on == p.signed_on
+                 and _amount(q) == _amount(p) and q.debtors and q.debtors == p.debtors
+                 and q.lots == p.lots]  # fmt: skip
+        if len(twins) == 1 and twins[0].creditors and not _to_hud(twins[0]):
+            g.join(twins[0], p, "hud_copy")
     # alike in every way, but nothing ties them
     for p in papers:
         for q in neighbours(p):
@@ -327,6 +354,12 @@ def group(papers: Iterable[Paper], refs: Iterable[tuple[str, str, str]] = ()) ->
                 for m in sorted(assigned.get(to, ())):
                     if m in root:
                         mine.setdefault(root[m], ("assignment", to))
+        if not mine and ag.on is not None and ag.signed_on is not None:
+            with_it = {root[p.uid] for p in owed
+                       if p.kind == "mortgage" and p.on == ag.on and p.signed_on == ag.signed_on
+                       and p.lots & ag.lots and p.debtors & ag.parties}  # fmt: skip
+            if len(with_it) == 1:
+                mine[with_it.pop()] = ("signed_together", ag.uid)
         if not mine:
             continue
         for r in list(mine):
@@ -347,6 +380,13 @@ def group(papers: Iterable[Paper], refs: Iterable[tuple[str, str, str]] = ()) ->
                 clash.add(ag.uid)
             top[r] = ag.uid
         cover[ag.uid] = mine
+
+    def explains(rest: list[str], excess: float) -> bool:
+        """Whether these other open mortgages may be what an agreement states beyond the ones it
+        names: one of them states no amount, or is under an agreement of its own (whose total
+        may have been rolled into this one), or together they reach the excess."""
+        return (any(stated(r) is None or r in top for r in rest)
+                or excess <= sum(map(worth, rest)) + CENT)  # fmt: skip
 
     out: list[Debt] = []
     done: set[str] = set()
@@ -382,6 +422,8 @@ def group(papers: Iterable[Paper], refs: Iterable[tuple[str, str, str]] = ()) ->
             listed.append({"uid": last.uid, "record": last.uid, "same_as": [],
                            "agreement_reason": "agreement"})  # fmt: skip
             amt, owed_total = _amount(last), sum(map(worth, roots))
+            more = amt is not None and amt > owed_total + CENT
+            rest = others(last, roots, None) if more else []
             if last.released or not live:
                 debt.open = False
             elif len(live) < len(roots):
@@ -392,9 +434,11 @@ def group(papers: Iterable[Paper], refs: Iterable[tuple[str, str, str]] = ()) ->
                 debt.note = "two_agreements_same_day"
             elif amt < FAR_LESS * owed_total:
                 debt.note = "agreement_states_far_less"
-            elif amt > owed_total + CENT and others(last, roots, None):
+            elif rest and explains(rest, amt - owed_total):
                 debt.note = "agreement_states_more"
             else:
+                debt.note = "agreement_covers_unheld_loan" if rest else None
+
                 debt.amount, debt.amount_from, debt.unstated = round(amt, 2), last.uid, []
         out.append(debt)
     return out

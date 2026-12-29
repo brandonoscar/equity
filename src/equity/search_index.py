@@ -100,7 +100,7 @@ CREATE TABLE IF NOT EXISTS addresses (
     street_key VARCHAR);
 CREATE TABLE IF NOT EXISTS instruments (
     source_id VARCHAR, instrument_uid VARCHAR, doc_type VARCHAR, doc_type_raw VARCHAR,
-    recorded_on DATE, amount DOUBLE, consideration DOUBLE);
+    recorded_on DATE, amount DOUBLE, consideration DOUBLE, executed_on DATE);
 CREATE TABLE IF NOT EXISTS instrument_parcels (
     source_id VARCHAR, instrument_uid VARCHAR, parcel_uid VARCHAR, method VARCHAR);
 CREATE TABLE IF NOT EXISTS instrument_refs (
@@ -675,6 +675,7 @@ INDEXED: dict[str, tuple[str, dict[str, str], bool]] = {
             "recorded_on": "recorded_on",
             "amount": "coalesce(principal_amount, max_secured_amount)",
             "consideration": "consideration",
+            "executed_on": "executed_on",
         },
         True,
     ),
@@ -1019,6 +1020,8 @@ def connect(db: Path | str = DEFAULT_DB, read_only: bool = False) -> duckdb.Duck
         _migrate(con)
         con.execute(SCHEMA)
         con.execute("ALTER TABLE names ADD COLUMN IF NOT EXISTS name_flag VARCHAR")
+        # the signing date, read by equity.matching.same_debt; filled as sources are indexed
+        con.execute("ALTER TABLE instruments ADD COLUMN IF NOT EXISTS executed_on DATE")
         sync_restricted(con)
         bankruptcy_facts.sync_courts(con)  # the facts read it: today's config/courts.yaml
         _load_nicknames(con)
@@ -1571,7 +1574,8 @@ NEEDED: dict[str, set[str]] = {
                           "assessed_value", "homestead", "valid_from", "superseded_at"},
     "address": {"address_id", "line1", "city", "state", "zip5"},
     "instrument": {"source_id", "instrument_uid", "doc_type", "doc_type_raw", "recorded_on",
-                   "principal_amount", "max_secured_amount", "consideration", "superseded_at"},
+                   "principal_amount", "max_secured_amount", "consideration", "executed_on",
+                   "superseded_at"},
     "instrument_party": {"source_id", "instrument_uid", "party_id", "role", "superseded_at"},
     "instrument_parcel": {"source_id", "instrument_uid", "parcel_uid", "method", "superseded_at"},
     "instrument_ref": {"source_id", "from_uid", "to_uid", "ref_type", "superseded_at"},

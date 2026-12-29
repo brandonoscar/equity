@@ -190,6 +190,65 @@ def test_an_agreement_for_more_than_it_names_is_not_added_to_another_open_loan()
     assert one(group([M2, agreement("A1", "2020-01-05", 95000.0)], GAP)).amount == 95000.0
 
 
+SIGNED = {"signed_on": "2020-01-02"}
+TOGETHER = frozenset(["TESTOWNER ONE", "ALPHATEST BANK"])
+
+
+def test_an_agreement_that_cites_nothing_joins_the_loan_signed_with_it() -> None:
+    gap = loan("M2", "2020-01-05", 5000.0, **SIGNED)
+    whole = agreement("A1", "2020-01-05", 55000.0, parties=TOGETHER, **SIGNED)
+    d = one(group([gap, whole]))
+    assert (d.amount, d.amount_from, d.note) == (55000.0, "A1", None)
+    assert d.papers[0]["agreement_reason"] == "signed_together"
+
+
+@pytest.mark.parametrize("change", [
+    {"signed_on": "2020-01-03"}, {"parties": frozenset(["TESTOWNER TWO"])}, {"lots": ["L2"]},
+    {"signed_on": None}])  # fmt: skip
+def test_an_uncited_agreement_needs_every_tie(change: dict[str, Any]) -> None:
+    gap = loan("M2", "2020-01-05", 5000.0, **SIGNED)
+    whole = agreement("A1", "2020-01-05", 55000.0,
+                      **{"parties": TOGETHER, **SIGNED, **change})  # fmt: skip
+    assert one(group([gap, whole])).amount == 5000.0
+
+
+def test_an_uncited_agreement_signed_with_two_loans_joins_neither() -> None:
+    two = [loan(u, "2020-01-05", 5000.0 * n, **SIGNED) for n, u in enumerate(("M2", "M3"), 1)]
+    whole = agreement("A1", "2020-01-05", 55000.0, parties=TOGETHER, **SIGNED)
+    assert [d.amount for d in group([*two, whole])] == [5000.0, 10000.0]
+
+
+def test_an_agreement_for_more_than_every_open_loan_counts_what_it_states() -> None:
+    # M1 and the named M2 make 100,000: a part of the 300,000 is a loan the record does not hold
+    debts = group([M1, M2, agreement("A1", "2020-01-05", 300000.0)], GAP)
+    assert [d.amount for d in debts] == [60000.0, 300000.0]
+    assert debts[1].note == "agreement_covers_unheld_loan"
+
+
+def test_an_earlier_agreements_total_may_be_inside_a_later_one() -> None:
+    m3 = loan("M3", "2022-01-05", 10000.0)
+    refs = [*GAP, ("A2", "M3", "modifies")]
+    debts = group([M2, agreement("A1", "2020-01-05", 500000.0), m3,
+                   agreement("A2", "2022-01-05", 520000.0)], refs)  # fmt: skip
+    assert [d.amount for d in debts] == [500000.0, 10000.0]  # not 1,020,000
+    assert debts[1].note == "agreement_states_more"
+
+
+@pytest.mark.parametrize(("second", "debts"), [
+    ({"creditors": ["DEVELOPMENT HOUSING SECRETARY URBAN"]}, 1),
+    ({"creditors": ["DEVELOPMENT HOUSING SECRETARY URBAN"], "amount": 90000.0}, 2),
+    ({"creditors": ["OMEGATEST BANK"]}, 2)])  # fmt: skip
+def test_a_reverse_mortgages_copy_to_hud_is_the_same_debt(
+    second: dict[str, Any], debts: int
+) -> None:
+    amount = second.pop("amount", 100000.0)
+    got = group([loan("M1", "2020-01-05", **SIGNED),
+                 loan("M2", "2020-01-05", amount, **SIGNED, **second)])  # fmt: skip
+    assert len(got) == debts
+    if debts == 1:
+        assert reasons(got[0]) == {"hud_copy"} and got[0].amount == 100000.0
+
+
 def test_a_later_agreement_reaches_back_through_an_earlier_one_and_an_assignment() -> None:
     m3 = loan("M3", "2022-01-05", 20000.0)
     refs = [("A1", "M1", "modifies"), ("A1", "M2", "modifies"), ("A2", "S1", "modifies"),
@@ -367,7 +426,8 @@ def _match(tmp: Path, docs: list[tuple[str, str, str, float | None, str | None]]
          [(u, src, t, on, a, x) for u, t, on, a, x in docs])  # fmt: skip
     loans = [d[0] for d in docs if d[1] == "MORTGAGE"]
     part("instrument_party", "instrument_uid VARCHAR, party_id VARCHAR, role VARCHAR",
-         [(u, p, r) for u in loans for p, r in (("b", "borrower"), ("l", "lender"))])  # fmt: skip
+         [(u, p, r) for u in loans for p, r in (("b", "borrower"), ("l", "lender"))]
+         + [(d[0], p, "other") for d in docs if d[1] == "MODIFICATION" for p in "bl"])  # fmt: skip
     part("party", "party_id VARCHAR, raw_name VARCHAR",
          [("b", "TESTOWNER ONE"), ("l", "ALPHATEST BANK")])  # fmt: skip
     part("instrument_parcel", "instrument_uid VARCHAR, parcel_uid VARCHAR",
@@ -404,6 +464,12 @@ def test_the_match_keeps_two_equal_loans_and_names_them(tmp_path: Path) -> None:
         "SELECT debt_maybe_same FROM mortgage_status WHERE instrument_uid = 'm1'"
     ).fetchone()
     assert row == (["m2"],)
+
+
+def test_the_match_counts_an_agreement_signed_with_its_loan(tmp_path: Path) -> None:
+    con = _match(tmp_path, [("m2", "MORTGAGE", "2020-01-05", 5e3, "2020-01-02"),
+                            ("a1", "MODIFICATION", "2020-01-05", 5.5e4, "2020-01-02")])  # fmt: skip
+    assert con.execute(TOTALS).fetchone() == (1, 1, 5.5e4, 5e3, 0, 9.45e5)
 
 
 def test_the_match_counts_the_agreement_and_a_release_of_one_recording(tmp_path: Path) -> None:

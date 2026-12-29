@@ -491,6 +491,7 @@
       "recorded_on": "2025-01-10"
      }
     ],
+    "court_sales_after": [],
     "debt": {
      "agreement": null,
      "agreement_reason": null,
@@ -692,6 +693,7 @@
    "status": "as_recorded",
    "subordinations": []
   },
+  "loans_not_held": [],
   "mortgage_debts": {
    "debts": 1,
    "principal_known": 30000.0,
@@ -1126,6 +1128,7 @@
       "recorded_on": "2025-01-10"
      }
     ],
+    "court_sales_after": [],
     "debt": {
      "agreement": null,
      "agreement_reason": null,
@@ -1327,6 +1330,7 @@
    "status": "as_recorded",
    "subordinations": []
   },
+  "loans_not_held": [],
   "mortgage_debts": {
    "debts": 1,
    "principal_known": 30000.0,
@@ -1813,6 +1817,7 @@
       "recorded_on": "2025-01-10"
      }
     ],
+    "court_sales_after": [],
     "debt": {
      "agreement": null,
      "agreement_reason": null,
