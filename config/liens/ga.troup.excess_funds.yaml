@@ -14,7 +14,7 @@ pdf_engine: pdfminer
 url: https://images-governmentwindow.s3.dualstack.us-east-1.amazonaws.com/resources/sites/troupcountyga/docs/Excess%20Funds%20%26%20Info%2011.30.26.pdf
 link_from:
   page: https://troupcountytax.com/excess-funds.html
-  pattern: 'https://images-governmentwindow\.s3[^"]*/troupcountyga/docs/Excess[^"]*\.pdf'
+  pattern: 'https://images-governmentwindow\.s3\.dualstack\.us-east-1\.amazonaws\.com/[^"]*/troupcountyga/docs/Excess[^"]*\.pdf'
 min_interval_s: 3.0
 header: DATE OF SALE
 pdf_blocks:
