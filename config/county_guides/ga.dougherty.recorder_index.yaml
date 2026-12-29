@@ -1,0 +1,737 @@
+# Dougherty County, Georgia (Albany). What the recorder's index prints, pieces joined by " | ":
+#   LL 0118 LD 02            land lot and land district
+#   LT 50 WINTERWOOD         lot and plat; BLK A LT 22 AVONDALE ACRES with a block; U 19 TUXEDO PLACE a unit
+#   a street address         on about half the loans, one deed in seven, and the county's tax writs ("FIFA#", number, amount, street)
+# The owner list numbers a parcel map/block/parcel, for example 0000S/00012/059. For most plats the last part is only a running number, but
+# in about 60 plats it is the printed lot, always in the same map block: there plat and lot together ARE the parcel number.
+version: 1
+source_id: ga.dougherty.recorder_index
+roll:
+  source_id: ga.dougherty.parcels
+  county: "13095"
+  owners_as_of: 2017-12-08
+  owners_as_of_how: "the last day the list has the buyer of the county's own deeds (--show list-day)"
+tables:
+  # plat, or plat BLK block -> the map block of its parcel numbers. Learned by counting on the tuning half, from papers that print one lot and
+  # have one parcel by their street, or by an owner of one parcel. Kept: 3 or more different lots of one map block where the parcel number ends
+  # in the lot, 9 in 10 of what the rule ties agree with the street, and 4 in 5 with the owner's name.
+  plat: {
+    "ARLINGTON PARK": "000LL/00015", "AUDUBON PLANTATION": "00348/00022", "BEATTIE WOODS": "00357/00005", "BRIARCREST": "00348/00021", "BROOK HOLLOW": "00366/00001",
+    "BROOK HOLLOW PLACE": "00329/00004", "BYRON PLANTATION": "073-2/00002", "CATALINA BEACH ESTATES": "0000W/00002", "CEDAR LAKE": "00366/00002", "CHARITY LANE": "00012/00006",
+    "CLEVELAND HEIGHTS BLK 7": "0000D/00027", "CLUB GARDENS": "00372/00021", "COLLEGE PARK": "00157/00007", "COUNTRY CLUB ESTATES BLK 1": "00238/00044",
+    "COUNTRY CLUB ESTATES BLK 4": "00238/00041", "COUNTRY CLUB ESTATES BLK 5": "00238/00045", "DEVON VILLAGE": "00348/00024", "DOUBLEGATE": "005-2/00000",
+    "DOUBLEGATE TRACE": "005-2/00001", "DOUBLEGATE WOODS": "044-2/00003", "EAGLE TRACE": "0000S/00014", "ESTATE FARMS": "00202/00002", "EVERGREEN": "00059/00001",
+    "FLORARY MERRY ACRES": "000PP/00024", "FOXWOOD": "00180/00004", "HAMPTON EAST": "00186/00002", "HEATHERWOOD TOWNHOUSES": "303-T/00000", "HIDDEN LAKES": "089-2/00000",
+    "HONEYSUCKLE FARMS": "00157/00009", "KENSINGTON GREEN": "0000S/00012", "LAKE PARK C": "0000P/00029", "MCCALL PLACE": "00329/00005", "MEREDYTH VILLAGE": "040-2/00002",
+    "MERRY ACRES WEST": "00350/00006", "MILLSBEE VILLAGE": "040-2/00003", "NINE OAKS": "011-2/00009", "OAKHILL": "044-2/00007", "PINE BLUFF ESTATES": "00138/00011",
+    "PINE BROOK": "00367/00002", "PINE GLEN": "005-1/00000", "PINEBLUFF ESTATES": "00138/00011", "PRETORIA ROAD ACRES": "200-2/00000", "QUAIL RUN": "018-1/00000",
+    "RAWSON CIRCLE": "0000N/00028", "RIVER POINTE PLANTATION": "00135/00002", "ROSEBRIER GARDENS": "00018/00009", "SANBORN": "00156/00002", "SPRINGFIELD": "074-2/00000",
+    "SPRINGHILL ESTATES": "011-2/00000", "ST ANDREWS PLACE": "00372/00020", "ST ANDREWS SQUARE": "044-2/00004", "STONEBRIDGE": "088-2/00002", "SYLVESTER ROAD": "00139/00010",
+    "TOBY ESTATES": "00144/00002", "TUXEDO PLACE": "301-C/00000", "WESLEY HILLS": "075-2/00003", "WEST DOUBLEGATE": "046-2/00000", "WEST TOWN": "00230/00001",
+    "WESTMINISTER PLACE": "00348/00025", "WESTMINSTER PLACE": "00348/00025", "WESTWOOD TOWNHOUSES": "00348/00017", "WESTWOOD VILLAGE": "00348/00018",
+    "WHISPERWOOD HOMES": "00348/00020", "WILDWOOD ESTATES": "00158/00002", "WOODBRIDGE": "00354/00009"}
+  # a plat that lies in two or three map blocks: they are read as one, so a lot number that occurs in both ties nothing
+  joined: {
+    "00120/00002": "00144/00002", "00157/00002": "00157/00007", "00157/00008": "00157/00007", "00186/00003": "00186/00002", "00202/00003": "00202/00002",
+    "00238/00035": "00238/00041", "00238/00040": "00238/00044", "00238/00047": "00238/00041", "00367/00003": "00367/00002", "00372/00022": "00372/00021",
+    "044-2/00005": "044-2/00004", "044-2/00008": "044-2/00003", "088-2/00003": "088-2/00002", "200-2/00001": "200-2/00000"}
+ties:
+  - id: plat_lot
+    kind: number
+    reads_lot: true
+    why: in these plats the parcel number ends in the lot; only papers that print exactly one lot are read
+    document:
+      pattern: "^(?:(?! ?(?:BLK \\S+ )?(?:LT|U) \\S+ \\S)[^|]*\\|)* ?(?:BLK (?P<block>\\S+) )?(?:LT|U) (?P<lot>\\S+) (?P<plat>[^|]+?) ?(?:\\|(?! ?(?:BLK \\S+ )?(?:LT|U) \\S+ \\S)[^|]*)*$"
+      steps:
+        lot: [strip_zeros]
+        plat:
+          - {suffix: {when: ".+", with: " BLK {block}"}}
+          - {table: plat}
+      key: "{plat}/{lot}"
+    roll:
+      fields:
+        code: {from: parid_raw, pattern: "^([^/]+/[^/]+)/[^/]+$", steps: [{table_or_same: joined}]}
+        lot: {from: parid_raw, pattern: "^[^/]+/[^/]+/0*([^/]+)$"}
+      key: "{code}/{lot}"
+  - id: street
+    kind: number
+    why: the printed street address is the address of exactly one parcel; lot pieces are skipped, because plats are named after streets
+    document: &street
+      split: "\\|"
+      skip: "^ ?(?:LT|U|BLK|LL) "
+      pattern: "(?<![\\d.,$#/&-])(?<!\\d & )(?P<street>[1-9]\\d{0,4} (?:(?:[A-Z][A-Z'.-]*|\\d+(?:ST|ND|RD|TH)) ){1,4}?(?:AVE|AVENUE|AV|DR|DRIVE|RD|ROAD|ST|STREET|LN|LANE|CT|COURT|BLV|BLVD|BOULEVARD|CIR|CIRCLE|HWY|HIGHWAY|EXPY|EXP|EXPRESSWAY|WAY|PL|PLACE|TRL|TRAIL|PKW|PKWY|PARKWAY|TER|TERRACE|ALY|ALLEY)(?: SE)?)\\b(?! (?:AVE|AVENUE|AV|DR|DRIVE|RD|ROAD|ST|STREET|LN|LANE|CT|COURT|BLV|BLVD|BOULEVARD|CIR|CIRCLE|HWY|HIGHWAY|EXPY|EXP|EXPRESSWAY|WAY|PL|PLACE|TRL|TRAIL|PKW|PKWY|PARKWAY|TER|TERRACE|ALY|ALLEY)\\b)"
+      steps:
+        street:
+          - street
+          - {replace: {pattern: "\\bBLV$", with: "BLVD"}}
+          - {replace: {pattern: "\\bPKW$", with: "PKWY"}}
+          - {replace: {pattern: "\\bEXP$", with: "EXPY"}}
+          - {replace: {pattern: "\\bKING J DR$", with: "KING JR DR"}}
+          - {replace: {pattern: "^(\\d+) LIBERTY EXPY SE$", with: "\\1 SE LIBERTY EXPY"}}
+          - {replace: {pattern: "\\bTHIRTEENTH\\b", with: "13"}}
+          - {replace: {pattern: "\\bFOURTEENTH\\b", with: "14"}}
+          - {replace: {pattern: "\\bFIFTEENTH\\b", with: "15"}}
+          - {replace: {pattern: "\\bSIXTEENTH\\b", with: "16"}}
+          - {replace: {pattern: "\\bSEVENTEENTH\\b", with: "17"}}
+          - {replace: {pattern: "\\bEIGHTEENTH\\b", with: "18"}}
+          - {replace: {pattern: "\\bNINETEENTH\\b", with: "19"}}
+          - {replace: {pattern: "\\bTWENTIETH\\b", with: "20"}}
+      key: "{street}"
+    roll:
+      fields:
+        street:
+          from: situs_line1
+          steps:
+            - street
+            - {keep: "[1-9]\\d* .+"}
+            - {replace: {pattern: "\\bBLV$", with: "BLVD"}}
+            - {replace: {pattern: "\\bPKW$", with: "PKWY"}}
+            - {replace: {pattern: "\\bEXP$", with: "EXPY"}}
+      key: "{street}"
+  - id: street_bare
+    kind: number
+    why: many papers leave out the N, S, E or W of a street; a number that then fits two parcels ties nothing
+    document: *street
+    roll:
+      fields:
+        street:
+          from: situs_line1
+          steps:
+            - street
+            - {keep: "[1-9]\\d* .+"}
+            - {replace: {pattern: "\\bBLV$", with: "BLVD"}}
+            - {replace: {pattern: "\\bPKW$", with: "PKWY"}}
+            - {replace: {pattern: "\\bEXP$", with: "EXPY"}}
+            - {replace: {pattern: "^(\\d+) [NSEW] ", with: "\\1 "}}
+      key: "{street}"
+  - id: same_lot
+    kind: same_lot
+    why: another paper with exactly the same lots has its parcel by plat_lot or by its street
+    document:
+      # plat names whose lots lie on two parcels: several plats share the name (counted on the tuning half)
+      skip: "(?:LT|U) \\S+ (?:ALBANY GEORGIA PECAN CO|DOUBLEGATE INC|DUNBARTON PLACE|JACKSON HEIGHTS|ST ANDREWS|WEST DOUBLEGATE|WESTWOOD|WINTERWOOD) ?(?:\\||$)"
+      pattern: "^(?P<plat>(?:.*\\| ?)?(?:BLK \\S+ )?(?:LT|U) \\S+ \\S.*)$"
+      steps:
+        plat:  # all lots of the paper as printed, without the other pieces
+          - {replace: {pattern: "(?:^|\\|)(?! ?(?:BLK \\S+ )?(?:LT|U) \\S+ \\S)[^|]*", with: ""}}
+          - {replace: {pattern: "^[| ]+|[| ]+$", with: ""}}
+      key: "{plat}"
+  - id: cited_paper
+    kind: cited
+    doc_types: [RELEASE, ASSIGNMENT]
+    why: a cancellation or assignment lies on the parcel of the loan or writ the county's own cross-reference names
+citations:
+  - {id: stored, stored: true, amount: "\\$([\\d,]+\\.\\d\\d)"}
+checks: []
+not_possible:  # counts are of the tuning half
+  - what: writs and cancellations of writs that print no street
+    why: "12,862 of 27,554 writs: court writs print the court, number and amount; tax writs on mobile homes the make and serial number; others a number
+      and an amount alone. They name no land."
+  - what: cancellations without any text
+    why: "4,105 of 21,488 releases print nothing, and their cross-reference leads to a paper without a parcel or to one the index does not hold (it
+      begins in December 2016)."
+  - what: one lot that no other paper places
+    why: "4,870 of 12,674 deeds and 2,720 of 9,501 loans print one lot, no street, in a plat whose lots are not in the parcel number. The owner list
+      prints neither lot nor plat."
+  - what: papers that print several lots
+    why: "1,645 deeds and 1,102 loans. They are tied only by a street or by another paper with the same lots, never by one of the lots."
+  - what: land lots alone
+    why: "1,238 deeds and 329 loans print a land lot and district and at most a size; many parcels lie in one land lot."
+  - what: plat names that several plats share
+    why: "535 deeds and 222 loans in the plats that same_lot skips."
+  - what: a lot learned from its owner's name (owner_teaches)
+    why: "tested and left out: only 250 of 272 loans agreed with the printed street."
+  - what: an owner check for the tax writs
+    why: "the list's owner names run to 8 December 2017 and the county records tax writs with a street from January to June, so none falls in the six
+      months before that day. The city's delinquent-tax list of September 2025 (ga.albany.delinquent_taxes) names owner and parcel and can test them,
+      but the scorer reads one owner list only."
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-29
+  half: held
+  files: 20
+  documents: 90151
+  first_day: 2017-01-03
+  last_day: 2026-09-30
+  files_checked: 20
+  owners_as_of: 2017-12-08
+  ties:
+    plat_lot:
+      RELEASE:
+        documents: 32404
+        printed: 182
+        one_parcel: 128
+        more_parcels: 0
+        no_single_fit: 1
+        checks:
+          street: {right: 88, of: 89, unknown: 39, chance: 0.0}
+          street_bare: {right: 86, of: 87, unknown: 41, chance: 0.0}
+        verdict: links
+        tested_on: &id001 [MORTGAGE]
+      DEED:
+        documents: 13578
+        printed: 1723
+        one_parcel: 1204
+        more_parcels: 0
+        no_single_fit: 19
+        checks:
+          owner: {right: 42, of: 42, unknown: 12, chance: 0.0}
+          street: {right: 125, of: 126, unknown: 1078, chance: 0.0}
+          street_bare: {right: 123, of: 123, unknown: 1081, chance: 0.0}
+        verdict: links
+        tested_on: *id001
+      MORTGAGE:
+        documents: 9283
+        printed: 1744
+        one_parcel: 1308
+        more_parcels: 0
+        no_single_fit: 29
+        checks:
+          owner: {right: 49, of: 49, unknown: 6, chance: 0.0}
+          street: {right: 1025, of: 1034, unknown: 274, chance: 0.0}
+          street_bare: {right: 999, of: 1008, unknown: 300, chance: 0.0}
+        verdict: links
+      ASSIGNMENT:
+        documents: 4138
+        printed: 166
+        one_parcel: 115
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          street: {right: 84, of: 85, unknown: 30, chance: 0.0}
+          street_bare: {right: 81, of: 83, unknown: 32, chance: 0.0}
+        verdict: links
+        tested_on: *id001
+      AFFIDAVIT:
+        documents: 1411
+        printed: 98
+        one_parcel: 66
+        more_parcels: 0
+        no_single_fit: 3
+        checks:
+          street: {right: 14, of: 14, unknown: 52, chance: 0.0}
+          street_bare: {right: 12, of: 12, unknown: 54, chance: 0.0}
+        verdict: links
+        tested_on: *id001
+      POWER_OF_ATTORNEY:
+        documents: 832
+        printed: 26
+        one_parcel: 16
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          street: {right: 6, of: 6, unknown: 10, chance: 0.0}
+          street_bare: {right: 6, of: 6, unknown: 10, chance: 0.0}
+        verdict: links
+        tested_on: *id001
+      LIS_PENDENS:
+        documents: 468
+        printed: 9
+        one_parcel: 4
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          street: {right: 3, of: 3, unknown: 1, chance: 0.0}
+          street_bare: {right: 3, of: 3, unknown: 1, chance: 0.0}
+        verdict: links
+        tested_on: *id001
+      COURT_ORDER:
+        documents: 448
+        printed: 32
+        one_parcel: 26
+        more_parcels: 0
+        no_single_fit: 1
+        checks:
+          street: {right: 16, of: 16, unknown: 10, chance: 0.0}
+          street_bare: {right: 14, of: 14, unknown: 12, chance: 0.0}
+        verdict: links
+        tested_on: *id001
+      MECHANICS_LIEN:
+        documents: 202
+        printed: 11
+        one_parcel: 8
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          street: {right: 6, of: 6, unknown: 2, chance: 0.0}
+          street_bare: {right: 5, of: 5, unknown: 3, chance: 0.0}
+        verdict: links
+        tested_on: *id001
+      STATUTORY_LIEN:
+        documents: 87
+        printed: 7
+        one_parcel: 7
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          street: {right: 4, of: 6, unknown: 1, chance: 0.0}
+          street_bare: {right: 4, of: 6, unknown: 1, chance: 0.0}
+        verdict: links
+        tested_on: *id001
+    street:
+      RELEASE:
+        documents: 32404
+        printed: 22828
+        one_parcel: 18978
+        more_parcels: 73
+        no_single_fit: 470
+        checks:
+          plat_lot: {right: 88, of: 89, unknown: 18889, chance: 0.0}
+        verdict: possible
+      EXECUTION:
+        documents: 24299
+        printed: 13044
+        one_parcel: 10996
+        more_parcels: 0
+        no_single_fit: 331
+        checks:
+          owner: {right: 0, of: 1, chance: 0.0}
+        verdict: possible
+      DEED:
+        documents: 13578
+        printed: 1930
+        one_parcel: 1405
+        more_parcels: 90
+        no_single_fit: 15
+        checks:
+          owner: {right: 47, of: 48, unknown: 33, chance: 0.0}
+          plat_lot: {right: 125, of: 126, unknown: 1279, chance: 0.0}
+        verdict: possible
+      MORTGAGE:
+        documents: 9283
+        printed: 4547
+        one_parcel: 3932
+        more_parcels: 103
+        no_single_fit: 49
+        checks:
+          owner: {right: 139, of: 142, unknown: 24, chance: 0.0}
+          plat_lot: {right: 1025, of: 1034, unknown: 2898, chance: 0.0}
+        verdict: links
+      ASSIGNMENT:
+        documents: 4138
+        printed: 1668
+        one_parcel: 1356
+        more_parcels: 60
+        no_single_fit: 8
+        checks:
+          plat_lot: {right: 84, of: 85, unknown: 1271, chance: 0.0}
+        verdict: possible
+      AFFIDAVIT:
+        documents: 1411
+        printed: 340
+        one_parcel: 267
+        more_parcels: 6
+        no_single_fit: 3
+        checks:
+          plat_lot: {right: 14, of: 14, unknown: 253, chance: 0.0}
+        verdict: possible
+      POWER_OF_ATTORNEY:
+        documents: 832
+        printed: 54
+        one_parcel: 44
+        more_parcels: 2
+        no_single_fit: 0
+        checks:
+          plat_lot: {right: 6, of: 6, unknown: 38, chance: 0.0}
+        verdict: possible
+      LIS_PENDENS:
+        documents: 468
+        printed: 179
+        one_parcel: 133
+        more_parcels: 0
+        no_single_fit: 4
+        checks:
+          plat_lot: {right: 3, of: 3, unknown: 130, chance: 0.0}
+        verdict: possible
+      COURT_ORDER:
+        documents: 448
+        printed: 178
+        one_parcel: 133
+        more_parcels: 5
+        no_single_fit: 3
+        checks:
+          plat_lot: {right: 16, of: 16, unknown: 117, chance: 0.0}
+        verdict: possible
+      RESTRICTIVE_COVENANT:
+        documents: 382
+        printed: 255
+        one_parcel: 183
+        more_parcels: 2
+        no_single_fit: 24
+        checks: {}
+        verdict: possible
+      EASEMENT:
+        documents: 252
+        printed: 34
+        one_parcel: 26
+        more_parcels: 0
+        no_single_fit: 1
+        checks: {}
+        verdict: possible
+      MECHANICS_LIEN:
+        documents: 202
+        printed: 111
+        one_parcel: 79
+        more_parcels: 0
+        no_single_fit: 4
+        checks:
+          plat_lot: {right: 6, of: 6, unknown: 73, chance: 0.0}
+        verdict: possible
+      STATUTORY_LIEN:
+        documents: 87
+        printed: 34
+        one_parcel: 21
+        more_parcels: 1
+        no_single_fit: 0
+        checks:
+          plat_lot: {right: 4, of: 6, unknown: 15, chance: 0.0}
+        verdict: possible
+      LEASE:
+        documents: 41
+        printed: 12
+        one_parcel: 10
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+    street_bare:
+      RELEASE:
+        documents: 32404
+        printed: 22828
+        one_parcel: 16923
+        more_parcels: 61
+        no_single_fit: 567
+        checks:
+          plat_lot: {right: 86, of: 87, unknown: 16836, chance: 0.0}
+        verdict: possible
+      EXECUTION:
+        documents: 24299
+        printed: 13044
+        one_parcel: 9453
+        more_parcels: 0
+        no_single_fit: 342
+        checks: {}
+        verdict: possible
+      DEED:
+        documents: 13578
+        printed: 1930
+        one_parcel: 1277
+        more_parcels: 75
+        no_single_fit: 25
+        checks:
+          owner: {right: 43, of: 43, unknown: 27, chance: 0.0}
+          plat_lot: {right: 123, of: 123, unknown: 1154, chance: 0.0}
+        verdict: possible
+      MORTGAGE:
+        documents: 9283
+        printed: 4547
+        one_parcel: 3584
+        more_parcels: 81
+        no_single_fit: 54
+        checks:
+          owner: {right: 128, of: 131, unknown: 23, chance: 0.0}
+          plat_lot: {right: 999, of: 1008, unknown: 2576, chance: 0.0}
+        verdict: links
+      ASSIGNMENT:
+        documents: 4138
+        printed: 1668
+        one_parcel: 1232
+        more_parcels: 54
+        no_single_fit: 11
+        checks:
+          plat_lot: {right: 81, of: 83, unknown: 1149, chance: 0.0}
+        verdict: possible
+      AFFIDAVIT:
+        documents: 1411
+        printed: 340
+        one_parcel: 257
+        more_parcels: 6
+        no_single_fit: 3
+        checks:
+          plat_lot: {right: 12, of: 12, unknown: 245, chance: 0.0}
+        verdict: possible
+      POWER_OF_ATTORNEY:
+        documents: 832
+        printed: 54
+        one_parcel: 42
+        more_parcels: 2
+        no_single_fit: 0
+        checks:
+          plat_lot: {right: 6, of: 6, unknown: 36, chance: 0.0}
+        verdict: possible
+      LIS_PENDENS:
+        documents: 468
+        printed: 179
+        one_parcel: 120
+        more_parcels: 0
+        no_single_fit: 5
+        checks:
+          plat_lot: {right: 3, of: 3, unknown: 117, chance: 0.0}
+        verdict: possible
+      COURT_ORDER:
+        documents: 448
+        printed: 178
+        one_parcel: 126
+        more_parcels: 4
+        no_single_fit: 3
+        checks:
+          plat_lot: {right: 14, of: 14, unknown: 112, chance: 0.0}
+        verdict: possible
+      RESTRICTIVE_COVENANT:
+        documents: 382
+        printed: 255
+        one_parcel: 183
+        more_parcels: 2
+        no_single_fit: 26
+        checks: {}
+        verdict: possible
+      EASEMENT:
+        documents: 252
+        printed: 34
+        one_parcel: 22
+        more_parcels: 0
+        no_single_fit: 1
+        checks: {}
+        verdict: possible
+      MECHANICS_LIEN:
+        documents: 202
+        printed: 111
+        one_parcel: 66
+        more_parcels: 0
+        no_single_fit: 4
+        checks:
+          plat_lot: {right: 5, of: 5, unknown: 61, chance: 0.0}
+        verdict: possible
+      STATUTORY_LIEN:
+        documents: 87
+        printed: 34
+        one_parcel: 15
+        more_parcels: 1
+        no_single_fit: 0
+        checks:
+          plat_lot: {right: 4, of: 6, unknown: 9, chance: 0.0}
+        verdict: possible
+      LEASE:
+        documents: 41
+        printed: 12
+        one_parcel: 6
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+    same_lot:
+      RELEASE:
+        documents: 32404
+        printed: 847
+        one_parcel: 261
+        more_parcels: 0
+        no_single_fit: 5
+        checks:
+          plat_lot: {right: 112, of: 112, unknown: 149, chance: 0.0}
+          street: {right: 182, of: 182, unknown: 79, chance: 0.0}
+          street_bare: {right: 179, of: 179, unknown: 82, chance: 0.0}
+        verdict: links
+      EXECUTION:
+        documents: 24299
+        printed: 18
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      DEED:
+        documents: 13578
+        printed: 10159
+        one_parcel: 2651
+        more_parcels: 0
+        no_single_fit: 56
+        checks:
+          owner: {right: 88, of: 96, unknown: 27, chance: 0.0}
+          plat_lot: {right: 1060, of: 1060, unknown: 1591, chance: 0.0}
+          street: {right: 479, of: 482, unknown: 2169, chance: 0.0}
+          street_bare: {right: 458, of: 460, unknown: 2191, chance: 0.0}
+        verdict: links
+      MORTGAGE:
+        documents: 9283
+        printed: 6972
+        one_parcel: 2474
+        more_parcels: 0
+        no_single_fit: 47
+        checks:
+          owner: {right: 90, of: 94, unknown: 12, chance: 0.0}
+          plat_lot: {right: 1184, of: 1184, unknown: 1290, chance: 0.0}
+          street: {right: 2007, of: 2023, unknown: 451, chance: 0.0}
+          street_bare: {right: 1937, of: 1956, unknown: 518, chance: 0.0}
+        verdict: links
+      ASSIGNMENT:
+        documents: 4138
+        printed: 1266
+        one_parcel: 370
+        more_parcels: 0
+        no_single_fit: 9
+        checks:
+          plat_lot: {right: 108, of: 108, unknown: 262, chance: 0.0}
+          street: {right: 289, of: 290, unknown: 80, chance: 0.0}
+          street_bare: {right: 270, of: 272, unknown: 98, chance: 0.0}
+        verdict: links
+      AFFIDAVIT:
+        documents: 1411
+        printed: 501
+        one_parcel: 157
+        more_parcels: 0
+        no_single_fit: 3
+        checks:
+          plat_lot: {right: 60, of: 60, unknown: 97, chance: 0.0}
+          street: {right: 57, of: 57, unknown: 100, chance: 0.0}
+          street_bare: {right: 57, of: 57, unknown: 100, chance: 0.0}
+        verdict: possible
+      POWER_OF_ATTORNEY:
+        documents: 832
+        printed: 82
+        one_parcel: 44
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          plat_lot: {right: 15, of: 15, unknown: 29, chance: 0.0}
+          street: {right: 19, of: 19, unknown: 25, chance: 0.0}
+          street_bare: {right: 19, of: 19, unknown: 25, chance: 0.0}
+        verdict: possible
+      LIS_PENDENS:
+        documents: 468
+        printed: 320
+        one_parcel: 45
+        more_parcels: 0
+        no_single_fit: 4
+        checks:
+          plat_lot: {right: 4, of: 4, unknown: 41, chance: 0.0}
+          street: {right: 37, of: 37, unknown: 8, chance: 0.0}
+          street_bare: {right: 36, of: 36, unknown: 9, chance: 0.0}
+        verdict: possible
+      COURT_ORDER:
+        documents: 448
+        printed: 281
+        one_parcel: 50
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          plat_lot: {right: 19, of: 19, unknown: 31, chance: 0.0}
+          street: {right: 34, of: 35, unknown: 15, chance: 0.0}
+          street_bare: {right: 31, of: 32, unknown: 18, chance: 0.0}
+        verdict: possible
+      RESTRICTIVE_COVENANT:
+        documents: 382
+        printed: 16
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      EASEMENT:
+        documents: 252
+        printed: 18
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      MECHANICS_LIEN:
+        documents: 202
+        printed: 67
+        one_parcel: 13
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          plat_lot: {right: 7, of: 7, unknown: 6, chance: 0.0}
+          street: {right: 8, of: 8, unknown: 5, chance: 0.0}
+          street_bare: {right: 7, of: 7, unknown: 6, chance: 0.0}
+        verdict: possible
+      STATUTORY_LIEN:
+        documents: 87
+        printed: 41
+        one_parcel: 8
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          plat_lot: {right: 7, of: 7, unknown: 1, chance: 0.0}
+          street: {right: 4, of: 6, unknown: 2, chance: 0.0}
+          street_bare: {right: 4, of: 6, unknown: 2, chance: 0.0}
+        verdict: possible
+      LEASE:
+        documents: 41
+        printed: 9
+        one_parcel: 2
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+    cited_paper:
+      RELEASE:
+        documents: 32404
+        printed: 32360
+        one_parcel: 16492
+        more_parcels: 40
+        no_single_fit: 0
+        checks:
+          plat_lot: {right: 57, of: 57, unknown: 16435, chance: 0.0}
+          street: {right: 14453, of: 14474, unknown: 2018, chance: 0.0}
+          street_bare: {right: 12390, of: 12408, unknown: 4084, chance: 0.0}
+          same_lot: {right: 147, of: 147, unknown: 16345, chance: 0.0}
+        verdict: links
+      ASSIGNMENT:
+        documents: 4138
+        printed: 2967
+        one_parcel: 442
+        more_parcels: 15
+        no_single_fit: 0
+        checks:
+          plat_lot: {right: 18, of: 18, unknown: 424, chance: 0.0}
+          street: {right: 159, of: 160, unknown: 282, chance: 0.0}
+          street_bare: {right: 148, of: 149, unknown: 293, chance: 0.0}
+          same_lot: {right: 60, of: 61, unknown: 381, chance: 0.0}
+        verdict: links
+  first_rule:
+    RELEASE: {documents: 32404, tied: 21612, cited_paper: 861, plat_lot: 128, same_lot: 43, street: 18962, street_bare: 1618}
+    EXECUTION: {documents: 24299, tied: 11954, street: 10996, street_bare: 958}
+    DEED: {documents: 13578, tied: 3915, plat_lot: 1204, same_lot: 1207, street: 1369, street_bare: 135}
+    MORTGAGE: {documents: 9283, tied: 4529, plat_lot: 1308, same_lot: 188, street: 2999, street_bare: 34}
+    ASSIGNMENT: {documents: 4138, tied: 1789, cited_paper: 263, plat_lot: 115, same_lot: 42, street: 1329, street_bare: 40}
+    AFFIDAVIT: {documents: 1411, tied: 393, plat_lot: 66, same_lot: 50, street: 258, street_bare: 19}
+    POWER_OF_ATTORNEY: {documents: 832, tied: 72, plat_lot: 16, same_lot: 16, street: 40}
+    LIS_PENDENS: {documents: 468, tied: 170, plat_lot: 4, same_lot: 7, street: 130, street_bare: 29}
+    COURT_ORDER: {documents: 448, tied: 178, plat_lot: 26, same_lot: 8, street: 122, street_bare: 22}
+    RESTRICTIVE_COVENANT: {documents: 382, tied: 189, street: 185, street_bare: 4}
+    EASEMENT: {documents: 252, tied: 27, same_lot: 1, street: 26}
+    MECHANICS_LIEN: {documents: 202, tied: 87, plat_lot: 8, same_lot: 4, street: 73, street_bare: 2}
+    STATUTORY_LIEN: {documents: 87, tied: 24, plat_lot: 7, same_lot: 1, street: 16}
+    LEASE: {documents: 41, tied: 12, same_lot: 2, street: 10}
+  citations:
+    stored:
+      RELEASE:
+        documents: 32404
+        printed: 32360
+        found: 23249
+        several: 0
+        checks:
+          same_name: {right: 2691, of: 2729, unknown: 20291, chance: 0.0007}
+          any_name: {right: 22944, of: 23018, unknown: 2, chance: 0.0013}
+          amount: {right: 18378, of: 18511, unknown: 4509, chance: 0.0002}
+        verdict: links
+      EXECUTION:
+        documents: 24299
+        printed: 3267
+        found: 894
+        several: 0
+        checks:
+          same_name: {right: 724, of: 730, unknown: 150, chance: 0.0}
+          any_name: {right: 877, of: 880, chance: 0.0667}
+          amount: {right: 667, of: 730, unknown: 150, chance: 0.0}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 4138
+        printed: 2967
+        found: 940
+        several: 0
+        checks:
+          any_name: {right: 813, of: 829, chance: 0.0173}
+        verdict: links

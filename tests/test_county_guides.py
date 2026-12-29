@@ -160,6 +160,8 @@ def test_steps(steps: list[Any], text: str, want: str | None) -> None:
     ({"ties": [{"id": "x", "kind": "cited", "doc_types": ["RELEASE"]}]}, "needs citations"),
     ({"ties": [{"id": "x", "kind": "lot_in_number", "document": {"pattern": "(?P<lot>.)"}}]},
      "group named plat"),
+    ({"ties": [NUMBER | {"reads_lot": "no"}]}, "true, on the kind number only"),
+    ({"ties": [NUMBER | {"kind": "same_lot", "reads_lot": True}]}, "on the kind number only"),
 ])  # fmt: skip
 def test_a_guide_that_is_not_well_formed_is_refused(change: dict[str, Any], message: str) -> None:
     good: dict[str, Any] = {**HEAD, "ties": [NUMBER]}
@@ -245,6 +247,26 @@ def test_the_list_s_own_last_deed(tmp_path: Path) -> None:
         "one": ("1",), "both": ("2", "3")}  # fmt: skip
 
 
+def test_a_column_that_is_empty_in_a_whole_file_is_not_in_it(tmp_path: Path) -> None:
+    """Colorado's list has no street, some indexes print no text on a whole day."""
+
+    def without(row: dict[str, Any], *gone: str) -> dict[str, Any]:
+        return {k: v for k, v in row.items() if k not in gone}
+
+    row = {"parcel_uid": "99001-1", "parid_raw": "1", "superseded_at": None}
+    _part(tmp_path, ROLL, "parcel", [row])
+    _part(tmp_path, ROLL, "owner_snapshot", [
+        {"parcel_uid": "99001-1", "party_id": "p", "observed_on": "2026-06-30"}])  # fmt: skip
+    _part(tmp_path, ROLL, "address", [{"address_id": "a", "city": "TESTTOWN"}])
+    _part(tmp_path, REC, "instrument", [_doc("a", "Parcel: 1")], 1)
+    _part(tmp_path, REC, "instrument", [
+        without(_doc("b"), "legal_desc_raw", "book", "page", "instrument_number")], 2)  # fmt: skip
+    by_street = {"id": "street", "kind": "number", "document": {"pattern": "(?P<s>.+)"},
+                 "roll": {"fields": {"s": {"from": "situs_line1"}}}}  # fmt: skip
+    deed = {"id": "deed", "kind": "list_deed"}
+    assert _tied(tmp_path, _guide([deed, by_street, NUMBER])) == {"a": ("1",)}
+
+
 CITES = {"citations": [{"id": "page", "document": {"pattern": r"OR (?P<book>\d+)/(?P<page>\d+)"},
                         "doc_types": {"RELEASE": "releases"}, "finds": ["MORTGAGE"]}]}  # fmt: skip
 
@@ -321,6 +343,17 @@ def test_shares_can_come_from_the_spread_files_alone(tmp_path: Path) -> None:
     _part(tmp_path, REC, "instrument", [_doc(f"b{i}", "nothing") for i in range(20)], 3)
     row = _score(tmp_path, _guide([NUMBER]), shares_from=["00001.parquet"]).report()
     assert row["ties"]["printed"]["DEED"]["documents"] == 20 and row["files_checked"] == 2
+
+
+def test_a_type_that_the_spread_files_do_not_have_is_printed_too(tmp_path: Path) -> None:
+    _roll(tmp_path, [_parcel("1")])
+    _part(tmp_path, REC, "instrument", [_doc("loan", "Parcel: 1", "MORTGAGE", place="50/7")], 1)
+    _part(tmp_path, REC, "instrument", [
+        _doc(f"r{i}", "OR 50/7", "RELEASE") for i in range(20)], 3)  # fmt: skip
+    s = _score(tmp_path, _guide([NUMBER], **CITES), shares_from=["00001.parquet"])
+    report = s.report()
+    assert report["citations"]["page"]["RELEASE"]["documents"] == 0
+    assert any("RELEASE" in line and "printed 0.0%" in line for line in score.lines(report))
 
 
 @pytest.mark.parametrize(("name", "other", "want"), [
@@ -541,6 +574,14 @@ def test_a_spouse_on_the_list_is_neither_right_nor_wrong(tmp_path: Path) -> None
     assert got == [None, True, None, False, False]
 
 
+def test_a_listed_name_of_punctuation_alone_is_no_name(tmp_path: Path) -> None:
+    _roll(tmp_path, [_parcel("1", "|"), _parcel("2", "TESTOWNER, HUGO"), _parcel("3", "...")])
+    _part(tmp_path, REC, "instrument", [_doc("m", "Parcel: 1", "MORTGAGE")])
+    _people(tmp_path, [("m", "borrower", "TESTOWNER, HUGO")])
+    s = _score(tmp_path, _guide([NUMBER]))
+    assert [s.judge_owner(s.docs[0], f"99001-{n}") for n in "123"] == [None, True, None]
+
+
 def test_a_number_that_passes_on_one_type_is_read_the_same_on_the_others() -> None:
     def row(verdict: str, right: int, of: int) -> dict[str, Any]:
         return {"verdict": verdict, "checks": {"owner": {"right": right, "of": of}} if of else {}}
@@ -618,6 +659,20 @@ def test_only_measured_number_rules_are_written(tmp_path: Path, config: Path) ->
         assert json.loads(got[0][3])["rule"] == "county_guide.printed@1"
 
 
+def test_a_number_built_from_a_printed_lot_waits_for_the_owner(
+    tmp_path: Path, config: Path
+) -> None:
+    """The same rule with the same verdict: written, and not once it is marked reads_lot."""
+    lake = tmp_path / "lake"
+    _roll(lake, [_parcel("1")])
+    _part(lake, REC, "instrument", [_doc("a", "Parcel: 1")])
+    ties = {"printed": {"DEED": {"verdict": "links"}}}
+    for rule, n in ((NUMBER, 1), (NUMBER | {"reads_lot": True}, 0)):
+        _write_guide(config, [rule], measured={"ties": ties})
+        cg.run(lake, [REC], log=lambda _: None)
+        assert len(list((lake / REC / "instrument_parcel").glob(cg.FILE))) == n
+
+
 def test_a_measured_citation_writes_the_paper_it_ends(tmp_path: Path, config: Path) -> None:
     lake = tmp_path / "lake"
     _roll(lake, [_parcel("1"), _parcel("2")])
@@ -679,4 +734,5 @@ def test_saving_replaces_the_measured_block_only(tmp_path: Path, config: Path) -
 
 def test_every_guide_in_the_repo_is_well_formed() -> None:
     for guide in cg.all_guides():
-        assert guide.ties, guide.source_id
+        # some indexes print no land at all, only the paper a release pays off
+        assert guide.ties or guide.citations, guide.source_id

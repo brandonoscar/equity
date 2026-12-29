@@ -1,0 +1,301 @@
+# How Horry County, SC prints the parcel on a recorded document. Format: docs/county_guides.md.
+# The index has a book series, a book and a page, and a line of text; no document number.
+#   deeds since mid 2020    the clerk also types the parcel number, 11 digits, as the owner list has it
+#   since 2007              LOT 42 BLK 5 TS SOCASTEE SUB <PLAT NAME>
+#                           BLD 28 HPR <CONDOMINIUM> U/APT/CONDO 101 CITY NORTH MYRTLE BEACH
+#                           LOT 209 WK 31 HPR <RESORT>      (one week a year of a unit: a time share)
+#   1984 to 2006            LT 27 BLK 18 <PLAT NAME> SECT SOC TS,  U 14-A <CONDOMINIUM> HPR
+#   satisfactions           no text since 2007, only CANCELLED <day> from 1988 to 2006
+# A mortgage never carries the parcel number, so it takes the lot of the deeds that do.
+version: 1
+source_id: sc.horry.recorder_index
+roll:
+  source_id: sc.horry.parcels
+  county: "45051"
+  owners_as_of: 2026-11-20
+  owners_as_of_how: the last day the list has the buyer on nearly all of the county's own deeds (--show list-day)
+tables:
+  # Plats that use a lot or unit number twice (sections, phases or buildings the clerk does not print):
+  # their lots are not read. Learned on the even files from 73,965 deeds that print one lot and have one
+  # parcel: a plat is here when at least one in four of its lots printed by two deeds or more lies on
+  # different parcels. Words in alphabetical order, without a final S.
+  repeats: {
+    2 PLANTATION TIDEWATER: "-", 21 CITY GARDEN TERRACE WOODLAND: "-", 57TH PLACE: "-", 7 COURSE GOLF: "-",
+    707 MEADOW: "-", A CITY GARDEN NORTH: "-", A GRANDE TOUR VILLA WORLD: "-", ACRE BLYNN: "-",
+    ACRE SANDY: "-", ADDISON: "-", ALL LANDING SAINT: "-", ARROWHEAD STARRPOINT VILLAGE: "-",
+    ATLANTIC BEACH: "-", AVERY WOOD: "-", BAY OAK: "-", BAY PORTER: "-", BEACH COURSE GOLF MYRTLE: "-",
+    BEACH D III MYRTLE PLACE: "-", BEACH GATE SURFSIDE: "-", BEACH HILL WINDY: "-",
+    BEACH III L MYRTLE PLACE: "-", BEACH III MYRTLE PLACE: "-", BEACH J PLACE: "-", BEACH L PLACE: "-",
+    BEACH MYRTLE NATIONAL SOUTHCREEK: "-", BEACH MYRTLE PLACE SUMMER: "-", BEACH OCEAN PINE SURFSIDE: "-",
+    BEACH SURFSIDE: "-", BEACHSIDE KEYE OCEAN VILLA: "-", BELLA VITA: "-", BELLE GROVE PLANTATION: "-",
+    BELLE HARBOR: "-", BENT ESTATE OAK: "-", BIRCH COPPICE N: "-", BRIARCLIFFE VILLA WATERFRONT: "-",
+    BRIDGE CREEK: "-", BRIDGECREEK: "-", BUCK CREEK GOLF PLANTATION: "-", BUCKWOOD: "-",
+    CAROLINA CENTER COMMERCIAL FOREST: "-", CAROLINA FOREST SOUTHGATE: "-", CAROLINA KEYS: "-",
+    CAROLINA LAKE: "-", CHANNEL MARKER: "-", CHASE MEADOW: "-", CHELSEA HOUSE: "-", CHICORA: "-",
+    CIMERRON PLANTATION: "-", CITY GARDEN: "-", CITY GARDEN NORTH: "-", CLAY POND VILLAGE: "-",
+    CLUB FISH GLEN GOLF SHAFTESBURY: "-", CLUB INTERNATIONAL LINK: "-", COASTAL HEIGHT: "-",
+    COLONY JAMESTOWNE: "-", COLONY SUN: "-", COMMON MARKET: "-", COUNTRY MANOR: "-", COURTYARD YARDARM: "-",
+    CREEK HARBOUR PRINCE: "-", CREEK PINE: "-", CYPRES KEYE: "-", DEERFIELD: "-", DEVELOPMENT LAKE SHORE: "-",
+    DEVELOPMENT LEGEND: "-", DIAMOND: "-", DUNE GRANDE PROMENADE: "-", DUNE GRANDE VILLAGE: "-", DUNESIDE: "-",
+    EDEN SPRING: "-", EGRET POINTE: "-", ELMHURST: "-", EVAN PARK: "-", FERN RIDGE: "-", FLORAL LAKE: "-",
+    FOREST GLEN: "-", FOREST OAK: "-", FOX HORN: "-", FOX LANDING SILVER: "-", FREEWOOD PARK: "-",
+    GARAGE MAGNOLIA POINTE: "-", GATE: "-", GLADE: "-", GLENMOOR: "-", GLENN MEADOW: "-",
+    GOLF II O OAKS RESORT RIVER TENNI: "-", GRAND TOUR VILLA WORLD: "-", GRANDE TOUR VILLA WORLD: "-",
+    GRANT KING VILLA: "-", GREEN ISLAND: "-", GREEN LAKE PRESERVE: "-", GREEN SHAFTESBURY: "-", GROVE OAK: "-",
+    HARBOR PELICAN: "-", HARBOUR QUEEN: "-", HEIGHT OAKLAND: "-", HOLLOW PINE: "-", HUNTER LANDING RIDGE: "-",
+    HUNTER PLANTATION RIDGE: "-", III PALM VILLA: "-", INC SUNVILLA: "-", INLAND SAND: "-",
+    JAMESTOWNE LANDING: "-", LAKE: "-", LAKE WEST: "-", LAKEWOOD: "-", LEGEND: "-", LITTLE RIVER VILLAGE: "-",
+    MAISON MER SUR: "-", MARSH SEA: "-", MIDLAND: "-", MIDWAY VILLAGE: "-", MYRTLE TRACE: "-", NEW: "-",
+    NORTH VILLAGE: "-", OAKS: "-", OAKS OCEAN PLANTATION: "-", OLD SAVANNAH: "-", PARK RICHMOND: "-",
+    PARK SANDRIDGE: "-", PARK TURNBERRY: "-", PECAN PLACE: "-", PINEWOOD: "-", PLANTATION WILDERNES: "-",
+    REFLECTION: "-", RIVERTOWN ROW: "-", STERLING VILLAGE: "-", STONEBRIDGE: "-", STONO VILLAGE: "-",
+    SURF WIND: "-", VILLAGE WOODLAKE: "-", WATERWAY: "-", WILLOW: "-", WOODLAKE: "-"
+  }
+ties:
+  - id: stored_number
+    kind: stored
+    fact: number
+    why: the parcel number the clerk types on nearly every deed since mid 2020, and on nothing else
+  - id: deed_page
+    kind: number
+    why: >-
+      the list prints the book and page of the last deed of nine parcels in ten. By number and for deeds
+      only, because mortgage books and deed books use the same numbers (book 4567 is in both series), and
+      a last_deed that shares its book and page with a mortgage ties nothing
+    doc_types: [DEED]
+    document: {from: book_page, pattern: '^0*(?P<b>\d+)/0*(?P<p>\d+)$', key: '{b}/{p}'}
+    roll: {fields: {n: {from: deed, steps: [{replace: {pattern: '(^|/)0+', with: '\1'}}]}}, key: '{n}'}
+  - id: last_deed
+    kind: list_deed
+    why: a deed of several parcels
+    doc_types: [DEED]
+  - id: same_lot
+    kind: same_lot
+    why: the only way to a mortgage's parcel. The full index teaches far more lots than a sample does
+    document:
+      skip: '\bWKS?\b|\bWEEKS?\b|\bTIME ?SHARES?\b|\bSEVERAL\b|\bVARIOUS\b|\bUNITS\b|\bLOT \S+ (?:&|AND) \d'
+      pattern: '^(?=(?P<plat>.))(?=(?P<lot>.))(?P<n>.+)$'
+      steps:
+        n:
+          - {replace: {pattern: 'U/APT/CONDO', with: ' UNIT '}}
+          - {replace: {pattern: "['.]", with: ''}}
+          - {replace: {pattern: '(\d)(?=[A-Z]{4,})', with: '\1 '}}
+          - {replace: {pattern: '\bAC \d+\b', with: ' '}}
+          - {replace: {pattern: '(\d)-([A-Z])\b', with: '\1\2'}}
+          - {replace: {pattern: '\b([A-Z])-(\d)', with: '\1\2'}}
+          - {replace: {pattern: '[^A-Z0-9]+', with: ' '}}
+          - {replace: {pattern: '\bTS (?:SOCASTEE|CONWAY|LITTLE RIVER|DOGWOOD NECK|SIMPSON CREEK|GALIVANTS FERRY|BUCKS|DOG ?BLUFF|BAYBORO|GREEN SEA|FLOYDS)\b', with: ' '}}
+          - {replace: {pattern: '\b(?:IN )?(?:SOCASTEE|SOC|CONWAY|CWY|CY|LITTLE RIVER|LR|L R|DOGWOOD NECK|DGWD (?:NECK|NK)|SIMPSON (?:CREEK|CRK)|SIMP CRK|GALIVANTS FERRY|BUCKS|DOG ?BLUFF|BAYBORO|GREEN SEA|FLOYDS) (?:TS|TOWNSHIP)\b', with: ' '}}
+          - {replace: {pattern: '\b(?:CITY|TOWN) (?:OF )?(?:NORTH MYRTLE BEACH|MYRTLE BEACH|CONWAY|LORIS|AYNOR|LONGS|SURFSIDE BEACH)\b', with: ' '}}
+          - {replace: {pattern: '(?<=[A-Z]{3}) (?:NORTH )?MYRTLE BEACH ?$', with: ' '}}
+          - {replace: {pattern: '\b(?:AND )?(?:MOBILE|MANUFACTURED|MFG|MFD) HOME\b', with: ' '}}
+          - {replace: {pattern: '\b(?:LTS?|LOTS)\b', with: 'LOT'}}
+          - {replace: {pattern: '\b(?:BLOCK|BK)\b', with: 'BLK'}}
+          - {replace: {pattern: '\b(?:BLDG|BUILDING)\b', with: 'BLD'}}
+          - {replace: {pattern: '\b(?:UN|U|APT|DWE?L)(?: NO)?\b(?= [A-Z]?\d)', with: 'UNIT'}}
+          - {replace: {pattern: '\bPHASE\b', with: 'PH'}}
+          - {replace: {pattern: '\b(?:SUB|SUBD|SUBDIVISION|SD|HPR|REGIME|CONDOS?|CONDOMINIUMS?|SECTION|SECT|SEC|THE|AT|OF|IN|ON|AND|PARCEL)\b', with: ' '}}
+          - {replace: {pattern: '\bUNIT +([A-Z]) +(\d+[A-Z]?)\b', with: 'UNIT \1\2'}}
+          - {replace: {pattern: '\bUNIT +(\d{1,4}) +(\d{1,4}[A-Z]?)\b', with: 'BLD \1 UNIT \2'}}
+          - {replace: {pattern: '\b(LOT|BLK|BLD|UNIT|PH) +(?=[A-Z0-9])', with: '\1'}}
+          - {replace: {pattern: '\bBLD([A-Z]|\d+)\b(.*)\bUNIT\1(\d+[A-Z]?)\b', with: '\2UNIT\1\3'}}
+          - {replace: {pattern: '\bBLD([A-Z])\b(.*)\bUNIT(\d+[A-Z]?)\b', with: '\2UNIT\1\3'}}
+        plat:
+          - {prefix: {when: '.+', with: '{n}#'}}
+          - {replace: {pattern: '#.*$', with: ''}}
+          - {replace: {pattern: '\b(?:LOT|BLK|BLD|UNIT|PH)[A-Z0-9]+\b', with: ' '}}
+          - {replace: {pattern: '\b([A-Z]{4,})S\b', with: '\1'}}
+          - {replace: {pattern: '\b(?:LOT|BLK|BLD|UNIT|PH)\b', with: ' '}}
+          - words
+          - {table_or_same: repeats}
+          - {keep: '(?!.*\b(?:TS|TRACT|PORTION|REMAINDER)\b).*\b[A-Z]{3,}\b.*'}
+        lot:
+          - {prefix: {when: '.+', with: '{n}#'}}
+          - {replace: {pattern: '#.*$', with: ''}}
+          - {replace: {pattern: '\b(?!(?:LOT|BLK|BLD|UNIT|PH)[A-Z0-9])[A-Z0-9]+\b', with: ' '}}
+          - words
+          - {keep: '.*\b(?:LOT[A-Z]?\d|UNIT[A-Z0-9]).*'}
+      key: '{plat}|{lot}'
+citations: []
+checks: []
+# Counts below: 16,676 documents in 47 files spread over 1973 to 2024 (even files).
+not_possible:
+  - what: the parcel of a satisfaction, and the loan it pays off
+    why: >-
+      3,731 satisfactions: 2,804 have no text, 683 only the day of the cancellation, 14 name a book and
+      page. Nothing else is stored but the names
+  - what: the parcel or the loan of an assignment, a modification or a subordination
+    why: text on 221 of 447, nearly always a lender's name or a note; 6 of them name a book and page
+  - what: liens of an owners' association, state and federal tax liens
+    why: text on 1 of 1,495
+  - what: time shares
+    why: >-
+      1,328 of 4,702 deeds and 456 of 3,606 mortgages print a week of a unit. The owner list has no parcel
+      for a week
+  - what: mortgages before 2007 that are not mortgages
+    why: >-
+      423 of the 1,809 rows coded MORTGAGE before 2007 print CANCELLED and the day they were recorded
+      (or the next days): they are satisfactions the clerk filed under the mortgage code (1984 to 2006). They name no loan
+  - what: land without a lot
+    why: >-
+      acres in a township, a tract, or only words such as DEED OF DISTRIBUTION or RE-RECORD, on 975 of
+      4,702 deeds and 524 of 3,606 mortgages
+  - what: a lot printed without a plat name, or in a plat that uses its lot numbers twice
+    why: >-
+      401 of 4,702 deeds and 443 of 3,606 mortgages. The section, phase or building that would tell two
+      equal lots apart is not printed
+  - what: the second list, sc.horry.last_sale
+    why: it stores the day of each parcel's last sale and no book, page or document number, so it can
+      not be matched to a paper
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-29
+  half: held
+  files: 73
+  documents: 27140
+  first_day: 1972-08-22
+  last_day: 2026-09-03
+  files_checked: 171
+  owners_as_of: 2026-11-20
+  ties:
+    stored_number:
+      DEED:
+        documents: 9360
+        printed: 1000
+        one_parcel: 983
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 6555, of: 6637, unknown: 1423, chance: 0.0002}
+          deed: {right: 10615, of: 10650, unknown: 1633, chance: 0.0}
+          deed_page: {right: 10270, of: 10292, unknown: 1991, chance: 0.0}
+          last_deed: {right: 10241, of: 10262, unknown: 2021, chance: 0.0}
+        verdict: links
+      MORTGAGE:
+        documents: 6862
+        printed: 4
+        one_parcel: 4
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      RELEASE:
+        documents: 4846
+        printed: 4
+        one_parcel: 4
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      MODIFICATION:
+        documents: 52
+        printed: 1
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+    deed_page:
+      DEED:
+        documents: 9360
+        printed: 9360
+        one_parcel: 1291
+        more_parcels: 0
+        no_single_fit: 32
+        checks:
+          owner: {right: 6036, of: 6069, unknown: 1014, chance: 0.0001}
+          stored_number: {right: 10270, of: 10292, unknown: 742, chance: 0.0}
+        verdict: links
+    last_deed:
+      DEED:
+        documents: 9360
+        printed: 9360
+        one_parcel: 1291
+        more_parcels: 32
+        no_single_fit: 0
+        checks:
+          owner: {right: 6021, of: 6054, unknown: 1012, chance: 0.0}
+          stored_number: {right: 10241, of: 10262, unknown: 742, chance: 0.0}
+        verdict: links
+    same_lot:
+      DEED:
+        documents: 9360
+        printed: 3487
+        one_parcel: 161
+        more_parcels: 0
+        no_single_fit: 2
+        checks:
+          owner: {right: 327, of: 349, unknown: 125, chance: 0.001}
+          deed: {right: 313, of: 327, unknown: 518, chance: 0.0}
+          stored_number: {right: 678, of: 696, unknown: 149, chance: 0.0}
+          deed_page: {right: 315, of: 329, unknown: 516, chance: 0.0}
+          last_deed: {right: 313, of: 327, unknown: 518, chance: 0.0}
+        verdict: possible
+      MORTGAGE:
+        documents: 6862
+        printed: 3102
+        one_parcel: 620
+        more_parcels: 0
+        no_single_fit: 2
+        checks:
+          owner: {right: 1951, of: 1988, unknown: 450, chance: 0.0002}
+        verdict: links
+      RELEASE:
+        documents: 4846
+        printed: 23
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 622
+        printed: 9
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 499
+        printed: 336
+        one_parcel: 13
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      AFFIDAVIT:
+        documents: 99
+        printed: 1
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      FIXTURE_FILING:
+        documents: 62
+        printed: 22
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 5, of: 5, unknown: 5, chance: 0.0}
+        verdict: possible
+      SUBORDINATION:
+        documents: 39
+        printed: 1
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+  first_rule:
+    DEED: {documents: 9360, tied: 1694, deed_page: 581, last_deed: 14, same_lot: 116, stored_number: 983}
+    MORTGAGE: {documents: 6862, tied: 624, same_lot: 620, stored_number: 4}
+    RELEASE: {documents: 4846, tied: 4, stored_number: 4}
+    PARTIAL_RELEASE: {documents: 499, tied: 13, same_lot: 13}
+    AFFIDAVIT: {documents: 99, tied: 1, same_lot: 1}
+    FIXTURE_FILING: {documents: 62, tied: 1, same_lot: 1}
+    MODIFICATION: {documents: 52, tied: 1, stored_number: 1}
+  citations: {}

@@ -31,8 +31,9 @@ over 150 or more held-out checks), and nothing else, on this machine only:
 
   data/lake/<source>/instrument_parcel/county_guides.parquet   the `number` rules (method
       index_parcel_id) and the `same_paper` rules (method assessor_deed_ref), for the document
-      types that passed. Rules that read a lot out of legal text are measured but not written:
-      docs/definitions.md asks for an approved rule first. `list_deed` is equity.deed_links'
+      types that passed. Rules that read a lot out of legal text (the learned kinds, and a
+      `number` rule marked `reads_lot: true`) are measured but not written: docs/definitions.md
+      asks for an approved rule first. `list_deed` is equity.deed_links'
   data/lake/<source>/instrument_ref/county_guides.parquet      (method notation) the papers a
       release, assignment and so on names by book and page or number. A partial release needs
       its own single parcel. A pair the source already holds is not repeated
@@ -372,6 +373,12 @@ class Rule:
     methods: frozenset[str] = frozenset()
     paper: Paper | None = None
     fact: str | None = None
+    reads_lot: bool = False
+
+    @property
+    def written(self) -> bool:
+        """`run` writes its links. Not when the key holds a lot read out of the legal text."""
+        return self.kind in METHODS and not self.reads_lot
 
     @property
     def facts(self) -> frozenset[str]:
@@ -440,12 +447,15 @@ def _paper(where: str, d: Any) -> Paper | None:
 
 def _rule(where: str, d: Any, tables: Mapping[str, Mapping[str, str]], check: bool) -> Rule:
     _keys(where, d, ("id", "kind", "doc_types", "raw", "document", "roll", "min_teachers",
-                     "owner_teaches", "methods", "paper", "fact", "why"), ("id",))  # fmt: skip
+                     "owner_teaches", "methods", "paper", "fact", "reads_lot",
+                     "why"), ("id",))  # fmt: skip
     kind = d.get("kind", "number")
     if kind not in KINDS or (check and kind != "number"):
         raise GuideError(f"{where}.kind: must be one of {', '.join(KINDS)}")
     if not re.fullmatch(r"[a-z][a-z0-9_]*", str(d["id"])):
         raise GuideError(f"{where}.id: small letters, digits and _ only")
+    if "reads_lot" in d and (kind != "number" or d["reads_lot"] is not True):
+        raise GuideError(f"{where}.reads_lot: true, on the kind number only")
     reads = kind in ("number", *LEARNED)
     if reads and "document" not in d:
         raise GuideError(f"{where}: {kind} needs document")
@@ -466,7 +476,7 @@ def _rule(where: str, d: Any, tables: Mapping[str, Mapping[str, str]], check: bo
     return Rule(str(d["id"]), kind, types, _types(where, d, "raw"), doc, roll,
                 int(d.get("min_teachers", 1)), d.get("owner_teaches") is True,
                 frozenset(d.get("methods") or ()), _paper(f"{where}.paper", d.get("paper")),
-                str(d["fact"]) if d.get("fact") else None)  # fmt: skip
+                str(d["fact"]) if d.get("fact") else None, d.get("reads_lot") is True)  # fmt: skip
 
 
 def _citation(where: str, d: Any, tables: Mapping[str, Mapping[str, str]]) -> Citation:
@@ -595,9 +605,22 @@ def files(lake: Path, source: str, table: str) -> list[str]:
     return sorted(str(p) for p in (lake / source / table).glob("*.parquet"))
 
 
+def current(con: duckdb.DuckDBPyConnection, paths: list[str], cols: Iterable[str]) -> str:
+    """The files' current rows. The lake leaves out a column that is empty in the whole file, so
+    one that no file has is read as empty."""
+    rows = _current(con, paths)
+    have = {r[0] for r in con.execute(f"DESCRIBE SELECT * FROM {rows}").fetchall()}  # noqa: S608
+    empty = "".join(f", NULL AS {c}" for c in cols if c not in have)
+    return f"(SELECT *{empty} FROM {rows})"  # noqa: S608
+
+
 def _part_no(path: str) -> int:
     stem = Path(path).stem
     return int(stem) if stem.isdigit() else -1
+
+
+_DOC = ("instrument_uid", "doc_type", "doc_type_raw", "recorded_on", "instrument_number",
+        "book_type", "book", "page", "legal_desc_raw")  # fmt: skip
 
 
 def documents(con: duckdb.DuckDBPyConnection, lake: Path, source: str,
@@ -608,9 +631,8 @@ def documents(con: duckdb.DuckDBPyConnection, lake: Path, source: str,
         raise RuntimeError(f"{source}: no instrument parts in {lake}")
     docs: dict[str, Doc] = {}
     for f in paths:
-        rows = con.execute(f"""SELECT instrument_uid, doc_type, doc_type_raw, recorded_on,
-            instrument_number, book_type, book, page, legal_desc_raw
-            FROM {_current(con, [f])} ORDER BY instrument_uid""").fetchall()  # noqa: S608
+        rows = con.execute(f"""SELECT {", ".join(_DOC)} FROM {current(con, [f], _DOC)}
+            ORDER BY instrument_uid""").fetchall()  # noqa: S608
         for r in rows:
             docs[r[0]] = Doc(r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8], _part_no(f))
     own = [f for f in files(lake, source, "instrument_parcel") if Path(f).name != FILE]
@@ -647,8 +669,9 @@ def roll_of(con: duckdb.DuckDBPyConnection, lake: Path, guide: Guide) -> Roll:
     used = {f.source for r in (*guide.ties, *guide.checks) if r.roll for f in r.roll.fields}
     rows: dict[str, dict[str, str | None]] = {}
     want = "left(parcel_uid, 5) = ?"
+    listed = current(con, parcels, ("parid_raw", "situs_address_id"))
     for uid, parid, address in con.execute(f"""SELECT parcel_uid, any_value(parid_raw),
-            any_value(situs_address_id) FROM {_current(con, parcels)} WHERE {want}
+            any_value(situs_address_id) FROM {listed} WHERE {want}
             GROUP BY 1 ORDER BY 1""", [guide.county]).fetchall():  # noqa: S608  # fmt: skip
         rows[uid] = {"parid_raw": parid, "parcel_tail": uid.split("-", 1)[-1], "address": address}
     if not rows:
@@ -659,8 +682,9 @@ def roll_of(con: duckdb.DuckDBPyConnection, lake: Path, guide: Guide) -> Roll:
     read_on = None
     owners = files(lake, guide.roll, "owner_snapshot")
     if owners:
+        rolled = current(con, owners, ("deed_book", "deed_page"))
         for uid, book, page, seen in con.execute(f"""SELECT DISTINCT parcel_uid, deed_book,
-                deed_page, observed_on FROM {_current(con, owners)} WHERE {want}
+                deed_page, observed_on FROM {rolled} WHERE {want}
                 ORDER BY ALL""", [guide.county]).fetchall():  # noqa: S608  # fmt: skip
             read_on = max(read_on or seen, seen)
             if uid in rows and bare(book) and bare(page):
@@ -680,7 +704,8 @@ def papers_of(con: duckdb.DuckDBPyConnection, lake: Path, county: str,
         raise RuntimeError(f"{paper.source}: no instrument and instrument_parcel in {lake}")
     out: dict[Place, set[str]] = defaultdict(set)
     sql = f"""SELECT DISTINCT i.instrument_number, i.book, i.page, p.parcel_uid
-        FROM {_current(con, docs)} i JOIN {_current(con, links)} p USING (instrument_uid)
+        FROM {current(con, docs, ("instrument_number", "book", "page"))} i
+        JOIN {_current(con, links)} p USING (instrument_uid)
         WHERE left(p.parcel_uid, 5) = ?"""  # noqa: S608
     for number, book, page, uid in con.execute(sql, [county]).fetchall():
         place = (bare(book), bare(page))
@@ -705,7 +730,7 @@ def _add_streets(con: duckdb.DuckDBPyConnection, lake: Path, source: str,
     con.execute("CREATE OR REPLACE TEMP TABLE cg_wanted (id VARCHAR)")
     con.execute("INSERT INTO cg_wanted SELECT unnest(?)", [sorted(by_address)])
     for aid, line1, city, zip5 in con.execute(f"""SELECT address_id, any_value(line1),
-            any_value(city), any_value(zip5) FROM {_current(con, paths)}
+            any_value(city), any_value(zip5) FROM {current(con, paths, ("line1", "city", "zip5"))}
             WHERE address_id IN (SELECT id FROM cg_wanted) GROUP BY 1""").fetchall():  # noqa: S608
         for row in by_address[aid]:
             row.update({"situs_line1": line1, "situs_city": city, "situs_zip5": zip5})
@@ -989,10 +1014,10 @@ Row = dict[str, Any]
 
 
 def _passed(ties: Ties, doc: Doc) -> tuple[Rule, Result] | None:
-    """The document's parcels, when a stored link or a measured rule of a kind in METHODS
-    gives them."""
+    """The document's parcels, when a stored link or a measured rule that `run` writes gives
+    them."""
     rule, got = ties.first(doc)
-    if rule is None or (rule.kind != "stored" and rule.kind not in METHODS):
+    if rule is None or not (rule.kind == "stored" or rule.written):
         return None
     ok = rule.kind == "stored" or doc.doc_type in ties.guide.links.get(rule.id, ())
     return (rule, got) if ok else None

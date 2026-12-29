@@ -1,0 +1,120 @@
+version: 1
+source_id: wv.wood.recorder_index
+roll:
+  source_id: wv.statewide.parcels
+  county: "54107"
+  owners_as_of: 2025-07-01
+  owners_as_of_how: the last day the list has the buyer of the county's own deeds (--show list-day); it was read on 2026-11-25
+names:
+  skip: ['\b(?:AIF|MEMBER|PRESIDENT|OFFICER)$']       # people who sign for somebody else
+sides:                         # who owes or owns on the papers whose roles differ from a deed
+  RELEASE: [debtor, other]
+  PARTIAL_RELEASE: [debtor, other]
+  COURT_ORDER: [debtor, other]
+  MECHANICS_LIEN: [debtor]
+  LIS_PENDENS: [debtor]
+  SUBSTITUTE_TRUSTEE: [debtor, other]
+  ASSIGNMENT: [debtor, other]
+ties:
+  - id: list_deed
+    kind: list_deed
+    doc_types: [DEED]
+    why: the state's list prints the book and page of the parcel's last deed
+citations:
+  - id: record_book
+    # G/L 9/9; T/M 9/9; G/ 9/9
+    document: {pattern: '\b[GT]/ ?[LMK]?/? ?(?P<book>\d+)[ ,]*(?:/|-|@|(?:AT )?(?:PAGES?|AGE|PGS?|P)(?![A-Z])\.?)[ -]*(?P<page>\d+)\b(?![-/]\d)'}
+    doc_types: {RELEASE: releases, PARTIAL_RELEASE: partial_release, ASSIGNMENT: assigns, MODIFICATION: modifies, SUBSTITUTE_TRUSTEE: substitutes_trustee}
+    finds: [DEED_OF_TRUST, TAX_LIEN_STATE, TAX_LIEN_FEDERAL, STATUTORY_LIEN, COURT_ORDER, JUDGMENT_LIEN, EXECUTION, LIS_PENDENS, MECHANICS_LIEN, ASSIGNMENT, ASSIGNMENT_OF_RENTS, MODIFICATION, FIXTURE_FILING, OTHER]
+  - id: deed_book
+    # D/B 9/9
+    document: {pattern: '\b(?:D/B)(?:,? ?(?:SEE|IN|OR|RECORDED(?: IN)?|RELEASE)\b)?[ -]*(?:(?:BOO+KS?|BKS?|BL)(?![A-Z])\.?)?(?: NO\.?)?[ -]*(?P<book>\d+)[ ,]*(?:/|-|@|(?:AT )?(?:PAGES?|AGE|PGS?|P)(?![A-Z])\.?)[ -]*(?P<page>\d+)\b(?![-/]\d)'}
+    doc_types: {RELEASE: releases, PARTIAL_RELEASE: partial_release, ASSIGNMENT: assigns, MODIFICATION: modifies, SUBSTITUTE_TRUSTEE: substitutes_trustee}
+    finds: [ASSIGNMENT, ASSIGNMENT_OF_RENTS, LEASE]
+not_possible:          # counts are from the even files of the spread sample
+  - what: 'the paper behind releases of older loans and liens'
+    why: '1,209 of the 1,768 releases that print a book and page name one from before 2016-12-12, where this index starts'
+  - what: 'releases that print no book and page'
+    why: '2 of 1,770 releases print neither'
+  - what: 'trust deeds to a parcel'
+    why: '628 of 628 print no map and parcel number, and the list has no property address or lot'
+  - what: 'tax liens and judgments to a parcel'
+    why: '1,513 of 1,513 print a name, an amount or a case, and no parcel number'
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-29
+  half: held
+  files: 8
+  documents: 3237
+  first_day: 2016-12-19
+  last_day: 2025-01-24
+  files_checked: 73
+  owners_as_of: 2025-07-01
+  ties:
+    list_deed:
+      DEED:
+        documents: 329
+        printed: 329
+        one_parcel: 154
+        more_parcels: 39
+        no_single_fit: 0
+        checks:
+          owner: {right: 56, of: 56, unknown: 8, chance: 0.0}
+        verdict: possible
+  first_rule:
+    DEED: {documents: 329, tied: 193, list_deed: 193}
+  citations:
+    record_book:
+      RELEASE:
+        documents: 744
+        printed: 743
+        found: 91
+        several: 1
+        checks:
+          same_name: {right: 895, of: 913, unknown: 75, chance: 0.0011}
+          any_name: {right: 971, of: 987, unknown: 1, chance: 0.0034}
+        verdict: links
+      ASSIGNMENT:
+        documents: 65
+        printed: 48
+        found: 3
+        several: 0
+        checks:
+          same_name: {right: 77, of: 78, chance: 0.0}
+          any_name: {right: 78, of: 78, chance: 0.1724}
+        verdict: possible
+      SUBSTITUTE_TRUSTEE:
+        documents: 7
+        printed: 7
+        found: 1
+        several: 0
+        checks:
+          same_name: {right: 3, of: 3, chance: 0.0}
+          any_name: {right: 3, of: 3, chance: 0.0}
+        verdict: possible
+      MODIFICATION:
+        documents: 7
+        printed: 7
+        found: 1
+        several: 0
+        checks:
+          same_name: {right: 3, of: 3, chance: 0.0}
+          any_name: {right: 3, of: 3, chance: 0.3333}
+        verdict: possible
+    deed_book:
+      RELEASE:
+        documents: 744
+        printed: 1
+        found: 0
+        several: 0
+        checks: {}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 65
+        printed: 0
+        found: 0
+        several: 0
+        checks:
+          any_name: {right: 1, of: 1, chance: 0.0}
+        verdict: possible

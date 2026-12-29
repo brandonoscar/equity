@@ -1,0 +1,54 @@
+# How Pacific County, WA records are tied to land. Format: docs/county_guides.md.
+# The recorder's index prints no land at all: every document is a number, a day, a kind and some names. The
+# assessor's list of sales gives the seven-digit number of the paper that recorded each sale, with
+# the parcels sold, so a deed is tied by its number.
+version: 1
+source_id: wa.pacific.recorder_index
+roll:
+  source_id: wa.statewide.parcels
+  county: "53049"
+ties:
+  - id: sales_list
+    kind: same_paper
+    why: >-
+      the assessor's sales, by our own instrument number. On even files 332 of its 339 papers found here
+      are deeds, land contracts or transfer on death deeds, and none is one of the 203 deeds of trust
+      or 294 releases; the sale is never dated after our recording day, and on 324 at most 60 days before
+    doc_types: [DEED, LAND_CONTRACT, TRANSFER_ON_DEATH_DEED, AFFIDAVIT]
+    paper: {source_id: wa.pacific.property_sales, pattern: '^(?P<number>\d{7})$'}
+# Counts below: 1,377 documents of 54 days spread over the 32 months read so far (even files).
+not_possible:
+  - what: deeds of trust, releases, assignments, trustee papers and liens
+    why: >-
+      no document has any land text, the assessor's list has sales only, and the index stores no
+      cross-reference from one paper to another. No name is stored on any of the 203 deeds of trust
+  - what: a test of the parcel against the owner on the list
+    why: >-
+      Washington's statewide list has no owner names. The parcels of the sales list were tested by
+      street instead: the sale and the owner list give the parcel the same street on 236 of 239 papers
+  - what: about one deed in five
+    why: 69 of 381 have no sale under their number
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-29
+  half: held
+  files: 66
+  documents: 1653
+  first_day: 2016-12-12
+  last_day: 2019-08-13
+  files_checked: 68
+  owners_as_of: null
+  ties:
+    sales_list:
+      DEED:
+        documents: 517
+        printed: 517
+        one_parcel: 350
+        more_parcels: 66
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+  first_rule:
+    DEED: {documents: 517, tied: 416, sales_list: 416}
+  citations: {}

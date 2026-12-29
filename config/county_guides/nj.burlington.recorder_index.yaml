@@ -1,0 +1,340 @@
+# How Burlington County, NJ prints the parcel on a recorded document. Format: docs/county_guides.md.
+# The county types a town, a block, a lot and (for a condominium unit or a farm) a qualifier, one
+# lot to a piece, pieces joined by " | ":  MOUNT LAUREL TWP BLOCK 102.05 LOT 7 QUAL C0012
+# The owner list's number is the same four facts: <town code>_<block>_<lot>[_<qualifier>].
+version: 1
+source_id: nj.burlington.recorder_index
+roll:
+  source_id: nj.statewide.parcels
+  county: "34005"
+tables:
+  # The state's four-digit town code. Learned by counting on the even files: for each town, the code
+  # whose lots hold the largest share of the block and lot pairs printed under that town. Each of the
+  # 40 codes on the list goes to one town. UNKNOWN is printed as a town too and is left out on purpose.
+  town:
+    BASS RIVER TWP: "0301"
+    BEVERLY CITY: "0302"
+    BORDENTOWN CITY: "0303"
+    BORDENTOWN TWP: "0304"
+    BURLINGTON CITY: "0305"
+    BURLINGTON TWP: "0306"
+    CHESTERFIELD TWP: "0307"
+    CINNAMINSON TWP: "0308"
+    DELANCO TWP: "0309"
+    DELRAN TWP: "0310"
+    EASTAMPTON TWP: "0311"
+    EDGEWATER PARK TWP: "0312"
+    EVESHAM TWP: "0313"
+    FIELDSBORO BORO: "0314"
+    FLORENCE TWP: "0315"
+    HAINESPORT TWP: "0316"
+    LUMBERTON TWP: "0317"
+    MANSFIELD TWP: "0318"
+    MAPLE SHADE TWP: "0319"
+    MEDFORD TWP: "0320"
+    MEDFORD LAKES BORO: "0321"
+    MOORESTOWN TWP: "0322"
+    MOUNT HOLLY TWP: "0323"
+    MOUNT LAUREL TWP: "0324"
+    NEW HANOVER TWP: "0325"
+    NORTH HANOVER TWP: "0326"
+    PALMYRA BORO: "0327"
+    PEMBERTON BORO: "0328"
+    PEMBERTON TWP: "0329"
+    RIVERSIDE TWP: "0330"
+    RIVERTON BORO: "0331"
+    SHAMONG TWP: "0332"
+    SOUTHAMPTON TWP: "0333"
+    SPRINGFIELD TWP: "0334"
+    TABERNACLE TWP: "0335"
+    WASHINGTON TWP: "0336"
+    WESTAMPTON TWP: "0337"
+    WILLINGBORO TWP: "0338"
+    WOODLAND TWP: "0339"
+    WRIGHTSTOWN BORO: "0340"
+ties:
+  - id: unit
+    kind: number
+    reads_lot: true
+    why: a piece that prints a condominium unit is that unit and nothing else; a unit the list does not have ties nothing, never the whole lot
+    document:
+      split: '\s*\|\s*'
+      pattern: '^(?P<town>[A-Z ]+?) BLOCK (?P<block>\S+(?: \d+)?) LOT (?P<lot>\S+(?: \d+)?) QUAL (?!Q?FARM$|N/?A$)(?P<unit>.+)$'
+      steps:
+        town: [{table: town}]
+        block: &block_steps
+          - strip_zeros
+          - {replace: {pattern: '^(\d+)[ -](\d\d)$', with: '\1.\2'}}
+          - {replace: {pattern: '\.$', with: ''}}
+        lot: &lot_steps
+          - strip_zeros
+          - {replace: {pattern: '^L(?=\d)', with: ''}}
+          - {replace: {pattern: '^(\d+)(?: |-(?=0))(\d\d)$', with: '\1.\2'}}
+          - {replace: {pattern: '\.$', with: ''}}
+        unit:
+          - keep_alnum
+          - {replace: {pattern: '^CO(?=\d)', with: 'C0'}}
+          - &unit_zeros {replace: {pattern: '^(C[A-Z]*)0+(?=\d)', with: '\1'}}
+      key: '{town}_{block}_{lot}_{unit}'
+    roll:
+      fields:
+        lot: {from: parid_raw, pattern: '^(\d{4}_[^_]+_[^_]+)_'}
+        unit: {from: parid_raw, pattern: '^\d{4}_[^_]+_[^_]+_(?!QFARM$)(.+)$', steps: [keep_alnum, *unit_zeros]}
+      key: '{lot}_{unit}'
+  - id: lot
+    kind: number
+    reads_lot: true
+    why: a piece without a unit is the lot; where the list has several rows for the lot (units) it ties nothing, because the unit is not said
+    document:
+      split: '\s*\|\s*'
+      pattern: '^(?P<town>[A-Z ]+?) BLOCK (?P<block>\S+(?: \d+)?) LOT (?P<lot>\S+(?: \d+)?)(?: QUAL (?:Q?FARM|N/?A))?$'
+      steps:
+        town: [{table: town}]
+        block: *block_steps
+        lot: *lot_steps
+      key: '{town}_{block}_{lot}'
+    roll:
+      fields:
+        lot: {from: parid_raw, pattern: '^(\d{4}_[^_]+_[^_]+)(?:_|$)'}
+      key: '{lot}'
+citations: []
+checks: []
+# Counts below: 134,140 documents of the even monthly files read, 2017 to 2026.
+not_possible:
+  - what: any test of these links on stored data
+    why: >-
+      nj.statewide.parcels as stored has no owner names (New Jersey does not publish them) and no last deed,
+      and the index prints no street, so nothing stored can test the number and every rule stays possible.
+      config/states/nj.yaml already maps DEED_BOOK, DEED_PAGE and DEED_DATE, but the stored files were read
+      before that and lack them. A new read stores them as deeds of the list itself (instrument and
+      instrument_parcel), which a same_paper rule on nj.statewide.parcels can then hold against these rules
+  - what: the parcel of most releases and assignments
+    why: "the index prints the town alone on 21,434 of 28,202 releases and 4,849 of 6,356 assignments"
+  - what: the mortgage that a discharge, cancellation, assignment, modification or subordination speaks of
+    why: "none of the 35,399 such documents with text names an earlier paper, book or page; the text is town, block and lot and nothing else"
+  - what: federal tax liens
+    why: "no text on 675 of 675; the notice names the taxpayer only"
+  - what: the unit, when a document names only the lot of a condominium
+    why: "501 documents print a lot that is several rows of the list and no unit"
+  - what: lots and units the list does not have
+    why: "3,078 documents print a block and lot, and 1,011 a unit, that the list does not have (renumbered blocks, new lots, units numbered another way, typing errors); 320 more print UNKNOWN as the town"
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-29
+  half: held
+  files: 12
+  documents: 78938
+  first_day: 2017-04-03
+  last_day: 2026-06-30
+  files_checked: 12
+  owners_as_of: null
+  ties:
+    unit:
+      MORTGAGE:
+        documents: 16282
+        printed: 1097
+        one_parcel: 992
+        more_parcels: 6
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      RELEASE:
+        documents: 16006
+        printed: 190
+        one_parcel: 136
+        more_parcels: 9
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      DEED:
+        documents: 12082
+        printed: 1314
+        one_parcel: 1176
+        more_parcels: 3
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 3801
+        printed: 68
+        one_parcel: 65
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      LIS_PENDENS:
+        documents: 1077
+        printed: 84
+        one_parcel: 68
+        more_parcels: 1
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      POWER_OF_ATTORNEY:
+        documents: 773
+        printed: 10
+        one_parcel: 8
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      MODIFICATION:
+        documents: 725
+        printed: 33
+        one_parcel: 31
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      SUBORDINATION:
+        documents: 213
+        printed: 3
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      EASEMENT:
+        documents: 155
+        printed: 1
+        one_parcel: 0
+        more_parcels: 1
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      RESTRICTIVE_COVENANT:
+        documents: 94
+        printed: 11
+        one_parcel: 10
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      MECHANICS_LIEN:
+        documents: 90
+        printed: 17
+        one_parcel: 0
+        more_parcels: 1
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      COURT_ORDER:
+        documents: 69
+        printed: 8
+        one_parcel: 7
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+    lot:
+      MORTGAGE:
+        documents: 16282
+        printed: 14207
+        one_parcel: 13289
+        more_parcels: 477
+        no_single_fit: 68
+        checks: {}
+        verdict: possible
+      RELEASE:
+        documents: 16006
+        printed: 3547
+        one_parcel: 3129
+        more_parcels: 176
+        no_single_fit: 40
+        checks: {}
+        verdict: possible
+      DEED:
+        documents: 12082
+        printed: 10770
+        one_parcel: 9911
+        more_parcels: 522
+        no_single_fit: 28
+        checks: {}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 3801
+        printed: 903
+        one_parcel: 785
+        more_parcels: 45
+        no_single_fit: 8
+        checks: {}
+        verdict: possible
+      LIS_PENDENS:
+        documents: 1077
+        printed: 972
+        one_parcel: 900
+        more_parcels: 38
+        no_single_fit: 3
+        checks: {}
+        verdict: possible
+      POWER_OF_ATTORNEY:
+        documents: 773
+        printed: 101
+        one_parcel: 96
+        more_parcels: 3
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      MODIFICATION:
+        documents: 725
+        printed: 586
+        one_parcel: 529
+        more_parcels: 31
+        no_single_fit: 4
+        checks: {}
+        verdict: possible
+      SUBORDINATION:
+        documents: 213
+        printed: 159
+        one_parcel: 149
+        more_parcels: 5
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      EASEMENT:
+        documents: 155
+        printed: 154
+        one_parcel: 99
+        more_parcels: 44
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      RESTRICTIVE_COVENANT:
+        documents: 94
+        printed: 79
+        one_parcel: 51
+        more_parcels: 16
+        no_single_fit: 2
+        checks: {}
+        verdict: possible
+      MECHANICS_LIEN:
+        documents: 90
+        printed: 67
+        one_parcel: 56
+        more_parcels: 4
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      COURT_ORDER:
+        documents: 69
+        printed: 59
+        one_parcel: 50
+        more_parcels: 8
+        no_single_fit: 1
+        checks: {}
+        verdict: possible
+  first_rule:
+    MORTGAGE: {documents: 16282, tied: 14761, lot: 13763, unit: 998}
+    RELEASE: {documents: 16006, tied: 3449, lot: 3304, unit: 145}
+    DEED: {documents: 12082, tied: 11609, lot: 10430, unit: 1179}
+    ASSIGNMENT: {documents: 3801, tied: 893, lot: 828, unit: 65}
+    LIS_PENDENS: {documents: 1077, tied: 1007, lot: 938, unit: 69}
+    POWER_OF_ATTORNEY: {documents: 773, tied: 107, lot: 99, unit: 8}
+    MODIFICATION: {documents: 725, tied: 591, lot: 560, unit: 31}
+    SUBORDINATION: {documents: 213, tied: 155, lot: 154, unit: 1}
+    EASEMENT: {documents: 155, tied: 144, lot: 143, unit: 1}
+    RESTRICTIVE_COVENANT: {documents: 94, tied: 77, lot: 67, unit: 10}
+    MECHANICS_LIEN: {documents: 90, tied: 61, lot: 60, unit: 1}
+    COURT_ORDER: {documents: 69, tied: 65, lot: 58, unit: 7}
+  citations: {}

@@ -1,0 +1,162 @@
+# How Kane County, UT prints the land on a recorded document. Format: docs/county_guides.md.
+#   8-6-34-4
+#   K-138-9
+#   22-24 22-26 22-26A
+#   8-9-30-1B WUC #81-2508 WUC #81-2509
+# The text is the county's own parcel numbers, spelled as on the owner list, with a space between
+# two of them. WUC stands before a water right, whose number can look like a parcel's.
+version: 1
+source_id: ut.kane.recorder_index
+roll:
+  source_id: ut.statewide.parcels
+  county: "49025"
+ties:
+  - id: parcel_number
+    kind: number
+    document:
+      part: '\b(?:PT|PART|PORTION) OF\b|\bP/O\b'
+      pattern: '(?<!\S)(?<!WUC )(?P<n>[A-Z0-9.]+(?:-[A-Z0-9.]+)+)(?!\S)'
+  - id: cited_paper
+    kind: cited
+    why: the parcel of the loan or lien that the county's own cross-reference names. It tells whether both papers print the same number
+    doc_types: [RELEASE, ASSIGNMENT, MODIFICATION, SUBORDINATION, SUBSTITUTE_TRUSTEE]
+citations:
+  - {id: stored, stored: true}
+# Counts below: 891 documents of 56 days spread over ten years (even files).
+not_possible:
+  - what: a test of the number against the owner on the list
+    why: >-
+      Utah's statewide list has no owner names and no deed, and the document prints nothing but the
+      number (no street, town or lot), so the scorer has no second fact to hold against it
+  - what: numbers that are no longer on the list
+    why: >-
+      252 of 1,753 printed numbers, on 74 of the 891 papers; 145 of them on six papers with long
+      lists. Only 3 of 348 deeds and 2 of 111 deeds of trust are left without any parcel
+  - what: papers about water rights only
+    why: they print WUC numbers and no parcel; 7 of the 891
+  - what: the loan a reconveyance pays off
+    why: >-
+      the index stores all 174 reconveyances of the sample as OTHER and without a cross-reference.
+      Their parcel numbers are printed and tie, the loan is not named
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-29
+  half: held
+  files: 64
+  documents: 1096
+  first_day: 2017-01-11
+  last_day: 2026-11-06
+  files_checked: 141
+  owners_as_of: null
+  ties:
+    parcel_number:
+      DEED:
+        documents: 403
+        printed: 403
+        one_parcel: 341
+        more_parcels: 60
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      DEED_OF_TRUST:
+        documents: 119
+        printed: 119
+        one_parcel: 109
+        more_parcels: 10
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      RELEASE:
+        documents: 59
+        printed: 58
+        one_parcel: 54
+        more_parcels: 4
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      SUBSTITUTE_TRUSTEE:
+        documents: 51
+        printed: 51
+        one_parcel: 48
+        more_parcels: 3
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      AFFIDAVIT:
+        documents: 27
+        printed: 27
+        one_parcel: 22
+        more_parcels: 5
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 15
+        printed: 15
+        one_parcel: 10
+        more_parcels: 5
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+    cited_paper:
+      RELEASE:
+        documents: 59
+        printed: 56
+        one_parcel: 12
+        more_parcels: 1
+        no_single_fit: 0
+        checks:
+          parcel_number: {right: 17, of: 18, chance: 0.0}
+        verdict: possible
+      SUBSTITUTE_TRUSTEE:
+        documents: 51
+        printed: 45
+        one_parcel: 28
+        more_parcels: 2
+        no_single_fit: 0
+        checks:
+          parcel_number: {right: 31, of: 32, chance: 0.0}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 15
+        printed: 12
+        one_parcel: 2
+        more_parcels: 3
+        no_single_fit: 0
+        checks:
+          parcel_number: {right: 2, of: 2, chance: 0.0}
+        verdict: possible
+  first_rule:
+    DEED: {documents: 403, tied: 401, parcel_number: 401}
+    DEED_OF_TRUST: {documents: 119, tied: 119, parcel_number: 119}
+    RELEASE: {documents: 59, tied: 58, parcel_number: 58}
+    SUBSTITUTE_TRUSTEE: {documents: 51, tied: 51, parcel_number: 51}
+    AFFIDAVIT: {documents: 27, tied: 27, parcel_number: 27}
+    ASSIGNMENT: {documents: 15, tied: 15, parcel_number: 15}
+  citations:
+    stored:
+      RELEASE:
+        documents: 59
+        printed: 56
+        found: 13
+        several: 0
+        checks:
+          any_name: {right: 17, of: 18, chance: 0.0}
+        verdict: possible
+      SUBSTITUTE_TRUSTEE:
+        documents: 51
+        printed: 45
+        found: 30
+        several: 0
+        checks:
+          any_name: {right: 26, of: 34, chance: 0.04}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 15
+        printed: 12
+        found: 5
+        several: 0
+        checks:
+          any_name: {right: 2, of: 4, chance: 0.0909}
+        verdict: possible

@@ -1,0 +1,123 @@
+version: 1
+source_id: wv.taylor.recorder_index
+roll:
+  source_id: wv.statewide.parcels
+  county: "54091"
+  owners_as_of: 2025-07-01
+  owners_as_of_how: too few deeds of this county around that day to measure it here; the deeds of Cabell, Jefferson, Wood and Ohio show it for the same statewide list, read on 2026-11-25
+names:
+  skip: ['\b(?:AIF|MEMBER|PRESIDENT|OFFICER)$']       # people who sign for somebody else
+sides:                         # who owes or owns on the papers whose roles differ from a deed
+  RELEASE: [debtor, other]
+  PARTIAL_RELEASE: [debtor, other]
+  COURT_ORDER: [debtor, other]
+  MECHANICS_LIEN: [debtor]
+  LIS_PENDENS: [debtor]
+  SUBSTITUTE_TRUSTEE: [debtor, other]
+  ASSIGNMENT: [debtor, other]
+ties:
+  - id: list_deed
+    kind: list_deed
+    doc_types: [DEED]
+    why: the state's list prints the book and page of the parcel's last deed
+citations:
+  - id: trust_deed_book
+    # DEED OF TRUST BOOK 9 PAGE 9; DEED OF TRUST RECORDED IN BOOK 9, PAGE 9; DEED OF TRUST BOOK 9, PAGE 9
+    document: {pattern: '\b(?:DEED OF TRUST|TRUST DEED)(?:,? ?(?:SEE|IN|OR|RECORDED(?: IN)?|RELEASE)\b)?[ -]*(?:(?:BOO+KS?|BKS?|BL)(?![A-Z])\.?)?(?: NO\.?)?[ -]*(?P<book>\d+)[ ,]*(?:/|-|@|(?:AT )?(?:PAGES?|AGE|PGS?|P)(?![A-Z])\.?)[ -]*(?P<page>\d+)\b(?![-/]\d)'}
+    doc_types: {RELEASE: releases, PARTIAL_RELEASE: partial_release, ASSIGNMENT: assigns, MODIFICATION: modifies, SUBSTITUTE_TRUSTEE: substitutes_trustee}
+    finds: [DEED_OF_TRUST]
+  - id: tax_lien_book
+    # TAX LIEN BOOK 9 PAGE 9; TAX LIEN RECORDED IN BOOK 9, PAGE 9; TAX LIEN RECORDED IN TAX LIEN BOOK 9, PAGE 9
+    document: {pattern: '\b(?:TAX LIEN(?: RECORDED IN TAX LIEN)?)(?:,? ?(?:SEE|IN|OR|RECORDED(?: IN)?|RELEASE)\b)?[ -]*(?:(?:BOO+KS?|BKS?|BL)(?![A-Z])\.?)?(?: NO\.?)?[ -]*(?P<book>\d+)[ ,]*(?:/|-|@|(?:AT )?(?:PAGES?|AGE|PGS?|P)(?![A-Z])\.?)[ -]*(?P<page>\d+)\b(?![-/]\d)'}
+    doc_types: {RELEASE: releases, PARTIAL_RELEASE: partial_release, ASSIGNMENT: assigns, MODIFICATION: modifies, SUBSTITUTE_TRUSTEE: substitutes_trustee}
+    finds: [TAX_LIEN_STATE, TAX_LIEN_FEDERAL, STATUTORY_LIEN]
+  - id: judgment_book
+    # JUDGMENT BOOK 9 PAGE 9; JUDGMENT RECORDED IN BOOK 9, PAGE 9; JUDGMENT BOOK 9, PAGE 9
+    document: {pattern: '\b(?:JUDGE?MENT(?: RECORDED IN JUDGMENT)?)(?:,? ?(?:SEE|IN|OR|RECORDED(?: IN)?|RELEASE)\b)?[ -]*(?:(?:BOO+KS?|BKS?|BL)(?![A-Z])\.?)?(?: NO\.?)?[ -]*(?P<book>\d+)[ ,]*(?:/|-|@|(?:AT )?(?:PAGES?|AGE|PGS?|P)(?![A-Z])\.?)[ -]*(?P<page>\d+)\b(?![-/]\d)'}
+    doc_types: {RELEASE: releases, PARTIAL_RELEASE: partial_release, ASSIGNMENT: assigns, MODIFICATION: modifies, SUBSTITUTE_TRUSTEE: substitutes_trustee}
+    finds: [COURT_ORDER, JUDGMENT_LIEN, EXECUTION, LIS_PENDENS, MECHANICS_LIEN]
+  - id: lease_book
+    # LEASE RECORDED IN LEASE BOOK 9, PAGE 9; LEASE BOOK 9 PAGE 9
+    document: {pattern: '\b(?:LEASE(?: RECORDED IN LEASE)?)(?:,? ?(?:SEE|IN|OR|RECORDED(?: IN)?|RELEASE)\b)?[ -]*(?:(?:BOO+KS?|BKS?|BL)(?![A-Z])\.?)?(?: NO\.?)?[ -]*(?P<book>\d+)[ ,]*(?:/|-|@|(?:AT )?(?:PAGES?|AGE|PGS?|P)(?![A-Z])\.?)[ -]*(?P<page>\d+)\b(?![-/]\d)'}
+    doc_types: {RELEASE: releases, PARTIAL_RELEASE: partial_release, ASSIGNMENT: assigns, MODIFICATION: modifies, SUBSTITUTE_TRUSTEE: substitutes_trustee}
+    finds: [LEASE, ASSIGNMENT_OF_RENTS]
+not_possible:          # counts are from the even files of the spread sample
+  - what: 'the paper behind releases of older loans and liens'
+    why: '126 of the 232 releases that print a book and page name one from before 2016-12-12, where this index starts'
+  - what: 'releases that print no book and page'
+    why: '13 of 245 releases print neither'
+  - what: 'trust deeds to a parcel'
+    why: '120 of 120 print no map and parcel number, and the list has no property address or lot'
+  - what: 'tax liens and judgments to a parcel'
+    why: '153 of 153 print a name, an amount or a case, and no parcel number'
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-29
+  half: held
+  files: 9
+  documents: 646
+  first_day: 2016-12-19
+  last_day: 2023-08-25
+  files_checked: 127
+  owners_as_of: 2025-07-01
+  ties:
+    list_deed:
+      DEED:
+        documents: 106
+        printed: 105
+        one_parcel: 44
+        more_parcels: 12
+        no_single_fit: 5
+        checks:
+          owner: {right: 6, of: 6, unknown: 1, chance: 0.0}
+        verdict: possible
+  first_rule:
+    DEED: {documents: 106, tied: 56, list_deed: 56}
+  citations:
+    trust_deed_book:
+      RELEASE:
+        documents: 140
+        printed: 78
+        found: 10
+        several: 0
+        checks:
+          same_name: {right: 167, of: 174, chance: 0.0019}
+          any_name: {right: 174, of: 174, chance: 0.0212}
+        verdict: links
+      ASSIGNMENT:
+        documents: 11
+        printed: 0
+        found: 0
+        several: 0
+        checks: {}
+        verdict: possible
+    tax_lien_book:
+      RELEASE:
+        documents: 140
+        printed: 32
+        found: 14
+        several: 0
+        checks:
+          same_name: {right: 203, of: 204, unknown: 1, chance: 0.0049}
+          any_name: {right: 204, of: 205, chance: 0.0228}
+        verdict: links
+    judgment_book:
+      RELEASE:
+        documents: 140
+        printed: 23
+        found: 10
+        several: 0
+        checks:
+          same_name: {right: 174, of: 177, chance: 0.0132}
+          any_name: {right: 175, of: 177, chance: 0.4234}
+        verdict: links
+    lease_book:
+      RELEASE:
+        documents: 140
+        printed: 0
+        found: 0
+        several: 0
+        checks:
+          any_name: {right: 2, of: 2, chance: 0.0}
+        verdict: possible

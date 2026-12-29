@@ -1,0 +1,187 @@
+version: 1
+source_id: wa.cowlitz.recorder_index
+roll:
+  source_id: wa.cowlitz.parcels
+  county: "53015"
+  owners_as_of: 2026-11-05
+  owners_as_of_how: "the last day the list has the buyer of the county's own deeds (--show list-day)"
+ties:
+  - id: printed_number
+    kind: number
+    document: {pattern: '(?<![A-Z0-9])(?P<n>[A-Z]{0,2}\d{4,11}[A-Z]?)(?![A-Z0-9])'}
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-29
+  half: held
+  files: 61
+  documents: 5351
+  first_day: 2016-12-12
+  last_day: 2026-10-05
+  files_checked: 110
+  owners_as_of: 2026-11-05
+  ties:
+    printed_number:
+      RELEASE:
+        documents: 1449
+        printed: 525
+        one_parcel: 484
+        more_parcels: 16
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: &id001 [DEED_OF_TRUST, DEED]
+      DEED_OF_TRUST:
+        documents: 1245
+        printed: 1239
+        one_parcel: 1161
+        more_parcels: 58
+        no_single_fit: 0
+        checks:
+          owner: {right: 503, of: 503, unknown: 27, chance: 0.0}
+        verdict: links
+      DEED:
+        documents: 956
+        printed: 956
+        one_parcel: 840
+        more_parcels: 96
+        no_single_fit: 0
+        checks:
+          owner: {right: 355, of: 359, unknown: 45, chance: 0.0009}
+        verdict: links
+      SUBSTITUTE_TRUSTEE:
+        documents: 694
+        printed: 431
+        one_parcel: 395
+        more_parcels: 17
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: *id001
+      STATUTORY_LIEN:
+        documents: 228
+        printed: 35
+        one_parcel: 35
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 8, of: 8, unknown: 7, chance: 0.0}
+        verdict: links
+        tested_on: *id001
+      ASSIGNMENT:
+        documents: 126
+        printed: 74
+        one_parcel: 68
+        more_parcels: 3
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: *id001
+      EASEMENT:
+        documents: 73
+        printed: 70
+        one_parcel: 44
+        more_parcels: 24
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: *id001
+      AFFIDAVIT:
+        documents: 42
+        printed: 39
+        one_parcel: 32
+        more_parcels: 6
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: *id001
+      RESTRICTIVE_COVENANT:
+        documents: 46
+        printed: 46
+        one_parcel: 39
+        more_parcels: 5
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: *id001
+      MODIFICATION:
+        documents: 32
+        printed: 32
+        one_parcel: 32
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: *id001
+      FIXTURE_FILING:
+        documents: 29
+        printed: 28
+        one_parcel: 27
+        more_parcels: 1
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: *id001
+      POWER_OF_ATTORNEY:
+        documents: 38
+        printed: 22
+        one_parcel: 18
+        more_parcels: 3
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: *id001
+      NOTICE_OF_SALE:
+        documents: 18
+        printed: 17
+        one_parcel: 16
+        more_parcels: 1
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: *id001
+      ASSIGNMENT_OF_RENTS:
+        documents: 27
+        printed: 27
+        one_parcel: 19
+        more_parcels: 8
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: *id001
+      COURT_ORDER:
+        documents: 11
+        printed: 7
+        one_parcel: 6
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: *id001
+      PARTIAL_RELEASE:
+        documents: 16
+        printed: 13
+        one_parcel: 11
+        more_parcels: 1
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: *id001
+  first_rule:
+    RELEASE: {documents: 1449, tied: 500, printed_number: 500}
+    DEED_OF_TRUST: {documents: 1245, tied: 1219, printed_number: 1219}
+    DEED: {documents: 956, tied: 936, printed_number: 936}
+    SUBSTITUTE_TRUSTEE: {documents: 694, tied: 412, printed_number: 412}
+    STATUTORY_LIEN: {documents: 228, tied: 35, printed_number: 35}
+    ASSIGNMENT: {documents: 126, tied: 71, printed_number: 71}
+    EASEMENT: {documents: 73, tied: 68, printed_number: 68}
+    AFFIDAVIT: {documents: 42, tied: 38, printed_number: 38}
+    RESTRICTIVE_COVENANT: {documents: 46, tied: 44, printed_number: 44}
+    MODIFICATION: {documents: 32, tied: 32, printed_number: 32}
+    FIXTURE_FILING: {documents: 29, tied: 28, printed_number: 28}
+    POWER_OF_ATTORNEY: {documents: 38, tied: 21, printed_number: 21}
+    NOTICE_OF_SALE: {documents: 18, tied: 17, printed_number: 17}
+    ASSIGNMENT_OF_RENTS: {documents: 27, tied: 27, printed_number: 27}
+    COURT_ORDER: {documents: 11, tied: 6, printed_number: 6}
+    PARTIAL_RELEASE: {documents: 16, tied: 12, printed_number: 12}
+  citations: {}

@@ -1,0 +1,59 @@
+version: 1
+source_id: ca.nevada.recorder_index
+roll:
+  source_id: ca.nevada.parcels
+  county: "06057"
+ties:
+  - id: stored_number
+    kind: number
+    why: >-
+      the index has its own parcel column, the 9 digits of the assessor's number; the parcel list
+      writes the same number with three more zeros, which every parcel on it has. 686 of 712
+      numbers sampled are on the list once the zeros are added, none before, and 3 when another
+      block of parcels is put in
+    document:
+      from: stored_parcel
+      pattern: '^(?P<n>\d{9})$'
+    roll:
+      fields:
+        n: {from: parid_raw, pattern: '^(\d{9})000$'}
+citations: []
+checks: []
+not_possible:
+  - what: a test of the parcel by its owner
+    why: the county's list gives no owner names and no deed numbers, so this rule stays possible until someone approves it
+  - what: loans, releases, liens and judgments
+    why: the index prints a parcel number on deeds and some affidavits only, since 2018, and no legal text on anything
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-29
+  half: held
+  files: 60
+  documents: 8517
+  first_day: 1987-12-14
+  last_day: 2026-04-28
+  files_checked: 77
+  owners_as_of: null
+  ties:
+    stored_number:
+      DEED:
+        documents: 1875
+        printed: 388
+        one_parcel: 372
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      AFFIDAVIT:
+        documents: 132
+        printed: 28
+        one_parcel: 27
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+  first_rule:
+    DEED: {documents: 1875, tied: 372, stored_number: 372}
+    AFFIDAVIT: {documents: 132, tied: 27, stored_number: 27}
+  citations: {}

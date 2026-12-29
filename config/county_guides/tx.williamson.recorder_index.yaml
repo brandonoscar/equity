@@ -1,0 +1,387 @@
+# How Williamson County, TX prints the land on a recorded document. Format: docs/county_guides.md.
+# The clerk types the lot, block and plat, or acres in a survey, and never a parcel number:
+#   LOT 14, BLOCK B, TERAVISTA SECTION 310
+#   UNIT 803, BUILDING 8 ROCKWELL VILLAGE CONDOMINIUMS
+#   4.997 ACRES E. PARSONS SURVEY, ABSTRACT NO. 494
+# The owner list's parcel number is a running number with no lot or plat in it. The appraisal
+# district also stores every recorded transfer since 1900 under the clerk's own number (year and
+# running number) with the parcels it moved: that ties the deeds, and the deeds teach the lots.
+version: 1
+source_id: tx.williamson.recorder_index
+roll:
+  source_id: tx.williamson.parcels
+  county: "48491"
+ties:
+  - id: transfers_list
+    kind: same_paper
+    doc_types: [DEED, AFFIDAVIT]
+    why: >-
+      the appraisal district's list of transfers has the clerk's own number. Affidavits are the
+      ones it took as a transfer, mostly heirship
+    paper: {source_id: tx.williamson.recorded_transfers, pattern: '^(?P<number>\d+)$'}
+  - id: same_lot
+    kind: same_lot
+    why: the clerk types lot, block and plat the same way on the deed and on the loan
+    document:
+      skip: '\bLOTS\b|\bUNITS\b|\bLOT\b.*(?<!OF )\bLOT\b'
+      pattern: '(?:^|; |: )(?:MASTER )?(?:LOT|UNIT)(?: NO\.?| NUMBER)? ?(?:[A-Z -]+ \(?)?(?P<lot>(?=[A-Z-]*\d)[A-Z0-9-]+)\)?,?(?: (?:OF )?(?:BLOCK|BUILDING|BLDG),? "?(?P<block>[A-Z0-9-]+)"?)?[,.; ]+(?P<plat>[^;]+)$'
+      steps:
+        plat: [{replace: {pattern: "['.]", with: ''}}, {replace: {pattern: '[^A-Z0-9]+', with: ' '}}]
+      key: '{plat}|{block?}|{lot}'
+  - id: same_tract
+    kind: same_lot
+    why: acres to three decimals or more and the survey's abstract number, typed on the deed and on the loan
+    document:
+      pattern: '(?<![\d.])(?P<acres>\d+\.\d{3,}) (?:ACRES?|AC\b)\.?,? .+?,? ?(?:ABSTRACT|ABST|A)(?: ?NO\.?| NUMBER)?[ -]*(?P<survey>\d+)'
+      key: '{acres}|{survey}'
+  - id: cited_paper
+    kind: cited
+    why: most releases say only SEE INSTRUMENT, but the index stores which loan they release
+    doc_types: [RELEASE, ASSIGNMENT, MODIFICATION, EXTENSION, SUBORDINATION]
+citations:
+  - id: stored
+    stored: true
+checks:
+  - id: town
+    why: >-
+      the town inside a plat name (SUN CITY GEORGETOWN, LEGENDS OF HUTTO) against the town of the
+      parcel's address. Owner names cannot test this county yet: so far the index is loaded
+      up to April 2017, the list was read in November 2026, and many buyers have moved since. On the lot rule it
+      tests the deed that taught the lot, not the lot
+    document:
+      pattern: '\b(?P<town>GEORGETOWN|HUTTO|LEANDER|TAYLOR|ROUND ROCK|CEDAR PARK|LIBERTY HILL|JARRELL|GRANGER|FLORENCE|THRALL|BARTLETT|COUPLAND)\b(?! ROAD| ADDITION TO)'
+    roll:
+      fields:
+        town: {from: situs_city}
+# Counts below: 19,699 documents of 41 days, 2016-12-13 to 2017-04-10 (even files).
+not_possible:
+  - what: most releases, today
+    why: >-
+      3,119 of 4,070 say only SEE INSTRUMENT. The index does store the loan each one releases
+      (3,531 of 4,070), but it holds four months so far and 32 of those loans are in it. More
+      will tie by themselves as the index grows
+  - what: a loan on a lot that was not also sold in the stored months
+    why: "a lot is learned from a deed. 3,506 of 4,056 deeds of trust print one lot, 2,124 of them on a lot with a deed"
+  - what: judgments and tax liens
+    why: no land is printed. 138 of 158 abstracts of judgment give a cause number, all 130 tax liens say SEE INSTRUMENT
+  - what: a loan on several lots
+    why: 144 of 4,056 deeds of trust print LOTS or UNITS; a deed teaches only when it has one lot and one parcel
+  - what: land printed as acres with fewer than three decimals
+    why: 1.00 ACRE of a survey fits many tracts
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-29
+  half: held
+  files: 40
+  documents: 18986
+  first_day: 2016-12-12
+  last_day: 2017-04-07
+  files_checked: 40
+  owners_as_of: 2026-11-24
+  ties:
+    transfers_list:
+      DEED:
+        documents: 3517
+        printed: 3517
+        one_parcel: 3117
+        more_parcels: 159
+        no_single_fit: 0
+        checks:
+          town: {right: 310, of: 310, unknown: 2807, chance: 0.2733}
+        verdict: links
+      AFFIDAVIT:
+        documents: 1060
+        printed: 1060
+        one_parcel: 83
+        more_parcels: 9
+        no_single_fit: 0
+        checks:
+          town: {right: 3, of: 3, unknown: 80, chance: 0.3333}
+        verdict: possible
+    same_lot:
+      RELEASE:
+        documents: 4293
+        printed: 684
+        one_parcel: 151
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          town: {right: 14, of: 14, unknown: 137, chance: 0.1892}
+        verdict: possible
+      DEED_OF_TRUST:
+        documents: 3735
+        printed: 3224
+        one_parcel: 1924
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          town: {right: 152, of: 152, unknown: 1772, chance: 0.2274}
+        verdict: links
+      DEED:
+        documents: 3517
+        printed: 2854
+        one_parcel: 323
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          town: {right: 31, of: 31, unknown: 292, chance: 0.2727}
+          transfers_list: {right: 277, of: 279, unknown: 44, chance: 0.0012}
+        verdict: links
+      AFFIDAVIT:
+        documents: 1060
+        printed: 673
+        one_parcel: 147
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          town: {right: 22, of: 22, unknown: 125, chance: 0.1613}
+          transfers_list: {right: 12, of: 12, unknown: 135, chance: 0.0}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 734
+        printed: 458
+        one_parcel: 212
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          town: {right: 4, of: 4, unknown: 208, chance: 0.0}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 520
+        printed: 136
+        one_parcel: 30
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      POWER_OF_ATTORNEY:
+        documents: 224
+        printed: 123
+        one_parcel: 107
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          town: {right: 9, of: 9, unknown: 98, chance: 0.3462}
+        verdict: possible
+      MODIFICATION:
+        documents: 140
+        printed: 88
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      MECHANICS_LIEN:
+        documents: 79
+        printed: 47
+        one_parcel: 5
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      SUBORDINATION:
+        documents: 42
+        printed: 30
+        one_parcel: 11
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      EXTENSION:
+        documents: 38
+        printed: 20
+        one_parcel: 2
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+    same_tract:
+      RELEASE:
+        documents: 4293
+        printed: 30
+        one_parcel: 4
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      DEED_OF_TRUST:
+        documents: 3735
+        printed: 81
+        one_parcel: 30
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      DEED:
+        documents: 3517
+        printed: 115
+        one_parcel: 9
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          transfers_list: {right: 7, of: 7, unknown: 2, chance: 0.0}
+        verdict: possible
+      AFFIDAVIT:
+        documents: 1060
+        printed: 18
+        one_parcel: 3
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 734
+        printed: 10
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 520
+        printed: 16
+        one_parcel: 2
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      POWER_OF_ATTORNEY:
+        documents: 224
+        printed: 1
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      MODIFICATION:
+        documents: 140
+        printed: 8
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      MECHANICS_LIEN:
+        documents: 79
+        printed: 9
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      SUBORDINATION:
+        documents: 42
+        printed: 1
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      EXTENSION:
+        documents: 38
+        printed: 2
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+    cited_paper:
+      RELEASE:
+        documents: 4293
+        printed: 3657
+        one_parcel: 9
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          town: {right: 1, of: 1, unknown: 8, chance: 0.0}
+          same_lot: {right: 3, of: 3, unknown: 6, chance: 0.0}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 520
+        printed: 338
+        one_parcel: 12
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          same_lot: {right: 7, of: 7, unknown: 5, chance: 0.0}
+          same_tract: {right: 1, of: 1, unknown: 11, chance: 0.0}
+        verdict: possible
+      MODIFICATION:
+        documents: 140
+        printed: 117
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      SUBORDINATION:
+        documents: 42
+        printed: 21
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      EXTENSION:
+        documents: 38
+        printed: 35
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+  first_rule:
+    RELEASE: {documents: 4293, tied: 161, cited_paper: 6, same_lot: 151, same_tract: 4}
+    DEED_OF_TRUST: {documents: 3735, tied: 1954, same_lot: 1924, same_tract: 30}
+    DEED: {documents: 3517, tied: 3322, same_lot: 44, same_tract: 2, transfers_list: 3276}
+    AFFIDAVIT: {documents: 1060, tied: 230, same_lot: 135, same_tract: 3, transfers_list: 92}
+    PARTIAL_RELEASE: {documents: 734, tied: 213, same_lot: 212, same_tract: 1}
+    ASSIGNMENT: {documents: 520, tied: 36, cited_paper: 4, same_lot: 30, same_tract: 2}
+    POWER_OF_ATTORNEY: {documents: 224, tied: 108, same_lot: 107, same_tract: 1}
+    MODIFICATION: {documents: 140, tied: 1, same_lot: 1}
+    MECHANICS_LIEN: {documents: 79, tied: 6, same_lot: 5, same_tract: 1}
+    SUBORDINATION: {documents: 42, tied: 11, same_lot: 11}
+    EXTENSION: {documents: 38, tied: 2, same_lot: 2}
+  citations:
+    stored:
+      RELEASE:
+        documents: 4293
+        printed: 3657
+        found: 29
+        several: 0
+        checks:
+          same_name: {right: 12, of: 12, unknown: 17, chance: 0.0}
+          any_name: {right: 29, of: 29, chance: 0.2262}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 520
+        printed: 338
+        found: 26
+        several: 0
+        checks:
+          any_name: {right: 26, of: 26, chance: 0.0274}
+        verdict: possible
+      MODIFICATION:
+        documents: 140
+        printed: 117
+        found: 1
+        several: 0
+        checks:
+          same_name: {right: 1, of: 1, chance: 0.0}
+          any_name: {right: 1, of: 1, chance: 0.0}
+        verdict: possible
+      SUBORDINATION:
+        documents: 42
+        printed: 21
+        found: 0
+        several: 0
+        checks: {}
+        verdict: possible
+      EXTENSION:
+        documents: 38
+        printed: 35
+        found: 0
+        several: 0
+        checks: {}
+        verdict: possible

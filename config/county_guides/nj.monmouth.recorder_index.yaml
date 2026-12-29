@@ -1,0 +1,402 @@
+# How Monmouth County, NJ prints the parcel on a recorded document. Format: docs/county_guides.md.
+# The county types a town, a block and a lot, one lot to a piece, pieces joined by " | ":
+#   HOWELL BLOCK 84.23 LOT 12       ATLANTIC HIGHLANDS BLOCK 12 LOT 5 | ATLANTIC HIGHLANDS BLOCK 12 LOT 6
+# The owner list's number is the same three facts, with a qualifier for a condominium unit or a
+# farm: <town code>_<block>_<lot>[_<qualifier>]. The county has no qualifier of its own to print:
+# most documents on a unit name the lot alone.
+version: 1
+source_id: nj.monmouth.recorder_index
+roll:
+  source_id: nj.monmouth.parcels
+  county: "34025"
+  owners_as_of: 2026-10-05
+  owners_as_of_how: the last day the list has the buyer of the county's own deeds (--show list-day)
+sides:
+  LIS_PENDENS: [debtor]     # the defendant of a foreclosure
+  MECHANICS_LIEN: [debtor]
+tables:
+  # The state's four-digit town code. Learned by counting on the even files: for each town, the code
+  # whose lots hold the largest share of the block and lot pairs printed under that town, and whose
+  # owners are the buyers and borrowers named there. Each of the 53 codes on the list goes to one
+  # town. MORGANVILLE and OAKHURST are post offices inside Marlboro and Ocean Township.
+  town:
+    ABERDEEN: "1301"
+    ALLENHURST: "1302"
+    ALLENTOWN: "1303"
+    ASBURY PARK: "1304"
+    ATLANTIC HIGHLANDS: "1305"
+    AVON BY THE SEA: "1306"
+    BELMAR: "1307"
+    BRADLEY BEACH: "1308"
+    BRIELLE: "1309"
+    COLTS NECK: "1310"
+    DEAL: "1311"
+    EATONTOWN: "1312"
+    ENGLISHTOWN: "1313"
+    FAIR HAVEN: "1314"
+    FARMINGDALE: "1315"
+    FREEHOLD BORO: "1316"
+    FREEHOLD TWP: "1317"
+    HAZLET: "1318"
+    HIGHLANDS: "1319"
+    HOLMDEL: "1320"
+    HOWELL: "1321"
+    INTERLAKEN: "1322"
+    KEANSBURG: "1323"
+    KEYPORT: "1324"
+    LITTLE SILVER: "1325"
+    LOCH ARBOUR: "1326"
+    LONG BRANCH: "1327"
+    MANALAPAN: "1328"
+    MANASQUAN: "1329"
+    MARLBORO: "1330"
+    MATAWAN: "1331"
+    MIDDLETOWN: "1332"
+    MILLSTONE: "1333"
+    MONMOUTH BEACH: "1334"
+    NEPTUNE TOWNSHIP: "1335"
+    NEPTUNE CITY: "1336"
+    OCEAN TOWNSHIP: "1337"
+    OCEANPORT: "1338"
+    RED BANK: "1339"
+    ROOSEVELT: "1340"
+    RUMSON: "1341"
+    SEA BRIGHT: "1342"
+    SEA GIRT: "1343"
+    SHREWSBURY BORO: "1344"
+    SHREWSBURY TWP: "1345"
+    LAKE COMO: "1346"
+    SPRING LAKE: "1347"
+    SPRING LAKE HGTS: "1348"
+    TINTON FALLS: "1349"
+    UNION BEACH: "1350"
+    UPPER FREEHOLD: "1351"
+    WALL TOWNSHIP: "1352"
+    WEST LONG BRANCH: "1353"
+    MORGANVILLE: "1330"
+    OAKHURST: "1337"
+ties:
+  - id: lot
+    kind: number
+    reads_lot: true
+    why: >-
+      the list's number is the town, block and lot. Where the list has several rows for the lot
+      (condominium units) it ties nothing, because the unit is not said
+    document:
+      split: '\s*\|\s*'
+      pattern: '^(?P<town>[A-Z ]+?) BLOCK (?P<block>\S+) LOT (?P<lot>\S+)$'
+      steps:
+        town: [{table: town}]
+        block: &block_steps
+          - strip_zeros
+          - {replace: {pattern: '^(\d+)[-/](\d+)$', with: '\1.\2'}}
+          - {replace: {pattern: '\.0*$', with: ''}}
+          - {replace: {pattern: '\.(\d)$', with: '.0\1'}}
+        lot:
+          - strip_zeros
+          - {replace: {pattern: '^(\d+)-(0\d)$', with: '\1.\2'}}
+          - {replace: {pattern: '\.(\d)$', with: '.0\1'}}
+          - {replace: {pattern: '(?<=\d)Q$', with: ''}}
+      key: '{town}_{block}_{lot}'
+    roll:
+      fields:
+        lot: {from: parid_raw, pattern: '^(\d{4}_[^_]+_[^_]+)'}
+      key: '{lot}'
+  - id: unit
+    kind: number
+    reads_lot: true
+    why: >-
+      a condominium unit is printed behind the lot, as LOT 2 C0526 or as LOT 2.0526. The part of
+      the lot behind the point is often left out, so only its whole number is compared; a unit
+      number two lots of the block share ties nothing
+    document:
+      split: '\s*\|\s*'
+      pattern: '^(?P<town>[A-Z ]+?) BLOCK (?P<block>\S+) LOT (?P<lot>\d+)(?:(?:\.\d\d)? ?C|\.)(?P<unit>\d{3,4})$'
+      steps:
+        town: [{table: town}]
+        block: *block_steps
+        lot: [strip_zeros]
+        unit: [{pad_left: 4}]
+      key: '{town}_{block}_{lot}|{unit}'
+    roll:
+      fields:
+        lot: {from: parid_raw, pattern: '^(\d{4}_[^_]+_\d+)'}
+        unit: {from: parid_raw, pattern: '(?:_C|^\d{4}_[^_]+_\d+\.)(\d{4})$'}
+      key: '{lot}|{unit}'
+citations: []
+checks: []
+# Counts below: 28,543 documents of the 13 even files, November 2024 to November 2026.
+not_possible:
+  - what: the parcel of most discharges of mortgages, and of three in four assignments
+    why: "the index prints the town alone on 3,862 of 4,305 discharges (a cancellation prints the lot on 944 of 1,052) and on 2,020 of 2,661 assignments"
+  - what: the mortgage that a discharge, cancellation, assignment or modification speaks of
+    why: the text is town, block and lot and nothing else, and the index stores no reference to an earlier paper
+  - what: the unit, when a document names only the lot of a condominium
+    why: "1,303 documents print a lot that is several rows of the list (its units) and no unit, 372 of 3,631 deeds and 344 of 4,650 mortgages among them. The owner's name would single out the row on most of these deeds and mortgages, but no rule reads names"
+  - what: lots the list does not have
+    why: "875 documents print only lots that the list does not have: units written as a second number of the lot (LOT 7.02 for unit 2 of lot 7 or for unit 702), blocks and lots of the old tax maps in Asbury Park and Neptune, new lots, typing errors"
+  - what: federal tax liens, their releases, and powers of attorney
+    why: "MONMOUTH COUNTY or a town alone on 537 of 537 IRS liens, 537 of 538 IRS lien releases and 612 of 718 powers of attorney"
+  - what: most of the county's deeds, mortgages and discharges
+    why: >-
+      the stored files stop within each month. The site returns 1,000 rows (one per pair of names)
+      whatever is asked, and the files read on 2026-12-23 hold that first answer only: the deeds,
+      mortgages and discharges of a month end between its 5th and 14th day. They must be read again
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-29
+  half: held
+  files: 13
+  documents: 28914
+  first_day: 2024-10-01
+  last_day: 2026-10-30
+  files_checked: 13
+  owners_as_of: 2026-10-05
+  ties:
+    lot:
+      RELEASE:
+        documents: 6627
+        printed: 1602
+        one_parcel: 1317
+        more_parcels: 82
+        no_single_fit: 69
+        checks: {}
+        verdict: links
+        tested_on: &id001 [MORTGAGE, DEED]
+      MORTGAGE:
+        documents: 4664
+        printed: 4273
+        one_parcel: 3680
+        more_parcels: 97
+        no_single_fit: 323
+        checks:
+          owner: {right: 822, of: 831, unknown: 114, chance: 0.0}
+        verdict: links
+      DEED:
+        documents: 3739
+        printed: 3670
+        one_parcel: 2981
+        more_parcels: 153
+        no_single_fit: 370
+        checks:
+          owner: {right: 574, of: 585, unknown: 201, chance: 0.0}
+        verdict: links
+      ASSIGNMENT:
+        documents: 2712
+        printed: 710
+        one_parcel: 614
+        more_parcels: 23
+        no_single_fit: 38
+        checks: {}
+        verdict: links
+        tested_on: *id001
+      FIXTURE_FILING:
+        documents: 1407
+        printed: 1180
+        one_parcel: 1035
+        more_parcels: 65
+        no_single_fit: 26
+        checks:
+          owner: {right: 117, of: 125, unknown: 79, chance: 0.0}
+        verdict: possible
+      LIS_PENDENS:
+        documents: 1010
+        printed: 979
+        one_parcel: 837
+        more_parcels: 37
+        no_single_fit: 52
+        checks:
+          owner: {right: 140, of: 155, unknown: 42, chance: 0.0}
+        verdict: possible
+      ASSIGNMENT_OF_RENTS:
+        documents: 747
+        printed: 714
+        one_parcel: 555
+        more_parcels: 104
+        no_single_fit: 18
+        checks:
+          owner: {right: 10, of: 10, unknown: 119, chance: 0.0}
+        verdict: links
+        tested_on: *id001
+      POWER_OF_ATTORNEY:
+        documents: 711
+        printed: 95
+        one_parcel: 78
+        more_parcels: 1
+        no_single_fit: 10
+        checks: {}
+        verdict: links
+        tested_on: *id001
+      MODIFICATION:
+        documents: 679
+        printed: 487
+        one_parcel: 415
+        more_parcels: 19
+        no_single_fit: 15
+        checks:
+          owner: {right: 79, of: 80, unknown: 7, chance: 0.0}
+        verdict: links
+        tested_on: *id001
+      PARTIAL_RELEASE:
+        documents: 664
+        printed: 373
+        one_parcel: 167
+        more_parcels: 26
+        no_single_fit: 139
+        checks: {}
+        verdict: links
+        tested_on: *id001
+      SUBORDINATION:
+        documents: 90
+        printed: 58
+        one_parcel: 48
+        more_parcels: 8
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: *id001
+      LEASE:
+        documents: 78
+        printed: 72
+        one_parcel: 52
+        more_parcels: 9
+        no_single_fit: 1
+        checks: {}
+        verdict: links
+        tested_on: *id001
+      MECHANICS_LIEN:
+        documents: 77
+        printed: 76
+        one_parcel: 57
+        more_parcels: 12
+        no_single_fit: 2
+        checks:
+          owner: {right: 1, of: 1, unknown: 9, chance: 0.0}
+        verdict: links
+        tested_on: *id001
+      COURT_ORDER:
+        documents: 75
+        printed: 55
+        one_parcel: 45
+        more_parcels: 5
+        no_single_fit: 2
+        checks: {}
+        verdict: links
+        tested_on: *id001
+    unit:
+      RELEASE:
+        documents: 6627
+        printed: 30
+        one_parcel: 8
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      MORTGAGE:
+        documents: 4664
+        printed: 112
+        one_parcel: 47
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 4, of: 4, unknown: 1, chance: 0.0}
+        verdict: possible
+      DEED:
+        documents: 3739
+        printed: 181
+        one_parcel: 76
+        more_parcels: 2
+        no_single_fit: 0
+        checks:
+          owner: {right: 5, of: 5, unknown: 10, chance: 0.0}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 2712
+        printed: 6
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      FIXTURE_FILING:
+        documents: 1407
+        printed: 16
+        one_parcel: 3
+        more_parcels: 1
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      LIS_PENDENS:
+        documents: 1010
+        printed: 10
+        one_parcel: 3
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      ASSIGNMENT_OF_RENTS:
+        documents: 747
+        printed: 17
+        one_parcel: 5
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 1, of: 1, chance: 0.0}
+        verdict: possible
+      POWER_OF_ATTORNEY:
+        documents: 711
+        printed: 5
+        one_parcel: 2
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      MODIFICATION:
+        documents: 679
+        printed: 4
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 664
+        printed: 27
+        one_parcel: 20
+        more_parcels: 2
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      SUBORDINATION:
+        documents: 90
+        printed: 1
+        one_parcel: 0
+        more_parcels: 1
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      COURT_ORDER:
+        documents: 75
+        printed: 1
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+  first_rule:
+    RELEASE: {documents: 6627, tied: 1403, lot: 1399, unit: 4}
+    MORTGAGE: {documents: 4664, tied: 3785, lot: 3777, unit: 8}
+    DEED: {documents: 3739, tied: 3157, lot: 3134, unit: 23}
+    ASSIGNMENT: {documents: 2712, tied: 637, lot: 637}
+    FIXTURE_FILING: {documents: 1407, tied: 1102, lot: 1100, unit: 2}
+    LIS_PENDENS: {documents: 1010, tied: 874, lot: 874}
+    ASSIGNMENT_OF_RENTS: {documents: 747, tied: 661, lot: 659, unit: 2}
+    POWER_OF_ATTORNEY: {documents: 711, tied: 80, lot: 79, unit: 1}
+    MODIFICATION: {documents: 679, tied: 434, lot: 434}
+    PARTIAL_RELEASE: {documents: 664, tied: 210, lot: 193, unit: 17}
+    SUBORDINATION: {documents: 90, tied: 56, lot: 56}
+    LEASE: {documents: 78, tied: 61, lot: 61}
+    MECHANICS_LIEN: {documents: 77, tied: 69, lot: 69}
+    COURT_ORDER: {documents: 75, tied: 50, lot: 50}
+  citations: {}

@@ -1,0 +1,836 @@
+# How Missoula County, MT prints the land on a recorded document. Format: docs/county_guides.md.
+#   SUBDIVISION PHEASANT RUN PH2 LOT 23|GEO-CODE: 04209306220230000
+#   SUBDIVISION BELLEVUE ADDITION LOT 23 BLOCK 2|PARCEL: 0000850407 | TAX ID 0000850407
+#   TRACT A1 QUARTER: NE SECTION: 32 TOWNSHIP: 13 RANGE: 15 PARCEL: 0005839607 COS: 6281 | TAX ID 0005839607
+# The Geo-Code is the owner list's own number: 04 the county, 2093 the township and range, 06 the
+# section, then quarter, block, lot and unit. The Tax ID (two deeds in three) is another number
+# that the list does not have. Papers that print both teach it; most of them are the county's tax
+# liens, filed in one batch at the start of every August.
+version: 1
+source_id: mt.missoula.recorder_index
+roll:
+  source_id: mt.statewide.parcels
+  county: "30063"
+  owners_as_of: 2026-09-21
+  owners_as_of_how: >-
+    the last day the list has the buyer of the county's own deeds (--show list-day); from 2026-09-28
+    on it nearly always still has the seller
+names:
+  skip: ['^PUBLIC$']
+tables:
+  # township|range: the four digits of the Geo-Code, by counting on even files (2 to 122 papers each, at most 2 against)
+  township: {"11|19": "1976", "11|20": "1975", "11|21": "1974", "12|16": "2096", "12|17": "2095", "12|18": "2094",
+             "12|19": "2093", "12|20": "2092", "13|15": "2204", "13|16": "2203", "13|17": "2202", "13|18": "2201",
+             "13|19": "2200", "13|20": "2199", "13|21": "2198", "13|23": "2196", "14|17": "2328", "14|19": "2326",
+             "14|20": "2325", "14|21": "2324", "14|22": "2323", "15|20": "2429", "15|21": "2428", "15|22": "2427",
+             "15|23": "2426", "16|14": "2541", "16|15": "2540", "16|19": "2535", "16|20": "2533", "17|15": "2649",
+             "20|16": "2992", "20|17": "2991", "21|17": "3107"}
+ties:
+  - id: geo_code
+    kind: number
+    document:
+      pattern: '(?:GEO-CODE:|PARCEL:|TAX ID) (?P<n>\d{2}-?\d{4}-?\d{2}-?\d-?\d{2}-?\d{2}-?\d{4})(?!\d)'
+      steps: {n: [keep_alnum]}
+  - id: tax_id
+    kind: same_lot
+    why: the county's tax number, taught by papers that print it beside the Geo-Code
+    document:
+      pattern: '(?:PARCEL:|TAX ID) (?P<id>\d{6,10})(?![\d-])'
+      steps: {id: [strip_zeros]}
+  - id: same_land
+    kind: same_lot
+    why: the whole land description, letter for letter, one lot or several
+    document:
+      skip: 'MORE\.\.\.'
+      part: 'PORTION|REMARKS: [NSEW]\b'
+      pattern: '^(?P<land>SUBDIVISION .+?)(?=[| ]+(?:PARCEL:|GEO-CODE:|TAX ID)|$)'
+      steps:
+        land: [{keep: 'SUBDIVISION [^|]+ (?:LOT|UNIT:) [^|]+(?:\|SUBDIVISION [^|]+ (?:LOT|UNIT:) [^|]+)*'}]
+  - id: same_tract
+    kind: same_lot
+    why: a tract of a certificate of survey (COS) or of a deed exhibit (DE); each is numbered once in the county
+    document:
+      split: '\|'
+      part: 'PORTION'
+      pattern: '^TRACT (?P<tract>\S+) .*?(?P<survey>COS: \d+|\bDE \d+[A-Z]?\b).*$'
+      key: '{survey}|{tract}'
+citations: []
+checks:
+  - id: section
+    why: the printed section, township and range against the first eight digits. A parcel across a section line counts as wrong
+    document:
+      pattern: '\bSECTION: (?P<sec>\d+) TOWNSHIP: (?P<place>\d+ RANGE: \d+)\b'
+      steps:
+        sec: [{pad_left: 2}]
+        place: [{replace: {pattern: ' RANGE: ', with: '|'}}, {table: township}]
+      key: '{place}|{sec}'
+    roll:
+      fields:
+        place: {from: parid_raw, pattern: '^\d{2}(\d{4})'}
+        sec: {from: parid_raw, pattern: '^\d{6}(\d{2})'}
+      key: '{place}|{sec}'
+# Counts below: 5,097 documents of 60 days spread over ten years (even files), unless noted.
+not_possible:
+  - what: a parcel known only by a Tax ID that no loaded paper has taught
+    why: >-
+      637 of 955 deeds and 840 of 1,078 deeds of trust print a Tax ID; the owner list does not have
+      it, and 528 and 726 of them stay untied. More are taught as more days are read. A list of Tax ID
+      and Geo-Code side by side would tie them all
+  - what: the lot digits of the Geo-Code as a way to the parcel
+    why: >-
+      they are the assessor's own numbering. Of 64 plat blocks with three or more known lots the
+      printed lot agrees everywhere in 5, in part in 10, never in 49 (all loaded even files)
+  - what: the loan a reconveyance, assignment or change of trustee is about
+    why: no earlier paper is named in the text, and the index stores no cross-reference
+  - what: land printed as a section or a part of one, without lot, survey or number
+    why: many parcels lie in a section; 34 of 955 deeds, 26 of 983 releases
+  - what: a paper with a long list of lots
+    why: "the index cuts the text, (+29 more...), on 38 of 955 deeds and 33 of 1,078 deeds of trust"
+  - what: federal tax liens and most powers of attorney
+    why: no text on 27 of 27 federal tax liens and 83 of 128 powers of attorney (all loaded even files)
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-29
+  half: held
+  files: 60
+  documents: 5109
+  first_day: 2016-12-12
+  last_day: 2026-11-06
+  files_checked: 143
+  owners_as_of: 2026-09-21
+  ties:
+    geo_code:
+      STATUTORY_LIEN:
+        documents: 59
+        printed: 39
+        one_parcel: 36
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          section: {right: 900, of: 904, unknown: 1922, chance: 0.0037}
+        verdict: links
+      RELEASE:
+        documents: 1133
+        printed: 8
+        one_parcel: 8
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          section: {right: 17, of: 17, unknown: 25, chance: 0.0}
+        verdict: links
+        tested_on: &id001 [STATUTORY_LIEN]
+      DEED:
+        documents: 1004
+        printed: 28
+        one_parcel: 27
+        more_parcels: 1
+        no_single_fit: 0
+        checks:
+          owner: {right: 28, of: 28, unknown: 34, chance: 0.0}
+          section: {right: 25, of: 25, unknown: 87, chance: 0.0}
+        verdict: links
+        tested_on: *id001
+      DEED_OF_TRUST:
+        documents: 991
+        printed: 79
+        one_parcel: 78
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 96, of: 98, unknown: 12, chance: 0.0}
+          section: {right: 33, of: 34, unknown: 199, chance: 0.01}
+        verdict: links
+        tested_on: *id001
+      SUBSTITUTE_TRUSTEE:
+        documents: 348
+        printed: 2
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          section: {right: 1, of: 1, unknown: 2, chance: 0.0}
+        verdict: links
+        tested_on: *id001
+      TRANSFER_ON_DEATH_DEED:
+        documents: 93
+        printed: 26
+        one_parcel: 24
+        more_parcels: 1
+        no_single_fit: 0
+        checks:
+          section: {right: 13, of: 13, unknown: 73, chance: 0.0}
+        verdict: links
+        tested_on: *id001
+      HOMESTEAD_DECLARATION:
+        documents: 80
+        printed: 15
+        one_parcel: 12
+        more_parcels: 1
+        no_single_fit: 0
+        checks:
+          section: {right: 5, of: 5, unknown: 36, chance: 0.0}
+        verdict: links
+        tested_on: *id001
+      EASEMENT:
+        documents: 55
+        printed: 10
+        one_parcel: 8
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          section: {right: 37, of: 37, unknown: 49, chance: 0.0}
+        verdict: links
+        tested_on: *id001
+      ASSIGNMENT:
+        documents: 86
+        printed: 3
+        one_parcel: 3
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          section: {right: 1, of: 1, unknown: 6, chance: 0.0}
+        verdict: links
+        tested_on: *id001
+      AFFIDAVIT:
+        documents: 74
+        printed: 3
+        one_parcel: 2
+        more_parcels: 1
+        no_single_fit: 0
+        checks:
+          section: {right: 1, of: 1, unknown: 7, chance: 0.0}
+        verdict: links
+        tested_on: *id001
+      MODIFICATION:
+        documents: 51
+        printed: 3
+        one_parcel: 3
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          section: {right: 2, of: 2, unknown: 1, chance: 0.0}
+        verdict: links
+        tested_on: *id001
+      MORTGAGE:
+        documents: 34
+        printed: 7
+        one_parcel: 7
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 20, of: 21, unknown: 2, chance: 0.0}
+          section: {right: 4, of: 5, unknown: 38, chance: 0.0}
+        verdict: links
+        tested_on: *id001
+      ASSIGNMENT_OF_RENTS:
+        documents: 25
+        printed: 2
+        one_parcel: 2
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: *id001
+      RESTRICTIVE_COVENANT:
+        documents: 18
+        printed: 4
+        one_parcel: 4
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          section: {right: 4, of: 4, unknown: 6, chance: 0.0}
+        verdict: links
+        tested_on: *id001
+      LEASE:
+        documents: 19
+        printed: 4
+        one_parcel: 4
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          section: {right: 5, of: 5, unknown: 1, chance: 0.0}
+        verdict: links
+        tested_on: *id001
+      SUBORDINATION:
+        documents: 15
+        printed: 1
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: *id001
+      MECHANICS_LIEN:
+        documents: 14
+        printed: 3
+        one_parcel: 3
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          section: {right: 4, of: 4, unknown: 4, chance: 0.0}
+        verdict: links
+        tested_on: *id001
+    tax_id:
+      STATUTORY_LIEN:
+        documents: 59
+        printed: 38
+        one_parcel: 35
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          section: {right: 615, of: 617, unknown: 1140, chance: 0.0076}
+          geo_code: {right: 1712, of: 1713, unknown: 44, chance: 0.0}
+        verdict: links
+      RELEASE:
+        documents: 1133
+        printed: 84
+        one_parcel: 7
+        more_parcels: 1
+        no_single_fit: 0
+        checks:
+          section: {right: 7, of: 7, unknown: 18, chance: 0.0}
+          geo_code: {right: 7, of: 7, unknown: 18, chance: 0.0}
+        verdict: possible
+      DEED:
+        documents: 1004
+        printed: 675
+        one_parcel: 71
+        more_parcels: 3
+        no_single_fit: 1
+        checks:
+          owner: {right: 65, of: 66, unknown: 28, chance: 0.0}
+          section: {right: 46, of: 46, unknown: 166, chance: 0.0292}
+          geo_code: {right: 30, of: 30, unknown: 182, chance: 0.0}
+        verdict: possible
+      DEED_OF_TRUST:
+        documents: 991
+        printed: 759
+        one_parcel: 69
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 68, of: 68, unknown: 14, chance: 0.0}
+          section: {right: 42, of: 42, unknown: 144, chance: 0.0}
+          geo_code: {right: 8, of: 9, unknown: 177, chance: 0.0}
+        verdict: possible
+      SUBSTITUTE_TRUSTEE:
+        documents: 348
+        printed: 19
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          section: {right: 3, of: 3, unknown: 2, chance: 0.0}
+        verdict: possible
+      TRANSFER_ON_DEATH_DEED:
+        documents: 93
+        printed: 34
+        one_parcel: 8
+        more_parcels: 1
+        no_single_fit: 0
+        checks:
+          section: {right: 7, of: 7, unknown: 28, chance: 0.0}
+          geo_code: {right: 32, of: 32, unknown: 3, chance: 0.0}
+        verdict: possible
+      HOMESTEAD_DECLARATION:
+        documents: 80
+        printed: 12
+        one_parcel: 5
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          section: {right: 1, of: 1, unknown: 29, chance: 0.0}
+          geo_code: {right: 26, of: 26, unknown: 4, chance: 0.0}
+        verdict: possible
+      EASEMENT:
+        documents: 55
+        printed: 4
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          section: {right: 3, of: 3, unknown: 4, chance: 0.0}
+          geo_code: {right: 6, of: 6, unknown: 1, chance: 0.0}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 86
+        printed: 12
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      AFFIDAVIT:
+        documents: 74
+        printed: 25
+        one_parcel: 9
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          section: {right: 6, of: 6, unknown: 19, chance: 0.0}
+          geo_code: {right: 2, of: 2, unknown: 23, chance: 0.0}
+        verdict: possible
+      POWER_OF_ATTORNEY:
+        documents: 66
+        printed: 11
+        one_parcel: 2
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      MODIFICATION:
+        documents: 51
+        printed: 17
+        one_parcel: 2
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 4, of: 4, unknown: 1, chance: 0.0}
+          section: {right: 3, of: 3, unknown: 5, chance: 0.0}
+        verdict: possible
+      MORTGAGE:
+        documents: 34
+        printed: 14
+        one_parcel: 2
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 2, of: 2, unknown: 1, chance: 0.0}
+          section: {right: 2, of: 2, unknown: 4, chance: 0.0}
+          geo_code: {right: 2, of: 2, unknown: 4, chance: 0.0}
+        verdict: possible
+      ASSIGNMENT_OF_RENTS:
+        documents: 25
+        printed: 17
+        one_parcel: 2
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      RESTRICTIVE_COVENANT:
+        documents: 18
+        printed: 4
+        one_parcel: 2
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          section: {right: 1, of: 1, unknown: 4, chance: 0.0}
+          geo_code: {right: 3, of: 3, unknown: 2, chance: 0.0}
+        verdict: possible
+      LEASE:
+        documents: 19
+        printed: 7
+        one_parcel: 7
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          section: {right: 3, of: 3, unknown: 5, chance: 0.0}
+          geo_code: {right: 3, of: 3, unknown: 5, chance: 0.0}
+        verdict: possible
+      SUBORDINATION:
+        documents: 15
+        printed: 10
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      MECHANICS_LIEN:
+        documents: 14
+        printed: 2
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          section: {right: 1, of: 1, chance: 0.0}
+          geo_code: {right: 1, of: 1, chance: 0.0}
+        verdict: possible
+    same_land:
+      STATUTORY_LIEN:
+        documents: 59
+        printed: 51
+        one_parcel: 34
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          geo_code: {right: 877, of: 882, unknown: 5, chance: 0.0}
+        verdict: links
+      RELEASE:
+        documents: 1133
+        printed: 842
+        one_parcel: 78
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          geo_code: {right: 10, of: 10, unknown: 202, chance: 0.0}
+        verdict: possible
+      DEED:
+        documents: 1004
+        printed: 738
+        one_parcel: 71
+        more_parcels: 0
+        no_single_fit: 1
+        checks:
+          owner: {right: 75, of: 79, unknown: 29, chance: 0.0}
+          geo_code: {right: 30, of: 30, unknown: 197, chance: 0.0}
+        verdict: possible
+      DEED_OF_TRUST:
+        documents: 991
+        printed: 816
+        one_parcel: 76
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 81, of: 84, unknown: 15, chance: 0.0}
+          section: {right: 0, of: 1, unknown: 210, chance: 0.0}
+          geo_code: {right: 36, of: 37, unknown: 174, chance: 0.0}
+        verdict: possible
+      SUBSTITUTE_TRUSTEE:
+        documents: 348
+        printed: 225
+        one_parcel: 21
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          geo_code: {right: 2, of: 2, unknown: 58, chance: 0.0}
+        verdict: possible
+      TRANSFER_ON_DEATH_DEED:
+        documents: 93
+        printed: 63
+        one_parcel: 8
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          geo_code: {right: 24, of: 24, unknown: 10, chance: 0.0}
+        verdict: possible
+      HOMESTEAD_DECLARATION:
+        documents: 80
+        printed: 60
+        one_parcel: 14
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          geo_code: {right: 25, of: 25, unknown: 23, chance: 0.0}
+        verdict: possible
+      EASEMENT:
+        documents: 55
+        printed: 16
+        one_parcel: 2
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          geo_code: {right: 26, of: 27, unknown: 6, chance: 0.0}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 86
+        printed: 59
+        one_parcel: 6
+        more_parcels: 0
+        no_single_fit: 1
+        checks:
+          geo_code: {right: 2, of: 2, unknown: 16, chance: 0.0}
+        verdict: possible
+      AFFIDAVIT:
+        documents: 74
+        printed: 36
+        one_parcel: 7
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          geo_code: {right: 2, of: 2, unknown: 17, chance: 0.0}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 27
+        printed: 23
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      POWER_OF_ATTORNEY:
+        documents: 66
+        printed: 34
+        one_parcel: 8
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      MODIFICATION:
+        documents: 51
+        printed: 31
+        one_parcel: 6
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 3, of: 3, chance: 0.0}
+        verdict: possible
+      MORTGAGE:
+        documents: 34
+        printed: 17
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 6, of: 7, unknown: 2, chance: 0.0}
+          geo_code: {right: 7, of: 8, unknown: 7, chance: 0.0}
+        verdict: possible
+      ASSIGNMENT_OF_RENTS:
+        documents: 25
+        printed: 20
+        one_parcel: 4
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          geo_code: {right: 2, of: 2, unknown: 6, chance: 0.0}
+        verdict: possible
+      RESTRICTIVE_COVENANT:
+        documents: 18
+        printed: 8
+        one_parcel: 3
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          geo_code: {right: 2, of: 2, unknown: 6, chance: 0.0}
+        verdict: possible
+      LEASE:
+        documents: 19
+        printed: 9
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      SUBORDINATION:
+        documents: 15
+        printed: 9
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      MECHANICS_LIEN:
+        documents: 14
+        printed: 8
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          geo_code: {right: 1, of: 1, unknown: 1, chance: 0.0}
+        verdict: possible
+      NOTICE_OF_SALE:
+        documents: 14
+        printed: 10
+        one_parcel: 4
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+    same_tract:
+      STATUTORY_LIEN:
+        documents: 59
+        printed: 6
+        one_parcel: 4
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          section: {right: 318, of: 319, unknown: 39, chance: 0.0126}
+          geo_code: {right: 345, of: 347, unknown: 11, chance: 0.0}
+        verdict: links
+      RELEASE:
+        documents: 1133
+        printed: 165
+        one_parcel: 29
+        more_parcels: 1
+        no_single_fit: 0
+        checks:
+          section: {right: 57, of: 58, unknown: 2, chance: 0.0}
+          geo_code: {right: 5, of: 5, unknown: 55, chance: 0.0}
+        verdict: possible
+      DEED:
+        documents: 1004
+        printed: 160
+        one_parcel: 23
+        more_parcels: 2
+        no_single_fit: 0
+        checks:
+          owner: {right: 16, of: 16, unknown: 6, chance: 0.0}
+          section: {right: 53, of: 54, unknown: 7, chance: 0.0127}
+          geo_code: {right: 7, of: 7, unknown: 54, chance: 0.0}
+        verdict: possible
+      DEED_OF_TRUST:
+        documents: 991
+        printed: 115
+        one_parcel: 17
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 26, of: 26, unknown: 4, chance: 0.0}
+          section: {right: 50, of: 50, unknown: 4, chance: 0.0}
+          geo_code: {right: 6, of: 6, unknown: 48, chance: 0.0}
+        verdict: possible
+      SUBSTITUTE_TRUSTEE:
+        documents: 348
+        printed: 41
+        one_parcel: 7
+        more_parcels: 1
+        no_single_fit: 0
+        checks:
+          section: {right: 15, of: 15, chance: 0.0}
+          geo_code: {right: 1, of: 1, unknown: 14, chance: 0.0}
+        verdict: possible
+      TRANSFER_ON_DEATH_DEED:
+        documents: 93
+        printed: 18
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          section: {right: 1, of: 1, chance: 0.0}
+          geo_code: {right: 1, of: 1, chance: 0.0}
+        verdict: possible
+      HOMESTEAD_DECLARATION:
+        documents: 80
+        printed: 14
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          section: {right: 1, of: 1, chance: 0.0}
+        verdict: possible
+      EASEMENT:
+        documents: 55
+        printed: 24
+        one_parcel: 6
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          section: {right: 18, of: 20, unknown: 6, chance: 0.0}
+          geo_code: {right: 13, of: 13, unknown: 13, chance: 0.0}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 86
+        printed: 14
+        one_parcel: 2
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          section: {right: 3, of: 3, chance: 0.0}
+        verdict: possible
+      AFFIDAVIT:
+        documents: 74
+        printed: 11
+        one_parcel: 6
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          section: {right: 5, of: 6, unknown: 1, chance: 0.0}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 27
+        printed: 2
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          section: {right: 1, of: 1, chance: 0.0}
+        verdict: possible
+      MODIFICATION:
+        documents: 51
+        printed: 11
+        one_parcel: 2
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 4, of: 4, chance: 0.0}
+          section: {right: 6, of: 6, unknown: 1, chance: 0.0}
+          geo_code: {right: 1, of: 1, unknown: 6, chance: 0.0}
+        verdict: possible
+      MORTGAGE:
+        documents: 34
+        printed: 9
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 2, of: 2, chance: 0.0}
+          section: {right: 3, of: 3, chance: 0.0}
+        verdict: possible
+      ASSIGNMENT_OF_RENTS:
+        documents: 25
+        printed: 1
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          section: {right: 1, of: 1, chance: 0.0}
+        verdict: possible
+      RESTRICTIVE_COVENANT:
+        documents: 18
+        printed: 6
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          section: {right: 2, of: 2, unknown: 1, chance: 0.0}
+          geo_code: {right: 1, of: 1, unknown: 2, chance: 0.0}
+        verdict: possible
+      LEASE:
+        documents: 19
+        printed: 4
+        one_parcel: 2
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          section: {right: 2, of: 2, chance: 0.0}
+          geo_code: {right: 2, of: 2, chance: 0.0}
+        verdict: possible
+      SUBORDINATION:
+        documents: 15
+        printed: 2
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          section: {right: 2, of: 2, chance: 0.0}
+        verdict: possible
+      MECHANICS_LIEN:
+        documents: 14
+        printed: 3
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          section: {right: 1, of: 1, chance: 0.0}
+        verdict: possible
+      NOTICE_OF_SALE:
+        documents: 14
+        printed: 2
+        one_parcel: 2
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          section: {right: 1, of: 2, chance: 0.0}
+        verdict: possible
+  first_rule:
+    STATUTORY_LIEN: {documents: 59, tied: 39, geo_code: 36, same_land: 3}
+    RELEASE: {documents: 1133, tied: 116, geo_code: 8, same_land: 73, same_tract: 27, tax_id: 8}
+    DEED: {documents: 1004, tied: 140, geo_code: 28, same_land: 33, same_tract: 9, tax_id: 70}
+    DEED_OF_TRUST: {documents: 991, tied: 172, geo_code: 78, same_land: 27, same_tract: 1, tax_id: 66}
+    SUBSTITUTE_TRUSTEE: {documents: 348, tied: 29, geo_code: 1, same_land: 20, same_tract: 8}
+    TRANSFER_ON_DEATH_DEED: {documents: 93, tied: 28, geo_code: 25, same_land: 2, tax_id: 1}
+    HOMESTEAD_DECLARATION: {documents: 80, tied: 23, geo_code: 13, same_land: 9, tax_id: 1}
+    EASEMENT: {documents: 55, tied: 15, geo_code: 8, same_land: 1, same_tract: 5, tax_id: 1}
+    ASSIGNMENT: {documents: 86, tied: 11, geo_code: 3, same_land: 5, same_tract: 2, tax_id: 1}
+    AFFIDAVIT: {documents: 74, tied: 20, geo_code: 3, same_land: 5, same_tract: 3, tax_id: 9}
+    PARTIAL_RELEASE: {documents: 27, tied: 2, same_land: 1, same_tract: 1}
+    POWER_OF_ATTORNEY: {documents: 66, tied: 8, same_land: 6, tax_id: 2}
+    MODIFICATION: {documents: 51, tied: 10, geo_code: 3, same_land: 5, tax_id: 2}
+    MORTGAGE: {documents: 34, tied: 9, geo_code: 7, same_tract: 1, tax_id: 1}
+    ASSIGNMENT_OF_RENTS: {documents: 25, tied: 5, geo_code: 2, same_land: 1, tax_id: 2}
+    RESTRICTIVE_COVENANT: {documents: 18, tied: 6, geo_code: 4, same_land: 1, tax_id: 1}
+    LEASE: {documents: 19, tied: 8, geo_code: 4, tax_id: 4}
+    SUBORDINATION: {documents: 15, tied: 3, geo_code: 1, same_tract: 1, tax_id: 1}
+    MECHANICS_LIEN: {documents: 14, tied: 4, geo_code: 3, same_land: 1}
+    NOTICE_OF_SALE: {documents: 14, tied: 6, same_land: 4, same_tract: 2}
+  citations: {}

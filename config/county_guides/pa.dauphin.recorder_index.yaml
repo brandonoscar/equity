@@ -1,0 +1,131 @@
+version: 1
+source_id: pa.dauphin.recorder_index
+roll:
+  source_id: pa.dauphin.parcels
+  county: "42043"
+  owners_as_of: 2026-12-01
+  owners_as_of_how: the last day the list has the buyer of the county's own deeds (--show list-day)
+ties:
+  - id: stored_number
+    kind: number
+    why: >-
+      the index has its own parcel column; its last two groups are zeros on nearly every
+      document and the owner list leaves them out. The few numbers with other endings read as
+      a unit inside the parcel and are left alone
+    document:
+      from: stored_parcel
+      pattern: '^(?P<n>\d{2}-\d{3}-\d{3})-000-0000$'
+citations: []
+checks: []
+not_possible:
+  - what: the loan a satisfaction, release or assignment is about
+    why: >-
+      nothing is stored that names it; the reference table has no file, and book, page and
+      legal text are empty on every document. The county's result page has a linked-document
+      column that the loader does not keep
+  - what: a street, lot or plat
+    why: the index stores no legal text
+  - what: parcels renumbered or merged since the document was recorded
+    why: the stored number is no longer on today's owner list; rare in the last two years
+  - what: units printed as a number inside a parcel
+    why: a handful of documents have an ending other than zeros, too few to test
+  - what: notary, power of attorney and most financing statement papers
+    why: they are recorded without a parcel number
+  - what: judgments and liens
+    why: they are not in this index
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-29
+  half: held
+  files: 65
+  documents: 8825
+  first_day: 2016-12-12
+  last_day: 2026-11-12
+  files_checked: 137
+  owners_as_of: 2026-12-01
+  ties:
+    stored_number:
+      RELEASE:
+        documents: 3003
+        printed: 3003
+        one_parcel: 2990
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: &id001 [MORTGAGE, DEED]
+      MORTGAGE:
+        documents: 2355
+        printed: 2353
+        one_parcel: 2347
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 1724, of: 1740, unknown: 741, chance: 0.0}
+        verdict: links
+      DEED:
+        documents: 1863
+        printed: 1862
+        one_parcel: 1851
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 1242, of: 1250, unknown: 541, chance: 0.0}
+        verdict: links
+      ASSIGNMENT:
+        documents: 391
+        printed: 391
+        one_parcel: 391
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: *id001
+      ASSIGNMENT_OF_RENTS:
+        documents: 139
+        printed: 139
+        one_parcel: 135
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 21, of: 21, unknown: 175, chance: 0.0161}
+        verdict: links
+        tested_on: *id001
+      MODIFICATION:
+        documents: 87
+        printed: 87
+        one_parcel: 85
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: *id001
+      EASEMENT:
+        documents: 69
+        printed: 68
+        one_parcel: 68
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: *id001
+      SUBORDINATION:
+        documents: 40
+        printed: 40
+        one_parcel: 39
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: *id001
+  first_rule:
+    RELEASE: {documents: 3003, tied: 2990, stored_number: 2990}
+    MORTGAGE: {documents: 2355, tied: 2347, stored_number: 2347}
+    DEED: {documents: 1863, tied: 1851, stored_number: 1851}
+    ASSIGNMENT: {documents: 391, tied: 391, stored_number: 391}
+    ASSIGNMENT_OF_RENTS: {documents: 139, tied: 135, stored_number: 135}
+    MODIFICATION: {documents: 87, tied: 85, stored_number: 85}
+    EASEMENT: {documents: 69, tied: 68, stored_number: 68}
+    SUBORDINATION: {documents: 40, tied: 39, stored_number: 39}
+  citations: {}

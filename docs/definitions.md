@@ -748,6 +748,42 @@ page `1234` on the state's assessment roll. The recorder's `number` and `roll_bo
 say which parts are compared, and only documents of the listed doc_types are looked at (a
 mortgage may carry the same number).
 
+### Recorded document ↔ parcel as the county prints it (`instrument_parcel`, `instrument_ref`, `equity.county_guides`)
+One guide per recorder index (`config/county_guides/<source_id>.yaml`, format and accuracy in
+`docs/county_guides.md`) says how that county prints a parcel. Rules `county_guide.<rule>` v1,
+written to `data/lake/<recorder source>/instrument_parcel/county_guides.parquet` by
+`uv run python -m equity.county_guides run`, link a current instrument to a parcel in two ways:
+
+- `method` `index_parcel_id`: a key read from the document by the guide's pattern (the printed
+  parcel number, or the street address with its town or postcode) equals the same key read from the
+  parcel roll. A key that two parcels of the county share links nothing.
+- `method` `assessor_deed_ref`: a second stored source of the same county (an assessor's sales
+  list) holds this very paper, by its number or its book and page, with its parcel. The document
+  must be the only one of the index with that number or place.
+
+Only current rolls and sales lists are read. A document takes the parcels of the first rule of its
+guide that gives it any; a stored link of the same document and parcel is not repeated. `evidence`
+holds `rule` (`county_guide.<rule>@1`), `key` (what both sides hold), `parcel_source_id` and
+`part_of_parcel` (the document says it covers a part of the parcel).
+
+The rows of a rule are written for a document type only when the guide's `measured` block calls it
+`links`: on held-out files, over 150 or more documents that something other than the rule can check,
+at least 98 in 100 of its parcels were right after what chance alone would give is taken off, and no
+check of that size was under 95. A county's own printed number that passes on one type is read the
+same on its others, unless 20 or more of their own checks say under 95. A rule that reads a lot out
+of legal text (`same_lot`, `lot_in_number`, and a `number` rule marked `reads_lot`, whose key holds a
+printed lot or block) is measured and never written: that is legal-description matching, which needs
+an approved rule.
+
+`method` `notation` rows of `instrument_ref` (`.../instrument_ref/county_guides.parquet`) link a
+release, assignment or modification to the one earlier document of the same index whose number, or
+book and page, it prints, when the guide's citation rule passed the same test (the same person on
+both papers, or the same amount). A partial release has a row only with its own single parcel,
+which is its `scope_parcel_uid`. A pair the source already holds is not repeated.
+
+Provenance is the instrument's. No link says nothing about the parcel: the county may print none, or
+one that is not on the roll. Rewritten by each run; run it again after each recorder or roll build.
+
 ### ACRIS citation by CRFN or reel and page (`instrument_ref`, `equity.ref_links`)
 Rule `ref_link.acris_citation` v1, written to
 `data/lake/<ACRIS source>/instrument_ref/ref_links.parquet` with `method` `index_xref` (the

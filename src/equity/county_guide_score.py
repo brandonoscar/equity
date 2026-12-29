@@ -161,7 +161,7 @@ class Owners:
         self._by_word: dict[str, set[str]] = defaultdict(set)
         self._found: dict[Name, set[str]] = {}
         for uid, raw in names.items():
-            self.of[uid] = tuple(map(words, raw))
+            self.of[uid] = tuple(n for n in map(words, raw) if n.text)  # '|' is no name
             for w in frozenset().union(*(n.words for n in self.of[uid])):
                 self._by_word[w].add(uid)
 
@@ -645,9 +645,10 @@ def lines(report: Mapping[str, Any]) -> Iterable[str]:
         yield f"  ALL RULES {t:22} {m['documents']:6,} tied {m['tied'] / m['documents']:.1%} ({by})"
     for cid, types in report["citations"].items():
         for t, m in types.items():
+            # a rare type can have papers in the half and none in the --shares-from files
             yield (
                 f"  cites {cid:14} {t:20} {m['documents']:6,} printed "
-                f"{m['printed'] / m['documents']:.1%} found {m['found']:,} several "
+                f"{m['printed'] / max(m['documents'], 1):.1%} found {m['found']:,} several "
                 f"{m['several']:,} | {m['verdict']} | {_checks(m['checks'])}"
             )
 

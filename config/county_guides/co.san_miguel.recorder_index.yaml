@@ -1,0 +1,106 @@
+# How San Miguel County, CO records are tied to land. Format: docs/county_guides.md.
+# The recorder's index prints no land at all: every document is a number, a day, a kind and names. The
+# assessor's list of sales documents holds the same deeds under the same six-digit number, each
+# with its parcels, so a deed is tied by its number.
+version: 1
+source_id: co.san_miguel.recorder_index
+roll:
+  source_id: co.statewide.parcels
+  county: "08113"
+ties:
+  - id: sales_list
+    kind: same_paper
+    why: >-
+      the assessor's list of deeds, by our own instrument number. On even files its recording day is
+      ours on 199 of 202 papers and its buyer ours on 190 of 198; the other 8 are spellings of one name
+    paper: {source_id: co.san_miguel.sales_documents, pattern: '^(?P<number>\d{6})$'}
+citations:
+  - {id: stored, stored: true}
+# Counts below: 1,410 documents of 57 days spread over the 32 months loaded so far (even files).
+not_possible:
+  - what: deeds of trust, their releases and assignments, liens, judgments and leases
+    why: >-
+      no document has any land text, and the assessor's list has deeds only. The stored
+      cross-reference leads from a release to its loan (134 of 143 releases have one), but the loan
+      has no parcel either
+  - what: a test of the parcel against the owner on the list
+    why: >-
+      so far the index is loaded up to August 2019 and the list's names are of 2026-11; there is no
+      text to hold against the list instead. It becomes possible once the load reaches 2026
+  - what: about one deed in twenty
+    why: 11 of 208 are not on the assessor's list, 7 of them quit claim deeds
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-29
+  half: held
+  files: 63
+  documents: 1302
+  first_day: 2016-12-12
+  last_day: 2019-08-05
+  files_checked: 68
+  owners_as_of: 2026-11-19
+  ties:
+    sales_list:
+      RELEASE:
+        documents: 204
+        printed: 204
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      DEED:
+        documents: 203
+        printed: 203
+        one_parcel: 167
+        more_parcels: 15
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      DEED_OF_TRUST:
+        documents: 119
+        printed: 119
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      AFFIDAVIT:
+        documents: 106
+        printed: 106
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      MODIFICATION:
+        documents: 19
+        printed: 19
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+  first_rule:
+    DEED: {documents: 203, tied: 182, sales_list: 182}
+  citations:
+    stored:
+      RELEASE:
+        documents: 204
+        printed: 198
+        found: 10
+        several: 0
+        checks:
+          same_name: {right: 4, of: 4, unknown: 6, chance: 0.0}
+          any_name: {right: 9, of: 9, unknown: 1, chance: 0.0}
+        verdict: possible
+      MODIFICATION:
+        documents: 19
+        printed: 19
+        found: 1
+        several: 0
+        checks:
+          same_name: {right: 1, of: 1, chance: 0.0}
+          any_name: {right: 1, of: 1, chance: 0.0}
+        verdict: possible
