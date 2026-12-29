@@ -372,6 +372,43 @@ def test_only_measured_number_rules_are_written(tmp_path: Path, config: Path) ->
         assert json.loads(got[0][3])["rule"] == "county_guide.printed@1"
 
 
+def test_a_measured_citation_writes_the_paper_it_ends(tmp_path: Path, config: Path) -> None:
+    lake = tmp_path / "lake"
+    _roll(lake, [_parcel("1"), _parcel("2")])
+    _part(lake, REC, "instrument", [
+        _doc("loan", "Parcel: 1", "MORTGAGE", "2020-01-01", "50/7"),
+        _doc("loan2", "Parcel: 1", "MORTGAGE", "2020-01-01", "50/8"),
+        _doc("paid", "OR 50/7", "RELEASE"), _doc("known", "OR 50/8", "RELEASE"),
+        _doc("moved", "OR 50/7", "ASSIGNMENT"),  # this type did not pass
+        _doc("lot", "OR 50/7 Parcel: 2", "PARTIAL_RELEASE"),
+        _doc("vague", "OR 50/8", "PARTIAL_RELEASE")])  # frees a lot it does not name  # fmt: skip
+    _part(
+        lake,
+        REC,
+        "instrument_ref",
+        [{"from_uid": "known", "to_uid": "loan2", "ref_type": "releases", "superseded_at": None}],
+    )
+    acts = {"RELEASE": "releases", "PARTIAL_RELEASE": "partial_release", "ASSIGNMENT": "assigns"}
+    cites = [{**CITES["citations"][0], "doc_types": acts}]
+    links, possible = {"verdict": "links"}, {"verdict": "possible"}
+    page = {"RELEASE": links, "PARTIAL_RELEASE": links, "ASSIGNMENT": possible}
+    _write_guide(config, [NUMBER], citations=cites, measured={
+        "ties": {"printed": {"PARTIAL_RELEASE": links}}, "citations": {"page": page}})  # fmt: skip
+    (lake / REC / "_counts.json").write_text('{"instrument": 7, "instrument_ref": 1}')
+    (lake / REC / "_parts").mkdir()
+    (lake / REC / "_parts/00001.json").write_text('{"params": {}, "counts": {"instrument_ref": 1}}')
+    cg.run(lake, [REC], log=lambda _: None)
+    got = (
+        duckdb.connect()
+        .execute(f"""SELECT from_uid, to_uid, ref_type, scope_parcel_uid, method
+        FROM '{lake / REC / "instrument_ref" / cg.FILE}' ORDER BY 1""")
+        .fetchall()
+    )
+    assert got == [("lot", "loan", "partial_release", "99001-2", "notation"),
+                   ("paid", "loan", "releases", None, "notation")]  # fmt: skip
+    assert json.loads((lake / REC / "_counts.json").read_text())["instrument_ref"] == 3
+
+
 def test_an_unmeasured_guide_writes_nothing(tmp_path: Path, config: Path) -> None:
     lake = tmp_path / "lake"
     _roll(lake, [_parcel("1")])

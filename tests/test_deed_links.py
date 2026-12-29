@@ -130,6 +130,12 @@ def test_write_passes_the_schema_and_counts_a_finished_build(lake: Path) -> None
             f"SELECT count(*), count(DISTINCT row_id) FROM '{src / 'instrument_parcel'}/*.parquet'"
         ).fetchone()  # fmt: skip
         assert got == (3, 3)
+    # a second builder's file in the same table is counted, whichever runs last
+    deed_links.write_batches([rows[:1]], src, "instrument_parcel", "county_guides.parquet")
+    assert json.loads((src / "_counts.json").read_text())["instrument_parcel"] == 4
+    deed_links.write(rows, src)
+    assert json.loads((src / "_counts.json").read_text())["instrument_parcel"] == 4
+    deed_links.write_batches([], src, "instrument_parcel", "county_guides.parquet")
     deed_links.write([], src)
     assert not list((src / "instrument_parcel").glob("*.parquet"))
     assert json.loads((src / "_counts.json").read_text()) == {"instrument": 9}

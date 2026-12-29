@@ -29,7 +29,9 @@ Each check looks at documents one rule tied to exactly one parcel:
 
 `chance` is the share right after shuffling the parcels among the same documents. A rule is
 `links` for a document type with 150 or more checked documents and at least 98% right on one
-check, and no check of that size under 95%. Otherwise `possible`.
+check, and no check of that size under 95%. Otherwise `possible`. A citation (a release that
+prints the loan's book and page) is checked by its own names: the borrower on the release is the
+borrower on the paper it found, with the same bar.
 """
 
 from __future__ import annotations
@@ -370,10 +372,14 @@ class Scorer:
             return any(same(n, o[0]) for n in mine for o in theirs)
 
         near = [x for d, x in cited if self.in_spread(d)]
+        names = tally(pairs, judge)
+        self.wrong[(c.id, docs[0].doc_type, "same_name")] = names.wrong_docs
+        good = names.n >= ENOUGH and names.right / names.n >= RIGHT
         return {"documents": sum(map(self.in_spread, docs)), "printed": len(near),
                 "found": sum(bool(x.found) for x in near),
                 "several": sum(bool(x.several) and not x.found for x in near),
-                "same_name": tally(pairs, judge).row()}  # fmt: skip
+                "checks": {"same_name": names.row()},
+                "verdict": "links" if good else "possible"}  # fmt: skip
 
 
 def save(path: Path, report: Mapping[str, Any], on: date) -> Path:
@@ -389,9 +395,14 @@ def show(s: Scorer, what: str, limit: int, log: Any = print) -> None:
     lib = s.ties.library.docs
     if what == "wrong":
         for (rule_id, t, check), uids in s.wrong.items():
+            rule = next((r for r in s.guide.ties if r.id == rule_id), None)
             for uid in uids[:limit]:
                 d = lib[uid]
-                got = s.ties.result(next(r for r in s.guide.ties if r.id == rule_id), d)
+                if rule is None:
+                    log(f"WRONG {rule_id} {t} by {check}: {d.recorded_on}\n   text {d.legal}\n"
+                        f"   side {dict(s.names.get(uid, {}))}")  # fmt: skip
+                    continue
+                got = s.ties.result(rule, d)
                 log(
                     f"WRONG {rule_id} {t} by {check}: {d.recorded_on} {got.keys} {got.parcels}\n"
                     f"   text {d.legal}\n   side {dict(s.names.get(uid, {}))}\n"
@@ -427,11 +438,12 @@ def lines(report: Mapping[str, Any]) -> Iterable[str]:
         yield f"  ALL RULES {t:22} {m['documents']:6,} tied {m['tied'] / m['documents']:.1%} ({by})"
     for cid, types in report["citations"].items():
         for t, m in types.items():
-            c = m["same_name"]
+            c = m["checks"]["same_name"]
             yield (
                 f"  cites {cid:14} {t:20} {m['documents']:6,} printed "
                 f"{m['printed'] / m['documents']:.1%} found {m['found']:,} several "
-                f"{m['several']:,} same name {c['right']}/{c['of']} chance {c['chance']:.1%}"
+                f"{m['several']:,} | {m['verdict']} | same name {c['right']}/{c['of']} "
+                f"(chance {c['chance']:.1%})"
             )
 
 

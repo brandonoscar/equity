@@ -23,11 +23,17 @@ A guide's `ties` are tried in order; a document takes the first rule that gives 
                  one parcel has a taught code and the printed lot
   cited          the document takes the parcels of the earlier paper it cites (`citations`)
 
-`run` writes data/lake/<source>/instrument_parcel/county_guides.parquet (method
-index_parcel_id) for the `number` rules and document types the guide's `measured` block calls
-`links`: right at least 98% of the time over 150 or more held-out checks. Rules that read a lot
-out of legal text are measured but never written here: docs/definitions.md asks for an approved
-rule first. No rows, no file. It writes on this machine only.
+`run` writes what the guide's `measured` block calls `links` (right at least 98% of the time
+over 150 or more held-out checks), and nothing else, on this machine only:
+
+  data/lake/<source>/instrument_parcel/county_guides.parquet   (method index_parcel_id) the
+      `number` rules, for the document types that passed. Rules that read a lot out of legal
+      text are measured but not written: docs/definitions.md asks for an approved rule first
+  data/lake/<source>/instrument_ref/county_guides.parquet      (method notation) the papers a
+      release, assignment and so on names by book and page or number. A partial release needs
+      its own single parcel. A pair the source already holds is not repeated
+
+No rows, no file. The rows of a finished build are counted in its _counts.json.
 """
 
 from __future__ import annotations
@@ -56,6 +62,7 @@ FOLDER = "county_guides"
 LAKE = Path("data/lake")
 FILE = "county_guides.parquet"
 METHOD = "index_parcel_id"
+REF_METHOD = "notation"
 KINDS = ("number", "stored", "list_deed", "same_lot", "lot_in_number", "cited")
 LEARNED = ("same_lot", "lot_in_number")
 DOC_FROM = ("legal_desc_raw", "stored_parcel", "instrument_number", "book_page")
@@ -378,6 +385,7 @@ class Guide:
     split_names: re.Pattern[str] | None = None
     skip_names: tuple[re.Pattern[str], ...] = ()
     links: dict[str, frozenset[str]] = field(default_factory=dict)  # rule id -> doc_types
+    ref_links: dict[str, frozenset[str]] = field(default_factory=dict)  # citation id -> same
 
     def owner_roles(self, doc: Doc) -> tuple[str, ...]:
         return (self.sides.get(doc.raw) or self.sides.get(doc.doc_type)
@@ -475,12 +483,13 @@ def parse(data: Any) -> Guide:
         sides[str(k)] = tuple(str(x) for x in v)
     names = _keys("names", data.get("names") or {}, ("split", "skip"))
     measured = data.get("measured") or {}
-    links = {str(rid): frozenset(t for t, m in types.items() if m.get("verdict") == "links")
-             for rid, types in (measured.get("ties") or {}).items()}  # fmt: skip
+    passed = [{str(rid): frozenset(t for t, m in types.items() if m.get("verdict") == "links")
+               for rid, types in (measured.get(part) or {}).items()}
+              for part in ("ties", "citations")]  # fmt: skip
     return Guide(str(data["source_id"]), 1, str(roll["source_id"]), str(roll["county"]), as_of,
                  ties, cites, checks, sides,
                  _rx("names.split", names["split"]) if names.get("split") else None,
-                 tuple(_rx("names.skip", s) for s in names.get("skip") or ()), links)  # fmt: skip
+                 tuple(_rx("names.skip", s) for s in names.get("skip") or ()), *passed)  # fmt: skip
 
 
 def path_of(source_id: str, config_dir: Path | None = None) -> Path:
@@ -887,37 +896,75 @@ def build(con: duckdb.DuckDBPyConnection, lake: Path, guide: Guide,
 # --- writing ------------------------------------------------------------------------------
 
 
-def rows(con: duckdb.DuckDBPyConnection, lake: Path, guide: Guide) -> Iterator[dict[str, Any]]:
-    """instrument_parcel rows for the number rules and types the guide's measured block calls
-    `links` (module docstring)."""
+Row = dict[str, Any]
+
+
+def _passed(ties: Ties, doc: Doc) -> tuple[Rule, Result] | None:
+    """The document's parcels, when a measured number rule or a stored link gives them."""
+    rule, got = ties.first(doc)
+    if rule is None or rule.kind not in ("number", "stored"):
+        return None
+    ok = rule.kind == "stored" or doc.doc_type in ties.guide.links.get(rule.id, ())
+    return (rule, got) if ok else None
+
+
+def parcel_rows(ties: Ties) -> Iterator[Row]:
+    guide = ties.guide
+    for doc in ties.docs if any(guide.links.values()) else ():
+        hit = _passed(ties, doc)
+        if hit is None or hit[0].kind == "stored":
+            continue
+        rule, got = hit
+        have = {p for _, p in doc.stored}
+        for parcel, key in zip(got.parcels, got.keys, strict=True):
+            if parcel not in have:
+                evidence = {"rule": f"county_guide.{rule.id}@{guide.version}", "key": key,
+                            "parcel_source_id": guide.roll, "part_of_parcel": got.part}  # fmt: skip
+                yield {"instrument_uid": doc.uid, "parcel_uid": parcel, "method": METHOD,
+                       "evidence": evidence}  # fmt: skip
+
+
+def paper_rows(ties: Ties) -> Iterator[Row]:
+    guide, library = ties.guide, ties.library
+    printed = [c for c in guide.citations if c.document and guide.ref_links.get(c.id)]
+    for doc in ties.docs if printed else ():
+        have = {to for _, to in library.refs.get(doc.uid, [])}
+        for c in printed:
+            cited = library.cites(c, doc) if doc.doc_type in guide.ref_links[c.id] else None
+            for to in cited.found if cited else ():
+                scope = None
+                if cited and cited.ref_type == "partial_release":
+                    hit = _passed(ties, doc)
+                    scope = hit[1].parcels[0] if hit and len(hit[1].parcels) == 1 else None
+                    if scope is None:
+                        continue
+                if cited and to not in have:
+                    have.add(to)
+                    yield {"from_uid": doc.uid, "to_uid": to, "ref_type": cited.ref_type,
+                           "scope_parcel_uid": scope, "method": REF_METHOD}  # fmt: skip
+
+
+def outputs(con: duckdb.DuckDBPyConnection, lake: Path, guide: Guide) -> dict[str, list[Row]]:
+    """{table: rows} for what the guide's measured block calls `links` (module docstring)."""
+    out: dict[str, list[Row]] = {"instrument_parcel": [], "instrument_ref": []}
+    if not any((*guide.links.values(), *guide.ref_links.values())):
+        return out
     ties = build(con, lake, guide)
-    wanted = {r.id: guide.links.get(r.id, frozenset()) for r in guide.ties if r.kind == "number"}
-    own: dict[str, tuple[Rule, Result]] = {}
-    for doc in ties.docs:
-        rule, got = ties.first(doc)
-        if rule and doc.doc_type in wanted.get(rule.id, ()):
-            own[doc.uid] = (rule, got)
-    if not own:
-        return
+    out = {"instrument_parcel": list(parcel_rows(ties)), "instrument_ref": list(paper_rows(ties))}
+    key = {"instrument_parcel": "instrument_uid", "instrument_ref": "from_uid"}
     con.execute("CREATE OR REPLACE TEMP TABLE cg_tied (uid VARCHAR)")
-    con.execute("INSERT INTO cg_tied SELECT unnest(?)", [sorted(own)])
+    con.execute("INSERT INTO cg_tied SELECT unnest(?)",
+                [sorted({r[key[t]] for t, rows in out.items() for r in rows})])  # fmt: skip
     cur = con.execute(f"""SELECT instrument_uid, {", ".join(PROVENANCE)}
         FROM {_current(con, files(lake, guide.source_id, "instrument"))}
-        WHERE instrument_uid IN (SELECT uid FROM cg_tied) ORDER BY 1""")  # noqa: S608
-    for uid, *prov in cur.fetchall():
-        rule, got = own[uid]
-        have = {p for _, p in ties.library.docs[uid].stored}
-        for parcel, key in zip(got.parcels, got.keys, strict=True):
-            if parcel in have:
-                continue
-            yield {"instrument_uid": uid, "parcel_uid": parcel, "method": METHOD,
-                   "evidence": {"rule": f"county_guide.{rule.id}@{guide.version}", "key": key,
-                                "parcel_source_id": guide.roll, "part_of_parcel": got.part},
-                   **dict(zip(PROVENANCE, prov, strict=True))}  # fmt: skip
+        WHERE instrument_uid IN (SELECT uid FROM cg_tied)""")  # noqa: S608
+    came = {uid: dict(zip(PROVENANCE, prov, strict=True)) for uid, *prov in cur.fetchall()}
+    return {t: [{**r, **came[r[key[t]]]} for r in rows] for t, rows in out.items()}
 
 
-def run(lake: Path, only: Sequence[str] | None = None, log: Any = print) -> dict[str, int]:
-    written: dict[str, int] = {}
+def run(lake: Path, only: Sequence[str] | None = None,
+        log: Any = print) -> dict[str, dict[str, int]]:  # fmt: skip
+    written: dict[str, dict[str, int]] = {}
     for guide in all_guides() if only is None else [load(s) for s in only]:
         src = lake / guide.source_id
         absent = _absent(src)
@@ -926,12 +973,13 @@ def run(lake: Path, only: Sequence[str] | None = None, log: Any = print) -> dict
                                f"{lake} ({absent[0]} first); pull them first")  # fmt: skip
         con = duckdb.connect()
         try:
-            got = list(rows(con, lake, guide))
+            got = outputs(con, lake, guide)
         finally:
             con.close()
-        written[guide.source_id] = write_batches([got], src, "instrument_parcel", FILE)
-        log(f"{guide.source_id}: {len(got)} links, "
-            f"{len({r['instrument_uid'] for r in got})} documents")  # fmt: skip
+        written[guide.source_id] = {t: write_batches([rows], src, t, FILE)
+                                    for t, rows in got.items()}  # fmt: skip
+        log(f"{guide.source_id}: {len(got['instrument_parcel'])} parcel links, "
+            f"{len(got['instrument_ref'])} links to an earlier paper")  # fmt: skip
     return written
 
 

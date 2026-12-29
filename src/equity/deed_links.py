@@ -240,7 +240,11 @@ def write_batches(batches: Iterable[list[dict[str, Any]]], src: Path, table: str
         counts = json.loads(counts_path.read_text())
         built = sum(json.loads(m.read_text())["counts"].get(table, 0)
                     for m in (src / "_parts").glob("*.json"))  # fmt: skip
-        counts[table] = built + n
+        # another link builder's file in the same table (deed_links, equity.county_guides)
+        beside = [p.as_posix() for p in out.parent.glob("*_*.parquet") if p != out]
+        got = duckdb.execute("SELECT count(*) FROM read_parquet(?, union_by_name = true)",
+                             [beside]).fetchone() if beside else None  # fmt: skip
+        counts[table] = built + n + (got[0] if got else 0)
         if not counts[table]:
             del counts[table]
         counts_path.write_text(json.dumps(counts, indent=2, sort_keys=True))
