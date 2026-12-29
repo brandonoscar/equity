@@ -979,7 +979,8 @@ WHERE street_norm(line1) = street_norm('123 Main Street') AND zip5 = '43215';
 
 A second project server, `equity-tools` (`uv run python -m equity.mcp_server`), offers the
 search functions themselves as tools: `search`, `show`, `parcel`, `grade`, `network`, `leads`,
-`facts`, `address` and `category`, each returning the same JSON as the CLI. It implements MCP's
+`facts`, `address` and `category`, each returning the same JSON as the CLI. Every search answer
+ends with a Coverage text (below). It implements MCP's
 JSON-RPC over stdio directly (no MCP library, no new dependency) and opens the index read-only
 per call.
 
@@ -988,6 +989,39 @@ read-only by default, caps results at 500 rows and 120 seconds, and opens a fres
 query (`--ephemeral-connections`), so it holds no lock between queries. DuckDB allows one
 writer per file: while `build` or `compact` runs, queries wait for it (`status`, `export` and
 search only read).
+
+### What an answer covered (`equity.search_coverage`)
+
+An empty list alone cannot say whether a name is absent or was never collected. Each answer of
+the `equity-tools` server ends with one of three lines, and what it looked in:
+
+| Line | Means |
+|---|---|
+| `found 3 in 41 sources for OH` | records came back. `found at least 25` when the answer is as long as its limit |
+| `nothing found in 41 sources for OH through 2026-11-30` | sources that could have answered are loaded and hold no match. The date is where the kind of record that stops soonest stops; `(one only through 2019-04-02)` names the source that stops first |
+| `not covered: ...` | nothing loaded could have answered, and why: no source is registered there, one is registered but not in this index, its kind is kept out of searches, a table was never built or has no row for that state, no record has that ZIP. Also when the call itself could match nothing: a name where a ref belongs, a document given to `show`, a state spelled out |
+
+```
+Coverage: nothing found in 2 sources for OH through 2021-01-05. No match here means not collected here, not that it does not exist.
+Looked in: documents (1, 2020-06-01 to 2021-01-05); owners (1, 2026-11-01 to 2026-11-01); oldest indexed 2026-12-28.
+Filters used: min_debt. Without them there may be more.
+Registered for OH and not in this index: 286 (oh.adams.recorder_index, ...).
+```
+
+The `coverage` tool, and the command, list the sources themselves: county, kind of record,
+first and last date, day read, and what is registered but not loaded.
+
+```bash
+uv run python -m equity.search_coverage --state OH --county Trumbull
+```
+
+A source counts for one county when the registered list says so, or when its id names one county
+of its state (`nc.buncombe.unpaid_taxes`). `parcels` are the parcel lists that print no owner names.
+
+Dates before 1700 or after the build are typos in the record and are left out. "indexed" in
+place of "read" means the build did not store the day the source was read (`note_read`). The
+list is measured from the index once per process, or read from its `source_coverage` table when
+a build stored one (`store`). What is registered comes from the adapter registry; that list is kept in `data/derived/registered_sources.json` and built again (about 10 seconds) when the code or a config changes.
 
 ## Licenses of what this uses
 
