@@ -79,6 +79,11 @@ pauses:
     published: "the licence of Augusta's map service"
     sure: high
     checked_on: 2026-12-28
+  - sources: [ga.richmond.delinquent_taxes]
+    says: "the data may not be sold or reproduced for any reason without written consent"
+    published: "the licence of Augusta's code enforcement map service, which holds this layer"
+    sure: high
+    checked_on: 2026-12-28
   - sources: [nj.monmouth.parcels]
     says: "no part may be reproduced by any means without written authorization"
     published: "the county map office's Terms of Use, linked from the parcel layer"
