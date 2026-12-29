@@ -1,0 +1,399 @@
+"""County reading guides: documents tied to parcels by what they print. Offline, made-up lake."""
+
+from __future__ import annotations
+
+import json
+from datetime import date
+from pathlib import Path
+from typing import Any
+
+import duckdb
+import pytest
+import yaml
+
+from equity import county_guide_score as score
+from equity import county_guides as cg
+
+REC, ROLL = "zz.rec", "zz.parcels"
+_TYPES = {"recorded_on": "DATE", "observed_on": "DATE", "retrieved_at": "TIMESTAMPTZ",
+          "superseded_at": "TIMESTAMPTZ", "seq": "INTEGER", "owner_seq": "INTEGER"}  # fmt: skip
+
+
+def _part(lake: Path, source: str, table: str, rows: list[dict[str, Any]], no: int = 1) -> None:
+    folder = lake / source / table
+    folder.mkdir(parents=True, exist_ok=True)
+    src = folder / f"{no}.json"
+    src.write_text("\n".join(json.dumps(r) for r in rows))
+    cols = {k: _TYPES.get(k, "VARCHAR") for k in rows[0]}
+    duckdb.connect().execute(
+        f"COPY (SELECT * FROM read_json('{src.as_posix()}', columns={cols})) "
+        f"TO '{(folder / f'{no:05d}.parquet').as_posix()}' (FORMAT parquet)"
+    )
+    src.unlink()
+
+
+def _doc(uid: str, text: str | None = None, kind: str = "DEED", on: str = "2026-05-01",
+         place: str | None = None, number: str | None = None,
+         raw: str = "D") -> dict[str, Any]:  # fmt: skip
+    book, page = (place or "/").split("/")
+    return {"instrument_uid": uid, "doc_type": kind, "doc_type_raw": raw, "recorded_on": on,
+            "instrument_number": number, "book_type": "OR", "book": book or None,
+            "page": page or None, "legal_desc_raw": text, "jurisdiction": "99001",
+            "source_id": REC, "source_record_id": f"sr-{uid}", "record_key": uid,
+            "source_uri": "https://x.test", "retrieved_at": "2026-12-01T00:00:00Z",
+            "content_sha256": "a" * 64, "superseded_at": None}  # fmt: skip
+
+
+def _parcel(no: str, owner: str = "TESTOWNER, NOBODY", deed: str | None = None,
+            street: str | None = None) -> dict[str, Any]:  # fmt: skip
+    return {"no": no, "owner": owner, "deed": deed, "street": street}
+
+
+def _roll(lake: Path, parcels: list[dict[str, Any]]) -> None:
+    live = {"superseded_at": None}
+    uid = {p["no"]: "99001-" + "".join(c for c in p["no"] if c.isalnum()) for p in parcels}
+    _part(lake, ROLL, "parcel", [
+        {"parcel_uid": uid[p["no"]], "parid_raw": p["no"], "situs_address_id": f"a-{p['no']}",
+         **live} for p in parcels])  # fmt: skip
+    _part(lake, ROLL, "address", [
+        {"address_id": f"a-{p['no']}", "line1": p["street"], "city": "TESTTOWN",
+         "zip5": "00000", **live} for p in parcels])  # fmt: skip
+    _part(lake, ROLL, "party", [
+        {"party_id": f"p-{p['no']}", "raw_name": p["owner"], **live} for p in parcels])  # fmt: skip
+    _part(lake, ROLL, "owner_snapshot", [
+        {"parcel_uid": uid[p["no"]], "party_id": f"p-{p['no']}", "observed_on": "2026-06-30",
+         "deed_book": (p["deed"] or "/").split("/")[0] or None,
+         "deed_page": (p["deed"] or "/").split("/")[1] or None, **live}
+        for p in parcels])  # fmt: skip
+
+
+HEAD = {"version": 1, "source_id": REC, "roll": {"source_id": ROLL, "county": "99001"}}
+
+
+def _guide(ties: list[dict[str, Any]], **more: Any) -> cg.Guide:
+    return cg.parse({**HEAD, "ties": ties, **more})
+
+
+def _ties(lake: Path, guide: cg.Guide) -> cg.Ties:
+    return cg.build(duckdb.connect(), lake, guide)
+
+
+def _tied(lake: Path, guide: cg.Guide) -> dict[str, tuple[str, ...]]:
+    ties = _ties(lake, guide)
+    got = {d.uid: ties.first(d)[1].parcels for d in ties.docs}
+    return {uid: tuple(p.split("-", 1)[1] for p in ps) for uid, ps in got.items() if ps}
+
+
+NUMBER = {"id": "printed", "kind": "number",
+          "document": {"pattern": r"PARCEL: (?P<n>[0-9-]+)", "steps": {"n": ["keep_alnum"]}},
+          "roll": {"fields": {"n": {"from": "parid_raw", "steps": ["keep_alnum"]}}}}  # fmt: skip
+
+
+# --- reading ------------------------------------------------------------------------------
+
+
+def _read(document: dict[str, Any], text: str,
+          tables: dict[str, dict[str, str]] | None = None) -> list[str]:  # fmt: skip
+    guide = _guide([{"id": "x", "document": document}], tables=tables or {})
+    reader = guide.ties[0].document
+    assert reader is not None
+    return [r.key for r in reader.read([text])]
+
+
+def test_every_number_a_document_prints_is_read_once() -> None:
+    doc = {"pattern": r"PARCEL: (?P<n>\S+)"}
+    assert _read(doc, "Parcel: 1-2  Parcel: 3-4 parcel:  1-2") == ["1-2", "3-4"]
+
+
+def test_a_town_printed_once_holds_until_the_next_town() -> None:
+    doc = {"split": r"\|", "carry": {"town": r"TOWN: (\w+)", "ward": r"WARD: (\w+)"},
+           "pattern": r"LOT: (?P<lot>\d+)", "steps": {"town": [{"table": "code"}]},
+           "key": "{town}.{ward?}.{lot}"}  # fmt: skip
+    codes = {"code": {"ALPHA": "01", "BETA": "02"}}
+    text = "Town: Alpha Ward: 3 Lot: 1 | Lot: 2 | Town: Beta Lot: 9 | Town: Gamma Lot: 5"
+    # a new town clears the ward; a town the table does not hold gives no key
+    assert _read(doc, text, codes) == ["01.3.1", "01.3.2", "02..9"]
+
+
+@pytest.mark.parametrize(("steps", "text", "want"), [
+    (["keep_alnum"], "1-2.3", "123"),
+    (["strip_zeros"], "0070", "70"),
+    (["strip_zeros"], "000", "0"),
+    ([{"drop_left": 2}], "AB12", "12"),
+    ([{"drop_right": 2}], "AB12", "AB"),
+    ([{"pad_left": 4}], "12", "0012"),
+    ([{"insert": {"at": 2, "text": "-"}}], "1234", "12-34"),
+    ([{"replace": {"pattern": r"^(\d)(\d)$", "with": r"\2\1"}}], "12", "21"),
+    ([{"table_or_same": "t"}], "A", "ONE"),
+    ([{"table_or_same": "t"}], "Z", "Z"),
+    ([{"table": "t"}], "A|9", "ONE"),
+    ([{"table": "t"}], "Z", None),
+    ([{"keep": r"\d+"}], "12A", None),
+    ([{"prefix": {"when": r"\d", "with": "0"}}], "7", "07"),
+    ([{"prefix": {"when": r"\d", "with": "0"}}], "77", "77"),
+    ([{"suffix": {"when": r"\d", "with": "-0"}}], "7", "7-0"),
+    (["street"], "12 N. MAIN STREET", "12 N MAIN ST"),
+    (["street"], "9 4TH AVENUE", "9 4 AVE"),
+    (["words"], "LOT A A", "A LOT"),
+])  # fmt: skip
+def test_steps(steps: list[Any], text: str, want: str | None) -> None:
+    got = _read({"pattern": "(?P<n>.+)", "steps": {"n": steps}}, text, {"t": {"a": "ONE"}})
+    assert got == ([] if want is None else [want])
+
+
+@pytest.mark.parametrize(("change", "message"), [
+    ({"version": 2}, "only 1 is known"),
+    ({"surprise": 1}, "unknown surprise"),
+    ({"roll": {"source_id": ROLL, "county": "99"}}, "five digits"),
+    ({"roll": {"source_id": ROLL, "county": "99001", "owners_as_of": date(2026, 1, 1)}},
+     "go together"),
+    ({"tables": {"t": {"A": 7}}}, "must be text"),
+    ({"ties": [{"id": "x", "document": {"pattern": "("}}]}, "pattern"),
+    ({"ties": [{"id": "x", "document": {"pattern": r"\d+"}}]}, "named group"),
+    ({"ties": [{"id": "x", "document": {"pattern": "(?P<n>.)", "key": "{m}"}}]}, "no field m"),
+    ({"ties": [{"id": "x", "document": {"pattern": "(?P<n>.)", "steps": {"n": ["guess"]}}}]},
+     "unknown step guess"),
+    ({"ties": [{"id": "x", "document": {"steps": {"n": [{"table": "none"}]}}}]}, "no table none"),
+    ({"ties": [{"id": "x", "kind": "maybe"}]}, "must be one of"),
+    ({"ties": [{"id": "x", "doc_types": ["LETTER"], "document": {}}]}, "LETTER"),
+    ({"ties": [NUMBER, NUMBER]}, "same id"),
+    ({"ties": [{"id": "x", "kind": "cited", "doc_types": ["RELEASE"]}]}, "needs citations"),
+    ({"ties": [{"id": "x", "kind": "lot_in_number", "document": {"pattern": "(?P<lot>.)"}}]},
+     "group named plat"),
+])  # fmt: skip
+def test_a_guide_that_is_not_well_formed_is_refused(change: dict[str, Any], message: str) -> None:
+    good: dict[str, Any] = {**HEAD, "ties": [NUMBER]}
+    cg.parse(good)
+    with pytest.raises(cg.GuideError, match=message):
+        cg.parse(good | change)
+
+
+# --- tying --------------------------------------------------------------------------------
+
+
+def test_a_printed_number_ties_when_one_parcel_has_it(tmp_path: Path) -> None:
+    _roll(tmp_path, [_parcel("1-2"), _parcel("3-4"), _parcel("5-6")])
+    _part(tmp_path, REC, "instrument", [
+        _doc("one", "Parcel: 12"), _doc("two", "Parcel: 1-2 Parcel: 3-4"),
+        _doc("none", "Parcel: 99"), _doc("text", "LOT 5"), _doc("empty")])  # fmt: skip
+    assert _tied(tmp_path, _guide([NUMBER])) == {"one": ("12",), "two": ("12", "34")}
+
+
+def test_a_key_two_parcels_share_ties_nothing(tmp_path: Path) -> None:
+    _roll(tmp_path, [_parcel("1-2", street="5 OAK ST"), _parcel("3-4", street="5 OAK STREET"),
+                     _parcel("5-6", street="7 OAK ST")])  # fmt: skip
+    _part(tmp_path, REC, "instrument", [_doc("a", "5 Oak Street"), _doc("b", "7 Oak Street")])
+    guide = _guide([{
+        "id": "street", "document": {"pattern": "(?P<n>.+)", "steps": {"n": ["street"]}},
+        "roll": {"fields": {"n": {"from": "situs_line1", "steps": ["street"]}}}}])  # fmt: skip
+    assert _tied(tmp_path, guide) == {"b": ("56",)}
+    ties = _ties(tmp_path, guide)
+    assert ties.result(guide.ties[0], ties.library.docs["a"]).several == 1
+
+
+LOT = {"id": "lot", "kind": "same_lot",
+       "document": {"pattern": r"(?P<plat>[A-Z]+) LOT (?P<lot>\d+)"}}  # fmt: skip
+
+
+def test_a_lot_is_learned_from_documents_that_print_the_number_too(tmp_path: Path) -> None:
+    _roll(tmp_path, [_parcel("1"), _parcel("2"), _parcel("3")])
+    _part(tmp_path, REC, "instrument", [
+        _doc("teacher", "Elm lot 7 Parcel: 1"), _doc("pupil", "ELM LOT 7"),
+        _doc("t2", "Oak lot 1 Parcel: 2"), _doc("t3", "Oak lot 1 Parcel: 3"),
+        _doc("torn", "OAK LOT 1"),  # its teachers disagree
+        _doc("wide", "Ash lot 1 Ash lot 2 Parcel: 3"),  # two lots teach nothing
+        _doc("lone", "ASH LOT 2")])  # fmt: skip
+    guide = _guide([NUMBER, LOT])
+    got = _tied(tmp_path, guide)
+    assert got["pupil"] == ("1",) and not {"torn", "lone"} & set(got)
+    ties = _ties(tmp_path, guide)
+    # a document is not its own proof: with its own lesson left out, the teacher knows nothing
+    assert ties.result(guide.ties[1], ties.library.docs["teacher"]).parcels == ()
+
+
+IN_NUMBER = {"id": "inside", "kind": "lot_in_number", "owner_teaches": True,
+             "document": {"pattern": r"(?P<plat>[A-Z]+) (?:BLK (?P<block>\w) )?LOT (?P<lot>\d+)"},
+             "roll": {"fields": {
+                 "code": {"from": "parid_raw", "pattern": r"^(\d+)-"},
+                 "block": {"from": "parid_raw", "pattern": r"-([A-Z])\."},
+                 "lot": {"from": "parid_raw", "pattern": r"(\d+)$",
+                         "steps": ["strip_zeros"]}}}}  # fmt: skip
+
+
+def test_a_plat_name_learns_its_code_in_the_parcel_number(tmp_path: Path) -> None:
+    _roll(tmp_path, [_parcel("77-A.0001"), _parcel("77-A.0002"), _parcel("77-B.0002"),
+                     _parcel("88-0002")])  # fmt: skip
+    _part(tmp_path, REC, "instrument", [
+        _doc("teacher", "Elm blk A lot 1 Parcel: 77-10001"), _doc("pupil", "ELM BLK A LOT 2"),
+        _doc("other", "ELM LOT 2"), _doc("unknown", "OAK LOT 2")])  # fmt: skip
+    as_printed = [{"replace": {"pattern": r"A\.", "with": "1"}}]
+    number = {**NUMBER, "document": {"pattern": r"PARCEL: (?P<n>[0-9-]+)"},
+              "roll": {"fields": {"n": {"from": "parid_raw", "steps": as_printed}}}}  # fmt: skip
+    got = _tied(tmp_path, _guide([number, IN_NUMBER]))
+    assert got == {"teacher": ("77A0001",), "pupil": ("77A0002",)}
+
+
+def test_the_list_s_own_last_deed(tmp_path: Path) -> None:
+    _roll(tmp_path, [_parcel("1", deed="0012/0034"), _parcel("2", deed="12/35"),
+                     _parcel("3", deed="12/35"), _parcel("4", deed="12/36"),
+                     _parcel("5", deed="12/37")])  # fmt: skip
+    _part(tmp_path, REC, "instrument", [
+        _doc("one", place="12/34"), _doc("both", place="12/35"),
+        _doc("x1", place="12/36"), _doc("x2", place="12/36", kind="MORTGAGE"),  # not alone
+        _doc("late", place="12/37", on="2026-12-01")])  # after the list was read  # fmt: skip
+    assert _tied(tmp_path, _guide([{"id": "deed", "kind": "list_deed"}])) == {
+        "one": ("1",), "both": ("2", "3")}  # fmt: skip
+
+
+CITES = {"citations": [{"id": "page", "document": {"pattern": r"OR (?P<book>\d+)/(?P<page>\d+)"},
+                        "doc_types": {"RELEASE": "releases"}, "finds": ["MORTGAGE"]}]}  # fmt: skip
+
+
+def test_a_release_takes_the_parcel_of_the_loan_it_cites(tmp_path: Path) -> None:
+    _roll(tmp_path, [_parcel("1"), _parcel("2")])
+    _part(tmp_path, REC, "instrument", [
+        _doc("loan", "Parcel: 1", "MORTGAGE", "2020-01-01", "0050/7"),
+        _doc("deed", "Parcel: 2", "DEED", "2020-01-01", "50/8"),
+        _doc("paid", "OR 50/007", "RELEASE"), _doc("wrong", "OR 50/8", "RELEASE"),
+        _doc("early", "OR 50/7", "RELEASE", "2019-01-01")])  # fmt: skip
+    cited = {"id": "by_loan", "kind": "cited", "doc_types": ["RELEASE"]}
+    guide = _guide([NUMBER, cited], **CITES)
+    assert _tied(tmp_path, guide) == {"loan": ("1",), "deed": ("2",), "paid": ("1",)}
+    ties = _ties(tmp_path, guide)
+    hit = ties.library.cites(guide.citations[0], ties.library.docs["paid"])
+    assert hit is not None and (hit.ref_type, hit.found) == ("releases", ("loan",))
+
+
+# --- how often it is right ----------------------------------------------------------------
+
+
+def _people(lake: Path, rows: list[tuple[str, str, str]], no: int = 1) -> None:
+    live = {"superseded_at": None}
+    _part(lake, REC, "instrument_party", [
+        {"instrument_uid": uid, "role": role, "party_id": f"{uid}-{role}", "seq": 1, **live}
+        for uid, role, _ in rows], no)  # fmt: skip
+    party = [{"party_id": f"{uid}-{role}", "raw_name": who, **live} for uid, role, who in rows]
+    _part(lake, REC, "party", party, no)
+
+
+def _score(lake: Path, guide: cg.Guide, half: str = "held", **more: Any) -> score.Scorer:
+    return score.Scorer(duckdb.connect(), lake, guide, half, **more)
+
+
+def test_the_owner_check_counts_right_wrong_and_unknown(tmp_path: Path) -> None:
+    names = [f"TESTOWNER, {chr(65 + i)}{chr(65 + i)}NA" for i in range(26)]
+    _roll(tmp_path, [_parcel(str(i), n) for i, n in enumerate(names)])
+    docs = [_doc(f"d{i}", f"Parcel: {i}", "MORTGAGE", "2026-05-01") for i in range(24)]
+    docs[0]["legal_desc_raw"] = "Parcel: 1"  # its borrower is on parcel 0
+    docs[23]["recorded_on"] = "2020-01-01"  # too old to be judged by today's owner
+    _part(tmp_path, REC, "instrument", docs)
+    who = [(f"d{i}", "borrower", names[i]) for i in range(24)]
+    who[2] = ("d2", "borrower", "TESTOWNER, MOVEDAWAY")
+    who[3] = ("d3", "borrower", "TESTOWNER HOLDINGS LLC")  # companies are left out
+    _people(tmp_path, who)
+    s = _score(tmp_path, _guide([NUMBER]))
+    row = s.report()["ties"]["printed"]["MORTGAGE"]
+    assert (row["documents"], row["printed"], row["one_parcel"]) == (24, 24, 24)
+    owner = row["checks"]["owner"]
+    assert (owner["right"], owner["of"], owner["unknown"]) == (20, 21, 2)
+    assert row["verdict"] == "possible"  # too few checks to call it a link
+    assert s.wrong[("printed", "MORTGAGE", "owner")] == ["d0"]
+    assert not _score(tmp_path, _guide([NUMBER]), "tune").docs  # the file has an odd number
+
+
+@pytest.mark.parametrize(("bad", "verdict"), [(3, "links"), (4, "possible")])
+def test_links_needs_enough_checks_and_98_in_100(tmp_path: Path, bad: int, verdict: str) -> None:
+    n = 160
+    names = [f"TESTOWNER, {'ABCDEFGH'[i // 26]}{chr(65 + i % 26)}X" for i in range(n)]
+    _roll(tmp_path, [_parcel(str(i), who) for i, who in enumerate(names)])
+    docs = [_doc(f"d{i}", f"Parcel: {(i + 1) % n if i < bad else i}") for i in range(n)]
+    _part(tmp_path, REC, "instrument", docs)
+    _people(tmp_path, [(f"d{i}", "grantee", names[i]) for i in range(n)])
+    s = _score(tmp_path, _guide([NUMBER]))
+    row = s.report()["ties"]["printed"]["DEED"]
+    assert row["checks"]["owner"] == {"right": n - bad, "of": n, "chance": 0.0}
+    assert row["verdict"] == verdict
+
+
+def test_shares_can_come_from_the_spread_files_alone(tmp_path: Path) -> None:
+    _roll(tmp_path, [_parcel("1")])
+    _part(tmp_path, REC, "instrument", [_doc(f"a{i}", "Parcel: 1") for i in range(20)], 1)
+    _part(tmp_path, REC, "instrument", [_doc(f"b{i}", "nothing") for i in range(20)], 3)
+    row = _score(tmp_path, _guide([NUMBER]), shares_from=["00001.parquet"]).report()
+    assert row["ties"]["printed"]["DEED"]["documents"] == 20 and row["files_checked"] == 2
+
+
+@pytest.mark.parametrize(("name", "other", "want"), [
+    ("TESTOWNER, ANNA B", "TESTOWNER ANNA", True),
+    ("TESTOWNER, ANNA", "TESTOWNER BERTHA", False),
+    ("TESTOWNER", "TESTOWNER ANNA", False),  # a surname alone is nobody
+    ("TESTCO HOMES LLC", "TESTCO HOMES INC", True),
+    ("TESTCO LLC", "TESTCO HOMES LLC", False),
+])  # fmt: skip
+def test_the_same_name(name: str, other: str, want: bool) -> None:
+    assert score.same(score.words(name), score.words(other)[0]) is want
+
+
+# --- files --------------------------------------------------------------------------------
+
+
+@pytest.fixture
+def config(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    folder = tmp_path / "config"
+    (folder / cg.FOLDER).mkdir(parents=True)
+    monkeypatch.setattr(cg, "CONFIG_DIR", folder)
+    cg.load.cache_clear()
+    return folder
+
+
+def _write_guide(config: Path, ties: list[dict[str, Any]], **more: Any) -> Path:
+    path = config / cg.FOLDER / f"{REC}.yaml"
+    path.write_text(yaml.safe_dump({**HEAD, "ties": ties, **more}))
+    cg.load.cache_clear()
+    return path
+
+
+def test_only_measured_number_rules_are_written(tmp_path: Path, config: Path) -> None:
+    lake = tmp_path / "lake"
+    _roll(lake, [_parcel("1"), _parcel("2")])
+    _part(lake, REC, "instrument", [
+        _doc("a", "Elm lot 7 Parcel: 1"), _doc("b", "Elm lot 7"),
+        _doc("m", "Parcel: 2", "MORTGAGE")])  # fmt: skip
+    ties = {"printed": {"DEED": {"verdict": "links"}, "MORTGAGE": {"verdict": "possible"}},
+            "lot": {"DEED": {"verdict": "links"}}}  # fmt: skip
+    _write_guide(config, [NUMBER, LOT], measured={"ties": ties})
+    out = lake / REC / "instrument_parcel" / cg.FILE
+    for _ in range(2):  # safe to run again: it replaces its own file
+        cg.run(lake, [REC], log=lambda _: None)
+        got = duckdb.connect().execute(
+            f"SELECT instrument_uid, parcel_uid, method, evidence FROM '{out}'"
+        ).fetchall()  # fmt: skip
+        assert [r[:3] for r in got] == [("a", "99001-1", "index_parcel_id")]
+        assert json.loads(got[0][3])["rule"] == "county_guide.printed@1"
+
+
+def test_an_unmeasured_guide_writes_nothing(tmp_path: Path, config: Path) -> None:
+    lake = tmp_path / "lake"
+    _roll(lake, [_parcel("1")])
+    _part(lake, REC, "instrument", [_doc("a", "Parcel: 1")])
+    _write_guide(config, [NUMBER])
+    cg.run(lake, [REC], log=lambda _: None)
+    assert not (lake / REC / "instrument_parcel" / cg.FILE).exists()
+
+
+def test_saving_replaces_the_measured_block_only(tmp_path: Path, config: Path) -> None:
+    path = _write_guide(config, [NUMBER])
+    path.write_text("# a remark by hand\n" + path.read_text())
+    for right in (3, 4):
+        score.save(path, {"half": "held", "ties": {"printed": {"DEED": {"right": right}}}},
+                   date(2026, 12, 29))  # fmt: skip
+    text = path.read_text()
+    assert text.count("measured:") == 1 and "right: 4" in text and "right: 3" not in text
+    assert text.startswith("# a remark by hand")
+    cg.load.cache_clear()
+    assert cg.load(REC).links == {"printed": frozenset()}
+
+
+def test_every_guide_in_the_repo_is_well_formed() -> None:
+    for guide in cg.all_guides():
+        assert guide.ties, guide.source_id
