@@ -1,0 +1,39 @@
+source_id: va.king_george.parcels
+state: VA
+# King George County (VA) parcels: hosted feature layer 'Parcels' (layer 0) in the county's
+# ArcGIS Online org (urlKey King-George, item 576914faba1542c186f25e25fabc5039: parcels joined
+# to the Commissioner of the Revenue CAMA data, updated several times a year), used as 'Parcel
+# Data' by the General GIS Web App that kinggeorgecountyva.gov/501/GIS links. Data last edited
+# 2026-10-01 (item modified 2026-12-08); sale years (YRSLD) run to 2026 (789 sales). 15,056 rows
+# on 2026-12-15, LNAM filled on 14,765: owner and owner mailing address.
+# PARCEL (the dashed map number, '33A-1-21'; PIN / MAP / LINK are the same number padded with
+# spaces) is on every owner row and repeats (14,594 distinct on 14,765; multipart shapes): the
+# lowest FID wins. 278 shapes have a PARCEL but no owner; only owner rows are read (the
+# filter), so no parcel loses its owner to a nameless shape. PID / RECNO (the CAMA record,
+# 14,435 distinct) can cover several PARCELs and are not the key; PINNOSPACE merges different
+# PINs (13,909 distinct).
+layer_url: https://services2.arcgis.com/S8zMJrpz61FbvL5t/arcgis/rest/services/Parcels/FeatureServer/0
+order_by: FID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "099"}
+filter: "LNAM IS NOT NULL AND LNAM <> ''"
+fields:
+  parcel_id: PARCEL
+  # LNAM holds the whole owner name line ('A & B'; no 'C/O', 'ATTN', 'CARE OF' or '%' in it).
+  # FNAM is not a first name but a second name line (filled on 2,946 owner rows, 89 of them a
+  # single word) that mixes second owners with care-of lines (59 'C/O', 'ATTN', 'CARE OF' or
+  # '%'), so it is neither joined to LNAM nor mapped as owner2 (as in va.amherst.parcels).
+  owner1: LNAM
+  mail_line1: ADD1       # 4 rows start with a care-of or ATTN line, kept as published
+  mail_line2: ADD2       # filled on 47 owner rows (1 care-of line)
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIP5         # an integer field: a ZIP with a leading zero loses it and gives no ZIP
+value_basis: "No values are mapped: TOTPR (= TOTLD land + IMPRV improvements on every owner row) has no tax year that is its own. ETXYR reads 2024 on 14,442 owner rows (0 on 323) while the values are current: 182 of the 185 houses built in 2025 or later already carry an improvement value, so ETXYR does not date them. ASSLU is a land-use (deferral) value, not a code. CLASS is the building grade (C, B, D ...), not a land use, and is not mapped. Deed fields are not mapped: DBOOK equals INNONUM (the instrument number) on all 14,478 owner rows that have one and DPAGE is 0 on 10,554 of them, so DBOOK is mostly an instrument number rather than a deed book; INTYR holds typo years (2033, 2200, 2207, 7950, 20024, 22024), and the sale date is split over MOSLD / DASLD / YRSLD (a sale, not a recording date). CVMO / CVDA / CVYR are a conversion date (2026 on every row). The site address is not mapped: PHYSICALAD (filled on 14,754 owner rows) starts with the placeholder house number '0' on 4,017, and a one-string field cannot drop it. SELLP, GRNTR, WBOOK / PBOOK and the building detail fields are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=576914faba1542c186f25e25fabc5039
+  summary: "King George County, Virginia ArcGIS Online organization (urlKey King-George), hosted feature service Parcels (item 576914faba1542c186f25e25fabc5039), public, query and extract, free, no login, token or fee; the county GIS page (kinggeorgecountyva.gov/501/GIS) links the General GIS Web App (experience 0f010952) whose web map c5824a63 uses this layer as 'Parcel Data'. The item licenseInfo is a warranty disclaimer only (informational purposes, not a legal description, accuracy not guaranteed; 'Use of the data assumes that you understand and agree with the information provided in this disclaimer'), as is the county GIS Use Disclaimer page; the GIS Fees page lists printed maps and plan review only, no digital data sale (read 2026-12-15; research notes county_check28.md). No redistribution, resale or mailing-list clause found. services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); www.kinggeorgecountyva.gov/robots.txt (200) allows these pages with Crawl-delay 10."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free
