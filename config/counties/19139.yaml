@@ -1,0 +1,42 @@
+source_id: ia.muscatine.parcels
+state: IA
+# Muscatine County (IA) 'MAGIC_Landbase/Countywide_ParcelLayers' MapServer layer 44 'Parcels', on
+# magic-gis.com, the server of MAGIC, the GIS partnership of the City of Muscatine, Muscatine
+# County and Muscatine Power & Water; the service's copyright line names the Muscatine County
+# Auditor and Assessor ('Muscatine County Auditor; Muscatine County Assessor; MAGIC'), so it is
+# published for the county by that partnership, not by the county itself (24,930 rows on
+# 2026-12-14; RecUpdate latest 2026-12-08, last sale 2026-12-01; DEEDHLDR filled on 24,789):
+# deed holder, mailing address, property house number and street, last deed book-page.
+# PIN repeats on 22 rows (24,908 distinct): the lowest OBJECTID wins.
+# Owner: the deed holder (DEEDHLDR) is owner1; there is no second deed-holder field. CONTRACTTO
+# (contract buyer, filled on 357 rows) is not the deed holder and is not mapped; neither are
+# BUYER / SELLER (parties of the last sale). No row of DEEDHLDR or MailAddress carries a 'C/O',
+# 'ATTN' or 'CARE OF' line. The mailing address has no addressee field, so whether it is the
+# deed holder's or a contract buyer's is not stated.
+layer_url: https://magic-gis.com/arcgis/rest/services/MAGIC_Landbase/Countywide_ParcelLayers/MapServer/44
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.5
+county: {constant: "139"}
+deed_ref_pattern: '^\s*(?P<book>\d+)-(?P<page>\d+)\s*$'
+fields:
+  parcel_id: PIN         # '1131400014'
+  owner1: DEEDHLDR
+  mail_line1: MailAddress
+  mail_city: MailCity
+  mail_state: MailState
+  mail_zip: MailZIP
+  # HOUSENUM (filled on 16,305 rows; never '0') and ADDRESS (street name) joined; no situs city
+  # or ZIP field.
+  situs_line1: [HOUSENUM, ADDRESS]
+  situs_state: {const: IA}
+  # BOOK_PAGE '2018-1234' (book = the recording year on most rows, then the page or document
+  # number); other layouts (about 2% of sampled rows) are left empty, not guessed.
+  deed_ref: BOOK_PAGE
+value_basis: "The layer has no assessed value or tax-year fields, so no assessment facts are emitted. NetValue, SLSAMT and RATIO belong to the last sale (sales-ratio fields, empty where there is no sale), not to the assessment; not mapped. CLASS is a bare numeric class code with no published code list; not mapped. SLSDATE (last sale date) is not mapped as a deed date: BOOK_PAGE matches the sale year on most but not all rows, so the date is not unambiguously the deed's. No homestead or zoning fields. LEGAL and TAXDIST are not mapped."
+terms:
+  url: https://magic-gis.com/arcgis/rest/services/MAGIC_Landbase/Countywide_ParcelLayers/MapServer
+  summary: "Public ArcGIS Server MapServer of MAGIC, the GIS partnership of the City of Muscatine, Muscatine County and Muscatine Power & Water, publishing the Muscatine County parcel layer (copyrightText 'Muscatine County Auditor; Muscatine County Assessor; MAGIC'); free, no login, token or fee. No description beyond 'Map service created from group layer of parcel-related feature classes', and no license or use-constraint text on the service or layer (read 2026-12-14); no offer to sell the data was found. magic-gis.com has no /llms.txt or /ai.txt (404). magic-gis.com/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

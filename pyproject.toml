@@ -25,6 +25,7 @@ dev = [
     "mutmut>=3.2",
     "pip-audit>=2.7",       # known-vulnerability scan of the locked dependencies
     "actionlint-py>=1.7",   # lints .github/workflows
+    "pytest-xdist>=3.6",    # `make test` runs on every core
 ]
 
 [build-system]

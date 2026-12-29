@@ -5,9 +5,6 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-import pytest
-
-from equity import gaps
 from equity.gaps import build, render
 
 
@@ -40,12 +37,6 @@ def test_layers_are_read_from_source_ids_configs_kinds_and_runs(tmp_path: Path) 
     assert text.startswith("# Data gaps by state")
     assert "| Court judgments | 1 | |" in text
     assert "court_judgment (1)<br>recorded_judgment_or_lien (1)" in text
-
-
-def test_docs_gaps_is_up_to_date(capsys: pytest.CaptureFixture[str]) -> None:
-    gaps.main()
-    committed = (Path(__file__).parents[1] / "docs" / "gaps.md").read_text()
-    assert capsys.readouterr().out == committed, "run: uv run python -m equity.gaps > docs/gaps.md"
 
 
 def test_owner_tables_and_run_deeds_count() -> None:

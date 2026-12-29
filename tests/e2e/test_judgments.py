@@ -453,6 +453,49 @@ def test_court_judgments(court: Any) -> None:
     assert jr == [(None, "no_owner_match")]
 
 
+def test_court_judgments_read_the_sources_own_endings(tmp_path: Path) -> None:
+    """A judgment the source marks satisfied, and one it marks vacated (judgment_event, no
+    docket text), are not listed as open; a partial payment leaves its judgment standing with
+    the amount paid. The index loads judgment_event as judgment_events (the lines for
+    search_index in the PR); here the table is made as that load would make it."""
+    import copy
+
+    from equity.court_judgments import store_court_judgments
+
+    world = copy.deepcopy(COURT)
+    world[CIV]["judgment_event"] = [
+        {"judgment_uid": "j1", "event": "satisfied", "event_date": "2025-03-01"},
+        {"judgment_uid": "j6", "event": "vacated", "event_date": "2025-04-01"},
+        {"judgment_uid": "j3", "event": "partial_satisfaction", "event_date": "2025-05-01",
+         "amount": 1000}]  # fmt: skip
+    write_sources(tmp_path / "lake", world)
+    con = _index(tmp_path / "lake", tmp_path / "c.duckdb")
+    lake = (tmp_path / "lake" / CIV / "judgment_event").as_posix()
+    con.execute(f"""CREATE OR REPLACE TABLE judgment_events AS
+        SELECT source_id, judgment_uid, event, CAST(event_date AS DATE) AS event_date,
+               CAST(amount AS DECIMAL(14, 2)) AS amount
+        FROM read_parquet('{lake}/*.parquet', union_by_name = true)""")
+    store_court_judgments(con)
+    got = {r[0]: r[1:] for r in con.execute("""
+        SELECT DISTINCT judgment_ref, CAST(satisfied_on AS VARCHAR), satisfaction_text,
+               CAST(vacated_on AS VARCHAR), CAST(partial_satisfied_on AS VARCHAR),
+               partial_satisfaction_text
+        FROM court_judgments""").fetchall()}  # fmt: skip
+    assert got[f"{CIV}:c1"][:3] == ("2025-03-01", "judgment_event: satisfied", None)
+    assert got[f"{CIV}:c6"][:3] == (None, None, "2025-04-01")
+    assert got[f"{CIV}:c3"] == (
+        None,
+        None,
+        None,
+        "2025-05-01",
+        "judgment_event: partial_satisfaction, 1000.00 paid",
+    )
+    assert got[f"{CIV}:c5"][0] == "2025-01-10"  # the docket text still counts
+    open_refs = {r["judgment_ref"] for r in search.judgments(
+        con, "FL", grades=("A", "B", "C"), collect_grades="ABCDF")}  # fmt: skip
+    assert f"{CIV}:c1" not in open_refs and f"{CIV}:c3" in open_refs
+
+
 def test_court_judgment_lists_delinquent_tax_ahead(tmp_path: Path) -> None:
     """A court judgment's senior items carry the same delinquent-tax line as judgments_ranked."""
     from equity.court_judgments import store_court_judgments
