@@ -6,3 +6,22 @@
 sources:
   wi.burnett.delinquent_taxes: [TAX_LIEN_STATE]  # 1,451 debts, named 1,451, parcel 0
   wi.sawyer.in_rem_tax_liens: [TAX_LIEN_STATE]  # 48 debts, named 48, parcel 48
+  # --- added 2026-12-29 from PR 376's registered tax lists ---
+  wi.calumet.delinquent_taxes: [TAX_LIEN_STATE]  # 283 debts, named 283
+  wi.clark.delinquent_taxes: [TAX_LIEN_STATE]  # 807 debts, named 807
+  wi.iron.delinquent_taxes: [TAX_LIEN_STATE]  # 524 debts, named 524
+  wi.lafayette.delinquent_taxes: [TAX_LIEN_STATE]  # 236 debts, named 236
+  wi.lincoln.delinquent_taxes: [TAX_LIEN_STATE]  # 621 debts, named 621
+  wi.manitowoc.delinquent_taxes: [TAX_LIEN_STATE]  # 1391 debts, named 1391
+  wi.marathon.delinquent_taxes: [TAX_LIEN_STATE]  # 1905 debts, named 1905
+  wi.marinette.delinquent_taxes: [TAX_LIEN_STATE]  # 2200 debts, named 2200
+  wi.milwaukee.delinquent_personal_property: [TAX_LIEN_STATE]  # 2349 debts, named 2349
+  wi.oneida.delinquent_taxes: [TAX_LIEN_STATE]  # 1257 debts, named 1257
+  wi.ozaukee.delinquent_taxes: [TAX_LIEN_STATE]  # 294 debts, named 294
+  wi.racine.delinquent_taxes: [TAX_LIEN_STATE]  # 4480 debts, named 4480
+  wi.sauk.delinquent_taxes: [TAX_LIEN_STATE]  # 789 debts, named 789
+  wi.shawano.delinquent_taxes: [TAX_LIEN_STATE]  # 1163 debts, named 1163
+  wi.trempealeau.delinquent_taxes: [TAX_LIEN_STATE]  # 781 debts, named 781
+  wi.vilas.delinquent_taxes: [TAX_LIEN_STATE]  # 817 debts, named 817
+  wi.walworth.delinquent_taxes: [TAX_LIEN_STATE]  # 1215 debts, named 1215
+  wi.wood.delinquent_taxes: [TAX_LIEN_STATE]  # 1418 debts, named 1418

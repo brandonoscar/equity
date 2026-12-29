@@ -2052,3 +2052,12 @@ sources:
       sample_parts: 15
     run: WV
     types: [TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+  # Registered by PR 376, which this branch merges in; left out by hand pending the judgment-index
+  # measure (equity.match_wiring measure), which is out of scope for this tax-debt-list PR. See the
+  # PR's "Lines for the owner" note. A hold keeps them out of the weekly match until measured.
+  ne.lancaster.recorder_index: {hold: 'registered by PR 376; awaiting equity.match_wiring measure'}
+  nj.monmouth.recorder_index: {hold: 'registered by PR 376; awaiting equity.match_wiring measure'}
+  nv.humboldt.recorder_index: {hold: 'registered by PR 376; awaiting equity.match_wiring measure'}
+  ny.wayne.recorder_index: {hold: 'registered by PR 376; awaiting equity.match_wiring measure'}
+  ut.juab.recorder_index: {hold: 'registered by PR 376; awaiting equity.match_wiring measure'}
+  ut.sanpete.recorder_index: {hold: 'registered by PR 376; awaiting equity.match_wiring measure'}

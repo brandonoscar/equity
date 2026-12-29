@@ -22,3 +22,9 @@ sources:
   pa.warren.repository_list: [TAX_LIEN_STATE]  # 28 debts, named 28, parcel 28
   pa.warren.upset_sale: [TAX_LIEN_STATE]  # 60 debts, named 60, parcel 60
   pa.york.delinquent_taxes: [TAX_LIEN_STATE]  # 3,969 debts, named 3,969, parcel 3,969
+  # --- added 2026-12-29 from PR 376's registered tax lists ---
+  pa.beaver.judicial_sale: [TAX_LIEN_STATE]  # 137 debts, named 137
+  pa.beaver.repository_list: [TAX_LIEN_STATE]  # 2174 debts, named 2174
+  pa.erie.upset_sale: [TAX_LIEN_STATE]  # 455 debts, named 455
+  pa.mercer.repository_list: [TAX_LIEN_STATE]  # 49 debts, named 49
+  pa.mercer.unsold_at_upset_sale: [TAX_LIEN_STATE]  # 1620 debts, named 1620

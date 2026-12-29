@@ -81,3 +81,77 @@ KY gains nothing yet. `ky.jefferson.tax_sale_bills` carries 14-digit parcel ids 
 `ky.jefferson.parcels` 12-digit ones, so no parcel joins, and by name its debtors match no
 owner under the matcher's rules. Turning `parcel_on_lien` on for KY adds 7,925 auto matches,
 but all from lists KY already read, so it is left for the matcher's owners to decide.
+
+
+## PR 376's registered tax lists wired 2026-12-29 (search session)
+
+This branch merges PR 376 (which registered 111 debt lists and sale files) into the PR 391 chain
+and wires the tax debt lists among them that the weekly match can use. Same method as above:
+every `tax_delinquency`/`tax_lien` source in `config/debt_kinds.yaml` that no run reads (155 with
+PR 376 merged), kept only when stored with a finished load, not paused on its site's terms, and
+with an owner list for its county (counting PR 353's owner lists). Each is read for its debt
+document type only (`TAX_LIEN_STATE`).
+
+**112 lists wired**, by run:
+
+| Run | Lists |
+|---|---|
+| AZ-COUNTIES | 2 |
+| CA | 5 |
+| CO | 18 |
+| CT | 1 |
+| FL | 1 |
+| GA | 1 |
+| LA-LAFAYETTE | 1 |
+| MN | 1 |
+| MO | 2 |
+| NC | 2 |
+| NJ | 37 |
+| NV-COUNTIES | 1 |
+| NY | 6 |
+| OH | 3 |
+| OH-COUNTIES | 2 |
+| OR | 1 |
+| PA | 5 |
+| TX-BEXAR | 1 |
+| UT | 3 |
+| VA-COUNTIES | 1 |
+| WI-KENOSHA | 18 |
+
+### Left out (named, not wired)
+
+- **35 owner-less** — no owner list for their county even with PR 353 counted; they
+  wait for that county's owner list. By state: {'ca': 6, 'ks': 1, 'ky': 6, 'md': 2, 'ok': 1, 'or': 1, 'pa': 7, 'tn': 1, 'ut': 5, 'va': 5}.
+- **1 paused on site terms** — `ca.san_luis_obispo.defaulted_tax` (PR 371; noncommercial-use-only).
+- **2 sale-notice only** — `ca.lake.tax_auction`, `ca.shasta.tax_auction` hold only `NOTICE_OF_SALE`
+  records (no debt document type), so there is nothing to read as a debt.
+- **4 parcel-only on a run without `parcel_on_lien`** — `nj.berlin_twp.tax_sale`,
+  `nj.camden_city.municipal_liens`, `nj.west_new_york.tax_sale`, `ny.buffalo.tax_arrears` name no
+  debtor; their run matches by name/address, not by the parcel the lien names, so they could not
+  match. They wait for `parcel_on_lien` on their run or a debtor name in the list.
+
+### Before and after (2026-12-29, stored data, scoped to one county's owners)
+
+| Run / owners | Debtor parties | Before | After | New | Lost |
+|---|---|---|---|---|---|
+| OH-COUNTIES / `oh.ashtabula.parcels` | 0 → 3,123 | 0 | 247 (review) | 247 | 0 |
+| NM / `nm.valencia.parcels` (PR 417) | 0 → 69 | 0 | 6 (1 auto, 5 review) | 6 | 0 |
+
+Owner parties unchanged (73,557 for Ashtabula). Adding a debtor source is purely additive: the
+matcher unions debtor sources and leaves owners and the other debtors untouched, so no existing
+match is lost. The full run would read every county's owners; a per-county scope keeps the
+before/after inside tonight's download limit.
+
+### Merge order and the owner's lines
+
+Merge order: **PR 338 → 361 → 391 → 376 → this.** This branch already contains a merge of PR 376,
+so once 376 lands this reduces to the wiring. The wiring also depends on **PR 353** (owner lists)
+for the counties whose owner coverage comes only from 353; without 353 those entries simply match
+nothing (no error).
+
+**Lines for the owner:** merging 376 into the 391 chain left six recorder indexes 376 registered
+(`ne.lancaster`, `nj.monmouth`, `nv.humboldt`, `ny.wayne`, `ut.juab`, `ut.sanpete` — all
+`.recorder_index`) with no verdict in `config/match_sources/judgment_indexes.yaml`, which
+`tests/test_match_wiring.py` requires. They are held by hand (`hold:`) pending
+`python -m equity.match_wiring measure`, which is PR 391's judgment-index job, not this tax-list
+PR's. Re-measure and replace the holds when 376 and 391 are reconciled.

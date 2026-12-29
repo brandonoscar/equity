@@ -1,0 +1,7 @@
+# Tax debt lists added to CT on 2026-12-29 (extends docs/tax_debt_lists.md; sources
+# registered by PR 376). Each is stored with a finished load and has a debt kind in
+# config/debt_kinds.yaml. Read for its debt document type only (TAX_LIEN_STATE), so a sale
+# notice or release in the same list is never read as a debt. Counts are the stored records
+# of that type; "named" is how many name a debtor. See docs/tax_debt_lists.md.
+sources:
+  ct.towns.tax_deed_notices: [TAX_LIEN_STATE]  # 59 debts, named 59

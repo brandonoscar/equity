@@ -1,0 +1,9 @@
+# Tax debt lists added to UT on 2026-12-29 (extends docs/tax_debt_lists.md; sources
+# registered by PR 376). Each is stored with a finished load and has a debt kind in
+# config/debt_kinds.yaml. Read for its debt document type only (TAX_LIEN_STATE), so a sale
+# notice or release in the same list is never read as a debt. Counts are the stored records
+# of that type; "named" is how many name a debtor. See docs/tax_debt_lists.md.
+sources:
+  ut.summit.delinquent_taxes: [TAX_LIEN_STATE]  # 3089 debts, named 3089
+  ut.tooele.delinquent_taxes: [TAX_LIEN_STATE]  # 1326 debts, named 1326
+  ut.utah.delinquent_taxes: [TAX_LIEN_STATE]  # 12591 debts, named 12591

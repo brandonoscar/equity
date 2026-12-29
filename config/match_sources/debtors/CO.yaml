@@ -1,0 +1,24 @@
+# Tax debt lists added to CO on 2026-12-29 (extends docs/tax_debt_lists.md; sources
+# registered by PR 376). Each is stored with a finished load and has a debt kind in
+# config/debt_kinds.yaml. Read for its debt document type only (TAX_LIEN_STATE), so a sale
+# notice or release in the same list is never read as a debt. Counts are the stored records
+# of that type; "named" is how many name a debtor. See docs/tax_debt_lists.md.
+sources:
+  co.adams.tax_lien_sale: [TAX_LIEN_STATE]  # 4592 debts, named 4592
+  co.alamosa.county_held_tax_liens: [TAX_LIEN_STATE]  # 73 debts, named 73
+  co.arapahoe.county_held_tax_liens: [TAX_LIEN_STATE]  # 517 debts, named 0
+  co.arapahoe.tax_lien_sale: [TAX_LIEN_STATE]  # 2667 debts, named 0
+  co.archuleta.tax_lien_sale: [TAX_LIEN_STATE]  # 460 debts, named 460
+  co.baca.tax_lien_sale: [TAX_LIEN_STATE]  # 454 debts, named 454
+  co.boulder.tax_lien_sale: [TAX_LIEN_STATE]  # 605 debts, named 605
+  co.clear_creek.county_held_tax_liens: [TAX_LIEN_STATE]  # 12 debts, named 12
+  co.clear_creek.tax_lien_sale: [TAX_LIEN_STATE]  # 403 debts, named 403
+  co.eagle.tax_lien_sale: [TAX_LIEN_STATE]  # 117 debts, named 117
+  co.el_paso.county_held_tax_liens: [TAX_LIEN_STATE]  # 165 debts, named 0
+  co.el_paso.tax_lien_sale: [TAX_LIEN_STATE]  # 3164 debts, named 0
+  co.grand.tax_lien_sale: [TAX_LIEN_STATE]  # 444 debts, named 444
+  co.gunnison.tax_lien_sale: [TAX_LIEN_STATE]  # 289 debts, named 289
+  co.jefferson.tax_lien_sale: [TAX_LIEN_STATE]  # 2106 debts, named 2106
+  co.park.county_held_tax_liens: [TAX_LIEN_STATE]  # 141 debts, named 0
+  co.prowers.tax_lien_sale: [TAX_LIEN_STATE]  # 502 debts, named 502
+  co.routt.tax_lien_sale: [TAX_LIEN_STATE]  # 659 debts, named 659

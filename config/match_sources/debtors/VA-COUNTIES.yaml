@@ -9,3 +9,5 @@ sources:
   va.lunenburg.delinquent_taxes: [TAX_LIEN_STATE]  # 4,100 debts, named 4,100, parcel 4,100
   va.page.delinquent_taxes: [TAX_LIEN_STATE]  # 7,923 debts, named 7,923, parcel 7,923
   va.prince_edward.delinquent_taxes: [TAX_LIEN_STATE]  # 6,944 debts, named 6,943, parcel 6,944
+  # --- added 2026-12-29 from PR 376's registered tax lists ---
+  va.chesapeake_city.tax_delinquent_parcels: [TAX_LIEN_STATE]  # 687 debts, named 687
