@@ -1584,6 +1584,7 @@ def address_search(
     skey = str(row[0]) if row and row[0] else ""
     if not skey:
         return {"parcels": [], "parties": []}
+    zip5 = (zip5 or "").strip()[:5] or None  # ZIP+4 is stored as its ZIP
     # Exact street, or an address kept as one unsplit line ("4388 WELLS ST BATON ROUGE LA
     # 70808": no city or ZIP fields) that starts with the street and holds the ZIP.
     cond = ("(a.street_key = ? OR (a.zip5 IS NULL AND a.city IS NULL"

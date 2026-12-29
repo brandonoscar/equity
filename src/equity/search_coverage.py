@@ -5,9 +5,10 @@ exist".
     uv run python -m equity.search_coverage --state OH --county Trumbull --json
 
 The coverage list has one row per indexed source and kind of record: the source, its county,
-the kind (owners, documents, cases, companies, or names when a source holds only names), how
-many records, their first and last date, and when the source was last read. It is worked out
-from the index, or read from its `source_coverage` table when a build stored one (`store`).
+the kind (owners, documents, cases, companies, parcels when a parcel list prints no owner names,
+or names when a source holds only names), how many records, their first and last date, and when
+the source was last read. It is worked out from the index, or read from its
+`source_coverage` table when a build stored one (`store`).
 
 `report` gives one of three answers about any tool call of equity.mcp_server:
 
@@ -50,6 +51,7 @@ KINDS: dict[str, tuple[str, str]] = {
     "cases": ("cases", "filed_on"),
     "companies": ("businesses", "formed_on"),
 }
+ALL_KINDS = (*KINDS, "parcels", "names")
 FIRST_YEAR = 1700  # a county typo (year 0205, 9926) is not a coverage date
 READ_FILES = 20  # newest fetch logs read for a source's read date
 COLUMNS = {
@@ -106,6 +108,25 @@ def registered(path: Path = REGISTERED) -> dict[str, Registered]:
     return out
 
 
+def _letters(county: str) -> str:
+    """A county's name as source ids write it: "St. Landry Parish" is stlandry."""
+    name = re.sub(r" (county|parish|borough|census area|municipality|planning region|city)$", "",
+                  county.lower())  # fmt: skip
+    return re.sub(r"[^a-z]", "", name)
+
+
+@cache
+def _home_county(source_id: str) -> str:
+    """The FIPS of the one county a source is about, or "": from the registered list, else from
+    its id (nc.buncombe.unpaid_taxes) when one county of the state has that name."""
+    if source_id in registered():
+        return registered()[source_id].fips
+    state, _, rest = source_id.partition(".")
+    named = _letters(rest.partition(".")[0])
+    hits = [c.fips5 for c in counties() if c.state == state.upper() and _letters(c.name) == named]
+    return hits[0] if len(hits) == 1 else ""
+
+
 # -- the coverage list ---------------------------------------------------------------------------
 
 
@@ -120,12 +141,12 @@ def _measure(con: duckdb.DuckDBPyConnection) -> list[Cover]:
     read: dict[str, date] = {}
     if _has(con, "source_reads"):
         read = dict(con.execute("SELECT source_id, read_on FROM source_reads").fetchall())
-    known, names = registered(), _county_names()
+    names = _county_names()
     out: list[Cover] = []
 
     def add(sid: str, kind: str, n: int, first: date | None, last: date | None) -> None:
         state, on, _ = src[sid]
-        fips = known[sid].fips if sid in known else ""
+        fips = _home_county(sid)
         out.append(Cover(sid, state, fips, names.get(fips, ""), kind, n, first, last,
                          read.get(sid), on))  # fmt: skip
 
@@ -141,7 +162,10 @@ def _measure(con: duckdb.DuckDBPyConnection) -> list[Cover]:
             GROUP BY t.source_id""").fetchall():  # noqa: S608
             add(str(sid), kind, int(n), first, last)
     dated = {c.source_id for c in out}
+    owners = {c.source_id for c in out if c.kind == "owners"}
     for sid, (_state, _on, rows) in src.items():
+        if sid not in owners and rows.get("parcels"):
+            add(sid, "parcels", int(rows["parcels"]), None, None)
         if sid not in dated and rows.get("names"):
             add(sid, "names", int(rows["names"]), None, None)
     return sorted(out, key=lambda c: (c.state, c.fips, c.source_id, c.kind))
@@ -267,10 +291,13 @@ class Scope:
     table: str | None = None  # a table a build stores, which the tool reads
     lacks: tuple[str, ...] = ()  # more it could not look in, in words
     blocked: str | None = None  # nothing could be looked up, in words
+    fixed: bool = False  # what is wrong is the call, whatever is loaded
 
 
 ANYWHERE = "in any state"
+NATIONAL = "in national lists"
 OWNERS = ("property owners", frozenset({"owners"}))
+PARCELS = ("parcel records", frozenset({"owners", "parcels"}))
 DEBTS = ("recorded documents or court cases", frozenset({"documents", "cases"}))
 CASES = ("court cases", frozenset({"cases"}))
 DOCUMENTS = ("recorded documents", frozenset({"documents"}))
@@ -284,7 +311,7 @@ MATCHER_KINDS = ("gate_block", "death_flag", "transfer_flag")  # rows a match ru
 NEEDS = {
     "leads": (OWNERS, DEBTS), "judgments": (OWNERS, DEBTS), "creditor_portfolios": (OWNERS, DEBTS),
     "entity_ring": (COMPANIES,), "transfer_badges": (DOCUMENTS,), "household": (OWNERS,),
-    "parcel": (OWNERS,), "lien_stack": (OWNERS, DOCUMENTS),
+    "parcel": (PARCELS,), "lien_stack": (PARCELS, DOCUMENTS),
 }  # fmt: skip
 TABLES = {"leads": "leads", "facts": "leads", "creditor_portfolios": "leads",
           "judgments": "judgments_ranked", "judgment": "judgments_ranked"}  # fmt: skip
@@ -292,6 +319,12 @@ ABOUT_ONE = ("show", "network", "connections", "transfer_badges", "entity_ring",
              "household", "judgment", "grade")  # fmt: skip
 # tools that start at one record and read on through the rest of its state
 WIDE = ("network", "connections", "transfer_badges", "entity_ring", "timeline", "household")
+# of those, the ones that read only sources of the record's own state (equity.forensic)
+OWN_STATE = ("transfer_badges", "entity_ring", "timeline")
+# what each tool that starts at one record takes; the others take a party
+TAKES = {"show": ("party", "company"), "judgment": ("document", "case"),
+         "connections": ("party", "company", "document", "case")}  # fmt: skip
+STATE_NEEDED = ("leads", "creditor_portfolios")
 # tools whose state is the court's or the record's own, so a national source can answer too
 FEDERAL = ("judgments", "category")
 # arguments that say where to look or how to answer, not what to leave out
@@ -299,7 +332,10 @@ NOT_FILTERS = {"state", "limit", "name", "address", "zip", "parcel", "category",
                "include_satisfied", "nearest"}  # fmt: skip
 
 
-def scope(con: duckdb.DuckDBPyConnection, tool: str, a: Mapping[str, Any]) -> Scope:
+def scope(con: duckdb.DuckDBPyConnection, tool: str, a: Mapping[str, Any],
+          answer: Any = None) -> Scope:  # fmt: skip
+    if wrong := _wrong_call(con, tool, a):
+        return Scope(blocked=wrong, fixed=True)
     state = str(a["state"]).upper() if a.get("state") else None
     needs = NEEDS.get(tool, ())
     if tool == "judgments" and a.get("court_only"):
@@ -307,24 +343,63 @@ def scope(con: duckdb.DuckDBPyConnection, tool: str, a: Mapping[str, Any]) -> Sc
     if tool == "search" and a.get("kind") == "business":
         needs = (COMPANIES,)
     if tool in ("parcel", "lien_stack"):
-        return _parcel_scope(con, str(a["parcel"]), needs)
+        return _parcel_scope(con, str(a["parcel"]), needs, answer if tool == "parcel" else None,
+                             tool == "lien_stack")  # fmt: skip
     if tool in ABOUT_ONE:
         return _record_scope(con, tool, a, needs)
     s = Scope(state, needs=needs, table=TABLES.get(tool))
-    if tool == "address" and a.get("zip"):
-        n = con.execute("SELECT count(*) FROM (SELECT 1 FROM addresses WHERE zip5 = ? LIMIT 1)",
-                        [str(a["zip"])]).fetchall()[0][0]  # fmt: skip
-        if not n:
-            s.blocked = f"no record in this index has an address in ZIP {a['zip']}"
+    if tool == "address" and a.get("zip") and not _zip_known(con, str(a["zip"]).strip()[:5]):
+        s.blocked = f"no record in this index has an address in ZIP {str(a['zip']).strip()[:5]}"
     if tool == "category" and a.get("category"):
         s.blocked, s.lacks = _category_gaps(con, str(a["category"]), state)
     return s
 
 
+def _wrong_call(con: duckdb.DuckDBPyConnection, tool: str, a: Mapping[str, Any]) -> str | None:
+    """Why the call itself could match nothing, whatever is loaded, in words; else None."""
+    state = a.get("state")
+    if state is not None and (state or tool in STATE_NEEDED) and not re.fullmatch(
+        r"[A-Za-z]{2}", str(state)):  # fmt: skip
+        return f"state is a two-letter code such as OH, not {str(state)!r}"
+    for arg, macro in (("name", "name_key"), ("address", "street_norm")):
+        if a.get(arg) and tool in ("search", "category", "address") and not con.execute(
+            f"SELECT {macro}(?)", [str(a[arg])]).fetchall()[0][0]:  # fmt: skip
+            return f"the {arg} given leaves nothing to look for"
+    if tool == "address" and a.get("zip") and not re.fullmatch(
+        r"\d{5}(-?\d{4})?", str(a["zip"]).strip()):  # fmt: skip
+        return f"a ZIP is five digits, not {str(a['zip'])!r}"
+    return None
+
+
+def _zip_known(con: duckdb.DuckDBPyConnection, zip5: str) -> bool:
+    """Whether any address is in the ZIP: in its own field, or in an address that was kept as
+    one unsplit line, which equity.search.address_search reads too."""
+    return any(
+        con.execute(f"SELECT 1 FROM addresses WHERE {cond} LIMIT 1", [zip5]).fetchall()  # noqa: S608
+        for cond in ("zip5 = ?", "zip5 IS NULL AND city IS NULL AND contains(street_key, ?)")
+    )
+
+
+def _county_of(parcel_uid: str) -> str | None:
+    """The county FIPS a parcel_uid starts with. Never for a county's own printed number, which
+    can look the same: a Connecticut list prints 02060-9, and 02060 is a county of Alaska."""
+    return parcel_uid[:5] if parcel_uid[5:6] == "-" and parcel_uid[:5] in _county_names() else None
+
+
 def _parcel_scope(con: duckdb.DuckDBPyConnection, parcel: str,
-                  needs: tuple[tuple[str, frozenset[str]], ...]) -> Scope:  # fmt: skip
-    """A parcel_uid starts with its county's FIPS; a county's own printed id names no county."""
-    fips = parcel[:5] if parcel[5:6] == "-" and parcel[:5] in _county_names() else None
+                  needs: tuple[tuple[str, frozenset[str]], ...], answer: Any = None,
+                  uid_only: bool = False) -> Scope:  # fmt: skip
+    """The county of a parcel: that of the parcels the text names, by parcel_uid or by a county's
+    printed number. Text that names no parcel is read as a parcel_uid."""
+    uids = {str(r["parcel_uid"]) for r in answer or ()}
+    for col in ("parcel_uid", "parid_raw"):
+        uids = uids or {str(r[0]) for r in con.execute(
+            f"SELECT DISTINCT parcel_uid FROM parcels WHERE {col} = ?", [parcel]).fetchall()}  # noqa: S608  # fmt: skip
+    if uid_only and uids and parcel not in uids:
+        return Scope(blocked=f"{parcel} is a county's printed number: give the parcel_uid "
+                             f"({', '.join(sorted(uids)[:3])})", fixed=True)  # fmt: skip
+    homes = {_county_of(u) for u in uids or {parcel}}
+    fips = homes.pop() if len(homes) == 1 else None
     if fips is None:
         return Scope(needs=needs)
     state = next(c.state for c in counties() if c.fips5 == fips)
@@ -334,7 +409,8 @@ def _parcel_scope(con: duckdb.DuckDBPyConnection, parcel: str,
         "LIMIT 1)", [f"{fips}-", f"{fips}."]).fetchall()[0][0]  # fmt: skip
     place = f"{_county_names()[fips]}, {state}"
     if not any_here:  # a statewide list can leave a county out
-        s.blocked = f"no parcel of {place} is in this index"
+        s.blocked = (f"no parcel of {place} is in this index, and no list prints {parcel} as a "
+                     "parcel's number")  # fmt: skip
     elif DOCUMENTS in needs and _has(con, "recorder_counties") and not con.execute(
         "SELECT 1 FROM recorder_counties WHERE fips = ?", [fips]).fetchall():  # fmt: skip
         s.lacks = (f"mortgages and releases recorded in {place}",)
@@ -345,8 +421,11 @@ def _record_scope(con: duckdb.DuckDBPyConnection, tool: str, a: Mapping[str, Any
                   needs: tuple[tuple[str, frozenset[str]], ...]) -> Scope:  # fmt: skip
     refs = [str(a[k]) for k in ("ref", "debtor_ref", "owner_ref") if a.get(k)]
     refs = [re.sub(r"^(party|doc|case|business):", "", r) for r in refs]
-    if len(refs) == 1 and (refs[0].startswith("parcel:") or ":" not in refs[0]):
-        return _parcel_scope(con, refs[0].removeprefix("parcel:"), (OWNERS,))
+    if tool == "connections" and refs and (refs[0].startswith("parcel:") or ":" not in refs[0]):
+        return _parcel_scope(con, refs[0].removeprefix("parcel:"), (PARCELS,))
+    if not refs or (bad := next((r for r in refs if not re.fullmatch(r"[^:]+:.+", r)), None)):
+        said = f"{bad!r} is not a ref" if refs else "no ref was given"
+        return Scope(blocked=f"{said}: a ref is source_id:id, as `search` prints it", fixed=True)
     ids = tuple(dict.fromkeys(r.partition(":")[0] for r in refs))
     have = {str(r[0]): str(r[1]) for r in con.execute(
         f"SELECT source_id, state FROM sources WHERE source_id IN {_in(ids)}").fetchall()}  # noqa: S608  # fmt: skip
@@ -354,10 +433,16 @@ def _record_scope(con: duckdb.DuckDBPyConnection, tool: str, a: Mapping[str, Any
     out = [_why_not(i) for i in ids if i in restricted_sources() or i not in have]
     if out:
         s.blocked = "; ".join(out)
-    if out or tool not in WIDE or not _exists(con, refs[0]):
+    takes = TAKES.get(tool, ("party",))
+    held = {} if out else {r: _held_as(con, r, takes) for r in refs}
+    if other := [r for r, kind in held.items() if kind and kind not in takes]:
+        s.blocked = f"{other[0]} is a {held[other[0]]}, and {tool} takes a {' or a '.join(takes)}"
+        s.fixed = True
+        return s
+    if out or tool not in WIDE or not held[refs[0]]:
         return s
     state = have[ids[0]]
-    s = Scope(None if state == "US" else state, needs=needs)
+    s = Scope(None if state == "US" and tool not in OWN_STATE else state, needs=needs)
     if tool == "household" and not con.execute("""
         SELECT 1 FROM names n JOIN addresses a USING (address_id)
         WHERE n.source_id = ? AND n.party_id = ? AND a.zip5 IS NOT NULL""",
@@ -366,16 +451,36 @@ def _record_scope(con: duckdb.DuckDBPyConnection, tool: str, a: Mapping[str, Any
     return s
 
 
-def _exists(con: duckdb.DuckDBPyConnection, ref: str) -> bool:
-    """Whether the ref is a party, a company, a document or a case of the index."""
+RECORDS = {  # what a ref can name -> its table and id column
+    "party": ("names", "party_id"), "company": ("businesses", "sos_id"),
+    "document": ("instruments", "instrument_uid"), "case": ("cases", "case_uid"),
+}  # fmt: skip
+
+
+def _held_as(con: duckdb.DuckDBPyConnection, ref: str, takes: tuple[str, ...]) -> str | None:
+    """What the index holds under this ref, the kinds in `takes` looked for first."""
     sid, _, rid = ref.partition(":")
     args = [sid, rid.removeprefix("business:")]
-    ids = {"names": "party_id", "businesses": "sos_id", "instruments": "instrument_uid",
-           "cases": "case_uid"}  # fmt: skip
-    return any(
-        con.execute(f"SELECT 1 FROM {t} WHERE source_id = ? AND {c} = ? LIMIT 1", args).fetchall()  # noqa: S608
-        for t, c in ids.items()
-    )
+    for kind in sorted(RECORDS, key=lambda k: k not in takes):
+        table, col = RECORDS[kind]
+        sql = f"SELECT 1 FROM {table} WHERE source_id = ? AND {col} = ? LIMIT 1"  # noqa: S608
+        if con.execute(sql, args).fetchall():
+            return kind
+    return None
+
+
+def _none_for(con: duckdb.DuckDBPyConnection, s: Scope, tool: str, a: Mapping[str, Any]) -> bool:
+    """Whether the stored table a tool reads has no row at all for the state: a build works some
+    states out and not others, so an empty answer there is no search."""
+    if s.table is None or s.state is None or tool in ABOUT_ONE:
+        return False
+    tables = [s.table, "court_judgments"] if tool == "judgments" else [s.table]
+    if tool == "judgments" and a.get("court_only"):
+        tables = ["court_judgments"]
+    return not any(
+        con.execute(f"SELECT 1 FROM {t} WHERE state = ? LIMIT 1", [s.state]).fetchall()  # noqa: S608
+        for t in tables if _has(con, t)
+    )  # fmt: skip
 
 
 def _why_not(source_id: str) -> str:
@@ -444,6 +549,7 @@ class Report:
 
     answer: str  # found | nothing_found | not_covered
     found: int
+    more: bool  # the tool's own limit left records out, or may have
     sources: int  # loaded sources that could have answered
     # kind of record -> its sources, first date, last date, and the date the source that
     # stops soonest stops
@@ -461,12 +567,13 @@ class Report:
 
 
 def report(con: duckdb.DuckDBPyConnection, tool: str, a: Mapping[str, Any],
-           answer: Any) -> Report | None:  # fmt: skip
+           answer: Any, more: bool = False) -> Report | None:  # fmt: skip
     """What `tool` called with `a` covered, given its answer (None when it raised a lookup
-    error); None for a call that searches nothing (the list of categories)."""
+    error); None for a call that searches nothing (the list of categories). `more` says that
+    the answer holds as many records as its limit allows, so its length is not the count."""
     if tool == "coverage" or (tool == "category" and not a.get("category")):
         return None
-    s, n = scope(con, tool, a), hits(tool, answer)
+    s, n = scope(con, tool, a, answer), hits(tool, answer)
     hidden = restricted_sources()
     wanted = frozenset().union(*(k for _w, k in s.needs)) if s.needs else None
     mine = [c for c in covered(con)
@@ -479,7 +586,7 @@ def report(con: duckdb.DuckDBPyConnection, tool: str, a: Mapping[str, Any],
     missing = [what for what, kinds in s.needs if not kinds & have]
     where = _where(s)
     gone = _not_loaded(con, s.state, s.fips) if not s.sources else []
-    r = Report("found" if n else "nothing_found", n, len({c.source_id for c in mine}),
+    r = Report("found" if n else "nothing_found", n, more, len({c.source_id for c in mine}),
                {k: _span([c for c in mine if c.kind == k]) for k in sorted(have)}, where=where,
                lacks=[*(f"{m} {where}".strip() for m in missing), *s.lacks],
                not_in_index=len(gone), examples=[g.source_id for g in gone[:5]],
@@ -494,7 +601,9 @@ def report(con: duckdb.DuckDBPyConnection, tool: str, a: Mapping[str, Any],
                         for c in mine)  # fmt: skip
     if n:
         return r
-    if s.table and not _has(con, s.table):
+    if s.fixed:
+        r.why = s.blocked
+    elif s.table and not _has(con, s.table):
         r.why = f"this index has no {s.table} table (equity.search_index compact builds it)"
     elif s.blocked:
         r.why = s.blocked
@@ -503,6 +612,9 @@ def report(con: duckdb.DuckDBPyConnection, tool: str, a: Mapping[str, Any],
         r.why = f"no source of {what} {where} is in this index".replace("  ", " ")
         if not gone:
             r.why += ", and none is registered"
+    elif _none_for(con, s, tool, a):
+        r.why = (f"no {tool.replace('_', ' ')} are stored {where}: they were not worked out for "
+                 "it, or none came out")  # fmt: skip
     if r.why:
         r.answer = "not_covered"
     elif not s.sources and (n_hidden := _hidden(s.state)):
@@ -528,6 +640,8 @@ def _where(s: Scope) -> str:
         return "in " + " and ".join(s.sources)
     if s.fips:
         return f"for {_county_names()[s.fips]}, {s.state}"
+    if s.state == "US":
+        return NATIONAL
     return f"for {s.state}" if s.state else ANYWHERE
 
 
@@ -535,9 +649,13 @@ def text(r: Report) -> str:
     """The report in a few plain lines, the first of them the answer."""
     n = f"{r.sources} source{'' if r.sources == 1 else 's'} {r.where}"
     if r.answer == "found":
-        out = [f"Coverage: found {r.found} in {n}."]
+        least = "at least " if r.more else ""
+        out = [f"Coverage: found {least}{r.found} in {n}."]
     elif r.answer == "nothing_found":
         through = f" through {r.through}" if r.through else ""
+        soonest = min((x[3] for x in r.kinds.values() if x[3]), default=None)
+        if r.through and soonest and soonest < r.through:  # not every source runs that far
+            through += f" (one only through {soonest})"
         out = [f"Coverage: nothing found in {n}{through}. {NOTE}"]
     else:
         out = [f"Coverage: not covered: {r.why}. {NOTE}"]
@@ -560,9 +678,10 @@ def text(r: Report) -> str:
     return "\n".join(out)
 
 
-def explain(con: duckdb.DuckDBPyConnection, tool: str, a: Mapping[str, Any], answer: Any) -> str:
+def explain(con: duckdb.DuckDBPyConnection, tool: str, a: Mapping[str, Any], answer: Any,
+            more: bool = False) -> str:  # fmt: skip
     """`report` in words, or "" for a call that searches nothing."""
-    r = report(con, tool, a, answer)
+    r = report(con, tool, a, answer, more)
     return text(r) if r else ""
 
 
@@ -581,7 +700,7 @@ def main(argv: Iterable[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="equity.search_coverage")
     ap.add_argument("--state")
     ap.add_argument("--county", help="a county's name or 5-digit FIPS")
-    ap.add_argument("--kind", choices=[*KINDS, "names"])
+    ap.add_argument("--kind", choices=ALL_KINDS)
     ap.add_argument("--db", type=Path, default=DEFAULT_DB)
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(list(argv) if argv is not None else None)
