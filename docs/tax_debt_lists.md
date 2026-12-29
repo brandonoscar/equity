@@ -92,7 +92,7 @@ PR 376 merged), kept only when stored with a finished load, not paused on its si
 with an owner list for its county (counting PR 353's owner lists). Each is read for its debt
 document type only (`TAX_LIEN_STATE`).
 
-**112 lists wired**, by run:
+**111 lists wired**, by run:
 
 | Run | Lists |
 |---|---|
@@ -125,6 +125,10 @@ document type only (`TAX_LIEN_STATE`).
 - **1 paused on site terms** — `ca.san_luis_obispo.defaulted_tax` (PR 371; noncommercial-use-only).
 - **2 sale-notice only** — `ca.lake.tax_auction`, `ca.shasta.tax_auction` hold only `NOTICE_OF_SALE`
   records (no debt document type), so there is nothing to read as a debt.
+- **1 registered without a refresh rule** — `ca.lake.defaulted_tax` (747 debts, all named) is stored
+  but PR 376 registered no `config/refresh.yaml` rule for it, so a wired entry would sit at its first
+  download unrefreshed (`test_refresh.py::test_every_match_run_debtor_is_refreshed_or_loaded_once_on_purpose`).
+  Left out until its refresh rule is added; then it wires into CA like the rest.
 - **4 parcel-only on a run without `parcel_on_lien`** — `nj.berlin_twp.tax_sale`,
   `nj.camden_city.municipal_liens`, `nj.west_new_york.tax_sale`, `ny.buffalo.tax_arrears` name no
   debtor; their run matches by name/address, not by the parcel the lien names, so they could not
@@ -155,3 +159,13 @@ nothing (no error).
 `tests/test_match_wiring.py` requires. They are held by hand (`hold:`) pending
 `python -m equity.match_wiring measure`, which is PR 391's judgment-index job, not this tax-list
 PR's. Re-measure and replace the holds when 376 and 391 are reconciled.
+
+**Known failing test, not this PR's change (`test_refresh.py::test_the_hosted_loader_builds_every_match_run_source`):**
+PR 376 ships `wa.courts.superior_judgments` as `enabled: false` (its config, "awaiting an owner
+ruling") yet also lists it in the WA run's `courts`. The chain's `state_sources` now includes
+`courts`, so the test counts it among sources that must be built, while the hosted loader rightly
+skips an `enabled: false` source — a contradiction. This reproduces on the **bare merge of PR 376
+into the chain, before any wiring in this PR** (so it is not caused by the tax-list changes).
+The fix belongs to PR 376 / the WA-run owner: either enable the source, drop it from the WA
+`courts` list until it is enabled, or have `test_refresh` exclude `enabled: false` sources from
+`wanted` (as `match_run_sources` already does). This PR leaves it untouched.
