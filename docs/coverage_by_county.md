@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (3770). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (3771). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -47,7 +47,7 @@ Cost model as the source rows state it: free (3770). Adapters never log in or pa
 | NM | 33 | 21 | 30 | 1 | parcels (20), recorder (4), sales (3), tax (1), other (2) | tax (1) |
 | NV | 17 | 16 | 50 | 0 | parcels (15), recorder (5), sales (7), court (3), tax (7), other (13) | — |
 | NY | 62 | 21 | 58 | 51 | recorder (5), sales (3), court (4), tax (19), liens (5), other (22) | parcels (5), recorder (2), tax (1), business (1), other (42) |
-| OH | 88 | 79 | 284 | 3 | parcels (72), recorder (10), sales (54), court (45), tax (69), liens (3), other (31) | parcels (1), other (2) |
+| OH | 88 | 79 | 285 | 3 | parcels (72), recorder (10), sales (54), court (45), tax (69), liens (3), other (32) | parcels (1), other (2) |
 | OK | 77 | 12 | 27 | 5 | parcels (10), recorder (3), sales (4), court (3), tax (2), other (5) | court (1), tax (1), other (3) |
 | OR | 36 | 29 | 52 | 13 | parcels (25), recorder (12), sales (11), court (2), tax (1), other (1) | court (1), tax (1), liens (2), business (1), other (8) |
 | PA | 67 | 57 | 202 | 6 | parcels (51), recorder (11), sales (37), court (47), tax (43), liens (1), other (12) | tax (1), liens (2), business (1), other (2) |
@@ -2465,6 +2465,7 @@ Cost model as the source rows state it: free (3770). Adapters never log in or pa
 | Hamilton County | 39061 | Other | `oh.cincinnati.permit_owner_contacts` | api | free | every 168 h, rebuild |  |  |  |  |  |
 | Hamilton County | 39061 | Other | `oh.cincinnati.vacant_foreclosed_registrations` | api | free | every 168 h, rebuild |  |  |  |  |  |
 | Hamilton County | 39061 | Other | `oh.cincinnati.vendor_payments` | api | free | every 720 h, rebuild |  |  |  |  |  |
+| Hamilton County | 39061 | Other | `oh.hamilton.excess_funds` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Hancock County | 39063 | Court cases | `oh.hancock.judgment_liens` | html | free | by hand |  |  |  |  |  |
 | Hancock County | 39063 | Court cases | `oh.hancock.sheriff_sales` | bulk | free | every 168 h, append |  |  |  |  |  |
 | Hancock County | 39063 | Court cases | `oh.hancock.sheriff_sales_archive` | bulk | free | every 168 h, rebuild |  |  |  |  |  |

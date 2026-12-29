@@ -712,3 +712,5 @@ not finished. Only one debt list was new:
 | Lucas County OH clerk of courts unclaimed and excess funds PDFs (July 2025, May 2026) | scans with no text. The Auditor's spreadsheet of the same money is loaded: `oh.lucas.foreclosure_excess_funds` |
 | Clay MO tax sale sold lists (`claycountymo.tax`, xlsx, 2024 to 2026) | robots.txt allows them, but the Terms of Service page redirects to itself forever and cannot be read; no list downloaded |
 | Hillsborough FL tax deed surplus | no file: the clerk's site points to a search application |
+| Stark OH Treasurer "Unclaimed and Excess Funds" kiosk (`scwebnet.starkcountyohio.gov`) | open to try: a free name search with a "Foreclosure" category, no CAPTCHA, terms only bar overloading the site. It is a form post tied to a session, which no adapter here does yet (one test search answered 404) |
+| Summit OH Fiscal Office unclaimed items (6,970-page PDF, 50,714 items, 2026-12-04) | mostly small refunds; no foreclosure section and only one item marked excess funds from a civil case. Not loaded |
