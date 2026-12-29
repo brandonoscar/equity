@@ -16,9 +16,13 @@ uv run python -m equity.county_guide_table --write                       # the t
 `run` needs every stored file of the index, of the owner list and of a second list that a rule reads
 on this machine (`equity.lake_sync`: `pull-state`, then `pull`). Part of a county gives wrong links,
 not only fewer: a number that two parcels share looks like one parcel's. So a county with a file
-missing is not run and keeps the links it has. `--sample` runs on part of a county in a folder of its
-own, never in `data/lake`. `run` writes only on this machine (`data/lake/<source>/`), after
-`equity.deed_links` has run. Publishing is a separate step for the owner.
+missing is not run and keeps the links it has. One file has no record to compare with,
+`deed_links.parquet`: if its download failed, a deed's link could be written a second time, so look at
+what `pull` says first.
+
+`--sample` runs on part of a county in a folder of its own, never in `data/lake`. `run` writes only on
+this machine (`data/lake/<source>/`), after `equity.deed_links` has run. Publishing is a separate step
+for the owner.
 
 ## What a result means
 
@@ -77,19 +81,19 @@ the day in `config/lot_rule.yaml`; from then on `run` writes the ones that passe
 
 ## Second check by hand
 
-On 29 December 2026, Claude agents that had not seen the guides judged 2,773 links in 38 counties, one
+On 29 December 2026, Claude agents that had not seen the guides judged 3,006 links in 44 counties, one
 by one: held-out links of the rules that passed, mixed with false ones (another document's parcel).
 Each was shown as the paper's own text beside the owner list's row.
 
 | Links | Shown | Right | Cannot tell | Wrong |
 |---|---:|---:|---:|---:|
-| Rules that read no lot | 1,229 | 1,145 | 81 | 3 |
-| Rules that read a lot (not written yet) | 866 | 666 | 173 | 27 |
-| False ones mixed in | 678 | 605 caught | 72 | 1 taken for right |
+| Rules that read no lot | 1,383 | 1,297 | 83 | 3 |
+| Rules that read a lot (not written yet) | 892 | 675 | 189 | 28 |
+| False ones mixed in | 731 | 655 caught | 75 | 1 taken for right |
 
 The 3 are one rule in McLennan TX that did not look at the last word of a street, so a paper on Oak Rd
 could take the parcel on Oak Dr. A paper that prints another last word than the list is not tied any
-more. Of the 27, seven were one rule in Cumberland RI, taken out since; six are Pickens SC, where the
+more. Of the 28, seven were one rule in Cumberland RI, taken out since; six are Pickens SC, where the
 paper and the list print different numbers for a tract (probably the number before a split); three are
 Brevard FL, the lot next door; the others are one or two in a county. The false one taken for right was
 in Lucas OH, where the paper prints only the neighborhood.
@@ -199,7 +203,9 @@ that names it. What `run` leaves out is listed above.
 Every figure is from the held-out half. A document counts once, under the first rule that ties it:
 
 - `stored`: the loader's own link, or a deed that `equity.deed_links` ties by book and page
-- `run`: a rule that passed, written by `equity.county_guides run`
+- `run`: a rule that passed, written by `equity.county_guides run`. A link that is stored already is not
+  written again: in trial runs that was nearly all of them in Trumbull OH and Douglas WA, and more than
+  half in Forsyth NC, where these figures say how right the stored links are
 - `lot rule`: passed, waits for the owner's approval
 - `its loan`: a release or assignment with the parcel of the loan it names (passed)
 - `unproven`: possible, not written
