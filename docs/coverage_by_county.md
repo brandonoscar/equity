@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (3754). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (3759). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -21,7 +21,7 @@ Cost model as the source rows state it: free (3754). Adapters never log in or pa
 | CT | 8 | 1 | 3 | 10 | tax (1), other (2) | parcels (1), sales (1), tax (1), liens (1), business (1), other (5) |
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
 | DE | 3 | 3 | 8 | 12 | parcels (3), recorder (2), court (3) | parcels (1), tax (2), other (9) |
-| FL | 67 | 34 | 64 | 11 | recorder (16), sales (5), court (12), tax (11), liens (6), other (14) | parcels (3), sales (1), tax (1), other (6) |
+| FL | 67 | 34 | 65 | 11 | recorder (16), sales (5), court (12), tax (12), liens (6), other (14) | parcels (3), sales (1), tax (1), other (6) |
 | GA | 159 | 72 | 113 | 1 | parcels (69), recorder (3), sales (12), court (5), tax (13), other (11) | court (1) |
 | HI | 5 | 4 | 7 | 1 | parcels (6), other (1) | parcels (1) |
 | IA | 99 | 37 | 65 | 4 | parcels (31), recorder (2), sales (9), court (4), tax (18), other (1) | court (2), liens (1), business (1) |
@@ -31,12 +31,12 @@ Cost model as the source rows state it: free (3754). Adapters never log in or pa
 | KS | 105 | 35 | 48 | 2 | parcels (31), recorder (1), sales (5), court (1), tax (10) | tax (1), other (1) |
 | KY | 120 | 14 | 34 | 3 | parcels (13), recorder (3), sales (5), court (4), tax (5), liens (3), other (1) | tax (2), other (1) |
 | LA | 64 | 22 | 54 | 0 | parcels (19), sales (13), court (2), tax (6), liens (1), other (13) | — |
-| MA | 14 | 8 | 26 | 4 | sales (1), tax (21), liens (1), other (3) | parcels (1), sales (1), tax (2) |
+| MA | 14 | 8 | 28 | 4 | sales (1), tax (22), liens (2), other (3) | parcels (1), sales (1), tax (2) |
 | MD | 24 | 20 | 52 | 7 | parcels (14), sales (2), court (2), tax (17), liens (1), other (16) | parcels (1), sales (3), liens (1), other (2) |
 | ME | 16 | 10 | 24 | 25 | parcels (1), sales (6), tax (16), other (1) | parcels (24), sales (1) |
 | MI | 83 | 45 | 81 | 3 | parcels (43), recorder (1), sales (15), court (1), tax (11), liens (1), other (9) | parcels (2), other (1) |
 | MN | 87 | 44 | 84 | 8 | parcels (26), recorder (1), sales (11), court (7), tax (15), liens (19), other (5) | parcels (2), sales (1), tax (3), other (2) |
-| MO | 115 | 72 | 128 | 12 | parcels (69), sales (31), court (1), tax (10), other (17) | other (12) |
+| MO | 115 | 73 | 130 | 12 | parcels (69), sales (31), court (1), tax (12), other (17) | other (12) |
 | MS | 82 | 10 | 17 | 1 | parcels (1), recorder (3), tax (13) | parcels (1) |
 | MT | 56 | 18 | 20 | 2 | recorder (5), court (1), tax (14) | parcels (1), other (1) |
 | NC | 100 | 38 | 62 | 5 | parcels (3), recorder (9), sales (11), tax (30), liens (1), other (8) | parcels (1), sales (1), tax (1), other (2) |
@@ -620,6 +620,7 @@ Cost model as the source rows state it: free (3754). Adapters never log in or pa
 | Putnam County | 12107 | Recorder index | `fl.putnam.or` | bulk | free | by hand | every 168 h |  |  |  |  |
 | Putnam County | 12107 | Tax | `fl.putnam.lands_available` | html | free | every 168 h, listing |  |  |  |  |  |
 | Santa Rosa County | 12113 | Recorder index | `fl.santa_rosa.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Santa Rosa County | 12113 | Tax | `fl.santa_rosa.tax_deed_surplus` | bulk | free | every 8760 h, rebuild |  |  |  |  |  |
 | Sarasota County | 12115 | Tax | `fl.sarasota.county_held_certificates` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Suwannee County | 12121 | Sales / transfers | `fl.suwannee.property_sales` | html | free | every 720 h, rebuild |  |  |  |  |  |
 | Suwannee County | 12121 | Court cases | `fl.suwannee.foreclosure_sales` | html | free | every 24 h, listing |  |  |  |  |  |
@@ -1215,6 +1216,7 @@ Cost model as the source rows state it: free (3754). Adapters never log in or pa
 | Bristol County | 25005 | Liens / other debts | `ma.bristol_north.recorder_liens` | html | free | every 720 h, rebuild |  |  |  |  |  |
 | Essex County | 25009 | Tax | `ma.gloucester.tax_takings` | bulk | free | every 730 h, rebuild |  |  |  |  |  |
 | Essex County | 25009 | Tax | `ma.methuen.tax_takings` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Hampden County | 25013 | Tax | `ma.holyoke.tax_takings_2025` | bulk | free | every 8760 h, rebuild |  |  |  |  |  |
 | Hampden County | 25013 | Tax | `ma.springfield.tax_takings` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Middlesex County | 25017 | Sales / transfers | `ma.cambridge.property_sales` | api | free | by hand |  |  |  |  |  |
 | Middlesex County | 25017 | Tax | `ma.burlington.tax_takings` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
@@ -1238,6 +1240,7 @@ Cost model as the source rows state it: free (3754). Adapters never log in or pa
 | Worcester County | 25027 | Tax | `ma.west_brookfield.past_due_2025` | bulk | free | every 730 h, rebuild |  |  |  |  |  |
 | Worcester County | 25027 | Tax | `ma.west_brookfield.past_due_2026` | bulk | free | every 730 h, rebuild |  |  |  |  |  |
 | Worcester County | 25027 | Tax | `ma.west_brookfield.tax_title` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Worcester County | 25027 | Liens / other debts | `ma.fitchburg.water_sewer_liens_2026` | bulk | free | every 8760 h, rebuild |  |  |  |  |  |
 
 ## MD
 
@@ -1581,6 +1584,7 @@ Cost model as the source rows state it: free (3754). Adapters never log in or pa
 | Callaway County | 29027 | Sales / transfers | `mo.callaway.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Camden County | 29029 | Parcels / owners | `mo.camden.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Camden County | 29029 | Sales / transfers | `mo.camden.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Cass County | 29037 | Tax | `mo.cass.tax_sale_surplus` | bulk | free | every 8760 h, rebuild |  |  |  |  |  |
 | Cedar County | 29039 | Parcels / owners | `mo.cedar.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Cedar County | 29039 | Sales / transfers | `mo.cedar.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Chariton County | 29041 | Parcels / owners | `mo.chariton.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1588,6 +1592,7 @@ Cost model as the source rows state it: free (3754). Adapters never log in or pa
 | Christian County | 29043 | Sales / transfers | `mo.christian.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Clay County | 29047 | Parcels / owners | `mo.clay.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Cole County | 29051 | Parcels / owners | `mo.cole.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Cole County | 29051 | Tax | `mo.cole.tax_sale_surplus_2026` | bulk | free | every 8760 h, rebuild |  |  |  |  |  |
 | Cooper County | 29053 | Parcels / owners | `mo.cooper.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Cooper County | 29053 | Sales / transfers | `mo.cooper.last_deed` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Dade County | 29057 | Parcels / owners | `mo.dade.parcels` | arcgis | free | by hand |  |  |  |  |  |

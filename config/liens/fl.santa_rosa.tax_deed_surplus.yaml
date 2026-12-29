@@ -1,0 +1,51 @@
+source_id: fl.santa_rosa.tax_deed_surplus
+state: FL
+county_fips: "12113"   # Santa Rosa County
+# Santa Rosa County Clerk of the Circuit Court, tax deed surplus list revised September 3, 2026
+# (PDF, one page, 47 lines): the money left after a tax deed sale, held by the Clerk for the former
+# owner and lienholders who claim it (Fla. Stat. 197.582). Each line has the tax deed file number,
+# the surplus, the sale date, the payee and the payee's mailing address; a second payee is on the
+# line below. $584,710.99 in all (our sum: no total is printed). No parcel is printed: the payee is
+# the lead. File 2024289 has one line, and one half share, per payee.
+api: pdf
+url: https://santarosaclerk.com/uploads/2026/09/santa-rosa-county-tax-deed-surplus-rev-09-03-2026_ADA.pdf
+header: FILE#
+pdf_engine: pdfminer
+pdf_blocks:
+  start: '^\s*[0-9]{7}\s*\$'
+  drop: 'FILE#'
+  run_sep: ' '
+  line_sep: ' // '
+  regions: {left: [-5, 118], sale: [118, 150], payee: [150, 270], street: [270, 406], city: [406, 483], state: [483, 520], zip: [520, 620]}
+  fields:
+    file_number: {region: left, pattern: '^\s*([0-9]{7})'}
+    surplus: '^\s*[0-9]{7}\s*\$\s*([0-9,]+\.[0-9]{2})'
+    sale_date: '^\s*[0-9]{7}\s*\$\s*[0-9,]+\.[0-9]{2}\s*([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'
+    payee: {region: payee, pattern: '^[\s/]*(\S.*?)[\s/]*$'}
+    mail_street: {region: street, pattern: '^[\s/]*(?:C/O [^/]*//\s*)?(\S.*?)[\s/]*$'}
+    mail_care_of: {region: street, pattern: '^[\s/]*(C/O [^/]*?)\s*//'}
+    mail_city: {region: city, pattern: '^[\s/]*(\S.*?)[\s/]*$'}
+    mail_state: {region: state, pattern: '^[\s/]*([A-Z]{2})[\s/]*$'}   # a foreign address has a country here
+    mail_zip: {region: zip, pattern: '^[\s/]*([0-9]{5}(?:-[0-9]{4})?)[\s/]*$'}
+  require: [file_number, surplus, sale_date, payee]
+us_dates: [sale_date]
+date_field: sale_date
+uid: [file_number, payee]
+doc_type: OTHER
+doc_type_raw: Santa Rosa County Clerk tax deed surplus list
+amount: surplus
+positive_amount: true
+surplus: {sale_type: tax_deed, holder: clerk, held_on: sale_date}
+parties:
+  - role: other
+    name: payee
+    split: " // "
+    address: {line1: mail_street, city: mail_city, state: mail_state, zip: mail_zip}
+  - {role: other, const: Santa Rosa County Clerk of the Circuit Court, person_names: false}
+extra_pii: [payee, mail_care_of]
+terms:
+  url: https://santarosaclerk.com/privacy-policy/
+  summary: "Santa Rosa County FL Clerk's tax deed surplus list, a free PDF on the Clerk's site; no login, CAPTCHA or fee. The privacy policy (read 2026-12-29) disclaims accuracy and liability; it has no clause on automated access, commercial use or copying. The site has no robots rules (404)."
+  checked_on: 2026-12-29
+  robots_checked_on: 2026-12-29
+  cost_model: free

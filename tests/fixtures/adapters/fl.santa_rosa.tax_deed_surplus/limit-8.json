@@ -1,0 +1,93 @@
+{
+ "rows": [
+  {
+   "file_number": "2020192",
+   "mail_care_of": "TESTOWNER B56B56",
+   "mail_city": "MILTON",
+   "mail_state": "FL",
+   "mail_street": "TESTOWNER 96AEA0",
+   "mail_zip": "32583",
+   "payee": "TESTOWNER D14054 INC",
+   "sale_date": "2020-11-02",
+   "surplus": "17,743.83"
+  },
+  {
+   "file_number": "2023182",
+   "mail_care_of": "",
+   "mail_city": "GIG HARBOR",
+   "mail_state": "WA",
+   "mail_street": "TESTOWNER B5E72B",
+   "mail_zip": "98332",
+   "payee": "TESTOWNER 2E731F",
+   "sale_date": "2023-10-02",
+   "surplus": "49,504.50"
+  },
+  {
+   "file_number": "2024266",
+   "mail_care_of": "",
+   "mail_city": "APALACHICOLA",
+   "mail_state": "FL",
+   "mail_street": "TESTOWNER 1E5756",
+   "mail_zip": "32583",
+   "payee": "TESTOWNER AEA32B",
+   "sale_date": "2025-02-10",
+   "surplus": "777.58"
+  },
+  {
+   "file_number": "2024285",
+   "mail_care_of": "",
+   "mail_city": "ERIAL",
+   "mail_state": "NJ",
+   "mail_street": "TESTOWNER 85DEAE",
+   "mail_zip": "08081",
+   "payee": "TESTOWNER 45C865",
+   "sale_date": "2025-03-03",
+   "surplus": "9.32"
+  },
+  {
+   "file_number": "2024287",
+   "mail_care_of": "TESTOWNER E49020",
+   "mail_city": "AKRON",
+   "mail_state": "OH",
+   "mail_street": "TESTOWNER C51371",
+   "mail_zip": "44333",
+   "payee": "TESTOWNER F4C2C8 LLC",
+   "sale_date": "2025-03-03",
+   "surplus": "159.90"
+  },
+  {
+   "file_number": "2024289",
+   "mail_care_of": "",
+   "mail_city": "PENSACOLA",
+   "mail_state": "FL",
+   "mail_street": "TESTOWNER 3EF90E",
+   "mail_zip": "32504",
+   "payee": "TESTOWNER C26569",
+   "sale_date": "2025-06-09",
+   "surplus": "1,732.89"
+  },
+  {
+   "file_number": "2024289",
+   "mail_care_of": "",
+   "mail_city": "PENSACOLA",
+   "mail_state": "FL",
+   "mail_street": "TESTOWNER 3EF90E",
+   "mail_zip": "32504",
+   "payee": "TESTOWNER D5FDFA",
+   "sale_date": "2025-06-09",
+   "surplus": "1,732.88"
+  },
+  {
+   "file_number": "2024291",
+   "mail_care_of": "",
+   "mail_city": "MILTON",
+   "mail_state": "FL",
+   "mail_street": "TESTOWNER EE2CE2",
+   "mail_zip": "32583-8972",
+   "payee": "TESTOWNER 60DE54",
+   "sale_date": "2025-03-03",
+   "surplus": "14,898.64"
+  }
+ ],
+ "url": "https://santarosaclerk.com/uploads/2026/09/santa-rosa-county-tax-deed-surplus-rev-09-03-2026_ADA.pdf"
+}

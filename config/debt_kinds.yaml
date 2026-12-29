@@ -495,6 +495,8 @@ sources:
   ma.lunenburg.tax_takings: tax_lien
   ma.gloucester.tax_takings: tax_lien
   ma.wareham.tax_takings: tax_lien
+  ma.holyoke.tax_takings_2025: tax_lien
+  ma.fitchburg.water_sewer_liens_2026: utility_lien  # unpaid water and sewer charges
   md.cecil.tax_sale_2026: tax_lien
   md.anne_arundel.tax_sale_2026: tax_lien
   md.prince_georges.tax_sale_2026: tax_lien

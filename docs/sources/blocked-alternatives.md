@@ -681,3 +681,7 @@ not finished. Only one debt list was new:
 | Galveston and Nueces TX, Leon FL, Providence RI, Sumner TN | the server answers 403 to us; not retried |
 | Kern CA tax sale list and report of sale | the tax collector's site is open, but the policy it links to is on `kerncounty.com`, which refuses us, so its terms could not be read; the files were not opened |
 | Davis UT 2026 tax sale results | open; minutes of a sale of a few parcels, sale prices only and no surplus stated: not built |
+| Barnstable MA (town) tax title lists (`barnstable.gov`) | robots.txt bars Claude by name |
+| Cape Girardeau MO tax sale list (`capecounty.us`) | the server answers 403 to us, robots.txt included; not retried |
+| Jasper MO 2025 and 2026 tax sale surplus lists | open, but the files are scanned pictures with no text; only the 2024 file has text, and it is a printed ledger. Ask the Collector for the text version |
+| MassGIS parcel layer behind `ma.statewide.parcels` (`Massachusetts_Property_Tax_Parcels`) | answers "Item does not exist or is inaccessible" (2026-12-29): the stored copy stays, but its next refresh fails until a new public address is found |

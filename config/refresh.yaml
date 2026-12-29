@@ -1097,6 +1097,13 @@ rules:
             md.dorchester.tax_sale_2026, md.howard.tax_sale_2026, md.allegany.tax_liens_2026]
     every_hours: 8760
     mode: rebuild
+  # One list a year, each a new file: Fitchburg and Holyoke MA (summer), the Cass and Cole MO tax
+  # sale results (late August) and Santa Rosa FL's surplus list (its file name carries the date).
+  - match: [ma.fitchburg.water_sewer_liens_2026, ma.holyoke.tax_takings_2025,
+            mo.cass.tax_sale_surplus, mo.cole.tax_sale_surplus_2026,
+            fl.santa_rosa.tax_deed_surplus]
+    every_hours: 8760
+    mode: rebuild
   # Unpaid-tax lists printed in Maine and Vermont annual town reports: a new report each year.
   - match: [me.cushing.unpaid_taxes, me.cushing.tax_liens_2024,
             me.mapleton.delinquent_taxes,
