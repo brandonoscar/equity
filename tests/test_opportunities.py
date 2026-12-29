@@ -481,6 +481,8 @@ def test_reading_the_newest_records_first_gives_the_whole_tables_answer(
     address. Every page size, state, name and limit gives what reading everything gives."""
     monkeypatch.setattr(opportunities, "PAGES", pages)
     monkeypatch.setattr(opportunities, "FEW", few)
+    if pages == (3, 9):  # more national addresses than are looked up one by one
+        monkeypatch.setattr(opportunities, "LITERALS", 0)
     for src, kind in ((REC, "MECHANICS_LIEN"), (FED, "JUDGMENT_LIEN")):
         idx.execute(f"""
             INSERT INTO instruments (source_id, instrument_uid, doc_type, recorded_on, amount)
