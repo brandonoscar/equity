@@ -1,0 +1,40 @@
+source_id: la.terrebonne.adjudicated_properties
+state: LA
+county_fips: "22109"   # Terrebonne Parish (Houma)
+# Terrebonne Parish Consolidated Government 'Adjudicated_Properties_Online' (725 polygons on
+# 2026-12-29, layer edited 2026-05-15): property adjudicated to the Parish at a tax sale because
+# no one bid (La. R.S. 47:2196). Only whole-property adjudications are read (adjudicationtype
+# Total, 333 polygons of 284 assessments): the Partial ones are heirs' shares, down to 1/80,000.
+# A lot drawn as several polygons repeats with the same assessment number and is one lien.
+# yearoftaxsale can print several years ('2011 & 2019'): the lien is dated January 1 of the first
+# one printed. No amount is published. owner_name is the assessor's owner, whose tax-sale and
+# share endings ('T/S', '1/3 T/S') are cut. The owner's mailing address is not mapped: some are
+# the Parish's own office, which would tie strangers to one address.
+api: arcgis
+layer_url: https://gis.tpcg.org/server/rest/services/Hosted/Adjudicated_Properties_Online/FeatureServer/1
+where: "UPPER(adjudicationtype) = 'TOTAL' AND removedfromdisplay = 0"
+single_partition: true
+order_by: [objectid]
+select: [objectid, parcelnumber, owner_name, physicaladdress, adjudicated_to, adjudicationtype,
+         percentageofownership, yearoftaxsale, assessed_v]
+date_field: yearoftaxsale
+year_dates: [yearoftaxsale]
+uid: parcelnumber
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Terrebonne Parish adjudicated property
+parties:
+  - role: debtor
+    name: owner_name
+    cut_at: ["(", " T/S", "-T/S", " 1/", " 2/", " 3/", " 4/", " 5/", " 6/", " 7/", " 8/", " 9/",
+             " 13/", " 49/", " 71/", " 231/", " 89%", " A/K/A"]
+  - {role: creditor, const: Terrebonne Parish Consolidated Government}
+parcel: {kind: pin, field: parcelnumber, county_fips: "22109"}   # = la.terrebonne.parcels parcel_id
+extra_pii: [physicaladdress]
+tax_sale_events:
+  - {stage: adjudicated, date: listed, status: adjudicationtype}
+terms:
+  url: https://gis.tpcg.org/server/rest/services/Hosted/Adjudicated_Properties_Online/FeatureServer
+  summary: "Terrebonne Parish Consolidated Government ArcGIS Server, public hosted feature service, no login, token or fee. Description reads only 'Parcel Boundaries'; no copyright, licence or use-restriction text (read 2026-12-29). gis.tpcg.org/robots.txt: 404."
+  checked_on: 2026-12-29
+  robots_checked_on: 2026-12-29
+  cost_model: free

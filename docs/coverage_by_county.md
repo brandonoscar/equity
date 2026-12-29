@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (3746). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (3750). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -16,7 +16,7 @@ Cost model as the source rows state it: free (3746). Adapters never log in or pa
 | AL | 67 | 31 | 57 | 1 | parcels (29), recorder (2), sales (16), tax (9), liens (1) | tax (1) |
 | AR | 75 | 4 | 8 | 2 | parcels (3), tax (5) | parcels (1), tax (1) |
 | AZ | 15 | 15 | 43 | 0 | parcels (15), recorder (2), sales (2), court (3), tax (9), liens (1), other (11) | — |
-| CA | 58 | 50 | 136 | 14 | parcels (41), recorder (14), sales (4), court (5), tax (28), other (44) | parcels (3), tax (3), liens (1), other (7) |
+| CA | 58 | 50 | 137 | 14 | parcels (41), recorder (14), sales (4), court (5), tax (29), other (44) | parcels (3), tax (3), liens (1), other (7) |
 | CO | 64 | 45 | 89 | 14 | parcels (14), recorder (7), sales (14), court (6), tax (34), other (14) | parcels (1), sales (1), tax (1), liens (1), business (1), other (9) |
 | CT | 8 | 1 | 3 | 10 | tax (1), other (2) | parcels (1), sales (1), tax (1), liens (1), business (1), other (5) |
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
@@ -30,7 +30,7 @@ Cost model as the source rows state it: free (3746). Adapters never log in or pa
 | IN | 92 | 13 | 22 | 5 | parcels (4), sales (3), court (4), tax (8), other (3) | parcels (2), sales (1), tax (2) |
 | KS | 105 | 35 | 47 | 2 | parcels (31), recorder (1), sales (5), court (1), tax (9) | tax (1), other (1) |
 | KY | 120 | 14 | 34 | 3 | parcels (13), recorder (3), sales (5), court (4), tax (5), liens (3), other (1) | tax (2), other (1) |
-| LA | 64 | 22 | 52 | 0 | parcels (19), sales (13), court (2), tax (4), liens (1), other (13) | — |
+| LA | 64 | 22 | 54 | 0 | parcels (19), sales (13), court (2), tax (6), liens (1), other (13) | — |
 | MA | 14 | 8 | 26 | 4 | sales (1), tax (21), liens (1), other (3) | parcels (1), sales (1), tax (2) |
 | MD | 24 | 20 | 50 | 7 | parcels (14), sales (2), court (2), tax (15), liens (1), other (16) | parcels (1), sales (3), liens (1), other (2) |
 | ME | 16 | 10 | 24 | 25 | parcels (1), sales (6), tax (16), other (1) | parcels (24), sales (1) |
@@ -50,7 +50,7 @@ Cost model as the source rows state it: free (3746). Adapters never log in or pa
 | OH | 88 | 79 | 283 | 3 | parcels (72), recorder (10), sales (54), court (45), tax (69), liens (3), other (30) | parcels (1), other (2) |
 | OK | 77 | 12 | 27 | 5 | parcels (10), recorder (3), sales (4), court (3), tax (2), other (5) | court (1), tax (1), other (3) |
 | OR | 36 | 29 | 52 | 13 | parcels (25), recorder (12), sales (11), court (2), tax (1), other (1) | court (1), tax (1), liens (2), business (1), other (8) |
-| PA | 67 | 57 | 201 | 6 | parcels (51), recorder (11), sales (37), court (47), tax (42), liens (1), other (12) | tax (1), liens (2), business (1), other (2) |
+| PA | 67 | 57 | 202 | 6 | parcels (51), recorder (11), sales (37), court (47), tax (43), liens (1), other (12) | tax (1), liens (2), business (1), other (2) |
 | PR | 78 | 1 | 1 | 2 | sales (1) | parcels (2) |
 | RI | 5 | 2 | 9 | 14 | parcels (1), recorder (1), sales (4), tax (2), other (1) | parcels (10), tax (2), business (1), other (1) |
 | SC | 46 | 40 | 91 | 0 | parcels (32), recorder (4), sales (21), court (4), tax (29), other (1) | — |
@@ -318,6 +318,7 @@ Cost model as the source rows state it: free (3746). Adapters never log in or pa
 | Nevada County | 06057 | Other | `ca.nevada.excess_proceeds` | bulk | free | by hand |  |  |  |  |  |
 | Orange County | 06059 | Parcels / owners | `ca.orange.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Orange County | 06059 | Recorder index | `ca.orange.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Orange County | 06059 | Tax | `ca.orange.delinquent_parcels` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Orange County | 06059 | Tax | `ca.orange.impending_power_to_sell` | bulk | free | every 168 h, append |  |  |  |  |  |
 | Orange County | 06059 | Other | `ca.anaheim.business_licenses` | arcgis | free | by hand |  |  |  |  |  |
 | Orange County | 06059 | Other | `ca.orange.excess_proceeds` | bulk | free | every 168 h, append |  |  |  |  |  |
@@ -1184,6 +1185,7 @@ Cost model as the source rows state it: free (3746). Adapters never log in or pa
 | Ouachita Parish | 22073 | Parcels / owners | `la.ouachita.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | St. Bernard Parish | 22087 | Parcels / owners | `la.st_bernard.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | St. Bernard Parish | 22087 | Sales / transfers | `la.st_bernard.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| St. Bernard Parish | 22087 | Tax | `la.st_bernard.adjudicated_properties` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | St. Charles Parish | 22089 | Parcels / owners | `la.st_charles.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | St. Charles Parish | 22089 | Sales / transfers | `la.st_charles.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | St. James Parish | 22093 | Parcels / owners | `la.st_james.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1194,6 +1196,7 @@ Cost model as the source rows state it: free (3746). Adapters never log in or pa
 | Tangipahoa Parish | 22105 | Sales / transfers | `la.tangipahoa.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Terrebonne Parish | 22109 | Parcels / owners | `la.terrebonne.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Terrebonne Parish | 22109 | Sales / transfers | `la.terrebonne.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Terrebonne Parish | 22109 | Tax | `la.terrebonne.adjudicated_properties` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Vermilion Parish | 22113 | Tax | `la.vermilion.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | West Baton Rouge Parish | 22121 | Parcels / owners | `la.west_baton_rouge.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | West Baton Rouge Parish | 22121 | Sales / transfers | `la.west_baton_rouge.last_sale` | arcgis | free | by hand |  |  |  |  |  |
@@ -2883,6 +2886,7 @@ Cost model as the source rows state it: free (3746). Adapters never log in or pa
 | Potter County | 42105 | Sales / transfers | `pa.potter.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Schuylkill County | 42107 | Parcels / owners | `pa.schuylkill.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Schuylkill County | 42107 | Tax | `pa.schuylkill.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
+| Schuylkill County | 42107 | Tax | `pa.schuylkill.repository_parcels` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Schuylkill County | 42107 | Tax | `pa.schuylkill.tax_sale_results` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Snyder County | 42109 | Parcels / owners | `pa.snyder.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Snyder County | 42109 | Sales / transfers | `pa.snyder.last_sale` | arcgis | free | by hand |  |  |  |  |  |

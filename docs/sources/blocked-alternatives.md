@@ -628,3 +628,23 @@ reproducing the 2026 edition without written permission. The rest, and why not:
 | Oswego NY `Tax_Sale_Database` (1,021) | Left out on the project owner's decision. |
 | Carbon PA repository list | The host's robots.txt disallows it. |
 | Small lists: Franklin, McPherson, Coffey and Atchison KS, San Juan, Sevier, Iron and Washington UT, Riverside CA, Whiteside IL, Scott IA, Tioga NY, Williams ND, Marion OR, Medina OH, Tuscaloosa AL; Orange CA sales 219 to 221 (72 to 189) | Too few rows, no owner, or land the county already holds. |
+
+## County-run map servers already in use, searched for debt layers (checked 2026-12-29)
+
+513 map servers named in this project's configs and source notes, read only as service lists;
+27 bar the path or a Claude agent in robots.txt and were not opened. Of the services with a
+debt word in the name, four are built: `la.terrebonne.adjudicated_properties`,
+`la.st_bernard.adjudicated_properties`, `ca.orange.delinquent_parcels` and
+`pa.schuylkill.repository_parcels`. The rest, and why not:
+
+| Layer | Why not |
+|---|---|
+| Trumbull OH, Baton Rouge LA, St. Mary's MD | the same lists are already held from another address |
+| Iron UT tax sale 2026 (81 rows) | the debts are in `ut.iron.delinquent_taxes` |
+| Mahoning OH land bank delinquents (25,464 rows) | certified delinquency years 1956 to 2021; a current list is held |
+| Calcasieu LA adjudicated (954 rows) | no owner and no date; the number may be an assessment number, not proven |
+| Terrebonne LA partial adjudications (392 rows) | heirs' shares, down to 1/80,000 of a lot |
+| Polk, Renville, Pope and Dakota MN; Racine and Walworth WI | 1 to 32 parcels the county already owns, few or no names |
+| Carbon PA repository 2022, New Castle DE sheriff sales 2018, Butler KS 2018, Newport News VA Hilton | old, or a part of a list already held |
+| Schuylkill PA repository sales 2020 to 2024 | finished sales, no debt left |
+| Wyandotte KS, Shasta CA, DeKalb GA surplus | need a login (left alone) |

@@ -1249,6 +1249,8 @@ sources:
   nd.minot.special_assessments: special_assessment
   la.ebr.adjudicated_parcels: tax_delinquency
   la.shreveport.adjudicated_property: tax_delinquency
+  la.st_bernard.adjudicated_properties: tax_delinquency
+  la.terrebonne.adjudicated_properties: tax_delinquency
   nj.atlantic.sheriff_sales: foreclosure
   nj.bergen.sheriff_sales: foreclosure
   nj.burlington.sheriff_sales: foreclosure
@@ -1468,6 +1470,8 @@ sources:
   ak.juneau.delinquent_property_tax: tax_delinquency
   id.valley.pending_tax_deeds: tax_delinquency
   ak.kodiak_island.delinquent_property_tax: tax_delinquency
+  ca.orange.delinquent_parcels: tax_delinquency
+  pa.schuylkill.repository_parcels: tax_delinquency
   # special assessments and utility liens on the tax roll (only Linn IA's current list
   # is in a match run: the others are past years' rolls that do not show later payment)
   ca.los_angeles.special_assessment_liens: special_assessment
