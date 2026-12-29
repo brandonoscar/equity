@@ -65,7 +65,8 @@ The two named rules are the ones 357 tightens. That was not proved with a run wi
 | A debt main already lists (918 confirmed in CA, 231 in UT, 1 in TX-COLLIN) | 1,150 | 930 |
 
 Utah and California were run a third time without 384. In Utah it lost 73 confirmed person matches, gained none,
-and moved 61 more down to review and 43 up. In California it changed nothing. This is the trust-string bug in
+and moved 61 more down to review and 43 up. Part of those
+moves is noise: the matcher breaks some ties at random (item 7). In California it changed nothing. This is the trust-string bug in
 `2026-12-28-name-prs.md`.
 
 ## Fix before the weekly match is switched on
@@ -73,7 +74,7 @@ and moved 61 more down to review and 43 up. In California it changed nothing. Th
 1. **EPA orders count as open debts (338).** The list does not say which penalties were paid, and most are
    old: 281 of the 362 confirmed in Texas are over ten years old. They are almost every new confirmed match in
    NH, RI, LA-LAFAYETTE, NJ-MONMOUTH, PR, NV-WASHOE, MD-PRINCE-GEORGES and DE. One order matched 1,127
-   parcels. Either mark them "payoffs not checked", as Florida's are, or keep them in review. Owner's decision.
+   parcels. Owner's ruling, 2026-12-29: keep them in review. Done in #432.
 2. **353 stops the matcher from starting** on current main. Drop its five repeated lists.
 3. **384 loses real people.** Hold it, and 390 which contains it.
 4. **Three mistakes in 416, found here and fixed there:** a plaintiff who lost and owes the judgment, one
@@ -83,6 +84,10 @@ and moved 61 more down to review and 43 up. In California it changed nothing. Th
 6. **A judgment is given every debtor of its case.** `_court_debtors` reads the case's parties, not
    `judgment_obligor`, so in a case with several judgments one can be put on the wrong person. Main does this
    too. Seen in Washington County PA; not counted.
+
+7. **Some matches flip between confirmed and review from run to run.** When an owner's name matches both as a person
+   and as a trust under one rule, `_match` keeps either at random. Main does this too: 40 of Utah's matches
+   differed between two runs of the same data. Break the tie by name variant, then key.
 
 ## Not checked
 
