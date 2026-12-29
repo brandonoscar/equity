@@ -143,3 +143,80 @@ def test_a_satisfaction_filed_alone_is_joined_by_its_case_number(tmp_path: Path)
         ("kept", "renewed", "docket_entry", "2026-08-01"),
         ("paid", "released", "docket_entry", "2026-08-01"),
     ]
+
+
+def test_endings_say_exactly_how_each_judgment_ended(tmp_path: Path) -> None:
+    """Satisfied and vacated are both endings but kept apart; a partial payment carries its
+    amount and leaves the judgment standing; assignments and renewals are dated; each
+    statement cites its stored row and source."""
+    lake = tmp_path / "lake"
+    con = duckdb.connect()
+    _write(
+        con,
+        lake,
+        COURT,
+        "judgment_event",
+        """SELECT * FROM (VALUES
+        ('e1', 'xx.test.court', 'j1', 'partial_satisfaction', DATE '2020-05-01', 400.00),
+        ('e2', 'xx.test.court', 'j1', 'partial_satisfaction', DATE '2020-09-01', 600.00),
+        ('e3', 'xx.test.court', 'j1', 'satisfied', DATE '2021-01-01', NULL),
+        ('e4', 'xx.test.court', 'j2', 'vacated', DATE '2021-02-01', NULL),
+        ('e5', 'xx.test.court', 'j3', 'partial_satisfaction', DATE '2021-03-01', 250.00),
+        ('e6', 'xx.test.court', 'j3', 'assigned', DATE '2021-04-01', NULL),
+        ('e7', 'xx.test.court', 'j3', 'renewed', DATE '2025-04-01', NULL),
+        ('e8', 'xx.test.court', 'j4', 'docketed', DATE '2019-01-01', NULL),
+        ('e9', 'xx.test.court', 'j5', 'vacated', DATE '2022-01-01', NULL),
+        ('e10', 'xx.test.court', 'j5', 'satisfied', DATE '2022-01-01', NULL))
+        t(row_id, source_id, judgment_uid, event, event_date, amount)""",
+    )
+    _write(
+        con,
+        lake,
+        COURT,
+        "judgment_lien_filing",
+        """SELECT * FROM (VALUES
+        ('f1', 'xx.test.court', 'j6', 'land_records', 'release', DATE '2023-01-01', 'i9'),
+        ('f2', 'xx.test.court', 'j6', 'court', 'satisfaction', DATE '2023-03-01', NULL))
+        t(row_id, source_id, judgment_uid, venue, filing_kind, filed_on, instrument_uid)""",
+    )
+    claim_events.build(con, lake, [COURT])
+    claim_events.endings(con)
+    got = {r[0]: r[1:] for r in con.execute("""
+        SELECT uid, ended, ended_by, CAST(ended_on AS VARCHAR), partial_payments,
+               CAST(partly_paid AS DOUBLE), CAST(last_assigned_on AS VARCHAR),
+               CAST(last_renewed_on AS VARCHAR), sources
+        FROM claim_event_ending""").fetchall()}  # fmt: skip
+    assert got == {
+        "j1": (True, "satisfied", "2021-01-01", 2, 1000.0, None, None, [COURT]),
+        "j2": (True, "vacated", "2021-02-01", 0, None, None, None, [COURT]),
+        "j3": (False, None, None, 1, 250.0, "2021-04-01", "2025-04-01", [COURT]),
+        "j5": (True, "satisfied", "2022-01-01", 0, None, None, None, [COURT]),  # same day
+        "j6": (True, "released", "2023-01-01", 0, None, None, None, [COURT]),  # earliest
+    }
+    cites = con.execute("SELECT [s.cite FOR s IN statements] FROM claim_event_ending "
+                        "WHERE uid = 'j6'").fetchone()  # fmt: skip
+    assert cites == (["judgment_lien_filing:f1", "judgment_lien_filing:f2"],)
+    # the kinds the gate reads are as before: a partial payment releases nothing
+    kinds = set(con.execute("SELECT uid, kind FROM claim_event").fetchall())
+    assert ("j3", "released") not in kinds and ("j2", "released") in kinds
+
+
+def test_every_schema_event_and_filing_kind_has_a_reason() -> None:
+    """A new value in the schema's lists must be given a reason here, not dropped silently."""
+    import re
+
+    root = Path(__file__).resolve().parents[2] / "src" / "equity" / "schema" / "migrations"
+    sql = "\n".join(p.read_text() for p in sorted(root.glob("V*.sql")))
+
+    def listed(col: str, table: str) -> set[str]:
+        body = sql[sql.index(f"CREATE TABLE {table} (") :]
+        m = re.search(rf"{col}\s+VARCHAR NOT NULL CHECK \({col} IN \(([^)]*)\)\)", body)
+        assert m, (table, col)
+        return set(re.findall(r"'([^']+)'", m.group(1)))
+
+    not_statements = {"docketed", "abstracted", "execution_issued"}  # life, not ending
+    assert listed("event", "judgment_event") - not_statements == set(claim_events.EVENT_REASONS)
+    filings = listed("filing_kind", "judgment_lien_filing")
+    lien_life = {"docketed", "certified_copy", "abstract", "certificate", "transcript",
+                 "foreign_registration"}  # fmt: skip
+    assert filings - lien_life == set(claim_events.FILING_REASONS)
