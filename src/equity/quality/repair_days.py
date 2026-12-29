@@ -46,6 +46,7 @@ import duckdb
 from equity.adapters.base import Adapter
 from equity.config import CONFIG_DIR
 from equity.lake_sync import BUNDLE, DEFAULT_URL, Guard, LockedError, Store, download_all
+from equity.privacy import scrub
 from equity.schema.catalog import FACT_TABLES
 
 ROOT = CONFIG_DIR.parent
@@ -186,6 +187,12 @@ def compare(old: Path, new: Path, part: str, day: str, tags: dict[str, list[Any]
     return out
 
 
+def _public(name: str) -> str:
+    """The name as it is stored today, without a private number that an older load let through."""
+    row = scrub({"party": [{"raw_name": name}]})["party"][0]
+    return str(row["raw_name"])
+
+
 def _lost_from_records(
     con: duckdb.DuckDBPyConnection, old: Path, new: Path, part: str
 ) -> dict[str, int]:
@@ -206,12 +213,10 @@ def _lost_from_records(
         o, n, op, np = (rows(f, t) for t in (table, "party") for f in (old, new))
         if o and n and op and np:
             named = "SELECT DISTINCT {uid} u, raw_name FROM {links} JOIN {party} USING (party_id)"
-            row = con.execute(
-                f"SELECT count(*) FROM ({named.format(uid=uid, links=o, party=op)} "  # noqa: S608
-                f"EXCEPT {named.format(uid=uid, links=n, party=np)})"
-            ).fetchone()
-            if row and row[0]:
-                out[f"{table} names"] = int(row[0])
+            was = con.execute(named.format(uid=uid, links=o, party=op)).fetchall()
+            now = set(con.execute(named.format(uid=uid, links=n, party=np)).fetchall())
+            if gone := sum(1 for u, name in was if not {(u, name), (u, _public(name))} & now):
+                out[f"{table} names"] = gone
     o, n = rows(old, "instrument"), rows(new, "instrument")
     if o and n:
         row = con.execute(

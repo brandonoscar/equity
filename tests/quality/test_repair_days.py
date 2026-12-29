@@ -256,6 +256,31 @@ def test_a_paper_that_comes_back_without_a_name_or_its_type_is_a_loss(tmp_path: 
     assert not found.ready
 
 
+def test_a_private_number_cut_from_a_name_is_no_loss(tmp_path: Path) -> None:
+    """Days stored before equity.privacy kept such numbers; a new reading rightly has none."""
+
+    def write(side: str, names: list[str]) -> None:
+        for table, columns, rows in (
+            ("instrument_party", "instrument_uid, party_id",
+             [f"('i{n}', 'p{n}')" for n in range(len(names))]),
+            ("party", "party_id, raw_name", [f"('p{n}', '{x}')" for n, x in enumerate(names)]),
+        ):  # fmt: skip
+            f = tmp_path / side / table / "00000.parquet"
+            f.parent.mkdir(parents=True, exist_ok=True)
+            duckdb.sql(f"COPY (SELECT * FROM (VALUES {', '.join(rows)}) t({columns})) "
+                       f"TO '{f.as_posix()}' (FORMAT PARQUET)")  # fmt: skip
+
+    def lost() -> dict[str, int]:
+        with duckdb.connect() as con:
+            return r._lost_from_records(con, tmp_path / "old", tmp_path / "new", "00000")
+
+    write("old", ["TESTOWNER A XX-XXX0000", "XXX-XX-0000", "TESTOWNER B"])
+    write("new", ["TESTOWNER A", "-", "TESTOWNER B"])
+    assert lost() == {}
+    write("new", ["TESTOWNER A", "-", "-"])
+    assert lost() == {"instrument_party names": 1}
+
+
 def test_days_of_months_and_years_and_days_never_read() -> None:
     state = {"_parts/00000.json": '{"params": {"month": "2020-02"}}',
              "_parts/00001.json": '{"params": {"from": "2019-01-01", "to": "2020-01-01"}}',
