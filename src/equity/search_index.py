@@ -75,9 +75,10 @@ CREATE TABLE IF NOT EXISTS sources (
     source_id VARCHAR PRIMARY KEY, state VARCHAR, version VARCHAR NOT NULL,
     indexed_at TIMESTAMPTZ NOT NULL, rows VARCHAR);
 -- Sources taken out because their folder is gone from the lake (drop_source). An export
--- without a source the last one had is refused unless the source is named here.
+-- without a source the last one had is refused unless the source is named here. states: whose
+-- matcher rows went with it (comma-separated), loaded again if the source comes back.
 CREATE TABLE IF NOT EXISTS dropped_sources (
-    source_id VARCHAR PRIMARY KEY, dropped_at TIMESTAMPTZ NOT NULL);
+    source_id VARCHAR PRIMARY KEY, dropped_at TIMESTAMPTZ NOT NULL, states VARCHAR);
 CREATE TABLE IF NOT EXISTS names (
     source_id VARCHAR, party_id VARCHAR, raw_name VARCHAR, party_kind VARCHAR,
     org_form VARCHAR, name_key VARCHAR, jurisdiction VARCHAR, address_id VARCHAR,
@@ -1127,6 +1128,11 @@ class FileSource:
         build under way, not a source removed."""
         return self.lake.is_dir() and not (self.lake / source_id).exists()
 
+    def offloaded(self, source_id: str) -> bool:
+        """Whether its Parquet was moved to storage: what is here since is not the whole build
+        (a full build takes the marker away)."""
+        return (self.lake / source_id / "_offloaded").exists()
+
     def version(self, source_id: str) -> str:
         src = self.lake / source_id
         h = hashlib.sha256(INDEX_VERSION.encode() + (src / "_counts.json").read_bytes())
@@ -1373,13 +1379,16 @@ def index_supplements(
             continue
         built = source.tables(sid)
         reads = {lake for t in tables if (lake := SUPPLEMENTS[t][0]) in built}
+        away = _offloaded(source, sid)
         # a table the build has rows of and no file here holds keeps the rows it has, and is
         # tried again next time (its version is not noted)
-        if lost := [x for x in sorted(reads) if not source.files(sid, x)]:
+        if lost := [x for x in sorted(reads) if away or not source.files(sid, x)]:
             log(f"{sid}: kept what the supplements had of {', '.join(lost)}: no files")
             unread = {t for t in tables if SUPPLEMENTS[t][0] in lost}
             tables = [t for t in tables if t not in unread]
             want_versions = {t: v for t, v in want_versions.items() if t not in unread}
+            if before == version and not tables:
+                continue  # nothing was loaded, so nothing changed
         has = (source.tables(sid) | RULE_TABLES) & lakes
         con.execute("BEGIN TRANSACTION")
         try:
@@ -1520,9 +1529,17 @@ class MissingFilesError(RuntimeError):
     """A source's build counts rows of a table that no Parquet file here holds."""
 
 
+def _offloaded(source: Any, source_id: str) -> bool:
+    ask = getattr(source, "offloaded", None)  # storage itself holds every file
+    return bool(ask and ask(source_id))
+
+
 def require_files(source: Any, source_id: str) -> None:
-    """Raise when a table this source built rows of has no file: its Parquet was moved to
-    storage (_offloaded) or not listed, and indexing it would put nothing in place of its rows."""
+    """Raise when a table this source built rows of has no file, or its Parquet was moved to
+    storage (_offloaded) and only what was written since is here: indexing it would put nothing,
+    or a part, in place of its rows."""
+    if _offloaded(source, source_id):
+        raise MissingFilesError("its files were moved to storage")
     lost = [t for t in sorted(source.tables(source_id) & set(LAKE_TABLES))
             if not source.files(source_id, t)]  # fmt: skip
     if lost:
@@ -1570,7 +1587,12 @@ def drop_source(con: duckdb.DuckDBPyConnection, source_id: str) -> dict[str, int
         con.execute(f"CREATE OR REPLACE TEMP TABLE _gone_addresses AS {mine}", {"s": source_id})
         words = "SELECT DISTINCT word FROM name_words WHERE source_id = ?"
         con.execute(f"CREATE OR REPLACE TEMP TABLE _gone_words AS {words}", [source_id])
+        states: set[str] = set()  # whose matcher rows go: loaded again if the source is back
         for t in source_tables(con):
+            if t.startswith("m_"):
+                states |= {str(s) for (s,) in con.execute(
+                    f"SELECT DISTINCT state FROM {t} WHERE source_id = ?",  # noqa: S608
+                    [source_id]).fetchall()}  # fmt: skip
             delete(t, "source_id = ?", [source_id])
         # those another source uses too stay
         for held, table, col in (*(("address", t, c) for t, c in ADDRESS_COLUMNS),
@@ -1584,8 +1606,8 @@ def drop_source(con: duckdb.DuckDBPyConnection, source_id: str) -> dict[str, int
         delete("word_sounds", "word IN (SELECT word FROM _gone_words)")
         delete("word_edits", "word IN (SELECT word FROM _gone_words)")
         con.execute("DELETE FROM sources WHERE source_id = ?", [source_id])
-        con.execute("INSERT OR REPLACE INTO dropped_sources VALUES (?, ?)",
-                    [source_id, datetime.now(UTC)])  # fmt: skip
+        con.execute("INSERT OR REPLACE INTO dropped_sources VALUES (?, ?, ?)",
+                    [source_id, datetime.now(UTC), ",".join(sorted(states))])  # fmt: skip
         con.execute("COMMIT")
     except Exception:
         con.execute("ROLLBACK")
@@ -1827,25 +1849,29 @@ def build(
     todo = [(sid, v) for sid in ids
             if (v := source.version(sid)) and (force or known.get(sid) != v)]  # fmt: skip
     done: list[str] = []
-    if todo:
-        drop_locators(con)  # rows move; compact stores them again
 
     def kept(sid: str, why: Exception) -> None:
         log(f"kept {sid} as it was: {why}" if sid in known else f"skipped {sid}: {why}")
 
     def index(sid: str, version: str, src: Any) -> None:
+        try:
+            require_files(src, sid)
+        except MissingFilesError as exc:  # before anything is touched: the locators stay too
+            return kept(sid, exc)
+        drop_locators(con)  # rows move; compact stores them again
         con.execute("BEGIN TRANSACTION")
         try:
             counts = index_source(con, src, sid)
+            # back after a drop: the matcher rows that went with it load again
+            con.execute("DELETE FROM matcher_runs WHERE state IN (SELECT "
+                        "unnest(string_split(states, ',')) FROM dropped_sources "
+                        "WHERE source_id = ?)", [sid])  # fmt: skip
             con.execute("DELETE FROM dropped_sources WHERE source_id = ?", [sid])
             con.execute("DELETE FROM sources WHERE source_id = ?", [sid])
             con.execute("INSERT INTO sources VALUES (?, ?, ?, ?, ?)",
                         [sid, _state_of(sid), version, datetime.now(UTC),
                          json.dumps(counts, sort_keys=True)])  # fmt: skip
             con.execute("COMMIT")
-        except MissingFilesError as exc:
-            con.execute("ROLLBACK")
-            return kept(sid, exc)
         except Exception:
             con.execute("ROLLBACK")
             raise
@@ -2904,8 +2930,11 @@ def losses(con: duckdb.DuckDBPyConnection, last: dict[str, Any]) -> list[str]:
     purpose, tables with over MAX_LOST_ROWS fewer rows, sources left with none of their rows."""
     now = {str(s): json.loads(r or "{}") for s, r in
            con.execute("SELECT source_id, rows FROM sources").fetchall()}  # fmt: skip
-    dropped = {str(r[0]) for r in con.execute("SELECT source_id FROM dropped_sources").fetchall()
-               } if "dropped_sources" in _tables(con) else set()  # fmt: skip
+    # a drop from before the shared index read the source (again) says nothing about it now
+    read = last.get("indexed") or {}
+    dropped = {str(s) for s, at in con.execute(
+        "SELECT source_id, epoch(dropped_at) FROM dropped_sources").fetchall()
+        if at >= read.get(s, 0)} if "dropped_sources" in _tables(con) else set()  # fmt: skip
     out = [f"source {s} is missing, and was not dropped" for s in
            sorted(set(last.get("sources") or {}) - set(now) - dropped)]  # fmt: skip
     for s, n in sorted((last.get("source_rows") or {}).items()):
@@ -2935,12 +2964,14 @@ def export(con: duckdb.DuckDBPyConnection, store: Any, work: Path, log: Any = pr
     a large share of rows against the last export (`losses`), unless accept_losses."""
     import shutil
 
-    raw = stored_manifest(store)
-    last = json.loads(raw) if raw else {}
-    lost = losses(con, last)
-    if lost and not accept_losses:
+    def refuse(lost: list[str]) -> None:
         shown = "; ".join(lost[:10]) + (f"; and {len(lost) - 10} more" if len(lost) > 10 else "")
         raise ExportRefusedError(f"not exported, the shared index has more: {shown}")
+
+    raw = stored_manifest(store)
+    last = json.loads(raw) if raw else {}
+    if not accept_losses and (lost := losses(con, last)):
+        refuse(lost)
     sort = dict(SORT_KEYS) | {"sources": "source_id", "word_sounds": "sound", "word_edits": "del"}
     shutil.rmtree(work, ignore_errors=True)
     at = datetime.now(UTC)
@@ -2958,9 +2989,13 @@ def export(con: duckdb.DuckDBPyConnection, store: Any, work: Path, log: Any = pr
         sizes: dict[str, int] = {}
         for part in sorted(out.glob("*.parquet")):
             data = part.read_bytes()
-            store.upload(part_key(manifest, t, part.name), data)
-            hashes[f"{t}/{part.name}"] = hashlib.sha256(data).hexdigest()
-            sizes[part.name] = len(data)
+            digest = hashlib.sha256(data).hexdigest()
+            # named by its content: code from before folders looks for this name beside the old
+            # parts, finds none and stops, where data_0.parquet would load the export before
+            name = f"{part.stem}-{digest[:16]}.parquet"
+            store.upload(part_key(manifest, t, name), data)
+            hashes[f"{t}/{name}"] = digest
+            sizes[name] = len(data)
             sent += 1
         stored = store.list_dir(f"{SHARE_PREFIX}/{folder}/{t}/")[0] if sizes else {}
         if bad := sorted(n for n, size in sizes.items() if stored.get(n) != size):
@@ -2970,12 +3005,21 @@ def export(con: duckdb.DuckDBPyConnection, store: Any, work: Path, log: Any = pr
         log(f"exported {t}: {len(sizes)} parts")
     manifest["sha256"] = hashes
     manifest["rows"] = {t: _count(con, t) for t in TABLES}
-    listed = con.execute("SELECT source_id, version, rows FROM sources").fetchall()
-    manifest["sources"] = {s: v for s, v, _ in listed}
-    manifest["source_rows"] = {s: sum(json.loads(r or "{}").values()) for s, _, r in listed}
+    listed = con.execute(
+        "SELECT source_id, version, rows, epoch(indexed_at) FROM sources").fetchall()  # fmt: skip
+    manifest["sources"] = {s: v for s, v, _, _ in listed}
+    manifest["source_rows"] = {s: sum(json.loads(r or "{}").values()) for s, _, r, _ in listed}
+    manifest["indexed"] = {s: at for s, _, _, at in listed}
     if "dropped_sources" in _tables(con):
         manifest["dropped"] = {s: str(d) for s, d in con.execute(
             "SELECT source_id, dropped_at FROM dropped_sources").fetchall()}  # fmt: skip
+        manifest["dropped_states"] = {s: st for s, st in con.execute(
+            "SELECT source_id, states FROM dropped_sources").fetchall()}  # fmt: skip
+    # another machine may have finished an export during this one: never replace it with less
+    if (now := stored_manifest(store)) != raw:
+        last = json.loads(now) if now else {}
+        if lost := losses(con, last):
+            refuse(lost)
     store.upload(f"{SHARE_PREFIX}/manifest.json",
                  json.dumps(manifest, indent=1, sort_keys=True).encode())  # fmt: skip
     if last:
@@ -3004,6 +3048,12 @@ def add_missing_columns(con: duckdb.DuckDBPyConnection, table: str,
 def manifest_path(db: Path) -> Path:
     """Where pull keeps the manifest of the export it loaded, next to the index file."""
     return db.with_suffix(".manifest.json")
+
+
+def unshared_path(db: Path) -> Path:
+    """Exists while the index at db holds changes refresh has not exported: "compact" until its
+    stored tables are up to date, then "export"."""
+    return db.with_suffix(".unshared")
 
 
 def _sha256(path: Path) -> str:
@@ -3087,6 +3137,9 @@ def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None 
     def fetch(t: str, name: str, home: Path) -> bool:
         """Download one part unless a whole copy is here. True when it was downloaded."""
         part, want = home / name, hashes.get(f"{t}/{name}")
+        plain = home / f"{name.split('-')[0]}.parquet"  # a cache from before parts named by hash
+        if want and not part.exists() and plain.exists() and _sha256(plain) == want:
+            plain.replace(part)
         if part.exists() and (_sha256(part) == want if want else cache is None):
             return False  # without a cache, work holds only this export's finished parts
         data = store.download(part_key(manifest, t, name))
@@ -3137,7 +3190,8 @@ def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None 
     n = int(con.execute("SELECT count(*) FROM sources").fetchone()[0])  # type: ignore[index]
     shutil.rmtree(work, ignore_errors=True)
     for sid, when in (manifest.get("dropped") or {}).items():
-        con.execute("INSERT OR REPLACE INTO dropped_sources VALUES (?, ?)", [sid, when])
+        con.execute("INSERT OR REPLACE INTO dropped_sources VALUES (?, ?, ?)",
+                    [sid, when, (manifest.get("dropped_states") or {}).get(sid)])  # fmt: skip
     chain_of_title.sync_subtypes(con)
     steps: list[tuple[str, Any]] = [
         *((t, partial(store_view, con, t, log, resume=True)) for t in STORED_VIEWS),
@@ -3162,6 +3216,7 @@ def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None 
     con.close()
     tmp.replace(db)
     mark.write_bytes(raw)
+    unshared_path(db).unlink(missing_ok=True)  # the changes went with the index replaced
     shutil.rmtree(work, ignore_errors=True)
     return n
 
@@ -3178,7 +3233,8 @@ def refresh(
     """The unattended cycle: pull the shared index if there is no local one, build from the
     bucket (changed sources, matcher output, supplements, then the watchlist), and when
     anything changed, compact and export. Stops before a step if free disk is under
-    min_free_gb. Returns 0, or 1 if it stopped."""
+    min_free_gb. Changes an earlier run did not get to export (refused, or cut off) are tried
+    again (unshared_path). Returns 0, or 1 if it stopped or the export was refused."""
     import shutil
 
     from equity import watch
@@ -3206,6 +3262,8 @@ def refresh(
         return 1
     con = connect(db)
     remote = source is None
+    owed = unshared_path(db)
+    left = owed.read_text().strip() if owed.exists() else ""
     try:
         if remote:
             con.execute("LOAD httpfs")
@@ -3219,13 +3277,16 @@ def refresh(
         changed = bool(done or dropped or states or supplements)
         log(f"{len(done)} sources, {len(states)} matcher states, "
             f"{len(supplements)} supplement sources changed")  # fmt: skip
-        if changed:
+        if changed or left == "compact":
+            owed.write_text("compact")
             if not room("compact"):
                 return 1
             compact(con)
+            left = "export"
+            owed.write_text(left)
     finally:
         con.close()
-    if changed and share is not None:
+    if left and share is not None:
         ro = connect(db, read_only=True)
         try:
             log(f"exported {export(ro, share, db.parent / 'search_index_export', log)} files")
@@ -3236,6 +3297,7 @@ def refresh(
             ro.close()
         # db is now the stored export: a later pull here need not download it again
         manifest_path(db).write_bytes(share.download(f"{SHARE_PREFIX}/manifest.json"))
+        owed.unlink()
     return 0
 
 
@@ -3349,6 +3411,7 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
                    accept_losses=args.accept_losses)  # fmt: skip
         print(f"uploaded {n} files")
         manifest_path(args.db).write_bytes(store.download(f"{SHARE_PREFIX}/manifest.json"))
+        unshared_path(args.db).unlink(missing_ok=True)
     print(status(con))
     return 0
 
