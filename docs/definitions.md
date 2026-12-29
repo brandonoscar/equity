@@ -772,8 +772,9 @@ at least 98 in 100 of its parcels were right after what chance alone would give 
 check of that size was under 95. A county's own printed number that passes on one type is read the
 same on its others, unless 20 or more of their own checks say under 95. A rule that reads a lot out
 of legal text (`same_lot`, `lot_in_number`, and a `number` rule marked `reads_lot`, whose key holds a
-printed lot or block) is measured and never written: that is legal-description matching, which needs
-an approved rule.
+printed lot or block) is legal-description matching, which needs an approved rule: it is measured,
+and written (`method` `legal_desc_rule`) only while `config/lot_rule.yaml` holds the day the owner
+approved it. It holds none yet.
 
 `method` `notation` rows of `instrument_ref` (`.../instrument_ref/county_guides.parquet`) link a
 release, assignment or modification to the one earlier document of the same index whose number, or

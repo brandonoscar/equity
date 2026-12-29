@@ -1,0 +1,102 @@
+version: 1
+source_id: wv.ritchie.recorder_index
+roll:
+  source_id: wv.statewide.parcels
+  county: "54085"
+  owners_as_of: 2025-07-01
+  owners_as_of_how: too few deeds of this county around that day to measure it here; the deeds of Cabell, Jefferson, Wood and Ohio show it for the same statewide list, read on 2026-11-25
+names:
+  skip: ['\b(?:AIF|MEMBER|PRESIDENT|OFFICER)$']       # people who sign for somebody else
+sides:                         # who owes or owns on the papers whose roles differ from a deed
+  RELEASE: [debtor, other]
+  PARTIAL_RELEASE: [debtor, other]
+  COURT_ORDER: [debtor, other]
+  MECHANICS_LIEN: [debtor]
+  LIS_PENDENS: [debtor]
+  SUBSTITUTE_TRUSTEE: [debtor, other]
+  ASSIGNMENT: [debtor, other]
+ties:
+  - id: list_deed
+    kind: list_deed
+    doc_types: [DEED]
+    why: the state's list prints the book and page of the parcel's last deed
+citations:
+  - id: trust_deed_book
+    # T & M 9, P 9; T&M 9, P 9
+    document: {pattern: '\b(?:T ?& ?M)(?:,? ?(?:SEE|IN|OR|RECORDED(?: IN)?|RELEASE)\b)?[ -]*(?:(?:BOO+KS?|BKS?|BL)(?![A-Z])\.?)?(?: NO\.?)?[ -]*(?P<book>\d+)[ ,]*(?:/|-|@|(?:AT )?(?:PAGES?|AGE|PGS?|P)(?![A-Z])\.?)[ -]*(?P<page>\d+)\b(?![-/]\d)'}
+    doc_types: {RELEASE: releases, PARTIAL_RELEASE: partial_release, ASSIGNMENT: assigns, MODIFICATION: modifies, SUBSTITUTE_TRUSTEE: substitutes_trustee}
+    finds: [DEED_OF_TRUST]
+  - id: judgment_book
+    # JL 9, P 9; LIEN RECORDED 9, P 9
+    document: {pattern: '\b(?:JL|LIEN)(?:,? ?(?:SEE|IN|OR|RECORDED(?: IN)?|RELEASE)\b)?[ -]*(?:(?:BOO+KS?|BKS?|BL)(?![A-Z])\.?)?(?: NO\.?)?[ -]*(?P<book>\d+)[ ,]*(?:/|-|@|(?:AT )?(?:PAGES?|AGE|PGS?|P)(?![A-Z])\.?)[ -]*(?P<page>\d+)\b(?![-/]\d)'}
+    doc_types: {RELEASE: releases, PARTIAL_RELEASE: partial_release, ASSIGNMENT: assigns, MODIFICATION: modifies, SUBSTITUTE_TRUSTEE: substitutes_trustee}
+    finds: [COURT_ORDER, JUDGMENT_LIEN, EXECUTION, LIS_PENDENS, MECHANICS_LIEN, TAX_LIEN_STATE, TAX_LIEN_FEDERAL, STATUTORY_LIEN]
+not_possible:          # counts are from the even files of the spread sample
+  - what: 'the paper behind releases of older loans and liens'
+    why: '40 of the 111 releases that print a book and page name one from before 2016-12-12, where this index starts'
+  - what: 'releases that print no book and page'
+    why: '6 of 117 releases print neither'
+  - what: 'trust deeds to a parcel'
+    why: '45 of 45 print no map and parcel number, and the list has no property address or lot'
+  - what: 'tax liens and judgments to a parcel'
+    why: '64 of 64 print a name, an amount or a case, and no parcel number'
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-29
+  half: held
+  files: 9
+  documents: 815
+  first_day: 2016-12-19
+  last_day: 2023-08-25
+  files_checked: 137
+  owners_as_of: 2025-07-01
+  ties:
+    list_deed:
+      DEED:
+        documents: 136
+        printed: 136
+        one_parcel: 37
+        more_parcels: 13
+        no_single_fit: 0
+        checks:
+          owner: {right: 3, of: 3, unknown: 1, chance: 0.0}
+        verdict: possible
+  first_rule:
+    DEED: {documents: 136, tied: 50, list_deed: 50}
+  citations:
+    trust_deed_book:
+      RELEASE:
+        documents: 46
+        printed: 16
+        found: 3
+        several: 0
+        checks:
+          same_name: {right: 55, of: 55, chance: 0.0}
+          any_name: {right: 55, of: 55, chance: 0.0667}
+        verdict: possible
+      MODIFICATION:
+        documents: 12
+        printed: 0
+        found: 0
+        several: 0
+        checks: {}
+        verdict: possible
+      SUBSTITUTE_TRUSTEE:
+        documents: 1
+        printed: 1
+        found: 0
+        several: 0
+        checks:
+          any_name: {right: 2, of: 2, chance: 0.0}
+        verdict: possible
+    judgment_book:
+      RELEASE:
+        documents: 46
+        printed: 30
+        found: 9
+        several: 0
+        checks:
+          same_name: {right: 160, of: 165, chance: 0.002}
+          any_name: {right: 160, of: 165, chance: 0.002}
+        verdict: possible

@@ -55,7 +55,7 @@ ties:
 citations:
   - {id: stored, stored: true}
 checks: []
-# Counts below: the tuning half (even files). Shares of a kind of paper are of the 120 spread files; counts of cited loans are of all loaded files, both halves.
+# Counts below: the tuning half (even files). Shares of a kind of paper are of the 120 spread files; shares by number of files and the age of cited loans: both halves.
 not_possible:
   - what: satisfactions and assignments of loans made before the index begins (12 December 2016)
     why: >-
@@ -63,7 +63,8 @@ not_possible:
       5,762), and so are 476 of 833 on assignments
   - what: satisfactions of the other loans, in this sample
     why: >-
-      the loan is in the index but not among the loaded files. With 165 files 15 of 100 releases are tied, with 518 files 21; the index has 2,476 files
+      the loan is in the index but not among the loaded files. With 165 files 15 of 100 releases are tied, with 658 files 23; the index has 2,476 files,
+      and about 39 of 100 can be expected from all of them (84 of 100 releases whose loan is loaded are tied)
   - what: land in a section without a number
     why: >-
       township, section and an acreage with three decimals give the right parcel 96 times in 100 only: a mineral parcel has the text of the land above it.

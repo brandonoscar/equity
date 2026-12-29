@@ -132,7 +132,7 @@ not_possible:
   - what: the mortgage that a discharge, cancellation, assignment or modification speaks of
     why: the text is town, block and lot and nothing else, and the index stores no reference to an earlier paper
   - what: the unit, when a document names only the lot of a condominium
-    why: "1,303 documents print a lot that is several rows of the list (its units) and no unit, 372 of 3,631 deeds and 344 of 4,650 mortgages among them. The owner's name would single out the row on most of these deeds and mortgages, but no rule reads names"
+    why: "1,303 documents print a lot that is several rows of the list (its units) and no unit, 372 of 3,631 deeds and 344 of 4,650 mortgages among them. The owner's name would single out the row on most of these deeds and mortgages, but no rule reads names. On 223 of the 372 deeds the state's list of sales (nj.treasury.sr1a) has exactly one unit of that lot sold that day; it is stored without its deed book and page, so no same_paper rule can use it yet"
   - what: lots the list does not have
     why: "875 documents print only lots that the list does not have: units written as a second number of the lot (LOT 7.02 for unit 2 of lot 7 or for unit 702), blocks and lots of the old tax maps in Asbury Park and Neptune, new lots, typing errors"
   - what: federal tax liens, their releases, and powers of attorney
@@ -142,6 +142,11 @@ not_possible:
       the stored files stop within each month. The site returns 1,000 rows (one per pair of names)
       whatever is asked, and the files read on 2026-12-23 hold that first answer only: the deeds,
       mortgages and discharges of a month end between its 5th and 14th day. They must be read again
+  - what: telling a sale from another paper among the deeds
+    why: >-
+      the county has one code for every deed and the index gives no title. 166 of 2,931 tied deeds name a
+      state department, a county, a town or a utility as the buyer, and 107 of these are not on the state's
+      list of sales for that lot and day: probably easements, restrictions and access agreements
 
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:

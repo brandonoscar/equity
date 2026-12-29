@@ -154,6 +154,10 @@ not_possible:
       their code is MORTGAGE, later MTG-M; the loader stores the old code as OTHER, and this guide
       is not measured on OTHER. That is 501 papers beside 3,005 mortgages. They print no number.
       Lot and unit tie 563 of 1,976 (all even files read) with the teachers of the files read here
+  - what: partial releases of a mortgage
+    why: >-
+      their code is MISCELLANEOUS-I, stored as OTHER: 572 of the 1,424 papers of that code print
+      PART REL, 538 of them with a lot or unit
   - what: satisfactions and assignments before the autumn of 2018
     why: >-
       they print the loan's book and page and no number: 563 of the 568 satisfactions that stay

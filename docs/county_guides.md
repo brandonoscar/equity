@@ -37,10 +37,12 @@ are shuffled among the documents.
 A rule on the county's own parcel number that passes on one kind of document counts as passed on the
 others (`tested_on` says on which), unless 20 or more of that kind's own documents are under 95%.
 
-**Waiting for the owner.** Rules that read a lot out of the legal text are measured and never
+**Waiting for the owner.** Rules that read a lot out of the legal text are measured and not
 written: `docs/definitions.md` asks for an approved rule first. They are the column `lot rule`. That
 includes a parcel number put together from a printed lot and block (`reads_lot: true`: Brevard FL,
-and New Jersey, where town, block and lot are the parcel number).
+and New Jersey, where town, block and lot are the parcel number). The owner approves them by putting
+the day in `config/lot_rule.yaml`; from then on `run` writes the ones that passed, with the method
+`legal_desc_rule`, so they can always be told apart, counted and taken out again.
 
 ## Adding a county
 
@@ -92,7 +94,8 @@ measured:                         # written by --save
 A key that two parcels share ties nothing, and so does a lot whose teachers disagree. Every rule can
 carry `doc_types: [DEED]` or `raw: [CODE]`, a `why`, and `fact: word` when it reads something else
 than it seems to (rules on the same fact do not check each other). A `number` rule whose key holds a
-lot or block read out of the legal text must say `reads_lot: true`: it is measured and not written.
+lot or block read out of the legal text must say `reads_lot: true`: it is measured, and written only
+once the owner has approved that (`config/lot_rule.yaml`).
 
 ### Reading text (`document`, `roll`)
 
@@ -269,6 +272,7 @@ would: lots are taught by other documents, and a release needs its loan.
 | Whatcom WA | loans | 1,902 |  | 97% |  |  |  | 3% | 903 of 909 (owner) |
 | Whatcom WA | releases | 1,327 |  | 68% |  |  |  | 32% | as on deed of trust, deed |
 | Whatcom WA | assignments | 124 |  | 83% |  |  |  | 17% | as on deed of trust, deed |
+| Boone WV | deeds | 150 | 48% |  |  |  |  | 52% | 12 of 12 (owner) |
 | Cabell WV | deeds | 14,101 | 58% | 27% |  |  | 7% | 9% | 3,528 of 3,587 (printed_number) |
 | Cabell WV | loans | 11,281 |  |  |  |  | 20% | 80% | 79 of 83 (owner) |
 | Cabell WV | releases | 22,632 |  |  |  |  | 5% | 95% | 45 of 46 (same_address) |
@@ -286,11 +290,15 @@ would: lots are taught by other documents, and a release needs its loan.
 | Mineral WV | deeds | 145 | 68% |  |  |  | 21% | 11% | 461 of 485 (printed_number) |
 | Nicholas WV | deeds | 162 | 52% |  |  |  |  | 48% | 11 of 11 (owner) |
 | Ohio WV | deeds | 206 | 61% |  |  |  |  | 39% | 13 of 13 (owner) |
+| Pendleton WV | deeds | 65 | 65% |  |  |  | 15% | 20% | 173 of 183 (printed_sub) |
+| Pleasants WV | deeds | 45 | 51% |  |  |  |  | 49% | no check |
 | Pocahontas WV | deeds | 167 | 63% |  |  |  |  | 37% | 11 of 11 (owner) |
 | Preston WV | deeds | 265 | 74% | 11% |  |  | 8% | 8% | 544 of 547 (printed_number) |
 | Randolph WV | deeds | 189 | 59% |  |  |  |  | 41% | 8 of 8 (owner) |
+| Ritchie WV | deeds | 136 | 37% |  |  |  |  | 63% | 3 of 3 (owner) |
 | Roane WV | deeds | 150 | 54% |  |  |  | 13% | 33% | 143 of 151 (printed_number) |
 | Taylor WV | deeds | 106 | 53% |  |  |  |  | 47% | 6 of 6 (owner) |
+| Tucker WV | deeds | 84 | 56% |  |  |  | 1% | 43% | 6 of 6 (owner) |
 | Wayne WV | deeds | 199 | 75% |  |  |  |  | 25% | 21 of 21 (owner) |
 | Wirt WV | deeds | 1,785 | 49% |  |  |  |  | 51% | 22 of 23 (owner) |
 | Wood WV | deeds | 329 | 59% |  |  |  |  | 41% | 56 of 56 (owner) |
@@ -332,6 +340,9 @@ would: lots are taught by other documents, and a release needs its loan.
 | Chester PA | assignment | stored | 592 | 97% | 6% | 105 of 105 (any_name) | possible |
 | Williamson TX | assignment | stored | 520 | 65% | 5% | 26 of 26 (any_name) | possible |
 | Kane UT | release | stored | 59 | 95% | 22% | 17 of 18 (any_name) | possible |
+| Boone WV | release | trust_deed_book | 132 | 14% | 2% | 107 of 111 (same_name) | possible |
+| Boone WV | release | tax_lien_book | 132 | 24% | 17% | 215 of 221 (any_name) | possible |
+| Boone WV | release | judgment_book | 132 | 8% | 2% | 26 of 26 (same_name) | possible |
 | Cabell WV | release | trust_deed_book | 22,632 | 54% | 18% | 4,008 of 4,014 (any_name) | links |
 | Cabell WV | assignment | trust_deed_book | 3,256 | 58% | 15% | 476 of 479 (any_name) | links |
 | Cabell WV | partial release | trust_deed_book | 160 | 76% | 49% | 74 of 75 (same_name) | possible |
@@ -376,6 +387,10 @@ would: lots are taught by other documents, and a release needs its loan.
 | Ohio WV | assignment | trust_deed_book | 21 | 95% | 24% | 120 of 120 (same_name) | possible |
 | Ohio WV | release | judgment_book | 363 | 18% | 5% | 321 of 330 (same_name) | possible |
 | Ohio WV | release | tax_lien_book | 363 | 32% | 10% | 312 of 318 (same_name) | links |
+| Pendleton WV | release | trust_deed_book | 52 | 48% | 6% | 118 of 118 (same_name) | possible |
+| Pendleton WV | release | judgment_book | 52 | 40% | 15% | 177 of 178 (same_name) | links |
+| Pleasants WV | release | trust_deed_book | 66 | 70% | 20% | 180 of 182 (same_name) | links |
+| Pleasants WV | release | judgment_book | 66 | 21% | 3% | 37 of 37 (same_name) | possible |
 | Pocahontas WV | release | trust_deed_book | 151 | 56% | 11% | 169 of 171 (same_name) | links |
 | Pocahontas WV | release | tax_lien_book | 151 | 13% | 9% | 71 of 73 (any_name) | possible |
 | Pocahontas WV | release | judgment_book | 151 | 23% | 7% | 163 of 163 (same_name) | links |
@@ -388,11 +403,17 @@ would: lots are taught by other documents, and a release needs its loan.
 | Randolph WV | assignment | trust_deed_book | 31 | 26% | 6% | 53 of 53 (same_name) | possible |
 | Randolph WV | release | tax_lien_book | 244 | 38% | 12% | 287 of 289 (same_name) | links |
 | Randolph WV | release | judgment_book | 244 | 13% | 3% | 208 of 211 (same_name) | links |
+| Ritchie WV | release | trust_deed_book | 46 | 35% | 7% | 55 of 55 (same_name) | possible |
+| Ritchie WV | release | judgment_book | 46 | 65% | 20% | 160 of 165 (same_name) | possible |
 | Roane WV | release | trust_deed_book | 107 | 60% | 21% | 188 of 198 (same_name) | possible |
 | Roane WV | release | judgment_book | 107 | 9% | 4% | 120 of 124 (same_name) | possible |
 | Taylor WV | release | trust_deed_book | 140 | 56% | 7% | 167 of 174 (same_name) | links |
 | Taylor WV | release | tax_lien_book | 140 | 23% | 10% | 204 of 205 (any_name) | links |
 | Taylor WV | release | judgment_book | 140 | 16% | 7% | 174 of 177 (same_name) | links |
+| Tucker WV | release | trust_deed_book | 62 | 65% | 10% | 168 of 170 (same_name) | links |
+| Tucker WV | release | tax_lien_book | 62 | 10% | 3% | 101 of 105 (any_name) | possible |
+| Tucker WV | release | judgment_book | 62 | 10% | 2% | 37 of 37 (same_name) | possible |
+| Tucker WV | release | miscellaneous_book | 62 | 5% | 2% | 1 of 1 (any_name) | possible |
 | Wayne WV | release | trust_deed_book | 334 | 28% | 4% | 213 of 214 (any_name) | links |
 | Wayne WV | assignment | trust_deed_book | 23 | 83% | 4% | 43 of 44 (any_name) | possible |
 | Wayne WV | release | judgment_book | 334 | 44% | 13% | 542 of 574 (same_name) | possible |

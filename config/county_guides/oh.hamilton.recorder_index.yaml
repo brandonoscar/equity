@@ -78,12 +78,14 @@ ties:
           - {replace: {pattern: '[ ,]+', with: ' '}}
 citations: []
 checks: []
-# Counts below: the tuning half (even files). "Papers" are deeds, mortgages, releases and assignments.
+# Counts below: the tuning half (even files); the shares by number of files: both halves. "Papers" are deeds, mortgages, releases and assignments.
 not_possible:
   - what: papers since the middle of 2025 that print only a page of the recorder's 8th series
     why: >-
       a page holds several parcels: two numbered deeds of one page name the same parcel 13 times in 100. 3,346 of 9,122 mortgages, 5,598 of 9,326
-      releases and 1,010 of 1,650 assignments print nothing else. Of 6,209 such deeds 4,398 have the number in its own field
+      releases and 1,010 of 1,650 assignments print nothing else. Of 6,209 such deeds 4,398 have the number in its own field. The page with the
+      owner's name on the list would give one parcel for 1,448 of the mortgages (right on 1,577 of 1,590 deeds, and on 119 of 120 mortgages against
+      a numbered deed of the same page and name) but not for releases (right on 36 of 47); no rule of the format reads it
   - what: papers of 1988 to 2002
     why: 7,705 of 7,708 are not tied. They print a page of the older land index (12/345C) or nothing, and no paper prints such a page together with a number or a lot
   - what: papers before 1988, federal tax liens, workers' compensation and unemployment liens

@@ -33,8 +33,9 @@ over 150 or more held-out checks), and nothing else, on this machine only:
   data/lake/<source>/instrument_parcel/county_guides.parquet   the `number` rules (method
       index_parcel_id) and the `same_paper` rules (method assessor_deed_ref), for the document
       types that passed. Rules that read a lot out of legal text (the learned kinds, and a
-      `number` rule marked `reads_lot: true`) are measured but not written: docs/definitions.md
-      asks for an approved rule first. `list_deed` is equity.deed_links'
+      `number` rule marked `reads_lot: true`) are measured but not written until the owner
+      approves it in config/lot_rule.yaml (method legal_desc_rule): docs/definitions.md asks
+      for an approved rule. `list_deed` is equity.deed_links'
   data/lake/<source>/instrument_ref/county_guides.parquet      (method notation) the papers a
       release, assignment and so on names by book and page or number. A partial release needs
       its own single parcel. A pair the source already holds is not repeated
@@ -69,6 +70,8 @@ FOLDER = "county_guides"
 LAKE = Path("data/lake")
 FILE = "county_guides.parquet"
 METHODS = {"number": "index_parcel_id", "same_paper": "assessor_deed_ref"}  # kinds `run` writes
+LOT_METHOD = "legal_desc_rule"  # a lot read out of the legal text, once the owner approves it
+LOT_RULE = "lot_rule.yaml"  # where the owner approves it
 REF_METHOD = "notation"
 KINDS = ("number", "stored", "list_deed", "same_paper", "same_lot", "lot_in_number", "cited")
 LEARNED = ("same_lot", "lot_in_number")
@@ -377,10 +380,12 @@ class Rule:
     fact: str | None = None
     reads_lot: bool = False
 
-    @property
-    def written(self) -> bool:
-        """`run` writes its links. Not when the key holds a lot read out of the legal text."""
-        return self.kind in METHODS and not self.reads_lot
+    def method(self, lots: bool) -> str | None:
+        """How `run` writes its links; None: it does not. One that reads a lot out of the legal
+        text is written only when the owner has approved that (`lots`)."""
+        if self.kind in LEARNED or self.reads_lot:
+            return LOT_METHOD if lots else None
+        return METHODS.get(self.kind)
 
     @property
     def facts(self) -> frozenset[str]:
@@ -1046,20 +1051,30 @@ def build(con: duckdb.DuckDBPyConnection, lake: Path, guide: Guide,
 Row = dict[str, Any]
 
 
-def _passed(ties: Ties, doc: Doc) -> tuple[Rule, Result] | None:
+def lots_approved() -> bool:
+    """config/lot_rule.yaml carries the day the owner approved links that read a lot out of the
+    legal text. No file, no day: not approved."""
+    path = CONFIG_DIR / LOT_RULE
+    said = (yaml.safe_load(path.read_text()) or {}).get("approved") if path.exists() else None
+    if said is not None and type(said) is not date:
+        raise GuideError(f"{LOT_RULE}: approved must be a day (2027-01-04) or null")
+    return said is not None
+
+
+def _passed(ties: Ties, doc: Doc, lots: bool) -> tuple[Rule, Result] | None:
     """The document's parcels, when a stored link or a measured rule that `run` writes gives
     them."""
     rule, got = ties.first(doc)
-    if rule is None or not (rule.kind == "stored" or rule.written):
+    if rule is None or not (rule.kind == "stored" or rule.method(lots)):
         return None
     ok = rule.kind == "stored" or doc.doc_type in ties.guide.links.get(rule.id, ())
     return (rule, got) if ok else None
 
 
-def parcel_rows(ties: Ties) -> Iterator[Row]:
+def parcel_rows(ties: Ties, lots: bool) -> Iterator[Row]:
     guide = ties.guide
     for doc in ties.docs if any(guide.links.values()) else ():
-        hit = _passed(ties, doc)
+        hit = _passed(ties, doc, lots)
         if hit is None or hit[0].kind == "stored":
             continue
         rule, got = hit
@@ -1070,10 +1085,10 @@ def parcel_rows(ties: Ties) -> Iterator[Row]:
                 evidence = {"rule": f"county_guide.{rule.id}@{guide.version}", "key": key,
                             "parcel_source_id": source, "part_of_parcel": got.part}  # fmt: skip
                 yield {"instrument_uid": doc.uid, "parcel_uid": parcel,
-                       "method": METHODS[rule.kind], "evidence": evidence}  # fmt: skip
+                       "method": rule.method(lots), "evidence": evidence}  # fmt: skip
 
 
-def paper_rows(ties: Ties) -> Iterator[Row]:
+def paper_rows(ties: Ties, lots: bool) -> Iterator[Row]:
     guide, library = ties.guide, ties.library
     printed = [c for c in guide.citations if c.document and guide.ref_links.get(c.id)]
     for doc in ties.docs if printed else ():
@@ -1083,7 +1098,7 @@ def paper_rows(ties: Ties) -> Iterator[Row]:
             for to in cited.found if cited else ():
                 scope = None
                 if cited and cited.ref_type == "partial_release":
-                    hit = _passed(ties, doc)
+                    hit = _passed(ties, doc, lots)
                     scope = hit[1].parcels[0] if hit and len(hit[1].parcels) == 1 else None
                     if scope is None:
                         continue
@@ -1098,8 +1113,9 @@ def outputs(con: duckdb.DuckDBPyConnection, lake: Path, guide: Guide) -> dict[st
     out: dict[str, list[Row]] = {"instrument_parcel": [], "instrument_ref": []}
     if not any((*guide.links.values(), *guide.ref_links.values())):
         return out
-    ties = build(con, lake, guide)
-    out = {"instrument_parcel": list(parcel_rows(ties)), "instrument_ref": list(paper_rows(ties))}
+    ties, lots = build(con, lake, guide), lots_approved()
+    out = {"instrument_parcel": list(parcel_rows(ties, lots)),
+           "instrument_ref": list(paper_rows(ties, lots))}  # fmt: skip
     key = {"instrument_parcel": "instrument_uid", "instrument_ref": "from_uid"}
     con.execute("CREATE OR REPLACE TEMP TABLE cg_tied (uid VARCHAR)")
     con.execute("INSERT INTO cg_tied SELECT unnest(?)",

@@ -48,12 +48,13 @@ ties:
 citations:
   - {id: stored, stored: true}
 checks: []
-# Counts below: the tuning half (even files). Shares of a kind of paper are of the 120 spread files, the others of all loaded files.
+# Counts below: the tuning half (even files); shares by number of files, the age of cited loans and the order of lots: both halves.
 not_possible:
   - what: a lot that no numbered deed prints
     why: >-
       the more of the index is read, the fewer. 1,259 of 2,541 mortgages print a plat and a lot that no loaded deed has. With 136 files 31.7 of 100
-      mortgages are tied, with 372 files 35.2; the index has 2,533 files
+      mortgages are tied, with 372 files 35.2; the index has 2,533 files. Where the parcel numbers of a plat run with its lots, a lot between two
+      known ones can be counted out (right on 2,327 of 2,345): 430 more of 5,001 mortgages, but no rule of the format does it
   - what: farm land (Section, Twp, Range and Lt, or Survey and Lt)
     why: >-
       a farm lot is a large tract cut into many parcels: two numbered deeds of one farm lot name the same parcel 23 times in 100. 312 of 2,541

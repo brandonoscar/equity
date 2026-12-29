@@ -697,6 +697,37 @@ def test_a_number_built_from_a_printed_lot_waits_for_the_owner(
         assert len(list((lake / REC / "instrument_parcel").glob(cg.FILE))) == n
 
 
+def test_lots_are_written_once_the_owner_has_approved_them(tmp_path: Path, config: Path) -> None:
+    lake = tmp_path / "lake"
+    _roll(lake, [_parcel("1"), _parcel("2")])
+    _part(lake, REC, "instrument", [
+        _doc("a", "Elm lot 7 Parcel: 1"), _doc("b", "Elm lot 7"),
+        _doc("c", "Elm lot 8")])  # fmt: skip
+    links = {"DEED": {"verdict": "links"}}
+    _write_guide(config, [NUMBER, LOT], measured={"ties": {"printed": links, "lot": links}})
+    out = lake / REC / "instrument_parcel" / cg.FILE
+
+    def written() -> list[tuple[Any, ...]]:
+        cg.run(lake, [REC], log=lambda _: None)
+        sql = f"SELECT instrument_uid, parcel_uid, method FROM '{out}' ORDER BY ALL"
+        return duckdb.connect().execute(sql).fetchall()
+
+    number = ("a", "99001-1", "index_parcel_id")
+    assert written() == [number]
+    (config / cg.LOT_RULE).write_text("approved: null\n")
+    assert written() == [number]
+    (config / cg.LOT_RULE).write_text("approved: 2027-01-04\n")
+    assert written() == [number, ("b", "99001-1", "legal_desc_rule")]
+    (config / cg.LOT_RULE).write_text("approved: yes\n")  # a word is no day
+    with pytest.raises(cg.GuideError, match="must be a day"):
+        cg.lots_approved()
+
+
+def test_the_owner_has_not_approved_lots_yet() -> None:
+    """Whoever changes this changes what is loaded: only with the owner's word."""
+    assert not cg.lots_approved()
+
+
 def test_a_measured_citation_writes_the_paper_it_ends(tmp_path: Path, config: Path) -> None:
     lake = tmp_path / "lake"
     _roll(lake, [_parcel("1"), _parcel("2")])
