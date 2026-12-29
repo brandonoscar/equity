@@ -1,0 +1,181 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 83686,
+   "PROPERTY_ADDRESS": "",
+   "PROPERTY_ZIP": "",
+   "Parcel_Num": "040150200",
+   "TAXPAYER_NAME": "TESTOWNER F57A0C"
+  },
+  {
+   "OBJECTID": 83689,
+   "PROPERTY_ADDRESS": "",
+   "PROPERTY_ZIP": "",
+   "Parcel_Num": "040150300",
+   "TAXPAYER_NAME": "TESTOWNER 829EB7"
+  },
+  {
+   "OBJECTID": 83691,
+   "PROPERTY_ADDRESS": "",
+   "PROPERTY_ZIP": "",
+   "Parcel_Num": "040150400",
+   "TAXPAYER_NAME": "TESTOWNER 249B94"
+  },
+  {
+   "OBJECTID": 83692,
+   "PROPERTY_ADDRESS": "",
+   "PROPERTY_ZIP": "",
+   "Parcel_Num": "010010100",
+   "TAXPAYER_NAME": "TESTOWNER 28DA14"
+  },
+  {
+   "OBJECTID": 83693,
+   "PROPERTY_ADDRESS": "",
+   "PROPERTY_ZIP": "",
+   "Parcel_Num": "040150500",
+   "TAXPAYER_NAME": "TESTOWNER 28DA14"
+  },
+  {
+   "OBJECTID": 83694,
+   "PROPERTY_ADDRESS": "",
+   "PROPERTY_ZIP": "",
+   "Parcel_Num": "010010200",
+   "TAXPAYER_NAME": "TESTOWNER 8AF824"
+  },
+  {
+   "OBJECTID": 83695,
+   "PROPERTY_ADDRESS": "",
+   "PROPERTY_ZIP": "",
+   "Parcel_Num": "010010300",
+   "TAXPAYER_NAME": "TESTOWNER A55BC6"
+  },
+  {
+   "OBJECTID": 83696,
+   "PROPERTY_ADDRESS": "",
+   "PROPERTY_ZIP": "",
+   "Parcel_Num": "040150510",
+   "TAXPAYER_NAME": "TESTOWNER 28DA14"
+  },
+  {
+   "OBJECTID": 83697,
+   "PROPERTY_ADDRESS": "3781 TEST ST",
+   "PROPERTY_ZIP": "56557",
+   "Parcel_Num": "010010400",
+   "TAXPAYER_NAME": "TESTOWNER 417AF3"
+  },
+  {
+   "OBJECTID": 83698,
+   "PROPERTY_ADDRESS": "",
+   "PROPERTY_ZIP": "",
+   "Parcel_Num": "040150600",
+   "TAXPAYER_NAME": "TESTOWNER 1836FB"
+  },
+  {
+   "OBJECTID": 83699,
+   "PROPERTY_ADDRESS": "",
+   "PROPERTY_ZIP": "",
+   "Parcel_Num": "010010500",
+   "TAXPAYER_NAME": "TESTOWNER 417AF3"
+  },
+  {
+   "OBJECTID": 83700,
+   "PROPERTY_ADDRESS": "",
+   "PROPERTY_ZIP": "",
+   "Parcel_Num": "010010600",
+   "TAXPAYER_NAME": "TESTOWNER 28DA14"
+  },
+  {
+   "OBJECTID": 83701,
+   "PROPERTY_ADDRESS": "",
+   "PROPERTY_ZIP": "",
+   "Parcel_Num": "010020100",
+   "TAXPAYER_NAME": "TESTOWNER FDE7FF"
+  },
+  {
+   "OBJECTID": 83702,
+   "PROPERTY_ADDRESS": "",
+   "PROPERTY_ZIP": "",
+   "Parcel_Num": "010020200",
+   "TAXPAYER_NAME": "TESTOWNER 7D2701"
+  },
+  {
+   "OBJECTID": 83703,
+   "PROPERTY_ADDRESS": "",
+   "PROPERTY_ZIP": "",
+   "Parcel_Num": "010020300",
+   "TAXPAYER_NAME": "TESTOWNER 7D2701"
+  },
+  {
+   "OBJECTID": 83704,
+   "PROPERTY_ADDRESS": "",
+   "PROPERTY_ZIP": "",
+   "Parcel_Num": "010020400",
+   "TAXPAYER_NAME": "TESTOWNER 28DA14"
+  },
+  {
+   "OBJECTID": 83705,
+   "PROPERTY_ADDRESS": "",
+   "PROPERTY_ZIP": "",
+   "Parcel_Num": "010020500",
+   "TAXPAYER_NAME": "TESTOWNER 28DA14"
+  },
+  {
+   "OBJECTID": 83706,
+   "PROPERTY_ADDRESS": "",
+   "PROPERTY_ZIP": "",
+   "Parcel_Num": "010030100",
+   "TAXPAYER_NAME": "TESTOWNER 7D2701"
+  },
+  {
+   "OBJECTID": 83707,
+   "PROPERTY_ADDRESS": "",
+   "PROPERTY_ZIP": "",
+   "Parcel_Num": "010030200",
+   "TAXPAYER_NAME": "TESTOWNER 7D2701"
+  },
+  {
+   "OBJECTID": 83708,
+   "PROPERTY_ADDRESS": "",
+   "PROPERTY_ZIP": "",
+   "Parcel_Num": "010030300",
+   "TAXPAYER_NAME": "TESTOWNER B41119"
+  },
+  {
+   "OBJECTID": 83709,
+   "PROPERTY_ADDRESS": "",
+   "PROPERTY_ZIP": "",
+   "Parcel_Num": "010030400",
+   "TAXPAYER_NAME": "TESTOWNER B41119"
+  },
+  {
+   "OBJECTID": 83710,
+   "PROPERTY_ADDRESS": "",
+   "PROPERTY_ZIP": "",
+   "Parcel_Num": "010030500",
+   "TAXPAYER_NAME": "TESTOWNER 28DA14"
+  },
+  {
+   "OBJECTID": 83711,
+   "PROPERTY_ADDRESS": "",
+   "PROPERTY_ZIP": "",
+   "Parcel_Num": "010040100",
+   "TAXPAYER_NAME": "TESTOWNER 7D2701"
+  },
+  {
+   "OBJECTID": 83712,
+   "PROPERTY_ADDRESS": "",
+   "PROPERTY_ZIP": "",
+   "Parcel_Num": "010040200",
+   "TAXPAYER_NAME": "TESTOWNER 7D2701"
+  },
+  {
+   "OBJECTID": 83713,
+   "PROPERTY_ADDRESS": "",
+   "PROPERTY_ZIP": "",
+   "Parcel_Num": "010040300",
+   "TAXPAYER_NAME": "TESTOWNER 5FCFC3"
+  }
+ ],
+ "layer": "https://services8.arcgis.com/eORKbx5CWReJmkoa/arcgis/rest/services/TaxParcels/FeatureServer/0",
+ "where": "(TAXPAYER_NAME IS NOT NULL AND TAXPAYER_NAME <> '' AND (OWNER_NAME IS NULL OR OWNER_NAME = '' OR OWNER_NAME = TAXPAYER_NAME)) AND (1=1)"
+}

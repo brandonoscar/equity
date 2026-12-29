@@ -1,0 +1,41 @@
+source_id: il.lawrence.parcels
+state: IL
+# Lawrence County (IL) parcels: hosted feature layer 'Parcels' (layer 0 of the Parcels service)
+# in the ArcGIS Online org that holds the county's REACH data (urlKey LC51, item
+# 322ffae3efc847c4974de97a5d146e36, tagged reach / bha), the data source of the REACH Assessor
+# Map that Bruce Harris & Associates (BHA) runs for the county at lawrence-il.bhamaps.com, which
+# the county Supervisor of Assessments page links. Data last edited 2026-10-02. 14,914 rows on
+# 2026-12-15, Owner filled on 14,641: owner, site address and property use.
+# GISPin (the dashed PIN, '01-32-300-005') is on every owner row and repeats (14,617 distinct;
+# split and multipart shapes): the lowest OBJECTID row wins. The 273 polygons without an owner
+# have no IndexNumber either; only owner rows are read (the filter), so no parcel loses its
+# owner to a nameless shape. IndexNumber ('08-001-017-00', the older township index number,
+# also 14,617 distinct) is not the key.
+# Owner vs taxpayer: Owner is the owner of record; BillingName (the tax-bill name) differs from
+# it on 2,059 owner rows, so BillingName is never an owner and is not mapped. BillingAddress is
+# the taxpayer's address, not the owner's, and is not mapped either.
+layer_url: https://services2.arcgis.com/AtoBX9sHdZu4i3gx/arcgis/rest/services/Parcels/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "101"}
+filter: "Owner IS NOT NULL AND Owner <> ''"
+fields:
+  parcel_id: GISPin
+  owner1: Owner          # whole owner line ('A & B'); 9 rows carry a care-of or ATTN part, kept as published (no other owner field)
+  # SiteAddress is street, city, state and ZIP in one string with no comma between street and
+  # city ('NUMBER STREET CITY IL ZIP' on 14,553 owner rows; 8,150 start with a house number,
+  # none with 0, the rest name only the road), so the adapter keeps it whole as the street line
+  # (as in il.iroquois.parcels).
+  situs_full: SiteAddress
+  situs_state: {const: IL}
+  # 'Residential with Dwelling', 'Farmland without Buildings', 'Exempt' ... PropertyUseCode
+  # (the Illinois class as a number, 21, 11 ...) is a float field and is not mapped.
+  land_use_desc: PropertyUse
+value_basis: "LandValue, FarmlandValue, BuildingValue, FarmBuildingValue and TotalAssessedValue (assessed values) are present but the layer has no tax-year or assessment-year field, so no values or tax_year are mapped and no assessment facts are emitted. Deed fields are not mapped: Book / Page / Document name a recorded document, but DocumentType is free text with 240 values (WD 6,261, QCD 1,867, TD, TRUSTEE, EXECUTOR, AFFIDAVIT ...; blank on 3,154), so the reference is not always a deed (156 are AFFIDAVIT and similar), Document mixes formats ('0049,790', '00114,414', '2025...'), and LastSaleDate is a sale date with no recording date that runs to the year 8203 (5 later than 2026-12-15), while 421 sale dates have no book or document at all. LastSalePrice, Township, ParcelDescription (legal) and the acreage fields are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=322ffae3efc847c4974de97a5d146e36
+  summary: "Lawrence County, Illinois parcels on ArcGIS Online (org urlKey LC51, hosted feature service Parcels, item 322ffae3efc847c4974de97a5d146e36, snippet about REACH popups, tagged reach / bha), public, query and extract, free, no login, token or fee; the data source of the BHA REACH Assessor Map lawrence-il.bhamaps.com (AGOL experience f60b983e) that the county Supervisor of Assessments page (lawrencecounty.illinois.gov) links as 'Lawrence County GIS'. No licenseInfo, accessInformation or description on the item and no description or copyrightText on the layer (read 2026-12-15); the assessor page lists a generic 'Fees' link but no GIS data-sale, redistribution or bulk-use wording (research notes county_check27.md). lawrencecounty.illinois.gov/llms.txt 404, lawrence-il.bhamaps.com/llms.txt 403. services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); lawrencecounty.illinois.gov/robots.txt 404 (no rules); lawrence-il.bhamaps.com/robots.txt 403 (no rules)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

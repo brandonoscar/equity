@@ -1,0 +1,181 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "PID": "0183300008001000",
+   "PartyName": "TESTOWNER F97F29 CORP",
+   "PropTypeCo": "A",
+   "PropTypeDe": "Agricultural Use"
+  },
+  {
+   "FID": 2,
+   "PID": "0172602009011000",
+   "PartyName": "TESTOWNER 7BE0F7",
+   "PropTypeCo": "R",
+   "PropTypeDe": "Residential"
+  },
+  {
+   "FID": 3,
+   "PID": "0110100000001000",
+   "PartyName": "TESTOWNER 9218C2",
+   "PropTypeCo": "A",
+   "PropTypeDe": "Agricultural Use"
+  },
+  {
+   "FID": 4,
+   "PID": "0110100000002000",
+   "PartyName": "TESTOWNER 146188",
+   "PropTypeCo": "A",
+   "PropTypeDe": "Agricultural Use"
+  },
+  {
+   "FID": 5,
+   "PID": "0183300009001000",
+   "PartyName": "TESTOWNER F97F29 CORP",
+   "PropTypeCo": "A",
+   "PropTypeDe": "Agricultural Use"
+  },
+  {
+   "FID": 6,
+   "PID": "0172602009012000",
+   "PartyName": "TESTOWNER 6113B0",
+   "PropTypeCo": "R",
+   "PropTypeDe": "Residential"
+  },
+  {
+   "FID": 7,
+   "PID": "0110100000003000",
+   "PartyName": "TESTOWNER 0245AD",
+   "PropTypeCo": "A",
+   "PropTypeDe": "Agricultural Use"
+  },
+  {
+   "FID": 8,
+   "PID": "0183300009003000",
+   "PartyName": "TESTOWNER D640B2",
+   "PropTypeCo": "A",
+   "PropTypeDe": "Agricultural Use"
+  },
+  {
+   "FID": 9,
+   "PID": "0172602009013000",
+   "PartyName": "TESTOWNER DC7F25",
+   "PropTypeCo": "V",
+   "PropTypeDe": "Vacant"
+  },
+  {
+   "FID": 10,
+   "PID": "0110100000004000",
+   "PartyName": "TESTOWNER C7401D",
+   "PropTypeCo": "A",
+   "PropTypeDe": "Agricultural Use"
+  },
+  {
+   "FID": 11,
+   "PID": "0183300009004000",
+   "PartyName": "TESTOWNER 4C1500",
+   "PropTypeCo": "E",
+   "PropTypeDe": "Exempt"
+  },
+  {
+   "FID": 12,
+   "PID": "0183300010001000",
+   "PartyName": "TESTOWNER D640B2",
+   "PropTypeCo": "A",
+   "PropTypeDe": "Agricultural Use"
+  },
+  {
+   "FID": 13,
+   "PID": "0183300011001000",
+   "PartyName": "TESTOWNER D640B2",
+   "PropTypeCo": "A",
+   "PropTypeDe": "Agricultural Use"
+  },
+  {
+   "FID": 14,
+   "PID": "0183400000001000",
+   "PartyName": "TESTOWNER C34DB0",
+   "PropTypeCo": "A",
+   "PropTypeDe": "Agricultural Use"
+  },
+  {
+   "FID": 15,
+   "PID": "0183400000002000",
+   "PartyName": "TESTOWNER BF7285",
+   "PropTypeCo": "A",
+   "PropTypeDe": "Agricultural Use"
+  },
+  {
+   "FID": 16,
+   "PID": "0183400000003000",
+   "PartyName": "TESTOWNER 6CFD0A",
+   "PropTypeCo": "A",
+   "PropTypeDe": "Agricultural Use"
+  },
+  {
+   "FID": 17,
+   "PID": "0183400000004000",
+   "PartyName": "TESTOWNER A7CBCB",
+   "PropTypeCo": "A",
+   "PropTypeDe": "Agricultural Use"
+  },
+  {
+   "FID": 18,
+   "PID": "0183400000005000",
+   "PartyName": "TESTOWNER A20833",
+   "PropTypeCo": "A",
+   "PropTypeDe": "Agricultural Use"
+  },
+  {
+   "FID": 19,
+   "PID": "0183400000006000",
+   "PartyName": "TESTOWNER A20833",
+   "PropTypeCo": "F",
+   "PropTypeDe": "Farm Homesite"
+  },
+  {
+   "FID": 20,
+   "PID": "0183400000007000",
+   "PartyName": "TESTOWNER 893FED",
+   "PropTypeCo": "A",
+   "PropTypeDe": "Agricultural Use"
+  },
+  {
+   "FID": 21,
+   "PID": "0183400000008000",
+   "PartyName": "TESTOWNER 893FED",
+   "PropTypeCo": "A",
+   "PropTypeDe": "Agricultural Use"
+  },
+  {
+   "FID": 22,
+   "PID": "0320900000001000",
+   "PartyName": "TESTOWNER E697E6",
+   "PropTypeCo": "E",
+   "PropTypeDe": "Exempt"
+  },
+  {
+   "FID": 23,
+   "PID": "0183400000009000",
+   "PartyName": "TESTOWNER 5E5162",
+   "PropTypeCo": "A",
+   "PropTypeDe": "Agricultural Use"
+  },
+  {
+   "FID": 24,
+   "PID": "0183400000011000",
+   "PartyName": "TESTOWNER 925F8B LLC",
+   "PropTypeCo": "A",
+   "PropTypeDe": "Agricultural Use"
+  },
+  {
+   "FID": 25,
+   "PID": "0183400000012000",
+   "PartyName": "TESTOWNER 925F8B LLC",
+   "PropTypeCo": "A",
+   "PropTypeDe": "Agricultural Use"
+  }
+ ],
+ "layer": "https://services9.arcgis.com/yGerJCngvNpaN2km/arcgis/rest/services/CloudCoKS_ParcelsOpenRecords/FeatureServer/0",
+ "where": "1=1"
+}
