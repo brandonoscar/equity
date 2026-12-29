@@ -1471,6 +1471,7 @@ sources:
   id.valley.pending_tax_deeds: tax_delinquency
   ak.kodiak_island.delinquent_property_tax: tax_delinquency
   ca.orange.delinquent_parcels: tax_delinquency
+  ks.wyandotte.tax_sale_eligible: tax_delinquency
   pa.schuylkill.repository_parcels: tax_delinquency
   # special assessments and utility liens on the tax roll (only Linn IA's current list
   # is in a match run: the others are past years' rolls that do not show later payment)

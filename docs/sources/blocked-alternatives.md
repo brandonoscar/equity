@@ -631,8 +631,9 @@ reproducing the 2026 edition without written permission. The rest, and why not:
 
 ## County-run map servers already in use, searched for debt layers (checked 2026-12-29)
 
-513 map servers named in this project's configs and source notes, read only as service lists;
-27 bar the path or a Claude agent in robots.txt and were not opened. Of the services with a
+513 map servers named in this project's configs and source notes, read only as service lists:
+368 listed services, 117 listed none or did not answer, 27 bar the path or a Claude agent in
+robots.txt and were not opened, and one was not reached. Of the services with a
 debt word in the name, four are built: `la.terrebonne.adjudicated_properties`,
 `la.st_bernard.adjudicated_properties`, `ca.orange.delinquent_parcels` and
 `pa.schuylkill.repository_parcels`. The rest, and why not:
@@ -648,3 +649,18 @@ debt word in the name, four are built: `la.terrebonne.adjudicated_properties`,
 | Carbon PA repository 2022, New Castle DE sheriff sales 2018, Butler KS 2018, Newport News VA Hilton | old, or a part of a list already held |
 | Schuylkill PA repository sales 2020 to 2024 | finished sales, no debt left |
 | Wyandotte KS, Shasta CA, DeKalb GA surplus | need a login (left alone) |
+
+### Layer names inside county map services, 2026-12-29
+
+The search above read service names only. This one read the layer names inside 5,177 parcel, tax,
+housing and planning services on 382 of those servers. Only one debt list was new:
+`ks.wyandotte.tax_sale_eligible`. The other debt-named layers are held already or are out:
+
+| Layer | Finding |
+|---|---|
+| Craven NC, Baton Rouge LA, West Virginia (statewide), Trumbull OH, Pitt NC, Guilford NC, Newport News VA, DC, Stark OH, St. Louis MO, Augusta GA | held, some under another service address |
+| DeKalb GA `DelinquentTax`, Lexington SC `DelinquentTaxParcels_2023`, Troy OH `DelinquentProperties`, St. Mary's MD `Tax_Sale` | the county's own newer list is held |
+| Iron UT `Tax_Sale_2026_Parcels` (81, $76,821), Carbon PA 2019 and 2022 lists, Luzerne PA February 2023 sheriff sale (135) | small or past; the county's current balances or later lists are held |
+| Bemidji MN `Unpaid Connection Charges` (190) | charges due if a lot connects or is annexed, not past-due debts |
+| Greene MO delinquent lists | the lists bar any use the Collector has not authorized |
+| Utah County UT excess-fund lists (2014 to 2024) | not loaded: the site allows copying "for personal or informational use"; owner decision |

@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (3750). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (3751). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -28,7 +28,7 @@ Cost model as the source rows state it: free (3750). Adapters never log in or pa
 | ID | 44 | 15 | 20 | 1 | parcels (6), recorder (7), sales (3), court (1), tax (1), other (2) | parcels (1) |
 | IL | 102 | 72 | 142 | 6 | parcels (71), recorder (8), sales (17), court (4), tax (22), liens (3), other (17) | sales (1), other (5) |
 | IN | 92 | 13 | 22 | 5 | parcels (4), sales (3), court (4), tax (8), other (3) | parcels (2), sales (1), tax (2) |
-| KS | 105 | 35 | 47 | 2 | parcels (31), recorder (1), sales (5), court (1), tax (9) | tax (1), other (1) |
+| KS | 105 | 35 | 48 | 2 | parcels (31), recorder (1), sales (5), court (1), tax (10) | tax (1), other (1) |
 | KY | 120 | 14 | 34 | 3 | parcels (13), recorder (3), sales (5), court (4), tax (5), liens (3), other (1) | tax (2), other (1) |
 | LA | 64 | 22 | 54 | 0 | parcels (19), sales (13), court (2), tax (6), liens (1), other (13) | — |
 | MA | 14 | 8 | 26 | 4 | sales (1), tax (21), liens (1), other (3) | parcels (1), sales (1), tax (2) |
@@ -1101,6 +1101,7 @@ Cost model as the source rows state it: free (3750). Adapters never log in or pa
 | Woodson County | 20207 | Tax | `ks.woodson.delinquent_real_estate` | html | free | every 168 h, rebuild |  |  |  |  |  |
 | Wyandotte County | 20209 | Parcels / owners | `ks.wyandotte.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Wyandotte County | 20209 | Tax | `ks.wyandotte.tax_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
+| Wyandotte County | 20209 | Tax | `ks.wyandotte.tax_sale_eligible` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 
 ## KY
 
