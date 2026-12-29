@@ -52,7 +52,7 @@ surplus: {sale_type: tax_deed, holder: county, winning_bid: bid}
 parties:
   - {role: other, name: owner}
   - {role: other, const: Camden County Tax Commissioner, person_names: false}
-parcel: {kind: pin, field: map_parcel, county_fips: "13039", rewrite: [{pattern: '^([0-9]{3}) ([A-Z])\b', replace: '\1\2'}, {pattern: '[ -]+', replace: '-'}]}
+parcel: {kind: pin, field: map_parcel, county_fips: "13039", rewrite: {pattern: '^(\w+)[ -]+(\w+)(?:[ -]+(\w+))?$', replace: '\1\2\3'}}   # as ga.camden.parcels writes them
 terms:
   url: https://www.camdencountyga.gov/1195/Excess-Funds
   summary: "Camden County GA Tax Commissioner's excess funds list, a free PDF linked from the county's Excess Funds page; no login, CAPTCHA or fee. The site's privacy policy covers what visitors post and states no limit on reuse or automated access. robots.txt allows /DocumentCenter/ and asks for a crawl delay of 10 to 20 seconds, kept here."
