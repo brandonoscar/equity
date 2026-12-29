@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (3752). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (3754). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -32,7 +32,7 @@ Cost model as the source rows state it: free (3752). Adapters never log in or pa
 | KY | 120 | 14 | 34 | 3 | parcels (13), recorder (3), sales (5), court (4), tax (5), liens (3), other (1) | tax (2), other (1) |
 | LA | 64 | 22 | 54 | 0 | parcels (19), sales (13), court (2), tax (6), liens (1), other (13) | — |
 | MA | 14 | 8 | 26 | 4 | sales (1), tax (21), liens (1), other (3) | parcels (1), sales (1), tax (2) |
-| MD | 24 | 20 | 50 | 7 | parcels (14), sales (2), court (2), tax (15), liens (1), other (16) | parcels (1), sales (3), liens (1), other (2) |
+| MD | 24 | 20 | 52 | 7 | parcels (14), sales (2), court (2), tax (17), liens (1), other (16) | parcels (1), sales (3), liens (1), other (2) |
 | ME | 16 | 10 | 24 | 25 | parcels (1), sales (6), tax (16), other (1) | parcels (24), sales (1) |
 | MI | 83 | 45 | 81 | 3 | parcels (43), recorder (1), sales (15), court (1), tax (11), liens (1), other (9) | parcels (2), other (1) |
 | MN | 87 | 44 | 84 | 8 | parcels (26), recorder (1), sales (11), court (7), tax (15), liens (19), other (5) | parcels (2), sales (1), tax (3), other (2) |
@@ -1292,6 +1292,7 @@ Cost model as the source rows state it: free (3752). Adapters never log in or pa
 | Montgomery County | 24031 | Other | `md.montgomery.master_electricians` | api | free | by hand |  |  |  |  |  |
 | Prince George's County | 24033 | Parcels / owners | `md.prince_georges.parcels` | api | free | by hand |  |  |  |  |  |
 | Prince George's County | 24033 | Court cases | `md.prince_georges.foreclosures` | api | free | every 168 h, rebuild |  |  |  |  |  |
+| Prince George's County | 24033 | Tax | `md.prince_georges.tax_sale_2026` | bulk | free | every 8760 h, rebuild |  |  |  |  |  |
 | Queen Anne's County | 24035 | Parcels / owners | `md.queen_annes.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Queen Anne's County | 24035 | Other | `md.queen_annes.excess_funds` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | St. Mary's County | 24037 | Parcels / owners | `md.st_marys.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1299,6 +1300,7 @@ Cost model as the source rows state it: free (3752). Adapters never log in or pa
 | Washington County | 24043 | Parcels / owners | `md.washington.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Washington County | 24043 | Tax | `md.washington.tax_sale_2026` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Wicomico County | 24045 | Parcels / owners | `md.wicomico.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Wicomico County | 24045 | Tax | `md.wicomico.tax_sale_2026` | bulk | free | every 8760 h, rebuild |  |  |  |  |  |
 | Worcester County | 24047 | Other | `md.worcester.excess_proceeds` | bulk | free | every 168 h, listing |  |  |  |  |  |
 
 ## ME

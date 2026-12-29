@@ -497,6 +497,8 @@ sources:
   ma.wareham.tax_takings: tax_lien
   md.cecil.tax_sale_2026: tax_lien
   md.anne_arundel.tax_sale_2026: tax_lien
+  md.prince_georges.tax_sale_2026: tax_lien
+  md.wicomico.tax_sale_2026: tax_lien
   md.anne_arundel.tax_liens_remaining: tax_lien
   md.calvert.tax_sale_2026: tax_lien
   md.dorchester.tax_sale_2026: tax_lien

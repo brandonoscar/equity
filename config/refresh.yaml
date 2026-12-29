@@ -1092,6 +1092,7 @@ rules:
     mode: rebuild
   # Maryland county tax sale lists: one sale a year (May or June), a new file each year.
   - match: [md.anne_arundel.tax_sale_2026, md.anne_arundel.tax_liens_remaining,
+            md.prince_georges.tax_sale_2026, md.wicomico.tax_sale_2026,
             md.calvert.tax_sale_2026, md.caroline.tax_sale_2026, md.cecil.tax_sale_2026,
             md.dorchester.tax_sale_2026, md.howard.tax_sale_2026, md.allegany.tax_liens_2026]
     every_hours: 8760

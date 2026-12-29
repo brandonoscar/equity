@@ -37,6 +37,7 @@ instructions. This is planning material, not legal advice.
 |---|---|---|---|---|
 | 1 | Connecticut Department of Revenue Services | The current 90-day delinquency list | Statewide, names, addresses, tax type and amount; public by statute | Free (by e-mail) |
 | 2 | Mississippi Department of Revenue | An extract of the State Tax Lien Registry | Every state tax lien enrolled since 2015-01-01; online only one name at a time | Not stated; MS may price data by commercial value |
+| 2a | Pennsylvania Department of Revenue | The current Tax Lien Publication List | Every state tax lien the department files with a county prothonotary: name, last known city and county, amount, docket number and docket date; updated monthly | Not stated; ask for an estimate |
 | 3 | West Virginia county clerks | Judgment lien and lien indexes | WV's 2015 FOIA amendment bars search and retrieval fees | Copy costs only |
 | 4 | Georgia superior court clerks (start with Fulton, Cobb, DeKalb, Gwinnett) | Flat-file export of the lien and judgment index | O.C.G.A. 50-18-71 requires export from existing programs in flat-file form; GSCCCA statewide is paid | Copy or programming cost, estimate first |
 | 5 | Florida clerks: Pinellas, Orange, Duval | Official records index export (judgments, liens, satisfactions) | Florida's records law is broad; these three have no free bulk feed in the repo | Clerks quote case by case |
@@ -71,6 +72,28 @@ instructions. This is planning material, not legal advice.
 - **Note.** Mississippi agencies may charge fees reflecting a record's commercial value; ask for
   an estimate.
 - **Source id when delivered:** `ms.dor.tax_liens`.
+
+## 2a. Pennsylvania DOR Tax Lien Publication List
+
+- **What it is.** The department publishes every state tax lien it files with a county
+  prothonotary, updated monthly, on myPATH ("Lien Publication").
+  ([PA Tax Liens](https://www.pa.gov/agencies/revenue/tax-compliance/pa-tax-liens))
+- **Why a request.** `mypath.pa.gov/robots.txt` disallows every path (read 2026-12-29), so the
+  list is not read by program. The amounts are the original lien amounts, not today's balance.
+- **Legal basis.** Pennsylvania Right-to-Know Law, 65 P.S. 67.101 and following. Send it to the
+  department's open-records officer; recheck the address and form on pa.gov first.
+- **Draft.**
+
+  > Subject: Right-to-Know request: Tax Lien Publication List
+  >
+  > We request an electronic copy of the current Pennsylvania Tax Lien Publication List as the
+  > department publishes it on myPATH: for each lien, the taxpayer's name, city, county and
+  > state, lien amount, docket number and docket date. A CSV or spreadsheet is preferred. If
+  > there is a fee, please send an estimate before processing.
+  >
+  > [Company name, business address, phone, e-mail]
+
+- **Source id when delivered:** `pa.dor.tax_liens`.
 
 ## 3. West Virginia county clerks
 

@@ -667,3 +667,17 @@ not finished. Only one debt list was new:
 | Utah County UT excess-fund lists (2014 to 2024) | not loaded: the site allows copying "for personal or informational use"; the owner chose on 2026-12-29 to skip them |
 | Weld CO county-held lien list (monthly workbook) | the site's notice: using its information "for personal or commercial purposes is prohibited" |
 | Union NC, Baltimore County MD, Scott IA, Chatham NC, Kings and Madera CA, Carver MN tax sale pages | a bot wall answers instead of the page; not retried |
+| Pennsylvania DOR Tax Lien Publication List (every state tax lien, statewide, monthly) | `mypath.pa.gov/robots.txt` disallows every path (read 2026-12-29); a ready letter is in `docs/records_request_kit.md` |
+| Blount TN and Greene GA excess funds | the county gives its list by request only, or a law firm holds it |
+| Levy FL tax deed surplus | robots.txt bars Claude by name |
+| Newton and Walton GA excess funds | a bot wall answers instead of the page; not retried |
+| Bartow GA (2020) and Habersham GA (2019) excess funds | the lists still posted are past the five years after which Georgia moves the money to the State |
+| Montgomery TX delinquent tax roll (`mctotx.org`, Conroe; whole county, refreshed 2026-12-25) | the tax office's own site has no limits, but its files sit on `cms2.revize.com`, whose robots.txt allows PDF and Word files and disallows the rest, spreadsheets included (read 2026-12-29). A person can download "Delinquent Tax Roll - Summary" from the Property Tax Forms & Downloads page |
+| Brazoria TX weekly delinquent roll (`brazoriacountytx.gov`) | the county's terms (updated 2026-09-16, clause 1(g)) bar any robot, scraper or manual process from extracting or copying data |
+| Fort Bend TX "Weekly Delinquent File" | open (no robots or terms limit), but not late debt: all 451,092 rows of the 2026-11-16 file are 2026 bills due by 2027-02-01. Look again in March 2027 |
+| Washoe NV delinquent list 2025-26 (`washoecounty.gov/treas/files/`) | the file answers 404 (2026-12-29); the county posts a new one each spring (NRS 361.565) |
+| Warren OH delinquent tax list, Honolulu HI, Collier and Pinellas FL, Macomb MI | robots.txt bars Claude, by name or with every robot |
+| Contra Costa CA, Manatee FL excess lists | a bot wall answers instead of the page; not retried |
+| Galveston and Nueces TX, Leon FL, Providence RI, Sumner TN | the server answers 403 to us; not retried |
+| Kern CA tax sale list and report of sale | the tax collector's site is open, but the policy it links to is on `kerncounty.com`, which refuses us, so its terms could not be read; the files were not opened |
+| Davis UT 2026 tax sale results | open; minutes of a sale of a few parcels, sale prices only and no surplus stated: not built |
