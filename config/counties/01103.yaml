@@ -13,7 +13,7 @@ county: {constant: "103"}
 fields:
   parcel_id: PID         # '0207364003083000'; PIN is the account key
   owner1: Owner
-  # Owner2 is mostly a care-of line ('C/O LINDA HOLMES'), so it is not mapped as owner2.
+  # Owner2 is mostly a care-of line ('C/O ANN TESTOWNER'), so it is not mapped as owner2.
   mail_line1: MailAdd1
   mail_line2: MailAdd2
   mail_city: MailCity

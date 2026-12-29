@@ -12,7 +12,7 @@ min_interval_s: 1.0
 county: {constant: "033"}
 fields:
   parcel_id: ACCOUNT     # 'R300814' tax account (MapNum '34050700000408' is the map + taxlot)
-  owner1: NAME           # 'AHLF REVOCABLE TRUST, JOHN J & CAROL J'
+  owner1: NAME           # 'TESTOWNER REVOCABLE TRUST, BOB J & ANN J'
   mail_line1: ADDR1
   mail_line2: ADDR2      # ADDR3 (blank on sampled rows) is not mapped
   mail_city: City

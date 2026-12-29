@@ -16,7 +16,7 @@ fields:
   mail_line1: py_address # the street line only: the layer has no owner city, state or ZIP
   land_use_code: land_state_cd   # Comptroller state property category (e.g. F1 commercial)
   land_use_desc: land_type_desc
-value_basis: "market_value is present (appraised_val / assessed_val are null on sampled rows) but the layer has no tax-year field, so no values or tax_year are mapped and no assessment facts are emitted. The situs is not mapped: situs_street holds 'TX' and situs_address puts the street prefix first ('S 1201 LAMAR BLVD   TX 78704') on sampled rows, so the street line cannot be read reliably. deed_num (instrument number of the last deed) is not mapped: the schema's deed fields are book/page."
+value_basis: "market_value is present (appraised_val / assessed_val are null on sampled rows) but the layer has no tax-year field, so no values or tax_year are mapped and no assessment facts are emitted. The situs is not mapped: situs_street holds 'TX' and situs_address puts the street prefix first ('S 100 TEST BLVD   TX 78704') on sampled rows, so the street line cannot be read reliably. deed_num (instrument number of the last deed) is not mapped: the schema's deed fields are book/page."
 terms:
   url: https://taxmaps.traviscountytx.gov/arcgis/rest/services/Parcels/MapServer
   summary: "Travis County (TX) tax maps ArcGIS Server (taxmaps.traviscountytx.gov), Parcels MapServer layer 0; public, no login, token or fee. No copyright, licence or use-restriction text on the service, layer or item info (read 2026-11-25). taxmaps.traviscountytx.gov/robots.txt answers 404 (no rules)."

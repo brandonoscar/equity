@@ -18,7 +18,7 @@ fields:
   mail_city: City
   mail_state: State
   mail_zip: Zip1
-  situs_line1: ADDRESS   # '707 ADAMS AVE' (the E-911 address; no site city or ZIP)
+  situs_line1: ADDRESS   # '100 TEST AVE' (the E-911 address; no site city or ZIP)
   situs_state: {const: AL}
   zoning: ZoningDist     # 'N / A' outside county zoning districts
 value_basis: "TotTrueVal (appraised) and TotAssVal (assessed) are present but the layer has no roll-year field (UseYear is the current-use year), so no values or tax_year are mapped and no assessment facts are emitted. HomesteadY, PreviousOw and the legal description are not mapped."

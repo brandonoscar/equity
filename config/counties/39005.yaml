@@ -14,7 +14,7 @@ mail_form: line_city_state_zip
 fields:
   parcel_id: Parcel
   owner1: PPOwner
-  mail_full: PPOwnerAddress   # '1175 TWP RD 1996 ASHLAND OH 44805': see mail_form
+  mail_full: PPOwnerAddress   # '100 TWP RD 12 ASHLAND OH 44805': see mail_form
   situs_line1: PPAddress
   land_use_code: PPClassCode
   land_value: PPLandValue
