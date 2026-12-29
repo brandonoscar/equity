@@ -1,0 +1,40 @@
+source_id: ks.mcpherson.parcels
+state: KS
+# McPherson County 'Ownership_Online_Map' hosted feature service on ArcGIS Online, layer 1
+# 'Ownership Online Map 11-30-26' (the layer behind the county's mapping app linked from
+# www.mcphersoncountyks.us/17/Mapping; data last edited 2026-11-30; 18,518 rows on 2026-12-14,
+# owner blank on 79): owner name, mailing address and property type.
+# ParcelNum is the dashed Kansas PIN with the county number ('059-011-01-0-00-00-001.02-0'); it
+# is blank on 4 rows with no owner (skipped) and repeats on 3 values: the lowest FID wins.
+# (KSPID, the 16-digit PIN, repeats on more rows, so it is not the key.)
+# Mailing: ownerAddre is the whole mailing block in one string with line breaks; the county also
+# publishes it split as ownerAdd_1 (its FIRST line), ownerCity, ownerState and ownerZIP. On
+# 17,411 rows the block has two lines and ownerAdd_1 is the street line. On 1,021 rows it has
+# three or more: on 358 the first line is the street (the next, a unit such as '# 4B', is lost);
+# on 554 ownerAdd_1 is a care-of line ('C/O ...', 'ATTN ...') and on about 100 another
+# addressee line ('% ...', a name), so it holds that line instead of a street (kept as
+# published; the street line is in no separate field). A care-of line is never an owner.
+# The site address is not mapped: PropNum (house number) is '0' or zero-filled on 5,677 rows,
+# and PropAddres repeats it.
+layer_url: https://services8.arcgis.com/5ehLV5DLlzhyV3k5/arcgis/rest/services/Ownership_Online_Map/FeatureServer/1
+order_by: FID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0       # shared *.arcgis.com host: at least 10 s between requests
+county: {constant: "113"}
+use_restrictions: [no_mailing_list, no_resale]
+fields:
+  parcel_id: ParcelNum   # '059-011-01-0-00-00-001.02-0'; KSPID, PIO, PARC_NEW and QuickRefID not mapped
+  owner1: owner          # all owners in one string: 'LAST, FIRST M & FIRST M LAST'; 10 rows carry 'C/O' or 'ATTN' text (kept as published)
+  mail_line1: ownerAdd_1 # first line of the mailing block (see the header)
+  mail_city: ownerCity
+  mail_state: ownerState
+  mail_zip: ownerZIP     # '67504' or '67504-0913'
+  land_use_code: PropertyTy    # 'R', 'A', 'C' ...
+  land_use_desc: Property_1    # 'Residential', 'Agricultural Use', 'Farm Homesite', 'Commercial & Industrial', 'Exempt', 'Vacant', 'Utility', 'Not for Profit'
+value_basis: "The layer has no value fields, so no assessment facts are emitted; TaxYear (2027 on 18,514 rows, 0 on the 4 without a roll record) is not mapped since there is no value for it to date. BookPage is not mapped: it lists several references in one string ('Deed Book/Page D661/7429+ D652/4133 D650/5325 ...', with 'D' and 'M' book series and page numbers up to five digits), so which one is the current deed, and whether the second number is a page, is not stated. No zoning or homestead fields. PrimaryOwn, legal description, subdivision, taxing unit and neighborhood are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=458eeeee9867479cb126791b1b0b7673
+  summary: "McPherson County, Kansas hosted feature service on ArcGIS Online (item 'Ownership Online Map', public), free, no login, token or fee. The item's licenseInfo, accessInformation, snippet and description are empty and the layer has no description or copyright text (read 2026-12-14); no offer to sell the data was found. Kansas K.S.A. 45-230 bars using names and addresses from public records to sell or offer property or services: recorded as no_mailing_list and no_resale. services8.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed). www.mcphersoncountyks.us/robots.txt (CivicPlus) names ClaudeBot in an AI-crawler group that disallows only admin, search, map, calendar and RSS paths, not '/' (Crawl-delay 10 for '*'); www.mcphersoncountyks.us/llms.txt answers 404."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

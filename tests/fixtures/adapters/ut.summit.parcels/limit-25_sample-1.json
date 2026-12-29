@@ -1,0 +1,281 @@
+{
+ "attributes": [
+  {
+   "ADDRESS2": null,
+   "OBJECTID": 1,
+   "OWNERNME1": "TESTOWNER 2CBDE2",
+   "PARCELID": "PE-2-214",
+   "PSTLADDRESS": "1760 TEST ST",
+   "PSTLCITY": "CENTERVILLE",
+   "PSTLSTATE": "UT",
+   "SITEADDRESS": "2596 TEST ST",
+   "ZIP": "84014-1600"
+  },
+  {
+   "ADDRESS2": null,
+   "OBJECTID": 2,
+   "OWNERNME1": "TESTOWNER 40F090 LTD",
+   "PARCELID": "PE-3-332",
+   "PSTLADDRESS": "7442 TEST ST",
+   "PSTLCITY": "WOODLAND HILLS",
+   "PSTLSTATE": "UT",
+   "SITEADDRESS": null,
+   "ZIP": "84653"
+  },
+  {
+   "ADDRESS2": null,
+   "OBJECTID": 3,
+   "OWNERNME1": "TESTOWNER 40F090 LTD",
+   "PARCELID": "PE-4-448",
+   "PSTLADDRESS": "7442 TEST ST",
+   "PSTLCITY": "WOODLAND HILLS",
+   "PSTLSTATE": "UT",
+   "SITEADDRESS": null,
+   "ZIP": "84653"
+  },
+  {
+   "ADDRESS2": null,
+   "OBJECTID": 4,
+   "OWNERNME1": "TESTOWNER F7EE27",
+   "PARCELID": "PE-4-402",
+   "PSTLADDRESS": "338 TEST ST",
+   "PSTLCITY": "KAYSVILLE",
+   "PSTLSTATE": "UT",
+   "SITEADDRESS": null,
+   "ZIP": "84037"
+  },
+  {
+   "ADDRESS2": null,
+   "OBJECTID": 5,
+   "OWNERNME1": "TESTOWNER F4FD0D",
+   "PARCELID": "PE-4-410",
+   "PSTLADDRESS": "6096 TEST ST",
+   "PSTLCITY": "TAYLORSVILLE",
+   "PSTLSTATE": "UT",
+   "SITEADDRESS": null,
+   "ZIP": "84119"
+  },
+  {
+   "ADDRESS2": null,
+   "OBJECTID": 6,
+   "OWNERNME1": "TESTOWNER 14669B",
+   "PARCELID": "PE-4-415",
+   "PSTLADDRESS": "5044 TEST ST",
+   "PSTLCITY": "SALT LAKE CITY",
+   "PSTLSTATE": "UT",
+   "SITEADDRESS": null,
+   "ZIP": "84129"
+  },
+  {
+   "ADDRESS2": null,
+   "OBJECTID": 7,
+   "OWNERNME1": "TESTOWNER E8967A",
+   "PARCELID": "PE-4-421",
+   "PSTLADDRESS": "5385 TEST ST",
+   "PSTLCITY": "WEST JORDAN",
+   "PSTLSTATE": "UT",
+   "SITEADDRESS": "9025 TEST ST",
+   "ZIP": "84084"
+  },
+  {
+   "ADDRESS2": null,
+   "OBJECTID": 8,
+   "OWNERNME1": "TESTOWNER 085020",
+   "PARCELID": "PE-4-426",
+   "PSTLADDRESS": "8865 TEST ST",
+   "PSTLCITY": "SALT LAKE CITY",
+   "PSTLSTATE": "UT",
+   "SITEADDRESS": null,
+   "ZIP": "84121"
+  },
+  {
+   "ADDRESS2": null,
+   "OBJECTID": 9,
+   "OWNERNME1": "TESTOWNER E1550B",
+   "PARCELID": "PE-4-427",
+   "PSTLADDRESS": "3549 TEST ST",
+   "PSTLCITY": "ALPINE",
+   "PSTLSTATE": "UT",
+   "SITEADDRESS": null,
+   "ZIP": "84004-1443"
+  },
+  {
+   "ADDRESS2": null,
+   "OBJECTID": 10,
+   "OWNERNME1": "TESTOWNER 33A15F",
+   "PARCELID": "PE-4-434",
+   "PSTLADDRESS": "3654 TEST ST",
+   "PSTLCITY": "EVANSTON",
+   "PSTLSTATE": "WY",
+   "SITEADDRESS": null,
+   "ZIP": "82930-3354"
+  },
+  {
+   "ADDRESS2": null,
+   "OBJECTID": 11,
+   "OWNERNME1": "TESTOWNER 1EF376",
+   "PARCELID": "PE-4-435",
+   "PSTLADDRESS": "6250 TEST ST",
+   "PSTLCITY": "EVANSTON",
+   "PSTLSTATE": "WY",
+   "SITEADDRESS": "1268 TEST ST",
+   "ZIP": "82930"
+  },
+  {
+   "ADDRESS2": null,
+   "OBJECTID": 12,
+   "OWNERNME1": "TESTOWNER A2C6F3",
+   "PARCELID": "PE-4-436",
+   "PSTLADDRESS": "8395 TEST ST",
+   "PSTLCITY": "DRAPER",
+   "PSTLSTATE": "UT",
+   "SITEADDRESS": "6419 TEST ST",
+   "ZIP": "84020"
+  },
+  {
+   "ADDRESS2": null,
+   "OBJECTID": 13,
+   "OWNERNME1": "TESTOWNER 94BCFC",
+   "PARCELID": "PE-4-437",
+   "PSTLADDRESS": "1294 TEST ST",
+   "PSTLCITY": "SALT LAKE CITY",
+   "PSTLSTATE": "UT",
+   "SITEADDRESS": null,
+   "ZIP": "84108"
+  },
+  {
+   "ADDRESS2": null,
+   "OBJECTID": 14,
+   "OWNERNME1": "TESTOWNER 52DA8D",
+   "PARCELID": "PE-4-442",
+   "PSTLADDRESS": "8465 TEST ST",
+   "PSTLCITY": "SOUTH JORDAN",
+   "PSTLSTATE": "UT",
+   "SITEADDRESS": null,
+   "ZIP": "84009"
+  },
+  {
+   "ADDRESS2": null,
+   "OBJECTID": 15,
+   "OWNERNME1": "TESTOWNER 157ABE",
+   "PARCELID": "PE-4-443",
+   "PSTLADDRESS": "5563 TEST ST",
+   "PSTLCITY": "LEHI",
+   "PSTLSTATE": "UT",
+   "SITEADDRESS": null,
+   "ZIP": "84043"
+  },
+  {
+   "ADDRESS2": null,
+   "OBJECTID": 16,
+   "OWNERNME1": "TESTOWNER F0B242",
+   "PARCELID": "PE-4-441",
+   "PSTLADDRESS": "4079 TEST ST",
+   "PSTLCITY": "CENTERVILLE",
+   "PSTLSTATE": "UT",
+   "SITEADDRESS": null,
+   "ZIP": "84014"
+  },
+  {
+   "ADDRESS2": null,
+   "OBJECTID": 17,
+   "OWNERNME1": "TESTOWNER 157ABE",
+   "PARCELID": "PE-4-444",
+   "PSTLADDRESS": "5563 TEST ST",
+   "PSTLCITY": "LEHI",
+   "PSTLSTATE": "UT",
+   "SITEADDRESS": null,
+   "ZIP": "84043"
+  },
+  {
+   "ADDRESS2": null,
+   "OBJECTID": 18,
+   "OWNERNME1": "TESTOWNER D3628D",
+   "PARCELID": "PE-1-5",
+   "PSTLADDRESS": "7525 TEST ST",
+   "PSTLCITY": "KAYSVILLE",
+   "PSTLSTATE": "UT",
+   "SITEADDRESS": null,
+   "ZIP": "84037"
+  },
+  {
+   "ADDRESS2": null,
+   "OBJECTID": 19,
+   "OWNERNME1": "TESTOWNER 447DCA",
+   "PARCELID": "PE-2-206",
+   "PSTLADDRESS": "4380 TEST ST",
+   "PSTLCITY": "SALT LAKE CITY",
+   "PSTLSTATE": "UT",
+   "SITEADDRESS": null,
+   "ZIP": "84105"
+  },
+  {
+   "ADDRESS2": null,
+   "OBJECTID": 20,
+   "OWNERNME1": "TESTOWNER AB75D3",
+   "PARCELID": "PE-2-206-B-X",
+   "PSTLADDRESS": "1199 TEST ST",
+   "PSTLCITY": "COALVILLE",
+   "PSTLSTATE": "UT",
+   "SITEADDRESS": null,
+   "ZIP": "84017"
+  },
+  {
+   "ADDRESS2": null,
+   "OBJECTID": 21,
+   "OWNERNME1": "TESTOWNER FBC414",
+   "PARCELID": "PE-2-230",
+   "PSTLADDRESS": "7937 TEST ST",
+   "PSTLCITY": "EVANSTON",
+   "PSTLSTATE": "WY",
+   "SITEADDRESS": "542 TEST ST",
+   "ZIP": "82930"
+  },
+  {
+   "ADDRESS2": null,
+   "OBJECTID": 22,
+   "OWNERNME1": "TESTOWNER 87E307",
+   "PARCELID": "PE-2-229",
+   "PSTLADDRESS": "3555 TEST ST",
+   "PSTLCITY": "SOUTH WEBER",
+   "PSTLSTATE": "UT",
+   "SITEADDRESS": null,
+   "ZIP": "84405"
+  },
+  {
+   "ADDRESS2": null,
+   "OBJECTID": 23,
+   "OWNERNME1": "TESTOWNER FFF313",
+   "PARCELID": "PE-2-229-A-1",
+   "PSTLADDRESS": "151 TEST ST",
+   "PSTLCITY": "WEST JORDAN",
+   "PSTLSTATE": "UT",
+   "SITEADDRESS": null,
+   "ZIP": "84088"
+  },
+  {
+   "ADDRESS2": null,
+   "OBJECTID": 24,
+   "OWNERNME1": "TESTOWNER 5D0080",
+   "PARCELID": "PE-3-333",
+   "PSTLADDRESS": "2855 TEST ST",
+   "PSTLCITY": "RIVERTON",
+   "PSTLSTATE": "UT",
+   "SITEADDRESS": null,
+   "ZIP": "84065"
+  },
+  {
+   "ADDRESS2": null,
+   "OBJECTID": 25,
+   "OWNERNME1": "TESTOWNER 87E307",
+   "PARCELID": "PE-3-334",
+   "PSTLADDRESS": "3555 TEST ST",
+   "PSTLCITY": "SOUTH WEBER",
+   "PSTLSTATE": "UT",
+   "SITEADDRESS": null,
+   "ZIP": "84405"
+  }
+ ],
+ "layer": "https://services2.arcgis.com/gyfpgFh2Wj2gglYD/arcgis/rest/services/TaxParcels/FeatureServer/0",
+ "where": "1=1"
+}

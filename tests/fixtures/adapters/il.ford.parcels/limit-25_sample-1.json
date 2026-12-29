@@ -1,0 +1,206 @@
+{
+ "attributes": [
+  {
+   "FirstOwnerName": "TESTOWNER 6CFE70",
+   "OBJECTID": 1,
+   "ParcelNumber": "091133400004",
+   "PropertyUseCode": "0040",
+   "PropertyUseName": "Residential with Dwelling",
+   "SiteAddress": "8595 TEST ST"
+  },
+  {
+   "FirstOwnerName": "TESTOWNER 017E40",
+   "OBJECTID": 2,
+   "ParcelNumber": "121631300002",
+   "PropertyUseCode": "0040",
+   "PropertyUseName": "Residential with Dwelling",
+   "SiteAddress": "8993 TEST ST"
+  },
+  {
+   "FirstOwnerName": "TESTOWNER A85DC5",
+   "OBJECTID": 3,
+   "ParcelNumber": "111331300001",
+   "PropertyUseCode": "0021",
+   "PropertyUseName": "Farmland without Buildings",
+   "SiteAddress": "286 TEST ST"
+  },
+  {
+   "FirstOwnerName": "TESTOWNER 8F94AE",
+   "OBJECTID": 4,
+   "ParcelNumber": "111417351017",
+   "PropertyUseCode": "0040",
+   "PropertyUseName": "Residential with Dwelling",
+   "SiteAddress": "5804 TEST ST"
+  },
+  {
+   "FirstOwnerName": "TESTOWNER D96988",
+   "OBJECTID": 5,
+   "ParcelNumber": "010116127006",
+   "PropertyUseCode": "0030",
+   "PropertyUseName": "Residential Vacant Land",
+   "SiteAddress": "6035 TEST ST"
+  },
+  {
+   "FirstOwnerName": "TESTOWNER BE9F46",
+   "OBJECTID": 6,
+   "ParcelNumber": "010116127007",
+   "PropertyUseCode": "0040",
+   "PropertyUseName": "Residential with Dwelling",
+   "SiteAddress": "7300 TEST ST"
+  },
+  {
+   "FirstOwnerName": "TESTOWNER 610B56",
+   "OBJECTID": 7,
+   "ParcelNumber": "010116127008",
+   "PropertyUseCode": "0040",
+   "PropertyUseName": "Residential with Dwelling",
+   "SiteAddress": "401 TEST ST"
+  },
+  {
+   "FirstOwnerName": "TESTOWNER 835730",
+   "OBJECTID": 8,
+   "ParcelNumber": "010116127009",
+   "PropertyUseCode": "0040",
+   "PropertyUseName": "Residential with Dwelling",
+   "SiteAddress": "157 TEST ST"
+  },
+  {
+   "FirstOwnerName": "TESTOWNER 48903C",
+   "OBJECTID": 9,
+   "ParcelNumber": "010116127010",
+   "PropertyUseCode": "0040",
+   "PropertyUseName": "Residential with Dwelling",
+   "SiteAddress": "1100 TEST ST"
+  },
+  {
+   "FirstOwnerName": "TESTOWNER 941814",
+   "OBJECTID": 10,
+   "ParcelNumber": "010116127011",
+   "PropertyUseCode": "0040",
+   "PropertyUseName": "Residential with Dwelling",
+   "SiteAddress": "1862 TEST ST"
+  },
+  {
+   "FirstOwnerName": "TESTOWNER FA92E3",
+   "OBJECTID": 11,
+   "ParcelNumber": "010116129010",
+   "PropertyUseCode": "0021",
+   "PropertyUseName": "Farmland without Buildings",
+   "SiteAddress": "304 TEST ST"
+  },
+  {
+   "FirstOwnerName": "TESTOWNER 9F45D4",
+   "OBJECTID": 12,
+   "ParcelNumber": "010113100003",
+   "PropertyUseCode": "0021",
+   "PropertyUseName": "Farmland without Buildings",
+   "SiteAddress": "8961 TEST ST"
+  },
+  {
+   "FirstOwnerName": "TESTOWNER 8D9D8B LLC",
+   "OBJECTID": 13,
+   "ParcelNumber": "010118100001",
+   "PropertyUseCode": "0011",
+   "PropertyUseName": "Farmland with Buildings",
+   "SiteAddress": "4838 TEST ST"
+  },
+  {
+   "FirstOwnerName": "TESTOWNER 0136EC",
+   "OBJECTID": 14,
+   "ParcelNumber": "010116101011",
+   "PropertyUseCode": "0040",
+   "PropertyUseName": "Residential with Dwelling",
+   "SiteAddress": "2191 TEST ST"
+  },
+  {
+   "FirstOwnerName": "TESTOWNER D18639",
+   "OBJECTID": 15,
+   "ParcelNumber": "111416301004",
+   "PropertyUseCode": "0040",
+   "PropertyUseName": "Residential with Dwelling",
+   "SiteAddress": "1829 TEST ST"
+  },
+  {
+   "FirstOwnerName": "TESTOWNER 4091FA",
+   "OBJECTID": 16,
+   "ParcelNumber": "010114100010",
+   "PropertyUseCode": "0040",
+   "PropertyUseName": "Residential with Dwelling",
+   "SiteAddress": "3469 TEST ST"
+  },
+  {
+   "FirstOwnerName": "TESTOWNER 1D2764",
+   "OBJECTID": 17,
+   "ParcelNumber": "010116101010",
+   "PropertyUseCode": "0090",
+   "PropertyUseName": "Exempt",
+   "SiteAddress": "4117 TEST ST"
+  },
+  {
+   "FirstOwnerName": "TESTOWNER 39BC84",
+   "OBJECTID": 18,
+   "ParcelNumber": "010116103015",
+   "PropertyUseCode": "0040",
+   "PropertyUseName": "Residential with Dwelling",
+   "SiteAddress": "1711 TEST ST"
+  },
+  {
+   "FirstOwnerName": "TESTOWNER C0CF02",
+   "OBJECTID": 19,
+   "ParcelNumber": "010116103016",
+   "PropertyUseCode": "0040",
+   "PropertyUseName": "Residential with Dwelling",
+   "SiteAddress": "2778 TEST ST"
+  },
+  {
+   "FirstOwnerName": "TESTOWNER 8CC000",
+   "OBJECTID": 20,
+   "ParcelNumber": "010116103017",
+   "PropertyUseCode": "0040",
+   "PropertyUseName": "Residential with Dwelling",
+   "SiteAddress": "7360 TEST ST"
+  },
+  {
+   "FirstOwnerName": "TESTOWNER 699A62",
+   "OBJECTID": 21,
+   "ParcelNumber": "010116103018",
+   "PropertyUseCode": "0040",
+   "PropertyUseName": "Residential with Dwelling",
+   "SiteAddress": "4967 TEST ST"
+  },
+  {
+   "FirstOwnerName": "TESTOWNER B1D59E",
+   "OBJECTID": 22,
+   "ParcelNumber": "010116103019",
+   "PropertyUseCode": "0040",
+   "PropertyUseName": "Residential with Dwelling",
+   "SiteAddress": "1953 TEST ST"
+  },
+  {
+   "FirstOwnerName": "TESTOWNER 7FCB6F",
+   "OBJECTID": 23,
+   "ParcelNumber": "010116103020",
+   "PropertyUseCode": "0040",
+   "PropertyUseName": "Residential with Dwelling",
+   "SiteAddress": "4527 TEST ST"
+  },
+  {
+   "FirstOwnerName": "TESTOWNER 622AD4",
+   "OBJECTID": 24,
+   "ParcelNumber": "010117100001",
+   "PropertyUseCode": "0090",
+   "PropertyUseName": "Exempt",
+   "SiteAddress": "7788 TEST ST"
+  },
+  {
+   "FirstOwnerName": "TESTOWNER 9870DE",
+   "OBJECTID": 25,
+   "ParcelNumber": "010116101016",
+   "PropertyUseCode": "0040",
+   "PropertyUseName": "Residential with Dwelling",
+   "SiteAddress": "9029 TEST ST"
+  }
+ ],
+ "layer": "https://services6.arcgis.com/rdrF6CgpwvNG5KF2/arcgis/rest/services/Parcels/FeatureServer/2",
+ "where": "(FirstOwnerName IS NOT NULL AND FirstOwnerName <> '') AND (1=1)"
+}
