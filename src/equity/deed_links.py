@@ -205,6 +205,14 @@ def write(rows: list[dict[str, Any]], src: Path) -> int:
     return write_batches([rows], src, TABLE, FILE)
 
 
+def _rows(files: list[str]) -> int:
+    """Rows in these files, on a connection of its own: duckdb's shared one stays busy, for every
+    later caller in the process, until a result is read to its end."""
+    with duckdb.connect() as con:
+        got = con.execute("SELECT count(*) FROM read_parquet(?, union_by_name = true)", [files])
+        return int(got.fetchall()[0][0])
+
+
 def write_batches(batches: Iterable[list[dict[str, Any]]], src: Path, table: str,
                   file: str) -> int:  # fmt: skip
     """write() for rows that come in batches (equity.ref_links: millions of references), into
@@ -242,9 +250,7 @@ def write_batches(batches: Iterable[list[dict[str, Any]]], src: Path, table: str
                     for m in (src / "_parts").glob("*.json"))  # fmt: skip
         # another link builder's file in the same table (deed_links, equity.county_guides)
         beside = [p.as_posix() for p in out.parent.glob("*_*.parquet") if p != out]
-        got = duckdb.execute("SELECT count(*) FROM read_parquet(?, union_by_name = true)",
-                             [beside]).fetchone() if beside else None  # fmt: skip
-        counts[table] = built + n + (got[0] if got else 0)
+        counts[table] = built + n + (_rows(beside) if beside else 0)
         if not counts[table]:
             del counts[table]
         counts_path.write_text(json.dumps(counts, indent=2, sort_keys=True))

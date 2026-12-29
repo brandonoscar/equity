@@ -170,7 +170,7 @@ measured:
         found: 2
         several: 0
         checks:
-          any_name: {right: 101, of: 105, chance: 0.0128}
+          any_name: {right: 101, of: 104, unknown: 1, chance: 0.0161}
         verdict: possible
     judgment_book:
       RELEASE:

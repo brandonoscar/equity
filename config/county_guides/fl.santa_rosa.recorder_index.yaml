@@ -843,8 +843,8 @@ measured:
         found: 228
         several: 0
         checks:
-          same_name: {right: 910, of: 1074, unknown: 6, chance: 0.0003}
-          any_name: {right: 1010, of: 1080, chance: 0.0093}
+          same_name: {right: 910, of: 964, unknown: 116, chance: 0.0003}
+          any_name: {right: 1010, of: 1026, unknown: 54, chance: 0.0169}
         verdict: possible
       ASSIGNMENT:
         documents: 488
@@ -852,7 +852,7 @@ measured:
         found: 43
         several: 0
         checks:
-          any_name: {right: 733, of: 847, chance: 0.011}
+          any_name: {right: 733, of: 836, unknown: 11, chance: 0.014}
         verdict: possible
       PARTIAL_RELEASE:
         documents: 149
@@ -860,8 +860,8 @@ measured:
         found: 4
         several: 0
         checks:
-          same_name: {right: 75, of: 86, chance: 0.0247}
-          any_name: {right: 84, of: 86, chance: 0.0412}
+          same_name: {right: 75, of: 84, unknown: 2, chance: 0.0169}
+          any_name: {right: 84, of: 85, unknown: 1, chance: 0.0424}
         verdict: possible
       MODIFICATION:
         documents: 136
@@ -869,6 +869,6 @@ measured:
         found: 7
         several: 0
         checks:
-          same_name: {right: 68, of: 81, chance: 0.0}
-          any_name: {right: 77, of: 81, chance: 0.0579}
+          same_name: {right: 68, of: 76, unknown: 5, chance: 0.0}
+          any_name: {right: 77, of: 80, unknown: 1, chance: 0.0675}
         verdict: possible

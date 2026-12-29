@@ -64,7 +64,7 @@ measured:
   documents: 1466
   first_day: 2016-12-19
   last_day: 2023-08-25
-  files_checked: 117
+  files_checked: 152
   owners_as_of: 2025-07-01
   ties:
     list_deed:
@@ -84,21 +84,21 @@ measured:
       RELEASE:
         documents: 363
         printed: 176
-        found: 23
+        found: 25
         several: 0
         checks:
-          same_name: {right: 233, of: 237, chance: 0.0014}
-          any_name: {right: 235, of: 237, chance: 0.0155}
+          same_name: {right: 466, of: 471, unknown: 1, chance: 0.0}
+          any_name: {right: 468, of: 471, unknown: 1, chance: 0.0085}
         verdict: links
       ASSIGNMENT:
         documents: 21
         printed: 20
-        found: 5
+        found: 7
         several: 0
         checks:
-          same_name: {right: 120, of: 120, chance: 0.0}
-          any_name: {right: 120, of: 120, chance: 0.0084}
-        verdict: possible
+          same_name: {right: 156, of: 156, chance: 0.0}
+          any_name: {right: 156, of: 156, chance: 0.013}
+        verdict: links
       SUBSTITUTE_TRUSTEE:
         documents: 4
         printed: 3
@@ -108,6 +108,15 @@ measured:
           same_name: {right: 4, of: 4, chance: 0.0}
           any_name: {right: 4, of: 4, chance: 0.0}
         verdict: possible
+      PARTIAL_RELEASE:
+        documents: 6
+        printed: 5
+        found: 1
+        several: 0
+        checks:
+          same_name: {right: 8, of: 8, chance: 0.0}
+          any_name: {right: 8, of: 8, chance: 0.0}
+        verdict: possible
       MODIFICATION:
         documents: 2
         printed: 0
@@ -117,24 +126,15 @@ measured:
           same_name: {right: 6, of: 6, chance: 0.0}
           any_name: {right: 6, of: 6, chance: 0.0}
         verdict: possible
-      PARTIAL_RELEASE:
-        documents: 6
-        printed: 5
-        found: 1
-        several: 0
-        checks:
-          same_name: {right: 6, of: 6, chance: 0.0}
-          any_name: {right: 6, of: 6, chance: 0.0}
-        verdict: possible
     judgment_book:
       RELEASE:
         documents: 363
         printed: 67
-        found: 17
+        found: 22
         several: 0
         checks:
-          same_name: {right: 354, of: 359, unknown: 4, chance: 0.0009}
-          any_name: {right: 353, of: 359, unknown: 4, chance: 0.0056}
+          same_name: {right: 434, of: 439, unknown: 4, chance: 0.0}
+          any_name: {right: 433, of: 439, unknown: 4, chance: 0.003}
         verdict: links
       ASSIGNMENT:
         documents: 21
@@ -148,17 +148,19 @@ measured:
         printed: 0
         found: 0
         several: 0
-        checks: {}
+        checks:
+          same_name: {right: 1, of: 1, chance: 0.0}
+          any_name: {right: 1, of: 1, chance: 0.0}
         verdict: possible
     tax_lien_book:
       RELEASE:
         documents: 363
         printed: 115
-        found: 36
+        found: 40
         several: 0
         checks:
-          same_name: {right: 312, of: 317, unknown: 1, chance: 0.0}
-          any_name: {right: 312, of: 317, unknown: 1, chance: 0.0}
+          same_name: {right: 554, of: 561, unknown: 2, chance: 0.0}
+          any_name: {right: 554, of: 561, unknown: 2, chance: 0.0006}
         verdict: links
     assignment_book:
       RELEASE:
@@ -167,8 +169,8 @@ measured:
         found: 1
         several: 0
         checks:
-          same_name: {right: 10, of: 10, chance: 0.0}
-          any_name: {right: 10, of: 10, chance: 0.7241}
+          same_name: {right: 17, of: 17, chance: 0.0}
+          any_name: {right: 17, of: 17, chance: 0.8235}
         verdict: possible
       ASSIGNMENT:
         documents: 21
@@ -180,13 +182,6 @@ measured:
       SUBSTITUTE_TRUSTEE:
         documents: 4
         printed: 1
-        found: 0
-        several: 0
-        checks: {}
-        verdict: possible
-      MODIFICATION:
-        documents: 2
-        printed: 0
         found: 0
         several: 0
         checks: {}
@@ -199,6 +194,13 @@ measured:
         checks:
           same_name: {right: 1, of: 1, chance: 0.0}
           any_name: {right: 1, of: 1, chance: 0.0}
+        verdict: possible
+      MODIFICATION:
+        documents: 2
+        printed: 0
+        found: 0
+        several: 0
+        checks: {}
         verdict: possible
     mechanics_lien_book:
       RELEASE:

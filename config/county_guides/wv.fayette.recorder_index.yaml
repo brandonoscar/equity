@@ -59,7 +59,7 @@ measured:
   documents: 1604
   first_day: 2016-12-19
   last_day: 2023-08-25
-  files_checked: 137
+  files_checked: 155
   owners_as_of: 2025-07-10
   ties:
     list_deed:
@@ -79,11 +79,11 @@ measured:
       RELEASE:
         documents: 312
         printed: 129
-        found: 16
+        found: 18
         several: 0
         checks:
-          same_name: {right: 219, of: 223, unknown: 4, chance: 0.0}
-          any_name: {right: 224, of: 225, unknown: 2, chance: 0.0356}
+          same_name: {right: 290, of: 296, unknown: 4, chance: 0.0011}
+          any_name: {right: 297, of: 298, unknown: 2, chance: 0.0337}
         verdict: links
       ASSIGNMENT:
         documents: 30
@@ -91,8 +91,8 @@ measured:
         found: 6
         several: 0
         checks:
-          same_name: {right: 166, of: 168, unknown: 10, chance: 0.0}
-          any_name: {right: 176, of: 177, unknown: 1, chance: 0.0378}
+          same_name: {right: 179, of: 181, unknown: 10, chance: 0.0}
+          any_name: {right: 189, of: 190, unknown: 1, chance: 0.0318}
         verdict: links
       SUBSTITUTE_TRUSTEE:
         documents: 13
@@ -128,19 +128,19 @@ measured:
         found: 39
         several: 0
         checks:
-          same_name: {right: 426, of: 433, unknown: 9, chance: 0.0015}
-          any_name: {right: 434, of: 439, unknown: 3, chance: 0.0038}
+          same_name: {right: 488, of: 496, unknown: 13, chance: 0.0}
+          any_name: {right: 496, of: 502, unknown: 7, chance: 0.0033}
         verdict: links
     judgment_book:
       RELEASE:
         documents: 312
         printed: 29
-        found: 4
+        found: 5
         several: 0
         checks:
-          same_name: {right: 171, of: 176, unknown: 5, chance: 0.0}
-          any_name: {right: 177, of: 181, chance: 0.0037}
-        verdict: possible
+          same_name: {right: 194, of: 199, unknown: 5, chance: 0.0}
+          any_name: {right: 200, of: 204, chance: 0.0099}
+        verdict: links
       PARTIAL_RELEASE:
         documents: 5
         printed: 0
@@ -157,8 +157,8 @@ measured:
         found: 1
         several: 0
         checks:
-          same_name: {right: 5, of: 5, unknown: 4, chance: 0.0}
-          any_name: {right: 9, of: 9, chance: 0.3846}
+          same_name: {right: 9, of: 9, unknown: 7, chance: 0.0}
+          any_name: {right: 16, of: 16, chance: 0.3556}
         verdict: possible
       ASSIGNMENT:
         documents: 30

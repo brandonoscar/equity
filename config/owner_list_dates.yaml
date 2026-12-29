@@ -11,12 +11,15 @@
 # as_of does not mean:
 #   - that every owner was checked that day (an edit date is the latest the owners can be)
 #   - that an owner has changed since
-#   - anything about a list that is not here: its own date is not known to us. The statewide lists,
-#     and county lists whose settings (config/counties/) give no date, have not been checked.
+#   - anything about a list that is not here: its own date is not known to us. The statewide lists
+#     other than Mississippi's and West Virginia's, and county lists whose settings
+#     (config/counties/) give no date, have not been checked.
 #
 # Add a line when a list's own date is a year or more before the day we read it: take the date from
 # the source (item or layer text, last data edit, release name, newest date on the rows), record it
-# in the source's settings, quote it in basis, and set checked_on to the day you looked. When a
+# in the source's settings, quote it in basis, and set checked_on to the day you looked. Where the
+# source says nothing, the county's own recorded deeds can: up to some day the list has the buyer,
+# after it still the seller (equity.county_guide_score <index> --half all --show list-day). When a
 # list is read again, check its date again: replace the line, or delete it if the new date is less
 # than a year before the new read. Until then reports print "when checked <checked_on>" after it.
 
@@ -33,6 +36,7 @@ ga.chattahoochee.parcels: {as_of: 2023-05-26, basis: "data last edited that day"
 ga.chattooga.parcels: {as_of: 2025-09-16, basis: "data last edited that day", checked_on: 2026-12-28}
 ga.clay.parcels: {as_of: 2023-10, basis: "item described as 'Clay County parcels - 10/23 update' (data last edited 2024-05-09)", checked_on: 2026-12-28}
 ga.decatur.parcels: {as_of: 2025-07-16, basis: "data last edited that day; item 'SmartGov Parcel Layer 6_2025'", checked_on: 2026-12-28}
+ga.dougherty.parcels: {as_of: 2017-12-08, basis: "the county's own deeds: of those of the 90 days up to that day the list has the buyer on 107 of 109, of those more than a year after it on 695 of 3,257", checked_on: 2026-12-29}
 ga.douglas.parcels: {as_of: 2024-02-13, basis: "data last edited that day (the item page was changed 2026-09-30)", checked_on: 2026-12-28}
 ga.evans.parcels: {as_of: 2024-02-11, basis: "layer 'Parcels_for_CP_20240211', item last modified that day (newest WinGAP date on the rows 2023-10-03)", checked_on: 2026-12-28}
 ga.greene.parcels: {as_of: 2025-09-04, basis: "data last edited that day", checked_on: 2026-12-28}
@@ -81,6 +85,7 @@ mn.wadena.parcels: {as_of: 2024-06, basis: "data last edited that month; item 'W
 mo.bollinger.parcels: {as_of: 2023-12, basis: "data last edited that month", checked_on: 2026-12-28}
 mo.franklin.parcels: {as_of: 2025-04-30, basis: "data last edited that day", checked_on: 2026-12-28}
 mo.jasper.parcels: {as_of: 2022-06-20, basis: "data last edited that day", checked_on: 2026-12-28}
+ms.statewide.parcels: {as_of: 2024-08, basis: "the state's August 2024 release; DeSoto's part is older: its buyers run to 2024-01-04 (1,004 of 1,025 deeds of the 90 days up to that day, 53 of 625 of the 90 days after it)", checked_on: 2026-12-29}
 nd.mcintosh.parcels: {as_of: 2023-02-27, basis: "data last edited that day; tax year 2023", checked_on: 2026-12-28}
 nm.san_miguel.parcels: {as_of: 2023-06-09, basis: "layer 'San Miguel County parcel data 06/09/2023', data last edited that day", checked_on: 2026-12-28}
 nm.santa_fe.parcels: {as_of: 2025-06, basis: "data last edited that month", checked_on: 2026-12-28}
@@ -109,4 +114,5 @@ va.danville_city.parcels: {as_of: 2025-01, basis: "data last edited that month",
 va.powhatan.parcels: {as_of: 2024-12-16, basis: "data last edited that day; tax year 2024", checked_on: 2026-12-28}
 va.radford_city.parcels: {as_of: 2025-03, basis: "data last edited that month", checked_on: 2026-12-28}
 va.shenandoah.parcels: {as_of: 2025-03-04, basis: "data last edited that day", checked_on: 2026-12-28}
+wv.statewide.parcels: {as_of: 2025-07-01, basis: "the counties' own deeds: of those of the 90 days up to that day the list has the buyer on 1,228 of 1,253, of those of the 90 days after it on 16 of 654 (Cabell, Jefferson, Ohio and Wood; the other counties were not measured)", checked_on: 2026-12-29}
 wy.natrona.parcels: {as_of: 2024-08-13, basis: "item says 'Updated August 13th, 2024', data last edited that day (its tax-year field reads 2025)", checked_on: 2026-12-28}

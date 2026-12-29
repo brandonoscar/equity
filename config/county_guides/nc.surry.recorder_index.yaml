@@ -1,0 +1,80 @@
+# How Surry County, NC (Dobson, Mount Airy) prints the land on a recorded document. Format: docs/county_guides.md. The numbers in the examples are made up.
+#   1.234 AC LOTS 12-15 PB 4 321 DOBSON            acres, lots, plat book and page, township
+#   LOT 8 OAK HILLS SUBDIVISION PB 12 345 MARSH    one lot of a named plat
+#   TRACT      2.34 AC      TRACT MT AIRY          about half of the deeds and loans: nothing that can be looked up
+#   1612/345                                       on a cancellation, an assignment, a substitute trustee: book and page of the loan
+# The owner list is the state's. It prints the book and page of each parcel's last deed and a street address, and no plat or lot. So a deed is tied by
+# its page. A loan that prints the same lot, or the same acres on the same plat page, as such a deed takes the deed's parcel.
+# The index keeps only the surname of a person, so the owner check can judge companies, churches and trusts only.
+version: 1
+source_id: nc.surry.recorder_index
+roll:
+  source_id: nc.statewide.parcels
+  county: "37171"
+  owners_as_of: 2026-05-21
+  owners_as_of_how: the last day the list has the buyer of the county's own deeds (--show list-day); no later deed's page is on it. It was read on 22 December
+sides:  # the index stores both sides of a release as 'other'
+  RELEASE: [other]
+  PARTIAL_RELEASE: [other]
+  AFFIDAVIT: [other]
+tables:
+  word_number: {ONE: "1", TWO: "2", THREE: "3", FOUR: "4", FIVE: "5", SIX: "6", SEVEN: "7", EIGHT: "8", NINE: "9", TEN: "10", I: "1", II: "2", III: "3", IV: "4", V: "5", VI: "6"}
+ties:
+  - id: list_deed
+    kind: list_deed
+    doc_types: [DEED, AFFIDAVIT, COURT_ORDER]
+    why: the list prints the book and page of the last deed. Some are an affidavit (an heir, a survivor) or an order
+  - id: street
+    kind: number
+    doc_types: [DEED, DEED_OF_TRUST, AFFIDAVIT, EASEMENT, RELEASE, PARTIAL_RELEASE, MODIFICATION]
+    why: a house number and street, on one deed in fifty. It mostly serves to test the other rules
+    document:
+      skip: '\bPORTIONS?\b'
+      pattern: "(?<!LOT )(?<!LOTS )(?<!SECTION )(?<!SEC )(?<!PHASE )(?<!UNIT )(?<!BLOCK )(?<!TRACT )(?<!PARCEL )(?<!NUMBER )(?<!& )(?<![-/.,\\d])(?<!\\d )\\b(?P<st>\\d+ (?:(?!AC\\b|SQUARE\\b|SQ\\b|LOTS?\\b|TRACTS?\\b|PB\\b|ACRES?\\b)[A-Z.']+ ){1,4}?(?:ROAD|RD|STREET|ST|DRIVE|DR|LANE|LN|AVENUE|AVE|COURT|CT|CIRCLE|CIR|TRAIL|TRL|WAY|PLACE|PL|BOULEVARD|BLVD|LOOP|TERRACE|EXTENSION|EXT))\\b(?! SUBDIVISION| DEVELOPMENT)"
+      steps: {st: [{replace: {pattern: "[.']", with: ''}}, street]}
+    roll:
+      fields:
+        st: {from: situs_line1, pattern: '^([1-9].*)$', steps: [{replace: {pattern: "[.']", with: ''}}, street]}
+  - id: plat_lot
+    kind: same_lot
+    doc_types: [DEED, DEED_OF_TRUST]
+    why: one lot (or one run of lots) on one plat page, with its section and block when printed. A portion, a second tract or a second plat is not read
+    document:
+      skip: '\bPORTIONS?\b|\bPART\b|\bTRACTS? (?:2|TWO|II|B)\b|\bTRACTS\b|\bPB\b.*\bPB\b|\bPARCEL (?:2|TWO|II|B)\b|\bUNIT\b|\bLOTS?\b.*\bLOTS? \d'
+      pattern: '\bLOTS? (?P<lot>(?:\d+[A-Z]?|[A-Z]|ONE|TWO|THREE|FOUR|FIVE|SIX|SEVEN|EIGHT|NINE|TEN)(?: ?(?:-|&|,|, &|AND) ?\d+[A-Z]?)*) (?=(?:.*?\b(?:SECTION|SEC) (?P<section>[A-Z0-9]+)\b)?)(?=(?:.*?\b(?:BLOCK|BLK) (?P<block>[A-Z0-9]+)\b)?)(?:.*?)\bPB (?P<plat>\d+ \d+)\b(?![-,&]| ?&| \d)'
+      steps:
+        lot: [{table_or_same: word_number}, {replace: {pattern: '\s*AND\s*', with: '&'}}, {replace: {pattern: '\s+', with: ''}}]
+        section: [{table_or_same: word_number}]
+        block: [{table_or_same: word_number}]
+      key: '{plat}|{section?}|{block?}|{lot}'
+  - id: plat_acres
+    kind: same_lot
+    doc_types: [DEED, DEED_OF_TRUST]
+    why: the same acres, to the hundredth or finer, on the same plat page, with the lot when printed (one plat may divide land into equal lots)
+    document:
+      skip: '\bPORTIONS?\b|\bPART\b|\bTRACTS? (?:2|TWO|II|B)\b|\bTRACTS\b|\bPB\b.*\bPB\b|\bAC\b.*\bAC\b|\bPARCEL (?:2|TWO|II|B)\b|\bUNIT\b'
+      pattern: '^0?(?P<ac>\d*\.\d{2,}) AC (?=(?:.*?\b(?:LOTS?|TRACT) (?P<lot>[0-9A-Z-]+)\b)?)(?:.*?)\bPB (?P<plat>\d+ \d+)\b(?![-,&]| ?&| \d)'
+      steps:
+        ac: [{replace: {pattern: '0+$', with: ''}}]
+        lot: [{table_or_same: word_number}]
+      key: '{plat}|{ac}|{lot?}'
+citations:
+  - id: printed_page
+    why: the text begins with the book and page of the loan
+    document: {pattern: '^(?P<book>\d{3,4}) ?/ ?(?P<page>\d{1,4})\b'}
+    doc_types: {RELEASE: releases, PARTIAL_RELEASE: partial_release, ASSIGNMENT: assigns, MODIFICATION: modifies, SUBORDINATION: subordinates, SUBSTITUTE_TRUSTEE: substitutes_trustee}
+checks: []
+# Counts below: the tuning half (even files) of the 480 spread files, 9,692 documents.
+not_possible:
+  - what: deeds that are not a parcel's last deed
+    why: the list prints one deed for each parcel, up to May 2026. An older deed is tied only when it prints a lot or acres that a listed deed prints too
+  - what: loans without a plat page
+    why: >-
+      975 of 1,918 name no plat (TRACT, or acres and a township), and a loan never names its deed. How many of the others are tied depends on how many
+      deeds are read with them. The figures come from part of the index and are lower than the whole index would give
+  - what: loans made before the index begins (12 December 2016, book 1578)
+    why: 1,492 of 2,310 releases name an older book, and so do 246 of 396 assignments
+  - what: assignments of rents
+    why: 84 of 396 assignments say only that; they name no loan
+  - what: requests for notice, notices, foreclosures and terminations
+    why: nearly all print the book and page of a loan, but they are stored as OTHER, a type that is not read for citations

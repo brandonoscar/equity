@@ -1,0 +1,76 @@
+# How Noble County, OH (Caldwell) prints the land on a recorded document. Format: docs/county_guides.md. The numbers in the examples are made up.
+# The index prints the township or village alone, or the paper that a release or an assignment acts on:
+#   Location ELK TWP Additional...        a deed, a mortgage: the town, nothing more
+#   REL OR VOL 299 PG 123                 a release: volume and page of the loan in the official records
+#   ASSIGN OR VOL 44 PG 482               an assignment
+# So nothing ties a document to a parcel here; this guide reads the volume and page only.
+version: 1
+source_id: oh.noble.recorder_index
+roll:
+  source_id: oh.noble.parcels
+  county: "39121"
+sides:  # the index stores both sides of a release as 'other'
+  RELEASE: [other]
+  PARTIAL_RELEASE: [other]
+ties: []
+citations:
+  - id: printed_page
+    why: the volume and page of the loan, in the official records (OR). A mortgage volume (MTG VOL) is an older series
+    document: {pattern: '\bOR VOL (?P<book>\d+) PG (?P<page>\d+)'}
+    doc_types: {RELEASE: releases, PARTIAL_RELEASE: partial_release, ASSIGNMENT: assigns, MODIFICATION: modifies, SUBORDINATION: subordinates}
+checks: []
+# Counts below: the tuning half (even files) of the whole index, 14,909 documents.
+not_possible:
+  - what: the parcel of any document
+    why: >-
+      the index prints a town and never a lot, a section, a parcel number or a street. The owner list has numbers, names and streets, but no book and
+      page of a deed, and we store no second list of this county's deeds
+  - what: releases of loans made before the index begins (12 December 2016, volume 290)
+    why: >-
+      1,085 of 1,790 releases print an older volume, and so do 141 of 242 assignments. In the volumes the index holds, 3 releases name a page where no
+      paper begins
+  - what: most partial releases, amendments and assignments of mineral leases
+    why: they print the town and no earlier paper (81 of 89, 60 of 63, and 69 of 242 assignments of all kinds)
+  - what: releases of oil and gas leases
+    why: they print the volume and page in the same way (456 of 462), but are stored as OTHER, and a citation is read by the stored type
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-29
+  half: held
+  files: 260
+  documents: 15168
+  first_day: 2016-12-19
+  last_day: 2026-11-25
+  files_checked: 260
+  owners_as_of: 2026-12-23
+  ties: {}
+  first_rule: {}
+  citations:
+    printed_page:
+      RELEASE:
+        documents: 1960
+        printed: 1920
+        found: 783
+        several: 0
+        checks:
+          same_name: {right: 767, of: 776, unknown: 7, chance: 0.0009}
+          any_name: {right: 779, of: 781, unknown: 2, chance: 0.0167}
+        verdict: links
+      ASSIGNMENT:
+        documents: 214
+        printed: 134
+        found: 28
+        several: 0
+        checks:
+          any_name: {right: 23, of: 25, unknown: 3, chance: 0.0411}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 109
+        printed: 7
+        found: 2
+        several: 3
+        checks:
+          same_name: {right: 2, of: 2, chance: 0.0}
+          any_name: {right: 2, of: 2, chance: 0.0}
+        verdict: possible

@@ -135,6 +135,7 @@ def test_write_passes_the_schema_and_counts_a_finished_build(lake: Path) -> None
     assert json.loads((src / "_counts.json").read_text())["instrument_parcel"] == 4
     deed_links.write(rows, src)
     assert json.loads((src / "_counts.json").read_text())["instrument_parcel"] == 4
+    assert duckdb.sql("SELECT 1").fetchall() == [(1,)]  # duckdb's shared connection is left free
     deed_links.write_batches([], src, "instrument_parcel", "county_guides.parquet")
     deed_links.write([], src)
     assert not list((src / "instrument_parcel").glob("*.parquet"))

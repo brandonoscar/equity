@@ -24,6 +24,7 @@ from equity import (
     title_report,
 )
 from equity.adapters.registry import REGISTRY
+from equity.adapters.wv.statewide_parcels import WVStatewideParcels
 from equity.config import CONFIG_DIR
 from equity.owner_dates import OwnerDate
 from tests.e2e.test_judgments import LIENS, WORLD, _index
@@ -104,6 +105,8 @@ def test_every_line_is_an_owner_list_the_repo_reads_and_a_year_old() -> None:
     lists = {c.source_id for c in REGISTRY
              if any(k.startswith("owner") for k in getattr(getattr(c, "config", None),
                                                            "fields", ()))}  # fmt: skip
+    assert "Owner1" in WVStatewideParcels.fields  # a loader of its own, without a settings file
+    lists.add(WVStatewideParcels.source_id)
     dates = owner_dates.load()
     assert dates and set(dates) <= lists
     # YAML keeps the last of two lines for one source without a word, so count the text's own

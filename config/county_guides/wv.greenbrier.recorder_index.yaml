@@ -110,7 +110,7 @@ measured:
   documents: 1155
   first_day: 2016-12-19
   last_day: 2023-08-25
-  files_checked: 107
+  files_checked: 155
   owners_as_of: 2025-06-27
   ties:
     list_deed:
@@ -122,9 +122,9 @@ measured:
         no_single_fit: 0
         checks:
           owner: {right: 20, of: 20, unknown: 6, chance: 0.0}
-          printed_number: {right: 836, of: 864, unknown: 640, chance: 0.0}
-          printed_sub: {right: 121, of: 138, unknown: 1366, chance: 0.0}
-          printed_number_two_districts: {right: 56, of: 57, unknown: 1447, chance: 0.0}
+          printed_number: {right: 1378, of: 1437, unknown: 1051, chance: 0.0}
+          printed_sub: {right: 204, of: 232, unknown: 2256, chance: 0.0}
+          printed_number_two_districts: {right: 102, of: 106, unknown: 2382, chance: 0.0}
         verdict: possible
     printed_number:
       DEED:
@@ -135,8 +135,8 @@ measured:
         no_single_fit: 37
         checks:
           owner: {right: 13, of: 15, unknown: 5, chance: 0.0}
-          deed: {right: 874, of: 904, unknown: 741, chance: 0.0}
-          list_deed: {right: 836, of: 864, unknown: 781, chance: 0.0}
+          deed: {right: 1440, of: 1503, unknown: 1033, chance: 0.0}
+          list_deed: {right: 1378, of: 1437, unknown: 1099, chance: 0.0}
         verdict: possible
     printed_sub:
       DEED:
@@ -147,8 +147,8 @@ measured:
         no_single_fit: 0
         checks:
           owner: {right: 2, of: 2, chance: 0.0}
-          deed: {right: 133, of: 151, unknown: 149, chance: 0.0}
-          list_deed: {right: 121, of: 138, unknown: 162, chance: 0.0}
+          deed: {right: 227, of: 258, unknown: 194, chance: 0.0}
+          list_deed: {right: 204, of: 232, unknown: 220, chance: 0.0}
         verdict: possible
     printed_number_two_districts:
       DEED:
@@ -159,8 +159,8 @@ measured:
         no_single_fit: 1
         checks:
           owner: {right: 1, of: 1, chance: 0.0}
-          deed: {right: 61, of: 62, unknown: 59, chance: 0.0}
-          list_deed: {right: 56, of: 57, unknown: 64, chance: 0.0}
+          deed: {right: 110, of: 114, unknown: 83, chance: 0.0}
+          list_deed: {right: 102, of: 106, unknown: 91, chance: 0.0}
         verdict: possible
   first_rule:
     DEED: {documents: 272, tied: 215, list_deed: 147, printed_number: 59, printed_number_two_districts: 2, printed_sub: 7}
@@ -169,11 +169,11 @@ measured:
       RELEASE:
         documents: 340
         printed: 169
-        found: 10
+        found: 14
         several: 0
         checks:
-          same_name: {right: 192, of: 195, chance: 0.0034}
-          any_name: {right: 192, of: 195, chance: 0.0034}
+          same_name: {right: 466, of: 474, unknown: 1, chance: 0.0}
+          any_name: {right: 468, of: 474, unknown: 1, chance: 0.0035}
         verdict: links
       ASSIGNMENT:
         documents: 21
@@ -181,8 +181,8 @@ measured:
         found: 2
         several: 0
         checks:
-          same_name: {right: 36, of: 39, chance: 0.0}
-          any_name: {right: 36, of: 39, chance: 0.0351}
+          same_name: {right: 49, of: 57, unknown: 1, chance: 0.0}
+          any_name: {right: 55, of: 58, chance: 0.0181}
         verdict: possible
       MODIFICATION:
         documents: 5
@@ -190,8 +190,8 @@ measured:
         found: 1
         several: 0
         checks:
-          same_name: {right: 18, of: 18, chance: 0.0}
-          any_name: {right: 18, of: 18, chance: 0.0192}
+          same_name: {right: 32, of: 32, chance: 0.0}
+          any_name: {right: 32, of: 32, chance: 0.0}
         verdict: possible
       PARTIAL_RELEASE:
         documents: 10
@@ -199,8 +199,8 @@ measured:
         found: 1
         several: 0
         checks:
-          same_name: {right: 11, of: 12, chance: 0.0}
-          any_name: {right: 11, of: 12, chance: 0.0}
+          same_name: {right: 17, of: 18, chance: 0.0}
+          any_name: {right: 17, of: 18, chance: 0.0}
         verdict: possible
       SUBSTITUTE_TRUSTEE:
         documents: 7
@@ -208,27 +208,27 @@ measured:
         found: 0
         several: 0
         checks:
-          same_name: {right: 3, of: 3, chance: 0.0}
-          any_name: {right: 3, of: 3, chance: 0.0}
+          same_name: {right: 5, of: 5, chance: 0.0}
+          any_name: {right: 5, of: 5, chance: 0.0}
         verdict: possible
     judgment_book:
       RELEASE:
         documents: 340
         printed: 140
-        found: 28
+        found: 29
         several: 0
         checks:
-          same_name: {right: 323, of: 329, unknown: 3, chance: 0.001}
-          any_name: {right: 324, of: 330, unknown: 2, chance: 0.0173}
-        verdict: links
+          same_name: {right: 474, of: 487, unknown: 4, chance: 0.0014}
+          any_name: {right: 475, of: 488, unknown: 3, chance: 0.0165}
+        verdict: possible
       PARTIAL_RELEASE:
         documents: 10
         printed: 1
-        found: 0
+        found: 1
         several: 0
         checks:
-          same_name: {right: 1, of: 1, chance: 0.0}
-          any_name: {right: 1, of: 1, chance: 0.0}
+          same_name: {right: 2, of: 2, chance: 0.0}
+          any_name: {right: 2, of: 2, chance: 0.0}
         verdict: possible
     assignment_book:
       RELEASE:
@@ -262,23 +262,36 @@ measured:
       RELEASE:
         documents: 340
         printed: 21
-        found: 1
+        found: 4
         several: 0
         checks:
-          same_name: {right: 7, of: 8, chance: 0.0}
-          any_name: {right: 7, of: 8, chance: 0.0}
+          same_name: {right: 92, of: 99, unknown: 1, chance: 0.0}
+          any_name: {right: 96, of: 100, chance: 0.0067}
         verdict: possible
       ASSIGNMENT:
         documents: 21
         printed: 1
         found: 0
         several: 0
-        checks: {}
+        checks:
+          same_name: {right: 3, of: 3, chance: 0.0}
+          any_name: {right: 3, of: 3, chance: 0.0}
+        verdict: possible
+      MODIFICATION:
+        documents: 5
+        printed: 0
+        found: 0
+        several: 0
+        checks:
+          same_name: {right: 2, of: 2, chance: 0.0}
+          any_name: {right: 2, of: 2, chance: 0.0}
         verdict: possible
       PARTIAL_RELEASE:
         documents: 10
         printed: 2
         found: 0
         several: 0
-        checks: {}
+        checks:
+          same_name: {right: 1, of: 3, chance: 0.0}
+          any_name: {right: 1, of: 3, chance: 0.0}
         verdict: possible

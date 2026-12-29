@@ -372,8 +372,8 @@ measured:
         found: 5611
         several: 2
         checks:
-          same_name: {right: 5541, of: 5577, unknown: 4, chance: 0.0008}
-          any_name: {right: 5572, of: 5581, chance: 0.0143}
+          same_name: {right: 5541, of: 5567, unknown: 14, chance: 0.0002}
+          any_name: {right: 5572, of: 5577, unknown: 4, chance: 0.0145}
         verdict: links
       ASSIGNMENT:
         documents: 1729
@@ -399,8 +399,8 @@ measured:
         found: 168
         several: 0
         checks:
-          same_name: {right: 161, of: 165, chance: 0.0}
-          any_name: {right: 164, of: 165, chance: 0.0101}
+          same_name: {right: 161, of: 164, unknown: 1, chance: 0.0}
+          any_name: {right: 164, of: 164, unknown: 1, chance: 0.0143}
         verdict: links
       SUBSTITUTE_TRUSTEE:
         documents: 366
@@ -418,8 +418,8 @@ measured:
         found: 5967
         several: 1
         checks:
-          same_name: {right: 5871, of: 5947, unknown: 1, chance: 0.0003}
-          any_name: {right: 5887, of: 5948, chance: 0.0017}
+          same_name: {right: 5871, of: 5926, unknown: 22, chance: 0.0003}
+          any_name: {right: 5887, of: 5935, unknown: 13, chance: 0.0015}
         verdict: links
       ASSIGNMENT:
         documents: 1729

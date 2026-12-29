@@ -88,7 +88,7 @@ measured:
   documents: 558
   first_day: 2016-12-19
   last_day: 2023-08-25
-  files_checked: 97
+  files_checked: 135
   owners_as_of: 2025-07-01
   ties:
     list_deed:
@@ -100,8 +100,8 @@ measured:
         no_single_fit: 0
         checks:
           owner: {right: 9, of: 9, chance: 0.0}
-          printed_number: {right: 143, of: 151, unknown: 289, chance: 0.0}
-          printed_sub: {right: 104, of: 113, unknown: 327, chance: 0.0}
+          printed_number: {right: 222, of: 238, unknown: 448, chance: 0.0}
+          printed_sub: {right: 153, of: 173, unknown: 513, chance: 0.0}
         verdict: possible
     printed_number:
       DEED:
@@ -111,8 +111,8 @@ measured:
         more_parcels: 3
         no_single_fit: 12
         checks:
-          deed: {right: 159, of: 167, unknown: 109, chance: 0.0}
-          list_deed: {right: 143, of: 151, unknown: 125, chance: 0.0}
+          deed: {right: 246, of: 262, unknown: 153, chance: 0.0}
+          list_deed: {right: 222, of: 238, unknown: 177, chance: 0.0}
         verdict: possible
       TRANSFER_ON_DEATH_DEED:
         documents: 8
@@ -130,8 +130,8 @@ measured:
         more_parcels: 3
         no_single_fit: 0
         checks:
-          deed: {right: 110, of: 119, unknown: 83, chance: 0.0}
-          list_deed: {right: 104, of: 113, unknown: 89, chance: 0.0}
+          deed: {right: 172, of: 192, unknown: 126, chance: 0.0}
+          list_deed: {right: 153, of: 173, unknown: 145, chance: 0.0}
         verdict: possible
       TRANSFER_ON_DEATH_DEED:
         documents: 8
@@ -152,8 +152,8 @@ measured:
         found: 23
         several: 0
         checks:
-          same_name: {right: 188, of: 196, unknown: 2, chance: 0.0}
-          any_name: {right: 192, of: 197, unknown: 1, chance: 0.0}
+          same_name: {right: 327, of: 337, unknown: 3, chance: 0.002}
+          any_name: {right: 332, of: 339, unknown: 1, chance: 0.001}
         verdict: possible
       SUBSTITUTE_TRUSTEE:
         documents: 6
@@ -161,8 +161,8 @@ measured:
         found: 1
         several: 0
         checks:
-          same_name: {right: 1, of: 1, chance: 0.0}
-          any_name: {right: 1, of: 1, chance: 0.0}
+          same_name: {right: 3, of: 3, chance: 0.0}
+          any_name: {right: 3, of: 3, chance: 0.3333}
         verdict: possible
     judgment_book:
       RELEASE:
@@ -171,8 +171,8 @@ measured:
         found: 4
         several: 0
         checks:
-          same_name: {right: 120, of: 123, unknown: 1, chance: 0.0027}
-          any_name: {right: 120, of: 123, unknown: 1, chance: 0.0027}
+          same_name: {right: 145, of: 149, unknown: 1, chance: 0.0}
+          any_name: {right: 145, of: 149, unknown: 1, chance: 0.0023}
         verdict: possible
     assignment_book:
       RELEASE:

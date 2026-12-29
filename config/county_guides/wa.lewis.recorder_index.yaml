@@ -1,0 +1,231 @@
+# How Lewis County, WA prints the parcel on a recorded document. Format: docs/county_guides.md.
+# Deeds, deeds of trust and about half of the releases, assignments and changes of trustee print the county's own
+# twelve-digit parcel number, once for each parcel, after the plat, lot and block or after the section:
+#   Subdivision <PLAT NAME> Lot 2 Block 2 PART OF Parcel: 005604-009-000
+#   Sixteenth: SE Quarter: NE Section: 34 Township: 15 Range: 4W Parcel: 024238-000-000 PART OF
+# There is no county list. The state's list writes the same digits without dashes and gives no owner names. "PART OF"
+# speaks of the piece of land printed before it, not of the parcel. No parcel link was stored before this guide.
+version: 1
+source_id: wa.lewis.recorder_index
+roll:
+  source_id: wa.statewide.parcels
+  county: "53041"
+ties:
+  - id: printed_number
+    kind: number
+    why: >-
+      the county's own parcel number. Nearly all are written 6-3-3 digits; a few put a dash in another place or leave one out.
+      A number with a digit too few or too many is left alone, it could be several parcels
+    document:
+      pattern: 'PARCEL: ?(?P<n>\d{6}-?\d{3}-?\d{3}|\d{6}-\d\d-\d{4}|\d{7}-\d\d-\d{3})(?![\d-])'
+      steps: {n: [keep_alnum]}
+  - id: cited_loan
+    kind: cited
+    why: >-
+      a release, assignment or change of trustee without land, whose loan the county's own cross-reference names. Where both
+      papers print a number, it also shows whether two papers typed on different days agree
+    doc_types: [RELEASE, ASSIGNMENT, SUBSTITUTE_TRUSTEE, SUBORDINATION]
+citations:
+  - {id: stored, stored: true}
+checks: []
+# Counts below: the even files of a sample of 134 of the 1,238 days stored, 27 December 2016 to 16 September 2021.
+not_possible:
+  - what: a proof of the printed number
+    why: >-
+      the state's list has no owner names, no legal description and no sales, and the index prints no street, so the rule stays
+      "possible". What can be said: the first four digits go with the township and range printed beside them on 996 of 1,025
+      parcels (chance 5%), which tests four of the twelve digits and no more
+  - what: the parcel of a release, assignment or change of trustee that prints no land
+    why: >-
+      text on 598 of 1,298, 139 of 187 and 528 of 804. The county names an earlier paper on nine in ten releases and changes of
+      trustee and seven in ten assignments, but many of those papers are older than the first stored day
+  - what: parcels split, joined or retired since the document, and mobile homes
+    why: >-
+      685 of 5,329 printed numbers are not on the list. 103 of them begin with 7500, the numbers printed on the county's mobile
+      home affidavits, which are not land
+  - what: liens
+    why: LIEN is stored as type OTHER; 98 of 414 (all files of the sample) have text. Federal tax liens have none, 16 of 16
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-29
+  half: held
+  files: 60
+  documents: 4920
+  first_day: 2016-12-12
+  last_day: 2021-10-29
+  files_checked: 66
+  owners_as_of: null
+  ties:
+    printed_number:
+      RELEASE:
+        documents: 1123
+        printed: 533
+        one_parcel: 490
+        more_parcels: 28
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      DEED_OF_TRUST:
+        documents: 1020
+        printed: 1016
+        one_parcel: 917
+        more_parcels: 73
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      DEED:
+        documents: 1020
+        printed: 1013
+        one_parcel: 842
+        more_parcels: 123
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      SUBSTITUTE_TRUSTEE:
+        documents: 719
+        printed: 485
+        one_parcel: 450
+        more_parcels: 22
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 127
+        printed: 91
+        one_parcel: 74
+        more_parcels: 12
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      EASEMENT:
+        documents: 79
+        printed: 76
+        one_parcel: 41
+        more_parcels: 33
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      POWER_OF_ATTORNEY:
+        documents: 39
+        printed: 15
+        one_parcel: 13
+        more_parcels: 1
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      LAND_CONTRACT:
+        documents: 29
+        printed: 27
+        one_parcel: 23
+        more_parcels: 3
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      RESTRICTIVE_COVENANT:
+        documents: 28
+        printed: 28
+        one_parcel: 17
+        more_parcels: 5
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      NOTICE_OF_SALE:
+        documents: 25
+        printed: 25
+        one_parcel: 21
+        more_parcels: 3
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      SUBORDINATION:
+        documents: 21
+        printed: 16
+        one_parcel: 13
+        more_parcels: 3
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+    cited_loan:
+      RELEASE:
+        documents: 1123
+        printed: 1116
+        one_parcel: 25
+        more_parcels: 2
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 15, of: 15, unknown: 11, chance: 0.0}
+        verdict: possible
+      SUBSTITUTE_TRUSTEE:
+        documents: 719
+        printed: 717
+        one_parcel: 18
+        more_parcels: 1
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 14, of: 14, unknown: 5, chance: 0.0}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 127
+        printed: 102
+        one_parcel: 6
+        more_parcels: 3
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 5, of: 5, unknown: 1, chance: 0.0}
+        verdict: possible
+      SUBORDINATION:
+        documents: 21
+        printed: 21
+        one_parcel: 9
+        more_parcels: 3
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 7, of: 7, unknown: 3, chance: 0.0}
+        verdict: possible
+  first_rule:
+    RELEASE: {documents: 1123, tied: 530, cited_loan: 12, printed_number: 518}
+    DEED_OF_TRUST: {documents: 1020, tied: 990, printed_number: 990}
+    DEED: {documents: 1020, tied: 965, printed_number: 965}
+    SUBSTITUTE_TRUSTEE: {documents: 719, tied: 477, cited_loan: 5, printed_number: 472}
+    ASSIGNMENT: {documents: 127, tied: 87, cited_loan: 1, printed_number: 86}
+    EASEMENT: {documents: 79, tied: 74, printed_number: 74}
+    POWER_OF_ATTORNEY: {documents: 39, tied: 14, printed_number: 14}
+    LAND_CONTRACT: {documents: 29, tied: 26, printed_number: 26}
+    RESTRICTIVE_COVENANT: {documents: 28, tied: 22, printed_number: 22}
+    NOTICE_OF_SALE: {documents: 25, tied: 24, printed_number: 24}
+    SUBORDINATION: {documents: 21, tied: 20, cited_loan: 4, printed_number: 16}
+  citations:
+    stored:
+      RELEASE:
+        documents: 1123
+        printed: 1116
+        found: 33
+        several: 0
+        checks:
+          any_name: {right: 29, of: 30, unknown: 4, chance: 0.0}
+        verdict: possible
+      SUBSTITUTE_TRUSTEE:
+        documents: 719
+        printed: 717
+        found: 19
+        several: 0
+        checks:
+          any_name: {right: 16, of: 16, unknown: 4, chance: 0.0444}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 127
+        printed: 102
+        found: 10
+        several: 0
+        checks:
+          any_name: {right: 9, of: 9, unknown: 1, chance: 0.1154}
+        verdict: possible
+      SUBORDINATION:
+        documents: 21
+        printed: 21
+        found: 13
+        several: 0
+        checks:
+          any_name: {right: 10, of: 10, unknown: 1, chance: 0.069}
+        verdict: possible

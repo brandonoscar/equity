@@ -104,8 +104,8 @@ measured:
         several: 0
         checks:
           same_name: {right: 1, of: 1, unknown: 220, chance: 0.0}
-          any_name: {right: 215, of: 221, chance: 0.003}
-        verdict: possible
+          any_name: {right: 215, of: 219, unknown: 2, chance: 0.0031}
+        verdict: links
     judgment_book:
       RELEASE:
         documents: 132

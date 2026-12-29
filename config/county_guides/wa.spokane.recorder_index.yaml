@@ -8,6 +8,9 @@ source_id: wa.spokane.recorder_index
 roll:
   source_id: wa.spokane.parcels
   county: "53063"
+tables:
+  # the quarter as the number's fifth digit; counted on the even files, used by a check only, never by a tie
+  quarter: {NE: "1", NW: "2", SW: "3", SE: "4"}
 ties:
   - id: printed_number
     kind: number
@@ -19,22 +22,41 @@ ties:
     doc_types: [RELEASE, ASSIGNMENT, SUBSTITUTE_TRUSTEE, MODIFICATION, SUBORDINATION]
 citations:
   - {id: stored, stored: true}
-checks: []
-# Counts below: the even files of a sample of 129 of the 254 days stored, 12 December 2016 to 14 December 2017.
-not_possible:
-  - what: a proof of the printed number by the owner's name
+checks:
+  - id: printed_section
+    kind: number
     why: >-
-      the index stored so far ends on 14 December 2017 and the owner list is of 24 November 2026, so no document
-      falls in the six months before the list. The list prints no deed number, and the county's sales list has only
-      the tax affidavit's number, which the index does not print. The rule stays "possible" until newer days are stored
+      the section, township, range and quarter typed for land outside a plat, against the first five of the number's nine
+      digits. It does not test the last four. A fifth digit of 5 or more, a parcel in two quarters, is not tested. A floor: on 11
+      of the 12 warranty deeds that fail it (all files) the county's sales list has a sale of the printed parcel near that day, so
+      the section was mistyped and not the number
+    document:
+      pattern: '(?<![\d.-])(?P<sec>\d{1,2})-\d(?P<twp>\d)-4(?P<rng>\d) (?P<q>NE|NW|SW|SE)\b'
+      steps: {sec: [{pad_left: 2}], q: [{table: quarter}]}
+      key: '{rng}{twp}{sec}{q}'
+    roll: {fields: {n: {from: parid_raw, pattern: '^(\d{4}[1-4])\.\d{4}$'}}}
+# Counts below: the even files of a sample of 136 of the 254 days stored, 23 December 2016 to 14 December 2017.
+not_possible:
+  - what: a check of the printed number by the owner's name
+    why: >-
+      the index stored so far ends on 14 December 2017 and the owner list is of 24 November 2026, so no document falls in the six
+      months before the list. The county's sales list has only the tax affidavit's number, which the index does not print. Its day
+      of sale fits: 3,031 of 3,254 warranty deeds of one parcel (93.1%, chance 16.7%) were recorded from a week before to 60 days
+      after a sale of the printed parcel. That count tests all nine digits, in plats too, but it is not one the scorer can make
   - what: the parcel of a release, an assignment or a change of trustee
-    why: text on 26 of 2,346, 21 of 694 and 2 of 3,285. The county names the loan on nearly all of them, but most of those loans are older than the first stored day
+    why: >-
+      text on 27 of 2,450, 22 of 726 and 2 of 3,441. The county names the loan on nearly all of them, but most of those loans are
+      older than the first stored day
   - what: reconveyances, the papers that pay off a deed of trust
-    why: 9,529 RECONVEYANCE and 2,279 RESIGN & APPT & RECONVEYANCE papers (all files of the sample) are stored as type OTHER, without the paper they name, and 9 of them print a parcel
-  - what: federal tax liens
-    why: no text on 110 of 110; the notice names the taxpayer only
+    why: >-
+      9,880 RECONVEYANCE and 2,377 RESIGN & APPT & RECONVEYANCE papers (all files of the sample) are stored as type OTHER, without
+      the paper they name, and 9 of them print a parcel
+  - what: liens
+    why: >-
+      LIEN is stored as type OTHER, which is not measured; the rule reads a number that is on the list on 1,020 of 3,232 (all
+      files). Federal tax liens have no text, 126 of 126; the notice names the taxpayer only
   - what: parcels split, joined or retired since the document
-    why: 1,552 of 16,937 printed numbers are not on the list, all of them in the county's own form
+    why: 1,667 of 17,809 printed numbers are not on the list, all of them in the county's own form
 
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
@@ -44,7 +66,7 @@ measured:
   documents: 23098
   first_day: 2016-12-12
   last_day: 2017-11-15
-  files_checked: 63
+  files_checked: 66
   owners_as_of: 2026-11-24
   ties:
     printed_number:
@@ -54,16 +76,19 @@ measured:
         one_parcel: 4869
         more_parcels: 132
         no_single_fit: 0
-        checks: {}
-        verdict: possible
+        checks:
+          printed_section: {right: 567, of: 578, unknown: 5237, chance: 0.0012}
+        verdict: links
       DEED:
         documents: 4395
         printed: 4391
         one_parcel: 3879
         more_parcels: 182
         no_single_fit: 0
-        checks: {}
-        verdict: possible
+        checks:
+          printed_section: {right: 474, of: 485, unknown: 4114, chance: 0.0021}
+        verdict: links
+        tested_on: &id001 [DEED_OF_TRUST]
       SUBSTITUTE_TRUSTEE:
         documents: 3080
         printed: 1
@@ -71,47 +96,58 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks: {}
-        verdict: possible
+        verdict: links
+        tested_on: *id001
       RELEASE:
         documents: 1207
         printed: 15
         one_parcel: 9
         more_parcels: 1
         no_single_fit: 0
-        checks: {}
-        verdict: possible
+        checks:
+          printed_section: {right: 1, of: 1, unknown: 8, chance: 0.0}
+        verdict: links
+        tested_on: *id001
       ASSIGNMENT:
         documents: 678
         printed: 14
         one_parcel: 10
         more_parcels: 3
         no_single_fit: 0
-        checks: {}
-        verdict: possible
+        checks:
+          printed_section: {right: 1, of: 1, unknown: 11, chance: 0.0}
+        verdict: links
+        tested_on: *id001
       EASEMENT:
         documents: 186
         printed: 186
         one_parcel: 112
         more_parcels: 37
         no_single_fit: 0
-        checks: {}
-        verdict: possible
+        checks:
+          printed_section: {right: 200, of: 206, unknown: 42, chance: 0.0049}
+        verdict: links
+        tested_on: *id001
       POWER_OF_ATTORNEY:
         documents: 214
         printed: 114
         one_parcel: 110
         more_parcels: 1
         no_single_fit: 0
-        checks: {}
-        verdict: possible
+        checks:
+          printed_section: {right: 13, of: 13, unknown: 106, chance: 0.0}
+        verdict: links
+        tested_on: *id001
       ASSIGNMENT_OF_RENTS:
         documents: 162
         printed: 162
         one_parcel: 125
         more_parcels: 28
         no_single_fit: 0
-        checks: {}
-        verdict: possible
+        checks:
+          printed_section: {right: 15, of: 15, unknown: 122, chance: 0.0476}
+        verdict: links
+        tested_on: *id001
       MODIFICATION:
         documents: 138
         printed: 3
@@ -119,31 +155,38 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks: {}
-        verdict: possible
+        verdict: links
+        tested_on: *id001
       PARTIAL_RELEASE:
         documents: 114
         printed: 113
         one_parcel: 69
         more_parcels: 20
         no_single_fit: 0
-        checks: {}
-        verdict: possible
+        checks:
+          printed_section: {right: 3, of: 3, unknown: 83, chance: 0.0}
+        verdict: links
+        tested_on: *id001
       COURT_ORDER:
         documents: 76
         printed: 39
         one_parcel: 35
         more_parcels: 1
         no_single_fit: 0
-        checks: {}
-        verdict: possible
+        checks:
+          printed_section: {right: 9, of: 9, unknown: 44, chance: 0.0}
+        verdict: links
+        tested_on: *id001
       AFFIDAVIT:
         documents: 75
         printed: 63
         one_parcel: 52
         more_parcels: 3
         no_single_fit: 0
-        checks: {}
-        verdict: possible
+        checks:
+          printed_section: {right: 7, of: 7, unknown: 57, chance: 0.0}
+        verdict: links
+        tested_on: *id001
       SUBORDINATION:
         documents: 69
         printed: 4
@@ -151,47 +194,58 @@ measured:
         more_parcels: 2
         no_single_fit: 0
         checks: {}
-        verdict: possible
+        verdict: links
+        tested_on: *id001
       LAND_CONTRACT:
         documents: 48
         printed: 48
         one_parcel: 39
         more_parcels: 6
         no_single_fit: 0
-        checks: {}
-        verdict: possible
+        checks:
+          printed_section: {right: 20, of: 20, unknown: 26, chance: 0.0}
+        verdict: links
+        tested_on: *id001
       LIS_PENDENS:
         documents: 28
         printed: 28
         one_parcel: 26
         more_parcels: 0
         no_single_fit: 0
-        checks: {}
-        verdict: possible
+        checks:
+          printed_section: {right: 7, of: 8, unknown: 25, chance: 0.2273}
+        verdict: links
+        tested_on: *id001
       TRANSFER_ON_DEATH_DEED:
         documents: 23
         printed: 23
         one_parcel: 22
         more_parcels: 0
         no_single_fit: 0
-        checks: {}
-        verdict: possible
-      MORTGAGE:
-        documents: 19
-        printed: 19
-        one_parcel: 14
-        more_parcels: 3
-        no_single_fit: 0
-        checks: {}
-        verdict: possible
+        checks:
+          printed_section: {right: 6, of: 6, unknown: 23, chance: 0.0}
+        verdict: links
+        tested_on: *id001
       LEASE:
         documents: 22
         printed: 22
         one_parcel: 13
         more_parcels: 3
         no_single_fit: 0
-        checks: {}
-        verdict: possible
+        checks:
+          printed_section: {right: 4, of: 5, unknown: 11, chance: 0.0}
+        verdict: links
+        tested_on: *id001
+      MORTGAGE:
+        documents: 19
+        printed: 19
+        one_parcel: 14
+        more_parcels: 3
+        no_single_fit: 0
+        checks:
+          printed_section: {right: 3, of: 3, unknown: 14, chance: 0.0}
+        verdict: links
+        tested_on: *id001
       RESTRICTIVE_COVENANT:
         documents: 22
         printed: 20
@@ -199,12 +253,13 @@ measured:
         more_parcels: 4
         no_single_fit: 0
         checks: {}
-        verdict: possible
+        verdict: links
+        tested_on: *id001
     cited_loan:
       SUBSTITUTE_TRUSTEE:
         documents: 3080
         printed: 3079
-        one_parcel: 27
+        one_parcel: 31
         more_parcels: 3
         no_single_fit: 0
         checks: {}
@@ -212,20 +267,21 @@ measured:
       RELEASE:
         documents: 1207
         printed: 1203
-        one_parcel: 19
-        more_parcels: 1
+        one_parcel: 21
+        more_parcels: 5
         no_single_fit: 0
         checks:
-          printed_number: {right: 1, of: 1, unknown: 18, chance: 0.0}
+          printed_number: {right: 1, of: 1, unknown: 20, chance: 0.0}
         verdict: possible
       ASSIGNMENT:
         documents: 678
         printed: 669
-        one_parcel: 36
+        one_parcel: 39
         more_parcels: 1
         no_single_fit: 0
         checks:
-          printed_number: {right: 1, of: 1, unknown: 35, chance: 0.0}
+          printed_section: {right: 1, of: 1, unknown: 38, chance: 0.0}
+          printed_number: {right: 1, of: 1, unknown: 38, chance: 0.0}
         verdict: possible
       MODIFICATION:
         documents: 138
@@ -247,9 +303,9 @@ measured:
   first_rule:
     DEED_OF_TRUST: {documents: 5202, tied: 5001, printed_number: 5001}
     DEED: {documents: 4395, tied: 4061, printed_number: 4061}
-    SUBSTITUTE_TRUSTEE: {documents: 3080, tied: 31, cited_loan: 30, printed_number: 1}
-    RELEASE: {documents: 1207, tied: 29, cited_loan: 19, printed_number: 10}
-    ASSIGNMENT: {documents: 678, tied: 49, cited_loan: 36, printed_number: 13}
+    SUBSTITUTE_TRUSTEE: {documents: 3080, tied: 35, cited_loan: 34, printed_number: 1}
+    RELEASE: {documents: 1207, tied: 35, cited_loan: 25, printed_number: 10}
+    ASSIGNMENT: {documents: 678, tied: 52, cited_loan: 39, printed_number: 13}
     EASEMENT: {documents: 186, tied: 149, printed_number: 149}
     POWER_OF_ATTORNEY: {documents: 214, tied: 111, printed_number: 111}
     ASSIGNMENT_OF_RENTS: {documents: 162, tied: 153, printed_number: 153}
@@ -261,34 +317,34 @@ measured:
     LAND_CONTRACT: {documents: 48, tied: 45, printed_number: 45}
     LIS_PENDENS: {documents: 28, tied: 26, printed_number: 26}
     TRANSFER_ON_DEATH_DEED: {documents: 23, tied: 22, printed_number: 22}
-    MORTGAGE: {documents: 19, tied: 17, printed_number: 17}
     LEASE: {documents: 22, tied: 16, printed_number: 16}
+    MORTGAGE: {documents: 19, tied: 17, printed_number: 17}
     RESTRICTIVE_COVENANT: {documents: 22, tied: 15, printed_number: 15}
   citations:
     stored:
       SUBSTITUTE_TRUSTEE:
         documents: 3080
         printed: 3079
-        found: 34
+        found: 38
         several: 0
         checks:
-          any_name: {right: 24, of: 29, unknown: 4, chance: 0.0241}
+          any_name: {right: 24, of: 29, unknown: 8, chance: 0.0241}
         verdict: possible
       RELEASE:
         documents: 1207
         printed: 1203
-        found: 83
+        found: 92
         several: 0
         checks:
-          any_name: {right: 82, of: 83, chance: 0.0121}
+          any_name: {right: 82, of: 83, unknown: 9, chance: 0.0121}
         verdict: possible
       ASSIGNMENT:
         documents: 678
         printed: 669
-        found: 42
+        found: 45
         several: 0
         checks:
-          any_name: {right: 26, of: 36, chance: 0.1188}
+          any_name: {right: 26, of: 36, unknown: 3, chance: 0.1188}
         verdict: possible
       MODIFICATION:
         documents: 138

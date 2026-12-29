@@ -49,7 +49,7 @@ measured:
   documents: 3237
   first_day: 2016-12-19
   last_day: 2025-01-24
-  files_checked: 73
+  files_checked: 160
   owners_as_of: 2025-07-01
   ties:
     list_deed:
@@ -69,38 +69,38 @@ measured:
       RELEASE:
         documents: 744
         printed: 743
-        found: 91
-        several: 1
+        found: 157
+        several: 2
         checks:
-          same_name: {right: 895, of: 909, unknown: 79, chance: 0.0}
-          any_name: {right: 971, of: 984, unknown: 4, chance: 0.0017}
+          same_name: {right: 3110, of: 3156, unknown: 158, chance: 0.0003}
+          any_name: {right: 3255, of: 3299, unknown: 15, chance: 0.0017}
         verdict: links
       ASSIGNMENT:
         documents: 65
         printed: 48
-        found: 3
+        found: 6
         several: 0
         checks:
-          same_name: {right: 77, of: 77, unknown: 1, chance: 0.0}
-          any_name: {right: 78, of: 78, chance: 0.1724}
-        verdict: possible
+          same_name: {right: 151, of: 155, unknown: 3, chance: 0.0}
+          any_name: {right: 157, of: 158, chance: 0.0901}
+        verdict: links
       SUBSTITUTE_TRUSTEE:
         documents: 7
         printed: 7
-        found: 1
+        found: 2
         several: 0
         checks:
-          same_name: {right: 3, of: 3, chance: 0.0}
-          any_name: {right: 3, of: 3, chance: 0.0}
+          same_name: {right: 21, of: 22, chance: 0.0}
+          any_name: {right: 21, of: 22, chance: 0.0317}
         verdict: possible
       MODIFICATION:
         documents: 7
         printed: 7
-        found: 1
+        found: 2
         several: 0
         checks:
-          same_name: {right: 3, of: 3, chance: 0.0}
-          any_name: {right: 3, of: 3, chance: 0.3333}
+          same_name: {right: 28, of: 28, chance: 0.0}
+          any_name: {right: 28, of: 28, chance: 0.0123}
         verdict: possible
     deed_book:
       RELEASE:

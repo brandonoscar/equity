@@ -203,7 +203,8 @@ measured:
         no_single_fit: 47
         checks:
           owners_deed_page: {right: 6, of: 6, unknown: 45, chance: 0.0}
-        verdict: possible
+        verdict: links
+        tested_on: &id001 [DEED]
       TRANSFER_ON_DEATH_DEED:
         documents: 707
         printed: 443
@@ -212,7 +213,8 @@ measured:
         no_single_fit: 59
         checks:
           owner: {right: 24, of: 24, chance: 0.0}
-        verdict: possible
+        verdict: links
+        tested_on: *id001
       LAND_CONTRACT:
         documents: 216
         printed: 54
@@ -221,7 +223,8 @@ measured:
         no_single_fit: 6
         checks:
           owner: {right: 0, of: 2, unknown: 2, chance: 0.0}
-        verdict: possible
+        verdict: links
+        tested_on: *id001
     printed_number_two_districts:
       DEED:
         documents: 14101
@@ -242,7 +245,8 @@ measured:
         no_single_fit: 38
         checks:
           owners_deed_page: {right: 3, of: 3, unknown: 37, chance: 0.0}
-        verdict: possible
+        verdict: links
+        tested_on: &id002 [DEED]
       TRANSFER_ON_DEATH_DEED:
         documents: 707
         printed: 227
@@ -251,7 +255,8 @@ measured:
         no_single_fit: 41
         checks:
           owner: {right: 4, of: 4, chance: 0.0}
-        verdict: possible
+        verdict: links
+        tested_on: *id002
       LAND_CONTRACT:
         documents: 216
         printed: 10
@@ -259,7 +264,8 @@ measured:
         more_parcels: 0
         no_single_fit: 4
         checks: {}
-        verdict: possible
+        verdict: links
+        tested_on: *id002
     printed_sub:
       DEED:
         documents: 14101
@@ -333,7 +339,7 @@ measured:
         more_parcels: 0
         no_single_fit: 48
         checks:
-          owner: {right: 19, of: 21, unknown: 17, chance: 0.0}
+          owner: {right: 19, of: 20, unknown: 18, chance: 0.0169}
         verdict: possible
       ASSIGNMENT:
         documents: 3256
@@ -357,8 +363,7 @@ measured:
         one_parcel: 25
         more_parcels: 2
         no_single_fit: 2
-        checks:
-          owner: {right: 0, of: 1, chance: 0.0}
+        checks: {}
         verdict: possible
       EASEMENT:
         documents: 746
@@ -835,8 +840,8 @@ measured:
         found: 4040
         several: 0
         checks:
-          same_name: {right: 3943, of: 4007, unknown: 15, chance: 0.0005}
-          any_name: {right: 4008, of: 4014, unknown: 8, chance: 0.0222}
+          same_name: {right: 3943, of: 3992, unknown: 30, chance: 0.0002}
+          any_name: {right: 4008, of: 4013, unknown: 9, chance: 0.022}
           amount: {right: 528, of: 541, unknown: 3481, chance: 0.0043}
         verdict: links
       ASSIGNMENT:
@@ -845,7 +850,7 @@ measured:
         found: 480
         several: 0
         checks:
-          same_name: {right: 458, of: 478, unknown: 1, chance: 0.0021}
+          same_name: {right: 458, of: 476, unknown: 3, chance: 0.0014}
           any_name: {right: 476, of: 479, chance: 0.0363}
         verdict: links
       SUBSTITUTE_TRUSTEE:
@@ -864,7 +869,7 @@ measured:
         found: 138
         several: 0
         checks:
-          same_name: {right: 120, of: 136, unknown: 1, chance: 0.0025}
+          same_name: {right: 120, of: 135, unknown: 2, chance: 0.0}
           any_name: {right: 137, of: 137, chance: 0.0443}
           amount: {right: 37, of: 50, unknown: 87, chance: 0.0067}
         verdict: possible
@@ -885,8 +890,8 @@ measured:
         found: 6499
         several: 0
         checks:
-          same_name: {right: 6273, of: 6466, unknown: 23, chance: 0.0007}
-          any_name: {right: 6317, of: 6479, unknown: 10, chance: 0.0046}
+          same_name: {right: 6273, of: 6438, unknown: 51, chance: 0.0005}
+          any_name: {right: 6317, of: 6455, unknown: 34, chance: 0.0046}
           amount: {right: 6119, of: 6218, unknown: 271, chance: 0.0002}
         verdict: links
       PARTIAL_RELEASE:
@@ -906,7 +911,7 @@ measured:
         found: 552
         several: 0
         checks:
-          same_name: {right: 477, of: 496, unknown: 1, chance: 0.006}
+          same_name: {right: 477, of: 495, unknown: 2, chance: 0.0047}
           any_name: {right: 495, of: 496, unknown: 1, chance: 0.0733}
         verdict: links
       ASSIGNMENT:
@@ -943,7 +948,7 @@ measured:
         found: 50
         several: 0
         checks:
-          same_name: {right: 37, of: 39, unknown: 10, chance: 0.0087}
+          same_name: {right: 37, of: 38, unknown: 11, chance: 0.009}
           any_name: {right: 48, of: 48, unknown: 1, chance: 0.0634}
         verdict: possible
       ASSIGNMENT:
@@ -952,7 +957,7 @@ measured:
         found: 12
         several: 0
         checks:
-          same_name: {right: 8, of: 9, unknown: 1, chance: 0.0385}
+          same_name: {right: 8, of: 8, unknown: 2, chance: 0.0}
           any_name: {right: 10, of: 10, chance: 0.069}
         verdict: possible
       MODIFICATION:
@@ -978,7 +983,7 @@ measured:
         found: 37
         several: 0
         checks:
-          same_name: {right: 27, of: 35, chance: 0.0}
+          same_name: {right: 27, of: 34, unknown: 1, chance: 0.0}
           any_name: {right: 35, of: 35, chance: 0.0}
         verdict: possible
       PARTIAL_RELEASE:

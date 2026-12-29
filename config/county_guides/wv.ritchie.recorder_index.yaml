@@ -49,7 +49,7 @@ measured:
   documents: 815
   first_day: 2016-12-19
   last_day: 2023-08-25
-  files_checked: 137
+  files_checked: 148
   owners_as_of: 2025-07-01
   ties:
     list_deed:
@@ -72,8 +72,8 @@ measured:
         found: 3
         several: 0
         checks:
-          same_name: {right: 55, of: 55, chance: 0.0}
-          any_name: {right: 55, of: 55, chance: 0.0667}
+          same_name: {right: 61, of: 61, chance: 0.0}
+          any_name: {right: 61, of: 61, chance: 0.0904}
         verdict: possible
       MODIFICATION:
         documents: 12
@@ -88,15 +88,15 @@ measured:
         found: 0
         several: 0
         checks:
-          any_name: {right: 2, of: 2, chance: 0.0}
+          any_name: {right: 3, of: 3, chance: 0.0}
         verdict: possible
     judgment_book:
       RELEASE:
         documents: 46
         printed: 30
-        found: 9
+        found: 10
         several: 0
         checks:
-          same_name: {right: 160, of: 165, chance: 0.002}
-          any_name: {right: 160, of: 165, chance: 0.002}
-        verdict: possible
+          same_name: {right: 177, of: 180, unknown: 2, chance: 0.0}
+          any_name: {right: 177, of: 180, unknown: 2, chance: 0.0}
+        verdict: links
