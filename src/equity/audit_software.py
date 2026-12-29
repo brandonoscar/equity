@@ -28,6 +28,7 @@ import yaml
 
 from equity import title_report
 from equity.audit import load, save, words
+from equity.mortgage_search import address_macros
 from equity.schema.ids import stable_id
 from equity.search import grade_pair
 from equity.search_index import DEFAULT_DB, connect
@@ -1257,6 +1258,23 @@ def case_subjects(case: Mapping[str, Any]) -> dict[str, set[str]]:
 SLICE_WHOLE_ROWS = 1_000_000
 
 
+def _create_views(con: duckdb.DuckDBPyConnection, views: list[str]) -> None:
+    """Create the views, each after the views it reads: the catalog lists them in no such
+    order. A view that fails with nothing else left to create raises its own error."""
+    while views:
+        waiting: list[str] = []
+        error: duckdb.CatalogException | None = None
+        for view in views:
+            try:
+                con.execute(view)
+            except duckdb.CatalogException as e:  # reads a view not created yet
+                waiting.append(view)
+                error = e
+        if error is not None and len(waiting) == len(views):
+            raise error
+        views = waiting
+
+
 def write_slice(con: duckdb.DuckDBPyConnection, cases: list[dict[str, Any]], out: Path,
                 log: Any = print) -> dict[str, int]:  # fmt: skip
     """A private index file holding only the rows the cases' reads touch: their parcels and
@@ -1385,12 +1403,12 @@ def write_slice(con: duckdb.DuckDBPyConnection, cases: list[dict[str, Any]], out
         counts[table] = int(n[0]) if n else 0
     views = con.execute("SELECT sql FROM duckdb_views() WHERE database_name = ? AND "
                         "schema_name = 'main' AND NOT internal", [src]).fetchall()  # fmt: skip
-    for (view,) in views:
-        con.execute("USE sl")
-        try:
-            con.execute(str(view))
-        finally:
-            con.execute(f"USE {src}")
+    con.execute("USE sl")
+    try:
+        con.execute(address_macros())  # stored in the file, as in the index: its views call them
+        _create_views(con, [str(view) for (view,) in views])
+    finally:
+        con.execute(f"USE {src}")
     con.execute("DETACH sl")
     log(f"slice: {sum(counts.values()):,} rows in {sum(1 for v in counts.values() if v)} tables")
     return counts

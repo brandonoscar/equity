@@ -782,3 +782,42 @@ def test_amount_labels_and_totals_count_each_claim_once(tmp_path: Path) -> None:
         tmp_path / "i.duckdb",
     )
     assert out["totals"]["claims"] == 4 and len(out["rows"]) == 5
+
+
+def test_court_judgments_carry_one_status_and_its_reason(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A dated ending gives the status; else the case's printed status word, as
+    config/debt_status.yaml maps it; a word it does not list stops the build."""
+    import yaml
+
+    from equity import debt_status
+    from equity.court_judgments import store_court_judgments
+
+    data = yaml.safe_load(debt_status.CONFIG.read_text())
+    data["sources"][CIV] = {
+        "fields": [
+            {
+                "field": "status",
+                "table": "court_case",
+                "blank": "open",
+                "words": {STATUS[1]: "open", STATUS[3]: "dismissed"},
+            }
+        ]
+    }
+    config = tmp_path / "debt_status.yaml"
+    config.write_text(yaml.safe_dump(data))
+    monkeypatch.setattr(debt_status, "CONFIG", config)
+    write_sources(tmp_path / "lake", COURT)
+    con = _index(tmp_path / "lake", tmp_path / "c.duckdb")
+    store_court_judgments(con)
+    got = dict((r[0], (r[1], r[2])) for r in con.execute(
+        "SELECT DISTINCT judgment_ref, debt_status, debt_status_reason FROM court_judgments"
+    ).fetchall())  # fmt: skip
+    assert got[f"{CIV}:c1"] == ("open", f"status={STATUS[1]}")
+    assert got[f"{CIV}:c3"] == ("dismissed", f"status={STATUS[3]}")
+    assert got[f"{CIV}:c5"][0] == "paid"  # its docket text: satisfied
+    del data["sources"][CIV]["fields"][0]["words"][STATUS[3]]
+    config.write_text(yaml.safe_dump(data))
+    with pytest.raises(debt_status.UnknownStatusWord, match="DISMISSED AFTER HEARING"):
+        store_court_judgments(con)

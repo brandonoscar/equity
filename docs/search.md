@@ -484,7 +484,12 @@ can have hundreds): the right name comes back, and `--state` or `--kind` narrows
   gets no row: senior debt there is unknown, not zero. Where under 95% of the loaded mortgages
   are tied to a parcel (`mortgage_search` = `partly_searched`; rule in
   `equity.mortgage_search`, counts per county in `v_mortgage_search`), `equity_est` is NULL
-  too, and `equity_partial_est` holds the value less the mortgages that were found. Net equity stays gross value minus recorded open
+  too, and `equity_partial_est` holds the value less the mortgages that were found.
+  `mortgage_check` answers for the one property: `searched`, `possible_mortgage` (a mortgage that
+  names no parcel could be on it: `v_possible_mortgages`, filtered on `parcel_uid`) or `unknown`.
+  `equity_checked_est` is the value where that reads `searched` and no mortgage is on record: an
+  estimate, always shown with `equity_label`
+  (`docs/mortgage_search.md`). It does not change `equity_est`. Net equity stays gross value minus recorded open
   mortgages: delinquent property tax is shown beside it, never netted from it
   (`parcel_equity.tax_delinquency_listings`, `leads.tax_delinquent_parcels`: counts of the
   `tax_delinquencies` listings, which print no amount).
@@ -626,7 +631,10 @@ judgment of the case has ended; `satisfaction_text` then reads `judgment_event: 
 a partial payment, or a case where only some judgments ended, is a partial satisfaction with
 the amount paid where the source prints it), else the first docket entry mentioning a
 satisfaction or vacatur. The index reads the events from `judgment_events`; until it loads
-that table, only the docket text counts. A partial satisfaction (the entry
+that table, only the docket text counts. `debt_status` and `debt_status_reason` give one
+status per case (`equity.debt_status`): paid or vacated from a dated ending, else the case's
+printed status word as `config/debt_status.yaml` maps it (open, paid, dismissed, ...); a word
+the config does not list stops the build. A partial satisfaction (the entry
 says partial, or "AS TO <one defendant>", not "AS TO ALL") is `partial_satisfied_on` /
 `partial_satisfaction_text` instead: the judgment stands against the others and stays on the
 list. `obligors` lists every party the source prints as owing the case's judgments
