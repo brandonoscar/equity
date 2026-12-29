@@ -709,3 +709,6 @@ not finished. Only one debt list was new:
 | Bell, Hood, Bee, Jackson TX district clerks' excess proceeds | no list found on an official site (two searches, 2026-12-29) |
 | Los Angeles County CA excess proceeds lists (`ttc.lacounty.gov`, 2018 to 2026) | robots.txt allows the files, but the Terms of Use (6, Limitations on Use) bar spiders, robots and "intelligent agents"; read 2026-12-29, no list downloaded. A person can save the PDFs in a browser |
 | Sumter FL clerk surplus funds list (`sumterclerk.com`) | robots.txt bars Claude by name |
+| Lucas County OH clerk of courts unclaimed and excess funds PDFs (July 2025, May 2026) | scans with no text. The Auditor's spreadsheet of the same money is loaded: `oh.lucas.foreclosure_excess_funds` |
+| Clay MO tax sale sold lists (`claycountymo.tax`, xlsx, 2024 to 2026) | robots.txt allows them, but the Terms of Service page redirects to itself forever and cannot be read; no list downloaded |
+| Hillsborough FL tax deed surplus | no file: the clerk's site points to a search application |
