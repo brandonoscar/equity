@@ -572,6 +572,8 @@ sources:
   co.clear_creek.county_held_tax_liens: tax_lien
   co.el_paso.county_held_tax_liens: tax_lien
   co.park.county_held_tax_liens: tax_lien
+  co.adams.unredeemed_tax_liens: tax_lien
+  co.adams.county_held_tax_liens: tax_lien
   fl.sarasota.county_held_certificates: tax_lien
   oh.guernsey.delinquent_taxes: tax_delinquency
   oh.coshocton.delinquent_taxes: tax_delinquency

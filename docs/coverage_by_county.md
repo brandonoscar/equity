@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (3767). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (3769). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -17,7 +17,7 @@ Cost model as the source rows state it: free (3767). Adapters never log in or pa
 | AR | 75 | 4 | 8 | 2 | parcels (3), tax (5) | parcels (1), tax (1) |
 | AZ | 15 | 15 | 43 | 0 | parcels (15), recorder (2), sales (2), court (3), tax (9), liens (1), other (11) | — |
 | CA | 58 | 50 | 137 | 14 | parcels (41), recorder (14), sales (4), court (5), tax (29), other (44) | parcels (3), tax (3), liens (1), other (7) |
-| CO | 64 | 45 | 89 | 14 | parcels (14), recorder (7), sales (14), court (6), tax (34), other (14) | parcels (1), sales (1), tax (1), liens (1), business (1), other (9) |
+| CO | 64 | 45 | 91 | 14 | parcels (14), recorder (7), sales (14), court (6), tax (36), other (14) | parcels (1), sales (1), tax (1), liens (1), business (1), other (9) |
 | CT | 8 | 1 | 3 | 10 | tax (1), other (2) | parcels (1), sales (1), tax (1), liens (1), business (1), other (5) |
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
 | DE | 3 | 3 | 8 | 12 | parcels (3), recorder (2), court (3) | parcels (1), tax (2), other (9) |
@@ -407,7 +407,9 @@ Cost model as the source rows state it: free (3767). Adapters never log in or pa
 | (state) | 08 | Other | `co.sos.notaries` | api | free | by hand |  |  |  |  |  |
 | (state) | 08 | Other | `co.sos.trade_names` | api | free | by hand |  |  |  |  |  |
 | Adams County | 08001 | Sales / transfers | `co.adams.property_sales` | arcgis | free | by hand |  |  |  |  |  |
+| Adams County | 08001 | Tax | `co.adams.county_held_tax_liens` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Adams County | 08001 | Tax | `co.adams.tax_lien_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
+| Adams County | 08001 | Tax | `co.adams.unredeemed_tax_liens` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Alamosa County | 08003 | Tax | `co.alamosa.county_held_tax_liens` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Arapahoe County | 08005 | Court cases | `co.arapahoe.foreclosure_notices` | bulk | free | every 168 h, append |  |  |  |  |  |
 | Arapahoe County | 08005 | Court cases | `co.arapahoe.foreclosure_sales` | bulk | free | every 168 h, append |  |  |  |  |  |

@@ -700,3 +700,10 @@ not finished. Only one debt list was new:
 | Dracut MA tax taking notice | six houses, in a font that does not decode to text: not built |
 | Littleton MA 2026 tax taking | a scanned picture with no text; the town's tax title list is loaded |
 | Iowa: Cerro Gordo, Marshall, Muscatine, Jackson, Iowa County, Marion, Wapello | their tax sale pages post the sale rules only; the lists are printed in newspapers |
+| Adams CO "Endorsement List" (1,146 certificates, xlsx and csv) | not loaded: it prints the current year's unpaid tax once per certificate, so the same bill repeats and overlaps `co.adams.unredeemed_tax_liens`, which has each certificate's balance |
+| Teller CO county-held liens (12/11/2025) | a scan with machine-read text (dates and prices broken up) and no printed total to check it against |
+| Pima AZ treasurer (`to.pima.gov`, no robots.txt, no terms) | the "Expiring Liens" notice of 2026-12-05 lists none; its other files are forms, statistics and tax rates. Read the notice again each month |
+| Pasco FL lands available for taxes (2026-10-28) | two parcels, no owner names: not built |
+| Gila AZ treasurer | robots.txt bars Claude by name |
+| Apache AZ, Santa Cruz AZ treasurers; Knoxville TN; San Benito CA; Calcasieu LA | a bot wall or 403 answers instead of the page; not retried |
+| Bell, Hood, Bee, Jackson TX district clerks' excess proceeds | no list found on an official site (two searches, 2026-12-29) |
