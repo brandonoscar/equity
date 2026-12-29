@@ -118,7 +118,7 @@ def vesting_form(raw: str | None) -> str:
 
 # Words that make a string a trust and are not part of the person's name.
 TRUST_WORDS = {
-    "TRUST", "TR", "TRS", "TRST", "TRUSTEE", "TRUSTEES", "TTEE", "TTEES", "TRSTE",
+    "TRUST", "TR", "TRS", "TRST", "TRSUT", "TRUSTEE", "TRUSTEES", "TTEE", "TTEES", "TRSTE",
     "REVOCABLE", "IRREVOCABLE", "REV", "IRREV", "LIVING", "LIV", "FAMILY", "FAM",
     "DECLARATION", "DECL", "AGREEMENT", "AGMT", "DTD", "DATED", "UA", "UAD", "UTD", "UDT",
     "THE", "OF", "FBO", "SURVIVORS", "SURVIVOR", "SEPARATE", "PROPERTY", "JOINT",
@@ -127,9 +127,12 @@ TRUST_WORDS = {
 # An estate (a deceased owner or debtor): "ESTATE OF JOHN SMITH", "SMITH JOHN EST", "JOHN SMITH
 # DECEASED", "HEIRS OF JOHN SMITH". A life estate is a tenancy and REAL ESTATE a business word,
 # neither an estate.
-ESTATE_MARK = re.compile(r"\b(ESTATE|EST|DECEASED|DECD|DEC'D|HEIRS)\b")
-ESTATE_WORDS = {"ESTATE", "EST", "OF", "THE", "HEIRS", "UNKNOWN", "DECEASED", "DECD"}
-TRUST_MARK = re.compile(r"\b(TRUST|TR|TRS|TRUSTEE|TRUSTEES|TTEE|TTEES|TRST)\b")
+# HEIR and a closing DEC ("SMITH JOHN HEIR", "SMITH, JOHN (DEC)") mark one too; DEC elsewhere is
+# left alone (a month: _clean has already taken out the dates it opens).
+ESTATE_MARK = re.compile(r"\b(ESTATE|EST|DECEASED|DECD|DEC'D|HEIRS|HEIR)\b|\bDEC\W*$")
+ESTATE_WORDS = {"ESTATE", "EST", "OF", "THE", "HEIRS", "HEIR", "UNKNOWN", "DECEASED", "DECD",
+                "DEC"}  # fmt: skip
+TRUST_MARK = re.compile(r"\b(TRUST|TR|TRS|TRUSTEE|TRUSTEES|TTEE|TTEES|TRST|TRSUT)\b")
 SPLIT = re.compile(r"\s*(?:&|\bAND\b|/|;|\+)\s*")
 SUFFIX = {"JR", "SR", "II", "III", "IV", "V", "2ND", "3RD"}
 # Organization words that make a name a business; a trust's or an estate's words do not
@@ -141,6 +144,79 @@ ALIAS = re.compile(
     r"N\s*/\s*K\s*/\s*A|NKA|T\s*/\s*A|DOING\s+BUSINESS\s+AS|ALSO\s+KNOWN\s+AS|"
     r"FORMERLY\s+KNOWN\s+AS|NOW\s+KNOWN\s+AS|TRADING\s+AS)\b\s*"
 )
+
+
+# What a party signs as, not who it is: read out of the people a string names (match time
+# only; load time keeps the string as it is). "SMITH JOHN, INDIVIDUALLY AND ATTORNEY IN FACT",
+# "SMITH JOHN, ESTATE, DECEASED, BY INDEPENDENT EXECUTOR", "SMITH JOHN SUCCESSOR TRUSTEE".
+ROLES = re.compile(
+    r"\b(?:AS\s+)?(?:ATTORNEY\s+IN\s+FACT|AIF|POA)\b|\bINDIVIDUALLY\b|\bSUCCESSOR\b|"
+    r"\b(?:BY\s+)?(?:AS\s+)?(?:INDEPENDENT\s+|INDEP\s+|CO\s+)?(?:EXECUTOR|EXECUTRIX|EXEC|"
+    r"ADMINISTRATOR|ADMINISTRATRIX|ADMR|ADMX|ADM|PERSONAL\s+REPRESENTATIVE|PR)\b(?:\s+O[FD]\b)?|"
+    r"\b(?:BY\s+)?SOLE\s+BENEFICIARY\b|\bA\s*/\s*F\s*/\s*A\b|\bAS\s+AMENDED\b|"
+    # BY only before what a party signs as, or closing the string (SMITH JOHN, BY TRUSTEE);
+    # elsewhere it is part of a name (FLOWERS BY JANE). TOD only closing it: TOD is a given
+    # name too (SMITH TOD A).
+    r"\bBY\b(?=\s+(?:ITS\s+|HIS\s+|HER\s+)?(?:CO\s+)?(?:TRUSTEES?|TTEES?|TRS?|ATTORNEY|AGENT|"
+    r"GUARDIAN|CONSERVATOR)\b)|\bBY\W*$|\bTOD\W*$|\b(?:AS\s+)?JT\s+TEN(?:ANTS?|A)?\b"
+)
+
+
+def _roles(s: str) -> str:
+    """s with ROLES read out, except an ADMINISTRATOR opening it ("ADMINISTRATOR OF VETERANS
+    AFFAIRS" is the office itself; "EXEC OF ESTATE MARY SMITH" opens with a role)."""
+    keep = re.compile(r"\s*ADMINISTRATOR\b")
+    return ROLES.sub(lambda m: m.group(0) if m.start() == 0 and keep.match(m.group(0)) else " ", s)
+
+
+# A trustee's own name, then the trust's ("SMITH JOHN TRUSTEE OF THE SMITH FAMILY TRUST",
+# "SMITH JOHN TRUSTEE OF THE ROBERT & ANN JONES TRUST"): two renderings, read apart; a trust
+# name that only repeats the trustee's words names nobody new.
+_TRUSTEE_OF = re.compile(r"\b(?:AS\s+)?(TRUSTEES?|TTEES?|TRS?)\s+OF\s+(?:THE\s+)?")
+# Business words a company's name can print without a legal form (SMITH SAND & GRAVEL, J & W
+# TRUCKING, ACME REAL ESTATE): match time only, so load-time readings stay as they are. Each
+# was checked against the local stored person names (docs/name_reading.md): none is a
+# surname or given name there often enough to matter.
+MATCH_BUSINESS_WORDS = frozenset({
+    "TRUCKING", "EXCAVATING", "EXCAVATION", "GRAVEL", "AGGREGATE", "AGGREGATES", "TIMBER",
+    "MATERIAL", "MATERIALS", "RENTALS", "CONSTRUCTION", "ROOFING", "CLEANING", "WELDING",
+    "REPAIR", "SERVICE", "VULCANIZING", "CEMENT", "PRODUCTS", "FARMS", "PTNS", "PTNRP", "PTNR",
+    "PTNSHP", "BLDR", "BLDRS", "BUILDERS", "BUILDS", "RENOVATIONS", "LEASING", "TEXTILE",
+    "APPAREL", "HOSPITAL", "CLINIC", "MINISTRY", "RAILROAD", "QUARRIES", "QUARRY", "MINING",
+    "CAFE", "RESOURCES", "ROYALTIES", "PRESBYTERIAN", "METHODIST", "BAPTIST", "WESLEYAN",
+    "LUTHERAN", "EPISCOPAL", "MASJID", "UNIV", "WILDLIFE", "PARTICIPATION", "CORPORATION",
+    "TRIBES", "TRIBE",
+})  # fmt: skip
+_MATCH_BUSINESS = re.compile(
+    r"(?<!LIFE )\bREAL\s+ESTATE\b|\bSECRETARY\s+OF\b|\bURBAN\s+DEVELOP|"
+    r"\bFREDDIE\s+MAC\b|\bFANNIE\s+MAE\b|\bORDER\s+OF\b|"
+    r"\bSERIES\s+[0-9IVX]+\b.*\bTRUST\b|\bL\s+P\s*$|\bREDI\s*MIX\b|\bREADY\s*MIX\b"
+)
+
+
+def _name_key(s: str) -> str:
+    """The matcher's name_key (resolve.py's macro): distinct words, sorted, STOP left out."""
+    from equity.matching.resolve import STOP
+
+    words = re.sub(r"[^A-Z0-9]+", " ", s.upper()).split()
+    return " ".join(sorted({w for w in words if w not in STOP}))
+
+
+def _undouble(raw: str) -> str:
+    """One copy of a name that a site printed twice: its sort form and its display form in
+    one cell ("SMITH, JOHN A JOHN A SMITH", "SMITH JOHN TRUST SMITH JOHN TRUST"). Words are
+    compared without punctuation; the string is returned as it is when no copy repeats."""
+    toks = raw.split()
+    bare = [re.sub(r"[^A-Z0-9&/;+]+", "", t.upper()) for t in toks]
+    n = len(bare)
+    if n >= 2 and n % 2 == 0 and bare[: n // 2] == bare[n // 2 :]:
+        return " ".join(toks[: n // 2])
+    for k in range(1, n // 2):  # SURNAME, REST REST SURNAME: the surname opens and closes it
+        mid = bare[k : n - k]
+        h = len(mid) // 2
+        if bare[:k] == bare[n - k :] and h and len(mid) % 2 == 0 and mid[:h] == mid[h:]:
+            return " ".join(toks[: k + h])
+    return raw
 
 
 def _clean(raw: str) -> str:
@@ -252,6 +328,10 @@ def _people(name: str, order: Order | None) -> list[str]:
     # TRUSTEES OF THE SMITH FAMILY TRUST' leaves SMITH): it adds nobody
     segs = [x for x in segs if not _bare(x.split())
             or not set(x.split()) <= {w for y in segs if y != x for w in y.split()}]  # fmt: skip
+    # a later rendering that only repeats the words of the ones before it ('SMITH MARY ANN
+    # TRUSTEE / MARY ANN', a trust named for its trustee) adds nobody either
+    segs = [x for i, x in enumerate(segs)
+            if not i or not set(x.split()) <= {w for y in segs[:i] for w in y.split()}]  # fmt: skip
     if (len(segs) > 1 and all(not _bare(x.split()) for x in segs)) or (
             len(segs) == 1 and segs[0] != name.strip()):  # fmt: skip
         found = [n for seg in segs for n in _people(seg, order)]
@@ -276,6 +356,10 @@ def _trust(name: str, order: Order | None = None) -> list[str] | None:
     if not TRUST_MARK.search(name):
         return None
     name = re.sub(r"\bCO\s*(TRS?|TRUSTEES?|TTEES?)\b", r"\1", name)  # CO TR: a co-trustee
+    name = re.sub(r"\bREAL\s+ESTATE\b", " ", name)  # what the trust holds, not a name
+    m = _TRUSTEE_OF.search(name)
+    if m and _enough(name[: m.start()].split()):
+        name = f"{name[: m.start()]} {m.group(1)} / {name[m.end() :]}"
     kept = " ".join(w for w in _apart(name) if w not in TRUST_WORDS and not w.isdigit())
     return _people(kept, order)
 
@@ -287,11 +371,18 @@ def owner_name_variants(raw: str | None, order: Order | None = None) -> list[tup
     order: the source's word order (name_order.source_order), where it is measured."""
     if not raw:
         return []
-    name = _clean(raw)
-    if not name or is_company(raw):
+    if is_company(raw):
+        return []
+    plain = re.sub(r"\s+", " ", _clean(raw)).strip()
+    raw = _undouble(raw)
+    signed = _roles(_clean(raw))  # read out what the party signs as (ROLES)
+    name = re.sub(
+        r"\s+", " ", re.sub(r"^\s*(?:[&/;+]|AND\b)|(?:[&/;+]|\bAND)\s*$", " ", signed)
+    ).strip()
+    if not name:
         return []
     found: list[tuple[str, str]] = []
-    deceased = _estate(raw, order)
+    deceased = _estate(_roles(raw.upper()), order)
     settlors = _trust(name, order)
     if deceased is not None:  # an estate: the deceased ('ESTATE OF JOHN SMITH')
         found += [(n, "estate") for n in deceased]
@@ -299,7 +390,12 @@ def owner_name_variants(raw: str | None, order: Order | None = None) -> list[tup
         found += [(n, "trust") for n in settlors]
     else:
         found += [(n, "joint") for n in _joint(name, order)]
-    plain = re.sub(r"\s+", " ", name).strip()
+    # One person, once role words or a second copy are out: an alias, when the matcher would
+    # key it differently from the raw string (a plain name printed twice keys the same: it
+    # stays as it is, with no variant).
+    one = not SPLIT.search(name) and _enough(name.split())
+    if not found and one and _name_key(name) != _name_key(raw):
+        found = [(name, "alias")]
     seen: set[str] = set()
     out = []
     for n, kind in found:
@@ -324,7 +420,21 @@ def is_company(raw: str) -> bool:
     """_business, also reading the company forms load time misses (orgs.company_form):
     'SMITH L L C', 'SMITH L.L.C.', 'SMITH LTD LIABILITY CO', 'SMITH LLC A TEXAS LLC'. For
     reading stored raw names at match time: a company is never split into people."""
-    return company_form(raw) is not None or _business(_clean(raw))
+    if company_form(raw) is not None or _business(_clean(raw)):
+        return True
+    text = _roles(_clean(_undouble(raw)))
+    text = re.sub(r"\bCO\s*(TRS?|TRUSTEES?|TTEES?)\b", r"\1", text)  # CO TR: a co-trustee
+    m = _TRUSTEE_OF.search(text)  # the trust a trustee signs for is not the trustee's name
+    if m and _enough(text[: m.start()].split()):
+        text = text[: m.start()]
+    if company_form(text) is not None:  # SMITH JONES PC AIF
+        return True
+    # "QUARRY, JOHN Q": a surname that is a trade word, printed SURNAME, GIVEN NAME. The
+    # word counts only elsewhere ("QUARRY, JOHN" stays a person).
+    m = re.match(r"\s*([A-Z]+)\s*,\s*([A-Z]+)\b", raw.upper())
+    if m and m.group(2) in first_names():
+        text = text.split(" ", 1)[1] if " " in text else ""
+    return bool(set(text.split()) & MATCH_BUSINESS_WORDS) or bool(_MATCH_BUSINESS.search(text))
 
 
 def debtor_name_variants(raw: str | None, order: Order | None = None) -> list[tuple[str, str]]:
@@ -334,7 +444,7 @@ def debtor_name_variants(raw: str | None, order: Order | None = None) -> list[tu
     if not raw:
         return []
     # D.B.A. / A.K.A. -> DBA / AKA; any other period separates words ("J.SMITH").
-    text = re.sub(r"\b([A-Z])\.\s?([A-Z])\.\s?([A-Z])\b\.?", r"\1\2\3", raw.upper())
+    text = re.sub(r"\b([A-Z])\.\s?([A-Z])\.\s?([A-Z])\b\.?", r"\1\2\3", _undouble(raw).upper())
     text = text.replace(".", " ")
     parts = [p for p in (_clean(x) for x in ALIAS.split(text)) if p]
     if len(parts) < 2:

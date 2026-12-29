@@ -36,7 +36,8 @@ CONFIG = CONFIG_DIR / "name_order.yaml"
 # far more often a middle initial (MARY D SMITH). Left out on purpose: LE, DO, LO (whole
 # Vietnamese and Chinese surnames: LE MINH ANH is LE, given MINH ANH) and Y (an initial).
 PARTICLES = frozenset({
-    "VAN", "VON", "DER", "DEN", "DE", "DEL", "DELA", "DELLA", "DELLE", "DEGLI", "DEI", "DES",
+    "VAN", "VANDER", "VANDEN", "VANDE", "VON", "DER", "DEN", "DE", "DEL", "DELA", "DELLA",
+    "DELLE", "DEGLI", "DEI", "DES",
     "DI", "DA", "DAL", "DALLA", "DOS", "DAS", "DU", "LA", "TER", "TEN",
     "ST", "STE", "SAINT", "BIN", "IBN", "AL", "EL", "MAC",
 })  # fmt: skip

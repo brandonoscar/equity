@@ -1982,3 +1982,48 @@ cases:
   kind: null
   company: false
   why: a trust that names no person
+# 2026-12-28, from 600 stored names hand-labelled in 21 counties (docs/name_reading.md): the
+# shapes the reader missed there, with made-up names.
+- {raw: "QUARVIN, TOLLAN ARD TOLLAN ARD QUARVIN", people: [], kind: null, company: false, why: "printed twice: sort form then display form (the same words)"}
+- {raw: "QUARVIN, TOLLAN (C/O) TOLLAN (C/O) QUARVIN", people: [QUARVIN TOLLAN], kind: alias, company: false, why: "printed twice, with C/O"}
+- {raw: "BRESKA JOHN & MARY FAMILY TRUST BRESKA JOHN & MARY FAMILY TRUST", people: [BRESKA JOHN, BRESKA MARY], kind: trust, company: false, why: "a joint trust printed twice"}
+- {raw: "DAVID AND LISA PELLMOR LIVING TRUST DAVID AND LISA PELLMOR LIVING TRUST", people: [DAVID PELLMOR, LISA PELLMOR], kind: trust, company: false, why: "a first-last joint trust printed twice"}
+- {raw: "ORVATH, KELLAN (TR) KELLAN (TR) ORVATH", people: [ORVATH KELLAN], kind: trust, company: false, why: "a trustee printed twice"}
+- {raw: "ZENDLER, MARK W., INDIVIDUALLY AND ATTORNEY IN FACT", people: [ZENDLER MARK W], kind: alias, company: false, why: "signing roles are not people"}
+- {raw: "ZENDLER, JODI, AS ATTORNEY IN FACT AND INDIVIDUALLY", people: [ZENDLER JODI], kind: alias, company: false, why: "signing roles in the other order"}
+- {raw: "ZENDLER MARK W SUCCESSOR TRUSTEE", people: [ZENDLER MARK W], kind: trust, company: false, why: "successor trustee"}
+- {raw: "ZENDLER, MARK, BY TRUSTEE", people: [ZENDLER MARK], kind: trust, company: false, why: "by trustee"}
+- {raw: "ZENDLER, MARK, ESTATE, DECEASED, BY INDEPENDENT EXECUTOR", people: [ZENDLER MARK], kind: estate, company: false, why: "an estate signed by its executor"}
+- {raw: "ZENDLER, MARK HUGH, SR., ESTATE, DECEASED BY INDEPENDENT ADMINISTRATRIX", people: [ZENDLER MARK HUGH SR], kind: estate, company: false, why: "an estate signed by its administratrix"}
+- {raw: "ZENDLER MARK HEIR", people: [ZENDLER MARK], kind: estate, company: false, why: "an heir"}
+- {raw: "ZENDLER, MARK (DEC) MARK (DEC) ZENDLER", people: [ZENDLER MARK], kind: estate, company: false, why: "a closing DEC, printed twice"}
+- {raw: "ZENDLER ANN DEC", people: [ZENDLER ANN], kind: estate, company: false, why: "a closing DEC"}
+- {raw: "TALLOW DENNIS W & SEAN L CO TRUSTEES OF THE TALLOW FAMILY IRREVOCABLE REAL ESTATE TRUST", people: [TALLOW DENNIS W, TALLOW SEAN L], kind: trust, company: false, why: "trustees of a trust that holds real estate"}
+- {raw: "TALLOW WENDELL CLIFFORD TRUSTEE OF THE TALLOW FAMILY TRUST", people: [TALLOW WENDELL CLIFFORD], kind: trust, company: false, why: "trustee of the family trust"}
+- {raw: "BRESKA JOHN & PAULA LIVING TRSUT", people: [BRESKA JOHN, BRESKA PAULA], kind: trust, company: false, why: "a misspelt trust"}
+- {raw: "VANDER QUELLEN PAUL J AND MARGARET R", people: [VANDER QUELLEN PAUL J, VANDER QUELLEN MARGARET R], kind: joint, company: false, why: "VANDER opens a two-word surname"}
+- {raw: "ORVATH KELLAN &MIKESTRAND TODD AS JT TENA", people: [ORVATH KELLAN, MIKESTRAND TODD], kind: joint, company: false, why: "joint tenants, run together"}
+- {raw: "QUARVIN, TOLLAN A/F/A TOLLAN A/F/A QUARVIN", people: [QUARVIN TOLLAN], kind: alias, company: false, why: "A/F/A, printed twice"}
+- {raw: "ZORBEK SAND & GRAVEL", people: [], kind: null, company: true, why: "a business with no legal form"}
+- {raw: "J & W TRUCKING", people: [], kind: null, company: true, why: "initials and a trade"}
+- {raw: "ZORBEK LAND AND TIMBER", people: [], kind: null, company: true, why: "land and timber"}
+- {raw: "ZORBEK & PELLMOR RENTALS", people: [], kind: null, company: true, why: "two surnames and a trade"}
+- {raw: "ZORBEK REAL ESTATE", people: [], kind: null, company: true, why: "real estate, no form"}
+- {raw: "ZORBEK, PELLMOR & TALLOW, PC AIF", people: [], kind: null, company: true, why: "a firm signing as attorney in fact"}
+- {raw: "ZORBEK SERIES IV TRUST", people: [], kind: null, company: true, why: "a securitization trust"}
+- {raw: "ZORBEK MASTER PARTICIPATION TRUST", people: [], kind: null, company: true, why: "a participation trust"}
+- {raw: "ZORBEK COMMUNITY HOSPITAL & CLINIC ZORBEK COMMUNITY HOSPITAL & CLINIC", people: [], kind: null, company: true, why: "a hospital printed twice"}
+- {raw: "ZORBEK ST PRESBYTERIAN", people: [], kind: null, company: true, why: "a church with no church word"}
+- {raw: "ZORBEK ANN LIFE ESTATE", people: [], kind: null, company: false, why: "a life estate is a tenancy, not an estate or real estate"}
+- {raw: "QUARRY, JOHN Q", people: [], kind: null, company: false, why: "a surname that is a trade word, then a given name"}
+- {raw: "SERVICE, MARY Q", people: [], kind: null, company: false, why: "a surname that is a trade word"}
+- {raw: "ORVATH KELLAN TRUSTEE OF THE ROBERT A & JULIA A PELLMOR IRREVOCABLE TRUST", people: [ORVATH KELLAN, ROBERT A PELLMOR, JULIA A PELLMOR], kind: trust, company: false, why: "a trustee of other people's trust: all three named"}
+- {raw: "ORVATH MARY ANN TTEE OF THE MARY ANN", people: [ORVATH MARY ANN], kind: trust, company: false, why: "a cut-off trust name repeating the trustee"}
+- {raw: "BRESKA CLYDE L & DEBRA L AS TRUSTEES OF THE CLYDE L BRESKA & DEBRA L BRESKA REV LIVING TRUST", people: [BRESKA CLYDE L, BRESKA DEBRA L], kind: trust, company: false, why: "as trustees of their own trust"}
+- {raw: "ZORBEK TOD A", people: [], kind: null, company: false, why: "TOD a given name"}
+- {raw: "ZORBEK ANN M TOD", people: [ZORBEK ANN M], kind: alias, company: false, why: "transfer on death, closing the string"}
+- {raw: "FLOWERS BY ZORBEK", people: [], kind: null, company: false, why: "BY inside a business name"}
+- {raw: "ZORBEK, ANN, ESTATE, DECEASED, BY SOLE BENEFICIARY", people: [ZORBEK ANN], kind: estate, company: false, why: "signed by the sole beneficiary"}
+- {raw: "ZORBEK, MICHAEL/ADM", people: [ZORBEK MICHAEL], kind: alias, company: false, why: "an administrator, after a slash"}
+- {raw: "CONFEDERATED, TRIBES AND BANDS OF THE ZORBEK", people: [], kind: null, company: true, why: "a tribal nation"}
+- {raw: "HOUSING, AND URBAN DEVELOP SECRETARY OF", people: [], kind: null, company: true, why: "a federal department, inverted"}
