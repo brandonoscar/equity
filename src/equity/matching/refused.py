@@ -43,6 +43,14 @@ PRIVATE = (
 CARE_OF = r"(\s+C\s?/\s?[O0]\s|\s+%\s?).*$"
 
 
+# A court case's creditor; its plaintiff only where it names none, for a plaintiff can lose and owe
+# the judgment.
+CASE_CREDITOR = (
+    " AND (cp.role = 'creditor' OR cp.role = 'plaintiff' AND cp.case_uid NOT IN"
+    " (SELECT case_uid FROM c_cp WHERE role = 'creditor' AND case_uid IS NOT NULL))"
+)
+
+
 def _creditors(tables: set[str]) -> str:
     """(debt, creditor name) of every debt in the run."""
     parts = [
@@ -51,14 +59,15 @@ def _creditors(tables: set[str]) -> str:
     ]
     if "c_judg" in tables:
         parts.append(
-            "SELECT j.judgment_uid, p.raw_name FROM c_judg j"
-            " JOIN c_cp cp ON cp.case_uid = j.case_uid AND cp.role IN ('creditor', 'plaintiff')"
-            " JOIN c_party p ON p.party_id = cp.party_id"
+            "SELECT j.judgment_uid, p.raw_name FROM c_judg j"  # noqa: S608 - fixed text
+            " JOIN c_cp cp ON cp.case_uid = j.case_uid"
+            " JOIN c_party p ON p.party_id = cp.party_id WHERE true" + CASE_CREDITOR
         )
     if "w_cp" in tables:
         parts.append(
-            "SELECT 'writ:' || cp.case_uid, p.raw_name FROM w_cp cp"
-            " JOIN w_party p ON p.party_id = cp.party_id WHERE cp.role IN ('creditor', 'plaintiff')"
+            "SELECT 'writ:' || cp.case_uid, p.raw_name FROM w_cp cp"  # noqa: S608 - fixed text
+            " JOIN w_party p ON p.party_id = cp.party_id WHERE true"
+            + CASE_CREDITOR.replace("c_cp", "w_cp")
         )
     return " UNION ALL ".join(parts)
 

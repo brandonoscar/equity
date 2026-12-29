@@ -9,7 +9,7 @@ from typing import Any
 import duckdb
 import pytest
 
-from equity.matching import resolve
+from equity.matching import refused, resolve
 from equity.matching.refused import CARE_OF, GOVERNMENT, PRIVATE
 from tests.test_entities import _write
 
@@ -126,3 +126,31 @@ def test_a_louisville_tax_sale_bill_reaches_its_parcel(tmp_path: Path) -> None:
 def test_kentucky_reads_the_parcel_a_lien_names() -> None:
     assert resolve.STATES["KY"]["parcel_on_lien"] is True
     assert BILLS in resolve.STATES["KY"]["debtors"]  # type: ignore[operator]
+
+
+def test_a_plaintiff_who_lost_and_owes_the_judgment_stays_a_debtor() -> None:
+    """A judgment for costs against the plaintiff: the docket names the creditor, who is the
+    defendant. Only a case that names no creditor has its plaintiff read as one."""
+    con = duckdb.connect()
+    con.execute("CREATE MACRO name_key(n) AS upper(n); CREATE MACRO suffix_key(n) AS ''; "
+                "CREATE MACRO name_words(k) AS len(string_split(k, ' ')); "
+                "CREATE MACRO suffix_conflict(a, b) AS a <> '' AND b <> '' AND a <> b")  # fmt: skip
+    con.execute("CREATE TEMP TABLE d_ip (instrument_uid VARCHAR, party_id VARCHAR, role VARCHAR)")
+    con.execute("CREATE TEMP TABLE d_party (party_id VARCHAR, raw_name VARCHAR)")
+    con.execute("CREATE TEMP TABLE c_judg AS FROM (VALUES ('lost', 'c1'), ('own', 'c2'), "
+                "('none', 'c3')) t(judgment_uid, case_uid)")  # fmt: skip
+    con.execute("CREATE TEMP TABLE c_party AS FROM (VALUES ('p', 'TESTOWNER ALPHA'), "
+                "('x', 'TESTLENDER BRAVO')) t(party_id, raw_name)")  # fmt: skip
+    con.execute("CREATE TEMP TABLE c_cp AS FROM (VALUES ('c1', 'p', 'plaintiff'), "
+                "('c1', 'x', 'defendant'), ('c1', 'x', 'creditor'), ('c1', 'p', 'debtor'), "
+                "('c2', 'p', 'creditor'), ('c2', 'p', 'debtor'), "
+                "('c3', 'p', 'plaintiff'), ('c3', 'p', 'defendant')) "
+                "t(case_uid, party_id, role)")  # fmt: skip
+    con.execute("CREATE TEMP TABLE debtors AS SELECT j.judgment_uid AS instrument_uid, "
+                "'p' AS party_id, 's' AS source_id, 'TESTOWNER ALPHA' AS raw_name, "
+                "'person' AS party_kind, name_key('TESTOWNER ALPHA') AS name_key, "
+                "suffix_key('TESTOWNER ALPHA') AS suffix_key FROM c_judg j")  # fmt: skip
+    refused.refuse(con)
+    assert con.execute("SELECT instrument_uid FROM debtors").fetchall() == [("lost",)]
+    left = con.execute("SELECT instrument_uid, reason FROM refused_debtors ORDER BY 1").fetchall()
+    assert left == [("none", "own_creditor"), ("own", "own_creditor")]
