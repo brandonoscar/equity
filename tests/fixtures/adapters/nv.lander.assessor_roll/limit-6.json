@@ -1,0 +1,67 @@
+{
+ "attributes": [
+  {
+   "Building Value (h)": "0",
+   "Mail Address 1": "8613 TEST ST",
+   "Mail Address 2": "7835 TEST ST",
+   "Mail City": "BATTLE MOUNTAIN",
+   "Mail State": "NV",
+   "Mail Zip": "89820",
+   "Net Assessed Value (h)": "16516",
+   "Owner Name": "TESTOWNER C7C2BE",
+   "Property ID": "00100001",
+   "Site Address": "7902 TEST ST",
+   "Site City": "AUSTIN",
+   "Tax Year (h)": "2027",
+   "Taxable Value (h)": "47189",
+   "Total Land Value (h)": "0",
+   "Use Code": "232",
+   "Use Code Description": "Manufactured Home - Unsecured with Site Built Additions",
+   "_row": "0"
+  },
+  {
+   "Building Value (h)": "0",
+   "Mail Address 1": "8613 TEST ST",
+   "Mail Address 2": "7835 TEST ST",
+   "Mail City": "BATTLE MOUNTAIN",
+   "Mail State": "NV",
+   "Mail Zip": "89820",
+   "Net Assessed Value (h)": "8426",
+   "Owner Name": "TESTOWNER C7C2BE",
+   "Property ID": "00100002",
+   "Site Address": "1460 TEST ST",
+   "Site City": "AUSTIN",
+   "Tax Year (h)": "2027",
+   "Taxable Value (h)": "24075",
+   "Total Land Value (h)": "0",
+   "Use Code": "282",
+   "Use Code Description": "Single Family Residential with Minor Improvements - No livable structures",
+   "_row": "1"
+  },
+  {
+   "Building Value (h)": "0",
+   "Mail Address 1": "7678 TEST ST",
+   "Mail Address 2": "7399 TEST ST",
+   "Mail City": "FALLON",
+   "Mail State": "NV",
+   "Mail Zip": "89406",
+   "Net Assessed Value (h)": "3508",
+   "Owner Name": "TESTOWNER 911E41",
+   "Property ID": "00100004",
+   "Site Address": "8851 TEST ST",
+   "Site City": "AUSTIN",
+   "Tax Year (h)": "2027",
+   "Taxable Value (h)": "10022",
+   "Total Land Value (h)": "5500",
+   "Use Code": "280",
+   "Use Code Description": "Single Family Residential with Minor Improvements",
+   "_row": "2"
+  }
+ ],
+ "layer": "https://lander-search.gsacorp.io",
+ "member": null,
+ "rows": [
+  0,
+  3
+ ]
+}
