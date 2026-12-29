@@ -1,0 +1,17 @@
+import json
+from datetime import UTC, datetime
+from equity.adapters.base import Fetched
+from equity.adapters.rows import canonical_json
+from equity.adapters.vt_probate_calendars import VermontProbateCalendars, parse_calendar
+from equity.quality import date_rules
+from tests.adapters import test_vt_probate_calendars as v
+
+def test_a_coming_hearing_is_called_impossible():
+    data = {"unit": "anp", **parse_calendar(v.PAGE)}
+    f = Fetched("vt.courts.probate_calendars", "mem://", datetime(2026,12,9,9,tzinfo=UTC), 200, canonical_json(data), "json")
+    by = {}
+    for r in VermontProbateCalendars().normalize(f): by.setdefault(r.table, []).append(dict(r.row))
+    print([ (str(r["entry_date"]), r["text"]) for r in by["docket_entry"]])
+    got = date_rules.issues(by)
+    print([i["detail"] for i in got])
+    assert got == []

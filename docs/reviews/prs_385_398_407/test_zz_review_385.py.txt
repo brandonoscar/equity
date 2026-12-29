@@ -1,0 +1,57 @@
+"""Review of PR 385: the owner's lines are really in lake.py here (on=True)."""
+import json, copy
+from datetime import date
+import duckdb, pytest
+from equity import lake, lake_sync
+from equity.lake_sync import STOPPED
+from equity.quality import shape
+import test_shape as ts
+from test_shape import County, SID, renamed, unknown_types
+
+def test_one_odd_day_never_finishes(tmp_path, monkeypatch):
+    """The county really has one odd day; it answers the same each time."""
+    c = County(tmp_path, monkeypatch, 26); c.damaged[23] = unknown_types
+    for n in range(5):
+        with pytest.raises(lake.PartitionsLeft): c.build()
+        print("ZZ build", n + 1, "counts.json", (c.out / "_counts.json").exists(), "stopped", (c.out / STOPPED).exists())
+    assert (c.out / "_counts.json").exists(), "ZZ source with one odd day is never finished"
+
+def test_history_is_blind_after_one_bad_day():
+    good = {"m": {"yes": 40}}; bad = {"m": {"blank": 40}}
+    n0 = shape.learn([good] * 99)
+    print("ZZ before", [str(o) for o in shape.judge(n0, bad)])
+    n1 = shape.learn([good] * 99 + [bad])
+    print("ZZ after", shape.judge(n1, bad), n1.measures["m"])
+    assert shape.judge(n1, bad)
+
+def test_off_mode_warns_how_often(tmp_path, monkeypatch, capsys):
+    """on=False run over a lasting change of 7 days (what on=True would stop at the third)."""
+    monkeypatch.setattr(lake.shape, "guard", lambda *a, _g=shape.guard, **k: _g(*a, **{**k, "on": False}))
+    c = County(tmp_path, monkeypatch, 40)
+    c.damaged = dict.fromkeys(range(30, 40), unknown_types)
+    c.build()
+    n = capsys.readouterr().out.count("shape warning")
+    assert n == 10, f"ZZ damaged days 10, warnings {n}"
+
+def test_accept_on_another_machine(tmp_path, monkeypatch, capsys):
+    c = County(tmp_path, monkeypatch, 40)
+    c.damaged = dict.fromkeys(range(30, 40), unknown_types)
+    with pytest.raises(shape.Paused): c.build()
+    # what push stores and pull_state gives a fresh machine
+    lake_sync.write_bundle(c.out)
+    b = json.loads((c.out / "_state.json").read_text())
+    other = tmp_path / "other" / SID
+    for rel, text in b.items():
+        (other / rel).parent.mkdir(parents=True, exist_ok=True); (other / rel).write_text(text)
+    rc = shape.main(["--lake", str(tmp_path / "other"), "accept", SID])
+    print("ZZ accept rc", rc, capsys.readouterr().err[:200])
+    assert rc == 0
+
+def test_replanned_history(tmp_path, monkeypatch):
+    """A refresh that plans again numbers parts from 0; the kept days are the old high numbers."""
+    out = tmp_path / SID; out.mkdir(parents=True)
+    d = {"m": {"yes": 40}}
+    shape._remember(out, {f"{i:05d}": d for i in range(3000, 3100)})
+    for i in range(50): shape._remember(out, {**shape.history(out), f"{i:05d}": d})
+    ks = sorted(shape.history(out)); print("ZZ", ks[0], ks[-1], len(ks))
+    assert "00049" in ks, "ZZ new days never enter the history"

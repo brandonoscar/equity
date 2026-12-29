@@ -1,0 +1,90 @@
+from __future__ import annotations
+import json, sys
+from datetime import date, timedelta
+from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
+sys.path.insert(0, str(Path(__file__).parent)); sys.path.insert(0, str(Path(__file__).parent / "adapters"))
+import pytest
+import test_missoula_research as tm
+import test_day_index_vendors as tv
+import test_landmarkweb as tl
+import test_completeness as tc
+from equity.adapters import missoula_research as mr, day_index as di, duprocess as dup, bis_lookup as bis
+from equity.adapters.base import FetchRequest
+from equity.quality import completeness as c
+
+def issues(rows): return [(r.row["issue_code"], r.row["detail"]) for r in rows if r.table == "data_issue"]
+
+def test_missoula_index_down_mid_split_is_flagged(monkeypatch):
+    """whole day full (5), then the index goes down and answers [] to every type."""
+    monkeypatch.setattr(mr, "CAP", 5)
+    filed = [tm._api(f"20250{n:04d}", code, "TESTOWNER A", "TESTBANK NA")
+             for n, code in enumerate(["DT"] * 3 + ["FTL"] * 4)]
+    a, site = tm._capped_site(filed, 5)
+    inner = a.client.transport
+    def get(url, h, t):
+        code = parse_qs(urlsplit(url).query).get("docCode", [""])[0]
+        s, b, ct = inner(url, h, t)
+        return (s, b"[]", ct) if code else (s, b, ct)
+    a.client.transport = get
+    f = a.fetch(FetchRequest({"day": "2025-06-02"}))
+    out = list(a.normalize(f))
+    n = sum(r.table == "instrument" for r in out)
+    print("DOWN stored", n, "of 7; issues", issues(out), "body", {k: v for k, v in json.loads(f.content).items() if k != "docs"})
+    assert n == 7 or issues(out)
+
+def test_missoula_type_not_in_config_nor_first_answer_is_flagged(monkeypatch):
+    monkeypatch.setattr(mr, "CAP", 5)
+    filed = [tm._api(f"20250{n:04d}", code, "TESTOWNER A", "TESTBANK NA")
+             for n, code in enumerate(["DT"] * 3 + ["FTL"] * 3 + ["ZZ"] * 2)]
+    a, _ = tm._capped_site(filed, 5)
+    out = list(a.normalize(a.fetch(FetchRequest({"day": "2025-06-02"}))))
+    n = sum(r.table == "instrument" for r in out)
+    print("ZZ stored", n, "of 8; issues", issues(out))
+    assert n == 8 or issues(out)
+
+def test_duprocess_excluded_type_leaves_a_false_missing_flag():
+    codes = {"Deed Of Trust": "DT", "Lease": "L", "Death Certificate": "DC"}
+    filed = [tv._dup_row(n, k) for n, k in enumerate(["Deed Of Trust"] * 4 + ["Lease"] * 3 + ["Death Certificate"] * 2)]
+    asked = []
+    a = tv._dup_site(filed, 5, codes, asked)
+    out = tv._norm(a, json.loads(a.fetch(FetchRequest({"day": "2025-06-02"})).content))
+    kept = len(tv._of(out, "instrument")); iss = [(i["issue_code"], i["detail"]) for i in tv._of(out, "data_issue") if i["issue_code"].startswith("search")]
+    print("DUP asked", asked, "kept", kept, iss)
+    assert kept == 7 and not iss
+
+def test_landmark_repeated_row_hides_a_missing_document():
+    grid = [tl.GRID[0], tl.GRID[1], tl.GRID[1], tl.GRID[2]]  # paging drift: one repeated, one never listed
+    a = tl._adapter(tl.FakeServer(grid), page_size=2)
+    body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    out = tl._norm(tl.SUSSEX, body)
+    ids = {r["DocLink"] if "DocLink" in r else json.dumps(r, sort_keys=True) for r in body["rows"]}
+    print("LMW read", body["read"], "total", body["records_total"], "distinct", len(ids), tl._issues(out))
+    assert "day_rows_missing" in tl._issues(out)
+
+def test_bis_full_day_is_split():
+    posts = []
+    form = '<form action="content.php?7" id="name_form">'
+    def handler(method, url, form_):
+        if "content.php" in url:
+            posts.append(form_)
+            return 200, "<script>var totalRecords = 1000</script>"
+        return 200, form
+    a, _ = tv._adapter(bis.BisLookup, handler, base_url="https://x.test/", state="NC", county_fips="37011")
+    found = a.search(date(2025, 6, 2))
+    print("BIS searches", len(posts), "full_types", found.full_types)
+    assert len(posts) > 1
+
+def test_empty_day_with_several_parts():
+    """A source with several partitions for one day (fl/hillsborough_or: day + n)."""
+    bundle = {}; d = date(2026, 6, 1); k = 0
+    for _ in range(20):
+        while d.weekday() > 4: d += timedelta(1)
+        for n in (0, 1):
+            bundle[f"_parts/{k:05d}.json"] = json.dumps({"params": {"day": d.isoformat(), "n": n},
+              "counts": {"instrument": 40 if n == 0 else (0 if d == date(2026, 6, 10) else 30)}}); k += 1
+        d += timedelta(1)
+    st = tc.FakeStore({f"{tc.SID}/{tc.BUNDLE}": json.dumps(bundle).encode()})
+    got = c.shorts(tc._scan(st))
+    print("MULTI", got)
+    assert not got

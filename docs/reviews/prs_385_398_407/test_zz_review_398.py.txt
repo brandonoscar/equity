@@ -1,0 +1,51 @@
+import json, copy
+from datetime import date
+from pathlib import Path
+import duckdb, pytest
+from equity import forensic, title_report, claim_package
+from tests.e2e.test_as_of import OR, PARCEL, WORLD, ON
+from tests.e2e.test_scenarios import _index
+from tests.e2e.world import write_sources
+
+WORLD=copy.deepcopy(WORLD); WORLD["fl.testcounty.parcels"].pop("tax_delinquency_snapshot")
+def build(tmp, extra):
+    write_sources(tmp/"lake", WORLD)
+    write_sources(tmp/"lake", {OR: extra})
+    return _index(tmp/"lake", tmp/"i.duckdb")
+
+def bad(uid, kind, on, amt, role="borrower"):
+    return {"instrument":[{"instrument_uid":uid,"doc_type":kind,"recorded_on":on,"principal_amount":amt}],
+            "instrument_parcel":[{"instrument_uid":uid,"parcel_uid":PARCEL}],
+            "instrument_party":[{"instrument_uid":uid,"party_id":"d1","role":role}]}
+
+@pytest.mark.parametrize("name,extra", [
+  ("none", {}),
+  ("mortgage0001", bad("mX","MORTGAGE","0001-01-01",150000)),
+  ("mortgage7202", bad("mX","MORTGAGE","7202-02-04",150000)),
+  ("judg7202", bad("jX","JUDGMENT_LIEN","7202-02-04",555,"debtor")),
+  ("deed7202", bad("dX","DEED","7202-02-04",None,"grantor")),
+])
+def test_show(tmp_path, name, extra):
+    con = build(tmp_path, extra)
+    print("\n==", name)
+    s = forensic.priority_stack(con, PARCEL, "i1")
+    p = s["position"]
+    print(" i1 today: rank", p["rank"], "senior", p["senior"], "equity", p["equity_behind_lien"], "unknown", p["senior_amount_unknown"])
+    for q in s["positions"]:
+        print("   pos", q["instrument_uid"], q["recorded_on"], "rank", q["rank"], "senior", q["senior"], "equity", q["equity_behind"])
+    s2 = forensic.priority_stack(con, PARCEL, "i1", ON)
+    print(" i1 as-of:", s2["position"].get("rank"), s2["position"].get("equity_behind_lien"), "undated_left_out", s2["undated_left_out"], "mort open", s2["mortgages_open"]["principal_known"])
+    uid = extra.get("instrument",[{}])[0].get("instrument_uid")
+    if uid:
+        x = forensic.priority_stack(con, PARCEL, uid)["position"]; print(" lien itself:", {k:x.get(k) for k in ("error","rank","senior","equity_behind_lien","junior")})
+    t = {r[0] for r in con.execute("select table_name from information_schema.tables where table_schema='main'").fetchall()}
+    for tb in ("leads","judgments_view","lead_judgments","jview"):
+        pass
+    for tb in sorted(t):
+        cols=[c[0] for c in con.execute(f'describe "{tb}"').fetchall()]
+        if "equity_behind_lien" in cols:
+            keep=[c for c in ("lead_id","judgment_ref","recorded_on","senior_known","senior_unknown","equity_behind_lien","net_equity","open_mortgage_amount") if c in cols]
+            print(" ",tb, keep, con.execute(f'select {",".join(keep)} from "{tb}" limit 8').fetchall())
+    rep = title_report.report(con, PARCEL)
+    print(" chain last:", [(d["instrument_uid"], str(d["held_from"]), str(d["held_to"])) for d in rep["chain"]], "gaps", [g for g in rep["gaps"] if "date" in g and "loaded" in g][:3])
+    con.close()
