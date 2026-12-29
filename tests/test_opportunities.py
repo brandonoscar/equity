@@ -566,3 +566,26 @@ def test_a_list_that_is_cut_says_so(
     said = capsys.readouterr().out
     assert f"[{out['cut'][0]}] cut: the first 1 are shown, newest first; there are more" in said
     assert category_rows(idx, "money_judgments", limit=500)["cut"] == []
+
+
+def test_mortgages_of_one_day_on_parcels_with_and_without_an_owner(tmp_path: Path) -> None:
+    """More records of one day than a page holds, half on parcels no owner is held for: those
+    have no source or party and come last, with the default limit and the shipped config."""
+    con = connect(tmp_path / "x.duckdb")
+    con.execute("INSERT INTO sources (source_id, state, version, indexed_at) VALUES "
+                "('oh.testcounty.recorder', 'OH', '1', now()), "
+                "('oh.testcounty.parcels', 'OH', '1', now())")  # fmt: skip
+    con.execute("CREATE OR REPLACE TABLE parcel_equity AS SELECT '39001-' || lpad(i::VARCHAR, 3, "
+                "'0') AS parcel_uid, 1 AS open_mortgages, 1000.0 AS open_principal, "
+                "DATE '2010-05-03' AS oldest_open_on FROM range(80) t(i)")  # fmt: skip
+    con.execute("INSERT INTO owners (source_id, party_id, parcel_uid) SELECT "
+                "'oh.testcounty.parcels', 'p' || i, '39001-' || lpad(i::VARCHAR, 3, '0') "
+                "FROM range(40) t(i)")  # fmt: skip
+    con.execute("INSERT INTO names (source_id, party_id, raw_name, name_key) SELECT "
+                "'oh.testcounty.parcels', 'p' || i, 'TESTOWNER ' || i, 'TESTOWNER' "
+                "FROM range(40) t(i)")  # fmt: skip
+    rows = category_rows(con, "dormant_mortgages", as_of=date(2026, 12, 1))["rows"]
+    assert len(rows) == 25 and all(r["name"] for r in rows)
+    everything = category_rows(con, "dormant_mortgages", as_of=date(2026, 12, 1), limit=80)["rows"]
+    assert len(everything) == 80 and everything[:25] == rows
+    assert not any(r["name"] for r in everything[40:])

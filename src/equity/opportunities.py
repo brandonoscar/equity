@@ -1071,9 +1071,10 @@ def _who(con: duckdb.DuckDBPyConnection, kind: str, on: str, ctx: Ctx) -> None:
 
 
 def _place_of(who: Sequence[Any]) -> tuple[Any, ...]:
-    """Where a source_id, party_id and record id stand in ORDER: no party comes last. (Of the
-    three kinds of id only the record's own kind differs between its rows.)"""
-    return (who[0], who[1] is None, who[1] or "", who[2])
+    """Where a source_id, party_id and record id stand in ORDER: no source or party comes last (a
+    mortgage on a parcel no owner is held for has neither). (Of the three kinds of id only the
+    record's own kind differs between its rows.)"""
+    return (who[0] is None, who[0] or "", who[1] is None, who[1] or "", who[2])
 
 
 def _day(day: date | None) -> str:
