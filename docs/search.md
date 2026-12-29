@@ -1021,7 +1021,7 @@ of its state (`nc.buncombe.unpaid_taxes`). `parcels` are the parcel lists that p
 Dates before 1700 or after the build are typos in the record and are left out. "indexed" in
 place of "read" means the build did not store the day the source was read (`note_read`). The
 list is measured from the index once per process, or read from its `source_coverage` table when
-a build stored one (`store`). What is registered comes from `docs/coverage_by_county.md`.
+a build stored one (`store`). What is registered comes from the adapter registry; that list is kept in `data/derived/registered_sources.json` and built again (about 10 seconds) when the code or a config changes.
 
 ## Licenses of what this uses
 

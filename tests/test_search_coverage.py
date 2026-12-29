@@ -13,6 +13,7 @@ import pytest
 
 from equity import mcp_server, opportunities
 from equity import search_coverage as sc
+from equity.adapters.registry import REGISTRY
 from equity.search_index import FileSource, connect
 from tests.e2e.test_scenarios import _index
 from tests.e2e.world import write_sources
@@ -245,10 +246,48 @@ def test_the_coverage_tool_and_command(db: Path, capsys: pytest.CaptureFixture[s
     assert '"kind": "names"' in capsys.readouterr().out
 
 
-def test_the_registered_list_reads_every_source_of_the_document() -> None:
-    text = sc.REGISTERED.read_text(encoding="utf-8")
+def test_the_registered_list_holds_every_source_of_the_registry() -> None:
     known = sc.registered()
-    assert f"free ({len(known)})" in text  # the document's own count of its sources
+    assert set(known) == {cls.source_id for cls in REGISTRY}
     assert known["ky.henderson.recorder_index"] == sc.Registered(
         "ky.henderson.recorder_index", "KY", "21101", "recorder")  # fmt: skip
     assert known["us.sba.chargeoffs"].state == "US"
+
+
+def test_the_registered_list_is_kept_until_the_code_or_a_config_changes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    one = {"a.b": sc.Registered("a.b", "OH", "39001", "tax")}
+    read: list[int] = []
+    key = ["k1"]
+    monkeypatch.setattr(sc, "_registry_key", lambda: key[0])
+    monkeypatch.setattr(sc, "_from_registry", lambda: read.append(1) or one)
+    kept = tmp_path / "derived" / "list.json"
+
+    def ask(path: Path = kept) -> int:
+        """How often the registry has been read after one more process asks."""
+        sc.registered.cache_clear()
+        assert sc.registered(path) == one
+        return len(read)
+
+    try:
+        assert (ask(), ask()) == (1, 1)  # built once, then the copy
+        key[0] = "k2"
+        assert (ask(), ask()) == (2, 2)  # another version of the code: built again
+        for broken in ("", "[]", '{"key": "k2"}', '{"key": "k2", "sources": [["a"]]}'):
+            kept.write_text(broken, encoding="utf-8")
+            before = len(read)
+            assert ask() == before + 1
+        (tmp_path / "file").write_text("", encoding="utf-8")
+        assert ask(tmp_path / "file" / "list.json") == len(read)  # nowhere to keep it: no error
+    finally:
+        sc.registered.cache_clear()
+
+
+def test_the_key_follows_the_configs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    (tmp_path / "x.yaml").write_text("a: 1", encoding="utf-8")
+    monkeypatch.setattr(sc, "CONFIG_DIR", tmp_path)
+    before = sc._registry_key()
+    assert sc._registry_key() == before
+    (tmp_path / "x.yaml").write_text("a: 12", encoding="utf-8")
+    assert sc._registry_key() != before
