@@ -58,7 +58,7 @@ from typing import Any
 import duckdb
 import yaml
 
-from equity import bankruptcy_facts, chain_of_title, docket_events, parcel_context
+from equity import bankruptcy_facts, chain_of_title, docket_events, legal_lots, parcel_context
 from equity.matching.resolve import DEBT_KINDS, STOP
 from equity.matching.review import WORDS
 from equity.mortgage_search import EQUITY_LABEL, POSSIBLE_VIEWS, address_macros, county_sql
@@ -225,6 +225,12 @@ CREATE TABLE IF NOT EXISTS tax_sale_events (source_id VARCHAR, parcel_uid VARCHA
 -- Documents a recorder source loaded with rows that name no parcel (data_issue no_parcel_id):
 -- detail is the issue's JSON, with the address each row prints (equity.mortgage_search).
 CREATE TABLE IF NOT EXISTS untied_documents (source_id VARCHAR, detail VARCHAR);
+-- The legal descriptions of the recorders config/parcel_lots.yaml lists, and the properties each
+-- of their mortgages with no parcel could be on by its lot (equity.legal_lots.store).
+CREATE TABLE IF NOT EXISTS legal_texts (source_id VARCHAR, instrument_uid VARCHAR,
+    legal_desc_raw VARCHAR);
+CREATE TABLE IF NOT EXISTS mortgage_lots (source_id VARCHAR, instrument_uid VARCHAR,
+    parcel_uid VARCHAR, how VARCHAR, fully_read BOOLEAN);
 -- The bank, mortgage company or tax service a tax roll names for a parcel (V0061): what kind of
 -- value it is, never a recorded mortgage.
 CREATE TABLE IF NOT EXISTS lender_listings (source_id VARCHAR, parcel_uid VARCHAR,
@@ -505,9 +511,10 @@ LEFT JOIN mm USING (name_key, state);
 -- holds the value less the mortgages that were found. Delinquent property tax is its own column
 -- (tax_delinquency_listings: the parcel's listings in tax_delinquencies), never netted: the
 -- listings print no amount. mortgage_check answers for the one property (equity.mortgage_search
--- "One property at a time"): searched, possible_mortgage (counted by possible_by_address and
--- possible_by_owner, listed in v_possible_mortgages) or unknown; mortgages_anywhere counts the
--- county's mortgages that could be on any property. It never changes equity_est.
+-- "One property at a time"): searched, possible_mortgage (counted by possible_by_address,
+-- possible_by_lot and possible_by_owner, listed in v_possible_mortgages) or unknown;
+-- mortgages_anywhere counts the county's mortgages that could be on any property. It never
+-- changes equity_est.
 -- equity_checked_est is the value of a property that reads `searched` in a partly searched county
 -- and has no mortgage on record, never without equity_label (an estimate, and why).
 CREATE OR REPLACE VIEW v_parcel_equity AS
@@ -563,7 +570,8 @@ SELECT v.parcel_uid, v.value, v.tax_year, coalesce(s.mortgages, 0) AS mortgages,
             WHEN w.placeable AND k.parcel_uid IS NOT NULL THEN 'searched'
             ELSE 'unknown' END AS mortgage_check,
        coalesce(q.by_address, 0) AS possible_by_address,
-       coalesce(q.by_owner, 0) AS possible_by_owner, w.anywhere AS mortgages_anywhere
+       coalesce(q.by_owner, 0) AS possible_by_owner,
+       coalesce(q.by_lot, 0) AS possible_by_lot, w.anywhere AS mortgages_anywhere
 FROM val v JOIN covered c ON c.fips = left(v.parcel_uid, 5)
 JOIN v_mortgage_places w USING (fips)
 LEFT JOIN poss q USING (parcel_uid) LEFT JOIN known k USING (parcel_uid)
@@ -1330,6 +1338,8 @@ SUPPLEMENTS: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {
     "court_land": ("rule_output", ("source_id", "row_id", "rule_id", "rule_version",
                    "subject_id", "result", "citations"), ()),
     "untied_documents": ("data_issue", ("source_id", "detail"), ("detail",)),
+    "legal_texts": ("instrument", ("source_id", "instrument_uid", "legal_desc_raw"),
+                    ("legal_desc_raw",)),
 }  # fmt: skip
 # Lake tables rules write after a source's build (not in its _counts.json, and not part of its
 # version): their supplements load whenever the files a table reads change (Source.stamp).
@@ -1337,8 +1347,11 @@ RULE_TABLES = frozenset({"instrument_case", "judgment_lien_filing", "rule_output
 # Supplements that read only some files of their lake table (by file name).
 SUPPLEMENT_FILES: dict[str, str] = {"court_land": "court_land.parquet"}
 # Supplements read from only some sources (the rest get no rows): the listing numbers of the
-# sources config/parcel_context.yaml lists.
-SUPPLEMENT_SOURCES: dict[str, Any] = {"listing_numbers": parcel_context.numbered_source}
+# sources config/parcel_context.yaml lists, the legals of those config/parcel_lots.yaml lists.
+SUPPLEMENT_SOURCES: dict[str, Any] = {
+    "listing_numbers": parcel_context.numbered_source,
+    "legal_texts": lambda sid: sid in {x.source_id for x in legal_lots.layouts()},
+}
 # A further condition on the lake rows, used when the lake table has the column it names.
 SUPPLEMENT_WHERE: dict[str, tuple[str, str]] = {
     "parcel_points": ("valid_to", "valid_to IS NULL"),
@@ -2679,6 +2692,9 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
             if table == "trust_facts":
                 build_trust_facts(con, log=print)
                 continue
+            if table == "mortgage_lots":
+                legal_lots.store(con, log=print)
+                continue
             if table == "docket_events":
                 docket_events.store(con, log=print)
                 continue
@@ -2704,6 +2720,7 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
     build_docket_fts(con)
     # The leads view, stored: computing it takes seconds, too slow for an MCP client.
     store_view(con, "debtor_owner_candidates")
+    legal_lots.store(con)  # parcel_equity reads it
     store_view(con, "parcel_equity")
     store_view(con, "parcel_facts")
     bankruptcy_facts.store(con)
@@ -2907,6 +2924,7 @@ def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None 
     shutil.rmtree(work, ignore_errors=True)
     chain_of_title.sync_subtypes(con)
     steps: list[tuple[str, Any]] = [
+        ("legal_lots", partial(legal_lots.store, con, log)),  # parcel_equity reads it
         *((t, partial(store_view, con, t, log, resume=True)) for t in STORED_VIEWS),
         ("bankruptcy_facts", partial(bankruptcy_facts.store, con, log)),
         ("docket_events", partial(docket_events.store, con, log)),

@@ -58,6 +58,8 @@ CONFIG = "deed_links.yaml"
 LAKE = Path("data/lake")
 TABLE = "instrument_parcel"
 FILE = "deed_links.parquet"
+# Written after a build, beside its parts, each by its own rule.
+LINK_FILES = (FILE, "lot_links.parquet", "mortgage_links.parquet")
 METHOD = "book_page_xref"
 RULE_ID = "deed_link.book_page"
 NUMBER_RULE_ID = "deed_link.deed_number"
@@ -124,12 +126,12 @@ def _current(con: duckdb.DuckDBPyConnection, files: list[str]) -> str:
     return f"(SELECT * FROM {src}{where})"  # noqa: S608
 
 
-def _absent(src: Path) -> list[str]:
-    """Finished parts with documents whose instrument Parquet is not here (a fresh machine):
-    a run without them would replace the stored links with fewer."""
+def _absent(src: Path, table: str = "instrument") -> list[str]:
+    """Finished parts with rows of a table whose Parquet is not here (a fresh machine): a run
+    without them would replace the stored links with fewer."""
     return [m.stem for m in sorted((src / "_parts").glob("*.json"))
-            if json.loads(m.read_text())["counts"].get("instrument")
-            and not (src / "instrument" / f"{m.stem}.parquet").exists()]  # fmt: skip
+            if json.loads(m.read_text())["counts"].get(table)
+            and not (src / table / f"{m.stem}.parquet").exists()]  # fmt: skip
 
 
 def links(lake: Path, source_id: str, spec: RecorderSpec) -> list[dict[str, Any]]:
@@ -198,11 +200,25 @@ def links(lake: Path, source_id: str, spec: RecorderSpec) -> list[dict[str, Any]
             for uid, parcel, book, page, record, seen, *own in got]  # fmt: skip
 
 
+def _rows(file: Path) -> int:
+    if not file.exists():
+        return 0
+    # Its own connection: one row read on duckdb's shared one leaves it busy for everyone else.
+    with duckdb.connect() as con:
+        row = con.execute("SELECT count(*) FROM read_parquet(?)", [file.as_posix()]).fetchone()
+    return int(row[0]) if row else 0
+
+
 def write(rows: list[dict[str, Any]], src: Path) -> int:
+    return write_rows(rows, src, FILE)
+
+
+def write_rows(rows: list[dict[str, Any]], src: Path, file: str) -> int:
     """Check the rows against the schema (a migrated scratch database), write them as one
     zstd Parquet file in place of an earlier run's, and count them in a finished build's
-    _counts.json. No rows: no file."""
-    return write_batches([rows], src, TABLE, FILE)
+    _counts.json, with the rows of the other link files beside it (equity.mortgage_links). No
+    rows: no file."""
+    return write_batches([rows], src, TABLE, file)
 
 
 def write_batches(batches: Iterable[list[dict[str, Any]]], src: Path, table: str,
@@ -240,7 +256,8 @@ def write_batches(batches: Iterable[list[dict[str, Any]]], src: Path, table: str
         counts = json.loads(counts_path.read_text())
         built = sum(json.loads(m.read_text())["counts"].get(table, 0)
                     for m in (src / "_parts").glob("*.json"))  # fmt: skip
-        counts[table] = built + n
+        beside = sum(_rows(src / TABLE / f) for f in LINK_FILES) if table == TABLE else n
+        counts[table] = built + beside
         if not counts[table]:
             del counts[table]
         counts_path.write_text(json.dumps(counts, indent=2, sort_keys=True))

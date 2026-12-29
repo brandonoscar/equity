@@ -28,6 +28,8 @@ on a property of its county when
               overlapping house numbers (1625-35 covers 1625 to 1635), and no direction or unit
               that both print and differ. The street's type (ST, AVE) is not compared, and a unit
               only one of them prints does not tell them apart: a doubt keeps the mortgage.
+  lot         its legal description's lot could be the property's, in the counties
+              config/parcel_lots.yaml lists (equity.legal_lots, stored in mortgage_lots)
   owner_name  its borrower has the same name_key (two words or more) as a name the property is
               known by: an owner on the roll now or before, a buyer or seller on a deed or a
               borrower on a mortgage tied to it.
@@ -36,8 +38,8 @@ v_possible_mortgages lists those mortgages, and v_parcel_equity.mortgage_check s
 property:
 
   searched           no mortgage of the county could be on it but those already tied to it
-  possible_mortgage  at least one could be: possible_by_address and possible_by_owner count
-                     them each way (a mortgage found both ways is in both)
+  possible_mortgage  at least one could be: possible_by_address, possible_by_lot and
+                     possible_by_owner count them each way (one found two ways is in both)
   unknown            it cannot be told: the property has no street address or no owner name
                      loaded, or under SEARCHED_SHARE of the county's mortgages are tied to a
                      parcel or print an address (a name alone misses too many)
@@ -246,11 +248,14 @@ WITH u AS MATERIALIZED (FROM v_untied_mortgages), a AS (
     SELECT DISTINCT k.parcel_uid, n.source_id, n.instrument_uid, 'owner_name'
     FROM v_parcel_known_names k JOIN n ON n.name_key = k.name_key
       AND n.fips = left(k.parcel_uid, 5)
+    UNION ALL
+    SELECT DISTINCT l.parcel_uid, l.source_id, l.instrument_uid, 'lot'
+    FROM mortgage_lots l SEMI JOIN u USING (source_id, instrument_uid)
 )
 SELECT hit.parcel_uid, hit.source_id, hit.instrument_uid, i.doc_type, i.recorded_on, i.amount,
        hit.reason
 FROM hit JOIN instruments i USING (source_id, instrument_uid);
--- The same, counted per property without listing the pairs: a mortgage found both ways is in
+-- The same, counted per property without listing the pairs: a mortgage found two ways is in
 -- both counts, and one that names two of the property's owners is counted for each.
 CREATE OR REPLACE VIEW v_possible_counts AS
 WITH u AS MATERIALIZED (FROM v_untied_mortgages), a AS MATERIALIZED (
@@ -262,24 +267,34 @@ WITH u AS MATERIALIZED (FROM v_untied_mortgages), a AS MATERIALIZED (
 ), k AS (
     {known_names("SELECT fips FROM n", "AND name_key IN (SELECT name_key FROM n)")}
 ), hit AS (
-    SELECT p.parcel_uid, a.n AS by_address, 0 AS by_owner
+    SELECT p.parcel_uid, a.n AS by_address, 0 AS by_owner, 0 AS by_lot
     FROM v_parcel_addresses p JOIN a ON a.street = p.street AND a.fips = left(p.parcel_uid, 5)
       AND {SAME_PLACE}
     UNION ALL
-    SELECT k.parcel_uid, 0, n.n FROM k JOIN n ON n.name_key = k.name_key
+    SELECT k.parcel_uid, 0, n.n, 0 FROM k JOIN n ON n.name_key = k.name_key
       AND n.fips = left(k.parcel_uid, 5)
+    UNION ALL
+    SELECT parcel_uid, 0, 0, count(DISTINCT (source_id, instrument_uid))
+    FROM mortgage_lots SEMI JOIN u USING (source_id, instrument_uid) GROUP BY parcel_uid
 )
-SELECT parcel_uid, sum(by_address)::BIGINT AS by_address, sum(by_owner)::BIGINT AS by_owner
+SELECT parcel_uid, sum(by_address)::BIGINT AS by_address, sum(by_owner)::BIGINT AS by_owner,
+       sum(by_lot)::BIGINT AS by_lot
 FROM hit GROUP BY parcel_uid;
 -- Per county: the mortgages with no parcel, and how many could be told apart from a property.
+-- by_lot counts those whose whole legal was read; it is shown, and not part of `placeable`.
 CREATE OR REPLACE VIEW v_mortgage_places AS
 SELECT s.fips, s.mortgages, s.tied, coalesce(u.addressed, 0) AS addressed,
        coalesce(u.named, 0) AS named_only, coalesce(u.anywhere, 0) AS anywhere,
+       coalesce(u.by_lot, 0) AS by_lot,
        s.mortgages - coalesce(u.named, 0) - coalesce(u.anywhere, 0)
          >= {SEARCHED_SHARE} * s.mortgages AS placeable
 FROM v_mortgage_search s LEFT JOIN (
     SELECT fips, count(*) FILTER (WHERE addresses IS NOT NULL) AS addressed,
            count(*) FILTER (WHERE addresses IS NULL AND borrowers IS NOT NULL) AS named,
-           count(*) FILTER (WHERE addresses IS NULL AND borrowers IS NULL) AS anywhere
-    FROM v_untied_mortgages GROUP BY fips) u USING (fips);
+           count(*) FILTER (WHERE addresses IS NULL AND borrowers IS NULL) AS anywhere,
+           count(l.instrument_uid) AS by_lot
+    FROM v_untied_mortgages LEFT JOIN (
+        SELECT DISTINCT source_id, instrument_uid FROM mortgage_lots WHERE fully_read) l
+        USING (source_id, instrument_uid)
+    GROUP BY fips) u USING (fips);
 """  # noqa: S608
