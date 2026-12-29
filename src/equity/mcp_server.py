@@ -85,11 +85,11 @@ TOOLS: list[dict[str, Any]] = [
      "inputSchema": {"type": "object", "required": ["ref"], "properties": {
          "ref": _STR, "steps": _INT, "links": {"type": "boolean"}}}},
     {"name": "coverage", "description": "What this index holds for a state or county: each "
-     "source, its county, kind of record (owners, documents, cases, companies, names), first "
-     "and last date and when it was read, and the registered sources not in the index. Every "
+     "source, its county, kind of record (owners, documents, cases, companies, parcels, names), "
+     "first and last date and when it was read, and the registered sources not in the index. Every "
      "other answer ends with a Coverage line: found, nothing found, or not covered and why.",
      "inputSchema": {"type": "object", "required": ["state"], "properties": {
-         "state": _STR, "county": _STR, "kind": {"enum": [*sc.KINDS, "names"]}}}},
+         "state": _STR, "county": _STR, "kind": {"enum": [*sc.ALL_KINDS]}}}},
     {"name": "leads", "description": "The ranked leads table for a state: grade, net equity, "
      "homestead, bankruptcy, transfers, debt age. Filters are optional.",
      "inputSchema": {"type": "object", "required": ["state"], "properties": {
@@ -272,7 +272,10 @@ def answer(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> tuple[Any, st
         return out, ""  # the list of categories
     cut: Any
     if name == "address":
-        cut = {k: v[:limit] for k, v in out.items()}
+        # its own note of a cut is about the one record more asked for here: _more says it
+        said = [n for n in out.get("notes", []) if "cut" not in n]
+        cut = {k: v[:limit] for k, v in out.items() if k != "notes"}
+        cut |= {"notes": said} if said else {}
     elif name == "category":  # its limit is per rule
         seen: Counter[str] = Counter()
         rows = []
@@ -409,28 +412,31 @@ def related(name: str, a: dict[str, Any], result: Any, db: Path = DEFAULT_DB) ->
     if a.get("as_of"):  # the walk reads every loaded record, later ones too
         return (f"Related names: not shown for {a['as_of']}, they are as of today. "
                 "Use connections.")  # fmt: skip
-    con = connect(db, read_only=True)
     try:
-        return cx.related(con, _about(name, a, result, con))
+        con = connect(db, read_only=True)
+        try:
+            return cx.related(con, _about(name, a, result, con))
+        finally:
+            con.close()
     except Exception as exc:
         return f"Related names: not available for this answer ({type(exc).__name__})"
-    finally:
-        con.close()
 
 
-def coverage(name: str, a: dict[str, Any], result: Any, db: Path = DEFAULT_DB
-             ) -> tuple[str, str, str]:  # fmt: skip
+def coverage(name: str, a: dict[str, Any], result: Any, db: Path = DEFAULT_DB,
+             more: bool = False) -> tuple[str, str, str]:  # fmt: skip
     """An answer's Coverage text (equity.search_coverage, "" for a call that searches nothing),
-    how it ended and the reason. A failure here is said and never costs the answer itself."""
-    con = connect(db, read_only=True)
+    how it ended and the reason. `more`: its limit left records out. A failure here is said and
+    never costs the answer itself."""
     try:
-        r = sc.report(con, name, a, result)
-        return (sc.text(r), r.answer, r.reason) if r else ("", "found", "")
+        con = connect(db, read_only=True)
+        try:
+            r = sc.report(con, name, a, result, more)
+            return (sc.text(r), r.answer, r.reason) if r else ("", "found", "")
+        finally:
+            con.close()
     except Exception as exc:
         kind = type(exc).__name__
         return f"Coverage: not known for this answer ({kind})", "found" if result else "error", kind
-    finally:
-        con.close()
 
 
 def tool_call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB, counts: Path | None = None
@@ -447,7 +453,7 @@ def tool_call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB, counts: Path 
         page = int(a.get("page") or 1)
         result, note = answer(name, asked, db)
         shown = pages.paged(result, form, page, note)
-        covered, end, reason = coverage(name, asked, result, db)
+        covered, end, reason = coverage(name, asked, result, db, bool(note))
         texts = [shown.text]
         if page == 1:  # the names and the coverage are the answer's, so they come once
             texts += [t for t in (related(name, asked, result, db),) if t]

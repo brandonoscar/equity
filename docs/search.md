@@ -1029,9 +1029,9 @@ the `equity-tools` server ends with one of three lines, and what it looked in:
 
 | Line | Means |
 |---|---|
-| `found 3 in 41 sources for OH` | records came back |
-| `nothing found in 41 sources for OH through 2026-11-30` | sources that could have answered are loaded and hold no match. The date is where the kind of record that stops soonest stops |
-| `not covered: ...` | nothing loaded could have answered, and why: no source is registered there, one is registered but not in this index, its kind is kept out of searches, a table was never built, no record has that ZIP |
+| `found 3 in 41 sources for OH` | records came back. `found at least 25` when the answer is as long as its limit |
+| `nothing found in 41 sources for OH through 2026-11-30` | sources that could have answered are loaded and hold no match. The date is where the kind of record that stops soonest stops; `(one only through 2019-04-02)` names the source that stops first |
+| `not covered: ...` | nothing loaded could have answered, and why: no source is registered there, one is registered but not in this index, its kind is kept out of searches, a table was never built or has no row for that state, no record has that ZIP. Also when the call itself could match nothing: a name where a ref belongs, a document given to `show`, a state spelled out |
 
 ```
 Coverage: nothing found in 2 sources for OH through 2021-01-05. No match here means not collected here, not that it does not exist.
@@ -1046,6 +1046,9 @@ first and last date, day read, and what is registered but not loaded.
 ```bash
 uv run python -m equity.search_coverage --state OH --county Trumbull
 ```
+
+A source counts for one county when the registered list says so, or when its id names one county
+of its state (`nc.buncombe.unpaid_taxes`). `parcels` are the parcel lists that print no owner names.
 
 Dates before 1700 or after the build are typos in the record and are left out. "indexed" in
 place of "read" means the build did not store the day the source was read (`note_read`). The
