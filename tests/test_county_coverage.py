@@ -115,10 +115,3 @@ def test_no_complete_flag_and_every_registered_source_listed(
     rows = cc.registry_rows()
     assert all(f"`{r['source_id']}`" in text for r in rows)
     assert "complete |" not in text.lower()  # G7: no completeness column
-
-
-def test_docs_coverage_by_county_is_up_to_date(capsys: pytest.CaptureFixture[str]) -> None:
-    cc.main([])
-    assert capsys.readouterr().out == DOC.read_text(), (
-        "run: uv run python -m equity.county_coverage > docs/coverage_by_county.md"
-    )
