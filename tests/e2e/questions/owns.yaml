@@ -100,8 +100,13 @@
 - ask: LEO NASH, people only
   tool: search
   args: {name: TESTOWNER LEO NASH, kind: person}
-  says: ['Filters used: kind']
-  why: his records do not say person or company, so the filter drops all three and must be named
+  lists: {ref: ['oh.testcounty.parcels:leo', 'oh.testcounty.recorder:leo-r', 'oh.testcounty.civil:leo-c']}
+  why: his records do not say person or company, so none may be dropped
+- ask: LEO NASH, companies only
+  tool: search
+  args: {name: TESTOWNER LEO NASH, kind: org}
+  says: [nothing found, 'Filters used: kind']
+  why: none of his records is a company's, so the filter drops all three and must be named
 - ask: LEO NASH, with a kind that does not exist
   tool: search
   args: {name: TESTOWNER LEO NASH, kind: company}

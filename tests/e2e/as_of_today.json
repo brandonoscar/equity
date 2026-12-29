@@ -264,6 +264,7 @@
      "owned": [
       {
        "equity_est": 170000.0,
+       "mortgage_check": "searched",
        "obligors": [
         "fl.testcounty.or:d1"
        ],
@@ -306,6 +307,7 @@
      "TESTOWNER LENDER BANK (lender)"
     ],
     "recorded_on": "2016-05-01",
+    "release_link": null,
     "release_status": "released",
     "released": true,
     "renewal_links": [],
@@ -338,6 +340,7 @@
      "TESTOWNER ALPHA SMITH (borrower)"
     ],
     "recorded_on": "2019-07-01",
+    "release_link": null,
     "release_status": "released",
     "released": true,
     "renewal_links": [],
@@ -438,6 +441,7 @@
      "TESTOWNER BUYER LLC"
     ],
     "instrument_uid": "i1",
+    "judgment_release_link": null,
     "kind": "debt",
     "mortgages_between_recordings": [],
     "partial_releases": [],
@@ -510,6 +514,7 @@
      "TESTOWNER ALPHA SMITH (borrower)"
     ],
     "recorded_on": "2025-03-01",
+    "release_link": null,
     "release_status": "no_release_linked",
     "released": false,
     "renewal_links": [],
@@ -709,6 +714,7 @@
      "TESTOWNER LENDER BANK (lender)"
     ],
     "recorded_on": "2016-05-01",
+    "release_link": null,
     "release_status": "released",
     "released": true,
     "renewal_links": [],
@@ -741,6 +747,7 @@
      "TESTOWNER ALPHA SMITH (borrower)"
     ],
     "recorded_on": "2019-07-01",
+    "release_link": null,
     "release_status": "released",
     "released": true,
     "renewal_links": [],
@@ -841,6 +848,7 @@
      "TESTOWNER BUYER LLC"
     ],
     "instrument_uid": "i1",
+    "judgment_release_link": null,
     "kind": "debt",
     "mortgages_between_recordings": [],
     "partial_releases": [],
@@ -913,6 +921,7 @@
      "TESTOWNER ALPHA SMITH (borrower)"
     ],
     "recorded_on": "2025-03-01",
+    "release_link": null,
     "release_status": "no_release_linked",
     "released": false,
     "renewal_links": [],
@@ -1157,6 +1166,7 @@
      "TESTOWNER LENDER BANK (lender)"
     ],
     "recorded_on": "2016-05-01",
+    "release_link": null,
     "release_status": "released",
     "released": true,
     "renewal_links": [],
@@ -1190,6 +1200,7 @@
      "TESTOWNER ALPHA SMITH (borrower)"
     ],
     "recorded_on": "2019-07-01",
+    "release_link": null,
     "release_status": "released",
     "released": true,
     "renewal_links": [],
@@ -1292,6 +1303,7 @@
      "TESTOWNER BUYER LLC"
     ],
     "instrument_uid": "i1",
+    "judgment_release_link": null,
     "kind": "debt",
     "linked_cases": [],
     "mortgages_between_recordings": [],
@@ -1367,6 +1379,7 @@
      "TESTOWNER ALPHA SMITH (borrower)"
     ],
     "recorded_on": "2025-03-01",
+    "release_link": null,
     "release_status": "no_release_linked",
     "released": false,
     "renewal_links": [],
