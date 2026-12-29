@@ -223,14 +223,17 @@ def test_leads_in_buckets_match_whole_states(con: Any, monkeypatch: pytest.Monke
     and a rerun resumes from the chunks already done."""
     import equity.search_index as si
 
-    whole = con.execute("SELECT * FROM leads ORDER BY lead_id").fetchall()
+    # the debt ages count days to today: a build either side of midnight differs by one
+    sql = ("SELECT * EXCLUDE (first_debt_age_days, last_debt_age_days) FROM leads "
+           "ORDER BY lead_id")  # fmt: skip
+    whole = con.execute(sql).fetchall()
     monkeypatch.setattr(si, "LEADS_BUCKET", 1)  # every candidate its own bucket
     si.store_leads(con)
-    assert con.execute("SELECT * FROM leads ORDER BY lead_id").fetchall() == whole
+    assert con.execute(sql).fetchall() == whole
     # a failed run leaves _leads_new and _leads_done: the rerun skips the finished chunks
     calls: list[str] = []
     si.store_leads(con, log=calls.append, resume=True)
-    assert con.execute("SELECT * FROM leads ORDER BY lead_id").fetchall() == whole
+    assert con.execute(sql).fetchall() == whole
 
 
 def test_judgments_in_buckets_match(con: Any, monkeypatch: pytest.MonkeyPatch) -> None:
