@@ -76,27 +76,39 @@ class Site:
             return 200, b"User-agent: *\nDisallow: /quickCheck.php", "text/plain"
         key = urllib.parse.urlsplit(url).query.removeprefix("k=")
         self.asked.append(key)
+        if key.startswith("page"):
+            self.shown = int(key.partition("&p=")[2])
+            return 200, self.listing(self.shown).encode(), "text/html"
         if not key:
             body = NOTICE
         elif key.startswith("acceptAgreement"):
             body = self.form
         else:
             kind, number = key.split("Multi")
-            body = self.cases[number][kind == "docket"]
+            on = list(self.cases).index(number) // cf.PER_PAGE
+            # the site opens only the cases of the result page it showed last
+            body = self.cases[number][kind == "docket"] if on == self.shown else "An error occurred"
         return 200, body.encode(), "text/html"
 
     def post(
         self, url: str, headers: Mapping[str, str], body: bytes, timeout: float
     ) -> tuple[int, bytes, str]:
         self.sent.append(dict(urllib.parse.parse_qsl(body.decode(), keep_blank_values=True)))
+        self.shown = 0
+        return 200, self.listing(0).encode(), "text/html"
+
+    def listing(self, n: int) -> str:
+        """One page of the day's rows, with links to the others when there are more."""
         rows = "".join(
             f'<div class="record"><span class="fullCaseNumber">{n}</span>'
             f'<a href="recordSearch.php?k=caseMulti{n}">Case</a>'
             f'<a href="recordSearch.php?k=docketMulti{n}">Docket</a></div>'
-            for n in self.cases
+            for n in list(self.cases)[n * cf.PER_PAGE : (n + 1) * cf.PER_PAGE]
         )
         total = len(self.cases) if self.total is None else self.total
-        return 200, f"<p>{total} matches were found</p>{rows}".encode(), "text/html"
+        pages = "".join(f'<a href="recordSearch.php?k=page0999tok&p={p}">{p + 1}</a>'
+                        for p in range(-(-total // cf.PER_PAGE)) if p != n)  # fmt: skip
+        return f"<p>{total} matches were found</p>{rows}{pages if self.total is None else ''}"
 
     def adapter(self) -> cf.CaseLookForms:
         cls = next(a for a in cf.all_caselook_forms_adapters() if a.source_id == AREA1)
@@ -180,6 +192,24 @@ def test_an_open_case_reads_no_docket() -> None:
     data = json.loads(a.fetch(FetchRequest({"day": "2018-03-05"})).content)
     assert data["left_out"] == {"creditor": 0, "no_judgment": 1}
     assert not any(x.startswith("docket") for x in site.asked)
+
+
+def test_every_page_of_a_busy_day_is_read() -> None:
+    site = Site({f"TRD{i:07d}": ("", "") for i in range(600)})
+    total, cases = site.adapter().day_cases(date(2018, 3, 5))
+    assert total == 600 and len(cases) == 600
+    assert site.asked[-2:] == ["page0999tok&p=1", "page0999tok&p=2"]
+
+
+def test_the_cases_of_every_page_are_opened() -> None:
+    cases = {f"TRD{i:07d}": ("", "") for i in range(600)}
+    ours = [f"CVF180000{i}" for i in range(4)]
+    order = list(cases)
+    for at, number in zip((10, 300, 560, 20), ours, strict=True):  # not in the pages' order
+        order.insert(at, number)
+    judged = {n: (page(n), docket(LOST)) for n in ours}
+    rows = rows_of(Site({n: judged.get(n) or cases[n] for n in order}))
+    assert len(rows["judgment"]) == 4
 
 
 def test_a_day_without_cases() -> None:

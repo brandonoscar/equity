@@ -9,7 +9,7 @@ import re
 from collections.abc import Mapping
 from datetime import UTC, date, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, ClassVar
 from urllib.parse import parse_qs
 
 import duckdb
@@ -492,6 +492,71 @@ def test_the_commonest_codes_are_read_by_walking_the_days_numbers() -> None:
     # A closed day has no document to start from.
     a, _ = _adapter(FakeSite(), search_groups=(("MLL",),), number_codes=frozenset({"ST"}))
     assert json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)["rows"] == []
+
+
+def test_a_code_the_search_cuts_is_read_by_number_where_the_county_walks_its_numbers() -> None:
+    class CutSite(NumberSite):
+        def post(
+            self, url: str, headers: Mapping[str, str], body: bytes, timeout: float
+        ) -> tuple[int, bytes, str]:
+            got = super().post(url, headers, body, timeout)
+            if b"DocumentTypes=" in body and b"1003" in got[1]:
+                return 200, f"CustomeMessage:{CAPPED}".encode() + got[1], ""
+            return got
+
+    cfg = {"search_groups": (("SX",), ("DT",)), "number_codes": frozenset({"DT"})}
+    a, _ = _adapter(CutSite(), **cfg)
+    body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    assert [s["status"] for s in body["searches"]] == ["by_number", "ok"]
+    assert body["searches"][-1]["codes"] == ["DT", "SX"]
+    out = _norm(body)
+    assert len(_of(out, "instrument")) == 125 and not _of(out, "data_issue")
+
+
+def test_a_substitution_that_is_also_a_reconveyance_keeps_the_release() -> None:
+    day, title = "12/01/2026", "SUBSTITUTION OF TRUSTEE"
+    walked = [_row(n, str(n), title, ["TEST BANK NA"], ["TEST TRUSTEE CO"]) for n in (1005, 1006)]
+    release = _row(1005, "1005", "RECONVEYANCE", [], ["DOE JANE"], day)
+    lien = _row(1003, "1003", "NOTICE OF STATE TAX LIEN", ["ROE RICHARD"], ["TEST TAX AGENCY"])
+
+    class TwoTitles(FakeSite):
+        shown: ClassVar[list[str]] = [release, walked[1]]
+
+        def post(
+            self, url: str, headers: Mapping[str, str], body: bytes, timeout: float
+        ) -> tuple[int, bytes, str]:
+            f = {k: v[0] for k, v in parse_qs(body.decode()).items()}
+            if "setOptions" in f:
+                return 200, b"", "text/html"
+            if "DocumentTypes" in f:
+                got = [lien] if "SX" in f["DocumentTypes"] else self.shown
+                return 200, _answer(len(got), got).encode(), "text/html"
+            got = [lien, *walked] if int(f["FromDocNum"]) <= 1005 <= int(f["ToDocNum"]) else []
+            return 200, (_answer(len(got), got) if got else EMPTY).encode(), "text/html"
+
+    codes = dict(_adapter()[0].config.codes)
+    name = next(c for c, spec in codes.items() if spec.doc_type == "RELEASE" and spec.name)
+    codes = {**codes, name: dataclasses.replace(codes[name], name="RECONVEYANCE")}
+    cfg = {"search_groups": (("SX",), ("ST",)), "number_codes": frozenset({"ST"}), "codes": codes}
+    site = TwoTitles()
+    a, _ = _adapter(site, **cfg)
+    body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    out = _norm(body)
+    kinds = {i["instrument_uid"].split(":")[1]: i["doc_type"] for i in _of(out, "instrument")}
+    assert kinds == {"1003": "TAX_LIEN_STATE", "1005": "RELEASE", "1006": "SUBSTITUTE_TRUSTEE"}
+    assert "DOE JANE" in {p["raw_name"] for p in _of(out, "party")}
+    row = next(r for r in body["rows"] if r["number"] == "1005")
+    assert row["also"]["types"] == [title] and row["also"]["grantors"] == ["TEST BANK NA"]
+    scrubbed = json.loads(type(a).scrub_fixture(json.dumps(body).encode()))
+    assert "TEST BANK" not in json.dumps(scrubbed)
+    assert not _of(out, "data_issue")
+    # a search that reaches only some of them: the day is marked
+    site.shown = [release]
+    a, _ = _adapter(site, **cfg)
+    issues = _of(
+        _norm(json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)), "data_issue"
+    )
+    assert [i["issue_code"] for i in issues] == ["search_capped"]
 
 
 def test_normalize_roles_and_types() -> None:

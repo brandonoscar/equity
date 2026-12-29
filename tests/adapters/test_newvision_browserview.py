@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import dataclasses
 import json
+import re
 from collections.abc import Mapping
 from datetime import UTC, date, datetime
 from decimal import Decimal
@@ -126,7 +127,9 @@ class FakeApi:
     def __init__(self, info: Mapping[str, Any] = INFO, cap: int = 1000) -> None:
         self.info = dict(info)
         self.cap = cap
+        self.rows: Mapping[str, list[dict[str, Any]]] = ROWS
         self.searches: list[str] = []
+        self.parties: list[str] = []
         self.details: list[str] = []
 
     def get(self, url: str, headers: Mapping[str, str], timeout: float) -> tuple[int, bytes, str]:
@@ -142,7 +145,10 @@ class FakeApi:
         payload = json.loads(body)
         if url.endswith("api/search"):
             self.searches.append(payload["DocTypes"])
-            rows = [r for c in payload["DocTypes"].split(",") for r in ROWS.get(c, [])]
+            party = payload.get("Party", "")
+            self.parties.append(party)
+            rows = [r for c in payload["DocTypes"].split(",") for r in self.rows.get(c, [])
+                    if re.sub("[^A-Z0-9]", "", r["party_name"]).startswith(party)]  # fmt: skip
             out = [dict(r, _total_rows=len(rows), _max_rows=self.cap) for r in rows[: self.cap]]
             return 200, json.dumps(out).encode(), "application/json"
         if url.endswith("api/document"):
@@ -371,14 +377,45 @@ def test_fetch_searches_groups_and_reads_details_for_refs() -> None:
 def test_capped_group_is_split_code_by_code() -> None:
     a, api = _adapter(FakeApi(cap=2), search_groups=(("104", "102", "MTG"),))
     body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
-    assert api.searches == ["104,102,MTG", "104", "102", "MTG"]
+    assert api.searches[:4] == ["104,102,MTG", "104", "102", "MTG"]
     assert [s["split"] for s in body["searches"]] == [True, False, False, False]
-    capped = body["searches"][-1]
-    assert capped["codes"] == ["MTG"] and capped["total"] == 3 and capped["rows"] == 2
-    issues = _of(_norm(body), "data_issue")
-    assert [i["issue_code"] for i in issues if i["issue_code"] == "search_capped"] == [
-        "search_capped"
-    ]
+    assert "search_capped" not in [i["issue_code"] for i in _of(_norm(body), "data_issue")]
+
+
+def _codes_day(names: list[str], cap: int) -> tuple[dict[str, Any], FakeApi]:
+    """One day of mortgages, a document a name, on a site that shows `cap` rows."""
+    api = FakeApi(cap=cap)
+    api.rows = {"MTG": [_row(100 + i, "MTG", "*", n, f"20262270{i:02d}")
+                        for i, n in enumerate(names)]}  # fmt: skip
+    a, _ = _adapter(api, search_groups=(("MTG",),))
+    body: dict[str, Any] = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    return body, api
+
+
+def test_a_full_code_is_read_whole_by_the_letters_of_the_party_name() -> None:
+    names = ["SMITH A", "SMITH B", "STONE C", "SANDS D", "BROWN E", "O'NEIL F", "7 HILLS LLC",
+             "S T CO", "S T CO", "D E LEE"]  # fmt: skip
+    body, api = _codes_day(names, cap=2)
+    assert sorted(r["party_name"] for r in body["rows"]) == sorted(names)
+    assert len({r["doc_id"] for r in body["rows"]}) == len(names)
+    (search,) = body["searches"]
+    assert (search["total"], search["rows"]) == (10, 10)
+    assert search["by_name"] == len(api.parties) - 1  # every search but the first
+    assert {"S", "SM", "B"} <= set(api.parties)
+    assert not _of(_norm(body), "data_issue")
+
+
+def test_a_name_no_letter_reaches_is_kept_and_what_is_still_missing_is_reported() -> None:
+    marked = ["***", "- -"]
+    body, _ = _codes_day([*marked, "SMITH A", "BROWN B"], cap=2)
+    assert sorted(r["party_name"] for r in body["rows"]) == sorted([*marked, "SMITH A", "BROWN B"])
+    assert not _of(_norm(body), "data_issue")
+    same = ["TESTOWNER BANK NA"] * 4  # one name on more documents than an answer shows
+    body, _ = _codes_day(same, cap=2)
+    assert len(body["rows"]) == 2
+    (issue,) = _of(_norm(body), "data_issue")
+    assert issue["issue_code"] == "search_capped"
+    assert (issue["detail"]["total"], issue["detail"]["rows"]) == (4, 2)
 
 
 def test_normalize_roles_amounts_and_refs() -> None:

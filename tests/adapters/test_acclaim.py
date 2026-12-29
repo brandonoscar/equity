@@ -575,6 +575,23 @@ def test_health(sid: str) -> None:
     assert not report.ok
 
 
+def test_an_entry_listed_twice_is_no_missing_row_but_a_moved_page_is() -> None:
+    sid = "sc.horry.recorder_index"
+    cfg = _cfg(sid)
+    one, two, three = (
+        _raw(cfg, item_id=i, book="D", page=str(i), doc_type="DEED",
+             party1=f"TESTOWNER {i}", party2="TESTOWNER Z")
+        for i in (1, 2, 3)
+    )  # fmt: skip
+    listed = json.loads(_adapter(sid, FakeAcclaim(cfg, [one, one, two]), page_size=3)
+                        .fetch(FetchRequest({"day": "2026-12-01"})).content)  # fmt: skip
+    assert (listed["total"], listed["missing"], listed["repeated"]) == (3, 0, 1)
+    # the second page starts with the first page's last entry: one row slipped between them
+    moved = json.loads(_adapter(sid, FakeAcclaim(cfg, [one, two, two, three]), page_size=2)
+                       .fetch(FetchRequest({"day": "2026-12-01"})).content)  # fmt: skip
+    assert (moved["total"], moved["missing"], moved.get("repeated")) == (4, 1, None)
+
+
 @pytest.mark.parametrize("sid", sorted(COUNTIES))
 def test_source_row_and_scrub(sid: str) -> None:
     cfg = _cfg(sid)

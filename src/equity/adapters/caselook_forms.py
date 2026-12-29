@@ -59,6 +59,7 @@ _ACCEPT = re.compile(r'href="([^"]*k=acceptAgreement[^"]*)"')
 _FORM = re.compile(r"(?s)<form\b[^>]*recordSearch\.php.*?</form>")
 _MATCHES = re.compile(r"(\d+)\s+match(?:es)?\b", re.IGNORECASE)
 _HIT = re.compile(r'(?s)class="fullCaseNumber">(.*?)</span>.*?href="([^"]*k=caseMulti[^"]*)"')
+_PAGE = re.compile(r'href="([^"]*k=page[^"]*?&(?:amp;)?p=(\d+))"')
 _TITLE = re.compile(r"(?s)<h3[^>]*>\s*Case Information:(.*?)</h3>")
 _CELL = re.compile(r"(?s)<h4[^>]*>(.*?)</h4>|<th[^>]*>(.*?)</th>\s*<td[^>]*>(.*?)</td>")
 _DAY = re.compile(
@@ -179,20 +180,34 @@ class CaseLookForms(CaseLook):
             "searchFYear": str(day.year),
         }  # fmt: skip
         page = self._page(self.client.post_form(urljoin(self.config.base_url, FORM), query))
-        total = _MATCHES.search(text(page))
-        if total is None:
+        said = _MATCHES.search(text(page))
+        if said is None:
             raise SessionLost("not a result page")
-        hits = [(text(number), link) for number, link in _HIT.findall(page)]
-        if len(hits) < min(int(total.group(1)), PER_PAGE):
-            raise RuntimeError(
-                f"{self.source_id}: {len(hits)} rows read of {total.group(1)} on {day}"
-            )
+        total, n, hits = int(said.group(1)), 0, 0
         cases: dict[str, str] = {}
-        for number, link in hits:
-            cases.setdefault(number, urljoin(self.config.base_url, html.unescape(link)))
-        return int(total.group(1)), cases
+        self._where = {}
+        while True:
+            hits += self._shows(n, page, cases)
+            n += 1
+            if hits >= total or n not in self._pages:
+                break
+            page = self._get(self._pages[n])
+        if hits < total:
+            raise RuntimeError(f"{self.source_id}: {hits} rows read of {total} on {day}")
+        return total, cases
+
+    def _hits(self, page: str) -> list[tuple[str, str]]:
+        base = self.config.base_url
+        return [(text(number), urljoin(base, html.unescape(link)))
+                for number, link in _HIT.findall(page)]  # fmt: skip
+
+    def _shows(self, n: int, page: str, cases: dict[str, str] | None = None) -> int:
+        self._pages = {int(p): urljoin(self.config.base_url, html.unescape(link))
+                       for link, p in _PAGE.findall(page)}  # fmt: skip
+        return super()._shows(n, page, cases)
 
     def case(self, link: str) -> dict[str, Any]:
+        link = self._live(link)
         found = case_page(self._get(link))
         found["docket"] = []
         if not found["judged"]:

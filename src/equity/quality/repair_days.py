@@ -1,0 +1,505 @@
+"""Read chosen days of a stored source again, compare them with what is stored, and (only when
+told to) replace exactly those days.
+
+    uv run python -m equity.quality.repair_days read    fl.osceola.recorder_index
+    uv run python -m equity.quality.repair_days report  fl.osceola.recorder_index
+    uv run python -m equity.quality.repair_days replace fl.osceola.recorder_index --yes
+    uv run python -m equity.quality.repair_days undo    fl.osceola.recorder_index <stamp> --yes
+
+``read`` takes the days from docs/repair_days.csv (``--days`` names others), finds the stored part
+of each, downloads those parts, asks the site for the day again with today's adapter and writes the
+answer under data/repair/<source>/. Storage is only read. Stopped, it goes on where it was.
+
+``report`` says, for each day, how many rows of each table are stored and how many were read now.
+A day is *ready* when nothing it holds would be lost: every stored record is in the new reading,
+with every name it had and, unless it was OTHER, its document type. If the site's count was still
+not read whole, the day must also have more records than before and every stored link; its warning
+stays with it. The other days stay as they are, with the reason.
+
+``replace`` works on the ready days alone. It refuses a day whose stored files changed since
+``read``; copies the old files to derived/repair_backup/<source>/<stamp>/ and checks the copies;
+stores the new files; and last names the new row counts in the source's state. It deletes nothing:
+a table the day no longer has gets a file with no rows. A source that is still loading keeps its
+state untouched, for its loader is writing it. ``undo`` puts the saved files back.
+
+Nothing here prints a name or an address.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import re
+import shutil
+import sys
+from collections import Counter
+from collections.abc import Callable, Iterable, Mapping
+from dataclasses import asdict, dataclass, field
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+import duckdb
+
+from equity.adapters.base import Adapter
+from equity.config import CONFIG_DIR
+from equity.lake_sync import BUNDLE, DEFAULT_URL, Guard, LockedError, Store, download_all
+from equity.schema.catalog import FACT_TABLES
+
+ROOT = CONFIG_DIR.parent
+DAYS = ROOT / "docs" / "repair_days.csv"
+STAGE = ROOT / "data" / "repair"
+BACKUP = "derived/repair_backup"
+# Issues that say a day is still not whole.
+SHORT = ("search_capped", "search_rows_missing", "search_too_large", "day_rows_missing")
+# Tables of records: losing one of their keys stops a day. The keys of the others (names, roles,
+# links) follow the adapter's and the config's wording, which may have changed since: they are
+# counted and shown.
+RECORDS = ("instrument", "judgment", "judgment_event", "judgment_lien_filing", "court_case",
+           "forced_sale")  # fmt: skip
+MAX_FAILURES = 3  # in a row: the site is down or has changed, and is left alone
+
+
+class RepairError(RuntimeError):
+    """The repair stops; what is stored is as it was, or as the message says."""
+
+
+@dataclass
+class Day:
+    """One part read again. `before` and `after`: rows per table."""
+
+    part: str
+    day: str
+    before: dict[str, int] = field(default_factory=dict)
+    after: dict[str, int] = field(default_factory=dict)
+    lost: dict[str, int] = field(default_factory=dict)  # stored records the new reading lacks
+    changed: dict[str, int] = field(default_factory=dict)  # same, of names, links and roles
+    short: list[str] = field(default_factory=list)  # the site's count was not read whole
+    tags: dict[str, list[Any]] = field(default_factory=dict)  # stored file: [size, md5]
+
+    @property
+    def ready(self) -> bool:
+        return not self.lost and (not self.short or (self.gained > 0 and not self.changed))
+
+    @property
+    def gained(self) -> int:
+        """Records (instruments or judgments, whichever the source has) read and not stored."""
+        kinds = [t for t in ("instrument", "judgment") if t in self.before or t in self.after]
+        return sum(self.after.get(t, 0) - self.before.get(t, 0) for t in kinds)
+
+
+def wanted_days(source_id: str, path: Path = DAYS) -> list[str]:
+    with path.open(encoding="utf-8", newline="") as fh:
+        return sorted({r["day"] for r in csv.DictReader(fh) if r["source_id"] == source_id})
+
+
+def _state(store: Store, source_id: str) -> dict[str, str]:
+    state: dict[str, str] = json.loads(store.download(f"{source_id}/{BUNDLE}"))
+    return state
+
+
+def parts_of(
+    state: Mapping[str, str], days: Iterable[str]
+) -> dict[str, tuple[str, dict[str, str]]]:
+    """{part: (day, params)} of the finished parts these days are in. A month's or a year's part
+    is named by its first day. A day with no finished part stops the repair: it was never read."""
+    found: dict[str, tuple[str, dict[str, str]]] = {}
+    starts: dict[str, list[tuple[str, dict[str, str]]]] = {}
+    for name, text in state.items():
+        if name.startswith("_parts/"):
+            params = json.loads(text).get("params") or {}
+            first = params.get("day") or params.get("from") or params.get("month")
+            if first:
+                whole = f"{first}-01" if len(str(first)) == 7 else str(first)[:10]
+                starts.setdefault(whole, []).append((Path(name).stem, params))
+    missing = []
+    for day in days:
+        if day not in starts:
+            missing.append(day)
+        for part, params in starts.get(day, []):
+            found[part] = (day, params)
+    if missing:
+        raise RepairError(f"no finished part for {len(missing)} days, the first {missing[0]}")
+    return dict(sorted(found.items()))
+
+
+def stored_files(
+    store: Store, source_id: str, parts: Iterable[str]
+) -> dict[str, dict[str, list[Any]]]:
+    """{part: {"<table>/<file>": [size, md5]}} of the stored Parquet files of these parts."""
+    out: dict[str, dict[str, list[Any]]] = {p: {} for p in parts}
+    for table in sorted(store.list_files(f"{source_id}/")[1]):
+        if table.startswith("_"):
+            continue
+        for name, (size, tag) in store.list_files(f"{source_id}/{table}/")[0].items():
+            part = name.split(".")[0].split("_")[0]
+            if part in out and name.endswith(".parquet"):
+                out[part][f"{table}/{name}"] = [size, tag]
+    return out
+
+
+def _files(folder: Path, table: str, part: str) -> list[Path]:
+    d = folder / table
+    return sorted(d.glob(f"{part}.parquet")) + sorted(d.glob(f"{part}_*.parquet"))
+
+
+def _tables(folder: Path) -> list[str]:
+    return sorted(d.name for d in folder.iterdir() if d.is_dir() and not d.name.startswith("_"))
+
+
+def compare(old: Path, new: Path, part: str, day: str, tags: dict[str, list[Any]]) -> Day:
+    """What one part held and what it holds now, by row counts and by keys."""
+    out = Day(part, day, tags=tags)
+    con = duckdb.connect()
+    try:
+        for table in sorted({*_tables(old), *_tables(new)}):
+            sides = {}
+            for side, folder, counts in (("o", old, out.before), ("n", new, out.after)):
+                if files := [f.as_posix() for f in _files(folder, table, part)]:
+                    sides[side] = f"read_parquet({files!r}, union_by_name=true)"
+                    row = con.execute(f"SELECT count(*) FROM {sides[side]}").fetchone()  # noqa: S608
+                    counts[table] = int(row[0]) if row else 0
+            spec = FACT_TABLES.get(table)
+            if spec is None or table == "data_issue" or "o" not in sides:
+                continue
+            if "n" not in sides:
+                lost = out.before[table]
+            else:
+                same = " AND ".join(f"o.{c} IS NOT DISTINCT FROM n.{c}" for c in spec.domain_key)
+                keys = ", ".join(spec.domain_key)
+                row = con.execute(
+                    f"SELECT count(*) FROM (SELECT DISTINCT {keys} FROM {sides['o']}) o "  # noqa: S608
+                    f"WHERE NOT EXISTS (SELECT 1 FROM {sides['n']} n WHERE {same})"
+                ).fetchone()
+                lost = int(row[0]) if row else 0
+            if lost:
+                (out.lost if table in RECORDS else out.changed)[table] = lost
+        out.lost.update(_lost_from_records(con, old, new, part))
+        if files := [f.as_posix() for f in _files(new, "data_issue", part)]:
+            codes = con.execute(
+                "SELECT DISTINCT issue_code FROM read_parquet(?)", [files]).fetchall()  # fmt: skip
+            out.short = sorted(str(c) for (c,) in codes if c in SHORT)
+    finally:
+        con.close()
+    return out
+
+
+def _lost_from_records(
+    con: duckdb.DuckDBPyConnection, old: Path, new: Path, part: str
+) -> dict[str, int]:
+    """Names and document types that records read both times had and no longer have. A record is
+    not lost when it comes back as another title of the same paper, but what it said may be: a
+    substitution of trustee that is also a reconveyance, shown as a substitution alone, has lost
+    the release and the borrower."""
+
+    def rows(folder: Path, table: str) -> str | None:
+        files = [f.as_posix() for f in _files(folder, table, part)]
+        return f"read_parquet({files!r}, union_by_name=true)" if files else None
+
+    out: dict[str, int] = {}
+    for table, uid in (
+        ("instrument_party", "instrument_uid"),
+        ("judgment_obligor", "judgment_uid"),
+    ):
+        o, n, op, np = (rows(f, t) for t in (table, "party") for f in (old, new))
+        if o and n and op and np:
+            named = "SELECT DISTINCT {uid} u, raw_name FROM {links} JOIN {party} USING (party_id)"
+            row = con.execute(
+                f"SELECT count(*) FROM ({named.format(uid=uid, links=o, party=op)} "  # noqa: S608
+                f"EXCEPT {named.format(uid=uid, links=n, party=np)})"
+            ).fetchone()
+            if row and row[0]:
+                out[f"{table} names"] = int(row[0])
+    o, n = rows(old, "instrument"), rows(new, "instrument")
+    if o and n:
+        row = con.execute(
+            f"SELECT count(*) FROM {o} o JOIN {n} n USING (instrument_uid) "  # noqa: S608
+            "WHERE o.doc_type <> n.doc_type AND o.doc_type <> 'OTHER'"
+        ).fetchone()
+        if row and row[0]:
+            out["instrument doc types"] = int(row[0])
+    return out
+
+
+Reader = Callable[[Adapter, dict[str, str], Path, str], dict[str, int]]
+
+
+def read_part(adapter: Adapter, params: dict[str, str], out: Path, part: str) -> dict[str, int]:
+    """Ask the site for one partition and export it as the loader does, gates included."""
+    from equity.ingest import run
+    from equity.lake import export_part
+
+    work = out.parent / "work" / f"{part}.duckdb"
+    work.parent.mkdir(parents=True, exist_ok=True)
+    work.unlink(missing_ok=True)
+    try:
+        run(adapter, str(work), out.parent / "raw", [params], log=lambda _line: None)
+        return export_part(work, out, part)
+    finally:
+        work.unlink(missing_ok=True)
+        Path(f"{work}.wal").unlink(missing_ok=True)
+
+
+def read(
+    store: Store, source_id: str, days: list[str], stage: Path = STAGE,
+    reader: Reader = read_part, adapter: Adapter | None = None,
+    limit: int | None = None, log: Callable[[str], None] = print,
+) -> list[Day]:  # fmt: skip
+    """Read the days again beside the lake. Only reads storage. `limit`: at most N days now."""
+    from equity.lake import refused
+
+    if not days:
+        raise RepairError(f"{source_id}: no days to read again")
+    home = stage / source_id
+    old, new, done = home / "old", home / "new", home / "days"
+    for d in (old, new, done):
+        d.mkdir(parents=True, exist_ok=True)
+    parts = parts_of(_state(store, source_id), days)
+    todo = [p for p in parts if not (done / f"{p}.json").exists()][:limit]
+    files = stored_files(store, source_id, todo) if todo else {}
+    if adapter is None and todo:
+        from equity.adapters.registry import by_source_id
+
+        adapter = by_source_id(source_id)()
+    failed = 0
+    for n, part in enumerate(todo, 1):
+        day, params = parts[part]
+        if not files[part]:
+            raise RepairError(f"{source_id} {part}: finished, and storage has no file of it")
+        for path in (f for t in _tables(old) for f in _files(old, t, part)):
+            path.unlink()  # of an earlier, unfinished try
+        download_all(store, [(f"{source_id}/{f}", old / f) for f in files[part]])
+        assert adapter is not None
+        try:
+            reader(adapter, params, new, part)
+        except Exception as exc:
+            if refused(exc):
+                raise RepairError(f"{source_id}: the site refused {day}: {exc}") from exc
+            failed += 1
+            log(f"{source_id} {day}: not read ({type(exc).__name__}: {str(exc)[:160]})")
+            if failed >= MAX_FAILURES:
+                raise RepairError(f"{source_id}: {failed} days in a row failed") from exc
+            continue
+        failed = 0
+        result = compare(old, new, part, day, files[part])
+        (done / f"{part}.json").write_text(json.dumps(asdict(result), sort_keys=True))
+        log(f"{source_id} {n}/{len(todo)} {_line(result)}")
+    return results(source_id, stage)
+
+
+def results(source_id: str, stage: Path = STAGE) -> list[Day]:
+    return [Day(**json.loads(p.read_text()))
+            for p in sorted((stage / source_id / "days").glob("*.json"))]  # fmt: skip
+
+
+def _line(d: Day) -> str:
+    why = [f"would lose {n} {t}" for t, n in d.lost.items()] + [f"still {c}" for c in d.short]
+    if d.ready:
+        why.insert(0, "ready")
+    named = f" ({sum(d.changed.values())} names or links read otherwise)" if d.changed else ""
+    return f"{d.day}: {d.gained:+d} records, {', '.join(why)}{named}"
+
+
+def report(source_id: str, stage: Path = STAGE) -> str:
+    found = results(source_id, stage)
+    ready = [d for d in found if d.ready]
+    lines = [_line(d) for d in found]
+    lines.append(f"{source_id}: {len(found)} days read, {len(ready)} ready, "
+                 f"{sum(d.gained for d in ready):+d} records in the ready ones")  # fmt: skip
+    return "\n".join(lines)
+
+
+def _empty(old: Path, new: Path) -> None:
+    """A Parquet file with the columns of `old` and no rows."""
+    new.parent.mkdir(parents=True, exist_ok=True)
+    con = duckdb.connect()
+    try:
+        con.execute(f"COPY (SELECT * FROM read_parquet('{old.as_posix()}') LIMIT 0) "  # noqa: S608
+                    f"TO '{new.as_posix()}' (FORMAT PARQUET, COMPRESSION ZSTD)")  # fmt: skip
+    finally:
+        con.close()
+
+
+def _put(store: Store, files: Mapping[str, bytes | Path], guard: Guard) -> None:
+    """Store files and see, folder by folder, that storage holds every one of them."""
+    folders: dict[str, dict[str, tuple[int, str]]] = {}
+    for key, data in files.items():
+        guard.hold()
+        body = data if isinstance(data, bytes) else data.read_bytes()
+        store.upload(key, body)
+        folder, _, name = key.rpartition("/")
+        folders.setdefault(folder, {})[name] = (len(body), _md5(body))
+    for folder, sent in folders.items():
+        held = store.list_files(folder + "/")[0]
+        for name, (size, tag) in sent.items():
+            got = held.get(name, (-1, None))
+            if got[0] != size or got[1] not in (None, tag):
+                raise RepairError(f"{folder}/{name}: storage does not hold what was sent")
+
+
+def _md5(data: bytes) -> str:
+    return hashlib.md5(data, usedforsecurity=False).hexdigest()
+
+
+def replace(
+    store: Store, source_id: str, stamp: str, stage: Path = STAGE,
+    log: Callable[[str], None] = print,
+) -> int:  # fmt: skip
+    """Store the ready days over the stored ones, the old files saved first. Returns how many."""
+    if not re.fullmatch(r"[0-9TZ]+", stamp):
+        raise RepairError(f"bad stamp {stamp!r}")
+    home = stage / source_id
+    ready = [
+        d for d in results(source_id, stage) if d.ready and not (home / "stored" / d.part).exists()
+    ]
+    if not ready:
+        return 0
+    guard = Guard(store, home, "a repair of short days")
+    guard.hold()
+    try:
+        now = stored_files(store, source_id, [d.part for d in ready])
+        changed = [d.day for d in ready if now[d.part] != d.tags]
+        if changed:
+            raise RepairError(f"{source_id}: {len(changed)} days were stored again since they were "
+                              f"read, the first {changed[0]}: read them again")  # fmt: skip
+        saved = f"{BACKUP}/{source_id}/{stamp}"
+        if store.list_files(f"{saved}/")[0]:
+            raise RepairError(f"{saved} exists: use another stamp")
+        copies: dict[str, bytes | Path] = {}
+        for d in ready:
+            for f, (size, tag) in d.tags.items():
+                data = (home / "old" / f).read_bytes()
+                if len(data) != size or (tag is not None and tag != _md5(data)):
+                    raise RepairError(f"{source_id}/{f}: the saved copy is not the stored file")
+                copies[f"{saved}/{f}"] = home / "old" / f
+        copies[f"{saved}/{BUNDLE}"] = store.download(f"{source_id}/{BUNDLE}")
+        _put(store, copies, guard)
+        log(f"{source_id}: old files saved under {saved}/")
+        files = {k: v for d in ready for k, v in _new_files(source_id, home, d).items()}
+        try:
+            _put(store, files, guard)
+            _name_counts(store, source_id, ready, guard, log)
+        except Exception as exc:
+            raise RepairError(f"{source_id}: stopped part way ({exc!r}), so some days are half "
+                              f"replaced. Put the old files back: undo {source_id} {stamp} --yes"
+                              ) from exc  # fmt: skip
+        for d in ready:
+            (home / "stored").mkdir(exist_ok=True)
+            (home / "stored" / d.part).write_text(stamp)
+    finally:
+        guard.release()
+    return len(ready)
+
+
+def _new_files(source_id: str, home: Path, d: Day) -> dict[str, bytes | Path]:
+    """The day's new files; one it no longer has is stored with no rows, so none is deleted."""
+    new = home / "new"
+    names = {f.relative_to(new).as_posix() for t in _tables(new) for f in _files(new, t, d.part)}
+    for gone in sorted(set(d.tags) - names):
+        _empty(home / "old" / gone, new / gone)
+        names.add(gone)
+    return {f"{source_id}/{f}": new / f for f in sorted(names)}
+
+
+def _name_counts(
+    store: Store, source_id: str, ready: list[Day], guard: Guard, log: Callable[[str], None]
+) -> None:
+    """The new row counts in the state of a finished source (its marker files, then the bundle).
+    An unfinished one is being loaded: its loader owns the state, and only counts would differ."""
+    state = _state(store, source_id)  # as it is now, not as it was when the days were read
+    if "_counts.json" not in state:
+        log(f"{source_id}: still loading, so its state is left to its loader")
+        return
+    markers: dict[str, bytes | Path] = {}
+    for d in ready:
+        name = f"_parts/{d.part}.json"
+        state[name] = json.dumps({**json.loads(state[name]), "counts": d.after}, sort_keys=True)
+        markers[f"{source_id}/{name}"] = state[name].encode()
+    total: Counter[str] = Counter()
+    for name, text in state.items():
+        if name.startswith("_parts/"):
+            total.update(json.loads(text).get("counts") or {})
+    state["_counts.json"] = json.dumps(dict(total), indent=2, sort_keys=True)
+    markers[f"{source_id}/_counts.json"] = state["_counts.json"].encode()
+    _put(store, markers, guard)
+    _put(store, {f"{source_id}/{BUNDLE}": json.dumps(state, sort_keys=True).encode()}, guard)
+
+
+def undo(store: Store, source_id: str, stamp: str, stage: Path = STAGE) -> int:
+    """Put the saved files of one replacement back. A file the old days did not have is left,
+    with no rows. A finished source's counts for those days go back as well."""
+    saved = f"{BACKUP}/{source_id}/{stamp}"
+    top, tables = store.list_files(f"{saved}/")
+    if BUNDLE not in top:
+        raise RepairError(f"{saved} is no whole copy")
+    home = stage / source_id
+    guard = Guard(store, home, "undoing a repair of short days")
+    home.mkdir(parents=True, exist_ok=True)
+    guard.hold()
+    try:
+        back: dict[str, bytes | Path] = {}
+        for table in tables:
+            for name in store.list_files(f"{saved}/{table}/")[0]:
+                back[f"{source_id}/{table}/{name}"] = store.download(f"{saved}/{table}/{name}")
+        files = len(back)
+        parts = {k.rpartition("/")[2].split(".")[0].split("_")[0] for k in back}
+        for now in stored_files(store, source_id, parts).values():
+            for f in now:
+                if f"{source_id}/{f}" not in back:  # a table or a chunk only the new day has
+                    held = home / "undo" / f
+                    held.parent.mkdir(parents=True, exist_ok=True)
+                    held.write_bytes(store.download(f"{source_id}/{f}"))
+                    _empty(held, home / "undo" / "blank" / f)
+                    back[f"{source_id}/{f}"] = home / "undo" / "blank" / f
+        _put(store, back, guard)
+        old: dict[str, str] = json.loads(store.download(f"{saved}/{BUNDLE}"))
+        days = [Day(p, "", after=json.loads(old[f"_parts/{p}.json"]).get("counts") or {})
+                for p in sorted(parts)]  # fmt: skip
+        _name_counts(store, source_id, days, guard, lambda _line: None)
+    finally:
+        guard.release()
+    shutil.rmtree(home / "stored", ignore_errors=True)
+    return files
+
+
+def main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(prog="equity.quality.repair_days", description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)  # fmt: skip
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("read", help="read the days again beside the lake; stores nothing")
+    r.add_argument("source_id")
+    r.add_argument("--days", nargs="*", help="YYYY-MM-DD ... (default: docs/repair_days.csv)")
+    r.add_argument("--limit", type=int, help="at most this many days now")
+    sub.add_parser("report", help="what each day held and holds now").add_argument("source_id")
+    p = sub.add_parser("replace", help="store the ready days, the old files saved first")
+    p.add_argument("source_id")
+    p.add_argument("--yes", action="store_true")
+    u = sub.add_parser("undo", help="put the files a replacement saved back")
+    u.add_argument("source_id")
+    u.add_argument("stamp")
+    u.add_argument("--yes", action="store_true")
+    a = ap.parse_args(argv)
+    store = Store(base_url=DEFAULT_URL)
+    try:
+        if a.cmd == "read":
+            read(store, a.source_id, a.days or wanted_days(a.source_id), limit=a.limit)
+        if a.cmd in ("read", "report"):
+            print(report(a.source_id))
+        elif not a.yes:
+            print(report(a.source_id) if a.cmd == "replace" else f"would undo {a.stamp}")
+            print("Nothing was changed. This changes stored data: add --yes once the owner agreed.")
+        elif a.cmd == "replace":
+            stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+            print(f"{replace(store, a.source_id, stamp)} days replaced; undo {a.source_id} {stamp}")
+        else:
+            print(f"{undo(store, a.source_id, a.stamp)} files put back")
+    except (RepairError, LockedError) as exc:
+        print(f"stopped: {exc}")
+        return 1
+    return 0
+
+
+if __name__ == "__main__":  # pragma: no cover
+    sys.exit(main(sys.argv[1:]))

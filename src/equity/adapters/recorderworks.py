@@ -42,7 +42,7 @@ import math
 import re
 import urllib.parse
 from collections import defaultdict
-from collections.abc import Iterator, Mapping
+from collections.abc import Collection, Iterator, Mapping
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from typing import Any, ClassVar
@@ -380,15 +380,15 @@ class RecorderWorks(Adapter):
 
     def _walk_numbers(
         self, day: date, all_blocks: bool, rows: list[dict[str, Any]],
-        searches: list[dict[str, Any]],
+        searches: list[dict[str, Any]], codes: Collection[str],
     ) -> None:  # fmt: skip
-        """The day's documents of number_codes: document numbers run in recording order, so
+        """The day's documents of `codes`: document numbers run in recording order, so
         blocks of them are read up and down from one of the day's until the day ends."""
         cfg = self.config
         size = cfg.rows_per_page
         known = [r["number"] for r in rows]
         if not known:  # a day without liens may still have deeds of trust; closed days have none
-            for code in sorted(cfg.number_codes)[:3]:
+            for code in sorted(codes)[:3]:
                 known = [r["number"] for r in self.search(day, (code,), False)[1]]
                 if known:
                     break
@@ -412,15 +412,45 @@ class RecorderWorks(Adapter):
                 first += step
                 if not all_blocks:
                     break
-        names = {str(cfg.codes[c].name) for c in cfg.number_codes}
+        names = {str(cfg.codes[c].name) for c in codes}
         kept = [r for r in ours.values() if names & set(r["types"])]
         if (drop := cfg.exclude_parties) is not None:
             kept = [r for r in kept
                     if not any(drop.search(n) for n in r["grantors"] + r["grantees"])]  # fmt: skip
-        searches.append({"codes": sorted(cfg.number_codes), "status": "ok", "by": "number",
+        searches.append({"codes": sorted(codes), "status": "ok", "by": "number",
                          "total": len(ours), "rows": len(ours), "kept": len(kept),
                          "pages": blocks})  # fmt: skip
         rows.extend({**r, "found_by": []} for r in kept)
+
+    def _second_titles(
+        self, day: date, rows: list[dict[str, Any]], searches: list[dict[str, Any]]
+    ) -> None:
+        """One paper can be a substitution of trustee and the reconveyance that releases the deed
+        of trust. The number search shows it as a substitution alone; the type search shows the
+        reconveyance, with the borrower (Orange, 2016-12-12: 270 of 318). So the substitutions
+        the walk found are searched by type too, and take the title and parties shown there; the
+        first ones stay in the row as `also`. Those the search does not reach are counted."""
+        cfg = self.config
+        for code in sorted(cfg.number_codes):
+            spec = cfg.codes[code]
+            walked = {r["number"]: r for r in rows if not r["found_by"] and spec.name in r["types"]}
+            if spec.doc_type != "SUBSTITUTE_TRUSTEE" or not walked:
+                continue
+            entry: dict[str, Any] = {"codes": [code], "by": "second title", "total": len(walked)}
+            searches.append(entry)
+            try:
+                _, got, entry["pages"] = self.search(day, (code,))
+            except SearchTooLarge:
+                got = []
+            for shown in got:
+                row = walked.pop(shown["number"], None)
+                if row is None or shown["types"] == row["types"]:
+                    continue
+                parts = ("types", "grantors", "grantees")
+                row["also"] = {k: row[k] for k in parts}
+                row.update({k: shown[k] for k in parts})
+            entry["rows"] = entry["total"] - len(walked)
+            entry["status"] = "capped" if walked else "ok"
 
     def fetch(self, request: FetchRequest) -> Fetched:
         """params: day (YYYY-MM-DD); limit (fixtures): read only the first page of each search
@@ -435,7 +465,16 @@ class RecorderWorks(Adapter):
             if typed := tuple(c for c in group if c not in cfg.number_codes):
                 self._search_group(day, typed, limit is None, rows, searches)
         if cfg.number_codes:
-            self._walk_numbers(day, limit is None, rows, searches)
+            # A type the search cuts even when asked alone is read by document number too: the
+            # walk sees every document of the day.
+            by_number = set(cfg.number_codes)
+            for s in searches:
+                if limit is None and s["status"] in ("capped", "too_large"):
+                    by_number.update(s["codes"])
+                    s["status"] = "by_number"
+            self._walk_numbers(day, limit is None, rows, searches, by_number)
+            if limit is None:
+                self._second_titles(day, rows, searches)
         if limit is not None:
             seen: dict[str, int] = defaultdict(int)
             kept = []
@@ -462,7 +501,7 @@ class RecorderWorks(Adapter):
         from equity.adapters.record import pseudonym  # the recorder imports the registry
 
         data = json.loads(content)
-        for r in data["rows"]:
+        for r in (x for row in data["rows"] for x in (row, row.get("also")) if x):
             for side in ("grantors", "grantees"):
                 r[side] = [n if n.strip().upper() in cls.config.skip_names
                            else pseudonym("name", n) for n in r[side]]  # fmt: skip

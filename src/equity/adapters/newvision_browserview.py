@@ -14,7 +14,11 @@ ny.erie.clerk_index). The site is an AngularJS page over a JSON API (no login, n
                                  direct_party_code names the direct mark).
                                  At most 1,000 rows (_max_rows) and no further page: a group of
                                  codes over the cap is searched again code by code, and a code
-                                 still over it is kept partial with a search_capped issue.
+                                 still over it once per first letter of the party name (the
+                                 form's own Party Name box, `Party`), a full letter by its first
+                                 two, and so on. The letters add up to the code's own count
+                                 (Osceola 2020-07-23, TSASSN: 11,305); a code whose parts do
+                                 not is kept partial with a search_capped issue.
     POST api/document            one document: execution date, court index number, book type
                                  and `links`, the documents it acts on (a satisfaction's
                                  judgment). Read only for codes whose config names a ref.
@@ -68,6 +72,10 @@ from equity.adapters.rows import RecordContext, canonical_json
 from equity.schema.ids import sha256_hex
 
 PLATFORM = "newvision_browserview"
+# What a full search is split by, in the order names are common, so a day ends early.
+NAME_LETTERS = "SMBCHRWGDLPTKFAJENVOZIYQUX0123456789"
+_MARKS = re.compile(r"[^A-Z0-9]")
+MAX_NAME_LETTERS = 6  # a name repeated over 1,000 times cannot be split: it stays search_capped
 # Search-row fields kept (the cross-party name repeats another row's name; row ids and paging
 # counters are dropped).
 ROW_FIELDS = ("doc_id", "party_code", "party_name", "rec_date", "doc_type", "file_num", "book",
@@ -193,6 +201,17 @@ def trim_detail(d: Mapping[str, Any]) -> dict[str, Any]:
     return kept
 
 
+def _starts(row: Mapping[str, Any], prefix: str) -> bool:
+    """Whether a party row is of a name that starts so, as the site compares: letters and digits
+    alone (Osceola's search for DE finds "D E SMITH" and "DE LA ROSA")."""
+    return _MARKS.sub("", str(row.get("party_name") or "").upper()).startswith(prefix)
+
+
+def _entry(row: Mapping[str, Any]) -> tuple[str, str, str]:
+    """What makes one index entry: the document, the side and the name."""
+    return str(row.get("doc_id")), str(row.get("party_code")), str(row.get("party_name"))
+
+
 class NewVisionBrowserView(Adapter):
     """Base class: browserview_adapters() makes one subclass per county config."""
 
@@ -254,11 +273,16 @@ class NewVisionBrowserView(Adapter):
             )
         return info
 
-    def search(self, day: date, codes: tuple[str, ...]) -> tuple[list[dict[str, Any]], int]:
-        """Party rows of these codes recorded on `day`, and the search's total row count."""
+    def search(
+        self, day: date, codes: tuple[str, ...], party: str = ""
+    ) -> tuple[list[dict[str, Any]], int]:
+        """Party rows of these codes recorded on `day` (of names that start with `party`), and
+        the search's total row count."""
         stamp = day.strftime("%Y%m%d")
         payload = {"DocTypes": ",".join(codes), "FromDate": stamp, "ToDate": stamp,
                    "MaxRows": 0, "RowsPerPage": 0, "StartRow": 0}  # fmt: skip
+        if party:
+            payload["Party"] = party
         data = self._json("api/search", payload)
         if not isinstance(data, list):
             raise RuntimeError(f"{self.source_id}: search {codes} did not return a list")
@@ -276,9 +300,38 @@ class NewVisionBrowserView(Adapter):
             for code in codes:
                 self._search_group(day, (code,), rows, searches)
             return
-        searches.append({"codes": list(codes), "total": total, "rows": len(got),
-                         "split": False})  # fmt: skip
+        entry: dict[str, Any] = {"codes": list(codes), "total": total, "rows": len(got),
+                                 "split": False}  # fmt: skip
+        if total > len(got):
+            got, entry["by_name"] = self._by_name(day, codes, "", got, total)
+            entry["rows"] = len(got)
+        searches.append(entry)
         rows.extend(got)
+
+    def _by_name(
+        self, day: date, codes: tuple[str, ...], prefix: str,
+        first: list[dict[str, Any]], total: int,
+    ) -> tuple[list[dict[str, Any]], int]:  # fmt: skip
+        """(rows, searches made) of a search that found `total` rows and showed only `first`,
+        read again by the next letter of the party name until it is whole. Rows of `first` whose
+        name no letter reaches (it has none, or ends at `prefix`) are kept from there."""
+        got: list[dict[str, Any]] = []
+        asked = 0
+        for letter in NAME_LETTERS:
+            if len(got) >= total:
+                break  # every row is read: the letters left hold none
+            name = prefix + letter
+            part, n = self.search(day, codes, name)
+            asked += 1
+            if not all(_starts(r, name) for r in part):
+                continue  # the site did not take the letter: this is another search's answer
+            if n > len(part) and len(name) < MAX_NAME_LETTERS:
+                part, more = self._by_name(day, codes, name, part, n)
+                asked += more
+            got += part
+        seen = {_entry(r) for r in got}
+        got += [r for r in first if _entry(r) not in seen]
+        return got, asked
 
     def detail(self, doc_id: Any) -> dict[str, Any] | None:
         data = self._json("api/document", {"Token": None, "RecaptchaResponseV3": "",

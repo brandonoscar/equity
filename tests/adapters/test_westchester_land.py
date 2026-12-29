@@ -63,7 +63,10 @@ class Site:
         q = json.loads(form["__CALLBACKPARAM"])["landSearchByName"]
         self.asked.append(q)
         group = q["documentGroup"]
-        found = [r for code, r in self.rows if group in ("-1", GROUP_OF[code])]
+        side = {"-1": "", "0": "<td>1st</td>", "1": "<td>2nd</td>"}[
+            json.loads(q["parties"][0])["partyType"]
+        ]
+        found = [r for code, r in self.rows if group in ("-1", GROUP_OF[code]) and side in r]
         shown = "".join(found[: self.cap])
         grid = f"<table><tr>{self.head}</tr>{shown}</table>" if found else "<div></div>"
         return 200, reply({"responseTime": "0", "gridHTML": grid, "displayCount": self.cap,
@@ -128,8 +131,17 @@ def test_a_full_day_is_read_once_per_document_group() -> None:
     assert len(out["instrument"]) == 4 and "data_issue" not in out
 
 
-def test_a_group_that_is_itself_full_is_reported() -> None:
-    _, out = load(Site([*DEED, *MORTGAGE], cap=2))
+def test_a_full_group_is_read_once_per_side() -> None:
+    site = Site(ALL, cap=2)
+    body, out = load(site)
+    assert (body["total"], body["read"], body["cap"]) == (11, 11, None)
+    assert [json.loads(q["parties"][0])["partyType"] for q in site.asked] == [
+        "-1", "-1", "0", "1", "-1", "-1", "-1", "-1"]  # fmt: skip
+    assert len(out["instrument"]) == 4 and "data_issue" not in out
+
+
+def test_a_side_that_is_itself_full_is_reported() -> None:
+    _, out = load(Site([*DEED, *MORTGAGE], cap=1))
     assert {i["issue_code"] for i in out["data_issue"]} == {"search_rows_missing", "search_capped"}
 
 
