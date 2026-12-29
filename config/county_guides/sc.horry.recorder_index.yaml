@@ -151,7 +151,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 3769016280
+  rules: 2352927601
   half: held
   files: 73
   documents: 27140
@@ -296,12 +296,23 @@ measured:
       owner: {right: 12, of: 12}
     same_lot:
       owner: {right: 1956, of: 1992}
+  several:
+    deed_page: {right: 0, of: 0, verdict: links}
+    same_lot: {right: 0, of: 0, verdict: possible}
   first_rule:
     DEED: {documents: 9360, tied: 1694, deed_page: 581, last_deed: 14, same_lot: 116, stored_number: 983}
     MORTGAGE: {documents: 6862, tied: 624, same_lot: 620, stored_number: 4}
     RELEASE: {documents: 4846, tied: 4, stored_number: 4}
+    POWER_OF_ATTORNEY: {documents: 977, tied: 0}
+    HOA_LIEN: {documents: 294, tied: 0}
+    ASSIGNMENT: {documents: 622, tied: 0}
+    TAX_LIEN_STATE: {documents: 912, tied: 0}
     PARTIAL_RELEASE: {documents: 499, tied: 13, same_lot: 13}
     AFFIDAVIT: {documents: 99, tied: 1, same_lot: 1}
+    LEASE: {documents: 137, tied: 0}
+    TAX_LIEN_FEDERAL: {documents: 99, tied: 0}
     FIXTURE_FILING: {documents: 62, tied: 1, same_lot: 1}
     MODIFICATION: {documents: 52, tied: 1, stored_number: 1}
+    SUBORDINATION: {documents: 39, tied: 0}
+    MECHANICS_LIEN: {documents: 18, tied: 0}
   citations: {}

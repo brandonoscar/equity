@@ -49,7 +49,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 3264438776
+  rules: 4268505887
   half: held
   files: 63
   documents: 5371
@@ -143,6 +143,7 @@ measured:
           parcel_number: {right: 7, of: 7, chance: 0.0}
         verdict: possible
   alone: {}
+  several: {}
   first_rule:
     DEED_OF_TRUST: {documents: 1158, tied: 1147, parcel_number: 1147}
     DEED: {documents: 990, tied: 981, parcel_number: 981}
@@ -151,6 +152,7 @@ measured:
     AFFIDAVIT: {documents: 51, tied: 49, parcel_number: 49}
     NOTICE_OF_DEFAULT: {documents: 26, tied: 26, parcel_number: 26}
     COURT_ORDER: {documents: 28, tied: 3, parcel_number: 3}
+    TAX_LIEN_FEDERAL: {documents: 21, tied: 0}
     EASEMENT: {documents: 18, tied: 17, parcel_number: 17}
   citations:
     stored:

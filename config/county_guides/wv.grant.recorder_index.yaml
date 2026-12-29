@@ -86,7 +86,7 @@ not_possible:          # counts are from the even files of the spread sample
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 1845282511
+  rules: 1102160455
   half: held
   files: 9
   documents: 492
@@ -127,7 +127,7 @@ measured:
         no_single_fit: 1
         checks: {}
         verdict: links
-        tested_on: &id001 [DEED]
+        tested_on: [DEED]
       EASEMENT:
         documents: 15
         printed: 3
@@ -136,7 +136,7 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED]
       ASSIGNMENT:
         documents: 6
         printed: 1
@@ -145,7 +145,7 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED]
       FIXTURE_FILING:
         documents: 2
         printed: 1
@@ -154,7 +154,7 @@ measured:
         no_single_fit: 1
         checks: {}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED]
       SUBSTITUTE_TRUSTEE:
         documents: 4
         printed: 1
@@ -163,7 +163,7 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED]
     printed_sub:
       DEED:
         documents: 92
@@ -201,12 +201,23 @@ measured:
         checks: {}
         verdict: possible
   alone: {}
+  several:
+    printed_number: {right: 1, of: 1, verdict: links}
   first_rule:
+    RELEASE: {documents: 128, tied: 0}
     DEED: {documents: 92, tied: 82, list_deed: 65, printed_number: 10, printed_sub: 7}
+    COURT_ORDER: {documents: 62, tied: 0}
     DEED_OF_TRUST: {documents: 44, tied: 1, printed_sub: 1}
+    TAX_LIEN_STATE: {documents: 7, tied: 0}
+    POWER_OF_ATTORNEY: {documents: 21, tied: 0}
     EASEMENT: {documents: 15, tied: 6, printed_number: 2, printed_sub: 4}
     ASSIGNMENT: {documents: 6, tied: 1, printed_number: 1}
+    EXECUTION: {documents: 14, tied: 0}
+    PARTIAL_RELEASE: {documents: 10, tied: 0}
+    AFFIDAVIT: {documents: 8, tied: 0}
+    FIXTURE_FILING: {documents: 2, tied: 0}
     SUBSTITUTE_TRUSTEE: {documents: 4, tied: 1, printed_number: 1}
+    SUBORDINATION: {documents: 1, tied: 0}
     ASSIGNMENT_OF_RENTS: {documents: 3, tied: 1, printed_sub: 1}
   citations:
     trust_deed_book:

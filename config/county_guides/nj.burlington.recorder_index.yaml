@@ -122,7 +122,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 2982360727
+  rules: 2116411192
   half: held
   files: 16
   documents: 102541
@@ -326,6 +326,7 @@ measured:
         checks: {}
         verdict: possible
   alone: {}
+  several: {}
   first_rule:
     MORTGAGE: {documents: 20724, tied: 18737, lot: 17451, unit: 1286}
     RELEASE: {documents: 20575, tied: 4460, lot: 4266, unit: 194}
@@ -334,6 +335,7 @@ measured:
     LIS_PENDENS: {documents: 1563, tied: 1466, lot: 1362, unit: 104}
     POWER_OF_ATTORNEY: {documents: 1020, tied: 133, lot: 123, unit: 10}
     MODIFICATION: {documents: 963, tied: 785, lot: 752, unit: 33}
+    TAX_LIEN_FEDERAL: {documents: 524, tied: 0}
     SUBORDINATION: {documents: 252, tied: 177, lot: 174, unit: 3}
     EASEMENT: {documents: 214, tied: 201, lot: 200, unit: 1}
     RESTRICTIVE_COVENANT: {documents: 136, tied: 114, lot: 101, unit: 13}

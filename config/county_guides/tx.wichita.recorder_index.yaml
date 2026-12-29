@@ -1,0 +1,66 @@
+# How Wichita County, TX prints the land on a recorded document. Format: docs/county_guides.md. The example is made up.
+#   SUBDIVISION: OAK PARK ADDITION LOT: 12 BLOCK: 3 SECTION: A CITY: WICHITA FALLS     lot, block and plat, on most deeds and deeds of trust
+# No street, no parcel number and no number of an earlier paper is printed. Neither list of the county has a lot or a plat. What the appraisal
+# district's roll does have is the clerk's own number of each parcel's last deed, and that number is what this guide reads.
+version: 1
+source_id: tx.wichita.recorder_index
+roll:
+  source_id: tx.wichita.parcels
+  county: "48485"
+ties:
+  - id: district_deed
+    kind: same_paper
+    doc_types: [DEED]
+    why: the appraisal district's roll has the clerk's number of the last deed of each parcel (year and number, 201712345); same number, dated within a year
+    paper: {source_id: tx.wichita.cad_roll, pattern: '^(?P<number>\d+)$'}
+citations: []
+checks: []                     # none can be made: neither list has a town, a lot or a plat, and the index stops years before the owner list was read
+# Counts below: the tuning half (even files), 1,107 papers of 14 files, 2017-04-20 to 2020-04-08, unless said otherwise.
+not_possible:
+  - what: deeds that are not the last deed of their parcel
+    why: 163 of 294 deeds are not on the roll, which has only the last deed of each parcel
+  - what: the parcel of a deed of trust, a release, an assignment or a lien
+    why: 173 of 175 deeds of trust and 139 of 248 releases have text, nearly all of it plat, lot and block, which neither list of the county has
+  - what: the loan that a release pays off
+    why: no number, volume or page of an earlier paper on any of 2,485 texts (39 files, both halves), and the index stores no references
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-29
+  rules: 498587548
+  half: held
+  files: 70
+  documents: 5769
+  first_day: 2016-12-22
+  last_day: 2020-04-13
+  files_checked: 70
+  owners_as_of: 2026-12-23
+  ties:
+    district_deed:
+      DEED:
+        documents: 1336
+        printed: 1336
+        one_parcel: 434
+        more_parcels: 35
+        no_single_fit: 1
+        checks: {}
+        verdict: possible
+  alone: {}
+  several: {}
+  first_rule:
+    DEED: {documents: 1336, tied: 469, district_deed: 469}
+    RELEASE: {documents: 1268, tied: 0}
+    DEED_OF_TRUST: {documents: 893, tied: 0}
+    STATUTORY_LIEN: {documents: 349, tied: 0}
+    AFFIDAVIT: {documents: 283, tied: 0}
+    ASSIGNMENT: {documents: 190, tied: 0}
+    MODIFICATION: {documents: 190, tied: 0}
+    ABSTRACT_OF_JUDGMENT: {documents: 107, tied: 0}
+    POWER_OF_ATTORNEY: {documents: 106, tied: 0}
+    TAX_LIEN_FEDERAL: {documents: 37, tied: 0}
+    PARTIAL_RELEASE: {documents: 34, tied: 0}
+    EASEMENT: {documents: 33, tied: 0}
+    SUBORDINATION: {documents: 25, tied: 0}
+    EXTENSION: {documents: 22, tied: 0}
+    SUBSTITUTE_TRUSTEE: {documents: 22, tied: 0}
+  citations: {}

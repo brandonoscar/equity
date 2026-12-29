@@ -45,7 +45,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 465078719
+  rules: 1684416126
   half: held
   files: 61
   documents: 5718
@@ -199,6 +199,7 @@ measured:
     AFFIDAVIT: {documents: 162, tied: 157, parcel_number: 157}
     ASSIGNMENT: {documents: 109, tied: 106, parcel_number: 106}
     NOTICE_OF_DEFAULT: {documents: 73, tied: 72, parcel_number: 72}
+    TAX_LIEN_FEDERAL: {documents: 34, tied: 0}
     POWER_OF_ATTORNEY: {documents: 36, tied: 32, parcel_number: 32}
     SUBORDINATION: {documents: 29, tied: 29, parcel_number: 29}
     MODIFICATION: {documents: 27, tied: 24, parcel_number: 24}

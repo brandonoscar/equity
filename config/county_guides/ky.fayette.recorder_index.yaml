@@ -87,7 +87,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 2661267436
+  rules: 401033245
   half: held
   files: 61
   documents: 13263
@@ -395,13 +395,16 @@ measured:
           same_lot: {right: 1, of: 1, unknown: 28, chance: 0.0}
         verdict: possible
   alone: {}
+  several: {}
   first_rule:
     RELEASE: {documents: 4574, tied: 2230, cited_loan: 40, printed_street: 2151, street_name_alone: 39}
     MORTGAGE: {documents: 3024, tied: 2853, printed_street: 2806, same_lot: 8, street_name_alone: 39}
     DEED: {documents: 2080, tied: 1871, printed_street: 1778, same_lot: 47, street_name_alone: 46}
     STATUTORY_LIEN: {documents: 121, tied: 118, printed_street: 118}
     POWER_OF_ATTORNEY: {documents: 312, tied: 137, printed_street: 135, street_name_alone: 2}
+    JUDGMENT_LIEN: {documents: 290, tied: 0}
     ASSIGNMENT: {documents: 254, tied: 180, cited_loan: 2, printed_street: 177, street_name_alone: 1}
+    TAX_LIEN_STATE: {documents: 224, tied: 0}
     LIS_PENDENS: {documents: 63, tied: 59, printed_street: 59}
     FIXTURE_FILING: {documents: 56, tied: 41, printed_street: 39, same_lot: 1, street_name_alone: 1}
     TAX_LIEN_FEDERAL: {documents: 67, tied: 1, printed_street: 1}

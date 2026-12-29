@@ -173,7 +173,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 4143953083
+  rules: 768261998
   half: held
   files: 65
   documents: 14855
@@ -435,6 +435,7 @@ measured:
   alone:
     list_deed:
       owner: {right: 15, of: 15}
+  several: {}
   first_rule:
     DEED: {documents: 4361, tied: 4288, list_deed: 38, number_column: 3546, number_in_text: 696, same_lot: 4, same_unit: 4}
     RELEASE: {documents: 3009, tied: 2446, cited_loan: 3, number_column: 2411, number_in_text: 32}
@@ -442,6 +443,7 @@ measured:
     ASSIGNMENT: {documents: 456, tied: 366, number_column: 343, number_in_text: 23}
     FIXTURE_FILING: {documents: 295, tied: 192, number_column: 170, number_in_text: 3, same_lot: 19}
     PARTIAL_RELEASE: {documents: 174, tied: 163, number_column: 134, number_in_text: 1, same_lot: 28}
+    TAX_LIEN_FEDERAL: {documents: 48, tied: 0}
     STATUTORY_LIEN: {documents: 55, tied: 43, number_column: 40, number_in_text: 3}
   citations:
     stored:

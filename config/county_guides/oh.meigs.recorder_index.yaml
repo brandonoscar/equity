@@ -68,7 +68,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 2312722442
+  rules: 1818795004
   half: held
   files: 260
   documents: 14445
@@ -119,9 +119,27 @@ measured:
   alone:
     list_deed:
       town: {right: 168, of: 169}
+  several:
+    transfers: {right: 0, of: 0, verdict: links}
   first_rule:
     DEED: {documents: 4238, tied: 3979, list_deed: 309, transfers: 3670}
+    RELEASE: {documents: 2858, tied: 0}
+    MORTGAGE: {documents: 2687, tied: 0}
     AFFIDAVIT: {documents: 1521, tied: 701, list_deed: 52, transfers: 649}
+    EASEMENT: {documents: 979, tied: 0}
+    ASSIGNMENT: {documents: 344, tied: 0}
+    POWER_OF_ATTORNEY: {documents: 217, tied: 0}
+    STATUTORY_LIEN: {documents: 102, tied: 0}
+    PARTIAL_RELEASE: {documents: 92, tied: 0}
+    DEED_OF_TRUST: {documents: 87, tied: 0}
+    ASSIGNMENT_OF_RENTS: {documents: 82, tied: 0}
+    LAND_CONTRACT: {documents: 78, tied: 0}
+    MODIFICATION: {documents: 71, tied: 0}
+    FIXTURE_FILING: {documents: 46, tied: 0}
+    COURT_ORDER: {documents: 45, tied: 0}
+    TAX_LIEN_FEDERAL: {documents: 45, tied: 0}
+    LEASE: {documents: 36, tied: 0}
+    SUBORDINATION: {documents: 26, tied: 0}
   citations:
     printed_page:
       RELEASE:

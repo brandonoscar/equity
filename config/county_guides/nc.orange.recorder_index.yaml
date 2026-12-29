@@ -1,11 +1,11 @@
 # How Orange County, NC (Hillsborough, Chapel Hill, Carrboro) prints a recorded document. Format: docs/county_guides.md. The numbers in the examples are made up.
-#   6861/2161                       on a satisfaction, an assignment, a substitute trustee, a partial release: book and page of the loan
-#   6642/144 & 6399/20              two papers: the loan, and often the power of attorney of the one who signed
-#   Other:6861/2161                 the same, in the older layout of the index
+#   1234/567                        on a satisfaction, an assignment, a substitute trustee, a partial release: book and page of the loan
+#   1234/567 & 1300/45              two papers: the loan, and often a paper of the code MULTIPLE PIN ASSIGNMENT recorded the same day
+#   Other:1234/567                  the same, in the older layout of the index
 #   LOT: 12 SUB: OAK HILLS          a deed or a loan: lot and plat name, no plat book and page
-#   Lot:12 Sub:OAK HILLS Other:P45/80    the older layout: with the plat book and page
-# The state's owner list prints no deed book and page for this county, and no lot. The county's own parcel number (ten digits) is on almost no paper.
-# So this guide ties papers to papers, not to parcels.
+#   Lot:12 Sub:OAK HILLS Other:P12/34    the older layout: with the plat book and page
+# Our copy of the state's owner list has no deed book and page for this county: it was read on 20 November 2026, before that column was kept. It has no lot either,
+# and the county's own parcel number (ten digits) is on almost no paper. So this guide ties papers to papers, not to parcels, until the list is read again.
 version: 1
 source_id: nc.orange.recorder_index
 roll:
@@ -20,8 +20,8 @@ ties: []
 citations:
   - id: printed_page
     why: >-
-      the text is the book and page of the loan. A second page after a comma or an & is read too; only a loan counts, because the other page is often
-      a power of attorney or an assignment. A text with a plat page (it starts with a P) is not read
+      the text is the book and page of the loan. A second page after a comma or an & is read too; only a loan counts, because the other page is mostly
+      a MULTIPLE PIN ASSIGNMENT of the same day (29 of the 36 that could be looked up). A text with a plat page (it starts with a P) is not read
     document: {skip: '\bP\d+/\d+', pattern: '(?<![P\d/.-])\b(?P<book>\d{1,5}) ?/ ?(?P<page>\d{1,4})\b'}
     doc_types: {RELEASE: releases, PARTIAL_RELEASE: partial_release, ASSIGNMENT: assigns, SUBSTITUTE_TRUSTEE: substitutes_trustee}
     finds: [DEED_OF_TRUST, MORTGAGE]
@@ -30,9 +30,9 @@ checks: []
 not_possible:
   - what: a parcel for any paper
     why: >-
-      the owner list prints no deed book and page here (none on 59,121 parcels) and no lot; the state's list of last sales has a date and no page.
-      The county's own parcel number is printed on 28 papers of 19,612. Deeds and loans print a lot and a plat name (7,642 of 9,056 print a lot or a unit), and no paper
-      that has a parcel is there to teach them
+      our copy of the owner list (read on 20 November 2026) has no deed book and page on any of 59,121 parcels, and the copies of Forsyth, Surry and Yancey, read on 22 December, do.
+      Every deed here has a book and page, so a list_deed rule can work once the list is read again, if the state has the page for this county. The county's own parcel number is printed on 28 papers
+      of 19,612. Deeds and loans print a lot and a plat name (7,642 of 9,056 print a lot or a unit), and no paper that has a parcel is there to teach them
   - what: loans made before the index begins (12 December 2016, book 6233)
     why: 3,091 of 5,132 satisfactions name older books only, and so do 227 of 348 assignments, 297 of 353 partial releases and 58 of 75 substitute trustees
   - what: other papers that print the page of a loan or a deed
@@ -45,7 +45,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 2287686704
+  rules: 3716486285
   half: held
   files: 227
   documents: 16847
@@ -55,7 +55,17 @@ measured:
   owners_as_of: 2026-12-22
   ties: {}
   alone: {}
-  first_rule: {}
+  several: {}
+  first_rule:
+    RELEASE: {documents: 4512, tied: 0}
+    DEED_OF_TRUST: {documents: 4101, tied: 0}
+    DEED: {documents: 3746, tied: 0}
+    POWER_OF_ATTORNEY: {documents: 728, tied: 0}
+    ASSIGNMENT: {documents: 383, tied: 0}
+    EASEMENT: {documents: 136, tied: 0}
+    AFFIDAVIT: {documents: 125, tied: 0}
+    PARTIAL_RELEASE: {documents: 89, tied: 0}
+    SUBSTITUTE_TRUSTEE: {documents: 61, tied: 0}
   citations:
     printed_page:
       RELEASE:

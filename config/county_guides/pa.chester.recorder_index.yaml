@@ -112,7 +112,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 2310712058
+  rules: 1162006022
   half: held
   files: 71
   documents: 18898
@@ -181,7 +181,7 @@ measured:
           owner: {right: 7, of: 8, unknown: 6, chance: 0.0}
           printed_town: {right: 107, of: 108, unknown: 2, chance: 0.0187}
         verdict: links
-        tested_on: &id001 [MORTGAGE, RELEASE, DEED, ASSIGNMENT, POWER_OF_ATTORNEY]
+        tested_on: [MORTGAGE, RELEASE, DEED, ASSIGNMENT, POWER_OF_ATTORNEY]
       COURT_ORDER:
         documents: 10
         printed: 9
@@ -191,7 +191,7 @@ measured:
         checks:
           printed_town: {right: 38, of: 38, unknown: 8, chance: 0.0727}
         verdict: links
-        tested_on: *id001
+        tested_on: [MORTGAGE, RELEASE, DEED, ASSIGNMENT, POWER_OF_ATTORNEY]
       LEASE:
         documents: 11
         printed: 11
@@ -201,7 +201,7 @@ measured:
         checks:
           printed_town: {right: 27, of: 27, unknown: 1, chance: 0.0649}
         verdict: links
-        tested_on: *id001
+        tested_on: [MORTGAGE, RELEASE, DEED, ASSIGNMENT, POWER_OF_ATTORNEY]
     easement_on_part:
       EASEMENT:
         documents: 121
@@ -266,6 +266,8 @@ measured:
       printed_town: {right: 5, of: 5}
     cited_loan:
       printed_town: {right: 1, of: 1}
+  several:
+    printed_number: {right: 136, of: 139, verdict: links}
   first_rule:
     MORTGAGE: {documents: 6420, tied: 6145, printed_number: 6145}
     RELEASE: {documents: 5998, tied: 5726, printed_number: 5726}

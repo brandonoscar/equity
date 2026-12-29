@@ -13,7 +13,7 @@ ties:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 2065509888
+  rules: 4254686470
   half: held
   files: 51
   documents: 7664
@@ -49,7 +49,7 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: links
-        tested_on: &id001 [DEED_OF_TRUST, DEED]
+        tested_on: [DEED_OF_TRUST, DEED]
       RELEASE:
         documents: 1327
         printed: 928
@@ -58,7 +58,7 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED_OF_TRUST, DEED]
       ASSIGNMENT:
         documents: 124
         printed: 104
@@ -67,7 +67,7 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED_OF_TRUST, DEED]
       EASEMENT:
         documents: 139
         printed: 139
@@ -76,7 +76,7 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED_OF_TRUST, DEED]
       POWER_OF_ATTORNEY:
         documents: 103
         printed: 29
@@ -85,7 +85,7 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED_OF_TRUST, DEED]
       STATUTORY_LIEN:
         documents: 74
         printed: 70
@@ -95,7 +95,7 @@ measured:
         checks:
           owner: {right: 34, of: 35, unknown: 11, chance: 0.0}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED_OF_TRUST, DEED]
       RESTRICTIVE_COVENANT:
         documents: 71
         printed: 71
@@ -104,7 +104,7 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED_OF_TRUST, DEED]
       TRANSFER_ON_DEATH_DEED:
         documents: 34
         printed: 34
@@ -113,7 +113,7 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED_OF_TRUST, DEED]
       PARTIAL_RELEASE:
         documents: 43
         printed: 41
@@ -122,7 +122,7 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED_OF_TRUST, DEED]
       MODIFICATION:
         documents: 40
         printed: 36
@@ -132,7 +132,7 @@ measured:
         checks:
           owner: {right: 28, of: 29, unknown: 5, chance: 0.0}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED_OF_TRUST, DEED]
       SUBORDINATION:
         documents: 50
         printed: 27
@@ -141,7 +141,7 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED_OF_TRUST, DEED]
       AFFIDAVIT:
         documents: 34
         printed: 32
@@ -150,7 +150,7 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED_OF_TRUST, DEED]
       ASSIGNMENT_OF_RENTS:
         documents: 29
         printed: 29
@@ -159,7 +159,7 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED_OF_TRUST, DEED]
       COURT_ORDER:
         documents: 25
         printed: 20
@@ -168,7 +168,7 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED_OF_TRUST, DEED]
       NOTICE_OF_SALE:
         documents: 24
         printed: 24
@@ -177,7 +177,7 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED_OF_TRUST, DEED]
       LIS_PENDENS:
         documents: 13
         printed: 13
@@ -186,7 +186,7 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED_OF_TRUST, DEED]
       MORTGAGE:
         documents: 15
         printed: 15
@@ -196,8 +196,10 @@ measured:
         checks:
           owner: {right: 3, of: 3, unknown: 1, chance: 0.0}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED_OF_TRUST, DEED]
   alone: {}
+  several:
+    printed_number: {right: 52, of: 54, verdict: links}
   first_rule:
     DEED_OF_TRUST: {documents: 1887, tied: 1832, printed_number: 1832}
     DEED: {documents: 1652, tied: 1554, printed_number: 1554}
@@ -213,6 +215,7 @@ measured:
     MODIFICATION: {documents: 40, tied: 35, printed_number: 35}
     SUBORDINATION: {documents: 50, tied: 26, printed_number: 26}
     AFFIDAVIT: {documents: 34, tied: 27, printed_number: 27}
+    TAX_LIEN_FEDERAL: {documents: 31, tied: 0}
     ASSIGNMENT_OF_RENTS: {documents: 29, tied: 28, printed_number: 28}
     COURT_ORDER: {documents: 25, tied: 18, printed_number: 18}
     NOTICE_OF_SALE: {documents: 24, tied: 24, printed_number: 24}

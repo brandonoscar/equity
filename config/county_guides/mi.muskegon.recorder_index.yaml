@@ -90,7 +90,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 4063298283
+  rules: 3148793900
   half: held
   files: 10
   documents: 1301
@@ -108,7 +108,7 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: links
-        tested_on: &id001 [MORTGAGE]
+        tested_on: [MORTGAGE]
       MORTGAGE:
         documents: 288
         printed: 251
@@ -129,7 +129,7 @@ measured:
           printed_town_lot: {right: 137, of: 139, unknown: 95, chance: 0.0024}
           printed_block: {right: 54, of: 55, unknown: 179, chance: 0.0182}
         verdict: links
-        tested_on: *id001
+        tested_on: [MORTGAGE]
       ASSIGNMENT:
         documents: 94
         printed: 60
@@ -140,7 +140,7 @@ measured:
           printed_town_lot: {right: 39, of: 39, unknown: 21, chance: 0.0}
           printed_block: {right: 7, of: 7, unknown: 53, chance: 0.0952}
         verdict: links
-        tested_on: *id001
+        tested_on: [MORTGAGE]
     plat_lot:
       MORTGAGE:
         documents: 288
@@ -176,6 +176,8 @@ measured:
           printed_number: {right: 21, of: 21, unknown: 5, chance: 0.0}
         verdict: possible
   alone: {}
+  several:
+    printed_number: {right: 0, of: 0, verdict: links}
   first_rule:
     RELEASE: {documents: 325, tied: 26, printed_number: 26}
     MORTGAGE: {documents: 288, tied: 253, plat_lot: 7, printed_number: 246}

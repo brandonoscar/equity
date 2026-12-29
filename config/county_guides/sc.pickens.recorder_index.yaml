@@ -130,7 +130,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 769870903
+  rules: 3309525787
   half: held
   files: 1246
   documents: 99490
@@ -321,7 +321,7 @@ measured:
         no_single_fit: 14
         checks:
           stored_number: {right: 200, of: 200, unknown: 337, chance: 0.0}
-        verdict: links
+        verdict: possible
       MODIFICATION:
         documents: 837
         printed: 5
@@ -498,16 +498,21 @@ measured:
       owner: {right: 33, of: 33}
     its_loan:
       owner: {right: 7, of: 7}
+  several:
+    same_lot: {right: 0, of: 0, verdict: possible}
   first_rule:
     DEED: {documents: 29516, tied: 24591, same_lot: 316, stored_number: 24275}
     RELEASE: {documents: 20600, tied: 7475, its_loan: 6591, same_lot: 2, stored_number: 882}
     MORTGAGE: {documents: 20288, tied: 17392, same_lot: 800, stored_number: 16592}
+    POWER_OF_ATTORNEY: {documents: 7831, tied: 0}
     ASSIGNMENT: {documents: 2783, tied: 1066, its_loan: 718, stored_number: 348}
     EASEMENT: {documents: 2274, tied: 1738, same_lot: 1, stored_number: 1737}
     PARTIAL_RELEASE: {documents: 1176, tied: 688, same_lot: 337, stored_number: 351}
+    TAX_LIEN_STATE: {documents: 1105, tied: 0}
     MODIFICATION: {documents: 837, tied: 570, its_loan: 94, stored_number: 476}
     FIXTURE_FILING: {documents: 679, tied: 445, same_lot: 44, stored_number: 344, street: 57}
     ASSIGNMENT_OF_RENTS: {documents: 607, tied: 404, same_lot: 23, stored_number: 381}
+    TAX_LIEN_FEDERAL: {documents: 311, tied: 0}
     STATUTORY_LIEN: {documents: 279, tied: 98, same_lot: 48, street: 50}
     RESTRICTIVE_COVENANT: {documents: 276, tied: 21, stored_number: 21}
     MECHANICS_LIEN: {documents: 197, tied: 60, same_lot: 20, street: 40}

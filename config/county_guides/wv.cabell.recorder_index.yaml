@@ -161,7 +161,7 @@ not_possible:          # counts are from the even files
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 3601909163
+  rules: 538341760
   half: held
   files: 260
   documents: 89468
@@ -205,7 +205,7 @@ measured:
         checks:
           owners_deed_page: {right: 6, of: 6, unknown: 45, chance: 0.0}
         verdict: links
-        tested_on: &id001 [DEED]
+        tested_on: [DEED]
       TRANSFER_ON_DEATH_DEED:
         documents: 707
         printed: 443
@@ -215,7 +215,7 @@ measured:
         checks:
           owner: {right: 24, of: 24, chance: 0.0}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED]
       LAND_CONTRACT:
         documents: 216
         printed: 54
@@ -225,7 +225,7 @@ measured:
         checks:
           owner: {right: 0, of: 2, unknown: 2, chance: 0.0}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED]
     printed_number_two_districts:
       DEED:
         documents: 14101
@@ -247,7 +247,7 @@ measured:
         checks:
           owners_deed_page: {right: 3, of: 3, unknown: 37, chance: 0.0}
         verdict: links
-        tested_on: &id002 [DEED]
+        tested_on: [DEED]
       TRANSFER_ON_DEATH_DEED:
         documents: 707
         printed: 227
@@ -257,7 +257,7 @@ measured:
         checks:
           owner: {right: 4, of: 4, chance: 0.0}
         verdict: links
-        tested_on: *id002
+        tested_on: [DEED]
       LAND_CONTRACT:
         documents: 216
         printed: 10
@@ -266,7 +266,7 @@ measured:
         no_single_fit: 4
         checks: {}
         verdict: links
-        tested_on: *id002
+        tested_on: [DEED]
     printed_sub:
       DEED:
         documents: 14101
@@ -818,20 +818,26 @@ measured:
     printed_number_two_districts:
       owner: {right: 4, of: 4}
       owners_deed_page: {right: 3, of: 3}
+  several:
+    printed_number: {right: 0, of: 1, verdict: links}
+    printed_number_two_districts: {right: 0, of: 0, verdict: links}
   first_rule:
     RELEASE: {documents: 22632, tied: 1041, cited: 979, owners_deed_page: 10, same_address: 52}
     DEED: {documents: 14101, tied: 12887, list_deed: 8137, owners_deed_page: 3, printed_number: 2957, printed_number_two_districts: 785, printed_sub: 936,
       same_address: 13, same_plat_lot: 56}
     DEED_OF_TRUST: {documents: 11281, tied: 2272, owners_deed_page: 4, same_address: 287, same_plat_lot: 1981}
+    TAX_LIEN_STATE: {documents: 6947, tied: 0}
     COURT_ORDER: {documents: 4163, tied: 547, owners_deed_page: 397, same_address: 146, same_plat_lot: 4}
     ASSIGNMENT: {documents: 3256, tied: 186, cited: 151, same_address: 35}
     STATUTORY_LIEN: {documents: 2237, tied: 28, owners_deed_page: 13, same_address: 15}
     AFFIDAVIT: {documents: 894, tied: 30, owners_deed_page: 27, same_address: 2, same_plat_lot: 1}
+    POWER_OF_ATTORNEY: {documents: 862, tied: 0}
     EASEMENT: {documents: 746, tied: 321, owners_deed_page: 154, printed_number: 52, printed_number_two_districts: 42, printed_sub: 73}
     SUBSTITUTE_TRUSTEE: {documents: 712, tied: 57, cited: 55, owners_deed_page: 1, same_address: 1}
     TRANSFER_ON_DEATH_DEED: {documents: 707, tied: 563, printed_number: 259, printed_number_two_districts: 123, printed_sub: 177, same_plat_lot: 4}
     TRUSTEE_REPORT: {documents: 481, tied: 4, owners_deed_page: 3, same_plat_lot: 1}
     MODIFICATION: {documents: 383, tied: 39, cited: 35, owners_deed_page: 2, same_address: 1, same_plat_lot: 1}
+    TAX_LIEN_FEDERAL: {documents: 361, tied: 0}
     FIXTURE_FILING: {documents: 304, tied: 21, owners_deed_page: 1, same_address: 8, same_plat_lot: 12}
     LAND_CONTRACT: {documents: 216, tied: 85, owners_deed_page: 6, printed_number: 42, printed_number_two_districts: 6, printed_sub: 5, same_address: 8,
       same_plat_lot: 18}
@@ -839,6 +845,7 @@ measured:
     PARTIAL_RELEASE: {documents: 160, tied: 10, same_address: 3, same_plat_lot: 7}
     MECHANICS_LIEN: {documents: 72, tied: 8, owners_deed_page: 5, same_address: 3}
     RESTRICTIVE_COVENANT: {documents: 46, tied: 1, owners_deed_page: 1}
+    EXECUTION: {documents: 35, tied: 0}
     LIS_PENDENS: {documents: 24, tied: 4, owners_deed_page: 3, same_address: 1}
   citations:
     trust_deed_book:
@@ -1035,6 +1042,6 @@ measured:
         found: 2
         several: 0
         checks:
-          same_name: {right: 2, of: 2, chance: 0.0}
-          any_name: {right: 2, of: 2, chance: 0.0}
+          same_name: {right: 2, of: 2, chance: 1.0}
+          any_name: {right: 2, of: 2, chance: 1.0}
         verdict: possible

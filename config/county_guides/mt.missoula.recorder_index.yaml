@@ -92,7 +92,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 889493229
+  rules: 3694775934
   half: held
   files: 60
   documents: 5109
@@ -120,7 +120,7 @@ measured:
         checks:
           section: {right: 17, of: 17, unknown: 25, chance: 0.0}
         verdict: links
-        tested_on: &id001 [STATUTORY_LIEN]
+        tested_on: [STATUTORY_LIEN]
       DEED:
         documents: 1004
         printed: 28
@@ -131,7 +131,7 @@ measured:
           owner: {right: 26, of: 26, unknown: 36, chance: 0.0}
           section: {right: 26, of: 26, unknown: 88, chance: 0.0}
         verdict: links
-        tested_on: *id001
+        tested_on: [STATUTORY_LIEN]
       DEED_OF_TRUST:
         documents: 991
         printed: 79
@@ -142,7 +142,7 @@ measured:
           owner: {right: 96, of: 98, unknown: 12, chance: 0.0}
           section: {right: 33, of: 34, unknown: 216, chance: 0.01}
         verdict: links
-        tested_on: *id001
+        tested_on: [STATUTORY_LIEN]
       SUBSTITUTE_TRUSTEE:
         documents: 348
         printed: 2
@@ -152,7 +152,7 @@ measured:
         checks:
           section: {right: 1, of: 1, unknown: 2, chance: 0.0}
         verdict: links
-        tested_on: *id001
+        tested_on: [STATUTORY_LIEN]
       TRANSFER_ON_DEATH_DEED:
         documents: 93
         printed: 26
@@ -162,7 +162,7 @@ measured:
         checks:
           section: {right: 14, of: 14, unknown: 75, chance: 0.0263}
         verdict: links
-        tested_on: *id001
+        tested_on: [STATUTORY_LIEN]
       HOMESTEAD_DECLARATION:
         documents: 80
         printed: 15
@@ -172,7 +172,7 @@ measured:
         checks:
           section: {right: 6, of: 6, unknown: 37, chance: 0.0}
         verdict: links
-        tested_on: *id001
+        tested_on: [STATUTORY_LIEN]
       EASEMENT:
         documents: 55
         printed: 10
@@ -182,7 +182,7 @@ measured:
         checks:
           section: {right: 37, of: 37, unknown: 49, chance: 0.0}
         verdict: links
-        tested_on: *id001
+        tested_on: [STATUTORY_LIEN]
       ASSIGNMENT:
         documents: 86
         printed: 3
@@ -192,7 +192,7 @@ measured:
         checks:
           section: {right: 1, of: 1, unknown: 6, chance: 0.0}
         verdict: links
-        tested_on: *id001
+        tested_on: [STATUTORY_LIEN]
       AFFIDAVIT:
         documents: 74
         printed: 3
@@ -202,7 +202,7 @@ measured:
         checks:
           section: {right: 1, of: 1, unknown: 7, chance: 0.0}
         verdict: links
-        tested_on: *id001
+        tested_on: [STATUTORY_LIEN]
       MODIFICATION:
         documents: 51
         printed: 3
@@ -212,7 +212,7 @@ measured:
         checks:
           section: {right: 2, of: 2, unknown: 1, chance: 0.0}
         verdict: links
-        tested_on: *id001
+        tested_on: [STATUTORY_LIEN]
       MORTGAGE:
         documents: 34
         printed: 7
@@ -223,7 +223,7 @@ measured:
           owner: {right: 20, of: 21, unknown: 2, chance: 0.0}
           section: {right: 4, of: 5, unknown: 40, chance: 0.0}
         verdict: links
-        tested_on: *id001
+        tested_on: [STATUTORY_LIEN]
       ASSIGNMENT_OF_RENTS:
         documents: 25
         printed: 2
@@ -232,7 +232,7 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: links
-        tested_on: *id001
+        tested_on: [STATUTORY_LIEN]
       RESTRICTIVE_COVENANT:
         documents: 18
         printed: 4
@@ -242,7 +242,7 @@ measured:
         checks:
           section: {right: 5, of: 5, unknown: 6, chance: 0.0}
         verdict: links
-        tested_on: *id001
+        tested_on: [STATUTORY_LIEN]
       SUBORDINATION:
         documents: 15
         printed: 1
@@ -251,7 +251,7 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: links
-        tested_on: *id001
+        tested_on: [STATUTORY_LIEN]
       LEASE:
         documents: 19
         printed: 4
@@ -261,7 +261,7 @@ measured:
         checks:
           section: {right: 5, of: 5, unknown: 1, chance: 0.0}
         verdict: links
-        tested_on: *id001
+        tested_on: [STATUTORY_LIEN]
       MECHANICS_LIEN:
         documents: 14
         printed: 3
@@ -271,7 +271,7 @@ measured:
         checks:
           section: {right: 5, of: 5, unknown: 4, chance: 0.0}
         verdict: links
-        tested_on: *id001
+        tested_on: [STATUTORY_LIEN]
     tax_id:
       STATUTORY_LIEN:
         documents: 59
@@ -351,7 +351,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          section: {right: 3, of: 3, unknown: 4, chance: 0.0}
+          section: {right: 3, of: 3, unknown: 4, chance: 1.0}
           geo_code: {right: 6, of: 6, unknown: 1, chance: 0.0}
         verdict: possible
       ASSIGNMENT:
@@ -435,8 +435,8 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          section: {right: 3, of: 3, unknown: 5, chance: 0.0}
-          geo_code: {right: 3, of: 3, unknown: 5, chance: 0.0}
+          section: {right: 3, of: 3, unknown: 5, chance: 1.0}
+          geo_code: {right: 3, of: 3, unknown: 5, chance: 1.0}
         verdict: possible
       MECHANICS_LIEN:
         documents: 14
@@ -756,7 +756,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          owner: {right: 2, of: 2, chance: 0.0}
+          owner: {right: 2, of: 2, chance: 1.0}
           section: {right: 4, of: 4, chance: 0.0}
         verdict: possible
       ASSIGNMENT_OF_RENTS:
@@ -794,8 +794,8 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          section: {right: 2, of: 2, unknown: 1, chance: 0.0}
-          geo_code: {right: 2, of: 2, unknown: 1, chance: 0.0}
+          section: {right: 2, of: 2, unknown: 1, chance: 1.0}
+          geo_code: {right: 2, of: 2, unknown: 1, chance: 1.0}
         verdict: possible
       MECHANICS_LIEN:
         documents: 14
@@ -818,6 +818,11 @@ measured:
   alone:
     tax_id:
       section: {right: 19, of: 19}
+  several:
+    geo_code: {right: 1, of: 2, verdict: links}
+    tax_id: {right: 0, of: 0, verdict: possible}
+    same_land: {right: 0, of: 0, verdict: possible}
+    same_tract: {right: 0, of: 0, verdict: possible}
   first_rule:
     STATUTORY_LIEN: {documents: 59, tied: 39, geo_code: 36, same_land: 3}
     RELEASE: {documents: 1133, tied: 116, geo_code: 8, same_land: 73, same_tract: 27, tax_id: 8}
@@ -835,6 +840,7 @@ measured:
     MORTGAGE: {documents: 34, tied: 9, geo_code: 7, same_tract: 1, tax_id: 1}
     ASSIGNMENT_OF_RENTS: {documents: 25, tied: 5, geo_code: 2, same_land: 1, tax_id: 2}
     RESTRICTIVE_COVENANT: {documents: 18, tied: 6, geo_code: 4, same_land: 1, tax_id: 1}
+    TAX_LIEN_FEDERAL: {documents: 16, tied: 0}
     SUBORDINATION: {documents: 15, tied: 3, geo_code: 1, same_tract: 1, tax_id: 1}
     LEASE: {documents: 19, tied: 9, geo_code: 4, same_tract: 1, tax_id: 4}
     MECHANICS_LIEN: {documents: 14, tied: 4, geo_code: 3, same_land: 1}

@@ -104,7 +104,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 98031213
+  rules: 1111266053
   half: held
   files: 50
   documents: 17123
@@ -241,7 +241,7 @@ measured:
         checks:
           stored: {right: 48, of: 48, unknown: 778, chance: 0.0}
           printed_number: {right: 459, of: 460, unknown: 366, chance: 0.0}
-        verdict: links
+        verdict: possible
       MORTGAGE:
         documents: 4716
         printed: 1565
@@ -361,7 +361,7 @@ measured:
         checks:
           stored: {right: 149, of: 155, unknown: 1504, chance: 0.0}
           printed_number: {right: 778, of: 781, unknown: 878, chance: 0.0}
-        verdict: links
+        verdict: possible
       MORTGAGE:
         documents: 4716
         printed: 1565
@@ -551,7 +551,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          printed_number: {right: 2, of: 2, chance: 0.0}
+          printed_number: {right: 2, of: 2, chance: 1.0}
         verdict: possible
       MECHANICS_LIEN:
         documents: 49
@@ -591,7 +591,11 @@ measured:
     same_lot:
       owner: {right: 4, of: 5}
     same_lot_once:
-      owner: {right: 19, of: 20}
+      owner: {right: 20, of: 21}
+  several:
+    printed_number: {right: 0, of: 0, verdict: links}
+    same_lot: {right: 0, of: 0, verdict: possible}
+    same_lot_once: {right: 0, of: 0, verdict: possible}
   first_rule:
     RELEASE: {documents: 4827, tied: 1187, same_land: 2, same_lot: 32, same_lot_once: 57, stored: 1096}
     MORTGAGE: {documents: 4716, tied: 1939, printed_number: 1, same_land: 2, same_lot: 18, same_lot_once: 49, stored: 1869}
@@ -601,8 +605,11 @@ measured:
     AFFIDAVIT: {documents: 601, tied: 191, same_land: 1, same_lot_once: 5, stored: 185}
     POWER_OF_ATTORNEY: {documents: 219, tied: 42, same_lot: 3, same_lot_once: 6, stored: 33}
     FIXTURE_FILING: {documents: 58, tied: 14, stored: 14}
+    TAX_LIEN_FEDERAL: {documents: 156, tied: 0}
     PARTIAL_RELEASE: {documents: 150, tied: 32, same_lot: 6, same_lot_once: 5, stored: 21}
     MECHANICS_LIEN: {documents: 49, tied: 17, stored: 17}
     LEASE: {documents: 44, tied: 5, stored: 5}
     LAND_CONTRACT: {documents: 14, tied: 5, stored: 5}
+    LIS_PENDENS: {documents: 25, tied: 0}
+    SUBORDINATION: {documents: 19, tied: 0}
   citations: {}

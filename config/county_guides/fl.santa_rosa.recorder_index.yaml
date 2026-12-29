@@ -153,7 +153,7 @@ not_possible:                      # counts from the 59 tuning days of the sampl
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 4246489941
+  rules: 2261708848
   half: held
   files: 61
   documents: 10075
@@ -828,6 +828,10 @@ measured:
       owner: {right: 19, of: 20}
     same_lot:
       owner: {right: 56, of: 57}
+  several:
+    lot: {right: 0, of: 0, verdict: possible}
+    lot_few: {right: 0, of: 0, verdict: possible}
+    same_lot: {right: 0, of: 0, verdict: possible}
   first_rule:
     DEED: {documents: 2069, tied: 1028, condo_unit: 4, condo_unit_4: 4, list_deed: 126, lot: 868, lot_few: 18, same_lot: 8}
     RELEASE: {documents: 1942, tied: 263, cited: 81, lot: 179, lot_few: 3}
@@ -840,6 +844,7 @@ measured:
     PARTIAL_RELEASE: {documents: 149, tied: 71, lot: 66, lot_few: 5}
     MODIFICATION: {documents: 136, tied: 62, cited: 1, lot: 58, lot_few: 2, same_lot: 1}
     POWER_OF_ATTORNEY: {documents: 126, tied: 43, lot: 41, same_lot: 2}
+    COURT_ORDER: {documents: 55, tied: 0}
     LIS_PENDENS: {documents: 112, tied: 49, lot: 48, same_lot: 1}
     LEASE: {documents: 23, tied: 9, condo_unit: 4, condo_unit_4: 2, lot: 3}
     LAND_CONTRACT: {documents: 9, tied: 6, lot: 6}

@@ -193,7 +193,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 2968162353
+  rules: 2114450445
   half: held
   files: 66
   documents: 54538
@@ -1466,7 +1466,7 @@ measured:
           section_unit: {right: 382, of: 389, unknown: 578, chance: 0.0}
           unit_no_dot: {right: 26, of: 26, unknown: 941, chance: 0.0}
           section_unit_no_dot: {right: 26, of: 26, unknown: 941, chance: 0.0}
-        verdict: links
+        verdict: possible
       AFFIDAVIT:
         documents: 3516
         printed: 212
@@ -1479,7 +1479,7 @@ measured:
           section_unit: {right: 296, of: 296, unknown: 369, chance: 0.0}
           unit_no_dot: {right: 6, of: 6, unknown: 659, chance: 0.0}
           section_unit_no_dot: {right: 8, of: 8, unknown: 657, chance: 0.0}
-        verdict: links
+        verdict: possible
       JUDGMENT_LIEN:
         documents: 1964
         printed: 2
@@ -1613,7 +1613,7 @@ measured:
         no_single_fit: 5
         checks:
           lot: {right: 7349, of: 7349, unknown: 32, chance: 0.0}
-        verdict: links
+        verdict: possible
       MORTGAGE:
         documents: 7035
         printed: 5638
@@ -1632,7 +1632,7 @@ measured:
         no_single_fit: 4
         checks:
           lot: {right: 4915, of: 4916, unknown: 35, chance: 0.0}
-        verdict: links
+        verdict: possible
       JUDGMENT_LIEN:
         documents: 1964
         printed: 6
@@ -1651,7 +1651,7 @@ measured:
         checks:
           owner: {right: 383, of: 393, unknown: 120, chance: 0.0}
           lot: {right: 1788, of: 1789, unknown: 3, chance: 0.0}
-        verdict: links
+        verdict: possible
       ASSIGNMENT:
         documents: 1145
         printed: 244
@@ -1660,7 +1660,7 @@ measured:
         no_single_fit: 0
         checks:
           lot: {right: 624, of: 624, unknown: 15, chance: 0.0}
-        verdict: links
+        verdict: possible
       FIXTURE_FILING:
         documents: 525
         printed: 335
@@ -1670,7 +1670,7 @@ measured:
         checks:
           owner: {right: 237, of: 248, unknown: 116, chance: 0.0}
           lot: {right: 1096, of: 1097, unknown: 3, chance: 0.0}
-        verdict: links
+        verdict: possible
       MODIFICATION:
         documents: 396
         printed: 262
@@ -1680,7 +1680,7 @@ measured:
         checks:
           owner: {right: 108, of: 113, unknown: 39, chance: 0.0}
           lot: {right: 667, of: 667, unknown: 2, chance: 0.0}
-        verdict: links
+        verdict: possible
       LIS_PENDENS:
         documents: 287
         printed: 211
@@ -1689,7 +1689,7 @@ measured:
         no_single_fit: 0
         checks:
           lot: {right: 744, of: 744, unknown: 1, chance: 0.0}
-        verdict: links
+        verdict: possible
       COURT_ORDER:
         documents: 317
         printed: 7
@@ -1707,7 +1707,7 @@ measured:
         no_single_fit: 0
         checks:
           lot: {right: 433, of: 433, unknown: 1, chance: 0.0}
-        verdict: links
+        verdict: possible
       EASEMENT:
         documents: 153
         printed: 14
@@ -1725,7 +1725,7 @@ measured:
         no_single_fit: 0
         checks:
           lot: {right: 433, of: 433, unknown: 13, chance: 0.0}
-        verdict: links
+        verdict: possible
       SUBORDINATION:
         documents: 77
         printed: 40
@@ -1843,10 +1843,13 @@ measured:
         checks: {}
         verdict: possible
   alone:
-    same_unit:
-      owner: {right: 14, of: 16}
     same_plat_lot:
       owner: {right: 14, of: 14}
+  several:
+    lot: {right: 0, of: 0, verdict: possible}
+    unit: {right: 0, of: 0, verdict: possible}
+    unit_is_lot: {right: 0, of: 0, verdict: possible}
+    same_plat_lot: {right: 0, of: 0, verdict: possible}
   first_rule:
     DEED: {documents: 9854, tied: 8289, list_deed: 761, lot: 6002, part_lot: 262, part_lot_numbered: 46, same_plat_lot: 27, same_unit: 20, section_parcel: 139,
       section_parcel_with_lot: 7, section_pcl: 2, section_unit: 396, section_unit_no_dot: 72, unit: 347, unit_is_lot: 136, unit_no_dot: 72}

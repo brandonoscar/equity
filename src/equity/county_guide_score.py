@@ -19,7 +19,8 @@ Each check looks at documents one rule tied to exactly one parcel:
                (owners_as_of, else the day it was read). right: one of its names is on it (on a
                deed, the buyer), or they sold the parcel later, or the same day by another deed:
                one that the county's own list prints for it, or whose buyer is the owner on the
-               list (or sold it on in the same way). A writ or a statutory
+               list (or sold it on in the same way). For a rule on a second list
+               (`same_paper`), not a deed that only such a list puts there. A writ or a statutory
                lien may name the owner of the tax year, so there a sale since January 1 of the
                year before counts too. wrong: they are
                on another parcel of the county and not on this one. unknown: on no parcel (the
@@ -48,13 +49,14 @@ found:
   amount       the guide's `amount` pattern reads the same amount on both
 
 `chance` is the share right after shuffling the parcels (or the papers found) among the same
-documents. A rule is `links` for a document type with 150 or more checked documents and at least
-98% right on one check, no check of that size under 95% and none of 20 or more under 90%, after
-taking off what chance alone would give. Otherwise `possible`. A rule that reads the county's own
-parcel number reads it the same way on every type: once it passes on one type it is `links` for
-the others too (`tested_on`), but not for a type with a check of its own: 150 or more papers, or
-20 or more that are right less than 95 times in 100. A learned rule is no better than its
-teacher: the check by a rule above it counts for it only when that rule passed itself.
+documents; 1 when all are on one parcel. A rule is `links` for a document type with 150 or more
+checked documents and at least 98% right on one check, no check of that size under 95% and none of
+20 or more under 90%, after taking off what chance alone would give. Otherwise `possible`. A rule
+that reads the county's own parcel number reads it the same way on every type: once it passes on
+one type it is `links` for the others too (`tested_on`), but not for a type with a check of its
+own: 150 or more papers, 20 or more that are right less than 95 times in 100, or 5 or more that are
+mostly wrong. A learned rule is no better than its teacher: the check by a rule above it counts for
+it only when that rule passed itself, for that type.
 
 The documents that no rule above ties are the ones a rule adds, so they are checked by themselves
 too (`alone`), for each type that passed and for those types together: with under 95% of 150 or
@@ -73,7 +75,7 @@ from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import date
-from functools import cache
+from functools import cache, partial
 from pathlib import Path
 from typing import Any
 
@@ -111,6 +113,7 @@ from equity.county_guides import (
     rules_no,
     tidy,
 )
+from equity.deed_links import BY_DEED
 from equity.schema.clock import system_clock
 
 __all__ = ["MANY", "Name", "Scorer", "list_day", "same", "save", "tally", "words"]
@@ -119,6 +122,7 @@ MARK = "# --- written by equity.county_guide_score; do not edit below this line 
 RIGHT = 0.98
 CLEARLY_LOW = 0.90  # a check too small to pass a rule still fails it when this few are right
 WINDOW_DAYS = 183  # the older the document, the more often the land was sold since
+FEW = 5  # a check this small still says no when most are wrong
 MIN_DOCS = 20  # a document type with fewer documents is not reported
 # The borrower of a loan just paid off has often just sold the land, so the owner list cannot
 # test a release. A deed is right when the list names its buyer, or still names its seller.
@@ -147,6 +151,10 @@ class Tally:
         return {**out, "chance": round(self.chance, 4)}
 
 
+def after_chance(right: int, of: int, chance: float) -> float:
+    return (right / of - chance) / (1 - chance) if of and chance < 1 else 0.0
+
+
 @dataclass
 class Verdict:
     """`links` when one check of 150 or more says at least 98 in 100, none of that size says
@@ -158,7 +166,7 @@ class Verdict:
 
     def add(self, t: Tally, proves: bool = True) -> None:
         """`proves` False: the check can fail the rule but not pass it."""
-        share = (t.right / t.n - t.chance) / (1 - t.chance) if t.n and t.chance < 1 else 0.0
+        share = after_chance(t.right, t.n, t.chance)
         if t.n >= ENOUGH:
             self.good = self.good or (proves and share >= RIGHT)
         if t.n >= MIN_DOCS:
@@ -193,7 +201,8 @@ def tally(pairs: Sequence[tuple[Doc, str]], judge: Judge, rounds: int = 3) -> Ta
             if own != parcel:
                 n += 1
                 hits += judge(doc, parcel) is True
-    t.chance = hits / n if n else 0.0
+    # all on one parcel: nothing tells them from chance
+    t.chance = hits / n if n else float(len(used) > 1)
     return t
 
 
@@ -236,8 +245,9 @@ class Scorer:
     def _find_sales(self) -> None:
         """Who sold each parcel, and when, by deeds that something besides the printed text puts
         on it: the county's own list prints the deed for the parcel, or the deed's buyer is the
-        parcel's owner on the list, or is the seller of a later deed of this kind."""
-        self.sold: dict[str, list[tuple[date, list[Name], str]]] = defaultdict(list)
+        parcel's owner on the list, or is the seller of a later deed of this kind. The last field
+        says that only a second list (`same_paper`) puts the deed there: no proof for that list."""
+        self.sold: dict[str, list[tuple[date, list[Name], str, bool]]] = defaultdict(list)
         lists = [r for r in self.guide.ties if r.kind == "same_paper"]
         deeds = [d for d in self.ties.docs if d.doc_type == "DEED"]
         for d in sorted(deeds, key=lambda d: (d.recorded_on, d.uid), reverse=True):
@@ -247,21 +257,24 @@ class Scorer:
                 if self.ties.alone(place) and place
                 else set()
             )
-            on |= {p for r in lists for p in self.result(r, d).parcels}
-            got = self.first(d)[1].parcels
-            if len(got) == 1 and self.held(got[0], self.side(d), d.recorded_on, d.uid):
+            rule, tied = self.first(d)
+            got, own = tied.parcels, rule is not None and rule.kind == "same_paper"
+            if len(got) == 1 and self.held(got[0], self.side(d), d.recorded_on, d.uid, own):
                 on.add(got[0])
+            listed = {p for r in lists for p in self.result(r, d).parcels}
             sellers = [words(n) for n in self.names.get(d.uid, {}).get("grantor", [])]
-            for p in on if sellers else ():
-                self.sold[p].append((d.recorded_on, sellers, d.uid))
+            for p in on | listed if sellers else ():
+                self.sold[p].append((d.recorded_on, sellers, d.uid, p not in on))
 
-    def held(self, parcel: str, names: Sequence[Name], day: date, by: str) -> bool:
+    def held(self, parcel: str, names: Sequence[Name], day: date, by: str,
+             own: bool = False) -> bool:  # fmt: skip
         """The list has one of these names on the parcel, or they sold it after that day, or on
-        that day by another deed than this one (`by`)."""
+        that day by another deed than this one (`by`). `own`: for a rule on a second list, whose
+        own word on a later deed does not count."""
         return self.owners.has(parcel, names) or any(
-            (day < sold or (day == sold and by != deed))
+            (day < sold or (day == sold and by != deed)) and not (own and only_listed)
             and any(same(n, o) for n in names for o in sellers)
-            for sold, sellers, deed in self.sold.get(parcel, ()))  # fmt: skip
+            for sold, sellers, deed, only_listed in self.sold.get(parcel, ()))  # fmt: skip
 
     def in_window(self, doc: Doc) -> bool:
         return self.as_of is not None and (
@@ -269,7 +282,7 @@ class Scorer:
 
     # --- the checks
 
-    def judge_owner(self, doc: Doc, parcel: str) -> bool | None:
+    def judge_owner(self, doc: Doc, parcel: str, own: bool = False) -> bool | None:
         names = self.side(doc)
         listed = self.owners.of.get(parcel)
         if not listed or doc.doc_type in _NO_OWNER_CHECK:
@@ -280,7 +293,7 @@ class Scorer:
         day = doc.recorded_on
         if doc.doc_type in _LAST_YEARS_OWNER:
             day = date(day.year - 2, 12, 31)  # sold on or after January 1 of the year before
-        if self.held(parcel, names, day, doc.uid):
+        if self.held(parcel, names, day, doc.uid, own):
             return True
         sellers = self.names[doc.uid].get("grantor", []) if doc.doc_type == "DEED" else []
         if self.owners.has(parcel, map(words, sellers)):
@@ -325,7 +338,8 @@ class Scorer:
         return judge
 
     def checks(self, rule: Rule) -> list[tuple[str, Judge]]:
-        out: list[tuple[str, Judge]] = [("owner", self.judge_owner)]
+        out: list[tuple[str, Judge]] = [
+            ("owner", partial(self.judge_owner, own=rule.kind == "same_paper"))]  # fmt: skip
         if "deed" not in rule.facts:
             out.append(("deed", self.judge_deed))
         out += [(c.id, self.judge_key(c)) for c in self.guide.checks]
@@ -355,7 +369,7 @@ class Scorer:
             "citations": {},
         }  # fmt: skip
         self.wrong: dict[tuple[str, str, str], list[str]] = {}
-        self.proven: set[str] = set()  # rules that passed for some type, in the guide's order
+        self.proven: set[tuple[str, str]] = set()  # a rule above and a type it passed for
         for rule in self.guide.ties:
             got = {t: row for t, ds in kinds.items() if (row := self._rule_row(rule, t, ds))}
             if rule.kind == "number" and rule.facts == {"number"} and not rule.reads_lot:
@@ -363,16 +377,17 @@ class Scorer:
             alone = self._alone(rule, got, kinds) if rule is not self.guide.ties[0] else {}
             if alone:
                 out["alone"][rule.id] = alone
-            if any(row["verdict"] == "links" for row in got.values()):
-                self.proven.add(rule.id)
-                if rule.method(True):
-                    out["several"][rule.id] = self._several(rule, got, kinds)
+            _uncarry(got)
+            passed = {(rule.id, t) for t, row in got.items() if row["verdict"] == "links"}
+            self.proven |= passed
+            if passed and rule.method(True):
+                out["several"][rule.id] = self._several(rule, got, kinds)
             if got:
                 out["ties"][rule.id] = got
         for t, ds in kinds.items():
             firsts = [self.first(d)[0] for d in ds if self.in_spread(d)]
             tied = Counter(r.id for r in firsts if r)
-            if tied:
+            if firsts:
                 out["first_rule"][t] = {"documents": len(firsts), "tied": sum(tied.values()),
                                         **dict(sorted(tied.items()))}  # fmt: skip
         for c in self.guide.citations:
@@ -396,7 +411,8 @@ class Scorer:
         checks: dict[str, Any] = {}
         verdict = Verdict()
         above = self.guide.ties[: self.guide.ties.index(rule)] if rule.kind in LEARNED else ()
-        taught = {r.id for r in above} - self.proven  # unproven teachers: they repeat themselves
+        # teachers that did not pass for this type: they repeat themselves
+        taught = {r.id for r in above if (r.id, t) not in self.proven}
         for name, result in self._judged(rule, one):
             checks[name] = result.row()
             self.wrong[(rule.id, t, name)] = result.wrong_docs
@@ -423,7 +439,9 @@ class Scorer:
         rule on the list's last deed the owner check leaves deeds out: a deed of the last months
         that is no parcel's last deed is seldom a sale, and older ones, which are, it cannot see."""
         above = self.guide.ties[: self.guide.ties.index(rule)]
-        deeds = not any("deed" in r.facts for r in above)
+        stored = {m for d in self.ties.docs for m, _ in d.stored} & BY_DEED
+        deeds = not any(stored & (r.methods or stored) if r.kind == "stored" else "deed" in r.facts
+                        for r in above)  # fmt: skip
         mine = {t: [(d, got.parcels[0]) for d in kinds[t] for r, got in (self.first(d),)
                     if r is rule and len(got.parcels) == 1]
                 for t, row in rows.items() if row["verdict"] == "links"}  # fmt: skip
@@ -450,7 +468,7 @@ class Scorer:
                   for d in kinds[kind] if self.in_window(d)):  # fmt: skip
             first, got = self.first(d)
             if first is rule and len(got.parcels) > 1:
-                said = {self.judge_owner(d, p) for p in got.parcels}
+                said = {self.judge_owner(d, p, rule.kind == "same_paper") for p in got.parcels}
                 t.wrong += False in said
                 t.right += True in said and False not in said
         verdict = Verdict()
@@ -509,24 +527,43 @@ class Scorer:
         return [n for n in got if n.text and n not in self._common]
 
 
+def _decides(c: Mapping[str, Any]) -> bool:
+    """A check big enough, or bad enough, that a type must pass by itself."""
+    share = after_chance(c["right"], c["of"], c["chance"])
+    return (c["of"] >= ENOUGH or (c["of"] >= MIN_DOCS and share < NEVER_UNDER)
+            or (c["of"] >= FEW and share < 0.5))  # fmt: skip
+
+
 def _carry(rows: Mapping[str, dict[str, Any]]) -> None:
     """The county's own parcel number is read in the same way on every type of document, so a
     type without a check of its own takes the verdict of the types that passed (`tested_on`).
-    Not one that was checked itself: on 150 or more papers, or on 20 or more that are right less
-    than 95 times in 100."""
+    Not one that was checked itself: on 150 or more papers, on 20 or more that are right less than
+    95 times in 100, or on 5 or more that are wrong more often than right."""
     passed = [t for t, row in rows.items() if row["verdict"] == "links"]
     for t, row in rows.items():
-        own = any(c["of"] >= ENOUGH or (c["of"] >= MIN_DOCS and c["right"] < NEVER_UNDER * c["of"])
-                  for c in row["checks"].values())  # fmt: skip
-        if passed and t not in passed and not own:
+        if passed and t not in passed and not any(map(_decides, row["checks"].values())):
             row |= {"verdict": "links", "tested_on": passed}
 
 
-def save(path: Path, report: Mapping[str, Any], on: date) -> Path:
+def _uncarry(rows: Mapping[str, dict[str, Any]]) -> None:
+    """A type that a rule passed for on the word of others falls with the last of them."""
+    for row in rows.values():
+        if "tested_on" in row:
+            row["tested_on"] = [t for t in row["tested_on"] if rows[t]["verdict"] == "links"]
+            if not row["tested_on"]:
+                row["verdict"] = "possible"
+                del row["tested_on"]
+
+
+def save(path: Path, report: Mapping[str, Any], on: date, rules: int | None = None) -> Path:
     """The figures under the guide, with the number of the rules they were measured with
-    (rules_no): once a rule changes they are no longer its figures, and `run` writes nothing."""
+    (rules_no): once a rule changes they are no longer its figures, and `run` writes nothing.
+    `rules`: the number when the scoring began; a guide edited since then keeps its old figures."""
     text = path.read_text().split(MARK)[0].rstrip()
-    rules = rules_no(yaml.safe_load(path.read_text()))
+    now = rules_no(yaml.safe_load(path.read_text()))
+    if rules is not None and rules != now:
+        raise SystemExit(f"{path.name} was edited while it was scored: score it again")
+    rules = now
     body = yaml.safe_dump({"measured": {"on": on, "rules": rules, **report}}, sort_keys=False,
                           default_flow_style=None, width=150)  # fmt: skip
     path.write_text(f"{text}\n\n{MARK}\n{body}")
@@ -647,6 +684,7 @@ def main(argv: list[str]) -> int:
     spread = json.loads(args.shares_from.read_text()) if args.shares_from else None
     path = args.guide or path_of(args.source)
     guide = parse(yaml.safe_load(path.read_text())) if args.guide else load(args.source)
+    rules = rules_no(yaml.safe_load(path.read_text()))
     s = Scorer(con, args.lake, guide, args.half, spread)
     report = s.report()
     for line in lines(report):
@@ -654,7 +692,7 @@ def main(argv: list[str]) -> int:
     if args.show:
         show(s, args.show, args.limit)
     if args.save:
-        print(f"saved in {save(path, report, system_clock().date())}")
+        print(f"saved in {save(path, report, system_clock().date(), rules)}")
     return 0
 
 

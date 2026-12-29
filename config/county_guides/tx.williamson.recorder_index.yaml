@@ -72,7 +72,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 3668117813
+  rules: 89682354
   half: held
   files: 40
   documents: 18986
@@ -335,6 +335,9 @@ measured:
   alone:
     same_lot:
       town: {right: 155, of: 155}
+  several:
+    transfers_list: {right: 0, of: 0, verdict: links}
+    same_lot: {right: 0, of: 0, verdict: possible}
   first_rule:
     RELEASE: {documents: 4293, tied: 161, cited_paper: 6, same_lot: 151, same_tract: 4}
     DEED_OF_TRUST: {documents: 3735, tied: 1954, same_lot: 1924, same_tract: 30}
@@ -343,7 +346,10 @@ measured:
     PARTIAL_RELEASE: {documents: 734, tied: 213, same_lot: 212, same_tract: 1}
     ASSIGNMENT: {documents: 520, tied: 36, cited_paper: 4, same_lot: 30, same_tract: 2}
     POWER_OF_ATTORNEY: {documents: 224, tied: 108, same_lot: 107, same_tract: 1}
+    ABSTRACT_OF_JUDGMENT: {documents: 158, tied: 0}
     MODIFICATION: {documents: 140, tied: 1, same_lot: 1}
+    TAX_LIEN_FEDERAL: {documents: 109, tied: 0}
+    TAX_LIEN_STATE: {documents: 92, tied: 0}
     MECHANICS_LIEN: {documents: 79, tied: 6, same_lot: 5, same_tract: 1}
     SUBORDINATION: {documents: 42, tied: 11, same_lot: 11}
     EXTENSION: {documents: 38, tied: 2, same_lot: 2}

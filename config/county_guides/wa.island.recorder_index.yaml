@@ -75,7 +75,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 493500934
+  rules: 2106405637
   half: held
   files: 61
   documents: 4803
@@ -115,7 +115,7 @@ measured:
           printed_block_lot: {right: 8, of: 8, unknown: 7, chance: 0.0}
           printed_section: {right: 4, of: 5, unknown: 10, chance: 0.0}
         verdict: links
-        tested_on: &id001 [DEED_OF_TRUST, DEED]
+        tested_on: [DEED_OF_TRUST, DEED]
       SUBSTITUTE_TRUSTEE:
         documents: 567
         printed: 1
@@ -126,7 +126,7 @@ measured:
           printed_block_lot: {right: 1, of: 1, unknown: 3, chance: 0.0}
           printed_section: {right: 1, of: 2, unknown: 2, chance: 0.0}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED_OF_TRUST, DEED]
       ASSIGNMENT:
         documents: 90
         printed: 3
@@ -136,7 +136,7 @@ measured:
         checks:
           printed_block_lot: {right: 1, of: 1, unknown: 2, chance: 0.0}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED_OF_TRUST, DEED]
       POWER_OF_ATTORNEY:
         documents: 72
         printed: 54
@@ -147,7 +147,7 @@ measured:
           printed_block_lot: {right: 50, of: 52, unknown: 20, chance: 0.0066}
           printed_section: {right: 19, of: 19, unknown: 53, chance: 0.0}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED_OF_TRUST, DEED]
       EASEMENT:
         documents: 77
         printed: 76
@@ -158,7 +158,7 @@ measured:
           printed_block_lot: {right: 14, of: 14, unknown: 55, chance: 0.0}
           printed_section: {right: 47, of: 48, unknown: 21, chance: 0.0}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED_OF_TRUST, DEED]
       AFFIDAVIT:
         documents: 61
         printed: 50
@@ -169,7 +169,7 @@ measured:
           printed_block_lot: {right: 40, of: 40, unknown: 26, chance: 0.0}
           printed_section: {right: 21, of: 21, unknown: 45, chance: 0.0323}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED_OF_TRUST, DEED]
       SUBORDINATION:
         documents: 31
         printed: 17
@@ -180,7 +180,7 @@ measured:
           printed_block_lot: {right: 2, of: 2, unknown: 11, chance: 0.0}
           printed_section: {right: 7, of: 7, unknown: 6, chance: 0.1579}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED_OF_TRUST, DEED]
       RESTRICTIVE_COVENANT:
         documents: 28
         printed: 25
@@ -191,7 +191,7 @@ measured:
           printed_block_lot: {right: 12, of: 12, unknown: 14, chance: 0.0}
           printed_section: {right: 9, of: 9, unknown: 17, chance: 0.0}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED_OF_TRUST, DEED]
       TRANSFER_ON_DEATH_DEED:
         documents: 18
         printed: 18
@@ -202,7 +202,7 @@ measured:
           printed_block_lot: {right: 17, of: 17, unknown: 10, chance: 0.0196}
           printed_section: {right: 8, of: 8, unknown: 19, chance: 0.0}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED_OF_TRUST, DEED]
       NOTICE_OF_SALE:
         documents: 19
         printed: 17
@@ -213,7 +213,7 @@ measured:
           printed_block_lot: {right: 12, of: 12, unknown: 5, chance: 0.0}
           printed_section: {right: 3, of: 3, unknown: 14, chance: 0.0}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED_OF_TRUST, DEED]
     cited_loan:
       RELEASE:
         documents: 718
@@ -253,6 +253,8 @@ measured:
           printed_number: {right: 3, of: 3, unknown: 10, chance: 0.0}
         verdict: possible
   alone: {}
+  several:
+    printed_number: {right: 0, of: 0, verdict: links}
   first_rule:
     DEED_OF_TRUST: {documents: 1200, tied: 1157, printed_number: 1157}
     DEED: {documents: 1020, tied: 982, printed_number: 982}

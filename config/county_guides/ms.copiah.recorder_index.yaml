@@ -61,7 +61,10 @@ checks:
 # Counts below: 878 documents of 59 days spread over ten years (even files), unless noted.
 not_possible:
   - what: the parcel of a deed by the owner list's last deed
-    why: the statewide list prints no deed book and page for this county, on 0 of its 22,395 owner rows
+    why: >-
+      not yet. Our stored copy of the statewide list has no deed book and page for this county, on 0 of 22,395 owner rows: it
+      was read on 2026-11-20, before the field was kept (deed_ref in config/states/ms.yaml). By the note
+      there all of the state's books for this county carry a letter, which its reading pattern leaves out
   - what: land printed as a section alone
     why: "443 papers, among them 167 of 238 deeds and 109 of 146 deeds of trust: a section holds many parcels"
   - what: land printed as a plat and a lot
@@ -72,7 +75,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 3173273233
+  rules: 2519894660
   half: held
   files: 61
   documents: 949
@@ -93,6 +96,16 @@ measured:
           township: {right: 159, of: 163, unknown: 604, chance: 0.1663}
         verdict: links
   alone: {}
+  several:
+    printed_number: {right: 0, of: 0, verdict: links}
   first_rule:
     RELEASE: {documents: 163, tied: 116, printed_number: 116}
+    DEED: {documents: 256, tied: 0}
+    DEED_OF_TRUST: {documents: 144, tied: 0}
+    POWER_OF_ATTORNEY: {documents: 20, tied: 0}
+    EASEMENT: {documents: 24, tied: 0}
+    AFFIDAVIT: {documents: 13, tied: 0}
+    SUBSTITUTE_TRUSTEE: {documents: 5, tied: 0}
+    LEASE: {documents: 14, tied: 0}
+    TAX_LIEN_FEDERAL: {documents: 13, tied: 0}
   citations: {}

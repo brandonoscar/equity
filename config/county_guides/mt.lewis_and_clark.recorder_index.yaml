@@ -83,7 +83,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 3056772946
+  rules: 1148618559
   half: held
   files: 59
   documents: 3989
@@ -318,7 +318,7 @@ measured:
         no_single_fit: 0
         checks:
           section: {right: 1, of: 1, unknown: 7, chance: 0.0}
-          geo_code: {right: 2, of: 2, unknown: 6, chance: 0.0}
+          geo_code: {right: 2, of: 2, unknown: 6, chance: 1.0}
         verdict: possible
       SUBORDINATION:
         documents: 10
@@ -563,6 +563,7 @@ measured:
           same_tract: {right: 1, of: 1, chance: 0.0}
         verdict: possible
   alone: {}
+  several: {}
   first_rule:
     MORTGAGE: {documents: 826, tied: 153, geo_code: 112, same_land: 33, same_tract: 8}
     DEED: {documents: 749, tied: 63, geo_code: 6, same_land: 49, same_tract: 8}
@@ -571,11 +572,17 @@ measured:
     RELEASE: {documents: 132, tied: 11, geo_code: 4, same_land: 7}
     ASSIGNMENT: {documents: 85, tied: 22, geo_code: 18, same_land: 4}
     AFFIDAVIT: {documents: 93, tied: 5, geo_code: 1, same_land: 4}
+    TRANSFER_ON_DEATH_DEED: {documents: 59, tied: 0}
     POWER_OF_ATTORNEY: {documents: 52, tied: 3, same_land: 3}
     EASEMENT: {documents: 35, tied: 2, geo_code: 1, same_tract: 1}
+    PARTIAL_RELEASE: {documents: 21, tied: 0}
     MODIFICATION: {documents: 32, tied: 2, geo_code: 1, same_tract: 1}
+    RESTRICTIVE_COVENANT: {documents: 21, tied: 0}
     NOTICE_OF_SALE: {documents: 18, tied: 3, geo_code: 1, same_land: 2}
+    SUBORDINATION: {documents: 10, tied: 0}
     LEASE: {documents: 5, tied: 2, geo_code: 2}
+    TAX_LIEN_FEDERAL: {documents: 2, tied: 0}
+    LIS_PENDENS: {documents: 2, tied: 0}
   citations:
     stored:
       SUBSTITUTE_TRUSTEE:

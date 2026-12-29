@@ -45,15 +45,17 @@ over 150 or more held-out checks), and nothing else, on this machine only:
       holds is not repeated. Left out (`_against`), because a loan that is wrongly paid off
       looks like equity:
         * a release that names less land than the loan: the loan is on a parcel, or prints a
-          number, that the release does not; or the release speaks of a part of a parcel
+          number or a lot, that the release does not; or the release speaks of a part of a parcel
         * a partial release without one whole parcel of its own, or whose parcel is not the
           loan's
-        * any paper that has parcels, none of which is the cited paper's
+        * any paper on other land than the cited one: no parcel in common or, where one of the
+          two has none that is known, no number or lot
         * a pair whose owner sides have no name in common, where the held-out check by names
           passed for that kind of paper
 
 What was measured is what runs: the figures carry the number of the rules they were measured
-with (`rules_no`), and a guide whose rules changed since writes nothing until it is scored again.
+with (`rules_no`; the order of a guide's keys counts). A guide without figures, or whose rules
+changed since, is not run: the county keeps the links it has until the guide is scored again.
 
 No rows, no file. The rows of a finished build are counted in its _counts.json. A county whose
 files are not all here (every table its rules read, of each source; lake_sync pull-state brings
@@ -71,6 +73,7 @@ import hashlib
 import json
 import re
 import sys
+import tempfile
 from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass, field
@@ -83,7 +86,7 @@ import duckdb
 import yaml
 
 from equity.config import CONFIG_DIR
-from equity.deed_links import PROVENANCE, _current, write_batches
+from equity.deed_links import BY_DEED, PROVENANCE, _current, count_links, write_batches
 from equity.matching.review import WORDS
 from equity.ref_links import _absent
 from equity.schema.enums import DOC_TYPES
@@ -95,7 +98,8 @@ METHODS = {"number": "index_parcel_id", "same_paper": "assessor_deed_ref"}  # ki
 LOT_METHOD = "legal_desc_rule"  # a lot read out of the legal text, once the owner approves it
 LOT_RULE = "lot_rule.yaml"  # where the owner approves it
 REF_METHOD = "notation"
-READER = 2  # raised when the same guide is read in another way: every guide is scored again
+NOT_SCORED = "no figures yet, or of other rules than it has now; score it"
+READER = 3  # raised when guides are read or judged in another way: every one is scored again
 ENOUGH, NEVER_UNDER = 150, 0.95  # papers in a check that decides; under this share it fails
 YEAR = 366  # days between our date of a paper and the second source's
 KINDS = ("number", "stored", "list_deed", "same_paper", "same_lot", "lot_in_number", "cited")
@@ -425,8 +429,7 @@ class Rule:
             return frozenset({self.fact})
         if self.kind == "number" and self.roll:
             return frozenset(_FACT[f.source] for f in self.roll.fields)
-        by_deed = {"book_page_xref", "assessor_deed_ref"}
-        if self.kind == "stored" and not (self.methods and self.methods <= by_deed):
+        if self.kind == "stored" and not (self.methods and self.methods <= BY_DEED):
             return frozenset({"number", "deed"})  # links that nothing says were read otherwise
         return frozenset({"lot" if self.kind in LEARNED else "deed"})
 
@@ -469,7 +472,7 @@ class Guide:
     ref_links: dict[str, frozenset[str]] = field(default_factory=dict)  # citation id -> same
     by_name: dict[str, frozenset[str]] = field(default_factory=dict)  # same: names were tested
     several: frozenset[str] = frozenset()  # rules whose documents on several parcels are written
-    stale: bool = False  # it has figures, but of other rules: nothing passes
+    stale: bool = False  # it has no figures, or figures of other rules: nothing passes
 
     def owner_roles(self, doc: Doc) -> tuple[str, ...]:
         return (self.sides.get(doc.raw) or self.sides.get(doc.doc_type)
@@ -553,8 +556,9 @@ def _citation(where: str, d: Any, tables: Mapping[str, Mapping[str, str]]) -> Ci
 
 
 def rules_no(data: Mapping[str, Any]) -> int:
-    """A number for what the guide says about reading and tying: it changes when a rule does,
-    not when a remark (`why`), `not_possible` or the figures do."""
+    """A number for what the guide says about reading and tying: it changes when a rule does or
+    moves (fields are read in the order they are written), not when a remark (`why`),
+    `not_possible` or the figures do."""
 
     def said(x: Any) -> Any:
         if isinstance(x, dict):
@@ -562,7 +566,7 @@ def rules_no(data: Mapping[str, Any]) -> int:
         return [said(v) for v in x] if isinstance(x, list) else x
 
     rules = {k: v for k, v in data.items() if k not in ("measured", "not_possible")}
-    text = json.dumps([READER, said(rules)], sort_keys=True, default=str)
+    text = json.dumps([READER, said(rules)], default=str)
     return int(hashlib.sha256(text.encode()).hexdigest()[:8], 16)
 
 
@@ -614,7 +618,7 @@ def parse(data: Any) -> Guide:
         sides[str(k)] = tuple(str(x) for x in v)
     names = _keys("names", data.get("names") or {}, ("split", "skip"))
     measured = data.get("measured") or {}
-    stale = bool(measured) and measured.get("rules") != rules_no(data)
+    stale = measured.get("rules") != rules_no(data)
     passed = [{str(rid): frozenset(t for t, m in types.items()
                                    if m.get("verdict") == "links" and not stale)
                for rid, types in (measured.get(part) or {}).items()}
@@ -908,7 +912,7 @@ class Result:
     parcels: tuple[str, ...] = ()
     read: int = 0  # keys the document prints
     several: int = 0  # keys that fit more than one parcel, or whose teachers disagree
-    part: bool = False
+    parts: frozenset[str] = frozenset()  # the parcels it names a part of
     keys: tuple[str, ...] = ()  # the key of each parcel
 
 
@@ -917,8 +921,9 @@ class Land:
     """What one document says about its own land."""
 
     parcels: frozenset[str]  # of the first rule that ties it, and the links it has
-    printed: dict[str, frozenset[str]]  # a `number` rule -> the keys it reads, listed or not
+    printed: dict[str, frozenset[str]]  # a rule that reads the text -> its keys, listed or not
     part: bool  # a part of a parcel
+    unlisted: bool = False  # it prints several keys and one is no parcel's: it is on more land
 
 
 OwnerParcels = Callable[["Doc"], Iterable[str]]
@@ -1012,7 +1017,7 @@ class Ties:
         if rule.kind == "stored":
             got = [p for m, p in doc.stored if not rule.methods or m in rule.methods]
             on_list = tuple(p for p in got if p in self.roll.rows)
-            return Result(on_list, len(got), 0, False, on_list)
+            return Result(on_list, len(got), 0, frozenset(), on_list)
         if rule.kind == "list_deed":
             return self._list_deed(rule, doc)
         if rule.kind == "same_paper":
@@ -1025,13 +1030,15 @@ class Ties:
                                   and self._in_time(doc)):  # fmt: skip
             return Result((), len(readings), len(readings))
         parcels: dict[str, str] = {}
+        parts: set[str] = set()
         several = 0
         for r in readings:
             hits = self._look(rule, r, doc)
             if len(hits) == 1:
                 parcels.setdefault(hits[0], r.key)
+                parts.update(hits if r.part else ())
             several += len(hits) > 1
-        return Result(tuple(parcels), len(readings), several, any(r.part for r in readings),
+        return Result(tuple(parcels), len(readings), several, frozenset(parts),
                       tuple(parcels.values()))  # fmt: skip
 
     def _look(self, rule: Rule, r: Reading, doc: Doc) -> list[str]:
@@ -1096,7 +1103,8 @@ class Ties:
                 continue
             for p in got:
                 parcels.setdefault(p, n)
-        return Result(tuple(parcels), len(numbers), several, False, tuple(parcels.values()))
+        return Result(tuple(parcels), len(numbers), several, frozenset(),
+                      tuple(parcels.values()))  # fmt: skip
 
     def _same_paper(self, rule: Rule, doc: Doc) -> Result:
         assert rule.paper is not None  # _rule() makes sure
@@ -1113,8 +1121,8 @@ class Ties:
             return Result()
         got, clash = self._listed(rule, place, doc)
         ok = got if alone and not clash and (rule.doc_types or doc.doc_type == "DEED") else ()
-        return Result(tuple(ok), 1, int(bool(got) and not ok), False,
-                      ("/".join(place),) * len(ok))  # fmt: skip
+        return Result(tuple(ok), 1, int(bool(got) and not ok), frozenset(),
+                      ("/".join(filter(None, place)),) * len(ok))  # fmt: skip
 
     def _list_deed(self, rule: Rule, doc: Doc) -> Result:
         place = self.place_of(doc)
@@ -1123,7 +1131,8 @@ class Ties:
         got = tuple(sorted(self.roll.deeds.get(place, ())))
         kind = bool(rule.doc_types) or doc.doc_type == "DEED"
         ok = got if self.alone(place) and self._in_time(doc) and kind else ()
-        return Result(ok, 1, int(bool(got) and not ok), False, ("/".join(place),) * len(ok))
+        return Result(ok, 1, int(bool(got) and not ok), frozenset(),
+                      ("/".join(place),) * len(ok))  # fmt: skip
 
     def _cited(self, rule: Rule, doc: Doc) -> Result:
         for c in self.guide.citations:
@@ -1135,7 +1144,8 @@ class Ties:
             for uid in cited.found:
                 for p in self._above(above, self.library.docs[uid]):
                     out.setdefault(p, uid)
-            return Result(tuple(out), len(cited.places), cited.several, False, tuple(out.values()))
+            return Result(tuple(out), len(cited.places), cited.several, frozenset(),
+                          tuple(out.values()))  # fmt: skip
         return Result()
 
     def first(self, doc: Doc) -> tuple[Rule | None, Result]:
@@ -1150,17 +1160,19 @@ class Ties:
         parcels = {p for _, p in doc.stored}
         tied: tuple[str, ...] = ()
         printed: dict[str, frozenset[str]] = {}
-        part = False
+        part = unlisted = False
         for rule in self.guide.ties:
             if rule.kind == "cited" or not rule.takes(doc):
                 continue
             tied = tied or self.result(rule, doc).parcels
-            if rule.kind == "number" and rule.document and not rule.by_place:
+            if rule.kind in ("number", *LEARNED) and rule.document and not rule.by_place:
                 read = rule.document.read(doc.values(rule.document.source))
                 part = part or any(r.part for r in read)
+                unlisted = unlisted or (
+                    len(read) > 1 and not all(self._look(rule, r, doc) for r in read))  # fmt: skip
                 if read:
                     printed[rule.id] = frozenset(r.key for r in read)
-        return Land(frozenset(parcels | set(tied)), printed, part)
+        return Land(frozenset(parcels | set(tied)), printed, part, unlisted)
 
 
 def build(con: duckdb.DuckDBPyConnection, lake: Path, guide: Guide,
@@ -1215,7 +1227,8 @@ def parcel_rows(ties: Ties, lots: bool) -> Iterator[Row]:
             if parcel not in have:
                 source = rule.paper.source if rule.paper else guide.roll
                 evidence = {"rule": f"county_guide.{rule.id}@{guide.version}", "key": key,
-                            "parcel_source_id": source, "part_of_parcel": got.part}  # fmt: skip
+                            "parcel_source_id": source,
+                            "part_of_parcel": parcel in got.parts}  # fmt: skip
                 yield {"instrument_uid": doc.uid, "parcel_uid": parcel,
                        "method": rule.method(lots), "evidence": evidence}  # fmt: skip
 
@@ -1242,14 +1255,20 @@ def _pairs(ties: Ties) -> list[Pair]:
 
 def _against(mine: Land, theirs: Land, ref_type: str) -> str | None:
     """What the land that two papers name says against the link between them."""
-    if mine.parcels and theirs.parcels and mine.parcels.isdisjoint(theirs.parcels):
+    same = [(mine.printed[rule], keys) for rule, keys in theirs.printed.items()
+            if rule in mine.printed]  # fmt: skip
+    if mine.parcels and theirs.parcels:
+        other = mine.parcels.isdisjoint(theirs.parcels)
+    else:  # what both print is all there is to compare
+        other = bool(same) and all(ours.isdisjoint(keys) for ours, keys in same)
+    if other:
         return "on other land"
     if ref_type != "releases":
         return None
-    fewer = any(rule in theirs.printed and not theirs.printed[rule] <= keys
-                for rule, keys in mine.printed.items())  # fmt: skip
     less = bool(mine.parcels) and not theirs.parcels <= mine.parcels
-    return "for less land than the loan" if mine.part or fewer or less else None
+    less = less or any(not keys <= ours for ours, keys in same)
+    less = less or (theirs.unlisted and not same and bool(mine.parcels or mine.printed))
+    return "for less land than the loan" if mine.part or less else None
 
 
 def _scope(ties: Ties, doc: Doc, land: Land, lots: bool) -> str | None:
@@ -1281,7 +1300,7 @@ def paper_rows(ties: Ties, lots: bool, pairs: Iterable[Pair], agree: SamePeople,
 def outputs(con: duckdb.DuckDBPyConnection, lake: Path, guide: Guide,
             left_out: Counter[str] | None = None) -> dict[str, list[Row]]:  # fmt: skip
     """{table: rows} for what the guide's measured block calls `links` (module docstring);
-    `left_out` counts the papers whose citation is not written, by the reason."""
+    `left_out` counts the links to an earlier paper that are not written, by the reason."""
     from equity.county_guide_names import People, Taught, list_date, owner_list, shared
 
     out: dict[str, list[Row]] = {"instrument_parcel": [], "instrument_ref": []}
@@ -1322,8 +1341,10 @@ def _needs(guide: Guide) -> dict[str, tuple[str, ...]]:
         roll.append("owner_snapshot")
     if taught:
         roll.append("party")
-    second = {r.paper.source: ("instrument", "instrument_parcel") for r in rules if r.paper}
-    return {guide.source_id: tuple(own), guide.roll: tuple(roll), **second}
+    needs = {guide.source_id: own, guide.roll: roll}
+    for source in {r.paper.source for r in rules if r.paper}:
+        needs[source] = [*needs.get(source, []), "instrument", "instrument_parcel"]
+    return {source: tuple(dict.fromkeys(tables)) for source, tables in needs.items()}
 
 
 def _missing(lake: Path, guide: Guide) -> str | None:
@@ -1342,7 +1363,7 @@ def _missing(lake: Path, guide: Guide) -> str | None:
 def _run_one(lake: Path, guide: Guide, sample: bool) -> tuple[dict[str, int], list[str]]:
     """(rows written per table, remarks)."""
     if guide.stale:
-        raise RuntimeError("its figures are of other rules; score it again")
+        raise RuntimeError(NOT_SCORED)
     missing = None if sample else _missing(lake, guide)
     if missing:
         raise RuntimeError(missing)
@@ -1354,8 +1375,16 @@ def _run_one(lake: Path, guide: Guide, sample: bool) -> tuple[dict[str, int], li
         con.close()
     src = lake / guide.source_id
     had = [t for t in got if (src / t / FILE).exists()]
-    written = {t: write_batches([rows], src, t, FILE) for t, rows in got.items()}
-    said = [f"{n} papers not linked: {why}" for why, n in sorted(left_out.items())]
+    with tempfile.TemporaryDirectory(prefix=".county-guides-", dir=lake) as tmp:
+        written = {t: write_batches([rows], Path(tmp), t, FILE) for t, rows in got.items()}
+        for t, n in written.items():  # both are ready: neither is replaced without the other
+            (src / t).mkdir(parents=True, exist_ok=True)
+            if n:
+                (Path(tmp) / t / FILE).replace(src / t / FILE)
+            else:
+                (src / t / FILE).unlink(missing_ok=True)
+            count_links(src, t)
+    said = [f"{n} links to an earlier paper left out: {why}" for why, n in sorted(left_out.items())]
     said += [f"{t}/{FILE} is gone here; storage keeps its copy until it is removed there"
              for t in had if not written[t]]  # fmt: skip
     return written, said
@@ -1402,7 +1431,7 @@ def main(argv: list[str]) -> int:
         try:
             g = load(p.stem)
             if g.stale:
-                raise GuideError("its figures are of other rules; score it again")
+                raise GuideError(NOT_SCORED)
             print(f"{p.stem}: {len(g.ties)} ties, {len(g.citations)} citations")
         except (GuideError, yaml.YAMLError) as e:
             bad += 1

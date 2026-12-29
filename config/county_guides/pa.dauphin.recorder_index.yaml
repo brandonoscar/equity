@@ -37,7 +37,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 3213617611
+  rules: 2810725488
   half: held
   files: 65
   documents: 8825
@@ -55,7 +55,7 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: links
-        tested_on: &id001 [MORTGAGE, DEED]
+        tested_on: [MORTGAGE, DEED]
       MORTGAGE:
         documents: 2355
         printed: 2353
@@ -82,7 +82,7 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: links
-        tested_on: *id001
+        tested_on: [MORTGAGE, DEED]
       ASSIGNMENT_OF_RENTS:
         documents: 139
         printed: 139
@@ -92,7 +92,7 @@ measured:
         checks:
           owner: {right: 21, of: 21, unknown: 175, chance: 0.0161}
         verdict: links
-        tested_on: *id001
+        tested_on: [MORTGAGE, DEED]
       MODIFICATION:
         documents: 87
         printed: 87
@@ -101,7 +101,7 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: links
-        tested_on: *id001
+        tested_on: [MORTGAGE, DEED]
       EASEMENT:
         documents: 69
         printed: 68
@@ -110,7 +110,7 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: links
-        tested_on: *id001
+        tested_on: [MORTGAGE, DEED]
       SUBORDINATION:
         documents: 40
         printed: 40
@@ -119,14 +119,18 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: links
-        tested_on: *id001
+        tested_on: [MORTGAGE, DEED]
   alone: {}
+  several:
+    stored_number: {right: 0, of: 0, verdict: links}
   first_rule:
     RELEASE: {documents: 3003, tied: 2990, stored_number: 2990}
     MORTGAGE: {documents: 2355, tied: 2347, stored_number: 2347}
     DEED: {documents: 1863, tied: 1851, stored_number: 1851}
     ASSIGNMENT: {documents: 391, tied: 391, stored_number: 391}
     ASSIGNMENT_OF_RENTS: {documents: 139, tied: 135, stored_number: 135}
+    FIXTURE_FILING: {documents: 194, tied: 0}
+    POWER_OF_ATTORNEY: {documents: 99, tied: 0}
     MODIFICATION: {documents: 87, tied: 85, stored_number: 85}
     EASEMENT: {documents: 69, tied: 68, stored_number: 68}
     SUBORDINATION: {documents: 40, tied: 39, stored_number: 39}

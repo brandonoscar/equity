@@ -188,6 +188,16 @@ def test_a_partly_downloaded_recorder_is_refused(lake: Path) -> None:
         deed_links.links(lake, REC, SPEC)
 
 
+def test_a_partly_downloaded_owner_list_is_refused(lake: Path) -> None:
+    parts = lake / SPEC.parcels / "_parts"
+    parts.mkdir()
+    (parts / "00099.json").write_text('{"counts": {"parcel": 4}}')  # no owner in that part
+    assert len(deed_links.links(lake, REC, SPEC)) == 3
+    (parts / "00099.json").write_text('{"counts": {"parcel": 4, "owner_snapshot": 4}}')
+    with pytest.raises(RuntimeError, match="1 finished parts are not in"):
+        deed_links.links(lake, REC, SPEC)
+
+
 def test_config_is_checked() -> None:
     from equity.adapters.registry import by_source_id
 

@@ -33,7 +33,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 3884731361
+  rules: 2860187817
   half: held
   files: 630
   documents: 3547
@@ -43,7 +43,19 @@ measured:
   owners_as_of: 2026-11-19
   ties: {}
   alone: {}
-  first_rule: {}
+  several: {}
+  first_rule:
+    DEED: {documents: 885, tied: 0}
+    RELEASE: {documents: 706, tied: 0}
+    DEED_OF_TRUST: {documents: 680, tied: 0}
+    AFFIDAVIT: {documents: 231, tied: 0}
+    MODIFICATION: {documents: 85, tied: 0}
+    ASSIGNMENT: {documents: 77, tied: 0}
+    ABSTRACT_OF_JUDGMENT: {documents: 43, tied: 0}
+    PARTIAL_RELEASE: {documents: 43, tied: 0}
+    POWER_OF_ATTORNEY: {documents: 31, tied: 0}
+    TAX_LIEN_FEDERAL: {documents: 29, tied: 0}
+    MECHANICS_LIEN: {documents: 25, tied: 0}
   citations:
     printed_number:
       RELEASE:

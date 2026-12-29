@@ -279,7 +279,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 2791224615
+  rules: 18619049
   half: held
   files: 30
   documents: 89871
@@ -1155,6 +1155,13 @@ measured:
       owner: {right: 552, of: 554}
     same_plat_lot:
       owner: {right: 123, of: 124}
+  several:
+    lot: {right: 0, of: 0, verdict: possible}
+    block_lot: {right: 0, of: 0, verdict: possible}
+    long_lot: {right: 0, of: 0, verdict: possible}
+    several_lots: {right: 0, of: 0, verdict: possible}
+    unit: {right: 0, of: 0, verdict: possible}
+    same_plat_lot: {right: 0, of: 0, verdict: possible}
   first_rule:
     DEED: {documents: 31250, tied: 16617, block_lot: 2087, list_deed: 3783, long_lot: 369, lot: 7402, lot_and_part: 326, same_plat_lot: 81, same_unit: 61,
       several_lots: 960, unit: 1099, unit_letter: 87, unit_plain: 362}

@@ -64,6 +64,7 @@ LAKE = Path("data/lake")
 TABLE = "instrument_parcel"
 FILE = "deed_links.parquet"
 METHOD = "book_page_xref"
+BY_DEED = frozenset({METHOD, "assessor_deed_ref"})  # links by the deed that an owner list prints
 RULE_ID = "deed_link.book_page"
 NUMBER_RULE_ID = "deed_link.deed_number"
 RULE_VERSION = "1"
@@ -129,12 +130,12 @@ def _current(con: duckdb.DuckDBPyConnection, files: list[str]) -> str:
     return f"(SELECT * FROM {src}{where})"  # noqa: S608
 
 
-def _absent(src: Path) -> list[str]:
-    """Finished parts with documents whose instrument Parquet is not here (a fresh machine):
-    a run without them would replace the stored links with fewer."""
+def _absent(src: Path, table: str = "instrument") -> list[str]:
+    """Finished parts with rows of this table whose Parquet is not here (a fresh machine): a run
+    without them would replace the stored links with fewer."""
     return [m.stem for m in sorted((src / "_parts").glob("*.json"))
-            if json.loads(m.read_text())["counts"].get("instrument")
-            and not (src / "instrument" / f"{m.stem}.parquet").exists()]  # fmt: skip
+            if json.loads(m.read_text())["counts"].get(table)
+            and not (src / table / f"{m.stem}.parquet").exists()]  # fmt: skip
 
 
 def links(lake: Path, source_id: str, spec: RecorderSpec) -> list[dict[str, Any]]:
@@ -151,6 +152,10 @@ def links(lake: Path, source_id: str, spec: RecorderSpec) -> list[dict[str, Any]
                            f"({absent[0]} first); pull them first")  # fmt: skip
     if not owners:
         raise RuntimeError(f"{spec.parcels}: no owner_snapshot parts in {lake}; pull them first")
+    absent = _absent(lake / spec.parcels, "owner_snapshot")
+    if absent:
+        raise RuntimeError(f"{spec.parcels}: {len(absent)} finished parts are not in {lake} "
+                           f"({absent[0]} first); pull them first")  # fmt: skip
     bk, pg, roll_bk, wanted = "book", "page", "deed_book", "true"
     if spec.number and spec.roll_book:
         number, roll = (r.replace("'", "''") for r in (spec.number, spec.roll_book))

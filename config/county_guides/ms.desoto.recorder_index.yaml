@@ -64,7 +64,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 1963911897
+  rules: 3026993910
   half: held
   files: 63
   documents: 8721
@@ -93,7 +93,7 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: links
-        tested_on: &id001 [DEED_OF_TRUST, DEED]
+        tested_on: [DEED_OF_TRUST, DEED]
       DEED_OF_TRUST:
         documents: 2371
         printed: 2131
@@ -122,7 +122,7 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED_OF_TRUST, DEED]
       POWER_OF_ATTORNEY:
         documents: 127
         printed: 19
@@ -131,7 +131,7 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED_OF_TRUST, DEED]
       MODIFICATION:
         documents: 129
         printed: 4
@@ -141,7 +141,7 @@ measured:
         checks:
           owner: {right: 3, of: 3, unknown: 4, chance: 0.0}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED_OF_TRUST, DEED]
       AFFIDAVIT:
         documents: 97
         printed: 44
@@ -150,7 +150,7 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED_OF_TRUST, DEED]
       FIXTURE_FILING:
         documents: 46
         printed: 39
@@ -160,7 +160,7 @@ measured:
         checks:
           owner: {right: 33, of: 33, unknown: 10, chance: 0.0}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED_OF_TRUST, DEED]
       TRANSFER_ON_DEATH_DEED:
         documents: 28
         printed: 22
@@ -170,7 +170,7 @@ measured:
         checks:
           owner: {right: 36, of: 36, unknown: 3, chance: 0.0}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED_OF_TRUST, DEED]
       COURT_ORDER:
         documents: 23
         printed: 10
@@ -179,7 +179,7 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED_OF_TRUST, DEED]
       MECHANICS_LIEN:
         documents: 13
         printed: 7
@@ -189,7 +189,7 @@ measured:
         checks:
           owner: {right: 8, of: 9, unknown: 4, chance: 0.0}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED_OF_TRUST, DEED]
       SUBORDINATION:
         documents: 15
         printed: 1
@@ -198,7 +198,7 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED_OF_TRUST, DEED]
     plat_lot:
       RELEASE:
         documents: 2548
@@ -439,16 +439,23 @@ measured:
       owner: {right: 2, of: 2}
     same_lot:
       owner: {right: 2, of: 2}
+  several:
+    printed_number: {right: 0, of: 0, verdict: links}
+    plat_lot: {right: 0, of: 0, verdict: possible}
+    same_lot: {right: 0, of: 0, verdict: possible}
   first_rule:
     RELEASE: {documents: 2548, tied: 345, printed_number: 345}
     DEED_OF_TRUST: {documents: 2371, tied: 2088, plat_lot: 7, printed_number: 2075, same_lot: 6}
     DEED: {documents: 1849, tied: 1632, plat_lot: 1, printed_number: 840, same_lot: 3, stored_deed: 788}
+    ASSIGNMENT: {documents: 257, tied: 0}
     PARTIAL_RELEASE: {documents: 263, tied: 221, plat_lot: 9, printed_number: 212}
     POWER_OF_ATTORNEY: {documents: 127, tied: 19, printed_number: 19}
     MODIFICATION: {documents: 129, tied: 4, printed_number: 4}
     AFFIDAVIT: {documents: 97, tied: 44, printed_number: 44}
+    SUBSTITUTE_TRUSTEE: {documents: 81, tied: 0}
     FIXTURE_FILING: {documents: 46, tied: 40, printed_number: 39, same_lot: 1}
     TRANSFER_ON_DEATH_DEED: {documents: 28, tied: 22, printed_number: 22}
+    TAX_LIEN_FEDERAL: {documents: 53, tied: 0}
     COURT_ORDER: {documents: 23, tied: 10, printed_number: 10}
     MECHANICS_LIEN: {documents: 13, tied: 7, printed_number: 7}
     SUBORDINATION: {documents: 15, tied: 1, printed_number: 1}

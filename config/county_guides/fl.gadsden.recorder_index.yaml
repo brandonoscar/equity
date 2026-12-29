@@ -115,7 +115,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 90420241
+  rules: 4024653058
   half: held
   files: 260
   documents: 41466
@@ -734,6 +734,7 @@ measured:
           owner: {right: 4, of: 4, chance: 0.0}
         verdict: possible
   alone: {}
+  several: {}
   first_rule:
     DEED: {documents: 9224, tied: 2997, letter_lot: 2, list_deed: 986, lot: 1788, lot_few: 175, same_lot: 15, unrecorded: 31}
     RELEASE: {documents: 4940, tied: 581, cited: 576, letter_lot: 2, lot: 2, unrecorded: 1}
@@ -747,9 +748,12 @@ measured:
     FIXTURE_FILING: {documents: 392, tied: 55, lot: 51, lot_few: 3, unrecorded: 1}
     STATUTORY_LIEN: {documents: 360, tied: 96, lot: 90, lot_few: 5, unrecorded: 1}
     POWER_OF_ATTORNEY: {documents: 337, tied: 24, lot: 17, lot_few: 3, unrecorded: 4}
+    TAX_LIEN_STATE: {documents: 296, tied: 0}
+    TAX_LIEN_FEDERAL: {documents: 253, tied: 0}
     EASEMENT: {documents: 238, tied: 3, lot: 3}
     ASSIGNMENT_OF_RENTS: {documents: 172, tied: 24, lot: 20, lot_few: 3, same_lot: 1}
     PARTIAL_RELEASE: {documents: 110, tied: 2, lot: 2}
+    LEASE: {documents: 40, tied: 0}
     RESTRICTIVE_COVENANT: {documents: 33, tied: 1, lot: 1}
     SUBORDINATION: {documents: 32, tied: 7, lot: 7}
   citations:

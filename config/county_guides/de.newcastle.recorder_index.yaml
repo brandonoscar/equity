@@ -200,7 +200,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 3110126225
+  rules: 4218965300
   half: held
   files: 58
   documents: 15494
@@ -623,20 +623,28 @@ measured:
         verdict: possible
   alone:
     street_in_hundred:
-      owner: {right: 2565, of: 2579}
+      owner: {right: 2581, of: 2595}
     street_alone:
-      owner: {right: 983, of: 988}
+      owner: {right: 984, of: 991}
     street_loose:
-      owner: {right: 91, of: 92}
+      owner: {right: 92, of: 93}
     same_lot:
-      owner: {right: 39, of: 39}
+      owner: {right: 44, of: 44}
+  several:
+    street_in_hundred: {right: 4, of: 4, verdict: links}
+    street_alone: {right: 1, of: 1, verdict: links}
+    street_loose: {right: 0, of: 0, verdict: links}
+    same_lot: {right: 0, of: 0, verdict: possible}
   first_rule:
     MORTGAGE: {documents: 4509, tied: 4181, printed_number: 26, same_lot: 58, street_alone: 1122, street_in_hundred: 2878, street_loose: 97}
     RELEASE: {documents: 4817, tied: 4285, cited_loan: 1, printed_number: 2, street_alone: 4207, street_in_hundred: 3, street_loose: 72}
     DEED: {documents: 3098, tied: 2864, printed_number: 2846, same_lot: 2, street_alone: 3, street_in_hundred: 13}
     ASSIGNMENT: {documents: 857, tied: 566, cited_loan: 6, printed_number: 3, same_lot: 2, street_alone: 473, street_in_hundred: 72, street_loose: 10}
+    FIXTURE_FILING: {documents: 288, tied: 0}
     POWER_OF_ATTORNEY: {documents: 226, tied: 103, printed_number: 2, same_lot: 10, street_alone: 88, street_in_hundred: 2, street_loose: 1}
     TRANSFER_ON_DEATH_DEED: {documents: 24, tied: 24, printed_number: 24}
+    TAX_LIEN_FEDERAL: {documents: 129, tied: 0}
+    EXTENSION: {documents: 36, tied: 0}
     EASEMENT: {documents: 53, tied: 49, printed_number: 43, street_alone: 4, street_in_hundred: 2}
     LEASE: {documents: 16, tied: 15, printed_number: 11, street_alone: 3, street_in_hundred: 1}
   citations:

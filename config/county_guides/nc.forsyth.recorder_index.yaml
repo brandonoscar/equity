@@ -1,9 +1,9 @@
 # How Forsyth County, NC (Winston-Salem) prints the land on a recorded document. Format: docs/county_guides.md. The numbers in the examples are made up.
-#   PD:LT 15 MAP OAK HILLS SEC 7            one lot, the name of its map (plat) and the section; often BLK
-#   PD:LS 25 26 SEC 2 MAP OAK HILLS         several lots
-#   PD:2.070AC MILL RD                      acres and a road without a house number: nothing that can be looked up
+#   PD:LT 12 MAP OAK HILLS SEC 3            one lot, the name of its map (plat) and the section; often BLK
+#   PD:LS 12 13 SEC 3 MAP OAK HILLS         several lots
+#   PD:1.234AC MILL RD                      acres and a road without a house number: nothing that can be looked up
 #   (nothing)                               on two satisfactions of three; the paper it pays off is in the county's own cross-reference
-# No paper prints a parcel number. The county's list of transfers since January 2021 ends each entry in the deed's book and page, so it ties a deed to its parcels,
+# Almost no paper prints a parcel number (1 of 60,295 looked at). The county's list of transfers since January 2021 ends each entry in the deed's book and page, so it ties a deed to its parcels,
 # also a deed that is no longer the parcel's last one. The state's owner list prints the last deed's book and page: those links are stored already.
 # A loan prints the same lot of the same map as such a deed; it takes the deed's parcel (plat_lot, waits for the owner's approval of rules on lots).
 version: 1
@@ -66,7 +66,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 3998306692
+  rules: 3722083489
   half: held
   files: 59
   documents: 12462
@@ -157,11 +157,21 @@ measured:
     sales_list: {right: 60, of: 60, verdict: links}
     plat_lot: {right: 0, of: 0, verdict: possible}
   first_rule:
+    RELEASE: {documents: 3651, tied: 0}
     DEED_OF_TRUST: {documents: 2983, tied: 875, plat_lot: 875}
     DEED: {documents: 2788, tied: 2121, plat_lot: 39, sales_list: 1513, stored: 569}
+    POWER_OF_ATTORNEY: {documents: 501, tied: 0}
     ASSIGNMENT: {documents: 333, tied: 7, plat_lot: 7}
+    SUBSTITUTE_TRUSTEE: {documents: 114, tied: 0}
+    EASEMENT: {documents: 92, tied: 0}
     AFFIDAVIT: {documents: 94, tied: 14, sales_list: 14}
+    MODIFICATION: {documents: 88, tied: 0}
     PARTIAL_RELEASE: {documents: 77, tied: 2, plat_lot: 2}
+    ASSIGNMENT_OF_RENTS: {documents: 71, tied: 0}
+    SUBORDINATION: {documents: 57, tied: 0}
+    RESTRICTIVE_COVENANT: {documents: 28, tied: 0}
+    MORTGAGE: {documents: 38, tied: 0}
+    LEASE: {documents: 17, tied: 0}
   citations:
     stored:
       RELEASE:

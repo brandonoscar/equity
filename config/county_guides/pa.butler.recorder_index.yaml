@@ -145,7 +145,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 245225668
+  rules: 3811874688
   half: held
   files: 65
   documents: 6500
@@ -216,7 +216,7 @@ measured:
         checks:
           printed_street: {right: 13, of: 14, unknown: 277, chance: 0.0}
         verdict: links
-        tested_on: &id001 [RELEASE, MORTGAGE, DEED, ASSIGNMENT]
+        tested_on: [RELEASE, MORTGAGE, DEED, ASSIGNMENT]
       EASEMENT:
         documents: 103
         printed: 96
@@ -236,7 +236,7 @@ measured:
         checks:
           printed_street: {right: 16, of: 16, unknown: 11, chance: 0.0}
         verdict: links
-        tested_on: *id001
+        tested_on: [RELEASE, MORTGAGE, DEED, ASSIGNMENT]
       ASSIGNMENT_OF_RENTS:
         documents: 68
         printed: 66
@@ -247,7 +247,7 @@ measured:
           owner: {right: 16, of: 16, unknown: 22, chance: 0.0}
           printed_street: {right: 77, of: 78, unknown: 46, chance: 0.0}
         verdict: links
-        tested_on: *id001
+        tested_on: [RELEASE, MORTGAGE, DEED, ASSIGNMENT]
       MODIFICATION:
         documents: 41
         printed: 35
@@ -257,7 +257,7 @@ measured:
         checks:
           printed_street: {right: 66, of: 68, unknown: 24, chance: 0.0}
         verdict: links
-        tested_on: *id001
+        tested_on: [RELEASE, MORTGAGE, DEED, ASSIGNMENT]
       FIXTURE_FILING:
         documents: 34
         printed: 29
@@ -268,7 +268,7 @@ measured:
           owner: {right: 30, of: 30, unknown: 7, chance: 0.0}
           printed_street: {right: 29, of: 30, unknown: 48, chance: 0.0}
         verdict: links
-        tested_on: *id001
+        tested_on: [RELEASE, MORTGAGE, DEED, ASSIGNMENT]
       AFFIDAVIT:
         documents: 17
         printed: 12
@@ -278,7 +278,7 @@ measured:
         checks:
           printed_street: {right: 5, of: 5, unknown: 35, chance: 0.0}
         verdict: links
-        tested_on: *id001
+        tested_on: [RELEASE, MORTGAGE, DEED, ASSIGNMENT]
       SUBORDINATION:
         documents: 12
         printed: 8
@@ -288,7 +288,7 @@ measured:
         checks:
           printed_street: {right: 23, of: 23, unknown: 7, chance: 0.0}
         verdict: links
-        tested_on: *id001
+        tested_on: [RELEASE, MORTGAGE, DEED, ASSIGNMENT]
       EXTENSION:
         documents: 15
         printed: 5
@@ -297,7 +297,7 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: links
-        tested_on: *id001
+        tested_on: [RELEASE, MORTGAGE, DEED, ASSIGNMENT]
       RESTRICTIVE_COVENANT:
         documents: 12
         printed: 9
@@ -307,7 +307,7 @@ measured:
         checks:
           printed_street: {right: 2, of: 3, unknown: 17, chance: 0.0}
         verdict: links
-        tested_on: *id001
+        tested_on: [RELEASE, MORTGAGE, DEED, ASSIGNMENT]
     printed_street:
       RELEASE:
         documents: 2072
@@ -594,6 +594,11 @@ measured:
       owner: {right: 57, of: 57}
     lot_in_number:
       owner: {right: 3, of: 3}
+  several:
+    last_sale: {right: 69, of: 69, verdict: links}
+    printed_number: {right: 82, of: 88, verdict: links}
+    printed_street: {right: 0, of: 0, verdict: links}
+    lot_in_number: {right: 0, of: 0, verdict: possible}
   first_rule:
     RELEASE: {documents: 2072, tied: 1800, cited_loan: 7, lot_in_number: 81, printed_number: 1236, printed_street: 476}
     MORTGAGE: {documents: 1809, tied: 1725, lot_in_number: 2, printed_number: 1662, printed_street: 61}

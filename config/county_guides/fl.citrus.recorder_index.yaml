@@ -1,6 +1,7 @@
 # How Citrus County, FL (Inverness, Crystal River, Homosassa) prints the land on a recorded paper. Format: docs/county_guides.md. The numbers in the examples are made up.
 #   L: 9 Blk: 99 Sub: PLAT NAME U: 9     the lot on a deed or a loan: not read here (pull request 358 reads this county's lots), only used to test the list's last deed
-# A release, a satisfaction, an assignment prints nothing.
+#   99E99S999999 99999 9999; 2020-9999TD     the county's own parcel number, on a tax deed and the notice, affidavit and release of the same sale
+# Any other release, satisfaction or assignment prints nothing of its loan.
 version: 1
 source_id: fl.citrus.recorder_index
 roll:
@@ -9,6 +10,12 @@ roll:
   owners_as_of: 2026-06-12
   owners_as_of_how: the last day the list has the buyer of the county's own deeds (--show list-day); it was read on 2026-11-21
 ties:
+  - id: printed_number
+    kind: number
+    why: the parcel number as it stands on the list, with spaces between its parts
+    document:
+      pattern: '\b(?P<n>\d{2}[EW]\d{2}[NS][0-9A-Z]{2,7}(?: [0-9A-Z]{4,5}){1,2})(?![0-9A-Z])'
+      steps: {n: [{replace: {pattern: ' ', with: ''}}]}
   - id: list_deed
     kind: list_deed
     doc_types: [DEED]
@@ -35,19 +42,56 @@ not_possible:
     why: the state's list prints the last sale only, and only when it is from 2025 or 2026; 2,729 of 3,373 deeds are older
   - what: mortgages and liens to a parcel
     why: a mortgage prints a lot (1,336 of 1,529) and no parcel number; the lots of this county are read by pull request 358, not here
+  - what: a printed parcel number that is not on the list
+    why: 16 of 423 papers that print one (138 even files) print a number the list no longer has, or never had
 
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 3190922525
+  rules: 2313700247
   half: held
   files: 61
   documents: 17090
   first_day: 2016-12-12
   last_day: 2026-10-09
-  files_checked: 141
+  files_checked: 286
   owners_as_of: 2026-06-12
   ties:
+    printed_number:
+      DEED:
+        documents: 3831
+        printed: 59
+        one_parcel: 59
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 11, of: 12, unknown: 39, chance: 0.0286}
+          deed: {right: 51, of: 51, unknown: 333, chance: 0.0}
+          printed_block: {right: 302, of: 303, unknown: 81, chance: 0.0033}
+          printed_lot: {right: 296, of: 298, unknown: 86, chance: 0.0011}
+          list_deed: {right: 51, of: 51, unknown: 333, chance: 0.0}
+        verdict: links
+      RELEASE:
+        documents: 2091
+        printed: 40
+        one_parcel: 39
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_block: {right: 143, of: 143, unknown: 48, chance: 0.0}
+          printed_lot: {right: 139, of: 139, unknown: 52, chance: 0.0}
+        verdict: links
+        tested_on: [DEED, AFFIDAVIT]
+      AFFIDAVIT:
+        documents: 1066
+        printed: 59
+        one_parcel: 59
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_block: {right: 328, of: 329, unknown: 87, chance: 0.001}
+          printed_lot: {right: 320, of: 323, unknown: 93, chance: 0.0}
+        verdict: links
     list_deed:
       DEED:
         documents: 3831
@@ -57,10 +101,27 @@ measured:
         no_single_fit: 0
         checks:
           owner: {right: 1961, of: 1986, unknown: 871, chance: 0.0003}
-          printed_block: {right: 2187, of: 2196, unknown: 1039, chance: 0.0096}
-          printed_lot: {right: 2084, of: 2109, unknown: 1126, chance: 0.0005}
+          printed_block: {right: 2544, of: 2556, unknown: 1189, chance: 0.0085}
+          printed_lot: {right: 2428, of: 2456, unknown: 1289, chance: 0.0001}
+          printed_number: {right: 51, of: 51, unknown: 3694, chance: 0.0}
         verdict: links
-  alone: {}
+  alone:
+    list_deed:
+      owner: {right: 1950, of: 1974}
+      printed_block: {right: 2501, of: 2512}
+      printed_lot: {right: 2385, of: 2412}
+  several:
+    printed_number: {right: 0, of: 0, verdict: links}
   first_rule:
-    DEED: {documents: 3831, tied: 510, list_deed: 510}
+    DEED: {documents: 3831, tied: 558, list_deed: 499, printed_number: 59}
+    RELEASE: {documents: 2091, tied: 39, printed_number: 39}
+    MORTGAGE: {documents: 1774, tied: 0}
+    AFFIDAVIT: {documents: 1066, tied: 59, printed_number: 59}
+    ASSIGNMENT: {documents: 244, tied: 0}
+    STATUTORY_LIEN: {documents: 186, tied: 0}
+    COURT_ORDER: {documents: 183, tied: 0}
+    FIXTURE_FILING: {documents: 197, tied: 0}
+    JUDGMENT_LIEN: {documents: 168, tied: 0}
+    POWER_OF_ATTORNEY: {documents: 77, tied: 0}
+    RESTRICTIVE_COVENANT: {documents: 16, tied: 0}
   citations: {}

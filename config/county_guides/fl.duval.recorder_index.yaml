@@ -361,7 +361,7 @@ not_possible:                      # counts from the 57 tuning days of the 120 s
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 4293896293
+  rules: 2707682660
   half: held
   files: 63
   documents: 59085
@@ -793,7 +793,7 @@ measured:
           owner: {right: 186, of: 191, unknown: 103, chance: 0.0018}
           printed_number: {right: 4887, of: 4939, unknown: 1922, chance: 0.0}
           printed_street: {right: 2270, of: 2288, unknown: 4573, chance: 0.0}
-        verdict: links
+        verdict: possible
       AFFIDAVIT:
         documents: 2414
         printed: 1004
@@ -814,7 +814,7 @@ measured:
           owner: {right: 40, of: 44, unknown: 16, chance: 0.0}
           printed_number: {right: 316, of: 320, unknown: 867, chance: 0.0}
           printed_street: {right: 735, of: 738, unknown: 449, chance: 0.0}
-        verdict: links
+        verdict: possible
       ASSIGNMENT:
         documents: 3858
         printed: 817
@@ -877,7 +877,7 @@ measured:
         checks:
           printed_number: {right: 706, of: 709, unknown: 733, chance: 0.0}
           printed_street: {right: 737, of: 741, unknown: 701, chance: 0.0}
-        verdict: links
+        verdict: possible
       PARTIAL_RELEASE:
         documents: 744
         printed: 475
@@ -933,7 +933,7 @@ measured:
           owner: {right: 224, of: 232, unknown: 118, chance: 0.0}
           printed_number: {right: 5104, of: 5201, unknown: 2320, chance: 0.0}
           printed_street: {right: 2573, of: 2607, unknown: 4914, chance: 0.0}
-        verdict: links
+        verdict: possible
       AFFIDAVIT:
         documents: 2414
         printed: 917
@@ -1017,7 +1017,7 @@ measured:
         checks:
           printed_number: {right: 744, of: 746, unknown: 816, chance: 0.0}
           printed_street: {right: 759, of: 763, unknown: 799, chance: 0.0}
-        verdict: links
+        verdict: possible
       PARTIAL_RELEASE:
         documents: 744
         printed: 412
@@ -1202,11 +1202,16 @@ measured:
     printed_street:
       owner: {right: 19, of: 22}
     same_lot:
-      owner: {right: 1556, of: 1600}
+      owner: {right: 1413, of: 1451}
     same_lot_once:
-      owner: {right: 535, of: 547}
+      owner: {right: 505, of: 514}
     same_unit:
       owner: {right: 90, of: 90}
+  several:
+    printed_number: {right: 5, of: 6, verdict: links}
+    same_lot: {right: 0, of: 0, verdict: possible}
+    same_lot_once: {right: 0, of: 0, verdict: possible}
+    same_unit: {right: 0, of: 0, verdict: possible}
   first_rule:
     DEED: {documents: 7602, tied: 3697, list_deed: 121, printed_number: 1091, printed_street: 39, same_lot: 1476, same_lot_once: 751, same_unit: 219}
     MORTGAGE: {documents: 8816, tied: 4474, printed_number: 857, printed_street: 152, same_lot: 2189, same_lot_once: 1115, same_unit: 161}
@@ -1221,6 +1226,7 @@ measured:
     LIS_PENDENS: {documents: 826, tied: 343, printed_number: 6, printed_street: 28, same_lot: 206, same_lot_once: 83, same_unit: 20}
     POWER_OF_ATTORNEY: {documents: 444, tied: 130, printed_number: 16, printed_street: 9, same_lot: 63, same_lot_once: 34, same_unit: 8}
     PARTIAL_RELEASE: {documents: 744, tied: 279, printed_number: 7, printed_street: 2, same_lot: 167, same_lot_once: 97, same_unit: 6}
+    TAX_LIEN_STATE: {documents: 165, tied: 0}
   citations:
     printed_page:
       RELEASE:

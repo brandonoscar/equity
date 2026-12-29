@@ -24,7 +24,7 @@ ties:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 1238704423
+  rules: 1958647686
   half: held
   files: 56
   documents: 9162
@@ -191,10 +191,13 @@ measured:
         checks: {}
         verdict: possible
   alone: {}
+  several:
+    lot_in_number: {right: 4, of: 27, verdict: possible}
   first_rule:
     DEED: {documents: 2050, tied: 1521, lot_in_number: 1521}
     RELEASE: {documents: 1998, tied: 1321, lot_in_number: 1321}
     MORTGAGE: {documents: 1928, tied: 1554, lot_in_number: 1554}
+    TAX_LIEN_STATE: {documents: 394, tied: 0}
     ASSIGNMENT: {documents: 237, tied: 179, lot_in_number: 179}
     ABSTRACT_OF_JUDGMENT: {documents: 152, tied: 1, lot_in_number: 1}
     AFFIDAVIT: {documents: 205, tied: 94, lot_in_number: 94}
@@ -208,7 +211,9 @@ measured:
     ASSIGNMENT_OF_RENTS: {documents: 54, tied: 32, lot_in_number: 32}
     LIS_PENDENS: {documents: 54, tied: 40, lot_in_number: 40}
     MECHANICS_LIEN: {documents: 90, tied: 17, lot_in_number: 17}
+    TAX_LIEN_FEDERAL: {documents: 49, tied: 0}
     COURT_ORDER: {documents: 12, tied: 1, lot_in_number: 1}
     FIXTURE_FILING: {documents: 21, tied: 18, lot_in_number: 18}
     SUBORDINATION: {documents: 15, tied: 5, lot_in_number: 5}
+    RESTRICTIVE_COVENANT: {documents: 10, tied: 0}
   citations: {}

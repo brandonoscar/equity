@@ -25,7 +25,7 @@ not_possible:
   - what: a pass on its own checks
     why: >-
       the county records about 17 papers a day. On even files the half year before the list's day has 63 deeds
-      and 82 deeds of trust to check, all 145 right; a pass needs 150 of one kind in the held-out half
+      and 82 deeds of trust to check; a pass needs 150 of one kind in the held-out half
   - what: deeds and loans that print the map number without the account number
     why: >-
       19 of 277 deeds and 26 of 225 deeds of trust print township, range, section and taxlot alone. The county's
@@ -44,7 +44,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 2567413787
+  rules: 3433793996
   half: held
   files: 53
   documents: 852
@@ -121,6 +121,7 @@ measured:
         checks: {}
         verdict: possible
   alone: {}
+  several: {}
   first_rule:
     DEED: {documents: 204, tied: 100, printed_number: 100}
     DEED_OF_TRUST: {documents: 151, tied: 77, printed_number: 77}

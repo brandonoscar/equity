@@ -88,7 +88,7 @@ not_possible:          # counts are from the even files of the spread sample
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 900460887
+  rules: 1277529198
   half: held
   files: 9
   documents: 1287
@@ -129,7 +129,7 @@ measured:
         no_single_fit: 3
         checks: {}
         verdict: links
-        tested_on: &id001 [DEED]
+        tested_on: [DEED]
       EASEMENT:
         documents: 10
         printed: 2
@@ -138,7 +138,7 @@ measured:
         no_single_fit: 1
         checks: {}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED]
     printed_sub:
       DEED:
         documents: 265
@@ -168,10 +168,25 @@ measured:
         checks: {}
         verdict: possible
   alone: {}
+  several:
+    printed_number: {right: 0, of: 0, verdict: links}
   first_rule:
+    RELEASE: {documents: 253, tied: 0}
     DEED: {documents: 265, tied: 245, list_deed: 195, printed_number: 29, printed_sub: 21}
+    DEED_OF_TRUST: {documents: 134, tied: 0}
+    TAX_LIEN_STATE: {documents: 47, tied: 0}
+    COURT_ORDER: {documents: 144, tied: 0}
+    POWER_OF_ATTORNEY: {documents: 25, tied: 0}
     TRANSFER_ON_DEATH_DEED: {documents: 24, tied: 19, printed_number: 10, printed_sub: 9}
     EASEMENT: {documents: 10, tied: 1, printed_sub: 1}
+    PARTIAL_RELEASE: {documents: 5, tied: 0}
+    EXECUTION: {documents: 3, tied: 0}
+    LEASE: {documents: 3, tied: 0}
+    ASSIGNMENT: {documents: 3, tied: 0}
+    TAX_LIEN_FEDERAL: {documents: 6, tied: 0}
+    TRUSTEE_REPORT: {documents: 5, tied: 0}
+    FIXTURE_FILING: {documents: 5, tied: 0}
+    AFFIDAVIT: {documents: 17, tied: 0}
   citations:
     trust_deed_book:
       RELEASE:

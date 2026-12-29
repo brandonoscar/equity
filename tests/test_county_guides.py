@@ -571,12 +571,12 @@ def test_one_teacher_against_two_is_a_disagreement(tmp_path: Path) -> None:
 
 
 def test_a_small_check_that_is_clearly_low_fails_a_rule() -> None:
-    papers = [(cg.Doc(str(i), "DEED", "D", date(2026, 1, 1), *[None] * 5, 1), "p")
+    papers = [(cg.Doc(str(i), "DEED", "D", date(2026, 1, 1), *[None] * 5, 1), str(i))
               for i in range(200)]  # fmt: skip
     for right, of, want in ((17, 20, "possible"), (18, 20, "links"), (16, 19, "links")):
         verdict = score.Verdict()
-        verdict.add(score.tally(papers, lambda *_: True))
-        verdict.add(score.tally(papers[:of], lambda d, _, n=right: int(d.uid) < n))
+        verdict.add(score.tally(papers, lambda d, p: p == d.uid))
+        verdict.add(score.tally(papers[:of], lambda d, p, n=right: p == d.uid and int(p) < n))
         assert str(verdict) == want, (right, of)
     alone = score.Verdict()
     alone.add(score.tally(papers, lambda *_: True), proves=False)
@@ -604,7 +604,7 @@ def test_a_buyer_who_sold_on_the_same_day_had_the_parcel(tmp_path: Path) -> None
     s = _score(tmp_path, _guide([NUMBER]))
     docs = {d.uid: d for d in s.docs}
     assert s.judge_owner(docs["first"], "99001-1") is True
-    s.sold = {"99001-1": [(date(2026, 5, 1), [score.words("TESTOWNER, ANNA")], "first")]}
+    s.sold = {"99001-1": [(date(2026, 5, 1), [score.words("TESTOWNER, ANNA")], "first", False)]}
     assert s.judge_owner(docs["first"], "99001-1") is False  # its own sale says nothing
 
 
@@ -782,20 +782,122 @@ def test_a_listed_name_of_punctuation_alone_is_no_name(tmp_path: Path) -> None:
 
 
 def test_a_number_that_passes_on_one_type_is_read_the_same_on_the_others() -> None:
-    def row(verdict: str, right: int, of: int) -> dict[str, Any]:
-        return {"verdict": verdict, "checks": {"owner": {"right": right, "of": of}} if of else {}}
+    def row(verdict: str, right: int, of: int, chance: float = 0.0) -> dict[str, Any]:
+        check = {"right": right, "of": of, "chance": chance}
+        return {"verdict": verdict, "checks": {"owner": check} if of else {}}
 
     rows = {"DEED": row("links", 990, 1000), "RELEASE": row("possible", 0, 0),
             "MORTGAGE": row("possible", 960, 1000), "HOA_LIEN": row("possible", 18, 20),
-            "MODIFICATION": row("possible", 9, 10), "LEASE": row("possible", 97, 100)}  # fmt: skip
+            "MODIFICATION": row("possible", 9, 10), "LEASE": row("possible", 97, 100),
+            "PLAT": row("possible", 19, 20, 0.8),  # by chance alone 16 would be right
+            "EASEMENT": row("possible", 2, 5)}  # fmt: skip
     score._carry(rows)
     assert {t: r["verdict"] for t, r in rows.items()} == {
         "DEED": "links", "RELEASE": "links", "MORTGAGE": "possible", "HOA_LIEN": "possible",
-        "MODIFICATION": "links", "LEASE": "links"}  # fmt: skip
+        "MODIFICATION": "links", "LEASE": "links", "PLAT": "possible",
+        "EASEMENT": "possible"}  # fmt: skip
     assert rows["RELEASE"]["tested_on"] == ["DEED"] and "tested_on" not in rows["DEED"]
+    score._uncarry(rows)
+    assert rows["RELEASE"]["verdict"] == "links"
+    rows["DEED"]["verdict"] = "possible"  # it failed on the papers that only this rule ties
+    score._uncarry(rows)
+    assert {r["verdict"] for r in rows.values()} == {"possible"}
+    assert not any("tested_on" in r for r in rows.values())
     alone = {"DEED": row("possible", 9, 10), "RELEASE": row("possible", 0, 0)}
     score._carry(alone)
     assert {r["verdict"] for r in alone.values()} == {"possible"}
+
+
+def test_papers_that_are_all_on_one_parcel_pass_nothing() -> None:
+    """Nothing can be shuffled, so nothing tells a right rule from chance."""
+    papers = [(cg.Doc(str(i), "DEED", "D", date(2026, 1, 1), *[None] * 5, 1), "p")
+              for i in range(200)]  # fmt: skip
+    verdict = score.Verdict()
+    verdict.add(score.tally(papers, lambda *_: True))
+    assert str(verdict) == "possible"
+
+
+NAMES = [
+    f"TEST{a}{b}{c}, X{b}{a}{c}" for a in "ABCDEFGHIJ" for b in "ABCDEFGHIJ" for c in "KLMNOPQR"
+]
+
+
+def test_after_the_loader_s_own_numbers_the_deeds_a_rule_adds_are_checked(tmp_path: Path) -> None:
+    """Only a rule on the list's last deed leaves over deeds that are no sale."""
+    n, more = 620, 20
+    _roll(tmp_path, [_parcel(str(1000 + i), who, street=f"{i + 1} OAK ST")
+                     for i, who in enumerate(NAMES)])  # fmt: skip
+    _part(tmp_path, REC, "instrument", [
+        _doc(f"d{i}", f"{i + 1} OAK ST", on="2026-06-01") for i in range(n + more)])  # fmt: skip
+    _people(tmp_path, [(f"d{i}", "grantee", NAMES[i if i < n or i % 2 else i - 300])
+                       for i in range(n + more)])  # fmt: skip
+    street = {**STREET, "fact": "street"}
+    guide = _guide([{"id": "stored", "kind": "stored"}, street])
+    for method, want in (("index_parcel_id", "possible"), ("book_page_xref", "links")):
+        _part(tmp_path, REC, "instrument_parcel", [
+            {"instrument_uid": f"d{i}", "parcel_uid": f"99001-{1000 + i}", "method": method,
+             "superseded_at": None} for i in range(n)])  # fmt: skip
+        got = _score(tmp_path, guide).report()
+        assert got["ties"]["street"]["DEED"]["verdict"] == want, method
+
+
+def test_a_lot_does_not_pass_on_a_teacher_that_fails_for_that_kind(tmp_path: Path) -> None:
+    n = 160
+    _roll(tmp_path, [_parcel(str(1000 + i), who) for i, who in enumerate(NAMES[:n])])
+    docs, people = [], []
+    for i in range(n):  # every deed prints the neighbor's number, every loan its own
+        beside = 1000 + (i + 1) % n
+        docs += [_doc(f"a{i}", f"Elm lot {i} Parcel: {beside}", on="2015-01-01"),
+                 _doc(f"b{i}", f"Elm lot {i} Parcel: {beside}", on="2016-01-01"),
+                 _doc(f"c{i}", f"Parcel: {beside}", on="2026-06-01"),
+                 _doc(f"m{i}", f"Parcel: {1000 + i}", "MORTGAGE", on="2026-06-01")]  # fmt: skip
+        people += [(f"c{i}", "grantee", NAMES[i]), (f"m{i}", "borrower", NAMES[i])]
+    _part(tmp_path, REC, "instrument", docs)
+    _people(tmp_path, people)
+    ties = _score(tmp_path, _guide([NUMBER, LOT])).report()["ties"]
+    assert ties["printed"]["MORTGAGE"]["verdict"] == "links"
+    assert ties["lot"]["DEED"]["checks"]["printed"]["right"] == 2 * n
+    assert ties["lot"]["DEED"]["verdict"] == "possible"
+
+
+def test_a_second_list_does_not_vouch_for_itself(tmp_path: Path) -> None:
+    """It puts every deed one parcel too far, the later ones too; each buyer has sold since."""
+    n = 160
+    _roll(tmp_path, [_parcel(str(1000 + i), who) for i, who in enumerate(NAMES[:n])])
+    docs = [_doc(f"d{i}", place=f"1/{i + 1}", on="2026-05-01") for i in range(n)]
+    docs += [_doc(f"e{i}", place=f"2/{i + 1}", on="2026-08-01") for i in range(n)]
+    for source in (REC, "zz.sales"):
+        _part(tmp_path, source, "instrument", docs)
+    _part(tmp_path, "zz.sales", "instrument_parcel", [
+        {"instrument_uid": f"{k}{i}", "parcel_uid": f"99001-{1000 + (i + 1) % n}", "method": "x",
+         "superseded_at": None} for i in range(n) for k in "de"])  # fmt: skip
+    _people(tmp_path, [row for i in range(n) for row in (
+        (f"d{i}", "grantee", NAMES[i]), (f"e{i}", "grantor", NAMES[i]),
+        (f"e{i}", "grantee", NAMES[i + 200]))])  # fmt: skip
+    sales = {"id": "sales", "kind": "same_paper", "paper": {"source_id": "zz.sales"}}
+    row = _score(tmp_path, _guide([sales])).report()["ties"]["sales"]["DEED"]
+    assert row["checks"]["owner"]["right"] == 0 and row["verdict"] == "possible"
+
+
+def test_a_kind_that_no_rule_ties_is_counted_too(tmp_path: Path) -> None:
+    _roll(tmp_path, [_parcel("1")])
+    _part(tmp_path, REC, "instrument", [
+        *(_doc(f"d{i}", "Parcel: 1") for i in range(20)),
+        *(_doc(f"r{i}", None, "RELEASE") for i in range(20))])  # fmt: skip
+    first = _score(tmp_path, _guide([NUMBER])).report()["first_rule"]
+    assert first["RELEASE"] == {"documents": 20, "tied": 0}
+
+
+def test_the_order_of_a_guide_s_fields_is_part_of_its_rules() -> None:
+    """A field printed again clears the fields written after it."""
+    town, ward = ("town", r"TOWN: (\w+)"), ("ward", r"WARD: (\w+)")
+    nos = {
+        cg.rules_no(
+            {**HEAD, "ties": [{**NUMBER, "document": {**NUMBER["document"], "carry": dict(c)}}]}
+        )
+        for c in ((town, ward), (ward, town))
+    }
+    assert len(nos) == 2
 
 
 def test_an_owner_of_many_parcels_teaches_no_plat_code(tmp_path: Path) -> None:
@@ -838,7 +940,7 @@ def _write_guide(config: Path, ties: list[dict[str, Any]], **more: Any) -> Path:
     data = {**HEAD, "ties": ties, **more}
     if "measured" in more:
         data["measured"] = {"rules": cg.rules_no(data), **more["measured"]}
-    path.write_text(yaml.safe_dump(data))
+    path.write_text(yaml.safe_dump(data, sort_keys=False))
     cg.load.cache_clear()
     return path
 
@@ -1020,8 +1122,8 @@ def test_a_release_for_less_land_than_the_loan_does_not_end_it(
     said = _run(lake)
     assert [r[0] for r in _links(lake, "instrument_ref")] == [
         "all_lots", "both", "loan_mute", "moved", "no_lot"]  # fmt: skip
-    assert "  3 papers not linked: for less land than the loan" in said
-    assert "  2 papers not linked: on other land" in said
+    assert "  3 links to an earlier paper left out: for less land than the loan" in said
+    assert "  2 links to an earlier paper left out: on other land" in said
 
 
 def test_a_partial_release_frees_one_whole_parcel_of_the_loan(tmp_path: Path, config: Path) -> None:
@@ -1036,6 +1138,43 @@ def test_a_partial_release_frees_one_whole_parcel_of_the_loan(tmp_path: Path, co
     _pages(config)
     _run(lake)
     assert _links(lake, "instrument_ref") == [("good", "loan", "partial_release", "99001-2")]
+
+
+def test_a_release_by_lot_or_street_is_held_to_the_same_land(tmp_path: Path, config: Path) -> None:
+    """Lots of which no parcel is known, and numbers that are on no list, count as land too."""
+    lot = {**LOT, "document": {"pattern": r"(?:P/O )?(?P<plat>ELM|OAK) LOT (?P<lot>\d+)",
+                               "part": "P/O"}}  # fmt: skip
+    street = {**STREET, "document": {"pattern": r"\|(?P<n>.+)"}}
+    lake = tmp_path / "lake"
+    _roll(lake, [_parcel("1", street="5 OAK ST"), _parcel("2", street="7 OAK ST")])
+    _part(lake, REC, "instrument", [
+        _doc("lots", "Elm lot 1 Elm lot 2 Elm lot 3", "MORTGAGE", "2020-01-01", "50/7"),
+        _doc("lot", "Oak lot 4", "MORTGAGE", "2020-01-01", "50/8"),
+        _doc("two", "Parcel: 1 Parcel: 9", "MORTGAGE", "2020-01-01", "50/9"),  # 9: not listed
+        _doc("gone", "Parcel: 9", "MORTGAGE", "2020-01-01", "60/1"),
+        _doc("one_lot", "OR 50/7 Elm lot 1", "RELEASE"),
+        _doc("all_lots", "OR 50/7 Elm lot 3 Elm lot 2 Elm lot 1", "RELEASE"),
+        _doc("strip", "OR 50/8 P/O Oak lot 4", "RELEASE"),
+        _doc("by_street", "OR 50/9 |5 OAK ST", "RELEASE"),
+        _doc("elsewhere", "OR 60/1 Parcel: 1", "ASSIGNMENT"),
+        _doc("whole", "OR 50/8 Oak lot 4", "RELEASE")])  # fmt: skip
+    _write_guide(config, [NUMBER, street, lot], citations=PAGES, measured={
+        "ties": {}, "citations": {"page": dict.fromkeys(ACTS, PASSED)}})  # fmt: skip
+    said = _run(lake)
+    assert [r[0] for r in _links(lake, "instrument_ref")] == ["all_lots", "whole"]
+    assert "  3 links to an earlier paper left out: for less land than the loan" in said
+    assert "  1 links to an earlier paper left out: on other land" in said
+
+
+def test_only_the_parcel_that_is_split_is_marked_a_part(tmp_path: Path, config: Path) -> None:
+    lake = tmp_path / "lake"
+    _roll(lake, [_parcel("1"), _parcel("2")])
+    _part(lake, REC, "instrument", [_doc("deed", "P/O Parcel: 1 Parcel: 2")])
+    _pages(config)
+    _run(lake)
+    out = (lake / REC / "instrument_parcel" / cg.FILE).as_posix()
+    rows = duckdb.connect().execute(f"SELECT evidence FROM '{out}' ORDER BY parcel_uid").fetchall()
+    assert [json.loads(e)["part_of_parcel"] for (e,) in rows] == [True, False]
 
 
 def test_a_release_of_other_people_is_left_out_where_names_were_tested(
@@ -1054,7 +1193,7 @@ def test_a_release_of_other_people_is_left_out_where_names_were_tested(
         _pages(config, checks={"same_name": {"right": of, "of": of}})
         said = _run(lake)
         assert [r[0] for r in _links(lake, "instrument_ref")] == want
-    assert "  1 papers not linked: of other people" in said
+    assert "  1 links to an earlier paper left out: of other people" in said
 
 
 def test_a_second_run_writes_the_same_links(tmp_path: Path, config: Path) -> None:
@@ -1123,7 +1262,7 @@ def test_a_broken_file_stops_only_its_own_county(tmp_path: Path, config: Path) -
         "ties": {"printed": {"DEED": PASSED}}}).read_text())  # fmt: skip
     data |= {"source_id": "zz.broken"}
     data["measured"]["rules"] = cg.rules_no(data)
-    (config / cg.FOLDER / "zz.broken.yaml").write_text(yaml.safe_dump(data))
+    (config / cg.FOLDER / "zz.broken.yaml").write_text(yaml.safe_dump(data, sort_keys=False))
     part = lake / "zz.broken/instrument/00001.parquet"
     part.write_bytes(part.read_bytes()[:200])
     assert any("NOT RUN" in line for line in _run(lake, ["zz.broken", REC]))
@@ -1155,10 +1294,10 @@ def test_a_rule_that_changed_after_it_was_scored_writes_nothing(
     remark = {**scored, "ties": [{**NUMBER, "why": "said better"}], "not_possible": []}
     other = {**scored, "ties": [{**NUMBER, "doc_types": ["DEED"]}]}
     for data, code in ((remark, 0), (other, 1)):
-        path.write_text(yaml.safe_dump(data))
+        path.write_text(yaml.safe_dump(data, sort_keys=False))
         cg.load.cache_clear()
         assert cg.main(["check", "--source", REC]) == code
-        assert any("score it again" in line for line in _run(lake)) == bool(code)
+        assert any("score it" in line for line in _run(lake)) == bool(code)
     _write_guide(config, [NUMBER], measured={"ties": {"printed": {"DEED": {"verdict": "no"}}}})
     assert "  instrument_parcel/county_guides.parquet is gone here" in "\n".join(_run(lake))
 
@@ -1192,7 +1331,7 @@ def test_a_county_whose_files_are_not_here_does_not_stop_the_others(
     text = _write_guide(config, [NUMBER], measured={"ties": ties}).read_text()
     data = yaml.safe_load(text.replace(REC, "zz.other"))
     data["measured"]["rules"] = cg.rules_no(data)
-    (config / cg.FOLDER / "zz.other.yaml").write_text(yaml.safe_dump(data))
+    (config / cg.FOLDER / "zz.other.yaml").write_text(yaml.safe_dump(data, sort_keys=False))
     assert cg.main(["run", "--lake", str(lake)]) == 0
     kept = (lake / REC / "instrument_parcel" / cg.FILE).read_bytes()
     parts = lake / REC / "_parts"
@@ -1205,13 +1344,60 @@ def test_a_county_whose_files_are_not_here_does_not_stop_the_others(
     assert cg.main(["run", "--lake", str(lake)]) == 1
 
 
-def test_an_unmeasured_guide_writes_nothing(tmp_path: Path, config: Path) -> None:
+def test_a_guide_without_figures_leaves_the_stored_links_as_they_are(
+    tmp_path: Path, config: Path
+) -> None:
     lake = tmp_path / "lake"
     _roll(lake, [_parcel("1")])
     _part(lake, REC, "instrument", [_doc("a", "Parcel: 1")])
-    _write_guide(config, [NUMBER])
-    cg.run(lake, [REC], log=lambda _: None)
-    assert not (lake / REC / "instrument_parcel" / cg.FILE).exists()
+    _write_guide(config, [NUMBER], measured={"ties": {"printed": {"DEED": PASSED}}})
+    _run(lake)
+    _write_guide(config, [NUMBER])  # its figures are taken out, to score it again
+    assert "NOT RUN" in _run(lake)[0] and cg.main(["check"]) == 1
+    assert _links(lake) == [("a", "99001-1", "index_parcel_id")]
+
+
+def test_both_tables_are_written_or_neither(
+    tmp_path: Path, config: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    lake = tmp_path / "lake"
+    _roll(lake, [_parcel("1"), _parcel("2")])
+    loan = _doc("loan", "Parcel: 1", "MORTGAGE", "2020-01-01", "50/7")
+    _part(lake, REC, "instrument", [loan, _doc("paid", "OR 50/7", "RELEASE")])
+    _pages(config)
+    _run(lake)
+    before = _links(lake), _links(lake, "instrument_ref")
+    assert all(before)
+    _part(lake, REC, "instrument", [{**loan, "legal_desc_raw": "Parcel: 2"},
+                                    _doc("paid", "OR 50/7", "RELEASE")])  # fmt: skip
+    write = cg.write_batches
+
+    def full(batches: Any, src: Path, table: str, file: str) -> int:
+        if table == "instrument_ref":
+            raise duckdb.OutOfMemoryException("made up")
+        return write(batches, src, table, file)
+
+    monkeypatch.setattr(cg, "write_batches", full)
+    assert "NOT RUN" in _run(lake)[0]
+    assert (_links(lake), _links(lake, "instrument_ref")) == before
+    assert sorted(p.name for p in lake.iterdir()) == sorted({REC, ROLL})
+
+
+def test_a_guide_edited_while_it_was_scored_keeps_its_old_figures(
+    tmp_path: Path, config: Path
+) -> None:
+    path = _write_guide(config, [NUMBER])
+    rules = cg.rules_no(yaml.safe_load(path.read_text()))
+    before = _write_guide(config, [STREET]).read_text()
+    with pytest.raises(SystemExit, match="edited while it was scored"):
+        score.save(path, {"half": "held"}, date(2026, 12, 29), rules)
+    assert path.read_text() == before
+
+
+def test_a_second_list_kept_with_the_owner_list_hides_none_of_its_tables() -> None:
+    sales = {"id": "sales", "kind": "same_paper", "paper": {"source_id": ROLL}}
+    assert cg._needs(_guide([sales, STREET]))[ROLL] == (
+        "parcel", "address", "instrument", "instrument_parcel")  # fmt: skip
 
 
 def test_saving_replaces_the_measured_block_only(tmp_path: Path, config: Path) -> None:

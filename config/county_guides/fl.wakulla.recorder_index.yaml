@@ -84,7 +84,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 818063101
+  rules: 2325482109
   half: held
   files: 1239
   documents: 50712
@@ -101,7 +101,7 @@ measured:
         more_parcels: 871
         no_single_fit: 40
         checks:
-          owner: {right: 412, of: 413, unknown: 196, chance: 0.0008}
+          owner: {right: 410, of: 412, unknown: 197, chance: 0.0008}
         verdict: links
       MORTGAGE:
         documents: 7068
@@ -433,10 +433,23 @@ measured:
         checks: {}
         verdict: possible
   alone: {}
+  several:
+    sales_list: {right: 13, of: 13, verdict: links}
+    lot: {right: 0, of: 0, verdict: possible}
+    lot_fixed_letter: {right: 0, of: 0, verdict: possible}
+    same_lot: {right: 0, of: 0, verdict: possible}
   first_rule:
     DEED: {documents: 12051, tied: 11264, list_deed: 1, lot: 56, lot_fixed_letter: 10, sales_list: 11163, same_lot: 34}
     MORTGAGE: {documents: 7068, tied: 71, lot: 43, lot_fixed_letter: 9, same_lot: 19}
     RELEASE: {documents: 6904, tied: 1, lot: 1}
     AFFIDAVIT: {documents: 2330, tied: 77, lot: 44, lot_fixed_letter: 7, same_lot: 26}
+    JUDGMENT_LIEN: {documents: 2275, tied: 0}
+    ASSIGNMENT: {documents: 1448, tied: 0}
+    POWER_OF_ATTORNEY: {documents: 891, tied: 0}
     PARTIAL_RELEASE: {documents: 686, tied: 362, lot: 173, lot_fixed_letter: 21, same_lot: 168}
+    MODIFICATION: {documents: 683, tied: 0}
+    LIS_PENDENS: {documents: 459, tied: 0}
+    STATUTORY_LIEN: {documents: 404, tied: 0}
+    FIXTURE_FILING: {documents: 356, tied: 0}
+    COURT_ORDER: {documents: 41, tied: 0}
   citations: {}

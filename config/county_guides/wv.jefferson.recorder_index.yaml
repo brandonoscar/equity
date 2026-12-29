@@ -114,7 +114,7 @@ not_possible:          # counts are from the even files
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 1540566319
+  rules: 3284165289
   half: held
   files: 260
   documents: 79514
@@ -359,17 +359,31 @@ measured:
       owner: {right: 153, of: 153}
     same_phase_lot:
       owner: {right: 96, of: 97}
+  several:
+    phase_and_lot: {right: 0, of: 0, verdict: possible}
+    same_phase_lot: {right: 0, of: 0, verdict: possible}
   first_rule:
     RELEASE: {documents: 21808, tied: 2019, cited: 2019}
     DEED_OF_TRUST: {documents: 14551, tied: 5184, phase_and_lot: 2068, same_lot_and_acres: 1092, same_phase_lot: 2024}
     DEED: {documents: 12493, tied: 8241, list_deed: 6781, phase_and_lot: 514, same_lot_and_acres: 319, same_phase_lot: 627}
+    TAX_LIEN_STATE: {documents: 6546, tied: 0}
+    COURT_ORDER: {documents: 5155, tied: 0}
     ASSIGNMENT: {documents: 1729, tied: 207, cited: 207}
+    POWER_OF_ATTORNEY: {documents: 908, tied: 0}
     PARTIAL_RELEASE: {documents: 794, tied: 33, phase_and_lot: 21, same_lot_and_acres: 4, same_phase_lot: 8}
     ASSIGNMENT_OF_RENTS: {documents: 632, tied: 125, phase_and_lot: 11, same_lot_and_acres: 58, same_phase_lot: 56}
+    EXECUTION: {documents: 512, tied: 0}
     TRUSTEE_REPORT: {documents: 453, tied: 16, same_lot_and_acres: 4, same_phase_lot: 12}
     MODIFICATION: {documents: 383, tied: 71, cited: 71}
     SUBSTITUTE_TRUSTEE: {documents: 366, tied: 34, cited: 25, phase_and_lot: 3, same_lot_and_acres: 1, same_phase_lot: 5}
     EASEMENT: {documents: 343, tied: 1, same_lot_and_acres: 1}
+    FIXTURE_FILING: {documents: 273, tied: 0}
+    TAX_LIEN_FEDERAL: {documents: 235, tied: 0}
+    AFFIDAVIT: {documents: 139, tied: 0}
+    RESTRICTIVE_COVENANT: {documents: 104, tied: 0}
+    MECHANICS_LIEN: {documents: 89, tied: 0}
+    LIS_PENDENS: {documents: 65, tied: 0}
+    LEASE: {documents: 35, tied: 0}
   citations:
     trust_book:
       RELEASE:

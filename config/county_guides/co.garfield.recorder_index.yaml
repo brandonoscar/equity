@@ -16,8 +16,11 @@ ties:
     min_teachers: 2
     why: >-
       the last three digits of the parcel number are the lot; the first nine are learned for each plat (its
-      reception number) and block. A lot is read only when the text shows what follows it, so a number cut in
-      half is never read. Lots with a letter (F11) are left out: 8 of 9 checked right
+      reception number) and block. A lot is read only when the text shows what follows it, so a lot cut in half
+      is never read; a block that touches the cut (BLOCK 2...) is read, and on a few papers could be a longer one.
+      Lots with a letter (F11) are left out: one of the few that could be checked was wrong.
+      The owner check proves less than it seems to: some lots are taught only by other papers of the same lot,
+      often the same buyer's deed and loan
     document:
       pattern: 'SUBDIVISION (?P<plat>\d{3,7}) (?:(?!SUBDIVISION \d).)*? LOT (?P<lot>\d{1,3})(?: BLOCK (?P<block>[A-Z0-9]{1,3})(?= ?\.\.| SEE?\b| S\.\.| ?,|$| SUBDIVISION| SECTION)|(?= SEE?\b| S\.\.| ?,|$| SUBDIVISION| SECTION))'
       steps:
@@ -43,46 +46,46 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 641214391
+  rules: 478033558
   half: held
   files: 42
   documents: 2243
   first_day: 2016-12-12
   last_day: 2026-08-10
-  files_checked: 111
+  files_checked: 544
   owners_as_of: 2025-12-30
   ties:
     plat_lot:
       RELEASE:
         documents: 627
         printed: 6
-        one_parcel: 2
+        one_parcel: 3
         more_parcels: 0
         no_single_fit: 0
         checks: {}
         verdict: possible
-      DEED_OF_TRUST:
-        documents: 442
-        printed: 180
-        one_parcel: 92
-        more_parcels: 0
-        no_single_fit: 0
-        checks:
-          owner: {right: 71, of: 72, unknown: 6, chance: 0.0}
-        verdict: possible
       DEED:
         documents: 401
         printed: 128
-        one_parcel: 56
+        one_parcel: 76
         more_parcels: 0
         no_single_fit: 0
         checks:
-          owner: {right: 34, of: 34, unknown: 21, chance: 0.0}
+          owner: {right: 59, of: 64, unknown: 42, chance: 0.0}
+        verdict: possible
+      DEED_OF_TRUST:
+        documents: 442
+        printed: 180
+        one_parcel: 139
+        more_parcels: 0
+        no_single_fit: 1
+        checks:
+          owner: {right: 117, of: 122, unknown: 11, chance: 0.0}
         verdict: possible
       ASSIGNMENT:
         documents: 65
         printed: 4
-        one_parcel: 0
+        one_parcel: 2
         more_parcels: 0
         no_single_fit: 0
         checks: {}
@@ -90,24 +93,24 @@ measured:
       MODIFICATION:
         documents: 33
         printed: 7
-        one_parcel: 2
+        one_parcel: 4
         more_parcels: 0
         no_single_fit: 0
         checks:
-          owner: {right: 3, of: 3, chance: 0.0}
+          owner: {right: 3, of: 4, chance: 0.0}
         verdict: possible
-      ASSIGNMENT_OF_RENTS:
-        documents: 20
-        printed: 3
+      POWER_OF_ATTORNEY:
+        documents: 25
+        printed: 2
         one_parcel: 2
         more_parcels: 0
         no_single_fit: 0
         checks: {}
         verdict: possible
-      POWER_OF_ATTORNEY:
-        documents: 25
-        printed: 2
-        one_parcel: 1
+      ASSIGNMENT_OF_RENTS:
+        documents: 20
+        printed: 3
+        one_parcel: 3
         more_parcels: 0
         no_single_fit: 0
         checks: {}
@@ -120,18 +123,18 @@ measured:
         no_single_fit: 0
         checks: {}
         verdict: possible
-      AFFIDAVIT:
-        documents: 16
-        printed: 3
-        one_parcel: 0
+      PARTIAL_RELEASE:
+        documents: 19
+        printed: 4
+        one_parcel: 3
         more_parcels: 0
         no_single_fit: 0
         checks: {}
         verdict: possible
-      PARTIAL_RELEASE:
-        documents: 19
-        printed: 4
-        one_parcel: 2
+      AFFIDAVIT:
+        documents: 16
+        printed: 3
+        one_parcel: 1
         more_parcels: 0
         no_single_fit: 0
         checks: {}
@@ -139,19 +142,37 @@ measured:
       SUBORDINATION:
         documents: 14
         printed: 5
+        one_parcel: 4
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      LIS_PENDENS:
+        documents: 3
+        printed: 2
         one_parcel: 2
         more_parcels: 0
         no_single_fit: 0
         checks: {}
         verdict: possible
   alone: {}
+  several: {}
   first_rule:
-    RELEASE: {documents: 627, tied: 2, plat_lot: 2}
-    DEED_OF_TRUST: {documents: 442, tied: 92, plat_lot: 92}
-    DEED: {documents: 401, tied: 56, plat_lot: 56}
-    MODIFICATION: {documents: 33, tied: 2, plat_lot: 2}
-    ASSIGNMENT_OF_RENTS: {documents: 20, tied: 2, plat_lot: 2}
-    POWER_OF_ATTORNEY: {documents: 25, tied: 1, plat_lot: 1}
-    PARTIAL_RELEASE: {documents: 19, tied: 2, plat_lot: 2}
-    SUBORDINATION: {documents: 14, tied: 2, plat_lot: 2}
+    RELEASE: {documents: 627, tied: 3, plat_lot: 3}
+    DEED: {documents: 401, tied: 76, plat_lot: 76}
+    DEED_OF_TRUST: {documents: 442, tied: 139, plat_lot: 139}
+    ABSTRACT_OF_JUDGMENT: {documents: 87, tied: 0}
+    ASSIGNMENT: {documents: 65, tied: 2, plat_lot: 2}
+    MODIFICATION: {documents: 33, tied: 4, plat_lot: 4}
+    POWER_OF_ATTORNEY: {documents: 25, tied: 2, plat_lot: 2}
+    ASSIGNMENT_OF_RENTS: {documents: 20, tied: 3, plat_lot: 3}
+    EASEMENT: {documents: 17, tied: 0}
+    PARTIAL_RELEASE: {documents: 19, tied: 3, plat_lot: 3}
+    AFFIDAVIT: {documents: 16, tied: 1, plat_lot: 1}
+    RESTRICTIVE_COVENANT: {documents: 6, tied: 0}
+    SUBORDINATION: {documents: 14, tied: 4, plat_lot: 4}
+    TAX_LIEN_FEDERAL: {documents: 22, tied: 0}
+    LIS_PENDENS: {documents: 3, tied: 2, plat_lot: 2}
+    MECHANICS_LIEN: {documents: 1, tied: 0}
+    LEASE: {documents: 3, tied: 0}
   citations: {}

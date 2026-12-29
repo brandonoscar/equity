@@ -827,13 +827,13 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 1647827719
+  rules: 2723046095
   half: held
   files: 63
   documents: 38754
   first_day: 2016-12-23
   last_day: 2021-03-18
-  files_checked: 70
+  files_checked: 126
   owners_as_of: 2026-11-25
   ties:
     stored_serial:
@@ -844,16 +844,7 @@ measured:
         more_parcels: 226
         no_single_fit: 0
         checks:
-          plat_and_lot: {right: 2795, of: 2819, unknown: 7477, chance: 0.0}
-        verdict: links
-      DEED:
-        documents: 9489
-        printed: 9456
-        one_parcel: 8623
-        more_parcels: 265
-        no_single_fit: 0
-        checks:
-          plat_and_lot: {right: 2201, of: 2217, unknown: 6406, chance: 0.0}
+          plat_and_lot: {right: 5369, of: 5420, unknown: 14248, chance: 0.0}
         verdict: links
       RELEASE:
         documents: 9528
@@ -862,7 +853,16 @@ measured:
         more_parcels: 253
         no_single_fit: 0
         checks:
-          plat_and_lot: {right: 2236, of: 2255, unknown: 6649, chance: 0.0}
+          plat_and_lot: {right: 4428, of: 4478, unknown: 12754, chance: 0.0}
+        verdict: links
+      DEED:
+        documents: 9489
+        printed: 9456
+        one_parcel: 8623
+        more_parcels: 265
+        no_single_fit: 0
+        checks:
+          plat_and_lot: {right: 4117, of: 4149, unknown: 12323, chance: 0.0}
         verdict: links
       SUBSTITUTE_TRUSTEE:
         documents: 3702
@@ -871,7 +871,7 @@ measured:
         more_parcels: 82
         no_single_fit: 0
         checks:
-          plat_and_lot: {right: 920, of: 927, unknown: 2626, chance: 0.0}
+          plat_and_lot: {right: 1782, of: 1794, unknown: 4908, chance: 0.0}
         verdict: links
       ASSIGNMENT:
         documents: 511
@@ -880,7 +880,7 @@ measured:
         more_parcels: 48
         no_single_fit: 0
         checks:
-          plat_and_lot: {right: 86, of: 90, unknown: 349, chance: 0.0}
+          plat_and_lot: {right: 172, of: 177, unknown: 736, chance: 0.0}
         verdict: possible
       PARTIAL_RELEASE:
         documents: 243
@@ -889,7 +889,7 @@ measured:
         more_parcels: 70
         no_single_fit: 0
         checks:
-          plat_and_lot: {right: 51, of: 51, unknown: 97, chance: 0.0}
+          plat_and_lot: {right: 89, of: 89, unknown: 224, chance: 0.0}
         verdict: possible
       JUDGMENT_LIEN:
         documents: 249
@@ -907,7 +907,7 @@ measured:
         more_parcels: 6
         no_single_fit: 0
         checks:
-          plat_and_lot: {right: 54, of: 54, unknown: 127, chance: 0.0}
+          plat_and_lot: {right: 112, of: 113, unknown: 258, chance: 0.0}
         verdict: possible
       MODIFICATION:
         documents: 129
@@ -916,7 +916,7 @@ measured:
         more_parcels: 17
         no_single_fit: 0
         checks:
-          plat_and_lot: {right: 26, of: 26, unknown: 81, chance: 0.0}
+          plat_and_lot: {right: 46, of: 46, unknown: 170, chance: 0.0}
         verdict: possible
       LIS_PENDENS:
         documents: 27
@@ -925,98 +925,127 @@ measured:
         more_parcels: 2
         no_single_fit: 0
         checks:
-          plat_and_lot: {right: 1, of: 1, unknown: 18, chance: 0.0}
+          plat_and_lot: {right: 3, of: 3, unknown: 36, chance: 0.0}
+        verdict: possible
+      MORTGAGE:
+        documents: 12
+        printed: 12
+        one_parcel: 12
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          plat_and_lot: {right: 9, of: 9, unknown: 12, chance: 0.0}
         verdict: possible
     cited_paper:
       RELEASE:
         documents: 9528
         printed: 9440
-        one_parcel: 419
-        more_parcels: 5
+        one_parcel: 811
+        more_parcels: 17
         no_single_fit: 0
         checks:
-          plat_and_lot: {right: 120, of: 120, unknown: 299, chance: 0.0}
-        verdict: possible
+          plat_and_lot: {right: 488, of: 496, unknown: 1159, chance: 0.0}
+        verdict: links
       SUBSTITUTE_TRUSTEE:
         documents: 3702
         printed: 3680
-        one_parcel: 139
-        more_parcels: 2
+        one_parcel: 261
+        more_parcels: 4
         no_single_fit: 0
         checks:
-          plat_and_lot: {right: 33, of: 34, unknown: 105, chance: 0.0}
+          plat_and_lot: {right: 141, of: 145, unknown: 353, chance: 0.0}
         verdict: possible
       ASSIGNMENT:
         documents: 511
         printed: 431
-        one_parcel: 16
+        one_parcel: 29
         more_parcels: 2
         no_single_fit: 0
-        checks: {}
+        checks:
+          plat_and_lot: {right: 8, of: 9, unknown: 52, chance: 0.0}
         verdict: possible
       MODIFICATION:
         documents: 129
         printed: 127
-        one_parcel: 9
-        more_parcels: 1
+        one_parcel: 10
+        more_parcels: 4
         no_single_fit: 0
         checks:
-          plat_and_lot: {right: 3, of: 3, unknown: 6, chance: 0.0}
+          plat_and_lot: {right: 7, of: 7, unknown: 17, chance: 0.0}
         verdict: possible
   alone: {}
+  several: {}
   first_rule:
     DEED_OF_TRUST: {documents: 10771, tied: 10522, stored_serial: 10522}
-    DEED: {documents: 9489, tied: 8888, stored_serial: 8888}
     RELEASE: {documents: 9528, tied: 9158, cited_paper: 1, stored_serial: 9157}
+    DEED: {documents: 9489, tied: 8888, stored_serial: 8888}
     SUBSTITUTE_TRUSTEE: {documents: 3702, tied: 3636, cited_paper: 1, stored_serial: 3635}
     ASSIGNMENT: {documents: 511, tied: 487, stored_serial: 487}
+    FIXTURE_FILING: {documents: 262, tied: 0}
     PARTIAL_RELEASE: {documents: 243, tied: 218, stored_serial: 218}
+    AFFIDAVIT: {documents: 257, tied: 0}
     JUDGMENT_LIEN: {documents: 249, tied: 5, stored_serial: 5}
+    SUBORDINATION: {documents: 263, tied: 0}
     STATUTORY_LIEN: {documents: 205, tied: 187, stored_serial: 187}
+    POWER_OF_ATTORNEY: {documents: 146, tied: 0}
+    TAX_LIEN_FEDERAL: {documents: 112, tied: 0}
     MODIFICATION: {documents: 129, tied: 124, stored_serial: 124}
+    NOTICE_OF_DEFAULT: {documents: 39, tied: 0}
     LIS_PENDENS: {documents: 27, tied: 21, stored_serial: 21}
+    LEASE: {documents: 25, tied: 0}
+    EASEMENT: {documents: 26, tied: 0}
+    EXTENSION: {documents: 11, tied: 0}
+    MORTGAGE: {documents: 12, tied: 12, stored_serial: 12}
   citations:
     stored:
       RELEASE:
         documents: 9528
         printed: 9440
-        found: 499
+        found: 918
         several: 0
         checks:
-          same_name: {right: 418, of: 423, unknown: 75, chance: 0.0}
-          any_name: {right: 447, of: 450, unknown: 48, chance: 0.0163}
+          same_name: {right: 418, of: 423, unknown: 1434, chance: 0.0}
+          any_name: {right: 448, of: 450, unknown: 1407, chance: 0.017}
         verdict: links
       SUBSTITUTE_TRUSTEE:
         documents: 3702
         printed: 3680
-        found: 163
+        found: 289
         several: 0
         checks:
-          any_name: {right: 27, of: 43, unknown: 120, chance: 0.0078}
+          any_name: {right: 27, of: 67, unknown: 483, chance: 0.005}
         verdict: possible
       ASSIGNMENT:
         documents: 511
         printed: 431
-        found: 22
+        found: 36
         several: 0
         checks:
-          any_name: {right: 18, of: 20, chance: 0.2542}
+          any_name: {right: 18, of: 20, unknown: 52, chance: 0.2542}
         verdict: possible
       PARTIAL_RELEASE:
         documents: 243
         printed: 162
-        found: 5
+        found: 22
         several: 0
         checks:
-          same_name: {right: 3, of: 3, unknown: 1, chance: 0.0}
-          any_name: {right: 4, of: 4, chance: 0.0}
+          same_name: {right: 3, of: 3, unknown: 58, chance: 0.0}
+          any_name: {right: 4, of: 4, unknown: 57, chance: 0.0}
         verdict: possible
       MODIFICATION:
         documents: 129
         printed: 127
-        found: 12
+        found: 17
         several: 0
         checks:
-          same_name: {right: 10, of: 12, chance: 0.0}
-          any_name: {right: 12, of: 12, chance: 0.0286}
+          same_name: {right: 10, of: 12, unknown: 22, chance: 0.0}
+          any_name: {right: 12, of: 12, unknown: 22, chance: 0.0286}
+        verdict: possible
+      EXTENSION:
+        documents: 11
+        printed: 1
+        found: 1
+        several: 0
+        checks:
+          any_name: {right: 1, of: 1, chance: 0.0}
         verdict: possible

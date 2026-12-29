@@ -129,7 +129,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 3620993882
+  rules: 1695049314
   half: held
   files: 63
   documents: 2196
@@ -172,7 +172,7 @@ measured:
           printed_block: {right: 40, of: 41, unknown: 72, chance: 0.0165}
           printed_section: {right: 23, of: 23, unknown: 90, chance: 0.0}
         verdict: links
-        tested_on: &id001 [DEED_OF_TRUST, DEED]
+        tested_on: [DEED_OF_TRUST, DEED]
       ASSIGNMENT:
         documents: 60
         printed: 35
@@ -184,7 +184,7 @@ measured:
           printed_block: {right: 15, of: 15, unknown: 44, chance: 0.0}
           printed_section: {right: 15, of: 15, unknown: 44, chance: 0.0}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED_OF_TRUST, DEED]
       EASEMENT:
         documents: 34
         printed: 34
@@ -196,7 +196,7 @@ measured:
           printed_block: {right: 9, of: 9, unknown: 32, chance: 0.3846}
           printed_section: {right: 20, of: 20, unknown: 21, chance: 0.0}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED_OF_TRUST, DEED]
       POWER_OF_ATTORNEY:
         documents: 23
         printed: 10
@@ -208,7 +208,7 @@ measured:
           printed_block: {right: 3, of: 3, unknown: 11, chance: 0.0}
           printed_section: {right: 3, of: 3, unknown: 11, chance: 0.0}
         verdict: links
-        tested_on: *id001
+        tested_on: [DEED_OF_TRUST, DEED]
     cited_loan:
       ASSIGNMENT:
         documents: 60
@@ -223,6 +223,8 @@ measured:
           printed_number: {right: 10, of: 10, unknown: 1, chance: 0.0}
         verdict: possible
   alone: {}
+  several:
+    printed_number: {right: 0, of: 0, verdict: links}
   first_rule:
     DEED_OF_TRUST: {documents: 372, tied: 362, printed_number: 362}
     DEED: {documents: 247, tied: 236, printed_number: 236}

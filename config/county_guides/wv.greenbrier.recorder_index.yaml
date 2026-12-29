@@ -105,7 +105,7 @@ not_possible:          # counts are from the even files of the spread sample
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 1021878958
+  rules: 345449938
   half: held
   files: 9
   documents: 1155
@@ -164,8 +164,21 @@ measured:
           list_deed: {right: 102, of: 106, unknown: 91, chance: 0.0}
         verdict: possible
   alone: {}
+  several: {}
   first_rule:
+    RELEASE: {documents: 340, tied: 0}
     DEED: {documents: 272, tied: 215, list_deed: 147, printed_number: 59, printed_number_two_districts: 2, printed_sub: 7}
+    DEED_OF_TRUST: {documents: 144, tied: 0}
+    COURT_ORDER: {documents: 118, tied: 0}
+    ASSIGNMENT: {documents: 21, tied: 0}
+    EASEMENT: {documents: 2, tied: 0}
+    POWER_OF_ATTORNEY: {documents: 15, tied: 0}
+    MODIFICATION: {documents: 5, tied: 0}
+    PARTIAL_RELEASE: {documents: 10, tied: 0}
+    SUBSTITUTE_TRUSTEE: {documents: 7, tied: 0}
+    AFFIDAVIT: {documents: 5, tied: 0}
+    EXECUTION: {documents: 4, tied: 0}
+    MECHANICS_LIEN: {documents: 2, tied: 0}
   citations:
     trust_deed_book:
       RELEASE:

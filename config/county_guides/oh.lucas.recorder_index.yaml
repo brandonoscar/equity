@@ -62,7 +62,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 2890819432
+  rules: 1003522392
   half: held
   files: 56
   documents: 11608
@@ -79,7 +79,7 @@ measured:
         more_parcels: 77
         no_single_fit: 16
         checks:
-          owner: {right: 1291, of: 1303, unknown: 415, chance: 0.0}
+          owner: {right: 1288, of: 1302, unknown: 416, chance: 0.0}
         verdict: links
     cited_loan:
       RELEASE:
@@ -99,8 +99,25 @@ measured:
         checks: {}
         verdict: possible
   alone: {}
+  several:
+    sales_list: {right: 81, of: 82, verdict: links}
   first_rule:
     DEED: {documents: 3830, tied: 1060, sales_list: 1060}
+    MORTGAGE: {documents: 3084, tied: 0}
+    RELEASE: {documents: 2914, tied: 0}
+    ASSIGNMENT: {documents: 663, tied: 0}
+    STATUTORY_LIEN: {documents: 258, tied: 0}
+    TRANSFER_ON_DEATH_DEED: {documents: 170, tied: 0}
+    POWER_OF_ATTORNEY: {documents: 185, tied: 0}
+    COURT_ORDER: {documents: 104, tied: 0}
+    FIXTURE_FILING: {documents: 51, tied: 0}
+    PARTIAL_RELEASE: {documents: 69, tied: 0}
+    TAX_LIEN_FEDERAL: {documents: 31, tied: 0}
+    EASEMENT: {documents: 51, tied: 0}
+    LEASE: {documents: 37, tied: 0}
+    LAND_CONTRACT: {documents: 26, tied: 0}
+    SUBORDINATION: {documents: 19, tied: 0}
+    RESTRICTIVE_COVENANT: {documents: 5, tied: 0}
   citations:
     stored:
       RELEASE:

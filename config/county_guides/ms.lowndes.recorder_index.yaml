@@ -84,7 +84,10 @@ checks:
 # Counts below: 1,968 documents of 54 days spread over ten years (even files), unless noted.
 not_possible:
   - what: the parcel of a deed by the owner list's last deed
-    why: the statewide list prints no deed book and page for this county, on 0 of its 32,015 owner rows
+    why: >-
+      not yet. Our stored copy of the statewide list has no deed book and page for this county, on 0 of 32,015 owner rows: it
+      was read on 2026-11-20, before the field was kept (deed_ref in config/states/ms.yaml). The clerk's book is a year
+      (2018, page 6925); the reading pattern there leaves out such a book, should the state print it the same way
   - what: tax releases recorded before October 2025
     why: "227 of 251 tax releases in the sample are older and print a section or a lot, and no number"
   - what: land printed as a section alone
@@ -97,7 +100,7 @@ not_possible:
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
   'on': 2026-12-29
-  rules: 2489094716
+  rules: 367029036
   half: held
   files: 66
   documents: 2312
@@ -118,6 +121,19 @@ measured:
           township: {right: 759, of: 763, unknown: 299, chance: 0.2468}
         verdict: links
   alone: {}
+  several:
+    printed_number: {right: 0, of: 0, verdict: links}
   first_rule:
     RELEASE: {documents: 646, tied: 196, printed_number: 196}
+    DEED: {documents: 467, tied: 0}
+    DEED_OF_TRUST: {documents: 421, tied: 0}
+    POWER_OF_ATTORNEY: {documents: 78, tied: 0}
+    ASSIGNMENT: {documents: 61, tied: 0}
+    EASEMENT: {documents: 105, tied: 0}
+    SUBSTITUTE_TRUSTEE: {documents: 22, tied: 0}
+    MODIFICATION: {documents: 14, tied: 0}
+    LEASE: {documents: 7, tied: 0}
+    PARTIAL_RELEASE: {documents: 12, tied: 0}
+    TAX_LIEN_FEDERAL: {documents: 16, tied: 0}
+    TRANSFER_ON_DEATH_DEED: {documents: 2, tied: 0}
   citations: {}
