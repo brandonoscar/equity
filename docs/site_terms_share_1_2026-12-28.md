@@ -149,3 +149,16 @@ Some belong to other shares or to the "unclear" list on the terms page.
 - **Rule slips.** The rule was to stop at a site's first refusal. The readers sent a few requests too many: the feeds of the
   New York Southern and Pennsylvania Eastern courts, the FCC, courtlistener.com, services.arcgis.com, services6.arcgis.com
   and randolphcountywv.com. Nothing was sent to them afterwards.
+
+## Added 2026-12-29: Iron County UT recorder index is noncommercial only
+
+`ut.iron.recorder_index` (never loaded) is on https://eagleweb.ironcounty.net/eaglesoftware/web/. Its front page says:
+
+> This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.
+
+The quote saved in `config/recorders/ut.iron.recorder_index.yaml` stops at "Creative Commons Attrib", so the noncommercial
+part was missed and the summary there says no clause was found. Do not load it unless the owner rules otherwise.
+
+The front and login pages of 17 other EagleWeb counties were searched the same day for noncommercial, resale, automated
+access, bulk and similar wording. Only Grant NM had any: it bars personal or commercial use of the document images. This
+was a word search of two pages per site, not a full reading of each county's terms.
