@@ -274,15 +274,6 @@ def _rows(file: Path) -> int:
     return int(row[0]) if row else 0
 
 
-def _rows(file: Path) -> int:
-    if not file.exists():
-        return 0
-    # Its own connection: one row read on duckdb's shared one leaves it busy for everyone else.
-    with duckdb.connect() as con:
-        row = con.execute("SELECT count(*) FROM read_parquet(?)", [file.as_posix()]).fetchone()
-    return int(row[0]) if row else 0
-
-
 def write(rows: list[dict[str, Any]], src: Path) -> int:
     return write_rows(rows, src, FILE)
 
