@@ -1593,6 +1593,37 @@ def test_locators_find_the_same_rows_as_a_scan(
     assert "rowid" not in cond and len(got) == 2
 
 
+def test_the_sources_that_name_someone_outside_their_documents(
+    cat: duckdb.DuckDBPyConnection,
+) -> None:
+    """unlinked_sources: right by the plain query, and not used once the names have changed."""
+    from equity.search_index import build_locators, drop_locators, unlinked_sources
+
+    cat.execute("INSERT INTO names (source_id, party_id, raw_name, name_flag) VALUES "
+                "('x.linked', 'a', 'TESTOWNER A', NULL), ('x.linked', 'b', 'TESTOWNER B', NULL), "
+                "('x.linked', 'c', 'TEST CITY', 'government'), "
+                "('x.not', 'a', 'TESTOWNER A', NULL), ('x.not', 'c', 'TESTOWNER C', NULL), "
+                "('x.list', 'a', 'TESTOWNER A', NULL)")  # fmt: skip
+    cat.execute("INSERT INTO instrument_parties (source_id, party_id) VALUES "
+                "('x.linked', 'a'), ('x.not', 'a')")  # fmt: skip
+    cat.execute("INSERT INTO case_parties (source_id, party_id) VALUES ('x.linked', 'b')")
+    drop_locators(cat)
+    assert unlinked_sources(cat) is None
+    build_locators(cat)
+    got = unlinked_sources(cat)
+    assert got is not None and {"x.not", "x.list"} <= got and "x.linked" not in got
+    want = cat.execute("""
+        SELECT DISTINCT source_id FROM names n WHERE name_flag IS DISTINCT FROM 'government'
+        AND NOT EXISTS (SELECT 1 FROM instrument_parties p
+                        WHERE p.source_id = n.source_id AND p.party_id = n.party_id)
+        AND NOT EXISTS (SELECT 1 FROM case_parties p
+                        WHERE p.source_id = n.source_id AND p.party_id = n.party_id)""")
+    # (a source of nothing but governments may be named too: that only costs a read)
+    assert {str(r[0]) for r in want.fetchall()} <= got
+    cat.execute("INSERT INTO names (source_id, party_id) VALUES ('x.linked', 'z')")
+    assert unlinked_sources(cat) is None
+
+
 def test_address_search_answers_the_same_from_locators(cat: duckdb.DuckDBPyConnection) -> None:
     """A split address, one kept as a single unsplit line (found by its start), a street of one
     word and a miss: the same answer from locators as from scans."""
@@ -1627,13 +1658,13 @@ def test_a_build_drops_locators_and_compact_stores_them(cat: duckdb.DuckDBPyConn
     from equity.search_index import LOCATED
 
     compact(cat, only=["locators"])
-    assert located() == len(LOCATED) + 2  # and the unsplit addresses, and their list
+    assert located() == len(LOCATED) + 3  # the unsplit addresses, unlinked sources, the list
     compact(cat, only=["parcel_values"])  # not a located table: kept
-    assert located() == len(LOCATED) + 2  # and the unsplit addresses, and their list
+    assert located() == len(LOCATED) + 3  # the unsplit addresses, unlinked sources, the list
     build(cat, FileSource(lake), only=["oh.franklin.parcels"], force=True, log=lambda _m: None)
     assert located() == 0
     compact(cat, only=["owners"])
-    assert located() == len(LOCATED) + 2  # and the unsplit addresses, and their list
+    assert located() == len(LOCATED) + 3  # the unsplit addresses, unlinked sources, the list
 
 
 def test_a_recorded_judgment_shows_what_its_entry_says_it_is(tmp_path: Path) -> None:
