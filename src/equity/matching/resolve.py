@@ -945,28 +945,33 @@ SELECT instrument_uid, any_value(parcel_uid) FROM (
     FROM same_place sp JOIN o_parcel pc ON pc.situs_address_id = sp.address_id)
 GROUP BY instrument_uid HAVING count(*) = 1;
 """
-# The county in the federal civil file (FJC IDB) is the first-listed PLAINTIFF's; only where the
+# The federal civil case file (FJC IDB): CourtListener's copy of it and the FJC's own.
+IDB_COURTS = ("us.fjc.idb.civil_judgments", "us.fjc.idb.direct.civil_judgments")
+# The United States' own printed name in it: its name_keys, as the file prints and cuts them.
+UNITED_STATES_KEYS = (
+    "AMERICA STATES UNITED", "STATES UNITED", "USA", "A S U", "AMERIC STATES UNITED",
+    "AMER STATES UNITED", "AME STATES UNITED", "AM STATES UNITED",
+    "1789 AMERICA STATES UNITED")  # fmt: skip
+# The county in the federal civil file is the first-listed PLAINTIFF's; only where the
 # United States is the plaintiff is it the first-listed defendant's (in land condemnation, the
 # tract's). Civil cover sheet JS 44, box I(b) and its instructions:
 # https://www.uscourts.gov/sites/default/files/js_044_-_civil_cover_sheet_1.pdf
 # Field COUNTY of the FJC's civil codebook (its 1970-1987 edition):
 # https://www.fjc.gov/sites/default/files/idb/codebooks/Civil%20Codebook%201970-1987.pdf
 # So a debtor keeps it only where the plaintiff's printed name is the United States' own and
-# nothing more: its name_keys, as the file prints and cuts them. A longer name (an insurer's, a
-# suit "FOR THE USE OF" a contractor) is someone else's suit. A federal agency's suit loses its
-# county too: no stored row says whether it was filed as a U.S. plaintiff case.
-IDB_COUNTY_SQL = """
+# nothing more. A longer name (an insurer's, a suit "FOR THE USE OF" a contractor) is someone
+# else's suit. A federal agency's suit loses its county too: no stored row says whether it was
+# filed as a U.S. plaintiff case. derived_facts.SUIT_SQL reads a case's county the same way.
+IDB_COUNTY_SQL = f"""
 UPDATE debtors SET county = NULL
-WHERE source_id IN ('us.fjc.idb.civil_judgments', 'us.fjc.idb.direct.civil_judgments')
+WHERE source_id IN ({", ".join(_q(s) for s in IDB_COURTS)})
   AND NOT EXISTS (
       SELECT 1 FROM c_judg j
       JOIN c_cp cp ON cp.case_uid = j.case_uid AND cp.role = 'creditor'
       JOIN c_party p ON p.party_id = cp.party_id
       WHERE j.judgment_uid = debtors.instrument_uid
-        AND name_key(p.raw_name) IN ('AMERICA STATES UNITED', 'STATES UNITED', 'USA', 'A S U',
-            'AMERIC STATES UNITED', 'AMER STATES UNITED', 'AME STATES UNITED',
-            'AM STATES UNITED', '1789 AMERICA STATES UNITED'));
-"""
+        AND name_key(p.raw_name) IN ({", ".join(_q(k) for k in UNITED_STATES_KEYS)}));
+"""  # noqa: S608 - both lists are constants
 COURT_COUNTY_SQL = """
 INSERT INTO candidates
 SELECT d.party_id, d.instrument_uid, o.party_id, o.parcel_uid, 'org_name_county',
@@ -2360,8 +2365,7 @@ def coverage(
 DOCKET_NAME_SOURCES = ["us.courtlistener.dockets"]
 # Federal court money judgments (FJC IDB, its CourtListener copy, EPA judicial cases): every
 # run matches the ones in its owners' counties, with the IDB dockets' full names.
-FEDERAL_COURTS = ["us.fjc.idb.civil_judgments", "us.fjc.idb.direct.civil_judgments",
-                  "us.epa.echo.judicial_cases", *DOCKET_NAME_SOURCES]  # fmt: skip
+FEDERAL_COURTS = [*IDB_COURTS, "us.epa.echo.judicial_cases", *DOCKET_NAME_SOURCES]
 # National debt lists every run reads as debtors (they link only where a debtor matches one
 # of the run's owners): SBA 7(a)/504 and PPP loans charged off.
 FEDERAL_DEBTS = ["us.sba.chargeoffs", "us.sba.ppp_chargeoffs"]
