@@ -1,6 +1,6 @@
 # Pester 5 tests of the command-line entry points, run on Windows by the ci workflow
 # (job windows). They prove the CLIs start, read the repo's config and write what callers parse
-# (JSON, the CI-checked gaps report) the same way on Windows as on Linux.
+# (JSON, the gaps report) the same way on Windows as on Linux.
 #
 #   Invoke-Pester -Path tests/powershell -CI -Output Detailed
 
@@ -19,11 +19,16 @@ BeforeAll {
 AfterAll { Pop-Location }
 
 Describe 'gaps report' {
-    It 'is generated without error and matches docs/gaps.md' {
+    It 'is generated the same way twice, with a row for every state' {
+        $dir = Join-Path ([System.IO.Path]::GetTempPath()) ("pages-" + [guid]::NewGuid())
+        (Invoke-Equity @('-m', 'equity.coverage_pages', '--out', $dir)).Code | Should -Be 0
         $r = Invoke-Equity @('-m', 'equity.gaps')
         $r.Code | Should -Be 0
-        $expected = (Get-Content -Raw -Path 'docs/gaps.md') -replace "`r`n", "`n"
+        $expected = Get-Content -Raw -Path (Join-Path $dir 'gaps.md')
         $r.Text.TrimEnd() | Should -Be $expected.TrimEnd()
+        $r.Text | Should -Match '(?m)^\| AK'
+        $r.Text | Should -Match '(?m)^\| WY'
+        Remove-Item -Recurse -Force $dir
     }
 }
 

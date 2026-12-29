@@ -1,0 +1,44 @@
+source_id: md.cecil.parcels
+state: MD
+# Cecil County (MD) parcel polygons carrying SDAT real property fields: layer 60 'Property Lines'
+# of the county's ConsolidatedWebService map service on its own ArcGIS Server (cecilmaps.org),
+# shown in the CecilMaps Experience Builder app (991597b1, web map 0c64ab30) that
+# cecilcountymd.gov/388/GIS links as 'Visit the CecilMaps website'; the county hub says the
+# parcel data is updated monthly. 49,878 rows on 2026-12-15, OWNNAME1 filled on 49,031; TRADATE
+# (the last transfer) runs into 2026 (7,753 owner rows dated 2024-2026): owner names, owner
+# mailing address and land use. md.statewide.parcels has no owner names; ACCTID is the same
+# SDAT account id ('08' Cecil + district + account).
+# Only owner rows with an SDAT account are read (the filter): 111 owner rows (and 344 nameless
+# ones) carry the placeholder ACCTID 'NO ID'. 48,920 rows pass on 2026-12-15. ACCTID repeats on
+# 24 accounts (652 rows, up to 202 polygons on one account; multipart and split shapes): the
+# lowest OBJECTID row wins, 48,292 parcels.
+layer_url: https://cecilmaps.org/arcgis/rest/services/ConsolidatedWebService/MapServer/60
+order_by: OBJECTID
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 3.1      # county server: at least 3.1 s between requests
+county: {constant: "015"}
+filter: "OWNNAME1 IS NOT NULL AND OWNNAME1 <> '' AND OWNNAME1 <> ' ' AND ACCTID LIKE '08%'"
+fields:
+  parcel_id: ACCTID      # 10 digits: SDAT county 08 + district + account
+  # OWNNAME1 is the first SDAT owner line (no care-of or ATTN in it on any owner row; 2,252
+  # end with '&', the name list running on into OWNNAME2), kept as published.
+  owner1: OWNNAME1
+  # OWNNAME2 (filled on 20,582 owner rows) is not mapped as owner2: 270 are care-of or ATTN
+  # lines (112 start with 'C/O', 157 carry 'ATTN'), and elsewhere it is a co-owner or the
+  # continuation of OWNNAME1, which the adapter cannot tell apart row by row.
+  # OWNADD1 / OWNADD2 are the owner's mailing lines (OWNADD1 on 49,023 owner rows, 44,376
+  # starting with a number; 614 carry a care-of, ATTN or '%' part, kept as published;
+  # OWNADD2 on 2,594). OWNCITY / OWNSTATE on every owner row, OWNERZIP (5 digits) on all but 4.
+  mail_line1: OWNADD1
+  mail_line2: OWNADD2
+  mail_city: OWNCITY
+  mail_state: OWNSTATE
+  mail_zip: OWNERZIP
+  land_use_desc: DESCLU  # 'Residential', 'Town House', 'Commercial', 'Agricultural', 'Exempt' ...
+value_basis: "LANDVALUE / IMPRVALUE / TOTVALUE (SDAT values) are present but the layer has no tax-year or assessment-date field, so no values or tax_year are mapped and no assessment facts are emitted (as in md.st_marys.parcels). The premises address is not mapped: ADDRESS is one string ('NUMBER STREET') that starts with the placeholder house number '0' on 10,034 owner rows, which a one-string field cannot drop (as in md.washington.parcels); CITY / ZIPCODE alone are not mapped either. Deed fields are not mapped: TRADATE (the last transfer date) is text MMDDYYYY with the month's leading zero dropped (7 digits for January-September), not a form the adapter's deed_date reads, and DeedReference mixes forms (9 digits, or letters + digits), so no reference can be dated as one recorded deed. ZONING is not mapped: it holds 'Town' (12,858 owner rows, parcels inside a municipality) and 'Split' (213) rather than zoning codes. CONSIDR1 / MORTGAG1 (amounts), CONVEY1, LEGAL1-3, the subdivision, plat, map, dwelling and structure fields, YEARBLT, RPS_LINK / RPS_Link_New (SDAT links) are not mapped; created_user / last_edited_user (editor usernames) are never fetched. The layer has no grantor, previous-owner, taxpayer or homestead field."
+terms:
+  url: https://cecilmaps.org/arcgis/rest/services/ConsolidatedWebService/MapServer
+  summary: "Cecil County, Maryland GIS map service ConsolidatedWebService on the county's own ArcGIS Server (cecilmaps.org), read-only MapServer, public, query only, free, no login, token or fee. cecilcountymd.gov/388/GIS links the CecilMaps Experience Builder app (991597b1) whose web map (0c64ab30) includes this service; the county's 'Cecil MD Hub' says the parcel geodatabase is updated monthly and offered as a GIS service through CecilMaps. No copyrightText or description on the service or layer, no licenseInfo on the portal items, no splash or disclaimer in the apps, and the hub's copyright widget is an empty placeholder (read 2026-12-15); no copying, redistribution, mailing-list or data-sale wording was found, and no sign the county sells GIS data (research notes county_check38.md, entry 24015). cecilmaps.org/robots.txt answers 404 (no rules; 2026-12-15) and has no /llms.txt; cecilcountymd.gov/robots.txt allows the GIS page (Crawl-delay 10 honored in the research pass)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

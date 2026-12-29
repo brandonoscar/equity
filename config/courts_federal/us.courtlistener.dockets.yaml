@@ -19,7 +19,7 @@
 # CourtListener record has an origin other than the IDB itself (source has a bit other than
 # idb_source_bit: an IDB-only docket's case name is built from the same cut IDB names).
 # The judgment keys come from the latest IDB snapshot on the bucket, plus the FJC's own
-# cumulative file when its manual copy is present (judgments terminated after 2022).
+# judgments (its manual file, else the lake's copy): the IDB snapshot ends in mid-2021.
 #
 # 2026-09-30 snapshots (live pass 2026-12-01, 72,998,758 rows, 11,574,675 civil-numbered):
 # 341,460 of 408,382 IDB judgment keys (83.6%; 345,145 of 412,413 kept IDB rows) have a

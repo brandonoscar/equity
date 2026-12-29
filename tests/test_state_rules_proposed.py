@@ -24,10 +24,18 @@ DRAFT_STATES = {
     "WI", "WV", "WY",
 }  # fmt: skip
 NEW_KEYS = ["federal_judgment_lien", "religious_property_enforcement", "admin_judgment_assignment"]
+GARNISHMENT_KEYS = [
+    "garnishee_default",
+    "garnishment_traverse_days",
+    "garnishment_wage_exemption",
+    "bank_account_exemption",
+    "charging_order_exclusive",
+    "single_member_llc_exception",
+]
 REQUIRED = {"value", "cite", "url", "quote", "confidence", "approved_by"}
 OPTIONAL = {"note", "runs_from", "disagreement"}
 LIEN_METHODS = {"D", "R", "C", "E", "X"}
-BOOLEAN_RULES = {"tenancy_by_entirety_exists", "community_property"}
+BOOLEAN_RULES = {"tenancy_by_entirety_exists", "community_property", "charging_order_exclusive"}
 
 
 def load() -> dict[str, Any]:
@@ -49,7 +57,8 @@ def test_draft_loads_and_lists_every_rule_for_every_state() -> None:
     assert set(data["states"]) == DRAFT_STATES
     assert len(DRAFT_STATES) == 51  # the 50 states and DC
     keys = data["rule_keys"]
-    assert keys[-3:] == NEW_KEYS
+    assert keys[-9:-6] == NEW_KEYS
+    assert keys[-6:] == GARNISHMENT_KEYS
     assert len(keys) == len(set(keys))
     for state, block in data["states"].items():
         assert block["name"], state
@@ -95,6 +104,25 @@ def test_typed_values() -> None:
         if key in {"judgment_lien_years", "judgment_enforceable_years"} and value is not None:
             assert isinstance(value, int) and value > 0, f"{state}.{key}"
             assert rule.get("runs_from"), f"{state}.{key}: a period needs runs_from"
+        if key == "garnishment_traverse_days" and value is not None:
+            assert isinstance(value, int) and value > 0, f"{state}.{key}"
+            assert rule.get("runs_from"), f"{state}.{key}: a period needs runs_from"
+
+
+def test_garnishment_keys_cover_the_buy_states_first() -> None:
+    """2026-12-25 keys: the federal floor is quoted; a filled state value carries a citation."""
+    data = load()
+    assert "15 U.S.C. 1673" in data["federal"]["federal_wage_garnishment_limit"]["cite"]
+    assert data["federal"]["federal_benefit_bank_protection"]["cite"].startswith("31 C.F.R. 212")
+    rules = data["states"]
+    assert rules["FL"]["rules"]["charging_order_exclusive"]["value"] is True
+    assert rules["OH"]["rules"]["charging_order_exclusive"]["value"] is True
+    assert rules["FL"]["rules"]["garnishment_traverse_days"]["value"] == 20
+    for state, block in rules.items():
+        for key in GARNISHMENT_KEYS:
+            rule = block["rules"][key]
+            if rule["value"] is not None:
+                assert rule["cite"] and rule["url"] and rule["quote"], f"{state}.{key}"
 
 
 def test_homestead_matches_the_exemptions_draft() -> None:
