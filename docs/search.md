@@ -193,6 +193,35 @@ same key. Rules, best first:
 | `sounds_like` | every query word is in the name or has the same Soundex code and Jaro-Winkler similarity of at least 0.80 with a name word (3+ letters), word counts within one | 0.82, less 0.03 for an extra name word |
 | `similar` | each query word's best Jaro-Winkler match among the name's words, averaged, is at least 0.90, and the word counts differ by at most one | 0.80 × similarity |
 
+**Written another way** (`equity.name_spellings`). `name_key` splits a word at every character
+that is not a letter or a digit, so O'BRIEN is `BRIEN O`, L.L.C. is `C L` and MUÑOZ is `MU OZ`,
+and none meets OBRIEN, LLC or MUNOZ. The matcher links records by that key, so it stays; search
+reads the question in the other ways a record may be written instead, which needs no new column
+and no rebuilt index. Each hit says what was changed (`change`, printed as "read as: BILL ->
+WILLIAM"):
+
+| Rule | The record is written | Score |
+|---|---|---|
+| `accent` | without the accents typed, or with one or two that were not | 0.97 |
+| `joined_word` | as one word or as two: OBRIEN and O'BRIEN, MCDONALD, DELACRUZ, VAN DYKE, SMITHJONES | 0.96 |
+| `company_form` | with the same legal form in other words: LLC, L.L.C., LIMITED LIABILITY COMPANY | 0.96 |
+| `abbreviation` | with a word cut short or in full: WM, CHAS, PROPS, MGMT, NATL, 1ST | 0.93 |
+| `nickname` | with an equivalent given name: BILL for WILLIAM | 0.90 |
+| `other_form` | with another legal form or none (ACME LLC, ACME INC): it may well be another company | 0.80 |
+| `fewer_words` | without one of the three or four words typed (a middle name) | 0.74 |
+
+One or two extra words in the record cost 0.05 each, an initial typed for a name 0.05, and each
+change after the first 0.03; the least certain change names the rule. A record must bear the rule
+out as printed: JOHN C L SMITH is not JOHN SMITH LLC. A hit is a lead whatever its score.
+
+`uv run python -m equity.search_benchmark` asks for 34 made-up names written another way, each
+with a least score and namesakes that must rank below it; `--db FILE --real 15` asks the index at
+hand for its own names, written another way, and prints how many come back in the first ten and
+how long that took (no name is printed). On the 2026-11-28 index (273M names, 4 CPUs,
+4 GB), 177 names asked for in eleven other ways and as written: 159 in the first ten, against 91
+before; the other 18 match too, behind ten or more records spelled exactly as asked. The median
+search took 1.9 to 3.3 s by kind of change, against 1.2 to 3.5 s before.
+
 Candidates come first from every name holding all the query's words in some form: the word,
 an equivalent given name, an indexed word with the same Soundex code and Jaro-Winkler
 similarity of at least 0.85 (`word_sounds`; American Soundex as a SQL macro), or an indexed word
@@ -496,8 +525,13 @@ case records (Citrus and Hillsborough FL civil, Harris TX district, FJC federal 
 judicial cases), one row per parcel of an owner with the debtor's exact name key in the same
 state, graded A (same address), B (same ZIP, or a business on a parcel in the court's county)
 or C (same name in the state). Each row carries the court, case number, case type, status,
-the amount and where it came from (`judgment`, `judgment_terms` or `docket_text`), and the
-first docket entry mentioning a satisfaction or vacatur. A partial satisfaction (the entry
+the amount and where it came from (`judgment`, `judgment_terms` or `docket_text`), and how
+the case ended: the source's own `judgment_event` rows first (satisfied or vacated once every
+judgment of the case has ended; `satisfaction_text` then reads `judgment_event: satisfied`;
+a partial payment, or a case where only some judgments ended, is a partial satisfaction with
+the amount paid where the source prints it), else the first docket entry mentioning a
+satisfaction or vacatur. The index reads the events from `judgment_events`; until it loads
+that table, only the docket text counts. A partial satisfaction (the entry
 says partial, or "AS TO <one defendant>", not "AS TO ALL") is `partial_satisfied_on` /
 `partial_satisfaction_text` instead: the judgment stands against the others and stays on the
 list. `obligors` lists every party the source prints as owing the case's judgments
@@ -794,7 +828,7 @@ The catalog keeps `name_key()` and `street_norm()` as macros, plus these views:
 | `trust_facts` | stored by `compact` and `pull` (`compact --only trust_facts` rebuilds it): per indexed name that prints them, its trust name, revocability and trust date, with the text read, `source_field` and `rule_version`; filter on `party_id` (`docs/definitions.md`, "Trust facts") |
 | `docket_events` | stored by `compact` and `pull`: each docket entry of a court with a `docket_events` table in its config (Citrus and Hillsborough garnishment, FL), classified as printed: clock events, writs of execution and garnishment and their returns, answers and outcomes, motions to vacate and their results, appellate decisions (`docs/definitions.md`, "Docket events"); `--show` lists those of the record's cases |
 | `v_parcel_facts` / `parcel_facts` | per parcel: owner mailing address is the situs (yes/no), owner mailing address in the parcel's state (yes/no), deeds loaded, last deed date (`docs/definitions.md`, "Parcel facts"); stored by `compact` |
-| `leads` | stored by `compact`: one ranked row per debtor_owner_candidates row with the identity grade (best debtor-owner pair by the matcher's rules: `lien_names_parcel`, `matcher_auto`, `name_address`, `matcher_review`, `name_zip`, `name_only`), net equity over owned parcels where recorder data exists, open mortgage principal, homestead, deeds recorded after the first debt, the matcher's bankruptcy flags and same-name bankruptcy cases, and the debt's age. Ranked by grade, known net equity, then debt amount |
+| `leads` | stored by `compact`: one ranked row per debtor_owner_candidates row with the identity grade (best debtor-owner pair by the matcher's rules: `lien_names_parcel`, `matcher_auto`, `name_address`, `matcher_review`, `name_zip`, `name_only`), net equity over owned parcels where recorder data exists, open mortgage principal, homestead, deeds recorded after the first debt, the matcher's bankruptcy flags and same-name bankruptcy cases, and the debt's age. Ranked by grade, known net equity, then debt amount. `parcels`, `parcel_value`, `owned_parcels`, net equity, open mortgage principal, homestead and owner-occupied count only the graded owners (`graded_owner_refs`: the owner records whose own pair with the debtor reaches the lead's grade); same-name owners who grade lower are other people until shown otherwise. A name-only lead grades every same-name owner alike and keeps the state-wide sum. `same_name_parcels` and `same_name_parcel_value` keep that sum for every lead; transfers and liens on owned parcels still look at every same-name owner |
 | `v_debtor_owner_candidates` | one row per name and state: debtor-side parties (debtor, borrower, grantor) on a judgment, lien or lis pendens whose exact name also owns parcels in the same state, with debts and parcels aggregated (name-only leads; on Ohio, Kentucky and Louisiana: 53,252 names, about 2 s) |
 
 ```sql
