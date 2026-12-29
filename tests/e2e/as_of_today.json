@@ -441,6 +441,7 @@
      "TESTOWNER BUYER LLC"
     ],
     "instrument_uid": "i1",
+    "judgment_release_link": null,
     "kind": "debt",
     "mortgages_between_recordings": [],
     "partial_releases": [],
@@ -847,6 +848,7 @@
      "TESTOWNER BUYER LLC"
     ],
     "instrument_uid": "i1",
+    "judgment_release_link": null,
     "kind": "debt",
     "mortgages_between_recordings": [],
     "partial_releases": [],
@@ -1301,6 +1303,7 @@
      "TESTOWNER BUYER LLC"
     ],
     "instrument_uid": "i1",
+    "judgment_release_link": null,
     "kind": "debt",
     "linked_cases": [],
     "mortgages_between_recordings": [],
