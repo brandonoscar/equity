@@ -76,7 +76,7 @@ def test_a_big_answer_comes_whole_in_pages(big: Path, form: str) -> None:
 
 
 def test_later_pages_do_not_repeat_the_names_and_the_coverage(big: Path) -> None:
-    assert ask(big, "category", **LIENED)[-1].startswith("Coverage: found 500")
+    assert ask(big, "category", **LIENED)[-1].startswith("Coverage: found at least 500 in")
     assert len(ask(big, "category", **LIENED, page=2)) == 2
     assert ask(big, "category", **LIENED, page=2)[1].startswith("Showing: page 2 of ")
 
