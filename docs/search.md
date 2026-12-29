@@ -210,6 +210,7 @@ same key. Rules, best first:
 | `typo` | same word count, every query word but one is in the name, and that one is one edit (a letter dropped, added, changed, or two swapped) from a name word; 4+ letters | 0.88 |
 | `initial` | all query words but one are in the name, that one is an initial of a name word (or the reverse), and every full name word is accounted for | 0.85 |
 | `sounds_like` | every query word is in the name or has the same Soundex code and Jaro-Winkler similarity of at least 0.80 with a name word (3+ letters), word counts within one | 0.82, less 0.03 for an extra name word |
+| `joint_name` | the record names several people (`SMITH JOHN R & MARY ELLEN`), has three or more words that were not typed, and one of its people, alone or with the surname at the record's start or end, has every word typed plus at most two; never for a company | 0.86, less 0.01 for each word not typed |
 | `similar` | each query word's best Jaro-Winkler match among the name's words, averaged, is at least 0.90, and the word counts differ by at most one | 0.80 × similarity |
 
 **Written another way** (`equity.name_spellings`). `name_key` splits a word at every character
@@ -259,7 +260,29 @@ is a candidate, not a match: linking is the matcher's job (address and ZIP rules
 
 Address search standardizes the street with the matcher's `street_norm` (USPS Publication 28
 words: STREET → ST and so on) and finds parcels at that situs and parties whose address it is,
-including addresses kept as one unsplit line.
+including addresses kept as one unsplit line. The question may be a whole address on one line
+(`equity.address_lines`): `--address "8 Main Street, Springfield, OH 45501"` is read as its
+street, city, state and ZIP. With a ZIP, the street and ZIP decide, because a post office's city
+is often not the record's; without one, the city must be the same. Each source's `street_key`
+was written under the spelling rules of the day it was indexed (BRANCH was once kept, and is now
+BR), so a street is looked up under every spelling it may be stored as and compared in one, which
+needs no rebuilt index. When no record gives the unit asked for (APT 2), the building's records
+answer. `notes` in the answer says so, and names a list that was cut at the limit.
+
+Most sources do not say whether a party is a person or a company (`unknown`: about 72% of the
+stored names, against 0.4% marked `person`), so `--kind person` leaves out only parties known to
+be another kind, and each hit shows its own.
+
+**Questions asked of the real index.** 316 questions made from stored records of 38 states were
+asked on 2026-12-29, and each answer was checked against the stored rows. What they missed, and
+now find:
+
+| Asked | Found before | Found now |
+|---|---|---|
+| a whole address on one line | 0 of 14 | 14 of 14 |
+| an address with a unit no record gives | 0 of 14 | 14 of 14 |
+| a street spelled out, with its ZIP or city | 26 of 28 | 28 of 28 |
+| the first person of a joint record | 8 of 15 | 12 of 15 (the other 3 asked for part of a bank's name or a first name alone) |
 
 ### Measured
 
