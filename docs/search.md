@@ -208,7 +208,7 @@ WILLIAM"):
 | `abbreviation` | with a word cut short or in full: WM, CHAS, PROPS, MGMT, NATL, 1ST | 0.93 |
 | `nickname` | with an equivalent given name: BILL for WILLIAM | 0.90 |
 | `other_form` | with another legal form or none (ACME LLC, ACME INC): it may well be another company | 0.80 |
-| `fewer_words` | without one of the three or four words typed (a middle name) | 0.74 |
+| `fewer_words` | without a middle word of the three or four typed: the first and last stay, as one of them is the surname | 0.74 |
 
 One or two extra words in the record cost 0.05 each, an initial typed for a name 0.05, and each
 change after the first 0.03; the least certain change names the rule. A record must bear the rule
