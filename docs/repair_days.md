@@ -93,7 +93,20 @@ Orange is not evidence that the loan is unpaid.
 | Tooele UT | 1 | 10,500 items on 2017-06-10. The five pages looked at hold only "SCANNED IMAGES", so probably a bulk import |
 | Westchester NY judgments | 1 | 3 of 1,127 rows, under names no letter search reaches |
 
-## Waiting for an earlier answer
+## Replaced on 29 December 2026, with the owner's yes
 
-Klamath, Lincoln, Umatilla, Tillamook and Malheur OR were read again before this page was written.
-Their new copies wait for the owner's yes and were not touched.
+Klamath, Lincoln, Umatilla, Tillamook, Malheur and Wasco OR. Their loads had stopped at the site's
+50 documents a day. 1,635 days were replaced and nothing was deleted. The old files are under
+`derived/repair_backup/<source>/<stamp>/`; `undo <source> <stamp> --yes` puts them back.
+
+| Source | Days | Documents before | After | Stamp |
+|---|---|---|---|---|
+| or.klamath.recorder_index | 618 | 123,410 | 138,329 | 20261229T040147Z |
+| or.lincoln.recorder_index | 496 | 106,635 | 115,718 | 20261229T035451Z |
+| or.umatilla.recorder_index | 302 | 103,904 | 109,570 | 20261229T034258Z |
+| or.tillamook.recorder_index | 179 | 69,922 | 72,047 | 20261229T033506Z |
+| or.malheur.recorder_index | 33 | 44,102 | 46,165 | 20261229T033148Z |
+| or.wasco.recorder_index | 7 | 42,610 | 42,918 | 20261229T032949Z |
+
+Umatilla's old files hold 34 masked or whole private numbers inside names, from before
+`equity.privacy` cut them. The new files do not; the saved copies still do.
