@@ -1,0 +1,87 @@
+name: lead_value_name_only_keeps_same_name_sum
+doc: >-
+  Two owners share the debtor's name and neither pairs by anything but the name (C
+  name_only). Every same-name owner is graded alike, so the lead's parcels and value stay
+  the state-wide same-name sum.
+sources:
+  oh.testcounty.parcels:
+    party:
+    - party_id: o1
+      raw_name: TESTOWNER BETA JONES
+      address_id: a1
+    - party_id: o2
+      raw_name: TESTOWNER BETA JONES
+      address_id: a3
+    owner_snapshot:
+    - party_id: o1
+      parcel_uid: 39001-0001
+      observed_on: '2026-11-01'
+    - party_id: o2
+      parcel_uid: 39001-0002
+      observed_on: '2026-11-01'
+    parcel:
+    - parcel_uid: 39001-0001
+      jurisdiction: '39001'
+      situs_address_id: a2
+    - parcel_uid: 39001-0002
+      jurisdiction: '39001'
+      situs_address_id: a3
+    parcel_assessment:
+    - parcel_uid: 39001-0001
+      tax_year: 2025
+      appraised_total: 200000
+      valid_from: '2025-01-01'
+      homestead: null
+    - parcel_uid: 39001-0002
+      tax_year: 2025
+      appraised_total: 400000
+      valid_from: '2025-01-01'
+      homestead: null
+    address:
+    - address_id: a1
+      line1: 1 ELM TEST ST
+      city: TESTVILLE
+      state: OH
+      zip5: '43001'
+    - address_id: a2
+      line1: 2 ELM TEST ST
+      city: TESTVILLE
+      state: OH
+      zip5: '43001'
+    - address_id: a3
+      line1: 3 OAK TEST ST
+      city: OTHERTEST
+      state: OH
+      zip5: '44500'
+  oh.testcounty.liens:
+    party:
+    - party_id: d1
+      raw_name: TESTOWNER BETA JONES
+      address_id: a9
+    instrument:
+    - instrument_uid: i1
+      doc_type: JUDGMENT_LIEN
+      recorded_on: '2025-01-15'
+      principal_amount: 25000
+    instrument_party:
+    - instrument_uid: i1
+      party_id: d1
+      role: debtor
+    address:
+    - address_id: a9
+      line1: 9 ELM TEST ST
+      city: TESTVILLE
+      state: OH
+      zip5: '44999'
+expect:
+- lead:
+    name: TESTOWNER BETA JONES
+    state: OH
+    fields:
+      grade: C
+      grade_rule: name_only
+      parcels: 2
+      owned_parcels: 2
+      parcel_value: 600000
+      same_name_parcels: 2
+      same_name_parcel_value: 600000

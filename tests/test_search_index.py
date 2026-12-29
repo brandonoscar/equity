@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
+import shutil
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -34,6 +36,24 @@ def _json(lake: Path, rows: list[dict[str, Any]]) -> str:
 
 def _finish(lake: Path, source_id: str, counts: dict[str, int]) -> None:
     (lake / source_id / "_counts.json").write_text(json.dumps(counts))
+
+
+class MemStore:
+    """An object store in memory, with the calls equity.search_index makes of a real one."""
+
+    def __init__(self) -> None:
+        self.objects: dict[str, bytes] = {}
+
+    def upload(self, key: str, data: bytes) -> None:
+        self.objects[key] = data
+
+    def download(self, key: str) -> bytes:
+        return self.objects[key]
+
+    def list_dir(self, prefix: str) -> tuple[dict[str, int], list[str]]:
+        rest = {k[len(prefix) :]: len(v) for k, v in self.objects.items() if k.startswith(prefix)}
+        return ({k: n for k, n in rest.items() if "/" not in k},
+                sorted({k.split("/")[0] for k in rest if "/" in k}))  # fmt: skip
 
 
 def _party(pid: str, name: str, kind: str, sid: str, addr: str | None = None) -> dict[str, Any]:
@@ -196,10 +216,10 @@ def test_rebuild_only_reindexes_changed_sources(cat: duckdb.DuckDBPyConnection, 
     assert build(cat, src, log=lambda _m: None) == ["oh.cuyahoga.liens"]
     assert cat.execute("SELECT count(*) FROM names WHERE source_id = 'oh.cuyahoga.liens'"
                        ).fetchone() == (1,)  # fmt: skip
-    (lake / "oh.cuyahoga.liens" / "_counts.json").unlink()
+    shutil.rmtree(lake / "oh.cuyahoga.liens")
     logs: list[str] = []
     build(cat, src, log=logs.append)
-    assert logs == ["dropped oh.cuyahoga.liens (no longer in the lake)"]
+    assert logs[0].startswith("dropped oh.cuyahoga.liens (no longer in the lake)")
     assert {h.source_id for h in search(cat, "john a smith")} == {
         "oh.franklin.parcels", "oh.sos.business"}  # fmt: skip
 
@@ -381,16 +401,6 @@ def test_benchmark_reports_recall_and_latency(cat: duckdb.DuckDBPyConnection) ->
 def test_export_and_pull_round_trip(cat: duckdb.DuckDBPyConnection, tmp_path: Path) -> None:
     from equity.search_index import export, pull
 
-    class MemStore:
-        def __init__(self) -> None:
-            self.objects: dict[str, bytes] = {}
-
-        def upload(self, key: str, data: bytes) -> None:
-            self.objects[key] = data
-
-        def download(self, key: str) -> bytes:
-            return self.objects[key]
-
     store = MemStore()
     sent = export(cat, store, tmp_path / "exp", log=lambda _m: None)
     assert sent == len(store.objects) and "_search_index/manifest.json" in store.objects
@@ -413,13 +423,10 @@ def test_pull_skips_a_current_index_and_reuses_cached_parts(cat: duckdb.DuckDBPy
 
     from equity.search_index import SHARE_PREFIX, export, manifest_path, pull
 
-    class CountingStore:
+    class CountingStore(MemStore):
         def __init__(self) -> None:
-            self.objects: dict[str, bytes] = {}
+            super().__init__()
             self.downloads: list[str] = []
-
-        def upload(self, key: str, data: bytes) -> None:
-            self.objects[key] = data
 
         def download(self, key: str) -> bytes:
             self.downloads.append(key)
@@ -458,14 +465,11 @@ def test_an_interrupted_pull_goes_on_where_it_stopped(
     from equity import search_index
     from equity.search_index import SHARE_PREFIX, export, pull
 
-    class FailingStore:
+    class FailingStore(MemStore):
         def __init__(self) -> None:
-            self.objects: dict[str, bytes] = {}
+            super().__init__()
             self.downloads: list[str] = []
             self.fail = ""
-
-        def upload(self, key: str, data: bytes) -> None:
-            self.objects[key] = data
 
         def download(self, key: str) -> bytes:
             if self.fail and key.startswith(self.fail):
@@ -479,7 +483,7 @@ def test_an_interrupted_pull_goes_on_where_it_stopped(
     parts = sum(len(f) for f in manifest["tables"].values())
     db, work = tmp_path / "pulled.duckdb", tmp_path / "w"
 
-    store.fail = f"{SHARE_PREFIX}/owners/"
+    store.fail = f"{SHARE_PREFIX}/{manifest['folder']}/owners/"
     with pytest.raises(OSError, match="cut off"):
         pull(store, db, work, log=lambda _m: None)
     store.fail = ""
@@ -521,26 +525,18 @@ def test_pull_adds_columns_the_export_carries(cat: duckdb.DuckDBPyConnection,
 
     from equity.search_index import SHARE_PREFIX, export, pull
 
-    class MemStore:
-        def __init__(self) -> None:
-            self.objects: dict[str, bytes] = {}
-
-        def upload(self, key: str, data: bytes) -> None:
-            self.objects[key] = data
-
-        def download(self, key: str) -> bytes:
-            return self.objects[key]
-
     store = MemStore()
     export(cat, store, tmp_path / "exp", log=lambda _m: None)
     manifest = json.loads(store.objects[f"{SHARE_PREFIX}/manifest.json"])
     part = manifest["tables"]["names"][0]
-    key = f"{SHARE_PREFIX}/names/{part}"
+    key = f"{SHARE_PREFIX}/{manifest['folder']}/names/{part}"
     src, out = tmp_path / "in.parquet", tmp_path / "out.parquet"
     src.write_bytes(store.objects[key])
     duckdb.execute(f"COPY (SELECT *, 'extra' AS person_name FROM read_parquet('{src}')) "
                    f"TO '{out}' (FORMAT parquet)")  # fmt: skip
     store.objects[key] = out.read_bytes()
+    manifest["sha256"][f"names/{part}"] = hashlib.sha256(out.read_bytes()).hexdigest()
+    store.objects[f"{SHARE_PREFIX}/manifest.json"] = json.dumps(manifest).encode()
     pull(store, tmp_path / "pulled.duckdb", tmp_path / "pull", log=lambda _m: None)
     other = connect(tmp_path / "pulled.duckdb", read_only=True)
     row = other.execute("SELECT count(*) FILTER (WHERE person_name = 'extra') FROM names"
@@ -1027,6 +1023,28 @@ def test_leads_table_grades_and_ranks(cat: duckdb.DuckDBPyConnection) -> None:
     assert homestead in (True, False)
 
 
+def test_leads_count_only_the_graded_owners_value(cat: duckdb.DuckDBPyConnection) -> None:
+    compact(cat)
+    row = cat.execute("""SELECT parcels, parcel_value, same_name_parcels, same_name_parcel_value,
+                                graded_owner_refs, owner_refs FROM leads""").fetchone()  # fmt: skip
+    assert row is not None
+    parcels, value, sn_parcels, sn_value, graded, owners = row
+    assert graded and set(graded) <= set(owners)
+    assert parcels <= sn_parcels and (value or 0) <= (sn_value or 0)
+
+
+def test_a_leads_build_of_older_columns_is_not_resumed(cat: duckdb.DuckDBPyConnection) -> None:
+    from equity.search_index import store_leads
+
+    compact(cat)
+    want = cat.execute("SELECT * FROM leads ORDER BY lead_id").fetchall()
+    # an interrupted run of an older LEADS_SQL: other columns, one chunk marked done
+    cat.execute("CREATE TABLE _leads_new AS SELECT lead_id, state FROM leads WHERE false")
+    cat.execute("CREATE TABLE _leads_done AS SELECT 'OH' AS state, 0 AS bucket, 1 AS buckets")
+    store_leads(cat)
+    assert cat.execute("SELECT * FROM leads ORDER BY lead_id").fetchall() == want
+
+
 def test_fact_sheet_for_a_lead(cat: duckdb.DuckDBPyConnection, tmp_path: Path) -> None:
     from datetime import date
 
@@ -1268,6 +1286,52 @@ def test_priority_stack_lists_each_mortgages_assignment_chain(
     assert docs["m2"]["assignments"] == []
 
 
+def test_priority_stack_ties_an_uncited_release_like_the_weekly_match(
+    forensic: duckdb.DuckDBPyConnection,
+) -> None:
+    """A release that cites nothing closes a mortgage by equity.matching.release_links: the
+    old loan its lender released, not the newest; with two loans from one lender, one release
+    leaves both open as one_of_n. With as_of before the release, nothing is released."""
+    from equity.forensic import priority_stack
+
+    d, parcel = "oh.cuyahoga.liens", "39049-010-1"
+    forensic.execute("""INSERT INTO instruments VALUES
+        (?, 'r1', 'RELEASE', 'SAT', DATE '2026-03-01', NULL, NULL)""", [d])  # fmt: skip
+    forensic.execute("INSERT INTO instrument_parcels (source_id, instrument_uid, parcel_uid) "
+                     "VALUES (?, 'r1', ?)", [d, parcel])  # fmt: skip
+    forensic.execute("INSERT INTO names (source_id, party_id, raw_name, party_kind, name_key) "
+                     "VALUES (?, 'o1', 'TESTOWNER BORROWER', 'unknown', "
+                     "name_key('TESTOWNER BORROWER')), (?, 'l1', 'TESTBANK ALPHA', 'org', "
+                     "name_key('TESTBANK ALPHA')), (?, 'l2', 'TESTCREDIT OMEGA', 'org', "
+                     "name_key('TESTCREDIT OMEGA'))", [d, d, d])  # fmt: skip
+    forensic.execute("""INSERT INTO instrument_parties VALUES
+        (?, 'm0', 'o1', 'borrower'), (?, 'm2', 'o1', 'borrower'), (?, 'r1', 'o1', 'borrower'),
+        (?, 'm0', 'l1', 'lender'), (?, 'm2', 'l2', 'lender'), (?, 'r1', 'l1', 'lender')""",
+                     [d] * 6)  # fmt: skip
+    docs = {x["instrument_uid"]: x for x in priority_stack(forensic, parcel)["encumbrances"]}
+    assert docs["m0"]["released"] and docs["m0"]["release_status"] == "released_by_parties"
+    assert docs["m0"]["release_link"] == {
+        "status": "released_parties",
+        "release_uid": "r1",
+        "basis": "lender",
+        "candidates": 1,
+        "releases": 1,
+    }
+    assert not docs["m2"]["released"] and docs["m2"]["release_link"] is None
+    past = {x["instrument_uid"]: x for x in priority_stack(
+        forensic, parcel, as_of=date(2026, 2, 1))["encumbrances"]}  # fmt: skip
+    assert not past["m0"]["released"] and past["m0"]["release_link"] is None
+    # the same lender on both loans: the release pays one of the two, which one is unknown
+    forensic.execute(
+        "UPDATE instrument_parties SET party_id = 'l1' "
+        "WHERE instrument_uid = 'm2' AND role = 'lender'"
+    )
+    docs = {x["instrument_uid"]: x for x in priority_stack(forensic, parcel)["encumbrances"]}
+    assert not docs["m0"]["released"] and not docs["m2"]["released"]
+    assert docs["m0"]["release_link"]["status"] == "one_of_n"
+    assert docs["m0"]["release_link"]["candidates"] == 2
+
+
 def test_priority_stack_lists_a_land_contract_with_vendor_and_vendee(
     forensic: duckdb.DuckDBPyConnection,
 ) -> None:
@@ -1426,17 +1490,7 @@ def test_leads_carry_equity_behind_the_lien(forensic: duckdb.DuckDBPyConnection)
 def test_refresh_builds_compacts_and_exports_only_when_changed(lake: Path, tmp_path: Path) -> None:
     from equity.search_index import refresh
 
-    class Store:
-        def __init__(self) -> None:
-            self.objects: dict[str, bytes] = {}
-
-        def upload(self, key: str, data: bytes) -> None:
-            self.objects[key] = data
-
-        def download(self, key: str) -> bytes:
-            return self.objects[key]
-
-    store, db, logs = Store(), tmp_path / "r.duckdb", []
+    store, db, logs = MemStore(), tmp_path / "r.duckdb", []
     assert refresh(db, workers=1, min_free_gb=0, log=logs.append,
                    source=FileSource(lake), store=store) == 0  # fmt: skip
     assert "_search_index/manifest.json" in store.objects  # changed: compacted and exported
@@ -1585,6 +1639,37 @@ def test_locators_find_the_same_rows_as_a_scan(
     assert "rowid" not in cond and len(got) == 2
 
 
+def test_the_sources_that_name_someone_outside_their_documents(
+    cat: duckdb.DuckDBPyConnection,
+) -> None:
+    """unlinked_sources: right by the plain query, and not used once the names have changed."""
+    from equity.search_index import build_locators, drop_locators, unlinked_sources
+
+    cat.execute("INSERT INTO names (source_id, party_id, raw_name, name_flag) VALUES "
+                "('x.linked', 'a', 'TESTOWNER A', NULL), ('x.linked', 'b', 'TESTOWNER B', NULL), "
+                "('x.linked', 'c', 'TEST CITY', 'government'), "
+                "('x.not', 'a', 'TESTOWNER A', NULL), ('x.not', 'c', 'TESTOWNER C', NULL), "
+                "('x.list', 'a', 'TESTOWNER A', NULL)")  # fmt: skip
+    cat.execute("INSERT INTO instrument_parties (source_id, party_id) VALUES "
+                "('x.linked', 'a'), ('x.not', 'a')")  # fmt: skip
+    cat.execute("INSERT INTO case_parties (source_id, party_id) VALUES ('x.linked', 'b')")
+    drop_locators(cat)
+    assert unlinked_sources(cat) is None
+    build_locators(cat)
+    got = unlinked_sources(cat)
+    assert got is not None and {"x.not", "x.list"} <= got and "x.linked" not in got
+    want = cat.execute("""
+        SELECT DISTINCT source_id FROM names n WHERE name_flag IS DISTINCT FROM 'government'
+        AND NOT EXISTS (SELECT 1 FROM instrument_parties p
+                        WHERE p.source_id = n.source_id AND p.party_id = n.party_id)
+        AND NOT EXISTS (SELECT 1 FROM case_parties p
+                        WHERE p.source_id = n.source_id AND p.party_id = n.party_id)""")
+    # (a source of nothing but governments may be named too: that only costs a read)
+    assert {str(r[0]) for r in want.fetchall()} <= got
+    cat.execute("INSERT INTO names (source_id, party_id) VALUES ('x.linked', 'z')")
+    assert unlinked_sources(cat) is None
+
+
 def test_address_search_answers_the_same_from_locators(cat: duckdb.DuckDBPyConnection) -> None:
     """A split address, one kept as a single unsplit line (found by its start), a street of one
     word and a miss: the same answer from locators as from scans."""
@@ -1619,13 +1704,13 @@ def test_a_build_drops_locators_and_compact_stores_them(cat: duckdb.DuckDBPyConn
     from equity.search_index import LOCATED
 
     compact(cat, only=["locators"])
-    assert located() == len(LOCATED) + 2  # and the unsplit addresses, and their list
+    assert located() == len(LOCATED) + 3  # the unsplit addresses, unlinked sources, the list
     compact(cat, only=["parcel_values"])  # not a located table: kept
-    assert located() == len(LOCATED) + 2  # and the unsplit addresses, and their list
+    assert located() == len(LOCATED) + 3  # the unsplit addresses, unlinked sources, the list
     build(cat, FileSource(lake), only=["oh.franklin.parcels"], force=True, log=lambda _m: None)
     assert located() == 0
     compact(cat, only=["owners"])
-    assert located() == len(LOCATED) + 2  # and the unsplit addresses, and their list
+    assert located() == len(LOCATED) + 3  # the unsplit addresses, unlinked sources, the list
 
 
 def test_a_recorded_judgment_shows_what_its_entry_says_it_is(tmp_path: Path) -> None:

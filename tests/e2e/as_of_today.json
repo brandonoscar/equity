@@ -307,6 +307,7 @@
      "TESTOWNER LENDER BANK (lender)"
     ],
     "recorded_on": "2016-05-01",
+    "release_link": null,
     "release_status": "released",
     "released": true,
     "renewal_links": [],
@@ -339,6 +340,7 @@
      "TESTOWNER ALPHA SMITH (borrower)"
     ],
     "recorded_on": "2019-07-01",
+    "release_link": null,
     "release_status": "released",
     "released": true,
     "renewal_links": [],
@@ -511,6 +513,7 @@
      "TESTOWNER ALPHA SMITH (borrower)"
     ],
     "recorded_on": "2025-03-01",
+    "release_link": null,
     "release_status": "no_release_linked",
     "released": false,
     "renewal_links": [],
@@ -710,6 +713,7 @@
      "TESTOWNER LENDER BANK (lender)"
     ],
     "recorded_on": "2016-05-01",
+    "release_link": null,
     "release_status": "released",
     "released": true,
     "renewal_links": [],
@@ -742,6 +746,7 @@
      "TESTOWNER ALPHA SMITH (borrower)"
     ],
     "recorded_on": "2019-07-01",
+    "release_link": null,
     "release_status": "released",
     "released": true,
     "renewal_links": [],
@@ -914,6 +919,7 @@
      "TESTOWNER ALPHA SMITH (borrower)"
     ],
     "recorded_on": "2025-03-01",
+    "release_link": null,
     "release_status": "no_release_linked",
     "released": false,
     "renewal_links": [],
@@ -1158,6 +1164,7 @@
      "TESTOWNER LENDER BANK (lender)"
     ],
     "recorded_on": "2016-05-01",
+    "release_link": null,
     "release_status": "released",
     "released": true,
     "renewal_links": [],
@@ -1191,6 +1198,7 @@
      "TESTOWNER ALPHA SMITH (borrower)"
     ],
     "recorded_on": "2019-07-01",
+    "release_link": null,
     "release_status": "released",
     "released": true,
     "renewal_links": [],
@@ -1368,6 +1376,7 @@
      "TESTOWNER ALPHA SMITH (borrower)"
     ],
     "recorded_on": "2025-03-01",
+    "release_link": null,
     "release_status": "no_release_linked",
     "released": false,
     "renewal_links": [],

@@ -8,11 +8,17 @@ their lots and parties. Only a recorded release closes a mortgage (decision 2026
 replacing the 2026-11-22 payoff and sale rules), matched to it in one of two ways:
 
   released_ref      a release instrument cites it (instrument_ref 'releases')
-  released_parties  a release that cites nothing, recorded on the same lot on or after it,
-                    names one of its borrowers (same name_key; a key needs at least two
-                    words). Each such release closes one mortgage only: the latest one
-                    recorded on or before it that no release cites (about 3% of ACRIS
-                    satisfactions cite the mortgage they pay off).
+  released_parties  a release that cites nothing, decided by equity.matching.release_links:
+                    same lot, recorded on or after it, a shared borrower (same name_key, a
+                    key of at least two words), and a releasing party that is its lender, an
+                    assignee of a recorded assignment that cites it, or MERS on both. One
+                    release closes one mortgage; a mortgage is released only when every
+                    pairing of the group's releases and mortgages needs it. When a release
+                    pays one of several mortgages and the records do not say which, each
+                    stays open with release_note 'one_of_n' and release_candidates N. No tie
+                    is broken by date (the rule until 2026-12-27 took the newest mortgage;
+                    on the New York test it was right on 391 of 602, release_links on 345 of
+                    354 it could score: docs/release_links.md).
 
 Every other mortgage is open: no release found in the loaded records. A later sale is a
 signal, not a release (signal 'sold_since': a deed recorded on the lot after it conveys the
@@ -98,21 +104,36 @@ SELECT instrument_uid, role, list(DISTINCT k) AS ks FROM m_names GROUP BY instru
 CREATE TEMP TABLE cited AS
 SELECT DISTINCT r.to_uid AS mortgage_uid, r.from_uid AS release_uid
 FROM m_ref r WHERE r.ref_type = 'releases';
--- A release that cites nothing closes the latest earlier mortgage on its lot that shares a
--- borrower name and that no release cites: one mortgage per release.
+-- Inputs of equity.matching.release_links (releases that cite nothing): the lot's mortgages
+-- and releases, their borrower and lender-side names, and assignees of assignments that cite
+-- a mortgage.
+CREATE TEMP TABLE rl_docs AS
+SELECT DISTINCT instrument_uid, lot_uid, doc_type, recorded_on FROM m_docs
+WHERE doc_type IN ('MORTGAGE', 'RELEASE');
+CREATE TEMP TABLE rl_cited AS SELECT mortgage_uid, release_uid FROM cited;
+CREATE TEMP TABLE rl_names AS
+SELECT DISTINCT ip.instrument_uid,
+       CASE WHEN ip.role = 'borrower' THEN 'borrower' ELSE 'lender' END AS role,
+       name_key(p.raw_name) AS k
+FROM m_ip ip JOIN m_party p ON p.party_id = ip.party_id
+WHERE ip.role IN ('borrower', 'lender', 'creditor')
+  AND ip.instrument_uid IN (SELECT instrument_uid FROM rl_docs)
+  AND name_words(name_key(p.raw_name)) >= 2;
+CREATE TEMP TABLE rl_assignee AS
+WITH a AS (
+    SELECT DISTINCT from_uid, to_uid FROM m_ref WHERE ref_type = 'assigns'
+      AND to_uid IN (SELECT instrument_uid FROM rl_docs WHERE doc_type = 'MORTGAGE'))
+SELECT DISTINCT a.to_uid AS mortgage_uid, name_key(p.raw_name) AS k
+FROM a JOIN m_ip ip ON ip.instrument_uid = a.from_uid AND ip.role = 'assignee'
+JOIN m_party p ON p.party_id = ip.party_id
+WHERE name_words(name_key(p.raw_name)) >= 2;
+"""
+
+STATUS_SQL = """
+-- The releases release_links names as paying one mortgage (lien_status reads this table).
 CREATE TEMP TABLE party_release AS
-SELECT s.instrument_uid AS release_uid, m.instrument_uid AS mortgage_uid
-FROM m_docs s JOIN m_docs m ON m.lot_uid = s.lot_uid
-                           AND m.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST')
-                           AND m.recorded_on <= s.recorded_on
-JOIN m_ks sn ON sn.instrument_uid = s.instrument_uid AND sn.role = 'borrower'
-JOIN m_ks mn ON mn.instrument_uid = m.instrument_uid AND mn.role = 'borrower'
-WHERE s.doc_type = 'RELEASE'
-  AND s.instrument_uid NOT IN (SELECT release_uid FROM cited)
-  AND m.instrument_uid NOT IN (SELECT mortgage_uid FROM cited)
-  AND list_has_any(sn.ks, mn.ks)
-QUALIFY row_number() OVER (PARTITION BY s.instrument_uid
-                           ORDER BY m.recorded_on DESC, m.instrument_uid DESC) = 1;
+SELECT release_uid, mortgage_uid FROM rl_link
+WHERE status = 'released_parties' AND release_uid IS NOT NULL;
 CREATE TEMP TABLE mortgage_status AS
 WITH sold AS (  -- a later deed on the lot to buyers of whom none was a borrower
     SELECT DISTINCT m.instrument_uid, m.lot_uid
@@ -126,11 +147,19 @@ WITH sold AS (  -- a later deed on the lot to buyers of whom none was a borrower
 SELECT m.instrument_uid, m.lot_uid, m.parcel_uid, m.via_unit, m.recorded_on, m.principal_amount,
     CASE
     WHEN m.instrument_uid IN (SELECT mortgage_uid FROM cited) THEN 'released_ref'
-    WHEN m.instrument_uid IN (SELECT mortgage_uid FROM party_release) THEN 'released_parties'
+    WHEN l.status = 'released_parties' THEN 'released_parties'
     ELSE 'open' END AS status,
-    CASE WHEN sold.lot_uid IS NOT NULL THEN 'sold_since' END AS signal
+    CASE WHEN sold.lot_uid IS NOT NULL THEN 'sold_since' END AS signal,
+    -- release_links: how the release side is tied to it (lender, assignee, mers, doubt), the
+    -- candidate mortgages and releases of its group; 'one_of_n' when a release in the group
+    -- pays one of them and the records do not say which (the mortgage stays open)
+    l.basis AS release_basis, l.candidates AS release_candidates,
+    l.releases AS release_group_releases,
+    CASE WHEN l.status = 'one_of_n' AND m.instrument_uid NOT IN (SELECT mortgage_uid FROM cited)
+         THEN 'one_of_n' END AS release_note
 FROM m_docs m LEFT JOIN sold ON sold.instrument_uid = m.instrument_uid
                             AND sold.lot_uid = m.lot_uid
+LEFT JOIN rl_link l ON l.mortgage_uid = m.instrument_uid
 WHERE m.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST');
 CREATE TEMP TABLE debtor_mortgages AS
 WITH dk AS (
@@ -176,8 +205,17 @@ LEFT JOIN debtor_checked c USING (debtor_party_id);
 def compute(
     con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str], link_sources: list[str]
 ) -> None:
+    from equity.matching import release_links
+
     attach(con, lake, sources, link_sources)
     con.execute(SQL)
+    release_links.link(con)
+    con.execute(STATUS_SQL)
+    con.execute(
+        "DROP TABLE IF EXISTS rl_names; DROP TABLE IF EXISTS rl_assignee; "
+        "DROP TABLE IF EXISTS rl_pair; DROP TABLE IF EXISTS rl_docs; "
+        "DROP TABLE IF EXISTS rl_link; DROP TABLE IF EXISTS rl_cited"
+    )
 
 
 def summary(con: duckdb.DuckDBPyConnection) -> dict[str, object]:
