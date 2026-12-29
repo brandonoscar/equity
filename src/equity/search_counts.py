@@ -27,18 +27,32 @@ def add(path: Path, tool: str, end: str, reason: str = "") -> None:
            "reason": reason}  # fmt: skip
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
-        with path.open("a", encoding="utf-8") as f:
-            f.write(json.dumps(row) + "\n")
+        with path.open("ab+") as f:
+            f.seek(0, 2)
+            if f.tell() and f.seek(-1, 2) and f.read(1) != b"\n":  # a write cut off, a full disk
+                f.write(b"\n")
+            f.write(json.dumps(row).encode() + b"\n")
     except OSError:
         return
 
 
+def _read(path: Path) -> tuple[list[dict[str, str]], int]:
+    """The searches counted, and how many lines were not whole."""
+    rows, broken = [], 0
+    text = path.read_text(encoding="utf-8", errors="replace") if path.exists() else ""
+    for line in text.splitlines():
+        try:
+            r = json.loads(line)
+            date.fromisoformat(r["day"])
+            rows.append({k: str(r[k]) for k in ("day", "tool", "end", "reason")})
+        except (ValueError, KeyError, TypeError):
+            broken += bool(line.strip())
+    return rows, broken
+
+
 def summary(path: Path, since: date | None = None) -> list[tuple[str, str, str, int]]:
-    """(tool, end, reason, searches), the most first."""
-    if not path.exists():
-        return []
-    rows = (json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip())
-    n = Counter((r["tool"], r["end"], r["reason"]) for r in rows
+    """(tool, end, reason, searches), the most first. A line that is not whole is left out."""
+    n = Counter((r["tool"], r["end"], r["reason"]) for r in _read(path)[0]
                 if since is None or date.fromisoformat(r["day"]) >= since)  # fmt: skip
     return [(*k, c) for k, c in sorted(n.items(), key=lambda kv: (-kv[1], kv[0]))]
 
@@ -53,6 +67,8 @@ def main(argv: list[str] | None = None) -> int:
     for tool, end, reason, n in rows:
         print(f"{n:>8,}  {tool:20} {end:14} {reason}")
     print(f"{sum(r[3] for r in rows):>8,}  searches")
+    if broken := _read(a.file)[1]:
+        print(f"{broken:>8,}  lines not whole, left out")
     return 0
 
 

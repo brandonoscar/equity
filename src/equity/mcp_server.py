@@ -45,6 +45,7 @@ LIMITS = {"search": (25, 500), "leads": (50, 500), "judgments": (25, 200), "addr
           "category": (25, 500), "creditor_portfolios": (100, 100)}  # fmt: skip
 # lists a search function itself stops at a fixed length (equity.search, equity.forensic)
 STOPS = {"show": {"same_name": 50, "held_as_creditor": 200, "listings_same_name": 50}}
+HOUSEHOLD = 100  # of each kind of lead
 
 _STR = {"type": "string"}
 _INT = {"type": "integer"}
@@ -84,11 +85,11 @@ TOOLS: list[dict[str, Any]] = [
      "inputSchema": {"type": "object", "required": ["ref"], "properties": {
          "ref": _STR, "steps": _INT, "links": {"type": "boolean"}}}},
     {"name": "coverage", "description": "What this index holds for a state or county: each "
-     "source, its county, kind of record (owners, documents, cases, companies, names), first "
-     "and last date and when it was read, and the registered sources not in the index. Every "
+     "source, its county, kind of record (owners, documents, cases, companies, parcels, names), "
+     "first and last date and when it was read, and the registered sources not in the index. Every "
      "other answer ends with a Coverage line: found, nothing found, or not covered and why.",
      "inputSchema": {"type": "object", "required": ["state"], "properties": {
-         "state": _STR, "county": _STR, "kind": {"enum": [*sc.KINDS, "names"]}}}},
+         "state": _STR, "county": _STR, "kind": {"enum": [*sc.ALL_KINDS]}}}},
     {"name": "leads", "description": "The ranked leads table for a state: grade, net equity, "
      "homestead, bankruptcy, transfers, debt age. Filters are optional.",
      "inputSchema": {"type": "object", "required": ["state"], "properties": {
@@ -177,7 +178,10 @@ for _t in TOOLS:  # every tool answers in pages
 
 def _limit(name: str, a: dict[str, Any]) -> int:
     default, most = LIMITS[name]
-    return min(int(a.get("limit") or default), most)
+    asked = int(a.get("limit") or default)
+    if asked < 1:
+        raise ValueError(f"limit must be 1 or more, not {asked}")
+    return min(asked, most)
 
 
 def leads(con: Any, a: dict[str, Any]) -> list[dict[str, Any]]:
@@ -217,6 +221,8 @@ def answer(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> tuple[Any, st
         out = _run(name, a, db)
         full = [f"{k} stops at {n}: there may be more." for k, n in STOPS.get(name, {}).items()
                 if isinstance(out, dict) and len(out.get(k) or []) >= n]  # fmt: skip
+        if name == "household":
+            full = [f"{k} stops at {HOUSEHOLD}: there are more." for k in out.get("cut", [])]
         return out, " ".join(full)
     limit = _limit(name, a)
     out = _run(name, a | {"limit": limit + 1}, db)
@@ -232,7 +238,11 @@ def answer(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> tuple[Any, st
             seen[r["rule"]] += 1
             if seen[r["rule"]] <= limit:
                 rows.append(r)
+        over = [r for r in dict.fromkeys([*out.get("cut", []), *seen])
+                if seen[r] > limit or r in out.get("cut", [])]  # fmt: skip
+        # its own `limit` and `cut` (the rules over it) are for the limit asked for, not one more
         cut = out | {"rows": rows}
+        cut |= {k: v for k, v in (("limit", limit), ("cut", over)) if k in out}
     else:
         cut = out[:limit]
     more = sum(map(len, _lists(out))) > sum(map(len, _lists(cut)))
@@ -306,7 +316,7 @@ def _run(name: str, a: dict[str, Any], db: Path) -> Any:
         if name == "timeline":
             return fx.timeline(con, str(a["ref"]))
         if name == "household":
-            return fx.household(con, str(a["ref"]))
+            return fx.household(con, str(a["ref"]), HOUSEHOLD)
         if name == "category":
             from equity import opportunities as opp
 
@@ -351,28 +361,38 @@ def related(name: str, a: dict[str, Any], result: Any, db: Path = DEFAULT_DB) ->
     answer is about no record. A failure here is said and never costs the answer itself."""
     if not result:
         return ""
-    con = connect(db, read_only=True)
     try:
-        return cx.related(con, _about(name, a, result, con))
+        con = connect(db, read_only=True)
+        try:
+            return cx.related(con, _about(name, a, result, con))
+        finally:
+            con.close()
     except Exception as exc:
         return f"Related names: not available for this answer ({type(exc).__name__})"
-    finally:
-        con.close()
 
 
-def coverage(name: str, a: dict[str, Any], result: Any, db: Path = DEFAULT_DB
-             ) -> tuple[str, str, str]:  # fmt: skip
+def coverage(name: str, a: dict[str, Any], result: Any, db: Path = DEFAULT_DB,
+             more: bool = False) -> tuple[str, str, str]:  # fmt: skip
     """An answer's Coverage text (equity.search_coverage, "" for a call that searches nothing),
-    how it ended and the reason. A failure here is said and never costs the answer itself."""
-    con = connect(db, read_only=True)
+    how it ended and the reason; `more` when a limit left records out. A failure here is said and
+    never costs the answer itself."""
     try:
-        r = sc.report(con, name, a, result)
-        return (sc.text(r), r.answer, r.reason) if r else ("", "found", "")
+        con = connect(db, read_only=True)
+        try:
+            r = sc.report(con, name, a, result, more)
+            return (sc.text(r), r.answer, r.reason) if r else ("", "found", "")
+        finally:
+            con.close()
     except Exception as exc:
         kind = type(exc).__name__
         return f"Coverage: not known for this answer ({kind})", "found" if result else "error", kind
-    finally:
-        con.close()
+
+
+def _page(a: dict[str, Any]) -> int:
+    try:
+        return int(a.get("page") or 1)
+    except (TypeError, ValueError):
+        raise ValueError(f"page is a number such as 2, not {a['page']!r}") from None
 
 
 def tool_call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB, counts: Path | None = None
@@ -380,12 +400,13 @@ def tool_call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB, counts: Path 
     """One tool call as MCP content: a page of the answer, the related names, and what was
     covered and shown. How it ended goes to `counts` (equity.search_counts) when given."""
     known = name if name in {t["name"] for t in TOOLS} else "unknown"
-    form, page = str(a.get("form") or "full"), int(a.get("page") or 1)
-    asked = {k: v for k, v in a.items() if k not in ("form", "page")}
+    asked, page = {k: v for k, v in a.items() if k not in ("form", "page")}, 1
     try:
+        form, page = str(a.get("form") or "full"), _page(a)
         result, note = answer(name, asked, db)
         shown = pages.paged(result, form, page, note)
-        covered, end, reason = coverage(name, asked, result, db)
+        more = bool(note) and (name in LIMITS or name == "household")
+        covered, end, reason = coverage(name, asked, result, db, more)
         texts = [shown.text]
         if page == 1:  # the names and the coverage are the answer's, so they come once
             texts += [t for t in (related(name, asked, result, db),) if t]
@@ -429,7 +450,11 @@ def handle(msg: dict[str, Any], db: Path = DEFAULT_DB, counts: Path | None = Non
         result = {"tools": TOOLS}
     elif method == "tools/call":
         p = msg.get("params") or {}
-        result = tool_call(str(p.get("name")), p.get("arguments") or {}, db, counts)
+        args = p.get("arguments") or {} if isinstance(p, dict) else None
+        if not isinstance(args, dict):
+            return {"jsonrpc": "2.0", "id": mid,
+                    "error": {"code": -32602, "message": "arguments is an object"}}  # fmt: skip
+        result = tool_call(str(p.get("name")), args, db, counts)
     else:
         return {"jsonrpc": "2.0", "id": mid,
                 "error": {"code": -32601, "message": f"method not found: {method}"}}  # fmt: skip
@@ -449,7 +474,9 @@ def serve(inp: TextIO = sys.stdin, out: TextIO = sys.stdout, db: Path = DEFAULT_
                 "jsonrpc": "2.0", "id": None,
                 "error": {"code": -32700, "message": "parse error"}}  # fmt: skip
         else:
-            reply = handle(msg, db, counts)
+            reply = handle(msg, db, counts) if isinstance(msg, dict) else {
+                "jsonrpc": "2.0", "id": None,
+                "error": {"code": -32600, "message": "a message is one JSON object"}}  # fmt: skip
         if reply is not None:
             out.write(json.dumps(reply, default=str) + "\n")
             out.flush()
