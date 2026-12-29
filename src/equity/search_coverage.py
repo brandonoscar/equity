@@ -325,6 +325,7 @@ class Scope:
     table: str | None = None  # a table a build stores, which the tool reads
     lacks: tuple[str, ...] = ()  # more it could not look in, in words
     blocked: str | None = None  # nothing could be looked up, in words
+    reason: str = "category_not_loaded"  # and in one fixed word, for equity.search_counts
     fixed: bool = False  # what is wrong is the call, whatever is loaded
 
 
@@ -384,6 +385,7 @@ def scope(con: duckdb.DuckDBPyConnection, tool: str, a: Mapping[str, Any],
     s = Scope(state, needs=needs, table=TABLES.get(tool))
     if tool == "address" and a.get("zip") and not _zip_known(con, str(a["zip"]).strip()[:5]):
         s.blocked = f"no record in this index has an address in ZIP {str(a['zip']).strip()[:5]}"
+        s.reason = "zip_not_loaded"
     if tool == "category" and a.get("category"):
         s.blocked, s.lacks = _category_gaps(con, str(a["category"]), state)
     return s
@@ -445,6 +447,7 @@ def _parcel_scope(con: duckdb.DuckDBPyConnection, parcel: str,
     if not any_here:  # a statewide list can leave a county out
         s.blocked = (f"no parcel of {place} is in this index, and no list prints {parcel} as a "
                      "parcel's number")  # fmt: skip
+        s.reason = "county_not_loaded"
     elif DOCUMENTS in needs and _has(con, "recorder_counties") and not con.execute(
         "SELECT 1 FROM recorder_counties WHERE fips = ?", [fips]).fetchall():  # fmt: skip
         s.lacks = (f"mortgages and releases recorded in {place}",)
@@ -467,6 +470,9 @@ def _record_scope(con: duckdb.DuckDBPyConnection, tool: str, a: Mapping[str, Any
     out = [_why_not(i) for i in ids if i in restricted_sources() or i not in have]
     if out:
         s.blocked = "; ".join(out)
+        s.reason = ("kept_out_of_searches" if set(ids) & restricted_sources()
+                    else "source_not_loaded" if set(ids) & set(registered())
+                    else "source_not_registered")  # fmt: skip
     takes = TAKES.get(tool, ("party",))
     held = {} if out else {r: _held_as(con, r, takes) for r in refs}
     if other := [r for r, kind in held.items() if kind and kind not in takes]:
@@ -482,6 +488,7 @@ def _record_scope(con: duckdb.DuckDBPyConnection, tool: str, a: Mapping[str, Any
         WHERE n.source_id = ? AND n.party_id = ? AND a.zip5 IS NOT NULL""",
                                                list(refs[0].split(":", 1))).fetchall():  # fmt: skip
         s.blocked = "the record has no address with a ZIP to look around"
+        s.reason = "record_has_no_zip"
     return s
 
 
@@ -598,6 +605,7 @@ class Report:
     examples: list[str] = field(default_factory=list)
     filters: list[str] = field(default_factory=list)
     why: str | None = None
+    reason: str = ""  # why in one fixed word
 
 
 def report(con: duckdb.DuckDBPyConnection, tool: str, a: Mapping[str, Any],
@@ -636,19 +644,23 @@ def report(con: duckdb.DuckDBPyConnection, tool: str, a: Mapping[str, Any],
     if n:
         return r
     if s.fixed:
-        r.why = s.blocked
+        r.why, r.reason = s.blocked, "call_matches_nothing"
     elif s.table and not _has(con, s.table):
         r.why = f"this index has no {s.table} table (equity.search_index compact builds it)"
+        r.reason = "table_not_built"
     elif s.blocked:
-        r.why = s.blocked
+        r.why, r.reason = s.blocked, s.reason
     elif not mine or missing:
         what = " or ".join(missing) or "records"
         r.why = f"no source of {what} {where} is in this index".replace("  ", " ")
+        r.reason = "nothing_loaded_there"
         if not gone:
             r.why += ", and none is registered"
+            r.reason = "nothing_registered_there"
     elif _none_for(con, s, tool, a):
         r.why = (f"no {tool.replace('_', ' ')} are stored {where}: they were not worked out for "
                  "it, or none came out")  # fmt: skip
+        r.reason = "not_worked_out_there"
     if r.why:
         r.answer = "not_covered"
     elif not s.sources and (n_hidden := _hidden(s.state)):
@@ -710,13 +722,6 @@ def text(r: Report) -> str:
         out.append(f"Registered {r.where} and not in this index: {r.not_in_index:,} "
                    f"({', '.join(r.examples)}{more}).")  # fmt: skip
     return "\n".join(out)
-
-
-def explain(con: duckdb.DuckDBPyConnection, tool: str, a: Mapping[str, Any], answer: Any,
-            more: bool = False) -> str:  # fmt: skip
-    """`report` in words, or "" for a call that searches nothing."""
-    r = report(con, tool, a, answer, more)
-    return text(r) if r else ""
 
 
 def print_list(out: Mapping[str, Any]) -> None:
