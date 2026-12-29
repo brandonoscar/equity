@@ -43,6 +43,12 @@ pauses:
     published: "robots.txt of the Mecklenburg County map server"
     sure: high
     checked_on: 2026-12-28
+  # This host had no robots.txt on 2026-12-10; the file is newer than the adapter's notes.
+  - sources: [oh.hamilton.recorder_index]
+    says: "robots.txt closes the whole site to ClaudeBot"
+    published: "robots.txt of the Hamilton County Recorder's search site"
+    sure: high
+    checked_on: 2026-12-28
 
   # Noncommercial or personal use only.
   - sources: [ca.san_luis_obispo.defaulted_tax]
