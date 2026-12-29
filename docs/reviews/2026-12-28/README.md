@@ -1,10 +1,10 @@
 # Review of pull requests 401, 410, 411 and 359
 
 Read on 28 December 2026 by a session that wrote none of them, looking for ways to lose stored
-data. Read at `7c9fb91a` (401), `62c85d0b` (410), `aec03b8e` (411) and
-`83a91feb` (359), each merged with main at `ba361158`. The first three gained one commit during the
-review (`74630581`, a Windows fix): the tests below were run again on it with the same result. Nothing was changed on their branches,
-in storage or on any site.
+data. Read at `7c9fb91a` (401), `62c85d0b` (410), `aec03b8e` (411) and `83a91feb` (359), each
+merged with main at `ba361158`. The first three gained one commit during the review (`74630581`, a
+Windows fix): the review tests were run again on it with the same result. Nothing was changed on
+their branches, in storage or on any site.
 
 | Pull request | Verdict |
 |---|---|
@@ -27,7 +27,14 @@ The three test files here fail **on purpose**: each failure is one finding. They
 | `test_review_410.py` (with `frozen_410.py`) | 33 fail (22 are finding 3), 30 pass, 8 skipped |
 | `test_review_411.py` | 7 fail, 3 pass |
 
-@SUITES@
+The repository's own full suite, with each pull request merged into main:
+
+| | Passed | Failed |
+|---|---|---|
+| 401 | 7,568 | 0 |
+| 410 | 7,593 | 1: `test_only_limits_push_and_pull_to_the_named_sources`, finding 2 of 401. It passes most times |
+| 411 | 7,587 | 0 |
+| 359 | 7,545 | 0 |
 
 ## 401: uploads
 
