@@ -1,0 +1,20 @@
+# Westchester County (NY) Clerk: notices of pendency (lis pendens, CPLR 6501), from the Legal
+# Records search of Westchester Records Online (https://wro.westchesterclerk.com/). Read by
+# src/equity/adapters/ny/westchester_pendency.py (see its docstring).
+source_id: ny.westchester.notices_of_pendency
+county_fips: "36119"
+base_url: https://wro.westchesterclerk.com/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+index_lag_days: 21  # as ny.westchester.civil_judgments
+# Words that make a plaintiff an organization where the shared name rules do not see one. A notice
+# whose plaintiff is not recognizably an organization is counted, not kept (data minimization:
+# divorces and partitions between relatives).
+organization_words: '\b(CONDO|CONDOMINIUMS?|FUNDING|INC)\b'
+# Defendants that name nobody ("DOE JOHN 1-12"): counted, not stored.
+placeholder_names: '^(DOES?|ROES?)\b.*\b(JOHN|JANE|MARY|RICHARD)\b|^(JOHN|JANE|MARY|RICHARD)\b.*\b(DOES?|ROES?)\b|^(DOES?|ROES?)$'
+terms:
+  url: https://wro.westchesterclerk.com/policies/pv_disclaimer.html
+  summary: "Westchester Records Online, a public service of the County Clerk: the Legal Records search opens from the front page without an account, CAPTCHA or fee (an account is needed only for document images, which are not read). The disclaimer gives no warranty of accuracy, says the site is a separate database from the official records and that only certified copies are equal to the originals; neither it nor the privacy policy limits automated reading, reuse or commercial use. robots.txt is not served (the request answers with the front page)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

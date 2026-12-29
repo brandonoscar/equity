@@ -1,0 +1,33 @@
+source_id: fl.holmes.foreclosure_sales
+state: FL
+county_fips: "12059"
+# Holmes County Clerk of Court (Bonifay), 'Foreclosures': each case set for sale at the
+# courthouse, with case number, plaintiff, defendants, sale date, final judgment and sometimes
+# parcel id and address. Read 2026-12-23 (updated 12/22/2026): 3 cases, $681,389.94, one with a
+# parcel. A foreclosure sale list is LIS_PENDENS dated the day it was read (no filing date is
+# printed). Unknown spouses and tenants are not loaded as names.
+api: listing
+parser: holmes_foreclosures
+min_interval_s: 2.0
+url: https://holmesclerk.com/?p=107
+listed_on: listed_on
+date_field: listed_on
+uid: case_no
+doc_type: LIS_PENDENS
+doc_type_raw: Holmes County foreclosure sale
+amount: judgment
+parties:
+  - {role: debtor, name: defendants, split: ' | '}
+  - {role: creditor, name: plaintiff}
+parcel:   # '0929.00-000-000-008.000' is '092900000000008000' in fl.statewide.parcels (2026-12-23)
+  kind: pin
+  field: parcel_id
+  county_fips: "12059"
+  strip: "-."
+extra_pii: [address]
+terms:
+  url: https://holmesclerk.com/privacy-policy/
+  summary: "Holmes County FL Clerk of the Circuit Court website, public page, no login, CAPTCHA or fee. The privacy policy's terms of use require lawful, intended use, forbid false information, viruses, breaking laws, getting around security and interfering with service, and have the user indemnify the Clerk; nothing on automated access, copying or reuse (read 2026-12-23). robots.txt is only a text explaining content signals; it sets none and has no rule or crawler group."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

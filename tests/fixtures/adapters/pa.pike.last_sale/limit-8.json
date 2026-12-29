@@ -1,0 +1,78 @@
+{
+ "layer": "https://gis.pikepa.org/arcgis/rest/services/PikeCo_Parcels/MapServer/1",
+ "rows": [
+  {
+   "DeedBook": "0646",
+   "DeedPage": "0133",
+   "Grantor": null,
+   "MAP_JOIN": "119.00-01-02-",
+   "OBJECTID": 10898,
+   "StebCon": 22000,
+   "StebDate": "10/18/1978"
+  },
+  {
+   "DeedBook": "NO  ",
+   "DeedPage": "REF ",
+   "Grantor": null,
+   "MAP_JOIN": "119.00-01-01-",
+   "OBJECTID": 10899,
+   "StebCon": 0,
+   "StebDate": "1/1/1900"
+  },
+  {
+   "DeedBook": "2535",
+   "DeedPage": "1129",
+   "Grantor": "TESTOWNER 3A8430",
+   "MAP_JOIN": "119.04-01-08-",
+   "OBJECTID": 10900,
+   "StebCon": 200000,
+   "StebDate": "10/17/2017"
+  },
+  {
+   "DeedBook": "1157",
+   "DeedPage": "R203",
+   "Grantor": "TESTOWNER 3A0A0A",
+   "MAP_JOIN": "119.04-01-09-",
+   "OBJECTID": 10901,
+   "StebCon": 185000,
+   "StebDate": "2/6/1996"
+  },
+  {
+   "DeedBook": "2837",
+   "DeedPage": "257",
+   "Grantor": "TESTOWNER 4AB6C4",
+   "MAP_JOIN": "119.04-01-10-",
+   "OBJECTID": 10902,
+   "StebCon": 44500,
+   "StebDate": "8/11/2026"
+  },
+  {
+   "DeedBook": "2576",
+   "DeedPage": "2358",
+   "Grantor": "TESTOWNER D04FD8",
+   "MAP_JOIN": "119.04-01-11-",
+   "OBJECTID": 10903,
+   "StebCon": 177000,
+   "StebDate": "5/29/2019"
+  },
+  {
+   "DeedBook": "2754",
+   "DeedPage": "486",
+   "Grantor": "TESTOWNER DB890A",
+   "MAP_JOIN": "119.04-01-12-",
+   "OBJECTID": 10904,
+   "StebCon": 1,
+   "StebDate": "3/26/2024"
+  },
+  {
+   "DeedBook": "R037",
+   "DeedPage": "0003",
+   "Grantor": "TESTOWNER 0BA6A3",
+   "MAP_JOIN": "119.04-01-13-",
+   "OBJECTID": 10905,
+   "StebCon": 559,
+   "StebDate": "3/10/1989"
+  }
+ ],
+ "where": "(MAP_JOIN IS NOT NULL AND StebDate IS NOT NULL)"
+}

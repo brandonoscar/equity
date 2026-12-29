@@ -1,0 +1,52 @@
+# El Paso County, CO parcels: the Assessor's "EPC Parcel Data" file (Assessor Data page), a zipped
+# tab-delimited text file replaced weekly under a dated name. Read by
+# src/equity/adapters/csv_parcels.py. co.statewide.parcels carries only bare parcel ids for this
+# county (no owner, address, value or sale: 200 of 200 rows read on 2026-12-23), under the same
+# ids. The file's last sale is loaded by co.el_paso.last_sale.
+#
+# Checked 2026-12-23 (file of 2026-12-22): 278,122 parcels, one row each; an owner on every row, a
+# mailing address on 278,023, a street address on 278,077, a market value above 0 on 275,180.
+# A line break inside the legal description splits 25 records: join_split puts them back.
+# Left out: a third owner (8,836 rows) and `assignedto` (the appraiser who has the parcel).
+source_id: co.el_paso.parcels
+state: CO
+layer_url: https://epc-assets.elpasoco.com/wp-content/uploads/sites/4/Data/EPC-Parcel-Data-20261222.zip
+order_by: _row               # record index in the file, added by the adapter
+min_interval_s: 2.5
+county: {constant: "041"}    # El Paso, FIPS 08041
+csv:
+  member: EPC Parcel Data.txt
+  encoding: cp1252           # a degree sign in some legal descriptions
+  delimiter: "\t"
+  link_from:
+    page: https://assessor.elpasoco.com/assessordata/
+    pattern: '/Data/EPC-Parcel-Data-[0-9]{8}\.zip'
+  join_split: true
+  slice_rows: 50000          # one row per parcel, so slices never split one
+fields:
+  parcel_id: PARCEL          # schedule number, 9 or 10 digits: = co.statewide.parcels parcel_id
+  owner1: OWNER1
+  owner2: OWNER2
+  mail_line1: MAILADR
+  mail_city: MAILCITY
+  mail_state: MAILSTATE
+  mail_zip: MAILZIPCODE
+  situs_line1: LOCATION
+  situs_state: {const: CO}
+  situs_zip: LOCATIONZIP
+  total_value: MARKETVALUE
+  assessed_value: ASSESSEDVALUE_NONSCHOOL
+  tax_year: {as_retrieved: true}
+  land_use_code: LANDCODE
+  land_use_desc: LANDCODEDESCR
+  zoning: ZONING
+  year_built: YearBlt
+  living_sqft: TotalFinishedArea
+  building_count: IMPCOUNT
+value_basis: "MARKETVALUE = the Assessor's market value; ASSESSEDVALUE_NONSCHOOL = the assessed value that local governments other than school districts tax (the file also prints a separate one for schools, not mapped). The file names no roll year: tax_year is the year of retrieval."
+terms:
+  url: https://www.elpasoco.com/general-disclaimer/
+  summary: "El Paso County CO Assessor public download, no login, CAPTCHA or fee on the page or the file (a footer contact form on the page carries an invisible reCAPTCHA). The page gives the data 'as a public courtesy'; the General Disclaimer covers accuracy, liability and copyright and states no bar on automated access, copying or reuse. robots.txt disallows nothing; the file host answers it with a 403 (4xx: no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

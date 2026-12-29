@@ -1,0 +1,43 @@
+source_id: nj.warren.sheriff_sales
+state: NJ
+county_fips: "34041"
+# Warren County, NJ Sheriff's Office: the notices of sale printed on its Public Notices page (130
+# notices of 107 sheriff's sales on 2026-12-23, sale dates 2025-10 to 2027-01). Each notice names
+# the Superior Court docket, the sheriff's number, plaintiff, defendants, the sale's day and, on
+# most, the property's address. A sale put off is printed again with its new day: the notices of
+# one sheriff's number are one EXECUTION instrument, whose forced_sale takes the latest day. The
+# page keeps past notices and does not say how a sale ended, so each status is 'unknown'. No
+# amount and no parcel number are printed. A few older notices are cut short and give no address.
+api: html
+url: https://www.wcsheriffnj.gov/publicnotices
+text_blocks:
+  start: SHERIFF['’]S SALE SUPERIOR COURT
+  fields:
+    docket: 'DOCKET\s*#?:?\s*([A-Z0-9-]*[0-9]{3,7}-[0-9]{2})\b'
+    sheriff: SHERIFF['’]S NUMBER:?\s*([0-9]{8})
+    plaintiff: SHERIFF['’]S NUMBER:?\s*[0-9]{8}\s+(.+?),?\s+Plaintiff
+    defendant: '\sPlaintiff(?:\(s\))?,?\s*vs?\.?\s+(.+?)[;,]?\s+Defendant'
+    sale_date: '\b(January|February|March|April|May|June|July|August|September|October|November|December) ([0-9]{1,2})(?:st|nd|rd|th)?\s*,? ([0-9]{4})'
+    address: 'commonly known as:?\s*([^:]{5,90}?)(?:,\s*|\s+)NJ,?\s+[0-9]{5}'
+    zip: 'commonly known as:?\s*[^:]{5,90}?\bNJ,?\s+([0-9]{5})'
+  require: [docket, sheriff, plaintiff, defendant, sale_date]
+text_dates: [sale_date]
+address_split: {field: address, prefix: prop_, form: street_city}
+date_field: sale_date
+uid: sheriff
+doc_type: EXECUTION
+doc_type_raw: Sheriff's sale (foreclosure notice)
+forced_sale: {sale_type: other, date: sale_date, status: {default: unknown}}
+parties:
+  - role: debtor
+    name: defendant
+    address: {line1: prop_line1, city: prop_city, state_const: NJ, zip: zip}
+  - role: creditor
+    name: plaintiff
+extra_pii: [address, docket]
+terms:
+  url: https://www.wcsheriffnj.gov/publicnotices
+  summary: "Warren County, NJ Sheriff's Office public notices, plain HTML, no login or CAPTCHA. No terms of use, disclaimer or copyright restriction is linked on the page or in its footer. robots.txt allows every path but '?lightbox=' links, names no Claude or Anthropic group and signals search, ai-input and ai-train = yes."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

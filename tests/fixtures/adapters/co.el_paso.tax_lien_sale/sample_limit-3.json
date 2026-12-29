@@ -1,0 +1,35 @@
+{
+ "rows": [
+  {
+   "item": "1",
+   "legal": "TESTOWNER DB96DA",
+   "market_value": "67,630",
+   "property_type": "Real",
+   "schedule": "0100000064",
+   "situs": "TESTOWNER 002AFB",
+   "tax_years": "2025",
+   "total_due": "977.92"
+  },
+  {
+   "item": "2",
+   "legal": "TESTOWNER 54A200",
+   "market_value": "5,664",
+   "property_type": "Real",
+   "schedule": "0100000079",
+   "situs": "TESTOWNER 24FE95",
+   "tax_years": "2025",
+   "total_due": "100.26"
+  },
+  {
+   "item": "3",
+   "legal": "TESTOWNER 1F3A8D",
+   "market_value": "6,967",
+   "property_type": "Real",
+   "schedule": "0100000081",
+   "situs": "TESTOWNER 002AFB",
+   "tax_years": "2025",
+   "total_due": "118.63"
+  }
+ ],
+ "url": "https://epc-assets.elpasoco.com/wp-content/uploads/sites/16/RealEstateMinreal.pdf"
+}

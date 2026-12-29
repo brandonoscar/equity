@@ -1,0 +1,310 @@
+{
+ "cap": null,
+ "day": "2025-05-13",
+ "docs": [
+  {
+   "amount": null,
+   "book": null,
+   "code": "DEED",
+   "executed": "",
+   "filed": "05/13/2025",
+   "grantees": [
+    "TESTOWNER 004361",
+    "TESTOWNER 9502DE"
+   ],
+   "grantors": [
+    "TESTOWNER 61E8FD",
+    "TESTOWNER 07F4FB"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202505130015352",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": ""
+  },
+  {
+   "amount": "$85,000.00",
+   "book": null,
+   "code": "MORTGAGE",
+   "executed": "",
+   "filed": "05/13/2025",
+   "grantees": [
+    "TESTOWNER 5E465B"
+   ],
+   "grantors": [
+    "TESTOWNER 004361",
+    "TESTOWNER 9502DE"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202505130015353",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": ""
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "RELEASE",
+   "executed": "",
+   "filed": "05/13/2025",
+   "grantees": [
+    "TESTOWNER 7A3872"
+   ],
+   "grantors": [
+    "TESTOWNER 65D3C3"
+   ],
+   "legal": [],
+   "number": "202505130015355",
+   "page": null,
+   "parcels": [],
+   "refs": [
+    "202404100010871"
+   ],
+   "status": ""
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "LIEN",
+   "executed": "",
+   "filed": "05/13/2025",
+   "grantees": [
+    "TESTOWNER 5E09DA"
+   ],
+   "grantors": [
+    "TESTOWNER A18220"
+   ],
+   "legal": [],
+   "number": "202505130015364",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": ""
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "ASSIGNMENT",
+   "executed": "",
+   "filed": "05/13/2025",
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER 0C8BAA LLC"
+   ],
+   "legal": [],
+   "number": "202505130015375",
+   "page": null,
+   "parcels": [],
+   "refs": [
+    "202308240027479"
+   ],
+   "status": "",
+   "third": [
+    "TESTOWNER 61C740",
+    "TESTOWNER 258D54"
+   ]
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "TERMINATION UCC",
+   "executed": "",
+   "filed": "05/13/2025",
+   "grantees": [
+    "TESTOWNER 02915D LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 33DEED",
+    "TESTOWNER 672F6B"
+   ],
+   "legal": [],
+   "number": "202505130015413",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": ""
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "TRANSFER ON DEATH DESIGNATION",
+   "executed": "",
+   "filed": "05/13/2025",
+   "grantees": [
+    "TESTOWNER 6DEC2E"
+   ],
+   "grantors": [
+    "TESTOWNER 606F68"
+   ],
+   "legal": [],
+   "number": "202505130015415",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": ""
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "FINANCING STATEMENT",
+   "executed": "",
+   "filed": "05/13/2025",
+   "grantees": [
+    "TESTOWNER DE29BB"
+   ],
+   "grantors": [
+    "TESTOWNER 6BC5E5"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202505130015424",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": ""
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "POWER OF ATTORNEY",
+   "executed": "",
+   "filed": "05/13/2025",
+   "grantees": [
+    "TESTOWNER 50A7D4"
+   ],
+   "grantors": [],
+   "legal": [],
+   "number": "202505130015431",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": ""
+  },
+  {
+   "amount": "$135,000.00",
+   "book": null,
+   "code": "LAND CONTRACT",
+   "executed": "",
+   "filed": "05/13/2025",
+   "grantees": [
+    "TESTOWNER 90B130 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER D72633 LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202505130015453",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": ""
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "EASEMENT",
+   "executed": "",
+   "filed": "05/13/2025",
+   "grantees": [
+    "TESTOWNER A35254 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 0221CA"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202505130015501",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": ""
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "MEDICAID RELEASE",
+   "executed": "",
+   "filed": "05/13/2025",
+   "grantees": [
+    "TESTOWNER 487A92"
+   ],
+   "grantors": [
+    "TESTOWNER 231E77"
+   ],
+   "legal": [],
+   "number": "202505130015506",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": ""
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "LEASE",
+   "executed": "",
+   "filed": "05/13/2025",
+   "grantees": [
+    "TESTOWNER 8F241B"
+   ],
+   "grantors": [
+    "TESTOWNER 471CB7 LLC"
+   ],
+   "legal": [],
+   "number": "202505130015512",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": ""
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "CONTINUATION UCC",
+   "executed": "",
+   "filed": "05/13/2025",
+   "grantees": [
+    "TESTOWNER CDBE23"
+   ],
+   "grantors": [
+    "TESTOWNER 7A0390 LLC"
+   ],
+   "legal": [],
+   "number": "202505130015528",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": ""
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "PLAT 22x34",
+   "executed": "",
+   "filed": "05/13/2025",
+   "grantees": [],
+   "grantors": [],
+   "legal": [],
+   "number": "202505130015652",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": ""
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 327,
+ "total": 327,
+ "unit": "documents"
+}

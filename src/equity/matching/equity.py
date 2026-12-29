@@ -33,9 +33,16 @@ debtor, at its full amount.
 A deed of trust (doc_type DEED_OF_TRUST, e.g. the Utah County Recorder's D TR / TR D) counts
 as a mortgage throughout: borrower, release and sale rules are the same.
 
-Equity is only claimed where mortgages were checked: a debtor's equity_est is NULL
-(mortgages_checked false) when any of its matched parcels is in a county (the parcel id's
-FIPS prefix) where the run's recorder sources have no recorded lot at all.
+Equity is only claimed where mortgages were checked. mortgage_search says how each debtor's
+counties (the parcel id's FIPS prefix) were searched, by the rule in equity.mortgage_search:
+
+  searched         in every one of them at least 95% of the loaded mortgages have a parcel
+  partly_searched  in at least one of them some mortgages do, but not in all as above
+  not_searched     no mortgage has a parcel in any of them, however many deeds do
+
+mortgages_checked is true for `searched` only, and equity_est is NULL otherwise.
+equity_partial_est is the same subtraction for `partly_searched`: the value less the mortgages
+that were found, when others may exist.
 
 Condominium units: recorders index a unit's documents by unit lot, the assessment roll
 carries the condominium as one billing lot. With a parcel_link source (condo_unit_of), a unit
@@ -49,6 +56,8 @@ from __future__ import annotations
 from pathlib import Path
 
 import duckdb
+
+from equity.mortgage_search import county_sql
 
 RELEASE_RULES = ("released_ref", "released_parties")
 
@@ -168,25 +177,29 @@ FROM (SELECT DISTINCT mp.debtor_party_id, s.instrument_uid, s.principal_amount
       WHERE s.status = 'open'
         AND (NOT s.via_unit OR coalesce(list_has_any(b.ks, dk.ks), false))) x
 GROUP BY x.debtor_party_id;
--- Counties (parcel id FIPS prefix) where the recorder sources have any recorded lot.
-CREATE TEMP TABLE recorder_county AS
-SELECT DISTINCT split_part(parcel_uid, '-', 1) AS county FROM m_lot;
+-- Counties (parcel id FIPS prefix) whose mortgages can be found by parcel.
+CREATE TEMP TABLE recorder_county AS RECORDER_COUNTY;
 CREATE TEMP TABLE debtor_checked AS
 SELECT debtor_party_id,
-       bool_and(split_part(parcel_uid, '-', 1) IN (SELECT county FROM recorder_county))
-           AS mortgages_checked
-FROM (SELECT DISTINCT debtor_party_id, parcel_uid FROM matches WHERE parcel_uid IS NOT NULL)
+       CASE WHEN bool_and(coalesce(c.status = 'searched', false)) THEN 'searched'
+            WHEN count(c.status) > 0 THEN 'partly_searched'
+            ELSE 'not_searched' END AS mortgage_search
+FROM (SELECT DISTINCT debtor_party_id, left(parcel_uid, 5) AS fips FROM matches
+      WHERE parcel_uid IS NOT NULL) LEFT JOIN recorder_county c USING (fips)
 GROUP BY debtor_party_id;
 CREATE OR REPLACE TEMP TABLE debtor_summary AS
 SELECT d.*, coalesce(m.open_mortgages, 0) AS open_mortgages,
        coalesce(m.open_mortgage_amount, 0) AS open_mortgage_amount,
        coalesce(m.open_mortgages_no_amount, 0) AS open_mortgages_no_amount,
-       coalesce(c.mortgages_checked, false) AS mortgages_checked,
-       CASE WHEN c.mortgages_checked
-            THEN d.parcel_value - coalesce(m.open_mortgage_amount, 0) END AS equity_est
+       coalesce(c.mortgage_search = 'searched', false) AS mortgages_checked,
+       CASE WHEN c.mortgage_search = 'searched'
+            THEN d.parcel_value - coalesce(m.open_mortgage_amount, 0) END AS equity_est,
+       coalesce(c.mortgage_search, 'not_searched') AS mortgage_search,
+       CASE WHEN c.mortgage_search = 'partly_searched'
+            THEN d.parcel_value - coalesce(m.open_mortgage_amount, 0) END AS equity_partial_est
 FROM debtor_summary d LEFT JOIN debtor_mortgages m USING (debtor_party_id)
 LEFT JOIN debtor_checked c USING (debtor_party_id);
-"""
+""".replace("RECORDER_COUNTY", county_sql("m_inst", "m_lot", "instrument_uid"))
 
 
 def compute(

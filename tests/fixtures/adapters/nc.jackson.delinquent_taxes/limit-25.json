@@ -1,0 +1,180 @@
+{
+ "rows": [
+  {
+   "amount": "500.34",
+   "bill_no": "246063",
+   "owner": "TESTOWNER 736C27 LLC",
+   "parcel": "",
+   "tax_year": "2024"
+  },
+  {
+   "amount": "13.40",
+   "bill_no": "244296",
+   "owner": "TESTOWNER 30242A INC",
+   "parcel": "",
+   "tax_year": "2023"
+  },
+  {
+   "amount": "9.40",
+   "bill_no": "244296",
+   "owner": "TESTOWNER 30242A INC",
+   "parcel": "",
+   "tax_year": "2025"
+  },
+  {
+   "amount": "23.27",
+   "bill_no": "244245",
+   "owner": "TESTOWNER 513B3F LLC",
+   "parcel": "",
+   "tax_year": "2023"
+  },
+  {
+   "amount": "21.60",
+   "bill_no": "244245",
+   "owner": "TESTOWNER 513B3F LLC",
+   "parcel": "",
+   "tax_year": "2024"
+  },
+  {
+   "amount": "14.47",
+   "bill_no": "244245",
+   "owner": "TESTOWNER 513B3F LLC",
+   "parcel": "",
+   "tax_year": "2025"
+  },
+  {
+   "amount": "37.42",
+   "bill_no": "205208",
+   "owner": "TESTOWNER 0FFDB3 INC",
+   "parcel": "",
+   "tax_year": "2022"
+  },
+  {
+   "amount": "19.42",
+   "bill_no": "243031",
+   "owner": "TESTOWNER 0FFDB3 INC",
+   "parcel": "",
+   "tax_year": "2023"
+  },
+  {
+   "amount": "25.84",
+   "bill_no": "244105",
+   "owner": "TESTOWNER FAED15 LLC",
+   "parcel": "",
+   "tax_year": "2025"
+  },
+  {
+   "amount": "23.89",
+   "bill_no": "243280",
+   "owner": "TESTOWNER 7862EC LLC",
+   "parcel": "",
+   "tax_year": "2025"
+  },
+  {
+   "amount": "114.41",
+   "bill_no": "16899",
+   "owner": "TESTOWNER E436FB",
+   "parcel": "7568067742",
+   "tax_year": "2017"
+  },
+  {
+   "amount": "111.51",
+   "bill_no": "16899",
+   "owner": "TESTOWNER E436FB",
+   "parcel": "7568067742",
+   "tax_year": "2018"
+  },
+  {
+   "amount": "105.71",
+   "bill_no": "16899",
+   "owner": "TESTOWNER E436FB",
+   "parcel": "7568067742",
+   "tax_year": "2019"
+  },
+  {
+   "amount": "99.90",
+   "bill_no": "16899",
+   "owner": "TESTOWNER E436FB",
+   "parcel": "7568067742",
+   "tax_year": "2020"
+  },
+  {
+   "amount": "94.69",
+   "bill_no": "16899",
+   "owner": "TESTOWNER E436FB",
+   "parcel": "7568067742",
+   "tax_year": "2021"
+  },
+  {
+   "amount": "93.57",
+   "bill_no": "16899",
+   "owner": "TESTOWNER E436FB",
+   "parcel": "7568067742",
+   "tax_year": "2022"
+  },
+  {
+   "amount": "87.42",
+   "bill_no": "16899",
+   "owner": "TESTOWNER E436FB",
+   "parcel": "7568067742",
+   "tax_year": "2023"
+  },
+  {
+   "amount": "80.63",
+   "bill_no": "16899",
+   "owner": "TESTOWNER E436FB",
+   "parcel": "7568067742",
+   "tax_year": "2024"
+  },
+  {
+   "amount": "73.09",
+   "bill_no": "16899",
+   "owner": "TESTOWNER E436FB",
+   "parcel": "7568067742",
+   "tax_year": "2025"
+  },
+  {
+   "amount": "44.24",
+   "bill_no": "242977",
+   "owner": "TESTOWNER 4AD939",
+   "parcel": "",
+   "tax_year": "2023"
+  },
+  {
+   "amount": "41.12",
+   "bill_no": "242977",
+   "owner": "TESTOWNER 4AD939",
+   "parcel": "",
+   "tax_year": "2024"
+  },
+  {
+   "amount": "31.02",
+   "bill_no": "242977",
+   "owner": "TESTOWNER 4AD939",
+   "parcel": "",
+   "tax_year": "2025"
+  },
+  {
+   "amount": "148.10",
+   "bill_no": "45895",
+   "owner": "TESTOWNER 716575",
+   "parcel": "7673119837",
+   "tax_year": "2024"
+  },
+  {
+   "amount": "91.23",
+   "bill_no": "45895",
+   "owner": "TESTOWNER 716575",
+   "parcel": "7673119837",
+   "tax_year": "2025"
+  },
+  {
+   "amount": "21.13",
+   "bill_no": "205368",
+   "owner": "TESTOWNER C9960F",
+   "parcel": "",
+   "tax_year": "2024"
+  }
+ ],
+ "url": "https://www.jacksonnc.org/DocumentCenter/View/2553"
+}

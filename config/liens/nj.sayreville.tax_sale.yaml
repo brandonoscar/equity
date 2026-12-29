@@ -1,0 +1,50 @@
+source_id: nj.sayreville.tax_sale
+state: NJ
+county_fips: "34023"   # Middlesex County (Borough of Sayreville)
+# Borough of Sayreville Tax Collector's notice of the October 19, 2026 tax sale: 181 properties,
+# $396,444.77 (the file prints a total of $423,550.33, $27,105.56 more than its rows add up to).
+# Unpaid municipal charges are a lien on the land, which the Collector sells as a tax sale
+# certificate. The date is the sale date. Block, lot and qualifier with the municipality code make
+# the PAMS_PIN of nj.statewide.parcels. One list per sale: a later sale's list is another file.
+api: pdf
+min_interval_s: 2.5
+url: https://www.sayreville.com/documents/TAX%20SALE%20AS%20OF%209-25-2026(1).pdf
+header: Block
+pdf_blocks:
+  run_sep: " "
+  start: '^ *[0-9]+(?:\.[0-9]+)?\.? +[0-9]+(?:\.[0-9]+)?\.? .* [0-9]{1,3}(?:,[0-9]{3})*\.[0-9]{2} [A-Z0-9]{1,6}(?: [A-Z0-9])* '
+  line_sep: " >> "
+  fields:
+    block: '^([0-9]+(?:\.[0-9]+)?)\.? '
+    lot: '^\S+ ([0-9]+(?:\.[0-9]+)?)\.? '
+    qualifier: '^\S+ \S+ -([A-Z0-9]+) *-'
+    owner: '^\S+ \S+(?: -[A-Z0-9 ]+- *-?)? (.+?) [0-9]{1,3}(?:,[0-9]{3})*\.[0-9]{2} [A-Z0-9]'
+    total: ' ([0-9]{1,3}(?:,[0-9]{3})*\.[0-9]{2}) [A-Z0-9]{1,6}(?: |$)'
+    location: ' [0-9]{1,3}(?:,[0-9]{3})*\.[0-9]{2} [A-Z0-9]{1,6} (.+?)(?: >> |$)'
+  doc_fields:
+    list_date: 'on Monday, (October 19, 2026)'
+  require: [block, lot, owner, total, list_date]
+text_dates: [list_date]
+date_field: list_date
+join_fields:
+  pin: {fields: [block, lot, qualifier], sep: _, prefix: "1219_", optional: [qualifier]}
+uid: [block, lot, qualifier]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Borough of Sayreville NJ tax sale list (2025 and prior municipal charges)
+amount: total
+tax_sale_events:
+  - {stage: offered, date: list_date, amount: total}
+parties:
+  - role: debtor
+    name: owner
+    cut_at: [" %", " C/O"]   # the care-of after it is not an owner
+    address: {line1: location, city_const: SAYREVILLE, state_const: NJ}   # the property
+  - {role: creditor, const: Borough of Sayreville Tax Collector, person_names: false}
+extra_pii: [owner, location]
+parcel: {kind: pin, field: pin, county_fips: "34023"}   # nj.statewide.parcels PAMS_PIN
+terms:
+  url: http://www.sayreville.com/cn/webpage.cfm?tpid=19117
+  summary: "Borough of Sayreville NJ Tax Collector's advertised tax sale list (N.J.S.A. 54:5-25 notice), a free PDF on the municipality's own site, no login, CAPTCHA or fee; no license or reuse restriction stated in the file. www.sayreville.com/robots.txt allows crawling of all content."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

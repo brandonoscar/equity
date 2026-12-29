@@ -1,0 +1,72 @@
+{
+ "layer": "https://gisweb.casscountynd.gov/arcgis/rest/services/TaxEqualization/PropertySalesResidential/MapServer/0",
+ "rows": [
+  {
+   "DocNo": "1473773",
+   "GISPIN": "60000001190071",
+   "Grantee": "TESTOWNER AB9573",
+   "Grantor": "TESTOWNER 675E6F",
+   "NUTC": "5 - [OBSOLETE] Sale To or From Government Entity [USE CODE 86]",
+   "OBJECTID": 67333904,
+   "Sale_Amnt": 59900.0,
+   "Sale_Date": 1458799200000,
+   "Sale_Type": "DEED"
+  },
+  {
+   "DocNo": "",
+   "GISPIN": "04037000320000",
+   "Grantee": "TESTOWNER 90209C",
+   "Grantor": "TESTOWNER F213C4",
+   "NUTC": "95 - Property Transfer - Pending BX",
+   "OBJECTID": 67333920,
+   "Sale_Amnt": 34900.0,
+   "Sale_Date": 1370066400000,
+   "Sale_Type": "WD"
+  },
+  {
+   "DocNo": "1481574",
+   "GISPIN": "04037000320000",
+   "Grantee": "TESTOWNER 2FDD74",
+   "Grantor": "TESTOWNER DB00B1 INC",
+   "NUTC": "89 - Vacant Res Land - Developed",
+   "OBJECTID": 67333921,
+   "Sale_Amnt": 35066.0,
+   "Sale_Date": 1465970400000,
+   "Sale_Type": "WD"
+  },
+  {
+   "DocNo": "1529965",
+   "GISPIN": "04037000320000",
+   "Grantee": "TESTOWNER 2FDD74",
+   "Grantor": "TESTOWNER 7FF4FB INC",
+   "NUTC": "0 - Normal Arms-Length Transaction",
+   "OBJECTID": 67333922,
+   "Sale_Amnt": 425045.0,
+   "Sale_Date": 1516168800000,
+   "Sale_Type": "WD"
+  },
+  {
+   "DocNo": "1498594",
+   "GISPIN": "75120000141000",
+   "Grantee": "TESTOWNER 6EF8ED",
+   "Grantor": "TESTOWNER 46D3DB",
+   "NUTC": "0 - Normal Arms-Length Transaction",
+   "OBJECTID": 67333927,
+   "Sale_Amnt": 232000.0,
+   "Sale_Date": 1481781600000,
+   "Sale_Type": "DEED"
+  },
+  {
+   "DocNo": "1539318",
+   "GISPIN": "76020000180000",
+   "Grantee": "TESTOWNER BE5709",
+   "Grantor": "TESTOWNER 3E69DC",
+   "NUTC": "86 - Exempt Recording Instrument",
+   "OBJECTID": 67333937,
+   "Sale_Amnt": 0.0,
+   "Sale_Date": 1526450400000,
+   "Sale_Type": "QCD"
+  }
+ ],
+ "where": "(Sale_Date >= DATE '1901-01-01')"
+}

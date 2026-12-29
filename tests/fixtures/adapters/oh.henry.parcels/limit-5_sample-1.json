@@ -1,0 +1,98 @@
+{
+ "attributes": [
+  {
+   "ASSESSEDVAL": "$66,250.00",
+   "BOOK": 324,
+   "CLASS": "510",
+   "DEEDEDNAME": "TESTOWNER 0A68B5",
+   "MAILADD": "TESTOWNER D0A237",
+   "OBJECTID": 1,
+   "PAGE": 4605,
+   "PARCEL": "011300100100",
+   "PROPERTYLOCATION": "TESTOWNER 962880",
+   "YEAR": 2025
+  },
+  {
+   "ASSESSEDVAL": "$50,250.00",
+   "BOOK": 320,
+   "CLASS": "510",
+   "DEEDEDNAME": "TESTOWNER DB5405",
+   "MAILADD": "TESTOWNER 693371",
+   "OBJECTID": 2,
+   "PAGE": 5711,
+   "PARCEL": "021300060000",
+   "PROPERTYLOCATION": "TESTOWNER 0BAD61",
+   "YEAR": 2025
+  },
+  {
+   "ASSESSEDVAL": "$66,990.00",
+   "BOOK": 324,
+   "CLASS": "510",
+   "DEEDEDNAME": "TESTOWNER 3B211F",
+   "MAILADD": "TESTOWNER A231D9",
+   "OBJECTID": 3,
+   "PAGE": 4766,
+   "PARCEL": "021300020100",
+   "PROPERTYLOCATION": "TESTOWNER 324E29",
+   "YEAR": 2025
+  },
+  {
+   "ASSESSEDVAL": "$148,970.00",
+   "BOOK": 318,
+   "CLASS": "111",
+   "DEEDEDNAME": "TESTOWNER 9498E5 LLC",
+   "MAILADD": "TESTOWNER 4F6CA1",
+   "OBJECTID": 4,
+   "PAGE": 924,
+   "PARCEL": "011300200000",
+   "PROPERTYLOCATION": "TESTOWNER B475AC",
+   "YEAR": 2025
+  },
+  {
+   "ASSESSEDVAL": "$102,220.00",
+   "BOOK": 250,
+   "CLASS": "111",
+   "DEEDEDNAME": "TESTOWNER 5A4100",
+   "MAILADD": "TESTOWNER 048E40",
+   "OBJECTID": 5,
+   "PAGE": 725,
+   "PARCEL": "011300240200",
+   "PROPERTYLOCATION": "TESTOWNER BAB5EE",
+   "YEAR": 2025
+  }
+ ],
+ "layer": "https://services.arcgis.com/osmyvTbXDC07yFxn/arcgis/rest/services/HenryParcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -84.2476914,
+    41.4796824
+   ]
+  },
+  {
+   "centroid": [
+    -84.2366644,
+    41.4855476
+   ]
+  },
+  {
+   "centroid": [
+    -84.2297312,
+    41.4810887
+   ]
+  },
+  {
+   "centroid": [
+    -84.2369913,
+    41.4736899
+   ]
+  },
+  {
+   "centroid": [
+    -84.2297965,
+    41.4724586
+   ]
+  }
+ ],
+ "where": "1=1"
+}

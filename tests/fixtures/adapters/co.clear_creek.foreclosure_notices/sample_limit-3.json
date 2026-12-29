@@ -1,0 +1,53 @@
+{
+ "rows": [
+  {
+   "account": "R012254",
+   "borrower": "TESTOWNER 879965",
+   "continued_date": "2027-01-14",
+   "foreclosure_no": "2025-009",
+   "lender": "TESTOWNER 0751DE",
+   "original_principal": "148,000.00",
+   "original_sale_date": "2026-02-12",
+   "parcel_id": "196311102044",
+   "prop_city": "Evergreen",
+   "prop_line1": "TESTOWNER 8C6E9B",
+   "prop_state": "CO",
+   "prop_zip": "80439",
+   "property": "TESTOWNER 58FCC8",
+   "sale_date": "2027-01-14"
+  },
+  {
+   "account": "R004642",
+   "borrower": "TESTOWNER 5C1026",
+   "continued_date": "2027-01-14",
+   "foreclosure_no": "2026-006",
+   "lender": "TESTOWNER 388489",
+   "original_principal": "230,743.00",
+   "original_sale_date": "2026-07-09",
+   "parcel_id": "183536300024",
+   "prop_city": "Idaho Springs",
+   "prop_line1": "TESTOWNER 6FC002",
+   "prop_state": "CO",
+   "prop_zip": "80452",
+   "property": "TESTOWNER 7396BA",
+   "sale_date": "2027-01-14"
+  },
+  {
+   "account": "R004049",
+   "borrower": "TESTOWNER 217049",
+   "continued_date": "2027-01-07",
+   "foreclosure_no": "2026-009",
+   "lender": "TESTOWNER AE8829 LLC",
+   "original_principal": "531,000.00",
+   "original_sale_date": "2026-11-05",
+   "parcel_id": "183535307002",
+   "prop_city": "Idaho Springs",
+   "prop_line1": "TESTOWNER 17EA3B",
+   "prop_state": "CO",
+   "prop_zip": "80452",
+   "property": "TESTOWNER 3F395D",
+   "sale_date": "2027-01-07"
+  }
+ ],
+ "url": "https://www.clearcreekcounty.us/DocumentCenter/View/13682/CURRENT-FORECLOSURES"
+}

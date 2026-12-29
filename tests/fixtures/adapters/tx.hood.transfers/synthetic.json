@@ -1,0 +1,53 @@
+{
+ "export": "https://example.org/made-up-export.zip",
+ "file_date": null,
+ "rows": [
+  {
+   "account": "10000",
+   "transfers": [
+    {
+     "account": "10000",
+     "book": "",
+     "code": "",
+     "grantee": "",
+     "grantor": "TESTOWNER ONE",
+     "number": "2021-0000001",
+     "page": "",
+     "recorded": "2021-03-04",
+     "signed": "2021-03-01"
+    },
+    {
+     "account": "10000",
+     "book": "",
+     "code": "",
+     "grantee": "",
+     "grantor": "",
+     "number": "",
+     "page": "",
+     "recorded": "2022-05-02",
+     "signed": ""
+    }
+   ]
+  },
+  {
+   "account": "10001",
+   "transfers": [
+    {
+     "account": "10001",
+     "book": "",
+     "code": "",
+     "grantee": "",
+     "grantor": "TESTOWNER TWO",
+     "number": "2022-0000002",
+     "page": "",
+     "recorded": "5202-05-02",
+     "signed": "2022-05-02"
+    }
+   ]
+  }
+ ],
+ "slice": [
+  0,
+  1
+ ]
+}
