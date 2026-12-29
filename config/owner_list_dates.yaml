@@ -1,0 +1,112 @@
+# The own date of each published owner list that is a year or more older than the day we read it
+# (read by equity.owner_dates). The lake dates an owner by owner_snapshot.observed_on, the day we
+# read the list. Reports show the date below beside it. Nothing stored changes, no owner is hidden.
+#
+#   as_of       the last day the list's owners are known to describe: the edit, release or extract
+#               date the source gives, or the newest date on its rows. YYYY-MM where only the month
+#               is known. A sale recorded after it may be missing from the list.
+#   basis       what in the source says so, in one line ("that day", "that month": as_of)
+#   checked_on  the day as_of was checked against the source's text recorded in config/counties/
+#
+# as_of does not mean:
+#   - that every owner was checked that day (an edit date is the latest the owners can be)
+#   - that an owner has changed since
+#   - anything about a list that is not here: its own date is not known to us. The statewide lists,
+#     and county lists whose settings (config/counties/) give no date, have not been checked.
+#
+# Add a line when a list's own date is a year or more before the day we read it: take the date from
+# the source (item or layer text, last data edit, release name, newest date on the rows), record it
+# in the source's settings, quote it in basis, and set checked_on to the day you looked. When a
+# list is read again, check its date again: replace the line, or delete it if the new date is less
+# than a year before the new read. Until then reports print "when checked <checked_on>" after it.
+
+al.hale.parcels: {as_of: 2025-10, basis: "deed dates on the rows thin out: 122 after 2025-08-01, 21 after 2025-10-01 (the layer was edited 2026-07-29)", checked_on: 2026-12-28}
+al.st_clair.parcels: {as_of: 2025-12-09, basis: "newest sale date on the rows; 439 sales after 2025-09-01, 5 after 2025-11-01", checked_on: 2026-12-28}
+az.yavapai.parcels: {as_of: 2025-06-05, basis: "data last edited that day", checked_on: 2026-12-28}
+ca.merced.parcels: {as_of: 2024-10-05, basis: "GIS_DATE on the rows", checked_on: 2026-12-28}
+ca.richmond.parcels: {as_of: 2025-09-05, basis: "the city took the roll from the county assessor that day (layer last edited 2025-11-24)", checked_on: 2026-12-28}
+co.cheyenne.parcels: {as_of: 2025-08-14, basis: "data last edited that day", checked_on: 2026-12-28}
+ga.barrow.parcels: {as_of: 2024-09-24, basis: "data last edited that day", checked_on: 2026-12-28}
+ga.brantley.parcels: {as_of: 2025-10-23, basis: "data last edited that day", checked_on: 2026-12-28}
+ga.chatham.parcels: {as_of: 2025-05-06, basis: "Date_Updated on the rows; layer 'Parcel Digest 2025'", checked_on: 2026-12-28}
+ga.chattahoochee.parcels: {as_of: 2023-05-26, basis: "data last edited that day", checked_on: 2026-12-28}
+ga.chattooga.parcels: {as_of: 2025-09-16, basis: "data last edited that day", checked_on: 2026-12-28}
+ga.clay.parcels: {as_of: 2023-10, basis: "item described as 'Clay County parcels - 10/23 update' (data last edited 2024-05-09)", checked_on: 2026-12-28}
+ga.decatur.parcels: {as_of: 2025-07-16, basis: "data last edited that day; item 'SmartGov Parcel Layer 6_2025'", checked_on: 2026-12-28}
+ga.douglas.parcels: {as_of: 2024-02-13, basis: "data last edited that day (the item page was changed 2026-09-30)", checked_on: 2026-12-28}
+ga.evans.parcels: {as_of: 2024-02-11, basis: "layer 'Parcels_for_CP_20240211', item last modified that day (newest WinGAP date on the rows 2023-10-03)", checked_on: 2026-12-28}
+ga.greene.parcels: {as_of: 2025-09-04, basis: "data last edited that day", checked_on: 2026-12-28}
+ga.houston.parcels: {as_of: 2025-03-20, basis: "data last edited that day", checked_on: 2026-12-28}
+ga.jefferson.parcels: {as_of: 2025-07-07, basis: "data last edited that day", checked_on: 2026-12-28}
+ga.laurens.parcels: {as_of: 2025-09-19, basis: "data last edited that day", checked_on: 2026-12-28}
+ga.mcintosh.parcels: {as_of: 2025-09-23, basis: "data last edited that day", checked_on: 2026-12-28}
+ga.meriwether.parcels: {as_of: 2023-05-15, basis: "newest WinGAP date on the rows (item last modified 2023-06-11)", checked_on: 2026-12-28}
+ga.newton.parcels: {as_of: 2025-07, basis: "data last edited that month", checked_on: 2026-12-28}
+ga.taylor.parcels: {as_of: 2025-07-16, basis: "data last edited that day", checked_on: 2026-12-28}
+ga.telfair.parcels: {as_of: 2025-05-29, basis: "data last edited that day", checked_on: 2026-12-28}
+ga.turner.parcels: {as_of: 2025-07-23, basis: "data last edited that day", checked_on: 2026-12-28}
+ga.twiggs.parcels: {as_of: 2024-08, basis: "item says 'Data received from Tax Assessor's office Aug 2024' (data last edited 2025-03-20)", checked_on: 2026-12-28}
+ga.walker.parcels: {as_of: 2025-12-11, basis: "data last edited that day", checked_on: 2026-12-28}
+ia.benton.parcels: {as_of: 2024-06-25, basis: "data last edited that day", checked_on: 2026-12-28}
+ia.clinton.parcels: {as_of: 2024-11-20, basis: "item 'ARCHIVE - Parcels_11202024_Clinton'", checked_on: 2026-12-28}
+ia.dallas.parcels: {as_of: 2024-10-07, basis: "data last edited that day; tax year 2023", checked_on: 2026-12-28}
+ia.floyd.parcels: {as_of: 2025-08-08, basis: "data last edited that day", checked_on: 2026-12-28}
+ia.mahaska.parcels: {as_of: 2024-04-02, basis: "data last edited that day", checked_on: 2026-12-28}
+ia.wayne.parcels: {as_of: 2023-01-05, basis: "item says 'from County Assessor January 5, 2023'", checked_on: 2026-12-28}
+id.bonneville.parcels: {as_of: 2025-04, basis: "item 'Bonneville Parcels April 2025' (data last edited 2025-05-07)", checked_on: 2026-12-28}
+id.twin_falls.parcels: {as_of: 2025-08, basis: "layer 'TFCO_Parcels_08_2025' (data last edited 2025-12-04)", checked_on: 2026-12-28}
+il.clinton.parcels: {as_of: 2025-09-05, basis: "data last edited that day", checked_on: 2026-12-28}
+il.edwards.parcels: {as_of: 2023-07-10, basis: "data last edited that day", checked_on: 2026-12-28}
+il.fulton.parcels: {as_of: 2024-05-13, basis: "data last edited that day", checked_on: 2026-12-28}
+il.warren.parcels: {as_of: 2023-03-31, basis: "data last edited that day; tax year 2023", checked_on: 2026-12-28}
+ks.barber.parcels: {as_of: 2025-03-24, basis: "every row last loaded that day", checked_on: 2026-12-28}
+ks.crawford.parcels: {as_of: 2025-06-23, basis: "table last edited that day", checked_on: 2026-12-28}
+ks.labette.parcels: {as_of: 2022-02-08, basis: "every row last edited that day", checked_on: 2026-12-28}
+la.ouachita.parcels: {as_of: 2025-08-27, basis: "data last edited that day", checked_on: 2026-12-28}
+la.st_tammany.parcels: {as_of: 2025-10-21, basis: "layer '2025 Parcels' last updated that day; the source says it is updated once a year", checked_on: 2026-12-28}
+mi.berrien.parcels: {as_of: 2024-11-08, basis: "data last edited that day; layer 'Berrien County Parcels 2024'", checked_on: 2026-12-28}
+mi.branch.parcels: {as_of: 2024-09-13, basis: "data last edited that day; the county says Batavia, Bronson, Noble and Union townships are not up to date", checked_on: 2026-12-28}
+mi.cass.parcels: {as_of: 2024-03, basis: "item 'Cass County Parcels - March 2024'", checked_on: 2026-12-28}
+mi.hillsdale.parcels: {as_of: 2024-10-31, basis: "item 'County Parcels _ 20241031' (data last edited 2024-11-01)", checked_on: 2026-12-28}
+mi.huron.parcels: {as_of: 2025-05-06, basis: "data last edited that day", checked_on: 2026-12-28}
+mi.ingham.parcels: {as_of: 2024-09-05, basis: "data last edited that day; the 2024 parcels", checked_on: 2026-12-28}
+mi.lapeer.parcels: {as_of: 2024-10-24, basis: "newest 'Updated' date on the rows (item says 'updated as of 2023', data last edited 2024-12-20)", checked_on: 2026-12-28}
+mi.roscommon.parcels: {as_of: 2025-03-21, basis: "data last edited that day; '2025 Parcel Layer'", checked_on: 2026-12-28}
+mi.saginaw.parcels: {as_of: 2025-08-28, basis: "data last edited that day; layer 'County_Parcels_5_3_23'", checked_on: 2026-12-28}
+mn.le_sueur.parcels: {as_of: 2025-09-05, basis: "item 'Le Sueur County Property Data 090525'", checked_on: 2026-12-28}
+mn.nicollet.parcels: {as_of: 2025-04-29, basis: "layer and item last edited that day", checked_on: 2026-12-28}
+mn.nobles.parcels: {as_of: 2024-10-03, basis: "data last edited that day", checked_on: 2026-12-28}
+mn.rock.parcels: {as_of: 2025-04, basis: "item says 'City of Luverne Parcels. 2025-04'", checked_on: 2026-12-28}
+mn.wadena.parcels: {as_of: 2024-06, basis: "data last edited that month; item 'Wadena_parcels_2024'", checked_on: 2026-12-28}
+mo.bollinger.parcels: {as_of: 2023-12, basis: "data last edited that month", checked_on: 2026-12-28}
+mo.franklin.parcels: {as_of: 2025-04-30, basis: "data last edited that day", checked_on: 2026-12-28}
+mo.jasper.parcels: {as_of: 2022-06-20, basis: "data last edited that day", checked_on: 2026-12-28}
+nd.mcintosh.parcels: {as_of: 2023-02-27, basis: "data last edited that day; tax year 2023", checked_on: 2026-12-28}
+nm.san_miguel.parcels: {as_of: 2023-06-09, basis: "layer 'San Miguel County parcel data 06/09/2023', data last edited that day", checked_on: 2026-12-28}
+nm.santa_fe.parcels: {as_of: 2025-06, basis: "data last edited that month", checked_on: 2026-12-28}
+nm.torrance.parcels: {as_of: 2024-08-08, basis: "data last edited that day", checked_on: 2026-12-28}
+ok.kay.parcels: {as_of: 2024-04, basis: "data last edited that month", checked_on: 2026-12-28}
+or.josephine.parcels: {as_of: 2025-04-09, basis: "data last edited that day", checked_on: 2026-12-28}
+pa.bedford.parcels: {as_of: 2023-07, basis: "PASDA release 'BedfordCountyParcels202307'", checked_on: 2026-12-28}
+pa.butler.parcels: {as_of: 2023-04, basis: "PASDA release 'Butler County Parcels 202304'", checked_on: 2026-12-28}
+pa.clearfield.parcels: {as_of: 2020-08-24, basis: "data last edited that day", checked_on: 2026-12-28}
+pa.fayette.parcels: {as_of: 2023-09-14, basis: "copied from the county's own GIS server that day", checked_on: 2026-12-28}
+pa.juniata.parcels: {as_of: 2024-08, basis: "PASDA release 'Juniata County - Parcels 202408'", checked_on: 2026-12-28}
+pa.lebanon.parcels: {as_of: 2017-06-01, basis: "data last edited that day", checked_on: 2026-12-28}
+pa.venango.parcels: {as_of: 2022-06-23, basis: "data last edited that day", checked_on: 2026-12-28}
+pa.warren.parcels: {as_of: 2022-05-12, basis: "data last edited that day", checked_on: 2026-12-28}
+sc.edgefield.parcels: {as_of: 2025-11, basis: "data last edited that month", checked_on: 2026-12-28}
+sc.greenwood.parcels: {as_of: 2025-11, basis: "data last edited that month", checked_on: 2026-12-28}
+sc.kershaw.parcels: {as_of: 2025-10, basis: "data last edited that month", checked_on: 2026-12-28}
+sc.mccormick.parcels: {as_of: 2025-11, basis: "data last edited that month", checked_on: 2026-12-28}
+sc.williamsburg.parcels: {as_of: 2025-10, basis: "data last edited that month", checked_on: 2026-12-28}
+sd.dewey.parcels: {as_of: 2023-10-25, basis: "data last edited that day", checked_on: 2026-12-28}
+tx.webb.parcels: {as_of: 2025-11-12, basis: "data last edited that day; the 2025 roll", checked_on: 2026-12-28}
+ut.iron.parcels: {as_of: 2025-02-26, basis: "data last edited that day", checked_on: 2026-12-28}
+ut.morgan.parcels: {as_of: 2025-06-19, basis: "item says 'updated 6/19/2025', data last edited that day", checked_on: 2026-12-28}
+va.colonial_heights_city.parcels: {as_of: 2025-06, basis: "data last edited that month", checked_on: 2026-12-28}
+va.danville_city.parcels: {as_of: 2025-01, basis: "data last edited that month", checked_on: 2026-12-28}
+va.powhatan.parcels: {as_of: 2024-12-16, basis: "data last edited that day; tax year 2024", checked_on: 2026-12-28}
+va.radford_city.parcels: {as_of: 2025-03, basis: "data last edited that month", checked_on: 2026-12-28}
+va.shenandoah.parcels: {as_of: 2025-03-04, basis: "data last edited that day", checked_on: 2026-12-28}
+wy.natrona.parcels: {as_of: 2024-08-13, basis: "item says 'Updated August 13th, 2024', data last edited that day (its tax-year field reads 2025)", checked_on: 2026-12-28}

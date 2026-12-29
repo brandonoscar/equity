@@ -48,7 +48,9 @@ Badges on a deed (a sign is a reason to look, not a finding):
                       when the owner has set it; otherwise this badge is never given)
   quitclaim           the raw document type reads as a quitclaim
   debtor_still_listed the debtor's name is still a listed owner of the parcel in a snapshot
-                      observed after the deed (possession or tax mailing kept)
+                      observed after the deed (possession or tax mailing kept). A list whose
+                      own date is known (equity.owner_dates) counts from that date, not from
+                      the day we read it; one not dated after the deed is named in evidence
   shortly_before_debt recorded within 180 days before the first debt
   within_year_of_debt recorded within 365 days after the first debt
 
@@ -79,7 +81,7 @@ from typing import Any
 
 import duckdb
 
-from equity import chain_of_title
+from equity import chain_of_title, owner_dates
 from equity.config import _load
 from equity.matching.holders import holder_of_record
 from equity.search import (
@@ -875,11 +877,18 @@ def transfer_badges(
             badges.append("quitclaim")
         if parcels:
             still = con.execute(f"""
-                SELECT count(*) FROM owners o JOIN names n USING (source_id, party_id)
+                SELECT o.source_id, max(o.observed_on)
+                FROM owners o JOIN names n USING (source_id, party_id)
                 WHERE o.parcel_uid IN {_in(parcels)} AND n.name_key = ? AND o.observed_on > ?
-            """, [p["name_key"], d["recorded_on"]]).fetchone()  # noqa: S608  # fmt: skip
-            if still and still[0]:
-                badges.append("debtor_still_listed")
+                GROUP BY o.source_id ORDER BY o.source_id
+            """, [p["name_key"], d["recorded_on"]]).fetchall()  # noqa: S608  # fmt: skip
+            for sid, read_on in still:
+                dated = owner_dates.owners_as_of(sid)
+                if dated is None or dated.first_day > d["recorded_on"]:
+                    badges.append("debtor_still_listed")
+                else:
+                    evidence.append(f"debtor listed as an owner by {sid} (read {read_on}, "
+                                    f"{dated.label(read_on)}), not after the deed")  # fmt: skip
         days = (d["recorded_on"] - first).days
         if days < 0:
             badges.append("shortly_before_debt")
