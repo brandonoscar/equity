@@ -151,6 +151,8 @@ Output (Parquet under data/derived/<state>/, which is git-ignored: it names peop
                     sources, see .identity): open judgments, open amount, matched parcels.
                     A lien naming several people ("JOHN & MARY DOE") is in each one's row.
   person_of.parquet debtor party -> person (several rows for a party that names several people)
+  run_debts.parquet digests of the run's debts, for the next run to compare with
+                    (see .explain_changes)
   same_name.parquet people kept apart although they share a full name, because a record gives no
                     street address or the suffixes differ: "same name, not confirmed"
                     (see .identity)
@@ -210,7 +212,7 @@ import yaml
 
 from equity.config import CONFIG_DIR
 from equity.geo import state_fips
-from equity.matching import identity
+from equity.matching import explain_changes, identity
 from equity.matching.names import BUSINESS_WORDS
 
 LAKE = Path("data/lake")
@@ -2080,6 +2082,7 @@ def run(
     out.mkdir(parents=True, exist_ok=True)
     spooled = tempfile.TemporaryDirectory(dir=out, prefix=".spool-")
     folder = Path(spooled.name)
+    inputs = explain_changes.record(con, out)
     with step(con, "spool"):
         spool(con, folder, *MATCH_TABLES)
         compact(con, folder)
@@ -2167,6 +2170,7 @@ def run(
             con.execute(f"COPY {table} TO '{path.as_posix()}' "
                         "(FORMAT PARQUET, COMPRESSION ZSTD)")  # fmt: skip
     result = summary(con)
+    result["inputs"] = inputs
     result["payoffs_not_checked"] = payoffs.summary(con)
     result["review"] = review.summary(con)
     result["decisions"] = decisions.append_log(con, out)
@@ -3991,6 +3995,7 @@ def main(argv: list[str] | None = None) -> int:
                      (args.out / "_national" / "out_of_state_owners.parquet",
                       run_state(args.state)))  # fmt: skip
     result["missing_sources"] = missing
+    result["rules_digest"] = explain_changes.rules_digest(spec)
     summary = args.out / args.state.lower() / "summary.json"
     summary.write_text(json.dumps(result, indent=2, default=str))
     json.dump(result, sys.stdout, indent=2, default=str)
