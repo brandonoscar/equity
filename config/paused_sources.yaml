@@ -86,6 +86,12 @@ pauses:
     published: "the licence of the Muncie Land Bank's 2026 layer"
     sure: medium
     checked_on: 2026-12-28
+  # Owner, 2026-12-29: "Pause both sources". Replaces the owner's approval of 2026-12-09.
+  - sources: [ut.utah.delinquent_taxes, ut.utah.recorder_index]
+    says: "copying is allowed for personal or informational use, which may not cover a business"
+    published: "the terms of use of Utah County's site"
+    sure: medium
+    checked_on: 2026-12-29
 
   # For the government's own use only.
   - sources: [az.maricopa.delinquent_tax_parcels, az.maricopa.unsold_tax_liens]

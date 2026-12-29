@@ -652,8 +652,9 @@ debt word in the name, four are built: `la.terrebonne.adjudicated_properties`,
 
 ### Layer names inside county map services, 2026-12-29
 
-The search above read service names only. This one read the layer names inside 5,177 parcel, tax,
-housing and planning services on 382 of those servers. Only one debt list was new:
+The search above read service names only. This one read the layer names inside 5,126 parcel, tax,
+housing and planning services on 381 of those servers; six more services failed, one server was
+not finished, and on the 24 largest only the first 45 such services were read. Only one debt list was new:
 `ks.wyandotte.tax_sale_eligible`. The other debt-named layers are held already or are out:
 
 | Layer | Finding |
@@ -663,4 +664,4 @@ housing and planning services on 382 of those servers. Only one debt list was ne
 | Iron UT `Tax_Sale_2026_Parcels` (81, $76,821), Carbon PA 2019 and 2022 lists, Luzerne PA February 2023 sheriff sale (135) | small or past; the county's current balances or later lists are held |
 | Bemidji MN `Unpaid Connection Charges` (190) | charges due if a lot connects or is annexed, not past-due debts |
 | Greene MO delinquent lists | the lists bar any use the Collector has not authorized |
-| Utah County UT excess-fund lists (2014 to 2024) | not loaded: the site allows copying "for personal or informational use"; owner decision |
+| Utah County UT excess-fund lists (2014 to 2024) | not loaded: the site allows copying "for personal or informational use"; the owner chose on 2026-12-29 to skip them |
