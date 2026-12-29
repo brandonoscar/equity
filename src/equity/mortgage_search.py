@@ -213,7 +213,10 @@ WITH here AS (
     SELECT source_id, instrument_uid, unit, adr_parts(line) AS a FROM printed
 ), addr AS (
     SELECT source_id, instrument_uid,
-           list(struct_update(a, unit := coalesce(nullif(unit, ''), a.unit))) AS addresses
+           -- Not struct_update(a, unit := ...): a saved view loses the argument's name when the
+           -- file is reopened, and then nothing that reads it runs.
+           list({{'lo': a.lo, 'hi': a.hi, 'dir': a.dir, 'street': a.street,
+                 'unit': coalesce(nullif(unit, ''), a.unit)}}) AS addresses
     FROM parsed WHERE a.lo IS NOT NULL AND a.street <> '' GROUP BY ALL
 ), borrower AS (
     SELECT ip.source_id, ip.instrument_uid, list(DISTINCT n.name_key) AS borrowers
