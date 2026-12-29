@@ -6,7 +6,8 @@ or did not ask. None of them is marked "leave alone". One of them, `services5.ar
 Esri's shared host behind 96 of our sources, so it was judged source by source: 137 judgments in
 all.
 
-**Result: 109 allowed, 1 barred, 27 unclear.** Nothing was paused, changed or deleted.
+**Result: 129 allowed, 1 barred, 7 unclear.** Nothing was paused, changed or deleted. (Before the owner's
+2026-12-29 PACER ruling below it stood at 109 allowed, 1 barred, 27 unclear.)
 
 ## How it was checked
 
@@ -33,7 +34,11 @@ all.
   Required"}}`. The layer is no longer public. The config (checked 2026-11-22) says public, no
   login. The load is probably failing too.
 
-## One ruling decides 20: the federal court RSS feeds (unclear)
+## The federal court RSS feeds: allowed by the owner's ruling (20)
+
+**Owner ruling 2026-12-29 ("Account holders only"):** the PACER misuse sentence binds PACER account
+holders, not the public, no-login feed. All 20 are allowed; the ruling is recorded in
+`docs/sources/access-rulings.md` and in the adapter's terms note. Both checkers had judged them unclear:
 
 `us.alsb.rss`, `us.caeb.rss`, `us.cob.rss`, `us.flmd.rss`, `us.gamd.rss`, `us.iasb.rss`, `us.innd.rss`,
 `us.laeb.rss`, `us.lawd.rss`, `us.miwd.rss`, `us.mssb.rss`, `us.ncwb.rss`, `us.njb.rss`, `us.nysb.rss`,
@@ -47,8 +52,6 @@ all.
   portions of the PACER application that do not assess a fee (i.e., calendar events report or case
   header information) for purposes of collecting case information."* It sits in the acknowledgment
   PACER account holders accept; the feed needs no account. Both checkers: unclear.
-- If the owner rules that the sentence binds only account holders, all 20 are allowed. If it
-  reaches the public feed, all 20 are barred, and so is every other `us.*.rss` source.
 - Leaning allowed: Southern Ohio's own page (https://www.ohsd.uscourts.gov/rss-feeds) offers the
   feed "To allow for easier public access to specific data"; Western Texas's CM/ECF page links it
   as "RSS Feed (Last 24 Hours)"; the Southern New York bankruptcy court's notice says the records
@@ -105,26 +108,26 @@ Working files (each checker's JSON lines, with the pages read and the time of ea
 | 25 | `braxton.softwaresystems.com` | `wv.braxton.delinquent_taxes` | **allowed** | allowed | allowed | 404 |
 | 30 | `clay.softwaresystems.com` | `wv.clay.delinquent_taxes` | **allowed** | allowed | allowed | 404 |
 | 35 | `doddridge.softwaresystems.com` | `wv.doddridge.delinquent_taxes` | **allowed** | allowed | allowed | 404 |
-| 40 | `ecf.alsb.uscourts.gov` | `us.alsb.rss` | **unclear** | unclear | unclear | 404 |
-| 45 | `ecf.caeb.uscourts.gov` | `us.caeb.rss` | **unclear** | unclear | unclear | 404 |
-| 50 | `ecf.cob.uscourts.gov` | `us.cob.rss` | **unclear** | unclear | unclear | 404 |
-| 55 | `ecf.flmd.uscourts.gov` | `us.flmd.rss` | **unclear** | unclear | unclear | 404 |
-| 60 | `ecf.gamd.uscourts.gov` | `us.gamd.rss` | **unclear** | unclear | unclear | 404 |
-| 65 | `ecf.iasb.uscourts.gov` | `us.iasb.rss` | **unclear** | unclear | unclear | 404 |
-| 70 | `ecf.innd.uscourts.gov` | `us.innd.rss` | **unclear** | unclear | unclear | 404 |
-| 75 | `ecf.laeb.uscourts.gov` | `us.laeb.rss` | **unclear** | unclear | unclear | 404 |
-| 80 | `ecf.lawd.uscourts.gov` | `us.lawd.rss` | **unclear** | unclear | unclear | 404 |
-| 85 | `ecf.miwd.uscourts.gov` | `us.miwd.rss` | **unclear** | unclear | unclear | 404 |
-| 90 | `ecf.mssb.uscourts.gov` | `us.mssb.rss` | **unclear** | unclear | unclear | 404 |
-| 95 | `ecf.ncwb.uscourts.gov` | `us.ncwb.rss` | **unclear** | unclear | unclear | 404 |
-| 100 | `ecf.njb.uscourts.gov` | `us.njb.rss` | **unclear** | unclear | unclear | 404 |
-| 105 | `ecf.nysb.uscourts.gov` | `us.nysb.rss` | **unclear** | unclear | unclear | 404 |
-| 110 | `ecf.ohsd.uscourts.gov` | `us.ohsd.rss` | **unclear** | unclear | unclear | 404 |
-| 115 | `ecf.paeb.uscourts.gov` | `us.paeb.rss` | **unclear** | unclear | unclear | 404 |
-| 120 | `ecf.scb.uscourts.gov` | `us.scb.rss` | **unclear** | unclear | unclear | 404 |
-| 125 | `ecf.txeb.uscourts.gov` | `us.txeb.rss` | **unclear** | unclear | unclear | 404 |
-| 130 | `ecf.txwd.uscourts.gov` | `us.txwd.rss` | **unclear** | unclear | unclear | 404 |
-| 135 | `ecf.wieb.uscourts.gov` | `us.wieb.rss` | **unclear** | unclear | unclear | 200 |
+| 40 | `ecf.alsb.uscourts.gov` | `us.alsb.rss` | **allowed (owner ruling)** | unclear | unclear | 404 |
+| 45 | `ecf.caeb.uscourts.gov` | `us.caeb.rss` | **allowed (owner ruling)** | unclear | unclear | 404 |
+| 50 | `ecf.cob.uscourts.gov` | `us.cob.rss` | **allowed (owner ruling)** | unclear | unclear | 404 |
+| 55 | `ecf.flmd.uscourts.gov` | `us.flmd.rss` | **allowed (owner ruling)** | unclear | unclear | 404 |
+| 60 | `ecf.gamd.uscourts.gov` | `us.gamd.rss` | **allowed (owner ruling)** | unclear | unclear | 404 |
+| 65 | `ecf.iasb.uscourts.gov` | `us.iasb.rss` | **allowed (owner ruling)** | unclear | unclear | 404 |
+| 70 | `ecf.innd.uscourts.gov` | `us.innd.rss` | **allowed (owner ruling)** | unclear | unclear | 404 |
+| 75 | `ecf.laeb.uscourts.gov` | `us.laeb.rss` | **allowed (owner ruling)** | unclear | unclear | 404 |
+| 80 | `ecf.lawd.uscourts.gov` | `us.lawd.rss` | **allowed (owner ruling)** | unclear | unclear | 404 |
+| 85 | `ecf.miwd.uscourts.gov` | `us.miwd.rss` | **allowed (owner ruling)** | unclear | unclear | 404 |
+| 90 | `ecf.mssb.uscourts.gov` | `us.mssb.rss` | **allowed (owner ruling)** | unclear | unclear | 404 |
+| 95 | `ecf.ncwb.uscourts.gov` | `us.ncwb.rss` | **allowed (owner ruling)** | unclear | unclear | 404 |
+| 100 | `ecf.njb.uscourts.gov` | `us.njb.rss` | **allowed (owner ruling)** | unclear | unclear | 404 |
+| 105 | `ecf.nysb.uscourts.gov` | `us.nysb.rss` | **allowed (owner ruling)** | unclear | unclear | 404 |
+| 110 | `ecf.ohsd.uscourts.gov` | `us.ohsd.rss` | **allowed (owner ruling)** | unclear | unclear | 404 |
+| 115 | `ecf.paeb.uscourts.gov` | `us.paeb.rss` | **allowed (owner ruling)** | unclear | unclear | 404 |
+| 120 | `ecf.scb.uscourts.gov` | `us.scb.rss` | **allowed (owner ruling)** | unclear | unclear | 404 |
+| 125 | `ecf.txeb.uscourts.gov` | `us.txeb.rss` | **allowed (owner ruling)** | unclear | unclear | 404 |
+| 130 | `ecf.txwd.uscourts.gov` | `us.txwd.rss` | **allowed (owner ruling)** | unclear | unclear | 404 |
+| 135 | `ecf.wieb.uscourts.gov` | `us.wieb.rss` | **allowed (owner ruling)** | unclear | unclear | 200 |
 | 140 | `ewingnj.org` | `nj.ewing.tax_sale` | **unclear** | barred | allowed | 200 |
 | 145 | `gis1.georgetowncountysc.org` | `sc.georgetown.last_sale` `sc.georgetown.parcels` | **unclear** | unclear | unclear | None |
 | 150 | `harrison.softwaresystems.com` | `wv.harrison.delinquent_taxes` | **allowed** | allowed | allowed | 404 |
