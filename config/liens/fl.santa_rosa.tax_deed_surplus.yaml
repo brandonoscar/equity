@@ -42,7 +42,7 @@ parties:
     split: " // "
     address: {line1: mail_street, city: mail_city, state: mail_state, zip: mail_zip}
   - {role: other, const: Santa Rosa County Clerk of the Circuit Court, person_names: false}
-extra_pii: [payee, mail_care_of]
+extra_pii: [payee, mail_care_of, mail_city]
 terms:
   url: https://santarosaclerk.com/privacy-policy/
   summary: "Santa Rosa County FL Clerk's tax deed surplus list, a free PDF on the Clerk's site; no login, CAPTCHA or fee. The privacy policy (read 2026-12-29) disclaims accuracy and liability; it has no clause on automated access, commercial use or copying. The site has no robots rules (404)."
