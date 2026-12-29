@@ -764,7 +764,7 @@ documents, cases, list entries and matcher rows (and, for a party, the parcels i
 in, with the rule and up to five records. The `equity-tools` MCP server has the same as the
 `category` tool (no `category`: the list). Which sources feed each category, in how many
 states, and the gaps are in the generated `docs/categories.md`
-(`uv run python -m equity.opportunities --coverage > docs/categories.md`, checked in CI).
+(`uv run python -m equity.opportunities --coverage > docs/categories.md`; built, not committed).
 A category tag is a reason to look, never a finding or a score.
 
 ## Docket text search
