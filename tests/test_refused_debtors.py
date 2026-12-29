@@ -136,19 +136,24 @@ def test_a_plaintiff_who_lost_and_owes_the_judgment_stays_a_debtor() -> None:
     con.execute("CREATE TEMP TABLE d_ip (instrument_uid VARCHAR, party_id VARCHAR, role VARCHAR)")
     con.execute("CREATE TEMP TABLE d_party (party_id VARCHAR, raw_name VARCHAR)")
     con.execute("CREATE TEMP TABLE c_judg AS FROM (VALUES ('lost', 'c1'), ('own', 'c2'), "
-                "('none', 'c3')) t(judgment_uid, case_uid)")  # fmt: skip
+                "('none', 'c3'), ('cross', 'c4')) t(judgment_uid, case_uid)")  # fmt: skip
     con.execute("CREATE TEMP TABLE c_party AS FROM (VALUES ('p', 'TESTOWNER ALPHA'), "
                 "('x', 'TESTLENDER BRAVO')) t(party_id, raw_name)")  # fmt: skip
     con.execute("CREATE TEMP TABLE c_cp AS FROM (VALUES ('c1', 'p', 'plaintiff'), "
                 "('c1', 'x', 'defendant'), ('c1', 'x', 'creditor'), ('c1', 'p', 'debtor'), "
                 "('c2', 'p', 'creditor'), ('c2', 'p', 'debtor'), "
-                "('c3', 'p', 'plaintiff'), ('c3', 'p', 'defendant')) "
+                "('c3', 'p', 'plaintiff'), ('c3', 'p', 'defendant'), "
+                "('c4', 'p', 'creditor'), ('c4', 'x', 'creditor'), ('c4', 'p', 'debtor')) "
                 "t(case_uid, party_id, role)")  # fmt: skip
+    # a case with a judgment each way: this one is held by the other side
+    con.execute("CREATE TEMP TABLE c_holder AS SELECT 'cross' AS claim_uid, "
+                "'x' AS holder_party_id")  # fmt: skip
     con.execute("CREATE TEMP TABLE debtors AS SELECT j.judgment_uid AS instrument_uid, "
                 "'p' AS party_id, 's' AS source_id, 'TESTOWNER ALPHA' AS raw_name, "
                 "'person' AS party_kind, name_key('TESTOWNER ALPHA') AS name_key, "
                 "suffix_key('TESTOWNER ALPHA') AS suffix_key FROM c_judg j")  # fmt: skip
     refused.refuse(con)
-    assert con.execute("SELECT instrument_uid FROM debtors").fetchall() == [("lost",)]
+    kept = con.execute("SELECT instrument_uid FROM debtors ORDER BY 1").fetchall()
+    assert kept == [("cross",), ("lost",)]
     left = con.execute("SELECT instrument_uid, reason FROM refused_debtors ORDER BY 1").fetchall()
     assert left == [("none", "own_creditor"), ("own", "own_creditor")]

@@ -10,7 +10,8 @@ each in `refused_debtors` with the reason, so nothing goes missing silently:
                 private one (PRIVATE): CITY OF BRIDGES PIZZA LLC and a church stay debtors. A
                 party the source calls a person is never refused by this rule.
   own_creditor  the debtor has the same name words as a creditor of the same debt (a recorded
-                document's creditor, or the creditor of the judgment's case; two words or more)
+                document's creditor, or the holder of the judgment, else its case's creditor; two
+                words or more)
 
 Only that party's row goes: the debt's other debtors stay and match as before. A real judgment
 against a public body goes too: owner's ruling, 2026-12-28 ("Yes, keep them out"). Each one is
@@ -81,7 +82,14 @@ def _creditors(tables: set[str]) -> str:
         parts.append(
             "SELECT j.judgment_uid, p.raw_name FROM c_judg j"  # noqa: S608 - fixed text
             " JOIN c_cp cp ON cp.case_uid = j.case_uid"
-            " JOIN c_party p ON p.party_id = cp.party_id WHERE true" + CASE_CREDITOR
+            " JOIN c_party p ON p.party_id = cp.party_id"
+            " WHERE j.judgment_uid NOT IN"
+            " (SELECT claim_uid FROM c_holder WHERE claim_uid IS NOT NULL)" + CASE_CREDITOR
+        )
+        # A case can hold several judgments, for and against one party: who holds this one.
+        parts.append(
+            "SELECT h.claim_uid, p.raw_name FROM c_holder h"
+            " JOIN c_party p ON p.party_id = h.holder_party_id"
         )
     if "w_cp" in tables:
         parts.append(
