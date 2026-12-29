@@ -11,6 +11,10 @@ Hours are rough guesses. How many leads each job adds was not measured, because 
 branch. Use made-up names in tests. No AI in the product. Public, free sources that allow it. Contact nobody. Before
 starting, check that no open pull request or session already has the job: this list ages fast.
 
+**Changed since it was written** (checked 29 December, 00:10 UTC). PRs 371 and 356 are merged, so skip them below. New pull
+requests already cover part of some jobs, judging by their titles only: 419 (job 6), 416 (jobs 12 and 29), 417 (job 17)
+and 418 (job 29). Merge 414 with 402, and 415 with 404: each says it fixes the other.
+
 ## Do these first
 
 1. **The test queue is jammed.** At 22:45 UTC, 47 runs were waiting on GitHub. The last finished test run on main started

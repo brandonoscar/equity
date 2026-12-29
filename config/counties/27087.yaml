@@ -1,0 +1,37 @@
+source_id: mn.mahnomen.parcels
+state: MN
+# Mahnomen County (MN) 'Tax Parcel' (TaxParcels hosted feature layer 0 in the county's ArcGIS
+# Online org 'Mahnomen County', urlKey MahnomenCountyMN), the layer of the 'Tax Parcel Viewer'
+# that the county's Taxpayer Services page reaches through its 'GIS Mapping' hub. 6,222 rows on
+# 2026-12-15, TAX_YEAR 2026 on the 5,721 rows with a taxpayer; layer last edited 2026-07-10, so
+# names are as of the 2026 tax statements: the taxpayer name, property address and ZIP.
+# Owner vs taxpayer (as in 27143 and 27153): TAXPAYER_NAME (the taxpayer) is on every taxed row;
+# OWNER_NAME / OWNER_ADDRESS_1-4 are filled only where a separate owner is listed (355 rows, all
+# with a taxpayer; 25 of them equal to TAXPAYER_NAME; OWNER_ADDRESS_1 is never set without
+# OWNER_NAME), as on a Minnesota tax statement. So owner1 is TAXPAYER_NAME, and only rows with
+# no separate owner (or the same name) are kept (the filter): there the taxpayer of record is
+# the owner. The 330 rows whose owner differs are skipped rather than credit the taxpayer with
+# ownership; 5,391 rows are kept. Parcel_Num is distinct on the rows with no separate owner.
+# 501 shapes with no taxpayer (no TAX_YEAR either) are left out.
+layer_url: https://services8.arcgis.com/eORKbx5CWReJmkoa/arcgis/rest/services/TaxParcels/FeatureServer/0
+order_by: OBJECTID
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "087"}
+filter: "TAXPAYER_NAME IS NOT NULL AND TAXPAYER_NAME <> '' AND (OWNER_NAME IS NULL OR OWNER_NAME = '' OR OWNER_NAME = TAXPAYER_NAME)"
+fields:
+  parcel_id: Parcel_Num  # '010060210' (FORMATTED_PIN is the same number dashed, '01-006-0210')
+  owner1: TAXPAYER_NAME  # all taxpayers on one line ('LAST/FIRST & ...'); no 'C/O' or 'ATTN' in it
+  # PROPERTY_ADDRESS is the street line (filled on 1,999 kept rows; none '0' or starting with a
+  # '0 ' house number); PROPERTY_ZIP the ZIP. No property city field (CITY_TWP_NAME is the city
+  # or township, 'ISLAND LAKE TOWNSHIP', not a postal city).
+  situs_line1: PROPERTY_ADDRESS
+  situs_state: {const: MN}
+  situs_zip: PROPERTY_ZIP
+value_basis: "The layer has no value fields, so no assessment facts are emitted; TAX_YEAR (2026) is not mapped since there are no values to carry. The taxpayer mailing address is not mapped: TAXPAYER_ADDRESS / _2 / _3 / _4 are a free-form block whose city-state-ZIP line floats (on the kept rows it is in TAXPAYER_ADDRESS_2 on about 3,950, TAXPAYER_ADDRESS_3 on about 1,375 and TAXPAYER_ADDRESS on about 610, and TAXPAYER_ADDRESS starts with a care-of, ATTN or '%' line on 736), so no fixed field is the street or the city-state-ZIP line (as in mn.sibley.parcels). OWNER_ADDRESS_1-4 belong to the skipped separate-owner rows. No deed, sale, land-use, zoning or homestead fields. LEGAL, the section / township / range, lot / block / plat fields, DEEDED_ACRES, SCHOOL_DISTRICT_* and TAX_INCREMENT are not mapped."
+terms:
+  url: https://services8.arcgis.com/eORKbx5CWReJmkoa/arcgis/rest/services/TaxParcels/FeatureServer
+  summary: "Mahnomen County, Minnesota ArcGIS Online organization ('Mahnomen County', urlKey MahnomenCountyMN), hosted feature service TaxParcels (layer 'Tax Parcel'), public, query only, free, no login, token or fee. Link chain from the county: www.mahnomencounty.gov Taxpayer Services 'GIS Mapping' -> hub-mahnomencountymn.hub.arcgis.com -> 'Tax Parcel Viewer' web app 374e6dba7090419092bea8e28869fd07 -> this layer (research notes county_check23.md). The item licenseInfo is a warranty and liability disclaimer ('makes no representation or warranties, express or implied, with respect to the use or reuse of the data ...') naming the county and its vendors; no redistribution, resale or bulk-use restriction and no data-fee language found; the layer has no description or copyrightText (read 2026-12-15). services8.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); www.mahnomencounty.gov has no robots rules; mahnomencountymn.maps.arcgis.com allows; the hub host's Crawl-delay 60 was honored (only llms.txt fetched there); llms.txt 404 on both."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

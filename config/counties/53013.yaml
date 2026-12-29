@@ -1,0 +1,32 @@
+source_id: wa.columbia.parcels
+state: WA
+# Columbia County (WA) 'Tax Parcels' hosted feature service (TaxParcels layer 0) in the ArcGIS
+# Online org of Columbia County Public Works GIS, linked from the county GIS page (item credits
+# the Assessor; 5,488 rows on 2026-12-14, data last edited 2026-11-24): the taxpayer name and the
+# Department of Revenue land-use code.
+# Owner vs taxpayer (as in 27153): Taxpayer is the only name on most rows; PublicOwn names the
+# public owner of public land (about 430 rows: state and federal agencies, the county, ports,
+# districts). Where PublicOwn is set and differs from Taxpayer, the owner is not the taxpayer, so
+# those rows are skipped rather than credit the taxpayer with ownership (the filter). Kept:
+# rows with no PublicOwn (5,052 with a Taxpayer) and the 151 where PublicOwn equals Taxpayer
+# (ignoring case): there the taxpayer of record is the owner. Taxpayer holds no 'C/O' / 'ATTN'
+# text. geoidt is the parcel number (null on 8 rows, which are skipped); 5,291 distinct over the
+# layer: repeats go to the lowest OBJECTID.
+layer_url: https://services9.arcgis.com/zq1Ay6bxXC1T1CBk/arcgis/rest/services/TaxParcels/FeatureServer/0
+order_by: OBJECTID
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "013"}
+filter: "Taxpayer IS NOT NULL AND Taxpayer <> '' AND (PublicOwn IS NULL OR PublicOwn = '' OR UPPER(PublicOwn) = UPPER(Taxpayer))"
+use_restrictions: [no_commercial_name_address_lists, no_resale]
+fields:
+  parcel_id: geoidt      # '2-009-41-032-2200' (pid is the numeric property id, Geo_ID the number without dashes)
+  owner1: Taxpayer
+  land_use_code: PrimaryUseCode   # Washington DOR land-use code (83 = agriculture current use, 91 = undeveloped land)
+value_basis: "No values, mailing address or site address: the layer has no value, tax-year or mailing fields. SitusAddress is 'STREET \\nCITY, WA ZIP' with a line break between street and city (starting with the break when there is no street: about half the rows), which the loader cannot split, so it is not mapped (SitusAddress_2 is the city/state/ZIP part only). EXCISE (924 rows, undocumented, no date) is not mapped as a deed. Legal, TaxLotHist and Hyperlink are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=697e40e305944b3ca8291729f083631c
+  summary: "Columbia County (WA) Public Works GIS ArcGIS Online hosted feature service 'TaxParcels' (layer 'Tax Parcels'), public, query only, free, no login, token or fee; linked from the county GIS page. Per the 2026-12-14 research notes the item credits the County Assessor and states no license or use constraint, and no resale, redistribution or mailing-list clause was found; the layer has no description or copyrightText (read 2026-12-14). Washington's Public Records Act, RCW 42.56.070(8), bars agencies from providing lists of individuals for commercial purposes: recorded as no_commercial_name_address_lists and no_resale (as for the other WA counties). www.columbiaco.com/robots.txt (200) allows access; services9.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free
