@@ -178,7 +178,7 @@ measured:
         found: 18
         several: 0
         checks:
-          same_name: {right: 194, of: 195, chance: 0.0}
+          same_name: {right: 194, of: 194, unknown: 1, chance: 0.0034}
           any_name: {right: 195, of: 195, chance: 0.0103}
         verdict: links
       PARTIAL_RELEASE:
@@ -197,9 +197,9 @@ measured:
         found: 32
         several: 0
         checks:
-          same_name: {right: 283, of: 289, chance: 0.0035}
-          any_name: {right: 283, of: 289, chance: 0.0046}
-        verdict: possible
+          same_name: {right: 283, of: 287, unknown: 2, chance: 0.0012}
+          any_name: {right: 283, of: 287, unknown: 2, chance: 0.0012}
+        verdict: links
       PARTIAL_RELEASE:
         documents: 5
         printed: 0

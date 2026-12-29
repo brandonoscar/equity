@@ -82,8 +82,8 @@ measured:
         found: 16
         several: 0
         checks:
-          same_name: {right: 219, of: 225, unknown: 2, chance: 0.0}
-          any_name: {right: 224, of: 227, chance: 0.0456}
+          same_name: {right: 219, of: 223, unknown: 4, chance: 0.0}
+          any_name: {right: 224, of: 225, unknown: 2, chance: 0.0356}
         verdict: links
       ASSIGNMENT:
         documents: 30
@@ -91,8 +91,8 @@ measured:
         found: 6
         several: 0
         checks:
-          same_name: {right: 166, of: 170, unknown: 8, chance: 0.0}
-          any_name: {right: 176, of: 178, chance: 0.0413}
+          same_name: {right: 166, of: 168, unknown: 10, chance: 0.0}
+          any_name: {right: 176, of: 177, unknown: 1, chance: 0.0378}
         verdict: links
       SUBSTITUTE_TRUSTEE:
         documents: 13
@@ -118,7 +118,7 @@ measured:
         found: 0
         several: 0
         checks:
-          same_name: {right: 4, of: 5, chance: 0.0}
+          same_name: {right: 4, of: 4, unknown: 1, chance: 0.0}
           any_name: {right: 5, of: 5, chance: 0.0}
         verdict: possible
     tax_lien_book:
@@ -128,8 +128,8 @@ measured:
         found: 39
         several: 0
         checks:
-          same_name: {right: 426, of: 434, unknown: 8, chance: 0.0}
-          any_name: {right: 434, of: 440, unknown: 2, chance: 0.0038}
+          same_name: {right: 426, of: 433, unknown: 9, chance: 0.0015}
+          any_name: {right: 434, of: 439, unknown: 3, chance: 0.0038}
         verdict: links
     judgment_book:
       RELEASE:
@@ -138,7 +138,7 @@ measured:
         found: 4
         several: 0
         checks:
-          same_name: {right: 171, of: 178, unknown: 3, chance: 0.0}
+          same_name: {right: 171, of: 176, unknown: 5, chance: 0.0}
           any_name: {right: 177, of: 181, chance: 0.0037}
         verdict: possible
       PARTIAL_RELEASE:

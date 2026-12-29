@@ -64,7 +64,7 @@ measured:
   documents: 1466
   first_day: 2016-12-19
   last_day: 2023-08-25
-  files_checked: 112
+  files_checked: 117
   owners_as_of: 2025-07-01
   ties:
     list_deed:
@@ -87,8 +87,8 @@ measured:
         found: 23
         several: 0
         checks:
-          same_name: {right: 217, of: 220, chance: 0.0015}
-          any_name: {right: 218, of: 220, chance: 0.0122}
+          same_name: {right: 233, of: 237, chance: 0.0014}
+          any_name: {right: 235, of: 237, chance: 0.0155}
         verdict: links
       ASSIGNMENT:
         documents: 21
@@ -133,9 +133,9 @@ measured:
         found: 17
         several: 0
         checks:
-          same_name: {right: 321, of: 330, chance: 0.0}
-          any_name: {right: 320, of: 330, chance: 0.001}
-        verdict: possible
+          same_name: {right: 354, of: 359, unknown: 4, chance: 0.0009}
+          any_name: {right: 353, of: 359, unknown: 4, chance: 0.0056}
+        verdict: links
       ASSIGNMENT:
         documents: 21
         printed: 1
@@ -157,8 +157,8 @@ measured:
         found: 36
         several: 0
         checks:
-          same_name: {right: 312, of: 318, chance: 0.0}
-          any_name: {right: 312, of: 318, chance: 0.0}
+          same_name: {right: 312, of: 317, unknown: 1, chance: 0.0}
+          any_name: {right: 312, of: 317, unknown: 1, chance: 0.0}
         verdict: links
     assignment_book:
       RELEASE:

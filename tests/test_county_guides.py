@@ -402,16 +402,34 @@ def test_a_citation_is_tested_by_names_and_by_the_amount(tmp_path: Path) -> None
         _doc("moved", "OR 50/8", "RELEASE"), _doc("typo", "OR 50/8 amount 9.00", "RELEASE"),
         *(_doc(f"x{i}", "", "RELEASE") for i in range(20))])  # fmt: skip
     _people(tmp_path, [
-        ("lien", "borrower", "TESTOWNER, ANNA"), ("lien2", "borrower", "TESTOWNER, BERTA"),
+        ("lien", "borrower", "TESTOWNER, ANNA"), ("lien2", "borrower", "OTHERTEST, BERTA"),
         ("lien2", "lender", "TESTCO LOANS INC"), ("paid", "borrower", "TESTOWNER, ANNA"),
-        ("moved", "borrower", "TESTOWNER, CARLA"), ("moved", "assignor", "TESTCO LOANS INC"),
-        ("typo", "borrower", "TESTOWNER, DORA")])  # fmt: skip
+        ("moved", "borrower", "THIRDTEST, CARLA"), ("moved", "assignor", "TESTCO LOANS INC"),
+        ("typo", "borrower", "FOURTHTEST, DORA")])  # fmt: skip
     cites = [{**CITES["citations"][0], "amount": r"AMOUNT ([\d,]+\.\d\d)"}]
     s = _score(tmp_path, _guide([NUMBER], citations=cites))
     row = s.report()["citations"]["page"]["RELEASE"]
     assert {k: (c["right"], c["of"]) for k, c in row["checks"].items()} == {
         "same_name": (1, 3), "any_name": (2, 3), "amount": (1, 2)}  # fmt: skip
     assert row["verdict"] == "possible" and row["found"] == 3
+
+
+def test_one_of_a_couple_on_each_paper_says_nothing(tmp_path: Path) -> None:
+    """The release names the husband and the loan the wife: neither right nor wrong. A company
+    that begins with their surname is somebody else."""
+    _roll(tmp_path, [_parcel("1")])
+    _part(tmp_path, REC, "instrument", [
+        _doc("loan", "", "MORTGAGE", "2020-01-01", "50/7"), _doc("couple", "OR 50/7", "RELEASE"),
+        _doc("shop", "OR 50/7", "RELEASE"), _doc("nameless", "OR 50/7", "RELEASE")])  # fmt: skip
+    _people(tmp_path, [
+        ("loan", "borrower", "TESTOWNER, ANNA"), ("couple", "borrower", "TESTOWNER, BERT"),
+        ("shop", "borrower", "TESTOWNER PLUMBING LLC")])  # fmt: skip
+    s = _score(tmp_path, _guide([NUMBER], **CITES))
+    for name, judge in s.citation_checks(s.guide.citations[0])[:2]:
+        got = {
+            uid: judge(s.ties.library.docs[uid], "loan") for uid in ("couple", "shop", "nameless")
+        }
+        assert got == {"couple": None, "shop": False, "nameless": None}, name
 
 
 def test_a_check_looks_only_at_its_own_document_types(tmp_path: Path) -> None:

@@ -43,6 +43,7 @@ found:
   same_name    the owner side of both (the borrower of the release is the borrower of the loan)
   any_name     any name of both, on either side: an assignment often names the two lenders
                alone. Names that more than one document in fifty has are left out
+               Both: unknown when the two papers share a surname only (one of a couple on each)
   amount       the guide's `amount` pattern reads the same amount on both
 
 `chance` is the share right after shuffling the parcels (or the papers found) among the same
@@ -65,6 +66,7 @@ from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import date
 from functools import cache
+from itertools import product
 from pathlib import Path
 from typing import Any, NamedTuple
 
@@ -520,9 +522,12 @@ class Scorer:
         lib = self.ties.library
 
         def shared(mine: Sequence[Name], theirs: Sequence[Name]) -> bool | None:
-            if not mine or not theirs:
-                return None
-            return any(same(n, o) for n in mine for o in theirs)
+            if any(same(n, o) for n in mine for o in theirs):
+                return True
+            pairs = [(n, o) for n, o in product(mine, theirs) if not n.org and not o.org]
+            if any(_family(n, o) for n, o in pairs):
+                return None  # the husband on the release, the wife on the loan
+            return False if mine and theirs else None
 
         def same_name(doc: Doc, target: str) -> bool | None:
             return shared(self.side(doc), self.side(lib.docs[target]))

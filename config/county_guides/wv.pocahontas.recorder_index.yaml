@@ -64,7 +64,7 @@ measured:
   documents: 711
   first_day: 2016-12-19
   last_day: 2023-08-25
-  files_checked: 132
+  files_checked: 134
   owners_as_of: 2025-07-01
   ties:
     list_deed:
@@ -87,8 +87,8 @@ measured:
         found: 17
         several: 0
         checks:
-          same_name: {right: 169, of: 171, chance: 0.0097}
-          any_name: {right: 169, of: 171, chance: 0.0214}
+          same_name: {right: 170, of: 172, chance: 0.0097}
+          any_name: {right: 170, of: 172, chance: 0.0253}
         verdict: links
       ASSIGNMENT:
         documents: 18
@@ -122,7 +122,7 @@ measured:
         found: 13
         several: 0
         checks:
-          same_name: {right: 70, of: 72, unknown: 1, chance: 0.0047}
+          same_name: {right: 70, of: 71, unknown: 2, chance: 0.0}
           any_name: {right: 71, of: 73, chance: 0.1209}
         verdict: possible
     judgment_book:
@@ -168,7 +168,7 @@ measured:
         found: 6
         several: 0
         checks:
-          any_name: {right: 101, of: 102, chance: 0.0067}
+          any_name: {right: 104, of: 105, chance: 0.0032}
         verdict: possible
       PARTIAL_RELEASE:
         documents: 6

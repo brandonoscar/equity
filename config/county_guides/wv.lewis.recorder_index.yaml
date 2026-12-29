@@ -109,6 +109,6 @@ measured:
         found: 29
         several: 0
         checks:
-          same_name: {right: 392, of: 394, chance: 0.0025}
-          any_name: {right: 392, of: 394, chance: 0.0034}
+          same_name: {right: 392, of: 393, unknown: 1, chance: 0.0025}
+          any_name: {right: 392, of: 393, unknown: 1, chance: 0.0034}
         verdict: links

@@ -152,8 +152,8 @@ measured:
         found: 23
         several: 0
         checks:
-          same_name: {right: 188, of: 198, chance: 0.0017}
-          any_name: {right: 192, of: 198, chance: 0.0034}
+          same_name: {right: 188, of: 196, unknown: 2, chance: 0.0}
+          any_name: {right: 192, of: 197, unknown: 1, chance: 0.0}
         verdict: possible
       SUBSTITUTE_TRUSTEE:
         documents: 6
@@ -171,8 +171,8 @@ measured:
         found: 4
         several: 0
         checks:
-          same_name: {right: 120, of: 124, chance: 0.0027}
-          any_name: {right: 120, of: 124, chance: 0.0027}
+          same_name: {right: 120, of: 123, unknown: 1, chance: 0.0027}
+          any_name: {right: 120, of: 123, unknown: 1, chance: 0.0027}
         verdict: possible
     assignment_book:
       RELEASE:

@@ -48,7 +48,7 @@ ties:
 citations:
   - {id: stored, stored: true}
 checks: []
-# Counts below: the tuning half (even files); shares by number of files, the age of cited loans and the order of lots: both halves.
+# Counts below: the tuning half (even files); shares by number of files and the order of lots: both halves.
 not_possible:
   - what: a lot that no numbered deed prints
     why: >-
@@ -64,7 +64,8 @@ not_possible:
       as often another parcel as the same one (8 and 8 pairs of deeds, without Columbus, Westerville and Dublin, where nearly all are other parcels)
   - what: releases of loans made before the index begins (12 December 2016)
     why: >-
-      2,012 of 2,878 releases print no land at all. The county names the loan on 98 of 100, but 4 in 10 of those loans are older than the index
+      2,012 of 2,878 releases print no land at all. The county names the loan on 98 of 100, but 1,483 of the releases name one older than the index.
+      Another 1,034 name one in a file that is not loaded: from the whole index at least 16 of 100 releases can be expected
   - what: the loan a partial release belongs to
     why: no cross-reference is stored (0 of 321)
   - what: both homes on one lot

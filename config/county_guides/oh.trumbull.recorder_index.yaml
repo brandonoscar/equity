@@ -10,7 +10,7 @@ roll:
   source_id: oh.trumbull.parcels
   county: "39155"
   owners_as_of: 2026-11-06
-  owners_as_of_how: the last day of the index. The list was read seven weeks later and has the buyer of nearly every deed up to that day (--show list-day)
+  owners_as_of_how: the last day of the index. The list was read seven weeks later and has the buyer of nearly every deed up to that day (--show list-day). Land sold again in those weeks counts as wrong
 names:  # titles of papers that the index stores as if they were a party, on 2,039 of 28,496 papers of the tuning half
   skip:
     - '\bAFFIDAVIT\b'
@@ -55,12 +55,12 @@ ties:
 citations:
   - {id: stored, stored: true}
 checks: []
-# Counts below: the tuning half (even files). Shares of a kind of paper are of the 120 spread files; shares by number of files and the age of cited loans: both halves.
+# Counts below: the tuning half (even files). Shares of a kind of paper are of the 120 spread files; shares by number of files: both halves.
 not_possible:
   - what: satisfactions and assignments of loans made before the index begins (12 December 2016)
     why: >-
-      1,034 of 1,434 releases print no land. The county names the loan on 95 of 100, but nearly half of those loans are older than the index (2,714 of
-      5,762), and so are 476 of 833 on assignments
+      1,034 of 1,434 releases print no land. The county names the loan on 95 of 100, but 754 of the releases, and 111 of 212 assignments, name one
+      older than the index
   - what: satisfactions of the other loans, in this sample
     why: >-
       the loan is in the index but not among the loaded files. With 165 files 15 of 100 releases are tied, with 658 files 23; the index has 2,476 files,
@@ -86,7 +86,7 @@ measured:
   documents: 5142
   first_day: 2016-12-12
   last_day: 2026-11-06
-  files_checked: 244
+  files_checked: 318
   owners_as_of: 2026-11-06
   ties:
     printed_number:
@@ -136,6 +136,15 @@ measured:
         checks: {}
         verdict: links
         tested_on: *id001
+      POWER_OF_ATTORNEY:
+        documents: 85
+        printed: 2
+        one_parcel: 2
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: *id001
       STATUTORY_LIEN:
         documents: 69
         printed: 12
@@ -144,15 +153,6 @@ measured:
         no_single_fit: 0
         checks:
           owner: {right: 5, of: 5, unknown: 1, chance: 0.0}
-        verdict: links
-        tested_on: *id001
-      POWER_OF_ATTORNEY:
-        documents: 85
-        printed: 2
-        one_parcel: 2
-        more_parcels: 0
-        no_single_fit: 0
-        checks: {}
         verdict: links
         tested_on: *id001
       COURT_ORDER:
@@ -211,20 +211,20 @@ measured:
         checks: {}
         verdict: links
         tested_on: *id001
-      PARTIAL_RELEASE:
-        documents: 10
-        printed: 4
-        one_parcel: 3
-        more_parcels: 1
-        no_single_fit: 0
-        checks: {}
-        verdict: links
-        tested_on: *id001
       SUBORDINATION:
         documents: 10
         printed: 7
         one_parcel: 7
         more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: *id001
+      PARTIAL_RELEASE:
+        documents: 10
+        printed: 4
+        one_parcel: 3
+        more_parcels: 1
         no_single_fit: 0
         checks: {}
         verdict: links
@@ -261,49 +261,49 @@ measured:
       DEED:
         documents: 1731
         printed: 900
-        one_parcel: 414
+        one_parcel: 436
         more_parcels: 2
-        no_single_fit: 5
+        no_single_fit: 6
         checks:
-          owner: {right: 427, of: 444, unknown: 64, chance: 0.0}
-          printed_number: {right: 1910, of: 1922, unknown: 57, chance: 0.0}
+          owner: {right: 442, of: 459, unknown: 65, chance: 0.0}
+          printed_number: {right: 2629, of: 2652, unknown: 79, chance: 0.0}
         verdict: links
       MORTGAGE:
         documents: 1204
         printed: 650
-        one_parcel: 337
+        one_parcel: 358
         more_parcels: 1
-        no_single_fit: 5
+        no_single_fit: 6
         checks:
-          owner: {right: 445, of: 447, unknown: 40, chance: 0.0}
-          printed_number: {right: 1684, of: 1694, unknown: 117, chance: 0.0}
+          owner: {right: 471, of: 473, unknown: 42, chance: 0.0}
+          printed_number: {right: 2268, of: 2279, unknown: 186, chance: 0.0}
         verdict: links
       RELEASE:
         documents: 1125
         printed: 97
-        one_parcel: 29
+        one_parcel: 30
         more_parcels: 0
         no_single_fit: 0
         checks:
-          printed_number: {right: 138, of: 138, unknown: 68, chance: 0.0}
-        verdict: possible
+          printed_number: {right: 218, of: 218, unknown: 121, chance: 0.0}
+        verdict: links
       AFFIDAVIT:
         documents: 338
         printed: 173
-        one_parcel: 60
+        one_parcel: 63
         more_parcels: 1
         no_single_fit: 0
         checks:
-          printed_number: {right: 243, of: 246, unknown: 23, chance: 0.0}
+          printed_number: {right: 330, of: 334, unknown: 31, chance: 0.0}
         verdict: links
       ASSIGNMENT:
         documents: 204
         printed: 43
-        one_parcel: 9
+        one_parcel: 10
         more_parcels: 0
         no_single_fit: 0
         checks:
-          printed_number: {right: 32, of: 32, unknown: 16, chance: 0.0}
+          printed_number: {right: 46, of: 50, unknown: 35, chance: 0.0}
         verdict: possible
       POWER_OF_ATTORNEY:
         documents: 85
@@ -312,25 +312,25 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          printed_number: {right: 2, of: 2, unknown: 1, chance: 0.0}
+          printed_number: {right: 4, of: 4, unknown: 1, chance: 0.0}
         verdict: possible
       COURT_ORDER:
         documents: 69
         printed: 41
-        one_parcel: 17
+        one_parcel: 21
         more_parcels: 0
         no_single_fit: 0
         checks:
-          printed_number: {right: 44, of: 44, unknown: 1, chance: 0.0}
+          printed_number: {right: 76, of: 76, unknown: 3, chance: 0.0}
         verdict: possible
       MODIFICATION:
         documents: 41
         printed: 22
-        one_parcel: 8
+        one_parcel: 9
         more_parcels: 0
         no_single_fit: 0
         checks:
-          printed_number: {right: 38, of: 38, unknown: 2, chance: 0.0}
+          printed_number: {right: 49, of: 50, unknown: 3, chance: 0.0}
         verdict: possible
       FIXTURE_FILING:
         documents: 44
@@ -340,7 +340,7 @@ measured:
         no_single_fit: 0
         checks:
           owner: {right: 4, of: 4, unknown: 4, chance: 0.0}
-          printed_number: {right: 17, of: 17, unknown: 1, chance: 0.0}
+          printed_number: {right: 22, of: 22, unknown: 3, chance: 0.0}
         verdict: possible
       ASSIGNMENT_OF_RENTS:
         documents: 22
@@ -350,16 +350,16 @@ measured:
         no_single_fit: 0
         checks:
           owner: {right: 2, of: 2, unknown: 9, chance: 0.0}
-          printed_number: {right: 32, of: 32, unknown: 3, chance: 0.0}
+          printed_number: {right: 38, of: 38, unknown: 3, chance: 0.0}
         verdict: possible
       LAND_CONTRACT:
         documents: 24
         printed: 12
-        one_parcel: 1
+        one_parcel: 2
         more_parcels: 0
         no_single_fit: 0
         checks:
-          printed_number: {right: 17, of: 18, unknown: 5, chance: 0.0}
+          printed_number: {right: 25, of: 26, unknown: 7, chance: 0.0}
         verdict: possible
       EASEMENT:
         documents: 11
@@ -367,16 +367,8 @@ measured:
         one_parcel: 1
         more_parcels: 0
         no_single_fit: 0
-        checks: {}
-        verdict: possible
-      PARTIAL_RELEASE:
-        documents: 10
-        printed: 4
-        one_parcel: 1
-        more_parcels: 0
-        no_single_fit: 0
         checks:
-          printed_number: {right: 8, of: 8, unknown: 2, chance: 0.0}
+          printed_number: {right: 1, of: 1, unknown: 1, chance: 0.0}
         verdict: possible
       SUBORDINATION:
         documents: 10
@@ -385,7 +377,16 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          printed_number: {right: 4, of: 4, unknown: 2, chance: 0.0}
+          printed_number: {right: 6, of: 6, unknown: 4, chance: 0.0}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 10
+        printed: 4
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 10, of: 10, unknown: 4, chance: 0.0}
         verdict: possible
       MECHANICS_LIEN:
         documents: 7
@@ -394,7 +395,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          printed_number: {right: 1, of: 1, unknown: 1, chance: 0.0}
+          printed_number: {right: 2, of: 2, unknown: 2, chance: 0.0}
         verdict: possible
       LEASE:
         documents: 5
@@ -403,7 +404,7 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          printed_number: {right: 1, of: 1, unknown: 2, chance: 0.0}
+          printed_number: {right: 2, of: 2, unknown: 2, chance: 0.0}
         verdict: possible
       HOA_LIEN:
         documents: 3
@@ -412,28 +413,28 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          printed_number: {right: 2, of: 2, chance: 0.0}
+          printed_number: {right: 7, of: 7, unknown: 1, chance: 0.0}
         verdict: possible
     cited_loan:
       RELEASE:
         documents: 1125
         printed: 1081
-        one_parcel: 102
-        more_parcels: 20
+        one_parcel: 132
+        more_parcels: 23
         no_single_fit: 0
         checks:
-          printed_number: {right: 133, of: 134, unknown: 364, chance: 0.0}
-          same_lot: {right: 55, of: 56, unknown: 442, chance: 0.0}
-        verdict: possible
+          printed_number: {right: 272, of: 273, unknown: 536, chance: 0.0}
+          same_lot: {right: 132, of: 133, unknown: 676, chance: 0.0}
+        verdict: links
       ASSIGNMENT:
         documents: 204
         printed: 182
-        one_parcel: 7
-        more_parcels: 1
+        one_parcel: 8
+        more_parcels: 2
         no_single_fit: 0
         checks:
-          printed_number: {right: 21, of: 21, unknown: 43, chance: 0.0}
-          same_lot: {right: 13, of: 13, unknown: 51, chance: 0.0}
+          printed_number: {right: 23, of: 23, unknown: 56, chance: 0.0}
+          same_lot: {right: 14, of: 14, unknown: 65, chance: 0.0}
         verdict: possible
       MODIFICATION:
         documents: 41
@@ -442,25 +443,25 @@ measured:
         more_parcels: 0
         no_single_fit: 0
         checks:
-          printed_number: {right: 24, of: 24, chance: 0.0}
-          same_lot: {right: 13, of: 13, unknown: 11, chance: 0.0}
+          printed_number: {right: 32, of: 32, chance: 0.0}
+          same_lot: {right: 16, of: 16, unknown: 16, chance: 0.0}
         verdict: possible
   first_rule:
     DEED: {documents: 1731, tied: 1706, printed_number: 1704, same_lot: 2}
-    MORTGAGE: {documents: 1204, tied: 1082, printed_number: 1066, same_lot: 16}
-    RELEASE: {documents: 1125, tied: 216, cited_loan: 90, printed_number: 112, same_lot: 14}
+    MORTGAGE: {documents: 1204, tied: 1085, printed_number: 1066, same_lot: 19}
+    RELEASE: {documents: 1125, tied: 244, cited_loan: 118, printed_number: 112, same_lot: 14}
     AFFIDAVIT: {documents: 338, tied: 316, printed_number: 315, same_lot: 1}
-    ASSIGNMENT: {documents: 204, tied: 53, cited_loan: 6, printed_number: 43, same_lot: 4}
-    STATUTORY_LIEN: {documents: 69, tied: 12, printed_number: 12}
+    ASSIGNMENT: {documents: 204, tied: 55, cited_loan: 8, printed_number: 43, same_lot: 4}
     POWER_OF_ATTORNEY: {documents: 85, tied: 2, printed_number: 2}
+    STATUTORY_LIEN: {documents: 69, tied: 12, printed_number: 12}
     COURT_ORDER: {documents: 69, tied: 65, printed_number: 64, same_lot: 1}
     MODIFICATION: {documents: 41, tied: 35, printed_number: 35}
     FIXTURE_FILING: {documents: 44, tied: 32, printed_number: 32}
     ASSIGNMENT_OF_RENTS: {documents: 22, tied: 20, printed_number: 20}
     LAND_CONTRACT: {documents: 24, tied: 22, printed_number: 22}
     EASEMENT: {documents: 11, tied: 10, printed_number: 10}
-    PARTIAL_RELEASE: {documents: 10, tied: 4, printed_number: 4}
     SUBORDINATION: {documents: 10, tied: 7, printed_number: 7}
+    PARTIAL_RELEASE: {documents: 10, tied: 4, printed_number: 4}
     MECHANICS_LIEN: {documents: 7, tied: 6, printed_number: 6}
     LEASE: {documents: 5, tied: 5, printed_number: 4, same_lot: 1}
     HOA_LIEN: {documents: 3, tied: 3, printed_number: 3}
@@ -469,19 +470,19 @@ measured:
       RELEASE:
         documents: 1125
         printed: 1081
-        found: 156
+        found: 191
         several: 0
         checks:
-          same_name: {right: 585, of: 594, unknown: 55, chance: 0.0062}
-          any_name: {right: 646, of: 649, chance: 0.0139}
+          same_name: {right: 952, of: 962, unknown: 87, chance: 0.0236}
+          any_name: {right: 1035, of: 1042, unknown: 7, chance: 0.0304}
         verdict: links
       ASSIGNMENT:
         documents: 204
         printed: 182
-        found: 8
+        found: 10
         several: 0
         checks:
-          any_name: {right: 79, of: 80, chance: 0.0297}
+          any_name: {right: 101, of: 103, unknown: 1, chance: 0.0458}
         verdict: possible
       MODIFICATION:
         documents: 41
@@ -489,5 +490,5 @@ measured:
         found: 5
         several: 0
         checks:
-          any_name: {right: 24, of: 25, chance: 0.0}
+          any_name: {right: 32, of: 33, chance: 0.0}
         verdict: possible

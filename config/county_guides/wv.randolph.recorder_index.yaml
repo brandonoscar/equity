@@ -92,7 +92,7 @@ measured:
         found: 11
         several: 0
         checks:
-          same_name: {right: 171, of: 174, chance: 0.0}
+          same_name: {right: 171, of: 173, unknown: 1, chance: 0.0}
           any_name: {right: 173, of: 174, chance: 0.0039}
         verdict: links
       ASSIGNMENT:
@@ -129,8 +129,8 @@ measured:
         found: 29
         several: 0
         checks:
-          same_name: {right: 287, of: 289, chance: 0.0023}
-          any_name: {right: 287, of: 289, chance: 0.0023}
+          same_name: {right: 287, of: 288, unknown: 1, chance: 0.0}
+          any_name: {right: 287, of: 288, unknown: 1, chance: 0.0012}
           amount: {right: 250, of: 252, unknown: 37, chance: 0.0}
         verdict: links
       PARTIAL_RELEASE:
@@ -150,8 +150,8 @@ measured:
         found: 7
         several: 0
         checks:
-          same_name: {right: 208, of: 211, chance: 0.0032}
-          any_name: {right: 208, of: 211, chance: 0.0032}
+          same_name: {right: 208, of: 208, unknown: 3, chance: 0.0032}
+          any_name: {right: 208, of: 208, unknown: 3, chance: 0.0016}
         verdict: links
       PARTIAL_RELEASE:
         documents: 2

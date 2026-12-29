@@ -72,8 +72,8 @@ measured:
         found: 91
         several: 1
         checks:
-          same_name: {right: 895, of: 913, unknown: 75, chance: 0.0011}
-          any_name: {right: 971, of: 987, unknown: 1, chance: 0.0034}
+          same_name: {right: 895, of: 909, unknown: 79, chance: 0.0}
+          any_name: {right: 971, of: 984, unknown: 4, chance: 0.0017}
         verdict: links
       ASSIGNMENT:
         documents: 65
@@ -81,7 +81,7 @@ measured:
         found: 3
         several: 0
         checks:
-          same_name: {right: 77, of: 78, chance: 0.0}
+          same_name: {right: 77, of: 77, unknown: 1, chance: 0.0}
           any_name: {right: 78, of: 78, chance: 0.1724}
         verdict: possible
       SUBSTITUTE_TRUSTEE:

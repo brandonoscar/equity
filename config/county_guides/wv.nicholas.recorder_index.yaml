@@ -114,8 +114,8 @@ measured:
         found: 5
         several: 0
         checks:
-          same_name: {right: 174, of: 181, chance: 0.0}
-          any_name: {right: 174, of: 181, chance: 0.0019}
+          same_name: {right: 174, of: 179, unknown: 2, chance: 0.0}
+          any_name: {right: 174, of: 179, unknown: 2, chance: 0.0}
         verdict: possible
     judgment_book:
       RELEASE:

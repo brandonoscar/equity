@@ -79,8 +79,8 @@ measured:
         found: 4
         several: 0
         checks:
-          same_name: {right: 200, of: 203, unknown: 1, chance: 0.0}
-          any_name: {right: 200, of: 204, chance: 0.0}
+          same_name: {right: 200, of: 201, unknown: 3, chance: 0.0}
+          any_name: {right: 200, of: 202, unknown: 2, chance: 0.0}
         verdict: links
       ASSIGNMENT:
         documents: 14
@@ -116,8 +116,8 @@ measured:
         found: 17
         several: 0
         checks:
-          same_name: {right: 288, of: 295, chance: 0.0034}
-          any_name: {right: 288, of: 295, chance: 0.0034}
+          same_name: {right: 288, of: 294, unknown: 1, chance: 0.0023}
+          any_name: {right: 288, of: 294, unknown: 1, chance: 0.0034}
         verdict: possible
     judgment_book:
       RELEASE:
@@ -126,8 +126,8 @@ measured:
         found: 1
         several: 0
         checks:
-          same_name: {right: 219, of: 230, chance: 0.0}
-          any_name: {right: 221, of: 230, chance: 0.0029}
+          same_name: {right: 219, of: 227, unknown: 3, chance: 0.0}
+          any_name: {right: 221, of: 228, unknown: 2, chance: 0.0059}
         verdict: possible
       PARTIAL_RELEASE:
         documents: 0
@@ -178,7 +178,7 @@ measured:
         found: 1
         several: 0
         checks:
-          any_name: {right: 67, of: 69, chance: 0.0}
+          any_name: {right: 67, of: 68, unknown: 1, chance: 0.0}
         verdict: possible
       ASSIGNMENT:
         documents: 14

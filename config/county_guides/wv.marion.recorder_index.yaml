@@ -4,7 +4,7 @@ roll:
   source_id: wv.statewide.parcels
   county: "54049"
   owners_as_of: 2025-07-01
-  owners_as_of_how: too few deeds of this county around that day to measure it here; the deeds of Cabell, Jefferson, Wood and Ohio show it for the same statewide list, read on 2026-11-25
+  owners_as_of_how: this county's own deeds cannot be matched to the list (see not_possible); the deeds of Cabell, Jefferson, Wood and Ohio show it for the same statewide list, read on 2026-11-25
 names:
   skip: ['\b(?:AIF|MEMBER|PRESIDENT|OFFICER)$']       # people who sign for somebody else
 sides:                         # who owes or owns on the papers whose roles differ from a deed
@@ -57,7 +57,7 @@ not_possible:          # counts are from the even files of the spread sample
   - what: 'tax liens and judgments to a parcel'
     why: '213 of 213 print a name, an amount or a case, and no parcel number'
   - what: 'deeds by the list''s last deed'
-    why: 'the list prints other book numbers than this index; list_deed is left out (537 deeds)'
+    why: 'the last deeds that the list prints here are older than this index: 99 in 100 of their book numbers are up to 1,222, and the index starts in 2016 at book 1,202. The book and page of 0 of 537 deeds are on the list, so list_deed is left out'
 
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
@@ -79,7 +79,7 @@ measured:
         found: 14
         several: 0
         checks:
-          same_name: {right: 394, of: 401, chance: 0.0}
+          same_name: {right: 394, of: 400, unknown: 1, chance: 0.0}
           any_name: {right: 398, of: 401, chance: 0.0175}
         verdict: links
       ASSIGNMENT:
@@ -116,7 +116,7 @@ measured:
         found: 23
         several: 0
         checks:
-          any_name: {right: 708, of: 728, chance: 0.0009}
+          any_name: {right: 708, of: 725, unknown: 3, chance: 0.0014}
           amount: {right: 374, of: 377, unknown: 351, chance: 0.0}
         verdict: links
     judgment_book:
@@ -144,7 +144,7 @@ measured:
         found: 0
         several: 0
         checks:
-          same_name: {right: 25, of: 27, chance: 0.0}
+          same_name: {right: 25, of: 26, unknown: 1, chance: 0.0132}
           any_name: {right: 27, of: 27, chance: 0.1646}
         verdict: possible
       ASSIGNMENT:

@@ -218,9 +218,9 @@ measured:
         found: 28
         several: 0
         checks:
-          same_name: {right: 323, of: 331, unknown: 1, chance: 0.001}
-          any_name: {right: 324, of: 331, unknown: 1, chance: 0.0172}
-        verdict: possible
+          same_name: {right: 323, of: 329, unknown: 3, chance: 0.001}
+          any_name: {right: 324, of: 330, unknown: 2, chance: 0.0173}
+        verdict: links
       PARTIAL_RELEASE:
         documents: 10
         printed: 1

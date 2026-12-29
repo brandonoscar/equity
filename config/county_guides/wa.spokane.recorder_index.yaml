@@ -1,0 +1,309 @@
+# How Spokane County, WA prints the parcel on a recorded document. Format: docs/county_guides.md.
+# Deeds and deeds of trust print the county's own parcel number, once for each parcel, then the plat, lot
+# and block, or the section, township, range and quarter:
+#   Parcel: 55302.5817 <PLAT NAME> L 17 B 4        Parcel: 17334.9027 33-27-41 SE
+# The number stands on the owner list as printed. No parcel link was stored for this county before this guide.
+version: 1
+source_id: wa.spokane.recorder_index
+roll:
+  source_id: wa.spokane.parcels
+  county: "53063"
+ties:
+  - id: printed_number
+    kind: number
+    why: the county's own parcel number, always five digits, a point and four digits
+    document: {pattern: 'PARCEL: ?(?P<n>\d{5}\.\d{4})(?!\d)'}
+  - id: cited_loan
+    kind: cited
+    why: these print no land, but the county's own cross-reference names the earlier paper
+    doc_types: [RELEASE, ASSIGNMENT, SUBSTITUTE_TRUSTEE, MODIFICATION, SUBORDINATION]
+citations:
+  - {id: stored, stored: true}
+checks: []
+# Counts below: the even files of a sample of 129 of the 254 days stored, 12 December 2016 to 14 December 2017.
+not_possible:
+  - what: a proof of the printed number by the owner's name
+    why: >-
+      the index stored so far ends on 14 December 2017 and the owner list is of 24 November 2026, so no document
+      falls in the six months before the list. The list prints no deed number, and the county's sales list has only
+      the tax affidavit's number, which the index does not print. The rule stays "possible" until newer days are stored
+  - what: the parcel of a release, an assignment or a change of trustee
+    why: text on 26 of 2,346, 21 of 694 and 2 of 3,285. The county names the loan on nearly all of them, but most of those loans are older than the first stored day
+  - what: reconveyances, the papers that pay off a deed of trust
+    why: 9,529 RECONVEYANCE and 2,279 RESIGN & APPT & RECONVEYANCE papers (all files of the sample) are stored as type OTHER, without the paper they name, and 9 of them print a parcel
+  - what: federal tax liens
+    why: no text on 110 of 110; the notice names the taxpayer only
+  - what: parcels split, joined or retired since the document
+    why: 1,552 of 16,937 printed numbers are not on the list, all of them in the county's own form
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-29
+  half: held
+  files: 55
+  documents: 23098
+  first_day: 2016-12-12
+  last_day: 2017-11-15
+  files_checked: 63
+  owners_as_of: 2026-11-24
+  ties:
+    printed_number:
+      DEED_OF_TRUST:
+        documents: 5202
+        printed: 5199
+        one_parcel: 4869
+        more_parcels: 132
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      DEED:
+        documents: 4395
+        printed: 4391
+        one_parcel: 3879
+        more_parcels: 182
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      SUBSTITUTE_TRUSTEE:
+        documents: 3080
+        printed: 1
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      RELEASE:
+        documents: 1207
+        printed: 15
+        one_parcel: 9
+        more_parcels: 1
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 678
+        printed: 14
+        one_parcel: 10
+        more_parcels: 3
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      EASEMENT:
+        documents: 186
+        printed: 186
+        one_parcel: 112
+        more_parcels: 37
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      POWER_OF_ATTORNEY:
+        documents: 214
+        printed: 114
+        one_parcel: 110
+        more_parcels: 1
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      ASSIGNMENT_OF_RENTS:
+        documents: 162
+        printed: 162
+        one_parcel: 125
+        more_parcels: 28
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      MODIFICATION:
+        documents: 138
+        printed: 3
+        one_parcel: 3
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 114
+        printed: 113
+        one_parcel: 69
+        more_parcels: 20
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      COURT_ORDER:
+        documents: 76
+        printed: 39
+        one_parcel: 35
+        more_parcels: 1
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      AFFIDAVIT:
+        documents: 75
+        printed: 63
+        one_parcel: 52
+        more_parcels: 3
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      SUBORDINATION:
+        documents: 69
+        printed: 4
+        one_parcel: 2
+        more_parcels: 2
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      LAND_CONTRACT:
+        documents: 48
+        printed: 48
+        one_parcel: 39
+        more_parcels: 6
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      LIS_PENDENS:
+        documents: 28
+        printed: 28
+        one_parcel: 26
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      TRANSFER_ON_DEATH_DEED:
+        documents: 23
+        printed: 23
+        one_parcel: 22
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      MORTGAGE:
+        documents: 19
+        printed: 19
+        one_parcel: 14
+        more_parcels: 3
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      LEASE:
+        documents: 22
+        printed: 22
+        one_parcel: 13
+        more_parcels: 3
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      RESTRICTIVE_COVENANT:
+        documents: 22
+        printed: 20
+        one_parcel: 11
+        more_parcels: 4
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+    cited_loan:
+      SUBSTITUTE_TRUSTEE:
+        documents: 3080
+        printed: 3079
+        one_parcel: 27
+        more_parcels: 3
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      RELEASE:
+        documents: 1207
+        printed: 1203
+        one_parcel: 19
+        more_parcels: 1
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 1, of: 1, unknown: 18, chance: 0.0}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 678
+        printed: 669
+        one_parcel: 36
+        more_parcels: 1
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 1, of: 1, unknown: 35, chance: 0.0}
+        verdict: possible
+      MODIFICATION:
+        documents: 138
+        printed: 138
+        one_parcel: 3
+        more_parcels: 3
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      SUBORDINATION:
+        documents: 69
+        printed: 67
+        one_parcel: 30
+        more_parcels: 7
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 1, of: 1, unknown: 29, chance: 0.0}
+        verdict: possible
+  first_rule:
+    DEED_OF_TRUST: {documents: 5202, tied: 5001, printed_number: 5001}
+    DEED: {documents: 4395, tied: 4061, printed_number: 4061}
+    SUBSTITUTE_TRUSTEE: {documents: 3080, tied: 31, cited_loan: 30, printed_number: 1}
+    RELEASE: {documents: 1207, tied: 29, cited_loan: 19, printed_number: 10}
+    ASSIGNMENT: {documents: 678, tied: 49, cited_loan: 36, printed_number: 13}
+    EASEMENT: {documents: 186, tied: 149, printed_number: 149}
+    POWER_OF_ATTORNEY: {documents: 214, tied: 111, printed_number: 111}
+    ASSIGNMENT_OF_RENTS: {documents: 162, tied: 153, printed_number: 153}
+    MODIFICATION: {documents: 138, tied: 9, cited_loan: 6, printed_number: 3}
+    PARTIAL_RELEASE: {documents: 114, tied: 89, printed_number: 89}
+    COURT_ORDER: {documents: 76, tied: 36, printed_number: 36}
+    AFFIDAVIT: {documents: 75, tied: 55, printed_number: 55}
+    SUBORDINATION: {documents: 69, tied: 38, cited_loan: 34, printed_number: 4}
+    LAND_CONTRACT: {documents: 48, tied: 45, printed_number: 45}
+    LIS_PENDENS: {documents: 28, tied: 26, printed_number: 26}
+    TRANSFER_ON_DEATH_DEED: {documents: 23, tied: 22, printed_number: 22}
+    MORTGAGE: {documents: 19, tied: 17, printed_number: 17}
+    LEASE: {documents: 22, tied: 16, printed_number: 16}
+    RESTRICTIVE_COVENANT: {documents: 22, tied: 15, printed_number: 15}
+  citations:
+    stored:
+      SUBSTITUTE_TRUSTEE:
+        documents: 3080
+        printed: 3079
+        found: 34
+        several: 0
+        checks:
+          any_name: {right: 24, of: 29, unknown: 4, chance: 0.0241}
+        verdict: possible
+      RELEASE:
+        documents: 1207
+        printed: 1203
+        found: 83
+        several: 0
+        checks:
+          any_name: {right: 82, of: 83, chance: 0.0121}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 678
+        printed: 669
+        found: 42
+        several: 0
+        checks:
+          any_name: {right: 26, of: 36, chance: 0.1188}
+        verdict: possible
+      MODIFICATION:
+        documents: 138
+        printed: 138
+        found: 6
+        several: 0
+        checks:
+          same_name: {right: 5, of: 5, chance: 0.0}
+          any_name: {right: 5, of: 5, chance: 0.1429}
+        verdict: possible
+      SUBORDINATION:
+        documents: 69
+        printed: 67
+        found: 40
+        several: 0
+        checks:
+          any_name: {right: 33, of: 34, chance: 0.01}
+        verdict: possible

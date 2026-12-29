@@ -14,7 +14,7 @@ roll:
   owners_as_of: 2026-09-08
   owners_as_of_how: >-
     the last day of the index. The list was read 15 weeks later and has the buyer of its last deeds as often as of earlier ones (--show list-day),
-    so it is newer than every deed here
+    so it is newer than every deed here. Land sold again in those weeks counts as wrong
 ties:
   - id: stored
     kind: stored

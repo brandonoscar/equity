@@ -250,8 +250,8 @@ measured:
         found: 6
         several: 0
         checks:
-          same_name: {right: 168, of: 173, unknown: 1, chance: 0.0019}
-          any_name: {right: 169, of: 174, chance: 0.0058}
+          same_name: {right: 168, of: 172, unknown: 2, chance: 0.0019}
+          any_name: {right: 169, of: 173, unknown: 1, chance: 0.0019}
         verdict: possible
     judgment_book:
       RELEASE:
@@ -260,8 +260,8 @@ measured:
         found: 11
         several: 0
         checks:
-          same_name: {right: 221, of: 223, unknown: 2, chance: 0.003}
-          any_name: {right: 223, of: 225, chance: 0.0}
+          same_name: {right: 221, of: 222, unknown: 3, chance: 0.0}
+          any_name: {right: 223, of: 224, unknown: 1, chance: 0.0015}
         verdict: links
       ASSIGNMENT:
         documents: 6

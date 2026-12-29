@@ -114,8 +114,8 @@ measured:
         found: 45
         several: 0
         checks:
-          same_name: {right: 542, of: 574, chance: 0.0017}
-          any_name: {right: 542, of: 574, chance: 0.0023}
+          same_name: {right: 542, of: 566, unknown: 8, chance: 0.0035}
+          any_name: {right: 542, of: 566, unknown: 8, chance: 0.0047}
         verdict: possible
     no_series:
       RELEASE:
@@ -124,8 +124,8 @@ measured:
         found: 4
         several: 0
         checks:
-          same_name: {right: 58, of: 60, chance: 0.0114}
-          any_name: {right: 58, of: 60, chance: 0.0341}
+          same_name: {right: 58, of: 59, unknown: 1, chance: 0.0058}
+          any_name: {right: 58, of: 59, unknown: 1, chance: 0.0116}
         verdict: possible
       ASSIGNMENT:
         documents: 23

@@ -103,7 +103,7 @@ measured:
         several: 0
         checks:
           same_name: {right: 2, of: 2, unknown: 366, chance: 0.0}
-          any_name: {right: 361, of: 368, chance: 0.0045}
+          any_name: {right: 361, of: 367, unknown: 1, chance: 0.0036}
         verdict: links
     judgment_book:
       RELEASE:
