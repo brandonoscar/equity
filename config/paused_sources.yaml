@@ -43,6 +43,12 @@ pauses:
     published: "robots.txt of the Mecklenburg County map server"
     sure: high
     checked_on: 2026-12-28
+  # This host had no robots.txt on 2026-12-10; the file is newer than the adapter's notes.
+  - sources: [oh.hamilton.recorder_index]
+    says: "robots.txt closes the whole site to ClaudeBot"
+    published: "robots.txt of the Hamilton County Recorder's search site"
+    sure: high
+    checked_on: 2026-12-28
 
   # Noncommercial or personal use only.
   - sources: [ca.san_luis_obispo.defaulted_tax]
@@ -64,11 +70,24 @@ pauses:
     published: "the Indiana state portal's Terms of Use"
     sure: high
     checked_on: 2026-12-28
+  # The map service itself states nothing, but the city's open data portal publishes these same
+  # layers (its data source link is the address the adapter reads) under a noncommercial licence.
+  - sources: [nc.charlotte.code_enforcement_cases, nc.charlotte.demolition_orders,
+              nc.charlotte.municipal_liens]
+    says: "noncommercial use only, and copies must carry the same licence"
+    published: "the CC BY-NC-SA 4.0 licence on the City of Charlotte Open Data Portal"
+    sure: high
+    checked_on: 2026-12-28
 
   # No copy without the publisher's written consent.
   - sources: [ga.richmond.parcels, ga.richmond.property_sales]
     says: "the data may not be sold or reproduced for any reason without written consent"
     published: "the licence of Augusta's map service"
+    sure: high
+    checked_on: 2026-12-28
+  - sources: [ga.richmond.delinquent_taxes]
+    says: "the data may not be sold or reproduced for any reason without written consent"
+    published: "the licence of Augusta's code enforcement map service, which holds this layer"
     sure: high
     checked_on: 2026-12-28
   - sources: [nj.monmouth.parcels]
@@ -140,4 +159,94 @@ pauses:
     says: "no reuse without the city's written permission"
     published: "the city's site policies page"
     sure: high
+    checked_on: 2026-12-28
+
+  # Found on 2026-12-28 by reading robots.txt again at the site of each source, after these were
+  # loaded: the notes of most said it had no such rule (404, or an open `*` group).
+  - sources: [nc.mcdowell.recorder_index]
+    says: "robots.txt closes the whole site to ClaudeBot"
+    published: "robots.txt of the McDowell County Register of Deeds search"
+    sure: high
+    checked_on: 2026-12-28
+  - sources: [nc.yancey.recorder_index]
+    says: "robots.txt closes the whole site to ClaudeBot"
+    published: "robots.txt of the Yancey County Register of Deeds search"
+    sure: high
+    checked_on: 2026-12-28
+  - sources: [sd.pennington.last_deed, sd.pennington.parcels]
+    says: "robots.txt closes the whole site to ClaudeBot"
+    published: "robots.txt of the Rapid City and Pennington County map server"
+    sure: high
+    checked_on: 2026-12-28
+  - sources: [fl.fwc.commercial_licenses, fl.fwc.recreational_licenses]
+    says: "robots.txt closes the whole site to ClaudeBot"
+    published: "robots.txt of the Florida Fish and Wildlife Conservation Commission site"
+    sure: high
+    checked_on: 2026-12-28
+  - sources: [ca.sco.unclaimed_property]
+    says: "robots.txt closes the whole site to ClaudeBot"
+    published: "robots.txt of the California State Controller's site"
+    sure: high
+    checked_on: 2026-12-28
+  - sources: [me.arundel.tax_liens_2024]
+    says: "robots.txt closes the whole site to ClaudeBot"
+    published: "robots.txt of the Town of Arundel site"
+    sure: high
+    checked_on: 2026-12-28
+  - sources: [me.durham.outstanding_taxes]
+    says: "robots.txt closes the whole site to ClaudeBot"
+    published: "robots.txt of the Town of Durham, Maine site"
+    sure: high
+    checked_on: 2026-12-28
+  - sources: [me.pownal.unpaid_taxes]
+    says: "robots.txt closes the whole site to ClaudeBot"
+    published: "robots.txt of the Town of Pownal site"
+    sure: high
+    checked_on: 2026-12-28
+  - sources: [me.raymond.delinquent_taxes]
+    says: "robots.txt closes the whole site to ClaudeBot"
+    published: "robots.txt of the Town of Raymond, Maine site"
+    sure: high
+    checked_on: 2026-12-28
+  - sources: [me.thomaston.delinquent_personal_property, me.thomaston.delinquent_real_estate]
+    says: "robots.txt closes the whole site to ClaudeBot"
+    published: "robots.txt of the Town of Thomaston site"
+    sure: high
+    checked_on: 2026-12-28
+  - sources: [me.union.delinquent_taxes]
+    says: "robots.txt closes the whole site to ClaudeBot"
+    published: "robots.txt of the Town of Union, Maine site"
+    sure: high
+    checked_on: 2026-12-28
+  - sources: [vt.hartland.delinquent_taxes]
+    says: "robots.txt closes the whole site to ClaudeBot"
+    published: "robots.txt of the Town of Hartland site"
+    sure: high
+    checked_on: 2026-12-28
+  - sources: [vt.rochester.delinquent_taxes]
+    says: "robots.txt closes the whole site to ClaudeBot"
+    published: "robots.txt of the Town of Rochester, Vermont site"
+    sure: high
+    checked_on: 2026-12-28
+  - sources: [vt.west_fairlee.delinquent_taxes]
+    says: "robots.txt closes the whole site to ClaudeBot"
+    published: "robots.txt of the Town of West Fairlee site"
+    sure: high
+    checked_on: 2026-12-28
+  - sources: [ny.nassau.delinquent_general_taxes, ny.nassau.delinquent_school_taxes]
+    says: "robots.txt closes the whole site to every crawler"
+    published: "robots.txt of the Nassau County site"
+    sure: high
+    checked_on: 2026-12-28
+  # A challenge is a stop (owner's rulings of 2026-12-17).
+  - sources: [nc.columbus.recorder_index]
+    says: "the site now answers with a Cloudflare challenge"
+    published: "the answer to a request for robots.txt"
+    sure: high
+    checked_on: 2026-12-28
+  - sources: [nc.robeson.recorder_index]
+    says: "the site refused one of two requests (HTTP 403); the Columbus site, of the same vendor
+      and also behind Cloudflare, answers with a challenge"
+    published: "the answers to two requests for robots.txt"
+    sure: medium
     checked_on: 2026-12-28
