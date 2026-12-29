@@ -130,7 +130,7 @@ def test_a_damaged_day_is_set_aside_and_read_again(
     aside = json.loads((county.out / "_aside" / "00023.json").read_text())
     assert aside["params"] == {"day": "2025-06-25"} and named in " ".join(aside["why"])
     kept = (county.out / "_aside" / "00023" / "instrument.parquet").as_posix()
-    assert duckdb.execute(f"SELECT count(*) FROM '{kept}'").fetchone() == (27,)
+    assert duckdb.execute(f"SELECT count(*) FROM '{kept}'").fetchall() == [(27,)]
     assert "00023" not in shape.history(county.out)  # it does not become the normal shape
 
     county.damaged.clear()  # the site is itself again
