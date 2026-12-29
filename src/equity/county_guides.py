@@ -406,10 +406,15 @@ class Rule:
     fact: str | None = None
     reads_lot: bool = False
 
+    @property
+    def by_lot(self) -> bool:
+        """It reads a lot out of the legal text."""
+        return self.kind in LEARNED or self.reads_lot
+
     def method(self, lots: bool) -> str | None:
         """How `run` writes its links; None: it does not. One that reads a lot out of the legal
         text is written only when the owner has approved that (`lots`)."""
-        if self.kind in LEARNED or self.reads_lot:
+        if self.by_lot:
             return LOT_METHOD if lots else None
         return METHODS.get(self.kind)
 
@@ -463,6 +468,7 @@ class Guide:
     links: dict[str, frozenset[str]] = field(default_factory=dict)  # rule id -> doc_types
     ref_links: dict[str, frozenset[str]] = field(default_factory=dict)  # citation id -> same
     by_name: dict[str, frozenset[str]] = field(default_factory=dict)  # same: names were tested
+    several: frozenset[str] = frozenset()  # rules whose documents on several parcels are written
     stale: bool = False  # it has figures, but of other rules: nothing passes
 
     def owner_roles(self, doc: Doc) -> tuple[str, ...]:
@@ -614,11 +620,17 @@ def parse(data: Any) -> Guide:
                for rid, types in (measured.get(part) or {}).items()}
               for part in ("ties", "citations")]  # fmt: skip
     named = {str(c): _by_name(types) for c, types in (measured.get("citations") or {}).items()}
+    judged = {str(rid): m.get("verdict") for rid, m in (measured.get("several") or {}).items()}
+    # without a figure: the county's own numbers are written, lots are not
+    several = frozenset(
+        r.id for r in ties if judged.get(r.id, None if r.by_lot else "links") == "links"
+    )
     return Guide(
         str(data["source_id"]), 1, str(roll["source_id"]), str(roll["county"]), as_of, ties, cites,
         checks, sides, _rx("names.split", names["split"]) if names.get("split") else None,
         tuple(_rx("names.skip", s) for s in names.get("skip") or ()),
-        links=passed[0], ref_links=passed[1], by_name=named, stale=stale)  # fmt: skip
+        links=passed[0], ref_links=passed[1], by_name=named, several=several,
+        stale=stale)  # fmt: skip
 
 
 def path_of(source_id: str, config_dir: Path | None = None) -> Path:
@@ -1178,12 +1190,14 @@ def lots_approved() -> bool:
 
 def _passed(ties: Ties, doc: Doc, lots: bool) -> tuple[Rule, Result] | None:
     """The document's parcels, when a stored link or a measured rule that `run` writes gives
-    them: the first rule that ties it, or a later one that gives the very same parcels."""
+    them: the first rule that ties it, or a later one that gives the very same parcels. A rule
+    gives several parcels only where it was right on such documents (`Guide.several`)."""
     first, tied = ties.first(doc)
-    rules = ties.guide.ties
-    for rule in rules[rules.index(first) :] if first else ():
+    guide = ties.guide
+    for rule in guide.ties[guide.ties.index(first) :] if first else ():
         got = tied if rule is first else ties.result(rule, doc)
-        measured = rule.method(lots) and doc.doc_type in ties.guide.links.get(rule.id, ())
+        measured = (rule.method(lots) and doc.doc_type in guide.links.get(rule.id, ())
+                    and (len(got.parcels) == 1 or rule.id in guide.several))  # fmt: skip
         if set(got.parcels) == set(tied.parcels) and (rule.kind == "stored" or measured):
             return rule, got
     return None

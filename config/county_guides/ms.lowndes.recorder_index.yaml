@@ -1,0 +1,123 @@
+# How Lowndes County, MS prints the parcel on a recorded document. Format: docs/county_guides.md.
+# One kind of paper prints the county's own parcel number, and only since 9 October 2025: the release
+# of a tax sale (TAX RELEASE). The number follows the word PARCEL, written as on the owner list:
+#   S34 T17S R18W | PARCEL 47W240012300
+# The first three characters are a map sheet, the next two a part of it (00 is the whole sheet), the last seven the parcel.
+# Every other kind of paper prints a section, or a plat and a lot, and no number.
+# These papers release a tax sale. They are stored as RELEASE and never close a mortgage.
+version: 1
+source_id: ms.lowndes.recorder_index
+roll:
+  source_id: ms.statewide.parcels
+  county: "28087"
+  owners_as_of: 2023-12-31
+  owners_as_of_how: >-
+    by names alone, because no deed can be tied here: the buyer of a deed is on the list for 46 of 107
+    deeds of December 2023 and for 9 of 93 of January 2024
+names:
+  skip: ['\bCHANCERY CLERK\b']   # the office that releases the sale stands beside the owner
+sides:
+  TAX RELEASE: [other]
+tables:
+  # both counted on even files, from papers that print the section and the number: two or more papers, four in five of them alike
+  sheet_town: {
+    "03E": T19N R17E, "03W": T15S R17W, "05W": T15S R17W, "08W": T16S R16W, "09W": T16S R17W, "10E": T19N R18E,
+    "10W": T16S R17W, "11E": T19N R17E, "11W": T16S R17W, "13E": T19N R17E, "16E": T19N R16E, "16W": T16S R18W,
+    "17W": T16S R18W, "18W": T16S R17W, "19W": T16S R17W, "20W": T16S R17W, "22E": T18N R17E, "25W": T16S R17W,
+    "26W": T16S R18W, "27W": T16S R18W, "28E": T18N R17E, "30E": T18N R16E, "31E": T18N R16E, "32W": T17S R18W,
+    "33W": T17S R18W, "34W": T17S R18W, "35W": T17S R17W, "36W": T17S R17W, "37W": T17S R17W, "39W": T17S R17W,
+    "40W": T17S R17W, "41W": T17S R18W, "42W": T17S R18W, "43W": T17S R18W, "46E": T17N R16E, "46W": T17S R18W,
+    "47W": T17S R18W, "48E": T17N R16E, "48W": T17S R18W, "49W": T17S R17W, "50W": T17S R17W, "52W": T18S R17W,
+    "53W": T18S R17W, "54W": T18S R17W, "55W": T18S R18W, "56W": T18S R18W, "57W": T18S R18W, "60W": T18S R18W,
+    "61W": T18S R18W, "62E": T17N R18E, "62W": T18S R18W, "63W": T18S R17W, "64W": T18S R17W, "65E": T17N R17E,
+    "65W": T18S R17W, "67W": T18S R17W, "68E": T17N R16E, "68W": T18S R17W, "69E": T17N R16E, "69W": T18S R18W,
+    "70W": T18S R18W, "73W": T19S R18W, "74W": T19S R18W, "76W": T19S R17W, "80W": T19S R17W, "81W": T19S R18W,
+    "84W": T19S R18W, "86W": T19S R17W, "87W": T20S R17W}
+  map_section: {
+    "10E01": S29 T19N R18E, "10E02": S30 T19N R18E, "10W97": S9 T16S R17W, "13E21": S29 T19N R17E,
+    "13E23": S31 T19N R17E, "31E13": S20 T18N R16E, "31E20": S20 T18N R16E, "32W01": S5 T17S R18W,
+    "33W23": S9 T17S R18W, "41W23": S23 T17S R18W, "42W02": S16 T17S R18W, "43W04": S20 T17S R18W,
+    "46W20": S32 T17S R18W, "47W21": S27 T17S R18W, "47W22": S28 T17S R18W, "47W24": S34 T17S R18W,
+    "48W03": S35 T17S R18W, "48W04": S36 T17S R18W, "48W22": S26 T17S R18W, "52W22": S2 T18S R17W,
+    "53W22": S4 T18S R17W, "53W23": S9 T18S R17W, "54W09": S6 T18S R17W, "55W08": S2 T18S R18W,
+    "55W15": S11 T18S R18W, "55W17": S11 T18S R18W, "55W18": S11 T18S R18W, "55W19": S12 T18S R18W,
+    "56W08": S4 T18S R18W, "56W12": S3 T18S R18W, "56W13": S10 T18S R18W, "56W14": S10 T18S R18W,
+    "56W15": S9 T18S R18W, "56W18": S9 T18S R18W, "56W19": S10 T18S R18W, "56W20": S10 T18S R18W,
+    "57W05": S5 T18S R18W, "57W06": S5 T18S R18W, "57W12": S5 T18S R18W, "57W13": S8 T18S R18W,
+    "57W20": S8 T18S R18W, "60W05": S17 T18S R18W, "61W05": S15 T18S R18W, "61W06": S15 T18S R18W,
+    "61W07": S16 T18S R18W, "61W08": S16 T18S R18W, "61W09": S16 T18S R18W, "61W10": S16 T18S R18W,
+    "61W11": S15 T18S R18W, "61W12": S15 T18S R18W, "61W13": S22 T18S R18W, "61W14": S22 T18S R18W,
+    "61W15": S21 T18S R18W, "61W16": S21 T18S R18W, "61W17": S21 T18S R18W, "61W18": S21 T18S R18W,
+    "61W19": S22 T18S R18W, "62W05": S13 T18S R18W, "62W06": S13 T18S R18W, "62W07": S14 T18S R18W,
+    "62W09": S14 T18S R18W, "62W10": S14 T18S R18W, "62W11": S13 T18S R18W, "62W12": S13 T18S R18W,
+    "62W14": S24 T18S R18W, "62W15": S23 T18S R18W, "62W16": S23 T18S R18W, "62W17": S23 T18S R18W,
+    "63W01": S17 T18S R17W, "63W04": S20 T18S R17W, "63W08": S18 T18S R17W, "64W04": S22 T18S R17W,
+    "65W03": S23 T18S R17W, "68E10": S28 T17N R16E, "68W23": S31 T18S R17W, "68W24": S32 T18S R17W,
+    "69W05": S25 T18S R18W, "69W22": S26 T18S R18W, "69W23": S35 T18S R18W, "74W21": S1 T19S R18W,
+    "74W24": S12 T19S R18W, "76W02": S4 T19S R17W}
+ties:
+  - id: printed_number
+    kind: number
+    document:
+      pattern: '\bPARCEL (?P<n>\d\d[A-Z]\d{9})(?!\d)'
+citations: []
+checks:
+  - id: section
+    why: >-
+      the printed section, township and range against the first five characters of the number. Whole sheets (00) are
+      left out: 36 of 71 lie in more than one section. A part that crosses a section line counts as wrong
+    document:
+      pattern: '\bS0?(?P<s>\d+) (?P<town>T\d+[NS] R\d+[EW])\b'
+      key: 'S{s} {town}'
+    roll:
+      fields:
+        map: {from: parid_raw, pattern: '^(\d\d[A-Z](?!00)\d\d)', steps: [{table: map_section}]}
+      key: '{map}'
+  - id: township
+    why: the printed township and range against the map sheet, the first three characters of the number
+    document:
+      pattern: '\bS\d+ (?P<town>T\d+[NS] R\d+[EW])\b'
+    roll:
+      fields:
+        sheet: {from: parid_raw, pattern: '^(\d\d[A-Z])', steps: [{table: sheet_town}]}
+      key: '{sheet}'
+# Counts below: 1,968 documents of 54 days spread over ten years (even files), unless noted.
+not_possible:
+  - what: the parcel of a deed by the owner list's last deed
+    why: the statewide list prints no deed book and page for this county, on 0 of its 32,015 owner rows
+  - what: tax releases recorded before October 2025
+    why: "227 of 251 tax releases in the sample are older and print a section or a lot, and no number"
+  - what: land printed as a section alone
+    why: "1,162 papers, among them 238 of 402 deeds and 222 of 358 deeds of trust: a section holds many parcels"
+  - what: land printed as a plat and a lot
+    why: "609 papers, among them 145 of 402 deeds and 117 of 358 deeds of trust: the parcel number does not hold the lot. Lots learned from the tax releases reach 13 of the deeds and agree with the printed number on 148 of 157"
+  - what: the loan that a release or a cancellation pays off
+    why: "none of the 1,968 papers names a book, a page or an earlier number"
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-29
+  rules: 2489094716
+  half: held
+  files: 66
+  documents: 2312
+  first_day: 2016-12-12
+  last_day: 2026-10-07
+  files_checked: 303
+  owners_as_of: 2023-12-31
+  ties:
+    printed_number:
+      RELEASE:
+        documents: 646
+        printed: 196
+        one_parcel: 196
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          section: {right: 412, of: 416, unknown: 646, chance: 0.0538}
+          township: {right: 759, of: 763, unknown: 299, chance: 0.2468}
+        verdict: links
+  alone: {}
+  first_rule:
+    RELEASE: {documents: 646, tied: 196, printed_number: 196}
+  citations: {}

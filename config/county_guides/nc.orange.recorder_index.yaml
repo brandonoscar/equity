@@ -1,0 +1,96 @@
+# How Orange County, NC (Hillsborough, Chapel Hill, Carrboro) prints a recorded document. Format: docs/county_guides.md. The numbers in the examples are made up.
+#   6861/2161                       on a satisfaction, an assignment, a substitute trustee, a partial release: book and page of the loan
+#   6642/144 & 6399/20              two papers: the loan, and often the power of attorney of the one who signed
+#   Other:6861/2161                 the same, in the older layout of the index
+#   LOT: 12 SUB: OAK HILLS          a deed or a loan: lot and plat name, no plat book and page
+#   Lot:12 Sub:OAK HILLS Other:P45/80    the older layout: with the plat book and page
+# The state's owner list prints no deed book and page for this county, and no lot. The county's own parcel number (ten digits) is on almost no paper.
+# So this guide ties papers to papers, not to parcels.
+version: 1
+source_id: nc.orange.recorder_index
+roll:
+  source_id: nc.statewide.parcels
+  county: "37135"
+sides:  # the index stores both sides of these papers as 'other'
+  RELEASE: [other]
+  PARTIAL_RELEASE: [other]
+  ASSIGNMENT: [other]
+  SUBSTITUTE_TRUSTEE: [other]
+ties: []
+citations:
+  - id: printed_page
+    why: >-
+      the text is the book and page of the loan. A second page after a comma or an & is read too; only a loan counts, because the other page is often
+      a power of attorney or an assignment. A text with a plat page (it starts with a P) is not read
+    document: {skip: '\bP\d+/\d+', pattern: '(?<![P\d/.-])\b(?P<book>\d{1,5}) ?/ ?(?P<page>\d{1,4})\b'}
+    doc_types: {RELEASE: releases, PARTIAL_RELEASE: partial_release, ASSIGNMENT: assigns, SUBSTITUTE_TRUSTEE: substitutes_trustee}
+    finds: [DEED_OF_TRUST, MORTGAGE]
+checks: []
+# Counts below: the tuning half (even files) of the 480 spread files, 19,612 documents.
+not_possible:
+  - what: a parcel for any paper
+    why: >-
+      the owner list prints no deed book and page here (none on 59,121 parcels) and no lot; the state's list of last sales has a date and no page.
+      The county's own parcel number is printed on 28 papers of 19,612. Deeds and loans print a lot and a plat name (7,642 of 9,056 print a lot or a unit), and no paper
+      that has a parcel is there to teach them
+  - what: loans made before the index begins (12 December 2016, book 6233)
+    why: 3,091 of 5,132 satisfactions name older books only, and so do 227 of 348 assignments, 297 of 353 partial releases and 58 of 75 substitute trustees
+  - what: other papers that print the page of a loan or a deed
+    why: >-
+      422 of 467 notices, 102 of 142 affidavits, 155 of 315 agreements and all 24 foreclosure papers print a book and page. Notices, agreements and foreclosures
+      are stored as OTHER, a type that is not read for citations, and an affidavit has no act of its own
+  - what: assignments of rents and the like
+    why: 125 of 473 assignments print a lot or no page; they name no loan
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-29
+  rules: 2287686704
+  half: held
+  files: 227
+  documents: 16847
+  first_day: 2016-12-12
+  last_day: 2026-12-02
+  files_checked: 232
+  owners_as_of: 2026-12-22
+  ties: {}
+  alone: {}
+  first_rule: {}
+  citations:
+    printed_page:
+      RELEASE:
+        documents: 4512
+        printed: 4492
+        found: 348
+        several: 0
+        checks:
+          same_name: {right: 336, of: 336, unknown: 18, chance: 0.0}
+          any_name: {right: 336, of: 336, unknown: 18, chance: 0.005}
+        verdict: links
+      ASSIGNMENT:
+        documents: 383
+        printed: 273
+        found: 20
+        several: 0
+        checks:
+          same_name: {right: 19, of: 20, chance: 0.0}
+          any_name: {right: 20, of: 20, chance: 0.125}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 89
+        printed: 89
+        found: 7
+        several: 0
+        checks:
+          same_name: {right: 7, of: 7, chance: 0.0}
+          any_name: {right: 7, of: 7, chance: 0.0}
+        verdict: possible
+      SUBSTITUTE_TRUSTEE:
+        documents: 61
+        printed: 60
+        found: 3
+        several: 0
+        checks:
+          same_name: {right: 2, of: 2, unknown: 1, chance: 0.0}
+          any_name: {right: 2, of: 2, unknown: 1, chance: 0.0}
+        verdict: possible

@@ -1,0 +1,66 @@
+# How Citrus County, FL (Inverness, Crystal River, Homosassa) prints the land on a recorded paper. Format: docs/county_guides.md. The numbers in the examples are made up.
+#   L: 9 Blk: 99 Sub: PLAT NAME U: 9     the lot on a deed or a loan: not read here (pull request 358 reads this county's lots), only used to test the list's last deed
+# A release, a satisfaction, an assignment prints nothing.
+version: 1
+source_id: fl.citrus.recorder_index
+roll:
+  source_id: fl.statewide.parcels
+  county: "12017"
+  owners_as_of: 2026-06-12
+  owners_as_of_how: the last day the list has the buyer of the county's own deeds (--show list-day); it was read on 2026-11-21
+ties:
+  - id: list_deed
+    kind: list_deed
+    doc_types: [DEED]
+    why: the state's list prints the book and page of a parcel's last sale, for sales since 2025
+checks:                        # what a deed prints of its land, against the parcel number: L: 17 Blk: 31 is ...00310 0170
+  - id: printed_block
+    document: {split: ';', pattern: '\bBLK: (?:B-)?(?P<blk>\d{1,4}|[A-Z]{1,2})\b(?!-)', key: '{blk}'}
+    roll:
+      fields:
+        blk: {from: parid_raw, pattern: '^.{12}(.{4}).{5}$', steps: [strip_zeros]}
+      key: '{blk}'
+  - id: printed_lot
+    document: {split: ';', pattern: '^ ?L: (?P<lot>\d{1,3}) BLK: (?:B-)?(?P<blk>\d{1,4}|[A-Z]{1,2})\b(?!-)', key: '{blk}|{lot}'}
+    roll:
+      fields:
+        blk: {from: parid_raw, pattern: '^.{12}(.{4}).{5}$', steps: [strip_zeros]}
+        lot: {from: parid_raw, pattern: '^.{17}(\d{3}).$', steps: [strip_zeros]}
+      key: '{blk}|{lot}'
+# Counts below: the tuning half (even files) of the 120 spread files, 15,614 papers.
+not_possible:
+  - what: the loan behind a release or an assignment
+    why: the index prints nothing on them; 1,629 of 1,922 releases and 233 of 253 assignments are blank, and most others print a court case
+  - what: deeds before 2025
+    why: the state's list prints the last sale only, and only when it is from 2025 or 2026; 2,729 of 3,373 deeds are older
+  - what: mortgages and liens to a parcel
+    why: a mortgage prints a lot (1,336 of 1,529) and no parcel number; the lots of this county are read by pull request 358, not here
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-29
+  rules: 3190922525
+  half: held
+  files: 61
+  documents: 17090
+  first_day: 2016-12-12
+  last_day: 2026-10-09
+  files_checked: 141
+  owners_as_of: 2026-06-12
+  ties:
+    list_deed:
+      DEED:
+        documents: 3831
+        printed: 3831
+        one_parcel: 490
+        more_parcels: 20
+        no_single_fit: 0
+        checks:
+          owner: {right: 1961, of: 1986, unknown: 871, chance: 0.0003}
+          printed_block: {right: 2187, of: 2196, unknown: 1039, chance: 0.0096}
+          printed_lot: {right: 2084, of: 2109, unknown: 1126, chance: 0.0005}
+        verdict: links
+  alone: {}
+  first_rule:
+    DEED: {documents: 3831, tied: 510, list_deed: 510}
+  citations: {}

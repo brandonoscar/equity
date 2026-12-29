@@ -1,0 +1,98 @@
+# How Copiah County, MS prints the parcel on a recorded document. Format: docs/county_guides.md.
+# One kind of paper prints the county's own parcel number: the release of a tax sale (TAX RELEASE), in
+# the index since December 2023. The number follows the word PARCEL, with a space in it that the owner
+# list leaves out:
+#   S12 T09N R07E | PARCEL 1-163 -12-008.00          on the list 1-163-12-008.00
+#   <PLAT NAME> LOT 05 | S30 T02N R01W | PARCEL 3-035D-30-068.00
+# It is made of district, map (with a letter in towns), section and parcel. Every other kind of paper
+# prints a section, or a plat and a lot, and no number.
+# These papers release a tax sale. They are stored as RELEASE and never close a mortgage.
+version: 1
+source_id: ms.copiah.recorder_index
+roll:
+  source_id: ms.statewide.parcels
+  county: "28029"
+  owners_as_of: 2023-12-31
+  owners_as_of_how: >-
+    by names alone, because no deed can be tied here: the buyer of a deed is on the list for 31 of 71
+    deeds of December 2023 and for 4 of 45 of January 2024
+names:
+  skip: ['\bCHANCERY CLERK\b']   # the office that releases the sale stands beside the owner
+sides:
+  TAX RELEASE: [other]            # both names are stored as "other"; the owner is the one of the tax year
+tables:
+  map_town: {   # the township and range of a map, counted on even files: maps that two or more papers print with it
+    "002": T02N R01W, "003": T02N R01W, "005": T02N R02W, "006": T02N R02W, "026": T02N R02W,
+    "027": T02N R01W, "029": T02N R01W, "034": T02N R01W, "035": T02N R01W, "036": T02N R02W,
+    "046": T12N R05E, "055": T01N R02W, "057": T01N R02W, "058": T01N R01W, "059": T01N R01W,
+    "060": T01N R01W, "061": T01N R01E, "069": T01N R01W, "071": T01N R02W, "080": T11N R05E,
+    "089": T01N R02W, "090": T01N R02W, "091": T01N R02W, "096": T01N R01E, "097": T01N R01E,
+    "100": T10N R10E, "104": T10N R09E, "106": T10N R08E, "107": T10N R08E, "108": T10N R08E,
+    "143": T10N R08E, "158": T09N R06E, "165": T09N R08E, "181": T09N R08E, "186": T09N R07E,
+    "191": T09N R05E, "198": T09N R06E, "202": T09N R08E, "203": T09N R08E}
+ties:
+  - id: printed_number
+    kind: number
+    document:
+      pattern: '\bPARCEL (?P<n>\d-\d{3}[A-Z]? ?-\d\d-\d{3}\.\d\d)(?!\d)'
+      steps:
+        n: [{replace: {pattern: ' ', with: ''}}]
+citations: []
+checks:
+  - id: section
+    why: the section, printed before the number on a third of these papers, against the two digits of the number that hold it
+    document:
+      pattern: '\bS(?P<s>\d+) T\d+[NS] R\d+[EW]\b'
+      steps:
+        s: [{pad_left: 2}]
+      key: '{s}'
+    roll:
+      fields:
+        s: {from: parid_raw, pattern: '^\d-\d{3}[A-Z]?-(\d\d)-'}
+      key: '{s}'
+  - id: township
+    why: the printed township and range against the map in the number. T01N typed for T10N counts as wrong
+    document:
+      pattern: '\bS\d+ (?P<town>T\d+[NS] R\d+[EW])\b'
+    roll:
+      fields:
+        town: {from: parid_raw, pattern: '^\d-(\d{3})', steps: [{table: map_town}]}
+      key: '{town}'
+# Counts below: 878 documents of 59 days spread over ten years (even files), unless noted.
+not_possible:
+  - what: the parcel of a deed by the owner list's last deed
+    why: the statewide list prints no deed book and page for this county, on 0 of its 22,395 owner rows
+  - what: land printed as a section alone
+    why: "443 papers, among them 167 of 238 deeds and 109 of 146 deeds of trust: a section holds many parcels"
+  - what: land printed as a plat and a lot
+    why: "121 papers, among them 59 of 238 deeds and 28 of 146 deeds of trust: the parcel number does not hold the lot. Lots learned from the tax releases reach 1 of the deeds and agree with the printed number on 10 of 16"
+  - what: the parcel of a loan release or cancellation, and the loan it pays off
+    why: "no text on 75 of 94 cancellations, 29 of 37 releases and 9 of 15 assignments, and no paper of the 878 names a book, a page or an earlier number"
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-29
+  rules: 3173273233
+  half: held
+  files: 61
+  documents: 949
+  first_day: 2016-12-12
+  last_day: 2026-10-09
+  files_checked: 189
+  owners_as_of: 2023-12-31
+  ties:
+    printed_number:
+      RELEASE:
+        documents: 163
+        printed: 116
+        one_parcel: 116
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          section: {right: 252, of: 256, unknown: 511, chance: 0.0301}
+          township: {right: 159, of: 163, unknown: 604, chance: 0.1663}
+        verdict: links
+  alone: {}
+  first_rule:
+    RELEASE: {documents: 163, tied: 116, printed_number: 116}
+  citations: {}

@@ -351,7 +351,7 @@ class Scorer:
             "half": self.half, "files": len({d.part for d in spread}),
             "documents": len(spread), "first_day": min(days), "last_day": max(days),
             "files_checked": len({d.part for d in self.docs}),
-            "owners_as_of": self.as_of, "ties": {}, "alone": {}, "first_rule": {},
+            "owners_as_of": self.as_of, "ties": {}, "alone": {}, "several": {}, "first_rule": {},
             "citations": {},
         }  # fmt: skip
         self.wrong: dict[tuple[str, str, str], list[str]] = {}
@@ -365,6 +365,8 @@ class Scorer:
                 out["alone"][rule.id] = alone
             if any(row["verdict"] == "links" for row in got.values()):
                 self.proven.add(rule.id)
+                if rule.method(True):
+                    out["several"][rule.id] = self._several(rule, got, kinds)
             if got:
                 out["ties"][rule.id] = got
         for t, ds in kinds.items():
@@ -435,6 +437,27 @@ class Scorer:
             for t in group if verdict.bad else ():
                 rows[t] |= {"verdict": "possible", "fails": "alone"}
         return out
+
+    def _several(self, rule: Rule, rows: Mapping[str, dict[str, Any]],
+                 kinds: Mapping[str, Sequence[Doc]]) -> dict[str, Any]:  # fmt: skip
+        """The documents of the passed types that the rule ties to several parcels, which the
+        checks above leave out. One is right when the owner check finds a right parcel and no
+        wrong one. An index prints two lots for a house on one lot and a strip of the next, whose
+        parcel is the neighbor's: so a rule that reads a lot needs 95% of 20 or more right, and
+        any other rule only must not fail."""
+        t = Tally()
+        for d in (d for kind, row in rows.items() if row["verdict"] == "links"
+                  for d in kinds[kind] if self.in_window(d)):  # fmt: skip
+            first, got = self.first(d)
+            if first is rule and len(got.parcels) > 1:
+                said = {self.judge_owner(d, p) for p in got.parcels}
+                t.wrong += False in said
+                t.right += True in said and False not in said
+        verdict = Verdict()
+        verdict.add(t)
+        enough = t.n >= MIN_DOCS and t.right >= NEVER_UNDER * t.n
+        ok = enough if rule.by_lot else not verdict.bad
+        return {"right": t.right, "of": t.n, "verdict": "links" if ok else "possible"}
 
     def _citation_row(self, c: Citation, docs: Sequence[Doc]) -> dict[str, Any] | None:
         lib = self.ties.library
@@ -583,6 +606,9 @@ def lines(report: Mapping[str, Any]) -> Iterable[str]:
     for rule, checks in report["alone"].items():
         by = "; ".join(f"{k} {c['right']}/{c['of']}" for k, c in checks.items())
         yield f"  {rule:18} papers that no rule above ties: {by}"
+    for rule, c in report["several"].items():
+        said = "written" if c["verdict"] == "links" else "not written"
+        yield f"  {rule:18} papers on several parcels: {c['right']}/{c['of']}, {said}"
     for t, m in report["first_rule"].items():
         by = ", ".join(f"{k} {v:,}" for k, v in m.items() if k not in ("documents", "tied"))
         yield f"  ALL RULES {t:22} {m['documents']:6,} tied {m['tied'] / m['documents']:.1%} ({by})"

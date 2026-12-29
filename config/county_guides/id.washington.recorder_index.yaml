@@ -1,0 +1,91 @@
+# How Washington County, ID prints what a recorded paper is about. Format: docs/county_guides.md. The numbers in the examples are made up.
+#   DEED OF RECONVEYANCE #123456                              a release names the number of the loan it pays off
+#   DEED OF RECONVEYANCE #123456 AND #123777 (POA #123400)    two loans, then a power of attorney, which is not read
+#   SUBSTITUTION OF TRUSTEE #123456                           so do assignments and changes of trustee
+#   WARRANTY DEED | 35 / 10N / 5W / SE                        section, township, range and quarter hold many parcels, so no parcel is tied
+# The county also writes the later paper on the loan (DEED OF TRUST / RELEASED BY #123999). Those notes are not read, because a paper can only cite an
+# earlier one here, but they agree: in the tuning files 20 loans name a release that is loaded, and all 20 releases name that loan.
+version: 1
+source_id: id.washington.recorder_index
+roll:
+  source_id: id.statewide.parcels
+  county: "16087"
+sides:                         # the index does not say who is who on these papers: all their names count
+  RELEASE: [other]
+  SUBSTITUTE_TRUSTEE: [other]
+  MODIFICATION: [other]
+  ABSTRACT_OF_JUDGMENT: [other]
+ties: []
+citations:
+  - id: printed_number
+    why: the title of the paper ends in the number of the paper it acts on; a number after POA is a power of attorney; no number is on two papers
+    document: {pattern: '(?<!POA )(?<!POA)# ?(?P<number>\d{5,6})(?!\d)'}
+    doc_types: {RELEASE: releases, ASSIGNMENT: assigns, SUBSTITUTE_TRUSTEE: substitutes_trustee, MODIFICATION: modifies}
+    finds: [MORTGAGE, DEED_OF_TRUST, FIXTURE_FILING, ASSIGNMENT, MODIFICATION, ABSTRACT_OF_JUDGMENT, JUDGMENT_LIEN, MECHANICS_LIEN, STATUTORY_LIEN, TAX_LIEN_FEDERAL, TAX_LIEN_STATE, LIS_PENDENS, LAND_CONTRACT, OTHER]
+checks: []
+# Counts below: the tuning half (even files) of the 260 spread files, 2,493 papers of 125 days, 2016-12-23 to 2026-11-09.
+not_possible:
+  - what: the parcel of any paper
+    why: 154 of 337 deeds and 96 of 261 mortgages print a section, township, range and quarter, the others nothing about the land. No parcel number, lot or street is printed
+  - what: releases of loans made before the index begins (12 December 2016)
+    why: 103 of the 195 releases that print a number name only papers from before that day
+  - what: old papers the county added in one day
+    why: 340 of 531 releases, 446 of 469 assignments and 34 of 261 mortgages carry the date 24 February 2020 and a number of decades earlier; nearly all have no text
+  - what: releases filed under other codes
+    why: >-
+      MORTGAGE - AFFIDAVITS AND RELEASES (25 papers, SUBSTITUTION OF TRUSTEE AND DEED OF RECONVEYANCE #123456), LIEN - RELEASE OF FEDERAL TAX (4) and
+      MORTGAGE - PARTIAL RELEASE OF (4) print the number of their loan, but are stored as OTHER, a kind that is not measured. Likewise 13 changes of
+      trustee under MORTGAGE - AFFIDAVITS
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-29
+  rules: 2644048792
+  half: held
+  files: 135
+  documents: 1809
+  first_day: 2016-12-12
+  last_day: 2026-11-24
+  files_checked: 441
+  owners_as_of: 2026-11-18
+  ties: {}
+  alone: {}
+  several: {}
+  first_rule: {}
+  citations:
+    printed_number:
+      RELEASE:
+        documents: 235
+        printed: 232
+        found: 91
+        several: 0
+        checks:
+          same_name: {right: 160, of: 161, unknown: 21, chance: 0.0}
+          any_name: {right: 171, of: 171, unknown: 11, chance: 0.0097}
+        verdict: links
+      SUBSTITUTE_TRUSTEE:
+        documents: 101
+        printed: 101
+        found: 46
+        several: 0
+        checks:
+          same_name: {right: 90, of: 90, unknown: 11, chance: 0.0037}
+          any_name: {right: 91, of: 91, unknown: 10, chance: 0.0185}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 38
+        printed: 38
+        found: 4
+        several: 0
+        checks:
+          any_name: {right: 4, of: 6, unknown: 4, chance: 0.0}
+        verdict: possible
+      MODIFICATION:
+        documents: 11
+        printed: 10
+        found: 1
+        several: 0
+        checks:
+          same_name: {right: 1, of: 1, unknown: 6, chance: 0.0}
+          any_name: {right: 1, of: 1, unknown: 6, chance: 0.0}
+        verdict: possible

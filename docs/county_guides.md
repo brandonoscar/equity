@@ -28,6 +28,10 @@ own, never in `data/lake`. `run` writes only on this machine (`data/lake/<source
   also stays possible when a check of 150 or more is under 95%, or one of 20 or more under 90%. The
   documents that no earlier rule ties, which are the ones a rule adds, get the same test by themselves
   (`alone`).
+- A document that names several parcels is counted apart (`several`): right when the owner check finds a
+  right parcel and no wrong one. A rule that reads a lot writes such documents only with 95% of 20 or
+  more right; any other rule, unless that check fails it. An index prints two lots for a house on one
+  lot and a strip of the next, whose parcel is the neighbor's: in Canadian OK, 4 of 27 were right.
 - Nothing is a score of a person or a debt. A document no rule reaches stays without a parcel.
 
 The files of an index are split in two: a guide is written on the even ones and judged once on the
@@ -205,6 +209,9 @@ would: lots are taught by other documents, and a release needs its loan.
 | County | Kind | Documents | stored | run | lot rule | its loan | unproven | no parcel | main rule right |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|
 | Nevada CA | deeds | 1,875 |  |  |  |  | 20% | 80% | no check |
+| Garfield CO | deeds | 401 |  |  |  |  | 14% | 86% | 34 of 34 (owner) |
+| Garfield CO | loans | 442 |  |  |  |  | 21% | 79% | 71 of 72 (owner) |
+| Garfield CO | releases | 627 |  |  |  |  | 0% | 100% | no check |
 | San Miguel CO | deeds | 203 |  |  |  |  | 90% | 10% | no check |
 | New Castle DE | deeds | 3,098 | 92% | 1% | 0% |  |  | 8% | 4,002 of 4,040 (street_loose) |
 | New Castle DE | loans | 4,509 | 1% | 91% | 1% |  |  | 7% | 2,563 of 2,577 (owner) |
@@ -218,6 +225,7 @@ would: lots are taught by other documents, and a release needs its loan.
 | Brevard FL | loans | 7,035 |  |  | 0% |  | 89% | 10% | 3,855 of 3,951 (owner) |
 | Brevard FL | releases | 9,566 |  |  | 0% |  | 27% | 73% | no check |
 | Brevard FL | assignments | 1,145 |  |  | 0% |  | 25% | 74% | no check |
+| Citrus FL | deeds | 3,831 | 13% |  |  |  |  | 87% | 2,187 of 2,196 (printed_block) |
 | Duval FL | deeds | 7,602 | 2% | 14% | 32% |  | 1% | 51% | 50,135 of 50,447 (printed_number) |
 | Duval FL | loans | 8,816 |  | 10% | 39% |  | 2% | 49% | 48,689 of 49,004 (printed_number) |
 | Duval FL | releases | 10,679 |  | 2% | 5% | 1% | 2% | 89% | 11,244 of 11,324 (printed_number) |
@@ -253,9 +261,11 @@ would: lots are taught by other documents, and a release needs its loan.
 | Muskegon MI | loans | 288 |  | 85% |  |  | 2% | 12% | 158 of 159 (printed_town_lot) |
 | Muskegon MI | releases | 325 |  | 8% |  |  |  | 92% | as on mortgage |
 | Muskegon MI | assignments | 94 |  | 64% |  |  | 5% | 31% | 39 of 39 (printed_town_lot) |
+| Copiah MS | releases | 163 |  | 71% |  |  |  | 29% | 252 of 256 (section) |
 | DeSoto MS | deeds | 1,849 | 43% | 45% | 0% |  |  | 12% | 2,098 of 2,110 (deed) |
 | DeSoto MS | loans | 2,371 |  | 88% | 1% |  |  | 12% | 1,438 of 1,448 (owner) |
 | DeSoto MS | releases | 2,548 |  | 14% |  |  |  | 86% | as on deed of trust, deed |
+| Lowndes MS | releases | 646 |  | 30% |  |  |  | 70% | 759 of 763 (township) |
 | Lewis and Clark MT | deeds | 749 |  |  |  |  | 8% | 92% | 45 of 45 (section) |
 | Lewis and Clark MT | loans | 826 |  |  |  |  | 19% | 81% | 144 of 146 (section) |
 | Lewis and Clark MT | releases | 132 |  |  |  |  | 8% | 92% | 8 of 8 (section) |
@@ -264,6 +274,9 @@ would: lots are taught by other documents, and a release needs its loan.
 | Missoula MT | loans | 1,025 |  | 8% |  |  | 10% | 82% | 96 of 98 (owner) |
 | Missoula MT | releases | 1,133 |  | 1% |  |  | 10% | 90% | 10 of 10 (geo_code) |
 | Missoula MT | assignments | 86 |  | 3% |  |  | 9% | 87% | 2 of 2 (geo_code) |
+| Forsyth NC | deeds | 2,788 | 20% | 54% | 1% |  |  | 24% | 1,484 of 1,484 (owner) |
+| Forsyth NC | loans | 2,983 |  |  | 29% |  |  | 71% | 641 of 641 (owner) |
+| Forsyth NC | assignments | 333 |  |  |  |  | 2% | 98% | 1 of 2 (owner) |
 | Surry NC | deeds | 2,502 | 64% |  |  |  | 3% | 33% | 32 of 32 (street) |
 | Surry NC | loans | 1,876 |  |  |  |  | 13% | 87% | no check |
 | Burlington NJ | deeds | 15,850 |  |  |  |  | 96% | 4% | no check |
@@ -292,6 +305,10 @@ would: lots are taught by other documents, and a release needs its loan.
 | Canadian OK | loans | 1,928 |  |  | 81% |  |  | 19% | 784 of 793 (owner) |
 | Canadian OK | releases | 1,998 |  |  |  |  | 66% | 34% | no check |
 | Canadian OK | assignments | 237 |  |  |  |  | 76% | 24% | no check |
+| Wasco OR | deeds | 204 |  |  |  |  | 49% | 51% | 46 of 46 (owner) |
+| Wasco OR | loans | 151 |  |  |  |  | 51% | 49% | 63 of 64 (owner) |
+| Wasco OR | releases | 78 |  |  |  |  | 10% | 90% | no check |
+| Wasco OR | assignments | 22 |  |  |  |  | 23% | 77% | no check |
 | Butler PA | deeds | 1,504 |  | 88% | 2% |  |  | 11% | 2,059 of 2,086 (printed_number) |
 | Butler PA | loans | 1,809 |  | 95% | 0% |  |  | 5% | 3,809 of 3,835 (printed_street) |
 | Butler PA | releases | 2,072 |  | 83% | 4% |  | 0% | 13% | 2,302 of 2,315 (printed_street) |
@@ -315,17 +332,43 @@ would: lots are taught by other documents, and a release needs its loan.
 | Pickens SC | loans | 20,288 | 82% |  | 4% |  |  | 14% | 729 of 737 (owner) |
 | Pickens SC | releases | 20,600 | 4% |  |  | 32% | 0% | 64% | 415 of 418 (stored_number) |
 | Pickens SC | assignments | 2,783 | 13% |  |  | 26% |  | 62% | 151 of 153 (stored_number) |
+| McLennan TX | deeds | 2,357 |  | 11% |  |  |  | 89% | 190 of 192 (town) |
+| McLennan TX | loans | 1,916 |  | 60% |  |  |  | 40% | 1,925 of 1,942 (town) |
+| McLennan TX | releases | 1,770 |  | 43% |  |  | 3% | 54% | 1,318 of 1,328 (town) |
+| McLennan TX | assignments | 246 |  |  |  |  | 32% | 68% | 117 of 120 (town) |
 | Williamson TX | deeds | 3,517 |  | 93% | 1% |  | 0% | 6% | 310 of 310 (town) |
 | Williamson TX | loans | 3,735 |  |  | 52% |  | 1% | 48% | 152 of 152 (town) |
 | Williamson TX | releases | 4,293 |  |  |  |  | 4% | 96% | 14 of 14 (town) |
 | Williamson TX | assignments | 520 |  |  |  |  | 7% | 93% | no check |
+| Iron UT | deeds | 960 |  |  |  |  | 94% | 6% | no check |
+| Iron UT | loans | 674 |  |  |  |  | 94% | 6% | no check |
+| Iron UT | releases | 22 |  |  |  |  | 91% | 9% | no check |
+| Iron UT | assignments | 65 |  |  |  |  | 91% | 9% | no check |
 | Kane UT | deeds | 403 |  |  |  |  | 100% | 0% | no check |
 | Kane UT | loans | 119 |  |  |  |  | 100% |  | no check |
 | Kane UT | releases | 59 |  |  |  |  | 98% | 2% | no check |
+| Sevier UT | deeds | 459 |  | 99% |  |  |  | 1% | 146 of 148 (owner) |
+| Sevier UT | loans | 276 |  | 99% |  |  |  | 1% | 160 of 162 (owner) |
+| Sevier UT | assignments | 25 |  | 96% |  |  |  | 4% | as on deed of trust |
+| Summit UT | deeds | 1,947 |  |  |  |  | 98% | 2% | no check |
+| Summit UT | loans | 894 |  |  |  |  | 98% | 2% | no check |
+| Summit UT | releases | 178 |  |  |  |  | 67% | 33% | no check |
+| Summit UT | assignments | 109 |  |  |  |  | 97% | 3% | no check |
+| Tooele UT | deeds | 990 |  |  |  |  | 99% | 1% | no check |
+| Tooele UT | loans | 1,158 |  |  |  |  | 99% | 1% | no check |
+| Tooele UT | releases | 82 |  |  |  |  | 66% | 34% | no check |
+| Utah UT | deeds | 9,489 | 94% |  |  |  |  | 6% | 2,201 of 2,217 (plat_and_lot) |
+| Utah UT | loans | 10,771 | 98% |  |  |  |  | 2% | 2,795 of 2,819 (plat_and_lot) |
+| Utah UT | releases | 9,528 | 96% |  |  |  | 0% | 4% | 2,236 of 2,255 (plat_and_lot) |
+| Utah UT | assignments | 511 | 95% |  |  |  |  | 5% | 86 of 90 (plat_and_lot) |
 | Cowlitz WA | deeds | 956 |  | 98% |  |  |  | 2% | 353 of 357 (owner) |
 | Cowlitz WA | loans | 1,245 |  | 98% |  |  |  | 2% | 503 of 503 (owner) |
 | Cowlitz WA | releases | 1,449 |  | 35% |  |  |  | 65% | as on deed of trust, deed |
 | Cowlitz WA | assignments | 126 |  | 56% |  |  |  | 44% | as on deed of trust, deed |
+| Douglas WA | deeds | 485 |  | 48% | 14% |  |  | 38% | 410 of 413 (stored_number) |
+| Douglas WA | loans | 431 |  | 57% | 8% |  | 2% | 34% | 307 of 307 (owner) |
+| Douglas WA | releases | 506 |  | 12% | 3% |  |  | 85% | as on deed, deed of trust |
+| Douglas WA | assignments | 41 |  | 10% |  |  | 12% | 78% | 21 of 21 (stored_number) |
 | Island WA | deeds | 1,020 |  | 96% |  |  |  | 4% | 767 of 777 (printed_block_lot) |
 | Island WA | loans | 1,200 |  | 96% |  |  |  | 4% | 956 of 973 (printed_block_lot) |
 | Island WA | releases | 718 |  | 1% |  |  | 4% | 95% | 1 of 1 (printed_block_lot) |
@@ -384,7 +427,7 @@ would: lots are taught by other documents, and a release needs its loan.
 | Wirt WV | deeds | 1,785 | 49% |  |  |  |  | 51% | 19 of 20 (owner) |
 | Wood WV | deeds | 329 | 59% |  |  |  |  | 41% | 56 of 56 (owner) |
 
-`stored` counts the deeds `equity.deed_links` ties by the page the owner list prints. Not in `config/deed_links.yaml` yet, so not written: Gadsden FL, Volusia FL, Newton GA, Meigs OH, Horry SC.
+`stored` counts the deeds `equity.deed_links` ties by the page the owner list prints. Not in `config/deed_links.yaml` yet, so not written: Citrus FL, Gadsden FL, Volusia FL, Newton GA, Meigs OH, Horry SC.
 
 ### Papers tied to the earlier paper they name, held-out half
 
@@ -412,10 +455,17 @@ would: lots are taught by other documents, and a release needs its loan.
 | Dougherty GA | assignment | stored | 4,138 | 72% | 23% | 813 of 827 (any_name) | links |
 | Newton GA | release | stored | 36,015 | 100% | 57% | 19,920 of 20,022 (any_name) | links |
 | Newton GA | assignment | stored | 6,990 | 89% | 40% | 2,484 of 2,502 (any_name) | links |
+| Washington ID | release | printed_number | 235 | 99% | 39% | 171 of 171 (any_name) | links |
+| Washington ID | assignment | printed_number | 38 | 100% | 11% | 4 of 6 (any_name) | possible |
 | Fayette KY | release | stored | 4,574 | 100% | 2% | 453 of 458 (any_name) | links |
 | Fayette KY | assignment | stored | 254 | 100% | 4% | 34 of 43 (any_name) | possible |
 | Lewis and Clark MT | release | stored | 132 | 31% | 3% | no check | possible |
 | Lewis and Clark MT | assignment | stored | 85 | 60% | 13% | 8 of 9 (any_name) | possible |
+| Forsyth NC | release | stored | 3,651 | 99% | 4% | 140 of 140 (any_name) | possible |
+| Forsyth NC | assignment | stored | 333 | 98% | 6% | 34 of 34 (any_name) | possible |
+| Orange NC | release | printed_page | 4,512 | 100% | 8% | 336 of 336 (same_name) | links |
+| Orange NC | assignment | printed_page | 383 | 71% | 5% | 19 of 20 (same_name) | possible |
+| Orange NC | partial release | printed_page | 89 | 100% | 8% | 7 of 7 (same_name) | possible |
 | Surry NC | release | printed_page | 2,240 | 100% | 12% | 619 of 620 (any_name) | links |
 | Surry NC | assignment | printed_page | 312 | 74% | 8% | 63 of 64 (any_name) | possible |
 | Surry NC | partial release | printed_page | 20 | 100% | 20% | 14 of 14 (same_name) | possible |
@@ -434,6 +484,7 @@ would: lots are taught by other documents, and a release needs its loan.
 | Noble OH | partial release | printed_page | 109 | 6% | 2% | 2 of 2 (same_name) | possible |
 | Trumbull OH | release | stored | 1,125 | 96% | 17% | 1,035 of 1,042 (any_name) | links |
 | Trumbull OH | assignment | stored | 204 | 89% | 5% | 101 of 103 (any_name) | possible |
+| Wasco OR | release | stored | 78 | 97% | 1% | 11 of 11 (any_name) | possible |
 | Butler PA | release | stored | 2,072 | 85% | 7% | 192 of 192 (any_name) | links |
 | Butler PA | assignment | stored | 192 | 97% | 6% | 39 of 40 (same_name) | possible |
 | Chester PA | release | stored | 5,998 | 99% | 7% | 413 of 414 (any_name) | links |
@@ -446,11 +497,28 @@ would: lots are taught by other documents, and a release needs its loan.
 | Dallam TX | release | printed_number | 706 | 73% | 32% | 166 of 172 (any_name) | possible |
 | Dallam TX | assignment | printed_number | 77 | 39% | 19% | 13 of 14 (any_name) | possible |
 | Dallam TX | partial release | printed_number | 43 | 77% | 47% | 14 of 14 (same_name) | possible |
+| Fayette TX | release | volume_page | 825 | 39% | 16% | 199 of 200 (any_name) | links |
+| Fayette TX | assignment | volume_page | 147 | 21% | 4% | 3 of 3 (same_name) | possible |
+| Fayette TX | release | instrument_number | 825 | 35% | 16% | 170 of 170 (any_name) | links |
+| Fayette TX | assignment | instrument_number | 147 | 14% | 2% | 2 of 2 (same_name) | possible |
 | Lubbock TX | release | stored | 3,262 | 91% | 7% | 650 of 660 (any_name) | links |
 | Lubbock TX | assignment | stored | 563 | 51% | 4% | 56 of 76 (any_name) | possible |
+| McLennan TX | release | stored | 1,770 | 88% | 14% | 187 of 187 (any_name) | links |
+| McLennan TX | assignment | stored | 246 | 69% | 8% | 19 of 19 (any_name) | possible |
 | Taylor TX | release | printed_number | 2,669 | 31% | 1% | 26 of 28 (any_name) | possible |
 | Williamson TX | assignment | stored | 520 | 65% | 5% | 26 of 26 (any_name) | possible |
+| Iron UT | assignment | stored | 65 | 85% | 9% | 3 of 4 (any_name) | possible |
+| Iron UT | release | stored | 22 | 100% | 9% | no check | possible |
 | Kane UT | release | stored | 59 | 95% | 22% | 17 of 18 (any_name) | possible |
+| Sevier UT | assignment | stored | 25 | 88% | 8% | 2 of 2 (any_name) | possible |
+| Summit UT | release | stored | 178 | 94% | 12% | 1 of 1 (any_name) | possible |
+| Summit UT | assignment | stored | 109 | 51% | 12% | 3 of 4 (any_name) | possible |
+| Tooele UT | release | stored | 82 | 98% | 10% | 8 of 8 (any_name) | possible |
+| Utah UT | release | stored | 9,528 | 99% | 5% | 447 of 450 (any_name) | links |
+| Utah UT | assignment | stored | 511 | 84% | 4% | 18 of 20 (any_name) | possible |
+| Utah UT | partial release | stored | 243 | 67% | 2% | 4 of 4 (any_name) | possible |
+| Benton WA | release | stored | 5,176 | 100% | 9% | 465 of 465 (any_name) | links |
+| Benton WA | assignment | stored | 491 | 81% | 6% | 28 of 28 (any_name) | possible |
 | Island WA | release | stored | 718 | 100% | 4% | 31 of 31 (any_name) | possible |
 | Island WA | assignment | stored | 90 | 100% | 7% | 6 of 6 (any_name) | possible |
 | Jefferson WA | assignment | stored | 60 | 95% | 5% | 11 of 11 (any_name) | possible |

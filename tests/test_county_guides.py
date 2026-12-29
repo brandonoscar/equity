@@ -638,6 +638,32 @@ def test_a_rule_is_checked_on_the_papers_that_only_it_ties(tmp_path: Path) -> No
     assert "street" not in report["alone"]
 
 
+def test_papers_on_two_lots_are_checked_by_themselves(tmp_path: Path) -> None:
+    """The house stands on one lot and a strip of the next. The index prints both lots, and the
+    second one's parcel is the neighbor's."""
+    n = cg.ENOUGH + 10
+    names = [f"TEST{a}{b}, X{b}{a}{a}" for a in "ABCDEFGHIJKLMNOP" for b in "ABCDEFGHIJKLMN"]
+    _part(tmp_path, REC, "instrument", [
+        *(_doc(f"d{i}", f"Elm lot {i} Parcel: {1000 + i}", on="2026-06-01") for i in range(n)),
+        *(_doc(f"m{i}", f"Elm lot {i}", "MORTGAGE", on="2026-06-01") for i in range(n)),
+        *(_doc(f"t{i}", f"Elm lot {i} Elm lot {i + 1}", "MORTGAGE", on="2026-06-01")
+          for i in range(0, 60, 2))])  # fmt: skip
+    for neighbor, want in ((False, "links"), (True, "possible")):
+        owner = [names[i if neighbor or i >= 60 else i - i % 2] for i in range(n)]
+        _roll(tmp_path, [_parcel(str(1000 + i), owner[i]) for i in range(n)])
+        _people(tmp_path, [
+            *((f"d{i}", "grantee", owner[i]) for i in range(n)),
+            *((f"m{i}", "borrower", owner[i]) for i in range(n)),
+            *((f"t{i}", "borrower", owner[i]) for i in range(0, 60, 2))])  # fmt: skip
+        report = _score(tmp_path, _guide([NUMBER, LOT])).report()
+        assert report["several"] == {
+            "printed": {"right": 0, "of": 0, "verdict": "links"},  # the county's own numbers
+            "lot": {"right": 0 if neighbor else 30, "of": 30, "verdict": want}}  # fmt: skip
+        assert report["ties"]["lot"]["MORTGAGE"]["verdict"] == "links"  # on one lot it is right
+        said = [line for line in score.lines(report) if "on several parcels: " in line]
+        assert [line.endswith(", not written") for line in said] == [False, neighbor]
+
+
 def test_a_lot_is_no_better_than_the_number_that_taught_it(tmp_path: Path) -> None:
     """Every printed number leads to the neighbour. The lots learned from it agree with it."""
     n = cg.ENOUGH + 10
@@ -893,6 +919,29 @@ def test_lots_are_written_once_the_owner_has_approved_them(tmp_path: Path, confi
     (config / cg.LOT_RULE).write_text("approved: yes\n")  # a word is no day
     with pytest.raises(cg.GuideError, match="must be a day"):
         cg.lots_approved()
+
+
+def test_several_parcels_are_written_only_where_that_was_right(
+        tmp_path: Path, config: Path) -> None:  # fmt: skip
+    lake = tmp_path / "lake"
+    _roll(lake, [_parcel("1"), _parcel("2")])
+    _part(lake, REC, "instrument", [
+        _doc("a", "Elm lot 7 Parcel: 1"), _doc("b", "Elm lot 8 Parcel: 2"), _doc("c", "Elm lot 7"),
+        _doc("lots", "Elm lot 7 Elm lot 8"), _doc("nos", "Parcel: 1 Parcel: 2")])  # fmt: skip
+    (config / cg.LOT_RULE).write_text("approved: 2027-01-04\n")
+    ties = {"printed": {"DEED": PASSED}, "lot": {"DEED": PASSED}}
+
+    def written(several: dict[str, Any]) -> list[str]:
+        _write_guide(config, [NUMBER, LOT], measured={"ties": ties, "several": several})
+        _run(lake)
+        return sorted(str(r[0]) for r in _links(lake))
+
+    one = ["a", "b", "c"]
+    assert written({}) == [*one, "nos", "nos"]  # never checked: numbers yes, lots no
+    assert written({"lot": PASSED}) == [*one, "lots", "lots", "nos", "nos"]
+    failed = {"verdict": "possible"}
+    assert written({"lot": PASSED, "printed": failed}) == [*one, "lots", "lots"]
+    assert written({"lot": failed, "printed": failed}) == one
 
 
 def test_the_owner_has_not_approved_lots_yet() -> None:

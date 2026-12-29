@@ -772,7 +772,10 @@ The rows of a rule are written for a document type only when the guide's `measur
 at least 98 in 100 of its parcels were right after what chance alone would give is taken off, and no
 check of that size was under 95 and none of 20 or more under 90. The documents that no earlier rule
 ties, the ones a rule adds, are also checked by themselves, and must not fall under the same two
-limits. A county's own printed number that passes on one type is read the same on its others, unless
+limits. A document that the rule ties to several parcels is right when none of them is another owner's:
+a rule that reads a lot writes such documents only when 95 in 100 of 20 or more were right, any other
+rule unless they fall under those limits. A county's own printed number that passes on one type is read
+the same on its others, unless
 they have a check of their own: 150 or more documents, or 20 or more under 95. The figures carry the
 number of the rules they were measured with, and a guide whose rules changed since writes nothing. A
 county with a stored file missing on the machine is not run. A rule that reads a lot out
