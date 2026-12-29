@@ -30,44 +30,66 @@ sql: |
       FROM leads
       WHERE state = $state AND open_debts > 0 AND list_contains($grades, grade)
         AND coalesce(open_debt_amount, 0) >= $min_open_debt_amount
-  ), h AS (
-      SELECT DISTINCT l.lead_id, l.name_key, ip.source_id, ip.instrument_uid,
-             ip.source_id || ':' || ip.party_id AS holder_ref, n.raw_name AS holder_name,
-             ip.role AS holder_role, i.doc_type, i.recorded_on, i.amount
-      FROM l JOIN names n ON n.name_key = l.name_key
-      JOIN sources s ON s.source_id = n.source_id AND s.state = l.state
-      JOIN instrument_parties ip ON ip.source_id = n.source_id AND ip.party_id = n.party_id
-      JOIN instruments i ON i.source_id = ip.source_id AND i.instrument_uid = ip.instrument_uid
-      WHERE n.name_flag IS NULL
-        AND n.source_id NOT IN (SELECT source_id FROM restricted_sources)
-        AND ((list_contains($lender_roles, ip.role)
-              AND i.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST'))
-             OR (list_contains($vendor_roles, ip.role) AND i.doc_type = 'LAND_CONTRACT'))
-  ), r AS (
+  ), st AS MATERIALIZED (
+      SELECT source_id FROM sources
+      WHERE state = $state AND source_id NOT IN (SELECT source_id FROM restricted_sources)
+  ), nm AS MATERIALIZED (
+      SELECT n.source_id, n.party_id, n.raw_name, n.name_key
+      FROM names n
+      WHERE n.source_id IN (SELECT source_id FROM st) AND n.name_flag IS NULL
+        AND n.name_key IN (SELECT name_key FROM l)
+  ), hp AS MATERIALIZED (
+      SELECT ip.source_id, ip.instrument_uid, ip.party_id, ip.role, nm.raw_name, nm.name_key
+      FROM instrument_parties ip
+      JOIN nm ON nm.source_id = ip.source_id AND nm.party_id = ip.party_id
+      WHERE list_contains($lender_roles, ip.role) OR list_contains($vendor_roles, ip.role)
+  ), h AS MATERIALIZED (
+      SELECT DISTINCT l.lead_id, l.name_key, hp.source_id, hp.instrument_uid,
+             hp.source_id || ':' || hp.party_id AS holder_ref, hp.raw_name AS holder_name,
+             hp.role AS holder_role, i.doc_type, i.recorded_on, i.amount
+      FROM instruments i
+      JOIN hp ON hp.source_id = i.source_id AND hp.instrument_uid = i.instrument_uid
+      JOIN l ON l.name_key = hp.name_key
+      WHERE (list_contains($lender_roles, hp.role)
+             AND i.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST'))
+         OR (list_contains($vendor_roles, hp.role) AND i.doc_type = 'LAND_CONTRACT')
+  ), hx AS MATERIALIZED (
+      SELECT DISTINCT x.source_id, x.instrument_uid, x.parcel_uid
+      FROM instrument_parcels x
+      WHERE (x.source_id, x.instrument_uid) IN (SELECT (source_id, instrument_uid) FROM h)
+  ), pl AS (
+      SELECT source_id, instrument_uid, list(parcel_uid ORDER BY parcel_uid) AS parcel_uids
+      FROM hx GROUP BY source_id, instrument_uid
+  ), hw AS MATERIALIZED (
+      SELECT DISTINCT w.source_id, w.party_id, w.parcel_uid
+      FROM owners w WHERE w.parcel_uid IN (SELECT parcel_uid FROM hx)
+  ), own AS (
+      SELECT DISTINCT hw.parcel_uid, n.name_key
+      FROM names n JOIN hw ON hw.source_id = n.source_id AND hw.party_id = n.party_id
+      WHERE n.name_key IN (SELECT name_key FROM h)
+  ), o AS MATERIALIZED (
       SELECT h.*,
              EXISTS (SELECT 1 FROM instrument_refs x WHERE x.source_id = h.source_id
                      AND x.to_uid = h.instrument_uid
                      AND x.ref_type IN ('releases', 'satisfies_judgment')) AS released,
-             (SELECT list(DISTINCT x.parcel_uid ORDER BY x.parcel_uid) FROM instrument_parcels x
-               WHERE x.source_id = h.source_id AND x.instrument_uid = h.instrument_uid)
-               AS parcel_uids
-      FROM h
-  ), o AS (
-      SELECT r.*, coalesce((
-          SELECT bool_or(n.name_key = r.name_key) FROM owners w
-          JOIN names n ON n.source_id = w.source_id AND n.party_id = w.party_id
-          WHERE list_contains(r.parcel_uids, w.parcel_uid)), false) AS debtor_name_owns_parcel
-      FROM r
-  ), d AS (
-      SELECT ip.source_id, ip.instrument_uid,
-             list(DISTINCT n.raw_name ORDER BY n.raw_name) AS obligor_names,
-             list(DISTINCT ip.source_id || ':' || ip.party_id
-                  ORDER BY ip.source_id || ':' || ip.party_id) AS obligor_refs
-      FROM instrument_parties ip JOIN names n
-        ON n.source_id = ip.source_id AND n.party_id = ip.party_id
+             pl.parcel_uids,
+             EXISTS (SELECT 1 FROM hx JOIN own ON own.parcel_uid = hx.parcel_uid
+                     WHERE hx.source_id = h.source_id AND hx.instrument_uid = h.instrument_uid
+                       AND own.name_key = h.name_key) AS debtor_name_owns_parcel
+      FROM h LEFT JOIN pl ON pl.source_id = h.source_id
+                         AND pl.instrument_uid = h.instrument_uid
+  ), dp AS MATERIALIZED (
+      SELECT ip.source_id, ip.instrument_uid, ip.party_id
+      FROM instrument_parties ip
       WHERE ip.role IN ('borrower', 'grantee', 'mortgagor', 'debtor')
-        AND (ip.source_id, ip.instrument_uid) IN (SELECT (source_id, instrument_uid) FROM o)
-      GROUP BY ip.source_id, ip.instrument_uid
+        AND (ip.source_id, ip.instrument_uid) IN (SELECT (source_id, instrument_uid) FROM h)
+  ), d AS (
+      SELECT dp.source_id, dp.instrument_uid,
+             list(DISTINCT n.raw_name ORDER BY n.raw_name) AS obligor_names,
+             list(DISTINCT dp.source_id || ':' || dp.party_id
+                  ORDER BY dp.source_id || ':' || dp.party_id) AS obligor_refs
+      FROM names n JOIN dp ON n.source_id = dp.source_id AND n.party_id = dp.party_id
+      GROUP BY dp.source_id, dp.instrument_uid
   )
   SELECT l.lead_id, l.grade, l.debtor_name, l.name_key, l.open_debts, l.open_debt_amount,
          l.debtor_refs, o.holder_ref, o.holder_name, o.holder_role,
