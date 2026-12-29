@@ -735,6 +735,16 @@ the list row: more than one is stated, never resolved). No fuzzy or partial name
 a list row with no link may be recorded under another name or amount, or where no index with
 amounts is loaded.
 
+### Recorded mortgage ↔ parcel by its printed lot (`instrument_parcel`, `equity.lot_links`)
+Rule `lot_link.one_property` v1, for the counties `config/parcel_lots.yaml` marks `tie`, written to
+`data/lake/<recorder source>/instrument_parcel/lot_links.parquet` with `method` `legal_desc_rule`: a
+current MORTGAGE or DEED_OF_TRUST with no parcel of its own, whose legal description is read in full
+(`equity.legal_lots`; subdivision names learned from deeds tied by book and page) and can mean
+exactly one parcel of the county's roll. Every part prints a known subdivision and a lot, four lots
+at most, and the parcel's own number holds one of them and the block when one is printed.
+`evidence` holds `label` (`linked by rule`: worked out, never printed on the record), the rule, and
+the subdivisions, blocks and lots read. How often it is right: `docs/mortgage_search.md`.
+
 ### Recorded deed ↔ parcel by book and page (`instrument_parcel`, `equity.deed_links`)
 Rule `deed_link.book_page` v1 (`config/deed_links.yaml`), written to
 `data/lake/<recorder source>/instrument_parcel/deed_links.parquet` with `method`
