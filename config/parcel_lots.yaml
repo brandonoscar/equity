@@ -1,0 +1,50 @@
+# Counties whose parcel numbers hold the lot, and the recorder source whose legal descriptions
+# print it (equity.legal_lots). Each field is [first digit, digits] of the parcel number after
+# the county's FIPS code, punctuation dropped and letters kept. Add a county only after measuring
+# it the way docs/mortgage_search.md does.
+#   section       the section, the township and the range, in that order
+#   subdivision   everything up to and including the subdivision
+#   block, lot    a list: each way to read the field. Where the last digit can be a suffix or part
+#                 of the number (0120 is lot 12, 1204 is lot 1204) both are listed, and either fits
+#   tie           (optional) true: equity.lot_links ties a mortgage that can mean one property only.
+#                 Mark a county after measuring how often that one is right (the same doc).
+# A county answers only once its recorder has documents tied to a parcel (the parcel number on the
+# index, or equity.deed_links): those teach the subdivision names.
+counties:
+  "12061":  # Indian River FL
+    source_id: fl.indian_river.recorder_index
+    section: [[0, 2], [2, 2], [4, 2]]
+    subdivision: [0, 11]
+    block: [[11, 3]]
+    lot: [[15, 5]]
+  "12093":  # Okeechobee FL
+    source_id: fl.okeechobee.recorder_index
+    section: [[1, 2], [3, 2], [5, 2]]
+    subdivision: [0, 11]
+    block: [[11, 5], [11, 4]]
+    lot: [[16, 4], [16, 3]]
+  "12055":  # Highlands FL
+    source_id: fl.highlands.recorder_index
+    section: [[1, 2], [3, 2], [5, 2]]
+    subdivision: [0, 10]
+    block: [[10, 4], [10, 3]]
+    lot: [[14, 4], [14, 3]]
+  "12131":  # Walton FL: 36-3S-21-..., the township's letter is a digit place
+    source_id: fl.walton.recorder_index
+    section: [[0, 2], [2, 1], [4, 2]]
+    subdivision: [0, 11]
+    block: [[11, 3]]
+    lot: [[14, 4], [14, 3]]
+  "12017":  # Citrus FL: 17E18S10..., the range comes first
+    source_id: fl.citrus.recorder_index
+    section: [[6, 2], [3, 2], [0, 2]]
+    subdivision: [0, 12]
+    block: [[12, 5], [12, 4]]
+    lot: [[17, 4], [17, 3]]
+  "12053":  # Hernando FL: R09 423 19 ..., the township is the last two of three digits
+    source_id: fl.hernando.or
+    tie: true  # right 99.5% of the time beside the buyer's own deed
+    section: [[1, 2], [4, 2], [6, 2]]
+    subdivision: [0, 12]
+    block: [[12, 4], [12, 3]]
+    lot: [[16, 4], [16, 3]]

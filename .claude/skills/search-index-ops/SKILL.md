@@ -13,7 +13,8 @@ description: Build, refresh, compact, benchmark, export and pull the equity sear
 | After any build | `uv run python -m equity.search_index compact` | sorts lookup tables (3x faster), stores the `STORED_VIEWS`, leads and judgments, and the row locators the keyed lookups use (`--only locators` just those) |
 | Re-sort or rebuild one table | `uv run python -m equity.search_index compact --only addresses` | `--only word_edits` rebuilds the one-edit word table from `word_sounds` |
 | Measure | `uv run python -m equity.search --bench 60` | name/record recall, as written and with one typo, p50/p95 |
-| Share | `uv run python -m equity.search_index export` | sorted Parquet parts under `_search_index/` in the lake bucket |
+| Share | `uv run python -m equity.search_index export` | sorted Parquet parts in a new folder under `_search_index/` in the lake bucket, the manifest switched last; refused when the shared index has sources or rows this one lost (`--accept-losses` only on the owner's word). Never delete the last export's folder unasked |
+| Rows a removed source left | `uv run python -m equity.search_index leftovers` | read-only |
 | Status | `uv run python -m equity.search_index status` | read-only |
 
 - One writer at a time (DuckDB): while build/compact runs, MCP queries wait or fail on the

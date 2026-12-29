@@ -650,3 +650,46 @@ def test_a_rolling_plan_appends_newly_listed_partitions(
     out = tmp_path / "lake" / "test.tiny"
     assert json.loads((out / "_plan.json").read_text()) == [{"ids": "1"}, {"ids": "2,3"}]
     assert sorted(p.name for p in (out / "_parts").glob("*.json")) == ["00000.json", "00001.json"]
+
+
+def test_build_refuses_when_storage_holds_days_this_copy_lacks(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    from equity import lake_sync
+
+    from .test_lake_sync import FakeBucket, fuller_stored_build
+
+    bucket = FakeBucket()
+    lake_dir = fuller_stored_build(bucket, tmp_path)
+    monkeypatch.setattr(lake, "LAKE", lake_dir)
+    real = lake_sync.Store
+    monkeypatch.setattr(lake_sync, "Store", lambda **kw: real(**{**kw, "transport": bucket,
+                        "sleep": lambda s: None, "log": lambda m: None}))  # fmt: skip
+    built: list[str] = []
+    monkeypatch.setattr(lake, "build", lambda sid: built.append(sid) or {})
+    assert lake.main(["build", "cc.recorder"]) == 3
+    assert "storage holds 2 finished parts this copy lacks" in capsys.readouterr().err
+    assert built == []  # nothing fetched
+    # A refresh rebuilding the source whole is meant to be behind storage.
+    (lake_dir / "cc.recorder" / lake_sync.UNACCEPTED).write_text("rebuild")
+    assert lake.main(["build", "cc.recorder"]) == 0 and built == ["cc.recorder"]
+    (lake_dir / "cc.recorder" / lake_sync.UNACCEPTED).unlink()
+    assert lake.main(["build", "cc.recorder", "--no-storage-check"]) == 0
+    assert built == ["cc.recorder", "cc.recorder"]
+
+
+def test_build_goes_on_when_storage_cannot_be_reached(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    from equity import lake_sync
+
+    monkeypatch.setattr(lake, "LAKE", tmp_path)
+
+    def down(*a: object, **kw: object) -> bytes:
+        raise OSError("no network")
+
+    real = lake_sync.Store
+    monkeypatch.setattr(lake_sync, "Store", lambda **kw: real(**{**kw, "transport": down,
+                        "sleep": lambda s: None, "log": lambda m: None}))  # fmt: skip
+    assert lake.storage_ahead("cc.recorder") == []
+    assert "could not ask storage" in capsys.readouterr().err

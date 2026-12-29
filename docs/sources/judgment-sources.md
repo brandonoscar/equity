@@ -272,9 +272,10 @@ Checked 2026-12-01 [LIVE]. Built as `us.courtlistener.dockets`
 - **Wiring:** the dockets' defendants become debtors of the FJC judgment with the same
   `court_id` and `case_number_norm` (resolve.py `DOCKET_NAME_SOURCES`, part of every run's
   `FEDERAL_COURTS`). The IDB's own cut names stay as debtors too.
-- **Left for a workflow run:** the full lake load (the stream is 5.1 GB; partitions by
-  docket year). Judgments only in the FJC's own file (terminated after the IDB copy stops)
-  get names only where that manual file is present when the dockets source is built.
+- **Loaded** in full, then on 2026-12-28 the dockets of judgments only in the FJC's own file were
+  added (18,044; judgments after June 2021 with a docket went from 46 to 17,781 of 17,792). A
+  rebuild takes those judgments from the manual file or, without it, from the lake's copy.
+  `plan-new` (module docstring) adds missing dockets without touching a stored part.
 
 ## Federal: registrations of judgments in another district (CourtListener dockets)
 
