@@ -1,0 +1,45 @@
+source_id: or.harney.parcels
+state: OR
+# Harney County (OR) ArcGIS Online item '02_arcgis_online_Address_and_Tax_Lots' (owner
+# harneycounty, the County's GIS org, contact harneygis@co.harney.or.us), layer 1 'Tax Lot'
+# (10,974 rows on 2026-12-18, rows created 2026-10-14; Accnum on every row, OWNER on 10,945):
+# taxlot polygons joined to the Assessor's account roll: owner, mailing address, situs, real
+# market and assessed values, property class, zoning. One row per taxlot, so an account that
+# spans several taxlots repeats (up to 32 rows); its rows carry the same account values, and
+# the lowest OBJECTID row is used.
+# Situs is filled on 3,825 rows (the rest are rural lots with no assigned address).
+# AGENT (91 rows) and IN_CARE_OF (1,191) are not mapped. Building fields (YEAR_BUILT,
+# EFFECTIVE_YEAR_BUILT, TOTAL_SQFT, IMPR_DESCRIPTION) describe one improvement per row, not
+# the account, and are not mapped.
+layer_url: https://services3.arcgis.com/e3KSI9Py4B7m3xu6/arcgis/rest/services/02_arcgis_online_Address_and_Tax_Lots/FeatureServer/1
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "025"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: Accnum      # tax account (48073); MapTaxlot '41S35E200000700' is the map/taxlot
+  owner1: OWNER
+  mail_line1: M_ADDRESS
+  mail_city: M_CITY
+  mail_state: M_STATE
+  mail_zip: M_ZIP
+  situs_line1: [HOUSE_NUMBER, STREET_NAME, STREET_TYPE, DIRECTION, UNIT_NUMBER]  # DIRECTION is a post-direction
+  situs_city: CITY
+  situs_state: STATE
+  situs_zip: ZIP
+  land_value: RMV_LAND
+  bldg_value: RMV_IMPR
+  total_value: RMV_TOTAL
+  assessed_value: AV_TOTAL
+  land_use_code: PROPERTY_CLASS
+  zoning: PLAN_ZONE
+extra_pii: [AGENT, IN_CARE_OF, SITUS]
+value_basis: "RMV_LAND / RMV_IMPR / RMV_TOTAL = Assessor's real market value of land, improvements and total (RMV_LAND + RMV_IMPR = RMV_TOTAL on sampled rows); AV_TOTAL = Oregon assessed value, the taxable basis (AV_LAND + AV_IMPR on sampled rows; for specially assessed farm or forest land AV_LAND is the special-assessment value; the layer does not document the fields). MAX_AV, MAX_SAV, SPECIAL_AV, AV_LAND, AV_IMPR, M5, RMV and the E_* exception values are not mapped. No roll-year field: the rows were loaded 2026-10-14 (CreationDate), after Oregon's 2026-27 roll is certified, but the layer does not say so, so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. TITLE_NUMBER (manufactured-structure title) is not mapped; no deed fields."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=49be46fb5959412c93557b9cea204eb8
+  summary: "Harney County (OR) GIS's ArcGIS Online organization (org 'Harney County', item owner harneycounty), public hosted feature service, no login, token or fee. Item description 'Harney County 2016'; licenseInfo and accessInformation empty (read 2026-12-18); no resale, redistribution, mailing-list or automated-access clause. The County's website (harneycountyor.gov/maps-gis) answered HTTP 403 from a Sucuri firewall on 2026-12-18, so any terms posted there are unread; nothing was fetched from that site. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

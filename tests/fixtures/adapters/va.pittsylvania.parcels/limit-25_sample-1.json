@@ -1,0 +1,231 @@
+{
+ "attributes": [
+  {
+   "ASSESSED_G": "1326-63-7845",
+   "Current_Owner_1": "TESTOWNER 071A7C",
+   "Current_Owner_Address": "2026 TEST ST",
+   "OBJECTID": 13010068,
+   "PC_ZONE_CODE": "R-1",
+   "Parcel_Class_Code": "2",
+   "Property_Address": null
+  },
+  {
+   "ASSESSED_G": "1326-63-9873",
+   "Current_Owner_1": "TESTOWNER 071A7C",
+   "Current_Owner_Address": "2026 TEST ST",
+   "OBJECTID": 13010069,
+   "PC_ZONE_CODE": "R-1",
+   "Parcel_Class_Code": "2",
+   "Property_Address": null
+  },
+  {
+   "ASSESSED_G": "1326-64-7606",
+   "Current_Owner_1": "TESTOWNER D3D632",
+   "Current_Owner_Address": "2256 TEST ST",
+   "OBJECTID": 13010070,
+   "PC_ZONE_CODE": "A-1",
+   "Parcel_Class_Code": "2",
+   "Property_Address": "4122 TEST ST"
+  },
+  {
+   "ASSESSED_G": "1326-64-9202",
+   "Current_Owner_1": null,
+   "Current_Owner_Address": null,
+   "OBJECTID": 13010071,
+   "PC_ZONE_CODE": "A-1",
+   "Parcel_Class_Code": null,
+   "Property_Address": null
+  },
+  {
+   "ASSESSED_G": "1326-74-0562",
+   "Current_Owner_1": "TESTOWNER 94956F",
+   "Current_Owner_Address": "2026 TEST ST",
+   "OBJECTID": 13010072,
+   "PC_ZONE_CODE": "A-1",
+   "Parcel_Class_Code": "2",
+   "Property_Address": null
+  },
+  {
+   "ASSESSED_G": "1326-74-0681",
+   "Current_Owner_1": "TESTOWNER D9EF4D",
+   "Current_Owner_Address": "8512 TEST ST",
+   "OBJECTID": 13010073,
+   "PC_ZONE_CODE": "A-1",
+   "Parcel_Class_Code": "5",
+   "Property_Address": "775 TEST ST"
+  },
+  {
+   "ASSESSED_G": "1326-77-6632",
+   "Current_Owner_1": "TESTOWNER D9EF4D",
+   "Current_Owner_Address": "8512 TEST ST",
+   "OBJECTID": 13010074,
+   "PC_ZONE_CODE": "A-1",
+   "Parcel_Class_Code": "6",
+   "Property_Address": "3801 TEST ST"
+  },
+  {
+   "ASSESSED_G": "1326-83-0485",
+   "Current_Owner_1": "TESTOWNER FE245C LLC",
+   "Current_Owner_Address": "3069 TEST ST",
+   "OBJECTID": 13010075,
+   "PC_ZONE_CODE": "A-1",
+   "Parcel_Class_Code": "5",
+   "Property_Address": null
+  },
+  {
+   "ASSESSED_G": "1326-84-0133",
+   "Current_Owner_1": "TESTOWNER 846D8E",
+   "Current_Owner_Address": "2941 TEST ST",
+   "OBJECTID": 13010076,
+   "PC_ZONE_CODE": "A-1",
+   "Parcel_Class_Code": "2",
+   "Property_Address": "6730 TEST ST"
+  },
+  {
+   "ASSESSED_G": "1326-84-2198",
+   "Current_Owner_1": "TESTOWNER 955E12",
+   "Current_Owner_Address": "6122 TEST ST",
+   "OBJECTID": 13010077,
+   "PC_ZONE_CODE": "A-1",
+   "Parcel_Class_Code": "2",
+   "Property_Address": "4871 TEST ST"
+  },
+  {
+   "ASSESSED_G": "1326-84-5285",
+   "Current_Owner_1": "TESTOWNER 227A0D",
+   "Current_Owner_Address": "7437 TEST ST",
+   "OBJECTID": 13010078,
+   "PC_ZONE_CODE": "A-1",
+   "Parcel_Class_Code": "2",
+   "Property_Address": null
+  },
+  {
+   "ASSESSED_G": "1326-84-8279",
+   "Current_Owner_1": "TESTOWNER 227A0D",
+   "Current_Owner_Address": "7437 TEST ST",
+   "OBJECTID": 13010079,
+   "PC_ZONE_CODE": "A-1",
+   "Parcel_Class_Code": "2",
+   "Property_Address": null
+  },
+  {
+   "ASSESSED_G": "1326-84-8500",
+   "Current_Owner_1": "TESTOWNER BFE844",
+   "Current_Owner_Address": "3102 TEST ST",
+   "OBJECTID": 13010080,
+   "PC_ZONE_CODE": "A-1",
+   "Parcel_Class_Code": "2",
+   "Property_Address": null
+  },
+  {
+   "ASSESSED_G": "1326-85-2611",
+   "Current_Owner_1": "TESTOWNER 227A0D",
+   "Current_Owner_Address": "7437 TEST ST",
+   "OBJECTID": 13010081,
+   "PC_ZONE_CODE": "A-1",
+   "Parcel_Class_Code": "5",
+   "Property_Address": null
+  },
+  {
+   "ASSESSED_G": "1326-89-6271",
+   "Current_Owner_1": "TESTOWNER 4919BC",
+   "Current_Owner_Address": "1209 TEST ST",
+   "OBJECTID": 13010082,
+   "PC_ZONE_CODE": "A-1",
+   "Parcel_Class_Code": "5",
+   "Property_Address": null
+  },
+  {
+   "ASSESSED_G": "1326-93-1945",
+   "Current_Owner_1": "TESTOWNER F0F2BD",
+   "Current_Owner_Address": "814 TEST ST",
+   "OBJECTID": 13010083,
+   "PC_ZONE_CODE": "R-1",
+   "Parcel_Class_Code": "2",
+   "Property_Address": "9019 TEST ST"
+  },
+  {
+   "ASSESSED_G": "1326-94-0406",
+   "Current_Owner_1": "TESTOWNER BB7E36",
+   "Current_Owner_Address": "9081 TEST ST",
+   "OBJECTID": 13010084,
+   "PC_ZONE_CODE": "A-1",
+   "Parcel_Class_Code": "2",
+   "Property_Address": "1297 TEST ST"
+  },
+  {
+   "ASSESSED_G": "1326-94-2433",
+   "Current_Owner_1": "TESTOWNER A50036",
+   "Current_Owner_Address": "6662 TEST ST",
+   "OBJECTID": 13010085,
+   "PC_ZONE_CODE": "A-1",
+   "Parcel_Class_Code": "2",
+   "Property_Address": null
+  },
+  {
+   "ASSESSED_G": "1326-94-5448",
+   "Current_Owner_1": "TESTOWNER A50036",
+   "Current_Owner_Address": "6662 TEST ST",
+   "OBJECTID": 13010086,
+   "PC_ZONE_CODE": "A-1",
+   "Parcel_Class_Code": "2",
+   "Property_Address": "433 TEST ST"
+  },
+  {
+   "ASSESSED_G": "1326-94-6396",
+   "Current_Owner_1": "TESTOWNER A50036",
+   "Current_Owner_Address": "6662 TEST ST",
+   "OBJECTID": 13010087,
+   "PC_ZONE_CODE": "A-1",
+   "Parcel_Class_Code": "2",
+   "Property_Address": null
+  },
+  {
+   "ASSESSED_G": "1326-95-2531",
+   "Current_Owner_1": "TESTOWNER 227A0D",
+   "Current_Owner_Address": "7437 TEST ST",
+   "OBJECTID": 13010088,
+   "PC_ZONE_CODE": "A-1",
+   "Parcel_Class_Code": "5",
+   "Property_Address": null
+  },
+  {
+   "ASSESSED_G": "1326-96-3975",
+   "Current_Owner_1": "TESTOWNER 4D7F38",
+   "Current_Owner_Address": "5000 TEST ST",
+   "OBJECTID": 13010089,
+   "PC_ZONE_CODE": "R-1",
+   "Parcel_Class_Code": "2",
+   "Property_Address": null
+  },
+  {
+   "ASSESSED_G": "1326-97-2898",
+   "Current_Owner_1": "TESTOWNER E54226",
+   "Current_Owner_Address": "7971 TEST ST",
+   "OBJECTID": 13010090,
+   "PC_ZONE_CODE": "A-1",
+   "Parcel_Class_Code": "2",
+   "Property_Address": "4193 TEST ST"
+  },
+  {
+   "ASSESSED_G": "1326-97-6525",
+   "Current_Owner_1": "TESTOWNER 0BEA2E",
+   "Current_Owner_Address": "8919 TEST ST",
+   "OBJECTID": 13010091,
+   "PC_ZONE_CODE": "A-1",
+   "Parcel_Class_Code": "5",
+   "Property_Address": "8951 TEST ST"
+  },
+  {
+   "ASSESSED_G": "1326-97-7474",
+   "Current_Owner_1": "TESTOWNER 2E8C70",
+   "Current_Owner_Address": "8820 TEST ST",
+   "OBJECTID": 13010092,
+   "PC_ZONE_CODE": "A-1",
+   "Parcel_Class_Code": "2",
+   "Property_Address": "5981 TEST ST"
+  }
+ ],
+ "layer": "https://services2.arcgis.com/mTpBDvIjv8OhMDVd/arcgis/rest/services/Assessed_Parcels/FeatureServer/4",
+ "where": "1=1"
+}
