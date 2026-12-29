@@ -8,12 +8,12 @@ from typing import Any, cast
 
 import duckdb
 import pytest
-from tests.test_lake_sync import FakeBucket
 
 from equity.adapters.base import Adapter
 from equity.adapters.recorder_platform import ChallengeError
 from equity.lake_sync import BUNDLE, Store
 from equity.quality import repair_days as r
+from tests.test_lake_sync import FakeBucket
 
 SID = "xx.test.recorder_index"
 STAMP = "20261228T230000Z"
