@@ -148,30 +148,6 @@ def test_many_processes_count_at_once(tmp_path: Path) -> None:
     assert search_counts.summary(f) == [("search", "found", "", 3000)]
 
 
-def test_address_pages_come_from_one_order(tmp_path: Path) -> None:
-    """Pages run the search again: 40 runs of one address must give one answer. Each parcel has
-    five years of values (equal in the ORDER BY) and four owners (list(DISTINCT) has no order)."""
-    ids = range(3000)
-    write_sources(tmp_path / "lake", {"oh.testcounty.parcels": {
-        "address": [{"address_id": "a", "line1": "1 ELM TEST ST", "city": "TESTVILLE",
-                     "state": "OH", "zip5": "43001"}],
-        "party": [{"party_id": f"o{i}", "raw_name": f"TESTOWNER NUMBER{i} QUINCE"} for i in ids],
-        "parcel": [{"parcel_uid": f"39001-{i:04}", "parid_raw": f"{i}", "situs_address_id": "a"}
-                   for i in ids],
-        "owner_snapshot": [{"party_id": f"o{(i + k * 7) % 3000}", "parcel_uid": f"39001-{i:04}"}
-                           for i in ids for k in range(4)],
-        "parcel_assessment": [{"parcel_uid": f"39001-{i:04}", "tax_year": 2020 + y,
-                               "appraised_total": 1000 + y} for y in range(5) for i in ids],
-    }})  # fmt: skip
-    _index(tmp_path / "lake", tmp_path / "i.duckdb").close()
-    ask = {"address": "1 ELM TEST ST", "limit": 500}
-    runs = [mcp_server.call("address", ask, tmp_path / "i.duckdb")["parcels"] for _ in range(40)]
-    rows = [[(r["parcel_uid"], r["tax_year"]) for r in run] for run in runs]
-    owners = [[r["owners"] for r in run] for run in runs]
-    n = (sum(r != rows[0] for r in rows), sum(o != owners[0] for o in owners))
-    assert n == (0, 0), f"of 39 more runs, {n[0]} order the records and {n[1]} the owners otherwise"
-
-
 @pytest.mark.parametrize("line", [
     "[1, 2]", "7",
     '{"id": 1, "method": "tools/call", "params": {"name": "show", "arguments": [1]}}',

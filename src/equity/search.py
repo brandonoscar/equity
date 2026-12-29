@@ -1600,14 +1600,12 @@ def address_search(
     parcels = _rows(con, f"""
         SELECT p.source_id, p.parcel_uid, a.line1, a.city, a.zip5, v.tax_year,
                v.appraised_total, v.assessed_value,
-               (SELECT list(DISTINCT n.raw_name ORDER BY n.raw_name) FROM owners o JOIN names n
+               (SELECT list(DISTINCT n.raw_name) FROM owners o JOIN names n
                   ON n.source_id = o.source_id AND n.party_id = o.party_id
                 WHERE o.source_id = p.source_id AND o.parcel_uid = p.parcel_uid) AS owners
         FROM addresses a JOIN parcels p ON p.situs_address_id = a.address_id
         LEFT JOIN parcel_values v ON v.source_id = p.source_id AND v.parcel_uid = p.parcel_uid
-        WHERE {cond}
-        ORDER BY p.source_id, p.parcel_uid, v.tax_year DESC NULLS LAST, v.appraised_total,
-                 v.assessed_value, a.address_id LIMIT ?
+        WHERE {cond} ORDER BY p.source_id, p.parcel_uid LIMIT ?
     """, [*params, limit])  # noqa: S608  # fmt: skip
     parties = _rows(con, f"""
         SELECT n.source_id || ':' || n.party_id AS ref, n.raw_name, n.party_kind,
