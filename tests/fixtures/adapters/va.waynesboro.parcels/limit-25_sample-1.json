@@ -1,0 +1,281 @@
+{
+ "attributes": [
+  {
+   "MailingAd1": "TESTOWNER D6911B",
+   "MailingAd2": " ",
+   "MailingCty": "WAYNESBORO",
+   "MailingSt": "VA",
+   "MailingZip": "22980",
+   "OBJECTID_1": 1,
+   "OwnerName": "TESTOWNER 84B7E3",
+   "ParcelId": "54-7-5-25",
+   "ParcelType": "RI"
+  },
+  {
+   "MailingAd1": "TESTOWNER D6911B",
+   "MailingAd2": " ",
+   "MailingCty": "WAYNESBORO",
+   "MailingSt": "VA",
+   "MailingZip": "22980",
+   "OBJECTID_1": 2,
+   "OwnerName": "TESTOWNER 84B7E3",
+   "ParcelId": "54-7-5-26",
+   "ParcelType": "RI"
+  },
+  {
+   "MailingAd1": "TESTOWNER D6911B",
+   "MailingAd2": " ",
+   "MailingCty": "WAYNESBORO",
+   "MailingSt": "VA",
+   "MailingZip": "22980",
+   "OBJECTID_1": 3,
+   "OwnerName": "TESTOWNER 84B7E3",
+   "ParcelId": "54-7-5-24",
+   "ParcelType": "RI"
+  },
+  {
+   "MailingAd1": "TESTOWNER D6911B",
+   "MailingAd2": " ",
+   "MailingCty": "WAYNESBORO",
+   "MailingSt": "VA",
+   "MailingZip": "22980",
+   "OBJECTID_1": 4,
+   "OwnerName": "TESTOWNER 84B7E3",
+   "ParcelId": "54-7-5-23",
+   "ParcelType": "RI"
+  },
+  {
+   "MailingAd1": "TESTOWNER ABF7A9",
+   "MailingAd2": " ",
+   "MailingCty": "WAYNESBORO",
+   "MailingSt": "VA",
+   "MailingZip": "22980",
+   "OBJECTID_1": 5,
+   "OwnerName": "TESTOWNER 4D46AE CO",
+   "ParcelId": "45-3-41C",
+   "ParcelType": "CI"
+  },
+  {
+   "MailingAd1": "TESTOWNER ABF7A9",
+   "MailingAd2": " ",
+   "MailingCty": "WAYNESBORO",
+   "MailingSt": "VA",
+   "MailingZip": "22980",
+   "OBJECTID_1": 6,
+   "OwnerName": "TESTOWNER 4D46AE CO",
+   "ParcelId": "45-3-41B",
+   "ParcelType": "CI"
+  },
+  {
+   "MailingAd1": "TESTOWNER ABF7A9",
+   "MailingAd2": " ",
+   "MailingCty": "WAYNESBORO",
+   "MailingSt": "VA",
+   "MailingZip": "22980",
+   "OBJECTID_1": 7,
+   "OwnerName": "TESTOWNER 4D46AE CO",
+   "ParcelId": "45-3-42",
+   "ParcelType": "CI"
+  },
+  {
+   "MailingAd1": "TESTOWNER ABF7A9",
+   "MailingAd2": " ",
+   "MailingCty": "WAYNESBORO",
+   "MailingSt": "VA",
+   "MailingZip": "22980",
+   "OBJECTID_1": 8,
+   "OwnerName": "TESTOWNER 4D46AE CO",
+   "ParcelId": "45-3-42B",
+   "ParcelType": "CI"
+  },
+  {
+   "MailingAd1": "TESTOWNER ABF7A9",
+   "MailingAd2": " ",
+   "MailingCty": "WAYNESBORO",
+   "MailingSt": "VA",
+   "MailingZip": "22980",
+   "OBJECTID_1": 9,
+   "OwnerName": "TESTOWNER 4D46AE CO",
+   "ParcelId": "45-3-41",
+   "ParcelType": "CI"
+  },
+  {
+   "MailingAd1": "TESTOWNER 7A2A08",
+   "MailingAd2": " ",
+   "MailingCty": "WAYNESBORO",
+   "MailingSt": "VA",
+   "MailingZip": "22980",
+   "OBJECTID_1": 10,
+   "OwnerName": "TESTOWNER F265E9",
+   "ParcelId": "24-9-82",
+   "ParcelType": "RI"
+  },
+  {
+   "MailingAd1": "TESTOWNER D1CB85",
+   "MailingAd2": " ",
+   "MailingCty": "WAYNESBORO",
+   "MailingSt": "VA",
+   "MailingZip": "22980",
+   "OBJECTID_1": 11,
+   "OwnerName": "TESTOWNER 3D221A",
+   "ParcelId": "24-9-83",
+   "ParcelType": "RI"
+  },
+  {
+   "MailingAd1": "TESTOWNER F9038A",
+   "MailingAd2": " ",
+   "MailingCty": "RICHMOND",
+   "MailingSt": "VA",
+   "MailingZip": "23223",
+   "OBJECTID_1": 12,
+   "OwnerName": "TESTOWNER 5C22EE LLC",
+   "ParcelId": "24-9-84",
+   "ParcelType": "CI"
+  },
+  {
+   "MailingAd1": "TESTOWNER F9038A",
+   "MailingAd2": " ",
+   "MailingCty": "RICHMOND",
+   "MailingSt": "VA",
+   "MailingZip": "23223",
+   "OBJECTID_1": 13,
+   "OwnerName": "TESTOWNER 5C22EE LLC",
+   "ParcelId": "24-9-85",
+   "ParcelType": "CI"
+  },
+  {
+   "MailingAd1": "TESTOWNER 6E7ABD",
+   "MailingAd2": " ",
+   "MailingCty": "WAYNESBORO",
+   "MailingSt": "VA",
+   "MailingZip": "22980",
+   "OBJECTID_1": 14,
+   "OwnerName": "TESTOWNER F49DDB",
+   "ParcelId": "24-9-86",
+   "ParcelType": "RI"
+  },
+  {
+   "MailingAd1": "TESTOWNER 543F50",
+   "MailingAd2": " ",
+   "MailingCty": "WAYNESBORO",
+   "MailingSt": "VA",
+   "MailingZip": "22980",
+   "OBJECTID_1": 15,
+   "OwnerName": "TESTOWNER 77CCD2 LLC",
+   "ParcelId": "24-9-87",
+   "ParcelType": "RI"
+  },
+  {
+   "MailingAd1": "TESTOWNER 62F3E7",
+   "MailingAd2": " ",
+   "MailingCty": "WAYNESBORO",
+   "MailingSt": "VA",
+   "MailingZip": "22980",
+   "OBJECTID_1": 16,
+   "OwnerName": "TESTOWNER DDBE4B",
+   "ParcelId": "24-9-88",
+   "ParcelType": "RI"
+  },
+  {
+   "MailingAd1": "TESTOWNER 069FBB",
+   "MailingAd2": " ",
+   "MailingCty": "WAYNESBORO",
+   "MailingSt": "VA",
+   "MailingZip": "22980",
+   "OBJECTID_1": 17,
+   "OwnerName": "TESTOWNER 514083",
+   "ParcelId": "24-9-89",
+   "ParcelType": "RI"
+  },
+  {
+   "MailingAd1": "TESTOWNER 296C54",
+   "MailingAd2": " ",
+   "MailingCty": "WAYNESBORO",
+   "MailingSt": "VA",
+   "MailingZip": "22980",
+   "OBJECTID_1": 18,
+   "OwnerName": "TESTOWNER 38E368",
+   "ParcelId": "24-9-90",
+   "ParcelType": "RI"
+  },
+  {
+   "MailingAd1": "TESTOWNER FB0FED",
+   "MailingAd2": " ",
+   "MailingCty": "WAYNESBORO",
+   "MailingSt": "VA",
+   "MailingZip": "22980",
+   "OBJECTID_1": 19,
+   "OwnerName": "TESTOWNER 4FFA96",
+   "ParcelId": "24-9-91",
+   "ParcelType": "RI"
+  },
+  {
+   "MailingAd1": "TESTOWNER 24FCD5",
+   "MailingAd2": " ",
+   "MailingCty": "WAYNESBORO",
+   "MailingSt": "VA",
+   "MailingZip": "22980",
+   "OBJECTID_1": 20,
+   "OwnerName": "TESTOWNER 3137AE",
+   "ParcelId": "24-9-92",
+   "ParcelType": "RI"
+  },
+  {
+   "MailingAd1": "TESTOWNER 628F87",
+   "MailingAd2": " ",
+   "MailingCty": "WAYNESBORO",
+   "MailingSt": "VA",
+   "MailingZip": "22980",
+   "OBJECTID_1": 21,
+   "OwnerName": "TESTOWNER 08EE2C",
+   "ParcelId": "24-9-93",
+   "ParcelType": "RI"
+  },
+  {
+   "MailingAd1": "TESTOWNER 6EBAA4",
+   "MailingAd2": " ",
+   "MailingCty": "WAYNESBORO",
+   "MailingSt": "VA",
+   "MailingZip": "22980",
+   "OBJECTID_1": 22,
+   "OwnerName": "TESTOWNER 14BC0D",
+   "ParcelId": "24-9-94",
+   "ParcelType": "RI"
+  },
+  {
+   "MailingAd1": "TESTOWNER 1811BE",
+   "MailingAd2": " ",
+   "MailingCty": "FISHERSVILLE",
+   "MailingSt": "VA",
+   "MailingZip": "22939-2614",
+   "OBJECTID_1": 23,
+   "OwnerName": "TESTOWNER 1AD47D",
+   "ParcelId": "24-9-95",
+   "ParcelType": "RI"
+  },
+  {
+   "MailingAd1": "TESTOWNER 7BD368",
+   "MailingAd2": " ",
+   "MailingCty": "FISHERSVILLE",
+   "MailingSt": "VA",
+   "MailingZip": "22939",
+   "OBJECTID_1": 24,
+   "OwnerName": "TESTOWNER F8A3DE LLC",
+   "ParcelId": "24-9-96",
+   "ParcelType": "RI"
+  },
+  {
+   "MailingAd1": "TESTOWNER 8AC7CB",
+   "MailingAd2": " ",
+   "MailingCty": "WAYNESBORO",
+   "MailingSt": "VA",
+   "MailingZip": "22980",
+   "OBJECTID_1": 25,
+   "OwnerName": "TESTOWNER 49EBC7",
+   "ParcelId": "24-9-97",
+   "ParcelType": "RI"
+  }
+ ],
+ "layer": "https://arcgisweb.ci.waynesboro.va.us/server/rest/services/AssessorParcelViewerPortal/Real_Estate_Parcel_Application/FeatureServer/33",
+ "where": "1=1"
+}

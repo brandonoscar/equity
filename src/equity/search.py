@@ -17,9 +17,15 @@ sorted), so word order and punctuation never matter:
   sounds_like  every query word is in the name or has the same        0.82
                sound as a name word (3+ letters): Soundex after the first
                letters' sound (PH = F, CHR = KR, C = K...); counts within 1
+  joint_name   one of the people in a record of several (SMITH JOHN R    0.83 to 0.77
+               & MARY ELLEN), when the record has 3+ words more
   similar      each query word's best Jaro-Winkler similarity to a    0.80 x similarity
                name word, averaged, >= 0.90 (word counts within 1), among
                names sharing one of the query's two rarest words
+
+  other spellings (equity.name_spellings): accents, words joined or     0.97 to 0.74
+               apart (O'BRIEN, OBRIEN), legal forms (LLC, L.L.C.), words cut short (WM,
+               PROPS), nicknames (BILL), and a word fewer; "read as" says what was changed
 
 Registered businesses (Secretary of State records) are searched too; their refs read
 source_id:business:<sos_id>, and --show lists their officers, agents and members.
@@ -30,7 +36,8 @@ edges. --parcel shows a parcel's owners, value and recorded documents.
 Each hit carries what the catalog links to it: parcels owned (with the latest value), debts
 and recorded documents it is a party to, court cases, and businesses it holds a role in.
 Address search standardizes the street with the matcher's street_norm (USPS Publication 28
-words) and finds parcels at that situs and parties mailed there.
+words) and finds parcels at that situs and parties mailed there; a whole address on one line
+is split into its street, city, state and ZIP (equity.address_lines).
 """
 
 from __future__ import annotations
@@ -41,20 +48,26 @@ import re
 import sys
 from collections import defaultdict
 from collections.abc import Iterable, Mapping
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
 import duckdb
 
+from equity import address_lines as al
+from equity import name_spellings as ns
 from equity.matching.names import trust_facts
+from equity.matching.resolve import STOP
 from equity.search_index import (
     DEFAULT_DB,
     INITIAL_SOUNDS,
+    UNSPLIT,
     VALUE_HISTORY_PARTS,
+    by_key,
     connect,
     not_restricted,
+    positions,
     restricted_ref,
     restricted_sources,
     value_history_sql,
@@ -72,6 +85,11 @@ SIMILAR_MIN = 0.90
 HUB_ROLES = frozenset({"creditor", "lender", "plaintiff", "trustee", "assignee"})
 MAX_SAME_NAME = 25
 MAX_CANDIDATES = 20000  # name_keys per candidate branch that are scored
+# A cut in a fixed order, so the same search gives the same answer every time; by hash, so it
+# does not favor names early in the alphabet.
+_CAPPED = f"GROUP BY name_key ORDER BY hash(name_key), name_key LIMIT {MAX_CANDIDATES}"
+JOINT = 0.86  # one of several names in a record, less 0.01 for each word that is not asked for
+MAX_JOINT = 9  # more other words than this is a list of people, not two owners
 MAX_KEYS = 500  # best-scored name_keys whose parties are fetched
 STRICT_ENOUGH = 50  # strict candidates that make the capped fallback unnecessary
 SOUNDS_JW = 0.80  # sounds_like also needs the words to look alike (Soundex alone is loose)
@@ -103,6 +121,7 @@ class Hit:
     bankruptcy: bool = False  # the matcher flagged a bankruptcy case for this party
     gate: str | None = None  # equity.matching.gate: "eligible", or "blocked: <reasons>"
     deceased: bool = False  # equity.matching.deaths: the name is on a death list
+    change: str | None = None  # what the rule changed in the name typed: "BILL -> WILLIAM"
 
     @property
     def ref(self) -> str:
@@ -277,7 +296,7 @@ def _doc_table(con: duckdb.DuckDBPyConnection) -> str:
 def _named(con: duckdb.DuckDBPyConnection, pairs: Iterable[tuple[str, str]],
            cols: str = "*") -> list[dict[str, Any]]:  # fmt: skip
     """names rows for these (source_id, party_id) pairs: from party_names (sorted by party,
-    the parties leads and judgments refer to) first, the rest from names (a scan)."""
+    the parties leads and judgments refer to) first, the rest from names (by_key)."""
     want = {(str(s), str(p)) for s, p in pairs}
     rows: list[dict[str, Any]] = []
     if want and _has(con, "party_names"):
@@ -285,9 +304,26 @@ def _named(con: duckdb.DuckDBPyConnection, pairs: Iterable[tuple[str, str]],
         rows = [r for r in _rows(con, sql, []) if (r["source_id"], r["party_id"]) in want]
     missing = want - {(r["source_id"], r["party_id"]) for r in rows}
     if missing:
-        sql = f"SELECT {cols} FROM names WHERE party_id IN {_in(p for _s, p in missing)}"  # noqa: S608
+        at = by_key(con, "names", "party_id", (p for _s, p in missing))
+        sql = f"SELECT {cols} FROM names WHERE {at}"  # noqa: S608
         rows += [r for r in _rows(con, sql, []) if (r["source_id"], r["party_id"]) in missing]
     return rows
+
+
+def lots_of(con: duckdb.DuckDBPyConnection, docs: Iterable[tuple[str, str]]
+            ) -> dict[tuple[str, str], list[str]]:  # fmt: skip
+    """The parcel_uids each document (source_id, instrument_uid) is recorded against, in
+    stored order, a parcel twice when the source lists it twice (by_key)."""
+    want = {(str(s), str(u)) for s, u in docs}
+    out: dict[tuple[str, str], list[str]] = defaultdict(list)
+    if want:
+        at = by_key(con, "instrument_parcels", "instrument_uid", (u for _s, u in want))
+        sql = ("SELECT source_id, instrument_uid, parcel_uid FROM instrument_parcels "  # noqa: S608
+               f"WHERE {at} ORDER BY rowid")  # fmt: skip
+        for src, uid, parcel in con.execute(sql).fetchall():
+            if (src, uid) in want:
+                out[(src, uid)].append(parcel)
+    return out
 
 
 def _in(values: Iterable[str]) -> str:
@@ -344,7 +380,11 @@ scored AS (
     END AS rule
     FROM scored
 )
-SELECT name_key, rule, sim,
+SELECT name_key, rule,
+       -- how close, to order names of one score: a name that matched by sound, by sound
+       CASE rule WHEN 'sounds_like' THEN list_avg(list_transform($words::VARCHAR[], lambda q:
+           list_max(list_transform(w, lambda x: jaro_winkler_similarity(
+               phon_initial(q), phon_initial(x)))))) ELSE sim END AS near,
        CASE rule WHEN 'exact' THEN 1.0
                  WHEN 'all_words' THEN 1.0 - 0.05 * (len(w) - $n)
                  WHEN 'nickname' THEN 0.9
@@ -353,7 +393,7 @@ SELECT name_key, rule, sim,
                  WHEN 'sounds_like' THEN 0.82 - 0.03 * greatest(len(w) - $n, 0)
                  ELSE round(0.8 * sim, 4) END AS score
 FROM ruled WHERE rule IS NOT NULL
-ORDER BY score DESC, sim DESC, name_key
+ORDER BY score DESC, near DESC, name_key
 LIMIT {MAX_KEYS}
 """  # noqa: S608
 
@@ -423,6 +463,8 @@ def word_forms(con: duckdb.DuckDBPyConnection, words: list[str]) -> dict[str, se
         f"SELECT word, alt FROM nicknames WHERE word IN {_in(words)}"  # noqa: S608
     ).fetchall():
         forms[str(w)].add(str(alt))
+    for w in words:
+        forms[w] |= set(ns.SHORTENED.get(w, ()))
     long_words = [w for w in words if len(w) >= 3 and w.isalpha()]
     if long_words:
         for w, alike in con.execute(f"""
@@ -467,13 +509,17 @@ def _sounds(con: duckdb.DuckDBPyConnection, words: list[str]) -> list[str]:
     return [str(r[0]) for r in rows.fetchall()]
 
 
-def strict_keys(con: duckdb.DuckDBPyConnection, key: str) -> set[str]:
+def strict_keys(con: duckdb.DuckDBPyConnection, key: str,
+                also: dict[str, set[str]] | None = None) -> set[str]:  # fmt: skip
     """Every name_key holding all the query's full words (2+ letters) in some accepted form
-    (word_forms). Not capped, so a common word cannot crowd the right name out."""
+    (word_forms, and `also`: further words that stand for a query word). Not capped, so a
+    common word cannot crowd the right name out."""
     words = [w for w in key.split(" ") if len(w) >= 2]
     if len(words) < 2:
         return set()
     forms = word_forms(con, words)
+    for w in words:
+        forms[w] |= (also or {}).get(w, set())
     pairs = sorted({(f, w) for w, fs in forms.items() for f in fs})
     values = ", ".join(f"('{f}', '{w}')" for f, w in pairs if "'" not in f + w)
     rows = con.execute(f"""
@@ -485,12 +531,198 @@ def strict_keys(con: duckdb.DuckDBPyConnection, key: str) -> set[str]:
     return {str(r[0]) for r in rows}
 
 
-def candidate_keys(con: duckdb.DuckDBPyConnection, key: str) -> list[str]:
+# The candidate names that hold every word of one reading of the query, each as it is, as a
+# word it is cut short to or stands for, or as an equivalent given name; an initial typed may
+# stand for a name. One reading at a time; $short and $nick hold each word's other forms.
+READINGS_SQL = f"""
+WITH k AS (SELECT DISTINCT unnest($keys::VARCHAR[]) AS name_key),
+w AS (SELECT name_key, string_split(name_key, ' ') AS w FROM k WHERE name_key <> ''),
+m AS (
+    SELECT name_key, len(w) - $n AS extra, list_transform(range(1, $n + 1), lambda j: CASE
+        WHEN list_contains(w, $words[j]) THEN 0
+        WHEN list_has_any(w, $short[j]::VARCHAR[]) THEN 1
+        WHEN list_has_any(w, $nick[j]::VARCHAR[]) THEN 2
+        WHEN length($words[j]) = 1 AND len(list_filter(w, lambda x: x[1] = $words[j])) > 0 THEN 3
+        ELSE 9 END) AS how
+    FROM w WHERE len(w) - $n BETWEEN 0 AND 2
+)
+SELECT name_key, extra, how FROM m
+WHERE list_max(how) < 9 AND ($changed OR list_has_any(how, [1, 2]))
+ORDER BY len(list_filter(how, lambda h: h > 0)), extra, name_key LIMIT {MAX_KEYS}
+"""  # noqa: S608
+
+
+@dataclass
+class Match:
+    """How a name_key answers the query: the rule, its score, and what it changed."""
+
+    rule: str
+    score: float
+    sim: float = 0.0
+    change: str | None = None
+    accented: bool = False  # holds only for a record printed with accents
+    form: str | None = None  # holds only for a record printed with this legal form
+    joint: frozenset[str] = frozenset()  # holds only when one of the record's names has these
+
+
+def _spelled(con: duckdb.DuckDBPyConnection, key: str, reads: list[ns.Reading],
+             base: list[str]) -> dict[str, Match]:  # fmt: skip
+    """name_keys that are the query's name written another way (equity.name_spellings), each with
+    the best rule. `base`: the candidates (candidate_keys)."""
+    out: dict[str, Match] = {}
+
+    def add(k: str, m: Match) -> None:
+        if k != key and (k not in out or m.score > out[k].score):
+            out[k] = m
+
+    if not reads:
+        return out
+    toks = list(reads[0].words)
+    words = sorted({w for r in reads for w in r.words})
+    nick: dict[str, list[str]] = defaultdict(list)
+    for w, alt in con.execute(
+        f"SELECT word, alt FROM nicknames WHERE word IN {_in(words)} ORDER BY ALL"  # noqa: S608
+    ).fetchall():
+        nick[str(w)].append(str(alt))
+    core, form = ns.form_of(frozenset(toks))
+    keys = {*base, *(r.key for r in reads)}
+    if form:
+        keys |= ns.with_forms(core)
+    pool = sorted(keys)
+    for r in reads:
+        ws = list(r.words)
+        rows = con.execute(READINGS_SQL, {
+            "keys": pool, "words": ws, "n": len(ws), "changed": bool(r.rule),
+            "short": [list(ns.SHORTENED.get(w, ())) for w in ws],
+            "nick": [nick.get(w, []) for w in ws]}).fetchall()  # fmt: skip
+        for k, extra, how in rows:
+            kinds = [r.rule] if r.rule else []
+            said = [r.change] if r.change else []
+            has, initials = set(str(k).split(" ")), 0
+            for w, h in zip(ws, how, strict=True):
+                if h in (1, 2):
+                    alts = ns.SHORTENED[w] if h == 1 else nick[w]
+                    kinds.append(ns.SHORT if h == 1 else ns.NICK)
+                    said.append(f"{w} -> {next(a for a in alts if a in has)}")
+                elif h == 3:
+                    initials += 1
+                    said.append(f"{w} -> {next(x for x in sorted(has) if x[0] == w)}")
+            rule = min(kinds, key=lambda x: ns.SCORES[x])
+            score = (ns.SCORES[rule] - ns.EXTRA_CHANGE * (len(kinds) - 1)
+                     - ns.EXTRA_WORD * (extra + initials))  # fmt: skip
+            add(str(k), Match(rule, round(score, 2), change=", ".join(said)))
+    if form:
+        same = {"", "CO"}
+        for k in pool:
+            has = set(k.split(" "))
+            if not core <= has or len(has) > len(core) + 4:
+                continue
+            left, other = ns.form_of(frozenset(has), letters=True)
+            if left != core:
+                continue
+            if other == form or {other, form} <= same:
+                add(k, Match(ns.FORM, ns.SCORES[ns.FORM],
+                             change=f"{form} in other words", form=other))  # fmt: skip
+            else:
+                said1 = f"{form} -> {other or 'no legal form'}"
+                add(k, Match(ns.OTHER_FORM, ns.SCORES[ns.OTHER_FORM],
+                             change=said1, form=other))  # fmt: skip
+    for k, said1 in ns.fewer(toks).items():
+        add(k, Match(ns.FEWER, ns.SCORES[ns.FEWER], change=said1))
+    if reads[0].rule != ns.ACCENT:
+        for k, said1 in ns.accented(toks).items():
+            add(k, Match(ns.ACCENT, ns.SCORES[ns.ACCENT], change=said1,
+                         accented=True))  # fmt: skip
+    return out
+
+
+def _printed(m: Match, raw: str, kind: str | None = None) -> bool:
+    """Whether the record as printed bears the match out: an accented reading needs an accent
+    (JOSE as JOS is Joseph otherwise), and a legal form must be printed as one (JOHN C L SMITH
+    is no JOHN SMITH LLC). The names of a joint record are people's, not a company's."""
+    if m.accented:
+        return any(ord(c) > 127 for c in raw)
+    if m.form is not None:
+        toks = ns.tokens(ns.undot(ns.fold(raw)), frozenset(STOP))
+        return ns.form_of(frozenset(toks))[1] == m.form
+    if m.joint:
+        return kind not in ("org", "business") and any(
+            m.joint <= p and len(p) - len(m.joint) <= 2 for p in _people(raw)
+        )
+    return True
+
+
+_AND = re.compile(r"\s*(?:[&;/+]|\bAND\b)\s*")
+
+
+def _people(raw: str) -> list[set[str]]:
+    """The words of each name in a record of several ("SMITH JOHN R & MARY ELLEN"): as printed,
+    and, for a name of fewer words, with the surname at the start or the end of the record."""
+    parts = [ns.tokens(p, frozenset(STOP)) for p in _AND.split(ns.fold(raw))]
+    parts = [p for p in parts if p]
+    if len(parts) < 2:
+        return []
+    ends = (parts[0][0], parts[-1][-1])
+    return [{*p, *more} for p in parts for more in ((), ends[:1], ends[1:])]
+
+
+def _joint(con: duckdb.DuckDBPyConnection, key: str, keys: list[str]) -> list[tuple[str, int]]:
+    """Candidates that hold every word typed and three or more others, which may be a second
+    person's (fewest first), and how many others."""
+    words = key.split(" ")
+    if sum(len(w) >= 2 for w in words) < 2:
+        return []
+    return [(str(k), int(n)) for k, n in con.execute(f"""
+        SELECT name_key, len(string_split(name_key, ' ')) - $n AS extra
+        FROM (SELECT DISTINCT unnest($keys::VARCHAR[]) AS name_key)
+        WHERE list_has_all(string_split(name_key, ' '), $words::VARCHAR[])
+          AND extra BETWEEN 3 AND {MAX_JOINT} ORDER BY extra, name_key LIMIT {MAX_KEYS}
+    """, {"keys": keys, "words": words, "n": len(words)}).fetchall()]  # noqa: S608  # fmt: skip
+
+
+def matches(con: duckdb.DuckDBPyConnection, name: str, key: str) -> dict[str, Match]:
+    """Every name_key that answers the query, with its best rule: the name as typed first
+    (RULES_SQL), then written another way (_spelled)."""
+    reads = ns.readings(name, key, frozenset(STOP))
+    keys = candidate_keys(con, key, reads)
+    out = {str(k): Match(str(r), float(sc), float(sim or 0))
+           for k, r, sim, sc in rank(con, key, keys)}  # fmt: skip
+    for k, m in _spelled(con, key, reads, keys).items():
+        if k not in out or m.score > out[k].score:
+            m.sim = out[k].sim if k in out else 0.0
+            out[k] = m
+    for k, extra in _joint(con, key, keys):
+        if k not in out:
+            out[k] = Match("joint_name", round(JOINT - 0.01 * extra, 2),
+                           change="one of the names in the record",
+                           joint=frozenset(key.split(" ")))  # fmt: skip
+    return out
+
+
+def _lookup(key: str, reads: list[ns.Reading]) -> tuple[str, dict[str, set[str]]]:
+    """The words one lookup (strict_keys) asks for so that it finds every reading's names: the
+    name read without accents, dots and its legal form (which any form then answers), and for
+    each word the joined or split words that stand for it."""
+    if not reads:
+        return key, {}
+    toks = set(reads[0].words)
+    core, form = ns.form_of(frozenset(toks))
+    also: dict[str, set[str]] = defaultdict(set)
+    for r in reads[1:]:
+        new = max(set(r.words) - toks, key=len, default="")
+        for w in toks - set(r.words):
+            also[w].add(new)
+    whole = sum(len(w) >= 2 for w in core) >= 2
+    return " ".join(sorted(core if form and whole else toks)), also
+
+
+def candidate_keys(con: duckdb.DuckDBPyConnection, key: str,
+                   reads: list[ns.Reading] | None = None) -> list[str]:  # fmt: skip
     """name_keys worth scoring: the exact key and its nickname variants, every name holding all
     the query's words in some form (strict_keys), and, only when that finds few, names holding
     one of the query's two rarest words or a word that sounds like one of its two longest words
     (capped: a typo that changes a word's sound)."""
-    strict = strict_keys(con, key)
+    strict = strict_keys(con, *_lookup(key, reads or []))
     if len(strict) >= STRICT_ENOUGH:
         return sorted({key} | strict | set(nickname_keys(con, key)))
     words = key.split(" ")
@@ -502,19 +734,20 @@ def candidate_keys(con: duckdb.DuckDBPyConnection, key: str) -> list[str]:
     out = {key}
     for word in rare:
         out |= {str(r[0]) for r in con.execute(
-            f"SELECT DISTINCT name_key FROM name_words WHERE word = ? LIMIT {MAX_CANDIDATES}",  # noqa: S608
+            f"SELECT name_key FROM name_words WHERE word = ? {_CAPPED}",  # noqa: S608
             [word]).fetchall()}  # fmt: skip
     long_words = sorted((w for w in words if len(w) >= 3 and w.isalpha()),
                         key=lambda w: (-len(w), w))[:2]  # fmt: skip
     if long_words:
         sounds = _sounds(con, long_words)
         alike = [str(r[0]) for r in con.execute(
-            f"SELECT word FROM word_sounds WHERE sound IN {_in(sounds)} LIMIT 2000"  # noqa: S608
+            f"SELECT word FROM word_sounds WHERE sound IN {_in(sounds)} "  # noqa: S608
+            "ORDER BY hash(word), word LIMIT 2000"
         ).fetchall()]  # fmt: skip
         if alike:
             out |= {str(r[0]) for r in con.execute(
-                f"SELECT DISTINCT name_key FROM name_words WHERE word IN {_in(alike)} "  # noqa: S608
-                f"LIMIT {MAX_CANDIDATES}").fetchall()}  # fmt: skip
+                f"SELECT name_key FROM name_words WHERE word IN {_in(alike)} "  # noqa: S608
+                f"{_CAPPED}").fetchall()}  # fmt: skip
     return sorted(out | strict | set(nickname_keys(con, key)))
 
 
@@ -529,9 +762,7 @@ def search(
     key = query_key(con, name)
     if not key:
         return []
-    ranked = rank(con, key, candidate_keys(con, key))
-    rule = {str(k): (str(r), float(sc)) for k, r, _sim, sc in ranked}
-    closeness = {str(k): float(sim or 0) for k, _r, sim, _sc in ranked}
+    rule = matches(con, name, key)
     if not rule:
         return []
     cond = ""
@@ -546,21 +777,22 @@ def search(
     found: list[dict[str, Any]] = []
     tier: list[str] = []
     batch = 1
-    scores = sorted({sc for _r, sc in rule.values()}, reverse=True)
+    scores = sorted({m.score for m in rule.values()}, reverse=True)
     for i, score in enumerate(scores):
-        tier += [k for k, (_r, sc) in rule.items() if sc == score]
+        tier += [k for k, m in rule.items() if m.score == score]
         if len(tier) < batch and i < len(scores) - 1:
             continue
-        found += _records(con, tier, cond, params, kind)
+        found += [r for r in _records(con, tier, cond, params, kind)
+                  if _printed(rule[r["name_key"]], r["raw_name"], r["party_kind"])]  # fmt: skip
         tier, batch = [], batch * 2
         if len(found) >= limit:
             break
     rows = sorted(
         found,
         key=lambda r: (
-            -rule[r["name_key"]][1],
+            -rule[r["name_key"]].score,
             r["name_flag"] is not None,  # flagged names after clean ones
-            -closeness[r["name_key"]],
+            -rule[r["name_key"]].sim,
             r["raw_name"],
             r["source_id"],
             r["party_id"],
@@ -572,11 +804,12 @@ def search(
             r["party_id"],
             r["raw_name"],
             r["party_kind"],
-            rule[r["name_key"]][0],
-            rule[r["name_key"]][1],
+            rule[r["name_key"]].rule,
+            rule[r["name_key"]].score,
             r["state"],
             name_key=r["name_key"],
             name_flag=r["name_flag"],
+            change=rule[r["name_key"]].change,
         )
         for r in rows
     ]
@@ -591,12 +824,16 @@ def _records(
     params: list[Any],
     kind: str | None,
 ) -> list[dict[str, Any]]:
-    """Parties and registered businesses under these name_keys."""
+    """Parties and registered businesses under these name_keys. Most sources do not say what
+    a party is (`unknown`), so asking for people leaves out only what is known to be another
+    kind; each hit still shows its own kind."""
+    of_kind = ("coalesce(n.party_kind, 'unknown') IN (?, 'unknown')" if kind == "person"
+                else "n.party_kind = ?")  # fmt: skip
     parties = [] if kind == "business" else _rows(con, f"""
         SELECT n.source_id, n.party_id, n.raw_name, n.party_kind, n.address_id, n.name_key,
                s.state, n.name_flag
         FROM names n JOIN sources s USING (source_id)
-        WHERE n.name_key IN {_in(keys)} {cond} {"AND n.party_kind = ?" if kind else ""}
+        WHERE n.name_key IN {_in(keys)} {cond} {"AND " + of_kind if kind else ""}
           {not_restricted("n.source_id")}
     """, params + ([kind] if kind else []))  # noqa: S608  # fmt: skip
     firms = [] if kind not in (None, "org", "business") else _rows(con, f"""
@@ -641,12 +878,14 @@ def _annotate(
     firm_ids = {h.party_id.removeprefix("business:") for h in hits
                 if h.party_id.startswith("business:")}  # fmt: skip
     officers = con.execute(
-        f"SELECT source_id, sos_id, count(*) FROM business_roles WHERE sos_id IN {_in(firm_ids)} "  # noqa: S608
+        f"SELECT source_id, sos_id, count(*) FROM business_roles "  # noqa: S608
+        f"WHERE {by_key(con, 'business_roles', 'sos_id', firm_ids)} "
         "GROUP BY ALL").fetchall() if firm_ids else []  # fmt: skip
     staff = {(str(s), "business:" + str(b)): int(n) for s, b, n in officers}
     addr_ids = [a for a in addr.values() if a]
     lines = {r["address_id"]: _addr_text(r) for r in _rows(
-        con, f"SELECT * FROM addresses WHERE address_id IN {_in(addr_ids)}", [])  # noqa: S608
+        con, f"SELECT * FROM addresses WHERE {by_key(con, 'addresses', 'address_id', addr_ids)}",  # noqa: S608
+        [])
     } if addr_ids else {}  # fmt: skip
     for h in hits:
         mine_owned = {str(r[2]) for r in owned if (r[0], r[1]) == (h.source_id, h.party_id)}
@@ -745,14 +984,15 @@ def show(con: duckdb.DuckDBPyConnection, ref: str) -> Entity | None:
                               "situs_zip")}})  # fmt: skip
     e.documents = _rows(con, """
         SELECT i.instrument_uid, i.doc_type, i.doc_type_raw, i.recorded_on, i.amount,
-               i.consideration, ip.role,
-               (SELECT list(DISTINCT x.parcel_uid ORDER BY x.parcel_uid) FROM instrument_parcels x
-                 WHERE x.source_id = i.source_id AND x.instrument_uid = i.instrument_uid)
-                 AS parcels
+               i.consideration, ip.role
         FROM instrument_parties ip JOIN instruments i USING (source_id, instrument_uid)
         WHERE ip.source_id = ? AND ip.party_id = ?
         ORDER BY i.recorded_on DESC NULLS LAST, i.instrument_uid
     """, [source_id, party_id])  # fmt: skip
+    lots = lots_of(con, ((source_id, d["instrument_uid"]) for d in e.documents))
+    for d in e.documents:
+        found = {p for p in lots.get((source_id, d["instrument_uid"]), []) if p is not None}
+        d["parcels"] = sorted(found) or None
     e.cases = _rows(con, """
         SELECT c.case_uid, c.court_id, c.case_number, c.case_type, c.nature_of_suit, c.filed_on,
                c.closed_on, c.status, cp.role, j.entered_on AS judgment_on,
@@ -1104,35 +1344,45 @@ def show_business(con: duckdb.DuckDBPyConnection, ref: str) -> dict[str, Any] | 
     agents and members, and what each of them owns or owes in the catalog."""
     source_id, _, rest = ref.partition(":")
     sos_id = rest.removeprefix("business:")
-    head = _rows(con, "SELECT * FROM businesses WHERE source_id = ? AND sos_id = ? LIMIT 1",
-                 [source_id, sos_id])  # fmt: skip
+    same_id = by_key(con, "businesses", "sos_id", [sos_id])
+    head = _rows(con, f"SELECT * FROM businesses WHERE source_id = ? AND {same_id} LIMIT 1",  # noqa: S608
+                 [source_id])  # fmt: skip
     if not head:
         return None
+    # each big table by its own keys, then joined: a join alone reads all of names or owners
+    at = by_key(con, "business_roles", "sos_id", [sos_id], "r")
+    held = {str(r[0]) for r in con.execute(
+        f"SELECT DISTINCT party_id FROM business_roles r WHERE source_id = ? AND {at}",  # noqa: S608
+        [source_id]).fetchall() if r[0] is not None}  # fmt: skip
     people = _rows(con, f"""
         SELECT r.role, r.title, {_role_to(con)}, n.source_id || ':' || n.party_id AS ref,
                n.raw_name, n.party_kind, n.name_key
         FROM business_roles r JOIN names n
           ON n.source_id = r.source_id AND n.party_id = r.party_id
-        WHERE r.source_id = ? AND r.sos_id = ?
-        ORDER BY r.role, n.raw_name
-    """, [source_id, sos_id])  # noqa: S608  # fmt: skip
+        WHERE r.source_id = ? AND {at} AND {by_key(con, "names", "party_id", held, "n")}
+        ORDER BY r.role, n.raw_name, ref
+    """, [source_id])  # noqa: S608  # fmt: skip
     keys = {p["name_key"] for p in people if p["name_key"]}
+    who = {str(r[0]) for r in con.execute(
+        f"SELECT DISTINCT party_id FROM names WHERE name_key IN {_in(keys)}"  # noqa: S608
+    ).fetchall()} if keys else set()  # fmt: skip
+    mine = f"AND o.party_id IN {_in(who)}" if len(who) <= MAX_CANDIDATES else ""
     owners = _rows(con, f"""
         SELECT n.name_key, count(DISTINCT o.parcel_uid) AS parcels
         FROM names n JOIN owners o USING (source_id, party_id)
-        WHERE n.name_key IN {_in(keys)} GROUP BY n.name_key
+        WHERE n.name_key IN {_in(keys)} {mine} GROUP BY n.name_key
     """, []) if keys else []  # noqa: S608  # fmt: skip
     owned = {r["name_key"]: int(r["parcels"]) for r in owners}
     for p in people:
         p["parcels_under_same_name"] = owned.get(p.pop("name_key"), 0)
     # Every other name filed under this id, in any registry source (former and assumed names
     # from ny.sos.name_history; the active name from ny.sos.business).
-    aka = _rows(con, """
+    aka = _rows(con, f"""
         SELECT source_id, name, status, formed_on FROM businesses
-        WHERE sos_id = ? AND NOT (source_id = ? AND name = ?)
+        WHERE {same_id} AND NOT (source_id = ? AND name = ?)
           AND split_part(source_id, '.', 1) = split_part(?, '.', 1)
-        ORDER BY formed_on NULLS LAST, name
-    """, [sos_id, source_id, head[0]["name"], source_id])  # fmt: skip
+        ORDER BY formed_on NULLS LAST, name, source_id, status
+    """, [source_id, head[0]["name"], source_id])  # noqa: S608  # fmt: skip
     from equity.opportunities import entity_categories
 
     return {"ref": ref, **head[0], "aka": aka, "people": people,
@@ -1166,7 +1416,7 @@ def show_parcel(
     # instruments in one query makes DuckDB build a hash table over all of it (gigabytes).
     all_owner_rows = _rows(con, f"""
         SELECT parcel_uid, source_id, party_id, observed_on FROM owners
-        WHERE parcel_uid IN {_in(uids | near_uids)}""", []) if uids else []  # noqa: S608  # fmt: skip
+        WHERE {by_key(con, "owners", "parcel_uid", uids | near_uids)}""", []) if uids else []  # noqa: S608  # fmt: skip
     owner_rows = [o for o in all_owner_rows if o["parcel_uid"] in uids]
     links = _rows(con, f"""
         SELECT parcel_uid, source_id, instrument_uid FROM instrument_parcels
@@ -1183,7 +1433,7 @@ def show_parcel(
                 if t in ("releases", "satisfies_judgment")} if iids else set()  # fmt: skip
     roles = _rows(con, f"""
         SELECT source_id, instrument_uid, party_id, role FROM {_doc_table(con)}
-        WHERE instrument_uid IN {_in(iids)}""", []) if iids else []  # noqa: S608  # fmt: skip
+        WHERE {by_key(con, _doc_table(con), "instrument_uid", iids)}""", []) if iids else []  # noqa: S608  # fmt: skip
     facts: dict[tuple[str, str], dict[str, Any]] = {}
     if iids and _has(con, "instrument_facts"):  # a sale's flags, a declaration's lines
         for f in _rows(con, f"""
@@ -1244,7 +1494,8 @@ def show_parcel(
     sales = {(d["source_id"], d["instrument_uid"]) for d in docs
              if d.get("doc_type") == "DEED" and (d.get("consideration") or 0) > 0}  # fmt: skip
     lsql = f"""SELECT source_id, instrument_uid, count(DISTINCT parcel_uid)
-               FROM instrument_parcels WHERE instrument_uid IN {_in({u for _, u in sales})}
+               FROM instrument_parcels
+               WHERE {by_key(con, "instrument_parcels", "instrument_uid", {u for _, u in sales})}
                GROUP BY ALL"""  # noqa: S608
     lots = {(str(a), str(b)): int(n) for a, b, n in con.execute(lsql).fetchall()} if sales else {}
     history = value_history(con, uids)
@@ -1373,12 +1624,14 @@ def _parcel_records(con: duckdb.DuckDBPyConnection, parcel: str) -> list[dict[st
     cols = "source_id, parcel_uid, parid_raw, land_use_desc, zoning, situs_address_id"
     rows = _rows(con, f"SELECT {cols} FROM parcels WHERE parcel_uid = ?", [parcel])  # noqa: S608
     if not rows:
-        rows = _rows(con, f"SELECT {cols} FROM parcels WHERE parid_raw = ?", [parcel])  # noqa: S608
+        at = by_key(con, "parcels", "parid_raw", [parcel])
+        rows = _rows(con, f"SELECT {cols} FROM parcels WHERE {at}", [])  # noqa: S608
     if not rows:
         return []
     aids = {r["situs_address_id"] for r in rows if r["situs_address_id"]}
     addr = {r["address_id"]: r for r in _rows(con, f"""
-        SELECT address_id, line1, city, zip5 FROM addresses WHERE address_id IN {_in(aids)}
+        SELECT address_id, line1, city, zip5 FROM addresses
+        WHERE {by_key(con, 'addresses', 'address_id', aids)}
     """, [])} if aids else {}  # noqa: S608  # fmt: skip
     uids = {r["parcel_uid"] for r in rows}
     vals = {(r["source_id"], r["parcel_uid"]): r for r in _rows(con, f"""
@@ -1482,7 +1735,8 @@ def network(
         uids = {r["parcel_uid"] for r in own}
         held = {(r["source_id"], r["party_id"], r["parcel_uid"]) for r in own}
         for r in _rows(con, "SELECT source_id, party_id, parcel_uid FROM owners "  # noqa: S608
-                            f"WHERE parcel_uid IN {_in(uids)}", []) if uids else []:  # fmt: skip
+                            f"WHERE {by_key(con, 'owners', 'parcel_uid', uids)}",
+                       []) if uids else []:  # fmt: skip
             nxt.add((r["source_id"], r["party_id"]))
             owner_node = f"party:{r['source_id']}:{r['party_id']}"
             edges.add((owner_node, f"parcel:{r['parcel_uid']}", "owns"))
@@ -1505,7 +1759,7 @@ def network(
                 nodes.setdefault(n, {"kind": label, "label": r["k"]})
                 edges.add((pnode[(r["source_id"], r["party_id"])], n, f"{kind}:{r['role']}"))
             ks = {r["k"] for r in mine}
-            by_key = _doc_table(con) if table == "instrument_parties" else table
+            by_doc = _doc_table(con) if table == "instrument_parties" else table
             # co_grantee: on a DEED, another grantee beside a grantee this party is
             deeds = {str(x[0]) for x in con.execute(
                 f"SELECT DISTINCT instrument_uid FROM instruments WHERE instrument_uid IN "  # noqa: S608
@@ -1513,8 +1767,9 @@ def network(
             ).fetchall()} if table == "instrument_parties" else set()  # fmt: skip
             grantee = {(r["source_id"], r["k"]): pnode[(r["source_id"], r["party_id"])]
                        for r in mine if r["role"] == "grantee" and r["k"] in deeds}  # fmt: skip
-            for r in _rows(con, f"SELECT source_id, party_id, {key} AS k, role FROM {by_key} "  # noqa: S608
-                                f"WHERE {key} IN {_in(ks)}", []) if ks else []:  # fmt: skip
+            others = f"""SELECT source_id, party_id, {key} AS k, role FROM {by_doc}
+                WHERE {by_key(con, by_doc, key, ks)}"""  # noqa: S608
+            for r in _rows(con, others, []) if ks else []:
                 if r["role"] not in HUB_ROLES:  # a county treasurer is on every lien
                     nxt.add((r["source_id"], r["party_id"]))
                 me_node = f"party:{r['source_id']}:{r['party_id']}"
@@ -1525,8 +1780,9 @@ def network(
                     edges.add((g, me_node, "co_grantee"))
         # documents recorded against a parcel
         docs = {n.split(":", 2)[2] for n in nodes if n.startswith("doc:")}
-        q = "SELECT source_id, instrument_uid, parcel_uid FROM instrument_parcels "
-        for r in _rows(con, q + f"WHERE instrument_uid IN {_in(docs)}", []) if docs else []:
+        q = f"""SELECT source_id, instrument_uid, parcel_uid FROM instrument_parcels
+            WHERE {by_key(con, "instrument_parcels", "instrument_uid", docs)}"""  # noqa: S608
+        for r in _rows(con, q, []) if docs else []:
             n = f"parcel:{r['parcel_uid']}"
             nodes.setdefault(n, {"kind": "parcel", "label": r["parcel_uid"]})
             edges.add((f"doc:{r['source_id']}:{r['instrument_uid']}", n, "recorded_against"))
@@ -1538,11 +1794,11 @@ def network(
                 f"GROUP BY name_key HAVING count(*) > {MAX_SAME_NAME}").fetchall()  # fmt: skip
             keys -= {str(c[0]) for c in common}
         addrs = {r["address_id"] for r in me if r["address_id"]}
-        # Every value in the SQL text is quoted by _in().
-        near = f"""
-            SELECT source_id, party_id, name_key, address_id FROM names
-            WHERE name_key IN {_in(keys)} OR address_id IN {_in(addrs)}"""  # noqa: S608
-        for r in _rows(con, near, []):
+        # Two lookups, not one with OR (which reads every block); a record both find adds the
+        # same edges twice, and edges is a set.
+        near = "SELECT source_id, party_id, name_key, address_id FROM names WHERE "
+        for r in (_rows(con, near + f"name_key IN {_in(keys)}", [])
+                  + _rows(con, near + by_key(con, "names", "address_id", addrs), [])):  # fmt: skip
             other = (r["source_id"], r["party_id"])
             for m in me:
                 if other == (m["source_id"], m["party_id"]):
@@ -1558,8 +1814,9 @@ def network(
     # label the last ring of parties
     tail = {n.split(":", 2)[2] for a, b, _k in edges for n in (a, b)
             if n.startswith("party:") and n not in nodes}  # fmt: skip
-    for r in _rows(con, "SELECT source_id, party_id, raw_name, party_kind FROM names "  # noqa: S608
-                        f"WHERE party_id IN {_in(tail)}", []) if tail else []:  # fmt: skip
+    last = f"""SELECT source_id, party_id, raw_name, party_kind FROM names
+        WHERE {by_key(con, "names", "party_id", tail)}"""  # noqa: S608
+    for r in _rows(con, last, []) if tail else []:
         nodes.setdefault(f"party:{r['source_id']}:{r['party_id']}",
                          {"kind": "party", "label": r["raw_name"],
                           "party_kind": r["party_kind"]})  # fmt: skip
@@ -1572,6 +1829,68 @@ def network(
                       if a in keep and b in keep]}  # fmt: skip
 
 
+def _reads_as(r: al.Reading, typed: bool, row: tuple[Any, ...]) -> bool:
+    """Whether an address record (street_key, city, state, zip5) is in the place a reading of
+    the question names. typed: the street, ZIP and city as given (a record without a city or
+    ZIP answers); else they were read out of one line, and the record must agree."""
+    key, city, state, zip5 = row
+    if zip5 is None and city is None:  # the whole address kept as one line
+        line = f" {al.canon(key)} "
+        if typed:
+            return r.zip5 is None or r.zip5 in line
+        if r.zip5:
+            return f" {r.zip5} " in line
+        return f" {al.canon(r.city)} " in line if r.city else f" {r.state} " in line
+    same_city = bool(r.city and city) and al.canon(r.city or "") == al.canon(city)
+    if typed:
+        return (r.zip5 is None or zip5 in (None, r.zip5)) and (
+            r.city is None or city is None or same_city)  # fmt: skip
+    if r.state and state and r.state != state:
+        return False
+    if r.zip5 and zip5:
+        return bool(zip5 == r.zip5 and (r.sure or same_city))
+    return same_city if r.city else bool(not r.zip5 and state)
+
+
+def _addresses_at(con: duckdb.DuckDBPyConnection,
+                  asks: list[tuple[al.Reading, bool]]) -> list[str]:  # fmt: skip
+    """The ids of the addresses that are the street and place of one of these readings (each
+    with whether it is the question as given): looked up by every spelling the street may be
+    stored under (equity.address_lines.keys), then compared in one spelling."""
+    wanted: dict[str, list[tuple[al.Reading, bool]]] = defaultdict(list)
+    streets: dict[str, None] = {}
+    for r, typed in asks:
+        for way in [r.street, *al.unit_ways(r.street)]:
+            if al.canon(way):
+                wanted[al.canon(way)].append((r, typed))
+                streets.update(dict.fromkeys(al.keys(way)))
+    if not wanted:
+        return []
+    starts = sorted({" ".join(k.split(" ")[:2]) for k in streets if " " in k})
+    ones = [k for k in streets if " " not in k]
+    cond = (f"(street_key IN {_in(streets)} OR (zip5 IS NULL AND city IS NULL AND ("
+            f"array_to_string(string_split(street_key, ' ')[1:2], ' ') IN {_in(starts)}"
+            + "".join(f" OR starts_with(street_key, '{k} ')" for k in ones) + ")))")  # fmt: skip
+    # Each big table is cut to the few rows that matter by its own key, then joined.
+    split = positions(con, "addresses", "street_key", list(streets))
+    line = positions(con, *UNSPLIT, starts) if starts and not ones else None
+    if split is not None and line is not None:
+        rows = ", ".join(map(str, sorted({*split, *line}))) or "NULL"
+        cond = f"rowid IN ({rows}) AND {cond}"
+    out = []
+    longest = max(len(k.split(" ")) for k in wanted)
+    for aid, key, *place in con.execute(
+        f"SELECT address_id, street_key, city, state, zip5 FROM addresses WHERE {cond}"  # noqa: S608
+    ).fetchall():
+        toks = al.canon(key).split(" ")
+        heads = {" ".join(toks)}
+        if place[0] is None and place[2] is None:
+            heads |= {" ".join(toks[:i]) for i in range(1, min(len(toks), longest + 1))}
+        if any(_reads_as(r, typed, (key, *place)) for h in heads for r, typed in wanted.get(h, ())):
+            out.append(str(aid))
+    return sorted(set(out))
+
+
 def address_search(
     con: duckdb.DuckDBPyConnection,
     street: str,
@@ -1579,40 +1898,62 @@ def address_search(
     city: str | None = None,
     limit: int = 50,
 ) -> dict[str, list[dict[str, Any]]]:
-    """Parcels whose situs is this street address, and parties whose address it is."""
-    row = con.execute("SELECT street_norm(?)", [street]).fetchone()
-    skey = str(row[0]) if row and row[0] else ""
-    if not skey:
+    """Parcels whose situs is this street address, and parties whose address it is. The street
+    may be a whole address on one line ("8 Main Street, Springfield, OH 12345"): the city,
+    state and ZIP are read off its end (equity.address_lines). When nothing is recorded at the
+    unit asked for, the building's records answer, and `notes` says so; `notes` also names a
+    list cut at the limit."""
+    zip5 = (zip5 or "").strip()[:5] or None
+    asks = [(al.Reading(street, city, None, zip5), True)]
+    for r in al.read(street):
+        one = replace(r, zip5=zip5 or r.zip5, city=city or r.city, sure=r.sure or bool(city))
+        asks.append((one, False))
+    notes: list[dict[str, Any]] = []
+    ids = _addresses_at(con, asks)
+    if not ids:
+        whole = [(replace(r, street=s), t) for r, t in asks if (s := al.without_unit(r.street))]
+        if ids := _addresses_at(con, whole):
+            notes.append({"building": "no record gives this unit: these are the records of the "
+                                      "building without a unit"})  # fmt: skip
+    if not ids:
         return {"parcels": [], "parties": []}
-    # Exact street, or an address kept as one unsplit line ("4388 WELLS ST BATON ROUGE LA
-    # 70808": no city or ZIP fields) that starts with the street and holds the ZIP.
-    cond = ("(a.street_key = ? OR (a.zip5 IS NULL AND a.city IS NULL"
-            " AND starts_with(a.street_key, ? || ' ')"
-            + (" AND contains(a.street_key, ?)" if zip5 else "") + "))")  # fmt: skip
-    params: list[Any] = [skey, skey] + ([zip5] if zip5 else [])
-    if zip5:
-        cond += " AND (a.zip5 = ? OR a.zip5 IS NULL)"
-        params.append(zip5)
-    if city:
-        cond += " AND (a.city IS NULL OR street_norm(a.city) = street_norm(?))"
-        params.append(city)
-    parcels = _rows(con, f"""
+
+    def cut(name: str, table: str, col: str, values: Iterable[str]) -> None:
+        con.execute(f"CREATE OR REPLACE TEMP TABLE {name} AS SELECT * FROM {table} "  # noqa: S608
+                    f"WHERE {by_key(con, table, col, values)}")  # fmt: skip
+
+    cut("_at_addr", "addresses", "address_id", ids)
+    cut("_at_parcel", "parcels", "situs_address_id", ids)
+    uids = [r[0] for r in con.execute("SELECT DISTINCT parcel_uid FROM _at_parcel").fetchall()]
+    cut("_at_value", "parcel_values", "parcel_uid", uids)
+    cut("_at_owner", "owners", "parcel_uid", uids)
+    held = [r[0] for r in con.execute("SELECT DISTINCT party_id FROM _at_owner").fetchall()]
+    cut("_at_owner_name", "names", "party_id", held)
+    cut("_at_name", "names", "address_id", ids)
+    parcels = _rows(con, """
         SELECT p.source_id, p.parcel_uid, a.line1, a.city, a.zip5, v.tax_year,
                v.appraised_total, v.assessed_value,
-               (SELECT list(DISTINCT n.raw_name) FROM owners o JOIN names n
+               (SELECT list(DISTINCT n.raw_name ORDER BY n.raw_name)
+                FROM _at_owner o JOIN _at_owner_name n
                   ON n.source_id = o.source_id AND n.party_id = o.party_id
                 WHERE o.source_id = p.source_id AND o.parcel_uid = p.parcel_uid) AS owners
-        FROM addresses a JOIN parcels p ON p.situs_address_id = a.address_id
-        LEFT JOIN parcel_values v ON v.source_id = p.source_id AND v.parcel_uid = p.parcel_uid
-        WHERE {cond} ORDER BY p.source_id, p.parcel_uid LIMIT ?
-    """, [*params, limit])  # noqa: S608  # fmt: skip
+        FROM _at_addr a JOIN _at_parcel p ON p.situs_address_id = a.address_id
+        LEFT JOIN _at_value v ON v.source_id = p.source_id AND v.parcel_uid = p.parcel_uid
+        ORDER BY p.source_id, p.parcel_uid LIMIT ?
+    """, [limit + 1])  # fmt: skip
     parties = _rows(con, f"""
         SELECT n.source_id || ':' || n.party_id AS ref, n.raw_name, n.party_kind,
                a.line1, a.city, a.zip5
-        FROM addresses a JOIN names n ON n.address_id = a.address_id
-        WHERE {cond} {not_restricted("n.source_id")} ORDER BY n.raw_name, ref LIMIT ?
-    """, [*params, limit])  # noqa: S608  # fmt: skip
-    return {"parcels": parcels, "parties": parties}
+        FROM _at_addr a JOIN _at_name n ON n.address_id = a.address_id
+        WHERE true {not_restricted("n.source_id")} ORDER BY n.raw_name, ref LIMIT ?
+    """, [limit + 1])  # noqa: S608  # fmt: skip
+    for t in ("addr", "parcel", "value", "owner", "owner_name", "name"):
+        con.execute(f"DROP TABLE _at_{t}")
+    out = {"parcels": parcels[:limit], "parties": parties[:limit]}
+    for k, v in (("parcels", parcels), ("parties", parties)):
+        if len(v) > limit:
+            notes.append({"cut": f"more than {limit} {k}: ask with a higher limit, or a ZIP"})
+    return out | ({"notes": notes} if notes else {})
 
 
 def judgments_from(con: duckdb.DuckDBPyConnection) -> str:
@@ -1712,7 +2053,11 @@ def judgments(
                  parcel_value DESC NULLS LAST, judgment_ref""", params)  # noqa: S608  # fmt: skip
     cols = [d[0] for d in cur.description]
     out: list[dict[str, Any]] = []
-    while len(out) < limit and (rows := cur.fetchmany(500)):
+    # a batch is graded whole, and each needs its parcels' owners: little more than is shown,
+    # then more at a time when a filter leaves few of them
+    size = max(limit, 25)
+    while len(out) < limit and (rows := cur.fetchmany(size)):
+        size = min(size * 4, 500)
         batch = add_clock([r for r in (dict(zip(cols, row, strict=True)) for row in rows)
                            if not suppressed(r["debtor_name"], keys)], as_of)  # fmt: skip
         batch = [r for r in batch if not hide_expired or (r.get("enforce_days_left") or 0) >= 0]
@@ -1725,6 +2070,21 @@ def judgments(
 # Instrument references that make two recorded judgments one claim: a correction or a
 # re-recording of a judgment records the same debt again, never a second one.
 SAME_CLAIM_REFS = ("corrects", "re_records")
+
+
+def other_grades(con: duckdb.DuckDBPyConnection, state: str, grades: str) -> str:
+    """What the judgment tables hold for a state in the grades not asked for: an empty answer
+    otherwise reads as no judgments at all."""
+    where, params = "", list[Any]()
+    if state.upper() != "ALL":
+        where, params = "AND state = ?", [state.upper()]
+    held = {str(g): int(n) for g, n in con.execute(f"""
+        SELECT coalesce(grade, 'none'), count(*) FROM {judgments_from(con)}
+        WHERE true {where} {not_restricted("source_id")} GROUP BY 1 ORDER BY 1
+    """, params).fetchall() if str(g) not in grades.upper()}  # noqa: S608  # fmt: skip
+    return ("not shown, by grade: " + ", ".join(f"{g} {n:,}" for g, n in held.items())
+            + " (none = no owner matched)" if held
+            else "no judgments are held for it in any other grade")  # fmt: skip
 
 
 def label_amounts(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -2006,7 +2366,7 @@ def addresses_by_id(con: duckdb.DuckDBPyConnection, ids: Iterable[str | None]
     if not keys:
         return {}
     cols = "address_id, line1, city, state, zip5, street_norm(line1) AS street"
-    sql = f"SELECT {cols} FROM addresses WHERE address_id IN {_in(keys)}"  # noqa: S608
+    sql = f"SELECT {cols} FROM addresses WHERE {by_key(con, 'addresses', 'address_id', keys)}"  # noqa: S608
     rows = _rows(con, sql, [])
     return {r["address_id"]: r for r in rows}
 
@@ -2158,6 +2518,8 @@ def _print_hits(hits: list[Hit]) -> None:
         links = "; ".join(b for b in bits if b) or "no links"
         print(f"{h.score:.2f} {h.rule:9} {h.raw_name}  [{h.state}] {h.address or ''}")
         print(f"     {links}  -> --show {h.ref}")
+        if h.change:
+            print(f"     read as: {h.change}")
         marks = [f"matcher {h.matcher}" if h.matcher else "",
                  "bankruptcy flag" if h.bankruptcy else "",
                  f"gate {h.gate}" if h.gate else "",
@@ -2301,6 +2663,8 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
             return 1
         if not args.json:
             _print_judgments(rows, judgment_totals(con, rows))
+            if not rows:
+                print(other_grades(con, args.judgments, args.grades))
             return 0
         out = {"totals": judgment_totals(con, rows), "rows": rows} if args.totals else rows
     elif args.docket:
@@ -2313,6 +2677,8 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
         hits = search(con, args.name, args.state, args.kind, args.limit)
         if not args.json:
             _print_hits(hits)
+            if len(hits) == args.limit:
+                print(f"the best {args.limit}: there may be more, ask with --limit or --state")
             return 0
         out = [asdict(h) | {"ref": h.ref} for h in hits]
     else:

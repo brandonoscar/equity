@@ -17,6 +17,7 @@ uv run python -m equity.search_index build --remote --states OH NY --workers 8
 uv run python -m equity.search_index compact                 # sort the lookup tables (faster)
 uv run python -m equity.search_index compact --only addresses # re-sort one table
 uv run python -m equity.search_index status
+uv run python -m equity.search_index leftovers        # rows of sources the index no longer lists
 uv run python -m equity.search_index export            # share: sorted Parquet parts in storage
 uv run python -m equity.search_index copy-index        # once: lake bucket -> config/index_store.yaml
 uv run python -m equity.search_index pull              # another machine: load the shared index
@@ -35,19 +36,100 @@ the configured store once, adding the hashes. Each table's local copy
 is deleted once uploaded, and `pull` loads one table at a time, so neither needs twice the
 index's disk. `pull` downloads them and loads a fresh local index, so the
 data and cross-linking sessions can search without rebuilding; a later `build --remote`
-re-indexes only the sources that changed since the export.
+re-indexes only the sources that changed since the export. A `pull` that is cut off goes on
+where it stopped when run again: the tables already loaded are not downloaded again, and the
+stored tables keep the states they finished (`_pull_state` in the half-loaded
+`data/search_index.pull.duckdb`).
+
+**An export never replaces a better one by accident.** Its parts go into a folder of their own
+(`_search_index/export-<time>/`), are listed back and their sizes compared, and the manifest names
+that folder last: until then, or if the export stops, a `pull` gets the last export whole. The last
+export's files stay in storage (about 34 GB; deleting them is the owner's call). `export` is
+refused, before anything is uploaded, when the shared index has a source this one lacks (unless it
+was dropped because its folder is gone, below), when a source has none of its rows left, or when a
+table has over 5% fewer rows; `--accept-losses` overrides, on the owner's word. `pull` checks each
+part's SHA-256 (a damaged one is downloaded once more, then refused) and each table's row count.
+`refresh` stops when the shared index cannot be read, where it used to build a new one from
+scratch. A checkout from before 2026-12-28 cannot pull an export in a folder: it stops at the
+first part, and its index is left as it was.
+
+**How long a pull takes** (the 2026-11-28 export, 4 CPUs, 16 GB of memory, 2026-12-24): 19
+minutes to download and load 33.6 GB of Parquet (845 parts), then the stored tables, which the
+export does not carry and every machine works out for itself:
+
+| Stored table | Time | Before |
+|---|---|---|
+| `debtor_owner_candidates` | 16 min | stopped after 10 min on New York alone (now about 1 min) |
+| `parcel_equity` | 8 min | unchanged |
+| `parcel_facts` | 20 min | out of disk with 13 GB free |
+| `ownership_periods` | 8 min | unchanged |
+| `chain_facts` | 8 min | out of disk with 12 GB free, on Illinois |
+| `bankruptcy_facts` | not finished | still runs out with 11 GB free (needs a fix in that module) |
+| `leads` | about 80 min (estimate: 9 chunks took 11 min) | unchanged |
+| judgments, trust facts, locators | 9 min (judgments for the eight states with leads) | locators are new |
+
+The loaded file is 60 GB with locators (49 GB of tables before the stored ones).
 
 `--workers` fetches that many sources at once (each into local Parquet of only the columns
 the index needs, deleted after) while one writer indexes them: Delaware's 14 sources take
 3.3 minutes with 8 workers, 8.5 serially.
 
-**Size.** The index takes about 260 bytes per party name (Delaware: 818k names, 256 MB).
-The whole lake has about 197 million party names, so a national index is roughly 50 GB:
-build by state (`--states`) unless the machine has that much free disk.
+**Size.** The shared index takes about 220 bytes per party name, everything included. On
+2026-12-24 the lake held 3,472 finished sources with 662M names; the index lacked 2,610 of them
+(402M names, and 1,184,878 of the 1,674,578 judgments). A sample of 60 missing sources (8.8M
+names), indexed and compacted in five small files on that machine:
+
+| Kind of source | Names in the sample | Bytes per name | Index and compact, per million names | Missing names | Estimated size |
+|---|---|---|---|---|---|
+| Recorder and lien indexes | 2.0M | 200 | 26 s | 219.2M | 43.8 GB |
+| Parcels | 1.8M | 316 | 33 s | 41.5M | 13.1 GB |
+| Courts | 1.2M | 136 | 21 s | 35.8M | 4.9 GB |
+| Businesses and licenses | 1.9M | 260 | 27 s | 78.5M | 20.4 GB |
+| Other lists | 1.8M | 95-118 | 15 s | 27.0M | 2.9 GB |
+
+So a full index is about **145 GB** (60 GB now and 85 GB more; the national stored tables grow
+too, by an amount the sample cannot show), and its export about 80 GB at today's ratio. Indexing
+the missing sources is about 3 hours of work at the sample's rate, before the stored tables and
+the download. The download can be the longer part: eight small court sources in the sample are
+stored as 5,000 to 12,000 Parquet files each (65,000 files for about 0.4M names, against 4,000
+for the other six), and storage served 30 to 50 files a second. Merge those parts in the lake
+first.
+
+**One index or a split** (recommendation, 2026-12-25; the owner decides):
+
+1. **Add the 43 missing sources that hold judgments first.** All 1,184,878 missing judgments are
+   in 3.1M names, about 0.4 GB: the index stays the size it is.
+2. **Then one full index, built on one machine with about 250 GB of disk, exported in slices**:
+   one per state and one for the national sources (`us.*`). A session pulls its state and,
+   when it needs them, the national lists. A cloud session has about 60 GB of disk, so it cannot
+   hold the full index. Estimated size on disk: New York 25 GB, national 18 GB, Florida 14 GB,
+   Texas 11 GB, Ohio 9 GB, Illinois 7 GB, Pennsylvania 7 GB; 46 of 53 slices are under 5 GB. What a
+   slice loses: the same name in another state. That question goes to the full index.
+3. **Export the stored tables too**, so a pull stops after loading instead of spending over two
+   hours working out what the build machine already has.
+
+| Cost (list prices, 2026-12-25) | Today | Full, one file | Full, in slices |
+|---|---|---|---|
+| Download per pull | 34 GB | 80 GB | Ohio 5 GB, New York 14 GB, national 10 GB |
+| Supabase, per pull past the plan's 250 GB a month ($0.09/GB) | $3.02 | $7.20 | $0.45 to $1.30 |
+| Pulls a month inside the 250 GB | 7 | 3 | 17 or more |
+| Cloudflare R2, per pull | $0 | $0 | $0 |
+| Keeping the export: Supabase ($0.0213/GB a month) / R2 ($0.015) | $0.72 / $0.50 | $1.70 / $1.20 | same as one file |
+
+The 250 GB is shared with everything else the project downloads.
+[Supabase egress](https://supabase.com/docs/guides/platform/manage-your-usage/egress),
+[Supabase storage](https://supabase.com/docs/guides/storage/pricing),
+[R2](https://developers.cloudflare.com/r2/pricing/). The build machine is not priced here.
 
 A source is re-indexed only when its version changed (the `_state.json` bundle remotely, the
-part markers locally), and sources gone from the lake are dropped, so `build` is cheap to
-re-run. Each source is replaced in one transaction. The file (`data/search_index.duckdb`, git-ignored)
+part markers locally), so `build` is cheap to re-run. A source is dropped only when its folder is
+confirmed gone (storage lists nothing under it): one that could not be read, is being built again,
+or whose Parquet is not there (`_offloaded`) keeps its rows, and the log says so. When more than 2%
+of the sources (at least 5) look gone at once, none is dropped. A drop clears every table with a
+`source_id`, and the addresses and words only that source used, and is noted in `dropped_sources`;
+`compact` then stores the leads again. The matcher's tables (`m_*`) are per state, not per source:
+they change with the state's next match. `leftovers` lists rows of unlisted sources (the 2026-11-28
+export has none; 2.4M of its 134M addresses are of no record, and lead nowhere; 1 to 3 minutes). Each source is replaced in one transaction. The file (`data/search_index.duckdb`, git-ignored)
 is written in DuckDB's v1.5 storage format so the MCP server, which pins its own DuckDB, can
 open it.
 
@@ -128,7 +210,37 @@ same key. Rules, best first:
 | `typo` | same word count, every query word but one is in the name, and that one is one edit (a letter dropped, added, changed, or two swapped) from a name word; 4+ letters | 0.88 |
 | `initial` | all query words but one are in the name, that one is an initial of a name word (or the reverse), and every full name word is accounted for | 0.85 |
 | `sounds_like` | every query word is in the name or has the same Soundex code and Jaro-Winkler similarity of at least 0.80 with a name word (3+ letters), word counts within one | 0.82, less 0.03 for an extra name word |
+| `joint_name` | the record names several people (`SMITH JOHN R & MARY ELLEN`), has three or more words that were not typed, and one of its people, alone or with the surname at the record's start or end, has every word typed plus at most two; never for a company | 0.86, less 0.01 for each word not typed |
 | `similar` | each query word's best Jaro-Winkler match among the name's words, averaged, is at least 0.90, and the word counts differ by at most one | 0.80 × similarity |
+
+**Written another way** (`equity.name_spellings`). `name_key` splits a word at every character
+that is not a letter or a digit, so O'BRIEN is `BRIEN O`, L.L.C. is `C L` and MUÑOZ is `MU OZ`,
+and none meets OBRIEN, LLC or MUNOZ. The matcher links records by that key, so it stays; search
+reads the question in the other ways a record may be written instead, which needs no new column
+and no rebuilt index. Each hit says what was changed (`change`, printed as "read as: BILL ->
+WILLIAM"):
+
+| Rule | The record is written | Score |
+|---|---|---|
+| `accent` | without the accents typed, or with one or two that were not | 0.97 |
+| `joined_word` | as one word or as two: OBRIEN and O'BRIEN, MCDONALD, DELACRUZ, VAN DYKE, SMITHJONES | 0.96 |
+| `company_form` | with the same legal form in other words: LLC, L.L.C., LIMITED LIABILITY COMPANY | 0.96 |
+| `abbreviation` | with a word cut short or in full: WM, CHAS, PROPS, MGMT, NATL, 1ST | 0.93 |
+| `nickname` | with an equivalent given name: BILL for WILLIAM | 0.90 |
+| `other_form` | with another legal form or none (ACME LLC, ACME INC): it may well be another company | 0.80 |
+| `fewer_words` | without one of the three or four words typed (a middle name) | 0.74 |
+
+One or two extra words in the record cost 0.05 each, an initial typed for a name 0.05, and each
+change after the first 0.03; the least certain change names the rule. A record must bear the rule
+out as printed: JOHN C L SMITH is not JOHN SMITH LLC. A hit is a lead whatever its score.
+
+`uv run python -m equity.search_benchmark` asks for 34 made-up names written another way, each
+with a least score and namesakes that must rank below it; `--db FILE --real 15` asks the index at
+hand for its own names, written another way, and prints how many come back in the first ten and
+how long that took (no name is printed). On the 2026-11-28 index (273M names, 4 CPUs,
+4 GB), 177 names asked for in eleven other ways and as written: 159 in the first ten, against 91
+before; the other 18 match too, behind ten or more records spelled exactly as asked. The median
+search took 1.9 to 3.3 s by kind of change, against 1.2 to 3.5 s before.
 
 Candidates come first from every name holding all the query's words in some form: the word,
 an equivalent given name, an indexed word with the same Soundex code and Jaro-Winkler
@@ -148,7 +260,29 @@ is a candidate, not a match: linking is the matcher's job (address and ZIP rules
 
 Address search standardizes the street with the matcher's `street_norm` (USPS Publication 28
 words: STREET → ST and so on) and finds parcels at that situs and parties whose address it is,
-including addresses kept as one unsplit line.
+including addresses kept as one unsplit line. The question may be a whole address on one line
+(`equity.address_lines`): `--address "8 Main Street, Springfield, OH 45501"` is read as its
+street, city, state and ZIP. With a ZIP, the street and ZIP decide, because a post office's city
+is often not the record's; without one, the city must be the same. Each source's `street_key`
+was written under the spelling rules of the day it was indexed (BRANCH was once kept, and is now
+BR), so a street is looked up under every spelling it may be stored as and compared in one, which
+needs no rebuilt index. When no record gives the unit asked for (APT 2), the building's records
+answer. `notes` in the answer says so, and names a list that was cut at the limit.
+
+Most sources do not say whether a party is a person or a company (`unknown`: about 72% of the
+stored names, against 0.4% marked `person`), so `--kind person` leaves out only parties known to
+be another kind, and each hit shows its own.
+
+**Questions asked of the real index.** 316 questions made from stored records of 38 states were
+asked on 2026-12-29, and each answer was checked against the stored rows. What they missed, and
+now find:
+
+| Asked | Found before | Found now |
+|---|---|---|
+| a whole address on one line | 0 of 14 | 14 of 14 |
+| an address with a unit no record gives | 0 of 14 | 14 of 14 |
+| a street spelled out, with its ZIP or city | 26 of 28 | 28 of 28 |
+| the first person of a joint record | 8 of 15 | 12 of 15 (the other 3 asked for part of a bank's name or a first name alone) |
 
 ### Measured
 
@@ -189,8 +323,118 @@ names:
 Read-only connections cap DuckDB's memory at 4 GB (`EQUITY_DUCKDB_MEMORY`), because agents run
 several searches at once and each DuckDB otherwise caches up to 80% of RAM. Point lookups read
 the big tables (names, addresses, instruments) by literal keys and never join them, which would
-make DuckDB build a hash table over all of one. `--parcel` takes about 8 s at this size: `owners` is sorted by party (for name search), so a
-parcel's owners are a scan; a fact sheet takes about 30 s.
+make DuckDB build a hash table over all of one.
+
+**Every kind of lookup** (`uv run python -m equity.search_timing --out
+data/derived/search_timing/x.json`): the shared index of 2026-11-28 (864 sources, 272.7M names)
+on a 4-CPU, 16 GB machine, on 2026-12-24. Cold is a new connection with the system's file cache
+dropped, warm the same question again; medians of 6, the slowest in brackets.
+
+| Lookup | Cold, before | Cold, now | Warm, before | Warm, now |
+|---|---|---|---|---|
+| name as written | 2.6 s (3.5) | 2.5 s (3.1) | 1.6 s | 1.5 s |
+| name, one typo | 3.0 s (3.1) | 2.8 s (3.2) | 1.7 s | 1.9 s |
+| address | 17.0 s (23.5) | 0.2 s (0.3) | 14.6 s | 0.1 s |
+| one party (`--show`) | 256 and 285 s | 1.3 s (1.5) | not run | 0.9 s |
+| one parcel (`--parcel`) | 290 and 291 s | 1.2 s (1.5) | not run | 0.9 s |
+| fact sheet | 525 s | 3.8 s (8.7) | not run | 3.2 s |
+| a state's 50 best leads | under 0.1 s | under 0.1 s | under 0.1 s | under 0.1 s |
+
+The old party, parcel and fact-sheet lookups were timed on two, two and one of the six
+questions, with 12 GB of memory: with the usual 4 GB they spilled to disk until it was full. A
+fact sheet costs about 1.3 s per parcel on it. Every answer both versions gave is the same
+(SHA-256 of the whole answer; `--against` compares two runs). The leads table held eight states
+(69,021 leads); every other table read was whole, except `bankruptcy_facts`, which was not built
+(see "Build the catalog"). What made the difference:
+
+- **Row locators.** A table is sorted by one key, so a lookup by another was a scan: a parcel's
+  owners (`owners` is sorted by party), a document's parties, an address's parcels.
+  `compact` and `pull` now store `at_<table>_<column>` for each of `LOCATED`: a 32-bit hash of
+  the value and the row's position, sorted by hash, about 5.4 bytes a row (6.5 GB and 64 s for
+  this index). `by_key(con, table, col, values)` writes the condition: the positions, and the
+  column's own test, so a hash collision cannot add a row. It scans as before when the index has
+  no locator, the table changed since, or more than 20,000 rows match. `build` drops them; the
+  next `compact` stores them again (`compact --only locators` stores just them). Without them a
+  parcel takes about 22 s.
+- **Category tags on the party's own rows.** `--show`, `--parcel` and the fact sheet tag a party
+  or parcel with the 28 category queries. Each used to read the whole country's tables; they
+  now read temp tables of the rows tied to that party or parcel (`opportunities._scope`).
+
+**Judgments, businesses and categories** (the same index with its locators, the same machine at
+4 GB, 2026-12-28; medians of 6 questions, 36 for categories, the slowest in brackets). Tests ran
+beside part of the "before" run, so its cold times are high; the warm ones compare.
+
+| Lookup | Cold, before | Cold, now | Warm, before | Warm, now |
+|---|---|---|---|---|
+| name as written | 22.7 s (38.1) | 3.1 s (3.9) | 1.3 s (1.9) | 1.1 s (1.9) |
+| name, one typo | 7.2 s | 3.5 s (4.4) | 1.7 s (2.2) | 1.4 s (2.0) |
+| address | 0.4 s | 0.2 s (0.3) | 0.1 s (0.2) | 0.1 s (0.2) |
+| one party | 3.2 s | 1.3 s (2.0) | 0.7 s (0.9) | 0.5 s (0.7) |
+| one parcel | 4.6 s | 1.3 s (1.6) | 0.9 s (0.9) | 0.7 s (0.8) |
+| fact sheet | 7.1 s | 3.2 s (7.4) | 2.6 s (6.0) | 1.9 s (5.2) |
+| a state's or a debt type's judgments | 6.9 s (7.3) | 0.5 s (0.6) | 1.9 s (2.3) | 0.2 s (0.3) |
+| one judgment | 0.1 s (13.8) | 0.1 s (5.7) | under 0.1 s (8.4) | under 0.1 s (4.0) |
+| one business | 14.1 s (20.7) | 2.1 s (8.5) | 4.2 s (15.4) | 0.6 s (3.0) |
+| a category | 17 of 36 failed | 7.1 s (60.9) | 17 of 36 failed | 3.4 s (54.9) |
+
+17 of the 36 category questions (18 categories, in Ohio and in every state) used to fill the
+memory and then the disk (2.6 GB free) and answer nothing. All 36 now answer. The 19 that did
+answer went from up to 40 s to at most 6.5 s warm. The slowest left were every-state questions;
+they now pick the first rows before any name is read (below). Each category asked once, before
+and now:
+
+| Category | Every state | One state, median (slowest) |
+|---|---|---|
+| Abandoned property | 60 s, now 16 s | 13.7 s (44), now 6.4 s (26) |
+| Inherited property | 38 s, now 5 s | 7.0 s (24), now 3.0 s (7) |
+| Overpaid property taxes | 37 s, now 14 s | 8.5 s (30), now 1.7 s (14) |
+| Tax liens | 37 s, now 15 s | 14.3 s (40), now 7.4 s (17) |
+| Tax deeds | 17 s, now 3 s | 0.1 s (17), now 0.1 s (6) |
+
+These five and patents (no rows in this index) gave the same rows before and now in all 318
+questions: each category in every state together and in each of 52. On a machine just started,
+with none of the file in memory (55 MB/s disk), the first overpaid-taxes question took 539 s,
+before this last change. No lookup filters by county, so none was timed.
+
+Every answer is the same as before, but for one that was never stable: a case's judgment types
+were listed in no fixed order. For the 17 that failed, the old code with 13 GB finished 6, all
+the same; the other 11 have no old answer, and were compared with the new code reading every
+matching record instead of the newest. What made the difference:
+
+- **Categories read the newest records first.** A rule shows its newest rows, so the rule's
+  record ids and dates are read, then only the parties, names and addresses of the first few
+  hundred. They are the answer when the last row shown comes before every record left out;
+  else ten times as many are read, then all (`opportunities._newest`). A list dated one day, or
+  not dated, is read in the order of its parties, as it is shown.
+- **Owners of a name or type: whole sources at a time.** Such rows sort by day, source and party,
+  so the most recently observed sources come first; their matching names are read until they give enough
+  rows, not all 273M names (`opportunities._owners`). A one-day or undated list of documents is
+  read by the first parties of its first source (`_who_first`).
+- **`at_names_unlinked`**, stored with the locators: the 371 sources that name somebody outside
+  their documents and cases. A category looked through every name to find that out (17 s). It
+  takes about a minute to store. An index without it answers the same, slower.
+- **Locators where they were not used**: the owners of a judgment's parcels, a business's roles,
+  and addresses by id (`at_addresses_address_id`, new: 0.8 GB). `addresses` is sorted by id, but
+  300 of them lie all over it.
+
+**Saved searches over the index** (`config/searches/`, `over: index`; second run, 4 GB, the
+state with the most to read; the machine had 1.8 GB of disk free):
+
+| Saved search | State | Before | Now | Rows |
+|---|---|---|---|---|
+| `lender_sued_mortgagor` | FL | failed, disk full | 31 s | 52 |
+| `debtor_holds_mortgage_or_contract` | FL | failed, disk full | 34 s | 12,725 |
+| `debtor_plaintiff_pending` | FL | 13 s | 12 s (not changed) | 14,648 |
+| `tax_lien_vs_value` | PA | 3.8 s | 3.3 s | 169,788 |
+| `upcoming_sale_with_junior` | all tried | under 0.1 s | under 0.1 s | 0: this copy has no scheduled sale |
+
+The two that failed did so in every state tried, even one with nothing to find: they listed the
+parcels of every document in the index to look up a few. They now start from the state's few
+matching names and read only those documents. The old SQL, given only Florida's records, returns
+the same rows in the same order; so do 400 sets of made-up records with parcels, owners and
+releases, which Florida's mortgages here lack (none is tied to a parcel). `tax_lien_vs_value`
+added its amounts in no fixed order, so the last digits of a sum, and with them the order of
+rows, changed between runs: the sum is now rounded to the cent.
 
 Before the uncapped all-words candidates and `word_edits`, one-typo name recall at this size was
 0.68 (a typo in a surname held by 100,000 names fell outside the capped lists), and fetching
@@ -263,7 +507,12 @@ can have hundreds): the right name comes back, and `--state` or `--kind` narrows
   gets no row: senior debt there is unknown, not zero. Where under 95% of the loaded mortgages
   are tied to a parcel (`mortgage_search` = `partly_searched`; rule in
   `equity.mortgage_search`, counts per county in `v_mortgage_search`), `equity_est` is NULL
-  too, and `equity_partial_est` holds the value less the mortgages that were found. Net equity stays gross value minus recorded open
+  too, and `equity_partial_est` holds the value less the mortgages that were found.
+  `mortgage_check` answers for the one property: `searched`, `possible_mortgage` (a mortgage that
+  names no parcel could be on it: `v_possible_mortgages`, filtered on `parcel_uid`) or `unknown`.
+  `equity_checked_est` is the value where that reads `searched` and no mortgage is on record: an
+  estimate, always shown with `equity_label`
+  (`docs/mortgage_search.md`). It does not change `equity_est`. Net equity stays gross value minus recorded open
   mortgages: delinquent property tax is shown beside it, never netted from it
   (`parcel_equity.tax_delinquency_listings`, `leads.tax_delinquent_parcels`: counts of the
   `tax_delinquencies` listings, which print no amount).
@@ -399,8 +648,16 @@ case records (Citrus and Hillsborough FL civil, Harris TX district, FJC federal 
 judicial cases), one row per parcel of an owner with the debtor's exact name key in the same
 state, graded A (same address), B (same ZIP, or a business on a parcel in the court's county)
 or C (same name in the state). Each row carries the court, case number, case type, status,
-the amount and where it came from (`judgment`, `judgment_terms` or `docket_text`), and the
-first docket entry mentioning a satisfaction or vacatur. A partial satisfaction (the entry
+the amount and where it came from (`judgment`, `judgment_terms` or `docket_text`), and how
+the case ended: the source's own `judgment_event` rows first (satisfied or vacated once every
+judgment of the case has ended; `satisfaction_text` then reads `judgment_event: satisfied`;
+a partial payment, or a case where only some judgments ended, is a partial satisfaction with
+the amount paid where the source prints it), else the first docket entry mentioning a
+satisfaction or vacatur. The index reads the events from `judgment_events`; until it loads
+that table, only the docket text counts. `debt_status` and `debt_status_reason` give one
+status per case (`equity.debt_status`): paid or vacated from a dated ending, else the case's
+printed status word as `config/debt_status.yaml` maps it (open, paid, dismissed, ...); a word
+the config does not list stops the build. A partial satisfaction (the entry
 says partial, or "AS TO <one defendant>", not "AS TO ALL") is `partial_satisfied_on` /
 `partial_satisfaction_text` instead: the judgment stands against the others and stays on the
 list. `obligors` lists every party the source prints as owing the case's judgments
@@ -530,12 +787,15 @@ many years make a mortgage dormant; how far above the town ratio counts as over-
 not run and is listed under `skipped` as "parameter not set". Creditor roles and government
 names are never tagged, and restricted debt kinds never come back.
 
+A rule shows its first rows (25, or `--limit`), newest first. When it has more, `cut` in the
+answer names the rule and the text output says "cut: the first 25 are shown".
+
 `--show <ref>` and `--parcel <id>` carry `categories`: each category the record's own
 documents, cases, list entries and matcher rows (and, for a party, the parcels it owns) fall
 in, with the rule and up to five records. The `equity-tools` MCP server has the same as the
 `category` tool (no `category`: the list). Which sources feed each category, in how many
 states, and the gaps are in the generated `docs/categories.md`
-(`uv run python -m equity.opportunities --coverage > docs/categories.md`, checked in CI).
+(`uv run python -m equity.opportunities --coverage > docs/categories.md`; built, not committed).
 A category tag is a reason to look, never a finding or a score.
 
 ## Docket text search
@@ -691,7 +951,7 @@ The catalog keeps `name_key()` and `street_norm()` as macros, plus these views:
 | `trust_facts` | stored by `compact` and `pull` (`compact --only trust_facts` rebuilds it): per indexed name that prints them, its trust name, revocability and trust date, with the text read, `source_field` and `rule_version`; filter on `party_id` (`docs/definitions.md`, "Trust facts") |
 | `docket_events` | stored by `compact` and `pull`: each docket entry of a court with a `docket_events` table in its config (Citrus and Hillsborough garnishment, FL), classified as printed: clock events, writs of execution and garnishment and their returns, answers and outcomes, motions to vacate and their results, appellate decisions (`docs/definitions.md`, "Docket events"); `--show` lists those of the record's cases |
 | `v_parcel_facts` / `parcel_facts` | per parcel: owner mailing address is the situs (yes/no), owner mailing address in the parcel's state (yes/no), deeds loaded, last deed date (`docs/definitions.md`, "Parcel facts"); stored by `compact` |
-| `leads` | stored by `compact`: one ranked row per debtor_owner_candidates row with the identity grade (best debtor-owner pair by the matcher's rules: `lien_names_parcel`, `matcher_auto`, `name_address`, `matcher_review`, `name_zip`, `name_only`), net equity over owned parcels where recorder data exists, open mortgage principal, homestead, deeds recorded after the first debt, the matcher's bankruptcy flags and same-name bankruptcy cases, and the debt's age. Ranked by grade, known net equity, then debt amount |
+| `leads` | stored by `compact`: one ranked row per debtor_owner_candidates row with the identity grade (best debtor-owner pair by the matcher's rules: `lien_names_parcel`, `matcher_auto`, `name_address`, `matcher_review`, `name_zip`, `name_only`), net equity over owned parcels where recorder data exists, open mortgage principal, homestead, deeds recorded after the first debt, the matcher's bankruptcy flags and same-name bankruptcy cases, and the debt's age. Ranked by grade, known net equity, then debt amount. `parcels`, `parcel_value`, `owned_parcels`, net equity, open mortgage principal, homestead and owner-occupied count only the graded owners (`graded_owner_refs`: the owner records whose own pair with the debtor reaches the lead's grade); same-name owners who grade lower are other people until shown otherwise. A name-only lead grades every same-name owner alike and keeps the state-wide sum. `same_name_parcels` and `same_name_parcel_value` keep that sum for every lead; transfers and liens on owned parcels still look at every same-name owner |
 | `v_debtor_owner_candidates` | one row per name and state: debtor-side parties (debtor, borrower, grantor) on a judgment, lien or lis pendens whose exact name also owns parcels in the same state, with debts and parcels aggregated (name-only leads; on Ohio, Kentucky and Louisiana: 53,252 names, about 2 s) |
 
 ```sql
@@ -719,7 +979,8 @@ WHERE street_norm(line1) = street_norm('123 Main Street') AND zip5 = '43215';
 
 A second project server, `equity-tools` (`uv run python -m equity.mcp_server`), offers the
 search functions themselves as tools: `search`, `show`, `parcel`, `grade`, `network`, `leads`,
-`facts`, `address` and `category`, each returning the same JSON as the CLI. It implements MCP's
+`facts`, `address` and `category`, each returning the same JSON as the CLI. Every search answer
+ends with a Coverage text (below). It implements MCP's
 JSON-RPC over stdio directly (no MCP library, no new dependency) and opens the index read-only
 per call.
 
@@ -728,6 +989,39 @@ read-only by default, caps results at 500 rows and 120 seconds, and opens a fres
 query (`--ephemeral-connections`), so it holds no lock between queries. DuckDB allows one
 writer per file: while `build` or `compact` runs, queries wait for it (`status`, `export` and
 search only read).
+
+### What an answer covered (`equity.search_coverage`)
+
+An empty list alone cannot say whether a name is absent or was never collected. Each answer of
+the `equity-tools` server ends with one of three lines, and what it looked in:
+
+| Line | Means |
+|---|---|
+| `found 3 in 41 sources for OH` | records came back. `found at least 25` when the answer is as long as its limit |
+| `nothing found in 41 sources for OH through 2026-11-30` | sources that could have answered are loaded and hold no match. The date is where the kind of record that stops soonest stops; `(one only through 2019-04-02)` names the source that stops first |
+| `not covered: ...` | nothing loaded could have answered, and why: no source is registered there, one is registered but not in this index, its kind is kept out of searches, a table was never built or has no row for that state, no record has that ZIP. Also when the call itself could match nothing: a name where a ref belongs, a document given to `show`, a state spelled out |
+
+```
+Coverage: nothing found in 2 sources for OH through 2021-01-05. No match here means not collected here, not that it does not exist.
+Looked in: documents (1, 2020-06-01 to 2021-01-05); owners (1, 2026-11-01 to 2026-11-01); oldest indexed 2026-12-28.
+Filters used: min_debt. Without them there may be more.
+Registered for OH and not in this index: 286 (oh.adams.recorder_index, ...).
+```
+
+The `coverage` tool, and the command, list the sources themselves: county, kind of record,
+first and last date, day read, and what is registered but not loaded.
+
+```bash
+uv run python -m equity.search_coverage --state OH --county Trumbull
+```
+
+A source counts for one county when the registered list says so, or when its id names one county
+of its state (`nc.buncombe.unpaid_taxes`). `parcels` are the parcel lists that print no owner names.
+
+Dates before 1700 or after the build are typos in the record and are left out. "indexed" in
+place of "read" means the build did not store the day the source was read (`note_read`). The
+list is measured from the index once per process, or read from its `source_coverage` table when
+a build stored one (`store`). What is registered comes from `docs/coverage_by_county.md`.
 
 ## Licenses of what this uses
 

@@ -1,0 +1,2127 @@
+{
+ "part": 1,
+ "sites": [
+  {
+   "CITY_NAME": "DELAWARE CITY",
+   "CREATE_DATE": "01-MAR-00",
+   "LOCATION_ADDRESS": "215 TEST ST",
+   "POSTAL_CODE": "19706",
+   "PRIMARY_NAME": "TESTOWNER 40421A CORP",
+   "REGISTRY_ID": "711790038173",
+   "STATE_CODE": "DE",
+   "names": [
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "DELAWARE CITY",
+     "MAILING_ADDRESS": "6582 TEST ST",
+     "NAME": "TESTOWNER 40A565 CORP",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "e85091e5a669",
+     "POSTAL_CODE": "19706",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "NAME": "TESTOWNER 51D197",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "e85091e5a669"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY",
+     "NAME": "TESTOWNER A5C0ED CORP",
+     "PGM_SYS_ACRNM": "TRIS",
+     "PGM_SYS_ID": "9017c67d109d"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "DELAWARE CITY",
+     "MAILING_ADDRESS": "215 TEST ST",
+     "NAME": "TESTOWNER 18D325 CORP",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "e85091e5a669",
+     "POSTAL_CODE": "197060000",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "DELAWARE CITY",
+     "MAILING_ADDRESS": "215 TEST ST",
+     "NAME": "TESTOWNER 23A25A",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "e85091e5a669",
+     "POSTAL_CODE": "19706",
+     "STATE_CODE": "DE",
+     "SUPPLEMENTAL_ADDRESS": "6074 TEST ST"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "NAME": "TESTOWNER 40A565 CORP",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "e85091e5a669"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "NAME": "TESTOWNER 194A77",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "e85091e5a669"
+    }
+   ]
+  },
+  {
+   "CITY_NAME": "MIDDLETOWN",
+   "CREATE_DATE": "01-MAR-00",
+   "LOCATION_ADDRESS": "4603 TEST ST",
+   "POSTAL_CODE": "19709-1085",
+   "PRIMARY_NAME": "TESTOWNER 485D07 INC",
+   "REGISTRY_ID": "387782676730",
+   "STATE_CODE": "DE",
+   "names": [
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "MIDDLETOWN",
+     "MAILING_ADDRESS": "5953 TEST ST",
+     "NAME": "TESTOWNER D51A72 INC",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "10b850f1e0e9",
+     "POSTAL_CODE": "19709",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "CITY_NAME": "WATERBURY",
+     "MAILING_ADDRESS": "4682 TEST ST",
+     "NAME": "TESTOWNER A87520 INC",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "597c166d6233",
+     "POSTAL_CODE": "06702",
+     "START_DATE": "01-JAN-96",
+     "STATE_CODE": "CT"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "WATERBURY",
+     "MAILING_ADDRESS": "4682 TEST ST",
+     "NAME": "TESTOWNER A87520 INC",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "10b850f1e0e9",
+     "POSTAL_CODE": "06702",
+     "START_DATE": "01-JAN-96",
+     "STATE_CODE": "CT"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "NAME": "TESTOWNER 4C3A70 INC",
+     "PGM_SYS_ACRNM": "TSCA",
+     "PGM_SYS_ID": "259b5cf80259"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "CITY_NAME": "MIDDLETOWN",
+     "MAILING_ADDRESS": "5953 TEST ST",
+     "NAME": "TESTOWNER A87520 INC",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "10b850f1e0e9",
+     "POSTAL_CODE": "19709",
+     "START_DATE": "01-JAN-96",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "NAME": "TESTOWNER D51A72 INC",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "10b850f1e0e9"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY",
+     "NAME": "TESTOWNER A87520 INC",
+     "PGM_SYS_ACRNM": "EIS",
+     "PGM_SYS_ID": "3ab3f0f1af6e"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "CITY_NAME": "WATERBURY",
+     "MAILING_ADDRESS": "4682 TEST ST",
+     "NAME": "TESTOWNER A87520 INC",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "10b850f1e0e9",
+     "POSTAL_CODE": "06702",
+     "START_DATE": "01-JAN-96",
+     "STATE_CODE": "CT"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "FERNDALE",
+     "MAILING_ADDRESS": "4557 TEST ST",
+     "NAME": "TESTOWNER A87520 INC",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "10b850f1e0e9",
+     "POSTAL_CODE": "48220",
+     "START_DATE": "01-JAN-96",
+     "STATE_CODE": "MI"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY",
+     "CITY_NAME": "WATERBURY",
+     "MAILING_ADDRESS": "706 TEST ST",
+     "NAME": "TESTOWNER 4C3A70 INC",
+     "PGM_SYS_ACRNM": "TSCA",
+     "PGM_SYS_ID": "4e1f6b525cc7",
+     "POSTAL_CODE": "06702",
+     "STATE_CODE": "CT"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "NAME": "TESTOWNER 7E1A8A INC",
+     "PGM_SYS_ACRNM": "TSCA",
+     "PGM_SYS_ID": "259b5cf80259"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY",
+     "NAME": "TESTOWNER 66B513 CORP",
+     "PGM_SYS_ACRNM": "TRIS",
+     "PGM_SYS_ID": "fdca90981b4e"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "NAME": "TESTOWNER A87520 INC",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "10b850f1e0e9"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY",
+     "CITY_NAME": "WATERBURY",
+     "MAILING_ADDRESS": "706 TEST ST",
+     "NAME": "TESTOWNER 7E1A8A INC",
+     "PGM_SYS_ACRNM": "TSCA",
+     "PGM_SYS_ID": "4e1f6b525cc7",
+     "POSTAL_CODE": "06702",
+     "STATE_CODE": "CT"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "WATERBURY",
+     "MAILING_ADDRESS": "4682 TEST ST",
+     "NAME": "TESTOWNER A87520 INC",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "597c166d6233",
+     "POSTAL_CODE": "06702",
+     "START_DATE": "01-JAN-96",
+     "STATE_CODE": "CT"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "WATERBURY",
+     "MAILING_ADDRESS": "4682 TEST ST",
+     "NAME": "TESTOWNER 6557BD",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "10b850f1e0e9",
+     "POSTAL_CODE": "06702",
+     "START_DATE": "01-JAN-96",
+     "STATE_CODE": "CT"
+    }
+   ]
+  },
+  {
+   "CITY_NAME": "NEW CASTLE",
+   "CREATE_DATE": "01-MAR-00",
+   "LOCATION_ADDRESS": "259 TEST ST",
+   "POSTAL_CODE": "19720",
+   "PRIMARY_NAME": "TESTOWNER E1B9FD LLC",
+   "REGISTRY_ID": "102537923052",
+   "STATE_CODE": "DE",
+   "names": [
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "2297 TEST ST",
+     "NAME": "TESTOWNER D8E67C",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "bb3f0c54a87e",
+     "POSTAL_CODE": "19801",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY",
+     "NAME": "TESTOWNER EA9518 CORP",
+     "PGM_SYS_ACRNM": "TRIS",
+     "PGM_SYS_ID": "eb8056a6d5ab"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY",
+     "NAME": "TESTOWNER C7FA47 LLC",
+     "PGM_SYS_ACRNM": "TRIS",
+     "PGM_SYS_ID": "eb8056a6d5ab"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY",
+     "NAME": "TESTOWNER C7FA47 LLC",
+     "PGM_SYS_ACRNM": "EIS",
+     "PGM_SYS_ID": "380d5b29f8e3"
+    }
+   ]
+  },
+  {
+   "CITY_NAME": "NEW CASTLE",
+   "CREATE_DATE": "01-MAR-00",
+   "LOCATION_ADDRESS": "7393 TEST ST",
+   "POSTAL_CODE": "19720-3154",
+   "PRIMARY_NAME": "TESTOWNER 95D5A3",
+   "REGISTRY_ID": "967668950248",
+   "STATE_CODE": "DE",
+   "names": [
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "NEW CASTLE",
+     "MAILING_ADDRESS": "6017 TEST ST",
+     "NAME": "TESTOWNER FCE87C",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "a58a14414224",
+     "POSTAL_CODE": "19720",
+     "STATE_CODE": "DE"
+    }
+   ]
+  },
+  {
+   "CITY_NAME": "WILMINGTON",
+   "CREATE_DATE": "01-MAR-00",
+   "LOCATION_ADDRESS": "3839 TEST ST",
+   "POSTAL_CODE": "19801",
+   "PRIMARY_NAME": "TESTOWNER 247576",
+   "REGISTRY_ID": "154424895376",
+   "STATE_CODE": "DE",
+   "names": [
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY",
+     "NAME": "TESTOWNER F55863",
+     "PGM_SYS_ACRNM": "EIS",
+     "PGM_SYS_ID": "5f4e4b4af934"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY",
+     "NAME": "TESTOWNER F55863",
+     "PGM_SYS_ACRNM": "TRIS",
+     "PGM_SYS_ID": "8c9e73334e0e"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "2043 TEST ST",
+     "NAME": "TESTOWNER 2E928C",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "eedf259e5ef7",
+     "POSTAL_CODE": "198013973",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "6166 TEST ST",
+     "NAME": "TESTOWNER 2B4464 INC",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "eedf259e5ef7",
+     "POSTAL_CODE": "19801",
+     "START_DATE": "01-OCT-79",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "NEW YORK",
+     "MAILING_ADDRESS": "8825 TEST ST",
+     "NAME": "TESTOWNER 2F6191 LP",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "73ba0df84a69",
+     "POSTAL_CODE": "10022",
+     "START_DATE": "01-JUL-16",
+     "STATE_CODE": "NY"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "1384 TEST ST",
+     "NAME": "TESTOWNER BE1356 INC",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "eedf259e5ef7",
+     "POSTAL_CODE": "19801-4417",
+     "START_DATE": "01-OCT-79",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "NEW BRUNSWICK",
+     "MAILING_ADDRESS": "8758 TEST ST",
+     "NAME": "TESTOWNER 2B4464 INC",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "eedf259e5ef7",
+     "POSTAL_CODE": "08933",
+     "START_DATE": "01-OCT-79",
+     "STATE_CODE": "NJ"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "6166 TEST ST",
+     "NAME": "TESTOWNER 982167 INC",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "eedf259e5ef7",
+     "POSTAL_CODE": "19801",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "NAME": "TESTOWNER BE1356 INC",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "73ba0df84a69",
+     "START_DATE": "01-OCT-79"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "1384 TEST ST",
+     "NAME": "TESTOWNER BE1356 INC",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "eedf259e5ef7",
+     "POSTAL_CODE": "19801-4417",
+     "START_DATE": "01-OCT-79",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "NAME": "TESTOWNER 982167 INC",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "eedf259e5ef7"
+    }
+   ]
+  },
+  {
+   "CITY_NAME": "WILMINGTON",
+   "CREATE_DATE": "01-MAR-00",
+   "LOCATION_ADDRESS": "7944 TEST ST",
+   "POSTAL_CODE": "198022804",
+   "PRIMARY_NAME": "TESTOWNER 4D53E7",
+   "REGISTRY_ID": "691260769132",
+   "STATE_CODE": "DE",
+   "names": [
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "3828 TEST ST",
+     "NAME": "TESTOWNER D077DD CO",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "aea942c5c0a0",
+     "POSTAL_CODE": "19802",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "NEWARK",
+     "MAILING_ADDRESS": "3992 TEST ST",
+     "NAME": "TESTOWNER 8C42E1 INC",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "aea942c5c0a0",
+     "POSTAL_CODE": "19711",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "CITY_NAME": "WHITE PLAINS",
+     "MAILING_ADDRESS": "7516 TEST ST",
+     "NAME": "TESTOWNER D535FF LLC",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "fef17e158b91",
+     "POSTAL_CODE": "10604",
+     "START_DATE": "26-FEB-10",
+     "STATE_CODE": "NY"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "3549 TEST ST",
+     "NAME": "TESTOWNER D077DD CO",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "aea942c5c0a0",
+     "POSTAL_CODE": "19802",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY",
+     "NAME": "TESTOWNER 3BABA4 INC",
+     "PGM_SYS_ACRNM": "TRIS",
+     "PGM_SYS_ID": "3b863f991a21"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "WHITE PLAINS",
+     "MAILING_ADDRESS": "7516 TEST ST",
+     "NAME": "TESTOWNER D535FF LLC",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "fef17e158b91",
+     "POSTAL_CODE": "10604",
+     "START_DATE": "26-FEB-10",
+     "STATE_CODE": "NY"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "3549 TEST ST",
+     "NAME": "TESTOWNER 82E739 CO",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "aea942c5c0a0",
+     "POSTAL_CODE": "19802",
+     "STATE_CODE": "DE"
+    }
+   ]
+  },
+  {
+   "CITY_NAME": "WILMINGTON",
+   "CREATE_DATE": "01-MAR-00",
+   "LOCATION_ADDRESS": "6282 TEST ST",
+   "POSTAL_CODE": "19809",
+   "PRIMARY_NAME": "TESTOWNER 729F96",
+   "REGISTRY_ID": "753966008652",
+   "STATE_CODE": "DE",
+   "names": [
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "NAME": "TESTOWNER C28E41 CO",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "855069c56240",
+     "START_DATE": "01-JAN-43"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "NAME": "TESTOWNER 830F5E CO",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "855069c56240",
+     "START_DATE": "01-JAN-43"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY",
+     "NAME": "TESTOWNER 1F99B3",
+     "PGM_SYS_ACRNM": "EGRID",
+     "PGM_SYS_ID": "cdbc66185e4d"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "2943 TEST ST",
+     "NAME": "TESTOWNER 8C57E1 LLC",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "cf294c2cde7a",
+     "POSTAL_CODE": "19899",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "NAME": "TESTOWNER A2E222 CO",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "cf294c2cde7a"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "HOUSTON",
+     "MAILING_ADDRESS": "4905 TEST ST",
+     "NAME": "TESTOWNER 9330B4 LLC",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "cf294c2cde7a",
+     "POSTAL_CODE": "77002",
+     "START_DATE": "01-JUL-10",
+     "STATE_CODE": "TX",
+     "SUPPLEMENTAL_ADDRESS": "601 TEST ST"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "7900 TEST ST",
+     "NAME": "TESTOWNER 9330B4 LLC",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "cf294c2cde7a",
+     "POSTAL_CODE": "19801",
+     "START_DATE": "01-JUL-10",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "MORRISVILLE",
+     "MAILING_ADDRESS": "5678 TEST ST",
+     "NAME": "TESTOWNER CB2C53",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "cf294c2cde7a",
+     "POSTAL_CODE": "19087",
+     "STATE_CODE": "PA"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "2943 TEST ST",
+     "NAME": "TESTOWNER B57437 INC",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "cf294c2cde7a",
+     "POSTAL_CODE": "19809",
+     "START_DATE": "01-JUL-10",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "NEWARK",
+     "MAILING_ADDRESS": "7110 TEST ST",
+     "NAME": "TESTOWNER 43DEF3",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "cf294c2cde7a",
+     "POSTAL_CODE": "19714",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "HOUSTON",
+     "MAILING_ADDRESS": "2484 TEST ST",
+     "NAME": "TESTOWNER 9330B4 LLC",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "cf294c2cde7a",
+     "POSTAL_CODE": "77002",
+     "START_DATE": "01-JUL-10",
+     "STATE_CODE": "TX"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY",
+     "END_DATE": "31-DEC-10",
+     "NAME": "TESTOWNER FA3FA9 CORP",
+     "PGM_SYS_ACRNM": "E-GGRT",
+     "PGM_SYS_ID": "fa382ea12702",
+     "START_DATE": "01-JAN-10"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "NAME": "TESTOWNER CB8792 LLC",
+     "PGM_SYS_ACRNM": "EGRID",
+     "PGM_SYS_ID": "cdbc66185e4d"
+    },
+    {
+     "AFFILIATION_TYPE": "TRANSMISSION OR DISTRIBUTION SYSTEM OWNER",
+     "NAME": "TESTOWNER 1F99B3",
+     "PGM_SYS_ACRNM": "EIA-860",
+     "PGM_SYS_ID": "29f3bf429ce9"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "NAME": "TESTOWNER B57437 INC",
+     "PGM_SYS_ACRNM": "CAMDBS",
+     "PGM_SYS_ID": "29f3bf429ce9",
+     "START_DATE": "01-JAN-00"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY",
+     "NAME": "TESTOWNER CB8792 LLC",
+     "PGM_SYS_ACRNM": "EIS",
+     "PGM_SYS_ID": "90bbeee196f9"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "NEWARK",
+     "MAILING_ADDRESS": "3786 TEST ST",
+     "NAME": "TESTOWNER C28E41 CO",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "855069c56240",
+     "POSTAL_CODE": "19714",
+     "START_DATE": "01-JAN-43",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "2287 TEST ST",
+     "NAME": "TESTOWNER D35210 CO",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "855069c56240",
+     "POSTAL_CODE": "19899",
+     "START_DATE": "01-JAN-43",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "2287 TEST ST",
+     "NAME": "TESTOWNER A2E222 CO",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "cf294c2cde7a",
+     "POSTAL_CODE": "19899",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "NAME": "TESTOWNER 9330B4 LLC",
+     "PGM_SYS_ACRNM": "CAMDBS",
+     "PGM_SYS_ID": "29f3bf429ce9",
+     "START_DATE": "01-JAN-00"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "NEWARK",
+     "MAILING_ADDRESS": "5807 TEST ST",
+     "NAME": "TESTOWNER 1F99B3",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "cf294c2cde7a",
+     "POSTAL_CODE": "19702",
+     "START_DATE": "06-NOV-61",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "CITY_NAME": "NEWARK",
+     "MAILING_ADDRESS": "7110 TEST ST",
+     "NAME": "TESTOWNER 43DEF3",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "cf294c2cde7a",
+     "POSTAL_CODE": "19714",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "2287 TEST ST",
+     "NAME": "TESTOWNER 30239A",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "cf294c2cde7a",
+     "POSTAL_CODE": "19809",
+     "STATE_CODE": "DE",
+     "SUPPLEMENTAL_ADDRESS": "3212 TEST ST"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT OWNER",
+     "END_DATE": "31-DEC-10",
+     "NAME": "TESTOWNER FA3FA9 CORP",
+     "PGM_SYS_ACRNM": "E-GGRT",
+     "PGM_SYS_ID": "fb779d35fbe4",
+     "START_DATE": "01-JAN-10"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY",
+     "END_DATE": "31-DEC-10",
+     "NAME": "TESTOWNER FA3FA9 CORP",
+     "PGM_SYS_ACRNM": "E-GGRT",
+     "PGM_SYS_ID": "fb779d35fbe4",
+     "START_DATE": "01-JAN-10"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT OWNER",
+     "END_DATE": "31-DEC-22",
+     "NAME": "TESTOWNER EB476C LP",
+     "PGM_SYS_ACRNM": "E-GGRT",
+     "PGM_SYS_ID": "fa382ea12702",
+     "START_DATE": "01-JAN-22"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "NAME": "TESTOWNER B57437 INC",
+     "PGM_SYS_ACRNM": "CAMDBS",
+     "PGM_SYS_ID": "cdbc66185e4d",
+     "START_DATE": "01-JAN-00"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY",
+     "CITY_NAME": "HOUSTON",
+     "MAILING_ADDRESS": "7735 TEST ST",
+     "NAME": "TESTOWNER CB8792 LLC",
+     "PGM_SYS_ACRNM": "EIA-860",
+     "PGM_SYS_ID": "29f3bf429ce9",
+     "POSTAL_CODE": "77002",
+     "STATE_CODE": "TX"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "NAME": "TESTOWNER B57437 INC",
+     "PGM_SYS_ACRNM": "CAMDBS",
+     "PGM_SYS_ID": "29f3bf429ce9",
+     "START_DATE": "01-JAN-00"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY 2",
+     "NAME": "TESTOWNER 86B7FD CORP",
+     "PGM_SYS_ACRNM": "RMP",
+     "PGM_SYS_ID": "9260cb1ae59e"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "CITY_NAME": "NEWARK",
+     "MAILING_ADDRESS": "3786 TEST ST",
+     "NAME": "TESTOWNER 1F99B3",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "cf294c2cde7a",
+     "POSTAL_CODE": "19714",
+     "START_DATE": "06-NOV-61",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "NEWARK",
+     "MAILING_ADDRESS": "7110 TEST ST",
+     "NAME": "TESTOWNER 2CED46",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "cf294c2cde7a",
+     "POSTAL_CODE": "19702",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT OWNER",
+     "NAME": "TESTOWNER 80FFBF LP",
+     "PGM_SYS_ACRNM": "E-GGRT",
+     "PGM_SYS_ID": "fa382ea12702",
+     "START_DATE": "01-JAN-19"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "3728 TEST ST",
+     "NAME": "TESTOWNER 43DEF3",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "1c99dce32851",
+     "POSTAL_CODE": "198990231",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "2943 TEST ST",
+     "NAME": "TESTOWNER 43DEF3",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "1c99dce32851",
+     "POSTAL_CODE": "19809",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "NAME": "TESTOWNER 9330B4 LLC",
+     "PGM_SYS_ACRNM": "CAMDBS",
+     "PGM_SYS_ID": "cdbc66185e4d",
+     "START_DATE": "01-JAN-00"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER/OPERATOR",
+     "NAME": "TESTOWNER 1F99B3",
+     "PGM_SYS_ACRNM": "EIA-860",
+     "PGM_SYS_ID": "cdbc66185e4d"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "2943 TEST ST",
+     "NAME": "TESTOWNER F328BD INC",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "83592c26108a",
+     "POSTAL_CODE": "19809",
+     "START_DATE": "01-JUL-10",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "2287 TEST ST",
+     "NAME": "TESTOWNER 43DEF3",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "cf294c2cde7a",
+     "POSTAL_CODE": "19809",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT OWNER",
+     "END_DATE": "31-DEC-10",
+     "NAME": "TESTOWNER FA3FA9 CORP",
+     "PGM_SYS_ACRNM": "E-GGRT",
+     "PGM_SYS_ID": "fa382ea12702",
+     "START_DATE": "01-JAN-10"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "NEWARK",
+     "MAILING_ADDRESS": "5807 TEST ST",
+     "NAME": "TESTOWNER 830F5E CO",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "4fef99fe7e96",
+     "POSTAL_CODE": "19702",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY",
+     "NAME": "TESTOWNER 86B7FD CORP",
+     "PGM_SYS_ACRNM": "TRIS",
+     "PGM_SYS_ID": "f19415f500c9"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "7900 TEST ST",
+     "NAME": "TESTOWNER CB8792 LLC",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "83592c26108a",
+     "POSTAL_CODE": "19801",
+     "START_DATE": "01-JUL-10",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "2287 TEST ST",
+     "NAME": "TESTOWNER E6ED0E",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "855069c56240",
+     "POSTAL_CODE": "19809",
+     "START_DATE": "01-JAN-43",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "TREVOSE",
+     "MAILING_ADDRESS": "168 TEST ST",
+     "NAME": "TESTOWNER 6E4883",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "cf294c2cde7a",
+     "POSTAL_CODE": "19053",
+     "STATE_CODE": "PA"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT OWNER",
+     "END_DATE": "31-DEC-22",
+     "NAME": "TESTOWNER EB476C LP",
+     "PGM_SYS_ACRNM": "E-GGRT",
+     "PGM_SYS_ID": "fb779d35fbe4",
+     "START_DATE": "01-JAN-22"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT OWNER",
+     "END_DATE": "31-DEC-18",
+     "NAME": "TESTOWNER 86B7FD CORP",
+     "PGM_SYS_ACRNM": "E-GGRT",
+     "PGM_SYS_ID": "fb779d35fbe4",
+     "START_DATE": "01-JAN-11"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT OWNER",
+     "END_DATE": "31-DEC-18",
+     "NAME": "TESTOWNER 86B7FD CORP",
+     "PGM_SYS_ACRNM": "E-GGRT",
+     "PGM_SYS_ID": "fa382ea12702",
+     "START_DATE": "01-JAN-11"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY",
+     "NAME": "TESTOWNER CB8792 LLC",
+     "PGM_SYS_ACRNM": "EIS",
+     "PGM_SYS_ID": "c04f5ca4a7cd"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "NAME": "TESTOWNER CB8792 LLC",
+     "PGM_SYS_ACRNM": "EGRID",
+     "PGM_SYS_ID": "29f3bf429ce9"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "7900 TEST ST",
+     "NAME": "TESTOWNER CB8792 LLC",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "52c701271fd9",
+     "POSTAL_CODE": "19801",
+     "START_DATE": "01-JUL-10",
+     "STATE_CODE": "DE",
+     "SUPPLEMENTAL_ADDRESS": "8878 TEST ST"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY 1",
+     "NAME": "TESTOWNER 9330B4 LLC",
+     "PGM_SYS_ACRNM": "RMP",
+     "PGM_SYS_ID": "9260cb1ae59e"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "NAME": "TESTOWNER 41617A",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "cf294c2cde7a"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY",
+     "CITY_NAME": "HOUSTON",
+     "MAILING_ADDRESS": "7735 TEST ST",
+     "NAME": "TESTOWNER CB8792 LLC",
+     "PGM_SYS_ACRNM": "EIA-860",
+     "PGM_SYS_ID": "cdbc66185e4d",
+     "POSTAL_CODE": "77002",
+     "STATE_CODE": "TX"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "CITY_NAME": "NEWARK",
+     "MAILING_ADDRESS": "7110 TEST ST",
+     "NAME": "TESTOWNER EF36F5",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "cf294c2cde7a",
+     "POSTAL_CODE": "19714",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "NAME": "TESTOWNER 2CED46",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "cf294c2cde7a"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "2943 TEST ST",
+     "NAME": "TESTOWNER FA3FA9 CORP",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "cf294c2cde7a",
+     "POSTAL_CODE": "19809",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "HOUSTON",
+     "MAILING_ADDRESS": "3940 TEST ST",
+     "NAME": "TESTOWNER 9330B4 LLC",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "cf294c2cde7a",
+     "POSTAL_CODE": "77002",
+     "START_DATE": "01-JUL-10",
+     "STATE_CODE": "TX",
+     "SUPPLEMENTAL_ADDRESS": "7750 TEST ST"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "2943 TEST ST",
+     "NAME": "TESTOWNER F328BD INC",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "cf294c2cde7a",
+     "POSTAL_CODE": "19809",
+     "START_DATE": "01-JUL-10",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "JOINT PARENT COMPANY",
+     "NAME": "TESTOWNER 86B7FD CORP",
+     "PGM_SYS_ACRNM": "RMP",
+     "PGM_SYS_ID": "9260cb1ae59e"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "NEWARK",
+     "MAILING_ADDRESS": "3786 TEST ST",
+     "NAME": "TESTOWNER 1F99B3",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "cf294c2cde7a",
+     "POSTAL_CODE": "19714",
+     "START_DATE": "06-NOV-61",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "NAME": "TESTOWNER FADC8C",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "cf294c2cde7a"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "NEWARK",
+     "MAILING_ADDRESS": "7110 TEST ST",
+     "NAME": "TESTOWNER 2CED46",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "cf294c2cde7a",
+     "POSTAL_CODE": "19714",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT OWNER",
+     "NAME": "TESTOWNER 80FFBF LP",
+     "PGM_SYS_ACRNM": "E-GGRT",
+     "PGM_SYS_ID": "fb779d35fbe4",
+     "START_DATE": "01-JAN-19"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT OWNER",
+     "END_DATE": "31-DEC-10",
+     "NAME": "TESTOWNER FA3FA9 CORP",
+     "PGM_SYS_ACRNM": "E-GGRT",
+     "PGM_SYS_ID": "fa382ea12702",
+     "START_DATE": "01-JAN-10"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "NAME": "TESTOWNER B57437 INC",
+     "PGM_SYS_ACRNM": "CAMDBS",
+     "PGM_SYS_ID": "cdbc66185e4d",
+     "START_DATE": "01-JAN-00"
+    },
+    {
+     "AFFILIATION_TYPE": "TRANSMISSION OR DISTRIBUTION SYSTEM OWNER",
+     "NAME": "TESTOWNER 1F99B3",
+     "PGM_SYS_ACRNM": "EIA-860",
+     "PGM_SYS_ID": "cdbc66185e4d"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER/OPERATOR",
+     "NAME": "TESTOWNER 1F99B3",
+     "PGM_SYS_ACRNM": "EIA-860",
+     "PGM_SYS_ID": "29f3bf429ce9"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY",
+     "NAME": "TESTOWNER 1F99B3",
+     "PGM_SYS_ACRNM": "EGRID",
+     "PGM_SYS_ID": "29f3bf429ce9"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "6579 TEST ST",
+     "NAME": "TESTOWNER 2CED46",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "c6fe4a6fdf8f",
+     "POSTAL_CODE": "19801",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "2287 TEST ST",
+     "NAME": "TESTOWNER B57437 INC",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "52c701271fd9",
+     "POSTAL_CODE": "19809",
+     "START_DATE": "01-JUL-10",
+     "STATE_CODE": "DE"
+    }
+   ]
+  },
+  {
+   "CITY_NAME": "WILMINGTON",
+   "CREATE_DATE": "01-MAR-00",
+   "LOCATION_ADDRESS": "1420 TEST ST",
+   "POSTAL_CODE": "19809-3565",
+   "PRIMARY_NAME": "TESTOWNER 4E1D78",
+   "REGISTRY_ID": "53436872400",
+   "STATE_CODE": "DE",
+   "names": [
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "4856 TEST ST",
+     "NAME": "TESTOWNER 82601A INC",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "942cef41294d",
+     "POSTAL_CODE": "19809",
+     "STATE_CODE": "DE",
+     "SUPPLEMENTAL_ADDRESS": "390 TEST ST"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY",
+     "NAME": "TESTOWNER 82601A INC",
+     "PGM_SYS_ACRNM": "TRIS",
+     "PGM_SYS_ID": "c9f3f0811164"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "EDGEMOOR",
+     "MAILING_ADDRESS": "4856 TEST ST",
+     "NAME": "TESTOWNER A8D2FC INC",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "942cef41294d",
+     "POSTAL_CODE": "19809",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "8988 TEST ST",
+     "NAME": "TESTOWNER 82601A INC",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "4300078780d7",
+     "POSTAL_CODE": "19809",
+     "STATE_CODE": "DE"
+    }
+   ]
+  },
+  {
+   "CITY_NAME": "DOVER",
+   "CREATE_DATE": "01-MAR-00",
+   "LOCATION_ADDRESS": "561 TEST ST",
+   "POSTAL_CODE": "19901-1574",
+   "PRIMARY_NAME": "TESTOWNER 55B9A2",
+   "REGISTRY_ID": "428011674550",
+   "STATE_CODE": "DE",
+   "names": [
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY",
+     "NAME": "TESTOWNER F8B882",
+     "PGM_SYS_ACRNM": "TRIS",
+     "PGM_SYS_ID": "f4d486d45a7f"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "MILFORD",
+     "MAILING_ADDRESS": "4468 TEST ST",
+     "NAME": "TESTOWNER FEA82B LLC",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "e9ee29434de7",
+     "POSTAL_CODE": "19963",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "CITY_NAME": "DOVER",
+     "MAILING_ADDRESS": "561 TEST ST",
+     "NAME": "TESTOWNER FEA82B LLC",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "e9ee29434de7",
+     "POSTAL_CODE": "19901",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "CHESWOLD",
+     "MAILING_ADDRESS": "6157 TEST ST",
+     "NAME": "TESTOWNER 3F8251",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "e9ee29434de7",
+     "POSTAL_CODE": "19936",
+     "STATE_CODE": "DE"
+    }
+   ]
+  },
+  {
+   "CITY_NAME": "DOVER",
+   "CREATE_DATE": "01-MAR-00",
+   "LOCATION_ADDRESS": "7635 TEST ST",
+   "POSTAL_CODE": "19901-4261",
+   "PRIMARY_NAME": "TESTOWNER 8B8924 INC",
+   "REGISTRY_ID": "404746435089",
+   "STATE_CODE": "DE",
+   "names": [
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "CITY_NAME": "DOVER",
+     "MAILING_ADDRESS": "5672 TEST ST",
+     "NAME": "TESTOWNER EC18F6 INC",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "841c29f9b83c",
+     "POSTAL_CODE": "19903",
+     "START_DATE": "01-OCT-08",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "DOVER",
+     "MAILING_ADDRESS": "399 TEST ST",
+     "NAME": "TESTOWNER EC18F6 INC",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "841c29f9b83c",
+     "POSTAL_CODE": "19903",
+     "START_DATE": "01-OCT-08",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "ST LOUIS",
+     "MAILING_ADDRESS": "2461 TEST ST",
+     "NAME": "TESTOWNER CDE5A4",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "6bab7c4c924e",
+     "POSTAL_CODE": "63017",
+     "START_DATE": "01-JUL-08",
+     "STATE_CODE": "MT"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "DOVER",
+     "MAILING_ADDRESS": "399 TEST ST",
+     "NAME": "TESTOWNER 18A348 CORP",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "841c29f9b83c",
+     "POSTAL_CODE": "19903",
+     "STATE_CODE": "DE",
+     "SUPPLEMENTAL_ADDRESS": "5089 TEST ST"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "DOVER",
+     "MAILING_ADDRESS": "399 TEST ST",
+     "NAME": "TESTOWNER 18A348 CORP",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "841c29f9b83c",
+     "POSTAL_CODE": "199031516",
+     "STATE_CODE": "DE",
+     "SUPPLEMENTAL_ADDRESS": "2032 TEST ST"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY",
+     "NAME": "TESTOWNER 46EE57 INC",
+     "PGM_SYS_ACRNM": "TRIS",
+     "PGM_SYS_ID": "45934d79bf61"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "DOVER",
+     "MAILING_ADDRESS": "5672 TEST ST",
+     "NAME": "TESTOWNER EC18F6 INC",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "841c29f9b83c",
+     "POSTAL_CODE": "19903",
+     "START_DATE": "01-OCT-08",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "CITY_NAME": "ST LOUIS",
+     "MAILING_ADDRESS": "2461 TEST ST",
+     "NAME": "TESTOWNER CDE5A4",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "6bab7c4c924e",
+     "POSTAL_CODE": "63017",
+     "START_DATE": "01-JUL-15",
+     "STATE_CODE": "MT"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "DOVER",
+     "MAILING_ADDRESS": "399 TEST ST",
+     "NAME": "TESTOWNER A2A414 INC",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "841c29f9b83c",
+     "POSTAL_CODE": "19903",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "NAME": "TESTOWNER 31F754",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "841c29f9b83c"
+    }
+   ]
+  },
+  {
+   "CITY_NAME": "MILFORD",
+   "CREATE_DATE": "01-MAR-00",
+   "LOCATION_ADDRESS": "2051 TEST ST",
+   "POSTAL_CODE": "19963-1805",
+   "PRIMARY_NAME": "TESTOWNER 5F10E3",
+   "REGISTRY_ID": "665869574363",
+   "STATE_CODE": "DE",
+   "names": [
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "NAME": "TESTOWNER A808EE",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "e5b6bdd1193e",
+     "START_DATE": "01-JAN-11"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "YORK",
+     "MAILING_ADDRESS": "8614 TEST ST",
+     "NAME": "TESTOWNER B3AC18",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "e5b6bdd1193e",
+     "POSTAL_CODE": "17405-0872",
+     "START_DATE": "01-JAN-63",
+     "STATE_CODE": "PA"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY",
+     "NAME": "TESTOWNER 22E4C0",
+     "PGM_SYS_ACRNM": "TRIS",
+     "PGM_SYS_ID": "07cca28f7f63"
+    }
+   ]
+  },
+  {
+   "CITY_NAME": "SEAFORD",
+   "CREATE_DATE": "01-MAR-00",
+   "LOCATION_ADDRESS": "2936 TEST ST",
+   "POSTAL_CODE": "19973-9478",
+   "PRIMARY_NAME": "TESTOWNER E474DC",
+   "REGISTRY_ID": "498622370409",
+   "STATE_CODE": "DE",
+   "SUPPLEMENTAL_LOCATION": "5843 TEST ST",
+   "names": [
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "NAME": "TESTOWNER 717D74",
+     "PGM_SYS_ACRNM": "TSCA",
+     "PGM_SYS_ID": "5dd7daadbe75"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY",
+     "NAME": "TESTOWNER 224A47",
+     "PGM_SYS_ACRNM": "EIS",
+     "PGM_SYS_ID": "87b8b975c7fe"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "CITY_NAME": "SEAFORD",
+     "MAILING_ADDRESS": "2936 TEST ST",
+     "NAME": "TESTOWNER 224A47",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "2e22085887d0",
+     "POSTAL_CODE": "19973",
+     "START_DATE": "20-SEP-91",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "SEAFORD",
+     "MAILING_ADDRESS": "2936 TEST ST",
+     "NAME": "TESTOWNER 224A47",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "2e22085887d0",
+     "POSTAL_CODE": "19973",
+     "START_DATE": "20-SEP-91",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "NAME": "TESTOWNER 224A47",
+     "PGM_SYS_ACRNM": "TSCA",
+     "PGM_SYS_ID": "94cbf9fea866"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "NAME": "TESTOWNER 224A47",
+     "PGM_SYS_ACRNM": "TSCA",
+     "PGM_SYS_ID": "5dd7daadbe75"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "CITY_NAME": "SEAFORD",
+     "MAILING_ADDRESS": "2936 TEST ST",
+     "NAME": "TESTOWNER 224A47",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "b9f6123ecb99",
+     "POSTAL_CODE": "19973",
+     "START_DATE": "20-SEP-91",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "SEAFORD",
+     "MAILING_ADDRESS": "2936 TEST ST",
+     "NAME": "TESTOWNER 33C0F7 CORP",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "b9f6123ecb99",
+     "POSTAL_CODE": "19973",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "NAME": "TESTOWNER 717D74",
+     "PGM_SYS_ACRNM": "TSCA",
+     "PGM_SYS_ID": "94cbf9fea866"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "SEAFORD",
+     "MAILING_ADDRESS": "2936 TEST ST",
+     "NAME": "TESTOWNER 224A47",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "b9f6123ecb99",
+     "POSTAL_CODE": "19973",
+     "START_DATE": "20-SEP-91",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY",
+     "CITY_NAME": "SEAFORD",
+     "MAILING_ADDRESS": "8362 TEST ST",
+     "NAME": "TESTOWNER 717D74",
+     "PGM_SYS_ACRNM": "TSCA",
+     "PGM_SYS_ID": "3231b4ecb693",
+     "POSTAL_CODE": "19973",
+     "STATE_CODE": "DE"
+    }
+   ]
+  },
+  {
+   "CITY_NAME": "WILMINGTON",
+   "CREATE_DATE": "01-MAR-00",
+   "LOCATION_ADDRESS": "5745 TEST ST",
+   "POSTAL_CODE": "19802",
+   "PRIMARY_NAME": "TESTOWNER 9109A7 CORP",
+   "REGISTRY_ID": "643638242366",
+   "STATE_CODE": "DE",
+   "names": [
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "NEWARK",
+     "MAILING_ADDRESS": "167 TEST ST",
+     "NAME": "TESTOWNER 97FC85",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "b71f28aa07a8",
+     "POSTAL_CODE": "19713",
+     "STATE_CODE": "DE"
+    }
+   ]
+  },
+  {
+   "CITY_NAME": "CLAYTON",
+   "CREATE_DATE": "01-MAR-00",
+   "LOCATION_ADDRESS": "8716 TEST ST",
+   "POSTAL_CODE": "19938",
+   "PRIMARY_NAME": "TESTOWNER 504AA5 CORP",
+   "REGISTRY_ID": "494294314339",
+   "STATE_CODE": "DE",
+   "names": [
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY 1",
+     "NAME": "TESTOWNER 7CAC15 CORP",
+     "PGM_SYS_ACRNM": "RMP",
+     "PGM_SYS_ID": "b15e87ee3001"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "HANOVER",
+     "MAILING_ADDRESS": "7221 TEST ST",
+     "NAME": "TESTOWNER 7CAC15 CORP",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "94c2f99af92e",
+     "POSTAL_CODE": "17331-0334",
+     "STATE_CODE": "PA"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "CLAYTON",
+     "MAILING_ADDRESS": "2957 TEST ST",
+     "NAME": "TESTOWNER 7CAC15 CORP",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "ba443490c4f5",
+     "POSTAL_CODE": "19938",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "CITY_NAME": "CLAYTON",
+     "MAILING_ADDRESS": "8716 TEST ST",
+     "NAME": "TESTOWNER 7CAC15 CORP",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "ba443490c4f5",
+     "POSTAL_CODE": "19938",
+     "STATE_CODE": "DE",
+     "SUPPLEMENTAL_ADDRESS": "964 TEST ST"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "CITY_NAME": "CLAYTON",
+     "MAILING_ADDRESS": "3745 TEST ST",
+     "NAME": "TESTOWNER 7E0354",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "ba443490c4f5",
+     "POSTAL_CODE": "19938",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "CLAYTON",
+     "MAILING_ADDRESS": "3745 TEST ST",
+     "NAME": "TESTOWNER 7CAC15 CORP",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "ba443490c4f5",
+     "POSTAL_CODE": "19938",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "NAME": "TESTOWNER 7CAC15 CORP",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "ba443490c4f5"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY",
+     "NAME": "TESTOWNER 7CAC15 CORP",
+     "PGM_SYS_ACRNM": "EIS",
+     "PGM_SYS_ID": "49a05b6a2e14"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER/OPERATOR",
+     "NAME": "TESTOWNER 7E0354",
+     "PGM_SYS_ACRNM": "RMP",
+     "PGM_SYS_ID": "b15e87ee3001"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "CLAYTON",
+     "MAILING_ADDRESS": "964 TEST ST",
+     "NAME": "TESTOWNER 7CAC15 CORP",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "ba443490c4f5",
+     "POSTAL_CODE": "19938",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "NO INFO",
+     "MAILING_ADDRESS": "5640 TEST ST",
+     "NAME": "TESTOWNER 42CD49",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "ba443490c4f5",
+     "START_DATE": "15-JUL-08",
+     "STATE_CODE": "DE"
+    }
+   ]
+  },
+  {
+   "CITY_NAME": "MILLSBORO",
+   "CREATE_DATE": "01-MAR-00",
+   "LOCATION_ADDRESS": "422 TEST ST",
+   "POSTAL_CODE": "19966",
+   "PRIMARY_NAME": "TESTOWNER 8AA9A1 LLC",
+   "REGISTRY_ID": "834738000730",
+   "STATE_CODE": "DE",
+   "names": [
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "NAME": "TESTOWNER C8BA6E LLC",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "7a32b6fcbed8",
+     "START_DATE": "22-MAY-01"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY",
+     "NAME": "TESTOWNER C8BA6E LLC",
+     "PGM_SYS_ACRNM": "TRIS",
+     "PGM_SYS_ID": "93eb3a402a29"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY",
+     "NAME": "TESTOWNER EA48CF LTD",
+     "PGM_SYS_ACRNM": "TRIS",
+     "PGM_SYS_ID": "93eb3a402a29"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "NAME": "TESTOWNER C8BA6E LLC",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "7a32b6fcbed8",
+     "START_DATE": "22-MAY-01"
+    }
+   ]
+  },
+  {
+   "CITY_NAME": "ODESSA",
+   "CREATE_DATE": "01-MAR-00",
+   "LOCATION_ADDRESS": "2348 TEST ST",
+   "POSTAL_CODE": "19730",
+   "PRIMARY_NAME": "TESTOWNER 75BE78",
+   "REGISTRY_ID": "368580714615",
+   "STATE_CODE": "DE",
+   "names": [
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY 1",
+     "NAME": "TESTOWNER 2DA4BA",
+     "PGM_SYS_ACRNM": "RMP",
+     "PGM_SYS_ID": "4790ded7c609"
+    }
+   ]
+  },
+  {
+   "CITY_NAME": "SELBYVILLE",
+   "CREATE_DATE": "01-MAR-00",
+   "LOCATION_ADDRESS": "1855 TEST ST",
+   "POSTAL_CODE": "19975-9300",
+   "PRIMARY_NAME": "TESTOWNER 9F34A0",
+   "REGISTRY_ID": "449775492958",
+   "STATE_CODE": "DE",
+   "names": [
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY",
+     "NAME": "TESTOWNER F6EFEF INC",
+     "PGM_SYS_ACRNM": "TRIS",
+     "PGM_SYS_ID": "aa2b185b6b51"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY",
+     "NAME": "TESTOWNER DCFA44",
+     "PGM_SYS_ACRNM": "EIS",
+     "PGM_SYS_ID": "5b8de8e2dde4"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY 1",
+     "NAME": "TESTOWNER CAD0B1 CORP",
+     "PGM_SYS_ACRNM": "RMP",
+     "PGM_SYS_ID": "f771f55581b4"
+    }
+   ]
+  },
+  {
+   "CITY_NAME": "MILTON",
+   "CREATE_DATE": "01-MAR-00",
+   "LOCATION_ADDRESS": "5594 TEST ST",
+   "POSTAL_CODE": "19968",
+   "PRIMARY_NAME": "TESTOWNER 75EEFC",
+   "REGISTRY_ID": "284435944184",
+   "STATE_CODE": "DE",
+   "names": [
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "MILTON",
+     "MAILING_ADDRESS": "8327 TEST ST",
+     "NAME": "TESTOWNER F34E4B",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "fc08886e0d44",
+     "POSTAL_CODE": "19968",
+     "STATE_CODE": "DE"
+    }
+   ]
+  },
+  {
+   "CITY_NAME": "WILMINGTON",
+   "CREATE_DATE": "01-MAR-00",
+   "LOCATION_ADDRESS": "7382 TEST ST",
+   "POSTAL_CODE": "198020000",
+   "PRIMARY_NAME": "TESTOWNER 9546BB",
+   "REGISTRY_ID": "399542153506",
+   "STATE_CODE": "DE",
+   "names": [
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY",
+     "NAME": "TESTOWNER E45AF1",
+     "PGM_SYS_ACRNM": "EIS",
+     "PGM_SYS_ID": "8bb3dae65bae"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "WASHINGTON",
+     "MAILING_ADDRESS": "2702 TEST ST",
+     "NAME": "TESTOWNER 853738 CORP",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "b57f157d3736",
+     "POSTAL_CODE": "20002",
+     "START_DATE": "26-FEB-76",
+     "STATE_CODE": "DC"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "WASHINGTON",
+     "MAILING_ADDRESS": "5311 TEST ST",
+     "NAME": "TESTOWNER 853738 CORP",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "b57f157d3736",
+     "POSTAL_CODE": "20001",
+     "START_DATE": "26-FEB-76",
+     "STATE_CODE": "DC"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "680 TEST ST",
+     "NAME": "TESTOWNER AB53CB CO",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "cf39c1308db7",
+     "POSTAL_CODE": "19802",
+     "STATE_CODE": "DE",
+     "SUPPLEMENTAL_ADDRESS": "6677 TEST ST"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "680 TEST ST",
+     "NAME": "TESTOWNER E45AF1",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "cf39c1308db7",
+     "POSTAL_CODE": "19802",
+     "STATE_CODE": "DE",
+     "SUPPLEMENTAL_ADDRESS": "6677 TEST ST"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "WASHINGTON",
+     "MAILING_ADDRESS": "1386 TEST ST",
+     "NAME": "TESTOWNER 9C09D6",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "cf39c1308db7",
+     "POSTAL_CODE": "20002",
+     "START_DATE": "26-FEB-76",
+     "STATE_CODE": "DC"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "NAME": "TESTOWNER AB53CB CO",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "88479f8f4850",
+     "START_DATE": "11-JUL-03"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "680 TEST ST",
+     "NAME": "TESTOWNER D77A9C",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "cf39c1308db7",
+     "POSTAL_CODE": "19802",
+     "START_DATE": "03-APR-07",
+     "STATE_CODE": "DE",
+     "SUPPLEMENTAL_ADDRESS": "6677 TEST ST"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "680 TEST ST",
+     "NAME": "TESTOWNER AB53CB CO",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "cf39c1308db7",
+     "POSTAL_CODE": "19802",
+     "STATE_CODE": "DE",
+     "SUPPLEMENTAL_ADDRESS": "6677 TEST ST"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "CITY_NAME": "WASHINGTON",
+     "MAILING_ADDRESS": "1386 TEST ST",
+     "NAME": "TESTOWNER 9C09D6",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "cf39c1308db7",
+     "POSTAL_CODE": "20002",
+     "START_DATE": "26-FEB-76",
+     "STATE_CODE": "DC"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "NAME": "TESTOWNER AB53CB CO",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "cf39c1308db7",
+     "START_DATE": "11-JUL-03"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "CITY_NAME": "WASHINGTON",
+     "MAILING_ADDRESS": "5311 TEST ST",
+     "NAME": "TESTOWNER 853738 CORP",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "b57f157d3736",
+     "POSTAL_CODE": "20001",
+     "START_DATE": "26-FEB-76",
+     "STATE_CODE": "DC"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "CITY_NAME": "WASHINGTON",
+     "MAILING_ADDRESS": "2702 TEST ST",
+     "NAME": "TESTOWNER 853738 CORP",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "b57f157d3736",
+     "POSTAL_CODE": "20002",
+     "START_DATE": "26-FEB-76",
+     "STATE_CODE": "DC"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "NAME": "TESTOWNER CDC6BD",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "cf39c1308db7"
+    }
+   ]
+  },
+  {
+   "CITY_NAME": "WILMINGTON",
+   "CREATE_DATE": "01-MAR-00",
+   "LOCATION_ADDRESS": "2260 TEST ST",
+   "POSTAL_CODE": "19802-4614",
+   "PRIMARY_NAME": "TESTOWNER 092E3E INC",
+   "REGISTRY_ID": "552949916445",
+   "STATE_CODE": "DE",
+   "names": [
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "2260 TEST ST",
+     "NAME": "TESTOWNER D6A3F4",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "f3a5992d0de5",
+     "POSTAL_CODE": "19802",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY",
+     "NAME": "TESTOWNER A989D4",
+     "PGM_SYS_ACRNM": "EIS",
+     "PGM_SYS_ID": "e7d77db1f5d9"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "AVENEL",
+     "MAILING_ADDRESS": "825 TEST ST",
+     "NAME": "TESTOWNER B9B14E",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "dfd45e7a3150",
+     "POSTAL_CODE": "07001",
+     "START_DATE": "01-APR-95",
+     "STATE_CODE": "NJ"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "2260 TEST ST",
+     "NAME": "TESTOWNER 1C3293",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "f3a5992d0de5",
+     "POSTAL_CODE": "19802",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "NAME": "TESTOWNER A989D4",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "f3a5992d0de5"
+    }
+   ]
+  },
+  {
+   "CITY_NAME": "NEWARK",
+   "CREATE_DATE": "01-MAR-00",
+   "LOCATION_ADDRESS": "1553 TEST ST",
+   "POSTAL_CODE": "19711",
+   "PRIMARY_NAME": "TESTOWNER DD79B5",
+   "REGISTRY_ID": "709026149710",
+   "STATE_CODE": "DE",
+   "names": [
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "NEWARK",
+     "MAILING_ADDRESS": "1855 TEST ST",
+     "NAME": "TESTOWNER E2D575",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "387db9678b0b",
+     "POSTAL_CODE": "19714",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "CITY_NAME": "NEWARK",
+     "MAILING_ADDRESS": "7006 TEST ST",
+     "NAME": "TESTOWNER 3BF469",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "a3cca13aa5d0",
+     "POSTAL_CODE": "19713-9329",
+     "START_DATE": "18-AUG-03",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "NAME": "TESTOWNER B6E174 INC",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "387db9678b0b"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "NEWARK",
+     "MAILING_ADDRESS": "7572 TEST ST",
+     "NAME": "TESTOWNER E2D575",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "387db9678b0b",
+     "POSTAL_CODE": "19714",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "NEWARK",
+     "MAILING_ADDRESS": "1553 TEST ST",
+     "NAME": "TESTOWNER B6E174 INC",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "387db9678b0b",
+     "POSTAL_CODE": "19714",
+     "STATE_CODE": "DE",
+     "SUPPLEMENTAL_ADDRESS": "1855 TEST ST"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "NAME": "TESTOWNER B15950 INC",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "a3cca13aa5d0"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "NEWARK",
+     "MAILING_ADDRESS": "1553 TEST ST",
+     "NAME": "TESTOWNER B6E174 INC",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "387db9678b0b",
+     "POSTAL_CODE": "19711",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "NEWARK",
+     "MAILING_ADDRESS": "1514 TEST ST",
+     "NAME": "TESTOWNER B6E174 INC",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "387db9678b0b",
+     "POSTAL_CODE": "19714",
+     "STATE_CODE": "DE"
+    }
+   ]
+  },
+  {
+   "CITY_NAME": "BRIDGEVILLE",
+   "CREATE_DATE": "01-MAR-00",
+   "LOCATION_ADDRESS": "7518 TEST ST",
+   "POSTAL_CODE": "19933",
+   "PRIMARY_NAME": "TESTOWNER 937F13",
+   "REGISTRY_ID": "250949342075",
+   "STATE_CODE": "DE",
+   "names": [
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "BRIDGEVILLE",
+     "MAILING_ADDRESS": "224 TEST ST",
+     "NAME": "TESTOWNER D790AE",
+     "PGM_SYS_ACRNM": "DEN",
+     "PGM_SYS_ID": "8d91ab5c38ac",
+     "POSTAL_CODE": "19933",
+     "STATE_CODE": "DE"
+    }
+   ]
+  },
+  {
+   "CITY_NAME": "WILMINGTON",
+   "CREATE_DATE": "01-MAR-00",
+   "LOCATION_ADDRESS": "5918 TEST ST",
+   "POSTAL_CODE": "19805",
+   "PRIMARY_NAME": "TESTOWNER 1062C1 LLC",
+   "REGISTRY_ID": "503638411443",
+   "STATE_CODE": "DE",
+   "names": [
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "5918 TEST ST",
+     "NAME": "TESTOWNER 2B901D LLC",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "235b9b54a545",
+     "POSTAL_CODE": "198050249",
+     "START_DATE": "01-FEB-19",
+     "STATE_CODE": "DE",
+     "SUPPLEMENTAL_ADDRESS": "6484 TEST ST"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "5918 TEST ST",
+     "NAME": "TESTOWNER 2B901D LLC",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "235b9b54a545",
+     "POSTAL_CODE": "198050249",
+     "START_DATE": "01-FEB-19",
+     "STATE_CODE": "DE",
+     "SUPPLEMENTAL_ADDRESS": "6484 TEST ST"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "2403 TEST ST",
+     "NAME": "TESTOWNER DC5671 LLC",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "7622e738170c",
+     "POSTAL_CODE": "19803",
+     "START_DATE": "16-SEP-22",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "WILMINGTON",
+     "MAILING_ADDRESS": "4440 TEST ST",
+     "NAME": "TESTOWNER 2B901D LLC",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "7622e738170c",
+     "POSTAL_CODE": "19807",
+     "START_DATE": "16-SEP-22",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "NAME": "TESTOWNER 66C398",
+     "PGM_SYS_ACRNM": "TSCA",
+     "PGM_SYS_ID": "e36e24afe71e"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "NAME": "TESTOWNER B6E074",
+     "PGM_SYS_ACRNM": "TSCA",
+     "PGM_SYS_ID": "6526e86da246"
+    },
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY",
+     "NAME": "TESTOWNER 2B901D LLC",
+     "PGM_SYS_ACRNM": "EIS",
+     "PGM_SYS_ID": "0f16283e5376"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "NAME": "TESTOWNER CFAF5D",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "0bafbebbc496",
+     "START_DATE": "01-MAR-54"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "NAME": "TESTOWNER 03514E",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "0bafbebbc496",
+     "START_DATE": "01-MAY-04"
+    }
+   ]
+  },
+  {
+   "CITY_NAME": "SELBYVILLE",
+   "CREATE_DATE": "01-MAR-00",
+   "LOCATION_ADDRESS": "3941 TEST ST",
+   "POSTAL_CODE": "19975-0106",
+   "PRIMARY_NAME": "TESTOWNER 52F563",
+   "REGISTRY_ID": "28739128767",
+   "STATE_CODE": "DE",
+   "names": [
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY 1",
+     "NAME": "TESTOWNER 10FD88",
+     "PGM_SYS_ACRNM": "RMP",
+     "PGM_SYS_ID": "94326835d744"
+    }
+   ]
+  },
+  {
+   "CITY_NAME": "NEWARK",
+   "CREATE_DATE": "01-MAR-00",
+   "LOCATION_ADDRESS": "7470 TEST ST",
+   "POSTAL_CODE": "19713",
+   "PRIMARY_NAME": "TESTOWNER D08E3C INC",
+   "REGISTRY_ID": "291719701399",
+   "STATE_CODE": "DE",
+   "names": [
+    {
+     "AFFILIATION_TYPE": "PARENT COMPANY",
+     "NAME": "TESTOWNER CF78FC INC",
+     "PGM_SYS_ACRNM": "TRIS",
+     "PGM_SYS_ID": "fab0fee79215"
+    },
+    {
+     "AFFILIATION_TYPE": "OWNER",
+     "CITY_NAME": "NEWARK",
+     "MAILING_ADDRESS": "4892 TEST ST",
+     "NAME": "TESTOWNER 9C083A LLC",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "d3c54b371640",
+     "POSTAL_CODE": "19713",
+     "START_DATE": "01-OCT-20",
+     "STATE_CODE": "DE"
+    },
+    {
+     "AFFILIATION_TYPE": "OPERATOR",
+     "CITY_NAME": "NEWARK",
+     "MAILING_ADDRESS": "4892 TEST ST",
+     "NAME": "TESTOWNER 9C083A LLC",
+     "PGM_SYS_ACRNM": "RCRAINFO",
+     "PGM_SYS_ID": "d3c54b371640",
+     "POSTAL_CODE": "19713",
+     "START_DATE": "01-OCT-20",
+     "STATE_CODE": "DE"
+    }
+   ]
+  }
+ ],
+ "state": "de"
+}
