@@ -685,6 +685,131 @@ def fetch(store: Store, lake: Path, sources: list[str]) -> dict[str, dict[str, s
     return states
 
 
+# Tables whose row counts the counts-only page shows (from each source's _counts.json).
+COUNT_TABLES = ("judgment", "judgment_event", "judgment_lien_filing", "instrument", "court_case")
+
+
+def fetch_counts(store: Store, sources: list[str]) -> dict[str, dict[str, int] | None]:
+    """Each source's _counts.json (rows per table, a few hundred bytes), or None when the lake
+    holds nothing for it. Nothing else is downloaded."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    def one(sid: str) -> dict[str, int] | None:
+        top, _folders = store.list_dir(f"{sid}/")
+        if "_counts.json" not in top:
+            return None
+        raw = json.loads(store.download(f"{sid}/_counts.json"))
+        return {str(k): int(v) for k, v in raw.items() if isinstance(v, int)}
+
+    with ThreadPoolExecutor(8) as pool:
+        return dict(zip(sources, pool.map(one, sources), strict=True))
+
+
+def source_state(source_id: str) -> str:
+    """'pa.lackawanna.civil_judgments' -> 'PA'; 'US' for a federal source."""
+    return source_id.split(".", 1)[0].upper()
+
+
+def render_counts(
+    counts: Mapping[str, Mapping[str, int] | None],
+    kinds: Mapping[str, str],
+    on: date,
+    endings: str = "",
+    detail: str = "",
+) -> str:
+    """The page from row counts alone: which states hold a judgment source now, and each
+    source's rows. A recorder index's instruments are every recorded document, not only its
+    judgments: their judgment count needs the full run."""
+    loaded = {s: c for s, c in counts.items() if c}
+    court = {s for s, c in loaded.items() if c.get("judgment")}
+    listed = {s for s, c in loaded.items() if s not in court and c.get("instrument")}
+    by_state: dict[str, list[str]] = defaultdict(list)
+    for s in sorted(court | listed):
+        if not s.startswith(FEDERAL):
+            by_state[source_state(s)].append(s)
+    states = sorted(set(STATES) - {"US"})
+    none = [st for st in states if st not in by_state]
+    out = [
+        "# Judgment coverage",
+        "",
+        f"Rebuilt on {on.isoformat()} by `uv run python -m equity.judgment_coverage "
+        "--counts-only` from each judgment source's row counts in the lake (`_counts.json`):",
+        "counts only, no party name is read. A *court* source holds judgment rows; a *list or",
+        "index* source holds recorded documents (a lien list, or a recorder index whose",
+        "instruments include deeds and mortgages, so its instrument count is not a count of",
+        "judgments). *Endings* rows are the events and filings that can end a judgment",
+        "(`judgment_event`, `judgment_lien_filing`), not endings themselves: the measured",
+        "endings are below.",
+        "",
+        "## By state",
+        "",
+        "| State | Court sources | Judgments | Event rows | Filing rows | List or index sources "
+        "| Their instruments |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for st, srcs in sorted(by_state.items()):
+        c = [loaded[s] for s in srcs if s in court]
+        lst = [loaded[s] for s in srcs if s in listed]
+        out.append(
+            f"| {st} | {len(c)} | {sum(x.get('judgment', 0) for x in c):,} | "
+            f"{sum(x.get('judgment_event', 0) for x in c):,} | "
+            f"{sum(x.get('judgment_lien_filing', 0) for x in c + lst):,} | {len(lst)} | "
+            f"{sum(x.get('instrument', 0) for x in lst):,} |"
+        )
+    out += [
+        "",
+        f"## States with no state or local judgment source loaded ({len(none)})",
+        "",
+        "Federal district courts cover these states only through the federal sources.",
+        "",
+        ", ".join(none) or "None.",
+        "",
+        "## Every judgment source loaded",
+        "",
+        "| Source | State | Kind | " + " | ".join(COUNT_TABLES) + " |",
+        "|---|---|---|" + "---:|" * len(COUNT_TABLES),
+    ]
+    for s in sorted(court | listed):
+        row = loaded[s]
+        out.append(f"| {s} | {source_state(s)} | {kinds.get(s, '')} | "
+                   + " | ".join(f"{row.get(t, 0):,}" for t in COUNT_TABLES) + " |")  # fmt: skip
+    missing = sorted(s for s in counts if s not in court | listed)
+    out += [
+        "",
+        f"## Judgment sources with nothing in the lake ({len(missing)})",
+        "",
+        "Listed in config/debt_kinds.yaml with a judgment kind, but the lake holds no judgment",
+        "or instrument rows for them (not built yet, or built under another name).",
+        "",
+        ", ".join(missing) or "None.",
+        "",
+    ]
+    if endings:
+        out += [endings.rstrip(), ""]
+    if detail:
+        out += [detail.rstrip(), ""]
+    out += ["## Every judgment source", "", ", ".join(sorted(counts)), ""]
+    return "\n".join(out)
+
+
+def older_detail(page: str) -> str:
+    """The per-district and per-county sections of a page the full run wrote, under a heading
+    that dates them, so a counts-only rebuild keeps them."""
+    at = page.find("## Federal courts by district")
+    if at < 0:
+        return ""
+    import re
+
+    m = re.search(r"latest refresh (\d{4}-\d{2}-\d{2})", page)
+    when = m.group(1) if m else "an earlier run"
+    body = page[at:]
+    cut = body.find("## Judgment sources with nothing in the lake")
+    body = body[:cut] if cut >= 0 else body
+    return (f"# Detail from the full run of {when}\n\nNot rebuilt here: these sections need "
+            "every source's judgment tables (about 14.6 GB to download). Counts as of that run."
+            "\n\n### " + body.removeprefix("## ").replace("\n## ", "\n### "))  # fmt: skip
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="equity.judgment_coverage")
     ap.add_argument("--lake", default="data/lake")
@@ -692,9 +817,26 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--report", default=str(REPORT))
     ap.add_argument("--db", default="data/judgment_coverage.duckdb")
     ap.add_argument("--parquet", default="data/derived/judgment_coverage/record_coverage.parquet")
+    ap.add_argument("--counts-only", action="store_true",
+                    help="rebuild the page from each source's _counts.json alone (no tables "
+                    "downloaded); keeps the older run's per-county detail")  # fmt: skip
+    ap.add_argument("--endings", help="a markdown file of measured endings to include "
+                    "(equity.quality.endings measure)")  # fmt: skip
     args = ap.parse_args(argv)
     kinds, classes = load_kinds()
     sources = judgment_sources(kinds)
+    if args.counts_only:
+        store = Store(base_url=os.environ.get("SUPABASE_STORAGE_URL", DEFAULT_URL),
+                      key=os.environ.get("SUPABASE_SECRET_KEY") or None)  # fmt: skip
+        counts = fetch_counts(store, sources)
+        page = Path(args.report)
+        detail = older_detail(page.read_text(encoding="utf-8")) if page.exists() else ""
+        endings = Path(args.endings).read_text(encoding="utf-8") if args.endings else ""
+        page.write_text(render_counts(counts, kinds, datetime.now(UTC).date(), endings, detail),
+                        encoding="utf-8", newline="\n")  # fmt: skip
+        print(f"wrote {page}: {sum(1 for c in counts.values() if c)} of {len(counts)} "
+              "judgment sources have row counts in the lake")  # fmt: skip
+        return 0
     lake = Path(args.lake)
     states: dict[str, dict[str, str]] = {}
     if not args.offline:

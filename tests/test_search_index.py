@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -1026,6 +1027,28 @@ def test_leads_table_grades_and_ranks(cat: duckdb.DuckDBPyConnection) -> None:
     assert homestead in (True, False)
 
 
+def test_leads_count_only_the_graded_owners_value(cat: duckdb.DuckDBPyConnection) -> None:
+    compact(cat)
+    row = cat.execute("""SELECT parcels, parcel_value, same_name_parcels, same_name_parcel_value,
+                                graded_owner_refs, owner_refs FROM leads""").fetchone()  # fmt: skip
+    assert row is not None
+    parcels, value, sn_parcels, sn_value, graded, owners = row
+    assert graded and set(graded) <= set(owners)
+    assert parcels <= sn_parcels and (value or 0) <= (sn_value or 0)
+
+
+def test_a_leads_build_of_older_columns_is_not_resumed(cat: duckdb.DuckDBPyConnection) -> None:
+    from equity.search_index import store_leads
+
+    compact(cat)
+    want = cat.execute("SELECT * FROM leads ORDER BY lead_id").fetchall()
+    # an interrupted run of an older LEADS_SQL: other columns, one chunk marked done
+    cat.execute("CREATE TABLE _leads_new AS SELECT lead_id, state FROM leads WHERE false")
+    cat.execute("CREATE TABLE _leads_done AS SELECT 'OH' AS state, 0 AS bucket, 1 AS buckets")
+    store_leads(cat)
+    assert cat.execute("SELECT * FROM leads ORDER BY lead_id").fetchall() == want
+
+
 def test_fact_sheet_for_a_lead(cat: duckdb.DuckDBPyConnection, tmp_path: Path) -> None:
     from datetime import date
 
@@ -1535,6 +1558,10 @@ def test_title_report_of_a_parcel(forensic: duckdb.DuckDBPyConnection, tmp_path:
     assert r["gaps"] == ["documents recorded after each source's last load, and in sources "
                          "not loaded, are not in this report"]  # fmt: skip
     md = title_report.write(r, tmp_path).read_text()
+    # each cited ref carries the date its source was last read (equity.freshness); the rest of
+    # the report is checked with those dates taken out
+    assert "`oh.cuyahoga.liens:dd1` [read on or before " in md and "## Data dates" in md
+    md = re.sub(r" \[(read |source not known)[^\]]*\]", "", md)
     assert md.startswith("# Title report: 39049-010-1")
     assert "| 2025-09-01 | `oh.cuyahoga.liens:dd1` QUIT CLAIM DEED |" in md
     assert title_report.report(forensic, "no-such-parcel") is None
