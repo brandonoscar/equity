@@ -73,7 +73,7 @@ from equity.schema.ids import sha256_hex
 
 PLATFORM = "newvision_browserview"
 # What a full search is split by, in the order names are common, so a day ends early.
-NAME_LETTERS = "SMBCHRWGDLPTKFAJENVOZIYQUX0123456789"
+NAME_LETTERS = "SMBCHRWGDLPTK" + "FAJENVOZIYQUX" + "0123456789"
 _MARKS = re.compile(r"[^A-Z0-9]")
 MAX_NAME_LETTERS = 6  # a name repeated over 1,000 times cannot be split: it stays search_capped
 # Search-row fields kept (the cross-party name repeats another row's name; row ids and paging
