@@ -1,0 +1,33 @@
+source_id: ks.crawford.parcels
+state: KS
+# Crawford County (Pittsburg, Girard) 'DATA' hosted feature service on ArcGIS Online, layer 0
+# 'DATA': a TABLE with no geometry (the county's own Parcels layer has only 1,819 shapes), one row
+# per property: property number, owner (party) name, party address and site address. Parcel
+# shapes, if needed, come from the statewide ORKA layer by PIN. Geometry is never requested, so
+# the table reads like any other layer.
+# STALE-ISH: the table was last edited 2025-06-23 (24,880 rows on 2026-12-14, PartyName filled on
+# all); owner names are as of that date, about 18 months before this check.
+# PropertyNumber is the dashed Kansas PIN with the county number ('019-256-14-0-00-00-001.01-1');
+# it is unique (24,880 distinct).
+# PartyAddress is not mapped: it is one string of two or three lines ('LINE<newline>CITY, ST
+# ZIP-4'), and the first line is often a care-of or company line ('% ...'). Without the
+# 'LINE, CITY, ST ZIP' commas the adapter keeps it whole as the street line, and on care-of rows
+# that line would start with the care-of name.
+# SitusAddress ('LINE, CITY, KS  ZIP') is not mapped: its house number is the placeholder
+# '00000' (or '0000', '000', '00') on 7,304 rows, and a one-string field cannot drop it.
+layer_url: https://services6.arcgis.com/8Y1pfzURRr23GSDj/arcgis/rest/services/DATA/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0       # shared *.arcgis.com host: at least 10 s between requests
+county: {constant: "037"}
+use_restrictions: [no_mailing_list, no_resale]
+fields:
+  parcel_id: PropertyNumber   # '019-256-14-0-00-00-001.01-1'
+  owner1: PartyName           # all owners in one string: 'LAST, FIRST M & FIRST LAST'; 1 row carries care-of text (kept as published)
+value_basis: "The table has only four columns (property number, party name, party address, site address): no value, tax-year, land-use, zoning, deed or homestead fields, so no assessment facts are emitted. PartyAddress and SitusAddress are not mapped (see the header). Last edited 2025-06-23."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=eae37b2f29f64c32adbd646ba981ad0f
+  summary: "Crawford County, Kansas hosted feature service on ArcGIS Online (item 'DATA', public, a table without geometry, last modified 2025-06-23), free, no login, token or fee. The item's licenseInfo, accessInformation and description are empty and the table has no description or copyright text (read 2026-12-14); no offer to sell the data was found. Kansas K.S.A. 45-230 bars using names and addresses from public records to sell or offer property or services: recorded as no_mailing_list and no_resale. services6.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed). www.crawfordcountykansas.org/robots.txt has no AI-crawler group and no rule on '/' for '*' (only NerdyBot is disallowed); www.crawfordcountykansas.org/llms.txt answers 404."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

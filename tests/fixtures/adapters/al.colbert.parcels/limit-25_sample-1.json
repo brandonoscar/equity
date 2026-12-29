@@ -1,0 +1,281 @@
+{
+ "attributes": [
+  {
+   "DeedBook": "212",
+   "DeedPage": "414",
+   "MailAdd1": "TESTOWNER 9564A3",
+   "MailCity": "MONTGOMERY",
+   "MailState": "AL",
+   "MailZip1": "36130",
+   "OBJECTID": 1,
+   "Owner": "TESTOWNER B85384",
+   "PARCEL_NO": "0209290000002000"
+  },
+  {
+   "DeedBook": "2013",
+   "DeedPage": "14875",
+   "MailAdd1": "TESTOWNER 44F7A4",
+   "MailCity": "CHEROKEE",
+   "MailState": "AL",
+   "MailZip1": "35616",
+   "OBJECTID": 2,
+   "Owner": "TESTOWNER 7D819F",
+   "PARCEL_NO": "0305220000004023"
+  },
+  {
+   "DeedBook": "2013",
+   "DeedPage": "20433",
+   "MailAdd1": "TESTOWNER A7342B",
+   "MailCity": "INDIANAPOLIS",
+   "MailState": "IN",
+   "MailZip1": "46250",
+   "OBJECTID": 3,
+   "Owner": "TESTOWNER 8CAE66",
+   "PARCEL_NO": "0207360000003003"
+  },
+  {
+   "DeedBook": "236",
+   "DeedPage": "332",
+   "MailAdd1": "TESTOWNER D680A7",
+   "MailCity": "CHEROKEE",
+   "MailState": "AL",
+   "MailZip1": "35616",
+   "OBJECTID": 4,
+   "Owner": "TESTOWNER F5B1C8",
+   "PARCEL_NO": "0208280000001001"
+  },
+  {
+   "DeedBook": "2015",
+   "DeedPage": "25120",
+   "MailAdd1": "TESTOWNER 9B2502",
+   "MailCity": "CHEROKEE",
+   "MailState": "AL",
+   "MailZip1": "35616",
+   "OBJECTID": 5,
+   "Owner": "TESTOWNER C8CE3D",
+   "PARCEL_NO": "0307350000014000"
+  },
+  {
+   "DeedBook": "537",
+   "DeedPage": "204",
+   "MailAdd1": "TESTOWNER 2C01D8",
+   "MailCity": "CHEROKEE",
+   "MailState": "AL",
+   "MailZip1": "35616",
+   "OBJECTID": 6,
+   "Owner": "TESTOWNER B2D6D5",
+   "PARCEL_NO": "0207250001020000"
+  },
+  {
+   "DeedBook": "315",
+   "DeedPage": "888",
+   "MailAdd1": "TESTOWNER 027659",
+   "MailCity": "SHEFFIELD",
+   "MailState": "AL",
+   "MailZip1": "35660",
+   "OBJECTID": 7,
+   "Owner": "TESTOWNER 6A16C7",
+   "PARCEL_NO": "0307360000005000"
+  },
+  {
+   "DeedBook": "2020",
+   "DeedPage": "44349",
+   "MailAdd1": "TESTOWNER 586976",
+   "MailCity": "CHEROKEE",
+   "MailState": "AL",
+   "MailZip1": "35616",
+   "OBJECTID": 8,
+   "Owner": "TESTOWNER 05233C",
+   "PARCEL_NO": "0308270000011000"
+  },
+  {
+   "DeedBook": "2020",
+   "DeedPage": "19099",
+   "MailAdd1": "TESTOWNER 94804A",
+   "MailCity": "CHEROKEE",
+   "MailState": "AL",
+   "MailZip1": "35616",
+   "OBJECTID": 9,
+   "Owner": "TESTOWNER 418F32",
+   "PARCEL_NO": "0406232001004014"
+  },
+  {
+   "DeedBook": "2023",
+   "DeedPage": "13827",
+   "MailAdd1": "TESTOWNER 9564A3",
+   "MailCity": "MONTGOMERY",
+   "MailState": "AL",
+   "MailZip1": "36130",
+   "OBJECTID": 10,
+   "Owner": "TESTOWNER 4DAAEA",
+   "PARCEL_NO": "0204200000001000"
+  },
+  {
+   "DeedBook": "2026",
+   "DeedPage": "24619",
+   "MailAdd1": "TESTOWNER 912B3F",
+   "MailCity": "NEW ALBANY",
+   "MailState": "MS",
+   "MailZip1": "38652",
+   "OBJECTID": 11,
+   "Owner": "TESTOWNER E20838",
+   "PARCEL_NO": "0305220000002006"
+  },
+  {
+   "DeedBook": "114",
+   "DeedPage": "70",
+   "MailAdd1": "TESTOWNER 37DDFF",
+   "MailCity": "CHEROKEE",
+   "MailState": "AL",
+   "MailZip1": "35616",
+   "OBJECTID": 12,
+   "Owner": "TESTOWNER 0C9EB4",
+   "PARCEL_NO": "0407360000002002"
+  },
+  {
+   "DeedBook": "2021",
+   "DeedPage": "41642",
+   "MailAdd1": "TESTOWNER C81AAA",
+   "MailCity": "MUSCLE SHOALS",
+   "MailState": "AL",
+   "MailZip1": "35662",
+   "OBJECTID": 13,
+   "Owner": "TESTOWNER 64AE95",
+   "PARCEL_NO": "0707361002040000"
+  },
+  {
+   "DeedBook": "2026",
+   "DeedPage": "33568",
+   "MailAdd1": "TESTOWNER A7F7E6",
+   "MailCity": "MUSCLE SHOALS",
+   "MailState": "AL",
+   "MailZip1": "35661",
+   "OBJECTID": 14,
+   "Owner": "TESTOWNER F9ED48",
+   "PARCEL_NO": "0707361004013001"
+  },
+  {
+   "DeedBook": "2020",
+   "DeedPage": "20696",
+   "MailAdd1": "TESTOWNER D39FA7",
+   "MailCity": "MUSCLE SHOALS",
+   "MailState": "AL",
+   "MailZip1": "35661",
+   "OBJECTID": 15,
+   "Owner": "TESTOWNER 2C9349 LLC",
+   "PARCEL_NO": "0707353004026000"
+  },
+  {
+   "DeedBook": "403",
+   "DeedPage": "170",
+   "MailAdd1": "TESTOWNER 8C42F6",
+   "MailCity": "MUSCLE SHOALS",
+   "MailState": "AL",
+   "MailZip1": "35661",
+   "OBJECTID": 16,
+   "Owner": "TESTOWNER E5D6FC",
+   "PARCEL_NO": "0707353008004000"
+  },
+  {
+   "DeedBook": "2017",
+   "DeedPage": "12208",
+   "MailAdd1": "TESTOWNER 0E0E0B",
+   "MailCity": "MUSCLE SHOALS",
+   "MailState": "AL",
+   "MailZip1": "35661",
+   "OBJECTID": 17,
+   "Owner": "TESTOWNER AAE7C5",
+   "PARCEL_NO": "0707354005027000"
+  },
+  {
+   "DeedBook": "2023",
+   "DeedPage": "26333",
+   "MailAdd1": "TESTOWNER 4E3DF8",
+   "MailCity": "MUSCLE SHOALS",
+   "MailState": "AL",
+   "MailZip1": "35661",
+   "OBJECTID": 18,
+   "Owner": "TESTOWNER CC101F",
+   "PARCEL_NO": "0707362003023000"
+  },
+  {
+   "DeedBook": "2017",
+   "DeedPage": "31865",
+   "MailAdd1": "TESTOWNER 8E123B",
+   "MailCity": "MUSCLE SHOALS",
+   "MailState": "AL",
+   "MailZip1": "35661",
+   "OBJECTID": 19,
+   "Owner": "TESTOWNER 78FB09",
+   "PARCEL_NO": "0707362006024002"
+  },
+  {
+   "DeedBook": "2012",
+   "DeedPage": "34818",
+   "MailAdd1": "TESTOWNER 5C4AEC",
+   "MailCity": "TUSCUMBIA",
+   "MailState": "AL",
+   "MailZip1": "35674",
+   "OBJECTID": 20,
+   "Owner": "TESTOWNER F436E8",
+   "PARCEL_NO": "0707362008001000"
+  },
+  {
+   "DeedBook": "2008",
+   "DeedPage": "20181",
+   "MailAdd1": "TESTOWNER 9E00FB",
+   "MailCity": "MUSCLE SHOALS",
+   "MailState": "AL",
+   "MailZip1": "35662",
+   "OBJECTID": 21,
+   "Owner": "TESTOWNER 54BC8C INC",
+   "PARCEL_NO": "0707363002019000"
+  },
+  {
+   "DeedBook": "313",
+   "DeedPage": "230",
+   "MailAdd1": "TESTOWNER A7F6EF",
+   "MailCity": "CHEROKEE",
+   "MailState": "AL",
+   "MailZip1": "35616",
+   "OBJECTID": 22,
+   "Owner": "TESTOWNER ED6842",
+   "PARCEL_NO": "0406230000003002"
+  },
+  {
+   "DeedBook": null,
+   "DeedPage": null,
+   "MailAdd1": "TESTOWNER DF1B1A",
+   "MailCity": "FORT WASHINGTON",
+   "MailState": "MD",
+   "MailZip1": "20744",
+   "OBJECTID": 23,
+   "Owner": "TESTOWNER CF7A04",
+   "PARCEL_NO": "0507352001002000"
+  },
+  {
+   "DeedBook": "2016",
+   "DeedPage": "18746",
+   "MailAdd1": "TESTOWNER 1BE3EE",
+   "MailCity": "TUSCUMBIA",
+   "MailState": "AL",
+   "MailZip1": "35674",
+   "OBJECTID": 24,
+   "Owner": "TESTOWNER 37A779",
+   "PARCEL_NO": "0609290000008003"
+  },
+  {
+   "DeedBook": "702",
+   "DeedPage": "681",
+   "MailAdd1": "TESTOWNER A4E884",
+   "MailCity": "MUSCLE SHOALS",
+   "MailState": "AL",
+   "MailZip1": "35661",
+   "OBJECTID": 25,
+   "Owner": "TESTOWNER 79AF80",
+   "PARCEL_NO": "0707361003097000"
+  }
+ ],
+ "layer": "https://al20portal.kcsgis.com/al20server/rest/services/Internal/Colbert_Parcels/FeatureServer/1",
+ "where": "1=1"
+}

@@ -1,0 +1,156 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 4,
+   "OWNER": "TESTOWNER 3F9E6A",
+   "OWNERSHIP": null,
+   "PARCEL": "XD00-4557-H"
+  },
+  {
+   "OBJECTID": 5,
+   "OWNER": "TESTOWNER 3F9E6A",
+   "OWNERSHIP": "Private",
+   "PARCEL": "XD00-4561-"
+  },
+  {
+   "OBJECTID": 7,
+   "OWNER": "TESTOWNER 3F9E6A",
+   "OWNERSHIP": "Private",
+   "PARCEL": "XD00-4557-A"
+  },
+  {
+   "OBJECTID": 8,
+   "OWNER": "TESTOWNER A3C5C2",
+   "OWNERSHIP": "Private",
+   "PARCEL": "XD00-3609-1"
+  },
+  {
+   "OBJECTID": 9,
+   "OWNER": "TESTOWNER 6B0D56",
+   "OWNERSHIP": "Private",
+   "PARCEL": "XD00-3610-3"
+  },
+  {
+   "OBJECTID": 10,
+   "OWNER": "TESTOWNER 6A4085 LLC",
+   "OWNERSHIP": "Private",
+   "PARCEL": "XD00-3608-"
+  },
+  {
+   "OBJECTID": 11,
+   "OWNER": "TESTOWNER 356D3B CO",
+   "OWNERSHIP": "Private",
+   "PARCEL": "XD00-3608-A"
+  },
+  {
+   "OBJECTID": 12,
+   "OWNER": "TESTOWNER 356D3B CO",
+   "OWNERSHIP": "Private",
+   "PARCEL": "XD00-3610-1"
+  },
+  {
+   "OBJECTID": 15,
+   "OWNER": "TESTOWNER 4E77B2 CO",
+   "OWNERSHIP": "Private",
+   "PARCEL": "XD00-4530-C"
+  },
+  {
+   "OBJECTID": 16,
+   "OWNER": "TESTOWNER D970AB",
+   "OWNERSHIP": "Private",
+   "PARCEL": "XD00-4532-B"
+  },
+  {
+   "OBJECTID": 17,
+   "OWNER": "TESTOWNER 4DC683 CO",
+   "OWNERSHIP": "Private",
+   "PARCEL": "XD00-4530-D"
+  },
+  {
+   "OBJECTID": 18,
+   "OWNER": "TESTOWNER 3140CF",
+   "OWNERSHIP": "State Parks and Recreation",
+   "PARCEL": "XD00-4530-B"
+  },
+  {
+   "OBJECTID": 19,
+   "OWNER": "TESTOWNER 68E2EE CO",
+   "OWNERSHIP": "Private",
+   "PARCEL": "XD00-4530-F"
+  },
+  {
+   "OBJECTID": 20,
+   "OWNER": "TESTOWNER 75402B",
+   "OWNERSHIP": "Private",
+   "PARCEL": "XD00-4504-A"
+  },
+  {
+   "OBJECTID": 22,
+   "OWNER": "TESTOWNER 356D3B CO",
+   "OWNERSHIP": "Private",
+   "PARCEL": "XD00-3586-11"
+  },
+  {
+   "OBJECTID": 23,
+   "OWNER": "TESTOWNER D1E52C",
+   "OWNERSHIP": "Private",
+   "PARCEL": "XD00-3583-"
+  },
+  {
+   "OBJECTID": 24,
+   "OWNER": "TESTOWNER 356D3B CO",
+   "OWNERSHIP": "Private",
+   "PARCEL": "XD00-3588-"
+  },
+  {
+   "OBJECTID": 25,
+   "OWNER": "TESTOWNER 356D3B CO",
+   "OWNERSHIP": "Private",
+   "PARCEL": "XD00-3587-1"
+  },
+  {
+   "OBJECTID": 26,
+   "OWNER": "TESTOWNER 61C282",
+   "OWNERSHIP": "Private",
+   "PARCEL": "XD00-3587-"
+  },
+  {
+   "OBJECTID": 27,
+   "OWNER": "TESTOWNER 6A4085 LLC",
+   "OWNERSHIP": "Private",
+   "PARCEL": "XD00-3620-"
+  },
+  {
+   "OBJECTID": 28,
+   "OWNER": "TESTOWNER 6A4085 LLC",
+   "OWNERSHIP": "Private",
+   "PARCEL": "XD00-3619-"
+  },
+  {
+   "OBJECTID": 29,
+   "OWNER": "TESTOWNER 6A4085 LLC",
+   "OWNERSHIP": "Private",
+   "PARCEL": "XD00-3624-"
+  },
+  {
+   "OBJECTID": 30,
+   "OWNER": "TESTOWNER 6A4085 LLC",
+   "OWNERSHIP": "Private",
+   "PARCEL": "XD00-3625-"
+  },
+  {
+   "OBJECTID": 31,
+   "OWNER": "TESTOWNER 6A4085 LLC",
+   "OWNERSHIP": "Private",
+   "PARCEL": "XD00-3624-1"
+  },
+  {
+   "OBJECTID": 32,
+   "OWNER": "TESTOWNER 6A4085 LLC",
+   "OWNERSHIP": "Private",
+   "PARCEL": "XD00-3623-"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/brIWExwpmuL0pTY0/arcgis/rest/services/Juab_County_Tax_Parcels_Lite__02May2023_CMD__WFL1/FeatureServer/2",
+ "where": "(OWNER IS NOT NULL AND OWNER > ' ') AND (1=1)"
+}

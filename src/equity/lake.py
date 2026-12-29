@@ -38,6 +38,7 @@ import yaml
 from equity.build_report import describe, failure_in, failure_line, left_summary
 from equity.config import CONFIG_DIR
 from equity.lake_sync import START_FAILED, STOPPED, write_whole
+from equity.paused import paused, refuse_paused
 from equity.schema.catalog import FACT_TABLES, all_tables
 from equity.schema.clock import system_clock
 from equity.schema.migrate import connect, migrate
@@ -285,6 +286,7 @@ def build(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
     from equity.adapters.registry import by_source_id
     from equity.ingest import partitions, run
 
+    refuse_paused(source_id)
     WORK.mkdir(parents=True, exist_ok=True)
     out = LAKE / source_id
     done_dir = out / "_parts"
@@ -538,6 +540,7 @@ def write_plan(source_id: str, extra: dict[str, str], lake: Path | None = None) 
     from equity.adapters.registry import by_source_id
     from equity.ingest import partitions
 
+    refuse_paused(source_id)
     out = (lake or LAKE) / source_id
     if any((out / "_parts").glob("*.json")):
         raise RuntimeError(f"{source_id}: parts already built; remove {out} to re-plan")
@@ -651,7 +654,7 @@ def host_groups(lake: Path = LAKE) -> list[dict[str, str]]:
     per parallel loader, so each host still sees one build at a time. The hosted recorders
     (hosted_recorders) are slow sites that need little of a machine, so they share a few jobs."""
     recorders = hosted_recorders()
-    by_hand = manual_sources()
+    by_hand = manual_sources() | paused().keys()
     groups: dict[str, list[str]] = defaultdict(list)
     for sid in plan([*parcel_sources(), *sorted(recorders.sources)]):
         if sid in by_hand:
@@ -804,7 +807,10 @@ def run_all(max_parallel: int, min_free_gb: float, only: list[str] | None = None
     equity.build_report words it (the hosted loader's log is public), and the source is added
     to data/logs/failed_builds.txt, which is emptied first."""
     queue = plan(only or parcel_sources())
-    queue = [s for s in queue if not (LAKE / s / "_counts.json").exists()
+    if barred := [s for s in queue if s in paused()]:
+        print(f"paused, not built: {' '.join(barred)}", flush=True)
+    queue = [s for s in queue if s not in paused()
+             and not (LAKE / s / "_counts.json").exists()
              and not (LAKE / s / START_FAILED).exists()
              and not (LAKE / s / STOPPED).exists()]  # fmt: skip
     running: dict[str, tuple[subprocess.Popen[bytes], str]] = {}

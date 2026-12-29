@@ -1,0 +1,40 @@
+source_id: ca.butte.parcels
+state: CA
+# Butte County CA parcels (Base_Parcels, layer 0 of the county's public Parcels feature service
+# on gisportal.buttecounty.net; 96,313 rows on 2026-12-14, 95,887 with an Owner): owner, owner
+# mailing address, situs in parts, use code, zoning, the Assessor's land / improvement / total
+# values with the roll year, and the homeowners' exemption flag. Strings are space-padded
+# (trimmed on read). A few APNs have two rows (stacked parcels): the lowest OBJECTID wins.
+# Own2 is NOT a second owner: it equals Care_Of on every row (checked 2026-12-14: 0 rows where
+# Own2 <> Care_Of; 28,979 start 'C/O', others 'ATTN'), so neither is mapped or fetched.
+# S_HouseA repeats S_Str and is not mapped.
+layer_url: https://gisportal.buttecounty.net/arcgis/rest/services/Parcels/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "007"}
+fields:
+  parcel_id: APN         # '001-011-004-000'
+  owner1: Owner
+  mail_line1: Owner_Add  # same text as M_Str_Nm on every row
+  mail_city: M_Cty
+  mail_state: M_St
+  mail_zip: M_Zip
+  situs_line1: [S_House, S_Str_Dir, S_Str, S_Str_Suf, S_Unit]
+  situs_city: S_Cty
+  situs_state: S_St
+  situs_zip: S_ZIP
+  land_use_code: Use_Code    # 'RS'
+  zoning: Zone_MBtye         # 'RT1' (Zone is the jurisdiction name, not the zone)
+  land_value: Land_Vl
+  bldg_value: Impr_Vl
+  assessed_value: Ttl_Vl     # Land_Vl + Impr_Vl + Ot_Vl
+  tax_year: Ass_Yr
+  homestead: Hmewnr_Exe      # '1' = homeowners' exemption (28,777 rows), '0' = none (67,111)
+value_basis: "Land_Vl / Impr_Vl / Ttl_Vl = Assessor's enrolled land, improvement and total values (Proposition 13 assessed values: base-year value plus at most 2% a year, not market value); Ttl_Vl = Land_Vl + Impr_Vl + Ot_Vl (other improvements, not mapped on its own), mapped as assessed_value. tax_year = Ass_Yr, the roll year (2026 on 92,145 rows on 2026-12-14; 3,743 rows carry 2009 and have no values, so they emit no assessment). Hmewnr_Exe 1/0 = homeowners' exemption, mapped as homestead. Trn_Doc (the last transfer document number, e.g. '2017R0023085') is not mapped: the layer has no document date (Updated holds an 1899 placeholder), and an undated reference writes no instrument."
+terms:
+  url: https://gisportal.buttecounty.net/arcgis/rest/services/Parcels/FeatureServer
+  summary: "Butte County, California public ArcGIS Server feature service (gisportal.buttecounty.net), free, no login, token or fee; no description, copyright, license or use-constraint text on the service or layer (read 2026-12-14). gisportal.buttecounty.net/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free
