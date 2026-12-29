@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import json
 import sys
+from collections import Counter
 from dataclasses import asdict
 from datetime import date
 from pathlib import Path
@@ -73,11 +74,11 @@ TOOLS: list[dict[str, Any]] = [
      "inputSchema": {"type": "object", "required": ["ref"], "properties": {
          "ref": _STR, "steps": _INT, "links": {"type": "boolean"}}}},
     {"name": "coverage", "description": "What this index holds for a state or county: each "
-     "source, its county, kind of record (owners, documents, cases, companies, names), first "
-     "and last date and when it was read, and the registered sources not in the index. Every "
+     "source, its county, kind of record (owners, documents, cases, companies, parcels, names), "
+     "first and last date and when it was read, and the registered sources not in the index. Every "
      "other answer ends with a Coverage line: found, nothing found, or not covered and why.",
      "inputSchema": {"type": "object", "required": ["state"], "properties": {
-         "state": _STR, "county": _STR, "kind": {"enum": [*sc.KINDS, "names"]}}}},
+         "state": _STR, "county": _STR, "kind": {"enum": [*sc.ALL_KINDS]}}}},
     {"name": "leads", "description": "The ranked leads table for a state: grade, net equity, "
      "homestead, bankruptcy, transfers, debt age. Filters are optional.",
      "inputSchema": {"type": "object", "required": ["state"], "properties": {
@@ -158,6 +159,31 @@ TOOLS: list[dict[str, Any]] = [
 ]  # fmt: skip
 
 
+# tool -> records it gives when no limit is asked for, and the most it gives (None: any number)
+LIMITS: dict[str, tuple[int, int | None]] = {
+    "search": (25, None), "leads": (50, 500), "judgments": (25, 200), "address": (25, None),
+    "category": (25, 500), "creditor_portfolios": (100, 100)}  # fmt: skip
+
+
+def _limit(name: str, a: dict[str, Any]) -> int:
+    default, most = LIMITS[name]
+    asked = int(a.get("limit") or default)
+    if asked < 1:
+        raise ValueError(f"limit must be 1 or more, not {asked}")
+    return asked if most is None else min(asked, most)
+
+
+def _at_limit(name: str, a: dict[str, Any], result: Any) -> bool:
+    """Whether an answer is as long as its limit allows, so there may be more of it."""
+    if name not in LIMITS or not result:
+        return False
+    if name == "category":  # its limit is per rule
+        per = Counter(r["rule"] for r in result["rows"]) if "rows" in result else {}
+        return max(per.values(), default=0) >= _limit(name, a)
+    lists = [result] if isinstance(result, list) else list(result.values())
+    return any(isinstance(x, list) and len(x) >= _limit(name, a) for x in lists)
+
+
 def leads(con: Any, a: dict[str, Any]) -> list[dict[str, Any]]:
     conds, params = ["state = ?"], [str(a["state"]).upper()]
     if a.get("grades"):
@@ -169,7 +195,7 @@ def leads(con: Any, a: dict[str, Any]) -> list[dict[str, Any]]:
             params.append(a[key])
     if a.get("exclude_homestead"):
         conds.append("NOT homestead_any")
-    limit = min(int(a.get("limit") or 50), 500)
+    limit = _limit("leads", a)
     where = " AND ".join(conds) + not_restricted_refs("debtor_refs")
     keys = s.suppression_keys()  # names on a suppression list never come back as leads
     cur = con.execute(f"SELECT * FROM leads WHERE {where} "  # noqa: S608
@@ -189,7 +215,7 @@ def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
     try:
         if name == "search":
             hits = s.search(con, str(a["name"]), a.get("state"), a.get("kind"),
-                            int(a.get("limit") or 25))  # fmt: skip
+                            _limit(name, a))  # fmt: skip
             return [asdict(h) | {"ref": h.ref} for h in hits]
         if name == "show":
             ref = str(a["ref"])
@@ -215,7 +241,7 @@ def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
         if name == "judgments":
             rows = s.judgments(con, a.get("state"), a.get("min_amount"), a.get("creditor_type"),
                                a.get("grades") or ("A",), bool(a.get("on_parcel_only")),
-                               min(int(a.get("limit") or 25), 200),
+                               _limit(name, a),
                                ("court_judgment",) if a.get("court_only") else None,
                                bool(a.get("include_satisfied")),
                                bool(a.get("hide_expired")),
@@ -235,7 +261,7 @@ def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
             return facts_mod.fact_sheet(con, int(a["lead_id"]))
         if name == "address":
             return s.address_search(con, str(a["address"]), a.get("zip"), a.get("city"),
-                                    int(a.get("limit") or 25))  # fmt: skip
+                                    _limit(name, a))  # fmt: skip
         if name == "lien_stack":
             day = date.fromisoformat(a["as_of"]) if a.get("as_of") else None
             return fx.priority_stack(con, str(a["parcel"]), a.get("lien"), day)
@@ -253,7 +279,7 @@ def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
             if not a.get("category"):
                 return opp.list_categories()
             return opp.category_rows(con, str(a["category"]), a.get("state"), a.get("name"),
-                                     min(int(a.get("limit") or 25), 500))  # fmt: skip
+                                     _limit(name, a))  # fmt: skip
         if name == "creditor_portfolios":
             return fx.creditor_portfolios(con, str(a["state"]), int(a.get("min_leads") or 3))
         raise ValueError(f"unknown tool {name!r}")
@@ -290,25 +316,27 @@ def related(name: str, a: dict[str, Any], result: Any, db: Path = DEFAULT_DB) ->
     answer is about no record. A failure here is said and never costs the answer itself."""
     if not result:
         return ""
-    con = connect(db, read_only=True)
     try:
-        return cx.related(con, _about(name, a, result, con))
+        con = connect(db, read_only=True)
+        try:
+            return cx.related(con, _about(name, a, result, con))
+        finally:
+            con.close()
     except Exception as exc:
         return f"Related names: not available for this answer ({type(exc).__name__})"
-    finally:
-        con.close()
 
 
 def coverage(name: str, a: dict[str, Any], result: Any, db: Path = DEFAULT_DB) -> str:
     """The Coverage text of an answer (equity.search_coverage), or "" for a call that searches
     nothing. A failure here is said and never costs the answer itself."""
-    con = connect(db, read_only=True)
     try:
-        return sc.explain(con, name, a, result)
+        con = connect(db, read_only=True)
+        try:
+            return sc.explain(con, name, a, result, _at_limit(name, a, result))
+        finally:
+            con.close()
     except Exception as exc:
         return f"Coverage: not known for this answer ({type(exc).__name__})"
-    finally:
-        con.close()
 
 
 def _why_failed(name: str, a: dict[str, Any], exc: Exception, db: Path) -> list[str]:
