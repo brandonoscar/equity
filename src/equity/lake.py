@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import errno
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -24,6 +25,7 @@ import sys
 import time
 import traceback
 import urllib.parse
+import uuid
 from collections import defaultdict
 from dataclasses import dataclass
 from datetime import datetime
@@ -35,7 +37,7 @@ import yaml
 
 from equity.build_report import describe, failure_in, failure_line, left_summary
 from equity.config import CONFIG_DIR
-from equity.lake_sync import START_FAILED, STOPPED
+from equity.lake_sync import START_FAILED, STOPPED, write_whole
 from equity.paused import paused, refuse_paused
 from equity.schema.catalog import FACT_TABLES, all_tables
 from equity.schema.clock import system_clock
@@ -220,6 +222,19 @@ class PartitionsLeft(RuntimeError):
     by the next build."""
 
 
+def mark_part(
+    out: Path, part: str, params: dict[str, str], counts: dict[str, int], build: str | None = ""
+) -> None:
+    """Write the marker that calls a part finished, once its files are all in place. `build` is
+    the id of this fetch of the part (a new one by default), so that two machines' fetches of one
+    day are never taken for each other (lake_sync.another_fetch)."""
+    marker: dict[str, Any] = {"params": params, "counts": counts}
+    if build is not None:
+        marker["build"] = build or uuid.uuid4().hex
+    (out / "_parts").mkdir(exist_ok=True)
+    write_whole(out / "_parts" / f"{part}.json", json.dumps(marker, sort_keys=True))
+
+
 def _drop_db(work_db: Path) -> None:
     work_db.unlink(missing_ok=True)
     Path(str(work_db) + ".wal").unlink(missing_ok=True)
@@ -328,9 +343,7 @@ def build(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
             if unexpected >= MAX_LEFT:
                 raise PartitionsLeft(f"{source_id}: {left_summary(left)}") from e
             return e
-        (done_dir / f"{part}.json").write_text(
-            json.dumps({"params": params, "counts": counts}, sort_keys=True)
-        )
+        mark_part(out, part, params, counts)
         _drop_db(work_db)
         return None
 
@@ -468,8 +481,8 @@ def replay(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
         con.close()
         counts = export_part(work_db, out, part)
         marker = out / "_parts" / f"{part}.json"
-        params = json.loads(marker.read_text()).get("params", {})
-        marker.write_text(json.dumps({"params": params, "counts": counts}, sort_keys=True))
+        was = json.loads(marker.read_text())
+        mark_part(out, part, was.get("params", {}), counts, was.get("build"))  # the same fetch
         work_db.unlink(missing_ok=True)
         Path(str(work_db) + ".wal").unlink(missing_ok=True)
         print(f"replayed {source_id} {part}", flush=True)
@@ -846,11 +859,34 @@ def status(lake: Path = LAKE) -> dict[str, dict[str, int]]:
     return out
 
 
+def storage_ahead(source_id: str, lake: Path | None = None) -> list[str]:
+    """lake_sync.stored_ahead for one source, from the storage the loaders push to. Storage
+    that can't be reached counts as holding nothing: a build here uploads nothing, and push
+    makes the same check before it does. A source a refresh is rebuilding whole (it has
+    cleared its parts and marked them unaccepted) is not asked: storage is meant to be ahead."""
+    from equity.lake_sync import DEFAULT_URL, UNACCEPTED, Store, stored_ahead
+
+    src = (lake or LAKE) / source_id
+    if (src / UNACCEPTED).exists():
+        return []
+
+    store = Store(base_url=os.environ.get("SUPABASE_STORAGE_URL", DEFAULT_URL),
+                  key=os.environ.get("SUPABASE_SECRET_KEY") or None)  # fmt: skip
+    try:
+        return stored_ahead(store, src)
+    except Exception as e:  # offline or no access: push checks again
+        print(f"{source_id}: could not ask storage what it holds ({e}); building",
+              file=sys.stderr)  # fmt: skip
+        return []
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="equity.lake")
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build")
     b.add_argument("source_id")
+    b.add_argument("--no-storage-check", action="store_true",
+                   help="build even if storage cannot be asked what it holds")  # fmt: skip
     r = sub.add_parser("run")
     r.add_argument("--max-parallel", type=int, default=6)
     r.add_argument("--min-free-gb", type=float, default=5.0)
@@ -867,6 +903,12 @@ def main(argv: list[str]) -> int:
     sub.add_parser("hosts", help="unfinished sources grouped by host, as JSON")
     args = ap.parse_args(argv)
     if args.cmd == "build":
+        if not args.no_storage_check and (ahead := storage_ahead(args.source_id)):
+            print(f"{args.source_id}: storage holds {len(ahead)} finished parts this copy lacks "
+                  f"(first {ahead[0]}); building would fetch them again and the push would "
+                  f"replace the stored ones. Run `equity.lake_sync pull-state --only "
+                  f"{args.source_id}` first.", file=sys.stderr)  # fmt: skip
+            return 3
         try:
             print(json.dumps(build(args.source_id), indent=2, sort_keys=True))
         except Exception as e:
