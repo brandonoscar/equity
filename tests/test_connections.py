@@ -13,7 +13,7 @@ import duckdb
 import pytest
 
 from equity import connections as cx
-from equity import mcp_server
+from equity import mcp_server, search
 from equity.search_index import connect
 from tests.e2e.test_scenarios import _index
 from tests.e2e.world import write_sources
@@ -476,3 +476,139 @@ def test_the_connections_tool_and_an_answer_with_nothing_to_relate(
     monkeypatch.setattr(cx, "related", broken)
     said = mcp_server.related("show", {"ref": f"{LIENS}:alpha"}, {"ref": "x"}, db)
     assert said == "Related names: not available for this answer (Error)"
+
+
+# -- the network -----------------------------------------------------------------------------------
+
+READ_IN = {"co_borrower", "got_land", "later_company"}  # edges search.network never drew
+
+
+def _nodes(net: dict[str, Any]) -> dict[str, tuple[Any, ...]]:
+    return {n["id"]: (n["kind"], n["label"], n.get("party_kind")) for n in net["nodes"]}
+
+
+def _edges(net: dict[str, Any]) -> set[tuple[str, str, str]]:
+    return {(e["from"], e["to"], e["kind"]) for e in net["edges"]}
+
+
+def test_the_network_keeps_the_debtor_whose_company_shares_an_agent(
+    db: Path, con: duckdb.DuckDBPyConnection
+) -> None:
+    ref = f"{SOS}:s_alpha"
+    old = {n["id"] for n in search.network(con, ref)["nodes"]}
+    assert len(old) == 200 and f"party:{ref}" not in old  # what it did: 200 companies, no debtor
+    net = mcp_server.call("network", {"ref": ref}, db)
+    ids = [n["id"] for n in net["nodes"]]
+    assert ids[0] == f"party:{ref}" and f"party:{LIENS}:alpha" in ids
+    assert f"business:{SOS}:B1" in ids and f"party:{SOS}:agent" in ids
+    assert not [i for i in ids if ":X" in i or i.endswith(":Y1")]  # neither agent's other clients
+    assert (f"{SOS}:agent", AGENTS + 1) in {(h["ref"], h["records"]) for h in net["hubs"]}
+    assert net["showing"] == f"{len(ids)} of {len(ids)} nodes, up to 2 steps out"
+    assert net["cut"] == []
+
+
+def test_a_cut_network_keeps_the_nearest_and_says_so(con: duckdb.DuckDBPyConnection) -> None:
+    ref = f"{LIENS}:alpha"
+    whole = cx.network(con, ref)
+    steps = [n["step"] for n in whole["nodes"]]
+    assert steps == sorted(steps) and steps[0] == 0 and steps[-1] == 2
+    some = cx.network(con, ref, max_nodes=30)
+    assert some["nodes"] == whole["nodes"][:30]
+    assert some["showing"].startswith("30 of ") and "the farthest first" in some["cut"][-1]
+    near = {n["id"] for n in some["nodes"]}
+    assert all({e["from"], e["to"]} <= near for e in some["edges"])
+
+
+def test_small_networks_do_not_change(con: duckdb.DuckDBPyConnection) -> None:
+    """For every party of the index: the new network is the old one, and where they differ the
+    old one had walked through a role, an address or a hub the rules stop at."""
+    everyone, quiet = 10**9, set(cx.rules()["not_followed_roles"]) - search.HUB_ROLES
+    same = 0
+    for src, pid in con.execute("SELECT source_id, party_id FROM names ORDER BY ALL").fetchall():
+        old = search.network(con, f"{src}:{pid}", 2, everyone)
+        new = cx.network(con, f"{src}:{pid}", 2, everyone)
+        edges = {e for e in _edges(new) if e[2] not in READ_IN}
+        assert _nodes(new).items() <= _nodes(old).items() and edges <= _edges(old)
+        kinds = {k for _a, _b, k in _edges(old)}
+        if new["hubs"] or "same_address" in kinds or {k.split(":")[-1] for k in kinds} & quiet:
+            continue
+        assert (_nodes(new), edges) == (_nodes(old), _edges(old)), pid
+        same += 1
+    assert same >= 10
+
+
+def test_a_network_reads_co_borrowers_buyers_and_later_companies(
+    con: duckdb.DuckDBPyConnection,
+) -> None:
+    edges = _edges(cx.network(con, f"{LIENS}:alpha", 1))
+    me = f"party:{LIENS}:alpha"
+    assert (me, f"party:{LIENS}:cobor", "co_borrower") in edges
+    # the two deeds inside the window, not the two just outside it
+    got = {b for _a, b, k in edges if k == "got_land"}
+    assert got == {f"party:{LIENS}:buyer0", f"party:{LIENS}:buyer1"}
+
+
+def test_a_network_starts_from_a_party(
+    con: duckdb.DuckDBPyConnection, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    for ref in (f"{SOS}:business:B1", "39001-1", f"{LIENS}:nobody"):
+        with pytest.raises(LookupError, match="network starts from a party"):
+            cx.network(con, ref)
+    whole = cx.network(con, f"{LIENS}:alpha")
+    beta = "BETA MAPLE TESTOWNER"
+    monkeypatch.setattr(cx, "suppression_keys", lambda: frozenset({beta}))
+    net = cx.network(con, f"{LIENS}:alpha")
+    assert len(net["nodes"]) == len(whole["nodes"]) - 1 and "BETA" not in json.dumps(net["nodes"])
+    hidden = cx.network(con, f"{LIENS}:beta")
+    assert hidden["nodes"] == [] and hidden["cut"] == ["the name is on a suppression list"]
+
+
+def _successors(tmp: Path) -> duckdb.DuckDBPyConnection:
+    """A company in debt, the two people who run it, and what each formed later."""
+    w = World()
+    w.party(LIENS, "firm", "ORCHARD LLC", kind="org")
+    w.party(LIENS, "bank", "LENDING BANK", kind="org")
+    w.doc(LIENS, "debt", "JUDGMENT_LIEN", "2024-06-01", None, firm="debtor", bank="creditor")
+    w.doc(LIENS, "loan", "MORTGAGE", "2023-06-01", None, firm="borrower", both="borrower",
+          bank="lender")  # fmt: skip
+    w.doc(LIENS, "deed", "DEED", "2024-09-01", None, firm="grantor", buyer="grantee")
+    w.party(LIENS, "both", "EPSILON WILLOW", 5)
+    w.party(LIENS, "buyer", "BUYERAAA HAZEL", 6)
+    w.party(SOS, "boss", "MU SPRUCE", 1)
+    w.party(SOS, "agent", "SMALL AGENT", 9)
+    w.firm("B1", "ORCHARD LLC", "2019-01-01", boss="manager", agent="registered_agent")
+    w.firm("B2", "ORCHARD TWO LLC", "2024-07-01", boss="member", agent="registered_agent")
+    w.firm("B0", "OLDER LLC", "2018-01-01", boss="member")
+    w.firm("B3", "CLIENT LLC", "2024-08-01", agent="registered_agent")
+    # a namesake of each: same printed name, another address and ZIP
+    w.party(SOS, "boss2", "MU SPRUCE", 77, "44999")
+    w.firm("N1", "NAMESAKE LLC", "2024-07-02", boss2="member")
+    for pid, name in (("both2", "EPSILON WILLOW"), ("buyer2", "BUYERAAA HAZEL")):
+        w.party(LIENS, pid, name, 77, "44999")
+        w.party(LIENS, f"{pid}_mate", f"{pid.upper()} MATE")
+        w.doc(LIENS, f"{pid}_deed", "MORTGAGE", "2024-07-07", None,
+              **{pid: "borrower", f"{pid}_mate": "borrower"})  # fmt: skip
+    write_sources(tmp / "lake", w.sources)
+    return _index(tmp / "lake", tmp / "i.duckdb")
+
+
+def test_successors_co_borrowers_and_buyers_and_not_their_namesakes(tmp_path: Path) -> None:
+    con = _successors(tmp_path)
+    got = {p["ref"]: p for p in cx.connections(con, f"{LIENS}:firm")["people"]}
+    later = got[f"{SOS}:business:B2"]
+    assert _is(later, 3, "successor_company")  # through the company's registry record
+    note = later["path"][-1]["note"]
+    assert note == "formed 30 days after a debt of TESTOWNER ORCHARD LLC"
+    assert _is(got[f"{SOS}:business:B0"], 3, "runs_company")  # formed before the debt
+    assert _is(got[f"{LIENS}:both"], 1, "co_borrower")
+    assert _is(got[f"{LIENS}:buyer"], 2, "got_land")
+    assert got[f"{LIENS}:buyer"]["path"][-1]["note"] == "92 days after a debt"
+    assert f"{SOS}:business:B3" not in got  # shares only the agent
+    # the namesakes: at most a lead, and nothing of theirs is reached through one
+    for pid in (f"{SOS}:boss2", f"{LIENS}:both2", f"{LIENS}:buyer2"):
+        assert pid not in got or (got[pid]["strength"] == 5 and not got[pid]["followed"])
+    for theirs in (f"{SOS}:business:N1", f"{LIENS}:both2_mate", f"{LIENS}:buyer2_mate"):
+        assert theirs not in got
+    net = _edges(cx.network(con, f"{SOS}:boss", 1))
+    assert not [e for e in net if e[2] == "later_company"]  # the debt is the company's, not theirs
+    con.close()
