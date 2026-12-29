@@ -41,7 +41,7 @@ ga.jefferson.parcels: {as_of: 2025-07-07, basis: "data last edited that day", ch
 ga.laurens.parcels: {as_of: 2025-09-19, basis: "data last edited that day", checked_on: 2026-12-28}
 ga.mcintosh.parcels: {as_of: 2025-09-23, basis: "data last edited that day", checked_on: 2026-12-28}
 ga.meriwether.parcels: {as_of: 2023-05-15, basis: "newest WinGAP date on the rows (item last modified 2023-06-11)", checked_on: 2026-12-28}
-ga.newton.parcels: {as_of: 2025-07, basis: "data last edited that month", checked_on: 2026-12-28}
+ga.newton.parcels: {as_of: 2024-08-12, basis: "newest recorded deed the rows cite: 1,786 of the 2,333 deeds of 2024 up to that day, none of the 9,450 after it (data last edited 2025-07)", checked_on: 2026-12-29}
 ga.taylor.parcels: {as_of: 2025-07-16, basis: "data last edited that day", checked_on: 2026-12-28}
 ga.telfair.parcels: {as_of: 2025-05-29, basis: "data last edited that day", checked_on: 2026-12-28}
 ga.turner.parcels: {as_of: 2025-07-23, basis: "data last edited that day", checked_on: 2026-12-28}

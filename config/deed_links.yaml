@@ -36,6 +36,9 @@
 # West Virginia: buyer or seller agrees on 94.7% or more in each county. Not listed: Marion
 # 54049 (83 pairs, no name agrees) and Marshall 54051 (no pair): their assessors number the deed
 # books differently from the county clerk.
+# Westchester NY 36119 (120 of 2,460 days, 2016-12-12 .. 2026-10-29; read 2026-12-29): 4,580 of
+# 7,514 deeds have a parcel; the same person (not just a shared word) is buyer and owner on 88.4%,
+# buyer or seller and owner on 92.1%, 0.0% at random. For 2025 deeds 68.7% and 92.1%.
 # Dutchess: 97% to 99% agree for deeds of 2016 to 2024. For 2025 deeds 49% do, because the roll
 # prints the owner of spring 2025 beside a later deed: buyer or seller agrees on 97.7% of them.
 # Linked and stored, not listed yet: DeKalb AL (al.dekalb.parcels) and Gadsden FL
@@ -86,6 +89,11 @@ recorders:
     doc_types: [DEED]
     number: '(20[0-9]{2})-([0-9]+)'   # deed '2022-1234'; a mortgage may carry the same number
     roll_book: '2(20[0-9]{2})'        # the roll's book '22022', page '1234'
+  ny.westchester.clerk_index:
+    parcels: ny.statewide.parcels
+    doc_types: [DEED]
+    number: '([0-9]{5})([0-9]{4})'    # the clerk's control number '572833357'
+    roll_book: '([0-9]{5})'           # the state roll's book '57283', page '3357'
   pa.chester.recorder_index:
     parcels: pa.chester.parcels
     doc_types: [DEED]
