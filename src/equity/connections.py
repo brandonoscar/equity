@@ -537,8 +537,11 @@ def _by_company(
     for r in _strongest_role(roles):
         key, p = (r["source_id"], r["sos_id"]), _node("party", r["source_id"], r["party_id"])
         kind, note, on = "runs_company", "", formed.get(key)
-        debts, firm = w.debt_dates[w.best[p].root], _runs(w, p)
-        owed = w.debt_dates[w.best[firm].root] if firm in w.best else set()
+        debts, owed, firm = w.debt_dates[w.best[p].root], set(), ""
+        if r["role"] in rules()["running_roles"] and (firm := _runs(w, p)) in w.best:
+            mine = w.best.get(_node("business", *key))
+            if _node("business", *key) != firm and (mine is None or mine.root != w.best[firm].root):
+                owed = w.debt_dates[w.best[firm].root]
         if r["role"] == "registered_agent":
             kind = "registered_agent"
         elif on is not None and debts and on > min(debts):
@@ -573,20 +576,23 @@ def _by_company(
 
 
 def _runs(w: Walk, party: str) -> str:
-    """The company whose officer this party was reached as (itself or by a graded record of
-    the same person), or ""."""
+    """The company this party was reached as running (itself or by a graded record of the same
+    person), or "". An organizer, an incorporator or a role printed as "other" is not shown to
+    run it: registries list who filed the papers and where process is served that way."""
     for x in reversed(w.best[party].path):
         if x.type == "company_officer":
-            return x.src
+            return x.src if x.dst_role in rules()["running_roles"] else ""
         if x.type not in IDENTITY:
             break
     return ""
 
 
 def _strongest_role(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """One row per person and company: a role that runs it before its agent role."""
+    """One row per person and company: a role that runs it, then any other, then its agent."""
     best: dict[tuple[str, str, str], dict[str, Any]] = {}
-    for r in sorted(rows, key=lambda r: (r["role"] == "registered_agent", str(r["role"]))):
+    runs = rules()["running_roles"]
+    for r in sorted(rows, key=lambda r: (r["role"] == "registered_agent", r["role"] not in runs,
+                                         str(r["role"]))):  # fmt: skip
         best.setdefault((r["source_id"], r["sos_id"], r["party_id"]), r)
     return list(best.values())
 
@@ -1301,8 +1307,11 @@ def answer(w: Walk) -> dict[str, Any]:
 
 
 def _hub_rows(w: Walk) -> list[dict[str, Any]]:
+    """The hubs, without any name on a suppression list."""
+    listed = suppression_keys()
+    rows = ({"name": w.names.get(n, {}).get("raw_name"), **h} for n, h in w.hubs.items())
     return sorted(
-        ({"name": w.names.get(n, {}).get("raw_name"), **h} for n, h in w.hubs.items()),
+        (h for h in rows if not (h["name"] and suppressed(h["name"], listed))),
         key=lambda h: str(h["ref"]),
     )
 
@@ -1325,6 +1334,10 @@ SAID_BY = {  # a record's table -> its key, node kind and edge kind
     "business_roles": ("sos_id", "business", "role"),
 }
 
+LEADS = ("same_name", "same_address")
+# what a network keeps first of the nodes at one distance: a debtor's 210 loan documents do not
+# crowd out the land and the co-borrower
+KEEP = ("parcel", "party", "business", "same_name", "case", "doc", "same_address")
 NOUN = {"doc": "document", "case": "case", "business": "company"}
 
 
@@ -1352,12 +1365,15 @@ def network(
     (document-parcel), co_owner, co_grantee, same_address and same_name. Three more say what
     the walk's rules (config/link_rules.yaml) read in them: co_borrower (both owe one loan),
     got_land (a deed from the first to the second near a debt of the first) and later_company
-    (a company the party runs, formed after their first debt).
+    (a company the party has a role in, formed after their first debt: a debt on the same
+    record, or on one the matcher grades A or B as the same person).
 
     Shown and not walked through: a registered agent and the companies it serves, the other
     not_followed_roles, a name at the same address, and any party or record tied to more than
-    limits.max_records others. Those last are in `hubs`, with how many. `showing` counts the
-    nodes, and `cut` says why any are missing: the farthest go first and the start never does."""
+    limits.max_records others. Those last are in `hubs`, with how many. A name on a suppression
+    list is neither shown nor walked through. `showing` counts the nodes and says how far out
+    they go, and `cut` says why any are missing: the farthest go first, then documents (KEEP),
+    and the start never does."""
     w, start = Walk([]), f"party:{ref.removeprefix('party:')}"
     if start.count(":") < 2 or not _fetch(con, "names", "party_id", "party_id", [_pair(start)]):
         raise LookupError(f"no party {ref}: network starts from a party (source_id:party_id); "
@@ -1369,10 +1385,12 @@ def network(
     w.start, w.best[start] = [start], Reach(1, 0, (), start)
     net, frontier, seen = Net(w, {start: 0}), {start}, set[str]()
     cut: list[str] = []
+    drawn = hops
     for hop in range(1, hops + 1):
         frontier -= seen
         if frontier and hop > 1 and len(net.step) >= max_nodes:
             cut.append(f"stopped after {hop - 1} of {hops} steps: {len(net.step)} nodes already")
+            drawn = hop - 1
             break
         seen |= frontier
         for n in frontier:
@@ -1384,20 +1402,28 @@ def network(
         _annotate(con, w, frontier)
         _debt_dates(con, w, frontier)
         frontier = _draw(con, net, frontier, hop)
-    _annotate(con, w, [n for n in net.step if n.startswith("party:")])
-    gone = {n for n in net.step if n.startswith("party:")
-            and (n not in w.names or suppressed(w.names[n]["raw_name"], listed))}  # fmt: skip
-    for n in gone:
-        del net.step[n]
-    order = sorted(net.step, key=lambda n: (net.step[n], n))
-    return _drawing(con, net, order, cut, max_nodes, hops)
+        there = {n for n in net.step if n.startswith("party:")}
+        _annotate(con, w, there)
+        for n in there:
+            if n not in w.names or suppressed(w.names[n]["raw_name"], listed):
+                del net.step[n]
+        frontier &= net.step.keys()
+        net.edges = {e for e in net.edges if e[0] in net.step and e[1] in net.step}
+    ties: dict[str, int] = defaultdict(lambda: len(KEEP))
+    for a, b, kind in net.edges:
+        for n in (a, b):
+            what = kind if n.startswith("party:") and kind in LEADS else n.split(":", 1)[0]
+            ties[n] = min(ties[n], KEEP.index(what))
+    order = sorted(net.step, key=lambda n: (net.step[n], ties[n], n))
+    return _drawing(con, net, order, [*cut, *w.cut], max_nodes, drawn)
 
 
 def _drawing(con: duckdb.DuckDBPyConnection, net: Net, order: list[str], cut: list[str],
              max_nodes: int, hops: int) -> dict[str, Any]:  # fmt: skip
     keep = order[:max_nodes]
     if len(order) > len(keep):
-        cut.append(f"{len(order) - len(keep)} nodes left out, the farthest first")
+        cut.append(f"{len(order) - len(keep)} nodes left out, the farthest first, then "
+                   "documents and cases before land and names")  # fmt: skip
     there = set(keep)
     _annotate(con, net.w, [n for n in keep if n.startswith("business:")])
     nodes = []
@@ -1408,12 +1434,13 @@ def _drawing(con: duckdb.DuckDBPyConnection, net: Net, order: list[str], cut: li
                "label": name["raw_name"] if kind in ("party", "business") and name
                else n.split(":", 1 if kind == "parcel" else 2)[-1]}  # fmt: skip
         nodes.append(row | ({"party_kind": name["party_kind"]} if kind == "party" else {}))
+    away = f"{hops} step{'' if hops == 1 else 's'} out"
     return {
         "nodes": nodes,
         "edges": [{"from": a, "to": b, "kind": k} for a, b, k in sorted(net.edges)
                   if a in there and b in there],
         "hubs": _hub_rows(net.w),
-        "showing": f"{len(keep)} of {len(order)} nodes, up to {hops} steps out",
+        "showing": f"{len(keep)} of {len(order)} nodes, up to {away}",
         "cut": cut,
     }  # fmt: skip
 
@@ -1476,6 +1503,7 @@ def _draw_records(con: duckdb.DuckDBPyConnection, net: Net, parties: set[str], h
                     said, _note = _doc_type(docs[key], r["role"], q["role"], dates)
                     if said in ("co_grantee", "co_borrower", "got_land"):
                         net.add(p, other, said, hop)
+    _same_person_debts(con, w, parties)
     for x in _by_company(con, w, parties, set()):
         if x.type == "later_company":
             net.add(x.src, x.dst, x.type, hop)
@@ -1494,6 +1522,24 @@ def _draw_records(con: duckdb.DuckDBPyConnection, net: Net, parties: set[str], h
     return out
 
 
+def _same_person_debts(con: duckdb.DuckDBPyConnection, w: Walk, parties: set[str]) -> None:
+    """Debts printed on another record of someone who has a role in a company. Debts and company
+    registries are different sources, so the registry's own record of a person owes nothing."""
+    roles = _fetch(con, "business_roles", "party_id, role", "party_id", map(_pair, parties))
+    has = {_node("party", r["source_id"], r["party_id"])
+           for r in roles if r["role"] != "registered_agent"}  # fmt: skip
+    side = Walk([], names=w.names)  # its hubs and leads are not this network's
+    also: dict[str, set[str]] = defaultdict(set)
+    for x in _identities(con, side, has, False) if has else []:
+        if x.type in ("same_identity", "same_identity_review"):
+            also[w.best[x.src].root].add(x.dst)
+    for root, records in also.items():
+        side.best = {n: Reach(1, 0, (), root) for n in records}
+        _debt_dates(con, side, records)
+        w.debt_dates[root] |= side.debt_dates[root]
+    w.cut += [c for c in side.cut if c not in w.cut]
+
+
 def _draw_leads(con: duckdb.DuckDBPyConnection, net: Net, parties: set[str], hop: int
                 ) -> set[str]:  # fmt: skip
     """The same name in other sources, and names at the same address. Both are leads. A name is
@@ -1509,17 +1555,25 @@ def _draw_leads(con: duckdb.DuckDBPyConnection, net: Net, parties: set[str], hop
             value = str(w.names[p].get(col) or "")
             if value and (kind == "same_address" or " " in value):
                 mine[value].add(p)
+        # counted before it is read: an agent's address can have millions of names
+        many: dict[str, int] = defaultdict(int)
+        sql = f"SELECT {col} AS k, source_id, count(*) AS n FROM names WHERE "
+        for r in (
+            _rows(con, sql + _at(con, "names", col, mine) + " GROUP BY ALL", []) if mine else []
+        ):
+            many[r["k"]] += r["n"] if r["source_id"] not in hidden else 0
+        few = [v for v in mine if many[v] <= most]
         near: dict[str, set[str]] = defaultdict(set)
         sql = f"SELECT source_id, party_id, {col} AS k FROM names WHERE "
-        for r in _rows(con, sql + _at(con, "names", col, mine), []) if mine else []:
+        for r in _rows(con, sql + _at(con, "names", col, few), []) if few else []:
             if r["source_id"] not in hidden:
                 near[r["k"]].add(_node("party", r["source_id"], r["party_id"]))
         for value, ps in mine.items():
-            if len(near[value]) > most:
+            if many[value] > most:
                 p = min(ps)
                 w.hubs[f"{col}:{value}"] = {
                     "ref": _ref(p), "name": w.names[p]["raw_name"],
-                    "records": len(near[value]), "what": what}  # fmt: skip
+                    "records": many[value], "what": what}  # fmt: skip
                 continue
             for p in ps:
                 for q in near[value] - {p}:

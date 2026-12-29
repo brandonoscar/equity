@@ -32,6 +32,10 @@ owing_roles: [debtor, borrower]
 not_followed_roles: [registered_agent, lender, creditor, plaintiff, beneficiary, trustee,
                      assignor, assignee, attorney]
 
+# Roles that run a company. An organizer or incorporator can be a filing service, and "other" is
+# what the loaders keep of a printed title they do not know, a process address or a filer included.
+running_roles: [officer, director, member, manager]
+
 # type: {strength, follow, label}. `follow: false` lists the name and stops there.
 link_types:
   # on one debt

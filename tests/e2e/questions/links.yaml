@@ -109,7 +109,7 @@
   tool: network
   args: {ref: 'ky.testcounty.recorder:bigco', hops: 1}
   count: {nodes: 200}
-  has: {showing: '200 of 451 nodes, up to 1 steps out', cut.0: '251 nodes left out, the farthest first', nodes.0.id: 'party:ky.testcounty.recorder:bigco'}
+  has: {showing: '200 of 451 nodes, up to 1 step out', cut.0: '251 nodes left out, the farthest first, then documents and cases before land and names', nodes.0.id: 'party:ky.testcounty.recorder:bigco'}
   why: itself, 150 judgments, 150 debtors, 150 parcels; a drawing stops at 200
 - ask: Does GIL IVES's network reach his bankruptcy?
   tool: network

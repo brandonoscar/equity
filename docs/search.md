@@ -1011,6 +1011,9 @@ Showing: page 1 of 5: rows 1-109 of 500. Next: page=2, or form=short for smaller
 | `form: full` (default) | the tool's own JSON, up to 40,000 characters a page |
 | `form: short` | up to 10,000 characters a page. Empty fields are left out, and a list inside a record keeps its first 3 items, with `<field>_total` saying how many there are |
 
+Short lists, such as `skipped` or `cut`, come on page 1 before the records. A list the search itself
+stops is named: `household` gives up to 100 of each kind of lead and says which kinds have more.
+
 A page is made by running the search again, so pages taken either side of a new index build may
 not line up.
 

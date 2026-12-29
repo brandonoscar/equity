@@ -1390,28 +1390,37 @@ def rights_map(con: duckdb.DuckDBPyConnection, ref: str, petition: date) -> dict
 def household(con: duckdb.DuckDBPyConnection, ref: str, limit: int = 100) -> dict[str, Any]:
     """Leads around the debtor's address: other owner records mailed at it, parcels whose
     property address it is, and the same name owning in other states with the same mailing
-    ZIP. Every row is a lead to check, never an identity."""
+    ZIP. Every row is a lead to check, never an identity. Up to `limit` of each kind, in a fixed
+    order; `cut` names the kinds that have more."""
     p = _party(con, ref)
     if p is None:
         return {"error": f"no party {ref}"}
+    cut: list[str] = []
+
+    def add(link: str, rows: list[dict[str, Any]]) -> None:
+        if len(rows) > limit:
+            cut.append(link)
+        out["leads"] += [dict(r, link=link) for r in rows[:limit]]
+
     out: dict[str, Any] = {"debtor": ref, "address": " ".join(
         str(x) for x in (p["line1"], p["city"], p["zip5"]) if x), "leads": []}  # fmt: skip
     if p["street"] and p["zip5"]:
-        out["leads"] += [dict(r, link="owner_mailed_at_debtor_address") for r in _rows(con, f"""
+        add("owner_mailed_at_debtor_address", _rows(con, f"""
             SELECT DISTINCT n.source_id || ':' || n.party_id AS ref, n.raw_name, o.parcel_uid
             FROM addresses a JOIN names n ON n.address_id = a.address_id
             JOIN owners o ON o.source_id = n.source_id AND o.party_id = n.party_id
             WHERE a.zip5 = ? AND street_norm(a.line1) = ?
               AND (n.name_key <> ? OR NOT {SAME_GENERATION})
               {not_restricted("n.source_id")}
-            LIMIT {int(limit)}""", [p["zip5"], p["street"], p["name_key"], p["raw_name"]])]  # noqa: S608  # fmt: skip
-        out["leads"] += [dict(r, link="parcel_at_debtor_address") for r in _rows(con, f"""
+            ORDER BY ALL LIMIT {int(limit) + 1}""",  # noqa: S608
+            [p["zip5"], p["street"], p["name_key"], p["raw_name"]]))  # fmt: skip
+        add("parcel_at_debtor_address", _rows(con, f"""
             SELECT DISTINCT p.parcel_uid, p.source_id, n.raw_name AS owner
             FROM addresses a JOIN parcels p ON p.situs_address_id = a.address_id
             LEFT JOIN owners o ON o.source_id = p.source_id AND o.parcel_uid = p.parcel_uid
             LEFT JOIN names n ON n.source_id = o.source_id AND n.party_id = o.party_id
             WHERE a.zip5 = ? AND street_norm(a.line1) = ?
-            LIMIT {int(limit)}""", [p["zip5"], p["street"]])]  # noqa: S608  # fmt: skip
+            ORDER BY ALL LIMIT {int(limit) + 1}""", [p["zip5"], p["street"]]))  # noqa: S608  # fmt: skip
     if p["zip5"]:
         others = _rows(con, f"""
             SELECT DISTINCT n.source_id || ':' || n.party_id AS ref, n.raw_name, s.state,
@@ -1421,12 +1430,14 @@ def household(con: duckdb.DuckDBPyConnection, ref: str, limit: int = 100) -> dic
             WHERE n.name_key = ? AND s.state <> ? AND n.address_id IS NOT NULL
               AND {SAME_GENERATION}
               {not_restricted("n.source_id")}
-            LIMIT 5000""", [p["name_key"], p["state"], p["raw_name"]])  # noqa: S608  # fmt: skip
+            ORDER BY ALL LIMIT 5000""", [p["name_key"], p["state"], p["raw_name"]])  # noqa: S608  # fmt: skip
         zips = addresses_by_id(con, (r["address_id"] for r in others))
         same = [r for r in others if zips.get(r["address_id"], {}).get("zip5") == p["zip5"]]
-        out["leads"] += [{k: v for k, v in r.items() if k != "address_id"}
-                         | {"link": "same_name_other_state_same_mailing_zip"}
-                         for r in same[:limit]]  # fmt: skip
+        add("same_name_other_state_same_mailing_zip",
+            [{k: v for k, v in r.items() if k != "address_id"} for r in same])  # fmt: skip
+        if len(others) == 5000 and "same_name_other_state_same_mailing_zip" not in cut:
+            cut.append("same_name_other_state_same_mailing_zip")  # more of the name to look at
+    out["cut"] = cut
     out["note"] = (
         "leads only: a shared address can be a relative, a tenant, a landlord or a "
         "mail drop; a same name elsewhere needs the matcher's evidence"

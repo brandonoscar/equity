@@ -385,7 +385,7 @@ NOT_FILTERS = {"state", "limit", "name", "address", "zip", "parcel", "category",
 def scope(con: duckdb.DuckDBPyConnection, tool: str, a: Mapping[str, Any],
           answer: Any = None) -> Scope:  # fmt: skip
     if wrong := _wrong_call(con, tool, a):
-        return Scope(blocked=wrong, fixed=True, reason="wrong_argument")
+        return Scope(blocked=wrong, fixed=True)
     state = str(a["state"]).upper() if a.get("state") else None
     needs = NEEDS.get(tool, ())
     if tool == "judgments" and a.get("court_only"):
@@ -450,7 +450,7 @@ def _parcel_scope(con: duckdb.DuckDBPyConnection, parcel: str,
     if tool == "lien_stack" and uids and parcel not in uids:
         return Scope(blocked=f"{parcel} is a county's printed number: give the parcel_uid "
                              f"({', '.join(sorted(uids)[:3])})",
-                     fixed=True, reason="wrong_argument")  # fmt: skip
+                     fixed=True)  # fmt: skip
     homes = {_county_of(u) for u in uids or {parcel}}
     fips = homes.pop() if len(homes) == 1 else None
     if fips is None:
@@ -479,8 +479,7 @@ def _record_scope(con: duckdb.DuckDBPyConnection, tool: str, a: Mapping[str, Any
         return _parcel_scope(con, refs[0].removeprefix("parcel:"), (PARCELS,))
     if not refs or (bad := next((r for r in refs if not re.fullmatch(r"[^:]+:.+", r)), None)):
         said = f"{bad!r} is not a ref" if refs else "no ref was given"
-        return Scope(blocked=f"{said}: a ref is source_id:id, as `search` prints it", fixed=True,
-                     reason="not_a_ref")  # fmt: skip
+        return Scope(blocked=f"{said}: a ref is source_id:id, as `search` prints it", fixed=True)
     ids = tuple(dict.fromkeys(r.partition(":")[0] for r in refs))
     have = {str(r[0]): str(r[1]) for r in con.execute(
         f"SELECT source_id, state FROM sources WHERE source_id IN {_in(ids)}").fetchall()}  # noqa: S608  # fmt: skip
@@ -495,7 +494,7 @@ def _record_scope(con: duckdb.DuckDBPyConnection, tool: str, a: Mapping[str, Any
     held = {} if out else {r: _held_as(con, r, takes) for r in refs}
     if other := [r for r, kind in held.items() if kind and kind not in takes]:
         s.blocked = f"{other[0]} is a {held[other[0]]}, and {tool} takes a {' or a '.join(takes)}"
-        s.fixed, s.reason = True, "not_this_kind_of_record"
+        s.fixed = True
         return s
     if out or tool not in WIDE or not held[refs[0]]:
         return s
@@ -668,7 +667,7 @@ def report(con: duckdb.DuckDBPyConnection, tool: str, a: Mapping[str, Any],
     if n:
         return r
     if s.fixed:
-        r.why, r.reason = s.blocked, s.reason
+        r.why, r.reason = s.blocked, "call_matches_nothing"
     elif s.table and not _has(con, s.table):
         r.why = f"this index has no {s.table} table (equity.search_index compact builds it)"
         r.reason = "table_not_built"
@@ -684,7 +683,7 @@ def report(con: duckdb.DuckDBPyConnection, tool: str, a: Mapping[str, Any],
     elif _none_for(con, s, tool, a):
         r.why = (f"no {tool.replace('_', ' ')} are stored {where}: they were not worked out for "
                  "it, or none came out")  # fmt: skip
-        r.reason = "not_worked_out"
+        r.reason = "not_worked_out_there"
     if r.why:
         r.answer = "not_covered"
     elif not s.sources and (n_hidden := _hidden(s.state)):
