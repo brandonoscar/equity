@@ -1,0 +1,47 @@
+name: pages
+
+# After each merge to main: build the coverage pages (equity.coverage_pages: configs and the
+# adapter registry only, no lake) and put them on the branch coverage-pages, which holds nothing
+# else. Pull requests never carry them, so two branches that add sources no longer conflict there.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # the branch coverage-pages; main is never written
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  UV_VERSION: "0.11.32"
+
+jobs:
+  pages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+        with: { version: "${{ env.UV_VERSION }}" }
+      - run: make sync
+      - run: uv run --locked python -m equity.coverage_pages --out "$RUNNER_TEMP/pages"
+      - name: commit them to the branch coverage-pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/index"
+          git --work-tree="$RUNNER_TEMP/pages" add -A .
+          tree=$(git write-tree)
+          parent=()
+          if git fetch --depth=1 origin coverage-pages; then
+            if [ "$(git rev-parse 'FETCH_HEAD^{tree}')" = "$tree" ]; then
+              echo "no change"
+              exit 0
+            fi
+            parent=(-p "$(git rev-parse FETCH_HEAD)")
+          fi
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m "Coverage pages at ${GITHUB_SHA::8}")
+          git push origin "$commit:refs/heads/coverage-pages"

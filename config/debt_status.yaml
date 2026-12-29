@@ -1,0 +1,110 @@
+# What each debt source's printed status words mean (equity.debt_status). One status per debt,
+# with its reason: the field and the word the source printed. Exact matches only (case and
+# surrounding spaces ignored); a word a source prints that is not listed here stops that
+# source's load with the word named, so a new status is read by a person before it counts.
+#
+# Statuses:
+#   open         owed, as far as the record says
+#   paid         paid or settled in full
+#   vacated      set aside by the court or agency
+#   released     ended, and the source does not say how (paid, withdrawn or vacated alike)
+#   dismissed    the case was dismissed: neither paid nor owed, as the source prints it
+#   written_off  the creditor stopped collecting: not paid
+# When a debt's fields give more than one status, the first in this order wins:
+#   paid, vacated, released, dismissed, written_off, open
+#
+# A field is read from the lien list's row as the record is made (equity.adapters.liens), or,
+# with table: court_case, from the court case's printed status (court_case.status, read by
+# equity.court_judgments into court_judgments.debt_status).
+#
+# The status is written on the record as a mark after its printed type, the one the search
+# and the matcher already read for paid debts: " (satisfied)" for paid, " (vacated)",
+# " (released)", " (dismissed)", " (written off)"; open adds none. The SQL macros
+# debt_status(doc_type_raw) and debt_closed(doc_type_raw) read the mark back.
+
+version: 1
+
+# Which statuses end a debt (debt_closed). paid, vacated and released end it. Whether
+# dismissed and written-off debts count as closed is the owner's decision: false keeps today's
+# behaviour, where only a paid mark or a recorded release closes a debt.
+dismissed_is_closed: false
+written_off_is_closed: false
+
+sources:
+  # NYC OATH Hearings Division: docketed civil penalty judgments (config/liens). Words and
+  # counts from the index of 2026-12-06 (3,738,526 docketed judgments).
+  ny.nyc.oath.judgments:
+    fields:
+      - field: hearing_status            # always printed (3 judgments without it)
+        needs_no_balance: [paid]         # 'PAID IN FULL' beside a balance due stays open
+        blank: open
+        words:
+          PAID IN FULL: paid             # 2,525,484
+          DOCKETED: open                 # 1,041,078
+          DEFAULTED: open                # 119,766
+          HEARING COMPLETED: open        # 41,615
+          WRITTEN OFF: written_off       # 9,560
+          APPEAL DECIS RENDERD: open     # 790: an appeal decided; the result is hearing_result
+          RESCHEDULED: open
+          NEW ISSUANCE: open
+          STAY REQUESTED: open
+          ACCEPTED FOR APPEAL: open
+          ASSIGNED TO APPEALS: open
+          PERFECTION REQUIRED: open
+          ASSIGNED: open                 # assigned to a hearing officer, not sold
+          STAYED: open
+          STAY DENIED: open
+          STIP NEEDS REVIEW: open
+      - field: hearing_result            # 9,290 judgments without it
+        blank: open
+        words:
+          DEFAULTED: open
+          DEFAULT: open
+          IN VIOLATION: open
+          SETTL IN-VIO: open             # settled, found in violation: the penalty is owed
+          STIPULATED: open
+          ADMIT IN-VIO: open
+          POP IN-VIOL: open
+          POP/IN-VIOL: open
+          COSRV INVIO: open
+          ADJOURNED: open
+          NONE: open
+          DISMISSED: dismissed           # 20,403
+          WRITTEN OFF: written_off       # 396
+      - field: compliance_status         # 830,204 judgments without it
+        needs_no_balance: [paid]         # 'All Terms Met' beside a balance due stays open
+        blank: open
+        words:
+          All Terms Met: paid            # 1,618,364: penalty paid or settled, orders complied with
+          Penalty Due: open
+          Both Due: open                 # penalty and compliance due
+          Compliance Due: open           # an order still to comply with; says nothing of money
+
+  # Utah State Courts, State Tax Commission warrants (config/liens/ut.courts.tax_liens.yaml):
+  # one status letter per warrant (equity.adapters.ut_tax_liens). The Commission sends V, S
+  # and W whatever the reason, with the release date (released_on makes the release record).
+  ut.courts.tax_liens:
+    fields:
+      - field: status
+        words:
+          F: open                        # filed
+          V: released
+          S: released
+          W: released
+
+  # California Labor Commissioner (DLSE) judgments (config/courts_state/ca.dir.labor_judgments.yaml,
+  # on a branch not yet merged): the judgment's status is kept as court_case.status. No payment
+  # date is published. Words from its saved sample and its config's note; the site warns that a
+  # judgment shown unpaid may have been paid in whole or in part.
+  ca.dir.labor_judgments:
+    fields:
+      - field: status
+        table: court_case
+        blank: open
+        words:
+          Open/Unpaid: open
+          Open - Partial Payment/Satisfaction: open  # partly paid: the rest is owed
+          Closed - Satisfied: paid
+          # The Labor Commissioner closed its file and the claimant holds the judgment: it does
+          # not say paid (the config's TODO for the owner). Kept open.
+          Closed-Claimant Judgment: open
