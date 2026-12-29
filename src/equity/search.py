@@ -21,6 +21,10 @@ sorted), so word order and punctuation never matter:
                name word, averaged, >= 0.90 (word counts within 1), among
                names sharing one of the query's two rarest words
 
+  other spellings (equity.name_spellings): accents, words joined or     0.97 to 0.74
+               apart (O'BRIEN, OBRIEN), legal forms (LLC, L.L.C.), words cut short (WM,
+               PROPS), nicknames (BILL), and a word fewer; "read as" says what was changed
+
 Registered businesses (Secretary of State records) are searched too; their refs read
 source_id:business:<sos_id>, and --show lists their officers, agents and members.
 --network walks a party's links outward (parcels, co-owners, documents and the parcels they
@@ -48,7 +52,9 @@ from typing import Any
 
 import duckdb
 
+from equity import name_spellings as ns
 from equity.matching.names import trust_facts
+from equity.matching.resolve import STOP
 from equity.search_index import (
     DEFAULT_DB,
     INITIAL_SOUNDS,
@@ -75,6 +81,9 @@ SIMILAR_MIN = 0.90
 HUB_ROLES = frozenset({"creditor", "lender", "plaintiff", "trustee", "assignee"})
 MAX_SAME_NAME = 25
 MAX_CANDIDATES = 20000  # name_keys per candidate branch that are scored
+# A cut in a fixed order, so the same search gives the same answer every time; by hash, so it
+# does not favor names early in the alphabet.
+_CAPPED = f"GROUP BY name_key ORDER BY hash(name_key), name_key LIMIT {MAX_CANDIDATES}"
 MAX_KEYS = 500  # best-scored name_keys whose parties are fetched
 STRICT_ENOUGH = 50  # strict candidates that make the capped fallback unnecessary
 SOUNDS_JW = 0.80  # sounds_like also needs the words to look alike (Soundex alone is loose)
@@ -106,6 +115,7 @@ class Hit:
     bankruptcy: bool = False  # the matcher flagged a bankruptcy case for this party
     gate: str | None = None  # equity.matching.gate: "eligible", or "blocked: <reasons>"
     deceased: bool = False  # equity.matching.deaths: the name is on a death list
+    change: str | None = None  # what the rule changed in the name typed: "BILL -> WILLIAM"
 
     @property
     def ref(self) -> str:
@@ -364,7 +374,11 @@ scored AS (
     END AS rule
     FROM scored
 )
-SELECT name_key, rule, sim,
+SELECT name_key, rule,
+       -- how close, to order names of one score: a name that matched by sound, by sound
+       CASE rule WHEN 'sounds_like' THEN list_avg(list_transform($words::VARCHAR[], lambda q:
+           list_max(list_transform(w, lambda x: jaro_winkler_similarity(
+               phon_initial(q), phon_initial(x)))))) ELSE sim END AS near,
        CASE rule WHEN 'exact' THEN 1.0
                  WHEN 'all_words' THEN 1.0 - 0.05 * (len(w) - $n)
                  WHEN 'nickname' THEN 0.9
@@ -373,7 +387,7 @@ SELECT name_key, rule, sim,
                  WHEN 'sounds_like' THEN 0.82 - 0.03 * greatest(len(w) - $n, 0)
                  ELSE round(0.8 * sim, 4) END AS score
 FROM ruled WHERE rule IS NOT NULL
-ORDER BY score DESC, sim DESC, name_key
+ORDER BY score DESC, near DESC, name_key
 LIMIT {MAX_KEYS}
 """  # noqa: S608
 
@@ -443,6 +457,8 @@ def word_forms(con: duckdb.DuckDBPyConnection, words: list[str]) -> dict[str, se
         f"SELECT word, alt FROM nicknames WHERE word IN {_in(words)}"  # noqa: S608
     ).fetchall():
         forms[str(w)].add(str(alt))
+    for w in words:
+        forms[w] |= set(ns.SHORTENED.get(w, ()))
     long_words = [w for w in words if len(w) >= 3 and w.isalpha()]
     if long_words:
         for w, alike in con.execute(f"""
@@ -487,13 +503,17 @@ def _sounds(con: duckdb.DuckDBPyConnection, words: list[str]) -> list[str]:
     return [str(r[0]) for r in rows.fetchall()]
 
 
-def strict_keys(con: duckdb.DuckDBPyConnection, key: str) -> set[str]:
+def strict_keys(con: duckdb.DuckDBPyConnection, key: str,
+                also: dict[str, set[str]] | None = None) -> set[str]:  # fmt: skip
     """Every name_key holding all the query's full words (2+ letters) in some accepted form
-    (word_forms). Not capped, so a common word cannot crowd the right name out."""
+    (word_forms, and `also`: further words that stand for a query word). Not capped, so a
+    common word cannot crowd the right name out."""
     words = [w for w in key.split(" ") if len(w) >= 2]
     if len(words) < 2:
         return set()
     forms = word_forms(con, words)
+    for w in words:
+        forms[w] |= (also or {}).get(w, set())
     pairs = sorted({(f, w) for w, fs in forms.items() for f in fs})
     values = ", ".join(f"('{f}', '{w}')" for f, w in pairs if "'" not in f + w)
     rows = con.execute(f"""
@@ -505,12 +525,160 @@ def strict_keys(con: duckdb.DuckDBPyConnection, key: str) -> set[str]:
     return {str(r[0]) for r in rows}
 
 
-def candidate_keys(con: duckdb.DuckDBPyConnection, key: str) -> list[str]:
+# The candidate names that hold every word of one reading of the query, each as it is, as a
+# word it is cut short to or stands for, or as an equivalent given name; an initial typed may
+# stand for a name. One reading at a time; $short and $nick hold each word's other forms.
+READINGS_SQL = f"""
+WITH k AS (SELECT DISTINCT unnest($keys::VARCHAR[]) AS name_key),
+w AS (SELECT name_key, string_split(name_key, ' ') AS w FROM k WHERE name_key <> ''),
+m AS (
+    SELECT name_key, len(w) - $n AS extra, list_transform(range(1, $n + 1), lambda j: CASE
+        WHEN list_contains(w, $words[j]) THEN 0
+        WHEN list_has_any(w, $short[j]::VARCHAR[]) THEN 1
+        WHEN list_has_any(w, $nick[j]::VARCHAR[]) THEN 2
+        WHEN length($words[j]) = 1 AND len(list_filter(w, lambda x: x[1] = $words[j])) > 0 THEN 3
+        ELSE 9 END) AS how
+    FROM w WHERE len(w) - $n BETWEEN 0 AND 2
+)
+SELECT name_key, extra, how FROM m
+WHERE list_max(how) < 9 AND ($changed OR list_has_any(how, [1, 2]))
+ORDER BY len(list_filter(how, lambda h: h > 0)), extra, name_key LIMIT {MAX_KEYS}
+"""  # noqa: S608
+
+
+@dataclass
+class Match:
+    """How a name_key answers the query: the rule, its score, and what it changed."""
+
+    rule: str
+    score: float
+    sim: float = 0.0
+    change: str | None = None
+    accented: bool = False  # holds only for a record printed with accents
+    form: str | None = None  # holds only for a record printed with this legal form
+
+
+def _spelled(con: duckdb.DuckDBPyConnection, key: str, reads: list[ns.Reading],
+             base: list[str]) -> dict[str, Match]:  # fmt: skip
+    """name_keys that are the query's name written another way (equity.name_spellings), each with
+    the best rule. `base`: the candidates (candidate_keys)."""
+    out: dict[str, Match] = {}
+
+    def add(k: str, m: Match) -> None:
+        if k != key and (k not in out or m.score > out[k].score):
+            out[k] = m
+
+    if not reads:
+        return out
+    toks = list(reads[0].words)
+    words = sorted({w for r in reads for w in r.words})
+    nick: dict[str, list[str]] = defaultdict(list)
+    for w, alt in con.execute(
+        f"SELECT word, alt FROM nicknames WHERE word IN {_in(words)} ORDER BY ALL"  # noqa: S608
+    ).fetchall():
+        nick[str(w)].append(str(alt))
+    core, form = ns.form_of(frozenset(toks))
+    keys = {*base, *(r.key for r in reads)}
+    if form:
+        keys |= ns.with_forms(core)
+    pool = sorted(keys)
+    for r in reads:
+        ws = list(r.words)
+        rows = con.execute(READINGS_SQL, {
+            "keys": pool, "words": ws, "n": len(ws), "changed": bool(r.rule),
+            "short": [list(ns.SHORTENED.get(w, ())) for w in ws],
+            "nick": [nick.get(w, []) for w in ws]}).fetchall()  # fmt: skip
+        for k, extra, how in rows:
+            kinds = [r.rule] if r.rule else []
+            said = [r.change] if r.change else []
+            has, initials = set(str(k).split(" ")), 0
+            for w, h in zip(ws, how, strict=True):
+                if h in (1, 2):
+                    alts = ns.SHORTENED[w] if h == 1 else nick[w]
+                    kinds.append(ns.SHORT if h == 1 else ns.NICK)
+                    said.append(f"{w} -> {next(a for a in alts if a in has)}")
+                elif h == 3:
+                    initials += 1
+                    said.append(f"{w} -> {next(x for x in sorted(has) if x[0] == w)}")
+            rule = min(kinds, key=lambda x: ns.SCORES[x])
+            score = (ns.SCORES[rule] - ns.EXTRA_CHANGE * (len(kinds) - 1)
+                     - ns.EXTRA_WORD * (extra + initials))  # fmt: skip
+            add(str(k), Match(rule, round(score, 2), change=", ".join(said)))
+    if form:
+        same = {"", "CO"}
+        for k in pool:
+            has = set(k.split(" "))
+            if not core <= has or len(has) > len(core) + 4:
+                continue
+            left, other = ns.form_of(frozenset(has), letters=True)
+            if left != core:
+                continue
+            if other == form or {other, form} <= same:
+                add(k, Match(ns.FORM, ns.SCORES[ns.FORM],
+                             change=f"{form} in other words", form=other))  # fmt: skip
+            else:
+                said1 = f"{form} -> {other or 'no legal form'}"
+                add(k, Match(ns.OTHER_FORM, ns.SCORES[ns.OTHER_FORM],
+                             change=said1, form=other))  # fmt: skip
+    for k, said1 in ns.fewer(toks).items():
+        add(k, Match(ns.FEWER, ns.SCORES[ns.FEWER], change=said1))
+    if reads[0].rule != ns.ACCENT:
+        for k, said1 in ns.accented(toks).items():
+            add(k, Match(ns.ACCENT, ns.SCORES[ns.ACCENT], change=said1,
+                         accented=True))  # fmt: skip
+    return out
+
+
+def _printed(m: Match, raw: str) -> bool:
+    """Whether the record as printed bears the match out: an accented reading needs an accent
+    (JOSE as JOS is Joseph otherwise), and a legal form must be printed as one (JOHN C L SMITH
+    is no JOHN SMITH LLC)."""
+    if m.accented:
+        return any(ord(c) > 127 for c in raw)
+    if m.form is not None:
+        toks = ns.tokens(ns.undot(ns.fold(raw)), frozenset(STOP))
+        return ns.form_of(frozenset(toks))[1] == m.form
+    return True
+
+
+def matches(con: duckdb.DuckDBPyConnection, name: str, key: str) -> dict[str, Match]:
+    """Every name_key that answers the query, with its best rule: the name as typed first
+    (RULES_SQL), then written another way (_spelled)."""
+    reads = ns.readings(name, key, frozenset(STOP))
+    keys = candidate_keys(con, key, reads)
+    out = {str(k): Match(str(r), float(sc), float(sim or 0))
+           for k, r, sim, sc in rank(con, key, keys)}  # fmt: skip
+    for k, m in _spelled(con, key, reads, keys).items():
+        if k not in out or m.score > out[k].score:
+            m.sim = out[k].sim if k in out else 0.0
+            out[k] = m
+    return out
+
+
+def _lookup(key: str, reads: list[ns.Reading]) -> tuple[str, dict[str, set[str]]]:
+    """The words one lookup (strict_keys) asks for so that it finds every reading's names: the
+    name read without accents, dots and its legal form (which any form then answers), and for
+    each word the joined or split words that stand for it."""
+    if not reads:
+        return key, {}
+    toks = set(reads[0].words)
+    core, form = ns.form_of(frozenset(toks))
+    also: dict[str, set[str]] = defaultdict(set)
+    for r in reads[1:]:
+        new = max(set(r.words) - toks, key=len, default="")
+        for w in toks - set(r.words):
+            also[w].add(new)
+    whole = sum(len(w) >= 2 for w in core) >= 2
+    return " ".join(sorted(core if form and whole else toks)), also
+
+
+def candidate_keys(con: duckdb.DuckDBPyConnection, key: str,
+                   reads: list[ns.Reading] | None = None) -> list[str]:  # fmt: skip
     """name_keys worth scoring: the exact key and its nickname variants, every name holding all
     the query's words in some form (strict_keys), and, only when that finds few, names holding
     one of the query's two rarest words or a word that sounds like one of its two longest words
     (capped: a typo that changes a word's sound)."""
-    strict = strict_keys(con, key)
+    strict = strict_keys(con, *_lookup(key, reads or []))
     if len(strict) >= STRICT_ENOUGH:
         return sorted({key} | strict | set(nickname_keys(con, key)))
     words = key.split(" ")
@@ -522,19 +690,20 @@ def candidate_keys(con: duckdb.DuckDBPyConnection, key: str) -> list[str]:
     out = {key}
     for word in rare:
         out |= {str(r[0]) for r in con.execute(
-            f"SELECT DISTINCT name_key FROM name_words WHERE word = ? LIMIT {MAX_CANDIDATES}",  # noqa: S608
+            f"SELECT name_key FROM name_words WHERE word = ? {_CAPPED}",  # noqa: S608
             [word]).fetchall()}  # fmt: skip
     long_words = sorted((w for w in words if len(w) >= 3 and w.isalpha()),
                         key=lambda w: (-len(w), w))[:2]  # fmt: skip
     if long_words:
         sounds = _sounds(con, long_words)
         alike = [str(r[0]) for r in con.execute(
-            f"SELECT word FROM word_sounds WHERE sound IN {_in(sounds)} LIMIT 2000"  # noqa: S608
+            f"SELECT word FROM word_sounds WHERE sound IN {_in(sounds)} "  # noqa: S608
+            "ORDER BY hash(word), word LIMIT 2000"
         ).fetchall()]  # fmt: skip
         if alike:
             out |= {str(r[0]) for r in con.execute(
-                f"SELECT DISTINCT name_key FROM name_words WHERE word IN {_in(alike)} "  # noqa: S608
-                f"LIMIT {MAX_CANDIDATES}").fetchall()}  # fmt: skip
+                f"SELECT name_key FROM name_words WHERE word IN {_in(alike)} "  # noqa: S608
+                f"{_CAPPED}").fetchall()}  # fmt: skip
     return sorted(out | strict | set(nickname_keys(con, key)))
 
 
@@ -549,9 +718,7 @@ def search(
     key = query_key(con, name)
     if not key:
         return []
-    ranked = rank(con, key, candidate_keys(con, key))
-    rule = {str(k): (str(r), float(sc)) for k, r, _sim, sc in ranked}
-    closeness = {str(k): float(sim or 0) for k, _r, sim, _sc in ranked}
+    rule = matches(con, name, key)
     if not rule:
         return []
     cond = ""
@@ -566,21 +733,22 @@ def search(
     found: list[dict[str, Any]] = []
     tier: list[str] = []
     batch = 1
-    scores = sorted({sc for _r, sc in rule.values()}, reverse=True)
+    scores = sorted({m.score for m in rule.values()}, reverse=True)
     for i, score in enumerate(scores):
-        tier += [k for k, (_r, sc) in rule.items() if sc == score]
+        tier += [k for k, m in rule.items() if m.score == score]
         if len(tier) < batch and i < len(scores) - 1:
             continue
-        found += _records(con, tier, cond, params, kind)
+        found += [r for r in _records(con, tier, cond, params, kind)
+                  if _printed(rule[r["name_key"]], r["raw_name"])]  # fmt: skip
         tier, batch = [], batch * 2
         if len(found) >= limit:
             break
     rows = sorted(
         found,
         key=lambda r: (
-            -rule[r["name_key"]][1],
+            -rule[r["name_key"]].score,
             r["name_flag"] is not None,  # flagged names after clean ones
-            -closeness[r["name_key"]],
+            -rule[r["name_key"]].sim,
             r["raw_name"],
             r["source_id"],
             r["party_id"],
@@ -592,11 +760,12 @@ def search(
             r["party_id"],
             r["raw_name"],
             r["party_kind"],
-            rule[r["name_key"]][0],
-            rule[r["name_key"]][1],
+            rule[r["name_key"]].rule,
+            rule[r["name_key"]].score,
             r["state"],
             name_key=r["name_key"],
             name_flag=r["name_flag"],
+            change=rule[r["name_key"]].change,
         )
         for r in rows
     ]
@@ -667,7 +836,8 @@ def _annotate(
     staff = {(str(s), "business:" + str(b)): int(n) for s, b, n in officers}
     addr_ids = [a for a in addr.values() if a]
     lines = {r["address_id"]: _addr_text(r) for r in _rows(
-        con, f"SELECT * FROM addresses WHERE address_id IN {_in(addr_ids)}", [])  # noqa: S608
+        con, f"SELECT * FROM addresses WHERE {by_key(con, 'addresses', 'address_id', addr_ids)}",  # noqa: S608
+        [])
     } if addr_ids else {}  # fmt: skip
     for h in hits:
         mine_owned = {str(r[2]) for r in owned if (r[0], r[1]) == (h.source_id, h.party_id)}
@@ -1126,35 +1296,45 @@ def show_business(con: duckdb.DuckDBPyConnection, ref: str) -> dict[str, Any] | 
     agents and members, and what each of them owns or owes in the catalog."""
     source_id, _, rest = ref.partition(":")
     sos_id = rest.removeprefix("business:")
-    head = _rows(con, "SELECT * FROM businesses WHERE source_id = ? AND sos_id = ? LIMIT 1",
-                 [source_id, sos_id])  # fmt: skip
+    same_id = by_key(con, "businesses", "sos_id", [sos_id])
+    head = _rows(con, f"SELECT * FROM businesses WHERE source_id = ? AND {same_id} LIMIT 1",  # noqa: S608
+                 [source_id])  # fmt: skip
     if not head:
         return None
+    # each big table by its own keys, then joined: a join alone reads all of names or owners
+    at = by_key(con, "business_roles", "sos_id", [sos_id], "r")
+    held = {str(r[0]) for r in con.execute(
+        f"SELECT DISTINCT party_id FROM business_roles r WHERE source_id = ? AND {at}",  # noqa: S608
+        [source_id]).fetchall() if r[0] is not None}  # fmt: skip
     people = _rows(con, f"""
         SELECT r.role, r.title, {_role_to(con)}, n.source_id || ':' || n.party_id AS ref,
                n.raw_name, n.party_kind, n.name_key
         FROM business_roles r JOIN names n
           ON n.source_id = r.source_id AND n.party_id = r.party_id
-        WHERE r.source_id = ? AND r.sos_id = ?
-        ORDER BY r.role, n.raw_name
-    """, [source_id, sos_id])  # noqa: S608  # fmt: skip
+        WHERE r.source_id = ? AND {at} AND {by_key(con, "names", "party_id", held, "n")}
+        ORDER BY r.role, n.raw_name, ref
+    """, [source_id])  # noqa: S608  # fmt: skip
     keys = {p["name_key"] for p in people if p["name_key"]}
+    who = {str(r[0]) for r in con.execute(
+        f"SELECT DISTINCT party_id FROM names WHERE name_key IN {_in(keys)}"  # noqa: S608
+    ).fetchall()} if keys else set()  # fmt: skip
+    mine = f"AND o.party_id IN {_in(who)}" if len(who) <= MAX_CANDIDATES else ""
     owners = _rows(con, f"""
         SELECT n.name_key, count(DISTINCT o.parcel_uid) AS parcels
         FROM names n JOIN owners o USING (source_id, party_id)
-        WHERE n.name_key IN {_in(keys)} GROUP BY n.name_key
+        WHERE n.name_key IN {_in(keys)} {mine} GROUP BY n.name_key
     """, []) if keys else []  # noqa: S608  # fmt: skip
     owned = {r["name_key"]: int(r["parcels"]) for r in owners}
     for p in people:
         p["parcels_under_same_name"] = owned.get(p.pop("name_key"), 0)
     # Every other name filed under this id, in any registry source (former and assumed names
     # from ny.sos.name_history; the active name from ny.sos.business).
-    aka = _rows(con, """
+    aka = _rows(con, f"""
         SELECT source_id, name, status, formed_on FROM businesses
-        WHERE sos_id = ? AND NOT (source_id = ? AND name = ?)
+        WHERE {same_id} AND NOT (source_id = ? AND name = ?)
           AND split_part(source_id, '.', 1) = split_part(?, '.', 1)
-        ORDER BY formed_on NULLS LAST, name
-    """, [sos_id, source_id, head[0]["name"], source_id])  # fmt: skip
+        ORDER BY formed_on NULLS LAST, name, source_id, status
+    """, [source_id, head[0]["name"], source_id])  # noqa: S608  # fmt: skip
     from equity.opportunities import entity_categories
 
     return {"ref": ref, **head[0], "aka": aka, "people": people,
@@ -1402,7 +1582,8 @@ def _parcel_records(con: duckdb.DuckDBPyConnection, parcel: str) -> list[dict[st
         return []
     aids = {r["situs_address_id"] for r in rows if r["situs_address_id"]}
     addr = {r["address_id"]: r for r in _rows(con, f"""
-        SELECT address_id, line1, city, zip5 FROM addresses WHERE address_id IN {_in(aids)}
+        SELECT address_id, line1, city, zip5 FROM addresses
+        WHERE {by_key(con, 'addresses', 'address_id', aids)}
     """, [])} if aids else {}  # noqa: S608  # fmt: skip
     uids = {r["parcel_uid"] for r in rows}
     vals = {(r["source_id"], r["parcel_uid"]): r for r in _rows(con, f"""
@@ -1764,7 +1945,11 @@ def judgments(
                  parcel_value DESC NULLS LAST, judgment_ref""", params)  # noqa: S608  # fmt: skip
     cols = [d[0] for d in cur.description]
     out: list[dict[str, Any]] = []
-    while len(out) < limit and (rows := cur.fetchmany(500)):
+    # a batch is graded whole, and each needs its parcels' owners: little more than is shown,
+    # then more at a time when a filter leaves few of them
+    size = max(limit, 25)
+    while len(out) < limit and (rows := cur.fetchmany(size)):
+        size = min(size * 4, 500)
         batch = add_clock([r for r in (dict(zip(cols, row, strict=True)) for row in rows)
                            if not suppressed(r["debtor_name"], keys)], as_of)  # fmt: skip
         batch = [r for r in batch if not hide_expired or (r.get("enforce_days_left") or 0) >= 0]
@@ -2058,7 +2243,7 @@ def addresses_by_id(con: duckdb.DuckDBPyConnection, ids: Iterable[str | None]
     if not keys:
         return {}
     cols = "address_id, line1, city, state, zip5, street_norm(line1) AS street"
-    sql = f"SELECT {cols} FROM addresses WHERE address_id IN {_in(keys)}"  # noqa: S608
+    sql = f"SELECT {cols} FROM addresses WHERE {by_key(con, 'addresses', 'address_id', keys)}"  # noqa: S608
     rows = _rows(con, sql, [])
     return {r["address_id"]: r for r in rows}
 
@@ -2210,6 +2395,8 @@ def _print_hits(hits: list[Hit]) -> None:
         links = "; ".join(b for b in bits if b) or "no links"
         print(f"{h.score:.2f} {h.rule:9} {h.raw_name}  [{h.state}] {h.address or ''}")
         print(f"     {links}  -> --show {h.ref}")
+        if h.change:
+            print(f"     read as: {h.change}")
         marks = [f"matcher {h.matcher}" if h.matcher else "",
                  "bankruptcy flag" if h.bankruptcy else "",
                  f"gate {h.gate}" if h.gate else "",

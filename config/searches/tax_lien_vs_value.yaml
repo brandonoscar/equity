@@ -39,7 +39,7 @@ sql: |
       SELECT parcel_uid, count(DISTINCT ref) AS tax_liens,
              list(DISTINCT ref ORDER BY ref) AS tax_lien_refs,
              list(DISTINCT doc_type ORDER BY doc_type) AS tax_lien_doc_types,
-             sum(amount) AS tax_lien_amount_stated,
+             round(sum(amount), 2) AS tax_lien_amount_stated,
              count(*) FILTER (WHERE amount IS NULL) AS tax_liens_without_amount,
              min(recorded_on) AS first_tax_lien_on
       FROM (SELECT DISTINCT * FROM liens) GROUP BY parcel_uid

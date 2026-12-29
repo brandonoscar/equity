@@ -177,7 +177,8 @@ def _recorder(lake: Path) -> None:
     _write(r / "instrument_parcel" / "0.parquet",
            [{"instrument_uid": u, "parcel_uid": lot} for u, *_, lot in docs])  # fmt: skip
     names = {"smith": "JOHN A SMITH", "smith2": "SMITH JOHN A", "old": "OLD OWNER CORP",
-             "doe": "JANE DOE", "jones": "MARY JONES"}  # fmt: skip
+             "doe": "JANE DOE", "jones": "MARY JONES", "bank": "TESTLENDER SAVINGS BANK",
+             "bank2": "OTHERLENDER MORTGAGE CORP", "bank3": "DTLENDER TRUST CO"}  # fmt: skip
     _write(r / "party" / "0.parquet", [
         {"party_id": k, "raw_name": v, "party_kind": "unknown", "org_name_norm": None,
          "address_id": None} for k, v in names.items()])  # fmt: skip
@@ -186,7 +187,11 @@ def _recorder(lake: Path) -> None:
              ("m_self", "smith", "borrower"), ("m_partial", "smith", "borrower"),
              ("s_same", "smith2", "borrower"), ("s_other", "doe", "borrower"),
              ("p_rel", "smith", "borrower"), ("d_sale", "smith", "grantee"),
-             ("d_self", "smith2", "grantee"), ("m_far", "jones", "borrower")]  # fmt: skip
+             ("d_self", "smith2", "grantee"), ("m_far", "jones", "borrower"),
+             # release_links: the payoff's releasing party is the mortgage's lender
+             ("m_payoff", "bank", "lender"), ("s_same", "bank", "lender"),
+             ("m_open", "bank2", "lender"), ("m_ref", "bank2", "lender"),
+             ("m_self", "bank2", "lender"), ("m_partial", "bank2", "lender")]  # fmt: skip
     _write(
         r / "instrument_party" / "0.parquet",
         [{"instrument_uid": u, "party_id": p, "role": role} for u, p, role in roles],
@@ -413,7 +418,10 @@ def test_a_deed_of_trust_is_a_mortgage(lake: Path, tmp_path: Path) -> None:
     )
     _write(r / "instrument_party" / "1.parquet", [
         {"instrument_uid": u, "party_id": "smith", "role": "borrower"}
-        for u in ("dt_paid", "rel_dt", "dt_open")])  # fmt: skip
+        for u in ("dt_paid", "rel_dt", "dt_open")]
+        # release_links: the release is by the deed of trust's lender
+        + [{"instrument_uid": u, "party_id": "bank3", "role": "lender"}
+           for u in ("dt_paid", "rel_dt")])  # fmt: skip
     out = tmp_path / "out"
     run(lake, out, ["zz.debts"], ["zz.parcels"], ["zz.recorder"])
     got = _lien_status(out)
@@ -2885,3 +2893,40 @@ def test_compact_gives_temp_space_back_and_keeps_the_tables(tmp_path: Path) -> N
     assert con.execute(size).fetchall()[0][0] < before / 2
     assert con.execute(digest).fetchall() == want
     assert not list(tmp_path.glob("compact*"))
+
+
+def test_a_judgment_paid_by_a_satisfaction_that_cites_nothing(lake: Path, tmp_path: Path) -> None:
+    """equity.matching.judgment_releases in the match: the debtor's judgment is paid by matching
+    parties; the debtor stays (nothing is dropped) and open_amount still counts it."""
+    _recorder(lake)
+    d = lake / "zz.debts"
+    _write(d / "instrument" / "0.parquet", [
+        {"instrument_uid": f"i{n}", "source_id": "zz.debts",
+         "doc_type": "ABSTRACT_OF_JUDGMENT" if n == 1 else "TAX_LIEN_STATE",
+         "recorded_on": "2025-01-01", "principal_amount": 100.0 * n} for n in range(1, 6)
+    ] + [{"instrument_uid": "sat1", "source_id": "zz.debts", "doc_type": "RELEASE",
+          "recorded_on": "2025-06-01", "principal_amount": None}])  # fmt: skip
+    parties = duckdb.connect().execute(
+        f"SELECT * FROM '{(d / 'party' / '0.parquet').as_posix()}'").fetchall()  # fmt: skip
+    _write(d / "party" / "0.parquet", [
+        {"party_id": p[0], "raw_name": p[1], "party_kind": p[2], "org_name_norm": p[3],
+         "address_id": p[4]} for p in parties
+    ] + [{"party_id": "c1", "raw_name": "TESTCREDITOR FUNDING LLC", "party_kind": "org",
+          "org_name_norm": None, "address_id": None}])  # fmt: skip
+    _write(d / "instrument_party" / "0.parquet", [
+        {"instrument_uid": f"i{n}", "party_id": f"d{n}", "role": "debtor"} for n in range(1, 6)
+    ] + [{"instrument_uid": "i1", "party_id": "c1", "role": "creditor"},
+         {"instrument_uid": "sat1", "party_id": "d1", "role": "borrower"},
+         {"instrument_uid": "sat1", "party_id": "c1", "role": "lender"}])  # fmt: skip
+    out = tmp_path / "out"
+    run(lake, out, ["zz.debts"], ["zz.parcels"], ["zz.recorder"])
+    row = duckdb.connect().execute(
+        "SELECT open_amount, judgments_paid_parties, judgments_paid_unclear, "
+        "judgment_release_links "
+        f"FROM '{out.as_posix()}/debtor_summary.parquet' WHERE debtor_party_id = 'd1'"
+    ).fetchone()  # fmt: skip
+    assert row is not None
+    assert row[1:3] == (1, 0)
+    assert row[3] == [{"instrument_uid": "i1", "status": "paid_parties", "release_uid": "sat1",
+                       "basis": "creditor", "candidates": 1}]  # fmt: skip
+    assert row[0] >= 100.0  # still counted: the label says paid, nothing is dropped
