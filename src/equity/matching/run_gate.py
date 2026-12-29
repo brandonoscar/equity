@@ -12,6 +12,7 @@ when any of these is true:
     counted rows in has no file. A source that finished with no rows is not missing. A source its
     owner has paused (config: enabled: false) and that was never stored is not needed, and one
     listed in config/match_gate.yaml is a gap the owner has accepted.
+  - the run used no owner lookup (equity.matching.crossstate), or one some source was never in
   - a stored match was lost because its source is missing or now empty
   - the open matches, the confirmed ones, or those of one source or one rule fell by more than half
     (from MIN_MATCHES or more)
@@ -29,6 +30,7 @@ import json
 import os
 import sys
 import tempfile
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
@@ -52,7 +54,9 @@ KEPT_SHARE = 0.5
 REPORT = "run_gate.json"
 
 
-def absent(lake: Path, sources: list[str]) -> dict[str, str]:
+def absent(
+    lake: Path, sources: list[str], tables: Sequence[str] = TABLES_READ
+) -> dict[str, str]:  # fmt: skip
     """{source: why} for the sources the lake does not hold whole."""
     found: dict[str, str] = {}
     for s in sources:
@@ -63,7 +67,7 @@ def absent(lake: Path, sources: list[str]) -> dict[str, str]:
             found[s] = "its build did not finish"
         else:
             counts = json.loads(marker.read_text())
-            gone = [t for t in TABLES_READ
+            gone = [t for t in tables
                     if counts.get(t) and not any((lake / s / t).glob("*.parquet"))]  # fmt: skip
             if gone:
                 found[s] = f"no file for {', '.join(gone)}"
@@ -116,6 +120,15 @@ def check(
     missing = {s: why for s, why in gone.items() if s not in skipped}
     known = known_gaps() & set(missing)
     reasons = [f"needed source {s}: {why}" for s, why in missing.items() if s not in known]
+    # The owner lookup (equity.matching.crossstate): property outside the run's own lists.
+    summary = json.loads((out / "summary.json").read_text())
+    if "owner_lookup" in summary:
+        lookup = summary["owner_lookup"]
+        if lookup is None:
+            reasons.append("matched without the owner lookup (--without-lookup)")
+        elif lookup["never_built"]:
+            n = len(lookup["never_built"])
+            reasons.append(f"the owner lookup lacks {n} owner sources never built into it")
     report: dict[str, Any] = {"run": state, "missing": missing, "paused": skipped,
                               "known_gaps": sorted(known)}  # fmt: skip
     if stored is None:

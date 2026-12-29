@@ -117,9 +117,10 @@ With street_town (CT only, approved by the project owner 2026-11-22), also:
   person_name_street_town   same person name_key, street line and town         -> auto
   org_name_street_town      same org_name, street line and town                -> auto
 
-Out-of-state owners: property in another state whose tax bill is mailed into this one
-(equity.matching.crossstate builds the national index; owner_basis 'out_of_state'). They
-are owners like any other, so every address rule meets them.
+Owners elsewhere: property in another state whose tax bill is mailed into this one
+(owner_basis 'out_of_state'), or in this state but in a list only another run reads
+('elsewhere_in_state'), from the national lookup of equity.matching.crossstate. They are
+owners like any other, so every rule meets them. A run without the lookup stops.
 
 Parcel id history: with link sources whose parcel_link rows say a parcel was renumbered,
 split or merged, a lien or record naming the old id also names today's parcel(s).
@@ -630,17 +631,19 @@ def connect(
     if record_owner_sources:
         with step(con, "record owners"):
             _record_owners(con, lake, record_owner_sources)
-    if out_of_state and out_of_state[0].exists():
-        # Parcels in other states whose tax bill is mailed into this one (crossstate.INDEX).
-        from equity.matching import crossstate
-
-        crossstate.load(con, out_of_state[0], out_of_state[1])
-    with step(con, "owner name variants"):
-        _owner_name_variants(con)
     if court_sources:
         _court_debtors(con, lake, court_sources)
     if writ_sources:
         _writ_debtors(con, lake, writ_sources)
+    if out_of_state:
+        # Property in other states, and in this one but in no list this run reads: it needs every
+        # debtor, and the owner name variants need it.
+        from equity.matching import crossstate
+
+        with step(con, "owners elsewhere"):
+            crossstate.load(con, out_of_state[0], out_of_state[1], owner_sources)
+    with step(con, "owner name variants"):
+        _owner_name_variants(con)
     if parcel_on_lien:
         with step(con, "lots"):
             con.execute(LOTS_SQL)
@@ -1857,6 +1860,14 @@ def match(
         CREATE TEMP TABLE parcel_value AS
         SELECT parcel_uid, arg_max(coalesce(appraised_total, assessed_value), tax_year) AS value
         FROM o_assess GROUP BY parcel_uid;
+        """,  # noqa: S608 - rule names are constants
+    )
+    if _table_exists(con, "xs_value"):  # parcels of the owner lookup (crossstate)
+        con.execute("INSERT INTO parcel_value SELECT * FROM xs_value"
+                    " WHERE parcel_uid NOT IN (SELECT parcel_uid FROM parcel_value)")  # fmt: skip
+        drop_tables(con, "xs_value")
+    con.execute(
+        f"""
         CREATE TEMP TABLE value_estimates AS
         WITH lots AS (
             SELECT DISTINCT parcel_uid FROM matches
@@ -3958,6 +3969,9 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="refuse to run if a source the state reads is not in the lake",
     )
+    ap.add_argument("--without-lookup", action="store_true",
+                    help="match without the owner lookup (equity.matching.crossstate): property "
+                         "in other states and other runs' counties is not found")  # fmt: skip
     args = ap.parse_args(argv)
     if args.list_states is not None:
         unknown = sorted(set(args.list_states) - set(STATES))
@@ -3978,7 +3992,16 @@ def main(argv: list[str] | None = None) -> int:
         if args.require_all:
             return 2
     spec = STATES[args.state]
+    from equity.matching import crossstate
     from equity.matching.debts_only import trimmed_lake
+
+    lookup = args.out / crossstate.FOLDER
+    if not args.without_lookup:
+        try:
+            crossstate.files(lookup, run_state(args.state), spec["owners"])
+        except FileNotFoundError as e:
+            print(f"{args.state}: {e}", file=sys.stderr)
+            return 2
 
     with trimmed_lake(args.lake, debts_only(args.state), args.out / args.state.lower()) as lake:
         result = run(lake, args.out / args.state.lower(), [*spec["debtors"], *FEDERAL_DEBTS],
@@ -3992,9 +4015,9 @@ def main(argv: list[str] | None = None) -> int:
                      [*(spec.get("deeds") or []), *(spec.get("record_owners") or []),
                       *(spec.get("mortgages") or [])],
                      state_fips(run_state(args.state)),
-                     (args.out / "_national" / "out_of_state_owners.parquet",
-                      run_state(args.state)))  # fmt: skip
+                     None if args.without_lookup else (lookup, run_state(args.state)))  # fmt: skip
     result["missing_sources"] = missing
+    result["owner_lookup"] = None if args.without_lookup else crossstate.coverage(lookup)
     result["rules_digest"] = explain_changes.rules_digest(spec)
     summary = args.out / args.state.lower() / "summary.json"
     summary.write_text(json.dumps(result, indent=2, default=str))

@@ -262,3 +262,20 @@ def test_the_command_reads_storage_and_exits_3_when_held(
     assert "AK: HELD" in said
     assert "TESTOWNER" not in said
     assert run_gate.main([*args, "--accept"]) == 0
+
+
+@pytest.mark.parametrize(
+    ("lookup", "why"),
+    [(None, "matched without the owner lookup (--without-lookup)"),
+     ({"never_built": ["zz.a"]}, "the owner lookup lacks 1 owner sources never built into it"),
+     ({"never_built": []}, None)],
+)  # fmt: skip
+def test_a_run_without_the_whole_owner_lookup_is_held(
+    tmp_path: Path, lookup: dict[str, list[str]] | None, why: str | None
+) -> None:
+    lake = _lake(tmp_path / "lake")
+    out = _match(lake, tmp_path / "derived")
+    summary = json.loads((out / "summary.json").read_text())
+    (out / "summary.json").write_text(json.dumps({**summary, "owner_lookup": lookup}))
+    r = run_gate.check(STATE, lake, tmp_path / "derived", None)
+    assert r["reasons"] == ([why] if why else [])
