@@ -264,6 +264,7 @@
      "owned": [
       {
        "equity_est": 170000.0,
+       "mortgage_check": "searched",
        "obligors": [
         "fl.testcounty.or:d1"
        ],
