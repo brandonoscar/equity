@@ -6,7 +6,7 @@ config/state_rules_proposed.yaml. Nothing here applies a rule: the page is for t
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -189,14 +189,106 @@ def render(data: Mapping[str, Any], generator_note: bool = True) -> str:
     return "\n".join(lines).rstrip("\n") + "\n"
 
 
+# Buyer-priority states (piece 13): sheets for these are written first.
+PRIORITY = ("OH", "FL", "PA", "NY", "TX", "GA", "IL", "NJ")
+
+# Rules that bear on "how long is this judgment good for", grouped for the
+# dormant-vs-expired section of a one-page sheet.
+_LIFESPAN_KEYS = (
+    "judgment_enforceable_years",
+    "judgment_lien_years",
+    "judgment_renewal",
+    "judgment_dormancy",
+)
+
+
+def sheet(code: str, block: Mapping[str, Any], dates: str) -> str:
+    """A one-page sheet for one state, for Trey to approve rule by rule.
+
+    Renders only what the draft already stores. Nothing is approved here; the
+    last column is for Trey to mark OK, No, or the correction.
+    """
+    rules: Mapping[str, Mapping[str, Any]] = block["rules"]
+    name = block.get("name", code)
+    out = [
+        f"# {name} ({code}) — judgment rules for Trey",
+        "",
+        "**Status: draft. Nothing here is applied and no rule is approved.** Each rule is "
+        "one sentence with its statute link; the quote is the operative statute text. Mark the "
+        "last column **OK**, **No**, or **Fix** with the correction. **unknown** = not found in "
+        "the statute; **Sources disagree** = your decision needed.",
+        "",
+        f"Draft researched {dates}. Re-read against the official statute in this PR: **not yet** "
+        "(flagged for a later pass).",
+        "",
+        "| Rule | Draft rule | Statute | Confidence | Trey: OK / No / Fix |",
+        "|---|---|---|---|---|",
+    ]
+    for key, rule in rules.items():
+        out.append(
+            f"| {LABELS.get(key, key)} | {_cell(_value(rule))} | {_cell(_cite(rule))} | "
+            f"{rule.get('confidence', '—')} | |"
+        )
+
+    out += ["", "## How long is this judgment good for?", ""]
+    for key in _LIFESPAN_KEYS:
+        lr = rules.get(key)
+        if lr is None:
+            continue
+        line = f"- **{LABELS.get(key, key)}:** {_value(lr)} ({_cite(lr)})."
+        if lr.get("note"):
+            line += f" {lr['note']}"
+        out.append(_cell(line))
+    out += [
+        "",
+        "_Dormant (can be revived) and expired (cannot) are different: a dormant judgment can be "
+        "brought back by the state's revival step, an expired one cannot. Where **Dormancy** above "
+        "is unknown, that distinction is unsettled for this state and must not be assumed._",
+        "",
+        "## Statute text and open questions",
+        "",
+    ]
+    for key, rule in rules.items():
+        parts = [f"- **{LABELS.get(key, key)}.**"]
+        if rule.get("quote"):
+            parts.append(f"Text: “{rule['quote']}”")
+        if rule.get("note"):
+            parts.append(f"Note: {rule['note']}")
+        if rule.get("disagreement"):
+            parts.append(f"**Sources disagree:** {rule['disagreement']}")
+        if len(parts) > 1:
+            out.append(_cell(" ".join(parts)))
+    return "\n".join(out).rstrip("\n") + "\n"
+
+
+def write_sheets(data: Mapping[str, Any], out_dir: Path) -> list[Path]:
+    """Write one sheet per state to ``out_dir``, buyer-priority states first."""
+    dates = data.get("researched_on_all") or str(data["researched_on"])
+    states: Mapping[str, Any] = data["states"]
+    order = [c for c in PRIORITY if c in states] + [c for c in states if c not in PRIORITY]
+    out_dir.mkdir(parents=True, exist_ok=True)
+    written: list[Path] = []
+    for code in order:
+        path = out_dir / f"{code}.md"
+        path.write_text(sheet(code, states[code], str(dates)), encoding="utf-8")
+        written.append(path)
+    return written
+
+
 def load(path: Path = DRAFT) -> dict[str, Any]:
     data: dict[str, Any] = yaml.safe_load(path.read_text(encoding="utf-8"))
     return data
 
 
-def main() -> int:
+def main(argv: Sequence[str] | None = None) -> int:
     import sys
 
+    args = list(sys.argv[1:] if argv is None else argv)
+    if args and args[0] == "--sheets":
+        out_dir = Path(args[1]) if len(args) > 1 else Path("docs/state_sheets")
+        written = write_sheets(load(), out_dir)
+        sys.stderr.write(f"wrote {len(written)} state sheets to {out_dir}/\n")
+        return 0
     sys.stdout.write(render(load()))
     return 0
 

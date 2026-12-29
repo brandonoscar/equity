@@ -21,57 +21,83 @@ params:
   plaintiff_roles: [plaintiff, petitioner]
   defendant_roles: [defendant, respondent]
 sql: |
-  WITH st AS (
+  WITH st AS MATERIALIZED (
       SELECT source_id FROM sources
       WHERE state = $state AND source_id NOT IN (SELECT source_id FROM restricted_sources)
-  ), m AS (
-      SELECT i.source_id, i.instrument_uid, i.doc_type, i.recorded_on, i.amount
-      FROM instruments i
+  ), ms AS MATERIALIZED (
+      SELECT DISTINCT i.source_id FROM instruments i
       WHERE i.source_id IN (SELECT source_id FROM st)
-        AND i.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST') AND i.recorded_on IS NOT NULL
+        AND i.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST')
+  ), kp AS MATERIALIZED (
+      SELECT k.source_id, k.case_uid, k.court_id, k.case_number, k.case_type, k.filed_on,
+             c.role, c.party_id
+      FROM case_parties c
+      JOIN cases k ON c.source_id = k.source_id AND c.case_uid = k.case_uid
+      WHERE k.source_id IN (SELECT source_id FROM st) AND coalesce(k.case_type, '') <> 'bk'
+        AND k.filed_on IS NOT NULL AND EXISTS (SELECT 1 FROM ms)
+        AND (list_contains($plaintiff_roles, c.role) OR list_contains($defendant_roles, c.role))
+  ), cp AS MATERIALIZED (
+      SELECT kp.* EXCLUDE (party_id), kp.source_id || ':' || kp.party_id AS ref, n.raw_name,
+             CASE WHEN n.party_kind = 'org' THEN
+                       CASE WHEN coalesce(n.name_flag, '') <> 'placeholder'
+                                 AND org_key(n.raw_name) <> ''
+                            THEN 'org:' || org_key(n.raw_name) END
+                  WHEN n.name_flag IS NULL AND coalesce(n.name_key, '') <> ''
+                  THEN 'person:' || n.name_key END AS mkey
+      FROM names n JOIN kp ON n.source_id = kp.source_id AND n.party_id = kp.party_id
+  ), ck AS MATERIALIZED (
+      SELECT mkey, bool_or(list_contains($plaintiff_roles, role)) AS sues,
+             bool_or(list_contains($defendant_roles, role)) AS sued
+      FROM cp WHERE mkey IS NOT NULL GROUP BY mkey
+  ), nm AS MATERIALIZED (
+      SELECT n.source_id, n.party_id, n.raw_name, n.mkey, ck.sues, ck.sued
+      FROM (
+          SELECT n.source_id, n.party_id, n.raw_name,
+             CASE WHEN n.party_kind = 'org' THEN
+                       CASE WHEN coalesce(n.name_flag, '') <> 'placeholder'
+                                 AND org_key(n.raw_name) <> ''
+                            THEN 'org:' || org_key(n.raw_name) END
+                  WHEN n.name_flag IS NULL AND coalesce(n.name_key, '') <> ''
+                  THEN 'person:' || n.name_key END AS mkey
+          FROM names n
+          WHERE n.source_id IN (SELECT source_id FROM ms)
+            AND (n.party_kind = 'org'
+                 OR n.name_key IN (SELECT substr(mkey, 8) FROM ck
+                                   WHERE starts_with(mkey, 'person:')))
+      ) n JOIN ck ON ck.mkey = n.mkey
+  ), mp AS MATERIALIZED (
+      SELECT ip.source_id, ip.instrument_uid, ip.role,
+             ip.source_id || ':' || ip.party_id AS ref, nm.raw_name, nm.mkey
+      FROM instrument_parties ip
+      JOIN nm ON nm.source_id = ip.source_id AND nm.party_id = ip.party_id
+      WHERE (nm.sues AND list_contains($lender_roles, ip.role))
+         OR (nm.sued AND list_contains($borrower_roles, ip.role))
+  ), both_sides AS MATERIALIZED (
+      SELECT source_id, instrument_uid FROM mp GROUP BY source_id, instrument_uid
+      HAVING bool_or(list_contains($lender_roles, role))
+         AND bool_or(list_contains($borrower_roles, role))
+  ), m AS MATERIALIZED (
+      SELECT i.source_id, i.instrument_uid, i.doc_type, i.recorded_on, i.amount
+      FROM instruments i JOIN both_sides b
+        ON b.source_id = i.source_id AND b.instrument_uid = i.instrument_uid
+      WHERE i.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST') AND i.recorded_on IS NOT NULL
         AND NOT EXISTS (SELECT 1 FROM instrument_refs r WHERE r.source_id = i.source_id
                         AND r.to_uid = i.instrument_uid
                         AND r.ref_type IN ('releases', 'satisfies_judgment'))
         AND coalesce(i.doc_type_raw, '') NOT LIKE '%(satisfied)'
-  ), mp AS (
-      SELECT m.*, ip.role, ip.source_id || ':' || ip.party_id AS ref, n.raw_name,
-             CASE WHEN n.party_kind = 'org' THEN
-                       CASE WHEN coalesce(n.name_flag, '') <> 'placeholder'
-                                 AND org_key(n.raw_name) <> ''
-                            THEN 'org:' || org_key(n.raw_name) END
-                  WHEN n.name_flag IS NULL AND coalesce(n.name_key, '') <> ''
-                  THEN 'person:' || n.name_key END AS mkey
-      FROM m JOIN instrument_parties ip
-        ON ip.source_id = m.source_id AND ip.instrument_uid = m.instrument_uid
-      JOIN names n ON n.source_id = ip.source_id AND n.party_id = ip.party_id
-      WHERE list_contains($lender_roles, ip.role) OR list_contains($borrower_roles, ip.role)
   ), lender AS (
-      SELECT * FROM mp WHERE list_contains($lender_roles, role) AND mkey IS NOT NULL
+      SELECT m.*, mp.ref, mp.raw_name, mp.mkey FROM mp JOIN m USING (source_id, instrument_uid)
+      WHERE list_contains($lender_roles, mp.role)
   ), borrower AS (
-      SELECT * FROM mp WHERE list_contains($borrower_roles, role) AND mkey IS NOT NULL
-  ), cp AS (
-      SELECT k.source_id, k.case_uid, k.court_id, k.case_number, k.case_type, k.filed_on,
-             c.role, c.source_id || ':' || c.party_id AS ref, n.raw_name,
-             CASE WHEN n.party_kind = 'org' THEN
-                       CASE WHEN coalesce(n.name_flag, '') <> 'placeholder'
-                                 AND org_key(n.raw_name) <> ''
-                            THEN 'org:' || org_key(n.raw_name) END
-                  WHEN n.name_flag IS NULL AND coalesce(n.name_key, '') <> ''
-                  THEN 'person:' || n.name_key END AS mkey
-      FROM cases k JOIN case_parties c ON c.source_id = k.source_id AND c.case_uid = k.case_uid
-      JOIN names n ON n.source_id = c.source_id AND n.party_id = c.party_id
-      WHERE k.source_id IN (SELECT source_id FROM st) AND coalesce(k.case_type, '') <> 'bk'
-        AND k.filed_on IS NOT NULL
-        AND (list_contains($plaintiff_roles, c.role) OR list_contains($defendant_roles, c.role))
-        AND (n.name_key IN (SELECT split_part(mkey, ':', 2) FROM mp)
-             OR n.party_kind = 'org')
+      SELECT m.*, mp.ref, mp.raw_name, mp.mkey FROM mp JOIN m USING (source_id, instrument_uid)
+      WHERE list_contains($borrower_roles, mp.role)
   ), plaintiff AS (
       SELECT * FROM cp WHERE list_contains($plaintiff_roles, role) AND mkey IS NOT NULL
         AND mkey IN (SELECT mkey FROM lender)
   ), defendant AS (
       SELECT * FROM cp WHERE list_contains($defendant_roles, role) AND mkey IS NOT NULL
         AND mkey IN (SELECT mkey FROM borrower)
-  ), hit AS (
+  ), hit AS MATERIALIZED (
       SELECT DISTINCT l.source_id || ':' || l.instrument_uid AS mortgage_ref, l.source_id,
              l.instrument_uid, l.doc_type, l.recorded_on AS mortgage_recorded_on,
              l.amount AS mortgage_amount, l.ref AS lender_ref, l.raw_name AS lender_name,
@@ -91,14 +117,20 @@ sql: |
       JOIN plaintiff p ON p.mkey = l.mkey AND p.filed_on > l.recorded_on
       JOIN defendant d ON d.source_id = p.source_id AND d.case_uid = p.case_uid
        AND d.mkey = b.mkey
+  ), hp AS (
+      SELECT x.source_id, x.instrument_uid,
+             list(DISTINCT x.parcel_uid ORDER BY x.parcel_uid) AS mortgage_parcels
+      FROM instrument_parcels x
+      WHERE (x.source_id, x.instrument_uid) IN (SELECT (source_id, instrument_uid) FROM hit)
+        AND x.parcel_uid IS NOT NULL
+      GROUP BY x.source_id, x.instrument_uid
   )
   SELECT h.*,
          EXISTS (SELECT 1 FROM judgments j WHERE j.source_id = h.case_source_id
                  AND j.case_uid = h.case_uid) AS case_has_judgment,
-         (SELECT list(DISTINCT x.parcel_uid ORDER BY x.parcel_uid) FROM instrument_parcels x
-          WHERE x.source_id = h.source_id AND x.instrument_uid = h.instrument_uid
-            AND x.parcel_uid IS NOT NULL) AS mortgage_parcels,
+         hp.mortgage_parcels,
          'name_match_lead' AS match_label
-  FROM hit h
+  FROM hit h LEFT JOIN hp ON hp.source_id = h.source_id
+                        AND hp.instrument_uid = h.instrument_uid
   ORDER BY h.case_filed_on DESC, h.mortgage_ref, h.case_ref, h.lender_ref, h.borrower_ref,
            h.plaintiff_ref, h.defendant_ref

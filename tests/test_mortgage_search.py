@@ -10,7 +10,7 @@ import duckdb
 import pytest
 
 from equity.claim_package import _open_mortgages_on
-from equity.matching import equity
+from equity.matching import equity, release_links
 from equity.mortgage_search import county_sql
 from equity.search_index import connect
 
@@ -127,7 +127,9 @@ def test_match_claims_equity_only_where_searched() -> None:
         "CREATE TABLE debtor_summary AS SELECT DISTINCT debtor_party_id, 100000.0 AS "
         "parcel_value FROM matches UNION ALL SELECT 'none', 100000.0"
     )
-    con.execute(equity.SQL)
+    con.execute(equity.SQL)  # the steps of equity.compute, on these tables
+    release_links.link(con)
+    con.execute(equity.STATUS_SQL)
     rows = con.execute(
         "SELECT debtor_party_id, mortgage_search, mortgages_checked, equity_est, "
         "equity_partial_est FROM temp.debtor_summary"

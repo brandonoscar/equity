@@ -247,3 +247,41 @@ def test_docs_report_lists_every_judgment_source_in_config() -> None:
         "run: uv run python -m equity.judgment_coverage"
     )
     assert "TESTOWNER" not in text
+
+
+def test_counts_only_page_from_row_counts(tmp_path: Path) -> None:
+    """--counts-only: the by-state table and the states with no source come from each
+    source's _counts.json alone; the older run's per-county detail is kept under its date."""
+    from tests.test_lake_sync import FakeBucket, make_store
+
+    bucket = FakeBucket()
+    bucket.objects = {
+        "pa.test.civil_judgments/_counts.json": json.dumps(
+            {"judgment": 10, "judgment_event": 4, "court_case": 10}).encode(),
+        "pa.test.civil_judgments/judgment/00000.parquet": b"J",
+        "ny.test.recorder_index/_counts.json": json.dumps({"instrument": 500}).encode(),
+        "us.fjc.idb.civil_judgments/_counts.json": json.dumps({"judgment": 7}).encode(),
+    }  # fmt: skip
+    srcs = ["ny.test.recorder_index", "pa.test.civil_judgments", "tx.none.judgments",
+            "us.fjc.idb.civil_judgments"]  # fmt: skip
+    counts = jc.fetch_counts(make_store(bucket), srcs)
+    assert counts["tx.none.judgments"] is None and counts["pa.test.civil_judgments"] == {
+        "judgment": 10, "judgment_event": 4, "court_case": 10}  # fmt: skip
+    old = ("# Judgment coverage\n\nfrom the lake (latest refresh 2026-12-09).\n\n## By state\n\n"
+           "## Federal courts by district\n\n| x |\n\n## State and local sources by county\n\n"
+           "| y |\n\n## Judgment sources with nothing in the lake\n\n- z\n\n"
+           "## Every judgment source\n\nz\n")  # fmt: skip
+    page = jc.render_counts(counts, {}, date(2026, 12, 28), "## Endings\n\n| e |",
+                            jc.older_detail(old))  # fmt: skip
+    assert "| PA | 1 | 10 | 4 | 0 | 0 | 0 |" in page
+    assert "| NY | 0 | 0 | 0 | 0 | 1 | 500 |" in page
+    states = page.split("## States with no state or local judgment source loaded (")[1]
+    from equity.coverage import STATES
+
+    assert states.startswith(f"{len(STATES) - 2})") and "TX" in states.split("##")[0]
+    assert "PA" not in states.split("##")[0].split("\n\n", 2)[2]
+    assert "## Judgment sources with nothing in the lake (1)\n" in page
+    assert "# Detail from the full run of 2026-12-09" in page
+    assert "### Federal courts by district" in page and "### State and local" in page
+    assert page.count("## Every judgment source\n") == 1
+    assert page.split("## Every judgment source\n\n")[1].strip() == ", ".join(sorted(srcs))
