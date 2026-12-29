@@ -1334,6 +1334,31 @@ def test_federal_debt_lists_count_whatever_the_state_doc_type_filter(
     assert m == [("s1", "person_name_address")]
 
 
+def test_an_epa_order_match_is_only_ever_for_review(lake: Path, tmp_path: Path) -> None:
+    """EPA's list does not say which penalties were paid: the same name at the same address is
+    confirmed on any other list, a review match on this one, and nothing of it is totalled."""
+    epa = lake / "us.epa.echo.administrative_orders"
+    _write(epa / "address" / "0.parquet", [_addr("ea1", "12 MAIN ST", "10001")])
+    _write(epa / "party" / "0.parquet", [
+        {"party_id": "e1", "raw_name": "JOHN A SMITH", "party_kind": "person",
+         "org_name_norm": None, "address_id": "ea1"}])  # fmt: skip
+    _write(epa / "instrument_party" / "0.parquet", [
+        {"instrument_uid": "epa1", "party_id": "e1", "role": "debtor"}])  # fmt: skip
+    _write(epa / "instrument" / "0.parquet", [
+        {"instrument_uid": "epa1", "source_id": epa.name, "doc_type": "COURT_ORDER",
+         "recorded_on": "2006-05-01", "principal_amount": 50000.0}])  # fmt: skip
+    out = tmp_path / "out"
+    result = run(lake, out, ["zz.debts", epa.name], ["zz.parcels"])
+    found = duckdb.connect().execute(
+        "SELECT debtor_party_id, rule_id, decision FROM "
+        f"'{out.as_posix()}/matches.parquet' WHERE debtor_party_id IN ('d1', 'e1') ORDER BY 1"
+    ).fetchall()  # fmt: skip
+    assert found == [("d1", "person_name_address", "auto"),
+                     ("e1", "person_name_address", "review")]  # fmt: skip
+    kinds = result["open_linked_by_kind"]
+    assert isinstance(kinds, dict) and "administrative_order" not in kinds
+
+
 def test_a_per_source_doc_type_filter_leaves_other_sources_alone(
     lake: Path, tmp_path: Path
 ) -> None:
@@ -2305,7 +2330,9 @@ def test_a_new_surname_at_the_same_address_is_a_review_lead(tmp_path: Path) -> N
     assert m.get("d2") is None
 
 
-def test_two_independent_kinds_of_review_evidence_make_one_strong_link(tmp_path: Path) -> None:
+def test_two_independent_kinds_of_review_evidence_make_one_strong_link(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     """JOHN KING's lien is at 1 OLD RD (he sold it: the deed's seller mails at 5 NEW ST), and
     KING JOHN owns 5 NEW ST in the same ZIP. Name + ZIP (place) and a former address are two
     independent kinds of evidence: one automatic link. ANN LEE has only name + ZIP: review."""
@@ -2355,6 +2382,12 @@ def test_two_independent_kinds_of_review_evidence_make_one_strong_link(tmp_path:
         f"FROM '{out.as_posix()}/matches.parquet'").fetchall()}  # fmt: skip
     assert m["d1"] == ("person_name_zip", "auto", ["former_address", "place"])
     assert m["d2"] == ("person_name_zip", "review", None)
+    # On a list that never says which debts were paid, no evidence lifts the link.
+    monkeypatch.setattr("equity.matching.resolve.REVIEW_ONLY_DEBTS", ["zz.debts"])
+    run(lk, out, ["zz.debts"], ["zz.parcels"], record_owner_sources=["zz.deeds"])
+    assert duckdb.connect().execute(
+        f"SELECT DISTINCT decision, corroborated_by FROM '{out.as_posix()}/matches.parquet'"
+    ).fetchall() == [("review", None)]  # fmt: skip
 
 
 def test_an_estate_reaches_the_deceased_debtor_for_review(tmp_path: Path) -> None:
