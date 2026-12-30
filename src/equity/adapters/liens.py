@@ -267,6 +267,11 @@ Config keys:
                       reference number that numbers each co-obligor)
   first_filled        file apis: {new field: [fields]}: the first of the fields the row fills
                       (after the date rewrites), e.g. the sale date, else the transfer date
+  whole_names         file apis: {new field: {cut, full, more, joins}}: a name column cut at a set
+                      width beside one that repeats it whole on some rows only ('ACME HOLDINGS LL',
+                      'ACME HOLDINGS LLC'): `full` where it begins with `cut`, else `cut`. With
+                      `more`, a column that goes on with the name or holds another owner: added
+                      where `full` repeats the name or is empty and 'name | more' matches `joins`
   value_codes         file apis: {new field: {field, codes: {printed value: code}}}: a printed
                       name turned into the code another layer keys by ('Bath Village' ->
                       '462401'); a value not in codes stops the load, so none is missed
@@ -2756,6 +2761,13 @@ class LienAdapter(Adapter):
                 out[f] = us_short_date(out.get(f), datetime.now(UTC).date())
             for name, fields in (cfg.get("first_filled") or {}).items():
                 out[name] = next((v for v in (out.get(f) for f in fields) if v), None)
+            for name, cols in (cfg.get("whole_names") or {}).items():
+                cut, full = str(out.get(cols["cut"]) or ""), str(out.get(cols["full"]) or "")
+                more, repeats = str(out.get(cols.get("more")) or ""), full.startswith(cut)
+                whole = full if cut and repeats else cut
+                if whole and more and (repeats or not full):
+                    whole += f" {more}" if re.search(cols["joins"], f"{whole} | {more}") else ""
+                out[name] = whole or None
             if split:
                 parts = split_address(out.get(split["field"]), str(split.get("form", "comma")))
                 for k, v in parts.items():
