@@ -1,0 +1,5 @@
+# Stored owner lists no run read before (docs/owner_lists.md): owners, share with a mailing
+# address, and the date the source was last read.
+sources:
+  - ca.butte.parcels  # 95,814 owners, mailing 100%, read 2026-12-14
+  - ca.shasta.parcels  # 94,365 owners, mailing 97%, read 2026-12-14
