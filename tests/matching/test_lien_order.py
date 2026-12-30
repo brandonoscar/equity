@@ -96,6 +96,18 @@ def test_an_older_loan_consolidated_with_the_new_one_is_no_third_lien() -> None:
     assert order([CREDIT_LINE, first, gap], [sub()])["as_subordinated"] == ["m", "b", "a"]
 
 
+def test_giving_way_to_a_consolidated_loan_stands_behind_all_of_it() -> None:
+    # A NY CEMA: one loan recorded as two papers (debt "D"), the earlier then the later. The older
+    # lien gives way; whichever paper the subordination cites, it stands behind the WHOLE loan, not
+    # between its papers.
+    older = lien("g", "2019-01-01", OLD)
+    early = lien("t1", "2020-01-01", NEW, debt="D")
+    late = lien("t2", "2020-06-01", NEW, debt="D")
+    for cites in (("t1",), ("t2",), ("t1", "t2"), ()):
+        o = order([older, early, late], [sub(cites=cites)])
+        assert o["as_subordinated"] == ["t1", "t2", "g"], cites
+
+
 def test_a_paid_lien_gives_its_place_back() -> None:
     paid = lien("b", "2020-03-05", NEW, open=False, closed_on=date(2023, 1, 1))
     o = order([CREDIT_LINE, paid], [sub()])
