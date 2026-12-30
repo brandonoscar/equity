@@ -28,49 +28,56 @@ Merging rewrites stored data, so it needs its own yes.
 
 | Part | Time | Cost |
 |---|---|---|
-| Pull the shared index (33.6 GB) | 19 minutes, measured 2026-12-24 | $3.02 past the plan's 250 GB a month |
-| Fetch and index the 62 sources (4.05 GB) | 6.5 to 10 hours; steps 1 and 2 alone, 1 to 1.5 hours | $0.36 past the allowance |
-| Work out the stored tables (`compact`) | 2.5 to 4 hours (estimate: it has not been timed whole) | none |
+| Pull the shared index (33.6 GB) and work out its stored tables | about 2.5 hours (`docs/search.md`; the download is 19 minutes of it) | $3.02 past the plan's 250 GB a month |
+| Fetch and index the 62 sources (4.05 GB) | 6.5 to 10 hours; steps 1 and 2 alone, 1 to 1.5 hours | $0.36; steps 1 and 2 alone, $0.11 |
+| Work out the stored tables again (`compact`) | 2.5 to 4 hours (estimate: not timed whole) | none |
 | Publish beside the old copy | not measured; uploads are not billed | $0.72 a month while both are kept |
+| Pull once more, to check what was published | about 2.5 hours | $3.02 |
 
-- **Steps 1 and 2 only:** about 4 to 6 hours and $3.13 once, then $0.72 a month.
-- **All three:** about 9 to 14 hours and $3.38 once, then $0.72 a month.
-- **Disk:** the index is 57 GB before the load and about 2 GB more after. The machine needs well over
-  100 GB: sorting the largest table takes a second copy of it.
-- The machine itself is not priced.
+- **Steps 1 and 2 only:** about 9 to 11 hours of machine time and $6.16 once, then $0.72 a month.
+- **All three:** about 14 to 19 hours and $6.41 once, then $0.72 a month.
+- **Disk:** about 200 GB (estimate). The index is 57 GB before the load and about 2 GB more after,
+  sorting its largest table takes a second copy of that table, the parts kept for reuse are 34 GB,
+  and the check at the end is a second index. A cloud session has about 60 GB, so it cannot do this.
+- The machine itself is not priced. Costs are list prices past the monthly allowance: inside it the
+  downloads cost nothing.
 
 ## Steps
 
-1. Save the list everything depends on: download `_search_index/manifest.json` (a small file) and
-   keep it. It is how the load is undone.
-2. `uv run python -m equity.search_index pull --cache data/search_index_parts`
+0. Merge PR 415 first: without it the build does not read the courts' endings, and paid judgments
+   are listed as open. The fix that gives each debtor of a group filing their own judgment should be
+   in too. Otherwise `compact` has to be run and published again.
+1. `uv run python -m equity.search_index pull --cache data/search_index_parts`
+2. `cp data/search_index.manifest.json <somewhere safe>`: the list the load is undone with. The
+   export writes over the first one.
 3. `uv run python -m equity.search_index build --remote --workers 6 --only <the sources of a step>`.
    Never plain `build` or `refresh`: they would load all 3,007 missing sources. Until 2026-12-30
    `--only` did not hold for supplements either, and one 2.6 MB source started a download of
    everything; `tests/test_index_only.py` now covers it.
-4. Name in the same `--only` list the sources already in the index that hold court endings, so that
-   `judgment_events` is filled for them too.
-5. `uv run python -m equity.search_index compact`
-6. Check, before anything is shared:
+4. `uv run python -m equity.search_index compact`. It has run out of disk with 11 GB free
+   (`bankruptcy_facts`).
+5. Check, before anything is shared:
    - each source's judgments, cases and names equal the stored counts;
    - ten judgments picked at random from each of ten sources are found by name, with the right
      amount and date;
    - no table has lost rows.
-7. **Stop. Ask the owner.** Then `export`. It writes a folder of its own and switches the manifest last.
-8. Pull once into a new folder and repeat the ten lookups.
+6. **Stop. Ask the owner.** Then `export`. It writes a folder of its own and switches the manifest last.
+7. `uv run python -m equity.search_index --db data/check.duckdb pull` and repeat the ten lookups.
+   Without `--db` it would replace the index just built.
 
 ## How to undo it
 
 - **Before the export:** nothing shared has changed. Delete the local file.
-- **After it:** put the saved `manifest.json` back. The old parts are never overwritten or deleted, so
-  the next `pull` gets the old index whole. This also needs the owner's yes. It has not been
-  rehearsed.
+- **After it:** put the manifest saved in step 2 back. The old parts are never overwritten or
+  deleted, so the next `pull` gets the old index whole. No command does this yet: it is one upload,
+  `store.upload("_search_index/manifest.json", <the saved file>)` on the store that
+  `config/index_store.yaml` names. It needs the owner's yes, and it has not been rehearsed.
 - Delete neither copy until the new one has been in use for a while: that is what the $0.72 a month
   buys.
 
 ## Tried on a few sources
 
-Each was built into a small index of its own (`equity.county_index`) and compared with storage.
+Each was built into a small index of its own (`equity.county_index`, PR 457) and compared with storage.
 
 | Source | Compared | Result |
 |---|---|---|

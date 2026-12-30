@@ -65,3 +65,9 @@ def test_a_limited_build_reads_only_what_was_asked(
     db = tmp_path / "s.duckdb"
     search_index.main(["--db", str(db), "build", "--lake", str(stored), *limits])
     assert _built(db) == (sources, sources, states)
+
+
+@pytest.mark.parametrize("flag", ["--only", "--states"])
+def test_an_empty_list_is_an_error_not_everything(tmp_path: Path, flag: str) -> None:
+    with pytest.raises(SystemExit):
+        search_index.main(["--db", str(tmp_path / "s.duckdb"), "build", flag])

@@ -1511,7 +1511,7 @@ def index_matcher(
 ) -> list[str]:  # fmt: skip
     """Load each state's matcher output (or just that of `states`) into m_* tables (replacing
     that state's rows) when its files changed. Returns the states loaded."""
-    want = {s.upper() for s in states} if states else None
+    want = {s.upper() for s in states} if states is not None else None
     known = dict(con.execute("SELECT state, version FROM matcher_runs").fetchall())
     done = []
     for state, files in source.derived().items():
@@ -3522,8 +3522,9 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     b = sub.add_parser("build")
     b.add_argument("--lake", type=Path, default=LAKE)
     b.add_argument("--remote", action="store_true", help="read Parquet from object storage")
-    b.add_argument("--only", nargs="*")
-    b.add_argument("--states", nargs="*")
+    # (one at least: a list that came out empty must not mean everything in storage)
+    b.add_argument("--only", nargs="+")
+    b.add_argument("--states", nargs="+")
     b.add_argument("--force", action="store_true")
     b.add_argument("--workers", type=int, default=8, help="sources fetched at once")
     c = sub.add_parser("compact")
