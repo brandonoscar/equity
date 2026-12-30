@@ -285,11 +285,13 @@ def build(source_id: str, raw_dir: Path = DATA / "raw", lake: Path | None = None
     with partitions left ends in PartitionsLeft and writes no _counts.json, so it is never
     taken for a finished source, and the next build asks for them again."""
     from equity.adapters.registry import by_source_id
+    from equity.extend import resume
     from equity.ingest import partitions, run
 
     refuse_paused(source_id)
     WORK.mkdir(parents=True, exist_ok=True)
     out = (lake or LAKE) / source_id
+    resume(out)  # new days that a stopped `refresh finish` had begun to put in place
     done_dir = out / "_parts"
     done_dir.mkdir(parents=True, exist_ok=True)
     adapter = by_source_id(source_id)()
@@ -391,7 +393,10 @@ def build_reread(source_id: str) -> None:
 
     aside = reread_folder(LAKE, source_id)
     if (aside / "_plan.json").exists() and not (aside / "_counts.json").exists():
-        build(source_id, aside.parent / "_raw", aside.parent)
+        try:
+            build(source_id, aside.parent / "_raw", aside.parent)
+        except PartitionsLeft as e:  # `finish` compares the others, and counts these
+            print(f"second reading: {e}", file=sys.stderr)
 
 
 # Rows of one table that note_repeats compares: a hosted runner has 16 GB of memory.

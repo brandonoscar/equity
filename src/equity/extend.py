@@ -11,8 +11,9 @@ week would take days a county, so a refresh in mode `extend` (equity.refresh, re
           the day after it ended.
   build   equity.lake.build reads the new partitions, then the re-read (below).
   finish  the source is accepted with the new parts that were read. A new day that failed is
-          left out of the plan, and is new again at the next run. Until then storage keeps the
-          finished source as it was.
+          left out of the plan, and is new again at the next run; the refresh record names it
+          (`left`), so that "checked through" stops the day before it (`read_to`). Until then
+          storage keeps the finished source as it was.
 
 Counties also index late, correct a record, or take one off. So the partitions that end in the
 last `reread_days` of the finished plan are read a second time, to data/reread/<source>, and
@@ -21,9 +22,9 @@ aside in <source>/_reread/<time>/<table>.parquet, and <source>/_reread/<time>.js
 lists the keys that are gone. Nothing reads that folder yet. A re-read that finds the same as the
 last one writes nothing.
 
-Only plans made of dated windows can be extended (`extension` says why not otherwise). A window
-still open on the day it is read (this year, this month) would never be read to its end, so such a
-source is refused.
+Only plans made of dated windows can be extended (`extension` says why not otherwise). A day is
+read once it is over in the county (`today_in`). A finished window that may have been open
+when it was read (this month) was never read to its end, so such a source is refused.
 """
 
 from __future__ import annotations
@@ -35,7 +36,7 @@ import shutil
 from collections import defaultdict
 from collections.abc import Iterable
 from dataclasses import dataclass
-from datetime import date, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from itertools import pairwise
 from pathlib import Path
 from typing import Any
@@ -45,6 +46,7 @@ import duckdb
 from equity.lake_sync import (
     COUNTS,
     PLAN,
+    REFRESHED,
     UNACCEPTED,
     Store,
     download_all,
@@ -58,6 +60,7 @@ MODE = "extend"
 DAY = re.compile(r"\d{4}-\d\d-\d\d")
 MONTH = re.compile(r"\d{4}-\d\d")
 ONE_DAY = timedelta(days=1)
+A_MONTH = timedelta(days=31)
 # New partitions with no document at all are refused when the parts before them say there should
 # have been this many: the site answered, but not with its index.
 EXPECTED = 20
@@ -111,16 +114,16 @@ def windows(plan: list[dict[str, str]]) -> list[Window] | str:
         if kinds != [("day",), ("month",)]:
             return f"its partitions are cut in more than one way: {kinds}"
     ranged = [w for w in out if len(w.keys) == 2]
-    if not ranged:
-        return out
+    if not ranged or any(w.first == w.last for w in ranged):
+        return out  # from a day to the same day: `to` is the last day read
     by_rest: dict[tuple[tuple[str, str], ...], list[Window]] = defaultdict(list)
     for w in ranged:
         by_rest[w.rest].append(w)
     touch = apart = 0
     for group in by_rest.values():
-        group.sort(key=lambda w: w.first)
+        group.sort(key=lambda w: (w.first, w.last))
         for a, b in pairwise(group):
-            touch += b.first == a.last
+            touch += b.first == a.last and b.first > a.first  # not one window in two plans
             apart += b.first == a.last + ONE_DAY
     if touch and apart:
         return "some windows share a day with the next one and others do not"
@@ -147,17 +150,30 @@ class Extension:
     refused: str = ""  # why this source cannot be kept up to date this way
 
 
-def extension(old: list[dict[str, str]], fresh: list[dict[str, str]], today: date) -> Extension:
+def today_in(source_id: str, now: datetime) -> date:
+    """The day it is in the source's county: the days before it are over there. At 00:47 UTC, when
+    one of the daily runs starts, it is still the day before in Ohio. By Pacific standard time, the
+    latest of the lower 48 states, or that of the Aleutians and Hawaii."""
+    hours = 10 if source_id.startswith(("hi.", "ak.")) else 8
+    return (now.astimezone(UTC) - timedelta(hours=hours)).date()
+
+
+def extension(old: list[dict[str, str]], fresh: list[dict[str, str]], today: date,
+              read: date | None = None) -> Extension:  # fmt: skip
     """The partitions to add to a finished plan so that it covers what the adapter plans today.
-    Days before the first finished one are not added: a longer history is a new load."""
+    Days before the first finished one are not added: a longer history is a new load. Of the new
+    ones only what is over before `today` (today_in). `read` is the day of the last
+    extension: what ended before it was read whole."""
     if not old:
         return Extension([], "it has no finished plan")
     both = windows([*old, *[p for p in fresh if p not in old]])
     if isinstance(both, str):
         return Extension([], both)
     known, wanted = both[: len(old)], both[len(old) :]
-    if open_ones := [w for w in [*known, *wanted] if w.last >= today]:
-        return Extension([], f"{params_of(open_ones[0])} was not over yet when it was read")
+    if open_ones := [w for w in known if w.last >= today or (
+            w.keys == ("month",) and w.last >= (read or today - A_MONTH))]:  # fmt: skip
+        return Extension([], f"{params_of(open_ones[0])} was not over yet when it was read, "
+                             "or that cannot be told")  # fmt: skip
     covered: dict[tuple[tuple[str, str], ...], set[date]] = defaultdict(set)
     for w in known:
         covered[w.rest].update(_days(w))
@@ -166,7 +182,9 @@ def extension(old: list[dict[str, str]], fresh: list[dict[str, str]], today: dat
         if w.rest not in covered:
             return Extension([], f"{params_of(w)} is of a kind the finished plan does not have")
         start = min(covered[w.rest])
-        todo = [d for d in _days(w) if d not in covered[w.rest] and d >= start]
+        if w.last >= today and w.keys == ("month",):
+            continue
+        todo = [d for d in _days(w) if d not in covered[w.rest] and start <= d < today]
         for first, last in _runs(todo):
             if (first, last) != (w.first, w.last) and w.keys == ("month",):
                 return Extension([], f"{params_of(w)} is partly read, and cannot be cut by days")
@@ -234,13 +252,18 @@ def start(source_id: str, lake: Path, fresh: list[dict[str, str]], now: datetime
     """Add the new days to a finished source's plan. The caller (refresh.start) has kept its
     counts. Raises when the plan is not one that can be extended."""
     src = lake / source_id
+    resume(src)
     aside = reread_folder(lake, source_id)
     shutil.rmtree(aside, ignore_errors=True)
     old = json.loads((src / PLAN).read_text()) if (src / PLAN).exists() else []
     unread = [i for i in range(len(old)) if not (src / "_parts" / f"{i:05d}.json").exists()]
     if unread:  # the build would read them again
         raise RuntimeError(f"{len(unread)} finished parts have no marker here, first {unread[0]}")
-    found = extension(old, fresh, now.date())
+    rec = json.loads((src / REFRESHED).read_text()) if (src / REFRESHED).exists() else {}
+    read = (
+        today_in(source_id, datetime.fromisoformat(rec["at"])) if rec.get("mode") == MODE else None
+    )
+    found = extension(old, fresh, today_in(source_id, now), read)
     if found.refused:
         raise RuntimeError(f"cannot be kept up to date by adding days: {found.refused}")
     if not found.new:
@@ -284,10 +307,17 @@ def is_extending(src: Path) -> int | None:
     return int(note["parts"]) if isinstance(note, dict) and note.get("mode") == MODE else None
 
 
-def settle(src: Path) -> tuple[str, str] | None:
+@dataclass(frozen=True)
+class Settled:
+    left: list[dict[str, str]]  # the new days that were not read
+    refused: tuple[str, str] | None = None  # (reason, detail) when nothing can be kept
+
+
+def settle(src: Path) -> Settled | None:
     """Keep the new parts that were read and drop the days that were not from the plan, so the
-    source is finished again. Returns (reason, detail) when nothing can be kept: the source is
-    then as it was before the run, and any new parts are set aside."""
+    source is finished again. When it says `refused`, the source is as it was before the run,
+    and any new parts are set aside. None when no extension is under way here."""
+    resume(src)
     old = is_extending(src)
     if old is None:
         return None
@@ -299,35 +329,90 @@ def settle(src: Path) -> tuple[str, str] | None:
         no = ("build not finished", "no new partition was planned")
     elif not read:
         no = ("build not finished", f"0 of {len(plan) - old} new partitions built")
-    elif (usual := _expected(src, old, len(read))) >= EXPECTED and _rows(src, read) == 0:
-        no = ("empty", f"{len(read)} new partitions have no document; about {usual:.0f} expected")
+    elif _rows(src, read) == 0:
+        if (usual := _expected(src, plan[:old], len(read))) >= EXPECTED:
+            no = ("empty", f"{len(read)} new partitions have no document; "
+                           f"about {usual:.0f} expected")  # fmt: skip
+        elif gone := _nothing_twice(src):
+            no = ("empty", f"{len(read)} new partitions have no document, nor have the finished "
+                           f"ones read again, which had {gone}")  # fmt: skip
     if no is not None:
         files = [p for i in read for t in _tables(src) for p in _files(src, t, i)]
         if files := files + [src / "_parts" / f"{i:05d}.json" for i in read]:
             set_aside(src, files)
         read = []
-    for new, i in enumerate(read, start=old):
-        if new != i:  # none of these is stored yet, so their numbers are free to change
-            for p in [p for t in _tables(src) for p in _files(src, t, i)]:
-                p.rename(p.with_name(f"{new:05d}{p.name[5:]}"))
-            (src / "_parts" / f"{i:05d}.json").rename(src / "_parts" / f"{new:05d}.json")
-    for p in [p for i in range(old + len(read), len(plan)) for t in _tables(src)
-              for p in _files(src, t, i)]:  # fmt: skip
-        p.unlink()  # a part whose reading stopped half way
-    write_whole(src / PLAN, json.dumps([*plan[:old], *(plan[i] for i in read)], indent=1))
-    counts: dict[str, int] = {}
-    for n in range(old + len(read)):
-        for t, rows in json.loads((src / "_parts" / f"{n:05d}.json").read_text())["counts"].items():
-            counts[t] = counts.get(t, 0) + rows
-    # What this build left unread is no longer in the plan: it is not missing from the source.
-    (src / "_quality" / "left.json").unlink(missing_ok=True)
-    write_whole(src / COUNTS, json.dumps(counts, indent=2, sort_keys=True))
+    _stage(src, old, read, [*plan[:old], *(plan[i] for i in read)])
+    resume(src)
     if left and no is None:
         print(f"{src.name}: {len(left)} new partitions were not read, first {left[0]}; they are "
               "new again at the next run", flush=True)  # fmt: skip
     if no is not None:
         (src / UNACCEPTED).unlink()  # what is here is what storage has
-    return no
+    return Settled(left, no)
+
+
+def _stage(src: Path, old: int, read: list[int], plan: list[dict[str, str]]) -> None:
+    """Copy the new parts that were read, under the numbers they are to have, beside the lake. The
+    plan is written last: with it there, `resume` puts them in place, as often as it takes.
+    (Renamed in place, a day's file could be left under the next day's number.)"""
+    stage = _stage_of(src)
+    shutil.rmtree(stage, ignore_errors=True)
+    stage.mkdir(parents=True)
+    for new, i in enumerate(read, start=old):
+        marker = src / "_parts" / f"{i:05d}.json"
+        for p in [marker, *(p for t in _tables(src) for p in _files(src, t, i))]:
+            to = stage / p.parent.name / f"{new:05d}{p.name[5:]}"
+            to.parent.mkdir(exist_ok=True)
+            shutil.copy2(p, to)
+    write_whole(stage / "_first_new", str(old))
+    write_whole(stage / PLAN, json.dumps(plan, indent=1))
+
+
+def _stage_of(src: Path) -> Path:
+    return src.parent.parent / "settle" / src.name
+
+
+def resume(src: Path) -> None:
+    """Put staged parts in place and finish the source's plan and counts. Safe to stop anywhere
+    and to run again; nothing is done when nothing is staged."""
+    stage = _stage_of(src)
+    if not (stage / PLAN).exists():
+        return
+    old = int((stage / "_first_new").read_text())
+    plan = json.loads((stage / PLAN).read_text())
+    staged = {p.relative_to(stage) for p in stage.glob("*/*")}
+    for rel in sorted(staged):
+        (src / rel.parent).mkdir(exist_ok=True)
+        whole = (src / rel).with_suffix(".tmp")
+        shutil.copy2(stage / rel, whole)
+        whole.replace(src / rel)
+    for folder in ("_parts", *_tables(src)):
+        for p in sorted((src / folder).iterdir()):  # the old numbers, and parts read half way
+            number = re.match(r"\d{5}(?=[._])", p.name)
+            if number and int(number[0]) >= old and p.relative_to(src) not in staged:
+                p.unlink()
+    write_whole(src / PLAN, json.dumps(plan, indent=1))
+    counts: dict[str, int] = {}
+    for n in range(len(plan)):
+        for t, rows in json.loads((src / "_parts" / f"{n:05d}.json").read_text())["counts"].items():
+            counts[t] = counts.get(t, 0) + rows
+    # What this build left unread is no longer in the plan: it is not missing from the source.
+    (src / "_quality" / "left.json").unlink(missing_ok=True)
+    write_whole(src / COUNTS, json.dumps(counts, indent=2, sort_keys=True))
+    (stage / PLAN).unlink()
+    shutil.rmtree(stage, ignore_errors=True)
+
+
+def read_to(plan: list[dict[str, str]], left: list[dict[str, str]]) -> date | None:
+    """The last day up to which an extended source has been read: the last one of its plan, or
+    the day before the first one that failed. None when the plan's days cannot be told."""
+    found = windows([*plan, *left])
+    if isinstance(found, str) or not found:
+        return None
+    last: dict[tuple[tuple[str, str], ...], date] = {}
+    for w in found[: len(plan)]:
+        last[w.rest] = max(w.last, last.get(w.rest, w.last))
+    return min([*last.values(), *(w.first - ONE_DAY for w in found[len(plan) :])])
 
 
 def _tables(src: Path) -> list[str]:
@@ -343,21 +428,51 @@ def _rows(src: Path, parts: Iterable[int]) -> int:
     return sum(_marker_rows(src, i) for i in parts)
 
 
-def _expected(src: Path, old: int, new: int) -> float:
-    before = range(max(0, old - LOOK_BACK), old)
-    return _rows(src, before) / len(before) * new if len(before) else 0.0
+def _expected(src: Path, finished: list[dict[str, str]], new: int) -> float:
+    """The documents this many new partitions usually have, going by the newest finished ones
+    (some plans list the newest first)."""
+    found = windows(finished)
+    if isinstance(found, str) or not found:
+        return 0.0
+    newest = sorted(range(len(found)), key=lambda i: found[i].last)[-LOOK_BACK:]
+    return _rows(src, newest) / len(newest) * new
+
+
+def _nothing_twice(src: Path) -> int:
+    """The documents that the finished parts read again had, when the second reading found none at
+    all: the site answers, but not with its index. 0 when it found some, or read none."""
+    aside = reread_folder(src.parent, src.name)
+    pairs = _read_again(aside)
+    return 0 if _rows(aside, [n for n, _ in pairs]) else _rows(src, [i for _, i in pairs])
+
+
+def _read_again(aside: Path) -> list[tuple[int, int]]:
+    """(its number in the second reading, its number in the source) of each part read again."""
+    if not (aside / "_of.json").exists():
+        return []
+    of: list[int] = json.loads((aside / "_of.json").read_text())
+    return [(n, i) for n, i in enumerate(of) if (aside / "_parts" / f"{n:05d}.json").exists()]
 
 
 # The second reading -------------------------------------------------------------------------------
 
 
 def compare(src: Path, aside: Path, at: str) -> dict[str, Any] | None:
-    """Compare a finished second reading with the stored parts it read again, and set the
-    difference aside under src/_reread. None when there is no finished second reading."""
-    if not (aside / COUNTS).exists():
+    """Compare the second reading with the stored parts it read again, and set the difference
+    aside under src/_reread. A part that could not be read again is not compared, and counted
+    (`not_read`). None when no second reading was asked for."""
+    if not (aside / "_of.json").exists():
         return None
-    numbers = json.loads((aside / "_of.json").read_text())
-    plan = json.loads((aside / PLAN).read_text())
+    pairs = _read_again(aside)
+    asked = json.loads((aside / PLAN).read_text())
+    not_read = len(asked) - len(pairs)
+    if not_read:
+        print(f"{src.name}: {not_read} of {len(asked)} finished partitions could not be read a "
+              "second time and were not compared", flush=True)  # fmt: skip
+    if not pairs:
+        return {"at": at, "partitions": [], "tables": {}, "not_read": not_read}
+    numbers = [i for _, i in pairs]
+    plan = [asked[n] for n, _ in pairs]
     tables = sorted(t for t in {*_tables(src), *_tables(aside)}
                     if t in FACT_TABLES and t != "data_issue")  # fmt: skip
     con = duckdb.connect()
@@ -366,7 +481,9 @@ def compare(src: Path, aside: Path, at: str) -> dict[str, Any] | None:
         for table in tables:
             key = ["source_id", *FACT_TABLES[table].domain_key]
             ours = _read(con, "was", [p for i in numbers for p in _files(src, table, i)], key)
-            theirs = _read(con, "again", sorted((aside / table).glob("*.parquet")), key)
+            theirs = _read(
+                con, "again", [p for n, _ in pairs for p in _files(aside, table, n)], key
+            )
             if not ours and not theirs:
                 continue
             on = " AND ".join(f"w.{c} IS NOT DISTINCT FROM a.{c}" for c in key)
@@ -385,7 +502,8 @@ def compare(src: Path, aside: Path, at: str) -> dict[str, Any] | None:
             con.execute(f"CREATE TABLE out_{table} AS {differ} "
                         "AND w.fact_hash = a.fact_hash) ORDER BY ALL")  # fmt: skip
         found = _fingerprint(con, report)
-        result = {"at": at, "partitions": plan, "tables": report, "digest": found}
+        result = {"at": at, "partitions": plan, "tables": report, "digest": found,
+                  "not_read": not_read}  # fmt: skip
         last = max((src / REREAD).glob("*.json"), default=None)
         if last is not None and json.loads(last.read_text())["digest"] == found:
             return {**result, "same_as": last.stem}

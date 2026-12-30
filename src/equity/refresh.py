@@ -472,9 +472,10 @@ def finish(source_id: str, lake: Path, now: datetime, rule: Rule) -> dict[str, A
         record_failure(src, now, "not started", (src / START_FAILED).read_text().strip())
         return None
     reread: dict[str, Any] | None = None
-    if _is_extending(rule, src):
-        if (why := extend.settle(src)) is not None:
-            record_failure(src, now, *why)
+    settled: extend.Settled | None = None
+    if rule.mode == extend.MODE and (settled := extend.settle(src)) is not None:
+        if settled.refused is not None:
+            record_failure(src, now, *settled.refused)
             (src / BEFORE).unlink(missing_ok=True)  # the source is as it was: nothing to compare
             return None
         reread = extend.compare(src, extend.reread_folder(lake, source_id),
@@ -522,6 +523,10 @@ def finish(source_id: str, lake: Path, now: datetime, rule: Rule) -> dict[str, A
     if reread is not None:
         record["reread"] = {t: {k: n for k, n in found.items() if k != "gone_keys"}
                             for t, found in reread["tables"].items()}  # fmt: skip
+        if reread["not_read"]:
+            record["reread"]["not_read"] = reread["not_read"]
+    if settled is not None and settled.left:
+        record["left"] = settled.left  # source_dates: read only up to the day before these
     if (src / BEFORE).exists():
         was = json.loads((src / BEFORE).read_text())
         record["previous"] = {"at": was.get("at"), "counts": was["counts"]}

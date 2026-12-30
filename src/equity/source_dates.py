@@ -10,6 +10,8 @@ The date comes from the source's stored state, never from the newest record in i
 county and a county nobody read look the same there):
   a source read day by day (each part names its day): the day before the first day still unread,
       or the last day of its plan
+  a source kept up to date by adding days (equity.extend): the last day of its plan, or the day
+      before the first one the site could not answer
   a source rebuilt or polled on a schedule: its last accepted refresh, or its newest poll
   anything else was loaded once: the day its first or last part was fetched, the earlier one
 
@@ -28,6 +30,7 @@ from tempfile import TemporaryDirectory
 
 import duckdb
 
+from equity import extend
 from equity.lake_sync import BUNDLE, Store
 
 LAKE = Path("data") / "lake"
@@ -110,6 +113,10 @@ def read_through(state: Mapping[str, str], since: date) -> date | None:
     plan: list[dict[str, str]] = json.loads(state.get("_plan.json") or "[]")
     done = {k.removeprefix("_parts/").removesuffix(".json") for k in state
             if k.startswith("_parts/")}  # fmt: skip
+    refresh = json.loads(state.get("_refreshed.json") or "{}")
+    if refresh.get("mode") == extend.MODE:  # its date is that of the run, not of the days read
+        return extend.read_to([p for i, p in enumerate(plan) if f"{i:05d}" in done],
+                              refresh.get("left") or [])  # fmt: skip
     if plan and all("day" in p for p in plan):
         days = {date.fromisoformat(p["day"]): f"{i:05d}" in done for i, p in enumerate(plan)}
         unread = [d for d, read in days.items() if not read and d >= since]
