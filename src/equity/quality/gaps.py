@@ -12,7 +12,8 @@ of RUN quiet periods or more is reported. A run that lasts to the newest period 
 going": the office may have stopped publishing, or judgments on new cases are yet to be entered.
 What came before a source's first busy periods is not reported: older records are often few.
 
-A run is a suspicion until one of its days is read again. Nothing in storage is changed. The build
+A run is a suspicion until one of its days is read again. Nothing in storage is changed. A build
+that finishes prints its source's gaps as quality warnings (note_gaps). The build
 records are kept in --out, and one already there is not downloaded again.
 """
 
@@ -115,6 +116,21 @@ def of_source(source_id: str, bundle: Mapping[str, str]) -> list[Gap]:
         unit, found = periods((a, b, c.get(table, 0)) for (a, b), c in dated)
         out += gaps(source_id, table, unit, found)
     return out
+
+
+def note_gaps(out: Path) -> list[Gap]:
+    """Log the gaps of a source just built in `out`: every day was read, so nothing else says it."""
+    marks = {f"_parts/{p.name}": p.read_text() for p in (out / "_parts").glob("*.json")}
+    found = of_source(out.name, marks)
+    for g in found:
+        end = " (to the newest day read)" if g.going else ""
+        print(
+            f"quality warning {out.name}: {g.first} to {g.last} hold {g.held:,} {g.table} records, "
+            f"about {g.missing:,} fewer than usual{end}: "
+            "read one of these days again",
+            flush=True,
+        )
+    return found
 
 
 def report(found: Iterable[Gap]) -> str:

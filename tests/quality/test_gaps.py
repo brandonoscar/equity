@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import inspect
 import json
 from collections.abc import Callable
 from datetime import date, timedelta
@@ -122,3 +123,22 @@ def test_the_command_reads_what_is_stored_once(
     assert gaps.main(["xx.a", "--out", str(tmp_path)]) == 0
     assert sorted(asked) == ["xx.a/_state.json", "xx.gone/_state.json"]
     assert gaps.main(["--offline", "--out", str(tmp_path)]) == 0
+
+
+def test_a_finished_build_says_its_gaps(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    parts = tmp_path / "xx.a" / "_parts"
+    parts.mkdir(parents=True)
+    for name, mark in bundle(between(date(2024, 7, 1), date(2024, 8, 25))).items():
+        if name.startswith("_parts/"):
+            (tmp_path / "xx.a" / name).write_text(mark)
+    assert len(gaps.note_gaps(tmp_path / "xx.a")) == 1
+    assert capsys.readouterr().out == (
+        "quality warning xx.a: 2024-07-01 to 2024-08-25 hold 0 instrument records, about 800 "
+        "fewer than usual: read one of these days again\n"
+    )
+
+
+def test_the_loader_looks_for_gaps_when_a_build_finishes() -> None:
+    from equity import lake
+
+    assert "note_gaps(out)" in inspect.getsource(lake.build)
