@@ -50,8 +50,12 @@ was dropped because its folder is gone, below), when a source has none of its ro
 table has over 5% fewer rows; `--accept-losses` overrides, on the owner's word. `pull` checks each
 part's SHA-256 (a damaged one is downloaded once more, then refused) and each table's row count.
 `refresh` stops when the shared index cannot be read, where it used to build a new one from
-scratch. A checkout from before 2026-12-28 cannot pull an export in a folder: it stops at the
-first part, and its index is left as it was.
+scratch. Parts are named by their content (`data_0-<hash>.parquet`), so a checkout from before
+2026-12-28 cannot pull an export in a folder: it stops at the first part, and its index is left as
+it was. Just before the manifest is switched it is read again: an export another machine finished
+meanwhile is not replaced by one that lacks what it has. When an export is refused or cut off,
+`refresh` notes it beside the index (`data/search_index.unshared`) and tries again next time,
+returning 1 until the changes are shared.
 
 **How long a pull takes** (the 2026-11-28 export, 4 CPUs, 16 GB of memory, 2026-12-24): 19
 minutes to download and load 33.6 GB of Parquet (845 parts), then the stored tables, which the
