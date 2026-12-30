@@ -81,3 +81,41 @@ KY gains nothing yet. `ky.jefferson.tax_sale_bills` carries 14-digit parcel ids 
 `ky.jefferson.parcels` 12-digit ones, so no parcel joins, and by name its debtors match no
 owner under the matcher's rules. Turning `parcel_on_lien` on for KY adds 7,925 auto matches,
 but all from lists KY already read, so it is left for the matcher's owners to decide.
+
+## Recount 2026-12-29 (search session)
+
+Re-derived the unread set from the committed config, not from a saved list. Method: take every
+`tax_delinquency` and `tax_lien` source in `config/debt_kinds.yaml` (652), subtract every source
+any run already reads — the 852 debtor sources hand-listed in `STATES`
+(`src/equity/matching/resolve.py`) plus the 161 entries in `config/match_sources/debtors/` (PRs
+338, 361, 391, all in this branch's base) — leaving **17** stored tax lists that no run reads. The
+load state of each was read from the lake's stored bundle (a finished load), and a run was chosen
+with the same rule as above, counting the owner lists PR 353 adds as well as those already in
+`STATES`.
+
+Result: of the 17, **one is connectable and is added here** — `nm.valencia.tax_auction` (69 debts,
+all `TAX_LIEN_STATE`, all name a debtor, all tied to a parcel), to NM, whose run already reads
+`nm.valencia.parcels`. The other **16 have no owner list for their county**, even with PR 353's
+owner lists counted, so a debtor there could match only by parcel id or by name statewide; they
+wait for that county's owner list. They are the 15 already listed under "Left out" above, plus
+`ok.county_treasurers.tax_resale` (stored since).
+
+None of the 17 is among the 55 source ids paused on their site's terms by PRs 371, 376, 405, 406,
+408 and 409 (PR 367 adds a source; it pauses none).
+
+This count (17 unread, 1 connectable) **differs from a 92-list / 88,518-debt figure reported
+elsewhere**. Against the current committed config almost every stored tax list is already read: the
+92 most likely counted PR 376's 111 newly registered lists (not in this branch, and PR 376 itself
+pauses a subset of them on their terms) and/or predated the growth of the `STATES` debtor lists.
+Connecting PR 376's lists is a separate step that needs PR 376 merged first.
+
+### Before and after (2026-12-29, stored data, NM scoped to Valencia owners)
+
+| Run (scope) | Debtor parties | Matches before | After | New | Lost |
+|---|---|---|---|---|---|
+| NM / `nm.valencia.parcels` | 0 → 69 | 0 | 6 (1 auto, 5 review) | 6 | 0 |
+
+Owner parties unchanged at 9,320. NM's only prior debtor source, `nm.ptd.tax_auctions`, is stored
+with no records, so NM had no debtor matches before; adding `nm.valencia.tax_auction` is purely
+additive — it adds debtors and matches and removes none, as adding any debtor source must, since
+the matcher unions debtor sources and leaves the owners and the other debtors untouched.
