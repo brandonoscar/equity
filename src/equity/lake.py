@@ -715,8 +715,19 @@ def note_refusal(source_id: str, error: Exception, lake: Path) -> None:
     print(f"stopped {source_id}: the site refused; not tried again", flush=True)
 
 
+def is_court_feed(source_id: str) -> bool:
+    """A federal court's RSS feed. It lists about one day of filings: what no run reads in that
+    time is gone, while every other source still has it tomorrow."""
+    return source_id.endswith(".rss")
+
+
 def plan(source_ids: list[str]) -> list[str]:
+    """The order to build in: court feeds, then by PRIORITY. A feed takes seconds and a slow list
+    hours, so four lists started first left 103 of 104 feeds unread (2026-12-30)."""
+
     def rank(sid: str) -> tuple[int, str]:
+        if is_court_feed(sid):
+            return -1, sid
         for i, prefix in enumerate(PRIORITY):
             if sid.startswith(prefix):
                 return i, sid

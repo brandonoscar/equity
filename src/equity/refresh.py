@@ -313,9 +313,13 @@ def lanes(lake: Path, source_ids: list[str]) -> tuple[list[str], list[str]]:
     second lane. `lake run` orders by source kind, not by how a source behaves, and builds a
     few at a time, so four lists that never finish once held every slot for the whole run
     (2026-12-26 and 27: 2, 1 and 0 of about 300 sources refreshed). The workflow builds the
-    first lane, then gives what time is left to the second."""
+    first lane, then gives what time is left to the second. A court feed is always in the first:
+    in the second it could wait for a list that takes all the time there is."""
+    from equity.lake import is_court_feed
+
     tries = {s: failed_try(lake / s) or {} for s in source_ids}
-    slow = {s for s, rec in tries.items() if rec.get("reason") == "build not finished"}
+    slow = {s for s, rec in tries.items()
+            if rec.get("reason") == "build not finished" and not is_court_feed(s)}  # fmt: skip
     return [s for s in source_ids if s not in slow], [s for s in source_ids if s in slow]
 
 
