@@ -76,7 +76,8 @@ def test_county_holidays() -> None:
 
 def test_cut_days_add_the_pieces_and_count_two_warnings_once() -> None:
     copy = copy_of("instrument", {})
-    day = copy.parts["00001"][0].isoformat()
+    day = "2017-06-09"  # one of the days pull request 427 lists
+    copy.parts["00001"] = (date.fromisoformat(day), {"instrument": 606})
     copy.issues = [
         ("00001", "search_capped", {"total": 1900, "read": 1808}),
         ("00001", "search_rows_missing", {"total": 1900, "read": 1808}),
@@ -89,19 +90,84 @@ def test_cut_days_add_the_pieces_and_count_two_warnings_once() -> None:
     assert (a.day, a.site_count, a.stored, a.missing, a.reread_fixes) == (
         day, 1900, 1808, 92, "yes")  # fmt: skip
     assert (b.site_count, b.stored, b.missing) == (2350, 2000, 350)
+    assert b.reread_fixes == pd.UNKNOWN  # a warning nobody has looked at
     assert (c.site_count, c.missing) == (None, None)  # no count is not zero
 
 
 def test_repeats_and_judgments_not_opened() -> None:
     sid = "pa.dauphin.recorder_index"
     copy = copy_of("instrument", {})
-    copy.issues = [("00001", "day_rows_missing", {"total": 154, "missing": 1})]
-    (f,) = pd.short(sid, copy, pd.SOURCES[sid])
+    copy.parts["00001"] = (date(2017, 2, 14), {"instrument": 153})
+    copy.issues = [
+        (p, "day_rows_missing", {"total": 154, "missing": 1}) for p in ("00001", "00002")
+    ]
+    f, new = pd.short(sid, copy, pd.SOURCES[sid])
     assert (f.problem, f.site_count, f.stored, f.missing) == ("counted_twice", 154, 153, 0)
+    assert (new.problem, new.missing, new.reread_fixes) == ("cut_short", 1, pd.UNKNOWN)
     copy = copy_of("judgment", {})
     copy.issues = [("00001", "judgment_unreadable", {})] * 2
     (f,) = pd.short(JUDGMENTS, copy, pd.SOURCES[JUDGMENTS])
     assert (f.problem, f.missing, f.reread_fixes) == ("not_opened", 2, pd.UNKNOWN)
+    assert f.site_count is None  # the site's own count is not stored
+
+
+def test_a_paper_the_loader_drops_is_missing() -> None:
+    sid = "pa.dauphin.recorder_index"
+    for code in ("missing_instrument_number", "missing_doc_type_or_recorded_date"):
+        copy = copy_of("instrument", {})
+        copy.issues = [("00001", code, {})]
+        (f,) = pd.short(sid, copy, pd.SOURCES[sid])
+        assert (f.problem, f.site_count, f.missing, f.reread_fixes) == ("not_opened", None, 1, "no")
+
+
+def test_the_erie_day_that_stays_cut_is_only_partly_fixed() -> None:
+    sid = "ny.erie.clerk_index"
+    copy = copy_of("instrument", {})
+    copy.parts["00001"] = (date(2019, 10, 28), {"instrument": 521})
+    copy.parts["00002"] = (date(2026, 11, 19), {"instrument": 1068})
+    copy.issues = [("00001", "search_capped", {"total": 1817, "rows": 1000}),
+                   ("00002", "search_capped", {"total": 1748, "rows": 1000})]  # fmt: skip
+    a, b = pd.short(sid, copy, pd.SOURCES[sid])
+    assert (a.reread_fixes, b.reread_fixes) == ("partly", "yes")
+    assert "588" in a.note
+
+
+def test_a_holiday_excuses_an_empty_day_only_when_the_source_usually_keeps_it() -> None:
+    """The day after Thanksgiving, 2020 to 2024: this source works on it, but for 2022."""
+    parts, first = {}, date(2020, 9, 7)
+    for i in range((date(2025, 2, 1) - first).days):
+        day = first + timedelta(i)
+        n = 30 if day.weekday() < 5 else 0
+        if day in (date(2022, 11, 25), date(2023, 1, 16), date(2024, 1, 15), date(2022, 1, 17)):
+            n = 0
+        parts[f"{i:05d}"] = (day, {"judgment": n})
+    copy = pd.Copy([], parts)
+    sid = "pa.dauphin.civil_judgments"
+    alone = problems(pd.thin(sid, copy, pd.SOURCES[sid], []))
+    assert alone == {"2022-11-25": "empty_day"}  # Martin Luther King's day is usually empty
+    other = {date(2022, 11, 25): 0}
+    assert problems(pd.thin(sid, copy, pd.SOURCES[sid], [other])) == {}
+
+
+def test_the_usual_is_not_rounded_up_to_the_limit() -> None:
+    sid = "pa.butler.civil_judgments"
+    counts = {(date(2024, 4, 10) + timedelta(7 * i)).isoformat(): 7 + (i > 0)
+              for i in range(-6, 7)}  # fmt: skip
+    copy = copy_of("judgment", counts | {"2024-04-10": 0})
+    (f,) = [f for f in pd.thin(sid, copy, pd.SOURCES[sid], []) if f.day == "2024-04-10"]
+    assert (f.problem, f.note) == ("quiet_day", "usual 7.5")
+
+
+def test_summary_never_shows_an_unknown_as_zero() -> None:
+    def missing(sid: str, table: str, issues: list[tuple[str, str, dict[str, object]]]) -> str:
+        copy = copy_of(table, {})
+        copy.issues = issues
+        text = pd.summary({sid: copy}, pd.short(sid, copy, pd.SOURCES[sid]))
+        return text.splitlines()[-1].split("|")[6].strip()
+
+    assert missing(LAND, "instrument", []) == "0"
+    assert missing(LAND, "instrument", [("00001", "search_too_large", {})]) == pd.UNKNOWN
+    assert missing("pa.butler.civil_judgments", "judgment", []) == pd.UNKNOWN  # never compared
 
 
 def test_holes_in_our_own_copy() -> None:
@@ -130,7 +196,8 @@ def test_load_reads_and_never_writes_to_the_store(tmp_path: Path) -> None:
         if "/object/list/" in url:
             assert isinstance(data, bytes)
             table = json.loads(data)["prefix"].rpartition("/")[2]
-            rows = [{"name": "00000.parquet", "metadata": {"size": 1, "eTag": "x"}}]
+            rows = [{"name": f"00000{x}.parquet", "metadata": {"size": 1, "eTag": "x"}}
+                    for x in ("", "_1")]  # fmt: skip
             return json.dumps(rows if table == "data_issue" else []).encode()
         assert method == "GET"
         return json.dumps(state).encode() if url.endswith("_state.json") else issue.read_bytes()
@@ -138,12 +205,12 @@ def test_load_reads_and_never_writes_to_the_store(tmp_path: Path) -> None:
     store = Store(base_url="https://example.test", transport=transport, sleep=lambda s: None)
     copy = pd.load(store, "ny.erie.clerk_index", tmp_path / "work")
     found = pd.check({"ny.erie.clerk_index": copy})
-    assert {(f.problem, f.missing) for f in found} == {("cut_short", 100), ("file_absent", None)}
+    assert {(f.problem, f.missing) for f in found} == {("cut_short", 200), ("file_absent", None)}
     assert all(a.startswith("GET ") or "/object/list/" in a for a in asked)
 
     out = tmp_path / "out.csv"
     pd.write_csv(found, out)
     rows = list(csv.DictReader(out.open(encoding="utf-8")))
-    assert {r["missing"] for r in rows} == {"100", pd.UNKNOWN}
-    assert "| 1 | 1 | 2024-02-05 | 2024-02-05 | 100 |" in pd.summary(
+    assert {r["missing"] for r in rows} == {"200", pd.UNKNOWN}
+    assert "| 1 | 1 | 2024-02-05 | 2024-02-05 | 200 |" in pd.summary(
         {"ny.erie.clerk_index": copy}, found)  # fmt: skip
