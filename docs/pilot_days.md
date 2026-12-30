@@ -25,7 +25,8 @@ Every planned day has been read in all eight sources, with no gap between the fi
 | Recorder | 3,654 | 3,654 | 2026-12-12 | 0 | 0 | 1 | 3 | No |
 | Prothonotary judgments | 3,656 | 3,656 | 2026-12-14 | 0 | can't tell | 8 | 236 | Can't tell; no for the 3 days asked again |
 
-**The pilot can rest on it.** The recorder warned of one missing row on 13 days. Pull request 427
+**The pilot can rest on the recorder. The judgments show no sign of a cut, but can't prove it:**
+that loader never compares what it read with the site's count. The recorder warned of one missing row on 13 days. Pull request 427
 read those days again and found entries the site lists twice. The empty recorder day, 2026-10-28, is
 still empty on the site.
 
@@ -36,8 +37,9 @@ still empty on the site.
 | Recorder | 3,651 | 3,651 | 2026-12-09 | 0 | 0 | 0 | 2 | No |
 | Prothonotary judgments | 3,663 | 3,663 | 2026-12-21 | 0 | can't tell | 35 | 137 | Can't tell; no for the 4 days asked again |
 
-**The pilot can rest on its days, with one caution.** Two judgments, opened 2018-12-17 and
-2020-02-11, are left out because the site gave no filing date. The caution is not about days: this
+**The pilot can rest on the recorder. The judgments show no sign of a cut, but can't prove it, as
+in Dauphin.** Two judgments, opened 2018-12-17 and
+2020-02-11, are left out because the site gave no filing date. A caution that is not about days: this
 source holds no satisfaction at all, so a paid judgment looks open. Check each lead by hand. The
 county also closes on Flag Day; those empty days are holidays.
 
