@@ -2494,7 +2494,8 @@ def grade_pair(
                            record, or the same street line and ZIP as the matcher compares
                            them (street_norm: FOURTH ST = 4TH ST; the city is not compared)
       B matcher_review     the matcher linked them for review
-      B name_zip           same name_key and ZIP
+      B name_zip           same name_key, and the debtor's ZIP is the owner's mailing ZIP or the
+                           owned parcel's
       C name_only          same name_key only
       reject               either record is from a restricted debt kind (restricted_record),
                            different names, conflicting generational suffixes (JR vs SR:
@@ -2567,7 +2568,8 @@ def grade_pair(
                              f"{mine!r}"]}  # fmt: skip
     if links:
         return {"grade": "B", "rule": "matcher_review", "evidence": [f"matcher {links[0][1]}"]}
-    if d["zip5"] and d["zip5"] == o["zip5"]:
+    # the owner's mailing ZIP or the owned parcel's, as the stored tables compare them
+    if d["zip5"] and d["zip5"] in {o["zip5"], *(addr[i]["zip5"] for i in situs if i in addr)}:
         return {
             "grade": "B",
             "rule": "name_zip",
