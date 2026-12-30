@@ -1859,6 +1859,9 @@ def match(
           AND c.parcel_uid = matches.parcel_uid AND matches.decision = 'review'
           AND coalesce(matches.owner_name_variant, '') NOT IN ('trust', 'estate')
           AND coalesce(matches.debtor_name_variant, '') NOT IN ('trust', 'estate');
+        -- Last, so no evidence lifts them: debts of a list that never says which were paid.
+        UPDATE matches SET decision = 'review', corroborated_by = NULL
+        WHERE debtor_party_id IN ({review_only_debtors()});
         CREATE TEMP TABLE parcel_value AS
         SELECT parcel_uid, arg_max(coalesce(appraised_total, assessed_value), tax_year) AS value
         FROM o_assess GROUP BY parcel_uid;
@@ -2349,6 +2352,20 @@ FEDERAL_DEBTS = [
     "us.dol.msha_assessed_penalties",
     "us.epa.echo.administrative_orders",
 ]
+# Debt lists that never say which debts were paid: their matches stay 'review' whatever the
+# evidence, directly or through a company. EPA's penalty orders go back to 1978 (owner's ruling,
+# 2026-12-29: in review until we know which were paid).
+REVIEW_ONLY_DEBTS = ["us.epa.echo.administrative_orders"]
+
+
+def review_only_debtors() -> str:
+    """SQL: the debtor parties of the lists in REVIEW_ONLY_DEBTS."""
+    return (
+        "SELECT party_id FROM debtors WHERE source_id IN "  # noqa: S608 - fixed source ids
+        f"({', '.join(_q(s) for s in REVIEW_ONLY_DEBTS)})"
+    )
+
+
 STATES: dict[str, dict[str, Any]] = {
     "NY": {
         "debtors": ["ny.nyc.acris.personal", "ny.nyc.evictions", "ny.nyc.hpd_hwo_charges",
