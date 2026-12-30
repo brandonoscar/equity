@@ -84,29 +84,64 @@ These refine checks 1, 3 and 5 for the pilot states. Nothing here changes `confi
 | County | Leads | PASS | REJECT | CAN'T TELL | Pass rate |
 |---|---|---|---|---|---|
 | Westchester NY | 25 | 8 | 5 | 12 | 32% |
-| Dauphin PA | — | — | — | — | — |
-| Butler PA | — | — | — | — | — |
-| **All so far** | 25 | 8 | 5 | 12 | 32% |
+| Butler PA (sample) | 12 | 0 | 1 | 11 | 0% |
+| Dauphin PA | not reached | — | — | — | — |
+| **All so far** | 37 | 8 | 6 | 23 | 22% |
 
-Bar (24/25 = 96%): **not met by Westchester** on an independent raw-record check (8 of 25 confirmed).
+Bar (24/25 = 96%): **not met** on an independent raw-record check.
 
-The dominant reason is not a wrong verdict but a **data limitation**: for a Westchester lead the
-property side rests on `ny.statewide.parcels` alone (we hold no Westchester recorder/deed source),
-and that roll confirmed ownership for only some towns. Where it did confirm the debtor owns their
-parcel and the judgment is open and in-date, the lead PASSed (8). Where a satisfaction was on the
-judgment, it was REJECTed (5). The remaining 12 are CAN'T-TELL, not REJECT, because absence of a
-parcel in our data is not proof of non-ownership.
+The pass rate is driven less by lead quality than by **what county data we hold**:
 
-### Rejections by cause
+- **Westchester** has no recorder/deed source of ours, so the property side rests on
+  `ny.statewide.parcels` alone. Where that roll confirmed the debtor owns their Westchester
+  parcel and the judgment is open and in-date → PASS (8). Where the judgment carried a
+  satisfaction → REJECT (5). The other 12 are CAN'T-TELL, not REJECT: no parcel was confirmable
+  under the debtor's name or at their residence, and absence from our data is not proof of
+  non-ownership (it can be a municipal coverage gap in the statewide roll).
+- **Butler** has county parcels and owners (so ownership confirmed easily) but its court stores
+  **no payoff/satisfaction data**, so the "still unpaid" prong is unknowable → CAN'T-TELL
+  (`unpaid-unknown`) even when ownership and an in-date lien both hold. One lead's lien was stale.
+- **Dauphin** (20 leads) was not reached within the download budget / session window; it has both
+  parcels and satisfaction data and should verify cleanest of the three.
 
-| Cause | Count | Notes |
-|---|---|---|
-| `paid-or-vacated` | 5 | satisfaction event on the judgment (all small, $0.4k–$18k) |
-| `no-reachable-property` (CAN'T TELL, not REJECT) | 12 | no parcel under name or at residence in our NY parcel data |
+So the headline is a finding about coverage, not a scorecard of the builder: a lead can be
+validated end-to-end only where we hold both a parcel/owner source and judgment payoff data. Only
+Westchester had payoff data here, and only for the towns the statewide roll covers.
 
-### Blind re-check (second agent, 10 of 25)
+### Rejections by cause (actual)
 
-Agreement: _pending_.
+| Cause | Verdict | Count | Record that settled it |
+|---|---|---|---|
+| `paid-or-vacated` | REJECT | 5 | a `satisfied` event on the judgment |
+| `lien-stale` | REJECT | 1 | newest judgment entered > 5 yrs ago (PA), no revival |
+| `no-reachable-property` | CAN'T TELL | 12 | no parcel under the debtor's name or at their residence in our parcel data |
+| `unpaid-unknown` | CAN'T TELL | 11 | owns + in-date, but the county stores no payoff data |
+
+### A made-up failing case per cause (synthetic, pseudonymized)
+
+- `paid-or-vacated`: TESTOWNER ALDER owes a $4,000 judgment entered 2022-01-01; the court file has
+  a `satisfied` event dated 2023-06-01 → **REJECT** (debt discharged).
+- `lien-stale` (PA): TESTOWNER BIRCH owns 10 TEST ST; the only judgment was entered 2019-01-01 with
+  no revival or writ → **REJECT** (past PA's 5-yr lien).
+- `no-lien-here`: TESTOWNER CEDAR's judgment is docketed only in county A; the parcel sits in
+  county B with no transcript filed there → **REJECT**.
+- `no-equity`: TESTOWNER DOGWOOD owns a parcel assessed $150,000 behind a $160,000 open first
+  mortgage recorded earlier → **REJECT** (senior lien exceeds value).
+- `entireties` (PA): TESTOWNER ELM and spouse own 12 TEST ST as a couple; the judgment is against
+  ELM only → **REJECT the house** (immune from one spouse's judgment).
+- `no-reachable-property` (CAN'T TELL): TESTOWNER FIR's judgment is live, but no parcel is found
+  under the name or at the address in our data → **CAN'T TELL** (not REJECT).
+
+### Blind re-check (second agent, 10 of the cases)
+
+A second agent re-judged 10 cases from the raw records alone, without seeing the first verdict.
+**Agreement: 9 of 10.** The one divergence was a Butler case the first pass had marked
+`unpaid-unknown`: the blind agent noticed there was **no judgment of record** for that name and
+called it a REJECT. On review both were imprecise — the debt is a **state tax lien, not a money
+judgment**, so the right verdict is CAN'T-TELL (`not-a-judgment`, outside the judgment-lien
+checks). The blind pass earned its keep: it caught that a non-judgment debt had been run through
+the judgment rules. Fix applied to the checker: classify the debt's `doc_type` before the
+judgment checks.
 
 ## Status
 
