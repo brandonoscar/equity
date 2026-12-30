@@ -1,0 +1,77 @@
+{
+ "rows": [
+  {
+   "amount_due": "2083.35",
+   "city": "",
+   "legal_description": "TESTOWNER 7002FB",
+   "owner": "TESTOWNER 3DC104",
+   "parcel_no": "06100-00301-040-00",
+   "street": "TESTOWNER C4A6E0",
+   "town": null
+  },
+  {
+   "amount_due": "623.29",
+   "city": "",
+   "legal_description": "TESTOWNER 12ED15",
+   "owner": "TESTOWNER 51C5F6 LLC",
+   "parcel_no": "06400-00301-200-06",
+   "street": null,
+   "town": null
+  },
+  {
+   "amount_due": "487.82",
+   "city": "",
+   "legal_description": "TESTOWNER EAF38D",
+   "owner": "TESTOWNER 51C5F6 LLC",
+   "parcel_no": "06400-00301-200-07",
+   "street": null,
+   "town": null
+  },
+  {
+   "amount_due": "444.19",
+   "city": "",
+   "legal_description": "TESTOWNER 1C62D0",
+   "owner": "TESTOWNER 51C5F6 LLC",
+   "parcel_no": "06400-00301-200-09",
+   "street": null,
+   "town": null
+  },
+  {
+   "amount_due": "346.71",
+   "city": "",
+   "legal_description": "TESTOWNER 9645BE",
+   "owner": "TESTOWNER 1E69DB",
+   "parcel_no": "07000-00302-250-20",
+   "street": null,
+   "town": null
+  },
+  {
+   "amount_due": "4903.56",
+   "city": "",
+   "legal_description": "TESTOWNER E40556",
+   "owner": "TESTOWNER 28D611",
+   "parcel_no": "08000-00303-172-00",
+   "street": "TESTOWNER 374940",
+   "town": null
+  },
+  {
+   "amount_due": "1522.99",
+   "city": "",
+   "legal_description": "TESTOWNER 5C9A77",
+   "owner": "TESTOWNER 1352BD LLC",
+   "parcel_no": "09000-00304-142-00",
+   "street": "TESTOWNER F68323",
+   "town": null
+  },
+  {
+   "amount_due": "518.7",
+   "city": "",
+   "legal_description": "TESTOWNER F0B5F0",
+   "owner": "TESTOWNER 15E2E7",
+   "parcel_no": "09000-00304-260-22",
+   "street": "TESTOWNER F009A4",
+   "town": null
+  }
+ ],
+ "url": "https://lawrence.sd.us/DocumentCenter/View/2331/DELINQUENT-TAX-LIST-2025-PAYABLE-2026"
+}
