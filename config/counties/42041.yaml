@@ -14,7 +14,7 @@ fields:
   # ('09-12-2995-078'), shared by every unit of a condominium (519 rows on one PIN), so it is
   # not the key.
   parcel_id: PID
-  owner1: OWNER          # 'MOYER, RICHARD G'
+  owner1: OWNER          # 'TESTOWNER, BOB G'
   situs_line1: SITUS
   situs_state: {const: PA}
   situs_zip: SITUS_ZIP

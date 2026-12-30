@@ -83,6 +83,22 @@ WORDS = {
 WORDS = {**pub28_words(), **WORDS}
 
 
+# An address line that says there is no address ("UNKNOWN", "NO ADDRESS", "RETURNED MAIL", a bare
+# "PO BOX", "GENERAL DELIVERY"), as street_words spells it. Two people whose records both say so
+# share nothing, so such a line is no street. Only a line without a number counts: "12 UNKNOWN RD"
+# stays, and so does a street printed without its number ("MAIN ST").
+NO_STREET = (
+    r"^(0| )*("
+    r"NONE|N A|NA|TBD|TO BE DETERMINED|SKIP|TRANSIENT|DECEASED|REDACTED"
+    r"|WITHHELD|CONFIDENTIAL( [A-Z ]*)?"
+    r"|PO BOX|GENERAL DELIVERY|NOT ON FILE|NOT (AVAILABLE|GIVEN|LISTED|PROVIDED|STATED)"
+    r"|HOMELESS|UNK|UNOBTAINABLE|MAIL RETURNED"
+    r"|([A-Z ]* )?(UNKNOWN|UNKOWN|UKNOWN|UNKNOW|UNDELIVERABLE|UNTRACEABLE|NOT DELIVERABLE"
+    r"|RETURNED MAIL|(NO|BAD|INVALID|INCOMPLETE) (KNOWN |ST |FORWARDING |MAILING |VALID )?ADDRESS)"
+    r"( [A-Z ]*)?)?$"
+)
+
+
 def street_macro(con: duckdb.DuckDBPyConnection) -> None:
     pairs = ", ".join(f"'{k}': '{v}'" for k, v in sorted(WORDS.items()))
     con.execute(f"""
@@ -90,12 +106,14 @@ def street_macro(con: duckdb.DuckDBPyConnection) -> None:
         -- POB 12 and BOX 12 are all PO BOX 12.
         CREATE OR REPLACE MACRO po_box(s) AS regexp_replace(s,
             '^\\s*(P\\s*O\\s*B(OX)?|POST\\s+OFFICE\\s+BOX|BOX)\\b\\s*', 'PO BOX ');
-        CREATE OR REPLACE MACRO street_norm(s) AS array_to_string(list_transform(
+        CREATE OR REPLACE MACRO street_words(s) AS array_to_string(list_transform(
             list_filter(string_split(trim(po_box(regexp_replace(upper(coalesce(s, '')),
                 '[^A-Z0-9 ]+', ' ', 'g'))), ' '), lambda w: w <> ''),
             -- words one way (FIFTH -> 5TH), then a numbered street's ordinal dropped (5TH -> 5)
             lambda w: regexp_replace(coalesce(MAP {{{pairs}}}[w], w),
                                      '^([0-9]+)(ST|ND|RD|TH)$', '\\1')), ' ');
+        CREATE OR REPLACE MACRO street_norm(s) AS
+            regexp_replace(street_words(s), '{NO_STREET}', '');
         CREATE OR REPLACE MACRO house_no(s) AS regexp_extract(upper(coalesce(s, '')),
             '^\\s*([0-9]+[A-Z]?)\\b', 1);
     """)

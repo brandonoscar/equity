@@ -17,7 +17,7 @@ fields:
   mail_city: City
   mail_state: State
   mail_zip: Zip
-  situs_line1: LOC_ADDRESS   # '793 RAVENSCRAFT RD'
+  situs_line1: LOC_ADDRESS   # '100 TEST RD'
   situs_state: {const: KY}
   land_use_code: Class       # PVA class code, 'CL10', 'CL20' ...
   deed_ref: Deed             # 'book-page', '283-188'

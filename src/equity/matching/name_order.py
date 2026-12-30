@@ -39,7 +39,7 @@ PARTICLES = frozenset({
     "VAN", "VANDER", "VANDEN", "VANDE", "VON", "DER", "DEN", "DE", "DEL", "DELA", "DELLA",
     "DELLE", "DEGLI", "DEI", "DES",
     "DI", "DA", "DAL", "DALLA", "DOS", "DAS", "DU", "LA", "TER", "TEN",
-    "ST", "STE", "SAINT", "BIN", "IBN", "AL", "EL", "MAC",
+    "ST", "STE", "SAINT", "BIN", "IBN", "AL", "EL", "MAC", "MC", "LOS", "LAS", "SAN", "SANTA",
 })  # fmt: skip
 LETTER_PARTICLES = frozenset({"O", "D"})
 SUFFIX = frozenset({"JR", "SR", "II", "III", "IV", "V", "2ND", "3RD"})
@@ -64,7 +64,9 @@ def surname_span(words: list[str], order: Order) -> tuple[int, int]:
         j = i
         while j < len(words) - 1 and _particle(words[j], letters=j == i):
             j += 1
-        rest = [k for k in core if k > j]
+        # a given name of two letters or more must be left: in "DAS ANILKA K" DAS is the
+        # whole surname, ANILKA the given name and K its initial
+        rest = [k for k in core if k > j and len(words[k]) > 1]
         return (i, j + 1) if rest else (i, i + 1)
     full = [k for k in core if len(words[k]) > 1]  # a trailing initial is no surname
     i = full[-1] if full else core[-1]

@@ -190,6 +190,7 @@ sources:
   id.valley.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   mi.wexford.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   ny.orleans.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ny.wayne.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   wa.garfield.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   wa.lincoln.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   wa.wahkiakum.recorder_index: recorded_judgment_or_lien   # the county's document table (ArcGIS)
@@ -405,6 +406,7 @@ sources:
   ca.modoc.recorder_index: recorded_judgment_or_lien
   ca.siskiyou.recorder_index: recorded_judgment_or_lien
   fl.brevard.recorder_index: recorded_judgment_or_lien
+  ut.courts.judgment_documents: court_judgment
   fl.highlands.recorder_index: recorded_judgment_or_lien
   fl.volusia.recorder_index: recorded_judgment_or_lien
   nj.hudson.recorder_index: recorded_judgment_or_lien

@@ -42,7 +42,7 @@ from __future__ import annotations
 import html
 import json
 import re
-from collections.abc import Iterator, Mapping
+from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
 from typing import Any, ClassVar
@@ -354,21 +354,38 @@ class DtsPaxworld(DayIndexAdapter):
                 d["third"] = [pseudonym("name", n) for n in d["third"]]
         return canonical_json(data)
 
+    def stored_docs(self, data: Mapping[str, Any]) -> Iterable[Mapping[str, Any]]:
+        """The day's documents. A clerk now and then gives two documents of one day the same
+        instrument number at different book pages (Delaware, 2018-04-30: a power of attorney and
+        a discharge). Both are loaded: the later one's record id adds its book and page."""
+        seen: dict[str, set[str]] = {}
+        for d in super().stored_docs(data):
+            number, key = str(d["number"]).strip(), str(d.get("key") or "")
+            keys = seen.setdefault(number, set())
+            twice = bool(number and keys) and key not in keys
+            keys.add(key)
+            yield {**d, "record": f"{number} {key}".strip() + " (2nd)"} if twice else d
+
+    @classmethod
+    def record_id(cls, d: Mapping[str, Any]) -> str:
+        return str(d.get("record") or super().record_id(d))
+
     def _document(
         self, fetched: Fetched, today: date, d: Mapping[str, Any]
     ) -> Iterator[NormalizedRow]:
         yield from super()._document(fetched, today, d)
         number = str(d["number"]).strip()
+        ident = self.record_id(d)
         recorded_on = us_date(str(d["filed"] or ""))
         if not number or not d["code"] or recorded_on is None or recorded_on > today:
             return
-        ctx = RecordContext(fetched, self.config.county_fips, number, "recorder_document", dict(d))
+        ctx = RecordContext(fetched, self.config.county_fips, ident, "recorder_document", dict(d))
         if d["status"] == NOT_VERIFIED:
             yield ctx.fact("data_issue", issue_code="index_unverified", target_table="instrument",
                            detail={"number": number})  # fmt: skip
         uid = f"{self.source_id}:{d.get('key') or number}"
         if d.get("third"):
-            yield from party_rows(ctx, self.source_id, number, uid,
+            yield from party_rows(ctx, self.source_id, ident, uid,
                                   (("third", "other", d["third"]),),
                                   self.config.skip_names)  # fmt: skip
         if self.extra.parcel_pattern is None:

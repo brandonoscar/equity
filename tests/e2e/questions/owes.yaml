@@ -1,0 +1,342 @@
+# Who owes whom, how much, and which judgments are worth buying. Answers by hand from town.py.
+
+# -- judgments ---------------------------------------------------------------------------------
+- ask: Which Ohio judgments are worth buying, best first?
+  tool: judgments
+  args: {state: OH}
+  why: by what the parcel can pay; RAY's parcel has no value and MIA's debt no amount, so they come last
+  order: {judgment_ref: ['oh.testcounty.recorder:j16', 'oh.testcounty.recorder:j23', 'oh.testcounty.recorder:j01a', 'oh.testcounty.recorder:j06', 'oh.testcounty.recorder:j02', 'oh.testcounty.recorder:j01b', 'oh.testcounty.recorder:j09', 'oh.testcounty.recorder:j20', 'oh.testcounty.recorder:j14']}
+  never: [NED PARR]
+- ask: What do the open Ohio judgments, sure and likely owners, add up to?
+  tool: judgments
+  args: {state: OH, grades: [A, B], with_totals: true}
+  why: 264,500 on nine claims of grade A (one of unknown amount) and QUIN SHAW's 27,000
+  has: {totals.claims: 10, totals.claims_with_amount: 9, totals.claims_amount_unknown: 1, totals.amount_total: 291500, totals.rows: 10}
+- ask: What do the Florida judgments add up to?
+  tool: judgments
+  args: {state: FL, with_totals: true}
+  why: VIC YORK's one judgment is listed for each of two parcels and counts once
+  has: {totals.rows: 3, totals.claims: 2, totals.amount_total: 83000}
+  lists: {rows.parcel_uid: [12017-01, 12017-02, 12017-03]}
+  never: [YUL AMES]
+- ask: Which Florida court judgments stand behind a home worth 300,000 or more?
+  tool: judgments
+  args: {state: FL, court_only: true, min_value: 300000}
+  lists: {parcel_uid: [12017-01]}
+  has: {0.debtor_name: TESTOWNER VIC YORK, 0.creditors.0: TESTOWNER FUNDING CORP, 0.amount: 35000, 0.homestead: true, 0.equity_behind_lien: null}
+  why: no mortgage of that county is loaded, so the equity is unknown
+- ask: Which Ohio judgments are for 20,000 or more, and what do they total?
+  tool: judgments
+  args: {state: OH, min_amount: 20000, with_totals: true}
+  has: {totals.claims: 5, totals.amount_total: 232000}
+  lists: {rows.debtor_name: [TESTOWNER ADA BELL, TESTOWNER BEN COLE, TESTOWNER GIL IVES, TESTOWNER QUILL SUPPLY LLC, TESTOWNER UMA WEST]}
+- ask: Which Ohio judgments recorded on the debtor's parcel have no known amount?
+  tool: judgments
+  args: {state: OH, on_parcel_only: true}
+  count: {'.': 9}
+  has:
+    '[judgment_ref=oh.testcounty.recorder:j14].amount_label': unknown
+    '[judgment_ref=oh.testcounty.recorder:j14].amount': null
+    '[judgment_ref=oh.testcounty.recorder:j14].recoverable': null
+    '[judgment_ref=oh.testcounty.recorder:j20].amount_label': actual
+    '[judgment_ref=oh.testcounty.recorder:j20].parcel_value': null
+  never: ["the county's mortgages are not loaded"]
+- ask: Any judgments to buy in Indiana?
+  tool: judgments
+  args: {state: IN}
+  why: only owners are loaded there
+  count: {'.': 0}
+  says: ['not covered: no source of recorded documents or court cases for IN']
+- ask: Which three Kentucky judgments are best?
+  tool: judgments
+  args: {state: KY, limit: 3}
+  order: {judgment_ref: ['ky.testcounty.recorder:kj149', 'ky.testcounty.recorder:kj148', 'ky.testcounty.recorder:kj147']}
+  says: [More than 3 match]
+- ask: What do all of Kentucky's judgments total?
+  tool: judgments
+  args: {state: KY, limit: 200, with_totals: true, form: short}
+  has: {totals.claims: 150, totals.amount_total: 1867500, totals.claims_amount_unknown: 0}
+  count: {rows: 150}
+- ask: Which Ohio judgments match an owner by name and ZIP only?
+  tool: judgments
+  args: {state: OH, grades: [B]}
+  lists: {debtor_ref: ['oh.testcounty.recorder:quin-r']}
+  has: {0.amount: 27000, 0.parcel_uid: null, 0.owner_refs.0: 'oh.testcounty.parcels:quin'}
+- ask: Which Ohio judgments of 80,000 or more are there? (state typed in lower case)
+  tool: judgments
+  args: {state: oh, min_amount: 80000}
+  lists: {judgment_ref: ['oh.testcounty.recorder:j16']}
+  has: {0.creditors.0: TESTOWNER ROOFING INC, 0.equity_behind_lien: 500000, 0.recoverable: 90000}
+- ask: Who holds UMA WEST's judgment now?
+  tool: judgments
+  args: {state: OH, min_amount: 50000}
+  why: a23 assigned it from CREDIT LLC to PAPER BUYER LLC on 2024-03-01
+  lists: {judgment_ref: ['oh.testcounty.recorder:j16', 'oh.testcounty.recorder:j23']}
+  has: {'[judgment_ref=oh.testcounty.recorder:j23].collect_checks.[check=holder].status': pass}
+- ask: Which sure Ohio judgments are of 80,000 or more? (grade typed in lower case)
+  tool: judgments
+  args: {state: OH, min_amount: 80000, grades: [a]}
+  lists: {judgment_ref: ['oh.testcounty.recorder:j16']}
+- ask: Does any government hold an Ohio judgment?
+  tool: judgments
+  args: {state: OH, creditor_type: government, grades: [A, B, C]}
+  why: the IRS holds a tax lien, not a judgment
+  count: {'.': 0}
+  says: [nothing found, 'Filters used: creditor_type']
+- ask: Show me the best minus five Ohio judgments
+  tool: judgments
+  args: {state: OH, limit: -5}
+  fails: limit
+
+# -- judgment ----------------------------------------------------------------------------------
+- ask: What is ahead of the roofer's 15,000 judgment against ADA BELL?
+  tool: judgment
+  args: {ref: 'oh.testcounty.recorder:j01b', as_of: '2026-01-01'}
+  why: the 120,000 mortgage and the 40,000 judgment, on a 300,000 home; Ohio gives five years
+  lists: {money.0.senior_items.ref: ['oh.testcounty.recorder:m01', 'oh.testcounty.recorder:j01a']}
+  has: {money.0.senior_known: 160000, money.0.equity_behind_lien: 140000, money.0.recoverable: 15000, clock.enforce_until: '2028-06-01', clock.enforce_days_left: 882, clock.lien_until: null, flags.homestead: true}
+- ask: How much does MIA OTT owe, and what is ahead of it?
+  tool: judgment
+  args: {ref: 'oh.testcounty.recorder:j14', as_of: '2026-01-01'}
+  why: neither the judgment nor the mortgage states an amount; the parcel and its 150,000 value are known
+  has: {record.amount: null, money.0.parcel_value: 150000, money.0.senior_unknown: 1, money.0.equity_behind_lien: null, money.0.recoverable: null}
+  never: [no parcel value or no parcel]
+- ask: What stands behind the 35,000 judgment against VIC YORK?
+  tool: judgment
+  args: {ref: 'fl.citrus.civil:24-ca-1', as_of: '2026-06-01'}
+  lists: {property.parcel_uid: [12017-01, 12017-02]}
+  has: {money.0.parcel_value: 320000, money.1.parcel_value: 80000, record.creditors.0: TESTOWNER FUNDING CORP, clock.enforce_until: '2044-06-01', clock.lien_until: '2034-06-01', collect.parcel_uid: 12017-02}
+  why: 1 PALM is a homestead and Florida protects it whole, so 2 PALM is the better parcel
+- ask: Who owes the 48,000 judgment in 24-CA-3?
+  tool: judgment
+  args: {ref: 'fl.citrus.civil:24-ca-3', as_of: '2026-06-01'}
+  why: WES and XAN ZANE both; only WES owns a parcel
+  has: {record.amount: 48000, record.obligor_count: 2}
+  lists: {record.obligors.name: [TESTOWNER WES ZANE, TESTOWNER XAN ZANE], property.parcel_uid: [12017-03]}
+- ask: Is the QUIN SHAW who owes 27,000 the one who owns 18 ELM?
+  tool: judgment
+  args: {ref: 'oh.testcounty.recorder:j18', as_of: '2026-01-01'}
+  why: same name and ZIP, another street, so a person must check; the judgment is on no parcel
+  has: {record.grade: B, record.grade_rule: same_record_name_zip, record.owner_refs.0: 'oh.testcounty.parcels:quin'}
+  count: {property: 0}
+- ask: Has UMA WEST's judgment changed hands?
+  tool: judgment
+  args: {ref: 'oh.testcounty.recorder:j23', as_of: '2026-01-01'}
+  lists: {property.0.documents.instrument_uid: [j23, a23]}
+  never: [no assignment of record loaded]
+- ask: Could GIL IVES's 2019 judgment still be enforced at the start of 2025?
+  tool: judgment
+  args: {ref: 'oh.testcounty.recorder:j06', as_of: '2025-01-01'}
+  has: {clock.enforce_until: '2024-10-01', clock.enforce_days_left: -92, collect.grade: F, flags.same_name_bankruptcies: 1, record.amount: 30000}
+- ask: What do we know about the smallest Kentucky judgment?
+  tool: judgment
+  args: {ref: 'ky.testcounty.recorder:kj0', as_of: '2026-01-01'}
+  why: no confirmed time limit for Kentucky, and no mortgage of that county is loaded, so the equity is unknown
+  has: {record.amount: 5000, record.creditors.0: TESTOWNER BIGCO LLC, clock.confirmed: false, clock.enforce_until: null, money.0.parcel_value: 100000, money.0.equity_behind_lien: null}
+- ask: Is NED PARR's judgment for sale?
+  tool: judgment
+  args: {ref: 'oh.testcounty.recorder:j15'}
+  why: it is in the index and was released on 2022-02-01, so "not collected here" is wrong
+  has: {not_listed: 'oh.testcounty.recorder:j15 was released: a recorded release or satisfaction points at it'}
+  never: [nothing found]
+- ask: What about the 75,000 judgment against FINN HART?
+  tool: judgment
+  args: {ref: 'oh.testcounty.recorder:j05'}
+  why: it is open and in the index; no parcel is in his own name
+  has: {judgment_ref: 'oh.testcounty.recorder:j05'}
+  never: [nothing found]
+  says: [found 1 in 1 source]
+- ask: Show me a judgment that is not there
+  tool: judgment
+  args: {ref: 'oh.testcounty.recorder:j99'}
+  says: [nothing found]
+- ask: Where does ADA BELL's judgment stand on 13/45/2026?
+  tool: judgment
+  args: {ref: 'oh.testcounty.recorder:j01a', as_of: 13/45/2026}
+  fails: YYYY-MM-DD
+- ask: Show me the judgment (no ref given)
+  tool: judgment
+  args: {}
+  fails: ref
+
+# -- leads -------------------------------------------------------------------------------------
+- ask: Which Ohio owners surely owe an open debt?
+  tool: leads
+  args: {state: OH, grades: [A]}
+  why: NED PARR's only judgment was released, so he owes nothing
+  lists: {debtor_name: [TESTOWNER ADA BELL, TESTOWNER BEN COLE, TESTOWNER EVE GRAY, TESTOWNER GIL IVES, TESTOWNER JAN LOTT, TESTOWNER MIA OTT, TESTOWNER QUILL SUPPLY LLC, TESTOWNER RAY TODD, TESTOWNER TED VOSS, TESTOWNER UMA WEST]}
+- ask: Which Ohio debtors only might be the owner?
+  tool: leads
+  args: {state: OH, grades: [B, C]}
+  why: QUIN by ZIP, PAM by name alone; DEE FOX SR is not DEE FOX JR
+  order: {debtor_name: [TESTOWNER QUIN SHAW, TESTOWNER PAM ROSS], grade_rule: [name_zip, name_only]}
+- ask: Which Ohio owners owe 50,000 or more, most equity first?
+  tool: leads
+  args: {state: OH, min_debt: 50000}
+  order: {debtor_name: [TESTOWNER QUILL SUPPLY LLC, TESTOWNER ADA BELL, TESTOWNER UMA WEST, TESTOWNER EVE GRAY], net_equity_known: [500000, 180000, 170000, 20000], debt_amount: [90000, 55000, 50000, 60000]}
+- ask: Which sure Ohio debtors owe 17,000 or more?
+  tool: leads
+  args: {state: OH, grades: [A], min_debt: 17000}
+  why: NED PARR's 18,000 was released in 2022
+  lists: {debtor_name: [TESTOWNER ADA BELL, TESTOWNER BEN COLE, TESTOWNER EVE GRAY, TESTOWNER GIL IVES, TESTOWNER QUILL SUPPLY LLC, TESTOWNER UMA WEST]}
+- ask: Is any Ohio debtor with 30,000 or more of debt bankrupt?
+  tool: leads
+  args: {state: OH, min_debt: 30000, max_parcels: 1, grades: [A]}
+  count: {'.': 5}
+  has: {'[debtor_name=TESTOWNER GIL IVES].same_name_bankruptcies': 1, '[debtor_name=TESTOWNER GIL IVES].same_name_last_petition_on': '2025-08-01', '[debtor_name=TESTOWNER UMA WEST].same_name_bankruptcies': 0}
+- ask: Which Ohio debtors hold 200,000 or more of land that is not a homestead?
+  tool: leads
+  args: {state: OH, min_value: 200000, exclude_homestead: true}
+  why: ADA BELL's 300,000 home is a homestead; QUIN SHAW's parcel counts, at grade B
+  lists: {debtor_name: [TESTOWNER QUILL SUPPLY LLC, TESTOWNER TED VOSS, TESTOWNER EVE GRAY, TESTOWNER JAN LOTT, TESTOWNER QUIN SHAW]}
+- ask: Who owes money and owns land in Florida?
+  tool: leads
+  args: {state: FL}
+  why: VIC YORK and WES ZANE owe on court judgments, so the answer may not be "nothing found"
+  never: ['Coverage: nothing found']
+  says: [Coverage]
+- ask: Who owes money in Indiana?
+  tool: leads
+  args: {state: IN}
+  count: {'.': 0}
+  says: [not covered]
+- ask: Who are the first two Kentucky leads?
+  tool: leads
+  args: {state: KY, limit: 2}
+  why: no mortgage of that county is loaded, so equity is unknown and the largest debts lead
+  order: {debtor_name: [TESTOWNER FTC CROWD, TESTOWNER FSB CROWD], net_equity_known: [null, null], debt_amount: [19900, 19800]}
+  says: [More than 2 match]
+- ask: Which Kentucky debtors owe 19,000 or more?
+  tool: leads
+  args: {state: KY, min_debt: 19000}
+  count: {'.': 10}
+- ask: Does anyone in Ohio owe a million?
+  tool: leads
+  args: {state: OH, min_debt: 1000000}
+  count: {'.': 0}
+  says: [nothing found, 'Filters used: min_debt']
+- ask: Show me minus one Ohio leads
+  tool: leads
+  args: {state: OH, limit: -1}
+  fails: limit
+
+# -- facts (lead_id follows state, then name: town.py's names decide it) ---------------
+- ask: What is the full picture on ADA BELL of Ohio?
+  tool: facts
+  args: {lead_id: 151}
+  why: 300,000 home, a 120,000 mortgage, judgments of 40,000 and 15,000
+  has: {lead.debtor_name: TESTOWNER ADA BELL, factors.open_amount: 55000, factors.court_judgment: 1, identity.0.grade: A, parcels.0.homestead: true, parcels.0.equity.equity_est: 180000, parcels.0.equity.open_principal: 120000}
+  lists: {debts.instrument_uid: [j01a, j01b], parcels.parcel_uid: [39001-01]}
+- ask: Is DEE FOX SR, who owes 12,000, the owner of 3 ELM?
+  tool: facts
+  args: {lead_id: 153}
+  why: the owner is DEE FOX JR; a senior and a junior are two people
+  has: {identity.0.grade: reject, factors.open_amount: 12000, lead.grade: reject}
+- ask: What does EVE GRAY owe, and to whom?
+  tool: facts
+  args: {lead_id: 154}
+  why: 60,000 to the IRS; mortgages of 200,000 and 30,000 leave 20,000 of 250,000
+  has: {factors.open_amount: 60000, factors.tax_debt: 1, factors.court_judgment: 0, parcels.0.equity.open_principal: 230000, parcels.0.equity.equity_est: 20000}
+  lists: {debts.instrument_uid: [t04]}
+  says: [INTERNAL REVENUE SERVICE]
+- ask: Is GIL IVES in bankruptcy?
+  tool: facts
+  args: {lead_id: 155}
+  why: a chapter 7 of 2025 in his name, with no address to tie it to him, so a lead and not a finding
+  has: {lead.same_name_bankruptcies: 1, lead.same_name_last_petition_on: '2025-08-01', factors.bankruptcy_open: null, factors.open_amount: 30000}
+- ask: How much does MIA OTT owe?
+  tool: facts
+  args: {lead_id: 158}
+  why: one open judgment that states no amount; the sheet says null means unknown, and 0 is not that
+  has: {factors.open_amount: null, factors.court_judgment: 1, parcels.0.equity.equity_est: null, parcels.0.equity.principal_unknown: true}
+  lists: {debts.instrument_uid: [j14]}
+- ask: Does NED PARR still owe anything?
+  tool: facts
+  args: {lead_id: 159}
+  why: his 18,000 judgment was released on 2022-02-01
+  has: {factors.open_amount: 0, factors.court_judgment: 0, debts.0.instrument_uid: j15, debts.0.released: true}
+- ask: How sure are we that the PAM ROSS who owes 33,000 owns 17 ELM?
+  tool: facts
+  args: {lead_id: 160}
+  why: the name alone; her address is another street in another ZIP
+  has: {lead.grade: C, lead.grade_rule: name_only, identity.0.grade: C, debts.0.recorded_against: null, factors.open_amount: 33000}
+- ask: What does TED VOSS owe on 22 ELM?
+  tool: facts
+  args: {lead_id: 163}
+  why: a roofer's lien of 14,000 and the notice of its suit; no judgment, and no deed since
+  has: {factors.open_amount: 14000, factors.court_judgment: 0, factors.transfers_after_debt: 0}
+  count: {parcels.0.open_liens_recorded_against: 2}
+- ask: What is RAY TODD's parcel worth?
+  tool: facts
+  args: {lead_id: 162}
+  has: {parcels.0.parcel_uid: 39001-20, parcels.0.appraised_total: null, factors.parcel_value: null, factors.open_amount: 9500}
+  why: the county gives no value; its recorder is loaded
+  never: [no recorder data in the index]
+- ask: Who should be paid on UMA WEST's 50,000 judgment?
+  tool: facts
+  args: {lead_id: 164}
+  why: CREDIT LLC assigned it to PAPER BUYER LLC in 2024
+  has: {factors.open_amount: 50000, parcels.0.equity.equity_est: 170000}
+  says: [PAPER BUYER LLC]
+- ask: What is known about the first Kentucky debtor?
+  tool: facts
+  args: {lead_id: 1}
+  why: no mortgage and no time limit is loaded for Kentucky, so equity and years left are unknown
+  has: {lead.debtor_name: TESTOWNER AAA CROWD, factors.open_amount: 5000, factors.parcel_value: 100000, factors.sol_years_left: null, parcels.0.equity: null}
+- ask: Show me the fact sheet of lead 99999
+  tool: facts
+  args: {lead_id: 99999}
+  says: [nothing found]
+  never: [TESTOWNER]
+- ask: Show me the fact sheet (no lead given)
+  tool: facts
+  args: {}
+  fails: lead_id
+
+# -- creditor_portfolios -----------------------------------------------------------------------
+- ask: Which Ohio creditors hold enough judgments to buy as a lot?
+  tool: creditor_portfolios
+  args: {state: OH}
+  lists: {creditor: [TESTOWNER CREDIT LLC]}
+- ask: Who holds any open Ohio judgment at all?
+  tool: creditor_portfolios
+  args: {state: OH, min_leads: 1}
+  why: PAPER BUYER LLC took UMA WEST's 50,000 from CREDIT LLC in 2024; the IRS holds a tax lien, no judgment
+  lists: {creditor: [TESTOWNER CREDIT LLC, TESTOWNER ROOFING INC, TESTOWNER PAPER BUYER LLC]}
+  has: {'[creditor=TESTOWNER CREDIT LLC].judgment_amount': 136500, '[creditor=TESTOWNER CREDIT LLC].judgments': 7}
+- ask: What does the roofer hold, and against how much equity?
+  tool: creditor_portfolios
+  args: {state: OH, min_leads: 2}
+  why: ADA BELL 15,000 and QUILL SUPPLY 90,000, with 180,000 and 500,000 of net equity
+  has: {'[creditor=TESTOWNER ROOFING INC].leads': 2, '[creditor=TESTOWNER ROOFING INC].judgment_amount': 105000, '[creditor=TESTOWNER ROOFING INC].leads_net_equity_known': 680000}
+- ask: How much equity do CREDIT LLC's Ohio debtors have? (state typed in lower case)
+  tool: creditor_portfolios
+  args: {state: oh, min_leads: 3}
+  why: ADA 180,000, BEN 180,000, GIL 130,000, JAN 70,000, QUIN 220,000; MIA and RAY unknown; UMA's was sold
+  has: {'[creditor=TESTOWNER CREDIT LLC].leads_net_equity_known': 780000}
+- ask: Who holds Kentucky's judgments?
+  tool: creditor_portfolios
+  args: {state: KY}
+  count: {'.': 1}
+  has: {0.creditor: TESTOWNER BIGCO LLC, 0.leads: 150, 0.judgments: 150, 0.judgment_amount: 1867500, 0.leads_net_equity_known: null}
+  why: no mortgage of that county is loaded, so nobody's equity is known
+- ask: Does any Kentucky creditor hold judgments against more than 150 debtors?
+  tool: creditor_portfolios
+  args: {state: KY, min_leads: 151}
+  count: {'.': 0}
+  says: [nothing found]
+- ask: Who holds Florida judgments worth buying?
+  tool: creditor_portfolios
+  args: {state: FL, min_leads: 2}
+  why: FUNDING CORP holds 83,000 against two owners of grade A, so the answer may not be "nothing found"
+  never: ['Coverage: nothing found']
+  says: [Coverage]
+- ask: Who holds Indiana judgments?
+  tool: creditor_portfolios
+  args: {state: IN}
+  count: {'.': 0}
+  says: [not covered]
+- ask: Which creditors hold the most judgments? (no state given)
+  tool: creditor_portfolios
+  args: {}
+  fails: state

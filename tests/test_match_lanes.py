@@ -17,9 +17,18 @@ def test_plan_has_every_run_once_with_neighbours_together() -> None:
     lanes = match_lanes.plan(sorted(STATES))
     assert len(lanes) == match_lanes.LANES
     assert " ".join(lanes).split() == sorted(STATES)
-    sizes = [len(x.split()) for x in lanes]
-    assert max(sizes) - min(sizes) <= 1
     assert match_lanes.plan(["TX-HARRIS", "AK"]) == ["AK", "TX-HARRIS"]
+    assert match_lanes.plan([]) == []
+
+
+def test_no_lane_has_more_downloading_than_its_time() -> None:
+    assert set(match_lanes.DOWNLOAD_MINUTES) <= set(STATES)
+    minutes = [match_lanes._minutes(x.split()) for x in match_lanes.plan(sorted(STATES))]
+    assert max(minutes) < match_lanes.LANE_MINUTES
+
+
+def test_a_long_run_is_not_put_with_others_when_a_machine_is_free() -> None:
+    assert match_lanes.plan(["AK", "AL", "NY", "OH"], lanes=3) == ["AK AL", "NY", "OH"]
 
 
 def test_plan_command_checks_names(capsys: pytest.CaptureFixture[str]) -> None:

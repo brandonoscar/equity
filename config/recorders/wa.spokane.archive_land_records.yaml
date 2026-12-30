@@ -5,7 +5,7 @@
 #
 # Drafted on 2026-12-22 from the 53 document types seen in names starting A, M, S and W in
 # 2017, 2021 and 2025 (the archive publishes no type list; a type not seen yet loads as OTHER with an
-# unknown_doc_code issue). Mapped by hand: ASSIGNMENT 4, ASSIGNMENT_OF_RENTS 1, DEED 4, DEED_OF_TRUST 1, EASEMENT 1, LAND_CONTRACT 1, LEASE 1, LIS_PENDENS 1, MORTGAGE 1, OTHER 26, PARTIAL_RELEASE 2, RELEASE 5, RESTRICTIVE_COVENANT 1, SUBORDINATION 1, SUBSTITUTE_TRUSTEE 1, TAX_LIEN_FEDERAL 1, TRANSFER_ON_DEATH_DEED 1.
+# unknown_doc_code issue). Mapped by hand: ASSIGNMENT 4, ASSIGNMENT_OF_RENTS 1, DEED 4, DEED_OF_TRUST 1, EASEMENT 1, LAND_CONTRACT 1, LEASE 1, LIS_PENDENS 1, MORTGAGE 1, NOTICE_OF_SALE 1, OTHER 25, PARTIAL_RELEASE 2, RELEASE 5, RESTRICTIVE_COVENANT 1, SUBORDINATION 1, SUBSTITUTE_TRUSTEE 1, TAX_LIEN_FEDERAL 1, TRANSFER_ON_DEATH_DEED 1.
 #
 # TODO(Brandon): confirm every mapping. In particular:
 #  - party roles come from the index's own party labels (party_roles; a code's parties: map
@@ -113,7 +113,7 @@ codes:
   "Manufactured Home Title": {name: "Manufactured Home Title", doc_type: OTHER, grantors: other, grantees: other}
   "Modification Agreement": {name: "Modification Agreement", doc_type: OTHER, grantors: other, grantees: other}
   "Mortgage": {name: "Mortgage", doc_type: MORTGAGE, grantors: other, grantees: other}
-  "Notice of Trustee Sale Commercial": {name: "Notice of Trustee Sale Commercial", doc_type: OTHER, grantors: other, grantees: other}
+  "Notice of Trustee Sale Commercial": {name: "Notice of Trustee Sale Commercial", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "Option": {name: "Option", doc_type: OTHER, grantors: other, grantees: other}
   "Partial Release": {name: "Partial Release", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases}
   "Partial Release Of Mortgage": {name: "Partial Release Of Mortgage", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases}

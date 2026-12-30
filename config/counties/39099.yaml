@@ -12,11 +12,11 @@ min_interval_s: 1.0
 county: {constant: "099"}
 fields:
   parcel_id: PARCEL_ID   # '19-027-0-067.00-0'
-  # OWNNAME3 is OWNNAME1 + OWNNAME2 in one field ('MICKEY WILLIAM & MICKEY LORI',
+  # OWNNAME3 is OWNNAME1 + OWNNAME2 in one field ('TESTOWNER BOB & TESTOWNER ANN',
   # 'YOUNGSTOWN NEIGHBORHOOD DEVELOPMENT CORPORATION').
   owner1: OWNNAME3
   # The mailing street is split into MAILNUM / MAILPREF / MAILSTREET / MAILSUFFIX(D) and the
-  # combined MAIL_ADDRESS is comma-joined with city, state and ZIP ('13907 OYSTER RD,ALLIANCE,OH,
+  # combined MAIL_ADDRESS is comma-joined with city, state and ZIP ('100 TEST RD,ALLIANCE,OH,
   # 44601'), which the adapter does not split, so only the city, state and ZIP are mapped.
   mail_city: MAILCITY
   mail_state: MAILSTATE

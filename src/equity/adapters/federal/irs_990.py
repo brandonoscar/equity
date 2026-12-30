@@ -65,6 +65,7 @@ from equity.adapters.federal.bulk_files import (
     scrub_json,
     text,
     zip_members,
+    zip_size,
 )
 from equity.adapters.rows import RecordContext, canonical_json
 
@@ -73,6 +74,7 @@ BASE = "https://apps.irs.gov/pub/epostcard/990/xml"
 BATCH = re.compile(r"/990/xml/(\d{4})/(\d{4})_TEOS_XML_([0-9A-Z]+)\.zip$", re.I)
 CHECKED_ON = "2026-11-25"
 SLICE = 100_000  # members a partition reads
+PIECE = 32 << 20  # bytes one request asks for when a download that was cut short is finished
 FORMS = {"990": "IRS990", "990EZ": "IRS990EZ", "990PF": "IRS990PF"}
 PEOPLE = {"IRS990": "Form990PartVIISectionAGrp", "IRS990EZ": "OfficerDirectorTrusteeEmplGrp",
           "IRS990PF": "OfficerDirTrstKeyEmplGrp"}  # fmt: skip
@@ -326,12 +328,52 @@ class IRS990Officers(Adapter):
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         self._folder = tempfile.TemporaryDirectory(dir=self.cache_dir)
         dest = Path(self._folder.name) / Path(url).name
-        resp = self.client.download(url, dest)
-        if resp.status != 200 or not zipfile.is_zipfile(dest):
+        try:
+            resp = self.client.download(url, dest)
+            if resp.status != 200:
+                raise RuntimeError(f"{url}: HTTP {resp.status} ({resp.content_type})")
+            if not zipfile.is_zipfile(dest):
+                self._finish_download(url, dest, resp.content_type)
+        except BaseException:
             self._drop_batch()
-            raise RuntimeError(f"{url}: HTTP {resp.status} ({resp.content_type})")
+            raise
         self._batch = (url, dest, resp.retrieved_at)
         return dest, resp.retrieved_at
+
+    def _finish_download(self, url: str, dest: Path, content_type: str) -> None:
+        """Read the rest of a zip whose download was cut short: a connection the server closes
+        part way ends the body without an error (2025 05B, 2026-12-28: HTTP 200, no zip end
+        record; the file on the server is whole). The size comes from the zip's last bytes."""
+        have = dest.stat().st_size
+        with dest.open("rb") as fh:
+            if fh.read(4) != b"PK\x03\x04":
+                raise RuntimeError(f"{url}: the answer is not a zip ({content_type})")
+            at = max(have - RangeFile.TAIL, 0)
+            fh.seek(at)
+            last = fh.read()
+        tail = self.client.get_suffix(url, RangeFile.TAIL)
+        if tail.status != 206:
+            raise RuntimeError(f"{url}: HTTP {tail.status} to a Range request")
+        size = zip_size(tail.content)
+        if have >= size:
+            raise RuntimeError(f"{url}: {have} bytes read of a zip of {size}, and no zip")
+        # The bytes we end with are asked again: a batch issued anew since then differs.
+        with dest.open("r+b") as fh:
+            fh.seek(at)
+            while at < size:
+                end = min(at + PIECE, size)
+                piece = self.client.get_range(url, at, end - 1)
+                if piece.status != 206 or len(piece.content) != end - at:
+                    raise RuntimeError(
+                        f"{url}: HTTP {piece.status}, bytes {at}-{end - 1} not whole"
+                    )
+                if last and not piece.content.startswith(last):
+                    raise RuntimeError(f"{url}: the file changed during the download")
+                last = b""
+                fh.write(piece.content)
+                at = end
+        if not zipfile.is_zipfile(dest):
+            raise RuntimeError(f"{url}: no zip after its last byte ({size})")
 
     def _drop_batch(self) -> None:
         if self._folder is not None:

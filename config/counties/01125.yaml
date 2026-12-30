@@ -13,7 +13,7 @@ use_restrictions: [no_redistribution]
 fields:
   parcel_id: pclnum      # '0101110000001000'; PCNUM_FMT is the punctuated form
   # AddlNames (filled on 28,791 rows) continues the owner line: the co-owner after a trailing
-  # '&' / 'ETUX' ('HUBBARD JOHN D &' + 'BEVERLY HUBBARD') or the rest of a company name
+  # '&' / 'ETUX' ('TESTOWNER BOB D &' + 'ANN TESTOWNER') or the rest of a company name
   # ('SERIES ONE OF TWIN CREEKS' + 'TIMBER LLC'), so the two are joined.
   owner1: {join: [pcloNAME, AddlNames]}
   mail_line1: addSTRT1

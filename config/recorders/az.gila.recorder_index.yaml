@@ -286,7 +286,7 @@ codes:
   "NR": {desc: "Notice Of Rescission", doc_type: OTHER, grantors: other, grantees: other}
   "NTHFR": {desc: "Notice Of Intent To Hold/fee Receipt", doc_type: OTHER, grantors: other, grantees: other}
   "NTRST": {desc: "Notice Of Trust", doc_type: OTHER, grantors: other, grantees: other}
-  "NTS": {desc: "Notice Of Trustee Sale", doc_type: OTHER, grantors: other, grantees: other}
+  "NTS": {desc: "Notice Of Trustee Sale", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "OATH": {desc: "Oath", doc_type: OTHER, grantors: other, grantees: other}
   "OCS": {desc: "Order Confirming Sale", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "OP": {desc: "Option", doc_type: OTHER, grantors: other, grantees: other}

@@ -1,0 +1,43 @@
+source_id: il.shelby.parcels
+state: IL
+# Shelby County (IL) parcels: hosted feature layer 'REACH Parcels' (layer 0 of REACH_Parcels)
+# in the county's ArcGIS Online org (countyofshelby.maps.arcgis.com, item
+# c86dfb43482c4b869dfa3c3b0dae58d1, 'Reach Parcels used for popups and widgets for Shelby
+# REACH'), the data of the REACH Assessor Map that Bruce Harris & Associates (BHA) runs for the
+# county at shelby-il.bhamaps.com, which the county Zoning page links as 'Supervisor of
+# Assessments GIS Map'. Data last edited 2026-11-01; YearBegin (the year a parcel record
+# began) runs to 2025 (363 owner rows begun 2024-2025). 21,355 rows on 2026-12-15, PrimaryName
+# filled on 21,105: owner and property class. Same DevNet schema as il.de_witt.parcels and
+# il.marshall.parcels.
+# ParcelNumber (the dashed tax-system number; PIN_with_Dash is the same on every owner row) is
+# on every owner row and repeats (21,097 distinct; split and multipart shapes): the lowest
+# OBJECTID row wins. Only owner rows are read (the filter), so no parcel loses its owner to a
+# nameless shape. Name is the polygon's own number and is not used.
+layer_url: https://services6.arcgis.com/nVxsrc8f8eCUeWXM/arcgis/rest/services/REACH_Parcels/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "173"}
+filter: "PrimaryName IS NOT NULL AND PrimaryName <> '' AND PrimaryName <> ' '"
+fields:
+  parcel_id: ParcelNumber
+  # PrimaryName is DevNet's primary name, the whole owner line ('A & B'), as in
+  # il.de_witt.parcels; 16 owner rows carry a care-of or ATTN part and 8 a '%' inside it,
+  # kept as published (no other owner field).
+  owner1: PrimaryName
+  # Illinois property class without leading zeros (40, 21, 11, 30, 60, 90, 91 ...); 5000 on 11
+  # owner rows, kept as published.
+  land_use_code: UseCode
+# PrimaryAddress (the owner's mailing address) is NOT mapped: it is one string with '~'
+# between lines on 20,817 of its 21,099 owner rows ('STREET~CITY, ST  ZIP', some with a
+# third line), which the adapter cannot split (as in il.de_witt.parcels). SiteAddress is NOT
+# mapped either: it is 'STREET~CITY, IL ZIP' on 10,684 of its 10,796 owner rows (52 start
+# with '~', no street), and the one-string parser would keep '~CITY' on the street line.
+# Zoning is empty on every owner row.
+value_basis: "ValuationSlot1-4 are present but unlabeled, and the layer has no tax-year or assessment-year field (YearBegin is the year a parcel record began, 0 to 2025; YearRetired is 0 on every owner row), so no values or tax_year are mapped and no assessment facts are emitted. The layer has no deed, sale or homestead fields; ExemptAmt* / ExemptNum* (exemption amounts and record numbers) are not mapped since homestead is only written with an assessment. TaxCode (taxing district), LegalDescription, SubdivisionName, TownshipName, AlternateParcelNumber, StringVar1-8 and the acreage fields are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=c86dfb43482c4b869dfa3c3b0dae58d1
+  summary: "Shelby County, Illinois ArcGIS Online organization (countyofshelby.maps.arcgis.com), hosted feature service REACH_Parcels (item c86dfb43482c4b869dfa3c3b0dae58d1, the data of the county's BHA REACH Assessor Map), public, query and extract, free, no login, token or fee. The county Zoning page (shelbycounty-il.gov/cozone.aspx) links 'Supervisor of Assessments GIS Map' = shelby-il.bhamaps.com, which loads the AGOL experience b1590059 'Shelby County Reach' whose web map uses this layer. No licenseInfo, accessInformation or description on the item, web map or experience and no description or copyrightText on the layer (read 2026-12-15); no GIS data-sale, redistribution or bulk-use wording on the county assessor or zoning pages (research notes county_check29.md). shelby-il.bhamaps.com/llms.txt 403. services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); shelby-il.bhamaps.com/robots.txt 403 (no rules); www.shelbycounty-il.gov/robots.txt answers 200 (read in the research pass, county_check29.md)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

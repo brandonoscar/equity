@@ -248,6 +248,53 @@ def test_full_fetch_streams_the_batch_to_disk_and_deletes_it(
     assert seen and not any(p.exists() for p in tmp_path.rglob("*.zip"))
 
 
+def _cut_client(server: _RangeServer, body: bytes) -> BulkClient:
+    """A client whose streamed download answers HTTP 200 with only `body`."""
+
+    def stream(u: str, headers: Mapping[str, str], timeout: float, dest: Path
+               ) -> tuple[int, str]:  # fmt: skip
+        dest.write_bytes(body)
+        return 200, "application/zip"
+
+    return BulkClient(transport=server, stream_transport=stream, sleep=lambda s: None,
+                      now=lambda: AT)  # fmt: skip
+
+
+def test_a_download_cut_short_is_finished_by_range(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The server closes the connection part way: HTTP 200, no error, and half a zip."""
+    url = "https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_05B.zip"
+    monkeypatch.setattr(IRS990Officers, "cache_dir", tmp_path)
+    monkeypatch.setattr(irs_990, "PIECE", 700, raising=False)
+    monkeypatch.setattr(irs_990.RangeFile, "TAIL", 300)
+    request = FetchRequest({"year": "2025", "batch": "05B"})
+    for cut in (100, len(BATCH) // 2, len(BATCH) - 1):
+        server = _RangeServer({url: BATCH})
+        fetched = IRS990Officers(_cut_client(server, BATCH[:cut])).fetch(request)
+        assert [f["object_id"] for f in json.loads(fetched.content)["filings"]] == [
+            "2025001", "2025003", "2025004"]  # fmt: skip
+        assert server.bytes_sent <= len(BATCH) - cut + 600  # the rest, not the file again
+    assert not list(tmp_path.rglob("*.zip"))
+
+
+def test_an_answer_that_is_no_zip_or_another_file_fails_the_batch(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    url = "https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_05B.zip"
+    monkeypatch.setattr(IRS990Officers, "cache_dir", tmp_path)
+    request = FetchRequest({"year": "2025", "batch": "05B"})
+    whole = _RangeServer({url: BATCH})
+    with pytest.raises(RuntimeError, match="not a zip"):
+        IRS990Officers(_cut_client(whole, b"<html>Sorry</html>")).fetch(request)
+    other = b"PK\x03\x04" + bytes(200)  # the first bytes of a batch that was issued again
+    with pytest.raises(RuntimeError, match="the file changed"):
+        IRS990Officers(_cut_client(whole, other)).fetch(request)
+    with pytest.raises(RuntimeError, match="HTTP 404 to a Range request"):
+        IRS990Officers(_cut_client(_RangeServer({}), BATCH[:100])).fetch(request)
+    assert not list(tmp_path.rglob("*.zip"))
+
+
 def test_a_big_batch_is_read_in_slices_from_one_download(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

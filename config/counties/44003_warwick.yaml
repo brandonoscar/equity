@@ -28,7 +28,7 @@ fields:
   mail_city: OwnerCity
   mail_state: OwnerState
   mail_zip: OwnerZip
-  situs_line1: PropertyAddress   # '600 POTOWOMUT RD' (no city or ZIP; Potowomut addresses are postal East Greenwich)
+  situs_line1: PropertyAddress   # '100 TEST RD' (no city or ZIP; Potowomut addresses are postal East Greenwich)
   situs_state: {const: RI}
 value_basis: "No value fields: the layer carries owners, mailing and property addresses, map sheet and parcel numbers only, so no assessment rows are written. Values are in Warwick's assessor database (not public as a layer)."
 terms:
