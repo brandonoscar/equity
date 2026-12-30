@@ -234,6 +234,14 @@ pauses:
     sure: high
     checked_on: 2026-12-28
   # A challenge is a stop (owner's rulings of 2026-12-17).
+  # Found by the 2026-12-28 terms check (docs/terms_check/all_sites.md); its config read the
+  # service as open on 2026-11-16.
+  - sources: [ca.riverside.parcels]
+    says: "the county map server answers a script with a bot challenge (\"Enable JavaScript and
+      cookies to continue\")"
+    published: "the answers to requests for robots.txt, the layer and the service"
+    sure: high
+    checked_on: 2026-12-28
   - sources: [nc.columbus.recorder_index]
     says: "the site now answers with a Cloudflare challenge"
     published: "the answer to a request for robots.txt"
