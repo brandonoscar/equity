@@ -2196,20 +2196,21 @@ def label_amounts(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
 def _claims_listed(rows: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
     """One row per claim, by judgment_ref. The debtors of a case filed for several (court rows:
     judgment_uids, the judgments that name the row's debtor) are one claim only when they share
-    a judgment; further claims under the same ref are keyed ref#judgment_uid."""
-    groups: dict[str, list[tuple[set[str], list[dict[str, Any]]]]] = defaultdict(list)
-    for r in rows:
-        uids, members = {str(u) for u in r.get("judgment_uids") or []}, [r]
-        apart = []
-        for had, old in groups[r["judgment_ref"]]:
-            if not uids or not had or uids & had:
-                uids, members = uids | had, old + members
-            else:
-                apart.append((had, old))
-        groups[r["judgment_ref"]] = [*apart, (uids, members)]
-    return {(ref if len(found) == 1 else f"{ref}#{min(uids)}"):
-            max(members, key=lambda m: float(m["amount"] or 0))
-            for ref, found in groups.items() for uids, members in found}  # fmt: skip
+    a judgment; further claims under one ref are keyed ref#judgment_uid. A debtor who owes the
+    judgments of several listed claims adds none: their judgments are counted already."""
+    groups: dict[str, list[tuple[set[str], dict[str, Any]]]] = defaultdict(list)
+    for r in sorted(rows, key=lambda r: (len(r.get("judgment_uids") or []),
+                                         sorted(map(str, r.get("judgment_uids") or [])),
+                                         -float(r["amount"] or 0))):  # fmt: skip
+        uids, claims = {str(u) for u in r.get("judgment_uids") or []}, groups[r["judgment_ref"]]
+        held = [n for n, (had, _row) in enumerate(claims) if not uids or not had or uids & had]
+        if not held:
+            claims.append((uids, r))
+        elif len(held) == 1:
+            had, row = claims[held[0]]
+            claims[held[0]] = (had | uids, max(row, r, key=lambda m: float(m["amount"] or 0)))
+    return {(ref if len(found) == 1 else f"{ref}#{min(uids)}"): row
+            for ref, found in groups.items() for uids, row in found}  # fmt: skip
 
 
 def judgment_totals(con: duckdb.DuckDBPyConnection,
@@ -2217,7 +2218,8 @@ def judgment_totals(con: duckdb.DuckDBPyConnection,
     """Headline totals over judgment rows (as judgments() returns them, so over the rows
     shown), each claim counted once. Rows with one judgment_ref are one claim (a judgment
     listed for several leads or parcels), unless its debtors owe separate judgments filed under
-    one case number (judgment_uids), which are a claim each. A recorded judgment that corrects
+    one case number (judgment_uids), which are a claim each (a debtor who owes several of them
+    counts at the largest, so the total is a floor). A recorded judgment that corrects
     or re-records another listed one (instrument_refs SAME_CLAIM_REFS, same source) joins its
     claim. A
     claim's amount is that of its latest-recorded member that states one; a claim no member
@@ -2264,11 +2266,17 @@ def judgment_totals(con: duckdb.DuckDBPyConnection,
         for c in cases:
             by_case[c["case_ref"]].append((uid[key], c["link"]))
     single = _single_judgment_cases(con, by_case)
+    court: dict[str, list[str]] = defaultdict(list)
+    for listed, row in by_ref.items():
+        court[row["judgment_ref"]].append(listed)
     for case_ref, linked in sorted(by_case.items()):
         first = min(ref for ref, _link in linked)
         for ref, link in sorted(linked):
-            if case_ref in by_ref:  # the case's own court judgment row is listed
-                join(ref, case_ref, link)
+            if mine := court.get(case_ref):  # the case's own court judgment rows are listed
+                # of several, the one nearest in amount: never one more claim beside them
+                owed = float(by_ref[ref]["amount"] or 0)
+                join(ref, min(mine, key=lambda k: (abs(float(by_ref[k]["amount"] or 0) - owed), k)),
+                     link)  # fmt: skip
             elif case_ref in single and ref != first:
                 join(ref, first, link)
     claims: dict[str, list[dict[str, Any]]] = defaultdict(list)
