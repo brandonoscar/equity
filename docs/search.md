@@ -137,6 +137,33 @@ export has none; 2.4M of its 134M addresses are of no record, and lead nowhere; 
 is written in DuckDB's v1.5 storage format so the MCP server, which pins its own DuckDB, can
 open it.
 
+### One county without the 34 GB pull (`equity.county_index`)
+
+```bash
+uv run python -m equity.county_index plan "Butler, PA"    # sources, files and GB; downloads little
+uv run python -m equity.county_index build "Butler, PA"   # or 42019, or pa.butler
+uv run python -m equity.search --db data/county/pa.butler.duckdb "NAME"
+```
+
+The same tables, keys, rules and leads as the shared index, holding the sources registered in the
+county and its cities, and the county's own parts of a statewide source built by county
+(`ny.statewide.parcels`). `--with <source>` adds one whole. What it leaves out is kept in its
+`county_index` table (source, held or not, why) and printed after a build: a statewide or national
+source, or one of the county's that storage does not hold in full. So nothing found there means
+"not in these sources", never "no". No matcher output is loaded.
+
+A county is 25,000 to 35,000 small files, and the bucket answers 429 above about 8 a second in all,
+so the count of files sets the time: about an hour. It goes on where it stopped, and a second build
+reads only the sources that changed. `--max-gb` (2) refuses a larger one. Build it once and
+hand the file on:
+
+```bash
+uv run python -m equity.lake_sync push-dir <folder holding only that .duckdb> derived/pilots/pa-butler
+uv run python -m equity.lake_sync pull-dir derived/pilots/pa-butler data/county
+```
+
+It holds names, so it stays private, and `search_index export` refuses to publish one.
+
 ## Search
 
 ```bash

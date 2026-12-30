@@ -69,6 +69,7 @@ STORAGE_VERSION = "v1.5.0"
 # re-indexes every source into the new layout.
 INDEX_VERSION = "4"
 LAKE = Path("data/lake")
+COUNTY_TABLE = "county_index"
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS sources (
@@ -79,6 +80,10 @@ CREATE TABLE IF NOT EXISTS sources (
 -- matcher rows went with it (comma-separated), loaded again if the source comes back.
 CREATE TABLE IF NOT EXISTS dropped_sources (
     source_id VARCHAR PRIMARY KEY, dropped_at TIMESTAMPTZ NOT NULL, states VARCHAR);
+-- Which county this index is of, when equity.county_index built it (empty in the shared index):
+-- each source of the county, whether the index holds it, and how much of it or why not.
+CREATE TABLE IF NOT EXISTS county_index (
+    fips VARCHAR, source VARCHAR, held BOOLEAN, note VARCHAR, built_at TIMESTAMPTZ);
 CREATE TABLE IF NOT EXISTS names (
     source_id VARCHAR, party_id VARCHAR, raw_name VARCHAR, party_kind VARCHAR,
     org_form VARCHAR, name_key VARCHAR, jurisdiction VARCHAR, address_id VARCHAR,
@@ -1251,17 +1256,19 @@ class RemoteSource:
         files, dirs = self.store.list_dir(f"{source_id}/")
         return not files and not dirs
 
+    def bundle(self, source_id: str) -> str:
+        """The source's stored state (_state.json), downloaded once."""
+        if source_id not in self._bundles:
+            self._bundles[source_id] = self.store.download(f"{source_id}/_state.json").decode()
+        return self._bundles[source_id]
+
     def version(self, source_id: str) -> str:
-        text = self._bundles.get(source_id)
-        if text is None:
-            text = self.store.download(f"{source_id}/_state.json").decode()
+        text = self.bundle(source_id)
         return hashlib.sha256(INDEX_VERSION.encode() + text.encode()).hexdigest()[:16]
 
     def tables(self, source_id: str) -> set[str]:
         """Lake tables this source built rows for (_counts.json in its bundle)."""
-        if source_id not in self._bundles:
-            self._bundles[source_id] = self.store.download(f"{source_id}/_state.json").decode()
-        counts = json.loads(json.loads(self._bundles[source_id]).get("_counts.json", "{}"))
+        counts = json.loads(json.loads(self.bundle(source_id)).get("_counts.json", "{}"))
         return {t for t, n in counts.items() if n}
 
     def stamp(self, source_id: str, table: str, name: str | None = None) -> str:
@@ -3131,6 +3138,8 @@ def export(con: duckdb.DuckDBPyConnection, store: Any, work: Path, log: Any = pr
         shown = "; ".join(lost[:10]) + (f"; and {len(lost) - 10} more" if len(lost) > 10 else "")
         raise ExportRefusedError(f"not exported, the shared index has more: {shown}")
 
+    if COUNTY_TABLE in _tables(con) and _count(con, COUNTY_TABLE):  # on no one's word
+        raise ExportRefusedError("not exported: this is one county's index (equity.county_index)")
     raw = stored_manifest(store)
     last = json.loads(raw) if raw else {}
     if not accept_losses and (lost := losses(con, last)):
