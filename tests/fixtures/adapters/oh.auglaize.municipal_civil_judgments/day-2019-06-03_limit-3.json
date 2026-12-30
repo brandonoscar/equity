@@ -1,0 +1,218 @@
+{
+ "broken": [],
+ "cases": [
+  {
+   "cause": "",
+   "docket": [
+    {
+     "day": "06/25/2019",
+     "text": "CONSENT JUDGMENT ENTRY FILED. BY TEST OF THE TEST TEST, THE PLAINTIFF TEST TEST A JUDGMENT AGAINST TEST TEST TEST IN THE SUM OF $7447.41 AND COSTS OF TEST TEST."
+    },
+    {
+     "day": "07/22/2019",
+     "text": "TEST FOR CERTIFICATE OF JUDGMENT FILED"
+    },
+    {
+     "day": "07/22/2019",
+     "text": "CERTIFICATE OF JUDGMENT TEST TO TEST TEST"
+    },
+    {
+     "day": "08/19/2019",
+     "text": "CERTIFICATE OF JUDGMENT TEST AND FILED: TEST 19TEST, 2019 AT 3:20 TEST.TEST. TEST AS CASE NUMBER 2019 TEST 0133 TEST. TEST TEST, CLERK OF TEST TEST COUNTY TEST BY: TEST TEST, TEST CLERK"
+    },
+    {
+     "day": "06/09/2021",
+     "text": "TEST SATISFACTION FILED. THE JUDGMENT IN TEST TEST TEST TEST PAID THE TEST TEST TEST SATISFIED AND TEST OF TEST."
+    }
+   ],
+   "filed": "06/03/2019",
+   "judged": "06/25/2019",
+   "judgments": [
+    {
+     "against": "TESTOWNER AC0B74 - Defendant",
+     "amount": "7,447.41",
+     "costs": "39.20",
+     "date": "06/25/2019",
+     "day": "06/25/2019",
+     "for": "TESTOWNER 5F2A6F NA - Plaintiff",
+     "type": "CONSENT JUDGMENT"
+    },
+    {
+     "against": "",
+     "amount": "",
+     "costs": "",
+     "date": "",
+     "day": "06/09/2021",
+     "for": "",
+     "type": "SATISFACTION"
+    }
+   ],
+   "liens": [],
+   "number": "2019 CVF 00568",
+   "parties": [
+    {
+     "address": "4070 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 5F2A6F NA",
+     "outcome": "",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "384 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER AC0B74",
+     "outcome": "",
+     "side": "Defendant"
+    }
+   ],
+   "status": "CLOSED"
+  },
+  {
+   "cause": "",
+   "docket": [
+    {
+     "day": "07/16/2019",
+     "text": "MOTION FOR DEFAULT JUDGMENT FILED."
+    },
+    {
+     "day": "07/18/2019",
+     "text": "JUDGMENT ENTRY FILED. TEST TEST TEST TEST AND TEST TEST THE PLAINTIFF TEST OF TEST TEST TEST TEST A JUDGMENT AGAINST DEFENDANT TEST TEST TEST IN THE AMOUNT OF $7325.55 AND THE COURT COSTS OF TEST TEST"
+    },
+    {
+     "day": "09/23/2019",
+     "text": "CERTIFICATE OF JUDGMENT TEST TO TEST TEST, TEST"
+    },
+    {
+     "day": "10/16/2019",
+     "text": "CERTIFICATE OF JUDGMENT TEST AND FILED: TEST 16, 2019 AT 12:48 TEST TEST AS CASE NUMBER 2019 TEST 0164 TEST. TEST TEST, CLERK OF TEST TEST COUNTY TEST BY: TEST TEST, TEST CLERK"
+    },
+    {
+     "day": "05/09/2022",
+     "text": "TEST OF SATISFACTION OF JUDGMENT FILED"
+    }
+   ],
+   "filed": "06/03/2019",
+   "judged": "07/18/2019",
+   "judgments": [
+    {
+     "against": "TESTOWNER 7E9346 - Defendant",
+     "amount": "7,325.55",
+     "costs": "39.95",
+     "date": "07/18/2019",
+     "day": "07/18/2019",
+     "for": "TESTOWNER 5F2A6F NA - Plaintiff",
+     "type": "DEFAULT JUDGEMENT"
+    },
+    {
+     "against": "",
+     "amount": "",
+     "costs": "",
+     "date": "",
+     "day": "05/10/2022",
+     "for": "",
+     "type": "SATISFACTION"
+    }
+   ],
+   "liens": [],
+   "number": "2019 CVF 00569",
+   "parties": [
+    {
+     "address": "4381 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 5F2A6F NA",
+     "outcome": "",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "8434 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 7E9346",
+     "outcome": "",
+     "side": "Defendant"
+    }
+   ],
+   "status": "CLOSED"
+  },
+  {
+   "cause": "",
+   "docket": [
+    {
+     "day": "07/16/2019",
+     "text": "MOTION FOR DEFAULT JUDGMENT FILED."
+    },
+    {
+     "day": "07/18/2019",
+     "text": "JUDGMENT ENTRY FILED. TEST TEST TEST TEST AND TEST TEST THE PLAINTIFF TEST OF TEST TEST TEST TEST A JUDGMENT AGAINST DEFENDANT TEST TEST TEST IN THE AMOUNT OF $3464.51 AND THE COURT COSTS OF TEST TEST"
+    },
+    {
+     "day": "07/27/2021",
+     "text": "TEST, TEST AND TEST OF TEST, TEST TEST, TEST TEST, (2) TEST TO JUDGMENT TEST WITH TEST FOR TEST TEST TEST TEST TO TEST."
+    },
+    {
+     "day": "08/12/2021",
+     "text": "TEST TO COURT TO RELEASE TEST FILED BY PLAINTIFF FILED. TEST TEST TEST BY TEST TEST TEST PLAINTIFF, TEST OF TEST, TEST.A., TEST TEST TEST THE TEST COUNTY MUNICIPAL COURT CLERK OF COURT TO RELEASE THE TEST, TEST IN TEST OF TEST OF TEST, TEST.A. AND AGAINST TEST TEST. TEST. PLAINTIFF TEST TEST THE CLERK OF TEST TO TEST TEST TEST TEST THE TEST TEST TEST TEST IN TEST."
+    },
+    {
+     "day": "08/27/2021",
+     "text": "TEST OF SATISFACTION OF JUDGMENT FILED"
+    }
+   ],
+   "filed": "06/03/2019",
+   "judged": "07/18/2019",
+   "judgments": [
+    {
+     "against": "TESTOWNER ABEDB4 - Defendant",
+     "amount": "3,464.51",
+     "costs": "39.95",
+     "date": "07/18/2019",
+     "day": "07/18/2019",
+     "for": "TESTOWNER 5F2A6F NA - Plaintiff",
+     "type": "DEFAULT JUDGEMENT"
+    },
+    {
+     "against": "",
+     "amount": "",
+     "costs": "",
+     "date": "",
+     "day": "08/27/2021",
+     "for": "",
+     "type": "SATISFACTION"
+    }
+   ],
+   "liens": [],
+   "number": "2019 CVF 00570",
+   "parties": [
+    {
+     "address": "4381 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 5F2A6F NA",
+     "outcome": "",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "4246 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER ABEDB4",
+     "outcome": "",
+     "side": "Defendant"
+    },
+    {
+     "address": "3706 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER EC7BF9",
+     "outcome": "",
+     "side": "EMPLOYER"
+    }
+   ],
+   "status": "CLOSED"
+  }
+ ],
+ "cases_opened": 4,
+ "day": "2019-06-03",
+ "left_out": {
+  "creditor": 0,
+  "no_judgment": 0
+ },
+ "listed": 9,
+ "total": 9
+}

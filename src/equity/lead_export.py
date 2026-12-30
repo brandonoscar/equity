@@ -10,7 +10,8 @@
 `export` writes one CSV row per unpaid claim of record in the run (claims.parquet: is_claim
 and not released), largest first, with every column the run holds about it:
 
-  claim          claim_uid, kind, source, debt kind, legal form, amount, date
+  claim          claim_uid, kind, source, debt kind, legal form, amount, date, and payoffs:
+                 'payoffs not checked' where no one can say it is unpaid (equity.matching.payoffs)
   holder         the creditor of record as written, the registry entities it names and their
                  status as printed (fact holder_registry_status), and with --registry the
                  entities' principal address from those registry sources
@@ -77,6 +78,7 @@ from equity import (
     buy_box,
     facts,
     forensic,
+    freshness,
     intake_docket,
     intake_liens,
     intake_screen,
@@ -163,7 +165,7 @@ WITH c AS (
     FROM contact_log GROUP BY claim_uid
 )
 SELECT c.claim_uid, c.claim_kind, c.source_id, c.debt_kind, c.legal_form,
-       CAST(c.amount AS DOUBLE) AS amount, c.claim_on,
+       CAST(c.amount AS DOUBLE) AS amount, c.claim_on, c.payoffs,
        array_to_string(c.creditor_names, '; ') AS holder_names, h.holder_sos_ids,
        h.holder_registry_status, ha.holder_registry_address,
        array_to_string(c.attorney_names, '; ') AS attorney_names,
@@ -214,6 +216,10 @@ def _open(folder: Path, lake: Path, registry: list[str], log: Path
         raise FileNotFoundError(f"no claims.parquet in {folder} (run the match first)")
     con = duckdb.connect()
     _table(con, "claims", folder / "claims.parquet")
+    if "payoffs" not in {r[0] for r in con.execute("DESCRIBE claims").fetchall()}:
+        # a run from before the label: nothing is said
+        con.execute("ALTER VIEW claims RENAME TO claims_v")
+        con.execute("CREATE VIEW claims AS SELECT *, NULL::VARCHAR AS payoffs FROM claims_v")
     for name, empty in OPTIONAL.items():
         path = folder / f"{name}.parquet"
         if path.exists():
@@ -339,9 +345,10 @@ def _add_context(cols: list[str], data: list[tuple[Any, ...]], index: Path
 def export(run: str, out: Path, *, derived: Path = DERIVED, lake: Path = LAKE,
            min_amount: float = 0.0, county: str | None = None, search: str | None = None,
            registry: list[str] | None = None, log: Path = CONTACT_LOG,
-           index: Path | None = None) -> int:  # fmt: skip
+           index: Path | None = None, as_of: dt.date | None = None,
+           freshness_cache: Path = freshness.CACHE) -> int:  # fmt: skip
     """Write the run's unpaid claims to `out` as CSV; returns the row count. With `index` (a
-    search index), CONTEXT_COLUMNS follow the run's columns."""
+    search index), CONTEXT_COLUMNS follow the run's columns; DATE_COLUMNS close every row."""
     folder = derived / run.lower()
     con, sql_summary = _open(folder, lake, registry or [], log)
     only = ""
@@ -358,12 +365,40 @@ def export(run: str, out: Path, *, derived: Path = DERIVED, lake: Path = LAKE,
     cols, data = _query(con, sql_summary, only, True, min_amount, county)
     if index is not None:
         cols, data = _add_context(cols, data, index)
+    cols, data = add_dates(cols, data, as_of or dt.datetime.now(dt.UTC).date(), lake,
+                           freshness_cache)  # fmt: skip
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", newline="") as f:
         w = csv.writer(f)
         w.writerow(cols)
         w.writerows(data)
     return len(data)
+
+
+# The columns every export ends with: when the claim's source was last read
+# (equity.freshness: the lake's fetch log, or the saved dates of `freshness refresh`), and a
+# warning when that debt source is over STALE_DAYS old on the export's date.
+DATE_COLUMNS: dict[str, str] = {
+    "source_read_on": "the date the claim's source was last read; blank when not known",
+    "source_read_basis": "how that date is known: fetched (the source's fetch log) or not known",
+    "source_stale": "a warning when the source was read over 30 days before the export, or "
+    "its read date is not known; blank otherwise",
+}
+
+
+def add_dates(cols: list[str], data: list[tuple[Any, ...]], on: dt.date, lake: Path,
+              cache: Path) -> tuple[list[str], list[tuple[Any, ...]]]:  # fmt: skip
+    """DATE_COLUMNS after the row's own, by its source_id."""
+    at = cols.index("source_id")
+    reads = freshness.last_read({r[at] for r in data if r[at]}, None, lake, cache)
+    out = []
+    for r in data:
+        read = reads.get(r[at]) if r[at] else None
+        if read is None:
+            out.append((*r, None, "not known", "source not named"))
+            continue
+        out.append((*r, read.read_on, read.basis, freshness.stale(read, on) or None))
+    return [*cols, *DATE_COLUMNS], out
 
 
 # How each intake field is read from the run's tables (config/intake_template.yaml names
@@ -523,7 +558,7 @@ def _flags(con: duckdb.DuckDBPyConnection, folder: Path) -> dict[tuple[str, str]
     return out
 
 
-CLAIM_COLS = ("claim_kind", "released", "legal_form", "debt_kind", "claim_on", "amount",
+CLAIM_COLS = ("claim_kind", "released", "payoffs", "legal_form", "debt_kind", "claim_on", "amount",
               "court_level", "entry_method", "defendant_represented", "service_method",
               "served_on", "defendant_appeared", "case_type",
               "nature_of_suit", "debtor_party_kinds", "person_ids", "debtor_party_ids",
@@ -663,6 +698,8 @@ def intake_rows(
                 hits |= flags.get((kind, i), set())
         if c["released"]:
             hits.add("release_found")
+        if c["payoffs"]:
+            hits.add("payoffs_not_checked")
         links = holders.chain(assigned.get(uid, []))
         if links:
             hits.add("assignment_found")
@@ -678,13 +715,15 @@ def intake_rows(
             f"{', '.join(claims[o]['creditor_names'] or []) or 'creditor not named'} "
             f"{claims[o]['amount'] if claims[o]['amount'] is not None else 'amount not stated'} "
             f"{claims[o]['claim_on'] or 'date not stated'} "
-            f"{'release found' if claims[o]['released'] else 'no release found'} [{o}]"
+            + ("release found" if claims[o]["released"]
+               else claims[o]["payoffs"] or "no release found") + f" [{o}]"
             for o in others)  # fmt: skip
         case = [x for x in (c["case_type"], f"NOS {c['nature_of_suit']}"
                             if c["nature_of_suit"] else None) if x]  # fmt: skip
         la = ahead.get(uid) or {"liens": [], "values": []}
         bk = list({b["case_uid"]: b for p in people for b in bankrupt.get(p, [])}.values())
         notes = [f"ref {c['source_id'] or rec['source_id']}:{uid}"]
+        notes += [c["payoffs"]] if c["payoffs"] else []
         notes += [f"people {'; '.join(people)}"] if people else []
         notes += [f"debtor parties {'; '.join(parties)}"] if parties else []
         if rec["holder_registry_status"]:

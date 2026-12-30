@@ -1,0 +1,71 @@
+name: backup
+
+# Copies new and changed lake files to the second store (equity.backup). The lake is only read.
+# By hand only: each run downloads from storage, which bills it. Start with `sources` set to one
+# small source: it is copied, then every byte is read back and checked.
+# Needs the secrets SUPABASE_SECRET_KEY, BACKUP_S3_KEY_ID and BACKUP_S3_SECRET, and the repository
+# variables BACKUP_S3_ENDPOINT (https://s3.<region>.backblazeb2.com) and BACKUP_S3_BUCKET.
+# A run that stops at its time goes on where it was when started again. All runs together, however
+# often started, download at most equity.backup.READ_LIMIT, whose cost the owner approved.
+
+on:
+  workflow_dispatch:
+    inputs:
+      sources:
+        description: "Source ids, space separated, copied and read back (empty: the whole lake)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup
+  cancel-in-progress: false
+
+env:
+  UV_VERSION: "0.11.32"
+
+jobs:
+  copy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(inputs.sources != '' && '["1/1"]' || '["1/4", "2/4", "3/4", "4/4"]') }}
+    env:
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      BACKUP_S3_KEY_ID: ${{ secrets.BACKUP_S3_KEY_ID }}
+      BACKUP_S3_SECRET: ${{ secrets.BACKUP_S3_SECRET }}
+      BACKUP_S3_ENDPOINT: ${{ vars.BACKUP_S3_ENDPOINT }}
+      BUCKET: ${{ vars.BACKUP_S3_BUCKET }}
+      SOURCES: ${{ inputs.sources }}
+      SHARD: ${{ matrix.shard }}
+      # All runs together stop at the limit in equity.backup (READ_LIMIT); one run of named
+      # sources stops at 10 GB.
+      MAX_GB: ${{ inputs.sources != '' && 10 || 388 }}
+    steps:
+      - name: check inputs
+        run: |
+          if [ -z "$SUPABASE_SECRET_KEY" ] || [ -z "$BUCKET" ]; then
+            echo "::error::a secret or variable named at the top of this file is not set"; exit 1
+          fi
+          case "$SOURCES" in
+            *[!A-Za-z0-9_.\ -]*) echo "::error::sources must be source ids"; exit 1 ;;
+          esac
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+        with: { version: "${{ env.UV_VERSION }}" }
+      - run: make sync
+      - name: copy
+        run: |
+          only=()
+          if [ -n "$SOURCES" ]; then read -r -a ids <<< "$SOURCES"; only=(--only "${ids[@]}"); fi
+          uv run --locked python -m equity.backup run --vault "s3://$BUCKET" \
+            --shard "$SHARD" --max-gb "$MAX_GB" "${only[@]}"
+      - name: read the copy back
+        if: inputs.sources != ''
+        run: |
+          read -r -a ids <<< "$SOURCES"
+          uv run --locked python -m equity.backup verify --vault "s3://$BUCKET" --read --only "${ids[@]}"

@@ -1,0 +1,60 @@
+{
+ "export": "https://example.org/made-up-export.zip",
+ "file_date": null,
+ "rows": [
+  {
+   "account": "10",
+   "transfers": [
+    {
+     "book": null,
+     "code": "1",
+     "grantee": "TESTOWNER, NEW",
+     "grantor": "TESTOWNER, OLD",
+     "number": "202100050148",
+     "page": null,
+     "recorded": "2021-08-04",
+     "sold": "2021-08-02"
+    },
+    {
+     "book": null,
+     "code": "7",
+     "grantee": "TESTOWNER, OLD",
+     "grantor": "TESTOWNER BANK NA",
+     "number": null,
+     "page": null,
+     "recorded": null,
+     "sold": "2018-05-01"
+    }
+   ]
+  },
+  {
+   "account": "11",
+   "transfers": [
+    {
+     "book": null,
+     "code": "4",
+     "grantee": "TESTOWNER, NEW",
+     "grantor": "TESTOWNER, NEW",
+     "number": "2021002920",
+     "page": null,
+     "recorded": null,
+     "sold": "2020-12-30"
+    },
+    {
+     "book": null,
+     "code": "1",
+     "grantee": "TESTOWNER, NEW",
+     "grantor": "TESTOWNER, OLD",
+     "number": null,
+     "page": null,
+     "recorded": null,
+     "sold": "2062-01-01"
+    }
+   ]
+  }
+ ],
+ "slice": [
+  0,
+  1
+ ]
+}

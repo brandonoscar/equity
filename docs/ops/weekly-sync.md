@@ -1,14 +1,17 @@
 # Weekly sync
 
-Every source runs on GitHub Actions with no one in the loop. All three workflows need the
+What to do when something breaks: [runbook.md](runbook.md).
+
+Every source runs on GitHub Actions with no one in the loop. All of them need the
 repository secret `SUPABASE_SECRET_KEY` (object storage); without it they do nothing.
 
 | Step | Workflow | When | What it does |
 |---|---|---|---|
-| First load | `lake.yml` | every 6 hours | Builds every source not yet in the lake: parcel, zoning and lien-config sources, and every source a match run reads (`equity.lake.parcel_sources`). A new adapter wired into a run is picked up without listing it anywhere else. Also the county recorder and docket backfills listed in `config/hosted_recorders.yaml`, many sites to a job; one whose site refuses us gets `_stopped.json` and waits for the owner. |
+| First load | `lake.yml` | every 6 hours | Builds every source not yet in the lake: parcel, zoning and lien-config sources, and every source a match run reads (`equity.lake.parcel_sources`). A new adapter wired into a run is picked up without listing it anywhere else. Also the county recorder and docket backfills listed in `config/hosted_recorders.yaml`, many sites to a job; one whose site refuses us gets `_stopped.json` and waits for the owner. A part that fails is left for the next run while the others load; the job then stores what loaded and ends red, naming each failed source, the error's type and our line of code (`equity.build_report`). |
 | Refresh | `refresh.yml` | every 6 hours, acting on what is due | Re-fetches each source on its `config/refresh.yaml` rule: court RSS feeds on every run, sale listings daily (dated snapshots), debt and delinquent-tax lists weekly. A due ArcGIS or Socrata source whose published edit marker has not moved since its last build is carried instead of downloaded again (change gate, below). |
-| Match | `match.yml` | Mondays 10:13 UTC (or by hand) | Runs the debtor-to-owner matcher for every `STATES` key, one job per state (4 at a time), and uploads the results to storage under `derived/<state>/`. Only counts reach the job summary. |
-| Health | `nightly.yml` | daily | Checks every adapter's source and opens or updates the health issue for failing ones. |
+| Match | `match.yml` | Mondays 10:13 UTC (or by hand) | Runs the debtor-to-owner matcher for every `STATES` key, in 8 lanes, 4 at a time, so files that states share are downloaded once per lane (`equity.match_lanes`), and uploads the results to storage under `derived/<state>/`. Only counts reach the job summary. |
+| Health | `nightly.yml` | daily | Checks every adapter's source, hosts side by side, and stores the day's row counts and fields. |
+| Alarms | `alarms.yml` | after each job, and every 6 hours | Keeps one issue with everything that is wrong (`equity.alarms`). |
 
 Two tests keep new sources from falling out of the sync (`tests/test_refresh.py`): every debtor
 source a match run reads must have a refresh rule (or be listed as loaded once on purpose:

@@ -206,7 +206,7 @@ codes:
   "MORTGAGE - NOTICE OF DEFAULT & ELECTION TO SELL": {name: "MORTGAGE - NOTICE OF DEFAULT & ELECTION TO SELL", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "MORTGAGE - NOTICE OF LIS PENDENS": {name: "MORTGAGE - NOTICE OF LIS PENDENS", doc_type: OTHER, grantors: other, grantees: other}
   "MORTGAGE - NOTICE OF LIS PENDENS RELEASE": {name: "MORTGAGE - NOTICE OF LIS PENDENS RELEASE", doc_type: OTHER, grantors: other, grantees: other}
-  "MORTGAGE - NOTICE OF SALE": {name: "MORTGAGE - NOTICE OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - NOTICE OF SALE": {name: "MORTGAGE - NOTICE OF SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "MORTGAGE - NOTICE OF TAX-DEFERRED PROPERTIES": {name: "MORTGAGE - NOTICE OF TAX-DEFERRED PROPERTIES", doc_type: OTHER, grantors: other, grantees: other}
   "MORTGAGE - PARTIAL RECONVEYANCE": {name: "MORTGAGE - PARTIAL RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
   "MORTGAGE - PARTIAL RELEASE": {name: "MORTGAGE - PARTIAL RELEASE", doc_type: OTHER, grantors: other, grantees: other}

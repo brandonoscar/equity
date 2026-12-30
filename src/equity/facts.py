@@ -18,8 +18,9 @@ unverified: config/sol_proposed.yaml, labelled so), the scoring factors named as
 config/scoring.yaml, IRS-listed exempt organizations of the debtor's name
 (`exempt_org_same_name`, a lead), each parcel's context (listings by kind, parcel facts, the
 chain's open holders and their tenancy, the debtor's name in a rental registration name list),
-and `gaps`: what is unknown, so no reader mistakes
-a gap for a zero.
+each open mortgage on a parcel whose lender recorded an earlier mortgage on it
+(`open_mortgages_same_lender_prior`, the saved search open_mortgage_same_lender_prior), and
+`gaps`: what is unknown, so no reader mistakes a gap for a zero.
 
 Sheets name people: files go under data/derived/scores/facts/ (git-ignored).
 """
@@ -38,25 +39,30 @@ import duckdb
 
 from equity.config import _load
 from equity.parcel_context import rental_name_list_matches
+from equity.rules import searches
 from equity.search import (
     DEBT_TYPES,
     _in,
+    _named,
     _rows,
     grade_pair,
+    lots_of,
     pair_names,
     show,
     show_parcel,
     suppressed,
     suppression_keys,
 )
-from equity.search_index import DEFAULT_DB, connect, not_restricted_refs
+from equity.search_index import DEFAULT_DB, by_key, connect, not_restricted_refs
 
 OUT = Path("data") / "derived" / "scores" / "facts"
 MAX_PAIRS = 5  # debtor and owner refs graded per side
-SHEET_VERSION = "6"  # 2: bankruptcy_facts; 3: held_as_creditor; 4: value history, owner trust facts
+SHEET_VERSION = "7"  # 2: bankruptcy_facts; 3: held_as_creditor; 4: value history, owner trust facts
 # 5: parcel bankruptcy facts (co_owner_in_bankruptcy); 6: parcel context (listings by kind,
 # parcel facts, open chain holders with tenancy, rental name-list matches),
-# exempt_org_same_name, land-contract vendor rows in held_as_creditor
+# exempt_org_same_name, land-contract vendor rows in held_as_creditor;
+# 7: open_mortgages_same_lender_prior per parcel
+SAME_LENDER_PRIOR = "open_mortgage_same_lender_prior"
 
 
 def _ref(ref: str) -> tuple[str, str]:
@@ -84,10 +90,12 @@ LISTING_COUNT_KEYS = ("listings", "sources_searched", "sources_found", "first_da
 
 def _parcel_address_ids(con: duckdb.DuckDBPyConnection, uid: str) -> set[str]:
     """The parcel's situs addresses and its owners' mailing addresses (address_ids)."""
-    return {str(r[0]) for r in con.execute("""
-        SELECT situs_address_id FROM parcels WHERE parcel_uid = ?
-        UNION SELECT n.address_id FROM owners o JOIN names n USING (source_id, party_id)
-        WHERE o.parcel_uid = ?""", [uid, uid]).fetchall() if r[0] is not None}  # fmt: skip
+    situs = con.execute("SELECT situs_address_id FROM parcels WHERE parcel_uid = ?", [uid])
+    out = {str(r[0]) for r in situs.fetchall() if r[0] is not None}
+    held = con.execute(f"""SELECT source_id, party_id FROM owners
+        WHERE {by_key(con, "owners", "parcel_uid", [uid])}""").fetchall()  # noqa: S608
+    who = _named(con, [(str(s), str(p)) for s, p in held], "source_id, party_id, address_id")
+    return out | {str(r["address_id"]) for r in who if r["address_id"] is not None}
 
 
 def _listing_counts(context: dict[str, Any]) -> dict[str, dict[str, Any]]:
@@ -122,6 +130,31 @@ def parcel_context_facts(con: duckdb.DuckDBPyConnection, uid: str, rec: dict[str
         # same_address when the list's address is an owner's or the situs)
         "rental_name_list_matches": list(rentals.values()),
     }
+
+
+def same_lender_prior(con: duckdb.DuckDBPyConnection, state: str,
+                      parcels: list[str]) -> dict[str, list[dict[str, Any]]]:  # fmt: skip
+    """The saved search open_mortgage_same_lender_prior (config/searches/, its own params)
+    on these parcels of the state: per parcel_uid, each open mortgage whose lender recorded
+    an earlier mortgage on the parcel, with that earlier mortgage's ref and release. Empty
+    when the index lacks a table the search needs."""
+    spec = searches.load(searches.SEARCH_DIR / f"{SAME_LENDER_PRIOR}.yaml")
+    _name, sql, params, requires = searches.validate(spec)
+    have = {str(r[0]) for r in con.execute(
+        "SELECT table_name FROM duckdb_tables() UNION SELECT view_name FROM duckdb_views()"
+    ).fetchall()}  # fmt: skip
+    if not parcels or set(requires) - have:
+        return {}
+    cur = con.execute(sql, {**params, "state": state, "parcels": parcels})
+    cols = [d[0] for d in cur.description]
+    out: dict[str, list[dict[str, Any]]] = {}
+    for r in cur.fetchall():
+        row = dict(zip(cols, r, strict=True))
+        uid = str(row.pop("parcel_uid"))
+        for k in ("source_id", "instrument_uid"):
+            row.pop(k)
+        out.setdefault(uid, []).append(row)
+    return out
 
 
 def lead_row(con: duckdb.DuckDBPyConnection, lead_id: int) -> dict[str, Any] | None:
@@ -177,21 +210,26 @@ def fact_sheet(
                     f"{len(debtors)} debtor and {len(owners)} owner records")  # fmt: skip
 
     ids = {_ref(r)[1] for r in debtors}
+    # the documents by literal ids: joined on the parties alone, all of instruments is read
+    docs = {str(u) for (u,) in con.execute(
+        f"SELECT DISTINCT instrument_uid FROM instrument_parties WHERE party_id IN {_in(ids)}"  # noqa: S608
+    ).fetchall()} if ids else set()  # fmt: skip
     debts = _rows(con, f"""
         SELECT ip.source_id || ':' || ip.party_id AS debtor_ref, ip.role, i.source_id,
                i.instrument_uid, i.doc_type, i.doc_type_raw, i.recorded_on, i.amount,
                EXISTS (SELECT 1 FROM instrument_refs r WHERE r.source_id = i.source_id
                        AND r.to_uid = i.instrument_uid
                        AND r.ref_type IN ('releases', 'satisfies_judgment'))
-               OR coalesce(i.doc_type_raw, '') LIKE '%(satisfied)' AS released,
-               (SELECT list(x.parcel_uid) FROM instrument_parcels x
-                 WHERE x.source_id = i.source_id AND x.instrument_uid = i.instrument_uid)
-                 AS recorded_against
+               OR coalesce(i.doc_type_raw, '') LIKE '%(satisfied)' AS released
         FROM instrument_parties ip JOIN instruments i USING (source_id, instrument_uid)
         WHERE ip.party_id IN {_in(ids)} AND i.doc_type IN {_in(DEBT_TYPES)}
+          AND i.instrument_uid IN {_in(docs)}
         ORDER BY i.recorded_on, i.instrument_uid
-    """, []) if ids else []  # noqa: S608  # fmt: skip
+    """, []) if docs else []  # noqa: S608  # fmt: skip
     debts = [d for d in debts if d["debtor_ref"] in set(debtors)]
+    lots = lots_of(con, ((d["source_id"], d["instrument_uid"]) for d in debts))
+    for d in debts:
+        d["recorded_against"] = lots.get((d["source_id"], d["instrument_uid"])) or None
     open_debts = [d for d in debts if not d["released"]]
     if any(d["amount"] is None for d in open_debts):
         gaps.append(f"{sum(d['amount'] is None for d in open_debts)} open debts have no "
@@ -199,7 +237,9 @@ def fact_sheet(
 
     parcels = []
     first_debt = lead["first_debt_on"]
-    for uid in list(lead["parcel_uids"] or [])[:20]:
+    lead_parcels = [str(u) for u in list(lead["parcel_uids"] or [])[:20]]
+    refi = same_lender_prior(con, str(lead["state"]), lead_parcels)
+    for uid in lead_parcels:
         for rec in show_parcel(con, uid):
             deeds_after = [
                 d for d in rec["documents"] if d["doc_type"] == "DEED" and first_debt
@@ -229,11 +269,17 @@ def fact_sheet(
                 "open_liens_recorded_against": [
                     d["instrument_uid"] for d in rec["documents"]
                     if d["doc_type"] in DEBT_TYPES and not d["released"]],
+                # open mortgages whose lender (same name) recorded an earlier mortgage on the
+                # parcel: a refinance (earlier one paid, release maybe missing) or two loans
+                # that stack; the search does not say which
+                "open_mortgages_same_lender_prior": refi.get(uid, []),
                 # equity.bankruptcy_facts about the parcel: co_owner_in_bankruptcy (a lead)
                 "bankruptcy_facts": rec.get("bankruptcy_facts", []),
                 **parcel_context_facts(con, uid, rec, [lead["name_key"]], lead["state"]),
             })  # fmt: skip
-            if eq is None:
+            if eq is None and rec["appraised_total"] is None and rec["assessed_value"] is None:
+                gaps.append(f"{uid}: no value in the source, equity unknown")
+            elif eq is None:
                 gaps.append(f"{uid}: no recorder data in the index, senior mortgages unknown")
             elif eq.get("principal_unknown"):
                 gaps.append(f"{uid}: an open mortgage has no recorded amount")
@@ -277,7 +323,10 @@ def fact_sheet(
         years_left = round(float(sol_years) - (as_of - first_debt).days / 365.25, 2)
     bk_open, bk_discharged = bankruptcy_state(cases, lead["matcher_bankruptcy"])
     factors = {  # named as in config/scoring.yaml; None = unknown here, not zero
-        "open_amount": sum(float(d["amount"]) for d in open_debts if d["amount"] is not None),
+        # null when open debts state no amount: unknown, not zero
+        "open_amount": sum(known) if (known := [float(d["amount"]) for d in open_debts
+                                               if d["amount"] is not None]) or not open_debts
+        else None,
         "parcel_value": lead["parcel_value"],
         "parcels": lead["owned_parcels"],
         "court_judgment": int(any(d["doc_type"] in ("JUDGMENT_LIEN", "ABSTRACT_OF_JUDGMENT")

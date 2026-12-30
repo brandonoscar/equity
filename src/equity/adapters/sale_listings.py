@@ -18,6 +18,20 @@ fetched bytes and returns one dict of text fields per sale, with dates as ISO te
                   (text layer, no OCR): per sale a line 'date time Case PLAINTIFF', '--VS--',
                   one defendant per line, then 'Property Location', 'Attorney', 'Original Sale
                   Date', 'Judgment Amount', 'Redemption', 'Status', 'Sold To' and 'Price'.
+  ok_resale       an Oklahoma county treasurer's June resale list (equity.adapters.ok_treasurer).
+  ok_excess       an Oklahoma county treasurer's list of money left over from the resale (same).
+  okco_delinquent, okco_personal, okco_excess, okco_owned
+                  the Oklahoma County, OK Treasurer's lists (equity.adapters.ok_county_lists).
+  tulsa_owned     Tulsa County, OK parcels acquired at a tax resale, and tulsa_excess its
+                  resale excess money PDF (equity.adapters.ok_tulsa_lists).
+  orange_trust, trinity_resale
+                  struck-off property, Orange and Trinity County, TX
+                  (equity.adapters.tx_trust_lists).
+  trustee_notice  one Texas notice of trustee's sale per PDF, with sites' all: true
+                  (equity.adapters.tx_sale_notices).
+  jeffco_sales    Jefferson County, TX notice of tax sale (equity.adapters.tx_jefferson_sales).
+  hctax_sales, osage_sales, payne_sales
+                  county tax and sheriff sale pages in TX and OK (equity.adapters.tx_ok_sales).
   json            a JSON document: the list under `rows_key` (each item one sale).
   clark_sales     the Clark County, NV Sheriff Civil Section's yearly sale pages
                   (clarkcountynv.gov, an Adobe Edge Delivery 'table' block: a <div
@@ -37,13 +51,41 @@ fetched bytes and returns one dict of text fields per sale, with dates as ISO te
                   struck <s> date is the old one), "Sheriff's No.", 'Court Case No.', then per
                   property a 'Property' or 'Property #n' row (more lines on <br> or on rows with
                   an empty label, 'APN: ...' among them) and its 'Sale Notice' link.
+  yellowstone_sales   the Yellowstone County, MT Sheriff's sale schedule: a table of four cells
+                  per sale (status, date and time; control number linked to the notice; address;
+                  the court case number and what is sold).
+  yellowstone_delinquent   the Yellowstone County, MT Treasurer's delinquent tax export (an
+                  HTML table served as .xls): 'Tax Year - YYYY' heading rows, then tax code,
+                  name, first and second half and total due.
   volusia_surplus the Volusia County, FL Clerk's 'TAX DEED SURPLUS' workbook printed to PDF:
                   columns by x position (see the function).
+  countysuite_sales
+                  one sale date of a Pennsylvania sheriff's CountySuite 'Sale Listings' page
+                  (Teleosoft): a table with a header row (Case No., Case Participants, Attorney,
+                  Property Address, Judgment, Status; past dates add Balance Due). A cell's
+                  lines are its <br>s: the sheriff's number then '(court docket)'; plaintiff,
+                  'vs.', defendant; street lines, 'CITY, PA ZIP', municipality, 'UPI#: parcel'
+                  (Greene County: 'OPA/BRT#:');
+                  the status then '(date)', which is the new sale date of a postponed sale and
+                  the day a cancelled one was cancelled.
   in_tax_sale     an Indiana county's 'Notice of Real Property Tax Sale' (PDF or web page): one
                   form for every county, 'SALE_NO PARCEL $AMOUNT OWNER PROPERTY' run on in
                   columns (see the function).
   ks_tax_notice   a Kansas county's delinquent real estate publication on its web page, run on
                   as 'OWNER PARCEL_NO(S) LEGAL AMOUNT' (Woodson; see the function).
+  gulf_surplus    the Gulf County, FL Clerk's tax deed page: each case is a <div class="shadow
+                  mb-2"> of labelled lines (Sale Date, Certificate No., Case No., Parcel ID,
+                  Applicant, Owner, Location), its status in capitals and its surplus.
+  edgecombe_foreclosures  the Edgecombe County, NC table of tax foreclosures: address,
+                  township, parcel number, status and court file number
+  putnam_lands    the Putnam County, FL Clerk's printable list of lands available for taxes:
+                  each case is a <tr> 'T.D. <number>' and a name, then a <tr> with the legal
+                  text, 'Parcel Number', the auction and available dates and a price.
+  charleston_master  the Charleston County, SC Master-in-Equity's running list of foreclosure
+                  sales: one <table> row a case, the first cell holding the sale date (and a
+                  'REOPEN' date) and the case number.
+  horry_master    the Horry County, SC Master-in-Equity's principal sale page: one <table> row
+                  a case; the parcel number is in the 'Land Records' link.
 
 No layout inference beyond these fixed markers: a page that changes its template yields no
 rows (the health check then reports 'no rows').
@@ -51,19 +93,37 @@ rows (the health check then reports 'no rows').
 
 from __future__ import annotations
 
+import csv
 import hashlib
 import html
+import io
 import itertools
 import json
 import re
-from collections.abc import Callable
+import zipfile
+from collections.abc import Callable, Iterator, Mapping
 from datetime import UTC, date, datetime
+from decimal import Decimal
 from html.parser import HTMLParser
 from typing import Any
 
+from python_calamine import CalamineWorkbook
+
 from equity.adapters.ky_dtax import ky_dtax
+from equity.adapters.ok_county_lists import (
+    okco_delinquent,
+    okco_excess,
+    okco_owned,
+    okco_personal,
+)
+from equity.adapters.ok_treasurer import excess_list, resale_list
+from equity.adapters.ok_tulsa_lists import tulsa_excess, tulsa_owned
 from equity.adapters.pdf_lists import pdf_lines
 from equity.adapters.pdf_table import flow_text, page_texts, pdf_engine
+from equity.adapters.tx_jefferson_sales import jeffco_sales
+from equity.adapters.tx_ok_sales import hctax_sales, osage_sales, payne_sales
+from equity.adapters.tx_sale_notices import trustee_notice
+from equity.adapters.tx_trust_lists import orange_trust, trinity_resale
 
 MONTHS = {m: i for i, m in enumerate(("january", "february", "march", "april", "may", "june",
           "july", "august", "september", "october", "november", "december"), start=1)}  # fmt: skip
@@ -103,6 +163,25 @@ def first_date(text: str | None) -> str | None:
     except ValueError:
         return None
     return None
+
+
+def select_dates(content: bytes, name: str) -> dict[str, str]:
+    """{option value: ISO date} of the page's <select> with that name; an option whose text is
+    not a date is left out."""
+    page = content.decode("utf-8", "replace")
+    select = re.search(rf'<select[^>]*\bname="{re.escape(name)}"[^>]*>(.*?)</select>', page,
+                       re.S | re.I)  # fmt: skip
+    pairs = re.findall(r'<option[^>]*\bvalue="([^"]+)"[^>]*>([^<]*)', select[1] if select else "")
+    return {v: day for v, text in pairs if (day := first_date(html.unescape(text)))}
+
+
+def latest_rows(rows: list[dict[str, Any]], spec: Mapping[str, Any]) -> list[dict[str, Any]]:
+    """The rows of each key's latest date, with the key's first date in the field `first`."""
+    days: dict[Any, list[str]] = {}
+    for r in rows:
+        days.setdefault(r[spec["key"]], []).append(r[spec["date"]])
+    return [{**r, spec["first"]: min(days[r[spec["key"]]])}
+            for r in rows if r[spec["date"]] == max(days[r[spec["key"]]])]  # fmt: skip
 
 
 def _key(label: str) -> str:
@@ -891,6 +970,268 @@ def volusia_surplus(content: bytes) -> list[dict[str, Any]]:
 # --- San Bernardino County, CA Sheriff (WordPress block tables) ----------------------------
 
 
+def _text_lines(fragment: str) -> list[str]:
+    """The text of an HTML fragment, one line per text run, blank lines left out."""
+    text = html.unescape(re.sub(r"<[^>]+>", "\n", fragment))
+    return [line for line in (_clean(x) for x in text.split("\n")) if line]
+
+
+GULF_LABELS = {"Sale Date": "sale_date", "Certificate No.": "certificate", "Case No.": "case_no",
+               "Parcel ID": "parcel_id", "Applicant": "applicant", "Owner": "owner",
+               "Location": "property_address"}  # fmt: skip
+
+
+def gulf_surplus(content: bytes) -> list[dict[str, Any]]:
+    """One dict per case marked 'surplus' on the Gulf County, FL Clerk's tax deed page:
+    sale_date (ISO), certificate, case_no (as printed, '2025-003' or 'TD#2026-13'), parcel_id,
+    applicant (the certificate holder), owner, property_address (lines joined by a space) and
+    surplus ('$5,788.56'). A case with another status is not a row."""
+    out: list[dict[str, Any]] = []
+    for block in content.decode("utf-8", "replace").split('<div class="shadow mb-2">')[1:]:
+        row: dict[str, Any] = {}
+        status = field = None
+        for line in _text_lines(block):
+            if line in GULF_LABELS:
+                field = GULF_LABELS[line]
+            elif line.lower() == "surplus":
+                status, field = "surplus", None
+            elif re.fullmatch(r"\$[0-9][0-9,]*\.[0-9]{2}", line):
+                row["surplus"] = line
+                break
+            elif field:
+                row[field] = f"{row[field]} {line}" if field in row else line
+        if status and row.get("case_no") and row.get("surplus"):
+            row["sale_date"] = first_date(row.get("sale_date"))
+            out.append(row)
+    return out
+
+
+def putnam_lands(content: bytes) -> list[dict[str, Any]]:
+    """One dict per case on the Putnam County, FL Clerk's list of lands available for taxes:
+    case_no ('2018-0003254'), name, legal, parcel_id, auction_date and available_date (ISO)
+    and price ('$1,787.30')."""
+    out: list[dict[str, Any]] = []
+    for block in re.split(r"(?=<tr><td>T\.D\. )", content.decode("utf-8", "replace"))[1:]:
+        lines = _text_lines(block)
+        text = " ".join(lines)
+        parcel = re.search(r"Parcel Number ([0-9A-Z-]+)", text)
+        dates = re.search(r"Auction date: (\S+) Available for Purchase: (\S+)", text)
+        price = re.search(r"Estimated Purchase Price: (\$[0-9,]+\.[0-9]{2})", text)
+        if len(lines) < 3 or not (parcel and dates and price):
+            continue
+        out.append({
+            "case_no": lines[0].removeprefix("T.D. "),
+            "name": lines[1],
+            "legal": lines[2],
+            "parcel_id": parcel.group(1),
+            "auction_date": first_date(dates.group(1)),
+            "available_date": first_date(dates.group(2)),
+            "price": price.group(1),
+        })  # fmt: skip
+    return out
+
+
+def _table_rows(content: bytes) -> list[list[str]]:
+    """The <td> cells (inner HTML) of every table row of a page."""
+    page = content.decode("utf-8", "replace")
+    return [
+        re.findall(r"(?is)<td[^>]*>(.*?)</td>", row)
+        for row in re.findall(r"(?is)<tr\b.*?</tr>", page)
+    ]
+
+
+def _cell(fragment: str) -> str:
+    """A cell's text on one line; tags inside a word ('1<sup>st</sup>') leave no space."""
+    text = re.sub(r"(?i)<(?:br|/p|/div)\b[^>]*>", " ", fragment)
+    return _clean(html.unescape(re.sub(r"<[^>]+>", "", text)).replace("\ufffd", " "))
+
+
+def edgecombe_foreclosures(content: bytes) -> list[dict[str, Any]]:
+    """One dict per parcel on Edgecombe County, NC's tax foreclosure list: address, township,
+    parcel_no ('4738-71-6101'; the list adds '-00'), status, case_no and the sale_date a status
+    'SALE 1/20/2027' gives. A suit over several parcels prints 'Ct 1', 'Ct 2' after its number."""
+    out: list[dict[str, Any]] = []
+    for row in _table_rows(content):
+        cells = [_cell(c) for c in row]
+        if len(cells) < 5:
+            continue
+        parcel = re.match(r"([0-9]{4}-[0-9]{2}-[0-9]{4})\b", cells[2])
+        case = re.match(r"[0-9]{2}CV[0-9]+-[0-9]+", cells[4])
+        if not parcel or not case:
+            continue
+        out.append({
+            "address": cells[0] or None,
+            "township": cells[1] or None,
+            "parcel_no": parcel.group(1),
+            "status": cells[3] or None,
+            "case_no": case.group(0),
+            "sale_date": first_date(cells[3]),
+        })  # fmt: skip
+    return out
+
+
+# Counties whose parcel numbers on Kania's list are the statewide roll's own id (its parno);
+# the others print the roll's alternate id or a local number, which names no lot there.
+KANIA_ROLL_COUNTIES = frozenset({
+    "Anson", "Catawba", "Cherokee", "Cleveland", "Cumberland", "Mecklenburg", "Polk", "Rowan",
+    "Rutherford", "Surry", "Transylvania", "Union",
+})  # fmt: skip
+
+
+def kania_foreclosures(content: bytes) -> list[dict[str, Any]]:
+    """One dict per suit on the Kania Law Firm's list of NC tax foreclosure sales (JSON rows of
+    {options, value}): county, address, parcel_no as printed (', ' between several), roll_parcel
+    (the same where the county's numbers are the statewide roll's), case_no, sale_date, bid_ends
+    (ISO), opening_bid, current_bid and property_type. No owner or plaintiff is printed."""
+    out: list[dict[str, Any]] = []
+    for item in json.loads(content):
+        row = {k: str(v or "") for k, v in item["value"].items()}
+        parts = [_cell(p) for p in re.split(r"(?i)<br\s*/?>", row["parcel"])]
+        parcels = ", ".join(p for p in parts if re.search(r"[0-9]", p))
+        county = _cell(row["county"])
+        out.append({
+            "county": county,
+            "taxing_unit": f"Taxing unit in {county} County NC (named in the court file)",
+            "address": _cell(row["address"]) or None,
+            "parcel_no": parcels or None,
+            "roll_parcel": (parcels or None) if county in KANIA_ROLL_COUNTIES else None,
+            "case_no": _cell(row["courtfile"]),
+            "sale_date": first_date(_cell(row["saledatetime"])),
+            "bid_ends": first_date(_cell(row["closedate"])),
+            "opening_bid": _cell(row["openingbid"]) or None,
+            "current_bid": _cell(row["currentbid"]) or None,
+            "property_type": _cell(row["propertytype"]) or None,
+        })  # fmt: skip
+    return out
+
+
+def _harnett_rows(content: bytes) -> Iterator[dict[str, str]]:
+    """The rows of a Harnett County, NC tax download: a CSV that writes numbers and dates as
+    Excel text formulas ('="0532"')."""
+    for row in csv.DictReader(io.StringIO(content.decode("utf-8-sig", "replace"))):
+        yield {k: re.sub(r'^="(.*)"$', r"\1", v or "").strip() for k, v in row.items() if k}
+
+
+def harnett_sales(content: bytes) -> list[dict[str, Any]]:
+    """One dict per parcel and deed in Harnett County's 'Sale Info' file, for deeds dated from
+    HARNETT_FIRST_DAY: parcel_no, deed_book, deed_page, deed_type, deed_date (ISO), price (None
+    when 0: none stated), grantor, grantee, instrument_no and qualified_code."""
+    out: list[dict[str, Any]] = []
+    for row in _harnett_rows(content):
+        deed_date = first_date(row["DeedDateRaw"])
+        if deed_date is None or deed_date < HARNETT_FIRST_DAY:
+            continue
+        out.append({
+            "parcel_no": row["ParcelNumber"],
+            "deed_book": row["DeedBook"],
+            "deed_page": row["DeedPage"],
+            "deed_type": row["InstrumentType"] or None,
+            "deed_date": deed_date,
+            "price": row["SalePrice"] if row["SalePrice"].strip("0.") else None,
+            "grantor": row["GrantorName"] or None,
+            "grantee": row["GranteeName"] or None,
+            "instrument_no": row["DeedInstrumentNumber"] or None,
+            "qualified_code": row["QualifiedCode"] or None,
+        })  # fmt: skip
+    return out
+
+
+HARNETT_FIRST_DAY = "2016-12-11"  # the project's data window; the file goes back decades
+NOT_A_NAME = re.compile(r"[0-9]|\bC/O\b|%|\bATTN\b", re.IGNORECASE)
+
+
+def harnett_delinquent(content: bytes) -> list[dict[str, Any]]:
+    """One dict per bill in Harnett County's 'Delinquent Accounts' file: levy_date (1 January of
+    the tax year, when the lien attaches), bill_no, parcel_no, owner, owner2 (None when the
+    second name line is an address or a care-of), address, mail_*, original_bill and total_due."""
+    return [{
+        "levy_date": f"{row['Tax Year']}-01-01",
+        "bill_no": f"{row['Tax Year']}-{row['BillNumber']}",
+        "parcel_no": row["ParcelNumber"],
+        "owner": row["AccountName1"] or None,
+        "owner2": None if NOT_A_NAME.search(row["AccountName2"]) else row["AccountName2"] or None,
+        "address": row["PropertyAddress"] or None,
+        "mail_line1": row["AccountAddress1"] or None,
+        "mail_line2": row["AccountAddress2"] or None,
+        "mail_city": row["AccountCity"] or None,
+        "mail_state": row["AccountState"] or None,
+        "mail_zip": row["AccountZipCode"] or None,
+        "original_bill": row["OriginalBillamount"] or None,
+        "total_due": row["TotalDue"] or None,
+    } for row in _harnett_rows(content)]  # fmt: skip
+
+
+def harnett_pins(content: bytes) -> list[dict[str, Any]]:
+    """parcel_no and pin ('0506-12-3456.000') of every parcel in Harnett County's 'Parcel Info'
+    file; a parcel whose PIN is a placeholder is left out."""
+    return [
+        {"parcel_no": row["ParcelNumber"], "pin": row["PinNumber"]}
+        for row in _harnett_rows(content)
+        if re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{4}(\.[0-9]{3})?", row["PinNumber"])
+    ]
+
+
+def charleston_master(content: bytes) -> list[dict[str, Any]]:
+    """One dict per case on the Charleston County, SC Master-in-Equity's running list:
+    sale_date (ISO, the first date printed), reopen_date, case_no ('26-02776'), plaintiff,
+    defendant, tms (the first tax map number; a sale of two parcels prints two), address,
+    judgment (the first amount; a first bid may follow it), lien ('1st', 'HOA LIEN') and
+    area. Heading and blank rows have no case number and are not rows."""
+    out: list[dict[str, Any]] = []
+    for row in _table_rows(content):
+        cells = [_cell(c) for c in row]
+        if len(cells) < 8:
+            continue
+        case = re.search(r"\b([0-9]{2}-[0-9]{5})$", cells[0])
+        dates = re.findall(r"\b([0-9]{2})-([0-9]{2})-([0-9]{2})\b", cells[0])
+        if not case or not dates:
+            continue
+        iso = [first_date(f"{m}/{d}/{y}") for m, d, y in dates]
+        reopened = "REOPEN" in cells[0].upper()
+        tms = re.match(r"([0-9]{10})\b", cells[3])
+        amount = re.search(r"\$\s*([0-9][0-9,]*\.[0-9]{2})", cells[4])
+        out.append({
+            "sale_date": iso[0],
+            "reopen_date": iso[-1] if reopened else None,
+            "case_no": case.group(1),
+            "plaintiff": cells[1] or None,
+            "defendant": cells[2] or None,
+            "tms": tms.group(1) if tms else None,
+            "address": re.sub(r"^(?:[0-9]{10}\W*)+", "", cells[3]) or None,
+            "judgment": amount.group(1) if amount else None,
+            "lien": cells[5] or None,
+            "area": cells[7] or None,
+        })  # fmt: skip
+    return out
+
+
+def horry_master(content: bytes) -> list[dict[str, Any]]:
+    """One dict per case on the Horry County, SC Master-in-Equity's principal sale page:
+    case_no ('2026CP2600299'), address, pin and tms (whichever the row's 'Land Records' link
+    holds), judgment, lien ('Mortgage', 'HOA'), deficiency ('Yes' or 'No') and sale_date (ISO,
+    the 'Monday, January 4, 2027' at the head of the page). The page names no party."""
+    out: list[dict[str, Any]] = []
+    head = re.search(r"\b[A-Z][a-z]+day, ([A-Z][a-z]+ [0-9]{1,2}, [0-9]{4})",
+                     content.decode("utf-8", "replace"))  # fmt: skip
+    sale_date = first_date(head.group(1)) if head else None
+    for row in _table_rows(content):
+        cells = [_cell(c) for c in row]
+        if len(cells) < 9 or not re.fullmatch(r"(?i)[0-9]{4}CP[0-9]{7}", cells[0]):
+            continue
+        link = re.search(r"LandRecords/\?(PIN|TMS)=([0-9]+)", row[3])
+        out.append({
+            "case_no": cells[0].upper(),
+            "address": cells[2] or None,
+            "pin": link.group(2) if link and link.group(1) == "PIN" else None,
+            "tms": link.group(2) if link and link.group(1) == "TMS" else None,
+            "judgment": cells[6] or None,
+            "lien": cells[7] or None,
+            "deficiency": cells[8] or None,
+            "sale_date": sale_date,
+        })  # fmt: skip
+    return out
+
+
 class _LabelTables(HTMLParser):
     """Each <table class="has-fixed-layout">: its rows, each row its cells, each cell a dict of
     lines (text lines; <br> ends one), struck (the text inside <s>, <del> or <strike>) and
@@ -1026,6 +1367,105 @@ def label_tables(content: bytes) -> list[dict[str, Any]]:
     return out
 
 
+# --- CountySuite Sheriff (Teleosoft) -------------------------------------------------------
+
+CS_ROW = re.compile(r"<tr[^>]*>(.*?)</tr>", re.S | re.I)
+CS_CELL = re.compile(r"<t([hd])[^>]*>(.*?)</t\1>", re.S | re.I)
+CS_BREAK = re.compile(r"<br\s*/?>", re.I)
+CS_TAG = re.compile(r"<[^>]+>")
+CS_COLUMNS = {"case_no", "case_participants", "property_address", "judgment", "status"}
+CS_CITY = re.compile(r"^(?P<city>.*?),?\s+PA(?:\s+(?P<zip>[0-9][0-9A-Z-]*))?$")
+CS_UPI = re.compile(r"^(?:UPI|OPA/BRT)\s*#?\s*:?\s*(.*)$", re.I)
+CS_ZERO = re.compile(r"\$?\s*0*(?:\.0*)?")
+# Greene County prints the result in the status: 'THIRD PARTY $40,000'.
+CS_SOLD = re.compile(r"\bTHIRD PARTY\s+\$\s*([0-9][0-9,]*(?:\.[0-9]{2})?)", re.I)
+# The court docket in the case cell: 'CV 2021-10234', '2026-20814', '21-10234'. Anything else
+# there (a judgment's date and amount, a list of dockets) is kept as printed only.
+CS_DOCKET = re.compile(r"^\(((?:[A-Z]{2} )?(?:[0-9]{4}|[0-9]{2})-[0-9]{4,6})\)$")
+CS_PARCEL = re.compile(r"^[0-9][0-9A-Z]*\.?(?:-+[0-9A-Z]*(?:\.[0-9A-Z]*)?)+$")
+
+
+def _cs_lines(cell: str) -> list[str]:
+    parts = (_clean(html.unescape(CS_TAG.sub(" ", x))) for x in CS_BREAK.split(cell))
+    return [x for x in parts if x]
+
+
+def _cs_parcels(text: str) -> list[str]:
+    """The parcel numbers of a UPI line, as printed ('23-0Q12G-090.-000000'). Several are listed
+    with '&', 'AND', ';' or ', '; a long list is cut off mid-number ('120-S4-A539-0000 &
+    120-S4-A540-': the last is dropped). Centre County prints commas inside the number and
+    building notes after it ('28-003-,055-,0000-;SF;ASP;2BDR;2-STORY': no parcel number has
+    fewer than five digits)."""
+    listed = [p.strip() for p in re.split(r"[&;]| AND |, ", text) if p.strip()]
+    if len(listed) > 1 and listed[-1].endswith("-"):
+        listed.pop()
+    pins = [p.split()[0].replace(",", "").rstrip("-") for p in listed]
+    return [p for p in dict.fromkeys(pins)
+            if CS_PARCEL.match(p) and sum(ch.isdigit() for ch in p) >= 5]  # fmt: skip
+
+
+def _cs_property(lines: list[str]) -> dict[str, Any]:
+    out: dict[str, Any] = {"street": None, "city": None, "zip": None, "municipality": None,
+                           "upi": None, "parcels": None}  # fmt: skip
+    street: list[str] = []
+    for line in lines:
+        upi, city = CS_UPI.match(line), CS_CITY.match(line)
+        if upi:
+            out["upi"] = upi[1] or None
+            out["parcels"] = " & ".join(_cs_parcels(upi[1])) or None
+        elif city and out["city"] is None:
+            out["city"] = city["city"] or None
+            out["zip"] = city["zip"] if ZIP.fullmatch(city["zip"] or "") else None  # or a typo
+        elif out["city"] is None:
+            street.append(line)
+        else:
+            out["municipality"] = line
+    # 'C/O' and 'AKA' lines are not the property's street, nor is Cumberland County's extra
+    # municipality line ('Hampden - Township'); a unit line ('APT D') follows the street.
+    town = out["municipality"] or ""
+    own = [x for x in street if not re.match(r"(?:C/O|A/?K/?A)\b", x, re.I)
+           and x.replace(" - ", " ") != town]  # fmt: skip
+    out["street"] = " ".join(own) or None
+    return out
+
+
+def countysuite_sales(content: bytes) -> list[dict[str, Any]]:
+    """One dict per sale of one sale date; the date is not in this page (the config's `options`
+    adds it). `sale_no` is the sheriff's number without the 'ED-' it carries on some dates."""
+    page = content.decode("utf-8", "replace")
+    names: list[str] = []
+    out: list[dict[str, Any]] = []
+    for row in CS_ROW.findall(page):
+        cells = CS_CELL.findall(row)
+        if cells and all(kind.lower() == "h" for kind, _ in cells):
+            names = [_key(_clean(html.unescape(CS_TAG.sub(" ", c)))) for _, c in cells]
+            continue
+        if not set(names) >= CS_COLUMNS or len(cells) != len(names):
+            continue
+        c = {n: _cs_lines(cell) for n, (_, cell) in zip(names, cells, strict=True)}
+        case, who, status = c["case_no"], c["case_participants"], c["status"]
+        owed = " ".join(c["judgment"]).strip()
+        if not case:
+            continue
+        at = next((i for i, x in enumerate(who) if x.lower() in ("vs.", "vs", "v.")), None)
+        docket = CS_DOCKET.match(case[1]) if len(case) > 1 else None
+        out.append({
+            "sale_no": re.sub(r"^ED-", "", case[0]),
+            "docket": docket[1] if docket else None,
+            "case_note": " ".join(case[1:]) or None,
+            "plaintiff": " ".join(who[:at]) or None if at is not None else None,
+            "defendant": " ".join(who[at + 1:]) or None if at is not None else None,
+            "attorney": next(iter(c.get("attorney", [])), None),
+            **_cs_property(c["property_address"]),
+            # Greene County prints $0.00 on every sale: no amount given, not a judgment of zero.
+            "judgment": None if CS_ZERO.fullmatch(owed) else owed,
+            "status": status[0] if status else None,
+            "status_date": first_date(" ".join(status[1:])),
+            "sold_for": sold[1] if (sold := CS_SOLD.search(" ".join(status))) else None,
+        })  # fmt: skip
+    return out
+
+
 # --- in_tax_sale (Indiana county tax sale notices) --------------------------------------------
 
 _IN_ITEM = re.compile(r"(?<![0-9])([0-9]{9}) (\S+) \$([0-9][0-9,]*\.[0-9]{2})(?= )")
@@ -1087,9 +1527,9 @@ def _in_owner(text: str) -> str | None:
             if any(any(c.isdigit() for c in n) or n.startswith(("*", "(")) for n in name):
                 return None
             if any(n[0].islower() and n.strip(",.") not in _IN_SMALL for n in name):
-                return None  # 'Park er, Joseph': the file breaks words
+                return None  # 'Test owner, Bob': the file breaks words
             if len(name) > 2 and len(name[-2]) == 1 and name[-1] in ("N", "S", "E", "W"):
-                name.pop()  # 'Neal, Charles E W 14th St': an initial, then the street's W
+                name.pop()  # 'Testowner, Bob E W 14th St': an initial, then the street's W
             return " ".join(name).rstrip(" ,;&") if len(name) >= 2 else None
     return None
 
@@ -1278,6 +1718,509 @@ def _ks_parcel(row: dict[str, str], case_no: str | None, listed: str | None) -> 
     }
 
 
+class _Rows(HTMLParser):
+    """Every <tr> of the page as its <td> texts (a <br> or a block tag is a space) and the
+    texts of the <b> elements and links in it."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.rows: list[tuple[list[str], list[str]]] = []
+        self._cells: list[str] = []
+        self._bold: list[str] = []
+        self._in_cell = False
+        self._in_bold = False
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "tr":
+            self._cells, self._bold, self._in_cell = [], [], False
+        elif tag == "td":
+            self._cells.append("")
+            self._in_cell = True
+        elif tag == "b" and self._in_cell:
+            self._bold.append("")
+            self._in_bold = True
+        elif tag in BLOCK_TAGS and self._in_cell:
+            self._cells[-1] += " "
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "tr" and self._cells:
+            self.rows.append(([_clean(c) for c in self._cells], [_clean(b) for b in self._bold]))
+            self._cells, self._bold = [], []
+        elif tag == "td":
+            self._in_cell = False
+        elif tag == "b":
+            self._in_bold = False
+
+    def handle_data(self, data: str) -> None:
+        if self._in_cell:
+            self._cells[-1] += data
+            if self._in_bold:
+                self._bold[-1] += data
+
+
+def _rows(content: bytes) -> _Rows:
+    p = _Rows()
+    p.feed(content.decode("utf-8", errors="replace"))
+    p.close()
+    return p
+
+
+YS_CONTROL = re.compile(r"^[0-9]{8}[a-z]?$")
+YS_CASE = re.compile(r"^[A-Z]{2} ?[0-9]{2} ?[0-9]+$")
+YS_TAX_CODE = re.compile(r"\bTax Code #\s*([0-9A-Z]+)")
+YS_BID = re.compile(r"Opening Bid:?\s*\$\s*([0-9][0-9,]*(?:\.[0-9]{2})?)", re.IGNORECASE)
+YS_STATUS = re.compile(r"\s*[0-9]{1,2}/[0-9]{1,2}/[0-9]{4}.*$")
+
+
+def yellowstone_sales(content: bytes) -> list[dict[str, Any]]:
+    """One dict per control number (the sheriff's), read from its latest sale date; the page keeps
+    the earlier rows of a postponed sale: earlier_dates (theirs, ISO, ', '-joined), status (as
+    printed before the date: 'Sale Completed', 'Cancelled', or None), outcome (the status, with
+    'postponed' when the notes say the sale was postponed), sale_date (ISO), address,
+    case_number (None for an abandoned mobile home, which has none), kind ('REAL PROPERTY' or
+    'PERSONAL PROPERTY', the one named first in the notes), tax_code (a mobile home's),
+    opening_bid and notes (the whole cell)."""
+    found: dict[str, list[dict[str, Any]]] = {}
+    for cells, bold in _rows(content).rows:
+        if len(cells) != 4 or not YS_CONTROL.match(cells[1]):
+            continue
+        when, control, address, notes = cells
+        status = YS_STATUS.sub("", when).strip() or None
+        kinds = re.findall(r"\b(?:REAL|PERSONAL) PROPERTY\b", notes)
+        case = next((b for b in bold if YS_CASE.match(b)), None)
+        tax, bid = YS_TAX_CODE.search(notes), YS_BID.search(notes)
+        moved = re.search(r"\bPOSTPONED\b", notes)
+        found.setdefault(control, []).append({
+                    "control_number": control, "status": status,
+                    "outcome": _clean(f"{status or ''} {'postponed' if moved else ''}") or None,
+                    "sale_date": first_date(when), "address": address or None,
+                    "case_number": case, "kind": kinds[0] if kinds else None,
+                    "tax_code": tax.group(1) if tax else None,
+                    "opening_bid": bid.group(1) if bid else None, "notes": notes})  # fmt: skip
+    out: list[dict[str, Any]] = []
+    for sales in found.values():
+        sales.sort(key=lambda r: r["sale_date"] or "", reverse=True)
+        earlier = [r["sale_date"] for r in sales[1:] if r["sale_date"]]
+        out.append({**sales[0], "earlier_dates": ", ".join(earlier) or None})
+    return out
+
+
+def yellowstone_delinquent(content: bytes) -> list[dict[str, Any]]:
+    """One dict per tax code and tax year: tax_code, tax_year, owner, first_half, second_half,
+    total_due (the year's lines added: a code can have two lines in a year, whose difference
+    the list does not explain), lines (how many) and as_of (ISO, 'Current as of')."""
+    year: str | None = None
+    listed: str | None = None
+    found: dict[tuple[str, str], dict[str, Any]] = {}
+    for cells, _bold in _rows(content).rows:
+        if len(cells) == 1:
+            title = re.search(r"Tax Year - ([0-9]{4})", cells[0])
+            year = title.group(1) if title else year
+            if "Current as of" in cells[0]:
+                listed = first_date(cells[0].split("Current as of", 1)[1])
+            continue
+        if len(cells) != 5 or year is None or not re.match(r"^[A-Z]?[0-9]+[A-Z]*$", cells[0]):
+            continue
+        halves = [Decimal(c.replace(",", "") or "0") for c in cells[2:]]
+        row = found.setdefault((cells[0], year), {
+            "tax_code": cells[0], "tax_year": year, "owner": cells[1] or None,
+            "first_half": Decimal(0), "second_half": Decimal(0), "total_due": Decimal(0),
+            "lines": 0, "as_of": listed})  # fmt: skip
+        for key, value in zip(("first_half", "second_half", "total_due"), halves, strict=True):
+            row[key] += value
+        row["lines"] += 1
+    return [{k: f"{v:.2f}" if isinstance(v, Decimal) else str(v) if k == "lines" else v
+             for k, v in row.items()} for row in found.values()]  # fmt: skip
+
+
+def rightful_owner(content: bytes) -> list[dict[str, Any]]:
+    """Delaware Superior Court 'Project Rightful Owner' (courts.delaware.gov): sheriff's sale
+    money held for former owners, one table row each: last and first name (or one business name
+    across both columns), sale property, court-held amount, sale date, case number."""
+    out: list[dict[str, Any]] = []
+    for body in re.findall(r"<tr[^>]*>(.*?)</tr>", content.decode("utf-8", "replace"), re.S):
+        cells = re.findall(r"<td([^>]*)>(.*?)</td>", body, re.S)
+        text = [_clean(html.unescape(re.sub(r"<[^>]+>", " ", c))) for _, c in cells]
+        if len(cells) == 5 and 'colspan="2"' in cells[0][0]:
+            text.insert(1, "")  # a business name fills both name columns
+        if len(text) != 6 or first_date(text[4]) is None:
+            continue  # the header and the letter headings
+        last, first, address, amount, sold, case = text
+        out.append({"owner": f"{last}, {first}" if first else last, "case_number": case,
+                    "sale_address": None if address in ("", "N/A") else address,
+                    "held_amount": amount, "sale_date": first_date(sold)})  # fmt: skip
+    return out
+
+
+_NOT_NAMED = re.compile(
+    r"(?i)^(?:(?:the )?unknown (?:spouse|heirs|tenant|part)|(?:et|at)\.? ?al"
+    r"|[a-z]+ (?:spouse of|tenants?)\b)"  # 'UNKOWN TENANT #1'
+)
+_SUFFIX = re.compile(r"(?i)^(?:jr|sr|ii|iii|iv|llc|l\.l\.c|inc|corp|lp|ltd|deceased|trustees?)\b")
+
+
+def _sale_defendants(text: str, sep: str) -> str | None:
+    """The defendants a sale list names, joined with ' | ': no 'et al.', unknown spouse, heirs
+    or tenant, and no alias after A/K/A. A dead owner's estate gives 'Estate of NAME'."""
+    out: list[str] = []
+    for part in re.split(sep, _clean(text)):
+        estate = re.search(r"(?i)\bestate of ([^,;]+)", part)
+        name = f"Estate of {estate.group(1)}" if estate else part
+        name = re.split(r"(?i),? \b(?:[afn]/k/a|et\.? al|at\.? al)\b", name)[0].strip(" ,.;")
+        if out and _SUFFIX.match(name):
+            out[-1] += f", {name}"
+        elif name and not _NOT_NAMED.match(name) and name not in out:
+            out.append(name)
+    for k, name in enumerate(out[:-1]):  # 'JOHN & MARY DOE': the surname is printed once
+        if " " not in name and " " in out[k + 1]:
+            out[k] = f"{name} {out[k + 1].split()[-1]}"
+    return " | ".join(out) or None
+
+
+def taylor_foreclosures(content: bytes) -> list[dict[str, Any]]:
+    """Taylor County FL Clerk's active foreclosure sales: one card per case of label and value
+    (Status, Sale Date, Case Number, Judgement Amount, Parties, Address)."""
+    out: list[dict[str, Any]] = []
+    for card in re.split(
+        r"(?i)<label[^>]*>\s*Status\s*</label>", content.decode("utf-8", "replace")
+    )[1:]:
+        pairs = re.findall(
+            r"(?is)<label[^>]*>(.*?)</label>\s*<(strong|a)\b[^>]*>(.*?)</\2>", card)  # fmt: skip
+        cell = {_cell(k).lower(): _cell(v) for k, _, v in pairs}
+        status = re.match(r"(?is)\s*<strong[^>]*>(.*?)</strong>", card)
+        if re.fullmatch(r"[0-9]{2}-[0-9]+ C[AC]", cell.get("case number", "")):
+            address = cell.get("address")
+            out.append({
+                "case_no": cell["case number"],
+                "status": _cell(status.group(1)) if status else None,
+                "sale_date": first_date(cell.get("sale date")),
+                "judgment": cell.get("judgement amount") or None,
+                "defendants": _sale_defendants(cell.get("parties", ""), r";"),
+                "address": address or None,
+            })  # fmt: skip
+    return out
+
+
+def _page_lines(content: bytes) -> list[str]:
+    """A page's visible text, one line per text run, without its scripts and styles."""
+    page = content.decode("utf-8", "replace")
+    page = re.sub(r"(?is)<(script|style)\b.*?</\1>", "", page)
+    lines = (_clean(x.replace("\u200b", "")) for x in _text_lines(page))
+    return [line for line in lines if line]
+
+
+def calhoun_foreclosures(content: bytes) -> list[dict[str, Any]]:
+    """Calhoun and Dixie County FL Clerks' foreclosure sales: status, sale_date, case_no,
+    judgment, address and parcel_id of each card, and from 'PLAINTIFF VS DEFENDANT; ...'
+    (Dixie) plaintiff and defendants."""
+    labels = {"Status": "status", "Sale Date": "sale_date", "Case Number": "case_no",
+              "Judgement Amount": "judgment", "Address": "address",
+              "Parcel ID": "parcel_id", "Parties": "parties"}  # fmt: skip
+    out: list[dict[str, Any]] = []
+    lines = _page_lines(content)
+    for label, value in itertools.pairwise(lines):
+        if label == "Status":
+            out.append({})
+        if label in labels and out and value not in labels:
+            out[-1].setdefault(labels[label], value)
+    rows = [r for r in out if r.get("case_no")]
+    for r in rows:
+        r["sale_date"] = first_date(r.get("sale_date"))
+        sides = re.split(r"(?i)\s+vs?\.?\s+", r.pop("parties", ""), maxsplit=1)
+        if len(sides) == 2:
+            r["plaintiff"], r["defendants"] = sides[0], _sale_defendants(sides[1], ";")
+    return rows
+
+
+def holmes_foreclosures(content: bytes) -> list[dict[str, Any]]:
+    """Holmes County FL Clerk's foreclosure sales: 'CASE - PLAINTIFF v. DEFENDANT; ...', then
+    a sale date, final judgment, parcel id and address, the last two often blank."""
+    labels = {"SALE DATE": "sale_date", "FINAL JUDGMENT AMOUNT": "judgment",
+              "PARCEL ID": "parcel_id", "PROPERTY ADDRESS": "address"}  # fmt: skip
+    out: list[dict[str, Any]] = []
+    field = None
+    for line in _page_lines(content):
+        case = re.match(r"([0-9]{2}-[0-9]+ C[AC])\s*[\u2013-]\s*(.+?)\s+vs?\.\s+(.+)$", line)
+        label = re.match(r"([A-Z ]+):\s*(.*)$", line)
+        if case:
+            out.append({"case_no": case[1], "plaintiff": case[2],
+                        "defendants": _sale_defendants(
+                            re.split(r"(?i),? and all other persons", case[3])[0],
+                            r";|, (?:and )?(?=[\w.]+ [\w.]+)")})  # fmt: skip
+            field = None
+        elif label and label[1] in labels and out:
+            field = labels[label[1]]
+            if label[2]:
+                out[-1][field] = label[2]
+        elif field and out:
+            wanted = r"[0-9]" if field != "judgment" else r"\$"
+            if field == "sale_date" or re.match(wanted, line):
+                out[-1].setdefault(field, line)
+            field = None
+    return [{**r, "sale_date": first_date(r.get("sale_date"))} for r in out]
+
+
+def holmes_tax_deeds(content: bytes) -> list[dict[str, Any]]:
+    """Holmes County FL Clerk's coming tax deed sales: case ('TD 2024-378'), name (usually a
+    surname alone, not said whose), parcel_id, opening_bid (None while 'COMING SOON') and
+    sale_date. A sale date before the page's own update date is a misprint and left out."""
+    text = "\n".join(_page_lines(content))
+    updated = first_date((re.search(r"(?i)updated:?\s*([0-9/]+)", text) or ["", ""])[1]) or ""
+    out: list[dict[str, Any]] = []
+    for m in re.finditer(
+        r"TD ?([0-9]{4}-[0-9]+) (.+)\nPARCEL ID:\s*([0-9][0-9A-Z.-]+)\nOPENING BID: ?\$(.*)\n"
+        r"SALE DATE: ?([0-9/]+)", text):  # fmt: skip
+        day = first_date(m[5]) or ""
+        out.append({
+            "case_no": f"TD {m[1]}",
+            "name": _clean(m[2]),
+            "parcel_id": m[3],
+            "opening_bid": m[4].strip() if m[4].strip()[:1].isdigit() else None,
+            "sale_date": day if day >= updated else None,
+        })  # fmt: skip
+    return out
+
+
+def robeson_auctions(content: bytes) -> list[dict[str, Any]]:
+    """Robeson County NC's tax foreclosure auctions: parcel, file_no, owner, opening_bid,
+    assessed and the auction's date. 'Heirs of NAME' is a dead owner: 'Estate of NAME'."""
+    text = " ".join(_page_lines(content))
+    day = re.search(r"([A-Z][a-z]+ [0-9]{1,2}, [0-9]{4}) [0-9]{1,2}:[0-9]{2} a\.m\.", text)
+    out: list[dict[str, Any]] = []
+    for block in re.split(r"Parcel #\s*(?=[0-9])", text)[1:]:
+        m = re.match(r"([0-9A-Z]+) File #\s*(\S+)\s*[\u2013-]\s*(.+?) Opening Bid: \$([0-9,.]+)",
+                     block)  # fmt: skip
+        if not m:
+            continue
+        value = re.search(r"Assessed Value: \$([0-9,.]+)", block)
+        out.append({
+            "parcel": m[1],
+            "file_no": m[2],
+            "owner": _sale_defendants(re.sub(r"(?i)^heirs of ", "Estate of ", m[3]), ";"),
+            "opening_bid": m[4],
+            "assessed": value[1] if value else None,
+            "sale_date": first_date(day[1]) if day else None,
+        })  # fmt: skip
+    return out
+
+
+def suwannee_foreclosures(content: bytes) -> list[dict[str, Any]]:
+    """Suwannee County FL Clerk's foreclosure sale list, a Word file with one table: case
+    number, sale date, defendant(s)."""
+    with zipfile.ZipFile(io.BytesIO(content)) as z:
+        body = z.read("word/document.xml").decode("utf-8")
+    out: list[dict[str, Any]] = []
+    for row in re.findall(r"(?s)<w:tr[ >].*?</w:tr>", body):
+        cells = [
+            _clean(html.unescape(" ".join("".join(re.findall(r"<w:t(?: [^>]*)?>([^<]*)</w:t>", p))
+                                          for p in re.findall(r"(?s)<w:p[ >].*?</w:p>", c))))
+            for c in re.findall(r"(?s)<w:tc>.*?</w:tc>", row)
+        ]  # fmt: skip
+        if len(cells) == 3 and re.fullmatch(r"[0-9]{4}-C[AC]-[0-9]+", cells[0]):
+            names = _sale_defendants(cells[2], r"[,;] ?| (?:&|and) ")
+            out.append(
+                {"case_no": cells[0], "sale_date": first_date(cells[1]), "defendants": names}
+            )
+    return out
+
+
+FIRST_SALE = "2016-12-11"  # the project's data window
+
+
+def _catawba_table(content: bytes) -> Iterator[dict[str, str]]:
+    """Catawba County NC's open-data parcel file (CATCO_Parcels.csv, ';' between fields)."""
+    text = content.decode("utf-8-sig", "replace")
+    for row in csv.DictReader(io.StringIO(text), delimiter=";"):
+        yield {k: (v or "").strip() for k, v in row.items() if k}
+
+
+def catawba_parcels(content: bytes) -> list[dict[str, Any]]:
+    """The county's account number (lrk) and PIN of each parcel; an account with two PINs ties
+    none."""
+    pins: dict[str, set[str]] = {}
+    for r in _catawba_table(content):
+        if r["lrk"] and r["PIN"]:
+            pins.setdefault(r["lrk"], set()).add(r["PIN"])
+    return [{"account": k, "pin": next(iter(v))} for k, v in pins.items() if len(v) == 1]
+
+
+def catawba_last_sales(content: bytes) -> list[dict[str, Any]]:
+    """Each parcel's last sale since the data window opened: pin, sale_date, price and, only
+    when the parcel's deed has the sale's date, the deed's book and page (a later deed without
+    a sale, a gift or a correction, is another instrument)."""
+    out: list[dict[str, Any]] = []
+    for r in _catawba_table(content):
+        if r["PIN"] and r["sale_date"] >= FIRST_SALE:
+            same = r["sale_date"] == r["deed_date"]
+            out.append({
+                "pin": r["PIN"],
+                "sale_date": r["sale_date"],
+                "price": r["sale_amoun"] or None,
+                "book": (r["deed_bk"] or None) if same else None,
+                "page": (r["deed_pg"] or None) if same else None,
+            })  # fmt: skip
+    return out
+
+
+def catawba_delinquent(content: bytes) -> list[dict[str, Any]]:
+    """Catawba County NC's advertised tax liens: owner, account, amount on each line."""
+    out: list[dict[str, Any]] = []
+    for _, spans in pdf_lines(content):
+        cells = [_clean(s.text) for s in spans]
+        if len(cells) == 3 and cells[1].isdigit() and re.fullmatch(r"[0-9.]+", cells[2]):
+            out.append({"owner": cells[0], "account": cells[1], "amount": cells[2]})
+    return out
+
+
+_DAVIDSON_COLUMN = 365.0  # the page's second column is the first, this much to the right
+_DAVIDSON_PARCEL = re.compile(r"[0-9]{5}[0-9A-Z]{4}[0-9]{4}[A-Z]?")
+
+
+def davidson_parcel(text: str) -> str | None:
+    """A Davidson County NC parcel number as the state roll's altparno prints it: 13 digits or
+    letters and an optional last letter. A number the county's spreadsheet cut to 12 digits
+    gets its leading zero back; one turned into '1.13E+12' is lost."""
+    number = text.strip().upper()
+    if re.fullmatch(r"[0-9]{12}", number):
+        number = "0" + number
+    return number if _DAVIDSON_PARCEL.fullmatch(number) else None
+
+
+def davidson_tax_liens(content: bytes) -> list[dict[str, Any]]:
+    """Davidson County NC's advertised tax liens, printed in two columns: account, owner,
+    legal description, acreage code, parcel number, amount."""
+    out: list[dict[str, Any]] = []
+    for _, spans in pdf_lines(content):
+        for shift in (0.0, _DAVIDSON_COLUMN):
+            cell: dict[str, str] = {}
+            for s in spans:
+                x = s.x - shift
+                if not 30 <= x < 30 + _DAVIDSON_COLUMN:
+                    continue
+                name = next(n for n, end in (("account", 60), ("owner", 150), ("legal", 275),
+                                             ("acres", 295), ("parcel_no", 362), ("amount", 999))
+                            if x < end)  # fmt: skip
+                cell[name] = _clean(f"{cell.get(name, '')} {s.text}")
+            if (cell.get("account", "").isdigit() and cell.get("parcel_no")
+                    and re.fullmatch(r"\$[0-9,]+\.[0-9]{2}", cell.get("amount", ""))):  # fmt: skip
+                out.append({**cell, "parcel": davidson_parcel(cell["parcel_no"])})
+    return out
+
+
+def davidson_foreclosures(content: bytes) -> list[dict[str, Any]]:
+    """Davidson County NC's tax foreclosure slides, one parcel a page: address, parcel_no,
+    parcel, tax_value, and opening_bid and sale_date where the county runs the sale itself."""
+    pages: dict[int, list[str]] = {}
+    for page, spans in pdf_lines(content):
+        line = _clean("".join(s.text for s in spans).replace("\uf097", " "))
+        pages.setdefault(page, []).append(line)
+    out: list[dict[str, Any]] = []
+    for lines in pages.values():
+        text = " ".join(lines)
+        tax_id = re.search(r"Tax Id\s*([0-9][0-9A-Za-z]+)", text)
+        if not tax_id:
+            continue
+        value = re.search(r"Tax\s*Value.*?\$\s*([0-9,]+(?:\.[0-9]{2})?)", text)
+        bid = re.search(r"Open(?:ing)?\s*Bid\s*\$\s*([0-9,]+(?:\.[0-9]{2})?)", text)
+        sale = re.search(r"Sale\s*Date\s*(.*)$", text)
+        out.append({
+            "address": lines[0],
+            "parcel_no": tax_id.group(1).upper(),
+            "parcel": davidson_parcel(tax_id.group(1)),
+            "tax_value": value.group(1) if value else None,
+            "opening_bid": bid.group(1) if bid else None,
+            "sale_date": first_date(sale.group(1)) if sale else None,
+        })  # fmt: skip
+    return out
+
+
+NEW_HANOVER_COLUMNS = (
+    "parcel_no", "district", "class", "land_use", "legal", "address", "city", "sale_date",
+    "price", "book", "page", "instrument", "seller", "buyer",
+)  # fmt: skip
+
+
+def new_hanover_sales(content: bytes) -> list[dict[str, Any]]:
+    """New Hanover County NC's yearly sales workbook, zipped. Most years have no title row; the
+    2023 one names the columns (PARCEL ... SELLER, BUYER), the same fourteen in every year. A
+    row with no deed book or page is dropped (its instrument cannot be told apart)."""
+    with zipfile.ZipFile(io.BytesIO(content)) as z:
+        name = next(n for n in z.namelist() if n.lower().endswith(".xlsx"))
+        book = CalamineWorkbook.from_filelike(io.BytesIO(z.read(name)))
+    out: list[dict[str, Any]] = []
+    for cells in book.get_sheet_by_index(0).to_python():
+        if len(cells) != len(NEW_HANOVER_COLUMNS):
+            raise ValueError(f"New Hanover sales: {len(cells)} columns, not 14")
+        text = [
+            c.isoformat()[:10] if isinstance(c, date)
+            else str(int(c)) if isinstance(c, float) and c.is_integer()
+            else str(c).strip()
+            for c in cells
+        ]  # fmt: skip
+        row = {k: v or None for k, v in zip(NEW_HANOVER_COLUMNS, text, strict=True)}
+        if row["parcel_no"] != "PARCEL" and row["book"] and row["page"]:
+            out.append(row)
+    return out
+
+
+_GASTON_LABELS = {
+    "owner": "owner", "parcel": "parcel", "parcel number": "parcel",
+    "physical address": "address", "sale date": "sale_date", "starting bid": "starting_bid",
+    "starting bid amount": "starting_bid", "current bid": "current_bid",
+    "file number": "file_no",
+}  # fmt: skip
+
+
+def gaston_tax_sales(content: bytes) -> list[dict[str, Any]]:
+    """Gaston County NC's tax foreclosure sale pages: a block of 'Label: value' lines a
+    property ('Owner:', 'Parcel:', 'Sale Date:', 'Current Bid:', 'File Number:'), then a line
+    with how it ended ('Sale Closed-Property Sold', 'Settled- Property Redeemed'). One row per
+    parcel ('185759 & 185760' is two; a sale of many lots lists them as '147701 - address').
+    outcome: OPEN, SOLD, ENDED (settled, redeemed or cancelled before a sale), or UNSTATED
+    (on the page of previous sales with no outcome printed)."""
+    title = re.search(rb"(?is)<title>\s*(.{0,60})", content)
+    open_state = "UNSTATED" if title and title[1].startswith(b"Previous") else "OPEN"
+    text = re.sub(r"(?s)<(script|style)\b.*?</\1>", "", content.decode("utf-8", "replace"))
+    text = re.sub(r"(?i)<(?:br|/?p|/?div|/?li|/?h\d|/?ul|/?ol|/?tr|/?td)\b[^>]*>", "\n", text)
+    text = html.unescape(re.sub(r"<[^>]+>", "", text)).replace("\xa0", " ")
+    text = re.sub(r"[\u200b\ufeff]", "", text)
+    out: list[dict[str, Any]] = []
+    row: dict[str, Any] | None = None
+    for line in (" ".join(ln.split()) for ln in text.split("\n")):
+        label, colon, value = line.partition(":")
+        name = _GASTON_LABELS.get(re.sub(r"\s*(?:#|\(.*?\))", "", label).strip().lower())
+        if colon and name:
+            if name == "owner":
+                row = dict.fromkeys(_GASTON_LABELS.values())
+                row["status"], row["lots"] = None, []
+                out.append(row)
+            if row is not None:
+                row[name] = value.strip() or None
+        elif row is not None and re.match(r"(?i)sale closed|settled|sale cancel", line):
+            row["status"] = line
+            row = None
+        elif row is not None and (lot := re.match(r"(\d{6}) - \d", line)):
+            row["lots"].append(lot[1])
+    done: list[dict[str, Any]] = []
+    for r in out:
+        day = re.match(r"([A-Z][a-z]+ \d{1,2})(?:st|nd|rd|th)?,? (\d{4})", r["sale_date"] or "")
+        when = datetime.strptime(f"{day[1]} {day[2]}", "%B %d %Y") if day else None  # noqa: DTZ007
+        r["sale_day"] = when.date().isoformat() if when else None
+        for f in ("starting_bid", "current_bid"):
+            bid = re.match(r"\$\s*([\d,]+(?:\.\d\d)?)", r[f] or "")
+            r[f] = bid[1].replace(",", "") if bid else None
+        ended = (r["status"] or "").lower()
+        if not ended and "cancel" in (r["sale_date"] or "").lower():
+            ended = r["status"] = "Sale Cancelled"
+        r["outcome"] = "SOLD" if "property sold" in ended else "ENDED" if ended else open_state
+        lots = [*re.findall(r"\d{6}", r["parcel"] or ""), *r.pop("lots")]
+        if len(set(lots)) > 1:  # one bid for all the lots, no lot's own
+            r["starting_bid"] = r["current_bid"] = None
+        for lot in dict.fromkeys(lots) or [None]:
+            done.append({**r, "parcel": lot})
+    return done
+
+
 PARSERS: dict[str, Callable[[bytes], list[dict[str, Any]]]] = {
     "okcounties": okcounties,
     "county_sales": county_sales,
@@ -1286,9 +2229,50 @@ PARSERS: dict[str, Callable[[bytes], list[dict[str, Any]]]] = {
     "accordion": accordion,
     "wp_listings": wp_listings,
     "label_tables": label_tables,
+    "rightful_owner": rightful_owner,
     "volusia_surplus": volusia_surplus,
+    "countysuite_sales": countysuite_sales,
     "in_tax_sale": in_tax_sale,
     "ks_tax_notice": ks_tax_notice,
     "ks_tax_petition": ks_tax_petition,
     "ky_dtax": ky_dtax,
+    "ok_resale": resale_list,
+    "ok_excess": excess_list,
+    "okco_delinquent": okco_delinquent,
+    "okco_excess": okco_excess,
+    "okco_owned": okco_owned,
+    "okco_personal": okco_personal,
+    "jeffco_sales": jeffco_sales,
+    "orange_trust": orange_trust,
+    "trinity_resale": trinity_resale,
+    "trustee_notice": trustee_notice,
+    "tulsa_excess": tulsa_excess,
+    "tulsa_owned": tulsa_owned,
+    "hctax_sales": hctax_sales,
+    "osage_sales": osage_sales,
+    "payne_sales": payne_sales,
+    "yellowstone_sales": yellowstone_sales,
+    "yellowstone_delinquent": yellowstone_delinquent,
+    "gulf_surplus": gulf_surplus,
+    "edgecombe_foreclosures": edgecombe_foreclosures,
+    "kania_foreclosures": kania_foreclosures,
+    "harnett_sales": harnett_sales,
+    "gaston_tax_sales": gaston_tax_sales,
+    "calhoun_foreclosures": calhoun_foreclosures,
+    "catawba_delinquent": catawba_delinquent,
+    "holmes_foreclosures": holmes_foreclosures,
+    "holmes_tax_deeds": holmes_tax_deeds,
+    "robeson_auctions": robeson_auctions,
+    "catawba_last_sales": catawba_last_sales,
+    "catawba_parcels": catawba_parcels,
+    "davidson_foreclosures": davidson_foreclosures,
+    "davidson_tax_liens": davidson_tax_liens,
+    "new_hanover_sales": new_hanover_sales,
+    "suwannee_foreclosures": suwannee_foreclosures,
+    "taylor_foreclosures": taylor_foreclosures,
+    "harnett_delinquent": harnett_delinquent,
+    "harnett_pins": harnett_pins,
+    "putnam_lands": putnam_lands,
+    "charleston_master": charleston_master,
+    "horry_master": horry_master,
 }

@@ -21,7 +21,7 @@ Config keys (see config/states/README.md):
            mail_full may be {lines: [fields]}: address lines in print order, the last filled one
            being 'CITY ST ZIP' whichever column it is in (Minnesota tax-roll exports);
            mail_form / situs_form: line_city_state_zip splits a one-string address without
-           commas ('748 GEORGE ST BELPRE OH 45714') after its street suffix;
+           commas ('100 TEST ST BELPRE OH 45714') after its street suffix;
            or {match: field, pattern: regex} (the regex's one group when the whole value
            matches, else nothing: e.g. pattern 'R0*([1-9][0-9]*)' reads account 'R000012345'
            as the id '12345' another source uses);
@@ -39,6 +39,7 @@ Config keys (see config/states/README.md):
            plain form the statewide layer or the county's tax lists use)
   value_basis: what the source's value fields mean (free text, recorded in source terms)
   assessment_valid_from: tax_year_jan1 | prior_july1
+  mail_form: line_csz when fields.mail_full prints 'LINE, CITY ST ZIP'
   parcel_id_prefix: text put before every parcel id (town code for town-unique ids)
 
 The last recorded document (deed) of a parcel:
@@ -265,7 +266,7 @@ STREET_SUFFIXES = frozenset({
 })  # fmt: skip
 _DIRECTIONS = frozenset({"N", "S", "E", "W", "NE", "NW", "SE", "SW"})
 _UNITS = frozenset({"APT", "UNIT", "STE", "SUITE", "#", "LOT", "BLDG", "FL"})
-# A line that ends in a number, not a suffix: a numbered road ('1175 TWP RD 1996', '100 N US
+# A line that ends in a number, not a suffix: a numbered road ('100 TWP RD 12', '100 N US
 # ROUTE 23 S') or a post office box.
 _NUMBERED_LINE = re.compile(
     r"^(?:\d\S*\s+)?(?:[NSEW]\.?\s+)?"
@@ -278,11 +279,11 @@ _LAST_SUFFIXES = frozenset({"RD", "ROAD", "LN", "LANE", "DR", "DRIVE"})
 
 
 def parse_line_city_zip(text: str) -> tuple[str, str | None, str | None]:
-    """'20 22 JACK ROUSH WY MANCHESTER 45144' -> ('20 22 JACK ROUSH WY', 'MANCHESTER', '45144').
+    """'20 22 TEST WY MANCHESTER 45144' -> ('20 22 TEST WY', 'MANCHESTER', '45144').
     The street line ends at the first street suffix after the street name (a suffix right
     after the house number is the name: '12 COURT ST', '9 ST CLAIR AVE'); a direction and a
     unit after it stay on the line, the rest is the city. A numbered road or a PO box ends at its
-    number ('1175 TWP RD 1996 ASHLAND 44805'), and no city starts with a digit. With no trailing
+    number ('100 TWP RD 12 ASHLAND 44805'), and no city starts with a digit. With no trailing
     ZIP, or no suffix, the text stays whole as the line (with the ZIP split off if there is one)."""
     words = " ".join(text.split())
     m = _TRAILING_ZIP.match(words)
@@ -326,10 +327,10 @@ _TRAILING_STATE_ZIP = re.compile(
 def parse_line_city_state_zip(
     text: str, state: str | None = None
 ) -> tuple[str, str | None, str | None, str | None]:
-    """'748 GEORGE ST BELPRE OH 45714' -> ('748 GEORGE ST', 'BELPRE', 'OH', '45714'): the state
+    """'100 TEST ST BELPRE OH 45714' -> ('100 TEST ST', 'BELPRE', 'OH', '45714'): the state
     and ZIP come off the end, the rest is split like parse_line_city_zip. Without a trailing
     state and ZIP the text stays whole as the line, unless it ends in the given state (a county
-    that prints no ZIP: '145 SCOTCH HILL RD OH')."""
+    that prints no ZIP: '100 TEST RD OH')."""
     words = " ".join(text.split())
     m = _TRAILING_STATE_ZIP.match(words)
     if m is None:
@@ -382,8 +383,9 @@ class StateConfig:
     # line_city_zip = 'NUMBER STREET SUFFIX CITY ZIP' with no commas (Ohio's statewide view).
     # line_city_state_zip = the same with a state before the ZIP (Ohio auditors' joined layers).
     situs_form: str | None = None
-    # How a one-string, comma-less mail_full is laid out: line_city_state_zip, or gap =
-    # 'STREET   CITY ST ZIP', a run of 2+ spaces between the street and the city (McKean PA).
+    # How a one-string, comma-less mail_full is laid out: line_city_state_zip; gap =
+    # 'STREET   CITY ST ZIP', a run of 2+ spaces between the street and the city (McKean PA);
+    # or line_csz = 'LINE, CITY ST ZIP' (one comma before the city, none before the state).
     mail_form: str | None = None
     # Situs lines that are the source's word for no address ('UNASSIGNED'): not an address.
     skip_situs: frozenset[str] = frozenset()
@@ -582,7 +584,7 @@ def load_config(path: Path) -> StateConfig:
         paginate=bool(data.get("paginate", True)),
         base_filter=data.get("filter"),
         situs_form=data.get("situs_form"),
-        mail_form=data.get("mail_form"),
+        mail_form=_mail_form(path.name, data.get("mail_form")),
         skip_situs=frozenset(str(s).upper() for s in data.get("skip_situs", [])),
         deed_ref_pattern=data.get("deed_ref_pattern"),
         deed_number_pattern=number_pattern,
@@ -609,6 +611,12 @@ def _lender_listing(name: str, spec: Any) -> LenderListing | None:
         return lender_listing(spec)
     except ValueError as exc:
         raise StateConfigError(f"{name}: lender_listing {exc}") from exc
+
+
+def _mail_form(name: str, form: str | None) -> str | None:
+    if form not in (None, "line_csz", "line_city_state_zip", "gap"):
+        raise StateConfigError(f"{name}: mail_form must be line_csz, line_city_state_zip or gap")
+    return form
 
 
 def _check_location(name: str, data: Mapping[str, Any]) -> None:
@@ -1120,9 +1128,11 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             count = self._count(url)
             if count and (hi - lo + 1) > 4 * count:
                 # Sparse ids: fixed-width windows would be mostly empty. Cut windows from the
-                # actual id list instead (one returnIdsOnly request).
-                yield from ({**base, **w} for w in self._dense_windows(url, window))
-                continue
+                # actual id list instead (one returnIdsOnly request), if the server lists them.
+                ids = self._id_list(url)
+                if ids is not None:
+                    yield from ({**base, **w} for w in _id_windows(ids, window))
+                    continue
             for start in range(lo, hi + 1, window):
                 yield {**base, "oid_min": str(start), "oid_max": str(start + window)}
 
@@ -1132,18 +1142,18 @@ class StateParcelAdapter(ArcGISCountyAdapter):
         return int(json.loads(resp.content).get("count") or 0)
 
     def _id_list(self, url: str) -> list[int] | None:
-        """Every object id in the layer (one returnIdsOnly request), or None if refused."""
+        """Every object id in the layer (one returnIdsOnly request), or None if refused or if the
+        ids are another field's than order_by."""
         params = {"where": self.config.base_filter or "1=1", "returnIdsOnly": "true", "f": "json"}
         body = get_json(self.client, url + "/query", params)
-        if "error" in body:
+        if "error" in body or not self._is_order_by(body.get("objectIdFieldName")):
             return None
         return sorted(int(i) for i in body.get("objectIds") or [])
 
-    def _dense_windows(self, url: str, window: int) -> Iterator[dict[str, str]]:
-        ids = self._id_list(url)
-        if ids is None:
-            raise StateConfigError(f"id list for {url} refused")
-        yield from _id_windows(ids, window)
+    def _is_order_by(self, field: Any) -> bool:
+        """Whether the server's id field is the one the windows filter on. A list of another
+        field's ids cuts windows that miss rows (Sangamon IL: 8,740 parcels)."""
+        return not field or str(field).lower() == self.config.order_by.lower()
 
     def fetch(self, request: FetchRequest) -> Fetched:
         """Like the base fetch, but on the requested layer and honoring `paginate`."""
@@ -1239,7 +1249,7 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             amount = _money(attrs.get(str(spec["positive"])))
             return "Y" if amount is not None and float(amount) > 0 else None
         if isinstance(spec, dict) and "undouble" in spec:
-            # A street line whose house number the layer prints twice ('301 301 N BROADWAY ST').
+            # A street line whose house number the layer prints twice ('100 100 N TEST ST').
             line = _text(attrs.get(str(spec["undouble"]))) or ""
             return re.sub(r"^\s*(\d+\S*) \1 ", r"\1 ", line)
         if isinstance(spec, dict) and "part_of" in spec:
@@ -1525,6 +1535,12 @@ class StateParcelAdapter(ArcGISCountyAdapter):
                 line, city, st, zip5 = parse_line_city_state_zip(full)
             elif city is None and self.config.mail_form == "gap":
                 line, city, st, zip5 = parse_gap_address(str(raw))
+            if zip5 is None and self.config.mail_form == "line_csz" and "," in full:
+                street, tail = full.rsplit(",", 1)
+                city, st, zip5 = parse_city_state_zip(tail)
+                line = " ".join((street if zip5 else full).split())
+                if zip5 is None:
+                    city = st = None
             lines = [line]
         if not (lines or city or zip5):
             return None

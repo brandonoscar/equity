@@ -1,0 +1,95 @@
+{
+ "rows": [
+  {
+   "bill_number": "202397757",
+   "owner": "TESTOWNER 8889A8",
+   "parcel_number": "5B1301121920",
+   "report_date": "2026-12-02",
+   "tax_year": "2026",
+   "taxes": "465.26",
+   "total_owed": "500.16"
+  },
+  {
+   "bill_number": "202194471",
+   "owner": "TESTOWNER 8889A8",
+   "parcel_number": "5B1301121920",
+   "report_date": "2026-12-02",
+   "tax_year": "2025",
+   "taxes": "480.26",
+   "total_owed": "636.30"
+  },
+  {
+   "bill_number": "201992904",
+   "owner": "TESTOWNER 8889A8",
+   "parcel_number": "5B1301121920",
+   "report_date": "2026-12-02",
+   "tax_year": "2024",
+   "taxes": "470.88",
+   "total_owed": "694.65"
+  },
+  {
+   "bill_number": "201793048",
+   "owner": "TESTOWNER 8889A8",
+   "parcel_number": "5B1301121920",
+   "report_date": "2026-12-02",
+   "tax_year": "2023",
+   "taxes": "372.88",
+   "total_owed": "605.89"
+  },
+  {
+   "bill_number": "202414740",
+   "owner": "TESTOWNER D799A2",
+   "parcel_number": "5B2101310400",
+   "report_date": "2026-12-02",
+   "tax_year": "2026",
+   "taxes": "617.02",
+   "total_owed": "663.29"
+  },
+  {
+   "bill_number": "202413330",
+   "owner": "TESTOWNER 437A97",
+   "parcel_number": "5B2101290530",
+   "report_date": "2026-12-02",
+   "tax_year": "2026",
+   "taxes": "16.47",
+   "total_owed": "16.89"
+  },
+  {
+   "bill_number": "202397511",
+   "owner": "TESTOWNER 672BEB",
+   "parcel_number": "5B1301121680",
+   "report_date": "2026-12-02",
+   "tax_year": "2026",
+   "taxes": "627.94",
+   "total_owed": "675.04"
+  },
+  {
+   "bill_number": "202194235",
+   "owner": "TESTOWNER 672BEB",
+   "parcel_number": "5B1301121680",
+   "report_date": "2026-12-02",
+   "tax_year": "2025",
+   "taxes": "648.19",
+   "total_owed": "858.82"
+  },
+  {
+   "bill_number": "201992661",
+   "owner": "TESTOWNER 672BEB",
+   "parcel_number": "5B1301121680",
+   "report_date": "2026-12-02",
+   "tax_year": "2024",
+   "taxes": "635.53",
+   "total_owed": "728.57"
+  },
+  {
+   "bill_number": "202392480",
+   "owner": "TESTOWNER 95E516",
+   "parcel_number": "5B1201280170",
+   "report_date": "2026-12-02",
+   "tax_year": "2026",
+   "taxes": "387.87",
+   "total_owed": "416.96"
+  }
+ ],
+ "url": "https://juneau.org/wp-content/uploads/2026/12/06-December-MH-RP-Delinquency-12-2-26.pdf"
+}

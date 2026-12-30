@@ -1,0 +1,35 @@
+source_id: or.benton.parcels
+state: OR
+# Benton County (OR) 'Public/TaxlotOwners' feature service, layer 0 ('Benton County Tax Lots
+# with Account Information') (107,915 rows on 2026-12-18, Party_Name on 107,895; same counts as
+# on 2026-12-14): one row per party on a tax account, so accounts repeat (about 2.7 rows per
+# account in samples; roughly 40,000 accounts). The layer has no role or sequence field, so
+# nothing marks the primary owner: the lowest OBJECTID row of each account wins (an account's
+# rows have consecutive OBJECTIDs in samples), and only that party's name and mailing address
+# are loaded; co-owners and taxpayer parties on later rows are not.
+# In_Care_Of (care-of names; 185 of 191 sampled values start 'C/O' or 'ATTN') is not mapped.
+# Mail_Line2 is empty on every sampled row; Mail_Line1 holds 3 care-of lines in 5,000.
+# No values: the county publishes none in any public service (Public/Appraisal holds sales,
+# influences and dwelling grades only; Public/TaxlotService is geometry).
+layer_url: https://gis.co.benton.or.us/arcgis/rest/services/Public/TaxlotOwners/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 2.5      # robots.txt is an HTML page (no rules, no Crawl-delay)
+county: {constant: "003"}
+fields:
+  parcel_id: Account_Num # '000012' tax account; MapTaxlot ('103290000100') can hold several accounts
+  owner1: Party_Name
+  mail_line1: Mail_Line1
+  mail_line2: Mail_Line2
+  mail_city: Mail_City
+  mail_state: Mail_State
+  mail_zip: Mail_Zip
+extra_pii: [In_Care_Of, Situs_Addr1]
+value_basis: "The layer has no value, tax-year, land-use, zoning, homestead or deed fields; no assessment facts are emitted (sales are in Public/Appraisal layer 1, not used). The situs address (Situs_Addr1, Situs_City, Situs_Zip) is not mapped: Situs_Addr1 is the placeholder 'UNASSIGNED' on 15,489 rows (2026-12-18), which would give thousands of parcels one false shared site address. Tax_Code_Area, ORTaxlot and MapNumber are not mapped."
+terms:
+  url: https://gis.co.benton.or.us/arcgis/rest/services/Public/TaxlotOwners/FeatureServer
+  summary: "Benton County, Oregon public ArcGIS feature service 'Public/TaxlotOwners' on the County's own server (service description 'Benton County Tax Lots with Account Information', copyright 'Benton County, Oregon'), query only, no login, token or fee. No license, resale, mailing-list or use-constraint text on the service or layer (read 2026-12-14 and again 2026-12-18); the related TaxlotService description is an informational-use disclaimer only ('This product is for informational purposes and may not have been prepared for, or be suitable for legal, engineering, or surveying purposes'). gis.co.benton.or.us/robots.txt redirects (301) to the ArcGIS services directory, an HTML page with no robots rules (allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

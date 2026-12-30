@@ -1,0 +1,27 @@
+source_id: ca.madera.parcels
+state: CA
+# Madera County 'Property_Tax' map service, layer 10 'Parcels' (the county's own GIS server;
+# 68,025 rows on 2026-12-23, rewritten by the Assessor's office that day): parcel number, situs
+# address, Assessor land and total values and use code. NO OWNER NAMES and no mailing address.
+# Rows sharing a parcel number keep the lowest OBJECTID. The owner approved loading this layer on
+# 2026-12-23 although the county's main website refuses this client (see terms).
+layer_url: https://gis.maderacounty.com/server/rest/services/Property_Tax/MapServer/10
+order_by: OBJECTID
+location: rings          # a MapServer: centroids are computed from the polygon rings
+page_size: 1000
+min_interval_s: 2.0
+county: {constant: "039"}
+fields:
+  parcel_id: Parcel        # '037-133-010' (ASMT '037133010000')
+  situs_full: {join: [Situs, SitusCity]}   # '<street>' + 'MADERA CA 93638': one street line
+  land_value: Land
+  total_value: Total
+  land_use_code: UseCode   # letters, e.g. 'RAXX'; the layer has no code table
+  tax_year: {as_retrieved: true}
+value_basis: "NO OWNER NAMES (the public layer has no owner field). Land / Total = Assessor's enrolled land value and total value (Proposition 13 assessed values, not market value). The layer has no roll-year field, so values are recorded as observed on the retrieval date. No exemption field."
+terms:
+  url: https://gis.maderacounty.com/server/rest/services/Property_Tax/MapServer
+  summary: "Madera County CA public ArcGIS Server map service; free, no login, token or fee; no license, copyright, resale or use text on the service or layer (read 2026-12-23). gis.maderacounty.com/robots.txt answers 404 (no rules). The county's main website, www.maderacounty.com, answers HTTP 403 to this project's user agent, so any site-wide terms there could not be read."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -224,7 +224,7 @@ codes:
   "MODIFI": {name: "MODIFICATION", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
   "MTGE": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
   "NICHE": {name: "NICHE CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
-  "NOAMDE": {name: "NOTICE AMEND DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "NOAMDE": {name: "NOTICE AMEND DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "NOTAGT": {name: "NOTICE OF AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "NOTCOM": {name: "NOTICE OF COMMENCE", doc_type: OTHER, grantors: other, grantees: other}
   "NOTDEF": {name: "NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}

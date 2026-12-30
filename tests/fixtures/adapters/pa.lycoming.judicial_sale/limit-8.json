@@ -1,0 +1,61 @@
+{
+ "rows": [
+  {
+   "map_number": "11 - 310 - 136.10T021",
+   "owner": "TESTOWNER 0212BA",
+   "property_desc": "TESTOWNER 5527C4",
+   "sale_date": "2026-12-14",
+   "sale_price": "$1,080.61"
+  },
+  {
+   "map_number": "12 - 352 - 119.ZT103",
+   "owner": "TESTOWNER 584EC7",
+   "property_desc": "TESTOWNER A1FD05",
+   "sale_date": "2026-12-14",
+   "sale_price": "$286.56"
+  },
+  {
+   "map_number": "12 - 352 - 119.ZT133",
+   "owner": "TESTOWNER AD0A06",
+   "property_desc": "TESTOWNER D4AE13",
+   "sale_date": "2026-12-14",
+   "sale_price": "$776.38"
+  },
+  {
+   "map_number": "12 - 352 - 119.ZT134",
+   "owner": "TESTOWNER B1775A",
+   "property_desc": "TESTOWNER 25804C",
+   "sale_date": "2026-12-14",
+   "sale_price": "$1,623.78"
+  },
+  {
+   "map_number": "12 - 352 - 119.ZT148",
+   "owner": "TESTOWNER 0626E4",
+   "property_desc": "TESTOWNER 7ED1D0",
+   "sale_date": "2026-12-14",
+   "sale_price": "$754.06"
+  },
+  {
+   "map_number": "13 - 356 - 119.AT002",
+   "owner": "TESTOWNER A2DAC6",
+   "property_desc": "TESTOWNER CFCD93",
+   "sale_date": "2026-12-14",
+   "sale_price": "$457.69"
+  },
+  {
+   "map_number": "31 - 346 - 127.BT011",
+   "owner": "TESTOWNER 1C46A8",
+   "property_desc": "TESTOWNER E02A23",
+   "sale_date": "2026-12-14",
+   "sale_price": "$1,070.01"
+  },
+  {
+   "map_number": "40 - 394 - 132 - T001",
+   "owner": "TESTOWNER 8F7326",
+   "property_desc": "TESTOWNER BACB7A",
+   "sale_date": "2026-12-14",
+   "sale_price": "$773.29"
+  }
+ ],
+ "url": "https://lycomingcountypa.gov/Documents/Government/Departments/Tax%20Claims/Tax%20Sale/Judicial%20Ad%20List%202026.pdf"
+}

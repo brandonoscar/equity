@@ -1,0 +1,128 @@
+{
+ "rows": [
+  {
+   "acquired": "2026-06-08",
+   "address": null,
+   "legal": "TEST ADDN LT 1",
+   "listing_url": "https://www2.tulsacounty.org/treasurerlegacy/trcommsale/",
+   "parcel": "10000000000001",
+   "parcel_no": "10000-00-00-00001",
+   "row_key": "10000-00-00-00001-2026-06-08",
+   "sale": null
+  },
+  {
+   "acquired": "2026-06-08",
+   "address": null,
+   "legal": "TEST ADDN LT 2",
+   "listing_url": "https://www2.tulsacounty.org/treasurerlegacy/trcommsale/",
+   "parcel": "10000000000002",
+   "parcel_no": "10000-00-00-00002",
+   "row_key": "10000-00-00-00002-2026-06-08",
+   "sale": null
+  },
+  {
+   "acquired": "2026-06-08",
+   "address": null,
+   "legal": "TEST ADDN LT 3",
+   "listing_url": "https://www2.tulsacounty.org/treasurerlegacy/trcommsale/",
+   "parcel": "10000000000003",
+   "parcel_no": "10000-00-00-00003",
+   "row_key": "10000-00-00-00003-2026-06-08",
+   "sale": null
+  },
+  {
+   "acquired": "2026-06-08",
+   "address": null,
+   "legal": "TEST ADDN LT 4",
+   "listing_url": "https://www2.tulsacounty.org/treasurerlegacy/trcommsale/",
+   "parcel": "10000000000004",
+   "parcel_no": "10000-00-00-00004",
+   "row_key": "10000-00-00-00004-2026-06-08",
+   "sale": null
+  },
+  {
+   "acquired": "2026-06-08",
+   "address": null,
+   "legal": "TEST ADDN LT 5",
+   "listing_url": "https://www2.tulsacounty.org/treasurerlegacy/trcommsale/",
+   "parcel": "10000000000005",
+   "parcel_no": "10000-00-00-00005",
+   "row_key": "10000-00-00-00005-2026-06-08",
+   "sale": null
+  },
+  {
+   "acquired": "2026-06-08",
+   "address": null,
+   "legal": "TEST ADDN LT 6",
+   "listing_url": "https://www2.tulsacounty.org/treasurerlegacy/trcommsale/",
+   "parcel": "10000000000006",
+   "parcel_no": "10000-00-00-00006",
+   "row_key": "10000-00-00-00006-2026-06-08",
+   "sale": null
+  },
+  {
+   "acquired": "2026-06-08",
+   "address": null,
+   "legal": "TEST ADDN LT 7",
+   "listing_url": "https://www2.tulsacounty.org/treasurerlegacy/trcommsale/",
+   "parcel": "10000000000007",
+   "parcel_no": "10000-00-00-00007",
+   "row_key": "10000-00-00-00007-2026-06-08",
+   "sale": null
+  },
+  {
+   "acquired": "2026-06-08",
+   "address": null,
+   "legal": "TEST ADDN LT 8",
+   "listing_url": "https://www2.tulsacounty.org/treasurerlegacy/trcommsale/",
+   "parcel": "10000000000008",
+   "parcel_no": "10000-00-00-00008",
+   "row_key": "10000-00-00-00008-2026-06-08",
+   "sale": null
+  },
+  {
+   "acquired": "2026-06-08",
+   "address": null,
+   "legal": "TEST ADDN LT 9",
+   "listing_url": "https://www2.tulsacounty.org/treasurerlegacy/trcommsale/",
+   "parcel": "10000000000009",
+   "parcel_no": "10000-00-00-00009",
+   "row_key": "10000-00-00-00009-2026-06-08",
+   "sale": null
+  },
+  {
+   "acquired": "2026-06-08",
+   "address": null,
+   "legal": "TEST ADDN LT 10",
+   "listing_url": "https://www2.tulsacounty.org/treasurerlegacy/trcommsale/",
+   "parcel": "10000000000010",
+   "parcel_no": "10000-00-00-00010",
+   "row_key": "10000-00-00-00010-2026-06-08",
+   "sale": null
+  },
+  {
+   "acquired": "2026-06-08",
+   "address": null,
+   "legal": "TEST ADDN LT 11",
+   "listing_url": "https://www2.tulsacounty.org/treasurerlegacy/trcommsale/",
+   "parcel": "10000000000011",
+   "parcel_no": "10000-00-00-00011",
+   "row_key": "10000-00-00-00011-2026-06-08",
+   "sale": null
+  },
+  {
+   "acquired": "2014-06-11",
+   "address": "6288 TEST ST",
+   "legal": "TEST ADDN LT 12",
+   "listing_url": "https://www2.tulsacounty.org/treasurerlegacy/trcommsale/",
+   "parcel": "10000000000012",
+   "parcel_no": "10000-00-00-00012",
+   "row_key": "10000-00-00-00012-2014-06-11",
+   "sale": null
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://www2.tulsacounty.org/treasurerlegacy/trcommsale/"
+ ]
+}

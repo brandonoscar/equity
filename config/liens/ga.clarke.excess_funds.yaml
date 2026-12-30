@@ -6,7 +6,7 @@ county_fips: "13059"   # Athens-Clarke County
 # check whether funds have been claimed: money left over from each tax sale and held for the
 # owner of record and other recorded interests for five years, then paid to the state
 # (O.C.G.A. 48-4-5): sale date, defendant in fi. fa. (the owner taxed), property description
-# ('275 Main St / 232A A009': situs, then the map parcel), bid, taxes, excess, amount claimed
+# ('100 Main St / 100A A001': situs, then the map parcel), bid, taxes, excess, amount claimed
 # and balance. SURPLUS FUNDS: no doc type holds money owed back to an owner, so each row is
 # OTHER with the balance still held as amount (rows claimed in full have no balance and are
 # dropped); the defendant is named with role 'other' (a possible claimant, not a debtor). The

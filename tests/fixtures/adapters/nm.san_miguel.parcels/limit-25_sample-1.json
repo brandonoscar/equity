@@ -1,0 +1,231 @@
+{
+ "attributes": [
+  {
+   "AssessedVa": 1931,
+   "FID": 1,
+   "MailAddres": "TESTOWNER 95D2D7",
+   "Owner1": "TESTOWNER D94AAF",
+   "SitusAddre": " ",
+   "TaxYear": 2022,
+   "UPC_APN": "1-078-065-464-264"
+  },
+  {
+   "AssessedVa": 26420,
+   "FID": 2,
+   "MailAddres": "TESTOWNER 237E3F",
+   "Owner1": "TESTOWNER C9A245",
+   "SitusAddre": "TESTOWNER 700B77",
+   "TaxYear": 2022,
+   "UPC_APN": "1-091-083-500-110"
+  },
+  {
+   "AssessedVa": 18249,
+   "FID": 3,
+   "MailAddres": "TESTOWNER 692296",
+   "Owner1": "TESTOWNER 587A2C",
+   "SitusAddre": "TESTOWNER 4EF353",
+   "TaxYear": 2022,
+   "UPC_APN": "1-091-083-460-030"
+  },
+  {
+   "AssessedVa": 40860,
+   "FID": 4,
+   "MailAddres": "TESTOWNER 062B3A",
+   "Owner1": "TESTOWNER 710892 LLC",
+   "SitusAddre": "TESTOWNER EAB50C",
+   "TaxYear": 2022,
+   "UPC_APN": "1-097-074-264-264"
+  },
+  {
+   "AssessedVa": 28653,
+   "FID": 5,
+   "MailAddres": "TESTOWNER 090C2A",
+   "Owner1": "TESTOWNER 5EFF2F",
+   "SitusAddre": "TESTOWNER 962658",
+   "TaxYear": 2022,
+   "UPC_APN": "1-095-093-322-300"
+  },
+  {
+   "AssessedVa": 18339,
+   "FID": 6,
+   "MailAddres": "TESTOWNER D66BD4",
+   "Owner1": "TESTOWNER B4D0DD",
+   "SitusAddre": " ",
+   "TaxYear": 2022,
+   "UPC_APN": "1-078-066-330-215"
+  },
+  {
+   "AssessedVa": 996,
+   "FID": 7,
+   "MailAddres": "TESTOWNER C45F92",
+   "Owner1": "TESTOWNER 6E25B0",
+   "SitusAddre": "TESTOWNER AD6C27",
+   "TaxYear": 2022,
+   "UPC_APN": "1-075-085-368-104"
+  },
+  {
+   "AssessedVa": 19649,
+   "FID": 8,
+   "MailAddres": "TESTOWNER BC17B3",
+   "Owner1": "TESTOWNER 94AA7E CO",
+   "SitusAddre": "TESTOWNER FABE30",
+   "TaxYear": 2022,
+   "UPC_APN": "1-136-077-132-460"
+  },
+  {
+   "AssessedVa": 1547,
+   "FID": 9,
+   "MailAddres": "TESTOWNER 700401",
+   "Owner1": "TESTOWNER BB5F18",
+   "SitusAddre": " ",
+   "TaxYear": 2022,
+   "UPC_APN": "1-098-072-066-132"
+  },
+  {
+   "AssessedVa": 170723,
+   "FID": 10,
+   "MailAddres": "TESTOWNER B06C68",
+   "Owner1": "TESTOWNER 45FDF9",
+   "SitusAddre": "TESTOWNER 698C86",
+   "TaxYear": 2022,
+   "UPC_APN": "1-089-069-310-501"
+  },
+  {
+   "AssessedVa": 17184,
+   "FID": 11,
+   "MailAddres": "TESTOWNER 674333",
+   "Owner1": "TESTOWNER 8BA22B",
+   "SitusAddre": "TESTOWNER FABE30",
+   "TaxYear": 2022,
+   "UPC_APN": "1-135-072-132-325"
+  },
+  {
+   "AssessedVa": 32287,
+   "FID": 12,
+   "MailAddres": "TESTOWNER 098F80",
+   "Owner1": "TESTOWNER EF47D8",
+   "SitusAddre": "TESTOWNER 257632",
+   "TaxYear": 2022,
+   "UPC_APN": "1-069-087-070-010"
+  },
+  {
+   "AssessedVa": 32287,
+   "FID": 13,
+   "MailAddres": "TESTOWNER D0C9F4",
+   "Owner1": "TESTOWNER 1D5314",
+   "SitusAddre": "TESTOWNER CFD1B0",
+   "TaxYear": 2022,
+   "UPC_APN": "1-069-087-048-010"
+  },
+  {
+   "AssessedVa": 33153,
+   "FID": 14,
+   "MailAddres": "TESTOWNER 3A7FE3",
+   "Owner1": "TESTOWNER 105521",
+   "SitusAddre": "TESTOWNER 829AD5",
+   "TaxYear": 2022,
+   "UPC_APN": "1-069-087-005-020"
+  },
+  {
+   "AssessedVa": 8432,
+   "FID": 15,
+   "MailAddres": "TESTOWNER C4A1BB",
+   "Owner1": "TESTOWNER 76264E",
+   "SitusAddre": " ",
+   "TaxYear": 2022,
+   "UPC_APN": "1-128-090-264-264"
+  },
+  {
+   "AssessedVa": 9883,
+   "FID": 16,
+   "MailAddres": "TESTOWNER 140D23",
+   "Owner1": "TESTOWNER AFAE3C",
+   "SitusAddre": " ",
+   "TaxYear": 2022,
+   "UPC_APN": "1-130-098-199-066"
+  },
+  {
+   "AssessedVa": 17184,
+   "FID": 17,
+   "MailAddres": "TESTOWNER 674333",
+   "Owner1": "TESTOWNER 8BA22B",
+   "SitusAddre": "TESTOWNER FABE30",
+   "TaxYear": 2022,
+   "UPC_APN": "1-135-072-132-325"
+  },
+  {
+   "AssessedVa": 54000,
+   "FID": 18,
+   "MailAddres": "TESTOWNER B6D423",
+   "Owner1": "TESTOWNER 161A39 LLC",
+   "SitusAddre": " ",
+   "TaxYear": 2022,
+   "UPC_APN": "1-125-070-264-264"
+  },
+  {
+   "AssessedVa": 0,
+   "FID": 19,
+   "MailAddres": "TESTOWNER 9D53CF",
+   "Owner1": "TESTOWNER 5F0D2E",
+   "SitusAddre": " ",
+   "TaxYear": 2022,
+   "UPC_APN": "1-138-062-264-264"
+  },
+  {
+   "AssessedVa": 31440,
+   "FID": 20,
+   "MailAddres": "TESTOWNER 082706",
+   "Owner1": "TESTOWNER 705062",
+   "SitusAddre": "TESTOWNER FABE30",
+   "TaxYear": 2022,
+   "UPC_APN": "1-134-077-264-264"
+  },
+  {
+   "AssessedVa": 7140,
+   "FID": 21,
+   "MailAddres": "TESTOWNER 52515A",
+   "Owner1": "TESTOWNER 23416E",
+   "SitusAddre": " ",
+   "TaxYear": 2022,
+   "UPC_APN": "1-133-073-264-396"
+  },
+  {
+   "AssessedVa": 420232,
+   "FID": 22,
+   "MailAddres": "TESTOWNER B6D423",
+   "Owner1": "TESTOWNER 161A39 LLC",
+   "SitusAddre": "TESTOWNER 95FC7A",
+   "TaxYear": 2022,
+   "UPC_APN": "1-110-076-320-270"
+  },
+  {
+   "AssessedVa": 420232,
+   "FID": 23,
+   "MailAddres": "TESTOWNER B6D423",
+   "Owner1": "TESTOWNER 161A39 LLC",
+   "SitusAddre": "TESTOWNER 95FC7A",
+   "TaxYear": 2022,
+   "UPC_APN": "1-110-076-320-270"
+  },
+  {
+   "AssessedVa": 20842,
+   "FID": 24,
+   "MailAddres": "TESTOWNER E88A6F",
+   "Owner1": "TESTOWNER 8AAD65",
+   "SitusAddre": " ",
+   "TaxYear": 2022,
+   "UPC_APN": "1-141-072-293-467"
+  },
+  {
+   "AssessedVa": 17213,
+   "FID": 25,
+   "MailAddres": "TESTOWNER 9DC116",
+   "Owner1": "TESTOWNER 687629",
+   "SitusAddre": " ",
+   "TaxYear": 2022,
+   "UPC_APN": "1-096-077-340-170"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/kpHNTxyC2khk5uUM/arcgis/rest/services/San_Miguel_Assessor_parcel_Map_June_06_09_2023_WFL1/FeatureServer/217",
+ "where": "(Owner1 IS NOT NULL AND Owner1 <> '') AND (1=1)"
+}

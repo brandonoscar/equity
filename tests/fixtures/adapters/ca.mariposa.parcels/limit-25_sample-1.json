@@ -1,0 +1,156 @@
+{
+ "attributes": [
+  {
+   "Asmt": "013210009000",
+   "Land": "50747",
+   "OBJECTID": 11564603,
+   "Structure": "0"
+  },
+  {
+   "Asmt": "013210022000",
+   "Land": "34055",
+   "OBJECTID": 11564604,
+   "Structure": "0"
+  },
+  {
+   "Asmt": "013220009000",
+   "Land": "26010",
+   "OBJECTID": 11564605,
+   "Structure": "208080"
+  },
+  {
+   "Asmt": "013230010000",
+   "Land": "0",
+   "OBJECTID": 11564606,
+   "Structure": "0"
+  },
+  {
+   "Asmt": "013230020000",
+   "Land": "149000",
+   "OBJECTID": 11564607,
+   "Structure": "331000"
+  },
+  {
+   "Asmt": "013230047000",
+   "Land": "26479",
+   "OBJECTID": 11564608,
+   "Structure": "0"
+  },
+  {
+   "Asmt": "013230049000",
+   "Land": "543609",
+   "OBJECTID": 11564609,
+   "Structure": "0"
+  },
+  {
+   "Asmt": "013240010000",
+   "Land": "2000",
+   "OBJECTID": 11564610,
+   "Structure": "0"
+  },
+  {
+   "Asmt": "013240017000",
+   "Land": "189766",
+   "OBJECTID": 11564611,
+   "Structure": "86373"
+  },
+  {
+   "Asmt": "013240022000",
+   "Land": "415310",
+   "OBJECTID": 11564612,
+   "Structure": "424264"
+  },
+  {
+   "Asmt": "013240023000",
+   "Land": "0",
+   "OBJECTID": 11564613,
+   "Structure": "551275"
+  },
+  {
+   "Asmt": "013240026000",
+   "Land": "48782",
+   "OBJECTID": 11564614,
+   "Structure": "0"
+  },
+  {
+   "Asmt": "003280021000",
+   "Land": "0",
+   "OBJECTID": 11564615,
+   "Structure": "0"
+  },
+  {
+   "Asmt": "010530005000",
+   "Land": "29958",
+   "OBJECTID": 11564616,
+   "Structure": "76224"
+  },
+  {
+   "Asmt": "013240028000",
+   "Land": "53825",
+   "OBJECTID": 11564617,
+   "Structure": "125126"
+  },
+  {
+   "Asmt": "013240030000",
+   "Land": "70924",
+   "OBJECTID": 11564618,
+   "Structure": "168826"
+  },
+  {
+   "Asmt": "013240036000",
+   "Land": "235110",
+   "OBJECTID": 11564619,
+   "Structure": "0"
+  },
+  {
+   "Asmt": "013250007000",
+   "Land": "21730",
+   "OBJECTID": 11564620,
+   "Structure": "135231"
+  },
+  {
+   "Asmt": "013250016000",
+   "Land": "0",
+   "OBJECTID": 11564621,
+   "Structure": "0"
+  },
+  {
+   "Asmt": "013250017000",
+   "Land": "0",
+   "OBJECTID": 11564622,
+   "Structure": "0"
+  },
+  {
+   "Asmt": "013260001000",
+   "Land": "60000",
+   "OBJECTID": 11564623,
+   "Structure": "277000"
+  },
+  {
+   "Asmt": "013260002000",
+   "Land": "45447",
+   "OBJECTID": 11564624,
+   "Structure": "131094"
+  },
+  {
+   "Asmt": "013260008000",
+   "Land": "95884",
+   "OBJECTID": 11564625,
+   "Structure": "235286"
+  },
+  {
+   "Asmt": "013260019000",
+   "Land": "63715",
+   "OBJECTID": 11564626,
+   "Structure": "232114"
+  },
+  {
+   "Asmt": "013260023000",
+   "Land": "73548",
+   "OBJECTID": 11564627,
+   "Structure": "234913"
+  }
+ ],
+ "layer": "https://services2.arcgis.com/wEula7SYiezXcdRv/arcgis/rest/services/Parcels_Public_View/FeatureServer/6",
+ "where": "1=1"
+}

@@ -1,0 +1,109 @@
+{
+ "broken": [],
+ "cases": [
+  {
+   "cause": "",
+   "docket": [],
+   "filed": "03/07/2018",
+   "judged": "",
+   "number": "18CJ000808",
+   "parties": [
+    {
+     "address": "",
+     "city": "",
+     "name": "TESTOWNER 315AA9 INC",
+     "outcome": "",
+     "side": "Defendant"
+    },
+    {
+     "address": "",
+     "city": "",
+     "name": "TESTOWNER 7A8ED6",
+     "outcome": "",
+     "side": "Plaintiff"
+    }
+   ],
+   "status": "OPEN"
+  },
+  {
+   "cause": "",
+   "docket": [],
+   "filed": "03/07/2018",
+   "judged": "",
+   "number": "18CJ000809",
+   "parties": [
+    {
+     "address": "",
+     "city": "",
+     "name": "TESTOWNER 7A8ED6",
+     "outcome": "",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "",
+     "city": "",
+     "name": "TESTOWNER C1504E INC",
+     "outcome": "",
+     "side": "Defendant"
+    }
+   ],
+   "status": "OPEN"
+  },
+  {
+   "cause": "",
+   "docket": [],
+   "filed": "03/07/2018",
+   "judged": "",
+   "number": "18CJ000810",
+   "parties": [
+    {
+     "address": "",
+     "city": "",
+     "name": "TESTOWNER BBA9FE INC",
+     "outcome": "",
+     "side": "Defendant"
+    },
+    {
+     "address": "",
+     "city": "",
+     "name": "TESTOWNER 7A8ED6",
+     "outcome": "",
+     "side": "Plaintiff"
+    }
+   ],
+   "status": "OPEN"
+  },
+  {
+   "cause": "",
+   "docket": [],
+   "filed": "03/07/2018",
+   "judged": "",
+   "number": "18CJ000811",
+   "parties": [
+    {
+     "address": "",
+     "city": "",
+     "name": "TESTOWNER 7A8ED6",
+     "outcome": "",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "",
+     "city": "",
+     "name": "TESTOWNER 8D7D2C INC",
+     "outcome": "",
+     "side": "Defendant"
+    }
+   ],
+   "status": "OPEN"
+  }
+ ],
+ "cases_opened": 63,
+ "day": "2018-03-07",
+ "left_out": {
+  "creditor": 0,
+  "no_judgment": 0
+ },
+ "listed": 138,
+ "total": 138
+}

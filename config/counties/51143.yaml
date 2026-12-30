@@ -1,0 +1,35 @@
+source_id: va.pittsylvania.parcels
+state: VA
+# Pittsylvania County (VA) parcels, hosted feature layer 'Assessed Parcels' (layer 4 of
+# Assessed_Parcels) in the county's ArcGIS Online org, data last edited 2026-10-16. 50,381 rows
+# on 2026-12-14, Current_Owner_1 filled on 50,151 (the rest are polygons with no assessment
+# account): owner, the owner's mailing street line, property address, parcel class and zoning.
+# ASSESSED_G (the GPIN) is unique per row (50,381 distinct); if a GPIN ever repeats, the lowest
+# OBJECTID row wins.
+layer_url: https://services2.arcgis.com/mTpBDvIjv8OhMDVd/arcgis/rest/services/Assessed_Parcels/FeatureServer/4
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.5
+county: {constant: "143"}
+fields:
+  # Account_Number is the owner's tax account (30,773 distinct on 50,151 rows: one account
+  # holds several parcels), so it is not the key.
+  parcel_id: ASSESSED_G
+  owner1: Current_Owner_1
+  # Current_Owner_2 (filled on 24,470 rows) holds care-of lines on 16 of them ('C/O ...',
+  # 'ATTN ...'), so it is not mapped as owner2.
+  # Current_Owner_Address is a street line only; the layer has no mailing city, state or ZIP.
+  # 2,353 rows hold a care-of line ('C/O ...', 'ATTN ...') here instead of a street, kept as
+  # published.
+  mail_line1: Current_Owner_Address
+  situs_line1: Property_Address   # filled on 29,350 rows; no '0 ' house numbers
+  situs_state: {const: VA}
+  land_use_code: Parcel_Class_Code # '2', '5', 'E76' (exempt classes)
+  zoning: PC_ZONE_CODE             # 'A-1', 'R-1'
+value_basis: "Land_Value / Building_Value / Total_Tax_Value (County assessed values; Virginia assesses at 100% of fair market value), Appraised_Land_Value / Appraised_Building_Value / Appraised_Total_Tax_Value and Deferred_Amount (land-use deferral) are present but the layer has no tax-year or assessment-date field, so no values or tax_year are mapped and no assessment facts are emitted. Date_Recorded (a recording date; max 2027-08-22 is a data-entry typo) and Sale_Price have no book, page or instrument number, so no deed is mapped or emitted."
+terms:
+  url: https://services2.arcgis.com/mTpBDvIjv8OhMDVd/arcgis/rest/services/Assessed_Parcels/FeatureServer
+  summary: "Pittsylvania County, Virginia ArcGIS Online organization, hosted feature service Assessed_Parcels, public, free, no login, token or fee. The layer has no description, copyrightText or licenseInfo (read 2026-12-14) and the item carries no license text; the county maps page's only fee table is for printed maps, and the county also runs a free open data hub (open-data-pittsylvania.hub.arcgis.com). No resale, redistribution, mailing-list or commercial-use restriction found. services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); www.pittsylvaniacountyva.gov/robots.txt (200) allows these paths."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

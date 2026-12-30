@@ -36,6 +36,13 @@ each with its ref:
   docket        other classified docket entries
   other         every other document
 
+Each line says what it does to the records already held (`effect`): "adds" a new record,
+"changes" one we have, or "both" (a release is a new document that ends an older one).
+
+Under the list comes one line per source behind the answer: "checked through DATE", or "not
+checked since DATE" when the source was last read before `since` (equity.source_dates). When no
+source has been read since then, the answer says that it cannot tell, never that nothing changed.
+
 Only dates are compared: a record dated before `since` but loaded later is not listed (the
 watch alerts report those as they arrive). Government payee records carry no payment date in
 the index and are not listed. No deadline alerts: those wait on the owner's approved rules
@@ -56,7 +63,7 @@ from typing import Any
 
 import duckdb
 
-from equity import watch
+from equity import source_dates, watch
 from equity.search import DEBT_TYPES, _in, _rows
 from equity.search_index import DEFAULT_DB, connect, not_restricted_refs
 
@@ -69,6 +76,10 @@ SALES = frozenset({"NOTICE_OF_SALE", "TRUSTEE_REPORT"})
 RELEASE_REFS = ("releases", "partial_release", "satisfies_judgment")
 NO_DEADLINES = ("no deadline alerts: they wait on the owner's approved rules "
                 "(config/rules.yaml, config/sol.yaml)")  # fmt: skip
+# What a line does to what we hold. A document or a listing is a new record unless said otherwise.
+ADDS, CHANGES, BOTH = "adds", "changes", "both"
+NOTHING_NEW = "Nothing dated on or after that day in the sources checked since."
+NOT_KNOWN = "Not known: no source behind this lead has been read since that day."
 _DATED = re.compile(r"_(\d{4}-\d{2}-\d{2})")
 
 
@@ -188,8 +199,9 @@ def changes(
     out: dict[str, dict[str, Any]] = {}
 
     def add(
-        group: str, on: Any, text: str, ref: str, key: str | None = None, shown: str | None = None
-    ) -> None:
+        group: str, on: Any, text: str, ref: str, key: str | None = None,
+        shown: str | None = None, effect: str = ADDS,
+    ) -> None:  # fmt: skip
         """Keep a record dated on or after `since` (`key` dedupes a document listed twice)."""
         d = _on(on)
         if d is not None and d >= since:
@@ -198,6 +210,7 @@ def changes(
                 "on": shown or d.isoformat(),
                 "text": text,
                 "ref": ref,
+                "effect": effect,
             }
 
     # documents naming a debtor or recorded against a parcel
@@ -235,7 +248,7 @@ def changes(
         group = "satisfaction" if r["ref_type"] == "satisfies_judgment" else "release"
         add(group, r["recorded_on"], f"{r['doc_type'] or 'document'} recorded {r['recorded_on']} "
             f"{r['ref_type']} {r['source_id']}:{r['to_uid']}", f"{r['source_id']}:{r['from_uid']}",
-            key=f"doc:{r['source_id']}:{r['from_uid']}")  # fmt: skip
+            key=f"doc:{r['source_id']}:{r['from_uid']}", effect=BOTH)  # fmt: skip
 
     # cases: the debtors' own, the claim's judgment's, and matcher bankruptcy name matches
     cases: dict[tuple[str, str], str] = {}
@@ -264,14 +277,15 @@ def changes(
         ref = f"{r['source_id']}:{r['case_uid']}"
         add("case", r["filed_on"], f"case {r['case_number']} filed {r['filed_on']} ({how})", ref)
         add("case", r["closed_on"], f"case {r['case_number']} closed {r['closed_on']}"
-            + (f" ({r['status']})" if r["status"] else ""), ref)  # fmt: skip
+            + (f" ({r['status']})" if r["status"] else ""), ref, effect=CHANGES)  # fmt: skip
     for r in _rows(con, f"""
         SELECT source_id, case_uid, entered_on, principal, judgment_type FROM judgments
         WHERE case_uid IN {_in(c for _s, c in cases)}""", []):  # noqa: S608  # fmt: skip
         if (r["source_id"], r["case_uid"]) in cases:
             add("judgment", r["entered_on"], f"judgment entered {r['entered_on']}"
                 + (f" ({r['judgment_type']})" if r["judgment_type"] else "")
-                + watch._money(r["principal"]), f"{r['source_id']}:{r['case_uid']}")  # fmt: skip
+                + watch._money(r["principal"]), f"{r['source_id']}:{r['case_uid']}",
+                effect=CHANGES)  # fmt: skip
     for r in _rows(con, f"""
         SELECT source_id, case_uid, chapter, petition_on, discharge_on, dismissed_on, converted_on
         FROM bankruptcies WHERE case_uid IN {_in(uids)}""", []):  # noqa: S608  # fmt: skip
@@ -282,7 +296,8 @@ def changes(
         ch = f"chapter {r['chapter']} " if r["chapter"] else ""
         for what in ("petition", "discharge", "dismissed", "converted"):
             on = r[f"{what}_on"]
-            add("bankruptcy", on, f"bankruptcy {ch}{what} {on} ({how})", ref)
+            add("bankruptcy", on, f"bankruptcy {ch}{what} {on} ({how})", ref,
+                effect=ADDS if what == "petition" else CHANGES)  # fmt: skip
     for r in _rows(con, f"""
         SELECT source_id, case_uid, event, event_date, chapter_to FROM bankruptcy_events
         WHERE case_uid IN {_in(uids)}""", []):  # noqa: S608  # fmt: skip
@@ -290,7 +305,7 @@ def changes(
         if how is not None:
             add("bankruptcy", r["event_date"], f"bankruptcy event {r['event']} {r['event_date']}"
                 + (f" (to chapter {r['chapter_to']})" if r["chapter_to"] else "")
-                + f" ({how})", f"{r['source_id']}:{r['case_uid']}")  # fmt: skip
+                + f" ({how})", f"{r['source_id']}:{r['case_uid']}", effect=CHANGES)  # fmt: skip
     if _has(con, "docket_events"):
         for r in _rows(con, f"""
             SELECT source_id, case_uid, entry_no, entry_date, family, event FROM docket_events
@@ -300,7 +315,8 @@ def changes(
             group = ("satisfaction" if "satisf" in str(r["event"]) else
                      "case" if r["family"] == "vacate" else "docket")  # fmt: skip
             add(group, r["entry_date"], f"docket entry {r['entry_no']} {r['entry_date']}: "
-                f"{r['family']} {r['event']}", f"{r['source_id']}:{r['case_uid']}")  # fmt: skip
+                f"{r['family']} {r['event']}", f"{r['source_id']}:{r['case_uid']}",
+                effect=ADDS if group == "docket" else BOTH)  # fmt: skip
 
     # parcels: owners, values, tax listings and tax-sale stages
     if parcels:
@@ -340,7 +356,8 @@ def _parcel_changes(con: duckdb.DuckDBPyConnection, parcels: list[str], add: Any
         key = (str(src), str(pid), str(parcel))
         if key not in current:
             add("owner", gone, f"{names.get(key[:2], key[1])} no longer listed as owner of "
-                f"{parcel} (record superseded {_on(gone)})", f"{src}:{pid}")  # fmt: skip
+                f"{parcel} (record superseded {_on(gone)})", f"{src}:{pid}",
+                effect=CHANGES)  # fmt: skip
 
     def money(a: Any, b: Any) -> str:
         parts = [f"appraised ${float(a):,.0f}" if a is not None else "",
@@ -360,7 +377,8 @@ def _parcel_changes(con: duckdb.DuckDBPyConnection, parcels: list[str], add: Any
                    if before else "")  # fmt: skip
             add("value", r["valid_from"], f"value of {parcel}, tax year {r['tax_year']}: "
                 f"{money(r['appraised_total'], r['assessed_value'])} (valid from "
-                f"{r['valid_from']}, later superseded){was}", f"{src}:{parcel}")  # fmt: skip
+                f"{r['valid_from']}, later superseded){was}", f"{src}:{parcel}",
+                effect=CHANGES if before else ADDS)  # fmt: skip
     for r in _rows(con, f"""
         SELECT source_id, parcel_uid, tax_year, appraised_total, assessed_value
         FROM parcel_values WHERE parcel_uid IN {_in(parcels)}""", []):  # noqa: S608  # fmt: skip
@@ -375,7 +393,8 @@ def _parcel_changes(con: duckdb.DuckDBPyConnection, parcels: list[str], add: Any
             add("value", date(int(r["tax_year"]), 12, 31),
                 f"current value of {r['parcel_uid']}, {year}: "
                 f"{money(r['appraised_total'], r['assessed_value'])}{was}",
-                f"{r['source_id']}:{r['parcel_uid']}", shown=year)  # fmt: skip
+                f"{r['source_id']}:{r['parcel_uid']}", shown=year,
+                effect=CHANGES if prior else ADDS)  # fmt: skip
     for r in _rows(con, f"""
         SELECT source_id, parcel_uid, certificate_no, status_raw, observed_on
         FROM tax_delinquencies WHERE parcel_uid IN {_in(parcels)}""", []):  # noqa: S608  # fmt: skip
@@ -398,6 +417,7 @@ def recheck(
     con: duckdb.DuckDBPyConnection, target: str, derived: Path = watch.DERIVED,
     contact_log: Path = watch.CONTACT_LOG, since: date | None = None,
     today: date | None = None, kinds: watch.Kinds | None = None,
+    read: source_dates.StateReader | None = None,
 ) -> dict[str, Any]:  # fmt: skip
     """The recheck of one claim or lead (module doc). Raises LookupError when the target is
     neither a run's claim nor a lead id, and ValueError when no date can be found for it."""
@@ -410,10 +430,15 @@ def recheck(
     if since is None:
         raise ValueError(f"{target}: not in any export or the contact log; pass --since")
     found = changes(con, subj, since, kinds)
+    sources, missing = source_dates.behind(
+        con, [*subj["debtor_refs"], *subj["owner_refs"]], subj["parcels"])  # fmt: skip
+    rows = source_dates.checked(con, sources, since, read or source_dates.reader())
     counts = {g: sum(c["group"] == g for c in found) for g in GROUPS}
     return {"target": target, **subj, "since": since.isoformat(), "since_basis": basis,
             "as_of": (today or datetime.now(UTC).date()).isoformat(),
             "counts": {g: n for g, n in counts.items() if n}, "changes": found,
+            "checked": any(c.covers for c in rows),
+            "sources": source_dates.summary(rows, missing, since),
             "notes": [NO_DEADLINES, "dates only: a record dated before since but loaded "
                       "later is not listed; government payee records carry no date"]}  # fmt: skip
 
@@ -424,13 +449,17 @@ def render(r: Mapping[str, Any]) -> str:
              f"debtor records: {', '.join(r['debtor_refs']) or 'none'}",
              f"parcels: {', '.join(r['parcels']) or 'none'}", ""]  # fmt: skip
     if not r["changes"]:
-        lines.append("Nothing in the index is dated on or after that day.")
+        lines += [NOTHING_NEW if r["checked"] else NOT_KNOWN, ""]
     for g in GROUPS:
         rows = [c for c in r["changes"] if c["group"] == g]
         if rows:
             lines.append(f"## {g} ({len(rows)})")
-            lines += [f"- {c['on']} {c['text']} [{c['ref']}]" for c in rows]
+            lines += [
+                f"- {c['on']} {c['text']} [{c['ref']}] ({watch.EFFECT_TEXT[c['effect']]})"
+                for c in rows
+            ]
             lines.append("")
+    lines += ["## sources behind this answer", *(f"- {s}" for s in r["sources"]), ""]
     lines += [f"note: {n}" for n in r["notes"]]
     return "\n".join(lines)
 
@@ -449,7 +478,7 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     con = connect(args.db, read_only=True)
     try:
         out = recheck(con, args.target, args.derived, args.derived / "contact_log.jsonl",
-                      args.since)  # fmt: skip
+                      args.since, read=source_dates.stored_reader())  # fmt: skip
     except (LookupError, ValueError) as e:
         print(e, file=sys.stderr)
         return 1

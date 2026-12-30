@@ -21,6 +21,10 @@ uid: ticket_number
 doc_type: JUDGMENT_LIEN
 doc_type_raw: OATH docketed judgment
 amount: balance_due          # amount still owed as of the extract
+# Paid, dismissed or written off: read from hearing_status, hearing_result and compliance_status
+# by config/debt_status.yaml (equity.debt_status), every printed word listed. 'PAID IN FULL'
+# (hearing_status) or 'All Terms Met' (compliance_status) with no balance left is paid. No
+# payment date is published, so it is marked, not released.
 facts:                       # kept as instrument_fact rows: docketed-unpaid vs paid in full
   hearing_status: hearing_status
   hearing_result: hearing_result

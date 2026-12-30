@@ -1,0 +1,14 @@
+# Two county clerks' indexes, added here because this run already reads the statewide parcel list.
+# No address on any party, so only a business can match, in the county that recorded the debt
+# (org_name_county, review). The debtor is the grantee; read on stored rows 2026-12-28.
+#
+# Left out:
+# - tx.camp, comanche, falls, hardeman, lampasas, llano and washington .recorder_index: every name
+#   is stored twice ("NAME NAME"; adapter edoctec_records joins the name and its sort form), so no
+#   business can match until they are loaded again.
+# - tx.fayette.recorder_index: 43% of its debtors are organizations, against about 10% here, so
+#   the sides look swapped on many records.
+# - tx.donley.recorder_index: no match among its 85 debts with a business debtor.
+sources:
+  tx.lubbock.recorder_index: &recorded [ABSTRACT_OF_JUDGMENT, TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+  tx.tom_green.recorder_index: *recorded

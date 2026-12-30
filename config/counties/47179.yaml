@@ -11,7 +11,7 @@ min_interval_s: 1.0
 county: {constant: "179"}
 fields:
   parcel_id: GISLINK     # '090002    00100' (spaces removed by the adapter), as tn.statewide.parcels
-  owner1: {join: [OWNER, OWNER2]}   # OWNER2 continues the name ('& KRISTIN H', 'INVESTMENTS LLC')
+  owner1: {join: [OWNER, OWNER2]}   # OWNER2 continues the name ('& ANN H', 'INVESTMENTS LLC')
   mail_line1: MAILADDR
   mail_city: MAILCITY
   mail_state: STATE

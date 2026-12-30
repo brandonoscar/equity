@@ -1,0 +1,38 @@
+# City of Anaheim business licences (ArcGIS item bc7cad50bfbc4ba4bb6b3c87336cad4e, updated
+# daily): 84,474 on 2026-12-27. The City removes home addresses (AB 2184), so many rows have none.
+# 37,543 owner cells hold a comma, nearly all "NAME, TITLE"; RMO / RME are a contractor's responsible
+# managing officer / employee.
+source_id: ca.anaheim.business_licenses
+state: CA
+jurisdiction: "06059"
+fetch: arcgis
+urls: [https://services3.arcgis.com/hPs600I3X0RTaaaq/arcgis/rest/services/Business_Licenses/FeatureServer/0]
+columns: [CASENUMBER, BUSINESSNAME, CASESTATUS, ADDRESS, OPENDATE, EXPIRATIONDATE, OWNERSHIP, NAICSCODE, OWNERNAME, ENTITYNAME]
+key: CASENUMBER
+id_prefix: "ANA-BL:"
+terms_url: https://www.arcgis.com/home/item.html?id=bc7cad50bfbc4ba4bb6b3c87336cad4e
+terms_summary: "City of Anaheim public ArcGIS item; no terms or licence text is printed on it. Home addresses are already removed by the City (AB 2184)."
+checked_on: 2026-12-27
+license:
+  name: [BUSINESSNAME, ENTITYNAME]
+  type: OWNERSHIP
+  status: CASESTATUS
+  issued_on: OPENDATE
+  address: {line: ADDRESS}
+join_titles: true
+holders:
+  - role: other
+    title: OWNER AS PRINTED
+    name: OWNERNAME
+    titles:
+      sep: ","
+      words:
+        {OWNER: member, MEMBER: member, PARTNER: member, GENERAL PARTNER: member, PTNR: member,
+         MANAGER: manager, MANAGING MEMBER: manager, PRESIDENT: officer, PRES: officer, CEO: officer,
+         CFO: officer, COO: officer, OFFICER: officer, SECRETARY: officer, SECTY: officer, SEC: officer,  # pragma: allowlist secret
+         TREASURER: officer, VICE PRESIDENT: officer, VICE PRES: officer, VP: officer, V P: officer,
+         CEO/PRES: officer, PRES/CEO: officer, CEO/PRESIDENT: officer, PRESIDENT/CEO: officer,
+         PRESIDENT & CEO: officer, RMO: officer, DIRECTOR: director, CHAIRMAN: director,
+         TRUSTEE: other, PRINCIPAL: other, RME: other}
+  - {role: other, title: ENTITY, name: ENTITYNAME}
+pii_fields: [BUSINESSNAME, ADDRESS, OWNERNAME, ENTITYNAME]

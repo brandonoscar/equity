@@ -1,0 +1,205 @@
+{
+ "rows": [
+  {
+   "buyer": "TESTOWNER CEE192 LLC",
+   "list_date": "2026-09-11",
+   "parcel_id": "28445315742164",
+   "previous_owner": "TESTOWNER 9E5C04",
+   "sale_date": "2026-09-11",
+   "sale_label": "Berks County upset tax sale, sold",
+   "situs": "TESTOWNER 1C8D11",
+   "winning_bid": "41667.00"
+  },
+  {
+   "buyer": "TESTOWNER 7CF1A4 LLC",
+   "list_date": "2026-09-11",
+   "parcel_id": "39530617104779",
+   "previous_owner": "TESTOWNER 7FE696",
+   "sale_date": "2026-09-11",
+   "sale_label": "Berks County upset tax sale, sold",
+   "situs": "TESTOWNER 65D961",
+   "winning_bid": "23000.00"
+  },
+  {
+   "buyer": "TESTOWNER 06CDC5",
+   "list_date": "2026-09-11",
+   "parcel_id": "41537503410902",
+   "previous_owner": "TESTOWNER F2D120",
+   "sale_date": "2026-09-11",
+   "sale_label": "Berks County upset tax sale, sold",
+   "situs": "TESTOWNER 9808D1",
+   "winning_bid": "92200.00"
+  },
+  {
+   "buyer": "TESTOWNER 06CDC5",
+   "list_date": "2026-09-11",
+   "parcel_id": "43532506286451",
+   "previous_owner": "TESTOWNER B0CD02",
+   "sale_date": "2026-09-11",
+   "sale_label": "Berks County upset tax sale, sold",
+   "situs": "TESTOWNER D1D78B",
+   "winning_bid": "100700.00"
+  },
+  {
+   "buyer": "TESTOWNER 869113",
+   "list_date": "2026-09-11",
+   "parcel_id": "43532617117959",
+   "previous_owner": "TESTOWNER 93EEC2",
+   "sale_date": "2026-09-11",
+   "sale_label": "Berks County upset tax sale, sold",
+   "situs": "TESTOWNER 1D1950",
+   "winning_bid": "1600.00"
+  },
+  {
+   "buyer": "TESTOWNER 0636A9 INC",
+   "list_date": "2026-09-11",
+   "parcel_id": "54530618302635",
+   "previous_owner": "TESTOWNER FE238A",
+   "sale_date": "2026-09-11",
+   "sale_label": "Berks County upset tax sale, sold",
+   "situs": "TESTOWNER A5DB0F",
+   "winning_bid": "60600.00"
+  },
+  {
+   "buyer": "TESTOWNER 7A0C9A LLC",
+   "list_date": "2026-09-11",
+   "parcel_id": "54530619511636",
+   "previous_owner": "TESTOWNER 8CB19D",
+   "sale_date": "2026-09-11",
+   "sale_label": "Berks County upset tax sale, sold",
+   "situs": "TESTOWNER 86BF61",
+   "winning_bid": "2200.00"
+  },
+  {
+   "buyer": "TESTOWNER 745612 LLC",
+   "list_date": "2026-09-11",
+   "parcel_id": "61542005186431",
+   "previous_owner": "TESTOWNER E57E1D LLC",
+   "sale_date": "2026-09-11",
+   "sale_label": "Berks County upset tax sale, sold",
+   "situs": "TESTOWNER FAEA5C",
+   "winning_bid": "86300.00"
+  },
+  {
+   "buyer": "TESTOWNER 25019B LLC",
+   "list_date": "2026-09-11",
+   "parcel_id": "66531806384810B25",
+   "previous_owner": "TESTOWNER 3896D6",
+   "sale_date": "2026-09-11",
+   "sale_label": "Berks County upset tax sale, sold",
+   "situs": "TESTOWNER CDEC30",
+   "winning_bid": "2000.00"
+  },
+  {
+   "buyer": "TESTOWNER 43B89A",
+   "list_date": "2026-09-11",
+   "parcel_id": "74435713040428",
+   "previous_owner": "TESTOWNER 765DA8",
+   "sale_date": "2026-09-11",
+   "sale_label": "Berks County upset tax sale, sold",
+   "situs": "TESTOWNER 929C6F",
+   "winning_bid": "116300.00"
+  },
+  {
+   "buyer": "TESTOWNER F4F425",
+   "list_date": "2026-09-11",
+   "parcel_id": "78449207586141",
+   "previous_owner": "TESTOWNER 6EED6C",
+   "sale_date": "2026-09-11",
+   "sale_label": "Berks County upset tax sale, sold",
+   "situs": "TESTOWNER E3D544",
+   "winning_bid": "74200.00"
+  },
+  {
+   "buyer": "TESTOWNER A85119",
+   "list_date": "2026-09-11",
+   "parcel_id": "84448411752282T60",
+   "previous_owner": "TESTOWNER 8A06CF",
+   "sale_date": "2026-09-11",
+   "sale_label": "Berks County upset tax sale, sold",
+   "situs": "TESTOWNER 713C8E",
+   "winning_bid": "3000.00"
+  },
+  {
+   "buyer": "TESTOWNER A85119",
+   "list_date": "2026-09-11",
+   "parcel_id": "84448411752282T67",
+   "previous_owner": "TESTOWNER 04DDD0",
+   "sale_date": "2026-09-11",
+   "sale_label": "Berks County upset tax sale, sold",
+   "situs": "TESTOWNER 382402",
+   "winning_bid": "2000.00"
+  },
+  {
+   "buyer": "TESTOWNER 25019B LLC",
+   "list_date": "2026-09-11",
+   "parcel_id": "89549002668606",
+   "previous_owner": "TESTOWNER E1A1BF",
+   "sale_date": "2026-09-11",
+   "sale_label": "Berks County upset tax sale, sold",
+   "situs": "TESTOWNER C0FC80",
+   "winning_bid": "1000.00"
+  },
+  {
+   "buyer": "TESTOWNER 1D4C21",
+   "list_date": "2026-09-11",
+   "parcel_id": "94449518412786",
+   "previous_owner": "TESTOWNER 359656 LLC",
+   "sale_date": "2026-09-11",
+   "sale_label": "Berks County upset tax sale, sold",
+   "situs": "TESTOWNER 8D4642",
+   "winning_bid": "33000.00"
+  },
+  {
+   "buyer": "TESTOWNER 745612 LLC",
+   "list_date": "2026-09-11",
+   "parcel_id": "01530611774427",
+   "previous_owner": "TESTOWNER 5659F3",
+   "sale_date": "2026-09-11",
+   "sale_label": "Berks County upset tax sale, sold",
+   "situs": "TESTOWNER 1B2443",
+   "winning_bid": "50100.00"
+  },
+  {
+   "buyer": "TESTOWNER 16538D",
+   "list_date": "2026-09-11",
+   "parcel_id": "02530635875861",
+   "previous_owner": "TESTOWNER DACE49",
+   "sale_date": "2026-09-11",
+   "sale_label": "Berks County upset tax sale, sold",
+   "situs": "TESTOWNER 931F5D",
+   "winning_bid": "7800.00"
+  },
+  {
+   "buyer": "TESTOWNER C844B0 LLC",
+   "list_date": "2026-09-11",
+   "parcel_id": "02531621082725",
+   "previous_owner": "TESTOWNER F50579",
+   "sale_date": "2026-09-11",
+   "sale_label": "Berks County upset tax sale, sold",
+   "situs": "TESTOWNER 4CA2D9",
+   "winning_bid": "56200.00"
+  },
+  {
+   "buyer": "TESTOWNER 4931E7",
+   "list_date": "2026-09-11",
+   "parcel_id": "03530628991542",
+   "previous_owner": "TESTOWNER CB12E8",
+   "sale_date": "2026-09-11",
+   "sale_label": "Berks County upset tax sale, sold",
+   "situs": "TESTOWNER DEABA6",
+   "winning_bid": "96000.00"
+  },
+  {
+   "buyer": "TESTOWNER 4931E7",
+   "list_date": "2026-09-11",
+   "parcel_id": "03530628992253",
+   "previous_owner": "TESTOWNER D7D7AC",
+   "sale_date": "2026-09-11",
+   "sale_label": "Berks County upset tax sale, sold",
+   "situs": "TESTOWNER C062D1",
+   "winning_bid": "9100.00"
+  }
+ ],
+ "url": "https://www.berkspa.gov/departments/tax-claim-bureau/tax-sale-information"
+}

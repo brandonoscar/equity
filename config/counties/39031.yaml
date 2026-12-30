@@ -1,0 +1,27 @@
+source_id: oh.coshocton.parcels
+state: OH
+# Coshocton County (OH) tax parcels, the hosted view behind the GIS Office's public Data Viewer
+# (27,988 polygons and 27,363 parcel numbers on 2026-12-23, last edited that day; 28 without a
+# number are skipped): owner names and the deed reference. No address, value or sale date is
+# published. The number is the 13-digit form of the number on the county's tax lists
+# (999-99999999-99); 989 of the 1,007 real estate parcels on the November 2026 delinquent list
+# are in the layer, 952 of them with a word of the same owner name.
+layer_url: https://services5.arcgis.com/zhyAQE7C1EXFJ6bG/arcgis/rest/services/Parcels_View/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid      # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000
+min_interval_s: 2.0
+county: {constant: "031"}
+fields:
+  parcel_id: PIN
+  owner1: ONAME                # 'LAST, FIRST M. &'
+  owner2: ONAME2
+  deed_ref: DEED               # '123-456'; several references joined with ';' are not read
+deed_ref_pattern: '^(?P<book>[A-Z]?\d+)-(?P<page>\d+)$'
+value_basis: "No value, tax-year or sale field in the layer."
+terms:
+  url: https://www.coshoctoncounty.net/disclaimer/
+  summary: "Coshocton County GIS Office item Parcels_View (owner CoshCoGIS), public hosted feature service, no login, token or fee; the office also offers its parcel shapefile for free download. The item has no licence text; the county site's Disclaimer covers accuracy and liability only, with no limit on copying or automated access (read 2026-12-23). services5.arcgis.com/robots.txt answers 4xx (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -115,7 +115,7 @@ COLUMNS: dict[str, dict[str, str]] = {
                        "superseded_at": "TIMESTAMPTZ"},
     # court events and the rule-written links equity.court_land reads (rules: [court_land])
     "judgment_event": {"row_id": "VARCHAR", "source_id": "VARCHAR", "judgment_uid": "VARCHAR",
-                       "event": "VARCHAR", "event_date": "DATE",
+                       "event": "VARCHAR", "event_date": "DATE", "amount": "DECIMAL(14,2)",
                        "superseded_at": "TIMESTAMPTZ"},
     "clock_event": {"row_id": "VARCHAR", "source_id": "VARCHAR", "judgment_uid": "VARCHAR",
                     "event": "VARCHAR", "event_date": "DATE", "superseded_at": "TIMESTAMPTZ"},

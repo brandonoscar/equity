@@ -326,6 +326,60 @@ def test_fetch_drops_excluded_codes_and_limit_keeps_n_of_each() -> None:
         a.fetch(FetchRequest({"from": "2026-11-01", "to": "2026-12-02"}))  # 32 days
 
 
+class LateIndex(FakeSite):
+    """A county whose index starts on 2021-07-10, as Chase's page says it: the form offers no
+    earlier year, and the server answers HTTP 500 to one it did not offer."""
+
+    notice = "Click above for records older than 07/10/2021."
+
+    def post(
+        self, url: str, headers: Mapping[str, str], body: bytes, timeout: float
+    ) -> tuple[int, bytes, str]:
+        f = {k: v[0] for k, v in parse_qs(body.decode(), keep_blank_values=True).items()}
+        if int(f.get("cmbYear1", 2021)) < 2021:
+            self.calls.append(("POST", url, f))
+            return 500, b"<title>Runtime Error</title>", "text/html"
+        status, page, kind = super().post(url, headers, body, timeout)
+        if f.get("__EVENTTARGET") == "btnAdvanced1":
+            years = "".join(f'<option value="{y}">{y}</option>' for y in range(2021, 2027))
+            page += f'{self.notice}<select name="cmbYear1" id="cmbYear1">{years}</select>'.encode()
+        return status, page, kind
+
+
+def test_a_period_the_county_does_not_have_online_is_recorded_not_asked() -> None:
+    a, site = _adapter(LateIndex(total=2))
+
+    def load(first: str, last: str) -> tuple[dict[str, Any], list[tuple[str, dict[str, Any]]]]:
+        got = a.fetch(FetchRequest({"from": first, "to": last}))
+        return json.loads(got.content), [(r.table, dict(r.row)) for r in a.normalize(got)]
+
+    body, out = load("2016-12-11", "2016-12-17")
+    assert (body["total"], body["rows"], body["pages"]) == (None, [], 0)  # not "0 found"
+    (issue,) = _of(out, "data_issue")
+    assert issue["issue_code"] == "period_not_online" and _of(out, "instrument") == []
+    assert "2021-07-10" in json.dumps(issue["detail"])
+    asked = len(site.calls)
+    load("2016-12-18", "2016-12-24")
+    assert len(site.calls) == asked  # the form is read once per build
+    # The first days of January 2021 can be asked for, December 2020 cannot.
+    body, out = load("2020-12-27", "2021-01-02")
+    sent = site.calls[-1][2]
+    assert (sent["cmbYear1"], sent["cmbMonth1"], sent["cmbDay1"]) == ("2021", "01", "01")
+    assert body["not_online"]["asked_from"] == "2021-01-01" and body["total"] == 2
+    assert [i["issue_code"] for i in _of(out, "data_issue")] == ["period_not_online"]
+    body, _ = load("2026-12-01", "2026-12-07")
+    assert "not_online" not in body and body["total"] == 2
+
+
+def test_a_missing_year_the_page_does_not_explain_is_an_error() -> None:
+    for notice in ("", "Click above for records older than 03/01/1999."):
+        site = LateIndex(total=2)
+        site.notice = notice
+        a, _ = _adapter(site)
+        with pytest.raises(ne.SearchRefused, match="does not say why"):
+            a.fetch(FetchRequest({"from": "2016-12-11", "to": "2016-12-17"}))
+
+
 def test_refusals_and_challenges() -> None:
     a, _ = _adapter(FakeSite(first_page="<html>Server Error</html>"))
     with pytest.raises(ne.SearchRefused, match="no result count"):

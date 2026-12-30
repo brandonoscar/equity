@@ -1,0 +1,165 @@
+{
+ "rows": [
+  {
+   "map_number": "210-3F27-29A-0000",
+   "owner": "TESTOWNER C4E5B7",
+   "revised_on": "2026-08-10",
+   "sale_date": "2012-07-19",
+   "sale_kind": "Butler County judicial tax sale excess funds",
+   "surplus_amount": "4,555.35"
+  },
+  {
+   "map_number": "080-S1-D15A-0000",
+   "owner": "TESTOWNER 77DAE4",
+   "revised_on": "2026-08-10",
+   "sale_date": "2013-04-02",
+   "sale_kind": "Butler County judicial tax sale excess funds",
+   "surplus_amount": "182.14"
+  },
+  {
+   "map_number": "130-4F121-14AA-0000",
+   "owner": "TESTOWNER 903815 CO",
+   "revised_on": "2026-08-10",
+   "sale_date": "2014-07-25",
+   "sale_kind": "Butler County judicial tax sale excess funds",
+   "surplus_amount": "528.68"
+  },
+  {
+   "map_number": "550-S8-AA-0000",
+   "owner": "TESTOWNER BB506B",
+   "revised_on": "2026-08-10",
+   "sale_date": "2015-06-30",
+   "sale_kind": "Butler County judicial tax sale excess funds",
+   "surplus_amount": "1,837.44"
+  },
+  {
+   "map_number": "565-10-2-0000",
+   "owner": "TESTOWNER 180E8B",
+   "revised_on": "2026-08-10",
+   "sale_date": "2015-06-30",
+   "sale_kind": "Butler County judicial tax sale excess funds",
+   "surplus_amount": "3,712.60"
+  },
+  {
+   "map_number": "562-23-220A-0000",
+   "owner": "TESTOWNER CE127A",
+   "revised_on": "2026-08-10",
+   "sale_date": "2020-06-29",
+   "sale_kind": "Butler County judicial tax sale excess funds",
+   "surplus_amount": "594.39"
+  },
+  {
+   "map_number": "320-1F98-15-0000",
+   "owner": "TESTOWNER 3F66B1",
+   "revised_on": "2026-08-10",
+   "sale_date": "2002-09-09",
+   "sale_kind": "Butler County upset tax sale excess funds",
+   "surplus_amount": "6,520.92"
+  },
+  {
+   "map_number": "SkoltEstate",
+   "owner": "TESTOWNER 839261",
+   "revised_on": "2026-08-10",
+   "sale_date": "2004-09-13",
+   "sale_kind": "Butler County upset tax sale excess funds",
+   "surplus_amount": "384.42"
+  },
+  {
+   "map_number": "060-S16-C99-0000",
+   "owner": "TESTOWNER 946436",
+   "revised_on": "2026-08-10",
+   "sale_date": "2004-09-13",
+   "sale_kind": "Butler County upset tax sale excess funds",
+   "surplus_amount": "97.68"
+  },
+  {
+   "map_number": "052-38-A167-0000",
+   "owner": "TESTOWNER 5D04E0",
+   "revised_on": "2026-08-10",
+   "sale_date": "2005-09-12",
+   "sale_kind": "Butler County upset tax sale excess funds",
+   "surplus_amount": "650.68"
+  },
+  {
+   "map_number": "565-10-251-0000",
+   "owner": "TESTOWNER 1BDDB0",
+   "revised_on": "2026-08-10",
+   "sale_date": "2005-09-12",
+   "sale_kind": "Butler County upset tax sale excess funds",
+   "surplus_amount": "133.16"
+  },
+  {
+   "map_number": "020-1F118-7-0000",
+   "owner": "TESTOWNER 0A525A",
+   "revised_on": "2026-08-10",
+   "sale_date": "2007-09-10",
+   "sale_kind": "Butler County upset tax sale excess funds",
+   "surplus_amount": "6,741.83"
+  },
+  {
+   "map_number": "030-4F13-A1C25-0000",
+   "owner": "TESTOWNER ED3B04",
+   "revised_on": "2026-08-10",
+   "sale_date": "2009-09-14",
+   "sale_kind": "Butler County upset tax sale excess funds",
+   "surplus_amount": "2,846.15"
+  },
+  {
+   "map_number": "070-S4-A23-0000",
+   "owner": "TESTOWNER C2EC35",
+   "revised_on": "2026-08-10",
+   "sale_date": "2010-09-13",
+   "sale_kind": "Butler County upset tax sale excess funds",
+   "surplus_amount": "1,001.66"
+  },
+  {
+   "map_number": "120-S5-A1184-0000",
+   "owner": "TESTOWNER A17731",
+   "revised_on": "2026-08-10",
+   "sale_date": "2010-09-13",
+   "sale_kind": "Butler County upset tax sale excess funds",
+   "surplus_amount": "185.13"
+  },
+  {
+   "map_number": "180-S4-B25T-0000",
+   "owner": "TESTOWNER 301089",
+   "revised_on": "2026-08-10",
+   "sale_date": "2010-09-13",
+   "sale_kind": "Butler County upset tax sale excess funds",
+   "surplus_amount": "1,960.78"
+  },
+  {
+   "map_number": "250-1F147-24AQ-0000",
+   "owner": "TESTOWNER 8D488C",
+   "revised_on": "2026-08-10",
+   "sale_date": "2010-09-13",
+   "sale_kind": "Butler County upset tax sale excess funds",
+   "surplus_amount": "1,713.77"
+  },
+  {
+   "map_number": "250-1F147-14LCA",
+   "owner": "TESTOWNER 5C8779",
+   "revised_on": "2026-08-10",
+   "sale_date": "2010-09-13",
+   "sale_kind": "Butler County upset tax sale excess funds",
+   "surplus_amount": "2,541.03"
+  },
+  {
+   "map_number": "310-2F32-3-0001",
+   "owner": "TESTOWNER 6DEEB0 CO",
+   "revised_on": "2026-08-10",
+   "sale_date": "2010-09-13",
+   "sale_kind": "Butler County upset tax sale excess funds",
+   "surplus_amount": "2,014.75"
+  },
+  {
+   "map_number": "330-4F64-4-0000",
+   "owner": "TESTOWNER 05320F",
+   "revised_on": "2026-08-10",
+   "sale_date": "2010-09-13",
+   "sale_kind": "Butler County upset tax sale excess funds",
+   "surplus_amount": "20,337.16"
+  }
+ ],
+ "url": "https://www.butlercountypa.gov/356/Tax-Claim-Bureau"
+}
