@@ -1266,8 +1266,6 @@ sources:
   nd.minot.special_assessments: special_assessment
   la.ebr.adjudicated_parcels: tax_delinquency
   la.shreveport.adjudicated_property: tax_delinquency
-  la.st_bernard.adjudicated_properties: tax_delinquency
-  la.terrebonne.adjudicated_properties: tax_delinquency
   nj.atlantic.sheriff_sales: foreclosure
   nj.bergen.sheriff_sales: foreclosure
   nj.burlington.sheriff_sales: foreclosure
@@ -1317,6 +1315,8 @@ sources:
   pa.philadelphia.sheriff_sales: foreclosure
   va.norfolk.tax_delinquent: tax_delinquency
   wa.king.tax_foreclosure_parcels: tax_delinquency
+  la.st_bernard.adjudicated_properties: tax_delinquency
+  la.terrebonne.adjudicated_properties: tax_delinquency
   # Cincinnati code cases whose costs were assessed on the tax bill (run filter STATUTORY_LIEN)
   oh.cincinnati.code_enforcement: code_enforcement_charge
   # Pittsburgh code-violation cases taken to magistrate court (casefile with docket)
