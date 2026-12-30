@@ -597,6 +597,53 @@ def test_only_an_ending_that_holds_ends_a_case(tmp_path: Path) -> None:
         assert (row[3] is None) if want[3] is None else want[3] in row[3], name
 
 
+def test_a_debtor_in_a_group_filing_owes_their_own_judgment(tmp_path: Path) -> None:
+    """A creditor files three debtors' judgments under one number. Each debtor shows their own
+    amount, date, ending and co-debtors, not the largest amount of the group. Where the source
+    does not say whose each judgment is, the case stands as one."""
+    people = {"a": "TESTOWNER ALPHA QUILL", "b": "TESTOWNER BRAVO QUILL",
+              "c": "TESTOWNER CEDAR QUILL", "d": "TESTOWNER DELTA QUILL"}  # fmt: skip
+    judgments = [("j1", 500, "2025-01-10"), ("j2", 90000, "2025-02-10"),
+                 ("j3", 700, "2025-03-10")]  # fmt: skip
+    owes = [("j1", "a"), ("j2", "b"), ("j3", "c"), ("j3", "d")]
+    civ: dict[str, list[dict[str, Any]]] = {
+        "party": [{"party_id": k + n, "raw_name": people[k]} for n in "12" for k in people],
+        "court_case": [{"case_uid": f"g{n}", "court_id": CIV} for n in "12"],
+        "case_party": [{"case_uid": f"g{n}", "party_id": k + n, "role": "debtor"}
+                       for n in "12" for k in people],
+        "judgment": [{"judgment_uid": j + n, "case_uid": f"g{n}", "entered_on": on,
+                      "judgment_type": "money", "principal": amount}
+                     for n in "12" for j, amount, on in judgments],
+        # of the second group, nobody is named for j2
+        "judgment_obligor": [{"judgment_uid": j + n, "party_id": k + n, "role": "debtor",
+                              "liability": "unknown"}
+                             for n in "12" for j, k in owes if (n, j) != ("2", "j2")],
+        "judgment_event": [{"judgment_uid": "j1" + n, "event": "satisfied",
+                            "event_date": "2026-01-05"} for n in "12"],
+    }  # fmt: skip
+    write_sources(tmp_path / "lake", {CIV: civ})
+    con = _index(tmp_path / "lake", tmp_path / "c.duckdb")
+    got = {
+        str(r[0]).split(":")[1]: r[1:]
+        for r in con.execute("""
+        SELECT debtor_ref, amount, CAST(recorded_on AS VARCHAR), debt_status, obligor_count,
+               judgment_uids, partial_satisfaction_text FROM court_judgments""").fetchall()
+    }
+    assert got["a1"] == (500, "2025-01-10", "paid", 1, ["j11"], None)
+    assert got["b1"] == (90000, "2025-02-10", "open", 1, ["j21"], None)
+    assert got["c1"] == got["d1"] == (700, "2025-03-10", "open", 2, ["j31"], None)
+    whole = (90000, "2025-01-10", "open", 3, ["j12", "j22", "j32"],
+             "judgment_event: 1 of 3 judgments satisfied")  # fmt: skip
+    assert [got[k + "2"] for k in people] == [whole] * 4
+    # the totals count what is owed: three judgments in the first group, one case in the second
+    rows = [{"judgment_ref": ref, "judgment_uids": uids, "amount": amount, "source_id": CIV,
+             "debt_kind": "court_judgment", "amount_basis": "judgment"} for ref, uids, amount
+            in con.execute("SELECT judgment_ref, judgment_uids, amount FROM court_judgments")
+            .fetchall()]  # fmt: skip
+    totals = search.judgment_totals(con, rows)
+    assert (totals["claims"], totals["amount_total"]) == (4, 500 + 90000 + 700 + 90000)
+
+
 def test_court_judgment_lists_delinquent_tax_ahead(tmp_path: Path) -> None:
     """A court judgment's senior items carry the same delinquent-tax line as judgments_ranked."""
     from equity.court_judgments import store_court_judgments

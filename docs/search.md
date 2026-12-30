@@ -672,7 +672,11 @@ list. `obligors` lists every party the source prints as owing the case's judgmen
 (`judgment_obligors`: ref, name, role, liability), or, for a source that writes none yet, the
 debtor side with an empty role; `released_on` marks the obligor whose name key equals the name
 a partial satisfaction gives after "AS TO" (exact key, else nothing is marked). The text output
-prints them as "owed by ..."; the claim package carries each one's printed role, liability and
+prints them as "owed by ...". Where one case number holds several debtors' separate judgments
+(Westchester files up to 95 under one) and the source names who owes each, every debtor's row
+carries only the judgments that name them (`judgment_uids`): their amount, date, ending and
+co-debtors, and a claim each in the totals. Where it does not, the case stands as one, at its
+largest amount. The claim package carries each one's printed role, liability and
 release under question 3. `--grades ABC` widens the default
 `A`; `--court-only` keeps only court judgments. Every row carries the statute dates
 (`enforce_until`, `lien_until`, days left to each, the statute). Leads are flagged, never
