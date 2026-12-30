@@ -81,10 +81,12 @@ kinds in matches.corroborated_by.
                         Not when that address takes bills for more than MAIL_SHARED_MAX owner
                         names (a manager, lawyer or bank), or is the company's own property
                         (a tenant there shares the address). Not when more than
-                        DEBTORS_SHARED_MAX person debtors give the address (a mail drop), or the
-                        owner is a city, county or other public body. When only one side prints
-                        a unit, the owner is a trust, or the debtor's name is a business or a
-                        placeholder (NOT_A_PERSON), the two names must share a word.
+                        DEBTORS_SHARED_MAX people (not name spellings) give the address, or
+                        its building for a suite, PMB or '#' box (a mail drop), or the owner
+                        is a city, county, commonwealth or other public body. When only one
+                        side prints a unit, the owner is a trust, or the debtor's name is a
+                        business or a placeholder (NOT_A_PERSON), the two names must share a
+                        word that is not a common first name (MIRA, JAMES).
 Company names that differ only in AND / & / THE, spaces or punctuation ("SMITH AND SONS",
 "SMITH & SONS", "THE SMITH SONS"; org_loose):
   org_name_loose_address    same address (or its building)                   -> auto
@@ -1630,8 +1632,9 @@ FROM hits WHERE addr_key IN (SELECT addr_key FROM one);
 # escrow desk), not someone's home. TODO(Brandon): confirm 10.
 MAIL_SHARED_MAX = 10
 # An address that more different person debtors than this give is a mail drop, a registered
-# agent, a virtual office or a shelter: sharing it links nobody. For a suite, the whole
-# building is counted (each box or desk has its own number). TODO(Brandon): confirm 5.
+# agent, a virtual office or a shelter: sharing it links nobody. People are counted, not name
+# spellings (a joint string, a middle initial). For a suite, PMB or '#' box the whole building
+# is counted (each box or desk has its own number). TODO(Brandon): confirm 5.
 DEBTORS_SHARED_MAX = 5
 # Words that show a "person" debtor is a business or no one in particular.
 _TRADE_WORDS = (
@@ -1646,15 +1649,23 @@ _TRADE_WORDS = (
     "SPECIALISTS INSTITUTE AGENCY MECHANICAL HEATING COOLING ENVIRONMENTAL EQUIPMENT "
     "PACKAGING CREATIONS BRANDS TRAVEL REALTORS HOSPITAL PHARMACY LC PROPERTY "
 )
-NOT_A_PERSON = sorted((BUSINESS_WORDS - {"CHURCH"}) | set(_TRADE_WORDS.split()))
+# Trade words that are also people's surnames (QUAX LODGE): they make no debtor a business and
+# stay among the debtor's own words. TODO(Brandon): confirm the list.
+TRADE_SURNAMES = {"BANK", "CENTER", "GRILL", "LODGE", "MARKET", "STORE", "TOWN"}
+NOT_A_PERSON = sorted(((BUSINESS_WORDS - {"CHURCH"}) | set(_TRADE_WORDS.split())) - TRADE_SURNAMES)
 # Owners whose tax bills reach many people's addresses without being anyone's company.
 PUBLIC_OWNER = (
-    r"\b(CITY|TOWN|VILLAGE|COUNTY|STATE|PARISH|BOROUGH) OF\b|\b(HOUSING|PORT|TRANSIT) AUTHORITY\b"
-    r"|\bSCHOOL DISTRICT\b|\bUNITED STATES\b|\bDEP(ARTMEN)?T OF\b"
+    r"\b(CITY|TOWN|VILLAGE|COUNTY|STATE|COMMONWEALTH|PARISH|BOROUGH) OF\b"
+    r"|\b(HOUSING|PORT|TRANSIT) AUTHORITY\b|\bSCHOOL DISTRICT\b|\bUNITED STATES\b"
+    r"|\bDEP(ARTMEN)?T OF\b"
 )
-# A trust or life estate that is no company (REAL ESTATE LLC is one).
+# A trust or life estate that is no company (REAL ESTATE LLC is one). The CO of CO-TRUSTEES /
+# CO TTEES is struck before COMPANY_FORM is read: it names the trustees, not a company.
 TRUST_OWNER = r"\b(TRUST|TRUSTEES?|TTEES?|TRS?|LIFE ESTATE)\b"
+CO_TRUSTEE = r"\bCO[- ]?(TRUSTEES?|TTEES?|TRS?)\b"
 COMPANY_FORM = r"\b(LLC|L L C|INC|CORP|CO|LTD|LP|LLP|COMPANY|CORPORATION)\b"
+# A mail drop's boxes and desks (STE 3, PMB 12, #12): the whole building is counted.
+MAILBOX_UNIT = r" (STE|SUITE|PMB) "
 _NOT_PEOPLE = ", ".join(f"'{w}'" for w in NOT_A_PERSON)
 ORG_MAILING_SQL = f"""
 CREATE TEMP TABLE org_mail AS
@@ -1676,7 +1687,8 @@ WITH busy AS (
 )
 SELECT DISTINCT o.party_id, o.parcel_uid, o.mail_key, o.name_key,
        regexp_matches(upper(o.raw_name), '{TRUST_OWNER}')
-           AND NOT regexp_matches(upper(o.raw_name), '{COMPANY_FORM}') AS is_trust
+           AND NOT regexp_matches(regexp_replace(upper(o.raw_name), '{CO_TRUSTEE}', ' ', 'g'),
+                                  '{COMPANY_FORM}') AS is_trust
 FROM owners o
 WHERE o.party_kind = 'org' AND coalesce(o.org_name_norm, '') <> '' AND o.mail_key IS NOT NULL
   AND NOT regexp_matches(upper(o.raw_name), '{PUBLIC_OWNER}')
@@ -1685,24 +1697,47 @@ WHERE o.party_kind = 'org' AND coalesce(o.org_name_norm, '') <> '' AND o.mail_ke
                   WHERE l.org_name_norm = o.org_name_norm AND l.situs_key = o.mail_key);
 INSERT INTO candidates
 WITH people AS MATERIALIZED (
-    SELECT party_id, instrument_uid, addr_key, name_key FROM debtors
+    SELECT party_id, instrument_uid, addr_key, name_key, name_variant FROM debtors
     WHERE party_kind <> 'org' AND name_words(name_key) >= 2 AND addr_key IS NOT NULL
+), heads AS (  -- people, not spellings: a joint or alias string counts through its names
+    -- only, and a middle initial makes no one else (QUAX B ZORBLE is QUAX ZORBLE)
+    SELECT p.addr_key,
+           array_to_string(list_filter(string_split(p.name_key, ' '),
+                                       lambda w: length(w) >= 2), ' ') AS person
+    FROM people p
+    WHERE p.name_variant IS NOT NULL OR NOT EXISTS (
+        SELECT 1 FROM debtors v WHERE v.party_id = p.party_id
+          AND v.instrument_uid = p.instrument_uid AND v.name_variant IS NOT NULL)
+), building AS MATERIALIZED (  -- a mail drop's building: its boxes and desks counted as one
+    SELECT addr_key,
+           CASE WHEN regexp_matches(addr_key, '{MAILBOX_UNIT}')
+                THEN regexp_replace(addr_key, '{MAILBOX_UNIT}[^|]*', '')
+                WHEN addr_key = base_key THEN addr_key
+                -- '#12' prints as a bare number after the street: a box, not an APT
+                WHEN regexp_replace(addr_key, ' [^ |]+[|]', '|') = base_key THEN base_key
+           END AS bkey
+    FROM addr_base
 ), crowded AS (
-    SELECT addr_key FROM people GROUP BY addr_key
-    HAVING count(DISTINCT name_key) > {DEBTORS_SHARED_MAX}
+    SELECT addr_key FROM heads GROUP BY addr_key
+    HAVING count(DISTINCT person) > {DEBTORS_SHARED_MAX}
     UNION
-    SELECT b.addr_key FROM addr_base b
-    WHERE (b.addr_key = b.base_key OR regexp_matches(b.addr_key, ' (STE|SUITE|PMB) '))
-      AND b.base_key IN (
-        SELECT b2.base_key FROM people p JOIN addr_base b2 ON b2.addr_key = p.addr_key
-        WHERE b2.addr_key = b2.base_key OR regexp_matches(b2.addr_key, ' (STE|SUITE|PMB) ')
-        GROUP BY b2.base_key HAVING count(DISTINCT p.name_key) > {DEBTORS_SHARED_MAX})
+    SELECT addr_key FROM building WHERE bkey IN (
+        SELECT b.bkey FROM heads h JOIN building b ON b.addr_key = h.addr_key
+        WHERE b.bkey IS NOT NULL
+        GROUP BY b.bkey HAVING count(DISTINCT h.person) > {DEBTORS_SHARED_MAX})
+), words AS (  -- the words of a name that may be shared: no trade word, and no first name
+    -- (MIRA, JAMES), which is no surname unless more often one (JACKSON)
+    SELECT name_key, list(w) AS own_words
+    FROM (SELECT DISTINCT name_key, unnest(string_split(name_key, ' ')) AS w FROM people)
+    WHERE length(w) >= 3 AND w NOT IN ({_NOT_PEOPLE})
+      AND w NOT IN (SELECT name FROM first_names WHERE NOT mostly_surname)
+    GROUP BY name_key
 ), dp AS MATERIALIZED (  -- addresses first, never every debtor with every owner
     SELECT d.party_id, d.instrument_uid, d.addr_key, aa.k2 AS place,
            list_has_any(string_split(d.name_key, ' '), [{_NOT_PEOPLE}]) AS is_business,
-           list_filter(string_split(d.name_key, ' '),
-                       lambda w: length(w) >= 3 AND w NOT IN ({_NOT_PEOPLE})) AS own_words
+           coalesce(w.own_words, []) AS own_words
     FROM people d JOIN addr_alias aa ON aa.k = d.addr_key
+    LEFT JOIN words w ON w.name_key = d.name_key
     WHERE d.addr_key NOT IN (SELECT addr_key FROM crowded)
 )
 SELECT DISTINCT d.party_id, d.instrument_uid, m.party_id, m.parcel_uid,
