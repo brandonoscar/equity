@@ -39,6 +39,15 @@ derived from the same rows (deed_inst, deed_party, deed_lot) by equity.matching.
 the screens are saved searches (config/searches/transfer_to_related_party.yaml). This output
 stays until its readers (equity.rules.score, matching.graph) move to those.
 
+A sale before the debt (sold_before_debt): a deed out by the debtor, recorded on or before the
+debt's date, on a parcel the run still matches the debtor to. The owner roll the match read is
+older than that deed, so the debtor may no longer have owned the parcel when the debt arose (a
+judgment lien reaches only what the debtor owns). The match and its grade are kept as they are:
+this table is the warning beside it, and lowering the grade is the owner's question. A deed
+the debtor is also a grantee of (to a spouse, a trust, a new form) is kept with
+grantee_same_name true: an interest may remain. When a later deed of the parcel names the
+debtor as grantee again, the parcel was bought back and the row is left out.
+
 Outputs (Parquet in the state's derived folder, git-ignored: they name people):
   transfer_flags  debtor, debt (instrument, date), deed (instrument, date, source, price),
                   parcel, grantees, the flags above, rule and decision; and the facts the
@@ -46,6 +55,10 @@ Outputs (Parquet in the state's derived folder, git-ignored: they name people):
                   the debtor filed on or after the deed: its filed_on minus the deed's
                   recording date, as derived_facts' deed_days_before_petition counts it) and
                   petition_case_uid (that case; the lower case_uid on a tie)
+  sold_before_debt  debtor, debt (instrument, date), deed (instrument, date, source, price),
+                  parcel, grantees, grantee_same_name, days_before_debt (the debt's date
+                  minus the deed's; 0 on the same day, whose order the records do not give),
+                  and the match it warns about (match_rule_id, match_decision)
 """
 
 from __future__ import annotations
@@ -183,6 +196,37 @@ UPDATE transfer_flags SET before_petition = {before_petition};
 """
 
 
+# Deeds out by the debtor recorded on or before the debt, on a parcel the debtor is matched to:
+# the roll the match read predates the sale. Not when a later deed of the parcel names the
+# debtor as grantee again (bought back).
+SOLD_BEFORE_SQL = """
+CREATE TEMP TABLE sold_before_debt AS
+SELECT DISTINCT h.party_id AS debtor_party_id, h.debt_uid, h.debt_on, h.deed_uid,
+       i.recorded_on AS deed_on, i.source_id AS deed_source, i.consideration, l.parcel_uid,
+       coalesce(g.grantees, []) AS grantees,
+       coalesce(list_contains(g.name_keys, h.name_key), false) AS grantee_same_name,
+       date_diff('day', i.recorded_on, h.debt_on) AS days_before_debt,
+       m.match_rule_id, m.match_decision
+FROM transfer_hits h
+JOIN deed_inst i ON i.instrument_uid = h.deed_uid AND i.recorded_on <= h.debt_on
+JOIN deed_lot l ON l.instrument_uid = h.deed_uid
+JOIN (SELECT debtor_party_id, parcel_uid,
+             CASE WHEN bool_or(decision = 'auto') THEN 'auto' ELSE 'review' END
+                 AS match_decision,
+             coalesce(min(rule_id) FILTER (WHERE decision = 'auto'), min(rule_id))
+                 AS match_rule_id
+      FROM matches WHERE decision IN ('auto', 'review') GROUP BY ALL) m
+  ON m.debtor_party_id = h.party_id AND m.parcel_uid = l.parcel_uid
+LEFT JOIN grantee_summary g ON g.instrument_uid = h.deed_uid
+WHERE NOT EXISTS (
+    SELECT 1 FROM deed_party b
+    JOIN deed_lot bl ON bl.instrument_uid = b.instrument_uid
+    JOIN deed_inst bi ON bi.instrument_uid = b.instrument_uid
+    WHERE b.role = 'grantee' AND b.name_key = h.name_key AND bl.parcel_uid = l.parcel_uid
+      AND bi.recorded_on > i.recorded_on);
+"""
+
+
 def _has(con: duckdb.DuckDBPyConnection, table: str) -> bool:
     row = con.execute(
         "SELECT count(*) FROM information_schema.tables WHERE table_name = ?", [table]
@@ -212,9 +256,10 @@ def compute(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]) -> N
         badge = ("NULL::BOOLEAN" if lookback is None
                  else f"coalesce(days_before_petition <= {lookback:d}, false)")  # fmt: skip
         con.execute(PETITION_SQL.format(before_petition=badge))
+    con.execute(SOLD_BEFORE_SQL)
 
 
-TABLES = ("transfer_flags",)
+TABLES = ("transfer_flags", "sold_before_debt")
 
 
 def summary(con: duckdb.DuckDBPyConnection) -> dict[str, object]:
@@ -236,4 +281,9 @@ def summary(con: duckdb.DuckDBPyConnection) -> dict[str, object]:
         "nominee_llc": one("SELECT count(*) FROM transfer_flags WHERE nominee_llc"),
         "before_petition": one("SELECT count(*) FROM transfer_flags WHERE before_petition"),
         "petition_lookback_set": petition_lookback_days() is not None,
+        "debtors_sold_before_debt_auto": one(
+            "SELECT count(DISTINCT debtor_party_id) FROM sold_before_debt"
+            " WHERE match_decision = 'auto'"
+        ),
+        "sold_before_debt": one("SELECT count(*) FROM sold_before_debt"),
     }

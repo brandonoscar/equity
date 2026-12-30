@@ -2122,7 +2122,7 @@ def run(
             transfers.compute(con, lake, deed_sources)
             drop_tables(con, "transfer_hits", "grantee_summary", "open_debt",
                         "deed_name_variant", "petition_after_deed")  # fmt: skip
-            spool(con, folder, "deed_inst", "deed_lot", "deed_party", "transfer_flags")
+            spool(con, folder, "deed_inst", "deed_lot", "deed_party", *transfers.TABLES)
             compact(con, folder)
         tables.extend(transfers.TABLES)
         limit = transfers.nominal_max()
