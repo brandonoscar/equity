@@ -75,23 +75,34 @@ These refine checks 1, 3 and 5 for the pilot states. Nothing here changes `confi
 - `lien-stale` — lien past its state life with no recorded revival.
 - `no-equity` — senior encumbrances meet or exceed parcel value.
 - `creditor-is-debtor` — the named party is the creditor/placeholder, not a reachable owner.
+- `no-reachable-property` — the debtor owns no confirmable parcel in the lien's county (none under
+  the debtor's name and none at the debtor's address in the parcel data we hold). A CAN'T-TELL
+  cause, not a REJECT: it can be a coverage gap in our parcel data as much as true non-ownership.
 
 ## Totals
 
 | County | Leads | PASS | REJECT | CAN'T TELL | Pass rate |
 |---|---|---|---|---|---|
-| Westchester NY | — | — | — | — | — |
+| Westchester NY | 25 | 8 | 5 | 12 | 32% |
 | Dauphin PA | — | — | — | — | — |
 | Butler PA | — | — | — | — | — |
-| **All** | — | — | — | — | — |
+| **All so far** | 25 | 8 | 5 | 12 | 32% |
 
-Bar (24/25): _pending_.
+Bar (24/25 = 96%): **not met by Westchester** on an independent raw-record check (8 of 25 confirmed).
+
+The dominant reason is not a wrong verdict but a **data limitation**: for a Westchester lead the
+property side rests on `ny.statewide.parcels` alone (we hold no Westchester recorder/deed source),
+and that roll confirmed ownership for only some towns. Where it did confirm the debtor owns their
+parcel and the judgment is open and in-date, the lead PASSed (8). Where a satisfaction was on the
+judgment, it was REJECTed (5). The remaining 12 are CAN'T-TELL, not REJECT, because absence of a
+parcel in our data is not proof of non-ownership.
 
 ### Rejections by cause
 
-| Cause | Count | Illustrative failing case (made up) |
+| Cause | Count | Notes |
 |---|---|---|
-| _pending_ | | |
+| `paid-or-vacated` | 5 | satisfaction event on the judgment (all small, $0.4k–$18k) |
+| `no-reachable-property` (CAN'T TELL, not REJECT) | 12 | no parcel under name or at residence in our NY parcel data |
 
 ### Blind re-check (second agent, 10 of 25)
 
@@ -99,6 +110,7 @@ Agreement: _pending_.
 
 ## Status
 
-Leads not yet published to `derived/pilots/{westchester,dauphin,butler}` at first check
-(2026-12-30). Formats studied from the counties' raw lake records; checker and golden-case
-scaffolding ready. Verdicts fill in as the leads arrive.
+Westchester (25) checked 2026-12-30 from raw records (judgments resolved from
+`ny.westchester.civil_judgments`; property from `ny.statewide.parcels`, matched by owner name and
+by residence address). Dauphin (20) and Butler (self-contained DuckDB) queued. Golden cases and the
+blind re-check follow. Downloads kept well under budget; no writes to the lake.
