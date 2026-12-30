@@ -1,5 +1,5 @@
 # Garfield County CO Clerk and Recorder index (Tyler EagleWeb) (https://crpubrecords.garfieldcountyco.gov:8443/recorder/). Read by the generic adapter
-# src/equity/adapters/eagleweb_list.py (platform: eagleweb_list).
+# src/equity/adapters/eagleweb_guest.py (platform: eagleweb_guest).
 #
 # Drafted on 2026-12-22 from the search form's document type list (1,077 types) and the type
 # names of sampled live days.
@@ -22,7 +22,7 @@
 #    each carries a party_list_split_ambiguous data_issue.
 #  - exclude_codes: vital, family, guardianship, medical and military records are dropped
 #    before anything is stored (data minimization).
-platform: eagleweb_list
+platform: eagleweb_guest
 source_id: co.garfield.recorder_index
 name: "Garfield County CO Clerk and Recorder index (Tyler EagleWeb)"
 state: CO
