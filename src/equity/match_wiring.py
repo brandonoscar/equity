@@ -304,7 +304,8 @@ def _views(con: duckdb.DuckDBPyConnection, folder: Path) -> None:
 def _load_state(store: Any, source: str) -> tuple[bool, str]:
     """Whether the match can read the stored index, and why not. The stored state decides, with
     the markers a stopped push left beside it (equity.lake_sync.stored_state): it is finished
-    when it holds _counts.json, as the matcher's own missing_sources says, or every planned part.
+    when it holds _counts.json, as the matcher's own missing_sources says. Every planned part
+    without it is not enough: the matcher would still name the source as missing.
     The loose _counts.json is not asked: it stays when a build is opened again."""
     from equity.lake_sync import COUNTS, PLAN, stored_state
 
@@ -318,8 +319,6 @@ def _load_state(store: Any, source: str) -> tuple[bool, str]:
         return True, "finished"
     planned = len(json.loads(state.get(PLAN) or "[]"))
     done = sum(1 for name in state if name.startswith("_parts/"))
-    if planned and done >= planned:
-        return True, "finished"
     return False, f"load unfinished ({done} of {planned} parts stored)"
 
 

@@ -20,6 +20,22 @@ READ = "ky.jefferson.delinquent_tax_bills"  # the same PDF, its district digits 
     ("name", "public"),
     [
         ("CITY OF TESTVILLE", True),
+        ("CITY OF TEMPLE", True),
+        ("CITY OF TEMPLE, TX", True),
+        ("CITY OF FALLS CHURCH", True),
+        ("STATE OF TEXAS PERMANENT SCHOOL TRUST", True),
+        ("CITY OF TEMPLE MINISTRIES", False),
+        ("UNITED STATES OF AMERICA DEPARTMENT OF JUSTICE", True),
+        ("UNITED STATES OF AMERICA - DEPT OF THE TREASURY", True),
+        ("U.S. OF AMERICA", True),
+        ("I.R.S.", True),
+        ("CITY & COUNTY OF TESTVILLE", True),
+        ("TESTOWNER, BRAVO, INTERNAL REVENUE SERVICE", False),
+        ("TESTOWNER BRAVO (INTERNAL REVENUE SERVICE)", False),
+        ("TESTOWNER BRAVO - INTERNAL REVENUE SERVICE", False),
+        ("TESTOWNER BRAVO OR INTERNAL REVENUE SERVICE", False),
+        ("VILLAGE OF TESTVILLE SHOPPING CENTER", False),
+        ("STATE OF GRACE SALON", False),
         ("The City of Testville, Kentucky", True),
         ("CITY OF TESTVILLE A MUNICIPAL CORPORATION", True),
         ("City of Cut Bank", True),
@@ -145,8 +161,12 @@ def test_a_relative_or_a_namesake_company_is_not_the_creditor(tmp_path: Path) ->
                  ("creditor", "TESTOWNER ECHO & CO", "org")],
         "same": [("debtor", "TESTOWNER GOLF JR", "person"),
                  ("creditor", "TESTOWNER GOLF JR", "person")],
+        # a company the source calls a person is still its own creditor
+        "samefirm": [("debtor", "TESTLENDER INDIA CO", "person"),
+                     ("creditor", "TESTLENDER INDIA CO", "person")],
     }, {})  # fmt: skip
-    assert con.execute("SELECT instrument_uid FROM refused_debtors").fetchall() == [("same",)]
+    assert con.execute("SELECT instrument_uid FROM refused_debtors ORDER BY 1").fetchall() == [
+        ("same",), ("samefirm",)]  # fmt: skip
 
 
 def test_a_plaintiff_who_lost_and_owes_the_judgment_stays_a_debtor() -> None:

@@ -1,6 +1,7 @@
 # Tax debt lists in the weekly match
 
-Added 2026-12-28: 88 stored tax debt lists (343,456 debts) that no run read before. Each
+Added 2026-12-28: 88 stored tax debt lists (343,456 debts) that no run read before; three were taken
+out again (below). Each
 is stored with a finished load, registered, and has a debt kind in `config/debt_kinds.yaml`
 (`tax_delinquency` or `tax_lien`). Each is read for its debt document type only
 (`TAX_LIEN_STATE`, or `EXECUTION` for a sheriff's or constable's sale), so a release or court
@@ -24,7 +25,6 @@ county's owner list, else the state's statewide owner list. Texas lists covered 
 | OK | 2 | 25,649 |
 | PA | 18 | 22,383 |
 | TX-COUNTIES | 3 | 9,495 |
-| TX-HARRIS | 1 | 131 |
 | TX-REAL | 10 | 54,313 |
 | VA-COUNTIES | 5 | 24,416 |
 | WI-KENOSHA | 2 | 1,499 |
@@ -32,7 +32,12 @@ county's owner list, else the state's statewide owner list. Texas lists covered 
 
 Taken out again on 2026-12-30, because the run already read the same debts in another list and each
 would count twice: `ky.jefferson.tax_sale_bills` (the same PDF as `ky.jefferson.delinquent_tax_bills`)
-and `dc.otr.tax_lien_sale` (the same lots as `dc.otr.delinquent_taxes`). That leaves 86 lists.
+and `dc.otr.tax_lien_sale` (the same lots as `dc.otr.delinquent_taxes`). `tx.harris.constable_sales`
+is out too: it states no amount and no debtor, and its own config says the same taxes may be in
+`tx.harris.delinquent_taxes`, which TX-HARRIS reads. That leaves 85 lists.
+
+Not checked: whether a parcel is on two of the four Clayton County GA sale lists (98 rows in all). If
+one is, its tax counts twice in the open totals.
 
 ## Left out
 
@@ -58,7 +63,7 @@ They wait for that county's owner list:
 
 Nine of the 103 lists name no debtor, only a parcel. Six are added, each to a run that has
 `parcel_on_lien` on, so they match through the parcel's owner: Schuylkill PA delinquent taxes,
-Bucks PA tax sale results, Hopewell VA, Harris TX constable sales, and Boone and St. Clair IL
+Bucks PA tax sale results, Hopewell VA, Harris TX constable sales (taken out again), and Boone and St. Clair IL
 certificates. The other three (Caroline and Howard MD, Cumberland TN) are in the list above.
 
 Mercer PA and Marion OH tax lists are not here: their code is in PR 344, which is not merged.

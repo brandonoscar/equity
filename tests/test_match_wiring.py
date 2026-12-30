@@ -243,7 +243,8 @@ def _stored(
     (_stored(2), False, "load unfinished (2 of 4 parts stored)"),
     # Markers a stopped push left beside the state count too.
     (_stored(2, beside=1), False, "load unfinished (3 of 4 parts stored)"),
-    (_stored(2, beside=2), True, "finished"),
+    # Every part, but no _counts.json: the matcher itself calls that source missing.
+    (_stored(2, beside=2), False, "load unfinished (4 of 4 parts stored)"),
     (_stored(3, finished=True), True, "finished"),
     # A build opened again leaves the last one's _counts.json lying beside the new state.
     (_stored(2, old_counts=True), False, "load unfinished (2 of 4 parts stored)"),

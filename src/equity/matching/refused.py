@@ -7,7 +7,8 @@ debt's own creditor. CLAUDE.md: "Reject: the creditor itself (cities, treasurers
 each in `refused_debtors` with the reason, so nothing goes missing silently:
 
   government    the printed name is a public body's (GOVERNMENT, OFFICE) and holds no word of a
-                private one (PRIVATE): CITY OF BRIDGES PIZZA LLC and a church stay debtors. A
+                private one (PRIVATE): CITY OF BRIDGES PIZZA LLC and a church stay debtors, the
+                City of Temple does not (PUBLIC_ANYWAY). A
                 party the source calls a person is never refused by this rule.
   own_creditor  the debtor has the same name words as a creditor of the same debt (a recorded
                 document's creditor, or the holder of the judgment, else its case's creditor; two
@@ -27,16 +28,18 @@ GOVERNMENT = (
     r"^(THE )?(CITY|COUNTY|STATE|TOWN|VILLAGE|TOWNSHIP|BOROUGH|COMMONWEALTH) OF |"
     # The United States itself or one of its agencies: "UNITED STATES STEEL" is a company.
     r"^(THE )?UNITED STATES( OF AMERICA)?( THE| ET AL)?($|[,.;:(])|"
-    r"^(THE )?UNITED STATES (DEPARTMENT|DEPT|GOVERNMENT|TREASURY|POSTAL SERVICE|ARMY|NAVY|"
+    r"^(THE )?UNITED STATES( OF AMERICA)?[ ,-]+(DEPARTMENT|DEPT|GOVERNMENT|TREASURY|"
+    r"POSTAL SERVICE|ARMY|NAVY|"
     r"AIR FORCE|COAST GUARD|MARSHALS?|FOREST SERVICE|GENERAL SERVICES|VETERANS|"
     r"ENVIRONMENTAL PROTECTION|TRUSTEE|ATTORNEY)\b|"
-    r"^(THE )?CITY AND COUNTY OF |^U\.? ?S\.? ?A\.?$|^IRS$"
+    r"^(THE )?CITY (AND|&) COUNTY OF |^U\.? ?S\.? ?A\.?$|^U\.? ?S\.? OF AMERICA\b|"
+    r"^I\.? ?R\.? ?S\.?$"
 )
 # An office named anywhere in the string, unless someone is named before it: "TESTOWNER ALPHA AND
 # UNITED STATES OF AMERICA (INTERNAL REVENUE SERVICE)" is an owner and a junior lienholder.
 OFFICE = (
     r"\b(COUNTY|CITY|STATE|TOWN|TOWNSHIP|PARISH|TAX|OF) (\w+ )?TREASURER\b|"
-    r"^(THE )?TREASURER\b|\bDEPARTMENT OF REVENUE\b|\bINTERNAL REVENUE SERVICE\b"
+    r"^(THE )?TREASURER\b|\b(DEPARTMENT|DEPT) OF REVENUE\b|\bINTERNAL REVENUE SERVICE\b"
 )
 JOINED = (
     r"(\bAND\b|&|;|\bA/?K/?A\b).*"
@@ -45,6 +48,19 @@ JOINED = (
 # The same with a comma or a slash, where what comes first is not itself a public body:
 # "DEPARTMENT OF THE TREASURY, INTERNAL REVENUE SERVICE" is one name.
 PUBLIC_WORD = r"\b(DEPARTMENT|DEPT|UNITED STATES|TREASURY|COUNTY|CITY|STATE|COMMONWEALTH|TOWN)\b"
+# A tax agency printed after an owner's name: "TESTOWNER, ALPHA (INTERNAL REVENUE SERVICE)".
+AGENCY_AFTER = (
+    r"\s*([,/(]| - | OR )\s*(THE )?"
+    r"(UNITED STATES|INTERNAL REVENUE|DEPARTMENT OF REVENUE|DEPARTMENT OF THE TREASURY).*$"
+)
+# Public bodies whose own name holds a word of PRIVATE: Temple TX, Falls Church VA, a state's trust.
+PUBLIC_ANYWAY = (
+    r"^(THE )?(CITY|TOWN|VILLAGE|TOWNSHIP) OF "
+    r"(TEMPLE( TERRACE| CITY)?|PLAZA|FALLS CHURCH|CHURCH (HILL|POINT))"
+    r"(,? (TX|TEXAS|FL|FLORIDA|CA|CALIFORNIA|ND|NORTH DAKOTA|VA|VIRGINIA|TN|TENNESSEE|LA|LOUISIANA"
+    r"|MD|MARYLAND|GA|GEORGIA))?$|"
+    r"^(THE )?(STATE|COMMONWEALTH) OF .*\bTRUST( FUND)?$"
+)
 # CORPORATION is not here: cities print "A MUNICIPAL CORPORATION". A public guardian is named for
 # the person who owes.
 PRIVATE = (
@@ -53,7 +69,8 @@ PRIVATE = (
     r"CHURCH|MINISTRY|MINISTRIES|WORSHIP|CONDOMINIUMS?|CONDO|HOMEOWNERS|OWNERS|"
     r"ASSOCIATION|ASSOC|ASSN|HOA|APARTMENTS?|FOUNDATION|CREDIT UNION|ACADEMY|GUARDIAN|"
     r"REALTY|TRUST|HOLDINGS|PROPERTIES|INVESTMENTS|PLAZA|TOWNHOMES|TOWNHOUSES|TEMPLE|"
-    r"TABERNACLE)\b|"
+    r"TABERNACLE|TOWNHOUSE|TOWNHOME|CONDOS|POA|LLLP|SHOPPING CENTER|MOBILE HOME PARK|FELLOWSHIP|"
+    r"SALON|COFFEE)\b|"
     r"\bSTATE OF (THE ARTS?|MIND)\b|"
     r"\bCITY OF (HOPE|LIGHT|LIFE|LOVE|JOY|FAITH|GOD|REFUGE|DREAMS|ANGELS?)\b"
 )
@@ -74,10 +91,17 @@ def is_public(name: str) -> str:
         f"(regexp_matches({owner}, '[,/]') AND contains({first}, ' ')"
         f" AND NOT regexp_matches({first}, '{OFFICE}|{PUBLIC_WORD}'))"
     )
+    before = f"trim(regexp_replace({owner}, '{AGENCY_AFTER}', ''))"
+    owner_first = (
+        f"({before} <> {owner} AND regexp_matches({before}, '[^ ,]+[ ,]+[^ ,]+')"
+        f" AND NOT regexp_matches({before}, '{OFFICE}|{PUBLIC_WORD}|BUREAU|DIVISION'))"
+    )
     return (
         f"(regexp_matches({owner}, '{GOVERNMENT}') OR regexp_matches({owner}, '{OFFICE}')"
-        f" AND NOT regexp_matches({owner}, '{JOINED}') AND NOT {someone_first})"
-        f" AND NOT regexp_matches({owner}, '{PRIVATE}')"
+        f" AND NOT regexp_matches({owner}, '{JOINED}') AND NOT {someone_first}"
+        f" AND NOT {owner_first})"
+        f" AND (NOT regexp_matches({owner}, '{PRIVATE}')"
+        f" OR regexp_matches({owner}, '{PUBLIC_ANYWAY}'))"
     )
 
 
@@ -130,7 +154,8 @@ def refuse(con: duckdb.DuckDBPyConnection) -> None:
             WHERE name_words(d.name_key) >= 2 AND name_key(c.raw_name) = d.name_key
               AND suffix_key(c.raw_name) = d.suffix_key
               AND NOT (d.party_kind IS NOT DISTINCT FROM 'person'
-                       AND regexp_matches(upper(c.raw_name), '{COMPANY}'))
+                       AND regexp_matches(upper(c.raw_name), '{COMPANY}')
+                       AND NOT regexp_matches(upper(d.raw_name), '{COMPANY}'))
         ), named AS (
             SELECT DISTINCT d.instrument_uid, d.party_id, d.source_id, d.raw_name,
                    d.party_kind IS DISTINCT FROM 'person'
