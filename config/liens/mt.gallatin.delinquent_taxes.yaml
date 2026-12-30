@@ -1,0 +1,56 @@
+source_id: mt.gallatin.delinquent_taxes
+state: MT
+min_interval_s: 10.0   # robots.txt Crawl-delay
+county_fips: "30031"   # Gallatin County (Bozeman)
+# Gallatin County Treasurer, 'Delinquent 2021-2025 Real Property Taxes as of 8/3/26': one line per
+# tax year and parcel with the owner, the tax and the penalty and interest, 1,724 lines for 1,575
+# parcels, $5,661,376.24 in all (the report prints no total). The lines of a parcel are added up
+# here; tax_years lists its unpaid years. No line is newer than tax year 2025: a parcel listed only
+# for 2025 was a few months late on August 3. A list of its date: a debt may have been paid since.
+# parcelNo is the county's tax code ('RGG10242'). The State's parcel layer carries it, padded with
+# zeros to 10 characters, as AssessmentCode; its PARCELID is the geocode mt.statewide.parcels
+# uses. A code the layer does not carry links to no parcel. Each issue has a new address, linked
+# from the Property Tax page. Debt kind: tax_delinquency.
+api: pdf
+url: https://www.gallatinmt.gov/DocumentCenter/View/2406/2021---2025-DLQ-as-of-8-3-26-Summary
+link_from: {page: "https://www.gallatinmt.gov/673/Treasurer---Property-Tax-Division", pattern: '/DocumentCenter/View/[0-9]+/[0-9]{4}-+[0-9]{4}-DLQ-as-of-'}
+header: (every line)
+pdf_blocks:
+  start: '^20[0-9]{2}'
+  drop: '^taxYear'
+  run_sep: ' | '
+  fields:
+    tax_year: '^\s*(20[0-9]{2}) '
+    tax_id: '^\s*20[0-9]{2}[ |]+(R[A-Z]{1,2}[0-9]+)'
+    district: '[ |]([0-9]{4}-[0-9]{2,3})[ |]'
+    owner: '\| RE \| (.*?)(?: \| -?[0-9.]+){5}\s*$'
+    tax: '\| (-?[0-9.]+) \| -?[0-9.]+ \| -?[0-9.]+\s*$'
+    penalty_interest: '\| (-?[0-9.]+) \| -?[0-9.]+\s*$'
+    due: '\| (-?[0-9.]+)\s*$'
+  require: [tax_year, tax_id, owner, due]
+one_per: {by: [tax_id], latest: tax_year, sum: {total_due: [due], total_tax: [tax]}, join: {tax_years: tax_year}}
+enrich:
+  arcgis: https://services.arcgis.com/qnjIrwR8z5Izc0ij/arcgis/rest/services/Montana_Cadastral_Framework/FeatureServer/1
+  key: AssessmentCode
+  field: tax_id
+  zfill: 10
+  columns: [PARCELID]
+  where: "CountyName = 'Gallatin'"
+  unique: true
+url_date: {field: as_of, pattern: '-as-of-([0-9]{1,2})-([0-9]{1,2})-([0-9]{2})'}
+date_field: as_of
+uid: [tax_id]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Gallatin County delinquent property tax
+amount: total_due
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Gallatin County Treasurer, person_names: false}
+parcel: {kind: pin, field: PARCELID, county_fips: "30031", match: "[0-9]{17}"}
+extra_pii: [owner]
+terms:
+  url: https://www.gallatinmt.gov/679/Delinquent-Taxes-Tax-Liens-and-Assignmen
+  summary: "Gallatin County MT Treasurer's delinquent tax list, a free PDF on the county's site; no login, CAPTCHA or fee; no reuse restriction found. robots.txt names ClaudeBot only in a group that bars search, calendar, map and admin pages, not the documents, and asks for 10 seconds between requests."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free
