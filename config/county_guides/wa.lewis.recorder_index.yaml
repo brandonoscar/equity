@@ -1,8 +1,8 @@
 # How Lewis County, WA prints the parcel on a recorded document. Format: docs/county_guides.md.
 # Deeds, deeds of trust and about half of the releases, assignments and changes of trustee print the county's own
 # twelve-digit parcel number, once for each parcel, after the plat, lot and block or after the section:
-#   Subdivision <PLAT NAME> Lot 2 Block 2 PART OF Parcel: 005604-009-000
-#   Sixteenth: SE Quarter: NE Section: 34 Township: 15 Range: 4W Parcel: 024238-000-000 PART OF
+#   Subdivision <PLAT NAME> Lot 0 Block 0 PART OF Parcel: 000000-000-000
+#   Sixteenth: SE Quarter: NE Section: 00 Township: 00 Range: 0W Parcel: 000000-000-000 PART OF
 # There is no county list. The state's list writes the same digits without dashes and gives no owner names. "PART OF"
 # speaks of the piece of land printed before it, not of the parcel. No parcel link was stored before this guide.
 version: 1
@@ -50,8 +50,8 @@ not_possible:
 
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
-  'on': 2026-12-29
-  rules: 993585352
+  'on': 2026-12-30
+  rules: 3962014518
   half: held
   files: 60
   documents: 4920

@@ -10,7 +10,7 @@ A guide's `ties` are tried in order; a document takes the first rule that gives 
 
   number         a key read from the document equals a key read from the owner list (a parcel
                  number; town, block and lot; a street address). A key two parcels share ties
-                 nothing.
+                 nothing, and neither does a street whose two sides print different directions
   stored         the links already stored for the county (equity.deed_links and the like)
   list_deed      the list prints this document's book and page as a parcel's last deed. The
                  document must be the only one at that place, and recorded by the day the list
@@ -77,7 +77,7 @@ import sys
 import tempfile
 from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date
 from functools import cache
 from pathlib import Path
@@ -87,20 +87,28 @@ import duckdb
 import yaml
 
 from equity.config import CONFIG_DIR
-from equity.deed_links import BY_DEED, PROVENANCE, _current, count_links, write_batches
+from equity.deed_links import (
+    BY_DEED,
+    PROVENANCE,
+    _absent,
+    _current,
+    _rows,
+    count_links,
+    write_batches,
+)
 from equity.matching.review import WORDS
-from equity.ref_links import _absent
 from equity.schema.enums import DOC_TYPES
 
 FOLDER = "county_guides"
 LAKE = Path("data/lake")
 FILE = "county_guides.parquet"
 METHODS = {"number": "index_parcel_id", "same_paper": "assessor_deed_ref"}  # kinds `run` writes
+LABEL = "linked by rule"  # as in equity.mortgage_links: the paper does not print the number
 LOT_METHOD = "legal_desc_rule"  # a lot read out of the legal text, once the owner approves it
 LOT_RULE = "lot_rule.yaml"  # where the owner approves it
 REF_METHOD = "notation"
 NOT_SCORED = "no figures yet, or of other rules than it has now; score it"
-READER = 3  # raised when guides are read or judged in another way: every one is scored again
+READER = 4  # raised when guides are read or judged in another way: every one is scored again
 ENOUGH, NEVER_UNDER = 150, 0.95  # papers in a check that decides; under this share it fails
 YEAR = 366  # days between our date of a paper and the second source's
 KINDS = ("number", "stored", "list_deed", "same_paper", "same_lot", "lot_in_number", "cited")
@@ -142,6 +150,22 @@ def street(text: str) -> str:
     """One spelling for street words and numbered streets, as the matcher's street_norm."""
     words = re.sub(r"[^A-Z0-9 ]+", " ", text.upper()).split()
     return " ".join(re.sub(r"^(\d+)(?:ST|ND|RD|TH)$", r"\1", WORDS.get(w, w)) for w in words)
+
+
+_SIDES = {"NORTH": "N", "SOUTH": "S", "EAST": "E", "WEST": "W", "NORTHEAST": "NE",
+          "NORTHWEST": "NW", "SOUTHEAST": "SE", "SOUTHWEST": "SW"}  # fmt: skip
+
+
+def _directions(text: str) -> set[str]:
+    words = re.findall(r"[A-Z0-9]+", text.upper())
+    return {s for w in words if (s := _SIDES.get(w, w)) in _SIDES.values()}
+
+
+def other_side(printed: str, listed: str | None) -> bool:
+    """Both addresses print a direction and they differ (12 N MAIN ST, 12 S MAIN ST). A key may
+    leave the direction out, because one side often does; it never means that they may differ."""
+    ours, theirs = _directions(printed), _directions(listed or "")
+    return bool(ours and theirs) and not (ours <= theirs or theirs <= ours)
 
 
 _TOKEN = re.compile(r"\{(\w+)(\?)?\}")
@@ -270,6 +294,10 @@ class Reading:
     key: str
     fields: Fields
     part: bool  # the text says it is part of a parcel
+    printed: str = ""  # what the pattern's groups took, before any step
+
+
+_GOES_ON = re.compile(r"\s*(?:\b(?:THRU|THROUGH|TO|AND)\b|[-&])\s*\d+")
 
 
 @dataclass(frozen=True)
@@ -286,7 +314,8 @@ class DocReader:
     steps: Steps = ()
 
     def read(self, values: Sequence[str]) -> list[Reading]:
-        """Every key the values print, in order, each once."""
+        """Every key the values print, in order, each once; part of a parcel where any of the
+        times it is printed says so."""
         out: dict[str, Reading] = {}
         held: Fields = {name: None for name, _ in self.carry}
         for value in values:
@@ -300,9 +329,28 @@ class DocReader:
                     fields.update({k: v.strip() if v else None for k, v in m.groupdict().items()})
                     _apply(self.steps, fields)
                     key = fill(self.key, fields)
+                    part = bool(self.part and self.part.search(m[0]))
                     if key and key not in out:
-                        out[key] = Reading(key, fields, bool(self.part and self.part.search(m[0])))
+                        out[key] = Reading(key, fields, part, " ".join(filter(None, m.groups())))
+                    elif key and part and not out[key].part:
+                        out[key] = replace(out[key], part=True)
         return list(out.values())
+
+    def spans(self, values: Sequence[str]) -> tuple[list[str], list[str], list[str]]:
+        """(the text it read, the pieces of text it did not read, the lists it read only the
+        start of: LOT 1 of "LOTS 1 THRU 40")."""
+        read, unread, cut = [], [], []
+        for value in values:
+            text = tidy(value)
+            for piece in self.split.split(text) if self.split else (text,):
+                found = [] if self.skip and self.skip.search(piece) else [
+                    m for m in self.pattern.finditer(piece) if m[0]]  # fmt: skip
+                read += [m[0] for m in found]
+                cut += [f"{m[0]}{more[0]}" for m in found
+                        if (more := _GOES_ON.match(piece, m.end()))]  # fmt: skip
+                if piece.strip() and not found:
+                    unread.append(piece.strip())
+        return read, unread, cut
 
     def _hold(self, piece: str, held: Fields) -> None:
         """A field printed again replaces its value and clears the fields written after it."""
@@ -433,6 +481,12 @@ class Rule:
         if self.kind == "stored" and not (self.methods and self.methods <= BY_DEED):
             return frozenset({"number", "deed"})  # links that nothing says were read otherwise
         return frozenset({"lot" if self.kind in LEARNED else "deed"})
+
+    @property
+    def by_street(self) -> bool:
+        """Its key is a street address of the owner list."""
+        return self.kind == "number" and self.roll is not None and (
+            any(f.source == "situs_line1" for f in self.roll.fields))  # fmt: skip
 
     @property
     def by_place(self) -> bool:
@@ -912,7 +966,8 @@ class Result:
 
     parcels: tuple[str, ...] = ()
     read: int = 0  # keys the document prints
-    several: int = 0  # keys that fit more than one parcel, or whose teachers disagree
+    several: int = 0  # keys that fit more than one parcel, whose teachers disagree, or whose
+    # street has another direction on the list
     parts: frozenset[str] = frozenset()  # the parcels it names a part of
     keys: tuple[str, ...] = ()  # the key of each parcel
 
@@ -925,6 +980,7 @@ class Land:
     printed: dict[str, frozenset[str]]  # a rule that reads the text -> its keys, listed or not
     part: bool  # a part of a parcel
     unlisted: bool = False  # it prints several keys and one is no parcel's: it is on more land
+    unread: frozenset[str] = frozenset()  # text that may name land and that no rule could read
 
 
 OwnerParcels = Callable[["Doc"], Iterable[str]]
@@ -1035,7 +1091,10 @@ class Ties:
         several = 0
         for r in readings:
             hits = self._look(rule, r, doc)
-            if len(hits) == 1:
+            if len(hits) == 1 and rule.by_street and (
+                    other_side(r.printed, self.roll.rows[hits[0]].get("situs_line1"))):  # fmt: skip
+                several += 1
+            elif len(hits) == 1:
                 parcels.setdefault(hits[0], r.key)
                 parts.update(hits if r.part else ())
             several += len(hits) > 1
@@ -1162,6 +1221,10 @@ class Ties:
         tied: tuple[str, ...] = ()
         printed: dict[str, frozenset[str]] = {}
         part = unlisted = False
+        read_text: list[str] = []
+        left: set[str] = set()
+        cut: set[str] = set()
+        by_text = False  # its keys come from the legal text, not from a column of parcel numbers
         for rule in self.guide.ties:
             if rule.kind == "cited" or not rule.takes(doc):
                 continue
@@ -1173,7 +1236,15 @@ class Ties:
                     len(read) > 1 and not all(self._look(rule, r, doc) for r in read))  # fmt: skip
                 if read:
                     printed[rule.id] = frozenset(r.key for r in read)
-        return Land(frozenset(parcels | set(tied)), printed, part, unlisted)
+                if rule.document.source == "legal_desc_raw":
+                    got, missed, lists = rule.document.spans(doc.values("legal_desc_raw"))
+                    by_text = by_text or bool(read)
+                    read_text += got
+                    left.update(missed)
+                    cut.update(lists)
+        unread = {t for t in left if not any(m in t or t in m for m in read_text)}
+        return Land(frozenset(parcels | set(tied)), printed, part, unlisted,
+                    frozenset(unread | cut) if by_text else frozenset())  # fmt: skip
 
 
 def build(con: duckdb.DuckDBPyConnection, lake: Path, guide: Guide,
@@ -1227,9 +1298,11 @@ def parcel_rows(ties: Ties, lots: bool) -> Iterator[Row]:
         for parcel, key in zip(got.parcels, got.keys, strict=True):
             if parcel not in have:
                 source = rule.paper.source if rule.paper else guide.roll
-                evidence = {"rule": f"county_guide.{rule.id}@{guide.version}", "key": key,
-                            "parcel_source_id": source,
-                            "part_of_parcel": parcel in got.parts}  # fmt: skip
+                evidence: dict[str, Any] = {
+                    "rule": f"county_guide.{rule.id}@{guide.version}", "key": key,
+                    "parcel_source_id": source, "part_of_parcel": parcel in got.parts}  # fmt: skip
+                if "number" not in rule.facts:  # a street, a deed's page, a lot: worked out
+                    evidence["label"] = LABEL
                 yield {"instrument_uid": doc.uid, "parcel_uid": parcel,
                        "method": rule.method(lots), "evidence": evidence}  # fmt: skip
 
@@ -1269,6 +1342,8 @@ def _against(mine: Land, theirs: Land, ref_type: str) -> str | None:
     less = bool(mine.parcels) and not theirs.parcels <= mine.parcels
     less = less or any(not keys <= ours for ours, keys in same)
     less = less or (theirs.unlisted and not same and bool(mine.parcels or mine.printed))
+    # Land of the loan that the guide cannot read: the same words on the release are all of it.
+    less = less or (bool(mine.parcels or mine.printed) and not theirs.unread <= mine.unread)
     return "for less land than the loan" if mine.part or less else None
 
 
@@ -1354,7 +1429,7 @@ def _missing(lake: Path, guide: Guide) -> str | None:
     for source, tables in _needs(guide).items():
         if not any((lake / source / "_parts").glob("*.json")):
             return f"{source}: no record in {lake} of its finished parts; pull its state first"
-        absent = _absent(lake / source, tables)
+        absent = [f"{t}/{part}" for t in tables for part in _absent(lake / source, t)]
         if absent:
             return (f"{source}: {len(absent)} finished parts are not in {lake} "
                     f"({absent[0]} first); pull them first")  # fmt: skip
@@ -1375,7 +1450,7 @@ def _run_one(lake: Path, guide: Guide, sample: bool) -> tuple[dict[str, int], li
     finally:
         con.close()
     src = lake / guide.source_id
-    had = [t for t in got if (src / t / FILE).exists()]
+    had = {t: _rows(src / t / FILE) for t in got if (src / t / FILE).exists()}
     with tempfile.TemporaryDirectory(prefix=".county-guides-", dir=lake) as tmp:
         written = {t: write_batches([rows], Path(tmp), t, FILE) for t, rows in got.items()}
         for t, n in written.items():  # both are ready: neither is replaced without the other
@@ -1386,6 +1461,7 @@ def _run_one(lake: Path, guide: Guide, sample: bool) -> tuple[dict[str, int], li
                 (src / t / FILE).unlink(missing_ok=True)
             count_links(src, t)
     said = [f"{n} links to an earlier paper left out: {why}" for why, n in sorted(left_out.items())]
+    said += [f"{t}: {had[t]} links before this run, {written[t]} now" for t in had if written[t]]
     said += [f"{t}/{FILE} is gone here; storage keeps its copy until it is removed there"
              for t in had if not written[t]]  # fmt: skip
     return written, said

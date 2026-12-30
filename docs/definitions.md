@@ -792,8 +792,9 @@ written to `data/lake/<recorder source>/instrument_parcel/county_guides.parquet`
 `uv run python -m equity.county_guides run`, link a current instrument to a parcel in two ways:
 
 - `method` `index_parcel_id`: a key read from the document by the guide's pattern (the printed
-  parcel number, or the street address with its town or postcode) equals the same key read from the
-  parcel roll. A key that two parcels of the county share links nothing.
+  parcel number, or a street address, with the town or postcode where the guide's key has it) equals
+  the same key read from the parcel roll. A key that two parcels of the county share links nothing,
+  nor does a street address whose two sides print different directions (12 N Main St, 12 S Main St).
 - `method` `assessor_deed_ref`: a second stored source of the same county (an assessor's sales
   list) holds this very paper, by its number or its book and page, with its parcel. The document
   must be the only one of the index with that number or place, and the second source must date the
@@ -802,7 +803,9 @@ written to `data/lake/<recorder source>/instrument_parcel/county_guides.parquet`
 Only current rolls and sales lists are read. A document takes the parcels of the first rule of its
 guide that gives it any; a stored link of the same document and parcel is not repeated. `evidence`
 holds `rule` (`county_guide.<rule>@1`), `key` (what both sides hold), `parcel_source_id` and
-`part_of_parcel` (the document says it covers a part of the parcel).
+`part_of_parcel` (the document says it covers a part of the parcel). A link by anything but a
+printed parcel number (a street address, a deed's page, a sales list) also holds `label` `linked by
+rule`: the parcel was worked out, not printed on the record.
 
 The rows of a rule are written for a document type only when the guide's `measured` block calls it
 `links`: on held-out files, over 150 or more documents that something other than the rule can check,
@@ -819,7 +822,8 @@ county with a stored file missing on the machine is not run. A rule that reads a
 of legal text (`same_lot`, `lot_in_number`, and a `number` rule marked `reads_lot`, whose key holds a
 printed lot or block) is legal-description matching, which needs an approved rule: it is measured,
 and written (`method` `legal_desc_rule`) only while `config/lot_rule.yaml` holds the day the owner
-approved it. It holds none yet.
+approved it. It holds none yet. (Hernando FL's `legal_desc_rule` rows are another rule's,
+`equity.lot_links`, above: `evidence.rule` tells them apart.)
 
 `method` `notation` rows of `instrument_ref` (`.../instrument_ref/county_guides.parquet`) link a
 release, assignment or modification to the one earlier document of the same index whose number, or
@@ -827,8 +831,9 @@ book and page, it prints, when the guide's citation rule passed the same test (t
 both papers, or the same amount). A partial release has a row only with its own single whole parcel,
 by a stored link or a rule that passed, which is its `scope_parcel_uid`. A pair the source already
 holds is not repeated. No row, because a loan wrongly read as paid looks like equity, for: a release
-that names less land than the loan (the loan has a parcel, or prints a number, that the release does
-not, or the release speaks of a part of a parcel); a partial release of a parcel that is not one of
+that names less land than the loan (the loan has a parcel, or prints a number, or text about its land
+that the guide cannot read, that the release does not, or the release speaks of a part of a parcel;
+one that names no land at all is a release of the loan, and has a row); a partial release of a parcel that is not one of
 the loan's; two papers that both have parcels and none in common; and, for a type whose check by the
 owners' names passed, two papers whose owner sides have names and none in common.
 

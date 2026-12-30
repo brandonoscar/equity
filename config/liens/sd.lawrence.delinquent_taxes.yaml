@@ -1,0 +1,41 @@
+source_id: sd.lawrence.delinquent_taxes
+state: SD
+min_interval_s: 20.0   # robots.txt Crawl-delay (its ClaudeBot group states 10 or 20)
+county_fips: "46081"   # Lawrence County (Deadwood, Spearfish, Lead)
+# Lawrence County Treasurer, 'Delinquent tax list 2025 payable 2026': a workbook last saved
+# December 7, 2026 with no heading row: parcel number, name taxed, legal description (often with
+# the street address after 'AKA/') and the amount due. 408 parcels, $1,013,059.93, the total the
+# file prints on its last row (read 2026-12-28). The list does not say which years are unpaid
+# beyond its title; a payment since December 7 is not marked. The file's address holds its number,
+# not a date, so list_date is the workbook's own date: a later file needs a new one.
+# Debt kind: tax_delinquency.
+api: xlsx
+url: https://lawrence.sd.us/DocumentCenter/View/2331/DELINQUENT-TAX-LIST-2025-PAYABLE-2026
+header_row: 0
+headerless: true
+header_names: [parcel_no, owner, legal_description, amount_due]
+skip_rows: {parcel_no: '^$'}   # the total
+regex_fields:   # '... AKA/ 100 W EXAMPLE ST SPFH' names the street and, inside a town, the town
+  street: {field: legal_description, pattern: '^(?:.*AKA/ *([0-9].*?)(?: (?:SPFH|DWD|LEAD|WHITEWOOD))?|.*)$'}
+  town: {field: legal_description, pattern: '^(?:.*AKA/ .*? (SPFH|DWD|LEAD|WHITEWOOD)|.*)$'}
+map_fields:
+  city: {field: town, values: {SPFH: SPEARFISH, DWD: DEADWOOD, LEAD: LEAD, WHITEWOOD: WHITEWOOD}}
+listed_on: listed_on
+list_date: "2026-12-07"
+date_field: listed_on
+uid: [parcel_no]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Lawrence County delinquent property tax
+amount: amount_due
+property_address: {line1: street, city: city, state_const: SD}
+parties:
+  - {role: debtor, name: owner, split: ";", cut_at: ["C/O ", " (CD)"]}
+  - {role: creditor, const: Lawrence County Treasurer, person_names: false}
+parcel: {kind: pin, field: parcel_no, county_fips: "46081", match: "[0-9]{5}-[0-9]{5}-[0-9]{3}-[0-9]{2}"}
+extra_pii: [owner, legal_description, street]
+terms:
+  url: https://lawrence.sd.us/DocumentCenter/View/2331/DELINQUENT-TAX-LIST-2025-PAYABLE-2026
+  summary: "Lawrence County SD Treasurer's delinquent tax list, a free workbook in the county site's document center; no login, CAPTCHA or fee; no reuse restriction in the file. robots.txt names ClaudeBot only in a group that bars search, calendar, map and admin pages, not the documents."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free

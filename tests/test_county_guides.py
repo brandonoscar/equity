@@ -1166,6 +1166,115 @@ def test_a_release_by_lot_or_street_is_held_to_the_same_land(tmp_path: Path, con
     assert "  1 links to an earlier paper left out: on other land" in said
 
 
+def test_land_the_guide_cannot_read_keeps_a_release_from_ending_the_loan(
+    tmp_path: Path, config: Path
+) -> None:
+    """The loan is on more than the lot the rules read. A release that prints the same words, or
+    names no land, is of the whole loan; one that prints only the lot may not be. Where a column
+    holds the parcel numbers, the text beside it says nothing about more land."""
+    lot = {**LOT, "document": {"split": "; ?", "skip": "ACRES|OR ",
+                               "pattern": r"^(?P<plat>ELM|OAK) LOTS? (?P<lot>\d+)"}}  # fmt: skip
+    lake = tmp_path / "lake"
+    _roll(lake, [_parcel("1"), _parcel("2")])
+    _part(lake, REC, "instrument", [
+        _doc("acres", "Elm lot 1; 40 acres sec 24", "MORTGAGE", "2020-01-01", "50/7"),
+        _doc("odd", "Elm lot 1; pt of lot 2", "MORTGAGE", "2020-01-01", "50/8"),
+        _doc("list", "Elm lots 1 thru 40", "MORTGAGE", "2020-01-01", "50/9"),
+        _doc("column", "Oak estates 7", "MORTGAGE", "2020-01-01", "60/1"),
+        _doc("r1", "OR 50/7; Elm lot 1", "RELEASE"), _doc("r2", "OR 50/8; Elm lot 1", "RELEASE"),
+        _doc("r3", "OR 50/9; Elm lot 1", "RELEASE"), _doc("r4", "OR 60/1", "RELEASE"),
+        _doc("same", "OR 50/7; 40 acres sec 24; Elm lot 1", "RELEASE"),
+        _doc("same_list", "OR 50/9; Elm lots 1 thru 40", "RELEASE"),
+        _doc("no_land", "OR 50/8", "RELEASE")])  # fmt: skip
+    _part(lake, REC, "instrument_parcel", [
+        {"instrument_uid": u, "parcel_uid": "99001-1", "method": "x", "superseded_at": None}
+        for u in ("column", "r4")])  # fmt: skip
+    _write_guide(config, [{"id": "stored", "kind": "stored"}, lot], citations=PAGES, measured={
+        "ties": {}, "citations": {"page": dict.fromkeys(ACTS, PASSED)}})  # fmt: skip
+    said = _run(lake)
+    assert [r[0] for r in _links(lake, "instrument_ref")] == ["no_land", "r4", "same", "same_list"]
+    assert "  3 links to an earlier paper left out: for less land than the loan" in said
+
+
+def test_part_of_a_parcel_is_a_part_wherever_it_is_printed(tmp_path: Path, config: Path) -> None:
+    lake = tmp_path / "lake"
+    _roll(lake, [_parcel("1")])
+    _part(lake, REC, "instrument", [
+        _doc("loan", "Parcel: 1", "MORTGAGE", "2020-01-01", "50/7"),
+        _doc("strip", "OR 50/7 Parcel: 1 P/O Parcel: 1", "RELEASE")])  # fmt: skip
+    _pages(config)
+    assert "  1 links to an earlier paper left out: for less land than the loan" in _run(lake)
+    assert _links(lake, "instrument_ref") == []
+
+
+@pytest.mark.parametrize(("printed", "listed", "tied"), [
+    ("12 N MAIN ST", "12 S MAIN ST", False), ("12 MAIN ST NE", "12 SW MAIN ST", False),
+    ("12 NORTH MAIN ST", "12 N MAIN ST", True), ("12 MAIN ST", "12 S MAIN ST", True),
+    ("12 E MAIN ST", "12 MAIN ST", True), ("12 N MAIN ST NE", "12 MAIN ST NE", True)])  # fmt: skip
+def test_a_key_without_the_direction_does_not_tie_the_other_side_of_town(
+    tmp_path: Path, config: Path, printed: str, listed: str, tied: bool
+) -> None:
+    """The key leaves the direction out, because one side often does. The label says that no parcel
+    number was printed."""
+    steps = {"n": ["street", {"replace": {"pattern": r"\b(?:[NS][EW]?|[EW])\b ?", "with": ""}},
+                   {"replace": {"pattern": " $", "with": ""}}]}  # fmt: skip
+    rule = {"id": "street", "kind": "number", "document": {"pattern": "(?P<n>.+)", "steps": steps},
+            "roll": {"fields": {"n": {"from": "situs_line1", "steps": steps["n"]}}}}  # fmt: skip
+    lake = tmp_path / "lake"
+    _roll(lake, [_parcel("1", street=listed)])
+    _part(lake, REC, "instrument", [_doc("a", printed)])
+    _write_guide(config, [rule], measured={"ties": {"street": {"DEED": PASSED}}})
+    _run(lake)
+    assert _links(lake) == ([("a", "99001-1", "index_parcel_id")] if tied else [])
+    if tied:
+        out = lake / REC / "instrument_parcel" / cg.FILE
+        ((said,),) = duckdb.connect().execute(f"SELECT evidence FROM '{out}'").fetchall()
+        assert json.loads(said)["label"] == "linked by rule"
+
+
+def test_a_large_part_is_read_in_all_its_pieces(tmp_path: Path, config: Path) -> None:
+    """lake.export_part cuts a large file in pieces, each table where it needs to: a missing piece
+    stops the county, and names are joined over the pieces."""
+    lake = tmp_path / "lake"
+    _roll(lake, [_parcel("1", street="5 OAK ST"), _parcel("2", street="5 OAK ST")])
+    _part(lake, REC, "instrument", [
+        _doc("a", "5 OAK ST"), _doc("loan", "x", "MORTGAGE", "2020-01-01", "50/7"),
+        _doc("other", "OR 50/7", "RELEASE")])  # fmt: skip
+    _people(lake, [("loan", "borrower", "TESTOWNER, ANNA MAY"),
+                   ("other", "borrower", "OTHERTEST, PETER LEE")])  # fmt: skip
+
+    def cut(table: Path) -> Path:
+        whole, first, second = (table / f"00001{x}.parquet" for x in ("", ".tmp", "_1"))
+        for to, half in ((first, "LIMIT 1"), (second, "OFFSET 1")):
+            duckdb.connect().execute(
+                f"COPY (FROM '{whole}' {half}) TO '{to}' (FORMAT parquet)")  # fmt: skip
+        first.replace(whole)
+        return second
+
+    cut(lake / REC / "party")
+    piece = cut(lake / ROLL / "parcel")
+    ties = {"street": {"DEED": PASSED}}
+    tested = {**PASSED, "checks": {"same_name": {"right": cg.ENOUGH, "of": cg.ENOUGH}}}
+    street = {**STREET, "document": {"pattern": r"(?P<n>\d+ OAK ST)"}}
+    _write_guide(config, [street], citations=PAGES, measured={
+        "ties": ties, "citations": {"page": dict.fromkeys(ACTS, tested)}})  # fmt: skip
+    assert "  1 links to an earlier paper left out: of other people" in _run(lake)
+    assert _links(lake) == []  # two parcels share the address
+    piece.unlink()
+    assert any("NOT RUN" in line and "parcel/00001" in line for line in _run(lake))
+    assert _links(lake) == []
+
+
+def test_a_run_says_how_many_links_there_were(tmp_path: Path, config: Path) -> None:
+    lake = tmp_path / "lake"
+    _part(lake, REC, "instrument", [_doc("a", "Parcel: 1"), _doc("b", "Parcel: 2")])
+    _write_guide(config, [NUMBER], measured={"ties": {"printed": {"DEED": PASSED}}})
+    for listed in (["1", "2"], ["1"]):
+        _roll(lake, [_parcel(no) for no in listed])
+        said = _run(lake)
+    assert "  instrument_parcel: 2 links before this run, 1 now" in said
+
+
 def test_only_the_parcel_that_is_split_is_marked_a_part(tmp_path: Path, config: Path) -> None:
     lake = tmp_path / "lake"
     _roll(lake, [_parcel("1"), _parcel("2")])

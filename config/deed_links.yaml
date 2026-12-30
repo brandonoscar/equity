@@ -173,8 +173,8 @@ recorders:
   ny.westchester.clerk_index:
     parcels: ny.statewide.parcels
     doc_types: [DEED]
-    number: '([0-9]{5})([0-9]{4})'    # the clerk's control number '572833357'
-    roll_book: '([0-9]{5})'           # the state roll's book '57283', page '3357'
+    number: '([0-9]{5})([0-9]{4})'    # the clerk's control number '999990123'
+    roll_book: '([0-9]{5})'           # the state roll's book '99999', page '0123'
   oh.meigs.recorder_index:
     parcels: oh.meigs.parcels
     doc_types: [DEED]

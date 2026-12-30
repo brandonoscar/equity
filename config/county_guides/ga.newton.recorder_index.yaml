@@ -257,8 +257,8 @@ not_possible:                        # counts over every file, 2016-12-12 to 202
 
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
-  'on': 2026-12-29
-  rules: 3256350249
+  'on': 2026-12-30
+  rules: 4113039213
   half: held
   files: 20
   documents: 120143
@@ -276,7 +276,7 @@ measured:
         no_single_fit: 62
         checks:
           owner: {right: 538, of: 539, unknown: 179, chance: 0.0}
-          printed_street: {right: 2124, of: 2143, unknown: 7659, chance: 0.0}
+          printed_street: {right: 2122, of: 2141, unknown: 7661, chance: 0.0}
         verdict: links
       AFFIDAVIT:
         documents: 1921
@@ -351,7 +351,7 @@ measured:
         no_single_fit: 0
         checks:
           owner: {right: 3, of: 4, chance: 0.0}
-          printed_street: {right: 62, of: 63, unknown: 1410, chance: 0.0}
+          printed_street: {right: 61, of: 62, unknown: 1411, chance: 0.0}
         verdict: links
         tested_on: [RELEASE]
       AFFIDAVIT:
@@ -425,31 +425,31 @@ measured:
       RELEASE:
         documents: 36015
         printed: 13506
-        one_parcel: 12654
+        one_parcel: 12642
         more_parcels: 10
-        no_single_fit: 67
+        no_single_fit: 79
         checks:
-          printed_number: {right: 192, of: 194, unknown: 12460, chance: 0.0}
+          printed_number: {right: 192, of: 194, unknown: 12448, chance: 0.0}
         verdict: links
       MORTGAGE:
         documents: 24900
         printed: 11271
-        one_parcel: 10539
+        one_parcel: 10521
         more_parcels: 14
-        no_single_fit: 39
+        no_single_fit: 57
         checks:
-          owner: {right: 469, of: 471, unknown: 48, chance: 0.0}
+          owner: {right: 468, of: 470, unknown: 48, chance: 0.0007}
         verdict: links
       DEED:
         documents: 24052
         printed: 5796
-        one_parcel: 5329
-        more_parcels: 13
-        no_single_fit: 36
+        one_parcel: 5323
+        more_parcels: 12
+        no_single_fit: 43
         checks:
-          owner: {right: 200, of: 200, unknown: 80, chance: 0.0}
-          deed: {right: 2165, of: 2186, unknown: 3143, chance: 0.0}
-          list_deed: {right: 2124, of: 2143, unknown: 3186, chance: 0.0}
+          owner: {right: 198, of: 198, unknown: 80, chance: 0.0}
+          deed: {right: 2163, of: 2184, unknown: 3139, chance: 0.0}
+          list_deed: {right: 2122, of: 2141, unknown: 3182, chance: 0.0}
         verdict: links
       EXECUTION:
         documents: 14304
@@ -472,12 +472,12 @@ measured:
       STATUTORY_LIEN:
         documents: 3568
         printed: 1075
-        one_parcel: 1035
+        one_parcel: 1034
         more_parcels: 0
-        no_single_fit: 1
+        no_single_fit: 2
         checks:
           owner: {right: 55, of: 55, unknown: 7, chance: 0.0}
-          printed_number: {right: 62, of: 63, unknown: 972, chance: 0.0}
+          printed_number: {right: 61, of: 62, unknown: 972, chance: 0.0}
         verdict: possible
       AFFIDAVIT:
         documents: 1921
@@ -491,17 +491,17 @@ measured:
       POWER_OF_ATTORNEY:
         documents: 1401
         printed: 373
-        one_parcel: 356
+        one_parcel: 355
         more_parcels: 1
-        no_single_fit: 2
+        no_single_fit: 3
         checks: {}
         verdict: possible
       EASEMENT:
         documents: 1205
         printed: 433
-        one_parcel: 369
+        one_parcel: 368
         more_parcels: 1
-        no_single_fit: 9
+        no_single_fit: 10
         checks: {}
         verdict: possible
       RESTRICTIVE_COVENANT:
@@ -567,7 +567,7 @@ measured:
         no_single_fit: 15
         checks:
           printed_number: {right: 35, of: 35, unknown: 919, chance: 0.0}
-          printed_street: {right: 298, of: 300, unknown: 654, chance: 0.0}
+          printed_street: {right: 297, of: 299, unknown: 655, chance: 0.0}
         verdict: links
       MORTGAGE:
         documents: 24900
@@ -577,19 +577,19 @@ measured:
         no_single_fit: 166
         checks:
           owner: {right: 629, of: 632, unknown: 35, chance: 0.0}
-          printed_street: {right: 5282, of: 5296, unknown: 8030, chance: 0.0}
+          printed_street: {right: 5277, of: 5291, unknown: 8035, chance: 0.0}
         verdict: links
       DEED:
         documents: 24052
         printed: 14535
-        one_parcel: 8356
+        one_parcel: 8355
         more_parcels: 0
         no_single_fit: 106
         checks:
           owner: {right: 222, of: 223, unknown: 74, chance: 0.0}
-          deed: {right: 2170, of: 2213, unknown: 6143, chance: 0.0}
-          list_deed: {right: 2166, of: 2208, unknown: 6148, chance: 0.0}
-          printed_street: {right: 1780, of: 1792, unknown: 6564, chance: 0.0}
+          deed: {right: 2169, of: 2212, unknown: 6143, chance: 0.0}
+          list_deed: {right: 2165, of: 2207, unknown: 6148, chance: 0.0}
+          printed_street: {right: 1778, of: 1790, unknown: 6565, chance: 0.0}
         verdict: links
       EXECUTION:
         documents: 14304
@@ -640,7 +640,7 @@ measured:
         more_parcels: 0
         no_single_fit: 5
         checks:
-          printed_street: {right: 126, of: 127, unknown: 246, chance: 0.0}
+          printed_street: {right: 125, of: 126, unknown: 247, chance: 0.0}
         verdict: possible
       EASEMENT:
         documents: 1205
@@ -852,7 +852,7 @@ measured:
         no_single_fit: 15
         checks:
           printed_number: {right: 35, of: 35, unknown: 925, chance: 0.0}
-          printed_street: {right: 298, of: 300, unknown: 660, chance: 0.0}
+          printed_street: {right: 297, of: 299, unknown: 661, chance: 0.0}
         verdict: links
       MORTGAGE:
         documents: 24900
@@ -862,19 +862,19 @@ measured:
         no_single_fit: 167
         checks:
           owner: {right: 629, of: 632, unknown: 36, chance: 0.0}
-          printed_street: {right: 5282, of: 5296, unknown: 8160, chance: 0.0}
+          printed_street: {right: 5277, of: 5291, unknown: 8165, chance: 0.0}
         verdict: links
       DEED:
         documents: 24052
         printed: 15840
-        one_parcel: 8518
+        one_parcel: 8517
         more_parcels: 351
         no_single_fit: 109
         checks:
           owner: {right: 222, of: 223, unknown: 78, chance: 0.0}
-          deed: {right: 2214, of: 2283, unknown: 6235, chance: 0.0001}
-          list_deed: {right: 2184, of: 2246, unknown: 6272, chance: 0.0}
-          printed_street: {right: 1780, of: 1792, unknown: 6726, chance: 0.0}
+          deed: {right: 2213, of: 2282, unknown: 6235, chance: 0.0}
+          list_deed: {right: 2183, of: 2245, unknown: 6272, chance: 0.0}
+          printed_street: {right: 1778, of: 1790, unknown: 6727, chance: 0.0}
         verdict: links
       EXECUTION:
         documents: 14304
@@ -925,7 +925,7 @@ measured:
         more_parcels: 5
         no_single_fit: 5
         checks:
-          printed_street: {right: 126, of: 127, unknown: 248, chance: 0.0}
+          printed_street: {right: 125, of: 126, unknown: 249, chance: 0.0}
         verdict: possible
       EASEMENT:
         documents: 1205
@@ -995,15 +995,15 @@ measured:
       RELEASE:
         documents: 36015
         printed: 35852
-        one_parcel: 13111
+        one_parcel: 13107
         more_parcels: 113
         no_single_fit: 0
         checks:
-          printed_number: {right: 3410, of: 3425, unknown: 9686, chance: 0.0}
-          printed_street: {right: 5264, of: 5294, unknown: 7817, chance: 0.0}
-          same_lot: {right: 674, of: 679, unknown: 12432, chance: 0.0}
-          lot_in_number: {right: 229, of: 233, unknown: 12878, chance: 0.0}
-          same_lot_several: {right: 679, of: 684, unknown: 12427, chance: 0.0}
+          printed_number: {right: 3410, of: 3425, unknown: 9682, chance: 0.0}
+          printed_street: {right: 5256, of: 5286, unknown: 7821, chance: 0.0}
+          same_lot: {right: 674, of: 679, unknown: 12428, chance: 0.0}
+          lot_in_number: {right: 229, of: 233, unknown: 12874, chance: 0.0}
+          same_lot_several: {right: 679, of: 684, unknown: 12423, chance: 0.0}
         verdict: links
       ASSIGNMENT:
         documents: 6990
@@ -1021,9 +1021,9 @@ measured:
   alone:
     printed_number:
       owner: {right: 12, of: 13}
-      printed_street: {right: 332, of: 337}
+      printed_street: {right: 331, of: 336}
     printed_street:
-      owner: {right: 469, of: 471}
+      owner: {right: 468, of: 470}
     same_lot:
       owner: {right: 364, of: 365}
     lot_in_number:
@@ -1037,15 +1037,15 @@ measured:
     lot_in_number: {right: 0, of: 0, verdict: possible}
     same_lot_several: {right: 0, of: 0, verdict: possible}
   first_rule:
-    RELEASE: {documents: 36015, tied: 21347, cited_paper: 4166, lot_in_number: 88, printed_number: 3978, printed_street: 12470, same_lot: 632, same_lot_several: 13}
-    MORTGAGE: {documents: 24900, tied: 19689, lot_in_number: 769, printed_street: 10553, same_lot: 8026, same_lot_several: 341}
-    DEED: {documents: 24052, tied: 19060, list_deed: 10153, lot_in_number: 322, printed_street: 3153, same_lot: 5045, same_lot_several: 387}
+    RELEASE: {documents: 36015, tied: 21339, cited_paper: 4169, lot_in_number: 88, printed_number: 3978, printed_street: 12458, same_lot: 633, same_lot_several: 13}
+    MORTGAGE: {documents: 24900, tied: 19676, lot_in_number: 769, printed_street: 10535, same_lot: 8031, same_lot_several: 341}
+    DEED: {documents: 24052, tied: 19056, list_deed: 10153, lot_in_number: 322, printed_street: 3148, same_lot: 5046, same_lot_several: 387}
     EXECUTION: {documents: 14304, tied: 2225, lot_in_number: 10, printed_number: 2017, printed_street: 2, same_lot: 196}
     ASSIGNMENT: {documents: 6990, tied: 4379, cited_paper: 1418, lot_in_number: 54, printed_street: 2485, same_lot: 357, same_lot_several: 65}
     STATUTORY_LIEN: {documents: 3568, tied: 2737, lot_in_number: 10, printed_number: 1473, printed_street: 972, same_lot: 281, same_lot_several: 1}
     AFFIDAVIT: {documents: 1921, tied: 932, list_deed: 22, lot_in_number: 21, printed_number: 1, printed_street: 595, same_lot: 275, same_lot_several: 18}
-    POWER_OF_ATTORNEY: {documents: 1401, tied: 618, lot_in_number: 8, printed_street: 357, same_lot: 246, same_lot_several: 7}
-    EASEMENT: {documents: 1205, tied: 382, printed_street: 370, same_lot: 8, same_lot_several: 4}
+    POWER_OF_ATTORNEY: {documents: 1401, tied: 618, lot_in_number: 8, printed_street: 356, same_lot: 247, same_lot_several: 7}
+    EASEMENT: {documents: 1205, tied: 381, printed_street: 369, same_lot: 8, same_lot_several: 4}
     RESTRICTIVE_COVENANT: {documents: 737, tied: 568, printed_number: 521, printed_street: 39, same_lot: 2, same_lot_several: 6}
     MECHANICS_LIEN: {documents: 615, tied: 432, lot_in_number: 15, printed_number: 154, printed_street: 176, same_lot: 80, same_lot_several: 7}
     TAX_LIEN_FEDERAL: {documents: 596, tied: 3, lot_in_number: 1, printed_street: 2}

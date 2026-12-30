@@ -199,8 +199,8 @@ not_possible:
 
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
-  'on': 2026-12-29
-  rules: 4218965300
+  'on': 2026-12-30
+  rules: 1335009139
   half: held
   files: 58
   documents: 15494
@@ -242,7 +242,7 @@ measured:
           owner: {right: 2526, of: 2533, unknown: 671, chance: 0.0001}
           street_in_hundred: {right: 2775, of: 2798, unknown: 3505, chance: 0.0}
           street_alone: {right: 1314, of: 1327, unknown: 4976, chance: 0.0}
-          street_loose: {right: 4002, of: 4040, unknown: 2263, chance: 0.0}
+          street_loose: {right: 4001, of: 4037, unknown: 2266, chance: 0.0}
         verdict: links
       ASSIGNMENT:
         documents: 857
@@ -443,31 +443,31 @@ measured:
       MORTGAGE:
         documents: 4509
         printed: 4323
-        one_parcel: 3909
-        more_parcels: 40
-        no_single_fit: 199
+        one_parcel: 3907
+        more_parcels: 39
+        no_single_fit: 202
         checks:
           owner: {right: 3500, of: 3520, unknown: 397, chance: 0.0}
-          printed_number: {right: 11, of: 12, unknown: 8527, chance: 0.0}
+          printed_number: {right: 11, of: 12, unknown: 8525, chance: 0.0}
         verdict: links
       RELEASE:
         documents: 4817
         printed: 4619
-        one_parcel: 4102
+        one_parcel: 4101
         more_parcels: 24
-        no_single_fit: 228
+        no_single_fit: 229
         checks:
-          printed_number: {right: 1, of: 1, unknown: 7973, chance: 0.0}
+          printed_number: {right: 1, of: 1, unknown: 7970, chance: 0.0}
         verdict: possible
       DEED:
         documents: 3098
         printed: 2056
-        one_parcel: 1825
+        one_parcel: 1824
         more_parcels: 20
-        no_single_fit: 125
+        no_single_fit: 126
         checks:
-          owner: {right: 1608, of: 1621, unknown: 456, chance: 0.0}
-          printed_number: {right: 4002, of: 4040, unknown: 208, chance: 0.0}
+          owner: {right: 1608, of: 1620, unknown: 455, chance: 0.0}
+          printed_number: {right: 4001, of: 4037, unknown: 208, chance: 0.0}
         verdict: links
       ASSIGNMENT:
         documents: 857
@@ -636,8 +636,8 @@ measured:
     street_loose: {right: 0, of: 0, verdict: links}
     same_lot: {right: 0, of: 0, verdict: possible}
   first_rule:
-    MORTGAGE: {documents: 4509, tied: 4181, printed_number: 26, same_lot: 58, street_alone: 1122, street_in_hundred: 2878, street_loose: 97}
-    RELEASE: {documents: 4817, tied: 4285, cited_loan: 1, printed_number: 2, street_alone: 4207, street_in_hundred: 3, street_loose: 72}
+    MORTGAGE: {documents: 4509, tied: 4180, printed_number: 26, same_lot: 58, street_alone: 1122, street_in_hundred: 2878, street_loose: 96}
+    RELEASE: {documents: 4817, tied: 4284, cited_loan: 1, printed_number: 2, street_alone: 4207, street_in_hundred: 3, street_loose: 71}
     DEED: {documents: 3098, tied: 2864, printed_number: 2846, same_lot: 2, street_alone: 3, street_in_hundred: 13}
     ASSIGNMENT: {documents: 857, tied: 566, cited_loan: 6, printed_number: 3, same_lot: 2, street_alone: 473, street_in_hundred: 72, street_loose: 10}
     FIXTURE_FILING: {documents: 288, tied: 0}

@@ -1,7 +1,7 @@
-# How McLennan County, TX prints the land on a recorded document. Format: docs/county_guides.md. The numbers in the examples are made up.
-#   Subdivision: OAK PARK ADDITION PART ONE Lot: 12 Block: 3 1200 N 99TH STREET     lot and street, on most deeds of trust
-#   Survey Name: (NAME) Acres: 5.139 12000 COUNTY LINE RD, MOODY                   acres in a survey and street
-#   1200 N 99TH STREET, WOODWAY                                                     the street alone, on many releases
+# How McLennan County, TX prints the land on a recorded document. Format: docs/county_guides.md.
+#   Subdivision: OAK PARK ADDITION PART ONE Lot: 0 Block: 0 00 N STREET NAME ST     lot and street, on most deeds of trust
+#   Survey Name: (NAME) Acres: 0.000 00 STREET NAME RD, TOWN                       acres in a survey and street
+#   00 N STREET NAME ST, TOWN                                                        the street alone, on many releases
 # No parcel number is printed. The owner list has a running number, an owner and the street address, and the street is what this guide reads. The town
 # is printed only outside Waco. The county stores the number of the loan that a release, an assignment or a modification acts on.
 # The list of last sales (tx.mclennan.last_sale) has a parcel and a day and no recorder's number, so it ties no document by itself.
@@ -102,8 +102,8 @@ not_possible:
 
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
-  'on': 2026-12-29
-  rules: 2971409881
+  'on': 2026-12-30
+  rules: 2715595728
   half: held
   files: 59
   documents: 10295

@@ -153,11 +153,23 @@ def _current(con: duckdb.DuckDBPyConnection, files: list[str]) -> str:
 
 
 def _absent(src: Path, table: str = "instrument") -> list[str]:
-    """Finished parts with rows of this table whose Parquet is not here (a fresh machine): a run
-    without them would replace the stored links with fewer."""
-    return [m.stem for m in sorted((src / "_parts").glob("*.json"))
-            if json.loads(m.read_text())["counts"].get(table)
-            and not (src / table / f"{m.stem}.parquet").exists()]  # fmt: skip
+    """Finished parts with rows of this table that are not all here (a fresh machine): a run
+    without them would replace the stored links with fewer. A large part is stored in pieces,
+    <part>.parquet, <part>_1.parquet (lake.export_part), and its marker does not say in how
+    many, so the rows are counted."""
+    want = {m.stem: n for m in sorted((src / "_parts").glob("*.json"))
+            if (n := json.loads(m.read_text())["counts"].get(table))}  # fmt: skip
+    here = sorted(p.as_posix() for p in (src / table).glob("*.parquet"))
+    have: dict[str, int] = {}
+    if want and here:
+        with duckdb.connect() as con:
+            for name, n in con.execute(
+                    "SELECT file_name, num_rows FROM parquet_file_metadata(?)", [here]
+            ).fetchall():  # fmt: skip
+                stem = Path(name).stem
+                part = stem if stem in want else re.sub(r"_\d+$", "", stem)
+                have[part] = have.get(part, 0) + n
+    return [part for part, n in want.items() if have.get(part, 0) < n]
 
 
 def links(lake: Path, source_id: str, spec: RecorderSpec) -> list[dict[str, Any]]:
@@ -331,14 +343,18 @@ def write_batches(batches: Iterable[list[dict[str, Any]]], src: Path, table: str
 def count_links(src: Path, table: str) -> None:
     """A finished build's _counts.json counts the rows of the link builders' files (deed_links,
     equity.mortgage_links, equity.county_guides, equity.ref_links) with its own parts'. Without the
-    parts' markers here (pull-parts alone does not bring them) nothing says what the build holds:
-    left as it is."""
+    parts' markers here (pull-parts alone does not bring them) nothing says how many rows of a
+    counted table are the build's own: left as it is. A large part is stored in pieces,
+    <part>.parquet, <part>_1.parquet (lake.export_part), which its marker counts already."""
     counts_path, markers = src / "_counts.json", list((src / "_parts").glob("*.json"))
-    if not (counts_path.exists() and markers):
+    if not counts_path.exists():
         return
     counts, parts = json.loads(counts_path.read_text()), {m.stem for m in markers}
+    if not markers and table in counts:
+        return
     counts[table] = sum(json.loads(m.read_text())["counts"].get(table, 0) for m in markers) + sum(
-        _rows(p) for p in (src / table).glob("*_*.parquet") if p.stem not in parts)  # fmt: skip
+        _rows(p) for p in (src / table).glob("*_*.parquet")
+        if p.stem not in parts and re.sub(r"_\d+$", "", p.stem) not in parts)  # fmt: skip
     if not counts[table]:
         del counts[table]
     counts_path.write_text(json.dumps(counts, indent=2, sort_keys=True))
