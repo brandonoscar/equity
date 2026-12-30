@@ -10,7 +10,8 @@ from __future__ import annotations
 
 import re
 from collections.abc import Iterable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from dataclasses import field as made
 from datetime import date
 from functools import cache
 from pathlib import Path
@@ -27,6 +28,13 @@ class OwnerDate:
     as_of: str  # YYYY-MM-DD, or YYYY-MM where only the month is known
     basis: str  # what in the source says so
     checked_on: date
+    # county FIPS -> the as_of of its older part of a statewide list
+    counties: Mapping[str, str] = made(default_factory=dict)
+
+    def at(self, county: str | None) -> OwnerDate:
+        """The date of one county's part of a statewide list."""
+        older = self.counties.get(county or "")
+        return self if older is None else replace(self, as_of=older)
 
     @property
     def first_day(self) -> date:
@@ -42,7 +50,7 @@ class OwnerDate:
 
 def _entry(source_id: str, d: Any) -> OwnerDate:
     where = f"{CONFIG}: {source_id}"
-    if not isinstance(d, dict) or set(d) != set(KEYS):
+    if not isinstance(d, dict) or set(d) - {"counties"} != set(KEYS):
         raise ValueError(f"{where}: must have {', '.join(KEYS)} and nothing else")
     as_of, basis, checked_on = (d[k] for k in KEYS)
     text = as_of.isoformat() if isinstance(as_of, date) else as_of  # YAML reads a full date
@@ -59,7 +67,12 @@ def _entry(source_id: str, d: Any) -> OwnerDate:
         raise ValueError(f"{where}: as_of {text} is not a date") from e
     if first > checked_on:
         raise ValueError(f"{where}: as_of {text} is after checked_on {checked_on}")
-    return out
+    counties = d.get("counties", {})
+    if not isinstance(counties, dict) or not all(
+            re.fullmatch(r"\d{5}", str(c)) and type(day) is date and day < first
+            for c, day in counties.items()):  # fmt: skip
+        raise ValueError(f"{where}: counties must give a county's five digits a day before as_of")
+    return replace(out, counties={str(c): day.isoformat() for c, day in counties.items()})
 
 
 def parse(data: Mapping[str, Any]) -> dict[str, OwnerDate]:
@@ -72,15 +85,17 @@ def load(config_dir: Path | None = None) -> dict[str, OwnerDate]:
     return parse(_load(CONFIG, config_dir))
 
 
-def owners_as_of(source_id: str) -> OwnerDate | None:
-    """The own date of a source's owner list; None for a source that is not in the file."""
-    return load().get(source_id)
+def owners_as_of(source_id: str, county: str | None = None) -> OwnerDate | None:
+    """The own date of a source's owner list, or of one county's part of it; None for a source
+    that is not in the file."""
+    d = load().get(source_id)
+    return d and d.at(county)
 
 
-def field(source_id: str) -> dict[str, str]:
+def field(source_id: str, county: str | None = None) -> dict[str, str]:
     """{"owners_as_of": "2023-07"} to stand beside observed_on in an owner row; {} for a source
     that is not in the file, so its rows stay as they are."""
-    d = owners_as_of(source_id)
+    d = owners_as_of(source_id, county)
     return {} if d is None else {"owners_as_of": d.as_of}
 
 
@@ -92,7 +107,7 @@ def gaps(parcel_uid: str, owners: Iterable[Mapping[str, Any]]) -> list[str]:
         read[str(o["ref"]).split(":", 1)[0]] = o["observed_on"]
     out = []
     for source_id, on in sorted(read.items()):
-        if (d := owners_as_of(source_id)) is not None:
+        if (d := owners_as_of(source_id, parcel_uid[:5])) is not None:
             out.append(f"owners of {parcel_uid} after {d.as_of}: {source_id}, read "
                        f"{on or 'date not known'}, lists {d.label(on)}")  # fmt: skip
     return out

@@ -88,6 +88,16 @@ def test_a_line_must_have_the_three_keys(entry: Any) -> None:
         owner_dates.parse({LIST: entry})
 
 
+def test_a_county_whose_part_of_the_list_is_older() -> None:
+    entry = {**GOOD, "counties": {"99001": date(2023, 1, 4)}}
+    d = owner_dates.parse({LIST: entry})[LIST]
+    assert (d.at("99001").as_of, d.at("99003").as_of, d.at(None).as_of) == (
+        "2023-01-04", "2023-07", "2023-07")  # fmt: skip
+    for bad in ({"99001": date(2023, 8, 1)}, {"9901": date(2023, 1, 4)}, {"99001": "2023"}, 5):
+        with pytest.raises(ValueError, match="counties must give"):
+            owner_dates.parse({LIST: {**GOOD, "counties": bad}})
+
+
 def test_load_reads_a_config_folder(tmp_path: Path) -> None:
     f = tmp_path / owner_dates.CONFIG
     f.write_text(yaml.safe_dump({LIST: GOOD}))
