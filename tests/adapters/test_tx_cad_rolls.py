@@ -322,8 +322,8 @@ def test_harris_owner_lines() -> None:
         return {"ln_num": str(n), "name": name, "pct_own": pct}
 
     assert harris_cad.owner_names([line(2, "REVOCABLE LIVING TRUST", "0.0000"),
-                                   line(1, "MICHAEL TRAN & JULIE T TRAN", "1.0000")]) == [
-        "MICHAEL TRAN & JULIE T TRAN REVOCABLE LIVING TRUST"]  # fmt: skip
+                                   line(1, "BOB TESTOWNER & ANN T TESTOWNER", "1.0000")]) == [
+        "BOB TESTOWNER & ANN T TESTOWNER REVOCABLE LIVING TRUST"]  # fmt: skip
     assert harris_cad.owner_names([line(1, "COUNTY OF HARRIS", "1.0000"),
                                    line(2, "PARCEL 59 (US 59 N)", "0.0000")]) == [
         "COUNTY OF HARRIS"]  # fmt: skip
@@ -361,8 +361,8 @@ def _dallas_fake() -> _Fake:
             "PROPERTY_ZIPCODE": "750190000", "EXCLUDE_OWNER": "N"}  # fmt: skip
     info = [
         {**base, "ACCOUNT_NUM": "00000100000000000", "DIVISION_CD": "RES",
-         "OWNER_NAME1": "MARTINEZ ANA &", "OWNER_ADDRESS_LINE1": "LOPEZ BEN",
-         "OWNER_ADDRESS_LINE2": "1511 TRINITY VIEW ST",
+         "OWNER_NAME1": "TESTOWNER ANN &", "OWNER_ADDRESS_LINE1": "LOPEZ BEN",
+         "OWNER_ADDRESS_LINE2": "100 TEST VIEW ST",
          "LEGAL4": "INT202400011023 DD01172024 CO-DC"},
         {**base, "ACCOUNT_NUM": "00000200000000000", "DIVISION_CD": "RES",
          "EXCLUDE_OWNER": "Y", "OWNER_CITY": "", "OWNER_STATE": "", "OWNER_ZIPCODE": "",
@@ -377,7 +377,7 @@ def _dallas_fake() -> _Fake:
     multi = [{"ACCOUNT_NUM": "00000100000000000", "OWNER_SEQ_NUM": "2", "OWNER_NAME": "LOPEZ BEN",
               "OWNERSHIP_PCT": "50.00"},
              {"ACCOUNT_NUM": "00000100000000000", "OWNER_SEQ_NUM": "1",
-              "OWNER_NAME": "MARTINEZ ANA &", "OWNERSHIP_PCT": "50.00"}]  # fmt: skip
+              "OWNER_NAME": "TESTOWNER ANN &", "OWNERSHIP_PCT": "50.00"}]  # fmt: skip
     klass = [{"ACCOUNT_NUM": a, "DIVISION_CD": d, "SPTD_CODE": c} for a, d, c in (
         ("00000100000000000", "RES", "A11"), ("00000200000000000", "RES", "A11"),
         ("99200225200059250", "BPP", "L10"), ("00000300000000000", "COM", "F10"))]  # fmt: skip
@@ -422,10 +422,10 @@ def test_dallas_reads_current_owners_and_certified_values(
     assert snap == [("48113-00000100000000000", 1), ("48113-00000100000000000", 2),
                     ("48113-00000300000000000", 1)]  # 00000200...: EXCLUDE_OWNER  # fmt: skip
     parties = {p["raw_name"]: p for p in _rows(out, "party")}
-    assert set(parties) == {"MARTINEZ ANA &", "LOPEZ BEN", "STRIP MALL LP"}
+    assert set(parties) == {"TESTOWNER ANN &", "LOPEZ BEN", "STRIP MALL LP"}
     addrs = {x["address_id"]: x for x in _rows(out, "address")}
     home = addrs[parties["LOPEZ BEN"]["address_id"]]
-    assert (home["line1"], home["state"], home["zip5"]) == ("1511 TRINITY VIEW ST", "TX", "75201")
+    assert (home["line1"], home["state"], home["zip5"]) == ("100 TEST VIEW ST", "TX", "75201")
     mall = addrs[parties["STRIP MALL LP"]["address_id"]]
     assert (mall["line1"], mall["state"]) == ("PO BOX 4900", "AZ")
     assess = {r["parcel_uid"]: r for r in _rows(out, "parcel_assessment")}
@@ -455,7 +455,7 @@ def test_dallas_legal4_deeds_and_mailing_street() -> None:
     )
     assert dallas_cad.legal4_deed("PROB 123", 2026) is None
     assert dallas_cad.legal4_deed("INT202400011023 DD13452024 CO-DC", 2026) is None  # no date
-    assert dallas_cad.mailing_street(["DANA SMITH", "1511 TRINITY VIEW ST", "", ""]) == (
-        "1511 TRINITY VIEW ST"
+    assert dallas_cad.mailing_street(["DANA SMITH", "100 TEST VIEW ST", "", ""]) == (
+        "100 TEST VIEW ST"
     )
     assert dallas_cad.mailing_street(["C/O ACME", "SUITE CENTER"]) == "C/O ACME SUITE CENTER"

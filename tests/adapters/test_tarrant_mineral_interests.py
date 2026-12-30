@@ -32,7 +32,7 @@ def _master(account: str, roll: str, owner: str, land: int, imp: int) -> str:
 
 def test_mineral_accounts_with_a_value_become_owner_records() -> None:
     lines = [
-        _master("00010335366", "03", "OLIVER CHARLES TR", 0, 1799),
+        _master("00010335366", "03", "TESTOWNER BOB TR", 0, 1799),
         _master("00010335367", "03", "NO VALUE LLC", 0, 0),  # not producing
         _master("00000000001", "01", "ANN LEE", 5000, 90000),
     ]  # real property
@@ -51,4 +51,4 @@ def test_mineral_accounts_with_a_value_become_owner_records() -> None:
         2025, Decimal(1799), date(2025, 1, 1))  # fmt: skip
     (snap,) = [r for t, r in out if t == "owner_snapshot"]
     assert snap["observed_on"] == date(2025, 11, 25)
-    assert [r["raw_name"] for t, r in out if t == "party"] == ["OLIVER CHARLES TR"]
+    assert [r["raw_name"] for t, r in out if t == "party"] == ["TESTOWNER BOB TR"]

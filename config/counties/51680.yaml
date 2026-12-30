@@ -11,14 +11,14 @@ min_interval_s: 1.0
 county: {constant: "680"}
 fields:
   parcel_id: Parcel_ID   # '26606003'
-  owner1: Owner1         # 'JORDAN, BRENDA B &'
-  # Owner2 is mixed: a second owner ('HAMLETTE-HALL, TERESA') or a care-of line ('C/O PRIORITY
+  owner1: Owner1         # 'TESTOWNER, ANN B &'
+  # Owner2 is mixed: a second owner ('TESTOWNER-TESTROE, ANN') or a care-of line ('C/O PRIORITY
   # ONE'), so it is not mapped as owner2.
   mail_line1: MailAddr
   mail_city: MailCity
   mail_state: MailStat
   mail_zip: MailZip
-  situs_line1: LocAddr   # '799 LEESVILLE RD'
+  situs_line1: LocAddr   # '100 TEST RD'
   situs_city: LocCity
   situs_state: {const: VA}
   situs_zip: LocZip

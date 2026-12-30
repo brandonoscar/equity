@@ -1,0 +1,99 @@
+# Two people named together on one open debt, or as the only two filers of one bankruptcy in the
+# state's courts, whose two full names are also both owners of one parcel. Two names together are
+# far rarer than one: on 2026-12-27, for joint bankruptcies against co-owners in 10 counties,
+# about 1.4% of matches were estimated wrong, against about 68% for one name alone
+# (docs/unusual_links.md). Names compare as their words of two or more letters, in any order;
+# middle initials that conflict reject the row; same_initials marks the strongest rows. A lead to
+# read against the cited records, never proof that anyone owes.
+name: two_debtors_co_own_parcel
+description: Two people named together on a debt or bankruptcy who co-own a parcel
+over: index
+requires: [instruments, instrument_parties, instrument_refs, names, sources,
+           restricted_sources, judgment_ids, judgment_obligors, cases, case_parties, owners]
+params:
+  state: null
+  debt_types: [JUDGMENT_LIEN, ABSTRACT_OF_JUDGMENT, EXECUTION, TAX_LIEN_STATE, TAX_LIEN_FEDERAL,
+               MECHANICS_LIEN, STATUTORY_LIEN]
+  case_types: [bk]
+  bankruptcy_roles: [debtor]
+sql: |
+  WITH st AS (
+      SELECT source_id FROM sources
+      WHERE state = $state AND source_id NOT IN (SELECT source_id FROM restricted_sources)
+  ), debt AS (
+      SELECT i.source_id || ':' || i.instrument_uid AS debt_ref, 'recorded' AS debt_basis,
+             i.recorded_on AS debt_on, ip.source_id, ip.party_id
+      FROM instruments i JOIN instrument_parties ip
+        ON ip.source_id = i.source_id AND ip.instrument_uid = i.instrument_uid
+      WHERE i.source_id IN (SELECT source_id FROM st) AND ip.role = 'debtor'
+        AND list_contains($debt_types, i.doc_type)
+        AND coalesce(i.doc_type_raw, '') NOT LIKE '%(satisfied)'
+        AND NOT EXISTS (SELECT 1 FROM instrument_refs r WHERE r.source_id = i.source_id
+                        AND r.to_uid = i.instrument_uid
+                        AND r.ref_type IN ('releases', 'satisfies_judgment'))
+      UNION ALL
+      SELECT j.source_id || ':' || j.judgment_uid, 'court', j.entered_on, o.source_id, o.party_id
+      FROM judgment_ids j JOIN judgment_obligors o
+        ON o.source_id = j.source_id AND o.judgment_uid = j.judgment_uid
+      WHERE j.source_id IN (SELECT source_id FROM st)
+  ), debtor AS (
+      SELECT DISTINCT d.debt_ref, d.debt_basis, d.debt_on,
+             d.source_id || ':' || d.party_id AS debtor_ref, n.raw_name AS debtor_name,
+             n.address_id,
+             CASE WHEN coalesce(n.name_flag, '') IN ('placeholder', 'withheld', 'government') THEN NULL
+                WHEN n.party_kind = 'org' AND org_key(n.raw_name) <> ''
+                THEN 'org:' || org_key(n.raw_name)
+                WHEN n.party_kind IS DISTINCT FROM 'org' AND n.name_flag IS NULL
+                     AND len(string_split(n.name_key, ' ')) >= 2
+                THEN 'person:' || n.name_key END AS mkey
+      FROM debt d JOIN names n ON n.source_id = d.source_id AND n.party_id = d.party_id
+  ), together AS (
+      SELECT debt_ref AS record_ref, debt_basis || '_debt' AS basis, debt_on AS record_on,
+             debtor_ref AS ref, debtor_name AS raw_name, split_part(mkey, ':', 2) AS name_key
+      FROM debtor WHERE starts_with(mkey, 'person:')
+      UNION ALL
+      SELECT k.source_id || ':' || k.case_uid, 'joint_bankruptcy', k.filed_on,
+             c.source_id || ':' || c.party_id, n.raw_name, n.name_key
+      FROM cases k JOIN case_parties c ON c.source_id = k.source_id AND c.case_uid = k.case_uid
+      JOIN names n ON n.source_id = c.source_id AND n.party_id = c.party_id
+      WHERE list_contains($case_types, k.case_type) AND starts_with(k.court_id, lower($state))
+        AND k.source_id NOT IN (SELECT source_id FROM restricted_sources)
+        AND list_contains($bankruptcy_roles, c.role) AND n.name_flag IS NULL
+        AND n.party_kind IS DISTINCT FROM 'org'
+  ), t AS (
+      SELECT record_ref, basis, record_on, min(ref) AS ref, min(raw_name) AS raw_name,
+             array_to_string(list_filter(string_split(name_key, ' '), lambda w: length(w) > 1),
+                             ' ') AS full_key,
+             array_to_string(list_filter(string_split(name_key, ' '), lambda w: length(w) = 1),
+                             ' ') AS initials
+      FROM together GROUP BY record_ref, basis, record_on, full_key, initials
+  ), pair AS (
+      SELECT a.record_ref, a.basis, a.record_on, a.full_key AS key_a, b.full_key AS key_b,
+             a.initials AS init_a, b.initials AS init_b, a.ref AS ref_a, b.ref AS ref_b,
+             a.raw_name AS name_a, b.raw_name AS name_b
+      FROM t a JOIN t b ON b.record_ref = a.record_ref AND a.full_key < b.full_key
+      WHERE contains(a.full_key, ' ') AND contains(b.full_key, ' ')
+        AND (a.basis <> 'joint_bankruptcy'
+             OR (SELECT count(*) FROM t c WHERE c.record_ref = a.record_ref) = 2)
+  ), own AS (
+      SELECT DISTINCT o.source_id, o.parcel_uid, o.source_id || ':' || o.party_id AS ref, n.raw_name,
+             array_to_string(list_filter(string_split(n.name_key, ' '), lambda w: length(w) > 1),
+                             ' ') AS full_key,
+             array_to_string(list_filter(string_split(n.name_key, ' '), lambda w: length(w) = 1),
+                             ' ') AS initials
+      FROM owners o JOIN names n ON n.source_id = o.source_id AND n.party_id = o.party_id
+      WHERE o.source_id IN (SELECT source_id FROM st) AND n.name_flag IS NULL
+        AND n.party_kind IS DISTINCT FROM 'org'
+  )
+  SELECT DISTINCT p.record_ref, p.basis, p.record_on, x.parcel_uid,
+         p.ref_a, p.name_a, x.ref AS owner_ref_a, x.raw_name AS owner_name_a,
+         p.ref_b, p.name_b, y.ref AS owner_ref_b, y.raw_name AS owner_name_b,
+         p.init_a <> '' AND p.init_b <> '' AND p.init_a = x.initials AND p.init_b = y.initials
+           AS same_initials,
+         'two_name_lead' AS match_label
+  FROM pair p JOIN own x ON x.full_key = p.key_a
+  JOIN own y ON y.full_key = p.key_b AND y.source_id = x.source_id AND y.parcel_uid = x.parcel_uid
+  WHERE (p.init_a = '' OR x.initials = '' OR p.init_a = x.initials)
+    AND (p.init_b = '' OR y.initials = '' OR p.init_b = y.initials)
+  ORDER BY same_initials DESC, p.record_on DESC NULLS LAST, p.record_ref, x.parcel_uid,
+           owner_ref_a, owner_ref_b

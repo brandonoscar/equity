@@ -15,7 +15,7 @@ county: {constant: "051"}
 fields:
   parcel_id: PIN         # '20743 03046' (the space is removed in the normalized id)
   # Owner2 continues Owner (the name field is cut at 40 characters, sometimes mid-word:
-  # 'LARKIN AND TERESA WALKER 2022 REVOCABLE' + 'TRUST'), so the two are joined.
+  # 'BOB AND ANN TESTOWNER 2022 REVOCABLE' + 'TRUST'), so the two are joined.
   owner1: {join: [Owner, Owner2]}
   mail_line1: Mailing_Address
   mail_city: Mailing_City

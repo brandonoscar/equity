@@ -1,0 +1,256 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "OWNER1": "TESTOWNER 0B15DB",
+   "PCLCD": "MISCELLANEOUS",
+   "PLAN_ZONE": "F",
+   "SITUSCITY": " ",
+   "SITUSSTR": " ",
+   "SITUSZIP": 0,
+   "TXID": 100
+  },
+  {
+   "OBJECTID": 2,
+   "OWNER1": "TESTOWNER CDF5CD",
+   "PCLCD": "MISCELLANEOUS",
+   "PLAN_ZONE": "F",
+   "SITUSCITY": " ",
+   "SITUSSTR": " ",
+   "SITUSZIP": 0,
+   "TXID": 102
+  },
+  {
+   "OBJECTID": 3,
+   "OWNER1": "TESTOWNER 9EF5AC INC",
+   "PCLCD": "HIGH AND BEST USE FOREST LAND",
+   "PLAN_ZONE": "F",
+   "SITUSCITY": " ",
+   "SITUSSTR": " ",
+   "SITUSZIP": 0,
+   "TXID": 1690
+  },
+  {
+   "OBJECTID": 4,
+   "OWNER1": "TESTOWNER 9EF5AC INC",
+   "PCLCD": "HIGH AND BEST USE FOREST LAND",
+   "PLAN_ZONE": "F",
+   "SITUSCITY": " ",
+   "SITUSSTR": " ",
+   "SITUSZIP": 0,
+   "TXID": 1600
+  },
+  {
+   "OBJECTID": 5,
+   "OWNER1": "TESTOWNER 0B15DB",
+   "PCLCD": "MISCELLANEOUS",
+   "PLAN_ZONE": "F",
+   "SITUSCITY": " ",
+   "SITUSSTR": " ",
+   "SITUSZIP": 0,
+   "TXID": 1601
+  },
+  {
+   "OBJECTID": 6,
+   "OWNER1": "TESTOWNER 0B15DB",
+   "PCLCD": "MISCELLANEOUS",
+   "PLAN_ZONE": "F",
+   "SITUSCITY": " ",
+   "SITUSSTR": " ",
+   "SITUSZIP": 0,
+   "TXID": 1602
+  },
+  {
+   "OBJECTID": 7,
+   "OWNER1": "TESTOWNER 0C3A51",
+   "PCLCD": "MISCELLANEOUS",
+   "PLAN_ZONE": "F",
+   "SITUSCITY": " ",
+   "SITUSSTR": " ",
+   "SITUSZIP": 0,
+   "TXID": 2400
+  },
+  {
+   "OBJECTID": 8,
+   "OWNER1": "TESTOWNER 0B15DB",
+   "PCLCD": "MISCELLANEOUS",
+   "PLAN_ZONE": "F",
+   "SITUSCITY": " ",
+   "SITUSSTR": " ",
+   "SITUSZIP": 0,
+   "TXID": 2900
+  },
+  {
+   "OBJECTID": 9,
+   "OWNER1": "TESTOWNER 0B15DB",
+   "PCLCD": "MISCELLANEOUS",
+   "PLAN_ZONE": "F",
+   "SITUSCITY": " ",
+   "SITUSSTR": " ",
+   "SITUSZIP": 0,
+   "TXID": 2990
+  },
+  {
+   "OBJECTID": 10,
+   "OWNER1": "TESTOWNER 1E714B CO",
+   "PCLCD": "HIGH AND BEST USE FOREST LAND",
+   "PLAN_ZONE": "F",
+   "SITUSCITY": " ",
+   "SITUSSTR": " ",
+   "SITUSZIP": 0,
+   "TXID": 3901
+  },
+  {
+   "OBJECTID": 11,
+   "OWNER1": "TESTOWNER 0B15DB",
+   "PCLCD": "MISCELLANEOUS",
+   "PLAN_ZONE": "F",
+   "SITUSCITY": " ",
+   "SITUSSTR": " ",
+   "SITUSZIP": 0,
+   "TXID": 7800
+  },
+  {
+   "OBJECTID": 12,
+   "OWNER1": "TESTOWNER 0B15DB",
+   "PCLCD": "MISCELLANEOUS",
+   "PLAN_ZONE": "F",
+   "SITUSCITY": " ",
+   "SITUSSTR": " ",
+   "SITUSZIP": 0,
+   "TXID": 7900
+  },
+  {
+   "OBJECTID": 13,
+   "OWNER1": "TESTOWNER 0B15DB",
+   "PCLCD": "MISCELLANEOUS",
+   "PLAN_ZONE": "F",
+   "SITUSCITY": " ",
+   "SITUSSTR": " ",
+   "SITUSZIP": 0,
+   "TXID": 6901
+  },
+  {
+   "OBJECTID": 14,
+   "OWNER1": "TESTOWNER F4BFFA",
+   "PCLCD": "RESIDENTIAL - UNIMPROVED",
+   "PLAN_ZONE": "F",
+   "SITUSCITY": " ",
+   "SITUSSTR": " ",
+   "SITUSZIP": 0,
+   "TXID": 6900
+  },
+  {
+   "OBJECTID": 15,
+   "OWNER1": "TESTOWNER 0B15DB",
+   "PCLCD": "MISCELLANEOUS",
+   "PLAN_ZONE": "F",
+   "SITUSCITY": " ",
+   "SITUSSTR": " ",
+   "SITUSZIP": 0,
+   "TXID": 8500
+  },
+  {
+   "OBJECTID": 16,
+   "OWNER1": "TESTOWNER 0B15DB",
+   "PCLCD": "MISCELLANEOUS",
+   "PLAN_ZONE": "F",
+   "SITUSCITY": " ",
+   "SITUSSTR": " ",
+   "SITUSZIP": 0,
+   "TXID": 3400
+  },
+  {
+   "OBJECTID": 17,
+   "OWNER1": "TESTOWNER 0B15DB",
+   "PCLCD": "MISCELLANEOUS",
+   "PLAN_ZONE": "F",
+   "SITUSCITY": " ",
+   "SITUSSTR": " ",
+   "SITUSZIP": 0,
+   "TXID": 3300
+  },
+  {
+   "OBJECTID": 18,
+   "OWNER1": "TESTOWNER 0B15DB",
+   "PCLCD": "MISCELLANEOUS",
+   "PLAN_ZONE": "F",
+   "SITUSCITY": " ",
+   "SITUSSTR": " ",
+   "SITUSZIP": 0,
+   "TXID": 3500
+  },
+  {
+   "OBJECTID": 19,
+   "OWNER1": "TESTOWNER 0B15DB",
+   "PCLCD": "MISCELLANEOUS",
+   "PLAN_ZONE": "F",
+   "SITUSCITY": " ",
+   "SITUSSTR": " ",
+   "SITUSZIP": 0,
+   "TXID": 3800
+  },
+  {
+   "OBJECTID": 20,
+   "OWNER1": "TESTOWNER 0B15DB",
+   "PCLCD": "MISCELLANEOUS",
+   "PLAN_ZONE": "F",
+   "SITUSCITY": " ",
+   "SITUSSTR": " ",
+   "SITUSZIP": 0,
+   "TXID": 3700
+  },
+  {
+   "OBJECTID": 21,
+   "OWNER1": "TESTOWNER 34168B",
+   "PCLCD": "RESIDENTIAL - UNIMPROVED",
+   "PLAN_ZONE": "F",
+   "SITUSCITY": " ",
+   "SITUSSTR": " ",
+   "SITUSZIP": 0,
+   "TXID": 3900
+  },
+  {
+   "OBJECTID": 22,
+   "OWNER1": "TESTOWNER 0B15DB",
+   "PCLCD": "MISCELLANEOUS",
+   "PLAN_ZONE": "F",
+   "SITUSCITY": " ",
+   "SITUSSTR": " ",
+   "SITUSZIP": 0,
+   "TXID": 5200
+  },
+  {
+   "OBJECTID": 23,
+   "OWNER1": "TESTOWNER 0B15DB",
+   "PCLCD": "MISCELLANEOUS",
+   "PLAN_ZONE": "F",
+   "SITUSCITY": " ",
+   "SITUSSTR": " ",
+   "SITUSZIP": 0,
+   "TXID": 5300
+  },
+  {
+   "OBJECTID": 24,
+   "OWNER1": "TESTOWNER 0B15DB",
+   "PCLCD": "MISCELLANEOUS",
+   "PLAN_ZONE": "F",
+   "SITUSCITY": " ",
+   "SITUSSTR": " ",
+   "SITUSZIP": 0,
+   "TXID": 5700
+  },
+  {
+   "OBJECTID": 25,
+   "OWNER1": "TESTOWNER 0B15DB",
+   "PCLCD": "MISCELLANEOUS",
+   "PLAN_ZONE": "F",
+   "SITUSCITY": " ",
+   "SITUSSTR": " ",
+   "SITUSZIP": 0,
+   "TXID": 5800
+  }
+ ],
+ "layer": "https://services.arcgis.com/or6I5QjRIBzpPc8G/arcgis/rest/services/GIS_Online_November_2026/FeatureServer/1",
+ "where": "1=1"
+}

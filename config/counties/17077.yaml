@@ -1,0 +1,37 @@
+source_id: il.jackson.parcels
+state: IL
+# Jackson County (IL) parcels ('Reach_Parcels' hosted feature layer 2 on ArcGIS Online; data
+# last edited 2026-12-07; 34,252 rows on 2026-12-14, Owner filled on all but 412): owner, owner
+# mailing address, site street line and property class. The layer is built and hosted by the
+# county's assessment-mapping vendor, Bruce Harris & Associates, on the vendor's ArcGIS Online
+# account for the county Supervisor of Assessments; it backs the county's 'Jackson County
+# REACH' parcel viewer (jackson-il.bhamaps.com). The vendor's bhamaps.com site was not used
+# (its robots.txt could not be read: expired TLS certificate, so disallow-all).
+# GIS_PIN repeats (34,161 distinct) and is 'N/A' on about 1% of sampled rows (the adapter reads
+# 'N/A' as no id and skips the row): the lowest OBJECTID wins.
+# MailToAddress is the mailing address on one line, 'STREET,  CITY ST ZIP' (one comma on 94% of
+# sampled rows, two or three on the rest), which the adapter does not split, so it is kept whole
+# as the street line (no city/ZIP parts). OwnerAddress has the same shape without the comma
+# and is not mapped. No Owner or MailToAddress row starts with or contains 'C/O', 'ATTN' or
+# 'CARE OF'; the layer has no second-owner field.
+layer_url: https://services1.arcgis.com/23PZWuLADSqYBEO7/arcgis/rest/services/Reach_Parcels/FeatureServer/2
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.5
+county: {constant: "077"}
+fields:
+  parcel_id: GIS_PIN     # '02-25-402-012' (Parcel_no_dash is the same without dashes)
+  owner1: Owner
+  mail_full: MailToAddress
+  # SiteAddress is the street line only (blank on vacant land; no 0 house numbers).
+  # SiteCityStateZip ('AVA IL 62907') has no canonical slot here and is not mapped.
+  situs_line1: SiteAddress
+  situs_state: {const: IL}
+  land_use_code: class   # Illinois property class, '0040', '0021', '0030' ...
+value_basis: "FarmLandValue, FarmBuildingValue, NonFarmLandValue and NonFarmBuildingValue are present but the layer names no assessment or tax year, so no values or tax_year are mapped and no assessment facts are emitted. TaxStatus (T/E/S) is taxable/exempt status, not homestead. LastSaleDate and LastSalePrice (last sale; latest 2025-09-30) are not mapped: there is no deed book, page or document number. No zoning field."
+terms:
+  url: https://services1.arcgis.com/23PZWuLADSqYBEO7/arcgis/rest/services/Reach_Parcels/FeatureServer
+  summary: "Jackson County, Illinois parcel layer built and hosted by the county's vendor Bruce Harris & Associates on ArcGIS Online for the county Supervisor of Assessments (backs the county's public 'Jackson County REACH' parcel viewer); public, free, no login, token or fee. No description, copyright, license or use-constraint text on the service, layer or items (read 2026-12-14). services1.arcgis.com/robots.txt answers 403 and jackson-il.bhamaps.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed); bhamaps.com / www.bhamaps.com robots.txt failed on an expired TLS certificate (disallow-all), so those hosts were not used."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

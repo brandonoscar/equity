@@ -57,5 +57,5 @@ expect:
     name: TESTOWNER ALPHA SMITH
     state: OH
     fields:
-      grade: C
-      grade_rule: name_only
+      grade: reject
+      grade_rule: suffix_conflict

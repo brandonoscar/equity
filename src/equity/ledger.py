@@ -76,7 +76,10 @@ DUE_ACTIONS = ("renewal", "revival", "re-recording", "other")
 MARK_BASIS = "owner_mark"
 # kind -> (required fields, optional fields). Every kind may also carry ref and note.
 KINDS: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
-    "purchase": (("date", "amount", "seller"), ("rights", "debtor", "state")),
+    "purchase": (
+        ("date", "amount", "seller"),
+        ("rights", "debtor", "state", "grade", "creditor_type"),
+    ),
     "cost": (("date", "amount", "category"), ()),
     "receipt": (("date", "amount", "source"), ()),
     "remittance": (("date", "amount", "payee"), ()),
@@ -85,6 +88,8 @@ KINDS: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
     "thesis": (("date", "text"), ()),
     "decision": (("date", "text"), ()),
     "due": (("due_on", "action"), ("proof", "done_on")),
+    "task": (("responsible", "act"), ("due",)),
+    "done": (("task", "proof"), ("date",)),
     "void": ((), ()),
 }
 COMMON = ("ref", "note")
@@ -149,7 +154,7 @@ def _text(text: str) -> str:
 
 
 PARSERS: dict[str, Callable[[str], Any]] = {
-    "date": parse_date, "due_on": parse_date, "done_on": parse_date,
+    "date": parse_date, "due_on": parse_date, "done_on": parse_date, "due": parse_date,
     "amount": parse_amount, "rights": _rights, "state": _state,
     "status": _choice(DEAL_STATUSES), "action": _choice(DUE_ACTIONS),
 }  # fmt: skip
@@ -420,6 +425,148 @@ def metrics(events: Sequence[dict[str, Any]], as_of: dt.date,
     return {"claims": claims, "book": book, "concentration": concentration, "cohorts": cohorts}
 
 
+# ---------------------------------------------------------------- the deal ledger, merged
+#
+# equity.deal_ledger (paid / spent / collected / task / done / void) writes into this ledger
+# since piece 14: each of its entries is one line here with the entry itself, verbatim, under
+# deal_entry (its 12-hex id, time, claim, kind, amount, date, category, note), plus the
+# ledger fields that let metrics count it (paid is a purchase, spent a cost, collected a
+# receipt). `merge-deal-ledger` copies an old data/derived/deal_ledger.jsonl in, once per
+# entry, and checks that both ledgers' totals are the same. The old file is never changed.
+
+DEAL_TO_LEDGER = {"paid": "purchase", "spent": "cost", "collected": "receipt",
+                  "task": "task", "done": "done", "void": "void"}  # fmt: skip
+LEDGER_TO_DEAL = {v: k for k, v in DEAL_TO_LEDGER.items()}
+NOT_ENTERED = "not entered"
+
+
+def _deal_id(e: dict[str, Any]) -> str:
+    return str(e["deal_entry"]["id"]) if "deal_entry" in e else str(e["id"])
+
+
+def deal_event(row: dict[str, Any], events: Sequence[dict[str, Any]]) -> dict[str, Any]:
+    """The ledger line that stores one deal-ledger entry (events: the ledger so far)."""
+    kind = DEAL_TO_LEDGER[row["kind"]]
+    ledger_id = {_deal_id(e): e["id"] for e in events}
+    ev: dict[str, Any] = {"id": f"ev-{len(events) + 1:06d}", "recorded_at": row["at"],
+                          "kind": kind, "claim": row["claim_uid"], "deal_entry": row}  # fmt: skip
+    if row.get("note"):
+        ev["note"] = row["note"]
+    if kind in ("purchase", "cost", "receipt"):
+        ev |= {"date": row["on"], "amount": row["amount"]}
+        if kind == "cost":
+            ev["category"] = row.get("category") or NOT_ENTERED
+        elif kind == "receipt":
+            ev["source"] = row.get("category") or NOT_ENTERED
+    elif kind == "task":
+        ev |= {"responsible": row["responsible"], "act": row["act"]}
+        if row.get("due"):
+            ev["due"] = row["due"]
+    elif kind == "done":
+        ev |= {"task": ledger_id[row["of"]], "proof": row["proof"], "date": row["on"]}
+    else:
+        ev["corrects"] = ledger_id[row["of"]]
+    return ev
+
+
+def deal_entries(events: Sequence[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The ledger as equity.deal_ledger reads it: each line it wrote, as written, and each
+    line entered here of a kind it knows (purchase, cost, receipt, task, done, void), with the
+    ledger id as its id. A correction entered here reads as a void of the event it replaces
+    and then the new entry."""
+    by_id = {e["id"]: e for e in events}
+    out: list[dict[str, Any]] = []
+    for e in events:
+        if "deal_entry" in e:
+            out.append(e["deal_entry"])
+            continue
+        kind = LEDGER_TO_DEAL.get(e["kind"])
+        if kind is None:
+            continue
+        old = by_id.get(e.get("corrects") or "")
+        if kind == "void" and (old is None or LEDGER_TO_DEAL.get(old["kind"]) is None):
+            continue
+        base = {"at": e["recorded_at"], "claim_uid": e["claim"], "note": e.get("note", ""),
+                "category": e.get("category") or e.get("source") or ""}  # fmt: skip
+        if old is not None and kind != "void" and LEDGER_TO_DEAL.get(old["kind"]):
+            out.append({**base, "id": f"{e['id']}-replaces", "kind": "void",
+                        "of": _deal_id(old)})  # fmt: skip
+        row = {**base, "id": e["id"], "kind": kind}
+        if kind in ("paid", "spent", "collected"):
+            row |= {"amount": e["amount"], "on": e["date"]}
+        elif kind == "task":
+            row |= {"responsible": e["responsible"], "act": e["act"]}
+            if e.get("due"):
+                row["due"] = e["due"]
+        elif kind == "done":
+            task = by_id.get(e["task"])
+            row |= {"of": _deal_id(task) if task else e["task"], "proof": e["proof"],
+                    "on": e.get("date") or e["recorded_at"][:10]}  # fmt: skip
+        else:
+            assert old is not None
+            row["of"] = _deal_id(old)
+        out.append(row)
+    return out
+
+
+def merge_deal_ledger(src: Path, ledger_dir: Path = LEDGER_DIR) -> dict[str, Any]:
+    """Copy every entry of an old deal ledger file into this ledger (each once: an entry
+    already here is skipped), then check that the totals match: the deal ledger's summary of
+    the old file against the same summary of the merged entries, and the ledger's purchase,
+    cost and receipt sums of those entries against paid, spent and collected."""
+    from equity.deal_ledger import summary
+
+    old = read_jsonl(src)
+    path = ledger_dir / EVENTS_FILE
+    events = read_jsonl(path)
+    have = {e["deal_entry"]["id"] for e in events if "deal_entry" in e}
+    new: list[dict[str, Any]] = []
+    for row in old:
+        if row["id"] in have:
+            continue
+        ev = deal_event(row, events)
+        events.append(ev)
+        new.append(ev)
+        have.add(row["id"])
+    _append(path, new)
+    ids = {r["id"] for r in old}
+    merged = [d for d in deal_entries(events) if d["id"] in ids]
+    before, after = summary(old), summary(merged)
+    live = [e for e in effective(events) if "deal_entry" in e and e["deal_entry"]["id"] in ids]
+    sums = {k: _money(_sum(live, DEAL_TO_LEDGER[k])) for k in ("paid", "spent", "collected")}
+    want = {k: _money(sum((Decimal(r[k]) for r in before), Decimal(0)))
+            for k in ("paid", "spent", "collected")}  # fmt: skip
+    return {"old_entries": len(old), "copied": len(new), "already_here": len(old) - len(new),
+            "totals_match": before == after and sums == want, "old_totals": want,
+            "ledger_totals": sums}  # fmt: skip
+
+
+def recovered_by(events: Sequence[dict[str, Any]], as_of: dt.date) -> list[dict[str, Any]]:
+    """Claims, amount invested and amount recovered by the claim's identity grade and by the
+    type of its original creditor, as the owner entered them on the purchase (the latest
+    purchase of the claim; "not entered" otherwise). Counts and totals only."""
+    live = [e for e in effective(events)
+            if e["kind"] in MONEY_KINDS and e["date"] <= as_of.isoformat()]  # fmt: skip
+    label: dict[str, dict[str, str]] = {}
+    for e in sorted((e for e in live if e["kind"] == "purchase"),
+                    key=lambda e: (e["date"], e["id"])):  # fmt: skip
+        label[e["claim"]] = {"grade": e.get("grade") or NOT_ENTERED,
+                             "creditor_type": e.get("creditor_type") or NOT_ENTERED}  # fmt: skip
+    out: list[dict[str, Any]] = []
+    for dim in ("grade", "creditor_type"):
+        groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        for e in live:
+            groups[label.get(e["claim"], {}).get(dim, NOT_ENTERED)].append(e)
+        for value in sorted(groups):
+            evs = groups[value]
+            out.append({"by": dim, "value": value,
+                        "claims": len({e["claim"] for e in evs}),
+                        "invested": _money(_sum(evs, "purchase") + _sum(evs, "cost")),
+                        "recovered": _money(_sum(evs, "receipt")),
+                        "remitted": _money(_sum(evs, "remittance"))})  # fmt: skip
+    return out
+
+
 # ---------------------------------------------------------------- calendar and lists
 
 
@@ -457,7 +604,7 @@ def list_events(events: Sequence[dict[str, Any]], claim: str | None = None,
             continue
         rest = {k: v for k, v in e.items()
                 if k not in ("id", "kind", "claim", "date", "due_on", "amount", "ref",
-                             "recorded_at")}  # fmt: skip
+                             "recorded_at", "deal_entry")}  # fmt: skip
         detail = "; ".join(f"{k}={','.join(v) if isinstance(v, list) else v}"
                            for k, v in sorted(rest.items()))  # fmt: skip
         rows.append({"id": e["id"], "kind": e["kind"], "claim": e["claim"],
@@ -630,6 +777,10 @@ HELP = {
     "status": "/".join(DEAL_STATUSES), "reason": "free text", "text": "free text",
     "due_on": "YYYY-MM-DD, as the owner enters it", "action": "/".join(DUE_ACTIONS),
     "proof": "link or path to the proof the owner relies on", "done_on": "YYYY-MM-DD",
+    "responsible": "who is responsible for the task", "act": "the act to be done",
+    "due": "YYYY-MM-DD, by when, as written", "task": "id of the task this completes",
+    "grade": "identity grade of the claim (A, B, C), as the owner enters it",
+    "creditor_type": "type of the original creditor (bank, card issuer, medical, ...)",
     "note": "free text",
 }  # fmt: skip
 
@@ -665,6 +816,11 @@ def _parser() -> argparse.ArgumentParser:
     it.add_argument("csv", type=Path)
     it.add_argument("--map", type=Path, required=True, help="YAML column mapping")
     it.add_argument("--tape", required=True, help="a label for this tape")
+    md = sub.add_parser("merge-deal-ledger", help="copy an old deal_ledger.jsonl in, once")
+    md.add_argument("src", type=Path, nargs="?", default=DERIVED / "deal_ledger.jsonl")
+    rb = sub.add_parser("recovered", help="claims, invested and recovered by grade and "
+                        "creditor type")  # fmt: skip
+    rb.add_argument("--as-of", help="YYYY-MM-DD (default today, UTC)")
     co = sub.add_parser("compare", help="a tape's rows beside the ledger's claims")
     co.add_argument("--tape", required=True)
     co.add_argument("--as-of", help="YYYY-MM-DD (default today, UTC)")
@@ -706,6 +862,12 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"\n{name} (as of {as_of.isoformat()})\n{table(m[name])}")
                 write_csv(m[name], out / f"{name}_{as_of.isoformat()}.csv")
             print(f"\nwrote {out.as_posix()}/*_{as_of.isoformat()}.csv")
+        elif args.cmd == "merge-deal-ledger":
+            got = merge_deal_ledger(args.src, folder)
+            print(json.dumps(got, sort_keys=True))
+            return 0 if got["totals_match"] else 1
+        elif args.cmd == "recovered":
+            print(table(recovered_by(events, _as_of(args.as_of))))
         elif args.cmd == "import-tape":
             print(json.dumps(import_tape(args.csv, load_mapping(args.map), args.tape, folder)))
         else:
