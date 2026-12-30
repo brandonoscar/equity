@@ -142,18 +142,6 @@ def counted(src: Path, rows: int, at: str = OLD) -> Path:
     return src
 
 
-def test_a_dated_copy_does_not_delete_a_longer_build_made_by_hand(tmp_path: Path) -> None:
-    """Built further by hand, a source keeps the date of its last refresh."""
-    bucket, days = FakeBucket(), ["d0", "d1", "d2", "d3"]
-    src = counted(copy(tmp_path, "loader", days[:2], build="f"), 2)
-    push(make_store(bucket), src.parent)
-    copy(tmp_path, "loader", days, build="g")
-    push(make_store(bucket), src.parent, only=ONLY, mirror=True)
-    mid = copy(tmp_path, "session", days[:2], build="s", at="2026-12-10T00:00:00+00:00")
-    push(make_store(bucket), mid.parent)
-    assert data(bucket) == [f"{d} as loader read it" for d in days]
-
-
 def test_a_refresh_being_built_here_is_not_started_again(
     tmp_path: Path,
     site: None,  # noqa: F811

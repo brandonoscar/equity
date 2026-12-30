@@ -127,6 +127,7 @@ class Sim:
                  rules: tuple[str, ...] = ("order", "lost", "stuck")) -> None:  # fmt: skip
         self.rng = random.Random(seed)  # noqa: S311
         self.seed, self.root, self.mode, self.rules = seed, root, mode, rules
+        self.raced = mode == "racing"
         self.objects: dict[str, bytes] = {}
         self.clock = T0
         self.plan = [{"day": f"d{i}"} for i in range(self.rng.randint(2, 4))]
@@ -438,8 +439,8 @@ class Sim:
         if "lost" not in self.rules:
             return
         gone = sorted(set(self.held) - set(found))
-        if self.mode == "racing":  # two states written at once: a marker beside the state will do
-            gone = [d for d in gone if d not in self.beside_state()]
+        if self.raced:  # two states written at once: a marker beside the state will do
+            gone = sorted(set(gone) - set(self.beside_state()))
         if gone:
             raise Broken(f"lost: {proc.name} left {gone} unfinished, which storage held")
         other = sorted(d for d, b in self.held.items() if d in found and found[d] != b)
@@ -453,10 +454,10 @@ class Sim:
         whole build made with no regard to storage, which is what that command is for."""
         return proc.machine.accepted or proc.by_hand
 
-    def beside_state(self) -> set[str]:
-        """Days whose marker and files are stored but which the state does not name."""
+    def beside_state(self) -> dict[str, str]:
+        """{day: fetch} of days with a stored marker and files that the state does not name."""
         plan = json.loads(self.state().get("_plan.json", "[]"))
-        out = set()
+        out = {}
         for key, blob in self.objects.items():
             if not key.startswith(f"{SRC}/_parts/"):
                 continue
@@ -464,7 +465,8 @@ class Sim:
             m = json.loads(blob)
             if int(name[:5]) < len(plan) and plan[int(name[:5])] == m["params"]:
                 try:
-                    out.add(self.day_of(name, blob.decode())[0])
+                    day, fetch = self.day_of(name, blob.decode())
+                    out[day] = fetch
                 except Broken:
                     continue
         return out
@@ -472,6 +474,10 @@ class Sim:
     def settle(self) -> None:
         """Everyone has stopped and every lock has lapsed. Nothing may be stuck."""
         self.clock += timedelta(days=1)
+        if self.raced:  # whichever fetch of a day was stored last is the one to keep from now on
+            self.held = self.beside_state() | dict(
+                self.day_of(k.partition("/")[2], v) for k, v in self.state().items()
+                if k.startswith("_parts/"))  # fmt: skip
         self.mode = "locks" if self.mode == "locks" else "apart"
         if "stuck" not in self.rules or not any(k.startswith(SRC) for k in self.objects):
             return

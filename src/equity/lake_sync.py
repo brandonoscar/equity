@@ -570,9 +570,6 @@ def _newer_rebuild(src: Path, copy: Copy, stored: Stored) -> bool:
     _base.json) may be an old one of a source that was stored longer since: unless storage has a
     date to compare with, only --mirror lets it replace anything."""
     at, theirs = _refreshed_at(copy.files), _refreshed_at(stored.files)
-    then = (_json(stored.files.get(REFRESHED)) or {}).get("counts")
-    if then is not None and then != _json(stored.files.get(COUNTS)):
-        theirs = ""  # built further by hand since that date
     return (bool(copy.base or theirs) and at != copy.base.get("refreshed", "")
             and at > theirs and _is_whole(src))  # fmt: skip
 
@@ -1069,6 +1066,13 @@ def _merge(store: Store, src: Path, stored: Stored) -> int:
         # then says that the plan is not the stored one, and push refuses it.
         print(f"{src.name}: the plan here is not the one storage was built from; remove "
               f"{src / PLAN} to go on with the stored one", flush=True)  # fmt: skip
+        return 0
+    if not other and not base and mine is not None and theirs is not None and not longer and (
+            mine[: len(theirs)] != theirs):  # fmt: skip
+        # Storage holds the plan of a refresh that is being stored, and no part of it yet. Called
+        # level, this copy would later take that refresh's parts for its own plan's.
+        print(f"{src.name}: storage holds another plan and nothing built from it; kept as it is",
+              flush=True)  # fmt: skip
         return 0
     if other:
         print(f"{src.name}: storage holds another build; this copy is in {set_aside(src)}",
