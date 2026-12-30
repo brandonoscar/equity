@@ -50,13 +50,8 @@ entry_methods: {"4": default, "5": consent, "6": other, "7": trial, "8": trial, 
 # used as the record's jurisdiction only when its first two digits (after zero-padding) are a
 # state FIPS code; 88888, 99999, 0 and the like (unknown, foreign) fall back to the district.
 # Codes of counties that no longer exist (e.g. 12025 Dade, now 12086) are kept as given.
-# It is the county of the first-listed PLAINTIFF, and of the first-listed defendant only where
-# the United States is the plaintiff (in land condemnation, of the tract): civil cover sheet
-# JS 44, box I(b), https://www.uscourts.gov/sites/default/files/js_044_-_civil_cover_sheet_1.pdf,
-# and COUNTY in the FJC's civil codebook (1970-1987 edition, as web search quotes it, 2026-12-29:
-# robots.txt disallows the codebooks' folder). So the matcher takes it for the debtor's county
-# only where the plaintiff's name is the United States' own (IDB_COUNTY_SQL in
-# src/equity/matching/resolve.py).
+# TODO(Brandon): the codebook calls this the county of residence of the first-listed
+# plaintiff or defendant depending on the case; it is used only as a jurisdiction hint here.
 terms:
   url: https://www.courtlistener.com/help/api/bulk-data/
   summary: "FJC Integrated Database: compiled by the Federal Judicial Center, a US government agency, so a US government work and in the public domain (17 U.S.C. 105). CourtListener (Free Law Project) redistributes it as bulk CSV on its public S3 bucket com-courtlistener-storage, no login, free. Bucket robots.txt answers 404 (no restrictions)."

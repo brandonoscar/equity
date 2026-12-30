@@ -37,7 +37,6 @@ from typing import Any
 
 import duckdb
 
-from equity import owner_dates
 from equity.config import _load
 from equity.parcel_context import rental_name_list_matches
 from equity.rules import searches
@@ -293,7 +292,6 @@ def fact_sheet(
                             "mortgage is in the index")  # fmt: skip
             if rec["homestead"] is None:
                 gaps.append(f"{uid}: homestead status not in the source")
-            gaps += owner_dates.gaps(uid, rec["owners"])
 
     cases = []
     bk_facts: dict[tuple[Any, ...], dict[str, Any]] = {

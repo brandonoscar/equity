@@ -766,14 +766,10 @@ def test_docket_names_give_an_idb_judgment_its_full_debtor_name(tmp_path: Path) 
         {"party_id": "cut", "raw_name": "STEINER BROTHER PROPERT", "party_kind": "unknown",
          "org_name_norm": None, "address_id": None},
         {"party_id": "cut2", "raw_name": "OTHER DOCKET HOLDINGS CO", "party_kind": "org",
-         "org_name_norm": "OTHER DOCKET HOLDINGS", "address_id": None},
-        {"party_id": "us", "raw_name": "UNITED STATES OF AMERICA", "party_kind": "org",
-         "org_name_norm": "UNITED STATES OF AMERICA", "address_id": None}])  # fmt: skip
+         "org_name_norm": "OTHER DOCKET HOLDINGS", "address_id": None}])  # fmt: skip
     _write(f / "case_party" / "0.parquet", [
         {"case_uid": "fjc1", "party_id": "cut", "role": "debtor"},
-        {"case_uid": "fjc1", "party_id": "us", "role": "creditor"},
-        {"case_uid": "fjc2", "party_id": "cut2", "role": "debtor"},
-        {"case_uid": "fjc2", "party_id": "us", "role": "creditor"}])  # fmt: skip
+        {"case_uid": "fjc2", "party_id": "cut2", "role": "debtor"}])  # fmt: skip
     _write(f / "court_case" / "0.parquet", [
         {"case_uid": "fjc1", "source_id": "us.fjc.idb.civil_judgments", "court_id": "us.nysd",
          "case_number_norm": "1:1801234"},
@@ -834,72 +830,6 @@ def test_docket_names_give_an_idb_judgment_its_full_debtor_name(tmp_path: Path) 
         .fetchall()
     )
     assert m2 == [("cut2",)]
-
-
-def test_a_federal_judgments_county_is_its_debtors_only_where_the_united_states_sued(
-    tmp_path: Path,
-) -> None:
-    """The federal civil file's county is its plaintiff's, except where the United States is the
-    plaintiff (form JS 44): only there may org_name_county use it, for the file's own debtor
-    names and the dockets' full ones. A county court's county counts whoever sued."""
-    lk = tmp_path / "lake"
-    fed, dockets, courts = ("us.fjc.idb.direct.civil_judgments", "us.courtlistener.dockets",
-                            "zz.courts")  # fmt: skip
-    plaintiffs = {
-        "us": "UNITED STATES OF AMERICA",
-        "cut": "UNITED STATES OF AMERIC, ET AL",  # the file cuts names at about 30 characters
-        "private": "TESTOWNER LENDER INC",
-        "alike": "UNITED STATES TESTOWNER INSURA",
-        "relator": "UNITED STATES OF AMERICA FOR T",  # for the use of a contractor
-        "none": None,  # the file names no plaintiff
-    }
-
-    def party(pid: str, raw: str, org: str | None) -> dict[str, Any]:
-        return {"party_id": pid, "raw_name": raw, "party_kind": "org", "org_name_norm": org,
-                "address_id": None}  # fmt: skip
-
-    def write(src: str, cases: dict[str, str | None], debtor: str, role: str) -> None:
-        _write(lk / src / "party" / "0.parquet", [
-            *(party(f"{debtor}-{c}", f"TESTOWNER {debtor} {c} LLC", f"TESTOWNER {debtor} {c}")
-              for c in cases),
-            *(party(f"plaintiff-{c}", n, None) for c, n in cases.items() if n)])  # fmt: skip
-        _write(lk / src / "case_party" / "0.parquet", [
-            *({"case_uid": f"{src}-{c}", "party_id": f"{debtor}-{c}", "role": role}
-              for c in cases),
-            *({"case_uid": f"{src}-{c}", "party_id": f"plaintiff-{c}", "role": "creditor"}
-              for c, n in cases.items() if n)])  # fmt: skip
-        _write(lk / src / "court_case" / "0.parquet", [
-            {"case_uid": f"{src}-{c}", "source_id": src, "case_number_norm": f"1:{n}",
-             "court_id": "zz.county" if src == courts else "us.nysd"}
-            for n, c in enumerate(cases)])  # fmt: skip
-        if src != dockets:
-            _write(lk / src / "judgment" / "0.parquet", [
-                {"judgment_uid": f"{src}-{c}", "case_uid": f"{src}-{c}", "source_id": src,
-                 "entered_on": "2019-01-01", "principal": 5000.0, "jurisdiction": "36061",
-                 "judgment_type": "money"} for c in cases])  # fmt: skip
-
-    write(fed, plaintiffs, "CUT", "debtor")
-    write(dockets, dict.fromkeys(plaintiffs), "FULL", "defendant")
-    write(courts, {"private": "TESTOWNER LENDER INC"}, "COUNTY", "debtor")
-    names = [f"{d} {c}" for d in ("CUT", "FULL") for c in plaintiffs] + ["COUNTY private"]
-    _write(lk / "zz.p" / "party" / "0.parquet", [
-        party(f"o{n}", f"TESTOWNER {x} INC", f"TESTOWNER {x}")
-        for n, x in enumerate(names)])  # fmt: skip
-    _write(lk / "zz.p" / "owner_snapshot" / "0.parquet", [
-        {"parcel_uid": f"36061-{n}", "party_id": f"o{n}"} for n in range(len(names))])  # fmt: skip
-    _write(lk / "zz.p" / "parcel" / "0.parquet", [
-        {"parcel_uid": f"36061-{n}", "situs_address_id": None}
-        for n in range(len(names))])  # fmt: skip
-    out = tmp_path / "out"
-    run(lk, out, ["zz.none"], ["zz.p"], court_sources=[fed, dockets, courts])
-    con = duckdb.connect()
-    m = con.execute(f"SELECT debtor_party_id, rule_id, decision FROM "
-                    f"'{out.as_posix()}/matches.parquet' ORDER BY 1").fetchall()  # fmt: skip
-    kept = ["COUNTY-private", "CUT-cut", "CUT-us", "FULL-cut", "FULL-us"]
-    assert m == [(d, "org_name_county", "review") for d in kept]
-    # Every judgment is still in the run: only the place its debtor is looked for changed.
-    claims = con.execute(f"SELECT count(*) FROM '{out.as_posix()}/claims.parquet'").fetchall()
-    assert claims == [(len(plaintiffs) + 1,)]
 
 
 def test_garnishment_writs_make_their_defendants_judgment_debtors(

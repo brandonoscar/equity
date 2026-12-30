@@ -1090,9 +1090,7 @@ each computation in full). Points the one-line definitions above leave open:
   defendant, when the names agree (a person name key of two or more words, or the same
   organization name) and the deed is tied to them one of two ways, which the rule id names:
   `.matched_parcel` (the debtor is auto-matched to the deed's parcel) or `.same_county` (the
-  parcel is in the debt's or case's county). The federal civil file prints the plaintiff's
-  county, so its judgments and cases have one here only where the United States is the
-  plaintiff: the county is then the defendant's.
+  parcel is in the debt's or case's county).
 - **A judgment** is a debt whose source's kind has `legal_form = court_judgment`.
 - **Residential** and **name order** (for surnames) come from written code tables per
   source, `config/derived_facts.yaml`; a source not listed gives no rows for those facts.

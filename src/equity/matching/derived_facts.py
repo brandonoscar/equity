@@ -20,9 +20,7 @@ the debtor in one of two ways, which the rule_id names:
   <fact>.same_county     the deed's parcel is in the debt's county
 A pair that qualifies both ways is stated once, as matched_parcel. A court case's defendant
 is tied to a deed's grantor the same way, with the case's county (the court case's
-jurisdiction, else its judgment's, when a five-digit county FIPS). The federal civil file (FJC
-IDB) prints the plaintiff's county, so its judgments and cases have one here only where the
-United States is the plaintiff (resolve.IDB_COUNTY_SQL): the county is then the defendant's.
+jurisdiction, else its judgment's, when a five-digit county FIPS).
 
 Scope: facts about the run's debts (every debtor instrument and judgment except foreclosure
 notices, LIS_PENDENS), its recorded mortgages (lien_status), the people behind its debts,
@@ -265,9 +263,7 @@ import duckdb
 from equity.config import _load
 from equity.matching import claim_events
 from equity.matching.resolve import (
-    IDB_COURTS,
     STOP,
-    UNITED_STATES_KEYS,
     _q,
     _table_exists,
     _view,
@@ -279,9 +275,8 @@ from equity.matching.resolve import (
 
 RULE_ID = "derived_facts"
 # 2: residential land use per owner source from code tables (published / manufactured_home),
-# parcel_land_use output. 3: a federal civil suit's county is used only where the United
-# States is the plaintiff.
-RULE_VERSION = "3"
+# parcel_land_use output.
+RULE_VERSION = "2"
 TABLES = ("derived_fact", "parcel_land_use")
 CONFIG = "derived_facts.yaml"
 
@@ -291,7 +286,7 @@ NOT_YET = {
 }
 
 V = "VARCHAR"
-CASE_COLS = {"case_uid": V, "source_id": V, "filed_on": "DATE", "jurisdiction": V}
+CASE_COLS = {"case_uid": V, "filed_on": "DATE", "jurisdiction": V}
 PARCEL_COLS = {"parcel_uid": V, "source_id": V, "land_use_code": V,
                "superseded_at": "TIMESTAMPTZ"}  # fmt: skip
 SNAP_COLS = {"parcel_uid": V, "party_id": V, "source_id": V, "observed_on": "DATE",
@@ -484,27 +479,19 @@ CREATE OR REPLACE TEMP TABLE df_scope (deed_uid VARCHAR);
 INSERT INTO df_scope SELECT DISTINCT deed_uid FROM df_link WHERE role = 'grantor';
 """
 
-SUIT_SQL = f"""
+SUIT_SQL = """
 CREATE OR REPLACE TEMP TABLE df_case AS
 WITH c AS (
     SELECT case_uid, min(filed_on) AS filed_on,
            min(jurisdiction) FILTER (WHERE regexp_full_match(coalesce(jurisdiction, ''),
-                                                             '[0-9]{{5}}')) AS county
+                                                             '[0-9]{5}')) AS county
     FROM df_case_v GROUP BY case_uid
 ), j AS (
     SELECT case_uid, min(jurisdiction) AS county FROM df_judg_v
-    WHERE regexp_full_match(coalesce(jurisdiction, ''), '[0-9]{{5}}') GROUP BY case_uid
+    WHERE regexp_full_match(coalesce(jurisdiction, ''), '[0-9]{5}') GROUP BY case_uid
 )
 SELECT c.case_uid, c.filed_on, coalesce(c.county, j.county) AS county
 FROM c LEFT JOIN j USING (case_uid) WHERE c.filed_on IS NOT NULL;
--- A federal civil case's county is the plaintiff's unless the United States is the plaintiff.
-UPDATE df_case SET county = NULL
-WHERE case_uid IN (SELECT case_uid FROM df_case_v
-                   WHERE source_id IN ({", ".join(_q(s) for s in IDB_COURTS)}))
-  AND NOT EXISTS (
-      SELECT 1 FROM df_cp_v cp JOIN df_cparty_v p ON p.party_id = cp.party_id
-      WHERE cp.case_uid = df_case.case_uid AND cp.role = 'creditor'
-        AND name_key(p.raw_name) IN ({", ".join(_q(k) for k in UNITED_STATES_KEYS)}));
 CREATE OR REPLACE TEMP TABLE df_defendant AS
 SELECT DISTINCT cp.case_uid, cp.party_id,
        df_who(p.party_kind, name_key(p.raw_name), p.org_name_norm) AS who
@@ -532,7 +519,7 @@ SELECT 'derived_facts.deed_days_after_suit_filed.' || s.link AS rule_id,
        date_diff('day', c.filed_on, e.deed_on) AS value_num,
        [s.deed_uid, s.case_uid] AS citations
 FROM df_suit_link s JOIN df_case c USING (case_uid) JOIN df_deed e USING (deed_uid);
-"""  # noqa: S608 - both lists are constants
+"""
 
 TRANSFER_SQL = """
 INSERT INTO df_rows BY NAME
