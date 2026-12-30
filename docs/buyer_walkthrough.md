@@ -1,0 +1,66 @@
+# A buyer's walk: 25 real judgments, from search to packet
+
+On 2026-12-30 we took 25 real Westchester County (NY) judgments through the steps a buyer
+would take, and wrote down every place they got stuck. This page has counts only. The packets
+name real people and stay in private storage.
+
+**What we used:** a sample of one filing day in five (20,760 judgments in 14,601 court files),
+the county's property roll, and its land index since December 2016. We took the first 25 court
+files that search lists at identity grade A and $30,000 or more.
+
+## The steps
+
+1. Search: `uv run python -m equity.search --judgments NY --grades A --min-amount 30000`
+2. Sheet: `uv run python -m equity.lead_export intake --run NY`
+3. Packet: `uv run python -m equity.claim_package <judgment_ref> [--debtor <debtor_ref>]`.
+   It writes the full packet, one printable page, and `_brief.html`, the two-minute page.
+
+## How the eight questions came out
+
+| Question | Answered | Partial | Can't tell |
+|---|---|---|---|
+| 1 What is owned | 25 | 0 | 0 |
+| 2 Who enforces it | 0 | 25 | 0 |
+| 3 Against whom | 24 | 1 | 0 |
+| 4 What could defeat it | 0 | 25 | 0 |
+| 5 The evidence | 0 | 25 | 0 |
+| 6 The first step | 25 | 0 | 0 |
+| 7 What is left | 0 | 25 | 0 |
+| 8 The alternatives | 0 | 25 | 0 |
+
+"Partial" means some facts are there and the packet names the ones that are not. Question 6 is
+answered when the packet names what to do next, so it always is while anything is missing.
+
+## Where a buyer got stuck
+
+Worst first. "Fixed" means fixed in the pull request that added this page.
+
+| # | What happened | How often | State |
+|---|---|---|---|
+| 1 | **Paid judgments listed as open.** The index does not load the court's own "satisfied" records | 11 of the first 25 files search listed had a satisfaction on record | Open: PR 415 loads them |
+| 2 | **The wrong amount against the wrong person.** One court file can hold dozens of judgments against different people. Search adds them up and shows the total against each name | 5 of 25. The worst read $750,908; that debtor's own judgment was $2,073.73, and it was paid | Packet fixed. Search still shows the total |
+| 3 | Every lead failed (grade F) once the licensing check had run, because its question is not answered yet | Not in this walk (the check has not run on the pilot): found in the code | Fixed: reads "unknown" |
+| 4 | Amount owed today not worked out: the court prints no interest rate and no state rate is approved | 20 of 25; the other 5 were paid | Needs a decision on the state rate |
+| 5 | Can't tell what is ahead. The county's index has no amounts and no parcel numbers | 25 of 25 | Partly fixed: records under the same name are listed as leads. 17 of 25 had some: 9 a mortgage, 5 a deed out after the judgment, 2 a federal tax lien |
+| 6 | Can't tell who holds the judgment now | 25 of 25 | Open: no assignments loaded for this court |
+| 7 | Can't rule out bankruptcy: the four New York courts' history is not loaded in the pilot | 25 of 25 | Open |
+| 8 | A co-owner is on the title, and the packet did not say so | 8 of 25 | Fixed: named as a gap |
+| 9 | Homestead is not on the roll we load | 25 of 25 | Open |
+| 10 | No docket, so no proof the debtor was served | 25 of 25 | Open |
+| 11 | "Other judgments against this debtor" is always empty: each filing is its own debtor record | 25 of 25 | Open: search the name |
+| 12 | Search prints a judgment once per parcel and per debtor | 63 rows for 31 files | Open |
+| 13 | A freshly built index has no judgment list until `search_index compact` is run | once | Open |
+| 14 | A transcript's case number is the county clerk's, not the first court's | 21 of 100 judgments checked | Fixed: the sheet says so |
+
+## The sheet
+
+For 100 stored Westchester judgments picked at random, the court prints a court and a case
+number on all 100. The sheet fills both on all 100, and no number differs from the source. The
+court prints no interest rate on any of them, so that column stays blank.
+
+## Reading a two-minute page
+
+It fits one sheet for 24 of the 25. Each line carries a number that points to its record and
+the date we last read it. A line that starts "can't tell" is a gap in our data. It never means
+"no". Records listed under "the same name" are leads to check: they are not proof it is the same
+person or the same property, and they are never subtracted from anything.

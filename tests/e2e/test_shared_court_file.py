@@ -121,3 +121,48 @@ def test_an_unknown_debtor_and_a_file_with_one_debt(
     a, b = _packet(world, D1), _packet(world, D3)
     assert a is not None and b is not None
     assert cp.write(a, tmp_path) != cp.write(b, tmp_path)  # one packet per debtor, none lost
+
+
+def test_land_records_under_the_same_name_are_leads(world: tuple[Any, Path]) -> None:
+    """A land index with names but no parcels: mortgages, tax liens and later deeds under the
+    exact name are listed as leads. They never touch the money, and a deed before the judgment,
+    another county's record or another name is left out."""
+    con, _tmp = world
+    src = "fl.testcounty.names_index"
+    con.execute(f"DELETE FROM instruments WHERE source_id = '{src}'")
+    con.execute("INSERT INTO names (source_id, party_id, raw_name, name_key, jurisdiction) "
+                f"SELECT '{src}', 'n1', raw_name, name_key, '12017' FROM names "
+                f"WHERE source_id = '{CIV}' AND party_id = 'd1' "
+                f"UNION ALL SELECT '{src}', 'n2', raw_name, name_key, '12099' FROM names "
+                f"WHERE source_id = '{CIV}' AND party_id = 'd1' "
+                f"UNION ALL SELECT '{src}', 'n3', raw_name, name_key, '12017' FROM names "
+                f"WHERE source_id = '{CIV}' AND party_id = 'd3'")  # fmt: skip
+    docs = [("m1", "MORTGAGE", "2020-05-01", "n1", "borrower"),
+            ("m2", "MORTGAGE", "2021-05-01", "n2", "borrower"),  # another county
+            ("m3", "MORTGAGE", "2021-06-01", "n3", "borrower"),  # another name
+            ("m4", "MORTGAGE", "2021-07-01", "n1", "lender"),  # the name lent the money
+            ("x1", "TAX_LIEN_FEDERAL", "2023-01-01", "n1", "debtor"),
+            ("d0", "DEED", "2019-01-01", "n1", "grantor"),  # before the judgment
+            ("d9", "DEED", "2025-06-01", "n1", "grantor")]  # fmt: skip
+    for uid, kind, on, who, role in docs:
+        con.execute("INSERT INTO instruments (source_id, instrument_uid, doc_type, recorded_on) "
+                    "VALUES (?, ?, ?, ?)", [src, uid, kind, on])  # fmt: skip
+        con.execute("INSERT INTO instrument_parties VALUES (?, ?, ?, ?)", [src, uid, who, role])
+    p = _packet(world, D1)
+    assert p is not None
+    net = p["questions"]["7_net"]
+    assert [(d["ref"], d["what"]) for d in net["same_name_records"]] == [
+        (f"{src}:d9", "deed out after the judgment"), (f"{src}:x1", "federal tax lien"),
+        (f"{src}:m1", "mortgage given")]  # fmt: skip
+    assert all(m["equity_behind_lien"] is None for m in net["money"])  # never netted
+    assert f"{src}:m1" in p["questions"]["5_evidence"] and f"{src}:m1" in p["data_dates"]
+    page, md = cp.brief(p), cp.markdown(p)
+    assert "a lead to check, not proof" in page and "a lead to check, not proof" in md
+    assert "federal tax lien, 2023-01-01, amount not stated" in page
+    # as of a date, what was recorded later is not listed
+    con2, tmp = world
+    cut = cp.package(con2, REF, date(2024, 12, 31), lake=tmp / "lake", cache=tmp / "none.json",
+                     debtor_ref=D1)  # fmt: skip
+    assert cut is not None
+    assert [d["what"] for d in cut["questions"]["7_net"]["same_name_records"]] == [
+        "federal tax lien", "mortgage given"]  # fmt: skip

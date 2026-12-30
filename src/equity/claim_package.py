@@ -802,6 +802,14 @@ def package(
     )
     if file is not None:
         questions["1_owned"]["file"] = file
+    untied = {str(m["parcel_uid"])[:5] for m in sheet["money"]
+              if m.get("parcel_uid") and not m.get("mortgages_recorded")}  # fmt: skip
+    if untied and r.get("name_key"):
+        found = same_name_records(con, r["name_key"], untied, r["recorded_on"], cut)
+        if found:
+            questions["7_net"]["same_name_records"] = found
+            refs |= {d["ref"] for d in found}
+            questions["5_evidence"] = sorted(refs)
     if r.get("parcel_debtors"):
         questions["3_against_whom"]["parcel_debtors"] = r["parcel_debtors"]
     # the date each cited source was last read (equity.freshness), and a warning when a
@@ -829,6 +837,69 @@ def _checked_line(roll: dict[str, Any], ref: str) -> list[str]:
         f"Of those, {roll['owned_equity_checked_parcels']} parcels worth "
         f"{_money(roll['owned_equity_checked_est'])}: {roll['equity_label']}, `{ref}`"
     ]
+
+
+# What a same-name record in the land index would mean for the claim, by its type and the side
+# the name is on. A deed counts only when the debtor gave it after the judgment.
+SAME_NAME = {
+    ("MORTGAGE", "borrower"): "mortgage given",
+    ("DEED_OF_TRUST", "borrower"): "mortgage given",
+    ("TAX_LIEN_FEDERAL", "debtor"): "federal tax lien",
+    ("TAX_LIEN_STATE", "debtor"): "state tax lien",
+    ("RELEASE", "borrower"): "release of a mortgage",
+    ("RELEASE", "debtor"): "release of a lien",
+    ("DEED", "grantor"): "deed out after the judgment",
+}
+SAME_NAME_NOTE = "same name only: a lead to check, not proof it is this person or this property"
+
+
+def same_name_records(
+    con: duckdb.DuckDBPyConnection,
+    name_key: str,
+    counties: set[str],
+    dated: date | None,
+    cut: date | None = None,
+) -> list[dict[str, Any]]:
+    """The land records of these counties (FIPS) under the debtor's exact name key, for a county
+    whose index prints names but no parcel: mortgages given, tax liens, releases, and deeds out
+    after the judgment (`dated`), newest first. Never netted and never graded: the record does
+    not say which property it is on, nor that it is the same person (SAME_NAME_NOTE)."""
+    if not counties or not (_has(con, "names") and _has(con, "instruments")):
+        return []
+    who = _rows(con, "SELECT DISTINCT source_id, party_id FROM names "  # noqa: S608
+                     "WHERE name_key = ? "
+                     f"AND jurisdiction IN ({', '.join('?' for _ in counties)}) LIMIT 2000",
+                [name_key, *sorted(counties)])  # fmt: skip
+    out: dict[tuple[str, str], dict[str, Any]] = {}
+    for src in sorted({w["source_id"] for w in who}):
+        ids = [w["party_id"] for w in who if w["source_id"] == src]
+        for d in _rows(con, f"""
+                SELECT DISTINCT i.instrument_uid, i.doc_type, p.role, i.recorded_on, i.amount
+                FROM instrument_parties p JOIN instruments i
+                  ON i.source_id = p.source_id AND i.instrument_uid = p.instrument_uid
+                WHERE p.source_id = ? AND p.party_id IN ({", ".join("?" for _ in ids)})
+                """, [src, *ids]):  # noqa: S608  # fmt: skip
+            what = SAME_NAME.get((d["doc_type"], d["role"]))
+            on = d["recorded_on"]
+            if what is None or (cut is not None and (on is None or on > cut)):
+                continue
+            if d["doc_type"] == "DEED" and (dated is None or on is None or on <= dated):
+                continue
+            ref = f"{src}:{d['instrument_uid']}"
+            out[(ref, what)] = {"ref": ref, "what": what, "recorded_on": on,
+                                "amount": d["amount"]}  # fmt: skip
+    return sorted(out.values(), key=lambda d: (d["recorded_on"] or date.min, d["ref"]),
+                  reverse=True)  # fmt: skip
+
+
+def _same_name_lines(p: dict[str, Any], most: int | None = None) -> list[tuple[str, str]]:
+    found = p["questions"]["7_net"].get("same_name_records") or []
+    out = [(f"{d['what']}, {d['recorded_on'] or 'no date'}, "
+            + ("amount not stated" if d["amount"] is None else _money(d["amount"])), d["ref"])
+           for d in found[:most]]  # fmt: skip
+    if most is not None and len(found) > most:
+        out.append((f"and {len(found) - most} more, in the packet", p["judgment_ref"]))
+    return out
 
 
 def _file_line(p: dict[str, Any]) -> str | None:
@@ -979,6 +1050,9 @@ def markdown(p: dict[str, Any]) -> str:
     po = q["7_net"]["payoff"]
     lines.append(f"- {po['fact']}, `{jref}`")
     lines += [f"  {x}" for x in ["", "```", *po["schedule"], "```"]] if "schedule" in po else []
+    if same := _same_name_lines(p):
+        lines += ["", f"County land records under the debtor's exact name ({SAME_NAME_NOTE}):", ""]
+        lines += [f"- {t}, `{r}`" for t, r in same]
     for st in q["7_net"].get("stack_as_of", []):
         pos, m = st.get("position") or {}, st["mortgages_open"]
         rank = f"rank {pos['rank']}" if "rank" in pos else pos.get("error", "no lien position")
@@ -1041,10 +1115,14 @@ DEFEATS = {
     "enforce_window": "whether it can still be enforced",
     "lien_recorded": "whether it is a lien on the property",
     "bankruptcy": "whether the debtor went bankrupt",
+    "title": "whether a co-owner's rights protect it",
     "homestead": "whether it is a homestead",
     "transfers": "whether property was deeded away after the judgment",
     "deceased": "whether the debtor has died",
 }
+
+
+NAMES_ONLY = "the county's land index loaded here names people, not parcels"
 
 
 def _mark(have: list[bool], missing: list[str]) -> dict[str, Any]:
@@ -1099,8 +1177,10 @@ def answers(p: dict[str, Any]) -> dict[str, dict[str, Any]]:
     out["3_against_whom"] = _mark([bool(whom["obligors"])], lacks)
 
     known = [checks[k]["status"] != "unknown" for k in DEFEATS if k in checks]
-    lacks = [f"{DEFEATS[k]}: {checks[k]['fact']}" for k in DEFEATS
-             if k in checks and checks[k]["status"] == "unknown"]  # fmt: skip
+    facts4 = {k: checks[k]["fact"] for k in DEFEATS if k in checks}
+    if net.get("same_name_records") and "are not loaded" in facts4.get("transfers", ""):
+        facts4["transfers"] = NAMES_ONLY
+    lacks = [f"{DEFEATS[k]}: {f}" for k, f in facts4.items() if checks[k]["status"] == "unknown"]
     served = q["4_what_defeats"]["service_of_process"]
     if served["status"] != "docket mentions":
         lacks.append(served["fact"])
@@ -1123,6 +1203,8 @@ def answers(p: dict[str, Any]) -> dict[str, dict[str, Any]]:
     why = checks.get("senior_debt", {}).get("fact", "not checked")
     if checks.get("senior_debt", {}).get("status") != "unknown":
         why = "not all known"  # the check speaks of the best parcel, not of these
+    elif net.get("same_name_records"):
+        why = NAMES_ONLY
     lacks += [
         f"{x}: {why}"
         for x in _per_parcel(
@@ -1270,6 +1352,7 @@ def _ahead(m: dict[str, Any]) -> list[tuple[str, str | None]]:
     return out
 
 
+BRIEF_RECORDS = 6  # same-name land records on the page, newest first
 BRIEF_PARCELS = 5  # the most valuable ones; the packet lists every parcel
 
 
@@ -1318,8 +1401,8 @@ def _brief_property(p: dict[str, Any], dref: str) -> list[tuple[str, list[tuple[
 
 def brief(p: dict[str, Any]) -> str:
     """The two-minute page for one lead (HTML, letter size): who owes, how much, on which
-    property, what is ahead, what is left, what could not be checked. Every line gives the ref
-    of its record and the date that was last read, so each can be re-derived. What is not in
+    property, what is ahead, what is left, what could not be checked. Every line is numbered to
+    its record and the date that was last read (Sources), so each can be re-derived. What is not in
     the records reads "can't tell", never "no"."""
     q, dates, jref = p["questions"], p.get("data_dates") or {}, p["judgment_ref"]
     own, who, whom, net = (q["1_owned"], q["2_who_enforces"], q["3_against_whom"], q["7_net"])
@@ -1346,6 +1429,18 @@ def brief(p: dict[str, Any]) -> str:
               for c in _checks(p).values() if c["status"] == "fail"]  # fmt: skip
     if failed:
         blocks.append(("Stops it now", failed))
+    same = _same_name_lines(p, BRIEF_RECORDS)
+    if same:
+        blocks.append(("County land records under the same name",
+                       [(SAME_NAME_NOTE, jref), *same]))  # fmt: skip
+    cited: list[str] = []  # each record once, numbered as it is first cited
+
+    def mark(ref: str | None) -> str:
+        ref = ref or jref
+        if ref not in cited:
+            cited.append(ref)
+        return f" <sup>[{cited.index(ref) + 1}]</sup>"
+
     out = ["<!DOCTYPE html>", '<html lang="en"><head><meta charset="utf-8">',
            '<meta name="viewport" content="width=device-width, initial-scale=1">',
            f"<title>Lead {e(jref)}</title><style>{PAGE_CSS}</style></head><body>",
@@ -1355,14 +1450,16 @@ def brief(p: dict[str, Any]) -> str:
     out += [f'<div class="warn">{e(w)}</div>' for w in p.get("freshness_warnings", [])]
     out.append("<table>")
     for head, lines in blocks:
-        cell = "<br>".join(e(t.replace("`", "")) + _cite(r, dates) for t, r in lines)
+        cell = "<br>".join(e(t.replace("`", "")) + mark(r) for t, r in lines)
         out.append(f"<tr><th>{e(head)}</th><td>{cell}</td></tr>")
     out.append("</table><h2>What we couldn't check</h2><ul>")
     out += [f"<li>{e(x.replace('`', ''))}</li>" for k, a in answers(p).items()
             if k not in ("5_evidence", "8_alternatives") for x in a["missing"]]  # fmt: skip
     marks = "; ".join(f"{i} {QUESTIONS[k].lower()}: {a['status']}"
                       for i, (k, a) in enumerate(answers(p).items(), 1))  # fmt: skip
-    out += ["</ul>", f"<footer>The eight questions: {e(marks)}. Facts, not advice. Not for "
+    out += ["</ul><h2>Sources</h2>", '<ol class="d" style="white-space: normal">']
+    out += [f"<li>{_cite(r, dates)}</li>" for r in cited]
+    out += ["</ol>", f"<footer>The eight questions: {e(marks)}. Facts, not advice. Not for "
             "credit, insurance, employment or housing decisions.</footer>",
             "</body></html>"]  # fmt: skip
     return "\n".join(out) + "\n"

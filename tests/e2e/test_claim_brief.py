@@ -64,11 +64,15 @@ def test_the_two_minute_page_cites_every_line(packet: dict[str, Any]) -> None:
     page = cp.brief(packet)
     rows = re.findall(r"<tr><th>(.*?)</th><td>(.*?)</td></tr>", page)
     heads = [k for k, _ in rows]
+    sources = re.findall(r"<li> <code>(.*?)</code> <span class=\"d\">(.*?)</span></li>", page)
+    assert len(sources) == len({ref for ref, _ in sources}) and all(d for _, d in sources)
+    assert sources[0][0].startswith(LIENS)  # the debtor's own record comes first
     assert heads[:5] == ["Who owes", "How much", "On which property", "What is ahead",
                          "What is left"]  # fmt: skip
     for k, cell in rows:
         for line in cell.split("<br>"):
-            assert "<code>" in line and 'class="d">' in line, (k, line)
+            n = re.search(r"<sup>\[(\d+)\]</sup>$", line)
+            assert n and 1 <= int(n[1]) <= len(sources), (k, line)
     cells = dict(rows)
     assert "$25,000.00 judgment of 2024-01-15" in cells["How much"]
     assert "not calculated (no court judgment is loaded" in cells["How much"]
