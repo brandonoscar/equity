@@ -36,7 +36,7 @@ names the fact it read; unknown means the fact is not collected yet, never that 
   deceased        no death record matched
   licensing       the action gate (config/action_gate.yaml, equity.matching.gate) allows the
                   action. A fail only on something known that bars it (GATE_BARS: a licence
-                  required and not held, a protected person, a source whose use is restricted).
+                  required and not held, a protected person), whatever else the gate says.
                   Any other reason the gate holds a row is a question not answered yet (a
                   licensing decision not made, a check not run) or is about one of the debtor's
                   debts, not surely this one: unknown, with each reason named
@@ -66,7 +66,7 @@ ORDER = "ABCDF"
 # debtor. The rest are unanswered questions, or facts of one of the debtor's debts or parcels
 # (the index keeps the blocks per debtor), which this checklist's own checks read for the
 # judgment itself.
-GATE_BARS = frozenset({"licensing_required", "protected_person", "use_restricted"})
+GATE_BARS = frozenset({"licensing_required", "protected_person"})
 # What a gate block that needs an answer is missing, in words; others are shown by name.
 GATE_MISSING = {
     "licensing_unknown": "licensing not decided for the state (config/action_gate.yaml)",
@@ -202,14 +202,13 @@ def _gate(r: dict[str, Any]) -> dict[str, str]:
     """The action gate's answer: pass when it allows the action, fail on a known bar
     (GATE_BARS), else unknown with every reason it gives. An unanswered question never fails."""
     eligible, blocks = r.get("gate_eligible"), list(r.get("gate_blocks") or [])
-    if eligible is None:
-        return _check("licensing", "unknown", "the action gate has not run on this debtor, so "
-                      "licensing is not answered (config/action_gate.yaml)")  # fmt: skip
-    if eligible:
-        return _check("licensing", "pass", "gate allows")
-    bars = [b for b in blocks if b in GATE_BARS]
+    bars = [b for b in blocks if b in GATE_BARS]  # first: one record of the debtor may be clear
     if bars:
         return _check("licensing", "fail", f"the action gate bars it: {', '.join(bars)}")
+    if eligible is None:
+        return _check("licensing", "unknown", "licensing not set (config/action_gate.yaml)")
+    if eligible:
+        return _check("licensing", "pass", "gate allows")
     why = "; ".join(GATE_MISSING.get(b, b) for b in sorted(blocks, key=lambda b: (
         b not in GATE_MISSING, b)))  # fmt: skip
     return _check("licensing", "unknown", why or "the action gate holds it and gives no reason")
@@ -280,6 +279,9 @@ def checks(
                _check("amount", "pass", f"{amt:,.2f} ({basis})"))  # fmt: skip
     if r.get("satisfied_on"):
         out.append(_check("standing", "fail", f"satisfaction on {r['satisfied_on']}"))
+    elif r.get("ended_undated"):
+        out.append(_check("standing", "fail", f"the court shows it {r['ended_undated']}, with no "
+                          "date"))  # fmt: skip
     elif r.get("vacated_on"):
         out.append(_check("standing", "fail", f"vacated on {r['vacated_on']}"))
     elif status and re.search(f"{cfg['dismissed_status']}|{cfg['bankruptcy_status']}",

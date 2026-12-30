@@ -83,6 +83,14 @@ def test_every_gate_block_is_a_bar_or_a_named_unknown() -> None:
     assert got["licensing"]["status"] == "fail" and letter == "F"
 
 
+def test_a_bar_holds_even_when_another_record_of_the_debtor_is_clear() -> None:
+    """The index keeps one answer per debtor: eligible when any record is, with every block."""
+    for eligible in (True, None):
+        row = {**ROW, "gate_eligible": eligible, "gate_blocks": ["protected_person"]}
+        c = next(x for x in checks(row, 1, rubric()) if x["check"] == "licensing")
+        assert c["status"] == "fail" and "protected_person" in c["fact"]
+
+
 def test_a_release_the_gate_saw_leaves_standing_open() -> None:
     """The gate's blocks are per debtor: a release of one debt is not surely this judgment's,
     and is not dropped either."""
@@ -93,4 +101,4 @@ def test_a_release_the_gate_saw_leaves_standing_open() -> None:
 def test_a_gate_that_never_ran_is_unknown() -> None:
     cl = checks({**ROW, "gate_eligible": None, "gate_blocks": None}, 1, rubric())
     c = next(x for x in cl if x["check"] == "licensing")
-    assert c["status"] == "unknown" and "has not run" in c["fact"]
+    assert c["status"] == "unknown" and "licensing not set" in c["fact"]

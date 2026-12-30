@@ -206,15 +206,97 @@ def _property(con: duckdb.DuckDBPyConnection, uid: str, debtor_key: str | None,
     }  # fmt: skip
 
 
+def own_judgments(con: duckdb.DuckDBPyConnection, src: str, case_uid: str,
+                  debtor_ref: str | None) -> dict[str, Any] | None:  # fmt: skip
+    """The judgments of a court file that name this debtor, when the file holds several that do
+    not all name the same people (a state agency files dozens of employers' judgments in one);
+    None when the file is one debt to one set of debtors. court_judgments keeps one row per file
+    and adds its judgments up, so without this each debtor would read as owing all of them."""
+    names = {r[0] for r in con.execute("SELECT table_name FROM duckdb_tables()").fetchall()}
+    if not {"judgment_ids", "judgment_obligors"} <= names or debtor_ref is None:
+        return None
+    got = _rows(con, """
+        SELECT i.judgment_uid, min(i.entered_on) AS entered_on, max(i.principal) AS principal,
+               count(DISTINCT i.principal) AS amounts,
+               coalesce(list(DISTINCT b.party_id ORDER BY b.party_id)
+                        FILTER (WHERE b.party_id IS NOT NULL), []) AS who
+        FROM judgment_ids i LEFT JOIN judgment_obligors b
+          ON b.source_id = i.source_id AND b.judgment_uid = i.judgment_uid
+        WHERE i.source_id = ? AND i.case_uid = ? GROUP BY ALL ORDER BY i.judgment_uid""",
+                [src, case_uid])  # fmt: skip
+    if len({tuple(j["who"]) for j in got}) < 2:
+        return None
+    mine = [j for j in got if debtor_ref.removeprefix(f"{src}:") in j["who"]]
+    ids = [j["judgment_uid"] for j in mine]
+    out = {
+        "judgments_in_file": len(got),
+        "debtors_in_file": len({w for j in got for w in j["who"]}),
+        "judgment_uids": ids,
+        "debtor_refs": sorted({f"{src}:{w}" for j in mine for w in j["who"]} | {debtor_ref}),
+        "amount": float(sum(j["principal"] for j in mine))
+        if mine and all(j["amounts"] == 1 for j in mine) else None,
+        "entered_on": min((j["entered_on"] for j in mine if j["entered_on"]), default=None),
+        "ended": None,
+    }  # fmt: skip
+    if ids and "judgment_events" in names:  # how each of this debtor's judgments ended
+        marks = ", ".join("?" for _ in ids)
+        sql = f"""SELECT count(DISTINCT judgment_uid) AS n, max(event_date) AS on_date
+                  FROM judgment_events WHERE source_id = ? AND event = ?
+                  AND judgment_uid IN ({marks})"""  # noqa: S608
+        out["ended"] = {e: _rows(con, sql, [src, e, *ids])[0]
+                        for e in ("satisfied", "vacated", "partial_satisfaction")}  # fmt: skip
+    return out
+
+
+def _only_own(rows: list[dict[str, Any]], own: dict[str, Any]) -> list[dict[str, Any]]:
+    """The rows of the debtors this debtor's own judgments name, with those judgments' amount,
+    date and ending in place of the whole file's."""
+    over: dict[str, Any] = {"amount": own["amount"],
+                            "recorded_on": own["entered_on"] or rows[0]["recorded_on"]}  # fmt: skip
+    if own["ended"] is not None:
+        n = len(own["judgment_uids"])
+        paid, void, part = (own["ended"][k] for k in ("satisfied", "vacated",
+                                                      "partial_satisfaction"))  # fmt: skip
+        over["satisfied_on"] = paid["on_date"] if paid["n"] == n else None
+        over["ended_undated"] = next((w for w, e in (("satisfied", paid), ("vacated", void))
+                                      if e["n"] == n and e["on_date"] is None), None)  # fmt: skip
+        over["vacated_on"] = void["on_date"] if void["n"] == n else None
+        some = [e["on_date"] for e in (paid, void) if 0 < e["n"] < n] + (
+            [part["on_date"]] if part["n"] else [])  # fmt: skip
+        over["partial_satisfied_on"] = max((d for d in some if d), default=None)
+        over["satisfaction_text"] = over["partial_satisfaction_text"] = None
+    out = []
+    for r in rows:
+        if r["debtor_ref"] not in own["debtor_refs"]:
+            continue
+        r = {**r, **over}
+        if r.get("obligors"):
+            r["obligors"] = [o for o in r["obligors"] if o["ref"] in own["debtor_refs"]]
+            r["obligor_count"] = len(r["obligors"])
+        out.append(r)
+    return out
+
+
 def judgment_sheet(con: duckdb.DuckDBPyConnection, ref: str, as_of: date | None = None,
-                   config_dir: Path | None = None) -> dict[str, Any] | None:  # fmt: skip
+                   config_dir: Path | None = None, debtor_ref: str | None = None
+                   ) -> dict[str, Any] | None:  # fmt: skip
     """The collectability sheet for one judgment_ref (judgments_ranked), or None when there
-    is no such judgment (or it is a restricted kind). Raises LookupError without the table."""
+    is no such judgment (or it is a restricted kind). Raises LookupError without the table.
+    A court file holding judgments against different people gives the sheet of one debtor's own
+    (own_judgments): `debtor_ref`, else the first one listed; record["file"] says so."""
     src = judgments_from(con)
     rows = _rows(con, f"SELECT * FROM {src} WHERE judgment_ref = ?"  # noqa: S608
                       f"{not_restricted('source_id')} ORDER BY parcel_uid", [ref])  # fmt: skip
+    if debtor_ref is not None:  # that debtor's rows first: the sheet reads its facts off them
+        rows.sort(key=lambda r: r.get("debtor_ref") != debtor_ref)
+        rows = rows if rows and rows[0].get("debtor_ref") == debtor_ref else []
     if not rows:
         return None
+    own = (own_judgments(con, str(rows[0]["source_id"]), ref.split(":", 1)[-1],
+                         rows[0].get("debtor_ref"))
+           if rows[0].get("doc_type") == "COURT_JUDGMENT" else None)  # fmt: skip
+    if own is not None:
+        rows = _only_own(rows, own)
     j = rows[0]
     cut, as_of = as_of, as_of or datetime.now(UTC).date()
     record = {k: j.get(k) for k in (
@@ -240,6 +322,13 @@ def judgment_sheet(con: duckdb.DuckDBPyConnection, ref: str, as_of: date | None 
     ):
         if k in j:
             record[k] = j[k]
+    if own is not None:
+        record["file"] = own
+    if len({r.get("debtor_ref") for r in rows}) > 1:  # whose parcel each is, and how matched
+        record["parcel_debtors"] = {
+            r["parcel_uid"]: {k: r.get(k) for k in ("debtor_ref", "debtor_name", "grade",
+                                                    "grade_rule")}
+            for r in reversed(rows) if r.get("parcel_uid")}  # fmt: skip
     money = [{k: r.get(k) for k in ("parcel_uid", "parcel_value", "value_basis",
                                     "value_tax_year", "mortgages_recorded", "senior_items",
                                     "senior_known", "senior_unknown", "equity_behind_lien",

@@ -5,7 +5,8 @@ stored rows only (judgment, court_case, judgment_obligor, party, address, judgme
     county          the county whose court or clerk holds the judgment (court_case.jurisdiction,
                     else judgment.jurisdiction, a county FIPS code); a transcript's county is
                     the one it was filed in, not the issuing court's. Blank for a federal or
-                    statewide source, which prints no county
+                    statewide source, which prints no county, and for a sale notice, whose
+                    county is the property's
     court_name      the court, by its id in the data (COURTS, federal districts by their code);
                     for a transcript of judgment, the issuing court as the clerk prints it
                     (case type "Transcript of judgment: <court>"). A court id with no name here
@@ -14,7 +15,7 @@ stored rows only (judgment, court_case, judgment_obligor, party, address, judgme
                     said to be one in the notes: the issuing court's number is a different one
     rate_pct        the interest rate the court prints on the judgment, in percent; blank where
                     none is printed. A stored rate of 1 or more is not a fraction: blank, noted
-    rate_basis      "printed by the court on the judgment" beside a rate, else blank. A state's
+    rate_basis      where the rate is printed: the judgment, or a sale notice; else blank. A state's
                     legal rate is never filled in: none is approved
     principal,      as the court prints them; a source that prints one total gives only the
     interest, costs total (Total judgment amount), so principal is filled only beside a printed
@@ -25,7 +26,8 @@ stored rows only (judgment, court_case, judgment_obligor, party, address, judgme
     guarantor       yes when the record prints one as guarantor; never no
     joint_several   yes when the record prints the liability as joint and several; never no
     payments        partial satisfactions of record: date and amount, "amount not stated"
-    satisfied_on    the date of the court's own satisfaction event
+    satisfied_on    the date of the court's own satisfaction event; left out, with a note, when
+                    the court renews, revives or vacates the judgment on or after it
     vacated_on      the date of the court's own vacatur event
 
 Two stored rows that disagree on one fact fill neither: the fact stays blank and the notes say
@@ -52,6 +54,7 @@ FIELDS = ("county", "court_name", "case_number", "rate_pct", "rate_basis", "prin
           "interest", "costs", "debtor_address", "other_debtors", "guarantor", "joint_several",
           "payments", "satisfied_on", "vacated_on")  # fmt: skip
 RATE_BASIS = "printed by the court on the judgment"
+NOTICE_BASIS = "printed on the sale notice"
 _COLS = {
     "judgment": {"judgment_uid": V, "case_uid": V, "source_id": V, "jurisdiction": V,
                  "principal": "DECIMAL(14,2)", "interest": "DECIMAL(14,2)",
@@ -154,27 +157,34 @@ def _query(con: duckdb.DuckDBPyConnection, sql: str) -> list[dict[str, Any]]:
 
 
 def load(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str], claims: str = "claims",
-         ) -> dict[str, dict[str, Any]]:  # fmt: skip
-    """claim_uid -> FIELDS (each None when the record does not state it) and `notes`, for every
-    claim in `claims` (claim_uid, source_id) that is a court judgment stored in `lake`, or a
-    recorded lien exactly one stored judgment names. Tables it makes are prefixed ic_."""
+         ) -> dict[tuple[str, str], dict[str, Any]]:  # fmt: skip
+    """(source_id, claim_uid) -> FIELDS (each None when the record does not state it) and `notes`,
+    for every claim in `claims` (claim_uid, source_id) that is a court judgment stored in `lake`,
+    or a recorded lien exactly one stored judgment names. Tables it makes are prefixed ic_."""
     from equity.matching.resolve import _view
 
     if not sources:
         return {}
-    for t, cols in _COLS.items():
+    for t, cols in _COLS.items():  # only the rows that stand: a corrected one is superseded
         con.execute(f"DROP VIEW IF EXISTS ic_{t}")
-        _view(con, f"ic_{t}", lake, sorted(set(sources)), t, cols)
+        con.execute(f"DROP VIEW IF EXISTS ic_all_{t}")
+        _view(con, f"ic_all_{t}", lake, sorted(set(sources)), t, {**cols, "superseded_at": V})
+        con.execute(f"CREATE TEMP VIEW ic_{t} AS SELECT * FROM ic_all_{t} "  # noqa: S608
+                    "WHERE superseded_at IS NULL")  # fmt: skip
+    # claim_uid here is <source_id>\x1f<uid>: the same uid in two sources is two claims.
     con.execute(f"""
         CREATE OR REPLACE TEMP TABLE ic_of AS
-        SELECT DISTINCT c.claim_uid, j.judgment_uid, j.case_uid, j.source_id
+        SELECT DISTINCT c.source_id || chr(31) || c.claim_uid AS claim_uid, j.judgment_uid,
+               j.case_uid, j.source_id, false AS linked
         FROM {claims} c JOIN ic_judgment j
           ON j.source_id = c.source_id AND j.judgment_uid = c.claim_uid
         UNION
-        SELECT DISTINCT c.claim_uid, j.judgment_uid, j.case_uid, j.source_id
+        SELECT DISTINCT c.source_id || chr(31) || c.claim_uid, j.judgment_uid, j.case_uid,
+               j.source_id, true
         FROM {claims} c JOIN ic_judgment j
           ON j.source_id = c.source_id AND j.lien_instrument_uid = c.claim_uid
-        QUALIFY count(DISTINCT j.judgment_uid) OVER (PARTITION BY c.claim_uid) = 1
+        WHERE j.judgment_uid <> c.claim_uid
+        QUALIFY count(DISTINCT j.judgment_uid) OVER (PARTITION BY c.source_id, c.claim_uid) = 1
     """)  # noqa: S608
     money: defaultdict[str, list[dict[str, Any]]] = defaultdict(list)
     for r in _query(con, "SELECT DISTINCT o.claim_uid, j.jurisdiction, j.principal, j.interest, "
@@ -214,10 +224,13 @@ def load(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str], claims:
                          "ic_of o JOIN ic_judgment_event e USING (source_id, "
                          "judgment_uid) ORDER BY ALL"):  # fmt: skip
         events[r["claim_uid"]].append(r)
-    sql = "SELECT claim_uid, judgment_uid FROM ic_of WHERE claim_uid <> judgment_uid"
+    sql = "SELECT claim_uid, judgment_uid FROM ic_of WHERE linked"
     linked = {r["claim_uid"]: r["judgment_uid"] for r in _query(con, sql)}
-    return {uid: _facts(uid, money[uid], case[uid], who[uid], events[uid], linked.get(uid))
-            for uid in money}  # fmt: skip
+    out = {}
+    for k in money:
+        src, _, uid = k.partition("\x1f")
+        out[(src, uid)] = _facts(uid, money[k], case[k], who[k], events[k], linked.get(k))
+    return out
 
 
 def _facts(uid: str, money: list[dict[str, Any]], case: list[dict[str, Any]],
@@ -226,7 +239,8 @@ def _facts(uid: str, money: list[dict[str, Any]], case: list[dict[str, Any]],
     out: dict[str, Any] = dict.fromkeys(FIELDS)
     notes: list[str] = [f"court facts from judgment {linked}"] if linked else []
     clash: list[str] = []
-    if not uid.startswith("writ:"):  # a sale notice's jurisdiction is the property's county
+    notice = "writ:" in uid  # a sale notice: its jurisdiction is the property's county
+    if not notice:
         fips = _one(case, "jurisdiction", clash, "county") or (
             _one(money, "jurisdiction", clash, "county") if not case else None)  # fmt: skip
         out["county"] = _counties().get(str(fips))
@@ -241,7 +255,7 @@ def _facts(uid: str, money: list[dict[str, Any]], case: list[dict[str, Any]],
                      "court's")  # fmt: skip
     rate = _one(money, "rate", clash, "interest rate")
     if rate is not None and 0 < rate < 1:
-        out["rate_pct"], out["rate_basis"] = _percent(rate), RATE_BASIS
+        out["rate_pct"], out["rate_basis"] = _percent(rate), NOTICE_BASIS if notice else RATE_BASIS
     elif rate is not None and rate >= 1:
         notes.append(f"stored interest rate {rate} is not a fraction: left out")
     out["interest"] = _one(money, "interest", clash, "interest")
@@ -277,8 +291,8 @@ def _debtors(out: dict[str, Any], who: list[dict[str, Any]]) -> None:
         q["said"] |= p["said"]
         q["at"] += [a for a in p["at"] if a not in q["at"]]
     several = len(names) > 1
-    at = [f"{n}: {a}" if several else a for n, q in names.items() for a in q["at"]]
-    out["debtor_address"] = "; ".join(at) or None
+    where = [f"{n}: {a}" if several else a for n, q in names.items() for a in q["at"]]
+    out["debtor_address"] = "; ".join(where) or None
     out["obligors"] = [(n, ", ".join(sorted(q["said"]))) for n, q in names.items()]
 
 
@@ -292,20 +306,28 @@ def _events(out: dict[str, Any], notes: list[str], events: list[dict[str, Any]])
         days = [e["event_date"] for e in found if e["event_date"]]
         out[field] = min(days) if days else None
         out[event] = True if found else None
+    end = out["satisfied_on"]
+    after = [e for e in events if e["event"] in ("renewed", "revived", "vacated")
+             and (end is None or e["event_date"] is None or e["event_date"] >= end)]  # fmt: skip
+    if out["satisfied"] and after:  # what stands now is not on the record in so many words
+        said = ", ".join(f"{e['event']} {e['event_date'] or 'no date'}" for e in after)
+        notes.append(f"the court shows it satisfied {end or 'with no date'}, then {said}: read "
+                     "the docket")  # fmt: skip
+        out["satisfied"] = out["satisfied_on"] = None
     if out["vacated"]:
         notes.append(f"the court shows the judgment vacated on {out['vacated_on'] or 'no date'}")
 
 
 def other_debtors(obligors: list[tuple[str, str]], debtor_names: str | None) -> str | None:
     """Everyone the record prints as owing the judgment but the first debtor of the sheet's own
-    list (the same words in any order), each with its printed role or liability."""
+    list (the same words in any order), each with its printed role or liability. When no printed
+    name is that debtor's, all of them are given: none is dropped by guess."""
 
     def words(s: str) -> list[str]:
         return sorted(re.sub(r"[^A-Z0-9 ]+", " ", s.upper()).split())
 
     first = next((x for x in (debtor_names or "").split("; ") if x), None)
-    left = list(obligors)
-    at = next((i for i, (n, _) in enumerate(left)
-               if first is not None and words(n) == words(first)), 0)  # fmt: skip
-    del left[at : at + 1]
+    left = [o for o in obligors if first is None or words(o[0]) != words(first)]
+    if len(obligors) < 2:
+        return None
     return "; ".join(f"{n} ({said})" if said else n for n, said in left) or None

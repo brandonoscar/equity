@@ -85,6 +85,11 @@ REFUSED = [
     ([_j(100, "2024-01-01", "0.08", ("satisfied", "2024-02-01", None))],
      "shows the judgment satisfied on 2024-02-01"),
     ([_j(100, "2024-01-01", "0.08", ("vacated", None, None))], "vacated, with no date"),
+    # a renewal restates what is owed: never figured from the first judgment as if untouched
+    ([_j(100, "2010-01-01", "0.08", ("renewed", "2020-01-01", 200))], "renewed on 2020-01-01"),
+    ([_j(100, "2010-01-01", "0.08", ("renewed", "2020-01-01", None))], "renewed on 2020-01-01"),
+    ([_j(100, "2010-01-01", "0.08", ("revived", "2020-01-01", 200))], "revived on 2020-01-01"),
+    ([_j(100, "2024-01-01", "0.08", (PAID, "2025-01-01", 5000))], "more than the judgment"),
 ]  # fmt: skip
 
 
@@ -136,7 +141,7 @@ def _con(terms: list[tuple[Any, ...]], events: list[tuple[Any, ...]] | None,
 
 IDS = [("s", "c1", "j1", "2023-01-01", 10000, "money")]
 TERMS = [("s", "c1", "j1", 10000, None, None, "0.08", "L1")]
-OTHER = ("s", "jX", "satisfied", "2023-05-01", None)  # the source does hold payment records
+OTHER = ("s", "jX", PAID, "2023-05-01", 5)  # the source does record part payments
 ROW: dict[str, Any] = {"source_id": "s"}
 CASE = {"case_uid": "c1"}
 ON = date(2024, 1, 1)
@@ -158,6 +163,11 @@ def test_the_packet_reads_the_stored_terms() -> None:
     assert r["amount"] is None and "recording date is not" in r["fact"]
 
 
+def test_a_revival_that_restates_nothing_is_named() -> None:
+    r = owed([_j(10000, "2023-01-01", "0.08", ("revived", "2023-06-01", None))], ON, True)
+    assert str(r["amount"]) == "10800.00" and "; revived on 2023-06-01" in r["fact"]
+
+
 def test_the_packet_refuses_what_the_record_leaves_open() -> None:
     con = _con(TERMS, [OTHER], IDS)
     assert "without its amount" in _pay(con, {"partial_satisfied_on": date(2023, 6, 1)})["fact"]
@@ -168,6 +178,17 @@ def test_the_packet_refuses_what_the_record_leaves_open() -> None:
     # no payment records for the court in the data: never an amount owed
     assert _pay(_con(TERMS, None, IDS))["status"] == "before payments"
     assert _pay(_con(TERMS, [], IDS))["status"] == "before payments"
+    # full satisfactions of other judgments say nothing about part payments of this one
+    full = ("s", "jX", "satisfied", "2023-05-01", None)
+    assert _pay(_con(TERMS, [full], IDS))["status"] == "before payments"
+    # a part payment after the date does not hide the one before it that has no amount
+    later = ("s", "j1", PAID, "2025-03-01", 10)
+    r = _pay(_con(TERMS, [later], IDS), {"partial_satisfied_on": date(2023, 6, 1)})
+    assert "without its amount" in r["fact"]
+    # a sale notice's date is not the judgment's
+    notice = [("s", "x.writ:c1", "j1", "2023-01-01", 10000, "money")]
+    r = _pay(_con(TERMS, [OTHER], notice), case={"case_uid": "x.writ:c1"})
+    assert r["amount"] is None and "sale notice" in r["fact"]
     two = [("s", "c1", "j1", 10000, None, None, "0.08", None),
            ("s", "c1", "j1", 10000, None, None, "0.09", None)]  # fmt: skip
     assert "more than one rate" in _pay(_con(two, [OTHER], IDS))["fact"]

@@ -690,7 +690,13 @@ def intake_rows(
     if lake is not None and mortgage_sources:
         liens_ahead.lenders(con, lake, mortgage_sources)
     ahead = liens_ahead.by_claim(con)
-    courts = intake_court.load(con, lake, sources) if lake is not None else {}
+    courts: dict[tuple[str, str], dict[str, Any]] = {}
+    if lake is not None and data:  # only the claims written: a run can hold millions
+        at = (cols.index("claim_uid"), cols.index("source_id"))
+        con.execute("CREATE OR REPLACE TEMP TABLE ic_claims (claim_uid VARCHAR, source_id VARCHAR)")
+        con.execute("INSERT INTO ic_claims SELECT unnest(?::VARCHAR[]), unnest(?::VARCHAR[])",
+                    [[r[i] for r in data] for i in at])  # fmt: skip
+        courts = intake_court.load(con, lake, sources, "ic_claims")
     companies = _companies(con)
     homestead = {r[0] for r in con.execute(
         "SELECT DISTINCT subject_id FROM derived_fact "
@@ -739,12 +745,20 @@ def intake_rows(
                             if c["nature_of_suit"] else None) if x]  # fmt: skip
         la = ahead.get(uid) or {"liens": [], "values": []}
         bk = list({b["case_uid"]: b for p in people for b in bankrupt.get(p, [])}.values())
-        court = courts.get(uid) or {}
+        court = courts.get((str(rec["source_id"]), uid)) or {}
         paid_in_court = c["claim_kind"] == "judgment" and court.get("satisfied")
+        if court.get("satisfied"):  # the claim's own judgment, or the one a lien records
+            hits.add("release_found")
+        if court.get("satisfied") and not paid_in_court:
+            hits.add("court_judgment_satisfied")
         if court.get("vacated"):
             hits.add("vacated")
         notes = [f"ref {c['source_id'] or rec['source_id']}:{uid}"]
         notes += court.get("notes") or []
+        if "court_judgment_satisfied" in hits:
+            notes.append("the court shows the judgment this lien records satisfied "
+                         f"{court['satisfied_on'] or 'with no date'}; no release of the lien "
+                         "itself is loaded")  # fmt: skip
         notes += [c["payoffs"]] if c["payoffs"] else []
         notes += [f"people {'; '.join(people)}"] if people else []
         notes += [f"debtor parties {'; '.join(parties)}"] if parties else []

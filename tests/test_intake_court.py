@@ -38,7 +38,9 @@ def _load(tmp: Path, tables: dict[str, list[dict[str, Any]]], *claims: str
     con = duckdb.connect()
     con.execute("CREATE TABLE claims (claim_uid VARCHAR, source_id VARCHAR)")
     con.executemany("INSERT INTO claims VALUES (?, ?)", [(c, SID) for c in claims])
-    return ic.load(con, tmp, [SID])
+    got = ic.load(con, tmp, [SID])
+    assert {src for src, _ in got} <= {SID}
+    return {uid: v for (_, uid), v in got.items()}
 
 
 def test_county_court_and_number_of_a_judgment_and_of_a_transcript(tmp_path: Path) -> None:
@@ -116,10 +118,68 @@ def test_everyone_the_record_says_owes_it(tmp_path: Path) -> None:
     both = j1["obligors"]
     assert ic.other_debtors(both, "ALPHA TESTOWNER LLC; X") == "TESTOWNER BETA (guarantor)"
     assert ic.other_debtors(both, "BETA TESTOWNER") == "TESTOWNER ALPHA LLC (joint and several)"
+    # no printed name is the sheet's debtor: nobody is dropped by guess
+    assert ic.other_debtors(both, "SOMEONE ELSE") == (
+        "TESTOWNER ALPHA LLC (joint and several); TESTOWNER BETA (guarantor)"
+    )
     # no obligor rows: the case's debtor side, with no role claimed, and no "no" anywhere
     assert j2["obligors"] == [("TESTOWNER GAMMA", "")]
     assert (j2["guarantor"], j2["joint_several"]) == (None, None)
     assert ic.other_debtors(j2["obligors"], "GAMMA TESTOWNER") is None
+
+
+def _event(uid: str, event: str, on: str | None, **more: Any) -> dict[str, Any]:
+    return {"judgment_uid": uid, "source_id": SID, "event": event, "event_date": on,
+            "amount": None, **more}  # fmt: skip
+
+
+def test_satisfied_is_said_only_while_nothing_later_undoes_it(tmp_path: Path) -> None:
+    got = _load(tmp_path, {
+        "judgment": [_judgment(n) for n in (1, 2, 3, 4)],
+        "court_case": [_case(n) for n in (1, 2, 3, 4)],
+        "judgment_event": [
+            _event("j1", "satisfied", "2022-01-01", superseded_at="2023-01-01"),
+            _event("j2", "satisfied", "2022-01-01"), _event("j2", "revived", "2024-01-01"),
+            _event("j3", "satisfied", "2022-01-01"), _event("j3", "vacated", "2022-01-01"),
+            _event("j4", "renewed", "2021-01-01"), _event("j4", "satisfied", "2022-01-01")],
+    }, "j1", "j2", "j3", "j4")  # fmt: skip
+    assert got["j1"]["satisfied"] is None  # the clerk withdrew that row
+    assert got["j2"]["satisfied"] is None and "then revived 2024-01-01" in got["j2"]["notes"][0]
+    assert got["j3"]["satisfied"] is None and got["j3"]["satisfied_on"] is None
+    assert got["j4"]["satisfied"] is True
+
+
+def test_a_corrected_row_replaces_the_old_one(tmp_path: Path) -> None:
+    got = _load(tmp_path, {
+        "judgment": [_judgment(1)],
+        "court_case": [_case(1, case_number_raw="99999-21", superseded_at="2023-01-01"), _case(1)],
+    }, "j1")  # fmt: skip
+    assert got["j1"]["case_number"] == "50001-21" and got["j1"]["notes"] == []
+
+
+def test_a_sale_notice_names_no_county_and_its_own_rate(tmp_path: Path) -> None:
+    uid = "fl.testcounty.writ:C1:judgment"
+    got = _load(tmp_path, {
+        "judgment": [_judgment(1, judgment_uid=uid, rate=Decimal("0.08"))],
+        "court_case": [_case(1, court_id="fl.other.circuit")],
+    }, uid)[uid]  # fmt: skip
+    assert got["county"] is None and got["rate_basis"] == ic.NOTICE_BASIS
+
+
+def test_the_same_id_in_two_sources_is_two_claims(tmp_path: Path) -> None:
+    for sid, number in (("aa.one", "1-21"), ("aa.two", "2-21")):
+        _write(
+            tmp_path / sid / "judgment" / "0.parquet",
+            [{"judgment_uid": "j1", "case_uid": "c1", "source_id": sid, "principal": 1}],
+        )
+        _write(tmp_path / sid / "court_case" / "0.parquet", [
+            {"case_uid": "c1", "source_id": sid, "case_number_raw": number}])  # fmt: skip
+    con = duckdb.connect()
+    con.execute("CREATE TABLE claims AS SELECT * FROM (VALUES ('j1', 'aa.one'), ('j1', 'aa.two')) "
+                "t(claim_uid, source_id)")  # fmt: skip
+    got = ic.load(con, tmp_path, ["aa.one", "aa.two"])
+    assert {k: v["case_number"] for k, v in got.items()} == {
+        ("aa.one", "j1"): "1-21", ("aa.two", "j1"): "2-21"}  # fmt: skip
 
 
 def test_two_stored_rows_that_disagree_fill_neither(tmp_path: Path) -> None:

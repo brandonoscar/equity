@@ -42,8 +42,13 @@ and simple interest at the rate the court prints, less its recorded payments; el
 calculated" and why: no state rate is approved), the statute behind each rule and
 whether it is approved, and the documents to order.
 
-Output: data/derived/claim_packages/<ref>.json, .md (with a file-note template) and .html (one
-printable page per claim) (git-ignored: a package names real parties).
+Each of the eight questions is marked answered, partial or can't tell, with what it lacks
+(`answers`): a question whose records are not loaded is never marked answered, and never "no".
+
+Output: data/derived/claim_packages/<ref>.json, .md (with a file-note template), .html (one
+printable page per claim) and _brief.html (the two-minute page: who owes, how much, on which
+property, what is ahead, what is left, what could not be checked) (git-ignored: a package names
+real parties).
 """
 
 from __future__ import annotations
@@ -445,11 +450,13 @@ def payoff(
     lien_uid: str | None,
     releases: list[dict[str, Any]],
     as_of: date,
+    only: list[str] | None = None,
 ) -> dict[str, Any]:
     """What is owed on the date (equity.payoff.owed) from the court's own record: the amount,
     the entry date and the rate the court prints, less the payments it records. "Not
     calculated", with the reason, when the record leaves any of them open; no state rate is
-    approved (config/state_rules_proposed.yaml), so none is ever used."""
+    approved (config/state_rules_proposed.yaml), so none is ever used. `only`: the judgments of
+    the file that are this debtor's own (collect.own_judgments)."""
     src = str(row["source_id"])
 
     def refuse(why: str) -> dict[str, Any]:
@@ -461,18 +468,28 @@ def payoff(
     for key, word in (("satisfied_on", "satisfied"), ("vacated_on", "vacated")):
         if row.get(key) and row[key] <= as_of:
             return refuse(f"the court record shows the judgment {word} on {row[key]}")
+    if case is not None and "writ:" in str(case["case_uid"]):
+        return refuse("this is a sale notice: its date may be the writ's or the sale's, not the "
+                      "judgment's, so interest cannot be started")  # fmt: skip
     facts = _judgment_facts(con, src, None if case is None else case["case_uid"], lien_uid)
+    if only is not None:
+        facts = [j for j in facts if j["judgment_uid"] in only]
+        if not facts:
+            return refuse("no judgment in the court file names this debtor")
     for j in facts if len(facts) == 1 else []:
         if len(j["amounts"]) > 1:
             both = " and ".join(f"${a:,.2f}" for a in j["amounts"])
             return refuse(f"the court record gives two amounts, {both}")
         if j.get("conflicts"):
             return refuse(f"the court record gives more than one {' and '.join(j['conflicts'])}")
+    # Only a source that does record part payments can rule one out: full satisfactions alone
+    # say nothing about them.
     known = _has(con, "judgment_events") and bool(_rows(
-        con, "SELECT 1 AS x FROM judgment_events WHERE source_id = ? AND event IN "
-             "('satisfied', 'partial_satisfaction') LIMIT 1", [src]))  # fmt: skip
+        con, "SELECT 1 AS x FROM judgment_events WHERE source_id = ? AND event = "
+             "'partial_satisfaction' LIMIT 1", [src]))  # fmt: skip
     partial = row.get("partial_satisfied_on")
-    seen = any(e["event"] == "partial_satisfaction" for j in facts for e in j["events"])
+    seen = any(e["event"] == "partial_satisfaction" and e["event_date"]
+               and e["event_date"] <= as_of for j in facts for e in j["events"])  # fmt: skip
     if partial and partial <= as_of and not seen:
         return refuse(f"a partial satisfaction of {partial} is on record without its amount")
     return owed(facts, as_of, known)
@@ -564,13 +581,16 @@ def package(
     config_dir: Path | None = None,
     lake: Path = freshness.LAKE,
     cache: Path = freshness.CACHE,
+    debtor_ref: str | None = None,
 ) -> dict[str, Any] | None:
     """The claim package of a judgment_ref (module docstring), or None when the judgments
-    table has no such judgment. Raises LookupError without the table. lake and cache are
+    table has no such judgment. Raises LookupError without the table. A court file that holds
+    judgments against different people gives the package of one debtor's own judgment
+    (collect.own_judgments): `debtor_ref`, else the first listed. lake and cache are
     where the sources' read dates are looked up (equity.freshness)."""
     cut = as_of  # an explicit date also cuts the lien stack and the recorded documents
     as_of = as_of or _today()
-    sheet = judgment_sheet(con, ref, as_of, config_dir)
+    sheet = judgment_sheet(con, ref, as_of, config_dir, debtor_ref)
     if sheet is None:
         return None
     r, flags, clock = sheet["record"], sheet["flags"], sheet["clock"]
@@ -584,6 +604,7 @@ def package(
     if case is not None:
         parties = case["parties"]
     debtor_ref = r.get("debtor_ref")
+    file = r.get("file")
     entity = show(con, debtor_ref) if debtor_ref else None
     others = _other_judgments(con, ref, debtor_ref)
 
@@ -601,7 +622,8 @@ def package(
         assignments = [d for d in assignments if d not in later["assignments"]]
         releases = [d for d in releases if d not in later["releases"]]
     creditor_roles = ("creditor", "plaintiff", "petitioner")
-    obligors = [p for p in parties if p["role"] not in creditor_roles]
+    obligors = [p for p in parties if p["role"] not in creditor_roles
+                and (file is None or p["ref"] in file["debtor_refs"])]  # fmt: skip
     # what the court source prints about each (judgment_obligor: role, liability, and a
     # release of that one obligor by a partial satisfaction), on a court judgment's row
     printed = {o["ref"]: o for o in r.get("obligors") or [] if o.get("role")}
@@ -618,7 +640,8 @@ def package(
                for m in sheet["money"] if recorded and m.get("parcel_uid")
                for x in (priority_stack(con, m["parcel_uid"], uid, cut).get("position") or {})
                .get("mortgages_between_recordings", [])]  # fmt: skip
-    refs = {ref} | {p["ref"] for p in parties} | {d["ref"] for d in pointing}
+    named = obligors + [p for p in parties if p["role"] in creditor_roles]
+    refs = {ref} | {p["ref"] for p in named} | {d["ref"] for d in pointing}
     refs |= {x["ref"] for x in between}
     refs |= {o["ref"] for p in property_ for o in p["owners"]}
     refs |= {f"{d['source_id']}:{d['instrument_uid']}" for p in property_
@@ -736,7 +759,15 @@ def package(
                 }
                 for p in property_
             ],
-            "payoff": payoff(con, r, case, uid if recorded else None, releases, as_of),
+            "payoff": payoff(
+                con,
+                r,
+                case,
+                uid if recorded else None,
+                releases,
+                as_of,
+                None if file is None else file["judgment_uids"],
+            ),
             "collect_grade": {
                 **sheet["collect"],
                 "label": "DRAFT search setting (config/collect_grade.yaml), not a score",
@@ -769,6 +800,10 @@ def package(
             for g in questions["2_who_enforces"]["assignment_chain"]["gaps"]
         ]
     )
+    if file is not None:
+        questions["1_owned"]["file"] = file
+    if r.get("parcel_debtors"):
+        questions["3_against_whom"]["parcel_debtors"] = r["parcel_debtors"]
     # the date each cited source was last read (equity.freshness), and a warning when a
     # source of the debt itself (the judgment, its assignments and releases) is stale
     debt_sources = {src} | {s for d in pointing if (s := freshness.source_of(d["ref"]))}
@@ -796,6 +831,29 @@ def _checked_line(roll: dict[str, Any], ref: str) -> list[str]:
     ]
 
 
+def _file_line(p: dict[str, Any]) -> str | None:
+    """What the reader must know when the court file holds other people's judgments too."""
+    f = p["questions"]["1_owned"].get("file")
+    if not f:
+        return None
+    n = len(f["judgment_uids"])
+    return (f"the court file holds {f['judgments_in_file']} judgments against "
+            f"{f['debtors_in_file']} parties; only "
+            + (f"the {n} that name this debtor are counted" if n > 1 else
+               "the one that names this debtor is counted" if n else
+               "those that name this debtor would count, and none does"))  # fmt: skip
+
+
+def _check_fact(p: dict[str, Any], name: str) -> str:
+    """One check of the collect grade as "<status>: <fact>"."""
+    c = _checks(p).get(name)
+    return "not run" if c is None else f"{c['status']}: {c['fact']}"
+
+
+def _checks(p: dict[str, Any]) -> dict[str, dict[str, str]]:
+    return {c["check"]: c for c in p["questions"]["7_net"]["collect_grade"]["checks"]}
+
+
 def _approved(x: dict[str, Any]) -> str:
     if not x["approved"]:
         return "no"
@@ -813,7 +871,13 @@ def markdown(p: dict[str, Any]) -> str:
     lines = [f"# Claim package: {jref}", "",
              f"As of {p['as_of']}. Records in the index only; see 6 for what they do not show. "
              "Each line ends with the date its source was last read.", ""]  # fmt: skip
+    lines += ["## The eight questions", ""]
+    lines += [f"{i}. {QUESTIONS[k]}: **{a['status']}**"
+              + (f" (missing: {'; '.join(a['missing'])})" if a["missing"] else "")
+              for i, (k, a) in enumerate(answers(p).items(), 1)] + [""]  # fmt: skip
     lines += freshness.section(p.get("data_dates") or {}, p.get("freshness_warnings", []))
+    if _file_line(p):
+        lines += ["", f"**Read first:** {_file_line(p)}, `{jref}`"]
     lines += ["", "## 1. What is owned", "",
               f"- {own['doc_type_raw'] or own['doc_type']} ({own['debt_kind']}), dated "
               f"{own['dated']}, {_money(own['amount'])} ({own['amount_note']}), "
@@ -874,7 +938,8 @@ def markdown(p: dict[str, Any]) -> str:
         f"- Homestead on the parcel {h['on_parcel']}, owner-occupied {h['owner_occupied_any']}"
         f", `{dref}`",
         f"- Deeds after the debt {beat['deeds_after_debt']} (last {beat['last_deed_on']});"
-        f" deceased flag {beat['deceased_flag']}; action gate {beat['gate_eligible']}, `{dref}`",
+        f" deceased flag {beat['deceased_flag']}, `{dref}`",
+        f"- Action gate: {_check_fact(p, 'licensing')}, `{dref}`",
     ]
     lines += [
         f"- Mortgage `{x['ref']}` {x['recorded_on']} on `{x['parcel_uid']}` by the "
@@ -959,6 +1024,125 @@ def markdown(p: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+ANSWERED, PARTIAL, CANT_TELL = "answered", "partial", "can't tell"
+QUESTIONS = {
+    "1_owned": "What is owned",
+    "2_who_enforces": "Who enforces it",
+    "3_against_whom": "Against whom",
+    "4_what_defeats": "What could defeat it",
+    "5_evidence": "The evidence",
+    "6_first_step": "The first step",
+    "7_net": "What is left",
+    "8_alternatives": "The alternatives",
+}
+# The checks of the collect grade that speak to what could defeat the claim.
+DEFEATS = {
+    "standing": "whether it was paid, vacated or dismissed",
+    "enforce_window": "whether it can still be enforced",
+    "lien_recorded": "whether it is a lien on the property",
+    "bankruptcy": "whether the debtor went bankrupt",
+    "homestead": "whether it is a homestead",
+    "transfers": "whether property was deeded away after the judgment",
+    "deceased": "whether the debtor has died",
+}
+
+
+def _mark(have: list[bool], missing: list[str]) -> dict[str, Any]:
+    """answered when nothing is missing, can't tell when nothing is known, else partial."""
+    status = ANSWERED if not missing else PARTIAL if any(have) else CANT_TELL
+    return {"status": status, "missing": missing}
+
+
+def _per_parcel(what: str, uids: list[str]) -> list[str]:
+    """One line however many parcels lack it: "the value of X" or "the value of 7 parcels"."""
+    uids = sorted(set(uids))
+    if not uids:
+        return []
+    return [f"{what} on {uids[0] if len(uids) == 1 else f'{len(uids)} parcels'}"]
+
+
+def answers(p: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    """Each of the eight questions: answered, partial or can't tell, and what it lacks. Only
+    what the package holds counts: a thing not looked for is missing, never a "no"."""
+    q = p["questions"]
+    own, who, whom, net, alt = (q["1_owned"], q["2_who_enforces"], q["3_against_whom"],
+                                q["7_net"], q["8_alternatives"])  # fmt: skip
+    checks = _checks(p)
+    out: dict[str, dict[str, Any]] = {}
+
+    case = own["case"] or {}
+    facts = {"amount": own["amount"] is not None, "date": own["dated"] is not None,
+             "case number": bool(case.get("case_number")) or not own["case"]}  # fmt: skip
+    lacks = [k for k, v in facts.items() if not v]
+    held = re.search(r"the case holds (\d+) judgments", net["payoff"]["reason"] or "")
+    if held:  # one amount is their sum
+        lacks.append(f"whether the file's {held[1]} judgments add up or one replaces another: "
+                     "the amount is their sum")  # fmt: skip
+    out["1_owned"] = _mark(list(facts.values()), lacks)
+
+    named = bool(who["creditors_of_record"])
+    lacks = [] if named else ["the creditor of record is not named"]
+    lacks += [f"chain of assignments: {g}" for g in who["assignment_chain"]["gaps"]]
+    holder = checks.get("holder")
+    if holder is None or holder["status"] != "pass":
+        lacks.append("who holds it now: " + (holder["fact"] if holder else "not checked"))
+    out["2_who_enforces"] = _mark([named], lacks)
+
+    grade = whom["identity_grade"]
+    lacks = [] if whom["obligors"] else ["no debtor of record is loaded"]
+    graded = whom.get("parcel_debtors") or {
+        None: {"grade": grade, "grade_rule": whom["identity_rule"]}}  # fmt: skip
+    for uid, g in graded.items():
+        if g["grade"] != "A":
+            lacks.append(f"that the debtor owns {uid or 'the parcel'}: grade "
+                         f"{g['grade'] or 'none'} ({g['grade_rule'] or 'no rule'})")  # fmt: skip
+    out["3_against_whom"] = _mark([bool(whom["obligors"])], lacks)
+
+    known = [checks[k]["status"] != "unknown" for k in DEFEATS if k in checks]
+    lacks = [f"{DEFEATS[k]}: {checks[k]['fact']}" for k in DEFEATS
+             if k in checks and checks[k]["status"] == "unknown"]  # fmt: skip
+    served = q["4_what_defeats"]["service_of_process"]
+    if served["status"] != "docket mentions":
+        lacks.append(served["fact"])
+    out["4_what_defeats"] = _mark(known, lacks)
+
+    dates = p.get("data_dates") or {}
+    undated = [r for r in q["5_evidence"] if (dates.get(r) or {}).get("read_on") is None]
+    lacks = [f"the date {len(undated)} of {len(q['5_evidence'])} records were last read"
+             ] if undated else []  # fmt: skip
+    lacks += [f"the documents themselves (images): {len(p['documents_to_order'])} to order"
+              ] if p.get("documents_to_order") else []  # fmt: skip
+    out["5_evidence"] = _mark([bool(q["5_evidence"])], lacks)
+
+    out["6_first_step"] = _mark([True], [] if q["6_first_step"] else ["no step is named"])
+
+    money = [m for m in net["money"] if m.get("parcel_uid")]
+    lacks = [] if money else ["no parcel is tied to the judgment"]
+    lacks += _per_parcel("the value", [m["parcel_uid"] for m in money
+                                       if m["parcel_value"] is None])  # fmt: skip
+    why = checks.get("senior_debt", {}).get("fact", "not checked")
+    if checks.get("senior_debt", {}).get("status") != "unknown":
+        why = "not all known"  # the check speaks of the best parcel, not of these
+    lacks += [
+        f"{x}: {why}"
+        for x in _per_parcel(
+            "the debts ahead", [m["parcel_uid"] for m in money if m["equity_behind_lien"] is None]
+        )
+    ]
+    if net["payoff"]["amount"] is None:
+        lacks.append(f"what is owed today: {net['payoff']['reason']}")
+    out["7_net"] = _mark([m["parcel_value"] is not None for m in money], lacks)
+
+    found = [bool(alt["other_judgments_same_debtor_record"]), bool(alt["owned_parcels_by_name"]),
+             bool(alt["business_roles"])]  # fmt: skip
+    out["8_alternatives"] = _mark(found, [] if all(found) else [
+        x for ok, x in zip(found, ("no other judgment is tied to this debtor record",
+                                   "no other parcel is counted under the name",
+                                   "no company role is loaded for the debtor"), strict=True)
+        if not ok])  # fmt: skip
+    return out
+
+
 PAGE_CSS = """
 @page { size: letter; margin: 0.6in; }
 body { font: 9.5pt/1.25 Georgia, "Times New Roman", serif; color: #111; max-width: 7.3in;
@@ -1008,6 +1192,7 @@ def page(p: dict[str, Any]) -> str:
                   f"{_money(own['amount'])} ({own['amount_note']})", jref),
         ("Case", (own["case"] or {}).get("case_number") or "no court case loaded",
          (own["case"] or {}).get("ref") or jref),
+        *([("Court file", str(_file_line(p)), jref)] if _file_line(p) else []),
         ("Creditor of record", ", ".join(who["creditors_of_record"] or ["not named"]), jref),
         ("Holder the record shows", ", ".join(chain["holder_of_record"]) or "not named",
          chain["steps"][-1]["ref"]),
@@ -1069,15 +1254,134 @@ def page(p: dict[str, Any]) -> str:
     return "\n".join(out) + "\n"
 
 
+def _ahead(m: dict[str, Any]) -> list[tuple[str, str | None]]:
+    """What the loaded records put ahead of the judgment on one parcel, each with its ref."""
+    items = m.get("senior_items") or []
+    out: list[tuple[str, str | None]] = [
+        (f"{str(i.get('kind') or 'debt').replace('_', ' ')}, "
+         f"{i.get('recorded_on') or i.get('observed_on') or 'no date'}, "
+         f"{'amount not stated' if i.get('amount') is None else _money(i['amount'])}",
+         i.get("ref")) for i in items]  # fmt: skip
+    if not m.get("mortgages_recorded"):
+        out.append(("can't tell what mortgages are ahead: none of the county's are tied to "
+                    "parcels in the data", m["parcel_uid"]))  # fmt: skip
+    elif not items:
+        out.append(("nothing found ahead in the loaded records", m["parcel_uid"]))
+    return out
+
+
+BRIEF_PARCELS = 5  # the most valuable ones; the packet lists every parcel
+
+
+def _brief_property(p: dict[str, Any], dref: str) -> list[tuple[str, list[tuple[str, str | None]]]]:
+    """The page's three property rows: which parcels, what is ahead on each, what is left."""
+    q, jref = p["questions"], p["judgment_ref"]
+    whom, net = q["3_against_whom"], q["7_net"]
+    at = {x["parcel_uid"]: x for x in net["property"]}
+    money = {m["parcel_uid"]: m for m in net["money"] if m.get("parcel_uid")}
+    if not money:
+        return [("On which property", [("can't tell: no parcel is tied to it", jref)])]
+    top = sorted(money.values(), key=lambda m: (-(m["parcel_value"] or 0), m["parcel_uid"]))
+    where: list[tuple[str, str | None]] = []
+    ahead: list[tuple[str, str | None]] = []
+    left: list[tuple[str, str | None]] = []
+    shown = top[:BRIEF_PARCELS]
+    for m in shown:
+        uid = m["parcel_uid"]
+        spot = (at.get(uid) or {}).get("situs") or f"parcel {uid}, address not given"
+        worth = ("can't tell its value" if m["parcel_value"] is None else
+                 f"{_money(m['parcel_value'])} {m['value_basis'] or 'basis not stated'}, tax year "
+                 f"{m['value_tax_year'] or 'not stated'}")  # fmt: skip
+        where.append((f"{spot}; {worth}", uid))
+        where += [(f"owner of record {o['name'] or 'not named'}", o["ref"])
+                  for o in (at.get(uid) or {}).get("owners") or []]  # fmt: skip
+        g = (whom.get("parcel_debtors") or {}).get(uid) or {
+            "debtor_ref": dref, "debtor_name": whom.get("debtor_name"),
+            "grade": whom["identity_grade"], "grade_rule": whom["identity_rule"]}  # fmt: skip
+        where.append((f"matched to {g['debtor_name'] or 'the debtor'} at grade "
+                      f"{g['grade'] or 'none'} ({g['grade_rule'] or 'no rule'})",
+                      g["debtor_ref"]))  # fmt: skip
+        of = "" if len(shown) == 1 else f"{spot}: "
+        ahead += [(of + t, r) for t, r in _ahead(m)]
+        left.append((of + ("can't tell: a debt ahead is not known" if m["equity_behind_lien"]
+                           is None else f"{_money(m['equity_behind_lien'])} behind the debts found "
+                           "ahead, before this judgment"), uid))  # fmt: skip
+    if len(top) > len(shown):
+        where.append((f"and {len(top) - len(shown)} more parcels, in the packet", jref))
+    if not any(m.get("mortgages_recorded") for m in top) and not any(
+        m.get("senior_items") for m in top
+    ):  # said once, not once per parcel
+        ahead = [("can't tell: the county's mortgages are not tied to parcels in the data", jref)]
+        left = [("can't tell: the debts ahead are not known", jref)]
+    return [("On which property", where), ("What is ahead", ahead), ("What is left", left)]
+
+
+def brief(p: dict[str, Any]) -> str:
+    """The two-minute page for one lead (HTML, letter size): who owes, how much, on which
+    property, what is ahead, what is left, what could not be checked. Every line gives the ref
+    of its record and the date that was last read, so each can be re-derived. What is not in
+    the records reads "can't tell", never "no"."""
+    q, dates, jref = p["questions"], p.get("data_dates") or {}, p["judgment_ref"]
+    own, who, whom, net = (q["1_owned"], q["2_who_enforces"], q["3_against_whom"], q["7_net"])
+    dref, e = whom.get("debtor_ref") or jref, html.escape
+    case = own["case"] or {}
+    Line = tuple[str, str | None]
+    owes: list[Line] = [
+        (f"{o['name'] or 'name not given'}" + (f" ({o['obligor_role']})"
+         if o.get("obligor_role") not in (None, "principal") else "")
+         + (f", released {o['released_on']}" if o.get("released_on") else ""), o["ref"])
+        for o in whom["obligors"]]  # fmt: skip
+    owes = owes or [("can't tell: no debtor of record is loaded", jref)]
+    owed: list[Line] = [
+        (f"{'amount not stated' if own['amount'] is None else f"${float(own['amount']):,.2f}"} "
+         f"judgment of {own['dated'] or 'no date'}"
+         + (f", case {case['case_number']}" if case.get("case_number") else "")
+         + f", to {', '.join(who['creditors_of_record'] or ['a creditor not named'])}", jref),
+        ("today: " + net["payoff"]["fact"].split(": ", 1)[-1], jref)]  # fmt: skip
+    blocks: list[tuple[str, list[Line]]] = [("Who owes", owes), ("How much", owed)]
+    if _file_line(p):
+        owed.append((str(_file_line(p)), jref))
+    blocks += _brief_property(p, dref)
+    failed = [(f"{c['check'].replace('_', ' ')}: {c['fact']}", jref)
+              for c in _checks(p).values() if c["status"] == "fail"]  # fmt: skip
+    if failed:
+        blocks.append(("Stops it now", failed))
+    out = ["<!DOCTYPE html>", '<html lang="en"><head><meta charset="utf-8">',
+           '<meta name="viewport" content="width=device-width, initial-scale=1">',
+           f"<title>Lead {e(jref)}</title><style>{PAGE_CSS}</style></head><body>",
+           f"<h1>{e(whom.get('debtor_name') or (owes[0][0]))}</h1>",
+           f'<p class="sub">As of {e(p["as_of"])}. Loaded public records only. Private: names '
+           "real people.</p>"]  # fmt: skip
+    out += [f'<div class="warn">{e(w)}</div>' for w in p.get("freshness_warnings", [])]
+    out.append("<table>")
+    for head, lines in blocks:
+        cell = "<br>".join(e(t.replace("`", "")) + _cite(r, dates) for t, r in lines)
+        out.append(f"<tr><th>{e(head)}</th><td>{cell}</td></tr>")
+    out.append("</table><h2>What we couldn't check</h2><ul>")
+    out += [f"<li>{e(x.replace('`', ''))}</li>" for k, a in answers(p).items()
+            if k not in ("5_evidence", "8_alternatives") for x in a["missing"]]  # fmt: skip
+    marks = "; ".join(f"{i} {QUESTIONS[k].lower()}: {a['status']}"
+                      for i, (k, a) in enumerate(answers(p).items(), 1))  # fmt: skip
+    out += ["</ul>", f"<footer>The eight questions: {e(marks)}. Facts, not advice. Not for "
+            "credit, insurance, employment or housing decisions.</footer>",
+            "</body></html>"]  # fmt: skip
+    return "\n".join(out) + "\n"
+
+
 def write(p: dict[str, Any], out: Path = OUT) -> Path:
     out.mkdir(parents=True, exist_ok=True)
     stem = re.sub(r"[^A-Za-z0-9._-]+", "_", p["judgment_ref"])
+    if p["questions"]["1_owned"].get("file"):  # one packet per debtor of a shared court file
+        who = str(p["questions"]["3_against_whom"]["debtor_ref"] or "").rsplit(":", 1)[-1]
+        stem += f"_{re.sub(r'[^A-Za-z0-9._-]+', '_', who)}"
     if p["as_of"] != _today().isoformat():
         stem += f"_{p['as_of']}"
-    (out / f"{stem}.json").write_text(json.dumps(p, indent=1, default=str))
+    (out / f"{stem}.json").write_text(
+        json.dumps({**p, "answers": answers(p)}, indent=1, default=str))  # fmt: skip
     md = out / f"{stem}.md"
     md.write_text(markdown(p))
     (out / f"{stem}.html").write_text(page(p))  # the one printable page
+    (out / f"{stem}_brief.html").write_text(brief(p))  # the two-minute page
     return md
 
 
@@ -1087,10 +1391,12 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("ref", help="a judgment_ref from the judgments table")
     ap.add_argument("--as-of", type=date.fromisoformat, help="YYYY-MM-DD (default today)")
+    ap.add_argument("--debtor", metavar="REF", help="which debtor (source_id:party_id), when "
+                    "the court file holds judgments against different people")  # fmt: skip
     ap.add_argument("--db", type=Path, default=DEFAULT_DB)
     ap.add_argument("--out", type=Path, default=OUT)
     args = ap.parse_args(argv)
-    p = package(connect(args.db, read_only=True), args.ref, args.as_of)
+    p = package(connect(args.db, read_only=True), args.ref, args.as_of, debtor_ref=args.debtor)
     if p is None:
         print(f"{args.ref}: no such judgment in the index", file=sys.stderr)
         return 1

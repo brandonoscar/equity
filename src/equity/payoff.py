@@ -291,6 +291,12 @@ def owed(judgments: Sequence[dict[str, Any]], as_of: date,
                         "one payment entered twice")  # fmt: skip
     if j.get("principal") is None:
         return _refused("the court record gives no judgment amount")
+    again = [e for e in events if e["event"] in ("renewed", "revived")
+             and (e["event_date"] is None or e["event_date"] <= as_of)]  # fmt: skip
+    for e in again:
+        if e["event"] == "renewed" or e["amount"] not in (None, j["principal"]):
+            return _refused(f"the judgment was {e['event']} on {e['event_date'] or 'no date'}, and "
+                            "a renewal may restate the amount interest runs on")  # fmt: skip
     if j.get("entered_on") is None:
         return _refused("the court record gives no entry date")
     paid = sum((_money(e["amount"], "payment") for e in parts), Decimal(0))
@@ -308,6 +314,9 @@ def owed(judgments: Sequence[dict[str, Any]], as_of: date,
                         [Payment(e["event_date"], e["amount"]) for e in parts])  # fmt: skip
     except PayoffRefused as exc:
         return _refused(str(exc))
+    if result.paid_total > result.principal + result.interest_total:
+        return _refused(f"payments on record, ${result.paid_total:,.2f}, are more than the "
+                        "judgment and its interest")  # fmt: skip
     pct = f"{(r * 100).normalize():f}%"
     sums = (f"${result.principal:,.2f} from {result.entered_on} at {pct} a year, printed by the "
             f"court, is ${result.interest_total:,.2f} interest")  # fmt: skip
@@ -315,6 +324,7 @@ def owed(judgments: Sequence[dict[str, Any]], as_of: date,
     apart = [f"{k} of ${_money(j[k], k):,.2f}" for k in ("interest", "costs") if j.get(k)]
     note = (f"; the court also prints {' and '.join(apart)}, not added: the record does not say "
             "whether the amount already holds it") if apart else ""  # fmt: skip
+    note += "".join(f"; revived on {e['event_date'] or 'no date'}" for e in again)
     how = f"{sums}; {METHOD_NOTE}{note}"
     out: dict[str, Any] = {
         "as_of": as_of, "principal": result.principal, "entered_on": result.entered_on,
