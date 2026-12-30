@@ -1,0 +1,63 @@
+source_id: tn.weakley.delinquent_taxes
+state: TN
+county_fips: "47183"   # Weakley County (Dresden, Martin)
+# Weakley County Trustee, 'Unpaid Property Tax Report' for tax year 2025, run November 30, 2026:
+# one block per receipt with the parcel, owner, mailing address, property address, the assessor's
+# values, the tax, what was paid and what is owed. 498 receipts; the report's totals are
+# $197,701.22 taxed, $4,823.72 paid, $192,877.50 owed, and the rows add up to them (read
+# 2026-12-28). Interest of 1.5% a month since March 1 is not in the amounts. 'Bankruptcy' and
+# 'Partial Payment' are printed on the receipt they concern (note).
+# The parcel is printed district-map-control map-group-parcel-interest ('09-156-I -156-I -A
+# -009.00- -000'); parcel.rewrite makes it tn.owners.parcels' GISLINK without its spaces (county
+# number 092, map, the second letter, group, parcel: '092156IA00900'). An interest other than 000
+# (a leasehold, a building on another's land, personal property) names no lot, so it links to none.
+# A receipt for an earlier owner can name someone who has since sold. Debt kind: tax_delinquency.
+api: pdf
+url: https://www.weakleycountytn.gov/uploads/1/0/7/5/107537459/unpaid_list_2025_as_of_11-30-26.pdf
+link_from: {page: "https://www.weakleycountytn.gov/delinquent-taxes.html", pattern: '/uploads/[0-9/]+/unpaid_list_[0-9]{4}_as_of_[0-9]{1,2}-[0-9]{1,2}-[0-9]{2}\.pdf'}
+url_date: {field: as_of, pattern: 'as_of_([0-9]{1,2})-([0-9]{1,2})-([0-9]{2})\.pdf'}
+header: (every line)
+pdf_blocks:
+  start: '^Parcel ID:'
+  run_sep: ' | '
+  drop: '^(?:Run by|Run at)|Unpaid Property Tax Report'
+  fields:
+    parcel_no: '^Parcel ID: \| ([^|]+?) *\|'
+    owner: '^Parcel ID: \| [^|]+\| ([^|]+?) *\|'
+    appraised: '^Parcel ID: (?:\| [^|]+){5}\| \$([0-9,.]+)'
+    situs: 'Property: \| *([^|]+?) *\|'
+    mail_line1: 'Property: \| [^|]*\| ([^|]+?) Receipt #:'
+    receipt: 'Receipt #: \| ([0-9]+)'
+    mail_line2: 'Receipt #: \| [0-9]+ \| ([^|]+?) *\|'
+    note: '(Bankruptcy|\*\* Partial Payment \*\*) *\|'
+    total_tax: 'Additional Info:.*?\$([0-9,.]+) \| \(-\)'
+    paid: '\(-\) \| \$([0-9,.]+) \| \(=\)'
+    owed: '\(=\) \| \$([0-9,.]+)'
+  doc_fields:
+    tax_year: 'Tax Year:[ |]*(20[0-9]{2})'
+  require: [parcel_no, owner, receipt, owed]
+address_split: {field: mail_line2, prefix: mail_, form: city_st_zip}
+date_field: as_of
+uid: [tax_year, receipt]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Weakley County delinquent property tax
+amount: owed
+property_address: {line1: situs, state_const: TN}
+parties:
+  - {role: debtor, name: owner, address: {line1: mail_line1, city: mail_city, state: mail_state, zip: mail_zip}}
+  - {role: creditor, const: Weakley County Trustee, person_names: false}
+parcel:
+  kind: pin
+  field: parcel_no
+  county_fips: "47183"
+  match: '[0-9]{2}-[0-9]{3}.*- *000'
+  rewrite:
+    pattern: '^[0-9]{2}-([0-9]{3})-?[A-Z]? *-[0-9]{3}-([A-Z]?) *-\s*([A-Z]?) *-\s*([0-9]{3})\.([0-9]{2})- *-000$'
+    replace: '092\1\2\3\4\5'
+extra_pii: [owner, situs, mail_line1, mail_line2]
+terms:
+  url: https://www.weakleycountytn.gov/delinquent-taxes.html
+  summary: "Weakley County TN Trustee's unpaid property tax report, a free PDF on the county's site, reposted with each update; no login, CAPTCHA or fee; no terms of use or reuse restriction on the page. robots.txt has no group for Claude and its rules for all crawlers do not cover the page or the report."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free

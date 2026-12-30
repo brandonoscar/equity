@@ -3,7 +3,7 @@ state: MO
 # Bollinger County (MO) Assessor parcels, the assessor's own public layer (item 'Dispatcher
 # Map_WFL1_update', owner bocoassr; 12,563 rows on 2026-12-23, data last edited 2023-12): owner, mailing
 # address and deed book/page. Owners are as of December 2023, not today. situs is a list of notes
-# ('SE - 30040 PUFFIN DR / 20096 STATE HWY 72 / RR 2 BOX 2015') and is not mapped.
+# ('SE - 100 TEST DR / 100 STATE HWY 12 / RR 2 BOX 100') and is not mapped.
 layer_url: https://services6.arcgis.com/TyNXxLVlxt6cnCY2/arcgis/rest/services/Dispatcher_Map_WFL1_update/FeatureServer/5
 order_by: FID
 location: server_centroid   # parcel point: docs/sources/parcel-geometry.md

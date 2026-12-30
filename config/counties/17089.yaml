@@ -12,7 +12,7 @@ min_interval_s: 1.0
 county: {constant: "089"}
 fields:
   parcel_id: PIN         # '0121221007'
-  owner1: TaxName        # tax-bill name ('BARBA, RONALD & ROSALINA S'), as il.dupage / il.lake map it
+  owner1: TaxName        # tax-bill name ('TESTOWNER, BOB & ANN S'), as il.dupage / il.lake map it
   mail_line1: MailingAddress
   mail_line2: MailingAddress2
   mail_city: MailingCity

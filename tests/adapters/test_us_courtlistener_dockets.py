@@ -11,6 +11,7 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
+import duckdb
 import pytest
 
 from equity.adapters.base import Fetched, FetchRequest
@@ -251,7 +252,62 @@ def test_idb_keys_come_from_the_latest_idb_snapshot(
     both = a.judgment_keys()
     assert both[0] == f"{name}+fjc-direct" and both[1] == keys | {"x"}
     monkeypatch.setattr(cld, "direct_judgment_keys", lambda: None)
+    a.lake_dir = tmp_path  # type: ignore[misc]
     assert a.judgment_keys() == (name, keys)
+    store_cases(tmp_path, cld.DIRECT, [("d1", "us.nysd", "1:2201234")])  # else the lake's copy
+    assert a.judgment_keys()[1] == keys | {"us.nysd:1:2201234"}
+
+
+def store_cases(lake: Path, source_id: str, cases: list[tuple[str, str, str]]) -> None:
+    folder = lake / source_id / "court_case"
+    folder.mkdir(parents=True, exist_ok=True)
+    values = ", ".join(f"('{u}', '{c}', '{n}', NULL::TIMESTAMP)" for u, c, n in cases)
+    duckdb.execute(f"COPY (SELECT * FROM (VALUES {values}) "
+                   "t(case_uid, court_id, case_number_norm, superseded_at)) "
+                   f"TO '{(folder / '00000.parquet').as_posix()}' (FORMAT PARQUET)")  # fmt: skip
+
+
+def test_new_dockets_are_added_beside_the_stored_ones(tmp_path: Path) -> None:
+    rows = [
+        row(id="1"),  # already stored
+        row(
+            id="2",
+            docket_number="1:22-cv-01234",
+            docket_number_core="2201234",
+            date_filed="2022-02-12",
+            date_terminated="2023-05-01",
+        ),  # a newer judgment
+        row(id="3", docket_number="1:22-cv-09999", docket_number_core="2209999"),
+    ]  # none
+    a = adapter({DOCKETS_OBJECT: bz2.compress(csv_text(rows).encode())}, tmp_path / "w",
+                frozenset())  # fmt: skip
+    lake = tmp_path / "lake"
+    a.lake_dir = lake  # type: ignore[misc]
+    with pytest.raises(ValueError, match="pull-parts"):
+        a.extract(DOCKETS_OBJECT, 1, new=True)
+    store_cases(lake, cld.DIRECT, [("d1", "us.nysd", "1:1801234"), ("d2", "us.nysd", "1:2201234")])
+    store_cases(lake, a.source_id, [("courtlistener:1", "us.nysd", "1:1801234")])
+
+    with pytest.raises(ValueError, match="pull-state"):
+        cld.plan_new(lake, a)
+    old = [dict(p) for p in a.partitions()]
+    plan, parts = lake / a.source_id / "_plan.json", lake / a.source_id / "_parts"
+    plan.write_text(json.dumps(old))
+    parts.mkdir()
+    with pytest.raises(ValueError, match="not all built"):
+        cld.plan_new(lake, a)
+    for i in range(len(old)):
+        (parts / f"{i:05d}.json").write_text("{}")
+    assert cld.plan_new(lake, a) == len(old)
+    planned = json.loads(plan.read_text())
+    assert planned[: len(old)] == old  # stored parts keep their numbers
+
+    got: dict[str, str] = {}
+    for p in planned[len(old) :]:
+        f = a.fetch(FetchRequest(p))
+        assert f.request.endswith(f"#docket_year={p['year']}&only=new")
+        got |= {r["id"]: p["year"] for r in json.loads(f.content)["rows"]}
+    assert got == {"2": "2022"}
 
 
 def test_direct_keys_drop_the_filing_date(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

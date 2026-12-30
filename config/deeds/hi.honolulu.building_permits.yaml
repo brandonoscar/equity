@@ -34,7 +34,7 @@ facts:
   permit_status: statusdescription
   units_added: numunitsadd
   units_removed: numunitsdel
-extra_pii: [jobaddress]
+extra_pii: [jobaddress, contractorelectrical]
 parties:
   - {role: other, name: applicant}
 parcel: {kind: pin, field: tmk, county_fips: "15003"}   # = hi.honolulu.owners lot uid

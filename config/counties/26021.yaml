@@ -20,7 +20,7 @@ fields:
   mail_city: ownercity
   mail_state: ownerstate
   mail_zip: ownerzip
-  situs_line1: Full_Address  # house number and street ('4908 CARMODY RD'); '0 ...' when vacant
+  situs_line1: Full_Address  # house number and street ('100 TEST RD'); '0 ...' when vacant
   situs_city: propcity
   situs_state: propstate
   situs_zip: propzip

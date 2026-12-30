@@ -146,9 +146,9 @@ def test_field_helpers() -> None:
     assert day_of(None) is None and day_of("12/01/2026") is None
     assert str(money(6913.92)) == "6913.92" and money(-1) is None and money(None) is None
     assert role_of("Appellant as Plaintiff") == "plaintiff" and role_of("Garnishee") == "other"
-    v1 = {"DebtorName": "REID, BRIAN E", "CreditorName": "NEWBERRY TOWNSHIP", "DebtorCount": 2,
+    v1 = {"DebtorName": "TESTOWNER, BOB E", "CreditorName": "NEWBERRY TOWNSHIP", "DebtorCount": 2,
           "CreditorCount": 1}  # fmt: skip
-    assert judgment_names(v1) == (["REID, BRIAN E"], ["NEWBERRY TOWNSHIP"], True)
+    assert judgment_names(v1) == (["TESTOWNER, BOB E"], ["NEWBERRY TOWNSHIP"], True)
     assert judgment_names(_v2(1, 5.0)) == (["DOE, JANE"], ["ACME FUNDING LLC"], False)
 
 

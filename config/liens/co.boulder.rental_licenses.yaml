@@ -26,7 +26,7 @@ doc_type_raw: {field: RENTALTYPE}
 facts:
   permit_status: LICENSESTATUS
   dwelling_units: DWELLINGUNITSONCASE
-extra_pii: [MAINADDRESS]
+extra_pii: [MAINADDRESS, PROFESSIONALLICENSEHOLDERCMPNY]
 parties:
   - {role: other, name: PROFESSIONALLICENSEHOLDERNAME}
   - {role: other, name: PROFESSIONALLICENSEHOLDERCMPNY, person_names: false}

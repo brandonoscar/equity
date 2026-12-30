@@ -62,6 +62,19 @@ search:
   # A day with no documents (Sunday 2026-12-06, read 2026-12-17) comes back as the search form
   # with the date filled in and no grid: loaded as an empty day.
   empty_day_echoes_form: true
+  # Some days (2017-06-06, 2018-02-02, 2025-10-13; read 2026-12-28) hold something the site's own
+  # query fails on: every search that covers it answers only "ShowError( 'Error in executing the
+  # search. ')". Those days are read by document type; on 2025-10-13 all but two deed types gave
+  # 116 of the day's 118 instrument numbers. On 2017-06-06 the type that fails is DEED itself:
+  # a day is loaded without the types in may_lack only, so that day stays refused.
+  by_type:
+    form: search/SearchTypeDocType
+    path: search/SearchTypeDocType?Length=6
+    fields: {DocTypes: "{types}", DocTypesDisplay-input: All, DocTypesDisplay: "",
+             DateRangeList: " ", RecordDateFrom: "{m}/{d}/{yyyy}", RecordDateTo: "{m}/{d}/{yyyy}",
+             ShowAllNames: "true", ShowAllLegals: "false", X-Requested-With: XMLHttpRequest}
+    error: Error in executing the search
+    may_lack: [D/MEMO, D/REST]
 grid:
   path: Search/GridResults?Length=6
   fields: {page: "{page}", size: "{size}", orderBy: TransactionItemId-asc, groupBy: "",
@@ -82,7 +95,7 @@ columns:
   unverified: U
   item_id: TransactionItemId
 timezone: America/New_York
-name_separator: null
+name_separator: "<br>"  # only the document type search lists every name of a side
 doc_key: instrument
 recorded_seq_pattern: "^\\d{4}(\\d+)$"
 type_suffixes: []

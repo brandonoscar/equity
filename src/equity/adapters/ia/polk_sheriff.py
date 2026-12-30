@@ -177,8 +177,8 @@ def split_parties(raw: str | None) -> list[str]:
 
 
 def street_address(raw: str | None) -> dict[str, Any] | None:
-    """'1544 E Park Ave, Des Moines, IA 50320' / '..., Pleasant Hill, IA, USA' /
-    '831 JERLYNN AVE DES MOINES, IA 50313' -> an address row; no street -> None."""
+    """'100 E Test Ave, Des Moines, IA 50320' / '..., Pleasant Hill, IA, USA' /
+    '100 TEST AVE DES MOINES, IA 50313' -> an address row; no street -> None."""
     text = re.sub(r"[,\s]+USA$", "", (raw or "").strip(), flags=re.IGNORECASE)
     if not text:
         return None

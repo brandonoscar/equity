@@ -55,6 +55,10 @@ def test_append_rules_name_polled_feeds_only() -> None:
 # refreshed by hand) and closed lists of past years that no longer change.
 LOADED_ONCE = ("fl.hernando.or", "fl.hillsborough.or", "fl.putnam.or", "ny.nyc.acris.real",
                "ut.utah.recorder_index", "wa.pend_oreille.recorder_index",
+               # config/refresh.yaml: null, continued by hand with a new month range.
+               "fl.duval.recorder_index", "fl.santa_rosa.recorder_index",
+               "fl.brevard.recorder_index",
+               "tx.lubbock.recorder_index", "tx.tom_green.recorder_index",
                "ny.nyc.acris.personal", "mi.kalamazoo.foreclosed_*",
                "mi.kalamazoo.forfeited_20*", "il.cook.recorder_foreclosures_201*",
                # Layer taken down by its owner (HTTP 400 "Invalid URL", 2026-12-22): the last
@@ -89,11 +93,13 @@ def test_every_match_run_debtor_is_refreshed_or_loaded_once_on_purpose() -> None
 
 def test_the_hosted_loader_builds_every_match_run_source() -> None:
     """A source wired into a match run gets its first build from the lake workflow without
-    being listed by hand (court RSS feeds are polled by the refresh workflow instead)."""
+    being listed by hand (court RSS feeds are polled by the refresh workflow instead, and a
+    source whose config says `enabled: false` waits for the owner)."""
     from equity import lake
     from equity.matching.resolve import STATES, state_sources
 
-    ids = {c.source_id for c in REGISTRY}
+    ids = {c.source_id for c in REGISTRY
+           if getattr(getattr(c(), "config", None), "enabled", True)}  # fmt: skip
     built = set(lake.parcel_sources())
     wanted = {s for state in STATES for s in state_sources(state)
               if s in ids and not s.endswith(".rss")}  # fmt: skip

@@ -247,6 +247,8 @@ Config keys:
   header_names        file apis: the columns' field names, in order, in place of the header row's
                       own text (a merged 'Address' heading over a number and a street column
                       leaves the second one nameless, and a nameless column is dropped)
+  headerless          file apis: true when the file has no header row, so its first row is data
+                      (with header_names)
   html_text_rows      html: {names, row, more}: a list typed as spaced text, one record per
                       line that `row` matches (one group per name); the lines right after it
                       that `more` matches continue its first column
@@ -331,7 +333,7 @@ Config keys:
                       fetch date, for an annual list whose file carries no date
   url_date            file apis: {field, pattern}: put the date in the file's own address
                       ('...roll-as-of-12-16-2026.xlsm'; the pattern's groups are month, day,
-                      year) in `field` on every row, as ISO text
+                      year, a two-digit one in the 2000s) in `field` on every row, as ISO text
   one_per             file apis: {by: [fields], latest: field, sum: {name: [fields]}, span:
                       {name: field}, join: {name: field}}: a list with a line per tax unit and
                       year, read as one row per `by` (an account). The row is the line with the
@@ -492,7 +494,11 @@ Config keys:
                       the lien satisfied when no satisfaction date is published.
                       satisfied_needs_no_balance: true marks it only when the amount (a
                       balance due) is blank or 0: a status that can say "terms met" beside
-                      a balance still owed (NYC OATH: 257 of 1,618,364 rows)
+                      a balance still owed. A source listed in config/debt_status.yaml
+                      takes its status from there instead (equity.debt_status: every
+                      printed word mapped, an unlisted word stops the load), and the
+                      record carries that status's mark: " (satisfied)" for paid,
+                      " (vacated)", " (released)", " (dismissed)", " (written off)"
   parties           list of {role, name: field|[fields] | const: text, split (optional
                                separator, or a list of them: one field holding several names,
                                e.g. ' | '), strip (optional characters trimmed from each
@@ -625,6 +631,7 @@ from typing import Any, ClassVar
 import yaml
 from python_calamine import CalamineWorkbook
 
+from equity import debt_status
 from equity.adapters import (
     eagle_treasurer,
     nj_wipp,
@@ -900,6 +907,15 @@ def load_lien_config(path: Path) -> LienConfig:
             raise LienConfigError(f"{path.name}: enrich where: need an arcgis or socrata table")
     if not data.get("parcel") and not data.get("county_fips"):
         raise LienConfigError(f"{path.name}: needs parcel or county_fips")
+    if data.get("source_id") in debt_status.sources():
+        if data.get("satisfied_flag"):
+            raise LienConfigError(f"{path.name}: its status is read from config/debt_status.yaml:"
+                                  " drop satisfied_flag")  # fmt: skip
+        status_fields = {f["field"] for f in
+                         debt_status.load()["sources"][data["source_id"]]["fields"]}  # fmt: skip
+        missing = sorted(status_fields - set(data["select"])) if data.get("select") else []
+        if missing:
+            raise LienConfigError(f"{path.name}: debt_status.yaml reads {missing}, not selected")
     unknown = set(data.get("facts") or {}) - set(VOCABULARIES[("instrument_fact", "fact")])
     if unknown:
         raise LienConfigError(f"{path.name}: unknown facts {sorted(unknown)}")
@@ -1216,7 +1232,7 @@ def url_date(url: str, pattern: str) -> str | None:
     if m is None:
         return None
     month, day, year = (int(g) for g in m.groups())
-    return date(year, month, day).isoformat()
+    return date(year + 2000 if year < 100 else year, month, day).isoformat()
 
 
 def table_rows(table: list[list[str]]) -> list[dict[str, str]]:
@@ -2000,9 +2016,9 @@ STREET_ZIP = re.compile(r"^(?P<line1>.*?[^\s,])[\s,]+(?P<zip>[0-9]{5})(?:-[0-9]{
 
 
 def split_address(text: str | None, form: str = "comma") -> dict[str, str | None]:
-    """'259 Drum Point Road, Brick, NJ 08723' -> line1, city, state, zip. form slash reads
-    '2623 NW 74TH PL / GAINESVILLE FL 32653-1251', city_state_zip 'Acton, MA 01720' (no
-    street line). A slash address missing its slash ('974 ALLISON ST JACKSONVILLE FL 32254')
+    """'100 Test Road, Brick, NJ 08723' -> line1, city, state, zip. form slash reads
+    '100 NW TEST PL / GAINESVILLE FL 32653-1251', city_state_zip 'Acton, MA 01720' (no
+    street line). A slash address missing its slash ('100 TEST ST JACKSONVILLE FL 32254')
     keeps street and city together as line1, with state and zip split off. Anything else
     keeps the whole text as line1 rather than guessing."""
     full = _text(text)
@@ -2020,11 +2036,11 @@ def split_address(text: str | None, form: str = "comma") -> dict[str, str | None
         if m:
             return {"line1": None, "city": m["city"].strip(), "state": m["state"],
                     "zip": m["zip"]}  # fmt: skip
-    if form == "street_zip" and full:  # '1831 Hale Ave. 40210' (no city or state)
+    if form == "street_zip" and full:  # '100 Test Ave. 40210' (no city or state)
         m = STREET_ZIP.match(full)
         if m:
             return {"line1": m["line1"], "city": None, "state": None, "zip": m["zip"]}
-    if form == "street_city" and full and "," in full:  # '1515 S FLORENCE, MARION'
+    if form == "street_city" and full and "," in full:  # '100 S TEST, MARION'
         line, city = full.rsplit(",", 1)
         if line.strip() and city.strip():
             return {"line1": line.strip(), "city": city.strip(), "state": None, "zip": None}
@@ -2691,7 +2707,8 @@ class LienAdapter(Adapter):
             cols = [i for i, h in enumerate(table[0]) if _header(h) in cfg["select"]]
             table = [[r[i] if i < len(r) else "" for i in cols] for r in table]
         if cfg.get("header_names") and table:
-            table = [[str(n) for n in cfg["header_names"]], *table[1:]]
+            table = [[str(n) for n in cfg["header_names"]],
+                     *table[0 if cfg.get("headerless") else 1:]]  # fmt: skip
         as_of = cfg.get("as_of")
         listed = text_date(banner, str(as_of.get("after", ""))) if as_of else None
         rows: list[dict[str, Any]] = []
@@ -3276,7 +3293,10 @@ class LienAdapter(Adapter):
             amount = amounts[0] if amounts else None
             flag = cfg.get("satisfied_flag")
             done = tuple(v.lower() for v in cfg.get("satisfied_values") or SATISFIED)
-            if (
+            if self.source_id in debt_status.sources():  # the printed status words decide
+                doc_raw += debt_status.mark(
+                    debt_status.status_of(self.source_id, rows, amount).status)  # fmt: skip
+            elif (
                 flag
                 and any(str(r.get(flag)).strip().lower() in done for r in rows)
                 and not (cfg.get("satisfied_needs_no_balance") and amount)

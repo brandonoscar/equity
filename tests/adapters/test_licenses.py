@@ -161,9 +161,13 @@ def test_addresses() -> None:
 
 def test_holder_names() -> None:
     lf = HolderSpec(name=("n",), last_first=True)
-    who, parts = holder_of({"n": "Ochoa, Eric James"}, lf)  # type: ignore[misc]
-    assert who == "Ochoa, Eric James"
-    assert (parts["first_name"], parts["middle"], parts["last_name"]) == ("Eric", "James", "Ochoa")
+    who, parts = holder_of({"n": "Testowner, Bob Carl"}, lf)  # type: ignore[misc]
+    assert who == "Testowner, Bob Carl"
+    assert (parts["first_name"], parts["middle"], parts["last_name"]) == (
+        "Bob",
+        "Carl",
+        "Testowner",
+    )
     _, parts = holder_of({"n": "ACME, LLC"}, lf)  # type: ignore[misc]
     assert parts["last_name"] is None  # an organization is not split
     ps = HolderSpec(parts={"first": "f", "middle": "m", "last": "l", "suffix": "s"})
@@ -177,8 +181,8 @@ def test_holder_names() -> None:
     assert holder_of({"org": "0", "l": "LEE"}, fallback) == ("LEE", {
         "first_name": None, "middle": None, "last_name": "LEE", "suffix": None})  # fmt: skip
     split = HolderSpec(name=("o",), split=",")
-    assert [h[0] for h in holders_of({"o": "Troy  Binns, Sean Mahoney, , 0"}, split)] == [
-        "Troy Binns", "Sean Mahoney"]  # fmt: skip
+    assert [h[0] for h in holders_of({"o": "Bob  Testowner, Dan Testroe, , 0"}, split)] == [
+        "Bob Testowner", "Dan Testroe"]  # fmt: skip
 
 
 def test_license_record_business_and_holder(tmp_path: Path) -> None:

@@ -31,7 +31,7 @@ facts:
   work_class: type_of_work
   square_feet: total_square_feet
   dwelling_units: number_of_dwelling_units
-extra_pii: [property_address]
+extra_pii: [property_address, contractor_name]
 parties:
   - {role: other, name: applicant}
   - role: other
