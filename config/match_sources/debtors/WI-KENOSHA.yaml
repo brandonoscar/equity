@@ -1,0 +1,8 @@
+# Tax debt lists added to WI-KENOSHA on 2026-12-28: stored, registered on main, given a debt kind in
+# config/debt_kinds.yaml, and read by no run before. Each is limited to its debt document type
+# (TAX_LIEN_STATE, or EXECUTION for a sheriff's sale), so a release or court order in the same
+# list is never read as a debt. Counts are the stored records of that type; "named" is how many
+# name a debtor, "parcel" how many are tied to a parcel id. See docs/tax_debt_lists.md.
+sources:
+  wi.burnett.delinquent_taxes: [TAX_LIEN_STATE]  # 1,451 debts, named 1,451, parcel 0
+  wi.sawyer.in_rem_tax_liens: [TAX_LIEN_STATE]  # 48 debts, named 48, parcel 48
