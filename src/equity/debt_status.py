@@ -9,6 +9,14 @@ printed word means (open, paid, vacated, released, dismissed, written_off). Exac
                                        load stops with the word named instead of guessing.
   MARKS / mark(status)                 the mark the record carries after its printed type
                                        (" (satisfied)" for paid, as the lien lists already do)
+  payment_reading(status, records)     what an open debt may say: 'unpaid' only when its
+                                       source records payments (records is True); else
+                                       'payoffs not checked' (equity.matching.payoffs's
+                                       words). records comes from a measure of the source's
+                                       own stored endings (equity.quality.endings
+                                       .records_payments): a source that never records a
+                                       payment, or one not measured, cannot make an open
+                                       debt read 'unpaid'
   install(con)                         the SQL macros debt_status(doc_type_raw) and
                                        debt_closed(doc_type_raw), which read the mark back and
                                        replace the scattered "LIKE '%(satisfied)'" checks;
@@ -49,6 +57,8 @@ MARKS = {
     "open": "",
 }
 ALWAYS_CLOSED = ("paid", "vacated", "released")
+UNPAID = "unpaid"
+NOT_CHECKED = "payoffs not checked"  # equity.matching.payoffs.NOT_CHECKED, the same words
 
 
 class DebtStatusError(ValueError):
@@ -161,6 +171,18 @@ def status_of(
         if status in found:
             return Status(status, tuple(dict.fromkeys(found[status])))
     return Status("open", ())
+
+
+def payment_reading(status: str, records_payments: bool | None) -> str:
+    """The debt's status as it may be shown. A closed or other printed status stands. An open
+    debt reads UNPAID only when its source records payments (True, measured from the source's
+    stored endings); when the source never records them (False) or that is not known (None),
+    it reads NOT_CHECKED: an open debt there is not evidence that it is owed."""
+    if status not in STATUSES:
+        raise ValueError(f"unknown status {status!r}")
+    if status != "open":
+        return status
+    return UNPAID if records_payments is True else NOT_CHECKED
 
 
 def mark(status: str) -> str:

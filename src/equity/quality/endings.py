@@ -2,6 +2,7 @@
 
     uv run python -m equity.quality.endings measure --lake data/lake SOURCE ... [--out FILE]
     uv run python -m equity.quality.endings compare BEFORE.json AFTER.json
+    uv run python -m equity.quality.endings index --lake data/lake SOURCE ...
 
 measure reads each source's stored rows from a lake folder (judgment, judgment_event,
 judgment_lien_filing, clock_event, instrument, instrument_ref, docket_entry: whatever it has)
@@ -9,7 +10,21 @@ through equity.matching.claim_events, and counts, per source and per year a judg
 entered (or recorded), the judgments and those with an ending, by reason: satisfied, vacated,
 released (equity.matching.claim_events.ending_reasons), and also partly paid, assigned and
 renewed. Counts only: no party table is read. A source with judgments and no ending in any year
-is labelled `never prints endings`: there an open judgment is not evidence that it is owed.
+is labelled `never prints endings` when it has MIN_JUDGMENTS judgments or more, and `too few
+judgments to tell` below that: in neither is an open judgment evidence that it is owed.
+
+Whether a source records payments, from that measure (records_payments): yes when it ended at
+least one of its judgments, no when it holds MIN_JUDGMENTS judgments or more and ended none,
+and None (can't tell) otherwise. reading(measure, status) is equity.debt_status.payment_reading
+on it: an open judgment reads `unpaid` only where the source records payments, else `payoffs
+not checked` (the words equity.matching.payoffs already writes). Unknown is never "no".
+
+index profiles a recorder or clerk index (instrument, instrument_ref): its records and
+judgments, the ending documents it prints (doc_type RELEASE, PARTIAL_RELEASE) by type, their
+first and last dates, and how many carry a release reference to the record they end
+(instrument_ref releases, satisfies_judgment, partial_release), how many of those cite a record
+in the loaded rows, and how many cite a judgment. An ending with no reference can be tied to
+its debt only by the parties' names, which equity.matching.claim_events does not do.
 
 compare puts two measures of the same sources side by side (two loads) and raises an alarm
 for a source whose ending rate fell sharply: over the entry years both measures hold, with at
@@ -30,6 +45,7 @@ from typing import Any
 
 import duckdb
 
+from equity import debt_status
 from equity.matching import claim_events
 
 DROP = 0.5  # the rate fell by half or more
@@ -37,6 +53,8 @@ MIN_POINTS = 0.05  # and by five percentage points or more
 MIN_JUDGMENTS = 100  # judgments in the years compared, in each measure
 MIN_ENDED = 10  # endings before, for "now none" to count
 JUDGMENT_DOC_TYPES = ("JUDGMENT_LIEN", "ABSTRACT_OF_JUDGMENT")
+ENDING_DOC_TYPES = ("RELEASE", "PARTIAL_RELEASE")
+RELEASE_REFS = ("releases", "satisfies_judgment", "partial_release")
 OTHER = ("partly_paid", "assigned", "renewed")
 
 
@@ -67,7 +85,26 @@ class SourceEndings:
     def label(self) -> str:
         if not self.judgments:
             return "no judgments"
-        return "never prints endings" if not self.ended else "prints endings"
+        if self.ended:
+            return "prints endings"
+        return "never prints endings" if self.judgments >= MIN_JUDGMENTS else NOT_MEASURED
+
+
+NOT_MEASURED = "too few judgments to tell"
+
+
+def records_payments(m: SourceEndings) -> bool | None:
+    """True when the source ended at least one of its judgments; False when it holds
+    MIN_JUDGMENTS judgments or more and ended none; None (can't tell) otherwise."""
+    if m.ended:
+        return True
+    return False if m.judgments >= MIN_JUDGMENTS else None
+
+
+def reading(m: SourceEndings | None, status: str) -> str:
+    """What an open judgment of this source may say (equity.debt_status.payment_reading):
+    `unpaid` only when the source records payments. No measure is can't tell."""
+    return debt_status.payment_reading(status, None if m is None else records_payments(m))
 
 
 def _files(lake: Path, source: str, table: str) -> list[str]:
@@ -181,6 +218,111 @@ def compare(before: Iterable[SourceEndings], after: Iterable[SourceEndings]) -> 
     return alarms
 
 
+@dataclass
+class IndexEndings:
+    source_id: str
+    records: int = 0
+    judgments: int = 0
+    first_on: str | None = None
+    last_on: str | None = None
+    endings: dict[str, int] = field(default_factory=dict)  # ending documents by doc_type
+    endings_first_on: str | None = None
+    endings_last_on: str | None = None
+    has_refs: bool = False  # the source stores instrument_ref rows
+    endings_with_ref: int = 0  # ending documents with a release reference
+    refs_to_loaded: int = 0  # ... citing a record in the loaded rows
+    refs_to_judgments: int = 0  # ... citing a judgment
+
+    @property
+    def ended_docs(self) -> int:
+        return sum(self.endings.values())
+
+    @property
+    def linked(self) -> str:
+        """How the source ties an ending to what it ends."""
+        if not self.ended_docs:
+            return "no endings"
+        if self.endings_with_ref:
+            return "by ref"
+        return "by parties only" if not self.has_refs else "by parties only (refs stored)"
+
+
+INDEX_SQL = """
+SELECT count(DISTINCT instrument_uid),
+       count(DISTINCT instrument_uid) FILTER (WHERE doc_type IN ({kinds})), min(d), max(d)
+FROM i
+"""
+INDEX_ENDINGS_SQL = """
+SELECT doc_type, count(DISTINCT instrument_uid), min(d), max(d)
+FROM i WHERE doc_type IN ({ends}) GROUP BY 1 ORDER BY 1
+"""
+INDEX_REFS_SQL = """
+WITH e AS (SELECT DISTINCT instrument_uid FROM i WHERE doc_type IN ({ends})),
+     t AS (SELECT DISTINCT instrument_uid, doc_type FROM i)
+SELECT count(DISTINCT e.instrument_uid),
+       count(DISTINCT e.instrument_uid) FILTER (WHERE t.instrument_uid IS NOT NULL),
+       count(DISTINCT e.instrument_uid) FILTER (WHERE t.doc_type IN ({kinds}))
+FROM e JOIN r ON r.from_uid = e.instrument_uid LEFT JOIN t ON t.instrument_uid = r.to_uid
+"""
+
+
+def _in(values: Iterable[str]) -> str:
+    return ", ".join(f"'{v}'" for v in values)
+
+
+def index(lake: Path, sources: Iterable[str]) -> list[IndexEndings]:
+    """Profile each source's instrument rows (module docstring). Counts only. The SQL holds
+    only this module's constants and the lake's own file names."""
+    out = []
+    kinds, ends, refs = _in(JUDGMENT_DOC_TYPES), _in(ENDING_DOC_TYPES), _in(RELEASE_REFS)
+    for source in sorted(set(sources)):
+        res = IndexEndings(source)
+        files = _files(lake, source, "instrument")
+        if not files:
+            out.append(res)
+            continue
+        con = duckdb.connect()
+        view = "CREATE TEMP VIEW i AS SELECT instrument_uid, doc_type, TRY_CAST(recorded_on AS "
+        con.execute(view + "DATE) AS d FROM " + _current(con, files))
+        n, j, lo, hi = con.execute(INDEX_SQL.format(kinds=kinds)).fetchone() or (0, 0, None, None)
+        res.records, res.judgments, res.first_on, res.last_on = int(n), int(j), _day(lo), _day(hi)
+        rows = con.execute(INDEX_ENDINGS_SQL.format(ends=ends)).fetchall()
+        res.endings = {str(t): int(c) for t, c, _, _ in rows}
+        if rows:
+            res.endings_first_on = _day(min(r[2] for r in rows if r[2] is not None))
+            res.endings_last_on = _day(max(r[3] for r in rows if r[3] is not None))
+        ref_files = _files(lake, source, "instrument_ref")
+        res.has_refs = bool(ref_files)
+        if ref_files:
+            rv = "CREATE TEMP VIEW r AS SELECT from_uid, to_uid FROM " + _current(con, ref_files)  # noqa: S608
+            con.execute(rv + " WHERE ref_type IN (" + refs + ")")
+            got = con.execute(INDEX_REFS_SQL.format(ends=ends, kinds=kinds)).fetchone()
+            w, loaded, judg = got or (0, 0, 0)
+            res.endings_with_ref, res.refs_to_loaded, res.refs_to_judgments = (
+                int(w), int(loaded), int(judg))  # fmt: skip
+        con.close()
+        out.append(res)
+    return out
+
+
+def _day(d: object) -> str | None:
+    return None if d is None else str(d)
+
+
+def render_index(profiled: Iterable[IndexEndings]) -> str:
+    out = ["| Source | Records | Judgments | Dates | Endings by type | Ending dates | "
+           "Endings with a ref | ref to a loaded record | ref to a judgment | Linked |",
+           "|---|---:|---:|---|---|---|---:|---:|---:|---|"]  # fmt: skip
+    for p in profiled:
+        by = ", ".join(f"{t} {n:,}" for t, n in p.endings.items()) or "none"
+        refs = (f"{p.endings_with_ref:,} | {p.refs_to_loaded:,} | {p.refs_to_judgments:,}"
+                if p.has_refs else "no refs stored | - | -")  # fmt: skip
+        out.append(f"| {p.source_id} | {p.records:,} | {p.judgments:,} | {p.first_on or ''} to "
+                   f"{p.last_on or ''} | {by} | {p.endings_first_on or ''} to "
+                   f"{p.endings_last_on or ''} | {refs} | {p.linked} |")  # fmt: skip
+    return "\n".join(out)
+
+
 def render(measured: Iterable[SourceEndings]) -> str:
     rows = list(measured)
     reasons = sorted({r for m in rows for y in m.years.values() for r in y.by_reason})
@@ -209,6 +351,9 @@ def main(argv: list[str] | None = None) -> int:
     m.add_argument("sources", nargs="+")
     m.add_argument("--lake", default="data/lake")
     m.add_argument("--out", help="write the measure as JSON (for a later compare)")
+    x = sub.add_parser("index")
+    x.add_argument("sources", nargs="+")
+    x.add_argument("--lake", default="data/lake")
     c = sub.add_parser("compare")
     c.add_argument("before")
     c.add_argument("after")
@@ -219,6 +364,9 @@ def main(argv: list[str] | None = None) -> int:
             Path(args.out).parent.mkdir(parents=True, exist_ok=True)
             Path(args.out).write_text(json.dumps(to_json(measured), indent=1, sort_keys=True))
         print(render(measured))
+        return 0
+    if args.cmd == "index":
+        print(render_index(index(Path(args.lake), args.sources)))
         return 0
     before = from_json(json.loads(Path(args.before).read_text()))
     after = from_json(json.loads(Path(args.after).read_text()))
