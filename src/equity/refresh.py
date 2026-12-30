@@ -324,7 +324,7 @@ def due(
         if rule.mode != "append" and not built and not _is_extending(rule, src):
             continue
         last = last_refresh(src)
-        every = min(rule.every, CATCH_UP) if _days_left(rule, src) else rule.every
+        every = min(rule.every, CATCH_UP) if _days_left(src) else rule.every
         if last is None or now - last >= every or (rule.mode == "append" and not built):
             if rule.mode != "append" and (rec := failed_try(src)) is not None:
                 if now < retry_at(rec, rule):
@@ -334,12 +334,10 @@ def due(
     return [sid for _, sid in sorted(found)]
 
 
-def _days_left(rule: Rule, src: Path) -> bool:
+def _days_left(src: Path) -> bool:
     """Whether the last run added some new days and ran out of time or luck for others."""
-    rec = src / REFRESHED
-    return (
-        rule.mode == extend.MODE and rec.exists() and bool(json.loads(rec.read_text()).get("left"))
-    )
+    rec = json.loads((src / REFRESHED).read_text()) if (src / REFRESHED).exists() else {}
+    return rec.get("mode") == extend.MODE and bool(rec.get("left"))
 
 
 def _is_extending(rule: Rule, src: Path) -> bool:
@@ -353,7 +351,8 @@ def lanes(lake: Path, source_ids: list[str]) -> tuple[list[str], list[str]]:
     (2026-12-26 and 27: 2, 1 and 0 of about 300 sources refreshed). The workflow builds the
     first lane, then gives what time is left to the second."""
     tries = {s: failed_try(lake / s) or {} for s in source_ids}
-    slow = {s for s, rec in tries.items() if rec.get("reason") == "build not finished"}
+    slow = {s for s, rec in tries.items()
+            if rec.get("reason") == "build not finished" or _days_left(lake / s)}  # fmt: skip
     return [s for s in source_ids if s not in slow], [s for s in source_ids if s in slow]
 
 

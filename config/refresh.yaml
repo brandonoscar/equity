@@ -344,9 +344,9 @@ extend:
   # Partitions added in one run at most (days, or weeks where an index is cut by weeks), oldest
   # first: a county that is months behind catches up over several runs.
   max_new: 40
-  # Sources one run of the refresh workflow takes at most, besides the lists it rebuilds: 4 runs
-  # a day, so every index in a week.
-  per_run: 8
+  # Sources one run of the refresh workflow takes at most, besides the lists it rebuilds: with 4
+  # runs a day, 392 a week for the 344 indexes.
+  per_run: 14
   # How far back the finished days are read a second time, for documents indexed late, corrected or
   # taken off. What differs is set aside under _reread/; stored parts are never changed.
   reread_days: 14

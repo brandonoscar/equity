@@ -5,6 +5,7 @@ Here a made-up court answers a few days a run; the steps are the commands of ref
 from __future__ import annotations
 
 import contextlib
+import json
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -56,7 +57,10 @@ def scheduled_run(
     pull_state(store, folder / "lake")
     if not (due := command("due", "--mode", "rebuild", "--limit", "6").split()):
         return []
+    due = command("gate", *due).splitlines()[-1].split()
     command("start", *due)
+    first, retry = (command("lane", lane, *due).split() for lane in ("first", "retry"))
+    assert sorted(first + retry) == due
     with patch.context() as p:
         p.setattr(Site, "fetch", slow)
         with contextlib.suppress(TimeIsUp):
@@ -132,4 +136,20 @@ def test_sources_that_gain_days_do_not_take_the_places_of_the_lists(
     monkeypatch.setattr(refresh, "registered", lambda: courts + lists)
     refresh.main(["--lake", str(tmp_path), "due", "--mode", "rebuild", "--limit", "6"])
     due = capsys.readouterr().out.split()
-    assert sum(s in lists for s in due) == 6 and sum(s in courts for s in due) == 8
+    assert sum(s in lists for s in due) == 6 and sum(s in courts for s in due) == 14
+
+
+def test_a_court_with_days_left_gives_the_lists_the_first_places(tmp_path: Path) -> None:
+    for sid, left in (("aa.done.court", []), ("aa.behind.court", [{"part": "00009"}])):
+        (tmp_path / sid).mkdir()
+        rec = {"at": "2026-02-09T00:00:00+00:00", "mode": extend.MODE, "left": left}
+        (tmp_path / sid / refresh.REFRESHED).write_text(json.dumps(rec))
+    first, retry = refresh.lanes(tmp_path, ["aa.behind.court", "aa.done.court", "aa.new.list"])
+    assert (first, retry) == (["aa.done.court", "aa.new.list"], ["aa.behind.court"])
+
+
+def test_a_week_of_runs_reaches_every_index() -> None:
+    trial = refresh.rules(trial=True)
+    added = [s for s in refresh.registered()
+             if (r := refresh.rule_for(s, trial)) and r.mode == extend.MODE]  # fmt: skip
+    assert refresh._load("refresh.yaml")[extend.MODE]["per_run"] * 4 * 7 >= len(added)
