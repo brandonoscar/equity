@@ -1151,7 +1151,6 @@ sources:
   in.delaware.tax_sale_results: tax_delinquency
   in.delaware.tax_sale_results_2025: tax_delinquency
   in.delaware.tax_sale_history: tax_delinquency
-  mi.kalamazoo.forfeited_march_2026: tax_delinquency
   ms.harrison.state_forfeited: tax_delinquency
   ne.douglas.tax_lien_auction: tax_delinquency
   ne.douglas.county_tax_liens: tax_delinquency

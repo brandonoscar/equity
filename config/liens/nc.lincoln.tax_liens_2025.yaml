@@ -26,7 +26,7 @@ pdf_blocks:
 listed_on: tax_year_start
 list_date: 2025-01-01
 date_field: tax_year_start
-uid: [parcel, amount]   # one parcel is listed twice, with two amounts
+uid: [parcel, amount]
 doc_type: TAX_LIEN_STATE
 doc_type_raw: Lincoln County 2025 tax lien (advertised 2026)
 amount: amount

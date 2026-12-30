@@ -9,7 +9,7 @@ county_fips: "13039"   # Camden County (Woodbine, St. Marys, Kingsland)
 # back to 2016: after five years the law sends unclaimed excess to the state, and the list
 # does not say whether the oldest were sent. SURPLUS FUNDS: no doc type holds money owed back to
 # an owner, so each row is OTHER; the owner is named with role 'other' (a possible claimant, not
-# a debtor). There is no Camden parcel source here to check the parcels against.
+# a debtor). The parcels are written as ga.camden.parcels writes them.
 api: pdf
 pdf_engine: pdfminer
 url: https://www.camdencountyga.gov/DocumentCenter/View/11718/Excess-Funds-List
@@ -32,8 +32,9 @@ pdf_blocks:
     owner: {region: who, pattern: '^(.+?)(?:\s+[0-9]{3}[A-Z]?-[0-9]{3}[A-Z]?)?\s*$'}
     map_in_name: {region: who, pattern: '\s([0-9]{3}[A-Z]?-[0-9]{3}[A-Z]?)\s*$'}
     map_column: {region: mid, pattern: '^((?!\$|[0-9,]+\.[0-9]{2}).+?)\s*(?:\$?\s*[0-9][0-9,]*\.[0-9]{2}.*)?$'}
-    taxes_due: {region: left, pattern: '([0-9][0-9,]*\.[0-9]{2})\s+\$?\s*[0-9][0-9,]*\.[0-9]{2}\s*$'}
-    bid: {region: left, pattern: '([0-9][0-9,]*\.[0-9]{2})\s*$'}
+    # a wide bid runs into the overage ('$155,000.00 $148,333.34'): the bid is the second amount
+    taxes_due: {region: left, pattern: '^.*?([0-9][0-9,]*\.[0-9]{2})\s+\$?\s*[0-9][0-9,]*\.[0-9]{2}'}
+    bid: {region: left, pattern: '^(?:(?![0-9][0-9,]*\.[0-9]{2}).)*(?:[0-9][0-9,]*\.[0-9]{2}\s+\$?\s*)?([0-9][0-9,]*\.[0-9]{2})'}
     overage: {region: over, pattern: '([0-9][0-9,]*\.[0-9]{2})'}
     sale_date: {region: sold, pattern: '([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'}
     balance: {region: rest, pattern: '([0-9][0-9,]*\.[0-9]{2})\s*$'}

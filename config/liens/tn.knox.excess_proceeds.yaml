@@ -41,7 +41,7 @@ pdf_blocks:
     winning_bidder: {region: bidder, pattern: '^\s*(.+?)\s*$'}
     winning_bid: {region: bid, pattern: '(\$[0-9,]+\.\d{2})'}
     minimum_bid: {region: minimum, pattern: '(\$[0-9,]+\.\d{2})'}
-    excess: {region: excess, pattern: '(\$[0-9,]+\.\d{2})'}
+    excess: {region: excess, pattern: '^\s*(\$[0-9,]+\.\d{2})\s*$'}   # '-$0.01' is a parcel sold under its minimum
     county_redemption: {region: county, pattern: '^\s*(\d+ \w+)\s*$'}
     city_redemption: {region: city, pattern: '^\s*(\d+ \w+)\s*$'}
   require: [file_number, tax_id, owner, excess]

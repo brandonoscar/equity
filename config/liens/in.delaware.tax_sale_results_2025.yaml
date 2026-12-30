@@ -8,7 +8,8 @@ county_fips: "18035"
 # above the minimum, held for the owner for three years, IC 6-1.1-24-7). As in
 # in.delaware.tax_sale_results (2026), each row is the tax sale (amount = the taxes and costs
 # due, consideration = the winning bid) and the surplus stays in the source record. Whether a
-# surplus was claimed is not printed. PAID and COUNTY REDEEMED rows are marked satisfied.
+# surplus was claimed is not printed. PAID, COUNTY REDEEMED and INVALID rows are
+# marked satisfied.
 api: arcgis
 layer_url: https://services6.arcgis.com/eVA2BCtRxhBWjuqd/arcgis/rest/services/Tax_Sale_Results_Muncie_2025/FeatureServer/0
 single_partition: true
@@ -25,18 +26,17 @@ doc_type_raw: Delaware County IN fall 2025 tax sale result
 amount: Amount_Due_at_Sale
 consideration: Amount_of_Sale
 satisfied_flag: Status
-satisfied_values: [PAID, COUNTY REDEEMED]
+satisfied_values: [PAID, COUNTY REDEEMED, INVALID]
 parties:
-  - role: debtor
-    name: Owner_Name
-    address: {line1: OwnerAddre, city: OwnerCity, state: OwnerState, zip: OwnerZip}
+  # The mailing address is the assessor's owner's (OwnerName), who is someone else on some rows.
+  - {role: debtor, name: Owner_Name}
   - {role: other, name: Buye__Name}
   - {role: creditor, const: Delaware County Treasurer}
 parcel: {kind: pin, field: Num, county_fips: "18035"}   # state parcel no., as in.statewide
-extra_pii: [OwnerName, StreetAddr]
+extra_pii: [OwnerName, OwnerAddre, StreetAddr]
 terms:
   url: https://www.arcgis.com/home/item.html?id=41c8c58de9c34db99c23ccb6e35bcf88
-  summary: "Muncie Land Bank, Inc. (owner z_gullion) public ArcGIS Online layer, free, no login; this item has no licenseInfo and no description (read 2026-12-28). The same owner's 2026 results item bars reproducing the compilation without written permission, so this source is paused (config/paused_sources.yaml). services6.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed)."
+  summary: "Muncie Land Bank, Inc. public ArcGIS Online layer, free, no login; this item has no licenseInfo and no description (read 2026-12-28). The same owner's 2026 results item bars reproducing the compilation without written permission, so this source is paused (config/paused_sources.yaml). services6.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed)."
   robots_checked_on: 2026-12-28
   checked_on: 2026-12-28
   cost_model: free

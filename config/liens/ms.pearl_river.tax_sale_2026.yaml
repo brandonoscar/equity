@@ -15,7 +15,7 @@ header: TAX SALE
 pdf_blocks:
   columns: [36, 158, 279, 401, 522, 644]
   start: '^ *-{20,}|^2 *B *$'
-  drop: '^ *LEGAL NOTICES -|^ *(?!2 *B)[0-9]+ *[A-Z] *$|DAY, AUGUST 6, 2026|Pine Belt NEWS|(?i:^ *continued *$|page [0-9]+[bc] *$)|hubcityspokes\.com|^ *(?:—|L|LAMARCO|AMARCO\.|LAMARCO\.T|AXSALE|\.?TAXSALE) *$'
+  drop: '^ *LEGAL NOTICES -|^ *(?!2 *B)[0-9]+ *[A-Z] *$|DAY, AUGUST 6, 2026|day, August 19, 2026|picayuneitem\.com|Pine Belt NEWS|(?i:^ *continued *$|page [0-9]+[bc] *$)|hubcityspokes\.com|^ *(?:—|L|LAMARCO|AMARCO\.|LAMARCO\.T|AXSALE|\.?TAXSALE) *$'
   line_sep: ' // '
   fields:
     owner: '^(?:-{20,}|2 *B) // (?:.* TAX SALE // .*? UNTIL COMPLETED.*?-{20,} // )?((?:(?! // ).)+)(?: // (?!Receipt No)((?:(?! // ).)+)(?: // (?!Receipt No)((?:(?! // ).)+)(?: // (?!Receipt No)((?:(?! // ).)+))?)?)? // Receipt No'

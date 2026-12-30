@@ -32,7 +32,7 @@ parcel: {kind: pin, field: pin, county_fips: "31055"}   # = ne.douglas.parcels P
 extra_pii: [prop_address]
 terms:
   url: https://dcgis.org/portal/home/search.html?q=DC_Tax_Lien_Auction
-  summary: "Douglas County, NE DCGIS portal, public hosted view 'DC_Tax_Lien_Auction' (owner cjcarsley3), no login, token or fee. Description: '*View* of yearly DC Treasurer tax lien auction which occurs in February.' No licenseInfo (read 2026-12-28); no use restriction found. dcgis.org has no robots.txt (404)."
+  summary: "Douglas County, NE DCGIS portal, public hosted view 'DC_Tax_Lien_Auction', no login, token or fee. Description: '*View* of yearly DC Treasurer tax lien auction which occurs in February.' No licenseInfo (read 2026-12-28); no use restriction found. dcgis.org has no robots.txt (404)."
   robots_checked_on: 2026-12-28
   checked_on: 2026-12-28
   cost_model: free

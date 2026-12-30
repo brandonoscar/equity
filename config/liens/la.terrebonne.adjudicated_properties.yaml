@@ -7,12 +7,13 @@ county_fips: "22109"   # Terrebonne Parish (Houma)
 # Total, 333 polygons of 284 assessments): the Partial ones are heirs' shares, down to 1/80,000.
 # A lot drawn as several polygons repeats with the same assessment number and is one lien.
 # yearoftaxsale can print several years ('2011 & 2019'): the lien is dated January 1 of the first
-# one printed. No amount is published. owner_name is the assessor's owner, whose tax-sale and
+# one printed. No amount is published. 35 of the lots
+# name the Parish itself as owner by now: they have no debtor and are not read. owner_name is the assessor's owner, whose tax-sale and
 # share endings ('T/S', '1/3 T/S') are cut. The owner's mailing address is not mapped: some are
 # the Parish's own office, which would tie strangers to one address.
 api: arcgis
 layer_url: https://gis.tpcg.org/server/rest/services/Hosted/Adjudicated_Properties_Online/FeatureServer/1
-where: "UPPER(adjudicationtype) = 'TOTAL' AND removedfromdisplay = 0"
+where: "UPPER(adjudicationtype) = 'TOTAL' AND removedfromdisplay = 0 AND UPPER(owner_name) NOT LIKE 'TERREBONNE PARISH CONSOLIDATED%'"
 single_partition: true
 order_by: [objectid]
 select: [objectid, parcelnumber, owner_name, physicaladdress, adjudicated_to, adjudicationtype,

@@ -593,10 +593,11 @@ Not built:
 
 Every public service of the 2,346 ArcGIS Online publishers whose data is already loaded was listed,
 with the 292 debt-type layers the public map catalogs had turned up. 657 layers not held had a
-debt-type name; each was read by its columns, row count, date and place. Seven were loaded:
+debt-type name; each was read by its columns, row count, date and place. Six are read:
 `ne.douglas.tax_lien_auction`, `ne.douglas.county_tax_liens`, `in.delaware.tax_sale_results_2025`,
-`in.delaware.tax_sale_history`, `ms.harrison.state_forfeited`, `mi.kalamazoo.forfeited_march_2026`
-and `ky.covington.foreclosure_cases`. The two `in.delaware` ones are paused: their publisher bars
+`in.delaware.tax_sale_history`, `ms.harrison.state_forfeited` and `ky.covington.foreclosure_cases`.
+`mi.kalamazoo.forfeited_march_2026` is registered off: 75 of its 288 parcels have left the county's
+later list. The two `in.delaware` ones are paused: their publisher bars
 reproducing the 2026 edition without written permission. The rest, and why not:
 
 | Layers | Why not loaded |
