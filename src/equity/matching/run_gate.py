@@ -13,7 +13,10 @@ when any of these is true:
     owner has paused (config: enabled: false) and that was never stored is not needed, and one
     listed in config/match_gate.yaml is a gap the owner has accepted.
   - the run used no owner lookup (equity.matching.crossstate), or one some source was never in
-  - a stored match was lost because its source is missing or now empty
+  - a stored match was lost because its source is missing or now empty: its debt's source, or
+    the owners' when its parcel has no owner at all this week and a source of owners (owners,
+    deeds, record_owners, mortgages) is missing or finished with no rows. A gap the owner has
+    accepted counts too; a missing source of no owners (bankruptcy, registries, links) does not.
   - the open matches, the confirmed ones, or those of one source or one rule fell by more than half
     (from MIN_MATCHES or more)
 
@@ -41,7 +44,6 @@ from equity.lake_sync import DEFAULT_URL, Store
 from equity.matching import explain_changes
 from equity.matching.resolve import (
     DERIVED,
-    FEDERAL_DEBTS,
     LAKE,
     STATES,
     TABLES_READ,
@@ -49,6 +51,7 @@ from equity.matching.resolve import (
 )
 
 HELD = 3  # exit status
+OWNER_KINDS = ("owners", "deeds", "record_owners", "mortgages")  # sources a run reads owners from
 MIN_MATCHES = 10  # a drop from fewer is listed, not held
 KEPT_SHARE = 0.5
 REPORT = "run_gate.json"
@@ -72,6 +75,12 @@ def absent(
             if gone:
                 found[s] = f"no file for {', '.join(gone)}"
     return found
+
+
+def empty(lake: Path, sources: list[str]) -> list[str]:
+    """The sources whose build finished with no rows at all."""
+    return [s for s in sources if (lake / s / "_counts.json").exists()
+            and not any(json.loads((lake / s / "_counts.json").read_text()).values())]  # fmt: skip
 
 
 def paused(source: str) -> bool:
@@ -135,17 +144,21 @@ def check(
         report["compared_with"] = None
     else:
         spec = STATES[state]
-        debts = {*spec["debtors"], *FEDERAL_DEBTS, *(spec.get("courts") or []),
-                 *(spec.get("writs") or [])}  # fmt: skip
+        owner_sources = sorted({s for k in OWNER_KINDS for s in spec.get(k) or []} & set(needed))
+        owners_gone = sorted({*(set(missing) & set(owner_sources)), *empty(lake, owner_sources)})
         found = explain_changes.compare(
             stored, out, sources=needed, missing=sorted(missing),
-            owners_missing=any(s not in debts or s in spec["owners"] for s in missing),
+            owners_missing=bool(owners_gone),
         )  # fmt: skip
         report["compared_with"] = "the stored run"
         report |= found
         for source, n in found["lost_with_source"].items():
             if source not in missing or source in known:
                 reasons.append(f"{n:,} matches lost with their source: {source}")
+        # A gap not accepted is a reason already; one accepted, or a list now empty, is not.
+        named = [s for s in owners_gone if s not in missing or s in known]
+        if (n := found["lost_with_owners"]) and named:
+            reasons.append(f"{n:,} matches lost with their owners' source: {', '.join(named)}")
         reasons += _collapsed("matches", found["matches"])
         reasons += _collapsed("confirmed matches", found["confirmed"])
         for kind in ("source", "rule"):

@@ -171,16 +171,22 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="equity.match_lanes")
     ap.add_argument("cmd", choices=("plan", "run"))
     ap.add_argument("states", nargs="*", metavar="STATE")
-    ap.add_argument("--accept", nargs="*", default=[], metavar="STATE",
-                    help="publish these even if held: a person has read the reasons")  # fmt: skip
+    # One value, so it cannot swallow the states after it; empty (a workflow input left blank)
+    # accepts none.
+    ap.add_argument("--accept", default="", metavar="STATES",
+                    help="comma- or space-separated runs to publish even if held: a person has "
+                         "read the reasons; each must also be one of the states run")  # fmt: skip
     args = ap.parse_args(argv)
-    unknown = sorted({*args.states, *args.accept} - set(STATES))
+    accept = args.accept.replace(",", " ").split()
+    unknown = sorted({*args.states, *accept} - set(STATES))
     if unknown:
         ap.error(f"not STATES keys: {', '.join(unknown)}")
+    if extra := sorted(set(accept) - set(args.states)):
+        ap.error(f"--accept names runs not being run: {', '.join(extra)}")
     if args.cmd == "plan":
         print(json.dumps(plan(args.states or sorted(STATES))))
         return 0
-    failed = run(args.states, accept=args.accept)
+    failed = run(args.states, accept=accept)
     for state, why in failed.items():
         print(f"::error::{state}: {why}")
     return 1 if failed else 0

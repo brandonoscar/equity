@@ -116,6 +116,17 @@ def test_a_held_run_is_not_uploaded_unless_a_person_accepts_it(tmp_path: Path) -
     assert m.pushed == ["derived/ut"]
 
 
+def test_accept_takes_one_list_of_runs_being_run(monkeypatch: pytest.MonkeyPatch) -> None:
+    ran: list[tuple[list[str], list[str]]] = []
+    monkeypatch.setattr(
+        match_lanes, "run", lambda states, accept=(): ran.append((list(states), list(accept))) or {}
+    )
+    assert match_lanes.main(["run", "AK", "UT", "--accept", "AK, UT"]) == 0
+    assert ran == [(["AK", "UT"], ["AK", "UT"])]
+    with pytest.raises(SystemExit):  # a run not in this lane: a typo, not a pass
+        match_lanes.main(["run", "AK", "--accept", "UT"])
+
+
 def test_a_run_without_the_owner_lookup_stops(tmp_path: Path) -> None:
     m = Machine(tmp_path / "lake", tmp_path / "derived", fail="lookup")
     failed = match_lanes.run(["AK"], m.lake, m.derived, m)

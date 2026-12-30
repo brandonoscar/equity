@@ -3,8 +3,9 @@
 A match is one debtor on one debt, paired with one owner of one parcel, while the debt is open.
 Every match only one of the two runs holds is put under exactly one cause, the first that fits:
 
-  source_missing  its debt's source was not read by the other run, or its owner is gone and a
-                  source of owners is missing
+  source_missing  its debt's source was not read by the other run, or its parcel has no owner at
+                  all in the other run while a source of owners is missing or finished empty
+                  (a parcel that is still owned, by someone else, was sold: owner_changed)
   record_gone     the source was read, but the other run has no such debtor on such a debt
   debt_closed     the debt is released or satisfied in one run and open in the other
   owner_changed   the owner no longer holds the parcel, or the owner row is newer than the last
@@ -18,10 +19,12 @@ What a run must leave behind for this is written by `record`:
   <run>/run_debts.parquet     a 64-bit digest of each debtor on each debt, its source, and
                               whether it was released (uploaded: next week's run compares with it)
   summary.json "inputs"       debts per source, the newest owner row, a digest of the rules
-  <derived>/_gate/<run>.parquet   a digest of each owner on each parcel (this machine only)
+  <derived>/_gate/<run>.parquet   a digest of each owner on each parcel, and of each parcel
+                              (this machine only)
 
 For a stored run from before these files, its claims.parquet gives the debts, and its rules count
-as different.
+as different. claims.parquet leaves lis pendens out: a stored match on a debt it lacks takes the
+source this run gives that debt.
 """
 
 from __future__ import annotations
@@ -73,7 +76,8 @@ def record(con: duckdb.DuckDBPyConnection, out: Path) -> dict[str, Any]:
     owners = gate_file(out)
     owners.parent.mkdir(parents=True, exist_ok=True)
     con.execute(f"""
-        COPY (SELECT DISTINCT pair_key(party_id, parcel_uid) AS k FROM owners)
+        COPY (SELECT DISTINCT pair_key(party_id, parcel_uid) AS k, pair_key(parcel_uid, NULL) AS p
+              FROM owners)
         TO '{owners.as_posix()}' (FORMAT PARQUET, COMPRESSION ZSTD)""")  # noqa: S608
     newest = con.execute("SELECT max(owner_seen_on) FROM owners").fetchone()
     debts = con.execute(
@@ -120,7 +124,9 @@ CREATE TEMP TABLE match_changes AS
 WITH lost AS (
     SELECT o.* EXCLUDE (source_id), coalesce(o.source_id, d.source_id) AS source_id,
            d.k IS NOT NULL AS debt_there, coalesce(d.released, false) AS debt_closed,
-           own.k IS NOT NULL OR o.owner_party_id IS NULL AS owner_there
+           own.k IS NOT NULL OR o.owner_party_id IS NULL AS owner_there,
+           NOT EXISTS (SELECT 1 FROM new_owner p WHERE p.p = pair_key(o.parcel_uid, NULL))
+               AS parcel_gone
     FROM old_pair o
     LEFT JOIN new_debt d ON d.k = debt_key(o.instrument_uid, o.debtor_party_id)
     LEFT JOIN new_owner own ON own.k = pair_key(o.owner_party_id, o.parcel_uid)
@@ -143,7 +149,7 @@ SELECT 'lost' AS change,
                  OR source_id NOT IN (SELECT source_id FROM new_debt)) THEN 'source_missing'
             WHEN NOT debt_there THEN 'record_gone'
             WHEN debt_closed THEN 'debt_closed'
-            WHEN NOT owner_there AND $owners_missing THEN 'source_missing'
+            WHEN NOT owner_there AND parcel_gone AND $owners_missing THEN 'source_missing'
             WHEN NOT owner_there OR $same_rules THEN 'owner_changed'
             ELSE 'rule_changed' END AS cause,
        source_id, rule_id, confirmed, debtor_party_id, instrument_uid, owner_party_id, parcel_uid
@@ -182,9 +188,13 @@ def compare(
     con.execute(MACROS)
     had_debts = _debts(con, "old_debt", old)
     _debts(con, "new_debt", new)
-    con.execute(f"CREATE TEMP VIEW new_owner AS SELECT k FROM '{gate_file(new).as_posix()}'")  # noqa: S608
+    con.execute(f"CREATE TEMP VIEW new_owner AS SELECT k, p FROM '{gate_file(new).as_posix()}'")  # noqa: S608
     for tag, folder in (("old", old), ("new", new)):
         con.execute(PAIRS_SQL.format(tag=tag, file=(folder / "matches.parquet").as_posix()))
+    if not (old / RUN_DEBTS).exists():  # claims.parquet: no lis pendens
+        con.execute("""
+            UPDATE old_pair o SET source_id = d.source_id FROM new_debt d
+            WHERE o.source_id IS NULL AND d.k = debt_key(o.instrument_uid, o.debtor_party_id)""")
     rules = was.get("rules_digest")
     same_rules = rules is not None and rules == now.get("rules_digest")
     con.execute(CHANGES_SQL, {
@@ -215,10 +225,17 @@ def compare(
         **causes,
         "by_source": by("coalesce(source_id, 'unknown')"),
         "by_rule": by("rule_id"),
+        # By the debt's source when the debt is gone; an owner source's losses apart.
         "lost_with_source": dict(con.execute(
-            "SELECT coalesce(source_id, 'unknown'), count(*) FROM match_changes"
-            " WHERE change = 'lost' AND cause = 'source_missing' GROUP BY 1 ORDER BY 1"
+            "SELECT coalesce(source_id, 'unknown'), count(*) FROM match_changes c"
+            " WHERE change = 'lost' AND cause = 'source_missing' AND NOT EXISTS (SELECT 1"
+            "  FROM new_debt d WHERE d.k = debt_key(c.instrument_uid, c.debtor_party_id))"
+            " GROUP BY 1 ORDER BY 1"
         ).fetchall()),
+        "lost_with_owners": one("""
+            SELECT count(*) FROM match_changes c WHERE change = 'lost'
+              AND cause = 'source_missing' AND EXISTS (SELECT 1 FROM new_debt d
+              WHERE d.k = debt_key(c.instrument_uid, c.debtor_party_id))"""),
         "regraded": one("""
             SELECT count(*) FROM old_pair o JOIN new_pair n
               ON n.debtor_party_id = o.debtor_party_id AND n.instrument_uid = o.instrument_uid

@@ -137,6 +137,20 @@ def test_a_missing_owner_source_is_the_cause_not_the_owner(tmp_path: Path, store
     assert r["held"]
 
 
+def test_an_accepted_owner_gap_still_holds_when_it_loses_its_matches(
+    tmp_path: Path, stored: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(run_gate, "known_gaps", lambda: {OWNERS})
+    lake = _lake(tmp_path / "lake")
+    for f in lake.glob(f"{OWNERS}/*/*.parquet"):
+        f.unlink()
+    run(lake, tmp_path / "derived" / "ak", [DEBTS, MORE], [OWNERS])
+    r = run_gate.check(STATE, lake, tmp_path / "derived", stored)
+    assert r["lost"] == _only("source_missing", 2 * N)
+    assert f"{2 * N} matches lost with their owners' source: {OWNERS}" in r["reasons"]
+    assert r["held"]
+
+
 def test_a_finished_source_that_is_now_empty_holds_the_run(tmp_path: Path, stored: Path) -> None:
     lake = _lake(tmp_path / "lake", more=None)
     (lake / MORE).mkdir()
