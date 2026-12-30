@@ -4,7 +4,9 @@ catch the stored data that would make a wrong debtor."""
 
 from __future__ import annotations
 
+import json
 from collections.abc import Iterable
+from pathlib import Path
 from typing import Any
 
 import duckdb
@@ -198,3 +200,99 @@ def test_render_keeps_hand_written_entries() -> None:
     assert w.render(again, "ZZ", {}) == text
     new = w.render(None, "ZZ", {"zz.b.recorder_index": ["JUDGMENT_LIEN"]})
     assert w.render(new, "ZZ", {}) is None
+
+
+# --- the load state ---------------------------------------------------------------------------
+
+
+class FakeStore:
+    """Stored files as {key: text}."""
+
+    def __init__(self, files: dict[str, str]) -> None:
+        self.files = files
+
+    def list_dir(self, prefix: str) -> tuple[dict[str, int], list[str]]:
+        under = [k[len(prefix) :] for k in self.files if k.startswith(prefix)]
+        dirs = sorted({k.split("/")[0] for k in under if "/" in k})
+        return {k: 1 for k in under if "/" not in k}, dirs
+
+    def download(self, key: str) -> bytes:
+        return self.files[key].encode()
+
+
+def _stored(parts: int, beside: int = 0, finished: bool = False) -> FakeStore:
+    """An index planned in four parts: `parts` markers named by the state file, `beside` stored
+    beside it by a push that was stopped before the state."""
+    plan = json.dumps([{"day": str(n)} for n in range(4)])
+    marker = json.dumps({"counts": {"instrument": 1}})
+    state = {"_plan.json": plan, **{f"_parts/{n:05d}.json": marker for n in range(parts)}}
+    files = {"zz.a.recorder_index/_state.json": json.dumps(state)}
+    for n in range(parts + beside):
+        files[f"zz.a.recorder_index/_parts/{n:05d}.json"] = marker
+        files[f"zz.a.recorder_index/instrument/{n:05d}.parquet"] = "x"
+    if finished:
+        files["zz.a.recorder_index/_counts.json"] = "{}"
+    return FakeStore(files)
+
+
+@pytest.mark.parametrize(("store", "ok", "says"), [
+    (_stored(2), False, "load unfinished (2 of 4 parts stored)"),
+    # Markers a stopped push left beside the state count too.
+    (_stored(2, beside=1), False, "load unfinished (3 of 4 parts stored)"),
+    # _counts.json calls a build finished, whatever the state file still says: Forsyth NC and
+    # Whatcom WA were finished on Dec 23-24 and read as unfinished on Dec 28.
+    (_stored(3, finished=True), True, "finished"),
+    (FakeStore({}), False, "not stored"),
+    (FakeStore({"zz.a.recorder_index/instrument_year/00000.parquet": "x"}), False,
+     "dated by year only (instrument_year), which the match does not read"),
+])  # fmt: skip
+def test_load_state(store: FakeStore, ok: bool, says: str) -> None:
+    assert w._load_state(store, "zz.a.recorder_index") == (ok, says)
+
+
+# --- the lists that wait to be registered -----------------------------------------------------
+
+
+def test_waiting_lists_are_read_by_no_run_and_name_a_run() -> None:
+    kinds = w.debt_kinds()
+    runs = yaml.safe_load(w.WAITING.read_text())["runs"] or {}
+    for run, sources in runs.items():
+        assert run in STATES
+        read = w._run_sources(STATES[run])
+        for source, types in sources.items():
+            assert types == ["TAX_LIEN_STATE"], source
+            # Once registered, `python -m equity.match_wiring promote` moves it; until then a
+            # run must not name it (it would read as empty).
+            assert source in kinds or source not in read, source
+
+
+def test_promote_moves_the_registered_lists(tmp_path: Path) -> None:
+    waiting = tmp_path / "waiting.yaml"
+    waiting.write_text(
+        "# head\nruns:\n  ZZ:\n    zz.a.tax_sale: [TAX_LIEN_STATE]  # 3 debts\n"
+        "    zz.b.tax_sale: [TAX_LIEN_STATE]  # 4 debts\n"
+        "  YY:\n    yy.a.tax_sale: [TAX_LIEN_STATE]  # 5 debts\n"
+    )
+    folder = tmp_path / "debtors"
+    folder.mkdir()
+    (folder / "ZZ.yaml").write_text(
+        "sources:\n  zz.old.tax_sale: all\n"
+        + w.BEGIN + "\n  zz.b.recorder_index: [JUDGMENT_LIEN]\n" + w.END + "\n"
+    )  # fmt: skip
+    kinds = {"zz.a.tax_sale": "tax_lien", "yy.a.tax_sale": "tax_lien"}
+    assert w.promote(waiting, folder, kinds) == (
+        ["zz.a.tax_sale", "yy.a.tax_sale"], ["zz.b.tax_sale"])  # fmt: skip
+    text = (folder / "ZZ.yaml").read_text()
+    assert yaml.safe_load(text)["sources"] == {
+        "zz.old.tax_sale": "all",
+        "zz.a.tax_sale": ["TAX_LIEN_STATE"],
+        "zz.b.recorder_index": ["JUDGMENT_LIEN"],
+    }
+    assert text.index("zz.a.tax_sale") < text.index(w.BEGIN)  # `write` replaces what is after it
+    assert yaml.safe_load((folder / "YY.yaml").read_text())["sources"] == {
+        "yy.a.tax_sale": ["TAX_LIEN_STATE"]
+    }
+    assert yaml.safe_load(waiting.read_text()) == {
+        "runs": {"ZZ": {"zz.b.tax_sale": ["TAX_LIEN_STATE"]}}
+    }
+    assert w.promote(waiting, folder, kinds) == ([], ["zz.b.tax_sale"])

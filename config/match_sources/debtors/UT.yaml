@@ -1,0 +1,6 @@
+# Tax debt lists read by the UT run for their debt document type only
+# (docs/tax_debt_lists.md). The count is the stored debts; "named" is how many name a debtor.
+sources:
+  ut.summit.delinquent_taxes: [TAX_LIEN_STATE]  # 3089 debts, named 3089
+  ut.tooele.delinquent_taxes: [TAX_LIEN_STATE]  # 1326 debts, named 1326
+  ut.utah.delinquent_taxes: [TAX_LIEN_STATE]  # 12591 debts, named 12591

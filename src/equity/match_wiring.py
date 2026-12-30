@@ -12,6 +12,8 @@ config/match_sources/judgment_indexes.yaml, and writes the run files from it:
   write     writes each run's entries into config/match_sources/debtors/<RUN>.yaml, between
             the BEGIN and END lines (hand-written entries elsewhere in the file are kept).
   check     exits 1 if a run file differs from what write would write.
+  promote   moves each list of config/match_sources/waiting.yaml that is registered by now into
+            its run's file in config/match_sources/debtors/, and names those still waiting.
 
 Every index source (a debt kind of recorded_judgment_or_lien, or a recorder config that maps a
 code to a debt type) that no run reads must have a verdict: tests/test_match_wiring.py fails
@@ -40,6 +42,7 @@ import yaml
 CONFIG_DIR = Path(__file__).resolve().parents[2] / "config"
 VERDICTS = CONFIG_DIR / "match_sources" / "judgment_indexes.yaml"
 DEBTORS = CONFIG_DIR / "match_sources" / "debtors"
+WAITING = CONFIG_DIR / "match_sources" / "waiting.yaml"
 SAMPLE_DIR = Path("data/derived/match_wiring/sample")
 
 # The general liens that name the one who owes: a recorded judgment, its abstract, and state and
@@ -299,20 +302,23 @@ def _views(con: duckdb.DuckDBPyConnection, folder: Path) -> None:
 
 
 def _load_state(store: Any, source: str) -> tuple[bool, str]:
-    from equity.lake_sync import BUNDLE
+    """Whether the match can read the stored index, and why not. _counts.json is what calls a
+    build finished, here as in the matcher's own missing_sources: the state file can name fewer
+    parts than are stored (a push that was stopped before it, equity.lake_sync.stored_state),
+    and a plan can have gained days since the build it finished."""
+    from equity.lake_sync import COUNTS, PLAN, stored_state
 
     files, dirs = store.list_dir(f"{source}/")
     if "instrument" not in dirs:
+        if "instrument_year" in dirs:
+            return False, "dated by year only (instrument_year), which the match does not read"
         return False, "not stored"
-    if BUNDLE not in files:
-        return False, "stored with no load state"
-    bundle = json.loads(store.download(f"{source}/{BUNDLE}"))
-    plan = bundle.get("_plan.json")
-    planned = len(json.loads(plan)) if isinstance(plan, str) else len(plan or [])
-    done = sum(1 for name in bundle if name.startswith("_parts/"))
-    if not planned or done < planned:
-        return False, f"load unfinished ({done} of {planned} parts stored)"
-    return True, f"{done} parts"
+    if COUNTS in files:
+        return True, "finished"
+    state = stored_state(store, source).files
+    planned = len(json.loads(state.get(PLAN) or "[]"))
+    done = sum(1 for name in state if name.startswith("_parts/"))
+    return False, f"load unfinished ({done} of {planned} parts stored)"
 
 
 def measure(
@@ -424,15 +430,53 @@ def unwired(
     return sorted(s for s in index_sources(config_dir) if s not in read and s not in verdicts)
 
 
+def promote(waiting: Path = WAITING, folder: Path = DEBTORS,
+            kinds: Mapping[str, str] | None = None) -> tuple[list[str], list[str]]:  # fmt: skip
+    """Move the waiting debt lists that have a debt kind by now (they are registered) into their
+    runs' files. Returns (moved, still waiting)."""
+    kinds = debt_kinds() if kinds is None else kinds
+    text = waiting.read_text()
+    moved: list[str] = []
+    left: list[str] = []
+    for run, sources in (yaml.safe_load(text)["runs"] or {}).items():
+        path = folder / f"{run}.yaml"
+        lines = []
+        for source, types in sources.items():
+            if source not in kinds:
+                left.append(source)
+                continue
+            line = next(ln for ln in text.split("\n") if ln.startswith(f"    {source}: "))
+            text = text.replace(line + "\n", "")
+            moved.append(source)
+            if path.exists() and source in (yaml.safe_load(path.read_text())["sources"] or {}):
+                continue
+            assert types, source
+            lines.append(line[2:])
+        if lines:
+            new = "# Debt lists read for their debts (docs/tax_debt_lists.md).\nsources:\n"
+            old = path.read_text() if path.exists() else new
+            head, begin, tail = old.partition(BEGIN)
+            path.write_text(head + "\n".join(lines) + "\n" + begin + tail)
+        if all(s in kinds for s in sources):
+            text = text.replace(f"  {run}:\n", "")
+    waiting.write_text(text)
+    return moved, left
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m equity.match_wiring",
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    parser.add_argument("action", choices=["measure", "write", "check"])
+    parser.add_argument("action", choices=["measure", "write", "check", "promote"])
     parser.add_argument("--only", nargs="*", help="measure only these sources")
     args = parser.parse_args(argv)
+    if args.action == "promote":
+        moved, left = promote()
+        print(f"moved: {', '.join(moved) or 'none'}")
+        print(f"still not registered: {', '.join(left) or 'none'}")
+        return 0
     from equity.matching.resolve import STATES
 
     verdicts = load_verdicts()
@@ -472,6 +516,7 @@ __all__ = [
     "debtor_side_problem",
     "index_sources",
     "planned_files",
+    "promote",
     "render",
     "sample_facts",
     "unwired",

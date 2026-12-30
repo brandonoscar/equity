@@ -31,22 +31,40 @@ problem in parts that were not sampled can be missed.
 
 An index is a source whose kind is `recorded_judgment_or_lien` in `config/debt_kinds.yaml`,
 or one whose recorder config (`config/recorders/`) maps a code to one of the four debt types.
-There are 313. A run read 14 of them before this change; the other 299 have a verdict.
+305 of them are read by no hand-written run entry, and each has a verdict.
 `tests/test_match_wiring.py` fails when an index that no run reads has no verdict. That file
 is the written list of exceptions.
 
-## Verdicts (measured 2026-12-28)
+## Verdicts (measured 2026-12-28, load states read again 2026-12-30)
 
 | Verdict | Indexes |
 |---|---:|
-| Read by a run, for its debt types only | 68 |
-| Not stored | 71 |
-| Load unfinished (fewer parts stored than planned) | 69 |
+| Read by a run, for its debt types only | 71 |
+| Not stored | 51 |
+| Load unfinished (no `_counts.json` stored) | 65 |
+| Load finished, not sampled yet | 18 |
+| Dated by year only (`instrument_year`), which the match does not read | 12 |
 | No debt records in the sample (deeds-only indexes) | 32 |
-| No run reads an owner list for the county or the state | 26 |
+| No run reads an owner list for the county or the state | 23 |
 | Debt records name no debtor (fewer than half do) | 16 |
-| Debtor side fails a check (below) | 3 |
 | Held by hand, with the reason (PR 338's traps) | 14 |
+| Debtor side fails a check (below) | 3 |
+
+The first count called 69 loads unfinished and 71 indexes not stored. Some of that was wrong, because
+it counted only the parts the state file names:
+
+- **Finished before that day:** Forsyth NC (Dec 24) and Whatcom WA (Dec 23).
+- **Finished since:** sixteen more, Erie NY among them. All eighteen are "not sampled yet": the
+  sample needs the stored data, so run the line below where it can be read (about 150 MB). It is the
+  only step between Erie's clerk index and the NY run.
+- **Stored after all:** twelve Washington archive indexes that keep only the year of a record.
+
+```bash
+uv run python -m equity.match_wiring measure --only ny.erie.clerk_index
+```
+
+`_counts.json` now decides, as it does in the matcher. Three indexes whose county gained an owner
+list in the meantime are wired from their Dec 28 samples: Adams NE, Churchill NV and Cowlitz WA.
 
 An unfinished load is left out on purpose: once a run reads a source, the hosted loader builds
 it (`equity.lake.match_run_sources`). Wiring an unfinished load would start a load that nobody

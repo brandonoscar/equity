@@ -1,5 +1,10 @@
 # Stored owner lists put into the weekly match
 
+**2026-12-30:** main had since given five of these lists to their runs itself (`ne.adams.parcels`,
+`nv.humboldt.assessor_roll`, `sc.jasper.parcels`, `sc.calhoun.parcels`, `va.wise.parcels`). Naming a
+list twice stops the matcher, so they are taken out of `config/match_sources/owners/`; the runs still
+read them. The tables below count them as added.
+
 Piece 23 of `docs/next_five.md`. Counted from the lake bucket on 2026-12-28 against the runs in
 `src/equity/matching/resolve.py` on PR 338's branch: **136** stored sources with an `owner_snapshot`
 table were read by no match run, holding **6,387,651** owner rows.

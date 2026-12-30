@@ -119,3 +119,56 @@ Owner parties unchanged at 9,320. NM's only prior debtor source, `nm.ptd.tax_auc
 with no records, so NM had no debtor matches before; adding `nm.valencia.tax_auction` is purely
 additive — it adds debtors and matches and removes none, as adding any debtor source must, since
 the matcher unions debtor sources and leaves the owners and the other debtors untouched.
+
+## The lists of #376 (2026-12-30, from #426)
+
+#426 chose a run for 111 tax debt lists that #376 registers. 72 of them have been registered on main
+since, so their runs read them now:
+
+| Run | Lists |
+|---|---:|
+| AZ-COUNTIES | 2 |
+| CA | 2 |
+| CO | 18 |
+| CT | 1 |
+| FL | 1 |
+| NC | 1 |
+| NJ | 37 |
+| NV-COUNTIES | 1 |
+| NY | 6 |
+| UT | 3 |
+
+The other 39 are **missing on main**: their code and debt kinds come with #376. They wait in
+`config/match_sources/waiting.yaml`, which no run reads. After #376 merges, one command moves them:
+
+```bash
+uv run python -m equity.match_wiring promote
+```
+
+| Run | Waiting for #376 |
+|---|---|
+| CA | `ca.colusa.impending_power_to_sell`, `ca.colusa.tax_default_list` |
+| GA | `ga.camden.tax_sale` |
+| LA-LAFAYETTE | `la.lafayette.adjudicated_property` |
+| MN | `mn.sibley.delinquent_taxes` |
+| MO | `mo.franklin.tax_sale_2023`, `mo.franklin.tax_sale_2024` |
+| NC | `nc.wilkesboro.tax_liens_2025` |
+| OH | `oh.ashtabula.delinquent_manufactured_homes`, `oh.ashtabula.delinquent_taxes`, `oh.marion.delinquent_taxes` |
+| OH-COUNTIES | `oh.montgomery.washington_twp_delinquent_taxes`, `oh.tuscarawas.delinquent_taxes` |
+| OR | `or.lake.tax_foreclosures` |
+| PA | `pa.beaver.judicial_sale`, `pa.beaver.repository_list`, `pa.erie.upset_sale`, `pa.mercer.repository_list`, `pa.mercer.unsold_at_upset_sale` |
+| TX-REAL | `tx.tyler.delinquent_properties` |
+| VA-COUNTIES | `va.chesapeake_city.tax_delinquent_parcels` |
+| WI-KENOSHA | `wi.calumet.delinquent_taxes`, `wi.clark.delinquent_taxes`, `wi.iron.delinquent_taxes`, `wi.lafayette.delinquent_taxes`, `wi.lincoln.delinquent_taxes`, `wi.manitowoc.delinquent_taxes`, `wi.marathon.delinquent_taxes`, `wi.marinette.delinquent_taxes`, `wi.milwaukee.delinquent_personal_property`, `wi.oneida.delinquent_taxes`, `wi.ozaukee.delinquent_taxes`, `wi.racine.delinquent_taxes`, `wi.sauk.delinquent_taxes`, `wi.shawano.delinquent_taxes`, `wi.trempealeau.delinquent_taxes`, `wi.vilas.delinquent_taxes`, `wi.walworth.delinquent_taxes`, `wi.wood.delinquent_taxes` |
+
+`tx.tyler.delinquent_properties` waits for TX-REAL, like the other Texas lists that only the statewide
+roll covers (#426 had it in TX-BEXAR).
+
+Left out by #426, with its reasons: 35 lists with no owner list for their county; four that name only
+a parcel, on a run that does not match by parcel (`nj.berlin_twp.tax_sale`,
+`nj.camden_city.municipal_liens`, `nj.west_new_york.tax_sale`, `ny.buffalo.tax_arrears`); two that hold
+only sale notices (`ca.lake.tax_auction`, `ca.shasta.tax_auction`); `ca.lake.defaulted_tax`, which has no
+refresh rule; and `ca.san_luis_obispo.defaulted_tax`, paused on its site's terms.
+
+Checked on stored data by #426 (2026-12-29, one county's owners): OH-COUNTIES with Ashtabula went
+from 0 to 247 review matches and lost none. The other 110 were not run on stored data.

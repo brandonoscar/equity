@@ -556,16 +556,17 @@ def connect(
     _view(con, "d_ref", lake, debtor_sources, "instrument_ref")
     _view(con, "d_lot_raw", lake, debtor_sources, "instrument_parcel")
     _parcel_successors(con, lake, link_sources or [])
-    # A lien that names an old parcel id (renumbered, split, merged) also names today's.
-    from equity.matching import refused
-    from equity.matching.parcel_crosswalk import d_lot_sql
-
-    # A number the debt list prints differently from the roll also counts as the roll's
-    # (config/parcel_id_rules.yaml).
-    con.execute(d_lot_sql())
     _view(con, "o_party", lake, owner_sources, "party")
     _view(con, "o_snap", lake, owner_sources, "owner_snapshot")
     _view(con, "o_parcel", lake, owner_sources, "parcel")
+    from equity.matching import refused
+    from equity.matching.parcel_crosswalk import d_lot_sql
+
+    # A lien that names an old parcel id (renumbered, split, merged) also names today's, and a
+    # number the debt list prints differently from the roll also counts as the roll's
+    # (config/parcel_id_rules.yaml). After o_parcel: a printed number already on the roll keeps
+    # its own parcel only.
+    con.execute(d_lot_sql())
     _view(con, "o_assess", lake, owner_sources, "parcel_assessment")
     from equity.matching.review import street_macro
 

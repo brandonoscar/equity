@@ -45,7 +45,8 @@ sources:
   ca.inyo.recorder_index: {out: not stored, measured_on: '2026-12-28'}
   ca.lake.recorder_index: {out: load unfinished (246 of 19330 parts stored), measured_on: '2026-12-28'}
   ca.mendocino.recorder_index: {out: load unfinished (2088 of 3650 parts stored), measured_on: '2026-12-28'}
-  ca.modoc.recorder_index: {out: load unfinished (2731 of 3654 parts stored), measured_on: '2026-12-28'}
+  ca.modoc.recorder_index: {out: 'load finished, not sampled yet (measure it where the stored data can
+      be read)', measured_on: '2026-12-30'}
   ca.nevada.recorder_index:
     measured_on: '2026-12-28'
     sample:
@@ -442,7 +443,8 @@ sources:
       debt_types: {}
       sample_parts: 15
     out: no debt records in the sample
-  nc.forsyth.recorder_index: {out: load unfinished (3650 of 3652 parts stored), measured_on: '2026-12-28'}
+  nc.forsyth.recorder_index: {out: 'load finished, not sampled yet (measure it where the stored data can
+      be read)', measured_on: '2026-12-30'}
   nc.mcdowell.recorder_index:
     measured_on: '2026-12-28'
     sample:
@@ -491,7 +493,8 @@ sources:
       company_debtor_records: 1
       company_with_person: 0
       sample_parts: 15
-    out: no run reads an owner list for this county or a statewide one
+    run: NE-COUNTIES
+    types: [TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
   ne.antelope.recorder_index:
     measured_on: '2026-12-28'
     sample:
@@ -924,6 +927,7 @@ sources:
       company_with_person: 0
       sample_parts: 15
     out: no run reads an owner list for this county or a statewide one
+  ne.lancaster.recorder_index: {out: load unfinished (2238 parts stored), measured_on: '2026-12-30'}
   ne.madison.recorder_index:
     measured_on: '2026-12-28'
     sample:
@@ -967,16 +971,26 @@ sources:
       company_with_person: 0
       sample_parts: 15
     out: no run reads an owner list for this county or a statewide one
-  ne.nemaha.recorder_index: {out: load unfinished (409 of 522 parts stored), measured_on: '2026-12-28'}
-  ne.nuckolls.recorder_index: {out: not stored, measured_on: '2026-12-28'}
-  ne.pawnee.recorder_index: {out: not stored, measured_on: '2026-12-28'}
-  ne.perkins.recorder_index: {out: not stored, measured_on: '2026-12-28'}
-  ne.phelps.recorder_index: {out: not stored, measured_on: '2026-12-28'}
-  ne.pierce.recorder_index: {out: not stored, measured_on: '2026-12-28'}
-  ne.platte.recorder_index: {out: not stored, measured_on: '2026-12-28'}
-  ne.red_willow.recorder_index: {out: not stored, measured_on: '2026-12-28'}
-  ne.rock.recorder_index: {out: not stored, measured_on: '2026-12-28'}
-  ne.saline.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  ne.nemaha.recorder_index: {out: 'load finished, not sampled yet (measure it where the stored data can
+      be read)', measured_on: '2026-12-30'}
+  ne.nuckolls.recorder_index: {out: 'load finished, not sampled yet (measure it where the stored data
+      can be read)', measured_on: '2026-12-30'}
+  ne.pawnee.recorder_index: {out: 'load finished, not sampled yet (measure it where the stored data can
+      be read)', measured_on: '2026-12-30'}
+  ne.perkins.recorder_index: {out: 'load finished, not sampled yet (measure it where the stored data can
+      be read)', measured_on: '2026-12-30'}
+  ne.phelps.recorder_index: {out: 'load finished, not sampled yet (measure it where the stored data can
+      be read)', measured_on: '2026-12-30'}
+  ne.pierce.recorder_index: {out: 'load finished, not sampled yet (measure it where the stored data can
+      be read)', measured_on: '2026-12-30'}
+  ne.platte.recorder_index: {out: 'load finished, not sampled yet (measure it where the stored data can
+      be read)', measured_on: '2026-12-30'}
+  ne.red_willow.recorder_index: {out: 'load finished, not sampled yet (measure it where the stored data
+      can be read)', measured_on: '2026-12-30'}
+  ne.rock.recorder_index: {out: 'load finished, not sampled yet (measure it where the stored data can
+      be read)', measured_on: '2026-12-30'}
+  ne.saline.recorder_index: {out: 'load finished, not sampled yet (measure it where the stored data can
+      be read)', measured_on: '2026-12-30'}
   ne.saunders.recorder_index: {out: not stored, measured_on: '2026-12-28'}
   ne.scotts_bluff.recorder_index: {out: not stored, measured_on: '2026-12-28'}
   ne.seward.recorder_index: {out: not stored, measured_on: '2026-12-28'}
@@ -1033,6 +1047,7 @@ sources:
       sample_parts: 15
     run: NJ
     types: [TAX_LIEN_FEDERAL]
+  nj.monmouth.recorder_index: {out: load unfinished (26 parts stored), measured_on: '2026-12-30'}
   nj.union.recorder_index: {out: not stored, measured_on: '2026-12-28'}
   nm.grant.recorder_index:
     measured_on: '2026-12-28'
@@ -1083,7 +1098,8 @@ sources:
       company_debtor_records: 1
       company_with_person: 1
       sample_parts: 15
-    out: no run reads an owner list for this county or a statewide one
+    run: NV-COUNTIES
+    types: [JUDGMENT_LIEN, TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
   nv.elko.recorder_index:
     measured_on: '2026-12-28'
     sample:
@@ -1106,6 +1122,8 @@ sources:
       debt_types: {}
       sample_parts: 15
     out: no debt records in the sample
+  nv.humboldt.recorder_index: {out: 'load finished, not sampled yet (measure it where the stored data
+      can be read)', measured_on: '2026-12-30'}
   nv.nye.recorder_index: {out: not stored, measured_on: '2026-12-28'}
   ny.dutchess.clerk_index:
     measured_on: '2026-12-28'
@@ -1122,8 +1140,10 @@ sources:
       sample_parts: 15
     run: NY
     types: [JUDGMENT_LIEN, TAX_LIEN_FEDERAL]
-  ny.erie.clerk_index: {out: load unfinished (3413 of 3636 parts stored), measured_on: '2026-12-28'}
+  ny.erie.clerk_index: {out: 'load finished, not sampled yet (measure it where the stored data can be
+      read)', measured_on: '2026-12-30'}
   ny.orleans.recorder_index: {out: load unfinished (535 of 8738 parts stored), measured_on: '2026-12-28'}
+  ny.wayne.recorder_index: {out: not stored, measured_on: '2026-12-30'}
   ny.westchester.clerk_index:
     measured_on: '2026-12-28'
     sample:
@@ -1274,7 +1294,8 @@ sources:
       debt_types: {}
       sample_parts: 15
     out: no debt records in the sample
-  or.clatsop.recorder_index: {out: load unfinished (3371 of 3650 parts stored), measured_on: '2026-12-28'}
+  or.clatsop.recorder_index: {out: 'load finished, not sampled yet (measure it where the stored data can
+      be read)', measured_on: '2026-12-30'}
   or.harney.recorder_index:
     measured_on: '2026-12-28'
     sample:
@@ -1490,8 +1511,10 @@ sources:
   tx.williamson.recorder_index: {out: load unfinished (121 of 46540 parts stored), measured_on: '2026-12-28'}
   tx.winkler.recorder_index: {out: not stored, measured_on: '2026-12-28'}
   tx.wood.recorder_index: {out: load unfinished (1403 of 46176 parts stored), measured_on: '2026-12-28'}
-  ut.box_elder.recorder_index: {out: load unfinished (2883 of 3651 parts stored), measured_on: '2026-12-28'}
+  ut.box_elder.recorder_index: {out: 'load finished, not sampled yet (measure it where the stored data
+      can be read)', measured_on: '2026-12-30'}
   ut.iron.recorder_index: {out: load unfinished (373 of 3650 parts stored), measured_on: '2026-12-28'}
+  ut.juab.recorder_index: {out: not stored, measured_on: '2026-12-30'}
   ut.kane.recorder_index:
     measured_on: '2026-12-28'
     sample:
@@ -1499,10 +1522,12 @@ sources:
       debt_types: {}
       sample_parts: 15
     out: no debt records in the sample
+  ut.sanpete.recorder_index: {out: load unfinished (1767 parts stored), measured_on: '2026-12-30'}
   ut.sevier.recorder_index: {out: load unfinished (3649 of 3651 parts stored), measured_on: '2026-12-28'}
   ut.summit.recorder_index: {out: load unfinished (577 of 3650 parts stored), measured_on: '2026-12-28'}
   ut.tooele.recorder_index: {out: load unfinished (1324 of 3650 parts stored), measured_on: '2026-12-28'}
-  wa.adams.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
+  wa.adams.archive_land_records: {out: 'dated by year only (instrument_year), which the match does not
+      read', measured_on: '2026-12-30'}
   wa.benton.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
   wa.benton.recorder_index: {out: load unfinished (1115 of 3651 parts stored), measured_on: '2026-12-28'}
   wa.chelan.recorder_index:
@@ -1519,7 +1544,8 @@ sources:
       company_with_person: 0
       sample_parts: 15
     out: 0 of 4 debt records name a debtor
-  wa.clallam.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
+  wa.clallam.archive_land_records: {out: 'dated by year only (instrument_year), which the match does not
+      read', measured_on: '2026-12-30'}
   wa.clallam.recorder_index: {out: load unfinished (1903 of 3651 parts stored), measured_on: '2026-12-28'}
   wa.clark.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
   wa.cowlitz.recorder_index:
@@ -1535,7 +1561,8 @@ sources:
       company_debtor_records: 3
       company_with_person: 0
       sample_parts: 15
-    out: no run reads an owner list for this county or a statewide one
+    run: WA
+    types: [TAX_LIEN_FEDERAL]
   wa.douglas.recorder_index:
     measured_on: '2026-12-28'
     sample:
@@ -1551,19 +1578,27 @@ sources:
       sample_parts: 15
     run: WA
     types: [TAX_LIEN_FEDERAL]
-  wa.franklin.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
+  wa.franklin.archive_land_records: {out: 'dated by year only (instrument_year), which the match does
+      not read', measured_on: '2026-12-30'}
   wa.garfield.recorder_index: {out: load unfinished (2139 of 3645 parts stored), measured_on: '2026-12-28'}
-  wa.grays_harbor.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
+  wa.grays_harbor.archive_land_records: {out: 'dated by year only (instrument_year), which the match does
+      not read', measured_on: '2026-12-30'}
   wa.island.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
-  wa.jefferson.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
+  wa.jefferson.archive_land_records: {out: 'dated by year only (instrument_year), which the match does
+      not read', measured_on: '2026-12-30'}
   wa.kitsap.recorder_index: {out: load unfinished (583 of 3652 parts stored), measured_on: '2026-12-28'}
-  wa.klickitat.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
-  wa.lewis.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
+  wa.klickitat.archive_land_records: {out: 'dated by year only (instrument_year), which the match does
+      not read', measured_on: '2026-12-30'}
+  wa.lewis.archive_land_records: {out: 'dated by year only (instrument_year), which the match does not
+      read', measured_on: '2026-12-30'}
   wa.lewis.recorder_index: {out: load unfinished (1720 of 3652 parts stored), measured_on: '2026-12-28'}
   wa.lincoln.recorder_index: {out: not stored, measured_on: '2026-12-28'}
-  wa.mason.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
-  wa.okanogan.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
-  wa.pacific.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
+  wa.mason.archive_land_records: {out: 'dated by year only (instrument_year), which the match does not
+      read', measured_on: '2026-12-30'}
+  wa.okanogan.archive_land_records: {out: 'dated by year only (instrument_year), which the match does
+      not read', measured_on: '2026-12-30'}
+  wa.pacific.archive_land_records: {out: 'dated by year only (instrument_year), which the match does not
+      read', measured_on: '2026-12-30'}
   wa.pacific.recorder_index: {out: load unfinished (710 of 3652 parts stored), measured_on: '2026-12-28'}
   wa.pierce.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
   wa.snohomish.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
@@ -1586,10 +1621,13 @@ sources:
       sample_parts: 1
     run: WA
     types: [JUDGMENT_LIEN, ABSTRACT_OF_JUDGMENT, TAX_LIEN_FEDERAL]
-  wa.walla_walla.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
+  wa.walla_walla.archive_land_records: {out: 'dated by year only (instrument_year), which the match does
+      not read', measured_on: '2026-12-30'}
   wa.whatcom.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
-  wa.whatcom.recorder_index: {out: load unfinished (0 of 0 parts stored), measured_on: '2026-12-28'}
-  wa.whitman.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
+  wa.whatcom.recorder_index: {out: 'load finished, not sampled yet (measure it where the stored data can
+      be read)', measured_on: '2026-12-30'}
+  wa.whitman.archive_land_records: {out: 'dated by year only (instrument_year), which the match does not
+      read', measured_on: '2026-12-30'}
   wv.boone.recorder_index:
     measured_on: '2026-12-28'
     sample:
@@ -1665,7 +1703,8 @@ sources:
       sample_parts: 15
     run: WV
     types: [TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
-  wv.gilmer.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  wv.gilmer.recorder_index: {out: 'load finished, not sampled yet (measure it where the stored data can
+      be read)', measured_on: '2026-12-30'}
   wv.grant.recorder_index:
     measured_on: '2026-12-28'
     sample:
