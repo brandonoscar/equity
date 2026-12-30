@@ -6,14 +6,16 @@ compare `org_name`, the name with its legal form taken off (`SMITH LLC` and `SMI
 
 | Check | What it says | Effect it is built for |
 |---|---|---|
-| `forms_conflict(a, b, conversions)` | Both names print a legal form, and the forms are of different kinds (`INC` vs `LLC`, `LP` vs `LLP`, `LP` vs `INC`). `CO` and `LTD` name no kind (a Texas `LTD` is a limited partnership, `LTD CO` an LLC), so they conflict with nothing; a stated kind (`, A TEXAS LIMITED PARTNERSHIP`) is read as the form. One form spelled two ways (`LLC`, `L.L.C.`, `L L C`, `LTD LIABILITY CO`) is no conflict, and neither is `INC` vs `CORP`. A state registry that shows one entity carrying both forms (a conversion, `conversions_from_history`) takes the conflict away. | `auto` falls to `review`, even with an address in common. |
-| `weak_org_name(org_name)` | `one_word`: one distinctive word once generic business and trade words are set aside (`SMITH`, `SMITH PROPERTIES`, `THE SMITH GROUP`, `SMITH PLUMBING`); `no_words`: none at all. A number of three digits or more is a distinctive word (`4821 SMITH` is two). | Not enough alone: `auto` falls to `review` unless a second link (same street address, the lien on the parcel) backs it. |
-| `org_role(raw)` | `bank` (banks, credit unions, savings and loans, trust companies, Fannie Mae, Freddie Mac) or `public` (cities, counties, states, departments, housing and other authorities, districts, the United States, IRS, SBA, HUD). A tax bill sent "c/o" (or `C O`, `C/0`, `%`) a bank names its owner, not the bank. Neither is a name held for a private owner (an IRA custodian, `FBO`, a bank as trustee of a family trust), a person surnamed Bank (`BANK QUILLAN J`), or a homeowners' association, condominium or partnership named for a town. | A label that keeps the name out of leads. It never changes a match decision. |
+| `forms_conflict(a, b, conversions)` | Both names print a legal form, and the forms are of different kinds (`INC` vs `LLC`, `LP` vs `LLP`, `LP` vs `INC`). `CO` and `LTD` name no kind (a Texas `LTD` is a limited partnership, `LTD CO` an LLC), so they conflict with nothing; a stated kind (`, A TEXAS LIMITED PARTNERSHIP`, `, A PROFESSIONAL CORPORATION`) is read as the form, but a kind that belongs to another company (`, A SUBSIDIARY OF QUELLIN CORPORATION`) is cut off. A US `PLC` is a professional LLC, the kind of `PLLC`. One form spelled two ways (`LLC`, `L.L.C.`, `L L C`, `LTD LIABILITY CO`) is no conflict, and neither is `INC` vs `CORP`. A state registry that shows one entity carrying both forms (a conversion, `conversions_from_history`) takes the conflict away. | `auto` falls to `review`, even with an address in common. |
+| `weak_org_name(org_name)` | `one_word`: one distinctive word once generic business and trade words are set aside (`SMITH`, `SMITH PROPERTIES`, `THE SMITH GROUP`, `SMITH PLUMBING`, and the shortened `SMITH PROPS`, `SMITH MGMT`, `SMITH HLDGS`; `SMITH REVOCABLE TRUST`; `SMITH II`, `SMITH 1ST`; `SMITH OF TEXAS`); `no_words`: none at all. A number of three digits or more is a distinctive word (`4821 SMITH` is two). | Not enough alone: `auto` falls to `review` unless a second link (same street address, the lien on the parcel) backs it. |
+| `org_role(raw)` | `bank` (banks, credit unions, savings and loans, trust companies, Fannie Mae, Freddie Mac) or `public` (cities, counties, townships, boroughs, states, departments, housing and other authorities and commissions, districts, Texas ISDs, school boards, county land banks and land reutilization corporations, county treasurers and sheriffs, the United States and its agencies acting through others, IRS, SBA, HUD, VA, USDA). A tax bill sent "c/o" (or `C O`, `C/0`, `%`) a bank names its owner, not the bank; a bank as trustee of a securitization (`... AS TRUSTEE FOR QUELLIN SECURITIES LLC ...`) is read on the bank's own name, before `AS TRUSTEE`. A string with aliases is the entity its first name is. Neither label goes on a name held for a private owner (an IRA custodian, `FBO`, a bank as trustee of a family trust), a family's own trust (`ZORVAN BANK FAMILY TRUST`), a person surnamed Bank (`BANK QUILLAN J`, `BANK JOHN`, `JOHN A BANK`, `JOHN AND MARY BANK`), a homeowners' association, condominium, estates or partnership named for a town or a bank of a river, a church named `CITY OF ... TEMPLE` or `STATE OF GRACE ...`, or a shop named `TOWN OF ... PIZZA`. In doubt, no label: a creditor left unlabelled is the safer error than a debtor kept out of leads. | A label that keeps the name out of leads. It never changes a match decision. |
 
 `org_pair_check(debtor_raw, owner_raw, decision, conversions, corroborated)` applies the three
 checks. It only ever lowers a decision: `auto` to `review`. On a string that prints aliases
 (`SMITH HERON LLC DBA QUELLIN TILE CO`) it reads the form and the weakness from the alias that
-agreed with the other side, not from the end of the whole string.
+agreed with the other side, not from the end of the whole string; of aliases that agree, one that
+agrees in form too comes first (`SMITH HERON INC AKA SMITH HERON LLC` against `SMITH HERON LLC`).
+`DBA:` with a colon is an alias. The bank and public labels are read on the whole strings.
 
 ## Measured (2026-12-28, local copy of the search index's `businesses` table)
 
@@ -63,6 +65,25 @@ names): banks and public bodies labelled wrongly or missed, forms that can be on
 as a distinctive word, trade words, and ids pooled across registries. Two of this PR's own
 tests changed with it: `CO` and `LTD` against `LLC` or `INC` no longer conflict, and `123 MAIN`
 is no longer weak. The measured counts above were taken before these changes.
+
+## The second review (2026-12-30)
+
+An adversarial review wrote 83 failing cases; all 83 hold now
+(`tests/matching/test_org_conflict_break.py`, invented names), with guards for what the fixes
+must not change (`CITY OF TEMPLE`, `TOWN OF CHAPEL HILL` stay public). They cover people
+surnamed Bank, family trusts, HOAs and churches labelled wrongly, missed public bodies and
+securitization trustees, stated kinds, abbreviations and numerals in weak names, aliases, a
+`None` name, and history rows with no registry or id. No earlier test changed.
+
+### Not caught yet
+
+- A given name alone before `BANK` (`MARVA BANK`, a person) is still labelled `bank`: it reads
+  as `LIBERTY BANK` or `DAKOTA BANK` does. An initial or a second given name takes it off.
+- A church or trade word inside a place's name, but not right after `OF` (`CITY OF FALLS
+  CHURCH`), takes the public label off: a missed label, not a false one.
+- School districts by other states' short forms (`USD 259`, `UFSD`, `CSD`) and Texas
+  municipal utility districts (`MUD NO 5`): the letters are also company names'.
+- A bare `<given name> TOWNSHIP` or `<given name> BOROUGH` is left unlabelled, as a person.
 
 ## Not measured
 
