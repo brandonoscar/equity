@@ -1,0 +1,30 @@
+# Parcel numbers that a debt list prints differently from its county's owner roll
+# (src/equity/matching/parcel_crosswalk.py; docs/parcel_crosswalk.md). Each rule rewrites the
+# number of the listed debt sources in one county, step by step; the rewritten number is joined
+# beside the printed one, never in its place. Taking a rule out of this file takes it out of
+# the match.
+#
+# A rule goes in only when `python -m equity.matching.parcel_crosswalk check` shows it is
+# one-to-one (no two printed numbers become one roll number) and confirmed (the pairs it joins
+# share a debtor name with the owner, or a street address with the situs, far more often than
+# random pairs). `checked` is that check's result on the stored data.
+#
+# Steps: drop_left N, drop_right N, keep_alnum, strip_zeros, pad_left N, upper,
+# replace {pattern, with}, insert {at, text}.
+rules:
+  - county: "21111"  # Jefferson County KY (Louisville)
+    sources: [ky.jefferson.tax_sale_bills]
+    steps: [{drop_left: 2}]
+    why: >-
+      The tax-sale bills print 14 characters (two leading district digits, then the roll's
+      12-character parcel id: DD + NNNN NNNN NNNN); the county roll and the delinquent tax bills
+      print 12.
+    checked:
+      on: 2026-12-28
+      printed_numbers: 3569
+      joined_as_printed: 0
+      joined_by_rule: 1985
+      roll_numbers_from_two_printed: 0
+      agree_by_rule: 1826 of 1985 (street address equals the situs)
+      agree_as_printed_other_list: 1825 of 1984 (ky.jefferson.delinquent_tax_bills, no rule)
+      agree_random: 0 of 3569
