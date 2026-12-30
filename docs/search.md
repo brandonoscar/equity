@@ -888,8 +888,9 @@ in order and returns the grade with its evidence: A `lien_names_parcel` (a debt 
 debtor is recorded against a parcel the owner record owns), A `matcher_auto`, A `name_address`
 (the debtor's address is the owner's mailing or property address: the same address record, or
 the same street line and ZIP as the matcher compares them, so FOURTH ST = 4TH ST and a missing
-city does not matter; the stored tables use the same test), B `matcher_review`, B `name_zip`,
-C `name_only`, or `reject` (different names, or a flagged name).
+city does not matter; the stored tables use the same test. A line that is no street, such as
+UNKNOWN or a city alone, is no address, even when both records print the same one), B
+`matcher_review`, B `name_zip`, C `name_only`, or `reject` (different names, or a flagged name).
 Agents use it instead of grading by eye. A row of `leads` whose debtor and owner records
 carry different generations (a JR's debt, a SR's parcel) is graded `reject`, rule
 `suffix_conflict`; the `leads` tool leaves it out unless `grades` asks for it.

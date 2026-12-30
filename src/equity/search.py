@@ -2548,14 +2548,17 @@ def grade_pair(
     situs = {str(r[0]) for r in con.execute(f"""
         SELECT situs_address_id FROM parcels WHERE source_id = ? AND parcel_uid IN {_in(owned)}
           AND situs_address_id IS NOT NULL""", [o_src]).fetchall()} if owned else set()  # noqa: S608  # fmt: skip
-    if d["address_id"] and (d["address_id"] == o["address_id"] or d["address_id"] in situs):
+    addr = addresses_by_id(con, [d["address_id"], o["address_id"], *situs])
+    # an address with no street ("UNKNOWN", a city alone) is no address: it links nobody
+    lives = addr.get(d["address_id"] or "", {})
+    placed = lives.get("street") and (lives.get("zip5") or (lives.get("city") or "").strip())
+    if placed and (d["address_id"] == o["address_id"] or d["address_id"] in situs):
         where = "mailing" if d["address_id"] == o["address_id"] else "property"
         return {"grade": "A", "rule": "name_address",
                 "evidence": [f"same name_key and the debtor's address is the owner's {where} "
                              f"address ({d['address_id']})"]}  # fmt: skip
     # The matcher's address key (resolve addr_key): street_norm of the street line plus ZIP 5,
     # so FOURTH ST and 4TH ST, or one street with and without its city, are the same address.
-    addr = addresses_by_id(con, [d["address_id"], o["address_id"], *situs])
     key = {i: f"{r['street']}|{r['zip5']}" for i, r in addr.items() if r["street"] and r["zip5"]}
     mine = key.get(d["address_id"] or "")
     hit = mine and next((i for i in [o["address_id"], *sorted(situs)] if i and key.get(i) == mine
