@@ -13,6 +13,7 @@ when any of these is true:
     owner has paused (config: enabled: false) and that was never stored is not needed, and one
     listed in config/match_gate.yaml is a gap the owner has accepted.
   - the run used no owner lookup (equity.matching.crossstate), or one some source was never in
+    (a source the run reads itself does not count)
   - a stored match was lost because its source is missing or now empty: its debt's source, or
     the owners' when its parcel has no owner at all this week and a source of owners (owners,
     deeds, record_owners, mortgages) is missing or finished with no rows. A gap the owner has
@@ -135,8 +136,9 @@ def check(
         lookup = summary["owner_lookup"]
         if lookup is None:
             reasons.append("matched without the owner lookup (--without-lookup)")
-        elif lookup["never_built"]:
-            n = len(lookup["never_built"])
+        # A source the run reads itself (just added to it, built after its match) misses nothing.
+        elif lacking := [s for s in lookup["never_built"] if s not in STATES[state]["owners"]]:
+            n = len(lacking)
             reasons.append(f"the owner lookup lacks {n} owner sources never built into it")
     report: dict[str, Any] = {"run": state, "missing": missing, "paused": skipped,
                               "known_gaps": sorted(known)}  # fmt: skip

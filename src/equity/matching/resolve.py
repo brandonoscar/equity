@@ -124,7 +124,9 @@ With street_town (CT only, approved by the project owner 2026-11-22), also:
 Owners elsewhere: property in another state whose tax bill is mailed into this one
 (owner_basis 'out_of_state'), or in this state but in a list only another run reads
 ('elsewhere_in_state'), from the national lookup of equity.matching.crossstate. They are
-owners like any other, so every rule meets them. A run without the lookup stops.
+owners like any other, so every rule meets them. None is added in a county the run's own lists
+cover (another list may hold the same lot under another parcel id). A run without the lookup
+stops.
 
 Parcel id history: with link sources whose parcel_link rows say a parcel was renumbered,
 split or merged, a lien or record naming the old id also names today's parcel(s).

@@ -9,17 +9,21 @@ The lookup is a folder with one file per state reached and owner source, so a ru
 own state's files, and a source is built alone in limited memory:
 
   <TX>/<source>.parquet     the source's owner records that reach TX, ordered by ZIP: mailed into
-                            TX from a parcel in another state (a roll that prints no
-                            real mailing state: by its ZIP); for a TX source some TX run does
-                            not read, also its owners mailed within TX or with no state given
+                            TX from a parcel in another state (a roll that prints no state, or
+                            a state's name: by its ZIP; another state printed, as for Tokyo or
+                            Ontario, is not a US state); for a TX source some TX run does not
+                            read, also every owner of its TX lots, wherever mailed
   _built/<RUN>.json         for each source the run builds: rows by state, or why there is none.
-                            Only files named here are read, so an old one is never picked up.
+                            Only files named here are read, so an old one is never picked up,
+                            and only for sources a run reads and this run still builds.
 
 Each source is built by the first run that reads it, from the tables the weekly match has just
 downloaded, for the next week's runs. The first time, `build --from-storage` downloads them.
 
 A run adds the records that can meet one of its debtors (same building; same name and ZIP; same
-company in the county of the debt) to its owners, so every rule applies to them as to any owner.
+company in the county of the debt; each name of a joint, trust or alias name counts) to its owners,
+so every rule applies to them as to any owner. A county one of its own lists covers is read there
+already, so no record of it is added (two lists can hold one lot under two parcel ids).
 Without the lookup a run stops: it used to go on and find none of this property, silently.
 
     uv run python -m equity.matching.crossstate build --run AZ-PIMA --out DIR [--from-storage]
@@ -100,6 +104,18 @@ ZIP_STATES = (
 )
 
 
+# Spelled-out names some rolls print in place of the code: their ZIP says the state, as for none.
+STATE_NAMES = (
+    "ALABAMA, ALASKA, ARIZONA, ARKANSAS, CALIFORNIA, COLORADO, CONNECTICUT, DELAWARE, "
+    "DISTRICT OF COLUMBIA, FLORIDA, GEORGIA, HAWAII, IDAHO, ILLINOIS, INDIANA, IOWA, KANSAS, "
+    "KENTUCKY, LOUISIANA, MAINE, MARYLAND, MASSACHUSETTS, MICHIGAN, MINNESOTA, MISSISSIPPI, "
+    "MISSOURI, MONTANA, NEBRASKA, NEVADA, NEW HAMPSHIRE, NEW JERSEY, NEW MEXICO, NEW YORK, "
+    "NORTH CAROLINA, NORTH DAKOTA, OHIO, OKLAHOMA, OREGON, PENNSYLVANIA, RHODE ISLAND, "
+    "SOUTH CAROLINA, SOUTH DAKOTA, TENNESSEE, TEXAS, UTAH, VERMONT, VIRGINIA, WASHINGTON, "
+    "WEST VIRGINIA, WISCONSIN, WYOMING"
+)
+
+
 def zip_states() -> dict[str, str]:
     """{first three digits of a ZIP: state}."""
     found: dict[str, str] = {}
@@ -121,17 +137,25 @@ WITH worth AS (
     SELECT DISTINCT p.party_id, p.raw_name, p.party_kind, p.org_name_norm, s.parcel_uid,
            st.abbr AS parcel_state, m.line1, m.city, m.zip5,
            sa.line1 AS situs_line1, sa.city AS situs_city, sa.zip5 AS situs_zip5,
-           coalesce(ms.abbr, z.state) AS mail_state  -- no real state printed: the ZIP's
+           -- No state printed, or a state's name: the ZIP's. Anything else printed (TO for
+           -- Tokyo, ON for Ontario) is abroad, whatever its postal code looks like.
+           coalesce(ms.abbr, CASE WHEN trim(coalesce(m.state, '')) = '' OR sn.name IS NOT NULL
+                                  THEN z.state END) AS mail_state
     FROM snap s JOIN x_party p USING (party_id)
     JOIN x_state st ON st.fips = left(s.parcel_uid, 2)
     LEFT JOIN x_addr m ON m.address_id = p.address_id
     LEFT JOIN x_state ms ON ms.abbr = upper(trim(m.state))
+    LEFT JOIN x_state_name sn ON sn.name = upper(trim(m.state))
     LEFT JOIN x_zip z ON z.zip3 = left(m.zip5, 3)
     LEFT JOIN x_parcel pc ON pc.parcel_uid = s.parcel_uid
     LEFT JOIN x_addr sa ON sa.address_id = pc.situs_address_id
     WHERE trim(coalesce(p.raw_name, '')) <> ''
 )
-SELECT r.* EXCLUDE (mail_state), w.value, coalesce(r.mail_state, r.parcel_state) AS reaches
+SELECT r.* EXCLUDE (mail_state), w.value, unnest(CASE
+    WHEN coalesce(r.mail_state, r.parcel_state) = r.parcel_state THEN [r.parcel_state]
+    -- mailed out of state: also the lot's own state, for its runs that do not read the list
+    WHEN $in_state THEN [r.mail_state, r.parcel_state]
+    ELSE [r.mail_state] END) AS reaches
 FROM r LEFT JOIN worth w USING (parcel_uid)
 WHERE coalesce(r.mail_state, r.parcel_state) <> r.parcel_state OR $in_state
 """
@@ -155,6 +179,9 @@ def build_source(
         con.executemany("INSERT INTO x_state VALUES (?, ?)", _states())
         con.execute("CREATE TEMP TABLE x_zip (zip3 VARCHAR, state VARCHAR)")
         con.executemany("INSERT INTO x_zip VALUES (?, ?)", sorted(zip_states().items()))
+        con.execute("CREATE TEMP TABLE x_state_name (name VARCHAR)")
+        names = [[n] for n in STATE_NAMES.split(", ")]
+        con.executemany("INSERT INTO x_state_name VALUES (?)", names)
         total = con.execute("SELECT count(*) FROM x_snap").fetchone()
         slices = 1 + (total[0] if total else 0) // SLICE_ROWS
         in_state = in_state_too(source) if in_state is None else in_state
@@ -210,11 +237,16 @@ def _manifest(folder: Path, run: str) -> dict[str, Any]:
 
 
 def entries(folder: Path) -> dict[str, Any]:
-    """{source: its manifest entry} of a lookup. Raises when there is no lookup."""
+    """{source: its manifest entry} of a lookup. Raises when there is no lookup. An entry counts
+    only while some run reads its source and the manifest's run is still the one that builds it:
+    a run renamed, split or taken out leaves its old manifest behind."""
     found: dict[str, Any] = {}
-    for path in sorted((folder / "_built").glob("*.json")):
-        found |= json.loads(path.read_text())
-    if not found:
+    paths = sorted((folder / "_built").glob("*.json"))
+    reading = _runs_reading()
+    for path in paths:
+        found |= {s: e for s, e in json.loads(path.read_text()).items()
+                  if reading.get(s, [""])[0] == path.stem}  # fmt: skip
+    if not paths:
         raise FileNotFoundError(
             f"no owner lookup in {folder}: property in other counties and states would be missed. "
             "Build it (equity.matching.crossstate build) or fetch it (pull)."
@@ -267,29 +299,44 @@ FROM read_parquet($files);
 """
 LOAD_SQL = """
 CREATE TEMP TABLE xs_debtor AS
+WITH named AS (  -- each debtor under its own name, and each name of a joint, trust or alias name
+    SELECT party_kind, name_key, org_name_norm, zip5, county FROM debtors
+    UNION ALL
+    SELECT v.party_kind, name_key(v.variant), v.org_name_norm, d.zip5, d.county
+    FROM debtors d JOIN xs_debtor_variant v ON v.raw_name = d.raw_name
+)
 SELECT DISTINCT addr_key AS k FROM debtors WHERE addr_key IS NOT NULL
 UNION
 SELECT DISTINCT a.base_key FROM debtors d JOIN addr a ON a.addr_key = d.addr_key
 WHERE a.base_key IS NOT NULL
 UNION
-SELECT DISTINCT 'person:' || name_key || '|' || zip5 FROM debtors
+SELECT DISTINCT 'person:' || name_key || '|' || zip5 FROM named
 WHERE party_kind <> 'org' AND zip5 IS NOT NULL AND name_words(name_key) >= 2
 UNION
 SELECT DISTINCT 'org:' || org_name_norm || '|' || p FROM (
-    SELECT org_name_norm, unnest([zip5, county]) AS p FROM debtors
+    SELECT org_name_norm, unnest([zip5, county]) AS p FROM named
     WHERE party_kind = 'org' AND org_name_norm <> '')
 WHERE p IS NOT NULL;
+-- Counties the run's own lists cover: their lots are read there, maybe under other parcel ids.
+CREATE TEMP TABLE xs_own_county AS
+SELECT DISTINCT left(parcel_uid, 5) AS county FROM o_parcel WHERE parcel_uid IS NOT NULL
+UNION SELECT DISTINCT left(parcel_uid, 5) FROM owners WHERE parcel_uid IS NOT NULL;
 CREATE TEMP TABLE xs_rows AS
-SELECT x.*, 'xs:' || md5(concat_ws('|', line1, city, zip5)) AS mail_id,
+SELECT DISTINCT x.* EXCLUDE (k_name, k_org),
+       'xs:' || md5(concat_ws('|', line1, city, zip5)) AS mail_id,
        'xs:' || md5(concat_ws('|', situs_line1, situs_city, situs_zip5)) AS situs_id
-FROM xs_keys x
-WHERE mail_key IN (SELECT k FROM xs_debtor) OR situs_key IN (SELECT k FROM xs_debtor)
+FROM (SELECT *, name_key AS k_name, org_name_norm AS k_org FROM xs_keys
+      UNION ALL  -- and under each name of a joint, trust or alias owner name
+      SELECT x.*, name_key(v.variant), v.org_name_norm
+      FROM xs_keys x JOIN xs_owner_variant v ON v.raw_name = x.raw_name) x
+WHERE left(parcel_uid, 5) NOT IN (SELECT county FROM xs_own_county)
+  AND (mail_key IN (SELECT k FROM xs_debtor) OR situs_key IN (SELECT k FROM xs_debtor)
    OR mail_base IN (SELECT k FROM xs_debtor) OR situs_base IN (SELECT k FROM xs_debtor)
-   OR 'person:' || name_key || '|' || zip5 IN (SELECT k FROM xs_debtor)
-   OR 'person:' || name_key || '|' || situs_zip5 IN (SELECT k FROM xs_debtor)
-   OR 'org:' || org_name_norm || '|' || zip5 IN (SELECT k FROM xs_debtor)
-   OR 'org:' || org_name_norm || '|' || situs_zip5 IN (SELECT k FROM xs_debtor)
-   OR 'org:' || org_name_norm || '|' || left(parcel_uid, 5) IN (SELECT k FROM xs_debtor);
+   OR 'person:' || k_name || '|' || zip5 IN (SELECT k FROM xs_debtor)
+   OR 'person:' || k_name || '|' || situs_zip5 IN (SELECT k FROM xs_debtor)
+   OR 'org:' || k_org || '|' || zip5 IN (SELECT k FROM xs_debtor)
+   OR 'org:' || k_org || '|' || situs_zip5 IN (SELECT k FROM xs_debtor)
+   OR 'org:' || k_org || '|' || left(parcel_uid, 5) IN (SELECT k FROM xs_debtor));
 INSERT INTO addr
 SELECT DISTINCT id,
        CASE WHEN street_norm(line1) <> '' AND zip5 IS NOT NULL
@@ -319,26 +366,34 @@ SELECT parcel_uid, max(value) AS value FROM xs_rows WHERE value IS NOT NULL GROU
 def load(con: duckdb.DuckDBPyConnection, folder: Path, state: str, own: list[str]) -> None:
     """Add the lookup's records that reach `state` and can meet a debtor to the run's owners.
     Call it when every debtor is in. Leaves their parcels' values in xs_value."""
+    from equity.matching.resolve import name_variant_table
+
     found = files(folder, state, own)
     con.execute("DROP TABLE IF EXISTS xs_value")
     if not found:
         con.execute("CREATE TEMP TABLE xs_value (parcel_uid VARCHAR, value DOUBLE)")
         return
     con.execute(KEEP_SQL, {"files": [p.as_posix() for p in found]})
+    name_variant_table(con, "xs_debtor_variant", "SELECT raw_name FROM debtors")
+    name_variant_table(con, "xs_owner_variant", "SELECT raw_name FROM xs_keys")
     for statement in LOAD_SQL.split(";\n"):
         if statement.strip():
             con.execute(statement, {"state": state} if "$state" in statement else None)
-    con.execute("DROP TABLE xs_keys; DROP TABLE xs_debtor; DROP TABLE xs_rows")
+    for table in ("xs_keys", "xs_debtor", "xs_rows", "xs_own_county", "xs_debtor_variant",
+                  "xs_owner_variant"):  # fmt: skip
+        con.execute(f"DROP TABLE {table}")
 
 
 def coverage(folder: Path) -> dict[str, Any]:
     """What the lookup holds, for the run's summary: sources built, sources with no whole load,
-    and owner sources no run has built yet (the gate holds a run on those)."""
+    and owner sources never in it (the gate holds a run on those): no run has built them yet, or
+    every build so far found them not whole, so no row of theirs was ever stored."""
     found = entries(folder)
+    never = {s for s, e in found.items() if "not_built" in e and not e["rows"]}
     return {
         "sources": len(found),
         "not_built": sorted(s for s, e in found.items() if "not_built" in e),
-        "never_built": sorted(set(owner_sources()) - set(found)),
+        "never_built": sorted((set(owner_sources()) - set(found)) | never),
     }
 
 
