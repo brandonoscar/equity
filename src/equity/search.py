@@ -1012,7 +1012,8 @@ def show(con: duckdb.DuckDBPyConnection, ref: str) -> Entity | None:
                     if r["source_id"] == source_id), None)  # fmt: skip
         rec = rec or {}
         e.parcels.append({"parcel_uid": o["parcel_uid"], "observed_on": o["observed_on"],
-                          **owner_dates.field(source_id, o["parcel_uid"][:5]), **{k: rec.get(k) for k in (
+                          **owner_dates.field(source_id, o["parcel_uid"][:5]),
+                          **{k: rec.get(k) for k in (
                               "land_use_desc", "zoning", "tax_year", "appraised_total",
                               "assessed_value", "homestead", "situs_line1", "situs_city",
                               "situs_zip")}})  # fmt: skip
