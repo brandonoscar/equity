@@ -99,8 +99,14 @@ lake (39 sources).
   - It lacks HEIR, a closing DEC, TOD, AIF, INDIVIDUALLY and SUCCESSOR.
   - So "SMITH JOHN HEIR" or "SMITH MARY C TOD" is never passed to the reader, and keys with
     the extra word.
-  - Adding `|\bHEIR\b|\bDEC\W*$|\bTOD\W*$|\bAIF\b|\bINDIVIDUALLY\b|\bSUCCESSOR\b` would let
-    the reader see them.
+  - `names.ROLE_MARK` holds the words (HEIR, DEC, TOD, AIF, POA, INDIVIDUALLY, SUCCESSOR, the
+    executor and administrator words, ATTORNEY IN FACT), with a test each
+    (`tests/matching/test_name_marks.py`). The line: `NAME_MARK = VARIANT_MARK + "|" +
+    ALIAS_MARK + "|" + names.ROLE_MARK`.
+  - Measured on Westchester and Dauphin (982,103 distinct names, 2026-12-30): 5,395 more
+    names would be read; 4,513 give a person (2,285 capped as estate, 2,225 an alias: a
+    party signing BY AIF is the party), 882 none. 40 read by hand: 36 better, 4 equal
+    (companies and two-person strings give none, as on main), 0 worse.
 - **The eDocTec adapter** (`src/equity/adapters/edoctec_records.py`, `parse_rows`) joins a
   name cell's two forms.
   - Keeping only the sort form would store one copy from the next load.

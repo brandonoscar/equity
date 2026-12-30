@@ -169,7 +169,7 @@ def _clean_stored(raw: str) -> str:
 # only; load time keeps the string as it is). "SMITH JOHN, INDIVIDUALLY AND ATTORNEY IN FACT",
 # "SMITH JOHN, ESTATE, DECEASED, BY INDEPENDENT EXECUTOR", "SMITH JOHN SUCCESSOR TRUSTEE".
 ROLES = re.compile(
-    r"\b(?:AS\s+)?(?:ATTORNEY\s+IN\s+FACT|AIF|POA)\b|\bINDIVIDUALLY\b|\bSUCCESSOR\b|"
+    r"\b(?:(?:ITS|HIS|HER)\s+)?(?:AS\s+)?(?:ATTORNEY\s+IN\s+FACT|AIF|POA)\b|\bINDIVIDUALLY\b|\bSUCCESSOR\b|"
     r"\b(?:BY\s+)?(?:AS\s+)?(?:INDEPENDENT\s+|INDEP\s+|CO\s+)?(?:EXECUTOR|EXECUTRIX|EXEC|"
     r"ADMINISTRATOR|ADMINISTRATRIX|ADMR|ADMX|ADM|PERSONAL\s+REPRESENTATIVE|PR)\b(?:\s+O[FD]\b)?|"
     r"\b(?:BY\s+)?SOLE\s+BENEFICIARY\b|\bA\s*/\s*F\s*/\s*A\b|\bAS\s+AMENDED\b|"
@@ -177,7 +177,7 @@ ROLES = re.compile(
     # elsewhere it is part of a name (FLOWERS BY JANE). TOD only closing it, and not right
     # after & or AND: TOD is a given name too (SMITH TOD A; ZORVAN MARY & TOD is Mary and Tod).
     r"\bBY\b(?=\s+(?:ITS\s+|HIS\s+|HER\s+)?(?:CO\s+)?(?:TRUSTEES?|TTEES?|TRS?|ATTORNEY|AGENT|"
-    r"GUARDIAN|CONSERVATOR)\b)|\bBY\W*$|(?<![&/+;])(?<![&/+;]\s)(?<!\bAND\s)\bTOD\W*$|"
+    r"GUARDIAN|CONSERVATOR|AIF|POA)\b)|\bBY\W*$|(?<![&/+;])(?<![&/+;]\s)(?<!\bAND\s)\bTOD\W*$|"
     r"\b(?:AS\s+)?JT\s+TEN(?:ANTS?|A)?\b"
 )
 # A fiduciary capacity among ROLES: the party signs for someone else (an estate's executor,
@@ -189,7 +189,20 @@ ROLES = re.compile(
 _FOR_ESTATE = re.compile(r"\b(?:EXECUTOR|EXECUTRIX|EXEC|ADMINISTRATOR|ADMINISTRATRIX|ADMR|ADMX|"
                          r"ADM|PERSONAL\s+REPRESENTATIVE|PR)\b")  # fmt: skip
 _FOR_AGENT = re.compile(r"\b(?:ATTORNEY\s+IN\s+FACT|AIF|POA)\b")
+# BY before the agent ('SMITH JOHN BY AIF', 'SMITH JOHN BY HIS POA'): the name is the principal.
+_BY_AGENT = re.compile(
+    r"\bBY\s+(?:ITS\s+|HIS\s+|HER\s+)?(?:AS\s+)?(?:ATTORNEY\s+IN\s+FACT|AIF|POA)\b"
+)
 
+
+# The role words that should send a name to the reader at match time, beside resolve.py's
+# VARIANT_MARK and ALIAS_MARK, which miss them: 'SMITH JOHN -HEIR', 'SMITH JOHN DEC', 'SMITH
+# JOHN TOD', 'SMITH JOHN BY AIF', 'SMITH JOHN INDIVIDUALLY', 'SMITH JOHN SUCCESSOR TRUSTEE',
+# 'SMITH JOHN EXEC'. resolve.py does not read it yet (a line for its owner: NAME_MARK =
+# VARIANT_MARK + "|" + ALIAS_MARK + "|" + names.ROLE_MARK).
+ROLE_MARK = (r"\bHEIRS?\b|\bDEC\b|\bTOD\b|\bAIF\b|\bPOA\b|\bINDIVIDUALLY\b|\bSUCCESSOR\b"
+             r"|\bEXEC(UTOR|UTRIX)?\b|\bADMINISTRAT(OR|RIX)\b|\bADM\b|\bPERSONAL REPRESENTATIVE\b"
+             r"|\bATTORNEY IN FACT\b")  # fmt: skip
 
 _OFFICE = re.compile(r"\s*ADMINISTRATOR\b")
 
@@ -215,6 +228,8 @@ def _fiduciary(s: str) -> str | None:
         return None
     if _FOR_ESTATE.search(roles):
         return "estate"
+    if _BY_AGENT.search(roles) and not _FOR_AGENT.search(_BY_AGENT.sub(" ", roles)):
+        return None  # 'SMITH JOHN BY AIF': John signs through his agent, and is the party
     return "trust" if _FOR_AGENT.search(roles) else None
 
 
