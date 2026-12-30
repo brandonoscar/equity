@@ -1,6 +1,6 @@
 """Generate docs/coverage.md: what parcel data exists for each state, from the configs.
 
-uv run python -m equity.coverage > docs/coverage.md
+uv run python -m equity.coverage > docs/coverage.md   # built, not committed (equity.coverage_pages)
 """
 
 from __future__ import annotations

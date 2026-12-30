@@ -12,7 +12,7 @@ min_interval_s: 1.0
 county: {constant: "025"}
 fields:
   parcel_id: PID         # '130000027'
-  owner1: OwnerName1     # 'LEWIS, EDWARD R & CHERYL L'
+  owner1: OwnerName1     # 'TESTOWNER, BOB R & ANN L'
   # OwnerName2 is a care-of line ('C/O HORIZON LAND MAMAGEMENT LLC') or a name continuation
   # ('IMMANUEL EVANGELICAL' + 'LUTHERAN CHURCH INC'), so it is not mapped as owner2.
   mail_line1: OwnerAddress1

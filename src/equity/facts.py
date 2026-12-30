@@ -278,7 +278,9 @@ def fact_sheet(
                 "bankruptcy_facts": rec.get("bankruptcy_facts", []),
                 **parcel_context_facts(con, uid, rec, [lead["name_key"]], lead["state"]),
             })  # fmt: skip
-            if eq is None:
+            if eq is None and rec["appraised_total"] is None and rec["assessed_value"] is None:
+                gaps.append(f"{uid}: no value in the source, equity unknown")
+            elif eq is None:
                 gaps.append(f"{uid}: no recorder data in the index, senior mortgages unknown")
             elif eq.get("principal_unknown"):
                 gaps.append(f"{uid}: an open mortgage has no recorded amount")
@@ -323,7 +325,10 @@ def fact_sheet(
         years_left = round(float(sol_years) - (as_of - first_debt).days / 365.25, 2)
     bk_open, bk_discharged = bankruptcy_state(cases, lead["matcher_bankruptcy"])
     factors = {  # named as in config/scoring.yaml; None = unknown here, not zero
-        "open_amount": sum(float(d["amount"]) for d in open_debts if d["amount"] is not None),
+        # null when open debts state no amount: unknown, not zero
+        "open_amount": sum(known) if (known := [float(d["amount"]) for d in open_debts
+                                               if d["amount"] is not None]) or not open_debts
+        else None,
         "parcel_value": lead["parcel_value"],
         "parcels": lead["owned_parcels"],
         "court_judgment": int(any(d["doc_type"] in ("JUDGMENT_LIEN", "ABSTRACT_OF_JUDGMENT")

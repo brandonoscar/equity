@@ -12,11 +12,11 @@ min_interval_s: 1.0
 county: {constant: "169"}
 fields:
   parcel_id: Parcel      # '22-00999.000'; Parcel2 is the unpunctuated form
-  owner1: PPOwner        # 'HOSTETLER LEVI N & JACOB N'; PPDeeded is the deed form of the same name
-  # One string with no commas ('6389 MARTIN RD WEST SALEM OH 44287-9594'): street and city
+  owner1: PPOwner        # 'TESTOWNER BOB N & CARL N'; PPDeeded is the deed form of the same name
+  # One string with no commas ('100 TEST RD WEST SALEM OH 44287-9594'): street and city
   # cannot be told apart reliably, so it is kept whole as the street line.
   mail_full: PPOwnerAddress
-  situs_full: PPAddress  # same layout ('10711 W EASTON RD WEST SALEM OH 44287'), kept whole
+  situs_full: PPAddress  # same layout ('100 W TEST RD WEST SALEM OH 44287'), kept whole
   land_use_code: PPClassCode   # 511
 extra_pii: [PPDeeded, PPListed, PPTaxPayer, PPTaxPayerAddress]
 value_basis: "PPLandValue / PPImprValue / PPTotalValue are present but the layer has no tax-year field, so no values or tax_year are mapped and no assessment facts are emitted. PPTaxPayer / PPTaxPayerAddress are the tax-bill addressee, not the owner, so they are not mapped. PPSaleDate / PPAmount are not mapped."

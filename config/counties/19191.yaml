@@ -5,7 +5,7 @@ state: IA
 # parcels.'), hosted feature service layer 3 'WinnParcels' (21,394 rows on 2026-12-18; data last
 # edited 2026-12-17). Owner-less layer: parcel number, property street line and city, property
 # class. No owner, mailing address or value fields.
-# location is the street line ('224 MAIN ST', or a road name only on rural parcels), filled on
+# location is the street line ('100 MAIN ST', or a road name only on rural parcels), filled on
 # 10,578 rows, with the city in city; there is no situs ZIP. The filter leaves out 50 rows whose
 # PIN is the placeholder 'RR' (railroad) or 'UNK', or empty. About 400 PINs are published on more
 # than one row (split polygons); the adapter keeps the attributes of the first.

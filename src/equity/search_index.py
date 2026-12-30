@@ -58,10 +58,10 @@ from typing import Any
 import duckdb
 import yaml
 
-from equity import bankruptcy_facts, chain_of_title, docket_events, parcel_context
+from equity import bankruptcy_facts, chain_of_title, docket_events, legal_lots, parcel_context
 from equity.matching.resolve import DEBT_KINDS, STOP
 from equity.matching.review import WORDS
-from equity.mortgage_search import county_sql
+from equity.mortgage_search import EQUITY_LABEL, POSSIBLE_VIEWS, address_macros, county_sql
 
 DEFAULT_DB = Path("data/search_index.duckdb")
 STORAGE_VERSION = "v1.5.0"
@@ -74,6 +74,11 @@ SCHEMA = """
 CREATE TABLE IF NOT EXISTS sources (
     source_id VARCHAR PRIMARY KEY, state VARCHAR, version VARCHAR NOT NULL,
     indexed_at TIMESTAMPTZ NOT NULL, rows VARCHAR);
+-- Sources taken out because their folder is gone from the lake (drop_source). An export
+-- without a source the last one had is refused unless the source is named here. states: whose
+-- matcher rows went with it (comma-separated), loaded again if the source comes back.
+CREATE TABLE IF NOT EXISTS dropped_sources (
+    source_id VARCHAR PRIMARY KEY, dropped_at TIMESTAMPTZ NOT NULL, states VARCHAR);
 CREATE TABLE IF NOT EXISTS names (
     source_id VARCHAR, party_id VARCHAR, raw_name VARCHAR, party_kind VARCHAR,
     org_form VARCHAR, name_key VARCHAR, jurisdiction VARCHAR, address_id VARCHAR,
@@ -222,6 +227,15 @@ CREATE TABLE IF NOT EXISTS instrument_facts (source_id VARCHAR, instrument_uid V
 CREATE TABLE IF NOT EXISTS tax_sale_events (source_id VARCHAR, parcel_uid VARCHAR,
     record_key VARCHAR, event VARCHAR, event_date DATE, tax_year INTEGER,
     amount DECIMAL(14,2), certificate_no VARCHAR, status_raw VARCHAR);
+-- Documents a recorder source loaded with rows that name no parcel (data_issue no_parcel_id):
+-- detail is the issue's JSON, with the address each row prints (equity.mortgage_search).
+CREATE TABLE IF NOT EXISTS untied_documents (source_id VARCHAR, detail VARCHAR);
+-- The legal descriptions of the recorders config/parcel_lots.yaml lists, and the properties each
+-- of their mortgages with no parcel could be on by its lot (equity.legal_lots.store).
+CREATE TABLE IF NOT EXISTS legal_texts (source_id VARCHAR, instrument_uid VARCHAR,
+    legal_desc_raw VARCHAR);
+CREATE TABLE IF NOT EXISTS mortgage_lots (source_id VARCHAR, instrument_uid VARCHAR,
+    parcel_uid VARCHAR, how VARCHAR, fully_read BOOLEAN);
 -- The bank, mortgage company or tax service a tax roll names for a parcel (V0061): what kind of
 -- value it is, never a recorded mortgage.
 CREATE TABLE IF NOT EXISTS lender_listings (source_id VARCHAR, parcel_uid VARCHAR,
@@ -501,8 +515,18 @@ LEFT JOIN mm USING (name_key, state);
 -- equity.mortgage_search): `partly_searched` leaves equity_est NULL, and equity_partial_est
 -- holds the value less the mortgages that were found. Delinquent property tax is its own column
 -- (tax_delinquency_listings: the parcel's listings in tax_delinquencies), never netted: the
--- listings print no amount.
+-- listings print no amount. mortgage_check answers for the one property (equity.mortgage_search
+-- "One property at a time"): searched, possible_mortgage (counted by possible_by_address,
+-- possible_by_lot and possible_by_owner, listed in v_possible_mortgages) or unknown;
+-- mortgages_anywhere counts the county's mortgages that could be on any property. It never
+-- changes equity_est.
+-- equity_checked_est is the value of a property that reads `searched` in a partly searched county
+-- and has no mortgage on record, never without equity_label (an estimate, and why).
 CREATE OR REPLACE VIEW v_parcel_equity AS
+SELECT *, CASE WHEN mortgage_search = 'partly_searched' AND mortgage_check = 'searched'
+               AND mortgages = 0 THEN value END AS equity_checked_est,
+       CASE WHEN equity_checked_est IS NOT NULL THEN '@EQUITY_LABEL@' END AS equity_label
+FROM (
 WITH covered AS (
     FROM v_mortgage_search
 ), mort AS (
@@ -531,6 +555,11 @@ WITH covered AS (
 ), dtax AS (
     SELECT parcel_uid, count(DISTINCT (source_id, certificate_no)) AS listings
     FROM tax_delinquencies GROUP BY parcel_uid
+), poss AS (
+    FROM v_possible_counts
+), known AS (
+    SELECT DISTINCT parcel_uid FROM v_parcel_known_names
+    WHERE parcel_uid IN (SELECT parcel_uid FROM v_parcel_addresses)
 )
 SELECT v.parcel_uid, v.value, v.tax_year, coalesce(s.mortgages, 0) AS mortgages,
        coalesce(s.open_mortgages, 0) AS open_mortgages, coalesce(s.open_principal, 0)
@@ -541,9 +570,17 @@ SELECT v.parcel_uid, v.value, v.tax_year, coalesce(s.mortgages, 0) AS mortgages,
        coalesce(t.listings, 0) AS tax_delinquency_listings,
        c.status AS mortgage_search,
        CASE WHEN coalesce(s.open_without_amount, 0) = 0 AND c.status = 'partly_searched'
-            THEN v.value - coalesce(s.open_principal, 0) END AS equity_partial_est
+            THEN v.value - coalesce(s.open_principal, 0) END AS equity_partial_est,
+       CASE WHEN q.parcel_uid IS NOT NULL THEN 'possible_mortgage'
+            WHEN w.placeable AND k.parcel_uid IS NOT NULL THEN 'searched'
+            ELSE 'unknown' END AS mortgage_check,
+       coalesce(q.by_address, 0) AS possible_by_address,
+       coalesce(q.by_owner, 0) AS possible_by_owner,
+       coalesce(q.by_lot, 0) AS possible_by_lot, w.anywhere AS mortgages_anywhere
 FROM val v JOIN covered c ON c.fips = left(v.parcel_uid, 5)
-LEFT JOIN mstat s USING (parcel_uid) LEFT JOIN dtax t USING (parcel_uid);
+JOIN v_mortgage_places w USING (fips)
+LEFT JOIN poss q USING (parcel_uid) LEFT JOIN known k USING (parcel_uid)
+LEFT JOIN mstat s USING (parcel_uid) LEFT JOIN dtax t USING (parcel_uid));
 -- Facts per parcel that anyone applying the written definition to the index gets
 -- (docs/definitions.md, "Parcel facts"). No row decides anything: a screen ("absentee owners
 -- who bought before 2010") is a saved search over these columns.
@@ -600,7 +637,8 @@ VIEWS = (
     "CREATE OR REPLACE VIEW v_mortgage_search AS "
     + county_sql("instruments", "instrument_parcels", "source_id, instrument_uid")
     + ";\n"
-    + VIEWS
+    + POSSIBLE_VIEWS
+    + VIEWS.replace("@EQUITY_LABEL@", EQUITY_LABEL)
 )
 VIEWS += f"CREATE OR REPLACE VIEW v_value_history AS {value_history_sql()};\n"
 
@@ -972,6 +1010,7 @@ def connect(db: Path | str = DEFAULT_DB, read_only: bool = False) -> duckdb.Duck
                 '[^A-Z0-9 ]+', ' ', 'g')), ' '), lambda w: w <> ''),
             lambda w: coalesce(MAP {{{pairs}}}[w], w)), ' ');
     """)
+    con.execute(address_macros(kind))  # an address line's parts (equity.mortgage_search)
     con.execute(f"""
         -- American Soundex (first letter + 3 digits; H and W do not separate equal codes).
         CREATE OR REPLACE {kind} sx_codes(sx_w) AS list_transform(string_split(sx_w, ''),
@@ -1118,6 +1157,16 @@ class FileSource:
         ids = sorted(p.parent.name for p in self.lake.glob("*/_counts.json"))
         return ids if only is None else [s for s in ids if s in set(only)]
 
+    def gone(self, source_id: str) -> bool:
+        """Whether the source's folder is no longer there. A folder without _counts.json is a
+        build under way, not a source removed."""
+        return self.lake.is_dir() and not (self.lake / source_id).exists()
+
+    def offloaded(self, source_id: str) -> bool:
+        """Whether its Parquet was moved to storage: what is here since is not the whole build
+        (a full build takes the marker away)."""
+        return (self.lake / source_id / "_offloaded").exists()
+
     def version(self, source_id: str) -> str:
         src = self.lake / source_id
         h = hashlib.sha256(INDEX_VERSION.encode() + (src / "_counts.json").read_bytes())
@@ -1170,7 +1219,8 @@ class RemoteSource:
 
     def sources(self, only: Iterable[str] | None = None) -> list[str]:
         """Built sources (a bundle with _counts.json). Bundles are probed in parallel with a
-        single retry: a folder without one (unfinished, or not a source) is skipped."""
+        single retry: a folder without one (unfinished, not a source, or not readable just
+        now) is skipped. Being skipped is no proof a source is gone: ask `gone`."""
         from concurrent.futures import ThreadPoolExecutor
         from dataclasses import replace
 
@@ -1194,6 +1244,12 @@ class RemoteSource:
                 self._bundles[sid] = text
                 out.append(sid)
         return out
+
+    def gone(self, source_id: str) -> bool:
+        """Whether storage lists nothing at all under the source's folder. A listing that fails
+        raises: an error is not an answer."""
+        files, dirs = self.store.list_dir(f"{source_id}/")
+        return not files and not dirs
 
     def version(self, source_id: str) -> str:
         text = self._bundles.get(source_id)
@@ -1303,6 +1359,9 @@ SUPPLEMENTS: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {
                          "case_source_id", "court_id", "case_filed_on"), ()),
     "court_land": ("rule_output", ("source_id", "row_id", "rule_id", "rule_version",
                    "subject_id", "result", "citations"), ()),
+    "untied_documents": ("data_issue", ("source_id", "detail"), ("detail",)),
+    "legal_texts": ("instrument", ("source_id", "instrument_uid", "legal_desc_raw"),
+                    ("legal_desc_raw",)),
 }  # fmt: skip
 # Lake tables rules write after a source's build (not in its _counts.json, and not part of its
 # version): their supplements load whenever the files a table reads change (Source.stamp).
@@ -1310,12 +1369,16 @@ RULE_TABLES = frozenset({"instrument_case", "judgment_lien_filing", "rule_output
 # Supplements that read only some files of their lake table (by file name).
 SUPPLEMENT_FILES: dict[str, str] = {"court_land": "court_land.parquet"}
 # Supplements read from only some sources (the rest get no rows): the listing numbers of the
-# sources config/parcel_context.yaml lists.
-SUPPLEMENT_SOURCES: dict[str, Any] = {"listing_numbers": parcel_context.numbered_source}
+# sources config/parcel_context.yaml lists, the legals of those config/parcel_lots.yaml lists.
+SUPPLEMENT_SOURCES: dict[str, Any] = {
+    "listing_numbers": parcel_context.numbered_source,
+    "legal_texts": lambda sid: sid in {x.source_id for x in legal_lots.layouts()},
+}
 # A further condition on the lake rows, used when the lake table has the column it names.
 SUPPLEMENT_WHERE: dict[str, tuple[str, str]] = {
     "parcel_points": ("valid_to", "valid_to IS NULL"),
     "court_land": ("rule_id", "rule_id LIKE 'court_land.%'"),
+    "untied_documents": ("issue_code", "issue_code = 'no_parcel_id'"),
 }
 LEGACY_SUPPLEMENTS = ("assessment_ratios", "house_prices", "bankruptcies", "tax_delinquencies",
                       "docket_entries", "parcel_links", "judgment_terms", "owner_types",
@@ -1355,6 +1418,18 @@ def index_supplements(
             tables = [t for t in SUPPLEMENTS if versions.get(t) != want_versions[t]]
         if not tables:
             continue
+        built = source.tables(sid)
+        reads = {lake for t in tables if (lake := SUPPLEMENTS[t][0]) in built}
+        away = _offloaded(source, sid)
+        # a table the build has rows of and no file here holds keeps the rows it has, and is
+        # tried again next time (its version is not noted)
+        if lost := [x for x in sorted(reads) if away or not source.files(sid, x)]:
+            log(f"{sid}: kept what the supplements had of {', '.join(lost)}: no files")
+            unread = {t for t in tables if SUPPLEMENTS[t][0] in lost}
+            tables = [t for t in tables if t not in unread]
+            want_versions = {t: v for t, v in want_versions.items() if t not in unread}
+            if before == version and not tables:
+                continue  # nothing was loaded, so nothing changed
         has = (source.tables(sid) | RULE_TABLES) & lakes
         con.execute("BEGIN TRANSACTION")
         try:
@@ -1491,8 +1566,136 @@ def _expr(sql: str, have: set[str]) -> str:
     return sql if col in have else "NULL"
 
 
+class MissingFilesError(RuntimeError):
+    """A source's build counts rows of a table that no Parquet file here holds."""
+
+
+def _offloaded(source: Any, source_id: str) -> bool:
+    ask = getattr(source, "offloaded", None)  # storage itself holds every file
+    return bool(ask and ask(source_id))
+
+
+def require_files(source: Any, source_id: str) -> None:
+    """Raise when a table this source built rows of has no file, or its Parquet was moved to
+    storage (_offloaded) and only what was written since is here: indexing it would put nothing,
+    or a part, in place of its rows."""
+    if _offloaded(source, source_id):
+        raise MissingFilesError("its files were moved to storage")
+    lost = [t for t in sorted(source.tables(source_id) & set(LAKE_TABLES))
+            if not source.files(source_id, t)]  # fmt: skip
+    if lost:
+        raise MissingFilesError(f"no files for {', '.join(lost)}")
+
+
+# Tables with a source_id that come from config, not from the lake.
+CONFIG_TABLES = ("restricted_sources", "deed_subtypes")
+
+
+def source_tables(con: duckdb.DuckDBPyConnection) -> list[str]:
+    """Every stored table with rows per source, built or derived (not locators: a drop removes
+    them all; not the registers of sources themselves)."""
+    skip = {"sources", "dropped_sources", *CONFIG_TABLES}
+    return sorted(str(r[0]) for r in con.execute(
+        "SELECT DISTINCT table_name FROM duckdb_columns() JOIN duckdb_tables() "
+        "USING (database_name, schema_name, table_name) WHERE column_name = 'source_id' "
+        "AND NOT duckdb_tables.internal AND NOT duckdb_tables.temporary").fetchall()
+        if r[0] not in skip and not str(r[0]).startswith("at_"))  # fmt: skip
+
+
+# Where a record points at an address.
+ADDRESS_COLUMNS = (("names", "address_id"), ("parcels", "situs_address_id"),
+                   ("business_addresses", "principal_address_id"),
+                   ("business_addresses", "mailing_address_id"))  # fmt: skip
+LEFTOVER_CHUNK = 10_000_000  # addresses compared at once (all of them do not fit the memory)
+
+
+def drop_source(con: duckdb.DuckDBPyConnection, source_id: str) -> dict[str, int]:
+    """Take a removed source out of every table: its rows wherever a table has a source_id,
+    then the addresses and words that only it used. Returns rows deleted per table. The leads
+    and other tables without a source_id are stored again by compact."""
+    drop_locators(con)  # rows move
+    out: dict[str, int] = {}
+
+    def delete(table: str, where: str, args: list[str] | None = None) -> None:
+        n = con.execute(f"DELETE FROM {table} WHERE {where}", args or []).fetchone()  # noqa: S608
+        if n and n[0]:
+            out[table] = int(n[0])
+
+    con.execute("BEGIN TRANSACTION")
+    try:
+        mine = " UNION ".join(f"SELECT {c} AS address_id FROM {t} WHERE source_id = $s"  # noqa: S608
+                              for t, c in ADDRESS_COLUMNS)  # fmt: skip
+        con.execute(f"CREATE OR REPLACE TEMP TABLE _gone_addresses AS {mine}", {"s": source_id})
+        words = "SELECT DISTINCT word FROM name_words WHERE source_id = ?"
+        con.execute(f"CREATE OR REPLACE TEMP TABLE _gone_words AS {words}", [source_id])
+        states: set[str] = set()  # whose matcher rows go: loaded again if the source is back
+        for t in source_tables(con):
+            if t.startswith("m_"):
+                states |= {str(s) for (s,) in con.execute(
+                    f"SELECT DISTINCT state FROM {t} WHERE source_id = ?",  # noqa: S608
+                    [source_id]).fetchall()}  # fmt: skip
+            delete(t, "source_id = ?", [source_id])
+        # those another source uses too stay
+        for held, table, col in (*(("address", t, c) for t, c in ADDRESS_COLUMNS),
+                                 ("word", "name_words", "word")):  # fmt: skip
+            mine, key = ("_gone_words", "word") if held == "word" else (
+                "_gone_addresses", "address_id")  # fmt: skip
+            con.execute(f"CREATE OR REPLACE TEMP TABLE _used AS SELECT DISTINCT {col} AS k "  # noqa: S608
+                        f"FROM {table} WHERE {col} IN (SELECT {key} FROM {mine})")  # fmt: skip
+            con.execute(f"DELETE FROM {mine} WHERE {key} IN (SELECT k FROM _used)")  # noqa: S608
+        delete("addresses", "address_id IN (SELECT address_id FROM _gone_addresses)")
+        delete("word_sounds", "word IN (SELECT word FROM _gone_words)")
+        delete("word_edits", "word IN (SELECT word FROM _gone_words)")
+        con.execute("DELETE FROM sources WHERE source_id = ?", [source_id])
+        con.execute("INSERT OR REPLACE INTO dropped_sources VALUES (?, ?, ?)",
+                    [source_id, datetime.now(UTC), ",".join(sorted(states))])  # fmt: skip
+        con.execute("COMMIT")
+    except Exception:
+        con.execute("ROLLBACK")
+        raise
+    con.execute("DROP TABLE IF EXISTS _gone_addresses")
+    con.execute("DROP TABLE IF EXISTS _gone_words")
+    con.execute("DROP TABLE IF EXISTS _used")
+    return out
+
+
+def leftovers(con: duckdb.DuckDBPyConnection) -> dict[str, dict[str, int]]:
+    """Rows of sources the index does not list, by table and source; and, under
+    "(nothing uses)", addresses and words no record points at. Reads only."""
+    out: dict[str, dict[str, int]] = {}
+    for t in source_tables(con):
+        rows = con.execute(f"""
+            SELECT source_id, count(*) FROM {t}
+            WHERE source_id NOT IN (SELECT source_id FROM sources) GROUP BY 1 ORDER BY 1
+        """).fetchall()  # noqa: S608
+        if rows:
+            out[t] = {str(s): int(n) for s, n in rows}
+    parts = 1 + _count(con, "addresses") // LEFTOVER_CHUNK
+    lost = 0
+    for i in range(parts):
+        used = " UNION ALL ".join(
+            f"SELECT {c} AS k FROM {t} WHERE hash({c}) % {parts} = {i}"  # noqa: S608
+            for t, c in ADDRESS_COLUMNS
+        )
+        row = con.execute(f"""
+            SELECT count(*) FROM (SELECT address_id FROM addresses
+                                  WHERE hash(address_id) % {parts} = {i}) a
+            ANTI JOIN ({used}) u ON u.k = a.address_id""").fetchone()  # noqa: S608
+        lost += int(row[0]) if row else 0
+    # every indexed word is in word_sounds
+    row = con.execute("SELECT count(DISTINCT word) FROM name_words").fetchone()
+    words = _count(con, "word_sounds") - (int(row[0]) if row else 0)
+    for t, n in (("addresses", lost), ("word_sounds", words)):
+        if n:
+            out[t] = {"(nothing uses)": n}
+    return out
+
+
 def index_source(con: duckdb.DuckDBPyConnection, source: Any, source_id: str) -> dict[str, int]:
-    """Replace one source's rows in every catalog table. Returns rows written per table."""
+    """Replace one source's rows in every catalog table. Returns rows written per table.
+    Raises MissingFilesError, before anything is deleted, when its build says it has rows of a
+    table and no file holds them."""
+    require_files(source, source_id)
     for t in PER_SOURCE:
         con.execute(f"DELETE FROM {t} WHERE source_id = ?", [source_id])  # noqa: S608
     counts: dict[str, int] = {}
@@ -1611,6 +1814,7 @@ NEEDED: dict[str, set[str]] = {
 def extract(source: Any, source_id: str, out: Path, remote: bool = False) -> FileSource:
     """Copy one source's needed lake columns to local Parquet under out/<source_id>/, with
     its own connection, so many sources can be fetched at once while one writer indexes."""
+    require_files(source, source_id)
     con = duckdb.connect()
     if remote:
         con.execute("LOAD httpfs")
@@ -1630,6 +1834,31 @@ def extract(source: Any, source_id: str, out: Path, remote: bool = False) -> Fil
     return FileSource(out)
 
 
+MAX_GONE = 0.02  # share of the indexed sources one build may drop (always at least 5)
+
+
+def _drop_gone(con: duckdb.DuckDBPyConnection, source: Any, missing: list[str], known: int,
+               log: Any) -> None:  # fmt: skip
+    """Drop the missing sources whose folder is confirmed gone; say why each other one stays."""
+    gone = []
+    for sid in missing:
+        try:
+            if source.gone(sid):
+                gone.append(sid)
+            else:
+                log(f"kept {sid}: still in the lake, but its build could not be read or is "
+                    "not finished")  # fmt: skip
+        except Exception as exc:  # an error is not an answer
+            log(f"kept {sid}: could not tell whether it is gone ({type(exc).__name__})")
+    if len(gone) > max(5, MAX_GONE * known):
+        log(f"dropped nothing: {len(gone)} of {known} sources look gone at once; is this the "
+            f"lake they came from? {', '.join(gone[:5])}, ...")  # fmt: skip
+        return
+    for sid in gone:
+        n = sum(drop_source(con, sid).values())
+        log(f"dropped {sid} (no longer in the lake): {n:,} rows; compact stores the leads again")
+
+
 def build(
     con: duckdb.DuckDBPyConnection,
     source: Any,
@@ -1641,8 +1870,11 @@ def build(
     scratch: Path | None = None,
     remote: bool = False,
 ) -> list[str]:
-    """Index every source whose version changed since it was last indexed. Sources that no
-    longer exist in the lake are dropped. Returns the ids (re)indexed.
+    """Index every source whose version changed since it was last indexed. A source is dropped
+    only when its folder is confirmed gone from the lake: one that could not be read, or whose
+    build is not finished, keeps its rows, and so does one whose files are missing. When more
+    than MAX_GONE of the sources look gone at once, none is dropped (it is likelier that this is
+    not the lake they came from). Returns the ids (re)indexed.
 
     With workers > 1, sources are first fetched in parallel into scratch (local Parquet of
     the needed columns, deleted once indexed) and then indexed one at a time."""
@@ -1654,22 +1886,28 @@ def build(
     ids = [s for s in available if want_states is None or _state_of(s) in want_states]
     known = dict(con.execute("SELECT source_id, version FROM sources").fetchall())
     if only is None and want_states is None:
-        for gone in sorted(set(known) - set(available)):
-            drop_locators(con)  # rows move
-            for t in PER_SOURCE:
-                con.execute(f"DELETE FROM {t} WHERE source_id = ?", [gone])  # noqa: S608
-            con.execute("DELETE FROM sources WHERE source_id = ?", [gone])
-            log(f"dropped {gone} (no longer in the lake)")
+        _drop_gone(con, source, sorted(set(known) - set(available)), len(known), log)
     todo = [(sid, v) for sid in ids
             if (v := source.version(sid)) and (force or known.get(sid) != v)]  # fmt: skip
     done: list[str] = []
-    if todo:
-        drop_locators(con)  # rows move; compact stores them again
+
+    def kept(sid: str, why: Exception) -> None:
+        log(f"kept {sid} as it was: {why}" if sid in known else f"skipped {sid}: {why}")
 
     def index(sid: str, version: str, src: Any) -> None:
+        try:
+            require_files(src, sid)
+        except MissingFilesError as exc:  # before anything is touched: the locators stay too
+            return kept(sid, exc)
+        drop_locators(con)  # rows move; compact stores them again
         con.execute("BEGIN TRANSACTION")
         try:
             counts = index_source(con, src, sid)
+            # back after a drop: the matcher rows that went with it load again
+            con.execute("DELETE FROM matcher_runs WHERE state IN (SELECT "
+                        "unnest(string_split(states, ',')) FROM dropped_sources "
+                        "WHERE source_id = ?)", [sid])  # fmt: skip
+            con.execute("DELETE FROM dropped_sources WHERE source_id = ?", [sid])
             con.execute("DELETE FROM sources WHERE source_id = ?", [sid])
             con.execute("INSERT INTO sources VALUES (?, ?, ?, ?, ?)",
                         [sid, _state_of(sid), version, datetime.now(UTC),
@@ -1696,7 +1934,12 @@ def build(
                 futures[ex.submit(extract, source, sid, tmp, remote)] = (sid, v)
             fut = next(as_completed(futures))
             sid, version = futures.pop(fut)
-            index(sid, version, fut.result())
+            try:
+                fetched = fut.result()
+            except MissingFilesError as exc:
+                kept(sid, exc)
+                continue
+            index(sid, version, fetched)
             shutil.rmtree(tmp / sid, ignore_errors=True)
     done.sort()
     return done
@@ -1772,6 +2015,7 @@ LOCATED: tuple[tuple[str, str], ...] = (
     ("business_roles", "sos_id"),
     ("businesses", "sos_id"),
     ("addresses", "street_key"),
+    ("addresses", "address_id"),  # sorted by it, but random ids: 50 of them read half the table
 )
 # An address kept as one unsplit line is found by the start of the line: a locator by its first
 # two words, over those rows only (equity.search.address_search).
@@ -1800,7 +2044,58 @@ def build_locators(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None) -
                     [table, col])  # fmt: skip
         con.execute("CHECKPOINT")
         log(f"located {table} by {col}")
+    _store_unlinked(con)
+    log("listed the sources that name someone outside their documents and cases")
     return len(LOCATED) + len(_LOCATE_SQL)
+
+
+UNLINKED = ("names", "unlinked")
+
+
+def _store_unlinked(con: duckdb.DuckDBPyConnection) -> None:
+    """at_names_unlinked: the sources with a name (governments aside) that is on none of their
+    documents and cases, so equity.opportunities does not read every name to find that out.
+    Compared a part at a time: all names at once do not fit the memory."""
+    con.execute("""
+        CREATE OR REPLACE TEMP TABLE _unlinked AS SELECT DISTINCT source_id FROM names
+        WHERE source_id NOT IN (SELECT source_id FROM instrument_parties
+                                UNION SELECT source_id FROM case_parties)""")
+    row = con.execute("SELECT count(*) FROM names").fetchone()
+    parts = 1 + (int(row[0]) if row else 0) // 30_000_000
+    for i in range(parts):
+        mine = f"hash(party_id) % {parts} = {i}"
+        con.execute(f"""
+            INSERT INTO _unlinked SELECT DISTINCT source_id FROM names n
+            WHERE {mine} AND name_flag IS DISTINCT FROM 'government'
+              AND source_id NOT IN (SELECT source_id FROM _unlinked)
+              AND NOT EXISTS (SELECT 1 FROM (SELECT source_id, party_id FROM instrument_parties
+                                             WHERE {mine}) d
+                              WHERE d.source_id = n.source_id AND d.party_id = n.party_id)
+              AND NOT EXISTS (SELECT 1 FROM (SELECT source_id, party_id FROM case_parties
+                                             WHERE {mine}) d
+                              WHERE d.source_id = n.source_id AND d.party_id = n.party_id)""")  # noqa: S608
+    con.execute("CREATE TABLE at_names_unlinked AS SELECT DISTINCT source_id FROM _unlinked")
+    con.execute(f"INSERT INTO locators SELECT ?, ?, count(*), {_PROBE} FROM names", [*UNLINKED])  # noqa: S608
+    con.execute("DROP TABLE _unlinked")
+    con.execute("CHECKPOINT")
+
+
+def _located(con: duckdb.DuckDBPyConnection, table: str, col: str) -> bool:
+    """Whether the index has this locator and it fits the table as it is."""
+    if "locators" not in _tables(con):
+        return False
+    fits = con.execute(f"""
+        SELECT probe = {_PROBE} AND rows = (SELECT count(*) FROM {table})
+        FROM locators WHERE tbl = ? AND col = ?""", [table, col]).fetchone()  # noqa: S608  # fmt: skip
+    return fits is not None and bool(fits[0])
+
+
+def unlinked_sources(con: duckdb.DuckDBPyConnection) -> set[str] | None:
+    """The sources that name someone outside their documents and cases (_store_unlinked), or
+    None when the index does not say."""
+    if not _located(con, *UNLINKED):
+        return None
+    return {str(r[0]) for r in con.execute("SELECT source_id FROM at_names_unlinked").fetchall()}
 
 
 def drop_locators(con: duckdb.DuckDBPyConnection) -> None:
@@ -1809,7 +2104,7 @@ def drop_locators(con: duckdb.DuckDBPyConnection) -> None:
         for table, col in con.execute("SELECT tbl, col FROM locators").fetchall():
             con.execute(f"DROP TABLE IF EXISTS at_{table}_{col}")
         con.execute("DROP TABLE locators")
-    for table, col in (*LOCATED, *_LOCATE_SQL):  # a build of them that was cut off
+    for table, col in (*LOCATED, *_LOCATE_SQL, UNLINKED):  # a build of them that was cut off
         con.execute(f"DROP TABLE IF EXISTS at_{table}_{col}")
 
 
@@ -1818,12 +2113,7 @@ def positions(con: duckdb.DuckDBPyConnection, table: str, col: str,
     """The rows of table whose col may be one of keys (a 32-bit hash finds them: check the
     value too), or None when the index has no locator that fits the table as it is, or it
     finds more than LOCATOR_MAX."""
-    if not keys or "locators" not in _tables(con):
-        return None
-    fits = con.execute(f"""
-        SELECT probe = {_PROBE} AND rows = (SELECT count(*) FROM {table})
-        FROM locators WHERE tbl = ? AND col = ?""", [table, col]).fetchone()  # noqa: S608  # fmt: skip
-    if fits is None or not fits[0]:
+    if not keys or not _located(con, table, col):
         return None
     hashes = con.execute("SELECT DISTINCT (hash(v) >> 32)::UINTEGER FROM unnest(?::VARCHAR[]) t(v)",
                          [keys]).fetchall()  # fmt: skip
@@ -1893,10 +2183,14 @@ WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (ever
 ), owned AS (
     SELECT DISTINCT op.lead_id, op.src, op.pid, o.parcel_uid
     FROM op JOIN owners o ON o.source_id = op.src AND o.party_id = op.pid
-), lien_o AS (  -- A lien_names_parcel: a debtor's document recorded against a parcel the
-    -- owner record holds
+), lien_o AS (  -- A lien_names_parcel: a debt the debtor owes, recorded against a parcel the
+    -- owner record holds (search.grade_pair's roles and types: a deed the debtor gave away
+    -- names the new owner)
     SELECT DISTINCT owned.lead_id, owned.src, owned.pid FROM dp
     JOIN instrument_parties ip ON ip.source_id = dp.src AND ip.party_id = dp.pid
+         AND ip.role IN ('debtor', 'borrower', 'grantor', 'defendant')
+    JOIN instruments i ON i.source_id = ip.source_id AND i.instrument_uid = ip.instrument_uid
+         AND i.doc_type IN (__DEBT__, 'MORTGAGE', 'DEED_OF_TRUST')
     JOIN instrument_parcels x ON x.source_id = ip.source_id AND x.instrument_uid = ip.instrument_uid
     JOIN owned ON owned.lead_id = dp.lead_id AND owned.parcel_uid = x.parcel_uid
 ), lien AS (
@@ -1981,6 +2275,15 @@ WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (ever
 ), addr_o AS (  -- a JR and a SR at one address are two people: conflicting suffixes never pair
     SELECT DISTINCT dn.lead_id, oaddr.src, oaddr.pid FROM dn JOIN oaddr USING (lead_id, address_id)
     WHERE dn.sfx IS NULL OR oaddr.sfx IS NULL OR dn.sfx = oaddr.sfx
+), osfx AS (
+    SELECT DISTINCT op.lead_id, name_suffix(n.raw_name) AS sfx
+    FROM op JOIN names n ON n.source_id = op.src AND n.party_id = op.pid
+), fits AS (  -- a debtor and an owner record that can be one person by their suffixes
+    SELECT DISTINCT d.lead_id FROM (SELECT DISTINCT lead_id, sfx FROM dn) d
+    JOIN osfx USING (lead_id)
+    WHERE d.sfx IS NULL OR osfx.sfx IS NULL OR d.sfx = osfx.sfx
+    UNION  -- the lists of refs stop at 20: the record that fits may be past the cut
+    SELECT lead_id FROM c WHERE len(debtor_refs) >= 20 OR len(owner_refs) >= 20
 ), addr AS (
     SELECT DISTINCT lead_id FROM addr_o
 ), ozip AS (
@@ -2074,12 +2377,16 @@ WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (ever
 )
 SELECT c.lead_id, c.state, c.debtor_name, c.name_key,
        CASE WHEN lien.lead_id IS NOT NULL OR mm.auto OR addr.lead_id IS NOT NULL THEN 'A'
-            WHEN mm.review OR zip.lead_id IS NOT NULL THEN 'B' ELSE 'C' END AS grade,
+            WHEN mm.review OR zip.lead_id IS NOT NULL THEN 'B'
+            WHEN fits.lead_id IS NULL THEN 'reject'  -- a JR's debt and a SR's parcel
+            ELSE 'C' END AS grade,
        CASE WHEN lien.lead_id IS NOT NULL THEN 'lien_names_parcel'
             WHEN mm.auto THEN 'matcher_auto'
             WHEN addr.lead_id IS NOT NULL THEN 'name_address'
             WHEN mm.review THEN 'matcher_review'
-            WHEN zip.lead_id IS NOT NULL THEN 'name_zip' ELSE 'name_only' END AS grade_rule,
+            WHEN zip.lead_id IS NOT NULL THEN 'name_zip'
+            WHEN fits.lead_id IS NULL THEN 'suffix_conflict'
+            ELSE 'name_only' END AS grade_rule,
        c.debts, c.debt_amount, coalesce(dopen.open_debts, 0) AS open_debts,
        dopen.open_debt_amount, c.doc_types, c.first_debt_on, c.last_debt_on,
        date_diff('day', c.first_debt_on, current_date) AS first_debt_age_days,
@@ -2112,7 +2419,7 @@ LEFT JOIN zip USING (lead_id) LEFT JOIN eq USING (lead_id) LEFT JOIN hv USING (l
 LEFT JOIN xfer USING (lead_id)
 LEFT JOIN bk USING (lead_id) LEFT JOIN bkname USING (lead_id) LEFT JOIN behind USING (lead_id)
 LEFT JOIN occ USING (lead_id) LEFT JOIN dopen USING (lead_id)
-LEFT JOIN gate USING (lead_id) LEFT JOIN dead USING (lead_id)
+LEFT JOIN gate USING (lead_id) LEFT JOIN dead USING (lead_id) LEFT JOIN fits USING (lead_id)
 LEFT JOIN mval USING (lead_id) LEFT JOIN graded USING (lead_id)
 ORDER BY state, grade, coalesce(equity_behind_lien, net_equity_known) DESC NULLS LAST,
          debt_amount DESC NULLS LAST
@@ -2705,6 +3012,9 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
             if table == "trust_facts":
                 build_trust_facts(con, log=print)
                 continue
+            if table == "mortgage_lots":
+                legal_lots.store(con, log=print)
+                continue
             if table == "docket_events":
                 docket_events.store(con, log=print)
                 continue
@@ -2730,6 +3040,7 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
     build_docket_fts(con)
     # The leads view, stored: computing it takes seconds, too slow for an MCP client.
     store_view(con, "debtor_owner_candidates")
+    legal_lots.store(con)  # parcel_equity reads it
     store_view(con, "parcel_equity")
     store_view(con, "parcel_facts")
     bankruptcy_facts.store(con)
@@ -2754,15 +3065,82 @@ TABLES = ("sources", *PER_SOURCE, "addresses", "word_sounds", "word_edits", "mat
           *(f"m_{t}" for t in MATCHER))  # fmt: skip
 
 
-def export(con: duckdb.DuckDBPyConnection, store: Any, work: Path, log: Any = print) -> int:
+class ExportRefusedError(RuntimeError):
+    """This index is missing what the shared one has."""
+
+
+def stored_manifest(store: Any) -> bytes | None:
+    """The shared export's manifest; None when storage lists none. An error reading it raises:
+    it does not mean there is none."""
+    if "manifest.json" not in store.list_dir(f"{SHARE_PREFIX}/")[0]:
+        return None
+    raw: bytes = store.download(f"{SHARE_PREFIX}/manifest.json")
+    return raw
+
+
+def part_key(manifest: dict[str, Any], table: str, name: str) -> str:
+    """Where a part is stored: in the export's own folder, or, for exports made before each
+    had one, directly under SHARE_PREFIX."""
+    folder = manifest.get("folder")
+    return "/".join(x for x in (SHARE_PREFIX, folder, table, name) if x)
+
+
+MAX_LOST_ROWS = 0.05  # share of a table's rows an export may have fewer than the last
+
+
+def losses(con: duckdb.DuckDBPyConnection, last: dict[str, Any]) -> list[str]:
+    """What the last export (its manifest) has and this index does not: sources not dropped on
+    purpose, tables with over MAX_LOST_ROWS fewer rows, sources left with none of their rows."""
+    now = {str(s): json.loads(r or "{}") for s, r in
+           con.execute("SELECT source_id, rows FROM sources").fetchall()}  # fmt: skip
+    # a drop from before the shared index read the source (again) says nothing about it now
+    read = last.get("indexed") or {}
+    dropped = {str(s) for s, at in con.execute(
+        "SELECT source_id, epoch(dropped_at) FROM dropped_sources").fetchall()
+        if at >= read.get(s, 0)} if "dropped_sources" in _tables(con) else set()  # fmt: skip
+    out = [f"source {s} is missing, and was not dropped" for s in
+           sorted(set(last.get("sources") or {}) - set(now) - dropped)]  # fmt: skip
+    for s, n in sorted((last.get("source_rows") or {}).items()):
+        if n and s in now and not sum(now[s].values()):
+            out.append(f"source {s} had {n:,} rows and has none")
+    have = _tables(con)
+    for t, n in sorted((last.get("rows") or {}).items()):
+        got = _count(con, t) if t in have else 0
+        if got < n * (1 - MAX_LOST_ROWS):
+            out.append(f"table {t} had {n:,} rows and has {got:,}")
+    return out
+
+
+def _count(con: duckdb.DuckDBPyConnection, table: str) -> int:
+    return int(con.execute(f"SELECT count(*) FROM {table}").fetchone()[0])  # type: ignore[index]  # noqa: S608
+
+
+def export(con: duckdb.DuckDBPyConnection, store: Any, work: Path, log: Any = print,
+           accept_losses: bool = False) -> int:  # fmt: skip
     """Upload the index to object storage as sorted Parquet parts plus a manifest, so other
-    machines can pull it instead of rebuilding. Returns the number of files uploaded."""
+    machines can pull it instead of rebuilding. Returns the number of files uploaded.
+
+    The parts go into a new folder, are listed back and compared, and only then does the
+    manifest name that folder: until then, and if this stops anywhere, a pull gets the last
+    export whole. The last export's files stay (its folder is logged; deleting it is the
+    owner's call). Raises ExportRefusedError before uploading when this index lost sources or
+    a large share of rows against the last export (`losses`), unless accept_losses."""
     import shutil
 
+    def refuse(lost: list[str]) -> None:
+        shown = "; ".join(lost[:10]) + (f"; and {len(lost) - 10} more" if len(lost) > 10 else "")
+        raise ExportRefusedError(f"not exported, the shared index has more: {shown}")
+
+    raw = stored_manifest(store)
+    last = json.loads(raw) if raw else {}
+    if not accept_losses and (lost := losses(con, last)):
+        refuse(lost)
     sort = dict(SORT_KEYS) | {"sources": "source_id", "word_sounds": "sound", "word_edits": "del"}
     shutil.rmtree(work, ignore_errors=True)
-    manifest: dict[str, Any] = {"exported_at": datetime.now(UTC).isoformat(), "tables": {}}
-    hashes: dict[str, str] = {}  # lets a pull with a part cache skip parts it already has
+    at = datetime.now(UTC)
+    folder = f"export-{at:%Y%m%dT%H%M%S%fZ}"
+    manifest: dict[str, Any] = {"exported_at": at.isoformat(), "folder": folder, "tables": {}}
+    hashes: dict[str, str] = {}  # lets a pull check each part, and skip those it already has
     sent = 0
     for t in TABLES:
         out = work / t
@@ -2771,19 +3149,44 @@ def export(con: duckdb.DuckDBPyConnection, store: Any, work: Path, log: Any = pr
         con.execute(f"COPY (SELECT * FROM {t}{order}) TO '{out}' "  # noqa: S608
                     f"(FORMAT parquet, COMPRESSION zstd, FILE_SIZE_BYTES {PART_BYTES}, "
                     "ROW_GROUP_SIZE 100000)")  # fmt: skip
-        files = sorted(p.name for p in out.glob("*.parquet"))
-        for name in files:
-            data = (out / name).read_bytes()
-            store.upload(f"{SHARE_PREFIX}/{t}/{name}", data)
-            hashes[f"{t}/{name}"] = hashlib.sha256(data).hexdigest()
+        sizes: dict[str, int] = {}
+        for part in sorted(out.glob("*.parquet")):
+            data = part.read_bytes()
+            digest = hashlib.sha256(data).hexdigest()
+            # named by its content: code from before folders looks for this name beside the old
+            # parts, finds none and stops, where data_0.parquet would load the export before
+            name = f"{part.stem}-{digest[:16]}.parquet"
+            store.upload(part_key(manifest, t, name), data)
+            hashes[f"{t}/{name}"] = digest
+            sizes[name] = len(data)
             sent += 1
-        manifest["tables"][t] = files
+        stored = store.list_dir(f"{SHARE_PREFIX}/{folder}/{t}/")[0] if sizes else {}
+        if bad := sorted(n for n, size in sizes.items() if stored.get(n) != size):
+            raise RuntimeError(f"not switched to the new export: {t}/{bad[0]} was not stored whole")
+        manifest["tables"][t] = sorted(sizes)
         shutil.rmtree(out)  # free each table's copy as soon as it is uploaded
-        log(f"exported {t}: {len(files)} parts")
+        log(f"exported {t}: {len(sizes)} parts")
     manifest["sha256"] = hashes
-    manifest["sources"] = dict(con.execute("SELECT source_id, version FROM sources").fetchall())
+    manifest["rows"] = {t: _count(con, t) for t in TABLES}
+    listed = con.execute(
+        "SELECT source_id, version, rows, epoch(indexed_at) FROM sources").fetchall()  # fmt: skip
+    manifest["sources"] = {s: v for s, v, _, _ in listed}
+    manifest["source_rows"] = {s: sum(json.loads(r or "{}").values()) for s, _, r, _ in listed}
+    manifest["indexed"] = {s: at for s, _, _, at in listed}
+    if "dropped_sources" in _tables(con):
+        manifest["dropped"] = {s: str(d) for s, d in con.execute(
+            "SELECT source_id, dropped_at FROM dropped_sources").fetchall()}  # fmt: skip
+        manifest["dropped_states"] = {s: st for s, st in con.execute(
+            "SELECT source_id, states FROM dropped_sources").fetchall()}  # fmt: skip
+    # another machine may have finished an export during this one: never replace it with less
+    if (now := stored_manifest(store)) != raw:
+        last = json.loads(now) if now else {}
+        if lost := losses(con, last):
+            refuse(lost)
     store.upload(f"{SHARE_PREFIX}/manifest.json",
                  json.dumps(manifest, indent=1, sort_keys=True).encode())  # fmt: skip
+    if last:
+        log(f"the last export is still stored under {part_key(last, '', '') or SHARE_PREFIX}")
     shutil.rmtree(work, ignore_errors=True)
     return sent + 1
 
@@ -2808,6 +3211,12 @@ def add_missing_columns(con: duckdb.DuckDBPyConnection, table: str,
 def manifest_path(db: Path) -> Path:
     """Where pull keeps the manifest of the export it loaded, next to the index file."""
     return db.with_suffix(".manifest.json")
+
+
+def unshared_path(db: Path) -> Path:
+    """Exists while the index at db holds changes refresh has not exported: "compact" until its
+    stored tables are up to date, then "export"."""
+    return db.with_suffix(".unshared")
 
 
 def _sha256(path: Path) -> str:
@@ -2891,9 +3300,17 @@ def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None 
     def fetch(t: str, name: str, home: Path) -> bool:
         """Download one part unless a whole copy is here. True when it was downloaded."""
         part, want = home / name, hashes.get(f"{t}/{name}")
+        plain = home / f"{name.split('-')[0]}.parquet"  # a cache from before parts named by hash
+        if want and not part.exists() and plain.exists() and _sha256(plain) == want:
+            plain.replace(part)
         if part.exists() and (_sha256(part) == want if want else cache is None):
             return False  # without a cache, work holds only this export's finished parts
-        data = store.download(f"{SHARE_PREFIX}/{t}/{name}")
+        data = store.download(part_key(manifest, t, name))
+        if want and hashlib.sha256(data).hexdigest() != want:
+            log(f"{t}/{name} did not arrive whole; downloading it again")
+            data = store.download(part_key(manifest, t, name))
+            if hashlib.sha256(data).hexdigest() != want:
+                raise ValueError(f"{t}/{name} is not the part the export's manifest names")
         half = part.with_suffix(".half")
         half.write_bytes(data)
         half.replace(part)
@@ -2918,6 +3335,10 @@ def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None 
         if files:
             con.execute(f"INSERT INTO {t} BY NAME SELECT * FROM read_parquet(?)",  # noqa: S608
                         [paths])  # fmt: skip
+        said = (manifest.get("rows") or {}).get(t)
+        if said is not None and (got := _count(con, t)) != said:
+            con.execute("ROLLBACK")
+            raise ValueError(f"{t}: {got:,} rows loaded, {said:,} exported")
         con.execute("INSERT INTO _pull_state VALUES (?)", [f"table {t}"])
         con.execute("COMMIT")
         con.execute("CHECKPOINT")
@@ -2931,8 +3352,12 @@ def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None 
         f"{fetched} parts downloaded")  # fmt: skip
     n = int(con.execute("SELECT count(*) FROM sources").fetchone()[0])  # type: ignore[index]
     shutil.rmtree(work, ignore_errors=True)
+    for sid, when in (manifest.get("dropped") or {}).items():
+        con.execute("INSERT OR REPLACE INTO dropped_sources VALUES (?, ?, ?)",
+                    [sid, when, (manifest.get("dropped_states") or {}).get(sid)])  # fmt: skip
     chain_of_title.sync_subtypes(con)
     steps: list[tuple[str, Any]] = [
+        ("legal_lots", partial(legal_lots.store, con, log)),  # parcel_equity reads it
         *((t, partial(store_view, con, t, log, resume=True)) for t in STORED_VIEWS),
         ("bankruptcy_facts", partial(bankruptcy_facts.store, con, log)),
         ("docket_events", partial(docket_events.store, con, log)),
@@ -2955,6 +3380,7 @@ def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None 
     con.close()
     tmp.replace(db)
     mark.write_bytes(raw)
+    unshared_path(db).unlink(missing_ok=True)  # the changes went with the index replaced
     shutil.rmtree(work, ignore_errors=True)
     return n
 
@@ -2971,7 +3397,8 @@ def refresh(
     """The unattended cycle: pull the shared index if there is no local one, build from the
     bucket (changed sources, matcher output, supplements, then the watchlist), and when
     anything changed, compact and export. Stops before a step if free disk is under
-    min_free_gb. Returns 0, or 1 if it stopped."""
+    min_free_gb. Changes an earlier run did not get to export (refused, or cut off) are tried
+    again (unshared_path). Returns 0, or 1 if it stopped or the export was refused."""
     import shutil
 
     from equity import watch
@@ -2991,39 +3418,50 @@ def refresh(
     if not db.exists() and share is not None:
         if not room("pull"):
             return 1
-        try:
+        if stored_manifest(share) is None:
+            log("no shared index to pull; building from scratch")
+        else:  # a pull that fails stops here: an index built in its place would lack sources
             log(f"pulled {pull(share, db, Path('data/work/search_index_pull'), log)} sources")
-        except Exception as exc:  # no shared export yet: build from scratch instead
-            log(f"no shared index to pull ({type(exc).__name__}); building from scratch")
     if not room("build"):
         return 1
     con = connect(db)
     remote = source is None
+    owed = unshared_path(db)
+    left = owed.read_text().strip() if owed.exists() else ""
     try:
         if remote:
             con.execute("LOAD httpfs")
             source = RemoteSource(store)
+        known = {r[0] for r in con.execute("SELECT source_id FROM sources").fetchall()}
         done = build(con, source, workers=workers, remote=remote, log=log)
+        dropped = known - {r[0] for r in con.execute("SELECT source_id FROM sources").fetchall()}
         states = index_matcher(con, source, log=log)
         supplements = index_supplements(con, source, log=log)
         watch.run(db, watch.WATCHLIST, watch.OUT, log=log, con=con)
-        changed = bool(done or states or supplements)
+        changed = bool(done or dropped or states or supplements)
         log(f"{len(done)} sources, {len(states)} matcher states, "
             f"{len(supplements)} supplement sources changed")  # fmt: skip
-        if changed:
+        if changed or left == "compact":
+            owed.write_text("compact")
             if not room("compact"):
                 return 1
             compact(con)
+            left = "export"
+            owed.write_text(left)
     finally:
         con.close()
-    if changed and share is not None:
+    if left and share is not None:
         ro = connect(db, read_only=True)
         try:
             log(f"exported {export(ro, share, db.parent / 'search_index_export', log)} files")
+        except ExportRefusedError as exc:
+            log(str(exc))
+            return 1
         finally:
             ro.close()
         # db is now the stored export: a later pull here need not download it again
         manifest_path(db).write_bytes(share.download(f"{SHARE_PREFIX}/manifest.json"))
+        owed.unlink()
     return 0
 
 
@@ -3051,9 +3489,11 @@ def copy_index(src: Any, dst: Any, log: Any = print) -> int:
     n = 0
     for t, files in manifest["tables"].items():
         for name in files:
-            data = src.download(f"{SHARE_PREFIX}/{t}/{name}")
-            dst.upload(f"{SHARE_PREFIX}/{t}/{name}", data)
-            hashes[f"{t}/{name}"] = hashlib.sha256(data).hexdigest()
+            data = src.download(part_key(manifest, t, name))
+            got = hashlib.sha256(data).hexdigest()
+            if hashes.setdefault(f"{t}/{name}", got) != got:
+                raise ValueError(f"{t}/{name} is not the part the export's manifest names")
+            dst.upload(part_key(manifest, t, name), data)
             n += 1
         log(f"copied {t}: {len(files)} parts")
     manifest["sha256"] = hashes
@@ -3083,7 +3523,10 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     c = sub.add_parser("compact")
     c.add_argument("--only", nargs="*", help="re-sort just these tables")
     sub.add_parser("status")
-    sub.add_parser("export", help="upload the index to object storage (for other machines)")
+    sub.add_parser("leftovers", help="list rows of sources the index no longer has")
+    e = sub.add_parser("export", help="upload the index to object storage (for other machines)")
+    e.add_argument("--accept-losses", action="store_true", help="export even though the shared "
+                   "index has sources or rows this one lacks (the owner's call)")  # fmt: skip
     sub.add_parser("copy-index", help="copy the export from the Supabase lake bucket to the "
                    "store config/index_store.yaml names (once, when moving it)")  # fmt: skip
     p = sub.add_parser("pull", help="replace the local index with the exported one "
@@ -3105,7 +3548,7 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
                  force=args.force)  # fmt: skip
         print(f"pulled {n} sources into {args.db}")
         return 0
-    con = connect(args.db, read_only=args.cmd in ("status", "export"))
+    con = connect(args.db, read_only=args.cmd in ("status", "export", "leftovers"))
     if args.cmd == "build":
         if args.remote:
             con.execute("LOAD httpfs")
@@ -3123,10 +3566,16 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
         watch.run(args.db, watch.WATCHLIST, watch.OUT, con=con)
     elif args.cmd == "compact":
         compact(con, args.only)
+    elif args.cmd == "leftovers":
+        left = leftovers(con)
+        print(json.dumps(left, indent=1) if left else "no leftovers")
     elif args.cmd == "export":
         store = _index_store()
-        print(f"uploaded {export(con, store, Path('data/work/search_index_export'))} files")
+        n = export(con, store, Path("data/work/search_index_export"),
+                   accept_losses=args.accept_losses)  # fmt: skip
+        print(f"uploaded {n} files")
         manifest_path(args.db).write_bytes(store.download(f"{SHARE_PREFIX}/manifest.json"))
+        unshared_path(args.db).unlink(missing_ok=True)
     print(status(con))
     return 0
 

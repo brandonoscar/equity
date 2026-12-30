@@ -11,7 +11,7 @@ min_interval_s: 1.0
 county: {constant: "045"}
 fields:
   parcel_id: PARCELID    # '01001920003000'; LPARCEL is the dashed form '010-019-200-030-00'
-  owner1: OWNERNME1      # 'PATRICK, DOUGLAS R / SUSAN E'
+  owner1: OWNERNME1      # 'TESTOWNER, BOB R / ANN E'
   owner2: OWNERNME2      # filled on 1,278 rows: a co-owner or trust on the sampled rows
   situs_full: SITEADDRESS   # 'W ST JOE HWY, VERMONTVILLE, MI 49096'
   land_use_code: CLASSCD

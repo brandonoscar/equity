@@ -1138,7 +1138,7 @@ SELECT d.instrument_uid AS claim_uid,
        any_value(f.legal_form) AS legal_form,
        coalesce(any_value(f.legal_form), '') NOT IN ({signal_forms}) AS is_claim,
        min(d.recorded_on) AS claim_on, any_value(d.principal_amount) AS amount,
-       bool_or(d.released) AS released,
+       bool_or(d.released) AS released, NULL::VARCHAR AS payoffs,  -- equity.matching.payoffs
        list(DISTINCT d.party_id ORDER BY d.party_id)
            FILTER (WHERE NOT starts_with(d.party_id, 'owner-of:')) AS debtor_party_ids,
        list(DISTINCT po.person_id ORDER BY po.person_id)
@@ -1892,6 +1892,9 @@ def match(
           AND c.parcel_uid = matches.parcel_uid AND matches.decision = 'review'
           AND coalesce(matches.owner_name_variant, '') NOT IN ('trust', 'estate')
           AND coalesce(matches.debtor_name_variant, '') NOT IN ('trust', 'estate');
+        -- Last, so no evidence lifts them: debts of a list that never says which were paid.
+        UPDATE matches SET decision = 'review', corroborated_by = NULL
+        WHERE debtor_party_id IN ({review_only_debtors()});
         CREATE TEMP TABLE parcel_value AS
         SELECT parcel_uid, arg_max(coalesce(appraised_total, assessed_value), tax_year) AS value
         FROM o_assess GROUP BY parcel_uid;
@@ -2103,6 +2106,7 @@ def run(
         graph,
         holders,
         lien_status,
+        payoffs,
         review,
         transfers,
     )
@@ -2111,6 +2115,9 @@ def run(
                   writ_sources, debtor_doc_types, record_owner_sources,
                   out_of_state, link_sources)  # fmt: skip
     match(con, street_town, parcel_on_lien, bool(court_sources))
+    with step(con, "payoffs"):
+        payoffs.label(con, lake, sorted({*debtor_sources, *(court_sources or []),
+                                         *(writ_sources or [])}))  # fmt: skip
     out.mkdir(parents=True, exist_ok=True)
     spooled = tempfile.TemporaryDirectory(dir=out, prefix=".spool-")
     folder = Path(spooled.name)
@@ -2200,6 +2207,7 @@ def run(
             con.execute(f"COPY {table} TO '{path.as_posix()}' "
                         "(FORMAT PARQUET, COMPRESSION ZSTD)")  # fmt: skip
     result = summary(con)
+    result["payoffs_not_checked"] = payoffs.summary(con)
     result["review"] = review.summary(con)
     result["decisions"] = decisions.append_log(con, out)
     if registry_sources:
@@ -2367,8 +2375,29 @@ DOCKET_NAME_SOURCES = ["us.courtlistener.dockets"]
 # run matches the ones in its owners' counties, with the IDB dockets' full names.
 FEDERAL_COURTS = [*IDB_COURTS, "us.epa.echo.judicial_cases", *DOCKET_NAME_SOURCES]
 # National debt lists every run reads as debtors (they link only where a debtor matches one
-# of the run's owners): SBA 7(a)/504 and PPP loans charged off.
-FEDERAL_DEBTS = ["us.sba.chargeoffs", "us.sba.ppp_chargeoffs"]
+# of the run's owners): SBA 7(a)/504 and PPP loans charged off, mine safety penalties past due
+# (unpaid by definition, with the mine's county) and EPA penalty and cost recovery orders (the
+# list does not say which were paid).
+FEDERAL_DEBTS = [
+    "us.sba.chargeoffs",
+    "us.sba.ppp_chargeoffs",
+    "us.dol.msha_assessed_penalties",
+    "us.epa.echo.administrative_orders",
+]
+# Debt lists that never say which debts were paid: their matches stay 'review' whatever the
+# evidence, directly or through a company. EPA's penalty orders go back to 1978 (owner's ruling,
+# 2026-12-29: in review until we know which were paid).
+REVIEW_ONLY_DEBTS = ["us.epa.echo.administrative_orders"]
+
+
+def review_only_debtors() -> str:
+    """SQL: the debtor parties of the lists in REVIEW_ONLY_DEBTS."""
+    return (
+        "SELECT party_id FROM debtors WHERE source_id IN "  # noqa: S608 - fixed source ids
+        f"({', '.join(_q(s) for s in REVIEW_ONLY_DEBTS)})"
+    )
+
+
 STATES: dict[str, dict[str, Any]] = {
     "NY": {
         "debtors": ["ny.nyc.acris.personal", "ny.nyc.evictions", "ny.nyc.hpd_hwo_charges",
@@ -3844,11 +3873,58 @@ STATES["OH-COUNTIES"]["debtors"] += [
 ]
 
 
+MATCH_SOURCES = CONFIG_DIR / "match_sources"
+
+
+def add_match_sources(states: dict[str, dict[str, Any]], folder: Path = MATCH_SOURCES) -> None:
+    """Add the debtor, court and owner sources of config/match_sources/ to `states`, one file per
+    run (the format is in that folder's README). A mistake in a file raises ValueError."""
+    for key in ("debtors", "courts", "owners"):
+        for path in sorted((folder / key).glob("*.y*ml")):
+            where, run_name = f"{key}/{path.name}", path.stem
+            if run_name not in states:
+                raise ValueError(f"{where}: {run_name} is not a run in STATES")
+            spec = states[run_name]
+            data = yaml.safe_load(path.read_text())
+            if not isinstance(data, dict) or set(data) != {"sources"} or not data["sources"]:
+                raise ValueError(f"{where}: wants one key, sources, that is not empty")
+            sources = data["sources"]
+            right_kind = isinstance(sources, dict if key == "debtors" else list)
+            if not right_kind:
+                raise ValueError(f"{where}: sources is not the kind of list the README shows")
+            names = list(sources)
+            twice = sorted({n for n in names if names.count(n) > 1 or n in (spec.get(key) or [])})
+            if twice:
+                raise ValueError(f"{where}: already read by {run_name}: {', '.join(twice)}")
+            spec[key] = [*(spec.get(key) or []), *names]
+            if key != "debtors":
+                continue
+            limits = spec.get("debtor_doc_types") or {}
+            if not isinstance(limits, dict):
+                raise ValueError(f"{where}: {run_name} limits all its sources to one list")
+            limits = dict(limits)
+            for name, types in sources.items():
+                if types == "all":
+                    continue
+                if not isinstance(types, list) or not types:
+                    raise ValueError(f"{where}: {name} wants a list of doc types, or all")
+                limits[name] = types
+            if limits:
+                spec["debtor_doc_types"] = limits
+            # Read for nothing but their debts, so the run gets them cut down to those.
+            spec["debts_only"] = [n for n, types in sources.items() if types != "all"]
+
+
+add_match_sources(STATES)
+
+
 # Every lake table a state's match reads (for pulling just these onto a fresh machine).
 TABLES_READ = ("address", "party", "instrument", "instrument_party", "instrument_ref",
                "instrument_parcel", "owner_snapshot", "parcel", "parcel_assessment",
                "parcel_link", "business", "business_role", "judgment", "judgment_event",
-               "case_party", "court_case", "docket_entry", "party_identifier")  # fmt: skip
+               "case_party", "court_case", "docket_entry", "party_identifier",
+               "judgment_detail", "claim_holder", "judgment_lien_filing", "clock_event",
+               "title_vesting", "record_coverage", "instrument_case")  # fmt: skip
 
 
 # Lists that name the people behind businesses nationwide (carrier officers, NPI authorized
@@ -3859,13 +3935,19 @@ TABLES_READ = ("address", "party", "instrument", "instrument_party", "instrument
 # boards, as extra registries filtered to the run's state; they are optional: a run never
 # fails for want of them (missing_sources leaves them out), and --list-sources names them
 # under "optional_sources" so a loader can pull them.
-NATIONAL_REGISTRIES = ["us.cms.nppes", "us.dol.msha_mines", "us.fcc.uls_amateur",
+#
+# us.irs.ptin_holders is searched but not read here: its trade names are mostly the firm that
+# employs the preparer, so it says where a person works, not what they own.
+NATIONAL_REGISTRIES = ["us.cms.nppes", "us.dol.form5500", "us.dol.msha_mines",
+                       "us.epa.frs.owners_operators", "us.fcc.uls_amateur",
                        "us.fcc.uls_gmrs", "us.fcc.uls_land_mobile_broadcast",
                        "us.fcc.uls_land_mobile_commercial", "us.fcc.uls_land_mobile_private",
                        "us.fmcsa.carrier_census", "us.irs.990_officers", "us.sec.form_d",
                        "us.sec.iapd_advisers", "us.sec.insiders",
                        "us.senate.lda_registrants", "us.uspto.patent_assignments",
                        "us.uspto.trademark_assignments", "us.uspto.trademark_owners"]  # fmt: skip
+# Single-state lists of the people behind businesses that are not license configs.
+STATE_REGISTRIES = {"TX": ["tx.rrc.p5_organizations"]}
 
 
 def run_state(state: str) -> str:
@@ -3879,7 +3961,7 @@ def optional_registries(state: str) -> list[str]:
 
     prefix = run_state(state).lower() + "."
     boards = {a.source_id for a in all_license_adapters() if a.source_id.startswith(prefix)}
-    return sorted(set(NATIONAL_REGISTRIES) | boards)
+    return sorted({*NATIONAL_REGISTRIES, *STATE_REGISTRIES.get(run_state(state), []), *boards})
 
 
 def bankruptcy_sources(state: str) -> list[str]:
@@ -3890,21 +3972,29 @@ def bankruptcy_sources(state: str) -> list[str]:
 
 
 def state_sources(state: str) -> list[str]:
-    """Every source a state's match reads: debtors, owners, mortgages, links, registries."""
+    """Every source a state's match reads: debtors, courts, owners, mortgages, links, registries."""
     spec = STATES[state]
-    keys = ("debtors", "owners", "mortgages", "links", "registries", "deeds", "record_owners")
+    keys = ("debtors", "courts", "writs", "owners", "mortgages", "links", "registries", "deeds",
+            "record_owners")  # fmt: skip
     return sorted({s for k in keys for s in spec.get(k) or []} | set(bankruptcy_sources(state))
                   | set(FEDERAL_DEBTS))  # fmt: skip
+
+
+def debts_only(state: str) -> dict[str, list[str]]:
+    """The run's sources to cut down to their debts first ({source: doc types}): those of
+    config/match_sources/debtors that the run does not also read for deeds or mortgages."""
+    spec = STATES[state]
+    others = {s for k in ("deeds", "mortgages", "record_owners", "owners", "links", "courts")
+              for s in spec.get(k) or []}  # fmt: skip
+    return {s: spec["debtor_doc_types"][s] for s in spec.get("debts_only") or []
+            if s not in others}  # fmt: skip
 
 
 def missing_sources(state: str, lake: Path = LAKE) -> list[str]:
     """The sources a state's run reads that have no Parquet in the lake, or whose build has not
     finished (Parquet but no _counts.json, as a killed build leaves it). A run reads a missing
     source as empty or partial, so its counts drop without an error; the summary names them."""
-    spec = STATES[state]
-    wanted = sorted(set(state_sources(state)) | set(spec.get("courts") or [])
-                    | set(spec.get("writs") or []))  # fmt: skip
-    return [s for s in wanted if not any((lake / s).glob("*/*.parquet"))
+    return [s for s in state_sources(state) if not any((lake / s).glob("*/*.parquet"))
             or not (lake / s / "_counts.json").exists()]  # fmt: skip
 
 
@@ -3943,19 +4033,22 @@ def main(argv: list[str] | None = None) -> int:
         if args.require_all:
             return 2
     spec = STATES[args.state]
-    result = run(args.lake, args.out / args.state.lower(), [*spec["debtors"], *FEDERAL_DEBTS],
-                 spec["owners"],
-                 spec.get("mortgages"), spec.get("links"),
-                 bool(spec.get("street_town")), bool(spec.get("parcel_on_lien")),
-                 spec.get("courts"), spec.get("writs"),
-                 [*(spec.get("registries") or []), *optional_registries(args.state)],
-                 spec.get("debtor_doc_types"), bankruptcy_sources(args.state),
-                 spec.get("deeds"),
-                 [*(spec.get("deeds") or []), *(spec.get("record_owners") or []),
-                  *(spec.get("mortgages") or [])],
-                 state_fips(run_state(args.state)),
-                 (args.out / "_national" / "out_of_state_owners.parquet",
-                  run_state(args.state)))  # fmt: skip
+    from equity.matching.debts_only import trimmed_lake
+
+    with trimmed_lake(args.lake, debts_only(args.state), args.out / args.state.lower()) as lake:
+        result = run(lake, args.out / args.state.lower(), [*spec["debtors"], *FEDERAL_DEBTS],
+                     spec["owners"],
+                     spec.get("mortgages"), spec.get("links"),
+                     bool(spec.get("street_town")), bool(spec.get("parcel_on_lien")),
+                     spec.get("courts"), spec.get("writs"),
+                     [*(spec.get("registries") or []), *optional_registries(args.state)],
+                     spec.get("debtor_doc_types"), bankruptcy_sources(args.state),
+                     spec.get("deeds"),
+                     [*(spec.get("deeds") or []), *(spec.get("record_owners") or []),
+                      *(spec.get("mortgages") or [])],
+                     state_fips(run_state(args.state)),
+                     (args.out / "_national" / "out_of_state_owners.parquet",
+                      run_state(args.state)))  # fmt: skip
     result["missing_sources"] = missing
     summary = args.out / args.state.lower() / "summary.json"
     summary.write_text(json.dumps(result, indent=2, default=str))

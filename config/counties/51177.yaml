@@ -12,7 +12,7 @@ min_interval_s: 1.0
 county: {constant: "177"}
 fields:
   parcel_id: GPIN        # '7279-37-0544'; MAP_Pin '10-1-A' is the tax map number
-  owner1: OwnerSearch    # all owners on one line ('John C Forbes & Janet F VanVickle')
+  owner1: OwnerSearch    # all owners on one line ('Bob C Testowner & Ann F Testroe')
   mail_line1: MAILADDRESS
   mail_city: CITY
   mail_state: STATE

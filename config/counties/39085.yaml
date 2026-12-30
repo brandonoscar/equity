@@ -13,11 +13,11 @@ county: {constant: "085"}
 fields:
   parcel_id: PIN         # '27-B-057-A-00-022-0'; PIN_NODASH is the unpunctuated form
   owner1: A_OWNER_NAME
-  mail_line1: G_O_FLADDRESS  # owner address street ('4703 ORCHARD RD')
+  mail_line1: G_O_FLADDRESS  # owner address street ('100 TEST RD')
   mail_city: A_O_CITY
   mail_state: A_O_STATE
   mail_zip: A_O_ZIPCODE
-  situs_line1: G_FULLADDRESS # '38579 BEACHVIEW RD'
+  situs_line1: G_FULLADDRESS # '100 TEST RD'
   situs_city: A_USPS_CITY
   situs_state: A_STATE
   situs_zip: A_ZIPCODE

@@ -64,6 +64,15 @@ def test_index_searches_check_their_params_and_tables(tmp_path: Path) -> None:
     assert searches.run_search(spec, "OH", tmp_path)["skipped"].startswith("over the search")
 
 
+def test_no_index_search_reads_every_documents_parcels_for_a_few(tmp_path: Path) -> None:
+    """A subquery that lists parcels per row is run by DuckDB over the whole table first: at
+    full size (68M rows) it fills the disk. The searches join a list of their own rows instead."""
+    for f in sorted(searches.SEARCH_DIR.glob("*.yaml")):
+        spec = searches.load(f)
+        if searches.over(spec) == "index":
+            assert "(SELECT list(" not in " ".join(spec["sql"].split()), f.name
+
+
 def test_the_claim_package_lists_mortgages_between_recordings(tmp_path: Path) -> None:
     db = _world(tmp_path, "stack_mortgage_between_judgment_recordings")
     from equity.search_index import connect

@@ -15,7 +15,7 @@ fields:
   parcel_id: SDE.IT_Parcels.ACCTID       # '1904034759' (SDAT ACCTID: county 19 + district + account)
   owner1: SDE.IT_SDAT.ownersname1
   owner2: SDE.IT_SDAT.ownersname2
-  mail_line1: SDE.IT_SDAT.Address1       # often a care-of line ('C/O MARK MUDD')
+  mail_line1: SDE.IT_SDAT.Address1       # often a care-of line ('C/O BOB TESTOWNER')
   mail_line2: SDE.IT_SDAT.Address2       # 'PO BOX 310'
   mail_city: SDE.IT_SDAT.city
   mail_state: SDE.IT_SDAT.state

@@ -47,3 +47,29 @@ def test_spellings_meet(a: str, b: str) -> None:
 def test_distinct_suffixes_stay_distinct() -> None:
     assert _norm("100 MEADOWS LN") != _norm("100 MEADOW LN")
     assert _norm("5 OAK CT") != _norm("5 OAK CIR")
+
+
+@pytest.mark.parametrize(
+    "line",
+    ["Unknown", "ADDRESS UNKNOWN", "UNKNOWN ADDRESS, NO FORWARDING", "NO ADDRESS", "No St Address",
+     "GENERAL DELIVERY", "P.O. BOX", "0 PO BOX", "N/A", "NONE", "RETURNED MAIL", "NOT ON FILE",
+     "BAD ADDRESS - RETURNED MAIL", "NOT DELIVERABLE AS ADDRESSED", "HOMELESS", "TBD", "0000"],
+)  # fmt: skip
+def test_a_line_that_says_there_is_no_address_is_no_street(line: str) -> None:
+    assert _norm(line) == ""
+
+
+@pytest.mark.parametrize(
+    ("line", "street"),
+    [
+        ("800 TEST ST MOVED LEFT NO ADDRESS", "800 TEST ST MOVED LEFT NO ADDRESS"),
+        ("12 UNKNOWN RD", "12 UNKNOWN RD"),
+        ("PO BOX 12", "PO BOX 12"),
+        ("PO BOX A", "PO BOX A"),
+        ("MAIN STREET", "MAIN ST"),
+        ("5 NONE SUCH LANE", "5 NONE SUCH LN"),
+        ("GENERAL DELIVERY 40", "GENERAL DELIVERY 40"),
+    ],
+)
+def test_a_line_with_a_number_or_a_street_name_stays_a_street(line: str, street: str) -> None:
+    assert _norm(line) == street

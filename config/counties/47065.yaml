@@ -16,7 +16,7 @@ fields:
   parcel_id: GISLINK     # '033159P A 00600' (spaces removed by the adapter), as tn.statewide.parcels
   owner1: OWNERNAME1
   owner2: OWNERNAME2     # filled on 26,032 rows: a co-owner, sometimes an 'ATTN' line or name continuation
-  mail_line1: MASTNAME   # the whole mailing street ('989 CHARLOTTE AVE'); MASTNUM/MADIRPFX/MATYPESFX are empty
+  mail_line1: MASTNAME   # the whole mailing street ('100 TEST AVE'); MASTNUM/MADIRPFX/MATYPESFX are empty
   mail_line2: MALINE2
   mail_city: MACITY
   mail_state: MASTATE

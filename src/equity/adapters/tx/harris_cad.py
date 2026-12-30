@@ -80,7 +80,7 @@ def pick(rows: Iterable[Mapping[str, str]], cols: Sequence[str]) -> Iterator[lis
 def owner_names(lines: Sequence[Mapping[str, str]]) -> list[str]:
     """Owner names from an account's owner lines in ln_num order. HCAD wraps a long name onto
     the next line with no ownership share of its own ('RIVERSTONE RANCH AT CLEAR CREEK' +
-    'HOMEOWNERS ASSOCIATION INC', 'MICHAEL TRAN & JULIE T TRAN' + 'REVOCABLE LIVING TRUST'):
+    'HOMEOWNERS ASSOCIATION INC', 'BOB TESTOWNER & ANN T TESTOWNER' + 'REVOCABLE LIVING TRUST'):
     a zero-share line that starts with a word no owner name starts with (CONTINUES) is joined
     to the line before it. A zero-share line that is a public agency's tract or parcel label
     ('TRACT 13 (WILL CLAY PKWY)', 'PARCEL 59 (US 59 N)') names nobody and is dropped. Every

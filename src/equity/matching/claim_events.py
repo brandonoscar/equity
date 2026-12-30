@@ -32,8 +32,11 @@ From each table:
                           (config/claim_citations.yaml: which sources, which patterns, and
                           which doc types release or assign what they cite); the cited record
                           must be in the loaded data and recorded on or before the citing one
-    doc_type_raw          a lien list's row marked '(satisfied)' (equity.adapters.liens) ->
-                          released, no date
+    doc_type_raw          a lien list's row marked with a status (equity.debt_status: '(satisfied)'
+                          for paid, '(vacated)', '(released)', '(dismissed)', '(written off)')
+                          -> released, no date, when the status closes a debt; dismissed and
+                          written off are kept only as statements unless the owner's setting
+                          closes them
 
 Nothing here says a claim is still owed: a claim with no statement may simply have one that
 is not loaded.
@@ -48,6 +51,8 @@ what the record says (reason), not only its kind:
                                    citation)
              partial_satisfaction  paid in part, with its amount where the record prints one:
                                    the judgment stands (kind NULL: not in `out`)
+             dismissed, written_off  a lien list's printed status (equity.debt_status): not
+                                   paid; ends the claim only under the owner's setting
              assigned, renewed, revived
     amount   the amount the statement prints (a partial satisfaction's), else NULL
     source_id, cite   the source and the stored row ('table:row_id') it was read from
@@ -65,6 +70,7 @@ from typing import Any
 
 import duckdb
 
+from equity import debt_status
 from equity.config import _load
 
 CONFIG = "claim_citations.yaml"
@@ -255,6 +261,7 @@ def build(
 
     srcs = sorted(set(sources))
     p = out + "_"
+    debt_status.install(con)
     _view(con, p + "event", lake, srcs, "judgment_event", EVENT_COLS)
     paper_events(con, p + "paper", lake, srcs)
     _view(con, p + "filing", lake, srcs, "judgment_lien_filing", FILING_COLS)
@@ -299,9 +306,11 @@ def build(
                    NULL, NULL, NULL
             FROM {p}cite c JOIN (VALUES {rf}) k(v, kind, reason) ON k.v = c.ref_type
             UNION ALL
-            SELECT DISTINCT instrument_uid, 'released', 'satisfied', 'recorded', NULL::DATE,
-                   'doc_type_raw', NULL, NULL, source_id, 'instrument:' || row_id
-            FROM {p}inst WHERE coalesce(doc_type_raw, '') LIKE '%(satisfied)'
+            SELECT DISTINCT instrument_uid,  -- the record's status mark (equity.debt_status)
+                   CASE WHEN status_closed(debt_status(doc_type_raw)) THEN 'released' END,
+                   replace(debt_status(doc_type_raw), 'paid', 'satisfied'), 'recorded',
+                   NULL::DATE, 'doc_type_raw', NULL, NULL, source_id, 'instrument:' || row_id
+            FROM {p}inst WHERE debt_status(doc_type_raw) <> 'open'
         ) WHERE uid IS NOT NULL
     """)  # noqa: S608
     con.execute(f"""
@@ -340,16 +349,24 @@ FROM {out}_statement GROUP BY uid
 """
 
 
+def ending_reasons() -> tuple[str, ...]:
+    """ENDING_REASONS, then dismissed and written_off where the owner's setting in
+    config/debt_status.yaml says they close a debt (both false: today's behaviour)."""
+    closed = debt_status.closed_statuses()
+    return ENDING_REASONS + tuple(r for r in ("dismissed", "written_off") if r in closed)
+
+
 def endings(con: duckdb.DuckDBPyConnection, out: str = "claim_event") -> None:
     """Create temp table `out`_ending from `out`_statement (build makes it): one row per claim
     with a statement. ended: a satisfied, vacated or released statement; ended_by the earliest
     such (on one date, satisfied before vacated before released; an undated '(satisfied)' mark
     last); partial payments counted and summed where they print an amount (the judgment
     stands). A claim with no row has no statement loaded, which is not proof it is owed."""
-    ends = ", ".join(_lit(r) for r in ENDING_REASONS)
+    reasons = ending_reasons()
+    ends = ", ".join(_lit(r) for r in reasons)
     rank = (
         "CASE reason "
-        + " ".join(f"WHEN {_lit(r)} THEN {i}" for i, r in enumerate(ENDING_REASONS))
+        + " ".join(f"WHEN {_lit(r)} THEN {i}" for i, r in enumerate(reasons))
         + " END"
     )
     con.execute(ENDING_SQL.format(out=out, ends=ends, rank=rank))

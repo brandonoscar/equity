@@ -12,7 +12,7 @@ min_interval_s: 1.0
 county: {constant: "109"}
 fields:
   parcel_id: PARCELID    # '0101100002000' (same as LOWPARCELID)
-  owner1: OWNERNME1      # 'WHEELOCK, GENE ALLEN & PATSY LEE'
+  owner1: OWNERNME1      # 'TESTOWNER, BOB CARL & ANN LEE'
   owner2: OWNERNME2      # empty on every row sampled 2026-11-24
   mail_line1: PSTLADDRESS    # LGIM postal (owner mailing) address
   mail_city: PSTLCITY

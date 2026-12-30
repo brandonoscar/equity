@@ -12,7 +12,7 @@ min_interval_s: 1.0
 county: {constant: "157"}
 fields:
   parcel_id: Parcel_Num  # '01-00005-000' (same as PARCEL_ID)
-  owner1: Listed_Nam     # 'MASON JONATHAN P ETAL'; Owner_Cont (owner contact name) repeats it
+  owner1: Listed_Nam     # 'TESTOWNER BOB P ETAL'; Owner_Cont (owner contact name) repeats it
   # Owner contact address (shapefile-truncated names): street, city, state, ZIP.
   mail_line1: Owner_Co_1
   mail_city: Owner_Co_2

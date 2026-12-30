@@ -30,7 +30,7 @@ fields:
   mail_city: CITY
   mail_state: STATE
   mail_zip: ZIP                   # '02871-0376'
-  situs_line1: LOCATION           # '45 WATSON DR' (no city or ZIP)
+  situs_line1: LOCATION           # '100 TEST DR' (no city or ZIP)
   situs_state: {const: RI}
   deed_ref: Book
   land_use_code: USE_CODE         # '1010'

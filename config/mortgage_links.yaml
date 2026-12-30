@@ -21,6 +21,7 @@ recorders:
   - fl.brevard.recorder_index
   - fl.duval.recorder_index
   - fl.gadsden.recorder_index
+  - fl.hernando.or
   - fl.highlands.recorder_index
   - fl.indian_river.recorder_index
   - fl.okeechobee.recorder_index

@@ -32,6 +32,7 @@
 #   Brevard FL 12009                                           43,020  92.8%     0.4%
 #   Duval FL 12031                                             43,681  89.3%     1.0%
 #   Gadsden FL 12039                                            2,206  94.3%     0.4%
+#   Hernando FL 12053 (2024-07-17 .. 2026-11-17; read 2026-12-28)  14,808  94.6%     1.0%
 #   Santa Rosa FL 12113                                        15,115  92.2%     0.7%
 #   Wakulla FL 12129                                            3,461  93.6%     0.8%
 # (These seven: up to 6,000 pairs of 60 recorded days each, read 2026-12-23.) Florida's roll
@@ -131,6 +132,9 @@ recorders:
     roll_book: '(20[0-9]{2})'         # the roll's book '2024', page '3121'
   ms.desoto.recorder_index:
     parcels: ms.statewide.parcels
+    doc_types: [DEED]
+  fl.hernando.or:
+    parcels: fl.statewide.parcels
     doc_types: [DEED]
   nc.avery.recorder_index:
     parcels: nc.statewide.parcels

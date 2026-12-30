@@ -11,7 +11,7 @@ min_interval_s: 1.0
 county: {constant: "083"}
 fields:
   parcel_id: PARCEL_ID
-  owner1: PM_MAIL_NM      # mailing name of the owner of record ('TODD, RICKIE S', 'HURTADO FARMS, LLC')
+  owner1: PM_MAIL_NM      # mailing name of the owner of record ('TESTOWNER, ANN S', 'TESTOWNER FARMS, LLC')
   mail_line1: PM_MAIL_A1
   mail_line2: PM_MAIL_A2
   mail_city: PM_MAIL_CT

@@ -78,6 +78,11 @@ means the claim is released or a statement of release is stored for it (`claim_e
 `no_release_found` means its source states a release of some claim on or before this one's
 date (coverage by source, not county); otherwise `releases_not_loaded`.
 
+`claims.payoffs` reads `payoffs not checked` on an unreleased Florida debt whose own source states
+no release of any claim on or before its date, unless the source is a list its publisher keeps to
+what is still owed (`config/payoffs.yaml`, `matching/payoffs.py`); empty otherwise. The lead export,
+the intake sheet (notes and lead flags) and the `open_claims` search show it. The debt stays listed.
+
 `release_problem` (yes/no): the matched release cites the lien but was recorded before it.
 `statutory_deadline` (date, may be empty) and `deadline_rule_ref`: the last day of the lien's
 life under the cited, owner-approved state rule. Empty when no rule is loaded.
@@ -730,6 +735,16 @@ the list row: more than one is stated, never resolved). No fuzzy or partial name
 a list row with no link may be recorded under another name or amount, or where no index with
 amounts is loaded.
 
+### Recorded mortgage ↔ parcel by its printed lot (`instrument_parcel`, `equity.lot_links`)
+Rule `lot_link.one_property` v1, for the counties `config/parcel_lots.yaml` marks `tie`, written to
+`data/lake/<recorder source>/instrument_parcel/lot_links.parquet` with `method` `legal_desc_rule`: a
+current MORTGAGE or DEED_OF_TRUST with no parcel of its own, whose legal description is read in full
+(`equity.legal_lots`; subdivision names learned from deeds tied by book and page) and can mean
+exactly one parcel of the county's roll. Every part prints a known subdivision and a lot, four lots
+at most, and the parcel's own number holds one of them and the block when one is printed.
+`evidence` holds `label` (`linked by rule`: worked out, never printed on the record), the rule, and
+the subdivisions, blocks and lots read. How often it is right: `docs/mortgage_search.md`.
+
 ### Recorded deed ↔ parcel by book and page (`instrument_parcel`, `equity.deed_links`)
 Rule `deed_link.book_page` v1 (`config/deed_links.yaml`), written to
 `data/lake/<recorder source>/instrument_parcel/deed_links.parquet` with `method`
@@ -1147,5 +1162,6 @@ required (null selects nothing). Examples of the buyer's screens, written as sea
 | Lender sued the mortgagor | over the search index: an unreleased mortgage or deed of trust of `state` whose lender (`lender_roles`) has the name of a plaintiff on a later-filed court case of the state that names, as defendant, a party with the borrower's name (`borrower_roles`); organizations by `org_key`, others by name key with no name flag; the lender of record only (assignees not read); computed when the search runs, every row a `name_match_lead` citing mortgage, lender, borrower, case, plaintiff and defendant (`lender_sued_mortgagor`) |
 | Court renewal not recorded (or the reverse) | from `court_land.renewal_dates` (the lake rule rows, the `court_land` view `equity.rules.searches` adds): `court_only` when the court shows a renewal (`court_renewals > 0`), none is recorded (`land_renewals = 0`) and the judgment has a recorded judgment; `land_only` when a renewal is recorded and the court shows none. Dates, events, documents and `court_source_renewal_events` shown; a side with no date is none loaded, not none happened (`court_renewal_unrecorded`; `side` a setting) |
 | Court and land satisfaction dates differ | from `court_land.satisfaction_dates`: `court_only` (court satisfaction date, no recorded one), `land_only` (recorded, no court one) or `both` when both are dated and `abs(land_minus_court_days)` > `max_gap_days` (a setting, unset by default: then only the one-sided rows). `court_source_satisfied_events` shown (0: the court source loads no satisfactions); nothing says which side is right (`court_land_satisfaction_gap`; `side` a setting) |
+| Unusual links | nine searches over the search index that tie a debtor to someone the debt does not name (`two_debtors_co_own_parcel`, `co_borrower_not_on_debt`, `ucc_co_debtor_not_on_debt`, `grantee_at_debtor_company_address`, `debtor_companies_share_address`, `debtors_repeatedly_together`, `debtor_on_permit_for_others_land`, `garnishee_in_other_cases`, `debtor_company_sponsors_plan`): name or address leads, never liability; see `docs/unusual_links.md` |
 | Lead minimum | `people.open_claim_amount` ≥ $30,000 (a search setting, not stored; `lead_minimum`) |
 | Involuntary-bankruptcy inputs | `open_claim_count` ≥ N and `open_claim_amount` ≥ the 11 U.S.C. 303(b) amount, with judgment counts (`involuntary_bankruptcy_inputs`) |
