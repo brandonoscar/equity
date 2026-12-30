@@ -1,6 +1,5 @@
 # Stored owner lists no run read before (docs/owner_lists.md): owners, share with a mailing
 # address, and the date the source was last read.
 sources:
-  - nv.humboldt.assessor_roll  # 18,013 owners, mailing 98%, read 2026-12-23
   - nv.churchill.parcels  # 13,848 owners, mailing 100%, read 2026-12-24
   - nv.lander.assessor_roll  # 7,925 owners, mailing 93%, read 2026-12-23

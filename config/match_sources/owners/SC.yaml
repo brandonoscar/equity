@@ -3,6 +3,4 @@
 sources:
   - sc.oconee.parcels  # 63,025 owners, mailing 100%, read 2026-12-14
   - sc.darlington.parcels  # 41,597 owners, mailing 100%, read 2026-12-14
-  - sc.jasper.parcels  # 18,934 owners, mailing 100%, read 2026-12-23
-  - sc.calhoun.parcels  # 16,980 owners, mailing 100%, read 2026-12-23
   - sc.barnwell.parcels  # 15,532 owners, mailing 99%, read 2026-12-15

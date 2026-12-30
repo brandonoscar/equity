@@ -4,7 +4,6 @@ sources:
   - va.roanoke_city.parcels  # 52,423 owners, mailing 100%, read 2026-12-14
   - va.pittsylvania.parcels  # 50,150 owners, mailing 99%, read 2026-12-14
   - va.bedford.parcels  # 49,798 owners, mailing 99%, read 2026-12-14
-  - va.wise.parcels  # 37,815 owners, mailing 100%, read 2026-12-23
   - va.smyth.parcels  # 21,990 owners, mailing 100%, read 2026-12-14
   - va.orange.parcels  # 21,196 owners, mailing 100%, read 2026-12-14
   - va.botetourt.parcels  # 21,137 owners, mailing 99%, read 2026-12-14
