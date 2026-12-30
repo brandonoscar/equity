@@ -299,9 +299,11 @@ def due(
         rule = rule_for(sid, rule_list)
         if rule is None:
             continue
+        if rule.mode == "append" and sid in hosted and not (lake / sid / "_counts.json").exists():
+            continue
         src = lake / sid
         built = (src / "_counts.json").exists()
-        if not built and (rule.mode != "append" or sid in hosted):
+        if rule.mode != "append" and not built:
             continue
         last = last_refresh(src)
         if last is None or now - last >= rule.every or (rule.mode == "append" and not built):
