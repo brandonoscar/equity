@@ -533,7 +533,8 @@ def strict_keys(con: duckdb.DuckDBPyConnection, key: str,
 
 # The candidate names that hold every word of one reading of the query, each as it is, as a
 # word it is cut short to or stands for, or as an equivalent given name; an initial typed may
-# stand for a name. One reading at a time; $short and $nick hold each word's other forms.
+# stand for a name no other typed word stands for. One reading at a time; $short and $nick hold
+# each word's other forms, $taken all of them.
 READINGS_SQL = f"""
 WITH k AS (SELECT DISTINCT unnest($keys::VARCHAR[]) AS name_key),
 w AS (SELECT name_key, string_split(name_key, ' ') AS w FROM k WHERE name_key <> ''),
@@ -542,7 +543,8 @@ m AS (
         WHEN list_contains(w, $words[j]) THEN 0
         WHEN list_has_any(w, $short[j]::VARCHAR[]) THEN 1
         WHEN list_has_any(w, $nick[j]::VARCHAR[]) THEN 2
-        WHEN length($words[j]) = 1 AND len(list_filter(w, lambda x: x[1] = $words[j])) > 0 THEN 3
+        WHEN list_contains($initials::VARCHAR[], $words[j]) AND len(list_filter(w, lambda x:
+            x[1] = $words[j] AND NOT list_contains($taken::VARCHAR[], x))) > 0 THEN 3
         ELSE 9 END) AS how
     FROM w WHERE len(w) - $n BETWEEN 0 AND 2
 )
@@ -565,15 +567,15 @@ class Match:
     joint: frozenset[str] = frozenset()  # holds only when one of the record's names has these
 
 
-def _spelled(con: duckdb.DuckDBPyConnection, key: str, reads: list[ns.Reading],
-             base: list[str]) -> dict[str, Match]:  # fmt: skip
+def _spelled(con: duckdb.DuckDBPyConnection, name: str, key: str, reads: list[ns.Reading],
+             base: list[str]) -> dict[str, list[Match]]:  # fmt: skip
     """name_keys that are the query's name written another way (equity.name_spellings), each with
-    the best rule. `base`: the candidates (candidate_keys)."""
-    out: dict[str, Match] = {}
+    every rule that may hold. `base`: the candidates (candidate_keys)."""
+    out: dict[str, list[Match]] = defaultdict(list)
 
     def add(k: str, m: Match) -> None:
-        if k != key and (k not in out or m.score > out[k].score):
-            out[k] = m
+        if k != key:
+            out[k].append(m)
 
     if not reads:
         return out
@@ -584,6 +586,7 @@ def _spelled(con: duckdb.DuckDBPyConnection, key: str, reads: list[ns.Reading],
         f"SELECT word, alt FROM nicknames WHERE word IN {_in(words)} ORDER BY ALL"  # noqa: S608
     ).fetchall():
         nick[str(w)].append(str(alt))
+    initials_typed = sorted(ns.lone_letters(name))
     core, form = ns.form_of(frozenset(toks))
     keys = {*base, *(r.key for r in reads)}
     if form:
@@ -591,10 +594,12 @@ def _spelled(con: duckdb.DuckDBPyConnection, key: str, reads: list[ns.Reading],
     pool = sorted(keys)
     for r in reads:
         ws = list(r.words)
+        short, nicks = [list(ns.SHORTENED.get(w, ())) for w in ws], [nick.get(w, []) for w in ws]
+        taken = sorted({*ws, *(x for alts in short + nicks for x in alts)})
         rows = con.execute(READINGS_SQL, {
             "keys": pool, "words": ws, "n": len(ws), "changed": bool(r.rule),
-            "short": [list(ns.SHORTENED.get(w, ())) for w in ws],
-            "nick": [nick.get(w, []) for w in ws]}).fetchall()  # fmt: skip
+            "initials": initials_typed, "taken": taken,
+            "short": short, "nick": nicks}).fetchall()  # fmt: skip
         for k, extra, how in rows:
             kinds = [r.rule] if r.rule else []
             said = [r.change] if r.change else []
@@ -606,13 +611,14 @@ def _spelled(con: duckdb.DuckDBPyConnection, key: str, reads: list[ns.Reading],
                     said.append(f"{w} -> {next(a for a in alts if a in has)}")
                 elif h == 3:
                     initials += 1
-                    said.append(f"{w} -> {next(x for x in sorted(has) if x[0] == w)}")
+                    said.append(
+                        f"{w} -> {next(x for x in sorted(has) if x[0] == w and x not in taken)}"
+                    )
             rule = min(kinds, key=lambda x: ns.SCORES[x])
             score = (ns.SCORES[rule] - ns.EXTRA_CHANGE * (len(kinds) - 1)
                      - ns.EXTRA_WORD * (extra + initials))  # fmt: skip
             add(str(k), Match(rule, round(score, 2), change=", ".join(said)))
     if form:
-        same = {"", "CO"}
         for k in pool:
             has = set(k.split(" "))
             if not core <= has or len(has) > len(core) + 4:
@@ -620,14 +626,16 @@ def _spelled(con: duckdb.DuckDBPyConnection, key: str, reads: list[ns.Reading],
             left, other = ns.form_of(frozenset(has), letters=True)
             if left != core:
                 continue
-            if other == form or {other, form} <= same:
+            # a name_key drops CO, so a key with no form may be of a record printed with one
+            if other == form or (form, other) == ("CO", ""):
                 add(k, Match(ns.FORM, ns.SCORES[ns.FORM],
-                             change=f"{form} in other words", form=other))  # fmt: skip
-            else:
+                             change=f"{form} in other words", form=form))  # fmt: skip
+            if other != form:
                 said1 = f"{form} -> {other or 'no legal form'}"
                 add(k, Match(ns.OTHER_FORM, ns.SCORES[ns.OTHER_FORM],
                              change=said1, form=other))  # fmt: skip
-    for k, said1 in ns.fewer(toks).items():
+    surname_first = re.match(r"\s*[^\s,]+\s*,", name) is not None
+    for k, said1 in ns.fewer(toks, surname_first).items():
         add(k, Match(ns.FEWER, ns.SCORES[ns.FEWER], change=said1))
     if reads[0].rule != ns.ACCENT:
         for k, said1 in ns.accented(toks).items():
@@ -642,6 +650,8 @@ def _printed(m: Match, raw: str, kind: str | None = None) -> bool:
     is no JOHN SMITH LLC). The names of a joint record are people's, not a company's."""
     if m.accented:
         return any(ord(c) > 127 for c in raw)
+    if m.form == "CO":
+        return bool({"CO", "COMPANY"} & set(ns.tokens(ns.fold(raw), frozenset())))
     if m.form is not None:
         toks = ns.tokens(ns.undot(ns.fold(raw)), frozenset(STOP))
         return ns.form_of(frozenset(toks))[1] == m.form
@@ -680,23 +690,30 @@ def _joint(con: duckdb.DuckDBPyConnection, key: str, keys: list[str]) -> list[tu
     """, {"keys": keys, "words": words, "n": len(words)}).fetchall()]  # noqa: S608  # fmt: skip
 
 
-def matches(con: duckdb.DuckDBPyConnection, name: str, key: str) -> dict[str, Match]:
-    """Every name_key that answers the query, with its best rule: the name as typed first
-    (RULES_SQL), then written another way (_spelled)."""
+def matches(con: duckdb.DuckDBPyConnection, name: str, key: str) -> dict[str, list[Match]]:
+    """Every name_key that answers the query, with its rules, best first: the name as typed
+    (RULES_SQL) and written another way (_spelled). A record goes by the first one that it, as
+    printed, bears out (best): a rule that fails must not hide one that holds."""
     reads = ns.readings(name, key, frozenset(STOP))
     keys = candidate_keys(con, key, reads)
-    out = {str(k): Match(str(r), float(sc), float(sim or 0))
+    out = {str(k): [Match(str(r), float(sc), float(sim or 0))]
            for k, r, sim, sc in rank(con, key, keys)}  # fmt: skip
-    for k, m in _spelled(con, key, reads, keys).items():
-        if k not in out or m.score > out[k].score:
-            m.sim = out[k].sim if k in out else 0.0
-            out[k] = m
+    for k, ms in _spelled(con, name, key, reads, keys).items():
+        typed = out.setdefault(k, [])
+        for m in ms:
+            m.sim = typed[0].sim if typed else 0.0
+        typed += ms
     for k, extra in _joint(con, key, keys):
         if k not in out:
-            out[k] = Match("joint_name", round(JOINT - 0.01 * extra, 2),
-                           change="one of the names in the record",
-                           joint=frozenset(key.split(" ")))  # fmt: skip
-    return out
+            out[k] = [Match("joint_name", round(JOINT - 0.01 * extra, 2),
+                            change="one of the names in the record",
+                            joint=frozenset(key.split(" ")))]  # fmt: skip
+    return {k: sorted(ms, key=lambda m: -m.score) for k, ms in out.items()}
+
+
+def best(ms: list[Match], raw: str, kind: str | None = None) -> Match | None:
+    """The best of a name_key's rules that a record printed `raw` bears out."""
+    return next((m for m in ms if _printed(m, raw, kind)), None)
 
 
 def _lookup(key: str, reads: list[ns.Reading]) -> tuple[str, dict[str, set[str]]]:
@@ -722,7 +739,10 @@ def candidate_keys(con: duckdb.DuckDBPyConnection, key: str,
     the query's words in some form (strict_keys), and, only when that finds few, names holding
     one of the query's two rarest words or a word that sounds like one of its two longest words
     (capped: a typo that changes a word's sound)."""
-    strict = strict_keys(con, *_lookup(key, reads or []))
+    words_asked, also = _lookup(key, reads or [])
+    strict = strict_keys(con, words_asked, also)
+    if words_asked != key:  # a record may be printed just as typed: with the accent, the dots
+        strict |= strict_keys(con, key)
     if len(strict) >= STRICT_ENOUGH:
         return sorted({key} | strict | set(nickname_keys(con, key)))
     words = key.split(" ")
@@ -777,22 +797,26 @@ def search(
     found: list[dict[str, Any]] = []
     tier: list[str] = []
     batch = 1
-    scores = sorted({m.score for m in rule.values()}, reverse=True)
+    scores = sorted({m.score for ms in rule.values() for m in ms}, reverse=True)
+    asked: set[float] = set()
     for i, score in enumerate(scores):
-        tier += [k for k, m in rule.items() if m.score == score]
+        asked.add(score)
+        tier += [k for k, ms in rule.items() if any(m.score == score for m in ms)]
         if len(tier) < batch and i < len(scores) - 1:
             continue
-        found += [r for r in _records(con, tier, cond, params, kind)
-                  if _printed(rule[r["name_key"]], r["raw_name"], r["party_kind"])]  # fmt: skip
-        tier, batch = [], batch * 2
+        for r in _records(con, sorted(set(tier)), cond, params, kind):
+            m = best(rule[r["name_key"]], r["raw_name"], r["party_kind"])
+            if m is not None and m.score in asked:  # else it was found, or comes, at its own score
+                found.append({**r, "match": m})
+        tier, batch, asked = [], batch * 2, set()
         if len(found) >= limit:
             break
     rows = sorted(
         found,
         key=lambda r: (
-            -rule[r["name_key"]].score,
+            -r["match"].score,
             r["name_flag"] is not None,  # flagged names after clean ones
-            -rule[r["name_key"]].sim,
+            -r["match"].sim,
             r["raw_name"],
             r["source_id"],
             r["party_id"],
@@ -804,12 +828,12 @@ def search(
             r["party_id"],
             r["raw_name"],
             r["party_kind"],
-            rule[r["name_key"]].rule,
-            rule[r["name_key"]].score,
+            r["match"].rule,
+            r["match"].score,
             r["state"],
             name_key=r["name_key"],
             name_flag=r["name_flag"],
-            change=rule[r["name_key"]].change,
+            change=r["match"].change,
         )
         for r in rows
     ]
