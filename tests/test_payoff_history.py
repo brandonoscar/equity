@@ -114,6 +114,8 @@ def test_creditor_words_are_whole_words() -> None:
             "lien_or_certified_copy",
         ),
         ("SCHOOL TAX LIEN", "other", "lien_or_certified_copy"),
+        ("Liens: Sewer", "other", "lien_or_certified_copy"),
+        ("Judgment: Note", "money", "confession"),
         ("WRIT-SCIRE FACIAS SUR MUNICIPAL LIEN", "money", "lien_or_certified_copy"),
         ("CONFESSION OF JUDGMENT - MONEY ONLY", "money", "confession"),
         ("JUDGMENT - MDJ", "money", "magistrate_transfer"),
@@ -191,6 +193,18 @@ def test_two_year_old_judgment_not_in_three_year_share() -> None:
     assert y2024.satisfied[5] == ph.NOT_OLD
 
 
+def test_fixed_cohort_uses_the_same_judgments_for_every_horizon() -> None:
+    old = [_j(i, date(2018, 3, 1), sat=date(2022, 1, 1) if i < 10 else None) for i in range(30)]
+    young = [_j(100 + i, date(2024, 1, 1), sat=date(2024, 2, 1)) for i in range(30)]
+    rows, _ = odds_table(old + young, {SRC: 2017})
+    pooled = _row(rows)
+    assert (pooled.satisfied[1], pooled.satisfied[5]) == ("0.500", "0.333")  # falls: mix
+    fixed = _row(rows, cohort=ph.FIXED)
+    assert fixed.n == 30
+    assert fixed.eligible == {1: 30, 3: 30, 5: 30}
+    assert [fixed.satisfied[h] for h in ph.HORIZONS] == ["0.000", "0.000", "0.333"]
+
+
 def test_feb_29_entry() -> None:
     j = _j(1, date(2020, 2, 29), sat=date(2021, 2, 28))
     assert ph.within(j, 1) == (True, True, False)
@@ -204,7 +218,7 @@ def test_entries_before_dense_start_are_not_recorded() -> None:
     late = [_j(100 + i, date(2018, 5, 1)) for i in range(40)]
     rows, not_recorded = odds_table(early + late, {SRC: 2017})
     assert not_recorded == {SRC: {2012: 40}}
-    assert {r.cohort for r in rows} == {"2018", "all"}
+    assert {r.cohort for r in rows} == {"2018", "all", ph.FIXED}
     pooled = _row(rows)
     assert pooled.n == 40
     assert pooled.satisfied[5] == "0.000"  # the early, all-satisfied judgments are left out
@@ -273,6 +287,13 @@ def test_ending_before_entry_counts_within() -> None:
     r = _row(odds_table(js, {SRC: 2017})[0])
     assert r.ended_before_entry == 30
     assert r.satisfied[1] == "1.000"
+
+
+def test_satisfied_on_entry_day_counted() -> None:
+    js = [_j(i, date(2018, 5, 1), sat=date(2018, 5, 1) if i < 12 else None) for i in range(30)]
+    r = _row(odds_table(js, {SRC: 2017})[0])
+    assert r.satisfied_on_entry_day == 12
+    assert r.satisfied[1] == "0.400"
 
 
 def test_split_by_class_and_band() -> None:

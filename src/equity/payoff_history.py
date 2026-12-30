@@ -26,7 +26,13 @@ Every rule is exact and stated here; no model, no fitted score, no guess:
   * **Undated endings.** A satisfied or vacated ending with no date cannot be placed in a
     horizon: the judgment is left out of every horizon's denominator and counted as `undated`.
     An ending dated before the entry date counts as within every horizon (the court's own
-    dates; counted in `ended_before_entry`).
+    dates; counted in `ended_before_entry`); a satisfaction dated the entry day itself is
+    counted in `satisfied_on_entry_day` (paid at entry, or a court that dates it so: the data
+    cannot tell which).
+  * **Cohorts.** Each entry year; `all` pools every dense year (each horizon over the judgments
+    old enough for it, so the 5-year share is over older cohorts than the 1-year share and can
+    be lower); `all_5y_old` pools only judgments old enough for every horizon, so its 1-, 3-
+    and 5-year shares are over the same judgments and never fall.
   * **Too few.** A share over fewer than MIN_N judgments shows `too few`.
   * **Not printed.** When a source has no ending of a kind (satisfied, or vacated) on any of its
     judgments, every share of that kind shows `source prints none`, never 0: there the court's
@@ -87,6 +93,7 @@ __all__ = [
 HORIZONS = (1, 3, 5)  # years after entry
 MIN_N = 30  # judgments behind a share, or it shows "too few"
 ALL = "all"
+FIXED = f"all_{max(HORIZONS)}y_old"  # pooled, only judgments old enough for every horizon
 TOO_FEW = "too few"
 NOT_OLD = "not old enough"
 NOT_PRINTED = "source prints none"
@@ -285,6 +292,7 @@ KIND_ORDER = (
 KIND_WORDS: dict[str, tuple[str, ...]] = {
     "lien_or_certified_copy": (
         "LIEN",
+        "LIENS",
         "TAX",
         "CERTIFIED COPY",
         "JUDGMENT MUNICIPAL",
@@ -292,7 +300,7 @@ KIND_WORDS: dict[str, tuple[str, ...]] = {
         "JUDGMENT FEDERAL",
         "COMMONWEALTH",
     ),
-    "confession": ("CONFESSION", "CONF OF JUDGMENT", "CONFESSED"),
+    "confession": ("CONFESSION", "CONF OF JUDGMENT", "CONFESSED", "JUDGMENT NOTE"),
     "magistrate_transfer": ("MDJ", "M D J", "MAGISTERIAL", "MAGISTRATE", "DISTRICT JUSTICE"),
     "foreign_judgment": ("FOREIGN JUDGMENT", "FOREIGN"),
     "revival": ("REVIVAL", "REVIVE"),
@@ -435,6 +443,7 @@ class _Acc:
     vacated_ever: int = 0
     undated: int = 0
     before_entry: int = 0
+    same_day: int = 0
     elig: dict[int, int] = field(default_factory=lambda: dict.fromkeys(HORIZONS, 0))
     sat: dict[int, int] = field(default_factory=lambda: dict.fromkeys(HORIZONS, 0))
     vac: dict[int, int] = field(default_factory=lambda: dict.fromkeys(HORIZONS, 0))
@@ -443,6 +452,7 @@ class _Acc:
         self.n += 1
         self.satisfied_ever += j.satisfied_on is not None or j.satisfied_undated
         self.vacated_ever += j.vacated_on is not None or j.vacated_undated
+        self.same_day += j.satisfied_on == j.entered_on
         if (j.satisfied_on and j.satisfied_on < j.entered_on) or (
             j.vacated_on and j.vacated_on < j.entered_on
         ):
@@ -487,6 +497,7 @@ class OddsRow:
     vacated_ever: int
     undated: int
     ended_before_entry: int
+    satisfied_on_entry_day: int
     eligible: Mapping[int, int]
     satisfied: Mapping[int, str]
     vacated: Mapping[int, str]
@@ -503,6 +514,7 @@ class OddsRow:
             "vacated_ever": self.vacated_ever,
             "undated_endings": self.undated,
             "ended_before_entry": self.ended_before_entry,
+            "satisfied_on_entry_day": self.satisfied_on_entry_day,
         }
         for h in HORIZONS:
             d[f"n_{h}y"] = self.eligible[h]
@@ -540,8 +552,9 @@ def odds_table(
         if y < dense_start.get(j.source, 0):
             not_recorded[j.source][y] += 1
             continue
+        cohorts = (str(y), ALL, FIXED) if within(j, max(HORIZONS)) else (str(y), ALL)
         for by_kind, by_class, by_band in GROUPINGS:
-            for cohort in (str(y), ALL):
+            for cohort in cohorts:
                 key = (
                     j.source,
                     j.kind if by_kind else ALL,
@@ -562,6 +575,7 @@ def odds_table(
                 vacated_ever=a.vacated_ever,
                 undated=a.undated,
                 ended_before_entry=a.before_entry,
+                satisfied_on_entry_day=a.same_day,
                 eligible=dict(a.elig),
                 satisfied=_shares(a.sat, a, "satisfied" in prints[key[0]], min_n),
                 vacated=_shares(a.vac, a, "vacated" in prints[key[0]], min_n),
@@ -739,8 +753,9 @@ def summary(
     hz = "/".join(f"{h}y" for h in HORIZONS)
     lines = [
         LABEL,
-        f"shares within {hz} of entry; n = judgments in dense years; few = under {MIN_N},"
-        " young = no cohort old enough, none = the source prints no such ending",
+        f"shares within {hz} of entry, cohort {FIXED}: n = judgments entered in dense years and"
+        f" read {max(HORIZONS)}+ years after entry; few = under {MIN_N}, young = not old enough,"
+        " none = the source prints no such ending",
         "",
     ]
     for src in sorted({r.source for r in rows} | set(not_recorded)):
@@ -752,7 +767,7 @@ def summary(
         mine = [
             r
             for r in rows
-            if r.source == src and r.cohort == ALL and r.band == ALL and r.kind == ALL
+            if r.source == src and r.cohort == FIXED and r.band == ALL and r.kind == ALL
         ]
         for r in mine:
             lines.append(_line(r, "all" if r.creditor == ALL else r.creditor))
@@ -761,7 +776,7 @@ def summary(
 
 
 def like(rows: Sequence[OddsRow], j: Judgment) -> list[OddsRow]:
-    """Rows describing judgments like j, narrowest first, all entry cohorts pooled."""
+    """Rows describing judgments like j, narrowest first, cohort FIXED."""
     band = amount_band(j.principal)
     want = [
         (j.kind, j.creditor, band),
@@ -771,7 +786,7 @@ def like(rows: Sequence[OddsRow], j: Judgment) -> list[OddsRow]:
         (ALL, ALL, ALL),
     ]
     idx = {
-        (r.kind, r.creditor, r.band): r for r in rows if r.source == j.source and r.cohort == ALL
+        (r.kind, r.creditor, r.band): r for r in rows if r.source == j.source and r.cohort == FIXED
     }
     return [idx[k] for k in want if k in idx]
 
