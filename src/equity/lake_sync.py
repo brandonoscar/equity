@@ -499,7 +499,7 @@ def _missing(copy: Copy, stored: Stored) -> list[str]:
             lacks.append(PLAN)
         elif plan == theirs and COUNTS in stored.files and COUNTS not in mine:
             lacks.append(COUNTS)  # finished since: this copy would store it as unfinished
-    if _refreshed_at(stored.files) > _refreshed_at(mine):
+    if _refreshed_at(stored.files) > _refreshed_at(mine) and not _built_longer(copy, stored):
         lacks.append(REFRESHED)
     if base and not stored.markers and COUNTS in stored.files and base["made"] != stored.made:
         lacks.append(COUNTS)
@@ -507,6 +507,15 @@ def _missing(copy: Copy, stored: Stored) -> list[str]:
             and stored.files[COUNTS] != mine[COUNTS]):  # fmt: skip
         lacks.append(COUNTS)  # nothing says which of the two is the older
     return list(dict.fromkeys(lacks))
+
+
+def _built_longer(copy: Copy, stored: Stored) -> bool:
+    """Whether a copy never level with storage is a finished build of every planned day there and
+    more. No older copy of a source has more days than its last refresh, so this one was built by
+    hand since."""
+    plan, theirs = (_json(f.get(PLAN)) or [] for f in (copy.files, stored.files))
+    return (not copy.base and COUNTS in copy.files and bool(theirs)
+            and len(plan) > len(theirs) and plan[: len(theirs)] == theirs)  # fmt: skip
 
 
 def _dropped(copy: Copy, stored: Stored) -> list[str]:
