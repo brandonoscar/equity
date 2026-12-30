@@ -84,6 +84,7 @@ from equity.schema.catalog import FACT_TABLES
 LAKE = Path("data") / "lake"
 DERIVED = Path("data") / "derived"
 MODES = ("rebuild", "listing", "append", extend.MODE)
+CATCH_UP = timedelta(hours=24)  # until a source that still has days to add is due again
 ONLY_ADD = ("append", extend.MODE)  # the finished parts stay as they are
 REFRESHED = "_refreshed.json"
 BEFORE = "_before_refresh.json"  # counts as they stood when the refresh started
@@ -323,13 +324,22 @@ def due(
         if rule.mode != "append" and not built and not _is_extending(rule, src):
             continue
         last = last_refresh(src)
-        if last is None or now - last >= rule.every or (rule.mode == "append" and not built):
+        every = min(rule.every, CATCH_UP) if _days_left(rule, src) else rule.every
+        if last is None or now - last >= every or (rule.mode == "append" and not built):
             if rule.mode != "append" and (rec := failed_try(src)) is not None:
                 if now < retry_at(rec, rule):
                     continue
                 last = max(last or floor, datetime.fromisoformat(rec["at"]))
             found.append((last or floor, sid))
     return [sid for _, sid in sorted(found)]
+
+
+def _days_left(rule: Rule, src: Path) -> bool:
+    """Whether the last run added some new days and ran out of time or luck for others."""
+    rec = src / REFRESHED
+    return (
+        rule.mode == extend.MODE and rec.exists() and bool(json.loads(rec.read_text()).get("left"))
+    )
 
 
 def _is_extending(rule: Rule, src: Path) -> bool:
@@ -774,7 +784,8 @@ def main(argv: list[str] | None = None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     d = sub.add_parser("due")
     d.add_argument("--limit", type=int, default=0, help="at most this many (0: all)")
-    d.add_argument("--mode", choices=MODES, help="only sources refreshed in this mode")
+    d.add_argument("--mode", choices=MODES, help="only sources refreshed in this mode; with "
+                   "rebuild also those that new days are added to, beyond the limit")  # fmt: skip
     for name in ("pull", "start", "finish"):
         sub.add_parser(name).add_argument("source_ids", nargs="+")
     g = sub.add_parser("gate", help="print the due sources that changed; carry the others")
@@ -792,9 +803,13 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "due":
         skip = held() | paused().keys()
         ids = [s for s in due(args.lake, now, rule_list) if s not in skip]
+        added = [s for s in ids if (r := rule_for(s, rule_list)) and r.mode == extend.MODE]
         if args.mode:
             ids = [s for s in ids if (r := rule_for(s, rule_list)) and r.mode == args.mode]
-        print(" ".join(ids[: args.limit] if args.limit else ids))
+        ids = ids[: args.limit] if args.limit else ids
+        if args.mode == "rebuild":  # the workflow's weekly lists; these have places of their own
+            ids += added[: int(_load("refresh.yaml")[extend.MODE]["per_run"])]
+        print(" ".join(ids))
         return 0
     if args.cmd == "gate":
         build = gate(args.source_ids, args.lake, now, rule_list, metadata_fetch(),
@@ -833,6 +848,8 @@ def main(argv: list[str] | None = None) -> int:
                 if failed.exists():
                     print(f"{sid}: skipped, its stored parts could not be pulled")
                     continue
+                if rule.mode == extend.MODE:  # the days it reads again are compared with these
+                    pull_tails(tail.store, args.lake, [sid], rule_list)
                 print(f"{sid}: {start(sid, args.lake, now, rule, tail)}")
             else:
                 rec = finish(sid, args.lake, now, rule)

@@ -344,6 +344,9 @@ extend:
   # Partitions added in one run at most (days, or weeks where an index is cut by weeks), oldest
   # first: a county that is months behind catches up over several runs.
   max_new: 40
+  # Sources one run of the refresh workflow takes at most, besides the lists it rebuilds: 4 runs
+  # a day, so every index in a week.
+  per_run: 8
   # How far back the finished days are read a second time, for documents indexed late, corrected or
   # taken off. What differs is set aside under _reread/; stored parts are never changed.
   reread_days: 14
@@ -1335,6 +1338,15 @@ rules:
               pa.lycoming.civil_judgments, tx.denton.county_civil_judgments,
               tx.denton.jp_civil_judgments, tx.montgomery.district_civil_judgments,
               tx.travis.jp_civil_judgments, tx.wise.civil_judgments,
+              # One partition per day since 2016 (3,522 to 3,669): a run reads 10 to 300 of them
+              # and the next one started from zero, so none was ever finished, and they held the
+              # places of the other lists. `extend` above adds their new days instead.
+              pa.bradford.civil_judgments, pa.butler.civil_judgments,
+              pa.cumberland.civil_judgments, pa.dauphin.civil_judgments,
+              pa.greene.civil_judgments, pa.lancaster.civil_judgments, pa.york.civil_judgments,
+              oh.allen.judgment_liens, oh.auglaize.judgment_liens, oh.crawford.judgment_liens,
+              oh.meigs.judgment_liens, oh.washington.judgment_liens,
+              tx.williamson.jp_civil_judgments,
               "ca.san_diego.*"]   # San Diego: no refreshes until the owner decides
     every_hours: 168
     mode: rebuild

@@ -1,0 +1,135 @@
+"""Courts read day by day since 2016, too slow to be read whole in one run. On 2026-12-28 to 30 the
+refresh built 8 to 306 of about 3,669 days of seven of them and threw them away, run after run.
+Here a made-up court answers a few days a run; the steps are the commands of refresh.yml."""
+
+from __future__ import annotations
+
+import contextlib
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+
+import pytest
+
+from equity import extend, refresh
+from equity.lake_sync import pull_state, push
+
+from .test_extend import RULE as ADD_DAYS
+from .test_extend import SRC, County, Site, day
+from .test_extend import county as county
+from .test_lake_sync import make_store
+
+WEEKLY = refresh.Rule(("*",), (), timedelta(days=7), "rebuild")
+SLOW = ("pa.bradford", "pa.butler", "pa.cumberland", "pa.dauphin", "pa.greene", "pa.lancaster",
+        "pa.york", "oh.allen", "oh.auglaize", "oh.crawford", "oh.meigs", "oh.washington",
+        "tx.williamson")  # fmt: skip
+
+
+class TimeIsUp(BaseException):
+    """The workflow's time limit kills the build."""
+
+
+def scheduled_run(
+    county: County, patch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str],
+    now: datetime, rule: refresh.Rule, days: int,
+) -> list[str]:  # fmt: skip
+    """One run of the workflow on a new machine that reads `days` days before its time is up.
+    Returns the days it asked the court for."""
+    clerk, folder, store = county.clerk, county.machine(), make_store(county.bucket)
+    clerk.today = now.date()
+    clerk.asked.clear()
+    patch.setattr(refresh, "rules", lambda trial=False: [rule])
+    patch.setattr(refresh, "registered", lambda: [SRC])
+    patch.setattr(refresh, "Store", lambda **_: store)
+    patch.setattr(refresh, "last_fill", lambda *a: {})  # reads the ends of stored files
+    fetch = Site.fetch
+
+    def slow(self: Site, request: extend.Any) -> extend.Any:
+        if len(clerk.asked) >= days:
+            raise TimeIsUp
+        return fetch(self, request)
+
+    def command(*words: str) -> str:
+        capsys.readouterr()
+        refresh.main(["--lake", str(folder / "lake"), "--now", now.isoformat(), *words])
+        return capsys.readouterr().out
+
+    pull_state(store, folder / "lake")
+    if not (due := command("due", "--mode", "rebuild", "--limit", "6").split()):
+        return []
+    command("start", *due)
+    with patch.context() as p:
+        p.setattr(Site, "fetch", slow)
+        with contextlib.suppress(TimeIsUp):
+            county.build(folder)
+    command("finish", *due)
+    push(store, folder / "lake", mirror=True, only=frozenset(due))
+    return list(clerk.asked)
+
+
+def test_a_slow_court_gains_days_on_every_run_and_never_starts_over(
+    county: County, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    finished, now = county.data(), datetime(2026, 2, 9, 1, tzinfo=UTC)
+    county.clerk.record(*range(10, 60))
+    asked: list[str] = []
+    had = county.plan()
+    for _ in range(9):
+        asked += scheduled_run(county, monkeypatch, capsys, now, ADD_DAYS, days=4)
+        plan = county.plan()
+        assert plan[: len(had)] == had and len(plan) == len(had) + 4
+        assert {k: v for k, v in county.data().items() if k in finished} == finished
+        had, finished, now = plan, county.data(), now + timedelta(days=1)
+    assert asked == [day(n) for n in range(10, 46)]  # each day once, none of the finished ones
+    assert len(county.documents()) == len(set(county.documents())) == 46 * 2
+
+
+def test_read_whole_the_same_court_never_gains_a_day(
+    county: County, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """What happened before."""
+    county.clerk.record(*range(10, 60))
+    now, had = datetime(2026, 2, 9, 1, tzinfo=UTC), county.data()
+    for _ in range(3):
+        asked = scheduled_run(county, monkeypatch, capsys, now, WEEKLY, days=4)
+        assert asked == [day(n) for n in range(4)]
+        assert county.data() == had
+        now += timedelta(days=8)
+
+
+def test_an_up_to_date_court_waits_a_week(
+    county: County, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    county.clerk.record(*range(10, 60))
+    now = datetime(2026, 1, 18, 12, tzinfo=UTC)
+    assert scheduled_run(county, monkeypatch, capsys, now, ADD_DAYS, days=99)
+    assert not scheduled_run(
+        county, monkeypatch, capsys, now + timedelta(days=6), ADD_DAYS, days=99
+    )
+    assert scheduled_run(county, monkeypatch, capsys, now + timedelta(days=7), ADD_DAYS, days=99)
+
+
+def test_no_list_of_ten_years_of_days_is_rebuilt_on_a_schedule() -> None:
+    """Both ways of adding days are off until the owner switches them on: then these are kept."""
+    rules, trial = refresh.rules(), refresh.rules(trial=True)
+    ends = (".civil_judgments", ".judgment_liens", ".jp_civil_judgments")
+    slow = [s for s in refresh.registered() if s.rpartition(".")[0] in SLOW and s.endswith(ends)]
+    assert len(slow) == len(SLOW)
+    for sid in slow:
+        assert refresh.rule_for(sid, rules) is None
+        assert (r := refresh.rule_for(sid, trial)) is not None and r.mode == extend.MODE
+
+
+def test_sources_that_gain_days_do_not_take_the_places_of_the_lists(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    lists, courts = [f"aa.l{n}.list" for n in range(9)], [f"aa.c{n}.court" for n in range(20)]
+    for sid in lists + courts:
+        (tmp_path / sid).mkdir()
+        (tmp_path / sid / "_counts.json").write_text("{}")
+    rules = [refresh.Rule(("*.list",), (), timedelta(days=7), "rebuild"),
+             refresh.Rule(("*.court",), (), timedelta(days=7), extend.MODE)]  # fmt: skip
+    monkeypatch.setattr(refresh, "rules", lambda trial=False: rules)
+    monkeypatch.setattr(refresh, "registered", lambda: courts + lists)
+    refresh.main(["--lake", str(tmp_path), "due", "--mode", "rebuild", "--limit", "6"])
+    due = capsys.readouterr().out.split()
+    assert sum(s in lists for s in due) == 6 and sum(s in courts for s in due) == 8
