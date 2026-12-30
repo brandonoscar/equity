@@ -63,6 +63,15 @@ def test_a_payoff_with_no_lot_pays_the_purchase_loan_of_its_borrower_and_lender(
     assert out == {"M1": ("released_parties", "R1", "lender", 1, 1)}
 
 
+def test_a_fathers_payoff_does_not_close_the_sons_loan() -> None:
+    deed = [("D1", "grantee", "TESTOWNER ONE JR")]
+    son = loan("M1", who="TESTOWNER ONE JR")
+    docs: list[Doc] = [BOUGHT, M1, ("R1", "RELEASE", "2025-10-01", None)]
+    out = build(docs, [*deed, *son, *payoff("R1", who="TESTOWNER ONE SR")])
+    assert out["M1"][:3] == ("maybe_older", None, "borrowers_differ")
+    assert build(docs, [*deed, *son, *payoff("R1", who="TESTOWNER ONE JR")])["M1"][1] == "R1"
+
+
 def test_a_payoff_soon_after_the_loan_may_pay_the_loan_it_replaced() -> None:
     out = build(
         [BOUGHT, M1, ("R1", "RELEASE", "2024-10-10", None)],
