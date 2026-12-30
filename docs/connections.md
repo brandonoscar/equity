@@ -52,6 +52,9 @@ Listed, never followed:
 Same-name and same-address leads are looked up for the starting record only, not for each name
 found on the way: a namesake of a co-owner says nothing about the debt.
 
+A lender or creditor is not followed. When it is the starting record, the debtors on its paper
+come back as `named_with_it` (strength 2), not as creditors themselves.
+
 `cut` says when an answer is not complete: a party with more than 50 documents (the newest 50 are
 read), more than 200 records to grade, or time run out.
 

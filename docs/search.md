@@ -887,7 +887,13 @@ deadline alerts: those wait on approved rules (`config/rules.yaml`, `config/sol.
 in order and returns the grade with its evidence: A `lien_names_parcel` (a debt document of the
 debtor is recorded against a parcel the owner record owns), A `matcher_auto`, A `name_address`,
 B `matcher_review`, B `name_zip`, C `name_only`, or `reject` (different names, or a flagged
-name). Agents use it instead of grading by eye.
+name). Agents use it instead of grading by eye. A row of `leads` whose debtor and owner records
+carry different generations (a JR's debt, a SR's parcel) is graded `reject`, rule
+`suffix_conflict`; the `leads` tool leaves it out unless `grades` asks for it.
+
+`tests/e2e/questions/*.yaml` holds 267 questions put to every tool over a made-up town
+(`tests/e2e/town.py`), each with the answer the town's records give. `pytest
+tests/e2e/test_questions.py` asks them all. Add a question there when a tool answers wrongly.
 
 `uv run python -m equity.search_golden` scores hand-verified cases from
 `config/private/golden_search/` (git-ignored: cases name real people; template
@@ -1054,7 +1060,9 @@ of its state (`nc.buncombe.unpaid_taxes`). `parcels` are the parcel lists that p
 Dates before 1700 or after the build are typos in the record and are left out. "indexed" in
 place of "read" means the build did not store the day the source was read (`note_read`). The
 list is measured from the index once per process, or read from its `source_coverage` table when
-a build stored one (`store`). What is registered comes from the adapter registry; that list is kept in `data/derived/registered_sources.json` and built again (about 10 seconds) when the code or a config changes.
+a build stored one (`store`). What is registered comes from the adapter registry; that list is
+kept in `data/derived/registered_sources.json` until a config or source file changes, and the
+first answer after that takes about 10 seconds longer.
 
 ## Licenses of what this uses
 

@@ -352,6 +352,11 @@ def _inst_rows(where: str, ids: list[str] | None, excl: str, ctx: Ctx,
     return Part(sql, ("instruments", where))
 
 
+# a dismissed case with no judgment entered: nobody was awarded anything
+NOT_DISMISSED = """ AND NOT (coalesce(c.status, '') ILIKE '%dismiss%' AND NOT EXISTS (
+    SELECT 1 FROM judgments jd WHERE jd.source_id = c.source_id AND jd.case_uid = c.case_uid))"""
+
+
 def _case_rows(where: str, ids: list[str] | None, excl: str, ctx: Ctx) -> Part:
     """One row per court case x non-creditor party; dated by its judgment, else its filing."""
     ids = ctx.within(ids)
@@ -460,7 +465,8 @@ def build_parts(sel: Selector, ctx: Ctx) -> list[Part] | None:
               AND o.source_id IN {own}
             WHERE {_unlinked(own)}
         """  # noqa: S608
-        return [_inst_rows("TRUE", ids, excl, ctx), _case_rows("TRUE", ids, excl, ctx),
+        return [_inst_rows("TRUE", ids, excl, ctx),
+                _case_rows("TRUE" + NOT_DISMISSED, ids, excl, ctx),
                 Part(listed, ("listed", own)), Part(biz, ("businesses", own))]  # fmt: skip
     if k == "doc_type":
         where = f"i.doc_type IN {_lit(str(t) for t in sel.get('doc_types') or [])}"
@@ -522,7 +528,8 @@ def build_parts(sel: Selector, ctx: Ctx) -> list[Part] | None:
                    NULL::VARCHAR AS instrument_uid, NULL::VARCHAR AS case_uid,
                    l.first_debt_on AS on_date, l.debt_amount AS amount,
                    'lead ' || l.lead_id || ': {col} = ' || l.{col} AS detail
-            FROM (SELECT *, unnest(debtor_refs) AS r FROM leads WHERE {col} {op} {val}) l
+            FROM (SELECT *, unnest(debtor_refs) AS r FROM leads WHERE {col} {op} {val}
+                  AND grade <> 'reject') l
         """)  # noqa: S608
         ]
     if k == "open_mortgage_age":
