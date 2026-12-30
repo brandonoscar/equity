@@ -174,24 +174,95 @@ ROLES = re.compile(
     r"ADMINISTRATOR|ADMINISTRATRIX|ADMR|ADMX|ADM|PERSONAL\s+REPRESENTATIVE|PR)\b(?:\s+O[FD]\b)?|"
     r"\b(?:BY\s+)?SOLE\s+BENEFICIARY\b|\bA\s*/\s*F\s*/\s*A\b|\bAS\s+AMENDED\b|"
     # BY only before what a party signs as, or closing the string (SMITH JOHN, BY TRUSTEE);
-    # elsewhere it is part of a name (FLOWERS BY JANE). TOD only closing it: TOD is a given
-    # name too (SMITH TOD A).
+    # elsewhere it is part of a name (FLOWERS BY JANE). TOD only closing it, and not right
+    # after & or AND: TOD is a given name too (SMITH TOD A; ZORVAN MARY & TOD is Mary and Tod).
     r"\bBY\b(?=\s+(?:ITS\s+|HIS\s+|HER\s+)?(?:CO\s+)?(?:TRUSTEES?|TTEES?|TRS?|ATTORNEY|AGENT|"
-    r"GUARDIAN|CONSERVATOR)\b)|\bBY\W*$|\bTOD\W*$|\b(?:AS\s+)?JT\s+TEN(?:ANTS?|A)?\b"
+    r"GUARDIAN|CONSERVATOR)\b)|\bBY\W*$|(?<![&/+;])(?<![&/+;]\s)(?<!\bAND\s)\bTOD\W*$|"
+    r"\b(?:AS\s+)?JT\s+TEN(?:ANTS?|A)?\b"
 )
+# A fiduciary capacity among ROLES: the party signs for someone else (an estate's executor,
+# administrator or personal representative; an agent under a power of attorney), so it is not
+# personally the debtor or owner. Unless the string also says INDIVIDUALLY, the name read out
+# of it takes a kind the matcher caps at review (resolve.py caps 'estate' and 'trust'; there
+# is no kind of its own for a fiduciary): 'estate' for an estate's representative, 'trust' for
+# an attorney in fact (a fiduciary like a trustee).
+_FOR_ESTATE = re.compile(r"\b(?:EXECUTOR|EXECUTRIX|EXEC|ADMINISTRATOR|ADMINISTRATRIX|ADMR|ADMX|"
+                         r"ADM|PERSONAL\s+REPRESENTATIVE|PR)\b")  # fmt: skip
+_FOR_AGENT = re.compile(r"\b(?:ATTORNEY\s+IN\s+FACT|AIF|POA)\b")
+
+
+_OFFICE = re.compile(r"\s*ADMINISTRATOR\b")
+
+
+def _role_spans(s: str) -> list[re.Match[str]]:
+    """The ROLES in s, except an ADMINISTRATOR opening it ("ADMINISTRATOR OF VETERANS AFFAIRS"
+    is the office itself; "EXEC OF ESTATE MARY SMITH" opens with a role)."""
+    return [m for m in ROLES.finditer(s) if not (m.start() == 0 and _OFFICE.match(m.group(0)))]
 
 
 def _roles(s: str) -> str:
-    """s with ROLES read out, except an ADMINISTRATOR opening it ("ADMINISTRATOR OF VETERANS
-    AFFAIRS" is the office itself; "EXEC OF ESTATE MARY SMITH" opens with a role)."""
-    keep = re.compile(r"\s*ADMINISTRATOR\b")
-    return ROLES.sub(lambda m: m.group(0) if m.start() == 0 and keep.match(m.group(0)) else " ", s)
+    """s with ROLES read out (_role_spans)."""
+    for m in reversed(_role_spans(s)):
+        s = f"{s[: m.start()]} {s[m.end() :]}"
+    return s
+
+
+def _fiduciary(s: str) -> str | None:
+    """The capped kind for a party s prints in a fiduciary capacity (_FOR_ESTATE, _FOR_AGENT),
+    or None: no such role, or the party also signs INDIVIDUALLY."""
+    roles = " ".join(m.group(0) for m in _role_spans(s))
+    if re.search(r"\bINDIVIDUALLY\b", roles):
+        return None
+    if _FOR_ESTATE.search(roles):
+        return "estate"
+    return "trust" if _FOR_AGENT.search(roles) else None
+
+
+# Words that name nobody when deciding whether a role sits between two people (_glued).
+_FILLER = re.compile(r"^(?:AS|BY|ITS|HIS|HER|FOR|\d+)$")
+_SEPARATOR = re.compile(r"^(?:[&/;+]|AND)$")
+
+
+def _glued(raw: str) -> bool:
+    """True when a role (ROLES) or an estate's mark (ESTATE_MARK, HEIR OF) is printed between
+    two people with no & / AND between them: 'SMITH JOHN EXECUTOR JONES MARY', 'JONES MARY BY
+    SMITH JOHN AIF', 'SMITH JOHN, HEIR OF JONES MARY'. Reading the role out would glue the two
+    into one made-up person; such a string gives no variant (the raw string matches as it is,
+    as on main). A trustee's OF ('SMITH JOHN TRUSTEE OF THE JONES TRUST') parts two renderings
+    and is no glue."""
+    text = re.sub(r"\bLIFE\s+EST(ATE)?\b|\bREAL\s+ESTATE\b", " ", raw.upper())
+    text = re.sub(r"\s+", " ", re.sub(r"[^A-Z0-9&/;+' ]+", " ", text)).strip()
+    text = re.sub(r"\s*([&/;+])\s*", r" \1 ", text)
+    marks = [(m.start(), m.end()) for m in _role_spans(text)]
+    marks += [(m.start(), m.end()) for m in ESTATE_MARK.finditer(text)]
+    if marks and re.search(r"\bBY\b", text):  # BY between two people, when a role is printed
+        marks += [(m.start(), m.end()) for m in re.finditer(r"\bBY\b", text)]
+    if not marks:
+        return False
+    seps = [(m.start(), m.end()) for m in _TRUSTEE_OF.finditer(text)]
+    # each word: 'n' a name word, 'm' in a mark, 's' a separator, 'f' a filler
+    kinds = []
+    for w in re.finditer(r"\S+", text):
+        a = w.start()
+        if any(x <= a < y for x, y in seps) or _SEPARATOR.match(w.group(0)):
+            kinds.append("s")
+        elif any(x <= a < y for x, y in marks):
+            kinds.append("m")
+        elif (_FILLER.match(w.group(0)) or w.group(0) in TRUST_WORDS
+              or w.group(0) in ESTATE_WORDS or TAGS.fullmatch(w.group(0))):  # fmt: skip
+            kinds.append("f")
+        else:
+            kinds.append("n")
+    # a run of marks and fillers that holds a mark, with a name word on each side
+    seq = re.sub(r"f", "", "".join(kinds))
+    return bool(re.search(r"nm+n", seq))
 
 
 # A trustee's own name, then the trust's ("SMITH JOHN TRUSTEE OF THE SMITH FAMILY TRUST",
 # "SMITH JOHN TRUSTEE OF THE ROBERT & ANN JONES TRUST"): two renderings, read apart; a trust
 # name that only repeats the trustee's words names nobody new.
 _TRUSTEE_OF = re.compile(r"\b(?:AS\s+)?(TRUSTEES?|TTEES?|TRS?)\s+OF\s+(?:THE\s+)?")
+_OF_TRUST = "0OFTRUST0"  # where _trust parts a trustee from the trust's name (no word prints it)
 # Business words a company's name can print without a legal form (SMITH SAND & GRAVEL, J & W
 # TRUCKING, ACME REAL ESTATE): match time only, so load-time readings stay as they are. Each
 # was checked against the local stored person names (docs/name_reading.md): none is a
@@ -209,8 +280,57 @@ MATCH_BUSINESS_WORDS = frozenset({
 _MATCH_BUSINESS = re.compile(
     r"(?<!LIFE )\bREAL\s+ESTATE\b|\bSECRETARY\s+OF\b|\bURBAN\s+DEVELOP|"
     r"\bFREDDIE\s+MAC\b|\bFANNIE\s+MAE\b|\bORDER\s+OF\b|"
-    r"\bSERIES\s+[0-9IVX]+\b.*\bTRUST\b|\bL\s+P\s*$|\bREDI\s*MIX\b|\bREADY\s*MIX\b"
+    r"\bSERIES\s+[0-9IVX]+\b.*\bTRUST\b|\bREDI\s*MIX\b|\bREADY\s*MIX\b"
 )
+# A closing L P: a limited partnership, or a person's two initials. After a census first name
+# it is the initials (QUELLIN JOHN L P, as orgs.join_spaced_forms keeps 'JOHN L P' a person);
+# elsewhere, like a MATCH_BUSINESS_WORDS word, it makes a company only where the string does
+# not read as people (_reads_as_people).
+_LP = re.compile(r"\bL\s+P\s*$")
+
+
+def _lp(words: list[str]) -> bool:
+    """words close in L P that are no person's two initials (_LP)."""
+    if not _LP.search(" ".join(words)):
+        return False
+    return not (len(words) >= 3 and words[-3] in first_names())
+
+
+def _trade(words: list[str]) -> bool:
+    return bool(set(words) & MATCH_BUSINESS_WORDS) or _lp(words)
+
+
+def _reads_as_people(text: str) -> bool:
+    """A joint of people whose names hold a trade word or a closing L P ('QUARRY QUELLIN &
+    MARY', 'ZORVAN JOHN BAPTIST & MARY', 'ZORVAN MARY & QUELLIN L P'): two parts or more, a
+    census first name among them, and every trade word inside a full name (not a bare given
+    name, with a word beside it that is no trade word) that is not the surname a FIRST LAST
+    string shares ('JOHN & MARY ZORBEK FARMS': the trade word closes the last part after bare
+    given names). 'ZORBEK SAND & GRAVEL', 'J & W TRUCKING', 'ZORBEK WELDING AND REPAIR
+    SERVICE' and 'ZORBEK & PELLMOR RENTALS' are companies. In doubt, the people are read."""
+    parts = [p.split() for p in SPLIT.split(text) if p.strip()]
+    if len(parts) < 2:
+        return False
+    fn = first_names()
+    if not any(len(w) > 1 and w in fn and w not in MATCH_BUSINESS_WORDS for p in parts for w in p):
+        return False
+    lp = {"L", "P"}
+    for i, p in enumerate(parts):
+        if not _trade(p):
+            continue
+        rest = [w for w in p if w not in MATCH_BUSINESS_WORDS and w not in lp]
+        if len(p) < 2 or _bare(p) or not any(len(w) > 1 for w in rest):
+            return False
+        if _lp(p) and set(rest) & TRUST_WORDS:
+            return False  # QUELLIN FAMILY L P: a family partnership, not initials
+        if i == len(parts) - 1 and all(_bare(q) for q in parts[:-1]):
+            # FIRST LAST: the trade word would be every person's surname. People only when
+            # each given name before it is a census first name and the last part holds one
+            # trade word ('JOHN & MARY QUARRY'; not 'JOHN & MARY ZORBEK FARMS PTNS')
+            given = all(any(len(w) > 1 and w in fn for w in q) for q in parts[:-1])
+            if not given or len(set(p) & MATCH_BUSINESS_WORDS) + _lp(p) > 1:
+                return False
+    return True
 
 
 def _name_key(s: str) -> str:
@@ -368,6 +488,14 @@ def _people(name: str, order: Order | None) -> list[str]:
     """The people a trust's or an estate's cleaned name prints. A slash between two full
     renderings of the same people ('SMITH JOHN & MARY TRUSTEES/JOHN & MARY SMITH REV TRUST')
     parts them; a slash between two first names ('SMITH JOHN/MARY') is an and."""
+    if _OF_TRUST in name.split():  # the trust a trustee signs for (_trust)
+        head, _, tail = name.partition(_OF_TRUST)
+        # a trust's name that only repeats the trustee's words ('SMITH MARY ANN TRUSTEE OF THE
+        # MARY ANN', a trust named for its trustee) or is one word ('SMITH JOHN TRUSTEE OF THE
+        # JONES FAMILY TRUST': a family's name) adds nobody
+        if set(tail.split()) <= set(head.split()) or len(tail.split()) < 2:
+            return _people(head.strip(), order)
+        name = f"{head.strip()} / {tail.strip()}"
     if ";" in name:  # 'X FAMILY TRUST;;;X PAUL J TRUSTEE': each rendering on its own
         segs = [x.strip() for x in name.split(";") if x.strip()]
         return list(dict.fromkeys(n for seg in segs for n in _people(seg, order)))
@@ -376,10 +504,8 @@ def _people(name: str, order: Order | None) -> list[str]:
     # TRUSTEES OF THE SMITH FAMILY TRUST' leaves SMITH): it adds nobody
     segs = [x for x in segs if not _bare(x.split())
             or not set(x.split()) <= {w for y in segs if y != x for w in y.split()}]  # fmt: skip
-    # a later rendering that only repeats the words of the ones before it ('SMITH MARY ANN
-    # TRUSTEE / MARY ANN', a trust named for its trustee) adds nobody either
-    segs = [x for i, x in enumerate(segs)
-            if not i or not set(x.split()) <= {w for y in segs[:i] for w in y.split()}]  # fmt: skip
+    # A later printed rendering is kept even when its words are a subset of an earlier one
+    # ('SMITH JOHN A TR / SMITH JOHN'): it keys differently and may be another person.
     if (len(segs) > 1 and all(not _bare(x.split()) for x in segs)) or (
             len(segs) == 1 and segs[0] != name.strip()):  # fmt: skip
         found = [n for seg in segs for n in _people(seg, order)]
@@ -410,7 +536,7 @@ def _trust(name: str, order: Order | None = None) -> list[str] | None:
     name = re.sub(r"\bREAL\s+ESTATE\b", " ", name)  # what the trust holds, not a name
     m = _TRUSTEE_OF.search(name)
     if m and _enough(name[: m.start()].split()):
-        name = f"{name[: m.start()]} {m.group(1)} / {name[m.end() :]}"
+        name = f"{name[: m.start()]} {m.group(1)} {_OF_TRUST} {name[m.end() :]}"
     kept = " ".join(w for w in _apart(name) if w not in TRUST_WORDS and not w.isdigit())
     return _people(kept, order)
 
@@ -426,6 +552,8 @@ def owner_name_variants(raw: str | None, order: Order | None = None) -> list[tup
         return []
     plain = re.sub(r"\s+", " ", _clean(raw)).strip()
     raw = _undouble(raw)
+    if _glued(raw):  # a role printed between two people: no variant (_glued)
+        return []
     signed = _roles(_clean(raw))  # read out what the party signs as (ROLES)
     name = re.sub(
         r"\s+", " ", re.sub(r"^\s*(?:[&/;+]|AND\b)|(?:[&/;+]|\bAND)\s*$", " ", signed)
@@ -449,6 +577,9 @@ def owner_name_variants(raw: str | None, order: Order | None = None) -> list[tup
     one = not SPLIT.search(name) and _enough(name.split())
     if not found and one and _name_key(name) != _name_key(raw):
         found = [(name, "alias")]
+    capped = _fiduciary(_clean(raw))  # signs for someone else: never a plain alias or joint
+    if capped:
+        found = [(n, capped if kind in ("alias", "joint") else kind) for n, kind in found]
     seen: set[str] = set()
     out = []
     for n, kind in found:
@@ -490,7 +621,9 @@ def is_company(raw: str) -> bool:
     m = re.match(r"\s*([A-Z]+)\s*,\s*([A-Z]+)\b", raw.upper())
     if m and m.group(2) in first_names():
         text = text.split(" ", 1)[1] if " " in text else ""
-    return bool(set(text.split()) & MATCH_BUSINESS_WORDS) or bool(_MATCH_BUSINESS.search(text))
+    if _MATCH_BUSINESS.search(text):
+        return True
+    return _trade(text.split()) and not _reads_as_people(text)
 
 
 # What a national association's name holds beside its N.A.

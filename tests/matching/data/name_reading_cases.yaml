@@ -2034,6 +2034,37 @@ cases:
 - {raw: "ZORBEK ANN M TOD", people: [ZORBEK ANN M], kind: alias, company: false, why: "transfer on death, closing the string"}
 - {raw: "FLOWERS BY ZORBEK", people: [], kind: null, company: false, why: "BY inside a business name"}
 - {raw: "ZORBEK, ANN, ESTATE, DECEASED, BY SOLE BENEFICIARY", people: [ZORBEK ANN], kind: estate, company: false, why: "signed by the sole beneficiary"}
-- {raw: "ZORBEK, MICHAEL/ADM", people: [ZORBEK MICHAEL], kind: alias, company: false, why: "an administrator, after a slash"}
+- {raw: "ZORBEK, MICHAEL/ADM", people: [ZORBEK MICHAEL], kind: estate, company: false, why: "an administrator, after a slash: a fiduciary, capped like an estate"}
 - {raw: "CONFEDERATED, TRIBES AND BANDS OF THE ZORBEK", people: [], kind: null, company: true, why: "a tribal nation"}
 - {raw: "HOUSING, AND URBAN DEVELOP SECRETARY OF", people: [], kind: null, company: true, why: "a federal department, inverted"}
+# 2026-12-30, the second adversarial review of PR 423 (tests/matching/test_name_break_423.py),
+# made-up names.
+- {raw: "ZORVAN MARY & TOD", people: [ZORVAN MARY, ZORVAN TOD], kind: joint, company: false, why: "TOD after & is a given name, not transfer on death"}
+- {raw: "ZORVAN MARY K AND TOD", people: [ZORVAN MARY K, ZORVAN TOD], kind: joint, company: false, why: "TOD after AND is a given name"}
+- {raw: "QUARRY QUELLIN & MARY", people: [QUARRY QUELLIN, QUARRY MARY], kind: joint, company: false, why: "a trade word as a surname in a joint of people"}
+- {raw: "JOHN QUARRY & MARY", people: [JOHN QUARRY, MARY QUARRY], kind: joint, company: false, why: "a trade word as a first-last surname"}
+- {raw: "JOHN & MARY QUARRY", people: [JOHN QUARRY, MARY QUARRY], kind: joint, company: false, why: "a trade word closing a first-last joint of census first names"}
+- {raw: "SERVICE QUELLIN & MARY", people: [SERVICE QUELLIN, SERVICE MARY], kind: joint, company: false, why: "SERVICE as a surname"}
+- {raw: "ZORVAN TIMBER & MARY", people: [ZORVAN TIMBER, ZORVAN MARY], kind: joint, company: false, why: "TIMBER as a given name"}
+- {raw: "ZORVAN JOHN BAPTIST & MARY", people: [ZORVAN JOHN BAPTIST, ZORVAN MARY], kind: joint, company: false, why: "BAPTIST as a middle name"}
+- {raw: "ZORVAN MARY & QUELLIN L P", people: [ZORVAN MARY, QUELLIN L P], kind: joint, company: false, why: "a closing L P is two initials beside a person"}
+- {raw: "ZORVAN JOHN L P", people: [], kind: null, company: false, why: "L P after a given name: two initials"}
+- {raw: "ZORBEK FAMILY L P", people: [], kind: null, company: true, why: "a family limited partnership"}
+- {raw: "ZORVAN MARY & QUELLIN FAMILY L P", people: [], kind: null, company: true, why: "a person and a family limited partnership: not initials"}
+- {raw: "ZORBEK WELDING AND REPAIR SERVICE", people: [], kind: null, company: true, why: "trade words on both sides of AND"}
+- {raw: "JOHN & MARY ZORBEK FARMS PTNS", people: [], kind: null, company: true, why: "two trade words closing a first-last string"}
+- {raw: "ZORVAN JOHN EXECUTOR QUELLIN MARY", people: [], kind: null, company: false, why: "an executor printed between two people: no glued person"}
+- {raw: "ZORVAN JOHN POA QUELLIN MARY", people: [], kind: null, company: false, why: "a POA between two people"}
+- {raw: "ZORVAN JOHN INDIVIDUALLY QUELLIN MARY", people: [], kind: null, company: false, why: "INDIVIDUALLY between two people"}
+- {raw: "QUELLIN MARY BY ZORVAN JOHN AIF", people: [], kind: null, company: false, why: "a principal by an attorney in fact"}
+- {raw: "ZORVAN JOHN, HEIR OF QUELLIN MARY", people: [], kind: null, company: false, why: "an heir of another person"}
+- {raw: "ZORVAN JOHN AS EXECUTOR OF THE ESTATE OF QUELLIN MARY", people: [], kind: null, company: false, why: "an executor of another person's estate"}
+- {raw: "ZORVAN JOHN ALAN TR / ZORVAN ALAN", people: [ZORVAN JOHN ALAN, ZORVAN ALAN], kind: trust, company: false, why: "a shorter slash rendering keys differently: kept"}
+- {raw: "ZORVAN JOHN A TR / ZORVAN JOHN", people: [ZORVAN JOHN A, ZORVAN JOHN], kind: trust, company: false, why: "a slash rendering without the initial: kept"}
+- {raw: "ZORVAN JOHN TRUSTEE OF THE QUELLIN FAMILY TRUST", people: [ZORVAN JOHN], kind: trust, company: false, why: "a family trust's one-word name names nobody"}
+- {raw: "ZORVAN JOHN AS EXECUTOR", people: [ZORVAN JOHN], kind: estate, company: false, why: "an executor: capped, not a plain alias"}
+- {raw: "ZORVAN JOHN PERSONAL REPRESENTATIVE", people: [ZORVAN JOHN], kind: estate, company: false, why: "a personal representative: capped"}
+- {raw: "ZORVAN JOHN ADMINISTRATOR", people: [ZORVAN JOHN], kind: estate, company: false, why: "an administrator: capped"}
+- {raw: "ZORVAN JOHN ATTORNEY IN FACT", people: [ZORVAN JOHN], kind: trust, company: false, why: "an attorney in fact: capped like a trustee"}
+- {raw: "ZORVAN JOHN POA", people: [ZORVAN JOHN], kind: trust, company: false, why: "a POA: capped like a trustee"}
+- {raw: "ZORVAN JOHN EXECUTOR & MARY", people: [ZORVAN JOHN, ZORVAN MARY], kind: estate, company: false, why: "a joint printed as executors: capped"}
