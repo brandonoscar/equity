@@ -1,11 +1,12 @@
 # The own date of each published owner list that is a year or more older than the day we read it
 # (read by equity.owner_dates). The lake dates an owner by owner_snapshot.observed_on, the day we
-# read the list. Reports show the date below beside it. Nothing stored changes, no owner is hidden.
+# read the list. The date below stands beside it. Nothing stored changes, no owner is hidden.
 #
 #   as_of       the last day the list's owners are known to describe: the edit, release or extract
 #               date the source gives, or the newest date on its rows. YYYY-MM where only the month
 #               is known. A sale recorded after it may be missing from the list.
 #   basis       what in the source says so, in one line ("that day", "that month": as_of)
+#   counties    the counties of a statewide list whose part is older, each with its own day
 #   checked_on  the day as_of was checked against the source's text recorded in config/counties/
 #
 # as_of does not mean:
@@ -85,7 +86,7 @@ mn.wadena.parcels: {as_of: 2024-06, basis: "data last edited that month; item 'W
 mo.bollinger.parcels: {as_of: 2023-12, basis: "data last edited that month", checked_on: 2026-12-28}
 mo.franklin.parcels: {as_of: 2025-04-30, basis: "data last edited that day", checked_on: 2026-12-28}
 mo.jasper.parcels: {as_of: 2022-06-20, basis: "data last edited that day", checked_on: 2026-12-28}
-ms.statewide.parcels: {as_of: 2024-08, basis: "the state's August 2024 release; DeSoto's part is older: its buyers run to 2024-01-04 (1,004 of 1,025 deeds of the 90 days up to that day, 53 of 625 of the 90 days after it)", checked_on: 2026-12-29}
+ms.statewide.parcels: {as_of: 2024-08, basis: "the state's August 2024 release; DeSoto's part is older: its buyers run to 2024-01-04 (1,004 of 1,025 deeds of the 90 days up to that day, 53 of 625 of the 90 days after it)", checked_on: 2026-12-29, counties: {"28033": 2024-01-04}}
 nd.mcintosh.parcels: {as_of: 2023-02-27, basis: "data last edited that day; tax year 2023", checked_on: 2026-12-28}
 nm.san_miguel.parcels: {as_of: 2023-06-09, basis: "layer 'San Miguel County parcel data 06/09/2023', data last edited that day", checked_on: 2026-12-28}
 nm.santa_fe.parcels: {as_of: 2025-06, basis: "data last edited that month", checked_on: 2026-12-28}
