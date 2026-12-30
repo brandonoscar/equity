@@ -68,7 +68,8 @@ kinds in matches.corroborated_by.
   person_name_change_address  same address, same first (and middle) name, another surname
                         ("JANE SMITH" / "JANE DOE": a marriage or divorce); the two
                         surnames are not both first names (that is a household) and not one
-                        letter apart (that is a typo)                            -> review
+                        letter apart (that is a typo). Not when the shared word is more often a
+                        surname (ZORVAN JACKSON / JACKSON ERIC: relatives)         -> review
   person_at_owner_occupied_property  a lot no source names an owner for (California rolls)
                         whose property address is the debtor's own address, and the roll's
                         latest homeowner exemption says an owner lives there       -> review
@@ -79,7 +80,11 @@ kinds in matches.corroborated_by.
                         the registries often do not say (an LLC need list no members) -> review.
                         Not when that address takes bills for more than MAIL_SHARED_MAX owner
                         names (a manager, lawyer or bank), or is the company's own property
-                        (a tenant there shares the address).
+                        (a tenant there shares the address). Not when more than
+                        DEBTORS_SHARED_MAX person debtors give the address (a mail drop), or the
+                        owner is a city, county or other public body. When only one side prints
+                        a unit, the owner is a trust, or the debtor's name is a business or a
+                        placeholder (NOT_A_PERSON), the two names must share a word.
 Company names that differ only in AND / & / THE, spaces or punctuation ("SMITH AND SONS",
 "SMITH & SONS", "THE SMITH SONS"; org_loose):
   org_name_loose_address    same address (or its building)                   -> auto
@@ -143,9 +148,12 @@ Output (Parquet under data/derived/<state>/, which is git-ignored: it names peop
                     and with recorder sources open mortgages and equity_est (see .equity);
                     the owner's stated share and equity_share_est (see SHARE_SQL)
   people.parquet    one row per debtor person or business (parties merged across liens and
-                    sources, see PEOPLE_SQL): open judgments, open amount, matched parcels.
+                    sources, see .identity): open judgments, open amount, matched parcels.
                     A lien naming several people ("JOHN & MARY DOE") is in each one's row.
   person_of.parquet debtor party -> person (several rows for a party that names several people)
+  same_name.parquet people kept apart although they share a full name, because a record gives no
+                    street address or the suffixes differ: "same name, not confirmed"
+                    (see .identity)
   claims.parquet    one row per debt (lis pendens aside): kind, source, legal form, claim or
                     signal, date, amount, released, debtor parties and people, and the
                     creditor of record (see CREDITOR_SQL; assignments not read); for court
@@ -202,6 +210,8 @@ import yaml
 
 from equity.config import CONFIG_DIR
 from equity.geo import state_fips
+from equity.matching import identity
+from equity.matching.names import BUSINESS_WORDS
 
 LAKE = Path("data/lake")
 DERIVED = Path("data/derived")
@@ -238,7 +248,7 @@ def temp_limit() -> str:
 MATCH_TABLES = (
     "addr", "addr_alias", "addr_base", "addr_names", "claim_creditor", "claims", "debtors",
     "match_subject", "matches", "o_by_addr", "owners", "parcel_value", "people", "person_of",
-    "subject_of", "subjects",
+    "same_name", "subject_of", "subjects",
 )  # fmt: skip
 
 
@@ -975,83 +985,8 @@ WHERE d.party_kind <> 'org' AND o.party_kind <> 'org' AND name_words(d.name_key)
   AND d.zip5 IS NOT NULL AND d.zip5 IN (o.mail_zip, o.situs_zip);
 """
 # One row per person or business behind the debtor parties: every source loads one party per
-# lien, so the same debtor appears once per ticket, warrant or judgment. Parties are the same
-# debtor when they share the identity key (org name, or person name_key, plus address key or
-# ZIP when known) or are matched by an auto rule to the same parcel-owner party. Connected
-# groups are merged with a fixed number of label-propagation passes (min party id wins),
-# which is deterministic. Parcel value is counted once per distinct parcel.
-PEOPLE_SQL = """
--- Who a people row is. A debtor party is one subject, except a lien that names several
--- people in one string ("JOHN & MARY DOE"): each of them is a subject of their own, and the
--- lien counts in each one's row (each is liable for it).
-CREATE TEMP TABLE subjects AS
-WITH split AS (SELECT DISTINCT party_id FROM debtors WHERE name_variant = 'joint')
-SELECT DISTINCT party_id || '#' || name_key AS subject, party_id, name_key,
-       variant_name AS name
-FROM debtors WHERE name_variant = 'joint'
-UNION ALL
-SELECT DISTINCT party_id, party_id, NULL, NULL FROM debtors
-WHERE party_id NOT IN (SELECT party_id FROM split);
-CREATE TEMP TABLE debtor_identity AS
-SELECT DISTINCT s.subject,
-       CASE WHEN starts_with(d.party_id, 'owner-of:') THEN d.party_id
-            WHEN d.party_kind = 'org' AND coalesce(d.org_name_norm, '') <> ''
-            THEN 'org:' || d.org_name_norm || '|' || coalesce(d.addr_key, d.zip5, '')
-            WHEN name_words(d.name_key) >= 2
-            THEN 'person:' || d.name_key || '|' || coalesce(d.addr_key, d.zip5, '')
-            ELSE 'party:' || d.party_id END AS identity
-FROM debtors d JOIN subjects s ON s.party_id = d.party_id
--- A party's own name and its aliases name it; each joint name names its own subject; a
--- trust's settlor is someone else and merges nothing.
-WHERE (s.name_key IS NULL AND coalesce(d.name_variant, 'alias') = 'alias')
-   OR (s.name_key = d.name_key AND d.name_variant = 'joint');
--- A person's liens at "12 MAIN ST APT 3" and at "12 MAIN ST" (same name) are one person:
--- the unit row also takes the building row's identity, when there is one.
-INSERT INTO debtor_identity
-SELECT DISTINCT s.subject, 'person:' || d.name_key || '|' || b.base_key
-FROM debtors d JOIN subjects s ON s.party_id = d.party_id
-JOIN addr_base b ON b.addr_key = d.addr_key AND b.base_key <> d.addr_key
-WHERE d.party_kind <> 'org' AND name_words(d.name_key) >= 2
-  AND ((s.name_key IS NULL AND coalesce(d.name_variant, 'alias') = 'alias')
-       OR (s.name_key = d.name_key AND d.name_variant = 'joint'))
-  AND 'person:' || d.name_key || '|' || b.base_key IN (SELECT identity FROM debtor_identity);
--- The subject a match belongs to: one joint name's match is that person's; any other match
--- of a split party (the whole string, an address) belongs to every name on it.
-CREATE TEMP TABLE match_subject AS
-SELECT DISTINCT s.subject, m.debtor_party_id, m.instrument_uid, m.owner_party_id,
-       m.parcel_uid, m.decision, m.owner_name_variant, m.debtor_name_variant
-FROM matches m JOIN subjects s ON s.party_id = m.debtor_party_id
-WHERE s.name_key IS NULL OR m.debtor_name_variant IS DISTINCT FROM 'joint'
-   OR s.name_key = m.key;
--- Each group (an identity key, or an auto-matched owner party) is a star around its smallest
--- subject, both ways, so the edges grow with the subjects, not with the square of a group.
-CREATE TEMP TABLE person_groups AS
-SELECT subject, identity AS grp FROM debtor_identity
-UNION
-SELECT DISTINCT subject, 'owner:' || owner_party_id FROM match_subject
-WHERE decision = 'auto' AND owner_party_id IS NOT NULL
-  -- Two people who matched one joint owner string ("SMITH JOHN & JANE") are two people,
-  -- and a split party's whole-string match is every name's, so it merges no one.
-  AND coalesce(owner_name_variant, 'alias') = 'alias'
-  AND coalesce(debtor_name_variant, 'alias') IN ('alias', 'joint')
-  AND (debtor_name_variant = 'joint'
-       OR debtor_party_id NOT IN (SELECT party_id FROM subjects WHERE name_key IS NOT NULL));
-CREATE TEMP TABLE person_edges AS
-WITH hub AS (SELECT grp, min(subject) AS h FROM person_groups GROUP BY grp)
-SELECT DISTINCT * FROM (
-    SELECT g.subject AS x, hub.h AS y FROM person_groups g JOIN hub USING (grp)
-    UNION ALL
-    SELECT hub.h, g.subject FROM person_groups g JOIN hub USING (grp)
-    UNION ALL
-    SELECT subject, subject FROM person_groups);
-CREATE TEMP TABLE subject_of AS
-SELECT x AS subject, min(y) AS person_id FROM person_edges GROUP BY x;
-"""
-PEOPLE_MERGE_STEP_SQL = """
-CREATE OR REPLACE TEMP TABLE subject_of AS
-SELECT e.x AS subject, min(p.person_id) AS person_id
-FROM person_edges e JOIN subject_of p ON p.subject = e.y GROUP BY e.x;
-"""
+# lien, so the same debtor appears once per ticket, warrant or judgment. Which parties are one
+# person is decided in equity.matching.identity. Parcel value is counted once per distinct parcel.
 PEOPLE_SUMMARY_SQL = """
 -- party -> person (a split party maps to each of its people).
 CREATE TEMP TABLE person_of AS
@@ -1201,7 +1136,6 @@ FROM w_cp cp JOIN w_party p ON p.party_id = cp.party_id
 WHERE cp.role IN ('creditor', 'plaintiff')
   AND 'writ:' || cp.case_uid IN (SELECT instrument_uid FROM debtors);
 """
-PEOPLE_PASSES = 12  # star edges: two hops per group
 PARCEL_ON_LIEN_SQL = """
 INSERT INTO candidates
 SELECT DISTINCT d.party_id, d.instrument_uid, NULL, l.parcel_uid, 'lien_names_parcel',
@@ -1395,22 +1329,29 @@ NAME_CHANGE_SQL = _near_name_sql(
                           name_only(o_name, d_name)[1]) > 1
   AND NOT (name_only(d_name, o_name)[1] IN (SELECT name FROM first_names)
            AND name_only(o_name, d_name)[1] IN (SELECT name FROM first_names))
-  -- the shared words hold the first name
+  -- the shared words hold the first name, not only a surname (JACKSON) that is one too
   AND EXISTS (SELECT 1 FROM unnest(string_split(d_name, ' ')) t(w)
               WHERE list_contains(string_split(o_name, ' '), t.w)
-                AND t.w IN (SELECT name FROM first_names))
+                AND t.w IN (SELECT name FROM first_names WHERE NOT mostly_surname))
   AND nick_key(d_name) <> nick_key(o_name)
 """,
 )
 
 
 def first_names(con: duckdb.DuckDBPyConnection) -> None:
-    """first_names(name): every first name in the 1990 Census lists (data/first_names_1990.txt)."""
-    path = Path(__file__).parent / "data" / "first_names_1990.txt"
+    """first_names(name, mostly_surname): every first name in the 1990 Census lists
+    (data/first_names_1990.txt), and whether it is more often a surname, like JACKSON
+    (data/surnames_1990.txt)."""
+    data = Path(__file__).parent / "data"
     con.execute(
-        "CREATE OR REPLACE TEMP TABLE first_names AS SELECT DISTINCT name FROM read_csv(?, "
-        "header=false, comment='#', columns={'name': 'VARCHAR'})",
-        [str(path)],
+        """
+        CREATE OR REPLACE TEMP TABLE first_names AS
+        SELECT DISTINCT name, name IN (
+            SELECT name FROM read_csv(?, header=false, comment='#',
+                                      columns={'name': 'VARCHAR'})) AS mostly_surname
+        FROM read_csv(?, header=false, comment='#', columns={'name': 'VARCHAR'})
+        """,
+        [str(data / "surnames_1990.txt"), str(data / "first_names_1990.txt")],
     )
     # name_only(a, b): the words of name key a that are not in b. name_typo(a, b): the same
     # number of words, exactly one differing word on each side, those two words at least 3
@@ -1683,6 +1624,33 @@ FROM hits WHERE addr_key IN (SELECT addr_key FROM one);
 # bills for more owner names than this is an office (a property manager, a law firm, a bank's
 # escrow desk), not someone's home. TODO(Brandon): confirm 10.
 MAIL_SHARED_MAX = 10
+# An address that more different person debtors than this give is a mail drop, a registered
+# agent, a virtual office or a shelter: sharing it links nobody. For a suite, the whole
+# building is counted (each box or desk has its own number). TODO(Brandon): confirm 5.
+DEBTORS_SHARED_MAX = 5
+# Words that show a "person" debtor is a business or no one in particular.
+_TRADE_WORDS = (
+    "UNKNOWN TENANT TENANTS OCCUPANT OCCUPANTS HEIRS DBA SHOP STORE MARKET RESTAURANT CAFE "
+    "PIZZA GRILL SALON SPA CLEANERS CLEANING CONSTRUCTION CONTRACTING CONTRACTORS PAINTING "
+    "ROOFING PLUMBING ELECTRIC ELECTRICAL ELECTRONIC LANDSCAPING TRUCKING TRANSPORT LOGISTICS "
+    "MOTORS AUTO AUTOMOTIVE REPAIR DESIGN DESIGNS STUDIO SOLUTIONS SYSTEMS TECHNOLOGIES "
+    "CONSULTING CONSULTANTS ASSOCIATES INDUSTRIES INTERNATIONAL DISTRIBUTION SUPPLY WHOLESALE "
+    "IMPORTS PRODUCTS MANAGEMENT MARKETING MEDIA ENGINEERING INSURANCE CLINIC MEDICAL DENTAL "
+    "CENTER COMMUNICATIONS CATERING FITNESS SCHOOL ACADEMY INC LLC CORP LTD LLP PLLC SHOPS "
+    "SANDWICH DELI GROCERY LIQUOR BAKERY LOUNGE CLUB LODGE MOTEL HOTEL GYM WELLNESS "
+    "SPECIALISTS INSTITUTE AGENCY MECHANICAL HEATING COOLING ENVIRONMENTAL EQUIPMENT "
+    "PACKAGING CREATIONS BRANDS TRAVEL REALTORS HOSPITAL PHARMACY LC PROPERTY "
+)
+NOT_A_PERSON = sorted((BUSINESS_WORDS - {"CHURCH"}) | set(_TRADE_WORDS.split()))
+# Owners whose tax bills reach many people's addresses without being anyone's company.
+PUBLIC_OWNER = (
+    r"\b(CITY|TOWN|VILLAGE|COUNTY|STATE|PARISH|BOROUGH) OF\b|\b(HOUSING|PORT|TRANSIT) AUTHORITY\b"
+    r"|\bSCHOOL DISTRICT\b|\bUNITED STATES\b|\bDEP(ARTMEN)?T OF\b"
+)
+# A trust or life estate that is no company (REAL ESTATE LLC is one).
+TRUST_OWNER = r"\b(TRUST|TRUSTEES?|TTEES?|TRS?|LIFE ESTATE)\b"
+COMPANY_FORM = r"\b(LLC|L L C|INC|CORP|CO|LTD|LP|LLP|COMPANY|CORPORATION)\b"
+_NOT_PEOPLE = ", ".join(f"'{w}'" for w in NOT_A_PERSON)
 ORG_MAILING_SQL = f"""
 CREATE TEMP TABLE org_mail AS
 WITH busy AS (
@@ -1701,21 +1669,46 @@ WITH busy AS (
     SELECT DISTINCT org_name_norm, situs_key FROM owners
     WHERE party_kind = 'org' AND situs_key IS NOT NULL
 )
-SELECT DISTINCT o.party_id, o.parcel_uid, o.mail_key FROM owners o
+SELECT DISTINCT o.party_id, o.parcel_uid, o.mail_key, o.name_key,
+       regexp_matches(upper(o.raw_name), '{TRUST_OWNER}')
+           AND NOT regexp_matches(upper(o.raw_name), '{COMPANY_FORM}') AS is_trust
+FROM owners o
 WHERE o.party_kind = 'org' AND coalesce(o.org_name_norm, '') <> '' AND o.mail_key IS NOT NULL
+  AND NOT regexp_matches(upper(o.raw_name), '{PUBLIC_OWNER}')
   AND o.mail_key NOT IN (SELECT mail_key FROM busy)
   AND NOT EXISTS (SELECT 1 FROM own_lot l
                   WHERE l.org_name_norm = o.org_name_norm AND l.situs_key = o.mail_key);
 INSERT INTO candidates
-WITH dp AS MATERIALIZED (  -- addresses first, never every debtor with every owner
-    SELECT d.party_id, d.instrument_uid, d.addr_key, aa.k2 AS place
-    FROM debtors d JOIN addr_alias aa ON aa.k = d.addr_key
-    WHERE d.party_kind <> 'org' AND name_words(d.name_key) >= 2
+WITH people AS MATERIALIZED (
+    SELECT party_id, instrument_uid, addr_key, name_key FROM debtors
+    WHERE party_kind <> 'org' AND name_words(name_key) >= 2 AND addr_key IS NOT NULL
+), crowded AS (
+    SELECT addr_key FROM people GROUP BY addr_key
+    HAVING count(DISTINCT name_key) > {DEBTORS_SHARED_MAX}
+    UNION
+    SELECT b.addr_key FROM addr_base b
+    WHERE (b.addr_key = b.base_key OR regexp_matches(b.addr_key, ' (STE|SUITE|PMB) '))
+      AND b.base_key IN (
+        SELECT b2.base_key FROM people p JOIN addr_base b2 ON b2.addr_key = p.addr_key
+        WHERE b2.addr_key = b2.base_key OR regexp_matches(b2.addr_key, ' (STE|SUITE|PMB) ')
+        GROUP BY b2.base_key HAVING count(DISTINCT p.name_key) > {DEBTORS_SHARED_MAX})
+), dp AS MATERIALIZED (  -- addresses first, never every debtor with every owner
+    SELECT d.party_id, d.instrument_uid, d.addr_key, aa.k2 AS place,
+           list_has_any(string_split(d.name_key, ' '), [{_NOT_PEOPLE}]) AS is_business,
+           list_filter(string_split(d.name_key, ' '),
+                       lambda w: length(w) >= 3 AND w NOT IN ({_NOT_PEOPLE})) AS own_words
+    FROM people d JOIN addr_alias aa ON aa.k = d.addr_key
+    WHERE d.addr_key NOT IN (SELECT addr_key FROM crowded)
 )
 SELECT DISTINCT d.party_id, d.instrument_uid, m.party_id, m.parcel_uid,
        'person_at_org_owner_mailing', d.addr_key
-FROM dp d JOIN org_mail m ON m.mail_key = d.place;
-"""  # noqa: S608 - the cap is a constant
+FROM dp d JOIN org_mail m ON m.mail_key = d.place
+-- One side's unit unknown (another tenant of the building?), a trust (someone else's in the
+-- household?) or a business as debtor (a tenant?): only when the owner's name holds one of the
+-- debtor's own words ("CLARK'S DELI" and CLARK DELI LLC).
+WHERE (d.place = d.addr_key AND NOT m.is_trust AND NOT d.is_business)
+   OR list_has_any(string_split(m.name_key, ' '), d.own_words);
+"""  # noqa: S608 - the caps, words and patterns are constants
 
 
 # Evidence adds up: review rules fall into independent kinds of evidence. Rules of one kind
@@ -1797,7 +1790,7 @@ def match(
         FROM candidates
         QUALIFY row_number() OVER (
             PARTITION BY debtor_party_id, instrument_uid, owner_party_id, parcel_uid
-            ORDER BY CASE rule_id {ranks} END) = 1;
+            ORDER BY CASE rule_id {ranks} END, key) = 1;  -- key: the same pick every run
         ALTER TABLE matches ADD COLUMN owner_basis VARCHAR;
         ALTER TABLE matches ADD COLUMN owner_seen_on DATE;
         UPDATE matches SET owner_basis = o.owner_basis, owner_seen_on = o.owner_seen_on
@@ -1919,10 +1912,8 @@ def match(
     """,  # noqa: S608 - rule names are constants
     )
     drop_tables(con, "candidates", "roll_lot", "owner_name_variant", "debtor_name_variant")
-    timed("people groups", PEOPLE_SQL)
     with step(con, "people merge"):
-        for _ in range(PEOPLE_PASSES):
-            con.execute(PEOPLE_MERGE_STEP_SQL)
+        identity.merge(con)
     con.execute("CREATE OR REPLACE TEMP TABLE debt_kind (source_id VARCHAR, kind VARCHAR)")
     kinds = sorted(debt_kinds().items())
     if kinds:
@@ -1958,8 +1949,7 @@ def match(
     if _table_exists(con, "c_holder"):
         con.execute(CLAIM_ATTORNEY_SQL)
     timed("claims", CLAIMS_SQL.format(signal_forms=signal))
-    drop_tables(con, "debtor_identity", "person_groups", "person_edges", "unit_pair",
-                "claim_detail", "claim_case", "claim_attorney")  # fmt: skip
+    drop_tables(con, "unit_pair", "claim_detail", "claim_case", "claim_attorney")
 
 
 # A debt list that links more than this share of a run's owner parcels (and at least
@@ -2032,6 +2022,11 @@ def summary(con: duckdb.DuckDBPyConnection) -> dict[str, object]:
         },
         "outlier_sources": outliers(con),
         "people": one("SELECT count(*) FROM people"),
+        # Names shared by people the records do not show to be one (same_name.parquet).
+        "same_name_not_confirmed": {
+            "names": one("SELECT count(DISTINCT kind || name_key) FROM same_name"),
+            "people": one("SELECT count(DISTINCT person_id) FROM same_name"),
+        },
         "people_with_parcels": one("SELECT count(*) FROM people WHERE parcels > 0"),
         "people_open_amount_with_parcels": one(
             "SELECT round(sum(open_amount), 2) FROM people WHERE parcels > 0"
@@ -2098,6 +2093,7 @@ def run(
         "debtor_summary",
         "people",
         "person_of",
+        "same_name",
         "claims",
         "review_queue",
         "value_estimates",
