@@ -91,11 +91,12 @@ OTHER_LIENS = (
 # satisfaction and after the judgment (a lawsuit's earlier papers are not paid), or whose wording
 # says judgment, may be what it pays.
 OTHER_PAPERS = ("OTHER",)
-# PARTIAL: a partial satisfaction leaves the judgment open. STATE TAX: WV prints "STATE TAX
-# PARTIAL RELEASE" and "STATE TAX RELEASE" with no LIEN.
+# PARTIAL (and the whole words PART, PT, PTL, PARTL, PRTL, as in SATISFACTION IN PART): a
+# partial satisfaction leaves the judgment open; PARTY and APARTMENT do not match. STATE TAX:
+# WV prints "STATE TAX PARTIAL RELEASE" and "STATE TAX RELEASE" with no LIEN.
 OTHER_WORDING = (
     r"MORTG|MTG|DEED OF TRUST|TAX LIEN|\bFTL\b|\bSTL\b|MECHANIC|TERMINAT|LIS PENDENS|DELINQUEN"
-    r"|PARTIAL|STATE TAX"
+    r"|PARTIAL|\b(PART|PT|PTL|PARTL|PRTL)\b|STATE TAX"
 )
 # Generational suffixes, as the matcher's suffix_key reads them (equity.matching.resolve).
 SUFFIXES = ("JR", "SR", "II", "III", "IV", "V", "2ND", "3RD")
@@ -229,14 +230,27 @@ def resolve(
     come from every pair."""
     pairs = list(pairs)
     strong = {r for r, _, t in pairs if t <= 3}
-    decided = {
-        row[0]: row
-        for row in release_links.resolve([p for p in pairs if p[0] in strong], BASIS)
-        if row[1] == "released_parties"
-    }
+    # groups (joined by pairs) holding a satisfaction with no tie of 3 or less: only there do
+    # the pairings over strong satisfactions differ from those over all, so only there are
+    # they run a second time
+    root: dict[str, str] = {}
+
+    def find(x: str) -> str:
+        while root.setdefault(x, x) != x:
+            root[x] = root[root[x]]
+            x = root[x]
+        return x
+
+    for rel, jud, _ in pairs:
+        root[find("r" + rel)] = find("j" + jud)
+    weak = {find("r" + rel) for rel, _, _ in pairs if rel not in strong}
+    full = release_links.resolve(pairs, BASIS)
+    again = [p for p in pairs if p[0] in strong and find("j" + p[1]) in weak]
+    decided = {row[0]: row for row in full if find("j" + row[0]) not in weak}
+    decided.update({row[0]: row for row in release_links.resolve(again, BASIS)} if again else {})
     out = []
-    for j, status, release, basis, n, r in release_links.resolve(pairs, BASIS):
-        if j in decided:
+    for j, status, release, basis, n, r in full:
+        if j in decided and decided[j][1] == "released_parties":
             status, release, basis = paid, decided[j][2], decided[j][3]
         elif basis == "other_lien":
             status, release = "unclear", None
@@ -308,6 +322,24 @@ WHERE ip.role IN ({dr}, {cr}) AND name_words(name_key(p.raw_name)) >= 2;
 CREATE OR REPLACE TEMP TABLE jr_keys AS
 SELECT DISTINCT n.k FROM jr_all_names n JOIN jr_docs d USING (instrument_uid)
 WHERE d.chosen AND n.role = 'debtor';
+""")  # noqa: S608 - fixed role and type lists, and the caller's table names
+    # The co-debtors on those judgments and on satisfactions naming one of them, until none is
+    # new: a satisfaction naming a chosen debtor and a co-debtor may pay the co-debtor's
+    # judgment instead, so the filtered run reads the same groups as a run over every judgment.
+    while True:
+        con.execute("""
+CREATE OR REPLACE TEMP TABLE jr_new_keys AS
+SELECT DISTINCT n2.k FROM jr_all_names n1
+JOIN jr_docs d ON d.instrument_uid = n1.instrument_uid AND d.doc_type IN ('JUDGMENT', 'RELEASE')
+JOIN jr_all_names n2 ON n2.instrument_uid = n1.instrument_uid AND n2.role = 'debtor'
+WHERE n1.role = 'debtor' AND n1.k IN (SELECT k FROM jr_keys)
+  AND n2.k NOT IN (SELECT k FROM jr_keys)""")
+        row = con.execute("SELECT count(*) FROM jr_new_keys").fetchone()
+        if not row or not row[0]:
+            break
+        con.execute("INSERT INTO jr_keys SELECT k FROM jr_new_keys")
+    con.execute("DROP TABLE jr_new_keys")
+    con.execute(f"""
 CREATE OR REPLACE TEMP TABLE jr_names AS
 SELECT n.* FROM jr_all_names n
 WHERE n.instrument_uid IN (SELECT instrument_uid FROM jr_docs WHERE chosen)

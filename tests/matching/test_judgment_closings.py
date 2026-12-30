@@ -5,6 +5,8 @@ second judgment. Synthetic, pseudonymized records."""
 
 from __future__ import annotations
 
+import pytest
+
 from equity.matching import judgment_releases as jr
 from equity.matching import release_links
 
@@ -223,3 +225,73 @@ def test_two_creditor_satisfactions_still_close_two_judgments():
     )
     assert status(out, "J1") == "paid_parties", out
     assert status(out, "J2") == "paid_parties", out
+
+
+# 2b. the filter follows co-debtors: a satisfaction naming the chosen debtor and a co-debtor
+# may pay the co-debtor's judgment, so the filtered run reads what the full run reads
+
+
+def codebtor_records(judgments):
+    return lake_tables(
+        [("s:J1", "JUDGMENT_LIEN", "JUDGMENT", "2018-01-02", "s"),
+         ("s:J3", "JUDGMENT_LIEN", "JUDGMENT", "2019-01-02", "s"),
+         ("s:S1", "RELEASE", "SATISFACTION", "2021-05-01", "s")],
+        [("s:J1", "s:p1", "debtor", "TESTOWNER ONE"), ("s:J1", "s:c", "creditor", CRED),
+         ("s:J3", "s:p2", "debtor", "TESTOWNER TWO"), ("s:J3", "s:c", "creditor", CRED),
+         ("s:S1", "s:p1", "debtor", "TESTOWNER ONE"), ("s:S1", "s:p2", "debtor", "TESTOWNER TWO"),
+         ("s:S1", "s:c", "creditor", CRED)],
+        judgments=judgments,
+    )  # fmt: skip
+
+
+def test_the_full_run_reads_a_co_debtors_judgment_as_a_competitor():
+    assert status(codebtor_records("true"), "s:J1") == "one_of_n"
+
+
+def test_the_weekly_filter_reads_a_co_debtors_judgment_as_a_competitor():
+    out = codebtor_records("instrument_uid = 's:J1'")
+    assert status(out, "s:J1") == "one_of_n", out
+
+
+# 4b. partial wording in short forms, as whole words only
+
+
+def one_satisfaction(raw):
+    return jr.for_records(
+        [("J1", "JUDGMENT", "2019-01-02", "JUDGMENT"), ("S1", "RELEASE", "2021-05-01", raw)],
+        [("J1", "debtor", "TESTOWNER ONE"), ("J1", "creditor", CRED),
+         ("S1", "debtor", "TESTOWNER ONE"), ("S1", "creditor", CRED)],
+        [], [],
+    )  # fmt: skip
+
+
+@pytest.mark.parametrize(
+    "raw",
+    ["PART SATISFACTION OF JUDGMENT", "PT SAT JDGMT", "PTL SAT", "PARTL REL OF JUDGMENT",
+     "PRTL SATISFACTION", "SATISFACTION IN PART"],
+)  # fmt: skip
+def test_a_short_partial_wording_does_not_pay_the_judgment(raw):
+    out = one_satisfaction(raw)
+    assert status(out, "J1") not in PAID, out
+
+
+@pytest.mark.parametrize("raw", ["SATISFACTION THIRD PARTY", "RELEASE APARTMENT JUDGMENT"])
+def test_party_and_apartment_are_not_partial_wording(raw):
+    assert status(one_satisfaction(raw), "J1") == "paid_parties"
+
+
+# 5b. the second pairing runs only where a vague satisfaction sits; a dense group stays fast
+
+
+def test_a_dense_group_without_vague_satisfactions_resolves_once(monkeypatch):
+    calls = []
+    real = release_links.resolve
+
+    def counted(pairs, basis=None):
+        calls.append(1)
+        return real(pairs, basis)
+
+    monkeypatch.setattr(release_links, "resolve", counted)
+    rows = jr.resolve([(f"S{s}", f"J{j}", 1) for s in range(6) for j in range(9)])
+    assert len(calls) == 1
+    assert {r[1] for r in rows} == {"one_of_n"}
