@@ -2819,3 +2819,35 @@ def test_a_judgment_paid_by_a_satisfaction_that_cites_nothing(lake: Path, tmp_pa
     assert row[3] == [{"instrument_uid": "i1", "status": "paid_parties", "release_uid": "sat1",
                        "basis": "creditor", "candidates": 1}]  # fmt: skip
     assert row[0] >= 100.0  # still counted: the label says paid, nothing is dropped
+
+
+def test_two_records_with_no_known_address_share_no_address(tmp_path: Path) -> None:
+    """A debtor at "UNKNOWN" and an owner of the same name whose bill goes to "UNKNOWN" in one
+    ZIP are a same-name-and-ZIP review lead, not one address; a real shared street is auto."""
+    lk = tmp_path / "lake"
+    d, o = lk / "zz.debts", lk / "zz.parcels"
+    lines = {"1": "UNKNOWN", "2": "12 ELM ST"}
+    names = {"1": "TESTOWNER ANN", "2": "TESTOWNER BEA"}
+    _write(d / "address" / "0.parquet", [_addr(f"a{n}", s, "10001") for n, s in lines.items()])
+    _write(o / "address" / "0.parquet", [
+        *[_addr(f"m{n}", s, "10001") for n, s in lines.items()],
+        *[_addr(f"s{n}", f"90{n} LOT RD", "10002") for n in lines]])  # fmt: skip
+    for folder, p, a in ((d, "d", "a"), (o, "o", "m")):
+        _write(folder / "party" / "0.parquet", [
+            {"party_id": f"{p}{n}", "raw_name": names[n], "party_kind": "person",
+             "org_name_norm": None, "address_id": f"{a}{n}"} for n in lines])  # fmt: skip
+    _write(d / "instrument_party" / "0.parquet",
+           [{"instrument_uid": f"i{n}", "party_id": f"d{n}", "role": "debtor"}
+            for n in lines])  # fmt: skip
+    _write(d / "instrument" / "0.parquet", [
+        {"instrument_uid": f"i{n}", "source_id": "zz.debts", "doc_type": "TAX_LIEN_STATE",
+         "recorded_on": "2026-01-01", "principal_amount": 10.0} for n in lines])  # fmt: skip
+    _write(o / "parcel" / "0.parquet",
+           [{"parcel_uid": f"p{n}", "situs_address_id": f"s{n}"} for n in lines])  # fmt: skip
+    _write(o / "owner_snapshot" / "0.parquet",
+           [{"parcel_uid": f"p{n}", "party_id": f"o{n}"} for n in lines])  # fmt: skip
+    run(lk, tmp_path / "out", ["zz.debts"], ["zz.parcels"])
+    got = {p: (rule, how) for p, rule, how in duckdb.connect().execute(
+        f"SELECT debtor_party_id, rule_id, decision "
+        f"FROM '{(tmp_path / 'out').as_posix()}/matches.parquet'").fetchall()}  # fmt: skip
+    assert got == {"d1": ("person_name_zip", "review"), "d2": ("person_name_address", "auto")}
