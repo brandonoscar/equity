@@ -1,0 +1,991 @@
+source_id,day,problem,site_count,stored,missing,reread_fixes,note
+pa.dauphin.recorder_index,2017-02-14,counted_twice,154,153,0,no,"153 papers stored; one entry the site lists twice; PR 427 read the day again, nothing is missing"
+pa.dauphin.recorder_index,2017-03-14,likely_closure,,0,can't tell,can't tell,usual 146; the county's other index is empty too
+pa.dauphin.recorder_index,2017-04-19,low_day,,35,0,no,usual 146; the loader read all the site counted
+pa.dauphin.recorder_index,2022-01-21,counted_twice,144,143,0,no,"143 papers stored; one entry the site lists twice; PR 427 read the day again, nothing is missing"
+pa.dauphin.recorder_index,2022-03-30,counted_twice,146,145,0,no,"145 papers stored; one entry the site lists twice; PR 427 read the day again, nothing is missing"
+pa.dauphin.recorder_index,2022-05-06,counted_twice,169,168,0,no,"168 papers stored; one entry the site lists twice; PR 427 read the day again, nothing is missing"
+pa.dauphin.recorder_index,2022-05-11,counted_twice,125,124,0,no,"124 papers stored; one entry the site lists twice; PR 427 read the day again, nothing is missing"
+pa.dauphin.recorder_index,2022-08-11,counted_twice,138,137,0,no,"137 papers stored; one entry the site lists twice; PR 427 read the day again, nothing is missing"
+pa.dauphin.recorder_index,2022-08-24,counted_twice,164,163,0,no,"163 papers stored; one entry the site lists twice; PR 427 read the day again, nothing is missing"
+pa.dauphin.recorder_index,2022-11-02,counted_twice,128,127,0,no,"127 papers stored; one entry the site lists twice; PR 427 read the day again, nothing is missing"
+pa.dauphin.recorder_index,2022-11-30,counted_twice,132,131,0,no,"131 papers stored; one entry the site lists twice; PR 427 read the day again, nothing is missing"
+pa.dauphin.recorder_index,2022-12-28,counted_twice,107,106,0,no,"106 papers stored; one entry the site lists twice; PR 427 read the day again, nothing is missing"
+pa.dauphin.recorder_index,2024-04-26,counted_twice,132,131,0,no,"131 papers stored; one entry the site lists twice; PR 427 read the day again, nothing is missing"
+pa.dauphin.recorder_index,2024-06-12,low_day,,34,0,no,usual 127; asked again 2026-12-30: the site still counts 34
+pa.dauphin.recorder_index,2025-02-18,low_day,,30,0,no,usual 108; the loader read all the site counted
+pa.dauphin.recorder_index,2026-01-26,likely_closure,,0,can't tell,can't tell,usual 132; the county's other index is empty too
+pa.dauphin.recorder_index,2026-06-17,counted_twice,128,127,0,no,"127 papers stored; one entry the site lists twice; PR 427 read the day again, nothing is missing"
+pa.dauphin.recorder_index,2026-10-23,counted_twice,129,128,0,no,"128 papers stored; one entry the site lists twice; PR 427 read the day again, nothing is missing"
+pa.dauphin.recorder_index,2026-10-28,empty_day,,0,0,no,usual 119; asked again 2026-12-30: the site still counts 0
+pa.dauphin.civil_judgments,2016-12-14,low_day,,20,can't tell,can't tell,usual 82
+pa.dauphin.civil_judgments,2017-03-14,likely_closure,,0,can't tell,can't tell,usual 64; the county's other index is empty too
+pa.dauphin.civil_judgments,2017-04-12,low_day,,23,can't tell,can't tell,usual 72
+pa.dauphin.civil_judgments,2017-04-13,low_day,,15,can't tell,can't tell,usual 54
+pa.dauphin.civil_judgments,2017-06-05,low_day,,16,can't tell,can't tell,usual 56
+pa.dauphin.civil_judgments,2017-08-16,low_day,,19,can't tell,can't tell,usual 68
+pa.dauphin.civil_judgments,2017-10-13,low_day,,15,can't tell,can't tell,usual 46
+pa.dauphin.civil_judgments,2017-11-08,low_day,,12,can't tell,can't tell,usual 39
+pa.dauphin.civil_judgments,2017-11-14,low_day,,12,can't tell,can't tell,usual 48
+pa.dauphin.civil_judgments,2017-12-13,low_day,,12,can't tell,can't tell,usual 38
+pa.dauphin.civil_judgments,2018-01-10,low_day,,13,can't tell,can't tell,usual 40
+pa.dauphin.civil_judgments,2018-02-12,low_day,,21,can't tell,can't tell,usual 66
+pa.dauphin.civil_judgments,2018-07-09,low_day,,6,can't tell,can't tell,usual 58
+pa.dauphin.civil_judgments,2018-07-18,low_day,,2,can't tell,can't tell,usual 40
+pa.dauphin.civil_judgments,2018-10-09,low_day,,10,can't tell,can't tell,usual 60
+pa.dauphin.civil_judgments,2018-11-01,low_day,,9,can't tell,can't tell,usual 30
+pa.dauphin.civil_judgments,2019-01-04,low_day,,5,can't tell,can't tell,usual 45
+pa.dauphin.civil_judgments,2019-01-09,low_day,,19,can't tell,can't tell,usual 60
+pa.dauphin.civil_judgments,2019-03-08,low_day,,11,can't tell,can't tell,usual 42
+pa.dauphin.civil_judgments,2019-04-17,low_day,,7,can't tell,can't tell,usual 49
+pa.dauphin.civil_judgments,2019-05-10,low_day,,14,can't tell,can't tell,usual 57
+pa.dauphin.civil_judgments,2019-06-03,low_day,,18,can't tell,can't tell,usual 60
+pa.dauphin.civil_judgments,2019-07-08,low_day,,16,can't tell,can't tell,usual 49
+pa.dauphin.civil_judgments,2019-07-09,low_day,,14,can't tell,can't tell,usual 60
+pa.dauphin.civil_judgments,2019-07-25,low_day,,13,can't tell,can't tell,usual 54
+pa.dauphin.civil_judgments,2019-08-08,low_day,,9,can't tell,can't tell,usual 54
+pa.dauphin.civil_judgments,2019-08-09,low_day,,14,can't tell,can't tell,usual 45
+pa.dauphin.civil_judgments,2019-08-28,low_day,,13,can't tell,can't tell,usual 40
+pa.dauphin.civil_judgments,2019-10-15,low_day,,4,can't tell,can't tell,usual 44
+pa.dauphin.civil_judgments,2019-10-24,low_day,,16,can't tell,can't tell,usual 52
+pa.dauphin.civil_judgments,2019-12-16,low_day,,14,can't tell,can't tell,usual 55
+pa.dauphin.civil_judgments,2020-02-05,low_day,,3,can't tell,can't tell,usual 51
+pa.dauphin.civil_judgments,2020-02-12,low_day,,1,can't tell,can't tell,usual 48
+pa.dauphin.civil_judgments,2020-03-27,likely_closure,,3,can't tell,can't tell,usual 23; Covid closures
+pa.dauphin.civil_judgments,2020-04-14,likely_closure,,1,can't tell,can't tell,usual 18; Covid closures
+pa.dauphin.civil_judgments,2020-04-21,likely_closure,,0,can't tell,can't tell,usual 18; Covid closures
+pa.dauphin.civil_judgments,2020-04-28,likely_closure,,1,can't tell,can't tell,usual 18; Covid closures
+pa.dauphin.civil_judgments,2020-05-04,likely_closure,,4,can't tell,can't tell,usual 18; Covid closures
+pa.dauphin.civil_judgments,2020-05-18,likely_closure,,3,can't tell,can't tell,usual 18; Covid closures
+pa.dauphin.civil_judgments,2020-05-21,likely_closure,,1,can't tell,can't tell,usual 12; Covid closures
+pa.dauphin.civil_judgments,2020-05-29,likely_closure,,5,can't tell,can't tell,usual 16; Covid closures
+pa.dauphin.civil_judgments,2020-06-02,likely_closure,,7,can't tell,can't tell,usual 22; Covid closures
+pa.dauphin.civil_judgments,2020-06-18,likely_closure,,3,can't tell,can't tell,usual 14; Covid closures
+pa.dauphin.civil_judgments,2020-07-08,low_day,,1,can't tell,can't tell,usual 13
+pa.dauphin.civil_judgments,2020-07-15,low_day,,3,can't tell,can't tell,usual 13
+pa.dauphin.civil_judgments,2020-09-25,low_day,,8,can't tell,can't tell,usual 26
+pa.dauphin.civil_judgments,2020-10-13,low_day,,1,can't tell,can't tell,usual 36
+pa.dauphin.civil_judgments,2020-10-19,low_day,,4,can't tell,can't tell,usual 23
+pa.dauphin.civil_judgments,2020-11-02,low_day,,3,can't tell,can't tell,usual 18
+pa.dauphin.civil_judgments,2020-12-17,low_day,,2,can't tell,can't tell,usual 33
+pa.dauphin.civil_judgments,2020-12-21,low_day,,7,can't tell,can't tell,usual 25
+pa.dauphin.civil_judgments,2020-12-23,low_day,,7,can't tell,can't tell,usual 25
+pa.dauphin.civil_judgments,2021-01-07,low_day,,7,can't tell,can't tell,usual 34
+pa.dauphin.civil_judgments,2021-01-14,low_day,,11,can't tell,can't tell,usual 34
+pa.dauphin.civil_judgments,2021-02-12,low_day,,4,can't tell,can't tell,usual 24
+pa.dauphin.civil_judgments,2021-02-19,low_day,,2,can't tell,can't tell,usual 24
+pa.dauphin.civil_judgments,2021-02-22,low_day,,4,can't tell,can't tell,usual 26
+pa.dauphin.civil_judgments,2021-03-11,low_day,,4,can't tell,can't tell,usual 32
+pa.dauphin.civil_judgments,2021-03-24,low_day,,5,can't tell,can't tell,usual 26
+pa.dauphin.civil_judgments,2021-03-31,low_day,,7,can't tell,can't tell,usual 26
+pa.dauphin.civil_judgments,2021-04-09,low_day,,5,can't tell,can't tell,usual 18
+pa.dauphin.civil_judgments,2021-04-20,low_day,,13,can't tell,can't tell,usual 40
+pa.dauphin.civil_judgments,2021-04-22,low_day,,3,can't tell,can't tell,usual 14
+pa.dauphin.civil_judgments,2021-04-26,low_day,,4,can't tell,can't tell,usual 26
+pa.dauphin.civil_judgments,2021-04-28,low_day,,2,can't tell,can't tell,usual 21
+pa.dauphin.civil_judgments,2021-05-07,low_day,,3,can't tell,can't tell,usual 16
+pa.dauphin.civil_judgments,2021-05-12,empty_day,,0,can't tell,can't tell,usual 26
+pa.dauphin.civil_judgments,2021-05-17,low_day,,8,can't tell,can't tell,usual 37
+pa.dauphin.civil_judgments,2021-05-26,low_day,,4,can't tell,can't tell,usual 30
+pa.dauphin.civil_judgments,2021-06-11,low_day,,4,can't tell,can't tell,usual 16
+pa.dauphin.civil_judgments,2021-06-28,low_day,,9,can't tell,can't tell,usual 30
+pa.dauphin.civil_judgments,2021-07-07,low_day,,4,can't tell,can't tell,usual 32
+pa.dauphin.civil_judgments,2021-08-23,low_day,,5,can't tell,can't tell,usual 31
+pa.dauphin.civil_judgments,2021-09-01,low_day,,7,can't tell,can't tell,usual 24
+pa.dauphin.civil_judgments,2021-09-16,low_day,,10,can't tell,can't tell,usual 35
+pa.dauphin.civil_judgments,2021-10-08,low_day,,10,can't tell,can't tell,usual 30
+pa.dauphin.civil_judgments,2021-11-05,low_day,,8,can't tell,can't tell,usual 25
+pa.dauphin.civil_judgments,2021-11-24,low_day,,2,can't tell,can't tell,usual 14
+pa.dauphin.civil_judgments,2021-12-06,low_day,,3,can't tell,can't tell,usual 22
+pa.dauphin.civil_judgments,2021-12-23,low_day,,4,can't tell,can't tell,usual 16
+pa.dauphin.civil_judgments,2022-01-03,low_day,,4,can't tell,can't tell,usual 25
+pa.dauphin.civil_judgments,2022-01-05,low_day,,5,can't tell,can't tell,usual 16
+pa.dauphin.civil_judgments,2022-01-18,low_day,,9,can't tell,can't tell,usual 33
+pa.dauphin.civil_judgments,2022-01-31,low_day,,8,can't tell,can't tell,usual 26
+pa.dauphin.civil_judgments,2022-03-14,low_day,,7,can't tell,can't tell,usual 25
+pa.dauphin.civil_judgments,2022-04-13,low_day,,1,can't tell,can't tell,usual 15
+pa.dauphin.civil_judgments,2022-04-14,low_day,,5,can't tell,can't tell,usual 18
+pa.dauphin.civil_judgments,2022-04-19,low_day,,5,can't tell,can't tell,usual 28
+pa.dauphin.civil_judgments,2022-05-16,low_day,,3,can't tell,can't tell,usual 16
+pa.dauphin.civil_judgments,2022-05-17,low_day,,5,can't tell,can't tell,usual 29
+pa.dauphin.civil_judgments,2022-06-14,low_day,,7,can't tell,can't tell,usual 27
+pa.dauphin.civil_judgments,2022-06-24,low_day,,4,can't tell,can't tell,usual 13
+pa.dauphin.civil_judgments,2022-07-07,empty_day,,0,can't tell,can't tell,usual 17
+pa.dauphin.civil_judgments,2022-07-08,low_day,,3,can't tell,can't tell,usual 14
+pa.dauphin.civil_judgments,2022-07-12,low_day,,7,can't tell,can't tell,usual 22
+pa.dauphin.civil_judgments,2022-07-19,low_day,,4,can't tell,can't tell,usual 22
+pa.dauphin.civil_judgments,2022-08-04,low_day,,1,can't tell,can't tell,usual 21
+pa.dauphin.civil_judgments,2022-08-31,low_day,,2,can't tell,can't tell,usual 12
+pa.dauphin.civil_judgments,2022-09-22,low_day,,7,can't tell,can't tell,usual 25
+pa.dauphin.civil_judgments,2022-09-28,low_day,,3,can't tell,can't tell,usual 11
+pa.dauphin.civil_judgments,2022-10-03,low_day,,4,can't tell,can't tell,usual 14
+pa.dauphin.civil_judgments,2022-10-11,low_day,,3,can't tell,can't tell,usual 19
+pa.dauphin.civil_judgments,2022-10-13,low_day,,5,can't tell,can't tell,usual 20
+pa.dauphin.civil_judgments,2022-10-14,low_day,,8,can't tell,can't tell,usual 26
+pa.dauphin.civil_judgments,2022-11-17,low_day,,4,can't tell,can't tell,usual 20
+pa.dauphin.civil_judgments,2022-11-30,low_day,,6,can't tell,can't tell,usual 20
+pa.dauphin.civil_judgments,2022-12-05,low_day,,5,can't tell,can't tell,usual 17
+pa.dauphin.civil_judgments,2023-01-19,low_day,,3,can't tell,can't tell,usual 16
+pa.dauphin.civil_judgments,2023-01-25,low_day,,3,can't tell,can't tell,usual 18
+pa.dauphin.civil_judgments,2023-01-30,low_day,,2,can't tell,can't tell,usual 17
+pa.dauphin.civil_judgments,2023-02-22,empty_day,,0,can't tell,can't tell,usual 14
+pa.dauphin.civil_judgments,2023-03-14,low_day,,5,can't tell,can't tell,usual 30
+pa.dauphin.civil_judgments,2023-03-22,low_day,,4,can't tell,can't tell,usual 14
+pa.dauphin.civil_judgments,2023-04-06,low_day,,4,can't tell,can't tell,usual 20
+pa.dauphin.civil_judgments,2023-04-12,low_day,,1,can't tell,can't tell,usual 14
+pa.dauphin.civil_judgments,2023-04-28,low_day,,4,can't tell,can't tell,usual 21
+pa.dauphin.civil_judgments,2023-05-02,low_day,,5,can't tell,can't tell,usual 26
+pa.dauphin.civil_judgments,2023-05-04,low_day,,4,can't tell,can't tell,usual 14
+pa.dauphin.civil_judgments,2023-05-09,low_day,,7,can't tell,can't tell,usual 24
+pa.dauphin.civil_judgments,2023-05-12,low_day,,3,can't tell,can't tell,usual 17
+pa.dauphin.civil_judgments,2023-05-19,low_day,,4,can't tell,can't tell,usual 21
+pa.dauphin.civil_judgments,2023-05-30,low_day,,4,can't tell,can't tell,usual 25
+pa.dauphin.civil_judgments,2023-06-15,low_day,,3,can't tell,can't tell,usual 16
+pa.dauphin.civil_judgments,2023-06-28,low_day,,3,can't tell,can't tell,usual 10
+pa.dauphin.civil_judgments,2023-07-12,low_day,,2,can't tell,can't tell,usual 8
+pa.dauphin.civil_judgments,2023-08-04,low_day,,4,can't tell,can't tell,usual 14
+pa.dauphin.civil_judgments,2023-08-17,low_day,,4,can't tell,can't tell,usual 15
+pa.dauphin.civil_judgments,2023-09-05,low_day,,5,can't tell,can't tell,usual 24
+pa.dauphin.civil_judgments,2023-09-07,empty_day,,0,can't tell,can't tell,usual 14
+pa.dauphin.civil_judgments,2023-09-12,low_day,,7,can't tell,can't tell,usual 24
+pa.dauphin.civil_judgments,2023-09-13,low_day,,4,can't tell,can't tell,usual 21
+pa.dauphin.civil_judgments,2023-09-20,low_day,,7,can't tell,can't tell,usual 24
+pa.dauphin.civil_judgments,2023-10-04,low_day,,5,can't tell,can't tell,usual 22
+pa.dauphin.civil_judgments,2023-11-08,low_day,,2,can't tell,can't tell,usual 24
+pa.dauphin.civil_judgments,2023-11-28,low_day,,5,can't tell,can't tell,usual 18
+pa.dauphin.civil_judgments,2024-01-02,low_day,,1,can't tell,can't tell,usual 18
+pa.dauphin.civil_judgments,2024-01-03,low_day,,1,can't tell,can't tell,usual 24
+pa.dauphin.civil_judgments,2024-01-04,low_day,,4,can't tell,can't tell,usual 24
+pa.dauphin.civil_judgments,2024-01-05,low_day,,3,can't tell,can't tell,usual 22
+pa.dauphin.civil_judgments,2024-01-11,low_day,,7,can't tell,can't tell,usual 22
+pa.dauphin.civil_judgments,2024-01-16,low_day,,3,can't tell,can't tell,usual 18
+pa.dauphin.civil_judgments,2024-01-30,low_day,,4,can't tell,can't tell,usual 15
+pa.dauphin.civil_judgments,2024-02-01,low_day,,4,can't tell,can't tell,usual 20
+pa.dauphin.civil_judgments,2024-02-07,low_day,,5,can't tell,can't tell,usual 26
+pa.dauphin.civil_judgments,2024-02-20,low_day,,5,can't tell,can't tell,usual 21
+pa.dauphin.civil_judgments,2024-02-23,low_day,,4,can't tell,can't tell,usual 24
+pa.dauphin.civil_judgments,2024-03-01,empty_day,,0,0,no,usual 25; asked again 2026-12-30: the site still counts 0
+pa.dauphin.civil_judgments,2024-03-05,low_day,,6,can't tell,can't tell,usual 22
+pa.dauphin.civil_judgments,2024-03-11,low_day,,6,can't tell,can't tell,usual 26
+pa.dauphin.civil_judgments,2024-03-28,low_day,,3,can't tell,can't tell,usual 22
+pa.dauphin.civil_judgments,2024-04-03,low_day,,5,can't tell,can't tell,usual 24
+pa.dauphin.civil_judgments,2024-05-10,low_day,,2,can't tell,can't tell,usual 32
+pa.dauphin.civil_judgments,2024-05-16,low_day,,6,can't tell,can't tell,usual 19
+pa.dauphin.civil_judgments,2024-05-30,low_day,,1,can't tell,can't tell,usual 17
+pa.dauphin.civil_judgments,2024-06-18,low_day,,4,can't tell,can't tell,usual 16
+pa.dauphin.civil_judgments,2024-06-20,low_day,,5,can't tell,can't tell,usual 17
+pa.dauphin.civil_judgments,2024-07-23,low_day,,2,can't tell,can't tell,usual 14
+pa.dauphin.civil_judgments,2024-08-08,low_day,,5,can't tell,can't tell,usual 20
+pa.dauphin.civil_judgments,2024-08-14,low_day,,2,can't tell,can't tell,usual 16
+pa.dauphin.civil_judgments,2024-08-16,low_day,,5,can't tell,can't tell,usual 18
+pa.dauphin.civil_judgments,2024-08-21,low_day,,4,can't tell,can't tell,usual 16
+pa.dauphin.civil_judgments,2024-08-27,low_day,,7,can't tell,can't tell,usual 22
+pa.dauphin.civil_judgments,2024-08-28,low_day,,4,can't tell,can't tell,usual 20
+pa.dauphin.civil_judgments,2024-08-29,low_day,,7,can't tell,can't tell,usual 22
+pa.dauphin.civil_judgments,2024-08-30,low_day,,2,can't tell,can't tell,usual 14
+pa.dauphin.civil_judgments,2024-09-03,low_day,,4,can't tell,can't tell,usual 22
+pa.dauphin.civil_judgments,2024-09-09,low_day,,4,can't tell,can't tell,usual 18
+pa.dauphin.civil_judgments,2024-09-10,low_day,,7,can't tell,can't tell,usual 22
+pa.dauphin.civil_judgments,2024-10-02,low_day,,7,can't tell,can't tell,usual 24
+pa.dauphin.civil_judgments,2024-10-03,low_day,,9,can't tell,can't tell,usual 31
+pa.dauphin.civil_judgments,2024-11-06,low_day,,3,can't tell,can't tell,usual 26
+pa.dauphin.civil_judgments,2024-11-12,low_day,,5,can't tell,can't tell,usual 20
+pa.dauphin.civil_judgments,2024-12-05,low_day,,4,can't tell,can't tell,usual 17
+pa.dauphin.civil_judgments,2024-12-19,low_day,,5,can't tell,can't tell,usual 19
+pa.dauphin.civil_judgments,2024-12-20,low_day,,4,can't tell,can't tell,usual 18
+pa.dauphin.civil_judgments,2024-12-27,low_day,,6,can't tell,can't tell,usual 23
+pa.dauphin.civil_judgments,2024-12-30,low_day,,5,can't tell,can't tell,usual 30
+pa.dauphin.civil_judgments,2025-01-02,low_day,,1,can't tell,can't tell,usual 17
+pa.dauphin.civil_judgments,2025-01-06,low_day,,3,can't tell,can't tell,usual 31
+pa.dauphin.civil_judgments,2025-01-08,low_day,,6,can't tell,can't tell,usual 30
+pa.dauphin.civil_judgments,2025-01-10,low_day,,5,can't tell,can't tell,usual 32
+pa.dauphin.civil_judgments,2025-02-18,low_day,,4,can't tell,can't tell,usual 27
+pa.dauphin.civil_judgments,2025-02-24,low_day,,4,can't tell,can't tell,usual 32
+pa.dauphin.civil_judgments,2025-03-03,low_day,,7,can't tell,can't tell,usual 32
+pa.dauphin.civil_judgments,2025-03-14,low_day,,8,can't tell,can't tell,usual 34
+pa.dauphin.civil_judgments,2025-03-25,low_day,,2,can't tell,can't tell,usual 22
+pa.dauphin.civil_judgments,2025-03-27,low_day,,6,can't tell,can't tell,usual 38
+pa.dauphin.civil_judgments,2025-04-08,low_day,,6,can't tell,can't tell,usual 22
+pa.dauphin.civil_judgments,2025-04-10,low_day,,5,can't tell,can't tell,usual 18
+pa.dauphin.civil_judgments,2025-04-30,low_day,,4,can't tell,can't tell,usual 24
+pa.dauphin.civil_judgments,2025-05-02,low_day,,3,can't tell,can't tell,usual 18
+pa.dauphin.civil_judgments,2025-05-09,low_day,,5,can't tell,can't tell,usual 18
+pa.dauphin.civil_judgments,2025-05-12,low_day,,2,can't tell,can't tell,usual 33
+pa.dauphin.civil_judgments,2025-05-30,low_day,,3,can't tell,can't tell,usual 18
+pa.dauphin.civil_judgments,2025-07-18,low_day,,6,can't tell,can't tell,usual 27
+pa.dauphin.civil_judgments,2025-08-07,low_day,,8,can't tell,can't tell,usual 30
+pa.dauphin.civil_judgments,2025-08-12,low_day,,3,can't tell,can't tell,usual 14
+pa.dauphin.civil_judgments,2025-08-14,low_day,,6,can't tell,can't tell,usual 28
+pa.dauphin.civil_judgments,2025-08-20,low_day,,7,can't tell,can't tell,usual 22
+pa.dauphin.civil_judgments,2025-09-02,low_day,,4,can't tell,can't tell,usual 16
+pa.dauphin.civil_judgments,2025-09-10,low_day,,5,can't tell,can't tell,usual 23
+pa.dauphin.civil_judgments,2025-10-01,low_day,,5,can't tell,can't tell,usual 22
+pa.dauphin.civil_judgments,2025-10-06,low_day,,3,can't tell,can't tell,usual 33
+pa.dauphin.civil_judgments,2025-10-15,low_day,,9,can't tell,can't tell,usual 28
+pa.dauphin.civil_judgments,2025-10-17,low_day,,2,can't tell,can't tell,usual 30
+pa.dauphin.civil_judgments,2025-11-18,low_day,,4,can't tell,can't tell,usual 25
+pa.dauphin.civil_judgments,2025-12-05,low_day,,6,can't tell,can't tell,usual 32
+pa.dauphin.civil_judgments,2025-12-16,low_day,,3,can't tell,can't tell,usual 25
+pa.dauphin.civil_judgments,2025-12-18,low_day,,1,0,no,usual 28; asked again 2026-12-30: the site still counts 1 case
+pa.dauphin.civil_judgments,2026-01-06,low_day,,9,can't tell,can't tell,usual 30
+pa.dauphin.civil_judgments,2026-01-07,empty_day,,0,can't tell,can't tell,usual 26
+pa.dauphin.civil_judgments,2026-01-09,empty_day,,0,can't tell,can't tell,usual 15
+pa.dauphin.civil_judgments,2026-01-13,low_day,,8,can't tell,can't tell,usual 30
+pa.dauphin.civil_judgments,2026-01-21,low_day,,5,can't tell,can't tell,usual 17
+pa.dauphin.civil_judgments,2026-01-26,likely_closure,,0,can't tell,can't tell,usual 21; the county's other index is empty too
+pa.dauphin.civil_judgments,2026-01-28,low_day,,2,can't tell,can't tell,usual 17
+pa.dauphin.civil_judgments,2026-02-02,low_day,,5,can't tell,can't tell,usual 24
+pa.dauphin.civil_judgments,2026-02-11,low_day,,8,can't tell,can't tell,usual 26
+pa.dauphin.civil_judgments,2026-03-02,low_day,,8,can't tell,can't tell,usual 26
+pa.dauphin.civil_judgments,2026-03-04,low_day,,6,can't tell,can't tell,usual 22
+pa.dauphin.civil_judgments,2026-03-05,low_day,,8,can't tell,can't tell,usual 25
+pa.dauphin.civil_judgments,2026-03-18,low_day,,5,can't tell,can't tell,usual 24
+pa.dauphin.civil_judgments,2026-03-27,low_day,,3,can't tell,can't tell,usual 11
+pa.dauphin.civil_judgments,2026-04-06,low_day,,5,can't tell,can't tell,usual 28
+pa.dauphin.civil_judgments,2026-04-09,low_day,,7,can't tell,can't tell,usual 24
+pa.dauphin.civil_judgments,2026-05-01,low_day,,2,can't tell,can't tell,usual 23
+pa.dauphin.civil_judgments,2026-05-11,low_day,,5,can't tell,can't tell,usual 21
+pa.dauphin.civil_judgments,2026-05-12,low_day,,7,can't tell,can't tell,usual 27
+pa.dauphin.civil_judgments,2026-06-08,low_day,,5,can't tell,can't tell,usual 19
+pa.dauphin.civil_judgments,2026-06-17,low_day,,4,can't tell,can't tell,usual 19
+pa.dauphin.civil_judgments,2026-06-24,low_day,,1,can't tell,can't tell,usual 19
+pa.dauphin.civil_judgments,2026-06-26,low_day,,6,can't tell,can't tell,usual 20
+pa.dauphin.civil_judgments,2026-07-06,low_day,,4,can't tell,can't tell,usual 17
+pa.dauphin.civil_judgments,2026-07-10,low_day,,4,can't tell,can't tell,usual 20
+pa.dauphin.civil_judgments,2026-07-13,low_day,,5,can't tell,can't tell,usual 16
+pa.dauphin.civil_judgments,2026-07-21,low_day,,9,can't tell,can't tell,usual 28
+pa.dauphin.civil_judgments,2026-07-27,low_day,,4,can't tell,can't tell,usual 16
+pa.dauphin.civil_judgments,2026-08-07,low_day,,4,can't tell,can't tell,usual 19
+pa.dauphin.civil_judgments,2026-08-11,low_day,,4,can't tell,can't tell,usual 22
+pa.dauphin.civil_judgments,2026-08-13,low_day,,3,can't tell,can't tell,usual 18
+pa.dauphin.civil_judgments,2026-08-24,low_day,,3,can't tell,can't tell,usual 14
+pa.dauphin.civil_judgments,2026-08-27,low_day,,4,can't tell,can't tell,usual 12
+pa.dauphin.civil_judgments,2026-08-31,low_day,,3,can't tell,can't tell,usual 16
+pa.dauphin.civil_judgments,2026-09-25,low_day,,1,can't tell,can't tell,usual 18
+pa.dauphin.civil_judgments,2026-10-01,low_day,,3,can't tell,can't tell,usual 10
+pa.dauphin.civil_judgments,2026-10-05,low_day,,1,can't tell,can't tell,usual 11
+pa.dauphin.civil_judgments,2026-10-06,low_day,,6,can't tell,can't tell,usual 20
+pa.dauphin.civil_judgments,2026-10-16,empty_day,,0,0,no,usual 15; asked again 2026-12-30: the site still counts 0
+pa.dauphin.civil_judgments,2026-10-19,low_day,,3,can't tell,can't tell,usual 12
+pa.dauphin.civil_judgments,2026-10-26,low_day,,1,can't tell,can't tell,usual 13
+pa.dauphin.civil_judgments,2026-10-27,low_day,,4,can't tell,can't tell,usual 18
+pa.dauphin.civil_judgments,2026-11-04,low_day,,2,can't tell,can't tell,usual 12
+pa.dauphin.civil_judgments,2026-11-20,low_day,,3,can't tell,can't tell,usual 12
+pa.dauphin.civil_judgments,2026-12-02,low_day,,2,can't tell,can't tell,usual 16
+pa.dauphin.civil_judgments,2026-12-03,low_day,,4,can't tell,can't tell,usual 12
+pa.dauphin.civil_judgments,2026-12-04,low_day,,2,can't tell,can't tell,usual 12
+pa.butler.recorder_index,2024-12-26,low_day,,19,0,no,usual 79; the loader read all the site counted
+pa.butler.recorder_index,2025-12-02,low_day,,32,0,no,usual 97; asked again 2026-12-30: the site still counts 32
+pa.butler.recorder_index,2026-01-26,likely_closure,,0,can't tell,can't tell,usual 92; the county's other index is empty too
+pa.butler.civil_judgments,2016-12-29,empty_day,,0,can't tell,can't tell,usual 11
+pa.butler.civil_judgments,2017-01-11,empty_day,,0,can't tell,can't tell,usual 10
+pa.butler.civil_judgments,2017-01-13,low_day,,2,can't tell,can't tell,usual 14
+pa.butler.civil_judgments,2017-01-23,low_day,,4,can't tell,can't tell,usual 15
+pa.butler.civil_judgments,2017-02-03,low_day,,4,can't tell,can't tell,usual 14
+pa.butler.civil_judgments,2017-03-07,empty_day,,0,can't tell,can't tell,usual 14
+pa.butler.civil_judgments,2017-05-17,low_day,,1,can't tell,can't tell,usual 14
+pa.butler.civil_judgments,2017-05-19,low_day,,2,can't tell,can't tell,usual 11
+pa.butler.civil_judgments,2017-05-24,low_day,,2,can't tell,can't tell,usual 9
+pa.butler.civil_judgments,2017-06-23,low_day,,3,can't tell,can't tell,usual 10
+pa.butler.civil_judgments,2017-07-03,low_day,,1,can't tell,can't tell,usual 19
+pa.butler.civil_judgments,2017-07-06,empty_day,,0,can't tell,can't tell,usual 9
+pa.butler.civil_judgments,2017-07-14,low_day,,1,can't tell,can't tell,usual 12
+pa.butler.civil_judgments,2017-07-28,empty_day,,0,can't tell,can't tell,usual 11
+pa.butler.civil_judgments,2017-08-22,low_day,,2,can't tell,can't tell,usual 14
+pa.butler.civil_judgments,2017-09-13,low_day,,3,can't tell,can't tell,usual 16
+pa.butler.civil_judgments,2017-09-25,low_day,,1,can't tell,can't tell,usual 24
+pa.butler.civil_judgments,2017-10-16,low_day,,8,can't tell,can't tell,usual 26
+pa.butler.civil_judgments,2017-11-08,low_day,,3,can't tell,can't tell,usual 10
+pa.butler.civil_judgments,2017-11-15,low_day,,1,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2017-11-29,empty_day,,0,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2017-12-14,low_day,,5,can't tell,can't tell,usual 17
+pa.butler.civil_judgments,2017-12-19,low_day,,3,can't tell,can't tell,usual 14
+pa.butler.civil_judgments,2017-12-27,low_day,,1,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2018-01-02,low_day,,3,can't tell,can't tell,usual 11
+pa.butler.civil_judgments,2018-01-04,empty_day,,0,can't tell,can't tell,usual 15
+pa.butler.civil_judgments,2018-01-05,low_day,,1,can't tell,can't tell,usual 14
+pa.butler.civil_judgments,2018-01-09,low_day,,1,can't tell,can't tell,usual 11
+pa.butler.civil_judgments,2018-02-06,low_day,,2,can't tell,can't tell,usual 16
+pa.butler.civil_judgments,2018-03-06,empty_day,,0,can't tell,can't tell,usual 14
+pa.butler.civil_judgments,2018-03-16,low_day,,3,can't tell,can't tell,usual 15
+pa.butler.civil_judgments,2018-03-23,low_day,,3,can't tell,can't tell,usual 15
+pa.butler.civil_judgments,2018-05-04,low_day,,2,can't tell,can't tell,usual 19
+pa.butler.civil_judgments,2018-05-07,low_day,,7,can't tell,can't tell,usual 24
+pa.butler.civil_judgments,2018-05-10,low_day,,3,can't tell,can't tell,usual 15
+pa.butler.civil_judgments,2018-05-22,low_day,,2,can't tell,can't tell,usual 10
+pa.butler.civil_judgments,2018-06-01,low_day,,1,can't tell,can't tell,usual 14
+pa.butler.civil_judgments,2018-06-21,low_day,,2,can't tell,can't tell,usual 15
+pa.butler.civil_judgments,2018-06-22,low_day,,1,can't tell,can't tell,usual 13
+pa.butler.civil_judgments,2018-06-26,low_day,,3,can't tell,can't tell,usual 11
+pa.butler.civil_judgments,2018-06-27,low_day,,1,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2018-09-13,empty_day,,0,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2018-09-17,low_day,,3,can't tell,can't tell,usual 22
+pa.butler.civil_judgments,2018-09-18,low_day,,7,can't tell,can't tell,usual 22
+pa.butler.civil_judgments,2018-09-19,low_day,,2,can't tell,can't tell,usual 12
+pa.butler.civil_judgments,2018-09-28,low_day,,4,can't tell,can't tell,usual 23
+pa.butler.civil_judgments,2018-10-03,empty_day,,0,can't tell,can't tell,usual 13
+pa.butler.civil_judgments,2018-10-12,low_day,,4,can't tell,can't tell,usual 22
+pa.butler.civil_judgments,2018-10-15,low_day,,5,can't tell,can't tell,usual 23
+pa.butler.civil_judgments,2018-11-21,low_day,,2,can't tell,can't tell,usual 12
+pa.butler.civil_judgments,2018-11-26,low_day,,10,can't tell,can't tell,usual 32
+pa.butler.civil_judgments,2018-11-29,low_day,,3,can't tell,can't tell,usual 10
+pa.butler.civil_judgments,2018-12-07,low_day,,3,can't tell,can't tell,usual 14
+pa.butler.civil_judgments,2018-12-12,low_day,,1,can't tell,can't tell,usual 10
+pa.butler.civil_judgments,2018-12-17,not_opened,121,120,1,can't tell,judgments the site listed but would not open or date
+pa.butler.civil_judgments,2018-12-27,low_day,,4,can't tell,can't tell,usual 13
+pa.butler.civil_judgments,2019-02-12,low_day,,1,can't tell,can't tell,usual 11
+pa.butler.civil_judgments,2019-03-07,low_day,,2,can't tell,can't tell,usual 12
+pa.butler.civil_judgments,2019-03-29,low_day,,3,can't tell,can't tell,usual 20
+pa.butler.civil_judgments,2019-05-03,low_day,,5,can't tell,can't tell,usual 20
+pa.butler.civil_judgments,2019-05-22,low_day,,6,can't tell,can't tell,usual 24
+pa.butler.civil_judgments,2019-05-23,empty_day,,0,can't tell,can't tell,usual 9
+pa.butler.civil_judgments,2019-06-05,low_day,,6,can't tell,can't tell,usual 22
+pa.butler.civil_judgments,2019-06-20,low_day,,1,can't tell,can't tell,usual 9
+pa.butler.civil_judgments,2019-07-03,low_day,,4,can't tell,can't tell,usual 15
+pa.butler.civil_judgments,2019-08-13,low_day,,1,can't tell,can't tell,usual 10
+pa.butler.civil_judgments,2019-08-29,low_day,,1,can't tell,can't tell,usual 12
+pa.butler.civil_judgments,2019-09-19,low_day,,3,can't tell,can't tell,usual 11
+pa.butler.civil_judgments,2019-09-24,empty_day,,0,can't tell,can't tell,usual 11
+pa.butler.civil_judgments,2019-09-30,low_day,,7,can't tell,can't tell,usual 22
+pa.butler.civil_judgments,2019-12-11,low_day,,2,can't tell,can't tell,usual 12
+pa.butler.civil_judgments,2019-12-30,low_day,,1,can't tell,can't tell,usual 17
+pa.butler.civil_judgments,2020-01-03,low_day,,2,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2020-01-07,low_day,,3,can't tell,can't tell,usual 11
+pa.butler.civil_judgments,2020-01-10,low_day,,2,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2020-02-11,not_opened,29,28,1,can't tell,judgments the site listed but would not open or date
+pa.butler.civil_judgments,2020-03-23,likely_closure,,0,can't tell,can't tell,usual 4; Covid closures
+pa.butler.civil_judgments,2020-03-27,likely_closure,,0,can't tell,can't tell,usual 4; Covid closures
+pa.butler.civil_judgments,2020-04-13,likely_closure,,0,can't tell,can't tell,usual 2; Covid closures
+pa.butler.civil_judgments,2020-04-15,likely_closure,,0,can't tell,can't tell,usual 3; Covid closures
+pa.butler.civil_judgments,2020-04-16,likely_closure,,0,can't tell,can't tell,usual 2; Covid closures
+pa.butler.civil_judgments,2020-04-17,likely_closure,,0,can't tell,can't tell,usual 3; Covid closures
+pa.butler.civil_judgments,2020-04-23,likely_closure,,0,can't tell,can't tell,usual 2; Covid closures
+pa.butler.civil_judgments,2020-04-28,likely_closure,,0,can't tell,can't tell,usual 2; Covid closures
+pa.butler.civil_judgments,2020-04-29,likely_closure,,0,can't tell,can't tell,usual 4; Covid closures
+pa.butler.civil_judgments,2020-05-08,likely_closure,,0,can't tell,can't tell,usual 2; Covid closures
+pa.butler.civil_judgments,2020-05-12,likely_closure,,0,can't tell,can't tell,usual 2; Covid closures
+pa.butler.civil_judgments,2020-05-15,likely_closure,,0,can't tell,can't tell,usual 4; Covid closures
+pa.butler.civil_judgments,2020-05-18,likely_closure,,0,can't tell,can't tell,usual 4; Covid closures
+pa.butler.civil_judgments,2020-05-21,likely_closure,,0,can't tell,can't tell,usual 2; Covid closures
+pa.butler.civil_judgments,2020-05-26,likely_closure,,0,can't tell,can't tell,usual 2; Covid closures
+pa.butler.civil_judgments,2020-05-28,likely_closure,,0,can't tell,can't tell,usual 2; Covid closures
+pa.butler.civil_judgments,2020-06-24,likely_closure,,0,can't tell,can't tell,usual 4; Covid closures
+pa.butler.civil_judgments,2020-07-08,quiet_day,,0,can't tell,can't tell,usual 4
+pa.butler.civil_judgments,2020-07-10,empty_day,,0,can't tell,can't tell,usual 9
+pa.butler.civil_judgments,2020-07-17,empty_day,,0,can't tell,can't tell,usual 11
+pa.butler.civil_judgments,2020-08-17,empty_day,,0,can't tell,can't tell,usual 10
+pa.butler.civil_judgments,2020-09-08,low_day,,3,can't tell,can't tell,usual 11
+pa.butler.civil_judgments,2020-09-15,low_day,,3,can't tell,can't tell,usual 13
+pa.butler.civil_judgments,2020-09-24,quiet_day,,0,can't tell,can't tell,usual 4
+pa.butler.civil_judgments,2020-09-30,quiet_day,,0,can't tell,can't tell,usual 5
+pa.butler.civil_judgments,2020-10-06,empty_day,,0,can't tell,can't tell,usual 13
+pa.butler.civil_judgments,2020-10-08,quiet_day,,0,can't tell,can't tell,usual 4
+pa.butler.civil_judgments,2020-10-22,quiet_day,,0,can't tell,can't tell,usual 3
+pa.butler.civil_judgments,2020-11-02,low_day,,1,can't tell,can't tell,usual 9
+pa.butler.civil_judgments,2020-11-04,quiet_day,,0,can't tell,can't tell,usual 3
+pa.butler.civil_judgments,2020-12-01,quiet_day,,0,can't tell,can't tell,usual 6
+pa.butler.civil_judgments,2020-12-07,quiet_day,,0,can't tell,can't tell,usual 7
+pa.butler.civil_judgments,2020-12-09,quiet_day,,0,can't tell,can't tell,usual 4
+pa.butler.civil_judgments,2020-12-14,empty_day,,0,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2020-12-21,low_day,,2,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2020-12-22,quiet_day,,0,can't tell,can't tell,usual 4
+pa.butler.civil_judgments,2020-12-30,quiet_day,,0,can't tell,can't tell,usual 4
+pa.butler.civil_judgments,2021-01-21,quiet_day,,0,can't tell,can't tell,usual 6
+pa.butler.civil_judgments,2021-01-27,quiet_day,,0,can't tell,can't tell,usual 4
+pa.butler.civil_judgments,2021-01-28,quiet_day,,0,can't tell,can't tell,usual 7
+pa.butler.civil_judgments,2021-01-29,quiet_day,,0,can't tell,can't tell,usual 6
+pa.butler.civil_judgments,2021-02-10,quiet_day,,0,can't tell,can't tell,usual 4
+pa.butler.civil_judgments,2021-02-18,quiet_day,,0,can't tell,can't tell,usual 6
+pa.butler.civil_judgments,2021-03-01,quiet_day,,0,can't tell,can't tell,usual 6
+pa.butler.civil_judgments,2021-03-08,quiet_day,,0,can't tell,can't tell,usual 5
+pa.butler.civil_judgments,2021-03-18,empty_day,,0,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2021-04-06,empty_day,,0,can't tell,can't tell,usual 10
+pa.butler.civil_judgments,2021-04-08,quiet_day,,0,can't tell,can't tell,usual 6
+pa.butler.civil_judgments,2021-04-19,low_day,,1,can't tell,can't tell,usual 9
+pa.butler.civil_judgments,2021-04-27,quiet_day,,0,can't tell,can't tell,usual 5
+pa.butler.civil_judgments,2021-05-05,empty_day,,0,can't tell,can't tell,usual 12
+pa.butler.civil_judgments,2021-05-06,quiet_day,,0,0,no,usual 8; asked again 2026-12-30: the site still counts 0
+pa.butler.civil_judgments,2021-05-07,low_day,,3,can't tell,can't tell,usual 10
+pa.butler.civil_judgments,2021-05-11,quiet_day,,0,can't tell,can't tell,usual 4
+pa.butler.civil_judgments,2021-05-14,low_day,,2,can't tell,can't tell,usual 10
+pa.butler.civil_judgments,2021-05-17,low_day,,2,can't tell,can't tell,usual 10
+pa.butler.civil_judgments,2021-05-18,quiet_day,,0,can't tell,can't tell,usual 4
+pa.butler.civil_judgments,2021-05-24,low_day,,1,can't tell,can't tell,usual 9
+pa.butler.civil_judgments,2021-06-09,quiet_day,,0,can't tell,can't tell,usual 6
+pa.butler.civil_judgments,2021-06-24,quiet_day,,0,can't tell,can't tell,usual 6
+pa.butler.civil_judgments,2021-07-02,empty_day,,0,can't tell,can't tell,usual 13
+pa.butler.civil_judgments,2021-07-20,low_day,,2,can't tell,can't tell,usual 14
+pa.butler.civil_judgments,2021-07-26,empty_day,,0,can't tell,can't tell,usual 12
+pa.butler.civil_judgments,2021-07-28,quiet_day,,0,can't tell,can't tell,usual 4
+pa.butler.civil_judgments,2021-07-29,quiet_day,,0,can't tell,can't tell,usual 6
+pa.butler.civil_judgments,2021-08-02,low_day,,3,can't tell,can't tell,usual 11
+pa.butler.civil_judgments,2021-08-05,quiet_day,,0,can't tell,can't tell,usual 5
+pa.butler.civil_judgments,2021-08-10,empty_day,,0,can't tell,can't tell,usual 18
+pa.butler.civil_judgments,2021-08-16,quiet_day,,0,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2021-08-20,quiet_day,,0,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2021-09-16,quiet_day,,0,can't tell,can't tell,usual 6
+pa.butler.civil_judgments,2021-09-29,quiet_day,,0,can't tell,can't tell,usual 4
+pa.butler.civil_judgments,2021-10-15,low_day,,1,can't tell,can't tell,usual 9
+pa.butler.civil_judgments,2021-11-12,low_day,,1,can't tell,can't tell,usual 12
+pa.butler.civil_judgments,2021-12-03,quiet_day,,0,can't tell,can't tell,usual 5
+pa.butler.civil_judgments,2021-12-08,low_day,,1,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2022-01-05,low_day,,1,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2022-01-12,low_day,,2,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2022-01-13,quiet_day,,0,can't tell,can't tell,usual 4
+pa.butler.civil_judgments,2022-01-26,low_day,,2,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2022-03-21,empty_day,,0,can't tell,can't tell,usual 10
+pa.butler.civil_judgments,2022-04-18,empty_day,,0,can't tell,can't tell,usual 14
+pa.butler.civil_judgments,2022-04-27,quiet_day,,0,can't tell,can't tell,usual 6
+pa.butler.civil_judgments,2022-05-04,quiet_day,,0,can't tell,can't tell,usual 6
+pa.butler.civil_judgments,2022-05-06,quiet_day,,0,can't tell,can't tell,usual 4
+pa.butler.civil_judgments,2022-05-10,quiet_day,,0,can't tell,can't tell,usual 7
+pa.butler.civil_judgments,2022-06-29,quiet_day,,0,can't tell,can't tell,usual 6
+pa.butler.civil_judgments,2022-07-14,quiet_day,,0,can't tell,can't tell,usual 6
+pa.butler.civil_judgments,2022-08-03,quiet_day,,0,can't tell,can't tell,usual 6
+pa.butler.civil_judgments,2022-08-04,quiet_day,,0,can't tell,can't tell,usual 4
+pa.butler.civil_judgments,2022-08-25,quiet_day,,0,can't tell,can't tell,usual 3
+pa.butler.civil_judgments,2022-09-28,quiet_day,,0,can't tell,can't tell,usual 6
+pa.butler.civil_judgments,2022-09-29,quiet_day,,0,can't tell,can't tell,usual 6
+pa.butler.civil_judgments,2022-10-24,low_day,,1,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2022-11-14,low_day,,2,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2022-12-01,quiet_day,,0,can't tell,can't tell,usual 3
+pa.butler.civil_judgments,2022-12-21,quiet_day,,0,can't tell,can't tell,usual 6
+pa.butler.civil_judgments,2022-12-29,quiet_day,,0,can't tell,can't tell,usual 3
+pa.butler.civil_judgments,2023-01-18,low_day,,1,can't tell,can't tell,usual 10
+pa.butler.civil_judgments,2023-02-01,low_day,,3,can't tell,can't tell,usual 10
+pa.butler.civil_judgments,2023-02-24,empty_day,,0,can't tell,can't tell,usual 9
+pa.butler.civil_judgments,2023-03-07,empty_day,,0,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2023-03-10,low_day,,1,can't tell,can't tell,usual 11
+pa.butler.civil_judgments,2023-03-14,low_day,,1,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2023-04-10,quiet_day,,0,can't tell,can't tell,usual 6
+pa.butler.civil_judgments,2023-04-17,quiet_day,,0,can't tell,can't tell,usual 6
+pa.butler.civil_judgments,2023-04-19,quiet_day,,0,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2023-05-25,quiet_day,,0,can't tell,can't tell,usual 5
+pa.butler.civil_judgments,2023-06-01,quiet_day,,0,can't tell,can't tell,usual 6
+pa.butler.civil_judgments,2023-07-12,quiet_day,,0,can't tell,can't tell,usual 6
+pa.butler.civil_judgments,2023-08-01,empty_day,,0,can't tell,can't tell,usual 9
+pa.butler.civil_judgments,2023-08-21,low_day,,3,can't tell,can't tell,usual 10
+pa.butler.civil_judgments,2023-08-24,low_day,,2,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2023-08-29,low_day,,2,can't tell,can't tell,usual 10
+pa.butler.civil_judgments,2023-09-11,low_day,,1,can't tell,can't tell,usual 10
+pa.butler.civil_judgments,2023-10-06,low_day,,2,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2023-12-20,quiet_day,,0,can't tell,can't tell,usual 4
+pa.butler.civil_judgments,2023-12-21,quiet_day,,0,can't tell,can't tell,usual 4
+pa.butler.civil_judgments,2024-01-05,quiet_day,,0,can't tell,can't tell,usual 4
+pa.butler.civil_judgments,2024-01-09,low_day,,2,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2024-01-25,quiet_day,,0,can't tell,can't tell,usual 4
+pa.butler.civil_judgments,2024-03-26,low_day,,3,can't tell,can't tell,usual 10
+pa.butler.civil_judgments,2024-04-24,quiet_day,,0,can't tell,can't tell,usual 6
+pa.butler.civil_judgments,2024-05-17,low_day,,2,can't tell,can't tell,usual 12
+pa.butler.civil_judgments,2024-05-24,low_day,,1,can't tell,can't tell,usual 11
+pa.butler.civil_judgments,2024-05-29,quiet_day,,0,can't tell,can't tell,usual 5
+pa.butler.civil_judgments,2024-06-03,low_day,,1,can't tell,can't tell,usual 9
+pa.butler.civil_judgments,2024-06-13,empty_day,,0,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2024-07-26,low_day,,2,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2024-08-29,low_day,,1,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2024-08-30,low_day,,2,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2024-09-05,low_day,,2,can't tell,can't tell,usual 9
+pa.butler.civil_judgments,2024-09-13,empty_day,,0,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2024-10-07,empty_day,,0,0,no,usual 12; asked again 2026-12-30: the site still counts 0
+pa.butler.civil_judgments,2024-11-01,low_day,,1,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2024-11-07,low_day,,1,can't tell,can't tell,usual 10
+pa.butler.civil_judgments,2024-12-04,low_day,,1,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2024-12-26,quiet_day,,0,can't tell,can't tell,usual 7
+pa.butler.civil_judgments,2025-03-10,low_day,,4,can't tell,can't tell,usual 16
+pa.butler.civil_judgments,2025-03-11,low_day,,3,can't tell,can't tell,usual 10
+pa.butler.civil_judgments,2025-03-13,low_day,,3,can't tell,can't tell,usual 10
+pa.butler.civil_judgments,2025-04-03,low_day,,2,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2025-05-20,low_day,,2,can't tell,can't tell,usual 12
+pa.butler.civil_judgments,2025-06-02,low_day,,4,can't tell,can't tell,usual 13
+pa.butler.civil_judgments,2025-07-18,quiet_day,,0,can't tell,can't tell,usual 7
+pa.butler.civil_judgments,2025-08-11,low_day,,2,can't tell,can't tell,usual 9
+pa.butler.civil_judgments,2025-08-14,low_day,,1,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2025-08-25,low_day,,1,can't tell,can't tell,usual 9
+pa.butler.civil_judgments,2025-09-04,quiet_day,,0,can't tell,can't tell,usual 7
+pa.butler.civil_judgments,2025-10-08,low_day,,1,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2025-10-10,empty_day,,0,can't tell,can't tell,usual 10
+pa.butler.civil_judgments,2025-11-03,low_day,,2,can't tell,can't tell,usual 11
+pa.butler.civil_judgments,2025-12-26,low_day,,1,can't tell,can't tell,usual 9
+pa.butler.civil_judgments,2025-12-30,low_day,,1,can't tell,can't tell,usual 10
+pa.butler.civil_judgments,2026-01-02,low_day,,1,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2026-01-05,low_day,,1,can't tell,can't tell,usual 11
+pa.butler.civil_judgments,2026-01-26,likely_closure,,0,can't tell,can't tell,usual 12; the county's other index is empty too
+pa.butler.civil_judgments,2026-02-03,low_day,,2,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2026-02-09,low_day,,1,can't tell,can't tell,usual 12
+pa.butler.civil_judgments,2026-02-13,low_day,,2,can't tell,can't tell,usual 10
+pa.butler.civil_judgments,2026-02-23,low_day,,3,can't tell,can't tell,usual 12
+pa.butler.civil_judgments,2026-03-16,low_day,,2,can't tell,can't tell,usual 12
+pa.butler.civil_judgments,2026-03-18,low_day,,2,can't tell,can't tell,usual 10
+pa.butler.civil_judgments,2026-03-25,low_day,,2,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2026-04-22,quiet_day,,0,0,no,usual 6; asked again 2026-12-30: the site lists 2 cases of kinds we leave out
+pa.butler.civil_judgments,2026-04-27,quiet_day,,0,can't tell,can't tell,usual 5
+pa.butler.civil_judgments,2026-04-28,low_day,,5,can't tell,can't tell,usual 18
+pa.butler.civil_judgments,2026-05-21,low_day,,2,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2026-06-11,empty_day,,0,can't tell,can't tell,usual 10
+pa.butler.civil_judgments,2026-06-16,low_day,,4,can't tell,can't tell,usual 14
+pa.butler.civil_judgments,2026-07-09,low_day,,2,can't tell,can't tell,usual 8
+pa.butler.civil_judgments,2026-07-10,empty_day,,0,can't tell,can't tell,usual 9
+pa.butler.civil_judgments,2026-07-24,low_day,,1,can't tell,can't tell,usual 11
+pa.butler.civil_judgments,2026-07-30,low_day,,1,can't tell,can't tell,usual 11
+pa.butler.civil_judgments,2026-08-13,low_day,,3,can't tell,can't tell,usual 10
+pa.butler.civil_judgments,2026-09-16,quiet_day,,0,can't tell,can't tell,usual 5
+pa.butler.civil_judgments,2026-10-06,low_day,,3,can't tell,can't tell,usual 10
+pa.butler.civil_judgments,2026-10-09,low_day,,2,can't tell,can't tell,usual 12
+pa.butler.civil_judgments,2026-10-16,low_day,,1,can't tell,can't tell,usual 12
+pa.butler.civil_judgments,2026-10-20,low_day,,2,can't tell,can't tell,usual 12
+pa.butler.civil_judgments,2026-11-17,low_day,,2,can't tell,can't tell,usual 14
+pa.butler.civil_judgments,2026-12-10,low_day,,3,can't tell,can't tell,usual 14
+pa.butler.civil_judgments,2026-12-14,empty_day,,0,0,no,usual 10; asked again 2026-12-30: the site still counts 0
+ny.westchester.clerk_index,2016-12-27,empty_day,,0,can't tell,can't tell,usual 430
+ny.westchester.clerk_index,2017-02-09,likely_closure,,0,can't tell,can't tell,usual 392; the county's other index is empty too
+ny.westchester.clerk_index,2017-03-14,likely_closure,,0,can't tell,can't tell,usual 318; the county's other index is empty too
+ny.westchester.clerk_index,2017-06-09,cut_short,1900,1808,92,yes,"606 papers stored; party rows; main cuts it again, PR 427 asks for each side of a full group; still cut if one side alone passes 1,000"
+ny.westchester.clerk_index,2017-11-06,cut_short,1611,1596,15,yes,"610 papers stored; party rows; main cuts it again, PR 427 asks for each side of a full group; still cut if one side alone passes 1,000"
+ny.westchester.clerk_index,2018-03-07,likely_closure,,0,can't tell,can't tell,usual 319; the county's other index is empty too
+ny.westchester.clerk_index,2018-03-21,likely_closure,,0,can't tell,can't tell,usual 314; the county's other index is empty too
+ny.westchester.clerk_index,2019-10-28,low_day,,93,0,no,usual 318; the loader read all the site counted
+ny.westchester.clerk_index,2020-03-31,likely_closure,,0,can't tell,can't tell,usual 266; the county's other index is empty too
+ny.westchester.clerk_index,2020-04-02,likely_closure,,0,can't tell,can't tell,usual 260; the county's other index is empty too
+ny.westchester.clerk_index,2020-04-03,likely_closure,,0,can't tell,can't tell,usual 267; the county's other index is empty too
+ny.westchester.clerk_index,2020-04-22,likely_closure,,54,0,no,usual 310; Covid closures; the loader read all the site counted
+ny.westchester.clerk_index,2020-05-12,likely_closure,,37,0,no,usual 153; Covid closures; the loader read all the site counted
+ny.westchester.clerk_index,2020-05-19,likely_closure,,78,0,no,usual 243; Covid closures; the loader read all the site counted
+ny.westchester.clerk_index,2020-06-04,likely_closure,,14,0,no,usual 170; Covid closures; the loader read all the site counted
+ny.westchester.clerk_index,2020-06-11,likely_closure,,60,0,no,usual 184; Covid closures; the loader read all the site counted
+ny.westchester.clerk_index,2020-07-06,cut_short,2600,2317,283,yes,"702 papers stored; party rows; main cuts it again, PR 427 asks for each side of a full group; still cut if one side alone passes 1,000"
+ny.westchester.clerk_index,2020-09-18,empty_day,,0,can't tell,can't tell,usual 365
+ny.westchester.clerk_index,2020-09-21,cut_short,2175,2114,61,yes,"650 papers stored; party rows; main cuts it again, PR 427 asks for each side of a full group; still cut if one side alone passes 1,000"
+ny.westchester.clerk_index,2020-09-28,cut_short,2049,2035,14,yes,"618 papers stored; party rows; main cuts it again, PR 427 asks for each side of a full group; still cut if one side alone passes 1,000"
+ny.westchester.clerk_index,2020-10-14,cut_short,2115,2088,27,yes,"653 papers stored; party rows; main cuts it again, PR 427 asks for each side of a full group; still cut if one side alone passes 1,000"
+ny.westchester.clerk_index,2020-12-17,likely_closure,,0,can't tell,can't tell,usual 460; the county's other index is empty too
+ny.westchester.clerk_index,2020-12-23,cut_short,2171,2112,59,yes,"637 papers stored; party rows; main cuts it again, PR 427 asks for each side of a full group; still cut if one side alone passes 1,000"
+ny.westchester.clerk_index,2021-01-08,cut_short,2010,1992,18,yes,"632 papers stored; party rows; main cuts it again, PR 427 asks for each side of a full group; still cut if one side alone passes 1,000"
+ny.westchester.clerk_index,2021-02-01,likely_closure,,0,can't tell,can't tell,usual 478; the county's other index is empty too
+ny.westchester.clerk_index,2021-02-03,cut_short,2257,2245,12,yes,"670 papers stored; party rows; main cuts it again, PR 427 asks for each side of a full group; still cut if one side alone passes 1,000"
+ny.westchester.clerk_index,2021-02-23,cut_short,2497,2318,179,yes,"699 papers stored; party rows; main cuts it again, PR 427 asks for each side of a full group; still cut if one side alone passes 1,000"
+ny.westchester.clerk_index,2021-03-08,cut_short,1782,1745,37,yes,"629 papers stored; party rows; main cuts it again, PR 427 asks for each side of a full group; still cut if one side alone passes 1,000"
+ny.westchester.clerk_index,2021-03-15,cut_short,1944,1816,128,yes,"525 papers stored; party rows; main cuts it again, PR 427 asks for each side of a full group; still cut if one side alone passes 1,000"
+ny.westchester.clerk_index,2021-03-19,cut_short,1930,1873,57,yes,"599 papers stored; party rows; main cuts it again, PR 427 asks for each side of a full group; still cut if one side alone passes 1,000"
+ny.westchester.clerk_index,2021-07-22,cut_short,1871,1796,75,yes,"565 papers stored; party rows; main cuts it again, PR 427 asks for each side of a full group; still cut if one side alone passes 1,000"
+ny.westchester.clerk_index,2021-08-03,cut_short,2017,1916,101,yes,"599 papers stored; party rows; main cuts it again, PR 427 asks for each side of a full group; still cut if one side alone passes 1,000"
+ny.westchester.clerk_index,2021-08-19,cut_short,1972,1965,7,yes,"604 papers stored; party rows; main cuts it again, PR 427 asks for each side of a full group; still cut if one side alone passes 1,000"
+ny.westchester.clerk_index,2021-08-23,likely_closure,,0,can't tell,can't tell,usual 427; tropical storm
+ny.westchester.clerk_index,2021-08-24,cut_short,3024,2726,298,yes,"861 papers stored; party rows; main cuts it again, PR 427 asks for each side of a full group; still cut if one side alone passes 1,000"
+ny.westchester.clerk_index,2021-11-24,low_day,,36,0,no,usual 493; the loader read all the site counted
+ny.westchester.clerk_index,2021-12-06,cut_short,1859,1849,10,yes,"561 papers stored; party rows; main cuts it again, PR 427 asks for each side of a full group; still cut if one side alone passes 1,000"
+ny.westchester.clerk_index,2021-12-20,cut_short,1936,1874,62,yes,"584 papers stored; party rows; main cuts it again, PR 427 asks for each side of a full group; still cut if one side alone passes 1,000"
+ny.westchester.clerk_index,2023-07-21,low_day,,58,0,no,usual 231; the loader read all the site counted
+ny.westchester.clerk_index,2023-10-10,empty_day,,0,0,no,usual 235; asked again 2026-12-30: the site still counts 0
+ny.westchester.clerk_index,2024-07-18,empty_day,,0,0,no,usual 252; asked again 2026-12-30: the site still counts 0
+ny.westchester.clerk_index,2024-12-18,low_day,,81,0,no,usual 277; the loader read all the site counted
+ny.westchester.clerk_index,2026-01-26,likely_closure,,0,can't tell,can't tell,usual 230; the county's other index is empty too
+ny.westchester.clerk_index,2026-02-23,likely_closure,,1,0,no,usual 234; blizzard; the loader read all the site counted
+ny.westchester.clerk_index,2026-10-15,empty_day,,0,0,no,usual 251; asked again 2026-12-30: the site still counts 0
+ny.westchester.civil_judgments,2017-01-11,low_day,,9,0,no,usual 35; the loader read all the site counted
+ny.westchester.civil_judgments,2017-02-09,likely_closure,,0,can't tell,can't tell,usual 32; the county's other index is empty too
+ny.westchester.civil_judgments,2017-02-14,low_day,,12,0,no,usual 48; the loader read all the site counted
+ny.westchester.civil_judgments,2017-02-22,not_opened,43,42,1,can't tell,judgments the site listed but would not open or date
+ny.westchester.civil_judgments,2017-03-14,likely_closure,,0,can't tell,can't tell,usual 42; the county's other index is empty too
+ny.westchester.civil_judgments,2017-04-05,low_day,,10,0,no,usual 34; the loader read all the site counted
+ny.westchester.civil_judgments,2017-04-20,low_day,,8,0,no,usual 36; the loader read all the site counted
+ny.westchester.civil_judgments,2017-04-26,cut_short,1127,1124,3,no,116 papers stored; rows of this day and the next; under names no letter search reaches (PR 427)
+ny.westchester.civil_judgments,2017-05-16,low_day,,13,0,no,usual 42; the loader read all the site counted
+ny.westchester.civil_judgments,2017-05-31,low_day,,11,0,no,usual 34; the loader read all the site counted
+ny.westchester.civil_judgments,2017-06-14,low_day,,5,0,no,usual 33; the loader read all the site counted
+ny.westchester.civil_judgments,2017-07-03,low_day,,9,0,no,usual 34; the loader read all the site counted
+ny.westchester.civil_judgments,2017-07-06,low_day,,10,0,no,usual 34; the loader read all the site counted
+ny.westchester.civil_judgments,2017-07-20,low_day,,3,0,no,usual 29; the loader read all the site counted
+ny.westchester.civil_judgments,2017-08-08,low_day,,11,0,no,usual 40; the loader read all the site counted
+ny.westchester.civil_judgments,2017-08-15,low_day,,9,0,no,usual 40; the loader read all the site counted
+ny.westchester.civil_judgments,2017-08-28,low_day,,8,0,no,usual 36; the loader read all the site counted
+ny.westchester.civil_judgments,2017-10-10,low_day,,10,0,no,usual 40; the loader read all the site counted
+ny.westchester.civil_judgments,2017-10-26,low_day,,9,0,no,usual 41; the loader read all the site counted
+ny.westchester.civil_judgments,2017-10-27,low_day,,10,0,no,usual 32; the loader read all the site counted
+ny.westchester.civil_judgments,2017-11-06,low_day,,8,0,no,usual 39; the loader read all the site counted
+ny.westchester.civil_judgments,2017-12-08,empty_day,,0,can't tell,can't tell,usual 36
+ny.westchester.civil_judgments,2017-12-11,low_day,,6,0,no,usual 42; the loader read all the site counted
+ny.westchester.civil_judgments,2017-12-22,low_day,,8,0,no,usual 38; the loader read all the site counted
+ny.westchester.civil_judgments,2018-01-02,low_day,,7,0,no,usual 34; the loader read all the site counted
+ny.westchester.civil_judgments,2018-01-05,low_day,,12,0,no,usual 37; the loader read all the site counted
+ny.westchester.civil_judgments,2018-01-30,low_day,,11,0,no,usual 34; the loader read all the site counted
+ny.westchester.civil_judgments,2018-02-02,low_day,,8,0,no,usual 39; the loader read all the site counted
+ny.westchester.civil_judgments,2018-02-07,low_day,,9,0,no,usual 42; the loader read all the site counted
+ny.westchester.civil_judgments,2018-03-02,empty_day,,0,can't tell,can't tell,usual 41
+ny.westchester.civil_judgments,2018-03-07,likely_closure,,0,can't tell,can't tell,usual 31; the county's other index is empty too
+ny.westchester.civil_judgments,2018-03-13,low_day,,6,0,no,usual 39; the loader read all the site counted
+ny.westchester.civil_judgments,2018-03-14,low_day,,3,0,no,usual 36; the loader read all the site counted
+ny.westchester.civil_judgments,2018-03-16,low_day,,8,0,no,usual 43; the loader read all the site counted
+ny.westchester.civil_judgments,2018-03-21,likely_closure,,0,can't tell,can't tell,usual 28; the county's other index is empty too
+ny.westchester.civil_judgments,2018-04-13,low_day,,5,0,no,usual 43; the loader read all the site counted
+ny.westchester.civil_judgments,2018-05-11,low_day,,8,0,no,usual 41; the loader read all the site counted
+ny.westchester.civil_judgments,2018-05-16,low_day,,11,0,no,usual 38; the loader read all the site counted
+ny.westchester.civil_judgments,2018-06-01,low_day,,12,0,no,usual 42; the loader read all the site counted
+ny.westchester.civil_judgments,2018-06-08,low_day,,5,0,no,usual 38; the loader read all the site counted
+ny.westchester.civil_judgments,2018-07-19,low_day,,7,0,no,usual 47; the loader read all the site counted
+ny.westchester.civil_judgments,2018-07-23,low_day,,9,0,no,usual 32; the loader read all the site counted
+ny.westchester.civil_judgments,2018-08-01,low_day,,3,0,no,usual 25; the loader read all the site counted
+ny.westchester.civil_judgments,2018-08-16,low_day,,1,0,no,usual 36; the loader read all the site counted
+ny.westchester.civil_judgments,2018-09-10,low_day,,10,0,no,usual 30; the loader read all the site counted
+ny.westchester.civil_judgments,2018-09-13,low_day,,8,0,no,usual 36; the loader read all the site counted
+ny.westchester.civil_judgments,2018-09-14,low_day,,6,0,no,usual 42; the loader read all the site counted
+ny.westchester.civil_judgments,2018-10-22,not_opened,33,32,1,can't tell,judgments the site listed but would not open or date
+ny.westchester.civil_judgments,2018-11-07,low_day,,6,0,no,usual 26; the loader read all the site counted
+ny.westchester.civil_judgments,2018-11-08,low_day,,4,0,no,usual 26; the loader read all the site counted
+ny.westchester.civil_judgments,2018-11-16,low_day,,3,0,no,usual 30; the loader read all the site counted
+ny.westchester.civil_judgments,2018-12-03,low_day,,3,0,no,usual 35; the loader read all the site counted
+ny.westchester.civil_judgments,2019-01-15,low_day,,7,0,no,usual 50; the loader read all the site counted
+ny.westchester.civil_judgments,2019-04-15,low_day,,13,0,no,usual 40; the loader read all the site counted
+ny.westchester.civil_judgments,2019-04-25,low_day,,10,0,no,usual 42; the loader read all the site counted
+ny.westchester.civil_judgments,2019-04-30,low_day,,8,0,no,usual 44; the loader read all the site counted
+ny.westchester.civil_judgments,2019-05-03,low_day,,9,0,no,usual 56; the loader read all the site counted
+ny.westchester.civil_judgments,2019-05-24,low_day,,14,0,no,usual 55; the loader read all the site counted
+ny.westchester.civil_judgments,2019-05-29,low_day,,11,0,no,usual 35; the loader read all the site counted
+ny.westchester.civil_judgments,2019-06-03,low_day,,10,0,no,usual 40; the loader read all the site counted
+ny.westchester.civil_judgments,2019-06-13,low_day,,5,0,no,usual 42; the loader read all the site counted
+ny.westchester.civil_judgments,2019-07-01,low_day,,6,0,no,usual 51; the loader read all the site counted
+ny.westchester.civil_judgments,2019-07-12,low_day,,9,0,no,usual 36; the loader read all the site counted
+ny.westchester.civil_judgments,2019-08-05,low_day,,11,0,no,usual 37; the loader read all the site counted
+ny.westchester.civil_judgments,2019-08-27,low_day,,10,0,no,usual 40; the loader read all the site counted
+ny.westchester.civil_judgments,2019-08-30,low_day,,10,0,no,usual 36; the loader read all the site counted
+ny.westchester.civil_judgments,2019-09-11,low_day,,10,0,no,usual 34; the loader read all the site counted
+ny.westchester.civil_judgments,2019-09-16,low_day,,10,0,no,usual 42; the loader read all the site counted
+ny.westchester.civil_judgments,2019-09-26,low_day,,8,0,no,usual 40; the loader read all the site counted
+ny.westchester.civil_judgments,2019-10-07,low_day,,10,0,no,usual 35; the loader read all the site counted
+ny.westchester.civil_judgments,2019-10-15,low_day,,7,0,no,usual 35; the loader read all the site counted
+ny.westchester.civil_judgments,2019-10-31,low_day,,11,0,no,usual 41; the loader read all the site counted
+ny.westchester.civil_judgments,2019-11-04,low_day,,9,0,no,usual 34; the loader read all the site counted
+ny.westchester.civil_judgments,2019-11-06,low_day,,1,0,no,usual 28; the loader read all the site counted
+ny.westchester.civil_judgments,2020-01-02,low_day,,4,0,no,usual 39; the loader read all the site counted
+ny.westchester.civil_judgments,2020-01-06,low_day,,7,0,no,usual 34; the loader read all the site counted
+ny.westchester.civil_judgments,2020-01-15,low_day,,3,0,no,usual 20; the loader read all the site counted
+ny.westchester.civil_judgments,2020-01-23,low_day,,10,0,no,usual 36; the loader read all the site counted
+ny.westchester.civil_judgments,2020-01-24,low_day,,12,0,no,usual 44; the loader read all the site counted
+ny.westchester.civil_judgments,2020-02-20,low_day,,9,0,no,usual 30; the loader read all the site counted
+ny.westchester.civil_judgments,2020-02-27,low_day,,5,0,no,usual 18; the loader read all the site counted
+ny.westchester.civil_judgments,2020-03-04,low_day,,3,0,no,usual 18; the loader read all the site counted
+ny.westchester.civil_judgments,2020-03-16,likely_closure,,3,0,no,usual 12; Covid closures; the loader read all the site counted
+ny.westchester.civil_judgments,2020-03-19,likely_closure,,0,can't tell,can't tell,usual 2; Covid closures
+ny.westchester.civil_judgments,2020-03-20,likely_closure,,10,0,no,usual 31; Covid closures; the loader read all the site counted
+ny.westchester.civil_judgments,2020-03-26,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.civil_judgments,2020-03-27,likely_closure,,1,0,no,usual 10; Covid closures; the loader read all the site counted
+ny.westchester.civil_judgments,2020-03-30,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.civil_judgments,2020-03-31,likely_closure,,0,can't tell,can't tell,usual 4; the county's other index is empty too
+ny.westchester.civil_judgments,2020-04-02,likely_closure,,0,can't tell,can't tell,usual 0; the county's other index is empty too
+ny.westchester.civil_judgments,2020-04-03,likely_closure,,0,can't tell,can't tell,usual 1; the county's other index is empty too
+ny.westchester.civil_judgments,2020-04-06,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.civil_judgments,2020-04-07,likely_closure,,0,can't tell,can't tell,usual 4; Covid closures
+ny.westchester.civil_judgments,2020-04-08,likely_closure,,0,can't tell,can't tell,usual 4; Covid closures
+ny.westchester.civil_judgments,2020-04-09,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.civil_judgments,2020-04-13,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.civil_judgments,2020-04-14,likely_closure,,0,can't tell,can't tell,usual 2; Covid closures
+ny.westchester.civil_judgments,2020-04-16,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.civil_judgments,2020-04-17,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.civil_judgments,2020-04-20,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.civil_judgments,2020-04-22,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.civil_judgments,2020-04-23,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.civil_judgments,2020-04-24,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.civil_judgments,2020-04-27,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.civil_judgments,2020-04-29,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.civil_judgments,2020-04-30,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.civil_judgments,2020-05-01,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.civil_judgments,2020-05-04,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.civil_judgments,2020-05-06,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.civil_judgments,2020-05-07,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.civil_judgments,2020-05-08,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.civil_judgments,2020-05-11,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.civil_judgments,2020-05-13,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.civil_judgments,2020-05-15,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.civil_judgments,2020-05-18,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.civil_judgments,2020-05-20,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.civil_judgments,2020-05-22,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.civil_judgments,2020-05-27,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.civil_judgments,2020-05-29,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.civil_judgments,2020-06-01,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.civil_judgments,2020-06-02,likely_closure,,0,can't tell,can't tell,usual 4; Covid closures
+ny.westchester.civil_judgments,2020-06-03,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.civil_judgments,2020-06-05,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.civil_judgments,2020-06-08,likely_closure,,0,can't tell,can't tell,usual 1; Covid closures
+ny.westchester.civil_judgments,2020-06-10,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.civil_judgments,2020-07-01,quiet_day,,0,can't tell,can't tell,usual 5
+ny.westchester.civil_judgments,2020-08-03,empty_day,,0,can't tell,can't tell,usual 9
+ny.westchester.civil_judgments,2020-08-25,low_day,,3,0,no,usual 10; the loader read all the site counted
+ny.westchester.civil_judgments,2020-09-02,low_day,,1,0,no,usual 10; the loader read all the site counted
+ny.westchester.civil_judgments,2020-09-03,quiet_day,,0,can't tell,can't tell,usual 5
+ny.westchester.civil_judgments,2020-09-04,low_day,,3,0,no,usual 10; the loader read all the site counted
+ny.westchester.civil_judgments,2020-09-09,low_day,,2,0,no,usual 10; the loader read all the site counted
+ny.westchester.civil_judgments,2020-09-23,quiet_day,,0,can't tell,can't tell,usual 6
+ny.westchester.civil_judgments,2020-09-25,low_day,,2,0,no,usual 14; the loader read all the site counted
+ny.westchester.civil_judgments,2020-10-09,empty_day,,0,can't tell,can't tell,usual 14
+ny.westchester.civil_judgments,2020-10-15,quiet_day,,0,can't tell,can't tell,usual 5
+ny.westchester.civil_judgments,2020-11-09,low_day,,2,0,no,usual 9; the loader read all the site counted
+ny.westchester.civil_judgments,2020-12-10,low_day,,2,0,no,usual 10; the loader read all the site counted
+ny.westchester.civil_judgments,2020-12-11,low_day,,2,0,no,usual 8; the loader read all the site counted
+ny.westchester.civil_judgments,2020-12-17,likely_closure,,0,can't tell,can't tell,usual 10; the county's other index is empty too
+ny.westchester.civil_judgments,2020-12-23,low_day,,1,0,no,usual 14; the loader read all the site counted
+ny.westchester.civil_judgments,2020-12-28,low_day,,2,0,no,usual 8; the loader read all the site counted
+ny.westchester.civil_judgments,2021-01-04,low_day,,2,0,no,usual 9; the loader read all the site counted
+ny.westchester.civil_judgments,2021-01-15,low_day,,1,0,no,usual 12; the loader read all the site counted
+ny.westchester.civil_judgments,2021-02-01,likely_closure,,0,can't tell,can't tell,usual 13; the county's other index is empty too
+ny.westchester.civil_judgments,2021-02-02,empty_day,,0,can't tell,can't tell,usual 16
+ny.westchester.civil_judgments,2021-02-25,empty_day,,0,can't tell,can't tell,usual 25
+ny.westchester.civil_judgments,2021-03-04,low_day,,8,0,no,usual 28; the loader read all the site counted
+ny.westchester.civil_judgments,2021-03-09,low_day,,5,0,no,usual 17; the loader read all the site counted
+ny.westchester.civil_judgments,2021-03-17,low_day,,3,0,no,usual 22; the loader read all the site counted
+ny.westchester.civil_judgments,2021-03-22,low_day,,5,0,no,usual 16; the loader read all the site counted
+ny.westchester.civil_judgments,2021-03-31,low_day,,8,0,no,usual 26; the loader read all the site counted
+ny.westchester.civil_judgments,2021-04-05,low_day,,1,0,no,usual 16; the loader read all the site counted
+ny.westchester.civil_judgments,2021-04-09,low_day,,3,0,no,usual 27; the loader read all the site counted
+ny.westchester.civil_judgments,2021-04-30,low_day,,3,0,no,usual 27; the loader read all the site counted
+ny.westchester.civil_judgments,2021-06-09,low_day,,5,0,no,usual 24; the loader read all the site counted
+ny.westchester.civil_judgments,2021-06-21,low_day,,8,0,no,usual 25; the loader read all the site counted
+ny.westchester.civil_judgments,2021-07-13,low_day,,5,0,no,usual 16; the loader read all the site counted
+ny.westchester.civil_judgments,2021-07-19,low_day,,5,0,no,usual 19; the loader read all the site counted
+ny.westchester.civil_judgments,2021-07-20,low_day,,6,0,no,usual 19; the loader read all the site counted
+ny.westchester.civil_judgments,2021-07-27,low_day,,6,0,no,usual 22; the loader read all the site counted
+ny.westchester.civil_judgments,2021-07-29,low_day,,7,0,no,usual 36; the loader read all the site counted
+ny.westchester.civil_judgments,2021-08-03,low_day,,2,0,no,usual 22; the loader read all the site counted
+ny.westchester.civil_judgments,2021-08-04,low_day,,5,0,no,usual 18; the loader read all the site counted
+ny.westchester.civil_judgments,2021-08-06,low_day,,5,0,no,usual 16; the loader read all the site counted
+ny.westchester.civil_judgments,2021-08-09,low_day,,7,0,no,usual 22; the loader read all the site counted
+ny.westchester.civil_judgments,2021-08-16,low_day,,3,0,no,usual 17; the loader read all the site counted
+ny.westchester.civil_judgments,2021-08-27,low_day,,2,0,no,usual 14; the loader read all the site counted
+ny.westchester.civil_judgments,2021-09-02,low_day,,1,0,no,usual 14; the loader read all the site counted
+ny.westchester.civil_judgments,2021-09-16,low_day,,3,0,no,usual 24; the loader read all the site counted
+ny.westchester.civil_judgments,2021-09-22,low_day,,1,0,no,usual 14; the loader read all the site counted
+ny.westchester.civil_judgments,2021-09-28,low_day,,6,0,no,usual 20; the loader read all the site counted
+ny.westchester.civil_judgments,2021-09-30,low_day,,4,0,no,usual 15; the loader read all the site counted
+ny.westchester.civil_judgments,2021-10-01,empty_day,,0,0,no,"usual 12; asked again 2026-12-30: the site has 68 criminal fines, left out"
+ny.westchester.civil_judgments,2021-10-08,low_day,,3,0,no,usual 14; the loader read all the site counted
+ny.westchester.civil_judgments,2021-10-14,empty_day,,0,can't tell,can't tell,usual 14
+ny.westchester.civil_judgments,2021-10-15,low_day,,3,0,no,usual 15; the loader read all the site counted
+ny.westchester.civil_judgments,2021-11-03,low_day,,5,0,no,usual 18; the loader read all the site counted
+ny.westchester.civil_judgments,2021-11-12,low_day,,3,0,no,usual 16; the loader read all the site counted
+ny.westchester.civil_judgments,2021-11-16,low_day,,5,0,no,usual 20; the loader read all the site counted
+ny.westchester.civil_judgments,2021-11-17,low_day,,6,0,no,usual 39; the loader read all the site counted
+ny.westchester.civil_judgments,2021-11-18,low_day,,7,0,no,usual 34; the loader read all the site counted
+ny.westchester.civil_judgments,2021-11-22,low_day,,2,0,no,usual 32; the loader read all the site counted
+ny.westchester.civil_judgments,2021-11-23,low_day,,1,0,no,usual 21; the loader read all the site counted
+ny.westchester.civil_judgments,2021-11-24,empty_day,,0,can't tell,can't tell,usual 53
+ny.westchester.civil_judgments,2021-11-29,low_day,,1,0,no,usual 34; the loader read all the site counted
+ny.westchester.civil_judgments,2021-11-30,low_day,,12,0,no,usual 92; the loader read all the site counted
+ny.westchester.civil_judgments,2021-12-01,low_day,,22,0,no,usual 70; the loader read all the site counted
+ny.westchester.civil_judgments,2021-12-02,low_day,,7,0,no,usual 54; the loader read all the site counted
+ny.westchester.civil_judgments,2021-12-10,low_day,,8,0,no,usual 77; the loader read all the site counted
+ny.westchester.civil_judgments,2022-02-22,low_day,,21,0,no,usual 69; the loader read all the site counted
+ny.westchester.civil_judgments,2022-03-11,low_day,,16,0,no,usual 81; the loader read all the site counted
+ny.westchester.civil_judgments,2022-03-16,low_day,,9,0,no,usual 62; the loader read all the site counted
+ny.westchester.civil_judgments,2022-03-17,low_day,,22,0,no,usual 66; the loader read all the site counted
+ny.westchester.civil_judgments,2022-03-18,low_day,,8,0,no,usual 49; the loader read all the site counted
+ny.westchester.civil_judgments,2022-04-01,low_day,,6,0,no,usual 41; the loader read all the site counted
+ny.westchester.civil_judgments,2022-04-06,low_day,,9,0,no,usual 30; the loader read all the site counted
+ny.westchester.civil_judgments,2022-04-07,low_day,,13,0,no,usual 56; the loader read all the site counted
+ny.westchester.civil_judgments,2022-04-12,low_day,,2,0,no,usual 36; the loader read all the site counted
+ny.westchester.civil_judgments,2022-05-19,low_day,,7,0,no,usual 32; the loader read all the site counted
+ny.westchester.civil_judgments,2022-05-23,low_day,,17,0,no,usual 59; the loader read all the site counted
+ny.westchester.civil_judgments,2022-05-24,low_day,,3,0,no,usual 20; the loader read all the site counted
+ny.westchester.civil_judgments,2022-05-25,low_day,,2,0,no,usual 22; the loader read all the site counted
+ny.westchester.civil_judgments,2022-05-31,low_day,,5,0,no,usual 28; the loader read all the site counted
+ny.westchester.civil_judgments,2022-06-15,low_day,,4,0,no,usual 22; the loader read all the site counted
+ny.westchester.civil_judgments,2022-06-17,low_day,,2,0,no,usual 28; the loader read all the site counted
+ny.westchester.civil_judgments,2022-06-23,low_day,,5,0,no,usual 28; the loader read all the site counted
+ny.westchester.civil_judgments,2022-07-15,low_day,,8,0,no,usual 28; the loader read all the site counted
+ny.westchester.civil_judgments,2022-07-26,low_day,,3,0,no,usual 11; the loader read all the site counted
+ny.westchester.civil_judgments,2022-08-12,low_day,,6,0,no,usual 18; the loader read all the site counted
+ny.westchester.civil_judgments,2022-08-22,low_day,,4,0,no,usual 14; the loader read all the site counted
+ny.westchester.civil_judgments,2022-08-23,low_day,,3,0,no,usual 14; the loader read all the site counted
+ny.westchester.civil_judgments,2022-09-01,low_day,,3,0,no,usual 20; the loader read all the site counted
+ny.westchester.civil_judgments,2022-09-20,low_day,,3,0,no,usual 16; the loader read all the site counted
+ny.westchester.civil_judgments,2022-10-14,low_day,,4,0,no,usual 14; the loader read all the site counted
+ny.westchester.civil_judgments,2022-10-19,low_day,,4,0,no,usual 20; the loader read all the site counted
+ny.westchester.civil_judgments,2022-10-20,low_day,,3,0,no,usual 13; the loader read all the site counted
+ny.westchester.civil_judgments,2022-10-26,low_day,,4,0,no,usual 19; the loader read all the site counted
+ny.westchester.civil_judgments,2022-11-10,low_day,,2,0,no,usual 21; the loader read all the site counted
+ny.westchester.civil_judgments,2022-11-18,low_day,,4,0,no,usual 13; the loader read all the site counted
+ny.westchester.civil_judgments,2022-12-07,low_day,,2,0,no,usual 15; the loader read all the site counted
+ny.westchester.civil_judgments,2022-12-20,low_day,,8,0,no,usual 28; the loader read all the site counted
+ny.westchester.civil_judgments,2022-12-27,low_day,,4,0,no,usual 30; the loader read all the site counted
+ny.westchester.civil_judgments,2022-12-29,low_day,,3,0,no,usual 24; the loader read all the site counted
+ny.westchester.civil_judgments,2023-01-13,low_day,,7,0,no,usual 27; the loader read all the site counted
+ny.westchester.civil_judgments,2023-01-26,low_day,,1,0,no,usual 22; the loader read all the site counted
+ny.westchester.civil_judgments,2023-01-27,low_day,,6,0,no,usual 27; the loader read all the site counted
+ny.westchester.civil_judgments,2023-02-13,low_day,,9,0,no,usual 28; the loader read all the site counted
+ny.westchester.civil_judgments,2023-02-14,low_day,,6,0,no,usual 47; the loader read all the site counted
+ny.westchester.civil_judgments,2023-02-16,low_day,,3,0,no,usual 46; the loader read all the site counted
+ny.westchester.civil_judgments,2023-02-21,low_day,,5,0,no,usual 40; the loader read all the site counted
+ny.westchester.civil_judgments,2023-02-22,low_day,,5,0,no,usual 24; the loader read all the site counted
+ny.westchester.civil_judgments,2023-03-03,low_day,,4,0,no,usual 27; the loader read all the site counted
+ny.westchester.civil_judgments,2023-03-21,low_day,,8,0,no,usual 30; the loader read all the site counted
+ny.westchester.civil_judgments,2023-04-11,low_day,,3,0,no,usual 30; the loader read all the site counted
+ny.westchester.civil_judgments,2023-04-13,low_day,,1,0,no,usual 18; the loader read all the site counted
+ny.westchester.civil_judgments,2023-04-17,low_day,,7,0,no,usual 30; the loader read all the site counted
+ny.westchester.civil_judgments,2023-04-19,low_day,,1,0,no,usual 12; the loader read all the site counted
+ny.westchester.civil_judgments,2023-05-04,low_day,,3,0,no,usual 17; the loader read all the site counted
+ny.westchester.civil_judgments,2023-05-09,low_day,,3,0,no,usual 17; the loader read all the site counted
+ny.westchester.civil_judgments,2023-05-16,low_day,,4,0,no,usual 17; the loader read all the site counted
+ny.westchester.civil_judgments,2023-05-17,low_day,,3,0,no,usual 12; the loader read all the site counted
+ny.westchester.civil_judgments,2023-05-24,low_day,,5,0,no,usual 20; the loader read all the site counted
+ny.westchester.civil_judgments,2023-05-31,low_day,,2,0,no,usual 12; the loader read all the site counted
+ny.westchester.civil_judgments,2023-07-12,low_day,,5,0,no,usual 35; the loader read all the site counted
+ny.westchester.civil_judgments,2023-07-14,low_day,,5,0,no,usual 24; the loader read all the site counted
+ny.westchester.civil_judgments,2023-07-17,low_day,,6,0,no,usual 26; the loader read all the site counted
+ny.westchester.civil_judgments,2023-07-24,low_day,,6,0,no,usual 28; the loader read all the site counted
+ny.westchester.civil_judgments,2023-09-13,low_day,,1,0,no,usual 21; the loader read all the site counted
+ny.westchester.civil_judgments,2023-09-28,low_day,,6,0,no,usual 25; the loader read all the site counted
+ny.westchester.civil_judgments,2023-09-29,low_day,,3,0,no,usual 40; the loader read all the site counted
+ny.westchester.civil_judgments,2023-10-03,low_day,,2,0,no,usual 47; the loader read all the site counted
+ny.westchester.civil_judgments,2023-10-10,low_day,,2,0,no,usual 47; the loader read all the site counted
+ny.westchester.civil_judgments,2023-10-20,low_day,,8,0,no,usual 42; the loader read all the site counted
+ny.westchester.civil_judgments,2023-10-24,low_day,,10,0,no,usual 37; the loader read all the site counted
+ny.westchester.civil_judgments,2023-11-21,low_day,,5,0,no,usual 29; the loader read all the site counted
+ny.westchester.civil_judgments,2023-12-01,low_day,,18,0,no,usual 71; the loader read all the site counted
+ny.westchester.civil_judgments,2023-12-08,low_day,,25,0,no,usual 82; the loader read all the site counted
+ny.westchester.civil_judgments,2023-12-11,low_day,,11,0,no,usual 70; the loader read all the site counted
+ny.westchester.civil_judgments,2023-12-12,low_day,,6,0,no,usual 38; the loader read all the site counted
+ny.westchester.civil_judgments,2023-12-13,low_day,,10,0,no,usual 54; the loader read all the site counted
+ny.westchester.civil_judgments,2023-12-14,low_day,,19,0,no,usual 63; the loader read all the site counted
+ny.westchester.civil_judgments,2023-12-18,low_day,,5,0,no,usual 64; the loader read all the site counted
+ny.westchester.civil_judgments,2024-02-13,low_day,,3,0,no,usual 24; the loader read all the site counted
+ny.westchester.civil_judgments,2024-02-26,low_day,,13,0,no,usual 46; the loader read all the site counted
+ny.westchester.civil_judgments,2024-03-19,low_day,,3,0,no,usual 22; the loader read all the site counted
+ny.westchester.civil_judgments,2024-03-27,low_day,,4,0,no,usual 17; the loader read all the site counted
+ny.westchester.civil_judgments,2024-04-30,low_day,,6,0,no,usual 25; the loader read all the site counted
+ny.westchester.civil_judgments,2024-05-15,low_day,,5,0,no,usual 16; the loader read all the site counted
+ny.westchester.civil_judgments,2024-07-16,low_day,,14,0,no,usual 44; the loader read all the site counted
+ny.westchester.civil_judgments,2024-07-22,low_day,,9,0,no,usual 30; the loader read all the site counted
+ny.westchester.civil_judgments,2024-08-16,low_day,,9,0,no,usual 30; the loader read all the site counted
+ny.westchester.civil_judgments,2024-08-21,low_day,,5,0,no,usual 36; the loader read all the site counted
+ny.westchester.civil_judgments,2024-09-11,low_day,,6,0,no,usual 25; the loader read all the site counted
+ny.westchester.civil_judgments,2024-09-13,low_day,,5,0,no,usual 38; the loader read all the site counted
+ny.westchester.civil_judgments,2024-09-20,low_day,,9,0,no,usual 38; the loader read all the site counted
+ny.westchester.civil_judgments,2024-10-17,low_day,,6,0,no,usual 39; the loader read all the site counted
+ny.westchester.civil_judgments,2024-10-23,low_day,,8,0,no,usual 28; the loader read all the site counted
+ny.westchester.civil_judgments,2024-10-29,low_day,,7,0,no,usual 50; the loader read all the site counted
+ny.westchester.civil_judgments,2024-11-06,low_day,,4,0,no,usual 32; the loader read all the site counted
+ny.westchester.civil_judgments,2024-11-21,low_day,,10,0,no,usual 39; the loader read all the site counted
+ny.westchester.civil_judgments,2024-11-22,low_day,,17,0,no,usual 60; the loader read all the site counted
+ny.westchester.civil_judgments,2024-12-05,low_day,,19,0,no,usual 60; the loader read all the site counted
+ny.westchester.civil_judgments,2024-12-13,low_day,,12,0,no,usual 70; the loader read all the site counted
+ny.westchester.civil_judgments,2024-12-16,low_day,,6,0,no,usual 44; the loader read all the site counted
+ny.westchester.civil_judgments,2024-12-17,low_day,,9,0,no,usual 37; the loader read all the site counted
+ny.westchester.civil_judgments,2024-12-23,low_day,,6,0,no,usual 53; the loader read all the site counted
+ny.westchester.civil_judgments,2024-12-27,low_day,,2,0,no,usual 70; the loader read all the site counted
+ny.westchester.civil_judgments,2025-01-08,low_day,,7,0,no,usual 40; the loader read all the site counted
+ny.westchester.civil_judgments,2025-02-14,low_day,,23,0,no,usual 74; the loader read all the site counted
+ny.westchester.civil_judgments,2025-03-19,low_day,,20,0,no,usual 72; the loader read all the site counted
+ny.westchester.civil_judgments,2025-03-20,low_day,,11,0,no,usual 73; the loader read all the site counted
+ny.westchester.civil_judgments,2025-04-23,low_day,,6,0,no,usual 42; the loader read all the site counted
+ny.westchester.civil_judgments,2025-05-07,low_day,,14,0,no,usual 45; the loader read all the site counted
+ny.westchester.civil_judgments,2025-05-14,low_day,,8,0,no,usual 45; the loader read all the site counted
+ny.westchester.civil_judgments,2025-06-20,low_day,,3,0,no,usual 58; the loader read all the site counted
+ny.westchester.civil_judgments,2025-07-24,low_day,,13,0,no,usual 53; the loader read all the site counted
+ny.westchester.civil_judgments,2025-08-15,low_day,,12,0,no,usual 50; the loader read all the site counted
+ny.westchester.civil_judgments,2025-08-20,low_day,,7,0,no,usual 37; the loader read all the site counted
+ny.westchester.civil_judgments,2025-09-02,low_day,,5,0,no,usual 29; the loader read all the site counted
+ny.westchester.civil_judgments,2025-09-04,low_day,,10,0,no,usual 50; the loader read all the site counted
+ny.westchester.civil_judgments,2025-09-09,low_day,,1,0,no,usual 29; the loader read all the site counted
+ny.westchester.civil_judgments,2025-09-11,low_day,,9,0,no,usual 50; the loader read all the site counted
+ny.westchester.civil_judgments,2025-09-15,low_day,,4,0,no,usual 30; the loader read all the site counted
+ny.westchester.civil_judgments,2025-09-18,low_day,,6,0,no,usual 48; the loader read all the site counted
+ny.westchester.civil_judgments,2025-09-24,low_day,,7,0,no,usual 31; the loader read all the site counted
+ny.westchester.civil_judgments,2025-11-05,low_day,,14,0,no,usual 50; the loader read all the site counted
+ny.westchester.civil_judgments,2025-11-17,low_day,,8,0,no,usual 32; the loader read all the site counted
+ny.westchester.civil_judgments,2025-11-18,low_day,,11,0,no,usual 51; the loader read all the site counted
+ny.westchester.civil_judgments,2025-11-19,low_day,,8,0,no,usual 50; the loader read all the site counted
+ny.westchester.civil_judgments,2025-11-20,low_day,,3,0,no,usual 47; the loader read all the site counted
+ny.westchester.civil_judgments,2025-11-21,low_day,,6,0,no,usual 44; the loader read all the site counted
+ny.westchester.civil_judgments,2025-12-16,low_day,,8,0,no,usual 46; the loader read all the site counted
+ny.westchester.civil_judgments,2025-12-19,low_day,,5,0,no,usual 52; the loader read all the site counted
+ny.westchester.civil_judgments,2025-12-26,low_day,,8,0,no,usual 29; the loader read all the site counted
+ny.westchester.civil_judgments,2025-12-29,low_day,,7,0,no,usual 37; the loader read all the site counted
+ny.westchester.civil_judgments,2025-12-30,low_day,,10,0,no,usual 46; the loader read all the site counted
+ny.westchester.civil_judgments,2026-01-26,likely_closure,,0,can't tell,can't tell,usual 45; the county's other index is empty too
+ny.westchester.civil_judgments,2026-02-23,likely_closure,,0,can't tell,can't tell,usual 48; blizzard
+ny.westchester.civil_judgments,2026-03-05,low_day,,2,0,no,usual 42; the loader read all the site counted
+ny.westchester.civil_judgments,2026-03-11,low_day,,7,0,no,usual 40; the loader read all the site counted
+ny.westchester.civil_judgments,2026-03-13,low_day,,3,0,no,usual 44; the loader read all the site counted
+ny.westchester.civil_judgments,2026-03-20,low_day,,3,0,no,usual 44; the loader read all the site counted
+ny.westchester.civil_judgments,2026-04-01,low_day,,15,0,no,usual 56; the loader read all the site counted
+ny.westchester.civil_judgments,2026-04-08,low_day,,5,0,no,usual 42; the loader read all the site counted
+ny.westchester.civil_judgments,2026-04-13,low_day,,9,0,no,usual 51; the loader read all the site counted
+ny.westchester.civil_judgments,2026-04-15,low_day,,5,0,no,usual 38; the loader read all the site counted
+ny.westchester.civil_judgments,2026-04-21,low_day,,8,0,no,usual 44; the loader read all the site counted
+ny.westchester.civil_judgments,2026-04-23,low_day,,5,0,no,usual 41; the loader read all the site counted
+ny.westchester.civil_judgments,2026-04-27,low_day,,9,0,no,usual 50; the loader read all the site counted
+ny.westchester.civil_judgments,2026-04-30,low_day,,10,0,no,usual 41; the loader read all the site counted
+ny.westchester.civil_judgments,2026-05-13,low_day,,5,0,no,usual 50; the loader read all the site counted
+ny.westchester.civil_judgments,2026-05-20,low_day,,15,0,no,usual 50; the loader read all the site counted
+ny.westchester.civil_judgments,2026-07-14,low_day,,4,0,no,usual 33; the loader read all the site counted
+ny.westchester.civil_judgments,2026-07-23,low_day,,4,0,no,usual 22; the loader read all the site counted
+ny.westchester.civil_judgments,2026-07-24,low_day,,11,0,no,usual 40; the loader read all the site counted
+ny.westchester.civil_judgments,2026-07-27,low_day,,2,0,no,usual 21; the loader read all the site counted
+ny.westchester.civil_judgments,2026-08-12,low_day,,3,0,no,usual 35; the loader read all the site counted
+ny.westchester.civil_judgments,2026-08-14,low_day,,3,0,no,usual 40; the loader read all the site counted
+ny.westchester.civil_judgments,2026-08-17,empty_day,,0,0,no,usual 18; asked again 2026-12-30: the site has rows of the next day only
+ny.westchester.civil_judgments,2026-08-19,low_day,,7,0,no,usual 29; the loader read all the site counted
+ny.westchester.civil_judgments,2026-09-14,low_day,,6,0,no,usual 20; the loader read all the site counted
+ny.westchester.civil_judgments,2026-09-16,low_day,,3,0,no,usual 24; the loader read all the site counted
+ny.westchester.civil_judgments,2026-09-18,low_day,,5,0,no,usual 40; the loader read all the site counted
+ny.westchester.civil_judgments,2026-09-28,low_day,,6,0,no,usual 45; the loader read all the site counted
+ny.westchester.civil_judgments,2026-10-07,low_day,,11,0,no,usual 76; the loader read all the site counted
+ny.westchester.civil_judgments,2026-10-09,low_day,,9,0,no,usual 38; the loader read all the site counted
+ny.westchester.civil_judgments,2026-10-19,low_day,,2,0,no,usual 49; the loader read all the site counted
+ny.westchester.civil_judgments,2026-10-21,low_day,,12,0,no,usual 53; the loader read all the site counted
+ny.westchester.civil_judgments,2026-11-12,low_day,,10,0,no,usual 66; the loader read all the site counted
+ny.westchester.civil_judgments,2026-11-13,low_day,,3,0,no,usual 27; the loader read all the site counted
+ny.westchester.civil_judgments,2026-11-30,low_day,,8,0,no,usual 56; the loader read all the site counted
+ny.westchester.civil_judgments,2026-12-02,low_day,,6,0,no,usual 76; the loader read all the site counted
+ny.westchester.notices_of_pendency,2018-01-01,low_day,,11,0,no,usual 56; the loader read all the site counted
+ny.westchester.notices_of_pendency,2020-03-23,likely_closure,,0,can't tell,can't tell,usual 20; Covid closures
+ny.westchester.notices_of_pendency,2020-03-30,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.notices_of_pendency,2020-04-06,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.notices_of_pendency,2020-04-13,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.notices_of_pendency,2020-04-20,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.notices_of_pendency,2020-04-27,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.notices_of_pendency,2020-05-04,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.notices_of_pendency,2020-05-11,likely_closure,,0,can't tell,can't tell,usual 0; Covid closures
+ny.westchester.notices_of_pendency,2020-06-15,likely_closure,,1,0,no,usual 8; Covid closures; the loader read all the site counted
+ny.westchester.notices_of_pendency,2020-06-29,likely_closure,,1,0,no,usual 10; Covid closures; the loader read all the site counted
+ny.westchester.notices_of_pendency,2021-01-11,low_day,,2,0,no,usual 14; the loader read all the site counted
+ny.westchester.notices_of_pendency,2021-05-24,low_day,,5,0,no,usual 21; the loader read all the site counted
+ny.westchester.notices_of_pendency,2021-06-07,low_day,,5,0,no,usual 21; the loader read all the site counted
+ny.erie.clerk_index,2017-02-15,cut_short,1328,1000,328,yes,"1085 papers stored; party rows; main cuts it again, PR 427 splits the search by name"
+ny.erie.clerk_index,2017-05-10,cut_short,1075,1000,75,yes,"1048 papers stored; party rows; main cuts it again, PR 427 splits the search by name"
+ny.erie.clerk_index,2017-08-09,cut_short,1196,1000,196,yes,"929 papers stored; party rows; main cuts it again, PR 427 splits the search by name"
+ny.erie.clerk_index,2017-11-15,cut_short,1238,1000,238,yes,"1035 papers stored; party rows; main cuts it again, PR 427 splits the search by name"
+ny.erie.clerk_index,2017-11-28,low_day,,141,0,no,usual 515; the loader read all the site counted
+ny.erie.clerk_index,2018-06-06,cut_short,1091,1000,91,yes,"1143 papers stored; party rows; main cuts it again, PR 427 splits the search by name"
+ny.erie.clerk_index,2018-07-11,cut_short,1151,1000,151,yes,"995 papers stored; party rows; main cuts it again, PR 427 splits the search by name"
+ny.erie.clerk_index,2018-10-10,cut_short,1208,1000,208,yes,"1046 papers stored; party rows; main cuts it again, PR 427 splits the search by name"
+ny.erie.clerk_index,2019-01-30,likely_closure,,0,can't tell,can't tell,usual 758; blizzard
+ny.erie.clerk_index,2019-01-31,likely_closure,,0,can't tell,can't tell,usual 556; blizzard
+ny.erie.clerk_index,2019-07-17,cut_short,1175,1000,175,yes,"1261 papers stored; party rows; main cuts it again, PR 427 splits the search by name"
+ny.erie.clerk_index,2019-07-24,cut_short,1086,1000,86,yes,"981 papers stored; party rows; main cuts it again, PR 427 splits the search by name"
+ny.erie.clerk_index,2019-07-31,cut_short,1029,1000,29,yes,"1424 papers stored; party rows; main cuts it again, PR 427 splits the search by name"
+ny.erie.clerk_index,2019-10-02,cut_short,1233,1000,233,yes,"984 papers stored; party rows; main cuts it again, PR 427 splits the search by name"
+ny.erie.clerk_index,2019-10-28,cut_short,1817,1000,817,yes,"521 papers stored; party rows; main cuts it again, PR 427 splits the search by name"
+ny.erie.clerk_index,2019-12-11,cut_short,1566,1000,566,yes,"1075 papers stored; party rows; main cuts it again, PR 427 splits the search by name"
+ny.erie.clerk_index,2019-12-18,cut_short,1049,1000,49,yes,"1226 papers stored; party rows; main cuts it again, PR 427 splits the search by name"
+ny.erie.clerk_index,2020-01-08,cut_short,1690,1000,690,yes,"1350 papers stored; party rows; main cuts it again, PR 427 splits the search by name"
+ny.erie.clerk_index,2020-03-23,likely_closure,,139,0,no,usual 429; Covid closures; the loader read all the site counted
+ny.erie.clerk_index,2020-03-27,likely_closure,,100,0,no,usual 483; Covid closures; the loader read all the site counted
+ny.erie.clerk_index,2022-10-10,cut_short,1022,1000,22,yes,"547 papers stored; party rows; main cuts it again, PR 427 splits the search by name"
+ny.erie.clerk_index,2022-11-18,likely_closure,,0,can't tell,can't tell,usual 335; lake-effect storm
+ny.erie.clerk_index,2022-11-21,likely_closure,,0,0,no,usual 485; lake-effect storm; asked again 2026-12-30: the site still shows none
+ny.erie.clerk_index,2022-12-23,likely_closure,,0,can't tell,can't tell,usual 368; blizzard
+ny.erie.clerk_index,2022-12-27,likely_closure,,0,can't tell,can't tell,usual 490; blizzard
+ny.erie.clerk_index,2022-12-28,likely_closure,,0,can't tell,can't tell,usual 657; blizzard
+ny.erie.clerk_index,2023-04-13,cut_short,1032,1000,32,yes,"679 papers stored; party rows; main cuts it again, PR 427 splits the search by name"
+ny.erie.clerk_index,2024-01-17,likely_closure,,0,can't tell,can't tell,usual 608; lake-effect storm
+ny.erie.clerk_index,2024-01-18,likely_closure,,0,can't tell,can't tell,usual 442; lake-effect storm
+ny.erie.clerk_index,2024-04-08,likely_closure,,0,0,no,usual 392; solar eclipse; asked again 2026-12-30: the site still shows none
+ny.erie.clerk_index,2024-06-17,cut_short,1021,1000,21,yes,"647 papers stored; party rows; main cuts it again, PR 427 splits the search by name"
+ny.erie.clerk_index,2024-10-14,cut_short,1476,1000,476,yes,"651 papers stored; party rows; main cuts it again, PR 427 splits the search by name"
+ny.erie.clerk_index,2024-10-15,cut_short,1357,1000,357,yes,"630 papers stored; party rows; main cuts it again, PR 427 splits the search by name"
+ny.erie.clerk_index,2024-12-09,cut_short,1330,1000,330,yes,"565 papers stored; party rows; main cuts it again, PR 427 splits the search by name"
+ny.erie.clerk_index,2025-01-09,likely_closure,,0,0,no,usual 467; national day of mourning; asked again 2026-12-30: the site still shows none
+ny.erie.clerk_index,2025-09-10,cut_short,1019,1000,19,yes,"701 papers stored; party rows; main cuts it again, PR 427 splits the search by name"
+ny.erie.clerk_index,2025-09-15,cut_short,1128,1000,128,yes,"917 papers stored; party rows; main cuts it again, PR 427 splits the search by name"
+ny.erie.clerk_index,2025-12-29,low_day,,123,0,no,usual 485; asked again 2026-12-30: the same 123 papers
+ny.erie.clerk_index,2026-06-25,cut_short,1134,1000,134,yes,"918 papers stored; party rows; main cuts it again, PR 427 splits the search by name"
+ny.erie.clerk_index,2026-10-30,cut_short,1348,1000,348,yes,"1262 papers stored; party rows; main cuts it again, PR 427 splits the search by name"
+ny.erie.clerk_index,2026-11-19,cut_short,1748,1000,748,yes,"1068 papers stored; party rows; main cuts it again, PR 427 splits the search by name"
