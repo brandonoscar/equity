@@ -86,7 +86,8 @@ kinds in matches.corroborated_by.
                         is a city, county, commonwealth or other public body. When only one
                         side prints a unit, the owner is a trust, or the debtor's name is a
                         business or a placeholder (NOT_A_PERSON), the two names must share a
-                        word that is not a common first name (MIRA, JAMES).
+                        word that can be the debtor's surname: not a common first name
+                        (MIRA, JAMES) when the debtor's name has another word.
 Company names that differ only in AND / & / THE, spaces or punctuation ("SMITH AND SONS",
 "SMITH & SONS", "THE SMITH SONS"; org_loose):
   org_name_loose_address    same address (or its building)                   -> auto
@@ -1726,11 +1727,15 @@ WITH people AS MATERIALIZED (
         WHERE b.bkey IS NOT NULL
         GROUP BY b.bkey HAVING count(DISTINCT h.person) > {DEBTORS_SHARED_MAX})
 ), words AS (  -- the words of a name that may be shared: no trade word, and no first name
-    -- (MIRA, JAMES), which is no surname unless more often one (JACKSON)
-    SELECT name_key, list(w) AS own_words
-    FROM (SELECT DISTINCT name_key, unnest(string_split(name_key, ' ')) AS w FROM people)
-    WHERE length(w) >= 3 AND w NOT IN ({_NOT_PEOPLE})
-      AND w NOT IN (SELECT name FROM first_names WHERE NOT mostly_surname)
+    -- (MIRA, JAMES; JACKSON is more often a surname) when another word can be the surname
+    -- (ED KAYE keeps KAYE)
+    SELECT name_key, CASE WHEN bool_and(given) THEN list(w)
+                          ELSE list(w) FILTER (WHERE NOT given) END AS own_words
+    FROM (SELECT name_key, w, w IN (SELECT name FROM first_names WHERE NOT mostly_surname)
+                 AS given
+          FROM (SELECT DISTINCT name_key, unnest(string_split(name_key, ' ')) AS w
+                FROM people)
+          WHERE length(w) >= 3 AND w NOT IN ({_NOT_PEOPLE}))
     GROUP BY name_key
 ), dp AS MATERIALIZED (  -- addresses first, never every debtor with every owner
     SELECT d.party_id, d.instrument_uid, d.addr_key, aa.k2 AS place,
