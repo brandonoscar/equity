@@ -16,7 +16,7 @@ work on the question instead, so they need no new column and no new index.
   nickname      with an equivalent given name (BILL, WILLIAM)               0.90
   other_form    the same words under another legal form, which may well     0.80
                 be another company (ACME LLC, ACME INC)
-  fewer_words   without one of the three or more words typed                0.74
+  fewer_words   without a middle word, of three or four typed               0.74
 
 Each extra word in the record costs 0.05, at most two; an initial typed for a middle name costs
 0.05; every change made to the name after the first costs 0.03; and several changes go by the
@@ -38,6 +38,7 @@ SCORES = {ACCENT: 0.97, JOINED: 0.96, FORM: 0.96, SHORT: 0.93, NICK: 0.90,
 EXTRA_WORD = 0.05
 EXTRA_CHANGE = 0.03
 MAX_ACCENTS = 64  # accented spellings looked up
+MAX_WORDS = 12  # a longer name (a pasted paragraph) is searched as typed only
 
 # Letters NFKD does not take apart.
 LETTERS = str.maketrans({"Ø": "O", "Ł": "L", "Đ": "D", "Ð": "D", "Æ": "AE", "Œ": "OE",
@@ -94,7 +95,7 @@ SHORTENED = _both_ways()
 FORM_WORDS = frozenset(("LLC", "LIMITED", "LIABILITY", "COMPANY", "INC", "INCORPORATED",
                         "CORP", "CORPORATION", "LTD", "LP", "LLP", "PARTNERSHIP", "LC",
                         "INCORP", "PLLC", "PC", "PROFESSIONAL"))  # fmt: skip
-_DOTTED = re.compile(r"\b(?:[A-Z]\s?\.\s?){1,4}[A-Z]\b\.?")
+_DOTTED = re.compile(r"\b(?:[A-Z]\s?\.\s?){1,4}[A-Z]\b(?!['-])\.?")
 _SPACED_FORM = re.compile(r"\b(L L C|L L P|P L L C|L P|P C|L C)\s*$")
 _FORMS = (
     ("PLLC", ({"PLLC"}, {"PROFESSIONAL", "LIMITED", "LIABILITY", "COMPANY"}, {"C", "L", "P"})),
@@ -131,10 +132,16 @@ def fold(name: str) -> str:
     return s.translate(LETTERS)
 
 
-def undot(name: str) -> str:
+def undot(name: str, stop: frozenset[str] = frozenset()) -> str:
     """Dotted initials as one word (L.L.C. -> LLC, N.A. -> NA), as company names print them,
-    and a legal form spelled in letters at the end (ACME L L C)."""
-    s = _DOTTED.sub(lambda m: re.sub(r"[^A-Z]", "", m[0]) + " ", name)
+    and a legal form spelled in letters at the end (ACME L L C). Initials that would spell a
+    word name_key drops (`stop`: J.R. as JR) stay initials, or the name would lose them."""
+
+    def close(m: re.Match[str]) -> str:
+        word = re.sub(r"[^A-Z]", "", m[0])
+        return m[0] if word in stop else word + " "
+
+    s = _DOTTED.sub(close, name)
     return _SPACED_FORM.sub(lambda m: m[1].replace(" ", ""), s.strip())
 
 
@@ -204,13 +211,15 @@ def accented(toks: list[str]) -> dict[str, str]:
     out: dict[str, str] = {}
     for n in (1, 2):
         for pick in combinations(spots, n):
+            if len(out) >= MAX_ACCENTS:
+                return out
             at = dict(pick)
             if len(at) == n:  # at most one accent a word
                 words = [w if i not in at else f"{w[: at[i]]} {w[at[i] + 1 :]}"
                          for i, w in enumerate(toks)]  # fmt: skip
                 key = " ".join(sorted({x for w in words for x in w.split()}))
                 out[key] = ", ".join(f"{toks[i]} with an accent" for i in at)
-    return dict(list(out.items())[:MAX_ACCENTS])
+    return out
 
 
 def readings(name: str, key: str, stop: frozenset[str]) -> list[Reading]:
@@ -218,9 +227,9 @@ def readings(name: str, key: str, stop: frozenset[str]) -> list[Reading]:
     a word joined or split. `key` is the name's own name_key: words that differ from it carry
     the rule that made the difference."""
     has_accent = any(ord(c) > 127 for c in name.replace("\u2019", "'"))
-    plain = undot(fold(name))
+    plain = undot(fold(name), stop)
     toks = tokens(plain, stop)
-    if not toks:
+    if not toks or len(toks) > MAX_WORDS:
         return []
     rule, said = "", ""
     if " ".join(sorted(set(toks))) != key:
@@ -233,13 +242,20 @@ def readings(name: str, key: str, stop: frozenset[str]) -> list[Reading]:
     return list(out.values())
 
 
-def fewer(toks: list[str]) -> dict[str, str]:
-    """The name without one of its words after the first, when three or four are typed and two
-    or more full ones are left: {name_key: what was left out}. A company's name is left whole."""
+def lone_letters(name: str) -> set[str]:
+    """The single letters typed as initials: not the O of O'BRIEN."""
+    return set(re.findall(r"(?<![A-Z0-9'])[A-Z](?![A-Z0-9'])", fold(name)))
+
+
+def fewer(toks: list[str], surname_first: bool = False) -> dict[str, str]:
+    """The name without one of its middle words, when three or four are typed and two or more
+    full ones are left: {name_key: what was left out}. The first and last words stay, one of
+    them is the surname; `surname_first` ("SMITH, JOHN ALLEN") says it is the first, and the
+    second is the given name. A company's name is left whole."""
     if not 3 <= len(set(toks)) <= 4 or FORM_WORDS & set(toks):
         return {}
     out = {}
-    for i in range(1, len(toks)):
+    for i in range(2, len(toks)) if surname_first else range(1, len(toks) - 1):
         left = set(toks[:i] + toks[i + 1 :])
         if len(toks[i]) >= 2 and sum(len(w) >= 2 for w in left) >= 2:
             out[" ".join(sorted(left))] = f"without {toks[i]}"

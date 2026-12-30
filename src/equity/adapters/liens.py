@@ -247,6 +247,8 @@ Config keys:
   header_names        file apis: the columns' field names, in order, in place of the header row's
                       own text (a merged 'Address' heading over a number and a street column
                       leaves the second one nameless, and a nameless column is dropped)
+  headerless          file apis: true when the file has no header row, so its first row is data
+                      (with header_names)
   html_text_rows      html: {names, row, more}: a list typed as spaced text, one record per
                       line that `row` matches (one group per name); the lines right after it
                       that `more` matches continue its first column
@@ -331,7 +333,7 @@ Config keys:
                       fetch date, for an annual list whose file carries no date
   url_date            file apis: {field, pattern}: put the date in the file's own address
                       ('...roll-as-of-12-16-2026.xlsm'; the pattern's groups are month, day,
-                      year) in `field` on every row, as ISO text
+                      year, a two-digit one in the 2000s) in `field` on every row, as ISO text
   one_per             file apis: {by: [fields], latest: field, sum: {name: [fields]}, span:
                       {name: field}, join: {name: field}}: a list with a line per tax unit and
                       year, read as one row per `by` (an account). The row is the line with the
@@ -1230,7 +1232,7 @@ def url_date(url: str, pattern: str) -> str | None:
     if m is None:
         return None
     month, day, year = (int(g) for g in m.groups())
-    return date(year, month, day).isoformat()
+    return date(year + 2000 if year < 100 else year, month, day).isoformat()
 
 
 def table_rows(table: list[list[str]]) -> list[dict[str, str]]:
@@ -2014,9 +2016,9 @@ STREET_ZIP = re.compile(r"^(?P<line1>.*?[^\s,])[\s,]+(?P<zip>[0-9]{5})(?:-[0-9]{
 
 
 def split_address(text: str | None, form: str = "comma") -> dict[str, str | None]:
-    """'259 Drum Point Road, Brick, NJ 08723' -> line1, city, state, zip. form slash reads
-    '2623 NW 74TH PL / GAINESVILLE FL 32653-1251', city_state_zip 'Acton, MA 01720' (no
-    street line). A slash address missing its slash ('974 ALLISON ST JACKSONVILLE FL 32254')
+    """'100 Test Road, Brick, NJ 08723' -> line1, city, state, zip. form slash reads
+    '100 NW TEST PL / GAINESVILLE FL 32653-1251', city_state_zip 'Acton, MA 01720' (no
+    street line). A slash address missing its slash ('100 TEST ST JACKSONVILLE FL 32254')
     keeps street and city together as line1, with state and zip split off. Anything else
     keeps the whole text as line1 rather than guessing."""
     full = _text(text)
@@ -2034,11 +2036,11 @@ def split_address(text: str | None, form: str = "comma") -> dict[str, str | None
         if m:
             return {"line1": None, "city": m["city"].strip(), "state": m["state"],
                     "zip": m["zip"]}  # fmt: skip
-    if form == "street_zip" and full:  # '1831 Hale Ave. 40210' (no city or state)
+    if form == "street_zip" and full:  # '100 Test Ave. 40210' (no city or state)
         m = STREET_ZIP.match(full)
         if m:
             return {"line1": m["line1"], "city": None, "state": None, "zip": m["zip"]}
-    if form == "street_city" and full and "," in full:  # '1515 S FLORENCE, MARION'
+    if form == "street_city" and full and "," in full:  # '100 S TEST, MARION'
         line, city = full.rsplit(",", 1)
         if line.strip() and city.strip():
             return {"line1": line.strip(), "city": city.strip(), "state": None, "zip": None}
@@ -2705,7 +2707,8 @@ class LienAdapter(Adapter):
             cols = [i for i, h in enumerate(table[0]) if _header(h) in cfg["select"]]
             table = [[r[i] if i < len(r) else "" for i in cols] for r in table]
         if cfg.get("header_names") and table:
-            table = [[str(n) for n in cfg["header_names"]], *table[1:]]
+            table = [[str(n) for n in cfg["header_names"]],
+                     *table[0 if cfg.get("headerless") else 1:]]  # fmt: skip
         as_of = cfg.get("as_of")
         listed = text_date(banner, str(as_of.get("after", ""))) if as_of else None
         rows: list[dict[str, Any]] = []

@@ -12,7 +12,7 @@ min_interval_s: 1.0
 county: {constant: "075"}
 fields:
   parcel_id: Parcel_Number   # '02-00436-001'; GISPIN is the unpunctuated form
-  owner1: Owner_Name         # 'RABER LEROY M & MARTHA A' (the Auditor's owner line)
+  owner1: Owner_Name         # 'TESTOWNER BOB M & ANN A' (the Auditor's owner line)
   mail_line1: Owner_Street
   mail_city: Owner_City
   mail_state: Owner_State

@@ -13,7 +13,7 @@
 # extract. Columns checked 2026-12-02 on the live file (header of the first 8 MB, 54 columns,
 # the same set as search_docket in bulk-data/schema-2026-09-30.sql). Columns used: id,
 # court_id, docket_number ("25-21909", "4:26-bk-10866"), case_name (the debtor:
-# "Randall Dean Adkins and Tina Ruth Adkins"; no "In re"), case_name_full (when case_name is
+# "Bob Carl Testdebtor and Ann Ruth Testdebtor"; no "In re"), case_name_full (when case_name is
 # blank), date_filed, date_terminated. In that 8 MB sample 35,664 of 104,042 rows were
 # bankruptcy-court dockets: 33,884 cases, 1,219 adversary proceedings ("A v. B"), 506 numbers
 # in no CM/ECF form ("91-BHL-7"); nature_of_suit is blank on cases, cause and

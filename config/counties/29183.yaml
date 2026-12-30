@@ -11,11 +11,11 @@ min_interval_s: 1.0
 county: {constant: "183"}
 fields:
   parcel_id: Parcel_ID   # '6-009A-4276-03-0012.0000000'; Account '023990A000' is the assessor account
-  owner1: Owner          # several owners are '*'-separated ('DICKINSON JOHN BLAKE*JONES HANNA'), kept as given
+  owner1: Owner          # several owners are '*'-separated ('TESTOWNER BOB CARL*TESTROE ANN'), kept as given
   # '200 N 2ND ST, ST CHARLES MO, 63301' has the comma before the ZIP, not after the city, so it
   # does not split and is kept whole as the street line.
   mail_full: MailingAddress
-  situs_line1: SiteAddress   # street only ('800 ADAMS ST')
+  situs_line1: SiteAddress   # street only ('100 TEST ST')
   situs_state: {const: MO}
   situs_zip: SitusZip
   land_use_desc: PropType    # 'SINGLE FAMILY RESIDENCE (R)'

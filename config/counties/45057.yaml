@@ -12,8 +12,8 @@ county: {constant: "057"}
 fields:
   parcel_id: ParcelID    # '0019-00-009.13' (= PIN)
   owner1: Owner1
-  # Owner2 (filled on 9,559 rows) is a co-owner on most sampled rows ('COLEY JOHN W' / 'COLEY
-  # RICKY D') but sometimes the rest of a joint name ('CRANDALL CHRISTOPHER L &' / 'JENNIFER R').
+  # Owner2 (filled on 9,559 rows) is a co-owner on most sampled rows ('TESTOWNER BOB W' / 'TESTOWNER
+  # CARL D') but sometimes the rest of a joint name ('TESTOWNER BOB L &' / 'ANN R').
   owner2: Owner2
   situs_line1: {join: [StreetNum, StreetName]}
   situs_state: {const: SC}

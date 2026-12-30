@@ -184,7 +184,7 @@ codes:
   "NOTICE": {name: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
   "NOTICE OF APPEAL": {name: "NOTICE OF APPEAL", doc_type: OTHER, grantors: other, grantees: other}
   "NOTICE OF APPORTIONMENT": {name: "NOTICE OF APPORTIONMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "NOTICE OF SALE U/DEED TRUST": {name: "NOTICE OF SALE U/DEED TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF SALE U/DEED TRUST": {name: "NOTICE OF SALE U/DEED TRUST", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "OATH OF OFFICE": {name: "OATH OF OFFICE", doc_type: OTHER, grantors: other, grantees: other}
   "OPTION": {name: "OPTION", doc_type: OTHER, grantors: other, grantees: other}
   "ORDER": {name: "ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}

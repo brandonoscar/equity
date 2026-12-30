@@ -1,0 +1,69 @@
+{
+ "rows": [
+  {
+   "current_owner": "",
+   "description": "TESTOWNER 2FD4FB",
+   "district": "20",
+   "list_day": "2026-09-01",
+   "map_number": "21000-35-305",
+   "taxpayer": "TESTOWNER 59D073"
+  },
+  {
+   "current_owner": "",
+   "description": "TESTOWNER 70CD32",
+   "district": "11",
+   "list_day": "2026-09-01",
+   "map_number": "97000-29-025",
+   "taxpayer": "TESTOWNER B63E78"
+  },
+  {
+   "current_owner": "",
+   "description": "TESTOWNER 17440D",
+   "district": "50",
+   "list_day": "2026-09-01",
+   "map_number": "41000-52-260",
+   "taxpayer": "TESTOWNER 8C6552"
+  },
+  {
+   "current_owner": "",
+   "description": "TESTOWNER 998C01",
+   "district": "50",
+   "list_day": "2026-09-01",
+   "map_number": "37000-49-013",
+   "taxpayer": "TESTOWNER 33831B"
+  },
+  {
+   "current_owner": "",
+   "description": "TESTOWNER FA38B6",
+   "district": "50",
+   "list_day": "2026-09-01",
+   "map_number": "39000-50-200",
+   "taxpayer": "TESTOWNER 46C41F"
+  },
+  {
+   "current_owner": "",
+   "description": "TESTOWNER 1674FE",
+   "district": "23",
+   "list_day": "2026-09-01",
+   "map_number": "27000-42-708",
+   "taxpayer": "TESTOWNER 138932"
+  },
+  {
+   "current_owner": "",
+   "description": "TESTOWNER 8248C2",
+   "district": "13",
+   "list_day": "2026-09-01",
+   "map_number": "40000-51-209",
+   "taxpayer": "TESTOWNER 3E966B"
+  },
+  {
+   "current_owner": "",
+   "description": "TESTOWNER 89A9B1",
+   "district": "14",
+   "list_day": "2026-09-01",
+   "map_number": "20000-33-795",
+   "taxpayer": "TESTOWNER 48E103"
+  }
+ ],
+ "url": "https://s3.us-east-1.amazonaws.com/files.florenceco.org/public/DelinquentTax/2026/2026%20Tax%20Sale%20List%20Mobile%20Homes%209-1-26.pdf"
+}

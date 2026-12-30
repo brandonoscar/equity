@@ -186,7 +186,8 @@ def _today_outputs(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
 
 def test_without_a_date_every_output_is_unchanged(con: duckdb.DuckDBPyConnection) -> None:
     """The stack, the title report and the claim package with no as-of date are exactly what
-    the code gave before the as-of cut was added (as_of_today.json was written from it)."""
+    the code gave before the as-of cut was added (as_of_today.json was written from it, and
+    changed since only where an answer was wrong: a recorded assignment names the holder)."""
     assert _today_outputs(con) == json.loads(SNAPSHOT.read_text())
 
 

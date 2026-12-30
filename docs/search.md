@@ -50,8 +50,12 @@ was dropped because its folder is gone, below), when a source has none of its ro
 table has over 5% fewer rows; `--accept-losses` overrides, on the owner's word. `pull` checks each
 part's SHA-256 (a damaged one is downloaded once more, then refused) and each table's row count.
 `refresh` stops when the shared index cannot be read, where it used to build a new one from
-scratch. A checkout from before 2026-12-28 cannot pull an export in a folder: it stops at the
-first part, and its index is left as it was.
+scratch. Parts are named by their content (`data_0-<hash>.parquet`), so a checkout from before
+2026-12-28 cannot pull an export in a folder: it stops at the first part, and its index is left as
+it was. Just before the manifest is switched it is read again: an export another machine finished
+meanwhile is not replaced by one that lacks what it has. When an export is refused or cut off,
+`refresh` notes it beside the index (`data/search_index.unshared`) and tries again next time,
+returning 1 until the changes are shared.
 
 **How long a pull takes** (the 2026-11-28 export, 4 CPUs, 16 GB of memory, 2026-12-24): 19
 minutes to download and load 33.6 GB of Parquet (845 parts), then the stored tables, which the
@@ -210,6 +214,7 @@ same key. Rules, best first:
 | `typo` | same word count, every query word but one is in the name, and that one is one edit (a letter dropped, added, changed, or two swapped) from a name word; 4+ letters | 0.88 |
 | `initial` | all query words but one are in the name, that one is an initial of a name word (or the reverse), and every full name word is accounted for | 0.85 |
 | `sounds_like` | every query word is in the name or has the same Soundex code and Jaro-Winkler similarity of at least 0.80 with a name word (3+ letters), word counts within one | 0.82, less 0.03 for an extra name word |
+| `joint_name` | the record names several people (`SMITH JOHN R & MARY ELLEN`), has three or more words that were not typed, and one of its people, alone or with the surname at the record's start or end, has every word typed plus at most two; never for a company | 0.86, less 0.01 for each word not typed |
 | `similar` | each query word's best Jaro-Winkler match among the name's words, averaged, is at least 0.90, and the word counts differ by at most one | 0.80 × similarity |
 
 **Written another way** (`equity.name_spellings`). `name_key` splits a word at every character
@@ -227,7 +232,7 @@ WILLIAM"):
 | `abbreviation` | with a word cut short or in full: WM, CHAS, PROPS, MGMT, NATL, 1ST | 0.93 |
 | `nickname` | with an equivalent given name: BILL for WILLIAM | 0.90 |
 | `other_form` | with another legal form or none (ACME LLC, ACME INC): it may well be another company | 0.80 |
-| `fewer_words` | without one of the three or four words typed (a middle name) | 0.74 |
+| `fewer_words` | without a middle word of the three or four typed: the first and last stay, as one of them is the surname | 0.74 |
 
 One or two extra words in the record cost 0.05 each, an initial typed for a name 0.05, and each
 change after the first 0.03; the least certain change names the rule. A record must bear the rule
@@ -259,7 +264,29 @@ is a candidate, not a match: linking is the matcher's job (address and ZIP rules
 
 Address search standardizes the street with the matcher's `street_norm` (USPS Publication 28
 words: STREET → ST and so on) and finds parcels at that situs and parties whose address it is,
-including addresses kept as one unsplit line.
+including addresses kept as one unsplit line. The question may be a whole address on one line
+(`equity.address_lines`): `--address "8 Main Street, Springfield, OH 45501"` is read as its
+street, city, state and ZIP. With a ZIP, the street and ZIP decide, because a post office's city
+is often not the record's; without one, the city must be the same. Each source's `street_key`
+was written under the spelling rules of the day it was indexed (BRANCH was once kept, and is now
+BR), so a street is looked up under every spelling it may be stored as and compared in one, which
+needs no rebuilt index. When no record gives the unit asked for (APT 2), the building's records
+answer. `notes` in the answer says so, and names a list that was cut at the limit.
+
+Most sources do not say whether a party is a person or a company (`unknown`: about 72% of the
+stored names, against 0.4% marked `person`), so `--kind person` leaves out only parties known to
+be another kind, and each hit shows its own.
+
+**Questions asked of the real index.** 316 questions made from stored records of 38 states were
+asked on 2026-12-29, and each answer was checked against the stored rows. What they missed, and
+now find:
+
+| Asked | Found before | Found now |
+|---|---|---|
+| a whole address on one line | 0 of 14 | 14 of 14 |
+| an address with a unit no record gives | 0 of 14 | 14 of 14 |
+| a street spelled out, with its ZIP or city | 26 of 28 | 28 of 28 |
+| the first person of a joint record | 8 of 15 | 12 of 15 (the other 3 asked for part of a bank's name or a first name alone) |
 
 ### Measured
 
@@ -860,7 +887,13 @@ deadline alerts: those wait on approved rules (`config/rules.yaml`, `config/sol.
 in order and returns the grade with its evidence: A `lien_names_parcel` (a debt document of the
 debtor is recorded against a parcel the owner record owns), A `matcher_auto`, A `name_address`,
 B `matcher_review`, B `name_zip`, C `name_only`, or `reject` (different names, or a flagged
-name). Agents use it instead of grading by eye.
+name). Agents use it instead of grading by eye. A row of `leads` whose debtor and owner records
+carry different generations (a JR's debt, a SR's parcel) is graded `reject`, rule
+`suffix_conflict`; the `leads` tool leaves it out unless `grades` asks for it.
+
+`tests/e2e/questions/*.yaml` holds 267 questions put to every tool over a made-up town
+(`tests/e2e/town.py`), each with the answer the town's records give. `pytest
+tests/e2e/test_questions.py` asks them all. Add a question there when a tool answers wrongly.
 
 `uv run python -m equity.search_golden` scores hand-verified cases from
 `config/private/golden_search/` (git-ignored: cases name real people; template
@@ -956,7 +989,8 @@ WHERE street_norm(line1) = street_norm('123 Main Street') AND zip5 = '43215';
 
 A second project server, `equity-tools` (`uv run python -m equity.mcp_server`), offers the
 search functions themselves as tools: `search`, `show`, `parcel`, `grade`, `network`, `leads`,
-`facts`, `address` and `category`, each returning the same JSON as the CLI. It implements MCP's
+`facts`, `address` and `category`, each returning the same data as the CLI. Every search answer
+ends with a Coverage text (below). It implements MCP's
 JSON-RPC over stdio directly (no MCP library, no new dependency) and opens the index read-only
 per call.
 
@@ -965,6 +999,70 @@ read-only by default, caps results at 500 rows and 120 seconds, and opens a fres
 query (`--ephemeral-connections`), so it holds no lock between queries. DuckDB allows one
 writer per file: while `build` or `compact` runs, queries wait for it (`status`, `export` and
 search only read).
+
+### Pages, forms and counts
+
+Every `equity-tools` answer is one page of whole records (`equity.answer_pages`). A record is
+never cut. The last line says what is shown:
+
+```
+Showing: page 1 of 5: rows 1-109 of 500. Next: page=2, or form=short for smaller pages. More than 500 match for a rule; narrow the search: no higher limit.
+```
+
+| Argument | Gives |
+|---|---|
+| `page` | the next records; the related names and the Coverage text come with page 1 only |
+| `form: full` (default) | the tool's own JSON, up to 40,000 characters a page |
+| `form: short` | up to 10,000 characters a page. Empty fields are left out, and a list inside a record keeps its first 3 items, with `<field>_total` saying how many there are |
+
+Short lists, such as `skipped` or `cut`, come on page 1 before the records. A list the search itself
+stops is named: `household` gives up to 100 of each kind of lead and says which kinds have more.
+
+A page is made by running the search again, so pages taken either side of a new index build may
+not line up.
+
+The server counts how searches end in `data/derived/search_counts.jsonl` (git-ignored): the day,
+the tool, `found`, `nothing_found`, `not_covered` or `error`, and a fixed reason such as
+`source_not_loaded`. Nothing searched for is kept.
+
+```bash
+uv run python -m equity.search_counts --days 30
+```
+
+### What an answer covered (`equity.search_coverage`)
+
+An empty list alone cannot say whether a name is absent or was never collected. Each answer of
+the `equity-tools` server ends with one of three lines, and what it looked in:
+
+| Line | Means |
+|---|---|
+| `found 3 in 41 sources for OH` | records came back. `found at least 25` when the answer is as long as its limit |
+| `nothing found in 41 sources for OH through 2026-11-30` | sources that could have answered are loaded and hold no match. The date is where the kind of record that stops soonest stops; `(one only through 2019-04-02)` names the source that stops first |
+| `not covered: ...` | nothing loaded could have answered, and why: no source is registered there, one is registered but not in this index, its kind is kept out of searches, a table was never built or has no row for that state, no record has that ZIP. Also when the call itself could match nothing: a name where a ref belongs, a document given to `show`, a state spelled out |
+
+```
+Coverage: nothing found in 2 sources for OH through 2021-01-05. No match here means not collected here, not that it does not exist.
+Looked in: documents (1, 2020-06-01 to 2021-01-05); owners (1, 2026-11-01 to 2026-11-01); oldest indexed 2026-12-28.
+Filters used: min_debt. Without them there may be more.
+Registered for OH and not in this index: 286 (oh.adams.recorder_index, ...).
+```
+
+The `coverage` tool, and the command, list the sources themselves: county, kind of record,
+first and last date, day read, and what is registered but not loaded.
+
+```bash
+uv run python -m equity.search_coverage --state OH --county Trumbull
+```
+
+A source counts for one county when the registered list says so, or when its id names one county
+of its state (`nc.buncombe.unpaid_taxes`). `parcels` are the parcel lists that print no owner names.
+
+Dates before 1700 or after the build are typos in the record and are left out. "indexed" in
+place of "read" means the build did not store the day the source was read (`note_read`). The
+list is measured from the index once per process, or read from its `source_coverage` table when
+a build stored one (`store`). What is registered comes from the adapter registry; that list is
+kept in `data/derived/registered_sources.json` until a config or source file changes, and the
+first answer after that takes about 10 seconds longer.
 
 ## Licenses of what this uses
 

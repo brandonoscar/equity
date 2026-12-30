@@ -15,7 +15,7 @@ county: {constant: "135"}
 fields:
   parcel_id: PIN         # '00050-00401-00100' (gis_parcel_id holds the same value)
   owner1: owner_name
-  mail_full: owner_addr  # '1234 N MAIN AVE  ODESSA TX 79761-1234': no commas, so kept whole as the line
+  mail_full: owner_addr  # '100 N TEST AVE  ODESSA TX 79761-1234': no commas, so kept whole as the line
   land_use_code: use_cd  # Comptroller state property category (A1, F1 ...); use_dscr is its label
   land_use_desc: use_dscr
 extra_pii: [strap, dsp_strap]

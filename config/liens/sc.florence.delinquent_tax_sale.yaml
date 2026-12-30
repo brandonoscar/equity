@@ -1,0 +1,54 @@
+source_id: sc.florence.delinquent_tax_sale
+state: SC
+county_fips: "45041"   # Florence County
+# Florence County Delinquent Tax office, '2026 Tax Sale File - Real Property' and '- Mobile Homes'
+# (PDFs, 717 parcels and 263 mobile homes on 2026-12-28): the taxpayer, tax map number, lot
+# description, lots, acres, buildings and tax district of each property still unpaid before the
+# October 2026 tax sale. The list prints no amount, so none is stored. Delinquent South Carolina
+# property tax is a first lien on the property (S.C. Code 12-49-10); a senior lien, not a
+# judgment. A '**CURRENT OWNER:' line above a row names who holds the parcel now: it is kept as
+# current_owner and the taxpayer stays the debtor. Parcels paid or sold since stay on the list.
+# list_day is the date in the file's name. The parcel layer prints the map number with leading
+# zeros ('101-01-194' -> '00101-01-194'). A mobile home has its own number, not a lot's.
+min_interval_s: 2.0
+api: pdf
+url: https://www.florencecountysc.gov/offices/delinquent-tax/
+link_from:
+  page: https://www.florencecountysc.gov/offices/delinquent-tax/
+  pattern: '/DelinquentTax/20[0-9]{2}/20[0-9]{2}(?: |%20)Tax(?: |%20)Sale(?: |%20)List(?: |%20)(Real|Mobile)[^"]*\.pdf$'
+  all: true
+header: (every line)
+pdf_blocks:
+  end: ' S +[0-9]+-[0-9]{2}-[0-9]{3}\s'
+  drop: 'TAXPAYER +MAP-BLOCK'
+  line_sep: "\n"
+  keep_spaces: true
+  fields:
+    taxpayer: '(?m)^(?! *\*\*)(\S.*?) +S +[0-9]+-[0-9]{2}-[0-9]{3}\s'
+    map_number: ' S +([0-9]+-[0-9]{2}-[0-9]{3})\s'
+    description: ' S +[0-9]+-[0-9]{2}-[0-9]{3} +(\S.*?)(?: {3,}|$)'
+    district: '([0-9]+)\s*$'
+    current_owner: '\*\*CURRENT OWNER: *(\S.*?) {3,}'
+  require: [taxpayer, map_number]
+url_date: {field: list_day, pattern: '(?: |%20)([0-9]{1,2})-([0-9]{1,2})-([0-9]{2})\.pdf$'}
+date_field: list_day
+uid: map_number
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Florence County delinquent tax sale list
+parties:
+  - {role: debtor, name: taxpayer}
+  - {role: creditor, const: Florence County Delinquent Tax Office, person_names: false}
+parcel:
+  kind: pin
+  field: map_number
+  county_fips: "45041"
+  strip: '-'
+  zfill: 10
+  rewrite: {pattern: '^([0-9]{5})([0-9]{2})([0-9]{3})$', replace: '\1-\2-\3'}
+extra_pii: [description, current_owner]
+terms:
+  url: https://www.florencecountysc.gov/offices/delinquent-tax/
+  summary: "Florence County SC Delinquent Tax page: the tax sale lists as free PDFs, no login, CAPTCHA or fee. The page states no terms of use, license or reuse limit. florencecountysc.gov/robots.txt answers 404 (no rules); the files are on the county's Amazon storage, whose robots.txt answers AccessDenied (RFC 9309: no rules)."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free

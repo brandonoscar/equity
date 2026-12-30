@@ -14,7 +14,7 @@ fields:
   parcel_id: parid       # '1899335' (Auditor parcel id); assessor_num/alt_id is the area-block-lot '01001002'
   owner1: owner
   mail_full: mailing_address     # '650 W PEACHTREE SQ NW, ATLANTA GA 30308-1925': one comma, so the adapter keeps it whole as the street line
-  situs_full: property_address   # '1456 SUMMIT ST, TOLEDO OH 43604': kept whole the same way
+  situs_full: property_address   # '100 TEST ST, TOLEDO OH 43604': kept whole the same way
   land_use_code: luc
   zoning: zoning
 value_basis: "The layer has no value fields; no assessment facts are emitted. taxyr (2026 on the sampled rows) is the CAMA roll year and is not mapped without values. luc is the Ohio land use code (OAC 5703-25-10); zoning is the county's zoning view and may lag the townships."

@@ -52,8 +52,43 @@ Listed, never followed:
 Same-name and same-address leads are looked up for the starting record only, not for each name
 found on the way: a namesake of a co-owner says nothing about the debt.
 
+A lender or creditor is not followed. When it is the starting record, the debtors on its paper
+come back as `named_with_it` (strength 2), not as creditors themselves.
+
 `cut` says when an answer is not complete: a party with more than 50 documents (the newest 50 are
 read), more than 200 records to grade, or time run out.
+
+## Later companies
+
+Two links say that a company came after a debt:
+
+- `later_company`: the debtor runs a company formed after the debt.
+- `successor_company`: the debt is a company's, and someone who runs that company also runs one
+  formed later. The note gives the days and names the company that owes.
+
+"Runs" there means a printed role of officer, director, member or manager (`running_roles`). An
+organizer, an incorporator or a role kept as `other` is often a filing service or a process address,
+so it makes no successor. A company is never its own successor.
+
+Both follow the person's own registry record, or one the matcher grades A or B. A namesake's
+company is not reached. Neither link says that the new company owes the old one's debt.
+
+## The network
+
+The `network` tool draws a party's links as nodes and edges (`connections.network`). It draws the
+edges of `search --network`, plus `co_borrower`, `got_land` and `later_company`, and keeps this
+page's limits:
+
+- Shown and not walked through: a registered agent and the companies it serves, the other roles
+  listed above, names at the same address, and anything tied to more than 50 records.
+- `hubs` lists what was too big to walk through, with how many records each has.
+- Nodes come nearest first, each with its `step`. The party asked about is always the first. At one
+  distance land, names and companies come before cases and documents, so those are left out first.
+- A name on a suppression list is not shown, not walked through and not in `hubs`.
+- `showing` counts them ("200 of 512 nodes, up to 2 steps out"). `cut` says why any are missing.
+
+A same-name record in another source is still walked through, as it always was, so a debtor's lien
+record leads to the roll record of that name. The edge says `same_name`: a lead.
 
 ## The links as data
 

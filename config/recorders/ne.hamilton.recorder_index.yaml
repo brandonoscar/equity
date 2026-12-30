@@ -407,7 +407,7 @@ codes:
   "NCLAIM": {name: "NOTICE OF CLAIM", doc_type: OTHER, grantors: other, grantees: other}
   "NCLS": {name: "NOTICE CANCEL LIS PENDENS", doc_type: OTHER, grantors: other, grantees: other}
   "NCN": {name: "NOTICE OF CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
-  "NDES": {name: "NOTICE OF DEF-ELECT TO SELL", doc_type: OTHER, grantors: other, grantees: other}
+  "NDES": {name: "NOTICE OF DEF-ELECT TO SELL", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "NFMH": {name: "NOTICE TO FIRST MORTGAGE HOLDE", doc_type: OTHER, grantors: other, grantees: other}
   "NGA": {name: "NOTICE OF GRANT AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "NLP": {name: "NOTICE OF LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
