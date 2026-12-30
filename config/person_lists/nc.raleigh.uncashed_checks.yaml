@@ -1,6 +1,6 @@
 # City of Raleigh Finance (Accounts Payable), "Uncashed Checks" (data.raleighnc.gov, ArcGIS
 # Online table, updated daily): city checks issued and not yet cashed, with the payee's name
-# and one-line mailing address ('1110 MAIN ST, RALEIGH, NC, 27606-4999'). ~900 rows, checks
+# and one-line mailing address ('100 TEST ST, RALEIGH, NC, 27601'). ~900 rows, checks
 # dated 2025-07 to the present (older ones are reported to the NC Treasurer's unclaimed
 # property program), so addresses are current. People print LAST,FIRST M.
 source_id: nc.raleigh.uncashed_checks
