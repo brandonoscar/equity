@@ -536,6 +536,46 @@ def test_fewer_rows_than_the_site_counted_is_a_data_issue() -> None:
     assert "day_rows_missing" not in _issues(_norm(SUSSEX, body))
 
 
+def _paged(pages: list[tuple[int, list[dict[str, str]]]]) -> dict[str, Any]:
+    """The stored day of a site that answers these (recordsTotal, rows) pages in turn."""
+    server = FakeServer(GRID)
+    a = _adapter(server)
+    post = server.post
+
+    def answer(url: str, headers: Mapping[str, str], body: bytes, timeout: float
+               ) -> tuple[int, bytes, str]:  # fmt: skip
+        if not url.endswith("/Search/GetSearchResults"):
+            return post(url, headers, body, timeout)
+        total, rows = pages.pop(0)
+        return 200, json.dumps({"recordsTotal": total, "data": rows}).encode(), "application/json"
+
+    a.client.post_transport = answer
+    body: dict[str, Any] = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    return body
+
+
+def test_a_page_that_repeats_an_earlier_one_does_not_stand_in_for_the_rows_it_hid() -> None:
+    body = _paged([(4, GRID[:2]), (4, [_cells(3, 9002, documenttype="nobreak_DEEDS-D"), GRID[3]])])
+    assert (body["read"], body["records_total"]) == (3, 4)
+    assert "day_rows_missing" in _issues(_norm(SUSSEX, body))
+
+
+def test_a_count_that_vanishes_on_a_later_page_does_not_hide_the_rest() -> None:
+    body = _paged([(4, GRID[:2]), (0, [])])
+    assert (body["read"], body["records_total"]) == (2, 4)
+    assert "day_rows_missing" in _issues(_norm(SUSSEX, body))
+
+
+def test_two_documents_of_one_book_and_page_are_reported() -> None:
+    other = _cells(5, 9005, directname="TESTOWNER F", reversename="TESTOWNER G",
+                   recorddate="nobreak_12/01/2026", documenttype="nobreak_DEEDS-D", booktype="D",
+                   book="6500", page="1", instrumentnumber="nobreak_2026000046005")  # fmt: skip
+    body = _paged([(3, [GRID[3], other, GRID[3]])])
+    details = [r["detail"] for r in _of(_norm(SUSSEX, body), "data_issue")
+               if r["issue_code"] == "number_repeated"]  # fmt: skip
+    assert len(details) == 1 and details[0]["not_loaded"] == ["DEEDS-D"]  # the plain repeat is not
+
+
 def test_fetch_leaves_out_rows_whose_legal_line_is_excluded() -> None:
     a = _adapter(FakeServer(GRID))
     a.config = dataclasses.replace(a.config, exclude_legal=re.compile(r"MTG \d+-\d+$"))

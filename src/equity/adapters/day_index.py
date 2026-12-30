@@ -9,11 +9,12 @@ documents, merged from the site's rows (one row per party on some sites), togeth
 site's own count for the day and the cap the site puts on one answer. The fetched body is the
 documents as JSON. normalize() writes a search_rows_missing data_issue when fewer rows were
 read than the site counted, and search_capped when the count reached the site's cap. A vendor
-whose search takes a document type reads such a day again type by type (by_type): it is then
-search_capped only when one type alone fills an answer, and full_types names it. A document dated
-another day than the one searched is loaded with a recorded_date_mismatch data_issue; one whose
-number (or key) the day already used for a different document is not loaded and is a
-number_repeated data_issue.
+that calls by_type (duprocess.py, missoula_research.py) reads such a day again type by type. The day
+is then search_capped when one type alone fills an answer (full_types names it), and always when the
+site gives no count of its own: a document of a type nobody asked for would not show. Types left out
+on purpose are in not_asked. A document dated another day than the one searched is loaded with a
+recorded_date_mismatch data_issue; one whose number (or key) the day already used for a different
+document is not loaded and is a number_repeated data_issue.
 
 Document types are the config's `codes:` map, keyed by what the site shows in a row (a short
 code on BIS, the type name on eDocTec and DuProcess). A key not in the map loads as OTHER with
@@ -286,29 +287,48 @@ class DaySearch:
     # A day read again one document type at a time because the whole day's answer was full: the
     # types whose own answer was full too, so that documents are still missing. None: not split.
     full_types: tuple[str, ...] | None = None
+    # Of a split day: whether `total` is the site's own count. If not, nothing shows the day whole.
+    counted: bool = True
+    # Of a split day: types never stored, so not asked for (the site's count includes them).
+    not_asked: tuple[str, ...] = ()
+    # Of a split day: running numbers no document read has, between the lowest and the highest.
+    # Some are missing documents; none is no proof that the day is whole. None: not looked at.
+    numbers_unused: int | None = None
 
+
+# What a stored body says of a split day, beside full_types.
+SPLIT_FIELDS = ("full_types", "counted", "not_asked", "numbers_unused")
+UNCOUNTED = ("the site gives no count for this full day: documents of a type not asked for would "
+             "not show")  # fmt: skip
 
 # One search for some document types of a day: (the site's count of them, the documents).
 AskTypes = Callable[[Sequence[str]], tuple[int, list[dict[str, Any]]]]
 
 
 def by_type(
-    whole: DaySearch, types: Iterable[str], ask: AskTypes, *, counted: bool, together: bool
-) -> DaySearch:
+    whole: DaySearch, types: Iterable[str], ask: AskTypes, *, counted: bool, together: bool,
+    not_asked: Iterable[str] = (),
+) -> DaySearch:  # fmt: skip
     """`whole`, a day whose answer reached the site's cap, completed by asking for its document
     types apart. `counted`: whole.total is the site's own count, so the read stops as soon as that
-    many documents are in, and a day still short of it keeps its search_rows_missing.
+    many documents are in, and a day still short of it keeps its search_rows_missing. A count of
+    exactly the cap may have stopped there itself: every type is asked, and if they hold more, the
+    day has no count. Not `counted`: the day always stays search_capped.
+    `not_asked`: the types the caller left out because they are never stored.
     `together`: one search may name several types, so a list of them is halved only while its
     answer is still full; else each type is one search."""
     if whole.cap is None:
         raise ValueError("by_type needs a cap")
     docs = list(whole.docs)
     held = Counter(canonical_json(d) for d in docs)
+    # Documents, for the count: one the site words differently in two answers is still one.
+    known = Counter(_named(d) for d in docs)
+    past_cap = counted and whole.total > whole.cap
     wanted = list(dict.fromkeys(types))
     todo = [wanted] if together and wanted else [[t] for t in wanted]
     full: list[str] = []
     pages = whole.pages
-    while todo and not (counted and len(docs) >= whole.total):
+    while todo and not (past_cap and known.total() >= whole.total):
         some = todo.pop(0)
         count, got = ask(some)
         pages += 1
@@ -320,17 +340,24 @@ def by_type(
             if here[k] > held[k]:
                 held[k] += 1
                 docs.append(d)
+        known |= Counter(_named(d) for d in got)
         if count >= whole.cap:
             if len(some) > 1:
                 half = len(some) // 2
                 todo[:0] = [some[:half], some[half:]]
             else:
                 full += some
-    total = whole.total if counted else len(docs)
-    if counted and len(docs) >= total:
+    read = known.total()
+    if past_cap and read >= whole.total:
         full = []
-    return replace(whole, total=total, read=len(docs), docs=docs, pages=pages,
-                   full_types=tuple(full))  # fmt: skip
+    counted = counted and (past_cap or read <= whole.total)
+    return replace(whole, total=whole.total if counted else read, read=read, docs=docs,
+                   pages=pages, full_types=tuple(full), counted=counted,
+                   not_asked=tuple(dict.fromkeys(not_asked)))  # fmt: skip
+
+
+def _named(d: Mapping[str, Any]) -> tuple[str, str]:
+    return str(d["number"]), str(d["code"])
 
 
 def merge_party_rows(rows: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
@@ -526,7 +553,7 @@ class DayIndexAdapter(Adapter):
                 "read": found.read, "cap": found.cap, "pages": found.pages,
                 "partial": limit is not None, "docs": kept}  # fmt: skip
         if found.full_types is not None:
-            body["full_types"] = list(found.full_types)
+            body |= {k: getattr(found, k) for k in SPLIT_FIELDS if getattr(found, k) is not None}
         if last is not None:
             body["to"] = last
         return Fetched(
@@ -562,9 +589,11 @@ class DayIndexAdapter(Adapter):
         counts = {k: data[k] for k in ("day", "total", "unit", "read", "cap", "pages")}
         short = not data["partial"] and data["read"] < data["total"]
         capped = data["cap"] is not None and data["total"] >= data["cap"]
-        if data.get("full_types") is not None:  # read type by type: only a full type is short
-            capped = bool(data["full_types"])
-            counts["full_types"] = data["full_types"]
+        if data.get("full_types") is not None:  # read type by type
+            counts |= {k: data[k] for k in SPLIT_FIELDS if k in data}
+            capped = bool(data["full_types"]) or not data.get("counted")
+            if not data.get("counted"):
+                counts["why"] = UNCOUNTED
         if short or capped:
             ctx = RecordContext(fetched, county, f"search-{data['day']}", "search", counts)
             yield ctx.source_record()

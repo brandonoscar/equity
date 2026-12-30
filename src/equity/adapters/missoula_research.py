@@ -12,8 +12,11 @@ automated access; robots.txt answers 404):
 A blank name and type answer every document filed in the range, at most 500 (the page says
 "Limited to 500 results"), so one recording day is one request. A day that reaches 500 (seven
 of 2016-12 to 2026-12, five of them the county's yearly tax liens) is asked again one document
-type at a time; the site gives no count, so a type that fills an answer by itself leaves the day
-search_capped. A document gives its number
+type at a time: the types of its first 500 documents and the config's. The site gives no count, so
+a type in neither list would not show, and such a day always stays search_capped. The warning
+names the types that fill an answer by themselves and counts the numbers no document read has.
+Numbers cannot prove a day whole: 2,493 of 2,506 stored days use every number from their lowest to
+their highest, but 892 also hold documents numbered outside that series. A document gives its number
 (DocumentTitle, 202506949: year and a sequence), filing date, type code (DT, WD, FTL, ...;
 the names are the API's recorder.DocumentType lookup), book type, book and page, page count,
 every grantor and every grantee ("|"-separated), the county tax ids of its parcels, a legal
@@ -24,7 +27,9 @@ instrument refs are by number, so they are not loaded as refs).
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Mapping, Sequence
+from dataclasses import replace
 from datetime import date
 from typing import Any
 
@@ -83,6 +88,13 @@ def parse_doc(r: Mapping[str, Any]) -> dict[str, Any]:
     }
 
 
+def numbers_unused(docs: Sequence[Mapping[str, Any]], day: date) -> int:
+    """How many of the county's running numbers (the year and five digits) lie between the lowest
+    and the highest of these documents and are none of theirs."""
+    used = {int(d["number"]) for d in docs if re.fullmatch(rf"{day.year}\d{{5}}", d["number"])}
+    return max(used) - min(used) + 1 - len(used) if used else 0
+
+
 class MissoulaResearch(DayIndexAdapter):
     """Missoula Land Research documents: one class per config with platform:
     missoula_research."""
@@ -102,8 +114,8 @@ class MissoulaResearch(DayIndexAdapter):
             rows = json.loads(text)
         except json.JSONDecodeError as exc:
             raise SearchRefused(f"{self.source_id}: the answer to {day} is not JSON") from exc
-        if not isinstance(rows, list):
-            raise SearchRefused(f"{self.source_id}: the answer to {day} is not a list")
+        if not isinstance(rows, list) or not all(isinstance(r, Mapping) for r in rows):
+            raise SearchRefused(f"{self.source_id}: the answer to {day} is not a list of documents")
         return rows
 
     def search(self, day: date, all_pages: bool = True) -> DaySearch:
@@ -113,20 +125,26 @@ class MissoulaResearch(DayIndexAdapter):
         # documents). A day known to have documents tells the two apart.
         if not rows and day != self.health_day and not self._rows(self.health_day):
             raise SearchRefused(f"{self.source_id}: {day} is empty, and so is a day that is not")
-        docs = [parse_doc(r) for r in rows if isinstance(r, Mapping)]
+        docs = [parse_doc(r) for r in rows]
         whole = DaySearch(total=len(docs), unit="documents", read=len(docs), cap=CAP, pages=1,
                           docs=docs)  # fmt: skip
         if len(docs) < CAP or not all_pages:
             return whole
-        types = [*(str(d["code"]) for d in docs), *self.config.codes]
+        seen = {str(d["code"]) for d in docs}
+        types = [t for t in dict.fromkeys([*(str(d["code"]) for d in docs), *self.config.codes,
+                                           *self.config.excluded]) if t]  # fmt: skip
+        out = [t for t in types if self.config.is_excluded(t)]
 
         def ask(some: Sequence[str]) -> tuple[int, list[dict[str, Any]]]:
             (code,) = some  # the search takes one type
-            got = [parse_doc(r) for r in self._rows(day, code) if isinstance(r, Mapping)]
+            got = [parse_doc(r) for r in self._rows(day, code)]
+            if not got and code in seen:  # the index went down since the first answer
+                raise SearchRefused(f"{self.source_id}: {day} has no {code}, and it did")
             return len(got), got
 
-        return by_type(whole, [t for t in types if t and not self.config.is_excluded(t)], ask,
-                       counted=False, together=False)  # fmt: skip
+        found = by_type(whole, [t for t in types if t not in out], ask, counted=False,
+                        together=False, not_asked=out)  # fmt: skip
+        return replace(found, numbers_unused=numbers_unused(found.docs, day))
 
 
 def missoula_research_adapters() -> tuple[type[DayIndexAdapter], ...]:

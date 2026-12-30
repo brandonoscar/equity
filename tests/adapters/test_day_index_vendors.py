@@ -473,9 +473,9 @@ def test_duprocess_search_and_criteria() -> None:
 
 
 def _dup_site(filed: list[dict[str, Any]], cap: int, codes: Mapping[str, str],
-              asked: list[str]) -> di.DayIndexAdapter:  # fmt: skip
-    """A county whose answers stop at `cap` rows, whose count does not, and which takes a list of
-    type codes, as DuProcess does."""
+              asked: list[str], count_stops: bool = False) -> di.DayIndexAdapter:  # fmt: skip
+    """A county whose answers stop at `cap` rows, whose count does not (unless count_stops), and
+    which takes a list of type codes, as DuProcess does."""
 
     def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
         if "isLoginRequired" in url:
@@ -487,7 +487,8 @@ def _dup_site(filed: list[dict[str, Any]], cap: int, codes: Mapping[str, str],
         rows = [r for r in filed if codes.get(r["instrument_type"], "?") in want or not kinds]
         if "CriteriaSearchCount" in url:
             asked.append(kinds)
-            return 200, json.dumps(json.dumps({"Count": len(rows), "Max": cap}))
+            return 200, json.dumps(json.dumps({"Count": min(len(rows), cap) if count_stops
+                                                    else len(rows), "Max": cap}))  # fmt: skip
         return 200, json.dumps(rows[:cap])
 
     a, _ = _adapter(dup.DuProcess, handler, base_url="https://x.test/D/", state="MS",
@@ -527,6 +528,54 @@ def test_two_alike_documents_of_one_answer_stay_two_and_none_is_added_twice() ->
     whole = di.DaySearch(total=4, unit="documents", read=3, cap=3, pages=1, docs=docs)
     got = di.by_type(whole, ["DT"], lambda _t: (4, [d, d, d]), counted=True, together=True)
     assert [x["number"] for x in got.docs] == ["1", "1", "2", "1"] and got.full_types == ()
+
+
+def test_a_document_told_two_ways_is_counted_once() -> None:
+    """One document whose first grantor differs between two answers must not stand in for another
+    the site counted: the asking would stop, and the day would look whole."""
+    first, again = _doc("1", "DT", ["TESTOWNER A"], []), _doc("1", "DT", ["TESTOWNER B"], [])
+    whole = di.DaySearch(total=4, unit="documents", read=2, cap=2, pages=1,
+                         docs=[first, _doc("2", "DT", [], [])])  # fmt: skip
+    answers = {"DT": (2, [again, _doc("2", "DT", [], [])]), "WD": (1, [_doc("3", "WD", [], [])]),
+               "L": (1, [_doc("4", "L", [], [])])}  # fmt: skip
+    got = di.by_type(whole, ["DT", "WD", "L"], lambda t: answers[t[0]], counted=True,
+                     together=False)  # fmt: skip
+    assert {x["number"] for x in got.docs} == {"1", "2", "3", "4"} and got.read == 4
+    del answers["L"]
+    got = di.by_type(whole, ["DT", "WD"], lambda t: answers[t[0]], counted=True, together=False)
+    assert (got.total, got.read) == (4, 3)
+
+
+def test_duprocess_a_count_of_exactly_the_cap_is_asked_apart_before_it_is_believed() -> None:
+    codes = {"Deed Of Trust": "DT", "Lease": "L"}
+    filed = [_dup_row(n, k) for n, k in enumerate(["Deed Of Trust"] * 3 + ["Lease"] * 3)]
+
+    def day(rows: list[dict[str, Any]], count_stops: bool) -> tuple[int, list[str]]:
+        a = _dup_site(rows, 4, codes, [], count_stops=count_stops)
+        out = _norm(a, json.loads(a.fetch(FetchRequest({"day": "2025-06-02"})).content))
+        return len(_of(out, "instrument")), [
+            str(i["issue_code"]) for i in _of(out, "data_issue")
+            if str(i["issue_code"]).startswith("search")]  # fmt: skip
+
+    # Six filed, and a count that stops at the cap: asking by type finds the other two, and says
+    # that nothing confirms the total.
+    assert day(filed, count_stops=True) == (6, ["search_capped"])
+    # Four filed and four counted: every type asked, none full, nothing more: whole.
+    assert day(filed[1:5], count_stops=False) == (4, [])
+    # A count past the cap is the site's own total.
+    assert day(filed, count_stops=False) == (6, [])
+
+
+def test_duprocess_names_the_types_it_leaves_out_of_a_short_day() -> None:
+    codes = {"Lease": "L", "Birth Certificate": "BC"}
+    rows = [_dup_row(n, "Lease") for n in range(4)] + [_dup_row(9, "Birth Certificate")]
+    asked: list[str] = []
+    a = _dup_site(rows, 4, codes, asked)
+    out = _norm(a, json.loads(a.fetch(FetchRequest({"day": "2025-06-02"})).content))
+    assert asked == ["", "'L'"]  # never asked for
+    details = [i["detail"] for i in _of(out, "data_issue")
+               if i["issue_code"] == "search_rows_missing"]  # fmt: skip
+    assert [d["not_asked"] for d in details] == [["BC"]]
 
 
 def test_duprocess_skips_the_list_on_an_empty_day_and_refuses_bad_answers() -> None:

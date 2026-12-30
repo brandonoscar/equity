@@ -16,7 +16,8 @@ criteria (the day as both file dates, every other field blank):
 
 A day whose count reaches Max is asked again by document type (inst_type, a quoted list of the
 codes in Lookup/InstrumentTypeLookup), the list halved while its answer is still full, until as
-many instruments are in as the whole day's Count.
+many instruments are in as the whole day's Count. Types never stored are not asked for: the Count
+includes them, and the day's search_rows_missing lists them under not_asked.
 
 An instrument gives its number (inst_num, or DuProcess's record id where a county prints 0),
 the filing time, the book and page, the type name, the first grantor (from_party) and the
@@ -166,7 +167,8 @@ class DuProcess(DayIndexAdapter):
             count, _, got = self._answer(day, some)
             return count, got
 
-        return by_type(whole, self.type_codes(), ask, counted=True, together=True)
+        codes, left_out = self.type_codes()
+        return by_type(whole, codes, ask, counted=True, together=True, not_asked=left_out)
 
     def _answer(
         self, day: date, types: Sequence[str] = ()
@@ -184,14 +186,19 @@ class DuProcess(DayIndexAdapter):
             d["code"] = self.code_key(d["code"])
         return total, cap, docs
 
-    def type_codes(self) -> list[str]:
-        """The codes the search page's type list sends, without the types never stored."""
+    def type_codes(self) -> tuple[list[str], list[str]]:
+        """The codes the search page's type list sends: those to ask for, and those of the types
+        never stored."""
         url = self.config.base_url + "Lookup/InstrumentTypeLookup"
         listed = _json(self.page(url, self.client.get(url, {})))
         if not isinstance(listed, dict) or not listed:
             raise SearchRefused(f"{self.source_id}: no list of document types")
-        return [str(code) for name, code in listed.items()
-                if not self.config.is_excluded(self.code_key(_s(name).upper()))]  # fmt: skip
+        codes: list[str] = []
+        left_out: list[str] = []
+        for name, code in listed.items():
+            never = self.config.is_excluded(self.code_key(_s(name).upper()))
+            (left_out if never else codes).append(str(code))
+        return codes, left_out
 
 
 def duprocess_adapters() -> tuple[type[DayIndexAdapter], ...]:

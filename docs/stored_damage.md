@@ -42,7 +42,8 @@ site prints no count, so a full day was asked again one document type at a time:
 
 "Free document numbers" is how many of the county's running numbers lie between the documents of
 the days before and after. It matches the three complete days, so it is a fair estimate of the
-other four: about 1,350 documents still not read. The extra tax liens on those four days came from
+other four: about 1,350 documents still not read. It is not proof: 892 of the 2,506 days stored with
+documents also hold some numbered outside that series, so all seven days keep their warning. The extra tax liens on those four days came from
 name searches, which match whole words only and cannot prove a day complete.
 
 Every ordinary weekday that came back empty in the six Oregon counties (32) and Falls (95) was

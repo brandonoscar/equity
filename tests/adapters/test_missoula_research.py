@@ -174,7 +174,67 @@ def test_a_full_day_is_read_again_type_by_type(monkeypatch: pytest.MonkeyPatch) 
     assert asked[:2] == ["", "DT"] and len(asked) == len(set(asked))
     assert not set(asked) & set(CONFIG.excluded)
 
+    # Six documents and no type full: whole as far as asked, which is not the same as whole.
     a, _ = _capped_site(filed[1:7], 5)
     out = list(a.normalize(a.fetch(FetchRequest({"day": "2025-06-02"}))))
-    assert [r for r in out if r.table == "data_issue"] == []  # six documents, no type full
     assert sum(r.table == "instrument" for r in out) == 6
+    (issue,) = [r.row for r in out if r.table == "data_issue"]
+    assert issue["issue_code"] == "search_capped" and issue["detail"]["full_types"] == []
+
+
+def _capped_day(monkeypatch: pytest.MonkeyPatch, codes: list[str]) -> tuple[set[str], Any]:
+    """(the documents loaded, the search_capped detail) of a day filed in this order, cap 5."""
+    monkeypatch.setattr(mr, "CAP", 5)
+    filed = [_api(f"20250{n:04d}", code, f"TESTOWNER {n}", "TESTBANK NA")
+             for n, code in enumerate(codes)]  # fmt: skip
+    a, _ = _capped_site(filed, 5)
+    out = list(a.normalize(a.fetch(FetchRequest({"day": "2025-06-02"}))))
+    (detail,) = [r.row["detail"] for r in out if r.table == "data_issue"
+                 and r.row["issue_code"] == "search_capped"]  # fmt: skip
+    return {r.row["instrument_number"] for r in out if r.table == "instrument"}, detail
+
+
+def test_a_type_nobody_asked_for_is_never_lost_in_silence(monkeypatch: pytest.MonkeyPatch) -> None:
+    # ZZ is not in the first five documents or in the config: it is not read, and no type is full.
+    got, detail = _capped_day(monkeypatch, ["DT"] * 3 + ["FTL"] * 3 + ["ZZ", "DT"])
+    assert "202500006" not in got and len(got) == 7
+    assert detail["full_types"] == [] and "not asked for" in detail["why"]
+    assert detail["numbers_unused"] == 1  # the county's running number shows the hole
+    # Without a hole the day is still flagged: a third of the county's days also hold documents
+    # numbered outside the running series, and one filed last leaves no hole either.
+    got, detail = _capped_day(monkeypatch, ["DT"] * 3 + ["FTL"] * 4 + ["ZZ"])
+    assert len(got) == 7 and detail["numbers_unused"] == 0
+
+
+def test_a_type_left_out_on_purpose_is_named_apart(monkeypatch: pytest.MonkeyPatch) -> None:
+    got, detail = _capped_day(monkeypatch, ["DT"] * 3 + ["VBC"] + ["FTL"] * 4)
+    assert len(got) == 7 and "202500003" not in got
+    assert detail["not_asked"] == ["VBC"] and detail["full_types"] == []
+    # The one it read (and dropped) in the first answer is not a hole in the numbers.
+    assert detail["numbers_unused"] == 0
+
+
+def test_a_type_the_day_holds_is_not_believed_empty(monkeypatch: pytest.MonkeyPatch) -> None:
+    """An empty list is also what the site says when its index goes down between two searches."""
+    monkeypatch.setattr(mr, "CAP", 5)
+    a, site = _adapter([])
+    filed = [_api(f"20250{n:04d}", "DT", "TESTOWNER A", "TESTBANK NA") for n in range(5)]
+
+    def get(url: str, headers: Mapping[str, str], timeout: float) -> tuple[int, bytes, str]:
+        site.get(url, headers, timeout)
+        code = parse_qs(urlsplit(url).query).get("docCode", [""])[0]
+        return 200, json.dumps([] if code else filed).encode(), "application/json"
+
+    a.client.transport = get
+    with pytest.raises(di.SearchRefused, match="no DT"):
+        a.search(DAY)
+
+
+def test_an_entry_that_is_not_a_document_does_not_hide_a_full_answer(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(mr, "CAP", 3)
+    a, site = _adapter([_api("202500001", "DT", "TESTOWNER A", "TESTBANK NA")])
+    site.rows = [*site.rows, None, None]  # type: ignore[list-item]
+    with pytest.raises(di.SearchRefused, match="not a list of documents"):
+        a.search(DAY)
