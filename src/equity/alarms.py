@@ -139,6 +139,9 @@ def count_work(kind: str, log: str) -> Work:
             elif "refresh not accepted" in line:
                 w.unfinished += "build not finished" in line
                 w.failed += "build not finished" not in line
+            elif line.startswith("::warning::") and ": skipped, another loader" in line:
+                w.done -= 1  # `finish` had called it refreshed before its upload was given up
+                w.failed += 1
         elif m := re.match(r"start (\S+) on ", line):
             started.add(m[1])
         elif m := re.match(r"done (\S+) rc=(-?\d+)", line):

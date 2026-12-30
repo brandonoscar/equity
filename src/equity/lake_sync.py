@@ -42,7 +42,7 @@ from collections.abc import Callable, Iterable, Iterator
 from concurrent.futures import ThreadPoolExecutor, wait
 from contextlib import contextmanager
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import UTC, datetime
 from functools import cache
 from pathlib import Path
 from typing import IO, Any
@@ -547,6 +547,20 @@ def _store_failure(store: Store, src: Path) -> None:
     store.upload(f"{src.name}/{BUNDLE}", _dump(kept).encode())
     if _base(src).get("state") == _digest(old):  # our own change: still level with storage
         note_level(src, Stored(_digest(_dump(kept)), kept))
+
+
+def _note_overtaken(store: Store, src: Path) -> None:
+    """Count this refresh in the stored state as one that was not kept, after those stored before
+    it, so that a source that is overtaken time and again is reported (equity.health_history)."""
+    from equity.refresh import record_failure
+
+    before = stored_state(store, src.name).files.get(FAILED)
+    if before is None:
+        (src / FAILED).unlink(missing_ok=True)
+    else:
+        write_whole(src / FAILED, before)
+    record_failure(src, datetime.now(UTC), "overtaken", "another loader stored more of it")
+    _store_failure(store, src)
 
 
 def _is_whole(src: Path) -> bool:
@@ -1201,11 +1215,14 @@ def main(argv: list[str]) -> int:
             print(f"refresh not accepted, stored build kept: {' '.join(r.held)}", flush=True)
         for why in r.locked:
             print(f"not stored: {why}", flush=True)
-        # One source of several that another loader took further meanwhile: storage keeps its
-        # parts, and the next run starts from them. More than one is a fault of this run.
-        if args.mirror and len(r.behind) == 1 and len(only or ()) > 1:
-            print(f"::warning::{min(r.behind)}: skipped, another loader stored more of it "
-                  "meanwhile; the next run starts from what is stored", flush=True)  # fmt: skip
+        # One source that another loader took further meanwhile: storage keeps its parts, and the
+        # next run starts from them. More than one, or nothing else stored, is a fault of this run.
+        others = {s for s in only or () if (lake / s).is_dir()} - r.behind.keys() - {*r.held}
+        if args.mirror and len(r.behind) == 1 and others:
+            name = min(r.behind)
+            print(f"::warning::{name}: skipped, another loader stored more of it meanwhile; "
+                  "the next run starts from what is stored", flush=True)  # fmt: skip
+            _note_overtaken(store, lake / name)
             r.behind.clear()
         if not args.watch:
             return 3 if r.behind else 1 if r.locked else 0

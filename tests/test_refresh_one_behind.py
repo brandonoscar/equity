@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from equity import lake, lake_sync, refresh
+from equity import alarms, lake, lake_sync, refresh
 
 from .test_lake_sync import FakeBucket
 
@@ -55,7 +55,10 @@ def test_one_source_behind_is_skipped_with_a_warning_and_the_others_are_stored(
         source(here, sid, "refresh", 3)
     capsys.readouterr()
     assert run(here, "aa.writs", "bb.list", "cc.list") == 0
-    assert "::warning::aa.writs: skipped" in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert "::warning::aa.writs: skipped" in out
+    work = alarms.count_work("refresh", "".join(f"{s}: refreshed\n" for s in "abc") + out)
+    assert (work.done, work.failed) == (2, 1)
     assert bucket.objects["aa.writs/instrument/00000.parquet"] == b"loader 0"
     assert {"bb.list/_counts.json", "cc.list/_counts.json"} <= bucket.objects.keys()
 
@@ -70,6 +73,33 @@ def test_several_behind_or_the_only_one_still_fail(
     source(tmp_path / "refresh", "cc.list", "refresh", 3)
     lake_sync.main(["--lake", str(tmp_path / "loader"), "push"])
     assert run(tmp_path / "refresh", *ids) == 3
+
+
+def test_a_source_that_is_overtaken_every_time_is_counted(
+    bucket: FakeBucket, tmp_path: Path
+) -> None:
+    for n in (1, 2, 3):
+        source(tmp_path / "loader", "aa.writs", "loader", 1 + n, of=9)
+        lake_sync.main(["--lake", str(tmp_path / "loader"), "pull-state"])
+        lake_sync.main(["--lake", str(tmp_path / "loader"), "push"])
+        here = tmp_path / f"refresh{n}"
+        source(here, "aa.writs", "refresh", 1, of=9)
+        source(here, "bb.list", "refresh", 3)
+        assert run(here, "aa.writs", "bb.list") == 0
+        stored = json.loads(bucket.objects["aa.writs/_state.json"])
+        failed = json.loads(stored["_refresh_failed.json"])
+        assert (failed["reason"], failed["tries"]) == ("overtaken", n)
+        assert f"_parts/{n:05d}.json" in stored  # and the loader's parts are all there
+
+
+def test_nothing_else_stored_is_a_failure(bucket: FakeBucket, tmp_path: Path) -> None:
+    source(tmp_path / "loader", "aa.writs", "loader", 3)
+    lake_sync.main(["--lake", str(tmp_path / "loader"), "push"])
+    here = tmp_path / "refresh"
+    source(here, "aa.writs", "refresh", 1)
+    source(here, "bb.held", "refresh", 3)
+    (here / "bb.held" / "_unaccepted").write_text("rebuild")
+    assert run(here, "aa.writs", "bb.held", "cc.not_here") == 3
 
 
 def test_a_first_load_has_one_loader(tmp_path: Path) -> None:
