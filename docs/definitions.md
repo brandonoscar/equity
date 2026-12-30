@@ -755,7 +755,10 @@ that book and page, and the instrument was recorded on or before the day the rol
 Provenance is the instrument's; `evidence` holds `rule`, `book`, `page`, `parcel_source_id`,
 `parcel_source_record_id` and `parcel_observed_on`. The roll prints one deed per parcel, its
 latest, so an earlier deed (or a mortgage, lien or release) has no such link: that says nothing
-about the parcel it concerns. Rewritten by each run; run it again after each recorder build.
+about the parcel it concerns. Rewritten by each run; run it again after each recorder build. A
+recorder with `named: true` (Westchester NY, whose list prints wrong numbers) links a deed only to a
+parcel whose listed owner shares a word with one of its parties (three letters or more, or two with a
+digit; not LLC, TRUST and the like); `evidence` then holds `names_checked`.
 
 Rule `deed_link.deed_number` v1 is the same comparison for a clerk who numbers documents in a
 series per kind and prints no book and page: Dutchess NY's deed `2022-1234` is book `22022`,
@@ -781,6 +784,29 @@ far they reach: `docs/mortgage_links.md`.
 |---|---|
 | `mortgage_link.same_day_deed` v1, `same_day_deed` | a current MORTGAGE or DEED_OF_TRUST with no parcel of its own; exactly one current DEED of the same source and county, recorded the same day, names as grantee the exact name key of one of its borrowers (two or more words, not also its lender), counting deeds tied to a parcel or not; that deed is tied to exactly one parcel; and the two legal descriptions, where both print a number, have one in common (`legal_descriptions`: `same words`, `share a number` or `not compared`) |
 | `mortgage_link.cited_mortgage` v1, `cited_document` | a current assignment, payoff, partial release, modification, extension, subordination or trustee substitution with no parcel of its own that cites a mortgage (`instrument_ref`) recorded on or before it: it takes that mortgage's parcels (`mortgage_parcel` says whether those are printed in the index or linked by rule). A partial release takes one only when the mortgage has a single parcel |
+
+### Recorded mortgage ↔ parcel by borrower and town (`instrument_parcel`, `equity.town_loans`): not approved
+For a clerk whose index prints a town and no lot, block, address or amount (`config/town_loans.yaml`:
+Westchester NY). `run` refuses until the owner fills in `approved`; `report` and `check` only count.
+Rule `town_loan.same_owner_town` v1, `method` `same_owner_town` (not in V0066's list yet): a current
+MORTGAGE or DEED_OF_TRUST with no parcel of its own that prints exactly one town the settings name
+takes the one parcel in that town that fits a borrower (not also its lender, not a public agency of the
+settings). Names are the same by the same words in any order (people two or more; companies without the
+legal form, unless both print one and they differ). Names are alike, which only ever stops a link, when
+all words of two letters or more of one (two or more words) stand in the other, apostrophes dropped and
+particles (DE, MC) also read with the next word; companies by the same words or letters without legal
+form, short forms made one. A parcel fits when a deed to the borrower recorded on or before the loan is
+tied to it, or when the current owner list names the borrower on it and the parcel's own tied deed does
+not say otherwise: one recorded after the loan and not from a borrower takes it out; one on or before
+it, from a borrower to somebody else, leaves it counted but unable to take the loan. It must be the only
+parcel that fits any borrower or a name like theirs. No link while a deed in that town (or that prints
+no known town) by a borrower or a name like theirs leaves it open: a deed to them on or before the loan
+tied to no parcel there; such a deed after the loan, when only the list names them; any deed to them
+within 30 days after the loan; a deed from them to somebody else on or after the loan's day or after the
+day the owner list runs to (by when 99 in 100 of the deeds it ties were recorded); or, when only a deed
+names them, such a deed tied to no parcel since they bought. `evidence` holds `label` (`linked by rule`), `rule`, the loan's own reference, the town,
+`borrower_named_by` (`deed`, `list` or both), `deed_to_borrower` (empty when only the list names
+them) and `owner_list_to`. No link says nothing about a loan. Measured: `docs/pilots/ny.md`.
 
 A mortgage without a link says nothing about any parcel: a refinance has no deed beside it. An
 index that prints no loan amount still shows that a mortgage exists, amount unknown.

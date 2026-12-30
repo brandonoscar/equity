@@ -1,0 +1,46 @@
+# Clerks whose index prints a town and no lot, block or address, and the loans that take the one
+# parcel their borrower owns in that town (equity.town_loans, rule town_loan.same_owner_town).
+#
+# May the links be written? Only the owner fills this in: the day of the approval, for example
+# `approved: 2027-01-04`. Until then `equity.town_loans run` stops, and `report` and `check` only
+# count. Figures and how they were checked: docs/pilots/ny.md.
+approved: null
+
+# parcels  the owner list; its parcel ids read '<county>-<town digits>...'
+# towns    each town as the index prints it: the digits its parcel ids begin with. For New York
+#          these are the first four digits of the municipality code (SWIS) that the state's roll
+#          prints. A name that is not here ('Non-Westchester', 'Restricted') is no known town.
+# agencies names of public agencies that sign a company's loan as a borrower (they hold title for a
+#          tax break). Patterns; such a name never ties a loan.
+clerks:
+  ny.westchester.clerk_index:
+    parcels: ny.statewide.parcels
+    county: "36119"
+    agencies: ['\bAGE?NCY\b', '\bAGCY\b', '\bLOCAL DEVELOPMENT\b', '\bAUTHORITY\b',
+               '\bURBAN DEVELOPMENT\b', '\b(CITY|TOWN|VILLAGE|COUNTY|STATE) OF\b']
+    towns:
+      Mt. Vernon: "5508"
+      New Rochelle: "5510"
+      Peekskill: "5512"
+      Rye City: "5514"
+      White Plains: "5517"
+      Yonkers: "5518"
+      Bedford: "5520"
+      Cortlandt: "5522"
+      Eastchester: "5524"
+      Greenburgh: "5526"
+      Harrison: "5528"
+      Lewisboro: "5530"
+      Mamaroneck: "5532"
+      Mt. Pleasant: "5534"
+      New Castle: "5536"
+      North Castle: "5538"
+      North Salem: "5540"
+      Ossining: "5542"
+      Pelham: "5544"
+      Pound Ridge: "5546"
+      Rye Town: "5548"
+      Scarsdale: "5550"
+      Somers: "5552"
+      Yorktown: "5554"
+      Mt. Kisco: "5556"
