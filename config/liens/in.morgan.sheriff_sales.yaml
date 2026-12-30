@@ -13,8 +13,8 @@ county_fips: "18109"   # Morgan County IN (Martinsville)
 # '----CANCELLED' after the name, cut into sale_note (the judgment still stands). No case
 # number, plaintiff or parcel is printed, so a sale is keyed by name and street and dated by
 # the sale date (the judgment date is not published). Names are 'First Last'; two named
-# parties are separated by ', ' ('Casa Ricca Investments, Jeffrey Rose'); 'Thomas & Cassandra
-# Tackett' stays one name (splitting at '&' would leave a bare first name). The page lists
+# parties are separated by ', ' ('Testowner Investments, Bob Testroe'); 'Bob & Ann
+# Testowner' stays one name (splitting at '&' would leave a bare first name). The page lists
 # upcoming sales only, so each poll is kept (append_polls). One EXECUTION per sale; debt kind
 # foreclosure (mostly mortgage foreclosures).
 # Each sale is also a forced_sale row (adapter_version 2): type mortgage_judicial (the page

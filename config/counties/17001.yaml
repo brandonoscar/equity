@@ -10,7 +10,7 @@ min_interval_s: 1.0
 county: {constant: "001"}
 fields:
   parcel_id: PIN         # '010000100000'
-  owner1: OwnerName      # 'BUNGER, LENA M, TR'
+  owner1: OwnerName      # 'TESTOWNER, ANN M, TR'
   mail_line1: OwnerAddress
   mail_line2: OwnerAddress2
   mail_city_state_zip: OwnerCSZ   # 'CARTHAGE IL 623211548'

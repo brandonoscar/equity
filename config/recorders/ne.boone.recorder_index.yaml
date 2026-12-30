@@ -225,7 +225,7 @@ codes:
   "MTGE": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
   "NCCONT": {name: "NOTICE COMM CONTIN", doc_type: OTHER, grantors: other, grantees: other}
   "NDAGMT": {name: "NON-DISTURBANCE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "NOAMDE": {name: "NOTICE AMEND DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "NOAMDE": {name: "NOTICE AMEND DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "NOLIEC": {name: "NOTICE OF LIEN COUNTY", doc_type: OTHER, grantors: other, grantees: other}
   "NOSACL": {name: "NO SALE CLAUSE", doc_type: OTHER, grantors: other, grantees: other}
   "NOTAGT": {name: "NOTICE OF AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}

@@ -1859,6 +1859,9 @@ def match(
           AND c.parcel_uid = matches.parcel_uid AND matches.decision = 'review'
           AND coalesce(matches.owner_name_variant, '') NOT IN ('trust', 'estate')
           AND coalesce(matches.debtor_name_variant, '') NOT IN ('trust', 'estate');
+        -- Last, so no evidence lifts them: debts of a list that never says which were paid.
+        UPDATE matches SET decision = 'review', corroborated_by = NULL
+        WHERE debtor_party_id IN ({review_only_debtors()});
         CREATE TEMP TABLE parcel_value AS
         SELECT parcel_uid, arg_max(coalesce(appraised_total, assessed_value), tax_year) AS value
         FROM o_assess GROUP BY parcel_uid;
@@ -2349,6 +2352,20 @@ FEDERAL_DEBTS = [
     "us.dol.msha_assessed_penalties",
     "us.epa.echo.administrative_orders",
 ]
+# Debt lists that never say which debts were paid: their matches stay 'review' whatever the
+# evidence, directly or through a company. EPA's penalty orders go back to 1978 (owner's ruling,
+# 2026-12-29: in review until we know which were paid).
+REVIEW_ONLY_DEBTS = ["us.epa.echo.administrative_orders"]
+
+
+def review_only_debtors() -> str:
+    """SQL: the debtor parties of the lists in REVIEW_ONLY_DEBTS."""
+    return (
+        "SELECT party_id FROM debtors WHERE source_id IN "  # noqa: S608 - fixed source ids
+        f"({', '.join(_q(s) for s in REVIEW_ONLY_DEBTS)})"
+    )
+
+
 STATES: dict[str, dict[str, Any]] = {
     "NY": {
         "debtors": ["ny.nyc.acris.personal", "ny.nyc.evictions", "ny.nyc.hpd_hwo_charges",
@@ -3886,13 +3903,19 @@ TABLES_READ = ("address", "party", "instrument", "instrument_party", "instrument
 # boards, as extra registries filtered to the run's state; they are optional: a run never
 # fails for want of them (missing_sources leaves them out), and --list-sources names them
 # under "optional_sources" so a loader can pull them.
-NATIONAL_REGISTRIES = ["us.cms.nppes", "us.dol.msha_mines", "us.fcc.uls_amateur",
+#
+# us.irs.ptin_holders is searched but not read here: its trade names are mostly the firm that
+# employs the preparer, so it says where a person works, not what they own.
+NATIONAL_REGISTRIES = ["us.cms.nppes", "us.dol.form5500", "us.dol.msha_mines",
+                       "us.epa.frs.owners_operators", "us.fcc.uls_amateur",
                        "us.fcc.uls_gmrs", "us.fcc.uls_land_mobile_broadcast",
                        "us.fcc.uls_land_mobile_commercial", "us.fcc.uls_land_mobile_private",
                        "us.fmcsa.carrier_census", "us.irs.990_officers", "us.sec.form_d",
                        "us.sec.iapd_advisers", "us.sec.insiders",
                        "us.senate.lda_registrants", "us.uspto.patent_assignments",
                        "us.uspto.trademark_assignments", "us.uspto.trademark_owners"]  # fmt: skip
+# Single-state lists of the people behind businesses that are not license configs.
+STATE_REGISTRIES = {"TX": ["tx.rrc.p5_organizations"]}
 
 
 def run_state(state: str) -> str:
@@ -3906,7 +3929,7 @@ def optional_registries(state: str) -> list[str]:
 
     prefix = run_state(state).lower() + "."
     boards = {a.source_id for a in all_license_adapters() if a.source_id.startswith(prefix)}
-    return sorted(set(NATIONAL_REGISTRIES) | boards)
+    return sorted({*NATIONAL_REGISTRIES, *STATE_REGISTRIES.get(run_state(state), []), *boards})
 
 
 def bankruptcy_sources(state: str) -> list[str]:

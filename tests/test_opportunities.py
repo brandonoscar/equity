@@ -196,7 +196,10 @@ def idx(tmp_path: Path, kinds: Path) -> duckdb.DuckDBPyConnection:
     con.execute("""CREATE TABLE leads AS SELECT 1 AS lead_id, 'OH' AS state,
         'TESTOWNER ALPHA SMITH' AS debtor_name, 'ALPHA SMITH TESTOWNER' AS name_key,
         ['oh.testcounty.recorder:d1'] AS debtor_refs, 2 AS deeds_after_debt,
-        DATE '2024-03-01' AS first_debt_on, 25000.0 AS debt_amount""")
+        DATE '2024-03-01' AS first_debt_on, 25000.0 AS debt_amount, 'B' AS grade
+        UNION ALL SELECT 2, 'OH', 'TESTOWNER BETA SMITH JR', 'BETA SMITH TESTOWNER',
+        ['oh.testcounty.recorder:d2'], 1, DATE '2024-03-01', 9000.0, 'reject'  -- the wrong SMITH
+        """)
     con.execute("""CREATE OR REPLACE TABLE m_transfer_flags AS SELECT 'OH' AS state,
         'd1' AS debtor_party_id, 'j1' AS debt_uid, DATE '2024-03-01' AS debt_on,
         'dd1' AS deed_uid, DATE '2025-01-01' AS deed_on, 10.0 AS consideration,
@@ -473,6 +476,8 @@ def test_reading_the_newest_records_first_gives_the_whole_tables_answer(
     address. Every page size, state, name and limit gives what reading everything gives."""
     monkeypatch.setattr(opportunities, "PAGES", pages)
     monkeypatch.setattr(opportunities, "FEW", few)
+    if pages == (3, 9):  # more national addresses than are looked up one by one
+        monkeypatch.setattr(opportunities, "LITERALS", 0)
     for src, kind in ((REC, "MECHANICS_LIEN"), (FED, "JUDGMENT_LIEN")):
         idx.execute(f"""
             INSERT INTO instruments (source_id, instrument_uid, doc_type, recorded_on, amount)
@@ -558,3 +563,26 @@ def test_a_list_that_is_cut_says_so(
     said = capsys.readouterr().out
     assert f"[{out['cut'][0]}] cut: the first 1 are shown, newest first; there are more" in said
     assert category_rows(idx, "money_judgments", limit=500)["cut"] == []
+
+
+def test_mortgages_of_one_day_on_parcels_with_and_without_an_owner(tmp_path: Path) -> None:
+    """More records of one day than a page holds, half on parcels no owner is held for: those
+    have no source or party and come last, with the default limit and the shipped config."""
+    con = connect(tmp_path / "x.duckdb")
+    con.execute("INSERT INTO sources (source_id, state, version, indexed_at) VALUES "
+                "('oh.testcounty.recorder', 'OH', '1', now()), "
+                "('oh.testcounty.parcels', 'OH', '1', now())")  # fmt: skip
+    con.execute("CREATE OR REPLACE TABLE parcel_equity AS SELECT '39001-' || lpad(i::VARCHAR, 3, "
+                "'0') AS parcel_uid, 1 AS open_mortgages, 1000.0 AS open_principal, "
+                "DATE '2010-05-03' AS oldest_open_on FROM range(80) t(i)")  # fmt: skip
+    con.execute("INSERT INTO owners (source_id, party_id, parcel_uid) SELECT "
+                "'oh.testcounty.parcels', 'p' || i, '39001-' || lpad(i::VARCHAR, 3, '0') "
+                "FROM range(40) t(i)")  # fmt: skip
+    con.execute("INSERT INTO names (source_id, party_id, raw_name, name_key) SELECT "
+                "'oh.testcounty.parcels', 'p' || i, 'TESTOWNER ' || i, 'TESTOWNER' "
+                "FROM range(40) t(i)")  # fmt: skip
+    rows = category_rows(con, "dormant_mortgages", as_of=date(2026, 12, 1))["rows"]
+    assert len(rows) == 25 and all(r["name"] for r in rows)
+    everything = category_rows(con, "dormant_mortgages", as_of=date(2026, 12, 1), limit=80)["rows"]
+    assert len(everything) == 80 and everything[:25] == rows
+    assert not any(r["name"] for r in everything[40:])

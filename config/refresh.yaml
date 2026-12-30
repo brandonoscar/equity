@@ -339,7 +339,36 @@ held:
    wy.weston.delinquent_taxes,
    # Paused 2026-12-28 on the owner's words: the sites' terms bar this use. These do not come back
    # when the hold for the second copy ends (docs/sources/access-rulings.md).
-   in.county_sites.tax_sales, in.grant.sheriff_sales, in.morgan.sheriff_sales]
+   in.county_sites.tax_sales, in.grant.sheriff_sales, in.morgan.sheriff_sales,
+   # Lists registered while the hold stands: loaded once, not on the schedule.
+   ar.cosl.excess_proceeds, ar.hot_springs.housing_liens,
+   ca.calaveras.water_district_delinquent_charges, ca.colusa.impending_power_to_sell,
+   ca.colusa.tax_default_list, ca.el_dorado.south_tahoe_delinquent_water_sewer,
+   ca.nevada.nid_delinquent_water, ca.placer.nid_delinquent_water,
+   ca.riverside.delinquent_trash_charges, ca.riverside.weed_abatement_charges,
+   ca.riverside.weed_abatement_charges_2024, ca.san_bernardino.west_valley_delinquent_water,
+   ca.santa_cruz.excess_proceeds, ca.stanislaus.tax_defaulted_sale_list,
+   ca.tuolumne.groveland_delinquent_charges, ga.camden.tax_sale, ga.chatham.excess_funds,
+   ga.cobb.excess_funds, ga.grady.excess_funds, in.indianapolis.weed_trash_liens,
+   ky.lawrenceburg.city_delinquent_taxes, ky.leitchfield.city_delinquent_taxes,
+   ky.owensboro.city_delinquent_personal_property, ky.owensboro.city_delinquent_taxes,
+   ky.radcliff.city_delinquent_taxes, la.lafayette.adjudicated_property,
+   mn.lexington.delinquent_utility_charges, mn.minnetrista.delinquent_utility_charges,
+   mn.sibley.delinquent_taxes, mo.independence.code_assessment_liens,
+   nc.wilkesboro.tax_liens_2025, oh.ashtabula.delinquent_manufactured_homes,
+   oh.ashtabula.delinquent_taxes, oh.franklin.excess_sales_proceeds,
+   oh.kent.delinquent_utility_charges, oh.lake.excess_funds, oh.marion.delinquent_taxes,
+   oh.montgomery.excess_funds, oh.tuscarawas.delinquent_taxes, oh.wood.delinquent_water_sewer,
+   or.lake.tax_foreclosures, pa.beaver.judicial_sale, pa.beaver.repository_list,
+   pa.berks.excess_funds, pa.erie.excess_funds, pa.erie.upset_sale, pa.mercer.repository_list,
+   pa.mercer.unsold_at_upset_sale, pa.monroe.excess_funds, tx.longview.code_liens,
+   tx.tyler.delinquent_properties, wi.calumet.delinquent_taxes, wi.clark.delinquent_taxes,
+   wi.iron.delinquent_taxes, wi.lafayette.delinquent_taxes, wi.lincoln.delinquent_taxes,
+   wi.manitowoc.delinquent_taxes, wi.marathon.delinquent_taxes, wi.marinette.delinquent_taxes,
+   wi.milwaukee.delinquent_personal_property, wi.oneida.delinquent_taxes,
+   wi.ozaukee.delinquent_taxes, wi.racine.delinquent_taxes, wi.sauk.delinquent_taxes,
+   wi.shawano.delinquent_taxes, wi.trempealeau.delinquent_taxes, wi.vilas.delinquent_taxes,
+   wi.walworth.delinquent_taxes, wi.wood.delinquent_taxes]
 
 rules:
   # Court RSS: the feeds hold about a day of entries, so they are due on every run of the
@@ -1107,6 +1136,13 @@ rules:
   # partial file (complete_rows), so a failed week keeps the last full load.
   - match: [ca.cslb.license_master, ca.cslb.personnel]
     every_hours: 168
+    mode: rebuild
+  # Identity sources rewritten monthly by their publishers (Form 5500 sponsors, EPA facility
+  # owners, Texas RRC P-5 organizations); the IRS PTIN files change about twice a year and San
+  # Diego's certificates daily, both read monthly: new names, not events with a deadline.
+  - match: [us.dol.form5500, us.epa.frs.owners_operators, tx.rrc.p5_organizations,
+            us.irs.ptin_holders, ca.san_diego.businesses]
+    every_hours: 720
     mode: rebuild
   # FMCSA Licensing and Insurance (Motus "All With History" datasets, refreshed daily):
   # authority status, insurance on file and policy cancellations change daily; read weekly.

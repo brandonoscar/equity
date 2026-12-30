@@ -295,3 +295,105 @@ def test_a_lost_session_is_opened_again_without_its_cookies() -> None:
     assert len(data["cases"]) == 1
     assert len([x for x in site.sent if dict(x).get("navigatorUserAgent")]) == 2
     assert len(a.cookies) == 0
+
+
+# -- a docket without "CIVIL JUDGMENT INFORMATION" (Auglaize since about September 2024) ---------
+CERTIFICATE = line("11/12/2024", "CERTIFICATE OF JUDGMENT ISSUED TO THE ATTORNEY.")
+
+
+def docket_case(number: str, *parts: str) -> dict[str, list[Any]]:
+    return rows_of(Site({number: page(number, *parts)}), MUNICIPAL)
+
+
+def issues(rows: Mapping[str, list[Any]]) -> list[str]:
+    return [i["issue_code"] for i in rows.get("data_issue", [])]
+
+
+def test_a_default_judgment_the_docket_files_without_an_amount() -> None:
+    rows = docket_case(
+        "2024 CVF 1", BANK, ANN, BOB,
+        line("09/30/2024", "MOTION FOR DEFAULT JUDGMENT FILED."),
+        line("10/01/2024", "DEFAULT JUDGMENT ENTRY FILED. Receipt: 4  Date: 10/2/24"),
+        line("12/01/2024", "SATISFACTION OF JUDGMENT AND COURT COSTS FILED"),
+    )  # fmt: skip
+    (j,) = rows["judgment"]
+    assert (j["principal"], j["entered_on"]) == (None, date(2024, 10, 1))
+    assert names(rows, "judgment_obligor", "party_id") == ["TESTOWNER, ANN", "TESTOWNER, BOB"]
+    assert names(rows, "claim_holder", "holder_party_id") == ["TESTOWNER BANK, N.A."]
+    assert rows["judgment_detail"][0]["entry_method"] == "default"
+    assert [e["event_date"] for e in rows["judgment_event"]] == [date(2024, 12, 1)]
+    assert issues(rows) == ["judgment_amount_unread"]
+
+
+def test_an_entry_that_prints_the_amount_and_who_owes() -> None:
+    said = (
+        "JUDGMENT ENTRY FILED. JUDGMENT IS THEREFORE ORDERED AWARDED TO THE PLAINTIFF, AGAINST "
+        "THE DEFENDANT, ANN M. TESTOWNER, IN THE SUM OF $3,041.05 WITH INTEREST AT 25.000%"
+    )
+    rows = docket_case("2024 CVF 1", BANK, ANN, BOB, line("10/01/2024", said))
+    assert [str(j["principal"]) for j in rows["judgment"]] == ["3041.05"]
+    assert names(rows, "judgment_obligor", "party_id") == ["TESTOWNER, ANN"]
+    assert issues(rows) == []
+
+
+def test_a_bare_judgment_entry_needs_proof_that_the_defendant_owes() -> None:
+    bare = line("10/01/2024", "JUDGMENT ENTRY FILED.")
+    alone = docket_case("2024 CVF 1", BANK, ANN, bare)
+    assert "judgment" not in alone and issues(alone) == ["judgment_sides_unread"]
+    proved = docket_case("2024 CVF 1", BANK, ANN, bare, CERTIFICATE)
+    assert names(proved, "judgment_obligor", "party_id") == ["TESTOWNER, ANN"]
+    # With two defendants the certificate does not say which one owes, unless the entry does.
+    two = docket_case("2024 CVF 1", BANK, ANN, BOB, bare, CERTIFICATE)
+    assert "judgment" not in two and issues(two) == ["judgment_sides_unread"]
+    one = line("10/01/2024", "JUDGMENT ENTRY AS TO BOB TESTOWNER ONLY FILED.")
+    said = docket_case("2024 CVF 1", BANK, ANN, BOB, one, CERTIFICATE)
+    assert names(said, "judgment_obligor", "party_id") == ["TESTOWNER, BOB"]
+
+
+def test_an_eviction_is_a_judgment_only_with_an_amount() -> None:
+    possession = line("06/27/2024", "DEFAULT JUDGMENT ENTRY FILED.")
+    rows = docket_case("2024 CVG 1", BANK, ANN, possession)
+    assert "judgment" not in rows and issues(rows) == ["judgment_amount_unread"]
+    rent = line("10/09/2024", "JOURNAL ENTRY FILED. IT IS THEREFORE ORDERED ADJUDGED AND DECREED "
+                "THAT THE PLAINTIFF RECOVER OF THE DEFENDANT IN THE SUM OF $7,114.58")  # fmt: skip
+    rows = docket_case("2024 CVG 1", BANK, ANN, possession, rent)
+    assert [(str(j["principal"]), j["entered_on"]) for j in rows["judgment"]] == [
+        ("7114.58", date(2024, 10, 9))
+    ]
+
+
+@pytest.mark.parametrize("said", [
+    "MOTION FOR DEFAULT JUDGMENT FILED.",
+    "ENTRY OF CONTINUING DISTRIBUTION FILED.",
+    "JUDGMENT ENTRY FILED. THE MOTION IS DENIED.",
+    "JUDGMENT ENTRY FILED IN FAVOR OF THE DEFENDANT.",
+    "JOURNAL ENTRY FILED. THE GARNISHMENT IS DISMISSED AT THE COST OF THE PLAINTIFF.",
+])  # fmt: skip
+def test_lines_that_are_no_judgment_against_a_defendant(said: str) -> None:
+    site = Site(
+        {"2024 CVF 1": page("2024 CVF 1", BANK, ANN, line("10/01/2024", said), CERTIFICATE)}
+    )
+    data = json.loads(site.adapter(MUNICIPAL).fetch(FetchRequest({"day": "2019-06-04"})).content)
+    assert (data["left_out"]["no_judgment"], data["cases"]) == (1, [])
+
+
+def test_a_judgment_that_also_dismisses_is_left_for_a_person() -> None:
+    said = "DEFAULT JUDGMENT ENTRY FILED. COUNT TWO IS DISMISSED."
+    rows = docket_case("2024 CVF 1", BANK, ANN, line("10/01/2024", said))
+    assert "judgment" not in rows and issues(rows) == ["judgment_sides_unread"]
+
+
+def test_the_same_judgment_filed_twice_is_kept_once_with_its_amount() -> None:
+    first = line("10/01/2024", "DEFAULT JUDGMENT ENTRY FILED.")
+    amount = line("10/03/2024", "DEFAULT JUDGMENT ENTRY FILED IN THE SUM OF $500.00")
+    for lines in ((first, amount), (amount, first), (first, first, amount)):
+        rows = docket_case("2024 CVF 1", BANK, ANN, *lines)
+        assert [str(j["principal"]) for j in rows["judgment"]] == ["500.00"]
+    two_sums = line("10/01/2024", "DEFAULT JUDGMENT ENTRY, SUM OF $500.00 AND SUM OF $20.00, FILED")
+    assert docket_case("2024 CVF 1", BANK, ANN, two_sums)["judgment"][0]["principal"] is None
+
+
+def test_the_clerks_own_entry_wins_over_the_docket_lines() -> None:
+    rows = docket_case("2019 CVF 1", BANK, ANN, judged(ANN_OWES),
+                       line("07/18/2019", "DEFAULT JUDGMENT ENTRY, SUM OF $9.00"))  # fmt: skip
+    assert [str(j["principal"]) for j in rows["judgment"]] == ["1234.50"]

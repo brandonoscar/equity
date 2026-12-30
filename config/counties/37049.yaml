@@ -11,6 +11,11 @@ layer_url: https://gis.cravencountync.gov/arcgis/rest/services/DownloadLayers/Ma
 order_by: OBJECTID
 location: rings          # MapServer polygon layer: centroid computed from the rings
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
+# One page per partition. In a wide window the server slows down over the first rows
+# (2026-12-28: rows 0-500 15 s, 500-1,000 31 s, 2,000-2,500 50 s, 2,000-4,000
+# 71 s, over the client's 60 s; from 6,000 on 6 s), so a smaller page does not help; the same
+# rows 2,000-4,000 as a window of their own take 8 s, the first 2,000 43 s.
+partition_window: 1000
 min_interval_s: 1.0
 county: {constant: "049"}
 fields:

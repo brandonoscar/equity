@@ -1530,9 +1530,9 @@ def _in_owner(text: str) -> str | None:
             if any(any(c.isdigit() for c in n) or n.startswith(("*", "(")) for n in name):
                 return None
             if any(n[0].islower() and n.strip(",.") not in _IN_SMALL for n in name):
-                return None  # 'Park er, Joseph': the file breaks words
+                return None  # 'Test owner, Bob': the file breaks words
             if len(name) > 2 and len(name[-2]) == 1 and name[-1] in ("N", "S", "E", "W"):
-                name.pop()  # 'Neal, Charles E W 14th St': an initial, then the street's W
+                name.pop()  # 'Testowner, Bob E W 14th St': an initial, then the street's W
             return " ".join(name).rstrip(" ,;&") if len(name) >= 2 else None
     return None
 

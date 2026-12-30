@@ -216,9 +216,9 @@ def test_pii_fields_cover_names_streets_and_ids(amat_zip: Path) -> None:
 
 
 def test_split_person() -> None:
-    assert split_person("NELSON, DOUGLAS J") == {
-        "last_name": "NELSON",
-        "first_name": "DOUGLAS",
+    assert split_person("TESTOWNER, BOB J") == {
+        "last_name": "TESTOWNER",
+        "first_name": "BOB",
         "middle": "J",
         "suffix": None,
     }

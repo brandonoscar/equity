@@ -20,7 +20,7 @@ fields:
   mail_city: MAIL_CITY
   mail_state: MAIL_STATE
   mail_zip: MAIL_ZIP
-  situs_line1: ADDRESS   # '53 SYLVAN DR'
+  situs_line1: ADDRESS   # '100 TEST DR'
   situs_city: CITY_TEXT
   situs_state: {const: KY}
   land_use_code: LANDUSE_CO

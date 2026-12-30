@@ -235,7 +235,7 @@ codes:
   "TDR": {name: "TRANSFER DEATH DEED REVOCATION", doc_type: OTHER, grantors: other, grantees: other}
   "TFS": {name: "TERMINATION OF FINANCING STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "TLA": {name: "DON'T USE *TERMINATION OF LEASE ASS.* USE LT", doc_type: OTHER, grantors: other, grantees: other}
-  "TNS": {name: "TRUSTEES NOTICE OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "TNS": {name: "TRUSTEES NOTICE OF SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "TODD": {name: "TRANSFER ON DEATH DEED", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
   "TRD": {name: "TRUSTEES DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "TRM": {name: "TERMINATION", doc_type: OTHER, grantors: other, grantees: other}

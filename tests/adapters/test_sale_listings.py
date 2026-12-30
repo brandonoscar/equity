@@ -170,8 +170,8 @@ def test_small_helpers() -> None:
     # An object of objects keyed by parcel (mo.st_louis_city.vacant_buildings).
     keyed = json_rows(b'{"0117": {"mo": 3}, "note": 1}', None, "handle")
     assert keyed == [{"mo": 3, "handle": "0117"}]
-    assert split_address("1831 Hale Ave. 40210", "street_zip") == {
-        "line1": "1831 Hale Ave.", "city": None, "state": None, "zip": "40210"}  # fmt: skip
+    assert split_address("100 Test Ave. 40210", "street_zip") == {
+        "line1": "100 Test Ave.", "city": None, "state": None, "zip": "40210"}  # fmt: skip
     assert split_address("No zip here", "street_zip")["line1"] == "No zip here"
 
 

@@ -48,11 +48,11 @@ SCHED_HEAD = ('"FilingID","SchA-3","Schedule","Full Legal Name","DE/FE/I","Entit
               '"Title or Status","Status Acquired","Ownership Code","Control Person","PR",'
               '"OwnerID"\n')  # fmt: skip
 IA_SCHED = (SCHED_HEAD
-            + '"101","N","A","YATES, JR., GENE, A.","I","","OWNER; PRESIDENT; MEMBER","06/2014",'
+            + '"101","N","A","TESTOWNER, JR., BOB, A.","I","","OWNER; PRESIDENT; MEMBER","06/2014",'
               '"E","Y","N","4852526"\n'
             + '"101","N","A","ACME HOLDINGS, LLC","DE","","MANAGING MEMBER","07/2018","NA","Y",'
               '"N",""\n'
-            + '"101","","B","GREENE, ANN","I","ACME HOLDINGS, LLC","TRUSTEE","07/2018","F","N",'
+            + '"101","","B","TESTROE, ANN","I","ACME HOLDINGS, LLC","TRUSTEE","07/2018","F","N",'
               '"N","1"\n'
             + '"100","N","A","OLD, OFFICER","I","","CHIEF COMPLIANCE OFFICER","01/2020","NA",'
               '"N","N","2"\n'
@@ -137,7 +137,7 @@ def test_firms_are_keyed_by_crd_from_their_latest_filing() -> None:
     acme = firms[-1]
     assert acme["base"]["FilingID"] == "101"  # the amendment of 10/20 wins over 10/12
     assert {o["Full Legal Name"] for o in acme["owners"]} == {
-        "YATES, JR., GENE, A.", "ACME HOLDINGS, LLC", "GREENE, ANN"}  # fmt: skip
+        "TESTOWNER, JR., BOB, A.", "ACME HOLDINGS, LLC", "TESTROE, ANN"}  # fmt: skip
     assert all("OwnerID" not in o for o in acme["owners"])
     with zipfile.ZipFile(io.BytesIO(MONTH)) as zf:
         assert [f["crd"] for f in read_firms(zf, 2)] == ["55", "77"]
@@ -164,21 +164,21 @@ def test_normalize_emits_businesses_and_control_persons() -> None:
     assert roles == [
         ("CRD:174673", "member", "ACME HOLDINGS, LLC",
          "MANAGING MEMBER (under 5%; control person)"),
-        ("CRD:174673", "member", "GENE A. YATES JR.",
+        ("CRD:174673", "member", "BOB A. TESTOWNER JR.",
          "OWNER; PRESIDENT; MEMBER (75% or more; control person)"),
-        ("CRD:174673", "officer", "GENE A. YATES JR.",
+        ("CRD:174673", "officer", "BOB A. TESTOWNER JR.",
          "OWNER; PRESIDENT; MEMBER (75% or more; control person)"),
-        ("CRD:174673", "other", "ANN GREENE",
+        ("CRD:174673", "other", "ANN TESTROE",
          "indirect owner via ACME HOLDINGS, LLC: TRUSTEE "
          "(general partner, trustee or elected manager)"),
         ("CRD:77", "director", "JOHN DOE", "MANAGING DIRECTOR, DIRECTOR (25-50%; control person)"),
         ("CRD:77", "officer", "JOHN DOE", "MANAGING DIRECTOR, DIRECTOR (25-50%; control person)"),
         ("CRD:999", "other", "JANE ROE", "SOLE PROPRIETOR (75% or more; control person)"),
     ]  # fmt: skip
-    gene = next(r for r in party.values() if r["raw_name"] == "GENE A. YATES JR.")
+    gene = next(r for r in party.values() if r["raw_name"] == "BOB A. TESTOWNER JR.")
     assert gene["party_kind"] == "person"
     assert (gene["first_name"], gene["middle"], gene["last_name"], gene["suffix"]) == (
-        "GENE", "A.", "YATES", "JR.")  # fmt: skip
+        "BOB", "A.", "TESTOWNER", "JR.")  # fmt: skip
     holdco = next(r for r in party.values() if r["raw_name"] == "ACME HOLDINGS, LLC")
     assert holdco["party_kind"] == "org" and holdco["last_name"] is None
 
@@ -190,8 +190,8 @@ def test_title_roles_names_and_dates() -> None:
     assert roles_for("DIRECTOR") == ["director"]
     assert roles_for("GENERAL MANAGER") == ["manager"]
     assert roles_for("SHAREHOLDER") == ["other"] == roles_for(None)
-    assert person_parts("RINALDI, III, JOSEPH, FRANCIS") == {
-        "first_name": "JOSEPH", "middle": "FRANCIS", "last_name": "RINALDI",
+    assert person_parts("TESTDOE, III, BOB, CARL") == {
+        "first_name": "BOB", "middle": "CARL", "last_name": "TESTDOE",
         "suffix": "III"}  # fmt: skip
     assert person_parts("CHER") == {"first_name": None, "middle": None, "last_name": "CHER",
                                     "suffix": None}  # fmt: skip

@@ -627,8 +627,8 @@ def test_xlsx_helpers() -> None:
         {"name_of_employer_dba": "Bee Inc", "date_posted": "", "owed": "3"}]  # fmt: skip
     assert excel_date("45478") == "2024-07-05"
     assert excel_date("") is None and excel_date("0") is None
-    assert split_address("259 Drum Point Road,  Brick, NJ 08723") == {
-        "line1": "259 Drum Point Road",
+    assert split_address("100 Test Road,  Brick, NJ 08723") == {
+        "line1": "100 Test Road",
         "city": "Brick",
         "state": "NJ",
         "zip": "08723",
@@ -724,6 +724,18 @@ def test_header_names_name_a_column_the_sheet_leaves_blank(tmp_path: Path) -> No
     (row,) = json.loads(a.fetch(FetchRequest({"file": "all"})).content)["rows"]
     assert row == {"name": "Bee Inc", "house_no": "12", "street": "Oak Rd", "due": "40",
                    "listed": "2023-12-31"}  # fmt: skip
+
+
+def test_headerless_keeps_the_first_row_of_a_sheet_with_no_headings(tmp_path: Path) -> None:
+    cfg = _cfg(tmp_path, api="xlsx", url="https://x.test/list.xlsx", portal=None, dataset=None,
+               parcel=None, county_fips="46", released_on=None, header_row=0, headerless=True,
+               header_names=["name", "due"], date_field="listed", listed_on="listed",
+               uid=["name"], amount="due", skip_rows={"name": "^$"},
+               parties=[{"role": "debtor", "name": "name"}])  # fmt: skip
+    a = lien_adapter_for(load_lien_config(cfg))(_client({"list.xlsx": _xlsx([
+        ["Bee Inc", "40"], ["Cee Inc", "50"], ["", "90"]])}))  # fmt: skip
+    rows = json.loads(a.fetch(FetchRequest({"file": "all"})).content)["rows"]
+    assert [(r["name"], r["due"]) for r in rows] == [("Bee Inc", "40"), ("Cee Inc", "50")]
 
 
 def test_arcgis_source_windows_by_date(tmp_path: Path) -> None:
@@ -961,7 +973,7 @@ def test_zip_member_wildcard_reads_a_dated_spreadsheet(tmp_path: Path) -> None:
     cls = lien_adapter_for(load_lien_config(cfg))
     book = _xlsx([["ceryear ", "cernumber ", "rollyear ", "holdername ", "propertynumber ",
                    "ownername ", "faceamt "],
-                  ["2025", "3377", "2024", "FIG 25, LLC", "     223516  D0490", "SIMPSON DORIS",
+                  ["2025", "3377", "2024", "FIG 25, LLC", "     223516  D0490", "TESTOWNER ANN",
                    "184.75"]])  # fmt: skip
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as z:
@@ -970,7 +982,7 @@ def test_zip_member_wildcard_reads_a_dated_spreadsheet(tmp_path: Path) -> None:
     (inst,) = [r for t, r in out if t == "instrument"]
     assert (inst["instrument_number"], str(inst["recorded_on"])) == ("2025-3377", "2024-01-01")
     assert [r["parcel_uid"] for t, r in out if t == "instrument_parcel"] == ["12073-223516D0490"]
-    assert {r["raw_name"] for t, r in out if t == "party"} == {"SIMPSON DORIS", "FIG 25, LLC"}
+    assert {r["raw_name"] for t, r in out if t == "party"} == {"TESTOWNER ANN", "FIG 25, LLC"}
 
 
 def test_list_date_stamps_an_annual_list_and_amounts_sum(tmp_path: Path) -> None:
@@ -1001,7 +1013,7 @@ def test_join_fields_build_a_parcel_key_from_two_fields(tmp_path: Path) -> None:
                parties=[{"role": "debtor", "name": "owner"}])  # fmt: skip
     cls = lien_adapter_for(load_lien_config(cfg))
     book = _xlsx([["Swis", "Print Key", "Sbl", "Owner"],
-                  ["010100", "65.62-1-79", "06506200010790000000", "Sheldon, Gregory"],
+                  ["010100", "65.62-1-79", "06506200010790000000", "Testowner, Bob"],
                   ["010100", "", "06506200010800000000", "Roe, Jo"]])  # fmt: skip
     out = _rows_of(cls, {"l.xlsx": book})
     lots = sorted(r["parcel_uid"] for t, r in out if t == "instrument_parcel")
@@ -1266,6 +1278,8 @@ def test_url_date_reads_the_date_in_a_files_address() -> None:
     pattern = "as-of-([0-9]{1,2})-([0-9]{1,2})-([0-9]{4})"
     assert liens.url_date("https://x.test/roll-as-of-12-16-2026.xlsm", pattern) == "2026-12-16"
     assert liens.url_date("https://x.test/roll.xlsm", pattern) is None
+    short = "%20([0-9]{1,2})-([0-9]{1,2})-([0-9]{2}).pdf"  # a two-digit year is this century's
+    assert liens.url_date("https://x.test/List%20Real%209-01-26.pdf", short) == "2026-09-01"
 
 
 def test_link_from_text_picks_a_link_by_its_words(tmp_path: Path) -> None:

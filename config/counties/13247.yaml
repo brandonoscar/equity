@@ -14,7 +14,7 @@ min_interval_s: 1.0
 county: {constant: "247"}
 fields:
   parcel_id: PARCEL_NO   # '054A010106' (blank on 8 rows)
-  situs_line1: ADDRESS   # '2931 MAIN CT NE'; blank on 3,261 rows
+  situs_line1: ADDRESS   # '100 TEST CT NE'; blank on 3,261 rows
   situs_state: {const: GA}
 value_basis: "No value, owner or deed fields are published in this layer, so no assessment facts or owner snapshots are emitted. ADDRESS starts with house number 0 on 1,056 rows (3%); kept as published. UNIT (blank on sampled rows) is not mapped."
 terms:

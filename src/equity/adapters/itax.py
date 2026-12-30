@@ -248,7 +248,13 @@ def export_delinquent(client: Client, url: str, params: Mapping[str, str]) -> Ex
         # Once a tax lien is assigned the page names no account and gives no breakdown.
         shown = _span(payoff, "lblTaxID")
         if _text(shown or "") != acct and not (shown is None and ASSIGNED in payoff):
-            raise ItaxError(f"the payoff page is not account {acct}'s")
+            # One line each: a public log repeats the line that raised, not the message
+            # (equity.build_report).
+            if _text(shown or ""):
+                raise ItaxError(f"the payoff page names another account, not account {acct}'s")
+            if 'href="payoff.aspx"' not in detail:
+                raise ItaxError(f"account {acct}'s own page links to no payoff page")
+            raise ItaxError(f"the payoff page names no account, not account {acct}'s")
         row = {"Account": acct, "Status": _text(_span(detail, "lblStatus") or "") or status,
                "Type": kind, "Real Account": acct, **account(detail, base[-2:]),
                **unpaid(payoff)}  # fmt: skip
