@@ -310,6 +310,21 @@ def due(
     return [sid for _, sid in sorted(found)]
 
 
+def _marked(src: Path) -> dict[str, int]:
+    """Rows per table of the finished parts here."""
+    rows: dict[str, int] = {}
+    for marker in (src / "_parts").glob("*.json"):
+        for table, n in json.loads(marker.read_text())["counts"].items():
+            rows[table] = rows.get(table, 0) + n
+    return rows
+
+
+def _grown(src: Path) -> bool:
+    """Whether finished parts hold more than the last refresh did: a longer load is under way."""
+    then = json.loads((src / REFRESHED).read_text()).get("counts")
+    return bool(then) and any(n > then.get(t, 0) for t, n in _marked(src).items())
+
+
 def _half_stored(src: Path) -> bool:
     """Whether the upload of this source's last refresh was stopped, so that storage has part of
     it, and nothing but a refresh makes it whole again: `start` reads it all afresh. One the
@@ -317,6 +332,7 @@ def _half_stored(src: Path) -> bool:
     from equity.lake import hosted_sources
 
     return (last_refresh(src) is not None and not (src / COUNTS).exists()
+            and not (src / UNACCEPTED).exists() and not _grown(src)
             and not (src / STOPPED).exists() and src.name not in hosted_sources())  # fmt: skip
 
 
@@ -386,8 +402,8 @@ def start(source_id: str, lake: Path, now: datetime, rule: Rule, tail: Tail | No
     if not built and not (src / BEFORE).exists():  # the last build's own record of itself
         rec = json.loads((src / REFRESHED).read_text())
         write_whole(src / BEFORE, json.dumps({
-            "at": rec["at"], "counts": rec.get("counts") or {}, "filled": rec.get("filled"),
-            "files": {}}, sort_keys=True))  # fmt: skip
+            "at": rec["at"], "counts": rec.get("counts") or _marked(src),
+            "filled": rec.get("filled"), "files": file_rows(src)}, sort_keys=True))  # fmt: skip
     from equity.adapters.registry import by_source_id
     from equity.ingest import partitions
 

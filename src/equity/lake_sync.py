@@ -453,11 +453,12 @@ class Copy:
 
     files: dict[str, str]
     base: dict[str, Any]
+    pulled: bool = False
 
 
 def local_copy(src: Path) -> Copy:
     base = _base(src)  # read first: pull-state writes it last
-    return Copy(state_files(src), base)
+    return Copy(state_files(src), base, (src / PULLED).exists())
 
 
 def _missing(copy: Copy, stored: Stored) -> list[str]:
@@ -483,7 +484,7 @@ def _missing(copy: Copy, stored: Stored) -> list[str]:
     # A build made by hand with no regard to storage (no base) has no date, and is finished. One
     # that has a date was a refresh once, and an older one than what is stored.
     if _refreshed_at(stored.files) > _refreshed_at(mine) and (
-            base or COUNTS not in mine or _refreshed_at(mine)):  # fmt: skip
+            base or COUNTS not in mine or _refreshed_at(mine) or copy.pulled):  # fmt: skip
         lacks.append(REFRESHED)
     if base and not stored.markers and COUNTS in stored.files and base["made"] != stored.made:
         lacks.append(COUNTS)
@@ -569,6 +570,9 @@ def _newer_rebuild(src: Path, copy: Copy, stored: Stored) -> bool:
     _base.json) may be an old one of a source that was stored longer since: unless storage has a
     date to compare with, only --mirror lets it replace anything."""
     at, theirs = _refreshed_at(copy.files), _refreshed_at(stored.files)
+    then = (_json(stored.files.get(REFRESHED)) or {}).get("counts")
+    if then is not None and then != _json(stored.files.get(COUNTS)):
+        theirs = ""  # built further by hand since that date
     return (bool(copy.base or theirs) and at != copy.base.get("refreshed", "")
             and at > theirs and _is_whole(src))  # fmt: skip
 
@@ -670,6 +674,10 @@ def push(
     return report
 
 
+# While it uploads, a push looks this often whether another one has stored its state meanwhile.
+LOOK_AGAIN_S = 5.0
+
+
 @dataclass
 class _SourcePush:
     """One source's push, in an order that is safe to stop anywhere (run)."""
@@ -682,6 +690,8 @@ class _SourcePush:
     remote: dict[Path, dict[str, int]]  # this source's: {folder: {stored file: size}}
     # shared by the push: {file storage holds as it is here: when it was written}
     sent: dict[Path, int]
+    looked: float = 0.0  # when _not_overtaken last asked storage
+    level_with: str = ""  # the tag of the state it found to be the one this push began with
 
     def run(self) -> None:
         src, store = self.src, self.store
@@ -709,7 +719,11 @@ class _SourcePush:
         elif left_over := self._left_over(stored, parts, numbers, []):
             self._delete_markers(left_over, parts)
         for p in changed:
+            if time.monotonic() - self.looked >= LOOK_AGAIN_S:
+                self._not_overtaken(stored.tag)
             self._upload(p)
+        if whole or changed:
+            self._not_overtaken(stored.tag)
         if whole:  # the data is stored, the state that names it is not yet
             self._hold()
             if past:
@@ -738,7 +752,10 @@ class _SourcePush:
                 self._upload(p, (size, md5) if size >= 0 else None)
         if whole or changed:
             self._not_overtaken(stored.tag)
-            self._store_again([p for d in folders for p in d.iterdir()] if whole else changed)
+            touched = {part_of(p.name) for p in changed}
+            self._store_again(
+                [p for d in folders for p in d.iterdir() if whole or part_of(p.name) in touched]
+            )
         if state:
             self._store_state(state, stored.tag)
         if whole:
@@ -851,6 +868,7 @@ class _SourcePush:
         left = {k: v for k, v in stored.files.items() if k not in (COUNTS, "_offloaded")
                 and k.removeprefix(PARTS) not in names} | {PLAN: state[PLAN]}  # fmt: skip
         self._hold()
+        self._not_overtaken(stored.tag)
         self.store.upload(f"{self.src.name}/{BUNDLE}", _dump(left).encode())
         stored = Stored(_digest(_dump(left)), left)
         note_level(self.src, stored)
@@ -953,14 +971,23 @@ class _SourcePush:
                     self._upload(p)
 
     def _not_overtaken(self, tag: str | None) -> tuple[int, str] | None:
-        """Storage's state file now. Raises when another push has stored its own since."""
+        """Storage's state file now. Raises when another push has stored its own since this one
+        looked: whatever this one still wrote or deleted would be the other's."""
+        self.looked = time.monotonic()
         now = self.store.list_tags(f"{self.src.name}/")[0].get(BUNDLE)
         there = now[1] if now else ""
-        if there and tag is not None and not re.fullmatch(r"[0-9a-f]{32}", there):
-            # The tag of a file storage took in several pieces is no MD5: read the file.
-            there = _digest(self.store.download(f"{self.src.name}/{BUNDLE}").decode())
-        if there and tag is not None and there != tag:
+        if not there or there == self.level_with:
+            return now
+        if tag is None or not re.fullmatch(r"[0-9a-f]{32}", there):
+            text = self.store.download(f"{self.src.name}/{BUNDLE}").decode()
+            if tag is None:  # two first loads: they may each bring days of one plan
+                if (_json(text) or {}).get(PLAN) != _read(self.src / PLAN):
+                    raise BehindError([BUNDLE])
+                return now
+            there = _digest(text)  # a file storage took in several pieces has a tag that is no MD5
+        if there != tag:
             raise BehindError([BUNDLE])
+        self.level_with = now[1] if now else ""
         return now
 
     def _store_state(self, state: dict[str, str], tag: str | None) -> None:
