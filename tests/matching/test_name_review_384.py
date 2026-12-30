@@ -111,6 +111,9 @@ def test_missing_particles(raw, want):
     ("HEIR ZORVAN", "unknown"),
     ("ZORVAN QUELLIN OWNER TRSUT", "unknown"),  # nor does a misspelt TRUST
     ("ESTATE OF ZORVAN JANE", "estate"),
+    ("ZORVAN JANE DECEASED", "estate"),
+    ("ZORVAN JANE DEC'D", "estate"),
+    ("HEIRS OF ZORVAN JANE", "estate"),
     ("ZORVAN JANE LIFE ESTATE", "life_estate"),
     ("ZORVAN JANE TR", "trust"),
     ("ZORVAN REAL ESTATE", "unknown"),  # as main stores it: no form, no estate
