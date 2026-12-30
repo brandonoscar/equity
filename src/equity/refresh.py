@@ -58,7 +58,7 @@ from typing import Any
 
 import duckdb
 
-from equity import change_gate, poll_index, tax_balances
+from equity import change_gate, poll_index, site_lease, tax_balances
 from equity.config import _load
 from equity.lake_sync import (
     ADDS,
@@ -426,6 +426,8 @@ def finish(source_id: str, lake: Path, now: datetime, rule: Rule) -> dict[str, A
         record_failure(src, now, "not started", (src / START_FAILED).read_text().strip())
         return None
     if not counts_path.exists():
+        if site_lease.busy_note(lake, source_id).exists():
+            return None  # another loader was reading its site: due again in the next run
         if (src / UNACCEPTED).exists():
             done = len(list((src / "_parts").glob("*.json")))
             planned = len(json.loads((src / "_plan.json").read_text()))
@@ -759,7 +761,9 @@ def main(argv: list[str] | None = None) -> int:
                 rec = finish(sid, args.lake, now, rule)
                 refreshed += rec is not None
                 why = failed_try(args.lake / sid) if rec is None else None
-                if why:
+                if rec is None and site_lease.busy_note(args.lake, sid).exists():
+                    print(f"{sid}: another loader is reading its site, left for the next run")
+                elif why:
                     print(f"::warning::{sid}: refresh not accepted, last good build kept: "
                           f"{why['reason']}: {why['detail']} (try {why['tries']})")  # fmt: skip
                 else:

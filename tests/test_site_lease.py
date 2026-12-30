@@ -28,7 +28,7 @@ from equity.site_lease import Group, acquire, groups, groups_of
 from .test_lake_sync import FakeBucket, make_store
 
 T0 = datetime(2026, 1, 10, tzinfo=UTC)
-NEBRASKA = [Group("site.www.nebraskadeedsonline.us")]
+NEBRASKA = [Group("site.nebraskadeedsonline.us")]
 
 
 class Bucket(FakeBucket):

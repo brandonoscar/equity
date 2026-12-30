@@ -641,6 +641,8 @@ def _host(source_id: str) -> str:
 
     cls = by_source_id(source_id)
     url = getattr(cls, "layer_url", "") or getattr(cls, "url", "")
+    if url and not isinstance(url, str):  # worked out by the adapter itself
+        url = getattr(cls(), "url", "")
     if not url:
         # Adapters without a URL attribute name their endpoint in the source row.
         url = cls().source_row().get("base_url", "")
@@ -700,6 +702,7 @@ def hosted_recorders() -> HostedRecorders:
 
 
 BUSY_WAIT_S = 300.0  # before a site that another machine is reading is asked for again
+LAPSE_S = site_lease.HOURS * 3600 + BUSY_WAIT_S  # a killed build's site is free by then
 _REFUSED = re.compile(r"\bHTTP 40[13]\b|captcha", re.I)
 
 
@@ -814,7 +817,8 @@ def run_all(max_parallel: int, min_free_gb: float, only: list[str] | None = None
     """Build sources in priority order, at most one per host at a time and no more of a vendor's
     than config/site_limits.yaml allows, stopping new builds when free disk drops below
     min_free_gb. A source whose site another machine is reading (equity.site_lease) is tried
-    again while other builds run, and left for the next run after that. The end of a failed
+    again while other builds run, or while the lease of a build killed here may be what keeps it
+    out, and left for the next run after that. The end of a failed
     build's log is printed as equity.build_report words it (the hosted loader's log is public),
     and the source is added to data/logs/failed_builds.txt, which is emptied first."""
     queue = plan(only or parcel_sources())
@@ -829,6 +833,7 @@ def run_all(max_parallel: int, min_free_gb: float, only: list[str] | None = None
     needs = {s: site_lease.groups(s) for s in queue}
     in_use: Counter[str] = Counter()
     again: dict[str, float] = {}  # source: when its site may be asked for again
+    left_at: dict[str, float] = {}  # site or group: when a build that had it was killed here
     logs = DATA / "logs"
     logs.mkdir(parents=True, exist_ok=True)
     failed = logs / FAILED_BUILDS
@@ -847,8 +852,12 @@ def run_all(max_parallel: int, min_free_gb: float, only: list[str] | None = None
                     with failed.open("a") as fh:
                         fh.write(why + "\n")
                 in_use.subtract(g.name for g in needs[sid])
+                if proc.returncode < 0:  # it could not give its site back: the lease has to lapse
+                    left_at |= {g.name: time.monotonic() for g in needs[sid]}
                 del running[sid]
-        if queue and not running and all(s in again for s in queue):
+        ours = {n for n, at in left_at.items() if time.monotonic() < at + LAPSE_S}
+        hopeless = [s for s in queue if s in again and ours.isdisjoint(g.name for g in needs[s])]
+        if queue and not running and hopeless == queue:
             print(f"stopping: other loaders are reading the sites of {queue}", flush=True)
             break
         free_gb = shutil.disk_usage(DATA).free / 1e9
@@ -950,11 +959,17 @@ def main(argv: list[str]) -> int:
     args = ap.parse_args(argv)
     if args.cmd == "build":
         check = not args.no_storage_check
+        note = site_lease.busy_note(LAKE, args.source_id)
+        note.unlink(missing_ok=True)
         if not site_lease.is_on():
             return build_command(args.source_id, check)
         # The site first: what storage holds may have changed until it is ours.
-        return site_lease.guarded(_store(), args.source_id,
-                                  lambda: build_command(args.source_id, check))  # fmt: skip
+        rc = site_lease.guarded(_store(), args.source_id,
+                                lambda: build_command(args.source_id, check))  # fmt: skip
+        if rc == site_lease.BUSY:
+            LAKE.mkdir(parents=True, exist_ok=True)
+            note.touch()
+        return rc
     if args.cmd == "run":
         run_all(args.max_parallel, args.min_free_gb, args.only)
     elif args.cmd == "plan":

@@ -20,6 +20,7 @@ the real bucket: try it on one made-up source before turning LAKE_LOCKS on.
 
 from __future__ import annotations
 
+import http.client
 import json
 import re
 import urllib.error
@@ -98,7 +99,16 @@ def take(store: Store, source: str, holder: str, hours: float = HOURS,
                           f"until {last.until}")  # fmt: skip
     lock = Lock(source, last.number + 1 if last else 1, holder, uuid.uuid4().hex,
                 at.isoformat(), (at + timedelta(hours=hours)).isoformat())  # fmt: skip
-    if not create(store, lock.key, lock.dump()):
+    try:
+        made = create(store, lock.key, lock.dump())
+    except (OSError, http.client.HTTPException):
+        # The file may have been made and only the answer lost. Left there, our own lock would
+        # keep everybody out, us too, until it lapses.
+        now_there = current(store, source)
+        if now_there is None or now_there.token != lock.token:
+            raise
+        return lock
+    if not made:
         raise LockedError(f"{source} was taken by another loader a moment ago")
     return lock
 

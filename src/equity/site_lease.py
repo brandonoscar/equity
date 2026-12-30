@@ -12,7 +12,8 @@ A lease is a lock of equity.source_lock under the name site.<website> or group.<
 so two loaders that ask at the same moment cannot both get it. It lapses HOURS after its last
 renewal: a machine that is killed holds the site for that long and no longer. A thread renews it
 while the load runs. A load that cannot renew in time (storage unreachable, a machine that slept)
-gives up MARGIN before the lapse, or as soon as it wakes, and `stop` is called to end it.
+gives up MARGIN before the lapse, or as soon as it wakes, and `stop` is called to end it. The thread
+that watches the clock asks storage for nothing, so storage that hangs does not hold it up.
 
 `python -m equity.lake build` takes the lease when SITE_LEASE=1 and exits with BUSY when another
 loader has the site. SITE_LEASE is not set anywhere yet. Not covered: programs that ask a site for
@@ -27,22 +28,44 @@ import re
 import signal
 import socket
 import threading
+import urllib.request
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager, suppress
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
 from equity import source_lock
 from equity.config import _load
-from equity.lake_sync import LockedError, Store
+from equity.lake_sync import Body, LockedError, Store, _tls, urllib_transport
 
 HOURS = 0.5
 RENEW = timedelta(minutes=5)
 MARGIN = timedelta(minutes=2)  # more than two machines' clocks differ, or a renewal takes
-LOOK_S = 15.0  # how often the thread looks at the clock
+LOOK_S = 15.0  # how often the threads look at the clock
+ANSWER_S = 20.0  # a renewal's requests: storage that is slower is asked again at the next look
 BUSY = 4  # exit code of `lake build` when another loader has the site
+
+
+def _soon(method: str, url: str, data: Body, headers: dict[str, str]) -> bytes:
+    """lake_sync.urllib_transport for a lock's few bytes, which waits ANSWER_S and not 600 s."""
+    assert not isinstance(data, Path)
+    req = urllib.request.Request(url, data=data, method=method, headers=headers)  # noqa: S310
+    with urllib.request.urlopen(req, timeout=ANSWER_S, context=_tls()) as resp:  # noqa: S310
+        body: bytes = resp.read()
+        return body
+
+
+def _impatient(store: Store) -> Store:
+    """The same storage, asked once and not waited for."""
+    transport = _soon if store.transport is urllib_transport else store.transport
+    return replace(store, retries=0, transport=transport)
+
+
+def site_of(host: str) -> str:
+    """One name for a website: no capitals, no `www.`, and only what a file name may hold."""
+    return re.sub(r"[^A-Za-z0-9_.-]", "_", host.lower().removeprefix("www."))
 
 
 class Lost(LockedError):
@@ -70,7 +93,7 @@ def limits(config_dir: Path | None = None) -> list[dict[str, Any]]:
 def groups_of(source_id: str, host: str, adapters: frozenset[str],
               limit_list: list[dict[str, Any]]) -> list[Group]:  # fmt: skip
     """What a source with this website and these adapter classes needs, the website first."""
-    out = [Group("site." + re.sub(r"[^A-Za-z0-9_.-]", "_", host.lower()))]
+    out = [Group("site." + site_of(host))]
     for limit in limit_list:
         if not (any(fnmatch.fnmatchcase(host.lower(), p) for p in limit.get("hosts") or ())
                 or adapters.intersection(limit.get("adapters") or ())):  # fmt: skip
@@ -122,18 +145,23 @@ class Lease:
                 refused = str(exc)
         raise LockedError(refused)
 
+    def look(self) -> None:
+        """Raise Lost once the site may be someone else's. Asks storage for nothing."""
+        until = min(datetime.fromisoformat(k.until) for k in self.locks)
+        if self.now() >= until - MARGIN:
+            raise Lost(f"the lease on {self.locks[0].source} could not be renewed in time")
+
     def tick(self) -> None:
         """Renew when it is time. Raises Lost once the site may be someone else's."""
+        self.look()
         at = self.now()
-        until = min(datetime.fromisoformat(k.until) for k in self.locks)
-        if at >= until - MARGIN:
-            raise Lost(f"the lease on {self.locks[0].source} could not be renewed in time")
         if at - self.renewed < RENEW:
             return
-        renewed = []
+        until = min(datetime.fromisoformat(k.until) for k in self.locks)
+        store, renewed = _impatient(self.store), []
         for lock in self.locks:
             try:
-                renewed.append(source_lock.renew(self.store, lock, HOURS, self.now))
+                renewed.append(source_lock.renew(store, lock, HOURS, self.now))
             except LockedError as exc:
                 raise Lost(str(exc)) from exc
             except Exception:  # storage did not answer: there is time to try again
@@ -145,7 +173,7 @@ class Lease:
     def release(self) -> None:
         for lock in reversed(self.locks):
             with suppress(Exception):  # it lapses by itself
-                source_lock.release(self.store, lock)
+                source_lock.release(_impatient(self.store), lock)
         self.locks = []
 
 
@@ -167,25 +195,37 @@ def hold(store: Store, source_id: str, holder: str, stop: Callable[[], None]) ->
     """Hold a source's site while the block runs. `stop` is called, from another thread, if the
     lease is lost: it must end the load."""
     lease = acquire(store, groups(source_id), holder)
-    over = threading.Event()
+    over, lost = threading.Event(), threading.Lock()
 
-    def renew() -> None:
+    def every_look(step: Callable[[], None]) -> None:
         while not over.wait(LOOK_S):
             try:
-                lease.tick()
+                step()
             except Lost as exc:
-                print(f"{source_id}: {exc}; stopping", flush=True)
-                stop()
+                if lost.acquire(blocking=False):  # the first of the two threads to see it
+                    print(f"{source_id}: {exc}; stopping", flush=True)
+                    stop()
                 return
 
-    thread = threading.Thread(target=renew, daemon=True)
-    thread.start()
+    threads = [threading.Thread(target=every_look, args=(step,), daemon=True)
+               for step in (lease.tick, lease.look)]  # fmt: skip
     try:
+        lease.look()  # storage may have been slow to give it
+        for thread in threads:
+            thread.start()
         yield lease
     finally:
         over.set()
-        thread.join()
+        for thread in threads:
+            if thread.ident is not None:
+                thread.join(4 * ANSWER_S)
         lease.release()
+
+
+def busy_note(lake: Path, source_id: str) -> Path:
+    """There when the last build of a source did not start, or stopped, because another loader
+    has its site: nothing is wrong with the source (equity.refresh.finish)."""
+    return lake / f".{source_id}.site_busy"
 
 
 def guarded(store: Store, source_id: str, load: Callable[[], int]) -> int:
