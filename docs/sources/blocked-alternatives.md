@@ -714,3 +714,42 @@ not finished. Only one debt list was new:
 | Hillsborough FL tax deed surplus | no file: the clerk's site points to a search application |
 | Stark OH Treasurer "Unclaimed and Excess Funds" kiosk (`scwebnet.starkcountyohio.gov`) | open to try: a free name search with a "Foreclosure" category, no CAPTCHA, terms only bar overloading the site. It is a form post tied to a session, which no adapter here does yet (one test search answered 404) |
 | Summit OH Fiscal Office unclaimed items (6,970-page PDF, 50,714 items, 2026-12-04) | mostly small refunds; no foreclosure section and only one item marked excess funds from a civil case. Not loaded |
+
+## Counties with no debt list, checked 2026-12-28
+
+Built: `sc.florence.delinquent_tax_sale` (717 parcels and 263 mobile homes),
+`mt.stillwater.delinquent_taxes` (636 accounts, $638,639.05), `mt.sanders.delinquent_taxes`
+(208 accounts, $342,513.96), `mt.gallatin.delinquent_taxes` (1,575 parcels, $5,661,376.24),
+`sd.lawrence.delinquent_taxes` (408 parcels, $1,013,059.93) and `tn.weakley.delinquent_taxes`
+(498 receipts, $192,877.50).
+
+| County | What it posts | Why not |
+|---|---|---|
+| Johnston NC | Delinquent tax file as of December 1, 2026 (`/files/taxoffice/`) | robots.txt disallows `/files/` |
+| Cumberland NC | Delinquent tax page | robots.txt names ClaudeBot and disallows `/` |
+| Solano CA | Power-to-sell parcels (PDF) | robots.txt disallows `*.pdf` |
+| Carbon UT | Tax sale notices, 2023 to 2026 | robots.txt disallows `/wp-content/`, where the files are |
+| Ida IA | 2026 publication list on iowatreasurers.org | robots.txt names ClaudeBot and disallows `/` |
+| Muscogee GA (Columbus) | Tax sale list with owner, taxes and opening bid, as a page table | Empty between sales on 2026-12-28; worth another look before a sale |
+| Oconee SC | Sale list | Taken down after the November 9, 2026 sale |
+| Redwood MN | 2026 delinquent list | The file is gone from the county's new site |
+| Marin CA | Power-to-sell notice of 2024 | Two years old; no sale scheduled |
+| Davis UT | Minutes of the May 2026 sale | Results of parcels sold, not a list of debts |
+| Saline KS | Tax foreclosure petition list (120 items, updated November 10, 2026) | The site answers its pages with a bot check ("Just a moment..."), so its terms cannot be read |
+| Buffalo NE | 2026 delinquent tax list | The site's disclaimer prohibits commercial use without the county's written consent |
+| Greene MO | 2026 tax sale delinquent property list | The list says "for research purposes only" and prohibits any use the Collector has not authorized |
+| Pierce WA | Foreclosure parcel list with owners and tax owed | Taken down after each sale; the 2027 list is due by the end of August 2027 |
+| Mayes, Bryan, Beckham OK | June 2026 resale notices on oktaxrolls.com | The resale is over: parcels were redeemed or sold |
+| Flathead MT | Delinquent real estate and personal property tax lists | robots.txt bars `/smbstorage`, the folder both files are in |
+| Glacier MT, Newton GA | Delinquent tax lists | The sites answer 403 to every request, robots.txt included |
+| Knox TN | Tax Sale 25 results and confirming decree (June 2026) | Results of parcels sold, not a list of debts; the next sale's list is published when the court sets a date |
+| Warren OH | Auditor's 2026 delinquent tax list | robots.txt bars ClaudeBot by name from the whole site |
+| Dodge WI | October 2026 in rem petition (48 parcels) | The page answers with a bot check |
+| Arlington VA | Delinquent real estate, business and vehicle tax lists (December 7, 2026) | The site's terms allow downloads "for non commercial, personal use only" |
+| Gloucester VA | Delinquent tax lists as of June 30, 2026 | The host the files are on answers 403 to every request |
+| Carver MN, Pennington MN | Delinquent tax pages | The sites refuse the request |
+| Gooding ID | Pending tax deeds, 3 parcels | The deadline passed on May 18, 2026 |
+| Hawkins TN | Chancery Court delinquent taxes | Only on CitiSen Portal, skipped by the owner |
+| Roane TN, Bonner ID, Clark ID | Tax sale pages | No list posted on 2026-12-28 |
+| Oglala Lakota SD | Delinquent tax list | robots.txt bars ClaudeBot and anthropic-ai from the whole site |
+| Brown SD | Notice of delinquency (December 1, 2026) | Only in a newspaper; none linked from the treasurer's page |

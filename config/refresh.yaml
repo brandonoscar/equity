@@ -31,7 +31,20 @@ may_shrink: []
 # rebuilt or polled until the owner turns them back on. Held 2026-12-28, until the second copy of
 # the lake is made and checked. A refresh started by hand still works.
 held:
-  [ak.juneau.delinquent_business_property_tax, ak.juneau.delinquent_mobile_home_tax,
+  [
+   # Debt and surplus lists loaded once while the hold stands, not on the schedule.
+   ca.orange.delinquent_parcels, co.adams.county_held_tax_liens, co.adams.unredeemed_tax_liens,
+   fl.santa_rosa.tax_deed_surplus, ga.camden.excess_funds, ga.troup.excess_funds,
+   ga.white.excess_funds, in.delaware.tax_sale_history, in.delaware.tax_sale_results_2025,
+   ks.wyandotte.tax_sale_eligible, ky.covington.foreclosure_cases,
+   la.st_bernard.adjudicated_properties, la.terrebonne.adjudicated_properties,
+   ma.fitchburg.water_sewer_liens_2026, ma.holyoke.tax_takings_2025, ma.salem.tax_takings_2026,
+   md.prince_georges.tax_sale_2026, md.wicomico.tax_sale_2026, mo.barry.tax_sale_2026,
+   mo.cass.tax_sale_surplus, mo.cole.tax_sale_surplus_2026, ms.harrison.state_forfeited,
+   ms.pearl_river.tax_sale_2026, nc.lincoln.tax_liens_2025, ne.douglas.county_tax_liens,
+   ne.douglas.tax_lien_auction, oh.hamilton.excess_funds, oh.lucas.foreclosure_excess_funds,
+   pa.schuylkill.repository_parcels, tn.knox.excess_proceeds, tx.ector.excess_proceeds,
+   ak.juneau.delinquent_business_property_tax, ak.juneau.delinquent_mobile_home_tax,
    ak.juneau.delinquent_property_tax, ak.juneau.delinquent_sales_tax,
    ak.ketchikan_gateway.delinquent_sales_tax, ak.kodiak_island.delinquent_property_tax,
    al.coosa.tax_lien_list, al.macon.tax_lien_auction_2026, al.mobile.tax_lien_auction_2021,
