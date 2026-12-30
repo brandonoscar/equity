@@ -3,9 +3,11 @@ run's own settings. config/match_floors.yaml holds per-rule floors that cannot f
 
 from __future__ import annotations
 
+import os
+import pickle
 import tempfile
 import time
-from concurrent.futures import ProcessPoolExecutor
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -56,26 +58,69 @@ def problems(planted: dict[str, Any], got: dict[str, dict[str, Any]]) -> list[st
     return bad
 
 
+class Shared:
+    """Each run's result, worked out once for all of pytest's workers: a fixture alone would match
+    all 85 runs again in every worker. The first worker to ask for a run takes its lock file; the
+    others read what it wrote."""
+
+    def __init__(self, folder: Path, work: Callable[[str], dict[str, Any]]) -> None:
+        folder.mkdir(exist_ok=True)
+        self.folder, self.work = folder, work
+
+    def get(self, run: str, wait: bool = True) -> dict[str, Any] | None:
+        done, lock = self.folder / f"{run}.pickle", self.folder / f"{run}.lock"
+        end = time.monotonic() + 300
+        while not done.exists():
+            try:
+                os.close(os.open(lock, os.O_CREAT | os.O_EXCL))
+            except FileExistsError:
+                if not wait:
+                    return None
+                if time.monotonic() > end:
+                    raise TimeoutError(f"{run}: another worker never finished it") from None
+                time.sleep(0.05)
+                continue
+            try:
+                if not done.exists():
+                    part = done.with_suffix(".part")
+                    part.write_bytes(pickle.dumps(self.work(run)))
+                    part.rename(done)
+            finally:
+                lock.unlink()
+        found: dict[str, Any] = pickle.loads(done.read_bytes())  # noqa: S301 - written just above
+        return found
+
+    def every(self) -> dict[str, dict[str, Any]]:
+        for run in RUNS:  # first the runs nobody has started
+            self.get(run, wait=False)
+        return {run: self.get(run) or {} for run in RUNS}
+
+
 @pytest.fixture(scope="module")
-def results() -> dict[str, dict[str, Any]]:
-    with ProcessPoolExecutor(max_workers=4) as pool:
-        return dict(zip(RUNS, pool.map(_one, RUNS), strict=True))
+def shared(tmp_path_factory: pytest.TempPathFactory) -> Shared:
+    base = tmp_path_factory.getbasetemp()
+    if os.environ.get("PYTEST_XDIST_WORKER"):  # one folder above all the workers' own
+        base = base.parent
+    return Shared(base / "match_runs", _one)
 
 
 @pytest.mark.parametrize("run", RUNS)
-def test_run_gets_its_planted_cases_right(run: str, results: dict[str, dict[str, Any]]) -> None:
-    r = results[run]
+def test_run_gets_its_planted_cases_right(run: str, shared: Shared) -> None:
+    r = shared.get(run)
+    assert r is not None
     assert problems(r["planted"], r["got"]) == [], (run, r["planted"]["debts"])
     limit = yaml.safe_load(FLOORS.read_text())["seconds_per_run"]
     assert r["seconds"] < limit, f"{run} took {r['seconds']:.1f}s, limit {limit}s"
 
 
-def test_no_run_matches_the_creditor_named_as_debtor(results: dict[str, dict[str, Any]]) -> None:
+def test_no_run_matches_the_creditor_named_as_debtor(shared: Shared) -> None:
+    results = shared.every()
     matched = [run for run, r in results.items() if r["got"]["creditor"]["decision"] == "auto"]
     assert matched == []
 
 
-def test_rule_floors_hold_and_cannot_fall(results: dict[str, dict[str, Any]]) -> None:
+def test_rule_floors_hold_and_cannot_fall(shared: Shared) -> None:
+    results = shared.every()
     floors = yaml.safe_load(FLOORS.read_text())["floors"]
     assert set(floors) == {"true_match", "parcel_on_lien", "old_parcel", "joint"}
     for case, f in floors.items():
@@ -84,6 +129,24 @@ def test_rule_floors_hold_and_cannot_fall(results: dict[str, dict[str, Any]]) ->
                     and r["got"][case]["rule"] == f["rule"] for r in results.values())  # fmt: skip
         assert f["runs"] >= set_up, f"{case}: floor {f['runs']} under the {set_up} runs set up"
         assert fired >= f["runs"], f"{case}: {f['rule']} fired in {fired} runs, floor {f['runs']}"
+
+
+def test_a_run_is_worked_out_once_and_a_failure_frees_it(tmp_path: Path) -> None:
+    calls: list[str] = []
+
+    def work(run: str) -> dict[str, Any]:
+        calls.append(run)
+        if len(calls) == 1:
+            raise RuntimeError("broke")
+        return {"n": len(calls)}
+
+    a, b = Shared(tmp_path / "s", work), Shared(tmp_path / "s", work)
+    with pytest.raises(RuntimeError, match="broke"):
+        a.get("ZZ")
+    assert a.get("ZZ") == b.get("ZZ") == {"n": 2}
+    assert calls == ["ZZ", "ZZ"]
+    (tmp_path / "s" / "YY.lock").touch()  # another worker has it
+    assert a.get("YY", wait=False) is None
 
 
 def test_every_run_is_tested() -> None:
