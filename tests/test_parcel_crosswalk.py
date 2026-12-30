@@ -277,3 +277,71 @@ def test_one_number_printed_two_ways_is_not_a_collision(tmp_path: Path) -> None:
     )
     assert got["roll_numbers_from_two_printed"] == 0
     assert got["one_to_one"]
+
+
+# --- two different numbers that read the same once their separators are dropped --------------
+# '1-23' and '12-3' are two parcels; dropping the dash makes both '123'. One number printed with
+# and without separators ('25-0000-0077-0000' and '25000000770000') stays one number.
+
+KEEP_ALNUM = {**JEFFERSON, "steps": [{"keep_alnum": True}, {"drop_left": 2}]}
+
+
+def test_check_counts_1_23_and_12_3_as_a_collision(tmp_path: Path) -> None:
+    lake = _lake(tmp_path)
+    _write(
+        lake,
+        "zz.test.tax_sale_bills",
+        "instrument_parcel",
+        [
+            {"instrument_uid": "ia", "parcel_uid": "21111-2500-0100770000"},
+            {"instrument_uid": "ib", "parcel_uid": "21111-25000-100770000"},
+            *[
+                {"instrument_uid": f"i{k}", "parcel_uid": f"21111-25{k:04d}00770000"}
+                for k in range(2, 40)
+            ],
+        ],
+    )
+    got = pc.check(
+        duckdb.connect(),
+        lake,
+        "zz.test.tax_sale_bills",
+        ["zz.test.parcels"],
+        "21111",
+        KEEP_ALNUM["steps"],
+    )
+    assert got["roll_numbers_from_two_printed"] == 1
+    assert not got["one_to_one"]
+    assert not got["accepted"]
+
+
+def test_the_matcher_puts_neither_1_23_nor_12_3_on_the_parcel_123() -> None:
+    con = duckdb.connect()
+    _matcher_views(
+        con,
+        [
+            ("ia", "21111-2599-9900990000"),  # 25 + 99 + 9900990000 ...
+            ("ib", "21111-25999-900990000"),  # ... and 25 + 999 + 900990000: two parcels
+            ("ic", "21111-25-999Z00990000"),  # alone on its roll number: still joins
+        ],
+    )
+    con.execute(pc.d_lot_sql([KEEP_ALNUM]))
+    assert _joined(con) == [("ic", "21111-999Z00990000")]
+
+
+def test_the_matcher_still_joins_one_number_printed_two_ways() -> None:
+    con = duckdb.connect()
+    _matcher_views(con, [("ia", "21111-25999900990000"), ("ib", "21111-25-9999-0099-0000")])
+    con.execute(pc.d_lot_sql([KEEP_ALNUM]))
+    assert _joined(con) == [("ia", "21111-999900990000"), ("ib", "21111-999900990000")]
+
+
+@pytest.mark.parametrize(("a", "b", "alike"), [
+    ("1-23", "12-3", False),
+    ("1-23", "123", True),
+    ("1--23", "1-23", True),
+    ("25-0000-0077", "2500000077", True),
+    ("1-23", "1-24", False),
+    ("01-23", "1-23", False),
+])  # fmt: skip
+def test_printed_alike(a: str, b: str, alike: bool) -> None:
+    assert pc.printed_alike(a, b) is alike

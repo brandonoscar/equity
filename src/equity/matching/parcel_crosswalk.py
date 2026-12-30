@@ -8,7 +8,9 @@ debt lists, step by step, so it can be joined to the roll. A rule is one entry i
 taking the entry out takes the rule out.
 
 The rewritten number is added beside the one the list printed (UNION), so a rule never hides a
-match the printed number already makes.
+match the printed number already makes. A rewritten number that two different printed numbers
+of the rule's lists reach (see `printed_alike`: '1-23' and '12-3' both become '123') is dropped
+in the matcher too, so neither debt lands on a parcel that may be the other one's.
 
 Before a rule goes in, `check` must show:
   one-to-one  no two different printed numbers of the list become one roll number, and
@@ -97,6 +99,43 @@ def _lit(text: str) -> str:
     return "'" + text.replace("'", "''") + "'"
 
 
+def _groups(number: str) -> list[str]:
+    return [g for g in re.split(r"[^0-9A-Z]+", number.upper()) if g]
+
+
+def printed_alike(a: str, b: str) -> bool:
+    """Whether two printed numbers can be one parcel: the same letters and digits, and either
+    one prints no separators or both put them in the same places ('25-0000-0077' and
+    '2500000077' can; '1-23' and '12-3' are two parcels; '1--23' and '1-23' are one)."""
+    ga, gb = _groups(a), _groups(b)
+    if "".join(ga) != "".join(gb):
+        return False
+    return len(ga) == 1 or len(gb) == 1 or [len(g) for g in ga] == [len(g) for g in gb]
+
+
+def _sql_alnum(col: str) -> str:
+    return f"regexp_replace(upper({col}), '[^0-9A-Z]', '', 'g')"
+
+
+def _sql_layout(col: str) -> str:
+    """The lengths of a printed number's groups ('1-23' -> '1,2'), NULL when it prints none."""
+    groups = f"list_filter(string_split_regex(upper({col}), '[^0-9A-Z]+'), lambda g: g <> '')"
+    return (
+        f"CASE WHEN len({groups}) > 1 THEN "
+        f"array_to_string(list_transform({groups}, lambda g: length(g)::VARCHAR), ',') END"
+    )
+
+
+def _sql_ambiguous(key: str, alnum: str, layout: str) -> str:
+    """Over rows grouped by key: true where two of them cannot be one printed number
+    (printed_alike, in SQL: more than one alnum, or more than one non-NULL layout)."""
+    w = f"OVER (PARTITION BY {key})"
+    return (
+        f"(min({alnum}) {w} <> max({alnum}) {w} "
+        f"OR coalesce(min({layout}) {w} <> max({layout}) {w}, false))"
+    )
+
+
 def sql_rewrite(col: str, steps: Sequence[Step]) -> str:
     """The same steps as a DuckDB expression over col (the number without '<fips>-')."""
     expr = col
@@ -153,11 +192,16 @@ def d_lot_sql(rules: Iterable[Mapping[str, Any]] | None = None) -> str:
         fips = rule["county"]
         sources = ", ".join(_lit(s) for s in rule["sources"])
         number = f"substr(l.parcel_uid, {len(fips) + 2})"
-        parts.append(
+        rows = (
             f"SELECT l.instrument_uid, {_lit(fips + '-')} || "  # noqa: S608 - repo config
-            f"{sql_rewrite(number, rule['steps'])} "
+            f"{sql_rewrite(number, rule['steps'])} AS rw, {_sql_alnum(number)} AS a, "
+            f"{_sql_layout(number)} AS g "
             f"FROM d_lot_raw l JOIN d_inst i ON i.instrument_uid = l.instrument_uid "
             f"WHERE starts_with(l.parcel_uid, {_lit(fips + '-')}) AND i.source_id IN ({sources})"
+        )
+        parts.append(
+            f"SELECT instrument_uid, rw FROM (SELECT instrument_uid, rw, "  # noqa: S608
+            f"{_sql_ambiguous('rw', 'a', 'g')} AS ambiguous FROM ({rows})) WHERE NOT ambiguous"
         )
     return "CREATE OR REPLACE TEMP VIEW d_lot AS " + " UNION ".join(parts)
 
@@ -257,12 +301,13 @@ def check(
     new = con.execute("""SELECT count(DISTINCT printed) FROM _lot
         WHERE printed NOT IN (SELECT parcel_uid FROM _roll)
           AND rewritten IN (SELECT parcel_uid FROM _roll)""").fetchall()[0][0]
-    # One number printed two ways ('NNNNN-NNNN---NNN' and 'NNNNN-NNNN-NNN') is not a collision;
-    # two different numbers (once separators are dropped) on one roll number are.
-    many = con.execute("""SELECT count(*) FROM (SELECT rewritten FROM _lot
-        WHERE rewritten IN (SELECT parcel_uid FROM _roll)
-        GROUP BY 1 HAVING count(DISTINCT regexp_replace(upper(printed), '[^0-9A-Z]', '', 'g')) > 1)
-        """).fetchall()[0][0]
+    # One number printed two ways ('NNNNN-NNNN---NNN' and 'NNNNN-NNNNNNN') is not a collision;
+    # two numbers that printed_alike tells apart ('1-23' and '12-3') on one roll number are.
+    number = f"substr(printed, {len(fips) + 2})"
+    many = con.execute(f"""SELECT count(DISTINCT rewritten) FROM (SELECT rewritten,
+            {_sql_ambiguous("rewritten", _sql_alnum(number), _sql_layout(number))} AS ambiguous
+        FROM _lot WHERE rewritten IN (SELECT parcel_uid FROM _roll)) WHERE ambiguous
+        """).fetchall()[0][0]  # noqa: S608 - repo config
     out: dict[str, Any] = {
         "source": source,
         "county": fips,
