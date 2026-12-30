@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any
 
 import duckdb
 import pytest
@@ -220,3 +221,43 @@ def test_every_schema_event_and_filing_kind_has_a_reason() -> None:
     lien_life = {"docketed", "certified_copy", "abstract", "certificate", "transcript",
                  "foreign_registration"}  # fmt: skip
     assert filings - lien_life == set(claim_events.FILING_REASONS)
+
+
+def test_status_marks_keep_their_reason(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A lien list's status mark (equity.debt_status): paid releases the lien; dismissed and
+    written off are statements that end nothing until the owner's setting closes them."""
+    import yaml
+
+    from equity import debt_status
+
+    lake = tmp_path / "lake"
+    con = duckdb.connect()
+    marks = [("l1", " (satisfied)"), ("l2", " (dismissed)"), ("l3", " (written off)"),
+             ("l4", "")]  # fmt: skip
+    vals = ", ".join(f"('{u}', 'r{u}', 'xx.test.liens', 'JUDGMENT_LIEN', 'OATH judgment{m}')"
+                     for u, m in marks)  # fmt: skip
+    _write(con, lake, "xx.test.liens", "instrument",
+           f"SELECT * FROM (VALUES {vals}) t(instrument_uid, row_id, source_id, doc_type, "
+           "doc_type_raw)")  # fmt: skip
+
+    def run() -> dict[str, tuple[Any, ...]]:
+        nonlocal con
+        con = duckdb.connect()  # build makes its views once per connection
+        claim_events.build(con, lake, ["xx.test.liens"])
+        claim_events.endings(con)
+        return {r[0]: r[1:] for r in con.execute(
+            "SELECT uid, ended, ended_by FROM claim_event_ending").fetchall()}  # fmt: skip
+
+    got = run()
+    assert got == {"l1": (True, "satisfied"), "l2": (False, None), "l3": (False, None)}
+    assert sorted(con.execute("SELECT uid, kind FROM claim_event").fetchall()) == [
+        ("l1", "released")]  # fmt: skip
+    assert sorted(con.execute("SELECT uid, reason FROM claim_event_statement").fetchall()) == [
+        ("l1", "satisfied"), ("l2", "dismissed"), ("l3", "written_off")]  # fmt: skip
+    data = yaml.safe_load(debt_status.CONFIG.read_text())
+    data["dismissed_is_closed"] = True
+    config = tmp_path / "debt_status.yaml"
+    config.write_text(yaml.safe_dump(data))
+    monkeypatch.setattr(debt_status, "CONFIG", config)
+    got = run()
+    assert got["l2"] == (True, "dismissed") and got["l3"] == (False, None)

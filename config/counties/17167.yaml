@@ -1,0 +1,30 @@
+source_id: il.sangamon.parcels
+state: IL
+# Sangamon County IL parcels (SanGIS 'SangamonCountyEPL_TylerView' MapServer layer 1, the county's
+# public ArcGIS Server; 104,868 rows on 2026-12-13): owner names, owner mailing address,
+# property address in parts, land use, class and zoning. OW_ADDR2 holds the owner's
+# 'CITY ST ZIP-4' on sampled rows (OW_CITYNAME, OW_STATECODE and OW_ZIP1 are empty), so it is
+# read as one city/state/ZIP string. No values, tax year or deed fields on this layer.
+layer_url: https://sangis.co.sangamon.il.us/server/rest/services/SangamonCountyEPL_TylerView/MapServer/1
+order_by: ESRI_OID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "167"}
+fields:
+  parcel_id: PIN         # '22310376017'
+  owner1: OW_OWN1
+  owner2: OW_OWN2
+  mail_line1: OW_ADDR1
+  mail_city_state_zip: OW_ADDR2
+  situs_line1: {join: [PR_ADRNO, PR_ADRPRE, PR_ADRDIR, PR_ADRSTR, PR_ADRSUF]}
+  situs_city: PR_CITYNAME
+  situs_zip: PR_ZIP1
+  land_use_code: PR_LUC
+  zoning: PR_ZONING
+value_basis: "no values in the layer"
+terms:
+  url: https://sangis.co.sangamon.il.us/server/rest/services/SangamonCountyEPL_TylerView/MapServer
+  summary: "Sangamon County, Illinois (SanGIS) public ArcGIS Server map service, free, no login, token or fee; copyrightText, description and license text are empty (read 2026-12-13), no use restriction found. sangis.co.sangamon.il.us/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-13
+  robots_checked_on: 2026-12-13
+  cost_model: free

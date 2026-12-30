@@ -13,8 +13,14 @@ exact decimal arithmetic, no AI, no pricing: what to bid stays the buyer's call.
         --proof "recorded as instrument 2027-000123" [--on 2027-01-10]
     uv run python -m equity.deal_ledger tasks [--claim <claim_uid>] [--open]
 
-The ledger is data/derived/deal_ledger.jsonl (git-ignored, like the contact log: claims name
-people). One JSON line per entry, never edited or removed by this tool:
+Since piece 14 there is one ledger: entries are written into equity.ledger's
+data/derived/ledger/ledger.jsonl (git-ignored, like the contact log: claims name people), each
+entry verbatim under the line's deal_entry, beside the ledger fields that let its metrics
+count it (paid is a purchase, spent a cost, collected a receipt). An older
+data/derived/deal_ledger.jsonl is copied in, once, and checked for equal totals with
+`uv run python -m equity.ledger merge-deal-ledger`; it is never changed. Read here, the ledger
+shows its entries of these kinds only, entered by either tool. Each entry, never edited or
+removed by this tool:
 
   id         the first 12 hex digits of the SHA-256 of the entry's other fields
   at         UTC time the entry was written
@@ -61,19 +67,20 @@ from typing import Any
 
 import duckdb
 
+from equity import ledger as one_ledger
 from equity.matching.resolve import DERIVED
 
-LEDGER = DERIVED / "deal_ledger.jsonl"
+LEDGER = one_ledger.LEDGER_DIR / one_ledger.EVENTS_FILE  # the one ledger
+OLD_LEDGER = DERIVED / "deal_ledger.jsonl"  # before piece 14; copied in by merge-deal-ledger
 KINDS = ("paid", "spent", "collected", "task", "done", "void")
 MONEY = ("paid", "spent", "collected")
 CENT = Decimal("0.01")
 
 
 def read(path: Path = LEDGER) -> list[dict[str, Any]]:
-    """Every ledger entry, oldest first."""
-    if not path.exists():
-        return []
-    return [json.loads(x) for x in path.read_text().splitlines() if x.strip()]
+    """Every entry of the ledger as this tool reads it, oldest first
+    (equity.ledger.deal_entries)."""
+    return one_ledger.deal_entries(one_ledger.read_jsonl(path))
 
 
 def _amount(text: str) -> str:
@@ -149,9 +156,8 @@ def add(claim_uid: str, kind: str, amount: str | None = None, *, on: str | None 
         row["amount"] = _amount(amount)
         row["on"] = dt.date.fromisoformat(on).isoformat() if on else at.date().isoformat()
     row["id"] = hashlib.sha256(json.dumps(row, sort_keys=True).encode()).hexdigest()[:12]
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a") as f:
-        f.write(json.dumps(row, sort_keys=True) + "\n")
+    events = one_ledger.read_jsonl(path)
+    one_ledger._append(path, [one_ledger.deal_event(row, events)])
     return row
 
 
