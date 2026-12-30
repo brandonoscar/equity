@@ -364,7 +364,7 @@ codes:
   "RATIFICATION OF SUBDIVISION": {name: "RATIFICATION OF SUBDIVISION", doc_type: OTHER, grantors: other, grantees: other}
   "REAL ESTATE CONTRACT": {name: "REAL ESTATE CONTRACT", doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
   "RECISSION OF GREENBELT WITHDRAWAL - APPLICATION": {name: "RECISSION OF GREENBELT WITHDRAWAL - APPLICATION", doc_type: OTHER, grantors: other, grantees: other}
-  "RECISSION OF NOTICE OF DEFAULT": {name: "RECISSION OF NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
+  "RECISSION OF NOTICE OF DEFAULT": {name: "RECISSION OF NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
   "RECISSION OF PROTECTIVE CONVENANTS": {name: "RECISSION OF PROTECTIVE CONVENANTS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "RECISSION OF TRUSTEES DEED": {name: "RECISSION OF TRUSTEES DEED", doc_type: OTHER, grantors: other, grantees: other}
   "RECISSION": {name: "RECISSION", doc_type: OTHER, grantors: other, grantees: other}

@@ -5,7 +5,7 @@
 #
 # Drafted on 2026-12-22 from the 85 document types seen in names starting A, M, S and W in
 # 2017, 2021 and 2025 (the archive publishes no type list; a type not seen yet loads as OTHER with an
-# unknown_doc_code issue). Mapped by hand: AFFIDAVIT 1, ASSIGNMENT 1, ASSIGNMENT_OF_RENTS 1, COURT_ORDER 1, DEED 5, DEED_OF_TRUST 1, EASEMENT 1, HOMESTEAD_DECLARATION 1, JUDGMENT_LIEN 1, LEASE 1, LIS_PENDENS 1, MODIFICATION 1, MORTGAGE 1, NOTICE_OF_SALE 1, OTHER 52, PARTIAL_RELEASE 2, RELEASE 7, RESTRICTIVE_COVENANT 1, SUBORDINATION 2, SUBSTITUTE_TRUSTEE 2, TRANSFER_ON_DEATH_DEED 1.
+# unknown_doc_code issue). Mapped by hand: AFFIDAVIT 1, ASSIGNMENT 1, ASSIGNMENT_OF_RENTS 1, COURT_ORDER 1, DEED 5, DEED_OF_TRUST 1, EASEMENT 1, HOMESTEAD_DECLARATION 1, JUDGMENT_LIEN 1, LEASE 1, LIS_PENDENS 1, MODIFICATION 1, MORTGAGE 1, NOTICE_OF_SALE 2, OTHER 51, PARTIAL_RELEASE 2, RELEASE 7, RESTRICTIVE_COVENANT 1, SUBORDINATION 2, SUBSTITUTE_TRUSTEE 2, TRANSFER_ON_DEATH_DEED 1.
 #
 # TODO(Brandon): confirm every mapping. In particular:
 #  - party roles come from the index's own party labels (party_roles; a code's parties: map
@@ -141,7 +141,7 @@ codes:
   "Notice Of Intent To Decl. Forf.": {name: "Notice Of Intent To Decl. Forf.", doc_type: OTHER, grantors: other, grantees: other}
   "Notice Of Intent To Forf.": {name: "Notice Of Intent To Forf.", doc_type: OTHER, grantors: other, grantees: other}
   "Notice Of Trustees Sale": {name: "Notice Of Trustees Sale", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
-  "Notice of Trustees Sale Commercial Loan": {name: "Notice of Trustees Sale Commercial Loan", doc_type: OTHER, grantors: other, grantees: other}
+  "Notice of Trustees Sale Commercial Loan": {name: "Notice of Trustees Sale Commercial Loan", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "Option": {name: "Option", doc_type: OTHER, grantors: other, grantees: other}
   "Order": {name: "Order", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "Partial Reconveyance": {name: "Partial Reconveyance", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases}

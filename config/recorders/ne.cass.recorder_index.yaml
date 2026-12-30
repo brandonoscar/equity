@@ -364,7 +364,7 @@ codes:
   "NOTDA": {name: "NOTICE OF DEFAULT/AMENDED", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "NOTDC": {name: "NOTICE OF DEFAULT-CORRECTIVE", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "NOTDEF": {name: "NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
-  "NOTDFS": {name: "NOTICE DEF & FORECLOSURE SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTDFS": {name: "NOTICE DEF & FORECLOSURE SALE", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "NOTDR": {name: "NOTICE OF DEFAULT-REFILE", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "NOTDRR": {name: "NOTICE OF DEFAULT-RERECORD", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "NOTFOR": {name: "NOTICE OF FORECLOSURE SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
