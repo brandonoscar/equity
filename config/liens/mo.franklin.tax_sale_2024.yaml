@@ -28,7 +28,7 @@ parties:
 parcel: {kind: pin, field: TPARCEL, county_fips: "29071"}
 terms:
   url: https://www.arcgis.com/home/item.html?id=c3a4e927931e48219e3b208d51149264
-  summary: "Franklin County (MO) GIS (item owner rjbailey_FCMO), public hosted feature service, no login, token or fee. Item licenseInfo and accessInformation are empty and none of the owner's items states a restriction (read 2026-12-28). services7.arcgis.com/robots.txt answers HTTP 403 for every non-service path (RFC 9309: 4xx = no rules, allowed)."
+  summary: "Franklin County (MO) GIS, public hosted feature service, no login, token or fee. Item licenseInfo and accessInformation are empty and none of the owner's items states a restriction (read 2026-12-28). services7.arcgis.com/robots.txt answers HTTP 403 for every non-service path (RFC 9309: 4xx = no rules, allowed)."
   checked_on: 2026-12-28
   robots_checked_on: 2026-12-28
   cost_model: free

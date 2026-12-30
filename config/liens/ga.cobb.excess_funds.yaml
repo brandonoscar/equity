@@ -27,7 +27,7 @@ surplus: {sale_type: tax_deed, holder: county, held_on: sale_date}
 parties:
   - {role: other, name: owner}
   - {role: other, const: Cobb County Tax Commissioner, person_names: false}
-parcel: {kind: pin, field: parcel_id, county_fips: "13067"}
+parcel: {kind: pin, field: parcel_id, strip: "-", county_fips: "13067"}   # ga.cobb.parcels PARID, '20001504160'
 extra_pii: [purchaser]
 terms:
   url: https://www.cobbtax.gov/property/delinquent_taxes/index.php

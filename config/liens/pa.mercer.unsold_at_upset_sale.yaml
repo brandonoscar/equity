@@ -32,6 +32,8 @@ amount: claim_balance
 parties:
   - {role: debtor, name: owner}
   - {role: creditor, const: Mercer County Tax Claim Bureau, person_names: false}
+# A number with a dot ('01124055.00001') names an account on the lot, not the lot: the county's
+# roll has only the number before the dot, so these rows join no owner.
 parcel: {kind: pin, field: map_number, strip: " ", county_fips: "42085"}
 extra_pii: [property_description]
 terms:

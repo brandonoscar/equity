@@ -8,8 +8,9 @@ county_fips: "27171"
 # (NOPAR). Loaded as DEED instruments (grantor = seller, grantee = buyer) on
 # 27171-<PARID> (= mn.statewide.parcels county_pin, '101011005020'). The price is PRICE as
 # published (ADJPRICE is the county's adjustment and is not loaded).
-# INSTRTYP: WD 48k, LD, TD, CD, QC, PR, PD, SW, OT, OD, QD, C4, D2. TODO(Brandon): confirm the
-# codes (the layer does not define them); all are loaded as DEED with the code kept.
+# INSTRTYP: WD 48k, LD, TD, CD (contract for deed, 1,180), QC, PR, PD, SW, OT, OD, QD, C4, D2.
+# TODO(Brandon): confirm the codes (the layer does not define them); all but CD are loaded as
+# DEED with the code kept.
 api: arcgis
 layer_url: https://services2.arcgis.com/CiQCvRGImIxsaFnM/arcgis/rest/services/Sales_Most_Recent/FeatureServer/0
 order_by: [OBJECTID]
@@ -18,7 +19,7 @@ date_field: SALEDT
 partition: oid
 oid_window: 10000
 uid: [ECRV, PARID, SALEDT]
-doc_type: DEED
+doc_type: {field: INSTRTYP, map: {CD: LAND_CONTRACT}, default: DEED}   # CD: contract for deed
 doc_type_raw: {field: INSTRTYP}
 consideration: PRICE
 # what the source says about the sale, as instrument_fact rows (V0048)

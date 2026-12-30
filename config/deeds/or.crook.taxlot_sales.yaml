@@ -8,8 +8,8 @@ county_fips: "41013"
 # accounts, a row each). Loaded as DEED instruments (grantor = GRANTOR_NAME, grantee =
 # GRANTEE_NAME; a grantee is filled on 19,507 rows, a grantor on 34,997); the placeholder
 # 'UNDETERMINED GRANTOR NAME' (6,396 rows, mostly older sales) is not a party. ACCOUNT is the
-# assessor account, the parcel id of or.crook.parcels (on the county-parcels branch, not yet on
-# this one, so the source is not wired into a run).
+# assessor account, the parcel id of or.crook.parcels; the source is not wired
+# into a run yet.
 api: arcgis
 layer_url: https://gis.crookcountyor.gov/server/rest/services/OpenData/TaxlotandTables/MapServer/6
 order_by: [OBJECTID]

@@ -17,7 +17,19 @@ date_field: RecordedDate
 partition: oid
 oid_window: 10000
 uid: [SaleNumber, ParcelNumber]
-doc_type: DEED
+doc_type:   # what is not a deed is not read as one (16 types on 2026-12-30, 334 land contracts)
+  field: DocumentType
+  map:
+    WARRANTY DEED: DEED
+    QUIT CLAIM DEED: DEED
+    PERSONAL REPRESENTATIVE'S DEED: DEED
+    TRUSTEE'S DEED: DEED
+    CONDOMINIUMDEED: DEED
+    FORECLOSURE - JUDGMENT/SHERIFF'S DEED: DEED
+    WISCONSIN DEPARTMENT OF TRANSPORTATION (WDOT) - WARRANTY DEED: DEED
+    WISCONSIN DEPARTMENT OF TRANSPORTATION (WDOT) - PERSONAL REPRESENTATIVE'S DEED: DEED
+    LAND CONTRACT: LAND_CONTRACT
+  default: OTHER
 doc_type_raw: {field: DocumentType}
 consideration: SalePriceNumber
 parties:

@@ -42,7 +42,11 @@ amount: [due_1, due_2, due_3, due_4, due_5, due_6]
 parties:
   - {role: debtor, name: [owner, second_owner]}
   - {role: creditor, const: County of Sibley, person_names: false}
-parcel: {kind: pin, field: parcel_number, county_fips: "27143"}
+parcel:   # = mn.sibley.parcels PID, '08.0101.000'
+  kind: pin
+  field: parcel_number
+  county_fips: "27143"
+  rewrite: {pattern: '^([0-9]{2})-([0-9]{4})-([0-9]{3})$', replace: '\1.\2.\3'}
 extra_pii: [owner, second_owner]
 terms:
   url: https://sibleycounty.gov/DocumentCenter/View/3534/2026-Delinquent-Tax-List

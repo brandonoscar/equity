@@ -46,7 +46,7 @@
    "distributee": "TESTOWNER 9777E4",
    "overbid": "$40,671.35",
    "owner": "TESTOWNER 5B70E0",
-   "parcel": "03.8d.1.562Overbid Amount:$40,671.35",
+   "parcel": "03.8d.1.562",
    "parcel_line": "03.8d.1.562Overbid Amount:$40,671.35",
    "sale_date": "2022-06-14"
   },
@@ -96,7 +96,7 @@
    "distributee": "TESTOWNER 755D91",
    "overbid": "$145,149.93",
    "owner": "TESTOWNER ACDD36",
-   "parcel": "12.12a.2.40Overbid Amount:$145,149.93",
+   "parcel": "12.12a.2.40",
    "parcel_line": "12.12a.2.40Overbid Amount:$145,149.93",
    "sale_date": "2022-09-12"
   },

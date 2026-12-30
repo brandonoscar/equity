@@ -15,7 +15,10 @@ date_field: SaleDate
 partition: oid                 # object ids run about 36,474,940 to 36,493,196
 oid_window: 10000
 uid: [PIN, SaleDate, SaleType, SaleAmount]
-doc_type: DEED
+doc_type:   # a contract for deed leaves the seller the owner
+  field: SaleType
+  map: {CD - CONTRACT FOR DEED: LAND_CONTRACT, PA - POWER OF ATTORNEY: OTHER, AF- ASSIGNMENT OF FORECLOSURE: OTHER, N/A: OTHER}
+  default: DEED
 doc_type_raw: {field: SaleType}
 consideration: SaleAmount
 parties:

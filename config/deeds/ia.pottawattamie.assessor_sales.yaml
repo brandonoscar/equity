@@ -17,7 +17,7 @@ date_field: SLSDATE
 partition: oid                 # object ids run 2 to about 224,000, sparse
 oid_window: 20000
 uid: [SaleID, GISNUM]
-doc_type: DEED
+doc_type: {field: SLSTYP, map: {DEED: DEED}, default: OTHER}   # every row reads Deed on 2026-12-30
 doc_type_raw: {field: SLSTYP}
 consideration: SLSAMT
 # what the source says about the sale, as instrument_fact rows (V0048)

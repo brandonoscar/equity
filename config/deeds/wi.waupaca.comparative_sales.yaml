@@ -18,7 +18,20 @@ partition: oid
 oid_window: 10000
 single_store: true             # a sale can come back in another partition: count it once
 uid: [DocumentNumber, PAR_NUM]
-doc_type: DEED
+doc_type:   # what is not a deed is not read as one (31 types on 2026-12-30, 1,420 land contracts)
+  field: InstrumentTypeName
+  map:
+    WARRANTY DEED: DEED
+    QUIT CLAIM DEED: DEED
+    TRUSTEE'S DEED: DEED
+    PERSONAL REP DEED: DEED
+    CONDO DEED: DEED
+    SHERIFF'S DEED: DEED
+    DEED: DEED
+    GUARDIAN'S DEED: DEED
+    SPECIAL ADMIN DEED: DEED
+    LAND CONTRACT: LAND_CONTRACT
+  default: OTHER
 doc_type_raw: {field: InstrumentTypeName}
 consideration: ConsiderationAmount
 parties: []   # no names in the table

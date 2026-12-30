@@ -382,7 +382,9 @@ Config keys:
   report_sections     xlsx: true: a report printed with a title above the header, municipality
                       headings between groups and a totals block after the rows: rows after
                       the first cell reading `Year` beside `Certificates` (the totals) are
-                      dropped (with fill_down and skip_rows for the groups themselves)
+                      dropped (with fill_down and skip_rows for the groups themselves: the
+                      first fill_down field starts a group, so an owner left blank on a new
+                      parcel stays blank)
   positive_amount     file apis: true drops rows whose amount is blank or zero (a list that
                       keeps paid-off parcels at 0.00)
   as_of               file apis: {field, after}: a list with no per-row date. The first date
@@ -564,7 +566,7 @@ Config keys:
                          prefix (optional {field, map}: map[the row's field] is put before
                          the id, e.g. a report that prints '0011-00000' under the heading
                          'City Of Baraboo' for the layer's '206-0011-00000'; a row whose
-                         field is not in the map keeps the id as printed)}
+                         field is not in the map names no lot)}
   county_fips         jurisdiction when no parcel names a county (5 digits)
   county_name_field   optional field holding the county name (mapped to FIPS in `state`)
   county_aliases      optional {name in the data: county name}, e.g. {DADE: MIAMI-DADE}
@@ -2798,7 +2800,10 @@ class LienAdapter(Adapter):
                     section = cells[0]
                     continue
                 out[str(section_field)] = section
-            for f in cfg.get("fill_down") or ():
+            fills = cfg.get("fill_down") or ()
+            if cfg.get("report_sections") and fills and row.get(fills[0]):
+                above = {}  # a new group: a blank cell in it is blank, not the last group's
+            for f in fills:
                 out[f] = row.get(f) or above.get(f, "")
                 above[f] = out[f]
             if note:
@@ -3269,9 +3274,11 @@ class LienAdapter(Adapter):
                     pin = re.sub(str(rw["pattern"]), str(rw["replace"]), pin, count=1) or None
             if pin and spec.get("prefix"):  # {field, map}: a code looked up from a column
                 pre = spec["prefix"]
-                pin = str(pre["map"].get(_text(row.get(pre["field"])) or "", "")) + pin
+                code = pre["map"].get(_text(row.get(pre["field"])) or "")
+                if code is None:
+                    return None, None  # without its municipality the number names no lot
+                pin = str(code) + pin
             if pin is None or not pin.strip("0-. "):  # blank or a zeros placeholder
-                return None, None
                 return None, None
             # A statewide list names each row's county instead (county_name_field).
             county = spec.get("county_fips") or self._county(row)

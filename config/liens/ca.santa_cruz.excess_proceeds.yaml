@@ -28,7 +28,11 @@ surplus: {sale_type: tax_deed, holder: county}
 parties:
   - {role: other, name: assessee}
   - {role: other, const: Santa Cruz County Treasurer-Tax Collector, person_names: false}
-parcel: {kind: pin, field: parcel, county_fips: "06087"}
+parcel:   # = ca.santacruz.parcels APN, '001-141-35'
+  kind: pin
+  field: parcel
+  county_fips: "06087"
+  rewrite: {pattern: '^([0-9]{3})([0-9]{3})([0-9]{2})$', replace: '\1-\2-\3'}
 extra_pii: [situs]
 terms:
   url: https://www.santacruzcountyca.gov/Home/TermsofUse.aspx

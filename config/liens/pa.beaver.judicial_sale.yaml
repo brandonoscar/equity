@@ -21,7 +21,11 @@ doc_type_raw: Beaver County PA judicial tax sale parcel
 parties:
   - {role: debtor, name: owner}
   - {role: creditor, const: Beaver County Tax Claim Bureau, person_names: false}
-parcel: {kind: pin, field: parcel, county_fips: "42007"}
+parcel:   # = pa.beaver.parcels Parcel_ID, '01-003-0711.000'
+  kind: pin
+  field: parcel
+  county_fips: "42007"
+  rewrite: {pattern: '^([0-9]{2})([0-9]{3})([0-9]{4})([0-9]{3})', replace: '\1-\2-\3.\4'}
 extra_pii: [address, legal_description]
 terms:
   url: https://beavercountypa.gov/departments/assessment-office/tax-claim-overview-cost-schedule
