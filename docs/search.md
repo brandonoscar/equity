@@ -103,6 +103,8 @@ first.
 
 1. **Add the 43 missing sources that hold judgments first.** All 1,184,878 missing judgments are
    in 3.1M names, about 0.4 GB: the index stays the size it is.
+   `docs/judgment_load_plan.md` has the sources, hours, cost and undo (2026-12-30: 62 sources,
+   1,828,430 judgments).
 2. **Then one full index, built on one machine with about 250 GB of disk, exported in slices**:
    one per state and one for the national sources (`us.*`). A session pulls its state and,
    when it needs them, the national lists. A cloud session has about 60 GB of disk, so it cannot
