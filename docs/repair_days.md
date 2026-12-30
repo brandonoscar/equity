@@ -12,15 +12,16 @@ against stored data.** Replacing stored days needs the owner's yes, source by so
     uv run python -m equity.quality.repair_days replace <source> --yes    # stores the ready days
     uv run python -m equity.quality.repair_days undo    <source> <stamp> --yes
 
-The days of each source are in `docs/repair_days.csv` (179 days). `read` can be stopped and started
+The days of each source are in `docs/repair_days.csv` (182 days). `read` can be stopped and started
 again. `replace` saves the old files under `derived/repair_backup/` first, checks the copies,
 touches only days that lose nothing, and deletes nothing. If it stops half way, it prints the
 `undo` command that puts the old files back. A day is left alone when a stored
 document, a name on it or its type would be missing afterwards.
 
 Run `replace` only while no load of that source is running. A machine that still holds an older
-copy of the source must not push it afterwards: it would put the old days back. The search index
-shows the new rows after its next build.
+copy of the source can't put the old days back: its push is refused until it pulls the state. The
+six Oregon sources repaired on 29 December 2026 were stored before that rule, so an older copy of
+those must not be pushed. The search index shows the new rows after its next build.
 
 ## Ready, in this order
 
@@ -29,18 +30,20 @@ One day of each was read end to end on 28 December 2026 and compared with what i
 | Source | Days | Stored now | Reading time | Trial day: stored, then read | Command |
 |---|---|---|---|---|---|
 | Osceola FL recorder | 124 | 65 MB, 1,113 files | 12 to 20 hours | 2020-07-23: 439, then 459 documents and 2,462, then 12,756 names | `read fl.osceola.recorder_index` |
-| Erie NY clerk | 23 | 13 MB, 207 files | 3 to 8 hours | 2019-10-28: 521, then 588 documents | `read ny.erie.clerk_index` |
+| Erie NY clerk | 26 | 13 MB, 207 files for 23 of them | 3 to 8 hours | 2019-10-28: 521, then 588 documents | `read ny.erie.clerk_index` |
 | Westchester NY clerk | 19 | 9 MB, 152 files | 15 minutes | 2017-06-09: 606, then 635 documents | `read ny.westchester.clerk_index` |
 | Modoc CA recorder | 1 | 28 KB, 7 files | 5 minutes | 2023-06-07: 3, then 391 documents | `read ca.modoc.recorder_index` |
 | Sandusky OH liens | 3 | 0.9 MB, 42 files | 1 hour | 2017-10-13: 198, then 233 judgments | `read oh.sandusky.judgment_liens` |
 | Butler OH area 2 court | 2 | 57 KB, 17 files | 10 minutes | 2019-05-28: 1, then 3 judgments | `read oh.butler_area2.county_civil_judgments` |
-| Missoula MT recorder | 7 | 2.5 MB, 49 files | not measured | not read: needs pull request 407 merged first | `read mt.missoula.recorder_index` |
+| Missoula MT recorder | 7 | 2.5 MB, 49 files | not measured | not read yet. The site gives no count, so these days keep a warning | `read mt.missoula.recorder_index` |
 
 Reading times are estimates from the trial days. Every trial day kept all it had.
 
 - **Osceola and Erie** show 1,000 rows of a search and no more. A code that goes over is now asked
   again by the first letter of the party name, then the second, until it is whole. The largest day,
   11,305 rows of one code, came back whole.
+- **Erie** gained three days on 30 December 2026 (2026-06-25, 2026-10-30, 2026-11-19), found by the
+  check of the pilot counties. Their sizes were not measured.
 - **Erie, 2019-10-28** keeps its warning: one deed names one city 1,476 times, and the site shows
   1,000 of those rows.
 - **Modoc** keeps its warning too: the site says it cut the deeds of that day.

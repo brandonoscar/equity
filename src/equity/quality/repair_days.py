@@ -34,6 +34,7 @@ import json
 import re
 import shutil
 import sys
+import uuid
 from collections import Counter
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import asdict, dataclass, field
@@ -47,14 +48,15 @@ from equity.adapters.base import Adapter
 from equity.config import CONFIG_DIR
 from equity.lake_sync import BUNDLE, DEFAULT_URL, Guard, LockedError, Store, download_all
 from equity.privacy import scrub
+from equity.quality.completeness import SHORT_CODES, UNSURE_CODES
 from equity.schema.catalog import FACT_TABLES
 
 ROOT = CONFIG_DIR.parent
 DAYS = ROOT / "docs" / "repair_days.csv"
 STAGE = ROOT / "data" / "repair"
 BACKUP = "derived/repair_backup"
-# Issues that say a day is still not whole.
-SHORT = ("search_capped", "search_rows_missing", "search_too_large", "day_rows_missing")
+# Issues that say a day is still not whole, or that nobody can tell.
+SHORT = frozenset(SHORT_CODES) | frozenset(UNSURE_CODES)
 # Tables of records: losing one of their keys stops a day. The keys of the others (names, roles,
 # links) follow the adapter's and the config's wording, which may have changed since: they are
 # counted and shown.
@@ -412,7 +414,9 @@ def _name_counts(
     store: Store, source_id: str, ready: list[Day], guard: Guard, log: Callable[[str], None]
 ) -> None:
     """The new row counts in the state of a finished source (its marker files, then the bundle).
-    An unfinished one is being loaded: its loader owns the state, and only counts would differ."""
+    An unfinished one is being loaded: its loader owns the state, and only counts would differ.
+    Each day is named as another fetch of it (equity.lake.mark_part), so that a machine with the
+    days as they were is told to pull the state and can't store its old files over these."""
     state = _state(store, source_id)  # as it is now, not as it was when the days were read
     if "_counts.json" not in state:
         log(f"{source_id}: still loading, so its state is left to its loader")
@@ -420,7 +424,8 @@ def _name_counts(
     markers: dict[str, bytes | Path] = {}
     for d in ready:
         name = f"_parts/{d.part}.json"
-        state[name] = json.dumps({**json.loads(state[name]), "counts": d.after}, sort_keys=True)
+        state[name] = json.dumps({**json.loads(state[name]), "counts": d.after,
+                                  "build": uuid.uuid4().hex}, sort_keys=True)  # fmt: skip
         markers[f"{source_id}/{name}"] = state[name].encode()
     total: Counter[str] = Counter()
     for name, text in state.items():

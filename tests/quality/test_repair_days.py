@@ -11,7 +11,7 @@ import pytest
 
 from equity.adapters.base import Adapter
 from equity.adapters.recorder_platform import ChallengeError
-from equity.lake_sync import BUNDLE, Store
+from equity.lake_sync import BUNDLE, Store, pull_parts, pull_state, push
 from equity.quality import repair_days as r
 from tests.test_lake_sync import FakeBucket
 
@@ -104,8 +104,9 @@ def test_replacing_saves_the_old_files_and_names_the_new_counts(tmp_path: Path) 
         assert (lake.bucket.objects[f"{saved}/{table}/00001.parquet"]
                 == lake.first[f"{SID}/{table}/00001.parquet"])  # fmt: skip
     state = json.loads(lake.bucket.objects[f"{SID}/{BUNDLE}"])
-    assert json.loads(state["_parts/00001.json"]) == {
-        "params": {"day": DAYS[1]}, "counts": {"instrument": 3, "party": 1}}  # fmt: skip
+    marker = json.loads(state["_parts/00001.json"])
+    assert len(marker.pop("build")) == 32  # another fetch of the day than the one before
+    assert marker == {"params": {"day": DAYS[1]}, "counts": {"instrument": 3, "party": 1}}
     assert json.loads(state["_counts.json"]) == {"instrument": 7, "party": 3, "data_issue": 2}
     assert not [c for c in lake.bucket.calls if c[0] == "DELETE"]
     assert lake.replace() == 0  # done once
@@ -124,6 +125,34 @@ def test_undo_puts_every_old_row_back(tmp_path: Path) -> None:
     assert lake.keys("court_case", "00000") == []  # only the new reading had it
     old, new = (json.loads(x[f"{SID}/{BUNDLE}"]) for x in (lake.first, now))
     assert json.loads(new["_counts.json"]) == json.loads(old["_counts.json"])
+
+
+def test_an_older_copy_cannot_put_the_old_days_back(tmp_path: Path) -> None:
+    """A machine that pulled the source before the repair, and has its files, pushes it after."""
+    lake = Lake(tmp_path)
+    here = tmp_path / "older" / "lake"
+    pull_state(lake.store, here, frozenset({SID}))
+    pull_parts(lake.store, here, [SID])
+    lake.read()
+    assert lake.replace() == 3
+    before = lake.source()
+    assert push(lake.store, here).behind == {SID: [f"{i:05d}.json" for i in range(3)]}
+    pull_state(lake.store, here, frozenset({SID}))
+    assert push(lake.store, here).behind == {}
+    now = lake.source()
+    assert {k: now[k] for k in before if k.endswith(".parquet")} == {
+        k: v for k, v in before.items() if k.endswith(".parquet")}  # fmt: skip
+    r.undo(lake.store, SID, STAMP, lake.stage)
+    assert SID in push(lake.store, here).behind  # and the same after an undo
+
+
+@pytest.mark.parametrize("code", ["result_count_mismatch", "day_types_unread", "rows_read_unknown"])
+def test_every_warning_of_a_day_not_read_whole_counts_as_short(tmp_path: Path, code: str) -> None:
+    lake = Lake(tmp_path)
+    lake.site[DAYS[0]] = {"instrument": [f"{DAYS[0]}-{x}" for x in "ab"], "party": ["p1"],
+                          "data_issue": [code]}  # fmt: skip
+    (day,) = lake.read(DAYS[0])
+    assert day.short == [code] and not day.ready
 
 
 def test_a_day_that_would_lose_a_record_or_is_no_better_is_left(tmp_path: Path) -> None:
