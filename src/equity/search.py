@@ -2628,23 +2628,33 @@ def _print_hits(hits: list[Hit]) -> None:
             print("     " + "; ".join(m for m in marks if m))
 
 
+def county_note(con: duckdb.DuckDBPyConnection) -> str:
+    """Which county's index this is (equity.county_index); "" for the shared one."""
+    if not _has(con, "county_index"):
+        return ""
+    from equity.geo import counties
+
+    one = {str(r[0]) for r in con.execute("SELECT DISTINCT fips FROM county_index").fetchall()}
+    named = ", ".join(f"{c.name}, {c.state}" for c in counties() if c.fips5 in one)
+    n = con.execute("SELECT count(*) FROM county_index WHERE held AND "
+                    "(starts_with(note, 'NOT WHOLE') OR starts_with(note, 'an earlier copy'))"
+                    ).fetchone()  # fmt: skip
+    partly = f"; {n[0]} of them not whole or not up to date" if n and n[0] else ""
+    return (f"This index holds only the sources of {named}{partly} (table county_index). What is "
+            "not found here may be elsewhere.") if named else ""  # fmt: skip
+
+
 def coverage_note(con: duckdb.DuckDBPyConnection, name: str, state: str | None,
                   hits: list[Hit], limit: int) -> str:  # fmt: skip
-    """What a name search looked in (equity.search_coverage), for an answer that would else read
-    as "no": one with no hits, or any from the index of a single county (equity.county_index)."""
+    """What a name search with no hits looked in (equity.search_coverage): an empty answer else
+    reads as "no"."""
     from equity import search_coverage as sc
 
-    county = con.execute("SELECT DISTINCT fips FROM county_index").fetchall() if (
-        _has(con, "county_index")) else []  # fmt: skip
-    if hits and not county:
+    if hits:
         return ""
     asked = {"name": name} | ({"state": state.upper()} if state else {})
-    r = sc.report(con, "search", asked, hits, len(hits) == limit)
-    where = ", ".join(sc._county_names()[str(f)] for (f,) in county)
-    alone = (
-        f"This index holds only the sources of {where} (table county_index).\n" if county else ""
-    )
-    return alone + (sc.text(r) if r else "")
+    r = sc.report(con, "search", asked, hits)
+    return sc.text(r) if r else ""
 
 
 def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
@@ -2715,6 +2725,8 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     ap.add_argument("--bench", type=int, metavar="N", help="recall and latency on N names")
     args = ap.parse_args(argv)
     con = connect(args.db, read_only=True)
+    if said := county_note(con):
+        print(said, file=sys.stderr)
     out: Any
     if args.categories or args.category:
         from equity import opportunities

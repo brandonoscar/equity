@@ -842,10 +842,9 @@ SORT_KEYS = (("names", "name_key"), ("name_words", "word"), ("owners", "party_id
              ("listing_numbers", "instrument_uid"), ("role_last_seen", "sos_id"),
              ("judgment_ids", "case_uid"), ("judgment_obligors", "party_id"),
              ("instrument_cases", "instrument_uid"), ("court_land", "subject_id"))  # fmt: skip
-LAKE_TABLES = ("party", "owner_snapshot", "parcel", "parcel_assessment", "address", "instrument",
-               "instrument_party",
-    "instrument_parcel",
-    "instrument_ref", "court_case", "case_party", "judgment", "business",
+LAKE_TABLES = ("party", "owner_snapshot", "parcel", "parcel_geometry", "parcel_assessment",
+               "address", "instrument", "instrument_party", "instrument_parcel",
+               "instrument_ref", "court_case", "case_party", "judgment", "business",
                "business_role")  # fmt: skip
 
 
@@ -1806,6 +1805,7 @@ NEEDED: dict[str, set[str]] = {
                    "principal_amount", "max_secured_amount", "consideration", "superseded_at"},
     "instrument_party": {"source_id", "instrument_uid", "party_id", "role", "superseded_at"},
     "instrument_parcel": {"source_id", "instrument_uid", "parcel_uid", "method", "superseded_at"},
+    "parcel_geometry": {"source_id", "parcel_uid", "acres", "superseded_at"},
     "instrument_ref": {"source_id", "from_uid", "to_uid", "ref_type", "superseded_at"},
     "court_case": {"source_id", "case_uid", "court_id", "case_number_raw", "case_type",
                    "nature_of_suit", "filed_on", "closed_on", "status", "superseded_at"},
