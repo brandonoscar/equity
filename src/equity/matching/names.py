@@ -109,7 +109,8 @@ def vesting_form(raw: str | None) -> str:
         return "unknown"
     if _business(name):
         return "company"
-    if _STORED_ESTATE.search(re.sub(r"\bLIFE\s+EST(ATE)?\b|\bREAL\s+ESTATE\b", " ", name)):
+    text = re.sub(r"\bLIFE\s+EST(ATE)?\b|\bREAL\s+ESTATE\b", " ", (raw or "").upper())
+    if _STORED_ESTATE.search(text):  # the raw string: cleaning takes DECEASED and HEIRS out
         return "estate"
     if _STORED_TRUST.search(name):
         return "trust"
