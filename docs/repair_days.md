@@ -19,7 +19,8 @@ touches only days that lose nothing, and deletes nothing. If it stops half way, 
 or a name, creditor, link or amount on it would be missing afterwards.
 
 `undo` changes nothing when a saved file is missing, or when a day was stored again since. Of two
-repairs of one day, undo the later one first. After an undo the days must be read again.
+repairs of one day, undo the later one first. After an undo the days must be read again. After a
+crash, another machine can undo once the lock has lapsed, at most 3 hours later.
 
 `replace` refuses a source that has not finished loading, for the machine that loads it would put
 the old days back. Run it only while no load of that source is running. A machine that still holds

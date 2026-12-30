@@ -56,6 +56,7 @@ from equity.lake_sync import (
     Guard,
     LockedError,
     Store,
+    _drop_lost_lock,
     download_all,
     part_of,
 )
@@ -266,22 +267,28 @@ def _lost_from_records(
 
     out: dict[str, int] = {}
 
-    def named(folder: Path, table: str, uid: str, who: str) -> set[tuple[str, str]]:
+    def named(folder: Path, table: str, uid: str, who: str) -> dict[tuple[str, str], int]:
+        """{(record, name): in how many roles}: one name can be on both sides of a deed."""
         links, party = rows(folder, table), rows(folder, "party")
         if not links or not party:
-            return set()
-        columns = con.execute(f"DESCRIBE SELECT * FROM {links}").fetchall()  # noqa: S608
-        if who not in {c[0] for c in columns}:
-            return set()
-        return set(con.execute(
-            f"SELECT DISTINCT l.{uid}, p.raw_name FROM {links} l "  # noqa: S608
-            f"JOIN {party} p ON p.party_id = l.{who} WHERE p.raw_name IS NOT NULL"
-        ).fetchall())  # fmt: skip
+            return {}
+        columns = {c[0] for c in con.execute(f"DESCRIBE SELECT * FROM {links}").fetchall()}  # noqa: S608
+        if who not in columns:
+            return {}
+        roles = "count(DISTINCT coalesce(l.role, ''))" if "role" in columns else "1"
+        found = con.execute(
+            f"SELECT l.{uid}, p.raw_name, {roles} FROM {links} l "  # noqa: S608
+            f"JOIN {party} p ON p.party_id = l.{who} WHERE p.raw_name IS NOT NULL GROUP BY ALL"
+        ).fetchall()
+        return {(u, name): int(n) for u, name, n in found}
 
     for table, uid, who in NAMES:
         if was := named(old, table, uid, who):
             now = named(new, table, uid, who)
-            if gone := sum(1 for u, name in was if not {(u, name), (u, _public(name))} & now):
+            if gone := sum(
+                1 for (u, name), roles in was.items()
+                if max(now.get((u, name), 0), now.get((u, _public(name)), 0)) < roles
+            ):  # fmt: skip
                 out[f"{table} names"] = out.get(f"{table} names", 0) + gone
     o, n = rows(old, "instrument"), rows(new, "instrument")
     if o and n:
@@ -333,8 +340,13 @@ def read(
         d.mkdir(parents=True, exist_ok=True)
     parts = parts_of(state, days)
     was = {d.part: d.tags for d in results(source_id, stage)}
+    files = stored_files(store, source_id, parts)
+    for p in parts:
+        if (note := _note(home, p)) and not _as_repaired(note, files[p]):
+            (home / "stored" / p).unlink()  # undone or stored again since, on another machine
+            (done / f"{p}.json").unlink(missing_ok=True)
+            was.pop(p, None)
     waiting = [p for p in parts if not (home / "stored" / p).exists()]
-    files = stored_files(store, source_id, waiting) if waiting else {}
     # A day read before is read again when it was stored anew since: what it was compared with
     # is no longer there.
     todo = [p for p in waiting if was.get(p) != files[p]][:limit]
@@ -347,8 +359,11 @@ def read(
         day, params = parts[part]
         if not files[part]:
             raise RepairError(f"{source_id} {part}: finished, and storage has no file of it")
-        for path in (f for t in _tables(old) for f in _files(old, t, part)):
-            path.unlink()  # of an earlier, unfinished try
+        (done / f"{part}.json").unlink(missing_ok=True)  # should the site not give it now
+        for path in (
+            f for side in (old, new) for t in _tables(side) for f in _files(side, t, part)
+        ):
+            path.unlink()  # of an earlier try
         download_all(store, [(f"{source_id}/{f}", old / f) for f in files[part]])
         assert adapter is not None
         try:
@@ -368,6 +383,25 @@ def read(
         (done / f"{part}.json").write_text(json.dumps(asdict(result), sort_keys=True))
         log(f"{source_id} {n}/{len(todo)} {_line(result)}")
     return results(source_id, stage)
+
+
+def _note(home: Path, part: str) -> dict[str, Any]:
+    """What this machine remembers of the repair of a part; those of 29 December 2026 say only
+    the stamp."""
+    path = home / "stored" / part
+    if not path.exists():
+        return {}
+    text = path.read_text()
+    note: dict[str, Any] = json.loads(text) if text.startswith("{") else {"stamp": text}
+    return note
+
+
+def _as_repaired(note: Mapping[str, Any], files: Mapping[str, list[Any]]) -> bool:
+    """Whether storage still holds the files that this repair stored, as far as the note says."""
+    mine = note.get("files")
+    return mine is None or (
+        files.keys() == mine.keys() and all(_is(files[f], mine[f]) for f in mine)
+    )
 
 
 def _kind(exc: BaseException) -> str:
@@ -450,6 +484,7 @@ def replace(
     ]
     if not ready:
         return 0
+    _drop_lost_lock(store, home)  # of a repair stopped here, that another machine ended since
     guard = Guard(store, home, "a repair of short days")
     guard.hold()
     try:
@@ -482,6 +517,10 @@ def replace(
         manifest = {"files": _tags(copies, saved), "stored": _tags(files, source_id)}
         _put(store, {f"{saved}/{MANIFEST}": json.dumps(manifest, sort_keys=True).encode()}, guard)
         log(f"{source_id}: old files saved under {saved}/")
+        # Saving takes a while, and a loader looks at no lock unless LAKE_LOCKS=1.
+        if stored_files(store, source_id, now) != now:
+            raise RepairError(f"{source_id}: a day was stored again while the old files were "
+                              "saved; nothing was changed. Read it again")  # fmt: skip
         try:
             _put(store, files, guard)
             _name_counts(store, source_id, ready, guard)
@@ -491,7 +530,10 @@ def replace(
                               ) from exc  # fmt: skip
         for d in ready:
             (home / "stored").mkdir(exist_ok=True)
-            (home / "stored" / d.part).write_text(stamp)
+            mine = {
+                f: tag for f, tag in manifest["stored"].items() if part_of(Path(f).name) == d.part
+            }
+            (home / "stored" / d.part).write_text(json.dumps({"stamp": stamp, "files": mine}))
     finally:
         _release(guard, log)
     return len(ready)
@@ -516,16 +558,23 @@ def _new_files(source_id: str, home: Path, d: Day) -> dict[str, bytes | Path]:
     return {f"{source_id}/{f}": new / f for f in sorted(names)}
 
 
-def _name_counts(store: Store, source_id: str, ready: list[Day], guard: Guard) -> None:
+def _name_counts(
+    store: Store, source_id: str, ready: list[Day], guard: Guard,
+    old: Mapping[str, str] | None = None,
+) -> None:  # fmt: skip
     """The new row counts in the source's state (its marker files, then the bundle).
     Each day is named as another fetch of it (equity.lake.mark_part), so that a machine with the
-    days as they were is told to pull the state and can't store its old files over these."""
+    days as they were is told to pull the state and can't store its old files over these. An undo
+    says in `undone_to` which fetch the files are of again (`old`: the saved state)."""
     state = _state(store, source_id)  # as it is now, not as it was when the days were read
     markers: dict[str, bytes | Path] = {}
     for d in ready:
         name = f"_parts/{d.part}.json"
-        state[name] = json.dumps({**json.loads(state[name]), "counts": d.after,
-                                  "build": uuid.uuid4().hex}, sort_keys=True)  # fmt: skip
+        marker = {**json.loads(state[name]), "counts": d.after, "build": uuid.uuid4().hex}
+        marker.pop("undone_to", None)
+        if old is not None:
+            marker["undone_to"] = _fetch(json.loads(old[name]))
+        state[name] = json.dumps(marker, sort_keys=True)
         markers[f"{source_id}/{name}"] = state[name].encode()
     total: Counter[str] = Counter()
     for name, text in state.items():
@@ -536,6 +585,11 @@ def _name_counts(store: Store, source_id: str, ready: list[Day], guard: Guard) -
         markers[f"{source_id}/{COUNTS}"] = state[COUNTS].encode()
     _put(store, markers, guard)
     _put(store, {f"{source_id}/{BUNDLE}": json.dumps(state, sort_keys=True).encode()}, guard)
+
+
+def _fetch(marker: Mapping[str, Any]) -> Any:
+    """The id of the fetch that a part's files are of."""
+    return marker["undone_to"] if "undone_to" in marker else marker.get("build")
 
 
 def _rows(path: Path) -> int:
@@ -586,6 +640,18 @@ def _backup(
     return files, old, None
 
 
+def _repaired_beside(old: dict[str, str], state: dict[str, str], parts: list[str]) -> list[str]:
+    """Parts a backup without a manifest lacks although they were replaced then: the counts
+    changed and the build id did not, as only that `replace` left them."""
+    out = []
+    for name, text in old.items():
+        if name.startswith("_parts/") and name in state and Path(name).stem not in parts:
+            was, now = json.loads(text), json.loads(state[name])
+            if _fetch(was) == _fetch(now) and was.get("counts") != now.get("counts"):
+                out.append(Path(name).stem)
+    return sorted(out)
+
+
 def undo(
     store: Store, source_id: str, stamp: str, stage: Path = STAGE,
     log: Callable[[str], None] = print,
@@ -596,6 +662,7 @@ def undo(
     home = stage / source_id
     guard = Guard(store, home, "undoing a repair of short days")
     home.mkdir(parents=True, exist_ok=True)
+    _drop_lost_lock(store, home)
     guard.hold()
     try:
         saved, old, stored = _backup(store, f"{BACKUP}/{source_id}/{stamp}", home / "undo")
@@ -605,10 +672,15 @@ def undo(
             was, now = (json.loads(s.get(f"_parts/{p}.json", "{}")) for s in (old, state))
             # Before the manifests `replace` kept a part's build id: another one is another fetch.
             if was.get("params") != now.get("params") or (
-                stored is None and was.get("build") != now.get("build")
+                stored is None and _fetch(was) != _fetch(now)
             ):
                 raise RepairError(f"{source_id}: part {p} was loaded again since {stamp}; "
                                   "nothing was changed")  # fmt: skip
+        if stored is None and (more := _repaired_beside(old, state, parts)):
+            raise RepairError(
+                f"{source_id}: the backup {stamp} has no file of {len(more)} days replaced then, "
+                f"the first part {more[0]}; nothing was changed"
+            )
         back: dict[str, bytes | Path] = {f"{source_id}/{f}": data for f, data in saved.items()}
         for files in stored_files(store, source_id, parts).values():
             for f, tag in files.items():
@@ -629,14 +701,13 @@ def undo(
         _put(store, back, guard)
         days = [Day(p, "", after=json.loads(old[f"_parts/{p}.json"]).get("counts") or {})
                 for p in parts]  # fmt: skip
-        _name_counts(store, source_id, days, guard)
+        _name_counts(store, source_id, days, guard, old)
     finally:
         _release(guard, log)
     for p in parts:  # these days are as they were: `read` takes them again
         (home / "days" / f"{p}.json").unlink(missing_ok=True)
-        note = home / "stored" / p
-        if note.exists() and note.read_text() == stamp:
-            note.unlink()
+        if _note(home, p).get("stamp") == stamp:
+            (home / "stored" / p).unlink()
     return len(saved)
 
 
