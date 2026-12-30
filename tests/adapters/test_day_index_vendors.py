@@ -404,6 +404,34 @@ def test_edoctec_refuses_a_document_count_it_cannot_match() -> None:
         a.search(DAY)
 
 
+def test_edoctec_counts_a_number_entered_twice_as_two_documents() -> None:
+    # Coryell 2022-03-08, Mitchell 2017-08-17: one number, entered with its image and without.
+    def row(number: str, side: str, name: str, image: str = "") -> str:
+        page = _edt_row(number, side, name, "WARRANTY DEED")
+        return page.replace("<td><span>x.DI</span></td>", f"<td>{image}</td>") if image else page
+
+    rows = [row("25-1", "Grantor", "TESTOWNER A"), row("25-1", "Grantee", "TESTOWNER B"),
+            row("25-2", "Grantor", "TESTOWNER C"), row("25-2", "Grantee", "TESTOWNER D"),
+            row("25-2", "Grantor", "TESTOWNER C", "No Image"),
+            row("25-2", "Grantee", "TESTOWNER E", "No Image")]  # fmt: skip
+
+    def site(shown: list[str], docs: int, records: int) -> di.DayIndexAdapter:
+        page = _edt_page(shown, docs, records)
+        a, _ = _adapter(edt.EdoctecRecords, lambda m, u, f: (200, EDT_FORM if m == "GET" else page),
+                        base_url="https://x.test/T/", state="TX", county_fips="48093")  # fmt: skip
+        return a
+
+    found = site(rows, 3, 6).search(DAY)
+    assert (found.total, found.read, len(found.docs)) == (6, 6, 2)
+    assert "entries" not in found.docs[0] and found.docs[1]["entries"] == 2
+    assert found.docs[1]["grantees"] == ["TESTOWNER D", "TESTOWNER E"]
+    # A row short, or entries that do not add up to the site's count, is still refused.
+    with pytest.raises(di.SearchRefused, match="counts 3"):
+        site(rows[:-1], 3, 6).search(DAY)
+    with pytest.raises(di.SearchRefused, match="counts 4"):
+        site(rows, 4, 6).search(DAY)
+
+
 # --- DuProcess ----------------------------------------------------------------------------
 
 
@@ -1147,6 +1175,20 @@ def test_mtcounty_webx_reads_an_empty_day_and_refuses_cut_or_other_answers() -> 
         d.search(DAY)
 
 
+def test_mtcounty_webx_says_which_kind_of_page_it_refused() -> None:
+    lines = set()
+    for page, said in (
+        (" ", "empty"),
+        ('<form><input type="text" name="LDSTARTDATE" value=""></form>', "the search form"),
+        ("<table><tr><th>Doc No</th></tr></table>", "other columns"),
+        ("<p>Closed</p>", "13 characters of something else"),
+    ):
+        with pytest.raises(di.SearchRefused, match=f"not a results page: it is .*{said}") as e:
+            mtw.not_results(page, "the answer to 2025-06-01 is not a results page")
+        lines.add(e.traceback[-1].lineno)
+    assert len(lines) == 4  # a build's public log shows only the line that failed
+
+
 def test_mtcounty_webx_passes_only_whole_answers_as_ok() -> None:
     whole = _mtw_day([_mtw_row(5, "DEED", ["TESTOWNER, A"], ["TESTOWNER, B"])])
     assert mtw.is_answer(whole.encode()) and mtw.is_answer(_mtw_day([]).encode())
@@ -1695,6 +1737,25 @@ def test_burlington_partitions_by_month_and_refuses_other_answers() -> None:
     b, _ = _bp_adapter(lambda m, u, f: (200, _bp_form() if m == "GET" else bad))
     with pytest.raises(di.SearchRefused, match=r"DEED .* is not a results page"):
         b.search(DAY)
+
+
+def test_burlington_reads_a_header_in_another_letter_case() -> None:
+    """The county's LSE99 grid says "indirect Party"."""
+
+    def grid(*heads: str) -> str:
+        cells = (*heads, "Town Name", "Block", "Lot", "Qualifier", "Book", "Page", "Action")
+        row = ("LEASE", "TESTOWNER ONE", "TESTOWNER TWO", "123", "4/3/2017", "", "", "", "",
+               "DB-1", "2", "")  # fmt: skip
+        body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>"
+                       for r in (("1",), cells, row))  # fmt: skip
+        return f'<table id="ctl00_ContentPlaceHolder1_dgdDeedMort">{body}</table>'
+
+    found = bp.parse_grid(grid("Type", "Direct Party", "indirect Party", "Instrument #",
+                               "Recorded"))  # fmt: skip
+    assert found is not None
+    assert [(r["grantor"], r["grantee"]) for r in found[1]] == [("TESTOWNER ONE", "TESTOWNER TWO")]
+    assert bp.parse_grid(grid("Type", "Indirect Party", "Direct Party", "Instrument #",
+                              "Recorded")) is None  # fmt: skip
 
 
 def test_monmouth_grid_heads_the_parties_by_type_and_has_no_qualifier() -> None:

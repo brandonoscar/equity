@@ -63,7 +63,8 @@ class Site:
                 return self._resp(url, "<p>search</p>")
             return self._resp(
                 url,
-                _span("lblTaxID", acct)
+                ("" if self.odd.get("unlinked") else '<a href="payoff.aspx">Pay Taxes</a>')
+                + _span("lblTaxID", acct)
                 + _span("lblStatus", self._page_status(acct))
                 + _span("lblOwners", "TESTOWNER A<br>TESTOWNER B &amp; C<br>")
                 + _span("lblMailing", "C/O TESTOWNER D<br>9 TEST ST<br> HELENA, MT 596241420")
@@ -199,7 +200,9 @@ def test_nothing_due_yet_leaves_the_amount_blank() -> None:
         ({"box": "txtLot"}, "no owner or street search form"),
         ({"short": 1}, "49 rows on a page"),
         ({"status": "Assigned"}, "status \\['Assigned'\\]"),
-        ({"payoff": "8"}, "not account 7's"),
+        ({"payoff": "8"}, "names another account, not account 7's"),
+        ({"payoff": ""}, "names no account, not account 7's"),
+        ({"payoff": "", "unlinked": True}, "account 7's own page links to no payoff page"),
         ({"closed": ("7", "8", "9")}, "3 of 3 delinquent accounts did not open"),
     ],
 )

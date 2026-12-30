@@ -13,6 +13,7 @@ from dataclasses import dataclass
 import duckdb
 
 from equity.config import DocTypes
+from equity.quality import date_rules
 from equity.schema.catalog import FACT_TABLES, PROVENANCE_COLUMNS
 
 
@@ -125,6 +126,17 @@ def invariant_violations(con: duckdb.DuckDBPyConnection, doc_types: DocTypes) ->
                 table,
                 f"SELECT count(*) FROM {table} WHERE {col} > CAST(retrieved_at AS DATE)",  # noqa: S608
                 f"have {col} after retrieved_at",
+            )
+
+    # 1b. No date that cannot be true (equity.quality.date_rules): a coming sale's day can.
+    for table, rules in sorted(date_rules.RULES.items()):
+        for col in (c for c, rule in rules.items() if rule != date_rules.OURS):
+            late = date_rules.too_late(table, col, ("retrieved_at", "doc_type", "source_id"))
+            check(
+                "impossible_date",
+                table,
+                f"SELECT count(*) FROM {table} WHERE {date_rules.too_old(col)} OR {late}",  # noqa: S608
+                f"have a {col} that cannot be true",
             )
 
     # 2. No negative amounts in any DECIMAL column of any fact table.

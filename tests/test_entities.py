@@ -28,7 +28,7 @@ def test_sql_org_key_agrees_with_the_loader(name: str) -> None:
         assert row == (nc.org_name_norm or "",)
 
 
-def test_owner_and_debtor_company_links(tmp_path: Path) -> None:
+def test_owner_and_debtor_company_links(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     lk = tmp_path / "lake"
     d, o, r = lk / "s.debts", lk / "s.parcels", lk / "s.sos"
     _write(d / "address" / "0.parquet", [_addr("da", "5 OAK LN", "10001")])
@@ -104,6 +104,11 @@ def test_owner_and_debtor_company_links(tmp_path: Path) -> None:
     reg = result["registries"]
     assert isinstance(reg, dict)
     assert reg["owner_orgs_linked"] == 2 and reg["debtors_with_company_parcels_auto"] == 2
+    # A list that never says which debts were paid confirms no property through a company either.
+    monkeypatch.setattr("equity.matching.resolve.REVIEW_ONLY_DEBTS", ["s.debts"])
+    run(lk, out, ["s.debts"], ["s.parcels"], registry_sources=["s.sos"])
+    for table in ("debtor_companies", "debtor_company_parcels"):
+        assert q(f"SELECT DISTINCT decision FROM 'OUT/{table}.parquet'") == [("review",)]
 
 
 def test_a_former_name_still_reaches_the_entity(tmp_path: Path) -> None:

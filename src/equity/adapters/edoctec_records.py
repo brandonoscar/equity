@@ -18,12 +18,18 @@ A row is one party of one document: the instrument number (25-1271), the filing 
 (volume) and page, the party type (Grantor or Grantee), the name and the document type name.
 The type names are the county clerk's (WARRANTY DEED, RELEASE OF LIEN...), so a config maps
 them by name. The index has no legal description, amount or parcel id.
+
+"N Documents" counts index entries, not numbers: a document entered twice under one number, once
+with its image file and once with "No Image", counts as two (Coryell 2022-03-08, Mitchell
+2017-08-17). Such a day is whole when every row was read and the entries add up to N; the entries
+load as the one document they are, and its stored record says how many there were.
 """
 
 from __future__ import annotations
 
 import html
 import re
+from collections import Counter
 from datetime import date, timedelta
 from typing import Any, ClassVar
 
@@ -61,7 +67,7 @@ def parse_counts(page: str) -> tuple[int, int] | None:
 
 
 def parse_rows(page: str) -> list[dict[str, Any]]:
-    """One dict per result row: number, filed, book, page, side, names, code."""
+    """One dict per result row: number, filed, book, page, side, names, code, image."""
     rows = []
     for body in _ROW.findall(page):
         cells = [_text(c) for c in _CELL.findall(body)]
@@ -75,6 +81,7 @@ def parse_rows(page: str) -> list[dict[str, Any]]:
             "side": "grantor" if cells[4].upper().startswith("GRANTOR") else "grantee",
             "names": [cells[5]] if cells[5] else [],
             "code": cells[6].upper(),
+            "image": cells[8] if len(cells) > 8 else "",
             "legal": [],
         })  # fmt: skip
     return rows
@@ -114,7 +121,13 @@ class EdoctecRecords(DayIndexAdapter):
                 raise SearchRefused(f"{self.source_id}: results page {pages} has no rows")
             rows.extend(more)
         merged = merge_party_rows(rows)
-        if all_pages and len(merged) != docs:
+        entries = {(r["number"], r["image"]) for r in rows}
+        if all_pages and len(merged) != docs and len(rows) == records and len(entries) == docs:
+            held = Counter(number for number, _ in entries)
+            for doc in merged:
+                if held[doc["number"]] > 1:
+                    doc["entries"] = held[doc["number"]]
+        elif all_pages and len(merged) != docs:
             raise SearchRefused(f"{self.source_id}: {day}: {len(merged)} documents read, the "
                                 f"site counts {docs}")  # fmt: skip
         return DaySearch(total=records, unit="party rows", read=len(rows), cap=None,

@@ -1,0 +1,36 @@
+source_id: ut.juab.parcels
+state: UT
+# Juab County (UT) 'Tax Parcels' layer 2 of the 'Juab_County_Tax_Parcels_Lite__02May2023_CMD__WFL1'
+# hosted feature service on ArcGIS Online (the layer behind the 'Juab County Public Tax Parcel
+# Viewer' on gis.juabcounty.gov/portal, linked from the county Assessor page; the service name
+# dates from May 2023 but the layer is maintained: data last edited 2026-12-14, 15,397 of 17,484
+# rows edited since 2024-01-01): owner name and ownership category. No values, mailing or situs.
+# Rows without an OWNER (3,850) are left out.
+# OWNER lists every owner in one field, separated by ';;;' (3,062 of 13,634 owned rows hold more
+# than one owner), each as 'LAST, FIRST M,' with a trailing comma; 2,039 values carry a date
+# ('..., MM/DD/YYYY,', on trust entries) and a few an ownership share ('... 9.99% ...'). It is
+# kept as given, as ut.iron.parcels keeps its ';;;' list. 3 values carry 'C/O' or 'BOX ' text
+# (kept as published).
+# PARCEL (the serial number, 'XD00-4557-H') is blank on 726 owned rows (skipped) and repeats
+# (11,853 distinct on the other 12,908 owned rows; polygon pieces of one parcel, up to 50): the
+# lowest OBJECTID wins. On 110 parcels (441 rows) the pieces carry different OWNER text (the
+# account number differs on only 39), so the lowest OBJECTID's text is the one kept.
+# RetiredByRecord (parcel fabric history) is empty on every row, so no retired parcels are
+# served. created_user / last_edited_user (staff account names) are never fetched.
+layer_url: https://services5.arcgis.com/brIWExwpmuL0pTY0/arcgis/rest/services/Juab_County_Tax_Parcels_Lite__02May2023_CMD__WFL1/FeatureServer/2
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0       # shared *.arcgis.com host: at least 10 s between requests
+county: {constant: "023"}
+filter: "OWNER IS NOT NULL AND OWNER > ' '"
+fields:
+  parcel_id: PARCEL      # ACCOUNTNO ('0063615', the tax account; blank on 1,180 owned rows) not mapped
+  owner1: OWNER
+  owner_type: OWNERSHIP  # 'Private' (11,247), 'Bureau of Land Management', 'State Trust Lands', 'National Forest', ...
+value_basis: "The layer has no value, tax-year, deed, land-use, zoning or homestead fields, so no assessment facts are emitted. SUBDIVISION, BLOCK, LOT, MUNICIPALITYNAME, the township/range and the parcel-fabric columns (StatedArea, MiscloseRatio, VALIDATIONSTATUS ...) are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=5ce94a6d7b3c475f8d6893bed5861e29
+  summary: "Juab County, Utah hosted feature service on ArcGIS Online, public, free, no login, token or fee; it is the tax parcel layer of the 'Juab County Public Tax Parcel Viewer' (web app on gis.juabcounty.gov/portal, linked from the county Assessor page). The layer states no license; the juabcounty.gov Terms of Use say 'Anyone may view, copy or distribute information' from the site; no data sale was found (research notes county_check20.md, entry 49023; read 2026-12-14). services5.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed; re-checked 2026-12-15); gis.juabcounty.gov robots.txt allows us and its /llms.txt answers 404."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

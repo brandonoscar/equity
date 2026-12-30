@@ -35,9 +35,9 @@ def test_rows_take_the_amount_from_the_next_line_even_across_a_page_break() -> N
     title = "STATE OF ALABAMA-DEPARTMENT OF REVENUE"
     texts = (_line(0, 568.6, [(222.4, title), (697.5, "11/06/2026")])
              + _line(0, 496.6, HEAD)
-             + _record(0, 484.2, "HARRIS RICKIE L", "02", "05020231", "0566030820000840010000")
+             + _record(0, 484.2, "TESTOWNER BOB L", "02", "05020231", "0566030820000840010000")
              + _line(0, 475.2, [(189.4, "52.17")])
-             + _record(0, 461.6, "SMITH DIANN", "02", "05020527", "0523052200000100050000")
+             + _record(0, 461.6, "TESTOWNER ANN", "02", "05020527", "0523052200000100050000")
              + _line(0, 453.5, [(477.0, "FOR POB TH RUN S 65', E 65'")])
              + _line(1, 568.6, [(222.4, title)])
              + _line(1, 496.6, HEAD)
@@ -46,7 +46,8 @@ def test_rows_take_the_amount_from_the_next_line_even_across_a_page_break() -> N
                        "0523051610010380000000"))  # fmt: skip
     rows = transcript_rows(texts)
     assert [(r["name"], r.get("amount")) for r in rows] == [
-        ("HARRIS RICKIE L", "52.17"), ("SMITH DIANN", "1148"), ("NEW SALE LLC", None)]  # fmt: skip
+        ("TESTOWNER BOB L", "52.17"), ("TESTOWNER ANN", "1148"),
+        ("NEW SALE LLC", None)]  # fmt: skip
     assert rows[0]["parcel"] == "0566030820000840010000"
 
 
@@ -63,15 +64,15 @@ def test_county_parcel_keys() -> None:
 
 def test_owner_name_cleanup() -> None:
     assert (
-        owner_name("RICK LEON WAYNE & MARY BETH % KENDAL POWELL") == "RICK LEON WAYNE & MARY BETH"
+        owner_name("TESTOWNER BOB CARL & ANN BETH % DAN TESTROE") == "TESTOWNER BOB CARL & ANN BETH"
     )
-    assert owner_name("HOLMES BESSIE LEE &") == "HOLMES BESSIE LEE"
-    assert owner_name("JACKSON MILDRED C/O CAV HCS ATTN: DOUGLAS") == "JACKSON MILDRED"
-    assert owner_name("EDWARDS ROBERT J OR MARY E %") == "EDWARDS ROBERT J OR MARY E"
+    assert owner_name("TESTOWNER ANN LEE &") == "TESTOWNER ANN LEE"
+    assert owner_name("TESTOWNER ANN C/O ACME HCS ATTN: DAN") == "TESTOWNER ANN"
+    assert owner_name("TESTOWNER BOB J OR ANN E %") == "TESTOWNER BOB J OR ANN E"
 
 
 def test_normalize_one_state_certificate_per_record() -> None:
-    rows = [{"name": "HARRIS RICKIE L", "co": "05", "yr": "02", "cs": "05020231", "class": "2",
+    rows = [{"name": "TESTOWNER BOB L", "co": "05", "yr": "02", "cs": "05020231", "class": "2",
              "code": "08", "parcel": "0566030820000840010000", "legal": "LOT 169",
              "amount": "52.17"},
             {"name": "OLD OWNER", "co": "05", "yr": "88", "cs": "05880001", "class": "2",

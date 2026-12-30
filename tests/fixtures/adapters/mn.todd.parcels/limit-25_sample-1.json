@@ -1,0 +1,131 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 2,
+   "PARCEL": "01-0000100",
+   "TAXNAME": "TESTOWNER 457366"
+  },
+  {
+   "OBJECTID": 3,
+   "PARCEL": "01-0000200",
+   "TAXNAME": "TESTOWNER BD2AAF"
+  },
+  {
+   "OBJECTID": 4,
+   "PARCEL": "01-0000300",
+   "TAXNAME": "TESTOWNER 30FCFB"
+  },
+  {
+   "OBJECTID": 5,
+   "PARCEL": "01-0000400",
+   "TAXNAME": "TESTOWNER 74FD20"
+  },
+  {
+   "OBJECTID": 6,
+   "PARCEL": "01-0000500",
+   "TAXNAME": "TESTOWNER 74FD20"
+  },
+  {
+   "OBJECTID": 7,
+   "PARCEL": "01-0000600",
+   "TAXNAME": "TESTOWNER 3370DC"
+  },
+  {
+   "OBJECTID": 8,
+   "PARCEL": "01-0000700",
+   "TAXNAME": "TESTOWNER 946A4B"
+  },
+  {
+   "OBJECTID": 9,
+   "PARCEL": "01-0000800",
+   "TAXNAME": "TESTOWNER 725361"
+  },
+  {
+   "OBJECTID": 10,
+   "PARCEL": "01-0000900",
+   "TAXNAME": "TESTOWNER B5D2CB"
+  },
+  {
+   "OBJECTID": 11,
+   "PARCEL": "01-0001000",
+   "TAXNAME": "TESTOWNER CA2022"
+  },
+  {
+   "OBJECTID": 12,
+   "PARCEL": "01-0001100",
+   "TAXNAME": "TESTOWNER CA2022"
+  },
+  {
+   "OBJECTID": 13,
+   "PARCEL": "01-0001101",
+   "TAXNAME": "TESTOWNER 5B7016"
+  },
+  {
+   "OBJECTID": 14,
+   "PARCEL": "01-0001200",
+   "TAXNAME": "TESTOWNER 739E95"
+  },
+  {
+   "OBJECTID": 15,
+   "PARCEL": "01-0001300",
+   "TAXNAME": "TESTOWNER 4CC6DB LLC"
+  },
+  {
+   "OBJECTID": 16,
+   "PARCEL": "01-0001400",
+   "TAXNAME": "TESTOWNER 4B63E3"
+  },
+  {
+   "OBJECTID": 17,
+   "PARCEL": "01-0001500",
+   "TAXNAME": "TESTOWNER 4B63E3"
+  },
+  {
+   "OBJECTID": 18,
+   "PARCEL": "01-0001600",
+   "TAXNAME": "TESTOWNER DBC3C4"
+  },
+  {
+   "OBJECTID": 19,
+   "PARCEL": "01-0001700",
+   "TAXNAME": "TESTOWNER CD06E1 CO"
+  },
+  {
+   "OBJECTID": 20,
+   "PARCEL": "01-0001800",
+   "TAXNAME": "TESTOWNER 4AE58D"
+  },
+  {
+   "OBJECTID": 21,
+   "PARCEL": "01-0001801",
+   "TAXNAME": "TESTOWNER E6722D LLC"
+  },
+  {
+   "OBJECTID": 22,
+   "PARCEL": "01-0001900",
+   "TAXNAME": "TESTOWNER DEE908"
+  },
+  {
+   "OBJECTID": 23,
+   "PARCEL": "01-0001901",
+   "TAXNAME": "TESTOWNER 21519D"
+  },
+  {
+   "OBJECTID": 25,
+   "PARCEL": "01-0002100",
+   "TAXNAME": "TESTOWNER 47E9EF"
+  },
+  {
+   "OBJECTID": 26,
+   "PARCEL": "01-0002200",
+   "TAXNAME": "TESTOWNER 59C830"
+  },
+  {
+   "OBJECTID": 27,
+   "PARCEL": "01-0002300",
+   "TAXNAME": "TESTOWNER AA35AC"
+  }
+ ],
+ "layer": "https://services2.arcgis.com/rtnOAlmDm3Ccekyo/arcgis/rest/services/MapLayers/FeatureServer/80",
+ "where": "(TAXNAME IS NOT NULL AND TAXNAME <> '' AND (OWNNAM IS NULL OR OWNNAM = '' OR OWNNAM = '0')) AND (1=1)"
+}

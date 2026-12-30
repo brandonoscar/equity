@@ -3,7 +3,7 @@
   {
    "applicant": "TESTOWNER 35CF48",
    "assessors_parcel_number": "44719010",
-   "contractor": "MBKT CORP  Adam Adam",
+   "contractor": "TESTOWNER 5CB88C",
    "dwellingunits": "0",
    "finaldate": "",
    "folderdesc": "1 & 2 Family Detached Dwellings",
@@ -23,7 +23,7 @@
   {
    "applicant": "TESTOWNER B188C5",
    "assessors_parcel_number": "25415072",
-   "contractor": "UNITED SITE SERVICES",
+   "contractor": "TESTOWNER 0E28B6",
    "dwellingunits": "0",
    "finaldate": "",
    "folderdesc": "Multiple Attached Dwellings",
@@ -43,7 +43,7 @@
   {
    "applicant": "TESTOWNER AA73A4",
    "assessors_parcel_number": "44624011",
-   "contractor": "GUTHRIDGE, DAVID B Mr DAVID GUTHRIDGE",
+   "contractor": "TESTOWNER 844A31",
    "dwellingunits": "0",
    "finaldate": "",
    "folderdesc": "1 & 2 Family Detached Dwellings",
@@ -83,7 +83,7 @@
   {
    "applicant": "TESTOWNER 7E6187",
    "assessors_parcel_number": "66541012",
-   "contractor": "WESTCOAST PLUMBING SERVICE INC  Pierre Smayra",
+   "contractor": "TESTOWNER 453D01",
    "dwellingunits": "0",
    "finaldate": "",
    "folderdesc": "Multiple Attached Dwellings",
@@ -103,7 +103,7 @@
   {
    "applicant": "TESTOWNER F24ACB INC",
    "assessors_parcel_number": "46720040",
-   "contractor": "METRO MECHANICAL INC",
+   "contractor": "TESTOWNER E1C8B3 INC",
    "dwellingunits": "0",
    "finaldate": "",
    "folderdesc": "1 & 2 Family Detached Dwellings",
@@ -143,7 +143,7 @@
   {
    "applicant": "TESTOWNER E37145",
    "assessors_parcel_number": "",
-   "contractor": "SIGN INDUSTRIES",
+   "contractor": "TESTOWNER D99B32",
    "dwellingunits": "0",
    "finaldate": "",
    "folderdesc": "Commercial/Industrial",
@@ -163,7 +163,7 @@
   {
    "applicant": "TESTOWNER 08ED00",
    "assessors_parcel_number": "25939113",
-   "contractor": "ACCO ENGINEERED SYSTEMS",
+   "contractor": "TESTOWNER 2F4FFF",
    "dwellingunits": "0",
    "finaldate": "",
    "folderdesc": "Commercial/Industrial",
@@ -183,7 +183,7 @@
   {
    "applicant": "TESTOWNER F42E5E",
    "assessors_parcel_number": "25939113",
-   "contractor": "ENVIRONMENTAL SYSTEMS INC  MIKE CAMINO",
+   "contractor": "TESTOWNER CD21BB",
    "dwellingunits": "0",
    "finaldate": "",
    "folderdesc": "Commercial/Industrial",
@@ -203,7 +203,7 @@
   {
    "applicant": "TESTOWNER 8649D1",
    "assessors_parcel_number": "25939113",
-   "contractor": "GRAHAM, JOEL R  JOE PAYNE",
+   "contractor": "TESTOWNER 9D2818",
    "dwellingunits": "0",
    "finaldate": "",
    "folderdesc": "Commercial/Industrial",
@@ -223,7 +223,7 @@
   {
    "applicant": "TESTOWNER BAE728",
    "assessors_parcel_number": "25939113",
-   "contractor": "J & J AIR CONDITIONING INC  DANIEL MANRIQUE",
+   "contractor": "TESTOWNER 996082",
    "dwellingunits": "0",
    "finaldate": "",
    "folderdesc": "Commercial/Industrial",
@@ -243,7 +243,7 @@
   {
    "applicant": "TESTOWNER 14F995",
    "assessors_parcel_number": "25939113",
-   "contractor": "LARSON, KENNETH",
+   "contractor": "TESTOWNER AEBADC",
    "dwellingunits": "0",
    "finaldate": "",
    "folderdesc": "Commercial/Industrial",
@@ -263,7 +263,7 @@
   {
    "applicant": "TESTOWNER 69ED8B",
    "assessors_parcel_number": "25939113",
-   "contractor": "MC LARNEY, KEVIN  MANDY LECLAIRE",
+   "contractor": "TESTOWNER 59AEF7",
    "dwellingunits": "0",
    "finaldate": "",
    "folderdesc": "Commercial/Industrial",
@@ -283,7 +283,7 @@
   {
    "applicant": "TESTOWNER 993A63 INC",
    "assessors_parcel_number": "25939113",
-   "contractor": "METCON TI INC",
+   "contractor": "TESTOWNER D0A688 INC",
    "dwellingunits": "0",
    "finaldate": "",
    "folderdesc": "Commercial/Industrial",
@@ -303,7 +303,7 @@
   {
    "applicant": "TESTOWNER 8DAE4D",
    "assessors_parcel_number": "25939113",
-   "contractor": "VANCE BROWN INC",
+   "contractor": "TESTOWNER 6BB141 INC",
    "dwellingunits": "0",
    "finaldate": "",
    "folderdesc": "Commercial/Industrial",
@@ -323,7 +323,7 @@
   {
    "applicant": "TESTOWNER B2897F",
    "assessors_parcel_number": "25939113",
-   "contractor": "REDWOOD ELECTRIC GROUP INC  RUSSEL RICCI",
+   "contractor": "TESTOWNER B1D64C",
    "dwellingunits": "0",
    "finaldate": "",
    "folderdesc": "Commercial/Industrial",
@@ -343,7 +343,7 @@
   {
    "applicant": "TESTOWNER DA8213 INC",
    "assessors_parcel_number": "25939113",
-   "contractor": "SKYLINE CONSTRUCTION INC",
+   "contractor": "TESTOWNER 2DD128 INC",
    "dwellingunits": "0",
    "finaldate": "",
    "folderdesc": "Commercial/Industrial",
@@ -403,7 +403,7 @@
   {
    "applicant": "TESTOWNER EC24DE INC",
    "assessors_parcel_number": "25939113",
-   "contractor": "SPRIG ELECTRIC INC",
+   "contractor": "TESTOWNER 261798 INC",
    "dwellingunits": "0",
    "finaldate": "",
    "folderdesc": "Commercial/Industrial",
@@ -423,7 +423,7 @@
   {
    "applicant": "TESTOWNER 3961EB",
    "assessors_parcel_number": "25939113",
-   "contractor": "STEELWAVE CDS INC  DARLEEN BARNES",
+   "contractor": "TESTOWNER 0879D2",
    "dwellingunits": "0",
    "finaldate": "",
    "folderdesc": "Commercial/Industrial",
@@ -443,7 +443,7 @@
   {
    "applicant": "TESTOWNER 3961EB",
    "assessors_parcel_number": "25939113",
-   "contractor": "STEELWAVE CDS INC  DARLEEN BARNES",
+   "contractor": "TESTOWNER 0879D2",
    "dwellingunits": "0",
    "finaldate": "",
    "folderdesc": "Commercial/Industrial",
@@ -463,7 +463,7 @@
   {
    "applicant": "TESTOWNER CE6EEE INC",
    "assessors_parcel_number": "25939113",
-   "contractor": "TRINITY ASSOCIATES INC",
+   "contractor": "TESTOWNER 0718DE INC",
    "dwellingunits": "0",
    "finaldate": "",
    "folderdesc": "Commercial/Industrial",
@@ -483,7 +483,7 @@
   {
    "applicant": "TESTOWNER 8CC1C9 INC",
    "assessors_parcel_number": "25939113",
-   "contractor": "VANCE BROWN INC",
+   "contractor": "TESTOWNER 6BB141 INC",
    "dwellingunits": "0",
    "finaldate": "",
    "folderdesc": "Commercial/Industrial",

@@ -51,3 +51,11 @@ rule_sets:
   # traffic cases. COUNTY COURT or CIRCUIT COURT alone does not say money: unclear.
   fl.gadsden.:
     - {class: criminal_case_judgment, in: text, pattern: '\b\d{2,4} ?-? ?(CF|MM|CT) ?-? ?\d'}
+  # Oregon county clerks: the index prints only a generic judgment type and a property
+  # description (lot, subdivision, tax account), with no court or case number, so money vs other
+  # stays unclear, as in Walton and Gadsden (checked against stored records 2026-12-28). The one
+  # type the entry itself settles is the clerk's lien: it prints that the judgment is recorded AS
+  # a lien. Assignments and extensions of such a lien are modifiers, not a new lien: unclear.
+  or.:
+    - {class: judgment_lien, in: type, pattern: '^JUDGE?MENT ACTING AS LIEN$'}
+    - {class: judgment_lien, in: type, pattern: '^CLERKS - LIEN TRANSCRIPT OF JUDGE?MENT$'}

@@ -336,8 +336,14 @@ def pull_one(client: Client, t: Target, cfg: Config) -> dict[str, Any]:
     entries = list(
         client.pages(client.url("docket-entries", docket=did, order_by="entry_number"), fresh)
     )
+    out.update(read_entries(entries, cfg))
+    return out
+
+
+def read_entries(entries: list[dict[str, Any]], cfg: Config) -> dict[str, Any]:
+    """What the entries say: how many are held, those of a kind, and judgment amounts."""
     numbers = sorted(int(e["entry_number"]) for e in entries if e.get("entry_number") is not None)
-    out["entries_held"] = len(entries)
+    out: dict[str, Any] = {"entries_held": len(entries)}
     out["entry_numbers_held"] = f"{numbers[0]}-{numbers[-1]}" if numbers else None
     events, stated = [], []
     for e in entries:
@@ -360,6 +366,30 @@ def pull_one(client: Client, t: Target, cfg: Config) -> dict[str, Any]:
     out["events"] = events
     out["amounts_stated"] = stated
     return out
+
+
+def recent_entries(
+    client: Client, docket_id: str, since: str, cfg: Config, max_pages: int = 6
+) -> tuple[list[dict[str, Any]], bool]:
+    """A known docket's entries, newest first, one request a page, back to its judgment: stops at
+    a page that ends before `since` once a judgment entry was seen. Also: were all read?"""
+    url: str | None = client.url(
+        "docket-entries", docket=docket_id, order_by="-recap_sequence_number"
+    )
+    entries: list[dict[str, Any]] = []
+    seen = False
+    for _ in range(max_pages):
+        page = client.get(str(url))
+        rows = page.get("results") or []
+        entries += rows
+        seen = seen or any(
+            kind_of(_texts(e), cfg, own=str(e.get("description") or "")) == "judgment" for e in rows
+        )
+        url = page.get("next")
+        dates = [str(e["date_filed"]) for e in rows if e.get("date_filed")]
+        if not url or (seen and dates and min(dates) < since):
+            break
+    return entries, url is None
 
 
 SUMMARY = (

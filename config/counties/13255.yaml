@@ -12,7 +12,7 @@ min_interval_s: 1.0
 county: {constant: "255"}
 fields:
   parcel_id: PARCEL_ID   # '254 03025' (whitespace removed in the key)
-  situs_line1: ADDRESS   # '1218 MAIN DR'; blank on 10,337 rows (nearly all of JURISDICTION 'CITY')
+  situs_line1: ADDRESS   # '100 TEST DR'; blank on 10,337 rows (nearly all of JURISDICTION 'CITY')
   situs_state: {const: GA}
 value_basis: "No value, owner or deed fields are published in this view, so no assessment facts or owner snapshots are emitted. ADDRESS starts with house number 0 on 1,077 rows (3%); kept as published. JURISDICTION (COUNTY / CITY) is not mapped."
 terms:

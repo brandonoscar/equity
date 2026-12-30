@@ -49,7 +49,7 @@ Config keys: source_id, state, jurisdiction (FIPS), kind (source kind), record_t
   (delivered) | pdf (pdf_table); key (field or fields that
   identify a row; else a hash of the row); parties: list of {role, name: field | [fields]
   (first non-empty), parts: {first, middle, last, suffix} (used when name is empty), format:
-  as_is | first_last ('THOMAS J MANN') | last_first ('MANN THOMAS J') | last_comma_first |
+  as_is | first_last ('BOB J TESTOWNER') | last_first ('TESTOWNER BOB J') | last_comma_first |
   last_first_comma (either of the last two),
   split (separator for a column holding several names), address: {street: field | [fields],
   city, state | state_const, zip, city_state_zip, line}}; key_prefix; skip_names; extra_pii;
