@@ -566,11 +566,11 @@ def _newer_rebuild(src: Path, copy: Copy, stored: Stored) -> bool:
     """Whether this copy is an accepted rebuild that is not stored yet, refreshed later than what
     storage holds. It is stored as a mirror push would, whatever the command says, so that no day
     of the old build is left among the new. A copy that was never level with storage (no
-    _base.json) may be an old one of a source that was stored longer since: only --mirror lets
-    it replace anything."""
-    at = _refreshed_at(copy.files)
-    return (bool(copy.base) and at != copy.base.get("refreshed", "")
-            and at > _refreshed_at(stored.files) and _is_whole(src))  # fmt: skip
+    _base.json) may be an old one of a source that was stored longer since: unless storage has a
+    date to compare with, only --mirror lets it replace anything."""
+    at, theirs = _refreshed_at(copy.files), _refreshed_at(stored.files)
+    return (bool(copy.base or theirs) and at != copy.base.get("refreshed", "")
+            and at > theirs and _is_whole(src))  # fmt: skip
 
 
 def _files_missing(src: Path) -> list[str]:
@@ -737,7 +737,8 @@ class _SourcePush:
                 size, md5 = top.get(p.name, (-1, ""))
                 self._upload(p, (size, md5) if size >= 0 else None)
         if whole or changed:
-            self._store_again(folders, None if whole else set(changed))
+            self._not_overtaken(stored.tag)
+            self._store_again([p for d in folders for p in d.iterdir()] if whole else changed)
         if state:
             self._store_state(state, stored.tag)
         if whole:
@@ -826,15 +827,16 @@ class _SourcePush:
 
     @staticmethod
     def _only_there(gone: list[str], stored: Stored, state: dict[str, str]) -> list[str]:
-        """Of the stored parts a re-cut plan gives up, those that no finished part here holds
-        under another number: storage has the only copy of them, and keeps it."""
+        """Of the stored parts a re-cut plan gives up, those this copy still calls finished but
+        has under no number of its plan: storage has the only copy of them, and keeps it. Parts
+        whose markers were cleared here were given up on purpose."""
         plan = _json(state.get(PLAN)) or []
-        made = [(_json(state.get(f"{PARTS}{i:05d}.json")) or {}).get("params")
-                for i in range(len(plan))]  # fmt: skip
-        here = [params for params, was in zip(plan, made, strict=True) if was == params]
+        finished = {n: (_json(t) or {}).get("params")
+                    for n, t in state.items() if n.startswith(PARTS)}  # fmt: skip
+        placed = [p for i, p in enumerate(plan) if finished.get(f"{PARTS}{i:05d}.json") == p]
         return [n for n in gone
                 if (was := (_json(stored.markers[n]) or {}).get("params")) is not None
-                and was not in here]  # fmt: skip
+                and was in finished.values() and was not in placed]  # fmt: skip
 
     @staticmethod
     def _planned(state: dict[str, str]) -> int:
@@ -935,25 +937,23 @@ class _SourcePush:
         self.done.uploaded += 1
         return True
 
-    def _store_again(self, folders: list[Path], only: set[Path] | None) -> None:
-        """Before the state calls this build's parts finished: store again each file of them that
-        another machine's push has written over since this one stored it, so that no part's rows
-        are of two fetches. (Locks, equity.source_lock, keep the other out altogether.)"""
-        for folder in folders:
-            if only is not None and not any(p.parent == folder for p in only):
-                continue
+    def _store_again(self, files: list[Path]) -> None:
+        """Before the state calls this build's parts finished: store again each of these files
+        that another machine's push has written over since this one stored it or saw it stored,
+        so that no part's rows are of two fetches. A file changed here meanwhile waits for the
+        next push. (Locks, equity.source_lock, keep the other machine out altogether.)"""
+        ours = [p for p in files if p in self.sent]
+        for folder in sorted({p.parent for p in ours}):
             there, _ = self.store.list_files(
                 f"{self.src.name}/{folder.relative_to(self.src).as_posix()}/")  # fmt: skip
-            for p in sorted(folder.iterdir()):
-                if not p.is_file() or p.suffix in (".tmp", ".part") or (only and p not in only):
-                    continue
-                size = p.stat().st_size
-                if size <= MAX_BYTES and not _same(p, size, there.get(p.name)):
+            for p in sorted(p for p in ours if p.parent == folder):
+                now = p.stat()
+                if (now.st_mtime_ns == self.sent[p]
+                        and not _same(p, now.st_size, there.get(p.name))):  # fmt: skip
                     self._upload(p)
 
-    def _store_state(self, state: dict[str, str], tag: str | None) -> None:
-        """Store the state last, unless another push stored its own since this one looked."""
-        text = _dump(state)
+    def _not_overtaken(self, tag: str | None) -> tuple[int, str] | None:
+        """Storage's state file now. Raises when another push has stored its own since."""
         now = self.store.list_tags(f"{self.src.name}/")[0].get(BUNDLE)
         there = now[1] if now else ""
         if there and tag is not None and not re.fullmatch(r"[0-9a-f]{32}", there):
@@ -961,6 +961,12 @@ class _SourcePush:
             there = _digest(self.store.download(f"{self.src.name}/{BUNDLE}").decode())
         if there and tag is not None and there != tag:
             raise BehindError([BUNDLE])
+        return now
+
+    def _store_state(self, state: dict[str, str], tag: str | None) -> None:
+        """Store the state last, unless another push stored its own since this one looked."""
+        text = _dump(state)
+        now = self._not_overtaken(tag)
         (self.src / BUNDLE).write_text(text)
         if self._upload_text(BUNDLE, text, now):
             note_level(self.src, Stored(_digest(text), state))
@@ -1024,9 +1030,11 @@ def _merge(store: Store, src: Path, stored: Stored) -> int:
     mine, theirs = _json(_read(src / PLAN)), _json(stored.files.get(PLAN))
     longer = mine is not None and theirs is not None and theirs[: len(mine)] == mine
     # Markers from before the fetch ids look the same in both builds. In a copy that was never
-    # level, of an older refresh, they would call its old rows the stored ones.
+    # level, of an older refresh, they would call its old rows the stored ones. A poll only adds.
+    polled = (_json(stored.files.get(REFRESHED)) or {}).get("mode") == "append"
     remade = (COUNTS in lacks and not stored.markers) or (
-        REFRESHED in lacks and not base and bool(_local_markers(src)))  # fmt: skip
+        REFRESHED in lacks and not base and not polled
+        and bool(_local_markers(src) or COUNTS in copy.files))  # fmt: skip
     other = remade or (PLAN in lacks and not longer)  # another build of it altogether
     if (other and not remade and not _local_markers(src)
             and base.get("plan") != _digest(copy.files.get(PLAN, ""))):  # fmt: skip
@@ -1238,7 +1246,8 @@ def main(argv: list[str]) -> int:
             print(f"too big for storage: {name}", flush=True)
         for name, ahead in sorted(r.behind.items()):
             print(f"not pushed: storage holds {len(ahead)} finished parts of {name} this copy "
-                  f"lacks (first {ahead[0]}); run `equity.lake_sync pull-state --only {name}`",
+                  f"lacks (first {ahead[0]}); run `equity.lake_sync pull-state --only {name}`, or "
+                  f"`push --mirror --only {name}` if this is a whole new build to replace it",
                   flush=True)  # fmt: skip
         if r.held:
             print(f"refresh not accepted, stored build kept: {' '.join(r.held)}", flush=True)

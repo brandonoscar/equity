@@ -62,10 +62,12 @@ from equity import change_gate, poll_index, tax_balances
 from equity.config import _load
 from equity.lake_sync import (
     ADDS,
+    COUNTS,
     DEFAULT_URL,
     FAILED,
     PULLED,
     START_FAILED,
+    STOPPED,
     UNACCEPTED,
     Store,
     pull_parts,
@@ -297,9 +299,7 @@ def due(
         src = lake / sid
         built = (src / "_counts.json").exists()
         last = last_refresh(src)
-        # One that was refreshed before and is not finished now: the upload of its new build was
-        # stopped, so storage has part of it. Nothing but a refresh makes it whole again.
-        if rule.mode != "append" and not built and last is None:
+        if rule.mode != "append" and not built and not _half_stored(src):
             continue
         if last is None or now - last >= rule.every or not built:
             if rule.mode != "append" and (rec := failed_try(src)) is not None:
@@ -308,6 +308,16 @@ def due(
                 last = max(last or floor, datetime.fromisoformat(rec["at"]))
             found.append((last or floor, sid))
     return [sid for _, sid in sorted(found)]
+
+
+def _half_stored(src: Path) -> bool:
+    """Whether the upload of this source's last refresh was stopped, so that storage has part of
+    it, and nothing but a refresh makes it whole again: `start` reads it all afresh. One the
+    hosted loader builds is finished there, and is then due by its old date."""
+    from equity.lake import hosted_sources
+
+    return (last_refresh(src) is not None and not (src / COUNTS).exists()
+            and not (src / STOPPED).exists() and src.name not in hosted_sources())  # fmt: skip
 
 
 def lanes(lake: Path, source_ids: list[str]) -> tuple[list[str], list[str]]:
@@ -371,8 +381,13 @@ def start(source_id: str, lake: Path, now: datetime, rule: Rule, tail: Tail | No
         plan_path.write_text(json.dumps(plan, indent=1))
         (src / "_counts.json").unlink()
         return f"poll {len(plan) - 1} added"
-    if not built:
+    if not built and not _half_stored(src):
         return "not built yet"
+    if not built and not (src / BEFORE).exists():  # the last build's own record of itself
+        rec = json.loads((src / REFRESHED).read_text())
+        write_whole(src / BEFORE, json.dumps({
+            "at": rec["at"], "counts": rec.get("counts") or {}, "filled": rec.get("filled"),
+            "files": {}}, sort_keys=True))  # fmt: skip
     from equity.adapters.registry import by_source_id
     from equity.ingest import partitions
 
