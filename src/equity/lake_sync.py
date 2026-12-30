@@ -596,12 +596,10 @@ def _store_failure(store: Store, src: Path) -> None:
 def _is_whole(src: Path) -> bool:
     """Whether this folder is a finished build with every file of it here, so that what is not
     here is not part of it: not one whose Parquet was offloaded, pulled, or partly built
-    elsewhere, nor a polled feed, whose polls only add rows, nor one whose last refresh found
-    nothing new at the source and only dated it again."""
+    elsewhere, nor a polled feed, whose polls only add rows."""
     if any((src / n).exists() for n in ("_offloaded", PULLED)) or not (src / COUNTS).exists():
         return False
-    record = _json(_read(src / REFRESHED)) or {}
-    if record.get("mode") == "append" or record.get("unchanged"):  # equity.refresh.carry
+    if (_json(_read(src / REFRESHED)) or {}).get("mode") == "append":
         return False
     return not _files_missing(src) and any(src.glob("*/*.parquet"))
 
@@ -612,8 +610,16 @@ def _newer_rebuild(src: Path, copy: Copy, stored: Stored) -> bool:
     of the old build is left among the new. A copy that was never level with storage (no base) may
     be an old one, whatever its date: only --mirror stores that over another build."""
     at = _refreshed_at(copy.files)
+    if _carried(copy.files) and copy.base.get("state") != stored.tag:
+        return False  # what storage holds more may be days added since
     return (bool(copy.base) and at != copy.base.get("refreshed", "")
             and at > _refreshed_at(stored.files) and _is_whole(src))  # fmt: skip
+
+
+def _carried(files: dict[str, str]) -> bool:
+    """Whether the last refresh found nothing new and only dated the build again
+    (equity.refresh.carry), so that its date says nothing of a rebuild here."""
+    return bool((_json(files.get(REFRESHED)) or {}).get("unchanged"))
 
 
 def _files_missing(src: Path) -> list[str]:
@@ -725,6 +731,7 @@ class _SourcePush:
     remote: dict[Path, dict[str, int]]  # this source's: {folder: {stored file: size}}
     # shared by the push: {file storage holds as it is here: when it was written}
     sent: dict[Path, int]
+    whole: bool = False  # whether this copy replaces all of the source
 
     def run(self) -> None:
         src, store = self.src, self.store
@@ -734,7 +741,7 @@ class _SourcePush:
         state = dict(copy.files)
         if state:
             (src / BUNDLE).write_text(_dump(state))
-        whole = self._replaces(copy)
+        whole = self.whole = self._replaces(copy)
         folders, known = _data_folders(src)
         changed = [p for folder in folders for p in self._changed(folder)]
         top, parts = self._listing()
@@ -896,7 +903,8 @@ class _SourcePush:
             ours, theirs = _refreshed_at(state), _refreshed_at(stored.files)
             # What another machine stored beside the state, stopped before it named it there.
             overtaken = bool(base) and (base["state"] != stored.tag or bool(_missing(copy, stored)))
-            old = ours in (theirs, base.get("refreshed", ""))  # no rebuild made since it was level
+            # No rebuild made here since it was level.
+            old = _carried(state) or ours in (theirs, base.get("refreshed", ""))
             if ((base or ours) and ours < theirs) or (overtaken and old):
                 raise BehindError(_missing(copy, stored) or [BUNDLE])
         elif lacks := _missing(copy, stored) or _dropped(copy, stored):
@@ -1029,6 +1037,8 @@ class _SourcePush:
         files are still those this push wrote (`changed`) is named in it as what it now is."""
         key = f"{self.src.name}/{BUNDLE}"
         theirs: dict[str, str] = json.loads(self.store.download(key))
+        if self.whole and WITHDRAWN in theirs and COUNTS not in theirs and not self.done.deleted:
+            return  # another rebuild on its way: it stores its state over this one's
         new = dict(theirs)
         ours, plan = _json(state.get(PLAN)) or [], _json(theirs.get(PLAN)) or []
         files: dict[str, list[Path]] = {}
@@ -1058,6 +1068,13 @@ class _SourcePush:
                 for t, n in (_json(state[name]) or {}).get("counts", {}).items() if n
             ):  # fmt: skip
                 new[name] = state[name]
+        for name in [n for n in new if n.startswith(PARTS)]:  # a file of it deleted meanwhile
+            counts = (_json(new[name]) or {}).get("counts", {})
+            if any(n and part_of(name[len(PARTS) :]) not in stored.get(t, ())
+                   for t, n in counts.items()):  # fmt: skip
+                del new[name]
+                if COUNTS in new:
+                    new[WITHDRAWN] = new.pop(COUNTS)
         if new != theirs:
             self._hold()
             self.store.upload(key, _dump(new).encode())
@@ -1182,10 +1199,14 @@ def _merge(store: Store, src: Path, stored: Stored) -> int:
         put(PLAN, files[PLAN])
         if COUNTS not in files:  # finished before the partitions were added
             (src / COUNTS).unlink(missing_ok=True)
+    if COUNTS in files and _json(_read(src / PLAN)) not in (None, _json(files.get(PLAN))):
+        del files[COUNTS]  # of a shorter plan than the one here
     for rel, text in files.items():
         if _read(src / rel) is None or ((overtaken or rel in lacks) and rel not in (PLAN, COUNTS)
                                         and _read(src / rel) != text):  # fmt: skip
             put(rel, text)
+    if WITHDRAWN not in stored.files:
+        (src / WITHDRAWN).unlink(missing_ok=True)
     _drop_lost_lock(store, src)
     note_level(src, stored)
     return written
@@ -1224,8 +1245,14 @@ def pull_parts(
     in a table still brings its old file, which storage keeps. A part finished here that storage
     does not hold is left alone: the stored files of its number are another fetch's or day's."""
     jobs: list[tuple[str, Path]] = []
+    level: list[tuple[Path, Stored]] = []
     for src in sources:
+        fresh = not state_files(lake / src)
         top, folders = store.list_dir(f"{src}/")
+        if BUNDLE in top and fresh and tables is None:
+            stored = stored_state(store, src)
+            if not stored.markers:  # one store: nothing else will say what this copy is made from
+                level.append((lake / src, stored))
         counts = lake / src / "_counts.json"
         if BUNDLE in top and not counts.exists():
             # The finished-build marker, from the state bundle: a match run counts a source
@@ -1248,20 +1275,28 @@ def pull_parts(
                         dest.exists() and dest.stat().st_size == size):  # fmt: skip
                     continue
                 jobs.append((f"{src}/{table}/{name}", dest))
-    return download_all(store, jobs, PULL_WORKERS)
+    written = download_all(store, jobs, PULL_WORKERS)
+    for folder, stored in level:
+        note_level(folder, stored)
+    return written
 
 
 def _made_here(store: Store, src: Path) -> set[str]:
     """The numbers of the parts finished here that the stored state does not name."""
     if not (mine := _local_markers(src)):
         return set()
-    theirs = stored_state(store, src.name).markers
+    theirs, known = stored_state(store, src.name).markers, _base(src).get("parts", ())
 
     def day(text: str) -> Any:
         return (_json(text) or {}).get("params")
 
-    return {part_of(n) for n, text in mine.items() if n not in theirs
-            or another_fetch(theirs[n], text) or day(theirs[n]) != day(text)}  # fmt: skip
+    return {
+        part_of(n)
+        for n, text in mine.items()
+        if n not in known  # else storage has it, or had: only the state here is old
+        and any(src.glob(f"[!_]*/{part_of(n)}*.parquet"))
+        and (n not in theirs or another_fetch(theirs[n], text) or day(theirs[n]) != day(text))
+    }
 
 
 def pull_dir(store: Store, prefix: str, local: Path) -> int:
