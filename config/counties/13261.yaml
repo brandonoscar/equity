@@ -19,7 +19,7 @@ fields:
   mail_city: PSTLCITY
   mail_state: PSTLSTATE
   mail_zip: PSTLZIP5
-  situs_line1: SITEADDRES  # '323 MAIN RD' (blank on 1,838 rows; '0 ...' on 22)
+  situs_line1: SITEADDRES  # '100 TEST RD' (blank on 1,838 rows; '0 ...' on 22)
   situs_state: {const: GA}
   situs_zip: ZIP
   land_value: LNDVALUE

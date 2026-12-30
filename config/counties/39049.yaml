@@ -18,7 +18,7 @@ fields:
   # MAILNME1/MAILNME2 hold the owner's address (street; 'COLUMBUS, OH 43215-5661'), not names.
   mail_line1: MAILNME1
   mail_city_state_zip: MAILNME2
-  situs_line1: SITEADDRESS   # street only ('1658 MARINA DR'); no site city in the layer
+  situs_line1: SITEADDRESS   # street only ('100 TEST DR'); no site city in the layer
   situs_state: {const: OH}
   situs_zip: ZIPCD
   land_use_code: CLASSCD         # '510'

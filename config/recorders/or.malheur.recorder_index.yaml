@@ -195,8 +195,8 @@ codes:
   "NOT LIS PEND": {name: "NOT LIS PEND", doc_type: OTHER, grantors: other, grantees: other}
   "NOT LIST PEND": {name: "NOT LIST PEND", doc_type: OTHER, grantors: other, grantees: other}
   "NOT PENDENCY ACT": {name: "NOT PENDENCY ACT", doc_type: OTHER, grantors: other, grantees: other}
-  "NOTC DEF SELL": {name: "NOTC DEF SELL", doc_type: OTHER, grantors: other, grantees: other}
-  "NOTC DEFAULT": {name: "NOTC DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTC DEF SELL": {name: "NOTC DEF SELL", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
+  "NOTC DEFAULT": {name: "NOTC DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "NOTICE OF CONTRACT DEFT AFF OF MAIL": {name: "NOTICE OF CONTRACT DEFT AFF OF MAIL", doc_type: OTHER, grantors: other, grantees: other}
   "OIL GAS LEASE": {name: "OIL GAS LEASE", doc_type: OTHER, grantors: other, grantees: other}
   "OPTION TO PURCHASE": {name: "OPTION TO PURCHASE", doc_type: OTHER, grantors: other, grantees: other}

@@ -14,10 +14,15 @@ Per judgment (one row per matched parcel, or one row with no parcel):
   amount        the judgment's principal; else the judgment terms' principal; else the largest
                 dollar figure in a docket entry that mentions a judgment (amount_basis says
                 which: judgment, judgment_terms, docket_text)
-  satisfied_on  the first docket entry that mentions a satisfaction of the judgment, with its
-                text; vacated_on likewise for a vacatur (facts; the search decides what to hide).
-                A partial satisfaction (PARTIAL: it says partial, or "AS TO <one defendant>")
-                is partial_satisfied_on instead: the judgment stands
+  satisfied_on  the source's own judgment_event 'satisfied' (search_index loads them as
+                judgment_events) once every judgment of the case has ended, else the first
+                docket entry that mentions a satisfaction of the judgment, with its text
+                (satisfaction_text names the event row when the event decided);
+                vacated_on likewise for a judgment_event 'vacated' or a vacatur in the docket
+                (facts; the search decides what to hide). A partial satisfaction (an event
+                'partial_satisfaction', with its amount in the text; or a docket entry that
+                says partial, or "AS TO <one defendant>"; or a case where only some of its
+                judgments ended) is partial_satisfied_on instead: the judgment stands
   obligors      every party of the case the source prints as owing its judgments
                 (judgment_obligors: ref, name, role, liability), else, for a source that writes
                 none, the debtor side with role empty; released_on on an obligor whose name key
@@ -25,7 +30,8 @@ Per judgment (one row per matched parcel, or one row with no parcel):
                 empty: nothing guessed). obligor_count counts them
   grade         against each owner with the debtor's exact name key in the same state:
                 A same_name_same_address (the debtor's address is the owner's mailing address
-                  or the parcel's situs: the same address_id, as search --grade compares)
+                  or the parcel's situs: the same record, or the same street line and ZIP as
+                  the matcher compares them, as search --grade does)
                 B same_name_same_zip; same_business_same_county (an organization's name, on a
                   parcel in the county of the court; county courts only)
                 C same_name_same_state
@@ -47,7 +53,7 @@ from typing import Any
 
 import duckdb
 
-from equity import bankruptcy_facts
+from equity import bankruptcy_facts, debt_status
 
 MAX_PARCELS = 25
 # A docket entry that satisfies a judgment only in part: it says partial, or it names whom it
@@ -55,6 +61,55 @@ MAX_PARCELS = 25
 # that is all of them. The judgment stands (against the others).
 PARTIAL = ("(text ILIKE '%partial%' OR (regexp_matches(upper(text), '\\bAS T[OI]\\s')"
            " AND upper(text) NOT LIKE '%AS TO ALL%'))")  # fmt: skip
+
+# The source's own judgment events, by case: a case's judgments all ended (satisfied or
+# vacated, the latest date; satisfied when any ended so) end it; some ended, or a partial
+# satisfaction, leave it standing as partly satisfied. Built from judgment_events and
+# judgment_ids when the index holds them (search_index), else empty.
+_EV_SQL = """
+CREATE OR REPLACE TEMP TABLE _cj_ev AS
+WITH e AS (
+    SELECT i.source_id, i.case_uid, i.judgment_uid, e.event, e.event_date, e.amount
+    FROM judgment_events e JOIN judgment_ids i USING (source_id, judgment_uid)
+    WHERE e.source_id IN (SELECT source_id FROM _cj_src) AND e.event_date IS NOT NULL
+), per AS (  -- each judgment: its first ending, and its partial payments
+    SELECT source_id, case_uid, judgment_uid,
+           min(event_date) FILTER (WHERE event IN ('satisfied', 'vacated')) AS ended_on,
+           bool_or(event = 'satisfied') AS satisfied,
+           min(event_date) FILTER (WHERE event = 'partial_satisfaction') AS partial_on,
+           sum(amount) FILTER (WHERE event = 'partial_satisfaction') AS partly_paid
+    FROM e GROUP BY ALL
+), n AS (
+    SELECT source_id, case_uid, count(DISTINCT judgment_uid) AS judgments
+    FROM judgment_ids WHERE source_id IN (SELECT source_id FROM _cj_src) GROUP BY ALL
+), c AS (
+    SELECT per.source_id, per.case_uid, any_value(n.judgments) AS judgments,
+           count(per.ended_on) AS ended, max(per.ended_on) AS ended_on,
+           bool_or(per.satisfied) AS satisfied,
+           least(min(per.partial_on), min(per.ended_on)) AS first_on,
+           sum(per.partly_paid) AS partly_paid
+    FROM per JOIN n USING (source_id, case_uid) GROUP BY ALL
+)
+SELECT source_id, case_uid,
+       CASE WHEN ended = judgments AND satisfied THEN ended_on END AS satisfied_on,
+       CASE WHEN ended = judgments AND satisfied THEN 'judgment_event: satisfied' END
+         AS satisfaction_text,
+       CASE WHEN ended = judgments AND NOT satisfied THEN ended_on END AS vacated_on,
+       CASE WHEN ended < judgments AND first_on IS NOT NULL THEN first_on END
+         AS partial_satisfied_on,
+       CASE WHEN ended < judgments AND first_on IS NOT NULL
+            THEN 'judgment_event: ' || CASE WHEN ended > 0
+                 THEN ended || ' of ' || judgments || ' judgments ended'
+                 ELSE 'partial_satisfaction' END
+                 || coalesce(', ' || CAST(partly_paid AS VARCHAR) || ' paid', '') END
+         AS partial_satisfaction_text
+FROM c
+"""
+_EV_EMPTY = """
+CREATE OR REPLACE TEMP TABLE _cj_ev (source_id VARCHAR, case_uid VARCHAR, satisfied_on DATE,
+    satisfaction_text VARCHAR, vacated_on DATE, partial_satisfied_on DATE,
+    partial_satisfaction_text VARCHAR)
+"""
 
 _SQL = """
 CREATE OR REPLACE TEMP TABLE _cj AS
@@ -89,12 +144,20 @@ SELECT j.source_id, j.case_uid, j.entered_on, j.judgment_type,
        CASE WHEN j.principal IS NOT NULL THEN 'judgment'
             WHEN jt.principal IS NOT NULL THEN 'judgment_terms'
             WHEN dk.amount IS NOT NULL THEN 'docket_text' END AS amount_basis,
-       dk.satisfied_on, dk.satisfaction_text, dk.partial_satisfied_on,
-       dk.partial_satisfaction_text, dk.vacated_on,
+       -- the source's own events first (_cj_ev), then the docket text
+       coalesce(ev.satisfied_on, dk.satisfied_on) AS satisfied_on,
+       CASE WHEN ev.satisfied_on IS NOT NULL THEN ev.satisfaction_text
+            ELSE dk.satisfaction_text END AS satisfaction_text,
+       coalesce(ev.partial_satisfied_on, dk.partial_satisfied_on) AS partial_satisfied_on,
+       CASE WHEN ev.partial_satisfied_on IS NOT NULL THEN ev.partial_satisfaction_text
+            ELSE dk.partial_satisfaction_text END AS partial_satisfaction_text,
+       coalesce(ev.vacated_on, dk.vacated_on) AS vacated_on,
        c.court_id, c.case_number, c.case_type, c.nature_of_suit, c.status AS case_status,
+       printed_status(j.source_id, 'court_case', 'status', c.status) AS printed_status,
        CASE WHEN s.state = 'US' THEN upper(substr(c.court_id, 4, 2)) ELSE s.state END AS state,
        src.county_fips
 FROM j LEFT JOIN jt USING (source_id, case_uid) LEFT JOIN dk USING (source_id, case_uid)
+LEFT JOIN _cj_ev ev USING (source_id, case_uid)
 LEFT JOIN cases c USING (source_id, case_uid)
 JOIN sources s USING (source_id) JOIN _cj_src src USING (source_id)
 WHERE j.entered_on IS NOT NULL;
@@ -109,7 +172,7 @@ SELECT p.source_id, p.case_uid, p.party_id,
        CASE WHEN p.role = 'debtor' OR (p.role = 'defendant' AND NOT p.has_debtor) THEN 'debtor'
             WHEN p.role IN ('creditor', 'plaintiff') THEN 'creditor' END AS side,
        n.raw_name, n.name_key, n.party_kind, n.org_form, n.name_flag, a.street_key, a.zip5,
-       n.address_id, name_suffix(n.raw_name) AS suffix
+       n.address_id, name_suffix(n.raw_name) AS suffix, nullif(street_norm(a.line1), '') AS street
 FROM p JOIN names n ON n.source_id = p.source_id AND n.party_id = p.party_id
 LEFT JOIN addresses a ON a.address_id = n.address_id
 WHERE p.role IN ('debtor', 'defendant', 'creditor', 'plaintiff');
@@ -168,11 +231,12 @@ WITH pc AS (
     SELECT address_id FROM _cj_own WHERE address_id IS NOT NULL
     UNION SELECT situs_address_id FROM pc WHERE situs_address_id IS NOT NULL
 ), ad AS (
-    SELECT a.address_id, a.street_key, a.zip5 FROM addresses a JOIN ids USING (address_id)
+    SELECT a.address_id, nullif(street_norm(a.line1), '') AS street, a.zip5
+    FROM addresses a JOIN ids USING (address_id)
 )
 SELECT o.name_key, o.source_id, o.party_id, o.parcel_uid, sf.state,
-       o.address_id AS m_addr, ma.zip5 AS m_zip, pc.situs_address_id AS s_addr, sa.zip5 AS s_zip,
-       o.suffix
+       o.address_id AS m_addr, ma.zip5 AS m_zip, ma.street AS m_street,
+       pc.situs_address_id AS s_addr, sa.zip5 AS s_zip, sa.street AS s_street, o.suffix
 FROM _cj_own o JOIN _cj_fips sf ON sf.fips = left(o.parcel_uid, 2)
 LEFT JOIN ad ma ON ma.address_id = o.address_id
 LEFT JOIN pc ON pc.source_id = o.source_id AND pc.parcel_uid = o.parcel_uid
@@ -181,13 +245,15 @@ LEFT JOIN ad sa ON sa.address_id = pc.situs_address_id;
 CREATE OR REPLACE TEMP TABLE _cj_match AS
 WITH m AS (
     SELECT d.source_id, d.case_uid, d.party_id, o.parcel_uid,
-           max(CASE WHEN d.address_id IS NOT NULL
-                     AND d.address_id IN (o.m_addr, o.s_addr) THEN 3
+           max(CASE WHEN d.address_id IN (o.m_addr, o.s_addr)
+                     OR (d.street = o.m_street AND d.zip5 = o.m_zip)
+                     OR (d.street = o.s_street AND d.zip5 = o.s_zip) THEN 3
                     WHEN d.zip5 IS NOT NULL AND d.zip5 IN (o.m_zip, o.s_zip) THEN 2
                     WHEN (d.party_kind = 'org' OR d.org_form IS NOT NULL)
                          AND left(o.parcel_uid, 5) = cj.county_fips THEN 1
                     ELSE 0 END) AS level,
-           bool_or(d.address_id IS NOT NULL AND d.address_id = o.s_addr) AS at_situs,
+           coalesce(bool_or(d.address_id = o.s_addr
+                            OR (d.street = o.s_street AND d.zip5 = o.s_zip)), false) AS at_situs,
            list(DISTINCT o.source_id || ':' || o.party_id) AS owner_refs
     FROM _cj_debtors d JOIN _cj cj USING (source_id, case_uid)
     JOIN _cj_owners o ON o.name_key = d.name_key AND o.state = d.state
@@ -229,7 +295,7 @@ WITH cred AS (
       AND NOT EXISTS (SELECT 1 FROM instrument_refs f WHERE f.source_id = m.source_id
                       AND f.to_uid = m.instrument_uid
                       AND f.ref_type IN ('releases', 'satisfies_judgment'))
-      AND coalesce(m.doc_type_raw, '') NOT LIKE '%(satisfied)'
+      AND NOT debt_closed(m.doc_type_raw)  -- marked paid, vacated or released (debt_status)
     UNION ALL  -- property tax listed delinquent on the parcel (no amount printed)
     SELECT DISTINCT r.source_id, r.case_uid, r.parcel_uid, t.source_id || ':' || t.certificate_no,
            'delinquent_property_tax', CAST(NULL AS VARCHAR), CAST(NULL AS DATE), t.observed_on,
@@ -301,7 +367,15 @@ SELECT r.source_id || ':' || r.case_uid AS judgment_ref,
        cj.amount_basis, cj.satisfied_on, cj.satisfaction_text, cj.partial_satisfied_on,
        cj.partial_satisfaction_text, cj.vacated_on,
        r.street_key AS debtor_street_key, r.zip5 AS debtor_zip,
-       coalesce(ob.obligor_count, 0) AS obligor_count, ob.obligors
+       coalesce(ob.obligor_count, 0) AS obligor_count, ob.obligors,
+       -- one status, with its reason (equity.debt_status): a dated ending, else the printed word
+       CASE WHEN cj.satisfied_on IS NOT NULL THEN 'paid'
+            WHEN cj.vacated_on IS NOT NULL THEN 'vacated'
+            ELSE coalesce(cj.printed_status, 'open') END AS debt_status,
+       CASE WHEN cj.satisfied_on IS NOT NULL THEN cj.satisfaction_text
+            WHEN cj.vacated_on IS NOT NULL THEN 'vacated on ' || cj.vacated_on
+            WHEN cj.printed_status IS NOT NULL THEN 'status=' || cj.case_status
+       END AS debt_status_reason
 FROM rows r JOIN _cj cj USING (source_id, case_uid)
 LEFT JOIN cred c USING (source_id, case_uid)
 LEFT JOIN _cj_obligors ob ON ob.source_id = r.source_id AND ob.case_uid = r.case_uid
@@ -363,8 +437,21 @@ def store_court_judgments(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: 
     if sol:
         con.executemany("INSERT INTO _j_sol VALUES (?, ?)", [list(r) for r in sol])
     log(f"court judgments from {len(srcs)} sources")
+    tables = {str(r[0]) for r in con.execute("SELECT table_name FROM duckdb_tables()").fetchall()}
+    con.execute(_EV_SQL if {"judgment_events", "judgment_ids"} <= tables else _EV_EMPTY)
+    debt_status.install(con)
     for stmt in (s for s in _SQL.replace("__PARTIAL__", PARTIAL).split(";\n") if s.strip()):
         con.execute(stmt)
+    unknown = con.execute("""
+        SELECT DISTINCT cj.source_id, cj.case_status FROM _cj cj
+        WHERE cj.printed_status IS NULL AND cj.source_id IN (
+            SELECT source_id FROM debt_status_word WHERE tbl = 'court_case')
+        ORDER BY ALL LIMIT 10""").fetchall()  # a printed word the config does not list
+    if unknown:
+        raise debt_status.UnknownStatusWord(
+            "court case statuses not in config/debt_status.yaml: "
+            + ", ".join(f"{src} {word!r}" for src, word in unknown)
+        )
     log("court judgments: matched to owners")
     debt = ", ".join(f"'{t}'" for t in DEBT_TYPES)
     bankruptcy_facts.begin_coverage(con, "court_judgments")

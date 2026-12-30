@@ -18,7 +18,7 @@ pdf_blocks:   # a line with an amount opens a record; a long name or legal runs 
   fields:
     owner: {region: who, pattern: '^\s*(.+?)\s*$'}
     property: {region: what, pattern: '^\s*(.+?)\s*$'}
-    # '1713 MACARTHUR RD - Hays, KS 67601-2539BLK 02 LOT 02 ...'; '00000 E 37TH ST' has no number
+    # '100 TEST RD - Hays, KS 67601-2539BLK 02 LOT 02 ...'; '00000 E 37TH ST' has no number
     property_address: {region: what, pattern: '^\s*(?!0+ )(.+?)\s*-\s*[A-Za-z .]+, KS\s*[0-9]{5}'}
     property_city: {region: what, pattern: '-\s*([A-Za-z .]+?), KS\s*[0-9]{5}'}
     property_zip: {region: what, pattern: ', KS\s*([0-9]{5})'}

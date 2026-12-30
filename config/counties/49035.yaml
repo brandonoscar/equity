@@ -13,7 +13,7 @@ min_interval_s: 1.0
 county: {constant: "035"}
 fields:
   parcel_id: parcel_id   # '16183820070000', the same 14-digit id as the statewide UGRC layers
-  owner1: own_name       # all owners on one line ('CARLOS A REYNOSO (JT); ANA RUTH REYNOSO (JT)')
+  owner1: own_name       # all owners on one line ('BOB A TESTOWNER (JT); ANN RUTH TESTOWNER (JT)')
   mail_line1: own_addr
   mail_line2: own_apt_num
   mail_zip: own_zip      # own_citystate ('SALT LAKE CITY UT') holds city and state with no ZIP, not mapped

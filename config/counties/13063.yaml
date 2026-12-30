@@ -11,7 +11,7 @@ min_interval_s: 1.0
 county: {constant: "063"}
 fields:
   parcel_id: PARCELID    # '13184A E007' (the space is removed in the normalized id)
-  owner1: OWNERNME       # 'BOOTH GARY R AND BOOTH CORY'
+  owner1: OWNERNME       # 'TESTOWNER BOB R AND TESTOWNER ANN'
   mail_line1: PSTLADDRES
   mail_city: PSTLCITY
   mail_state: PSTLSTATE

@@ -78,6 +78,11 @@ means the claim is released or a statement of release is stored for it (`claim_e
 `no_release_found` means its source states a release of some claim on or before this one's
 date (coverage by source, not county); otherwise `releases_not_loaded`.
 
+`claims.payoffs` reads `payoffs not checked` on an unreleased Florida debt whose own source states
+no release of any claim on or before its date, unless the source is a list its publisher keeps to
+what is still owed (`config/payoffs.yaml`, `matching/payoffs.py`); empty otherwise. The lead export,
+the intake sheet (notes and lead flags) and the `open_claims` search show it. The debt stays listed.
+
 `release_problem` (yes/no): the matched release cites the lien but was recorded before it.
 `statutory_deadline` (date, may be empty) and `deadline_rule_ref`: the last day of the lien's
 life under the cited, owner-approved state rule. Empty when no rule is loaded.
@@ -730,6 +735,16 @@ the list row: more than one is stated, never resolved). No fuzzy or partial name
 a list row with no link may be recorded under another name or amount, or where no index with
 amounts is loaded.
 
+### Recorded mortgage ↔ parcel by its printed lot (`instrument_parcel`, `equity.lot_links`)
+Rule `lot_link.one_property` v1, for the counties `config/parcel_lots.yaml` marks `tie`, written to
+`data/lake/<recorder source>/instrument_parcel/lot_links.parquet` with `method` `legal_desc_rule`: a
+current MORTGAGE or DEED_OF_TRUST with no parcel of its own, whose legal description is read in full
+(`equity.legal_lots`; subdivision names learned from deeds tied by book and page) and can mean
+exactly one parcel of the county's roll. Every part prints a known subdivision and a lot, four lots
+at most, and the parcel's own number holds one of them and the block when one is printed.
+`evidence` holds `label` (`linked by rule`: worked out, never printed on the record), the rule, and
+the subdivisions, blocks and lots read. How often it is right: `docs/mortgage_search.md`.
+
 ### Recorded deed ↔ parcel by book and page (`instrument_parcel`, `equity.deed_links`)
 Rule `deed_link.book_page` v1 (`config/deed_links.yaml`), written to
 `data/lake/<recorder source>/instrument_parcel/deed_links.parquet` with `method`
@@ -747,6 +762,49 @@ series per kind and prints no book and page: Dutchess NY's deed `2022-1234` is b
 page `1234` on the state's assessment roll. The recorder's `number` and `roll_book` patterns
 say which parts are compared, and only documents of the listed doc_types are looked at (a
 mortgage may carry the same number).
+
+Rule `deed_link.sale_book_page` v1 is the same comparison against a sales file, which prints the
+book and page of every sale it holds, not only each parcel's latest deed (Florida's
+`fl.dor.sdf`: sales of 2025 and 2026). The deed must be the only document at the sale's book and
+page and be recorded in the sale's month or the three after it; the file prints no day. It takes
+every parcel of the sale. `evidence` holds `sales_source_id`, `sale_source_record_id` and
+`sale_month` in place of the roll's three. A deed and parcel the roll ties keep the roll's row.
+
+### Recorded mortgage ↔ parcel, linked by rule (`instrument_parcel`, `equity.mortgage_links`)
+Written to `data/lake/<recorder source>/instrument_parcel/mortgage_links.parquet` for the sources
+of `config/mortgage_links.yaml`. These parcels are worked out, never printed on the record:
+`evidence.label` is always `linked by rule`, with the rule and both documents' references, and
+they are shown that way. Provenance is the linked document's own. How they were tested and how
+far they reach: `docs/mortgage_links.md`.
+
+| Rule and `method` (V0066) | A document is linked when |
+|---|---|
+| `mortgage_link.same_day_deed` v1, `same_day_deed` | a current MORTGAGE or DEED_OF_TRUST with no parcel of its own; exactly one current DEED of the same source and county, recorded the same day, names as grantee the exact name key of one of its borrowers (two or more words, not also its lender), counting deeds tied to a parcel or not; that deed is tied to exactly one parcel; and the two legal descriptions, where both print a number, have one in common (`legal_descriptions`: `same words`, `share a number` or `not compared`) |
+| `mortgage_link.cited_mortgage` v1, `cited_document` | a current assignment, payoff, partial release, modification, extension, subordination or trustee substitution with no parcel of its own that cites a mortgage (`instrument_ref`) recorded on or before it: it takes that mortgage's parcels (`mortgage_parcel` says whether those are printed in the index or linked by rule). A partial release takes one only when the mortgage has a single parcel |
+
+A mortgage without a link says nothing about any parcel: a refinance has no deed beside it. An
+index that prints no loan amount still shows that a mortgage exists, amount unknown.
+
+### ACRIS citation by CRFN or reel and page (`instrument_ref`, `equity.ref_links`)
+Rule `ref_link.acris_citation` v1, written to
+`data/lake/<ACRIS source>/instrument_ref/ref_links.parquet` with `method` `index_xref` (the
+citation is ACRIS's own cross-reference; only the key it cites by is looked up). A citation is
+one CRFN or one reel citation (year, borough, reel, page, all above zero) of a current
+`unresolved_reference` data_issue of `ny.nyc.acris.real` or `ny.nyc.acris.personal`. It links
+the citing document to the one current instrument of the same source whose `instrument_number`
+is that CRFN, or whose `book_type` is REEL with that reel as `book` and that page as `page`
+(leading zeros ignored), recorded in the borough's county in the reel's year. Exactly one
+document must carry the key, it must be another document, and it must be recorded on or before
+the citing one; otherwise no row. A release (`releases`) must also be recorded on every parcel
+the cited document is recorded on: one on some of a blanket mortgage's lots frees those lots, not
+the mortgage, and one on none of them cannot be told from an error, so neither has a row (a cited
+document with no parcel is not checked). `ref_type` is the citing document's. A partial release takes
+the citing document's one parcel as `scope_parcel_uid`, and with several parcels has no row. A
+pair the source's own `instrument_ref` rows already hold is not repeated. Provenance is the
+data_issue's (the citing document's source record). Rewritten by each run; run it again after
+each ACRIS build. On the lake of 2026-12-27 it wrote 5,498,087 rows for `ny.nyc.acris.real`
+(540,296 citations name no loaded document, 168,009 releases miss a lot of the cited document,
+63,942 partial releases cover several parcels).
 
 ### Federal judgment registrations (source `us.courtlistener.judgment_registrations`)
 
@@ -1052,5 +1110,6 @@ required (null selects nothing). Examples of the buyer's screens, written as sea
 | Lender sued the mortgagor | over the search index: an unreleased mortgage or deed of trust of `state` whose lender (`lender_roles`) has the name of a plaintiff on a later-filed court case of the state that names, as defendant, a party with the borrower's name (`borrower_roles`); organizations by `org_key`, others by name key with no name flag; the lender of record only (assignees not read); computed when the search runs, every row a `name_match_lead` citing mortgage, lender, borrower, case, plaintiff and defendant (`lender_sued_mortgagor`) |
 | Court renewal not recorded (or the reverse) | from `court_land.renewal_dates` (the lake rule rows, the `court_land` view `equity.rules.searches` adds): `court_only` when the court shows a renewal (`court_renewals > 0`), none is recorded (`land_renewals = 0`) and the judgment has a recorded judgment; `land_only` when a renewal is recorded and the court shows none. Dates, events, documents and `court_source_renewal_events` shown; a side with no date is none loaded, not none happened (`court_renewal_unrecorded`; `side` a setting) |
 | Court and land satisfaction dates differ | from `court_land.satisfaction_dates`: `court_only` (court satisfaction date, no recorded one), `land_only` (recorded, no court one) or `both` when both are dated and `abs(land_minus_court_days)` > `max_gap_days` (a setting, unset by default: then only the one-sided rows). `court_source_satisfied_events` shown (0: the court source loads no satisfactions); nothing says which side is right (`court_land_satisfaction_gap`; `side` a setting) |
+| Unusual links | nine searches over the search index that tie a debtor to someone the debt does not name (`two_debtors_co_own_parcel`, `co_borrower_not_on_debt`, `ucc_co_debtor_not_on_debt`, `grantee_at_debtor_company_address`, `debtor_companies_share_address`, `debtors_repeatedly_together`, `debtor_on_permit_for_others_land`, `garnishee_in_other_cases`, `debtor_company_sponsors_plan`): name or address leads, never liability; see `docs/unusual_links.md` |
 | Lead minimum | `people.open_claim_amount` ≥ $30,000 (a search setting, not stored; `lead_minimum`) |
 | Involuntary-bankruptcy inputs | `open_claim_count` ≥ N and `open_claim_amount` ≥ the 11 U.S.C. 303(b) amount, with judgment counts (`involuntary_bankruptcy_inputs`) |

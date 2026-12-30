@@ -1,0 +1,131 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 24865,
+   "PartyName": "TESTOWNER CD2319 LLC",
+   "PropertyNumber": "019-256-14-0-00-00-001.01-1"
+  },
+  {
+   "OBJECTID": 24866,
+   "PartyName": "TESTOWNER F18EE6 LLC",
+   "PropertyNumber": "019-256-14-0-00-00-001.00-0"
+  },
+  {
+   "OBJECTID": 24867,
+   "PartyName": "TESTOWNER 59ECEE",
+   "PropertyNumber": "019-256-13-0-00-00-008.00-0"
+  },
+  {
+   "OBJECTID": 24868,
+   "PartyName": "TESTOWNER 57611C",
+   "PropertyNumber": "019-256-13-0-00-00-007.00-0"
+  },
+  {
+   "OBJECTID": 24869,
+   "PartyName": "TESTOWNER C9AC20",
+   "PropertyNumber": "019-256-13-0-00-00-006.00-0"
+  },
+  {
+   "OBJECTID": 24870,
+   "PartyName": "TESTOWNER 65999A LLC",
+   "PropertyNumber": "019-256-13-0-00-00-005.00-0"
+  },
+  {
+   "OBJECTID": 24871,
+   "PartyName": "TESTOWNER 5E7BFD",
+   "PropertyNumber": "019-256-13-0-00-00-004.00-0"
+  },
+  {
+   "OBJECTID": 24872,
+   "PartyName": "TESTOWNER F8D846",
+   "PropertyNumber": "019-256-13-0-00-00-003.00-0"
+  },
+  {
+   "OBJECTID": 24873,
+   "PartyName": "TESTOWNER 03BE19",
+   "PropertyNumber": "019-256-13-0-00-00-002.00-0"
+  },
+  {
+   "OBJECTID": 24874,
+   "PartyName": "TESTOWNER F6426C",
+   "PropertyNumber": "019-256-13-0-00-00-001.01-0"
+  },
+  {
+   "OBJECTID": 24875,
+   "PartyName": "TESTOWNER ECF199",
+   "PropertyNumber": "019-256-13-0-00-00-001.00-0"
+  },
+  {
+   "OBJECTID": 24876,
+   "PartyName": "TESTOWNER EAA4EF",
+   "PropertyNumber": "019-251-12-0-00-00-004.00-0"
+  },
+  {
+   "OBJECTID": 24877,
+   "PartyName": "TESTOWNER D12159",
+   "PropertyNumber": "019-251-12-0-00-00-003.02-0"
+  },
+  {
+   "OBJECTID": 24878,
+   "PartyName": "TESTOWNER F01681",
+   "PropertyNumber": "019-251-12-0-00-00-003.01-0"
+  },
+  {
+   "OBJECTID": 24879,
+   "PartyName": "TESTOWNER D52A3D",
+   "PropertyNumber": "019-251-12-0-00-00-003.00-0"
+  },
+  {
+   "OBJECTID": 24880,
+   "PartyName": "TESTOWNER 91CA02",
+   "PropertyNumber": "019-251-12-0-00-00-002.00-0"
+  },
+  {
+   "OBJECTID": 24881,
+   "PartyName": "TESTOWNER ECF199",
+   "PropertyNumber": "019-251-12-0-00-00-001.00-0"
+  },
+  {
+   "OBJECTID": 24882,
+   "PartyName": "TESTOWNER E9F530",
+   "PropertyNumber": "019-251-11-0-00-00-002.01-0"
+  },
+  {
+   "OBJECTID": 24883,
+   "PartyName": "TESTOWNER E9F530",
+   "PropertyNumber": "019-251-11-0-00-00-002.00-0"
+  },
+  {
+   "OBJECTID": 24884,
+   "PartyName": "TESTOWNER F874E9",
+   "PropertyNumber": "019-251-11-0-00-00-001.01-0"
+  },
+  {
+   "OBJECTID": 24885,
+   "PartyName": "TESTOWNER C56EF8 LP",
+   "PropertyNumber": "019-251-11-0-00-00-001.00-0"
+  },
+  {
+   "OBJECTID": 24886,
+   "PartyName": "TESTOWNER EFF719",
+   "PropertyNumber": "019-251-02-0-00-00-004.00-0"
+  },
+  {
+   "OBJECTID": 24887,
+   "PartyName": "TESTOWNER 936F13 LLC",
+   "PropertyNumber": "019-251-02-0-00-00-003.00-0"
+  },
+  {
+   "OBJECTID": 24888,
+   "PartyName": "TESTOWNER 05D4D4",
+   "PropertyNumber": "019-251-02-0-00-00-002.00-0"
+  },
+  {
+   "OBJECTID": 24889,
+   "PartyName": "TESTOWNER 91CA02",
+   "PropertyNumber": "019-251-02-0-00-00-001.00-0"
+  }
+ ],
+ "layer": "https://services6.arcgis.com/8Y1pfzURRr23GSDj/arcgis/rest/services/DATA/FeatureServer/0",
+ "where": "1=1"
+}

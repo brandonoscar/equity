@@ -190,6 +190,7 @@ sources:
   id.valley.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   mi.wexford.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   ny.orleans.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ny.wayne.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   wa.garfield.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   wa.lincoln.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   wa.wahkiakum.recorder_index: recorded_judgment_or_lien   # the county's document table (ArcGIS)
@@ -405,6 +406,7 @@ sources:
   ca.modoc.recorder_index: recorded_judgment_or_lien
   ca.siskiyou.recorder_index: recorded_judgment_or_lien
   fl.brevard.recorder_index: recorded_judgment_or_lien
+  ut.courts.judgment_documents: court_judgment
   fl.highlands.recorder_index: recorded_judgment_or_lien
   fl.volusia.recorder_index: recorded_judgment_or_lien
   nj.hudson.recorder_index: recorded_judgment_or_lien
@@ -777,6 +779,7 @@ sources:
   ct.enfield.delinquent_taxes: tax_delinquency
   co.pueblo.tax_lien_sale: tax_delinquency
   ri.east_providence.tax_sale: tax_delinquency
+  sd.lawrence.delinquent_taxes: tax_delinquency
   sd.meade.delinquent_taxes: tax_delinquency
   de.kent.sheriff_sale_results: foreclosure
   va.northampton.unpaid_bills: tax_delinquency
@@ -811,11 +814,14 @@ sources:
   mt.big_horn.delinquent_taxes: tax_delinquency
   mt.cascade.delinquent_taxes: tax_delinquency
   mt.fergus.delinquent_taxes: tax_delinquency
+  mt.gallatin.delinquent_taxes: tax_delinquency
   mt.hill.delinquent_taxes: tax_delinquency
   mt.lewis_and_clark.delinquent_taxes: tax_delinquency
   mt.park.delinquent_taxes: tax_delinquency
   mt.powell.delinquent_taxes: tax_delinquency
+  mt.sanders.delinquent_taxes: tax_delinquency
   mt.silver_bow.delinquent_taxes: tax_delinquency
+  mt.stillwater.delinquent_taxes: tax_delinquency
   mt.sweet_grass.delinquent_taxes: tax_delinquency
   mt.daniels.delinquent_taxes: tax_delinquency
   mt.prairie.delinquent_taxes: tax_delinquency
@@ -950,6 +956,7 @@ sources:
   oh.henry.sheriff_sales: foreclosure
   oh.henry.tax_sales: foreclosure
   tn.montgomery.tax_sale_results: foreclosure
+  tn.weakley.delinquent_taxes: tax_delinquency
   oh.hancock.sheriff_sales: foreclosure
   oh.hancock.sheriff_sales_archive: foreclosure
   oh.marion.sheriff_sales: foreclosure
@@ -1098,6 +1105,7 @@ sources:
   oh.stark.foreclosures: foreclosure
   sc.horry.delinquent_tax_sale: tax_delinquency
   sc.york.tax_sale: tax_delinquency
+  sc.florence.delinquent_tax_sale: tax_delinquency
   sc.colleton.delinquent_tax_sale: tax_delinquency
   sc.georgetown.delinquent_tax_sale: tax_delinquency
   sc.georgetown.tax_sale_sold: tax_delinquency

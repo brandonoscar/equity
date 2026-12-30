@@ -5,7 +5,7 @@
 #
 # Drafted on 2026-12-22 from the 60 document types seen in names starting A, M, S and W in
 # 2017, 2021 and 2025 (the archive publishes no type list; a type not seen yet loads as OTHER with an
-# unknown_doc_code issue). Mapped by hand: DEED 1, DEED_OF_TRUST 1, LEASE 2, MORTGAGE 1, OTHER 53, RESTRICTIVE_COVENANT 1, TRANSFER_ON_DEATH_DEED 1.
+# unknown_doc_code issue). Mapped by hand: DEED 1, DEED_OF_TRUST 1, LEASE 2, MORTGAGE 1, NOTICE_OF_DEFAULT 1, OTHER 52, RESTRICTIVE_COVENANT 1, TRANSFER_ON_DEATH_DEED 1.
 #
 # TODO(Brandon): confirm every mapping. In particular:
 #  - party roles come from the index's own party labels (party_roles; a code's parties: map
@@ -86,7 +86,7 @@ codes:
   "Multi Title": {name: "Multi Title", doc_type: OTHER, grantors: other, grantees: other}
   "Notice Of Levy": {name: "Notice Of Levy", doc_type: OTHER, grantors: other, grantees: other}
   "Notice Tr. Sale": {name: "Notice Tr. Sale", doc_type: OTHER, grantors: other, grantees: other}
-  "Notice/default": {name: "Notice/default", doc_type: OTHER, grantors: other, grantees: other}
+  "Notice/default": {name: "Notice/default", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "P/rel Easement": {name: "P/rel Easement", doc_type: OTHER, grantors: other, grantees: other}
   "Partition Deed": {name: "Partition Deed", doc_type: OTHER, grantors: other, grantees: other}
   "Per Rep Deed": {name: "Per Rep Deed", doc_type: OTHER, grantors: other, grantees: other}

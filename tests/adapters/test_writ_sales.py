@@ -104,7 +104,7 @@ TARRANT_PAGE = """<html><div class="text section"><p>DELINQUENT TAX</p></div>
 <div class="text section"><p><img src="/divider.png" alt=""/> </p></div>
 <div class="text section">
 <p><b>236-300001-25       Oak Vista H. A., Inc.<i> vs. </i>Ann Doe</b></p>
-<p><b>PROPERTY ADDRESS: 12 Pima Lane, Fort Worth, Texas 76119</b> </p>
+<p><b>PROPERTY ADDRESS: 12 Test Lane, Fort Worth, Texas 76119</b> </p>
 <p><b>WITHDRAWN</b></p><p> </p><p>Lot 9, in Block C, of Oak Vista.</p></div>
 <div class="text section">
 <p><b>DC-26-07123 </b>   Bob Roe d/b/a Roe Restoration<i> vs.</i><b> Mayas One, LLC</b></p>
@@ -148,12 +148,12 @@ def test_dates_addresses_and_names() -> None:
     assert parse_date("the 25th day of August, A.D., 2026") == date(2026, 8, 25)
     assert parse_date("12/08/2026") == date(2026, 12, 8)
     assert parse_date("February 30, 2026") is None and parse_date("Case 2025") is None
-    a = parse_address("2937 Pima Lane, Fort Worth, Texas 76119", "TX")
+    a = parse_address("100 Test Lane, Fort Worth, Texas 76119", "TX")
     assert a is not None and (a["line1"], a["city"], a["state"], a["zip5"]) == (
-        "2937 PIMA LANE", "FORT WORTH", "TX", "76119")  # fmt: skip
-    b = parse_address("2935 8th ST W 32254.", "FL")
+        "100 TEST LANE", "FORT WORTH", "TX", "76119")  # fmt: skip
+    b = parse_address("100 8th ST W 32254.", "FL")
     assert b is not None and (b["line1"], b["city"], b["state"], b["zip5"]) == (
-        "2935 8TH ST W", None, "FL", "32254")  # fmt: skip
+        "100 8TH ST W", None, "FL", "32254")  # fmt: skip
     assert parse_address("Lot 4, Block 2", "TX") is None and parse_address(None, "TX") is None
     assert debtor_name("ANN DOE AND BOB DOE, JOINTLY AND SEVERALLY") == "ANN DOE AND BOB DOE"
     assert debtor_name("ROE CHURCH, INC., the within named defendant") == "ROE CHURCH, INC."

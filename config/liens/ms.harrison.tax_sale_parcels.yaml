@@ -26,7 +26,7 @@ parties:
   - {role: other, name: Prior_Lienholder_2, person_names: false}
   - {role: creditor, const: Harrison County Tax Collector}
 parcel: {kind: pin, field: PARCEL_ID, county_fips: "28047"}
-extra_pii: [Address_3, Address_5, Address_6, Parcel_Location]
+extra_pii: [Address_3, Address_5, Address_6, Parcel_Location, Prior_Lienholder_1, Prior_Lienholder_2]
 terms:
   url: https://services3.arcgis.com/giRjiTL1UH17pAvy/arcgis/rest/services/MSGCHrsnCntyDelinquentParcelAuctions2025Official/FeatureServer/0
   summary: "Harrison County MS public ArcGIS Online layer, free, no login. No licenseInfo on the layer."

@@ -10,6 +10,7 @@ loaded named. Without a date every output is the one the code gave before the as
 from __future__ import annotations
 
 import json
+import re
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -139,11 +140,24 @@ def con(tmp_path_factory: pytest.TempPathFactory) -> duckdb.DuckDBPyConnection:
     return _index(tmp / "lake", tmp / "i.duckdb")
 
 
+# Fields piece 14 (the packet for counsel) added; tests/e2e/test_lawyer_packet.py checks them.
+DATED_REPORT = ("data_dates", "parcel_source_dates", "freshness_warnings")
+DATED_PACKAGE = ("data_dates", "freshness_warnings", "documents_to_order")
+PACKET_FIELDS = (("2_who_enforces", "assignment_chain"), ("4_what_defeats", "service_of_process"),
+                 ("4_what_defeats", "statutes"), ("7_net", "payoff"))  # fmt: skip
+PACKET_GAPS = ("service of process:", "chain of assignments:")  # lines it adds to 6
+
+
 def _today_outputs(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
     """Every output with no as-of date, the run date replaced by TODAY (and in the claim
     package the fields that count days to the run date dropped), as JSON text values."""
     r = title_report.report(con, PARCEL)
     assert r is not None
+    # the data dates (piece 14) change with the run date: they are checked apart, and without
+    # them every output is the old one exactly
+    for k in DATED_REPORT:
+        assert k in r, k
+        r.pop(k)
     md = title_report.markdown(r)
     today = r["as_of"]
     r["as_of"] = "TODAY"
@@ -152,6 +166,14 @@ def _today_outputs(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
     p["as_of"] = "TODAY"
     p["questions"]["1_owned"].pop("age_days")
     p["questions"]["4_what_defeats"].pop("clock")
+    for k in DATED_PACKAGE:
+        assert k in p, k
+        p.pop(k)
+    p["questions"]["6_first_step"] = [x for x in p["questions"]["6_first_step"]
+                                      if not x.startswith(PACKET_GAPS)]  # fmt: skip
+    for section, k in PACKET_FIELDS:
+        assert k in p["questions"][section], k
+        p["questions"][section].pop(k)
     out = {
         "stack": forensic.priority_stack(con, PARCEL),
         "stack_lien": forensic.priority_stack(con, PARCEL, "i1"),
@@ -164,7 +186,8 @@ def _today_outputs(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
 
 def test_without_a_date_every_output_is_unchanged(con: duckdb.DuckDBPyConnection) -> None:
     """The stack, the title report and the claim package with no as-of date are exactly what
-    the code gave before the as-of cut was added (as_of_today.json was written from it)."""
+    the code gave before the as-of cut was added (as_of_today.json was written from it, and
+    changed since only where an answer was wrong: a recorded assignment names the holder)."""
     assert _today_outputs(con) == json.loads(SNAPSHOT.read_text())
 
 
@@ -216,7 +239,9 @@ def test_title_report_as_of(con: duckdb.DuckDBPyConnection, tmp_path: Path) -> N
     assert any(x.startswith("registry-of-court deposits") for x in pf["not_loaded"])
     md = title_report.write(r, tmp_path).read_text()
     assert "## Suits pending on 2024-06-01" in md and "## Funds preserved by 2024-06-01" in md
-    assert f"| 2019-07-01 | `{OR}:m2` | MORTGAGE | $40,000 | recorded 2025-02-01, after " in md
+    # each cited ref is followed by the date its source was last read (equity.freshness)
+    assert re.search(rf"\| 2019-07-01 \| `{OR}:m2` \[read [^\]]*\] \| MORTGAGE \| \$40,000 \| "
+                     r"recorded 2025-02-01, after ", md)  # fmt: skip
     assert "release with no recording date loaded (not counted)" in md
     assert "Garnishment answer in `fl.citrus.civil:k1` entry 1" in md
     assert (tmp_path / f"{PARCEL}_2024-06-01.json").exists()

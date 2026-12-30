@@ -247,6 +247,8 @@ Config keys:
   header_names        file apis: the columns' field names, in order, in place of the header row's
                       own text (a merged 'Address' heading over a number and a street column
                       leaves the second one nameless, and a nameless column is dropped)
+  headerless          file apis: true when the file has no header row, so its first row is data
+                      (with header_names)
   html_text_rows      html: {names, row, more}: a list typed as spaced text, one record per
                       line that `row` matches (one group per name); the lines right after it
                       that `more` matches continue its first column
@@ -331,7 +333,7 @@ Config keys:
                       fetch date, for an annual list whose file carries no date
   url_date            file apis: {field, pattern}: put the date in the file's own address
                       ('...roll-as-of-12-16-2026.xlsm'; the pattern's groups are month, day,
-                      year) in `field` on every row, as ISO text
+                      year, a two-digit one in the 2000s) in `field` on every row, as ISO text
   one_per             file apis: {by: [fields], latest: field, sum: {name: [fields]}, span:
                       {name: field}, join: {name: field}}: a list with a line per tax unit and
                       year, read as one row per `by` (an account). The row is the line with the
@@ -458,6 +460,12 @@ Config keys:
                       when}]: the tax-sale stages the list prints, as tax_sale_event rows on
                       the lien's parcels (equity.adapters.tax_sale_events)
   released_on         optional field: satisfaction date -> RELEASE + instrument_ref
+  closed_on           optional [{field, reason}]: other dates the source prints that close the
+                      lien, each with the reason it gives (a NYS tax warrant's vacate and
+                      expiration dates): one RELEASE instrument per reason with the earliest
+                      such date on or after filing and not after retrieval, its doc_type_raw
+                      '<doc_type_raw> <reason>' (the reason kept, not turned into 'satisfied'),
+                      its number '<uid>-<REASON>', and a releases instrument_ref
   lapse_date          optional field: the filing's lapse date as the filing office states it
                       (a UCC financing statement's), loaded as maturity_date; a year-9999 date
                       means none (ct.sots.liens). When a filing's rows print different dates
@@ -483,8 +491,15 @@ Config keys:
                       with a uid it holds is dropped (Norfolk's past sales files, less the
                       sales its current file, a source of its own, still lists)
   satisfied_flag      optional field: a value in satisfied_values (default true/1/yes/y) marks
-                      the lien satisfied when no satisfaction date is published
-  parties             list of {role, name: field|[fields] | const: text, split (optional
+                      the lien satisfied when no satisfaction date is published.
+                      satisfied_needs_no_balance: true marks it only when the amount (a
+                      balance due) is blank or 0: a status that can say "terms met" beside
+                      a balance still owed. A source listed in config/debt_status.yaml
+                      takes its status from there instead (equity.debt_status: every
+                      printed word mapped, an unlisted word stops the load), and the
+                      record carries that status's mark: " (satisfied)" for paid,
+                      " (vacated)", " (released)", " (dismissed)", " (written off)"
+  parties           list of {role, name: field|[fields] | const: text, split (optional
                                separator, or a list of them: one field holding several names,
                                e.g. ' | '), strip (optional characters trimmed from each
                                name, e.g. '"' around '"DOE, JANE","ROE, JOHN"'), cut_at
@@ -616,6 +631,7 @@ from typing import Any, ClassVar
 import yaml
 from python_calamine import CalamineWorkbook
 
+from equity import debt_status
 from equity.adapters import (
     eagle_treasurer,
     nj_wipp,
@@ -846,6 +862,10 @@ def load_lien_config(path: Path) -> LienConfig:
     missing = [k for k in need if k not in data]
     if missing:
         raise LienConfigError(f"{path.name}: missing {missing}")
+    for spec in data.get("closed_on") or []:
+        if not (isinstance(spec, dict) and spec.get("field")
+                and re.fullmatch(r"[a-z_]+", str(spec.get("reason") or ""))):  # fmt: skip
+            raise LienConfigError(f"{path.name}: closed_on needs a field and a lower-case reason")
     if data.get("partition", "year") not in ("year", "month", "none", "oid"):
         raise LienConfigError(f"{path.name}: partition must be year, month, none or oid")
     if data.get("partition") == "oid" and (api != "arcgis" or "layer_url" not in data):
@@ -887,6 +907,15 @@ def load_lien_config(path: Path) -> LienConfig:
             raise LienConfigError(f"{path.name}: enrich where: need an arcgis or socrata table")
     if not data.get("parcel") and not data.get("county_fips"):
         raise LienConfigError(f"{path.name}: needs parcel or county_fips")
+    if data.get("source_id") in debt_status.sources():
+        if data.get("satisfied_flag"):
+            raise LienConfigError(f"{path.name}: its status is read from config/debt_status.yaml:"
+                                  " drop satisfied_flag")  # fmt: skip
+        status_fields = {f["field"] for f in
+                         debt_status.load()["sources"][data["source_id"]]["fields"]}  # fmt: skip
+        missing = sorted(status_fields - set(data["select"])) if data.get("select") else []
+        if missing:
+            raise LienConfigError(f"{path.name}: debt_status.yaml reads {missing}, not selected")
     unknown = set(data.get("facts") or {}) - set(VOCABULARIES[("instrument_fact", "fact")])
     if unknown:
         raise LienConfigError(f"{path.name}: unknown facts {sorted(unknown)}")
@@ -1203,7 +1232,7 @@ def url_date(url: str, pattern: str) -> str | None:
     if m is None:
         return None
     month, day, year = (int(g) for g in m.groups())
-    return date(year, month, day).isoformat()
+    return date(year + 2000 if year < 100 else year, month, day).isoformat()
 
 
 def table_rows(table: list[list[str]]) -> list[dict[str, str]]:
@@ -1987,9 +2016,9 @@ STREET_ZIP = re.compile(r"^(?P<line1>.*?[^\s,])[\s,]+(?P<zip>[0-9]{5})(?:-[0-9]{
 
 
 def split_address(text: str | None, form: str = "comma") -> dict[str, str | None]:
-    """'259 Drum Point Road, Brick, NJ 08723' -> line1, city, state, zip. form slash reads
-    '2623 NW 74TH PL / GAINESVILLE FL 32653-1251', city_state_zip 'Acton, MA 01720' (no
-    street line). A slash address missing its slash ('974 ALLISON ST JACKSONVILLE FL 32254')
+    """'100 Test Road, Brick, NJ 08723' -> line1, city, state, zip. form slash reads
+    '100 NW TEST PL / GAINESVILLE FL 32653-1251', city_state_zip 'Acton, MA 01720' (no
+    street line). A slash address missing its slash ('100 TEST ST JACKSONVILLE FL 32254')
     keeps street and city together as line1, with state and zip split off. Anything else
     keeps the whole text as line1 rather than guessing."""
     full = _text(text)
@@ -2007,11 +2036,11 @@ def split_address(text: str | None, form: str = "comma") -> dict[str, str | None
         if m:
             return {"line1": None, "city": m["city"].strip(), "state": m["state"],
                     "zip": m["zip"]}  # fmt: skip
-    if form == "street_zip" and full:  # '1831 Hale Ave. 40210' (no city or state)
+    if form == "street_zip" and full:  # '100 Test Ave. 40210' (no city or state)
         m = STREET_ZIP.match(full)
         if m:
             return {"line1": m["line1"], "city": None, "state": None, "zip": m["zip"]}
-    if form == "street_city" and full and "," in full:  # '1515 S FLORENCE, MARION'
+    if form == "street_city" and full and "," in full:  # '100 S TEST, MARION'
         line, city = full.rsplit(",", 1)
         if line.strip() and city.strip():
             return {"line1": line.strip(), "city": city.strip(), "state": None, "zip": None}
@@ -2651,6 +2680,8 @@ class LienAdapter(Adapter):
             if cfg.get("text_blocks"):
                 table = text_blocks(banner, cfg["text_blocks"])
         elif self.api == "pdf":
+            if b"%PDF" not in content[:1024]:  # a waiting or error page sent with status 200
+                raise LienConfigError(f"{self.source_id}: the download is not a PDF")
             span = (cfg.get("pdf_pages") or {}).get(name)
             pages = range(int(span[0]), int(span[1]) + 1) if span else None
             with pdf_engine(str(cfg.get("pdf_engine", "builtin")), pages):
@@ -2676,7 +2707,8 @@ class LienAdapter(Adapter):
             cols = [i for i, h in enumerate(table[0]) if _header(h) in cfg["select"]]
             table = [[r[i] if i < len(r) else "" for i in cols] for r in table]
         if cfg.get("header_names") and table:
-            table = [[str(n) for n in cfg["header_names"]], *table[1:]]
+            table = [[str(n) for n in cfg["header_names"]],
+                     *table[0 if cfg.get("headerless") else 1:]]  # fmt: skip
         as_of = cfg.get("as_of")
         listed = text_date(banner, str(as_of.get("after", ""))) if as_of else None
         rows: list[dict[str, Any]] = []
@@ -3257,12 +3289,19 @@ class LienAdapter(Adapter):
                                 rows[0] if len(rows) == 1 else {"rows": rows})  # fmt: skip
             uid = stable_id(self.source_id, "lien", uid_raw)
             doc_raw = self._doc_type_raw(first)
-            flag = cfg.get("satisfied_flag")
-            done = tuple(v.lower() for v in cfg.get("satisfied_values") or SATISFIED)
-            if flag and any(str(r.get(flag)).strip().lower() in done for r in rows):
-                doc_raw += " (satisfied)"  # no satisfaction date is published: marked only
             amounts = [a for a in (self._row_amount(r) for r in rows) if a is not None]
             amount = amounts[0] if amounts else None
+            flag = cfg.get("satisfied_flag")
+            done = tuple(v.lower() for v in cfg.get("satisfied_values") or SATISFIED)
+            if self.source_id in debt_status.sources():  # the printed status words decide
+                doc_raw += debt_status.mark(
+                    debt_status.status_of(self.source_id, rows, amount).status)  # fmt: skip
+            elif (
+                flag
+                and any(str(r.get(flag)).strip().lower() in done for r in rows)
+                and not (cfg.get("satisfied_needs_no_balance") and amount)
+            ):
+                doc_raw += " (satisfied)"  # no satisfaction date is published: marked only
             if amount == 0 and cfg.get("zero_amount_is_blank"):
                 amount = None  # 0.00 printed for 'no judgment yet', not a judgment of $0
             lapse_field = cfg.get("lapse_date")
@@ -3353,8 +3392,33 @@ class LienAdapter(Adapter):
                 yield ctx.fact("instrument_ref", from_uid=rel_uid, to_uid=uid,
                                ref_type="releases", scope_parcel_uid=None,
                                method="index_xref")  # fmt: skip
+            yield from self._closings(ctx, uid, uid_raw, rows, recorded, doc_raw,
+                                      fetched.retrieved_at.date())  # fmt: skip
         for number in sorted(amended):
             yield from self._amendment(fetched, number, amended[number])
+
+    def _closings(self, ctx: RecordContext, uid: str, uid_raw: str,
+                  rows: list[Mapping[str, Any]], recorded: date, doc_raw: str,
+                  today: date) -> Iterator[NormalizedRow]:  # fmt: skip
+        """Config closed_on: each closing date the source prints, as a release that keeps its
+        reason (module docstring)."""
+        for spec in self.config.get("closed_on") or []:
+            reason = str(spec["reason"])
+            days = [d for d in (_date(r.get(spec["field"])) for r in rows)
+                    if d is not None and recorded <= d <= today]  # fmt: skip
+            if not days:
+                continue
+            rel_uid = stable_id(self.source_id, reason, uid_raw)
+            yield ctx.fact(
+                "instrument", instrument_uid=rel_uid,
+                instrument_number=f"{uid_raw}-{reason.upper()}", book_type=None, book=None,
+                page=None, doc_type_raw=f"{doc_raw} {reason}", doc_type="RELEASE",
+                recorded_on=min(days), recorded_seq=None, executed_on=None, consideration=None,
+                principal_amount=None, max_secured_amount=None, maturity_date=None,
+                amount_source=None, legal_desc_raw=None,
+            )  # fmt: skip
+            yield ctx.fact("instrument_ref", from_uid=rel_uid, to_uid=uid, ref_type="releases",
+                           scope_parcel_uid=None, method="index_xref")  # fmt: skip
 
     def _link_evidence(
         self, rows: list[Mapping[str, Any]], parcel_uid: str | None
