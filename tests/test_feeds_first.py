@@ -4,6 +4,7 @@ the whole run, and 103 of 104 feeds were not read."""
 
 from __future__ import annotations
 
+import contextlib
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -20,41 +21,71 @@ class TimeIsUp(Exception):
     """The workflow's `timeout 50m`."""
 
 
+class Runner:
+    """A made-up machine and clock: how long each source takes, None when it never ends."""
+
+    def __init__(self, patch: pytest.MonkeyPatch, tmp_path: Path, takes: dict[str, float | None],
+                 minutes: int = 50) -> None:  # fmt: skip
+        self.now, self.read, self.stopped = 0.0, list[str](), list[str]()
+        runner = self
+
+        class Build:
+            returncode: int | None = None
+
+            def __init__(self, argv: list[str], **kw: object) -> None:
+                self.sid, self.started = argv[-1], runner.now
+
+            def poll(self) -> int | None:
+                needs = takes[self.sid]
+                if self.returncode is None and needs is not None and (
+                        runner.now - self.started >= needs):  # fmt: skip
+                    self.returncode = 0
+                    runner.read.append(self.sid)
+                return self.returncode
+
+            def kill(self) -> None:
+                self.returncode = -9
+                runner.stopped.append(self.sid)
+
+            def wait(self) -> int:
+                assert self.returncode is not None
+                return self.returncode
+
+        def sleep(seconds: float) -> None:
+            self.now += seconds
+            if self.now >= minutes * 60:
+                raise TimeIsUp
+
+        patch.setattr(lake.subprocess, "Popen", Build)
+        patch.setattr(lake, "DATA", tmp_path)
+        patch.setattr(lake, "LAKE", tmp_path / "lake")
+        patch.setattr(lake, "build_catalog", list)
+        patch.setattr(lake.time, "sleep", sleep)
+        patch.setattr(lake.time, "monotonic", lambda: self.now)
+        with contextlib.suppress(TimeIsUp):
+            lake.run_all(4, 0, list(takes))
+
+
+FEEDS = [s for s in refresh.registered() if s.endswith(".rss")]
+
+
 def test_every_feed_is_read_although_slow_lists_fill_every_place(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    feeds = [s for s in refresh.registered() if s.endswith(".rss")]
-    assert len(feeds) > 100
-    clock, read = [0], []
+    assert len(FEEDS) > 100
+    run = Runner(monkeypatch, tmp_path, dict.fromkeys(SLOW) | dict.fromkeys(FEEDS, 15.0))
+    assert sorted(run.read) == FEEDS and run.stopped == []
 
-    class Build:
-        """A feed takes one turn, a slow list never ends."""
 
-        def __init__(self, argv: list[str], **kw: object) -> None:
-            self.sid, self.started = argv[-1], clock[0]
-
-        @property
-        def returncode(self) -> int:
-            return 0
-
-        def poll(self) -> int | None:
-            if self.sid in SLOW or clock[0] == self.started:
-                return None
-            read.append(self.sid)
-            return 0
-
-    def turn(seconds: float) -> None:
-        clock[0] += 1
-        if clock[0] == 600:  # 50 minutes of 5 seconds
-            raise TimeIsUp
-
-    monkeypatch.setattr(lake.subprocess, "Popen", Build)
-    monkeypatch.setattr(lake, "DATA", tmp_path)
-    monkeypatch.setattr(lake, "LAKE", tmp_path / "lake")
-    monkeypatch.setattr(lake.time, "sleep", turn)
-    with pytest.raises(TimeIsUp):
-        lake.run_all(4, 0, [*SLOW, *feeds])
-    assert sorted(read) == feeds
+@pytest.mark.parametrize("dead", [4, len(FEEDS)])
+def test_courts_that_never_answer_hold_up_neither_the_lists_nor_the_other_feeds(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, dead: int
+) -> None:
+    takes = dict.fromkeys(SLOW, 60.0) | dict.fromkeys(FEEDS[:dead]) | {
+        s: 15.0 for s in FEEDS[dead:]}  # fmt: skip
+    run = Runner(monkeypatch, tmp_path, takes)
+    assert set(run.read) == {*SLOW, *FEEDS[dead:]}
+    assert set(run.stopped) <= set(FEEDS[:dead])
 
 
 def test_a_feed_that_was_not_reached_keeps_its_place_in_the_first_lane(tmp_path: Path) -> None:

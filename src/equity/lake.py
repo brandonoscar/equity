@@ -715,6 +715,9 @@ def note_refusal(source_id: str, error: Exception, lake: Path) -> None:
     print(f"stopped {source_id}: the site refused; not tried again", flush=True)
 
 
+FEED_LIMIT_S = 180  # a feed is one small file; a court that is down takes no more than this
+
+
 def is_court_feed(source_id: str) -> bool:
     """A federal court's RSS feed. It lists about one day of filings: what no run reads in that
     time is gone, while every other source still has it tomorrow."""
@@ -820,7 +823,9 @@ def run_all(max_parallel: int, min_free_gb: float, only: list[str] | None = None
     """Build sources in priority order, at most one per host at a time, stopping new builds
     when free disk drops below min_free_gb. The end of a failed build's log is printed as
     equity.build_report words it (the hosted loader's log is public), and the source is added
-    to data/logs/failed_builds.txt, which is emptied first."""
+    to data/logs/failed_builds.txt, which is emptied first.
+    Court feeds go first (plan). While something else waits they leave it one place, and one
+    that takes more than FEED_LIMIT_S is stopped, so that courts that are down hold up nothing."""
     queue = plan(only or parcel_sources())
     if barred := [s for s in queue if s in paused()]:
         print(f"paused, not built: {' '.join(barred)}", flush=True)
@@ -829,6 +834,7 @@ def run_all(max_parallel: int, min_free_gb: float, only: list[str] | None = None
              and not (LAKE / s / START_FAILED).exists()
              and not (LAKE / s / STOPPED).exists()]  # fmt: skip
     running: dict[str, tuple[subprocess.Popen[bytes], str]] = {}
+    started: dict[str, float] = {}
     busy_hosts: set[str] = set()
     hosts = {s: _host(s) for s in queue}
     logs = DATA / "logs"
@@ -837,6 +843,11 @@ def run_all(max_parallel: int, min_free_gb: float, only: list[str] | None = None
     failed.write_text("")
     while queue or running:
         for sid, (proc, host) in list(running.items()):
+            if (is_court_feed(sid) and proc.poll() is None
+                    and time.monotonic() - started[sid] > FEED_LIMIT_S):  # fmt: skip
+                print(f"stopped {sid}: not read in {FEED_LIMIT_S} seconds", flush=True)
+                proc.kill()
+                proc.wait()
             if proc.poll() is not None:
                 print(f"done {sid} rc={proc.returncode}", flush=True)
                 if proc.returncode:
@@ -852,11 +863,16 @@ def run_all(max_parallel: int, min_free_gb: float, only: list[str] | None = None
                 break
             if hosts[sid] in busy_hosts:
                 continue
+            feeds = sum(map(is_court_feed, running))
+            others = any(not is_court_feed(s) and hosts[s] not in busy_hosts for s in queue)
+            if is_court_feed(sid) and others and feeds >= max(1, max_parallel - 1):
+                continue
             log = (logs / f"lake_{sid}.log").open("wb")
             proc = subprocess.Popen(  # noqa: S603
                 [sys.executable, "-m", "equity.lake", "build", sid], stdout=log, stderr=log
             )
             running[sid] = (proc, hosts[sid])
+            started[sid] = time.monotonic()
             busy_hosts.add(hosts[sid])
             queue.remove(sid)
             print(f"start {sid} on {hosts[sid]} (free {free_gb:.1f} GB)", flush=True)
