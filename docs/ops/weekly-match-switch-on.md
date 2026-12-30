@@ -1,21 +1,23 @@
 # Weekly match: can it be switched on?
 
-Read 2026-12-30, 6 PM ET. The match is off (`match.yml`, disabled Dec 28). Its next date would be
+Read 2026-12-30, 6 PM ET. The match is off (`match.yml`, switched off Dec 27, 10 PM ET). Its next date would be
 Monday, Jan 4, 5:13 AM ET.
 
-**Answer today: not yet.** The four rehearsals below have not run, and three code changes are not merged.
+**Answer today: not yet.** The four rehearsals below have not run, and three PRs are not merged.
 
 ## What switching on needs
 
 | Step | Where it stands | Whose |
 |---|---|---|
-| Matcher starts, and reads each debt and parcel once | #468, open and not merged (needs #392 judged ready) | Brandon merges |
-| A run with missing data keeps last week's result | #386, bugs being fixed | session 6, then Brandon |
-| Strangers with one name stay two people | #381 and #357, bugs being fixed | session 6, then Brandon |
+| 227 more debt lists and 107 more owner lists, each debt read once | #468, open; it contains #392. `main` starts without it, but #353 merged alone would stop every run | Brandon merges |
+| A run with missing data is held, not published | #386, open | session 6, then Brandon |
+| Strangers with one name stay two people | #381, open; it contains #357 | session 6, then Brandon |
 | Four rehearsals on stored data | not run: up to 40 GB, $3.60 | Brandon's yes |
 | The six held runs below | finish the load, or accept the gap | Brandon accepts a gap |
 
-Without #386 a run whose source is missing still replaces its last result, and nobody is told.
+Without #386 a run whose source is missing still replaces its last result. The job stays green and names
+the source only in its log. "Held" keeps the last result, but only about 7 of the 85 runs have one (NH, NJ,
+LA-EBR, AZ-PIMA, AZ-COCHISE, PA-ALLEGHENY, OH). For the rest it means there is still no result.
 
 ## The 85 runs
 
@@ -23,10 +25,10 @@ All 85 pass the made-up cases from start to finish. That proves the rules, not t
 
 | Group | Runs | Which |
 |---|---:|---|
-| Finished on stored data on Dec 28, and every source is complete | 19 | AK, AZ-COCHISE, AZ-PIMA, CA, DE, LA-EBR, LA-LAFAYETTE, MD-PRINCE-GEORGES, NH, NJ-MONMOUTH, NV-WASHOE, PA-WASHINGTON, PR, RI, TX-BEXAR, TX-COLLIN, TX-REAL, TX-SABINE, VA-RICHMOND |
-| Every source is complete, never finished with this code | 57 | the rest |
+| Finished on stored data on Dec 28 with an earlier mix of these PRs, and every source is complete | 19 | AK, AZ-COCHISE, AZ-PIMA, CA, DE, LA-EBR, LA-LAFAYETTE, MD-PRINCE-GEORGES, NH, NJ-MONMOUTH, NV-WASHOE, PA-WASHINGTON, PR, RI, TX-BEXAR, TX-COLLIN, TX-REAL, TX-SABINE, VA-RICHMOND |
+| Every source is complete, never finished as a whole with this code | 57 | the rest |
 | Every source is complete, but GitHub's machine ran out of disk in December | 3 | FL, NY, TX-HARRIS |
-| Would be held by #386 | 6 | below |
+| Would be held by #386 for a missing source | 6 | below |
 
 The disk problem has a fix on main (#318) that was measured on one session's machine, never on GitHub.
 
@@ -43,7 +45,14 @@ The disk problem has a fix on main (#318) that was measured on one session's mac
 
 GA, IA, NV-COUNTIES, OH and TX-COUNTIES were held on Dec 28 and are complete now.
 
+**Six is the least.** #386 also holds a run whose matches fall by more than half. The new rules drop some
+matches on purpose, so the first run of the 7 with a stored result may be held too. Someone then reads
+why and releases it, and `match.yml` has no box for that yet (#386 gives the line).
+
 ## The four rehearsals (nothing is stored)
+
+"Branch" is #468, #386 and #381 together, the code that would be switched on. On made-up cases the three
+work together.
 
 | Run | Finishes? | What's missing | Confirmed: main → branch | Review: main → branch | 50 new matches read by hand | Minutes |
 |---|---|---|---|---|---|---:|
@@ -61,9 +70,9 @@ Storage charges $0.09 a GB once the month's 250 GB are used. What's left of it t
 
 | What | GB | At most |
 |---|---:|---:|
-| The four rehearsals | 38 | $3.60 |
+| The four rehearsals, on one machine | 38 | $3.60 |
 | One full run of all 85 | about 270 | about $24 |
-| Every week after that | about 270 | about $24 a week, $105 a month |
+| Every week after that | about 270 | about $24 a week, $97 to $122 a month |
 | The owner lookup, only if #400 is merged | 75, once | $6.80 |
 
 The full run is #350's 255 GB plus about 15 GB for the lists this week's PR adds. The bankruptcy file is
@@ -76,6 +85,8 @@ the largest part: 9.8 GB, downloaded once on each of eight machines. GitHub's ma
 - **Tightest machines:** the one that starts with NY, and the one from MS to NV. Each had 281 minutes of
   downloads at December's speed, before any matching. Downloads now take 48 files at a time, not 12;
   nobody has timed that on GitHub.
+- **Each run also stops at 150 minutes, download included.** At December's download speed NY (211), IN
+  (169) and FL (141, plus 16 to match) would not finish, and nothing would be stored for them.
 - **Last three Monday tries (Dec 7, 14, 21):** 5 of 78 runs finished each time. Of the rest, nearly all
   were cut off at the four-hour limit. On Dec 21 most had finished downloading within 30 minutes and
   then spent three hours or more matching.
@@ -86,12 +97,15 @@ the largest part: 9.8 GB, downloaded once on each of eight machines. GitHub's ma
 
 ## If the four rehearsals pass
 
-1. Merge the three changes above.
-2. Switch the workflow on and start two small runs by hand: NH and AZ-PIMA (about 22 GB, $2).
-3. Then NY alone, to see whether GitHub's disk is large enough.
-4. Then all 85.
+1. Merge #381, then #386 after pointing it at `main` (it points at #381's branch now), then #468.
+2. On a Tuesday, switch the workflow on and start two small runs by hand: NH and AZ-PIMA (about 22 GB, $2).
+   **This publishes: it replaces their stored results and there is no undo.**
+3. Then NY alone (about 39 GB, $3.50), also published, to see whether GitHub's disk is large enough and the
+   download is fast enough.
+4. Then all 85, by leaving the workflow on for Monday (about $24).
 
-Switching it on also brings back the Monday schedule, so do step 2 on a day other than Monday.
+**Switching it on also brings back the Monday schedule.** All 85 start by themselves the next Monday at
+5:13 AM ET, whether or not steps 2 and 3 went well. Switch it off again by Sunday night if they didn't.
 
 ## Not checked
 
