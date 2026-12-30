@@ -137,6 +137,15 @@ WITH j AS (
                                    AND text NOT ILIKE '%motion%' AND text NOT ILIKE '%deny%'
                                    AND text NOT ILIKE '%denied%') AS vacated_on
     FROM docket_entries WHERE source_id IN (SELECT source_id FROM _cj_src) GROUP BY ALL
+), pl AS (  -- a federal court no district is given for: the one state its debtors' addresses give
+    SELECT cp.source_id, cp.case_uid, min(a.state) AS state
+    FROM cases c JOIN _cj_courts fc ON fc.court_id = c.court_id AND fc.state IS NULL
+    JOIN case_parties cp ON cp.source_id = c.source_id AND cp.case_uid = c.case_uid
+    JOIN names n ON n.source_id = cp.source_id AND n.party_id = cp.party_id
+    JOIN addresses a ON a.address_id = n.address_id
+    WHERE cp.role IN ('debtor', 'defendant') AND a.state IN (SELECT state FROM _cj_fips)
+      AND c.source_id IN (SELECT source_id FROM _cj_src)
+    GROUP BY ALL HAVING count(DISTINCT a.state) = 1
 )
 SELECT j.source_id, j.case_uid, j.entered_on, j.judgment_type,
        coalesce(j.principal, jt.principal, dk.amount) AS amount,
@@ -153,11 +162,12 @@ SELECT j.source_id, j.case_uid, j.entered_on, j.judgment_type,
        coalesce(ev.vacated_on, dk.vacated_on) AS vacated_on,
        c.court_id, c.case_number, c.case_type, c.nature_of_suit, c.status AS case_status,
        printed_status(j.source_id, 'court_case', 'status', c.status) AS printed_status,
-       CASE WHEN s.state = 'US' THEN upper(substr(c.court_id, 4, 2)) ELSE s.state END AS state,
+       CASE WHEN s.state = 'US' THEN coalesce(fc.state, pl.state, 'US') ELSE s.state END AS state,
        src.county_fips
 FROM j LEFT JOIN jt USING (source_id, case_uid) LEFT JOIN dk USING (source_id, case_uid)
 LEFT JOIN _cj_ev ev USING (source_id, case_uid)
 LEFT JOIN cases c USING (source_id, case_uid)
+LEFT JOIN _cj_courts fc USING (court_id) LEFT JOIN pl USING (source_id, case_uid)
 JOIN sources s USING (source_id) JOIN _cj_src src USING (source_id)
 WHERE j.entered_on IS NOT NULL;
 
@@ -409,6 +419,21 @@ def _sources(con: duckdb.DuckDBPyConnection) -> list[tuple[str, str | None]]:
     return out
 
 
+def _federal_courts(con: duckdb.DuckDBPyConnection) -> None:
+    """_cj_courts: each federal court id and its district's state (us.flmd: FL), NULL where the
+    source names no district (us.district: EPA's judicial cases). Those cases take the one state
+    their debtors' addresses give, else state 'US': the state is not known."""
+    from equity.judgment_coverage import district_state
+
+    con.execute("CREATE OR REPLACE TEMP TABLE _cj_courts (court_id VARCHAR, state VARCHAR)")
+    rows = con.execute("""SELECT DISTINCT court_id FROM cases JOIN sources s USING (source_id)
+        WHERE s.state = 'US' AND court_id IS NOT NULL
+          AND source_id IN (SELECT source_id FROM _cj_src)""").fetchall()
+    if rows:
+        con.executemany("INSERT INTO _cj_courts VALUES (?, ?)",
+                        [[c, district_state(str(c))] for (c,) in rows])  # fmt: skip
+
+
 def store_court_judgments(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None) -> int:
     """(Re)build court_judgments. Needs a writable connection, _j_sol (search_index
     store_judgments sets it; this sets it too) and recorder_counties. Returns rows stored."""
@@ -428,6 +453,7 @@ def store_court_judgments(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: 
     fips = sorted({(c.state_fips, c.state) for c in counties()})
     con.execute("CREATE OR REPLACE TEMP TABLE _cj_fips (fips VARCHAR, state VARCHAR)")
     con.executemany("INSERT INTO _cj_fips VALUES (?, ?)", [list(f) for f in fips])
+    _federal_courts(con)
     con.execute("CREATE OR REPLACE TEMP TABLE _j_sol (state VARCHAR, years DOUBLE)")
     sol = list(_sol_years().items())
     if sol:

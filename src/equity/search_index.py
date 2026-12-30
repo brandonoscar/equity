@@ -2169,17 +2169,17 @@ SENIOR_ITEMS_SQL = ("list({'ref': ref, 'kind': kind, 'doc_type': doc_type, "
 # parcel_value stay the state-wide sum. Every same-name owner in the state stays in
 # owner_refs, parcel_uids, same_name_parcels and same_name_parcel_value. Transfers and liens
 # on owned parcels still look at every same-name owner: they are warnings, not value.
+# The lists of refs stop at 20 records; every count, sum and grade reads all of them
+# (_lead_debtors and _lead_owners, filled by _lead_records).
 LEADS_SQL = """
 WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (every state)
     SELECT * FROM (SELECT row_number() OVER (ORDER BY state, name_key) AS lead_id, *
                    FROM debtor_owner_candidates)
     WHERE state = $state AND hash(name_key) % $buckets = $bucket
 ), dp AS (
-    SELECT lead_id, split_part(r, ':', 1) AS src, r[length(split_part(r, ':', 1)) + 2:] AS pid
-    FROM (SELECT lead_id, unnest(debtor_refs) AS r FROM c)
+    SELECT c.lead_id, x.src, x.pid FROM c JOIN _lead_debtors x USING (state, name_key)
 ), op AS (
-    SELECT lead_id, split_part(r, ':', 1) AS src, r[length(split_part(r, ':', 1)) + 2:] AS pid
-    FROM (SELECT lead_id, unnest(owner_refs) AS r FROM c)
+    SELECT c.lead_id, x.src, x.pid FROM c JOIN _lead_owners x USING (state, name_key)
 ), owned AS (
     SELECT DISTINCT op.lead_id, op.src, op.pid, o.parcel_uid
     FROM op JOIN owners o ON o.source_id = op.src AND o.party_id = op.pid
@@ -2282,8 +2282,6 @@ WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (ever
     SELECT DISTINCT d.lead_id FROM (SELECT DISTINCT lead_id, sfx FROM dn) d
     JOIN osfx USING (lead_id)
     WHERE d.sfx IS NULL OR osfx.sfx IS NULL OR d.sfx = osfx.sfx
-    UNION  -- the lists of refs stop at 20: the record that fits may be past the cut
-    SELECT lead_id FROM c WHERE len(debtor_refs) >= 20 OR len(owner_refs) >= 20
 ), addr AS (
     SELECT DISTINCT lead_id FROM addr_o
 ), ozip AS (
@@ -2319,8 +2317,8 @@ WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (ever
     ) pv USING (parcel_uid)
     GROUP BY lp.lead_id
 ), graded AS (
-    SELECT lead_id, any_value(g) AS g,
-           list(DISTINCT src || ':' || pid ORDER BY src || ':' || pid) AS graded_owner_refs
+    SELECT lead_id, list(DISTINCT src || ':' || pid ORDER BY src || ':' || pid)[1:20]
+             AS graded_owner_refs
     FROM mo GROUP BY lead_id
 ), eq AS (
     SELECT lp.lead_id, count(*) AS owned_parcels,
@@ -2391,10 +2389,8 @@ SELECT c.lead_id, c.state, c.debtor_name, c.name_key,
        dopen.open_debt_amount, c.doc_types, c.first_debt_on, c.last_debt_on,
        date_diff('day', c.first_debt_on, current_date) AS first_debt_age_days,
        date_diff('day', c.last_debt_on, current_date) AS last_debt_age_days,
-       -- name-only: every same-name owner is graded alike, so the state-wide sum stands (the
-       -- lead's owner_refs keep only 20 of them: a sum over those would be an arbitrary part)
-       CASE WHEN graded.g = 'C' THEN c.parcels ELSE coalesce(mval.parcels, 0) END AS parcels,
-       CASE WHEN graded.g = 'C' THEN c.parcel_value ELSE mval.parcel_value END AS parcel_value,
+       -- every graded owner record's parcels (name-only: every same-name owner is graded alike)
+       coalesce(mval.parcels, 0) AS parcels, mval.parcel_value,
        hv.value_tax_year,
        coalesce(eq.owned_parcels, 0) AS owned_parcels,
        eq.equity_known AS parcels_with_net_equity, eq.net_equity_known,
@@ -2437,11 +2433,9 @@ JUDGMENTS_SQL = """
 WITH l AS (SELECT * FROM leads WHERE state = $state AND grade IN ('A', 'B')
            AND hash(name_key) % $buckets = $bucket),
 dp AS (
-    SELECT lead_id, split_part(r, ':', 1) AS src, r[length(split_part(r, ':', 1)) + 2:] AS pid
-    FROM (SELECT lead_id, unnest(debtor_refs) AS r FROM l)
+    SELECT l.lead_id, x.src, x.pid FROM l JOIN _lead_debtors x USING (state, name_key)
 ), op AS (
-    SELECT lead_id, split_part(r, ':', 1) AS src, r[length(split_part(r, ':', 1)) + 2:] AS pid
-    FROM (SELECT lead_id, unnest(owner_refs) AS r FROM l)
+    SELECT l.lead_id, x.src, x.pid FROM l JOIN _lead_owners x USING (state, name_key)
 ), owned_by AS (
     SELECT DISTINCT op.lead_id, op.src, op.pid, o.parcel_uid
     FROM op JOIN owners o ON o.source_id = op.src AND o.party_id = op.pid
@@ -2830,6 +2824,29 @@ def _sol_years(config_dir: Path | None = None) -> dict[str, float]:
 JUDGMENTS_BUCKET = 20_000  # A/B leads per judgments chunk: New York's at once ran out of memory
 
 
+def _lead_records(con: duckdb.DuckDBPyConnection, names: str) -> None:
+    """Every debtor and owner record behind each name and state in `names`, by the rules of
+    v_debtor_owner_candidates, in _lead_debtors and _lead_owners: its lists of refs stop at 20,
+    and an owner of 25 lots is often 25 owner records."""
+    debt = ", ".join(f"'{t}'" for t in DEBT_TYPES)
+    con.execute(f"""
+        CREATE OR REPLACE TEMP TABLE _lead_names AS
+        SELECT s.state, n.name_key, n.source_id AS src, n.party_id AS pid
+        FROM names n JOIN sources s USING (source_id)
+        JOIN ({names}) k ON k.name_key = n.name_key AND k.state = s.state
+        WHERE n.name_flag IS NULL;
+        CREATE OR REPLACE TEMP TABLE _lead_owners AS
+        SELECT * FROM _lead_names l WHERE EXISTS (
+            SELECT 1 FROM owners o WHERE o.source_id = l.src AND o.party_id = l.pid);
+        CREATE OR REPLACE TEMP TABLE _lead_debtors AS
+        SELECT DISTINCT l.* FROM _lead_names l
+        JOIN instrument_parties ip ON ip.source_id = l.src AND ip.party_id = l.pid
+        JOIN instruments i ON i.source_id = ip.source_id AND i.instrument_uid = ip.instrument_uid
+        WHERE i.doc_type IN ({debt}) AND ip.role IN ('debtor', 'borrower', 'grantor')
+          AND l.src NOT IN (SELECT source_id FROM restricted_sources);
+        DROP TABLE _lead_names""")  # noqa: S608
+
+
 def store_judgments(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None,
                     config_dir: Path | None = None, resume: bool = True) -> int:  # fmt: skip
     """(Re)build the stored judgments table (JUDGMENTS_SQL) one state at a time, and a big
@@ -2862,6 +2879,7 @@ def store_judgments(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None,
     )
     done = {(str(s), int(b), int(n)) for s, b, n in con.execute(
         "SELECT state, bucket, buckets FROM _judgments_done").fetchall()}  # fmt: skip
+    _lead_records(con, "SELECT DISTINCT name_key, state FROM leads WHERE grade IN ('A', 'B')")
     for state, buckets in chunks:
         for bucket in range(buckets):
             if (state, bucket, buckets) in done:
@@ -2885,7 +2903,8 @@ def store_judgments(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None,
                 "ORDER BY state, recoverable DESC NULLS LAST, amount DESC NULLS LAST")  # fmt: skip
     con.execute("DROP TABLE _judgments_new")
     bankruptcy_facts.finish_coverage(con, "judgments_ranked")
-    con.execute("DROP TABLE IF EXISTS _judgments_done")
+    for table in ("_judgments_done", "_lead_debtors", "_lead_owners"):
+        con.execute(f"DROP TABLE IF EXISTS {table}")
     con.execute("CHECKPOINT")
     row = con.execute("SELECT count(*) FROM judgments_ranked").fetchone()
     return int(row[0]) if row else 0
@@ -2939,6 +2958,7 @@ def store_leads(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None,
     # how far a same-name count of 0 can be trusted
     bankruptcy_facts.begin_coverage(con, "leads", resume and {"_leads_new", "_leads_done"} <= have)
     bankruptcy_facts.same_name_counts(con, "SELECT name_key FROM debtor_owner_candidates")
+    _lead_records(con, "SELECT DISTINCT name_key, state FROM debtor_owner_candidates")
     for state, buckets in chunks:
         for bucket in range(buckets):
             if (state, bucket, buckets) in done:
@@ -2961,7 +2981,8 @@ def store_leads(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None,
     con.execute("CREATE TABLE leads AS SELECT * FROM _leads_new ORDER BY lead_id")
     con.execute("DROP TABLE _leads_new")
     bankruptcy_facts.finish_coverage(con, "leads")
-    con.execute("DROP TABLE IF EXISTS _leads_done")
+    for table in ("_leads_done", "_lead_debtors", "_lead_owners"):
+        con.execute(f"DROP TABLE IF EXISTS {table}")
     con.execute("CHECKPOINT")
 
 
