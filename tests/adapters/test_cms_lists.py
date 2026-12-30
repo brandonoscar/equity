@@ -18,12 +18,12 @@ from equity.adapters.rows import canonical_json
 
 AT = datetime(2026, 11, 25, tzinfo=UTC)
 ROOT = Path(__file__).parents[1] / "fixtures" / "adapters"
-OPT_OUT = {"First Name": "Aileen", "Last Name": "Peters", "NPI": "1396226163",
+OPT_OUT = {"First Name": "Ann", "Last Name": "Testowner", "NPI": "1000000004",
            "Specialty": "Clinical Psychologist", "Optout Effective Date": "2024-10-24",
-           "First Line Street Address": "226 MASSACHUSETTS AVE", "Second Line Street Address": "",
+           "First Line Street Address": "100 TEST AVE", "Second Line Street Address": "",
            "City Name": "ARLINGTON", "State Code": "MA", "Zip Code": "024748435"}  # fmt: skip
-REVOKED_PERSON = {"ENRLMT_ID": "I1", "NPI": "1801839063", "FIRST_NAME": "MARGARET",
-                  "MDL_NAME": "L", "LAST_NAME": "KEITH", "ORG_NAME": "", "STATE_CD": "FL",
+REVOKED_PERSON = {"ENRLMT_ID": "I1", "NPI": "1000000012", "FIRST_NAME": "ANN",
+                  "MDL_NAME": "L", "LAST_NAME": "TESTOWNER", "ORG_NAME": "", "STATE_CD": "FL",
                   "REVOCATION_EFCTV_DT": "2025-05-20"}  # fmt: skip
 REVOKED_ORG = {"ENRLMT_ID": "O2", "NPI": "1234567893", "ORG_NAME": "ACME DME LLC",
                "STATE_CD": "TX", "REVOCATION_EFCTV_DT": "2099-01-01"}  # fmt: skip
@@ -40,13 +40,13 @@ def test_opt_outs_are_people_at_their_practice_address() -> None:
     (p,) = [r for t, r in out if t == "party"]
     assert (p["party_kind"], p["first_name"], p["last_name"], p["jurisdiction"]) == (
         "person",
-        "Aileen",
-        "Peters",
+        "Ann",
+        "Testowner",
         "25",
     )
     (a,) = [r for t, r in out if t == "address"]
     assert (a["address_id"], a["zip5"], a["line1"]) == (p["address_id"], "02474",
-                                                        "226 MASSACHUSETTS AVE")  # fmt: skip
+                                                        "100 TEST AVE")  # fmt: skip
 
 
 def test_revocations_name_people_and_organizations() -> None:
@@ -60,7 +60,7 @@ def test_revocations_name_people_and_organizations() -> None:
     )  # a future date is not a fact yet
     (p,) = [r for t, r in out if t == "party"]
     assert (p["raw_name"], p["party_kind"], p["middle"], p["address_id"]) == (
-        "MARGARET L KEITH",
+        "ANN L TESTOWNER",
         "person",
         "L",
         None,

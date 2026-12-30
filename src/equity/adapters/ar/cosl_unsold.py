@@ -40,8 +40,8 @@ CARE_OF = re.compile(r"\s+C/O\s+.*$")
 
 
 def owner_names(raw: str | None) -> list[str]:
-    """'RICKY N  NICHOLSON%SUSAN E NICHOLSON' -> ['RICKY N NICHOLSON', 'SUSAN E NICHOLSON'];
-    'LOUISE J  MONK C/O BENJAMIN MONK' -> ['LOUISE J MONK'] (the addressee is not an owner)."""
+    """'BOB N  TESTOWNER%ANN E TESTOWNER' -> ['BOB N TESTOWNER', 'ANN E TESTOWNER'];
+    'ANN J  TESTOWNER C/O BOB TESTOWNER' -> ['ANN J TESTOWNER'] (the addressee is not an owner)."""
     out = []
     for part in str(raw or "").upper().split("%"):
         name = " ".join(CARE_OF.sub("", " " + part.strip()).split())

@@ -470,7 +470,7 @@ codes:
   "MORTGAGE - NOTICE OF LIS PENDENS RELEASE": {name: "MORTGAGE - NOTICE OF LIS PENDENS RELEASE", doc_type: OTHER, grantors: other, grantees: other}
   "MORTGAGE - NOTICE OF PENDENCY (NOTICE OF LIS PENDENS)": {name: "MORTGAGE - NOTICE OF PENDENCY (NOTICE OF LIS PENDENS)", doc_type: OTHER, grantors: other, grantees: other}
   "MORTGAGE - NOTICE OF PENDENCY RELEASE": {name: "MORTGAGE - NOTICE OF PENDENCY RELEASE", doc_type: OTHER, grantors: other, grantees: other}
-  "MORTGAGE - NOTICE OF SALE": {name: "MORTGAGE - NOTICE OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - NOTICE OF SALE": {name: "MORTGAGE - NOTICE OF SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "MORTGAGE - PARTIAL RELEASE": {name: "MORTGAGE - PARTIAL RELEASE", doc_type: OTHER, grantors: other, grantees: other}
   "MORTGAGE - PARTIAL RELEASE OR SATISFACTION": {name: "MORTGAGE - PARTIAL RELEASE OR SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
   "MORTGAGE - PARTIAL SATISFACTION": {name: "MORTGAGE - PARTIAL SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
@@ -541,7 +541,7 @@ codes:
   "TRUST DEED - AGREEMENT": {name: "TRUST DEED - AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "TRUST DEED - AMENDED AFFIDAVIT OF MAILING": {name: "TRUST DEED - AMENDED AFFIDAVIT OF MAILING", doc_type: OTHER, grantors: other, grantees: other}
   "TRUST DEED - AMENDED NOTICE OF DEFAULT & ELECTION TO SELL": {name: "TRUST DEED - AMENDED NOTICE OF DEFAULT & ELECTION TO SELL", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
-  "TRUST DEED - AMENDED NOTICE OF SALE": {name: "TRUST DEED - AMENDED NOTICE OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "TRUST DEED - AMENDED NOTICE OF SALE": {name: "TRUST DEED - AMENDED NOTICE OF SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "TRUST DEED - AMENDMENT OF TRUST DEED": {name: "TRUST DEED - AMENDMENT OF TRUST DEED", doc_type: OTHER, grantors: other, grantees: other}
   "TRUST DEED - APPOINTMENT OF SUCCESSOR TRUSTEE": {name: "TRUST DEED - APPOINTMENT OF SUCCESSOR TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
   "TRUST DEED - APPOINTMENT OR SUBSTITUTION OF TRUSTEE": {name: "TRUST DEED - APPOINTMENT OR SUBSTITUTION OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other, ref: substitutes_trustee}
@@ -605,7 +605,7 @@ codes:
   "TRUST DEED-CORRECTED NOTICE OF DEFAULT": {name: "TRUST DEED-CORRECTED NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "TRUST DEED-SUB OF TRUSTEE DEED OF RECON W/O SATISFACTION": {name: "TRUST DEED-SUB OF TRUSTEE DEED OF RECON W/O SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
   "TRUST DEED-SUBSTITUTION OF TRUSTEE AND DEED OF RECONVEYANCE": {name: "TRUST DEED-SUBSTITUTION OF TRUSTEE AND DEED OF RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
-  "TRUSTEES NOTICE OF SALE ON FORECLOSURE": {name: "TRUSTEES NOTICE OF SALE ON FORECLOSURE", doc_type: OTHER, grantors: other, grantees: other}
+  "TRUSTEES NOTICE OF SALE ON FORECLOSURE": {name: "TRUSTEES NOTICE OF SALE ON FORECLOSURE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "UCC - ASSIGNMENT": {name: "UCC - ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
   "UCC - CONTINUANCE": {name: "UCC - CONTINUANCE", doc_type: OTHER, grantors: other, grantees: other}
   "UCC - FIXTURE RECORDING": {name: "UCC - FIXTURE RECORDING", doc_type: OTHER, grantors: other, grantees: other}

@@ -1,232 +1,257 @@
 {
  "attributes": [
   {
+   "Addr1": "                            ",
+   "Addr2": "TESTOWNER 59D7E3",
+   "INQ_STREET_NAME": "TESTOWNER D1CA46",
+   "Name": "TESTOWNER 09ED69",
    "OBJECTID": 1,
    "PIN": "105.47.07.325",
-   "deedaddr1": "                            ",
-   "deedaddr2": "TESTOWNER CB4489",
-   "deedaddr3": "FLANDREAU  SD               ",
-   "deedhold": "TESTOWNER 9CFAE9",
-   "deedzip": "57028"
+   "TOTAL_AV": 536354.0,
+   "ZIP5": 57028.0
   },
   {
+   "Addr1": "                            ",
+   "Addr2": "TESTOWNER 88868B",
+   "INQ_STREET_NAME": " ",
+   "Name": "TESTOWNER 3792E0",
    "OBJECTID": 2,
    "PIN": "105.47.08.100",
-   "deedaddr1": "                            ",
-   "deedaddr2": "TESTOWNER 351D55",
-   "deedaddr3": "TRENT  SD                   ",
-   "deedhold": "TESTOWNER 45B9DE",
-   "deedzip": "57065"
+   "TOTAL_AV": 86516.0,
+   "ZIP5": 57065.0
   },
   {
+   "Addr1": "                            ",
+   "Addr2": "TESTOWNER 57F085",
+   "INQ_STREET_NAME": "TESTOWNER 56FEC3",
+   "Name": "TESTOWNER 30DB5C",
    "OBJECTID": 3,
    "PIN": "105.47.10.350",
-   "deedaddr1": "                            ",
-   "deedaddr2": "TESTOWNER BA11BA",
-   "deedaddr3": "FOX PRAIRIE TOWNSHIP        ",
-   "deedhold": "TESTOWNER 4F6362",
-   "deedzip": "56144"
+   "TOTAL_AV": 311885.0,
+   "ZIP5": 56144.0
   },
   {
+   "Addr1": "                            ",
+   "Addr2": "TESTOWNER FEEF70",
+   "INQ_STREET_NAME": "TESTOWNER 441980",
+   "Name": "TESTOWNER 5456DF",
    "OBJECTID": 4,
    "PIN": "105.47.15.200",
-   "deedaddr1": "                            ",
-   "deedaddr2": "TESTOWNER E81AB6",
-   "deedaddr3": "JASPER  MN                  ",
-   "deedhold": "TESTOWNER E917E5",
-   "deedzip": "56144"
+   "TOTAL_AV": 407719.0,
+   "ZIP5": 56144.0
   },
   {
+   "Addr1": "                            ",
+   "Addr2": "TESTOWNER D1E855",
+   "INQ_STREET_NAME": "TESTOWNER 634E2E",
+   "Name": "TESTOWNER 9B67E2",
    "OBJECTID": 5,
    "PIN": "105.47.16.350",
-   "deedaddr1": "                            ",
-   "deedaddr2": "TESTOWNER B4B2E1",
-   "deedaddr3": "JASPER, MN                  ",
-   "deedhold": "TESTOWNER 6BA87E",
-   "deedzip": "56144"
+   "TOTAL_AV": 65149.0,
+   "ZIP5": 56144.0
   },
   {
+   "Addr1": "                            ",
+   "Addr2": "TESTOWNER AFD38F",
+   "INQ_STREET_NAME": "TESTOWNER 7B9E2B",
+   "Name": "TESTOWNER B9B0F1",
    "OBJECTID": 6,
    "PIN": "105.47.18.198",
-   "deedaddr1": "                            ",
-   "deedaddr2": "TESTOWNER C2F6F0",
-   "deedaddr3": "FLANDREAU, SD               ",
-   "deedhold": "TESTOWNER 5ED6CC",
-   "deedzip": "57028"
+   "TOTAL_AV": 0.0,
+   "ZIP5": 57028.0
   },
   {
+   "Addr1": "                            ",
+   "Addr2": "TESTOWNER 94F58C",
+   "INQ_STREET_NAME": "TESTOWNER 149701",
+   "Name": "TESTOWNER 8285F7",
    "OBJECTID": 7,
    "PIN": "105.47.21.300",
-   "deedaddr1": "                            ",
-   "deedaddr2": "TESTOWNER 112AD1",
-   "deedaddr3": "JASPER, MN                  ",
-   "deedhold": "TESTOWNER D819E7",
-   "deedzip": "56144"
+   "TOTAL_AV": 136104.0,
+   "ZIP5": 56144.0
   },
   {
+   "Addr1": "                            ",
+   "Addr2": "TESTOWNER 8A98C6",
+   "INQ_STREET_NAME": "TESTOWNER 7814CC",
+   "Name": "TESTOWNER E1DFD8",
    "OBJECTID": 8,
    "PIN": "105.47.21.400",
-   "deedaddr1": "                            ",
-   "deedaddr2": "TESTOWNER 30B4A8",
-   "deedaddr3": "JASPER  MN                  ",
-   "deedhold": "TESTOWNER 3F7B9B",
-   "deedzip": "56144"
+   "TOTAL_AV": 525315.0,
+   "ZIP5": 56144.0
   },
   {
+   "Addr1": "                            ",
+   "Addr2": "TESTOWNER 2E5366",
+   "INQ_STREET_NAME": "TESTOWNER C86456",
+   "Name": "TESTOWNER 07B9A9",
    "OBJECTID": 9,
    "PIN": "105.47.22.350",
-   "deedaddr1": "                            ",
-   "deedaddr2": "TESTOWNER 994F2D",
-   "deedaddr3": "JASPER  MN                  ",
-   "deedhold": "TESTOWNER 470820",
-   "deedzip": "56144"
+   "TOTAL_AV": 431375.0,
+   "ZIP5": 56144.0
   },
   {
+   "Addr1": "                            ",
+   "Addr2": "TESTOWNER 9B4402",
+   "INQ_STREET_NAME": "TESTOWNER 58B281",
+   "Name": "TESTOWNER 96C6AE",
    "OBJECTID": 10,
    "PIN": "105.47.27.250",
-   "deedaddr1": "                            ",
-   "deedaddr2": "TESTOWNER FF4F32",
-   "deedaddr3": "JASPER  MN                  ",
-   "deedhold": "TESTOWNER AE94D4",
-   "deedzip": "56144"
+   "TOTAL_AV": 468360.0,
+   "ZIP5": 56144.0
   },
   {
+   "Addr1": "                            ",
+   "Addr2": "TESTOWNER F78F66",
+   "INQ_STREET_NAME": "TESTOWNER C957B9",
+   "Name": "TESTOWNER FFA409",
    "OBJECTID": 11,
    "PIN": "105.47.28.350",
-   "deedaddr1": "                            ",
-   "deedaddr2": "TESTOWNER 98E919",
-   "deedaddr3": "JASPER  MN                  ",
-   "deedhold": "TESTOWNER D2186A",
-   "deedzip": "56144"
+   "TOTAL_AV": 327700.0,
+   "ZIP5": 56144.0
   },
   {
+   "Addr1": "                            ",
+   "Addr2": "TESTOWNER 1FE808",
+   "INQ_STREET_NAME": "TESTOWNER C81CA1",
+   "Name": "TESTOWNER 3BE35D",
    "OBJECTID": 12,
    "PIN": "105.47.30.300",
-   "deedaddr1": "                            ",
-   "deedaddr2": "TESTOWNER D94ED8",
-   "deedaddr3": "JASPER  MN                  ",
-   "deedhold": "TESTOWNER 465F30",
-   "deedzip": "56144"
+   "TOTAL_AV": 508450.0,
+   "ZIP5": 56144.0
   },
   {
+   "Addr1": "                            ",
+   "Addr2": "TESTOWNER 14F455",
+   "INQ_STREET_NAME": "TESTOWNER ACF863",
+   "Name": "TESTOWNER E2E9CA",
    "OBJECTID": 13,
    "PIN": "105.48.06.150",
-   "deedaddr1": "                            ",
-   "deedaddr2": "TESTOWNER F10CC8",
-   "deedaddr3": "TRENT, SD                   ",
-   "deedhold": "TESTOWNER 72AC73",
-   "deedzip": "57065"
+   "TOTAL_AV": 552879.0,
+   "ZIP5": 57065.0
   },
   {
+   "Addr1": "TESTOWNER 86682E",
+   "Addr2": "TESTOWNER F38E2B",
+   "INQ_STREET_NAME": " ",
+   "Name": "TESTOWNER F01491",
    "OBJECTID": 14,
    "PIN": "105.48.06.170",
-   "deedaddr1": "TESTOWNER DD96DE",
-   "deedaddr2": "TESTOWNER 81BF2B",
-   "deedaddr3": "EGAN  SD                    ",
-   "deedhold": "TESTOWNER BC0FA0",
-   "deedzip": "57024"
+   "TOTAL_AV": 42877.0,
+   "ZIP5": 57024.0
   },
   {
+   "Addr1": "                            ",
+   "Addr2": "TESTOWNER FAC012",
+   "INQ_STREET_NAME": " ",
+   "Name": "TESTOWNER 8934E6",
    "OBJECTID": 15,
    "PIN": "105.48.06.425",
-   "deedaddr1": "                            ",
-   "deedaddr2": "TESTOWNER 810E53",
-   "deedaddr3": "FLANDREAU  SD               ",
-   "deedhold": "TESTOWNER 671C9C",
-   "deedzip": "57028"
+   "TOTAL_AV": 36254.0,
+   "ZIP5": 57028.0
   },
   {
+   "Addr1": "                            ",
+   "Addr2": "TESTOWNER E9551A",
+   "INQ_STREET_NAME": "TESTOWNER 21ACB0",
+   "Name": "TESTOWNER 235A19",
    "OBJECTID": 16,
    "PIN": "105.48.07.201",
-   "deedaddr1": "                            ",
-   "deedaddr2": "TESTOWNER 166FE1",
-   "deedaddr3": "DELL RAPIDS  SD             ",
-   "deedhold": "TESTOWNER 0A1335",
-   "deedzip": "57022"
+   "TOTAL_AV": 13334.0,
+   "ZIP5": 57022.0
   },
   {
+   "Addr1": "                            ",
+   "Addr2": "TESTOWNER 2F6A26",
+   "INQ_STREET_NAME": "TESTOWNER A71637",
+   "Name": "TESTOWNER 87A29C",
    "OBJECTID": 17,
    "PIN": "105.48.07.150",
-   "deedaddr1": "                            ",
-   "deedaddr2": "TESTOWNER 8E3A38",
-   "deedaddr3": "TRENT, SD                   ",
-   "deedhold": "TESTOWNER CC2346",
-   "deedzip": "57065"
+   "TOTAL_AV": 496791.0,
+   "ZIP5": 57065.0
   },
   {
+   "Addr1": "                            ",
+   "Addr2": "TESTOWNER 3F3D25",
+   "INQ_STREET_NAME": " ",
+   "Name": "TESTOWNER B7CC76",
    "OBJECTID": 18,
    "PIN": "105.48.13.110",
-   "deedaddr1": "                            ",
-   "deedaddr2": "TESTOWNER F1A46C",
-   "deedaddr3": "DELL RAPIDS, SD             ",
-   "deedhold": "TESTOWNER 8586D4",
-   "deedzip": "57022"
+   "TOTAL_AV": 216363.0,
+   "ZIP5": 57022.0
   },
   {
+   "Addr1": "                            ",
+   "Addr2": "TESTOWNER BE9493",
+   "INQ_STREET_NAME": " ",
+   "Name": "TESTOWNER 7CD478",
    "OBJECTID": 19,
    "PIN": "105.48.02.155",
-   "deedaddr1": "                            ",
-   "deedaddr2": "TESTOWNER BB6BBE",
-   "deedaddr3": "FLANDREAU, SD               ",
-   "deedhold": "TESTOWNER BD9E59",
-   "deedzip": "57028"
+   "TOTAL_AV": 28760.0,
+   "ZIP5": 57028.0
   },
   {
+   "Addr1": "                            ",
+   "Addr2": "TESTOWNER 8946E9",
+   "INQ_STREET_NAME": "TESTOWNER 2735CC",
+   "Name": "TESTOWNER AB0529",
    "OBJECTID": 20,
    "PIN": "105.48.02.110",
-   "deedaddr1": "                            ",
-   "deedaddr2": "TESTOWNER CCAEC9",
-   "deedaddr3": "FLANDREAU  SD               ",
-   "deedhold": "TESTOWNER 1EEA4D",
-   "deedzip": "57028"
+   "TOTAL_AV": 300930.0,
+   "ZIP5": 57028.0
   },
   {
+   "Addr1": "                            ",
+   "Addr2": "TESTOWNER AB6B7D",
+   "INQ_STREET_NAME": "TESTOWNER B30CBA",
+   "Name": "TESTOWNER 537EEF",
    "OBJECTID": 21,
    "PIN": "105.48.03.300",
-   "deedaddr1": "                            ",
-   "deedaddr2": "TESTOWNER 16DA85",
-   "deedaddr3": "TRENT, SD                   ",
-   "deedhold": "TESTOWNER EB0616",
-   "deedzip": "57065"
+   "TOTAL_AV": 373110.0,
+   "ZIP5": 57065.0
   },
   {
+   "Addr1": "                            ",
+   "Addr2": "TESTOWNER 7ECE27",
+   "INQ_STREET_NAME": "TESTOWNER 82E7C1",
+   "Name": "TESTOWNER AA4F4F",
    "OBJECTID": 22,
    "PIN": "105.48.04.100",
-   "deedaddr1": "                            ",
-   "deedaddr2": "TESTOWNER 23CE6B",
-   "deedaddr3": "TRENT, SD                   ",
-   "deedhold": "TESTOWNER 71E2A5",
-   "deedzip": "57065"
+   "TOTAL_AV": 461084.0,
+   "ZIP5": 57065.0
   },
   {
+   "Addr1": "                            ",
+   "Addr2": "TESTOWNER F4E9DD",
+   "INQ_STREET_NAME": "TESTOWNER 1D74DB",
+   "Name": "TESTOWNER 8AE28F",
    "OBJECTID": 23,
    "PIN": "105.48.04.405",
-   "deedaddr1": "                            ",
-   "deedaddr2": "TESTOWNER DED41B",
-   "deedaddr3": "TRENT  SD                   ",
-   "deedhold": "TESTOWNER 9F868A",
-   "deedzip": "57065"
+   "TOTAL_AV": 452579.0,
+   "ZIP5": 57065.0
   },
   {
+   "Addr1": "                            ",
+   "Addr2": "TESTOWNER B0F187",
+   "INQ_STREET_NAME": "TESTOWNER FB182E",
+   "Name": "TESTOWNER D94A7D",
    "OBJECTID": 24,
    "PIN": "105.48.07.365",
-   "deedaddr1": "                            ",
-   "deedaddr2": "TESTOWNER FFC0EB",
-   "deedaddr3": "TRENT, SD                   ",
-   "deedhold": "TESTOWNER C0E824",
-   "deedzip": "57065"
+   "TOTAL_AV": 318740.0,
+   "ZIP5": 57065.0
   },
   {
+   "Addr1": "                            ",
+   "Addr2": "TESTOWNER DB0C53",
+   "INQ_STREET_NAME": " ",
+   "Name": "TESTOWNER A51267",
    "OBJECTID": 25,
    "PIN": "105.47.27.200",
-   "deedaddr1": "                            ",
-   "deedaddr2": "TESTOWNER 112EE6",
-   "deedaddr3": "FOX PRAIRIE TOWNSHIP        ",
-   "deedhold": "TESTOWNER 0D1FD4",
-   "deedzip": "56144"
+   "TOTAL_AV": 2513974.0,
+   "ZIP5": 56144.0
   }
  ],
- "layer": "https://www.1stdistrict.org/arcgis/rest/services/Moody/moodymapnetpro/MapServer/7",
+ "layer": "https://www.1stdistrict.org/arcgis/rest/services/Moody/moodymapnetpro2/MapServer/4",
  "shapes": [
   {
    "rings": [

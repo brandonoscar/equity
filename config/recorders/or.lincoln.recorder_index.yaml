@@ -218,7 +218,7 @@ codes:
   "DISCHARGE OF LIEN": {name: "DISCHARGE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
   "DISCHARGE OF NOTICE OF PENDANCE": {name: "DISCHARGE OF NOTICE OF PENDANCE", doc_type: OTHER, grantors: other, grantees: other}
   "DISCLAIMER": {name: "DISCLAIMER", doc_type: OTHER, grantors: other, grantees: other}
-  "DISMISS NOTICE OF DEFAULT": {name: "DISMISS NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
+  "DISMISS NOTICE OF DEFAULT": {name: "DISMISS NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
   "DISTRAINT WARRANT": {name: "DISTRAINT WARRANT", doc_type: OTHER, grantors: other, grantees: other}
   "EASEMENT": {name: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
   "ESTOPPEL DEED": {name: "ESTOPPEL DEED", doc_type: DEED, grantors: grantor, grantees: grantee}

@@ -40,6 +40,7 @@ from equity.build_report import describe, failure_in, failure_line, left_summary
 from equity.config import CONFIG_DIR
 from equity.lake_sync import DEFAULT_URL, START_FAILED, STOPPED, write_whole
 from equity.paused import paused, refuse_paused
+from equity.quality.gaps import note_gaps
 from equity.schema.catalog import FACT_TABLES, all_tables
 from equity.schema.clock import system_clock
 from equity.schema.migrate import connect, migrate
@@ -382,6 +383,7 @@ def build(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
             total[t] += n
     if not getattr(adapter, "append_polls", False):
         note_repeats(out)
+    note_gaps(out)
     (out / "_counts.json").write_text(json.dumps(dict(total), indent=2, sort_keys=True))
     return dict(total)
 
@@ -781,6 +783,8 @@ HOSTED_FEDERAL = ("us.eia.form860", "us.treasury.qoz_2027", "us.sba.7a_504_loans
                   "us.ncua.credit_unions", "us.treasury.ofac_sdn", "us.treasury.ofac_consolidated",
                   "us.sec.form_d", "us.sec.insiders", "us.sec.submissions", "us.sec.iapd_advisers",
                   "us.irs.eo_bmf", "us.irs.990_officers", "us.usaspending.recipients",
+                  "us.irs.ptin_holders", "us.dol.form5500", "us.epa.frs.owners_operators",
+                  "tx.rrc.p5_organizations",
                   "us.fmcsa.carrier_census", "us.fmcsa.licensing_insurance",
                   "us.fda.drug_establishments",
                   "us.senate.lda_registrants", "us.senate.lda_clients", "us.senate.lda_lobbyists",

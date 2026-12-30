@@ -13,7 +13,7 @@ county: {constant: "151"}
 fields:
   parcel_id: PARCEL_ID    # '006-01021000'
   owner1: OWNER_NAME
-  situs_line1: STREET_ADDRESS   # '220 LOVEJOY RD'; '0' where there is none
+  situs_line1: STREET_ADDRESS   # '100 TEST RD'; '0' where there is none
   situs_state: {const: GA}
   year_built: BldgActualYearBuilt
   land_use_code: LAND_USE_CODE

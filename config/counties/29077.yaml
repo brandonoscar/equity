@@ -24,7 +24,7 @@ fields:
   mail_city: CITYNAME
   mail_state: STATECODE
   mail_zip: ZIP1
-  situs_line1: PropAdr   # '528 S LEXINGTON AVE'
+  situs_line1: PropAdr   # '100 S TEST AVE'
   situs_city: L_CITYNAME
   situs_state: {const: MO}
   situs_zip: L_ZIP1

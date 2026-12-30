@@ -14,7 +14,7 @@ min_interval_s: 1.0           # robots.txt Crawl-delay: 1
 county: {constant: "081"}
 fields:
   parcel_id: apn              # nine digits without dashes, '102241150'
-  situs_line1: situs_addr     # '1004 SAN ANTONIO CIR #109'
+  situs_line1: situs_addr     # '100 TEST CIR #109'
   situs_city: situs_city
   situs_state: {const: CA}
 value_basis: "No values are emitted: the table has no Assessor value, owner or mailing columns. shape (a polygon in California State Plane feet, not degrees) is not mapped."

@@ -21,12 +21,12 @@ parcel_id_prefix: "CR "
 fields:
   parcel_id: CAMAExtract_PropID
   owner1: CAMAExtract_Owner1
-  owner2: CAMAExtract_Owner2       # second owner line, e.g. 'MIKHAIL KOLKER JT'
+  owner2: CAMAExtract_Owner2       # second owner line, e.g. 'BOB TESTOWNER JT'
   mail_line1: CAMAExtract_OwnerAddress
   mail_city: CAMAExtract_OwnerCity
   mail_state: CAMAExtract_OwnerState
   mail_zip: CAMAExtract_OwnerZip   # ' 02921' or '02921-3606'
-  situs_line1: CAMAExtract_ParcAddress   # '44 GLENHAM ROAD' (no city or ZIP in the layer)
+  situs_line1: CAMAExtract_ParcAddress   # '100 TEST ROAD' (no city or ZIP in the layer)
   situs_city: {const: CRANSTON}
   situs_state: {const: RI}
   land_value: CAMAExtract_AssessedValueLand
