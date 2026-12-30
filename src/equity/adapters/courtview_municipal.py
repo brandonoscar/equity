@@ -28,6 +28,18 @@ event is made (data_issue 'satisfaction_unmatched'). An entry whose sides cannot
 case's parties is not kept (data_issue 'judgment_sides_unread'). The same entry printed twice is
 kept once.
 
+A clerk can stop writing that entry: Auglaize's did about September 2024. A case without one is
+read from the docket lines that file a judgment, dated the day they were filed (docket_judgments):
+
+* a default, consent or agreed judgment entry, or an entry that gives the plaintiff judgment or a
+  sum of money, is a judgment against the defendants it names, or all of them when it names none;
+* "JUDGMENT ENTRY FILED." alone does not say who won. It is a judgment against the defendant when
+  there is one defendant (or the line names one) and the docket also holds a certificate of
+  judgment, a notice to the judgment debtor or a satisfaction. Otherwise it is not kept
+  (data_issue 'judgment_sides_unread');
+* most lines print no amount: the judgment is kept without one (data_issue
+  'judgment_amount_unread'). In an eviction it may be for possession alone, so none is kept.
+
 Not read or not kept (data minimization): criminal and traffic cases are never asked for; birth
 dates, attorneys, aliases, payments and the free-text payment terms are not kept. Child support
 and court-cost creditors (config `excluded_creditors`) are counted, not kept.
@@ -105,8 +117,30 @@ _DOCKET = re.compile(
 )
 _ATTORNEY = re.compile(r"(?m)^.*\(Attorney\) on behalf of .*$")
 SATISFIED = re.compile(
-    r"^(?:OFFICIAL\s+|NOTICE\s+OF\s+)?SATISFACTION(?:\s+OF\s+JUDGE?MENT)?\s+FILED\b", re.IGNORECASE
+    r"^(?:OFFICIAL\s+|NOTICE\s+OF\s+)?SATISFACTION(?:\s+OF\s+JUDGE?MENT(?:\s+AND\s+COURT\s+COSTS)?)?"
+    r"\s+FILED\b", re.IGNORECASE)  # fmt: skip
+# A docket line that files a judgment, and how it says the judgment came about.
+_FILES = re.compile(
+    r"^(?:FAX:\s*)?(?:(?:(?:DEFAULT|CONSENT|AGREED)\s+)?JUDGE?MENT\s+ENTRY\b"
+    r"|ENTRY\s+(?:FOR|OF|GRANTING)\s+DEFAULT\s+JUDGE?MENT\b"
+    r"|JOURNAL\s+ENTRY\s+(?:FILED\.?\s*)?\(\s*(?:JUDGE?MENT\s+BY\s+DEFAULT|DEFAULT\s+JUDGE?MENT)\b"
+    r"|JOURNAL\s+ENTRY\b.*?\bPLAINTIFFS?\s+RECOVERS?\s+(?:OF|FROM)\b)", re.IGNORECASE)  # fmt: skip
+_HOW = re.compile(
+    r"\b(DEFAULT|CONSENT|AGREED)\s+JUDGE?MENT\b|\bJUDGE?MENT\s+BY\s+(DEFAULT)\b", re.IGNORECASE
 )
+_WON = re.compile(
+    r"\bPLAINTIFFS?\s+RECOVERS?\b|\bIN\s+FAVOR\s+OF\s+(?:THE\s+)?PLAINTIFFS?\b"
+    r"|\b(?:JUDGE?MENT|AWARDED|GRANTED|RENDERED)\s+(?:TO|FOR)\s+(?:THE\s+)?PLAINTIFFS?\b",
+    re.IGNORECASE)  # fmt: skip
+_LOST = re.compile(
+    r"\b(?:DENIED|OVERRULED|VACAT\w*|SET\s+ASIDE|DISMISS\w*"
+    r"|(?:FOR|IN\s+FAVOR\s+OF)\s+(?:THE\s+)?DEFENDANTS?)\b", re.IGNORECASE)  # fmt: skip
+_SUM = re.compile(r"\b(?:SUM|AMOUNT)\s+OF\s+\$\s*([\d,]+(?:\.\d\d)?)", re.IGNORECASE)
+_ONLY = re.compile(r"\bAS\s+TO\b(.*?)(?:\bONLY\b|\bFILED\b|$)", re.IGNORECASE)
+# What a clerk files only when somebody owes on a judgment.
+_OWED = re.compile(
+    r"^CERTIFICATE\s+OF\s+JUDGE?MENT\s+(?:ISSUED|RETURNED)\b"
+    r"|\bNOTICES?\s+TO\s+JUDGE?MENT\s+DEBTOR\b", re.IGNORECASE)  # fmt: skip
 
 
 def letters(name: str) -> str:
@@ -158,6 +192,50 @@ def judgment_entry(day: str, raw: str) -> dict[str, str] | None:
             "against": found.get("Judgment Against", "")}  # fmt: skip
 
 
+def says_name(line: str, name: str) -> bool:
+    """Whether a docket line has every word of a party's name, in any order, initials aside."""
+    said, words = (re.findall(r"[A-Z0-9]+", x.upper().replace("'", "")) for x in (line, name))
+    return any(len(w) > 1 for w in words) and {w for w in words if len(w) > 1} <= set(said)
+
+
+def docket_judgments(
+    parties: list[dict[str, str]], docket: list[tuple[str, str]]
+) -> list[dict[str, str]]:
+    """The judgments that docket lines (day, words) file, in the shape of judgment_entry.
+    `against` is blank when the docket does not tell who owes."""
+    owing = [p for p in parties if p["side"].upper().startswith("DEFENDANT")]
+    owed = [p for p in parties if p["side"].upper().startswith("PLAINTIFF")]
+    proved = any(_OWED.search(line) or SATISFIED.search(line) for _, line in docket)
+    out: list[dict[str, str]] = []
+    for day, line in docket:
+        how, lost = _HOW.search(line), _LOST.search(line)
+        won = how or _WON.search(line)
+        if not _FILES.search(line) or (lost and not won):
+            continue
+        only = _ONLY.search(line)
+        named = [p for p in owing if says_name(only.group(1) if only else line, p["name"])]
+        against = named if named or only else owing
+        if lost or not (won or (proved and len(against) == 1)):
+            against = []
+        sums = set(_SUM.findall(line))
+        kind = next(g for g in how.groups() if g).upper() if how else ""
+        entry = {
+            "day": day, "type": f"{kind} JUDGMENT".strip(), "date": day,
+            "amount": sums.pop() if len(sums) == 1 else "", "costs": "", "read_from": "docket",
+            "for": " ; ".join(f"{p['name']} - {p['side']}" for p in owed),
+            "against": " ; ".join(f"{p['name']} - {p['side']}" for p in against),
+        }  # fmt: skip
+        # The same judgment filed again: the line that prints the amount is the one kept.
+        again = (n for n, e in enumerate(out) if e["against"] == entry["against"]
+                 and (not e["amount"] or entry["amount"] in ("", e["amount"])))  # fmt: skip
+        same = next(again, None)
+        if same is None:
+            out.append(entry)
+        elif entry["amount"] and not out[same]["amount"]:
+            out[same] = entry
+    return out
+
+
 def case_page(number: str, page: str) -> dict[str, Any]:
     """What is kept of a case page."""
     head = _HEADER.search(text(page))
@@ -172,15 +250,21 @@ def case_page(number: str, page: str) -> dict[str, Any]:
             "city": text(city.group(1)).replace(" ,", ",").strip(", ") if city else "",
         })  # fmt: skip
     judgments, docket = [], []
+    lines: list[tuple[str, str]] = []
     for day, raw in _DOCKET.findall(page):
         entry = judgment_entry(day, raw)
         if entry is not None:
             judgments.append(entry)
-        elif ABOUT.search(line := text(_ATTORNEY.sub("", raw))):
+            continue
+        lines.append((day, line := text(_ATTORNEY.sub("", raw))))
+        if ABOUT.search(line):
             line = re.sub(r"\s*Receipt: \d+\s+Date: \S+$", "", line)
             docket.append({"day": day, "text": LONG_NUMBER.sub("#", line)})
+    if not any(money(j["amount"]) for j in judgments):
+        judgments += docket_judgments(parties, lines)
+    judged = (j["date"] for j in judgments if money(j["amount"]) or "read_from" in j)
     return {"number": number, "filed": head.group(3), "status": head.group(2).strip(),
-            "cause": "", "judged": next((j["date"] for j in judgments if money(j["amount"])), ""),
+            "cause": "", "judged": next(judged, ""),
             "parties": parties, "judgments": judgments, "docket": docket}  # fmt: skip
 
 
@@ -302,7 +386,7 @@ class CourtViewMunicipal(CaseLook):
         entries: list[dict[str, str]] = []
         for j in case["judgments"]:
             same = {k: v for k, v in j.items() if k != "day"}
-            if money(j["amount"]) and day_of(j["date"]) and all(
+            if (money(j["amount"]) or "read_from" in j) and day_of(j["date"]) and all(
                 same != {k: v for k, v in e.items() if k != "day"} for e in entries
             ):  # fmt: skip
                 entries.append(j)
@@ -317,6 +401,13 @@ class CourtViewMunicipal(CaseLook):
                     detail={"case": case["number"], "judgment": n, "type": j["type"]},
                 )  # fmt: skip
                 continue
+            if amount is None:
+                yield ctx.fact(
+                    "data_issue", issue_code="judgment_amount_unread", target_table="judgment",
+                    detail={"case": case["number"], "judgment": n, "type": j["type"]},
+                )  # fmt: skip
+                if self.case_type(case["number"]) == "CVG":
+                    continue  # an eviction: it may be for possession alone
             jid = f"{self.case_uid(case)}:J{n}"
             for row in self._case(ctx, case, debtors, creditors, jid):
                 # A second judgment repeats neither the case nor the parties it shares.

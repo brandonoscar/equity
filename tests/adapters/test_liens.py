@@ -627,8 +627,8 @@ def test_xlsx_helpers() -> None:
         {"name_of_employer_dba": "Bee Inc", "date_posted": "", "owed": "3"}]  # fmt: skip
     assert excel_date("45478") == "2024-07-05"
     assert excel_date("") is None and excel_date("0") is None
-    assert split_address("259 Drum Point Road,  Brick, NJ 08723") == {
-        "line1": "259 Drum Point Road",
+    assert split_address("100 Test Road,  Brick, NJ 08723") == {
+        "line1": "100 Test Road",
         "city": "Brick",
         "state": "NJ",
         "zip": "08723",
@@ -961,7 +961,7 @@ def test_zip_member_wildcard_reads_a_dated_spreadsheet(tmp_path: Path) -> None:
     cls = lien_adapter_for(load_lien_config(cfg))
     book = _xlsx([["ceryear ", "cernumber ", "rollyear ", "holdername ", "propertynumber ",
                    "ownername ", "faceamt "],
-                  ["2025", "3377", "2024", "FIG 25, LLC", "     223516  D0490", "SIMPSON DORIS",
+                  ["2025", "3377", "2024", "FIG 25, LLC", "     223516  D0490", "TESTOWNER ANN",
                    "184.75"]])  # fmt: skip
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as z:
@@ -970,7 +970,7 @@ def test_zip_member_wildcard_reads_a_dated_spreadsheet(tmp_path: Path) -> None:
     (inst,) = [r for t, r in out if t == "instrument"]
     assert (inst["instrument_number"], str(inst["recorded_on"])) == ("2025-3377", "2024-01-01")
     assert [r["parcel_uid"] for t, r in out if t == "instrument_parcel"] == ["12073-223516D0490"]
-    assert {r["raw_name"] for t, r in out if t == "party"} == {"SIMPSON DORIS", "FIG 25, LLC"}
+    assert {r["raw_name"] for t, r in out if t == "party"} == {"TESTOWNER ANN", "FIG 25, LLC"}
 
 
 def test_list_date_stamps_an_annual_list_and_amounts_sum(tmp_path: Path) -> None:
@@ -1001,7 +1001,7 @@ def test_join_fields_build_a_parcel_key_from_two_fields(tmp_path: Path) -> None:
                parties=[{"role": "debtor", "name": "owner"}])  # fmt: skip
     cls = lien_adapter_for(load_lien_config(cfg))
     book = _xlsx([["Swis", "Print Key", "Sbl", "Owner"],
-                  ["010100", "65.62-1-79", "06506200010790000000", "Sheldon, Gregory"],
+                  ["010100", "65.62-1-79", "06506200010790000000", "Testowner, Bob"],
                   ["010100", "", "06506200010800000000", "Roe, Jo"]])  # fmt: skip
     out = _rows_of(cls, {"l.xlsx": book})
     lots = sorted(r["parcel_uid"] for t, r in out if t == "instrument_parcel")

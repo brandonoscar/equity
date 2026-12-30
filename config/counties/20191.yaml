@@ -15,7 +15,7 @@ fields:
   parcel_id: PID           # Kansas PIN, '0130502001011000'
   owner1: OwnerName
   mail_full: MailAddr      # 'STREET' newline 'CITY, KS 67120'
-  situs_full: PropAddr      # '618 E MAIN ST, Mulvane, KS 67110'
+  situs_full: PropAddr      # '100 E MAIN ST, Mulvane, KS 67110'
   total_value: TotalValue
   land_use_code: PropType
 value_basis: "TotalValue is the county appraiser's total appraised value for TaxYear (Kansas assesses a class share of it)."

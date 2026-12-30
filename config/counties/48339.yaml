@@ -13,8 +13,8 @@ county: {constant: "339"}
 fields:
   parcel_id: pid         # MCAD property id (same value as PIN), e.g. 375542
   owner1: ownerName
-  mail_full: ownerAddress   # '7806 WOODED WAY DR SPRING TX 77389-4159': no commas, so kept whole as the line
-  situs_full: situs         # '26082 KINGS MILL LN, KINGWOOD TX 77339': one comma, so kept whole as the line
+  mail_full: ownerAddress   # '100 TEST DR SPRING TX 77389-4159': no commas, so kept whole as the line
+  situs_full: situs         # '100 TEST LN, KINGWOOD TX 77339': one comma, so kept whole as the line
   land_use_code: stateCd    # Comptroller state property category (A1, C3 ...)
   year_built: imprvActualYearBuilt   # main improvement's actual year built
   living_sqft: imprvMainArea          # main improvement area (living area in the CAD roll)

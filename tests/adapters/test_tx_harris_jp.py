@@ -69,8 +69,8 @@ def test_helpers() -> None:
     assert court_id("Somewhere Else") == "tx.harris.jp.somewhere_else"
     assert court_id("") == "tx.harris.jp.unknown"
     assert case_uid(" cv12c0137389 ") == "tx.harris.jp:CV12C0137389"
-    assert party_name("James Tritz and all other occupants") == "James Tritz"
-    assert party_name("Fatima  Nunez & All Occupants") == "Fatima Nunez"
+    assert party_name("Bob Testowner and all other occupants") == "Bob Testowner"
+    assert party_name("Ann  Testowner & All Occupants") == "Ann Testowner"
     assert party_name("Ann Doe and Current Occupants") == "Ann Doe"
     assert party_name("Acme LLC") == "Acme LLC"
     assert list(months(date(2026, 1, 15), date(2026, 3, 9))) == [

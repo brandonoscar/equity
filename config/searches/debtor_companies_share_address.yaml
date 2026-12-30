@@ -1,0 +1,79 @@
+# Two or more companies with open debts at one street address and ZIP: the address on the debt
+# record, or of a registry company with the same name. Shared offices are common, so an address
+# carrying more than max_names_at_address different names in the state is left out, and the count
+# is shown. A lead to read against the cited records, never proof that anyone owes.
+name: debtor_companies_share_address
+description: Companies with open debts that share one mailing address
+over: index
+requires: [instruments, instrument_parties, instrument_refs, names, sources,
+           restricted_sources, judgment_ids, judgment_obligors, addresses, businesses,
+           business_addresses]
+params:
+  state: null
+  debt_types: [JUDGMENT_LIEN, ABSTRACT_OF_JUDGMENT, EXECUTION, TAX_LIEN_STATE, TAX_LIEN_FEDERAL,
+               MECHANICS_LIEN, STATUTORY_LIEN]
+  min_companies: 2
+  max_names_at_address: 50
+sql: |
+  WITH st AS (
+      SELECT source_id FROM sources
+      WHERE state = $state AND source_id NOT IN (SELECT source_id FROM restricted_sources)
+  ), debt AS (
+      SELECT i.source_id || ':' || i.instrument_uid AS debt_ref, 'recorded' AS debt_basis,
+             i.recorded_on AS debt_on, ip.source_id, ip.party_id
+      FROM instruments i JOIN instrument_parties ip
+        ON ip.source_id = i.source_id AND ip.instrument_uid = i.instrument_uid
+      WHERE i.source_id IN (SELECT source_id FROM st) AND ip.role = 'debtor'
+        AND list_contains($debt_types, i.doc_type)
+        AND coalesce(i.doc_type_raw, '') NOT LIKE '%(satisfied)'
+        AND NOT EXISTS (SELECT 1 FROM instrument_refs r WHERE r.source_id = i.source_id
+                        AND r.to_uid = i.instrument_uid
+                        AND r.ref_type IN ('releases', 'satisfies_judgment'))
+      UNION ALL
+      SELECT j.source_id || ':' || j.judgment_uid, 'court', j.entered_on, o.source_id, o.party_id
+      FROM judgment_ids j JOIN judgment_obligors o
+        ON o.source_id = j.source_id AND o.judgment_uid = j.judgment_uid
+      WHERE j.source_id IN (SELECT source_id FROM st)
+  ), debtor AS (
+      SELECT DISTINCT d.debt_ref, d.debt_basis, d.debt_on,
+             d.source_id || ':' || d.party_id AS debtor_ref, n.raw_name AS debtor_name,
+             n.address_id,
+             CASE WHEN coalesce(n.name_flag, '') IN ('placeholder', 'withheld', 'government') THEN NULL
+                WHEN n.party_kind = 'org' AND org_key(n.raw_name) <> ''
+                THEN 'org:' || org_key(n.raw_name)
+                WHEN n.party_kind IS DISTINCT FROM 'org' AND n.name_flag IS NULL
+                     AND len(string_split(n.name_key, ' ')) >= 2
+                THEN 'person:' || n.name_key END AS mkey
+      FROM debt d JOIN names n ON n.source_id = d.source_id AND n.party_id = d.party_id
+  ), at_address AS (
+      SELECT d.mkey, d.debtor_name, d.debtor_ref, d.debt_ref, 'debt_record' AS address_from,
+             a.street_key, a.zip5
+      FROM debtor d JOIN addresses a ON a.address_id = d.address_id
+      WHERE starts_with(d.mkey, 'org:') AND a.street_key <> '' AND a.zip5 IS NOT NULL
+      UNION
+      SELECT d.mkey, d.debtor_name, d.debtor_ref, d.debt_ref, 'registry:' || b.source_id || ':' || b.sos_id,
+             a.street_key, a.zip5
+      FROM businesses b
+      JOIN debtor d ON d.mkey = 'org:' || org_key(b.name)
+      JOIN business_addresses x ON x.source_id = b.source_id AND x.sos_id = b.sos_id
+      JOIN addresses a ON a.address_id IN (x.principal_address_id, x.mailing_address_id)
+      WHERE b.source_id IN (SELECT source_id FROM st) AND a.street_key <> '' AND a.zip5 IS NOT NULL
+  ), address_load AS (
+      SELECT a.street_key, a.zip5, count(DISTINCT n.name_key) AS names_at_address
+      FROM names n JOIN addresses a ON a.address_id = n.address_id
+      WHERE n.source_id IN (SELECT source_id FROM st) AND (a.street_key, a.zip5) IN (
+          SELECT (street_key, zip5) FROM at_address)
+      GROUP BY a.street_key, a.zip5
+  )
+  SELECT c.street_key || ' ' || c.zip5 AS address_key,
+         count(DISTINCT c.mkey) AS companies, l.names_at_address,
+         list(DISTINCT c.debtor_name ORDER BY c.debtor_name) AS company_names,
+         list(DISTINCT c.debtor_ref ORDER BY c.debtor_ref) AS debtor_refs,
+         list(DISTINCT c.debt_ref ORDER BY c.debt_ref) AS debt_refs,
+         list(DISTINCT c.address_from ORDER BY c.address_from) AS address_from,
+         'shared_address_lead' AS match_label
+  FROM at_address c JOIN address_load l ON l.street_key = c.street_key AND l.zip5 = c.zip5
+  WHERE l.names_at_address <= $max_names_at_address
+  GROUP BY c.street_key, c.zip5, l.names_at_address
+  HAVING count(DISTINCT c.mkey) >= $min_companies
+  ORDER BY companies DESC, address_key

@@ -87,8 +87,9 @@ _TAG = re.compile(r"<[^>]+>")
 HEALTH_DAY = date(2026, 12, 1)
 
 
-# Blocks of document numbers a day may take (Orange: about 25 of 100 numbers on a busy day).
-MAX_BLOCKS = 200
+# Blocks of document numbers a day may take. Orange: about 25 of 100 numbers on a usual day, but
+# 231 on 2019-11-19, when the tax collector recorded some 20,000 delinquency certificates.
+MAX_BLOCKS = 600
 
 
 class SearchTooLarge(RuntimeError):

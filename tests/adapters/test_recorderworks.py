@@ -16,6 +16,7 @@ import duckdb
 import pytest
 import yaml
 
+from equity.adapters import recorderworks
 from equity.adapters.base import Fetched, FetchRequest
 from equity.adapters.recorder_platform import ChallengeError
 from equity.adapters.recorderworks import (
@@ -557,6 +558,16 @@ def test_a_substitution_that_is_also_a_reconveyance_keeps_the_release() -> None:
         _norm(json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)), "data_issue"
     )
     assert [i["issue_code"] for i in issues] == ["search_capped"]
+
+
+def test_a_day_of_bulk_recording_is_walked_to_its_end(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Orange recorded 22,837 documents on 2019-11-19 (231 blocks); the limit then was 200."""
+    assert recorderworks.MAX_BLOCKS >= 2 * 231
+    monkeypatch.setattr(recorderworks, "MAX_BLOCKS", 2)  # a day that never ends still stops
+    cfg = {"search_groups": (("SX",), ("DT",)), "number_codes": frozenset({"DT"})}
+    a, _ = _adapter(NumberSite(), **cfg)
+    with pytest.raises(RuntimeError, match="does not end in 3 blocks"):
+        a.fetch(FetchRequest({"day": "2026-12-01"}))
 
 
 def test_normalize_roles_and_types() -> None:

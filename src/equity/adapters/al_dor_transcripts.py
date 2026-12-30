@@ -79,8 +79,8 @@ def county_parcel(code: str, parcel: str) -> str | None:
 
 
 def owner_name(raw: str) -> str:
-    """'RICK LEON WAYNE & MARY BETH % KENDAL POWELL' -> 'RICK LEON WAYNE & MARY BETH';
-    'HOLMES BESSIE LEE &' -> 'HOLMES BESSIE LEE' (a name cut off at the column edge)."""
+    """'TESTOWNER BOB CARL & ANN BETH % DAN TESTROE' -> 'TESTOWNER BOB CARL & ANN BETH';
+    'TESTOWNER ANN LEE &' -> 'TESTOWNER ANN LEE' (a name cut off at the column edge)."""
     name = " ".join(CUT.sub("", raw.upper()).split())
     return re.sub(r"(?:\s*(?:&|,|\bOR\b|\bAND\b))+$", "", name).strip()
 

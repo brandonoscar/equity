@@ -15,7 +15,7 @@ county: {constant: "167"}
 fields:
   parcel_id: PIN             # '080025596000'
   owner1: PPOwner
-  mail_full: PPMailingAddress   # '748 GEORGE ST BELPRE OH 45714': see mail_form
+  mail_full: PPMailingAddress   # '100 TEST ST BELPRE OH 45714': see mail_form
   situs_full: PPAddress      # same layout
   land_use_code: PPClassNumber
   land_value: PPLandValue
