@@ -1,0 +1,790 @@
+{
+ "orgs": [
+  {
+   "addr_1": "3844 TEST ST",
+   "built": "20181120",
+   "city": "MIDLAND",
+   "last_filed": "20250915",
+   "loc_1": "5788 TEST ST",
+   "loc_city": "MIDLAND",
+   "loc_state": "TX",
+   "loc_zip": "79706",
+   "name": "TESTOWNER A395FE LLC",
+   "number": "328582",
+   "officers": [
+    {
+     "addr_1": "3844 TEST ST",
+     "city": "MIDLAND",
+     "name": "TESTOWNER F70AEE",
+     "state": "TX",
+     "title": "MANAGING MEMBER",
+     "zip": "79710"
+    }
+   ],
+   "state": "TX",
+   "status": "D",
+   "zip": "79710"
+  },
+  {
+   "addr_1": "3508 TEST ST",
+   "built": "20140902",
+   "city": "ODESSA",
+   "inactive": "20150831",
+   "last_filed": "20140902",
+   "loc_1": "3508 TEST ST",
+   "loc_city": "ODESSA",
+   "loc_state": "TX",
+   "loc_zip": "79764",
+   "name": "TESTOWNER 8E14DC",
+   "number": "339152",
+   "officers": [
+    {
+     "name": "TESTOWNER 0FB34E",
+     "title": "PARTNER"
+    },
+    {
+     "addr_1": "5091 TEST ST",
+     "city": "WEST COVINA",
+     "name": "TESTOWNER D7221C",
+     "state": "CA",
+     "title": "PARTNER",
+     "zip": "91792"
+    }
+   ],
+   "state": "TX",
+   "status": "I",
+   "zip": "79764"
+  },
+  {
+   "addr_1": "5359 TEST ST",
+   "built": "20101020",
+   "city": "IRAAN",
+   "inactive": "20120928",
+   "last_filed": "20110906",
+   "loc_1": "1415 TEST ST",
+   "loc_city": "IRAAN",
+   "loc_state": "TX",
+   "loc_zip": "79744",
+   "name": "TESTOWNER 136537",
+   "number": "914459",
+   "officers": [
+    {
+     "name": "TESTOWNER F80B1A",
+     "title": "OWNER"
+    }
+   ],
+   "state": "TX",
+   "status": "I",
+   "zip": "79744"
+  },
+  {
+   "addr_1": "2613 TEST ST",
+   "built": "20060203",
+   "city": "HOUSTON",
+   "inactive": "20080131",
+   "last_filed": "20061218",
+   "loc_1": "2613 TEST ST",
+   "loc_city": "HOUSTON",
+   "loc_state": "TX",
+   "loc_zip": "77058",
+   "name": "TESTOWNER D92E30",
+   "number": "690048",
+   "officers": [
+    {
+     "addr_1": "7874 TEST ST",
+     "city": "HOUSTON",
+     "name": "TESTOWNER 0C2942",
+     "state": "TX",
+     "title": "TEXAS RESIDENT AGENT",
+     "zip": "77002"
+    },
+    {
+     "name": "TESTOWNER CBEB18",
+     "title": "CEO"
+    },
+    {
+     "name": "TESTOWNER B0BB22",
+     "title": "PRESIDENT"
+    },
+    {
+     "name": "TESTOWNER 3AB081",
+     "title": "SECRETARY"
+    }
+   ],
+   "state": "TX",
+   "status": "I",
+   "zip": "77058"
+  },
+  {
+   "addr_1": "5720 TEST ST",
+   "built": "19890106",
+   "city": "AMARILLO",
+   "inactive": "20070131",
+   "last_filed": "20051209",
+   "loc_1": "2539 TEST ST",
+   "loc_city": "AMARILLO",
+   "loc_state": "TX",
+   "loc_zip": "79119",
+   "name": "TESTOWNER B42CFC INC",
+   "number": "185359",
+   "officers": [
+    {
+     "name": "TESTOWNER 659748",
+     "title": "PRESIDENT"
+    },
+    {
+     "name": "TESTOWNER 3BFEF7",
+     "title": "VICE PRESIDENT"
+    },
+    {
+     "name": "TESTOWNER CBD281",
+     "title": "SECRETARY"
+    }
+   ],
+   "state": "TX",
+   "status": "I",
+   "zip": "79159"
+  },
+  {
+   "addr_1": "8874 TEST ST",
+   "built": "19860311",
+   "city": "HOBBS",
+   "inactive": "20000531",
+   "last_filed": "19970117",
+   "loc_1": "5886 TEST ST",
+   "loc_city": "HOBBS",
+   "loc_state": "NM",
+   "loc_zip": "88241",
+   "name": "TESTOWNER 80A02A INC",
+   "number": "755407",
+   "officers": [
+    {
+     "addr_1": "1142 TEST ST",
+     "city": "DALLAS",
+     "name": "TESTOWNER A2D51A",
+     "state": "TX",
+     "title": "TEXAS RESIDENT AGENT",
+     "zip": "75201"
+    },
+    {
+     "name": "TESTOWNER 1F20D6",
+     "title": "PRESIDENT"
+    },
+    {
+     "name": "TESTOWNER 84CD6C",
+     "title": "VICE PRESIDENT"
+    },
+    {
+     "addr_1": "3287 TEST ST",
+     "city": "HOBBS",
+     "name": "TESTOWNER F78405",
+     "state": "NM",
+     "title": "VICE PRESIDENT",
+     "zip": "88240"
+    },
+    {
+     "addr_1": "7366 TEST ST",
+     "city": "HOBBS",
+     "name": "TESTOWNER 75B757",
+     "state": "NM",
+     "title": "DIRECTOR",
+     "zip": "88240"
+    },
+    {
+     "addr_1": "7078 TEST ST",
+     "city": "HOBBS",
+     "name": "TESTOWNER BB4053",
+     "state": "NM",
+     "title": "SECRETARY/TREASURER",
+     "zip": "88240"
+    }
+   ],
+   "state": "NM",
+   "status": "I",
+   "zip": "88241"
+  },
+  {
+   "addr_1": "6850 TEST ST",
+   "built": "19810916",
+   "city": "CLEVELAND",
+   "inactive": "19811231",
+   "name": "TESTOWNER 634460",
+   "number": "208993",
+   "officers": [
+    {
+     "name": "TESTOWNER D328CC",
+     "title": "OWNER"
+    }
+   ],
+   "state": "TX",
+   "status": "I",
+   "zip": "77327"
+  },
+  {
+   "addr_1": "1448 TEST ST",
+   "built": "19811119",
+   "city": "DALLAS",
+   "inactive": "19900430",
+   "last_filed": "19871002",
+   "loc_1": "1448 TEST ST",
+   "loc_city": "DALLAS",
+   "loc_state": "TX",
+   "loc_zip": "75359",
+   "name": "TESTOWNER 2F9AA5 INC",
+   "number": "558787",
+   "officers": [
+    {
+     "addr_1": "739 TEST ST",
+     "city": "DALLAS",
+     "name": "TESTOWNER 00624A",
+     "state": "TX",
+     "title": "PRESIDENT",
+     "zip": "75205"
+    },
+    {
+     "addr_1": "7635 TEST ST",
+     "city": "SUNNYVALE",
+     "name": "TESTOWNER DD023B",
+     "state": "TX",
+     "title": "SECRETARY",
+     "zip": "75182"
+    }
+   ],
+   "state": "TX",
+   "status": "I",
+   "zip": "75359"
+  },
+  {
+   "addr_1": "4091 TEST ST",
+   "built": "19780309",
+   "city": "AUSTIN",
+   "inactive": "19851231",
+   "last_filed": "19841203",
+   "loc_1": "4984 TEST ST",
+   "loc_city": "AUSTIN",
+   "loc_state": "TX",
+   "loc_zip": "78747",
+   "name": "TESTOWNER 289419",
+   "number": "893242",
+   "officers": [
+    {
+     "name": "TESTOWNER B0544A",
+     "title": "OWNER"
+    }
+   ],
+   "state": "TX",
+   "status": "I",
+   "zip": "78767"
+  },
+  {
+   "addr_1": "2434 TEST ST",
+   "built": "19791227",
+   "city": "SNYDER",
+   "inactive": "19820528",
+   "loc_1": "1308 TEST ST",
+   "loc_city": "SNYDER",
+   "loc_state": "TX",
+   "loc_zip": "79549",
+   "name": "TESTOWNER DB3F30",
+   "number": "760950",
+   "officers": [
+    {
+     "name": "TESTOWNER 8B63C8",
+     "title": "PRESIDENT/RESIDENT TEXAS AGENT"
+    },
+    {
+     "name": "TESTOWNER 9CB55C",
+     "title": "VICE PRESIDENT"
+    },
+    {
+     "name": "TESTOWNER 2C2284",
+     "title": "SECRETARY/TREASURER"
+    }
+   ],
+   "state": "TX",
+   "status": "I",
+   "zip": "79549"
+  },
+  {
+   "addr_1": "938 TEST ST",
+   "built": "19810304",
+   "city": "CISCO",
+   "inactive": "19940131",
+   "last_filed": "19921215",
+   "loc_1": "6961 TEST ST",
+   "loc_city": "CISCO",
+   "loc_state": "TX",
+   "loc_zip": "76437",
+   "name": "TESTOWNER ED2F0B",
+   "number": "966764",
+   "officers": [
+    {
+     "addr_1": "3974 TEST ST",
+     "city": "CISCO",
+     "name": "TESTOWNER 935EF8",
+     "state": "TX",
+     "title": "OWNER",
+     "zip": "76437"
+    }
+   ],
+   "state": "TX",
+   "status": "I",
+   "zip": "76437"
+  },
+  {
+   "addr_1": "2906 TEST ST",
+   "built": "19920515",
+   "city": "HOUSTON",
+   "inactive": "19930528",
+   "last_filed": "19920515",
+   "loc_1": "7148 TEST ST",
+   "loc_city": "BELLAIRE",
+   "loc_state": "TX",
+   "loc_zip": "77401",
+   "name": "TESTOWNER E75674 CO",
+   "number": "882264",
+   "officers": [
+    {
+     "addr_1": "5382 TEST ST",
+     "city": "HOUSTON",
+     "name": "TESTOWNER A4FE6E",
+     "state": "TX",
+     "title": "TEXAS RESIDENT AGENT",
+     "zip": "77002"
+    },
+    {
+     "name": "TESTOWNER DAAAA4",
+     "title": "PRESIDENT"
+    },
+    {
+     "name": "TESTOWNER 289923",
+     "title": "VICE PRESIDENT"
+    }
+   ],
+   "state": "TX",
+   "status": "I",
+   "zip": "77257"
+  },
+  {
+   "addr_1": "6390 TEST ST",
+   "built": "19950309",
+   "city": "VERNON",
+   "inactive": "20200731",
+   "last_filed": "20040211",
+   "loc_1": "6390 TEST ST",
+   "loc_city": "VERNON",
+   "loc_state": "TX",
+   "loc_zip": "76384",
+   "name": "TESTOWNER B903F4",
+   "number": "165445",
+   "officers": [
+    {
+     "addr_1": "6390 TEST ST",
+     "city": "VERNON",
+     "name": "TESTOWNER 578B0B",
+     "state": "TX",
+     "title": "OWNER",
+     "zip": "76384"
+    }
+   ],
+   "state": "TX",
+   "status": "I",
+   "zip": "76384"
+  },
+  {
+   "addr_1": "5543 TEST ST",
+   "built": "20050317",
+   "city": "GRAHAM",
+   "inactive": "20250529",
+   "last_filed": "20240306",
+   "loc_1": "5543 TEST ST",
+   "loc_city": "GRAHAM",
+   "loc_state": "TX",
+   "loc_zip": "76450",
+   "name": "TESTOWNER 6FE3AE",
+   "number": "540556",
+   "officers": [
+    {
+     "addr_1": "7872 TEST ST",
+     "city": "GRAHAM",
+     "name": "TESTOWNER 395582",
+     "state": "TX",
+     "title": "SOLE PROPRIETOR",
+     "zip": "76450"
+    }
+   ],
+   "state": "TX",
+   "status": "D",
+   "zip": "76450"
+  },
+  {
+   "addr_1": "3435 TEST ST",
+   "built": "20111006",
+   "city": "HILDALE",
+   "inactive": "20130628",
+   "last_filed": "20111006",
+   "loc_1": "1166 TEST ST",
+   "loc_city": "HILDALE",
+   "loc_state": "UT",
+   "loc_zip": "84784",
+   "name": "TESTOWNER 70A9D6 CORP",
+   "number": "481214",
+   "officers": [
+    {
+     "addr_1": "7095 TEST ST",
+     "city": "HOUSTON",
+     "name": "TESTOWNER 2B4442 INC",
+     "state": "TX",
+     "title": "TEXAS RESIDENT AGENT",
+     "zip": "77062"
+    },
+    {
+     "addr_1": "3435 TEST ST",
+     "city": "HILDALE",
+     "name": "TESTOWNER B9F0C0",
+     "state": "UT",
+     "title": "PRESIDENT",
+     "zip": "84784"
+    },
+    {
+     "addr_1": "2777 TEST ST",
+     "city": "COLORADO CITY",
+     "name": "TESTOWNER E1A373",
+     "state": "AZ",
+     "title": "VICE PRESIDENT",
+     "zip": "86021"
+    },
+    {
+     "addr_1": "1906 TEST ST",
+     "city": "ST. GEORGE",
+     "name": "TESTOWNER 553406",
+     "state": "UT",
+     "title": "SECRETARY",
+     "zip": "84790"
+    }
+   ],
+   "state": "UT",
+   "status": "I",
+   "zip": "84784"
+  },
+  {
+   "addr_1": "2196 TEST ST",
+   "built": "20121023",
+   "city": "ALAMO",
+   "inactive": "20140630",
+   "last_filed": "20121023",
+   "loc_1": "2196 TEST ST",
+   "loc_city": "ALAMO",
+   "loc_state": "TX",
+   "loc_zip": "78516",
+   "name": "TESTOWNER 2FB2C9",
+   "number": "996524",
+   "officers": [
+    {
+     "addr_1": "6104 TEST ST",
+     "city": "SAN ANTONIO",
+     "name": "TESTOWNER AA2044",
+     "state": "TX",
+     "title": "OWNER",
+     "zip": "78249"
+    }
+   ],
+   "state": "TX",
+   "status": "I",
+   "zip": "78516"
+  },
+  {
+   "addr_1": "4807 TEST ST",
+   "built": "19850802",
+   "city": "BRYSON",
+   "inactive": "19900801",
+   "last_filed": "19891229",
+   "loc_1": "2315 TEST ST",
+   "loc_city": "BRYSON",
+   "loc_state": "TX",
+   "loc_zip": "76427",
+   "name": "TESTOWNER 5F0339 CO",
+   "number": "345808",
+   "officers": [
+    {
+     "addr_1": "4807 TEST ST",
+     "city": "BRYSON",
+     "name": "TESTOWNER A4A4FB",
+     "state": "TX",
+     "title": "TEXAS RESIDENT AGENT",
+     "zip": "76427"
+    },
+    {
+     "addr_1": "4249 TEST ST",
+     "city": "BRYSON",
+     "name": "TESTOWNER BA64EE",
+     "state": "TX",
+     "title": "PARTNER",
+     "zip": "76427"
+    },
+    {
+     "addr_1": "6068 TEST ST",
+     "city": "JACKSBORO",
+     "name": "TESTOWNER 80F1F0",
+     "state": "TX",
+     "title": "PARTNER",
+     "zip": "76458"
+    }
+   ],
+   "state": "TX",
+   "status": "I",
+   "zip": "76427"
+  },
+  {
+   "addr_1": "8458 TEST ST",
+   "built": "20181024",
+   "city": "HOBBS",
+   "inactive": "20261003",
+   "last_filed": "20250924",
+   "loc_1": "8458 TEST ST",
+   "loc_city": "HOBBS",
+   "loc_state": "NM",
+   "loc_zip": "88242",
+   "name": "TESTOWNER C52B84 LLC",
+   "number": "912800",
+   "officers": [
+    {
+     "addr_1": "751 TEST ST",
+     "city": "EL PASO",
+     "name": "TESTOWNER F68203",
+     "state": "TX",
+     "title": "TEXAS RESIDENT AGENT",
+     "zip": "79912"
+    },
+    {
+     "addr_1": "8458 TEST ST",
+     "city": "HOBBS",
+     "name": "TESTOWNER D65C59",
+     "state": "NM",
+     "title": "MANAGING MEMBER",
+     "zip": "88242"
+    }
+   ],
+   "state": "NM",
+   "status": "A",
+   "zip": "88242"
+  },
+  {
+   "addr_1": "4573 TEST ST",
+   "built": "20080109",
+   "city": "ALICE",
+   "inactive": "20220630",
+   "last_filed": "20210429",
+   "loc_1": "7104 TEST ST",
+   "loc_city": "ALICE",
+   "loc_state": "TX",
+   "loc_zip": "78333",
+   "name": "TESTOWNER DA8262",
+   "number": "007071",
+   "officers": [
+    {
+     "addr_1": "4573 TEST ST",
+     "city": "ALICE",
+     "name": "TESTOWNER 4FEBB3",
+     "state": "TX",
+     "title": "SOLE PROPRIETOR",
+     "zip": "78333"
+    }
+   ],
+   "state": "TX",
+   "status": "I",
+   "zip": "78333"
+  },
+  {
+   "addr_1": "6532 TEST ST",
+   "built": "19850213",
+   "city": "PAMPA",
+   "inactive": "19900131",
+   "last_filed": "19881227",
+   "loc_1": "6833 TEST ST",
+   "loc_city": "PAMPA",
+   "loc_state": "TX",
+   "loc_zip": "79065",
+   "name": "TESTOWNER D06AC5",
+   "number": "933219",
+   "officers": [
+    {
+     "addr_1": "8346 TEST ST",
+     "city": "PAMPA",
+     "name": "TESTOWNER 40A09B",
+     "state": "TX",
+     "title": "OWNER",
+     "zip": "79066"
+    }
+   ],
+   "state": "TX",
+   "status": "I",
+   "zip": "79066"
+  },
+  {
+   "addr_1": "4614 TEST ST",
+   "built": "19820122",
+   "city": "NOTREES",
+   "inactive": "19880701",
+   "last_filed": "19870102",
+   "loc_1": "8721 TEST ST",
+   "loc_city": "NOTREES",
+   "loc_state": "TX",
+   "loc_zip": "79759",
+   "name": "TESTOWNER 31D129",
+   "number": "110030",
+   "officers": [
+    {
+     "addr_1": "6261 TEST ST",
+     "city": "NOTREES",
+     "name": "TESTOWNER 1F6E38",
+     "state": "TX",
+     "title": "OWNER",
+     "zip": "79759"
+    }
+   ],
+   "state": "TX",
+   "status": "I",
+   "zip": "79759"
+  },
+  {
+   "addr_1": "8982 TEST ST",
+   "built": "19900531",
+   "city": "HOUSTON",
+   "inactive": "19910430",
+   "last_filed": "19900531",
+   "loc_1": "8982 TEST ST",
+   "loc_city": "HOUSTON",
+   "loc_state": "TX",
+   "loc_zip": "77094",
+   "name": "TESTOWNER D494DB CORP",
+   "number": "885148",
+   "officers": [
+    {
+     "addr_1": "7260 TEST ST",
+     "city": "KATY",
+     "name": "TESTOWNER 20A0AF",
+     "state": "TX",
+     "title": "PRESIDENT",
+     "zip": "77450"
+    },
+    {
+     "addr_1": "2204 TEST ST",
+     "city": "KATY",
+     "name": "TESTOWNER A73789",
+     "state": "TX",
+     "title": "VICE PRESIDENT",
+     "zip": "77450"
+    },
+    {
+     "addr_1": "3177 TEST ST",
+     "city": "HOUSTON",
+     "name": "TESTOWNER FE1B27",
+     "state": "TX",
+     "title": "VICE PRESIDENT",
+     "zip": "77005"
+    }
+   ],
+   "state": "TX",
+   "status": "I",
+   "zip": "77094"
+  },
+  {
+   "addr_1": "8381 TEST ST",
+   "built": "20060327",
+   "city": "LAFAYETTE",
+   "inactive": "20230429",
+   "last_filed": "20230123",
+   "loc_1": "8381 TEST ST",
+   "loc_city": "LAFAYETTE",
+   "loc_state": "LA",
+   "loc_zip": "70503",
+   "name": "TESTOWNER FFBDFB INC",
+   "number": "768361",
+   "officers": [
+    {
+     "addr_1": "5683 TEST ST",
+     "city": "SPURGER",
+     "name": "TESTOWNER CAD359",
+     "state": "TX",
+     "title": "TEXAS RESIDENT AGENT",
+     "zip": "77660"
+    },
+    {
+     "addr_1": "1879 TEST ST",
+     "city": "LAFAYETTE",
+     "name": "TESTOWNER 89DFC2",
+     "state": "LA",
+     "title": "PRESIDENT/DIRECTOR",
+     "zip": "70506"
+    },
+    {
+     "addr_1": "1879 TEST ST",
+     "city": "LAFAYETTE",
+     "name": "TESTOWNER A5B307",
+     "state": "LA",
+     "title": "DIRECTOR/SECRETARY",
+     "zip": "70506"
+    }
+   ],
+   "state": "LA",
+   "status": "I",
+   "zip": "70503"
+  },
+  {
+   "addr_1": "676 TEST ST",
+   "built": "19831215",
+   "city": "ELECTRA",
+   "inactive": "19890831",
+   "last_filed": "19851029",
+   "loc_1": "3643 TEST ST",
+   "loc_city": "ELECTRA",
+   "loc_state": "TX",
+   "loc_zip": "76360",
+   "name": "TESTOWNER 560A65 INC",
+   "number": "335884",
+   "officers": [
+    {
+     "name": "TESTOWNER 101FE3",
+     "title": "PRESIDENT"
+    },
+    {
+     "addr_1": "5402 TEST ST",
+     "city": "WICHITA FALLS",
+     "name": "TESTOWNER 23DBF4",
+     "state": "TX",
+     "title": "VICE PRESIDENT",
+     "zip": "76301"
+    },
+    {
+     "addr_1": "6991 TEST ST",
+     "city": "FORT WORTH",
+     "name": "TESTOWNER 5D6318",
+     "state": "TX",
+     "title": "SECRETARY",
+     "zip": "76113"
+    }
+   ],
+   "state": "TX",
+   "status": "I",
+   "zip": "76360"
+  },
+  {
+   "addr_1": "8430 TEST ST",
+   "built": "19771213",
+   "city": "WICHITA FALLS",
+   "name": "TESTOWNER 462E2B CO",
+   "number": "168471",
+   "officers": [
+    {
+     "name": "TESTOWNER F03613",
+     "title": "PARTNER"
+    }
+   ],
+   "state": "TX",
+   "status": "I",
+   "zip": "76307"
+  }
+ ],
+ "part": 3
+}

@@ -222,7 +222,7 @@ codes:
   "TE": {name: "TERMINATION OF EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "TI": {name: "TIMBER DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
   "TL": {name: "TERMINATION OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
-  "TNS": {name: "TRUSTEES NOTICE OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "TNS": {name: "TRUSTEES NOTICE OF SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "TOE": {name: "TERMINATION OF ENCROACHMENT", doc_type: OTHER, grantors: other, grantees: other}
   "TRNT": {name: "TERMINATION OF REQUEST FOR NOTICE OF TRANSFER", doc_type: OTHER, grantors: other, grantees: other}
   "TT": {name: "TRUST TRANSFER", doc_type: OTHER, grantors: other, grantees: other}

@@ -28,15 +28,38 @@ LANES = 8
 RUN_MINUTES = 150  # New York, the longest, takes 47 minutes plus its download
 LANE_MINUTES = 330  # GitHub ends a job at 360
 
+# Minutes each long run spent downloading on 2026-12-21 (Actions run 50778706763, 12 files at a
+# time; it is 48 now). Only their size against each other matters, to share the runs out.
+DOWNLOAD_MINUTES = {
+    "CO": 45, "FL": 141, "IN": 169, "MA": 56, "MN": 43, "MS-HARRISON": 85, "NY": 211,
+    "PA": 61, "SC": 43, "TX-BEXAR": 66, "UT": 49,
+}  # fmt: skip
+OTHER_MINUTES = 14  # the average of the runs not listed
+
 Step = Callable[[list[str], float], int]
 
 
+def _minutes(names: Sequence[str]) -> int:
+    return sum(DOWNLOAD_MINUTES.get(name, OTHER_MINUTES) for name in names)
+
+
 def plan(states: Sequence[str], lanes: int = LANES) -> list[str]:
-    """The runs in order, cut into at most `lanes` groups of nearly equal size. Neighbours stay
-    together: the runs of one state (TX-BEXAR, TX-COLLIN...) share its parcel list."""
+    """The runs in order, cut into at most `lanes` groups so that the longest group takes as few
+    minutes as it can. Cut by number of runs, one machine had 449 minutes of downloads and another
+    160. Neighbours stay together: the runs of one state (TX-BEXAR, TX-COLLIN...) share its parcel
+    list."""
     names = sorted(set(states))
-    n = min(lanes, len(names))
-    return [" ".join(names[len(names) * i // n : len(names) * (i + 1) // n]) for i in range(n)]
+    limit = max((_minutes([name]) for name in names), default=0)
+    while True:
+        groups: list[list[str]] = []
+        for name in names:
+            if groups and _minutes([*groups[-1], name]) <= limit:
+                groups[-1].append(name)
+            else:
+                groups.append([name])
+        if len(groups) <= lanes:
+            return [" ".join(group) for group in groups]
+        limit += 1
 
 
 def keep_only(lake: Path, sources: Sequence[str]) -> list[str]:

@@ -18,7 +18,7 @@ fields:
   mail_line1: ADDR1
   mail_city: CITYNAME
   mail_state: STATECODE
-  mail_zip: Zip_Code
+  mail_zip: {zip_number: Zip_Code}   # stored as a number: 618 owners' ZIPs had lost their zeros
   situs_line1: Location_1
   situs_city: {const: SCRANTON}
   situs_state: {const: PA}

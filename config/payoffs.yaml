@@ -1,0 +1,17 @@
+# Which open debts must say that nobody checked whether they were paid (equity.matching.payoffs).
+# A debt of a state below reads "payoffs not checked" in the match output when no release was
+# found for it and its own source states no release of any claim on or before its date: the
+# clerk's index prints satisfactions without saying what they satisfy, or the source prints none.
+#
+# owed_lists: sources that show a payoff by their own rows, so a debt still on them was open when
+# the list was read. Each with the words that say so. A source not listed is not taken to be one.
+states:
+  FL:
+    owed_lists:
+      fl.dor.tax_warrants: "taxpayers with unsatisfied tax warrants or liens; updated monthly"
+      fl.broward.tax_certificates: "unpaid accounts only (Balance_Amount > 0)"
+      fl.lee.nuisance_liens: "a balance still due only (balance_due > 0); paid ones are marked"
+      fl.miami_dade.code_liens: "satisfied and cancelled liens leave the view"
+      fl.palm_beach.county_held_certificates: "the current list of certificates the county holds"
+      fl.sarasota.county_held_certificates: "certificates the county still holds and offers"
+      fl.putnam.lands_available: "parcels still for sale for their unpaid taxes"

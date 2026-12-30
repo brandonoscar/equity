@@ -19,7 +19,7 @@ fields:
   owner1: OwnerName         # all owners in one string
   mail_line1: OwnerAddress
   mail_city_state_zip: {join: [OwnerCityState, OwnerZipCode]}   # 'CHARLOTTESVILLE VA' + '22901'
-  situs_line1: FullAddress  # '600 MASSIE RD' (with the unit where there is one)
+  situs_line1: FullAddress  # '100 TEST RD' (with the unit where there is one)
   situs_city: {const: CHARLOTTESVILLE}
   situs_state: {const: VA}
   situs_zip: ZipCode

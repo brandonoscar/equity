@@ -1,0 +1,58 @@
+source_id: mt.stillwater.delinquent_taxes
+state: MT
+min_interval_s: 2.0
+county_fips: "30095"   # Stillwater County
+# Stillwater County Treasurer (Columbus), 'Uncollected Taxes with Delinquents with Legals' (report
+# TX190F, real property, delinquent only, run December 15, 2026, interest to December 31): 636 tax
+# accounts, $638,639.05 by the report's own count and total, each with the owner, mailing address,
+# legal description, geocode and the tax, penalty and interest of each unpaid year. The county
+# puts each new report at the same address (August 3, then December 15, 2026).
+# A December list holds many accounts only weeks late (half the year's tax falls due about
+# November 30): oldest_year (the first unpaid tax year) tells them apart. `care_of` is a line printed between the owner and the
+# address ('%NAME', 'C/O', a second address line), kept as printed and not read as an owner.
+# Geo is the parcel's geocode without the county's number: "32" put in front of it gives the
+# statewide layer's parcel_id. A few ids of another form ('...-AP') link to none.
+# Debt kind: tax_delinquency.
+api: pdf
+url: https://stillwatercountymt.gov/DocumentCenter/View/1990
+header: (every line)
+pdf_engine: pdfminer
+pdf_blocks:
+  start: '^ {0,9}[0-9]+ \S'
+  drop: 'Page: +[0-9]+ of|Report ID|^Property Type|^Interest Due|Legal/ Tax Sale|^ Tax ID|^-----|# of Delq'
+  keep_spaces: true
+  line_sep: "\n"
+  fields:
+    tax_id: '^ *([0-9]+) '
+    owner: '^.{11}([^\n]{1,40})'   # the name column is 40 characters wide
+    care_of: '^[^\n]+\n {11}(\S[^\n]{0,39})[^\n]*\n {11}\S[^\n]*\n {11}\S[^\n]*? [A-Z]{2} +[0-9]{5}'
+    mail_street: '\n {11}(\S[^\n]{0,39})[^\n]*\n {11}\S[^\n]*? [A-Z]{2} +[0-9]{5}'
+    mail_city: '\n {11}(\S[^\n]*?) [A-Z]{2} +[0-9]{5}'
+    mail_state: '\n {11}\S[^\n]*? ([A-Z]{2}) +[0-9]{5}'
+    mail_zip: '\n {11}\S[^\n]*? [A-Z]{2} +([0-9]{5}(?:-[0-9]{4})?)'
+    geocode: 'Geo: ([0-9A-Z-]+)'
+    oldest_year: '\n {40,}(?:[0-9-]+ +)?([0-9]{2})(?: +-?[0-9,]*\.[0-9]{2}){4}'
+    tax: 'Total Due for Tax Payer +([0-9,]*\.[0-9]{2})'
+    total_due: 'Total Due for Tax Payer.* ([0-9,]*\.[0-9]{2})\s*$'
+  doc_fields:
+    run_on: '([0-9]{2}/[0-9]{2}/[0-9]{2})\s'
+  require: [tax_id, owner, total_due]
+us_short_dates: [run_on]
+date_field: run_on
+uid: [tax_id]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Stillwater County delinquent property tax
+amount: total_due
+parties:
+  - role: debtor
+    name: owner
+    address: {line1: mail_street, city: mail_city, state: mail_state, zip: mail_zip}
+  - {role: creditor, const: Stillwater County Treasurer, person_names: false}
+parcel: {kind: pin, field: geocode, strip: "-", rewrite: {pattern: '^([0-9]{15})$', replace: '32\1'}, county_fips: "30095", match: "[0-9]{15}"}
+extra_pii: [owner, care_of, mail_street]
+terms:
+  url: https://stillwatercountymt.gov/copyright
+  summary: "Stillwater County MT Treasurer's delinquent tax report, a free PDF on the county's site; no login, CAPTCHA or fee; its Copyright and Privacy pages (read 2026-12-28) state no reuse restriction. robots.txt bars search, admin, calendar and map pages only."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free

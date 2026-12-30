@@ -123,7 +123,7 @@ def parse_block(notice: Mapping[str, Any]) -> WritSale | None:
         if ln.upper().startswith("PROPERTY ADDRESS"):
             rest = ln.split(":", 1)[1].strip() if ":" in ln else ""
             addr_text = rest or (lines[i + 1] if i + 1 < len(lines) else None)
-            addr_text = re.sub(r"^\(\d+\)\s*", "", addr_text or "")  # '(1) 3785 S Cooper St'
+            addr_text = re.sub(r"^\(\d+\)\s*", "", addr_text or "")  # '(1) 100 S Test St'
             break
     return WritSale(
         case_number=m["case"].upper(), court_id=court_of(m["case"].upper()),
@@ -144,7 +144,7 @@ def names_of(notice: Mapping[str, Any]) -> tuple[list[str], list[str]]:
     street = (sale.address or {}).get("line1") if sale else None
     addresses = []
     for ln in lines:
-        numbered = re.match(r"^\(\d+\)\s*\d+\s+\S", ln) is not None  # (2) 3455 S Cooper St.
+        numbered = re.match(r"^\(\d+\)\s*\d+\s+\S", ln) is not None  # (2) 100 S Test St.
         if (
             ln.upper().startswith("PROPERTY ADDRESS")
             or numbered

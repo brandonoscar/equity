@@ -15,7 +15,7 @@ county: {constant: "059"}
 fields:
   parcel_id: Parcel2         # '310000323001', the statewide layer's form
   owner1: PPOwner
-  mail_full: PPOwnerAddress  # '17 S LIBERTY ST NEW CONCORD OH 43762': see mail_form
+  mail_full: PPOwnerAddress  # '100 S TEST ST NEW CONCORD OH 43762': see mail_form
   situs_full: PPAddress      # same layout
   land_use_code: PPClassCode
   land_value: PPLandValue

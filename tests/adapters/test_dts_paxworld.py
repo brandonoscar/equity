@@ -320,6 +320,19 @@ def test_a_book_and_page_keys_the_document_a_release_cites() -> None:
         (f"{SID}:OR 512 91", f"{SID}:OR 512 88")]  # fmt: skip
 
 
+def test_two_documents_of_one_number_are_both_loaded_by_book_and_page() -> None:
+    first = _block("202500012345", "MORTGAGE", _cell("Volume Page", "OR 512 88"))
+    second = _block("202500012345", "DEED", _cell("Volume Page", "OR 512 91"))
+    a, _ = _adapter(_site([_result(2, [first, second])]), BOOKS)
+    out = _rows(a, a.fetch(FetchRequest({"day": "2025-06-02"})))
+    uids = [r["instrument_uid"] for r in _of(out, "instrument")]
+    assert uids == [f"{SID}:OR 512 88", f"{SID}:OR 512 91"]
+    assert {r["instrument_number"] for r in _of(out, "instrument")} == {"202500012345"}
+    records = [r["record_key"] for r in _of(out, "source_record")]
+    assert records == ["202500012345", "202500012345 OR 512 91 (2nd)"]
+    assert not [r for r in _of(out, "data_issue") if r["issue_code"] == "number_repeated"]
+
+
 def test_a_document_after_the_last_book_cites_books_and_earlier_numbers() -> None:
     codes = frozenset({"MORTGAGE"})
     line = "OR 512 88 (MORTGAGE), 2025-77 (MORTGAGE), 2026-900 (MORTGAGE)"

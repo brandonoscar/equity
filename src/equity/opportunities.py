@@ -352,6 +352,11 @@ def _inst_rows(where: str, ids: list[str] | None, excl: str, ctx: Ctx,
     return Part(sql, ("instruments", where))
 
 
+# a dismissed case with no judgment entered: nobody was awarded anything
+NOT_DISMISSED = """ AND NOT (coalesce(c.status, '') ILIKE '%dismiss%' AND NOT EXISTS (
+    SELECT 1 FROM judgments jd WHERE jd.source_id = c.source_id AND jd.case_uid = c.case_uid))"""
+
+
 def _case_rows(where: str, ids: list[str] | None, excl: str, ctx: Ctx) -> Part:
     """One row per court case x non-creditor party; dated by its judgment, else its filing."""
     ids = ctx.within(ids)
@@ -460,7 +465,8 @@ def build_parts(sel: Selector, ctx: Ctx) -> list[Part] | None:
               AND o.source_id IN {own}
             WHERE {_unlinked(own)}
         """  # noqa: S608
-        return [_inst_rows("TRUE", ids, excl, ctx), _case_rows("TRUE", ids, excl, ctx),
+        return [_inst_rows("TRUE", ids, excl, ctx),
+                _case_rows("TRUE" + NOT_DISMISSED, ids, excl, ctx),
                 Part(listed, ("listed", own)), Part(biz, ("businesses", own))]  # fmt: skip
     if k == "doc_type":
         where = f"i.doc_type IN {_lit(str(t) for t in sel.get('doc_types') or [])}"
@@ -522,7 +528,8 @@ def build_parts(sel: Selector, ctx: Ctx) -> list[Part] | None:
                    NULL::VARCHAR AS instrument_uid, NULL::VARCHAR AS case_uid,
                    l.first_debt_on AS on_date, l.debt_amount AS amount,
                    'lead ' || l.lead_id || ': {col} = ' || l.{col} AS detail
-            FROM (SELECT *, unnest(debtor_refs) AS r FROM leads WHERE {col} {op} {val}) l
+            FROM (SELECT *, unnest(debtor_refs) AS r FROM leads WHERE {col} {op} {val}
+                  AND grade <> 'reject') l
         """)  # noqa: S608
         ]
     if k == "open_mortgage_age":
@@ -852,10 +859,7 @@ def _in_state(con: duckdb.DuckDBPyConnection, kind: str, ctx: Ctx) -> None:
         if new := nat - ctx.placed:
             if not ctx.placed:
                 _temp(con, "_here", "SELECT source_id, party_id FROM names WHERE false")
-            con.execute(f"""
-                INSERT INTO _here SELECT source_id, party_id FROM names
-                WHERE source_id IN {_lit(new)} AND address_id IN (
-                    SELECT address_id FROM addresses WHERE state = {st})""")  # noqa: S608
+            _put_here(con, _lit(new), st)
             ctx.placed |= new
         _temp(
             con,
@@ -867,6 +871,31 @@ def _in_state(con: duckdb.DuckDBPyConnection, kind: str, ctx: Ctx) -> None:
     con.execute(f"""
         DELETE FROM _page_all WHERE source_id NOT IN {local}
         AND (source_id, uid) NOT IN (SELECT (source_id, uid) FROM _far_here)""")  # noqa: S608
+
+
+def _put_here(con: duckdb.DuckDBPyConnection, sources: str, state: str) -> None:
+    """Add the parties of these sources whose address is in the state to _here. Most national
+    records print no address, so their few addresses are looked up; else one pass over both."""
+    from equity.search_index import by_key
+
+    n = _temp(con, "_at_nat", f"""
+        SELECT rowid AS pos, address_id FROM names
+        WHERE source_id IN {sources} AND address_id IS NOT NULL""")  # noqa: S608  # fmt: skip
+    if n > LITERALS:
+        con.execute(f"""
+            INSERT INTO _here SELECT source_id, party_id FROM names
+            WHERE source_id IN {sources} AND address_id IN (
+                SELECT address_id FROM addresses WHERE state = {state})""")  # noqa: S608
+        return
+    ids = [str(r[0]) for r in con.execute("SELECT DISTINCT address_id FROM _at_nat").fetchall()]
+    _temp(con, "_nat_addr", f"""
+        SELECT address_id FROM addresses
+        WHERE {by_key(con, "addresses", "address_id", ids)} AND state = {state}""")  # noqa: S608  # fmt: skip
+    at = con.execute("SELECT pos FROM _at_nat SEMI JOIN _nat_addr USING (address_id)").fetchall()
+    if at:
+        con.execute(f"""
+            INSERT INTO _here SELECT source_id, party_id FROM names
+            WHERE rowid IN ({", ".join(str(r[0]) for r in at)})""")  # noqa: S608
 
 
 def _newest(con: duckdb.DuckDBPyConnection, part: Part, where: str, params: list[Any],
@@ -1072,9 +1101,10 @@ def _who(con: duckdb.DuckDBPyConnection, kind: str, on: str, ctx: Ctx) -> None:
 
 
 def _place_of(who: Sequence[Any]) -> tuple[Any, ...]:
-    """Where a source_id, party_id and record id stand in ORDER: no party comes last. (Of the
-    three kinds of id only the record's own kind differs between its rows.)"""
-    return (who[0], who[1] is None, who[1] or "", who[2])
+    """Where a source_id, party_id and record id stand in ORDER: no source or party comes last (a
+    mortgage on a parcel no owner is held for has neither). (Of the three kinds of id only the
+    record's own kind differs between its rows.)"""
+    return (who[0] is None, who[0] or "", who[1] is None, who[1] or "", who[2])
 
 
 def _day(day: date | None) -> str:

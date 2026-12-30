@@ -83,10 +83,12 @@ from equity.adapters.federal.cms_open_payments import CMSOpenPayments
 from equity.adapters.federal.courtlistener_bankruptcy import CourtListenerBankruptcyDockets
 from equity.adapters.federal.courtlistener_dockets import CourtListenerDockets
 from equity.adapters.federal.courtlistener_registrations import CourtListenerJudgmentRegistrations
+from equity.adapters.federal.dol_form5500 import DOLForm5500
 from equity.adapters.federal.dol_whd import DOLWageHourCases
 from equity.adapters.federal.ecf_rss import NDWVBankruptcyRSS, NDWVDistrictRSS, court_adapters
 from equity.adapters.federal.eia import EIA860
 from equity.adapters.federal.epa_echo import EPAAdministrativeOrders, EPAJudicialCases
+from equity.adapters.federal.epa_frs import EPAFacilityOwners
 from equity.adapters.federal.epa_sites import (
     EchoFacilities,
     EpaCimcBrownfields,
@@ -110,6 +112,7 @@ from equity.adapters.federal.hud_fmr import HudFmr, HudSafmr
 from equity.adapters.federal.hud_reo import HudFhaReo
 from equity.adapters.federal.irs_990 import IRS990Officers
 from equity.adapters.federal.irs_eo import IRSExemptOrgs
+from equity.adapters.federal.irs_ptin import IRSPtinHolders
 from equity.adapters.federal.lsc_evictions import LscEvictions
 from equity.adapters.federal.msha import MSHAAssessedPenalties, MSHAMines
 from equity.adapters.federal.ncua import NCUACreditUnions
@@ -237,6 +240,7 @@ from equity.adapters.tx.harris_district_parties import HarrisDistrictCivilCasePa
 from equity.adapters.tx.harris_jp import HarrisJPCivilJudgments
 from equity.adapters.tx.mineral_interests import TarrantMineralInterests
 from equity.adapters.tx.oca_reports import all_oca_reports_adapters
+from equity.adapters.tx.rrc_p5 import TXRRCOrganizations
 from equity.adapters.tx.stratmap import TexasStratMapParcels
 from equity.adapters.tx.tarrant_constable_writs import TarrantConstable3Writs
 from equity.adapters.tx.tarrant_taxroll import (
@@ -468,6 +472,10 @@ _ALL: tuple[type[Adapter], ...] = (
     USASpendingRecipients,
     IRSExemptOrgs,
     IRS990Officers,
+    IRSPtinHolders,
+    DOLForm5500,
+    EPAFacilityOwners,
+    TXRRCOrganizations,
     SECFormD,
     SECInsiders,  # USPTO adapters (federal/uspto.py) join once a recorded fixture exists
     SECInvestmentAdvisers,

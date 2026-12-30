@@ -52,8 +52,8 @@ def _page(resp: Response, what: str) -> str:
 
 
 def split_address(cell: str, cities: Sequence[str]) -> tuple[str, str]:
-    """(street, city) of '857 4TH ST CHARLESTON', by the config's city names. Some counties print
-    the municipality, then the postal city, after two spaces ('9 HOLCOMB RD  HILLCREST ROCHELLE',
+    """(street, city) of '100 4TH ST CHARLESTON', by the config's city names. Some counties print
+    the municipality, then the postal city, after two spaces ('9 TEST RD  HILLCREST ROCHELLE',
     'BYRON BYRON'): the postal city is kept. A street with no house number is no address."""
     names = sorted(cities, key=len, reverse=True)
 

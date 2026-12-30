@@ -21,7 +21,7 @@ fields:
   mail_line2: OWNER_ADDR_2
   mail_city: OWNER_CITY
   mail_state: OWNER_STATE
-  mail_zip: OWNER_ZIP
+  mail_zip: {zip_number: OWNER_ZIP}   # printed without its leading zeros ('7030')
   situs_line1: SITUS_DESC_1
   situs_state: {const: PA}
   deed_book: DEED_BOOK

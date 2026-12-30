@@ -21,7 +21,7 @@ Config keys (see config/states/README.md):
            mail_full may be {lines: [fields]}: address lines in print order, the last filled one
            being 'CITY ST ZIP' whichever column it is in (Minnesota tax-roll exports);
            mail_form / situs_form: line_city_state_zip splits a one-string address without
-           commas ('748 GEORGE ST BELPRE OH 45714') after its street suffix;
+           commas ('100 TEST ST BELPRE OH 45714') after its street suffix;
            or {match: field, pattern: regex} (the regex's one group when the whole value
            matches, else nothing: e.g. pattern 'R0*([1-9][0-9]*)' reads account 'R000012345'
            as the id '12345' another source uses);
@@ -40,6 +40,9 @@ Config keys (see config/states/README.md):
            or {dashed: field, groups: [5, 3]} (the other way: a dash after the first 5
            characters and after the next 3; a number too short to fill the groups and
            leave a rest stays as printed)
+           or, for mail_zip, {zip_number: field} (a ZIP the layer stores as a number, so 7030 is
+           New Jersey's 07030: the zeros come back only when that makes a ZIP of the address's
+           state, else the short number gives no ZIP)
   value_basis: what the source's value fields mean (free text, recorded in source terms)
   assessment_valid_from: tax_year_jan1 | prior_july1
   mail_form: line_csz when fields.mail_full prints 'LINE, CITY ST ZIP'
@@ -258,6 +261,12 @@ def parse_gap_address(text: str) -> tuple[str, str | None, str | None, str | Non
 
 
 _ZIP = re.compile(r"^\s*(\d{5})")
+# The first digits of every ZIP that starts with 0, by state (USPS three-digit prefixes).
+_ZERO_ZIPS: Mapping[str, tuple[str, ...]] = {
+    "CT": ("06",), "MA": ("01", "02", "055"), "ME": ("039", "04"), "NH": ("03",),
+    "NJ": ("07", "08"), "NY": ("005", "06390"), "PR": ("006", "007", "009"), "RI": ("02",),
+    "VI": ("008",), "VT": ("05",),
+}  # fmt: skip
 _TRAILING_ZIP = re.compile(r"^(?P<rest>.*?)\s+(?P<zip>\d{5})(?:-\d{4})?\s*$")
 # USPS Publication 28 street suffixes (abbreviation and full word), and what may follow the
 # suffix and still be part of the street line: a direction or a unit.
@@ -269,7 +278,7 @@ STREET_SUFFIXES = frozenset({
 })  # fmt: skip
 _DIRECTIONS = frozenset({"N", "S", "E", "W", "NE", "NW", "SE", "SW"})
 _UNITS = frozenset({"APT", "UNIT", "STE", "SUITE", "#", "LOT", "BLDG", "FL"})
-# A line that ends in a number, not a suffix: a numbered road ('1175 TWP RD 1996', '100 N US
+# A line that ends in a number, not a suffix: a numbered road ('100 TWP RD 12', '100 N US
 # ROUTE 23 S') or a post office box.
 _NUMBERED_LINE = re.compile(
     r"^(?:\d\S*\s+)?(?:[NSEW]\.?\s+)?"
@@ -282,11 +291,11 @@ _LAST_SUFFIXES = frozenset({"RD", "ROAD", "LN", "LANE", "DR", "DRIVE"})
 
 
 def parse_line_city_zip(text: str) -> tuple[str, str | None, str | None]:
-    """'20 22 JACK ROUSH WY MANCHESTER 45144' -> ('20 22 JACK ROUSH WY', 'MANCHESTER', '45144').
+    """'20 22 TEST WY MANCHESTER 45144' -> ('20 22 TEST WY', 'MANCHESTER', '45144').
     The street line ends at the first street suffix after the street name (a suffix right
     after the house number is the name: '12 COURT ST', '9 ST CLAIR AVE'); a direction and a
     unit after it stay on the line, the rest is the city. A numbered road or a PO box ends at its
-    number ('1175 TWP RD 1996 ASHLAND 44805'), and no city starts with a digit. With no trailing
+    number ('100 TWP RD 12 ASHLAND 44805'), and no city starts with a digit. With no trailing
     ZIP, or no suffix, the text stays whole as the line (with the ZIP split off if there is one)."""
     words = " ".join(text.split())
     m = _TRAILING_ZIP.match(words)
@@ -330,10 +339,10 @@ _TRAILING_STATE_ZIP = re.compile(
 def parse_line_city_state_zip(
     text: str, state: str | None = None
 ) -> tuple[str, str | None, str | None, str | None]:
-    """'748 GEORGE ST BELPRE OH 45714' -> ('748 GEORGE ST', 'BELPRE', 'OH', '45714'): the state
+    """'100 TEST ST BELPRE OH 45714' -> ('100 TEST ST', 'BELPRE', 'OH', '45714'): the state
     and ZIP come off the end, the rest is split like parse_line_city_zip. Without a trailing
     state and ZIP the text stays whole as the line, unless it ends in the given state (a county
-    that prints no ZIP: '145 SCOTCH HILL RD OH')."""
+    that prints no ZIP: '100 TEST RD OH')."""
     words = " ".join(text.split())
     m = _TRAILING_STATE_ZIP.match(words)
     if m is None:
@@ -465,7 +474,8 @@ class StateConfig:
         names |= {str(x) for v in self.fields.values() if isinstance(v, dict) and "match" in v
                   for x in _match_columns(v["match"])}  # fmt: skip
         names |= {str(v[k]) for v in self.fields.values() if isinstance(v, dict)
-                  for k in ("undouble", "undashed", "dashed", "part_of") if k in v}  # fmt: skip
+                  for k in ("undouble", "undashed", "dashed", "part_of", "zip_number")
+                  if k in v}  # fmt: skip
         names |= {str(v[k]) for v in self.fields.values() if isinstance(v, dict)
                   for k in _DATE_FORMS if k in v}  # fmt: skip
         names |= {str(y) for v in self.fields.values() if isinstance(v, dict) and "ymd_parts" in v
@@ -521,6 +531,8 @@ def load_config(path: Path) -> StateConfig:
                 raise StateConfigError(
                     f"{path.name}: {name}: part_of needs a pattern with one group"
                 )
+        if isinstance(spec, dict) and "zip_number" in spec and name != "mail_zip":
+            raise StateConfigError(f"{path.name}: {name}: zip_number is for mail_zip")
     if "parcel_id" not in data["fields"]:
         raise StateConfigError(f"{path.name}: fields.parcel_id is required")
     # Values without a tax year are never written (no assessment row), so mapping them alone
@@ -1252,7 +1264,7 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             amount = _money(attrs.get(str(spec["positive"])))
             return "Y" if amount is not None and float(amount) > 0 else None
         if isinstance(spec, dict) and "undouble" in spec:
-            # A street line whose house number the layer prints twice ('301 301 N BROADWAY ST').
+            # A street line whose house number the layer prints twice ('100 100 N TEST ST').
             line = _text(attrs.get(str(spec["undouble"]))) or ""
             return re.sub(r"^\s*(\d+\S*) \1 ", r"\1 ", line)
         if isinstance(spec, dict) and "part_of" in spec:
@@ -1282,6 +1294,11 @@ class StateParcelAdapter(ArcGISCountyAdapter):
                 groups.append(rest[:size])
                 rest = rest[size:]
             return "-".join([*groups, rest])
+        if isinstance(spec, dict) and "zip_number" in spec:
+            digits = _WHOLE.sub(r"\1", _text(attrs.get(str(spec["zip_number"]))) or "")
+            starts = _ZERO_ZIPS.get((_text(self._get(attrs, "mail_state")) or "").upper(), ())
+            padded = digits.zfill(5)
+            return padded if len(digits) < 5 and padded.startswith(starts) else digits
         if isinstance(spec, dict) and "join" in spec:
             # Name parts in separate fields (e.g. [LASTNAME, FIRSTNAME]): the non-empty ones,
             # space-joined; None when all are empty.

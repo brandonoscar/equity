@@ -12,7 +12,7 @@ min_interval_s: 1.0
 county: {constant: "021"}
 fields:
   parcel_id: PARCEL_NO_1   # 'O1300278' (MAP_ROUTE 'O130-0278'); null on parcels without a CAMA match
-  owner1: LASTNAME         # the full owner string despite the name: 'MALONE RICHARD M SR'
+  owner1: LASTNAME         # the full owner string despite the name: 'TESTOWNER BOB M SR'
   mail_line1: ADDRESS1
   mail_line2: ADDRESS2     # ADDRESS3 (blank on sampled rows) is not mapped
   mail_city: CITY

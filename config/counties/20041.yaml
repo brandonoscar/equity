@@ -14,7 +14,7 @@ fields:
   parcel_id: PIN         # '2393100000002000'; KSPID is the same with the county code 021 first
   owner1: PartyName
   mail_full: PartyAddress    # 'PO BOX 1<line break>HOPE, KS  67449'
-  situs_full: SitusAddress   # '100 SOME AVE, ABILENE, KS  67410'
+  situs_full: SitusAddress   # '100 TEST AVE, ABILENE, KS  67410'
   land_use_desc: PropTypeDesc   # 'Agricultural Use'
 value_basis: "No value fields in this layer (owner, mailing and site address, property type, acres)."
 terms:
