@@ -14,7 +14,8 @@ A blank name and type answer every document filed in the range, at most 500 (the
 of 2016-12 to 2026-12, five of them the county's yearly tax liens) is asked again one document
 type at a time: the types of its first 500 documents and the config's. The site gives no count, so
 a type in neither list would not show, and such a day always stays search_capped. The warning
-names the types that fill an answer by themselves and counts the numbers no document read has.
+names the types that fill an answer by themselves, and those of the first 500 whose own search
+comes back empty while the site is up, and counts the numbers no document read has.
 Numbers cannot prove a day whole: 2,493 of 2,506 stored days use every number from their lowest to
 their highest, but 892 also hold documents numbered outside that series. A document gives its number
 (DocumentTitle, 202506949: year and a sequence), filing date, type code (DT, WD, FTL, ...;
@@ -130,21 +131,29 @@ class MissoulaResearch(DayIndexAdapter):
                           docs=docs)  # fmt: skip
         if len(docs) < CAP or not all_pages:
             return whole
-        seen = {str(d["code"]) for d in docs}
-        types = [t for t in dict.fromkeys([*(str(d["code"]) for d in docs), *self.config.codes,
-                                           *self.config.excluded]) if t]  # fmt: skip
-        out = [t for t in types if self.config.is_excluded(t)]
+        # As the site writes them: its search does not find a code respelled.
+        seen = dict.fromkeys(str(r.get("DocumentType") or "") for r in rows)
+        types = [
+            t
+            for t in dict.fromkeys([*seen, *self.config.codes, *self.config.excluded])
+            if t.strip()
+        ]
+        out = [t for t in types if self.config.is_excluded(_clean(t))]
+        unanswered = []
 
         def ask(some: Sequence[str]) -> tuple[int, list[dict[str, Any]]]:
             (code,) = some  # the search takes one type
             got = [parse_doc(r) for r in self._rows(day, code)]
-            if not got and code in seen:  # the index went down since the first answer
-                raise SearchRefused(f"{self.source_id}: {day} has no {code}, and it did")
+            if not got and code in seen:
+                if not self._rows(self.health_day):  # the index went down since the first answer
+                    raise SearchRefused(f"{self.source_id}: {day} has no {code}, and it did")
+                unanswered.append(code)
             return len(got), got
 
         found = by_type(whole, [t for t in types if t not in out], ask, counted=False,
                         together=False, not_asked=out)  # fmt: skip
-        return replace(found, numbers_unused=numbers_unused(found.docs, day))
+        return replace(found, numbers_unused=numbers_unused(found.docs, day),
+                       unanswered=tuple(unanswered) or None)  # fmt: skip
 
 
 def missoula_research_adapters() -> tuple[type[DayIndexAdapter], ...]:

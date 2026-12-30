@@ -10,11 +10,11 @@ site's own count for the day and the cap the site puts on one answer. The fetche
 documents as JSON. normalize() writes a search_rows_missing data_issue when fewer rows were
 read than the site counted, and search_capped when the count reached the site's cap. A vendor
 that calls by_type (duprocess.py, missoula_research.py) reads such a day again type by type. The day
-is then search_capped when one type alone fills an answer (full_types names it), and always when the
-site gives no count of its own: a document of a type nobody asked for would not show. Types left out
-on purpose are in not_asked. A document dated another day than the one searched is loaded with a
-recorded_date_mismatch data_issue; one whose number (or key) the day already used for a different
-document is not loaded and is a number_repeated data_issue.
+is then search_capped when one type alone fills an answer (full_types names it), and always when no
+count of the site's own, past its cap, bears the reading out: a document of a type nobody asked for
+would not show. Types left out on purpose are in not_asked. A document dated another day than the
+one searched is loaded with a recorded_date_mismatch data_issue; one whose number (or key) the day
+already used for a different document is not loaded and is a number_repeated data_issue.
 
 Document types are the config's `codes:` map, keyed by what the site shows in a row (a short
 code on BIS, the type name on eDocTec and DuProcess). A key not in the map loads as OTHER with
@@ -287,19 +287,24 @@ class DaySearch:
     # A day read again one document type at a time because the whole day's answer was full: the
     # types whose own answer was full too, so that documents are still missing. None: not split.
     full_types: tuple[str, ...] | None = None
-    # Of a split day: whether `total` is the site's own count. If not, nothing shows the day whole.
+    # Of a split day: whether `total` is a count of the site's own that can be relied on. If not,
+    # nothing shows the day whole.
     counted: bool = True
     # Of a split day: types never stored, so not asked for (the site's count includes them).
     not_asked: tuple[str, ...] = ()
     # Of a split day: running numbers no document read has, between the lowest and the highest.
     # Some are missing documents; none is no proof that the day is whole. None: not looked at.
     numbers_unused: int | None = None
+    # Of a split day: types the whole day's answer held and whose own search came back empty.
+    unanswered: tuple[str, ...] | None = None
+    # Of a split day: the site's count asked again at the end, where it had changed.
+    recount: int | None = None
 
 
 # What a stored body says of a split day, beside full_types.
-SPLIT_FIELDS = ("full_types", "counted", "not_asked", "numbers_unused")
-UNCOUNTED = ("the site gives no count for this full day: documents of a type not asked for would "
-             "not show")  # fmt: skip
+SPLIT_FIELDS = ("full_types", "counted", "not_asked", "numbers_unused", "unanswered", "recount")
+UNCOUNTED = ("no count of the site's own bears this full day out: documents of a type not asked "
+             "for would not show")  # fmt: skip
 
 # One search for some document types of a day: (the site's count of them, the documents).
 AskTypes = Callable[[Sequence[str]], tuple[int, list[dict[str, Any]]]]
@@ -311,9 +316,10 @@ def by_type(
 ) -> DaySearch:  # fmt: skip
     """`whole`, a day whose answer reached the site's cap, completed by asking for its document
     types apart. `counted`: whole.total is the site's own count, so the read stops as soon as that
-    many documents are in, and a day still short of it keeps its search_rows_missing. A count of
-    exactly the cap may have stopped there itself: every type is asked, and if they hold more, the
-    day has no count. Not `counted`: the day always stays search_capped.
+    many documents are in, and a day still short of it keeps its search_rows_missing. A count that
+    does not pass the cap may have stopped there itself, and one that a type's count or the
+    documents read pass is out of date: neither is relied on. Without a count the day always stays
+    search_capped.
     `not_asked`: the types the caller left out because they are never stored.
     `together`: one search may name several types, so a list of them is halved only while its
     answer is still full; else each type is one search."""
@@ -321,14 +327,15 @@ def by_type(
         raise ValueError("by_type needs a cap")
     docs = list(whole.docs)
     held = Counter(canonical_json(d) for d in docs)
-    # Documents, for the count: one the site words differently in two answers is still one.
-    known = Counter(_named(d) for d in docs)
+    # Numbers, for the count: a document told differently in two answers is still one.
+    known = Counter(str(d["number"]) for d in docs)
     past_cap = counted and whole.total > whole.cap
+    goal = whole.total
     wanted = list(dict.fromkeys(types))
     todo = [wanted] if together and wanted else [[t] for t in wanted]
     full: list[str] = []
     pages = whole.pages
-    while todo and not (past_cap and known.total() >= whole.total):
+    while todo and not (past_cap and known.total() >= goal):
         some = todo.pop(0)
         count, got = ask(some)
         pages += 1
@@ -340,7 +347,8 @@ def by_type(
             if here[k] > held[k]:
                 held[k] += 1
                 docs.append(d)
-        known |= Counter(_named(d) for d in got)
+        known |= Counter(str(d["number"]) for d in got)
+        goal = max(goal, count)
         if count >= whole.cap:
             if len(some) > 1:
                 half = len(some) // 2
@@ -348,16 +356,12 @@ def by_type(
             else:
                 full += some
     read = known.total()
-    if past_cap and read >= whole.total:
+    goal = max(goal, read)
+    relied_on = past_cap and goal == whole.total
+    if relied_on and read == goal:
         full = []
-    counted = counted and (past_cap or read <= whole.total)
-    return replace(whole, total=whole.total if counted else read, read=read, docs=docs,
-                   pages=pages, full_types=tuple(full), counted=counted,
-                   not_asked=tuple(dict.fromkeys(not_asked)))  # fmt: skip
-
-
-def _named(d: Mapping[str, Any]) -> tuple[str, str]:
-    return str(d["number"]), str(d["code"])
+    return replace(whole, total=goal, read=read, docs=docs, pages=pages, full_types=tuple(full),
+                   counted=relied_on, not_asked=tuple(dict.fromkeys(not_asked)))  # fmt: skip
 
 
 def merge_party_rows(rows: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:

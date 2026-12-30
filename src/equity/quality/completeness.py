@@ -13,9 +13,11 @@ warning marks, from the counts in the build records:
             stop beyond it: the read stopped there and the loader dropped repeats
   empty     a working day stored with nothing, whose neighbours normally hold several records
 
+Apart from these, and never counted with them, are the days that cannot be told (UNSURE_CODES).
+
 A pinned or empty day is a suspicion (a closed office looks the same) until the day is read again.
 Nothing in storage is changed. At most `workers` requests are open at once, and a scan stops asking
-for warning files once it has read `max_mb`.
+for warning files once it has read `max_mb`; a source it stops in is left for the next run.
 """
 
 from __future__ import annotations
@@ -57,7 +59,16 @@ SHORT_CODES: dict[str, str] = {
     "search_rows_missing": "fewer rows read than the site counted",
     "day_rows_missing": "fewer rows read than the site counted",
     "result_count_mismatch": "rows read differ from the site's count",
+    "day_types_unread": "the site could not search some document types",
+    "unparsed_result_rows": "some rows of the answer could not be read",
+    "unparsed_rows": "some rows of the answer could not be read",
+    "record_count_mismatch": "rows read differ from the site's count",
 }  # fmt: skip
+
+# Stored days that do not say whether they are whole. Not short days, and nothing known missing.
+UNSURE_CODES: dict[str, str] = {
+    "rows_read_unknown": "fewer rows kept than the site counted; types never stored may be all",
+}
 
 # What the adapters call the site's count and the rows read, in a warning's detail.
 SITE_COUNT = ("total", "records_total", "count")
@@ -69,7 +80,7 @@ PIN_DAYS = 3  # this many days at one number...
 PIN_TIMES = 5  # ...and this many times as many as hold a number close to it
 CLIFF_DAYS = 15  # this many days just under a number...
 CLIFF_TIMES = 4  # ...and this many times as many as lie just past it
-FILE_LIMIT = 1 << 20  # one warning file is a few KB; the tail read returns the whole of it
+FILE_LIMIT = 1 << 20  # one warning file is a few KB; asked for this much, or its size if larger
 SAMPLE = 200  # parts read of a source whose warnings are too large to read whole
 
 
@@ -115,6 +126,8 @@ def warned(source_id: str, day: str, stored: int, issues: Iterable[tuple[str, st
         if not isinstance(detail, dict):
             detail = {}
         site, read = _first(detail, SITE_COUNT), _first(detail, ROWS_READ)
+        if code.startswith("unparsed_"):  # its `rows` are the ones not read
+            read = None
         gone = detail.get("missing")
         if read is None and site is not None and isinstance(gone, int):
             read = site - gone
@@ -163,7 +176,7 @@ def cliffs(counts: Iterable[int]) -> dict[int, range]:
 @cache
 def _module_codes(module: str) -> frozenset[str]:
     text = inspect.getsource(sys.modules[module])
-    return frozenset(c for c in SHORT_CODES if f'"{c}"' in text)
+    return frozenset(c for c in (*SHORT_CODES, *UNSURE_CODES) if f'"{c}"' in text)
 
 
 def codes_of(source_id: str) -> frozenset[str]:
@@ -179,7 +192,7 @@ def codes_of(source_id: str) -> frozenset[str]:
 
 
 def _issues(files: Mapping[str, bytes]) -> dict[str, list[tuple[str, str]]]:
-    """{part: [(issue_code, detail)]} of the SHORT_CODES rows in downloaded data_issue files."""
+    """{part: [(issue_code, detail)]} of the short and unsure rows in downloaded files."""
     out: dict[str, list[tuple[str, str]]] = defaultdict(list)
     if not files:
         return out
@@ -190,7 +203,7 @@ def _issues(files: Mapping[str, bytes]) -> dict[str, list[tuple[str, str]]]:
             "SELECT parse_filename(filename, true), issue_code, CAST(detail AS VARCHAR) "
             "FROM read_parquet(?, filename = true, union_by_name = true) "
             "WHERE superseded_at IS NULL AND list_contains(?, issue_code)",
-            [f"{tmp}/*.parquet", sorted(SHORT_CODES)]).fetchall()  # fmt: skip
+            [f"{tmp}/*.parquet", sorted({*SHORT_CODES, *UNSURE_CODES})]).fetchall()  # fmt: skip
     for name, code, detail in rows:
         out[name].append((code, detail))
     return out
@@ -233,7 +246,8 @@ def scan_source(
     # 1. the adapters' own warnings
     can = codes_of(source_id) if codes is None else codes
     asked = sorted(p for p, (_, _, c) in parts.items() if can and c.get("data_issue"))
-    out |= {"warning_parts": len(asked), "warning_parts_read": 0}
+    out |= {"warning_parts": len(asked), "warning_parts_read": 0, "cut_off": False}
+    unsure: set[str] = set()
     if asked:
         listed, _ = store.list_files(f"{source_id}/data_issue")
         size = {p: listed[f"{p}.parquet"][0] for p in asked if f"{p}.parquet" in listed}
@@ -246,13 +260,19 @@ def scan_source(
                 batch = want[i : i + 400]
                 cost = sum(size[p] for p in batch)
                 if cost > budget.left:
+                    out["cut_off"] = True
                     break
                 budget.left -= cost
                 keys = [f"{source_id}/data_issue/{p}.parquet" for p in batch]
-                got = dict(zip(batch, pool.map(lambda k: read(k, FILE_LIMIT), keys), strict=True))
+                whole = [max(FILE_LIMIT, size[p]) for p in batch]
+                got = dict(zip(batch, pool.map(read, keys, whole), strict=True))
                 for p, issues in _issues(got).items():
                     found += warned(source_id, parts[p][0].isoformat(), held[p], issues)
+                    if any(code in UNSURE_CODES for code, _ in issues):
+                        unsure.add(parts[p][0].isoformat())
                 out["warning_parts_read"] += len(batch)
+
+    out["unsure"] = sorted(unsure)
 
     # 2. days that stop at one round number, or pile up just under it
     stop, under = pins(held.values()), cliffs(held.values())
@@ -275,10 +295,12 @@ def scan_source(
 
 def scan(store: Store, out: Path, only: list[str], today: date, max_mb: float,
          workers: int = CONNECTIONS) -> int:  # fmt: skip
-    """Scan each source not yet in `out`. Returns how many could not be read."""
+    """Scan each source not yet in `out`. Returns how many could not be read. One whose warnings
+    were cut off by `max_mb` is not kept: the next run reads it."""
     out.mkdir(parents=True, exist_ok=True)
     ids = only or [s for s in store.list_dir("")[1] if "." in s]
     read, budget, failed = StoredTail(store), Budget(max_mb * 1e6), 0
+    left = 0
     for sid in sorted(s for s in ids if not (out / f"{s}.json").exists()):
         try:
             found = scan_source(sid, store, read, today, budget, workers=workers)
@@ -286,8 +308,13 @@ def scan(store: Store, out: Path, only: list[str], today: date, max_mb: float,
             print(f"{sid}: not scanned: {exc}", file=sys.stderr, flush=True)
             failed += 1
             continue
+        if found.get("cut_off"):
+            left += 1
+            continue
         write_whole(out / f"{sid}.json", json.dumps(found, indent=1, sort_keys=True))
     print(f"{max_mb - budget.left / 1e6:,.0f} MB of warnings read")
+    if left:
+        print(f"{left} sources left for the next run: {max_mb:,.0f} MB is the limit of one")
     return failed
 
 
@@ -346,6 +373,14 @@ def report(scans: list[dict[str, Any]], today: date) -> str:
         gone = missing(x)
         lines.append(f"| `{s['source_id']}` | {' | '.join(cells)} | {f'{gone:,}' if gone else ''} "
                      f"| {s['parts']:,} | {'; '.join(say)} |")  # fmt: skip
+    unsure = sorted((s for s in scans if s.get("unsure")), key=lambda s: str(s["source_id"]))
+    if unsure:
+        lines += ["", "## Cannot be told", "",
+                  "Stored before the loader kept how many rows it read. The site counted more than "
+                  "were kept; the rest may be documents never stored on purpose. Not short days, "
+                  "and nothing here is counted above.", ""]  # fmt: skip
+        lines += [f"- `{s['source_id']}`: {len(s['unsure']):,} days, {s['unsure'][0]} to "
+                  f"{s['unsure'][-1]}" for s in unsure]  # fmt: skip
     if partly:
         lines += ["", "## Warnings read in part", "",
                   "Their warning files are large, so the fullest days and an even spread of the "

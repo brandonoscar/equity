@@ -214,20 +214,40 @@ def test_a_type_left_out_on_purpose_is_named_apart(monkeypatch: pytest.MonkeyPat
     assert detail["numbers_unused"] == 0
 
 
-def test_a_type_the_day_holds_is_not_believed_empty(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_a_type_the_day_holds_and_its_own_search_does_not(monkeypatch: pytest.MonkeyPatch) -> None:
     """An empty list is also what the site says when its index goes down between two searches."""
     monkeypatch.setattr(mr, "CAP", 5)
     a, site = _adapter([])
+    health = a.health_day.strftime("%m%d%Y")
     filed = [_api(f"20250{n:04d}", "DT", "TESTOWNER A", "TESTBANK NA") for n in range(5)]
+    up = True
 
     def get(url: str, headers: Mapping[str, str], timeout: float) -> tuple[int, bytes, str]:
         site.get(url, headers, timeout)
-        code = parse_qs(urlsplit(url).query).get("docCode", [""])[0]
-        return 200, json.dumps([] if code else filed).encode(), "application/json"
+        q = parse_qs(urlsplit(url).query)
+        rows = [] if "docCode" in q or (q.get("startdate") == [health] and not up) else filed
+        return 200, json.dumps(rows).encode(), "application/json"
 
     a.client.transport = get
+    # The site answers another day: this one is kept, with the type named.
+    fetched = a.fetch(FetchRequest({"day": "2025-06-02"}))
+    out = list(a.normalize(fetched))
+    assert sum(r.table == "instrument" for r in out) == 5
+    (issue,) = [r.row for r in out if r.table == "data_issue"]
+    assert issue["issue_code"] == "search_capped" and issue["detail"]["unanswered"] == ["DT"]
+    up = False
     with pytest.raises(di.SearchRefused, match="no DT"):
         a.search(DAY)
+
+
+def test_a_type_is_asked_for_as_the_site_writes_it(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(mr, "CAP", 5)
+    filed = [_api(f"20250{n:04d}", code, "TESTOWNER A", "TESTBANK NA")
+             for n, code in enumerate(["DT", "DT", "A  B", "DT", "FTL", "A  B"])]  # fmt: skip
+    a, site = _capped_site(filed, 5)
+    found = a.search(DAY)
+    assert "A  B" in [q["docCode"] for _, q in site.asked]
+    assert len(found.docs) == 6 and found.unanswered is None
 
 
 def test_an_entry_that_is_not_a_document_does_not_hide_a_full_answer(

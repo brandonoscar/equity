@@ -537,7 +537,8 @@ def test_fewer_rows_than_the_site_counted_is_a_data_issue() -> None:
 
 
 def _paged(pages: list[tuple[int, list[dict[str, str]]]]) -> dict[str, Any]:
-    """The stored day of a site that answers these (recordsTotal, rows) pages in turn."""
+    """The stored day of a site that answers these (recordsTotal, rows) pages in turn, and then
+    empty ones."""
     server = FakeServer(GRID)
     a = _adapter(server)
     post = server.post
@@ -546,7 +547,7 @@ def _paged(pages: list[tuple[int, list[dict[str, str]]]]) -> dict[str, Any]:
                ) -> tuple[int, bytes, str]:  # fmt: skip
         if not url.endswith("/Search/GetSearchResults"):
             return post(url, headers, body, timeout)
-        total, rows = pages.pop(0)
+        total, rows = pages.pop(0) if pages else (0, [])
         return 200, json.dumps({"recordsTotal": total, "data": rows}).encode(), "application/json"
 
     a.client.post_transport = answer
@@ -554,10 +555,73 @@ def _paged(pages: list[tuple[int, list[dict[str, str]]]]) -> dict[str, Any]:
     return body
 
 
-def test_a_page_that_repeats_an_earlier_one_does_not_stand_in_for_the_rows_it_hid() -> None:
-    body = _paged([(4, GRID[:2]), (4, [_cells(3, 9002, documenttype="nobreak_DEEDS-D"), GRID[3]])])
+def _deed(row_no: int, doc_id: int, owner: str, **values: str) -> dict[str, str]:
+    told = {"directname": owner, "reversename": "TEST BANK NA",
+            "recorddate": "nobreak_12/01/2026", "documenttype": "nobreak_DEEDS-D",
+            "booktype": "D", "book": "6500", "page": str(doc_id),
+            "instrumentnumber": f"nobreak_{doc_id}", **values}  # fmt: skip
+    return _cells(row_no, doc_id, **told)
+
+
+@pytest.mark.parametrize("row_ids", [True, False])
+def test_a_page_that_repeats_an_earlier_row_does_not_stand_in_for_the_one_it_hid(
+    row_ids: bool,
+) -> None:
+    # The repeat has a row number of its own, and the clerk verified it in between.
+    rows = [_deed(1, 9001, "TESTOWNER A"), _deed(2, 9002, "TESTOWNER B", status="I"),
+            _deed(3, 9002, "TESTOWNER B"), _deed(4, 9004, "TESTOWNER D")]  # fmt: skip
+    if not row_ids:
+        for cells in rows:
+            del cells["DT_RowId"]
+    body = _paged([(4, rows[:2]), (4, rows[2:])])
     assert (body["read"], body["records_total"]) == (3, 4)
     assert "day_rows_missing" in _issues(_norm(SUSSEX, body))
+    # A site that answers its first page for ever is left at once.
+    body = _paged([(4, rows[:2])] * 9)
+    assert body["read"] == 2 and "day_rows_missing" in _issues(_norm(SUSSEX, body))
+
+
+def test_a_document_of_several_rows_is_one_with_all_its_names() -> None:
+    rows = [_deed(1, 9001, "TESTOWNER A"),
+            _deed(2, 9002, "TESTOWNER B", legal="134-18.00-279.00"),
+            _deed(3, 9002, "TESTOWNER C", legal="134-18.00-284.00"),
+            _deed(4, 9003, "TESTOWNER D")]  # fmt: skip
+    for pages in ([(4, rows)], [(4, rows[:2]), (4, rows[2:])]):  # also over a page break
+        body = _paged(pages)
+        out = _norm(SUSSEX, body)
+        assert "read" not in body and _issues(out) == []
+        assert len(_of(out, "instrument")) == 3 and len(_of(out, "instrument_parcel")) == 2
+        assert {r["raw_name"] for r in _of(out, "party")} == {
+            "TESTOWNER A", "TESTOWNER B", "TESTOWNER C", "TESTOWNER D", "TEST BANK NA"}  # fmt: skip
+
+
+def test_more_rows_than_the_site_counted_are_read_on_and_reported() -> None:
+    body = _paged([(1, GRID[:2]), (1, GRID[2:])])
+    assert (body["read"], body["records_total"]) == (4, 1)
+    assert _issues(_norm(SUSSEX, body)).count("result_count_mismatch") == 1
+
+
+def test_a_day_that_adds_up_is_stored_as_it_was_before_the_rows_were_counted() -> None:
+    rows = [_deed(1, 9001, "TESTOWNER A"), _deed(2, 9002, "TESTOWNER B")]
+    body = _paged([(2, rows)])
+    assert set(body) == {"day", "columns", "records_total", "record_count", "capped", "rows"}
+    assert _issues(_norm(SUSSEX, body)) == []
+
+
+def test_a_day_stored_without_its_count_of_rows_says_it_cannot_tell() -> None:
+    body = _paged([(4, GRID)])  # one of the four is a death certificate, never stored
+    assert (body["read"], len(body["rows"])) == (4, 3)
+    assert "rows_read_unknown" not in _issues(_norm(SUSSEX, body))
+    del body["read"]
+    out = _norm(SUSSEX, body)
+    assert _issues(out).count("rows_read_unknown") == 1 and "day_rows_missing" not in _issues(out)
+
+
+def test_two_documents_nothing_tells_apart_but_their_names_are_reported() -> None:
+    row = _row("DEEDS-D", "1", "2", number="")
+    other = {**row, "parties": [{"side": "direct", "name": "TESTOWNER Z"}]}
+    out = _norm(SUSSEX, _day(row, other, {**row, "status": "I"}))
+    assert _issues(out) == ["number_repeated"] and len(_of(out, "instrument")) == 1
 
 
 def test_a_count_that_vanishes_on_a_later_page_does_not_hide_the_rest() -> None:

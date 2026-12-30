@@ -2,7 +2,7 @@
 
 Read 2026-12-28 by `python -m equity.quality.completeness`, which changes nothing in storage. 695 sources built by date, 846,900 days or periods; 175 sources have a short one. Every day is in the CSV beside this page.
 
-- **Warned**: the loader itself noted that the site held more, or that the answer was as long as the site allows.
+- **Warned**: the loader itself noted that the site held more, or that the answer was as long as the site allows. This read did not yet look for four such notes, so their days are not listed: `day_types_unread` (Acclaim, as Pickens SC), `unparsed_result_rows` (Union NJ), `unparsed_rows` and `record_count_mismatch` (Fayette KY).
 - **Pinned**: days that stop at one round number, or pile up just under it with next to none beyond. Not every such day is short.
 - **Empty**: a working day with nothing, among days that hold several. A closed office looks the same.
 - **Known missing**: rows the site counted and the loader did not read. Some sites count a row per name, so a document can be several. Blank where the site gives no count, which does not mean none.

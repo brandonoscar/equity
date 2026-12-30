@@ -87,6 +87,42 @@ def test_a_stored_warning_is_read_with_what_the_site_counted(tmp_path: Path) -> 
     assert sorted(store.read) == [f"{SID}/data_issue/{p}.parquet" for p in ("00000", "00002")]
 
 
+def test_rows_that_could_not_be_read_are_not_counted_as_read() -> None:
+    (s,) = c.warned(SID, "2026-06-01", 7, [("unparsed_result_rows", '{"rows": 3}')])
+    assert (s.why, s.site, s.read, s.missing) == ("warned", None, None, 0)
+
+
+def test_a_day_that_cannot_be_told_is_listed_apart(tmp_path: Path) -> None:
+    unsure = _issue_file(tmp_path, [("rows_read_unknown", {"records_total": 70, "kept": 4})])
+    found = _scan(_store([4, 9], {0: unsure}), codes=c.codes_of("de.sussex.recorder_index"))
+    assert found["short"] == [] and found["unsure"] == ["2026-06-01"]
+    text = c.report([found], TODAY)
+    assert "0 sources have a short one" in text
+    assert f"`{SID}`: 1 days, 2026-06-01 to 2026-06-01" in text
+
+
+def test_a_warning_file_is_read_whole_however_large(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    body = _issue_file(tmp_path, [("search_capped", {"total": 9, "read": 9})])
+    monkeypatch.setattr(c, "FILE_LIMIT", len(body) - 1)
+    assert len(c.shorts(_scan(_store([9], {0: body})))) == 1
+
+
+def test_a_source_the_limit_cut_off_is_read_by_the_next_run(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    store = _store([9], {0: _issue_file(tmp_path, [("search_capped", {})])})
+    monkeypatch.setattr(c, "StoredTail", lambda s: s.tail)
+    monkeypatch.setattr(c, "codes_of", lambda _sid: ALL)
+    out = tmp_path / "out"
+    assert c.scan(store, out, [SID], TODAY, 0) == 0  # type: ignore[arg-type]
+    assert not (out / f"{SID}.json").exists()
+    assert "1 sources left for the next run" in capsys.readouterr().out
+    c.scan(store, out, [SID], TODAY, 1)  # type: ignore[arg-type]
+    assert json.loads((out / f"{SID}.json").read_text())["short"]
+
+
 def test_a_source_whose_adapter_never_warns_downloads_nothing(tmp_path: Path) -> None:
     store = _store([5], {0: _issue_file(tmp_path, [("search_capped", {})])})
     assert _scan(store, codes=frozenset())["short"] == [] and store.read == []
@@ -171,16 +207,19 @@ def test_pinned_and_empty_days_are_listed() -> None:
 def test_every_warning_an_adapter_stores_about_a_short_answer_is_read() -> None:
     """A new adapter's own word for "there was more" must not go unread."""
     like = re.compile(
-        r'"((?:search|day|result|page|list|row)s?_[a-z_]*(?:cap|capped|missing|large'
-        r'|unanswered|truncated|paginated|not_read|mismatch|incomplete|short))"'
+        r'"((?:(?:search|day|result|page|list|row|record|type)s?_[a-z_]*(?:cap|capped|missing'
+        r"|large|unanswered|truncated|paginated|not_read|unread|unknown|mismatch|incomplete"
+        r'|short))|un(?:parsed|read)_[a-z_]*(?:rows|types|pages))"'
     )
-    settings = {"result_cap"}  # a config key, not a warning
+    # Not warnings: a config key, and the name of a warning's own list.
+    settings = {"result_cap", "unread_types"}
     seen = set()
     for p in Path("src/equity/adapters").rglob("*.py"):
         seen |= set(like.findall(p.read_text()))
     assert seen, "no adapter names a warning any more?"
-    assert seen - settings <= set(c.SHORT_CODES)
-    for code in c.SHORT_CODES:
+    codes = {*c.SHORT_CODES, *c.UNSURE_CODES}
+    assert seen - settings <= codes
+    for code in codes:
         assert any(f'"{code}"' in p.read_text() for p in Path("src/equity/adapters").rglob("*.py"))
 
 

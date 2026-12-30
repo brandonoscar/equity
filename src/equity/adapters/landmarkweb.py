@@ -21,8 +21,12 @@ The first three run once per session; a day is one RecordDateSearch plus its gri
 record-date search returns at most `record_count` documents (the largest "Show first N
 records" option); a day that reaches it is stored with `capped: true` and a day_capped
 data_issue (never seen: 66 to 246 documents on 2026-12-01 in the enabled counties). Fewer rows
-read than the site's recordsTotal (a document an earlier page already gave is not read twice) is a
-day_rows_missing data_issue.
+read than the site's recordsTotal (a row an earlier page already gave is not read twice) is a
+day_rows_missing data_issue, and more is a result_count_mismatch. A stored day says how many were
+read (`read`) wherever that is not simply its total and the rows kept; one stored before that was
+kept is a rows_read_unknown where rows are lacking, for they may only be of types never stored.
+Rows of one document are one, with all their names; a different document under a book and page (or
+number) already used is not loaded and is a number_repeated.
 
 A grid row carries: verified/provisional status, direct and reverse names, record date, doc
 type (the county's description), book type, book, page, instrument (clerk file) number,
@@ -350,18 +354,28 @@ def parse_row(columns: list[str], cells: Mapping[str, Any]) -> dict[str, Any]:
     return row
 
 
-def _row_id(cells: Mapping[str, Any]) -> str:
-    """What tells a grid row's document from the others: the site's document id, else the row."""
-    m = ROW_ID.match(str(cells.get("DT_RowId", "")))
-    return m.group(1) if m else canonical_json(cells).decode()
+def _content(row: Mapping[str, Any]) -> bytes:
+    """What a parsed row says, without its status: the clerk may verify it between two pages."""
+    return canonical_json({k: v for k, v in row.items() if k != "status"})
 
 
-def _document_id(row: Mapping[str, Any]) -> tuple[Any, ...]:
-    """The site's document id of a stored row, else its type, date and number (a repeat of one
-    document may differ in its status)."""
-    if row.get("doc_id"):
-        return (row["doc_id"],)
-    return tuple(row.get(k) for k in ("documenttype", "recorddate", "instrumentnumber"))
+def _one_document(a: Mapping[str, Any], b: Mapping[str, Any]) -> bool:
+    """Whether two rows under one key are one document: the site's document id, or where it gives
+    none the instrument number, with one type and one date. Rows with neither cannot be told."""
+    known = "doc_id" if a.get("doc_id") or b.get("doc_id") else "instrumentnumber"
+    return bool(a.get(known)) and all(
+        a.get(k) == b.get(k) for k in (known, "documenttype", "recorddate")
+    )
+
+
+def _joined(row: Mapping[str, Any], more: Mapping[str, Any]) -> dict[str, Any]:
+    """The first row with the names, legal lines and links only the second has, after its own."""
+    out = dict(row)
+    for k in ("parties", *sorted(LIST_COLUMNS)):
+        added = [x for x in more.get(k, []) if x not in row.get(k, [])]
+        if added:
+            out[k] = [*row.get(k, []), *added]
+    return out
 
 
 def us_date(value: str) -> date | None:
@@ -493,9 +507,8 @@ class LandmarkWebRecorder(Adapter):
         self._session = True
 
     def _search(self, day: date) -> tuple[list[str], list[dict[str, Any]], int, int]:
-        """(columns, raw grid rows, records total, rows read) of one record-date search. A row of
-        a document that an earlier page gave is not counted as read: it came in place of one that
-        no page gave."""
+        """(columns, raw grid rows, records total, rows read) of one record-date search. A row
+        that an earlier page gave is not counted as read: it came in place of one no page gave."""
         mdy = day.strftime("%m/%d/%Y")
         # The page's own form fields; the reCAPTCHA field is empty as the page sends it when
         # the search has no reCAPTCHA section (a county that has one is refused above).
@@ -512,7 +525,7 @@ class LandmarkWebRecorder(Adapter):
         columns = header_columns(shell)
         rows: list[dict[str, Any]] = []
         total = start = read = 0
-        earlier: set[str] = set()
+        earlier: set[bytes] = set()
         for draw in count(1):
             paging = {"draw": str(draw), "start": str(start),
                       "length": str(self.config.page_size), "search[value]": "",
@@ -524,14 +537,17 @@ class LandmarkWebRecorder(Adapter):
                 self._checked(resp, "the results grid")
                 raise _SessionLost("results grid is not JSON") from None
             total = max(total, int(grid["recordsTotal"]))  # a lost search answers a later page 0
-            ids = [_row_id(cells) for cells in grid["data"]]
-            read += sum(i not in earlier for i in ids)
-            earlier.update(ids)
+            new = [c for c in (_content(parse_row(columns, cells)) for cells in grid["data"])
+                   if c not in earlier]  # fmt: skip
+            read += len(new)
+            earlier.update(new)
             rows += list(grid["data"])
             # From the rows that came, not the page asked for: a page the site cuts short would
             # else leave the rows between unread.
             start = len(rows)
-            if start >= total or not grid["data"]:
+            # More rows than the site counted: its count is no guide, so on while pages are full.
+            uncounted = start > total and len(grid["data"]) >= self.config.page_size
+            if not new or (start >= total and not uncounted):
                 break
         return columns, rows, total, read
 
@@ -561,8 +577,10 @@ class LandmarkWebRecorder(Adapter):
             rows = kept
         mdy = day.strftime("%m/%d/%Y")
         body = {"day": day.isoformat(), "columns": columns, "records_total": total,
-                "record_count": self.config.record_count, "read": read,
+                "record_count": self.config.record_count,
                 "capped": total >= self.config.record_count, "rows": rows}  # fmt: skip
+        if not read == total == len(rows):
+            body["read"] = read
         return Fetched(
             source_id=self.source_id,
             request=self._url(f"/Search/RecordDateSearch?beginDate={mdy}&endDate={mdy}"),
@@ -606,30 +624,39 @@ class LandmarkWebRecorder(Adapter):
             yield ctx.fact("data_issue", issue_code="day_capped", target_table="instrument",
                            detail={"day": data["day"], "records_total": data["records_total"],
                                    "record_count": data["record_count"]})  # fmt: skip
-        if "read" in data and data["read"] < data["records_total"]:
-            counts = {k: data[k] for k in ("day", "records_total", "read")}
+        total, read = data["records_total"], data.get("read")
+        counts = {"day": data["day"], "records_total": total}
+        code = None
+        if read is None:
+            if total > len(data["rows"]) and not data.get("capped"):  # that day is short as it is
+                code, counts["kept"] = "rows_read_unknown", len(data["rows"])
+        elif read != total:
+            code = "day_rows_missing" if read < total else "result_count_mismatch"
+            counts["read"] = read
+        if code is not None:
             ctx = RecordContext(fetched, fips, f"short-{data['day']}", "day_search", counts)
             yield ctx.source_record()
-            yield ctx.fact("data_issue", issue_code="day_rows_missing",
-                           target_table="instrument", detail=counts)  # fmt: skip
-        first: dict[str, Mapping[str, Any]] = {}
+            yield ctx.fact("data_issue", issue_code=code, target_table="instrument",
+                           detail=counts)  # fmt: skip
+        documents: dict[str, dict[str, Any]] = {}
         for n, row in enumerate(data["rows"]):
             if self.config.excluded_row(row):
                 continue
-            key = record_key(row)
-            ident = key or f"doc-{row.get('doc_id', '')}"
-            kept = first.setdefault(ident, row)
-            if kept is not row:
-                if _document_id(kept) != _document_id(row):  # another document, not a repeat
-                    ctx = RecordContext(fetched, fips, f"odd-{data['day']}-{n}",
-                                        "recorder_document", dict(row))  # fmt: skip
-                    yield ctx.source_record()
-                    yield ctx.fact("data_issue", issue_code="number_repeated",
-                                   target_table="instrument",
-                                   detail={"document": ident, "kept": kept.get("documenttype"),
-                                           "not_loaded": [row.get("documenttype")]})  # fmt: skip
+            ident = record_key(row) or f"doc-{row.get('doc_id', '')}"
+            kept = documents.setdefault(ident, row)
+            if kept is row or _content(kept) == _content(row):
                 continue
-            yield from self._document(fetched, today, key, ident, row)
+            if _one_document(kept, row):
+                documents[ident] = _joined(kept, row)
+                continue
+            ctx = RecordContext(fetched, fips, f"odd-{data['day']}-{n}", "recorder_document",
+                                dict(row))  # fmt: skip
+            yield ctx.source_record()
+            yield ctx.fact("data_issue", issue_code="number_repeated", target_table="instrument",
+                           detail={"document": ident, "kept": kept.get("documenttype"),
+                                   "not_loaded": [row.get("documenttype")]})  # fmt: skip
+        for ident, row in documents.items():
+            yield from self._document(fetched, today, record_key(row), ident, row)
 
     def _document(
         self, fetched: Fetched, today: date, key: str | None, ident: str, row: Mapping[str, Any]

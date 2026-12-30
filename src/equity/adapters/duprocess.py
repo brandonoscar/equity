@@ -14,10 +14,11 @@ criteria (the day as both file dates, every other field blank):
                                                         returns (1,000 to 20,000 by county)
     GET Home/CriteriaSearch?criteria_array=[...]        the instruments, one JSON object each
 
-A day whose count reaches Max is asked again by document type (inst_type, a quoted list of the
-codes in Lookup/InstrumentTypeLookup), the list halved while its answer is still full, until as
-many instruments are in as the whole day's Count. Types never stored are not asked for: the Count
-includes them, and the day's search_rows_missing lists them under not_asked.
+A day whose count or list reaches Max is asked again by document type (inst_type, a quoted list of
+the codes in Lookup/InstrumentTypeLookup), the list halved while its answer is still full, until as
+many instruments are in as the whole day's Count. That is then asked a second time: a Count that
+changed, or that does not pass Max, leaves the day search_capped. Types never stored are not asked
+for: the Count includes them, and the day's search_rows_missing lists them under not_asked.
 
 An instrument gives its number (inst_num, or DuProcess's record id where a county prints 0),
 the filing time, the book and page, the type name, the first grantor (from_party) and the
@@ -34,6 +35,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Mapping, Sequence
+from dataclasses import replace
 from datetime import date
 from typing import Any, ClassVar
 
@@ -160,24 +162,32 @@ class DuProcess(DayIndexAdapter):
         total, cap, docs = self._answer(day)
         whole = DaySearch(total=total, unit="documents", read=len(docs), cap=cap, pages=1,
                           docs=docs)  # fmt: skip
-        if total < cap or not all_pages:
+        if max(total, len(docs)) < cap or not all_pages:
             return whole
 
         def ask(some: Sequence[str]) -> tuple[int, list[dict[str, Any]]]:
             count, _, got = self._answer(day, some)
-            return count, got
+            return max(count, len(got)), got
 
+        if cap < total <= len(docs):  # the list went past Max: nothing is left to ask for
+            return by_type(whole, (), ask, counted=True, together=True)
         codes, left_out = self.type_codes()
-        return by_type(whole, codes, ask, counted=True, together=True, not_asked=left_out)
+        found = by_type(whole, codes, ask, counted=True, together=True, not_asked=left_out)
+        again, _ = self._count(day)
+        return found if again == total else replace(found, counted=False, recount=again)
+
+    def _count(self, day: date, types: Sequence[str] = ()) -> tuple[int, int]:
+        """(the site's count, the most one answer holds) of one search."""
+        count = self._get("Home/CriteriaSearchCount", day, types)
+        if not isinstance(count, dict) or "Count" not in count:
+            raise SearchRefused(f"{self.source_id}: no result count in the answer to {day}")
+        return int(count["Count"]), int(count["Max"])
 
     def _answer(
         self, day: date, types: Sequence[str] = ()
     ) -> tuple[int, int, list[dict[str, Any]]]:
         """(the site's count, the most one answer holds, the documents) of one search."""
-        count = self._get("Home/CriteriaSearchCount", day, types)
-        if not isinstance(count, dict) or "Count" not in count:
-            raise SearchRefused(f"{self.source_id}: no result count in the answer to {day}")
-        total, cap = int(count["Count"]), int(count["Max"])
+        total, cap = self._count(day, types)
         rows = self._get("Home/CriteriaSearch", day, types) if total else []
         if not isinstance(rows, list):
             raise SearchRefused(f"{self.source_id}: the answer to {day} is not a list")
