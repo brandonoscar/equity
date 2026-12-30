@@ -239,7 +239,8 @@ def _status(lake: Path, source: str) -> tuple[Any, ...]:
     row = con.execute(
         "SELECT status, release_note, release_basis, party_release_uid FROM mortgage_status"
     ).fetchone()
-    amount = con.execute("SELECT open_mortgage_amount, equity_est FROM debtor_summary").fetchone()
+    amount = con.execute("""SELECT open_mortgage_amount, equity_est, equity_partial_est
+                            FROM debtor_summary""").fetchone()
     assert row is not None and amount is not None
     return (*row, *amount)
 
@@ -251,18 +252,19 @@ def test_the_match_closes_a_loan_whose_payoff_prints_no_lot(tmp_path: Path) -> N
     part = lake / SRC / "instrument" / "0.parquet"
     con.execute(f"CREATE TABLE t AS SELECT * FROM '{part}' WHERE instrument_uid <> 'M0'")
     con.execute(f"COPY t TO '{part}' (FORMAT PARQUET)")
-    assert _status(lake, SRC) == ("released_parties", None, "county_lender", "R1", 0.0, 1e5)
+    assert _status(lake, SRC) == ("released_parties", None, "county_lender", "R1", 0.0, 1e5, None)
 
 
 def test_the_match_says_one_of_n_and_keeps_the_debt(tmp_path: Path) -> None:
-    # M0 (2015) and M1 are both the lender's; the payoff names no lot
+    # M0 (2015) and M1 are both the lender's; the payoff names no lot. M0 has no parcel, so the
+    # county is partly searched and the figure has its own name.
     out = _status(_lake(tmp_path, SRC), SRC)
-    assert out[:2] == ("open", "one_of_n") and out[4:] == (90000.0, 10000.0)
+    assert out[:2] == ("open", "one_of_n") and out[4:] == (90000.0, None, 10000.0)
 
 
 def test_the_match_leaves_counties_not_listed_alone(tmp_path: Path) -> None:
     out = _status(_lake(tmp_path, "zz.other.or"), "zz.other.or")
-    assert out == ("open", None, None, None, 90000.0, 10000.0)
+    assert out == ("open", None, None, None, 90000.0, None, 10000.0)
 
 
 def test_hidden_test_counts_a_payoff_of_an_older_loan_as_wrong(tmp_path: Path) -> None:
