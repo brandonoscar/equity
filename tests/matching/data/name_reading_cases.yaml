@@ -1682,10 +1682,20 @@ cases:
 - raw: TELLMAR PAUL & B ROSE
   people:
   - TELLMAR PAUL
-  - TELLMAR B ROSE
+  - B ROSE
   kind: joint
   company: false
-  why: initial before a first name
+  why: >-
+    an initial before a word that is as often a surname (ROSE, KIM, DEAN) is a full name, as
+    main reads it: a roll printing LAST FIRST prints a spouse ROSE B, not B ROSE (changed
+    2026-12-30 after the second review; the 656 hand-labelled names score the same either way)
+- raw: TELLMAR PAUL & B JANE
+  people:
+  - TELLMAR PAUL
+  - TELLMAR B JANE
+  kind: joint
+  company: false
+  why: an initial before a first name that is not a common surname
 - raw: VORNICK, MARK A/EST
   people:
   - VORNICK MARK A
