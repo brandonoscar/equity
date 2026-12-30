@@ -20,7 +20,7 @@ open. Each adapter config repeats the ruling it relies on in its `terms:` block
 | 2026-12-17 | Bot management that serves no challenge is not a bar. **USLandRecords / Neumo i2:** allowed although every host sets Cloudflare Bot Management cookies, so long as no challenge is served; keep cookies the way any client would. If a challenge appears (Turnstile, a "Just a moment" page, a JavaScript check), stop and raise it; never solve one. **Compiled Technologies IDX:** allowed although each page fingerprints the browser and posts a hash to `Default.aspx/setsession`; send one fixed synthetic value derived from the declared user agent (its SHA-256), never a real browser's fingerprint, never rotated or randomized, and keep the project's user agent on every request. The ruling lifts no other gate: each office's terms, robots.txt, logins and CAPTCHAs still apply. | `oh.*` and `wv.*` `recorder_index` on platform `compiled_idx`; i2 not built (below) |
 | 2026-12-22 | Owner ruling ("Allow all 10"): Texas Land Records' clause "You agree not to access the Service by any means other than through the interface that is provided" is not a bar to posting the site's own search forms over plain HTTP; Volusia FL's disclaimer against "reproducing, publishing on-line, selling, reselling or otherwise disseminating data ... except as permitted by law" is not a bar to loading its index into the private lake; Atascosa TX (Harris Recording Solutions / Aumentum) may get its own adapter. Every other gate still applies (robots.txt, CAPTCHA, challenge, login). | Texas Land Records (Angelina, Live Oak, Marion, Robertson, Rusk, San Augustine, San Jacinto, Val Verde TX), `fl.volusia`, `tx.atascosa` |
 | 2026-12-22 | Owner ruling: free **guest sessions** are allowed (a "guest" / "public" sign-in with no password, no account to create, no payment and no CAPTCHA) where no terms ban automated access, scraping or data mining. Keep the session cookies as any client would. Accounts, passwords, shared credentials and paid logins stay out. | Kofile CountyFusion, SearchIQS, Tyler EagleWeb guest search and other guest-only searches checked on or after this date |
-| 2026-12-29 | Owner ruling ("Account holders only"): the PACER Policies and Procedures sentence "Misuse includes, but is not limited to, using an automated process to repeatedly access those portions of the PACER application that do not assess a fee ... for purposes of collecting case information" binds PACER account holders. It is not a bar to reading the public, no-login CM/ECF RSS feed (`/cgi-bin/rss_outside.pl`). Fee-avoiding harvesting of PACER itself stays out, and each court's robots.txt still applies. | Every `us.<court>.rss` source (`src/equity/adapters/federal/ecf_rss.py`); checked in `docs/terms_check/share5_dec28.md` |
+| 2026-12-29 | Owner ruling ("Account holders only"): the PACER Policies and Procedures sentence "Misuse includes, but is not limited to, using an automated process to repeatedly access those portions of the PACER application that do not assess a fee ... for purposes of collecting case information" binds PACER account holders. It is not a bar to reading the public, no-login CM/ECF RSS feed (`/cgi-bin/rss_outside.pl`). Fee-avoiding harvesting of PACER itself stays out, and each court's robots.txt still applies. | Every `us.<court>.rss` source (`src/equity/adapters/federal/ecf_rss.py`); checked in `claude/terms-share5-179849991212170:docs/terms_check/share5_dec28.md` (an unmerged branch); merged with the other shares in `docs/terms_check/all_sites.md` |
 
 Adapters still refuse to plan while `first_day` is null, so a source without an owner date never
 fetches history by default.
@@ -51,8 +51,15 @@ These stay out under every ruling above. An adapter that meets one raises (`Acce
 Each is a `TODO(Brandon)` in the config or a source held out of the build.
 
 - **The 2026-12-28 site terms check.** `docs/terms_check/all_sites.md` merges the five share files
-  into one ruling per site (allowed, barred, unclear, unreachable or conflict). Its header lists the
-  sites still unclear, unreachable or in conflict, and the barred sources and their pauses.
+  into one ruling per site (allowed, barred, unclear, unreachable or conflict). The share files and
+  the site list are on unmerged branches: `claude/charming-bell-ih3srq:docs/site_terms_share_1_2026-12-28.md`,
+  `claude/site-terms-share2-1798498248:docs/site_terms_share2_dec28.md`,
+  `claude/elegant-gauss-l8h3p3:docs/terms_check_dec28_share3.csv`,
+  `claude/charming-galileo-hribtb:docs/terms_check_share4_dec28.md`,
+  `claude/terms-share5-179849991212170:docs/terms_check/share5_dec28.md` and
+  `claude/unchecked-sites-dec28:docs/unchecked_sites_dec28.csv`. The page's "For Brandon" section lists
+  the open questions: Esri's terms on every ArcGIS host, the court front-page notice, and the sites
+  still unclear, unreachable or in conflict.
 - **Statutory redistribution limits.** Three Virginia circuit clerks on Tyler Self-Service
   (Hanover, Rockingham, Harrisonburg) pass every technical check; Rockingham's disclaimer cites
   Va. Code 17.1-293 (data "is not to be sold or posted on any other website or in any way

@@ -158,10 +158,11 @@ class ECFRecentEntries(Adapter):
             "base_url": self.url,
             "terms_url": "https://pacer.uscourts.gov/policy-procedures",
             "terms_summary": (
-                "Public CM/ECF RSS, no login or fee; PACER terms bar fee-avoiding harvesting "
-                "of PACER itself; this feed is published for public consumption"
+                "Public CM/ECF RSS, no login or fee. PACER's misuse clause (automated access "
+                "to no-fee parts for collecting case information) binds PACER account holders "
+                "only, not this public feed (owner ruling 2026-12-29)"
             ),
-            "terms_checked_on": date(2026, 11, 15),
+            "terms_checked_on": date(2026, 12, 28),
             "robots_checked_on": date(2026, 11, 15),
             "cost_model": "free",
         }
