@@ -81,6 +81,7 @@ from equity.search import (
     owners_as_of,
     show,
 )
+from equity.search_index import not_restricted
 from equity.suppression import name_keys
 
 OUT = Path("data/derived/claim_packages")
@@ -140,15 +141,18 @@ def _case(con: duckdb.DuckDBPyConnection, src: str, case_uid: str) -> dict[str, 
 
 
 def _other_judgments(con: duckdb.DuckDBPyConnection, ref: str,
-                     debtor_ref: str | None) -> list[dict[str, Any]]:  # fmt: skip
+                     debtor_ref: str | None, cut: date | None = None
+                     ) -> list[dict[str, Any]]:  # fmt: skip
+    """The debtor record's other judgments; with `cut`, those dated on or before it."""
     if not debtor_ref:
         return []
+    dated, by = ("", []) if cut is None else (" AND recorded_on <= ?", [cut])
     sql = f"""
         SELECT judgment_ref, debt_kind, recorded_on, max(amount) AS amount,
                any_value(creditors) AS creditors, list(DISTINCT parcel_uid) AS parcels
-        FROM {judgments_from(con)} WHERE debtor_ref = ? AND judgment_ref <> ?
+        FROM {judgments_from(con)} WHERE debtor_ref = ? AND judgment_ref <> ?{dated}
         GROUP BY ALL ORDER BY recorded_on NULLS LAST, judgment_ref"""  # noqa: S608
-    return _rows(con, sql, [debtor_ref, ref])
+    return _rows(con, sql, [debtor_ref, ref, *by])
 
 
 MORTGAGES = ("MORTGAGE", "DEED_OF_TRUST")
@@ -465,6 +469,8 @@ def payoff(
 
     for d in releases:
         return refuse(f"a release or satisfaction is on record, {d['ref']} {d['recorded_on']}")
+    if row.get("ending_note"):
+        return refuse(str(row["ending_note"]))
     for key, word in (("satisfied_on", "satisfied"), ("vacated_on", "vacated")):
         if row.get(key) and row[key] <= as_of:
             return refuse(f"the court record shows the judgment {word} on {row[key]}")
@@ -606,7 +612,7 @@ def package(
     debtor_ref = r.get("debtor_ref")
     file = r.get("file")
     entity = show(con, debtor_ref) if debtor_ref else None
-    others = _other_judgments(con, ref, debtor_ref)
+    others = _other_judgments(con, ref, debtor_ref, cut)
 
     assignments = [{"ref": d["ref"], "recorded_on": d["recorded_on"],
                     "assignors": [p["name"] for p in d["parties"] if p["role"] == "assignor"],
@@ -810,6 +816,20 @@ def package(
             questions["7_net"]["same_name_records"] = found
             refs |= {d["ref"] for d in found}
             questions["5_evidence"] = sorted(refs)
+    maybe = {uid: [d for d in ds if d["recorded_on"] is None or (
+                 (r["recorded_on"] is None or d["recorded_on"] <= r["recorded_on"])
+                 and (cut is None or d["recorded_on"] <= cut))]
+             for uid, ds in _possible_mortgages(
+                 con, {m["parcel_uid"] for m in sheet["money"] if m.get("parcel_uid")}
+             ).items()}  # fmt: skip
+    if any(maybe.values()):  # a mortgage that names no parcel may be on this one, and ahead
+        questions["7_net"]["possible_mortgages"] = {u: ds for u, ds in maybe.items() if ds}
+        refs |= {d["ref"] for ds in maybe.values() for d in ds}
+        questions["5_evidence"] = sorted(refs)
+    if r.get("doc_type") == "COURT_JUDGMENT" and not _has(con, "judgment_events"):
+        questions["4_what_defeats"]["court_events"] = EVENTS_NOT_LOADED
+    if r.get("ending_note"):
+        questions["4_what_defeats"]["ending_note"] = r["ending_note"]
     if r.get("parcel_debtors"):
         questions["3_against_whom"]["parcel_debtors"] = r["parcel_debtors"]
     # the date each cited source was last read (equity.freshness), and a warning when a
@@ -822,7 +842,15 @@ def package(
            "documents_to_order": documents_to_order(questions, recorded)}  # fmt: skip
     if cut is not None:
         out["as_of_rule"] = AS_OF_RULE
+        if r["recorded_on"] is not None and r["recorded_on"] > cut:
+            out["freshness_warnings"] = [
+                f"the judgment is dated {r['recorded_on']}, after {cut}: it was not in force yet",
+                *freshness.warnings(debt_sources, as_of, con, lake, cache)]  # fmt: skip
     return out
+
+
+EVENTS_NOT_LOADED = ("the court's payment, satisfaction and vacatur records are not loaded in "
+                     "this index")  # fmt: skip
 
 
 def _money(v: Any) -> str:
@@ -867,7 +895,7 @@ def same_name_records(
     if not counties or not (_has(con, "names") and _has(con, "instruments")):
         return []
     who = _rows(con, "SELECT DISTINCT source_id, party_id FROM names "  # noqa: S608
-                     "WHERE name_key = ? "
+                     f"WHERE name_key = ?{not_restricted('source_id')} "
                      f"AND jurisdiction IN ({', '.join('?' for _ in counties)}) LIMIT 2000",
                 [name_key, *sorted(counties)])  # fmt: skip
     out: dict[tuple[str, str], dict[str, Any]] = {}
@@ -912,7 +940,18 @@ def _file_line(p: dict[str, Any]) -> str | None:
             f"{f['debtors_in_file']} parties; only "
             + (f"the {n} that name this debtor are counted" if n > 1 else
                "the one that names this debtor is counted" if n else
-               "those that name this debtor would count, and none does"))  # fmt: skip
+               "those that name this debtor would count, and none does")
+            + (f"; {f['judgments_naming_nobody']} name nobody and could be this debtor's too"
+               if f.get("judgments_naming_nobody") else ""))  # fmt: skip
+
+
+def _part_of(p: dict[str, Any], ref: str | None) -> str:
+    """What a co-debtor on only some of the counted judgments owes, else ''."""
+    part = (p["questions"]["1_owned"].get("file") or {}).get("on_part") or {}
+    if ref not in part:
+        return ""
+    return (", on some of these judgments only: " + ("amount not stated" if part[ref] is None
+            else f"${part[ref]:,.2f}"))  # fmt: skip
 
 
 def _check_fact(p: dict[str, Any], name: str) -> str:
@@ -1045,6 +1084,12 @@ def markdown(p: dict[str, Any]) -> str:
                      f"{m['value_basis'] or ''} | {m['value_tax_year'] or ''} | "
                      f"{_money(m['senior_known'])} | {_money(m['equity_behind_lien'])} | "
                      f"{_money(m['recoverable'])} | {read} |")  # fmt: skip
+    for uid, ds in (q["7_net"].get("possible_mortgages") or {}).items():
+        lines += [
+            "",
+            f"- {uid}{_maybe_note(p, uid)[1:]}, not netted: "
+            + ", ".join(f"`{d['ref']}` {d['recorded_on'] or 'no date'}" for d in ds),
+        ]
     g = q["7_net"]["collect_grade"]
     lines += ["", f"- Collect grade {g['grade']} ({g['label']}), `{jref}`"]
     po = q["7_net"]["payoff"]
@@ -1153,9 +1198,10 @@ def answers(p: dict[str, Any]) -> dict[str, dict[str, Any]]:
              "case number": bool(case.get("case_number")) or not own["case"]}  # fmt: skip
     lacks = [k for k, v in facts.items() if not v]
     held = re.search(r"the case holds (\d+) judgments", net["payoff"]["reason"] or "")
-    if held:  # one amount is their sum
+    if held:  # one amount for several: their sum for one debtor's own, else court_judgments'
         lacks.append(f"whether the file's {held[1]} judgments add up or one replaces another: "
-                     "the amount is their sum")  # fmt: skip
+                     "the amount is " + ("their sum" if own.get("file") else
+                                         "the largest of them"))  # fmt: skip
     out["1_owned"] = _mark(list(facts.values()), lacks)
 
     named = bool(who["creditors_of_record"])
@@ -1181,6 +1227,8 @@ def answers(p: dict[str, Any]) -> dict[str, dict[str, Any]]:
     if net.get("same_name_records") and "are not loaded" in facts4.get("transfers", ""):
         facts4["transfers"] = NAMES_ONLY
     lacks = [f"{DEFEATS[k]}: {f}" for k, f in facts4.items() if checks[k]["status"] == "unknown"]
+    if q["4_what_defeats"].get("court_events"):
+        lacks.append(q["4_what_defeats"]["court_events"])
     served = q["4_what_defeats"]["service_of_process"]
     if served["status"] != "docket mentions":
         lacks.append(served["fact"])
@@ -1210,6 +1258,11 @@ def answers(p: dict[str, Any]) -> dict[str, dict[str, Any]]:
         for x in _per_parcel(
             "the debts ahead", [m["parcel_uid"] for m in money if m["equity_behind_lien"] is None]
         )
+    ]
+    lacks += [
+        f"whether {len(ds)} mortgages under the owner's name or lot, which name no parcel, "
+        f"are on {uid}"
+        for uid, ds in (net.get("possible_mortgages") or {}).items()
     ]
     if net["payoff"]["amount"] is None:
         lacks.append(f"what is owed today: {net['payoff']['reason']}")
@@ -1258,6 +1311,11 @@ def _cite(ref: str | None, dates: dict[str, dict[str, Any]] | None) -> str:
     return f' <code>{html.escape(ref)}</code> <span class="d">{html.escape(label)}</span>'
 
 
+def _maybe_note(p: dict[str, Any], uid: str | None) -> str:
+    n = len((p["questions"]["7_net"].get("possible_mortgages") or {}).get(str(uid), []))
+    return f"; {n} mortgages that name no parcel could also be ahead" if n else ""
+
+
 def page(p: dict[str, Any]) -> str:
     """One printable page per claim (HTML, letter size): what it is, who holds it, against
     whom, what could defeat it, the net, the rules and their approval, and the documents to
@@ -1297,7 +1355,8 @@ def page(p: dict[str, Any]) -> str:
                      f"value {_money(m['parcel_value'])} {m['value_basis'] or ''} "
                      f"(tax year {m['value_tax_year'] or 'none'}), senior "
                      f"{_money(m['senior_known'])}, equity behind the lien "
-                     f"{_money(m['equity_behind_lien'])}", m["parcel_uid"]))  # fmt: skip
+                     f"{_money(m['equity_behind_lien'])}"
+                     + _maybe_note(p, m["parcel_uid"]), m["parcel_uid"]))  # fmt: skip
     rows.append(
         (
             "Flags",
@@ -1336,8 +1395,34 @@ def page(p: dict[str, Any]) -> str:
     return "\n".join(out) + "\n"
 
 
-def _ahead(m: dict[str, Any]) -> list[tuple[str, str | None]]:
-    """What the loaded records put ahead of the judgment on one parcel, each with its ref."""
+def _then(p: dict[str, Any], m: dict[str, Any]) -> dict[str, Any]:
+    """One parcel of the claim as the page needs it: on a past date, with the debts open on that
+    date from its stack (7_net.stack_as_of), whose order against the judgment is not worked out."""
+    st = next((s for s in p["questions"]["7_net"].get("stack_as_of") or []
+               if s["parcel_uid"] == m["parcel_uid"]), None)  # fmt: skip
+    if st is None or "ahead_unknown" not in m:
+        return m
+    dated = p["questions"]["1_owned"]["dated"]
+    items = [
+        {
+            "kind": d["kind"],
+            "recorded_on": d["recorded_on"],
+            "amount": d["amount"],
+            "ref": f"{d['source_id']}:{d['instrument_uid']}",
+        }
+        for d in st["encumbrances"]
+        if not d["released"]
+        and f"{d['source_id']}:{d['instrument_uid']}" != p["judgment_ref"]
+        and (dated is None or d["recorded_on"] is None or d["recorded_on"] <= dated)
+    ]
+    items += [{"kind": "tax listed unpaid", "observed_on": t["observed_on"], "amount": None,
+               "ref": m["parcel_uid"]} for t in st["tax_delinquencies"][:1]]  # fmt: skip
+    return {**m, "senior_items": items, "stack_read": True}
+
+
+def _ahead(m: dict[str, Any], maybe: list[dict[str, Any]]) -> list[tuple[str, str | None]]:
+    """What the loaded records put ahead of the judgment on one parcel, each with its ref.
+    `maybe`: mortgages that name no parcel and could be on this one."""
     items = m.get("senior_items") or []
     out: list[tuple[str, str | None]] = [
         (f"{str(i.get('kind') or 'debt').replace('_', ' ')}, "
@@ -1347,9 +1432,28 @@ def _ahead(m: dict[str, Any]) -> list[tuple[str, str | None]]:
     if not m.get("mortgages_recorded"):
         out.append(("can't tell what mortgages are ahead: none of the county's are tied to "
                     "parcels in the data", m["parcel_uid"]))  # fmt: skip
+    elif m.get("ahead_unknown") and not m.get("stack_read"):
+        out.append((f"can't tell: {m['ahead_unknown']}", m["parcel_uid"]))
+    elif maybe:
+        out.append((f"can't tell: {len(maybe)} mortgages under the owner's name or lot name no "
+                    "parcel and could be on this one", m["parcel_uid"]))  # fmt: skip
+        out += [(f"possible mortgage, {d['recorded_on'] or 'no date'}", d["ref"])
+                for d in maybe[:BRIEF_RECORDS]]  # fmt: skip
     elif not items:
         out.append(("nothing found ahead in the loaded records", m["parcel_uid"]))
     return out
+
+
+def _left(m: dict[str, Any], maybe: list[dict[str, Any]]) -> str:
+    """What is left on one parcel after the debts found ahead, or why it can't be told."""
+    if m["parcel_value"] is None:
+        return "can't tell: its value is not known"
+    behind = m["equity_behind_lien"]
+    if behind is None or maybe:
+        return "can't tell: a debt ahead is not known"
+    if behind < 0:
+        return f"nothing: the debts found ahead pass its value by {_money(-behind)}"
+    return f"{_money(behind)} behind the debts found ahead, before this judgment"
 
 
 BRIEF_RECORDS = 6  # same-name land records on the page, newest first
@@ -1364,6 +1468,8 @@ def _brief_property(p: dict[str, Any], dref: str) -> list[tuple[str, list[tuple[
     money = {m["parcel_uid"]: m for m in net["money"] if m.get("parcel_uid")}
     if not money:
         return [("On which property", [("can't tell: no parcel is tied to it", jref)])]
+    money = {uid: _then(p, m) for uid, m in money.items()}
+    unsure = net.get("possible_mortgages") or {}
     top = sorted(money.values(), key=lambda m: (-(m["parcel_value"] or 0), m["parcel_uid"]))
     where: list[tuple[str, str | None]] = []
     ahead: list[tuple[str, str | None]] = []
@@ -1382,17 +1488,15 @@ def _brief_property(p: dict[str, Any], dref: str) -> list[tuple[str, list[tuple[
             "debtor_ref": dref, "debtor_name": whom.get("debtor_name"),
             "grade": whom["identity_grade"], "grade_rule": whom["identity_rule"]}  # fmt: skip
         where.append((f"matched to {g['debtor_name'] or 'the debtor'} at grade "
-                      f"{g['grade'] or 'none'} ({g['grade_rule'] or 'no rule'})",
-                      g["debtor_ref"]))  # fmt: skip
+                      f"{g['grade'] or 'none'} ({g['grade_rule'] or 'no rule'})"
+                      + _part_of(p, g["debtor_ref"]), g["debtor_ref"]))  # fmt: skip
         of = "" if len(shown) == 1 else f"{spot}: "
-        ahead += [(of + t, r) for t, r in _ahead(m)]
-        left.append((of + ("can't tell: a debt ahead is not known" if m["equity_behind_lien"]
-                           is None else f"{_money(m['equity_behind_lien'])} behind the debts found "
-                           "ahead, before this judgment"), uid))  # fmt: skip
+        ahead += [(of + t, r) for t, r in _ahead(m, unsure.get(uid, []))]
+        left.append((of + _left(m, unsure.get(uid, [])), uid))
     if len(top) > len(shown):
         where.append((f"and {len(top) - len(shown)} more parcels, in the packet", jref))
     if not any(m.get("mortgages_recorded") for m in top) and not any(
-        m.get("senior_items") for m in top
+        m.get("senior_items") or unsure.get(m["parcel_uid"]) for m in top
     ):  # said once, not once per parcel
         ahead = [("can't tell: the county's mortgages are not tied to parcels in the data", jref)]
         left = [("can't tell: the debts ahead are not known", jref)]
@@ -1412,7 +1516,8 @@ def brief(p: dict[str, Any]) -> str:
     owes: list[Line] = [
         (f"{o['name'] or 'name not given'}" + (f" ({o['obligor_role']})"
          if o.get("obligor_role") not in (None, "principal") else "")
-         + (f", released {o['released_on']}" if o.get("released_on") else ""), o["ref"])
+         + (f", released {o['released_on']}" if o.get("released_on") else "")
+         + _part_of(p, o["ref"]), o["ref"])
         for o in whom["obligors"]]  # fmt: skip
     owes = owes or [("can't tell: no debtor of record is loaded", jref)]
     owed: list[Line] = [

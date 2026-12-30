@@ -51,12 +51,20 @@ Worst first. "Fixed" means fixed in the pull request that added this page.
 | 12 | Search prints a judgment once per parcel and per debtor | 63 rows for 31 files | Open |
 | 13 | A freshly built index has no judgment list until `search_index compact` is run | once | Open |
 | 14 | A transcript's case number is the county clerk's, not the first court's | 21 of 100 judgments checked | Fixed: the sheet says so |
+| 15 | The sheet listed every debtor of a court file on each of its judgments, with their parcels and other debts, and grew to 632 MB | 6,266 of 16,896 rows | Fixed: only the debtors the court prints on that judgment. 18 MB |
 
 ## The sheet
 
 For 100 stored Westchester judgments picked at random, the court prints a court and a case
 number on all 100. The sheet fills both on all 100, and no number differs from the source. The
 court prints no interest rate on any of them, so that column stays blank.
+
+## A second look
+
+A reviewer then tried to break the packet on made-up cases. It found ways a packet could say
+"nothing found ahead" while a mortgage was on record, show a paid judgment as open, or let a
+later fact into a packet for a past date. Each is fixed and has a test. None of them changed
+the 25 packets above.
 
 ## Reading a two-minute page
 

@@ -277,7 +277,9 @@ def checks(
     basis = r.get("amount_basis") or "source"
     out.append(_check("amount", "unknown", "amount not in the source") if amt is None else
                _check("amount", "pass", f"{amt:,.2f} ({basis})"))  # fmt: skip
-    if r.get("satisfied_on"):
+    if r.get("ending_note"):  # an ending is on record that may not end this one
+        out.append(_check("standing", "unknown", str(r["ending_note"])))
+    elif r.get("satisfied_on"):
         out.append(_check("standing", "fail", f"satisfaction on {r['satisfied_on']}"))
     elif r.get("ended_undated"):
         out.append(_check("standing", "fail", f"the court shows it {r['ended_undated']}, with no "

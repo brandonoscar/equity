@@ -304,15 +304,16 @@ def _events(out: dict[str, Any], notes: list[str], events: list[dict[str, Any]])
     for event, field in (("satisfied", "satisfied_on"), ("vacated", "vacated_on")):
         found = [e for e in events if e["event"] == event]
         days = [e["event_date"] for e in found if e["event_date"]]
-        out[field] = min(days) if days else None
+        out[field] = max(days) if days else None
         out[event] = True if found else None
     end = out["satisfied_on"]
     after = [e for e in events if e["event"] in ("renewed", "revived", "vacated")
              and (end is None or e["event_date"] is None or e["event_date"] >= end)]  # fmt: skip
     if out["satisfied"] and after:  # what stands now is not on the record in so many words
         said = ", ".join(f"{e['event']} {e['event_date'] or 'no date'}" for e in after)
-        notes.append(f"the court shows it satisfied {end or 'with no date'}, then {said}: read "
-                     "the docket")  # fmt: skip
+        joined = "then" if end and all(e["event_date"] for e in after) else "and also"
+        notes.append(f"the court shows it satisfied {end or 'with no date'}, {joined} {said}: "
+                     "read the docket")  # fmt: skip
         out["satisfied"] = out["satisfied_on"] = None
     if out["vacated"]:
         notes.append(f"the court shows the judgment vacated on {out['vacated_on'] or 'no date'}")
@@ -321,13 +322,14 @@ def _events(out: dict[str, Any], notes: list[str], events: list[dict[str, Any]])
 def other_debtors(obligors: list[tuple[str, str]], debtor_names: str | None) -> str | None:
     """Everyone the record prints as owing the judgment but the first debtor of the sheet's own
     list (the same words in any order), each with its printed role or liability. When no printed
-    name is that debtor's, all of them are given: none is dropped by guess."""
+    name is that debtor's, all of them are given: none is dropped by guess. A judgment that prints
+    one debtor has no other, however the name is spelled."""
 
     def words(s: str) -> list[str]:
         return sorted(re.sub(r"[^A-Z0-9 ]+", " ", s.upper()).split())
 
     first = next((x for x in (debtor_names or "").split("; ") if x), None)
-    left = [o for o in obligors if first is None or words(o[0]) != words(first)]
     if len(obligors) < 2:
         return None
+    left = [o for o in obligors if first is None or words(o[0]) != words(first)]
     return "; ".join(f"{n} ({said})" if said else n for n, said in left) or None
