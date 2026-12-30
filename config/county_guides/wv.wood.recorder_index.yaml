@@ -43,8 +43,8 @@ not_possible:          # counts are from the even files of the spread sample
 
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
-  'on': 2026-12-29
-  rules: 2248530624
+  'on': 2026-12-30
+  rules: 3338331873
   half: held
   files: 8
   documents: 3237

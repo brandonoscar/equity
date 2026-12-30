@@ -54,6 +54,7 @@ tables:
 ties:
   - id: stored_number
     kind: stored
+    methods: [index_parcel_id]    # what the clerk typed; not a parcel that equity.mortgage_links worked out
     fact: number
     why: the parcel number the clerk types on nearly every deed since mid 2020, and on nothing else
   - id: deed_page
@@ -150,8 +151,8 @@ not_possible:
 
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
-  'on': 2026-12-29
-  rules: 2352927601
+  'on': 2026-12-30
+  rules: 4291515123
   half: held
   files: 73
   documents: 27140

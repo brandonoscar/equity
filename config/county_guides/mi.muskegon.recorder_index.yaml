@@ -35,7 +35,7 @@ ties:
     document:
       split: ' ?\| ?| , (?=PARCEL:)'
       carry: {town: '^(CITY OF [A-Z ]+?|[A-Z ]+? TOWNSHIP|VILLAGE OF [A-Z ]+?)(?= ?,| ?$)'}
-      pattern: '(?:^|, )(?P<plat>(?!CITY OF |VILLAGE OF |[A-Z ]+TOWNSHIP )[^:]*?[A-Z][^:]*?) (?:LOT|UNIT): (?P<lot>\d{1,4})(?: BLOCK: (?P<block>\d{1,3}))?(?= ,| ?$)'
+      pattern: '(?:^|, )(?P<plat>(?!CITY OF |VILLAGE OF |[A-Z ]+TOWNSHIP )[^:A-Z]*[A-Z][^:]*?) (?:LOT|UNIT): (?P<lot>\d{1,4})(?: BLOCK: (?P<block>\d{1,3}))?(?= ,| ?$)'
       steps:
         plat: [{replace: {pattern: '\s*,\s*', with: ', '}}]
         lot: [{pad_left: 4}]
@@ -89,8 +89,8 @@ not_possible:
 
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
-  'on': 2026-12-29
-  rules: 3148793900
+  'on': 2026-12-30
+  rules: 2937318641
   half: held
   files: 10
   documents: 1301

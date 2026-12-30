@@ -63,14 +63,18 @@ keeps the links it has until the guide is scored again (`check` says so).
 A loan that is wrongly marked as paid looks like equity, so a release or another paper is not linked to
 the loan it names when the two disagree:
 
-- the release names less land than the loan: a builder's loan on 40 lots, released lot by lot
+- the release names less land than the loan: a builder's loan on 40 lots, released lot by lot. Text
+  about the loan's land that the guide cannot read counts as more land, unless the release prints it too
 - a partial release does not name exactly one whole parcel, or it is not one of the loan's
 - the two papers are on different land: no parcel in common or, where one of them has none that is
   known, no printed number or lot
 - the owners' names on the two papers have none in common, in the counties and for the kinds of paper
   where the check by names passed
 
-`run` prints how many links it left out, and why.
+`run` prints how many links it left out, and why, and how many it wrote the time before.
+
+A street address ties nothing when both sides print a direction and they differ (12 N Main St, 12 S
+Main St), whatever the guide's key leaves out.
 
 **Waiting for the owner.** Rules that read a lot out of the legal text are measured and not
 written: `docs/definitions.md` asks for an approved rule first. They are the column `lot rule`. That
@@ -230,7 +234,7 @@ would: lots are taught by other documents, and a release needs its loan.
 | San Miguel CO | deeds | 203 |  |  |  |  | 90% | 10% | no check |
 | San Miguel CO | loans | 119 |  |  |  |  |  | 100% |  |
 | San Miguel CO | releases | 204 |  |  |  |  |  | 100% |  |
-| New Castle DE | deeds | 3,098 | 92% | 1% | 0% |  |  | 8% | 4,002 of 4,040 (street_loose) |
+| New Castle DE | deeds | 3,098 | 92% | 1% | 0% |  |  | 8% | 4,001 of 4,037 (street_loose) |
 | New Castle DE | loans | 4,509 | 1% | 91% | 1% |  |  | 7% | 2,563 of 2,577 (owner) |
 | New Castle DE | releases | 4,817 | 0% |  |  | 0% | 89% | 11% | 1 of 1 (printed_number) |
 | New Castle DE | assignments | 857 | 0% |  |  |  | 66% | 34% | no check |
@@ -278,8 +282,8 @@ would: lots are taught by other documents, and a release needs its loan.
 | Dougherty GA | loans | 9,283 |  | 33% | 14% |  |  | 53% | 1,025 of 1,034 (plat_lot) |
 | Dougherty GA | releases | 32,404 |  |  |  | 2% | 64% | 34% | 88 of 89 (plat_lot) |
 | Dougherty GA | assignments | 4,138 |  |  |  | 6% | 36% | 58% | 84 of 85 (plat_lot) |
-| Newton GA | deeds | 24,052 | 42% | 13% | 24% |  |  | 21% | 2,124 of 2,143 (printed_street) |
-| Newton GA | loans | 24,900 |  | 42% | 37% |  |  | 21% | 469 of 471 (owner) |
+| Newton GA | deeds | 24,052 | 42% | 13% | 24% |  |  | 21% | 2,122 of 2,141 (printed_street) |
+| Newton GA | loans | 24,900 |  | 42% | 37% |  |  | 21% | 468 of 470 (owner) |
 | Newton GA | releases | 36,015 |  | 46% | 2% | 12% | 0% | 41% | 192 of 194 (printed_number) |
 | Newton GA | assignments | 6,990 |  |  |  | 20% | 42% | 37% | 73 of 73 (owner) |
 | Washington ID | deeds | 349 |  |  |  |  |  | 100% |  |

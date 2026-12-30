@@ -152,8 +152,8 @@ not_possible:                      # counts from the 59 tuning days of the sampl
 
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
-  'on': 2026-12-29
-  rules: 2261708848
+  'on': 2026-12-30
+  rules: 3887801268
   half: held
   files: 61
   documents: 10075

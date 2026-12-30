@@ -157,6 +157,23 @@ def test_write_passes_the_schema_and_counts_a_finished_build(lake: Path) -> None
     assert json.loads((src / "_counts.json").read_text()) == {"instrument": 9}
 
 
+def test_the_pieces_of_a_large_part_are_the_builds_own(lake: Path) -> None:
+    """lake.export_part stores a large part as 00000.parquet, 00000_1.parquet; its marker counts
+    both. They are no link files, and a missing one is a file that is not here."""
+    src = lake / REC
+    rows = deed_links.links(lake, REC, SPEC)
+    for piece in ("00000.parquet", "00000_1.parquet"):
+        deed_links.write_batches([rows], src, "instrument_parcel", piece)
+    (src / "_parts").mkdir()
+    (src / "_parts/00000.json").write_text('{"params": {}, "counts": {"instrument_parcel": 6}}')
+    (src / "_counts.json").write_text('{"instrument_parcel": 6}')
+    deed_links.write(rows, src)
+    assert json.loads((src / "_counts.json").read_text())["instrument_parcel"] == 9
+    assert deed_links._absent(src, "instrument_parcel") == []
+    (src / "instrument_parcel" / "00000_1.parquet").unlink()
+    assert deed_links._absent(src, "instrument_parcel") == ["00000"]
+
+
 def test_counts_are_left_alone_where_the_parts_are_not_recorded(lake: Path) -> None:
     """pull-parts alone brings no markers: nothing here says how many links the build holds."""
     src = lake / REC

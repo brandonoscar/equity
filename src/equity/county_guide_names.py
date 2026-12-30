@@ -116,16 +116,28 @@ class Owners:
         return {p for p in near if any(same(name, o) for o in self.of[p])}
 
 
+def by_part(lake: Path, source: str, *tables: str) -> list[tuple[list[str], ...]]:
+    """The files of the tables, part by part: a build writes a part's rows under one number in
+    every table, a large one in pieces (00001.parquet, 00001_1.parquet). Parts that lack one of
+    the tables are left out."""
+    parts: list[dict[str, list[str]]] = []
+    for table in tables:
+        at: dict[str, list[str]] = defaultdict(list)
+        for f in files(lake, source, table):
+            at[re.sub(r"_\d+$", "", Path(f).stem)].append(f)
+        parts.append(at)
+    return [tuple(at[part] for at in parts) for part in parts[0]
+            if all(part in at for at in parts)]  # fmt: skip
+
+
 def owner_list(con: duckdb.DuckDBPyConnection, lake: Path, guide: Guide) -> Owners:
     out: dict[str, list[str]] = defaultdict(list)
-    have = {Path(f).name: f for f in files(lake, guide.roll, "party")}
-    for f in files(lake, guide.roll, "owner_snapshot"):
-        if Path(f).name in have:
-            sql = f"""SELECT DISTINCT o.parcel_uid, p.raw_name FROM {_current(con, [f])} o
-                JOIN {_current(con, [have[Path(f).name]])} p USING (party_id)
-                WHERE left(o.parcel_uid, 5) = ? ORDER BY ALL"""  # noqa: S608
-            for uid, raw in con.execute(sql, [guide.county]).fetchall():
-                out[uid].append(raw)
+    for owned, named in by_part(lake, guide.roll, "owner_snapshot", "party"):
+        sql = f"""SELECT DISTINCT o.parcel_uid, p.raw_name FROM {_current(con, owned)} o
+            JOIN {_current(con, named)} p USING (party_id)
+            WHERE left(o.parcel_uid, 5) = ? ORDER BY ALL"""  # noqa: S608
+        for uid, raw in con.execute(sql, [guide.county]).fetchall():
+            out[uid].append(raw)
     return Owners(out)
 
 
@@ -152,12 +164,9 @@ class People:
             con.execute("CREATE OR REPLACE TEMP TABLE cg_people (uid VARCHAR)")
             con.execute("INSERT INTO cg_people SELECT unnest(?)", [sorted(only)])
             where = "WHERE i.instrument_uid IN (SELECT uid FROM cg_people)"
-        have = {Path(f).name: f for f in files(lake, guide.source_id, "party")}
-        for f in files(lake, guide.source_id, "instrument_party"):
-            if Path(f).name not in have:
-                continue
+        for on_paper, named in by_part(lake, guide.source_id, "instrument_party", "party"):
             for uid, role, raw in con.execute(f"""SELECT i.instrument_uid, i.role, p.raw_name
-                    FROM {_current(con, [f])} i JOIN {_current(con, [have[Path(f).name]])} p
+                    FROM {_current(con, on_paper)} i JOIN {_current(con, named)} p
                     USING (party_id) {where} ORDER BY i.instrument_uid, i.seq""").fetchall():  # noqa: S608
                 for n in guide.split_names.split(raw) if guide.split_names else [raw]:
                     if n.strip() and not any(rx.search(n) for rx in guide.skip_names):

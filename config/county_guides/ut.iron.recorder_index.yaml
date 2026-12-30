@@ -1,6 +1,6 @@
 # How Iron County, UT prints the land on a recorded document. Format: docs/county_guides.md.
-#   B-1847-0042-0000                        the county's own parcel number, spelled as on the owner list
-#   A-0477-0001-0000 D-0368-0004-0012-02    several numbers stand side by side with a space between
+#   B-0000-0000-0000                        the county's own parcel number, spelled as on the owner list
+#   A-0000-0000-0000 D-0000-0000-0000-00    several numbers stand side by side with a space between
 version: 1
 source_id: ut.iron.recorder_index
 roll:
@@ -49,8 +49,8 @@ not_possible:
 
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
-  'on': 2026-12-29
-  rules: 4061176585
+  'on': 2026-12-30
+  rules: 2462506310
   half: held
   files: 59
   documents: 3421

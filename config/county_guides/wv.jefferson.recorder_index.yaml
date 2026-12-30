@@ -113,8 +113,8 @@ not_possible:          # counts are from the even files
 
 # --- written by equity.county_guide_score; do not edit below this line ---
 measured:
-  'on': 2026-12-29
-  rules: 3284165289
+  'on': 2026-12-30
+  rules: 502297247
   half: held
   files: 260
   documents: 79514
