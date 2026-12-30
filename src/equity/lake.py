@@ -715,7 +715,8 @@ def note_refusal(source_id: str, error: Exception, lake: Path) -> None:
     print(f"stopped {source_id}: the site refused; not tried again", flush=True)
 
 
-FEED_LIMIT_S = 180  # a feed is one small file; a court that is down takes no more than this
+FEED_LIMIT_S = 270  # a feed is one small file: four tries of 60 seconds each and their waits
+DEAD_FEEDS = 6  # so many stopped in one run: the courts' system is down, not one court
 
 
 def is_court_feed(source_id: str) -> bool:
@@ -825,7 +826,8 @@ def run_all(max_parallel: int, min_free_gb: float, only: list[str] | None = None
     equity.build_report words it (the hosted loader's log is public), and the source is added
     to data/logs/failed_builds.txt, which is emptied first.
     Court feeds go first (plan). While something else waits they leave it one place, and one
-    that takes more than FEED_LIMIT_S is stopped, so that courts that are down hold up nothing."""
+    that takes more than FEED_LIMIT_S is stopped. After DEAD_FEEDS of those they get one place
+    only, so that courts that are down hold up nothing."""
     queue = plan(only or parcel_sources())
     if barred := [s for s in queue if s in paused()]:
         print(f"paused, not built: {' '.join(barred)}", flush=True)
@@ -835,6 +837,7 @@ def run_all(max_parallel: int, min_free_gb: float, only: list[str] | None = None
              and not (LAKE / s / STOPPED).exists()]  # fmt: skip
     running: dict[str, tuple[subprocess.Popen[bytes], str]] = {}
     started: dict[str, float] = {}
+    dead_feeds = 0
     busy_hosts: set[str] = set()
     hosts = {s: _host(s) for s in queue}
     logs = DATA / "logs"
@@ -848,6 +851,7 @@ def run_all(max_parallel: int, min_free_gb: float, only: list[str] | None = None
                 print(f"stopped {sid}: not read in {FEED_LIMIT_S} seconds", flush=True)
                 proc.kill()
                 proc.wait()
+                dead_feeds += 1
             if proc.poll() is not None:
                 print(f"done {sid} rc={proc.returncode}", flush=True)
                 if proc.returncode:
@@ -865,7 +869,8 @@ def run_all(max_parallel: int, min_free_gb: float, only: list[str] | None = None
                 continue
             feeds = sum(map(is_court_feed, running))
             others = any(not is_court_feed(s) and hosts[s] not in busy_hosts for s in queue)
-            if is_court_feed(sid) and others and feeds >= max(1, max_parallel - 1):
+            places = 1 if dead_feeds >= DEAD_FEEDS else max(1, max_parallel - 1)
+            if is_court_feed(sid) and others and feeds >= places:
                 continue
             log = (logs / f"lake_{sid}.log").open("wb")
             proc = subprocess.Popen(  # noqa: S603

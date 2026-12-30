@@ -88,6 +88,39 @@ def test_courts_that_never_answer_hold_up_neither_the_lists_nor_the_other_feeds(
     assert set(run.stopped) <= set(FEEDS[:dead])
 
 
+def test_every_court_down_at_once_still_leaves_most_of_the_run_to_the_lists(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    seen, lists = set[str](), list[str]()
+    for s in lake.parcel_sources():
+        if s.endswith(".parcels") and (host := lake._host(s)) not in seen:
+            seen.add(host)
+            lists.append(s)
+    lists = lists[:120]
+    run = Runner(monkeypatch, tmp_path, dict.fromkeys(lists, 60.0) | dict.fromkeys(FEEDS))
+    assert len(set(run.read) & set(lists)) > 90
+
+
+def test_a_court_that_answers_at_the_last_try_is_still_read() -> None:
+    from equity.adapters.http import PoliteClient
+
+    now, asked = [0.0], [0]
+
+    def answer(url: str, headers: dict[str, str], timeout: float) -> tuple[int, bytes, str]:
+        if url.endswith("robots.txt"):
+            return 404, b"", ""
+        asked[0] += 1
+        if asked[0] < 4:
+            now[0] += timeout
+            raise TimeoutError
+        return 200, b"<rss/>", ""
+
+    client = PoliteClient(min_interval_s=5.0, transport=answer, monotonic=lambda: now[0],
+                          sleep=lambda s: now.__setitem__(0, now[0] + s))  # fmt: skip
+    assert client.get("https://ecf.example.gov/rss").status == 200
+    assert now[0] < lake.FEED_LIMIT_S - 30
+
+
 def test_a_feed_that_was_not_reached_keeps_its_place_in_the_first_lane(tmp_path: Path) -> None:
     ids = ["us.madeupd.rss", "pa.greene.civil_judgments"]
     for sid in ids:
