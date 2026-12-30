@@ -592,6 +592,8 @@ def carry(
         record["previous"] = {"at": old.get("at"), "counts": old.get("counts", {})}
         if old.get("filled") and old.get("counts") == record["counts"]:
             record["filled"] = old["filled"]
+        if old.get("left"):  # not read then, and not now
+            record["left"] = old["left"]
     snaps.mkdir(parents=True, exist_ok=True)
     (snaps / f"{day}.json").write_text(json.dumps(record, indent=1, sort_keys=True))
     (src / REFRESHED).write_text(json.dumps(record, indent=1, sort_keys=True))

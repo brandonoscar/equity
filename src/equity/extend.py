@@ -269,7 +269,7 @@ def start(source_id: str, lake: Path, fresh: list[dict[str, str]], now: datetime
     if not found.new:
         return "no new days"
     new = found.new[:max_new]
-    write_whole(src / UNACCEPTED, json.dumps({"mode": MODE, "parts": len(old)}))
+    _note(src, len(old), [p for p in _left_before(src) if p not in old and p not in new])
     again = [i for i in tail(old, reread_days) if _is_here(src, i)]
     if again:
         aside.mkdir(parents=True)
@@ -307,6 +307,17 @@ def is_extending(src: Path) -> int | None:
     return int(note["parts"]) if isinstance(note, dict) and note.get("mode") == MODE else None
 
 
+def _note(src: Path, finished: int, left: list[dict[str, str]]) -> None:
+    write_whole(src / UNACCEPTED, json.dumps({"mode": MODE, "parts": finished, "left": left}))
+
+
+def _left_before(src: Path) -> list[dict[str, str]]:
+    """The days an earlier, stopped `settle` dropped from the plan because they were not read."""
+    note = json.loads((src / UNACCEPTED).read_text()) if is_extending(src) is not None else {}
+    left: list[dict[str, str]] = note.get("left") or []
+    return left
+
+
 @dataclass(frozen=True)
 class Settled:
     left: list[dict[str, str]]  # the new days that were not read
@@ -324,6 +335,7 @@ def settle(src: Path) -> Settled | None:
     plan = json.loads((src / PLAN).read_text())
     read = [i for i in range(old, len(plan)) if (src / "_parts" / f"{i:05d}.json").exists()]
     left = [plan[i] for i in range(old, len(plan)) if i not in read]
+    left += [p for p in _left_before(src) if p not in plan]
     no: tuple[str, str] | None = None
     if len(plan) <= old:  # stopped before the new days were planned
         no = ("build not finished", "no new partition was planned")
@@ -336,12 +348,13 @@ def settle(src: Path) -> Settled | None:
         elif gone := _nothing_twice(src):
             no = ("empty", f"{len(read)} new partitions have no document, nor have the finished "
                            f"ones read again, which had {gone}")  # fmt: skip
-    if no is not None:
+    keep = read if no is None else []
+    _note(src, old, left)  # once they are out of the plan, only this names them
+    _stage(src, old, keep, [*plan[:old], *(plan[i] for i in keep)])
+    if no is not None:  # after the stage is whole: a stop here cannot leave half a source
         files = [p for i in read for t in _tables(src) for p in _files(src, t, i)]
         if files := files + [src / "_parts" / f"{i:05d}.json" for i in read]:
             set_aside(src, files)
-        read = []
-    _stage(src, old, read, [*plan[:old], *(plan[i] for i in read)])
     resume(src)
     if left and no is None:
         print(f"{src.name}: {len(left)} new partitions were not read, first {left[0]}; they are "
@@ -379,6 +392,9 @@ def resume(src: Path) -> None:
     if not (stage / PLAN).exists():
         return
     old = int((stage / "_first_new").read_text())
+    if is_extending(src) != old:  # made for a copy that is no longer here
+        shutil.rmtree(stage)
+        return
     plan = json.loads((stage / PLAN).read_text())
     staged = {p.relative_to(stage) for p in stage.glob("*/*")}
     for rel in sorted(staged):
@@ -403,16 +419,20 @@ def resume(src: Path) -> None:
     shutil.rmtree(stage, ignore_errors=True)
 
 
-def read_to(plan: list[dict[str, str]], left: list[dict[str, str]]) -> date | None:
-    """The last day up to which an extended source has been read: the last one of its plan, or
-    the day before the first one that failed. None when the plan's days cannot be told."""
+def read_to(
+    plan: list[dict[str, str]], left: list[dict[str, str]], since: date
+) -> date | None:  # fmt: skip
+    """The last day up to which an extended source has been read from `since` on: the last one of
+    its plan, or the day before the first one that failed. None when the days cannot be told."""
     found = windows([*plan, *left])
     if isinstance(found, str) or not found:
         return None
     last: dict[tuple[tuple[str, str], ...], date] = {}
     for w in found[: len(plan)]:
         last[w.rest] = max(w.last, last.get(w.rest, w.last))
-    return min([*last.values(), *(w.first - ONE_DAY for w in found[len(plan) :])])
+    return min(
+        [*last.values(), *(w.first - ONE_DAY for w in found[len(plan) :] if w.last >= since)]
+    )
 
 
 def _tables(src: Path) -> list[str]:

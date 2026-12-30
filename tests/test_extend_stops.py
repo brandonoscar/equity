@@ -1,0 +1,162 @@
+"""Adding days (equity.extend) on a machine that keeps its disk and is stopped half way, and what
+a day that failed does to the date a source is read through. Found by a second review."""
+
+from __future__ import annotations
+
+import json
+import shutil
+from datetime import UTC, date, datetime, timedelta
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from equity import extend, lake, refresh, source_dates
+from equity.lake_sync import Store, pull_state, push
+
+from .test_extend import FIRST, RULE, SRC, County, day
+from .test_extend import county as county
+from .test_lake_sync import make_store
+
+ONLY = frozenset({SRC})
+
+
+class Stop(BaseException):
+    pass
+
+
+def begun(c: County, n: int, broken: int | None = None) -> tuple[Path, Store, datetime]:
+    """Day `n`: state pulled, new days planned and built, not finished."""
+    c.clerk.record(*[k for k in range(10, n) if k != broken])
+    c.clerk.broken = {day(broken)} if broken else set()
+    c.clerk.today = FIRST + timedelta(days=n)
+    now = datetime.combine(c.clerk.today, datetime.min.time(), UTC) + timedelta(hours=9)
+    folder, store = c.machine(), make_store(c.bucket)
+    pull_state(store, folder / "lake")
+    refresh.pull_tails(store, folder / "lake", [SRC], [RULE])
+    refresh.start(SRC, folder / "lake", now, RULE)
+    c.build(folder)
+    return folder, store, now
+
+
+def stopped(patch: pytest.MonkeyPatch, where: Path, now: datetime) -> None:
+    """finish is stopped as it writes the counts: the plan is already without the failed day."""
+    real = Path.replace
+
+    def bomb(self: Path, *a: Any) -> Path:
+        if self.name == "_counts.json.tmp" and "lake" in self.parts:
+            raise Stop
+        return real(self, *a)
+
+    with patch.context() as m:
+        m.setattr(Path, "replace", bomb)
+        with pytest.raises(Stop):
+            refresh.finish(SRC, where, now, RULE)
+
+
+def through(state: dict[str, str], since: date = FIRST) -> date | None:
+    return source_dates.read_through(state, since)
+
+
+def stored(c: County) -> dict[str, str]:
+    state: dict[str, str] = json.loads(c.bucket.objects[f"{SRC}/_state.json"])
+    return state
+
+
+@pytest.mark.parametrize("again", ["finish", "start build finish"])
+def test_a_failed_day_is_still_named_after_a_stop(
+    county: County, monkeypatch: pytest.MonkeyPatch, again: str
+) -> None:
+    folder, store, now = begun(county, 15, broken=11)
+    where = folder / "lake"
+    stopped(monkeypatch, where, now)
+    if "start" in again:
+        refresh.start(SRC, where, now, RULE)
+        county.build(folder)
+    refresh.finish(SRC, where, now, RULE)
+    push(store, where, mirror=True, only=ONLY)
+    assert day(11) not in county.plan()
+    assert through(stored(county)) == date.fromisoformat(day(10))
+
+
+def test_a_failed_day_counts_before_the_run_is_finished(county: County) -> None:
+    county.clerk.record(10, 11)
+    county.run(FIRST + timedelta(days=12))
+    folder, _, _ = begun(county, 19, broken=14)
+    state = source_dates.reader(folder / "lake")(SRC)
+    assert through(dict(state)) == date.fromisoformat(day(13))
+
+
+def test_a_failed_day_before_the_asked_ones_hides_nothing(county: County) -> None:
+    county.clerk.record(*range(10, 30))
+    county.clerk.broken = {day(11)}
+    rule = refresh.Rule(("*",), (), RULE.every, extend.MODE, max_new=40, reread_days=3)
+    for n in (20, 30):
+        county.run(FIRST + timedelta(days=n), rule)
+    assert through(stored(county)) == date.fromisoformat(day(10))
+    since = date.fromisoformat(day(20))
+    assert through(stored(county), since) == date.fromisoformat(day(29))
+
+
+def test_a_failed_day_is_named_by_a_run_that_reads_nothing(county: County) -> None:
+    county.clerk.record(*range(10, 17))
+    county.clerk.broken = {day(11)}
+    county.run(FIRST + timedelta(days=17))
+    where = county.root / f"run{county.runs}" / "lake"
+    refresh.carry(SRC, where, datetime(2026, 1, 25, tzinfo=UTC), RULE, {})
+    assert through(dict(source_dates.reader(where)(SRC))) == date.fromisoformat(day(10))
+
+
+def test_a_stop_while_empty_days_are_refused_does_not_end_the_source(
+    county: County, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    folder, store, now = begun(county, 11)
+    where = folder / "lake"
+    marker = where / SRC / "_parts" / "00010.json"
+    marker.write_text(json.dumps({**json.loads(marker.read_text()), "counts": {}}))
+    real = extend.set_aside
+
+    def then_stop(*a: Any) -> None:
+        real(*a)
+        raise Stop
+
+    with monkeypatch.context() as m:
+        m.setattr(extend, "_expected", lambda *a: 60.0)
+        m.setattr(extend, "set_aside", then_stop)
+        with pytest.raises(Stop):
+            refresh.finish(SRC, where, now, RULE)
+    monkeypatch.setattr(refresh, "rules", lambda trial=False: [RULE])
+    for week in (1, 2):  # the workflow's commands
+        at = now + timedelta(days=7 * week)
+        county.clerk.today = at.date()
+        pull_state(store, where)
+        words = ["--lake", str(where), "--now", at.isoformat()]
+        refresh.main([*words, "start", SRC])
+        if not (where / SRC / "_counts.json").exists():
+            county.build(folder)
+        refresh.main([*words, "finish", SRC])
+        push(store, where, mirror=True, only=ONLY)
+    assert len(county.plan()) > 10
+
+
+def test_what_was_staged_for_a_deleted_copy_is_dropped(
+    county: County, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    folder, store, now = begun(county, 15, broken=11)
+    where = folder / "lake"
+    stopped(monkeypatch, where, now)
+    shutil.rmtree(where / SRC)
+    county.clerk.record(*range(15, 25))
+    county.run(FIRST + timedelta(days=22))  # another machine
+    was = {k: v for k, v in county.bucket.objects.items() if "/_parts/" in k or "/instrument/" in k}
+    for name, path in (("LAKE", where), ("WORK", folder / "work")):
+        monkeypatch.setattr(lake, name, path)
+    at = now + timedelta(days=14)
+    county.clerk.today = at.date()
+    pull_state(store, where)
+    refresh.pull_tails(store, where, [SRC], [RULE])
+    refresh.start(SRC, where, at, RULE)
+    county.build(folder)
+    refresh.finish(SRC, where, at, RULE)
+    push(store, where, mirror=True, only=ONLY)
+    assert {k: county.bucket.objects.get(k) for k in was} == was

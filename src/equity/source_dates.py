@@ -115,8 +115,9 @@ def read_through(state: Mapping[str, str], since: date) -> date | None:
             if k.startswith("_parts/")}  # fmt: skip
     refresh = json.loads(state.get("_refreshed.json") or "{}")
     if refresh.get("mode") == extend.MODE:  # its date is that of the run, not of the days read
-        return extend.read_to([p for i, p in enumerate(plan) if f"{i:05d}" in done],
-                              refresh.get("left") or [])  # fmt: skip
+        was_read = [p for i, p in enumerate(plan) if f"{i:05d}" in done]
+        left = [p for p in [*plan, *(refresh.get("left") or [])] if p not in was_read]
+        return extend.read_to(was_read, left, since)
     if plan and all("day" in p for p in plan):
         days = {date.fromisoformat(p["day"]): f"{i:05d}" in done for i, p in enumerate(plan)}
         unread = [d for d, read in days.items() if not read and d >= since]
