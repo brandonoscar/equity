@@ -38,7 +38,9 @@ Per judgment (one row per matched parcel, or one row with no parcel):
                 conflict (JR and SR); a debtor whose name matches
                 more than MAX_PARCELS parcels in the state keeps one row with no parcel and
                 owned_parcels counted, since a name that common says nothing.
-  state         the source's state; a federal source's from its court id (us.nysd -> NY)
+  state         the source's state; a federal source's from its court id (us.nysd -> NY). A court
+                id that names no district (us.district) takes the one state the debtors'
+                addresses give, else US: not known
   money         as judgments_ranked: senior open mortgages, deeds of trust and debts recorded on
                 the parcel before the judgment's date, and delinquent property tax listings
                 (kind delinquent_property_tax, amount unknown), each item labelled by kind;

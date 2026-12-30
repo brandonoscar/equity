@@ -2237,7 +2237,8 @@ WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (ever
     LEFT JOIN senior s USING (lead_id, parcel_uid, instrument_uid)
     LEFT JOIN dtax dt ON dt.parcel_uid = ld.parcel_uid
     LEFT JOIN (SELECT parcel_uid, max(coalesce(appraised_total, assessed_value)) AS value
-               FROM parcel_values GROUP BY parcel_uid) pv USING (parcel_uid)
+               FROM parcel_values WHERE parcel_uid IN (SELECT parcel_uid FROM lien_docs)
+               GROUP BY parcel_uid) pv USING (parcel_uid)
     GROUP BY ld.lead_id
 ), dopen AS (  -- the debtor's debts that no recorded release or satisfaction points at
     SELECT lead_id, count(*) AS open_debts, sum(amount) AS open_debt_amount FROM (
@@ -2939,6 +2940,7 @@ def store_leads(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None,
     into a new table swapped in at the end: a failed run leaves the old leads in place.
     With resume, a rerun after a failure keeps the chunks it finished (_leads_done). It
     reads debtor_owner_candidates and parcel_equity (compact stores them first)."""
+    _lead_records(con, "SELECT DISTINCT name_key, state FROM debtor_owner_candidates")
     sql = "SELECT state, count(*) FROM debtor_owner_candidates GROUP BY state ORDER BY state"
     chunks = [
         (str(st), max(1, -(-int(n) // LEADS_BUCKET))) for st, n in con.execute(sql).fetchall()
@@ -2958,7 +2960,6 @@ def store_leads(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None,
     # how far a same-name count of 0 can be trusted
     bankruptcy_facts.begin_coverage(con, "leads", resume and {"_leads_new", "_leads_done"} <= have)
     bankruptcy_facts.same_name_counts(con, "SELECT name_key FROM debtor_owner_candidates")
-    _lead_records(con, "SELECT DISTINCT name_key, state FROM debtor_owner_candidates")
     for state, buckets in chunks:
         for bucket in range(buckets):
             if (state, bucket, buckets) in done:
