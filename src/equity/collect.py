@@ -34,6 +34,7 @@ from typing import Any
 
 import duckdb
 
+from equity import owner_dates
 from equity.search import _rows, judgments_from, show_parcel
 from equity.search_index import not_restricted, restricted_ref
 
@@ -193,7 +194,7 @@ def _property(con: duckdb.DuckDBPyConnection, uid: str, debtor_key: str | None,
         "values": [{k: r.get(k) for k in ("source_id", "tax_year", "appraised_total",
                                            "assessed_value", "homestead")} for r in recs],
         "owners": [{"ref": o["ref"], "name": o["raw_name"], "observed_on": o["observed_on"],
-                    "owner_type": types.get(o["ref"]),
+                    **owner_dates.field(o["source_id"]), "owner_type": types.get(o["ref"]),
                     "same_name_key_as_debtor": None if debtor_key is None or not o["raw_name"]
                     else keys.get(str(o["raw_name"])) == debtor_key}
                    for o in sorted(owners.values(), key=lambda o: o["ref"])],
@@ -352,6 +353,7 @@ def unknowns(sheet: dict[str, Any]) -> list[str]:
                 f"no owner of {p['parcel_uid']} has the debtor's name key "
                 "(the record names the parcel; ownership is not shown by name)"
             )
+        out += owner_dates.gaps(p["parcel_uid"], p["owners"])
     f = sheet["flags"]
     if f.get("gate_eligible") is None:
         out.append("action gate (licensing, identifiers) not run")
