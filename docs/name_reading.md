@@ -103,10 +103,15 @@ lake (39 sources).
     executor and administrator words, ATTORNEY IN FACT), with a test each
     (`tests/matching/test_name_marks.py`). The line: `NAME_MARK = VARIANT_MARK + "|" +
     ALIAS_MARK + "|" + names.ROLE_MARK`.
-  - Measured on Westchester and Dauphin (982,103 distinct names, 2026-12-30): 5,395 more
-    names would be read; 4,513 give a person (2,285 capped as estate, 2,225 an alias: a
-    party signing BY AIF is the party), 882 none. 40 read by hand: 36 better, 4 equal
-    (companies and two-person strings give none, as on main), 0 worse.
+  - Measured on Westchester and Dauphin (982,103 distinct names, 2026-12-30): 5,396 more
+    names would be read; 4,455 give a person (2,230 capped as estate, 2,219 an alias: a lone
+    party signing BY AIF is the party), 941 none. 40 read by hand: 37 better, 3 equal
+    (companies and an office give none), 0 worse.
+  - The third review of this (27 cases, `tests/matching/test_name_break_rolemark.py`): BY AIF
+    gives an alias only for one lone principal, never beside a second name or a company;
+    POA associations, offices and an opening EXEC or ADM before a business give no person.
+    Left: 'SMITH JOHN A TOD' stays an uncapped alias (both such hand-labelled names read TOD
+    as transfer on death); initials-only names with a role word ('SMITH J EXEC') give none.
 - **The eDocTec adapter** (`src/equity/adapters/edoctec_records.py`, `parse_rows`) joins a
   name cell's two forms.
   - Keeping only the sort form would store one copy from the next load.

@@ -169,14 +169,16 @@ def _clean_stored(raw: str) -> str:
 # only; load time keeps the string as it is). "SMITH JOHN, INDIVIDUALLY AND ATTORNEY IN FACT",
 # "SMITH JOHN, ESTATE, DECEASED, BY INDEPENDENT EXECUTOR", "SMITH JOHN SUCCESSOR TRUSTEE".
 ROLES = re.compile(
-    r"\b(?:(?:ITS|HIS|HER)\s+)?(?:AS\s+)?(?:ATTORNEY\s+IN\s+FACT|AIF|POA)\b|\bINDIVIDUALLY\b|\bSUCCESSOR\b|"
+    # ITS / HIS / HER only after BY ('BY HIS POA'): elsewhere HER is a surname (ZORVAN MAI HER)
+    r"\b(?:(?<=\bBY\s)(?:ITS|HIS|HER)\s+)?(?:AS\s+)?(?:ATTORNEY\s+IN\s+FACT|AIF|POA)\b|"
+    r"\bNOT\s+INDIVIDUALLY(?:\s+BUT(?:\s+AS)?)?\b|\bINDIVIDUALLY\b|\bSUCCESSOR\b|"
     r"\b(?:BY\s+)?(?:AS\s+)?(?:INDEPENDENT\s+|INDEP\s+|CO\s+)?(?:EXECUTOR|EXECUTRIX|EXEC|"
     r"ADMINISTRATOR|ADMINISTRATRIX|ADMR|ADMX|ADM|PERSONAL\s+REPRESENTATIVE|PR)\b(?:\s+O[FD]\b)?|"
     r"\b(?:BY\s+)?SOLE\s+BENEFICIARY\b|\bA\s*/\s*F\s*/\s*A\b|\bAS\s+AMENDED\b|"
     # BY only before what a party signs as, or closing the string (SMITH JOHN, BY TRUSTEE);
     # elsewhere it is part of a name (FLOWERS BY JANE). TOD only closing it, and not right
     # after & or AND: TOD is a given name too (SMITH TOD A; ZORVAN MARY & TOD is Mary and Tod).
-    r"\bBY\b(?=\s+(?:ITS\s+|HIS\s+|HER\s+)?(?:CO\s+)?(?:TRUSTEES?|TTEES?|TRS?|ATTORNEY|AGENT|"
+    r"\bBY\b(?=\s+(?:ITS\s+|HIS\s+|HER\s+)?(?:AS\s+)?(?:CO\s+)?(?:TRUSTEES?|TTEES?|TRS?|ATTORNEY|AGENT|"
     r"GUARDIAN|CONSERVATOR|AIF|POA)\b)|\bBY\W*$|(?<![&/+;])(?<![&/+;]\s)(?<!\bAND\s)\bTOD\W*$|"
     r"\b(?:AS\s+)?JT\s+TEN(?:ANTS?|A)?\b"
 )
@@ -198,11 +200,17 @@ _BY_AGENT = re.compile(
 # The role words that should send a name to the reader at match time, beside resolve.py's
 # VARIANT_MARK and ALIAS_MARK, which miss them: 'SMITH JOHN -HEIR', 'SMITH JOHN DEC', 'SMITH
 # JOHN TOD', 'SMITH JOHN BY AIF', 'SMITH JOHN INDIVIDUALLY', 'SMITH JOHN SUCCESSOR TRUSTEE',
-# 'SMITH JOHN EXEC'. resolve.py does not read it yet (a line for its owner: NAME_MARK =
-# VARIANT_MARK + "|" + ALIAS_MARK + "|" + names.ROLE_MARK).
+# 'SMITH JOHN EXEC', 'SMITH JOHN ATTORNEY-IN-FACT'. resolve.py does not read it yet (a line for
+# its owner: NAME_MARK = VARIANT_MARK + "|" + ALIAS_MARK + "|" + names.ROLE_MARK). Some words
+# are kept though they have a second sense, because the reader guards each: POA is also a
+# property owners' association and EXEC, ADM, ADMINISTRATOR and SUCCESSOR open or close
+# offices and trade names (QUELLIN RIDGE POA, ZORVAN TOWNSHIP EXEC, EXEC QUELLIN LIMO): a role
+# read out of a name with no census given name gives nothing (_no_given_name). A closing TOD
+# right after a full word may be a middle name (QUELLIN JOHN TOD): that name is capped at
+# review (_MIDDLE_TOD); after a middle initial it is transfer on death.
 ROLE_MARK = (r"\bHEIRS?\b|\bDEC\b|\bTOD\b|\bAIF\b|\bPOA\b|\bINDIVIDUALLY\b|\bSUCCESSOR\b"
              r"|\bEXEC(UTOR|UTRIX)?\b|\bADMINISTRAT(OR|RIX)\b|\bADM\b|\bPERSONAL REPRESENTATIVE\b"
-             r"|\bATTORNEY IN FACT\b")  # fmt: skip
+             r"|\bATTORNEY[\s-]+IN[\s-]+FACT\b")  # fmt: skip
 
 _OFFICE = re.compile(r"\s*ADMINISTRATOR\b")
 
@@ -221,16 +229,79 @@ def _roles(s: str) -> str:
 
 
 def _fiduciary(s: str) -> str | None:
-    """The capped kind for a party s prints in a fiduciary capacity (_FOR_ESTATE, _FOR_AGENT),
-    or None: no such role, or the party also signs INDIVIDUALLY."""
+    """The capped kind for a party s prints in a fiduciary capacity (_FOR_ESTATE, _FOR_AGENT,
+    NOT INDIVIDUALLY), or None: no such role, or the party also signs INDIVIDUALLY. A closing
+    TOD after a full word is capped too (_MIDDLE_TOD): it may be a middle name, and a name
+    with a full middle name dropped is no surer than one with an extra middle initial."""
     roles = " ".join(m.group(0) for m in _role_spans(s))
+    if _FOR_ESTATE.search(roles):
+        return "estate" if not re.search(r"(?<!NOT )\bINDIVIDUALLY\b", roles) else None
+    if re.search(r"\bNOT INDIVIDUALLY\b", roles):
+        return "trust"  # signs only for someone else
     if re.search(r"\bINDIVIDUALLY\b", roles):
         return None
-    if _FOR_ESTATE.search(roles):
-        return "estate"
-    if _BY_AGENT.search(roles) and not _FOR_AGENT.search(_BY_AGENT.sub(" ", roles)):
-        return None  # 'SMITH JOHN BY AIF': John signs through his agent, and is the party
-    return "trust" if _FOR_AGENT.search(roles) else None
+    if _FOR_AGENT.search(roles) or ("TOD" in roles.split() and _MIDDLE_TOD.search(s)):
+        return "trust"  # an agent; or the principal, when only BY AIF is printed (_principal)
+    return None
+
+
+# A closing TOD right after a given name (QUELLIN JOHN TOD): Tod may be the middle name. After
+# a middle initial (QUELLIN JOHN A TOD) it is read as transfer on death, as hand labels do.
+_MIDDLE_TOD = re.compile(r"\b[A-Z]{2,}\s+TOD\W*$")
+
+
+# What else a name can print beside the principal who signs BY AIF: a capacity of its own
+# ('ZORVAN JOHN AS AGENT BY POA', 'ZORVAN JOHN GUARDIAN BY POA').
+_CAPACITY = frozenset({
+    "AS", "AGENT", "AGT", "GUARDIAN", "GDN", "CONSERVATOR", "ATTORNEY", "ATTY", "BY", "FOR",
+    "NOT", "NOMINEE", "RECEIVER", "CUSTODIAN", "BEHALF", "OF",
+})  # fmt: skip
+
+
+def _principal(s: str, name: str) -> bool:
+    """True when s signs BY AIF (BY POA, BY HIS ATTORNEY IN FACT) and the name read out of it
+    is that one principal, the party itself: no other agent role, no & / AND ; + (a name after
+    one may be the agent's), no capacity word (_CAPACITY) and not two people (_two_people)."""
+    roles = " ".join(m.group(0) for m in _role_spans(s))
+    if not _BY_AGENT.search(roles) or _FOR_AGENT.search(_BY_AGENT.sub(" ", roles)):
+        return False
+    if "TOD" in roles.split() or "NOT INDIVIDUALLY" in roles or SPLIT.search(name):
+        return False
+    words = name.split()
+    return _enough(words) and not set(words) & _CAPACITY and not _two_people(words)
+
+
+def _two_people(words: list[str]) -> bool:
+    """Two people's names run together, as a role read out can leave them ('QUELLIN MARY
+    ZORVAN JOHN BY AIF', 'QUELLIN MARY, ZORVAN JOHN, EXEC'): four words or more (initials,
+    suffixes and particles aside), with two census first names (first_names) and a word
+    between them that is no given name."""
+    plain = [w for w in words if len(w) > 1 and w not in SUFFIX and w not in PARTICLES]
+    if len(plain) < 4:
+        return False
+    fn, given = first_names(), given_names()
+    at = [i for i, w in enumerate(plain) if w in fn]
+    return any(plain[k] not in given for i in at for j in at if j > i for k in range(i + 1, j))
+
+
+# The role words with a second sense: POA (not after BY) is also a property owners'
+# association; EXEC, ADM, ADMINISTRATOR ... and SUCCESSOR open or close offices and firms.
+_TWO_SENSES = re.compile(
+    r"(?<!BY )(?<!BY HIS )(?<!BY HER )(?<!BY ITS )(?<!BY AS )\bPOA\b|\bSUCCESSOR\b|"
+    + _FOR_ESTATE.pattern
+)
+
+
+def _no_given_name(s: str, name: str) -> bool:
+    """True when a role word with a second sense (_TWO_SENSES) is read out of s and the name
+    left holds no census given name (given_names): 'QUELLIN RIDGE POA' (an owners'
+    association), 'ZORVAN TOWNSHIP EXEC', 'EXEC QUELLIN LIMO', 'SUCCESSOR AGENCY TO ...' are
+    offices and firms, not people. There the word is no evidence of a person."""
+    roles = " ".join(m.group(0) for m in _role_spans(s))
+    if not _TWO_SENSES.search(roles):
+        return False
+    given = given_names()
+    return not any(len(w) > 1 and w in given for w in name.split())
 
 
 # Words that name nobody when deciding whether a role sits between two people (_glued).
@@ -295,7 +366,8 @@ MATCH_BUSINESS_WORDS = frozenset({
 _MATCH_BUSINESS = re.compile(
     r"(?<!LIFE )\bREAL\s+ESTATE\b|\bSECRETARY\s+OF\b|\bURBAN\s+DEVELOP|"
     r"\bFREDDIE\s+MAC\b|\bFANNIE\s+MAE\b|\bORDER\s+OF\b|"
-    r"\bSERIES\s+[0-9IVX]+\b.*\bTRUST\b|\bREDI\s*MIX\b|\bREADY\s*MIX\b"
+    r"\bSERIES\s+[0-9IVX]+\b.*\bTRUST\b|\bREDI\s*MIX\b|\bREADY\s*MIX\b|"
+    r"(?:&|\bAND\b)\s*SONS\b"  # ZORVAN MARK & SONS: a firm
 )
 # A closing L P: a limited partnership, or a person's two initials. After a census first name
 # it is the initials (QUELLIN JOHN L P, as orgs.join_spaced_forms keeps 'JOHN L P' a person);
@@ -424,6 +496,13 @@ def first_names() -> frozenset[str]:
     more often a surname (data/surnames_1990.txt: JACKSON, WILLIAMS, TAYLOR): a word that
     tells which end of a name is the given name."""
     return _words("first_names_1990.txt") - _words("surnames_1990.txt")
+
+
+@cache
+def given_names() -> frozenset[str]:
+    """Every first name in the 1990 Census lists (data/first_names_1990.txt), surnames too
+    (JAMES): a word that may be a person's given name."""
+    return _words("first_names_1990.txt")
 
 
 @cache
@@ -575,6 +654,11 @@ def owner_name_variants(raw: str | None, order: Order | None = None) -> list[tup
     ).strip()
     if not name:
         return []
+    cleaned = _clean(raw)
+    if _no_given_name(cleaned, name):  # a role word with no person beside it (_no_given_name)
+        return []
+    if _role_spans(cleaned) and any(_two_people(p.split()) for p in SPLIT.split(name)):
+        return []  # reading the role out would glue two people into one (_two_people)
     if _COMMA_FIRST.match(raw.upper()):
         order = "last_first"  # 'JAMES, DEVONTELL & MARY': the comma closes the surname
     found: list[tuple[str, str]] = []
@@ -592,7 +676,9 @@ def owner_name_variants(raw: str | None, order: Order | None = None) -> list[tup
     one = not SPLIT.search(name) and _enough(name.split())
     if not found and one and _name_key(name) != _name_key(raw):
         found = [(name, "alias")]
-    capped = _fiduciary(_clean(raw))  # signs for someone else: never a plain alias or joint
+    capped = _fiduciary(cleaned)  # signs for someone else: never a plain alias or joint
+    if capped == "trust" and _principal(cleaned, name):
+        capped = None  # 'SMITH JOHN BY AIF': John signs through his agent, and is the party
     if capped:
         found = [(n, capped if kind in ("alias", "joint") else kind) for n, kind in found]
     seen: set[str] = set()
@@ -601,6 +687,8 @@ def owner_name_variants(raw: str | None, order: Order | None = None) -> list[tup
         key = " ".join(sorted(set(n.split())))
         # An estate's deceased is kept even when the cleaned string is the bare name
         # ("JOHN SMITH DECEASED"): the printed string's own key carries the marker.
+        if company_form(n) not in (None, "NA") or _business(n):
+            continue  # a company printed beside people ('ZORVAN MARK LLC BY AIF/QUELLIN MARY')
         if n and (n != plain or kind == "estate") and key not in seen:
             seen.add(key)
             out.append((n, kind))

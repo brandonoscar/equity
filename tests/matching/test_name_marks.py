@@ -17,7 +17,7 @@ CASES = [
     # word, raw string, the reading
     ("HEIR", "ZORVAN JOHN -HEIR", [("ZORVAN JOHN", "estate")]),
     ("DEC", "ZORVAN MARY DEC", [("ZORVAN MARY", "estate")]),
-    ("TOD", "ZORVAN JOHN TOD", [("ZORVAN JOHN", "alias")]),
+    ("TOD", "ZORVAN JOHN A TOD", [("ZORVAN JOHN A", "alias")]),
     ("AIF", "ZORVAN, JOHN W. BY AIF", [("ZORVAN JOHN W", "alias")]),
     ("AIF", "ZORVAN JOHN AIF", [("ZORVAN JOHN", "trust")]),
     ("POA", "ZORVAN JOHN BY HIS POA", [("ZORVAN JOHN", "alias")]),
