@@ -2274,7 +2274,10 @@ WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (ever
     JOIN names n ON n.source_id = owned.src AND n.party_id = owned.pid
     WHERE p.situs_address_id IS NOT NULL
 ), addr_o AS (  -- a JR and a SR at one address are two people: conflicting suffixes never pair
-    SELECT DISTINCT dn.lead_id, oaddr.src, oaddr.pid FROM dn JOIN oaddr USING (lead_id, address_id)
+    -- (one row per debtor address, not per debtor record: a name can have thousands at one)
+    SELECT DISTINCT dn.lead_id, oaddr.src, oaddr.pid
+    FROM (SELECT DISTINCT lead_id, address_id, sfx FROM dn) dn
+    JOIN oaddr USING (lead_id, address_id)
     WHERE dn.sfx IS NULL OR oaddr.sfx IS NULL OR dn.sfx = oaddr.sfx
 ), osfx AS (
     SELECT DISTINCT op.lead_id, name_suffix(n.raw_name) AS sfx
@@ -2290,7 +2293,8 @@ WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (ever
     FROM oaddr JOIN addresses a USING (address_id)
     WHERE a.zip5 IS NOT NULL
 ), zip_o AS (
-    SELECT DISTINCT dn.lead_id, ozip.src, ozip.pid FROM dn JOIN ozip USING (lead_id, zip5)
+    SELECT DISTINCT dn.lead_id, ozip.src, ozip.pid
+    FROM (SELECT DISTINCT lead_id, zip5, sfx FROM dn) dn JOIN ozip USING (lead_id, zip5)
     WHERE dn.sfx IS NULL OR ozip.sfx IS NULL OR dn.sfx = ozip.sfx
 ), zip AS (
     SELECT DISTINCT lead_id FROM zip_o
@@ -2321,6 +2325,9 @@ WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (ever
     SELECT lead_id, list(DISTINCT src || ':' || pid ORDER BY src || ':' || pid)[1:20]
              AS graded_owner_refs
     FROM mo GROUP BY lead_id
+), gparcels AS (
+    SELECT lead_id, list(parcel_uid ORDER BY parcel_uid)[1:20] AS graded_parcels
+    FROM lp GROUP BY lead_id
 ), eq AS (
     SELECT lp.lead_id, count(*) AS owned_parcels,
            count(pe.equity_est) AS equity_known,
@@ -2406,7 +2413,14 @@ SELECT c.lead_id, c.state, c.debtor_name, c.name_key,
        bkname.any_discharge AS same_name_any_discharge,
        gate.gate_eligible, gate.gate_blocks, dead.lead_id IS NOT NULL AS deceased_flag,
        dead.death_date, c.matcher_auto_debtors, c.matcher_rules, c.debtor_refs,
-       c.owner_refs, c.parcel_uids,
+       -- the lists stop at 20: the graded owners and their parcels first, so that what the
+       -- grade rests on is always among them
+       (coalesce(graded.graded_owner_refs, []) || list_filter(c.owner_refs,
+           lambda x: NOT list_contains(coalesce(graded.graded_owner_refs, []), x)))[1:20]
+         AS owner_refs,
+       (coalesce(gparcels.graded_parcels, []) || list_filter(c.parcel_uids,
+           lambda x: NOT list_contains(coalesce(gparcels.graded_parcels, []), x)))[1:20]
+         AS parcel_uids,
        -- every same-name owner in the state, as debtor_owner_candidates sums them (a lead)
        c.parcels AS same_name_parcels, c.parcel_value AS same_name_parcel_value,
        graded.graded_owner_refs
@@ -2418,6 +2432,7 @@ LEFT JOIN bk USING (lead_id) LEFT JOIN bkname USING (lead_id) LEFT JOIN behind U
 LEFT JOIN occ USING (lead_id) LEFT JOIN dopen USING (lead_id)
 LEFT JOIN gate USING (lead_id) LEFT JOIN dead USING (lead_id) LEFT JOIN fits USING (lead_id)
 LEFT JOIN mval USING (lead_id) LEFT JOIN graded USING (lead_id)
+LEFT JOIN gparcels USING (lead_id)
 ORDER BY state, grade, coalesce(equity_behind_lien, net_equity_known) DESC NULLS LAST,
          debt_amount DESC NULLS LAST
 """.replace("__DEBT__", ", ".join(f"'{t}'" for t in DEBT_TYPES))
@@ -2825,27 +2840,56 @@ def _sol_years(config_dir: Path | None = None) -> dict[str, float]:
 JUDGMENTS_BUCKET = 20_000  # A/B leads per judgments chunk: New York's at once ran out of memory
 
 
+_LEAD_RECORDS_SQL = """
+CREATE OR REPLACE TEMP TABLE _lead_names AS
+SELECT s.state, n.name_key, n.source_id AS src, n.party_id AS pid
+FROM names n JOIN sources s USING (source_id)
+JOIN (__NAMES__) k ON k.name_key = n.name_key AND k.state = s.state
+WHERE n.name_flag IS NULL;
+CREATE OR REPLACE TEMP TABLE _lead_owners AS
+SELECT * FROM _lead_names l WHERE EXISTS (
+    SELECT 1 FROM owners o WHERE o.source_id = l.src AND o.party_id = l.pid);
+CREATE OR REPLACE TEMP TABLE _lead_debtors AS
+SELECT DISTINCT l.* FROM _lead_names l
+JOIN instrument_parties ip ON ip.source_id = l.src AND ip.party_id = l.pid
+JOIN instruments i ON i.source_id = ip.source_id AND i.instrument_uid = ip.instrument_uid
+WHERE i.doc_type IN (__DEBT__) AND ip.role IN ('debtor', 'borrower', 'grantor')
+  AND l.src NOT IN (SELECT source_id FROM restricted_sources);
+DROP TABLE _lead_names"""
+
+
 def _lead_records(con: duckdb.DuckDBPyConnection, names: str) -> None:
     """Every debtor and owner record behind each name and state in `names`, by the rules of
     v_debtor_owner_candidates, in _lead_debtors and _lead_owners: its lists of refs stop at 20,
     and an owner of 25 lots is often 25 owner records."""
     debt = ", ".join(f"'{t}'" for t in DEBT_TYPES)
-    con.execute(f"""
-        CREATE OR REPLACE TEMP TABLE _lead_names AS
-        SELECT s.state, n.name_key, n.source_id AS src, n.party_id AS pid
-        FROM names n JOIN sources s USING (source_id)
-        JOIN ({names}) k ON k.name_key = n.name_key AND k.state = s.state
-        WHERE n.name_flag IS NULL;
-        CREATE OR REPLACE TEMP TABLE _lead_owners AS
-        SELECT * FROM _lead_names l WHERE EXISTS (
-            SELECT 1 FROM owners o WHERE o.source_id = l.src AND o.party_id = l.pid);
-        CREATE OR REPLACE TEMP TABLE _lead_debtors AS
-        SELECT DISTINCT l.* FROM _lead_names l
-        JOIN instrument_parties ip ON ip.source_id = l.src AND ip.party_id = l.pid
-        JOIN instruments i ON i.source_id = ip.source_id AND i.instrument_uid = ip.instrument_uid
-        WHERE i.doc_type IN ({debt}) AND ip.role IN ('debtor', 'borrower', 'grantor')
-          AND l.src NOT IN (SELECT source_id FROM restricted_sources);
-        DROP TABLE _lead_names""")  # noqa: S608
+    con.execute(_LEAD_RECORDS_SQL.replace("__NAMES__", names).replace("__DEBT__", debt))
+
+
+def _build_stamp(con: duckdb.DuckDBPyConnection, *rules: str) -> str:
+    """What a stored table's chunks are built from: the rules (SQL and settings) and the state
+    of everything loaded. A half-finished build of another stamp is started over."""
+    state = [con.execute(sql).fetchall() for sql in (
+        "SELECT source_id, version, indexed_at::VARCHAR FROM sources ORDER BY 1",
+        "SELECT source_id, version, loaded_at::VARCHAR FROM supplement_runs ORDER BY 1",
+        "SELECT state, version, indexed_at::VARCHAR FROM matcher_runs ORDER BY 1",
+        "SELECT source_id FROM restricted_sources ORDER BY 1")]  # fmt: skip
+    text = json.dumps([rules, _LEAD_RECORDS_SQL, state], default=str)
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def _resumable(con: duckdb.DuckDBPyConnection, table: str, stamp: str) -> bool:
+    """Whether an unfinished build of `table` (_<table>_new, _<table>_done) has this stamp."""
+    have = {str(r[0]): r[1] for r in con.execute(
+        "SELECT table_name, comment FROM duckdb_tables()").fetchall()}  # fmt: skip
+    return f"_{table}_new" in have and have.get(f"_{table}_done") == stamp
+
+
+def _start_over(con: duckdb.DuckDBPyConnection, table: str, stamp: str) -> None:
+    con.execute(f"DROP TABLE IF EXISTS _{table}_new")
+    con.execute(f"CREATE OR REPLACE TABLE _{table}_done (state VARCHAR, bucket INTEGER, "
+                "buckets INTEGER)")  # fmt: skip
+    con.execute(f"COMMENT ON TABLE _{table}_done IS '{stamp}'")
 
 
 def store_judgments(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None,
@@ -2870,14 +2914,12 @@ def store_judgments(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None,
     sql = "SELECT state, count(*) FROM leads WHERE grade IN ('A', 'B') GROUP BY state"
     counts = {str(st): int(n) for st, n in con.execute(sql).fetchall()}
     chunks = [(st, max(1, -(-counts[st] // JUDGMENTS_BUCKET))) for st in sorted(counts)]
-    have = {str(r[0]) for r in con.execute("SELECT table_name FROM duckdb_tables()").fetchall()}
-    if not (resume and {"_judgments_new", "_judgments_done"} <= have):
-        con.execute("DROP TABLE IF EXISTS _judgments_new")
-        con.execute("CREATE OR REPLACE TABLE _judgments_done (state VARCHAR, bucket INTEGER, "
-                    "buckets INTEGER)")  # fmt: skip
-    bankruptcy_facts.begin_coverage(  # its same-name counts are the leads'
-        con, "judgments_ranked", resume and {"_judgments_new", "_judgments_done"} <= have, "leads"
-    )
+    stamp = _build_stamp(con, JUDGMENTS_SQL, str(rows), str(sol))
+    resume = resume and _resumable(con, "judgments", stamp)
+    if not resume:
+        _start_over(con, "judgments", stamp)
+    # its same-name counts are the leads'
+    bankruptcy_facts.begin_coverage(con, "judgments_ranked", resume, "leads")
     done = {(str(s), int(b), int(n)) for s, b, n in con.execute(
         "SELECT state, bucket, buckets FROM _judgments_done").fetchall()}  # fmt: skip
     _lead_records(con, "SELECT DISTINCT name_key, state FROM leads WHERE grade IN ('A', 'B')")
@@ -2945,20 +2987,14 @@ def store_leads(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None,
     chunks = [
         (str(st), max(1, -(-int(n) // LEADS_BUCKET))) for st, n in con.execute(sql).fetchall()
     ]
-    have = {str(r[0]) for r in con.execute("SELECT table_name FROM duckdb_tables()").fetchall()}
-    if "_leads_new" in have:  # a run of an older LEADS_SQL is not resumed: its columns differ
-        none = {"state": "", "buckets": 1, "bucket": 0}
-        want = [str(r[0]) for r in con.execute("DESCRIBE " + LEADS_SQL, none).fetchall()]
-        got = [str(r[0]) for r in con.execute("DESCRIBE _leads_new").fetchall()]
-        resume = resume and want == got
-    if not (resume and {"_leads_new", "_leads_done"} <= have):
-        con.execute("DROP TABLE IF EXISTS _leads_new")
-        con.execute("CREATE OR REPLACE TABLE _leads_done (state VARCHAR, bucket INTEGER, "
-                    "buckets INTEGER)")  # fmt: skip
+    stamp = _build_stamp(con, LEADS_SQL)
+    resume = resume and _resumable(con, "leads", stamp)
+    if not resume:
+        _start_over(con, "leads", stamp)
     done = {(str(s), int(b), int(n)) for s, b, n in con.execute(
         "SELECT state, bucket, buckets FROM _leads_done").fetchall()}  # fmt: skip
     # how far a same-name count of 0 can be trusted
-    bankruptcy_facts.begin_coverage(con, "leads", resume and {"_leads_new", "_leads_done"} <= have)
+    bankruptcy_facts.begin_coverage(con, "leads", resume)
     bankruptcy_facts.same_name_counts(con, "SELECT name_key FROM debtor_owner_candidates")
     for state, buckets in chunks:
         for bucket in range(buckets):
@@ -2982,7 +3018,9 @@ def store_leads(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None,
     con.execute("CREATE TABLE leads AS SELECT * FROM _leads_new ORDER BY lead_id")
     con.execute("DROP TABLE _leads_new")
     bankruptcy_facts.finish_coverage(con, "leads")
-    for table in ("_leads_done", "_lead_debtors", "_lead_owners"):
+    # a half-built judgments table was read from the leads just replaced
+    for table in ("_leads_done", "_lead_debtors", "_lead_owners", "_judgments_new",
+                  "_judgments_done"):  # fmt: skip
         con.execute(f"DROP TABLE IF EXISTS {table}")
     con.execute("CHECKPOINT")
 

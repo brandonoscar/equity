@@ -140,12 +140,17 @@ WITH j AS (
                                    AND text NOT ILIKE '%denied%') AS vacated_on
     FROM docket_entries WHERE source_id IN (SELECT source_id FROM _cj_src) GROUP BY ALL
 ), pl AS (  -- a federal court no district is given for: the one state its debtors' addresses give
+    -- (a defendant only where the case names no debtor, as _cj_parties reads the sides)
     SELECT cp.source_id, cp.case_uid, min(a.state) AS state
-    FROM cases c JOIN _cj_courts fc ON fc.court_id = c.court_id AND fc.state IS NULL
-    JOIN case_parties cp ON cp.source_id = c.source_id AND cp.case_uid = c.case_uid
+    FROM cases c JOIN sources cs ON cs.source_id = c.source_id AND cs.state = 'US'
+    LEFT JOIN _cj_courts fc ON fc.court_id = c.court_id
+    JOIN (SELECT *, bool_or(role = 'debtor') OVER (PARTITION BY source_id, case_uid) AS has_debtor
+          FROM case_parties WHERE source_id IN (SELECT source_id FROM _cj_src)) cp
+      ON cp.source_id = c.source_id AND cp.case_uid = c.case_uid
     JOIN names n ON n.source_id = cp.source_id AND n.party_id = cp.party_id
     JOIN addresses a ON a.address_id = n.address_id
-    WHERE cp.role IN ('debtor', 'defendant') AND a.state IN (SELECT state FROM _cj_fips)
+    WHERE fc.state IS NULL AND a.state IN (SELECT state FROM _cj_fips)
+      AND (cp.role = 'debtor' OR (cp.role = 'defendant' AND NOT cp.has_debtor))
       AND c.source_id IN (SELECT source_id FROM _cj_src)
     GROUP BY ALL HAVING count(DISTINCT a.state) = 1
 )
@@ -391,6 +396,7 @@ LEFT JOIN senior s ON s.source_id = r.source_id AND s.case_uid = r.case_uid
                   AND s.parcel_uid = r.parcel_uid
 LEFT JOIN pv ON pv.parcel_uid = r.parcel_uid
 LEFT JOIN nf ON nf.name_key = r.name_key AND nf.state = cj.state
+            AND cj.state <> 'US'  -- no state is known: not the records of every federal source
 LEFT JOIN bk ON bk.name_key = r.name_key AND bk.state = cj.state
 LEFT JOIN _j_sol sol ON sol.state = cj.state
 ORDER BY r.source_id, r.case_uid, r.party_id, r.parcel_uid
