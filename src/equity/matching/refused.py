@@ -11,7 +11,8 @@ each in `refused_debtors` with the reason, so nothing goes missing silently:
                 party the source calls a person is never refused by this rule.
   own_creditor  the debtor has the same name words as a creditor of the same debt (a recorded
                 document's creditor, or the holder of the judgment, else its case's creditor; two
-                words or more)
+                words or more). A father is not his son (JR on one side only), nor a person the
+                company of the same name (TESTOWNER ECHO & CO)
 
 Only that party's row goes: the debt's other debtors stay and match as before. A real judgment
 against a public body goes too: owner's ruling, 2026-12-28 ("Yes, keep them out"). Each one is
@@ -28,7 +29,8 @@ GOVERNMENT = (
     r"^(THE )?UNITED STATES( OF AMERICA)?( THE| ET AL)?($|[,.;:(])|"
     r"^(THE )?UNITED STATES (DEPARTMENT|DEPT|GOVERNMENT|TREASURY|POSTAL SERVICE|ARMY|NAVY|"
     r"AIR FORCE|COAST GUARD|MARSHALS?|FOREST SERVICE|GENERAL SERVICES|VETERANS|"
-    r"ENVIRONMENTAL PROTECTION|TRUSTEE|ATTORNEY)\b"
+    r"ENVIRONMENTAL PROTECTION|TRUSTEE|ATTORNEY)\b|"
+    r"^(THE )?CITY AND COUNTY OF |^U\.? ?S\.? ?A\.?$|^IRS$"
 )
 # An office named anywhere in the string, unless someone is named before it: "TESTOWNER ALPHA AND
 # UNITED STATES OF AMERICA (INTERNAL REVENUE SERVICE)" is an owner and a junior lienholder.
@@ -40,15 +42,25 @@ JOINED = (
     r"(\bAND\b|&|;|\bA/?K/?A\b).*"
     r"(\bUNITED STATES\b|\bINTERNAL REVENUE\b|\bDEPARTMENT OF REVENUE\b|\bTREASURER\b)"
 )
+# The same with a comma or a slash, where what comes first is not itself a public body:
+# "DEPARTMENT OF THE TREASURY, INTERNAL REVENUE SERVICE" is one name.
+PUBLIC_WORD = r"\b(DEPARTMENT|DEPT|UNITED STATES|TREASURY|COUNTY|CITY|STATE|COMMONWEALTH|TOWN)\b"
 # CORPORATION is not here: cities print "A MUNICIPAL CORPORATION". A public guardian is named for
 # the person who owes.
 PRIVATE = (
     r"\b(LLC|L\.? ?L\.? ?C|INC|INCORPORATED|LTD|LIMITED|L\.? ?P|LLP|PARTNERSHIP|"
     r"PARTNERS|CORP|COMPANY|ENTERPRISES|"
     r"CHURCH|MINISTRY|MINISTRIES|WORSHIP|CONDOMINIUMS?|CONDO|HOMEOWNERS|OWNERS|"
-    r"ASSOCIATION|ASSOC|ASSN|HOA|APARTMENTS|FOUNDATION|CREDIT UNION|ACADEMY|GUARDIAN)\b|"
+    r"ASSOCIATION|ASSOC|ASSN|HOA|APARTMENTS?|FOUNDATION|CREDIT UNION|ACADEMY|GUARDIAN|"
+    r"REALTY|TRUST|HOLDINGS|PROPERTIES|INVESTMENTS|PLAZA|TOWNHOMES|TOWNHOUSES|TEMPLE|"
+    r"TABERNACLE)\b|"
     r"\bSTATE OF (THE ARTS?|MIND)\b|"
     r"\bCITY OF (HOPE|LIGHT|LIFE|LOVE|JOY|FAITH|GOD|REFUGE|DREAMS|ANGELS?)\b"
+)
+# Words that make a creditor of a person's name a company; name_key drops some of them.
+COMPANY = (
+    r"\b(CO|COMPANY|INC|INCORPORATED|LLC|L\.L\.C|CORP|CORPORATION|LTD|LIMITED|LP|LLP|PLLC|PC|"
+    r"ASSOCIATES|ENTERPRISES|BANK|TRUST)\b"
 )
 # A name after "c/o" is only where the mail goes.
 CARE_OF = r"(\s+C\s?/\s?[O0]\s|\s+%\s?).*$"
@@ -57,9 +69,14 @@ CARE_OF = r"(\s+C\s?/\s?[O0]\s|\s+%\s?).*$"
 def is_public(name: str) -> str:
     """SQL: whether the printed name in the SQL expression `name` is a public body's."""
     owner = f"upper(trim(regexp_replace({name}, '{CARE_OF}', '', 'i')))"
+    first = f"trim(split_part(replace({owner}, '/', ','), ',', 1))"
+    someone_first = (
+        f"(regexp_matches({owner}, '[,/]') AND contains({first}, ' ')"
+        f" AND NOT regexp_matches({first}, '{OFFICE}|{PUBLIC_WORD}'))"
+    )
     return (
         f"(regexp_matches({owner}, '{GOVERNMENT}') OR regexp_matches({owner}, '{OFFICE}')"
-        f" AND NOT regexp_matches({owner}, '{JOINED}'))"
+        f" AND NOT regexp_matches({owner}, '{JOINED}') AND NOT {someone_first})"
         f" AND NOT regexp_matches({owner}, '{PRIVATE}')"
     )
 
@@ -111,7 +128,9 @@ def refuse(con: duckdb.DuckDBPyConnection) -> None:
             SELECT DISTINCT d.instrument_uid, d.party_id
             FROM debtors d JOIN ({_creditors(tables)}) c ON c.uid = d.instrument_uid
             WHERE name_words(d.name_key) >= 2 AND name_key(c.raw_name) = d.name_key
-              AND NOT suffix_conflict(suffix_key(c.raw_name), d.suffix_key)
+              AND suffix_key(c.raw_name) = d.suffix_key
+              AND NOT (d.party_kind IS NOT DISTINCT FROM 'person'
+                       AND regexp_matches(upper(c.raw_name), '{COMPANY}'))
         ), named AS (
             SELECT DISTINCT d.instrument_uid, d.party_id, d.source_id, d.raw_name,
                    d.party_kind IS DISTINCT FROM 'person'

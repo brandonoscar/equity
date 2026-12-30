@@ -13,6 +13,7 @@ from equity.matching import refused, resolve
 from tests.test_entities import _write
 
 BILLS = "ky.jefferson.tax_sale_bills"
+READ = "ky.jefferson.delinquent_tax_bills"  # the same PDF, its district digits already dropped
 
 
 @pytest.mark.parametrize(
@@ -42,6 +43,15 @@ BILLS = "ky.jefferson.tax_sale_bills"
         ("CITY OF TESTVILLE C/O TESTOWNER CITY MANAGEMENT INC", True),
         ("VILLAGE OF TESTVILLE L P", False),
         ("VILLAGE OF TESTVILLE PARTNERSHIP", False),
+        ("VILLAGE OF TESTVILLE REALTY TRUST", False),
+        ("VILLAGE OF TESTVILLE APARTMENT HOLDINGS", False),
+        ("TESTOWNER BRAVO / INTERNAL REVENUE SERVICE", False),
+        ("TESTOWNER BRAVO, INTERNAL REVENUE SERVICE", False),
+        ("DEPARTMENT OF THE TREASURY, INTERNAL REVENUE SERVICE", True),
+        ("UNITED STATES OF AMERICA, INTERNAL REVENUE SERVICE", True),
+        ("CITY AND COUNTY OF TESTVILLE", True),
+        ("U.S.A.", True),
+        ("IRS", True),
     ],
 )
 def test_a_public_body_is_told_from_a_private_name(name: str, public: bool) -> None:
@@ -123,7 +133,20 @@ def test_a_louisville_tax_sale_bill_reaches_its_parcel(tmp_path: Path) -> None:
 
 def test_kentucky_reads_the_parcel_a_lien_names() -> None:
     assert resolve.STATES["KY"]["parcel_on_lien"] is True
-    assert BILLS in resolve.STATES["KY"]["debtors"]  # type: ignore[operator]
+    # One of the two lists read from the Clerk's PDF, or each bill is counted twice.
+    assert {BILLS, READ} & set(resolve.STATES["KY"]["debtors"]) == {READ}
+
+
+def test_a_relative_or_a_namesake_company_is_not_the_creditor(tmp_path: Path) -> None:
+    con = _run(tmp_path, "zz.liens", {
+        "father": [("debtor", "TESTOWNER DELTA", "person"),
+                   ("creditor", "TESTOWNER DELTA JR", "person")],
+        "firm": [("debtor", "TESTOWNER ECHO", "person"),
+                 ("creditor", "TESTOWNER ECHO & CO", "org")],
+        "same": [("debtor", "TESTOWNER GOLF JR", "person"),
+                 ("creditor", "TESTOWNER GOLF JR", "person")],
+    }, {})  # fmt: skip
+    assert con.execute("SELECT instrument_uid FROM refused_debtors").fetchall() == [("same",)]
 
 
 def test_a_plaintiff_who_lost_and_owes_the_judgment_stays_a_debtor() -> None:

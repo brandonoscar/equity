@@ -220,17 +220,21 @@ class FakeStore:
         return self.files[key].encode()
 
 
-def _stored(parts: int, beside: int = 0, finished: bool = False) -> FakeStore:
+def _stored(
+    parts: int, beside: int = 0, finished: bool = False, old_counts: bool = False
+) -> FakeStore:
     """An index planned in four parts: `parts` markers named by the state file, `beside` stored
     beside it by a push that was stopped before the state."""
     plan = json.dumps([{"day": str(n)} for n in range(4)])
     marker = json.dumps({"counts": {"instrument": 1}})
     state = {"_plan.json": plan, **{f"_parts/{n:05d}.json": marker for n in range(parts)}}
+    if finished:
+        state["_counts.json"] = "{}"
     files = {"zz.a.recorder_index/_state.json": json.dumps(state)}
     for n in range(parts + beside):
         files[f"zz.a.recorder_index/_parts/{n:05d}.json"] = marker
         files[f"zz.a.recorder_index/instrument/{n:05d}.parquet"] = "x"
-    if finished:
+    if finished or old_counts:
         files["zz.a.recorder_index/_counts.json"] = "{}"
     return FakeStore(files)
 
@@ -239,9 +243,10 @@ def _stored(parts: int, beside: int = 0, finished: bool = False) -> FakeStore:
     (_stored(2), False, "load unfinished (2 of 4 parts stored)"),
     # Markers a stopped push left beside the state count too.
     (_stored(2, beside=1), False, "load unfinished (3 of 4 parts stored)"),
-    # _counts.json calls a build finished, whatever the state file still says: Forsyth NC and
-    # Whatcom WA were finished on Dec 23-24 and read as unfinished on Dec 28.
+    (_stored(2, beside=2), True, "finished"),
     (_stored(3, finished=True), True, "finished"),
+    # A build opened again leaves the last one's _counts.json lying beside the new state.
+    (_stored(2, old_counts=True), False, "load unfinished (2 of 4 parts stored)"),
     (FakeStore({}), False, "not stored"),
     (FakeStore({"zz.a.recorder_index/instrument_year/00000.parquet": "x"}), False,
      "dated by year only (instrument_year), which the match does not read"),
@@ -271,6 +276,7 @@ def test_promote_moves_the_registered_lists(tmp_path: Path) -> None:
     waiting.write_text(
         "# head\nruns:\n  ZZ:\n    zz.a.tax_sale: [TAX_LIEN_STATE]  # 3 debts\n"
         "    zz.b.tax_sale: [TAX_LIEN_STATE]  # 4 debts\n"
+        "    zz.c.tax_sale: [TAX_LIEN_STATE]  # 6 debts\n"
         "  YY:\n    yy.a.tax_sale: [TAX_LIEN_STATE]  # 5 debts\n"
     )
     folder = tmp_path / "debtors"
@@ -279,9 +285,10 @@ def test_promote_moves_the_registered_lists(tmp_path: Path) -> None:
         "sources:\n  zz.old.tax_sale: all\n"
         + w.BEGIN + "\n  zz.b.recorder_index: [JUDGMENT_LIEN]\n" + w.END + "\n"
     )  # fmt: skip
-    kinds = {"zz.a.tax_sale": "tax_lien", "yy.a.tax_sale": "tax_lien"}
-    assert w.promote(waiting, folder, kinds) == (
-        ["zz.a.tax_sale", "yy.a.tax_sale"], ["zz.b.tax_sale"])  # fmt: skip
+    kinds = {"zz.a.tax_sale": "tax_lien", "zz.c.tax_sale": "tax_lien", "yy.a.tax_sale": "tax_lien"}
+    read = {"ZZ": ["zz.c.tax_sale"]}  # the run's own code names this one by now
+    assert w.promote(waiting, folder, kinds, read) == (
+        ["zz.a.tax_sale", "zz.c.tax_sale", "yy.a.tax_sale"], ["zz.b.tax_sale"])  # fmt: skip
     text = (folder / "ZZ.yaml").read_text()
     assert yaml.safe_load(text)["sources"] == {
         "zz.old.tax_sale": "all",
@@ -295,4 +302,4 @@ def test_promote_moves_the_registered_lists(tmp_path: Path) -> None:
     assert yaml.safe_load(waiting.read_text()) == {
         "runs": {"ZZ": {"zz.b.tax_sale": ["TAX_LIEN_STATE"]}}
     }
-    assert w.promote(waiting, folder, kinds) == ([], ["zz.b.tax_sale"])
+    assert w.promote(waiting, folder, kinds, read) == ([], ["zz.b.tax_sale"])

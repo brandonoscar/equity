@@ -2,4 +2,3 @@
 # address, and the date the source was last read.
 sources:
   - nv.churchill.parcels  # 13,848 owners, mailing 100%, read 2026-12-24
-  - nv.lander.assessor_roll  # 7,925 owners, mailing 93%, read 2026-12-23

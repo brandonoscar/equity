@@ -1203,21 +1203,8 @@ sources:
       company_with_person: 0
       sample_parts: 15
     out: 0 of 3 debt records name a debtor
-  oh.hamilton.recorder_index:
-    measured_on: '2026-12-28'
-    sample:
-      records: 4884
-      debt_types: {TAX_LIEN_FEDERAL: 29}
-      debts: 29
-      with_debtor: 29
-      three_plus_debtors: 0
-      debtor: {parties: 29, government: 0, companies: 7, doubled: 0}
-      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
-      company_debtor_records: 7
-      company_with_person: 0
-      sample_parts: 15
-    run: OH
-    types: [TAX_LIEN_FEDERAL]
+  oh.hamilton.recorder_index: {hold: 'paused in config/paused_sources.yaml: robots.txt closes the site
+      to us'}
   oh.lucas.recorder_index: {out: load unfinished (3651 of 3652 parts stored), measured_on: '2026-12-28'}
   oh.meigs.recorder_index:
     measured_on: '2026-12-28'

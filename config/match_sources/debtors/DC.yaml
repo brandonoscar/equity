@@ -1,7 +1,0 @@
-# Tax debt lists added to DC on 2026-12-28: stored, registered on main, given a debt kind in
-# config/debt_kinds.yaml, and read by no run before. Each is limited to its debt document type
-# (TAX_LIEN_STATE, or EXECUTION for a sheriff's sale), so a release or court order in the same
-# list is never read as a debt. Counts are the stored records of that type; "named" is how many
-# name a debtor, "parcel" how many are tied to a parcel id. See docs/tax_debt_lists.md.
-sources:
-  dc.otr.tax_lien_sale: [TAX_LIEN_STATE]  # 1,313 debts, named 1,313, parcel 1,313

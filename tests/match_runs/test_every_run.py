@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import os
 import pickle
+import subprocess
+import sys
 import tempfile
 import time
 from collections.abc import Callable
@@ -58,10 +60,21 @@ def problems(planted: dict[str, Any], got: dict[str, dict[str, Any]]) -> list[st
     return bad
 
 
+def _dead(lock: Path) -> bool:
+    """Whether the worker that wrote its pid in the lock file is gone."""
+    try:
+        os.kill(int(lock.read_text()), 0)
+    except ProcessLookupError:
+        return True
+    except (OSError, ValueError):  # gone meanwhile, not written yet, or another user's
+        return False
+    return False
+
+
 class Shared:
     """Each run's result, worked out once for all of pytest's workers: a fixture alone would match
     all 85 runs again in every worker. The first worker to ask for a run takes its lock file; the
-    others read what it wrote."""
+    others read what it wrote. A lock whose worker has died is taken over."""
 
     def __init__(self, folder: Path, work: Callable[[str], dict[str, Any]]) -> None:
         folder.mkdir(exist_ok=True)
@@ -72,8 +85,12 @@ class Shared:
         end = time.monotonic() + 300
         while not done.exists():
             try:
-                os.close(os.open(lock, os.O_CREAT | os.O_EXCL))
+                with lock.open("x") as fh:
+                    fh.write(str(os.getpid()))
             except FileExistsError:
+                if _dead(lock):
+                    lock.unlink(missing_ok=True)
+                    continue
                 if not wait:
                     return None
                 if time.monotonic() > end:
@@ -86,7 +103,7 @@ class Shared:
                     part.write_bytes(pickle.dumps(self.work(run)))
                     part.rename(done)
             finally:
-                lock.unlink()
+                lock.unlink(missing_ok=True)
         found: dict[str, Any] = pickle.loads(done.read_bytes())  # noqa: S301 - written just above
         return found
 
@@ -145,8 +162,12 @@ def test_a_run_is_worked_out_once_and_a_failure_frees_it(tmp_path: Path) -> None
         a.get("ZZ")
     assert a.get("ZZ") == b.get("ZZ") == {"n": 2}
     assert calls == ["ZZ", "ZZ"]
-    (tmp_path / "s" / "YY.lock").touch()  # another worker has it
+    (tmp_path / "s" / "YY.lock").write_text(str(os.getpid()))  # another worker has it
     assert a.get("YY", wait=False) is None
+    gone = subprocess.Popen([sys.executable, "-c", ""])
+    gone.wait()
+    (tmp_path / "s" / "YY.lock").write_text(str(gone.pid))  # one that was killed had it
+    assert a.get("YY", wait=False) == {"n": 3}
 
 
 def test_every_run_is_tested() -> None:

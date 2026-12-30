@@ -15,11 +15,9 @@ county's owner list, else the state's statewide owner list. Texas lists covered 
 |---|---|---|
 | AK | 6 | 2,304 |
 | AL | 5 | 34,187 |
-| DC | 1 | 1,313 |
 | GA | 7 | 5,711 |
 | ID | 1 | 35 |
 | IL-COUNTIES | 4 | 35,804 |
-| KY | 1 | 3,569 |
 | MS-LAUDERDALE | 6 | 12,599 |
 | MT | 1 | 744 |
 | OH-COUNTIES | 14 | 3,770 |
@@ -31,6 +29,10 @@ county's owner list, else the state's statewide owner list. Texas lists covered 
 | VA-COUNTIES | 5 | 24,416 |
 | WI-KENOSHA | 2 | 1,499 |
 | WV | 1 | 105,534 |
+
+Taken out again on 2026-12-30, because the run already read the same debts in another list and each
+would count twice: `ky.jefferson.tax_sale_bills` (the same PDF as `ky.jefferson.delinquent_tax_bills`)
+and `dc.otr.tax_lien_sale` (the same lots as `dc.otr.delinquent_taxes`). That leaves 86 lists.
 
 ## Left out
 
@@ -123,7 +125,8 @@ the matcher unions debtor sources and leaves the owners and the other debtors un
 ## The lists of #376 (2026-12-30, from #426)
 
 #426 chose a run for 111 tax debt lists that #376 registers. 72 of them have been registered on main
-since, so their runs read them now:
+since. Their runs read 71 now; `ut.utah.delinquent_taxes` stays out, because its site is paused
+(`config/paused_sources.yaml`):
 
 | Run | Lists |
 |---|---:|
@@ -136,7 +139,7 @@ since, so their runs read them now:
 | NJ | 37 |
 | NV-COUNTIES | 1 |
 | NY | 6 |
-| UT | 3 |
+| UT | 2 |
 
 The other 39 are **missing on main**: their code and debt kinds come with #376. They wait in
 `config/match_sources/waiting.yaml`, which no run reads. After #376 merges, one command moves them:

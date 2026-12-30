@@ -302,22 +302,24 @@ def _views(con: duckdb.DuckDBPyConnection, folder: Path) -> None:
 
 
 def _load_state(store: Any, source: str) -> tuple[bool, str]:
-    """Whether the match can read the stored index, and why not. _counts.json is what calls a
-    build finished, here as in the matcher's own missing_sources: the state file can name fewer
-    parts than are stored (a push that was stopped before it, equity.lake_sync.stored_state),
-    and a plan can have gained days since the build it finished."""
+    """Whether the match can read the stored index, and why not. The stored state decides, with
+    the markers a stopped push left beside it (equity.lake_sync.stored_state): it is finished
+    when it holds _counts.json, as the matcher's own missing_sources says, or every planned part.
+    The loose _counts.json is not asked: it stays when a build is opened again."""
     from equity.lake_sync import COUNTS, PLAN, stored_state
 
-    files, dirs = store.list_dir(f"{source}/")
+    _, dirs = store.list_dir(f"{source}/")
     if "instrument" not in dirs:
         if "instrument_year" in dirs:
             return False, "dated by year only (instrument_year), which the match does not read"
         return False, "not stored"
-    if COUNTS in files:
-        return True, "finished"
     state = stored_state(store, source).files
+    if COUNTS in state:
+        return True, "finished"
     planned = len(json.loads(state.get(PLAN) or "[]"))
     done = sum(1 for name in state if name.startswith("_parts/"))
+    if planned and done >= planned:
+        return True, "finished"
     return False, f"load unfinished ({done} of {planned} parts stored)"
 
 
@@ -431,10 +433,17 @@ def unwired(
 
 
 def promote(waiting: Path = WAITING, folder: Path = DEBTORS,
-            kinds: Mapping[str, str] | None = None) -> tuple[list[str], list[str]]:  # fmt: skip
+            kinds: Mapping[str, str] | None = None,
+            read: Mapping[str, Iterable[str]] | None = None,
+            ) -> tuple[list[str], list[str]]:  # fmt: skip
     """Move the waiting debt lists that have a debt kind by now (they are registered) into their
-    runs' files. Returns (moved, still waiting)."""
+    runs' files. One the run reads already (`read`: run -> its debtor sources) is only taken off
+    the waiting list: naming it twice stops the matcher. Returns (moved, still waiting)."""
     kinds = debt_kinds() if kinds is None else kinds
+    if read is None:
+        from equity.matching.resolve import STATES
+
+        read = {run: spec.get("debtors") or [] for run, spec in STATES.items()}
     text = waiting.read_text()
     moved: list[str] = []
     left: list[str] = []
@@ -448,7 +457,7 @@ def promote(waiting: Path = WAITING, folder: Path = DEBTORS,
             line = next(ln for ln in text.split("\n") if ln.startswith(f"    {source}: "))
             text = text.replace(line + "\n", "")
             moved.append(source)
-            if path.exists() and source in (yaml.safe_load(path.read_text())["sources"] or {}):
+            if source in set(read.get(run) or ()):
                 continue
             assert types, source
             lines.append(line[2:])

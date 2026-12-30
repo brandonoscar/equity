@@ -3,4 +3,3 @@
 sources:
   ut.summit.delinquent_taxes: [TAX_LIEN_STATE]  # 3089 debts, named 3089
   ut.tooele.delinquent_taxes: [TAX_LIEN_STATE]  # 1326 debts, named 1326
-  ut.utah.delinquent_taxes: [TAX_LIEN_STATE]  # 12591 debts, named 12591

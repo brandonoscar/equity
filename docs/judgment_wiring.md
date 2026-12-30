@@ -39,7 +39,7 @@ is the written list of exceptions.
 
 | Verdict | Indexes |
 |---|---:|
-| Read by a run, for its debt types only | 71 |
+| Read by a run, for its debt types only | 70 |
 | Not stored | 51 |
 | Load unfinished (no `_counts.json` stored) | 65 |
 | Load finished, not sampled yet | 18 |
@@ -47,7 +47,7 @@ is the written list of exceptions.
 | No debt records in the sample (deeds-only indexes) | 32 |
 | No run reads an owner list for the county or the state | 23 |
 | Debt records name no debtor (fewer than half do) | 16 |
-| Held by hand, with the reason (PR 338's traps) | 14 |
+| Held by hand, with the reason (PR 338's traps); Hamilton OH, paused | 15 |
 | Debtor side fails a check (below) | 3 |
 
 The first count called 69 loads unfinished and 71 indexes not stored. Some of that was wrong, because
