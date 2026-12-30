@@ -114,14 +114,16 @@ def test_another_familys_trust_sharing_only_a_first_name_is_not_the_debtors(
     tmp_path: Path,
 ) -> None:
     """A trust named for another family is dropped unless 'the two names share a word'; any
-    word of 3+ letters counts, so a shared first name (MIRA) lets another family's trust
-    through, though the surnames differ."""
+    word of 3+ letters counted, so a shared first name (MIRA) let another family's trust
+    through as a company-mailing link, though the surnames differ. What is left is the
+    name-change rule's review lead from the trust's settlor name (same address, same first
+    name, another surname: a marriage), which that rule asks a person to read."""
     m = _mail(
         tmp_path,
         {"d1": ("MIRA ZORBLE", "4 ELM TEST ST")},
         {"o1": ("MIRA QUIMBY REVOCABLE TRUST", "4 ELM TEST ST")},
     )
-    assert m == {}
+    assert m == {"d1>o1": "person_name_change_address"}
 
 
 def test_another_tenants_company_sharing_only_a_first_name_is_not_the_debtors(
