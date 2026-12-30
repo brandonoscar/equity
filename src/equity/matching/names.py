@@ -42,7 +42,7 @@ from functools import cache
 from pathlib import Path
 from typing import Any
 
-from equity.matching.name_order import Order, surname
+from equity.matching.name_order import PARTICLES, Order, surname
 from equity.matching.orgs import _ORG_WORDS, classify, company_form
 
 TAGS = re.compile(
@@ -104,7 +104,7 @@ def vesting_form(raw: str | None) -> str:
     tag = tenancy_tag(raw)
     if tag:
         return tag
-    name = _clean(raw or "")
+    name = _clean_stored(raw or "")
     if not name:
         return "unknown"
     if _business(name):
@@ -143,6 +143,16 @@ ALIAS = re.compile(
 )
 
 
+def _clean_stored(raw: str) -> str:
+    """The cleaning load time does (ingest's vesting_form), kept as it was: a stored
+    tenancy_form must mean the same thing for every load."""
+    s = TAGS.sub(" ", raw.upper())
+    s = re.sub(r"\bU\s*/\s*[AD](\s*/\s*[AT])?\b", " ", s)  # U/A, U/D, U/D/T (under agreement)
+    s = re.sub(r"\b\d{1,2}[/-]\d{1,2}[/-]\d{2,4}\b", " ", s)  # trust dates
+    s = re.sub(r"[^A-Z0-9&/;+ ]+", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
 def _clean(raw: str) -> str:
     s = TAGS.sub(" ", raw.upper())
     s = re.sub(r"\bU\s*/\s*[ADT](\s*/\s*[ADT]){0,2}\b", " ", s)  # U/A, U/D/T, U/T/A, U/A/D
@@ -159,15 +169,24 @@ def _clean(raw: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
+# A surname then a comma before the first given name: 'JAMES, MARY', 'VAN DYKE, JOHN'.
+_COMMA_FIRST = re.compile(r"^\s*(?:(?:" + "|".join(sorted(PARTICLES)) + r")\s+){0,2}[A-Z'-]+\s*,")
+
+
 def _enough(words: list[str]) -> bool:
     """A person's name needs two different words beside its suffix ('SMITH SMITH' is one)."""
     return len({w for w in words if w not in SUFFIX}) >= 2
 
 
 def _bare(words: list[str]) -> bool:
-    """A first name alone: 'JANE', 'JANE B' or 'B JANE'."""
+    """A first name alone: 'JANE', 'JANE B', or 'B JANE' where JANE is a census first name.
+    An initial and any other word is a full name: 'J ZORVAN' is J. Zorvan."""
     core = [w for w in words if w not in SUFFIX]
-    return len(core) == 1 or (len(core) == 2 and min(len(w) for w in core) == 1)
+    if len(core) == 1:
+        return True
+    if len(core) != 2:
+        return False
+    return len(core[1]) == 1 or (len(core[0]) == 1 and core[1] in first_names())
 
 
 def _words(name: str) -> frozenset[str]:
@@ -184,18 +203,32 @@ def first_names() -> frozenset[str]:
     return _words("first_names_1990.txt") - _words("surnames_1990.txt")
 
 
+@cache
+def common_surnames() -> frozenset[str]:
+    """Census first names that are also among the 300 most common surnames (JAMES, THOMAS,
+    HENRY; data/first_and_surnames_1990.txt): an opening that shows no order by itself."""
+    return _words("first_and_surnames_1990.txt")
+
+
 def _printed_order(words: list[str]) -> Order | None:
     """The order one full name shows by itself: a first name at one end and not the other
     ('JOHN SMITH' first_last, 'SMITH JOHN A' last_first; initials and suffixes aside)."""
     plain = [w for w in words if w not in SUFFIX]
     if len(plain) >= 3 and len(plain[-1]) == 1 and len(plain[-2]) > 1:
         return "last_first"  # SMITH JOHN K: a middle initial closes only a LAST FIRST name
+    if plain and plain[0] in PARTICLES:
+        return "last_first"  # VAN ZORVAN PIETERS: a particle opens a surname, not a given name
     core = [w for w in plain if len(w) > 1]
     if len(core) < 2:
         return None
     fn = first_names()
     a, b = core[0] in fn, core[-1] in fn
-    return "first_last" if a and not b else "last_first" if b and not a else None
+    if b and not a:
+        return "last_first"
+    # FIRST LAST only on strong evidence: a first name opens it that is not also a common
+    # surname. JAMES DEVONTELL is as often the surname JAMES and a given name the census
+    # lists lack; JOHN ZORVAN is John Zorvan.
+    return "first_last" if a and not b and core[0] not in common_surnames() else None
 
 
 def _joint(name: str, order: Order | None = None) -> list[str]:
@@ -247,6 +280,9 @@ def _people(name: str, order: Order | None) -> list[str]:
     """The people a trust's or an estate's cleaned name prints. A slash between two full
     renderings of the same people ('SMITH JOHN & MARY TRUSTEES/JOHN & MARY SMITH REV TRUST')
     parts them; a slash between two first names ('SMITH JOHN/MARY') is an and."""
+    if ";" in name:  # 'X FAMILY TRUST;;;X PAUL J TRUSTEE': each rendering on its own
+        segs = [x.strip() for x in name.split(";") if x.strip()]
+        return list(dict.fromkeys(n for seg in segs for n in _people(seg, order)))
     segs = [x.strip() for x in name.split("/") if x.strip()]
     # a lone word that the other renderings already print is their surname again ('... /
     # TRUSTEES OF THE SMITH FAMILY TRUST' leaves SMITH): it adds nobody
@@ -259,7 +295,10 @@ def _people(name: str, order: Order | None) -> list[str]:
     joint = _joint(name, order)
     if joint:
         return joint
-    one = SPLIT.sub(" ", name).split()
+    parts = [p.split() for p in SPLIT.split(name) if p.strip()]
+    if len(parts) > 1:  # never join several parts into one made-up name
+        return [" ".join(p) for p in parts if _enough(p)]
+    one = parts[0] if parts else []
     return [" ".join(one)] if _enough(one) else []
 
 
@@ -290,6 +329,8 @@ def owner_name_variants(raw: str | None, order: Order | None = None) -> list[tup
     name = _clean(raw)
     if not name or is_company(raw):
         return []
+    if _COMMA_FIRST.match(raw.upper()):
+        order = "last_first"  # 'JAMES, DEVONTELL & MARY': the comma closes the surname
     found: list[tuple[str, str]] = []
     deceased = _estate(raw, order)
     settlors = _trust(name, order)
@@ -324,7 +365,14 @@ def is_company(raw: str) -> bool:
     """_business, also reading the company forms load time misses (orgs.company_form):
     'SMITH L L C', 'SMITH L.L.C.', 'SMITH LTD LIABILITY CO', 'SMITH LLC A TEXAS LLC'. For
     reading stored raw names at match time: a company is never split into people."""
-    return company_form(raw) is not None or _business(_clean(raw))
+    form = company_form(raw)
+    if form == "NA" and not _BANKISH.search(raw.upper()):
+        form = None  # 'ZORVAN DAVID K AND QUEL NA TRUSTEE': NA a co-trustee's given name
+    return form is not None or _business(_clean(raw))
+
+
+# What a national association's name holds beside its N.A.
+_BANKISH = re.compile(r"BANK|BANCORP|NATIONAL|\bASS(?:OCIATIO)?N\b|SAVINGS|\bFSB\b|\bTRUST\s+CO")
 
 
 def debtor_name_variants(raw: str | None, order: Order | None = None) -> list[tuple[str, str]]:
