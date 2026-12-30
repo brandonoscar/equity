@@ -104,3 +104,41 @@ def test_index_profile_says_how_endings_are_linked(lake: Path, tmp_path: Path) -
     assert endings.index(lake, [NEVER])[0].linked == "by parties only"
     assert "by parties only" in endings.render_index(endings.index(lake, [NEVER]))
     assert endings.main(["index", "--lake", str(lake), NEVER]) == 0
+
+
+def _court(lake: Path, src: str, n: int, satisfied: int) -> None:
+    """n judgments, each with its own docketing filing; the first `satisfied` satisfied on the
+    docket (judgment_event), as pa.dauphin and ny.westchester's courts print them. With
+    satisfied=0 it is pa.butler's court: docketings and transcripts, never an ending."""
+    con = duckdb.connect()
+    for t in ("judgment", "judgment_event", "judgment_lien_filing"):
+        (lake / src / t).mkdir(parents=True, exist_ok=True)
+    con.execute(f"""COPY (SELECT 'r' || i AS row_id, '{src}' AS source_id, 'cj' || i AS
+                    judgment_uid, DATE '2018-01-01' + INTERVAL (i) DAY AS entered_on
+                    FROM range({n}) t(i))
+                    TO '{(lake / src / "judgment" / "p.parquet").as_posix()}'
+                    (FORMAT PARQUET)""")  # fmt: skip
+    con.execute(f"""COPY (SELECT 'f' || i AS row_id, '{src}' AS source_id, 'cj' || i AS
+                    judgment_uid, 'court' AS venue, 'docketed' AS filing_kind,
+                    DATE '2018-01-01' + INTERVAL (i) DAY AS filed_on FROM range({n}) t(i))
+                    TO '{(lake / src / "judgment_lien_filing" / "p.parquet").as_posix()}'
+                    (FORMAT PARQUET)""")  # fmt: skip
+    con.execute(f"""COPY (SELECT 'e' || i AS row_id, '{src}' AS source_id, 'cj' || i AS
+                    judgment_uid, 'satisfied' AS event, DATE '2022-01-01' AS event_date,
+                    NULL::DECIMAL(14,2) AS amount FROM range({satisfied}) t(i))
+                    TO '{(lake / src / "judgment_event" / "p.parquet").as_posix()}'
+                    (FORMAT PARQUET)""")  # fmt: skip
+    con.close()
+
+
+def test_court_sources_like_the_pilots(tmp_path: Path) -> None:
+    lake = tmp_path / "lake"
+    _court(lake, "xx.test.court_never", 200, 0)
+    _court(lake, "xx.test.court_ends", 200, 50)
+    got = {m.source_id: m for m in endings.measure(lake, ["xx.test.court_never",
+                                                          "xx.test.court_ends"])}  # fmt: skip
+    never, ends = got["xx.test.court_never"], got["xx.test.court_ends"]
+    assert (never.judgments, never.ended) == (200, 0)
+    assert endings.reading(never, "open") == "payoffs not checked"
+    assert (ends.judgments, ends.ended) == (200, 50)
+    assert endings.reading(ends, "open") == "unpaid"
