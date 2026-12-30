@@ -33,6 +33,40 @@ Verdict per lead: **PASS**, **REJECT** or **CAN'T TELL**, each with the one reco
 it. Unknown is **CAN'T TELL**, never a REJECT. Bar: **24 of 25 pass**. A second agent re-checks
 10 blind.
 
+## County rules applied (from PR 450's rule pages — unapproved research, each cited to statute there)
+
+These refine checks 1, 3 and 5 for the pilot states. Nothing here changes `config/sol.yaml`.
+
+**Pennsylvania (Dauphin, Butler):**
+- Lien attaches only to land recorded in the debtor's name **at the moment the judgment was
+  entered** — after-acquired land is reached only from a later writ of execution or revival. So
+  compare the deed-into-debtor's **recorded** date against `judgment.entered_on`: deed recorded
+  after the judgment, with no later writ/revival → **no-lien-here** on that parcel.
+- The parcel must sit in the county where the judgment is indexed (a Dauphin judgment is no lien
+  in another county until a transcript or writ is filed there).
+- Lien life **5 years** from entry; a revival or a writ while alive extends it. Past 5 years with
+  neither → `lien-stale` (debt may still be good to 20 years; over 20 → presumed paid → CAN'T TELL).
+- **Entireties:** a house held by a married couple is immune from one spouse's judgment. Couple on
+  the deed, judgment against one → **reject the house** (`wrong-party`); marriage not printed → CAN'T TELL.
+- No homestead in PA (nothing to flag).
+- **Butler's court prints no payoffs** (per the rule page) → "debt unpaid" stays **CAN'T TELL** for
+  Butler unless a satisfaction/vacatur is affirmatively on record.
+- A sheriff's deed already to the same creditor, over six months old with no deficiency petition →
+  likely `paid-or-vacated`.
+
+**New York (Westchester):**
+- Lien on docketing in the county, and **after-acquired land is covered** (unlike PA) — a deed
+  after the judgment is fine.
+- A **co-op** is not land → **no-lien-here** (takes a levy on shares).
+- Lien life **10 years** from the judgment-roll filing in the first court (not the Westchester
+  docket date); renewal extends. Over 10 with no renewal → `lien-stale`. Debt presumed paid at 20.
+- **Homestead $204,825 per owing owner** (Westchester top tier) — **flag, never subtract**.
+- Couple on the deed, one spouse owes → that spouse's interest only; **leave the value blank**.
+- **Medical-debt** creditor (hospital, nursing home, doctor) that sued, against the debtor's own
+  home → **reject** (`wrong-party`/ineligible), by who sued.
+- Our clerk index starts **Dec 2016**; an older mortgage may not be in our data → **CAN'T TELL** on
+  seniors rather than assume none.
+
 ## Rejection causes (taxonomy)
 
 - `wrong-party` — the debtor is not the parcel owner (different person/company; name collision).
