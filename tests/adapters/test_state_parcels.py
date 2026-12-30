@@ -1661,6 +1661,13 @@ def test_dashed_parcel_id_equals_the_form_the_debt_list_prints(tmp_path: Path) -
         (18503, "PA", "18503"),
         (876, "NJ", None),  # no New Jersey ZIP starts with 00: a digit is missing, not a zero
         (2351, "VA", None),
+        (2134, "RI", None),  # Boston's ZIP on a Rhode Island address
+        (3901, "NH", None),
+        (5501, "VT", None),
+        (6390, "CT", None),
+        (70301234, "NJ", "07030"),  # ZIP+4 without its dash
+        (185031234, "PA", "18503"),
+        (70301234, "PA", None),
         (1050, "NY", None),
         (7030, None, None),
         (0, "NJ", None),
@@ -1677,6 +1684,29 @@ def test_a_zip_stored_as_a_number_gets_its_zeros_back(
     row = {"L1": "9 TEST ST", "C": "TESTVILLE", "ST": state, "ZIP": number}
     address = adapter_for(cfg)()._address(row)
     assert address is not None and address["zip5"] == zip5
+
+
+def test_joined_owner_lines_are_one_name_and_a_care_of_note_is_cut(tmp_path: Path) -> None:
+    lines = {"join": ["L1", "L2"], "cut": r"(?:^|\s)(?:C/O|ATTN)\b.*"}
+    cfg = load_config(_cfg(tmp_path, fields={"parcel_id": "PIN", "owner1": lines}))
+    adapter = adapter_for(cfg)()
+    assert {"L1", "L2"} <= set(cfg.source_fields) and {"L1", "L2"} <= set(cfg.pii_fields)
+
+    def owner(first: str | None, second: str | None) -> object:
+        return adapter._get({"L1": first, "L2": second}, "owner1")
+
+    assert owner("DOE JANE REVOCABLE   ", "TRUST") == "DOE JANE REVOCABLE TRUST"
+    assert owner("DOE JOHN &", "MARY") == "DOE JOHN & MARY"
+    assert owner("DOE JANE", "C/O ROE BANK") == "DOE JANE"
+    assert owner("DOE JANE", "ESTATE C/O ROE") == "DOE JANE ESTATE"
+    assert owner("DOE JANE", "  ") == "DOE JANE"
+    assert owner("C/O ROE BANK", None) is None
+
+
+def test_a_cut_pattern_that_does_not_compile_is_refused(tmp_path: Path) -> None:
+    owner = {"join": ["L1", "L2"], "cut": "("}
+    with pytest.raises(StateConfigError, match="cut"):
+        load_config(_cfg(tmp_path, fields={"parcel_id": "PIN", "owner1": owner}))
 
 
 def test_zip_number_is_for_the_mailing_zip_only(tmp_path: Path) -> None:

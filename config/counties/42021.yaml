@@ -5,7 +5,11 @@ state: PA
 # parcels with a surface owner, mailing address, situs, and the owner's deed book and page; last
 # edited 2026-12-02. The owner list for pa.cambria.unsold_tax_properties and tax_sale_surplus:
 # all three print the map number the same way once the spaces are out ('14-008.-105.000').
-# Owner names are cut at 30 characters by the county. The layer also holds the last sale (grantor,
+# A name of over 30 characters runs on in the second owner column, so the two are one name; a
+# 'C/O' or 'ATTN' note in them names a mail receiver, not an owner, and is cut. 881 of the 2,757
+# map numbers of unsold_tax_properties are not in this layer: all end in a group below 100 and
+# the layer holds surface owners only, so what they are cannot be told from here. About 60 map
+# numbers are printed twice with different owners; one of them is kept. The layer also holds the last sale (grantor,
 # amount, date) and the recorder's instrument number: not mapped here.
 layer_url: https://services1.arcgis.com/Fw15y9AZK02r2ZNA/ArcGIS/rest/services/GIS_Layers/FeatureServer/8
 order_by: OBJECTID
@@ -15,8 +19,7 @@ min_interval_s: 1.0
 county: {constant: "021"}
 fields:
   parcel_id: MAP_NUMBER
-  owner1: OWNER_NAME_1
-  owner2: OWNER_NAME_2
+  owner1: {join: [OWNER_NAME_1, OWNER_NAME_2], cut: '(?:^|\s)(?:C/O|ATTN|%).*'}
   mail_line1: OWNER_ADDR_1
   mail_line2: OWNER_ADDR_2
   mail_city: OWNER_CITY

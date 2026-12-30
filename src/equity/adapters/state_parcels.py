@@ -11,7 +11,8 @@ Config keys (see config/states/README.md):
   fields: {parcel_id, owner1, owner2, mail_line1, mail_line2, mail_city, mail_state, mail_zip,
            land_value, bldg_value, total_value, assessed_value, tax_year, deed_book, deed_page}
            each value a source field name, {const: value}, {year_of: date field},
-           [key parts] (joined with '-'), {join: [fields]} (non-empty parts, space-joined)
+           [key parts] (joined with '-'), {join: [fields]} (non-empty parts, space-joined;
+           with {cut: pattern} what the pattern matches is taken out, e.g. a care-of note)
            or {first_of: [fields]} (the first non-empty one), or with {beside: [fields]} the
            first whose column in the same place of `beside` is filled too, so a street and a
            city are never taken from two different people's addresses;
@@ -263,9 +264,16 @@ def parse_gap_address(text: str) -> tuple[str, str | None, str | None, str | Non
 _ZIP = re.compile(r"^\s*(\d{5})")
 # The first digits of every ZIP that starts with 0, by state (USPS three-digit prefixes).
 _ZERO_ZIPS: Mapping[str, tuple[str, ...]] = {
-    "CT": ("06",), "MA": ("01", "02", "055"), "ME": ("039", "04"), "NH": ("03",),
-    "NJ": ("07", "08"), "NY": ("005", "06390"), "PR": ("006", "007", "009"), "RI": ("02",),
-    "VI": ("008",), "VT": ("05",),
+    "CT": ("060", "061", "062", "063", "064", "065", "066", "067", "068", "069"),
+    "MA": ("01", "020", "021", "022", "023", "024", "025", "026", "027", "055"),
+    "ME": ("039", "04"),
+    "NH": ("030", "031", "032", "033", "034", "035", "036", "037", "038"),
+    "NJ": ("07", "08"),
+    "NY": ("005", "06390"),
+    "PR": ("006", "007", "009"),
+    "RI": ("028", "029"),
+    "VI": ("008",),
+    "VT": ("050", "051", "052", "053", "054", "056", "057", "058", "059"),
 }  # fmt: skip
 _TRAILING_ZIP = re.compile(r"^(?P<rest>.*?)\s+(?P<zip>\d{5})(?:-\d{4})?\s*$")
 # USPS Publication 28 street suffixes (abbreviation and full word), and what may follow the
@@ -531,6 +539,11 @@ def load_config(path: Path) -> StateConfig:
                 raise StateConfigError(
                     f"{path.name}: {name}: part_of needs a pattern with one group"
                 )
+        if isinstance(spec, dict) and spec.get("cut") is not None:
+            try:
+                re.compile(str(spec["cut"]))
+            except re.error as e:
+                raise StateConfigError(f"{path.name}: {name}: cut is not a pattern: {e}") from e
         if isinstance(spec, dict) and "zip_number" in spec and name != "mail_zip":
             raise StateConfigError(f"{path.name}: {name}: zip_number is for mail_zip")
     if "parcel_id" not in data["fields"]:
@@ -1296,14 +1309,23 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             return "-".join([*groups, rest])
         if isinstance(spec, dict) and "zip_number" in spec:
             digits = _WHOLE.sub(r"\1", _text(attrs.get(str(spec["zip_number"]))) or "")
-            starts = _ZERO_ZIPS.get((_text(self._get(attrs, "mail_state")) or "").upper(), ())
-            padded = digits.zfill(5)
-            return padded if len(digits) < 5 and padded.startswith(starts) else digits
+            if not digits.isdigit() or len(digits) == 5:
+                return digits
+            state = (_text(self._get(attrs, "mail_state")) or "").upper()
+            # Over five digits it is a ZIP+4 without its dash (185031234, or 70301234 for 07030).
+            padded = digits.zfill(5 if len(digits) < 5 else 9)[:5]
+            if state == "CT" and padded == "06390":
+                return None  # Fishers Island, New York
+            known = padded[0] != "0" or padded.startswith(_ZERO_ZIPS.get(state, ()))
+            return padded if known else None
         if isinstance(spec, dict) and "join" in spec:
             # Name parts in separate fields (e.g. [LASTNAME, FIRSTNAME]): the non-empty ones,
             # space-joined; None when all are empty.
             words = [t for f in spec["join"] if (t := _text(attrs.get(str(f))))]
-            return " ".join(words) or None
+            joined = " ".join(words)
+            if spec.get("cut"):
+                joined = re.sub(str(spec["cut"]), "", joined).strip()
+            return joined or None
         if isinstance(spec, dict) and "lines" in spec:
             return "\n".join(t for f in spec["lines"] if (t := _text(attrs.get(str(f))))) or None
         if isinstance(spec, str):

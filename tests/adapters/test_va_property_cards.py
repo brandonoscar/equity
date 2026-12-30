@@ -4,13 +4,14 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import replace
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from typing import Any
 
 import pytest
 
-from equity.adapters.base import FetchRequest
+from equity.adapters.base import Fetched, FetchRequest
 from equity.adapters.http import Response
+from equity.adapters.rows import canonical_json
 from equity.adapters.va_property_cards import (
     PREFIXES,
     PropertyCardError,
@@ -177,6 +178,36 @@ def test_without_cards_the_newest_ticket_names_the_owner() -> None:
     rows = list(adapter.normalize(got))
     assert [r.row["parcel_uid"] for r in rows if r.table == "owner_snapshot"] == ["51181-15-8G"]
     assert [r.row["raw_name"] for r in rows if r.table == "party"] == ["TESTOWNER NEW"]
+
+
+def test_two_accounts_under_one_map_number_keep_both_owners_and_their_years() -> None:
+    surry = {a.source_id: a for a in property_card_adapters()}["va.surry.parcel_owners"]
+    site = TicketSite({
+        "1": [("2025", "TESTOWNER ONE", "15 8G")],
+        "2": [("2026", "TESTOWNER TWO", "15 8G")],
+    })  # fmt: skip
+    adapter = surry(site)  # type: ignore[call-arg]
+    got = adapter.fetch(FetchRequest({"from": "1", "to": "2"}))
+    got = replace(got, retrieved_at=datetime(2026, 12, 28, tzinfo=UTC))
+    rows = [r.row for r in adapter.normalize(got) if r.table == "owner_snapshot"]
+    # The 2025 ticket says who owned it in 2025, not who owns it on the day it was read.
+    assert [r["observed_on"] for r in rows] == [date(2025, 12, 31), date(2026, 12, 28)]
+    assert [r["owner_seq"] for r in rows] == [1, 2]
+
+
+def test_cards_of_one_map_number_that_disagree_give_no_address() -> None:
+    adapter = {a.source_id: a for a in property_card_adapters()}["va.buchanan.property_cards"]()
+    card = {"Map ID": "1HH068001 A", "Name": "TESTOWNER ONE", "Property Address": "10 TEST ST"}
+    other = {**card, "Name": "TESTOWNER TWO", "Property Address": "99 TEST RD"}
+    same = {**other, "Property Address": "10  TEST ST"}
+
+    def addresses(*cards: dict[str, str]) -> list[Any]:
+        got = Fetched("va.buchanan.property_cards", BASE, datetime(2026, 12, 28, tzinfo=UTC), 200,
+                      canonical_json({"cards": list(cards)}), "application/json")  # fmt: skip
+        return [r.row["line1"] for r in adapter.normalize(got) if r.table == "address"]
+
+    assert addresses(card, same) == ["10 TEST ST"]
+    assert addresses(card, other) == []
 
 
 def test_a_search_with_one_match_opens_the_card_without_a_list() -> None:

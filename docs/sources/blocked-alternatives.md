@@ -601,24 +601,6 @@ Not built:
 | SC | Fairfield | the layer has no owner names. |
 | MI, MO, UT, KS, NC, TX | Midland MI delinquent (273) and foreclosures (14), Franklin MO tax sales 2023 and 2024, Sevier UT, McPherson, Harvey and Franklin KS, Burke and Rocky Mount NC, Paris TX | tax-sale layers of a few rows, or years old. |
 
-## Owner lists for the 15 tax debt lists that had none (2026-12-28)
-
-Found and loaded: `pa.cambria.parcels`, `pa.scranton.parcels` and, from the Virginia commissioners'
-"View Property Cards" and treasurers' ticket searches (`equity.adapters.va_property_cards`),
-`va.buchanan.property_cards`, `va.cumberland.property_cards`, `va.sussex.property_cards` and
-`va.surry.parcel_owners`. Not found, or not usable:
-
-| Place | Looked at | Why not |
-|---|---|---|
-| Giles VA | the treasurer's Real Estate Public Inquiry and the property card search | the lookup answers "options are currently unavailable" and the cards HTTP 500 (2026-12-28); a setup like Surry's (accounts to 14,500) would read it once it is back |
-| Lehigh PA | the county's `ATestParcel` layer (135,974 owner points, updated monthly) | the item's licence: "For use in Lehigh County Domains only". A 2024 copy in a county intern's account comes from the same layer and was not used |
-| Wayne PA | the county's `TaxParcels` layer (57,602 parcels with owners) | the GIS Data Terms of Use bar querying its map services from any script, and list only address points and road centerlines as open |
-| Armstrong PA | ArcGIS Online, the county's site | no county layer; `Kiski_Parcels` (2018, a private account) asks for a token. No free assessment search found |
-| Lackawanna PA outside Scranton | `lackawanna_county_pa_parcels` (a vendor's account) | asks for a token. Scranton's own layer covers the city's list |
-| Caroline and Howard MD | opendata.maryland.gov's SDAT files, ArcGIS Online | the state's open data leaves owner names out; the SDAT search site, which has them, forbids automated collection |
-| Tillamook OR | ArcGIS Online, query.co.tillamook.or.us/PSO | only Bay City's 1,823 taxlots, in a student's account; the county's property search needs a browser running its JavaScript |
-| Cumberland TN | `CumberlandCoParcels_0423` (65,395 parcels with owners), the state's assessment site | the layer is in an unnamed person's account with no licence or source; assessment.cot.tn.gov answers 403 |
-
 ## Counties with no debt list, checked 2026-12-28
 
 Built: `sc.florence.delinquent_tax_sale` (717 parcels and 263 mobile homes),
@@ -657,3 +639,21 @@ Built: `sc.florence.delinquent_tax_sale` (717 parcels and 263 mobile homes),
 | Roane TN, Bonner ID, Clark ID | Tax sale pages | No list posted on 2026-12-28 |
 | Oglala Lakota SD | Delinquent tax list | robots.txt bars ClaudeBot and anthropic-ai from the whole site |
 | Brown SD | Notice of delinquency (December 1, 2026) | Only in a newspaper; none linked from the treasurer's page |
+
+## Owner lists for the 15 tax debt lists that had none (2026-12-28)
+
+Found and loaded: `pa.cambria.parcels`, `pa.scranton.parcels` and, from the Virginia commissioners'
+"View Property Cards" and treasurers' ticket searches (`equity.adapters.va_property_cards`),
+`va.buchanan.property_cards`, `va.cumberland.property_cards`, `va.sussex.property_cards` and
+`va.surry.parcel_owners`. Not found, or not usable:
+
+| Place | Looked at | Why not |
+|---|---|---|
+| Giles VA | the treasurer's Real Estate Public Inquiry and the property card search | the lookup answers "options are currently unavailable" and the cards HTTP 500 (2026-12-28); a setup like Surry's (accounts to 14,500) would read it once it is back |
+| Lehigh PA | the county's `ATestParcel` layer (135,974 owner points, updated monthly) | the item's licence: "For use in Lehigh County Domains only". A 2024 copy in a county intern's account comes from the same layer and was not used |
+| Wayne PA | the county's `TaxParcels` layer (57,602 parcels with owners) | the GIS Data Terms of Use bar querying its map services from any script, and list only address points and road centerlines as open |
+| Armstrong PA | ArcGIS Online, the county's site | no county layer; `Kiski_Parcels` (2018, a private account) asks for a token. No free assessment search found |
+| Lackawanna PA outside Scranton | `lackawanna_county_pa_parcels` (a vendor's account) | asks for a token. Scranton's own layer covers the city's list |
+| Caroline and Howard MD | opendata.maryland.gov's SDAT files, ArcGIS Online | the state's open data leaves owner names out; the SDAT search site, which has them, forbids automated collection |
+| Tillamook OR | ArcGIS Online, query.co.tillamook.or.us/PSO | only Bay City's 1,823 taxlots, in a student's account; the county's property search needs a browser running its JavaScript |
+| Cumberland TN | `CumberlandCoParcels_0423` (65,395 parcels with owners), the state's assessment site | the layer is in an unnamed person's account with no licence or source; assessment.cot.tn.gov answers 403 |

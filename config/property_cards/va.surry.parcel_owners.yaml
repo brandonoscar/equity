@@ -3,7 +3,9 @@ county_fips: "51181"   # Surry County
 # The owner on the newest real estate tax ticket of every account of Surry County, VA: the owner
 # list for va.surry.delinquent_taxes, whose map numbers these are. The county's property card
 # search answers HTTP 500 (2026-12-28), so the treasurer's site is read account by account
-# (equity.adapters.va_treasurer.export_owners), about 5 seconds each.
+# (equity.adapters.va_treasurer.export_owners), about 5 seconds each. An account whose newest
+# ticket is over two years old is left out (its parcel was split or merged since); one whose
+# newest ticket is of an earlier year is dated to that year, not to the day it was read.
 url: https://eservices.surrycountyva.gov/applications
 accounts: 9000   # as va.surry.delinquent_taxes: numbers run past 6,500
 terms:

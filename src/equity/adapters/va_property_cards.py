@@ -31,7 +31,7 @@ import html
 import json
 import re
 from collections.abc import Iterator, Mapping
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any, ClassVar
 
@@ -203,9 +203,11 @@ class PropertyCards(Adapter):
             uid = f"{fips}-{pin}"
             ctx = RecordContext(fetched, fips, pin, "parcel", rows)
             yield ctx.source_record()
-            street = next(
-                (s for r in rows if (s := r.get("Property Address", "")).strip("0 ")), None
-            )
+            # One map number can carry cards of unrelated owners: both are printed, so both are
+            # kept, but an address is only the parcel's when its cards agree on it.
+            streets = {" ".join(s.split()) for r in rows
+                       if (s := r.get("Property Address", "")).strip("0 ")}  # fmt: skip
+            street = streets.pop() if len(streets) == 1 else None
             situs = normalized_address(street, None, "VA", None) if street else None
             if situs is not None:
                 yield NormalizedRow("address", situs)
@@ -219,13 +221,15 @@ class PropertyCards(Adapter):
                     continue
                 seen.add(clean(name))
                 nc = classify(name)
+                year = int(r.get("Tax Year") or observed.year)  # a ticket names that year's owner
                 party_id = stable_id(self.source_id, pin, "owner", str(len(seen)), clean(name))
                 yield ctx.fact("party", party_id=party_id, raw_name=name,
                                party_kind=nc.party_kind, org_form=nc.org_form,
                                org_name_norm=nc.org_name_norm, address_id=None)  # fmt: skip
                 yield ctx.fact("owner_snapshot", parcel_uid=uid, owner_seq=len(seen),
                                party_id=party_id, deed_book=None, deed_page=None,
-                               owner_type=None, observed_on=observed)  # fmt: skip
+                               owner_type=None,
+                               observed_on=min(observed, date(year, 12, 31)))  # fmt: skip
 
     def health(self) -> HealthReport:
         client = self._client or session_client(USER_AGENT)
