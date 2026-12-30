@@ -271,7 +271,10 @@ def _leaves_the_rest(adapter: Any, error: Exception) -> bool:
     return not (refused(error) or isinstance(error, machine) or disk or polls)
 
 
-def build(source_id: str, raw_dir: Path = DATA / "raw", lake: Path | None = None) -> dict[str, int]:
+def build(
+    source_id: str, raw_dir: Path = DATA / "raw", lake: Path | None = None,
+    *, first: int | None = None
+) -> dict[str, int]:  # fmt: skip
     """Ingest one source partition by partition. Each partition gets a small scratch DB,
     is exported to its own Parquet part and marked done, so disk stays bounded and an
     interrupted build resumes where it stopped. (First-load semantics: partitions of one
@@ -283,7 +286,9 @@ def build(source_id: str, raw_dir: Path = DATA / "raw", lake: Path | None = None
     fails too, the site is down and the build stops (days left by earlier builds, with finished
     days between them, do not add up, or the days after them would never be reached). A build
     with partitions left ends in PartitionsLeft and writes no _counts.json, so it is never
-    taken for a finished source, and the next build asks for them again."""
+    taken for a finished source, and the next build asks for them again.
+
+    `first`: only the plan's first partitions; the source is not finished then."""
     from equity.adapters.registry import by_source_id
     from equity.extend import resume
     from equity.ingest import partitions, run
@@ -350,7 +355,7 @@ def build(source_id: str, raw_dir: Path = DATA / "raw", lake: Path | None = None
         _drop_db(work_db)
         return None
 
-    for i, params in enumerate(requests):
+    for i, params in enumerate(requests[:first]):
         part = f"{i:05d}"
         marker = done_dir / f"{part}.json"
         if marker.exists():
@@ -374,6 +379,8 @@ def build(source_id: str, raw_dir: Path = DATA / "raw", lake: Path | None = None
     template.unlink(missing_ok=True)
     if left:
         raise PartitionsLeft(f"{source_id}: {left_summary(left)}")
+    if first is not None:
+        return {}
     _note_left(out, [])
     total: dict[str, int] = defaultdict(int)
     for m in done_dir.glob("*.json"):
@@ -386,15 +393,16 @@ def build(source_id: str, raw_dir: Path = DATA / "raw", lake: Path | None = None
     return dict(total)
 
 
-def build_reread(source_id: str) -> None:
+def build_reread(source_id: str, first: int | None = None) -> None:
     """Read the newest finished days a second time, when a refresh asked for it (equity.extend),
-    into the folder beside the lake that its `finish` compares with the stored parts."""
+    into the folder beside the lake that its `finish` compares with the stored parts. `first`:
+    only so many of them (the first one had the most documents)."""
     from equity.extend import reread_folder
 
     aside = reread_folder(LAKE, source_id)
     if (aside / "_plan.json").exists() and not (aside / "_counts.json").exists():
         try:
-            build(source_id, aside.parent / "_raw", aside.parent)
+            build(source_id, aside.parent / "_raw", aside.parent, first=first)
         except PartitionsLeft as e:  # `finish` compares the others, and counts these
             print(f"second reading: {e}", file=sys.stderr)
 
@@ -928,7 +936,12 @@ def main(argv: list[str]) -> int:
                   f"replace the stored ones. Run `equity.lake_sync pull-state --only "
                   f"{args.source_id}` first.", file=sys.stderr)  # fmt: skip
             return 3
+        from equity.extend import began
+
+        LAKE.mkdir(parents=True, exist_ok=True)
+        began(LAKE, args.source_id).touch()
         try:
+            build_reread(args.source_id, 1)  # one busy day: does the site still answer with it?
             try:
                 print(json.dumps(build(args.source_id), indent=2, sort_keys=True))
             except PartitionsLeft:  # the site answers, only not for some days

@@ -266,7 +266,7 @@ def test_a_day_the_site_cannot_answer_is_read_at_the_next_run(county: County) ->
     county.clerk.broken = set()
     county.clerk.record(15)
     county.run(date(2026, 1, 17))
-    assert county.plan() == [day(n) for n in (*range(11), 12, 13, 14, 11, 15)]
+    assert county.plan() == [day(n) for n in (*range(11), 12, 13, 14, 15, 11)]
     assert county.documents() == sorted(set(county.clerk.docs) - {f"{day(8)}-late"})
     numbers = [int(k[-10:-5]) for k in county.state() if k.startswith("_parts/")]
     assert sorted(numbers) == list(range(16))

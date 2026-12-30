@@ -199,7 +199,9 @@ def failed_try(src: Path) -> dict[str, Any] | None:
     return rec
 
 
-def record_failure(src: Path, now: datetime, reason: str, detail: str) -> dict[str, Any]:
+def record_failure(
+    src: Path, now: datetime, reason: str, detail: str, tried: list[dict[str, str]] | None = None
+) -> dict[str, Any]:  # fmt: skip
     """Count a refresh that was not accepted. `since` is when this same reason was first seen
     in a row and `same` how often; `tries` counts every failure since the last good build."""
     at = now.astimezone(UTC).isoformat(timespec="seconds")
@@ -208,6 +210,8 @@ def record_failure(src: Path, now: datetime, reason: str, detail: str) -> dict[s
     rec = {"at": at, "reason": reason, "detail": detail, "tries": old.get("tries", 0) + 1,
            "since": old["since"] if again else at,
            "same": old["same"] + 1 if again else 1}  # fmt: skip
+    if tried:  # days asked for in vain: equity.extend asks for the others first
+        rec["tried"] = tried
     write_whole(src / FAILED, json.dumps(rec, sort_keys=True))
     return rec
 
@@ -473,9 +477,13 @@ def finish(source_id: str, lake: Path, now: datetime, rule: Rule) -> dict[str, A
         return None
     reread: dict[str, Any] | None = None
     settled: extend.Settled | None = None
-    if rule.mode == extend.MODE and (settled := extend.settle(src)) is not None:
+    if (
+        rule.mode == extend.MODE
+        and (settled := extend.settle(src, extend.today_in(source_id, now))) is not None
+    ):
         if settled.refused is not None:
-            record_failure(src, now, *settled.refused)
+            if settled.began:  # else it had no turn, and has the first one in the next run
+                record_failure(src, now, *settled.refused, tried=settled.tried)
             (src / BEFORE).unlink(missing_ok=True)  # the source is as it was: nothing to compare
             return None
         reread = extend.compare(src, extend.reread_folder(lake, source_id),
@@ -527,6 +535,8 @@ def finish(source_id: str, lake: Path, now: datetime, rule: Rule) -> dict[str, A
             record["reread"]["not_read"] = reread["not_read"]
     if settled is not None and settled.left:
         record["left"] = settled.left  # source_dates: read only up to the day before these
+        if settled.tried:
+            record["tried"] = settled.tried
     if (src / BEFORE).exists():
         was = json.loads((src / BEFORE).read_text())
         record["previous"] = {"at": was.get("at"), "counts": was["counts"]}
@@ -592,8 +602,8 @@ def carry(
         record["previous"] = {"at": old.get("at"), "counts": old.get("counts", {})}
         if old.get("filled") and old.get("counts") == record["counts"]:
             record["filled"] = old["filled"]
-        if old.get("left"):  # not read then, and not now
-            record["left"] = old["left"]
+        # What was not read then, and is not now.
+        record |= {k: old[k] for k in ("left", "tried") if old.get(k)}
     snaps.mkdir(parents=True, exist_ok=True)
     (snaps / f"{day}.json").write_text(json.dumps(record, indent=1, sort_keys=True))
     (src / REFRESHED).write_text(json.dumps(record, indent=1, sort_keys=True))
