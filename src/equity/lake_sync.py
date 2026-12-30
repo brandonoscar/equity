@@ -480,8 +480,10 @@ def _missing(copy: Copy, stored: Stored) -> list[str]:
             lacks.append(PLAN)
         elif plan == theirs and COUNTS in stored.files and COUNTS not in mine:
             lacks.append(COUNTS)  # finished since: this copy would store it as unfinished
-    # A build made by hand with no regard to storage (no base) has no date, and is finished.
-    if _refreshed_at(stored.files) > _refreshed_at(mine) and (base or COUNTS not in mine):
+    # A build made by hand with no regard to storage (no base) has no date, and is finished. One
+    # that has a date was a refresh once, and an older one than what is stored.
+    if _refreshed_at(stored.files) > _refreshed_at(mine) and (
+            base or COUNTS not in mine or _refreshed_at(mine)):  # fmt: skip
         lacks.append(REFRESHED)
     if base and not stored.markers and COUNTS in stored.files and base["made"] != stored.made:
         lacks.append(COUNTS)
@@ -563,10 +565,12 @@ def _is_whole(src: Path) -> bool:
 def _newer_rebuild(src: Path, copy: Copy, stored: Stored) -> bool:
     """Whether this copy is an accepted rebuild that is not stored yet, refreshed later than what
     storage holds. It is stored as a mirror push would, whatever the command says, so that no day
-    of the old build is left among the new."""
+    of the old build is left among the new. A copy that was never level with storage (no
+    _base.json) may be an old one of a source that was stored longer since: only --mirror lets
+    it replace anything."""
     at = _refreshed_at(copy.files)
-    return (at != copy.base.get("refreshed", "") and at > _refreshed_at(stored.files)
-            and _is_whole(src))  # fmt: skip
+    return (bool(copy.base) and at != copy.base.get("refreshed", "")
+            and at > _refreshed_at(stored.files) and _is_whole(src))  # fmt: skip
 
 
 def _files_missing(src: Path) -> list[str]:
@@ -732,6 +736,8 @@ class _SourcePush:
             elif p.name not in STATE_FILES:
                 size, md5 = top.get(p.name, (-1, ""))
                 self._upload(p, (size, md5) if size >= 0 else None)
+        if whole or changed:
+            self._store_again(folders, None if whole else set(changed))
         if state:
             self._store_state(state, stored.tag)
         if whole:
@@ -814,7 +820,21 @@ class _SourcePush:
                                     for t, n in was.get("counts", {}).items())  # fmt: skip
             if i >= len(plan) or was.get("params", plan[i]) != plan[i] or emptied:
                 gone.append(name)
+        if not whole and (lost := self._only_there(gone, stored, state)):
+            raise BehindError(lost)
         return [part_of(n) for n in gone], stored
+
+    @staticmethod
+    def _only_there(gone: list[str], stored: Stored, state: dict[str, str]) -> list[str]:
+        """Of the stored parts a re-cut plan gives up, those that no finished part here holds
+        under another number: storage has the only copy of them, and keeps it."""
+        plan = _json(state.get(PLAN)) or []
+        made = [(_json(state.get(f"{PARTS}{i:05d}.json")) or {}).get("params")
+                for i in range(len(plan))]  # fmt: skip
+        here = [params for params, was in zip(plan, made, strict=True) if was == params]
+        return [n for n in gone
+                if (was := (_json(stored.markers[n]) or {}).get("params")) is not None
+                and was not in here]  # fmt: skip
 
     @staticmethod
     def _planned(state: dict[str, str]) -> int:
@@ -915,11 +935,31 @@ class _SourcePush:
         self.done.uploaded += 1
         return True
 
+    def _store_again(self, folders: list[Path], only: set[Path] | None) -> None:
+        """Before the state calls this build's parts finished: store again each file of them that
+        another machine's push has written over since this one stored it, so that no part's rows
+        are of two fetches. (Locks, equity.source_lock, keep the other out altogether.)"""
+        for folder in folders:
+            if only is not None and not any(p.parent == folder for p in only):
+                continue
+            there, _ = self.store.list_files(
+                f"{self.src.name}/{folder.relative_to(self.src).as_posix()}/")  # fmt: skip
+            for p in sorted(folder.iterdir()):
+                if not p.is_file() or p.suffix in (".tmp", ".part") or (only and p not in only):
+                    continue
+                size = p.stat().st_size
+                if size <= MAX_BYTES and not _same(p, size, there.get(p.name)):
+                    self._upload(p)
+
     def _store_state(self, state: dict[str, str], tag: str | None) -> None:
         """Store the state last, unless another push stored its own since this one looked."""
         text = _dump(state)
         now = self.store.list_tags(f"{self.src.name}/")[0].get(BUNDLE)
-        if now is not None and tag is not None and now[1] and now[1] != tag:
+        there = now[1] if now else ""
+        if there and tag is not None and not re.fullmatch(r"[0-9a-f]{32}", there):
+            # The tag of a file storage took in several pieces is no MD5: read the file.
+            there = _digest(self.store.download(f"{self.src.name}/{BUNDLE}").decode())
+        if there and tag is not None and there != tag:
             raise BehindError([BUNDLE])
         (self.src / BUNDLE).write_text(text)
         if self._upload_text(BUNDLE, text, now):
@@ -983,7 +1023,10 @@ def _merge(store: Store, src: Path, stored: Stored) -> int:
     base, lacks = copy.base, _missing(copy, stored)
     mine, theirs = _json(_read(src / PLAN)), _json(stored.files.get(PLAN))
     longer = mine is not None and theirs is not None and theirs[: len(mine)] == mine
-    remade = COUNTS in lacks and not stored.markers
+    # Markers from before the fetch ids look the same in both builds. In a copy that was never
+    # level, of an older refresh, they would call its old rows the stored ones.
+    remade = (COUNTS in lacks and not stored.markers) or (
+        REFRESHED in lacks and not base and bool(_local_markers(src)))  # fmt: skip
     other = remade or (PLAN in lacks and not longer)  # another build of it altogether
     if (other and not remade and not _local_markers(src)
             and base.get("plan") != _digest(copy.files.get(PLAN, ""))):  # fmt: skip

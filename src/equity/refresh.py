@@ -296,10 +296,12 @@ def due(
             continue
         src = lake / sid
         built = (src / "_counts.json").exists()
-        if rule.mode != "append" and not built:
-            continue
         last = last_refresh(src)
-        if last is None or now - last >= rule.every or (rule.mode == "append" and not built):
+        # One that was refreshed before and is not finished now: the upload of its new build was
+        # stopped, so storage has part of it. Nothing but a refresh makes it whole again.
+        if rule.mode != "append" and not built and last is None:
+            continue
+        if last is None or now - last >= rule.every or not built:
             if rule.mode != "append" and (rec := failed_try(src)) is not None:
                 if now < retry_at(rec, rule):
                     continue
