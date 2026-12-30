@@ -14,6 +14,12 @@ criteria (the day as both file dates, every other field blank):
                                                         returns (1,000 to 20,000 by county)
     GET Home/CriteriaSearch?criteria_array=[...]        the instruments, one JSON object each
 
+A day whose count or list reaches Max is asked again by document type (inst_type, a quoted list of
+the codes in Lookup/InstrumentTypeLookup), the list halved while its answer is still full, until as
+many instruments are in as the whole day's Count. That is then asked a second time: a Count that
+changed, or that does not pass Max, leaves the day search_capped. Types never stored are not asked
+for: the Count includes them, and the day's search_rows_missing lists them under not_asked.
+
 An instrument gives its number (inst_num, or DuProcess's record id where a county prints 0),
 the filing time, the book and page, the type name, the first grantor (from_party) and the
 first grantee (to_party), the county's parcel id, and
@@ -28,11 +34,12 @@ legal fields and the parcel id are kept as legal description text. The clerk's u
 from __future__ import annotations
 
 import json
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
+from dataclasses import replace
 from datetime import date
 from typing import Any, ClassVar
 
-from equity.adapters.day_index import DayIndexAdapter, DaySearch, SearchRefused
+from equity.adapters.day_index import DayIndexAdapter, DaySearch, SearchRefused, by_type
 from equity.adapters.day_index import platform_adapters as _platform_adapters
 from equity.adapters.recorder_platform import ChallengeError
 
@@ -52,11 +59,13 @@ _FALSE = ("greater_than_page", "q_ne", "q_nw", "q_se", "q_sw", "q_q_ne", "q_q_nw
           "q_q_sw", "q_q_search_type")  # fmt: skip
 
 
-def criteria(day: date) -> str:
+def criteria(day: date, types: Sequence[str] = ()) -> str:
+    """The day's search, of every type or of these type codes (the page's quoted list)."""
     us = day.strftime("%m/%d/%Y")
     c: dict[str, Any] = dict.fromkeys(_BLANK, "")
     c.update(dict.fromkeys(_FALSE, False))
-    c.update(name_direction=True, file_date_start=us, file_date_end=us)
+    c.update(name_direction=True, file_date_start=us, file_date_end=us,
+             inst_type=",".join(f"'{t}'" for t in types))  # fmt: skip
     return json.dumps([c], separators=(",", ":"), sort_keys=True)
 
 
@@ -133,9 +142,9 @@ class DuProcess(DayIndexAdapter):
         short = name[:LOOKUP_NAME_CHARS].rstrip()
         return short if short in cfg.codes or short in cfg.excluded else name
 
-    def _get(self, path: str, day: date) -> Any:
+    def _get(self, path: str, day: date, types: Sequence[str] = ()) -> Any:
         url = self.config.base_url + path
-        params = {"criteria_array": criteria(day), "user_id": ""}
+        params = {"criteria_array": criteria(day, types), "user_id": ""}
         return _json(self.page(url, self.client.get(url, params)))
 
     def login_required(self) -> bool:
@@ -150,18 +159,56 @@ class DuProcess(DayIndexAdapter):
     def search(self, day: date, all_pages: bool = True) -> DaySearch:
         if self.login_required():
             raise ChallengeError(f"{self.source_id}: the county requires a login; not attempted")
-        count = self._get("Home/CriteriaSearchCount", day)
+        total, cap, docs = self._answer(day)
+        whole = DaySearch(total=total, unit="documents", read=len(docs), cap=cap, pages=1,
+                          docs=docs)  # fmt: skip
+        if max(total, len(docs)) < cap or not all_pages:
+            return whole
+
+        def ask(some: Sequence[str]) -> tuple[int, list[dict[str, Any]]]:
+            count, _, got = self._answer(day, some)
+            return max(count, len(got)), got
+
+        if cap < total <= len(docs):  # the list went past Max: nothing is left to ask for
+            return by_type(whole, (), ask, counted=True, together=True)
+        codes, left_out = self.type_codes()
+        found = by_type(whole, codes, ask, counted=True, together=True, not_asked=left_out)
+        again, _ = self._count(day)
+        return found if again == total else replace(found, counted=False, recount=again)
+
+    def _count(self, day: date, types: Sequence[str] = ()) -> tuple[int, int]:
+        """(the site's count, the most one answer holds) of one search."""
+        count = self._get("Home/CriteriaSearchCount", day, types)
         if not isinstance(count, dict) or "Count" not in count:
             raise SearchRefused(f"{self.source_id}: no result count in the answer to {day}")
-        total, cap = int(count["Count"]), int(count["Max"])
-        rows = self._get("Home/CriteriaSearch", day) if total else []
+        return int(count["Count"]), int(count["Max"])
+
+    def _answer(
+        self, day: date, types: Sequence[str] = ()
+    ) -> tuple[int, int, list[dict[str, Any]]]:
+        """(the site's count, the most one answer holds, the documents) of one search."""
+        total, cap = self._count(day, types)
+        rows = self._get("Home/CriteriaSearch", day, types) if total else []
         if not isinstance(rows, list):
             raise SearchRefused(f"{self.source_id}: the answer to {day} is not a list")
         docs = parse_rows(rows)
         for d in docs:
             d["code"] = self.code_key(d["code"])
-        return DaySearch(total=total, unit="documents", read=len(docs), cap=cap, pages=1,
-                         docs=docs)  # fmt: skip
+        return total, cap, docs
+
+    def type_codes(self) -> tuple[list[str], list[str]]:
+        """The codes the search page's type list sends: those to ask for, and those of the types
+        never stored."""
+        url = self.config.base_url + "Lookup/InstrumentTypeLookup"
+        listed = _json(self.page(url, self.client.get(url, {})))
+        if not isinstance(listed, dict) or not listed:
+            raise SearchRefused(f"{self.source_id}: no list of document types")
+        codes: list[str] = []
+        left_out: list[str] = []
+        for name, code in listed.items():
+            never = self.config.is_excluded(self.code_key(_s(name).upper()))
+            (left_out if never else codes).append(str(code))
+        return codes, left_out
 
 
 def duprocess_adapters() -> tuple[type[DayIndexAdapter], ...]:
