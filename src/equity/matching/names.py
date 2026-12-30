@@ -109,11 +109,19 @@ def vesting_form(raw: str | None) -> str:
         return "unknown"
     if _business(name):
         return "company"
-    if _estate(raw or "") is not None:
+    if _STORED_ESTATE.search(re.sub(r"\bLIFE\s+EST(ATE)?\b|\bREAL\s+ESTATE\b", " ", name)):
         return "estate"
-    if _trust(name) is not None:
+    if _STORED_TRUST.search(name):
         return "trust"
     return "unknown"
+
+
+# The marks load time reads, kept as they were when tenancy_form was first stored: words added
+# to ESTATE_MARK and TRUST_MARK for match time (HEIR, a misspelt TRSUT) must not change what a
+# reload stores (the Westchester notices of pendency: 2,145 HEIR names would have moved from
+# 'unknown' to 'estate').
+_STORED_ESTATE = re.compile(r"\b(ESTATE|EST|DECEASED|DECD|DEC'D|HEIRS)\b")
+_STORED_TRUST = re.compile(r"\b(TRUST|TR|TRS|TRUSTEE|TRUSTEES|TTEE|TTEES|TRST)\b")
 
 
 # Words that make a string a trust and are not part of the person's name.
