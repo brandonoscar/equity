@@ -20,6 +20,7 @@ many are shown and how to get the next page. The `coverage` tool lists the sourc
 from __future__ import annotations
 
 import json
+import re
 import sys
 from collections import Counter
 from dataclasses import asdict
@@ -178,17 +179,20 @@ for _t in TOOLS:  # every tool answers in pages
 
 def _limit(name: str, a: dict[str, Any]) -> int:
     default, most = LIMITS[name]
-    asked = int(a.get("limit") or default)
-    if asked < 1:
-        raise ValueError(f"limit must be 1 or more, not {asked}")
-    return min(asked, most)
+    return min(int(a.get("limit") or default), most)
 
 
 def leads(con: Any, a: dict[str, Any]) -> list[dict[str, Any]]:
     conds, params = ["state = ?"], [str(a["state"]).upper()]
-    if a.get("grades"):
-        conds.append(f"grade IN {s._in(str(g) for g in a['grades'])}")
-    for key, sql in (("min_debt", "debt_amount >= ?"), ("min_value", "parcel_value >= ?"),
+    grades = [str(g).upper() for g in a.get("grades") or ()]
+    # 'REJECT': the debtor and the owner are two people (search_index.LEADS_SQL)
+    conds.append(f"upper(grade) IN {s._in(grades)}" if grades else "grade <> 'reject'")
+    if "open_debts" in {str(r[0]) for r in con.execute("DESCRIBE leads").fetchall()}:
+        conds.append("open_debts > 0")  # a paid debt is no lead; an old index lacks the column
+        owed = "open_debt_amount >= ?"
+    else:
+        owed = "debt_amount >= ?"
+    for key, sql in (("min_debt", owed), ("min_value", "parcel_value >= ?"),
                      ("max_parcels", "owned_parcels <= ?")):  # fmt: skip
         if a.get(key) is not None:
             conds.append(sql)
@@ -214,9 +218,50 @@ def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
     return answer(name, a, db)[0]
 
 
+def _bad_args(name: str, a: dict[str, Any]) -> str:
+    """What is wrong with a call's arguments, in words to act on, or "". Without this a wrong
+    argument reads as "nothing found"."""
+    tool = next((t for t in TOOLS if t["name"] == name), None)
+    if tool is None:
+        return f"unknown tool {name!r}"
+    schema = tool["inputSchema"]
+    if gone := [k for k in schema.get("required", []) if a.get(k) in (None, "")]:
+        return f"{name} needs {' and '.join(gone)}"
+    for k, v in a.items():
+        kind = schema["properties"].get(k)
+        if kind is None:
+            return f"{name} has no argument {k!r}; it takes {', '.join(schema['properties'])}"
+        if v is None:
+            continue
+        if kind == _INT and k != "lead_id" and not re.fullmatch(r"0*[1-9][0-9]*(\.0)?", str(v)):
+            return f"{k} must be a whole number of at least 1, not {v!r}"
+        if k == "state" and not re.fullmatch(r"[A-Za-z]{2}", str(v)):
+            return f"state must be a two-letter code such as OH, not {v!r}"
+        if k == "as_of" and not _is_day(str(v)):
+            return f"as_of must be a day written YYYY-MM-DD, not {v!r}"
+        if "enum" in kind and v not in kind["enum"]:
+            return f"{k} is {' or '.join(kind['enum'])}, not {v!r}"
+    return ""
+
+
+def _stripped(a: dict[str, Any]) -> dict[str, Any]:
+    """The arguments without the blanks a pasted id carries at its ends."""
+    return {k: v.strip() if isinstance(v, str) else v for k, v in a.items()}
+
+
+def _is_day(text: str) -> bool:
+    try:
+        return date.fromisoformat(text).isoformat() == text
+    except ValueError:
+        return False
+
+
 def answer(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> tuple[Any, str]:
     """One tool's answer, and what its limit left out, in words: one record more than the limit
     is asked for, and dropped."""
+    a = _stripped(a)
+    if bad := _bad_args(name, a):
+        raise ValueError(bad)
     if name not in LIMITS:
         out = _run(name, a, db)
         full = [f"{k} stops at {n}: there may be more." for k, n in STOPS.get(name, {}).items()
@@ -230,7 +275,10 @@ def answer(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> tuple[Any, st
         return out, ""  # the list of categories
     cut: Any
     if name == "address":
-        cut = {k: v[:limit] for k, v in out.items()}
+        # its own note of a cut is about the one record more asked for here: _more says it
+        said = [n for n in out.get("notes", []) if "cut" not in n]
+        cut = {k: v[:limit] for k, v in out.items() if k != "notes"}
+        cut |= {"notes": said} if said else {}
     elif name == "category":  # its limit is per rule
         seen: Counter[str] = Counter()
         rows = []
@@ -268,6 +316,9 @@ def _run(name: str, a: dict[str, Any], db: Path) -> Any:
             return [asdict(h) | {"ref": h.ref} for h in hits]
         if name == "show":
             ref = str(a["ref"])
+            if ":" not in ref:
+                raise LookupError(f"a ref is written source_id:party_id, as `search` prints it, "
+                                  f"not {ref!r}")  # fmt: skip
             if ":business:" in ref:
                 return s.show_business(con, ref)
             e = s.show(con, ref)
@@ -294,13 +345,17 @@ def _run(name: str, a: dict[str, Any], db: Path) -> Any:
                                ("court_judgment",) if a.get("court_only") else None,
                                bool(a.get("include_satisfied")),
                                bool(a.get("hide_expired")),
-                               collect_grades=a.get("collect_grades") or None,
+                               collect_grades=[str(g).upper() for g in
+                                               a.get("collect_grades") or ()] or None,
                                min_value=a.get("min_value"))  # fmt: skip
         if name == "judgment":
-            from equity.collect import judgment_sheet
+            from equity.collect import judgment_sheet, why_no_sheet
 
             day = date.fromisoformat(a["as_of"]) if a.get("as_of") else None
-            return judgment_sheet(con, str(a["ref"]), day)
+            sheet = judgment_sheet(con, str(a["ref"]), day)
+            if sheet is None and (why := why_no_sheet(con, str(a["ref"]))):
+                return {"judgment_ref": str(a["ref"]), "not_listed": why}
+            return sheet
         if name == "facts":
             return facts_mod.fact_sheet(con, int(a["lead_id"]))
         if name == "address":
@@ -308,7 +363,7 @@ def _run(name: str, a: dict[str, Any], db: Path) -> Any:
                                     int(a["limit"]))  # fmt: skip
         if name == "lien_stack":
             day = date.fromisoformat(a["as_of"]) if a.get("as_of") else None
-            return fx.priority_stack(con, str(a["parcel"]), a.get("lien"), day)
+            return fx.priority_stack(con, fx.find_parcel(con, str(a["parcel"])), a.get("lien"), day)
         if name == "transfer_badges":
             return fx.transfer_badges(con, str(a["ref"]))
         if name == "entity_ring":
@@ -359,8 +414,11 @@ def _about(name: str, a: dict[str, Any], result: Any, con: Any) -> list[str]:
 def related(name: str, a: dict[str, Any], result: Any, db: Path = DEFAULT_DB) -> str:
     """The "related names" block that goes with an answer (equity.connections), or "" when the
     answer is about no record. A failure here is said and never costs the answer itself."""
-    if not result:
+    if not result or (isinstance(result, dict) and "error" in result):
         return ""
+    if a.get("as_of"):  # the walk reads every loaded record, later ones too
+        return (f"Related names: not shown for {a['as_of']}, they are as of today. "
+                "Use connections.")  # fmt: skip
     try:
         con = connect(db, read_only=True)
         try:
@@ -388,21 +446,18 @@ def coverage(name: str, a: dict[str, Any], result: Any, db: Path = DEFAULT_DB,
         return f"Coverage: not known for this answer ({kind})", "found" if result else "error", kind
 
 
-def _page(a: dict[str, Any]) -> int:
-    try:
-        return int(a.get("page") or 1)
-    except (TypeError, ValueError):
-        raise ValueError(f"page is a number such as 2, not {a['page']!r}") from None
-
-
 def tool_call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB, counts: Path | None = None
               ) -> dict[str, Any]:  # fmt: skip
     """One tool call as MCP content: a page of the answer, the related names, and what was
     covered and shown. How it ended goes to `counts` (equity.search_counts) when given."""
     known = name if name in {t["name"] for t in TOOLS} else "unknown"
-    asked, page = {k: v for k, v in a.items() if k not in ("form", "page")}, 1
+    form, page = str(a.get("form") or "full"), 1
+    a = _stripped(a)
+    asked = {k: v for k, v in a.items() if k not in ("form", "page")}
     try:
-        form, page = str(a.get("form") or "full"), _page(a)
+        if bad := _bad_args(name, a):
+            raise ValueError(bad)
+        page = int(a.get("page") or 1)
         result, note = answer(name, asked, db)
         shown = pages.paged(result, form, page, note)
         more = bool(note) and (name in LIMITS or name == "household")

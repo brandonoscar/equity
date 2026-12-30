@@ -162,7 +162,7 @@ def test_counts_hold_how_searches_end_and_nothing_searched_for(
     assert got[("address", "not_covered", "zip_not_loaded")] == 1
     assert got[("category", "not_covered", "category_not_loaded")] == 1
     assert got[("leads", "not_covered", "nothing_loaded_there")] == 1
-    assert got[("search", "error", "KeyError")] == got[("unknown", "error", "ValueError")] == 1
+    assert got[("search", "error", "ValueError")] == got[("unknown", "error", "ValueError")] == 1
     assert got[("search", "found", "")] == got[("search", "nothing_found", "")] == 1
     assert search_counts.main(["--file", str(f), "--days", "1"]) == 0
     assert f"{len(lines)}  searches" in capsys.readouterr().out

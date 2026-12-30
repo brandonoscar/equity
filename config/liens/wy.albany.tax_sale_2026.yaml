@@ -21,6 +21,7 @@ uid: pidn
 doc_type: TAX_LIEN_STATE
 doc_type_raw: Albany County 2026 tax sale list
 amount: TOTAL
+extra_pii: [name2]
 parties:
   - role: debtor
     name: name1

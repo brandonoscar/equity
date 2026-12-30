@@ -143,8 +143,8 @@ def debtor_name(raw: str) -> str:
 
 
 def parse_address(text: str | None, default_state: str) -> dict[str, Any] | None:
-    """'2937 Pima Lane, Fort Worth, Texas 76119', '11627 SLICK ROCK DR, RICHMOND, TX 77406',
-    '300 NW 16TH COURT BOYNTON BEACH, FL 33435' (city left in the street line: it cannot be
+    """'100 Test Lane, Fort Worth, Texas 76119', '100 TEST DR, RICHMOND, TX 77406',
+    '100 NW TEST COURT BOYNTON BEACH, FL 33435' (city left in the street line: it cannot be
     told from the street), '2935 8th ST W 32254' (street and ZIP only)."""
     s = " ".join((text or "").split()).strip(" .,")
     if not s:

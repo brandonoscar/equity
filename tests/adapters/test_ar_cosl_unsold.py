@@ -35,15 +35,15 @@ class _Client:
 
 
 def test_owner_names_split_on_percent_and_drop_care_of() -> None:
-    assert owner_names("RICKY N  NICHOLSON%SUSAN E NICHOLSON") == [
-        "RICKY N NICHOLSON", "SUSAN E NICHOLSON"]  # fmt: skip
-    assert owner_names("LOUISE J  MONK C/O BENJAMIN MONK") == ["LOUISE J MONK"]
+    assert owner_names("BOB N  TESTOWNER%ANN E TESTOWNER") == [
+        "BOB N TESTOWNER", "ANN E TESTOWNER"]  # fmt: skip
+    assert owner_names("ANN J  TESTOWNER C/O BOB TESTOWNER") == ["ANN J TESTOWNER"]
     assert owner_names("") == []
 
 
 def test_listing_is_a_parcel_linked_state_tax_lien() -> None:
     rows = [
-        _listing(833473, "CHARLES  JOHNSON% DORIS JOHNSON", "FULTON", "627-31057-000", 393.46),
+        _listing(833473, "BOB  TESTOWNER% ANN TESTOWNER", "FULTON", "627-31057-000", 393.46),
         _listing(9, "ANN LEE", "ST FRANCIS", "001-00001-000", 50.0),
         _listing(10, "NO BID", "PULASKI", "1", 0.0),  # no amount: skipped
         _listing(11, "NOWHERE", "ATLANTIS", "2", 5.0),
@@ -63,7 +63,7 @@ def test_listing_is_a_parcel_linked_state_tax_lien() -> None:
         "05049-627-31057-000", "05123-001-00001-000"]  # fmt: skip
     debtors = {x["party_id"] for t, x in out if t == "instrument_party" and x["role"] == "debtor"}
     names = {x["raw_name"] for t, x in out if t == "party" and x["party_id"] in debtors}
-    assert names == {"CHARLES JOHNSON", "DORIS JOHNSON", "ANN LEE"}
+    assert names == {"BOB TESTOWNER", "ANN TESTOWNER", "ANN LEE"}
     assert "Arkansas Commissioner of State Lands" in {x["raw_name"] for t, x in out
                                                      if t == "party"}  # fmt: skip
 

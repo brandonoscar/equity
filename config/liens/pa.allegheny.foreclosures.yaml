@@ -13,6 +13,7 @@ uid: case_id
 doc_type: LIS_PENDENS
 doc_type_raw: Mortgage foreclosure filing
 amount: amount
+extra_pii: [plaintiff]
 parties:
   - {role: creditor, name: plaintiff, person_names: false}
 parcel: {kind: pin, field: pin, county_fips: "42003"}

@@ -16,7 +16,7 @@ fields:
   # Grantee2ndName / Grantee2ndInitial hold a second first name without a surname ('DIANE' 'R'),
   # so no second owner is mapped.
   owner1: {join: [GranteeLastName, Grantee1stName, Grantee1stInitial]}
-  mail_line1: GranteeFullAddr    # '402 SOUTH ST'
+  mail_line1: GranteeFullAddr    # '100 TEST ST'
   mail_city: GranteeCity
   mail_state: GranteeState
   mail_zip: GranteeZip

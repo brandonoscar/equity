@@ -50,8 +50,12 @@ was dropped because its folder is gone, below), when a source has none of its ro
 table has over 5% fewer rows; `--accept-losses` overrides, on the owner's word. `pull` checks each
 part's SHA-256 (a damaged one is downloaded once more, then refused) and each table's row count.
 `refresh` stops when the shared index cannot be read, where it used to build a new one from
-scratch. A checkout from before 2026-12-28 cannot pull an export in a folder: it stops at the
-first part, and its index is left as it was.
+scratch. Parts are named by their content (`data_0-<hash>.parquet`), so a checkout from before
+2026-12-28 cannot pull an export in a folder: it stops at the first part, and its index is left as
+it was. Just before the manifest is switched it is read again: an export another machine finished
+meanwhile is not replaced by one that lacks what it has. When an export is refused or cut off,
+`refresh` notes it beside the index (`data/search_index.unshared`) and tries again next time,
+returning 1 until the changes are shared.
 
 **How long a pull takes** (the 2026-11-28 export, 4 CPUs, 16 GB of memory, 2026-12-24): 19
 minutes to download and load 33.6 GB of Parquet (845 parts), then the stored tables, which the
@@ -228,7 +232,7 @@ WILLIAM"):
 | `abbreviation` | with a word cut short or in full: WM, CHAS, PROPS, MGMT, NATL, 1ST | 0.93 |
 | `nickname` | with an equivalent given name: BILL for WILLIAM | 0.90 |
 | `other_form` | with another legal form or none (ACME LLC, ACME INC): it may well be another company | 0.80 |
-| `fewer_words` | without one of the three or four words typed (a middle name) | 0.74 |
+| `fewer_words` | without a middle word of the three or four typed: the first and last stay, as one of them is the surname | 0.74 |
 
 One or two extra words in the record cost 0.05 each, an initial typed for a name 0.05, and each
 change after the first 0.03; the least certain change names the rule. A record must bear the rule
@@ -884,7 +888,13 @@ deadline alerts: those wait on approved rules (`config/rules.yaml`, `config/sol.
 in order and returns the grade with its evidence: A `lien_names_parcel` (a debt document of the
 debtor is recorded against a parcel the owner record owns), A `matcher_auto`, A `name_address`,
 B `matcher_review`, B `name_zip`, C `name_only`, or `reject` (different names, or a flagged
-name). Agents use it instead of grading by eye.
+name). Agents use it instead of grading by eye. A row of `leads` whose debtor and owner records
+carry different generations (a JR's debt, a SR's parcel) is graded `reject`, rule
+`suffix_conflict`; the `leads` tool leaves it out unless `grades` asks for it.
+
+`tests/e2e/questions/*.yaml` holds 267 questions put to every tool over a made-up town
+(`tests/e2e/town.py`), each with the answer the town's records give. `pytest
+tests/e2e/test_questions.py` asks them all. Add a question there when a tool answers wrongly.
 
 `uv run python -m equity.search_golden` scores hand-verified cases from
 `config/private/golden_search/` (git-ignored: cases name real people; template
@@ -1051,7 +1061,9 @@ of its state (`nc.buncombe.unpaid_taxes`). `parcels` are the parcel lists that p
 Dates before 1700 or after the build are typos in the record and are left out. "indexed" in
 place of "read" means the build did not store the day the source was read (`note_read`). The
 list is measured from the index once per process, or read from its `source_coverage` table when
-a build stored one (`store`). What is registered comes from the adapter registry; that list is kept in `data/derived/registered_sources.json` and built again (about 10 seconds) when the code or a config changes.
+a build stored one (`store`). What is registered comes from the adapter registry; that list is
+kept in `data/derived/registered_sources.json` until a config or source file changes, and the
+first answer after that takes about 10 seconds longer.
 
 ## Licenses of what this uses
 

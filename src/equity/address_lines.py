@@ -29,6 +29,9 @@ STATES = frozenset(_STATES.split())
 MAX_KEYS = 256  # spellings of one street looked up
 
 _ZIP = re.compile(r"[\s,]+(\d{5})(?:-?\d{4})?\s*$")
+_COUNTRY = re.compile(
+    r"(?<=\d)[\s,]+(?:U\.?\s?S\.?(?:\s?A\.?)?|UNITED STATES(?: OF AMERICA)?)$", re.I
+)
 _STATE = re.compile(r"(?:^|[\s,]+)([A-Za-z]{2})\.?\s*$")
 _BOX = re.compile(r"^(P\s*O\s*B(?:OX)?|POST\s+OFFICE\s+BOX|BOX)\s+(?=\S)")
 _ORDINAL = re.compile(r"^(\d+)(?:ST|ND|RD|TH)$")
@@ -142,6 +145,8 @@ def read(text: str) -> list[Reading]:
     """The ways to read a typed address besides as a bare street line; [] when nothing after
     the street can be told apart."""
     rest, zip5, state, whole = text.strip().rstrip(",. "), None, None, None
+    if (m := _COUNTRY.search(rest)) and _ZIP.search(rest[: m.start()]):  # after a ZIP only
+        rest = rest[: m.start()]
     if (m := _ZIP.search(rest)) and len(words(rest[: m.start()])) > 1:
         zip5, rest = m[1], rest[: m.start()].rstrip(", ")
     m = _STATE.search(rest)

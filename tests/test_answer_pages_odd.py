@@ -86,7 +86,7 @@ def test_a_short_warning_list_is_not_shown_empty_on_page_one() -> None:
 def test_a_negative_limit_is_not_answered_with_nothing_found(small: Path) -> None:  # noqa: F811
     args = {"name": "TESTOWNER ALPHA QUINCE", "limit": -1}
     texts = [c["text"] for c in mcp_server.tool_call("search", args, small)["content"]]
-    assert texts == ["ValueError: limit must be 1 or more, not -1"]
+    assert texts == ["ValueError: limit must be a whole number of at least 1, not -1"]
 
 
 def test_a_broken_line_does_not_stop_the_counts(

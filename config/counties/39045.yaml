@@ -12,7 +12,7 @@ min_interval_s: 1.0
 county: {constant: "045"}
 fields:
   parcel_id: PARID       # '0010000100' (= PIN)
-  # OWN2 (filled on 41,117 rows) continues the joint name ('CRUM WILLIAM H' + '& DEBORAH L
+  # OWN2 (filled on 41,117 rows) continues the joint name ('TESTOWNER BOB H' + '& ANN L
   # SURV'), so the two are joined.
   owner1: {join: [OWN1, OWN2]}
   mail_line1: MADDR1
@@ -20,7 +20,7 @@ fields:
   mail_city: MCITYNAME
   mail_state: MSTATECODE
   mail_zip: MZIP1
-  situs_line1: PADDR1    # '980 ROCK MILL RD SW'; no site city or ZIP in the layer
+  situs_line1: PADDR1    # '100 TEST RD SW'; no site city or ZIP in the layer
   situs_state: {const: OH}
   land_use_code: LUC
 extra_pii: [MADDR3, LASTNAME]

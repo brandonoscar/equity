@@ -78,7 +78,7 @@ def split_address(line: Any) -> dict[str, str]:
 
 
 def us_address(r: Mapping[str, Any]) -> dict[str, Any] | None:
-    """'233 S. Secrest Ave' + 'Monroe, North Carolina (NC) 28112, United States (USA)'."""
+    """'100 S. Test Ave' + 'Monroe, North Carolina (NC) 28112, United States (USA)'."""
     street, locality = text(r.get("STREET")), text(r.get("LOCALITY"))
     m = _US.match(f"{street}, {locality}") if street and locality else None
     if m is None:

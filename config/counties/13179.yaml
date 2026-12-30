@@ -13,7 +13,7 @@ county: {constant: "179"}
 fields:
   parcel_id: Parcels_PIN       # '059C   164' (whitespace removed in the key)
   owner1: Owner_Name           # all owners in one string
-  situs_line1: Property_Address  # ' 1103 MAIN ST'; the street alone where House_No is 0 (no false 0)
+  situs_line1: Property_Address  # ' 100 MAIN ST'; the street alone where House_No is 0 (no false 0)
   situs_state: {const: GA}
   land_use_desc: Tax_District  # 'HINESVILLE', ...
 value_basis: "No value fields are published, so no assessment facts are emitted. No owner mailing address is published. Parcel_No2 (old PIN) and Legal_Description are not mapped."

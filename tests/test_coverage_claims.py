@@ -195,7 +195,7 @@ def test_more_ways_a_call_can_match_nothing(db: Path) -> None:
     assert "is a party, and judgment takes a document or a case" in said(
         "judgment", {"ref": f"{LIENS}:pat"})  # fmt: skip
     assert "is a document, and network takes a party" in said("network", {"ref": f"{LIENS}:debt1"})
-    assert "no ref was given" in said("show", {"ref": ""})
+    assert "show needs ref" in said("show", {"ref": ""})
     # a stack is read by parcel_uid only, so a printed number was never looked up
     assert "give the parcel_uid (53007-9)" in said("lien_stack", {"parcel": "02060-9"})
     assert "no list prints 39003-1" in said("parcel", {"parcel": "39003-1"})
@@ -209,7 +209,7 @@ def test_zip_plus_four_finds_the_address(db: Path) -> None:
 def test_a_limit_below_one_is_refused_not_answered_with_nothing(db: Path) -> None:
     got = reply(db, "search", {"name": ALPHA, "limit": -1})
     assert got["isError"] and got["content"][0]["text"] == (
-        "ValueError: limit must be 1 or more, not -1")  # fmt: skip
+        "ValueError: limit must be a whole number of at least 1, not -1")  # fmt: skip
 
 
 def test_a_full_answer_says_at_least_and_a_short_one_does_not(db: Path) -> None:

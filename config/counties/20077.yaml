@@ -14,7 +14,7 @@ fields:
   parcel_id: PID             # '1362403002003000' (KSPID adds the county number 039)
   owner1: OWNER1
   mail_full: PartyAddress    # lines: street, then 'ANTHONY, KS 67003'
-  situs_full: PropertyAddress   # '711 N KANSAS AVE, Anthony, KS  67003'
+  situs_full: PropertyAddress   # '100 N TEST AVE, Anthony, KS  67003'
   land_value: FinalLand
   bldg_value: FinalBuilding
   total_value: FinalTotal
