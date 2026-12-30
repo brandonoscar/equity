@@ -1,0 +1,86 @@
+# Two debtors, each with an open debt, whose names appear together on min_documents or more
+# recorded documents. Documents naming more than max_parties people are left out (bulk releases,
+# plats), and two forms of one name are one person. A name on more than max_documents_per_name
+# documents (a bank, a builder, a utility) is left out. debts_together counts the debts that
+# already name both; pairs with none come first. A lead to read against the cited records, never
+# proof that anyone owes.
+name: debtors_repeatedly_together
+description: Two debtors who keep appearing on the same documents
+over: index
+requires: [instruments, instrument_parties, instrument_refs, names, sources,
+           restricted_sources, judgment_ids, judgment_obligors]
+params:
+  state: null
+  debt_types: [JUDGMENT_LIEN, ABSTRACT_OF_JUDGMENT, EXECUTION, TAX_LIEN_STATE, TAX_LIEN_FEDERAL,
+               MECHANICS_LIEN, STATUTORY_LIEN]
+  min_documents: 3
+  max_parties: 10
+  max_documents_per_name: 100
+  roles: [borrower, grantor, grantee, debtor]
+sql: |
+  WITH st AS (
+      SELECT source_id FROM sources
+      WHERE state = $state AND source_id NOT IN (SELECT source_id FROM restricted_sources)
+  ), debt AS (
+      SELECT i.source_id || ':' || i.instrument_uid AS debt_ref, 'recorded' AS debt_basis,
+             i.recorded_on AS debt_on, ip.source_id, ip.party_id
+      FROM instruments i JOIN instrument_parties ip
+        ON ip.source_id = i.source_id AND ip.instrument_uid = i.instrument_uid
+      WHERE i.source_id IN (SELECT source_id FROM st) AND ip.role = 'debtor'
+        AND list_contains($debt_types, i.doc_type)
+        AND coalesce(i.doc_type_raw, '') NOT LIKE '%(satisfied)'
+        AND NOT EXISTS (SELECT 1 FROM instrument_refs r WHERE r.source_id = i.source_id
+                        AND r.to_uid = i.instrument_uid
+                        AND r.ref_type IN ('releases', 'satisfies_judgment'))
+      UNION ALL
+      SELECT j.source_id || ':' || j.judgment_uid, 'court', j.entered_on, o.source_id, o.party_id
+      FROM judgment_ids j JOIN judgment_obligors o
+        ON o.source_id = j.source_id AND o.judgment_uid = j.judgment_uid
+      WHERE j.source_id IN (SELECT source_id FROM st)
+  ), debtor AS (
+      SELECT DISTINCT d.debt_ref, d.debt_basis, d.debt_on,
+             d.source_id || ':' || d.party_id AS debtor_ref, n.raw_name AS debtor_name,
+             n.address_id,
+             CASE WHEN coalesce(n.name_flag, '') IN ('placeholder', 'withheld', 'government') THEN NULL
+                WHEN n.party_kind = 'org' AND org_key(n.raw_name) <> ''
+                THEN 'org:' || org_key(n.raw_name)
+                WHEN n.party_kind IS DISTINCT FROM 'org' AND n.name_flag IS NULL
+                     AND len(string_split(n.name_key, ' ')) >= 2
+                THEN 'person:' || n.name_key END AS mkey
+      FROM debt d JOIN names n ON n.source_id = d.source_id AND n.party_id = d.party_id
+  ), who AS (SELECT DISTINCT mkey FROM debtor WHERE mkey IS NOT NULL
+  ), on_doc AS (
+      SELECT DISTINCT ip.source_id || ':' || ip.instrument_uid AS document_ref,
+             CASE WHEN coalesce(n.name_flag, '') IN ('placeholder', 'withheld', 'government') THEN NULL
+                  WHEN n.party_kind = 'org' AND org_key(n.raw_name) <> ''
+                  THEN 'org:' || org_key(n.raw_name)
+                  WHEN n.party_kind IS DISTINCT FROM 'org' AND n.name_flag IS NULL
+                       AND len(string_split(n.name_key, ' ')) >= 2
+                  THEN 'person:' || n.name_key END AS mkey, n.name_key
+      FROM instrument_parties ip
+      JOIN names n ON n.source_id = ip.source_id AND n.party_id = ip.party_id
+      WHERE ip.source_id IN (SELECT source_id FROM st) AND list_contains($roles, ip.role)
+  ), small AS (
+      SELECT document_ref FROM on_doc GROUP BY document_ref
+      HAVING count(DISTINCT name_key) BETWEEN 2 AND $max_parties
+  ), kept AS (
+      SELECT DISTINCT o.document_ref, o.mkey FROM on_doc o JOIN small USING (document_ref)
+      JOIN who USING (mkey)
+  ), calm AS (
+      SELECT mkey FROM kept GROUP BY mkey HAVING count(*) <= $max_documents_per_name
+  ), pair AS (
+      SELECT a.mkey AS key_a, b.mkey AS key_b, count(*) AS documents,
+             list(a.document_ref ORDER BY a.document_ref) AS document_refs
+      FROM kept a JOIN kept b ON b.document_ref = a.document_ref AND a.mkey < b.mkey
+      WHERE a.mkey IN (SELECT mkey FROM calm) AND b.mkey IN (SELECT mkey FROM calm)
+        AND NOT (list_has_all(string_split(split_part(a.mkey, ':', 2), ' '), string_split(split_part(b.mkey, ':', 2), ' ')) OR list_has_all(string_split(split_part(b.mkey, ':', 2), ' '), string_split(split_part(a.mkey, ':', 2), ' ')))
+      GROUP BY a.mkey, b.mkey HAVING count(*) >= $min_documents
+  ), side AS (
+      SELECT mkey, min(debtor_name) AS name, list(DISTINCT debt_ref ORDER BY debt_ref) AS debt_refs
+      FROM debtor WHERE mkey IS NOT NULL GROUP BY mkey
+  )
+  SELECT p.key_a || ' + ' || p.key_b AS pair_key, a.name AS name_a, b.name AS name_b, p.documents,
+         len(list_intersect(a.debt_refs, b.debt_refs)) AS debts_together, p.document_refs,
+         a.debt_refs AS debt_refs_a, b.debt_refs AS debt_refs_b, 'name_match_lead' AS match_label
+  FROM pair p JOIN side a ON a.mkey = p.key_a JOIN side b ON b.mkey = p.key_b
+  ORDER BY debts_together = 0 DESC, p.documents DESC, pair_key

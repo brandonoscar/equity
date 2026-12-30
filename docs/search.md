@@ -210,6 +210,7 @@ same key. Rules, best first:
 | `typo` | same word count, every query word but one is in the name, and that one is one edit (a letter dropped, added, changed, or two swapped) from a name word; 4+ letters | 0.88 |
 | `initial` | all query words but one are in the name, that one is an initial of a name word (or the reverse), and every full name word is accounted for | 0.85 |
 | `sounds_like` | every query word is in the name or has the same Soundex code and Jaro-Winkler similarity of at least 0.80 with a name word (3+ letters), word counts within one | 0.82, less 0.03 for an extra name word |
+| `joint_name` | the record names several people (`SMITH JOHN R & MARY ELLEN`), has three or more words that were not typed, and one of its people, alone or with the surname at the record's start or end, has every word typed plus at most two; never for a company | 0.86, less 0.01 for each word not typed |
 | `similar` | each query word's best Jaro-Winkler match among the name's words, averaged, is at least 0.90, and the word counts differ by at most one | 0.80 × similarity |
 
 **Written another way** (`equity.name_spellings`). `name_key` splits a word at every character
@@ -259,7 +260,29 @@ is a candidate, not a match: linking is the matcher's job (address and ZIP rules
 
 Address search standardizes the street with the matcher's `street_norm` (USPS Publication 28
 words: STREET → ST and so on) and finds parcels at that situs and parties whose address it is,
-including addresses kept as one unsplit line.
+including addresses kept as one unsplit line. The question may be a whole address on one line
+(`equity.address_lines`): `--address "8 Main Street, Springfield, OH 45501"` is read as its
+street, city, state and ZIP. With a ZIP, the street and ZIP decide, because a post office's city
+is often not the record's; without one, the city must be the same. Each source's `street_key`
+was written under the spelling rules of the day it was indexed (BRANCH was once kept, and is now
+BR), so a street is looked up under every spelling it may be stored as and compared in one, which
+needs no rebuilt index. When no record gives the unit asked for (APT 2), the building's records
+answer. `notes` in the answer says so, and names a list that was cut at the limit.
+
+Most sources do not say whether a party is a person or a company (`unknown`: about 72% of the
+stored names, against 0.4% marked `person`), so `--kind person` leaves out only parties known to
+be another kind, and each hit shows its own.
+
+**Questions asked of the real index.** 316 questions made from stored records of 38 states were
+asked on 2026-12-29, and each answer was checked against the stored rows. What they missed, and
+now find:
+
+| Asked | Found before | Found now |
+|---|---|---|
+| a whole address on one line | 0 of 14 | 14 of 14 |
+| an address with a unit no record gives | 0 of 14 | 14 of 14 |
+| a street spelled out, with its ZIP or city | 26 of 28 | 28 of 28 |
+| the first person of a joint record | 8 of 15 | 12 of 15 (the other 3 asked for part of a bank's name or a first name alone) |
 
 ### Measured
 
@@ -484,7 +507,12 @@ can have hundreds): the right name comes back, and `--state` or `--kind` narrows
   gets no row: senior debt there is unknown, not zero. Where under 95% of the loaded mortgages
   are tied to a parcel (`mortgage_search` = `partly_searched`; rule in
   `equity.mortgage_search`, counts per county in `v_mortgage_search`), `equity_est` is NULL
-  too, and `equity_partial_est` holds the value less the mortgages that were found. Net equity stays gross value minus recorded open
+  too, and `equity_partial_est` holds the value less the mortgages that were found.
+  `mortgage_check` answers for the one property: `searched`, `possible_mortgage` (a mortgage that
+  names no parcel could be on it: `v_possible_mortgages`, filtered on `parcel_uid`) or `unknown`.
+  `equity_checked_est` is the value where that reads `searched` and no mortgage is on record: an
+  estimate, always shown with `equity_label`
+  (`docs/mortgage_search.md`). It does not change `equity_est`. Net equity stays gross value minus recorded open
   mortgages: delinquent property tax is shown beside it, never netted from it
   (`parcel_equity.tax_delinquency_listings`, `leads.tax_delinquent_parcels`: counts of the
   `tax_delinquencies` listings, which print no amount).
@@ -626,7 +654,10 @@ judgment of the case has ended; `satisfaction_text` then reads `judgment_event: 
 a partial payment, or a case where only some judgments ended, is a partial satisfaction with
 the amount paid where the source prints it), else the first docket entry mentioning a
 satisfaction or vacatur. The index reads the events from `judgment_events`; until it loads
-that table, only the docket text counts. A partial satisfaction (the entry
+that table, only the docket text counts. `debt_status` and `debt_status_reason` give one
+status per case (`equity.debt_status`): paid or vacated from a dated ending, else the case's
+printed status word as `config/debt_status.yaml` maps it (open, paid, dismissed, ...); a word
+the config does not list stops the build. A partial satisfaction (the entry
 says partial, or "AS TO <one defendant>", not "AS TO ALL") is `partial_satisfied_on` /
 `partial_satisfaction_text` instead: the judgment stands against the others and stays on the
 list. `obligors` lists every party the source prints as owing the case's judgments
@@ -948,7 +979,8 @@ WHERE street_norm(line1) = street_norm('123 Main Street') AND zip5 = '43215';
 
 A second project server, `equity-tools` (`uv run python -m equity.mcp_server`), offers the
 search functions themselves as tools: `search`, `show`, `parcel`, `grade`, `network`, `leads`,
-`facts`, `address` and `category`, each returning the same JSON as the CLI. It implements MCP's
+`facts`, `address` and `category`, each returning the same data as the CLI. Every search answer
+ends with a Coverage text (below). It implements MCP's
 JSON-RPC over stdio directly (no MCP library, no new dependency) and opens the index read-only
 per call.
 
@@ -957,6 +989,68 @@ read-only by default, caps results at 500 rows and 120 seconds, and opens a fres
 query (`--ephemeral-connections`), so it holds no lock between queries. DuckDB allows one
 writer per file: while `build` or `compact` runs, queries wait for it (`status`, `export` and
 search only read).
+
+### Pages, forms and counts
+
+Every `equity-tools` answer is one page of whole records (`equity.answer_pages`). A record is
+never cut. The last line says what is shown:
+
+```
+Showing: page 1 of 5: rows 1-109 of 500. Next: page=2, or form=short for smaller pages. More than 500 match for a rule; narrow the search: no higher limit.
+```
+
+| Argument | Gives |
+|---|---|
+| `page` | the next records; the related names and the Coverage text come with page 1 only |
+| `form: full` (default) | the tool's own JSON, up to 40,000 characters a page |
+| `form: short` | up to 10,000 characters a page. Empty fields are left out, and a list inside a record keeps its first 3 items, with `<field>_total` saying how many there are |
+
+Short lists, such as `skipped` or `cut`, come on page 1 before the records. A list the search itself
+stops is named: `household` gives up to 100 of each kind of lead and says which kinds have more.
+
+A page is made by running the search again, so pages taken either side of a new index build may
+not line up.
+
+The server counts how searches end in `data/derived/search_counts.jsonl` (git-ignored): the day,
+the tool, `found`, `nothing_found`, `not_covered` or `error`, and a fixed reason such as
+`source_not_loaded`. Nothing searched for is kept.
+
+```bash
+uv run python -m equity.search_counts --days 30
+```
+
+### What an answer covered (`equity.search_coverage`)
+
+An empty list alone cannot say whether a name is absent or was never collected. Each answer of
+the `equity-tools` server ends with one of three lines, and what it looked in:
+
+| Line | Means |
+|---|---|
+| `found 3 in 41 sources for OH` | records came back. `found at least 25` when the answer is as long as its limit |
+| `nothing found in 41 sources for OH through 2026-11-30` | sources that could have answered are loaded and hold no match. The date is where the kind of record that stops soonest stops; `(one only through 2019-04-02)` names the source that stops first |
+| `not covered: ...` | nothing loaded could have answered, and why: no source is registered there, one is registered but not in this index, its kind is kept out of searches, a table was never built or has no row for that state, no record has that ZIP. Also when the call itself could match nothing: a name where a ref belongs, a document given to `show`, a state spelled out |
+
+```
+Coverage: nothing found in 2 sources for OH through 2021-01-05. No match here means not collected here, not that it does not exist.
+Looked in: documents (1, 2020-06-01 to 2021-01-05); owners (1, 2026-11-01 to 2026-11-01); oldest indexed 2026-12-28.
+Filters used: min_debt. Without them there may be more.
+Registered for OH and not in this index: 286 (oh.adams.recorder_index, ...).
+```
+
+The `coverage` tool, and the command, list the sources themselves: county, kind of record,
+first and last date, day read, and what is registered but not loaded.
+
+```bash
+uv run python -m equity.search_coverage --state OH --county Trumbull
+```
+
+A source counts for one county when the registered list says so, or when its id names one county
+of its state (`nc.buncombe.unpaid_taxes`). `parcels` are the parcel lists that print no owner names.
+
+Dates before 1700 or after the build are typos in the record and are left out. "indexed" in
+place of "read" means the build did not store the day the source was read (`note_read`). The
+list is measured from the index once per process, or read from its `source_coverage` table when
+a build stored one (`store`). What is registered comes from the adapter registry; that list is kept in `data/derived/registered_sources.json` and built again (about 10 seconds) when the code or a config changes.
 
 ## Licenses of what this uses
 

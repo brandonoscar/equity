@@ -20,7 +20,8 @@ WORLD = next(p for p in SCENARIOS if p.stem == "facts_receivable_exempt_org_and_
 # The run's own columns (EXPORT_SQL), in order: what a CSV without --index holds.
 RUN_COLUMNS = [
     "claim_uid", "claim_kind", "source_id", "debt_kind", "legal_form", "amount", "claim_on",
-    "holder_names", "holder_sos_ids", "holder_registry_status", "holder_registry_address",
+    "payoffs", "holder_names", "holder_sos_ids", "holder_registry_status",
+    "holder_registry_address",
     "attorney_names", "debtor_names", "person_ids", "debtor_party_ids", "reasons",
     "parcels_matched", "parcels", "counties", "parcel_value", "equity_est", "contacts",
     "last_contact_on",

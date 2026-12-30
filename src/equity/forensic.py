@@ -325,6 +325,97 @@ def _party_releases(
             d["released"] = True
 
 
+def _judgment_party_releases(
+    con: duckdb.DuckDBPyConnection, docs: list[dict[str, Any]], as_of: date | None = None
+) -> None:
+    """Satisfactions that cite nothing, tied to the stack's recorded judgments by the weekly
+    match's own rule (equity.matching.judgment_releases), from the judgment's county records:
+    the satisfactions, other judgments and mortgages that name one of its debtors. Each
+    judgment not already released gets judgment_release_link: None when no satisfaction could
+    pay it, else status paid_parties (labelled "paid, by matching parties"; `released` is set),
+    maybe_paid, one_of_n (one of `candidates` judgments is paid, which one is unknown) or
+    unclear (its satisfaction could pay another lien instead, such as a mortgage or tax lien),
+    with release_uid when one satisfaction pays it in every reading, basis and the group's
+    satisfaction count. With as_of, only records on or before it."""
+    from equity.matching import judgment_releases as jr
+
+    juds = [d for d in docs if d["doc_type"] in jr.JUDGMENT_TYPES and not d["released"]]
+    for d in juds:
+        d["judgment_release_link"] = None
+    if not juds:
+        return
+    srcs = sorted({d["source_id"] for d in juds})
+    dt = _doc_table(con)
+    juids = _in(d["instrument_uid"] for d in juds)
+    sql = f"SELECT source_id, party_id FROM {dt} WHERE role IN {_in(jr.DEBTOR_ROLES)} AND instrument_uid IN {juids}"  # noqa: S608, E501
+    own = _rows(con, sql, [])
+    named = _named(
+        con, {(r["source_id"], r["party_id"]) for r in own}, "source_id, party_id, name_key"
+    )
+    keys = {r["name_key"] for r in named if r["name_key"]}
+    if not keys:
+        return
+    # every party of these sources with one of the debtors' keys (names is sorted by name_key)
+    sql = f"SELECT DISTINCT source_id, party_id FROM names WHERE name_key IN {_in(keys)} AND source_id IN {_in(srcs)}"  # noqa: S608, E501
+    same = _rows(con, sql, [])
+    if not same:
+        return
+    cut = "" if as_of is None else "AND i.recorded_on <= ?"
+    kinds = (*jr.JUDGMENT_TYPES, "RELEASE", *jr.OTHER_LIENS, *jr.OTHER_PAPERS)
+    sql = f"""
+        SELECT DISTINCT i.source_id, i.instrument_uid, i.doc_type, i.doc_type_raw, i.recorded_on
+        FROM instrument_parties ip JOIN instruments i USING (source_id, instrument_uid)
+        WHERE ip.party_id IN {_in(r["party_id"] for r in same)}
+          AND ip.source_id IN {_in(srcs)} AND ip.role IN {_in(jr.DEBTOR_ROLES)}
+          AND i.doc_type IN {_in(kinds)} {cut}"""  # noqa: S608
+    recs = _rows(con, sql, [] if as_of is None else [as_of])
+    have = {(r["source_id"], r["instrument_uid"]) for r in recs}
+    recs += [
+        {"source_id": d["source_id"], "instrument_uid": d["instrument_uid"],
+         "doc_type": d["doc_type"], "doc_type_raw": d.get("doc_type_raw"),
+         "recorded_on": d["recorded_on"]}
+        for d in juds if (d["source_id"], d["instrument_uid"]) not in have
+    ]  # fmt: skip
+    if not any(r["doc_type"] == "RELEASE" for r in recs):
+        return
+    uids = _in(r["instrument_uid"] for r in recs)
+    both = _in((*jr.DEBTOR_ROLES, *jr.CREDITOR_ROLES))
+    sql = f"SELECT source_id, instrument_uid, party_id, role FROM {dt} WHERE role IN {both} AND instrument_uid IN {uids} AND source_id IN {_in(srcs)}"  # noqa: S608, E501
+    roles = _rows(con, sql, [])
+    who = names_by_party(con, {(r["source_id"], r["party_id"]) for r in roles})
+    rels = _in(r["instrument_uid"] for r in recs if r["doc_type"] == "RELEASE")
+    sql = f"SELECT DISTINCT from_uid, to_uid FROM instrument_refs WHERE from_uid IN {rels} AND source_id IN {_in(srcs)}"  # noqa: S608, E501
+    cited = _rows(con, sql, [])
+    links = jr.for_records(
+        [(r["instrument_uid"],
+          "JUDGMENT" if r["doc_type"] in jr.JUDGMENT_TYPES
+          else "RELEASE" if r["doc_type"] == "RELEASE"
+          else "PAPER" if r["doc_type"] in jr.OTHER_PAPERS else "LIEN",
+          r["recorded_on"], r["doc_type_raw"]) for r in recs],
+        [(r["instrument_uid"], "debtor" if r["role"] in jr.DEBTOR_ROLES else "creditor",
+          who[(r["source_id"], r["party_id"])])
+         for r in roles if (r["source_id"], r["party_id"]) in who],
+        [(d["instrument_uid"], n) for d in juds
+         for a in d.get("assignments", []) for n in a["assignees"]],
+        [(str(c["from_uid"]), str(c["to_uid"])) for c in cited],
+    )  # fmt: skip
+    for d in juds:
+        got = links.get(d["instrument_uid"])
+        if got is None:
+            continue
+        status, release, basis, candidates, releases = got
+        d["judgment_release_link"] = {
+            "status": status, "release_uid": release, "basis": basis, "candidates": candidates,
+            "releases": releases,
+            "label": {"paid_parties": "paid, by matching parties",
+                      "maybe_paid": "maybe paid, by matching parties",
+                      "one_of_n": f"one of {candidates} judgments is paid, which one is unknown",
+                      "unclear": "a satisfaction may pay it or another recorded paper"}[status],
+        }  # fmt: skip
+        if status == "paid_parties":
+            d["released"] = True
+
+
 # Full releases only: a partial release does not release the document on a date.
 AS_OF_RELEASE_REFS = ("releases", "satisfies_judgment")
 # With as_of: each encumbrance's release facts. A release counts on the date only when the
@@ -404,7 +495,10 @@ def _release_and_renewal(
       release_status  released                  a release or satisfaction points at it, or
                                                 its raw type reads '(satisfied)'
                       released_by_parties       a release that cites nothing pays it, by
-                                                release_links (_party_releases)
+                                                release_links (_party_releases), or a
+                                                satisfaction pays the judgment, by
+                                                judgment_releases (_judgment_party_releases):
+                                                "paid, by matching parties"
                       partial_release_recorded  only a partial release points at it (it may
                                                 free another parcel than this one)
                       no_release_linked         none does, and its source links releases to
@@ -464,7 +558,9 @@ def _release_and_renewal(
                 "recorded_on": r["to_on"]}
                for r in mine if r["ref_type"] in SUBORDINATION_REFS and r["from_uid"] == uid
                and r["to_uid"]])  # fmt: skip
-        if (d.get("release_link") or {}).get("status") == "released_parties":
+        if (d.get("release_link") or {}).get("status") == "released_parties" or (
+            d.get("judgment_release_link") or {}
+        ).get("status") == "paid_parties":
             d["release_status"] = "released_by_parties"
         elif d["released"]:
             d["release_status"] = "released"
@@ -654,6 +750,7 @@ def priority_stack(
             d["debtor_side"] = sorted(n for role, n in named if role == "grantee")
     _assignment_chains(con, docs, as_of)
     _party_releases(con, docs, parcel, as_of)
+    _judgment_party_releases(con, docs, as_of)
     _release_and_renewal(con, docs, as_of)
     _mortgages_between_recordings(con, docs)
     periods = chain_of_title.periods(con, [parcel])
@@ -1256,27 +1353,35 @@ def rights_map(con: duckdb.DuckDBPyConnection, ref: str, petition: date) -> dict
 def household(con: duckdb.DuckDBPyConnection, ref: str, limit: int = 100) -> dict[str, Any]:
     """Leads around the debtor's address: other owner records mailed at it, parcels whose
     property address it is, and the same name owning in other states with the same mailing
-    ZIP. Every row is a lead to check, never an identity."""
+    ZIP. Every row is a lead to check, never an identity. Up to `limit` of each kind, in a fixed
+    order; `cut` names the kinds that have more."""
     p = _party(con, ref)
     if p is None:
         return {"error": f"no party {ref}"}
+    cut: list[str] = []
+
+    def add(link: str, rows: list[dict[str, Any]]) -> None:
+        if len(rows) > limit:
+            cut.append(link)
+        out["leads"] += [dict(r, link=link) for r in rows[:limit]]
+
     out: dict[str, Any] = {"debtor": ref, "address": " ".join(
         str(x) for x in (p["line1"], p["city"], p["zip5"]) if x), "leads": []}  # fmt: skip
     if p["street"] and p["zip5"]:
-        out["leads"] += [dict(r, link="owner_mailed_at_debtor_address") for r in _rows(con, f"""
+        add("owner_mailed_at_debtor_address", _rows(con, f"""
             SELECT DISTINCT n.source_id || ':' || n.party_id AS ref, n.raw_name, o.parcel_uid
             FROM addresses a JOIN names n ON n.address_id = a.address_id
             JOIN owners o ON o.source_id = n.source_id AND o.party_id = n.party_id
             WHERE a.zip5 = ? AND street_norm(a.line1) = ? AND n.name_key <> ?
               {not_restricted("n.source_id")}
-            LIMIT {int(limit)}""", [p["zip5"], p["street"], p["name_key"]])]  # noqa: S608  # fmt: skip
-        out["leads"] += [dict(r, link="parcel_at_debtor_address") for r in _rows(con, f"""
+            ORDER BY ALL LIMIT {int(limit) + 1}""", [p["zip5"], p["street"], p["name_key"]]))  # noqa: S608  # fmt: skip
+        add("parcel_at_debtor_address", _rows(con, f"""
             SELECT DISTINCT p.parcel_uid, p.source_id, n.raw_name AS owner
             FROM addresses a JOIN parcels p ON p.situs_address_id = a.address_id
             LEFT JOIN owners o ON o.source_id = p.source_id AND o.parcel_uid = p.parcel_uid
             LEFT JOIN names n ON n.source_id = o.source_id AND n.party_id = o.party_id
             WHERE a.zip5 = ? AND street_norm(a.line1) = ?
-            LIMIT {int(limit)}""", [p["zip5"], p["street"]])]  # noqa: S608  # fmt: skip
+            ORDER BY ALL LIMIT {int(limit) + 1}""", [p["zip5"], p["street"]]))  # noqa: S608  # fmt: skip
     if p["zip5"]:
         others = _rows(con, f"""
             SELECT DISTINCT n.source_id || ':' || n.party_id AS ref, n.raw_name, s.state,
@@ -1285,12 +1390,14 @@ def household(con: duckdb.DuckDBPyConnection, ref: str, limit: int = 100) -> dic
             JOIN owners o ON o.source_id = n.source_id AND o.party_id = n.party_id
             WHERE n.name_key = ? AND s.state <> ? AND n.address_id IS NOT NULL
               {not_restricted("n.source_id")}
-            LIMIT 5000""", [p["name_key"], p["state"]])  # noqa: S608  # fmt: skip
+            ORDER BY ALL LIMIT 5000""", [p["name_key"], p["state"]])  # noqa: S608  # fmt: skip
         zips = addresses_by_id(con, (r["address_id"] for r in others))
         same = [r for r in others if zips.get(r["address_id"], {}).get("zip5") == p["zip5"]]
-        out["leads"] += [{k: v for k, v in r.items() if k != "address_id"}
-                         | {"link": "same_name_other_state_same_mailing_zip"}
-                         for r in same[:limit]]  # fmt: skip
+        add("same_name_other_state_same_mailing_zip",
+            [{k: v for k, v in r.items() if k != "address_id"} for r in same])  # fmt: skip
+        if len(others) == 5000 and "same_name_other_state_same_mailing_zip" not in cut:
+            cut.append("same_name_other_state_same_mailing_zip")  # more of the name to look at
+    out["cut"] = cut
     out["note"] = (
         "leads only: a shared address can be a relative, a tenant, a landlord or a "
         "mail drop; a same name elsewhere needs the matcher's evidence"

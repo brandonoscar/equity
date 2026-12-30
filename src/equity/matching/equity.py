@@ -20,6 +20,13 @@ replacing the 2026-11-22 payoff and sale rules), matched to it in one of two way
                     on the New York test it was right on 391 of 602, release_links on 345 of
                     354 it could score: docs/release_links.md).
 
+Recorded judgments of the run's debtors get the same treatment from the debt sources' own
+records (equity.matching.judgment_releases): judgment_status per judgment, and in
+debtor_summary judgments_paid_parties (every reading needs the judgment paid: "paid, by
+matching parties"), judgments_paid_unclear (one of several, or the satisfaction could pay a
+mortgage instead) and judgment_release_links. No debtor or judgment is dropped, and open_amount
+still counts them.
+
 Every other mortgage is open: no release found in the loaded records. A later sale is a
 signal, not a release (signal 'sold_since': a deed recorded on the lot after it conveys the
 lot to grantees none of whom is one of its borrowers). The mortgage stays open and keeps
@@ -202,6 +209,60 @@ LEFT JOIN debtor_checked c USING (debtor_party_id);
 """.replace("RECORDER_COUNTY", county_sql("m_inst", "m_lot", "instrument_uid"))
 
 
+# Judgments of the match's debtors that a satisfaction citing nothing may pay
+# (equity.matching.judgment_releases). Nothing is dropped: open_amount still counts them; these
+# columns say which are paid by matching parties and which are one of several.
+JUDGMENT_SQL = """
+CREATE OR REPLACE TEMP TABLE judgment_status AS
+SELECT DISTINCT d.instrument_uid, l.status, l.release_uid, l.basis, l.candidates, l.releases
+FROM debtors d JOIN jr_link l ON l.judgment_uid = d.instrument_uid
+WHERE NOT d.released;
+CREATE OR REPLACE TEMP TABLE debtor_summary AS
+SELECT s.*, coalesce(j.paid, 0) AS judgments_paid_parties,
+       coalesce(j.unsettled, 0) AS judgments_paid_unclear,
+       j.links AS judgment_release_links
+FROM debtor_summary s LEFT JOIN (
+    SELECT d.party_id AS debtor_party_id,
+           count(DISTINCT d.instrument_uid) FILTER (WHERE j.status IN ('paid_parties',
+                                                                       'maybe_paid')) AS paid,
+           count(DISTINCT d.instrument_uid) FILTER (WHERE j.status IN ('one_of_n', 'unclear'))
+             AS unsettled,
+           list(DISTINCT {'instrument_uid': d.instrument_uid, 'status': j.status,
+                          'release_uid': j.release_uid, 'basis': j.basis,
+                          'candidates': j.candidates}) AS links
+    FROM debtors d JOIN judgment_status j USING (instrument_uid)
+    GROUP BY d.party_id) j USING (debtor_party_id);
+"""
+
+
+def _has(con: duckdb.DuckDBPyConnection, name: str) -> bool:
+    return bool(
+        con.execute(
+            "SELECT count(*) FROM (SELECT table_name FROM duckdb_tables() UNION ALL "
+            "SELECT view_name FROM duckdb_views()) WHERE table_name = ?",
+            [name],
+        ).fetchone()[0]  # type: ignore[index]
+    )
+
+
+def judgments(con: duckdb.DuckDBPyConnection) -> None:
+    """Settle the debtors' recorded judgments from the debt sources' own records (d_inst,
+    d_ip, d_party, d_ref): judgment_status, and debtor_summary's judgment columns."""
+    from equity.matching import judgment_releases
+
+    if not all(_has(con, t) for t in ("debtors", "debtor_summary", "d_inst", "d_ip", "d_party",
+                                      "d_ref")):  # fmt: skip
+        return
+    judgment_releases.build_inputs(
+        con, "d_inst", "d_ip", "d_party", "d_ref",
+        judgments="instrument_uid IN (SELECT instrument_uid FROM debtors)",
+    )  # fmt: skip
+    judgment_releases.link(con)
+    con.execute(JUDGMENT_SQL)
+    for t in ("jr_docs", "jr_names", "jr_ref", "jr_cited", "jr_assignee", "jr_pair", "jr_link"):
+        con.execute(f"DROP TABLE IF EXISTS {t}")
+
+
 def compute(
     con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str], link_sources: list[str]
 ) -> None:
@@ -216,6 +277,7 @@ def compute(
         "DROP TABLE IF EXISTS rl_pair; DROP TABLE IF EXISTS rl_docs; "
         "DROP TABLE IF EXISTS rl_link; DROP TABLE IF EXISTS rl_cited"
     )
+    judgments(con)
 
 
 def summary(con: duckdb.DuckDBPyConnection) -> dict[str, object]:
