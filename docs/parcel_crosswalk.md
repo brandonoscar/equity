@@ -31,6 +31,13 @@ uv run python -m equity.matching.parcel_crosswalk check --lake data/lake --sourc
 The rewritten number is joined **beside** the printed one (a `UNION`), never in its place, so a
 rule never loses a match. Taking a rule out of the file takes it out of the match.
 
+**Two numbers that read alike once their separators go.** `1-23` and `12-3` are two parcels,
+but dropping the dash makes both `123`. Two printed numbers count as one parcel only when they
+have the same letters and digits and either one prints no separators or both put them in the
+same places (`printed_alike`). `check` counts any other pair on one roll number as a collision,
+and the matcher drops a rewritten number that such a pair reaches, so neither debt lands on a
+house that may be the other's. The printed number still joins as printed.
+
 ## Accepted: Jefferson County KY (Louisville)
 
 `ky.jefferson.tax_sale_bills` prints 14 characters, two leading district digits and then the

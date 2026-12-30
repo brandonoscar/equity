@@ -8,7 +8,9 @@ debt lists, step by step, so it can be joined to the roll. A rule is one entry i
 taking the entry out takes the rule out.
 
 The rewritten number is added beside the one the list printed (UNION), so a rule never hides a
-match the printed number already makes.
+match the printed number already makes. A rewritten number that two different printed numbers
+of the rule's lists reach (see `printed_alike`: '1-23' and '12-3' both become '123') is dropped
+in the matcher too, so neither debt lands on a parcel that may be the other one's.
 
 Before a rule goes in, `check` must show:
   one-to-one  no two different printed numbers of the list become one roll number, and
@@ -97,6 +99,45 @@ def _lit(text: str) -> str:
     return "'" + text.replace("'", "''") + "'"
 
 
+def _groups(number: str) -> list[str]:
+    # Only ASCII letters and digits count: Python and DuckDB uppercase sharp s and dotless i
+    # differently, so everything else is a separator before anything is uppercased.
+    return [g.upper() for g in re.split(r"[^0-9A-Za-z]+", number) if g]
+
+
+def printed_alike(a: str, b: str) -> bool:
+    """Whether two printed numbers can be one parcel: the same letters and digits, and either
+    one prints no separators or both put them in the same places ('25-0000-0077' and
+    '2500000077' can; '1-23' and '12-3' are two parcels; '1--23' and '1-23' are one)."""
+    ga, gb = _groups(a), _groups(b)
+    if "".join(ga) != "".join(gb):
+        return False
+    return len(ga) == 1 or len(gb) == 1 or [len(g) for g in ga] == [len(g) for g in gb]
+
+
+def _sql_alnum(col: str) -> str:
+    return f"upper(regexp_replace({col}, '[^0-9A-Za-z]', '', 'g'))"
+
+
+def _sql_layout(col: str) -> str:
+    """The lengths of a printed number's groups ('1-23' -> '1,2'), NULL when it prints none."""
+    groups = f"list_filter(string_split_regex({col}, '[^0-9A-Za-z]+'), lambda g: g <> '')"
+    return (
+        f"CASE WHEN len({groups}) > 1 THEN "
+        f"array_to_string(list_transform({groups}, lambda g: length(g)::VARCHAR), ',') END"
+    )
+
+
+def _sql_ambiguous(key: str, alnum: str, layout: str) -> str:
+    """Over rows grouped by key: true where two of them cannot be one printed number
+    (printed_alike, in SQL: more than one alnum, or more than one non-NULL layout)."""
+    w = f"OVER (PARTITION BY {key})"
+    return (
+        f"(min({alnum}) {w} <> max({alnum}) {w} "
+        f"OR coalesce(min({layout}) {w} <> max({layout}) {w}, false))"
+    )
+
+
 def sql_rewrite(col: str, steps: Sequence[Step]) -> str:
     """The same steps as a DuckDB expression over col (the number without '<fips>-')."""
     expr = col
@@ -140,24 +181,39 @@ def load_rules(path: Path = RULES) -> list[dict[str, Any]]:
     return rules
 
 
-def d_lot_sql(rules: Iterable[Mapping[str, Any]] | None = None) -> str:
+def d_lot_sql(rules: Iterable[Mapping[str, Any]] | None = None, *, roll: str = "o_parcel") -> str:
     """The matcher's d_lot view (resolve.connect): every parcel a debt names, today's number of a
-    renumbered parcel, and each rule's rewritten number. d_lot_raw, d_inst and parcel_succ
-    must exist."""
+    renumbered parcel, and each rule's rewritten number. d_lot_raw, d_inst, parcel_succ and the
+    owners' roll (`roll`, with parcel_uid) must exist.
+
+    A rewritten number is left out when the printed number is itself on the roll (the debt
+    would land on two parcels), and when two printed numbers that printed_alike tells apart reach
+    it under any of the county's rules (it may be either one's house)."""
     rules = load_rules() if rules is None else list(rules)
     parts = [
         "SELECT instrument_uid, parcel_uid FROM d_lot_raw",
         "SELECT l.instrument_uid, s.b FROM d_lot_raw l JOIN parcel_succ s ON s.a = l.parcel_uid",
     ]
+    rows = []
     for rule in rules:
         fips = rule["county"]
         sources = ", ".join(_lit(s) for s in rule["sources"])
         number = f"substr(l.parcel_uid, {len(fips) + 2})"
-        parts.append(
-            f"SELECT l.instrument_uid, {_lit(fips + '-')} || "  # noqa: S608 - repo config
-            f"{sql_rewrite(number, rule['steps'])} "
+        rows.append(
+            f"SELECT l.instrument_uid, l.parcel_uid AS printed, {_lit(fips + '-')} || "  # noqa: S608
+            f"{sql_rewrite(number, rule['steps'])} AS rw, {_sql_alnum(number)} AS a, "
+            f"{_sql_layout(number)} AS g "
             f"FROM d_lot_raw l JOIN d_inst i ON i.instrument_uid = l.instrument_uid "
             f"WHERE starts_with(l.parcel_uid, {_lit(fips + '-')}) AND i.source_id IN ({sources})"
+        )
+    if rows:
+        # One window over every rule's rows: rw carries the county, so two rules of one county
+        # that reach one number see each other.
+        parts.append(
+            f"SELECT instrument_uid, rw FROM (SELECT instrument_uid, printed, rw, "  # noqa: S608
+            f"{_sql_ambiguous('rw', 'a', 'g')} AS ambiguous FROM ({' UNION ALL '.join(rows)})) "
+            f"WHERE NOT ambiguous "
+            f"AND (rw = printed OR printed NOT IN (SELECT parcel_uid FROM {roll}))"
         )
     return "CREATE OR REPLACE TEMP VIEW d_lot AS " + " UNION ".join(parts)
 
@@ -257,12 +313,18 @@ def check(
     new = con.execute("""SELECT count(DISTINCT printed) FROM _lot
         WHERE printed NOT IN (SELECT parcel_uid FROM _roll)
           AND rewritten IN (SELECT parcel_uid FROM _roll)""").fetchall()[0][0]
-    # One number printed two ways ('NNNNN-NNNN---NNN' and 'NNNNN-NNNN-NNN') is not a collision;
-    # two different numbers (once separators are dropped) on one roll number are.
-    many = con.execute("""SELECT count(*) FROM (SELECT rewritten FROM _lot
-        WHERE rewritten IN (SELECT parcel_uid FROM _roll)
-        GROUP BY 1 HAVING count(DISTINCT regexp_replace(upper(printed), '[^0-9A-Z]', '', 'g')) > 1)
-        """).fetchall()[0][0]
+    # One number printed two ways ('NNNNN-NNNN---NNN' and 'NNNNN-NNNNNNN') is not a collision;
+    # two numbers that printed_alike tells apart ('1-23' and '12-3') on one roll number are.
+    number = f"substr(printed, {len(fips) + 2})"
+    many = con.execute(f"""SELECT count(DISTINCT rewritten) FROM (SELECT rewritten,
+            {_sql_ambiguous("rewritten", _sql_alnum(number), _sql_layout(number))} AS ambiguous
+        FROM _lot WHERE rewritten IN (SELECT parcel_uid FROM _roll)) WHERE ambiguous
+        """).fetchall()[0][0]  # noqa: S608 - repo config
+    # A printed number already on the roll whose rewrite is another roll number: one debt, two
+    # parcels (the matcher leaves such a rewrite out, but the rule is not one-to-one).
+    two_parcels = con.execute("""SELECT count(DISTINCT printed) FROM _lot
+        WHERE printed IN (SELECT parcel_uid FROM _roll) AND rewritten <> printed
+          AND rewritten IN (SELECT parcel_uid FROM _roll)""").fetchall()[0][0]
     out: dict[str, Any] = {
         "source": source,
         "county": fips,
@@ -271,7 +333,8 @@ def check(
         "joined_as_printed": int(as_printed),
         "joined_by_rule": int(new),
         "roll_numbers_from_two_printed": int(many),
-        "one_to_one": many == 0,
+        "printed_on_two_roll_numbers": int(two_parcels),
+        "one_to_one": many == 0 and two_parcels == 0,
     }
     out.update(_confirm(con, lake, source, owner_sources))
     out["accepted"] = bool(out["one_to_one"] and out.get("confirmed"))
