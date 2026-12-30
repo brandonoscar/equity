@@ -71,7 +71,41 @@ Every recorder source that stores lot numbers was sampled against the county's r
 | Susquehanna and Wayne PA | no roll loaded to compare |
 | the other 13 | 92% to 100% |
 
-## Butler PA and Erie NY
+## Butler PA: 25 more
 
-Not traced. Butler's recorder prints a parcel number only inside the legal text and Erie's index
-names no lot, so both would need their own tie first, and Erie's papers alone are about 740 MB.
+Traced the same way on the same day (the fallback county, not part of the 50). The draw is from the
+57,987 properties with a loan or payoff once the papers are tied.
+
+| Fully right | Butler (25) |
+|---|---:|
+| Data as stored | **3** |
+| Papers tied to properties, on main or with PR 421 and the fixes | 20 |
+| The same with the fixes, and `MTG. RELEASE` read as a partial release | 21 |
+
+**No loan is shown today**, because no recorded paper is tied to a property. The papers do say which
+one they are on: the legal text prints `Parcel:` and the roll's own number (without its final
+`-0000`, and sometimes without a leading zero). That ties 66,039 of 72,041 mortgages, 48,215 of
+59,363 deeds and 48,831 of 85,132 payoffs, and 27,034 payoffs also cite a tied loan. Two checks:
+
+- The county's parcel file prints the recorder's document number of each property's latest sale, at
+  the end of a longer number. On the 23,648 papers that have both and name one property, 23,030
+  (97.4%) agree. Those sales alone tie 28,206 deeds, and the buyer is the roll's owner on 32,025 of
+  32,228 properties (99.4%), against 399 (1.2%) at random.
+- By the printed parcel number, the latest buyer is the roll's owner on 95% to 98% of properties
+  last sold in 2017 to 2022, and on 29% to 43% after that: the roll is from 2023, so newer owners
+  are not on it.
+
+**One live home loan is called paid**, on every version of the code. The county records
+`MTG. RELEASE` when a lender frees one piece of land, and `pa.butler.recorder_index` loads it as a
+full payoff. None of its 9,635 cites a loan, while 4,883 of 5,000 sampled satisfactions do; and
+8,327 (86%) have a deed by the same borrower within 30 days, against 966 of 5,000 (19%). Read as a
+partial release it closes nothing. The cost: on two lots, three gas-company loans that were freed
+from the lot read as open.
+
+What is still wrong on the other lots: financing statements that the lien list does not show.
+
+The roll has only an assessed value, so no equity figure was checked.
+
+## Erie NY
+
+Not traced: its index names no lot, and its papers alone are about 740 MB, over the download limit.
