@@ -13,11 +13,23 @@ renewed. Counts only: no party table is read. A source with judgments and no end
 is labelled `never prints endings` when it has MIN_JUDGMENTS judgments or more, and `too few
 judgments to tell` below that: in neither is an open judgment evidence that it is owed.
 
-Whether a source records payments, from that measure (records_payments): yes when it ended at
-least one of its judgments, no when it holds MIN_JUDGMENTS judgments or more and ended none,
-and None (can't tell) otherwise. reading(measure, status) is equity.debt_status.payment_reading
-on it: an open judgment reads `unpaid` only where the source records payments, else `payoffs
-not checked` (the words equity.matching.payoffs already writes). Unknown is never "no".
+Whether a source records payments, and from when (records_payments_since): the first entry
+year from which endings are dense. A year is dense when, against the judgments entered in it,
+both its judgments that ended and the endings dated in it (whatever the judgment's entry year)
+are at least DENSE_ENDED and at least DENSE_SHARE: the first says its judgments get endings,
+the second that the source was recording endings then (an ending paid before the source
+recorded them would not show). Undated endings count for the first test only. The answer is
+the earliest year Y such that Y and every later entry year are dense, passing over the
+YOUNG_YEARS most recent years before as_of (still young: their judgments have had little time
+to be paid) and years after as_of (typed wrong in the source). None when no year qualifies:
+then the source as a whole is False (MIN_JUDGMENTS or more judgments and no ending) or None
+(can't tell: too few, or only sparse endings), and one stray ending never makes it "yes".
+
+reading(measure, status, entered_on, partly_paid) is equity.debt_status.payment_reading on it:
+an open judgment reads `unpaid` only when it was entered in or after that year; one entered
+before, or with no date, reads `payoffs not checked` (the words equity.matching.payoffs
+already writes); one with a recorded partial payment reads `partly paid, balance not checked`,
+never plain `unpaid`. Unknown is never "no".
 
 index profiles a recorder or clerk index (instrument, instrument_ref): its records and
 judgments, the ending documents it prints (doc_type RELEASE, PARTIAL_RELEASE) by type, their
@@ -36,6 +48,7 @@ when there is an alarm. Exact rules, no AI.
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 import sys
 from collections.abc import Iterable, Mapping
@@ -52,6 +65,9 @@ DROP = 0.5  # the rate fell by half or more
 MIN_POINTS = 0.05  # and by five percentage points or more
 MIN_JUDGMENTS = 100  # judgments in the years compared, in each measure
 MIN_ENDED = 10  # endings before, for "now none" to count
+DENSE_ENDED = 10  # a dense entry year: at least this many of its judgments ended
+DENSE_SHARE = 0.05  # and at least this share of them
+YOUNG_YEARS = 2  # the most recent entry years, passed over by the density rule
 JUDGMENT_DOC_TYPES = ("JUDGMENT_LIEN", "ABSTRACT_OF_JUDGMENT")
 ENDING_DOC_TYPES = ("RELEASE", "PARTIAL_RELEASE")
 RELEASE_REFS = ("releases", "satisfies_judgment", "partial_release")
@@ -66,6 +82,7 @@ class Year:
     partly_paid: int = 0
     assigned: int = 0
     renewed: int = 0
+    ended_in: int = 0  # judgments (any entry year) whose ending is dated in this year
 
 
 @dataclass
@@ -93,18 +110,48 @@ class SourceEndings:
 NOT_MEASURED = "too few judgments to tell"
 
 
-def records_payments(m: SourceEndings) -> bool | None:
-    """True when the source ended at least one of its judgments; False when it holds
-    MIN_JUDGMENTS judgments or more and ended none; None (can't tell) otherwise."""
-    if m.ended:
+def dense(v: Year) -> bool:
+    """Both of the year's tests (module docstring): its judgments ended, and endings dated in
+    it, each at least DENSE_ENDED and DENSE_SHARE of the judgments entered in it."""
+    floor = max(DENSE_ENDED, DENSE_SHARE * v.judgments)
+    return v.judgments > 0 and v.ended >= floor and v.ended_in >= floor
+
+
+def records_payments_since(m: SourceEndings, as_of: dt.date | None = None) -> int | None:
+    """The first entry year from which the source's endings are dense (module docstring)."""
+    today = (as_of or dt.datetime.now(dt.UTC).date()).year
+    counted = sorted((int(y), v) for y, v in m.years.items() if y.isdigit() and int(y) <= today)
+    since = None
+    for year, v in reversed(counted):
+        if year > today - YOUNG_YEARS:
+            continue  # still young: passed over
+        if dense(v):
+            since = year
+        else:
+            break
+    return since
+
+
+def records_payments(m: SourceEndings, as_of: dt.date | None = None) -> bool | None:
+    """True when endings are dense from some entry year on (records_payments_since); False
+    when the source holds MIN_JUDGMENTS judgments or more and ended none; None (can't tell)
+    otherwise: too few judgments, or endings too sparse to rely on."""
+    if records_payments_since(m, as_of) is not None:
         return True
-    return False if m.judgments >= MIN_JUDGMENTS else None
+    return False if not m.ended and m.judgments >= MIN_JUDGMENTS else None
 
 
-def reading(m: SourceEndings | None, status: str) -> str:
-    """What an open judgment of this source may say (equity.debt_status.payment_reading):
-    `unpaid` only when the source records payments. No measure is can't tell."""
-    return debt_status.payment_reading(status, None if m is None else records_payments(m))
+def reading(m: SourceEndings | None, status: str, entered_on: dt.date | None = None,
+            partly_paid: bool = False, as_of: dt.date | None = None) -> str:  # fmt: skip
+    """What a judgment of this source, entered on entered_on, may say
+    (equity.debt_status.payment_reading): `unpaid` only when the source records payments from
+    a year on or before its entry. No measure, no entry date or one after as_of (typed wrong)
+    is can't tell."""
+    since = None if m is None else records_payments_since(m, as_of)
+    today = as_of or dt.datetime.now(dt.UTC).date()
+    covered = (since is not None and entered_on is not None
+               and since <= entered_on.year and entered_on <= today)  # fmt: skip
+    return debt_status.payment_reading(status, covered, partly_paid)
 
 
 def _files(lake: Path, source: str, table: str) -> list[str]:
@@ -165,6 +212,13 @@ def measure(lake: Path, sources: Iterable[str]) -> list[SourceEndings]:
                 yr.partly_paid += int(partly)
                 yr.assigned += int(assigned)
                 yr.renewed += int(renewed)
+            dated = con.execute(f"""
+                WITH j AS ({sql})
+                SELECT CAST(year(e.ended_on) AS VARCHAR), count(*)
+                FROM j JOIN claim_event_ending e ON e.uid = j.uid
+                WHERE e.ended AND e.ended_on IS NOT NULL GROUP BY 1""").fetchall()  # noqa: S608
+            for y, n in dated:
+                years.setdefault(str(y), Year()).ended_in += int(n)
         con.close()
         out.append(SourceEndings(source, dict(sorted(years.items()))))
     return out
