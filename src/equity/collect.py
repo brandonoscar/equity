@@ -194,7 +194,8 @@ def _property(con: duckdb.DuckDBPyConnection, uid: str, debtor_key: str | None,
         "values": [{k: r.get(k) for k in ("source_id", "tax_year", "appraised_total",
                                            "assessed_value", "homestead")} for r in recs],
         "owners": [{"ref": o["ref"], "name": o["raw_name"], "observed_on": o["observed_on"],
-                    **owner_dates.field(o["source_id"]), "owner_type": types.get(o["ref"]),
+                    **owner_dates.field(o["source_id"], uid[:5]),
+                    "owner_type": types.get(o["ref"]),
                     "same_name_key_as_debtor": None if debtor_key is None or not o["raw_name"]
                     else keys.get(str(o["raw_name"])) == debtor_key}
                    for o in sorted(owners.values(), key=lambda o: o["ref"])],

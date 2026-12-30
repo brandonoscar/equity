@@ -1086,7 +1086,8 @@ def transfer_badges(
                 GROUP BY o.source_id ORDER BY o.source_id
             """, [p["name_key"], d["recorded_on"]]).fetchall()  # noqa: S608  # fmt: skip
             for sid, read_on in still:
-                dated = owner_dates.owners_as_of(sid)
+                parts = [owner_dates.owners_as_of(sid, u[:5]) for u in parcels]
+                dated = min((d for d in parts if d), key=lambda o: o.first_day, default=None)
                 if dated is None or dated.first_day > d["recorded_on"]:
                     badges.append("debtor_still_listed")
                 else:

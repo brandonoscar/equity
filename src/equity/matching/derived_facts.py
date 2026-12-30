@@ -617,10 +617,12 @@ lot AS (SELECT DISTINCT l.instrument_uid AS deed_uid, l.parcel_uid, e.deed_on
         FROM deed_lot l JOIN df_deed e ON e.deed_uid = l.instrument_uid
         WHERE l.instrument_uid IN (SELECT deed_uid FROM g)),
 -- a list of config/owner_list_dates.yaml counts from its own date, not the day we read it
-snap AS (SELECT DISTINCT s.parcel_uid, coalesce(y.own_date, s.observed_on) AS observed_on,
-                a.addr_key
+snap AS (SELECT DISTINCT s.parcel_uid, coalesce(c.own_date, y.own_date, s.observed_on)
+                AS observed_on, a.addr_key
          FROM df_snap s JOIN o_party p ON p.party_id = s.party_id
-         LEFT JOIN df_list_date y ON y.source_id = s.source_id
+         LEFT JOIN df_list_date y ON y.source_id = s.source_id AND y.county = ''
+         LEFT JOIN df_list_date c ON c.source_id = s.source_id
+             AND c.county = left(s.parcel_uid, 5)
          JOIN addr a ON a.address_id = p.address_id
          WHERE a.addr_key IS NOT NULL AND s.observed_on IS NOT NULL
            AND s.parcel_uid IN (SELECT parcel_uid FROM lot)),
@@ -2087,10 +2089,11 @@ def compute(
         con.execute(TRANSFER_SQL)
         con.execute(RESALE_SQL)
         _view(con, "df_snap", lake, owner_sources, "owner_snapshot", SNAP_COLS)
-        con.execute("CREATE OR REPLACE TEMP TABLE df_list_date (source_id VARCHAR, own_date DATE)")
-        if dates := owner_dates.load():
-            con.executemany("INSERT INTO df_list_date VALUES (?, ?)",
-                            [(s, d.first_day) for s, d in dates.items()])  # fmt: skip
+        con.execute("CREATE OR REPLACE TEMP TABLE df_list_date "
+                    "(source_id VARCHAR, county VARCHAR, own_date DATE)")  # fmt: skip
+        if dates := [(s, c, d.at(c).first_day) for s, d in owner_dates.load().items()
+                     for c in ("", *d.counties)]:  # fmt: skip
+            con.executemany("INSERT INTO df_list_date VALUES (?, ?, ?)", dates)
         con.execute(STILL_MAILING_SQL)
         if registry_sources and _table_exists(con, "company_people"):
             _view(con, "df_role", lake, registry_sources, "business_role", ROLE_COLS)

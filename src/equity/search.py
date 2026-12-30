@@ -1012,7 +1012,7 @@ def show(con: duckdb.DuckDBPyConnection, ref: str) -> Entity | None:
                     if r["source_id"] == source_id), None)  # fmt: skip
         rec = rec or {}
         e.parcels.append({"parcel_uid": o["parcel_uid"], "observed_on": o["observed_on"],
-                          **owner_dates.field(source_id), **{k: rec.get(k) for k in (
+                          **owner_dates.field(source_id, o["parcel_uid"][:5]), **{k: rec.get(k) for k in (
                               "land_use_desc", "zoning", "tax_year", "appraised_total",
                               "assessed_value", "homestead", "situs_line1", "situs_city",
                               "situs_zip")}})  # fmt: skip
@@ -1522,7 +1522,8 @@ def show_parcel(
     owners = sorted(({"parcel_uid": o["parcel_uid"], "source_id": o["source_id"],
                       "ref": f"{o['source_id']}:{o['party_id']}",
                       "raw_name": who.get((o["source_id"], o["party_id"])),
-                      "observed_on": o["observed_on"], **owner_dates.field(o["source_id"]),
+                      "observed_on": o["observed_on"],
+                      **owner_dates.field(o["source_id"], o["parcel_uid"][:5]),
                       "trust_facts": trust_rows(who.get((o["source_id"], o["party_id"])))}
                      for o in owner_rows),
                     key=lambda o: (str(o["raw_name"]), o["ref"]))  # fmt: skip
@@ -1769,7 +1770,7 @@ def owners_as_of(
     """, [when])  # noqa: S608  # fmt: skip
     out: dict[str, dict[str, Any]] = {}
     for r in snaps:
-        r.update(owner_dates.field(r["ref"].split(":", 1)[0]))
+        r.update(owner_dates.field(r["ref"].split(":", 1)[0], r["parcel_uid"][:5]))
         out.setdefault(r.pop("parcel_uid"), {}).setdefault("snapshot_owners", []).append(r)
     for r in deeds:
         out.setdefault(r.pop("parcel_uid"), {})["last_deed"] = r

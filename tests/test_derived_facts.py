@@ -1043,14 +1043,17 @@ def test_a_federal_suit_is_tied_by_county_only_where_the_united_states_sued(
     }  # fmt: skip
 
 
-@pytest.mark.parametrize(("as_of", "given"), [("2020-08", False), ("2020-10-01", True)])
+@pytest.mark.parametrize(("as_of", "given"), [
+    ("2020-08", False), ("2020-10-01", True),
+    ("2020-10-01 but older in 36061", False)])  # fmt: skip
 def test_an_old_owner_list_does_not_say_the_seller_still_gets_the_tax_bill(
     lake: Path, tmp_path: Path, config: None, monkeypatch: pytest.MonkeyPatch, as_of: str,
     given: bool,
 ) -> None:  # fmt: skip
     """The roll was read in 2026, but its own date is what counts: only a list made after k1
     (2020-09-01) can show who got the bill after it."""
-    dated = owner_dates.OwnerDate(as_of, "test", dt.date(2026, 12, 28))
+    older = {"36061": "2020-08-31"} if "older" in as_of else {}
+    dated = owner_dates.OwnerDate(as_of[:10], "test", dt.date(2026, 12, 28), older)
     monkeypatch.setattr(owner_dates, "load", lambda: {"zz.parcels": dated})
     out = tmp_path / "out"
     run(lake, out, ["zz.debts"], ["zz.parcels"], court_sources=["zz.court"],
