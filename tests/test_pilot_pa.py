@@ -146,3 +146,27 @@ def test_ownership_tie_needs_latest_deed_grantee_equals_current_owner(
            WHERE l.last_grantee = o.owner AND o.owner='SYNTH CO'"""
     ).fetchall()
     assert [r[0] for r in rows] == ["P1"]  # P2 had a later deed out, excluded
+
+
+def test_butler_tax_and_statutory_liens_kept_apart_from_money(
+    con: duckdb.DuckDBPyConnection,
+) -> None:
+    """Butler types tax/mechanics/municipal liens as 'money'; they are separated by case type and
+    kept apart from the genuine civil money count (Dauphin does this by judgment_type='other')."""
+    con.execute(
+        """CREATE TABLE judgment(judgment_uid VARCHAR, case_uid VARCHAR);
+           INSERT INTO judgment VALUES ('j1','c1'),('j2','c2'),('j3','c3'),('j4','c4');
+           CREATE TABLE court_case(case_uid VARCHAR, case_type VARCHAR);
+           INSERT INTO court_case VALUES
+             ('c1','Judgment - Confession'),('c2','Commonwealth Tax Lien'),
+             ('c3','Mechanics Lien Claim'),('c4','Municipal Lien Claim')"""
+    )
+    got = {
+        r[0]
+        for r in con.execute(
+            """SELECT j.judgment_uid FROM judgment j JOIN court_case cc USING(case_uid)
+           WHERE NOT regexp_matches(upper(cc.case_type),
+             '(TAX LIEN|LIEN CLAIM|MUNICIPAL LIEN)')"""
+        ).fetchall()
+    }
+    assert got == {"j1"}  # only the confession is a genuine civil money judgment

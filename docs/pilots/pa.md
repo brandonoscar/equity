@@ -82,12 +82,42 @@ Bars (the county-guide standard, docs/county_guides.md): parcel ties ≥ 49/50, 
 Sources: `pa.butler.civil_judgments`, `pa.butler.recorder_index`, `pa.butler.parcels`
 (owner list as of **2023-04-10**), `pa.butler.sheriff_sales`, `pa.butler.last_sale`.
 
-Butler-specific handling:
+Storage: **27,799 judgments** (all typed `money`), 21,281 cases, 96,513 parcels / 95,429 owner rows.
 
-- The court **prints no dispositions or satisfactions**: no judgment can be confirmed paid, so
-  every money judgment is *presumed open* with lower certainty (stated on the lead).
-- The **owner list is from April 2023**; current ownership is as of that date, and recorded deeds
-  since then are weighed for "no later deed out".
-- Parcels in **`pa.butler.sheriff_sales`** are dropped (the property is in or past a sheriff sale).
+Butler differs from Dauphin, and the build handles each difference:
 
-<!-- Butler counts and hand-check results: filled when its build completes. -->
+- The court has **no satisfaction records** (no `judgment_event` table): a money judgment's open
+  status is *presumed*, never confirmed paid. 704 explicit unmapped dispositions are still
+  can't-tell. Stated on every Butler lead.
+- Butler types **tax, mechanics and municipal liens as `money`** (not `other`). They are separated
+  by case type (`Commonwealth/Federal Tax Lien`, `Mechanics/Municipal Lien Claim`) and kept apart
+  from the genuine civil money count.
+- The recorder index publishes **no parcel links** (`instrument_ref` is document-to-document only).
+  So owner identity is the county **owner-of-record list** (`owner_snapshot`, as of **2023-04-10**),
+  corroborated by a recorded sale deed on the parcel (`pa.butler.last_sale`). Parcels in
+  **`pa.butler.sheriff_sales`** are dropped; the 15 parcels with a sale recorded after the list date
+  are dropped (a possible later deed out the April-2023 list cannot show). Value is the `assessed_value`
+  column (Butler's `appraised_land`/`bldg` are null) — assessed, not market.
+
+Step counts — **genuine company money judgments ≥ $30,000, excluding tax/liens**, by judgment and case:
+
+| Age (entered_on) | Judgments | Cases | Companies |
+|---|--:|--:|--:|
+| under 5 years | 267 | 232 | 180 |
+| over 5 years | 214 | 157 | 160 |
+| **all** | **481** | **389** | **336** |
+
+Tax/mechanics/municipal liens kept apart (≥ $30k): 191 judgments / 175 cases / 140 companies.
+
+Confirmed company-owned parcels: **8,941** across 3,122 companies. Companies that are both a ≥ $30k
+genuine-money debtor and a confirmed owner: **16 leads** (`data/derived/pilots/butler/leads.jsonl`,
+each fact cited by `judgment_uid`, `case_type`, `parcel_uid`, last-sale date, `source_id`).
+
+### Second check by hand (Butler)
+
+- **50 parcel ties** (last-sale deed → parcel): **50 of 50 right** — each resolves to a real
+  owner-list parcel (8,953 of 8,953 overall).
+- **Ownership ties**: the 16 leads own **38 parcels** in all; **38 of 38 right** (owner-of-record is
+  the company, a recorded sale deed ties the parcel, not a sheriff sale, not sold after the list).
+- Lead names were read across the judgment and owner sides: all are the same real company
+  (consistent LLC/LP/INC forms, e.g. a limited partnership on both sides), no collisions.
