@@ -1,0 +1,89 @@
+# Made-up towns for measuring the debtor -> owner matcher (tests/fake_county/town.py).
+#
+# Every person, name, street and debt here is invented from a seed: the town knows which
+# debtor is which owner, so the matcher's misses and wrong links can be counted exactly. A
+# rate is the share of cases that get the trait (0 to 1). `defaults` holds every rate; each
+# town names only the ones it changes. These rates are guesses of how recorder and court
+# indexes print names and addresses, not measurements: change them when a real county's are
+# measured (docs and the 656 hand-read names, data/derived/name_check, are the place to start).
+defaults:
+  households: 140
+  # who lives here
+  spouse: 0.45              # a second adult in the household
+  spouse_keeps_surname: 0.15
+  junior: 0.06              # a grown son named for his father, living at home (JR / SR)
+  particle_surname: 0.06    # DE ZORLIN, VAN QUELLOW, MC BRAXETT
+  same_name_twin: 0.05      # a different person with the same first and last name, same town
+  # what they own
+  owns_home: 0.65           # else rents from a landlord in town
+  landlord: 0.12            # an owner who also owns one to three rentals
+  company: 0.08             # an owner whose rentals stand in an LLC's name
+  trust_tr: 0.04            # the home is held as SURNAME GIVEN TR (the owner, as trustee)
+  trust_named: 0.02         # the home is held as THE SURNAME FAMILY TRUST (no person named)
+  # how the assessor roll prints an owner
+  owner_last_first: 0.85    # SURNAME GIVEN M (else GIVEN M SURNAME)
+  owner_comma: 0.15         # SURNAME, GIVEN M
+  owner_middle: 0.6         # the middle initial is printed
+  joint_on_roll: 0.7        # a spouse is on the roll with the owner (SURNAME GIVEN & SPOUSE)
+  mail_spelled_out: 0.1     # mailing line spells the street type (TEST STREET)
+  # who owes a debt
+  debt_owner: 0.35          # an owner (or a co-owner on the roll) owes a recorded debt
+  debt_renter: 0.25
+  debt_junior: 0.4
+  debt_company: 0.4
+  # how a debt prints its debtor
+  debtor_last_first: 0.25   # else GIVEN M SURNAME
+  debtor_middle: 0.4        # the middle initial is printed
+  debtor_middle_full: 0.05  # the middle name is printed in full
+  debtor_nickname: 0.05     # BILL for WILLIAM, where the matcher's list knows the pair
+  debtor_typo: 0.03         # one letter of the surname wrong
+  debtor_spacing: 0.5       # of particle surnames: printed run together (DEZORLIN)
+  debtor_drops_suffix: 0.3  # of juniors: the JR is not printed
+  company_form_spelled: 0.4 # L.L.C. or LIMITED LIABILITY COMPANY for LLC
+  # where a debt says the debtor lives
+  debtor_at_home: 0.6       # the debtor's current home (an owner's roll mailing address)
+  debtor_spelled_out: 0.15  # of those: the street type spelled out
+  debtor_unit: 0.05         # of those: an APT or UNIT added
+  debtor_old_address: 0.15  # an address in town they have left
+  debtor_po_box: 0.1        # a PO box in the town's ZIP
+  # the rest print no address
+  debt_names_parcel: 0.08   # the debt is recorded against the debtor's own parcel
+
+towns:
+  tidy:                     # a county whose indexes print names and addresses alike
+    seed: 1
+    owner_last_first: 1.0
+    debtor_last_first: 0.0
+    debtor_at_home: 0.8
+    debtor_old_address: 0.05
+    debtor_po_box: 0.05
+    debtor_nickname: 0.0
+    debtor_typo: 0.0
+  joint:                    # married owners, trusts and co-owners on most rolls
+    seed: 2
+    spouse: 0.7
+    joint_on_roll: 0.9
+    trust_tr: 0.12
+    trust_named: 0.05
+    debt_owner: 0.45
+  movers:                   # debts that print where the debtor used to live
+    seed: 3
+    debtor_at_home: 0.35
+    debtor_old_address: 0.35
+    debtor_po_box: 0.15
+  companies:                # rentals in LLCs, landlords' and companies' debts
+    seed: 4
+    landlord: 0.3
+    company: 0.3
+    debt_company: 0.6
+    owns_home: 0.5
+  messy:                    # nicknames, typos, run-together surnames, twins and juniors
+    seed: 5
+    particle_surname: 0.2
+    same_name_twin: 0.15
+    junior: 0.15
+    debtor_nickname: 0.15
+    debtor_typo: 0.08
+    debtor_middle_full: 0.15
+    debtor_last_first: 0.5
+    owner_comma: 0.4
