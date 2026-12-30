@@ -53,7 +53,7 @@ from equity.lake_sync import (
     set_aside,
     write_whole,
 )
-from equity.schema.catalog import FACT_TABLES
+from equity.schema.catalog import FACT_TABLES, LOADER_COLUMNS, PROVENANCE_COLUMNS
 
 REREAD = "_reread"
 MODE = "extend"
@@ -489,7 +489,8 @@ def compare(src: Path, aside: Path, at: str) -> dict[str, Any] | None:
             on = " AND ".join(f"w.{c} IS NOT DISTINCT FROM a.{c}" for c in key)
             differ = f"SELECT a.* FROM again a WHERE NOT EXISTS (SELECT 1 FROM was w WHERE {on}"  # noqa: S608
             added = _count(con, f"{differ})")
-            changed = _count(con, f"{differ} AND w.fact_hash = a.fact_hash)") - added
+            same = _same_facts(con, table)
+            changed = _count(con, f"{differ} AND {same})") - added
             cols = ", ".join(f"w.{c}" for c in key[1:])
             gone = con.execute(
                 f"SELECT DISTINCT {cols} FROM was w WHERE NOT EXISTS "  # noqa: S608
@@ -500,7 +501,7 @@ def compare(src: Path, aside: Path, at: str) -> dict[str, Any] | None:
             report[table] = {"added": added, "changed": changed, "gone": len(gone),
                              "gone_keys": [[str(v) for v in r] for r in gone]}  # fmt: skip
             con.execute(f"CREATE TABLE out_{table} AS {differ} "
-                        "AND w.fact_hash = a.fact_hash) ORDER BY ALL")  # fmt: skip
+                        f"AND {same}) ORDER BY ALL")  # fmt: skip
         found = _fingerprint(con, report)
         result = {"at": at, "partitions": plan, "tables": report, "digest": found,
                   "not_read": not_read}  # fmt: skip
@@ -530,6 +531,21 @@ def _read(con: duckdb.DuckDBPyConnection, name: str, files: list[Path], key: lis
         cols = ", ".join(f"NULL AS {c}" for c in [*key, "fact_hash"])
         con.execute(f"CREATE OR REPLACE VIEW {name} AS SELECT {cols} WHERE false")
     return bool(files)
+
+
+def _same_facts(con: duckdb.DuckDBPyConnection, table: str) -> str:
+    """The condition that two readings of a record say the same. fact_hash alone does not tell:
+    it covers the table's columns, so once a table gains one, every row stored before has another
+    (Dauphin's and Westchester's judgment_lien_filing, 2026-12-30). A column only one reading
+    has must be empty there."""
+    skip = {*LOADER_COLUMNS, *PROVENANCE_COLUMNS, *FACT_TABLES[table].unhashed,
+            *FACT_TABLES[table].domain_key}  # fmt: skip
+    was, again = ({str(r[0]) for r in con.execute(f"DESCRIBE {v}").fetchall()} - skip
+                  for v in ("was", "again"))  # fmt: skip
+    facts = [f"w.{c}::VARCHAR IS NOT DISTINCT FROM a.{c}::VARCHAR" for c in sorted(was & again)]
+    facts += [f"w.{c} IS NULL" for c in sorted(was - again)]
+    facts += [f"a.{c} IS NULL" for c in sorted(again - was)]
+    return f"(w.fact_hash = a.fact_hash OR ({' AND '.join(facts) or 'true'}))"
 
 
 def _count(con: duckdb.DuckDBPyConnection, sql: str) -> int:

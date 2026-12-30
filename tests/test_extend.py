@@ -175,6 +175,28 @@ def test_new_days_are_added_and_finished_days_are_left_alone(county: County) -> 
     assert county.rereads() == []
 
 
+def test_a_column_the_table_gained_since_is_no_change(county: County, tmp_path: Path) -> None:
+    """A row's fact_hash covers its table's columns: rows stored before a column was added have
+    another one, though they say the same. A real correction is still found."""
+    for key in [k for k in county.data() if k.startswith(f"{SRC}/instrument/")]:
+        old, new = tmp_path / "old.parquet", tmp_path / "new.parquet"
+        old.write_bytes(county.bucket.objects[key])
+        duckdb.connect().execute(
+            f"COPY (SELECT * EXCLUDE (book, fact_hash), 'before' AS fact_hash "
+            f"FROM read_parquet('{old}')) TO '{new}' (FORMAT parquet)"
+        )
+        county.bucket.objects[key] = new.read_bytes()
+    county.clerk.record(*range(10, 17))
+    rec = county.run(date(2026, 1, 18))
+    assert rec is not None and rec["reread"] == {}
+    number = next(n for n, (at, _) in county.clerk.docs.items() if at == day(16))
+    county.clerk.docs[number] = (day(16), "RELEASE")
+    rec = county.run(date(2026, 1, 25))
+    assert rec is not None and rec["reread"] == {
+        "instrument": {"added": 0, "changed": 1, "gone": 0}
+    }
+
+
 def test_a_second_run_adds_nothing(county: County) -> None:
     county.clerk.record(*range(10, 17))
     county.clerk.docs[f"{day(8)}-late"] = (day(8), "MORTGAGE")
