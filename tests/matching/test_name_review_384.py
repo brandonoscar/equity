@@ -104,3 +104,19 @@ def test_vesting_form_same_as_main(raw, main):
 )
 def test_missing_particles(raw, want):
     assert k(want) in keys(raw)
+
+
+@pytest.mark.parametrize(("raw", "stored"), [
+    ("ZORVAN JANE HEIR", "unknown"),  # HEIR marks an estate at match time only
+    ("HEIR ZORVAN", "unknown"),
+    ("ZORVAN QUELLIN OWNER TRSUT", "unknown"),  # nor does a misspelt TRUST
+    ("ESTATE OF ZORVAN JANE", "estate"),
+    ("ZORVAN JANE DECEASED", "estate"),
+    ("ZORVAN JANE DEC'D", "estate"),
+    ("HEIRS OF ZORVAN JANE", "estate"),
+    ("ZORVAN JANE LIFE ESTATE", "life_estate"),
+    ("ZORVAN JANE TR", "trust"),
+    ("ZORVAN REAL ESTATE", "unknown"),  # as main stores it: no form, no estate
+])  # fmt: skip
+def test_load_time_marks_are_main_s(raw: str, stored: str) -> None:
+    assert vesting_form(raw) == stored

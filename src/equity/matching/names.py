@@ -109,11 +109,20 @@ def vesting_form(raw: str | None) -> str:
         return "unknown"
     if _business(name):
         return "company"
-    if _estate(raw or "") is not None:
+    text = re.sub(r"\bLIFE\s+EST(ATE)?\b|\bREAL\s+ESTATE\b", " ", (raw or "").upper())
+    if _STORED_ESTATE.search(text):  # the raw string: cleaning takes DECEASED and HEIRS out
         return "estate"
-    if _trust(name) is not None:
+    if _STORED_TRUST.search(name):
         return "trust"
     return "unknown"
+
+
+# The marks load time reads, kept as they were when tenancy_form was first stored: words added
+# to ESTATE_MARK and TRUST_MARK for match time (HEIR, a misspelt TRSUT) must not change what a
+# reload stores (the Westchester notices of pendency: 2,145 HEIR names would have moved from
+# 'unknown' to 'estate').
+_STORED_ESTATE = re.compile(r"\b(ESTATE|EST|DECEASED|DECD|DEC'D|HEIRS)\b")
+_STORED_TRUST = re.compile(r"\b(TRUST|TR|TRS|TRUSTEE|TRUSTEES|TTEE|TTEES|TRST)\b")
 
 
 # Words that make a string a trust and are not part of the person's name.
@@ -180,13 +189,16 @@ def _enough(words: list[str]) -> bool:
 
 def _bare(words: list[str]) -> bool:
     """A first name alone: 'JANE', 'JANE B', or 'B JANE' where JANE is a census first name.
-    An initial and any other word is a full name: 'J ZORVAN' is J. Zorvan."""
+    An initial and any other word is a full name: 'J ZORVAN' is J. Zorvan, and so is 'S KIM':
+    a word that is as often a surname as a first name (common_surnames) reads as the surname."""
     core = [w for w in words if w not in SUFFIX]
     if len(core) == 1:
         return True
     if len(core) != 2:
         return False
-    return len(core[1]) == 1 or (len(core[0]) == 1 and core[1] in first_names())
+    if len(core[1]) == 1:
+        return True
+    return len(core[0]) == 1 and core[1] in first_names() and core[1] not in common_surnames()
 
 
 def _words(name: str) -> frozenset[str]:
