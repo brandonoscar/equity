@@ -55,7 +55,7 @@ print 12. Rule: `drop_left: 2`.
 | Same, random pairs | 0 of 3,569 |
 
 KY run on the stored data (`resolve --state KY`). The rule needs the two lines below, so these
-counts come from a local, uncommitted copy of `resolve.py` with them applied:
+counts were taken before the matcher used the rule, from a local copy with it applied:
 
 | Run | Matches | Auto | `lien_names_parcel` |
 |---|---:|---:|---:|
@@ -67,28 +67,11 @@ The rule adds 1,985 auto matches and removes none. 1,984 of those 1,985 parcels 
 matched through the delinquent tax bills. So the rule ties a second debt, the tax-sale bill,
 to parcels we already had, and adds one new parcel.
 
-## Lines for the owner (`src/equity/matching/resolve.py`, cross-linking session)
+## In the matcher
 
-1. In `connect()`, replace the `d_lot` view with the crosswalk's, which is the same view plus
-   one `UNION` branch per rule:
-
-   ```python
-   from equity.matching.parcel_crosswalk import d_lot_sql
-
-   con.execute(d_lot_sql())
-   ```
-
-   in place of
-
-   ```python
-   con.execute("CREATE TEMP VIEW d_lot AS SELECT instrument_uid, parcel_uid FROM d_lot_raw "
-               "UNION SELECT l.instrument_uid, s.b FROM d_lot_raw l "
-               "JOIN parcel_succ s ON s.a = l.parcel_uid")  # fmt: skip
-   ```
-
-2. In `STATES["KY"]`, add `"parcel_on_lien": True`. Without it KY reads no `instrument_parcel`
-   at all, and the rule has nothing to act on. On its own this adds the 7,925 matches above.
-   PR 361 left it off because it adds matches only to lists KY already read.
+`resolve.connect` builds its `d_lot` view with `d_lot_sql()`, and the KY run reads the parcel a
+lien names (`parcel_on_lien`), without which it reads no `instrument_parcel` and the rule does
+nothing.
 
 ## The worst-joining lists after Louisville (21 rules accepted)
 

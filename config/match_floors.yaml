@@ -10,12 +10,12 @@
 #   joint           person_name_address    every run (the joint owner who owes, not the other)
 #
 # Cases that must NOT produce an auto match, in every run: namesake, creditor (the creditor named
-# as debtor; held while the matcher has no such rule, see docs/match_runs.md). Cases that must
+# as debtor, refused by equity.matching.refused). Cases that must
 # leave nothing open: released, vacated.
 seconds_per_run: 20
 floors:
   true_match: {rule: person_name_address, runs: 85}
-  parcel_on_lien: {rule: lien_names_parcel, runs: 51}
+  parcel_on_lien: {rule: lien_names_parcel, runs: 53}
   # No run reads both parcel links and parcel_on_lien yet (NY reads links only); the test
   # raises this the day one does. tests/match_runs proves the case on OH with links added.
   old_parcel: {rule: lien_names_parcel, runs: 0}

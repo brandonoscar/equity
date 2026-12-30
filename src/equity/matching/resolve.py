@@ -112,9 +112,15 @@ With street_town (CT only, approved by the project owner 2026-11-22), also:
   person_name_street_town   same person name_key, street line and town         -> auto
   org_name_street_town      same org_name, street line and town                -> auto
 
+A debtor that is really the creditor (a city, county, treasurer or state, or a name that is the
+same debt's own creditor) is refused before matching (.refused).
+
 Out-of-state owners: property in another state whose tax bill is mailed into this one
 (equity.matching.crossstate builds the national index; owner_basis 'out_of_state'). They
 are owners like any other, so every address rule meets them.
+
+A parcel number the debt list prints differently from the roll also counts as the roll's, by
+the checked rules of config/parcel_id_rules.yaml (.parcel_crosswalk).
 
 Parcel id history: with link sources whose parcel_link rows say a parcel was renumbered,
 split or merged, a lien or record naming the old id also names today's parcel(s).
@@ -151,6 +157,7 @@ Output (Parquet under data/derived/<state>/, which is git-ignored: it names peop
                     creditor of record (see CREDITOR_SQL; assignments not read); for court
                     judgments, the court level, case type and nature of suit as printed and
                     the debtor parties' kinds (raw inputs of the commercial_judgments search)
+  refused_debtors.parquet  each debtor refused as the creditor itself, with the reason
   mortgage_status.parquet  each mortgage on a matched lot: open, or which release closed it,
                     and a signal (sold_since) that never closes it
   lien_status.parquet      each such mortgage: released, open or unknown (releases not
@@ -550,9 +557,12 @@ def connect(
     _view(con, "d_lot_raw", lake, debtor_sources, "instrument_parcel")
     _parcel_successors(con, lake, link_sources or [])
     # A lien that names an old parcel id (renumbered, split, merged) also names today's.
-    con.execute("CREATE TEMP VIEW d_lot AS SELECT instrument_uid, parcel_uid FROM d_lot_raw "
-                "UNION SELECT l.instrument_uid, s.b FROM d_lot_raw l "
-                "JOIN parcel_succ s ON s.a = l.parcel_uid")  # fmt: skip
+    from equity.matching import refused
+    from equity.matching.parcel_crosswalk import d_lot_sql
+
+    # A number the debt list prints differently from the roll also counts as the roll's
+    # (config/parcel_id_rules.yaml).
+    con.execute(d_lot_sql())
     _view(con, "o_party", lake, owner_sources, "party")
     _view(con, "o_snap", lake, owner_sources, "owner_snapshot")
     _view(con, "o_parcel", lake, owner_sources, "parcel")
@@ -629,6 +639,8 @@ def connect(
         _court_debtors(con, lake, court_sources)
     if writ_sources:
         _writ_debtors(con, lake, writ_sources)
+    with step(con, "refused debtors"):
+        refused.refuse(con)
     if parcel_on_lien:
         with step(con, "lots"):
             con.execute(LOTS_SQL)
@@ -2074,6 +2086,7 @@ def run(
         holders,
         lien_status,
         payoffs,
+        refused,
         review,
         transfers,
     )
@@ -2104,6 +2117,7 @@ def run(
         "claims",
         "review_queue",
         "value_estimates",
+        "refused_debtors",
     ]
     tables.extend(decisions.TABLES)
     if registry_sources:
@@ -2175,6 +2189,7 @@ def run(
                         "(FORMAT PARQUET, COMPRESSION ZSTD)")  # fmt: skip
     result = summary(con)
     result["payoffs_not_checked"] = payoffs.summary(con)
+    result["refused_debtors"] = refused.summary(con)
     result["review"] = review.summary(con)
     result["decisions"] = decisions.append_log(con, out)
     if registry_sources:
@@ -3112,7 +3127,9 @@ STATES: dict[str, dict[str, Any]] = {
                       "ky.kenton.parcels", "ky.pendleton.parcels",
                       "ky.fayette.parcels", "ky.laurel.parcels", "ky.mccracken.parcels",
                       "ky.nelson.parcels", "ky.shelby.parcels", "ky.simpson.parcels",
-                      "ky.warren.parcels"]},
+                      "ky.warren.parcels"],
+           # Louisville's bills name the parcel and often no address of the debtor.
+           "parcel_on_lien": True},
     "LA-EBR": {"debtors": ["la.ebr.adjudicated_parcels"], "courts": FEDERAL_COURTS,
                "owners": ["la.eastbatonrouge.parcels"],
                "deeds": ["la.eastbatonrouge.last_transfer"]},
