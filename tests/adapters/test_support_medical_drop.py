@@ -25,16 +25,22 @@ from equity.adapters.recorder_platform import (
 
 # The test's own reading of a type's words (upper case, punctuation as spaces).
 SUPPORT_WORDS = re.compile(
-    r"\bCHILD ?SUPP?\w*|\bSUPPORT (ENFORCEMENT|JUDGE?MENT|JDGT|ORD\w*|LIEN)"
+    r"\bCHILD ?SUPP?\w*|\bSUPPORT (ENFORCEMENT|JUDGE?MENT|JDGT|ORD\w*|LIEN|WITHHOLDING)"
     r"|\bJUDGE?MENT OF SUPPORT\b|\bNOTICE OF SUPPORT\b|\bNT SUPPORT\b|\bFAMILY SUPPORT\b"
+    r"|\bWITHHOLDING FOR SUPPORT\b|\bSUPP (LIEN|JDG)|\bACCRUED SUPP|\bABST SUPP"
+    r"|\bCS LIEN|\bDCSS\b|\bOCSE\b|\bIV D\b"
 )
 MEDICAL_WORDS = re.compile(
     r"\bHOSPITAL|\bHOSP LIEN|\bMEDICAID|\bMEDICADE|\bMEDICARE|\bMEDICAL ASSIST"
-    r"|\bMEDICAL LIEN|\bHEALTH CARE LIEN|\bPHYSICIANS? LIEN|\bAMBULANCE LIEN"
+    r"|\bMEDICAL LIEN|\bMED LIEN|\b(HEALTH|HLTH) CARE LIEN|\bPHYSICIANS? LIEN"
+    r"|\b(AMBULANCE|AMB|EMS) LIEN|\bESTATE RECOVERY"
 )
 WAGE_WORDS = re.compile(r"\bWAGES?\b")
-# Types that look like support or medical liens and are not: kept.
-NOT_SUPPORT = re.compile(r"\bNON SUPPORT\b|\bAFFIDAVIT OF SUPPORT\b")
+# Types that look like support or medical liens and are not: kept. A tax is always kept.
+NOT_SUPPORT = re.compile(
+    r"\bNON ?SUPPORT\b|\bAFFIDAVIT OF SUPPORT\b|\bTAX\b|\bHOSPITAL (DIST|DISTRICT|AUTHORITY)\b"
+    r"|\bAMEND\w* SUPP\b"
+)
 
 # Where the plan found mapped support / hospital codes getting through, by county.
 PINNED_DROPS = {
@@ -48,12 +54,16 @@ PINNED_DROPS = {
     "tx.mitchell.recorder_index": {"CHILD SUPPORT LIEN", "RELEASE CHILD SUPPORT LIEN"},
     "ca.orange.recorder_index": {"155"},
     "wa.pierce.archive_land_records": {"SUPPORT ENFORCEMENT LIEN"},
+    "wv.tyler.recorder_index": {"AFFIDAVIT OF ACCRUED SUPP"},
+    "ca.humboldt.recorder_index": {"AJ01"},  # ABST SUPP JDG
 }
 PINNED_KEPT = {
     "wa.spokane.recorder_index": {"WAGE LIEN", "ASSIGNMENT OF WAGES"},
     "wa.garfield.recorder_index": {"WAGEL", "RELEASEWL", "ASW"},
     "ca.del_norte.recorder_index": {"JDGTAB"},  # JUDGMENT ABSTRACT NON SUPPORT
     "ny.dutchess.clerk_index": {"82"},  # Notice of Health Department Lien
+    "tx.fayette.recorder_index": {"AMEND & SUPP LIEN AFFD"},  # supplemental, not support
+    "oh.crawford.recorder_index": {"JOB & FAMILY LIEN"},  # Brandon's call (PR body)
 }
 
 TYLER = ("tyler_selfservice", "tyler_eagleweb")  # read by tyler_selfservice.load_config
@@ -65,9 +75,11 @@ def words(code: str, v: Any) -> str:
 
 
 def is_support_or_medical(text: str) -> bool:
-    if WAGE_WORDS.search(text) or NOT_SUPPORT.search(text):
+    if NOT_SUPPORT.search(text):
         return False
-    return bool(SUPPORT_WORDS.search(text) or MEDICAL_WORDS.search(text))
+    if SUPPORT_WORDS.search(text):
+        return True  # a wage assignment for child support is child support
+    return not WAGE_WORDS.search(text) and bool(MEDICAL_WORDS.search(text))
 
 
 def raw_configs() -> list[tuple[Path, dict[str, Any]]]:
@@ -152,9 +164,9 @@ def test_no_county_config_maps_a_support_or_medical_lien() -> None:
 
 @pytest.mark.xfail(
     strict=True,
-    reason="HELD_PLATFORMS (Nebraska, dts_paxworld, eagleweb_list, RecorderWorks) wait for the "
-    "owner's test updates in the "
-    "PR body; remove this mark once HELD_PLATFORMS is empty",
+    reason="HELD_PLATFORMS (Nebraska, dts_paxworld, eagleweb_list, RecorderWorks, "
+    "compiled_idx) wait for the owner's test updates in the PR body; remove this mark once "
+    "HELD_PLATFORMS is empty",
 )
 def test_held_platforms_drop_support_and_medical_liens() -> None:
     assert mapped_through(held=True) == {}
@@ -222,6 +234,22 @@ def test_wage_liens_stay_mapped_everywhere() -> None:
         ("AMBULANCE LIEN SATIS", True),
         ("MEDICAID LIEN/FEDERAL", True),
         ("MAL MEDICAL ASSISTANCE LIEN", True),
+        ("AJ01 ABST SUPP JDG", True),
+        ("AFFIDAVIT OF ACCRUED SUPP", True),
+        ("INCOME WITHHOLDING FOR SUPPORT", True),
+        ("WAGE ASSIGNMENT FOR CHILD SUPPORT", True),
+        ("CHILD SUPPORT WAGE WITHHOLDING ORDER", True),
+        ("HOSP LIENS", True),
+        ("MED LIEN", True),
+        ("HLTH CARE LIEN", True),
+        ("DCSS LIEN", True),
+        ("OCSE LIEN", True),
+        ("IV-D LIEN", True),
+        ("ESTATE RECOVERY LIEN", True),
+        ("EMS LIEN", True),
+        ("AMB LIEN", True),
+        ("SUPP LIEN", True),
+        ("CS LIEN", True),
         ("WAGE LIEN", False),
         ("WAGE RELEASE OF LIEN", False),
         ("ASW ASSIGNMENT OF WAGES", False),
@@ -233,6 +261,18 @@ def test_wage_liens_stay_mapped_everywhere() -> None:
         ("AGREEMENTS-AMBULANCE", False),
         ("HOSPITAL DISTRICT DEED", False),
         ("ABSTRACT OF JUDGMENT", False),
+        ("HOSPITAL DIST TAX LIEN", False),
+        ("HOSPITAL AUTHORITY TAX LIEN", False),
+        ("TAX LIEN - HOSPITAL", False),
+        ("HOSPITAL DISTRICT", False),
+        ("LATERAL SUPPORT AGREEMENT", False),
+        ("SUPPORT AGREEMENT", False),
+        ("JUDGMENT NONSUPPORT", False),
+        ("WAGE CLAIM LIEN", False),
+        ("AMEND & SUPP LIEN AFFD", False),
+        ("JOB & FAMILY LIEN", False),
+        ("MECHANICS LIEN", False),
+        ("FEDERAL TAX LIEN", False),
     ],
 )
 def test_classifier(text: str, dropped: bool) -> None:

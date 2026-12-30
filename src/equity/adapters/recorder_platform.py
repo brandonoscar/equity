@@ -73,30 +73,48 @@ ALWAYS_EXCLUDED = re.compile(
 
 # Child-support and hospital / medical-provider liens are dropped on every county, even where
 # a county's config maps the code (owner, 2026-12-30): their releases, assignments and
-# subordinations too, and support judgments (California's notice of support judgment).
-# Medicaid / Medicare and medical-assistance liens count as medical liens. Not matched: a
-# judgment that says it is NOT support ("JUDGMENT ABSTRACT NON SUPPORT"), an immigration
+# subordinations too, support judgments and affidavits of accrued support, and income or wage
+# withholding for support. Medicaid / Medicare, medical-assistance and estate-recovery liens
+# count as medical liens. Not matched: a judgment that says it is NOT support ("JUDGMENT
+# ABSTRACT NON SUPPORT"), lateral-support and other support agreements, an immigration
 # AFFIDAVIT OF SUPPORT, directives to physicians, health-department orders and liens, and
-# licenses. Wage liens and wage assignments are always kept (WAGE wins over every word here).
-_SUPPORT_OR_MEDICAL = re.compile(
+# licenses. Any type naming a TAX is kept (a hospital district's tax lien is a tax), and a
+# wage lien or wage claim is kept unless it also names support.
+_SUPPORT = re.compile(
     r"\bCHILD ?SUPP?\w*"
-    r"|\bSUPPORT (ENFORCEMENT|JU?DGE?M?E?N?T|JDGT|ORDE?R?|LIENS?|RELEASE)\b"
-    r"|\b(FAMILY|SPOUSAL) SUPPORT\b|\bJUDGE?MENT OF SUPPORT\b"
-    r"|\bHOSPITALS?\b(?! DISTRICT)|\bHOSP (LIEN|LN)\b"
-    r"|\bMEDICAL (ASS\w* )?LIENS?\b|\bMEDICAL ASSIST\w*|\bMEDICAI?DE?\b|\bMEDICARE\b"
-    r"|\bHEALTH ?CARE (PROVIDER )?LIENS?\b|\bPHYSICIANS? LIENS?\b|\bAMBULANCE LIENS?\b"
+    r"|\bSUPPORT (ENFORCEMENT|JU?DGE?M?E?N?T|JDGT|ORDE?R?|LIENS?|RELEASE|WITHHOLDING)\b"
+    r"|\b(FAMILY|SPOUSAL) SUPPORT\b|\bJUDGE?MENT OF SUPPORT\b|\bWITHHOLDING FOR SUPPORT\b"
+    r"|\bSUPP (LIENS?|JDGT?|JU?DGE?MENT)\b|\bACCRUED SUPP\w*|\bABST\w* (OF )?SUPP\w*"
+    r"|\bCS LIENS?\b|\bDCSS\b|\bOCSE\b|\bIV D\b"
 )
-_NOT_SUPPORT = re.compile(r"\bNON SUPPORT\b")
+_MEDICAL = re.compile(
+    r"\bHOSPITALS?\b|\bHOSP (LIENS?|LN)\b"
+    r"|\bMED LIENS?\b|\bMEDICAL (ASS\w* )?LIENS?\b|\bMEDICAL ASSIST\w*|\bMEDICAI?DE?\b"
+    r"|\bMEDICARE\b|\b(HEALTH|HLTH) ?CARE (PROVIDER )?LIENS?\b|\bPHYSICIANS? LIENS?\b"
+    r"|\b(AMBULANCE|AMB|EMS) LIENS?\b|\bESTATE RECOVERY\b"
+)
+# Words that say a type is not a support or medical lien: removed before matching (SUPP
+# alone may be supplemental, so only next to a support word does it count).
+_NOT_SUPPORT = re.compile(
+    r"\bNON ?SUPPORT\b|\bHOSPITALS? (DIST|DISTRICT|AUTHORITY)\b"
+    r"|\b(DIST|DISTRICT|AUTHORITY) HOSPITALS?\b"
+    r"|\bAMEND\w* (AND )?SUPP\b"  # an amended and supplemental (mechanic's) lien affidavit
+)
+_TAX = re.compile(r"\bTAX(ES)?\b")
 _WAGE = re.compile(r"\bWAGES?\b")
 
 
 def support_or_medical_lien(text: str) -> bool:
     """Whether a type's code or name says it is a child-support or hospital / medical lien
-    record (dropped on every county). A wage lien or wage assignment never is."""
+    record (dropped on every county). A tax never is; a wage lien is only when it names
+    support (a wage assignment for child support)."""
     t = " ".join(re.sub(r"[^A-Z0-9]+", " ", text.upper()).split())
-    if _WAGE.search(t):
+    if _TAX.search(t):
         return False
-    return _SUPPORT_OR_MEDICAL.search(_NOT_SUPPORT.sub(" ", t)) is not None
+    t = _NOT_SUPPORT.sub(" ", t)
+    if _SUPPORT.search(t):
+        return True
+    return not _WAGE.search(t) and _MEDICAL.search(t) is not None
 
 
 def _type_words(code: str, v: Any) -> str:
@@ -107,11 +125,12 @@ def _type_words(code: str, v: Any) -> str:
 
 
 # Platforms not yet covered: an existing test of each still expects the old load (Nebraska's
-# exclude_codes may hold only vital words; dts_paxworld and eagleweb_list fixtures load every
-# document; RecorderWorks' fake site expects the support-judgment code searched). The owner
-# updates those tests, then empties this (lines in the change's PR body).
+# and compiled_idx's exclude_codes may hold only their listed words; dts_paxworld and
+# eagleweb_list fixtures load every document; RecorderWorks' fake site expects the
+# support-judgment code searched). The owner updates those tests, then empties this (lines in
+# the change's PR body).
 HELD_PLATFORMS = frozenset(
-    {"nebraska_deeds_online", "dts_paxworld", "eagleweb_list", "recorderworks"}
+    {"nebraska_deeds_online", "dts_paxworld", "eagleweb_list", "recorderworks", "compiled_idx"}
 )
 
 
