@@ -1686,6 +1686,18 @@ publisher_updates:
   ga.clayton.court_judgments: null
   # Cowlitz County Auditor's Public Record Search (WA): daily partitions; no cadence checked yet.
   wa.cowlitz.recorder_index: null
+  ca.lassen.recorder_index: null
+  ca.stanislaus.recorder_index: null
+  co.garfield.recorder_index: null
+  ms.madison.recorder_index: null
+  ms.marion.recorder_index: null
+  mt.glacier.recorder_index: null
+  mt.golden_valley.recorder_index: null
+  nc.orange.recorder_index: null
+  nj.salem.recorder_index: null
+  nv.lyon.recorder_index: null
+  oh.knox.recorder_index: null
+  ut.washington.recorder_index: null
   # WA State Archives land records: yearly partitions, a year loaded 90 days after it ends.
   wa.adams.archive_land_records: null
   wa.klickitat.archive_land_records: null

@@ -494,10 +494,57 @@ def test_duprocess_skips_the_list_on_an_empty_day_and_refuses_bad_answers() -> N
         a.search(DAY)
 
 
+def test_duprocess_searches_a_day_over_the_limit_by_party_initial() -> None:
+    def row(i: int) -> dict[str, Any]:
+        return dict(_dup_row(i, "DEED"), inst_num=str(100 + i), book_reel="20171", page=str(i))
+
+    asked: list[str] = []
+
+    def site(rest: dict[str, list[dict[str, Any]]]) -> Handler:
+        def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+            if "isLoginRequired" in url:
+                return 200, _OPEN
+            if "CriteriaSearchCount" in url:
+                return 200, json.dumps({"Count": 3, "Max": 2})
+            (c,) = json.loads(form["criteria_array"])
+            if not c["full_name"]:
+                assert c["name_direction"] is True
+                return 200, json.dumps([row(1), row(2)])
+            assert c["name_direction"] is False
+            asked.append(c["direction"] + c["full_name"])
+            return 200, json.dumps(rest.get(asked[-1], []))
+
+        return handler
+
+    where = {"base_url": "https://x.test/D/", "state": "MS", "county_fips": "28029"}
+    a, _ = _adapter(dup.DuProcess, site({"FB": [row(2), row(3)]}), **where)
+    found = a.search(DAY)
+    assert asked == ["FA", "FB"]  # stops once the day's count is reached
+    assert [d["number"] for d in found.docs] == ["101", "102", "103"]
+    assert (found.read, found.total, found.cap) == (3, 3, None)
+    asked.clear()  # one initial over the limit too: split by the second letter
+    a, _ = _adapter(dup.DuProcess, site({"FP": [row(1), row(2)], "FPB": [row(3)]}), **where)
+    found = a.search(DAY)
+    assert asked[-3:] == ["T9", "FPA", "FPB"] and (found.read, found.cap) == (3, None)
+    a, _ = _adapter(dup.DuProcess, site({}), **where)
+    found = a.search(DAY)  # nothing more: the day stays marked as capped and short
+    assert (found.read, found.total, found.cap) == (2, 3, 2)
+
+
 def test_duprocess_numbers_a_row_without_inst_num_by_its_record_id() -> None:
     rows = [dict(_dup_row(0, "DEED"), inst_num="0"), dict(_dup_row(1, "DEED"), inst_num="")]
     rows.append(dict(_dup_row(2, "DEED"), inst_num="0", gin=0))
     assert [d["number"] for d in dup.parse_rows(rows)] == ["GIN 1835313", "GIN 1835314", ""]
+
+
+def test_duprocess_reads_the_documents_a_row_cites_where_the_config_asks() -> None:
+    cites = "124001 bk:3999/768\n2017013591 bk:13   /591\n124001 bk:3999/768\n124900 bk:4/655"
+    row = dict(_dup_row(0, "RELEASE"), related_instrument=cites + "\nbk:2232/397")
+    # The later number (124900) is the document citing this one; a bare book/page has no number.
+    assert dup.cited_numbers(row) == ["124001", "2017013591"]
+    assert dup.cited_numbers(_dup_row(1, "RELEASE")) == []
+    flags = {a.source_id: a.related for a in dup.duprocess_adapters()}  # type: ignore[attr-defined]
+    assert flags["ms.madison.recorder_index"] and not flags["ms.lowndes.recorder_index"]
 
 
 def test_duprocess_stops_where_the_county_requires_a_login() -> None:
@@ -1461,6 +1508,42 @@ def test_ccs_merges_pair_rows_into_documents_keyed_by_book_and_page() -> None:
     (ref,) = _of(out, "instrument_ref")
     assert ref["from_uid"].endswith(":RBK-1934-995") and ref["ref_type"] == "releases"
     assert ref["to_uid"] == "nc.testcounty.recorder_index:RBK-1894-458"
+
+
+def _ccs_answers(pages: list[str], count: int) -> tuple[di.DayIndexAdapter, FakeSite]:
+    left = list(pages)
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        return 200, _ccs_count(count, count) if form["cmd"] == "search" else left.pop(0)
+
+    return _ccs_adapter(handler)
+
+
+def test_ccs_asks_again_when_the_page_is_short_or_of_another_day() -> None:
+    row = _ccs_row(724990, "D/T", 990, ("TESTOWNER", "ANNE"), ("TESTOWNER BANK", ""))
+    more = _ccs_row(724991, "D/T", 991, ("TESTOWNER", "BOB"), ("TESTOWNER BANK", ""))
+    old = row.replace("06/02/2025", "06/02/1997")
+    for first in (_ccs_page([old]), _ccs_page([row])):
+        a, _ = _ccs_answers([first, _ccs_page([row, more])], 2)
+        found = a.search(DAY)
+        assert found.read == found.total == 2
+        assert [d["filed"] for d in found.docs] == ["06/02/2025"] * 2
+    a, _ = _ccs_answers([_ccs_page([old, old])] * 2, 2)
+    with pytest.raises(di.SearchRefused, match="lists another day"):
+        a.search(DAY)
+    a, _ = _ccs_answers([_ccs_page([row])] * 2, 2)
+    assert a.search(DAY).read == 1  # still short: search_rows_missing marks the day
+
+
+def test_ccs_reads_a_citation_printed_as_the_whole_description() -> None:
+    """Orange NC leaves rki/rbk/rpg empty and prints '6593/208' or 'Other:6593/208'; a legal
+    description that only mentions a book and page is not a citation."""
+    orange = next(c for c in ccs.ccs_asp_adapters() if c.source_id == "nc.orange.recorder_index")
+    pattern = getattr(orange, "legal_citation")  # noqa: B009 (set per county)
+    texts = ("6593/0208", "Other:6593/208", "LOT: 4 SUB: ELM Other:P99/12", "6593/208 & 6594/1")
+    rows = [{"ref": None, "legal": [t]} for t in texts] + [{"ref": "RBK-1-2", "legal": ["3/4"]}]
+    ccs.cite_from_legal(rows, pattern)
+    assert [r["ref"] for r in rows] == ["RBK-6593-208", "RBK-6593-208", None, None, "RBK-1-2"]
 
 
 def test_ccs_reads_every_page_and_marks_a_day_at_the_cap(monkeypatch: pytest.MonkeyPatch) -> None:
