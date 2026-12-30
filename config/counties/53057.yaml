@@ -1,0 +1,45 @@
+source_id: wa.skagit.parcels
+state: WA
+# Skagit County (WA) 'OpenData/AssessorDataParcels' FeatureServer layer 0 'Tax Parcels' on the
+# county's own ArcGIS Server ('This information is updated on a weekly basis'; 83,078 rows on
+# 2026-12-14): owner, owner mailing address, site address, land use and the Assessor's values
+# for TaxYear 2026. 5,269 shapes have no PARCELID and no assessor data, and 3 carry an
+# InactiveDate: the filter leaves them out (about 77,806 rows read, OwnerName on all but a
+# handful). A parcel split for taxation (e.g. open space) is drawn as several shapes with the
+# same PARCELID (up to 22): the lowest OBJECTID wins.
+# Mailing lines: OwnerAdd1-3 stack name / care-of lines above the street line, so the street is
+# the lowest filled line: OwnerAdd3 on 50,863 rows (digits on all but 18), otherwise OwnerAdd2.
+# OwnerAdd3 is mapped as mail_line1 and OwnerAdd2 as mail_line2, which gives the street on both
+# layouts; on the 5,202 rows with both filled, OwnerAdd2 is a name or care-of line (374 rows
+# start 'C/O' / 'ATTN') and rides along after the street. OwnerAdd1 (43,948 rows: second
+# names, 2,559 care-of lines) is not mapped or fetched; on the few rows where it is the only
+# line the mailing address has no street.
+layer_url: https://gis.skagitcountywa.gov/arcgis/rest/services/OpenData/AssessorDataParcels/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.5
+filter: "PARCELID <> '' AND InactiveDate IS NULL"
+county: {constant: "057"}
+use_restrictions: [no_commercial_name_address_lists, no_mailing_list, no_resale]
+fields:
+  parcel_id: PARCELID    # 'P129070' (PNumber is the same)
+  owner1: OwnerName
+  mail_line1: OwnerAdd3
+  mail_line2: OwnerAdd2
+  mail_city: OwnerCity
+  mail_state: OwnerState
+  mail_zip: OwnerZip
+  situs_line1: [SitusStNo, SitusStName]   # SitusStNo blank (never '0') on 27,644 rows
+  situs_state: {const: WA}
+  land_use_code: LandUse # code and label, '(910) UNIMPROVED LAND UNINCORPORATED'
+  bldg_value: BuildingValue
+  total_value: TotalMktValue
+  assessed_value: AssessedValue
+  tax_year: TaxYear
+value_basis: "BuildingValue / TotalMktValue / AssessedValue (text amounts) = the Assessor's building, total market and assessed values (Washington assesses at 100% of true and fair value, RCW 84.40.030) for TaxYear (2026 on every filtered row on 2026-12-14), mapped as tax_year; TaxableValue equals the tax statement's TaxStmtTaxableValue on every row, so the values are those the 2026 taxes were levied on (AppraisalYear 2027 is the next revaluation). Land value is split into ImprLandValue / UnimprLandValue / TimberLandValue / TideLandValue and not mapped. Exemptions mixes the senior / disabled exemption (SNR/DSBL) with government exemptions (EX.ST, EX.FED ...) and SeniorExAdj is '0' for everyone without one, so no homestead is mapped. SaleDate / SalePrice / SaleDeedType (last sale, no recording number or book-page) are not mapped. SitusCSZ ('MT VERNON, WA 98273') has no canonical slot, so the site address has no city or ZIP."
+terms:
+  url: https://gis.skagitcountywa.gov/arcgis/rest/services/OpenData/AssessorDataParcels/FeatureServer
+  summary: "Skagit County GIS public ArcGIS Server FeatureServer in its OpenData folder, free, no login, token or fee. The service description (read 2026-12-14) is a disclaimer only: maps and data are approximate, 'for informational purposes only', not a boundary survey and not to be used for conveyances, use is the user's responsibility; no license, resale, redistribution or mailing-list clause. Washington's Public Records Act, RCW 42.56.070(8), bars agencies from providing lists of individuals for commercial purposes: recorded as no_commercial_name_address_lists (as for the other WA counties) and no_mailing_list, no_resale. gis.skagitcountywa.gov/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

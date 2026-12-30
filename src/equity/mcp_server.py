@@ -10,26 +10,42 @@ only the deterministic search functions: no model, no writes.
 
 An answer about a party, parcel, judgment or lead carries a second text: the "related names"
 block (equity.connections), the names its records tie to it, strongest first. The first text
-is the tool's own JSON, unchanged.
+is one page of the tool's own JSON (equity.answer_pages): whole records, never cut inside one.
+
+Every search answer ends with a "Coverage" text (equity.search_coverage): found, nothing found
+in N sources through a date, or not covered and why. Its last line says which records of how
+many are shown and how to get the next page. The `coverage` tool lists the sources.
 """
 
 from __future__ import annotations
 
 import json
 import sys
+from collections import Counter
 from dataclasses import asdict
 from datetime import date
 from pathlib import Path
 from typing import Any, TextIO
 
+import duckdb
+
+from equity import answer_pages as pages
 from equity import connections as cx
 from equity import facts as facts_mod
 from equity import forensic as fx
 from equity import search as s
+from equity import search_coverage as sc
+from equity.search_counts import COUNTS
+from equity.search_counts import add as count
 from equity.search_index import DEFAULT_DB, connect, not_restricted_refs
 
 PROTOCOL = "2025-06-18"
-MAX_CHARS = 200_000  # a tool result longer than this is cut, and says so
+# tool -> records it gives when no limit is asked for, and the most it gives
+LIMITS = {"search": (25, 500), "leads": (50, 500), "judgments": (25, 200), "address": (25, 500),
+          "category": (25, 500), "creditor_portfolios": (100, 100)}  # fmt: skip
+# lists a search function itself stops at a fixed length (equity.search, equity.forensic)
+STOPS = {"show": {"same_name": 50, "held_as_creditor": 200, "listings_same_name": 50}}
+HOUSEHOLD = 100  # of each kind of lead
 
 _STR = {"type": "string"}
 _INT = {"type": "integer"}
@@ -55,7 +71,9 @@ TOOLS: list[dict[str, Any]] = [
      "inputSchema": {"type": "object", "required": ["debtor_ref", "owner_ref"],
                      "properties": {"debtor_ref": _STR, "owner_ref": _STR}}},
     {"name": "network", "description": "Walk a record's links outward (parcels, documents, "
-     "cases, businesses, same address, same name). same_address and same_name are leads.",
+     "cases, businesses, same address, same name), nearest first. same_address and same_name "
+     "are leads. Agents, lenders, shared addresses and anything tied to over 50 records are "
+     "shown and not walked through (hubs); showing and cut say when nodes were left out.",
      "inputSchema": {"type": "object", "required": ["ref"], "properties": {
          "ref": _STR, "hops": _INT}}},
     {"name": "connections", "description": "Everyone the records tie to a debt, party, "
@@ -66,6 +84,12 @@ TOOLS: list[dict[str, Any]] = [
      "shared name or address). Never a finding that anyone is liable. links: every link row.",
      "inputSchema": {"type": "object", "required": ["ref"], "properties": {
          "ref": _STR, "steps": _INT, "links": {"type": "boolean"}}}},
+    {"name": "coverage", "description": "What this index holds for a state or county: each "
+     "source, its county, kind of record (owners, documents, cases, companies, parcels, names), "
+     "first and last date and when it was read, and the registered sources not in the index. Every "
+     "other answer ends with a Coverage line: found, nothing found, or not covered and why.",
+     "inputSchema": {"type": "object", "required": ["state"], "properties": {
+         "state": _STR, "county": _STR, "kind": {"enum": [*sc.ALL_KINDS]}}}},
     {"name": "leads", "description": "The ranked leads table for a state: grade, net equity, "
      "homestead, bankruptcy, transfers, debt age. Filters are optional.",
      "inputSchema": {"type": "object", "required": ["state"], "properties": {
@@ -146,6 +170,20 @@ TOOLS: list[dict[str, Any]] = [
 ]  # fmt: skip
 
 
+for _t in TOOLS:  # every tool answers in pages
+    _t["inputSchema"]["properties"] |= {"form": {"enum": [*pages.PAGE_CHARS]}, "page": _INT}
+    _t["description"] += (" form=short: smaller pages, empty fields left out, lists inside a "
+                          "record cut to 3 with their total. page: the next page.")  # fmt: skip
+
+
+def _limit(name: str, a: dict[str, Any]) -> int:
+    default, most = LIMITS[name]
+    asked = int(a.get("limit") or default)
+    if asked < 1:
+        raise ValueError(f"limit must be 1 or more, not {asked}")
+    return min(asked, most)
+
+
 def leads(con: Any, a: dict[str, Any]) -> list[dict[str, Any]]:
     conds, params = ["state = ?"], [str(a["state"]).upper()]
     if a.get("grades"):
@@ -157,7 +195,7 @@ def leads(con: Any, a: dict[str, Any]) -> list[dict[str, Any]]:
             params.append(a[key])
     if a.get("exclude_homestead"):
         conds.append("NOT homestead_any")
-    limit = min(int(a.get("limit") or 50), 500)
+    limit = int(a.get("limit") or LIMITS["leads"][0])
     where = " AND ".join(conds) + not_restricted_refs("debtor_refs")
     keys = s.suppression_keys()  # names on a suppression list never come back as leads
     cur = con.execute(f"SELECT * FROM leads WHERE {where} "  # noqa: S608
@@ -173,11 +211,60 @@ def leads(con: Any, a: dict[str, Any]) -> list[dict[str, Any]]:
 
 def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
     """Run one tool against a read-only connection; returns plain data."""
+    return answer(name, a, db)[0]
+
+
+def answer(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> tuple[Any, str]:
+    """One tool's answer, and what its limit left out, in words: one record more than the limit
+    is asked for, and dropped."""
+    if name not in LIMITS:
+        out = _run(name, a, db)
+        full = [f"{k} stops at {n}: there may be more." for k, n in STOPS.get(name, {}).items()
+                if isinstance(out, dict) and len(out.get(k) or []) >= n]  # fmt: skip
+        if name == "household":
+            full = [f"{k} stops at {HOUSEHOLD}: there are more." for k in out.get("cut", [])]
+        return out, " ".join(full)
+    limit = _limit(name, a)
+    out = _run(name, a | {"limit": limit + 1}, db)
+    if name == "category" and not a.get("category"):
+        return out, ""  # the list of categories
+    cut: Any
+    if name == "address":
+        cut = {k: v[:limit] for k, v in out.items()}
+    elif name == "category":  # its limit is per rule
+        seen: Counter[str] = Counter()
+        rows = []
+        for r in out["rows"]:
+            seen[r["rule"]] += 1
+            if seen[r["rule"]] <= limit:
+                rows.append(r)
+        over = [r for r in dict.fromkeys([*out.get("cut", []), *seen])
+                if seen[r] > limit or r in out.get("cut", [])]  # fmt: skip
+        # its own `limit` and `cut` (the rules over it) are for the limit asked for, not one more
+        cut = out | {"rows": rows}
+        cut |= {k: v for k, v in (("limit", limit), ("cut", over)) if k in out}
+    else:
+        cut = out[:limit]
+    more = sum(map(len, _lists(out))) > sum(map(len, _lists(cut)))
+    if name == "judgments" and a.get("with_totals"):
+        con = connect(db, read_only=True)
+        try:
+            cut = {"totals": s.judgment_totals(con, cut), "rows": cut}
+        finally:
+            con.close()
+    return cut, _more(name, limit) if more else ""
+
+
+def _lists(out: Any) -> list[Any]:
+    return [out] if isinstance(out, list) else [v for v in out.values() if isinstance(v, list)]
+
+
+def _run(name: str, a: dict[str, Any], db: Path) -> Any:
     con = connect(db, read_only=True)
     try:
         if name == "search":
             hits = s.search(con, str(a["name"]), a.get("state"), a.get("kind"),
-                            int(a.get("limit") or 25))  # fmt: skip
+                            int(a["limit"]))  # fmt: skip
             return [asdict(h) | {"ref": h.ref} for h in hits]
         if name == "show":
             ref = str(a["ref"])
@@ -192,26 +279,23 @@ def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
         if name == "grade":
             return s.grade_pair(con, str(a["debtor_ref"]), str(a["owner_ref"]))
         if name == "network":
-            return s.network(con, str(a["ref"]), int(a.get("hops") or 2))
+            return cx.network(con, str(a["ref"]), min(int(a.get("hops") or 2), 4))
         if name == "connections":
             out = cx.connections(con, str(a["ref"]), min(int(a.get("steps") or 2), 3))
             return out if a.get("links") else {k: v for k, v in out.items() if k != "links"}
+        if name == "coverage":
+            return sc.coverage_list(con, str(a["state"]), a.get("county"), a.get("kind"))
         if name == "leads":
             return leads(con, a)
         if name == "judgments":
-            rows = s.judgments(con, a.get("state"), a.get("min_amount"), a.get("creditor_type"),
+            return s.judgments(con, a.get("state"), a.get("min_amount"), a.get("creditor_type"),
                                a.get("grades") or ("A",), bool(a.get("on_parcel_only")),
-                               min(int(a.get("limit") or 25), 200),
+                               int(a["limit"]),
                                ("court_judgment",) if a.get("court_only") else None,
                                bool(a.get("include_satisfied")),
                                bool(a.get("hide_expired")),
                                collect_grades=a.get("collect_grades") or None,
                                min_value=a.get("min_value"))  # fmt: skip
-            return (
-                {"totals": s.judgment_totals(con, rows), "rows": rows}
-                if a.get("with_totals")
-                else rows
-            )
         if name == "judgment":
             from equity.collect import judgment_sheet
 
@@ -221,7 +305,7 @@ def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
             return facts_mod.fact_sheet(con, int(a["lead_id"]))
         if name == "address":
             return s.address_search(con, str(a["address"]), a.get("zip"), a.get("city"),
-                                    int(a.get("limit") or 25))  # fmt: skip
+                                    int(a["limit"]))  # fmt: skip
         if name == "lien_stack":
             day = date.fromisoformat(a["as_of"]) if a.get("as_of") else None
             return fx.priority_stack(con, str(a["parcel"]), a.get("lien"), day)
@@ -232,16 +316,17 @@ def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
         if name == "timeline":
             return fx.timeline(con, str(a["ref"]))
         if name == "household":
-            return fx.household(con, str(a["ref"]))
+            return fx.household(con, str(a["ref"]), HOUSEHOLD)
         if name == "category":
             from equity import opportunities as opp
 
             if not a.get("category"):
                 return opp.list_categories()
             return opp.category_rows(con, str(a["category"]), a.get("state"), a.get("name"),
-                                     min(int(a.get("limit") or 25), 500))  # fmt: skip
+                                     int(a["limit"]))  # fmt: skip
         if name == "creditor_portfolios":
-            return fx.creditor_portfolios(con, str(a["state"]), int(a.get("min_leads") or 3))
+            return fx.creditor_portfolios(con, str(a["state"]), int(a.get("min_leads") or 3),
+                                           int(a["limit"]))  # fmt: skip
         raise ValueError(f"unknown tool {name!r}")
     finally:
         con.close()
@@ -276,16 +361,81 @@ def related(name: str, a: dict[str, Any], result: Any, db: Path = DEFAULT_DB) ->
     answer is about no record. A failure here is said and never costs the answer itself."""
     if not result:
         return ""
-    con = connect(db, read_only=True)
     try:
-        return cx.related(con, _about(name, a, result, con))
+        con = connect(db, read_only=True)
+        try:
+            return cx.related(con, _about(name, a, result, con))
+        finally:
+            con.close()
     except Exception as exc:
         return f"Related names: not available for this answer ({type(exc).__name__})"
-    finally:
-        con.close()
 
 
-def handle(msg: dict[str, Any], db: Path = DEFAULT_DB) -> dict[str, Any] | None:
+def coverage(name: str, a: dict[str, Any], result: Any, db: Path = DEFAULT_DB,
+             more: bool = False) -> tuple[str, str, str]:  # fmt: skip
+    """An answer's Coverage text (equity.search_coverage, "" for a call that searches nothing),
+    how it ended and the reason; `more` when a limit left records out. A failure here is said and
+    never costs the answer itself."""
+    try:
+        con = connect(db, read_only=True)
+        try:
+            r = sc.report(con, name, a, result, more)
+            return (sc.text(r), r.answer, r.reason) if r else ("", "found", "")
+        finally:
+            con.close()
+    except Exception as exc:
+        kind = type(exc).__name__
+        return f"Coverage: not known for this answer ({kind})", "found" if result else "error", kind
+
+
+def _page(a: dict[str, Any]) -> int:
+    try:
+        return int(a.get("page") or 1)
+    except (TypeError, ValueError):
+        raise ValueError(f"page is a number such as 2, not {a['page']!r}") from None
+
+
+def tool_call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB, counts: Path | None = None
+              ) -> dict[str, Any]:  # fmt: skip
+    """One tool call as MCP content: a page of the answer, the related names, and what was
+    covered and shown. How it ended goes to `counts` (equity.search_counts) when given."""
+    known = name if name in {t["name"] for t in TOOLS} else "unknown"
+    asked, page = {k: v for k, v in a.items() if k not in ("form", "page")}, 1
+    try:
+        form, page = str(a.get("form") or "full"), _page(a)
+        result, note = answer(name, asked, db)
+        shown = pages.paged(result, form, page, note)
+        more = bool(note) and (name in LIMITS or name == "household")
+        covered, end, reason = coverage(name, asked, result, db, more)
+        texts = [shown.text]
+        if page == 1:  # the names and the coverage are the answer's, so they come once
+            texts += [t for t in (related(name, asked, result, db),) if t]
+        last = "\n".join(t for t in (covered if page == 1 else "", shown.showing) if t)
+        texts.append(last)
+        failed = False
+    except Exception as exc:  # a tool error is a result the caller reads, not a crash
+        texts, failed = [f"{type(exc).__name__}: {exc}"], True
+        end, reason = "error", type(exc).__name__
+        # Only a missing record or table says something about what is covered.
+        if isinstance(exc, LookupError | duckdb.CatalogException):
+            covered, said, why = coverage(name, asked, None, db)
+            if said == "not_covered":
+                texts.append(covered)
+                end, reason = said, why
+    if counts is not None and page == 1:
+        count(counts, known, end, reason)
+    return {"content": [{"type": "text", "text": t} for t in texts], "isError": failed}
+
+
+def _more(name: str, limit: int) -> str:
+    most = LIMITS[name][1]
+    what = " for a rule" if name == "category" else ""
+    ask = f"ask for limit up to {most}" if limit < most else "narrow the search: no higher limit"
+    return f"More than {limit} match{what}; {ask}."
+
+
+def handle(msg: dict[str, Any], db: Path = DEFAULT_DB, counts: Path | None = None
+           ) -> dict[str, Any] | None:  # fmt: skip
     """One JSON-RPC message in, its response out (None for a notification)."""
     method, mid = msg.get("method"), msg.get("id")
     if mid is None:
@@ -300,24 +450,19 @@ def handle(msg: dict[str, Any], db: Path = DEFAULT_DB) -> dict[str, Any] | None:
         result = {"tools": TOOLS}
     elif method == "tools/call":
         p = msg.get("params") or {}
-        try:
-            name, args = str(p.get("name")), p.get("arguments") or {}
-            answer = call(name, args, db)
-            text = json.dumps(answer, indent=1, default=str)
-            if len(text) > MAX_CHARS:
-                text = text[:MAX_CHARS] + f"\n... cut at {MAX_CHARS:,} characters; narrow it"
-            texts = [t for t in (text, related(name, args, answer, db)) if t]
-            result = {"content": [{"type": "text", "text": t} for t in texts], "isError": False}
-        except Exception as exc:  # a tool error is a result the caller reads, not a crash
-            result = {"content": [{"type": "text", "text": f"{type(exc).__name__}: {exc}"}],
-                      "isError": True}  # fmt: skip
+        args = p.get("arguments") or {} if isinstance(p, dict) else None
+        if not isinstance(args, dict):
+            return {"jsonrpc": "2.0", "id": mid,
+                    "error": {"code": -32602, "message": "arguments is an object"}}  # fmt: skip
+        result = tool_call(str(p.get("name")), args, db, counts)
     else:
         return {"jsonrpc": "2.0", "id": mid,
                 "error": {"code": -32601, "message": f"method not found: {method}"}}  # fmt: skip
     return {"jsonrpc": "2.0", "id": mid, "result": result}
 
 
-def serve(inp: TextIO = sys.stdin, out: TextIO = sys.stdout, db: Path = DEFAULT_DB) -> None:
+def serve(inp: TextIO = sys.stdin, out: TextIO = sys.stdout, db: Path = DEFAULT_DB,
+          counts: Path | None = None) -> None:  # fmt: skip
     """Newline-delimited JSON-RPC over stdio until stdin closes."""
     for line in inp:
         if not line.strip():
@@ -329,11 +474,13 @@ def serve(inp: TextIO = sys.stdin, out: TextIO = sys.stdout, db: Path = DEFAULT_
                 "jsonrpc": "2.0", "id": None,
                 "error": {"code": -32700, "message": "parse error"}}  # fmt: skip
         else:
-            reply = handle(msg, db)
+            reply = handle(msg, db, counts) if isinstance(msg, dict) else {
+                "jsonrpc": "2.0", "id": None,
+                "error": {"code": -32600, "message": "a message is one JSON object"}}  # fmt: skip
         if reply is not None:
             out.write(json.dumps(reply, default=str) + "\n")
             out.flush()
 
 
 if __name__ == "__main__":  # pragma: no cover
-    serve()
+    serve(counts=COUNTS)

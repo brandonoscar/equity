@@ -1,0 +1,36 @@
+source_id: ut.summit.parcels
+state: UT
+# Summit County (UT) 'TaxParcels' hosted feature layer on the County's ArcGIS Online
+# organization (item snippet 'Tax Parcels used in the Public Notification application. Updated
+# on 7/1/2026.'; data last edited 2026-07-01, a periodic snapshot rather than a live roll)
+# (43,966 rows on 2026-12-14, every row with an OWNERNME1): owner name, owner mailing address
+# and situs street. The item says the layer 'contains redundant geometry in cases where there
+# are multiple condominium units on a given tax parcel': 94 PARCELIDs repeat (194 rows, up to
+# 8 each) and the lowest OBJECTID wins.
+# OWNERNME2 is empty on every row. INCAREOF (care-of names, every sampled value starting 'C/O'
+# or 'ATTN') is not mapped. ADDRESS2 (666 rows) is the second mailing line (no care-of found);
+# PSTLADDRESS holds 8 care-of lines in 43,966. CNVYNAME is the subdivision or condo name, not
+# an owner. PSTLZIP5 / PSTLZIP4 are empty; the ZIP is in ZIP ('84098' or '84098-1234').
+layer_url: https://services2.arcgis.com/gyfpgFh2Wj2gglYD/arcgis/rest/services/TaxParcels/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.5      # services2.arcgis.com/robots.txt answers 403 (no rules)
+county: {constant: "043"}
+fields:
+  parcel_id: PARCELID    # 'PE-2-214'; LOWPARCELID ('154199') is the County's numeric id
+  owner1: OWNERNME1
+  mail_line1: PSTLADDRESS
+  mail_line2: ADDRESS2
+  mail_city: PSTLCITY
+  mail_state: PSTLSTATE
+  mail_zip: ZIP
+  situs_line1: SITEADDRESS   # street line only (35,852 rows); no '0' house numbers
+  situs_state: {const: UT}
+extra_pii: [INCAREOF, OWNERNME2]
+value_basis: "LNDVALUE (land value) and CNTTXBLVAL (current taxable value) are filled, but the layer has no tax-year field and the item names only an update date (7/1/2026), not a roll year, so no values or tax_year are mapped and no assessment facts are emitted. CNTASSDVAL, PRVASSDVAL, USECD / USEDSCRP, CLASSCD / CLASSDSCRP, NGHBRHDCD, CVTTXCD, LGLSTARTDT and LASTUPDATE are empty on every sampled row. No zoning, homestead or deed fields."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=50846a1c1b0b4186abd13e30ff8a926a
+  summary: "Summit County, Utah hosted feature layer 'TaxParcels' on the County's ArcGIS Online organization (the same org holds the County's zoning layers), public, free, no login, token or fee. Item description: 'The published representation of real property areas, combined with assessing and tax information from [County] Assessor and Tax systems, and organized for consumption in desktop and web applications.' No licenseInfo, access information, copyright, resale, mailing-list or use-constraint text on the item, service or layer (read 2026-12-14). services2.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

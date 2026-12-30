@@ -1,0 +1,38 @@
+source_id: or.coos.parcels
+state: OR
+# Coos County (OR) monthly parcel snapshot on the County's ArcGIS Online organization ('Coos
+# County GIS'): service GIS_Online_November_2026, layer 1 'November_2026_Parcels' (item
+# snippet 'November 2026 Parcel Data'; data last edited 2026-11-12) (42,486 rows on
+# 2026-12-14, every row with an OWNER1): owner name, situs address, property class and the
+# County plan zone. No owner mailing address in the layer.
+# THIS URL WILL GO STALE: the County publishes a new dated service every month or few months
+# (GIS_Online_<Month>_<Year>: January, February, March, September and November 2026 are up) and
+# no stable, non-dated parcel service exists in the org (all 17 public services listed on
+# 2026-12-14 are dated). Find the newest with the ArcGIS Online search 'orgid:or6I5QjRIBzpPc8G'
+# and update layer_url (check that the layer index and field names are unchanged).
+# One row per tax account (TXID unique in samples); a map taxlot (TLID) can hold several.
+# OWNER2 (1,706 rows) and OWNER3 (8,317 rows) are not mapped: OWNER2 holds care-of / attention
+# lines on 9 rows and OWNER3 on about 14% of its rows, and a care-of line must never become an
+# owner party (as in 13127.yaml).
+layer_url: https://services.arcgis.com/or6I5QjRIBzpPc8G/arcgis/rest/services/GIS_Online_November_2026/FeatureServer/1
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.5      # services.arcgis.com/robots.txt answers 403 (no rules)
+county: {constant: "011"}
+fields:
+  parcel_id: TXID        # 1690 tax account; TLID ('23S10W00TL0020000') is the map + taxlot
+  owner1: OWNER1
+  situs_line1: SITUSSTR  # street line (28,739 rows); no '0' house numbers
+  situs_city: SITUSCITY
+  situs_state: {const: OR}
+  situs_zip: SITUSZIP    # integer; 0 on 13,361 rows (no ZIP)
+  land_use_desc: PCLCD   # 'RESIDENTIAL - IMPROVED', 'HIGH AND BEST USE FOREST LAND'
+  zoning: PLAN_ZONE      # 'RR-2', 'F', 'EFU'
+extra_pii: [OWNER2, OWNER3]
+value_basis: "AV (assessed value) and RMVLAND / RMVIMPR (real market land / improvements) are present but the layer has no tax-year field and the service names only the snapshot month, not a roll year, so no values or tax_year are mapped and no assessment facts are emitted. TXCD is the tax code area (not mapped). No mailing address, homestead or deed fields."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=10ae37f5c53b436a9c3aac612a6ba163
+  summary: "Coos County, Oregon hosted feature service 'GIS_Online_November_2026' on the County's ArcGIS Online organization (item tagged 'Coos County', snippet 'November 2026 Parcel Data'), public, free, no login, token or fee. No licenseInfo, access information, description, copyright, resale, mailing-list or use-constraint text on the item, service or layer (read 2026-12-14). The County replaces the service with a new dated one periodically, so layer_url must be updated. services.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed); www.arcgis.com/robots.txt allows all agents."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

@@ -30,7 +30,7 @@ from equity.adapters.http import PoliteClient, Response
 from equity.adapters.liens import LienConfigError
 from equity.config import CONFIG_DIR
 
-from ..test_adapter_contract import check_contract
+from ..test_adapter_contract import check_contract, provenance_violations
 
 AT = datetime(2026, 11, 25, tzinfo=UTC)
 FIXTURES = Path(__file__).parents[1] / "fixtures" / "adapters"
@@ -337,9 +337,20 @@ def test_deed_fixtures_are_pseudonymized_and_order_free() -> None:
     assert checked == len(all_deed_adapters())
 
 
-def test_deed_adapters_meet_the_adapter_contract(empty_db) -> None:  # type: ignore[no-untyped-def]
-    for cls in all_deed_adapters():
-        check_contract(cls, sorted((FIXTURES / cls.source_id).glob("*.json")), empty_db)
+DEED_SHARDS = 8  # each a fresh database over every eighth adapter, so the tests run side by side
+
+
+@pytest.mark.parametrize("k", range(DEED_SHARDS))
+def test_deed_adapters_meet_the_adapter_contract(empty_db, k: int) -> None:  # type: ignore[no-untyped-def]
+    for cls in all_deed_adapters()[k::DEED_SHARDS]:
+        files = sorted((FIXTURES / cls.source_id).glob("*.json"))
+        check_contract(cls, files, empty_db, gate=False)
+    assert provenance_violations(empty_db) == []
+
+
+def test_the_deed_shards_cover_every_adapter_once() -> None:
+    ids = [c.source_id for k in range(DEED_SHARDS) for c in all_deed_adapters()[k::DEED_SHARDS]]
+    assert sorted(ids) == sorted(c.source_id for c in all_deed_adapters())
 
 
 def test_a_row_with_several_sales_is_one_deed_per_sale(tmp_path: Path) -> None:
