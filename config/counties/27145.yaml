@@ -15,7 +15,7 @@ county: {constant: "145"}
 filter: "TAXPARCEL IS NOT NULL"
 fields:
   parcel_id: PARCEL       # dotted county parcel number (TAXPARCEL = the same digits, no dots)
-  owner1: OWNER           # 'MELVIN & JOLENE BRETH' (OWNERDISPLAY is the last-name-first form)
+  owner1: OWNER           # 'BOB & ANN TESTOWNER' (OWNERDISPLAY is the last-name-first form)
   mail_line1: OWNERADDR
   mail_city_state_zip: OWNER_CITYSTATEZIP   # 'COLD SPRING MN 56320-8700'
   situs_line1: PROPADDR

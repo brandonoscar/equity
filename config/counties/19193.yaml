@@ -14,9 +14,9 @@ min_interval_s: 1.0
 county: {constant: "193"}
 fields:
   parcel_id: PIN         # '864336400007'; parcel is the Assessor's internal number
-  owner1: deedhldr_name1 # 'WOOSTER MICHAEL J'
-  # deedhldr_name2 is mixed: a care-of line ('% KRIENER FARM MGMT INC'), a name continuation or
-  # a second holder ('TRUPP FAMILY TRUST'), so it is not mapped as owner2.
+  owner1: deedhldr_name1 # 'TESTOWNER BOB J'
+  # deedhldr_name2 is mixed: a care-of line ('% TESTOWNER FARM MGMT INC'), a name continuation or
+  # a second holder ('TESTOWNER FAMILY TRUST'), so it is not mapped as owner2.
   mail_line1: deedhldr_addr1
   mail_line2: deedhldr_addr2
   mail_city: deedhldr_city

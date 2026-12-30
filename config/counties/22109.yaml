@@ -26,7 +26,7 @@ fields:
   owner1: Owner_Name
   mail_line1: Owner_Address
   mail_city_state_zip: Owner_CityStateZipCode   # 'HOUMA LA 70360-    '
-  situs_line1: {join: [Address_Number, Street_Name]}   # '345 RUTH ST'; no site city or ZIP
+  situs_line1: {join: [Address_Number, Street_Name]}   # '100 TEST ST'; no site city or ZIP
   situs_state: {const: LA}
   assessed_value: Assessed_Value
   deed_book: Book

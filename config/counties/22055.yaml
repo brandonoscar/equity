@@ -7,7 +7,7 @@ state: LA
 # instrument numbers. The portal item for this service is private, but the REST service answers
 # anonymous queries (no token, login or CAPTCHA). Owners holds every owner in one string
 # separated by ',,' ('SMITH JOHN,,SMITH JANE'); it is kept whole as owner1 (never split here).
-# Property_Location likewise lists several addresses ('212 GOODIE RD,,214 GOODIE RD,').
+# Property_Location likewise lists several addresses ('100 TEST RD,,102 TEST RD,').
 layer_url: https://maps.lafayettela.gov/arcgis/rest/services/BaseLayers/LCG_Parcels_with_CAMA_Data_View/FeatureServer/0
 order_by: OBJECTID
 location: server_centroid   # parcel point: docs/sources/parcel-geometry.md

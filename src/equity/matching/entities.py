@@ -257,7 +257,7 @@ WHERE v.party_kind <> 'org' AND v.kind NOT IN ('trust', 'estate')
 def compute(
     con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str], state_fips: str | None = None
 ) -> None:
-    from equity.matching.resolve import drop_tables, name_variant_table
+    from equity.matching.resolve import drop_tables, name_variant_table, review_only_debtors
 
     org_key_macro(con)
     attach(con, lake, sources, state_fips)
@@ -266,6 +266,10 @@ def compute(
     name_variant_table(con, "officer_name_variant", "SELECT name FROM company_people")
     con.execute(OFFICER_VARIANT_SQL)
     con.execute("CREATE TEMP TABLE owner_companies AS" + rest)
+    # A debt that may be paid confirms no property, through a company either.
+    for table in ("debtor_companies", "debtor_company_parcels"):
+        con.execute(f"UPDATE {table} SET decision = 'review' "  # noqa: S608 - fixed names
+                    f"WHERE debtor_party_id IN ({review_only_debtors()})")  # fmt: skip
     drop_tables(con, "biz_loose_id", "officer_name_variant")
 
 

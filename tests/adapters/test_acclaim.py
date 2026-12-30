@@ -10,7 +10,7 @@ from collections.abc import Mapping
 from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
-from typing import Any
+from typing import Any, ClassVar
 from urllib.parse import parse_qs
 
 import pytest
@@ -481,6 +481,98 @@ def test_a_day_without_documents_echoes_the_search_form() -> None:
     t = FakeAcclaim(cfg, [], search_page=echo("12/1/2026"))
     with pytest.raises(RuntimeError, match="no results grid"):
         _adapter(sid, t, empty_day_echoes_form=False).fetch(FetchRequest({"day": "2026-12-01"}))
+
+
+SITE_ERROR = "ShowError( 'Error in executing the search. ')"
+
+
+class BadRecord(FakeAcclaim):
+    """Pickens on a day one record breaks the site's query: every search over it answers the
+    error line; a type search without its type answers the grid of the types asked for."""
+
+    TYPES: ClassVar[dict[str, str]] = {"121": "D/POA", "86": "D/DEATH", "149": "DEED",
+                                       "104": "D/MEMO", "241": "MTG", "215": "M/SAT"}  # fmt: skip
+
+    def __init__(self, cfg: AcclaimConfig, rows: list[dict[str, Any]], bad: set[str]) -> None:
+        super().__init__(cfg, rows)
+        self.all, self.bad, self.asked = rows, bad, list[list[str]]()
+
+    def get(self, url: str, headers: Mapping[str, str], timeout: float) -> tuple[int, bytes, str]:
+        if url.endswith("search/SearchTypeDocType"):
+            return 200, "".join(
+                f'<input name="DocTypeInfoCheckBox" title="({t}) A TYPE (OLD)" type="checkbox" '
+                f'value="{i}">' for i, t in self.TYPES.items()).encode(), "text/html"  # fmt: skip
+        return super().get(url, headers, timeout)
+
+    def post(
+        self, url: str, headers: Mapping[str, str], body: bytes, timeout: float
+    ) -> tuple[int, bytes, str]:
+        fields = {k: v[0] for k, v in parse_qs(body.decode(), keep_blank_values=True).items()}
+        if url == self.cfg.search_url and self.bad:
+            return 200, SITE_ERROR.encode(), "text/html"
+        if not url.endswith("search/SearchTypeDocType?Length=6"):
+            return super().post(url, headers, body, timeout)
+        assert (fields["RecordDateFrom"], fields["RecordDateTo"]) == ("12/1/2026", "12/1/2026")
+        ids = fields["DocTypes"].split(",")
+        self.asked.append(ids)
+        asked = {self.TYPES[i] for i in ids}
+        if asked & self.bad:
+            return 200, SITE_ERROR.encode(), "text/html"
+        self.rows = [r for r in self.all if r["DocType"] in asked]
+        page = '<div id="RsltsGrid"></div>' if self.rows else (
+            '<form id="schfrm"><input name="RecordDateFrom" type="text" value="12/1/2026" />'
+            '<input name="RecordDateTo" type="text" value="12/1/2026" /></form>')  # fmt: skip
+        return 200, page.encode(), "text/html"
+
+
+def _pickens_rows(cfg: AcclaimConfig) -> list[dict[str, Any]]:
+    return [_raw(cfg, item_id=n, instrument=f"20261772{n}", book_type="DE", book_page=f"3120/{n}",
+                 doc_type=code, party1="TESTOWNER A<br>TESTOWNER B", party2=f"TESTOWNER {n}",
+                 recorded=_ms(2026, 12, 1, 16, 0, n))
+            for n, code in enumerate(("DEED", "MTG", "M/SAT", "D/MEMO"), 1)]  # fmt: skip
+
+
+def test_pickens_reads_a_day_the_site_cannot_search_by_type() -> None:
+    sid = "sc.pickens.recorder_index"
+    t = BadRecord(_cfg(sid), _pickens_rows(_cfg(sid)), {"D/MEMO"})
+    a = _adapter(sid, t)
+    f = a.fetch(FetchRequest({"day": "2026-12-01"}))
+    body, out = json.loads(f.content), [(r.table, dict(r.row)) for r in a.normalize(f)]
+    assert (body["total"], body["unread_types"]) == (3, ["D/MEMO"])
+    assert {r["instrument_number"] for r in _of(out, "instrument")} == {
+        "202617721", "202617722", "202617723"}  # fmt: skip
+    assert _issues(out)["day_types_unread"] == {"day": "2026-12-01", "read": 3,
+        "unread_types": ["D/MEMO"], "unlisted_types": "not asked"}  # fmt: skip
+    assert _roles(out, f"{sid}:202617721")["grantor"] == ["TESTOWNER A", "TESTOWNER B"]
+    assert not any("86" in ids for ids in t.asked)  # a type never loaded is not asked for
+    assert t.asked.count(["104"]) == 2  # the failing type alone, and once more
+    # The next day's own search works: nothing of the day before is said of it.
+    t.bad, t.rows = set(), t.all
+    body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    assert body["total"] == 4 and "unread_types" not in body
+
+
+def test_a_day_whose_deeds_the_site_cannot_search_stays_refused() -> None:
+    cfg = _cfg("sc.pickens.recorder_index")
+    t = BadRecord(cfg, _pickens_rows(cfg), {"DEED"})
+    with pytest.raises(acclaim.DayRefused, match="cannot be read whole"):
+        _adapter(cfg.source_id, t).fetch(FetchRequest({"day": "2026-12-01"}))
+
+
+def test_a_day_read_by_type_is_refused_when_the_site_is_in_trouble() -> None:
+    sid = "sc.pickens.recorder_index"
+    cfg = _cfg(sid)
+    t = BadRecord(cfg, _pickens_rows(cfg), set(BadRecord.TYPES.values()))
+    with pytest.raises(acclaim.DayRefused, match="cannot be read whole"):
+        _adapter(sid, t).fetch(FetchRequest({"day": "2026-12-01"}))
+    # Only a county whose config has by_type, and only the site's error line, takes that way.
+    for sid_, page in (("nj.hudson.recorder_index", SITE_ERROR), (sid, "<p>Closed</p>")):
+        fake = FakeAcclaim(_cfg(sid_), [], search_page=page)
+        with pytest.raises(acclaim.DayRefused, match="no results grid"):
+            _adapter(sid_, fake).fetch(FetchRequest({"day": "2026-12-01"}))
+        assert not [u for u in fake.gets if "DocType" in u]
+    others = [p for p in acclaim.config_files() if load_config(f"recorders/{p.name}").by_type]
+    assert [p.stem for p in others] == [sid]
 
 
 def test_desoto_empty_day_echoes_both_dates() -> None:

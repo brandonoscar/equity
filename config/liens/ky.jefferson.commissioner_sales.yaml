@@ -5,7 +5,7 @@ county_fips: "21111"   # Jefferson County (Louisville)
 # 'Upcoming Sales' page's download docs/webPush.csv; 90 rows for the 2026-12-11 and 2027-01-08
 # sales on 2026-12-01). Each row: circuit court case number (26CI400113), division, the caption
 # 'PLAINTIFF vs. DEFENDANT, ET AL.', the plaintiff's attorney, sale date, docket number, the
-# property address ('1831 Hale Ave. 40210') and WITHDRAWN when the sale is off. In Kentucky a
+# property address ('100 Test Ave. 40210') and WITHDRAWN when the sale is off. In Kentucky a
 # commissioner's sale is ordered by a circuit court judgment (mortgage foreclosures, and
 # delinquent-tax and code-lien foreclosures brought by the Commonwealth and Louisville Metro).
 # One EXECUTION instrument per case (a case with several counts is one instrument), dated by the

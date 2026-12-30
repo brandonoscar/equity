@@ -39,7 +39,7 @@ import html
 import re
 from collections.abc import Mapping
 from datetime import date, timedelta
-from typing import Any, ClassVar
+from typing import Any, ClassVar, NoReturn
 from urllib.parse import urlencode
 
 from equity.adapters.day_index import DayIndexAdapter, DaySearch, SearchRefused, load_config
@@ -58,6 +58,8 @@ _DETAIL_FIELD = re.compile(
 )
 _REF_TO = re.compile(r"Reference from Other Document \(to\)</span></li>\s*<li>(.*?)</li>", re.S)
 _END_ROW = re.compile(r"<tr><td[^>]*><hr\s*/?></td></tr>", re.I)
+_FORM = re.compile(r"<input[^>]*\bname=[\"']?LDSTARTDATE\b", re.I)
+_COLUMNS = re.compile(r"<th\b", re.I)
 _DIGITS = re.compile(r"\b(\d{3,})\b")
 
 
@@ -124,6 +126,18 @@ def parse_day(page: str) -> list[dict[str, Any]] | None:
     return rows
 
 
+def not_results(page: str, what: str) -> NoReturn:
+    """Refuse a page parse_day cannot read. One raise per kind of page: a build's public log shows
+    the line that failed, never its message."""
+    if not page.strip():
+        raise SearchRefused(f"{what}: it is empty")
+    if _FORM.search(page):
+        raise SearchRefused(f"{what}: it is the search form")
+    if _COLUMNS.search(page):
+        raise SearchRefused(f"{what}: it is a table with other columns")
+    raise SearchRefused(f"{what}: it is {len(page)} characters of something else")
+
+
 def parse_detail(page: str) -> dict[str, Any] | None:
     """One document's number, book, page and the documents it cites; None when the page is not
     a detail page."""
@@ -166,9 +180,10 @@ class MtcountyWebx(DayIndexAdapter):
                  "header_text": "Doc Search List", "body_include": "doc_search_list",
                  "current_app": "doc"}  # fmt: skip
         url = self.search_url + "&" + urlencode(query)
-        rows = parse_day(self.page(url, self.client.get(url)))
+        page = self.page(url, self.client.get(url))
+        rows = parse_day(page)
         if rows is None:
-            raise SearchRefused(f"{self.source_id}: the answer to {first} is not a results page")
+            not_results(page, f"{self.source_id}: the answer to {first} is not a results page")
         return rows
 
     def _day_rows(self, day: date) -> list[dict[str, Any]]:

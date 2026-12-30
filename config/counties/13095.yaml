@@ -13,13 +13,13 @@ county: {constant: "095"}
 fields:
   parcel_id: ParcelNum   # '00372/00020/015'
   owner1: Name
-  # MailAddress1 is a care-of or second addressee line ('% WILLIAM S BOGGUS', 'UNITED HOMES'),
+  # MailAddress1 is a care-of or second addressee line ('% BOB S TESTOWNER', 'UNITED HOMES'),
   # usually empty; MailAddress2 is the street line.
   mail_line1: MailAddress2
   mail_city: MailCity
   mail_state: MailState
   mail_zip: MailZip
-  situs_line1: Address   # '3621 JENNY LN'
+  situs_line1: Address   # '100 TEST LN'
   situs_state: SiteState
   situs_zip: SiteZip
 extra_pii: [MailAddress1]
