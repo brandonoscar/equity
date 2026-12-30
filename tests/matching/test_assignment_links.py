@@ -139,11 +139,13 @@ def test_link_from_tables() -> None:
 def test_combine_lots() -> None:
     from equity.matching.assignment_links import combine
 
-    rows = [("A1", "linked", "M1", "holder", 1), ("A1", "linked", "M1", "holder", 1),
-            ("A2", "linked", "M1", "holder", 1), ("A2", "linked", "M2", "holder", 1),
-            ("A3", "linked", "M1", "mers", 1), ("A3", "no_candidate", None, None, 0),
-            ("A4", "linked", "M1", "holder", 1), ("A4", "one_of_n", None, "doubt", 2),
-            ("A5", "no_candidate", None, None, 0)]  # fmt: skip
+    # each lot's row carries its candidate mortgages; the count is of distinct ones overall
+    rows = [("A1", "linked", "M1", "holder", {"M1"}), ("A1", "linked", "M1", "holder", {"M1"}),
+            ("A2", "linked", "M1", "holder", {"M1"}), ("A2", "linked", "M2", "holder", {"M2"}),
+            ("A3", "linked", "M1", "mers", {"M1"}), ("A3", "no_candidate", None, None, set()),
+            ("A4", "linked", "M1", "holder", {"M1"}),
+            ("A4", "one_of_n", None, "doubt", {"M2", "M3"}),
+            ("A5", "no_candidate", None, None, set())]  # fmt: skip
     assert combine(rows) == [
         ("A1", "linked", "M1", "holder", 1),
         ("A2", "one_of_n", None, "holder", 2),  # the lots disagree
@@ -198,3 +200,71 @@ def test_coverage_gap() -> None:
     link(con)  # the whole history held: both tie
     assert con.execute("SELECT status FROM al_link ORDER BY 1").fetchall() == [
         ("linked",), ("linked",)]  # fmt: skip
+
+
+def test_mers_naming_lenders() -> None:
+    mers_z = "AS BANK FOR MERS NOMINEE ZORVAN"
+    assert tie({mers_z}, {"AS BANK FOR MERS NOMINEE ZORVAN NA"}) == 3  # the same lender
+    assert tie({mers_z}, {MERS}) == 3  # one names no lender
+    assert tie({mers_z}, {"AS FOR MERS NOMINEE QUELLIN ZORVAN"}) == 4  # a word apart
+    assert tie({mers_z}, {"AS FOR MERS NOMINEE QUELLIN"}) is None  # different lenders
+
+
+def test_same_day_transfers_that_do_not_chain() -> None:
+    # two known transfers of M1 by its lender on one day: the holder is not known
+    m1 = m("M1", D(2017, 1, 1), ZORVAN)
+    m1.events += [(D(2019, 1, 1), "C1", {ZORVAN}, {QUELLIN}),
+                  (D(2019, 1, 1), "C2", {ZORVAN}, {BRASKOV})]  # fmt: skip
+    assert m1.holder_at(D(2020, 1, 1)) == set()
+    assert chain_gaps(m1) == ["C1", "C2"]
+
+
+def test_cited_assignment_on_a_lot_its_mortgage_is_not_on() -> None:
+    """C1 cites M9 (on LOT9 only) but is indexed on LOT too: QUELLIN holds a loan there that
+    LOT's records do not show, so its later sale on LOT is not tied to M1."""
+    con = connect()
+    con.execute("""
+        CREATE TABLE al_docs AS SELECT * FROM (VALUES
+          ('M9', 'LOT9', 'MORTGAGE', DATE '2016-01-01'),
+          ('M1', 'LOT', 'MORTGAGE', DATE '2017-01-01'),
+          ('C1', 'LOT', 'ASSIGNMENT', DATE '2018-01-01'),
+          ('C1', 'LOT9', 'ASSIGNMENT', DATE '2018-01-01'),
+          ('A2', 'LOT', 'ASSIGNMENT', DATE '2020-01-01'))
+          t(instrument_uid, lot_uid, doc_type, recorded_on);
+        CREATE TABLE al_names AS SELECT * FROM (VALUES
+          ('M9', 'lender', 'BANK ZORVAN'), ('M1', 'lender', 'QUELLIN TRUST'),
+          ('C1', 'assignor', 'BANK ZORVAN'), ('C1', 'assignee', 'QUELLIN TRUST'),
+          ('A2', 'assignor', 'QUELLIN TRUST'), ('A2', 'assignee', 'BRASKOV LOANS'))
+          t(instrument_uid, role, k);
+        CREATE TABLE al_cited AS SELECT 'C1' AS assignment_uid, 'M9' AS mortgage_uid;
+    """)
+    lots = link(con)
+    assert con.execute("SELECT * FROM al_link").fetchall() == [
+        ("A2", "coverage_gap", None, "holder", 1)]  # fmt: skip
+    assert lots["LOT9"][0].holder_at(D(2021, 1, 1)) == {QUELLIN}
+
+
+def test_undated_documents() -> None:
+    """An undated assignment citing what is not loaded may have moved any loan of its seller;
+    an undated uncited one gets no row (not decided); an undated mortgage is not covered."""
+    con = connect()
+    con.execute("""
+        CREATE TABLE al_docs AS SELECT * FROM (VALUES
+          ('M1', 'LOT', 'MORTGAGE', DATE '2017-01-01'),
+          ('M2', 'LOT2', 'MORTGAGE', NULL),
+          ('C1', 'LOT', 'ASSIGNMENT', NULL),
+          ('U1', 'LOT', 'ASSIGNMENT', NULL),
+          ('A2', 'LOT', 'ASSIGNMENT', DATE '2020-01-01'))
+          t(instrument_uid, lot_uid, doc_type, recorded_on);
+        CREATE TABLE al_names AS SELECT * FROM (VALUES
+          ('M1', 'lender', 'BANK ZORVAN'), ('M2', 'lender', 'BANK ZORVAN'),
+          ('C1', 'assignor', 'BANK ZORVAN'), ('C1', 'assignee', 'QUELLIN TRUST'),
+          ('U1', 'assignor', 'BANK ZORVAN'), ('U1', 'assignee', 'QUELLIN TRUST'),
+          ('A2', 'assignor', 'BANK ZORVAN'), ('A2', 'assignee', 'BRASKOV LOANS'))
+          t(instrument_uid, role, k);
+        CREATE TABLE al_cited AS SELECT 'C1' AS assignment_uid, 'MOD1' AS mortgage_uid;
+    """)
+    lots = link(con, D(2016, 1, 1))
+    assert con.execute("SELECT * FROM al_link").fetchall() == [
+        ("A2", "one_of_n", None, "doubt", 1)]  # fmt: skip
+    assert not lots["LOT2"][0].covered
