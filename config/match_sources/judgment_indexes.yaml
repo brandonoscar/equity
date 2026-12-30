@@ -1,0 +1,2054 @@
+# County judgment indexes no hand-written run entry reads, and what the weekly match
+# does with each (src/equity/match_wiring.py; docs/judgment_wiring.md). Written by
+# `python -m equity.match_wiring measure`; `hold` entries are written by hand and
+# kept as they are.
+#   run + types   read by that run, for those document types only
+#   out           left out by the measured reason (re-measured on the next run)
+#   hold          left out by hand, with the reason
+# sample: counts from a spread sample of the stored load parts, debt records only.
+sources:
+  al.dekalb.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 2909
+      debt_types: {TAX_LIEN_FEDERAL: 5}
+      debts: 5
+      with_debtor: 5
+      three_plus_debtors: 0
+      debtor: {parties: 7, government: 0, companies: 1, doubled: 0}
+      creditor: {parties: 5, government: 5, companies: 0, doubled: 0}
+      company_debtor_records: 1
+      company_with_person: 0
+      sample_parts: 15
+    run: AL
+    types: [TAX_LIEN_FEDERAL]
+  al.shelby.recorder_index: {out: load unfinished (99 of 3644 parts stored), measured_on: '2026-12-28'}
+  az.gila.recorder_index: {out: load unfinished (381 of 15253 parts stored), measured_on: '2026-12-28'}
+  az.yuma.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  ca.calaveras.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 790
+      debt_types: {ABSTRACT_OF_JUDGMENT: 1, TAX_LIEN_STATE: 16, TAX_LIEN_FEDERAL: 1}
+      debts: 18
+      with_debtor: 1
+      three_plus_debtors: 0
+      debtor: {parties: 1, government: 0, companies: 0, doubled: 0}
+      creditor: {parties: 1, government: 1, companies: 0, doubled: 0}
+      company_debtor_records: 0
+      company_with_person: 0
+      sample_parts: 15
+    out: 1 of 18 debt records name a debtor
+  ca.contra_costa.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  ca.del_norte.recorder_index: {out: load unfinished (667 of 3645 parts stored), measured_on: '2026-12-28'}
+  ca.humboldt.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  ca.inyo.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  ca.lake.recorder_index: {out: load unfinished (246 of 19330 parts stored), measured_on: '2026-12-28'}
+  ca.mendocino.recorder_index: {out: load unfinished (2088 of 3650 parts stored), measured_on: '2026-12-28'}
+  ca.modoc.recorder_index: {out: load unfinished (2731 of 3654 parts stored), measured_on: '2026-12-28'}
+  ca.nevada.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 2107
+      debt_types: {ABSTRACT_OF_JUDGMENT: 51, TAX_LIEN_STATE: 17, TAX_LIEN_FEDERAL: 22}
+      debts: 90
+      with_debtor: 68
+      three_plus_debtors: 0
+      debtor: {parties: 68, government: 0, companies: 6, doubled: 0}
+      creditor: {parties: 68, government: 48, companies: 61, doubled: 0}
+      company_debtor_records: 6
+      company_with_person: 0
+      sample_parts: 15
+    run: CA
+    types: [ABSTRACT_OF_JUDGMENT, TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+  ca.orange.recorder_index: {out: load unfinished (2734 of 3650 parts stored), measured_on: '2026-12-28'}
+  ca.san_benito.recorder_index: {out: load unfinished (241 of 14217 parts stored), measured_on: '2026-12-28'}
+  ca.san_luis_obispo.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  ca.san_mateo.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 4921
+      debt_types: {ABSTRACT_OF_JUDGMENT: 79, TAX_LIEN_STATE: 228, TAX_LIEN_FEDERAL: 36}
+      debts: 343
+      with_debtor: 343
+      three_plus_debtors: 7
+      debtor: {parties: 443, government: 1, companies: 167, doubled: 0}
+      creditor: {parties: 350, government: 199, companies: 220, doubled: 0}
+      company_debtor_records: 160
+      company_with_person: 30
+      sample_parts: 15
+    run: CA
+    types: [ABSTRACT_OF_JUDGMENT, TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+  ca.siskiyou.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 445
+      debt_types: {JUDGMENT_LIEN: 4, TAX_LIEN_STATE: 9, TAX_LIEN_FEDERAL: 2}
+      debts: 15
+      with_debtor: 15
+      three_plus_debtors: 1
+      debtor: {parties: 19, government: 0, companies: 0, doubled: 0}
+      creditor: {parties: 16, government: 4, companies: 7, doubled: 0}
+      company_debtor_records: 0
+      company_with_person: 0
+      sample_parts: 15
+    out: no run reads an owner list for this county or a statewide one
+  ca.trinity.recorder_index: {out: load unfinished (851 of 3645 parts stored), measured_on: '2026-12-28'}
+  co.costilla.recorder_index: {out: load unfinished (1276 of 10929 parts stored), measured_on: '2026-12-28'}
+  co.eagle.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 1480
+      debt_types: {JUDGMENT_LIEN: 15, TAX_LIEN_STATE: 1, TAX_LIEN_FEDERAL: 30}
+      debts: 46
+      with_debtor: 0
+      three_plus_debtors: 0
+      debtor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 0
+      company_with_person: 0
+      sample_parts: 15
+    out: 0 of 46 debt records name a debtor
+  co.grand.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 657
+      debt_types: {}
+      sample_parts: 15
+    out: no debt records in the sample
+  co.larimer.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  co.montrose.recorder_index: {out: load unfinished (445 of 39937 parts stored), measured_on: '2026-12-28'}
+  co.ouray.recorder_index: {out: load unfinished (1390 of 3645 parts stored), measured_on: '2026-12-28'}
+  co.rio_grande.recorder_index: {out: load unfinished (1219 of 46495 parts stored), measured_on: '2026-12-28'}
+  co.san_miguel.recorder_index: {out: load unfinished (969 of 46177 parts stored), measured_on: '2026-12-28'}
+  de.newcastle.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 3815
+      debt_types: {TAX_LIEN_FEDERAL: 28}
+      debts: 28
+      with_debtor: 28
+      three_plus_debtors: 0
+      debtor: {parties: 33, government: 1, companies: 10, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 10
+      company_with_person: 0
+      sample_parts: 15
+    run: DE
+    types: [TAX_LIEN_FEDERAL]
+  de.sussex.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 3185
+      debt_types: {TAX_LIEN_FEDERAL: 11}
+      debts: 11
+      with_debtor: 11
+      three_plus_debtors: 0
+      debtor: {parties: 16, government: 0, companies: 6, doubled: 0}
+      creditor: {parties: 11, government: 11, companies: 11, doubled: 0}
+      company_debtor_records: 6
+      company_with_person: 2
+      sample_parts: 15
+    run: DE
+    types: [TAX_LIEN_FEDERAL]
+  fl.gadsden.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 2366
+      debt_types: {JUDGMENT_LIEN: 210, TAX_LIEN_STATE: 25, TAX_LIEN_FEDERAL: 13}
+      debts: 248
+      with_debtor: 248
+      three_plus_debtors: 11
+      debtor: {parties: 329, government: 10, companies: 37, doubled: 0}
+      creditor: {parties: 235, government: 11, companies: 164, doubled: 0}
+      company_debtor_records: 32
+      company_with_person: 12
+      sample_parts: 15
+    run: FL
+    types: [JUDGMENT_LIEN, TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+  fl.highlands.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 2570
+      debt_types: {JUDGMENT_LIEN: 96, TAX_LIEN_STATE: 1, TAX_LIEN_FEDERAL: 6}
+      debts: 103
+      with_debtor: 103
+      three_plus_debtors: 0
+      debtor: {parties: 103, government: 0, companies: 6, doubled: 0}
+      creditor: {parties: 103, government: 15, companies: 56, doubled: 0}
+      company_debtor_records: 6
+      company_with_person: 0
+      sample_parts: 15
+    run: FL
+    types: [JUDGMENT_LIEN, TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+  fl.indian_river.recorder_index: {hold: 'lists every defendant as a debtor: 78% to 82% of judgments with
+      a company debtor also name a person, and the company is often a garnished employer or a lienholder
+      (PR 338)'}
+  fl.martin.recorder_index: {out: load unfinished (16 of 3643 parts stored), measured_on: '2026-12-28'}
+  fl.okaloosa.recorder_index: {out: load unfinished (1073 of 18081 parts stored), measured_on: '2026-12-28'}
+  fl.okeechobee.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 795
+      debt_types: {JUDGMENT_LIEN: 51}
+      debts: 51
+      with_debtor: 51
+      three_plus_debtors: 3
+      debtor: {parties: 59, government: 0, companies: 4, doubled: 0}
+      creditor: {parties: 95, government: 41, companies: 54, doubled: 0}
+      company_debtor_records: 3
+      company_with_person: 3
+      sample_parts: 15
+    run: FL
+    types: [JUDGMENT_LIEN]
+  fl.osceola.recorder_index: {hold: 'lists every defendant as a debtor: 78% to 82% of judgments with a
+      company debtor also name a person, and the company is often a garnished employer or a lienholder
+      (PR 338)'}
+  fl.volusia.recorder_index: {hold: 'lists every defendant as a debtor: 78% to 82% of judgments with a
+      company debtor also name a person, and the company is often a garnished employer or a lienholder
+      (PR 338)'}
+  fl.wakulla.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 661
+      debt_types: {JUDGMENT_LIEN: 43}
+      debts: 43
+      with_debtor: 43
+      three_plus_debtors: 1
+      debtor: {parties: 56, government: 1, companies: 9, doubled: 0}
+      creditor: {parties: 61, government: 6, companies: 52, doubled: 0}
+      company_debtor_records: 6
+      company_with_person: 5
+      sample_parts: 15
+    out: 5 of 6 records with a company debtor also name a person (garnished employers and lienholders
+      listed as debtors)
+  fl.walton.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 2666
+      debt_types: {JUDGMENT_LIEN: 69}
+      debts: 69
+      with_debtor: 69
+      three_plus_debtors: 13
+      debtor: {parties: 188, government: 2, companies: 35, doubled: 0}
+      creditor: {parties: 97, government: 43, companies: 69, doubled: 0}
+      company_debtor_records: 13
+      company_with_person: 11
+      sample_parts: 15
+    out: 11 of 13 records with a company debtor also name a person (garnished employers and lienholders
+      listed as debtors)
+  ga.dougherty.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 10858
+      debt_types: {TAX_LIEN_FEDERAL: 37}
+      debts: 37
+      with_debtor: 37
+      three_plus_debtors: 2
+      debtor: {parties: 47, government: 0, companies: 7, doubled: 0}
+      creditor: {parties: 74, government: 74, companies: 74, doubled: 0}
+      company_debtor_records: 7
+      company_with_person: 1
+      sample_parts: 3
+    run: GA
+    types: [TAX_LIEN_FEDERAL]
+  ga.muscogee.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 1513
+      debt_types: {TAX_LIEN_STATE: 9, TAX_LIEN_FEDERAL: 3}
+      debts: 12
+      with_debtor: 12
+      three_plus_debtors: 0
+      debtor: {parties: 14, government: 0, companies: 7, doubled: 0}
+      creditor: {parties: 15, government: 15, companies: 15, doubled: 0}
+      company_debtor_records: 6
+      company_with_person: 1
+      sample_parts: 15
+    out: no run reads an owner list for this county or a statewide one
+  ga.newton.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 8316
+      debt_types: {TAX_LIEN_FEDERAL: 26}
+      debts: 26
+      with_debtor: 26
+      three_plus_debtors: 0
+      debtor: {parties: 30, government: 0, companies: 7, doubled: 0}
+      creditor: {parties: 52, government: 52, companies: 52, doubled: 0}
+      company_debtor_records: 7
+      company_with_person: 1
+      sample_parts: 2
+    run: GA
+    types: [TAX_LIEN_FEDERAL]
+  ia.cerro_gordo.recorder_index: {out: load unfinished (498 of 14582 parts stored), measured_on: '2026-12-28'}
+  ia.hamilton.recorder_index: {out: load unfinished (1087 of 3645 parts stored), measured_on: '2026-12-28'}
+  id.ada.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  id.blaine.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  id.bonneville.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  id.payette.recorder_index: {out: load unfinished (1681 of 3651 parts stored), measured_on: '2026-12-28'}
+  id.teton.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  id.valley.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  id.washington.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 318
+      debt_types: {ABSTRACT_OF_JUDGMENT: 3}
+      debts: 3
+      with_debtor: 0
+      three_plus_debtors: 0
+      debtor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 0
+      company_with_person: 0
+      sample_parts: 15
+    out: 0 of 3 debt records name a debtor
+  ks.reno.recorder_index: {out: load unfinished (849 of 3644 parts stored), measured_on: '2026-12-28'}
+  ky.fayette.recorder_daily_notebook:
+    measured_on: '2026-12-28'
+    sample:
+      records: 703
+      debt_types: {JUDGMENT_LIEN: 14, TAX_LIEN_STATE: 10, TAX_LIEN_FEDERAL: 3}
+      debts: 27
+      with_debtor: 17
+      three_plus_debtors: 0
+      debtor: {parties: 18, government: 0, companies: 3, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 3
+      company_with_person: 1
+      sample_parts: 5
+    run: KY
+    types: [JUDGMENT_LIEN, TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+  ky.fayette.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 3801
+      debt_types: {JUDGMENT_LIEN: 76, TAX_LIEN_STATE: 132, TAX_LIEN_FEDERAL: 14}
+      debts: 222
+      with_debtor: 90
+      three_plus_debtors: 0
+      debtor: {parties: 96, government: 0, companies: 7, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 7
+      company_with_person: 0
+      sample_parts: 15
+    out: 90 of 222 debt records name a debtor
+  ky.henderson.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 386
+      debt_types: {TAX_LIEN_STATE: 5}
+      debts: 5
+      with_debtor: 5
+      three_plus_debtors: 0
+      debtor: {parties: 6, government: 0, companies: 2, doubled: 0}
+      creditor: {parties: 5, government: 2, companies: 0, doubled: 0}
+      company_debtor_records: 1
+      company_with_person: 0
+      sample_parts: 15
+    out: no run reads an owner list for this county or a statewide one
+  ma.bristol_north.recorder_liens:
+    measured_on: '2026-12-28'
+    sample:
+      records: 4445
+      debt_types: {TAX_LIEN_STATE: 742}
+      debts: 742
+      with_debtor: 742
+      three_plus_debtors: 16
+      debtor: {parties: 874, government: 2, companies: 229, doubled: 0}
+      creditor: {parties: 735, government: 701, companies: 0, doubled: 0}
+      company_debtor_records: 225
+      company_with_person: 66
+      sample_parts: 15
+    run: MA
+    types: [TAX_LIEN_STATE]
+  mi.muskegon.recorder_index: {out: load unfinished (33 of 3651 parts stored), measured_on: '2026-12-28'}
+  mi.wexford.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  mn.mille_lacs.recorder_index: {out: load unfinished (324 of 46495 parts stored), measured_on: '2026-12-28'}
+  ms.copiah.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 228
+      debt_types: {TAX_LIEN_FEDERAL: 6}
+      debts: 6
+      with_debtor: 0
+      three_plus_debtors: 0
+      debtor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      creditor: {parties: 6, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 0
+      company_with_person: 0
+      sample_parts: 15
+    out: 0 of 6 debt records name a debtor
+  ms.desoto.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 2015
+      debt_types: {TAX_LIEN_FEDERAL: 15}
+      debts: 15
+      with_debtor: 15
+      three_plus_debtors: 0
+      debtor: {parties: 17, government: 0, companies: 2, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 2
+      company_with_person: 0
+      sample_parts: 15
+    run: MS-HARRISON
+    types: [TAX_LIEN_FEDERAL]
+  ms.lowndes.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 556
+      debt_types: {TAX_LIEN_FEDERAL: 3}
+      debts: 3
+      with_debtor: 3
+      three_plus_debtors: 0
+      debtor: {parties: 3, government: 0, companies: 0, doubled: 0}
+      creditor: {parties: 3, government: 0, companies: 1, doubled: 0}
+      company_debtor_records: 0
+      company_with_person: 0
+      sample_parts: 15
+    run: MS-HARRISON
+    types: [TAX_LIEN_FEDERAL]
+  mt.gallatin.recorder_index: {out: load unfinished (18 of 17200 parts stored), measured_on: '2026-12-28'}
+  mt.lake.recorder_index: {out: load unfinished (558 of 13851 parts stored), measured_on: '2026-12-28'}
+  mt.lewis_and_clark.recorder_index: {out: load unfinished (2145 of 3650 parts stored), measured_on: '2026-12-28'}
+  mt.lincoln.recorder_index: {out: load unfinished (992 of 3650 parts stored), measured_on: '2026-12-28'}
+  mt.missoula.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 1210
+      debt_types: {TAX_LIEN_FEDERAL: 11}
+      debts: 11
+      with_debtor: 11
+      three_plus_debtors: 1
+      debtor: {parties: 16, government: 0, companies: 1, doubled: 0}
+      creditor: {parties: 11, government: 11, companies: 1, doubled: 0}
+      company_debtor_records: 1
+      company_with_person: 0
+      sample_parts: 15
+    run: MT
+    types: [TAX_LIEN_FEDERAL]
+  nc.avery.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 290
+      debt_types: {}
+      sample_parts: 15
+    out: no debt records in the sample
+  nc.columbus.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 337
+      debt_types: {}
+      sample_parts: 15
+    out: no debt records in the sample
+  nc.forsyth.recorder_index: {out: load unfinished (3650 of 3652 parts stored), measured_on: '2026-12-28'}
+  nc.mcdowell.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 389
+      debt_types: {}
+      sample_parts: 15
+    out: no debt records in the sample
+  nc.robeson.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 661
+      debt_types: {}
+      sample_parts: 15
+    out: no debt records in the sample
+  nc.surry.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 726
+      debt_types: {}
+      sample_parts: 15
+    out: no debt records in the sample
+  nc.transylvania.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 454
+      debt_types: {}
+      sample_parts: 15
+    out: no debt records in the sample
+  nc.yancey.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 171
+      debt_types: {}
+      sample_parts: 15
+    out: no debt records in the sample
+  ne.adams.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 1288
+      debt_types: {TAX_LIEN_STATE: 8, TAX_LIEN_FEDERAL: 1}
+      debts: 9
+      with_debtor: 9
+      three_plus_debtors: 0
+      debtor: {parties: 11, government: 0, companies: 1, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 1
+      company_with_person: 0
+      sample_parts: 15
+    out: no run reads an owner list for this county or a statewide one
+  ne.antelope.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 475
+      debt_types: {TAX_LIEN_STATE: 4}
+      debts: 4
+      with_debtor: 4
+      three_plus_debtors: 0
+      debtor: {parties: 5, government: 0, companies: 1, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 1
+      company_with_person: 0
+      sample_parts: 15
+    out: no run reads an owner list for this county or a statewide one
+  ne.banner.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 82
+      debt_types: {}
+      sample_parts: 15
+    out: no debt records in the sample
+  ne.boone.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 338
+      debt_types: {TAX_LIEN_STATE: 1}
+      debts: 1
+      with_debtor: 1
+      three_plus_debtors: 0
+      debtor: {parties: 1, government: 0, companies: 0, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 0
+      company_with_person: 0
+      sample_parts: 15
+    out: no run reads an owner list for this county or a statewide one
+  ne.box_butte.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 451
+      debt_types: {TAX_LIEN_STATE: 3}
+      debts: 3
+      with_debtor: 3
+      three_plus_debtors: 0
+      debtor: {parties: 4, government: 0, companies: 0, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 0
+      company_with_person: 0
+      sample_parts: 15
+    out: no run reads an owner list for this county or a statewide one
+  ne.boyd.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 128
+      debt_types: {TAX_LIEN_STATE: 2}
+      debts: 2
+      with_debtor: 2
+      three_plus_debtors: 0
+      debtor: {parties: 2, government: 0, companies: 0, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 0
+      company_with_person: 0
+      sample_parts: 15
+    run: NE-COUNTIES
+    types: [TAX_LIEN_STATE]
+  ne.brown.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 189
+      debt_types: {TAX_LIEN_STATE: 1, TAX_LIEN_FEDERAL: 1}
+      debts: 2
+      with_debtor: 2
+      three_plus_debtors: 0
+      debtor: {parties: 3, government: 0, companies: 0, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 0
+      company_with_person: 0
+      sample_parts: 15
+    run: NE-COUNTIES
+    types: [TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+  ne.burt.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 415
+      debt_types: {TAX_LIEN_STATE: 2}
+      debts: 2
+      with_debtor: 0
+      three_plus_debtors: 0
+      debtor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      creditor: {parties: 4, government: 2, companies: 2, doubled: 0}
+      company_debtor_records: 0
+      company_with_person: 0
+      sample_parts: 15
+    out: 0 of 2 debt records name a debtor
+  ne.butler.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 553
+      debt_types: {TAX_LIEN_STATE: 2, TAX_LIEN_FEDERAL: 2}
+      debts: 4
+      with_debtor: 4
+      three_plus_debtors: 0
+      debtor: {parties: 7, government: 0, companies: 0, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 0
+      company_with_person: 0
+      sample_parts: 15
+    out: no run reads an owner list for this county or a statewide one
+  ne.cass.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 1599
+      debt_types: {TAX_LIEN_STATE: 12, TAX_LIEN_FEDERAL: 9}
+      debts: 21
+      with_debtor: 19
+      three_plus_debtors: 0
+      debtor: {parties: 23, government: 0, companies: 5, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 4
+      company_with_person: 0
+      sample_parts: 15
+    run: NE-COUNTIES
+    types: [TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+  ne.cedar.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 519
+      debt_types: {TAX_LIEN_STATE: 3, TAX_LIEN_FEDERAL: 1}
+      debts: 4
+      with_debtor: 4
+      three_plus_debtors: 0
+      debtor: {parties: 4, government: 0, companies: 1, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 1
+      company_with_person: 0
+      sample_parts: 15
+    out: no run reads an owner list for this county or a statewide one
+  ne.chase.recorder_index: {out: load unfinished (16 of 521 parts stored), measured_on: '2026-12-28'}
+  ne.clay.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 374
+      debt_types: {TAX_LIEN_STATE: 2}
+      debts: 2
+      with_debtor: 1
+      three_plus_debtors: 0
+      debtor: {parties: 1, government: 0, companies: 0, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 0
+      company_with_person: 0
+      sample_parts: 15
+    run: NE-COUNTIES
+    types: [TAX_LIEN_STATE]
+  ne.colfax.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 495
+      debt_types: {TAX_LIEN_STATE: 6, TAX_LIEN_FEDERAL: 1}
+      debts: 7
+      with_debtor: 7
+      three_plus_debtors: 0
+      debtor: {parties: 7, government: 0, companies: 0, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 0
+      company_with_person: 0
+      sample_parts: 15
+    run: NE-COUNTIES
+    types: [TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+  ne.cuming.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 527
+      debt_types: {TAX_LIEN_STATE: 1, TAX_LIEN_FEDERAL: 1}
+      debts: 2
+      with_debtor: 2
+      three_plus_debtors: 0
+      debtor: {parties: 3, government: 0, companies: 0, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 0
+      company_with_person: 0
+      sample_parts: 15
+    run: NE-COUNTIES
+    types: [TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+  ne.dakota.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 747
+      debt_types: {TAX_LIEN_STATE: 10, TAX_LIEN_FEDERAL: 7}
+      debts: 17
+      with_debtor: 17
+      three_plus_debtors: 0
+      debtor: {parties: 25, government: 0, companies: 6, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 5
+      company_with_person: 1
+      sample_parts: 15
+    out: no run reads an owner list for this county or a statewide one
+  ne.dawes.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 402
+      debt_types: {}
+      sample_parts: 15
+    out: no debt records in the sample
+  ne.dawson.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 981
+      debt_types: {TAX_LIEN_STATE: 11, TAX_LIEN_FEDERAL: 5}
+      debts: 16
+      with_debtor: 15
+      three_plus_debtors: 0
+      debtor: {parties: 19, government: 0, companies: 1, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 1
+      company_with_person: 0
+      sample_parts: 15
+    run: NE-COUNTIES
+    types: [TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+  ne.fillmore.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 495
+      debt_types: {TAX_LIEN_STATE: 1, TAX_LIEN_FEDERAL: 1}
+      debts: 2
+      with_debtor: 1
+      three_plus_debtors: 0
+      debtor: {parties: 2, government: 0, companies: 0, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 0
+      company_with_person: 0
+      sample_parts: 15
+    out: no run reads an owner list for this county or a statewide one
+  ne.frontier.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 214
+      debt_types: {TAX_LIEN_STATE: 1, TAX_LIEN_FEDERAL: 2}
+      debts: 3
+      with_debtor: 3
+      three_plus_debtors: 0
+      debtor: {parties: 3, government: 0, companies: 2, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 2
+      company_with_person: 0
+      sample_parts: 15
+    out: no run reads an owner list for this county or a statewide one
+  ne.furnas.recorder_index: {out: load unfinished (16 of 521 parts stored), measured_on: '2026-12-28'}
+  ne.gage.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 1024
+      debt_types: {TAX_LIEN_STATE: 3, TAX_LIEN_FEDERAL: 7}
+      debts: 10
+      with_debtor: 10
+      three_plus_debtors: 0
+      debtor: {parties: 14, government: 0, companies: 1, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 1
+      company_with_person: 0
+      sample_parts: 15
+    out: no run reads an owner list for this county or a statewide one
+  ne.garden.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 146
+      debt_types: {TAX_LIEN_STATE: 3}
+      debts: 3
+      with_debtor: 3
+      three_plus_debtors: 0
+      debtor: {parties: 4, government: 0, companies: 0, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 0
+      company_with_person: 0
+      sample_parts: 15
+    out: no run reads an owner list for this county or a statewide one
+  ne.garfield.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 183
+      debt_types: {TAX_LIEN_STATE: 4}
+      debts: 4
+      with_debtor: 4
+      three_plus_debtors: 0
+      debtor: {parties: 4, government: 0, companies: 1, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 1
+      company_with_person: 0
+      sample_parts: 15
+    out: no run reads an owner list for this county or a statewide one
+  ne.gosper.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 179
+      debt_types: {}
+      sample_parts: 15
+    out: no debt records in the sample
+  ne.greeley.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 184
+      debt_types: {}
+      sample_parts: 15
+    out: no debt records in the sample
+  ne.hall.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 2679
+      debt_types: {}
+      sample_parts: 15
+    out: no debt records in the sample
+  ne.hamilton.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 671
+      debt_types: {TAX_LIEN_STATE: 2, TAX_LIEN_FEDERAL: 1}
+      debts: 3
+      with_debtor: 3
+      three_plus_debtors: 0
+      debtor: {parties: 3, government: 0, companies: 1, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 1
+      company_with_person: 0
+      sample_parts: 15
+    out: no run reads an owner list for this county or a statewide one
+  ne.harlan.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 311
+      debt_types: {TAX_LIEN_STATE: 2}
+      debts: 2
+      with_debtor: 2
+      three_plus_debtors: 0
+      debtor: {parties: 2, government: 0, companies: 0, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 0
+      company_with_person: 0
+      sample_parts: 15
+    out: no run reads an owner list for this county or a statewide one
+  ne.hitchcock.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 256
+      debt_types: {TAX_LIEN_STATE: 1}
+      debts: 1
+      with_debtor: 1
+      three_plus_debtors: 0
+      debtor: {parties: 1, government: 0, companies: 1, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 1
+      company_with_person: 0
+      sample_parts: 15
+    out: no run reads an owner list for this county or a statewide one
+  ne.howard.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 438
+      debt_types: {TAX_LIEN_STATE: 1, TAX_LIEN_FEDERAL: 1}
+      debts: 2
+      with_debtor: 2
+      three_plus_debtors: 0
+      debtor: {parties: 2, government: 0, companies: 0, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 0
+      company_with_person: 0
+      sample_parts: 15
+    out: no run reads an owner list for this county or a statewide one
+  ne.jefferson.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 426
+      debt_types: {TAX_LIEN_STATE: 5, TAX_LIEN_FEDERAL: 1}
+      debts: 6
+      with_debtor: 6
+      three_plus_debtors: 0
+      debtor: {parties: 6, government: 0, companies: 0, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 0
+      company_with_person: 0
+      sample_parts: 15
+    run: NE-COUNTIES
+    types: [TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+  ne.johnson.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 209
+      debt_types: {}
+      sample_parts: 15
+    out: no debt records in the sample
+  ne.kearney.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 386
+      debt_types: {TAX_LIEN_STATE: 5}
+      debts: 5
+      with_debtor: 5
+      three_plus_debtors: 0
+      debtor: {parties: 7, government: 0, companies: 1, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 1
+      company_with_person: 0
+      sample_parts: 15
+    run: NE-COUNTIES
+    types: [TAX_LIEN_STATE]
+  ne.keith.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 539
+      debt_types: {TAX_LIEN_STATE: 5}
+      debts: 5
+      with_debtor: 5
+      three_plus_debtors: 0
+      debtor: {parties: 5, government: 0, companies: 2, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 2
+      company_with_person: 0
+      sample_parts: 15
+    run: NE-COUNTIES
+    types: [TAX_LIEN_STATE]
+  ne.knox.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 511
+      debt_types: {TAX_LIEN_STATE: 2}
+      debts: 2
+      with_debtor: 2
+      three_plus_debtors: 0
+      debtor: {parties: 2, government: 0, companies: 0, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 0
+      company_with_person: 0
+      sample_parts: 15
+    out: no run reads an owner list for this county or a statewide one
+  ne.madison.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 1645
+      debt_types: {TAX_LIEN_STATE: 25, TAX_LIEN_FEDERAL: 5}
+      debts: 30
+      with_debtor: 24
+      three_plus_debtors: 0
+      debtor: {parties: 25, government: 0, companies: 4, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 4
+      company_with_person: 0
+      sample_parts: 15
+    out: no run reads an owner list for this county or a statewide one
+  ne.merrick.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 553
+      debt_types: {TAX_LIEN_STATE: 2}
+      debts: 2
+      with_debtor: 2
+      three_plus_debtors: 0
+      debtor: {parties: 2, government: 0, companies: 1, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 1
+      company_with_person: 0
+      sample_parts: 15
+    run: NE-COUNTIES
+    types: [TAX_LIEN_STATE]
+  ne.nance.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 237
+      debt_types: {TAX_LIEN_STATE: 2}
+      debts: 2
+      with_debtor: 2
+      three_plus_debtors: 0
+      debtor: {parties: 3, government: 0, companies: 0, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 0
+      company_with_person: 0
+      sample_parts: 15
+    out: no run reads an owner list for this county or a statewide one
+  ne.nemaha.recorder_index: {out: load unfinished (409 of 522 parts stored), measured_on: '2026-12-28'}
+  ne.nuckolls.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  ne.pawnee.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  ne.perkins.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  ne.phelps.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  ne.pierce.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  ne.platte.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  ne.red_willow.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  ne.rock.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  ne.saline.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  ne.saunders.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  ne.scotts_bluff.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  ne.seward.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  ne.sioux.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  ne.stanton.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  ne.thayer.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  ne.thurston.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  ne.valley.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  ne.washington.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  ne.wayne.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  ne.webster.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  ne.york.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  nh.merrimack.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 1639
+      debt_types: {JUDGMENT_LIEN: 3, TAX_LIEN_STATE: 19, TAX_LIEN_FEDERAL: 7}
+      debts: 29
+      with_debtor: 29
+      three_plus_debtors: 19
+      debtor: {parties: 163, government: 0, companies: 17, doubled: 0}
+      creditor: {parties: 29, government: 26, companies: 29, doubled: 0}
+      company_debtor_records: 13
+      company_with_person: 11
+      sample_parts: 15
+    out: 19 of 29 debt records name three or more debtors (every defendant listed as a debtor)
+  nj.burlington.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 11668
+      debt_types: {TAX_LIEN_FEDERAL: 40}
+      debts: 40
+      with_debtor: 39
+      three_plus_debtors: 0
+      debtor: {parties: 52, government: 0, companies: 3, doubled: 0}
+      creditor: {parties: 39, government: 39, companies: 0, doubled: 0}
+      company_debtor_records: 3
+      company_with_person: 1
+      sample_parts: 2
+    run: NJ
+    types: [TAX_LIEN_FEDERAL]
+  nj.hudson.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 2297
+      debt_types: {TAX_LIEN_FEDERAL: 72}
+      debts: 72
+      with_debtor: 72
+      three_plus_debtors: 0
+      debtor: {parties: 72, government: 1, companies: 23, doubled: 0}
+      creditor: {parties: 22, government: 1, companies: 15, doubled: 0}
+      company_debtor_records: 23
+      company_with_person: 0
+      sample_parts: 15
+    run: NJ
+    types: [TAX_LIEN_FEDERAL]
+  nj.union.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  nm.grant.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 373
+      debt_types: {ABSTRACT_OF_JUDGMENT: 2}
+      debts: 2
+      with_debtor: 0
+      three_plus_debtors: 0
+      debtor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 0
+      company_with_person: 0
+      sample_parts: 15
+    out: 0 of 2 debt records name a debtor
+  nm.hidalgo.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 225
+      debt_types: {}
+      sample_parts: 15
+    out: no debt records in the sample
+  nm.otero.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  nm.rio_arriba.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 314
+      debt_types: {ABSTRACT_OF_JUDGMENT: 2, TAX_LIEN_FEDERAL: 1}
+      debts: 3
+      with_debtor: 1
+      three_plus_debtors: 0
+      debtor: {parties: 2, government: 0, companies: 0, doubled: 0}
+      creditor: {parties: 1, government: 1, companies: 0, doubled: 0}
+      company_debtor_records: 0
+      company_with_person: 0
+      sample_parts: 15
+    out: 1 of 3 debt records name a debtor
+  nv.churchill.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 333
+      debt_types: {JUDGMENT_LIEN: 1, TAX_LIEN_STATE: 1, TAX_LIEN_FEDERAL: 1}
+      debts: 3
+      with_debtor: 3
+      three_plus_debtors: 0
+      debtor: {parties: 5, government: 1, companies: 1, doubled: 0}
+      creditor: {parties: 3, government: 1, companies: 2, doubled: 0}
+      company_debtor_records: 1
+      company_with_person: 1
+      sample_parts: 15
+    out: no run reads an owner list for this county or a statewide one
+  nv.elko.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 1216
+      debt_types: {JUDGMENT_LIEN: 6, TAX_LIEN_FEDERAL: 1}
+      debts: 7
+      with_debtor: 7
+      three_plus_debtors: 0
+      debtor: {parties: 7, government: 0, companies: 1, doubled: 0}
+      creditor: {parties: 7, government: 2, companies: 7, doubled: 0}
+      company_debtor_records: 1
+      company_with_person: 0
+      sample_parts: 15
+    run: NV-COUNTIES
+    types: [JUDGMENT_LIEN, TAX_LIEN_FEDERAL]
+  nv.esmeralda.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 465
+      debt_types: {}
+      sample_parts: 15
+    out: no debt records in the sample
+  nv.nye.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  ny.dutchess.clerk_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 3056
+      debt_types: {JUDGMENT_LIEN: 324, TAX_LIEN_FEDERAL: 10}
+      debts: 334
+      with_debtor: 334
+      three_plus_debtors: 3
+      debtor: {parties: 383, government: 1, companies: 71, doubled: 0}
+      creditor: {parties: 378, government: 180, companies: 290, doubled: 0}
+      company_debtor_records: 68
+      company_with_person: 14
+      sample_parts: 15
+    run: NY
+    types: [JUDGMENT_LIEN, TAX_LIEN_FEDERAL]
+  ny.erie.clerk_index: {out: load unfinished (3413 of 3636 parts stored), measured_on: '2026-12-28'}
+  ny.orleans.recorder_index: {out: load unfinished (535 of 8738 parts stored), measured_on: '2026-12-28'}
+  ny.westchester.clerk_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 4660
+      debt_types: {TAX_LIEN_FEDERAL: 62}
+      debts: 62
+      with_debtor: 62
+      three_plus_debtors: 0
+      debtor: {parties: 79, government: 0, companies: 2, doubled: 0}
+      creditor: {parties: 62, government: 62, companies: 62, doubled: 0}
+      company_debtor_records: 2
+      company_with_person: 0
+      sample_parts: 15
+    run: NY
+    types: [TAX_LIEN_FEDERAL]
+  oh.adams.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  oh.crawford.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 1730
+      debt_types: {TAX_LIEN_FEDERAL: 8}
+      debts: 8
+      with_debtor: 0
+      three_plus_debtors: 0
+      debtor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 0
+      company_with_person: 0
+      sample_parts: 15
+    out: 0 of 8 debt records name a debtor
+  oh.delaware.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 2234
+      debt_types: {TAX_LIEN_FEDERAL: 9}
+      debts: 9
+      with_debtor: 9
+      three_plus_debtors: 0
+      debtor: {parties: 11, government: 0, companies: 2, doubled: 0}
+      creditor: {parties: 12, government: 12, companies: 0, doubled: 0}
+      company_debtor_records: 2
+      company_with_person: 0
+      sample_parts: 15
+    run: OH-COUNTIES
+    types: [TAX_LIEN_FEDERAL]
+  oh.gallia.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 1107
+      debt_types: {ABSTRACT_OF_JUDGMENT: 1, TAX_LIEN_FEDERAL: 2}
+      debts: 3
+      with_debtor: 0
+      three_plus_debtors: 0
+      debtor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 0
+      company_with_person: 0
+      sample_parts: 15
+    out: 0 of 3 debt records name a debtor
+  oh.hamilton.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 4884
+      debt_types: {TAX_LIEN_FEDERAL: 29}
+      debts: 29
+      with_debtor: 29
+      three_plus_debtors: 0
+      debtor: {parties: 29, government: 0, companies: 7, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 7
+      company_with_person: 0
+      sample_parts: 15
+    run: OH
+    types: [TAX_LIEN_FEDERAL]
+  oh.lucas.recorder_index: {out: load unfinished (3651 of 3652 parts stored), measured_on: '2026-12-28'}
+  oh.meigs.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 772
+      debt_types: {TAX_LIEN_FEDERAL: 3}
+      debts: 3
+      with_debtor: 0
+      three_plus_debtors: 0
+      debtor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 0
+      company_with_person: 0
+      sample_parts: 15
+    out: 0 of 3 debt records name a debtor
+  oh.noble.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 887
+      debt_types: {}
+      sample_parts: 15
+    out: no debt records in the sample
+  oh.trumbull.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 1393
+      debt_types: {ABSTRACT_OF_JUDGMENT: 1, TAX_LIEN_FEDERAL: 2}
+      debts: 3
+      with_debtor: 3
+      three_plus_debtors: 0
+      debtor: {parties: 4, government: 0, companies: 2, doubled: 0}
+      creditor: {parties: 3, government: 2, companies: 0, doubled: 0}
+      company_debtor_records: 2
+      company_with_person: 1
+      sample_parts: 15
+    run: OH-COUNTIES
+    types: [ABSTRACT_OF_JUDGMENT, TAX_LIEN_FEDERAL]
+  oh.union.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 768
+      debt_types: {TAX_LIEN_FEDERAL: 1}
+      debts: 1
+      with_debtor: 1
+      three_plus_debtors: 0
+      debtor: {parties: 2, government: 0, companies: 0, doubled: 0}
+      creditor: {parties: 1, government: 1, companies: 0, doubled: 0}
+      company_debtor_records: 0
+      company_with_person: 0
+      sample_parts: 15
+    run: OH-COUNTIES
+    types: [TAX_LIEN_FEDERAL]
+  ok.canadian.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 2518
+      debt_types: {ABSTRACT_OF_JUDGMENT: 58, TAX_LIEN_STATE: 101, TAX_LIEN_FEDERAL: 10}
+      debts: 169
+      with_debtor: 169
+      three_plus_debtors: 5
+      debtor: {parties: 242, government: 0, companies: 38, doubled: 0}
+      creditor: {parties: 180, government: 44, companies: 133, doubled: 0}
+      company_debtor_records: 34
+      company_with_person: 6
+      sample_parts: 15
+    run: OK
+    types: [ABSTRACT_OF_JUDGMENT, TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+  ok.cleveland.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  ok.oklahoma.recorder_index: {out: load unfinished (241 of 3651 parts stored), measured_on: '2026-12-28'}
+  or.benton.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 837
+      debt_types: {}
+      sample_parts: 15
+    out: no debt records in the sample
+  or.clatsop.recorder_index: {out: load unfinished (3371 of 3650 parts stored), measured_on: '2026-12-28'}
+  or.harney.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 112
+      debt_types: {TAX_LIEN_FEDERAL: 1}
+      debts: 1
+      with_debtor: 0
+      three_plus_debtors: 0
+      debtor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 0
+      company_with_person: 0
+      sample_parts: 15
+    out: 0 of 1 debt records name a debtor
+  or.klamath.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 744
+      debt_types: {TAX_LIEN_FEDERAL: 2}
+      debts: 2
+      with_debtor: 2
+      three_plus_debtors: 0
+      debtor: {parties: 2, government: 0, companies: 2, doubled: 0}
+      creditor: {parties: 2, government: 2, companies: 0, doubled: 0}
+      company_debtor_records: 2
+      company_with_person: 0
+      sample_parts: 15
+    run: OR
+    types: [TAX_LIEN_FEDERAL]
+  or.lincoln.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 644
+      debt_types: {TAX_LIEN_FEDERAL: 6}
+      debts: 6
+      with_debtor: 6
+      three_plus_debtors: 0
+      debtor: {parties: 6, government: 0, companies: 0, doubled: 0}
+      creditor: {parties: 6, government: 6, companies: 0, doubled: 0}
+      company_debtor_records: 0
+      company_with_person: 0
+      sample_parts: 15
+    out: no run reads an owner list for this county or a statewide one
+  or.malheur.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 261
+      debt_types: {}
+      sample_parts: 15
+    out: no debt records in the sample
+  or.polk.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 714
+      debt_types: {}
+      sample_parts: 15
+    out: no debt records in the sample
+  or.tillamook.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 439
+      debt_types: {}
+      sample_parts: 15
+    out: no debt records in the sample
+  or.umatilla.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 518
+      debt_types: {}
+      sample_parts: 15
+    out: no debt records in the sample
+  or.wasco.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 320
+      debt_types: {}
+      sample_parts: 15
+    out: no debt records in the sample
+  or.wheeler.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 36
+      debt_types: {}
+      sample_parts: 15
+    out: no debt records in the sample
+  or.yamhill.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 904
+      debt_types: {TAX_LIEN_STATE: 11, TAX_LIEN_FEDERAL: 4}
+      debts: 15
+      with_debtor: 0
+      three_plus_debtors: 0
+      debtor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 0
+      company_with_person: 0
+      sample_parts: 15
+    out: 0 of 15 debt records name a debtor
+  pa.beaver.recorder_index: {out: load unfinished (1087 of 25537 parts stored), measured_on: '2026-12-28'}
+  pa.butler.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 1577
+      debt_types: {}
+      sample_parts: 15
+    out: no debt records in the sample
+  pa.cambria.recorder_index: {out: load unfinished (270 of 19117 parts stored), measured_on: '2026-12-28'}
+  pa.dauphin.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 1985
+      debt_types: {}
+      sample_parts: 15
+    out: no debt records in the sample
+  pa.lackawanna.recorder_index: {out: load unfinished (180 of 29770 parts stored), measured_on: '2026-12-28'}
+  pa.lancaster.recorder_index: {out: load unfinished (47 of 46541 parts stored), measured_on: '2026-12-28'}
+  ri.cumberland.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 314
+      debt_types: {}
+      sample_parts: 15
+    out: no debt records in the sample
+  sc.greenwood.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 589
+      debt_types: {TAX_LIEN_STATE: 58, TAX_LIEN_FEDERAL: 3}
+      debts: 61
+      with_debtor: 61
+      three_plus_debtors: 3
+      debtor: {parties: 86, government: 0, companies: 29, doubled: 0}
+      creditor: {parties: 61, government: 58, companies: 61, doubled: 0}
+      company_debtor_records: 26
+      company_with_person: 6
+      sample_parts: 15
+    run: SC
+    types: [TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+  sc.horry.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 4919
+      debt_types: {TAX_LIEN_STATE: 45, TAX_LIEN_FEDERAL: 1}
+      debts: 46
+      with_debtor: 46
+      three_plus_debtors: 0
+      debtor: {parties: 46, government: 0, companies: 20, doubled: 0}
+      creditor: {parties: 14, government: 14, companies: 14, doubled: 0}
+      company_debtor_records: 20
+      company_with_person: 0
+      sample_parts: 15
+    run: SC
+    types: [TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+  sc.marlboro.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  sc.pickens.recorder_index: {out: load unfinished (3651 of 3654 parts stored), measured_on: '2026-12-28'}
+  tn.shelby.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 7665
+      debt_types: {TAX_LIEN_STATE: 113, TAX_LIEN_FEDERAL: 93}
+      debts: 206
+      with_debtor: 206
+      three_plus_debtors: 1
+      debtor: {parties: 234, government: 0, companies: 103, doubled: 0}
+      creditor: {parties: 206, government: 206, companies: 113, doubled: 0}
+      company_debtor_records: 103
+      company_with_person: 7
+      sample_parts: 15
+    out: no run reads an owner list for this county or a statewide one
+  tx.andrews.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  tx.aransas.recorder_index: {out: load unfinished (680 of 3643 parts stored), measured_on: '2026-12-28'}
+  tx.burnet.recorder_index: {out: load unfinished (311 of 3643 parts stored), measured_on: '2026-12-28'}
+  tx.calhoun.recorder_index: {out: load unfinished (1022 of 3643 parts stored), measured_on: '2026-12-28'}
+  tx.camp.recorder_index: {hold: 'edoctec_records parse_rows stores every name twice (''ACME LLC ACME
+      LLC''), so no company can match; fix the adapter and reload first (PR 338)'}
+  tx.carson.recorder_index: {out: load unfinished (1484 of 3643 parts stored), measured_on: '2026-12-28'}
+  tx.colorado.recorder_index: {out: load unfinished (73 of 3643 parts stored), measured_on: '2026-12-28'}
+  tx.comanche.recorder_index: {hold: 'edoctec_records parse_rows stores every name twice (''ACME LLC ACME
+      LLC''), so no company can match; fix the adapter and reload first (PR 338)'}
+  tx.coryell.recorder_index: {hold: 'edoctec_records parse_rows stores every name twice (''ACME LLC ACME
+      LLC''), so no company can match; fix the adapter and reload first (PR 338)'}
+  tx.dallam.recorder_index: {out: load unfinished (1365 of 3643 parts stored), measured_on: '2026-12-28'}
+  tx.delta.recorder_index: {out: load unfinished (591 of 3643 parts stored), measured_on: '2026-12-28'}
+  tx.donley.recorder_index: {hold: 'left out in PR 338: no match, and named in resolve.py as held'}
+  tx.ector.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  tx.falls.recorder_index: {hold: 'edoctec_records parse_rows stores every name twice (''ACME LLC ACME
+      LLC''), so no company can match; fix the adapter and reload first (PR 338)'}
+  tx.fayette.recorder_index: {hold: debtor and creditor look swapped on many records (PR 338)}
+  tx.hardeman.recorder_index: {hold: 'edoctec_records parse_rows stores every name twice (''ACME LLC ACME
+      LLC''), so no company can match; fix the adapter and reload first (PR 338)'}
+  tx.kaufman.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  tx.lamar.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  tx.lampasas.recorder_index: {hold: 'edoctec_records parse_rows stores every name twice (''ACME LLC ACME
+      LLC''), so no company can match; fix the adapter and reload first (PR 338)'}
+  tx.lavaca.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  tx.llano.recorder_index: {hold: 'edoctec_records parse_rows stores every name twice (''ACME LLC ACME
+      LLC''), so no company can match; fix the adapter and reload first (PR 338)'}
+  tx.mclennan.recorder_index: {out: load unfinished (1121 of 22676 parts stored), measured_on: '2026-12-28'}
+  tx.mills.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  tx.mitchell.recorder_index: {hold: 'edoctec_records parse_rows stores every name twice (''ACME LLC ACME
+      LLC''), so no company can match; fix the adapter and reload first (PR 338)'}
+  tx.navarro.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  tx.palo_pinto.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  tx.potter.recorder_index: {out: load unfinished (24 of 3651 parts stored), measured_on: '2026-12-28'}
+  tx.randall.recorder_index: {out: load unfinished (913 of 23288 parts stored), measured_on: '2026-12-28'}
+  tx.rockwall.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  tx.somervell.recorder_index: {out: load unfinished (4739 of 27182 parts stored), measured_on: '2026-12-28'}
+  tx.taylor.recorder_index: {out: load unfinished (444 of 42127 parts stored), measured_on: '2026-12-28'}
+  tx.washington.recorder_index: {hold: 'edoctec_records parse_rows stores every name twice (''ACME LLC
+      ACME LLC''), so no company can match; fix the adapter and reload first (PR 338)'}
+  tx.wichita.recorder_index: {out: load unfinished (1124 of 3652 parts stored), measured_on: '2026-12-28'}
+  tx.williamson.recorder_index: {out: load unfinished (121 of 46540 parts stored), measured_on: '2026-12-28'}
+  tx.winkler.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  tx.wood.recorder_index: {out: load unfinished (1403 of 46176 parts stored), measured_on: '2026-12-28'}
+  ut.box_elder.recorder_index: {out: load unfinished (2883 of 3651 parts stored), measured_on: '2026-12-28'}
+  ut.iron.recorder_index: {out: load unfinished (373 of 3650 parts stored), measured_on: '2026-12-28'}
+  ut.kane.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 213
+      debt_types: {}
+      sample_parts: 15
+    out: no debt records in the sample
+  ut.sevier.recorder_index: {out: load unfinished (3649 of 3651 parts stored), measured_on: '2026-12-28'}
+  ut.summit.recorder_index: {out: load unfinished (577 of 3650 parts stored), measured_on: '2026-12-28'}
+  ut.tooele.recorder_index: {out: load unfinished (1324 of 3650 parts stored), measured_on: '2026-12-28'}
+  wa.adams.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
+  wa.benton.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
+  wa.benton.recorder_index: {out: load unfinished (1115 of 3651 parts stored), measured_on: '2026-12-28'}
+  wa.chelan.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 711
+      debt_types: {JUDGMENT_LIEN: 2, TAX_LIEN_FEDERAL: 2}
+      debts: 4
+      with_debtor: 0
+      three_plus_debtors: 0
+      debtor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 0
+      company_with_person: 0
+      sample_parts: 15
+    out: 0 of 4 debt records name a debtor
+  wa.clallam.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
+  wa.clallam.recorder_index: {out: load unfinished (1903 of 3651 parts stored), measured_on: '2026-12-28'}
+  wa.clark.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
+  wa.cowlitz.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 1215
+      debt_types: {TAX_LIEN_FEDERAL: 9}
+      debts: 9
+      with_debtor: 9
+      three_plus_debtors: 0
+      debtor: {parties: 11, government: 0, companies: 3, doubled: 0}
+      creditor: {parties: 9, government: 9, companies: 0, doubled: 0}
+      company_debtor_records: 3
+      company_with_person: 0
+      sample_parts: 15
+    out: no run reads an owner list for this county or a statewide one
+  wa.douglas.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 578
+      debt_types: {TAX_LIEN_FEDERAL: 6}
+      debts: 6
+      with_debtor: 3
+      three_plus_debtors: 0
+      debtor: {parties: 3, government: 2, companies: 0, doubled: 0}
+      creditor: {parties: 3, government: 1, companies: 0, doubled: 0}
+      company_debtor_records: 0
+      company_with_person: 0
+      sample_parts: 15
+    run: WA
+    types: [TAX_LIEN_FEDERAL]
+  wa.franklin.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
+  wa.garfield.recorder_index: {out: load unfinished (2139 of 3645 parts stored), measured_on: '2026-12-28'}
+  wa.grays_harbor.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
+  wa.island.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
+  wa.jefferson.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
+  wa.kitsap.recorder_index: {out: load unfinished (583 of 3652 parts stored), measured_on: '2026-12-28'}
+  wa.klickitat.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
+  wa.lewis.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
+  wa.lewis.recorder_index: {out: load unfinished (1720 of 3652 parts stored), measured_on: '2026-12-28'}
+  wa.lincoln.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  wa.mason.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
+  wa.okanogan.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
+  wa.pacific.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
+  wa.pacific.recorder_index: {out: load unfinished (710 of 3652 parts stored), measured_on: '2026-12-28'}
+  wa.pierce.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
+  wa.snohomish.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
+  wa.spokane.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
+  wa.spokane.recorder_index: {out: load unfinished (351 of 3652 parts stored), measured_on: '2026-12-28'}
+  wa.thurston.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
+  wa.thurston.recorder_index: {out: load unfinished (569 of 3652 parts stored), measured_on: '2026-12-28'}
+  wa.wahkiakum.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 30788
+      debt_types: {JUDGMENT_LIEN: 33, ABSTRACT_OF_JUDGMENT: 10, TAX_LIEN_FEDERAL: 1}
+      debts: 44
+      with_debtor: 44
+      three_plus_debtors: 6
+      debtor: {parties: 69, government: 1, companies: 9, doubled: 0}
+      creditor: {parties: 69, government: 3, companies: 41, doubled: 0}
+      company_debtor_records: 9
+      company_with_person: 3
+      sample_parts: 1
+    run: WA
+    types: [JUDGMENT_LIEN, ABSTRACT_OF_JUDGMENT, TAX_LIEN_FEDERAL]
+  wa.walla_walla.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
+  wa.whatcom.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
+  wa.whatcom.recorder_index: {out: load unfinished (0 of 0 parts stored), measured_on: '2026-12-28'}
+  wa.whitman.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
+  wv.boone.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 1129
+      debt_types: {TAX_LIEN_STATE: 45, TAX_LIEN_FEDERAL: 3}
+      debts: 48
+      with_debtor: 32
+      three_plus_debtors: 0
+      debtor: {parties: 44, government: 0, companies: 2, doubled: 0}
+      creditor: {parties: 32, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 2
+      company_with_person: 1
+      sample_parts: 15
+    run: WV
+    types: [TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+  wv.brooke.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 1849
+      debt_types: {TAX_LIEN_STATE: 208, TAX_LIEN_FEDERAL: 7}
+      debts: 215
+      with_debtor: 215
+      three_plus_debtors: 0
+      debtor: {parties: 301, government: 2, companies: 11, doubled: 0}
+      creditor: {parties: 220, government: 215, companies: 208, doubled: 0}
+      company_debtor_records: 11
+      company_with_person: 4
+      sample_parts: 15
+    run: WV
+    types: [TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+  wv.cabell.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 6200
+      debt_types: {TAX_LIEN_STATE: 1182, TAX_LIEN_FEDERAL: 38}
+      debts: 1220
+      with_debtor: 1220
+      three_plus_debtors: 13
+      debtor: {parties: 1750, government: 2, companies: 243, doubled: 0}
+      creditor: {parties: 1221, government: 1207, companies: 1208, doubled: 0}
+      company_debtor_records: 236
+      company_with_person: 105
+      sample_parts: 15
+    run: WV
+    types: [TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+  wv.doddridge.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 2123
+      debt_types: {TAX_LIEN_STATE: 28}
+      debts: 28
+      with_debtor: 28
+      three_plus_debtors: 0
+      debtor: {parties: 39, government: 0, companies: 8, doubled: 0}
+      creditor: {parties: 27, government: 23, companies: 23, doubled: 0}
+      company_debtor_records: 8
+      company_with_person: 2
+      sample_parts: 15
+    run: WV
+    types: [TAX_LIEN_STATE]
+  wv.fayette.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 2764
+      debt_types: {TAX_LIEN_STATE: 91, TAX_LIEN_FEDERAL: 12}
+      debts: 103
+      with_debtor: 100
+      three_plus_debtors: 0
+      debtor: {parties: 140, government: 1, companies: 60, doubled: 0}
+      creditor: {parties: 108, government: 101, companies: 92, doubled: 0}
+      company_debtor_records: 59
+      company_with_person: 14
+      sample_parts: 15
+    run: WV
+    types: [TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+  wv.gilmer.recorder_index: {out: not stored, measured_on: '2026-12-28'}
+  wv.grant.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 730
+      debt_types: {TAX_LIEN_STATE: 14, TAX_LIEN_FEDERAL: 1}
+      debts: 15
+      with_debtor: 15
+      three_plus_debtors: 0
+      debtor: {parties: 20, government: 0, companies: 5, doubled: 0}
+      creditor: {parties: 15, government: 15, companies: 14, doubled: 0}
+      company_debtor_records: 5
+      company_with_person: 1
+      sample_parts: 15
+    run: WV
+    types: [TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+  wv.greenbrier.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 2262
+      debt_types: {}
+      sample_parts: 15
+    out: no debt records in the sample
+  wv.hancock.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 1659
+      debt_types: {}
+      sample_parts: 15
+    out: no debt records in the sample
+  wv.jefferson.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 5352
+      debt_types: {TAX_LIEN_STATE: 152, TAX_LIEN_FEDERAL: 10}
+      debts: 162
+      with_debtor: 162
+      three_plus_debtors: 3
+      debtor: {parties: 243, government: 1, companies: 36, doubled: 0}
+      creditor: {parties: 314, government: 314, companies: 314, doubled: 0}
+      company_debtor_records: 34
+      company_with_person: 13
+      sample_parts: 15
+    run: WV
+    types: [TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+  wv.lewis.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 2383
+      debt_types: {TAX_LIEN_STATE: 23, TAX_LIEN_FEDERAL: 2}
+      debts: 25
+      with_debtor: 25
+      three_plus_debtors: 0
+      debtor: {parties: 38, government: 0, companies: 2, doubled: 0}
+      creditor: {parties: 25, government: 13, companies: 11, doubled: 0}
+      company_debtor_records: 2
+      company_with_person: 0
+      sample_parts: 15
+    run: WV
+    types: [TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+  wv.lincoln.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 1009
+      debt_types: {TAX_LIEN_STATE: 155, TAX_LIEN_FEDERAL: 5}
+      debts: 160
+      with_debtor: 160
+      three_plus_debtors: 1
+      debtor: {parties: 246, government: 0, companies: 18, doubled: 0}
+      creditor: {parties: 162, government: 159, companies: 154, doubled: 0}
+      company_debtor_records: 16
+      company_with_person: 6
+      sample_parts: 15
+    run: WV
+    types: [TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+  wv.logan.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 1729
+      debt_types: {}
+      sample_parts: 15
+    out: no debt records in the sample
+  wv.marion.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 5483
+      debt_types: {TAX_LIEN_STATE: 214, TAX_LIEN_FEDERAL: 15}
+      debts: 229
+      with_debtor: 95
+      three_plus_debtors: 0
+      debtor: {parties: 140, government: 0, companies: 17, doubled: 0}
+      creditor: {parties: 96, government: 93, companies: 87, doubled: 0}
+      company_debtor_records: 17
+      company_with_person: 8
+      sample_parts: 15
+    out: 95 of 229 debt records name a debtor
+  wv.marshall.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 3698
+      debt_types: {TAX_LIEN_STATE: 209, TAX_LIEN_FEDERAL: 2}
+      debts: 211
+      with_debtor: 211
+      three_plus_debtors: 0
+      debtor: {parties: 311, government: 0, companies: 19, doubled: 0}
+      creditor: {parties: 211, government: 210, companies: 208, doubled: 0}
+      company_debtor_records: 18
+      company_with_person: 5
+      sample_parts: 15
+    run: WV
+    types: [TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+  wv.mason.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 1683
+      debt_types: {TAX_LIEN_FEDERAL: 4}
+      debts: 4
+      with_debtor: 4
+      three_plus_debtors: 0
+      debtor: {parties: 5, government: 0, companies: 1, doubled: 0}
+      creditor: {parties: 4, government: 4, companies: 0, doubled: 0}
+      company_debtor_records: 1
+      company_with_person: 0
+      sample_parts: 15
+    run: WV
+    types: [TAX_LIEN_FEDERAL]
+  wv.mineral.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 1861
+      debt_types: {TAX_LIEN_STATE: 33, TAX_LIEN_FEDERAL: 3}
+      debts: 36
+      with_debtor: 36
+      three_plus_debtors: 0
+      debtor: {parties: 52, government: 0, companies: 14, doubled: 0}
+      creditor: {parties: 36, government: 36, companies: 33, doubled: 0}
+      company_debtor_records: 14
+      company_with_person: 5
+      sample_parts: 15
+    run: WV
+    types: [TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+  wv.mingo.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 1079
+      debt_types: {}
+      sample_parts: 15
+    out: no debt records in the sample
+  wv.nicholas.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 1588
+      debt_types: {TAX_LIEN_STATE: 106, TAX_LIEN_FEDERAL: 8}
+      debts: 114
+      with_debtor: 114
+      three_plus_debtors: 0
+      debtor: {parties: 148, government: 0, companies: 66, doubled: 0}
+      creditor: {parties: 114, government: 114, companies: 106, doubled: 0}
+      company_debtor_records: 66
+      company_with_person: 11
+      sample_parts: 15
+    run: WV
+    types: [TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+  wv.ohio.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 3270
+      debt_types: {TAX_LIEN_STATE: 131, TAX_LIEN_FEDERAL: 17}
+      debts: 148
+      with_debtor: 148
+      three_plus_debtors: 0
+      debtor: {parties: 201, government: 0, companies: 26, doubled: 0}
+      creditor: {parties: 148, government: 111, companies: 94, doubled: 0}
+      company_debtor_records: 25
+      company_with_person: 12
+      sample_parts: 15
+    run: WV
+    types: [TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+  wv.pendleton.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 494
+      debt_types: {TAX_LIEN_STATE: 8, TAX_LIEN_FEDERAL: 1}
+      debts: 9
+      with_debtor: 9
+      three_plus_debtors: 0
+      debtor: {parties: 11, government: 0, companies: 2, doubled: 0}
+      creditor: {parties: 10, government: 9, companies: 10, doubled: 0}
+      company_debtor_records: 2
+      company_with_person: 1
+      sample_parts: 15
+    run: WV
+    types: [TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+  wv.pleasants.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 686
+      debt_types: {TAX_LIEN_STATE: 18, TAX_LIEN_FEDERAL: 5}
+      debts: 23
+      with_debtor: 23
+      three_plus_debtors: 0
+      debtor: {parties: 33, government: 0, companies: 13, doubled: 0}
+      creditor: {parties: 23, government: 22, companies: 17, doubled: 0}
+      company_debtor_records: 11
+      company_with_person: 0
+      sample_parts: 15
+    run: WV
+    types: [TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+  wv.pocahontas.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 1096
+      debt_types: {TAX_LIEN_STATE: 16, TAX_LIEN_FEDERAL: 2}
+      debts: 18
+      with_debtor: 18
+      three_plus_debtors: 0
+      debtor: {parties: 24, government: 0, companies: 9, doubled: 0}
+      creditor: {parties: 18, government: 18, companies: 18, doubled: 0}
+      company_debtor_records: 9
+      company_with_person: 4
+      sample_parts: 15
+    run: WV
+    types: [TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+  wv.preston.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 2221
+      debt_types: {TAX_LIEN_STATE: 78, TAX_LIEN_FEDERAL: 8}
+      debts: 86
+      with_debtor: 86
+      three_plus_debtors: 0
+      debtor: {parties: 116, government: 0, companies: 31, doubled: 0}
+      creditor: {parties: 86, government: 86, companies: 86, doubled: 0}
+      company_debtor_records: 31
+      company_with_person: 1
+      sample_parts: 15
+    run: WV
+    types: [TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+  wv.randolph.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 1767
+      debt_types: {TAX_LIEN_STATE: 65, TAX_LIEN_FEDERAL: 6}
+      debts: 71
+      with_debtor: 71
+      three_plus_debtors: 0
+      debtor: {parties: 96, government: 0, companies: 35, doubled: 0}
+      creditor: {parties: 71, government: 71, companies: 65, doubled: 0}
+      company_debtor_records: 35
+      company_with_person: 8
+      sample_parts: 15
+    run: WV
+    types: [TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+  wv.ritchie.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 1539
+      debt_types: {TAX_LIEN_STATE: 12}
+      debts: 12
+      with_debtor: 12
+      three_plus_debtors: 0
+      debtor: {parties: 19, government: 0, companies: 4, doubled: 0}
+      creditor: {parties: 12, government: 12, companies: 12, doubled: 0}
+      company_debtor_records: 4
+      company_with_person: 2
+      sample_parts: 15
+    run: WV
+    types: [TAX_LIEN_STATE]
+  wv.roane.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 952
+      debt_types: {TAX_LIEN_STATE: 21, TAX_LIEN_FEDERAL: 1}
+      debts: 22
+      with_debtor: 22
+      three_plus_debtors: 0
+      debtor: {parties: 33, government: 2, companies: 3, doubled: 0}
+      creditor: {parties: 23, government: 22, companies: 21, doubled: 0}
+      company_debtor_records: 3
+      company_with_person: 1
+      sample_parts: 15
+    run: WV
+    types: [TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+  wv.summers.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 766
+      debt_types: {TAX_LIEN_STATE: 23, TAX_LIEN_FEDERAL: 2}
+      debts: 25
+      with_debtor: 25
+      three_plus_debtors: 0
+      debtor: {parties: 33, government: 0, companies: 10, doubled: 0}
+      creditor: {parties: 24, government: 24, companies: 23, doubled: 0}
+      company_debtor_records: 9
+      company_with_person: 1
+      sample_parts: 15
+    run: WV
+    types: [TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+  wv.taylor.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 1178
+      debt_types: {TAX_LIEN_STATE: 30, TAX_LIEN_FEDERAL: 2}
+      debts: 32
+      with_debtor: 30
+      three_plus_debtors: 0
+      debtor: {parties: 45, government: 0, companies: 9, doubled: 0}
+      creditor: {parties: 35, government: 20, companies: 22, doubled: 0}
+      company_debtor_records: 9
+      company_with_person: 3
+      sample_parts: 15
+    run: WV
+    types: [TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+  wv.tucker.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 698
+      debt_types: {TAX_LIEN_STATE: 25, TAX_LIEN_FEDERAL: 3}
+      debts: 28
+      with_debtor: 0
+      three_plus_debtors: 0
+      debtor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      creditor: {parties: 0, government: 0, companies: 0, doubled: 0}
+      company_debtor_records: 0
+      company_with_person: 0
+      sample_parts: 15
+    out: 0 of 28 debt records name a debtor
+  wv.tyler.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 2925
+      debt_types: {TAX_LIEN_STATE: 8}
+      debts: 8
+      with_debtor: 7
+      three_plus_debtors: 0
+      debtor: {parties: 9, government: 0, companies: 0, doubled: 0}
+      creditor: {parties: 7, government: 7, companies: 7, doubled: 0}
+      company_debtor_records: 0
+      company_with_person: 0
+      sample_parts: 15
+    run: WV
+    types: [TAX_LIEN_STATE]
+  wv.wayne.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 2114
+      debt_types: {TAX_LIEN_STATE: 70, TAX_LIEN_FEDERAL: 1}
+      debts: 71
+      with_debtor: 71
+      three_plus_debtors: 0
+      debtor: {parties: 111, government: 0, companies: 16, doubled: 0}
+      creditor: {parties: 71, government: 71, companies: 70, doubled: 0}
+      company_debtor_records: 13
+      company_with_person: 2
+      sample_parts: 15
+    run: WV
+    types: [TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+  wv.wirt.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 350
+      debt_types: {TAX_LIEN_STATE: 29}
+      debts: 29
+      with_debtor: 29
+      three_plus_debtors: 0
+      debtor: {parties: 45, government: 0, companies: 2, doubled: 0}
+      creditor: {parties: 30, government: 29, companies: 29, doubled: 0}
+      company_debtor_records: 2
+      company_with_person: 0
+      sample_parts: 15
+    run: WV
+    types: [TAX_LIEN_STATE]
+  wv.wood.recorder_index:
+    measured_on: '2026-12-28'
+    sample:
+      records: 5442
+      debt_types: {TAX_LIEN_STATE: 247, TAX_LIEN_FEDERAL: 30}
+      debts: 277
+      with_debtor: 277
+      three_plus_debtors: 0
+      debtor: {parties: 395, government: 0, companies: 122, doubled: 0}
+      creditor: {parties: 277, government: 277, companies: 247, doubled: 0}
+      company_debtor_records: 120
+      company_with_person: 42
+      sample_parts: 15
+    run: WV
+    types: [TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
