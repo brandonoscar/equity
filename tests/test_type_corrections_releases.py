@@ -7,8 +7,9 @@ release word (spelled out or in the abbreviations recorders use) but whose targe
 RELEASE / PARTIAL_RELEASE. Such a name belongs in RELEASE, PARTIAL_RELEASE, or the review list.
 
 Word list (whole words, so "ANTI-TERRORISM", "SAIF", "RELOCATION" and "SATELLITE" do not count):
-RELEAS*, REL, RLSE, RLS, SAT, SATIS*, DISCHARG*, DISCHG, DIS/, TERMINAT*, TERM., TERMS,
-WITHDRA*, VACAT*, VOID*, ANNUL*, EXPIR*, NONATTACH*, WAIV*/WAVIER, CANCEL*, RECONVEY*.
+RELEAS*, RELSE, REL, RLSE, RLS, SAT, SATIS*, DISCHARG*, DISCHG, DSCHG, DIS/, TERMINAT*, TERM.,
+TERMS, WITHDRA*, VACAT*, VOID*, ANNUL*, EXPIR*, NONATTACH*, WAIV*/WAVIER, CANCEL*, CANC, CANCL,
+RECONVEY*. A bare DIS is not a release word (e.g. a "DIS VET" exemption), only "DIS/".
 
 Exceptions (not counted as release words): SUBORDINAT* (a subordination keeps the lien in force;
 it changes priority, it does not end the lien), and REVOK*/REVOC*/RESCI*/REINSTAT* (undoing a
@@ -27,9 +28,9 @@ TABLE = Path(__file__).resolve().parent.parent / "config" / "type_corrections.ya
 RELEASE_TYPES = frozenset({"RELEASE", "PARTIAL_RELEASE"})
 
 RELEASE_WORD = re.compile(
-    r"\b(RELEAS\w*|REL|RLSE|RLS|SAT|SATIS\w*|DISCHARG\w*|DISCHG|TERMINAT\w*|TERMS|WITHDRA\w*|"
-    r"VACAT\w*|VOID\w*|ANNUL\w*|EXPIR\w*|NONATTACH\w*|NON-ATTACH\w*|WAIV\w*|WAVIER|CANCEL\w*|"
-    r"RECONVEY\w*)\b|\bDIS/|\bTERM\."
+    r"\b(RELEAS\w*|RELSE|REL|RLSE|RLS|SAT|SATIS\w*|DISCHARG\w*|DISCHG|DSCHG|TERMINAT\w*|TERMS|"
+    r"WITHDRA\w*|VACAT\w*|VOID\w*|ANNUL\w*|EXPIR\w*|NONATTACH\w*|NON-ATTACH\w*|WAIV\w*|WAVIER|"
+    r"CANCEL\w*|CANC|CANCL|RECONVEY\w*)\b|\bDIS/|\bTERM\."
 )
 
 
@@ -63,6 +64,12 @@ def test_word_list_flags_release_names() -> None:
         "Expiration Of State Tax Lien",
         "CERTIFICATE OF NONATTACHMENT FEDERAL TAX LIEN",
         "LIEN WAVIER OF CONSTRUCTION LIEN",
+        "RELSE JUDGMENT",
+        "RELSE FED TAX LIEN",
+        "DSCHG FED TAX LIEN",
+        "CANC JUDGMENT LIEN",
+        "PARTL REL JUDGMENT",
+        "PTL REL FED TAX LIEN",
     ):
         assert release_worded(name), name
 
@@ -76,6 +83,7 @@ def test_word_list_spares_true_liens() -> None:
         "SUBORD FED TAX LIEN",  # exception: subordination keeps the lien
         "REVOCATION OF FED TAX LIEN",  # exception: REVOC* is not a release word
         "TERMINAL DISTRICT LIEN",
+        "JUDGMENT LIEN DIS VET",  # bare DIS is not a release word
         "JUDGMENT LIEN",
         "FEDERAL TAX LIEN",
     ):
