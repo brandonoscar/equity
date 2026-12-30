@@ -219,7 +219,9 @@ def fetch(remote: RemoteSource, source: Fetched, work: Path, requests: int = REQ
     sid = piece.source_id
     columns = lake_columns(sid)
     raw, mark = work / "parts", work / "version"
-    version = f"{sid} {source.version(sid)}"
+    # the columns too: what an older version of this code joined may lack one read now
+    wants = sorted(f"{table}.{c}" for table in piece.files for c in columns.get(table, ()))
+    version = f"{sid} {source.version(sid)} {' '.join(wants)}"
     if not mark.exists() or mark.read_text() != version:
         shutil.rmtree(work, ignore_errors=True)
         work.mkdir(parents=True)
