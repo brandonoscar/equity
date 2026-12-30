@@ -19,10 +19,11 @@ from equity.matching.org_conflict import (
 @pytest.mark.parametrize(
     ("a", "b", "conflict"),
     [
-        ("ZORVAN CO", "ZORVAN LLC", True),  # a company and an LLC: two registrations
+        ("ZORVAN CO", "ZORVAN LLC", False),  # CO names no kind: it can be the LLC
         ("ZORVAN INC", "ZORVAN LLC", True),
         ("ZORVAN LP", "ZORVAN LLP", True),
-        ("ZORVAN LTD", "ZORVAN INC", True),
+        ("ZORVAN LTD", "ZORVAN INC", False),  # nor does LTD (a Texas LTD is an LP)
+        ("ZORVAN LP", "ZORVAN INC", True),  # a partnership and a corporation
         ("ZORVAN LLC", "ZORVAN L L C", False),  # one form spelled two ways
         ("ZORVAN LLC", "ZORVAN L.L.C.", False),
         ("ZORVAN INC", "ZORVAN CORP", False),  # both corporations
@@ -38,13 +39,22 @@ def test_forms_conflict(a: str, b: str, conflict: bool) -> None:
 
 
 def test_a_registered_conversion_is_no_conflict() -> None:
-    history = [("E1", "ZORVAN HERON INC"), ("E1", "ZORVAN HERON LLC"), ("E2", "QUELLIN LLC")]
+    history = [("ny", "E1", "ZORVAN HERON INC"), ("ny", "E1", "ZORVAN HERON LLC"),
+               ("ny", "E2", "QUELLIN LLC")]  # fmt: skip
     conv = conversions_from_history(history)
     assert conv == {("ZORVAN HERON", frozenset({"corp", "llc"}))}
     assert not forms_conflict("ZORVAN HERON INC", "ZORVAN HERON LLC", conv)
-    assert forms_conflict("ZORVAN HERON CO", "ZORVAN HERON LLC", conv)  # not the one it was
+    assert forms_conflict("ZORVAN HERON LP", "ZORVAN HERON LLC", conv)  # not the one it was
     # two entities that each carried one form are not a conversion
-    assert conversions_from_history([("E1", "QUELLIN INC"), ("E2", "QUELLIN LLC")]) == set()
+    assert (
+        conversions_from_history([("ny", "E1", "QUELLIN INC"), ("ny", "E2", "QUELLIN LLC")])
+        == set()
+    )
+    # one id in two registries is two entities
+    assert (
+        conversions_from_history([("ny", "E1", "QUELLIN INC"), ("ct", "E1", "QUELLIN LLC")])
+        == set()
+    )
 
 
 def test_weak_names() -> None:
@@ -56,7 +66,8 @@ def test_weak_names() -> None:
     assert weak_org_name(None) == "no_words"
     assert weak_org_name("ZORVAN HERON") is None
     assert weak_org_name("ZORVAN 2 HERON") is None
-    assert weak_org_name("123 MAIN") == "one_word"  # the number names no company
+    assert weak_org_name("123 MAIN") is None  # a number of three digits is distinctive
+    assert weak_org_name("12 MAIN") == "one_word"
     assert distinctive_words("ZORVAN ZORVAN") == ["ZORVAN", "ZORVAN"]
     assert weak_org_name("ZORVAN ZORVAN") == "one_word"
 
@@ -110,7 +121,7 @@ def test_org_role(name: str, role: str | None) -> None:
 
 def test_org_pair_check() -> None:
     # conflicting forms: auto falls to review, even with an address in common
-    c = org_pair_check("ZORVAN HERON CO", "ZORVAN HERON LLC", "auto", corroborated=True)
+    c = org_pair_check("ZORVAN HERON INC", "ZORVAN HERON LLC", "auto", corroborated=True)
     assert (c.decision, c.reasons) == ("review", ("forms_conflict",))
     # a weak name alone falls; with a second link it keeps auto
     assert org_pair_check("ZORVAN LLC", "ZORVAN LLC", "auto").reasons == ("weak_one_word",)
@@ -126,5 +137,5 @@ def test_org_pair_check() -> None:
 def test_families() -> None:
     assert form_family("LLC") == form_family("LC") == "llc"
     assert form_family("INC") == form_family("CORP")
-    assert form_family("CO") != form_family("LLC")
+    assert form_family("CO") != form_family("LLC")  # a kind of its own, which conflicts with none
     assert form_family(None) is None and form_family("XYZ") is None

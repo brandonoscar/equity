@@ -6,12 +6,14 @@ compare `org_name`, the name with its legal form taken off (`SMITH LLC` and `SMI
 
 | Check | What it says | Effect it is built for |
 |---|---|---|
-| `forms_conflict(a, b, conversions)` | Both names print a legal form, and the forms are of different kinds (`LLC` vs `CO`, `INC` vs `LLC`, `LP` vs `LLP`). One form spelled two ways (`LLC`, `L.L.C.`, `L L C`, `LTD LIABILITY CO`) is no conflict, and neither is `INC` vs `CORP`. A state registry that shows one entity carrying both forms (a conversion, `conversions_from_history`) takes the conflict away. | `auto` falls to `review`, even with an address in common. |
-| `weak_org_name(org_name)` | `one_word`: one distinctive word once generic business words are set aside (`SMITH`, `SMITH PROPERTIES`, `THE SMITH GROUP`); `no_words`: none at all. | Not enough alone: `auto` falls to `review` unless a second link (same street address, the lien on the parcel) backs it. |
-| `org_role(raw)` | `bank` (banks, credit unions, savings and loans, trust companies, Fannie Mae, Freddie Mac) or `public` (cities, counties, states, departments, housing and other authorities, districts, the United States, IRS, SBA, HUD). A tax bill sent "c/o" a bank names its owner, not the bank. | A label that keeps the name out of leads. It never changes a match decision. |
+| `forms_conflict(a, b, conversions)` | Both names print a legal form, and the forms are of different kinds (`INC` vs `LLC`, `LP` vs `LLP`, `LP` vs `INC`). `CO` and `LTD` name no kind (a Texas `LTD` is a limited partnership, `LTD CO` an LLC), so they conflict with nothing; a stated kind (`, A TEXAS LIMITED PARTNERSHIP`) is read as the form. One form spelled two ways (`LLC`, `L.L.C.`, `L L C`, `LTD LIABILITY CO`) is no conflict, and neither is `INC` vs `CORP`. A state registry that shows one entity carrying both forms (a conversion, `conversions_from_history`) takes the conflict away. | `auto` falls to `review`, even with an address in common. |
+| `weak_org_name(org_name)` | `one_word`: one distinctive word once generic business and trade words are set aside (`SMITH`, `SMITH PROPERTIES`, `THE SMITH GROUP`, `SMITH PLUMBING`); `no_words`: none at all. A number of three digits or more is a distinctive word (`4821 SMITH` is two). | Not enough alone: `auto` falls to `review` unless a second link (same street address, the lien on the parcel) backs it. |
+| `org_role(raw)` | `bank` (banks, credit unions, savings and loans, trust companies, Fannie Mae, Freddie Mac) or `public` (cities, counties, states, departments, housing and other authorities, districts, the United States, IRS, SBA, HUD). A tax bill sent "c/o" (or `C O`, `C/0`, `%`) a bank names its owner, not the bank. Neither is a name held for a private owner (an IRA custodian, `FBO`, a bank as trustee of a family trust), a person surnamed Bank (`BANK QUILLAN J`), or a homeowners' association, condominium or partnership named for a town. | A label that keeps the name out of leads. It never changes a match decision. |
 
 `org_pair_check(debtor_raw, owner_raw, decision, conversions, corroborated)` applies the three
-checks. It only ever lowers a decision: `auto` to `review`.
+checks. It only ever lowers a decision: `auto` to `review`. On a string that prints aliases
+(`SMITH HERON LLC DBA QUELLIN TILE CO`) it reads the form and the weakness from the alias that
+agreed with the other side, not from the end of the whole string.
 
 ## Measured (2026-12-28, local copy of the search index's `businesses` table)
 
@@ -53,6 +55,15 @@ other seeds, set the exclusions for bare `NA`, `SAVINGS`, `NATIONAL ASSOCIATION`
 `BANK STREET`, law offices, veterans' posts, churches and anything registered as an LLC or a
 partnership. The working files, with names, stay under `data/derived/org_conflict/`.
 
+## The review of this PR (2026-12-28)
+
+Every case the review found is a test (`tests/matching/test_org_conflict_review.py`, invented
+names): banks and public bodies labelled wrongly or missed, forms that can be one company
+(`LTD` and `LP`, `CO` and `CORP`, `LTD CO` and `LLC`), the alias whose form decides, a number
+as a distinctive word, trade words, and ids pooled across registries. Two of this PR's own
+tests changed with it: `CO` and `LTD` against `LLC` or `INC` no longer conflict, and `123 MAIN`
+is no longer weak. The measured counts above were taken before these changes.
+
 ## Not measured
 
 - How many of the matcher's current `auto` company matches would fall to review: there is no
@@ -86,11 +97,19 @@ partnership. The working files, with names, stay under `data/derived/org_conflic
    ```
 
    Load the rows where `check.decision == 'review'` into a temp table
-   `org_check(debtor_raw, owner_raw, rule_id, reasons)`. In the step that sets `decision`, set
-   'review' for those, and keep `reasons` in the evidence ("forms_conflict: LLC vs CO").
-2. `conversions`: `conversions_from_history(rows)` over the `(sos_id, name)` rows of every
-   `*.sos.name_history` source the run reads (today, `ny.sos.name_history`), once per run.
-3. Owners and debtors: put `org_role(raw_name)` in a column `org_role`. The search index's
-   `name_flag` can read it (`'bank'` and `'public'` join `'government'`), so these names stay
-   out of `leads`. That is `search_index.py`'s change, for the search session.
+   `org_check(debtor_raw, owner_raw, rule_id, reasons)`. Apply it **after** the step that
+   raises a `review` match to `auto` when a second link agrees, as the last word on a
+   company pair's decision: applied before it, that step undoes the downgrade (the review of
+   this PR ran `ZORVAN HERON CO` against `ZORVAN HERON LLC` at one address through the matcher
+   and it ended `auto`). The matcher has no evidence column for the reasons today: keep them
+   in the temp table, or add a column, which is that session's call.
+2. `conversions`: `conversions_from_history(rows)` over `(registry, entity id, name)` rows of
+   every `*.sos.name_history` source the run reads (today, `ny.sos.name_history`), once per
+   run. A row without its registry is skipped: one id in two registries is two entities.
+   Colorado's and Connecticut's name changes are in the repository and not read yet.
+3. Owners and debtors: put `org_role(raw_name)` in a column `org_role` of the run's own owner
+   and debtor tables. `name_flag` cannot read a matcher table today, so the search index needs
+   the column copied with the match (`search_index.py`'s change, for the search session) for
+   `'bank'` and `'public'` to join `'government'` and stay out of `leads`. The public list here
+   and PR 416's should become one list; until then, keep this one as a label only.
 4. `org_name_county` and `org_name_loose_zip` are already `review`: they need nothing.
