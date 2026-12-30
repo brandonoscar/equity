@@ -55,7 +55,7 @@ codes:
   "AMEND": {name: "AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
   "AMFS": {name: "AMEND FINANCE STMT- DO NOT USE", doc_type: OTHER, grantors: other, grantees: other}
   "ANOD": {name: "AMENDED NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
-  "ANOTS": {name: "AMENDED NTC TRUSTEES SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "ANOTS": {name: "AMENDED NTC TRUSTEES SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "AOC": {name: "ASSIGNMENT OF CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "AOE": {name: "ACCEPTANCE OF EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "AOH": {name: "AFFIDAVIT OF HEIRSHIP", doc_type: AFFIDAVIT, grantors: other, grantees: other}
@@ -210,7 +210,7 @@ codes:
   "NOF": {name: "NOTICE OF FORCLOSURE", doc_type: OTHER, grantors: other, grantees: other}
   "NOFS": {name: "NOTICE OF FORECLOSURE SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "NOS": {name: "NOTICE OF SUIT", doc_type: OTHER, grantors: other, grantees: other}
-  "NOTS": {name: "NTC OF TRUSTEES SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTS": {name: "NTC OF TRUSTEES SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "NTC": {name: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
   "OPT": {name: "OPTIONS", doc_type: OTHER, grantors: other, grantees: other}
   "ORD": {name: "ORDINANCE", doc_type: OTHER, grantors: other, grantees: other}

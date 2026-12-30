@@ -197,7 +197,7 @@ codes:
   "MODPRE": {name: "MORTGAGE MODIFI & PARTIAL REL", doc_type: OTHER, grantors: other, grantees: other}
   "MTGE": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
   "NCCONT": {name: "NOTICE COMM CONTIN", doc_type: OTHER, grantors: other, grantees: other}
-  "NOAMDE": {name: "NOTICE AMEND DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "NOAMDE": {name: "NOTICE AMEND DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "NOSACL": {name: "NO SALE CLAUSE", doc_type: OTHER, grantors: other, grantees: other}
   "NOTAGT": {name: "NOTICE OF AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "NOTCOM": {name: "NOTICE OF COMMENCE", doc_type: OTHER, grantors: other, grantees: other}

@@ -12,7 +12,7 @@ min_interval_s: 1.0
 county: {constant: "017"}
 fields:
   parcel_id: PRCL_ID         # nine-digit APN without dashes, '102231001'
-  situs_line1: PRCL_ADDR     # '1710 STARBUCK RD'; the layer has no postal city or ZIP
+  situs_line1: PRCL_ADDR     # '100 TEST RD'; the layer has no postal city or ZIP
   situs_state: {const: CA}
   land_value: LAND_VAL
   bldg_value: STRUCT_VAL

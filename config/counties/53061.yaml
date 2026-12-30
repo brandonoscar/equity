@@ -15,7 +15,7 @@ county: {constant: "061"}
 use_restrictions: [no_commercial_name_address_lists]
 fields:
   parcel_id: PARCEL_ID   # '00370100000004'
-  owner1: OWNERNAME      # all owners on one line ('JEYAPAULRAJ JERINSH/NANDA PRIYANKA')
+  owner1: OWNERNAME      # all owners on one line ('TESTOWNER BOB/TESTROE ANN')
   mail_line1: OWNERLINE1
   mail_line2: OWNERLINE2  # second line ('PMB 10593', 'ELM-77'); OWNERLINE3 is not mapped
   mail_city: OWNERCITY

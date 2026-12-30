@@ -30,7 +30,7 @@ def _fixed(fields: dict[int, str], width: int = 810) -> str:
 def _bill(map_: str, group: str, parcel: str, owner: str, year: str, county: str,
           mun: str = "000000000", city_line: str = "CHATT, TN 37416,") -> str:  # fmt: skip
     return _fixed({9: map_, 14: group, 17: parcel, 27: owner, 62: year, 66: "001668",
-                   115: "2430   CAMPBELL   ST", 150: city_line, 572: "Y ", 593: county,
+                   115: "100   TEST   ST", 150: city_line, 572: "Y ", 593: county,
                    602: mun, 611: "000000000"})  # fmt: skip
 
 
@@ -40,8 +40,8 @@ def test_gislink_and_mailing_lines() -> None:
     assert gislink("085", "", "007.33") == "03308500733"
     assert gislink("PER", "", "10046449") is None
     assert gislink("146P", "C", "002   C037") is None  # a condominium unit
-    assert mailing({"mail1": "2430   CAMPBELL   ST", "mail2": "CHATT TN 37416,"}) == (
-        "2430 CAMPBELL ST", "CHATT", "TN", "37416")  # fmt: skip
+    assert mailing({"mail1": "100   TEST   ST", "mail2": "CHATT TN 37416,"}) == (
+        "100 TEST ST", "CHATT", "TN", "37416")  # fmt: skip
     assert mailing({"mail1": "PO BOX 8789", "mail2": "WILMINGTON, DE 19899,"})[1:] == (
         "WILMINGTON", "DE", "19899")  # fmt: skip
 

@@ -2014,9 +2014,9 @@ STREET_ZIP = re.compile(r"^(?P<line1>.*?[^\s,])[\s,]+(?P<zip>[0-9]{5})(?:-[0-9]{
 
 
 def split_address(text: str | None, form: str = "comma") -> dict[str, str | None]:
-    """'259 Drum Point Road, Brick, NJ 08723' -> line1, city, state, zip. form slash reads
-    '2623 NW 74TH PL / GAINESVILLE FL 32653-1251', city_state_zip 'Acton, MA 01720' (no
-    street line). A slash address missing its slash ('974 ALLISON ST JACKSONVILLE FL 32254')
+    """'100 Test Road, Brick, NJ 08723' -> line1, city, state, zip. form slash reads
+    '100 NW TEST PL / GAINESVILLE FL 32653-1251', city_state_zip 'Acton, MA 01720' (no
+    street line). A slash address missing its slash ('100 TEST ST JACKSONVILLE FL 32254')
     keeps street and city together as line1, with state and zip split off. Anything else
     keeps the whole text as line1 rather than guessing."""
     full = _text(text)
@@ -2034,11 +2034,11 @@ def split_address(text: str | None, form: str = "comma") -> dict[str, str | None
         if m:
             return {"line1": None, "city": m["city"].strip(), "state": m["state"],
                     "zip": m["zip"]}  # fmt: skip
-    if form == "street_zip" and full:  # '1831 Hale Ave. 40210' (no city or state)
+    if form == "street_zip" and full:  # '100 Test Ave. 40210' (no city or state)
         m = STREET_ZIP.match(full)
         if m:
             return {"line1": m["line1"], "city": None, "state": None, "zip": m["zip"]}
-    if form == "street_city" and full and "," in full:  # '1515 S FLORENCE, MARION'
+    if form == "street_city" and full and "," in full:  # '100 S TEST, MARION'
         line, city = full.rsplit(",", 1)
         if line.strip() and city.strip():
             return {"line1": line.strip(), "city": city.strip(), "state": None, "zip": None}

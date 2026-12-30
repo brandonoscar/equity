@@ -1,0 +1,104 @@
+# A deed out of a debtor's name, recorded within a window around an open debt, to a buyer whose
+# address is that of a registry company the debtor runs (a role holder with the debtor's name;
+# registered agents left out) or is. The window and the limit on names at one address are
+# settings. A lead to read against the cited records, never proof that anyone owes.
+name: grantee_at_debtor_company_address
+description: Buyers of a debtor's land who share an address with the debtor's company
+over: index
+requires: [instruments, instrument_parties, instrument_refs, names, sources,
+           restricted_sources, judgment_ids, judgment_obligors, instrument_parcels, addresses,
+           businesses, business_roles, business_addresses]
+params:
+  state: null
+  debt_types: [JUDGMENT_LIEN, ABSTRACT_OF_JUDGMENT, EXECUTION, TAX_LIEN_STATE, TAX_LIEN_FEDERAL,
+               MECHANICS_LIEN, STATUTORY_LIEN]
+  days_before: 180
+  days_after: 365
+  grantor_roles: [grantor]
+  grantee_roles: [grantee]
+  company_roles: [member, manager, officer, director, organizer, incorporator, other]
+  max_names_at_address: 50
+sql: |
+  WITH st AS (
+      SELECT source_id FROM sources
+      WHERE state = $state AND source_id NOT IN (SELECT source_id FROM restricted_sources)
+  ), debt AS (
+      SELECT i.source_id || ':' || i.instrument_uid AS debt_ref, 'recorded' AS debt_basis,
+             i.recorded_on AS debt_on, ip.source_id, ip.party_id
+      FROM instruments i JOIN instrument_parties ip
+        ON ip.source_id = i.source_id AND ip.instrument_uid = i.instrument_uid
+      WHERE i.source_id IN (SELECT source_id FROM st) AND ip.role = 'debtor'
+        AND list_contains($debt_types, i.doc_type)
+        AND coalesce(i.doc_type_raw, '') NOT LIKE '%(satisfied)'
+        AND NOT EXISTS (SELECT 1 FROM instrument_refs r WHERE r.source_id = i.source_id
+                        AND r.to_uid = i.instrument_uid
+                        AND r.ref_type IN ('releases', 'satisfies_judgment'))
+      UNION ALL
+      SELECT j.source_id || ':' || j.judgment_uid, 'court', j.entered_on, o.source_id, o.party_id
+      FROM judgment_ids j JOIN judgment_obligors o
+        ON o.source_id = j.source_id AND o.judgment_uid = j.judgment_uid
+      WHERE j.source_id IN (SELECT source_id FROM st)
+  ), debtor AS (
+      SELECT DISTINCT d.debt_ref, d.debt_basis, d.debt_on,
+             d.source_id || ':' || d.party_id AS debtor_ref, n.raw_name AS debtor_name,
+             n.address_id,
+             CASE WHEN coalesce(n.name_flag, '') IN ('placeholder', 'withheld', 'government') THEN NULL
+                WHEN n.party_kind = 'org' AND org_key(n.raw_name) <> ''
+                THEN 'org:' || org_key(n.raw_name)
+                WHEN n.party_kind IS DISTINCT FROM 'org' AND n.name_flag IS NULL
+                     AND len(string_split(n.name_key, ' ')) >= 2
+                THEN 'person:' || n.name_key END AS mkey
+      FROM debt d JOIN names n ON n.source_id = d.source_id AND n.party_id = d.party_id
+  ), company AS (
+      SELECT DISTINCT d.mkey, b.source_id || ':' || b.sos_id AS company_ref, b.name AS company_name,
+             'role_holder' AS how, b.source_id, b.sos_id
+      FROM business_roles br
+      JOIN names n ON n.source_id = br.source_id AND n.party_id = br.party_id
+      JOIN debtor d ON d.mkey = 'person:' || n.name_key
+      JOIN businesses b ON b.source_id = br.source_id AND b.sos_id = br.sos_id
+      WHERE br.source_id IN (SELECT source_id FROM st) AND list_contains($company_roles, br.role)
+      UNION
+      SELECT DISTINCT d.mkey, b.source_id || ':' || b.sos_id, b.name, 'debtor_is_company',
+             b.source_id, b.sos_id
+      FROM businesses b JOIN debtor d ON d.mkey = 'org:' || org_key(b.name)
+      WHERE b.source_id IN (SELECT source_id FROM st)
+  ), company_at AS (
+      SELECT DISTINCT c.*, a.street_key, a.zip5
+      FROM company c
+      JOIN business_addresses x ON x.source_id = c.source_id AND x.sos_id = c.sos_id
+      JOIN addresses a ON a.address_id IN (x.principal_address_id, x.mailing_address_id)
+      WHERE a.street_key <> '' AND a.zip5 IS NOT NULL
+  ), address_load AS (
+      SELECT a.street_key, a.zip5, count(DISTINCT n.name_key) AS names_at_address
+      FROM names n JOIN addresses a ON a.address_id = n.address_id
+      WHERE n.source_id IN (SELECT source_id FROM st) AND (a.street_key, a.zip5) IN (
+          SELECT (street_key, zip5) FROM company_at)
+      GROUP BY a.street_key, a.zip5
+  ), side AS (
+      SELECT i.source_id, i.instrument_uid, i.recorded_on, ip.role,
+             ip.source_id || ':' || ip.party_id AS ref, n.raw_name, n.address_id,
+             CASE WHEN coalesce(n.name_flag, '') IN ('placeholder', 'withheld', 'government') THEN NULL
+                  WHEN n.party_kind = 'org' AND org_key(n.raw_name) <> ''
+                  THEN 'org:' || org_key(n.raw_name)
+                  WHEN n.party_kind IS DISTINCT FROM 'org' AND n.name_flag IS NULL
+                       AND len(string_split(n.name_key, ' ')) >= 2
+                  THEN 'person:' || n.name_key END AS mkey
+      FROM instruments i JOIN instrument_parties ip
+        ON ip.source_id = i.source_id AND ip.instrument_uid = i.instrument_uid
+      JOIN names n ON n.source_id = ip.source_id AND n.party_id = ip.party_id
+      WHERE i.source_id IN (SELECT source_id FROM st) AND i.doc_type = 'DEED'
+  )
+  SELECT DISTINCT g.source_id || ':' || g.instrument_uid AS deed_ref, g.recorded_on AS deed_on,
+         date_diff('day', d.debt_on, g.recorded_on) AS days_after_debt,
+         d.debt_ref, d.debt_basis, d.debt_on, d.debtor_ref, d.debtor_name, g.ref AS grantor_ref,
+         e.ref AS grantee_ref, e.raw_name AS grantee_name, c.company_ref, c.company_name, c.how,
+         l.names_at_address, 'shared_address_lead' AS match_label
+  FROM side g JOIN debtor d ON d.mkey = g.mkey
+  JOIN side e ON e.source_id = g.source_id AND e.instrument_uid = g.instrument_uid
+  JOIN addresses a ON a.address_id = e.address_id
+  JOIN company_at c ON c.mkey = d.mkey AND c.street_key = a.street_key AND c.zip5 = a.zip5
+  JOIN address_load l ON l.street_key = c.street_key AND l.zip5 = c.zip5
+  WHERE list_contains($grantor_roles, g.role) AND list_contains($grantee_roles, e.role)
+    AND e.mkey IS DISTINCT FROM g.mkey AND l.names_at_address <= $max_names_at_address
+    AND date_diff('day', d.debt_on, g.recorded_on) BETWEEN -$days_before AND $days_after
+  ORDER BY deed_on DESC, deed_ref, debt_ref, grantee_ref, company_ref, grantor_ref, debtor_ref

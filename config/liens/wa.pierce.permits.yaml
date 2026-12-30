@@ -29,7 +29,7 @@ facts:
   work_class: worktype
   square_feet: sqfttotal
   dwelling_units: dwellingunits
-extra_pii: [siteaddress]
+extra_pii: [siteaddress, projectname]
 parties: []
 parcel: {kind: pin, field: parcelnumber, county_fips: "53053"}
 terms:

@@ -25,6 +25,13 @@ grantors, the grantees and the county's type code. The county's codes and their 
 instrument-type drop-down of the same form (rdoType=rdoInstrumentType), which
 equity.adapters.nebraska_deeds_scaffold reads to write a config.
 
+A county's index may start later than the window asked for. Its search page then says "Click above
+for records older than 07/10/2021" (scanned index books, not read here) and its year drop-down
+starts at that year; posting a year it does not offer is answered HTTP 500 (Chase and Furnas,
+seen 2026-12-28). A window in those years is not asked: it is stored with no rows and a
+period_not_online data_issue that quotes the date. A missing year the page does not explain is
+an error.
+
 A page carrying a CAPTCHA or a bot challenge raises ChallengeError: the adapter never tries to
 pass one. The fetched body is the parsed rows as JSON; rows of excluded codes (vital, family
 and military records) are dropped before anything is stored. Instruments are
@@ -98,6 +105,7 @@ _ROW = re.compile(
     re.S,
 )
 _NUMBER = re.compile(r"<a href=document\.aspx\?[^>]*>([^<]*)</a>\s*<br\s*/?>\s*([0-9/]+)")
+_OLDER = re.compile(r"records older than\s+(\d\d/\d\d/\d{4})")
 _BR = re.compile(r"<br\s*/?>", re.I)
 _TAG = re.compile(r"<[^>]+>")
 _SELECT = r'<select name="{name}"[^>]*>(.*?)</select>'
@@ -106,6 +114,15 @@ _OPTION = re.compile(r'<option(?: selected="selected")? value="([^"]*)">([^<]*)<
 
 class SearchRefused(RuntimeError):
     """The site answered a search with something other than a results page."""
+
+
+@dataclass(frozen=True)
+class Online:
+    """What a county's advanced form says its index holds."""
+
+    first_year: int | None  # the first year the date drop-down offers
+    starts_on: date | None  # "records older than" this day are not in the index
+    read_at: datetime
 
 
 @dataclass(frozen=True)
@@ -278,6 +295,7 @@ class NebraskaDeedsOnline(Adapter):
 
     def __init__(self, client: PoliteClient | None = None) -> None:
         self._transport: CookieTransport | None = None
+        self._online: Online | None = None
         if client is None:
             self._transport = CookieTransport()
             client = PoliteClient(
@@ -325,7 +343,31 @@ class NebraskaDeedsOnline(Adapter):
         adv = self._post(url, page, {"__EVENTTARGET": "btnAdvanced1", "__EVENTARGUMENT": ""})
         if 'name="cmbMonth1"' not in adv or 'name="chkTaxLien"' not in adv:
             raise SearchRefused(f"{self.source_id}: the advanced search form has changed")
+        years = [int(v) for v, _ in select_options(adv, "cmbYear1") if v.isdigit()]
+        older = _OLDER.search(adv)
+        self._online = Online(min(years, default=None),
+                              us_date(older.group(1)) if older else None,
+                              self.client.now())  # fmt: skip
         return adv
+
+    def online(self) -> Online:
+        """The period the county has online, read from its form once per build."""
+        if self._online is None:
+            self.advanced_form()
+        assert self._online is not None
+        return self._online
+
+    def first_askable(self, first: date) -> date:
+        """`first`, or 1 January of the first year the form takes when it takes no earlier one.
+        Raises when the page does not say that the records before it are kept elsewhere."""
+        held = self.online()
+        if held.first_year is None or first.year >= held.first_year:
+            return first
+        start = date(held.first_year, 1, 1)
+        if held.starts_on is None or held.starts_on < start:
+            raise SearchRefused(f"{self.source_id}: the form offers no year before "
+                                f"{held.first_year} and does not say why")  # fmt: skip
+        return start
 
     def type_list(self) -> list[dict[str, str]]:
         """The county's instrument types as [{name: code, value: type name}]."""
@@ -379,7 +421,13 @@ class NebraskaDeedsOnline(Adapter):
         if last < first or (last - first).days >= MAX_SPAN_DAYS:
             raise ValueError(f"{self.source_id}: a search spans 1 to {MAX_SPAN_DAYS} days")
         limit = p.get("limit")
-        total, rows, pages = self.search(first, last, all_pages=limit is None)
+        held, ask_from = self.online(), self.first_askable(first)
+        asked = ask_from <= last
+        total: int | None = None
+        rows: list[dict[str, Any]] = []
+        pages = 0
+        if asked:
+            total, rows, pages = self.search(ask_from, last, all_pages=limit is None)
         kept = [r for r in rows if r["code"] not in cfg.excluded]
         if limit is not None:
             seen: dict[str, int] = defaultdict(int)
@@ -389,13 +437,19 @@ class NebraskaDeedsOnline(Adapter):
                 if seen[r["code"]] <= int(limit):
                     capped.append(r)
             kept = capped
-        body = {"from": first.isoformat(), "to": last.isoformat(), "total": total,
-                "pages": pages, "rows_read": len(rows), "partial": limit is not None,
-                "rows": kept}  # fmt: skip
+        body: dict[str, Any] = {
+            "from": first.isoformat(), "to": last.isoformat(), "total": total, "pages": pages,
+            "rows_read": len(rows), "partial": limit is not None, "rows": kept}  # fmt: skip
+        if held.starts_on is not None and first < held.starts_on:
+            body["not_online"] = {
+                "records_older_than": held.starts_on.isoformat(),
+                "first_year_offered": held.first_year,
+                "asked_from": ask_from.isoformat() if asked else None,
+            }
         return Fetched(
             source_id=self.source_id,
             request=f"{cfg.search_url}&from={first.isoformat()}&to={last.isoformat()}",
-            retrieved_at=self.client.now(),
+            retrieved_at=self.client.now() if asked else held.read_at,
             http_status=200,
             content=canonical_json(body),
             content_type="application/json",
@@ -421,7 +475,14 @@ class NebraskaDeedsOnline(Adapter):
         data = json.loads(fetched.content)
         today = fetched.retrieved_at.astimezone(UTC).date()
         county = self.config.county_fips
-        if not data["partial"] and data["rows_read"] < data["total"]:
+        if "not_online" in data:
+            said = {k: data[k] for k in ("from", "to", "total")} | data["not_online"]
+            ctx = RecordContext(fetched, county, f"online-{data['from']}-{data['to']}", "search",
+                                said)  # fmt: skip
+            yield ctx.source_record()
+            yield ctx.fact("data_issue", issue_code="period_not_online",
+                           target_table="instrument", detail=said)  # fmt: skip
+        if data["total"] is not None and not data["partial"] and data["rows_read"] < data["total"]:
             key = f"search-{data['from']}-{data['to']}"
             ctx = RecordContext(fetched, county, key, "search", {
                 k: data[k] for k in ("from", "to", "total", "pages", "rows_read")})  # fmt: skip

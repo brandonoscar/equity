@@ -1,5 +1,5 @@
 name: facts_unknown_amount_gap
-doc: An open debt with no amount is listed as a gap, and open_amount counts only the known.
+doc: An open debt with no amount is listed as a gap, and open_amount is unknown, not zero.
 sources:
   oh.testcounty.parcels:
     party:
@@ -56,7 +56,7 @@ expect:
     name: TESTOWNER ALPHA SMITH
     state: OH
     factors:
-      open_amount: 0.0
+      open_amount: null
     gaps_include:
     - action gate not run
     - no recorded amount

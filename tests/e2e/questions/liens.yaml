@@ -1,0 +1,418 @@
+# Liens and equity, deeds out, companies, dated stories, addresses and opportunity categories.
+
+# -- lien_stack: what is ahead of a lien, and what is left behind it
+- ask: What is ahead of ROOFING INC's 2023 judgment on 1 ELM, and how much equity is behind it?
+  tool: lien_stack
+  args: {parcel: 39001-01, lien: j01b}
+  has: {position.rank: 3, position.senior: [m01, j01a], position.junior: [],
+        position.senior_amount_known: 160000, position.equity_behind_lien: 140000, value: 300000}
+- ask: Is CREDIT LLC's second mortgage on EVE GRAY's home worth anything?
+  why: 200,000 and the IRS's 60,000 are ahead of it on a 250,000 home
+  tool: lien_stack
+  args: {parcel: 39001-04, lien: m04b}
+  has: {position.rank: 3, position.senior: [m04, t04], position.senior_amount_known: 260000,
+        position.equity_behind_lien: -10000}
+- ask: What was on 4 ELM at the end of 2023, before the second mortgage?
+  why: the only value on record is for 2025, so none is given for 2023
+  tool: lien_stack
+  args: {parcel: 39001-04, as_of: '2023-12-31'}
+  has: {value: null, 'positions[instrument_uid=t04].amount_ahead_known': 200000,
+        'positions[instrument_uid=t04].equity_behind': null}
+  order: {encumbrances.instrument_uid: [m04, t04]}
+- ask: And at the end of 2025?
+  tool: lien_stack
+  args: {parcel: 39001-04, as_of: '2025-12-31'}
+  has: {value: 250000, value_basis: appraised, mortgages_open.principal_known: 230000}
+  order: {positions.instrument_uid: [m04, t04, m04b], positions.equity_behind: [250000, 50000, -10000]}
+- ask: BEN COLE owes 22,000; what can his creditor reach on the home he shares with CARA?
+  why: the 100,000 mortgage was released, and half of 180,000 is his if the split is equal
+  tool: lien_stack
+  args: {parcel: 39001-02, lien: j02}
+  has: {position.rank: 1, position.senior: [], position.equity_behind_lien: 180000,
+        position.equity_share_behind_lien: 90000, owners_of_record: 2,
+        owner_share_basis: equal_split_assumed, 'encumbrances[instrument_uid=m02].released': true}
+- ask: Was 2 ELM clear on the very day the release was recorded?
+  tool: lien_stack
+  args: {parcel: 39001-02, as_of: '2020-08-01'}
+  has: {encumbrances.0.released: true, mortgages_open.principal_known: 0}
+  count: {positions: 0}
+- ask: What was CREDIT LLC's place on 2 ELM on 1 January 2021?
+  why: the judgment was recorded in September 2021
+  tool: lien_stack
+  args: {parcel: 39001-02, lien: j02, as_of: '2021-01-01'}
+  has: {position.error: j02 is not recorded against 39001-02 on or before 2021-01-01}
+- ask: How much equity is behind the judgment on MIA OTT's home?
+  why: the mortgage ahead of it states no amount, so nobody can say
+  tool: lien_stack
+  args: {parcel: 39001-14, lien: j14}
+  has: {position.senior_amount_unknown: [m14], position.equity_behind_lien: null, value: 150000,
+        'positions[instrument_uid=j14].amount': null}
+- ask: JAN LOTT's house is in foreclosure. What is behind the bank for the judgment?
+  tool: lien_stack
+  args: {parcel: 39001-09, lien: j09}
+  has: {position.senior: [m09], position.equity_behind_lien: 70000}
+- ask: Any liens on IDA KERR's place?
+  why: no recorded lien, but it is on the delinquent tax list, at no stated amount
+  tool: lien_stack
+  args: {parcel: 39001-08}
+  has: {tax_delinquencies.0.certificate_no: TC-8, value: 70000}
+  count: {encumbrances: 0, tax_delinquencies: 1}
+- ask: Who holds the 50,000 judgment on UMA WEST's home today?
+  tool: lien_stack
+  args: {parcel: 39001-23}
+  has: {positions.0.holder_of_record: [TESTOWNER PAPER BUYER LLC], positions.0.amount: 50000,
+        positions.0.equity_behind: 170000}
+- ask: Had it been assigned by the start of 2023?
+  tool: lien_stack
+  args: {parcel: 39001-23, as_of: '2023-01-01'}
+  why: it was assigned in March 2024; an answer as of 2023 must not name the buyer
+  has: {positions.0.holder_of_record: [], positions.0.assignments: 0}
+  never: [a23, PAPER BUYER]
+- ask: Is NED PARR's judgment still a lien on 15 ELM, and what is behind it?
+  why: it was released in 2022, so it has no place and nothing behind it
+  tool: lien_stack
+  args: {parcel: 39001-15, lien: j15}
+  has: {encumbrances.0.released: true, position.rank: null, position.equity_behind_lien: null}
+  count: {positions: 0}
+- ask: What does the roofer's lien on TED VOSS's house rank?
+  tool: lien_stack
+  args: {parcel: 39001-22, lien: l22}
+  has: {position.rank: 1, position.junior: [p22], position.equity_behind_lien: 260000}
+- ask: How much is behind the judgment on RAY TODD's place?
+  why: the county gives no value
+  tool: lien_stack
+  args: {parcel: 39001-20, lien: j20}
+  has: {value: null, position.rank: 1, position.equity_behind_lien: null}
+- ask: What is recorded against WES ZANE's Florida home?
+  why: no Florida recorder is loaded, so an empty stack proves nothing
+  tool: lien_stack
+  args: {parcel: 12017-03}
+  count: {encumbrances: 0}
+  says: [not covered, recorded documents]
+- ask: Crowd owner 11 in Kentucky, what is ahead of BIGCO there? (short)
+  tool: lien_stack
+  args: {parcel: 21001-010, lien: kj10, form: short}
+  has: {value: 110000, position.rank: 1, position.equity_behind_lien: 110000, positions.0.amount: 6000}
+- ask: Stack for 23 ELM by the county's own number, 23
+  why: the parcel tool finds the parcel by it, so an empty stack would read as a clean title
+  tool: lien_stack
+  args: {parcel: '23'}
+  order: {encumbrances.instrument_uid: [j23]}
+- ask: Stack for 1 ELM with the dash left out
+  why: no parcel has that id; "no liens" is not the answer
+  tool: lien_stack
+  args: {parcel: '3900101'}
+  fails: '3900101'
+- ask: Where does j01b stand, given as the full ref other tools print?
+  tool: lien_stack
+  args: {parcel: 39001-01, lien: 'oh.testcounty.recorder:j01b'}
+  has: {position.rank: 3, position.equity_behind_lien: 140000}
+- ask: Stack for a parcel that does not exist
+  tool: lien_stack
+  args: {parcel: 39001-99}
+  fails: 39001-99
+- ask: Stack on a date that is no date
+  tool: lien_stack
+  args: {parcel: 39001-01, as_of: '2024-13-01'}
+  fails: YYYY-MM-DD
+# -- transfer_badges: what a debtor gave away after the debt
+- ask: What did FINN HART give away after he was sued, and to whom?
+  tool: transfer_badges
+  args: {ref: 'oh.testcounty.recorder:finn-r'}
+  has: {first_debt_on: '2021-03-01', deeds.0.deed: 'oh.testcounty.recorder:d05',
+        deeds.0.days_after_first_debt: 106, deeds.0.consideration: 10, deeds.0.parcels: [39001-05],
+        deeds.0.grantees: [TESTOWNER HART HOLDINGS LLC],
+        deeds.0.badges: [grantee_at_debtor_address, grantee_org, grantee_run_by_debtor, nominal,
+                         quitclaim, within_year_of_debt],
+        deeds.0.facts.grantee_company_age_days: 26,
+        deeds.0.facts.grantor_holds_grantee_registry_role: manager}
+  count: {deeds: 1}
+- ask: The same, starting from FINN HART's company-registry record
+  tool: transfer_badges
+  args: {ref: 'oh.test.sos:finn-s'}
+  has: {first_debt_on: '2021-03-01'}
+  lists: {deeds.deed: ['oh.testcounty.recorder:d05']}
+- ask: Did ADA BELL give anything away?
+  why: her first debt is the 2022 judgment; a mortgage is not a debt document here
+  tool: transfer_badges
+  args: {ref: 'oh.testcounty.recorder:ada-r'}
+  has: {first_debt_on: '2022-05-02'}
+  count: {deeds: 0}
+  says: [nothing found]
+- ask: LEO NASH sold 22 ELM in 2019. Is that a suspicious transfer?
+  why: no debt of record, and the only suit came five years later
+  tool: transfer_badges
+  args: {ref: 'oh.testcounty.recorder:leo-r'}
+  has: {first_debt_on: null}
+  count: {deeds: 0}
+- ask: Did TED VOSS transfer his house away after the roofer's lien?
+  why: his only deed is the one he bought by
+  tool: transfer_badges
+  args: {ref: 'oh.testcounty.parcels:ted'}
+  has: {first_debt_on: '2025-02-01'}
+  count: {deeds: 0}
+- ask: Did VIC YORK move property after FUNDING CORP's judgment?
+  why: the court judgment of 2024-06-01 is a debt, and no Florida deeds are loaded
+  tool: transfer_badges
+  args: {ref: 'fl.citrus.civil:vic-c'}
+  has: {first_debt_on: '2024-06-01'}
+  count: {deeds: 0}
+  says: [not covered]
+- ask: Transfers of a debtor who is not in the records
+  tool: transfer_badges
+  args: {ref: 'oh.testcounty.recorder:nobody'}
+  has: {error: 'no party oh.testcounty.recorder:nobody'}
+- ask: Transfers by FINN HART, his source left out of the ref
+  tool: transfer_badges
+  args: {ref: finn-r}
+  has: {error: no party finn-r}
+
+# -- entity_ring: companies the debtor runs
+- ask: Which companies does FINN HART run, and what do they own?
+  tool: entity_ring
+  args: {ref: 'oh.testcounty.recorder:finn-r'}
+  has: {businesses.0.business: 'oh.test.sos:business:b1', businesses.0.debtor_role: manager,
+        businesses.0.formed_on: '2021-05-20', businesses.0.formed_after_first_debt: true,
+        businesses.0.registered_at_debtor_address: true,
+        businesses.0.parcels.0.parcel_uid: 39001-05,
+        businesses.0.parcels.0.appraised_total: 400000,
+        businesses.0.deeds_from_debtor.0.deed: 'oh.testcounty.recorder:d05'}
+  count: {businesses: 1, businesses.0.parcels: 1, businesses.0.deeds_from_debtor: 1}
+- ask: What does OWEN QUILL control?
+  tool: entity_ring
+  args: {ref: 'oh.test.sos:owen-s'}
+  has: {businesses.0.name: TESTOWNER QUILL SUPPLY LLC, businesses.0.title: PRESIDENT,
+        businesses.0.formed_after_first_debt: false, first_debt_on: null,
+        businesses.0.registered_at_debtor_address: false}
+  lists: {businesses.0.parcels.parcel_uid: [39001-16], businesses.0.deeds_from_debtor.deed: []}
+- ask: Does PAT REED run QUILL SUPPLY LLC?
+  why: only its registered agent
+  tool: entity_ring
+  args: {ref: 'oh.test.sos:pat-s'}
+  lists: {businesses.debtor_role: [registered_agent], businesses.title: [REGISTERED AGENT]}
+- ask: Does ADA BELL of 1 ELM have a company?
+  tool: entity_ring
+  args: {ref: 'oh.testcounty.parcels:ada'}
+  count: {businesses: 0}
+  says: [nothing found]
+- ask: Does VIC YORK run a company in Florida?
+  tool: entity_ring
+  args: {ref: 'fl.citrus.parcels:vic'}
+  count: {businesses: 0}
+  says: [not covered, company registry records]
+- ask: Does ZED BOYD of Indiana run one?
+  tool: entity_ring
+  args: {ref: 'in.testcounty.parcels:zed'}
+  count: {businesses: 0}
+  says: [not covered]
+- ask: Does HART HOLDINGS LLC itself run other companies?
+  tool: entity_ring
+  args: {ref: 'oh.testcounty.recorder:hh-r'}
+  count: {businesses: 0}
+  says: [nothing found]
+- ask: Companies of a person who is not in the registry
+  tool: entity_ring
+  args: {ref: 'oh.test.sos:finn-x'}
+  has: {error: 'no party oh.test.sos:finn-x'}
+
+# -- timeline: the dated story
+- ask: Tell me FINN HART's story in order
+  tool: timeline
+  args: {ref: 'oh.testcounty.recorder:finn-r'}
+  order: {events.on: ['2021-03-01', '2021-05-20', '2021-06-15'],
+          events.kind: [JUDGMENT_LIEN, BUSINESS_FORMED, DEED]}
+  has: {events.0.amount: 75000, events.2.amount: 10, events.2.role: grantor}
+- ask: When did GIL IVES go bankrupt, before or after the judgment?
+  tool: timeline
+  args: {ref: 'oh.testcounty.recorder:gil-r'}
+  order: {events.on: ['2019-10-01', '2025-08-01', '2025-08-01'],
+          events.kind: [JUDGMENT_LIEN, BANKRUPTCY_CH7, CASE_FILED]}
+- ask: LEO NASH, everything dated
+  tool: timeline
+  args: {ref: 'oh.testcounty.parcels:leo'}
+  order: {events.on: ['2019-04-01', '2024-09-01'], events.kind: [DEED, CASE_FILED],
+          events.amount: [230000, null]}
+- ask: BEN COLE's mortgage, its release and the judgment, in order
+  tool: timeline
+  args: {ref: 'oh.testcounty.parcels:ben'}
+  order: {events.on: ['2016-02-01', '2020-08-01', '2021-09-01'],
+          events.kind: [MORTGAGE, RELEASE_ON_OWNED_PARCEL, JUDGMENT_LIEN],
+          events.amount: [100000, null, 22000]}
+- ask: What happened between VIC YORK and FUNDING CORP?
+  tool: timeline
+  args: {ref: 'fl.citrus.parcels:vic'}
+  order: {events.on: ['2024-01-10', '2024-06-01'], events.kind: [CASE_FILED, JUDGMENT_ENTERED],
+          events.amount: [null, 35000]}
+- ask: How did the case against YUL AMES end?
+  why: it was dismissed; a story that stops at "filed" reads as a live suit
+  tool: timeline
+  args: {ref: 'fl.citrus.civil:yul-c'}
+  has: {events.0.status: DISMISSED}
+  never: [JUDGMENT_ENTERED]
+- ask: DEE FOX JR's history
+  why: the judgment is against SR; a JR and an SR are never one person (CLAUDE.md, reject)
+  tool: timeline
+  args: {ref: 'oh.testcounty.parcels:dee'}
+  count: {events: 0}
+  never: [j03]
+- ask: ADA BELL of Florida, any debts?
+  why: the Ohio ADA BELL's judgments are another person's
+  tool: timeline
+  args: {ref: 'fl.citrus.parcels:ada-f'}
+  count: {events: 0}
+  never: [j01a, '40000']
+- ask: History of a ref that does not exist
+  tool: timeline
+  args: {ref: 'fl.citrus.civil:zzz'}
+  has: {error: 'no party fl.citrus.civil:zzz'}
+
+# -- household: who else is at the address
+- ask: Who else is at BEN COLE's address?
+  tool: household
+  args: {ref: 'oh.testcounty.recorder:ben-r'}
+  has: {'leads[link=owner_mailed_at_debtor_address].ref': 'oh.testcounty.parcels:cara'}
+  lists: {leads.parcel_uid: [39001-02, 39001-02, 39001-02]}
+- ask: DEE FOX SR owes 12,000 and owns nothing. Who is at his address?
+  tool: household
+  args: {ref: 'oh.testcounty.recorder:deesr'}
+  has: {'leads[link=owner_mailed_at_debtor_address].raw_name': TESTOWNER DEE FOX JR,
+        'leads[link=parcel_at_debtor_address].parcel_uid': 39001-03}
+  count: {leads: 2}
+- ask: Who gets mail where FINN HART lives?
+  tool: household
+  args: {ref: 'oh.testcounty.recorder:finn-r'}
+  lists: {leads.raw_name: [TESTOWNER HART HOLDINGS LLC], leads.parcel_uid: [39001-05]}
+- ask: XAN ZANE owes with WES. Does anyone at the address own?
+  tool: household
+  args: {ref: 'fl.citrus.civil:xan-c'}
+  has: {'leads[link=owner_mailed_at_debtor_address].ref': 'fl.citrus.parcels:wes',
+        'leads[link=parcel_at_debtor_address].parcel_uid': 12017-03}
+  count: {leads: 2}
+- ask: Does ADA BELL share her home, or own in Florida too?
+  why: the Florida ADA BELL is mailed at another ZIP
+  tool: household
+  args: {ref: 'oh.testcounty.recorder:ada-r'}
+  lists: {leads.parcel_uid: [39001-01]}
+  never: ['fl.citrus.parcels:ada-f']
+- ask: Who is around the PAM ROSS of 77 FAR?
+  tool: household
+  args: {ref: 'oh.testcounty.recorder:pam-r'}
+  count: {leads: 0}
+  says: [nothing found]
+- ask: Who lives with the bankrupt GIL IVES?
+  why: the bankruptcy record prints no address
+  tool: household
+  args: {ref: 'us.ohnb.rss:gil-b'}
+  count: {leads: 0}
+  says: [no address]
+- ask: Household of a ref that is not there
+  tool: household
+  args: {ref: 'oh.testcounty.recorder:zz'}
+  has: {error: 'no party oh.testcounty.recorder:zz'}
+
+# -- category: opportunities
+- ask: What kinds of opportunity can I look for?
+  tool: category
+  count: {'.': 18}
+  has: {'[id=tax_deeds].label': Tax deeds}
+- ask: Every open money judgment in Ohio (typed in lower case)
+  why: NED PARR's was released
+  tool: category
+  args: {category: money_judgments, state: oh}
+  lists: {rows.instrument_uid: [j01a, j01b, j02, j03, j05, j06, j09, j14, j16, j17, j18, j20, j23]}
+  never: [j15]
+- ask: Money judgments in Florida
+  why: the case against YUL AMES was dismissed; nobody was awarded anything
+  tool: category
+  args: {category: money_judgments, state: FL}
+  has: {rows.0.amount: 48000}
+  never: [YUL AMES]
+- ask: Kentucky's money judgments, all of them
+  tool: category
+  args: {category: money_judgments, state: KY, limit: 500}
+  count: {rows: 150}
+- ask: Three Ohio money judgments, newest first
+  tool: category
+  args: {category: money_judgments, state: OH, limit: 3}
+  order: {rows.instrument_uid: [j16, j20, j18]}
+  says: [More than 3 match for a rule]
+- ask: Judgments in Ohio with a limit of minus one
+  why: there are 13; "nothing found" would be false
+  tool: category
+  args: {category: money_judgments, state: OH, limit: -1}
+  fails: limit
+- ask: Zero judgments, please
+  tool: category
+  args: {category: money_judgments, state: OH, limit: 0}
+  fails: limit
+- ask: Old mortgages never released for SUE UHL
+  tool: category
+  args: {category: dormant_mortgages, name: 'UHL, TESTOWNER SUE'}
+  lists: {rows.parcel_uid: [39001-21], rows.amount: [45000.0], rows.date: ['1988-06-01']}
+- ask: Tax deeds in Ohio
+  tool: category
+  args: {category: tax_deeds, state: OH}
+  lists: {rows.name: [TESTOWNER SETH LAND]}
+- ask: Tax liens in Ohio
+  tool: category
+  args: {category: tax_liens, state: OH}
+  lists: {rows.name: [TESTOWNER EVE GRAY, TESTOWNER IDA KERR], rows.amount: [60000.0, null]}
+- ask: Who has surplus money waiting in Ohio?
+  tool: category
+  args: {category: surplus_funds, state: OH}
+  lists: {rows.ref: ['oh.testcounty.excess_proceeds:kim-x']}
+- ask: Any surplus in Indiana?
+  tool: category
+  args: {category: surplus_funds, state: IN}
+  count: {rows: 0}
+  says: [not covered]
+- ask: Is there unclaimed money for PAM ROSS?
+  tool: category
+  args: {category: unclaimed_property, name: testowner pam ross}
+  lists: {rows.ref: ['oh.testcounty.unclaimed_funds_owners:pam-u']}
+- ask: Which expired liens in Ohio could be revived?
+  why: that needs a match run, and none is loaded
+  tool: category
+  args: {category: revivable_liens, state: OH}
+  count: {rows: 0}
+  says: [not covered, no match run is loaded for OH]
+- ask: Abandoned or tax-behind homes in Ohio
+  tool: category
+  args: {category: abandoned_property, state: OH}
+  lists: {rows.parcel_uid: [39001-07, 39001-08]}
+- ask: Contractors' liens anywhere
+  tool: category
+  args: {category: mechanics_liens}
+  lists: {rows.instrument_uid: [l22], rows.name: [TESTOWNER TED VOSS], rows.amount: [14000.0]}
+- ask: Estates that own property in Ohio
+  tool: category
+  args: {category: inherited_property, state: OH}
+  lists: {rows.parcel_uid: [39001-07]}
+- ask: Bankruptcies in Ohio
+  why: GIL IVES's case is in the Northern District of Ohio
+  tool: category
+  args: {category: bankruptcy_claims, state: OH}
+  lists: {rows.case_uid: ['ohnb:1:25-bk-6']}
+- ask: Is there a bankruptcy for GIL IVES?
+  tool: category
+  args: {category: bankruptcy_claims, name: TESTOWNER GIL IVES}
+  lists: {rows.case_uid: ['ohnb:1:25-bk-6'], rows.date: ['2025-08-01']}
+- ask: Who gave property away after a debt in Ohio?
+  why: FINN HART did, but no match run is loaded here; the answer must say its rule did not run
+  tool: category
+  args: {category: fraudulent_transfers, state: OH}
+  lists: {skipped.rule: [matcher_transfer_after_debt]}
+  says: ['Not in this index: rule matcher_transfer_after_debt']
+- ask: Government payments to QUILL SUPPLY
+  tool: category
+  args: {category: government_receivables, name: Testowner Quill Supply LLC}
+  lists: {rows.ref: ['oh.cincinnati.vendor_payments:quill-v']}
+- ask: What is about to be sold at a sheriff sale?
+  why: no category holds coming sales, so it must say which there are
+  tool: category
+  args: {category: sheriff_sales, state: OH}
+  fails: 'known: money_judgments'
+- ask: Mechanics liens in OHIO, the state spelled out
+  tool: category
+  args: {category: mechanics_liens, state: OHIO}
+  fails: two-letter code
