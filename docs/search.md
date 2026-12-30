@@ -152,13 +152,13 @@ county and its cities, and the county's own parts of a statewide source built by
 source, or one of the county's that storage does not hold in full. So nothing found there means
 "not in these sources", never "no". No matcher output is loaded.
 
-A county is 25,000 to 35,000 small files, and the bucket answers 429 above about 8 a second in all,
-so the count of files sets the time: about an hour. It goes on where it stopped, and a second build
-reads only the sources that changed. `--max-gb` (2) refuses a larger one. Build it once and
-hand the file on:
+Butler, PA (2026-12-30): 9 sources, 0.43 GB in 26,562 files, a 193 MB index. The bucket answers 429
+above about 8 to 40 files a second, so the count of files sets the time: 10 to 60 minutes a county.
+A build goes on where it stopped, and a second one reads only the sources that changed. `--max-gb`
+(2) refuses a larger one. Build it once and hand the file on (Butler's downloads in 6 seconds):
 
 ```bash
-uv run python -m equity.lake_sync push-dir <folder holding only that .duckdb> derived/pilots/pa-butler
+uv run python -m equity.lake_sync push-dir <a folder holding only that file> derived/pilots/pa-butler
 uv run python -m equity.lake_sync pull-dir derived/pilots/pa-butler data/county
 ```
 

@@ -2628,6 +2628,25 @@ def _print_hits(hits: list[Hit]) -> None:
             print("     " + "; ".join(m for m in marks if m))
 
 
+def coverage_note(con: duckdb.DuckDBPyConnection, name: str, state: str | None,
+                  hits: list[Hit], limit: int) -> str:  # fmt: skip
+    """What a name search looked in (equity.search_coverage), for an answer that would else read
+    as "no": one with no hits, or any from the index of a single county (equity.county_index)."""
+    from equity import search_coverage as sc
+
+    county = con.execute("SELECT DISTINCT fips FROM county_index").fetchall() if (
+        _has(con, "county_index")) else []  # fmt: skip
+    if hits and not county:
+        return ""
+    asked = {"name": name} | ({"state": state.upper()} if state else {})
+    r = sc.report(con, "search", asked, hits, len(hits) == limit)
+    where = ", ".join(sc._county_names()[str(f)] for (f,) in county)
+    alone = (
+        f"This index holds only the sources of {where} (table county_index).\n" if county else ""
+    )
+    return alone + (sc.text(r) if r else "")
+
+
 def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     ap = argparse.ArgumentParser(prog="equity.search")
     ap.add_argument("name", nargs="?")
@@ -2779,6 +2798,8 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
             _print_hits(hits)
             if len(hits) == args.limit:
                 print(f"the best {args.limit}: there may be more, ask with --limit or --state")
+            if said := coverage_note(con, args.name, args.state, hits, args.limit):
+                print(said)
             return 0
         out = [asdict(h) | {"ref": h.ref} for h in hits]
     else:

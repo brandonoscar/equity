@@ -324,6 +324,21 @@ def test_a_county_index_is_never_exported(bucket: Bucket, tmp_path: Path) -> Non
     assert shared.objects == {}
 
 
+def test_a_search_of_a_county_index_says_it_is_one_countys(bucket: Bucket, tmp_path: Path) -> None:
+    from equity.search import coverage_note, search
+
+    con = built(bucket, tmp_path)
+    hits = search(con, "TESTOWNER ALMA")
+    assert hits
+    said = coverage_note(con, "TESTOWNER ALMA", None, hits, 25)
+    assert said.startswith("This index holds only the sources of Butler")
+    said = coverage_note(con, "ZZ NOBODY", "pa", [], 25)
+    assert "nothing found in" in said and "not that it does not exist" in said
+    con.execute("DELETE FROM county_index")  # the shared index: only an empty answer is explained
+    assert coverage_note(con, "TESTOWNER ALMA", None, hits, 25) == ""
+    assert coverage_note(con, "ZZ NOBODY", None, [], 25).startswith("Coverage: nothing found in")
+
+
 @pytest.mark.usefixtures("whole")
 def test_the_command_plans_builds_and_says_what_is_missing(
     bucket: Bucket, tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
