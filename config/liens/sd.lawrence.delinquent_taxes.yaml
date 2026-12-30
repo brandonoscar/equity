@@ -15,7 +15,7 @@ header_row: 0
 headerless: true
 header_names: [parcel_no, owner, legal_description, amount_due]
 skip_rows: {parcel_no: '^$'}   # the total
-regex_fields:   # '... AKA/ 1121 W OLIVER ST SPFH' names the street and, inside a town, the town
+regex_fields:   # '... AKA/ 100 W EXAMPLE ST SPFH' names the street and, inside a town, the town
   street: {field: legal_description, pattern: '^(?:.*AKA/ *([0-9].*?)(?: (?:SPFH|DWD|LEAD|WHITEWOOD))?|.*)$'}
   town: {field: legal_description, pattern: '^(?:.*AKA/ .*? (SPFH|DWD|LEAD|WHITEWOOD)|.*)$'}
 map_fields:
