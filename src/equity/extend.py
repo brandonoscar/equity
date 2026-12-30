@@ -29,13 +29,14 @@ when it was read (this month) was never read to its end, so such a source is ref
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import json
 import re
 import shutil
 from collections import defaultdict
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
 from itertools import pairwise
 from pathlib import Path
@@ -45,6 +46,7 @@ import duckdb
 
 from equity.lake_sync import (
     COUNTS,
+    FAILED,
     PLAN,
     REFRESHED,
     UNACCEPTED,
@@ -64,6 +66,7 @@ A_MONTH = timedelta(days=31)
 # New partitions with no document at all are refused when the parts before them say there should
 # have been this many: the site answered, but not with its index.
 EXPECTED = 20
+BELIEVED = timedelta(days=14)  # the age at which empty days are no index that is behind
 LOOK_BACK = 60  # finished parts that say how many documents a partition usually has
 
 
@@ -268,9 +271,14 @@ def start(source_id: str, lake: Path, fresh: list[dict[str, str]], now: datetime
         raise RuntimeError(f"cannot be kept up to date by adding days: {found.refused}")
     if not found.new:
         return "no new days"
-    new = found.new[:max_new]
-    write_whole(src / UNACCEPTED, json.dumps({"mode": MODE, "parts": len(old)}))
+    # A day that failed before goes last: at the front it would keep out every day after it.
+    tried = _tried(src)
+    new = [*(p for p in found.new if p not in tried), *(p for p in found.new if p in tried)]
+    new = new[:max_new]
+    _note(src, len(old), [p for p in found.new if p not in new])
+    began(lake, source_id).unlink(missing_ok=True)
     again = [i for i in tail(old, reread_days) if _is_here(src, i)]
+    again.sort(key=lambda i: -_marker_rows(src, i))  # the build asks for the first one first
     if again:
         aside.mkdir(parents=True)
         write_whole(aside / "_of.json", json.dumps(again))
@@ -307,13 +315,52 @@ def is_extending(src: Path) -> int | None:
     return int(note["parts"]) if isinstance(note, dict) and note.get("mode") == MODE else None
 
 
+def _note(src: Path, finished: int, left: list[dict[str, str]]) -> None:
+    write_whole(src / UNACCEPTED, json.dumps({"mode": MODE, "parts": finished, "left": left}))
+
+
+def began(lake: Path, source_id: str) -> Path:
+    """There once a build of the source has started here (a run may end before its turn)."""
+    return lake / f".{source_id}.began"
+
+
+def _tried(src: Path) -> list[dict[str, str]]:
+    """The days that were asked for and not read, since they were last read or planned."""
+    out: list[dict[str, str]] = []
+    for name in (REFRESHED, FAILED):
+        with contextlib.suppress(FileNotFoundError, ValueError):
+            out += json.loads((src / name).read_text()).get("tried") or []
+    return out
+
+
+def _tried_now(src: Path, plan: list[dict[str, str]], unread: list[int]) -> list[dict[str, str]]:
+    """Of the unread new days those this build asked for: the ones it noted, and the one it was
+    at when it was stopped."""
+    if not unread or not began(src.parent, src.name).exists():
+        return []
+    noted: set[int] = set()
+    with contextlib.suppress(FileNotFoundError, ValueError):
+        noted = {int(x["part"]) for x in json.loads((src / "_quality" / "left.json").read_text())}
+    never = [i for i in unread if i not in noted]
+    return [plan[i] for i in unread if i in noted or i in never[:1]]
+
+
+def _left_before(src: Path) -> list[dict[str, str]]:
+    """The days an earlier, stopped `settle` dropped from the plan because they were not read."""
+    note = json.loads((src / UNACCEPTED).read_text()) if is_extending(src) is not None else {}
+    left: list[dict[str, str]] = note.get("left") or []
+    return left
+
+
 @dataclass(frozen=True)
 class Settled:
     left: list[dict[str, str]]  # the new days that were not read
     refused: tuple[str, str] | None = None  # (reason, detail) when nothing can be kept
+    tried: list[dict[str, str]] = field(default_factory=list)  # of `left`: asked for in vain
+    began: bool = True  # False: the run was over before this source had its turn
 
 
-def settle(src: Path) -> Settled | None:
+def settle(src: Path, today: date) -> Settled | None:
     """Keep the new parts that were read and drop the days that were not from the plan, so the
     source is finished again. When it says `refused`, the source is as it was before the run,
     and any new parts are set aside. None when no extension is under way here."""
@@ -324,31 +371,40 @@ def settle(src: Path) -> Settled | None:
     plan = json.loads((src / PLAN).read_text())
     read = [i for i in range(old, len(plan)) if (src / "_parts" / f"{i:05d}.json").exists()]
     left = [plan[i] for i in range(old, len(plan)) if i not in read]
+    tried = _tried_now(src, plan, [i for i in range(old, len(plan)) if i not in read])
+    left += [p for p in _left_before(src) if p not in plan]
+    tried += [p for p in _tried(src) if p in left and p not in tried]
+    had_a_turn = began(src.parent, src.name).exists()
     no: tuple[str, str] | None = None
     if len(plan) <= old:  # stopped before the new days were planned
         no = ("build not finished", "no new partition was planned")
     elif not read:
         no = ("build not finished", f"0 of {len(plan) - old} new partitions built")
     elif _rows(src, read) == 0:
-        if (usual := _expected(src, plan[:old], len(read))) >= EXPECTED:
+        had, again = _second_reading(src)
+        usual = _expected(src, plan[:old], [plan[i] for i in read])
+        if had and not again:
+            no = ("empty", f"{len(read)} new partitions have no document, nor have the finished "
+                           f"ones read again, which had {had}")  # fmt: skip
+        elif usual >= EXPECTED and not (again and _is_old(plan, read, today)):
+            # A holiday, or an index that is some days behind. Where the site still answers with
+            # the days before, empty days are believed once they are two weeks old.
             no = ("empty", f"{len(read)} new partitions have no document; "
                            f"about {usual:.0f} expected")  # fmt: skip
-        elif gone := _nothing_twice(src):
-            no = ("empty", f"{len(read)} new partitions have no document, nor have the finished "
-                           f"ones read again, which had {gone}")  # fmt: skip
-    if no is not None:
+    keep = read if no is None else []
+    _note(src, old, left)  # once they are out of the plan, only this names them
+    _stage(src, old, keep, [*plan[:old], *(plan[i] for i in keep)])
+    if no is not None:  # after the stage is whole: a stop here cannot leave half a source
         files = [p for i in read for t in _tables(src) for p in _files(src, t, i)]
         if files := files + [src / "_parts" / f"{i:05d}.json" for i in read]:
             set_aside(src, files)
-        read = []
-    _stage(src, old, read, [*plan[:old], *(plan[i] for i in read)])
     resume(src)
     if left and no is None:
         print(f"{src.name}: {len(left)} new partitions were not read, first {left[0]}; they are "
               "new again at the next run", flush=True)  # fmt: skip
     if no is not None:
         (src / UNACCEPTED).unlink()  # what is here is what storage has
-    return Settled(left, no)
+    return Settled(left, no, tried, had_a_turn)
 
 
 def _stage(src: Path, old: int, read: list[int], plan: list[dict[str, str]]) -> None:
@@ -379,6 +435,9 @@ def resume(src: Path) -> None:
     if not (stage / PLAN).exists():
         return
     old = int((stage / "_first_new").read_text())
+    if is_extending(src) != old:  # made for a copy that is no longer here
+        shutil.rmtree(stage)
+        return
     plan = json.loads((stage / PLAN).read_text())
     staged = {p.relative_to(stage) for p in stage.glob("*/*")}
     for rel in sorted(staged):
@@ -403,16 +462,20 @@ def resume(src: Path) -> None:
     shutil.rmtree(stage, ignore_errors=True)
 
 
-def read_to(plan: list[dict[str, str]], left: list[dict[str, str]]) -> date | None:
-    """The last day up to which an extended source has been read: the last one of its plan, or
-    the day before the first one that failed. None when the plan's days cannot be told."""
+def read_to(
+    plan: list[dict[str, str]], left: list[dict[str, str]], since: date
+) -> date | None:  # fmt: skip
+    """The last day up to which an extended source has been read from `since` on: the last one of
+    its plan, or the day before the first one that failed. None when the days cannot be told."""
     found = windows([*plan, *left])
     if isinstance(found, str) or not found:
         return None
     last: dict[tuple[tuple[str, str], ...], date] = {}
     for w in found[: len(plan)]:
         last[w.rest] = max(w.last, last.get(w.rest, w.last))
-    return min([*last.values(), *(w.first - ONE_DAY for w in found[len(plan) :])])
+    return min(
+        [*last.values(), *(w.first - ONE_DAY for w in found[len(plan) :] if w.last >= since)]
+    )
 
 
 def _tables(src: Path) -> list[str]:
@@ -428,22 +491,44 @@ def _rows(src: Path, parts: Iterable[int]) -> int:
     return sum(_marker_rows(src, i) for i in parts)
 
 
-def _expected(src: Path, finished: list[dict[str, str]], new: int) -> float:
-    """The documents this many new partitions usually have, going by the newest finished ones
-    (some plans list the newest first)."""
-    found = windows(finished)
-    if isinstance(found, str) or not found:
+def _documents(src: Path, i: int) -> int:
+    """A finished part's documents. A judgment fills some ten tables; what counts is how many
+    there are of the thing itself."""
+    counts = json.loads((src / "_parts" / f"{i:05d}.json").read_text())["counts"]
+    return max((counts.get(t, 0) for t in ("instrument", "judgment", "court_case")), default=0) or (
+        _marker_rows(src, i))  # fmt: skip
+
+
+def _expected(src: Path, finished: list[dict[str, str]], new: list[dict[str, str]]) -> float:
+    """The documents these new partitions usually have, going by the newest finished ones (some
+    plans list the newest first); for single days by those of the same weekday."""
+    found, wanted = windows(finished), windows(new)
+    if isinstance(found, str) or isinstance(wanted, str) or not found:
         return 0.0
     newest = sorted(range(len(found)), key=lambda i: found[i].last)[-LOOK_BACK:]
-    return _rows(src, newest) / len(newest) * new
+    by_day: dict[int | None, list[int]] = defaultdict(list)
+    for i in newest:
+        n = _documents(src, i)
+        by_day[None].append(n)
+        if found[i].first == found[i].last:
+            by_day[found[i].last.weekday()].append(n)
+    total = 0.0
+    for w in wanted:
+        alike = by_day.get(w.last.weekday() if w.first == w.last else None) or by_day[None]
+        total += sum(alike) / len(alike)
+    return total
 
 
-def _nothing_twice(src: Path) -> int:
-    """The documents that the finished parts read again had, when the second reading found none at
-    all: the site answers, but not with its index. 0 when it found some, or read none."""
+def _is_old(plan: list[dict[str, str]], parts: list[int], today: date) -> bool:
+    found = windows([plan[i] for i in parts])
+    return not isinstance(found, str) and max(w.last for w in found) < today - BELIEVED
+
+
+def _second_reading(src: Path) -> tuple[int, int]:
+    """The rows that the finished parts read again had, and have now."""
     aside = reread_folder(src.parent, src.name)
     pairs = _read_again(aside)
-    return 0 if _rows(aside, [n for n, _ in pairs]) else _rows(src, [i for _, i in pairs])
+    return _rows(src, [i for _, i in pairs]), _rows(aside, [n for n, _ in pairs])
 
 
 def _read_again(aside: Path) -> list[tuple[int, int]]:

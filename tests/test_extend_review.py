@@ -287,7 +287,9 @@ def test_ok_extending_a_plan_listed_newest_first(
 
 
 def test_ok_a_pruned_source_is_extended(county: County) -> None:  # noqa: F811
-    folder, store = county.root / "run1", make_store(county.bucket)
+    county.bucket.objects.clear()
+    county.first_load()
+    folder, store = county.root / f"run{county.runs}", make_store(county.bucket)
     push(store, folder / "lake", prune_finished=True)
     assert f"{SRC}/_offloaded" in county.bucket.objects
     county.clerk.record(*range(10, 17), each=0)
