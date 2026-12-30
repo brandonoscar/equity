@@ -5,8 +5,9 @@ something the records show:
 
   same place    the same name at the same street address (street and ZIP, or street, town and
                 state; a unit and its building count as one place)
-  same record   the same name twice on one judgment or lien
-  same case     the same name in one court case (its number at its court)
+  same record   the same name twice on one judgment or lien, with the same suffix (or none)
+  same case     the same name in one court case (its number at its court), with the same
+                suffix (or none): a record that lists ANN and ANN JR names two people
   same parcel   the same name on debts that name the same parcel
   same owner    both matched by an automatic rule to the same owner record
 
@@ -14,19 +15,21 @@ A shared name alone, or a name and a ZIP, is not enough: every JOHN SMITH whose 
 address used to be one person, who owed all of their debts. They now stay apart and are listed in
 same_name.parquet as "same name, not confirmed".
 
-A father and a son share a name and often an address. When a group holds two different suffixes
-(JR and SR), each suffix is its own person, and a record that prints no suffix joins neither: it
-could be either one.
+A father and a son share a name and often an address. When one group (an address, a parcel, an
+owner) holds two different suffixes (JR and SR), it is cut by suffix there, and a record in it
+that prints no suffix joins neither: it could be either one. A company in it stays one company.
+When JR and SR are still one person after that, joined through records that print no suffix,
+every group of that person holding a suffix is cut the same way. Other groups are left whole.
 
 The rules are exact and give the same answer every run. person_id is the smallest subject of the
-group.
+group; the merge repeats until no person_id changes.
 """
 
 from __future__ import annotations
 
 import duckdb
 
-PASSES = 12  # star edges: two hops per group
+MAX_PASSES = 1000  # the merge stops when nothing changes; a run that needs more is an error
 
 SUBJECTS_SQL = """
 -- Who a people row is. A debtor party is one subject, except a lien that names several
@@ -73,10 +76,11 @@ UNION
 SELECT subject, who || '|town|' || town_key FROM subject_name
 WHERE who IS NOT NULL AND town_key IS NOT NULL
 UNION
-SELECT subject, who || '|record|' || instrument_uid FROM subject_name
+-- One record or case that lists the name with JR and without it names two people.
+SELECT subject, who || '|record|' || instrument_uid || '|' || suffix FROM subject_name
 WHERE who IS NOT NULL AND instrument_uid IS NOT NULL
 UNION
-SELECT n.subject, n.who || '|case|' || c.case_key
+SELECT n.subject, n.who || '|case|' || c.case_key || '|' || n.suffix
 FROM subject_name n JOIN debt_case c USING (instrument_uid) WHERE n.who IS NOT NULL
 UNION
 SELECT n.subject, n.who || '|parcel|' || l.parcel_uid
@@ -102,6 +106,17 @@ WHERE starts_with(n.who, 'person:')
 CREATE TEMP TABLE subject_suffix AS
 SELECT subject, CASE WHEN count(DISTINCT suffix) = 1 THEN min(suffix) ELSE '' END AS suffix
 FROM (SELECT DISTINCT subject, suffix FROM subject_name WHERE suffix <> '') GROUP BY subject;
+-- Each group's members with their suffix, and whether the member is a company (no person name).
+CREATE TEMP TABLE group_member AS
+WITH company AS (
+    SELECT subject FROM subject_name GROUP BY subject
+    HAVING bool_or(starts_with(who, 'org:')) AND NOT bool_or(starts_with(who, 'person:')))
+SELECT g.subject, g.grp, coalesce(x.suffix, '') AS suffix, c.subject IS NOT NULL AS company
+FROM person_groups g LEFT JOIN subject_suffix x USING (subject)
+LEFT JOIN company c USING (subject);
+-- The groups to cut by suffix: first those that hold two different suffixes themselves.
+CREATE TEMP TABLE cut_group AS
+SELECT grp FROM group_member WHERE suffix <> '' GROUP BY grp HAVING count(DISTINCT suffix) > 1;
 """
 # A debtor's street, town and state, for the records that give no ZIP (or a mistyped one). The
 # state is part of it: 100 MAIN ST, SPRINGFIELD is an address in several states.
@@ -142,26 +157,39 @@ SELECT DISTINCT * FROM (
 CREATE OR REPLACE TEMP TABLE subject_of AS
 SELECT x AS subject, min(y) AS person_id FROM person_edges GROUP BY x;
 """
+# One pass: each subject takes the smallest person_id of its neighbours, then that person_id's own
+# (a shortcut along the chain). Both are subjects of the same person, so the result is too.
 MERGE_STEP_SQL = """
+CREATE OR REPLACE TEMP TABLE subject_prev AS SELECT * FROM subject_of;
 CREATE OR REPLACE TEMP TABLE subject_of AS
-SELECT e.x AS subject, min(p.person_id) AS person_id
-FROM person_edges e JOIN subject_of p ON p.subject = e.y GROUP BY e.x;
+WITH step AS (
+    SELECT e.x AS subject, min(p.person_id) AS person_id
+    FROM person_edges e JOIN subject_prev p ON p.subject = e.y GROUP BY e.x)
+SELECT s.subject, j.person_id FROM step s JOIN step j ON j.subject = s.person_id;
 """
-# Merged people who carry two different suffixes: a JR and a SR, joined at one address or through
-# a record that prints neither.
-SUFFIX_CLASH_SQL = """
-CREATE OR REPLACE TEMP TABLE suffix_clash AS
-SELECT so.person_id FROM subject_of so JOIN subject_suffix x USING (subject)
-GROUP BY so.person_id HAVING count(DISTINCT x.suffix) > 1;
+CHANGED_SQL = """
+SELECT count(*) FROM subject_of s JOIN subject_prev p USING (subject)
+WHERE s.person_id <> p.person_id
 """
-# Take them apart: a group is cut by suffix, and a record with no suffix leaves it.
+# Merged people who still carry two different suffixes (a JR and a SR joined through records that
+# print neither): cut every group of theirs that holds a suffix.
+CLASH_CUT_SQL = """
+INSERT INTO cut_group
+WITH clash AS (
+    SELECT so.person_id FROM subject_of so JOIN subject_suffix x USING (subject)
+    GROUP BY so.person_id HAVING count(DISTINCT x.suffix) > 1)
+SELECT DISTINCT m.grp FROM group_member m JOIN subject_of so USING (subject)
+WHERE m.suffix <> '' AND so.person_id IN (SELECT person_id FROM clash)
+  AND m.grp NOT IN (SELECT grp FROM cut_group);
+"""
+# Cut a group by suffix: each suffix keeps its own part, the companies keep theirs, and a person
+# with no suffix leaves the group (it could be either one).
 SPLIT_SQL = """
 CREATE OR REPLACE TEMP TABLE person_groups AS
-SELECT g.subject, g.grp || CASE WHEN so.person_id IN (SELECT person_id FROM suffix_clash)
-                                THEN '|' || nullif(x.suffix, '') ELSE '' END AS grp
-FROM person_groups g JOIN subject_of so USING (subject)
-LEFT JOIN subject_suffix x USING (subject)
-WHERE nullif(x.suffix, '') IS NOT NULL OR so.person_id NOT IN (SELECT person_id FROM suffix_clash);
+SELECT subject, grp || CASE WHEN grp NOT IN (SELECT grp FROM cut_group) THEN ''
+                            WHEN suffix <> '' THEN '|' || suffix ELSE '|company' END AS grp
+FROM group_member
+WHERE suffix <> '' OR company OR grp NOT IN (SELECT grp FROM cut_group);
 """
 # People the run keeps apart although they share a full name, where the record gives no street
 # address or the suffixes differ. Two people of one name at two addresses are not listed: that is
@@ -191,7 +219,8 @@ FROM who w JOIN named USING (who)
 WHERE named.missing OR w.who IN (SELECT who FROM clash);
 """
 WORK_TABLES = ("subject_name", "subject_suffix", "debt_case", "party_town", "person_groups",
-               "person_edges", "suffix_clash", "split_subject")  # fmt: skip
+               "person_edges", "group_member", "cut_group", "split_subject",
+               "subject_prev")  # fmt: skip
 
 
 def _has(con: duckdb.DuckDBPyConnection, name: str) -> bool:
@@ -201,11 +230,21 @@ def _has(con: duckdb.DuckDBPyConnection, name: str) -> bool:
     return bool(row and row[0])
 
 
+def _count(con: duckdb.DuckDBPyConnection, table: str) -> int:
+    row = con.execute(f"SELECT count(*) FROM {table}").fetchone()  # noqa: S608 (our own table)
+    return int(row[0]) if row else 0
+
+
 def _spread(con: duckdb.DuckDBPyConnection) -> None:
-    """Give every subject the smallest subject it is connected to."""
+    """Give every subject the smallest subject it is connected to: repeat the pass until no
+    person_id changes, and fail rather than stop short."""
     con.execute(EDGES_SQL)
-    for _ in range(PASSES):
+    for _ in range(MAX_PASSES):
         con.execute(MERGE_STEP_SQL)
+        row = con.execute(CHANGED_SQL).fetchone()
+        if not (row and row[0]):
+            return
+    raise RuntimeError(f"identity merge did not settle in {MAX_PASSES} passes")
 
 
 def merge(con: duckdb.DuckDBPyConnection) -> None:
@@ -223,14 +262,20 @@ def merge(con: duckdb.DuckDBPyConnection) -> None:
     )
     con.execute(TOWNS_SQL.format(parties=parties))
     con.execute(SUBJECTS_SQL)
-    _spread(con)
-    con.execute(SUFFIX_CLASH_SQL)
-    con.execute(
-        "CREATE TEMP TABLE split_subject AS SELECT subject FROM subject_of"
-        " WHERE person_id IN (SELECT person_id FROM suffix_clash)"
-    )
+    # Cut the groups that hold two suffixes, merge; then cut every suffix group of a person who
+    # still holds two, and merge again. After the second cut a suffix reaches only its own
+    # suffix, so no person holds two.
     con.execute(SPLIT_SQL)
     _spread(con)
+    cut = _count(con, "cut_group")
+    con.execute(CLASH_CUT_SQL)
+    if _count(con, "cut_group") > cut:
+        con.execute(SPLIT_SQL)
+        _spread(con)
+    con.execute(
+        "CREATE TEMP TABLE split_subject AS SELECT DISTINCT subject FROM group_member"
+        " WHERE grp IN (SELECT grp FROM cut_group)"
+    )
     con.execute(SAME_NAME_SQL)
     for table in WORK_TABLES:
         con.execute(f"DROP TABLE {table}")

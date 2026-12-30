@@ -10,9 +10,10 @@ same keys, computed in SQL so every match can be re-derived:
              filler words dropped, sorted): "SMITH JOHN A" and "JOHN A SMITH" -> "A JOHN SMITH".
              A person key needs at least two words; a last name alone never matches.
              A different middle name or initial gives a different key, so it never matches.
-  suffix_key generational suffixes (JR, SR, II, III, ...). name_key drops them, so a person
-             match is refused when both names carry a suffix and the suffixes differ
-             (father and son at one address).
+  suffix_key generational suffixes (JR, SR, II, III, IV; 2ND is II and 3RD is III). name_key
+             drops them, so a person match is refused when both names carry a suffix and the
+             suffixes differ (father and son at one address). A lone V is not one: it may be
+             a middle initial, so name_key keeps it and it is no suffix.
              "Person" rules cover every name not classified as an org at load (most
              loaders leave people as party_kind 'unknown').
   org_name   the organization name as normalized at load (equity.matching.orgs).
@@ -372,8 +373,8 @@ def kind_attributes() -> tuple[dict[str, dict[str, str]], frozenset[str]]:
 
 
 # Words that never identify a person: suffixes, conjunctions, "et al", trustee markers.
-STOP = ("JR", "SR", "II", "III", "IV", "AND", "OR", "ETAL", "ET", "AL", "TR", "TRUSTEE",
-        "TTEE", "MR", "MRS", "MS", "DR", "THE", "OF", "C/O", "CO", "ATTN")  # fmt: skip
+STOP = ("JR", "SR", "II", "III", "IV", "2ND", "3RD", "AND", "OR", "ETAL", "ET", "AL", "TR",
+        "TRUSTEE", "TTEE", "MR", "MRS", "MS", "DR", "THE", "OF", "C/O", "CO", "ATTN")  # fmt: skip
 RULES = (
     ("lien_names_parcel", "auto", 0),
     ("person_name_address", "auto", 1),
@@ -549,10 +550,12 @@ def connect(
             string_split(trim(regexp_replace(upper(coalesce(n, '')), '[^A-Z0-9]+', ' ', 'g')), ' '),
             lambda w: length(w) >= 1 AND w NOT IN ({stop})))), ' ');
         CREATE MACRO name_words(k) AS CASE WHEN k = '' THEN 0 ELSE len(string_split(k, ' ')) END;
-        -- Generational suffixes in a name (JR, SR, II, III, IV, V), sorted; '' when none.
-        CREATE MACRO suffix_key(n) AS array_to_string(list_sort(list_distinct(list_filter(
-            string_split(trim(regexp_replace(upper(coalesce(n, '')), '[^A-Z0-9]+', ' ', 'g')), ' '),
-            lambda w: w IN ('JR', 'SR', 'II', 'III', 'IV', 'V', '2ND', '3RD')))), ' ');
+        -- Generational suffixes in a name (JR, SR, II, III, IV), one spelling each (2ND is
+        -- II, 3RD is III), sorted; '' when none. V is kept in name_key (a middle initial?).
+        CREATE MACRO suffix_key(n) AS array_to_string(list_sort(list_distinct(list_transform(
+            list_filter(string_split(trim(regexp_replace(upper(coalesce(n, '')), '[^A-Z0-9]+',
+                ' ', 'g')), ' '), lambda w: w IN ('JR', 'SR', 'II', 'III', 'IV', '2ND', '3RD')),
+            lambda w: CASE w WHEN '2ND' THEN 'II' WHEN '3RD' THEN 'III' ELSE w END))), ' ');
         -- Both names carry a suffix and they differ (JOHN SMITH JR vs JOHN SMITH SR).
         CREATE MACRO suffix_conflict(a, b) AS a <> '' AND b <> '' AND a <> b;
     """)

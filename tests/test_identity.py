@@ -204,3 +204,27 @@ def test_a_street_and_town_are_one_place_only_within_a_state(tmp_path: Path) -> 
         ("d3", "ANN TESTOWNER", ("100 MAIN ST", "SPRINGFIELD, IL"), "i3", None, 3.0)])  # fmt: skip
     assert person == {"d1": "d1", "d2": "d2", "d3": "d1"}
     assert same == []
+
+
+def test_a_middle_initial_v_is_no_suffix(tmp_path: Path) -> None:
+    """V may be a middle initial: ANN V JR and ANN V at one address are one suffix and none."""
+    person, same, _ = _people(tmp_path, [
+        ("d1", "TESTOWNER ANN V JR", ("1 ELM ST", "10001"), "i1", None, 1.0),
+        ("d2", "TESTOWNER ANN V", ("1 ELM ST", "10001"), "i2", None, 2.0)])  # fmt: skip
+    assert person == {"d1": "d1", "d2": "d1"}
+    assert same == []
+
+
+def test_the_merge_fails_rather_than_stopping_short(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A chain of liens that share a parcel with the next needs more than one pass; with the
+    bound at one the run raises instead of writing half-merged people."""
+    from equity.matching import identity
+
+    monkeypatch.setattr(identity, "MAX_PASSES", 1)
+    chain: list[Debt] = [
+        (f"d{k}", "TESTOWNER ANN", None, f"i{k}", f"99001-{k}", 1.0) for k in range(1, 7)
+    ] + [(f"e{k}", "TESTOWNER ANN", None, f"i{k}", f"99001-{k + 1}", 1.0) for k in range(1, 6)]
+    with pytest.raises(RuntimeError, match="did not settle"):
+        _people(tmp_path, chain)
