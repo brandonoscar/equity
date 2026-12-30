@@ -37,8 +37,9 @@ recorded after it are listed apart, not counted. Without it the package is today
 
 Every fact carries the date its source was last read (equity.freshness), with a warning when a
 source of the debt itself is over 30 days old. The package also gives the chain of assignments
-with its gaps named, service of process ("not checked" with no docket), the payoff ("not
-calculated" until an interest rate is approved for equity.payoff), the statute behind each rule and
+with its gaps named, service of process ("not checked" with no docket), the payoff (principal
+and simple interest at the rate the court prints, less its recorded payments; else "not
+calculated" and why: no state rate is approved), the statute behind each rule and
 whether it is approved, and the documents to order.
 
 Output: data/derived/claim_packages/<ref>.json, .md (with a file-note template) and .html (one
@@ -63,6 +64,7 @@ from equity.collect import judgment_sheet
 from equity.forensic import AS_OF_RULE, _same_name, priority_stack
 from equity.forensic import value_on as _value_on
 from equity.mortgage_search import EQUITY_LABEL, county_sql
+from equity.payoff import owed
 from equity.search import (
     _doc_table,
     _equity_rows,
@@ -397,12 +399,83 @@ def service_of_process(case: dict[str, Any] | None) -> dict[str, Any]:
     }
 
 
-def payoff() -> dict[str, Any]:
-    """What is owed on the date: "not calculated". equity.payoff computes it from the amount, the
-    entry date and an annual rate, and refuses without a rate; no state rate is approved
-    (config/state_rules_proposed.yaml), so none is passed. Never estimated here."""
-    return {"status": "not calculated", "amount": None,
-            "fact": "payoff: not calculated (no approved interest rate)"}  # fmt: skip
+def _judgment_facts(con: duckdb.DuckDBPyConnection, src: str, case_uid: str | None,
+                    lien_uid: str | None) -> list[dict[str, Any]]:  # fmt: skip
+    """The court judgments of a case, or the ones whose terms name a recorded lien, each with
+    what equity.payoff.owed reads: entry date, amount, printed rate, and its events."""
+    if not _has(con, "judgment_ids"):
+        return []
+    if case_uid is not None:
+        where, value = "case_uid = ?", case_uid
+    elif lien_uid is not None and _has(con, "judgment_terms"):
+        where = ("judgment_uid IN (SELECT judgment_uid FROM judgment_terms "
+                 "WHERE source_id = $1 AND lien_instrument_uid = $2)")  # fmt: skip
+        value = lien_uid
+        where = where.replace("$1", "judgment_ids.source_id").replace("$2", "?")
+    else:
+        return []
+    out = _rows(con, "SELECT DISTINCT judgment_uid, case_uid, entered_on, principal "  # noqa: S608
+                     f"FROM judgment_ids WHERE source_id = ? AND {where} ORDER BY judgment_uid",
+                [src, value])  # fmt: skip
+    for j in out:
+        key = [src, j["judgment_uid"]]
+        terms = (_rows(con, "SELECT DISTINCT principal, interest, costs, rate FROM "
+                            "judgment_terms WHERE source_id = ? AND judgment_uid = ?", key)
+                 if _has(con, "judgment_terms") else [])  # fmt: skip
+        amounts = {t["principal"] for t in terms if t["principal"] is not None}
+        amounts |= {j["principal"]} if j["principal"] is not None else set()
+        j["amounts"] = sorted(amounts)
+        j["principal"] = j["amounts"][0] if len(amounts) == 1 else None
+        for k in ("interest", "costs", "rate"):
+            found = {t[k] for t in terms if t[k] is not None}
+            j[k] = found.pop() if len(found) == 1 else None
+            if found:  # more than one printed: named, never chosen between
+                j.setdefault("conflicts", []).append(k)
+        j["events"] = (_rows(con, "SELECT event, event_date, amount FROM judgment_events "
+                                  "WHERE source_id = ? AND judgment_uid = ? "
+                                  "ORDER BY event_date", key)
+                       if _has(con, "judgment_events") else [])  # fmt: skip
+    return out
+
+
+def payoff(
+    con: duckdb.DuckDBPyConnection,
+    row: dict[str, Any],
+    case: dict[str, Any] | None,
+    lien_uid: str | None,
+    releases: list[dict[str, Any]],
+    as_of: date,
+) -> dict[str, Any]:
+    """What is owed on the date (equity.payoff.owed) from the court's own record: the amount,
+    the entry date and the rate the court prints, less the payments it records. "Not
+    calculated", with the reason, when the record leaves any of them open; no state rate is
+    approved (config/state_rules_proposed.yaml), so none is ever used."""
+    src = str(row["source_id"])
+
+    def refuse(why: str) -> dict[str, Any]:
+        return {"status": "not calculated", "amount": None, "reason": why,
+                "fact": f"payoff: not calculated ({why})"}  # fmt: skip
+
+    for d in releases:
+        return refuse(f"a release or satisfaction is on record, {d['ref']} {d['recorded_on']}")
+    for key, word in (("satisfied_on", "satisfied"), ("vacated_on", "vacated")):
+        if row.get(key) and row[key] <= as_of:
+            return refuse(f"the court record shows the judgment {word} on {row[key]}")
+    facts = _judgment_facts(con, src, None if case is None else case["case_uid"], lien_uid)
+    for j in facts if len(facts) == 1 else []:
+        if len(j["amounts"]) > 1:
+            both = " and ".join(f"${a:,.2f}" for a in j["amounts"])
+            return refuse(f"the court record gives two amounts, {both}")
+        if j.get("conflicts"):
+            return refuse(f"the court record gives more than one {' and '.join(j['conflicts'])}")
+    known = _has(con, "judgment_events") and bool(_rows(
+        con, "SELECT 1 AS x FROM judgment_events WHERE source_id = ? AND event IN "
+             "('satisfied', 'partial_satisfaction') LIMIT 1", [src]))  # fmt: skip
+    partial = row.get("partial_satisfied_on")
+    seen = any(e["event"] == "partial_satisfaction" for j in facts for e in j["events"])
+    if partial and partial <= as_of and not seen:
+        return refuse(f"a partial satisfaction of {partial} is on record without its amount")
+    return owed(facts, as_of, known)
 
 
 def statutes(clock: dict[str, Any], state_law: dict[str, Any]) -> list[dict[str, Any]]:
@@ -663,7 +736,7 @@ def package(
                 }
                 for p in property_
             ],
-            "payoff": payoff(),
+            "payoff": payoff(con, r, case, uid if recorded else None, releases, as_of),
             "collect_grade": {
                 **sheet["collect"],
                 "label": "DRAFT search setting (config/collect_grade.yaml), not a score",
@@ -839,7 +912,8 @@ def markdown(p: dict[str, Any]) -> str:
     g = q["7_net"]["collect_grade"]
     lines += ["", f"- Collect grade {g['grade']} ({g['label']}), `{jref}`"]
     po = q["7_net"]["payoff"]
-    lines.append(f"- {po.get('fact') or 'payoff: ' + _money(po.get('amount'))}, `{jref}`")
+    lines.append(f"- {po['fact']}, `{jref}`")
+    lines += [f"  {x}" for x in ["", "```", *po["schedule"], "```"]] if "schedule" in po else []
     for st in q["7_net"].get("stack_as_of", []):
         pos, m = st.get("position") or {}, st["mortgages_open"]
         rank = f"rank {pos['rank']}" if "rank" in pos else pos.get("error", "no lien position")
@@ -949,8 +1023,7 @@ def page(p: dict[str, Any]) -> str:
         ("Enforce until", f"{c.get('enforce_until') or 'not known'}; lien until "
                           f"{c.get('lien_until') or 'not known'}", jref),
         ("Service of process", beat["service_of_process"]["fact"].split(": ", 1)[-1], jref),
-        ("Payoff today", q["7_net"]["payoff"].get("fact", "").split(": ", 1)[-1]
-         or _money(q["7_net"]["payoff"].get("amount")), jref),
+        ("Payoff today", q["7_net"]["payoff"]["fact"].split(": ", 1)[-1], jref),
     ]  # fmt: skip
     for m in q["7_net"]["money"]:
         rows.append((f"Parcel {m['parcel_uid'] or '-'}",

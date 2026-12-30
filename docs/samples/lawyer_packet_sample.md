@@ -83,7 +83,7 @@ Statutes behind the rules (approved means confirmed by the owner; nothing unappr
 | 39001-0001 | $200,000 | appraised | 2025 | $50,000 | $150,000 | $25,000 | read on or before 2026-12-27 (indexed) |
 
 - Collect grade C (DRAFT search setting (config/collect_grade.yaml), not a score), `oh.testcounty.liens:i1` [read 2025-11-01]
-- payoff: not calculated (no approved interest rate), `oh.testcounty.liens:i1` [read 2025-11-01]
+- payoff: not calculated (no court judgment is loaded for this claim, and a recording date is not the entry date interest runs from), `oh.testcounty.liens:i1` [read 2025-11-01]
 
 Stack on 2026-01-15 (`39001-0001`, rule below): value $200,000 appraised (tax year 2025); 2 mortgages open, $60,000 stated; rank 2, equity behind the lien $150,000. [read on or before 2026-12-27 (indexed)]
 

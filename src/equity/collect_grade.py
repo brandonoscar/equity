@@ -34,7 +34,12 @@ names the fact it read; unknown means the fact is not collected yet, never that 
                   (equity.bankruptcy_facts, bankruptcy_coverage) and the debtor's record holds
                   one plain name; else unknown, with the date the courts were checked to
   deceased        no death record matched
-  licensing       the action gate (config/action_gate.yaml) allows the action
+  licensing       the action gate (config/action_gate.yaml, equity.matching.gate) allows the
+                  action. A fail only on something known that bars it (GATE_BARS: a licence
+                  required and not held, a protected person, a source whose use is restricted).
+                  Any other reason the gate holds a row is a question not answered yet (a
+                  licensing decision not made, a check not run) or is about one of the debtor's
+                  debts, not surely this one: unknown, with each reason named
 
 Grade: F when any counted check fails; otherwise the worse of the identity cap and the grade
 the number of unknown checks allows (max_unknown).
@@ -57,6 +62,15 @@ from equity.matching.names import debtor_name_variants
 
 CONFIG = Path(__file__).resolve().parents[2] / "config" / "collect_grade.yaml"
 ORDER = "ABCDF"
+# The gate's blocks (equity.matching.gate BLOCKS) that are known facts barring any action on the
+# debtor. The rest are unanswered questions, or facts of one of the debtor's debts or parcels
+# (the index keeps the blocks per debtor), which this checklist's own checks read for the
+# judgment itself.
+GATE_BARS = frozenset({"licensing_required", "protected_person", "use_restricted"})
+# What a gate block that needs an answer is missing, in words; others are shown by name.
+GATE_MISSING = {
+    "licensing_unknown": "licensing not decided for the state (config/action_gate.yaml)",
+}
 
 
 @cache
@@ -184,6 +198,23 @@ def _check(name: str, status: str, fact: str) -> dict[str, str]:
     return {"check": name, "status": status, "fact": fact}
 
 
+def _gate(r: dict[str, Any]) -> dict[str, str]:
+    """The action gate's answer: pass when it allows the action, fail on a known bar
+    (GATE_BARS), else unknown with every reason it gives. An unanswered question never fails."""
+    eligible, blocks = r.get("gate_eligible"), list(r.get("gate_blocks") or [])
+    if eligible is None:
+        return _check("licensing", "unknown", "the action gate has not run on this debtor, so "
+                      "licensing is not answered (config/action_gate.yaml)")  # fmt: skip
+    if eligible:
+        return _check("licensing", "pass", "gate allows")
+    bars = [b for b in blocks if b in GATE_BARS]
+    if bars:
+        return _check("licensing", "fail", f"the action gate bars it: {', '.join(bars)}")
+    why = "; ".join(GATE_MISSING.get(b, b) for b in sorted(blocks, key=lambda b: (
+        b not in GATE_MISSING, b)))  # fmt: skip
+    return _check("licensing", "unknown", why or "the action gate holds it and gives no reason")
+
+
 def _no_bankruptcy(r: dict[str, Any], cfg: dict[str, Any], today: date,
                    covered: dict[str, tuple[date | None, list[str]]] | None
                    ) -> dict[str, str]:  # fmt: skip
@@ -254,6 +285,9 @@ def checks(
     elif status and re.search(f"{cfg['dismissed_status']}|{cfg['bankruptcy_status']}",
                               status, re.I):  # fmt: skip
         out.append(_check("standing", "fail", f"case status {status}"))
+    elif not court and "released" in (r.get("gate_blocks") or []):
+        out.append(_check("standing", "unknown", f"recorded {r.get('doc_type')}: the match run "
+                          "found a release of one of this debtor's debts; see which"))  # fmt: skip
     elif not court:
         out.append(_check("standing", "pass", f"recorded {r.get('doc_type')}, no release found"))
     elif status and re.search(cfg["disposed_status"], status, re.I):
@@ -323,10 +357,7 @@ def checks(
     out.append(_check("deceased", "unknown" if dec or dec is None else "pass",
                       "death record matched" if dec else
                       "no death record matched" if dec is False else "not checked"))  # fmt: skip
-    gate = r.get("gate_eligible")
-    out.append(_check("licensing", "unknown", "licensing not set (config/action_gate.yaml)")
-               if gate is None else _check("licensing", "pass" if gate else "fail",
-                                           str(r.get("gate_blocks") or "gate allows")))  # fmt: skip
+    out.append(_gate(r))
     return out
 
 
