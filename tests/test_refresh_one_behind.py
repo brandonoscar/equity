@@ -11,7 +11,7 @@ import pytest
 
 from equity import alarms, lake, lake_sync, refresh
 
-from .test_lake_sync import FakeBucket
+from .test_lake_sync import FakeBucket, make_store
 
 NOW = datetime(2026, 12, 30, tzinfo=UTC)
 POLK = "ia.polk.sheriff_writs"
@@ -57,7 +57,8 @@ def test_one_source_behind_is_skipped_with_a_warning_and_the_others_are_stored(
     assert run(here, "aa.writs", "bb.list", "cc.list") == 0
     out = capsys.readouterr().out
     assert "::warning::aa.writs: skipped" in out
-    work = alarms.count_work("refresh", "".join(f"{s}: refreshed\n" for s in "abc") + out)
+    done = "".join(f"{s}: refreshed\n" for s in ("aa.writs", "bb.list", "cc.list"))
+    work = alarms.count_work("refresh", done + out)
     assert (work.done, work.failed) == (2, 1)
     assert bucket.objects["aa.writs/instrument/00000.parquet"] == b"loader 0"
     assert {"bb.list/_counts.json", "cc.list/_counts.json"} <= bucket.objects.keys()
@@ -75,21 +76,42 @@ def test_several_behind_or_the_only_one_still_fail(
     assert run(tmp_path / "refresh", *ids) == 3
 
 
-def test_a_source_that_is_overtaken_every_time_is_counted(
+def test_a_source_that_is_overtaken_every_time_is_reported(
     bucket: FakeBucket, tmp_path: Path
 ) -> None:
+    """The other loader never looks at storage again: it pushes what it reads (--watch)."""
+    theirs, history = tmp_path / "loader", tmp_path / "health"
+    bucket.objects["health/2026-12-30.json"] = b"{}"
+    source(theirs, "aa.writs", "loader", 1, of=9)
+    lake_sync.main(["--lake", str(theirs), "push"])
     for n in (1, 2, 3):
-        source(tmp_path / "loader", "aa.writs", "loader", 1 + n, of=9)
-        lake_sync.main(["--lake", str(tmp_path / "loader"), "pull-state"])
-        lake_sync.main(["--lake", str(tmp_path / "loader"), "push"])
         here = tmp_path / f"refresh{n}"
-        source(here, "aa.writs", "refresh", 1, of=9)
         source(here, "bb.list", "refresh", 3)
+        source(theirs, "aa.writs", "loader", 1 + n, of=9)
+        lake_sync.main(["--lake", str(theirs), "push"])
+        before = {k: v for k, v in bucket.objects.items() if k.startswith("aa.writs/")}
+        source(here, "aa.writs", "refresh", 0, of=9)
         assert run(here, "aa.writs", "bb.list") == 0
-        stored = json.loads(bucket.objects["aa.writs/_state.json"])
-        failed = json.loads(stored["_refresh_failed.json"])
-        assert (failed["reason"], failed["tries"]) == ("overtaken", n)
-        assert f"_parts/{n:05d}.json" in stored  # and the loader's parts are all there
+        assert before == {k: v for k, v in bucket.objects.items() if k.startswith("aa.writs/")}
+        assert lake_sync.main(["--lake", str(theirs), "push"]) == 0
+        alarms.fetch_latest(make_store(bucket), history)
+        found = alarms.overtaken_problems(json.loads((history / alarms.SKIPPED).read_text()))
+        assert [p.key for p in found] == ["overtaken:aa.writs"] * (n == 3)
+    mine = tmp_path / "fourth"  # then a run stores it: nothing to report
+    lake_sync.main(["--lake", str(mine), "pull-state", "--only", "aa.writs"])
+    source(mine, "aa.writs", "loader", 9, of=9)
+    source(mine, "bb.list", "refresh", 3)
+    assert run(mine, "aa.writs", "bb.list") == 0
+    alarms.fetch_latest(make_store(bucket), history)
+    assert not alarms.overtaken_problems(json.loads((history / alarms.SKIPPED).read_text()))
+
+
+def test_the_alarms_count_a_skipped_source_as_github_logs_it() -> None:
+    log = ("aa: refreshed\nbb: build not finished\ncc: refreshed\n2026-12-30T00:00:00.0Z "
+           "##[warning]{}: skipped, another loader stored more of it meanwhile; x\n")  # fmt: skip
+    for skipped, done in (("aa", 1), ("bb", 2)):
+        work = alarms.count_work("refresh", log.format(skipped))
+        assert (work.done, work.failed) == (done, 1)
 
 
 def test_nothing_else_stored_is_a_failure(bucket: FakeBucket, tmp_path: Path) -> None:

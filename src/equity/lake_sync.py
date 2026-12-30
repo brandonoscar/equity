@@ -513,7 +513,7 @@ def state_files(src: Path) -> dict[str, str]:
                     if n.removesuffix(".json") not in skip}  # fmt: skip
 
 
-def _dump(files: dict[str, str]) -> str:
+def _dump(files: dict[str, Any]) -> str:
     return json.dumps(files, sort_keys=True)
 
 
@@ -549,18 +549,24 @@ def _store_failure(store: Store, src: Path) -> None:
         note_level(src, Stored(_digest(_dump(kept)), kept))
 
 
-def _note_overtaken(store: Store, src: Path) -> None:
-    """Count this refresh in the stored state as one that was not kept, after those stored before
-    it, so that a source that is overtaken time and again is reported (equity.health_history)."""
-    from equity.refresh import record_failure
+OVERTAKEN = "health/overtaken/"  # <source>.json: how many refreshes running were skipped
 
-    before = stored_state(store, src.name).files.get(FAILED)
-    if before is None:
-        (src / FAILED).unlink(missing_ok=True)
-    else:
-        write_whole(src / FAILED, before)
-    record_failure(src, datetime.now(UTC), "overtaken", "another loader stored more of it")
-    _store_failure(store, src)
+
+def count_overtaken(store: Store, stored: Iterable[str], skipped: Iterable[str]) -> None:
+    """After a refresh's push: count one more for a source it skipped because another loader had
+    taken it further, and start again from none for one it stored. equity.alarms reports a source
+    skipped several times running. Kept apart from the source's own state: that is being written
+    by the other loader at this very moment, whose push would fail or lose what it stored."""
+    noted = store.list_dir(OVERTAKEN)[0]
+    today = datetime.now(UTC).date().isoformat()
+    for name, more in [*((n, 0) for n in sorted(stored)), *((n, 1) for n in sorted(skipped))]:
+        key = f"{OVERTAKEN}{name}.json"
+        old = _json(store.download(key).decode()) if f"{name}.json" in noted else None
+        times = (old or {}).get("times", 0)
+        if more or times:
+            since = old["since"] if old and times else today
+            new = {"times": times + 1 if more else 0, "since": since, "on": today}
+            store.upload(key, _dump(new).encode())
 
 
 def _is_whole(src: Path) -> bool:
@@ -1218,12 +1224,15 @@ def main(argv: list[str]) -> int:
         # One source that another loader took further meanwhile: storage keeps its parts, and the
         # next run starts from them. More than one, or nothing else stored, is a fault of this run.
         others = {s for s in only or () if (lake / s).is_dir()} - r.behind.keys() - {*r.held}
+        skipped = set[str]()
         if args.mirror and len(r.behind) == 1 and others:
             name = min(r.behind)
             print(f"::warning::{name}: skipped, another loader stored more of it meanwhile; "
                   "the next run starts from what is stored", flush=True)  # fmt: skip
-            _note_overtaken(store, lake / name)
+            skipped = {name}
             r.behind.clear()
+        if args.mirror:
+            count_overtaken(store, others - r.behind.keys(), skipped)
         if not args.watch:
             return 3 if r.behind else 1 if r.locked else 0
         time.sleep(args.watch)
