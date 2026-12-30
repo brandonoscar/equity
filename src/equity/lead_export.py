@@ -79,6 +79,7 @@ from equity import (
     facts,
     forensic,
     freshness,
+    intake_court,
     intake_docket,
     intake_liens,
     intake_screen,
@@ -407,6 +408,10 @@ INTAKE_FIELDS: dict[str, str] = {
     "claim_uid": "the claim's id in the run (claims.parquet)",
     "source_id": "the source the claim was loaded from",
     "state": "the source's state (the first part of its id); blank for national sources",
+    "county": "the county whose court or clerk holds the judgment (equity.intake_court); blank "
+    "for federal and statewide courts and for liens no loaded judgment names",
+    "court_name": "the court's name; for a transcript, the issuing court as the clerk prints it",
+    "case_number": "the case number as the court prints it",
     "court_level": "judgment_detail.court_level, where the court source gives it",
     "case_type": "case type and federal nature-of-suit code as the court source prints them",
     "entry_date": "a court judgment's entry date (claims.claim_on); blank for recorded "
@@ -431,9 +436,20 @@ INTAKE_FIELDS: dict[str, str] = {
     "class of config/derived_facts.yaml obligor_class",
     "attorney_names": "the attorney of record, where the court source names one",
     "debtor_names": "the people the claim names (people.parquet)",
+    "debtor_address": "each debtor's address as the judgment record prints it",
+    "other_debtors": "everyone else the record prints as owing the judgment",
+    "guarantor": "true when the record prints a guarantor; never no",
+    "joint_several": "true when the record prints joint and several liability; never no",
     "debtor_kind": "person or org when every debtor party of the claim is that kind",
     "amount": "the claim's amount as the source states it; blank for a statistics-file row "
     "(the FJC figure is in amount_source, not the award)",
+    "principal": "the principal, where the court prints it beside interest or costs",
+    "interest": "prejudgment interest, where the court prints it apart",
+    "costs": "costs, where the court prints them apart",
+    "rate_pct": "the post-judgment rate the court prints, in percent; a state's legal rate is "
+    "never filled in",
+    "rate_basis": "says the rate is the court's own, where one is printed",
+    "payments": "partial satisfactions of record, date and amount",
     "amount_source": "where amount comes from; for an FJC statistics-file row, its figure and "
     "that it is not the award (equity.intake_screen)",
     "bankruptcy": "a bankruptcy case whose debtor has the claim debtor's name "
@@ -674,6 +690,7 @@ def intake_rows(
     if lake is not None and mortgage_sources:
         liens_ahead.lenders(con, lake, mortgage_sources)
     ahead = liens_ahead.by_claim(con)
+    courts = intake_court.load(con, lake, sources) if lake is not None else {}
     companies = _companies(con)
     homestead = {r[0] for r in con.execute(
         "SELECT DISTINCT subject_id FROM derived_fact "
@@ -722,7 +739,12 @@ def intake_rows(
                             if c["nature_of_suit"] else None) if x]  # fmt: skip
         la = ahead.get(uid) or {"liens": [], "values": []}
         bk = list({b["case_uid"]: b for p in people for b in bankrupt.get(p, [])}.values())
+        court = courts.get(uid) or {}
+        paid_in_court = c["claim_kind"] == "judgment" and court.get("satisfied")
+        if court.get("vacated"):
+            hits.add("vacated")
         notes = [f"ref {c['source_id'] or rec['source_id']}:{uid}"]
+        notes += court.get("notes") or []
         notes += [c["payoffs"]] if c["payoffs"] else []
         notes += [f"people {'; '.join(people)}"] if people else []
         notes += [f"debtor parties {'; '.join(parties)}"] if parties else []
@@ -740,6 +762,12 @@ def intake_rows(
             "claim_uid": uid,
             "source_id": rec["source_id"],
             "state": prefix.upper() if len(prefix) == 2 and prefix != "us" else None,
+            **{k: court.get(k) for k in ("county", "court_name", "case_number", "principal",
+                                         "interest", "costs", "rate_pct", "rate_basis",
+                                         "payments", "debtor_address", "guarantor",
+                                         "joint_several")},
+            "other_debtors": intake_court.other_debtors(court.get("obligors") or [],
+                                                        rec["debtor_names"]),
             "court_level": c["court_level"],
             "case_type": "; ".join(case),
             "entry_date": on if c["claim_kind"] == "judgment" and not uid.startswith("writ:")
@@ -767,8 +795,8 @@ def intake_rows(
             "bankruptcy_chapter": "; ".join(str(b["chapter"]) for b in bk if b["chapter"]),
             "bankruptcy_filed": "; ".join(str(b["filed_on"]) for b in bk if b["filed_on"]),
             "bankruptcy_outcome": "; ".join(str(b["status"]) for b in bk if b["status"]),
-            "satisfaction": "satisfied" if c["released"] and c["claim_kind"] == "instrument"
-            else None,
+            "satisfaction": "satisfied" if paid_in_court
+            or (c["released"] and c["claim_kind"] == "instrument") else None,
             "lien_recorded": True if recorded else None,
             "first_lien_date": on if recorded else None,
             "parcels": rec["parcels"],
@@ -786,6 +814,7 @@ def intake_rows(
             "lead_flags": "; ".join(sorted(hits)),
             "notes": "; ".join(notes),
             **dict.fromkeys(DOCKET_FIELDS),
+            "satisfaction_date": court.get("satisfied_on") if paid_in_court else None,
         })  # fmt: skip
     return rows
 
