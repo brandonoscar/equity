@@ -19,7 +19,7 @@ uid: foldernumber
 doc_type: OTHER
 doc_type_raw: {field: folderdesc}
 consideration: permitvaluation
-extra_pii: [gx_location, foldername]
+extra_pii: [gx_location, foldername, contractor]
 skip_names: [NONE]
 parties:
   - {role: owner, name: ownername}

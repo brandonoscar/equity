@@ -110,13 +110,13 @@ def test_street_address() -> None:
     a = street_address("3512 Easton Boulevard, Des Moines, IA, USA")
     assert a is not None and (a["line1"], a["city"], a["state"], a["zip5"]) == (
         "3512 EASTON BOULEVARD", "DES MOINES", "IA", None)  # fmt: skip
-    b = street_address("1544 E Park Ave, Des Moines, IA 50320")
+    b = street_address("100 E Test Ave, Des Moines, IA 50320")
     assert b is not None and (b["city"], b["zip5"]) == ("DES MOINES", "50320")
-    c = street_address("831 JERLYNN AVE DES MOINES, IA 50313")
+    c = street_address("100 TEST AVE DES MOINES, IA 50313")
     assert c is not None and (c["line1"], c["city"], c["zip5"]) == (
-        "831 JERLYNN AVE", "DES MOINES", "50313")  # fmt: skip
-    d = street_address("831 JERLYNN AVE, IA 50313")
-    assert d is not None and (d["line1"], d["city"]) == ("831 JERLYNN AVE", None)
+        "100 TEST AVE", "DES MOINES", "50313")  # fmt: skip
+    d = street_address("100 TEST AVE, IA 50313")
+    assert d is not None and (d["line1"], d["city"]) == ("100 TEST AVE", None)
     e = street_address("9 OAK ST, IA")
     assert e is not None and (e["line1"], e["city"], e["zip5"]) == ("9 OAK ST", None, None)
     assert street_address("Lot 4, Somewhere, IA") is None
@@ -186,7 +186,7 @@ def test_two_history_entries_on_one_date() -> None:
 
 
 def test_sale_on_execution_gives_the_debtor_the_address() -> None:
-    sale = {**WRIT, "Address": "1544 E Park Ave, Des Moines, IA 50320", "Sales Date": "1/5/2026"}
+    sale = {**WRIT, "Address": "100 E Test Ave, Des Moines, IA 50320", "Sales Date": "1/5/2026"}
     out = _norm([record(9, sale, [("Scheduled", "11/20/2025", "", "")])])
     (addr,) = _of(out, "address")
     debtor = next(p for p in _of(out, "party") if p["raw_name"] == "ANN B DOE")
