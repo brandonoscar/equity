@@ -122,7 +122,7 @@ def _holder_judgments(
         key = str(row[0]) if row and row[0] else ""
         if len(key.split()) < 2:  # a one-word name says nothing (matcher: surname only)
             continue
-        for ref, on in _judgments(con, _same_name(con, key, state)):
+        for ref, on in _judgments(con, _same_name(con, key, state, str(h["name"]))):
             out.append({"holder": h["name"], "via": h["via"], "judgment_ref": ref,
                         "dated": on, "period": _period(on, h["from"], h["to"]),
                         "basis": "same name_key in the state (lead, not identity)"})  # fmt: skip
@@ -183,7 +183,7 @@ def _cases_by_holder(
         key = str(row[0]) if row and row[0] else ""
         if len(key.split()) < 2:  # a one-word name says nothing (matcher: surname only)
             continue
-        records = set(_same_name(con, key, state))
+        records = set(_same_name(con, key, state, str(h["name"])))
         ids = {p for _s, p in records}
         if not ids:
             continue

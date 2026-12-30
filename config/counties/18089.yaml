@@ -13,7 +13,7 @@ county: {constant: "089"}
 use_restrictions: [attribution_required, no_commercial_name_address_lists, no_resale]
 fields:
   parcel_id: PARCELID    # '45-11-11-131-025.000-032' (state parcel number; empty on 9 rows, skipped)
-  owner1: mdeededOwner   # 'Guthrie, John V & Johnnie Sue'
+  owner1: mdeededOwner   # 'Testowner, Bob V & Ann Sue'
   mail_line1: Mail_Add   # number + direction + street + suffix in one field
   mail_city: mailcity
   mail_state: mailstate

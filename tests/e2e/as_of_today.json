@@ -109,7 +109,7 @@
    ],
    "6_first_step": [
     "homestead exemption is proposed research, not verified",
-    "equity behind the lien on 12017-0001: no parcel value or no parcel",
+    "equity behind the lien on 12017-0001: an item ahead of it states no amount",
     "action gate (licensing, identifiers) not run",
     "bankruptcy check by the matcher not run (same-name count only)",
     "payment or vacatur after the source's last extract (re-pull before acting)",
@@ -151,8 +151,8 @@
       },
       {
        "check": "holder",
-       "fact": "no assignment of record loaded (the creditor of record may have sold it in a record not loaded)",
-       "status": "unknown"
+       "fact": "holder of record TESTOWNER BUYER LLC: 2025-01-10 TESTOWNER CREDIT LLC to TESTOWNER BUYER LLC (recorded, a1)",
+       "status": "pass"
       },
       {
        "check": "senior_debt",
@@ -190,7 +190,7 @@
        "status": "unknown"
       }
      ],
-     "grade": "D",
+     "grade": "C",
      "label": "DRAFT search setting (config/collect_grade.yaml), not a score",
      "parcel_uid": "12017-0001",
      "rubric": "draft"
@@ -264,6 +264,7 @@
      "owned": [
       {
        "equity_est": 170000.0,
+       "mortgage_check": "searched",
        "obligors": [
         "fl.testcounty.or:d1"
        ],
@@ -440,6 +441,7 @@
      "TESTOWNER BUYER LLC"
     ],
     "instrument_uid": "i1",
+    "judgment_release_link": null,
     "kind": "debt",
     "mortgages_between_recordings": [],
     "partial_releases": [],
@@ -846,6 +848,7 @@
      "TESTOWNER BUYER LLC"
     ],
     "instrument_uid": "i1",
+    "judgment_release_link": null,
     "kind": "debt",
     "mortgages_between_recordings": [],
     "partial_releases": [],
@@ -1300,6 +1303,7 @@
      "TESTOWNER BUYER LLC"
     ],
     "instrument_uid": "i1",
+    "judgment_release_link": null,
     "kind": "debt",
     "linked_cases": [],
     "mortgages_between_recordings": [],

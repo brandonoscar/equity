@@ -317,7 +317,7 @@ _ALIAS = re.compile(r"^(?:A\s*/\s*K\s*/\s*A|D\s*/\s*B\s*/\s*A|F\s*/\s*K\s*/\s*A|
 _CONNECTOR = re.compile(r"(?:[,&/-]|\b(?:AND|OF|FOR|THE|AS|TO|BY|AKA|DBA|FKA|NKA|C/O))\s*:?$",
                         re.IGNORECASE)  # fmt: skip
 # "Surname, Given": a comma followed by a word that is not an entity form starts a new
-# person's name even past the edge ("Banks, Roschelle Bonita" / "Banks, Terry Lee").
+# person's name even past the edge ("Testowner, Ann Bonita" / "Testowner, Bob Lee").
 _PERSON_COMMA = re.compile(
     r",\s*(?!(?:LLC|L\.L\.C|INC|CORP|CO|COMPANY|LTD|LP|LLP|PC|P\.C|PLLC|NA|N\.A|PA|P\.A)\b)"
     r"[A-Z]", re.IGNORECASE)  # fmt: skip
@@ -436,7 +436,7 @@ _BOX = re.compile(r"^(?P<line>(?:P\s*O\s+)?BOX\s+\S+)\s+(?P<city>.+)$", re.IGNOR
 
 
 def address_parts(lines: Sequence[str]) -> tuple[str, str | None, str, str] | None:
-    """An index address ('16589 Main Farm Dr Fortville, IN' / '46040') -> (street, city,
+    """An index address ('100 Main Farm Dr Fortville, IN' / '46040') -> (street, city,
     state, zip5); a care-of name before the house number is dropped. None when the text
     does not end in 'CITY, ST ZIP'."""
     text = " ".join(" ".join(lines).split())

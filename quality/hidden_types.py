@@ -56,10 +56,10 @@ LIEN_WORD = re.compile(r"\b(LIEN|JUDGMENT|JUDGEMENT)\b")
 # The release/satisfaction of a lien. RECONVEYANCE and SATISFACTION are inherently lien payoffs;
 # RELEASE/DISCHARGE/CANCELLATION/TERMINATION/REVOCATION count only beside a lien object, so the
 # NY DOT "Release of Maintenance Jurisdiction" (a road record) stays "unclear".
-INHERENT_RELEASE = re.compile(r"\b(RECONVEYANCE|SATISFACTION)\b")
-RELEASE_TERMS = re.compile(r"\b(RELEASE|DISCHARGE|CANCELLATION|TERMINATION|REVOCATION)\b")
+INHERENT_RELEASE = re.compile(r"\b(RECONVEY\w*|SATISF\w*)\b")
+RELEASE_TERMS = re.compile(r"\b(RELEAS\w*|DISCHARG\w*|CANCEL\w*|TERMINAT\w*|REVOC\w*|REVOK\w*)\b")
 LIEN_OBJECT = re.compile(
-    r"\b(LIEN|MORTGAGE|DEED|TRUST|TAX|MECHANIC|HOA|UCC|SECURITY|ENCUMBRANCE|JUDGMENT)\b"
+    r"\b(LIEN|MORTGAGE|DEED|TRUST|TAX|MECHANIC|HOA|UCC|SECURITY|ENCUMBRANCE|JUDGMENT|JUDGEMENT)\b"
 )
 # Deeds and mortgages: also missed when left in OTHER, but reported (not failed) because a
 # config may deliberately park blank master forms there ("MASTER FORM DEED OF TRUST").
@@ -328,6 +328,187 @@ def common_unread_names(entries: Iterable[CodeEntry], top: int = 200) -> list[Un
     return rows[:top]
 
 
+# ---------------------------------------------------------------------------
+# Corrections: give each CLEAR lien/release code in OTHER its exact doc_type.
+#
+# A correction is only proposed when the exact type is READ, never guessed:
+#   * learned  -- the same name is already mapped to one lien/release type by other counties
+#     (>=90% agreement), so this OTHER row simply disagrees with the consensus; or
+#   * name     -- the name itself names the exact kind (FEDERAL TAX LIEN -> TAX_LIEN_FEDERAL,
+#     MECHANIC'S LIEN -> MECHANICS_LIEN, ABSTRACT OF JUDGMENT -> ABSTRACT_OF_JUDGMENT, ...).
+# Everything else -- a bare "TAX LIEN" (state or federal?), a renewal/continuation/correction of
+# a lien, a UCC or transfer-on-death-deed "release" (not a real-property lien), "SATISFACTION
+# (OTHER)" -- goes to a review list, left in OTHER for a human. Turning any of this on (rewriting
+# a config's codes table, or retyping stored rows) is the owner's call; this only proposes.
+LIEN_SUBTYPES = frozenset(
+    {
+        "TAX_LIEN_FEDERAL",
+        "TAX_LIEN_STATE",
+        "MECHANICS_LIEN",
+        "HOA_LIEN",
+        "ABSTRACT_OF_JUDGMENT",
+        "JUDGMENT_LIEN",
+        "STATUTORY_LIEN",
+    }
+)
+RELEASE_SUBTYPES = frozenset({"RELEASE", "PARTIAL_RELEASE"})
+
+# A word that makes a filing a change to a lien/release rather than the lien/release itself: its
+# exact type is not the base type, so leave it for review.
+MODIFIER = re.compile(
+    r"\b(RENEWAL|CONTINU\w*|CONT|CORRECT\w*|RERECORD\w*|RE-RECORD\w*|AMEND\w*|ASSIGN\w*|"
+    r"SUBORDINAT\w*|EXTENSION|MODIF\w*|TRANSFER)\b"
+)
+# A "release" of one of these is not the release of a real-property lien: review, never RELEASE.
+NOT_A_LIEN_RELEASE = re.compile(
+    r"\bUCC\b|\bFINANC\w* (STATEMENT|STMNT|STMT)\b|FIXTURE FILING|TRANSFER ON DEATH|"
+    r"DEATH DEED|\bTOD\b|REVOCATION OF TRUST|\bCONTRACT\b"
+)
+
+# Undoing a release puts the lien back in force ("REVOCATION OF RELEASE OF FED TAX LIEN"), and a
+# bare "TAX LIEN REVOKED" does not say which of the two was undone: review, never RELEASE.
+UNDOES_A_RELEASE = re.compile(r"\bREVO[CK]\w*|\bRESCI\w*|REINSTAT")
+
+
+def _norm(name: str) -> str:
+    return " ".join((name or "").upper().split())
+
+
+def name_exact_type(name: str, says: str) -> str | None:
+    """The exact doc_type a clear lien/release name states, or None when it does not say.
+
+    Reads the name only; adds no judgement the words do not carry (the "never guess" rule)."""
+    n = _norm(name)
+    if says == "lien":
+        if re.search(r"\bFED(ERAL)?\b.*\bTAX\b|\bTAX\b.*\bFED(ERAL)?\b|\bIRS\b", n):
+            return "TAX_LIEN_FEDERAL"
+        if re.search(r"\b(STATE|ST)\b.{0,6}\bTAX LIEN\b|\bSTATE TAX\b", n) and not MODIFIER.search(
+            n
+        ):
+            return "TAX_LIEN_STATE"
+        if re.search(r"\b(MECHANIC\w*|CONSTRUCTION|CONTRACTOR'?S?)\b", n) and "LIEN" in n:
+            return "MECHANICS_LIEN"
+        if re.search(r"\b(HOA|HOMEOWNER\w*|ASSOCIATION|CONDOMINIUM|CONDO)\b", n) and "LIEN" in n:
+            return "HOA_LIEN"
+        if "ASSESSMENT LIEN" in n:
+            return "HOA_LIEN"
+        if re.search(r"\bABSTRACT\b.*\bJUDG", n) or re.search(r"\bJUDG\w* ABSTRACT\b", n):
+            return "ABSTRACT_OF_JUDGMENT"
+        if re.search(r"\bJUDG\w*\b", n) and not MODIFIER.search(n):
+            return "JUDGMENT_LIEN"
+        return None
+    if says == "release":
+        if NOT_A_LIEN_RELEASE.search(n) or UNDOES_A_RELEASE.search(n):
+            return None
+        if not re.search(r"\b(LIEN|MORTGAGE|DEED OF TRUST|JUDG\w*|RECONVEY\w*)\b", n):
+            return None
+        if "PARTIAL" in n:
+            return "PARTIAL_RELEASE"
+        if re.search(
+            r"\b(RELEAS\w*|SATISF\w*|RECONVEY\w*|DISCHARG\w*|TERMINAT\w*|CANCEL\w*|REVOC\w*|"
+            r"REVOK\w*)\b",
+            n,
+        ):
+            return "RELEASE"
+    return None
+
+
+def learned_types(entries: Iterable[CodeEntry]) -> dict[str, str]:
+    """{normalized name: the lien/release doc_type other counties agree it is}. Only names that
+    at least one county maps to a single lien/release type with >=90% agreement are included."""
+    tally: dict[str, Counter[str]] = {}
+    for e in entries:
+        if e.doc_type != OTHER and e.doc_type in (LIEN_SUBTYPES | RELEASE_SUBTYPES):
+            tally.setdefault(_norm(e.name), Counter())[e.doc_type] += 1
+    out: dict[str, str] = {}
+    for name, cnts in tally.items():
+        top, top_n = cnts.most_common(1)[0]
+        if top_n / sum(cnts.values()) >= 0.9:
+            out[name] = top
+    return out
+
+
+@dataclass(frozen=True)
+class Correction:
+    """A clear lien/release code sitting in OTHER, with the exact type it should be and how that
+    type was read: ``learned`` (county consensus for the same name) or ``name`` (the name says)."""
+
+    source_id: str
+    code: str
+    name: str
+    to: str
+    basis: str  # "learned" or "name"
+
+    def as_row(self) -> dict[str, object]:
+        return {"source_id": self.source_id, "code": self.code, "name": self.name,
+                "from": OTHER, "to": self.to, "basis": self.basis}  # fmt: skip
+
+
+def corrections(entries: Iterable[CodeEntry]) -> tuple[list[Correction], list[CodeEntry]]:
+    """(confident corrections, review list) for every clear lien/release code in OTHER.
+
+    A code already mapped to a non-OTHER type is never touched: corrections only ever move a row
+    out of OTHER, never change an existing mapping."""
+    entries = list(entries)
+    learned = learned_types(entries)
+    confident: list[Correction] = []
+    review: list[CodeEntry] = []
+    for e in clear_misses(entries):  # already restricted to OTHER, says in {lien, release}
+        to = learned.get(_norm(e.name))
+        basis = "learned" if to else None
+        if to is None:
+            to = name_exact_type(e.name, e.says)
+            basis = "name" if to else None
+        if to is not None and basis is not None:
+            confident.append(Correction(e.source_id, e.code, e.name, to, basis))
+        else:
+            review.append(e)
+    confident.sort(key=lambda c: (c.to, c.source_id, c.code))
+    review.sort(key=lambda e: (e.says, e.source_id, e.name))
+    return confident, review
+
+
+def emit_corrections(entries: Iterable[CodeEntry]) -> str:
+    """The correction table as YAML: a header, the confident corrections, and the review list.
+
+    Deterministic, so the committed file can be regenerated and diffed. It is a PROPOSAL: no
+    config or stored row is changed by writing it."""
+    confident, review = corrections(entries)
+    by_type: Counter[str] = Counter(c.to for c in confident)
+    header = {
+        "note": (
+            "Clear lien/release codes a recorder config files under OTHER, with the exact "
+            "doc_type each should be. PROPOSAL ONLY -- applying it (rewriting a codes table or "
+            "retyping stored rows) needs the owner's sign-off. A correction only moves a code "
+            "out of OTHER; it never changes a code already mapped to another type. Party roles "
+            "(who owes / who is owed) are NOT changed here: the raw grantor/grantee -> debtor/"
+            "creditor direction is county-specific and not in the code table, so it stays as the "
+            "config has it ('other') and is flagged for review. Regenerate with: "
+            "uv run python quality/hidden_types.py --corrections config/type_corrections.yaml"
+        ),
+        "clear_codes": len(confident) + len(review),
+        "counties": len({c.source_id for c in confident} | {e.source_id for e in review}),
+        "confident": len(confident),
+        "review": len(review),
+        "by_type": dict(sorted(by_type.items())),
+    }
+    body = {
+        "summary": header,
+        "corrections": [c.as_row() for c in confident],
+        "review": [
+            {
+                "source_id": e.source_id,
+                "code": e.code,
+                "name": e.name,
+                "says": e.says,
+                "reason": "exact type not stated by the name",
+            }
+            for e in review
+        ],
+    }
+    return yaml.safe_dump(body, sort_keys=False, allow_unicode=True, width=100)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="List recorded-document labels hidden in OTHER.")
     ap.add_argument(
@@ -344,7 +525,25 @@ def main(argv: list[str] | None = None) -> int:
         help="instead, list the N most common document names filed under OTHER, by county, "
         "each with the type its words suggest (for review)",
     )
+    ap.add_argument(
+        "--corrections",
+        metavar="PATH",
+        help="instead, write the correction table (clear lien/release codes in OTHER with their "
+        "exact doc_type, plus a review list) to PATH as YAML, and print a summary",
+    )
     args = ap.parse_args(argv)
+
+    if args.corrections is not None:
+        entries = load_code_tables()
+        text = emit_corrections(entries)
+        Path(args.corrections).write_text(text, encoding="utf-8")
+        confident, review = corrections(entries)
+        print(
+            f"wrote {args.corrections}: {len(confident)} confident correction(s) + "
+            f"{len(review)} for review, across "
+            f"{len({c.source_id for c in confident} | {e.source_id for e in review})} counties."
+        )
+        return 0
 
     if args.names is not None:
         names = common_unread_names(load_code_tables(), args.names)
