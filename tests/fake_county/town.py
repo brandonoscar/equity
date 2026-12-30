@@ -63,11 +63,13 @@ NICKNAMES = {"WILLIAM": "BILL", "ROBERT": "BOB", "JAMES": "JIM", "THOMAS": "TOM"
              "ANTHONY": "TONY", "STEPHEN": "STEVE", "DANIEL": "DAN", "RONALD": "RON",
              "MARGARET": "PEGGY", "ELIZABETH": "LIZ", "KATHERINE": "KATE",
              "SUSAN": "SUE"}  # fmt: skip
-# Surnames: two invented syllables (ZORVAN, QUELLOW). None is a common English word.
+# Surnames: two invented syllables (ZORVAN, QUELLOW), less the two pairs that are surnames in
+# the 1990 Census surname list (NOT_INVENTED).
 HEADS = ("ZOR", "QUEL", "BRAX", "VEL", "DRUM", "KASS", "MIRR", "TOLV", "GREN", "HALD", "PRESK",
          "WULF", "YARR", "NOX", "FENN", "ORB", "TRASK", "VOSK", "JUNN", "PELT")  # fmt: skip
 TAILS = ("VAN", "LIN", "OW", "ISK", "ETT", "ARD", "UNE", "OLM", "ASH", "ERBY", "INGTON",
          "LEY", "ABY", "OSS")  # fmt: skip
+NOT_INVENTED = frozenset({"YARROW", "YARRINGTON"})
 PARTICLES = ("DE", "VAN", "MC", "DEL")
 STREETS = ("OAK", "ELM", "PINE", "CEDAR", "MAPLE", "BIRCH", "ASPEN", "WILLOW", "HAZEL",
            "LAUREL", "ALDER", "SPRUCE", "POPLAR", "LINDEN", "JUNIPER", "HOLLY", "SUMAC",
@@ -120,6 +122,7 @@ class Builder:
         self.n = Counter[str]()
         self.surnames: set[str] = set()
         self.owned: dict[str, list[str]] = defaultdict(list)  # person/company key -> parcels
+        self.held_as: dict[tuple[str, str], str] = {}  # (key, parcel) -> trust_tr / trust_named
 
     def chance(self, rate: str) -> bool:
         return self.rng.random() < float(self.r[rate])
@@ -129,9 +132,10 @@ class Builder:
         return f"{self.p}-{kind}{self.n[kind]}"
 
     # places -------------------------------------------------------------------------------
-    def place(self) -> str:
+    def place(self, zip5: str | None = None) -> str:
         while True:
-            spot = (self.rng.randint(1, 999), self.rng.choice(STREETS), self.rng.choice(self.zips))
+            z = zip5 or self.rng.choice(self.zips)
+            spot = (self.rng.randint(1, 999), self.rng.choice(STREETS), z)
             if spot not in self.used:
                 self.used.add(spot)
                 key = self.uid("place")
@@ -147,8 +151,12 @@ class Builder:
 
     # people -------------------------------------------------------------------------------
     def surname(self) -> str:
+        if self.surnames and self.chance("surname_shared"):  # an unrelated household
+            return self.rng.choice(sorted(self.surnames))
         while True:
             s = self.rng.choice(HEADS) + self.rng.choice(TAILS)
+            if s in NOT_INVENTED:
+                continue
             if self.chance("particle_surname"):
                 s = f"{self.rng.choice(PARTICLES)} {s}"
             if s not in self.surnames:
@@ -249,6 +257,7 @@ class Builder:
         old = at_home + float(self.r["debtor_old_address"])
         box = old + float(self.r["debtor_po_box"])
         if r < at_home:
+            traits.add("at_home")
             line1, zip5 = self.places[home]
             if self.chance("debtor_spelled_out"):
                 line1 = line1.replace(" TEST ST", " TEST STREET")
@@ -287,7 +296,8 @@ class Builder:
         self.t.debtors.add(did)
         for parcel in self.owned[key]:
             self.t.truth.add((did, parcel))
-            self.t.traits[f"{did}|{parcel}"] = traits
+            how = self.held_as.get((key, parcel))
+            self.t.traits[f"{did}|{parcel}"] = traits | {how} if how else traits
         self.t.neutral |= {(did, p) for p in household - set(self.owned[key])}
 
     # the town -----------------------------------------------------------------------------
@@ -323,15 +333,19 @@ class Builder:
             parcel = self.parcel(head.home)
             on_roll = adults if self.chance("joint_on_roll") else adults[:1]
             keys = [p.key for p in on_roll]
+            mail = head.home
+            if self.chance("owner_absentee"):  # the roll mails the bill elsewhere
+                mail = self.place(f"9{self.zips[0][1:4]}9")
             if self.chance("trust_named"):
-                self.owner(f"THE {head.surname} FAMILY TRUST", head.home, parcel, keys)
+                self.owner(f"THE {head.surname} FAMILY TRUST", mail, parcel, keys)
                 for k in keys:
-                    self.t.traits[f"roll|{k}"].add("trust_named")
+                    self.held_as[(k, parcel)] = "trust_named"
             elif self.chance("trust_tr"):
-                self.owner(self.roll_name(on_roll[:1]) + " TR", head.home, parcel, keys[:1])
-                self.t.traits[f"roll|{keys[0]}"].add("trust_tr")
+                word = self.rng.choice((" TR", " TRUSTEE", " TTEE"))
+                self.owner(self.roll_name(on_roll[:1]) + word, mail, parcel, keys[:1])
+                self.held_as[(keys[0], parcel)] = "trust_tr"
             else:
-                self.owner(self.roll_name(on_roll), head.home, parcel, keys)
+                self.owner(self.roll_name(on_roll), mail, parcel, keys)
                 if len(on_roll) > 1:
                     for k in keys[1:]:
                         self.t.traits[f"roll|{k}"].add("joint_second")

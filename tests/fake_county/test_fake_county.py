@@ -36,7 +36,16 @@ def test_names_are_invented(towns: list[town.Town]) -> None:
     path = town.ROOT / "src" / "equity" / "matching" / "data" / "first_names_1990.txt"
     census = {w for w in path.read_text().split() if w.isalpha()}
     fixed = set(town.MEN + town.WOMEN + town.PARTICLES + town.COMPANY_WORDS + town.STREETS)
-    fixed |= set(town.NICKNAMES.values()) | {"JR", "SR", "TR", "THE", "FAMILY", "TRUST"}
+    fixed |= set(town.NICKNAMES.values()) | {
+        "JR",
+        "SR",
+        "TR",
+        "TRUSTEE",
+        "TTEE",
+        "THE",
+        "FAMILY",
+        "TRUST",
+    }
     fixed |= {"LLC", "L", "C", "LIMITED", "LIABILITY", "COMPANY"}
     for t in towns:
         for row in t.rows[(town.DEBTS, "party")] + t.rows[(town.PARCELS, "party")]:
@@ -44,6 +53,7 @@ def test_names_are_invented(towns: list[town.Town]) -> None:
                 made = any(h in w for h in town.HEADS) or any(w.endswith(x) for x in town.TAILS)
                 assert w in fixed or len(w) == 1 or made, (row["raw_name"], w)
                 assert w in fixed or len(w) == 1 or w not in census, (row["raw_name"], w)
+                assert w not in town.NOT_INVENTED, (row["raw_name"], w)
 
 
 def test_each_town_has_links_to_find(towns: list[town.Town]) -> None:

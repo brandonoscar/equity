@@ -7,18 +7,20 @@
 # indexes print names and addresses, not measurements: change them when a real county's are
 # measured (docs and the 656 hand-read names, data/derived/name_check, are the place to start).
 defaults:
-  households: 140
+  households: 220
   # who lives here
   spouse: 0.45              # a second adult in the household
   spouse_keeps_surname: 0.15
   junior: 0.06              # a grown son named for his father, living at home (JR / SR)
   particle_surname: 0.06    # DE ZORLIN, VAN QUELLOW, MC BRAXETT
   same_name_twin: 0.05      # a different person with the same first and last name, same town
+  surname_shared: 0.1       # an unrelated household with a surname already in town
   # what they own
   owns_home: 0.65           # else rents from a landlord in town
   landlord: 0.12            # an owner who also owns one to three rentals
   company: 0.08             # an owner whose rentals stand in an LLC's name
-  trust_tr: 0.04            # the home is held as SURNAME GIVEN TR (the owner, as trustee)
+  trust_tr: 0.04            # the home is held as SURNAME GIVEN TR, TRUSTEE or TTEE
+  owner_absentee: 0.08      # the roll mails the owner's bill outside the town (another ZIP)
   trust_named: 0.02         # the home is held as THE SURNAME FAMILY TRUST (no person named)
   # how the assessor roll prints an owner
   owner_last_first: 0.85    # SURNAME GIVEN M (else GIVEN M SURNAME)
@@ -59,6 +61,7 @@ towns:
     debtor_po_box: 0.05
     debtor_nickname: 0.0
     debtor_typo: 0.0
+    debtor_unit: 0.3          # apartment numbers on most debts that print one
   joint:                    # married owners, trusts and co-owners on most rolls
     seed: 2
     spouse: 0.7
