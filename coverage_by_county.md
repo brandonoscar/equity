@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this copy, which is built from config alone.
 
-Cost model as the source rows state it: free (3744). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (3750). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -38,7 +38,7 @@ Cost model as the source rows state it: free (3744). Adapters never log in or pa
 | MN | 87 | 44 | 84 | 8 | parcels (26), recorder (1), sales (11), court (7), tax (15), liens (19), other (5) | parcels (2), sales (1), tax (3), other (2) |
 | MO | 115 | 72 | 128 | 12 | parcels (69), sales (31), court (1), tax (10), other (17) | other (12) |
 | MS | 82 | 10 | 16 | 1 | parcels (1), recorder (3), tax (12) | parcels (1) |
-| MT | 56 | 18 | 20 | 2 | recorder (5), court (1), tax (14) | parcels (1), other (1) |
+| MT | 56 | 20 | 23 | 2 | recorder (5), court (1), tax (17) | parcels (1), other (1) |
 | NC | 100 | 38 | 62 | 5 | parcels (3), recorder (9), sales (11), tax (30), liens (1), other (8) | parcels (1), sales (1), tax (1), other (2) |
 | ND | 53 | 35 | 56 | 3 | parcels (24), sales (2), tax (29), other (1) | parcels (2), other (1) |
 | NE | 93 | 73 | 104 | 4 | parcels (37), recorder (62), sales (3), tax (1), other (1) | parcels (1), sales (1), tax (2) |
@@ -53,9 +53,9 @@ Cost model as the source rows state it: free (3744). Adapters never log in or pa
 | PA | 67 | 57 | 201 | 6 | parcels (51), recorder (11), sales (37), court (47), tax (42), liens (1), other (12) | tax (1), liens (2), business (1), other (2) |
 | PR | 78 | 1 | 1 | 2 | sales (1) | parcels (2) |
 | RI | 5 | 2 | 9 | 14 | parcels (1), recorder (1), sales (4), tax (2), other (1) | parcels (10), tax (2), business (1), other (1) |
-| SC | 46 | 40 | 91 | 0 | parcels (32), recorder (4), sales (21), court (4), tax (29), other (1) | — |
-| SD | 66 | 19 | 39 | 3 | parcels (18), sales (16), tax (2), other (3) | sales (2), tax (1) |
-| TN | 95 | 28 | 57 | 2 | parcels (9), recorder (1), sales (8), court (2), tax (30), other (7) | parcels (2) |
+| SC | 46 | 40 | 92 | 0 | parcels (32), recorder (4), sales (21), court (4), tax (30), other (1) | — |
+| SD | 66 | 20 | 40 | 3 | parcels (18), sales (16), tax (3), other (3) | sales (2), tax (1) |
+| TN | 95 | 28 | 58 | 2 | parcels (9), recorder (1), sales (8), court (2), tax (31), other (7) | parcels (2) |
 | TX | 254 | 104 | 207 | 25 | parcels (76), recorder (39), sales (11), court (21), tax (30), other (30) | parcels (2), court (2), tax (2), liens (1), other (18) |
 | UT | 29 | 17 | 31 | 5 | parcels (9), recorder (9), tax (13) | parcels (2), court (1), tax (1), other (1) |
 | VA | 133 | 91 | 176 | 4 | parcels (79), sales (49), tax (37), other (11) | other (4) |
@@ -1713,6 +1713,7 @@ Cost model as the source rows state it: free (3744). Adapters never log in or pa
 | Daniels County | 30019 | Tax | `mt.daniels.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Fergus County | 30027 | Tax | `mt.fergus.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Gallatin County | 30031 | Recorder index | `mt.gallatin.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Gallatin County | 30031 | Tax | `mt.gallatin.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Hill County | 30041 | Tax | `mt.hill.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Lake County | 30047 | Recorder index | `mt.lake.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Lewis and Clark County | 30049 | Recorder index | `mt.lewis_and_clark.recorder_index` | html | free | by hand | not stated |  |  |  |  |
@@ -1722,7 +1723,9 @@ Cost model as the source rows state it: free (3744). Adapters never log in or pa
 | Park County | 30067 | Tax | `mt.park.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Powell County | 30077 | Tax | `mt.powell.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Prairie County | 30079 | Tax | `mt.prairie.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Sanders County | 30089 | Tax | `mt.sanders.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Silver Bow County | 30093 | Tax | `mt.silver_bow.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Stillwater County | 30095 | Tax | `mt.stillwater.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Sweet Grass County | 30097 | Tax | `mt.sweet_grass.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Teton County | 30099 | Tax | `mt.teton.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Yellowstone County | 30111 | Court cases | `mt.yellowstone.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
@@ -2983,6 +2986,7 @@ Cost model as the source rows state it: free (3744). Adapters never log in or pa
 | Edgefield County | 45037 | Sales / transfers | `sc.edgefield.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Edgefield County | 45037 | Tax | `sc.edgefield.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Florence County | 45041 | Parcels / owners | `sc.florence.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Florence County | 45041 | Tax | `sc.florence.delinquent_tax_sale` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Georgetown County | 45043 | Parcels / owners | `sc.georgetown.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Georgetown County | 45043 | Sales / transfers | `sc.georgetown.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Georgetown County | 45043 | Tax | `sc.georgetown.delinquent_tax_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
@@ -3068,6 +3072,7 @@ Cost model as the source rows state it: free (3744). Adapters never log in or pa
 | Hand County | 46059 | Sales / transfers | `sd.hand.last_deed` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Kingsbury County | 46077 | Parcels / owners | `sd.kingsbury.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Kingsbury County | 46077 | Sales / transfers | `sd.kingsbury.last_deed` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
+| Lawrence County | 46081 | Tax | `sd.lawrence.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Lincoln County | 46083 | Parcels / owners | `sd.lincoln.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lincoln County | 46083 | Sales / transfers | `sd.lincoln.property_sales` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Meade County | 46093 | Tax | `sd.meade.delinquent_taxes` | bulk | free | every 720 h, listing |  |  |  |  |  |
@@ -3151,6 +3156,7 @@ Cost model as the source rows state it: free (3744). Adapters never log in or pa
 | Washington County | 47179 | Parcels / owners | `tn.washington.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Washington County | 47179 | Sales / transfers | `tn.washington.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Weakley County | 47183 | Tax | `tn.martin.city_delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Weakley County | 47183 | Tax | `tn.weakley.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Williamson County | 47187 | Parcels / owners | `tn.williamson.parcels` | arcgis | free | by hand |  |  |  |  |  |
 
 ## TX
