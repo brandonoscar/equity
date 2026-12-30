@@ -258,7 +258,7 @@ def test_still_listed_counts_from_the_lists_own_date(
     deeds = forensic.transfer_badges(deeds_out, f"{LIENS}:d1", config_dir=tmp_path)["deeds"]
     assert len(deeds) == 2
     says = (f"debtor listed as an owner by {LIST} (read 2026-12-23, owners as of {own_date}), "
-            "not after the deed")  # fmt: skip
+            "not known to be after the deed")  # fmt: skip
     for d in deeds:  # the badge, or the reason it is not given: always one of the two
         given = str(d["recorded_on"]) in given_for
         assert ("debtor_still_listed" in d["badges"]) is given, d

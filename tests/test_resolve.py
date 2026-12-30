@@ -848,6 +848,9 @@ def test_a_federal_judgments_county_is_its_debtors_only_where_the_united_states_
     plaintiffs = {
         "us": "UNITED STATES OF AMERICA",
         "cut": "UNITED STATES OF AMERIC, ET AL",  # the file cuts names at about 30 characters
+        "short": "U.S. OF AMERICA",
+        "bank": "US BANK NATIONAL ASSOCIATION",
+        "bond": "UNITED STATES OF AMERICA",  # a supplier's suit on a contractor's bond
         "private": "TESTOWNER LENDER INC",
         "alike": "UNITED STATES TESTOWNER INSURA",
         "relator": "UNITED STATES OF AMERICA FOR T",  # for the use of a contractor
@@ -870,7 +873,8 @@ def test_a_federal_judgments_county_is_its_debtors_only_where_the_united_states_
               for c, n in cases.items() if n)])  # fmt: skip
         _write(lk / src / "court_case" / "0.parquet", [
             {"case_uid": f"{src}-{c}", "source_id": src, "case_number_norm": f"1:{n}",
-             "court_id": "zz.county" if src == courts else "us.nysd"}
+             "court_id": "zz.county" if src == courts else "us.nysd",
+             "nature_of_suit": "130" if c == "bond" else "190"}
             for n, c in enumerate(cases)])  # fmt: skip
         if src != dockets:
             _write(lk / src / "judgment" / "0.parquet", [
@@ -895,7 +899,8 @@ def test_a_federal_judgments_county_is_its_debtors_only_where_the_united_states_
     con = duckdb.connect()
     m = con.execute(f"SELECT debtor_party_id, rule_id, decision FROM "
                     f"'{out.as_posix()}/matches.parquet' ORDER BY 1").fetchall()  # fmt: skip
-    kept = ["COUNTY-private", "CUT-cut", "CUT-us", "FULL-cut", "FULL-us"]
+    kept = ["COUNTY-private", "CUT-cut", "CUT-short", "CUT-us", "FULL-cut", "FULL-short",
+            "FULL-us"]  # fmt: skip
     assert m == [(d, "org_name_county", "review") for d in kept]
     # Every judgment is still in the run: only the place its debtor is looked for changed.
     claims = con.execute(f"SELECT count(*) FROM '{out.as_posix()}/claims.parquet'").fetchall()

@@ -58,7 +58,7 @@ import duckdb
 
 from equity import search
 from equity.matching import decisions
-from equity.matching.resolve import DERIVED
+from equity.matching.resolve import DERIVED, IDB_COURTS
 from equity.schema.enums import VOCABULARIES
 from equity.search_index import DEFAULT_DB, connect, not_restricted, restricted_ref
 
@@ -459,6 +459,14 @@ def _money(x: Any) -> str:
     return "" if x is None else f"${float(x):,.0f}"
 
 
+def _county(s: dict[str, Any]) -> str | None:
+    """The record's county; the federal civil file's is the plaintiff's unless the U.S. sued."""
+    county = s.get("jurisdiction")
+    if county and str(s.get("ref", "")).split(":", 1)[0] in IDB_COURTS:
+        return f"{county} (plaintiff's, unless the U.S. sued)"
+    return county
+
+
 def _addr(s: dict[str, Any]) -> str:
     tail = " ".join(str(x) for x in (s.get("addr_state"), s.get("zip5")) if x)
     return ", ".join(str(x) for x in (s.get("line1"), s.get("city"), tail) if x)
@@ -477,7 +485,7 @@ def render(view: dict[str, Any]) -> str:
                 ("name_key", d.get("name_key"), o.get("name_key")),
                 ("address", _addr(d), _addr(o)),
                 ("ZIP", d.get("zip5"), o.get("zip5")),
-                ("record county", d.get("jurisdiction"), o.get("jurisdiction")),
+                ("record county", _county(d), _county(o)),
                 (f"same name_key in {view['run']}",
                  (d.get("same_name") or {}).get("in_state"),
                  (o.get("same_name") or {}).get("in_state"))]  # fmt: skip

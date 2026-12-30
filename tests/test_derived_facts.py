@@ -3,6 +3,7 @@ them (equity.rules.searches), on a tiny synthetic lake with exact expected rows.
 
 from __future__ import annotations
 
+import datetime as dt
 import json
 from datetime import date
 from pathlib import Path
@@ -11,6 +12,7 @@ from typing import Any
 import duckdb
 import pytest
 
+from equity import owner_dates
 from equity.matching import derived_facts
 from equity.matching.resolve import run
 from equity.rules import searches
@@ -996,6 +998,7 @@ def test_a_federal_suit_is_tied_by_county_only_where_the_united_states_sued(
     fed, courts = "us.fjc.idb.direct.civil_judgments", "zz.courts"
     suits = {  # case: court, plaintiff, defendant
         "us": (fed, "UNITED STATES OF AMERICA", "TESTOWNER ANN B"),
+        "bond": (fed, "UNITED STATES OF AMERICA", "TESTOWNER DEE E"),  # Miller Act
         "private": (fed, "TESTOWNER LENDER INC", "TESTOWNER BOB C"),
         "matched": (fed, "TESTOWNER LENDER INC", "JOHN A SMITH"),
         "county": (courts, "TESTOWNER LENDER INC", "TESTOWNER CAL D"),
@@ -1012,12 +1015,13 @@ def test_a_federal_suit_is_tied_by_county_only_where_the_united_states_sued(
             for c in cases for n, role in enumerate(roles)])  # fmt: skip
         _write(lake / src / "court_case" / "0.parquet", [
             {"case_uid": c, "source_id": src, "court_id": src, "case_number_norm": c,
-             "filed_on": "2020-01-02", "jurisdiction": "36061"} for c in cases])  # fmt: skip
+             "filed_on": "2020-01-02", "jurisdiction": "36061",
+             "nature_of_suit": "130" if c == "bond" else "190"} for c in cases])  # fmt: skip
         _write(lake / src / "judgment" / "0.parquet", [
             {"judgment_uid": f"{c}-j", "case_uid": c, "source_id": src,
              "entered_on": "2020-12-01", "principal": 5000.0, "jurisdiction": "36061",
              "judgment_type": "money"} for c in cases])  # fmt: skip
-    k, sellers = lake / "zz.deeds", ["us", "private", "county"]
+    k, sellers = lake / "zz.deeds", ["us", "bond", "private", "county"]
     _write(k / "instrument" / "1.parquet",
            [_inst(f"k-{c}", "zz.deeds", "DEED", "2021-01-02") for c in sellers])  # fmt: skip
     _write(k / "instrument_parcel" / "1.parquet",
@@ -1037,6 +1041,22 @@ def test_a_federal_suit_is_tied_by_county_only_where_the_united_states_sued(
                                      ("k-county", "2021-01-02", "county", "same_county"),
                                      ("k1", "2020-09-01", "matched", "matched_parcel"))
     }  # fmt: skip
+
+
+@pytest.mark.parametrize(("as_of", "given"), [("2020-08", False), ("2020-10-01", True)])
+def test_an_old_owner_list_does_not_say_the_seller_still_gets_the_tax_bill(
+    lake: Path, tmp_path: Path, config: None, monkeypatch: pytest.MonkeyPatch, as_of: str,
+    given: bool,
+) -> None:  # fmt: skip
+    """The roll was read in 2026, but its own date is what counts: only a list made after k1
+    (2020-09-01) can show who got the bill after it."""
+    dated = owner_dates.OwnerDate(as_of, "test", dt.date(2026, 12, 28))
+    monkeypatch.setattr(owner_dates, "load", lambda: {"zz.parcels": dated})
+    out = tmp_path / "out"
+    run(lake, out, ["zz.debts"], ["zz.parcels"], court_sources=["zz.court"],
+        deed_sources=["zz.deeds"])  # fmt: skip
+    rule = "grantor_still_mailing_address"
+    assert ("k1" in {f[2] for f in _facts(out) if f[0] == rule}) is given
 
 
 def test_obligor_class_reads_the_names_words() -> None:

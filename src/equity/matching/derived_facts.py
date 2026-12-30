@@ -262,10 +262,12 @@ from typing import Any
 
 import duckdb
 
+from equity import owner_dates
 from equity.config import _load
 from equity.matching import claim_events
 from equity.matching.resolve import (
     IDB_COURTS,
+    MILLER_ACT,
     STOP,
     UNITED_STATES_KEYS,
     _q,
@@ -280,7 +282,7 @@ from equity.matching.resolve import (
 RULE_ID = "derived_facts"
 # 2: residential land use per owner source from code tables (published / manufactured_home),
 # parcel_land_use output. 3: a federal civil suit's county is used only where the United
-# States is the plaintiff.
+# States is the plaintiff; an owner list older than the day we read it counts from its own date.
 RULE_VERSION = "3"
 TABLES = ("derived_fact", "parcel_land_use")
 CONFIG = "derived_facts.yaml"
@@ -291,7 +293,8 @@ NOT_YET = {
 }
 
 V = "VARCHAR"
-CASE_COLS = {"case_uid": V, "source_id": V, "filed_on": "DATE", "jurisdiction": V}
+CASE_COLS = {"case_uid": V, "source_id": V, "filed_on": "DATE", "jurisdiction": V,
+             "nature_of_suit": V}  # fmt: skip
 PARCEL_COLS = {"parcel_uid": V, "source_id": V, "land_use_code": V,
                "superseded_at": "TIMESTAMPTZ"}  # fmt: skip
 SNAP_COLS = {"parcel_uid": V, "party_id": V, "source_id": V, "observed_on": "DATE",
@@ -504,7 +507,9 @@ WHERE case_uid IN (SELECT case_uid FROM df_case_v
   AND NOT EXISTS (
       SELECT 1 FROM df_cp_v cp JOIN df_cparty_v p ON p.party_id = cp.party_id
       WHERE cp.case_uid = df_case.case_uid AND cp.role = 'creditor'
-        AND name_key(p.raw_name) IN ({", ".join(_q(k) for k in UNITED_STATES_KEYS)}));
+        AND name_key(p.raw_name) IN ({", ".join(_q(k) for k in UNITED_STATES_KEYS)})
+        AND NOT EXISTS (SELECT 1 FROM df_case_v k WHERE k.case_uid = cp.case_uid
+                        AND k.nature_of_suit = '{MILLER_ACT}'));
 CREATE OR REPLACE TEMP TABLE df_defendant AS
 SELECT DISTINCT cp.case_uid, cp.party_id,
        df_who(p.party_kind, name_key(p.raw_name), p.org_name_norm) AS who
@@ -611,8 +616,11 @@ WITH g AS (SELECT DISTINCT deed_uid, addr_key FROM df_deed_pty
 lot AS (SELECT DISTINCT l.instrument_uid AS deed_uid, l.parcel_uid, e.deed_on
         FROM deed_lot l JOIN df_deed e ON e.deed_uid = l.instrument_uid
         WHERE l.instrument_uid IN (SELECT deed_uid FROM g)),
-snap AS (SELECT DISTINCT s.parcel_uid, s.observed_on, a.addr_key
+-- a list of config/owner_list_dates.yaml counts from its own date, not the day we read it
+snap AS (SELECT DISTINCT s.parcel_uid, coalesce(y.own_date, s.observed_on) AS observed_on,
+                a.addr_key
          FROM df_snap s JOIN o_party p ON p.party_id = s.party_id
+         LEFT JOIN df_list_date y ON y.source_id = s.source_id
          JOIN addr a ON a.address_id = p.address_id
          WHERE a.addr_key IS NOT NULL AND s.observed_on IS NOT NULL
            AND s.parcel_uid IN (SELECT parcel_uid FROM lot)),
@@ -2079,6 +2087,10 @@ def compute(
         con.execute(TRANSFER_SQL)
         con.execute(RESALE_SQL)
         _view(con, "df_snap", lake, owner_sources, "owner_snapshot", SNAP_COLS)
+        con.execute("CREATE OR REPLACE TEMP TABLE df_list_date (source_id VARCHAR, own_date DATE)")
+        if dates := owner_dates.load():
+            con.executemany("INSERT INTO df_list_date VALUES (?, ?)",
+                            [(s, d.first_day) for s, d in dates.items()])  # fmt: skip
         con.execute(STILL_MAILING_SQL)
         if registry_sources and _table_exists(con, "company_people"):
             _view(con, "df_role", lake, registry_sources, "business_role", ROLE_COLS)

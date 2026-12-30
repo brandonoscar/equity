@@ -1090,8 +1090,9 @@ def transfer_badges(
                 if dated is None or dated.first_day > d["recorded_on"]:
                     badges.append("debtor_still_listed")
                 else:
-                    evidence.append(f"debtor listed as an owner by {sid} (read {read_on}, "
-                                    f"{dated.label(read_on)}), not after the deed")  # fmt: skip
+                    evidence.append(
+                        f"debtor listed as an owner by {sid} (read {read_on}, "
+                        f"{dated.label(read_on)}), not known to be after the deed")  # fmt: skip
         days = (d["recorded_on"] - first).days
         if days < 0:
             badges.append("shortly_before_debt")

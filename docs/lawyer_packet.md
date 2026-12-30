@@ -27,8 +27,9 @@ what in the source says so. The packet and the title report print both (`read 20
 owners as of 2023-07`) and the reason under "Data dates"; `--show` and `--parcel` print
 `owners_as_of` beside `observed_on`; the judgment sheet and the fact sheet name it among what is
 not known. A sale recorded after the list's own date may be missing from it, so
-`debtor_still_listed` counts from that date. No owner is left out and nothing stored changes. A
-list that is not in the file has no known date of its own, which does not say it is current.
+`debtor_still_listed` and `grantor_still_mailing_address` count from that date. No owner is left
+out and nothing stored changes. A list that is not in the file has no known date of its own,
+which does not say it is current.
 Code: `owner_dates.py`.
 
 ## One ledger
