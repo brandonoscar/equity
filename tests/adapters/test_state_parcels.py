@@ -1652,3 +1652,16 @@ def test_parse_mon_d_yyyy() -> None:
     assert parse_mon_d_yyyy("2026-09-11") is None
     assert parse_mon_d_yyyy(None) is None
     assert parse_mon_d_yyyy("") is None
+
+
+def test_east_baton_rouge_splits_the_owner_city_state_zip() -> None:
+    """EBR prints the owner's city, state and ZIP as one string ("CITY, ST ZIP"): read as a
+    second street line, every Baton Rouge owner address had no city or ZIP, so no address
+    rule could meet it. A fixture row (la.eastbatonrouge.parcels), its last line invented."""
+    page = FIX / "la.eastbatonrouge.parcels" / "oid_max-100025_oid_min-100000.json"
+    row = json.loads(page.read_text())["attributes"][0]
+    row = {**row, "OWNER_CITY_STATE_ZIP": "BATON ROUGE, LA 70808-1234"}
+    cls = adapter_for(load_config(COUNTIES_DIR / "22033.yaml"))
+    addrs = [r for t, r in _rows(cls, [row]) if t == "address"]
+    mail = next(a for a in addrs if a["line1"] == "3058 TEST ST")
+    assert (mail["city"], mail["state"], mail["zip5"]) == ("BATON ROUGE", "LA", "70808")
