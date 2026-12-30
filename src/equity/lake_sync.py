@@ -1201,6 +1201,12 @@ def main(argv: list[str]) -> int:
             print(f"refresh not accepted, stored build kept: {' '.join(r.held)}", flush=True)
         for why in r.locked:
             print(f"not stored: {why}", flush=True)
+        # One source of several that another loader took further meanwhile: storage keeps its
+        # parts, and the next run starts from them. More than one is a fault of this run.
+        if args.mirror and len(r.behind) == 1 and len(only or ()) > 1:
+            print(f"::warning::{min(r.behind)}: skipped, another loader stored more of it "
+                  "meanwhile; the next run starts from what is stored", flush=True)  # fmt: skip
+            r.behind.clear()
         if not args.watch:
             return 3 if r.behind else 1 if r.locked else 0
         time.sleep(args.watch)

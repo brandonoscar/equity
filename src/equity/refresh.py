@@ -285,9 +285,14 @@ def due(
 ) -> list[str]:
     """Sources whose refresh is due, never-refreshed first, then oldest refresh first.
     A rebuild/listing source that has not finished its first load is left to `lake run`;
-    a polled feed is due from the start (its first poll is its first load). A source whose last
+    a polled feed is due from the start (its first poll is its first load), unless the hosted
+    loader is loading it (lake.hosted_sources): two loaders of one source at once each find the
+    other's parts in storage, and the push is refused. A source whose last
     try was refused waits until retry_at and is ordered by that try, so one that can never
     finish does not take a place in every run."""
+    from equity.lake import hosted_sources
+
+    hosted = hosted_sources()
     found: list[tuple[datetime, str]] = []
     floor = datetime.min.replace(tzinfo=UTC)
     for sid in source_ids if source_ids is not None else registered():
@@ -296,7 +301,7 @@ def due(
             continue
         src = lake / sid
         built = (src / "_counts.json").exists()
-        if rule.mode != "append" and not built:
+        if not built and (rule.mode != "append" or sid in hosted):
             continue
         last = last_refresh(src)
         if last is None or now - last >= rule.every or (rule.mode == "append" and not built):
