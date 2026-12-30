@@ -189,13 +189,16 @@ def _enough(words: list[str]) -> bool:
 
 def _bare(words: list[str]) -> bool:
     """A first name alone: 'JANE', 'JANE B', or 'B JANE' where JANE is a census first name.
-    An initial and any other word is a full name: 'J ZORVAN' is J. Zorvan."""
+    An initial and any other word is a full name: 'J ZORVAN' is J. Zorvan, and so is 'S KIM':
+    a word that is as often a surname as a first name (common_surnames) reads as the surname."""
     core = [w for w in words if w not in SUFFIX]
     if len(core) == 1:
         return True
     if len(core) != 2:
         return False
-    return len(core[1]) == 1 or (len(core[0]) == 1 and core[1] in first_names())
+    if len(core[1]) == 1:
+        return True
+    return len(core[0]) == 1 and core[1] in first_names() and core[1] not in common_surnames()
 
 
 def _words(name: str) -> frozenset[str]:
