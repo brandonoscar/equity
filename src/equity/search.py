@@ -2145,18 +2145,42 @@ def judgments(
                  parcel_value DESC NULLS LAST, judgment_ref""", params)  # noqa: S608  # fmt: skip
     cols = [d[0] for d in cur.description]
     out: list[dict[str, Any]] = []
-    # a batch is graded whole, and each needs its parcels' owners: little more than is shown,
-    # then more at a time when a filter leaves few of them
+    # The grade needs each parcel's owners, scattered over the whole owners table: a row is looked
+    # up only when nothing else rules it out, and without a grade to filter by, only the rows shown.
     size = max(limit, 25)
     while len(out) < limit and (rows := cur.fetchmany(size)):
         size = min(size * 4, 500)
         batch = add_clock([r for r in (dict(zip(cols, row, strict=True)) for row in rows)
                            if not suppressed(r["debtor_name"], keys)], as_of)  # fmt: skip
         batch = [r for r in batch if not hide_expired or (r.get("enforce_days_left") or 0) >= 0]
-        flag_creditor_is_debtor(con, batch)
-        out += [r for r in add_collect_grade(con, batch)
-                if (r["collect_grade"] in wanted if wanted else not _not_live(r))]  # fmt: skip
-    return add_case_links(con, label_amounts(out[:limit]))
+        batch = [r for r in batch if _may_list(r, wanted)]
+        while batch and len(out) < limit:
+            now = len(batch) if wanted else limit - len(out)
+            graded, batch = add_collect_grade(con, batch[:now]), batch[now:]
+            out += [r for r in graded
+                    if (r["collect_grade"] in wanted if wanted else not _not_live(r))]  # fmt: skip
+    out = out[:limit]
+    flag_creditor_is_debtor(con, out)
+    return add_case_links(con, label_amounts(out))
+
+
+# The collect checks that read other tables. Without them they are unknown, and looking them up can
+# only settle them.
+LOOKED_UP = ("title", "holder", "bankruptcy")
+
+
+def _may_list(r: dict[str, Any], wanted: set[str]) -> bool:
+    """Whether judgments() could list the row, from the checks that need nothing looked up: with
+    no grades wanted, unless it is not live; else when a wanted grade is still open to it."""
+    from equity.collect_grade import ORDER, checks, grade, rubric
+
+    cfg = rubric()
+    known = checks(r, None, cfg)
+    if not wanted:
+        return not _not_live({**r, "collect_checks": known})
+    best = grade([c | {"status": "pass"} if c["check"] in LOOKED_UP and c["status"] == "unknown"
+                  else c for c in known], r.get("grade"), cfg)  # fmt: skip
+    return bool(wanted & set(ORDER[ORDER.index(best) :]))
 
 
 # Instrument references that make two recorded judgments one claim: a correction or a
