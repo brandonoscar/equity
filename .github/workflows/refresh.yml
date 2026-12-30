@@ -93,10 +93,24 @@ jobs:
           if [ -n "$POLLS" ]; then uv run --locked python -m equity.refresh pull $POLLS; fi
           # shellcheck disable=SC2086
           uv run --locked python -m equity.refresh start $ALL
-          # Leaves the job time to finish and push what was built before its own timeout.
+          # Sources whose last build ran out of time go second, so that they cannot hold every
+          # slot while the others wait. 50 + 25 minutes leave the job time to finish and push
+          # what was built before its own timeout.
           # shellcheck disable=SC2086
-          timeout 75m uv run --locked python -m equity.lake run --max-parallel 4 \
-            --min-free-gb 4 --only $ALL || true
+          first=$(uv run --locked python -m equity.refresh lane first $ALL)
+          # shellcheck disable=SC2086
+          retry=$(uv run --locked python -m equity.refresh lane retry $ALL)
+          echo "second lane: ${retry:-none}"
+          if [ -n "$first" ]; then
+            # shellcheck disable=SC2086
+            timeout 50m uv run --locked python -m equity.lake run --max-parallel 4 \
+              --min-free-gb 4 --only $first || true
+          fi
+          if [ -n "$retry" ]; then
+            # shellcheck disable=SC2086
+            timeout 25m uv run --locked python -m equity.lake run --max-parallel 4 \
+              --min-free-gb 4 --only $retry || true
+          fi
           # shellcheck disable=SC2086
           uv run --locked python -m equity.refresh finish $ALL
       # Built or carried, every due listing has today's snapshot: compare, store, alert.

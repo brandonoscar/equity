@@ -11,10 +11,10 @@ min_interval_s: 1.0
 county: {constant: "091"}
 fields:
   parcel_id: TAXID       # 'WD0-585-0012-00'; PACKPARNUM is the unpunctuated form
-  owner1: OWNNM1         # 'MARTIN, KEVIN & MARY'
+  owner1: OWNNM1         # 'TESTOWNER, BOB & ANN'
   # OWNNM2 ('the second line of the Owner information') is mixed: usually a second owner
-  # ('SHANE CHARLES BIERMAN'), but also name continuations ('INC', 'TRUST AGREEMENT') and
-  # care-of lines ('C, O SHARON RODRIQUEZ'), so it is not mapped as owner2.
+  # ('BOB CARL TESTOWNER'), but also name continuations ('INC', 'TRUST AGREEMENT') and
+  # care-of lines ('C, O ANN TESTOWNER'), so it is not mapped as owner2.
   # Property address; 'BLK' marks a block address that is only a location reference
   # ('STEVENS DR BLK').
   situs_line1: PRADDCOMB

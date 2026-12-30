@@ -14,7 +14,7 @@ fields:
   parcel_id: PIN             # '1261304026006000' (KSPID adds the county number 078)
   owner1: OWNER1             # 'LAST, FIRST & SPOUSE'
   mail_full: OWNADD          # lines: street, then 'HUTCHINSON, KS 67502-3108'
-  situs_full: PROPADD        # '3700 PANORAMA DR, Hutchinson, KS  67502'
+  situs_full: PROPADD        # '100 TEST DR, Hutchinson, KS  67502'
   land_value: CURAPRLND
   bldg_value: CURAPRBLD
   total_value: CURAPRTOT

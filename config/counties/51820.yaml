@@ -1,0 +1,36 @@
+source_id: va.waynesboro.parcels
+state: VA
+# City of Waynesboro (VA) parcels, layer 33 ('Parcel') of the AssessorParcelViewerPortal/
+# Real_Estate_Parcel_Application feature service on the city's own ArcGIS Server (data
+# provider 'DataScout OneMap'). A SNAPSHOT of the assessor's CAMA data: CAMADate is 2026-05-29
+# on every row and PubDate 2026-06-03, so owners are as of late May 2026, about 6.5 months
+# before 2026-12-14. 16,096 rows on 2026-12-14, OwnerName filled on 15,852: owner, owner mailing
+# address and the parcel type code. ParcelId is unique but for one value repeated once: the
+# lowest OBJECTID_1 row wins. The layer's capabilities include Create, Update and Delete: this
+# adapter only ever sends read (query) requests.
+layer_url: https://arcgisweb.ci.waynesboro.va.us/server/rest/services/AssessorParcelViewerPortal/Real_Estate_Parcel_Application/FeatureServer/33
+order_by: OBJECTID_1
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.5
+county: {constant: "820"}
+fields:
+  # ParcelId is the tax map parcel number ('NN-N-N-NN' shape, no spaces). CAMAKey (10,826
+  # distinct) is an account that can cover several parcels.
+  parcel_id: ParcelId
+  owner1: OwnerName        # 'LAST, FIRST & ...'; 3 rows contain 'C/O', kept as published
+  # MailingAd1 starts 'C/O', 'ATTN', 'CARE OF' or '%' on 539 rows, with the street then in
+  # MailingAd2 (819 rows filled, no care-of lines): both lines are kept on the mailing line,
+  # never as an owner.
+  mail_line1: MailingAd1
+  mail_line2: MailingAd2
+  mail_city: MailingCty
+  mail_state: MailingSt
+  mail_zip: MailingZip
+  land_use_code: ParcelType   # 'RI', 'CI', 'RV', 'EX' (property type)
+value_basis: "SNAPSHOT of CAMA data dated 2026-05-29. AssessValu / ImpValue / LandValue / TotalValue are present but the layer has no tax-year or assessment-date field (CAMADate is the extract date), so no values or tax_year are mapped and no assessment facts are emitted. No zoning, homestead or deed fields. The property address is not mapped: AdrNum is 0 or blank on 1,736 owner rows (AdrLabel starts '0 ' on 1,730), a placeholder that would put a false house number on the line. MailingAdd (all mailing parts in one string), Subdivisio, NBHD and TaxCode are not mapped."
+terms:
+  url: https://arcgisweb.ci.waynesboro.va.us/server/rest/services/AssessorParcelViewerPortal/Real_Estate_Parcel_Application/FeatureServer
+  summary: "City of Waynesboro, Virginia public ArcGIS Server feature service AssessorParcelViewerPortal/Real_Estate_Parcel_Application on the city's own server (the assessor's parcel viewer data; DataProv 'DataScout OneMap'), free, no login, token or fee. The layer advertises Create, Update, Delete and Editing capabilities; only read queries are ever sent. No license, copyrightText, resale or use-constraint text on the service or layer (read 2026-12-14). No llms.txt or AI-access policy on the service host; not a CivQuest site. arcgisweb.ci.waynesboro.va.us/robots.txt answers 404 (no rules); www.waynesboro.va.us/robots.txt answers 403 (no rules)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free
