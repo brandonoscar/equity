@@ -27,6 +27,9 @@ sorted), so word order and punctuation never matter:
                apart (O'BRIEN, OBRIEN), legal forms (LLC, L.L.C.), words cut short (WM,
                PROPS), nicknames (BILL), and a word fewer; "read as" says what was changed
 
+A court's case number ("50919-18", punctuation aside) finds everyone in that case, debtors first,
+and no one else (rule case_number).
+
 Registered businesses (Secretary of State records) are searched too; their refs read
 source_id:business:<sos_id>, and --show lists their officers, agents and members.
 --network walks a party's links outward (parcels, co-owners, documents and the parcels they
@@ -82,6 +85,7 @@ DEBT_TYPES = (
 )  # fmt: skip
 OWING_ROLES = ("debtor", "borrower", "grantor", "defendant")  # who owes, on such a document
 SIMILAR_MIN = 0.90
+CASE_DIGITS = 4  # a search with fewer digits is not read as a court's case number
 # network(): parties in these roles are shown but not walked through (a creditor such as a
 # county treasurer is on thousands of documents), nor names shared by more records than this.
 HUB_ROLES = frozenset({"creditor", "lender", "plaintiff", "trustee", "assignee"})
@@ -123,7 +127,8 @@ class Hit:
     bankruptcy: bool = False  # the matcher flagged a bankruptcy case for this party
     gate: str | None = None  # equity.matching.gate: "eligible", or "blocked: <reasons>"
     deceased: bool = False  # equity.matching.deaths: the name is on a death list
-    change: str | None = None  # what the rule changed in the name typed: "BILL -> WILLIAM"
+    change: str | None = None  # what the rule changed in the name typed: "BILL -> WILLIAM";
+    # for case_number, the party's role, the number as printed, the court and the case's ref
 
     @property
     def ref(self) -> str:
@@ -173,7 +178,8 @@ def query_key(con: duckdb.DuckDBPyConnection, name: str) -> str:
     return str(row[0]) if row and row[0] else ""
 
 
-def _rows(con: duckdb.DuckDBPyConnection, sql: str, params: list[Any]) -> list[dict[str, Any]]:
+def _rows(con: duckdb.DuckDBPyConnection, sql: str,
+          params: list[Any] | dict[str, Any]) -> list[dict[str, Any]]:  # fmt: skip
     cur = con.execute(sql, params)
     cols = [d[0] for d in cur.description]
     return [dict(zip(cols, r, strict=True)) for r in cur.fetchall()]
@@ -780,7 +786,59 @@ def search(
     kind: str | None = None,
     limit: int = 25,
 ) -> list[Hit]:
-    """Name search over parties and registered businesses, scored by rule (module doc)."""
+    """Name search over parties and registered businesses, scored by rule (module doc). A court's
+    case number finds the people in that case, and nobody else."""
+    return _by_case_number(con, name, state, kind, limit) or _by_name(
+        con, name, state, kind, limit)  # fmt: skip
+
+
+def _by_case_number(con: duckdb.DuckDBPyConnection, typed: str, state: str | None,
+                    kind: str | None, limit: int) -> list[Hit]:  # fmt: skip
+    """The parties of the cases whose number is the one typed, punctuation and case aside, who
+    owes first. A federal number may leave out the judge's initials the court adds
+    (26-64253-jwc). Courts share numbers, so each hit names its court and its case's ref."""
+    number = re.sub(r"[^0-9A-Z]", "", typed.upper())
+    if sum(ch.isdigit() for ch in number) < CASE_DIGITS or kind == "business":
+        return []
+    plain = "upper(regexp_replace({}, '[^0-9A-Za-z]', '', 'g')) = $number"
+    federal = plain.format("regexp_replace(case_number, '-[A-Za-z]{2,4}$', '')")
+    of_kind = ("AND coalesce(n.party_kind, 'unknown') IN ($kind, 'unknown')" if kind == "person"
+               else "AND n.party_kind = $kind" if kind else "")  # fmt: skip
+    inside = _rows(con, f"""
+        WITH k AS (SELECT source_id, case_uid, case_number, court_id FROM cases
+                   WHERE ({plain.format("case_number")}
+                          OR (starts_with(source_id, 'us.') AND {federal}))
+                     {not_restricted("source_id")})
+        SELECT k.*, cp.party_id, cp.role FROM k JOIN case_parties cp USING (source_id, case_uid)
+        ORDER BY coalesce(cp.role, '') NOT IN {_in(OWING_ROLES)}, k.source_id, k.case_uid
+    """, {"number": number})  # noqa: S608  # fmt: skip
+    if not inside:
+        return []
+    asked = {"state": state.upper()} if state else {}
+    # the names by position: a join would read them all
+    who = {(r["source_id"], r["party_id"]): r for r in _rows(con, f"""
+        SELECT n.source_id, n.party_id, n.raw_name, n.party_kind, n.address_id, n.name_key,
+               s.state, n.name_flag
+        FROM names n JOIN sources s USING (source_id)
+        WHERE {by_key(con, "names", "party_id", {r["party_id"] for r in inside}, "n")}
+          {"AND s.state = $state" if state else ""} {of_kind}
+    """, asked | ({"kind": kind} if kind else {}))}  # noqa: S608  # fmt: skip
+    rows = [r | who[at] for r in inside if (at := (r["source_id"], r["party_id"])) in who]
+    hits: dict[str, Hit] = {}
+    for r in rows:
+        said = (f"{r['role'] or 'party'} in case {r['case_number']}, court "
+                f"{r['court_id'] or 'not given'}, {r['source_id']}:{r['case_uid']}")  # fmt: skip
+        h = Hit(r["source_id"], r["party_id"], r["raw_name"], r["party_kind"], "case_number",
+                1.0, r["state"], name_key=r["name_key"], name_flag=r["name_flag"],
+                change=said)  # fmt: skip
+        hits.setdefault(h.ref, h)
+    top = list(hits.values())[:limit]
+    _annotate(con, top, {(r["source_id"], r["party_id"]): r["address_id"] for r in rows})
+    return top
+
+
+def _by_name(con: duckdb.DuckDBPyConnection, name: str, state: str | None, kind: str | None,
+             limit: int) -> list[Hit]:  # fmt: skip
     key = query_key(con, name)
     if not key:
         return []
@@ -2619,7 +2677,7 @@ def _print_hits(hits: list[Hit]) -> None:
         print(f"{h.score:.2f} {h.rule:9} {h.raw_name}  [{h.state}] {h.address or ''}")
         print(f"     {links}  -> --show {h.ref}")
         if h.change:
-            print(f"     read as: {h.change}")
+            print(f"     {h.change}" if h.rule == "case_number" else f"     read as: {h.change}")
         marks = [f"matcher {h.matcher}" if h.matcher else "",
                  "bankruptcy flag" if h.bankruptcy else "",
                  f"gate {h.gate}" if h.gate else "",
