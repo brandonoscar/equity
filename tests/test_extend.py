@@ -149,6 +149,9 @@ class County:
                 if k.startswith(f"{SRC}/_reread/") and k.endswith(".json")]  # fmt: skip
 
 
+LOADED: dict[str, bytes] = {}
+
+
 @pytest.fixture
 def county(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> County:
     clerk = Clerk(today=date(2026, 1, 11))
@@ -156,7 +159,11 @@ def county(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> County:
     CLERK[:] = [clerk]
     monkeypatch.setattr("equity.adapters.registry.by_source_id", lambda sid: Site)
     made = County(tmp_path, FakeBucket(), clerk, monkeypatch)
-    made.first_load()
+    if not LOADED:  # the same first load for every test here: built once, about 6 seconds
+        made.first_load()
+        LOADED.update(made.bucket.objects)
+    made.bucket.objects.update(LOADED)
+    clerk.asked.clear()
     assert made.plan() == [day(n) for n in range(10)]
     return made
 
