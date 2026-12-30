@@ -468,3 +468,14 @@ def test_the_recorded_certificates() -> None:
     assert all(r["principal"] for t, r in rows if t == "judgment")
     assert sum(t == "judgment" for t, _ in rows) == 6
     assert sum(t == "judgment_event" for t, _ in rows) == 4
+
+
+def test_a_site_that_shows_the_first_page_again_is_not_taken_for_whole() -> None:
+    class Deaf(Site):
+        def answer(self, url: str) -> str:
+            return super().answer(re.sub(r"&page=\d+", "", url))
+
+    for total in (300, 500):  # 500: twice the first page is just the count
+        site = Deaf({f"JL 2018{i:04d}": ("", "") for i in range(total)})
+        with pytest.raises(RuntimeError, match="repeats an earlier one"):
+            body(site.adapter(LIENS))

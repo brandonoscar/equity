@@ -611,3 +611,60 @@ def test_fixture_is_pseudonymized_and_loads(sid: str, empty_db: duckdb.DuckDBPyC
     refs = empty_db.execute("SELECT count(*) FROM instrument_ref").fetchone()
     assert refs is not None and refs[0] > 0
     assert provenance_violations(empty_db) == []
+
+
+@pytest.mark.parametrize(
+    "names",
+    [["SMITH A", "SMITH B"], ["SMITH A", "SMITH B", "SMITH C"], ["", " ", "", "SMITH"],
+     ["1 HILL", "'SMITH", "  SMITH", "#", "&"], ["SMITHS"] * 5,
+     ["SMITH A", "SMITH A", "SMIT", "SM", "S"]],
+)  # fmt: skip
+def test_a_split_day_is_whole_or_says_it_is_not(names: list[str]) -> None:
+    body, _ = _codes_day(names, cap=2)
+    ids = [r["doc_id"] for r in body["rows"]]
+    assert len(ids) == len(set(ids))
+    assert (len(ids) < len(names)) == bool(_of(_norm(body), "data_issue"))
+
+
+@pytest.mark.parametrize("taken", [0, 1, 2])
+def test_a_site_that_does_not_take_the_letters_never_gives_a_whole_day(taken: int) -> None:
+    class Deaf(FakeApi):
+        def post(
+            self, url: str, headers: Mapping[str, str], body: bytes, timeout: float
+        ) -> tuple[int, bytes, str]:
+            asked = json.loads(body)
+            asked["Party"] = asked.get("Party", "")[:taken]
+            return super().post(url, headers, json.dumps(asked).encode(), timeout)
+
+    api = Deaf(cap=3)
+    names = sorted([f"STONE {c}" for c in "ABCDEF"] + ["SMITH", "SANDS", "BROWN", "ADAMS"])
+    api.rows = {"MTG": [_row(100 + i, "MTG", "*", n, f"20262270{i:02d}")
+                        for i, n in enumerate(names)]}  # fmt: skip
+    a, _ = _adapter(api, search_groups=(("MTG",),))
+    body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    ids = [r["doc_id"] for r in body["rows"]]
+    assert len(ids) == len(set(ids)) < len(names)
+    assert [i["issue_code"] for i in _of(_norm(body), "data_issue")] == ["search_capped"]
+
+
+@pytest.mark.parametrize("read_as", ["A", ""])
+def test_an_accented_name_does_not_lose_the_other_names_of_its_letter(read_as: str) -> None:
+    """Whether the site reads the accented letter as the plain one or skips it is not known."""
+
+    class Accents(FakeApi):
+        def post(
+            self, url: str, headers: Mapping[str, str], body: bytes, timeout: float
+        ) -> tuple[int, bytes, str]:
+            party = json.loads(body).get("Party", "")
+            hit = [r for r in self.rows["MTG"]
+                   if r["party_name"].replace("\u00c1", read_as).startswith(party)]  # fmt: skip
+            out = [dict(r, _total_rows=len(hit)) for r in hit[: self.cap]]
+            return 200, json.dumps(out).encode(), "application/json"
+
+    api = Accents(cap=3)
+    names = ["SMITH", "STONE", "BROWN", "\u00c1LVAREZ", "ADAMS", "LEE", "ANDERSON"]
+    api.rows = {"MTG": [_row(100 + i, "MTG", "*", n, f"20262270{i:02d}")
+                        for i, n in enumerate(names)]}  # fmt: skip
+    a, _ = _adapter(api, search_groups=(("MTG",),))
+    body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    assert sorted(r["party_name"] for r in body["rows"]) == sorted(names)

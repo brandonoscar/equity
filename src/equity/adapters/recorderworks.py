@@ -382,19 +382,20 @@ class RecorderWorks(Adapter):
     def _walk_numbers(
         self, day: date, all_blocks: bool, rows: list[dict[str, Any]],
         searches: list[dict[str, Any]], codes: Collection[str],
-    ) -> None:  # fmt: skip
+    ) -> set[str]:  # fmt: skip
         """The day's documents of `codes`: document numbers run in recording order, so
-        blocks of them are read up and down from one of the day's until the day ends."""
+        blocks of them are read up and down from one of the day's until the day ends. Returns the
+        numbers read, of any type; none when no document gives a number to start from."""
         cfg = self.config
         size = cfg.rows_per_page
         known = [r["number"] for r in rows]
         if not known:  # a day without liens may still have deeds of trust; closed days have none
-            for code in sorted(codes)[:3]:
+            for code in sorted(cfg.number_codes)[:3]:
                 known = [r["number"] for r in self.search(day, (code,), False)[1]]
                 if known:
                     break
         if not known:
-            return
+            return set()
         start = int(known[0])
         ours: dict[str, dict[str, Any]] = {}
         blocks = 0
@@ -422,6 +423,18 @@ class RecorderWorks(Adapter):
                          "total": len(ours), "rows": len(ours), "kept": len(kept),
                          "pages": blocks})  # fmt: skip
         rows.extend({**r, "found_by": []} for r in kept)
+        return set(ours)
+
+    def _whole_by_number(
+        self, search: Mapping[str, Any], rows: list[dict[str, Any]], read: Collection[str]
+    ) -> bool:
+        """Whether the walk's documents (`read`) make a cut search whole. A document shows one
+        title there and may carry a second one: when a row the search did show has a title that is
+        not of its codes, the rows it hid may have too, and the walk passed them by. A search that
+        showed nothing leaves that open."""
+        names = {str(self.config.codes[c].name) for c in search["codes"]}
+        shown = [r for r in rows if r["found_by"] == search["codes"]]
+        return bool(shown) and all(r["number"] in read and names & set(r["types"]) for r in shown)
 
     def _second_titles(
         self, day: date, rows: list[dict[str, Any]], searches: list[dict[str, Any]]
@@ -430,8 +443,10 @@ class RecorderWorks(Adapter):
         of trust. The number search shows it as a substitution alone; the type search shows the
         reconveyance, with the borrower (Orange, 2016-12-12: 270 of 318). So the substitutions
         the walk found are searched by type too, and take the title and parties shown there; the
-        first ones stay in the row as `also`. Those the search does not reach are counted."""
+        first ones stay in the row as `also`. Those the search does not reach are counted. A title
+        this county's file does not list says less than the substitution, which then stays."""
         cfg = self.config
+        listed = cfg.by_name()
         for code in sorted(cfg.number_codes):
             spec = cfg.codes[code]
             walked = {r["number"]: r for r in rows if not r["found_by"] and spec.name in r["types"]}
@@ -445,7 +460,11 @@ class RecorderWorks(Adapter):
                 got = []
             for shown in got:
                 row = walked.pop(shown["number"], None)
-                if row is None or shown["types"] == row["types"]:
+                if (
+                    row is None
+                    or shown["types"] == row["types"]
+                    or not (listed.keys() & set(shown["types"]))
+                ):
                     continue
                 parts = ("types", "grantors", "grantees")
                 row["also"] = {k: row[k] for k in parts}
@@ -468,12 +487,12 @@ class RecorderWorks(Adapter):
         if cfg.number_codes:
             # A type the search cuts even when asked alone is read by document number too: the
             # walk sees every document of the day.
-            by_number = set(cfg.number_codes)
-            for s in searches:
-                if limit is None and s["status"] in ("capped", "too_large"):
-                    by_number.update(s["codes"])
+            cut = [s for s in searches if limit is None and s["status"] in ("capped", "too_large")]
+            by_number = {*cfg.number_codes, *(c for s in cut for c in s["codes"])}
+            read = self._walk_numbers(day, limit is None, rows, searches, by_number)
+            for s in cut:
+                if self._whole_by_number(s, rows, read):
                     s["status"] = "by_number"
-            self._walk_numbers(day, limit is None, rows, searches, by_number)
             if limit is None:
                 self._second_titles(day, rows, searches)
         if limit is not None:

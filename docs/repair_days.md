@@ -15,10 +15,14 @@ against stored data.** Replacing stored days needs the owner's yes, source by so
 The days of each source are in `docs/repair_days.csv` (182 days). `read` can be stopped and started
 again. `replace` saves the old files under `derived/repair_backup/` first, checks the copies,
 touches only days that lose nothing, and deletes nothing. If it stops half way, it prints the
-`undo` command that puts the old files back. A day is left alone when a stored
-document, a name on it or its type would be missing afterwards.
+`undo` command that puts the old files back. A day is left alone when a stored document, its type,
+or a name, creditor, link or amount on it would be missing afterwards.
 
-Run `replace` only while no load of that source is running. A machine that still holds an older
+`undo` changes nothing when a saved file is missing, or when a day was stored again since. Of two
+repairs of one day, undo the later one first. After an undo the days must be read again.
+
+`replace` refuses a source that has not finished loading, for the machine that loads it would put
+the old days back. Run it only while no load of that source is running. A machine that still holds an older
 copy of the source can't put the old days back: its push is refused until it pulls the state. The
 six Oregon sources repaired on 29 December 2026 were stored before that rule, so an older copy of
 those must not be pushed. The search index shows the new rows after its next build.

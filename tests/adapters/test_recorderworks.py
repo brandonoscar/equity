@@ -680,3 +680,72 @@ def test_fixture_is_pseudonymized_and_loads(
     ).fetchone()
     assert debtors is not None and debtors[0] > 0
     assert provenance_violations(empty_db) == []
+
+
+class CutSite(FakeSite):
+    """Documents 1001..1010 of the day. The lien search answers `lien`; 1005 is a lien too, and
+    the walk shows it, as it shows 1003, under `title`."""
+
+    lien: ClassVar[str] = EMPTY
+    title: ClassVar[str] = "NOTICE OF STATE TAX LIEN"
+
+    def post(
+        self, url: str, headers: Mapping[str, str], body: bytes, timeout: float
+    ) -> tuple[int, bytes, str]:
+        f = {k: v[0] for k, v in parse_qs(body.decode()).items()}
+        if "setOptions" in f:
+            return 200, b"", "text/html"
+        if "DocumentTypes" in f:
+            return 200, (self.lien if f["DocumentTypes"] == "SX," else EMPTY).encode(), ""
+        rows = [_row(n, str(n), self.title if n in (1003, 1005) else "DEED OF TRUST",
+                     ["DOE JANE"], ["TEST BANK NA"])
+                for n in range(int(f["FromDocNum"]), int(f["ToDocNum"]) + 1)
+                if 1001 <= n <= 1010]  # fmt: skip
+        return 200, (_answer(len(rows), rows) if rows else EMPTY).encode(), "text/html"
+
+
+def _cut(title: str, lien: str) -> tuple[set[str], list[str]]:
+    """(document numbers, search warnings) of a day whose lien search was cut."""
+    site = type("Site", (CutSite,), {"title": title, "lien": lien})()
+    cfg = {"search_groups": (("SX",), ("DT",)), "number_codes": frozenset({"DT"})}
+    a, _ = _adapter(site, **cfg)
+    body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    codes = [i["issue_code"] for i in _of(_norm(body), "data_issue")]
+    return {r["number"] for r in body["rows"]}, [c for c in codes if c.startswith("search_")]
+
+
+def test_a_cut_search_stays_cut_when_the_walk_cannot_tell_its_documents() -> None:
+    def shown(title: str) -> str:
+        row = _row(1003, "1003", title, ["DOE JANE"], ["TEST TAX AGENCY"])
+        return f"CustomeMessage:{CAPPED}" + _answer(1, [row])
+
+    own, other = "NOTICE OF STATE TAX LIEN", "AGREEMENT"
+    numbers, warned = _cut(own, shown(own))
+    assert "1005" in numbers and warned == []
+    numbers, warned = _cut(other, shown(other))  # 1005 is passed by, as any such document
+    assert "1005" not in numbers and warned == ["search_capped"]
+    # Refused whole: nothing tells whether some have another title, nor where to start from.
+    assert _cut(own, TOO_LARGE) == (set(), ["search_too_large"])
+
+
+def test_a_second_title_the_county_file_does_not_list_leaves_the_substitution() -> None:
+    title = "SUBSTITUTION OF TRUSTEE"
+
+    class Unlisted(FakeSite):
+        def post(
+            self, url: str, headers: Mapping[str, str], body: bytes, timeout: float
+        ) -> tuple[int, bytes, str]:
+            f = {k: v[0] for k, v in parse_qs(body.decode()).items()}
+            if "setOptions" in f:
+                return 200, b"", "text/html"
+            if "FromDocNum" in f and not int(f["FromDocNum"]) <= 1005 <= int(f["ToDocNum"]):
+                return 200, EMPTY.encode(), "text/html"
+            kind = "AGREEMENT" if "DocumentTypes" in f else title
+            row = _row(1005, "1005", kind, ["DOE JANE"], ["TEST TRUSTEE CO"])
+            return 200, _answer(1, [row]).encode(), "text/html"
+
+    cfg = {"search_groups": (("ST",),), "number_codes": frozenset({"ST"})}
+    a, _ = _adapter(Unlisted(), **cfg)
+    out = _norm(json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content))
+    assert [i["doc_type"] for i in _of(out, "instrument")] == ["SUBSTITUTE_TRUSTEE"]
+    assert not _of(out, "data_issue")

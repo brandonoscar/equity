@@ -352,6 +352,7 @@ class CaseLook(Adapter):
         self._shown = 0  # the result page the site showed last, and the case links on it
         self._links: dict[str, str] = {}
         self._pages: dict[int, str] = {}  # result page -> its address
+        self._lists: set[tuple[str, ...]] = set()  # the case numbers of each page of the day
 
     def source_row(self) -> Mapping[str, Any]:
         t = self.config.terms
@@ -410,7 +411,7 @@ class CaseLook(Adapter):
         query = [(k, day.isoformat() if k == "fileDate" else v) for k, v in self._form]
         url = urljoin(self.config.base_url, f"records/{self.config.court}?{urlencode(query)}")
         cases: dict[str, str] = {}
-        self._where, self._pages = {}, {}
+        self._where, self._pages, self._lists = {}, {}, set()
         total, n, hits = None, 0, 0
         while total is None or hits < total:
             n += 1
@@ -426,7 +427,7 @@ class CaseLook(Adapter):
             hits += more
             if more < PER_PAGE:
                 break
-        if hits < total:
+        if hits != total:
             raise RuntimeError(f"{self.source_id}: {hits} rows read of {total} on {day}")
         return total, cases
 
@@ -436,8 +437,14 @@ class CaseLook(Adapter):
 
     def _shows(self, n: int, page: str, cases: dict[str, str] | None = None) -> int:
         """Take `page` as result page n, the one the site now shows; add its new cases to
-        `cases`. Returns how many rows it has."""
+        `cases`. Returns how many rows it has. A page the day already gave is no new one: the site
+        did not take the page number."""
         found = self._hits(page)
+        if cases is not None:
+            numbers = tuple(number for number, _ in found)
+            if numbers in self._lists:
+                raise SessionLost(f"result page {n} repeats an earlier one")
+            self._lists.add(numbers)
         self._shown, self._links = n, {}
         for number, link in found:
             self._links.setdefault(number, link)

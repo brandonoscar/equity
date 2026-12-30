@@ -236,3 +236,13 @@ def test_contract_on_the_recorded_days(empty_db: Any) -> None:
         assert files, cls.source_id
         check_contract(cls, files, empty_db, gate=False)
     assert not provenance_violations(empty_db)
+
+
+def test_a_site_that_shows_the_first_page_again_is_not_taken_for_whole() -> None:
+    class Deaf(Site):
+        def listing(self, n: int) -> str:
+            return super().listing(0)
+
+    site = Deaf({f"18CVF{i:05d}": ("", "") for i in range(300)})
+    with pytest.raises(RuntimeError, match="repeats an earlier one"):
+        site.adapter().day_cases(date(2018, 3, 5))

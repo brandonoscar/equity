@@ -43,6 +43,7 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from collections import defaultdict
 from collections.abc import Collection, Iterator, Mapping
 from dataclasses import dataclass
@@ -203,8 +204,11 @@ def trim_detail(d: Mapping[str, Any]) -> dict[str, Any]:
 
 def _starts(row: Mapping[str, Any], prefix: str) -> bool:
     """Whether a party row is of a name that starts so, as the site compares: letters and digits
-    alone (Osceola's search for DE finds "D E SMITH" and "DE LA ROSA")."""
-    return _MARKS.sub("", str(row.get("party_name") or "").upper()).startswith(prefix)
+    alone (Osceola's search for DE finds "D E SMITH" and "DE LA ROSA"). How the sites take an
+    accented letter is not known, so it may count as the plain one or as a mark."""
+    name = str(row.get("party_name") or "").upper()
+    plain = unicodedata.normalize("NFKD", name)
+    return any(_MARKS.sub("", n).startswith(prefix) for n in (name, plain))
 
 
 def _entry(row: Mapping[str, Any]) -> tuple[str, str, str]:

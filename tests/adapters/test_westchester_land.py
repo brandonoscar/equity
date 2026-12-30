@@ -200,3 +200,11 @@ def test_the_recorded_fixture_meets_the_contract(empty_db: Any) -> None:
     assert files
     check_contract(cls, files, empty_db, gate=False)
     assert not provenance_violations(empty_db)
+
+
+def test_a_row_that_neither_side_shows_is_reported() -> None:
+    rows = [row(f"65034000{i}", "MTG", side, "TESTOWNER ANN")
+            for i in range(3) for side in ("1st", "2nd")]  # fmt: skip
+    body, out = load(Site([*rows, row("650340009", "MTG", "3rd", "TESTOWNER BOB")], cap=4))
+    assert (body["total"], body["read"]) == (7, 6)
+    assert [i["issue_code"] for i in out["data_issue"]] == ["search_rows_missing"]

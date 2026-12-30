@@ -185,14 +185,14 @@ class CaseLookForms(CaseLook):
             raise SessionLost("not a result page")
         total, n, hits = int(said.group(1)), 0, 0
         cases: dict[str, str] = {}
-        self._where = {}
+        self._where, self._lists = {}, set()
         while True:
             hits += self._shows(n, page, cases)
             n += 1
             if hits >= total or n not in self._pages:
                 break
             page = self._get(self._pages[n])
-        if hits < total:
+        if hits != total:
             raise RuntimeError(f"{self.source_id}: {hits} rows read of {total} on {day}")
         return total, cases
 
