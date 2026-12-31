@@ -9,7 +9,7 @@ Monday, Jan 4, 5:13 AM ET.
 
 | Step | Where it stands | Whose |
 |---|---|---|
-| 227 more debt lists and 107 more owner lists, each debt read once | #468, open; it contains #392. `main` starts without it, but #353 merged alone would stop every run | Brandon merges |
+| 266 more debt lists and 107 more owner lists, each debt read once | #468, open; it contains #392. `main` starts without it, but #353 merged alone would stop every run | Brandon merges |
 | A run with missing data is held, not published | #386, open | session 6, then Brandon |
 | Strangers with one name stay two people | #381, open; it contains #357 | session 6, then Brandon |
 | Four rehearsals on stored data | not run: up to 40 GB, $3.60 | Brandon's yes |
