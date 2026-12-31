@@ -1,0 +1,159 @@
+# How Wasco County, OR papers are tied to land. Format: docs/county_guides.md.
+# About half of the deeds and loans print the assessor's account number ("PROPERTY ID 00000"), which is the
+# number of the county's owner list. The map number (township, range, section, taxlot) is printed too, but
+# the stored list does not have it.
+version: 1
+source_id: or.wasco.recorder_index
+roll:
+  source_id: or.wasco.parcels
+  county: "41065"
+  owners_as_of: 2026-10-27
+  owners_as_of_how: >-
+    the last day whose 30 days up to it have the buyer on the list on at least 90 of 100 deeds (17 of 18; --show
+    list-day). The scorer's own 14 days need 20 deeds, more than this county records
+ties:
+  - id: printed_number
+    kind: number
+    why: >-
+      three to five digits only. PROPERTY ID 1, 2 and 3 number the parcels of one paper, and the list has
+      accounts 1 to 8: read as accounts they would tie about one deed in twenty to a wrong parcel
+    document: {pattern: 'PROPERTY ID (?P<n>\d{3,5})(?![\w-])'}
+citations:
+  - {id: stored, stored: true}
+# Counts below: 1,184 papers of 67 days spread over the ten years (even files), unless said otherwise.
+not_possible:
+  - what: a pass on its own checks
+    why: >-
+      the county records about 17 papers a day. On even files the half year before the list's day has 63 deeds
+      and 82 deeds of trust to check; a pass needs 150 of one kind in the held-out half
+  - what: deeds and loans that print the map number without the account number
+    why: >-
+      19 of 277 deeds and 26 of 225 deeds of trust print township, range, section and taxlot alone. The county's
+      layer has that number for each account, but the stored list does not
+  - what: deeds and loans that print a plat and lot, or a section, alone
+    why: 92 of 277 deeds and 59 of 225 deeds of trust; the list has no plat, lot, section or street address
+  - what: releases, substitutions of trustee and assignments
+    why: >-
+      97 of 109 releases, 125 of 139 substitutions and 17 of 34 assignments have no land text. The stored
+      cross-reference leads to the loan they name
+  - what: the county's own tax liens
+    why: >-
+      all 186 of the one June day of 2026 on which they were recorded print accounts between 60000 and 79999
+      (all files), and none of these is on the list of land accounts
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-30
+  rules: 2090392935
+  half: held
+  files: 53
+  documents: 852
+  first_day: 2016-12-12
+  last_day: 2026-10-07
+  files_checked: 126
+  owners_as_of: 2026-10-27
+  ties:
+    printed_number:
+      DEED:
+        documents: 204
+        printed: 104
+        one_parcel: 98
+        more_parcels: 2
+        no_single_fit: 0
+        checks:
+          owner: {right: 46, of: 46, unknown: 38, chance: 0.0073}
+        verdict: possible
+      DEED_OF_TRUST:
+        documents: 151
+        printed: 79
+        one_parcel: 77
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 63, of: 64, unknown: 5, chance: 0.0}
+        verdict: possible
+      SUBSTITUTE_TRUSTEE:
+        documents: 97
+        printed: 7
+        one_parcel: 7
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      STATUTORY_LIEN:
+        documents: 1
+        printed: 1
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      RELEASE:
+        documents: 78
+        printed: 8
+        one_parcel: 8
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 22
+        printed: 5
+        one_parcel: 4
+        more_parcels: 1
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      EASEMENT:
+        documents: 6
+        printed: 1
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      AFFIDAVIT:
+        documents: 13
+        printed: 7
+        one_parcel: 6
+        more_parcels: 1
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+  alone: {}
+  several: {}
+  first_rule:
+    DEED: {documents: 204, tied: 100, printed_number: 100}
+    DEED_OF_TRUST: {documents: 151, tied: 77, printed_number: 77}
+    SUBSTITUTE_TRUSTEE: {documents: 97, tied: 7, printed_number: 7}
+    STATUTORY_LIEN: {documents: 1, tied: 1, printed_number: 1}
+    RELEASE: {documents: 78, tied: 8, printed_number: 8}
+    ASSIGNMENT: {documents: 22, tied: 5, printed_number: 5}
+    EASEMENT: {documents: 6, tied: 1, printed_number: 1}
+    AFFIDAVIT: {documents: 13, tied: 7, printed_number: 7}
+  citations:
+    stored:
+      SUBSTITUTE_TRUSTEE:
+        documents: 97
+        printed: 97
+        found: 4
+        several: 0
+        checks:
+          any_name: {right: 14, of: 14, unknown: 1, chance: 0.0256}
+        verdict: possible
+      RELEASE:
+        documents: 78
+        printed: 76
+        found: 1
+        several: 0
+        checks:
+          any_name: {right: 11, of: 11, chance: 0.0}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 22
+        printed: 20
+        found: 0
+        several: 0
+        checks:
+          any_name: {right: 3, of: 4, chance: 0.0}
+        verdict: possible

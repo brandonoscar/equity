@@ -10,6 +10,15 @@
 # text was read again on checked_on, or names this use outright; medium = read earlier, or its
 # reach to this data is a judgement.
 pauses:
+  # Not barred: nothing to read until then. The county posted its new roll before the loader had
+  # read the old one, and every run spent 27 minutes to find that out and failed. Take it out on
+  # 2027-06-16, the first day the new roll's unpaid tax is late.
+  - sources: [co.saguache.delinquent_taxes]
+    says: "nothing to read until 2027-06-16: the new tax roll is posted and none of it is late yet"
+    published: "the county treasurer's account pages, as the loader read them"
+    sure: high
+    checked_on: 2026-12-30
+
   # robots.txt closes the whole site to Claude's crawler by name (owner's rule of 2026-12-17:
   # a bar where it closes the paths used). The configs were written when only `*` was read.
   - sources: [ne.lancaster.parcels, ne.lancaster.recent_sales]
@@ -271,3 +280,50 @@ pauses:
     published: "the answer to a request for the site's front page"
     sure: medium
     checked_on: 2026-12-28
+  # Held by the owner until he decides (2026-12-31: "hold 11 and yes to everything else", items
+  # 12 to 14 of that day's list). These are holds, not readings of a bar: each comes off with his yes.
+  # The court's CM/ECF front page calls the system restricted to official court business (or, at
+  # kywb, authorized use only). The 2026-12-29 PACER ruling covers the feed's misuse sentence only,
+  # not this notice (docs/terms_check/all_sites.md, "unclear (front-page notice)").
+  - sources: [us.akb.rss, us.alsd.rss, us.casd.rss, us.ctb.rss, us.flmd.rss, us.ianb.rss,
+              us.idb.rss, us.kywb.rss, us.lawb.rss, us.mab.rss, us.mnb.rss, us.msnb.rss,
+              us.mtb.rss, us.ncmd.rss, us.nhb.rss, us.nynd.rss, us.ohsb.rss, us.okeb.rss,
+              us.orb.rss, us.pawd.rss, us.vaeb.rss]
+    says: "the court's front page, as one checker described it, restricts the system to official
+      court business (kywb: authorized use only); held until the owner decides whether that notice
+      reaches the public RSS feed"
+    published: "each court's CM/ECF front page (casd: the court's main website)"
+    sure: medium
+    checked_on: 2026-12-28
+  # The front page of the feed's host answered with a JavaScript challenge page, though the feed
+  # itself was served (docs/terms_check/all_sites.md, "unclear (challenge seen)"). Left off.
+  - sources: [us.txsd.rss]
+    says: "the court's CM/ECF front page answered with a challenge page"
+    published: "the answer to a request for the court's CM/ECF front page"
+    sure: medium
+    checked_on: 2026-12-28
+  # South Carolina debt and sale lists, held until a lawyer reads S.C. Code § 30-2-50, which makes
+  # it a crime to obtain or use personal information from a public body for commercial
+  # solicitation (reports/Legal reads needed.md). Delinquent tax, tax sale and foreclosure sale
+  # lists only; SC parcels, deeds, recorder indexes and sc.columbia.business_licenses are not held
+  # here. Holding stops reading the sites only: rows already stored still reach leads and exports.
+  - sources: [sc.allendale.delinquent_taxes, sc.anderson.foreclosure_sales,
+              sc.bamberg.delinquent_taxes, sc.barnwell.delinquent_taxes,
+              sc.beaufort.delinquent_taxes, sc.calhoun.delinquent_taxes,
+              sc.charleston.foreclosure_sales, sc.cherokee.delinquent_taxes,
+              sc.clarendon.delinquent_taxes, sc.colleton.delinquent_tax_sale,
+              sc.darlington.delinquent_taxes, sc.dillon.delinquent_taxes,
+              sc.edgefield.delinquent_taxes, sc.florence.delinquent_tax_sale,
+              sc.georgetown.delinquent_tax_sale, sc.georgetown.tax_sale_sold,
+              sc.greenville.delinquent_tax_sale, sc.horry.delinquent_tax_sale,
+              sc.horry.delinquent_taxes, sc.horry.foreclosure_sales, sc.kershaw.delinquent_taxes,
+              sc.laurens.delinquent_taxes, sc.lee.delinquent_taxes, sc.lexington.delinquent_taxes,
+              sc.mccormick.delinquent_taxes, sc.newberry.delinquent_taxes,
+              sc.orangeburg.delinquent_taxes, sc.pickens.delinquent_tax_sale,
+              sc.pickens.foreclosure_sales, sc.saluda.delinquent_taxes, sc.sumter.delinquent_taxes,
+              sc.union.delinquent_taxes, sc.williamsburg.delinquent_taxes, sc.york.tax_sale]
+    says: "held until a lawyer reads S.C. Code § 30-2-50 (no use of public-record personal
+      information for commercial solicitation)"
+    published: "S.C. Code § 30-2-50"
+    sure: medium
+    checked_on: 2026-12-31  # the day of the hold; the statute has not been read by a lawyer

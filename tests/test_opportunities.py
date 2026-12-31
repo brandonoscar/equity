@@ -599,3 +599,70 @@ def test_mortgages_of_one_day_on_parcels_with_and_without_an_owner(tmp_path: Pat
     everything = category_rows(con, "dormant_mortgages", as_of=date(2026, 12, 1), limit=80)["rows"]
     assert len(everything) == 80 and everything[:25] == rows
     assert not any(r["name"] for r in everything[40:])
+
+
+def _judgment_list(con: duckdb.DuckDBPyConnection, **facts: Any) -> None:
+    """The judgment list's rows for the case's debtor, one per parcel they own."""
+    v = {"amount": 1000.0, "debt_status": "open", "satisfied_on": None, "vacated_on": None,
+         "partial_satisfied_on": None, "amount_basis": "judgment"} | facts  # fmt: skip
+    con.execute(f"""CREATE OR REPLACE TABLE court_judgments AS
+        SELECT '{COURT}:k1' AS judgment_ref, '{COURT}:k1' AS debtor_ref, p AS parcel_uid,
+               ?::DOUBLE AS amount, ?::VARCHAR AS debt_status, ?::DATE AS satisfied_on,
+               ?::DATE AS vacated_on, ?::DATE AS partial_satisfied_on, ?::VARCHAR AS amount_basis
+        FROM unnest(['39001-P1', '39001-P2']) t(p)""", list(v.values()))  # fmt: skip
+
+
+@pytest.mark.parametrize(("facts", "says"), [
+    ({}, ""), ({"debt_status": "paid", "satisfied_on": "2025-02-03"}, "; paid 2025-02-03"),
+    ({"debt_status": "vacated", "vacated_on": "2025-02-04"}, "; vacated 2025-02-04"),
+    ({"debt_status": "paid"}, "; paid"), ({"amount": None, "debt_status": "paid"}, "; paid"),
+    ({"partial_satisfied_on": "2025-02-05"},
+     "; partly paid, or paid for one debtor, 2025-02-05"),
+    ({"amount_basis": "docket_text"}, "; amount from docket text"),
+    ({"debt_status": None}, ""),
+])  # fmt: skip
+def test_a_court_judgment_shows_its_own_amount_and_whether_it_is_paid(
+    idx: duckdb.DuckDBPyConnection, facts: dict[str, Any], says: str
+) -> None:
+    _judgment_list(idx, **facts)
+    want = (facts.get("amount", 1000.0), facts.get("debt_status", "open"))
+    rows = [r for r in category_rows(idx, "money_judgments", state="FL")["rows"]
+            if r["case_uid"] == "k1"]  # fmt: skip
+    assert {(r["rule"], r["amount"], r["debt_status"]) for r in rows} == {
+        (rule, *want) for rule in ("judgment_source", "judgment_entered")}  # fmt: skip
+    assert all(r["detail"].endswith("judgment deficiency" + says) for r in rows)
+    entity = search.show(idx, f"{COURT}:k1")
+    assert entity is not None
+    shown = [r for c in entity.categories for rule in c["rules"]
+             if rule["rule"] == "judgment_entered" for r in rule["records"]]  # fmt: skip
+    assert [(r["amount"], r["debt_status"]) for r in shown] == [want]
+
+
+def test_an_older_judgment_list_is_not_read(idx: duckdb.DuckDBPyConnection) -> None:
+    _judgment_list(idx)
+    idx.execute("ALTER TABLE court_judgments DROP COLUMN vacated_on")
+    rows = category_rows(idx, "money_judgments", state="FL")["rows"]
+    assert {r["amount"] for r in rows if r["case_uid"] == "k1"} == {61000.0}
+
+
+def test_a_party_the_judgment_list_leaves_out_shows_the_whole_case(
+    idx: duckdb.DuckDBPyConnection,
+) -> None:
+    rows = [r for r in category_rows(idx, "money_judgments", state="FL")["rows"]
+            if r["case_uid"] == "k1"]  # fmt: skip
+    assert {(r["amount"], r["debt_status"]) for r in rows} == {(61000.0, None)}
+    assert all("the amount is the whole case's, and paid or not is not known" in r["detail"]
+               for r in rows)  # fmt: skip
+
+
+def test_a_defendant_beside_a_named_debtor_is_not_listed(idx: duckdb.DuckDBPyConnection) -> None:
+    """Some courts print each person as defendant and as debtor, on two records."""
+    _insert(idx, "case_parties", [
+        {"source_id": COURT, "case_uid": "k1", "party_id": "d9", "role": "debtor"}])  # fmt: skip
+    idx.execute("INSERT INTO names SELECT * REPLACE ('d9' AS party_id) FROM names "
+                "WHERE source_id = ? AND party_id = 'k1'", [COURT])  # fmt: skip
+    rows = category_rows(idx, "money_judgments", state="FL")["rows"]
+    assert {r["ref"] for r in rows if r["case_uid"] == "k1"} == {f"{COURT}:d9"}
+    tagged = {(c["category"], r["case_uid"]) for c in entity_categories(idx, f"{COURT}:k1")
+              for rule in c["rules"] for r in rule["records"]}  # fmt: skip
+    assert ("money_judgments", "k1") not in tagged

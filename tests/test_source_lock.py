@@ -311,3 +311,52 @@ def test_the_command_itself_reports_a_held_source_and_stores_the_others(
     assert end.value.code == 1
     assert f"not stored: {SRC} is being loaded by loader b" in capsys.readouterr().out
     assert store.download("xx.other.liens/party/00000.parquet") == b"y"
+
+
+def test_a_refresh_that_waited_still_judges_all_its_sources(
+    store: Store,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """One source behind and one held for a moment: the first is skipped with a warning, the second
+    stored. A source that stays held is not counted among the stored ones."""
+
+    def source(lake: Path, name: str, parts: int) -> None:
+        src = lake / name
+        (src / "party").mkdir(parents=True)
+        (src / "_parts").mkdir()
+        (src / "_plan.json").write_text(json.dumps([{"day": str(i)} for i in range(3)]))
+        for i in range(parts):
+            (src / "party" / f"{i:05d}.parquet").write_text(f"{lake.name} {i}")
+            done = {"params": {"day": str(i)}, "counts": {"party": 1}, "build": lake.name}
+            (src / "_parts" / f"{i:05d}.json").write_text(json.dumps(done))
+        if parts == 3:
+            (src / "_counts.json").write_text(json.dumps({"party": 3}))
+
+    counted: list[tuple[set[str], set[str]]] = []
+    monkeypatch.setattr(
+        lake_sync,
+        "count_overtaken",
+        lambda _, stored, skipped: counted.append((set(stored), set(skipped))),
+    )
+    theirs, ours = tmp_path / "theirs", tmp_path / "ours"
+    source(theirs, "aa.behind", 3)
+    push(store, theirs)
+    for name, parts in (("aa.behind", 1), ("bb.held", 3), ("cc.free", 3)):
+        source(ours, name, parts)
+    lock = source_lock.take(store, "bb.held", "loader b")
+    store.sleep = lambda _: source_lock.release(store, lock)
+    monkeypatch.setattr(lake_sync, "Store", lambda **_: store)
+    monkeypatch.setenv("LAKE_LOCKS", "1")
+    args = ["--lake", str(ours), "push", "--mirror", "--only", "aa.behind", "bb.held", "cc.free"]
+    assert lake_sync.main(args) == 0
+    out = capsys.readouterr().out
+    assert "waiting: bb.held" in out and "not stored: " not in out
+    assert "::warning::aa.behind: skipped" in out
+    assert counted.pop() == ({"bb.held", "cc.free"}, {"aa.behind"})
+    source_lock.take(store, "bb.held", "loader c")
+    store.sleep = lambda _: None
+    assert lake_sync.main(args) == 1
+    assert "not stored: bb.held" in capsys.readouterr().out
+    assert counted.pop() == ({"cc.free"}, {"aa.behind"})
