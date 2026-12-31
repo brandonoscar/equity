@@ -56,6 +56,10 @@ class Machine:
                     self.downloaded.append(s)
                     (self.lake / s).mkdir(parents=True)
             assert {p.name for p in self.lake.iterdir()} == set(sources)
+        elif "equity.lake_pack" in cmd:
+            assert set(cmd[cmd.index("--lake") + 2 :]) == {p.name for p in self.lake.iterdir()}
+            self.steps.append("pack")
+            return 1 if self.fail == "pack" else 0
         elif "push-dir" in cmd:
             self.pushed.append(cmd[-1])
             self.steps.append("upload")
@@ -96,7 +100,14 @@ def test_decisions_are_joined_before_the_match_and_before_the_upload(tmp_path: P
     m = Machine(tmp_path / "lake", tmp_path / "derived")
     assert match_lanes.run(["AK"], m.lake, m.derived, m) == {}
     join = f"join --run ak --derived {m.derived}"
-    assert m.steps == [join, "match", join, "upload"]
+    assert m.steps == ["pack", join, "match", join, "upload"]
+
+
+def test_files_that_could_not_be_packed_stop_the_run(tmp_path: Path) -> None:
+    m = Machine(tmp_path / "lake", tmp_path / "derived", fail="pack")
+    failed = match_lanes.run(["AK"], m.lake, m.derived, m)
+    assert failed == {"AK": "packing small files failed (exit 1)"}
+    assert (m.matched, m.pushed) == ([], [])
 
 
 def test_a_log_that_cannot_be_read_stops_the_upload(tmp_path: Path) -> None:

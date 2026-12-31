@@ -47,6 +47,8 @@ from functools import cache
 from pathlib import Path
 from typing import IO, Any
 
+from equity import lake_pack
+
 DEFAULT_URL = "https://xxdygfwpeijrrpggqpbi.supabase.co/storage/v1"
 BUCKET = "lake"
 # The project's global file size limit is 5 GB (5,368,709,120 bytes), the most a standard
@@ -610,6 +612,9 @@ def push(
         raise ValueError("mirror needs `only`: it deletes stored parts missing locally")
     report = PushReport()
     sources = [d for d in sorted(lake.iterdir()) if d.is_dir() and (only is None or d.name in only)]
+    # Its files here are packs of the stored ones (equity.lake_pack): storing them would store
+    # every row twice.
+    sources = [d for d in sources if not (d / lake_pack.PACKED).exists()]
     held = [d for d in sources if is_held(d)]
     report.held = [d.name for d in held]
     sources = [d for d in sources if d not in held]
@@ -1064,7 +1069,9 @@ def pull_parts(
     Every stored file is taken, whatever its part's marker counts: a marker can be of an older
     build and count no rows in a table whose files are current (the addresses of az.pima,
     az.pinal and nh.statewide parcels, 2026-12-25). The price: a part made again with no rows
-    in a table still brings its old file, which storage keeps."""
+    in a table still brings its old file, which storage keeps.
+
+    A file already in a pack here (equity.lake_pack) is not downloaded again."""
     jobs: list[tuple[str, Path]] = []
     for src in sources:
         top, folders = store.list_dir(f"{src}/")
@@ -1083,9 +1090,10 @@ def pull_parts(
             if table.startswith("_") or (tables and table not in tables):
                 continue
             remote, _ = store.list_dir(f"{src}/{table}/")
-            for name, size in sorted(remote.items()):
+            parquet = {n: size for n, size in remote.items() if n.endswith(".parquet")}
+            for name, size in sorted(lake_pack.unpacked(lake / src, table, parquet).items()):
                 dest = lake / src / table / name
-                if not name.endswith(".parquet") or (dest.exists() and dest.stat().st_size == size):
+                if dest.exists() and dest.stat().st_size == size:
                     continue
                 jobs.append((f"{src}/{table}/{name}", dest))
     return download_all(store, jobs, PULL_WORKERS)
