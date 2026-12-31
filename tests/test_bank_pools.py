@@ -342,3 +342,91 @@ def test_place_shapes(source: str, county: str) -> None:
 def test_federal_case_id_docket() -> None:
     assert bp._docket("us.paed:2:19-cv-01234:2019-03-04") == "19-cv-01234"
     assert bp._docket("pa.testco.civil_judgments:2019-CV-1") == "2019-CV-1"
+
+
+# -- a county recorder's judgment index (West Virginia's county clerks) -----------------------
+
+INDEX = "wv.testco.recorder_index"
+
+
+def _index(lake: Path, judgments: list[tuple[str, str, str, str, date]],
+           releases: list[tuple[str, list[str], date]] = ()) -> None:  # type: ignore[assignment]  # fmt: skip
+    """judgments: (instrument, creditor, debtor, kind, filed); releases: (instrument, names, on)."""
+    parties: dict[str, dict[str, str]] = {}
+
+    def pid(name: str, org: bool) -> str:
+        row = {"party_id": f"P{len(parties)}", "raw_name": name,
+               "party_kind": "org" if org else "person"}  # fmt: skip
+        return parties.setdefault(name, row)["party_id"]
+
+    jl, ins, ip = [], [], []
+    for n, (uid, creditor, debtor, kind, filed) in enumerate(judgments):
+        u = f"{INDEX}:{uid}"
+        jl.append({"instrument_uid": u, "filed_on": filed, "judgment_class": kind,
+                   "index_reference": f"{10 + n}/{100 + n} instrument {uid}"})  # fmt: skip
+        ins.append({"instrument_uid": u, "doc_type": "COURT_ORDER", "recorded_on": filed,
+                    "principal_amount": None})  # fmt: skip
+        ip += [
+            {"instrument_uid": u, "party_id": pid(creditor, True), "role": "creditor"},
+            {"instrument_uid": u, "party_id": pid(debtor, False), "role": "debtor"},
+        ]
+    for uid, names, on in releases:
+        u = f"{INDEX}:{uid}"
+        ins.append({"instrument_uid": u, "doc_type": "RELEASE", "recorded_on": on,
+                    "principal_amount": None})  # fmt: skip
+        ip += [
+            {"instrument_uid": u, "party_id": pid(n, "BANK" in n), "role": "grantor"} for n in names
+        ]
+    _table(lake, INDEX, "judgment_lien_filing", jl)
+    _table(lake, INDEX, "instrument", ins)
+    _table(lake, INDEX, "instrument_party", ip)
+    _table(lake, INDEX, "party", list(parties.values()))
+
+
+def test_a_recorded_judgment_is_never_open(tmp_path: Path) -> None:
+    lake = tmp_path / "lake"
+    _index(lake, [
+        ("101", "ZORVAN BANK NA", "TESTOWNER ONE", "unclear", date(2018, 3, 1)),
+        ("102", "QUELLIN SAVINGS BANK", "TESTOWNER TWO", "state_money_judgment", date(2019, 3, 1)),
+        ("103", "ZORVAN BANK NA", "TESTOWNER THREE", "tax_lien", date(2019, 4, 1)),
+        ("104", "ZORVAN BANK NA", "TESTOWNER FOUR", "criminal_case_judgment", date(2019, 5, 1)),
+    ])  # fmt: skip
+    banks, rows = _run(lake, min_open=2)
+    z = _bank(banks, "FDIC 1")
+    assert z["open_on_record"] == 0 and z["cant_tell"] == z["cant_tell_recorded"] == 2
+    assert z["pool_if_unpaid"] and "no release is linked" in z["check"]
+    assert {r["kind"] for r in rows} == {"unclear", "state_money_judgment"}
+    assert {r["holder"] for r in rows} == {"creditor as recorded"}
+    assert {r["state"] for r in rows} == {"WV"} and {r["county"] for r in rows} == {"TESTCO"}
+
+
+def test_a_later_release_between_the_same_parties_is_noted_not_read_as_paid(
+    tmp_path: Path,
+) -> None:
+    lake = tmp_path / "lake"
+    _index(lake, [
+        ("101", "ZORVAN BANK NA", "TESTOWNER ONE", "unclear", date(2018, 3, 1)),
+        ("102", "ZORVAN BANK NA", "TESTOWNER TWO", "unclear", date(2018, 3, 2)),
+        ("103", "ZORVAN BANK NA", "TESTOWNER THREE", "unclear", date(2018, 3, 3)),
+    ], releases=[
+        ("201", ["ZORVAN BANK NA", "TESTOWNER ONE"], date(2020, 1, 1)),
+        ("202", ["ZORVAN BANK NA", "TESTOWNER TWO"], date(2017, 1, 1)),  # before: not this one
+        ("203", ["TELLMAR STATE BANK", "TESTOWNER THREE"], date(2020, 1, 1)),  # another bank
+    ])  # fmt: skip
+    banks, rows = _run(lake)
+    z = _bank(banks, "FDIC 1")
+    assert z["cant_tell"] == 3 and z["cant_tell_release_seen"] == 1
+    assert [r["release_same_parties"] for r in rows] == [True, False, False]
+
+
+def test_held_matches_a_recorded_judgment_by_book_and_page(tmp_path: Path) -> None:
+    lake = tmp_path / "lake"
+    _index(lake, [
+        ("101", "ZORVAN BANK NA", "TESTOWNER ONE", "unclear", date(2018, 3, 1)),
+        ("102", "ZORVAN BANK NA", "TESTOWNER TWO", "unclear", date(2018, 3, 2)),
+    ])  # fmt: skip
+    path = tmp_path / "held.csv"
+    path.write_text("state,county,docket\nWV,Testco,10/100\n", encoding="utf-8")
+    banks, rows = _run(lake, held=bp.Held.read(path))
+    z = _bank(banks, "FDIC 1")
+    assert z["held_already"] == 1 and z["cant_tell"] == 1 and rows[0]["docket"] == "11/101"

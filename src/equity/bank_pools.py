@@ -33,6 +33,12 @@ How it reads, so that nothing is overstated:
 - **Held already**: `--exclude` takes a private CSV (state, county, docket) of judgments the
   buyer already holds; they are left out and counted (`held_already`).
 
+Recorder indexes (West Virginia's county clerks list judgments as recorded documents): each
+judgment of a kind that is money, a judgment lien, or not printed, its creditor as recorded.
+Nothing there links a release to its judgment and no amount is printed, so every one is
+`cant_tell`; a later release between the same parties is counted (`cant_tell_release_seen`),
+never read as paid. Held judgments match there by book/page.
+
 Money judgments only: a court's `money` judgments where it records holders (as
 `equity.creditor_contacts`), and where it records only parties, those typed money, default,
 consent or deficiency, or any with an amount.
@@ -163,6 +169,84 @@ def _plaintiff_claims(con: duckdb.DuckDBPyConnection, read: Read, court: str) ->
             out.append(_Row(case_, entered, amount or None, paid, ended, closed, filing, raw,
                             tuple(debtors), len(keys[_uid]) > 1))  # fmt: skip
     return out
+
+
+# A recorded judgment's kind as its index entry prints it (config/judgment_classes.yaml). Taken:
+# money judgments, judgment liens, and entries that do not say (NULL where no rule set covers).
+_RECORDED_KINDS = ("state_money_judgment", "federal_money_judgment", "judgment_lien", "unclear")
+_BOOK_PAGE = re.compile(r"^\s*(\d+)\s*/\s*(\d+)")
+
+
+@dataclass(frozen=True)
+class Recorded:
+    """What a recorder index adds to a judgment it lists: the book/page it is filed at, the kind
+    its entry prints, and whether a release between the same parties was recorded after it."""
+
+    book_page: str
+    kind: str
+    release_seen: bool
+
+
+def _recorded_claims(
+    con: duckdb.DuckDBPyConnection, read: Read, index: str
+) -> tuple[list[_Row], dict[str, Recorded]]:
+    """A county recorder's judgment index (West Virginia's county clerks): each recorded money
+    judgment as one row, its holder the creditor as recorded, its debtors as recorded. The index
+    links no release to its judgment, so none is ever read as ended; a release recorded later
+    between a debtor and a name of the same creditor is noted (it may as well release a deed of
+    trust)."""
+    jl = read(index, "judgment_lien_filing", ("instrument_uid", "filed_on", "judgment_class",
+                                              "index_reference"))  # fmt: skip
+    ins = read(index, "instrument", ("instrument_uid", "doc_type", "recorded_on",
+                                     "principal_amount"))  # fmt: skip
+    ip = read(index, "instrument_party", ("instrument_uid", "party_id", "role"))
+    party = read(index, "party", ("party_id", "raw_name", "party_kind"))
+    con.execute(f"CREATE OR REPLACE TEMP TABLE _p AS SELECT DISTINCT * FROM {party}")  # noqa: S608
+    con.execute(f"CREATE OR REPLACE TEMP TABLE _ip AS SELECT DISTINCT * FROM {ip}")  # noqa: S608
+    con.execute(f"CREATE OR REPLACE TEMP TABLE _i AS SELECT DISTINCT * FROM {ins}")  # noqa: S608
+    kinds = ", ".join(f"'{k}'" for k in _RECORDED_KINDS)
+    rows = con.execute(f"""
+        WITH j AS (SELECT instrument_uid, min(filed_on) AS filed_on,
+                          max(judgment_class) AS kind, max(index_reference) AS ref
+                   FROM {jl} WHERE judgment_class IS NULL OR judgment_class IN ({kinds})
+                   GROUP BY 1),
+        who AS (SELECT ip.instrument_uid, ip.role, p.raw_name, p.party_kind = 'org' AS org
+                FROM _ip ip JOIN _p p USING (party_id) WHERE trim(p.raw_name) <> '')
+        SELECT j.instrument_uid, j.filed_on, j.kind, j.ref, max(i.principal_amount),
+               list(DISTINCT c.raw_name) FILTER (WHERE c.role = 'creditor'),
+               list(DISTINCT (c.raw_name, c.org)) FILTER (WHERE c.role = 'debtor')
+        FROM j JOIN who c USING (instrument_uid) LEFT JOIN _i i USING (instrument_uid)
+        GROUP BY ALL ORDER BY ALL
+    """).fetchall()  # noqa: S608  # fmt: skip
+    releases: dict[str, list[tuple[date | None, set[str]]]] = defaultdict(list)
+    for _uid, on, names in con.execute("""
+        SELECT i.instrument_uid, min(i.recorded_on), list(DISTINCT p.raw_name)
+        FROM _i i JOIN _ip ip USING (instrument_uid) JOIN _p p USING (party_id)
+        WHERE i.doc_type IN ('RELEASE', 'PARTIAL_RELEASE') GROUP BY 1
+    """).fetchall():  # fmt: skip
+        groups = {_group(n) for n in names}
+        for n in names:
+            releases[clean(n)].append((on, groups))
+    out: list[_Row] = []
+    seen: dict[str, Recorded] = {}
+    for uid, filed, kind, ref, amount, creditors, owed in rows:
+        debtors = tuple((clean(n), bool(org)) for n, org in owed or ())
+        if not creditors or not debtors:
+            continue
+        groups = {_group(c) for c in creditors}
+        m = _BOOK_PAGE.match(ref or "")
+        for raw in creditors:
+            if _flat(clean(raw)) in {_flat(n) for n, _ in debtors}:
+                continue
+            g = _group(raw)
+            released = any(g in gs and (filed is None or on is None or on >= filed)
+                           for n, _ in debtors for on, gs in releases.get(n, ()))  # fmt: skip
+            out.append(_Row(uid, filed, amount or None, Decimal(0), False, False,
+                            "RECORDED JUDGMENT", raw, debtors, len(groups) > 1))  # fmt: skip
+            seen[uid] = Recorded(f"{m[1]}/{m[2]}" if m else "", kind or "not printed",
+                                 seen[uid].release_seen or released if uid in seen
+                                 else released)  # fmt: skip
+    return out, seen
 
 
 # Second parts of source ids that name a statewide or federal court, not a county.
@@ -321,6 +405,7 @@ class Found:
     judgment: _Judgment
     prints_endings: bool
     also_in: tuple[str, ...] = ()
+    recorded: Recorded | None = None  # from a recorder's judgment index, not a court
 
     @property
     def status(self) -> str:
@@ -335,6 +420,8 @@ class Found:
 
     @property
     def dockets(self) -> list[str]:
+        if self.recorded and self.recorded.book_page:
+            return [self.recorded.book_page]
         return sorted({_docket(r.case) for r in self.judgment.rows})
 
 
@@ -346,12 +433,17 @@ def judgments(
     out: list[Found] = []
     for src in sources:
         have = tables.get(src, set())
-        if "judgment" not in have:
+        recorded: dict[str, Recorded] = {}
+        if "judgment" in have:
+            holders = "claim_holder" in have
+            rows = _claims(con, read, src) if holders else _plaintiff_claims(con, read, src)
+            prints_endings = _prints_satisfactions(con, read, src)
+        elif {"judgment_lien_filing", "instrument_party", "party"} <= have:
+            rows, recorded = _recorded_claims(con, read, src)
+            holders, prints_endings = False, False
+        else:
             continue
         county = COUNTIES.get(_county_key(src), County(src, "", False))
-        holders = "claim_holder" in have
-        rows = _claims(con, read, src) if holders else _plaintiff_claims(con, read, src)
-        prints_endings = _prints_satisfactions(con, read, src)
         dockets = _dockets(r.case for r in rows)
         state, place_ = place(src)
         # Each printed name read once; rows grouped by the bank it names (a trustee apart).
@@ -370,8 +462,9 @@ def judgments(
             for j in _same_debt(mine):
                 own = Counter(creditor_name(r.creditor) for r in j.rows)
                 printed = sorted(own, key=lambda n: (-own[n], n))[0]
-                out.append(Found(bank, src, state, place_, printed, not holders, j,
-                                 prints_endings))  # fmt: skip
+                rec = recorded.get(j.rows[0].case)
+                out.append(Found(bank, src, state, place_, printed, not holders and not rec, j,
+                                 prints_endings, recorded=rec))  # fmt: skip
     return _across_sources(out)
 
 
@@ -446,7 +539,9 @@ def pools(
             "years_old": round((today - j.entered).days / 365.25, 1) if j.entered else None,
             "amount": j.amount, "left": j.left if f.status != "ended" else None,
             "holder_printed": f.holder,
-            "holder": "plaintiff as filed" if f.plaintiff_only else "holder on record",
+            "holder": _holder(f),
+            "kind": f.recorded.kind if f.recorded else "money",
+            "release_same_parties": bool(f.recorded and f.recorded.release_seen),
             "against_company": j.company, "foreclosure": j.foreclosure, "assigned": j.assigned,
             "debtors": "; ".join(sorted(j.debtors)),
             "also_in": "; ".join(f.also_in),
@@ -465,8 +560,16 @@ def pools(
             n = sum(f.plaintiff_only for f in open_ + cant)
             notes.append(f"{n} from courts that record only the plaintiff: "
                          "an assignment the court was not told of does not show")  # fmt: skip
-        if cant:
-            notes.append(f"{len(cant)} in courts that print no satisfactions: may be paid")
+        if rec := [f for f in cant if f.recorded]:
+            notes.append(f"{len(rec)} from a recorder's judgment index: no release is linked to "
+                         "a judgment there, no amount is printed, and the kind is often not "
+                         "printed; can't tell if open")  # fmt: skip
+        seen = sum(bool(f.recorded and f.recorded.release_seen) for f in cant)
+        if seen:
+            notes.append(f"{seen} have a later release between the same parties recorded: may "
+                         "be paid (or a deed of trust released)")  # fmt: skip
+        if court_cant := len(cant) - len(rec):
+            notes.append(f"{court_cant} in courts that print no satisfactions: may be paid")
         if shared := sum(f.status == "with_others" for f in fs):
             notes.append(f"{shared} name another creditor beside it (held with others, or passed "
                          "on): not counted as open")  # fmt: skip
@@ -481,6 +584,8 @@ def pools(
             "open_on_record": len(open_), "open_left": _sum(f.judgment.left for f in open_),
             "open_no_amount": sum(f.judgment.amount is None for f in open_),
             "cant_tell": len(cant), "cant_tell_left": _sum(f.judgment.left for f in cant),
+            "cant_tell_recorded": sum(bool(f.recorded) for f in cant),
+            "cant_tell_release_seen": seen,
             "with_others": sum(f.status == "with_others" for f in fs),
             "unclear": sum(f.status == "unclear" for f in fs),
             "ended": sum(f.status == "ended" for f in fs),
@@ -496,6 +601,12 @@ def pools(
                             -(r["open_left"] or 0), str(r["bank_key"])))  # fmt: skip
     rows.sort(key=lambda r: (r["bank"], r["status"], r["state"], r["county"], str(r["entered"])))
     return out, rows
+
+
+def _holder(f: Found) -> str:
+    if f.recorded:
+        return "creditor as recorded"
+    return "plaintiff as filed" if f.plaintiff_only else "holder on record"
 
 
 def _sum(values: Iterable[Decimal | None]) -> Decimal | None:

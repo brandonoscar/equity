@@ -45,8 +45,11 @@ debtors):
   debtor or an amount count as one judgment, and so does the same exact amount on two dockets.
 - **Status.**
   - `open_on_record`: the record shows no satisfaction or vacatur.
-  - `cant_tell`: the court prints no satisfactions at all (Harris County JP is one), so the
-    judgment may already be paid. It is never counted as open.
+  - `cant_tell`: the court prints no satisfactions at all (Harris County JP is one), or the
+    judgment comes from a recorder index (below), so it may already be paid. It is never
+    counted as open.
+  - `with_others`: another creditor is named on the same judgment (held jointly, or passed
+    on). It is not counted as open, and it counts in each bank's line that is named.
   - `unclear` and `ended`: as `equity.creditor_contacts` reads them.
   - `pool_if_unpaid` marks a bank that would reach the minimum if its `cant_tell` judgments
     were unpaid.
@@ -55,12 +58,35 @@ debtors):
 - **Held already.** `--exclude` takes a private CSV with the columns `state,county,docket` for
   judgments the buyer already holds. Those are left out and counted in `held_already`. A cell
   can list several dockets separated by `/`. A docket matches however it is printed: spacing,
-  dashes, leading zeros and a trailing type suffix such as `-NT` don't matter.
+  dashes, leading zeros and a trailing type suffix such as `-NT` don't matter, and a New York
+  index number's year may be printed in two or four digits. A recorder-index judgment matches
+  by the book/page it is recorded at (`12/345`).
+- **One debt in two sources** of one state (same bank, same exact amount, a shared debtor) is
+  counted once; `also_in` names the other source.
+- **Trusts suing by a bank as trustee** get their own line (`trust:`): the trust holds the
+  judgment, not the bank.
+
+## Recorder indexes (West Virginia)
+
+West Virginia's county clerks list judgments as recorded documents: `judgment_lien_filing`
+with the instrument, its parties and the book/page. `pools` reads a source that has
+`judgment_lien_filing`, `instrument_party` and `party` (and `instrument` if present):
+
+- Taken: entries whose kind (`judgment_class`, `config/judgment_classes.yaml`) is a state or
+  federal money judgment, a judgment lien, or `unclear` (the entry does not say). Tax liens,
+  other liens and criminal-case judgments are left out. `kind` shows which.
+- The holder is the creditor as recorded (`holder` says so). An assignment recorded as a
+  separate document is not linked.
+- No release is linked to its judgment and almost no amount is printed, so every one is
+  `cant_tell` with no amount. `cant_tell_recorded` counts them.
+- A release recorded after the judgment between a debtor and a name of the same creditor is
+  counted in `cant_tell_release_seen` (`release_same_parties` per judgment). It may be the
+  judgment's release, or a deed of trust's: it is never read as paid.
+- The same judgment recorded twice in one county counts twice: nothing links the two entries.
 
 ## What it does not cover
 
-- **Recorder indexes.** In these sources, judgments are recorded documents (`instrument`)
-  rather than court rows. They are not read yet. This includes West Virginia's county indexes
-  and most of New York, Florida and Ohio.
+- **Other recorder indexes** (most of New York, Florida and Ohio) record judgments as plain
+  instruments without `judgment_lien_filing` rows. They are not read yet.
 - **Courts with no endings printed** give `cant_tell`, never `open`.
 - **Old names of banks under $10B** are not joined.
