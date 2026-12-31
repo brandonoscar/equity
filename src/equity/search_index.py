@@ -58,6 +58,7 @@ import duckdb
 import yaml
 
 from equity import bankruptcy_facts, chain_of_title, docket_events, parcel_context
+from equity.matching import parcel_crosswalk
 from equity.matching.resolve import DEBT_KINDS, STOP
 from equity.matching.review import WORDS
 
@@ -2514,6 +2515,7 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
                 continue
             sort_table(con, table, keys[table], _sort_work(con))
         return
+    parcel_crosswalk.apply_to_index(con)  # documents printed another way than the roll
     for table, key in SORT_KEYS:
         sort_table(con, table, key, _sort_work(con))
     # word_sounds keeps its primary key (INSERT OR IGNORE relies on it).

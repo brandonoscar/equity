@@ -67,6 +67,38 @@ The rule adds 1,985 auto matches and removes none. 1,984 of those 1,985 parcels 
 matched through the delinquent tax bills. So the rule ties a second debt, the tax-sale bill,
 to parcels we already had, and adds one new parcel.
 
+## Accepted: Dauphin County PA recorder index
+
+`pa.dauphin.recorder_index` prints five groups (`NN-NNN-NNN-000-0000`); the county roll prints
+the first three. Rule: drop a last `-000-0000`, and leave every other ending as printed (it may
+be a unit inside the parcel).
+
+| Measured on the full stored index | Count |
+|---|---:|
+| Parcel numbers printed | 82,057 |
+| Join the roll as printed | 0 |
+| Join with the rule | 80,622 |
+| Different printed numbers landing on one roll number | 0 |
+| Document and parcel links that join (of 323,460) | 320,856 |
+| Of those, a borrower or buyer with exactly today's owner's name | 153,549 (48%) |
+| Same, random pairs | 2 of 114,393 |
+
+Papers go back to December 2016, so many name an earlier owner; that is why 48% is not higher.
+
+```bash
+uv run python -m equity.matching.parcel_crosswalk check --lake data/lake --source pa.dauphin.recorder_index --owners pa.dauphin.parcels --county 42043 --roles borrower grantee --steps '[{"replace": {"pattern": "^(\\d{2}-\\d{3}-\\d{3})-000-0000$", "with": "\\1"}}]'
+```
+
+These are mortgages, deeds and releases, not a debt list, so the rule is marked `index: true`:
+the **search index** applies it (`apply_to_index`, run by `search_index compact`), which is where
+the packet, the title report and `--parcel` read recorded documents. The roll's number takes the
+printed one's place there, because one deed on two numbers would read as two parcels sold.
+`instrument_parcels.method` ends in `parcel_id_rule` on those rows. The lake keeps the printed
+number. After taking the rule out, index the source again (`build --only
+pa.dauphin.recorder_index --force`).
+
+The weekly match does not read this recorder index, so the rule adds nothing to it yet.
+
 ## Lines for the owner (`src/equity/matching/resolve.py`, cross-linking session)
 
 1. In `connect()`, replace the `d_lot` view with the crosswalk's, which is the same view plus

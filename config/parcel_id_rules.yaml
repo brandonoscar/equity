@@ -9,6 +9,10 @@
 # share a debtor name with the owner, or a street address with the situs, far more often than
 # random pairs). `checked` is that check's result on the stored data.
 #
+# `index: true` also ties the source's documents to the roll in the search index
+# (parcel_crosswalk.apply_to_index, run by `search_index compact`). There the roll's number
+# stands in the printed one's place, only where it is on the roll; the lake keeps the printed one.
+#
 # Steps: drop_left N, drop_right N, keep_alnum, strip_zeros, pad_left N, upper,
 # replace {pattern, with}, insert {at, text}.
 rules:
@@ -28,3 +32,21 @@ rules:
       agree_by_rule: 1826 of 1985 (street address equals the situs)
       agree_as_printed_other_list: 1825 of 1984 (ky.jefferson.delinquent_tax_bills, no rule)
       agree_random: 0 of 3569
+
+  - county: "42043"  # Dauphin County PA
+    sources: [pa.dauphin.recorder_index]
+    index: true
+    steps:
+      - {replace: {pattern: '^(\d{2}-\d{3}-\d{3})-000-0000$', with: '\1'}}
+    why: >-
+      The recorder prints 17 digits in five groups (NN-NNN-NNN-000-0000); the county roll prints
+      the first three groups. The last two are zeros on nearly every document. The few numbers
+      with another ending may be a unit inside the parcel, so they are left as printed.
+    checked:
+      on: 2026-12-31
+      printed_numbers: 82057
+      joined_as_printed: 0
+      joined_by_rule: 80622
+      roll_numbers_from_two_printed: 0
+      agree_by_rule: 153549 of 320856 (a borrower or buyer has exactly today's owner's name)
+      agree_random: 2 of 114393

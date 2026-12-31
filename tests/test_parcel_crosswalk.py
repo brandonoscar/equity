@@ -405,3 +405,103 @@ def test_python_and_sql_agree_outside_ascii(a: str, b: str) -> None:
         f"SELECT {pc._sql_ambiguous('k', pc._sql_alnum('n'), pc._sql_layout('n'))} AS x FROM t"
     ).fetchall()
     assert any(r[0] for r in sql_amb) is not pc.printed_alike(a, b)
+
+
+# --- in the search index ------------------------------------------------------------------------
+
+DAUPHIN = next(r for r in pc.load_rules() if r["county"] == "42043")
+REC = "pa.dauphin.recorder_index"
+
+
+def _index(rows: list[tuple[str, str, str]], roll: list[str]) -> duckdb.DuckDBPyConnection:
+    con = duckdb.connect()
+    con.execute("CREATE TABLE instrument_parcels (source_id VARCHAR, instrument_uid VARCHAR, "
+                "parcel_uid VARCHAR, method VARCHAR)")  # fmt: skip
+    con.execute("CREATE TABLE parcels (source_id VARCHAR, parcel_uid VARCHAR)")
+    for source, uid, parcel in rows:
+        con.execute("INSERT INTO instrument_parcels VALUES (?, ?, ?, 'index_parcel_id')",
+                    [source, uid, parcel])  # fmt: skip
+    for parcel in roll:
+        con.execute("INSERT INTO parcels VALUES ('pa.dauphin.parcels', ?)", [parcel])
+    return con
+
+
+def _lots(con: duckdb.DuckDBPyConnection) -> list[tuple[str, str]]:
+    return con.execute(
+        "SELECT instrument_uid, parcel_uid FROM instrument_parcels ORDER BY ALL"
+    ).fetchall()
+
+
+def test_dauphin_documents_get_the_rolls_number_and_nothing_else_moves() -> None:
+    con = _index(
+        [
+            (REC, "a-joins", "42043-90-040-061-000-0000"),
+            (REC, "b-unit", "42043-90-040-061-000-0007"),  # may be a unit inside the parcel
+            (REC, "c-unit", "42043-90-040-061-C02-0000"),
+            (REC, "d-not-on-roll", "42043-90-040-999-000-0000"),
+            (REC, "e-names-both", "42043-90-040-061"),
+            (REC, "e-names-both", "42043-90-040-061-000-0000"),
+            (REC, "f-on-roll", "42043-90-040-062-000-0000"),  # the roll prints this one too
+            (REC, "g-other-county", "42041-90-040-061-000-0000"),
+            ("pa.dauphin.sheriff_sales", "h-other-list", "42043-90-040-061-000-0000"),
+        ],
+        ["42043-90-040-061", "42043-90-040-062", "42043-90-040-062-000-0000", "42041-90-040-061"],
+    )
+    before = _lots(con)
+    assert pc.apply_to_index(con) == 1
+    after = _lots(con)
+    assert [r for r in after if r not in before] == [("a-joins", "42043-90-040-061")]
+    assert len(after) == len(before)  # moved, never doubled
+    assert con.execute("SELECT method FROM instrument_parcels WHERE instrument_uid = 'a-joins'"
+                       ).fetchall() == [("index_parcel_id:parcel_id_rule",)]  # fmt: skip
+    assert pc.apply_to_index(con) == 0
+
+
+def test_the_index_takes_only_rules_marked_for_it_and_no_doubtful_number() -> None:
+    rows = [(REC, "a", "42043-1-23"), (REC, "b", "42043-12-3")]
+    rule = {"county": "42043", "sources": [REC], "steps": [{"keep_alnum": True}]}
+    con = _index(rows, ["42043-123"])
+    assert pc.apply_to_index(con, [rule]) == 0  # not marked
+    assert pc.apply_to_index(con, [{**rule, "index": True}]) == 0  # 1-23 and 12-3: either one
+    con = _index(rows[:1], ["42043-123"])
+    assert pc.apply_to_index(con, [{**rule, "index": True}]) == 1
+
+
+def test_only_dauphin_is_applied_in_the_index() -> None:
+    assert [r["county"] for r in pc.load_rules() if r.get("index")] == ["42043"]
+
+
+def test_index_must_be_true_or_false(tmp_path: Path) -> None:
+    bad = tmp_path / "rules.yaml"
+    bad.write_text("rules: [{county: '42043', sources: [x], steps: [{drop_left: 1}], index: 1}]")
+    with pytest.raises(ValueError, match="true or false"):
+        pc.load_rules(bad)
+
+
+def test_a_dauphin_mortgage_shows_on_its_parcel_after_the_index_is_built(tmp_path: Path) -> None:
+    from equity import search_index
+    from tests.e2e.world import write_sources
+
+    write_sources(tmp_path / "lake", {
+        "pa.dauphin.parcels": {
+            "party": [{"party_id": "o1", "raw_name": "TESTOWNER ALPHA"}],
+            "owner_snapshot": [{"party_id": "o1", "parcel_uid": "42043-90-040-061"}],
+            "parcel": [{"parcel_uid": "42043-90-040-061", "jurisdiction": "42043"}]},
+        REC: {
+            "instrument": [{"instrument_uid": "m1", "doc_type": "MORTGAGE",
+                            "recorded_on": "2020-01-02", "principal_amount": 50000}],
+            "instrument_parcel": [{"instrument_uid": "m1",
+                                   "parcel_uid": "42043-90-040-061-000-0000"}]},
+    })  # fmt: skip
+    con = search_index.connect(tmp_path / "i.duckdb")
+    source = search_index.FileSource(tmp_path / "lake")
+    found = ("SELECT count(*) FROM instrument_parcels x JOIN owners o USING (parcel_uid) "
+             "WHERE x.instrument_uid = 'm1'")  # fmt: skip
+    search_index.build(con, source, log=lambda _m: None)
+    assert con.execute(found).fetchall() == [(0,)]  # as the recorder prints it
+    search_index.compact(con)
+    assert con.execute(found).fetchall() == [(1,)]
+    # a reload brings the printed number back, and the next compact ties it again
+    search_index.build(con, source, force=True, log=lambda _m: None)
+    search_index.compact(con)
+    assert con.execute(found).fetchall() == [(1,)]

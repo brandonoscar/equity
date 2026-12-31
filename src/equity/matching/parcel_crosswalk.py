@@ -52,6 +52,10 @@ CONFIRM_SHARE = 0.5
 CONFIRM_OVER_RANDOM = 5.0
 MIN_CONFIRM_PAIRS = 30
 
+# The parties `check` compares with the parcel's owner. A recorder's documents name others
+# (a mortgage's borrower, a deed's grantee): pass them with --roles.
+DEBT_ROLES = ("debtor", "other", "owner")
+
 Step = Mapping[str, Any]
 STEP_KINDS = ("drop_left", "drop_right", "keep_alnum", "strip_zeros", "pad_left", "upper",
               "replace", "insert")  # fmt: skip
@@ -178,6 +182,8 @@ def load_rules(path: Path = RULES) -> list[dict[str, Any]]:
             raise ValueError(f"a rule names its debt sources and its steps: {rule}")
         for step in steps:
             _check_step(step)
+        if not isinstance(rule.get("index", False), bool):
+            raise ValueError(f"index is true or false: {rule}")
     return rules
 
 
@@ -216,6 +222,58 @@ def d_lot_sql(rules: Iterable[Mapping[str, Any]] | None = None, *, roll: str = "
             f"AND (rw = printed OR printed NOT IN (SELECT parcel_uid FROM {roll}))"
         )
     return "CREATE OR REPLACE TEMP VIEW d_lot AS " + " UNION ".join(parts)
+
+
+INDEX_METHOD = "parcel_id_rule"  # ends instrument_parcels.method where a rule wrote the number
+
+
+def apply_to_index(
+    con: duckdb.DuckDBPyConnection, rules: Iterable[Mapping[str, Any]] | None = None
+) -> int:
+    """In the search index, put the roll's parcel number on the documents of each rule marked
+    `index: true`, so a mortgage printed 05-040-061-000-0000 is found on parcel 05-040-061.
+    Returns the rows changed; a second run changes none.
+
+    The number is replaced, not added: a deed on two numbers would read as two parcels sold.
+    It is left as printed when it is itself on the roll, when its rewrite is not, when two
+    printed numbers that printed_alike tells apart reach that rewrite, and when the document
+    already names it. `method` says which rows a rule wrote; the lake is never touched, and
+    indexing the source again brings the printed numbers back."""
+    rules = load_rules() if rules is None else list(rules)
+    changed = 0
+    for rule in rules:
+        if not rule.get("index"):
+            continue
+        fips = rule["county"]
+        sources = ", ".join(_lit(s) for s in rule["sources"])
+        county = f"starts_with(parcel_uid, {_lit(fips + '-')})"
+        number = f"substr(printed, {len(fips) + 2})"
+        con.execute(f"""
+            CREATE OR REPLACE TEMP TABLE _renumber AS
+            WITH lot AS (
+                SELECT DISTINCT parcel_uid AS printed FROM instrument_parcels
+                WHERE source_id IN ({sources}) AND {county}
+            ), rw AS (
+                SELECT printed, {_lit(fips + "-")} || {sql_rewrite(number, rule["steps"])} AS rw,
+                       {_sql_alnum(number)} AS a, {_sql_layout(number)} AS g
+                FROM lot
+                WHERE printed NOT IN (SELECT parcel_uid FROM parcels WHERE {county})
+            )
+            SELECT printed, rw FROM (
+                SELECT printed, rw, {_sql_ambiguous("rw", "a", "g")} AS ambiguous FROM rw)
+            WHERE NOT ambiguous AND rw <> printed
+              AND rw IN (SELECT parcel_uid FROM parcels WHERE {county})""")  # noqa: S608 - repo config
+        row = con.execute(f"""
+            UPDATE instrument_parcels AS x
+            SET parcel_uid = m.rw, method = concat_ws(':', x.method, {_lit(INDEX_METHOD)})
+            FROM _renumber m
+            WHERE x.parcel_uid = m.printed AND x.source_id IN ({sources})
+              AND NOT EXISTS (SELECT 1 FROM instrument_parcels y WHERE y.source_id = x.source_id
+                              AND y.instrument_uid = x.instrument_uid
+                              AND y.parcel_uid = m.rw)""").fetchone()  # noqa: S608 - repo config
+        con.execute("DROP TABLE _renumber")
+        changed += int(row[0]) if row else 0
+    return changed
 
 
 # --- measuring on the lake --------------------------------------------------------------------
@@ -292,6 +350,7 @@ def check(
     owner_sources: Sequence[str],
     fips: str,
     steps: Sequence[Step],
+    roles: Sequence[str] = DEBT_ROLES,
 ) -> dict[str, Any]:
     """Whether one rule is one-to-one and confirmed (see the module docstring)."""
     lots = _read(lake, [source], "instrument_parcel")
@@ -336,15 +395,19 @@ def check(
         "printed_on_two_roll_numbers": int(two_parcels),
         "one_to_one": many == 0 and two_parcels == 0,
     }
-    out.update(_confirm(con, lake, source, owner_sources))
+    out.update(_confirm(con, lake, source, owner_sources, roles))
     out["accepted"] = bool(out["one_to_one"] and out.get("confirmed"))
     return out
 
 
 def _confirm(
-    con: duckdb.DuckDBPyConnection, lake: Path, source: str, owner_sources: Sequence[str]
+    con: duckdb.DuckDBPyConnection,
+    lake: Path,
+    source: str,
+    owner_sources: Sequence[str],
+    roles: Sequence[str] = DEBT_ROLES,
 ) -> dict[str, Any]:
-    """Share of joined pairs whose debtor shares a name with the parcel's owner or a street
+    """Share of joined pairs whose debtor (a party in one of `roles`) shares a name with the parcel's owner or a street
     address (house number and street, city and ZIP aside: lists fill those differently) with
     its situs: for pairs joined by the rule, pairs joined as printed (in this list, or in
     the county's other lists if none) and random pairs."""
@@ -362,7 +425,7 @@ def _confirm(
                {"nullif(split_part(a.norm_key, '|', 1), '')" if d_addr else "NULL"} AS ak
         FROM {d_ip} ip JOIN {d_party} p USING (party_id)
         {f"LEFT JOIN {d_addr} a USING (address_id)" if d_addr else ""}
-        WHERE ip.role IN ('debtor', 'other', 'owner')""")  # noqa: S608 - lake paths, repo config
+        WHERE ip.role IN ({", ".join(_lit(r) for r in roles)})""")  # noqa: S608 - lake paths, repo config
     owner_names = ""
     if o_party and o_snap:
         owner_names = f"""UNION SELECT DISTINCT s.parcel_uid,
@@ -481,6 +544,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--owners", nargs="*")
     parser.add_argument("--county", help="5-digit FIPS code")
     parser.add_argument("--steps", help="check: the rule's steps as JSON")
+    parser.add_argument("--roles", nargs="*", default=list(DEBT_ROLES),
+                        help="check: the document's parties to compare with the owner")  # fmt: skip
     args = parser.parse_args(argv)
     con = duckdb.connect()
     if args.action == "rates":
@@ -510,7 +575,15 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     print(
         json.dumps(
-            check(con, args.lake, args.source, args.owners, args.county, json.loads(args.steps)),
+            check(
+                con,
+                args.lake,
+                args.source,
+                args.owners,
+                args.county,
+                json.loads(args.steps),
+                args.roles,
+            ),
             indent=1,
         )
     )
