@@ -396,7 +396,7 @@ def build(
 def build_reread(source_id: str, first: int | None = None) -> None:
     """Read the newest finished days a second time, when a refresh asked for it (equity.extend),
     into the folder beside the lake that its `finish` compares with the stored parts. `first`:
-    only so many of them (the first one had the most documents)."""
+    only so many of them (the first one has documents)."""
     from equity.extend import reread_folder
 
     aside = reread_folder(LAKE, source_id)
@@ -941,7 +941,7 @@ def main(argv: list[str]) -> int:
         LAKE.mkdir(parents=True, exist_ok=True)
         began(LAKE, args.source_id).touch()
         try:
-            build_reread(args.source_id, 1)  # one busy day: does the site still answer with it?
+            build_reread(args.source_id, 1)  # one day: does the site still answer with it?
             try:
                 print(json.dumps(build(args.source_id), indent=2, sort_keys=True))
             except PartitionsLeft:  # the site answers, only not for some days

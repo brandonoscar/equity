@@ -14,7 +14,7 @@ import pytest
 from equity import extend, lake, refresh, source_dates
 from equity.lake_sync import Store, pull_state, push
 
-from .test_extend import FIRST, RULE, SRC, County, day
+from .test_extend import FIRST, RULE, SRC, County, Site, day
 from .test_extend import county as county
 from .test_lake_sync import make_store
 
@@ -160,3 +160,58 @@ def test_what_was_staged_for_a_deleted_copy_is_dropped(
     refresh.finish(SRC, where, at, RULE)
     push(store, where, mirror=True, only=ONLY)
     assert {k: county.bucket.objects.get(k) for k in was} == was
+
+
+# 3. One day must not keep the others out ----------------------------------------------------------
+
+
+def test_a_day_that_ends_every_run_is_asked_for_last(
+    county: County, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A refusal for one day stops a build. It cost the source every day after it, for good."""
+    fetch = Site.fetch
+
+    def refusing(self: Site, request: Any) -> Any:
+        if request.params["day"] == day(10):
+            raise RuntimeError("HTTP 403 for the page")
+        return fetch(self, request)
+
+    monkeypatch.setattr(Site, "fetch", refusing)
+    county.clerk.record(*range(10, 15))
+    assert county.run(date(2026, 1, 16)) is None
+    assert county.run(date(2026, 1, 17)) is not None
+    assert county.plan() == [day(n) for n in (*range(10), *range(11, 16))]
+    left = county.state()["_refreshed.json"]
+    assert left["left"] == left["tried"] == [{"day": day(10)}]
+    monkeypatch.setattr(Site, "fetch", fetch)
+    assert county.run(date(2026, 1, 18)) is not None
+    assert county.plan()[-2:] == [day(16), day(10)]
+    assert "left" not in county.state()["_refreshed.json"]
+
+
+def test_old_days_without_a_document_are_believed_where_the_site_still_answers(
+    county: County, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Days two weeks old are no index that is behind; an old list still read shows that the
+    page works. A page that shows nothing at all is not believed."""
+    monkeypatch.setattr(extend, "EXPECTED", 1)
+    assert county.run(date(2026, 1, 13)) is None
+    assert county.state()["_refresh_failed.json"]["reason"] == "empty"
+    docs, county.clerk.docs = county.clerk.docs, {}
+    assert county.run(date(2026, 2, 10)) is None
+    assert county.state()["_refresh_failed.json"]["reason"] == "empty"
+    county.clerk.docs = docs
+    assert county.run(date(2026, 2, 10)) is not None
+    assert county.plan() == [day(n) for n in range(20)]
+
+
+def test_a_sunday_is_compared_with_sundays(tmp_path: Path) -> None:
+    (tmp_path / "_parts").mkdir()
+    for n in range(28):
+        weekend = date.fromisoformat(day(n)).weekday() >= 5
+        counts = {} if weekend else {"instrument": 30, "party": 90, "source_record": 30}
+        (tmp_path / "_parts" / f"{n:05d}.json").write_text(json.dumps({"counts": counts}))
+    plan = [{"day": day(n)} for n in range(28)]
+    by_day = {date.fromisoformat(day(n)).weekday(): {"day": day(n)} for n in range(28, 35)}
+    assert extend._expected(tmp_path, plan, [by_day[5], by_day[6]]) == 0
+    assert extend._expected(tmp_path, plan, [by_day[4], by_day[6]]) == 30  # documents, not rows
