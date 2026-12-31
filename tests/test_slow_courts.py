@@ -78,9 +78,7 @@ def test_a_slow_court_gains_days_on_every_run_and_never_starts_over(
     asked: list[str] = []
     had = county.plan()
     for _ in range(9):
-        known, *new = scheduled_run(county, monkeypatch, capsys, now, ADD_DAYS, days=5)
-        assert known in had  # one finished day first: does the court still answer with it?
-        asked += new
+        asked += scheduled_run(county, monkeypatch, capsys, now, ADD_DAYS, days=4)
         plan = county.plan()
         assert plan[: len(had)] == had and len(plan) == len(had) + 4
         assert {k: v for k, v in county.data().items() if k in finished} == finished
@@ -180,3 +178,17 @@ def test_a_court_with_more_days_than_one_run_may_add_is_due_again_the_next_day(
         assert scheduled_run(county, monkeypatch, capsys, now, ADD_DAYS, days=99)
         assert len(county.plan()) == 10 + run * (ADD_DAYS.max_new or 0)
         now += timedelta(days=1)
+
+
+def test_a_slow_court_gets_past_weeks_without_a_filing(
+    county: County, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Three days a run, and four empty weeks to pass: a run that sees only empty days cannot tell
+    a closed court from a broken page, and must not ask for the same days for good."""
+    county.clerk.record(*range(38, 120))
+    now = datetime(2026, 4, 20, 1, tzinfo=UTC)
+    for _ in range(60):
+        scheduled_run(county, monkeypatch, capsys, now, ADD_DAYS, days=3)
+        now += timedelta(hours=24)
+    assert county.plan()[:41] == [day(n) for n in range(41)]
+    assert len(county.documents()) == len(set(county.documents()))
