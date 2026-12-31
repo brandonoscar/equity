@@ -85,6 +85,13 @@ In use the second kind counts 3,883 loans up to 2024 and 847 later; at the same 
 That takes a refinance to go wrong as often as a purchase. It leaves out a purchase whose own deed spells
 the buyer in another way, which the test cannot hold.
 
+**Against another hand trace.** 25 Westchester properties were drawn at random and their papers read by
+hand for pull request 458, without seeing any link. Of the 19 open loans placed on those properties, the
+same-day rule ties 2 to them and this rule 8 more; 9 stay "can't tell" (two or more parcels fit 3, no
+known owner 4, a deed with no known parcel 2). All 17 loans of the trace that this rule ties agree with it:
+9 on the property, 8 on other land. The trace went by owner, town and date too, so it is a second reading
+of the same papers, not a second source.
+
 What the checks do not show:
 
 - 150 of 150 still allows about 2 wrong in 100.
@@ -230,6 +237,9 @@ nine left are owed to a public body, so three may be for sale.
 
 - **A company's name is read without the clerk's closing word** (DBA, AKA) and a legal form counts
   against a match only when both sides print one and they differ.
+- **Six of the nine rest on a name with one distinctive word**, by `equity.matching.org_conflict` (pull
+  request 390), among them all three that may be for sale. Many companies share such a name: look the
+  company up in the state's register before acting on one.
 - **Which loan a payoff ends is not printed.** Each payoff ends one earlier loan of that lender; where
   loans are left, the largest that can still be open count as ahead.
 - **A separate agent counted every step again, twice.** Its last count has the same 18
