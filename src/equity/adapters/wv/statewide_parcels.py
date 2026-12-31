@@ -3,6 +3,10 @@
 Source: WV GIS Technical Center, built annually from county assessor GIS + the State Tax
 Department's IAS. Free (SB 588, 2017). Robots: no restrictions (checked 2026-11-15). One fetch
 pulls a whole county, ordered by ID, so normalize() sees every row for a parcel together.
+
+A row prints the property's address twice: as the assessor has it (Physical*, a house number on
+about four rows in ten) and as the state's 911 address list has it (SAMS*). situs_row() says which
+one is kept.
 """
 
 from __future__ import annotations
@@ -28,13 +32,19 @@ FIELDS: tuple[str, ...] = (
     "Suffix", "Cards", "TaxYear", "TaxClass", "DeedBook", "DeedPage",
     "Owner1", "Owner2", "CareOf", "OwnerAddress1", "OwnerAddress2", "OwnerAddress3",
     "OwnerCity", "OwnerStateCode", "OwnerZipCode",
+    "PhysicalNumber", "PhysicalDirection", "PhysicalStreet", "PhysicalSuffix", "PhysicalSuffix2",
+    "PhysicalCity", "PhysicalZip", "SAMSAddress", "SAMSCity", "SAMSZip",
     "LandAppraisal", "BuildingAppraisal", "TotalAppraisal",
 )  # fmt: skip
 # Fields replaced with pseudonyms when recording fixtures for this public repo.
 PII_FIELDS: tuple[str, ...] = (
     "Owner1", "Owner2", "CareOf", "OwnerAddress1", "OwnerAddress2", "OwnerAddress3",
+    "PhysicalStreet", "SAMSAddress",
 )  # fmt: skip
+ASSESSOR_LINE = ("PhysicalNumber", "PhysicalDirection", "PhysicalStreet", "PhysicalSuffix",
+                 "PhysicalSuffix2")  # fmt: skip
 _ZIP = re.compile(r"^\s*(\d{5})")
+_NUMBERED = re.compile(r"[1-9]\d*[A-Z]? (?!MILE\b)")  # '5 MILE RD' is a road, not a house
 VALUE_FIELDS = ("LandAppraisal", "BuildingAppraisal", "TotalAppraisal")
 
 
@@ -68,19 +78,58 @@ def choose_row(rows: list[Mapping[str, Any]]) -> Mapping[str, Any]:
     return min(rows, key=lambda a: (0 if (a.get("Cards") or 0) > 0 else 1, int(a["ID"])))
 
 
+def _zip5(value: Any) -> str | None:
+    m = _ZIP.match(str(value or ""))
+    return None if m is None or m.group(1) == "00000" else m.group(1)
+
+
+def _is_city_line(line: str, city: str | None, state: str | None, zip5: str | None) -> bool:
+    """Whether an owner address line only prints again the city, state and ZIP that have columns
+    of their own ('MORGANTOWN WV 26505-1234')."""
+    town, words = clean(city or "").split(), clean(line).split()
+    if not town or words[: len(town)] != town:
+        return False
+    rest = words[len(town) :]
+    if rest and rest[0] == clean(state or ""):
+        rest = rest[1:]
+    if rest and rest[0] == zip5:
+        rest = rest[1:]
+        if rest and re.fullmatch(r"\d{4}", rest[0]):
+            rest = rest[1:]
+    return not rest
+
+
 def address_row(a: Mapping[str, Any]) -> dict[str, Any] | None:
-    parts = [_text(a.get(k)) for k in ("OwnerAddress1", "OwnerAddress2", "OwnerAddress3")]
-    street = " ".join(p for p in parts if p) or None
-    zip_match = _ZIP.match(str(a.get("OwnerZipCode") or ""))
-    zip5 = zip_match.group(1) if zip_match else None
-    return normalized_address(
-        street, _text(a.get("OwnerCity")), _text(a.get("OwnerStateCode")), zip5
-    )
+    """The owner's mailing address. The last address line is the city line on most rows."""
+    city, state = _text(a.get("OwnerCity")), _text(a.get("OwnerStateCode"))
+    zip5 = _zip5(a.get("OwnerZipCode"))
+    lines = [_text(a.get(k)) for k in ("OwnerAddress1", "OwnerAddress2", "OwnerAddress3")]
+    street = " ".join(x for x in lines if x and not _is_city_line(x, city, state, zip5)) or None
+    return normalized_address(street, city, state, zip5)
+
+
+def situs_row(a: Mapping[str, Any]) -> dict[str, Any] | None:
+    """The property's own address: the assessor's when it has a house number, else the 911
+    address of the same row when that has one, else the road the assessor names. The city and ZIP
+    the assessor left out come from the 911 address only when both name one house number."""
+    parts = [_text(a.get(k)) for k in ASSESSOR_LINE]
+    if parts[0] == "0":
+        parts[0] = None
+    line = clean(" ".join(p for p in parts if p))
+    city, zip5 = _text(a.get("PhysicalCity")), _zip5(a.get("PhysicalZip"))
+    sams = clean(_text(a.get("SAMSAddress")) or "")
+    sams_city, sams_zip = _text(a.get("SAMSCity")), _zip5(a.get("SAMSZip"))
+    if _NUMBERED.match(sams):
+        if not _NUMBERED.match(line):
+            line, city, zip5 = sams, sams_city, sams_zip
+        elif line.split()[0] == sams.split()[0]:
+            city, zip5 = city or sams_city, zip5 or sams_zip
+    return normalized_address(line, city, "WV", zip5) if line else None
 
 
 class WVStatewideParcels(ArcGISCountyAdapter):
     source_id: ClassVar[str] = "wv.statewide.parcels"
-    adapter_version: ClassVar[str] = "1"
+    adapter_version: ClassVar[str] = "2"  # 2: the property's own address
     layer_url: ClassVar[str] = LAYER
     fields: ClassVar[tuple[str, ...]] = FIELDS
     order_by: ClassVar[tuple[str, ...]] = ("ID",)
@@ -129,6 +178,9 @@ class WVStatewideParcels(ArcGISCountyAdapter):
             yield ctx.source_record()
             uid = parcel_uid_from_clean(clean_id)
             parid = _text(a.get("ParcelID"))
+            situs = situs_row(a)
+            if situs is not None:
+                yield NormalizedRow("address", situs)
             yield ctx.fact(
                 "parcel",
                 parcel_uid=uid,
@@ -137,6 +189,7 @@ class WVStatewideParcels(ArcGISCountyAdapter):
                 parcel_no=_text(a.get("ParcelNumber")),
                 subparcel=_text(a.get("Suffix")),
                 parid_raw=normalize_parid(parid) if parid else clean_id[2:],
+                situs_address_id=None if situs is None else situs["address_id"],
             )
             addr = address_row(a)
             if addr is not None:

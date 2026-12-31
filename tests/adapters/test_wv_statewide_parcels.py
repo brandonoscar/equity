@@ -16,6 +16,7 @@ from equity.adapters.wv.statewide_parcels import (
     WVStatewideParcels,
     address_row,
     choose_row,
+    situs_row,
     valid_from_for,
 )
 
@@ -118,6 +119,74 @@ def test_address_rows() -> None:
     assert a is not None
     assert (a["line1"], a["line2"], a["zip5"]) == ("PO BOX 12 APT 3", None, "26505")
     assert a["norm_key"] == "PO BOX 12 APT 3|MORGANTOWN|WV|26505"
+
+
+def _owner(line3: str, **kw: Any) -> str | None:
+    a = address_row(_attrs(OwnerAddress2="12 Oak St", OwnerAddress3=line3, OwnerCity="Morgantown",
+                           OwnerStateCode="WV", OwnerZipCode="26505", **kw))  # fmt: skip
+    assert a is not None
+    assert (a["city"], a["state"], a["zip5"]) == ("MORGANTOWN", "WV", "26505")
+    line: str | None = a["line1"]
+    return line
+
+
+def test_the_owners_city_line_is_not_kept_in_the_street() -> None:
+    for city_line in ("MORGANTOWN WV 26505", "MORGANTOWN, WV  26505-1234", "Morgantown", "",
+                      "MORGANTOWN WV", "MORGANTOWN 26505"):  # fmt: skip
+        assert _owner(city_line) == "12 OAK ST"
+    # Anything the city, state and ZIP columns do not say stays.
+    assert _owner("MORGANTOWN MALL UNIT 4") == "12 OAK ST MORGANTOWN MALL UNIT 4"
+    assert _owner("MORGANTOWN WV 26501") == "12 OAK ST MORGANTOWN WV 26501"
+    assert _owner("APT 3") == "12 OAK ST APT 3"
+    alone = address_row(_attrs(OwnerAddress3="ELKINS WV 26241", OwnerCity="ELKINS",
+                               OwnerStateCode="WV", OwnerZipCode="26241"))  # fmt: skip
+    assert alone is not None
+    assert (alone["line1"], alone["norm_key"]) == (None, "|ELKINS|WV|26241")
+
+
+def _situs(**kw: Any) -> tuple[Any, ...] | None:
+    a = situs_row(_attrs(**kw))
+    return None if a is None else (a["line1"], a["city"], a["state"], a["zip5"])
+
+
+SAMS = {"SAMSAddress": "120 Test Ridge Rd", "SAMSCity": "Elkins", "SAMSZip": "26241"}
+
+
+def test_the_property_keeps_its_own_address() -> None:
+    oak = {"PhysicalNumber": 14, "PhysicalStreet": "TEST OAK", "PhysicalSuffix": "ST"}
+    assert _situs(**oak) == ("14 TEST OAK ST", None, "WV", None)
+    assert _situs(**oak, PhysicalDirection="N", PhysicalCity="ELKINS", PhysicalZip="26241") == (
+        "14 N TEST OAK ST", "ELKINS", "WV", "26241")  # fmt: skip
+    # The 911 address fills the city and ZIP only when it names the same house number.
+    assert _situs(**oak, **SAMS) == ("14 TEST OAK ST", None, "WV", None)
+    same = {**oak, "PhysicalNumber": 120}
+    assert _situs(**same, **SAMS) == ("120 TEST OAK ST", "ELKINS", "WV", "26241")
+    assert _situs(**same, **SAMS, PhysicalCity="MILL CREEK", PhysicalZip="26280") == (
+        "120 TEST OAK ST", "MILL CREEK", "WV", "26280")  # fmt: skip
+
+
+def test_the_911_address_is_used_when_the_assessor_has_no_house_number() -> None:
+    road = {"PhysicalStreet": "TEST RIDGE", "PhysicalSuffix": "RD"}
+    whole = ("120 TEST RIDGE RD", "ELKINS", "WV", "26241")
+    assert _situs(**SAMS) == _situs(**road, **SAMS) == whole
+    assert _situs(**road, **SAMS, PhysicalNumber=0) == whole
+    assert _situs(PhysicalStreet="5 MILE RD", **SAMS) == whole
+    # A house number the assessor typed into the street is one.
+    assert _situs(PhysicalStreet="33 TEST LN", **SAMS) == ("33 TEST LN", None, "WV", None)
+    # With no house number anywhere the road is kept, and a 911 road is not put in its place.
+    assert _situs(**road) == ("TEST RIDGE RD", None, "WV", None)
+    assert _situs(**road, SAMSAddress="OTHER RD", SAMSZip="26241") == _situs(**road)
+    assert _situs() is None
+    assert _situs(PhysicalCity="ELKINS", PhysicalZip="26241") is None
+
+
+def test_a_parcel_points_at_its_address_row() -> None:
+    attrs = _attrs(PhysicalNumber=14, PhysicalStreet="TEST OAK", PhysicalSuffix="ST")
+    out = rows(json.dumps({"layer": "x", "where": "y", "attributes": [attrs]}).encode())
+    (parcel,) = [r for t, r in out if t == "parcel"]
+    (address,) = [r for t, r in out if t == "address"]
+    assert parcel["situs_address_id"] == address["address_id"]
+    assert [t for t, _ in out].index("address") < [t for t, _ in out].index("parcel")
 
 
 def test_valid_from_rules() -> None:
