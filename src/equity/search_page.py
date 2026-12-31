@@ -20,6 +20,7 @@ import duckdb
 
 from equity import address_lines as al
 from equity import search
+from equity.adapters.recorder_platform import support_or_medical_lien
 from equity.forensic import HOLDS, OWES
 from equity.geo import counties
 from equity.search_index import DEBT_TYPES, not_restricted, restricted_sources
@@ -90,6 +91,53 @@ def kind_of(q: str) -> str:
     ):
         return "parcel"
     return "address" if re.match(house, said) else "name"
+
+
+# Printed types the shared rule misses (RELEASE OF JUD CHILD ADV, AFFIDAVIT OF SUPPORT).
+_SUPPORT = re.compile(r"CHI?LD ?(?:SUP|ADV|S\b)|\bAFFIDAVIT OF SUPPORT\b", re.IGNORECASE)
+
+
+def ready(con: duckdb.DuckDBPyConnection) -> None:
+    """Child-support and hospital / medical liens stay stored and out of searches (owner,
+    2026-12-31). Two lists of this connection's own, made once: `_private_docs`, those papers in
+    the county recorder indexes, told by the type the county prints; and `_private_who`, the party
+    records named on them and on nothing else. Nobody is found through one, and a property lists
+    the paper without its names."""
+    try:
+        con.execute("SELECT 1 FROM _private_who LIMIT 0")
+        return
+    except duckdb.CatalogException:
+        pass
+    printed = con.execute("""SELECT DISTINCT doc_type_raw FROM instruments
+        WHERE contains(source_id, 'recorder') AND doc_type_raw IS NOT NULL""").fetchall()
+    kinds = [t for (t,) in printed if support_or_medical_lien(t) or _SUPPORT.search(t)]
+    con.execute("""CREATE TEMP TABLE _private_docs AS
+        SELECT DISTINCT source_id, instrument_uid FROM instruments
+        WHERE contains(source_id, 'recorder') AND list_contains(?::VARCHAR[], doc_type_raw)""",
+                [kinds])  # fmt: skip
+    con.execute("""CREATE TEMP TABLE _private_who AS
+        WITH who AS (SELECT DISTINCT source_id, party_id FROM instrument_parties
+                     SEMI JOIN _private_docs USING (source_id, instrument_uid))
+        SELECT * FROM who
+        ANTI JOIN (SELECT source_id, party_id FROM owners
+                   UNION ALL SELECT ip.source_id, ip.party_id FROM instrument_parties ip
+                   SEMI JOIN who USING (source_id, party_id)
+                   ANTI JOIN _private_docs d ON d.source_id = ip.source_id
+                                            AND d.instrument_uid = ip.instrument_uid) elsewhere
+             USING (source_id, party_id)""")
+
+
+def open_names(alias: str = "") -> str:
+    """The condition every name lookup carries: no restricted source, nobody named only on a
+    child-support or medical lien (ready)."""
+    a = f"{alias}." if alias else ""
+    listed = f"({a}source_id, {a}party_id) IN (SELECT (source_id, party_id) FROM _private_who)"  # noqa: S608
+    return f"{not_restricted(f'{a}source_id')} AND NOT ({listed})"
+
+
+OPEN_DOC = (
+    "(source_id, instrument_uid) NOT IN (SELECT (source_id, instrument_uid) FROM _private_docs)"
+)
 
 
 class Hidden:
@@ -199,6 +247,7 @@ def people(con: duckdb.DuckDBPyConnection, name: str, county: str | None = None,
     name words: properties, debts, loans and papers, by county. One line can be several people.
     `more`: how many names fit besides those listed, at least (search.matches keeps the best
     MAX_KEYS of the whole index, so with a county its names are scored here as well)."""
+    ready(con)
     hidden = hidden or Hidden()
     key = search.query_key(con, name)
     if not key:
@@ -218,7 +267,7 @@ def people(con: duckdb.DuckDBPyConnection, name: str, county: str | None = None,
                min(raw_name) AS raw_name, bool_and(name_flag IS NOT NULL) AS flagged,
                list(DISTINCT raw_name ORDER BY raw_name)[1:50] AS printed,
                list(DISTINCT coalesce(name_suffix(raw_name), '')) AS endings
-        FROM names WHERE list_contains(?, name_key) {here} {not_restricted("source_id")}
+        FROM names WHERE list_contains(?, name_key) {here} {open_names()}
         GROUP BY 1""", [list(found), *([county] if county else [])])  # noqa: S608  # fmt: skip
     out: list[tuple[tuple[Any, ...], dict[str, Any]]] = []
     kept_back = 0
@@ -263,7 +312,7 @@ def tally(
     params: list[Any] = [keys, *([county] if county else [])]
     who = f"""WITH who AS (SELECT source_id, party_id, name_key, left(jurisdiction, 5) AS fips
               FROM names WHERE list_contains(?, name_key) {here}
-              {not_restricted("source_id")})"""  # noqa: S608
+              {open_names()})"""  # noqa: S608
     for k, n in con.execute(f"""{who}
         SELECT w.name_key, count(DISTINCT o.parcel_uid)
         FROM owners o JOIN who w USING (source_id, party_id) GROUP BY 1""",  # noqa: S608
@@ -271,7 +320,8 @@ def tally(
         out[str(k)]["properties"] = int(n)
     for row in _rows(con, f"""{who}, papers AS (
             SELECT w.name_key, source_id, instrument_uid, list(DISTINCT ip.role) AS roles
-            FROM instrument_parties ip JOIN who w USING (source_id, party_id) GROUP BY ALL),
+            FROM instrument_parties ip JOIN who w USING (source_id, party_id)
+            WHERE {OPEN_DOC} GROUP BY ALL),
         sided AS (
             SELECT p.name_key, i.source_id, i.instrument_uid, i.doc_type_raw,
                    i.doc_type IN {DEBT_TYPES} AS debt,
@@ -304,6 +354,7 @@ def find(con: duckdb.DuckDBPyConnection, q: str, how: str = "auto", county: str 
     q = " ".join("".join(c if c.isprintable() else " " for c in q).split())[:MAX_QUERY]
     kind = how if how in ("name", "address", "parcel") else kind_of(q)
     none = {"rows": [], "total": 0}
+    ready(con)
     out: dict[str, Any] = {"q": q, "kind": kind, "parcels": none, "mailed": none, "parties": none,
                            "names": [], "more": 0, "kept_back": 0, "notes": []}  # fmt: skip
     if not q:
@@ -337,6 +388,8 @@ def at_address(con: duckdb.DuckDBPyConnection, q: str, county: str | None,
                               if county in (None, p["parcel_uid"][:5])))  # fmt: skip
     parties = {str(p["ref"]): p for p in got["parties"]}
     parties |= {r: p for p in unsplit_at(con, q) if (r := str(p["ref"])) not in parties}
+    gone = con.execute("SELECT source_id || ':' || party_id FROM _private_who").fetchall()
+    parties = {r: p for r, p in parties.items() if r not in {str(x) for (x,) in gone}}
     if county and parties:
         inside = {str(r[0]) for r in con.execute("""
             SELECT source_id || ':' || party_id AS ref FROM names
@@ -425,7 +478,7 @@ def unsplit_at(con: duckdb.DuckDBPyConnection, q: str) -> list[dict[str, Any]]:
         SELECT n.source_id || ':' || n.party_id AS ref, n.raw_name, n.party_kind, a.line1, a.city,
                a.state, a.zip5
         FROM names n JOIN addresses a USING (address_id)
-        WHERE list_contains(?, n.address_id) {not_restricted("n.source_id")}
+        WHERE list_contains(?, n.address_id) {open_names("n")}
         ORDER BY n.raw_name, ref""", [ids]) if ids else []  # noqa: S608  # fmt: skip
 
 
@@ -446,7 +499,8 @@ PAPER = "source_id, instrument_uid, doc_type, doc_type_raw, recorded_on, amount,
 def _drawn(con: duckdb.DuckDBPyConnection, docs: list[dict[str, Any]],
            hidden: Hidden) -> list[dict[str, Any]]:  # fmt: skip
     """The papers with every party, the parcels they print and whether a recorded release cites
-    them. A restricted source's paper is listed with its names withheld."""
+    them. A restricted source's paper, and a child-support or medical lien, is listed with its
+    names withheld."""
     uids = list({d["instrument_uid"] for d in docs})
     sides: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
     on = """SELECT DISTINCT source_id, instrument_uid, party_id, role
@@ -465,9 +519,16 @@ def _drawn(con: duckdb.DuckDBPyConnection, docs: list[dict[str, Any]],
         printed[(a, b)].append(str(lot))
     paid = search.released_docs(con, uids)
     closed = restricted_sources()
+    private = set(
+        con.execute(
+            """SELECT source_id, instrument_uid FROM _private_docs
+                                 WHERE list_contains(?, instrument_uid)""",
+            [uids],
+        ).fetchall()
+    )
     for d in docs:
         k = (d["source_id"], d["instrument_uid"])
-        shut = d["source_id"] in closed
+        shut = d["source_id"] in closed or k in private
         d.update(parties=[] if shut else sides[k], parcels=printed[k], released=is_paid(d, paid),
                  restricted=shut)  # fmt: skip
     return docs
@@ -484,7 +545,8 @@ def papers_of(
                              list(DISTINCT role ORDER BY role) AS roles
                       FROM instrument_parties
                       WHERE list_contains(?, party_id)
-                        AND list_contains(?, source_id || ':' || party_id) GROUP BY 1, 2)
+                        AND list_contains(?, source_id || ':' || party_id)
+                        AND {OPEN_DOC} GROUP BY 1, 2)
         SELECT {PAPER}, party_id, roles FROM instruments JOIN mine USING (source_id, instrument_uid)
         ORDER BY recorded_on DESC NULLS LAST, instrument_uid""",  # noqa: S608
                  [[p for _s, p in places], [f"{s}:{p}" for s, p in places]])  # fmt: skip
@@ -527,11 +589,12 @@ def person(con: duckdb.DuckDBPyConnection, key: str,
     """Everything under exactly these name words (name_key): properties, papers by kind,
     addresses, and linked names. Records of one name can be different people: nothing here is
     merged."""
+    ready(con)
     here = "AND left(jurisdiction, 5) = ?" if county else ""
     recs = _rows(con, f"""
         SELECT source_id, party_id, raw_name, party_kind, left(jurisdiction, 5) AS fips,
                address_id, name_flag, coalesce(name_suffix(raw_name), '') AS ending
-        FROM names WHERE name_key = ? {here} {not_restricted("source_id")}
+        FROM names WHERE name_key = ? {here} {open_names()}
         ORDER BY source_id, party_id""", [key, *([county] if county else [])])  # noqa: S608  # fmt: skip
     hidden = Hidden()
     if not key or not recs or any(hidden(r["raw_name"]) for r in recs):
@@ -584,7 +647,7 @@ def linked(
         found["address"] = _rows(con, f"""
             SELECT name_key, min(raw_name) AS raw_name, count(DISTINCT source_id) AS n
             FROM names WHERE list_contains(?, address_id) AND name_key <> ?
-              AND name_flag IS NULL {not_restricted("source_id")}
+              AND name_flag IS NULL {open_names()}
             GROUP BY 1""", [sorted(places), key])  # noqa: S608  # fmt: skip
     out = {}
     for k, v in found.items():
@@ -598,6 +661,7 @@ def parcel(con: duckdb.DuckDBPyConnection, uid: str) -> dict[str, Any] | None:
     """One parcel by its full number: the roll's record, the papers and lists that print its
     number, and the debts and loans recorded under an owner's name elsewhere, each graded. A
     number only a paper or a tax list prints is answered too (`on_roll` false)."""
+    ready(con)
     hidden = Hidden()
     papers = _drawn(con, _rows(con, f"""
         SELECT DISTINCT {PAPER} FROM instruments
@@ -649,8 +713,8 @@ def same_name_debts(
                list(DISTINCT ip.role) AS roles
         FROM names n JOIN instrument_parties ip USING (source_id, party_id)
         JOIN instruments i USING (source_id, instrument_uid)
-        WHERE list_contains(?, n.name_key) {not_restricted("n.source_id")}
-          AND i.doc_type IN {(*DEBT_TYPES, "MORTGAGE", "DEED_OF_TRUST", *PAYOFFS)}
+        WHERE list_contains(?, n.name_key) {open_names("n")}
+          AND i.doc_type IN {(*DEBT_TYPES, "MORTGAGE", "DEED_OF_TRUST", *PAYOFFS)} AND {OPEN_DOC}
         GROUP BY ALL
         ORDER BY i.recorded_on DESC NULLS LAST, ip.instrument_uid, n.party_id""",  # noqa: S608
                  [list(use)])  # fmt: skip

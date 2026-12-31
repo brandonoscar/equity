@@ -78,7 +78,10 @@ SOURCES: dict[str, dict[str, list[dict[str, Any]]]] = {
     BOOK: {
         "party": [_who("d1", "ALDER JOAN"), _who("c1", "BIG BANK"), _who("w1", "BIRCH WILMA"),
                   _who("d9", "ALDER JOANNE"), _who("l1", "84 LUMBER"),
-                  _who("f1", "FIR LEE JR"), _who("f2", "GUM IDA")],
+                  _who("f1", "FIR LEE JR"), _who("f2", "GUM IDA"),
+                  _who("s1", "IVY ONLY", aid="g3")],
+        "address": [_at("g3", "RR 2 BOX 40")],
+        "instrument_parcel": [{"instrument_uid": f"{BOOK}:11", "parcel_uid": FAR}],
         "instrument": [
             _doc(1, "DEED_OF_TRUST", "2021-03-02", principal_amount=50000),
             _doc(2, "JUDGMENT_LIEN", "2023-05-06"), _doc(3, "RELEASE", "2024-07-08"),
@@ -88,6 +91,8 @@ SOURCES: dict[str, dict[str, list[dict[str, Any]]]] = {
             _doc(7, "JUDGMENT_LIEN", "2022-02-02", principal_amount="1234.56"),
             _doc(8, "OTHER", "2022-02-03", doc_type_raw="BOND LIEN"), _doc(9, "PLAT", "2022-02-04"),
             _doc(10, "JUDGMENT_LIEN", "2022-02-05"),
+            _doc(11, "OTHER", "2023-03-03", doc_type_raw="CHILD SUPPORT LIEN"),
+            _doc(12, "OTHER", "2023-03-04", doc_type_raw="RELEASE OF JUD CHILD ADV"),
         ],
         "instrument_ref": [{"from_uid": f"{BOOK}:3", "to_uid": f"{BOOK}:1",
                             "ref_type": "releases"}],
@@ -101,6 +106,8 @@ SOURCES: dict[str, dict[str, list[dict[str, Any]]]] = {
             {"instrument_uid": f"{BOOK}:6", "party_id": "d1", "role": "creditor"},
             {"instrument_uid": f"{BOOK}:7", "party_id": "f1", "role": "debtor"},
             {"instrument_uid": f"{BOOK}:8", "party_id": "f2", "role": "other"},
+            {"instrument_uid": f"{BOOK}:11", "party_id": "s1", "role": "debtor"},
+            {"instrument_uid": f"{BOOK}:12", "party_id": "f2", "role": "debtor"},
             {"instrument_uid": f"{BOOK}:10", "party_id": "f2", "role": "other"},
             {"instrument_uid": f"{BOOK}:4", "party_id": "d9", "role": "debtor"},
             {"instrument_uid": f"{BOOK}:5", "party_id": "d1", "role": "grantor"},
@@ -324,6 +331,23 @@ def test_a_father_and_a_son_on_one_line(con: duckdb.DuckDBPyConnection, site: we
     assert "Not the same person" not in body
 
 
+def test_child_support_liens_find_nobody(con: duckdb.DuckDBPyConnection, site: web.Site) -> None:
+    """Owner, 2026-12-31: hidden from searches, kept stored. A property still lists the paper."""
+    for q in ("Testowner Ivy Only", "RR 2 Box 40"):
+        got = sp.find(con, q)
+        found = [r["raw_name"] for r in (*got["names"], *got["parties"]["rows"])]
+        assert f"{T} IVY ONLY" not in found
+    assert sp.person(con, "IVY ONLY TESTOWNER") is None
+    gum = sp.person(con, "GUM IDA TESTOWNER")  # named on other papers too: found by those only
+    assert gum is not None
+    assert {d["instrument_uid"] for d in gum["papers"]} == {f"{BOOK}:8", f"{BOOK}:10"}
+    lot = sp.parcel(con, FAR)
+    assert lot is not None
+    (d,) = lot["papers"]
+    assert (d["restricted"], d["parties"], d["doc_type_raw"]) == (True, [], "CHILD SUPPORT LIEN")
+    assert "IVY" not in _ok(site, f"/parcel?id={FAR}")
+
+
 def test_a_town_is_not_a_shared_address(con: duckdb.DuckDBPyConnection) -> None:
     p = sp.person(con, "GUM IDA TESTOWNER")
     assert p is not None
@@ -413,7 +437,7 @@ def test_coverage_says_what_is_held_and_what_is_not(con: duckdb.DuckDBPyConnecti
     by = {x["fips"]: x for x in c["counties"]}
     assert len(by) == 55
     wood, other, bare = by["54107"], by["54105"], by["54001"]
-    assert (wood["properties"], wood["papers"], wood["on_parcel"], wood["lists"]) == (2, 10, 0, 3)
+    assert (wood["properties"], wood["papers"], wood["on_parcel"], wood["lists"]) == (2, 12, 1, 3)
     assert wood["lost"] == 1  # the plat prints no name and no parcel
     assert (wood["addressed"], other["addressed"]) == (2, 0)
     assert (str(wood["first"]), str(wood["last"])) == ("2019-02-03", "2024-07-09")

@@ -505,15 +505,14 @@ class Site:
                  readers: int = READERS) -> None:  # fmt: skip
         self.page = page
         self._free: queue.Queue[duckdb.DuckDBPyConnection] = queue.Queue()
-        self._free.put(con)
         con.execute(f"SET threads = {THREADS}")
         # Each reader has its own temporary tables, which search functions make and drop.
-        for _ in range(readers - 1 if db else 0):
-            more = connect(db or Path(), read_only=True)
-            more.execute(f"SET threads = {THREADS}")
-            self._free.put(more)
+        cons = [con, *(connect(db, read_only=True) for _ in range(readers - 1 if db else 0) if db)]
+        for c in cons:
+            self._free.put(c)
         # Its workers take questions in the order they came, so none is passed over.
-        self._pool = ThreadPoolExecutor(self._free.qsize())
+        self._pool = ThreadPoolExecutor(len(cons))
+        list(self._pool.map(sp.ready, cons))
 
     def ask(self, find: Callable[..., T], *args: Any) -> T:
         """`find(con, *args)` on the next free reader."""

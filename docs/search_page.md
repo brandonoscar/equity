@@ -54,6 +54,11 @@ says that it does not know.
 - Names on the private do-not-show list (`equity.suppression`) are withheld wherever they would show, and
   restricted sources withhold their names. Where that list is not on the machine, the page says so.
 
+- **Child-support and hospital / medical liens** in the county recorder indexes find nobody (owner,
+  31 December 2026): kept in the file, left out of names, tallies and addresses, and listed on a
+  property without their names. In West Virginia, 204 papers. They are told apart by the type the
+  county prints (`recorder_platform.support_or_medical_lien`, and two types it misses).
+
 It is for recovering debts the business holds or may buy: never for credit, insurance, employment
 or housing decisions (FCRA).
 
