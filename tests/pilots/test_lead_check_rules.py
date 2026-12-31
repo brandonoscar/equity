@@ -5,6 +5,7 @@ for a judgment lead from the five raw-record checks, in priority order. These mi
 applied by hand to the Westchester NY and Butler PA pilot leads; the real cases (with real names)
 stay git-ignored under data/derived/pilots/golden/, so this test stands in for them in CI.
 """
+
 from __future__ import annotations
 
 from dataclasses import dataclass
