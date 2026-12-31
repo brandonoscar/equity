@@ -11,15 +11,17 @@ numbers: those stay in `data/derived/`.
 | `ny.westchester.clerk_index` | 779,968 documents | recorded since 2016-12-12 |
 | `ny.westchester.civil_judgments` | 101,244 money judgments | docketed since the same week |
 | `ny.westchester.notices_of_pendency` | 19,207 notices | the same |
-| `ny.statewide.parcels`, Westchester | 257,387 parcels, 257,068 with an owner | owners as of about 2025-11-30 |
+| `ny.statewide.parcels`, Westchester | 257,387 parcels, 257,068 with an owner | deed numbers to about 2025-11-30, owner names to about 2025-02-28 |
 
 Each count equals the number of rows stored in the shared data on that day.
 
 - **40,894 endings are not 40,894 paid judgments.** They are 39,246 satisfactions, 869 vacated
   judgments and 779 part payments, on 36,188 different judgments: 34,808 paid, 728 only set aside, and
   652 only paid in part, which are still open.
-- **The owner list is a year old.** In every town, deeds up to November 2025 are on it and no deed of
-  December 2025 is. A sale since then shows only as a deed out by the owner's name.
+- **The owner list is a year old, and its names are older.** In every town, deeds up to November 2025
+  are on it and no deed of December 2025 is. But of the deeds it prints, the buyer is the listed owner
+  for 82% to 91% of each month up to February 2025, 72% in April and 32% in September: the number is
+  new and the name still the seller's. A sale since then shows only as a deed out by the owner's name.
 - **The clerk's index prints a town and nothing else about the land**: no lot, address or loan amount.
 - **A deed's number says when it was received**: `53 012 3456` is day 12 of 2013 (53 + 1960). On all
   678,983 numbered documents that day is on or before the recording date. The owner list prints the
@@ -49,8 +51,8 @@ The two rules, on 172,838 mortgages:
 |---|---|---|
 | none (before) | 0 | 0% |
 | `mortgage_link.same_day_deed`: the deed recorded the same day | 54,727 | 32% |
-| `town_loan.same_owner_town`: the one parcel the borrower owns in the loan's town | 51,626 more | 30% |
-| both | **106,353** | **62%** |
+| `town_loan.same_owner_town`: the one parcel the borrower owns in the loan's town | 51,620 more | 30% |
+| both | **106,347** | **62%** |
 
 Why the rest have no parcel ("can't tell", never "no loan"):
 
@@ -59,39 +61,49 @@ Why the rest have no parcel ("can't tell", never "no loan"):
 | the borrower is no known owner in that town (land sold before the owner list, a new spelling) | 43,669 |
 | two or more parcels fit | 9,550 |
 | a deed to the borrower there is tied to no parcel | 8,711 |
-| the borrower deeded land there away later, or after the owner list was made | 3,578 |
+| the borrower deeded land there away later, or after the owner list was made | 3,579 |
 | no single town that the settings name | 898 |
 | the borrower bought land there within the next 30 days | 56 |
 | no usable borrower name | 23 |
+| a deed that day names a buyer much like the borrower | 5 |
 
 How often the second rule is right (the first two by `uv run python -m equity.town_loans check`):
 
 | Check | Right | Of | |
 |---|---|---|---|
-| The land, by the owner list: loans whose parcel the deed recorded with them gives. Those deeds were hidden, and the rule had to land on the same parcel without them | 37,590 | 37,714 | **99.7%** |
-| The person: the rule run on one borrower; another borrower of the loan is printed on that parcel, spelled the same | 20,434 | 22,527 | 90.7% |
+| The land, by the owner list: loans whose parcel the deed recorded with them gives. Those deeds were hidden, and the rule had to land on the same parcel without them | 37,589 | 37,713 | 99.7% |
+| The person: the rule run on one borrower; another borrower of the loan is printed on that parcel, spelled the same | 20,433 | 22,526 | 90.7% |
 | The same, on 150 drawn at random, Claude reading the 12 that are not spelled the same: initials, misspellings, short names | 150 | 150 | 100% |
 | A harder one: loans recorded with a deed that no parcel is known for, its buyer hidden. The rule tied 3,028; 968 of those parcels have a deed of their own to compare | 947 | 968 | 97.8% |
 
+**How many links are wrong: probably about 3 in 1,000 (179 of 51,620).** The first check cannot say.
+Where the borrower's name still leads to the right parcel the rule can only be right, so 99.7% measures
+the owner list. A link goes wrong where the name does not lead there (sold since, held by a trust, spelled
+in another way) and leads to other land. Of 8,668 test loans like that, 124 got a link (1.4%): 45 up to
+2024, against 1,231 where no name fits any parcel and nothing is in doubt, and 79 against 1,796 in 2025.
+In use the second kind counts 3,883 loans up to 2024 and 847 later; at the same rates 179 links are wrong.
+That takes a refinance to go wrong as often as a purchase. It leaves out a purchase whose own deed spells
+the buyer in another way, which the test cannot hold.
+
 What the checks do not show:
 
-- The first one tests the owner list almost alone, on land that is still owned by the borrower.
 - 150 of 150 still allows about 2 wrong in 100.
-- 13,510 links (26%) rest on one name: 10,704 on one person, 2,806 on one company. No second fact
+- About 13,500 links (26%) print one borrower, about 2,900 of them a company. No second fact
   confirms them. Two people of the same name in one town would look like one.
-- 32,448 links (63%) rest on the owner list alone, and 31,138 of those are on a parcel with no tied
+- 32,443 links (63%) rest on the owner list alone, and 31,134 of those are on a parcel with no tied
   deed. Nothing in this index says when the borrower bought it.
 - In the last check the rule could not see a deed that it does see in use, where it says "can't tell".
 
-Two rounds by a separate agent broke earlier versions: loans tied to homes already sold, or bought later
-under another spelling; names with an apostrophe or a middle name; company names with short forms. Those
-cases are tests now. Each condition was also changed on a copy, one at a time (94 changes): the tests
-caught 80, and tests were added for the rest, except 2 where the change makes no difference.
+Four rounds by separate agents broke earlier versions: loans tied to homes already sold, or bought later
+under another spelling; names with an apostrophe or a middle name; company names with short forms; a
+purchase whose deed, recorded beside the loan, spells the buyer in another way; an owner list whose names
+are older than its deeds. Those cases are tests now. Each condition was also changed on a copy, one at a
+time (119 changes): the tests catch all but 2, where the change makes no difference.
 
-The rule is **not approved** (`approved: null` in `config/town_loans.yaml`), so `run` refuses. It also
-needs `same_owner_town` in the list of `instrument_parcel.method` (a migration, as V0066 did for
-`same_day_deed`); until then `run` stops with nothing written. Pages that show a link must print its
-label, `linked by rule`.
+The rule is **not approved** (`approved: null` for each clerk in `config/town_loans.yaml`), so `run`
+refuses. It also needs `same_owner_town` in the list of `instrument_parcel.method` (a migration, as
+V0066 did for `same_day_deed`); until then `run` stops with nothing written. Pages that show a link must
+print its label, `linked by rule`.
 
 ```bash
 uv run python -m equity.lake_sync pull-state --help        # then pull-parts: the clerk and the owner list
@@ -225,7 +237,48 @@ nine left are owed to a public body, so three may be for sale.
   It found errors in the first two versions: a payoff rule that kept paid loans open, a loan under a
   shortened name, people's own names taken for companies, and the tax foreclosure list.
 
-**How far a name alone goes for a person.** Westchester prints addresses, so it can check a name match.
+### Mortgages, with their amounts
+
+Erie prints an amount on 249,417 of its 249,428 mortgages and nothing about where the land is. The rule
+above (`equity.town_loans`) works there with the county in place of the town: a loan takes the one parcel
+its borrower owns in the county. It is off for Erie too (`approved: null`).
+
+| | Mortgages | Share |
+|---|---|---|
+| All, 12 December 2016 to 24 November 2026 | 249,428 | |
+| Same-day deed rule (on main, not run) | 67,498 | 27% |
+| The one parcel the borrower owns in the county | 48,643 | 20% |
+| **Both** | **116,141** | **47%** |
+
+Of the rest: two or more parcels fit 58,254; the borrower is no known owner 53,061; a deed to them has no
+known parcel 15,124; they deeded land away 6,538; bought within 30 days 204; the owner list's deed is
+newer than the loan 45; no usable name 42; a deed that day names a buyer much like them 19.
+
+**About 1 link in 100 is probably wrong**, two to three times Westchester's rate, because no town narrows
+it down. Worked out as above it is 366 of 48,643: 98 wrong links against 802 test loans up to 2024, and
+261 against 2,876 in 2025; in use, 2,537 and 616. An agent that had not seen this put it at about 1%
+(0.3% to 3%).
+
+| Check | Right | Of | |
+|---|---|---|---|
+| The deed recorded with the loan hidden (measures the owner list, as above) | 28,311 | 28,670 | 98.7% |
+| Only where no name leads to the right land: the rule should say nothing | 10,438 | 10,797 | 96.7% |
+| The person: a second borrower printed on the parcel, spelled the same | 23,672 | 26,016 | 91.0% |
+| 150 at random with two or more names on both sides, Claude reading the 28 not spelled the same | 147 | 150 | 98% |
+
+- Of the 3 not confirmed in 150, two parcels print only one of the borrowers and one names another
+  co-owner. None is shown to be wrong. Nor were any of 120 more that an agent read; 2 were in doubt.
+- The agent found 7 wrong links, all purchases whose deed, numbered just before the loan, spells the buyer
+  in another way. The rule now stops at those.
+- The owner list names buyers up to about October 2024, though it prints deeds up to November 2025.
+- 33,959 of the 48,643 rest on the owner list alone: nothing printed says when the borrower bought. About
+  25,600 print one borrower, so nobody else can confirm them.
+- **A stranger of the same name:** with the borrowers of random Westchester loans in place of Erie's own,
+  the rule ties 0.77% of the loans.
+
+### How far a name alone goes for a person
+
+Westchester prints addresses, so it can check a name match.
 A stranger's rate comes from matching each county's debtors to the other county's owners.
 
 | The owner's and debtor's names, owner on one parcel | Same street address, Westchester | Same address or town | Right, by the strangers' rate (Erie; Westchester) |

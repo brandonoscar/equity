@@ -1,6 +1,6 @@
 """Recorded mortgages tied to parcels by the borrower and the town, for a clerk whose index prints
-a town and no lot, block, address or loan amount: instrument_parcel rows labeled 'linked by rule'.
-Exact comparisons, no AI. Nothing is written until the owner approves the rule.
+a town, or nothing at all, about where the land is: instrument_parcel rows labeled 'linked by rule'.
+Exact comparisons, no AI. Nothing is written for a clerk until the owner approves the rule for it.
 
     uv run python -m equity.deed_links run --source ny.westchester.clerk_index    # deeds first
     uv run python -m equity.town_loans report                                     # counts only
@@ -36,18 +36,38 @@ Rule town_loan.same_owner_town, version 1 (config/town_loans.yaml):
       - the same for such a deed after the loan, when only the owner list names the borrower on
         the parcel: it may have been bought then;
       - a deed to a borrower within 30 days after the loan: the loan may have paid for that land;
-      - a borrower deeded land there to somebody else on or after the day of the loan, or after
-        the owner list was made: the loan may have been on what was sold, or the list is old;
+      - a borrower deeded land there to somebody else on or after the day of the loan, or, tied to
+        no parcel there, after the day the owner list runs to: the loan may have been on what was
+        sold, or the list is old;
       - the same between the deed to them and the loan, tied to no parcel, when the owner list does
-        not name them: what they sold may be this parcel.
+        not name them: what they sold may be this parcel;
+      - a deed recorded the same day, not from a borrower and not tied to this parcel, that may be
+        the loan's own purchase with the buyer spelled in another way: a buyer's name is a
+        borrower's but for one letter of one word, initials aside, or the deed is numbered just
+        before the loan and a buyer's whole name is within three letters of a borrower's;
+      - only the owner list names the borrower, and the deed it prints for the parcel is tied to
+        none and in a book of the clerk's that begins after the loan: it may have been bought then.
+
+The day the owner list runs to is the end of the last month whose deeds still have their buyer on
+it nearly as often as usual (LIST_SHARE of the middle month): a list published later goes on
+naming the sellers.
+
+A clerk who prints no town (`towns: whole county`, Erie NY): the county stands for the town in all
+of the above. The loan takes the one parcel its borrower owns in the county. A clerk who prints
+more than one text there is refused.
 
 A name on both sides of a deed neither buys nor sells. A trust's founder and an estate's deceased
 count as the person, as in the matcher.
 
 What it cannot see: land a borrower owned before the index begins and sold before the owner list;
-two people of the same name in one town. `equity.town_loans check` measures the rule in two ways:
+two people of the same name in one town (or county). `equity.town_loans check` measures the rule in
+three ways:
   hidden deed      loans whose parcel the deed recorded with them gives (equity.mortgage_links):
-                   those deeds are hidden and the rule must land on the same parcel without them
+                   those deeds are hidden and the rule must land on the same parcel without them.
+                   Where a name still leads there it can only be right, so this mostly measures
+                   the owner list
+  land not found   the same loans, only those whose borrower no name leads to on that parcel: the
+                   rule should say nothing, and each link it makes is to other land
   second borrower  the rule runs on one borrower of a loan; another of its borrowers must be
                    named on that parcel by the owner list or a deed to it
 
@@ -67,15 +87,16 @@ import sys
 import tempfile
 from collections.abc import Mapping
 from dataclasses import dataclass
-from datetime import date
+from datetime import UTC, date, datetime
 from functools import cache
 from itertools import combinations
 from pathlib import Path
 from typing import Any
 
 import duckdb
+import yaml
 
-from equity.config import _load
+from equity.config import CONFIG_DIR, _load
 from equity.court_land import _files
 from equity.deed_links import LAKE, PROVENANCE, _absent, _current, write_rows
 from equity.mortgage_links import LABEL, MORTGAGES
@@ -84,7 +105,9 @@ CONFIG = "town_loans.yaml"
 FILE = "town_loans.parquet"
 RULE = "town_loan.same_owner_town@1"
 METHOD = "same_owner_town"
+COUNTY = "whole county"  # settings: the clerk prints no town
 SOON_DAYS = 30
+LIST_SHARE = 0.9
 SHORT = {"STREET": "ST", "AVENUE": "AVE", "AV": "AVE", "ROAD": "RD", "DRIVE": "DR", "LANE": "LN",
          "PLACE": "PL", "BOULEVARD": "BLVD", "COURT": "CT", "TERRACE": "TER", "PARKWAY": "PKWY",
          "HIGHWAY": "HWY", "NORTH": "N", "SOUTH": "S", "EAST": "E", "WEST": "W",
@@ -97,39 +120,49 @@ PARTICLES = frozenset(["O", "D", "MC", "MAC", "DE", "DEL", "DELLA", "DI", "DA", 
                        "ST", "SAN", "SANTA", "VAN", "VON", "DER", "DEN", "DOS", "DES",
                        "DU"])  # fmt: skip
 RESULTS = ("tied", "has a parcel already", "no single known town", "no usable borrower name",
-           "borrower is no known owner in that town", "two or more parcels fit",
+           "borrower is no known owner there", "two or more parcels fit",
            "a deed to the borrower has no known parcel",
            "borrower bought land there within 30 days",
-           "borrower deeded land there away")  # fmt: skip
+           "borrower deeded land there away",
+           "a deed that day names a buyer much like the borrower",
+           "the owner list's deed is newer than the loan")  # fmt: skip
 
 
 @dataclass(frozen=True)
 class TownSpec:
     parcels: str
     county: str
-    towns: Mapping[str, str]  # the town as the index prints it -> how its parcel ids begin
+    towns: Mapping[str, str]  # the town as the index prints it -> how its parcel ids begin;
+    #                           empty: the index prints none, and the whole county is one place
     agencies: tuple[str, ...] = ()  # patterns of names that never stand for the borrower
+    approved: date | None = None  # the day the owner approved the rule for this clerk
 
 
-def parse(data: Mapping[str, Any]) -> tuple[date | None, dict[str, TownSpec]]:
-    approved, clerks = data.get("approved"), data.get("clerks")
-    if approved is not None and type(approved) is not date:
-        raise ValueError(f"{CONFIG}: approved must be a day (2027-01-04) or null")
-    if not isinstance(clerks, dict) or not clerks:
-        raise ValueError(f"{CONFIG}: clerks must be a non-empty mapping")
+def parse(data: Mapping[str, Any]) -> dict[str, TownSpec]:
+    clerks = data.get("clerks")
+    if not isinstance(clerks, dict) or not clerks or set(data) != {"clerks"}:
+        raise ValueError(f"{CONFIG}: clerks must be a non-empty mapping, and nothing beside it")
     out = {}
     for source_id, d in clerks.items():
         where = f"{CONFIG}: {source_id}"
-        if not isinstance(d, dict) or set(d) != {"parcels", "county", "towns", "agencies"}:
-            raise ValueError(f"{where}: must have parcels, county, towns and agencies, and "
-                             "nothing else")  # fmt: skip
+        if not isinstance(d, dict) or set(d) != {"approved", "parcels", "county", "towns",
+                                                 "agencies"}:  # fmt: skip
+            raise ValueError(f"{where}: must have approved, parcels, county, towns and agencies, "
+                             "and nothing else")  # fmt: skip
+        if d["approved"] is not None and type(d["approved"]) is not date:
+            raise ValueError(f"{where}: approved must be a day (2027-01-04) or null")
+        if d["approved"] and d["approved"] > datetime.now(UTC).date():
+            raise ValueError(f"{where}: approved is a day still to come")
         if not isinstance(d["parcels"], str) or not re.fullmatch(r"\d{5}", str(d["county"])):
             raise ValueError(f"{where}: parcels is a source_id, county five digits")
         towns = d["towns"]
-        if not isinstance(towns, dict) or not towns or not all(
+        if towns == COUNTY:
+            towns = {}
+        elif not isinstance(towns, dict) or not towns or not all(
                 isinstance(v, str) and v for v in towns.values()):  # fmt: skip
-            raise ValueError(f"{where}: towns must give each town the start of its parcel ids")
-        if len({len(v) for v in towns.values()}) != 1 or len(set(towns.values())) != len(towns):
+            raise ValueError(f"{where}: towns must give each town the start of its parcel ids, or "
+                             f"be '{COUNTY}'")  # fmt: skip
+        elif len({len(v) for v in towns.values()}) != 1 or len(set(towns.values())) != len(towns):
             raise ValueError(f"{where}: the starts must be of one length, each for one town")
         if not isinstance(d["agencies"], list) or not all(
                 isinstance(a, str) and a for a in d["agencies"]):  # fmt: skip
@@ -137,12 +170,24 @@ def parse(data: Mapping[str, Any]) -> tuple[date | None, dict[str, TownSpec]]:
         for a in d["agencies"]:
             re.compile(a)
         out[str(source_id)] = TownSpec(d["parcels"], str(d["county"]), dict(towns),
-                                       tuple(d["agencies"]))  # fmt: skip
-    return approved, out
+                                       tuple(d["agencies"]), d["approved"])  # fmt: skip
+    return out
+
+
+def _said_once(node: yaml.Node | None) -> None:
+    """Refuses a key given twice in one mapping: YAML would keep the last and drop the first."""
+    if isinstance(node, yaml.MappingNode):
+        keys = [k.value for k, _ in node.value]
+        if twice := sorted({k for k in keys if keys.count(k) > 1}):
+            raise ValueError(f"{CONFIG}: {twice[0]} is given twice")
+        for _, value in node.value:
+            _said_once(value)
 
 
 @cache
-def load(config_dir: Path | None = None) -> tuple[date | None, dict[str, TownSpec]]:
+def load(config_dir: Path | None = None) -> dict[str, TownSpec]:
+    text = ((config_dir or CONFIG_DIR) / CONFIG).read_text(encoding="utf-8")
+    _said_once(yaml.compose(text, Loader=yaml.SafeLoader))
     return parse(_load(CONFIG, config_dir))
 
 
@@ -223,7 +268,9 @@ def _name_keys(con: duckdb.DuckDBPyConnection, names_sql: str) -> None:
 
 
 def _town(column: str, spec: TownSpec) -> str:
-    """The town digits of a parcel id."""
+    """The town digits of a parcel id; one text for all of them where the county is one place."""
+    if not spec.towns:
+        return f"'{COUNTY}'"
     return f"left(split_part({column}, '-', 2), {len(next(iter(spec.towns.values())))})"
 
 
@@ -253,7 +300,16 @@ def prepare(con: duckdb.DuckDBPyConnection, lake: Path, source_id: str, spec: To
         QUALIFY row_number() OVER (PARTITION BY instrument_uid ORDER BY retrieved_at DESC) = 1
         """, [spec.county])  # noqa: S608  # fmt: skip
     con.execute("CREATE TEMP TABLE tl_towns (name VARCHAR, town VARCHAR)")
-    con.executemany("INSERT INTO tl_towns VALUES (?, ?)", list(spec.towns.items()))
+    if spec.towns:
+        con.executemany("INSERT INTO tl_towns VALUES (?, ?)", list(spec.towns.items()))
+    else:
+        said = con.execute("""SELECT DISTINCT trim(legal_desc_raw) FROM tl_docs
+            WHERE trim(legal_desc_raw) <> '' ORDER BY 1 LIMIT 2""").fetchall()
+        if len(said) > 1:  # it does print something about where the land is
+            raise RuntimeError(f"{source_id}: not a clerk for '{COUNTY}': it prints more than one "
+                               f"text for the land ({said[0][0]!r}, {said[1][0]!r})")  # fmt: skip
+        con.execute("INSERT INTO tl_towns VALUES ($1, $1)", [COUNTY])
+        con.execute("UPDATE tl_docs SET legal_desc_raw = ?", [COUNTY])
     con.execute("""CREATE TEMP TABLE tl_town AS
         SELECT d.uid, t.town, count(*) OVER (PARTITION BY d.uid) AS printed
         FROM (SELECT uid, trim(unnest(string_split(legal_desc_raw, ','))) AS name FROM tl_docs) d
@@ -271,7 +327,8 @@ def prepare(con: duckdb.DuckDBPyConnection, lake: Path, source_id: str, spec: To
         WHERE ip.instrument_uid IN (SELECT uid FROM tl_docs)
           AND ip.role IN ('grantor', 'grantee', 'borrower', 'lender')""")  # noqa: S608
     con.execute(f"""CREATE TEMP TABLE tl_list AS
-        SELECT DISTINCT o.parcel_uid, p.raw_name, {_town("o.parcel_uid", spec)} AS town
+        SELECT DISTINCT o.parcel_uid, p.raw_name, {_town("o.parcel_uid", spec)} AS town,
+               nullif(ltrim(trim(o.deed_book), '0'), '') AS deed_book
         FROM {t(spec.parcels, "owner_snapshot")} o
         JOIN {t(spec.parcels, "party")} p USING (party_id)
         WHERE left(o.parcel_uid, 5) = ?""", [spec.county])  # noqa: S608  # fmt: skip
@@ -283,13 +340,33 @@ def prepare(con: duckdb.DuckDBPyConnection, lake: Path, source_id: str, spec: To
         """)
     con.execute(f"""CREATE TEMP TABLE tl_place AS
         SELECT d.uid, d.recorded_on, l.parcel_uid, {_town("l.parcel_uid", spec)} AS town
-        FROM tl_docs d JOIN tl_lots l USING (uid) WHERE d.doc_type = 'DEED'""")  # noqa: S608
-    # the day the owner list runs to: 99 of 100 of the deeds it ties were recorded by then
-    last = con.execute("SELECT quantile_disc(recorded_on, 0.99) FROM tl_place").fetchone()
+        FROM tl_docs d JOIN tl_lots l USING (uid) WHERE d.doc_type = 'DEED'
+          AND left(l.parcel_uid, 5) = ?""", [spec.county])  # noqa: S608  # fmt: skip
+    # the day the owner list runs to (module docstring); a month of very few deeds says nothing
+    last = con.execute(
+        """WITH deeds AS (
+            SELECT p.uid, p.recorded_on, EXISTS (SELECT 1 FROM tl_names n JOIN tl_owner o USING (k)
+                WHERE n.uid = p.uid AND n.role = 'grantee'
+                  AND o.parcel_uid = p.parcel_uid) AS listed FROM tl_place p),
+        months AS (SELECT last_day(recorded_on) AS day, count(*) AS n, avg(listed::INT) AS share
+                   FROM deeds GROUP BY 1),
+        full_months AS (SELECT * FROM months WHERE n >= 0.1 * (SELECT median(n) FROM months))
+        SELECT max(day) FROM full_months
+        WHERE share >= ? * (SELECT median(share) FROM full_months)""",
+        [LIST_SHARE],
+    ).fetchone()
     if last is None or last[0] is None:
         raise RuntimeError(f"{source_id}: no deed is tied to a parcel; run equity.deed_links "
                            "first")  # fmt: skip
     con.execute("CREATE TEMP TABLE tl_last AS SELECT ?::DATE AS day", [last[0]])
+    # parcels whose printed deed is tied to none, and the first day of its book, where the clerk's
+    # papers print books
+    con.execute("""CREATE TEMP TABLE tl_newer AS
+        WITH books AS (SELECT ltrim(trim(book), '0') AS book, min(recorded_on) AS day
+                       FROM tl_docs WHERE doc_type = 'DEED' GROUP BY 1)
+        SELECT l.parcel_uid, min(f.day) AS day FROM tl_list l JOIN books f ON f.book = l.deed_book
+        WHERE NOT EXISTS (SELECT 1 FROM tl_place p WHERE p.parcel_uid = l.parcel_uid
+                          AND p.recorded_on >= f.day) GROUP BY 1""")
     # a deed once for each name: is it on the receiving side, the giving side, or both
     con.execute("""CREATE TEMP TABLE tl_deed AS
         SELECT d.uid, d.recorded_on, n.k, bool_or(n.role = 'grantee') AS takes,
@@ -309,6 +386,10 @@ def prepare(con: duckdb.DuckDBPyConnection, lake: Path, source_id: str, spec: To
                           JOIN tl_loose b ON b.key = a.key AND b.whole
                           WHERE x.uid = p.uid AND x.role = 'lender' AND b.k = y.k)""",
                 [agency])  # fmt: skip
+    # the words of a name, for a buyer spelled in another way
+    con.execute("""CREATE TEMP TABLE tl_words AS
+        SELECT k, string_split(regexp_replace(k, '^org:[^:]*:', ''), ' ') AS w
+        FROM (SELECT k FROM tl_borrower UNION SELECT k FROM tl_deed WHERE takes)""")
     # names of deeds and of the list that are alike a borrower's; near: the same but for initials
     con.execute("""CREATE TEMP TABLE tl_like AS
         WITH b AS (SELECT * FROM tl_loose WHERE k IN (SELECT k FROM tl_borrower)),
@@ -367,10 +448,38 @@ def decide(con: duckdb.DuckDBPyConnection, out: str = "tl_result",
                bool_or(takes AND NOT gave AND NOT placed AND deed_on > loan_on) AS later,
                bool_or(takes AND NOT gave AND deed_on > loan_on
                        AND deed_on <= loan_on + {SOON_DAYS}) AS soon,
-               bool_or(gives AND NOT took AND (deed_on >= loan_on
-                       OR deed_on > (SELECT day FROM tl_last))) AS sold,
+               bool_or(gives AND NOT took AND (deed_on >= loan_on OR (NOT placed
+                       AND deed_on > (SELECT day FROM tl_last)))) AS sold,
                max(deed_on) FILTER (gives AND NOT took AND NOT placed) AS last_out
         FROM tl_act WHERE printed OR no_town GROUP BY 1""")  # noqa: S608
+    # the same day's deeds that may be the loan's own purchase, the buyer spelled in another way
+    con.execute(f"""CREATE OR REPLACE TEMP TABLE tl_spelled AS
+        WITH pairs AS (
+            SELECT f.uid, f.parcel_uid, d.uid AS deed, x.w AS mine, y.w AS theirs,
+                   coalesce(try_cast(n.instrument_number AS BIGINT) + 1
+                            = try_cast(m.instrument_number AS BIGINT), false) AS beside
+            FROM (SELECT uid, min(parcel_uid) AS parcel_uid FROM tl_fit GROUP BY 1
+                  HAVING count(DISTINCT parcel_uid) = 1) f
+            JOIN tl_docs m USING (uid) JOIN {borrowers} b USING (uid) JOIN tl_words x ON x.k = b.k
+            JOIN tl_deed d ON d.recorded_on = m.recorded_on AND d.takes
+            JOIN tl_docs n ON n.uid = d.uid
+            JOIN tl_words y ON y.k = d.k),
+        odd AS (SELECT DISTINCT uid, parcel_uid, deed, beside,
+                list_filter(mine, lambda a: length(a) > 1 AND NOT list_contains(theirs, a)) AS a,
+                list_filter(theirs, lambda a: length(a) > 1 AND NOT list_contains(mine, a)) AS b,
+                levenshtein(array_to_string(mine, ' '), array_to_string(theirs, ' ')) <= 3 AS close
+            FROM pairs WHERE beside OR list_has_any(mine, theirs))
+        SELECT DISTINCT o.uid FROM odd o JOIN tl_loan l USING (uid)
+        WHERE ((beside AND close) OR (len(a) = 1 AND len(b) = 1
+                 AND least(length(a[1]), length(b[1])) >= 4
+                 AND damerau_levenshtein(a[1], b[1]) = 1))
+          AND NOT EXISTS (SELECT 1 FROM tl_place p
+                          WHERE p.uid = o.deed AND p.parcel_uid = o.parcel_uid)
+          AND NOT EXISTS (SELECT 1 FROM tl_act g
+                          WHERE g.uid = o.uid AND g.deed = o.deed AND g.gives)
+          AND (EXISTS (SELECT 1 FROM tl_town t WHERE t.uid = o.deed AND t.town = l.town)
+               OR NOT EXISTS (SELECT 1 FROM tl_town t WHERE t.uid = o.deed
+                              AND t.town IS NOT NULL))""")  # noqa: S608
     con.execute(f"""CREATE OR REPLACE TEMP TABLE {out} AS
         SELECT uid, result, CASE WHEN result = 'tied' THEN parcel_uid END AS parcel_uid,
                CASE WHEN result = 'tied' THEN how END AS how,
@@ -379,13 +488,17 @@ def decide(con: duckdb.DuckDBPyConnection, out: str = "tl_result",
                 WHEN l.uid IN (SELECT uid FROM tl_lots) THEN 'has a parcel already'
                 WHEN l.town IS NULL THEN 'no single known town'
                 WHEN l.uid NOT IN (SELECT uid FROM {borrowers}) THEN 'no usable borrower name'
-                WHEN f.exact IS NOT TRUE THEN 'borrower is no known owner in that town'
+                WHEN f.exact IS NOT TRUE THEN 'borrower is no known owner there'
                 WHEN f.n > 1 THEN 'two or more parcels fit'
                 WHEN x.unknown OR (x.later AND f.how = 'list')
                 THEN 'a deed to the borrower has no known parcel'
                 WHEN x.soon THEN 'borrower bought land there within 30 days'
                 WHEN x.sold OR (f.how = 'deed' AND x.last_out >= f.deed_on)
                 THEN 'borrower deeded land there away'
+                WHEN l.uid IN (SELECT uid FROM tl_spelled)
+                THEN 'a deed that day names a buyer much like the borrower'
+                WHEN f.how = 'list' AND w.day > l.recorded_on
+                THEN 'the owner list''s deed is newer than the loan'
                 ELSE 'tied' END AS result
               FROM tl_loan l
               LEFT JOIN (SELECT uid, count(DISTINCT parcel_uid) AS n, bool_or(exact) AS exact,
@@ -394,7 +507,8 @@ def decide(con: duckdb.DuckDBPyConnection, out: str = "tl_result",
                                 string_agg(DISTINCT how, ' and ' ORDER BY how)
                                     FILTER (exact) AS how
                          FROM tl_fit GROUP BY 1) f USING (uid)
-              LEFT JOIN tl_doubt x USING (uid))""")  # noqa: S608
+              LEFT JOIN tl_doubt x USING (uid)
+              LEFT JOIN tl_newer w ON w.parcel_uid = f.parcel_uid)""")  # noqa: S608
 
 
 def rows(con: duckdb.DuckDBPyConnection) -> list[dict[str, Any]]:
@@ -422,7 +536,7 @@ def counts(con: duckdb.DuckDBPyConnection) -> dict[str, int]:
 
 
 def check(con: duckdb.DuckDBPyConnection) -> dict[str, dict[str, int]]:
-    """The rule against two facts it does not use (module docstring). A co-borrower 'differs' when
+    """The rule against facts it does not use (module docstring). A co-borrower 'differs' when
     no owner or deed of the parcel prints the same name: a new spelling, a married name and a
     wrong parcel all count against the rule."""
     con.execute("BEGIN")
@@ -435,6 +549,10 @@ def check(con: duckdb.DuckDBPyConnection) -> dict[str, dict[str, int]]:
         decide(con, "tl_hidden")
         hidden = con.execute("""SELECT count(*), count(*) FILTER (r.parcel_uid = t.parcel_uid)
             FROM tl_hidden r JOIN tl_truth t USING (uid) WHERE r.result = 'tied'""").fetchone()
+        lost = con.execute("""SELECT count(*), count(*) FILTER (r.result <> 'tied')
+            FROM tl_hidden r JOIN tl_truth t USING (uid)
+            WHERE r.uid IN (SELECT uid FROM tl_borrower) AND NOT EXISTS (SELECT 1 FROM tl_fit f
+                WHERE f.uid = r.uid AND f.parcel_uid = t.parcel_uid AND f.exact)""").fetchone()
     finally:
         con.execute("ROLLBACK")
     con.execute("""CREATE OR REPLACE TEMP TABLE tl_first AS
@@ -453,20 +571,31 @@ def check(con: duckdb.DuckDBPyConnection) -> dict[str, dict[str, int]]:
         FROM tl_one r JOIN tl_first f USING (uid) JOIN two USING (parcel_uid)
         WHERE r.result = 'tied'""").fetchone()
     assert hidden is not None
+    assert lost is not None
     assert second is not None
     return {"hidden deed": {"checked": hidden[0], "right": hidden[1]},
+            "land not found": {"checked": lost[0], "right": lost[1]},
             "second borrower": {"checked": second[0], "right": second[1]}}  # fmt: skip
 
 
 def run(lake: Path = LAKE, only: list[str] | None = None, log: Any = print, save: bool = True,
         measure: bool = False) -> dict[str, dict[str, Any]]:  # fmt: skip
-    approved, listed = load()
-    if save and approved is None:
-        raise SystemExit(f"config/{CONFIG}: the owner has not approved this rule; nothing written")
+    listed = load()
+    if unknown := sorted(set(only or ()) - set(listed)):
+        raise SystemExit(f"{unknown[0]}: not in config/{CONFIG}")
+    chosen = sorted(only or listed)
+    if save:
+        approved = [s for s in chosen if listed[s].approved]
+        for source_id in (waiting := [s for s in chosen if s not in approved]):
+            old = lake / source_id / "instrument_parcel" / FILE
+            still = f"; links of an earlier run are still in {old}" if old.exists() else ""
+            log(f"{source_id}: left out, the owner has not approved this rule for it{still}")
+        if not approved or (only and waiting):
+            raise SystemExit(f"config/{CONFIG}: the owner has not approved this rule for "
+                             f"{', '.join(waiting)}; nothing written")  # fmt: skip
+        chosen = approved
     out: dict[str, dict[str, Any]] = {}
-    for source_id in sorted(only or listed):
-        if source_id not in listed:
-            raise SystemExit(f"{source_id}: not in config/{CONFIG}")
+    for source_id in chosen:
         spec = listed[source_id]
         for src in (source_id, spec.parcels):
             if save and not any((lake / src / "_parts").glob("*.json")):

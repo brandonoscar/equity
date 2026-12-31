@@ -3,6 +3,7 @@ synthetic lake."""
 
 from __future__ import annotations
 
+import dataclasses
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -16,7 +17,7 @@ from tests.test_mortgage_links import Lake
 
 LIST = "zz.test.parcels"
 SPEC = town_loans.TownSpec(LIST, "99001", {"Testville": "10", "Mt. Test": "20"}, (r"\bAGCY\b",))
-APPROVED = date(2027, 1, 4)
+APPROVED = date(2026, 12, 30)
 A1, A2, A3, B1, B2 = "99001-1001", "99001-1002", "99001-1003", "99001-2001", "99001-2002"
 V, M = "Testville", "Mt. Test"
 
@@ -24,10 +25,10 @@ V, M = "Testville", "Mt. Test"
 class Town(Lake):
     """The mortgage tests' clerk, with towns for legal text and an owner list beside it."""
 
-    owners: tuple[tuple[str, str], ...] = ()
+    owners: tuple[tuple[str, str, str | None], ...] = ()
 
-    def own(self, parcel: str, *names: str) -> None:
-        self.owners += tuple((parcel, n) for n in names)
+    def own(self, parcel: str, *names: str, book: str | None = None) -> None:
+        self.owners += tuple((parcel, n, book) for n in names)
 
     def sale(self, uid: str, seller: str | list[str], buyer: str | list[str], lots: str = "",
              **kw: Any) -> None:  # fmt: skip
@@ -37,11 +38,11 @@ class Town(Lake):
         self.lots = [{"evidence": "{}", **x} for x in self.lots]
         super().write()
         _part(self.root, LIST, "owner_snapshot",
-              [{"parcel_uid": p, "party_id": f"o{i}", "superseded_at": None}
-               for i, (p, _) in enumerate(self.owners)])  # fmt: skip
+              [{"parcel_uid": p, "party_id": f"o{i}", "deed_book": b, "superseded_at": None}
+               for i, (p, _, b) in enumerate(self.owners)])  # fmt: skip
         _part(self.root, LIST, "party",
               [{"party_id": f"o{i}", "raw_name": n, "superseded_at": None}
-               for i, (_, n) in enumerate(self.owners)])  # fmt: skip
+               for i, (_, n, _) in enumerate(self.owners)])  # fmt: skip
         for source in (REC, LIST):  # the list of finished parts that a pull brings
             (self.root / source / "_parts").mkdir(exist_ok=True)
             (self.root / source / "_parts" / "00000.json").write_text('{"counts": {}}')
@@ -52,7 +53,7 @@ class Town(Lake):
 def lake(tmp_path: Path) -> Town:
     lake = Town(tmp_path / "lake")
     # there is always one owner of somewhere else with a loan, and the newest deed that the owner
-    # list ties: the list runs to 2025-11-20
+    # list ties: the list runs to the end of that month
     lake.deed("d0", "TESTELSE ZOE", B1, on="2025-11-20", legal=M)
     lake.loan("m0", "TESTELSE ZOE", on="2026-01-05", legal=M)
     lake.own(B1, "TESTELSE, ZOE")
@@ -73,7 +74,7 @@ def _result(lake: Town, uid: str = "m1") -> tuple[Any, ...]:
     return got
 
 
-NOT = ("borrower is no known owner in that town", None, None)
+NOT = ("borrower is no known owner there", None, None)
 TWO = ("two or more parcels fit", None, None)
 UNKNOWN = ("a deed to the borrower has no known parcel", None, None)
 SOON = ("borrower bought land there within 30 days", None, None)
@@ -94,7 +95,7 @@ def test_a_refinance_takes_the_parcel_a_deed_and_the_owner_list_give(lake: Town)
         "label": "linked by rule", "rule": "town_loan.same_owner_town@1",
         "mortgage": {"instrument_uid": "m1", "number": "4", "book": "10", "page": "4"},
         "town": V, "borrower_named_by": "deed and list", "deed_to_borrower": "d1",
-        "owner_list_to": "2025-11-20", "parcels_that_fit": 1,
+        "owner_list_to": "2025-11-30", "parcels_that_fit": 1,
         "recorded_on": "2021-06-01"}  # fmt: skip
     assert town_loans.counts(con)["tied"] == 2 and sum(town_loans.counts(con).values()) == 2
 
@@ -271,12 +272,17 @@ def test_a_deed_alone_outlives_a_sale_that_is_not_of_that_land(
     assert _result(lake) == ("tied", A1, "deed")
 
 
-def test_one_late_deed_does_not_move_the_day_the_list_runs_to(lake: Town) -> None:
-    for i in range(120):
-        lake.deed(f"x{i}", "TESTBUYER LEE", f"99001-{3000 + i}", on="2025-12-01", legal=M)
-    lake.deed("x", "TESTBUYER LEE", "99001-3900", on="2026-12-01", legal=M)
+def test_the_owner_list_runs_to_its_last_month_with_the_buyers_on_it(lake: Town) -> None:
+    for month, n, listed in (("2025-08", 20, 20), ("2025-09", 20, 18), ("2025-10", 20, 17),
+                             ("2025-12", 1, 1), ("2025-07", 20, 20)):  # fmt: skip
+        for i in range(n):  # 17 of 20 is less than nine tenths of the usual 19 of 20
+            lot, buyer = f"99001-3{month[-2:]}{i:02}", f"TESTBUYER{i} LEE{month[-2:]}"
+            lake.deed(f"x{lot}", buyer, lot, on=f"{month}-05", legal=M)
+            lake.own(lot, buyer if i < listed else "TESTSELLER ANN")
+    con = _decided(lake)  # and a month of one or two deeds is too few to say
+    assert con.execute("SELECT day FROM tl_last").fetchone() == (date(2025, 9, 30),)
     lake.own(A1, ADA)
-    lake.sale("d1", ADA, BO, on="2026-02-02", legal=V)
+    lake.sale("d1", ADA, BO, on="2025-10-02", legal=V)
     lake.loan("m1", ADA, on="2026-06-01", legal=V)
     assert _result(lake) == SOLD
 
@@ -332,6 +338,9 @@ def test_a_sale_after_the_list_was_made_leaves_a_later_loan_open(lake: Town) -> 
     lake.sale("d1", ADA, BO, on="2026-02-02", legal=V)
     lake.loan("m1", ADA, on="2026-06-01", legal=V)
     assert _result(lake) == SOLD
+    lake.lots.append({"instrument_uid": "d1", "parcel_uid": A2, "superseded_at": None,
+                      "method": "book_page_xref"})  # fmt: skip
+    assert _result(lake) == ON_LIST  # it was other land, sold before the loan
 
 
 BOTH = ("tied", A1, "deed and list")
@@ -398,6 +407,7 @@ def test_check_hides_the_deed_and_looks_for_the_second_borrower(lake: Town) -> N
     assert len(before[1]) == before[0]["tied"] == 4
     for _ in range(2):
         assert town_loans.check(con) == {"hidden deed": {"checked": 2, "right": 1},
+                                         "land not found": {"checked": 1, "right": 0},
                                          "second borrower": {"checked": 2, "right": 1}}  # fmt: skip
     town_loans.decide(con)
     assert (town_loans.counts(con), town_loans.rows(con)) == before
@@ -410,24 +420,43 @@ def test_run_writes_only_once_the_owner_approves(
     lake.loan("m1", ADA, on="2021-06-01", legal=V)
     root = lake.write()
     out = root / REC / "instrument_parcel" / town_loans.FILE
-    monkeypatch.setattr(town_loans, "load", lambda: (None, {REC: SPEC}))
+    monkeypatch.setattr(town_loans, "load", lambda: {REC: SPEC})
     with pytest.raises(SystemExit, match="not approved"):
         town_loans.main(["run", "--lake", str(root)])
     assert town_loans.main(["check", "--lake", str(root)]) == 0 and not out.exists()
     assert "tied 2;" in capsys.readouterr().out
     with pytest.raises(SystemExit, match="not in config"):
         town_loans.run(root, ["zz.other"], save=False)
-    monkeypatch.setattr(town_loans, "load", lambda: (APPROVED, {REC: SPEC}))
+    # a clerk not approved is left out of a full run, and refused by name
+    monkeypatch.setattr(town_loans, "load", lambda: {
+        REC: dataclasses.replace(SPEC, approved=APPROVED), "zz.wait": SPEC})  # fmt: skip
+    with pytest.raises(SystemExit, match=r"not approved this rule for zz\.wait; nothing written"):
+        town_loans.run(root, [REC, "zz.wait"])
+    assert not out.exists()
     monkeypatch.setattr(town_loans, "METHOD", "same_day_deed")  # until a migration adds its own
+    capsys.readouterr()
     for _ in range(2):  # its own rows are never read back in
         assert town_loans.run(root)[REC]["tied"] == 2
         got = duckdb.execute("SELECT instrument_uid, parcel_uid FROM read_parquet(?) ORDER BY 1",
                              [str(out)]).fetchall()  # fmt: skip
         assert got == [("m0", B1), ("m1", A1)]
+    said = capsys.readouterr().out
+    assert "zz.wait: left out, the owner has not approved this rule for it\n" in said
+    monkeypatch.setattr(town_loans, "load", lambda: {
+        REC: SPEC, "zz.on": dataclasses.replace(SPEC, approved=APPROVED)})  # fmt: skip
+    with pytest.raises(SystemExit, match="no list of finished parts"):
+        town_loans.run(root)  # an approval taken back: the rows are still there, and it says so
+    assert f"links of an earlier run are still in {out}" in capsys.readouterr().out
+    monkeypatch.setattr(town_loans, "load", lambda: {REC: SPEC})
+    with pytest.raises(SystemExit, match="nothing written"):
+        town_loans.run(root)
+    assert f"links of an earlier run are still in {out}" in capsys.readouterr().out
+    monkeypatch.setattr(town_loans, "load", lambda: {
+        REC: dataclasses.replace(SPEC, approved=APPROVED)})  # fmt: skip
     (root / LIST / "_parts" / "00000.json").unlink()  # nothing says what a full list is
     with pytest.raises(SystemExit, match=r"zz\.test\.parcels: no list of finished parts"):
         town_loans.run(root)
-    assert town_loans.run(root, save=False)[REC]["tied"] == 2
+    assert town_loans.run(root, [REC], save=False)[REC]["tied"] == 2
 
 
 def test_a_missing_part_or_no_tied_deed_stops_the_run(lake: Town) -> None:
@@ -444,21 +473,126 @@ def test_a_missing_part_or_no_tied_deed_stops_the_run(lake: Town) -> None:
         town_loans.prepare(duckdb.connect(), root, REC, SPEC)
 
 
-def test_the_settings() -> None:
-    approved, clerks = town_loans.load()
-    assert approved is None  # only the owner turns the rule on
+def test_a_clerk_who_prints_no_town_takes_the_one_parcel_in_the_county(lake: Town) -> None:
+    lake.own(A1, ADA)  # one parcel in the county
+    lake.loan("m1", ADA, on="2021-06-01", legal=M)
+    lake.own(A2, "TESTTWO BEA")  # two, in two towns: which one is not known
+    lake.own(B2, "TESTTWO BEA")
+    lake.loan("m2", "TESTTWO BEA", on="2021-06-01")
+    lake.sale("d3", "TESTSELL SID", "TESTNOLOT CAL", on="2020-01-06")  # a deed tied to no parcel
+    lake.own(A3, "TESTNOLOT CAL")
+    lake.loan("m3", "TESTNOLOT CAL", on="2021-06-01")
+    lake.deed("d4", "TESTAWAY DOT", "99003-1001", on="2020-01-06")  # in another county's list
+    lake.loan("m4", "TESTAWAY DOT", on="2021-06-01")
+    con = duckdb.connect()
+    town_loans.prepare(con, lake.write(), REC, dataclasses.replace(SPEC, towns={}))
+    town_loans.decide(con)
+    got = dict(con.execute("SELECT uid, result FROM tl_result").fetchall())
+    assert got == {"m0": "tied", "m1": "tied", "m2": "two or more parcels fit",
+                   "m3": "a deed to the borrower has no known parcel",
+                   "m4": "borrower is no known owner there"}  # fmt: skip
+    assert {r["evidence"]["town"] for r in town_loans.rows(con)} == {town_loans.COUNTY}
+    lake.loan("m5", ADA, on="2021-06-01", legal="Elsewhere")  # it does say something of the land
+    with pytest.raises(RuntimeError, match="more than one text for the land"):
+        town_loans.prepare(duckdb.connect(), lake.write(), REC,
+                           dataclasses.replace(SPEC, towns={}))  # fmt: skip
+
+
+SPELLED = ("a deed that day names a buyer much like the borrower", None, None)
+NEWER = ("the owner list's deed is newer than the loan", None, None)
+
+
+@pytest.mark.parametrize(("borrower", "buyer", "deed", "says"), [
+    ("TESTOWNER ADAM", "TESTOWNR ADAM", {}, SPELLED),  # a letter less
+    ("TESTOWNER ADAM", "TESTONWER ADAM J", {}, SPELLED),  # two letters changed places
+    ("TESTOWNER ADAM J", "TESTONWER ADAM", {}, SPELLED),
+    ("TESTOWNER ADAM", "TESTOWNER EDAM", {"lots": B1}, SPELLED),
+    ("TEST HOLDINGS LLC", "TEST HOLDNGS LLC", {}, SPELLED),
+    ("TESTOWNER ADAM", "TESTOWNER ADELE", {}, ON_LIST),  # another name
+    ("TESTOWNER ADA", "TESTOWNER IDA", {}, ON_LIST),  # so are two short ones
+    ("TESTOWNER ADAM", "TESTOWNR EDAM", {}, ON_LIST),
+    ("TESTOWNER ADAM", "TESTOWNR ADAM", {"lots": A1}, ON_LIST),  # it is this parcel
+    ("TESTOWNER ADAM", "TESTOWNR ADAM", {"on": "2021-05-31"}, ON_LIST),
+    ("TESTOWNER ADAM", "TESTOWNR ADAM", {"legal": M}, ON_LIST),  # land in another town
+    ("TESTOWNER ADAM", "TESTOWNR ADAM", {"legal": None}, SPELLED),
+    ("TESTOWNER ADAM", "TESTOWNR ADAM", {"legal": "Nowhere"}, SPELLED),
+    ("TESTOWNER ADAM", "TESTOWNER ADELE", {"last": True}, SPELLED),  # numbered just before
+    ("TESTOWNER ADAM", "TESTOTHER ADAM", {"last": True}, SPELLED),
+    ("TESTOWNER ADAM", "TESTONER EDAM", {"last": True}, SPELLED),  # both words
+    ("TESTOWNER ADAM", "SOMEBODY ADAM", {"last": True}, ON_LIST),  # a first name is no spelling
+    ("TESTOWNER ADAM", "TESTOWNER ADELE", {"last": True, "lots": A1}, ON_LIST),
+    ("TESTOWNER ADAM", "TESTOWNER ADELE", {"last": True, "seller": "TESTOWNER ADAM"}, SOLD),
+    ("TESTOWNER ADAM", ["TESTOWNER ADAM", "TESTOWNER EVE"],  # adds a second name to their own deed
+     {"last": True, "seller": "TESTOWNER ADAM"}, ON_LIST),
+    ("TESTOWNER ADAM", BO, {"seller": "TESTOWNR ADAM"}, ON_LIST),  # who sells is not who buys
+])  # fmt: skip
+def test_a_purchase_that_day_under_another_spelling(
+    lake: Town, borrower: str, buyer: str | list[str], deed: dict[str, Any], says: Any
+) -> None:
+    lake.deed("d9", "TESTOWNR ADAM", B2, on="2019-06-01", legal=M)
+    kw = {"lots": "", "on": "2021-06-01", "legal": V, "seller": "TESTSELLER ANN", **deed}
+    lake.own(A1, borrower)
+    if not kw.pop("last", False):
+        lake.sale("d1", kw.pop("seller"), buyer, **kw)
+        lake.deed("d2", "TESTNOBODY VIC", on="2021-06-01", legal=V)
+    else:
+        lake.sale("d1", kw.pop("seller"), buyer, **kw)
+    lake.loan("m1", borrower, on="2021-06-01", legal=V)
+    assert _result(lake) == says
+
+
+def test_a_parcel_whose_printed_deed_is_newer_than_the_loan(lake: Town) -> None:
+    lake.own(A1, ADA, book="010")  # the clerk's book 10 begins 2025-11-20, and no deed is tied
+    lake.loan("m1", ADA, on="2021-06-01", legal=V)
+    lake.loan("m2", ADA, on="2025-11-20", legal=V)
+    lake.own(A2, CAL, book="7")  # a book that nothing here dates
+    lake.loan("m3", CAL, on="2021-06-01", legal=V)
+    lake.deed("d4", "TESTOWNER DOT", A3, on="2025-11-25", legal=V)  # its own deed is known
+    lake.own(A3, "TESTOWNER DOT", book="10")
+    lake.loan("m4", "TESTOWNER DOT", on="2025-11-26", legal=V)
+    assert _result(lake) == NEWER
+    assert _result(lake, "m2") == ON_LIST
+    assert _result(lake, "m3") == ("tied", A2, "list")
+    assert _result(lake, "m4") == ("tied", A3, "deed and list")
+    lake.own("99001-1005", "TESTOWNER EVE", book="10")  # a deed to somebody else before hers
+    lake.deed("d5", BO, "99001-1005", on="2018-05-01", legal=V)
+    lake.loan("m5", "TESTOWNER EVE", on="2021-06-01", legal=V)
+    lake.own("99001-1006", "TESTOWNER GUS", book="10")  # a deed to him, and a newer one printed
+    lake.deed("d6", "TESTOWNER GUS", "99001-1006", on="2018-05-01", legal=V)
+    lake.loan("m6", "TESTOWNER GUS", on="2021-06-01", legal=V)
+    for d in lake.docs:
+        d["book"] = "3" if d["instrument_uid"] in ("d5", "d6") else d["book"]
+    assert _result(lake, "m5") == NEWER
+    assert _result(lake, "m6") == ("tied", "99001-1006", "deed and list")
+    for d in lake.docs:  # a clerk who prints no book: nothing dates the list's
+        d["book"] = None
+    assert _result(lake) == ON_LIST
+
+
+def test_the_settings(tmp_path: Path) -> None:
+    clerks = town_loans.load()
+    assert {c.approved for c in clerks.values()} == {None}  # only the owner turns the rule on
     assert len(clerks["ny.westchester.clerk_index"].towns) == 25
-    good = {"parcels": LIST, "county": "99001", "towns": {"Testville": "10"},
-            "agencies": []}  # fmt: skip
-    assert town_loans.parse({"approved": APPROVED, "clerks": {REC: good}})[0] == APPROVED
+    assert not clerks["ny.erie.clerk_index"].towns
+    good: dict[str, Any] = {"approved": None, "parcels": LIST, "county": "99001",
+                            "towns": {"Testville": "10"}, "agencies": []}  # fmt: skip
+    assert town_loans.parse({"clerks": {REC: {**good, "approved": APPROVED}}})[REC].approved
+    assert not town_loans.parse({"clerks": {REC: {**good, "towns": "whole county"}}})[REC].towns
     for bad, says in (({**good, "x": 1}, "nothing else"), ({**good, "county": "9"}, "five digits"),
                       ({**good, "towns": {}}, "start of its parcel ids"),
+                      ({**good, "towns": "county"}, "or be 'whole county'"),
                       ({**good, "towns": {"A": "10", "B": "10"}}, "of one length"),
                       ({**good, "towns": {"A": "10", "B": "200"}}, "of one length"),
+                      ({**good, "approved": "yes"}, "approved must be a day"),
+                      ({**good, "approved": date(2999, 1, 1)}, "a day still to come"),
                       ({**good, "agencies": "AGCY"}, "a list of patterns")):  # fmt: skip
         with pytest.raises(ValueError, match=says):
             town_loans.parse({"clerks": {REC: bad}})
-    with pytest.raises(ValueError, match="approved"):
-        town_loans.parse({"approved": "yes", "clerks": {REC: good}})
+    with pytest.raises(ValueError, match="nothing beside it"):
+        town_loans.parse({"approved": APPROVED, "clerks": {REC: good}})
     with pytest.raises(ValueError, match="non-empty mapping"):
         town_loans.parse({"clerks": {}})
+    twice = "clerks:\n  a.b: {approved: null, towns: whole county, approved: 2026-12-30}\n"
+    (tmp_path / town_loans.CONFIG).write_text(twice)
+    with pytest.raises(ValueError, match="approved is given twice"):
+        town_loans.load(tmp_path)
