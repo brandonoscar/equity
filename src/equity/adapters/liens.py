@@ -312,6 +312,9 @@ Config keys:
                       e.g. the additional buyers of a transfer declaration
   date_is_text        arcgis: date_field is ISO text, so windows compare strings, not DATEs
   excel_dates         xlsx: fields holding Excel serial day numbers, turned into ISO dates
+  serial_dates        {field: year field}: a field that holds an ISO date on some rows and a
+                      spreadsheet day number on others, turned into ISO dates; anything else
+                      ('2/23/023') becomes Jan 1 of the row's year field
   us_dates            file apis: fields holding M/D/YYYY dates, turned into ISO dates
   us_short_dates      file apis: fields holding M/D/YY or M.D.YY dates (a two-digit year), into
                       ISO dates: 20YY, or 19YY when 20YY would be more than a year after the
@@ -520,6 +523,10 @@ Config keys:
                       printed word mapped, an unlisted word stops the load), and the
                       record carries that status's mark: " (satisfied)" for paid,
                       " (vacated)", " (released)", " (dismissed)", " (written off)"
+  ended_match         optional {field, status: {pattern: status}}: a list that keeps ended
+                      cases, told apart only by its free-text note. The first pattern found in
+                      the field gives the record that status's mark (statuses as above); a
+                      note that matches none leaves the record as it is
   parties           list of {role, name: field|[fields] | const: text, split (optional
                                separator, or a list of them: one field holding several names,
                                e.g. ' | '), strip (optional characters trimmed from each
@@ -3404,6 +3411,12 @@ class LienAdapter(Adapter):
                 and not (cfg.get("satisfied_needs_no_balance") and amount)
             ):
                 doc_raw += " (satisfied)"  # no satisfaction date is published: marked only
+            elif ended := cfg.get("ended_match"):
+                notes = [str(r.get(ended["field"]) or "") for r in rows]
+                for pattern, status in ended["status"].items():
+                    if any(re.search(str(pattern), n) for n in notes):
+                        doc_raw += debt_status.mark(str(status))
+                        break
             if amount == 0 and cfg.get("zero_amount_is_blank"):
                 amount = None  # 0.00 printed for 'no judgment yet', not a judgment of $0
             lapse_field = cfg.get("lapse_date")
@@ -3696,6 +3709,12 @@ class LienAdapter(Adapter):
         for name, f in (self.config.get("date_years") or {}).items():
             day = _date(row.get(f))
             row = {**row, name: str(day.year) if day else None}
+        for f, year in (self.config.get("serial_dates") or {}).items():
+            iso = excel_date(row.get(f)) or ""
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", iso):
+                y = str(row.get(year) or "").strip()[:4]
+                iso = f"{y}-01-01" if y.isdigit() and len(y) == 4 else ""
+            row = {**row, f: iso or None}
         for f in self.config.get("number_dates") or ():
             n = str(row.get(f) or "").strip()
             row = {**row, f: f"{n[:4]}-{n[4:6]}-{n[6:]}" if n.isdigit() and len(n) == 8 else None}

@@ -210,4 +210,4 @@ terms:
   checked_on: 2026-12-09
   robots_checked_on: 2026-12-09
   cost_model: free
-  owner_decision: "2026-12-09: owner approved building ut.utah.recorder_index under the site's 'personal or informational use' terms"
+  owner_decision: "2026-12-09: owner approved building ut.utah.recorder_index under the site's 'personal or informational use' terms; 2026-12-29: owner paused it over the same terms (config/paused_sources.yaml)"

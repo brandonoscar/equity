@@ -100,6 +100,11 @@ pauses:
     published: "the licence of the Muncie Land Bank's layer"
     sure: high
     checked_on: 2026-12-28
+  - sources: [in.delaware.tax_sale_results_2025, in.delaware.tax_sale_history]
+    says: "earlier editions of the same compilation; these two layers print no licence of their own"
+    published: "the licence of the Muncie Land Bank's 2026 layer"
+    sure: medium
+    checked_on: 2026-12-28
   # Owner, 2026-12-28: pause both. Replaces the owner's approval of 2026-12-09.
   - sources: [ut.utah.delinquent_taxes, ut.utah.recorder_index]
     says: "copying is allowed for personal or informational use, which may not cover a business"

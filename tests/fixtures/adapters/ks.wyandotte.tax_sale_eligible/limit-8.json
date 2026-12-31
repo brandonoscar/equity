@@ -1,0 +1,70 @@
+{
+ "layer": "https://gisweb.wycokck.org/arcgis/rest/services/UGMAPS/UGMAPS_4_V02_Parcels/MapServer/1",
+ "rows": [
+  {
+   "DELQ_CODE": "P",
+   "LAND_USE": "Single family residence (detached)",
+   "OBJECTID": 1,
+   "ORIONID": "R70625",
+   "PARCEL": "961310",
+   "VACANT": null
+  },
+  {
+   "DELQ_CODE": "2",
+   "LAND_USE": "Residential highest and best use",
+   "OBJECTID": 2,
+   "ORIONID": "R42343",
+   "PARCEL": "933502",
+   "VACANT": "Y"
+  },
+  {
+   "DELQ_CODE": "P",
+   "LAND_USE": "Single family residence (detached)",
+   "OBJECTID": 3,
+   "ORIONID": "R42093",
+   "PARCEL": "030800",
+   "VACANT": null
+  },
+  {
+   "DELQ_CODE": "3",
+   "LAND_USE": "Single family residence (detached)",
+   "OBJECTID": 4,
+   "ORIONID": "R69738",
+   "PARCEL": "079666",
+   "VACANT": null
+  },
+  {
+   "DELQ_CODE": "2",
+   "LAND_USE": "Residential highest and best use",
+   "OBJECTID": 5,
+   "ORIONID": "R69722",
+   "PARCEL": "911908",
+   "VACANT": "Y"
+  },
+  {
+   "DELQ_CODE": "Y",
+   "LAND_USE": "Single family residence (detached)",
+   "OBJECTID": 6,
+   "ORIONID": "R69498",
+   "PARCEL": "078633",
+   "VACANT": null
+  },
+  {
+   "DELQ_CODE": "3",
+   "LAND_USE": "Single family residence (detached)",
+   "OBJECTID": 7,
+   "ORIONID": "R69743",
+   "PARCEL": "079671",
+   "VACANT": null
+  },
+  {
+   "DELQ_CODE": "Y",
+   "LAND_USE": "Single family residence (detached)",
+   "OBJECTID": 8,
+   "ORIONID": "R69751",
+   "PARCEL": "079684",
+   "VACANT": null
+  }
+ ],
+ "where": "(DELQ_CODE IN ('P','2','3','Y') AND OWNER_NAME NOT LIKE '%LANDBANK%' AND OWNER_NAME NOT LIKE '%LAND BANK%' AND OWNER_NAME NOT LIKE 'UNIFIED GOV%' AND OWNER_NAME NOT LIKE 'CITY OF %' AND OWNER_NAME NOT LIKE 'STATE OF %' AND OWNER_NAME NOT LIKE 'HOUSING AUTH%')"
+}
