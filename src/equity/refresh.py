@@ -316,14 +316,21 @@ def due(
 ) -> list[str]:
     """Sources whose refresh is due, never-refreshed first, then oldest refresh first.
     A rebuild/listing source that has not finished its first load is left to `lake run`;
-    a polled feed is due from the start (its first poll is its first load). A source whose last
+    a polled feed is due from the start (its first poll is its first load), unless the hosted
+    loader is loading it (lake.hosted_sources): two loaders of one source at once each find the
+    other's parts in storage, and the push is refused. A source whose last
     try was refused waits until retry_at and is ordered by that try, so one that can never
     finish does not take a place in every run."""
+    from equity.lake import hosted_sources
+
+    hosted = hosted_sources()
     found: list[tuple[datetime, str]] = []
     floor = datetime.min.replace(tzinfo=UTC)
     for sid in source_ids if source_ids is not None else registered():
         rule = rule_for(sid, rule_list)
         if rule is None:
+            continue
+        if rule.mode == "append" and sid in hosted and not (lake / sid / "_counts.json").exists():
             continue
         src = lake / sid
         built = (src / "_counts.json").exists()
@@ -359,10 +366,13 @@ def lanes(lake: Path, source_ids: list[str]) -> tuple[list[str], list[str]]:
     second lane. `lake run` orders by source kind, not by how a source behaves, and builds a
     few at a time, so four lists that never finish once held every slot for the whole run
     (2026-12-26 and 27: 2, 1 and 0 of about 300 sources refreshed). The workflow builds the
-    first lane, then gives what time is left to the second."""
+    first lane, then gives what time is left to the second. A court feed is always in the first:
+    in the second it could wait for a list that takes all the time there is."""
+    from equity.lake import is_court_feed
+
     tries = {s: failed_try(lake / s) or {} for s in source_ids}
-    slow = {s for s, rec in tries.items()
-            if rec.get("reason") == "build not finished" or _days_left(lake / s)}  # fmt: skip
+    slow = {s for s, rec in tries.items() if not is_court_feed(s)
+            and (rec.get("reason") == "build not finished" or _days_left(lake / s))}  # fmt: skip
     return [s for s in source_ids if s not in slow], [s for s in source_ids if s in slow]
 
 

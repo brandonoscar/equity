@@ -1,6 +1,7 @@
 """Failing cases for PR 390 (invented names only). Each asserts the behaviour expected."""
 
 import pytest
+
 from equity.matching.org_conflict import (
     conversions_from_history,
     forms_conflict,

@@ -1,0 +1,69 @@
+{
+ "rows": [
+  {
+   "account": "08042942",
+   "assessment": "43,200",
+   "balance_due": "998.98",
+   "description": "TESTOWNER 488E8A",
+   "owner": "TESTOWNER 793891 LLC",
+   "sale_date": "2026-06-09"
+  },
+  {
+   "account": "13027331",
+   "assessment": "74,267",
+   "balance_due": "784.33",
+   "description": "TESTOWNER 10F9BF",
+   "owner": "TESTOWNER 503C8C LLC",
+   "sale_date": "2026-06-09"
+  },
+  {
+   "account": "05034671",
+   "assessment": "139,100",
+   "balance_due": "1518.77",
+   "description": "TESTOWNER 0DCCE8",
+   "owner": "TESTOWNER F37E0E LLC",
+   "sale_date": "2026-06-09"
+  },
+  {
+   "account": "05003008",
+   "assessment": "72,900",
+   "balance_due": "2009.53",
+   "description": "TESTOWNER E335FC",
+   "owner": "TESTOWNER 1E0A07",
+   "sale_date": "2026-06-09"
+  },
+  {
+   "account": "09063374",
+   "assessment": "45,900",
+   "balance_due": "492.39",
+   "description": "TESTOWNER F30709",
+   "owner": "TESTOWNER 31BC3C",
+   "sale_date": "2026-06-09"
+  },
+  {
+   "account": "09074309",
+   "assessment": "600,800",
+   "balance_due": "3123.20",
+   "description": "TESTOWNER 26552D",
+   "owner": "TESTOWNER CF4B14",
+   "sale_date": "2026-06-09"
+  },
+  {
+   "account": "09089918",
+   "assessment": "273,400",
+   "balance_due": "6155.90",
+   "description": "TESTOWNER 9E366A",
+   "owner": "TESTOWNER 280ACB",
+   "sale_date": "2026-06-09"
+  },
+  {
+   "account": "08019657",
+   "assessment": "194,700",
+   "balance_due": "895.40",
+   "description": "TESTOWNER 12E3E9",
+   "owner": "TESTOWNER 0B6A4E",
+   "sale_date": "2026-06-09"
+  }
+ ],
+ "url": "https://www.wicomicocounty.org/DocumentCenter/View/14099/NEWSPAPER-LISTING-6226"
+}

@@ -1,0 +1,48 @@
+source_id: oh.kent.delinquent_utility_charges
+state: OH
+county_fips: "39133"   # Portage County (city of Kent)
+# City of Kent, Ohio: unpaid water, sewer, storm water and recycling charges that Ordinance 2026-76
+# certifies to the Portage County Auditor for the real estate tax list, a lien on the property served
+# (Exhibit A, "2026 Delinquent Fines and Utility Fees"). Each line has the owner, the property, its
+# parcel, one amount and the date of the charge, which is the date used here. 124 lines on 76 parcels,
+# $360,393.99, the total it prints. The ordinance lets the city take off what is paid before the
+# certification, and that, or a later payment, is not marked.
+# The file is a scan with the text the city's software read from it: the amounts add up to the printed
+# total and all 76 parcels are in oh.statewide.parcels (2026-12-28), but a letter or digit in a name or
+# address can be wrong.
+# A new ordinance each year at a new address. Debt kind: utility_lien.
+api: pdf
+url: https://www.kentohio.gov/media/3agf3iou/2026-76-memo-cert-of-delinquent-utility-debtors.pdf
+pdf_engine: pdfminer
+header: Owner Name
+pdf_blocks:
+  start: '[0-9]{2}-[0-9]{3}-[0-9]{2}-[0-9]{2}-[0-9]{3}-[0-9]{3}\s*\$?\s*[0-9,]+\.[0-9]{2}'
+  run_sep: " "
+  line_sep: " // "
+  fields:   # the owner runs to the house number
+    owner_name: '^\s*(\S.*?)\s+[0-9]+[.\s]\s*\S.*?\s[0-9]{2}-[0-9]{3}-'
+    service_address: '^\s*\S.*?\s+([0-9]+[.\s]\s*\S.*?)\s+[0-9]{2}-[0-9]{3}-'
+    parcel_number: '([0-9]{2}-[0-9]{3}-[0-9]{2}-[0-9]{2}-[0-9]{3}-[0-9]{3})'
+    amount_due: '[0-9]{3}-[0-9]{3}\s*\$?\s*([0-9,]+\.[0-9]{2})'
+    charge_date: '\s([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'
+    location_id: '([0-9]{3,6}\.[0-9])\s*(?:$| //)'
+  require: [owner_name, service_address, parcel_number, amount_due, charge_date]
+us_dates: [charge_date]
+date_field: charge_date
+uid: [parcel_number, location_id, charge_date, amount_due]
+doc_type: STATUTORY_LIEN
+doc_type_raw: City of Kent delinquent utility charge certified to the county tax list
+amount: amount_due
+parties:
+  - role: debtor
+    name: owner_name
+    address: {line1: service_address, city_const: Kent, state_const: OH}
+  - {role: creditor, const: City of Kent, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "39133"}
+extra_pii: [owner_name, service_address]
+terms:
+  url: https://www.kentohio.gov/
+  summary: "City of Kent ordinance, a free PDF on the city's site, no login, CAPTCHA or fee; no reuse limit stated in the file. robots.txt does not disallow the path."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free

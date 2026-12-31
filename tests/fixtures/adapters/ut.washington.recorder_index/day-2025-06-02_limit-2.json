@@ -1,0 +1,602 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "SUBSTITUTION TRUSTEE & RECONVEYANCE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 57710D",
+    "TESTOWNER 503991"
+   ],
+   "grantors": [
+    "TESTOWNER 794F87 INC",
+    "TESTOWNER AA1C67 CORP",
+    "TESTOWNER C3C0FF"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20250018906",
+   "page": null,
+   "refs": [
+    "20150028560"
+   ],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "TRUST DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER BA0341 LLC",
+    "TESTOWNER 794F87 INC"
+   ],
+   "grantors": [
+    "TESTOWNER F7692D",
+    "TESTOWNER 86CE64"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20250018907",
+   "page": null,
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "TRUST DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 836379"
+   ],
+   "grantors": [
+    "TESTOWNER 4FED83"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20250018908",
+   "page": null,
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "RELEASE OF JUDGMENT LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 53BF62"
+   ],
+   "grantors": [
+    "TESTOWNER 39F637"
+   ],
+   "legal": [],
+   "number": "20250018912",
+   "page": null,
+   "refs": [
+    "20190013247"
+   ],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "RELEASE OF JUDGMENT LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER B6F9D1"
+   ],
+   "grantors": [
+    "TESTOWNER C59A09 LLC"
+   ],
+   "legal": [],
+   "number": "20250018913",
+   "page": null,
+   "refs": [
+    "20220046397"
+   ],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "QUIT CLAIM DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 95FA60"
+   ],
+   "grantors": [
+    "TESTOWNER DC82F9"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20250018914",
+   "page": null,
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "REQUEST FOR NOTICE",
+   "filed": "06/02/2025",
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER 8165C1"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20250018916",
+   "page": null,
+   "refs": [
+    "20200057012"
+   ],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "SUBSTITUTION TRUSTEE & RECONVEYANCE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER F57584",
+    "TESTOWNER 79DCC6"
+   ],
+   "grantors": [
+    "TESTOWNER 794F87 INC",
+    "TESTOWNER 969AE5 LLC",
+    "TESTOWNER CAF37E",
+    "TESTOWNER 7C2E57 INC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20250018917",
+   "page": null,
+   "refs": [
+    "20210077607"
+   ],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "SUBORDINATION AGREEMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER C3700E"
+   ],
+   "grantors": [
+    "TESTOWNER C3700E"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20250018931",
+   "page": null,
+   "refs": [
+    "20230020182"
+   ],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "DEFAULT JUDGMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 04FC37"
+   ],
+   "grantors": [
+    "TESTOWNER 67E799",
+    "TESTOWNER 981884"
+   ],
+   "legal": [],
+   "number": "20250018932",
+   "page": null,
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "DEED OF RECONVEYENCE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 72AE22 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER F11BD3",
+    "TESTOWNER AB2840"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20250018933",
+   "page": null,
+   "refs": [
+    "20230033511"
+   ],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "PARTIAL RECONVEYANCE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 1D5B65 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER F4272F LLC",
+    "TESTOWNER EC8E8E"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20250018935",
+   "page": null,
+   "refs": [
+    "20220053888",
+    "20220053889"
+   ],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "UCC TERMINATION",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 02E1B6"
+   ],
+   "grantors": [
+    "TESTOWNER 0FA476"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20250018936",
+   "page": null,
+   "refs": [
+    "20220026031"
+   ],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "WARRANTY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER E7073F LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 362EDE LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20250018937",
+   "page": null,
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "QUIT CLAIM DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 71C8E7"
+   ],
+   "grantors": [
+    "TESTOWNER 71C8E7",
+    "TESTOWNER 9C7424"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20250018938",
+   "page": null,
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "WARRANTY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER E7073F LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 362EDE LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20250018939",
+   "page": null,
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "SPECIAL WARRANTY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 305926",
+    "TESTOWNER DF05F8"
+   ],
+   "grantors": [
+    "TESTOWNER D79518 INC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20250018942",
+   "page": null,
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "TRANSFER ON DEATH",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 0624DE",
+    "TESTOWNER DCB039"
+   ],
+   "grantors": [
+    "TESTOWNER 68FE61",
+    "TESTOWNER 9EC106"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20250018944",
+   "page": null,
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "SUBORDINATION AGREEMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER C3700E"
+   ],
+   "grantors": [
+    "TESTOWNER C3700E"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20250018945",
+   "page": null,
+   "refs": [
+    "20230020182",
+    "20250018930"
+   ],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "SUBSTITUTION OF TRUSTEE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 1D8E05 CO"
+   ],
+   "grantors": [
+    "TESTOWNER 0F05AF INC",
+    "TESTOWNER EA29D0 CO"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20250018946",
+   "page": null,
+   "refs": [
+    "20240015096"
+   ],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "DEED OF RECONVEYENCE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 037D93",
+    "TESTOWNER 35D4FC",
+    "TESTOWNER 665E0F",
+    "TESTOWNER 2DB439"
+   ],
+   "grantors": [
+    "TESTOWNER 1D8E05 CO"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20250018947",
+   "page": null,
+   "refs": [
+    "20240015096"
+   ],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "PARTIAL RECONVEYANCE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 6B8215 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 2FD7BA"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20250018948",
+   "page": null,
+   "refs": [
+    "20220023467"
+   ],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "REQUEST FOR NOTICE",
+   "filed": "06/02/2025",
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER 941139 LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20250018954",
+   "page": null,
+   "refs": [
+    "20200072384"
+   ],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "DEFAULT JUDGMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 717830"
+   ],
+   "grantors": [
+    "TESTOWNER CD6524 LLC",
+    "TESTOWNER 21D69F",
+    "TESTOWNER 981884"
+   ],
+   "legal": [],
+   "number": "20250018955",
+   "page": null,
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "UCC TERMINATION",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 34B6A9"
+   ],
+   "grantors": [
+    "TESTOWNER 0FA476"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20250018959",
+   "page": null,
+   "refs": [
+    "20250007493"
+   ],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "SPECIAL WARRANTY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 72CDFF",
+    "TESTOWNER E006CB",
+    "TESTOWNER 10A98C",
+    "TESTOWNER F3AC03"
+   ],
+   "grantors": [
+    "TESTOWNER 0E3D03"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20250018964",
+   "page": null,
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "ADDENDUM",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 40ED90 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER FE937E",
+    "TESTOWNER AEBDB0"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20250018972",
+   "page": null,
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "NOTICE OF LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 7DF009",
+    "TESTOWNER 9ACC48"
+   ],
+   "grantors": [
+    "TESTOWNER 7C90FA"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20250018978",
+   "page": null,
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "SUBSTITUTION OF TRUSTEE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 1D8E05 CO"
+   ],
+   "grantors": [
+    "TESTOWNER 794F87 INC",
+    "TESTOWNER A0A207"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20250018996",
+   "page": null,
+   "refs": [
+    "20140025515"
+   ],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "MAP (CONVEYING PROPERTY)",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER E6EBFA"
+   ],
+   "grantors": [
+    "TESTOWNER F2FFFD LLC",
+    "TESTOWNER C4A4F8 LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20250019002",
+   "page": null,
+   "refs": [],
+   "split_ambiguous": false
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 100,
+ "total": 174,
+ "unit": "documents"
+}

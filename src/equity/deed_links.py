@@ -2,10 +2,15 @@
 instrument_parcel rows (method book_page_xref) written beside the recorder source's own
 tables, so every reader of parcel links sees them. Exact comparisons, no AI.
 
+    uv run python -m equity.lake_sync pull-state --only nc.forsyth.recorder_index
+    uv run python -m equity.lake_sync pull-parts nc.forsyth.recorder_index
     uv run python -m equity.lake_sync pull-parts nc.statewide.parcels --tables owner_snapshot
     uv run python -m equity.deed_links run                    # every recorder configured
     uv run python -m equity.deed_links run --source nc.forsyth.recorder_index
     uv run python -m equity.lake_sync push --only nc.forsyth.recorder_index
+
+pull-state first: it brings the record of the index's finished parts. push stores the record it
+finds here, so without it the stored one would be lost.
 
 Rule deed_link.book_page, version 1 (config/deed_links.yaml):
   * A deed is a current instrument of a listed recorder source with a doc_type listed for it,
@@ -69,9 +74,8 @@ CONFIG = "deed_links.yaml"
 LAKE = Path("data/lake")
 TABLE = "instrument_parcel"
 FILE = "deed_links.parquet"
-# Written after a build, beside its parts, each by its own rule.
-LINK_FILES = (FILE, "lot_links.parquet", "mortgage_links.parquet")
 METHOD = "book_page_xref"
+BY_DEED = frozenset({METHOD, "assessor_deed_ref"})  # links by the deed that an owner list prints
 RULE_ID = "deed_link.book_page"
 NUMBER_RULE_ID = "deed_link.deed_number"
 SALE_RULE_ID = "deed_link.sale_book_page"
@@ -149,11 +153,23 @@ def _current(con: duckdb.DuckDBPyConnection, files: list[str]) -> str:
 
 
 def _absent(src: Path, table: str = "instrument") -> list[str]:
-    """Finished parts with rows of a table whose Parquet is not here (a fresh machine): a run
-    without them would replace the stored links with fewer."""
-    return [m.stem for m in sorted((src / "_parts").glob("*.json"))
-            if json.loads(m.read_text())["counts"].get(table)
-            and not (src / table / f"{m.stem}.parquet").exists()]  # fmt: skip
+    """Finished parts with rows of this table that are not all here (a fresh machine): a run
+    without them would replace the stored links with fewer. A large part is stored in pieces,
+    <part>.parquet, <part>_1.parquet (lake.export_part), and its marker does not say in how
+    many, so the rows are counted."""
+    want = {m.stem: n for m in sorted((src / "_parts").glob("*.json"))
+            if (n := json.loads(m.read_text())["counts"].get(table))}  # fmt: skip
+    here = sorted(p.as_posix() for p in (src / table).glob("*.parquet"))
+    have: dict[str, int] = {}
+    if want and here:
+        with duckdb.connect() as con:
+            for name, n in con.execute(
+                    "SELECT file_name, num_rows FROM parquet_file_metadata(?)", [here]
+            ).fetchall():  # fmt: skip
+                stem = Path(name).stem
+                part = stem if stem in want else re.sub(r"_\d+$", "", stem)
+                have[part] = have.get(part, 0) + n
+    return [part for part, n in want.items() if have.get(part, 0) < n]
 
 
 def links(lake: Path, source_id: str, spec: RecorderSpec) -> list[dict[str, Any]]:
@@ -170,6 +186,10 @@ def links(lake: Path, source_id: str, spec: RecorderSpec) -> list[dict[str, Any]
                            f"({absent[0]} first); pull them first")  # fmt: skip
     if not owners:
         raise RuntimeError(f"{spec.parcels}: no owner_snapshot parts in {lake}; pull them first")
+    absent = _absent(lake / spec.parcels, "owner_snapshot")
+    if absent:
+        raise RuntimeError(f"{spec.parcels}: {len(absent)} finished parts are not in {lake} "
+                           f"({absent[0]} first); pull them first")  # fmt: skip
     bk, pg, roll_bk, wanted = "book", "page", "deed_book", "true"
     if spec.number and spec.roll_book:
         number, roll = (r.replace("'", "''") for r in (spec.number, spec.roll_book))
@@ -281,8 +301,8 @@ def write(rows: list[dict[str, Any]], src: Path) -> int:
 def write_rows(rows: list[dict[str, Any]], src: Path, file: str) -> int:
     """Check the rows against the schema (a migrated scratch database), write them as one
     zstd Parquet file in place of an earlier run's, and count them in a finished build's
-    _counts.json, with the rows of the other link files beside it (equity.mortgage_links). No
-    rows: no file."""
+    _counts.json, with the rows of the other link files beside it (count_links). No rows: no
+    file."""
     return write_batches([rows], src, TABLE, file)
 
 
@@ -316,17 +336,50 @@ def write_batches(batches: Iterable[list[dict[str, Any]]], src: Path, table: str
                 out.unlink(missing_ok=True)
         finally:
             con.close()
-    counts_path = src / "_counts.json"
-    if counts_path.exists():
-        counts = json.loads(counts_path.read_text())
-        built = sum(json.loads(m.read_text())["counts"].get(table, 0)
-                    for m in (src / "_parts").glob("*.json"))  # fmt: skip
-        beside = sum(_rows(src / TABLE / f) for f in LINK_FILES) if table == TABLE else n
-        counts[table] = built + beside
-        if not counts[table]:
-            del counts[table]
-        counts_path.write_text(json.dumps(counts, indent=2, sort_keys=True))
+    count_links(src, table)
     return n
+
+
+def count_links(src: Path, table: str) -> None:
+    """A finished build's _counts.json counts the rows of the link builders' files (deed_links,
+    equity.mortgage_links, equity.county_guides, equity.ref_links) with its own parts'. Without the
+    parts' markers here (pull-parts alone does not bring them) nothing says how many rows of a
+    counted table are the build's own: left as it is. A large part is stored in pieces,
+    <part>.parquet, <part>_1.parquet (lake.export_part), which its marker counts already."""
+    counts_path, markers = src / "_counts.json", list((src / "_parts").glob("*.json"))
+    if not counts_path.exists():
+        return
+    counts, parts = json.loads(counts_path.read_text()), {m.stem for m in markers}
+    if not markers and table in counts:
+        return
+    counts[table] = sum(json.loads(m.read_text())["counts"].get(table, 0) for m in markers) + sum(
+        _rows(p) for p in (src / table).glob("*_*.parquet")
+        if p.stem not in parts and re.sub(r"_\d+$", "", p.stem) not in parts)  # fmt: skip
+    if not counts[table]:
+        del counts[table]
+    counts_path.write_text(json.dumps(counts, indent=2, sort_keys=True))
+
+
+def _keep_once(src: Path) -> None:
+    """Take the pairs of our file out of equity.county_guides', which leaves them out itself when
+    it runs after this: one row per document and parcel, whichever ran last."""
+    mine, other = (src / TABLE / f for f in (FILE, "county_guides.parquet"))
+    if not (mine.exists() and other.exists()):
+        return
+    part = other.with_suffix(".parquet.tmp")
+    with duckdb.connect() as con:
+        ours, theirs = (f"read_parquet('{p.as_posix()}')" for p in (mine, other))
+        con.execute(f"""CREATE TEMP TABLE kept AS SELECT o.* FROM {theirs} o
+            ANTI JOIN {ours} m USING (instrument_uid, parcel_uid)""")  # noqa: S608
+        left = con.execute("SELECT count(*) FROM kept").fetchall()[0][0]
+        con.execute(f"COPY (SELECT * FROM kept ORDER BY row_id) TO '{part.as_posix()}' "  # noqa: S608
+                    "(FORMAT PARQUET, COMPRESSION ZSTD)")  # fmt: skip
+    if left:
+        part.replace(other)
+    else:
+        part.unlink()
+        other.unlink()
+    count_links(src, TABLE)
 
 
 def run(lake: Path = LAKE, only: list[str] | None = None, log: Any = print) -> dict[str, int]:
@@ -337,6 +390,7 @@ def run(lake: Path = LAKE, only: list[str] | None = None, log: Any = print) -> d
             raise SystemExit(f"{source_id}: not in config/{CONFIG}")
         rows = links(lake, source_id, specs[source_id])
         written[source_id] = write(rows, lake / source_id)
+        _keep_once(lake / source_id)
         deeds, parcels = ({r[k] for r in rows} for k in ("instrument_uid", "parcel_uid"))
         state = "" if (lake / source_id / "_counts.json").exists() else (
             " (build not finished: run again when it is)")  # fmt: skip

@@ -1,0 +1,244 @@
+# How Jefferson County, WA prints the parcel on a recorded document. Format: docs/county_guides.md.
+# Nearly every deed and deed of trust prints the county's own nine-digit parcel number after the plat, lot and block, or
+# after the section, town and range:
+#   Sub: <PLAT NAME> Lot: 3 Block: 25 Parcel: 933302503          Sect: 3 Town: 27 Range: 1W Parcel: 701033001
+# In a plat the number is the plat's four digits, the block's three and a running number; elsewhere the last digit of the
+# town, the range, the section and a running number. The printed number stands on the owner list as it is, but some of
+# the numbers that begin with 00 are typed without the two zeros. No parcel link was stored for this county before.
+version: 1
+source_id: wa.jefferson.recorder_index
+roll:
+  source_id: wa.jefferson.parcels
+  county: "53031"
+tables:
+  # Both counted on the even files, and used by the checks only, never by a tie: the range as the number writes it, and
+  # plat name -> the first four digits of the parcel number. Plats that carry a person's given name or initials, and small
+  # surveys named after whoever split the land, are left out of the table on purpose
+  range: {1W: "01", 2W: "02", 1E: "21", 12W: "12", 13W: "13"}
+  plat: {ALDRICHS ADDITION TO PORT TOWNSEND: '9303', BAY VISTA CONDOMINIUM: '9316', BAYVIEW VILLAGE DIVISION 3: '9319',
+    BECKETT POINT: '9322', BECKETT POINT FISHERMANS CLUB ASSESSORS PLAT: '9322', BELLEVIEW: '9321', BISHOP ACRES: '9323',
+    BISHOP HEIGHTS DIVISION II: '9335', BISHOP PARK ADDITION: '9324', BRACKENS ADDITION: '9333', BRIDGE VIEW ESTATE TRACTS II: '8213',
+    BRIDGEHAVEN DIVISION 2: '9342', BRIDGEHAVEN DIVISION 5: '9351', BRIDGEHAVEN DIVISION 6: '9354', BRIDGEHAVEN DIVISION 8: '9359',
+    BRINNONWOLD: '9360', BROADWAY ADDITION: '9363', BROOKWOOD GLEN: '9366', CALIFORNIA ADDITION: '9369', CAPE GEORGE COLONY DIVISION 1: '9378',
+    CAPE GEORGE COLONY DIVISION 2: '9381', CAPE GEORGE COLONY DIVISION 3: '9384', CAPE GEORGE COLONY DIVISION 5: '9390',
+    CAPE GEORGE COLONY DIVISION 7: '9396', CAPE GEORGE VILLAGE DIVISION 1: '9399', CAPE GEORGE VILLAGE DIVISION 2: '9402',
+    CAPE GEORGE VILLAGE DIVISION 3: '9405', CAPE GEORGE VILLAGE DIVISION 4: '9408', CAPE GEORGE VILLAGE DIVISION 5: '9411',
+    CAPE GEORGE VILLAGE DIVISION 6: '9414', CAPE GEORGE VILLAGE DIVISION 7: '9415', CEDAR COVE SHORT PLAT: '5021', CHALMERS NO 2: '9429',
+    CHIMACUM CREEK ESTATES DIVISION 2: '9437', COLUMBIA ADDITION: '9444', CORREIAS ADDITION TO IRONDALE: '9450', COUNTRY RIDGE: '8010',
+    COVE ADDITION: '9459', CRESTHAVEN SUBDIVISION: '9461', DEER RIDGE: '0012', DISCOVERY BAY RIDGE DIVISION IV: '0013',
+    DISCOVERY BAY RIDGE DIVISION V: '0011', DISCOVERY BAY VILLAGE: '9474', DISCOVERY RIDGE II: '0011', DISCOVERY RIDGE PRESERVE: '9472',
+    DUNDEE PLACE: '9480', EDGEWATER CONDOMINIUM: '9481', EDGEWOOD VILLAGE: '9482', EISENBEIS ADDITION: '9483', EISENBEIS BAY VIEW: '9486',
+    FAWN MEADOW: '9012', FOREST PARK CONDOMINIUM: '9518', FORTY-THIRD STREET CONDOMINIUM: '9508', FOWLERS PARK ADDITION: '9519',
+    GALLEON VIEW ESTATES: '9527', GARDEN CLUB ACRES SHORT PLAT: '9210', GARTEN ESTATES: '9529', GOODFELLOW MANHATTAN BEACH: '9546',
+    HAMILTON HEIGHTS PLAT AND PUD: '9559', HAMILTON HEIGHTS PLAT PHASE 2: '9559', HARRISBURG: '9567', HASTINGS THIRD ADDITION: '9579',
+    HERONS NEST CONDOMINIUM: '9592', HESSIAN GARDEN TRACTS: '9591', HIDDENDALE TRACTS ADDITION: '9594', HIGHLAND GREENS CONDOMINIUMS: '9595',
+    HILLS ADDITION: '9597', HUCKLEBERRY HILL SHORT PLAT: '8213', INNER HARBOR VILLAGE CONDO NO 3: '9616', IRONDALE ACRE TRACTS: '9627',
+    IRONDALE DIVISION NO 1: '9618', IRONDALE DIVISION NO 2: '9618', IRONDALE DIVISION NO 4: '9621', IRONDALE DIVISION NO 5: '9621',
+    IRONDALE DIVISION NO 6: '9621', IRONDALE DIVISION NO 7: '9618', IRONDALE ORCHARD TRACTS: '9630', ISLAND VISTA: '9637',
+    JEFFERSON COUNTY AIRPORT CONDO: '9562', JUNCTION CITY: '9645', JUPITER CITY: '9646', KALA HEIGHTS PUD PHASE B: '9658',
+    KALA POINT - THE BLUFFS PHASE 1: '9653', KALA POINT DIVISION NO 10: '9650', KALA POINT DIVISION NO 3: '9650', KALA POINT DIVISION NO 4: '9650',
+    KALA POINT DIVISION NO 6: '9650', KALA POINT DIVISION NO 8: '9650', KALA POINT VILLAGE NO 1: '9652', KALA SQUARE BINDING SITE PLAN: '0013',
+    KALA TERRACE: '9659', LAGOON VIEW LONG PLAT: '9964', LAGOON VIEW LONG PLAT ALTERATION: '9964', LAZY C RANCH DIVISION NO 1: '9669',
+    LAZY C RANCH DIVISION NO 3: '9669', LEARNEDS FIRST ADDITION: '9672', LEARNEDS SECOND ADDITION: '9675', LINCOLN BEACH PLAT: '9680',
+    LITTLEFIELD'S ADDITION: '9681', 'LORDS LAKE LOOP #1 SHORT SUBDIVISION': '8023', LUDLOW BAY VILLAGE: '9686', LUDLOW BEACH TRACTS NO 1: '9687',
+    LUDLOW BEACH TRACTS NO 2: '9690', LUDLOW COVE DIVISION 2: '9689', LUDLOW POINT TRACTS: '9693', LUDLOW POINT VILLAGE DIVISION 1: '9694',
+    LUDLOW POINT VILLAGE DIVISION 2: '9695', LUDLOW POINT VILLAGE DIVISION 4: '9698', MADRONA VISTA FIRST ADDITION: '9703',
+    MADRONE RIDGE SHORT PLAT: '0012', MATS MATS BEACH: '9708', MATS VIEW TERRACE: '9709', MELWOOD TERRACE: '9720', MONTANA ADDITION: '9729',
+    MOORE PLACE: '9732', MOTOR LINE ADDITION: '9738', MOUNTAIN VIEW: '9741', MT TOWNSEND VISTA: '8011', NATIONAL CITY ADDITION: '9747',
+    NOLTONS EAST PORT TOWNSEND: '9759', NORDLAND: '9762', NORDLAND BUILDING CONDOMINIUM: '9763', NORTH VIEW SHORT PLAT: '9923',
+    OAK BAY WATERFRONT TRACTS: '9768', OAK RIDGE SHORT PLAT (AMENDED): '9211', OCEAN GROVE ESTATES NO 2: '9771', OCEAN GROVE ESTATES NO 3: '9771',
+    OIL CITY - FIRST ADDITION: '9795', OLELE POINT: '9774', OLSON & HAMBLETONS ADDITION: '9777', OLYMPIC CANAL DIVISION 2: '9804',
+    OLYMPIC CANAL DIVISION 3: '9807', OLYMPIC CANAL DIVISION 5: '9813', OLYMPIC CANAL DIVISION 6: '9816', OLYMPIC CANAL DIVISION 7: '9819',
+    OLYMPIC CANAL DIVISION 8: '9822', OLYMPIC CANAL DIVISION 9: '9825', OLYMPIC TERRACE DIVISION 1: '9788', OLYMPIC TERRACE DIVISION 2 - PHASE 1: '9788',
+    OLYMPIC VIEW TERRACE: '9782', PARADISE BAY ESTATES: '9834', PARADISE VIEW ESTATES: '9840', PARKVIEW ADDITION SHORT PLAT NO 2: '9642',
+    PEDERSEN ADDITION: '9843', PETTYGROVE PARK ADDITION: '9858', PETTYGROVES FIRST ADDITION: '9849', PETTYGROVES SECOND ADDITION: '9852',
+    PHILLIPS ADDITION TO PT TOWNSEND: '9870', PHILLIPS BAY VIEW ADDITION: '9867', PHOENIX ADDITION: '9873', PLEASANT TIDES DIVISION 1: '9885',
+    PLEASANT TIDES DIVISION 2: '9886', PLUMMERS ADDITION: '9888', PORT HADLOCK: '9894', PORT LUDLOW - THE ADMIRALTY NO 1: '9903',
+    PORT LUDLOW CONDOMINIUMS NO 1: '9902', 'PORT LUDLOW NO 1 - AREAS 1,2,3,4 & 5': '9904', 'PORT LUDLOW NO 2 - AREAS 1,2 & 3': '9906',
+    PORT LUDLOW NO 3: '9907', PORT LUDLOW NO 4: '9905', PORT LUDLOW NO 7: '9901', PORT TOWNSEND BUSINESS PARK PUD: '9898',
+    PORT TOWNSEND ECOVILLAGE BINDING SITE PLAN: '9892', PORT TOWNSEND ORIGINAL TOWNSITE: '9897', PORTAGE BAY PARK: '9891',
+    POWER ADDITION: '9900', QUILCENE: '9912', QUILCREST VIEW TRACTS: '7011', RAINIER EVERGREEN SHORT PLAT: '9020', ROSECRANS TERRACE: '9943',
+    ROSEWIND PLANNED UNIT DEVELOPMENT: '9911', SAN JUAN COTTAGES CONDOMINIUM: '9937', SAN JUAN CREST CONDOMINIUM: '9933',
+    SAN JUAN ESTATES: '9923', SEAHOME: '9926', SEAMOUNT ESTATES DIVISION NO 1: '9930', SEAMOUNT ESTATES DIVISION NO 2: '9932',
+    SEAMOUNT ESTATES DIVISION NO 3: '9934', SEAMOUNT ESTATES DIVISION NO 4: '9935', SEAVIEW ESTATES DIVISION 1: '9938',
+    SEVENTH AVENUE ACRE TRACTS: '9942', SHERWOOD FOREST LARGE LOT: '9012', SHINE PLAT - SECOND: '9946', SHOLDS ADDITION: '9948',
+    SKY VIEW HEIGHTS LARGE LOT: '9022', SNOW CREEK RANCH: '9954', SOMERVILLE: '9962', SOUTH BAY NO 1: '9955', SOUTH BAY NO 2: '9956',
+    SOUTH BAY NO 3: '9957', SOUTH PORT TOWNSEND: '9964', SQUAMISH HARBOR BEACH: '9966', SUGAR HILL ESTATES: '9011', SUNRISE RANCH TRACTS SHORT PLAT: '0012',
+    SWAN PARK: '9978', TALA SHORES NO 3: '9982', TAMARACK VILLAGE: '9983', TEAL LAKE ROAD SHORT PLAT: '8213', TEAL LAKE VILLAGE: '9987',
+    THORNDYKE BAY NO 2 SHORT PLAT: '7211', TIBBALS LAKE PARK: '9990', TIMBERTON VILLAGE PHASE I: '9985', TIMBERTON VILLAGE PHASE II: '9985',
+    TOWNE POINT NO 1: '9991', TOWNE POINT NO 2: '9991', TRAILS END HOMESITES: '9501', TRAILS END HOMESITES 2ND ADDITION: '9501',
+    TRAILS END HOMESITES 3RD ADDITION: '9502', TRAILS END HOMESITES 4TH ADDITION: '9502', TREEHOUSE CONDOMINIUM PHASE 3: '9853',
+    WALTHEWS ACRE TRACTS: '9304', WATERTOUCH SHORT PLAT: '5021', WEBSTERS ADDITION: '9314', WHITE ROCK COVE TRACTS II: '8212',
+    WILLIAMS ADDITION: '9329', WOODLAND ADDITION: '9994', WOODLAND HILLS NO 2: '9999', WOODLAND HILLS NO 2 PHASE 2: '9999',
+    WOODRIDGE VILLAGE DIVISION 1: '9997'}
+ties:
+  - id: printed_number
+    kind: number
+    why: the county's own parcel number
+    document:
+      pattern: 'PARCEL: ?(?P<n>\d{9}|\d{7})(?!\d)'
+      steps: {n: [{pad_left: 9}]}
+  - id: cited_loan
+    kind: cited
+    why: an assignment that prints no land, but whose loan the county's own cross-reference names
+    doc_types: [RELEASE, ASSIGNMENT, SUBORDINATION]
+citations:
+  - {id: stored, stored: true}
+checks:
+  - id: printed_plat
+    kind: number
+    why: >-
+      the plat's name, against the first four of the number's nine digits. The table was counted on the even files, so only the
+      odd files test the number
+    document:
+      pattern: '\bSUB: (?P<plat>.+?)(?= (?:LOT|BLOCK|TRACT|UNIT|SUB|SECT|PARCEL|QTR|TOWN|RANGE):|$)'
+      steps: {plat: [{table: plat}]}
+    roll: {fields: {plat: {from: parid_raw, pattern: '^(9[3-9]\d\d)\d{5}$'}}}
+  - id: printed_block
+    kind: number
+    why: the block typed next to the plat's name, against the three digits that hold it (000 in a condominium or a plat without blocks)
+    document:
+      pattern: '\bBLOCK: (?P<block>\d{1,3})(?![0-9A-Z])'
+      steps: {block: [{pad_left: 3}]}
+    roll: {fields: {block: {from: parid_raw, pattern: '^9[3-9]\d\d((?!000)\d{3})\d\d$'}}}
+  - id: printed_section
+    kind: number
+    why: the section, town and range typed for land outside a plat, against the first five digits. It does not test the last four
+    document:
+      pattern: '\bSECT: (?P<sec>\d{1,2}) TOWN: \d(?P<twp>\d) RANGE: (?P<rng>\d{1,2}[EW])'
+      steps: {sec: [{pad_left: 2}], rng: [{table: range}]}
+      key: '{twp}{rng}{sec}'
+    roll: {fields: {n: {from: parid_raw, pattern: '^((?!9[3-9])\d{5})\d{4}$'}}}
+# Counts below: all 258 days stored, 12 December 2016 to 20 December 2017.
+not_possible:
+  - what: a check of the printed number by the owner's name
+    why: >-
+      the index stored so far ends on 20 December 2017 and the owner list is of 14 December 2026, so no document falls in the
+      six months before the list. The county's list of last sales has the parcel and the day only, no document number
+  - what: a link for the papers stored as type OTHER, among them most sale deeds and all loan payoffs
+    why: >-
+      1,336 STATUTORY WARR DEED (more than all 962 papers typed DEED), 1,543 RECONVEYANCE - FULL and 1,254 APPOINTMENT OF TRUSTEE
+      are stored as OTHER, a type that is not measured. The rule reads a number that is on the list on 1,319, 483 and 510 of them
+  - what: the loan a reconveyance pays off
+    why: none of the 1,543 has the paper it names stored; 195 of 202 assignments do. 1,039 print no text at all
+  - what: federal liens and most liens
+    why: LIEN and RELEASE LIEN are stored as OTHER as well; 54 of 176 and 43 of 201 have text
+  - what: parcels split, joined or retired since the document
+    why: 325 of 7,305 printed numbers are not on the list
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-30
+  rules: 3760957022
+  half: held
+  files: 63
+  documents: 2196
+  first_day: 2016-12-12
+  last_day: 2017-11-29
+  files_checked: 128
+  owners_as_of: 2026-12-14
+  ties:
+    printed_number:
+      DEED_OF_TRUST:
+        documents: 372
+        printed: 366
+        one_parcel: 333
+        more_parcels: 29
+        no_single_fit: 0
+        checks:
+          printed_plat: {right: 374, of: 375, unknown: 304, chance: 0.0276}
+          printed_block: {right: 218, of: 226, unknown: 453, chance: 0.0222}
+          printed_section: {right: 132, of: 132, unknown: 547, chance: 0.0051}
+        verdict: links
+      DEED:
+        documents: 247
+        printed: 244
+        one_parcel: 205
+        more_parcels: 31
+        no_single_fit: 0
+        checks:
+          printed_plat: {right: 178, of: 178, unknown: 237, chance: 0.0206}
+          printed_block: {right: 126, of: 131, unknown: 284, chance: 0.0256}
+          printed_section: {right: 107, of: 109, unknown: 306, chance: 0.0062}
+        verdict: links
+      RESTRICTIVE_COVENANT:
+        documents: 69
+        printed: 69
+        one_parcel: 62
+        more_parcels: 7
+        no_single_fit: 0
+        checks:
+          printed_plat: {right: 49, of: 49, unknown: 64, chance: 0.0685}
+          printed_block: {right: 40, of: 41, unknown: 72, chance: 0.0165}
+          printed_section: {right: 23, of: 23, unknown: 90, chance: 0.0}
+        verdict: links
+        tested_on: [DEED_OF_TRUST, DEED]
+      ASSIGNMENT:
+        documents: 60
+        printed: 35
+        one_parcel: 32
+        more_parcels: 3
+        no_single_fit: 0
+        checks:
+          printed_plat: {right: 30, of: 30, unknown: 29, chance: 0.0235}
+          printed_block: {right: 15, of: 15, unknown: 44, chance: 0.0}
+          printed_section: {right: 15, of: 15, unknown: 44, chance: 0.0}
+        verdict: links
+        tested_on: [DEED_OF_TRUST, DEED]
+      EASEMENT:
+        documents: 34
+        printed: 34
+        one_parcel: 26
+        more_parcels: 6
+        no_single_fit: 0
+        checks:
+          printed_plat: {right: 9, of: 9, unknown: 32, chance: 0.2692}
+          printed_block: {right: 9, of: 9, unknown: 32, chance: 0.3846}
+          printed_section: {right: 20, of: 20, unknown: 21, chance: 0.0}
+        verdict: links
+        tested_on: [DEED_OF_TRUST, DEED]
+      POWER_OF_ATTORNEY:
+        documents: 23
+        printed: 10
+        one_parcel: 10
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_plat: {right: 6, of: 6, unknown: 8, chance: 0.0}
+          printed_block: {right: 3, of: 3, unknown: 11, chance: 0.0}
+          printed_section: {right: 3, of: 3, unknown: 11, chance: 0.0}
+        verdict: links
+        tested_on: [DEED_OF_TRUST, DEED]
+    cited_loan:
+      ASSIGNMENT:
+        documents: 60
+        printed: 57
+        one_parcel: 3
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_plat: {right: 4, of: 4, unknown: 7, chance: 0.0}
+          printed_block: {right: 3, of: 3, unknown: 8, chance: 0.0}
+          printed_section: {right: 1, of: 1, unknown: 10, chance: 0.0}
+          printed_number: {right: 10, of: 10, unknown: 1, chance: 0.0}
+        verdict: possible
+  alone: {}
+  several:
+    printed_number: {right: 0, of: 0, verdict: links}
+  first_rule:
+    DEED_OF_TRUST: {documents: 372, tied: 362, printed_number: 362}
+    DEED: {documents: 247, tied: 236, printed_number: 236}
+    RESTRICTIVE_COVENANT: {documents: 69, tied: 69, printed_number: 69}
+    ASSIGNMENT: {documents: 60, tied: 35, printed_number: 35}
+    EASEMENT: {documents: 34, tied: 32, printed_number: 32}
+    POWER_OF_ATTORNEY: {documents: 23, tied: 10, printed_number: 10}
+  citations:
+    stored:
+      ASSIGNMENT:
+        documents: 60
+        printed: 57
+        found: 3
+        several: 0
+        checks:
+          any_name: {right: 11, of: 11, chance: 0.0}
+        verdict: possible

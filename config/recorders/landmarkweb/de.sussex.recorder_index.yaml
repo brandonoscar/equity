@@ -59,6 +59,14 @@ doc_types:
   FEDERAL TAX LIEN: {doc_type: TAX_LIEN_FEDERAL, direct: debtor, reverse: creditor}
   FEDERAL TAX RELEASE: {doc_type: RELEASE, direct: creditor, reverse: debtor}
   LIEN-M: {doc_type: STATUTORY_LIEN, direct: debtor, reverse: creditor}
+  # Labels the office used until August 2018 (MORTGAGE stops the month MTG-M starts), read from the
+  # stored rows on 2026-12-28: 19,806 mortgages, 340 tax releases, 570 terminations.
+  MORTGAGE: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  SATISFACTION: {doc_type: RELEASE, direct: creditor, reverse: debtor, ref: releases}
+  FEDERAL TAX RELEASE-M: {doc_type: RELEASE, direct: creditor, reverse: debtor}
+  TERMINATION-U: {doc_type: RELEASE, direct: creditor, reverse: debtor, ref: releases}
+  # The two sides are not told apart: which lender gives way is not in the index.
+  SUBORDINATION-M: {doc_type: SUBORDINATION, direct: other, reverse: other}
   EASEMENT: {doc_type: EASEMENT, direct: grantor, reverse: grantee}
   ASSIGNMENT OF LEASE: {doc_type: OTHER, direct: other, reverse: other}
   MISCELLANEOUS-I: {doc_type: OTHER, direct: other, reverse: other}

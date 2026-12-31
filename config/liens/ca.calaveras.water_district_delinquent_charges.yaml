@@ -1,0 +1,40 @@
+source_id: ca.calaveras.water_district_delinquent_charges
+state: CA
+county_fips: "06009"   # Calaveras County
+# Calaveras County Water District, 'FY 2026-27 County Tax List' (Attachment A to item 4a, board packet
+# of July 22, 2026): water and sewer accounts more than 90 days past due that staff asked the board
+# to put on the 2026-27 county tax bills (Water Code 31701): account, parcel and amount. 607 lines on
+# 591 parcels, $966,079.98, the total the list prints (2026-12-28); it prints 606 accounts. The packet
+# is from before the vote, so what was paid or taken off since is not marked.
+# The date is the meeting's. No name is printed: the parcel ties the charge to its owner.
+# A new packet each July at a new address. Debt kind: utility_lien.
+api: pdf
+url: https://www.ccwd.org/files/fdc8edf3b/2026.07.22+Agenda+Package.pdf
+files:
+  "2026-07-22": https://www.ccwd.org/files/fdc8edf3b/2026.07.22+Agenda+Package.pdf
+pdf_engine: pdfminer
+pdf_pages: {"2026-07-22": [75, 86]}
+header: Customer Account
+pdf_blocks:
+  start: '^\s*[0-9]{3}-[0-9]{5}-[0-9]{2}\s*[0-9]{3}-[0-9]{3}-[0-9]{3}'
+  run_sep: " | "
+  line_sep: " // "
+  fields:
+    account_number: '^\s*([0-9]{3}-[0-9]{5}-[0-9]{2})'
+    parcel_number: '^\s*[0-9]{3}-[0-9]{5}-[0-9]{2}[\s|]*([0-9]{3}-[0-9]{3}-[0-9]{3})'
+    amount_due: '^\s*[0-9]{3}-[0-9]{5}-[0-9]{2}[\s|]*[0-9]{3}-[0-9]{3}-[0-9]{3}[\s|$]*([0-9,]+\.[0-9]{2})'
+  require: [account_number, parcel_number, amount_due]
+date_field: file
+uid: [account_number, parcel_number]
+doc_type: STATUTORY_LIEN
+doc_type_raw: Calaveras County Water District delinquent charge sent to the county tax roll
+amount: amount_due
+parties:
+  - {role: creditor, const: "Calaveras County Water District (delinquent water and sewer charges)", person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "06009"}
+terms:
+  url: https://www.ccwd.org/files/fdc8edf3b/2026.07.22+Agenda+Package.pdf
+  summary: "Calaveras County Water District board packet, a free public PDF, no login, CAPTCHA or fee; no reuse limit stated in the file. robots.txt allows the path to all but five named SEO crawlers."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free

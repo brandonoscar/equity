@@ -11,10 +11,10 @@ from quality.judgment_type_coverage import coverage
 
 def test_counts_match_the_configs() -> None:
     cov = coverage()
-    assert cov.total == 141
+    assert cov.total == 143
     # wv. (34) + fl.walton. + fl.gadsden. + or. (the Oregon clerk's-lien rule set, task 7).
     assert len(cov.typed) == 46
-    assert len(cov.untyped) == 95
+    assert len(cov.untyped) == 97
     assert cov.total == len(cov.typed) + len(cov.untyped)
 
 
@@ -31,7 +31,7 @@ def test_untyped_sources_grouped_by_state_cover_every_untyped() -> None:
     assert grouped == len(cov.untyped)
     counts = {f.state: len(f.sources) for f in cov.families}
     assert counts["tx"] == 37
-    assert counts["ca"] == 11
+    assert counts["ca"] == 13
 
 
 def test_every_untyped_family_lists_its_printed_types() -> None:
