@@ -16,8 +16,10 @@ when any of these is true:
     (a source the run reads itself does not count)
   - a stored match was lost because its source is missing or now empty: its debt's source, or
     the owners' when its parcel has no owner at all this week and a source of owners (owners,
-    deeds, record_owners, mortgages) is missing or finished with no rows. A gap the owner has
-    accepted counts too; a missing source of no owners (bankruptcy, registries, links) does not.
+    deeds, record_owners, mortgages) is missing or finished with no rows; an owner list only for
+    the parcels it held in the stored run (one empty every week, or a lot a whole list dropped,
+    is no loss of its). A gap the owner has accepted counts too; a missing source of no owners
+    (bankruptcy, registries, links) does not.
   - the open matches, the confirmed ones, or those of one source or one rule fell by more than half
     (from MIN_MATCHES or more)
 
@@ -105,7 +107,8 @@ def fetch_stored(store: Store, run: str, to: Path) -> bool:
     if not {"summary.json", "matches.parquet"} <= set(files):
         return False
     debts = explain_changes.RUN_DEBTS
-    for name in ("summary.json", "matches.parquet", debts if debts in files else "claims.parquet"):
+    for name in ("summary.json", "matches.parquet", explain_changes.RUN_OWNERS,
+                 debts if debts in files else "claims.parquet"):  # fmt: skip
         if name in files:
             (to / name).write_bytes(store.download(f"derived/{run}/{name}"))
     return True
@@ -148,9 +151,11 @@ def check(
         spec = STATES[state]
         owner_sources = sorted({s for k in OWNER_KINDS for s in spec.get(k) or []} & set(needed))
         owners_gone = sorted({*(set(missing) & set(owner_sources)), *empty(lake, owner_sources)})
+        # An owner list takes only the parcels it held in the stored run; deeds and the like, any.
+        lists_gone = [s for s in owners_gone if s in (spec.get("owners") or [])]
         found = explain_changes.compare(
             stored, out, sources=needed, missing=sorted(missing),
-            owners_missing=bool(owners_gone),
+            owners_missing=bool(set(owners_gone) - set(lists_gone)), owners_gone=lists_gone,
         )  # fmt: skip
         report["compared_with"] = "the stored run"
         report |= found
