@@ -29,7 +29,7 @@ sorted), so word order and punctuation never matter:
                apart (O'BRIEN, OBRIEN), legal forms (LLC, L.L.C.), words cut short (WM,
                PROPS), nicknames (BILL), and a word fewer; "read as" says what was changed
 
-A court's case number ("50919-18", punctuation aside) finds everyone in that case, debtors first,
+A court's case number ("50919-49", punctuation aside) finds everyone in that case, debtors first,
 and no one else (rule case_number).
 
 Registered businesses (Secretary of State records) are searched too; their refs read
@@ -90,8 +90,8 @@ OWING_ROLES = ("debtor", "borrower", "grantor", "defendant")  # who owes, on suc
 SIMILAR_MIN = 0.90
 CASE_DIGITS = 4  # a search with fewer digits is not read as a court's case number, nor is 2020
 # A federal docket number: office, year, kind and sequence, then the judge, the chapter or a
-# defendant, which say nothing of which case it is ("26-64253-jwc", "26-34102-dwh7",
-# "1-26-40528-ess", "1:19-cv-01234-ABC-DEF"). Nothing else may follow: "94-1234 MAIN LLC" is a name.
+# defendant, which say nothing of which case it is ("49-64253-xyw", "49-34102-abc7",
+# "1-49-40528-abd", "1:49-cv-01234-ABC-DEF"). Nothing else may follow: "94-1234 MAIN LLC" is a name.
 _DOCKET = (r"^\s*(?:0?([0-9]{1,2})[:-])?([0-9]{2})(?:-|-?([A-Za-z]{2})-?)0*([0-9]{1,7})"
            r"(?:-[A-Za-z0-9]+)*-?\s*$")  # fmt: skip
 # network(): parties in these roles are shown but not walked through (a creditor such as a
@@ -815,17 +815,17 @@ def _by_case_number(con: duckdb.DuckDBPyConnection, typed: str, state: str | Non
                     kind: str | None, limit: int) -> list[Hit]:  # fmt: skip
     """The parties of the cases whose number is the one typed, punctuation and case aside, who
     owes first. A federal number is compared by its year, sequence and, where both give them,
-    office and kind (_DOCKET); the FJC's list prints 1:19-cv-01234 as 1901234. Courts share
+    office and kind (_DOCKET); the FJC's list prints 1:49-cv-01234 as 4901234. Courts share
     numbers, so each hit names its court and its case's ref."""
     number = re.sub(r"[^0-9A-Z]", "", typed.upper())
     digits = sum(ch.isdigit() for ch in number)
     if (digits < CASE_DIGITS or (digits == CASE_DIGITS and typed.strip().isdigit())
             or kind == "business" or not _has(con, "cases")):  # fmt: skip
         return []
-    spaced = re.fullmatch(r"[\d:\s-]+(?:[A-Za-z]{2}[\d\s-]+)?", typed)  # 1:19 cv 01234
+    spaced = re.fullmatch(r"[\d:\s-]+(?:[A-Za-z]{2}[\d\s-]+)?", typed)  # 1:49 cv 01234
     m = re.match(_DOCKET, re.sub(r"\s+", "-", typed.strip()) if spaced else typed)
     inside = _in_cases(con, number, m)
-    if not inside and re.fullmatch(r"\d{7}", typed.strip()):  # 2634102 for 26-34102
+    if not inside and re.fullmatch(r"\d{7}", typed.strip()):  # 4934102 for 49-34102
         inside = _in_cases(con, number, re.match(_DOCKET, f"{number[:2]}-{number[2:]}"))
     if not inside:
         return []
