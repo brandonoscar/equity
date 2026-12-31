@@ -145,9 +145,60 @@ def test_write_passes_the_schema_and_counts_a_finished_build(lake: Path) -> None
             f"SELECT count(*), count(DISTINCT row_id) FROM '{src / 'instrument_parcel'}/*.parquet'"
         ).fetchone()  # fmt: skip
         assert got == (3, 3)
+    # a second builder's file in the same table is counted, whichever runs last
+    deed_links.write_batches([rows[:1]], src, "instrument_parcel", "county_guides.parquet")
+    assert json.loads((src / "_counts.json").read_text())["instrument_parcel"] == 4
+    deed_links.write(rows, src)
+    assert json.loads((src / "_counts.json").read_text())["instrument_parcel"] == 4
+    assert duckdb.sql("SELECT 1").fetchall() == [(1,)]  # duckdb's shared connection is left free
+    deed_links.write_batches([], src, "instrument_parcel", "county_guides.parquet")
     deed_links.write([], src)
     assert not list((src / "instrument_parcel").glob("*.parquet"))
     assert json.loads((src / "_counts.json").read_text()) == {"instrument": 9}
+
+
+def test_the_pieces_of_a_large_part_are_the_builds_own(lake: Path) -> None:
+    """lake.export_part stores a large part as 00000.parquet, 00000_1.parquet; its marker counts
+    both. They are no link files, and a missing one is a file that is not here."""
+    src = lake / REC
+    rows = deed_links.links(lake, REC, SPEC)
+    for piece in ("00000.parquet", "00000_1.parquet"):
+        deed_links.write_batches([rows], src, "instrument_parcel", piece)
+    (src / "_parts").mkdir()
+    (src / "_parts/00000.json").write_text('{"params": {}, "counts": {"instrument_parcel": 6}}')
+    (src / "_counts.json").write_text('{"instrument_parcel": 6}')
+    deed_links.write(rows, src)
+    assert json.loads((src / "_counts.json").read_text())["instrument_parcel"] == 9
+    assert deed_links._absent(src, "instrument_parcel") == []
+    (src / "instrument_parcel" / "00000_1.parquet").unlink()
+    assert deed_links._absent(src, "instrument_parcel") == ["00000"]
+
+
+def test_counts_are_left_alone_where_the_parts_are_not_recorded(lake: Path) -> None:
+    """pull-parts alone brings no markers: nothing here says how many links the build holds."""
+    src = lake / REC
+    (src / "_counts.json").write_text('{"instrument": 9, "instrument_parcel": 800}')
+    deed_links.write(deed_links.links(lake, REC, SPEC), src)
+    assert json.loads((src / "_counts.json").read_text())["instrument_parcel"] == 800
+
+
+def test_a_pair_is_stored_once_whichever_builder_ran_last(
+    lake: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """equity.county_guides leaves out the pairs that are here; run after it, this takes them
+    out of its file."""
+    src = lake / REC
+    rows = deed_links.links(lake, REC, SPEC)
+    other = [rows[0], {**rows[1], "parcel_uid": "99001-Z"}]
+    beside = src / "instrument_parcel" / "county_guides.parquet"
+    monkeypatch.setattr(deed_links, "load", lambda: {REC: SPEC})
+    for pairs, left in ((other, 1), (rows[:1], 0)):
+        deed_links.write_batches([pairs], src, "instrument_parcel", beside.name)
+        deed_links.run(lake, log=lambda _: None)
+        got = duckdb.connect().execute(
+            f"SELECT instrument_uid, parcel_uid FROM '{src / 'instrument_parcel'}/*.parquet'"
+        ).fetchall()  # fmt: skip
+        assert len(got) == len(set(got)) == 3 + left and beside.exists() == bool(left)
 
 
 def test_parcel_data_that_is_not_here_is_an_error_not_zero_links(lake: Path) -> None:
@@ -165,6 +216,16 @@ def test_a_partly_downloaded_recorder_is_refused(lake: Path) -> None:
         (parts / f"{part}.json").write_text(json.dumps({"counts": {"instrument": n}}))
     assert len(deed_links.links(lake, REC, SPEC)) == 3
     (parts / "00002.json").write_text('{"counts": {"instrument": 4}}')
+    with pytest.raises(RuntimeError, match="1 finished parts are not in"):
+        deed_links.links(lake, REC, SPEC)
+
+
+def test_a_partly_downloaded_owner_list_is_refused(lake: Path) -> None:
+    parts = lake / SPEC.parcels / "_parts"
+    parts.mkdir()
+    (parts / "00099.json").write_text('{"counts": {"parcel": 4}}')  # no owner in that part
+    assert len(deed_links.links(lake, REC, SPEC)) == 3
+    (parts / "00099.json").write_text('{"counts": {"parcel": 4, "owner_snapshot": 4}}')
     with pytest.raises(RuntimeError, match="1 finished parts are not in"):
         deed_links.links(lake, REC, SPEC)
 

@@ -1,0 +1,252 @@
+# How Walla Walla County, WA prints the parcel on a recorded document. Format: docs/county_guides.md.
+# Deeds and deeds of trust print the county's own parcel number, once for each parcel, then the plat, lot and block, or
+# the section, township and range:
+#   Parcel: 36-07-21-73-0102 Subdivision <PLAT NAME> Lot 2 Block 1
+#   Parcel: 36-07-30-44-0003 Quarter: SE Section: 30 Township: 7 Range: 36
+# The owner list writes the same twelve digits without dashes: range, township, section, the plat's two digits, then the
+# block and lot, or a running number in older plats. No parcel link was stored for this county before this guide.
+version: 1
+source_id: wa.walla_walla.recorder_index
+roll:
+  source_id: wa.walla_walla.parcels
+  county: "53071"
+tables:
+  # plat name -> the first eight digits of the parcel number. Counted on the even files; used by a check only, never by a tie
+  # Plats that carry a person's given name or initials, or a company's name, are left out of the table on purpose
+  plat: {ABBOTT ACRE: '36073351', ALDERBROOK PARK: '36072251', ALL SEASONS CONDOMINIUM II: '36072088', ALL SEASONS CONDOMINIUM PH IV: '36072088',
+    AMENDED GREENS ANNEX: '36072175', AUTUMN MEADOWS: '35073697', BARRON'S ADDITION: '36072952', BARROWS HOME: '36072252',
+    BECK ADDITION: '36072761', BISON ESTATES: '32091952', BLALOCK ADDITION: '35072551', 'BLALOCK ORCHARDS DIST #2': '35072652',
+    BRASH ADDITION: '36072852', BRAYMAR 3RD ADDITION: '36072767', BREEN ADDITION: '35072571', BROWN'S ADDITION: '36072152',
+    BURLINGTON ADDITION: '35073567', BUTLERS ADDITION: '36071952', CALABRIA PLACE: '35072677', CALABRIA PLACE AMENDED: '35072677',
+    CARVER ADDITION: '35072572', CEDAR DALE CONDOS PHASE 2: '36072764', CHABOT'S SECOND ADDITION: '36072956', CITY OF WAITSBURG: '37091161',
+    CLEARVIEW ESTATES: '36073196', 'COLUMBIA VIEW #3': '30081255', COUNTRY COURT CONDOMINIUMS: '36073197', CRESTMONT ADDITION: '35073667',
+    CRESTVIEW ADDITION: '36073250', CRISCOLA'S ADDITION: '35072669', DASHER SECOND ADDITION: '35073666', DECCIO PLACE TOWN-HOUSES: '35072565',
+    EAST MILBROOKE PARK: '36072166', EAST WALLA WALLA ADDITION: '36072753', EASTGATE NORTH ADDITION: '36071661', EASTGATE NORTH BUSINESS PARK: '36071552',
+    EASTLAWN ADDITION: '36072153', EDGEWOOD PLACE ADDN: '36072857', FAIRVIEW ADDITION: '36072963', FIRST ADDITION TO EAST WALLA WALLA: '36072754',
+    FRANKLAND ADDITION: '36071650', GARDENA CONTOURED: '33061151', GREEN'S ANNEX: '36072175', GREENS FIRST ADDITION: '36072062',
+    GREYSTONE HEIGHTS: '35061052', HANSONS ADDITION: '33073454', HARVEST HEIGHTS: '35060154', HARVEST MEADOWS: '35060152',
+    HAYNER ADDITION: '36073168', HIGHLAND: '36073151', HIGHLAND PARK ADDITION: '35073654', HIGHLAND PARK NO 3: '35073663',
+    HIGHLANDER VILLA PH III: '36073160', HILLTOP ACRES - I: '35061451', HILLTOP ACRES PHASE 2: '35061153', HOMESTEAD ACRES: '35073569',
+    HOMESTEAD VILLAGE: '35073570', HOMESTEAD VILLAGE PUD PHASE 1A: '35073571', HOMESTEAD VILLAGE PUD PHASE 2A: '35073573',
+    HOMESTEAD VILLAGE PUD PHASE 2C: '35073575', HOMESTEAD VILLAGE PUD PHASE 3A: '35073576', KENSINGTON ADDITION: '36072887',
+    LA MONTAGNE ESTATES: '35073451', LANGFORD'S ADDN: '36071959', LARNORE ADDITION: '36073387', LENNON'S AND WILDWOOD ADDITION: '36072163',
+    LYON'S ADDITION: '35073553', MACCARONE'S ADDITION: '36073254', MAGALLON ADDITION: '36071960', MCAULIFF'S ADDITION: '36072974',
+    MEADOW VIEW ADDITION: '36073255', MENLO PARK ADDITION: '36072975', MILBROOKE PARK: '36072165', MILL RACE PARK ESTATES: '37091163',
+    MOUNTAIN VISTA ADDN: '35072556', MOUNTAIN VISTA ESTATES: '35073683', MULKEY'S ADDITION: '36073052', NEEDLES ADDITION: '35072661',
+    NIXON'S ADDITION: '36071655', NORTH ADDITION: '30080252', OAK MANOR ESTATES: '37072650', ORIGINAL CITY: '36072077',
+    PARADISE HEIGHTS SUB: '31093054', PARK ADDITION: '36072067', PARK STREET GARDEN ADDITION: '36072865', PARK VIEW ADDITION: '36072068',
+    PARKSIDE ADD: '36072750', PARKWOOD HEIGHTS: '36073275', PAXTON PARK ADDITION: '36072866', PONTI'S ADDITION: '35072666',
+    POWELL'S PARK ADDITION: '37091152', PROSPECT HEIGHTS: '36073257', PROSPECT POINT SOUTH: '36073358', PROSPECT TERRACE: '36073281',
+    PROSPECT TERRACE PHASE II: '36073288', PROVENANCE REPLAT PHASE 1: '36072272', REPLAT GARRISON CREEK HEIGHTS: '35073670',
+    REPLAT OF PORTION OF GARDEN GATES PUD ADDITION: '36073357', REPLAT OF SURVEY WITHIN GARDEN GATES PUD ADDITION: '36073360',
+    RITZ'S ADDITION: '36073054', RIVERSIDE ADDITION: '36072069', RIVERSIDE GARDEN: '35060352', SAGEVIEW ADDITION: '30081258',
+    SCENIC VIEW ADDITION: '35073658', SHADE TREE PUD: '36072883', SHEIL'S ADDITION: '36072073', SHEIL'S SECOND ADDITION: '36072074',
+    SHERBURNE ADDITION: '35073674', SINGLETONS ADDITION: '36072978', SINGLETONS SECOND ADDITION: '36072979', SIRMON ADDITION: '36073060',
+    SMOKE TREE CONDOMINIUMS PH 1: '36073189', SOARING HAWK PUD: '35060155', SOUTH MILBROOKE PARK: '36072167', SOUTH PARK ADDITION: '36072976',
+    SOUTH STONE'S ADDITION: '36073261', 'SPRING GROVE ADD #1': '36072871', SPRING HILL NO 4: '36073289', SPRING HILL PHASE 3: '36073286',
+    SPRING HILL PHASE NO 1: '36073265', STAHL & CAMBERN ADDITION: '36072982', STEINER ADD: '36072873', STONE CREEK PUD PH IV: '36073274',
+    STONES ADDITION: '36072983', STORMS ADDITION: '36071656', STUBBLEFIELD SUB: '36072874', SUN BAR ADD: '36072257', 'SUN HARBOR EST #1': '32092051',
+    SUNCREST TERRACE: '35073555', SUNNY VALLEY ADDITION: '35072559', SUNSET LODGE ADDITION: '36073282', SUNSET PARK ADD: '36073262',
+    TAUSICK PARK ADD: '36072255', THE VILLAGE PUD: '36073154', THIRD ADDITION TO EAST WALLA WALLA: '36072756', TOWN OF DIXIE: '37082651',
+    TOWN OF PRESCOTT: '36103351', TOWNSITE OF BURBANK: '30080253', TWIN GROVE ACRES: '35073557', VALLEY ACRES: '35060156',
+    VALLEY HOMES: '36072256', VALLEY MARKETING CENTER: '35072557', VALLEY VIEW ADD: '36072876', VAN DONGE ACRES EAST: '36060454',
+    VILLAGES OF GARRISON CREEK PUD AMENDED PH 1: '35073679', VILLAGES OF GARRISON CREEK PUD PH IX: '35073668', VILLAGES OF GARRISON CREEK PUD PH SIX: '35073696',
+    VILLAGES OF GARRISON CREEK PUD PH VII: '35073688', VILLAGES OF GARRISON CREEK PUD PH X: '35073649', WAINWRIGHT'S 2ND ADD: '36073452',
+    WALNUT GROVE ADDITION: '36072078', WASHINGTON SCHOOL HOMES P U D: '36071964', WATERTOWN ADDITION: '36072173', WEDGEWOOD ADDITION: '36073279',
+    WESTBOURNE ACRES: '31081754', WESTDALE 1ST ADD: '36073056', WESTERN RANCH ACRES: '31080653', WHATLEY'S ADDITION: '36072762',
+    WHISPERING MEADOWS SUBDIV: '35072665', WHITMAN P U D PHASE IV: '35073648', WILSON'S ADDITION: '36071658', WILSONIA: '36072174',
+    WOOD MANOR CONDOMINIUM: '36072089'}
+ties:
+  - id: printed_number
+    kind: number
+    why: the county's own parcel number; the owner list writes it without the dashes
+    document:
+      pattern: 'PARCEL: ?(?P<n>\d\d-\d\d-\d\d--?\d\d-\d{4})(?!\d)'
+      steps: {n: [keep_alnum]}
+  - id: cited_loan
+    kind: cited
+    why: these print no land, but the county's own cross-reference names the earlier paper
+    doc_types: [RELEASE, ASSIGNMENT, SUBSTITUTE_TRUSTEE, MODIFICATION, SUBORDINATION]
+citations:
+  - {id: stored, stored: true}
+checks:
+  - id: printed_plat
+    kind: number
+    why: >-
+      the plat's name, against the first eight of the number's twelve digits. The table was counted on the even files, so only
+      the odd files test the number. It does not test the last four digits
+    document:
+      pattern: '\bSUBDIVISION (?P<plat>.+?)(?= (?:LOTS?|BLOCKS?|UNIT|TRACTS?|PARCEL|SUBDIVISION|SECTION|QUARTER)\b|$)'
+      steps: {plat: [{table: plat}]}
+    roll: {fields: {plat: {from: parid_raw, pattern: '^(\d{8})\d{4}$'}}}
+  - id: printed_block
+    kind: number
+    why: the block typed next to the plat's name, against the two digits that hold it
+    document:
+      pattern: '\bLOTS? [0-9 ,&-]+ BLOCK (?P<block>\d{1,2})(?![0-9A-Z])'
+      steps: {block: [{pad_left: 2}]}
+    roll: {fields: {block: {from: parid_raw, pattern: '^\d{8}(\d\d)\d\d$'}}}
+  - id: printed_section
+    kind: number
+    why: the section, township and range typed for land outside a plat, against the first six digits
+    document:
+      pattern: '\bSECTION: (?P<sec>\d{1,2}) TOWNSHIP: (?P<twp>\d{1,2}) RANGE: (?P<rng>\d\d)'
+      steps: {sec: [{pad_left: 2}], twp: [{pad_left: 2}]}
+      key: '{rng}{twp}{sec}'
+    roll: {fields: {n: {from: parid_raw, pattern: '^(\d{6})\d{6}$'}}}
+# Counts below: the even files, 58 of the 116 days stored, 13 December 2016 to 26 May 2017.
+not_possible:
+  - what: a check of the printed number by the owner's name
+    why: >-
+      the index stored so far ends on 26 May 2017 and the owner list is of 23 December 2026, so no document falls in the six
+      months before the list. The county's list of last sales has the parcel and the day only, no document number
+  - what: the parcel of a release, an assignment or a change of trustee, from its own text
+    why: >-
+      text on 14 of 584, 4 of 54 and 1 of 368. Nearly all name an earlier paper, but of 1,039 releases that do (all files) only 35
+      name one recorded after the first stored day
+  - what: liens, and part of the loan payoffs
+    why: >-
+      LIEN is stored as type OTHER; 28 of 170 (all files) have text. 135 SUB OF TRUSTEE & FULL RECON papers, which pay off a deed
+      of trust, are type OTHER too, without text and without the paper they name
+  - what: parcels split, joined or retired since the document
+    why: 106 of 1,386 printed numbers are not on the list
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-30
+  rules: 175501653
+  half: held
+  files: 58
+  documents: 2113
+  first_day: 2016-12-12
+  last_day: 2017-05-25
+  files_checked: 58
+  owners_as_of: 2026-12-23
+  ties:
+    printed_number:
+      RELEASE:
+        documents: 475
+        printed: 10
+        one_parcel: 7
+        more_parcels: 1
+        no_single_fit: 0
+        checks:
+          printed_plat: {right: 2, of: 2, unknown: 5, chance: 0.0}
+          printed_block: {right: 1, of: 1, unknown: 6, chance: 0.0}
+        verdict: possible
+      DEED:
+        documents: 413
+        printed: 405
+        one_parcel: 357
+        more_parcels: 28
+        no_single_fit: 0
+        checks:
+          printed_plat: {right: 106, of: 110, unknown: 247, chance: 0.0061}
+          printed_block: {right: 146, of: 149, unknown: 208, chance: 0.1354}
+          printed_section: {right: 49, of: 49, unknown: 308, chance: 0.0138}
+        verdict: possible
+      DEED_OF_TRUST:
+        documents: 410
+        printed: 402
+        one_parcel: 377
+        more_parcels: 9
+        no_single_fit: 0
+        checks:
+          printed_plat: {right: 102, of: 109, unknown: 268, chance: 0.0093}
+          printed_block: {right: 149, of: 152, unknown: 225, chance: 0.1347}
+          printed_section: {right: 40, of: 42, unknown: 335, chance: 0.04}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 49
+        printed: 2
+        one_parcel: 2
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_plat: {right: 1, of: 1, unknown: 1, chance: 0.0}
+          printed_block: {right: 1, of: 1, unknown: 1, chance: 0.0}
+          printed_section: {right: 1, of: 1, unknown: 1, chance: 0.0}
+        verdict: possible
+      EASEMENT:
+        documents: 40
+        printed: 39
+        one_parcel: 28
+        more_parcels: 7
+        no_single_fit: 0
+        checks:
+          printed_plat: {right: 1, of: 1, unknown: 27, chance: 0.0}
+          printed_block: {right: 4, of: 4, unknown: 24, chance: 0.6364}
+          printed_section: {right: 15, of: 17, unknown: 11, chance: 0.0588}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 22
+        printed: 3
+        one_parcel: 3
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+    cited_loan:
+      RELEASE:
+        documents: 475
+        printed: 464
+        one_parcel: 5
+        more_parcels: 1
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 3, of: 3, unknown: 2, chance: 0.0}
+        verdict: possible
+      SUBSTITUTE_TRUSTEE:
+        documents: 284
+        printed: 281
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 49
+        printed: 47
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_section: {right: 1, of: 1, chance: 0.0}
+          printed_number: {right: 1, of: 1, chance: 0.0}
+        verdict: possible
+  alone: {}
+  several: {}
+  first_rule:
+    RELEASE: {documents: 475, tied: 11, cited_loan: 3, printed_number: 8}
+    DEED: {documents: 413, tied: 385, printed_number: 385}
+    DEED_OF_TRUST: {documents: 410, tied: 386, printed_number: 386}
+    SUBSTITUTE_TRUSTEE: {documents: 284, tied: 1, cited_loan: 1}
+    ASSIGNMENT: {documents: 49, tied: 2, printed_number: 2}
+    EASEMENT: {documents: 40, tied: 35, printed_number: 35}
+    PARTIAL_RELEASE: {documents: 22, tied: 3, printed_number: 3}
+  citations:
+    stored:
+      RELEASE:
+        documents: 475
+        printed: 464
+        found: 18
+        several: 0
+        checks:
+          same_name: {right: 3, of: 4, unknown: 13, chance: 0.0}
+          any_name: {right: 15, of: 17, chance: 0.0}
+        verdict: possible
+      SUBSTITUTE_TRUSTEE:
+        documents: 284
+        printed: 281
+        found: 1
+        several: 0
+        checks: {}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 49
+        printed: 47
+        found: 1
+        several: 0
+        checks:
+          any_name: {right: 1, of: 1, chance: 0.0}
+        verdict: possible

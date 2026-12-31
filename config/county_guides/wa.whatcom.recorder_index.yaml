@@ -1,0 +1,224 @@
+version: 1
+source_id: wa.whatcom.recorder_index
+roll:
+  source_id: wa.whatcom.parcels
+  county: "53073"
+  owners_as_of: 2026-11-03
+  owners_as_of_how: "the last day the list has the buyer of the county's own deeds (--show list-day)"
+ties:
+  - id: printed_number
+    kind: number
+    document: {pattern: 'ASSESSOR PARCEL # ?(?P<n>\d{16})(?!\d)'}
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-30
+  rules: 3753708683
+  half: held
+  files: 51
+  documents: 7664
+  first_day: 2016-12-12
+  last_day: 2026-10-01
+  files_checked: 116
+  owners_as_of: 2026-11-03
+  ties:
+    printed_number:
+      DEED_OF_TRUST:
+        documents: 1887
+        printed: 1885
+        one_parcel: 1770
+        more_parcels: 62
+        no_single_fit: 0
+        checks:
+          owner: {right: 904, of: 910, unknown: 109, chance: 0.0004}
+        verdict: links
+      DEED:
+        documents: 1652
+        printed: 1648
+        one_parcel: 1473
+        more_parcels: 81
+        no_single_fit: 0
+        checks:
+          owner: {right: 958, of: 971, unknown: 154, chance: 0.0}
+        verdict: links
+      SUBSTITUTE_TRUSTEE:
+        documents: 1448
+        printed: 946
+        one_parcel: 908
+        more_parcels: 10
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: [DEED_OF_TRUST, DEED]
+      RELEASE:
+        documents: 1327
+        printed: 928
+        one_parcel: 887
+        more_parcels: 11
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: [DEED_OF_TRUST, DEED]
+      ASSIGNMENT:
+        documents: 124
+        printed: 104
+        one_parcel: 96
+        more_parcels: 7
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: [DEED_OF_TRUST, DEED]
+      EASEMENT:
+        documents: 139
+        printed: 139
+        one_parcel: 86
+        more_parcels: 26
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: [DEED_OF_TRUST, DEED]
+      POWER_OF_ATTORNEY:
+        documents: 103
+        printed: 29
+        one_parcel: 28
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: [DEED_OF_TRUST, DEED]
+      STATUTORY_LIEN:
+        documents: 74
+        printed: 70
+        one_parcel: 57
+        more_parcels: 4
+        no_single_fit: 0
+        checks:
+          owner: {right: 34, of: 35, unknown: 11, chance: 0.0}
+        verdict: links
+        tested_on: [DEED_OF_TRUST, DEED]
+      RESTRICTIVE_COVENANT:
+        documents: 71
+        printed: 71
+        one_parcel: 50
+        more_parcels: 1
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: [DEED_OF_TRUST, DEED]
+      TRANSFER_ON_DEATH_DEED:
+        documents: 34
+        printed: 34
+        one_parcel: 34
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: [DEED_OF_TRUST, DEED]
+      PARTIAL_RELEASE:
+        documents: 43
+        printed: 41
+        one_parcel: 32
+        more_parcels: 2
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: [DEED_OF_TRUST, DEED]
+      MODIFICATION:
+        documents: 40
+        printed: 36
+        one_parcel: 31
+        more_parcels: 4
+        no_single_fit: 0
+        checks:
+          owner: {right: 28, of: 29, unknown: 5, chance: 0.0}
+        verdict: links
+        tested_on: [DEED_OF_TRUST, DEED]
+      SUBORDINATION:
+        documents: 50
+        printed: 27
+        one_parcel: 21
+        more_parcels: 5
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: [DEED_OF_TRUST, DEED]
+      AFFIDAVIT:
+        documents: 34
+        printed: 32
+        one_parcel: 22
+        more_parcels: 5
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: [DEED_OF_TRUST, DEED]
+      ASSIGNMENT_OF_RENTS:
+        documents: 29
+        printed: 29
+        one_parcel: 20
+        more_parcels: 8
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: [DEED_OF_TRUST, DEED]
+      COURT_ORDER:
+        documents: 25
+        printed: 20
+        one_parcel: 17
+        more_parcels: 1
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: [DEED_OF_TRUST, DEED]
+      NOTICE_OF_SALE:
+        documents: 24
+        printed: 24
+        one_parcel: 23
+        more_parcels: 1
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: [DEED_OF_TRUST, DEED]
+      LIS_PENDENS:
+        documents: 13
+        printed: 13
+        one_parcel: 10
+        more_parcels: 2
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: [DEED_OF_TRUST, DEED]
+      MORTGAGE:
+        documents: 15
+        printed: 15
+        one_parcel: 8
+        more_parcels: 6
+        no_single_fit: 0
+        checks:
+          owner: {right: 3, of: 3, unknown: 1, chance: 0.0}
+        verdict: links
+        tested_on: [DEED_OF_TRUST, DEED]
+  alone: {}
+  several:
+    printed_number: {right: 52, of: 54, verdict: links}
+  first_rule:
+    DEED_OF_TRUST: {documents: 1887, tied: 1832, printed_number: 1832}
+    DEED: {documents: 1652, tied: 1554, printed_number: 1554}
+    SUBSTITUTE_TRUSTEE: {documents: 1448, tied: 918, printed_number: 918}
+    RELEASE: {documents: 1327, tied: 898, printed_number: 898}
+    ASSIGNMENT: {documents: 124, tied: 103, printed_number: 103}
+    EASEMENT: {documents: 139, tied: 112, printed_number: 112}
+    POWER_OF_ATTORNEY: {documents: 103, tied: 28, printed_number: 28}
+    STATUTORY_LIEN: {documents: 74, tied: 61, printed_number: 61}
+    RESTRICTIVE_COVENANT: {documents: 71, tied: 51, printed_number: 51}
+    TRANSFER_ON_DEATH_DEED: {documents: 34, tied: 34, printed_number: 34}
+    PARTIAL_RELEASE: {documents: 43, tied: 34, printed_number: 34}
+    MODIFICATION: {documents: 40, tied: 35, printed_number: 35}
+    SUBORDINATION: {documents: 50, tied: 26, printed_number: 26}
+    AFFIDAVIT: {documents: 34, tied: 27, printed_number: 27}
+    TAX_LIEN_FEDERAL: {documents: 31, tied: 0}
+    ASSIGNMENT_OF_RENTS: {documents: 29, tied: 28, printed_number: 28}
+    COURT_ORDER: {documents: 25, tied: 18, printed_number: 18}
+    NOTICE_OF_SALE: {documents: 24, tied: 24, printed_number: 24}
+    LIS_PENDENS: {documents: 13, tied: 12, printed_number: 12}
+    MORTGAGE: {documents: 15, tied: 14, printed_number: 14}
+  citations: {}

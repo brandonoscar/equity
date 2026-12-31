@@ -79,6 +79,7 @@ from equity import (
     facts,
     forensic,
     freshness,
+    intake_court,
     intake_docket,
     intake_liens,
     intake_screen,
@@ -208,6 +209,75 @@ def add_contact(claim_uid: str, channel: str, note: str, path: Path = CONTACT_LO
     return row
 
 
+OBLIGOR_COLS = {"judgment_uid": "VARCHAR", "party_id": "VARCHAR", "source_id": "VARCHAR",
+                "superseded_at": "VARCHAR"}  # fmt: skip
+
+
+def _own_debtors(con: duckdb.DuckDBPyConnection, folder: Path, lake: Path) -> int:
+    """Keep on each court judgment only the debtors the court prints on it. The match run gives a
+    judgment every debtor of its court file, and one file can hold dozens of judgments against
+    different people: each would read as owed by all of them, on all their parcels. Replaces the
+    views `claims` and `matches` where the court prints fewer names (judgment_obligor); a source
+    that prints none is left as it is. The claims changed are in own_debtors; returns how many."""
+    con.execute("CREATE TEMP TABLE own_debtors (claim_uid VARCHAR, who VARCHAR[], "
+                "person_ids VARCHAR[], in_file BIGINT)")  # fmt: skip
+    found = con.execute("SELECT DISTINCT source_id FROM claims WHERE claim_kind = 'judgment' "
+                        "AND len(debtor_party_ids) > 1 AND source_id IS NOT NULL")  # fmt: skip
+    sources = sorted(r[0] for r in found.fetchall())
+    if not sources:
+        return 0
+    _view(con, "own_obligor", lake, sources, "judgment_obligor", OBLIGOR_COLS)
+    people = folder / "person_of.parquet"
+    if people.exists():
+        _table(con, "own_person_of", people)
+    else:
+        con.execute("CREATE VIEW own_person_of AS SELECT NULL::VARCHAR AS party_id, "
+                    "NULL::VARCHAR AS person_id WHERE false")  # fmt: skip
+    con.execute("""
+        INSERT INTO own_debtors
+        WITH ob AS (
+            SELECT source_id, judgment_uid, list(DISTINCT party_id ORDER BY party_id) AS who
+            FROM own_obligor WHERE party_id IS NOT NULL AND superseded_at IS NULL GROUP BY ALL
+        ), cut AS (
+            SELECT c.claim_uid, list_sort(list_intersect(c.debtor_party_ids, ob.who)) AS who,
+                   c.person_ids, len(c.debtor_party_ids) AS in_file
+            FROM claims c JOIN ob ON ob.source_id = c.source_id AND ob.judgment_uid = c.claim_uid
+            WHERE c.claim_kind = 'judgment'
+              AND len(list_intersect(c.debtor_party_ids, ob.who))
+                  BETWEEN 1 AND len(list_distinct(c.debtor_party_ids)) - 1
+        ), per AS (
+            SELECT x.claim_uid, list(DISTINCT p.person_id ORDER BY p.person_id) AS ids
+            FROM (SELECT claim_uid, unnest(who) AS party_id FROM cut) x
+            JOIN own_person_of p USING (party_id) GROUP BY ALL
+        )
+        SELECT cut.claim_uid, cut.who, coalesce(per.ids, []), cut.in_file
+        FROM cut LEFT JOIN per USING (claim_uid)""")
+    n = con.execute("SELECT count(*) FROM own_debtors").fetchone()
+    if not n or not n[0]:
+        return 0
+    con.execute("ALTER VIEW claims RENAME TO claims_file")
+    con.execute("ALTER VIEW matches RENAME TO matches_file")
+    con.execute("""
+        CREATE TEMP VIEW claims AS
+        SELECT c.* REPLACE (coalesce(o.who, c.debtor_party_ids) AS debtor_party_ids,
+                            coalesce(o.person_ids, c.person_ids) AS person_ids)
+        FROM claims_file c LEFT JOIN own_debtors o USING (claim_uid)""")
+    con.execute("""
+        CREATE TEMP VIEW matches AS
+        SELECT m.* FROM matches_file m LEFT JOIN own_debtors o ON o.claim_uid = m.instrument_uid
+        WHERE o.claim_uid IS NULL OR list_contains(o.who, m.debtor_party_id)""")
+    return int(n[0])
+
+
+# A cell lists at most this many items: a spreadsheet refuses a cell over 32,767 characters.
+CELL_ITEMS = 25
+
+
+def _listed(items: list[str]) -> str:
+    more = len(items) - CELL_ITEMS
+    return "; ".join(items[:CELL_ITEMS] + ([f"and {more} more not listed"] if more > 0 else []))
+
+
 def _open(folder: Path, lake: Path, registry: list[str], log: Path
           ) -> tuple[duckdb.DuckDBPyConnection, str]:  # fmt: skip
     """A connection with the run's tables as views (an absent optional table is empty) and the
@@ -232,6 +302,7 @@ def _open(folder: Path, lake: Path, registry: list[str], log: Path
         sql_summary = "debtor_summary_v"
     else:
         sql_summary = "debtor_summary"
+    _own_debtors(con, folder, lake)
     _view(con, "h_biz", lake, registry, "business", BIZ_COLS)
     _view(con, "h_addr", lake, registry, "address", ADDR_COLS)
     con.execute("CREATE TEMP TABLE contact_log (contacted_at TIMESTAMP, claim_uid VARCHAR)")
@@ -407,6 +478,10 @@ INTAKE_FIELDS: dict[str, str] = {
     "claim_uid": "the claim's id in the run (claims.parquet)",
     "source_id": "the source the claim was loaded from",
     "state": "the source's state (the first part of its id); blank for national sources",
+    "county": "the county whose court or clerk holds the judgment (equity.intake_court); blank "
+    "for federal and statewide courts and for liens no loaded judgment names",
+    "court_name": "the court's name; for a transcript, the issuing court as the clerk prints it",
+    "case_number": "the case number as the court prints it",
     "court_level": "judgment_detail.court_level, where the court source gives it",
     "case_type": "case type and federal nature-of-suit code as the court source prints them",
     "entry_date": "a court judgment's entry date (claims.claim_on); blank for recorded "
@@ -431,9 +506,20 @@ INTAKE_FIELDS: dict[str, str] = {
     "class of config/derived_facts.yaml obligor_class",
     "attorney_names": "the attorney of record, where the court source names one",
     "debtor_names": "the people the claim names (people.parquet)",
+    "debtor_address": "each debtor's address as the judgment record prints it",
+    "other_debtors": "everyone else the record prints as owing the judgment",
+    "guarantor": "true when the record prints a guarantor; never no",
+    "joint_several": "true when the record prints joint and several liability; never no",
     "debtor_kind": "person or org when every debtor party of the claim is that kind",
     "amount": "the claim's amount as the source states it; blank for a statistics-file row "
     "(the FJC figure is in amount_source, not the award)",
+    "principal": "the principal, where the court prints it beside interest or costs",
+    "interest": "prejudgment interest, where the court prints it apart",
+    "costs": "costs, where the court prints them apart",
+    "rate_pct": "the post-judgment rate the court prints, in percent; a state's legal rate is "
+    "never filled in",
+    "rate_basis": "says the rate is the court's own, where one is printed",
+    "payments": "partial satisfactions of record, date and amount",
     "amount_source": "where amount comes from; for an FJC statistics-file row, its figure and "
     "that it is not the award (equity.intake_screen)",
     "bankruptcy": "a bankruptcy case whose debtor has the claim debtor's name "
@@ -674,12 +760,20 @@ def intake_rows(
     if lake is not None and mortgage_sources:
         liens_ahead.lenders(con, lake, mortgage_sources)
     ahead = liens_ahead.by_claim(con)
+    courts: dict[tuple[str, str], dict[str, Any]] = {}
+    if lake is not None and data:  # only the claims written: a run can hold millions
+        at = (cols.index("claim_uid"), cols.index("source_id"))
+        con.execute("CREATE OR REPLACE TEMP TABLE ic_claims (claim_uid VARCHAR, source_id VARCHAR)")
+        con.execute("INSERT INTO ic_claims SELECT unnest(?::VARCHAR[]), unnest(?::VARCHAR[])",
+                    [[r[i] for r in data] for i in at])  # fmt: skip
+        courts = intake_court.load(con, lake, sources, "ic_claims")
     companies = _companies(con)
     homestead = {r[0] for r in con.execute(
         "SELECT DISTINCT subject_id FROM derived_fact "
         "WHERE fact = 'homestead_exemption_parcels' AND value_num > 0").fetchall()}  # fmt: skip
     bankrupt = _bankruptcies(folder)
     review = _review_parcels(con)
+    shared = dict(con.execute("SELECT claim_uid, in_file FROM own_debtors").fetchall())
     by_person: dict[str, list[str]] = {}
     for uid, c in claims.items():
         for pid in c["person_ids"] or []:
@@ -711,18 +805,34 @@ def intake_rows(
         others = sorted(
             {o for p in people for o in by_person.get(p, []) if o != uid},
             key=lambda o: (str(claims[o]["claim_on"] or ""), o))  # fmt: skip
-        other_text = "; ".join(
+        other_text = _listed([
             f"{', '.join(claims[o]['creditor_names'] or []) or 'creditor not named'} "
             f"{claims[o]['amount'] if claims[o]['amount'] is not None else 'amount not stated'} "
             f"{claims[o]['claim_on'] or 'date not stated'} "
             + ("release found" if claims[o]["released"]
                else claims[o]["payoffs"] or "no release found") + f" [{o}]"
-            for o in others)  # fmt: skip
+            for o in others])  # fmt: skip
         case = [x for x in (c["case_type"], f"NOS {c['nature_of_suit']}"
                             if c["nature_of_suit"] else None) if x]  # fmt: skip
         la = ahead.get(uid) or {"liens": [], "values": []}
         bk = list({b["case_uid"]: b for p in people for b in bankrupt.get(p, [])}.values())
+        court = courts.get((str(rec["source_id"]), uid)) or {}
+        paid_in_court = c["claim_kind"] == "judgment" and court.get("satisfied")
+        if court.get("satisfied"):  # the claim's own judgment, or the one a lien records
+            hits.add("release_found")
+        if court.get("satisfied") and not paid_in_court:
+            hits.add("court_judgment_satisfied")
+        if court.get("vacated"):
+            hits.add("vacated")
         notes = [f"ref {c['source_id'] or rec['source_id']}:{uid}"]
+        notes += court.get("notes") or []
+        if uid in shared:
+            notes.append(f"the court file names {shared[uid]} debtors on several judgments; this "
+                         "row has only those the court prints on this one")  # fmt: skip
+        if "court_judgment_satisfied" in hits:
+            notes.append("the court shows the judgment this lien records satisfied "
+                         f"{court['satisfied_on'] or 'with no date'}; no release of the lien "
+                         "itself is loaded")  # fmt: skip
         notes += [c["payoffs"]] if c["payoffs"] else []
         notes += [f"people {'; '.join(people)}"] if people else []
         notes += [f"debtor parties {'; '.join(parties)}"] if parties else []
@@ -740,6 +850,12 @@ def intake_rows(
             "claim_uid": uid,
             "source_id": rec["source_id"],
             "state": prefix.upper() if len(prefix) == 2 and prefix != "us" else None,
+            **{k: court.get(k) for k in ("county", "court_name", "case_number", "principal",
+                                         "interest", "costs", "rate_pct", "rate_basis",
+                                         "payments", "debtor_address", "guarantor",
+                                         "joint_several")},
+            "other_debtors": intake_court.other_debtors(court.get("obligors") or [],
+                                                        rec["debtor_names"]),
             "court_level": c["court_level"],
             "case_type": "; ".join(case),
             "entry_date": on if c["claim_kind"] == "judgment" and not uid.startswith("writ:")
@@ -767,14 +883,14 @@ def intake_rows(
             "bankruptcy_chapter": "; ".join(str(b["chapter"]) for b in bk if b["chapter"]),
             "bankruptcy_filed": "; ".join(str(b["filed_on"]) for b in bk if b["filed_on"]),
             "bankruptcy_outcome": "; ".join(str(b["status"]) for b in bk if b["status"]),
-            "satisfaction": "satisfied" if c["released"] and c["claim_kind"] == "instrument"
-            else None,
+            "satisfaction": "satisfied" if paid_in_court
+            or (c["released"] and c["claim_kind"] == "instrument") else None,
             "lien_recorded": True if recorded else None,
             "first_lien_date": on if recorded else None,
             "parcels": rec["parcels"],
             "parcels_matched": rec["parcels_matched"],
             "homestead": True if homestead & set(people) else None,
-            "liens_ahead": "; ".join(liens_ahead.describe(x) for x in la["liens"]),
+            "liens_ahead": _listed([liens_ahead.describe(x) for x in la["liens"]]),
             "equity_behind": la.get("equity_recorded"),
             "equity_basis": liens_ahead.basis(la) if rec["parcels_matched"] else None,
             "entities": "; ".join(e for p in parties for e in companies[p]["entities"]),
@@ -786,8 +902,29 @@ def intake_rows(
             "lead_flags": "; ".join(sorted(hits)),
             "notes": "; ".join(notes),
             **dict.fromkeys(DOCKET_FIELDS),
+            "satisfaction_date": court.get("satisfied_on") if paid_in_court else None,
         })  # fmt: skip
+    _note_repeats(rows)
     return rows
+
+
+def _note_repeats(rows: list[dict[str, Any]]) -> None:
+    """Say so on each row when one court file lists the same amount against the same debtor more
+    than once: a court may list one debt twice, and the rows must not be added up unread."""
+    same: dict[tuple[Any, ...], list[dict[str, Any]]] = {}
+    for r in rows:
+        if r["case_number"] and r["amount"] is not None and r["debtor_names"]:
+            same.setdefault((r["source_id"], r["county"], r["court_name"], r["case_number"],
+                             r["amount"]), []).append(r)  # fmt: skip
+    for rs in same.values():
+        names = [set(_split(r["debtor_names"])) for r in rs]
+        times = [sum(bool(a & b) for b in names) for a in names]
+        for r, n in zip(rs, times, strict=True):
+            if n > 1:
+                r["notes"] += (
+                    f"; the court file lists this amount against the same debtor {n} "
+                    "times (one row each): it may be one debt, read the docket"
+                )
 
 
 def apply_screens(rows: list[dict[str, Any]], screens: intake_screen.Screens,
