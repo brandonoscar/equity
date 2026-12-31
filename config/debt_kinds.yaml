@@ -423,6 +423,18 @@ sources:
   ga.dougherty.recorder_index: recorded_judgment_or_lien  # Dougherty GA fi. fas and liens
   ga.newton.recorder_index: recorded_judgment_or_lien  # Newton GA fi. fas and liens
   wa.cowlitz.recorder_index: recorded_judgment_or_lien  # Cowlitz WA Laserfiche WebLink
+  ca.lassen.recorder_index: recorded_judgment_or_lien  # Tyler EagleWeb
+  ca.stanislaus.recorder_index: recorded_judgment_or_lien  # RecorderWorks
+  co.garfield.recorder_index: recorded_judgment_or_lien  # Tyler EagleWeb result list
+  ms.madison.recorder_index: recorded_judgment_or_lien  # DuProcess Web Inquiry
+  ms.marion.recorder_index: recorded_judgment_or_lien  # DuProcess Web Inquiry
+  mt.glacier.recorder_index: recorded_judgment_or_lien  # mtcounty.com Document Search
+  mt.golden_valley.recorder_index: recorded_judgment_or_lien  # mtcounty.com Document Search
+  nc.orange.recorder_index: recorded_judgment_or_lien  # Courthouse Computer Systems ASP index
+  nj.salem.recorder_index: recorded_judgment_or_lien  # NewVision BrowserView
+  nv.lyon.recorder_index: recorded_judgment_or_lien  # Tyler Self-Service
+  oh.knox.recorder_index: recorded_judgment_or_lien  # Compiled IDX
+  ut.washington.recorder_index: recorded_judgment_or_lien  # Tyler EagleWeb result list
   wa.adams.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
   wa.klickitat.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
   wa.benton.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
@@ -1421,6 +1433,7 @@ sources:
   il.schuyler.delinquent_taxes: tax_delinquency
   oh.muskingum.delinquent_taxes: tax_delinquency
   oh.noble.delinquent_taxes: tax_delinquency
+  oh.washington_twp_montgomery.delinquent_taxes: tax_delinquency
   ut.iron.delinquent_taxes: tax_delinquency
   ut.wasatch.delinquent_taxes: tax_delinquency
   va.staunton_city.delinquent_taxes: tax_delinquency
@@ -1498,6 +1511,7 @@ sources:
   ny.monroe.tax_foreclosure_sale: tax_delinquency
   ny.monroe.tax_lien_sale: tax_lien
   ny.schuyler.delinquent_taxes: tax_lien
+  ny.mount_vernon.delinquent_taxes: tax_lien
   ny.tioga.unpaid_taxes: tax_delinquency
   ny.ulster.tax_foreclosure_petition: tax_lien
   ny.buffalo.tax_arrears: tax_delinquency            # tax and sewer rent arrears on the tax roll

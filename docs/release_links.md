@@ -8,6 +8,29 @@ mortgage. A mortgage is called paid only when every pairing that ties the most r
 Otherwise it is `one_of_n`: one of the group's N candidate mortgages is paid, and the records
 don't say which. Dates break a tie in two cases only, both below.
 
+## What never closes a loan
+
+| Case | What happens |
+|---|---|
+| A vague payoff beside a clear one, and two loans both could fit | Neither loan closes. The vague one may pay a loan the index does not hold, so it cannot push the clear one onto a particular loan. Before, both closed. |
+| PAT TESTOWNER SR's payoff and PAT TESTOWNER JR's loan | Not a candidate. When only one of the two papers prints JR or SR it is a doubt, unless another shared borrower settles it. A co-borrower they share does not settle a JR against a SR, and the son's purchase says nothing of the father's loan. |
+| One payoff loaded from two indexes | One payoff. Copies are papers of two indexes, on one lot and day, with the same borrowers. Two ids in one index are two papers, even on one day. A loan loaded twice closes in both copies. |
+| One payoff recorded on two lots | It pays one loan. The loans of the other lot are read too, then those of any further lot that lot's payoffs name, so the answer does not depend on which lot is asked about. |
+
+The first rule sits in `resolve`, which judgments (`judgment_releases`), county-wide payoffs and
+condominium liens share: one vague satisfaction no longer closes two judgments either.
+
+The weekly match and the lien stack give the same answers; tests/matching/test_wrong_payoffs.py runs
+the cases through both.
+
+A lender printed as one word (MERS, PSECU) names a lender. It was dropped as if the paper named
+none, and in Dauphin County PA that was half the mortgages (47,057 of 97,839), so clear payoffs
+closed nothing. A word of the trade (BANK, HOME) or under four letters still names nobody, and a
+borrower still needs two words.
+
+One pairing now answers for every loan in a group. A lot with 200 loans and 200 payoffs takes under
+a second; before, each loan needed its own search and the time grew with the cube of the count.
+
 ## The owners' purchase, and releases that come too soon
 
 A release with no citation may pay a loan made before the index starts. Whether that is possible

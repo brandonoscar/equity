@@ -1,0 +1,700 @@
+{
+ "cap": 2000,
+ "day": "2025-06-03",
+ "docs": [
+  {
+   "book": "4562",
+   "code": "MODIFICATION AGREEME - [DEED O",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER 10102C"
+   ],
+   "grantors": [
+    "TESTOWNER B60EC3"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1028710",
+   "page": "619",
+   "refs": [
+    "926613"
+   ]
+  },
+  {
+   "book": "4562",
+   "code": "FINANCING STATEMENT - [DEED OF",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER 8049DD LLC"
+   ],
+   "grantors": [
+    "TESTOWNER E03B6C LLC"
+   ],
+   "legal": [],
+   "number": "1028711",
+   "page": "624",
+   "refs": []
+  },
+  {
+   "book": "4562",
+   "code": "DEED OF TRUST - [DEED OF TRUST",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER 9573B8"
+   ],
+   "grantors": [
+    "TESTOWNER 6AC090"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1028712",
+   "page": "626",
+   "refs": []
+  },
+  {
+   "book": "4562",
+   "code": "DEED OF TRUST - [DEED OF TRUST",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER 72D45D"
+   ],
+   "grantors": [
+    "TESTOWNER E13AB8"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1028713",
+   "page": "656",
+   "refs": []
+  },
+  {
+   "book": "4562",
+   "code": "POWER OF ATTORNEY - [DEED OF T",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER 8C8D3B"
+   ],
+   "grantors": [
+    "TESTOWNER 57527D"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1028714",
+   "page": "661",
+   "refs": [
+    "932297"
+   ]
+  },
+  {
+   "book": "4562",
+   "code": "POWER OF ATTORNEY - [DEED OF T",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER 89F4C2"
+   ],
+   "grantors": [
+    "TESTOWNER A1B5A0"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1028715",
+   "page": "662",
+   "refs": [
+    "919591"
+   ]
+  },
+  {
+   "book": "4562",
+   "code": "POWER OF ATTORNEY - [DEED OF T",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER 479F92"
+   ],
+   "grantors": [
+    "TESTOWNER FA3E6A LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1028716",
+   "page": "664",
+   "refs": [
+    "251602",
+    "252667",
+    "254865"
+   ]
+  },
+  {
+   "book": "4562",
+   "code": "TRUST AGREEMENT - [DEED 22W]",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER 221603"
+   ],
+   "grantors": [
+    "TESTOWNER 9D1E95"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1028717",
+   "page": "665",
+   "refs": []
+  },
+  {
+   "book": "4562",
+   "code": "POWER OF ATTORNEY - [DEED OF T",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER F16F5C"
+   ],
+   "grantors": [
+    "TESTOWNER 50647D"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1028718",
+   "page": "668",
+   "refs": [
+    "701959"
+   ]
+  },
+  {
+   "book": "4562",
+   "code": "DEED OF TRUST - [DEED OF TRUST",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER 15F2A0"
+   ],
+   "grantors": [
+    "TESTOWNER DD5B14 LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1028719",
+   "page": "670",
+   "refs": []
+  },
+  {
+   "book": "4562",
+   "code": "ASSIGNMENT OF LEASES - [DEED O",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER 15F2A0"
+   ],
+   "grantors": [
+    "TESTOWNER DD5B14 LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1028720",
+   "page": "683",
+   "refs": []
+  },
+  {
+   "book": "4562",
+   "code": "DEED OF TRUST - [DEED OF TRUST",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER 6837D3"
+   ],
+   "grantors": [
+    "TESTOWNER FAC739"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1028721",
+   "page": "691",
+   "refs": []
+  },
+  {
+   "book": "4562",
+   "code": "DEED OF TRUST - [DEED OF TRUST",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER 6837D3"
+   ],
+   "grantors": [
+    "TESTOWNER B0E4AD"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1028722",
+   "page": "703",
+   "refs": []
+  },
+  {
+   "book": "4562",
+   "code": "DEED OF TRUST - [DEED OF TRUST",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER 6837D3"
+   ],
+   "grantors": [
+    "TESTOWNER 258B62"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1028723",
+   "page": "716",
+   "refs": []
+  },
+  {
+   "book": "4562",
+   "code": "PATENT - [DEED 27W]",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER A15588"
+   ],
+   "grantors": [
+    "TESTOWNER 57D7F4"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1028724",
+   "page": "727",
+   "refs": []
+  },
+  {
+   "book": "4562",
+   "code": "LEASE ASSIGNMENT - [DEED 06W]",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER 009552"
+   ],
+   "grantors": [
+    "TESTOWNER 55D2FE"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1028726",
+   "page": "732",
+   "refs": [
+    "820378"
+   ]
+  },
+  {
+   "book": "4562",
+   "code": "LEASE ASSIGNMENT - [DEED 06W]",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER 716093"
+   ],
+   "grantors": [
+    "TESTOWNER 16AB37"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1028727",
+   "page": "741",
+   "refs": [
+    "1005895"
+   ]
+  },
+  {
+   "book": "4562",
+   "code": "LEASE ASSIGNMENT - [DEED 06W]",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER 2424C2"
+   ],
+   "grantors": [
+    "TESTOWNER 16AB37"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1028728",
+   "page": "745",
+   "refs": [
+    "992889"
+   ]
+  },
+  {
+   "book": "4562",
+   "code": "POWER OF ATTORNEY - [DEED OF T",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER 956512"
+   ],
+   "grantors": [
+    "TESTOWNER 4313C5"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1028731",
+   "page": "795",
+   "refs": [
+    "1001643"
+   ]
+  },
+  {
+   "book": "4562",
+   "code": "DEED - [DEED 01W]",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER 7BFE6D INC"
+   ],
+   "grantors": [
+    "TESTOWNER 96EFCE LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1028732",
+   "page": "797",
+   "refs": []
+  },
+  {
+   "book": "4562",
+   "code": "POWER OF ATTORNEY - [DEED OF T",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER 7AA6B8"
+   ],
+   "grantors": [
+    "TESTOWNER 9CD4D7"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1028733",
+   "page": "798",
+   "refs": [
+    "229237"
+   ]
+  },
+  {
+   "book": "4562",
+   "code": "RELEASE - [DEED 84W]",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER 1DF081"
+   ],
+   "grantors": [
+    "TESTOWNER 070F95 LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1028734",
+   "page": "800",
+   "refs": [
+    "964384"
+   ]
+  },
+  {
+   "book": "4562",
+   "code": "DEED - [DEED 01W]",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER FDD581"
+   ],
+   "grantors": [
+    "TESTOWNER E2E7B3"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1028735",
+   "page": "806",
+   "refs": []
+  },
+  {
+   "book": "4562",
+   "code": "ASSIGNMENT OF LEASES - [DEED O",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER BA9B90"
+   ],
+   "grantors": [
+    "TESTOWNER B41800 LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1028741",
+   "page": "851",
+   "refs": []
+  },
+  {
+   "book": "4562",
+   "code": "AFFIDAVIT - [DEED 31W]",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER 8863AF"
+   ],
+   "grantors": [
+    "TESTOWNER 50005E"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1028742",
+   "page": "861",
+   "refs": [
+    "952736"
+   ]
+  },
+  {
+   "book": "4562",
+   "code": "FINANCING STATEMENT - [DEED OF",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER 15F2A0"
+   ],
+   "grantors": [
+    "TESTOWNER 1D6F24"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1028743",
+   "page": "863",
+   "refs": [
+    "896130"
+   ]
+  },
+  {
+   "book": "4562",
+   "code": "DEED - [DEED 01W]",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER E2C52D LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 6264CE"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1028745",
+   "page": "867",
+   "refs": []
+  },
+  {
+   "book": "4562",
+   "code": "DEED - [DEED 01W]",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER B09C57 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER B51ED8 LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1028747",
+   "page": "871",
+   "refs": []
+  },
+  {
+   "book": "4562",
+   "code": "FINANCING STATEMENT - [DEED OF",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER BDF5AB"
+   ],
+   "grantors": [
+    "TESTOWNER B09C57 LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1028749",
+   "page": "887",
+   "refs": []
+  },
+  {
+   "book": "4562",
+   "code": "TAX RELEASE - [DEED 08W]",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER E43564"
+   ],
+   "grantors": [
+    "TESTOWNER 79DC84"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1028750",
+   "page": "890",
+   "refs": []
+  },
+  {
+   "book": "4562",
+   "code": "TAX RELEASE - [DEED 08W]",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER ED4F15"
+   ],
+   "grantors": [
+    "TESTOWNER 79DC84"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1028752",
+   "page": "892",
+   "refs": []
+  },
+  {
+   "book": "4562",
+   "code": "DEED - [DEED 01W]",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER D5B206"
+   ],
+   "grantors": [
+    "TESTOWNER A23603"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1028753",
+   "page": "893",
+   "refs": []
+  },
+  {
+   "book": "4562",
+   "code": "FINANCING STATEMENT - [DEED OF",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER 0289A1"
+   ],
+   "grantors": [
+    "TESTOWNER 3C6EBA"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1028755",
+   "page": "922",
+   "refs": []
+  },
+  {
+   "book": "4562",
+   "code": "ASSIGNMENT OF LEASES - [DEED O",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER BA9B90"
+   ],
+   "grantors": [
+    "TESTOWNER 403264 INC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1028757",
+   "page": "939",
+   "refs": []
+  },
+  {
+   "book": "4562",
+   "code": "TAX RELEASE - [DEED 08W]",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER 10D63E"
+   ],
+   "grantors": [
+    "TESTOWNER 79DC84"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1028758",
+   "page": "948",
+   "refs": []
+  },
+  {
+   "book": "4562",
+   "code": "TAX RELEASE - [DEED 08W]",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER EC121F"
+   ],
+   "grantors": [
+    "TESTOWNER 79DC84"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1028759",
+   "page": "949",
+   "refs": []
+  },
+  {
+   "book": "4563",
+   "code": "TRUST AGREEMENT - [DEED 22W]",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER B67DA1"
+   ],
+   "grantors": [
+    "TESTOWNER 6DD42A"
+   ],
+   "legal": [],
+   "number": "1028760",
+   "page": "1",
+   "refs": []
+  },
+  {
+   "book": "4563",
+   "code": "DEED - [DEED 01W]",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER 8BC10C"
+   ],
+   "grantors": [
+    "TESTOWNER EA561D"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1028761",
+   "page": "17",
+   "refs": []
+  },
+  {
+   "book": "4563",
+   "code": "JUDGMENT OR ORDER - [DEED 32W]",
+   "filed": "6/3/2025",
+   "grantees": [
+    "TESTOWNER 1CC810"
+   ],
+   "grantors": [
+    "TESTOWNER 494BE8"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1028762",
+   "page": "20",
+   "refs": []
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 64,
+ "total": 64,
+ "unit": "documents"
+}
