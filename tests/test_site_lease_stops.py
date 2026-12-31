@@ -271,3 +271,44 @@ def test_a_busy_note_says_nothing_about_a_later_run(
     site_lease.busy_note(tmp_path, sid).touch()
     assert refresh.main(["--lake", str(tmp_path), "finish", sid]) == 1
     assert "not started" in capsys.readouterr().out
+
+
+def test_a_lock_that_may_have_been_made_is_noted(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Storage makes the lock, its answer is lost, and it cannot be asked afterwards."""
+    bucket, down = Bucket(), [False]
+    monkeypatch.setattr(site_lease, "groups", lambda s: [Group("site.a")])
+
+    def send(method: str, url: str, data: Any, headers: Any) -> Any:
+        out = None if down[0] else bucket(method, url, data, headers)
+        down[0] = down[0] or (method == "POST" and "_locks/site" in url)
+        if down[0]:
+            raise TimeoutError("timed out")
+        return out
+
+    store = make_store(bucket)
+    store.transport = send
+    kept = tmp_path / "kept"
+    with pytest.raises(OSError, match="may be locked"):
+        site_lease.guarded(store, COUNTIES[0], lambda: 0, kept)
+    assert kept.exists()
+
+
+def test_a_stop_while_a_busy_site_is_asked_for_is_a_stop(monkeypatch: pytest.MonkeyPatch) -> None:
+    bucket = Bucket()
+    monkeypatch.setattr(site_lease, "groups", lambda s: [Group("site.a")])
+    acquire(make_store(bucket), [Group("site.a")], "another loader")
+    store = make_store(bucket)
+
+    def send(method: str, url: str, data: Any, headers: Any) -> Any:
+        if not signalled:
+            signalled.append(1)
+            os.kill(os.getpid(), signal.SIGTERM)
+        return bucket(method, url, data, headers)
+
+    signalled: list[int] = []
+    store.transport = send
+    with pytest.raises(SystemExit) as stopped:
+        site_lease.guarded(store, COUNTIES[0], lambda: 0)
+    assert stopped.value.code == 128 + signal.SIGTERM

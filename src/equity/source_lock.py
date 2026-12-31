@@ -89,6 +89,10 @@ def current(store: Store, source: str) -> Lock | None:
     return Lock(**json.loads(store.download(f"_locks/{source}/{max(names)}")))
 
 
+class Unsure(OSError):
+    """Our own lock may have been made, and storage cannot be asked."""
+
+
 def take(store: Store, source: str, holder: str, hours: float = HOURS,
          now: Callable[[], datetime] = _now) -> Lock:  # fmt: skip
     """Take the lock, or raise LockedError naming the holder."""
@@ -104,7 +108,10 @@ def take(store: Store, source: str, holder: str, hours: float = HOURS,
     except (OSError, http.client.HTTPException):
         # The file may have been made and only the answer lost. Left there, our own lock would
         # keep everybody out, us too, until it lapses.
-        now_there = current(store, source)
+        try:
+            now_there = current(store, source)
+        except (OSError, http.client.HTTPException) as exc:
+            raise Unsure(f"{source} may be locked: storage did not say") from exc
         if now_there is None or now_there.token != lock.token:
             raise
         return lock

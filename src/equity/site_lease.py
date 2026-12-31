@@ -133,6 +133,7 @@ class Lease:
         self.store, self.now = store, now
         self.locks: list[source_lock.Lock] = []
         self.renewed = now()
+        self.unsure = False  # a lock may be there that is not in `locks`
         self.ending = False  # the load is over and the site is being given back
 
     def take(self, group: Group, holder: str) -> None:
@@ -144,6 +145,9 @@ class Lease:
                 return
             except LockedError as exc:
                 refused = str(exc)
+            except source_lock.Unsure:
+                self.unsure = True
+                raise
         raise LockedError(refused)
 
     def look(self) -> None:
@@ -273,13 +277,15 @@ def guarded(store: Store, source_id: str, load: Callable[[], int],
             return load()
     except LockedError as exc:
         print(f"{source_id}: not started: {exc}", flush=True)
+        if early:
+            raise SystemExit(128 + early[0]) from exc
         return BUSY
     except SystemExit:
         if not lost.is_set():
             raise
         return BUSY
     finally:
-        signal.signal(signal.SIGTERM, before)
-        if kept is not None and lease.locks:
+        if kept is not None and (lease.locks or lease.unsure):
             kept.parent.mkdir(parents=True, exist_ok=True)
             kept.touch()
+        signal.signal(signal.SIGTERM, before)

@@ -836,10 +836,11 @@ def run_all(max_parallel: int, min_free_gb: float, only: list[str] | None = None
     again: dict[str, float] = {}  # source: when its site may be asked for again
     left_at: dict[str, float] = {}  # site or group: when a build that had it was killed here
     waits: Counter[str] = Counter()
-    for sid in queue:  # a run before this one, on this machine, may have left its site locked
-        if (note := site_lease.kept_note(LAKE, sid)).exists():
-            ago = time.time() - note.stat().st_mtime
-            left_at |= {g.name: time.monotonic() - ago for g in needs[sid]}
+    for note in LAKE.glob(".*.site_kept"):  # a run before this one, here, left a site locked
+        ago = time.time() - note.stat().st_mtime
+        if ago < LAPSE_S:
+            sid = note.name[1 : -len(".site_kept")]
+            left_at |= {g.name: time.monotonic() - ago for g in site_lease.groups(sid)}
     logs = DATA / "logs"
     logs.mkdir(parents=True, exist_ok=True)
     failed = logs / FAILED_BUILDS
