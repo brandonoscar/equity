@@ -56,10 +56,10 @@ work together.
 
 | Run | Finishes? | What's missing | Confirmed: main → branch | Review: main → branch | 50 new matches read by hand | Minutes |
 |---|---|---|---|---|---|---:|
-| PA | | | | | | |
+| PA | **no with the branch: out of memory, twice** (yes on `main`) | | 90,833 debts → none | 36,941 debts → none | none to read | 20 → none |
 | NY, Westchester only | yes | NYC, the local rolls and some upstate lists were left out, so this does not show the full NY run finishes | 38,040 → 37,978 debts | 69,479 → 57,584 debts | only 16 were new, all for review; none looked wrong | 20 → 19 |
-| OH | | | | | | |
-| TX-REAL | | | | | | |
+| OH | **no: out of memory on `main` and on the branch** | | | | | |
+| TX-REAL | yes | | | | | 13 → 10 |
 
 There is no earlier PA, NY or Texas result in storage to compare with, and Ohio's is from Nov 23. So the
 "before" is main's code on the same files.
@@ -70,7 +70,7 @@ Storage charges $0.09 a GB once the month's 250 GB are used. What's left of it t
 
 | What | GB | At most |
 |---|---:|---:|
-| The four rehearsals, on one machine | 38 | $3.60 |
+| The four rehearsals, on one machine | 21 | $1.90 spent |
 | One full run of all 85 | about 270 | about $24 |
 | Every week after that | about 270 | about $24 a week, $97 to $122 a month |
 | The owner lookup, only if #400 is merged | 75, once | $6.80 |
