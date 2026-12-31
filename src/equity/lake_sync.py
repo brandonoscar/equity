@@ -81,10 +81,13 @@ FAILED = "_refresh_failed.json"
 # The lock this folder's loader holds on its source (equity.source_lock), so each push of a
 # --watch, and the last push after it, is known to be the same loader's.
 LOCK = "_lock.json"
+# The lock it was asking storage for: a loader stopped before the answer finds out here whether
+# it got it.
+ASKED = "_lock_asked.json"
 # The stored state this copy was last level with (note_level). While storage still holds that
 # state, whatever changed here since was done to it on purpose, and may be stored.
 BASE = "_base.json"
-LOCAL_ONLY = (PULLED, START_FAILED, UNACCEPTED, LOCK, BASE)
+LOCAL_ONLY = (PULLED, START_FAILED, UNACCEPTED, LOCK, ASKED, BASE)
 PLAN = "_plan.json"
 COUNTS = "_counts.json"
 REFRESHED = "_refreshed.json"
@@ -236,21 +239,24 @@ class Guard:
         if self.checked and (now - self.checked).total_seconds() < source_lock.RECHECK:
             return
         note = self.src / LOCK
-        before = note.read_text() if note.exists() else None
-        mine = source_lock.Lock(**json.loads(before)) if before else None
-
-        def remember(lock: source_lock.Lock) -> None:
-            write_whole(note, lock.dump().decode())
-
+        asked = self.src / ASKED
+        # The last loader here may have been stopped before it could note a lock it did get.
+        if asked.exists():
+            ours = asked.read_text()
+            last = source_lock.current(self.store, self.src.name)
+            if last and last.token == json.loads(ours)["token"]:
+                write_whole(note, ours)
+        mine = source_lock.Lock(**json.loads(note.read_text())) if note.exists() else None
         try:
-            lock = source_lock.keep(self.store, self.src.name, self.holder, mine, remember)
-        except LockedError:  # not ours: the note says again what it said
-            if before:
-                write_whole(note, before)
-            else:
-                note.unlink(missing_ok=True)
+            lock = source_lock.keep(
+                self.store, self.src.name, self.holder, mine,
+                lambda k: write_whole(asked, k.dump().decode()),
+            )  # fmt: skip
+        except LockedError:
+            asked.unlink(missing_ok=True)
             raise
-        remember(lock)
+        write_whole(note, lock.dump().decode())
+        asked.unlink(missing_ok=True)
         self.checked = now
 
     def release(self) -> None:
