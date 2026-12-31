@@ -1,0 +1,35 @@
+source_id: ky.covington.delinquent_property_tax
+state: KY
+county_fips: "21117"   # Kenton County; City of Covington only
+# City of Covington KY 'delinquent_property_tax' (the city GIS office's public layer): 3,117
+# properties with an unpaid city property tax bill on the city's list of December 18, 2024
+# ($2,216,483.27 in all; 418 owe over $1,000), each with the owner, property address and total
+# due. A SNAPSHOT of that day, not a live balance: the rows were last edited 2024-12-26, so a bill
+# paid since is still here. These are the city's own bills; the county clerk's are
+# ky.kenton.delinquent_tax_bills. Kentucky property tax, a city's included, is a lien on the
+# property (KRS 134.420): a senior lien, not a judgment. The PIDN is ky.kenton.parcels' parcel
+# id. ADDRESS is the property, not the owner's mailing address. Debt kind: tax_delinquency.
+api: arcgis
+layer_url: https://services2.arcgis.com/oF37xW75ElmQLUav/arcgis/rest/services/delinquent_property_tax/FeatureServer/0
+where: "Ttl_G_D > 0"
+single_partition: true
+order_by: [FID]
+select: [FID, PIDN, Name, Ttl_G_D, ADDRESS, LANDUSE, EXMPT_T, Dlnqn_D]
+listed_on: listed_on
+list_date: 2024-12-18   # Dlnqn_D on every row
+date_field: listed_on
+uid: PIDN
+doc_type: TAX_LIEN_STATE
+doc_type_raw: City of Covington KY delinquent property tax bill
+amount: Ttl_G_D
+parties:
+  - {role: debtor, name: Name}
+  - {role: creditor, const: City of Covington, person_names: false}
+parcel: {kind: pin, field: PIDN, county_fips: "21117"}
+extra_pii: [ADDRESS]
+terms:
+  url: https://www.arcgis.com/home/item.html?id=231b4175925b430e8a4017116f117e25
+  summary: "City of Covington KY GIS (item owner ToddSink9, covingtonky.maps.arcgis.com), public hosted feature service, no login, token or fee. Item licenseInfo, accessInformation and description are empty (read 2026-12-28). services2.arcgis.com/robots.txt answers HTTP 403 for every non-service path (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free
