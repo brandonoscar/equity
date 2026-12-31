@@ -181,6 +181,8 @@ def failed_try(src: Path) -> dict[str, Any] | None:
 def record_busy(src: Path, now: datetime) -> None:
     """Another loader was reading the site: nothing failed, but the sources that did not have
     their turn yet go first in the next run (due)."""
+    if not src.is_dir():  # a feed that was never polled: it has no record to keep
+        return
     at = now.astimezone(UTC).isoformat(timespec="seconds")
     write_whole(src / FAILED, json.dumps({**(failed_try(src) or {}), "busy_at": at}))
 
@@ -442,7 +444,8 @@ def finish(source_id: str, lake: Path, now: datetime, rule: Rule) -> dict[str, A
         record_failure(src, now, "not started", (src / START_FAILED).read_text().strip())
         return None
     if not counts_path.exists():
-        if site_lease.busy_note(lake, source_id).exists():
+        if (note := site_lease.busy_note(lake, source_id)).exists():
+            note.unlink()  # it says how this run went, not the next one on this machine
             record_busy(src, now)  # due again in the next run, after those that had no turn
             return None
         if (src / UNACCEPTED).exists():
@@ -775,10 +778,11 @@ def main(argv: list[str] | None = None) -> int:
                     continue
                 print(f"{sid}: {start(sid, args.lake, now, rule, tail)}")
             else:
+                met = site_lease.busy_note(args.lake, sid).exists() and not failed.exists()
                 rec = finish(sid, args.lake, now, rule)
                 refreshed += rec is not None
                 why = failed_try(args.lake / sid) if rec is None else None
-                if rec is None and site_lease.busy_note(args.lake, sid).exists():
+                if rec is None and met:
                     busy += 1
                     print(f"{sid}: another loader is reading its site, left for the next run")
                 elif why:

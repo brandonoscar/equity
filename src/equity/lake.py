@@ -702,6 +702,7 @@ def hosted_recorders() -> HostedRecorders:
 
 
 BUSY_WAIT_S = 300.0  # before a site that another machine is reading is asked for again
+MAX_WAITS = 5  # leases of builds that ended here without giving them back, for one site
 LAPSE_S = site_lease.HOURS * 3600 + BUSY_WAIT_S  # a killed build's site is free by then
 _REFUSED = re.compile(r"\bHTTP 40[13]\b|captcha", re.I)
 
@@ -834,6 +835,11 @@ def run_all(max_parallel: int, min_free_gb: float, only: list[str] | None = None
     in_use: Counter[str] = Counter()
     again: dict[str, float] = {}  # source: when its site may be asked for again
     left_at: dict[str, float] = {}  # site or group: when a build that had it was killed here
+    waits: Counter[str] = Counter()
+    for sid in queue:  # a run before this one, on this machine, may have left its site locked
+        if (note := site_lease.kept_note(LAKE, sid)).exists():
+            ago = time.time() - note.stat().st_mtime
+            left_at |= {g.name: time.monotonic() - ago for g in needs[sid]}
     logs = DATA / "logs"
     logs.mkdir(parents=True, exist_ok=True)
     failed = logs / FAILED_BUILDS
@@ -853,8 +859,11 @@ def run_all(max_parallel: int, min_free_gb: float, only: list[str] | None = None
                         fh.write(why + "\n")
                 in_use.subtract(g.name for g in needs[sid])
                 if proc.returncode < 0 or site_lease.kept_note(LAKE, sid).exists():
-                    # It could not give its site back: the lease has to lapse.
-                    left_at |= {g.name: time.monotonic() for g in needs[sid]}
+                    # It could not give its site back: the lease has to lapse. Waited for so
+                    # often and no more, or a run could go on for ever.
+                    waits.update(g.name for g in needs[sid])
+                    left_at |= {g.name: time.monotonic() for g in needs[sid]
+                                if waits[g.name] <= MAX_WAITS}  # fmt: skip
                 del running[sid]
         ours = {n for n, at in left_at.items() if time.monotonic() < at + LAPSE_S}
         hopeless = [s for s in queue if s in again and ours.isdisjoint(g.name for g in needs[s])]

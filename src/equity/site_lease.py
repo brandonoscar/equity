@@ -137,10 +137,10 @@ class Lease:
 
     def take(self, group: Group, holder: str) -> None:
         """Take one free slot of a group, or raise LockedError naming who has it."""
-        refused = ""
+        refused, store = "", _impatient(self.store, retries=2)
         for slot in group.slots:
             try:
-                self.locks.append(source_lock.take(self.store, slot, holder, HOURS, self.now))
+                self.locks.append(source_lock.take(store, slot, holder, HOURS, self.now))
                 return
             except LockedError as exc:
                 refused = str(exc)
@@ -183,9 +183,11 @@ class Lease:
 
 
 def acquire(store: Store, source_groups: list[Group], holder: str,
-            now: Callable[[], datetime] | None = None) -> Lease:  # fmt: skip
-    """Take everything a source needs, or nothing."""
-    lease = Lease(store, now or source_lock._now)
+            now: Callable[[], datetime] | None = None, lease: Lease | None = None,
+            ) -> Lease:  # fmt: skip
+    """Take everything a source needs, or nothing. What could not be given back again stays in
+    `lease`, where the caller passed one."""
+    lease = lease or Lease(store, now or source_lock._now)
     try:
         for group in source_groups:
             lease.take(group, holder)
@@ -196,10 +198,11 @@ def acquire(store: Store, source_groups: list[Group], holder: str,
 
 
 @contextmanager
-def hold(store: Store, source_id: str, holder: str, stop: Callable[[], None]) -> Iterator[Lease]:
+def hold(store: Store, source_id: str, holder: str, stop: Callable[[], None],
+         lease: Lease | None = None) -> Iterator[Lease]:  # fmt: skip
     """Hold a source's site while the block runs. `stop` is called, from another thread, if the
     lease is lost: it must end the load."""
-    lease = acquire(store, groups(source_id), holder)
+    lease = acquire(store, groups(source_id), holder, lease=lease)
     over, lost = threading.Event(), threading.Lock()
 
     def every_look(step: Callable[[], None]) -> None:
@@ -245,11 +248,15 @@ def guarded(store: Store, source_id: str, load: Callable[[], int],
     """Run a load as the only one on its site and return its exit code, or BUSY when another
     loader has the site or took it over. A terminated load gives the site back at once. `kept`
     is written when the site could not be given back."""
-    lost = threading.Event()
-    held: list[Lease] = []
+    lost, loading = threading.Event(), threading.Event()
+    lease = Lease(store, source_lock._now)
+    early: list[int] = []
 
     def end(signum: int, frame: Any) -> None:
-        if held and held[0].ending:  # `timeout`, then `pkill`: the first one is being obeyed
+        if lease.ending:  # `timeout`, then `pkill`: the first one is being obeyed
+            return
+        if not loading.is_set():  # a lock may be made and not known here yet: a moment later
+            early.append(signum)
             return
         raise SystemExit(128 + signum)
 
@@ -259,8 +266,10 @@ def guarded(store: Store, source_id: str, load: Callable[[], int],
 
     before = signal.signal(signal.SIGTERM, end)
     try:
-        with hold(store, source_id, whoami(), stop) as lease:
-            held.append(lease)
+        with hold(store, source_id, whoami(), stop, lease):
+            loading.set()
+            if early:
+                raise SystemExit(128 + early[0])
             return load()
     except LockedError as exc:
         print(f"{source_id}: not started: {exc}", flush=True)
@@ -271,6 +280,6 @@ def guarded(store: Store, source_id: str, load: Callable[[], int],
         return BUSY
     finally:
         signal.signal(signal.SIGTERM, before)
-        if kept is not None and held and held[0].locks:
+        if kept is not None and lease.locks:
             kept.parent.mkdir(parents=True, exist_ok=True)
             kept.touch()

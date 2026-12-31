@@ -183,3 +183,91 @@ def test_a_run_of_only_busy_sources_is_no_failed_run(
     assert health_history.refresh_alerts(tmp_path, T0) == []
     monkeypatch.setattr(site_lease, "busy_note", lambda lake, s: tmp_path / "none")
     assert refresh.main(["--lake", str(tmp_path), "finish", sid]) == 1
+
+
+def test_a_stop_while_the_site_is_taken_leaves_no_lock(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The signal arrives while storage answers the request that made the lock."""
+    bucket = Bucket()
+    store = make_store(bucket)
+    monkeypatch.setattr(site_lease, "groups", lambda s: NEBRASKA)
+
+    def send(method: str, url: str, data: Any, headers: Any) -> Any:
+        out = bucket(method, url, data, headers)
+        if method == "POST" and "_locks" in url and b'"released": true' not in bytes(data):
+            os.kill(os.getpid(), signal.SIGTERM)
+        return out
+
+    store.transport = send
+    loaded: list[int] = []
+
+    def load() -> int:
+        loaded.append(1)
+        return 0
+
+    with pytest.raises(SystemExit) as stopped:
+        site_lease.guarded(store, COUNTIES[0], load)
+    assert stopped.value.code == 128 + signal.SIGTERM and not loaded
+    acquire(make_store(bucket), NEBRASKA, "next")
+
+
+def test_a_site_kept_because_its_vendor_is_full_is_noted(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The site is taken, the vendor's group is full, and storage refuses to take the site back."""
+    bucket = Refusing()
+    bucket.refusals = 3
+    monkeypatch.setattr(site_lease, "groups", lambda s: [Group("site.a"), Group("group.t")])
+    acquire(make_store(bucket), [Group("group.t")], "another loader")
+    kept = tmp_path / "kept"
+    assert site_lease.guarded(make_store(bucket), COUNTIES[0], lambda: 0, kept) == site_lease.BUSY
+    assert kept.exists()
+
+
+@pytest.mark.parametrize("every_time", [False, True])
+def test_a_site_an_earlier_run_kept_is_waited_for_but_not_for_ever(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, every_time: bool
+) -> None:
+    tick = [0.0]
+    site_lease.kept_note(tmp_path, COUNTIES[0]).touch()
+
+    class Program:
+        returncode = 0
+
+        def __init__(self, command: list[str], **_: Any) -> None:
+            self.sid = command[-1]
+
+        def poll(self) -> int:
+            note = site_lease.kept_note(tmp_path, self.sid)
+            note.touch() if every_time else note.unlink(missing_ok=True)
+            self.returncode = site_lease.BUSY if every_time or tick[0] < 1700 else 0
+            return self.returncode
+
+    def sleep(seconds: float) -> None:
+        tick[0] += seconds
+        assert tick[0] < 24 * 3600, "still waiting after a day"
+
+    monkeypatch.setattr(lake, "DATA", tmp_path)
+    monkeypatch.setattr(lake, "LAKE", tmp_path)
+    monkeypatch.setattr(lake, "build_catalog", lambda: [])
+    monkeypatch.setattr(subprocess, "Popen", Program)
+    monkeypatch.setattr(time, "sleep", sleep)
+    monkeypatch.setattr(time, "monotonic", lambda: tick[0])
+    lake.run_all(2, 0.0, COUNTIES)
+    assert tick[0] > 1700
+
+
+def test_a_busy_note_says_nothing_about_a_later_run(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    sid = COUNTIES[0]
+    monkeypatch.setattr(refresh, "rule_for", lambda s, r: RULE)
+    site_lease.busy_note(tmp_path, sid).touch()
+    assert refresh.main(["--lake", str(tmp_path), "finish", sid]) == 0  # never polled: no folder
+    (tmp_path / sid).mkdir()
+    (tmp_path / sid / "_plan.json").write_text("[{}]")
+    (tmp_path / sid / lake_sync.START_FAILED).write_text("its parts could not be pulled")
+    site_lease.busy_note(tmp_path, sid).touch()
+    assert refresh.main(["--lake", str(tmp_path), "finish", sid]) == 1
+    assert "not started" in capsys.readouterr().out
