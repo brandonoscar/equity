@@ -75,6 +75,9 @@ jobs:
       SOURCES: ${{ matrix.group.sources }}
       PARALLEL: ${{ matrix.group.parallel }}
       PUSH_EVERY: ${{ matrix.group.push_every }}
+      # One upload of a source at a time (equity.source_lock): a source that another loader holds is
+      # left as it is, and the push says who has it.
+      LAKE_LOCKS: "1"
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
