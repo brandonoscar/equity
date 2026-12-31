@@ -18,7 +18,7 @@ sorted), so word order and punctuation never matter:
                sound as a name word (3+ letters): Soundex after the first
                letters' sound (PH = F, CHR = KR, C = K...); counts within 1
   company_begins  a company whose longer name begins with the words   0.80 to 0.74
-               typed (MIDLAND: MIDLAND CREDIT MANAGEMENT INC), 3+ words more
+               typed (TESTMID: TESTMID CREDIT MANAGEMENT INC), 3+ words more
   joint_name   one of the people in a record of several (SMITH JOHN R    0.83 to 0.77
                & MARY ELLEN), when the record has 3+ words more
   similar      each query word's best Jaro-Winkler similarity to a    0.80 x similarity
