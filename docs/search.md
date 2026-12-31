@@ -481,16 +481,17 @@ can have hundreds): the right name comes back, and `--state` or `--kind` narrows
   (`equity.restricted_docs`). They sit beside a county's deeds or a state's UCC filings
   (`co.sos.ucc`), so they are told apart by the printed type
   (`recorder_platform.support_or_medical_lien`, read through the county's own code list where
-  it prints codes), releases and amendments included, and
-  so is a release, correction, extension, modification, assignment or subordination that cites
-  only such liens, whatever its own type says. The index keeps the document and its
-  parcel, and leaves out who is named on it: no name search, lead, candidate, network, address
-  or category reaches a person through one. Someone also named on another document stays, with
-  that one only. `--parcel` lists it with `restricted: true` and its parties withheld, and it
-  still counts as a lien ahead there. The lake keeps every row. Applied as a source is indexed,
-  and by a full `compact`, or the `pull` of a new export, to rows an older index stored
-  (`restricted_types` lists the printed types, `restricted_documents` the documents); a pull that finds nothing new to download
-  changes nothing. When a type stops being hidden, the next `build` reads that source again. Only sources with a file in `config/recorders/`, and `co.sos.ucc`: elsewhere a printed type
+  it prints codes), releases and amendments included, and so is a release, correction,
+  extension, modification, assignment or subordination that cites only such liens, whatever its
+  own type says. The index keeps the document and its parcel, and leaves out who is named on
+  it: no name search, lead, candidate, network, address or category reaches a person through
+  one. Someone also named on another document stays, with that one only. `--parcel` lists it
+  with `restricted: true` and its parties withheld, and it still counts as a lien ahead there.
+  The lake keeps every row. Applied as a source is indexed, and by a full `compact`, or the
+  `pull` of a new export, to rows an older index stored (`restricted_types` lists the printed
+  types, `restricted_documents` the documents); a pull that finds nothing new to download
+  changes nothing. When a type stops being hidden, the next `build` reads that source again.
+  Only sources with a file in `config/recorders/`, and `co.sos.ucc`: elsewhere a printed type
   can be a business's name.
 - **Suppression lists.** Lead reports leave out debtors whose name is on the private
   suppression lists (`config/private/suppression/`, `equity.suppression`: protected person,
