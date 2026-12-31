@@ -17,3 +17,9 @@ table of fingerprints 1.3.1 (https://github.com/opensanctions/fingerprints), MIT
 copyright OpenSanctions Datenbanken GmbH, Journalism Development Network, Inc. and Friedrich
 Lindenberg; license text in `licenses/fingerprints-LICENSE.txt`. Used by `org_key` in
 `equity.search_index` (fixed phrase removal, no model).
+
+`given_names.txt` and `surnames.txt`: every first name (5,163) and the 20,000 most common surnames
+of the 1990 census, names only, from the U.S. Census Bureau
+(https://www2.census.gov/topics/genealogy/1990surnames/: `dist.female.first`, `dist.male.first`,
+`dist.all.last`), copied 2026-12-30, public domain. Used by `equity.creditor_contacts` to tell a
+person printed LAST FIRST from a business (fixed lookup, no model).

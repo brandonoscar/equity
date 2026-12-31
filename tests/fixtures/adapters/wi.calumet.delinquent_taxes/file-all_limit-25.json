@@ -1,0 +1,255 @@
+{
+ "rows": [
+  {
+   "certificate_number": "3659",
+   "owner_s": "TESTOWNER 3E9B37",
+   "parcel_number": "319006800",
+   "real_estate_due": "534",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 626814"
+  },
+  {
+   "certificate_number": "3660",
+   "owner_s": "TESTOWNER A41326",
+   "parcel_number": "319011400",
+   "real_estate_due": "-51.01",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "5.78",
+   "tax_description": "TESTOWNER 626814"
+  },
+  {
+   "certificate_number": "3661",
+   "owner_s": "TESTOWNER ED9950",
+   "parcel_number": "319012800",
+   "real_estate_due": "922",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 626814"
+  },
+  {
+   "certificate_number": "3665",
+   "owner_s": "TESTOWNER 8A39DB",
+   "parcel_number": "319050600",
+   "real_estate_due": "17",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 7FF8F0"
+  },
+  {
+   "certificate_number": "3342",
+   "owner_s": "TESTOWNER 1ED2DE",
+   "parcel_number": "319126700",
+   "real_estate_due": "4126.62",
+   "sale_year": "2025",
+   "site_address": "",
+   "specials_due": "1604.39",
+   "tax_description": "TESTOWNER 3D77F4"
+  },
+  {
+   "certificate_number": "3667",
+   "owner_s": "TESTOWNER 1ED2DE",
+   "parcel_number": "319126700",
+   "real_estate_due": "4382",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "1545.32",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "3668",
+   "owner_s": "TESTOWNER 6B454B",
+   "parcel_number": "319129300",
+   "real_estate_due": "954",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 4A5B3D"
+  },
+  {
+   "certificate_number": "3346",
+   "owner_s": "TESTOWNER 7C6E71",
+   "parcel_number": "319144100",
+   "real_estate_due": "3468.86",
+   "sale_year": "2025",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER A6200E"
+  },
+  {
+   "certificate_number": "3669",
+   "owner_s": "TESTOWNER 7C6E71",
+   "parcel_number": "319144100",
+   "real_estate_due": "3687.97",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "236.71",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "3347",
+   "owner_s": "TESTOWNER A914D4",
+   "parcel_number": "319154700",
+   "real_estate_due": "3052.94",
+   "sale_year": "2025",
+   "site_address": "",
+   "specials_due": "826.5",
+   "tax_description": "TESTOWNER 448ACD"
+  },
+  {
+   "certificate_number": "3670",
+   "owner_s": "TESTOWNER A914D4",
+   "parcel_number": "319154700",
+   "real_estate_due": "3249.08",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "831.39",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "2976",
+   "owner_s": "TESTOWNER 8BC6D1",
+   "parcel_number": "319156300",
+   "real_estate_due": "40.29",
+   "sale_year": "2024",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "3348",
+   "owner_s": "TESTOWNER 8BC6D1",
+   "parcel_number": "319156300",
+   "real_estate_due": "3347.96",
+   "sale_year": "2025",
+   "site_address": "",
+   "specials_due": "986.72",
+   "tax_description": "TESTOWNER ED30B9"
+  },
+  {
+   "certificate_number": "3671",
+   "owner_s": "TESTOWNER 8BC6D1",
+   "parcel_number": "319156300",
+   "real_estate_due": "3560.38",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "1347.56",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "3673",
+   "owner_s": "TESTOWNER 70BF45",
+   "parcel_number": "319162600",
+   "real_estate_due": "4003.91",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "1114.83",
+   "tax_description": "TESTOWNER 78EBBF"
+  },
+  {
+   "certificate_number": "2981",
+   "owner_s": "TESTOWNER FC9AA3",
+   "parcel_number": "319194300",
+   "real_estate_due": "1643.72",
+   "sale_year": "2024",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "3353",
+   "owner_s": "TESTOWNER FC9AA3",
+   "parcel_number": "319194300",
+   "real_estate_due": "4183.05",
+   "sale_year": "2025",
+   "site_address": "",
+   "specials_due": "661.84",
+   "tax_description": "TESTOWNER 319A34"
+  },
+  {
+   "certificate_number": "3674",
+   "owner_s": "TESTOWNER FC9AA3",
+   "parcel_number": "319194300",
+   "real_estate_due": "2179.84",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "122.16",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "3675",
+   "owner_s": "TESTOWNER 22C6D6",
+   "parcel_number": "319196300",
+   "real_estate_due": "-235.29",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "207.3",
+   "tax_description": "TESTOWNER 4DCCD2"
+  },
+  {
+   "certificate_number": "3355",
+   "owner_s": "TESTOWNER 108DD1",
+   "parcel_number": "319207300",
+   "real_estate_due": "310.45",
+   "sale_year": "2025",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER B7ACD2"
+  },
+  {
+   "certificate_number": "3678",
+   "owner_s": "TESTOWNER 108DD1",
+   "parcel_number": "319207300",
+   "real_estate_due": "3684.57",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "817.39",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "3363",
+   "owner_s": "TESTOWNER 99B2BC",
+   "parcel_number": "319279800",
+   "real_estate_due": "32.48",
+   "sale_year": "2025",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 41D32B"
+  },
+  {
+   "certificate_number": "3364",
+   "owner_s": "TESTOWNER 9DBF5D",
+   "parcel_number": "319283900",
+   "real_estate_due": "477.74",
+   "sale_year": "2025",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER D734CB"
+  },
+  {
+   "certificate_number": "3658",
+   "owner_s": "TESTOWNER 9DBF5D",
+   "parcel_number": "319283900",
+   "real_estate_due": "1878.34",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "3685",
+   "owner_s": "TESTOWNER 711153",
+   "parcel_number": "319311700",
+   "real_estate_due": "3578.64",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "525.15",
+   "tax_description": "TESTOWNER 47370F"
+  }
+ ],
+ "url": "https://ascent.co.calumet.wi.us/LandRecords/Reports/Taxation/CounterBook/CounterBook.aspx"
+}

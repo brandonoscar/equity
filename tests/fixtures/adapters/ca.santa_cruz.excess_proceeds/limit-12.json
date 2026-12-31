@@ -1,0 +1,68 @@
+{
+ "rows": [
+  {
+   "assessee": "TESTOWNER 10AA61",
+   "dollar": "$",
+   "excess_proceeds": "4,409.61",
+   "parcel": "04013120",
+   "situs": "TESTOWNER FD24B4"
+  },
+  {
+   "assessee": "TESTOWNER 10AA61",
+   "dollar": "$",
+   "excess_proceeds": "209.63",
+   "parcel": "04013121",
+   "situs": "TESTOWNER FD24B4"
+  },
+  {
+   "assessee": "TESTOWNER 10AA61",
+   "dollar": "$",
+   "excess_proceeds": "6,586.75",
+   "parcel": "04013154",
+   "situs": "TESTOWNER FD24B4"
+  },
+  {
+   "assessee": "TESTOWNER 109700 LLC",
+   "dollar": "$",
+   "excess_proceeds": "32,877.64",
+   "parcel": "05718104",
+   "situs": "TESTOWNER FD24B4"
+  },
+  {
+   "assessee": "TESTOWNER 7B0AF4",
+   "dollar": "$",
+   "excess_proceeds": "34,384.81",
+   "parcel": "05805302",
+   "situs": "TESTOWNER CDFA4F"
+  },
+  {
+   "assessee": "TESTOWNER 80AC59",
+   "dollar": "$",
+   "excess_proceeds": "641.67",
+   "parcel": "07512214",
+   "situs": "TESTOWNER FD24B4"
+  },
+  {
+   "assessee": "TESTOWNER 7616B4",
+   "dollar": "$",
+   "excess_proceeds": "41,071.64",
+   "parcel": "08718217",
+   "situs": "TESTOWNER E6D18F"
+  },
+  {
+   "assessee": "TESTOWNER 131B20",
+   "dollar": "$",
+   "excess_proceeds": "103,885.61",
+   "parcel": "09330204",
+   "situs": "TESTOWNER 2B94F1"
+  },
+  {
+   "assessee": "TESTOWNER 034817",
+   "dollar": "$",
+   "excess_proceeds": "19,789.18",
+   "parcel": "10604109",
+   "situs": "TESTOWNER FD24B4"
+  }
+ ],
+ "url": "https://santacruzcountyca.gov/Portals/0/County/ttc/PublicNotices/Santa%20Cruz%20County%20June%202026%20Excess%20Proceeds%20List%20Accessible.pdf?ver=2026"
+}

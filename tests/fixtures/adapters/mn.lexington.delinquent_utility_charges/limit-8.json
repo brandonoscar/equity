@@ -1,0 +1,45 @@
+{
+ "rows": [
+  {
+   "amount_due": "486.06",
+   "parcel_number": "35 31 23 23 0025",
+   "service_address": "2072 TEST ST"
+  },
+  {
+   "amount_due": "457.48",
+   "parcel_number": "35 31 23 24 0021",
+   "service_address": "6799 TEST ST"
+  },
+  {
+   "amount_due": "694.15",
+   "parcel_number": "35 31 23 23 0002",
+   "service_address": "517 TEST ST"
+  },
+  {
+   "amount_due": "354.44",
+   "parcel_number": "35 31 23 23 0001",
+   "service_address": "3050 TEST ST"
+  },
+  {
+   "amount_due": "631.93",
+   "parcel_number": "35 31 23 23 0037",
+   "service_address": "6037 TEST ST"
+  },
+  {
+   "amount_due": "692.86",
+   "parcel_number": "35 31 23 23 0031",
+   "service_address": "347 TEST ST"
+  },
+  {
+   "amount_due": "647.19",
+   "parcel_number": "35 31 23 11 0018",
+   "service_address": "5810 TEST ST"
+  },
+  {
+   "amount_due": "1,163.17",
+   "parcel_number": "35 31 23 14 0070",
+   "service_address": "8913 TEST ST"
+  }
+ ],
+ "url": "https://www.lexingtonmn.gov/page/open/1292/0/R25-14%20Delinquent%20Water%20Sewer%20Utilities.pdf"
+}

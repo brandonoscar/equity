@@ -1,0 +1,77 @@
+{
+ "rows": [
+  {
+   "account": "610600",
+   "certificate_no": "25",
+   "owner": "TESTOWNER B39A45",
+   "sale_date": "2026-08-24",
+   "surplus": "28,680.55",
+   "tax_sale_no": "73",
+   "winning_bid": "31,000.00"
+  },
+  {
+   "account": "610800",
+   "certificate_no": "26",
+   "owner": "TESTOWNER B39A45",
+   "sale_date": "2026-08-24",
+   "surplus": "15,552.19",
+   "tax_sale_no": "74",
+   "winning_bid": "16,000.00"
+  },
+  {
+   "account": "1649500",
+   "certificate_no": "31",
+   "owner": "TESTOWNER 129D91",
+   "sale_date": "2026-08-24",
+   "surplus": "59,398.45",
+   "tax_sale_no": "142",
+   "winning_bid": "63,000.00"
+  },
+  {
+   "account": "2413700",
+   "certificate_no": "38",
+   "owner": "TESTOWNER 9CC344",
+   "sale_date": "2026-08-24",
+   "surplus": "50,573.53",
+   "tax_sale_no": "250",
+   "winning_bid": "57,000.00"
+  },
+  {
+   "account": "2556800",
+   "certificate_no": "39",
+   "owner": "TESTOWNER 103825",
+   "sale_date": "2026-08-24",
+   "surplus": "120,208.04",
+   "tax_sale_no": "268",
+   "winning_bid": "128,000.00"
+  },
+  {
+   "account": "1934800",
+   "certificate_no": "23",
+   "owner": "TESTOWNER 47CE28 LLC",
+   "sale_date": "2026-08-24",
+   "surplus": "4,250.32",
+   "tax_sale_no": "24",
+   "winning_bid": "5,000.00"
+  },
+  {
+   "account": "2326621",
+   "certificate_no": "29",
+   "owner": "TESTOWNER 172980",
+   "sale_date": "2026-08-24",
+   "surplus": "2,330.43",
+   "tax_sale_no": "105",
+   "winning_bid": "5,000.00"
+  },
+  {
+   "account": "2453900",
+   "certificate_no": "35",
+   "owner": "TESTOWNER 0E5A8B",
+   "sale_date": "2026-08-24",
+   "surplus": "20,035.42",
+   "tax_sale_no": "219",
+   "winning_bid": "21,000.00"
+  }
+ ],
+ "url": "https://www.casscounty.com/DocumentCenter/View/4488/2026-Tax-Sale-Results"
+}

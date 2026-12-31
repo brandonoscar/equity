@@ -1,0 +1,43 @@
+source_id: oh.lake.excess_funds
+state: OH
+county_fips: "39085"   # Lake County
+# Lake County OH Clerk of Courts legal notice of excess funds (a text PDF): money left after
+# a sheriff's sale in a Common Pleas case, held by the clerk for the debtor named (Ohio
+# Revised Code 2329.44): case number, debtor and balance, under the date of the update. No
+# property or sale date is printed, so rows are dated by the update. The money is owed to the
+# person named, so each row is OTHER with that person as role 'other' (a possible claimant,
+# not a debtor). The notice is replaced under a new link; paid cases leave it.
+api: pdf
+pdf_engine: pdfminer   # digits of one number are printed as separate runs
+url: https://wpassets.lakecountyohio.gov/wp-content/uploads/sites/58/2026/11/03104131/WEBSITE-LEGAL-NOTICE-3.6.pdf
+link_from:
+  page: https://www.lakecountyohio.gov/coc/foreclosure-cases/
+  pattern: '/WEBSITE-LEGAL-NOTICE-[0-9.]+\.pdf$'
+header: CASE
+pdf_blocks:
+  start: '^\s*[0-9]{2} ?[A-Z]{2} ?[0-9]{6}'
+  run_sep: ' '
+  fields:
+    case_number: '^\s*([0-9]{2} ?[A-Z]{2} ?[0-9]{6})'
+    debtor: '^\s*[0-9]{2} ?[A-Z]{2} ?[0-9]{6}\s+(.+?)\s*\$'
+    balance: '(\$[0-9, .]+\.\s?[0-9]{2})'
+  doc_fields:
+    updated: 'UPDATED\s+([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'
+  require: [case_number, debtor, balance]
+us_dates: [updated]
+date_field: updated
+uid: [case_number, debtor, balance]   # a debtor can hold two balances in a case
+doc_type: OTHER
+doc_type_raw: Lake County OH sheriff's sale excess funds held by the clerk
+amount: balance
+positive_amount: true
+surplus: {sale_type: other, holder: clerk}
+parties:
+  - {role: other, name: debtor}
+  - {role: other, const: Lake County Clerk of Courts, person_names: false}
+terms:
+  url: https://www.lakecountyohio.gov/terms-of-use/
+  summary: "Lake County OH Clerk of Courts excess funds notice, a free text PDF linked from the clerk's Foreclosure Cases page, no login, CAPTCHA or fee. The county's Terms of Use have copyright and accuracy clauses and nothing on automated access, bulk download or commercial use (read 2026-12-23). www.lakecountyohio.gov/robots.txt allows the page; wpassets.lakecountyohio.gov/robots.txt answers 404, which means no rules (docs/ops/robots_policy.md)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

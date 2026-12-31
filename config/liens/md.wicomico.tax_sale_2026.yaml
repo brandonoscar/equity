@@ -1,0 +1,48 @@
+source_id: md.wicomico.tax_sale_2026
+state: MD
+county_fips: "24045"   # Wicomico County
+# Wicomico County Director of Finance, 'Public sale of real property for taxes' (PDF, 14 pages):
+# the newspaper notice of the June 9, 2026 tax sale in its June 2 version, 626 accounts,
+# $3,389,831.46 (our sum: no total is printed). Each row has the eight-digit account, owner, State
+# assessment, property description and the parcel balance due, sale costs included (loaded as the
+# amount). Unpaid Maryland property taxes are a lien on the property, sold at the county's tax sale
+# (MD Tax-Property 14-804, 14-808), as in md.washington.tax_sale_2026. The date is the sale date.
+# The list was printed a week before the sale, and the notice itself says an owner may have paid
+# since: an account paid since then still reads as owed. Debt kind: tax_lien.
+# 624 of the 626 accounts are in md.wicomico.parcels (2026-12-29).
+api: pdf
+url: https://www.wicomicocounty.org/DocumentCenter/View/14099/NEWSPAPER-LISTING-6226
+header: "PARCEL BALANCE DUE"
+pdf_engine: pdfminer
+pdf_blocks:
+  start: '^\s*[0-9]{8}\s*[A-Z0-9]'
+  drop: 'PARCEL BALANCE DUE'
+  run_sep: ' '
+  regions: {account: [-5, 55], owner: [55, 228], assessment: [228, 340], description: [340, 660], balance: [660, 702]}
+  fields:
+    account: {region: account, pattern: '^\s*([0-9]{8})'}
+    owner: {region: owner, pattern: '^\s*(\S.*?)(?:\s+0)?\s*$'}   # an assessment of 0 is printed in the name's run
+    assessment: {region: assessment, pattern: '([0-9,]+)'}
+    description: {region: description, pattern: '^\s*(\S.*?)\s*$'}
+    balance_due: {region: balance, pattern: '([0-9,]*\.[0-9]{1,2})'}
+  doc_fields:
+    sale_date: 'TUESDAY\s*,\s*(JUNE 9, 2026)'
+  require: [account, owner, balance_due]
+text_dates: [sale_date]
+date_field: sale_date
+uid: account
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Wicomico County 2026 tax sale account
+amount: balance_due
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Wicomico County Director of Finance, person_names: false}
+# '13129748' -> '2313129748', the SDAT account id md.wicomico.parcels keys.
+parcel: {kind: pin, field: account, county_fips: "24045", rewrite: {pattern: '^([0-9]{8})$', replace: '23\1'}}
+extra_pii: [description]
+terms:
+  url: https://www.wicomicocounty.org/site/privacy
+  summary: "Wicomico County MD tax sale notice, a free PDF in the county's document center, no login, CAPTCHA or fee. The site's privacy page (read 2026-12-29) has no clause on automated access, commercial use or copying. robots.txt (crawl delay 10 seconds, 20 for some named agents, Claude's among them) does not disallow /DocumentCenter."
+  checked_on: 2026-12-29
+  robots_checked_on: 2026-12-29
+  cost_model: free
