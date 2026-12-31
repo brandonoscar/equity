@@ -1,0 +1,348 @@
+# Lyon, NV: Lyon County Recorder official records index on Tyler Technologies
+# Self-Service (https://records.lyon-county.org/web/). Read by the generic adapter
+# src/equity/adapters/tyler_selfservice.py (platform: tyler_selfservice); see
+# tx.burnet.recorder_index.yaml for how a day is read.
+#
+# Drafted by equity.adapters.tyler_scaffold on 2026-12-24 from the
+# site's own lists: search DOCSEARCH197S2 (of 2 search form(s)
+# linked from the records menu) and its 301 document types
+# (POST search/documentTypes/DOCSEARCH197S2).
+# How each type was mapped: default 227, excluded 6, lexicon 61, lexicon_neutral 2, rule 5 (lexicon = same description in a reviewed Tyler config; rule = a description
+# pattern in tyler_scaffold.RULES; default = OTHER; _neutral = other/other roles outside
+# Texas).
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party direction was not sampled in this county: a creditor side is found only
+#    by the United States' name; deeds, deeds of trust and releases that name one
+#    use Tyler's grantor/grantee order as Texas showed it; other liens, judgments,
+#    abstracts and bare releases are other/other;
+#  - hand-mapped 2026-12-24: abbreviated names (NOTICE/FED.TAX LIEN, SAT/JUDGMENT, SAT/MORTGAGE,
+#    SUB/TRUSTEE, ASSIG/DEED/TRUST, MOD/DEED/TRUST, PART/RECON., DEED/BENE...) take what map_type
+#    gives the same name spelled out; CONSERVATORSHIP and HOSPITAL LIEN are excluded.
+#  - exclude_codes: vital, family, guardianship, medical and military records are dropped
+#    before anything is stored (data minimization).
+#  - NV: which recorded documents are judgment liens under NV law is not
+#    settled here; no judgment_filings.yaml entry until it is.
+platform: tyler_selfservice
+source_id: nv.lyon.recorder_index
+name: "Lyon County Recorder official public records index (Tyler Self-Service)"
+state: NV
+county_name: Lyon
+fips: "32019"
+base_url: https://records.lyon-county.org/web/
+search_id: DOCSEARCH197S2
+date_field: RecordingDateID
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names and related documents are indexed
+# after recording; a built day is not re-read).
+index_lag_days: 14
+terms:
+  url: https://records.lyon-county.org/web/user/disclaimer
+  summary: "Lyon County Recorder disclaimer (read in full 2026-12-24): This search site is provided as a service to our customers. All data contained herein is subject to change without notice.; no clause on automated access, robots, scraping, data mining or bulk download. Index search is free and works without logging in; no CAPTCHA on the disclaimer, menu or search form. robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
+codes:
+  "10": {desc: "ABANDON.CC & R'S", doc_type: OTHER, grantors: other, grantees: other}
+  "100": {desc: "ANNEXATION DOC.", doc_type: OTHER, grantors: other, grantees: other}
+  "102": {desc: "ANNEXATION MAP", doc_type: OTHER, grantors: other, grantees: other}
+  "105": {desc: "APPOINTMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "110": {desc: "APPLICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "12": {desc: "AFF/DEC NEVADA CLAIMS", doc_type: OTHER, grantors: other, grantees: other}
+  "130": {desc: "ART/INCORPORATION", doc_type: OTHER, grantors: other, grantees: other}
+  "135": {desc: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "136": {desc: "ASSIG/JUDGMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "137": {desc: "ASSIG & ADD.ADV.", doc_type: OTHER, grantors: other, grantees: other}
+  "138": {desc: "ASSIG/TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "140": {desc: "ASSIG/AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "142": {desc: "ASSIG/ASSUMP AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "145": {desc: "ASSIG/CONTRACT/SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "146": {desc: "ASSIG/C/S & D/T", doc_type: OTHER, grantors: other, grantees: other}
+  "147": {desc: "ASSIG/D/T & REQ/NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "148": {desc: "ASSIG D/T/SEC AG/RNTS/FIX", doc_type: OTHER, grantors: other, grantees: other}
+  "15": {desc: "AFF/INTENT/HOLD", doc_type: OTHER, grantors: other, grantees: other}
+  "150": {desc: "ASSIG/DEED/TRUST", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "151": {desc: "ASSIG/D/T & SEC/AGREE", doc_type: OTHER, grantors: other, grantees: other}
+  "152": {desc: "ASSIG/D/T & LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "153": {desc: "ASSIG/D/T & ASSIG/RENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "154": {desc: "ASSIG/D/T & PROM.NOTE", doc_type: OTHER, grantors: other, grantees: other}
+  "155": {desc: "ASSIG/CHATTEL MTGE.", doc_type: OTHER, grantors: other, grantees: other}
+  "156": {desc: "ASSIG/LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "157": {desc: "ASSIG/LEASE & SUBORD", doc_type: OTHER, grantors: other, grantees: other}
+  "158": {desc: "ASSIG/PTNRSHP/INT.", doc_type: OTHER, grantors: other, grantees: other}
+  "160": {desc: "ASSUMP/AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "165": {desc: "ASSUMPTION", doc_type: OTHER, grantors: other, grantees: other}
+  "170": {desc: "BANKRUPTCY", doc_type: OTHER, grantors: other, grantees: other}
+  "175": {desc: "BILL/SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "185": {desc: "BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "186": {desc: "BRAND & MARK (ANIMAL)", doc_type: OTHER, grantors: other, grantees: other}
+  "187": {desc: "BNDRY.LINE ADJ.MAP", doc_type: OTHER, grantors: other, grantees: other}
+  "188": {desc: "BUILDING PERMIT", doc_type: OTHER, grantors: other, grantees: other}
+  "189": {desc: "BY-LAWS", doc_type: OTHER, grantors: other, grantees: other}
+  "190": {desc: "CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
+  "20": {desc: "ADDNL.ADVANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "200": {desc: "CERT/MEDIATION", doc_type: OTHER, grantors: other, grantees: other}
+  "202": {desc: "CERT/LIABILITY", doc_type: OTHER, grantors: other, grantees: other}
+  "205": {desc: "CERT/AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "208": {desc: "CEMETERY DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "21": {desc: "ADDENDUM", doc_type: OTHER, grantors: other, grantees: other}
+  "210": {desc: "CHATTEL MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
+  "215": {desc: "COMPLAINT", doc_type: OTHER, grantors: other, grantees: other}
+  "225": {desc: "CONDO MAP", doc_type: OTHER, grantors: other, grantees: other}
+  "227": {desc: "CONSENT", doc_type: OTHER, grantors: other, grantees: other}
+  "230": {desc: "CONTRACT/SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "231": {desc: "CONTRACT/SALE & D/T", doc_type: OTHER, grantors: other, grantees: other}
+  "233": {desc: "CONTRACT/SALE & NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "235": {desc: "CC & R'S", doc_type: OTHER, grantors: other, grantees: other}
+  "236": {desc: "CORNER RECORD", doc_type: OTHER, grantors: other, grantees: other}
+  "237": {desc: "CREDIT/DOMESTIC WELL", doc_type: OTHER, grantors: other, grantees: other}
+  "240": {desc: "AFF/CONV/R/P", doc_type: OTHER, grantors: other, grantees: other}
+  "245": {desc: "DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
+  "247": {desc: "TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "248": {desc: "DEATH/GRANTOR AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
+  "250": {desc: "DECREE", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "255": {desc: "DECREE/DISTRIBUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "256": {desc: "DEED/DEDICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "257": {desc: "DEDICATION MAP", doc_type: OTHER, grantors: other, grantees: other}
+  "260": {desc: "DEED & ASSIG.", doc_type: OTHER, grantors: other, grantees: other}
+  "261": {desc: "DEED UPON SALE HOA", doc_type: OTHER, grantors: other, grantees: other}
+  "262": {desc: "DEED,ASSIG & BILL/SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "265": {desc: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "266": {desc: "DEED/BENE", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
+  "267": {desc: "D/T & FIX.FILING", doc_type: OTHER, grantors: other, grantees: other}
+  "268": {desc: "D/T,SEC.AG./ASG.RNTS & FIX.FIL.", doc_type: OTHER, grantors: other, grantees: other}
+  "269": {desc: "D/T.SEC.AG./ASG.RNTS", doc_type: OTHER, grantors: other, grantees: other}
+  "270": {desc: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "271": {desc: "D/T & LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "272": {desc: "D/T & ASSIG.", doc_type: OTHER, grantors: other, grantees: other}
+  "273": {desc: "D/T & SEC/AGREE.", doc_type: OTHER, grantors: other, grantees: other}
+  "274": {desc: "D/T & REQ/NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "275": {desc: "DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "276": {desc: "DEFAULT/HOA", doc_type: OTHER, grantors: other, grantees: other}
+  "278": {desc: "DEFER.TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "280": {desc: "DOC.COPY", doc_type: OTHER, grantors: other, grantees: other}
+  "285": {desc: "DISCLAIMER", doc_type: OTHER, grantors: other, grantees: other}
+  "290": {desc: "DISSOL/PARTNERSHIP", doc_type: OTHER, grantors: other, grantees: other}
+  "293": {desc: "DIV/LGE/PARCEL MAP", doc_type: OTHER, grantors: other, grantees: other}
+  "30": {desc: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "300": {desc: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "301": {desc: "ENVIRON/COVENANTS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "303": {desc: "ESTOPPEL/SUBORD.", doc_type: OTHER, grantors: other, grantees: other}
+  "305": {desc: "EXECUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "310": {desc: "NOTICE/FED.TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}
+  "315": {desc: "FICTITIOUS D/T", doc_type: OTHER, grantors: other, grantees: other}
+  "317": {desc: "FICT.REQ/NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "325": {desc: "FINDINGS/FACT", doc_type: OTHER, grantors: other, grantees: other}
+  "33": {desc: "AFF/CONV/MH TO PERSONAL", doc_type: OTHER, grantors: other, grantees: other}
+  "330": {desc: "GRANT OF ROYALTY INTEREST", doc_type: OTHER, grantors: other, grantees: other}
+  "333": {desc: "GREENBELT AP.", doc_type: OTHER, grantors: other, grantees: other}
+  "335": {desc: "HOMESTEAD", doc_type: OTHER, grantors: other, grantees: other}
+  "337": {desc: "HOMESTEAD ABANDONMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "345": {desc: "INVENTORY", doc_type: OTHER, grantors: other, grantees: other}
+  "35": {desc: "AFF/DEATH", doc_type: OTHER, grantors: other, grantees: other}
+  "350": {desc: "JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "355": {desc: "LAND DIVISION MAP", doc_type: OTHER, grantors: other, grantees: other}
+  "36": {desc: "AFF/POWER OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "360": {desc: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "362": {desc: "LICENSE", doc_type: OTHER, grantors: other, grantees: other}
+  "365": {desc: "LEASE/OPTION", doc_type: OTHER, grantors: other, grantees: other}
+  "37": {desc: "AFF/STRUCT/TRANS", doc_type: OTHER, grantors: other, grantees: other}
+  "370": {desc: "LETTER", doc_type: OTHER, grantors: other, grantees: other}
+  "371": {desc: "LETTERS TESTAMENTARY", doc_type: OTHER, grantors: other, grantees: other}
+  "372": {desc: "LETTERS/ADMINISTRATION", doc_type: OTHER, grantors: other, grantees: other}
+  "373": {desc: "LIEN SEARCH", doc_type: OTHER, grantors: other, grantees: other}
+  "375": {desc: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "380": {desc: "LIEN EXTENSION", doc_type: OTHER, grantors: other, grantees: other}
+  "385": {desc: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "387": {desc: "LOT LINE ADJ.", doc_type: OTHER, grantors: other, grantees: other}
+  "390": {desc: "MANUAL", doc_type: OTHER, grantors: other, grantees: other}
+  "399": {desc: "MEMORANDUM", doc_type: OTHER, grantors: other, grantees: other}
+  "40": {desc: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "405": {desc: "MERGER", doc_type: OTHER, grantors: other, grantees: other}
+  "406": {desc: "MOBILE HOME PERMIT", doc_type: OTHER, grantors: other, grantees: other}
+  "408": {desc: "NOTICE/LOCATION", doc_type: OTHER, grantors: other, grantees: other}
+  "410": {desc: "CERT/LOCATION", doc_type: OTHER, grantors: other, grantees: other}
+  "415": {desc: "LOCATION MAP", doc_type: OTHER, grantors: other, grantees: other}
+  "420": {desc: "CERT/RE-LOCATION", doc_type: OTHER, grantors: other, grantees: other}
+  "422": {desc: "RELOCATION MAP", doc_type: OTHER, grantors: other, grantees: other}
+  "425": {desc: "MINING SURVEY MAP", doc_type: OTHER, grantors: other, grantees: other}
+  "427": {desc: "MISC. MAP", doc_type: OTHER, grantors: other, grantees: other}
+  "428": {desc: "MOD/ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "43": {desc: "AGREE/CONV/R/P", doc_type: OTHER, grantors: other, grantees: other}
+  "430": {desc: "MOD/AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "432": {desc: "MOD/AGREE & SUB", doc_type: OTHER, grantors: other, grantees: other}
+  "435": {desc: "MOD/DEED/TRUST", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "436": {desc: "MOD/D/T & PART/RECON.", doc_type: OTHER, grantors: other, grantees: other}
+  "440": {desc: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "445": {desc: "NUMBER NOT USED", doc_type: OTHER, grantors: other, grantees: other}
+  "45": {desc: "AGREE/NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "450": {desc: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "452": {desc: "NOTICE/TR/SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "455": {desc: "NOTICE/COMPLETION", doc_type: OTHER, grantors: other, grantees: other}
+  "460": {desc: "NOT/INTENT/HOLD", doc_type: OTHER, grantors: other, grantees: other}
+  "465": {desc: "NOT/NON-RESPONSIBILITY", doc_type: OTHER, grantors: other, grantees: other}
+  "466": {desc: "OFFICIAL OATH", doc_type: OTHER, grantors: other, grantees: other}
+  "467": {desc: "OPTION", doc_type: OTHER, grantors: other, grantees: other}
+  "468": {desc: "OFFER/DEDICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "470": {desc: "ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "471": {desc: "ORDER/CONDEMNATION", doc_type: OTHER, grantors: other, grantees: other}
+  "472": {desc: "ORDER & JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "475": {desc: "DISMISSAL", doc_type: OTHER, grantors: other, grantees: other}
+  "480": {desc: "ORDER/SET ASIDE EST.", doc_type: OTHER, grantors: other, grantees: other}
+  "490": {desc: "ORDINANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "495": {desc: "PARCEL MAP", doc_type: OTHER, grantors: other, grantees: other}
+  "498": {desc: "PART/RELEASE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "499": {desc: "PART/REL/FED. TAX LIEN", doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor, creditor_side: us_government}
+  "5": {desc: "ABANDONMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "50": {desc: "AGREE.FOR SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "500": {desc: "PART/RECON.", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "505": {desc: "PART/REASSIG.", doc_type: OTHER, grantors: other, grantees: other}
+  "508": {desc: "PART/ASSIG.", doc_type: OTHER, grantors: other, grantees: other}
+  "509": {desc: "PART/REVOC OF REL/FED TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "51": {desc: "AMD/ART/INCORP.", doc_type: OTHER, grantors: other, grantees: other}
+  "510": {desc: "PARTNERSHIP", doc_type: OTHER, grantors: other, grantees: other}
+  "515": {desc: "PATENT", doc_type: OTHER, grantors: other, grantees: other}
+  "518": {desc: "PERMIT", doc_type: OTHER, grantors: other, grantees: other}
+  "520": {desc: "PETITION", doc_type: OTHER, grantors: other, grantees: other}
+  "525": {desc: "PETITION/DIST.", doc_type: OTHER, grantors: other, grantees: other}
+  "53": {desc: "AMD/ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "530": {desc: "POWER/ATTORNEY", doc_type: OTHER, grantors: other, grantees: other}
+  "535": {desc: "PRENUPTIAL AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "537": {desc: "PROJECT HANDBOOK", doc_type: OTHER, grantors: other, grantees: other}
+  "540": {desc: "PROMISSORY NOTE", doc_type: OTHER, grantors: other, grantees: other}
+  "542": {desc: "P/A & SUB/TR.", doc_type: OTHER, grantors: other, grantees: other}
+  "543": {desc: "AMEND/AFF/ANNUAL ASSESS", doc_type: OTHER, grantors: other, grantees: other}
+  "545": {desc: "AFF/ANNUAL ASSESSMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "547": {desc: "TERM/LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "55": {desc: "AMD/CONTRACT/SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "550": {desc: "PROP/SETTLEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "56": {desc: "AMD/DECREE", doc_type: OTHER, grantors: other, grantees: other}
+  "560": {desc: "QUIET TITLE", doc_type: OTHER, grantors: other, grantees: other}
+  "561": {desc: "RANGE LAND DISCLOSURE", doc_type: OTHER, grantors: other, grantees: other}
+  "562": {desc: "REAL PROP NOTICE/COPY", doc_type: OTHER, grantors: other, grantees: other}
+  "565": {desc: "REASSIG.D/T", doc_type: OTHER, grantors: other, grantees: other}
+  "568": {desc: "RECON/TAXES", doc_type: OTHER, grantors: other, grantees: other}
+  "570": {desc: "RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "575": {desc: "RECORD/SURVEY MAP", doc_type: OTHER, grantors: other, grantees: other}
+  "58": {desc: "AMD/LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "580": {desc: "REDEMPT.CERT.", doc_type: OTHER, grantors: other, grantees: other}
+  "581": {desc: "REJECT/REDEMPTION", doc_type: OTHER, grantors: other, grantees: other}
+  "583": {desc: "REGULATIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "585": {desc: "RELEASE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "586": {desc: "RELEASE CHATTEL MTGE.", doc_type: OTHER, grantors: other, grantees: other}
+  "587": {desc: "REL/DEFER/LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "590": {desc: "REL/FED.TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: us_government}
+  "595": {desc: "RELEASE/LIEN", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "60": {desc: "AMD/CERT/LOCATION", doc_type: OTHER, grantors: other, grantees: other}
+  "600": {desc: "REL/LIS PENDENS", doc_type: OTHER, grantors: other, grantees: other}
+  "605": {desc: "REL/TAX DUE", doc_type: OTHER, grantors: other, grantees: other}
+  "607": {desc: "RETIREMENT/WATER RIGHTS", doc_type: OTHER, grantors: other, grantees: other}
+  "608": {desc: "RESC/DEED UPON SALE HOA", doc_type: OTHER, grantors: other, grantees: other}
+  "609": {desc: "RESTRICTION", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "610": {desc: "REQUEST/NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "611": {desc: "REQUEST/RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "612": {desc: "REVER/ACRE.MAP", doc_type: OTHER, grantors: other, grantees: other}
+  "613": {desc: "RESCISSION", doc_type: OTHER, grantors: other, grantees: other}
+  "614": {desc: "RESC/TRUSTEE DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "615": {desc: "RESC/DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "616": {desc: "RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "617": {desc: "RESC/TRUSTEE SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "618": {desc: "REVOCATION", doc_type: OTHER, grantors: other, grantees: other}
+  "619": {desc: "REVOC/BENE DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "62": {desc: "AMD/AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "620": {desc: "REVOC/CONTRACT/SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "622": {desc: "REVOC/OATH", doc_type: OTHER, grantors: other, grantees: other}
+  "623": {desc: "REVOC./REL/FED TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "625": {desc: "REVOC/POWER/ATTORNEY", doc_type: OTHER, grantors: other, grantees: other}
+  "626": {desc: "ROAD MAP", doc_type: OTHER, grantors: other, grantees: other}
+  "627": {desc: "RIGHT/REFUSAL", doc_type: OTHER, grantors: other, grantees: other}
+  "628": {desc: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "63": {desc: "AMD/LIS PENDENS", doc_type: OTHER, grantors: other, grantees: other}
+  "630": {desc: "SAT/JUDGMENT", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "632": {desc: "SAT/MORTGAGE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "635": {desc: "SECURITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "639": {desc: "Notice of Sheriff Sale", doc_type: OTHER, grantors: other, grantees: other}
+  "640": {desc: "SHERIFF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "645": {desc: "SHERIFF DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "647": {desc: "STATEMENT/PARTNERSHIP", doc_type: OTHER, grantors: other, grantees: other}
+  "65": {desc: "AMD/MINING MAP", doc_type: OTHER, grantors: other, grantees: other}
+  "650": {desc: "STIPULATION", doc_type: OTHER, grantors: other, grantees: other}
+  "655": {desc: "SUBDIVISION MAP", doc_type: OTHER, grantors: other, grantees: other}
+  "660": {desc: "SUB/COLL & RECON", doc_type: OTHER, grantors: other, grantees: other}
+  "665": {desc: "SUBORD/AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "666": {desc: "SUBORD & ASSIG", doc_type: OTHER, grantors: other, grantees: other}
+  "667": {desc: "SUBORD/LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "668": {desc: "SUB/COLL.D/T", doc_type: OTHER, grantors: other, grantees: other}
+  "669": {desc: "SUBORD/ATTORNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "670": {desc: "SUB/TR & ASGN.D/T", doc_type: OTHER, grantors: other, grantees: other}
+  "673": {desc: "SUB/TR & DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "675": {desc: "SUB/TR & RECON.", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "677": {desc: "SUB/TR & REQ/RECON", doc_type: OTHER, grantors: other, grantees: other}
+  "678": {desc: "SUB/TR & PART/RECON", doc_type: OTHER, grantors: other, grantees: other}
+  "680": {desc: "SUB/TR & REQ/NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "684": {desc: "SUBSTITUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "685": {desc: "SUB/TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee, ref: substitutes_trustee}
+  "687": {desc: "SUMMONS", doc_type: OTHER, grantors: other, grantees: other}
+  "690": {desc: "SUPPLE/INDENTURE", doc_type: OTHER, grantors: other, grantees: other}
+  "70": {desc: "AMD/CC & R'S", doc_type: OTHER, grantors: other, grantees: other}
+  "700": {desc: "TAX DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "705": {desc: "TAX DUE", doc_type: OTHER, grantors: other, grantees: other}
+  "706": {desc: "TAX LIEN AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "710": {desc: "TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "712": {desc: "TREASURERS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "715": {desc: "TREAS/TR/CERT.", doc_type: OTHER, grantors: other, grantees: other}
+  "720": {desc: "TRUSTEE'S DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "725": {desc: "UCC/REAL PROPERTY", doc_type: OTHER, grantors: other, grantees: other}
+  "727": {desc: "WATER RELINQISHMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "728": {desc: "WAIVER", doc_type: OTHER, grantors: other, grantees: other}
+  "729": {desc: "WARRANT", doc_type: OTHER, grantors: other, grantees: other}
+  "730": {desc: "UCC FIN/STMT.", doc_type: OTHER, grantors: other, grantees: other}
+  "731": {desc: "UCC CONT.", doc_type: OTHER, grantors: other, grantees: other}
+  "732": {desc: "UCC RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "733": {desc: "UCC SEARCH", doc_type: OTHER, grantors: other, grantees: other}
+  "734": {desc: "UCC ASSIG.", doc_type: OTHER, grantors: other, grantees: other}
+  "735": {desc: "UCC TERM.", doc_type: OTHER, grantors: other, grantees: other}
+  "736": {desc: "UCC AMEND.", doc_type: OTHER, grantors: other, grantees: other}
+  "737": {desc: "UCC OTHER", doc_type: OTHER, grantors: other, grantees: other}
+  "740": {desc: "WATER APPROPRIATION", doc_type: OTHER, grantors: other, grantees: other}
+  "741": {desc: "WATER ASSIGN/BENE INTEREST", doc_type: OTHER, grantors: other, grantees: other}
+  "745": {desc: "WILL", doc_type: OTHER, grantors: other, grantees: other}
+  "747": {desc: "WITHDRAWAL FED.TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: us_government}
+  "75": {desc: "AMD/DEED/TRUST", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "750": {desc: "WRIT/ATTACHMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "80": {desc: "AMD/PARTNERSHIP", doc_type: OTHER, grantors: other, grantees: other}
+  "800": {desc: "F.S.TERM.", doc_type: OTHER, grantors: other, grantees: other}
+  "801": {desc: "F.S.R.P.TERM.", doc_type: OTHER, grantors: other, grantees: other}
+  "805": {desc: "FIXTURE FILING", doc_type: FIXTURE_FILING, grantors: other, grantees: other}
+  "806": {desc: "FIX/FIL/TERM.", doc_type: OTHER, grantors: other, grantees: other}
+  "807": {desc: "FIX/FIL/CONT.", doc_type: OTHER, grantors: other, grantees: other}
+  "808": {desc: "FIX/FIL/ASSIG.", doc_type: OTHER, grantors: other, grantees: other}
+  "809": {desc: "FIX/FIL/AMEND.", doc_type: OTHER, grantors: other, grantees: other}
+  "810": {desc: "FIX/FIL/SEARCH", doc_type: OTHER, grantors: other, grantees: other}
+  "85": {desc: "AMD/D/T & RECON", doc_type: OTHER, grantors: other, grantees: other}
+  "90": {desc: "AMD/D/T & ADD/ADVANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "95": {desc: "AMD/HOMESTEAD", doc_type: OTHER, grantors: other, grantees: other}
+  "999": {desc: "Other", doc_type: OTHER, grantors: other, grantees: other}
+  "AGREEMENTS": {desc: "Clerk Agreements", doc_type: OTHER, grantors: other, grantees: other}
+  "BOOKVAULT": {desc: "BOOK VAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "ClerkHistoricalIndex": {desc: "Historical Index - Clerk Documents", doc_type: OTHER, grantors: other, grantees: other}
+  "ClerkOrdinances": {desc: "Clerk Ordinances", doc_type: OTHER, grantors: other, grantees: other}
+  "ClerkProclamations": {desc: "Clerk Proclamations", doc_type: OTHER, grantors: other, grantees: other}
+  "ClerkResolutions": {desc: "Clerk Resolutions", doc_type: OTHER, grantors: other, grantees: other}
+  "ClerkResolutionsAndOrdinances": {desc: "Clerk Resolutions/Proclamations and Ordinances", doc_type: OTHER, grantors: other, grantees: other}
+  "DV": {desc: "DECLARATION OF VALUE", doc_type: OTHER, grantors: other, grantees: other}
+  "DVSD": {desc: "DOV SUPPORTING DOCUMENTATION", doc_type: OTHER, grantors: other, grantees: other}
+  "HSTR": {desc: "HISTORICAL RECORDING", doc_type: OTHER, grantors: other, grantees: other}
+  "HistoricalIndex": {desc: "Historical Index", doc_type: OTHER, grantors: other, grantees: other}
+  "MISC": {desc: "Clerk Miscellaneous", doc_type: OTHER, grantors: other, grantees: other}
+  "UFN": {desc: "UNUSED FILE NUMBER", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes:
+  "340": "HOSPITAL LIEN"
+  "220": "CONSERVATORSHIP"
+  "115": "GUARDIANSHIP"
+  "180": "BIRTH CERT."
+  "243": "DEATH CERT."
+  "25": "ADOPTION"
+  "295": "DIVORCE DECREE"
+  "400": "MILITARY DISCHARGE"

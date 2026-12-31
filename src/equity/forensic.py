@@ -279,6 +279,40 @@ def _assignment_chains(
 RELEASE_LENDER_ROLES = ("lender", "creditor")
 
 
+def _papers_across_lots(
+    con: duckdb.DuckDBPyConnection,
+    parcel: str,
+    releases: list[dict[str, Any]],
+    as_of: date | None = None,
+) -> list[dict[str, Any]]:
+    """The loans and releases of the other lots these releases cover, then of the lots the
+    releases found there cover, to the end: one of those loans may be what a release pays. A
+    release that cites its loan leads nowhere. With as_of, only papers recorded by then."""
+    cut = "" if as_of is None else "AND i.recorded_on <= ?"
+    day = [] if as_of is None else [as_of]
+    out: list[dict[str, Any]] = []
+    seen, look = {parcel}, {str(r["instrument_uid"]) for r in releases}
+    asked: set[str] = set()
+    while look:
+        asked |= look
+        lots = {str(r["parcel_uid"]) for r in _rows(con, f"""
+            SELECT DISTINCT parcel_uid FROM instrument_parcels
+            WHERE instrument_uid IN {_in(look)} AND instrument_uid NOT IN (
+                SELECT from_uid FROM instrument_refs
+                WHERE ref_type = 'releases' AND from_uid IN {_in(look)})""", [])} - seen  # noqa: S608  # fmt: skip
+        if not lots:
+            break
+        seen |= lots
+        found = _rows(con, f"""
+            SELECT DISTINCT i.source_id, i.instrument_uid, i.doc_type, i.recorded_on, x.parcel_uid
+            FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
+            WHERE i.doc_type IN {_in((*MORTGAGES, "RELEASE"))} AND x.parcel_uid IN {_in(lots)}
+              {cut}""", day)  # noqa: S608  # fmt: skip
+        out += found
+        look = {str(d["instrument_uid"]) for d in found if d["doc_type"] == "RELEASE"} - asked
+    return out
+
+
 def _party_releases(
     con: duckdb.DuckDBPyConnection,
     docs: list[dict[str, Any]],
@@ -307,13 +341,17 @@ def _party_releases(
         [parcel] if as_of is None else [parcel, as_of])  # fmt: skip
     if not rels:
         return
-    uids = [d["instrument_uid"] for d in mtgs] + [r["instrument_uid"] for r in rels]
+    other = _papers_across_lots(con, parcel, rels, as_of)
+    loans = [d for d in other if d["doc_type"] != "RELEASE"]
+    _assignment_chains(con, loans, as_of)
+    uids = [d["instrument_uid"] for d in [*mtgs, *rels, *other]]
+    lots = [parcel, *{d["parcel_uid"] for d in other}]
     deeds = _rows(con, f"""
-        SELECT i.source_id, i.instrument_uid, i.recorded_on, p.party_id, p.role
+        SELECT i.source_id, i.instrument_uid, i.recorded_on, p.party_id, p.role, x.parcel_uid
         FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
         JOIN {_doc_table(con)} p USING (source_id, instrument_uid)
-        WHERE x.parcel_uid = ? AND i.doc_type = 'DEED' AND p.role IN ('grantee', 'grantor')""",  # noqa: S608
-        [parcel])  # fmt: skip
+        WHERE x.parcel_uid IN {_in(lots)} AND i.doc_type = 'DEED'
+          AND p.role IN ('grantee', 'grantor')""", [])  # noqa: S608  # fmt: skip
     cited = _rows(con, f"""
         SELECT DISTINCT to_uid, from_uid FROM instrument_refs WHERE ref_type = 'releases'
           AND (to_uid IN {_in(uids)} OR from_uid IN {_in(uids)})""", [])  # noqa: S608  # fmt: skip
@@ -325,7 +363,7 @@ def _party_releases(
     names = [(r["instrument_uid"], "borrower" if r["role"] == "borrower" else "lender",
               who[(r["source_id"], r["party_id"])])
              for r in roles if (r["source_id"], r["party_id"]) in who]  # fmt: skip
-    assignees = [(d["instrument_uid"], n) for d in mtgs
+    assignees = [(d["instrument_uid"], n) for d in [*mtgs, *loans]
                  for a in d.get("assignments", []) for n in a["assignees"]]  # fmt: skip
     links = release_links.for_lot(
         [(d["instrument_uid"], d["recorded_on"]) for d in mtgs],
@@ -333,8 +371,13 @@ def _party_releases(
         names,
         assignees,
         [(str(c["to_uid"]), str(c["from_uid"])) for c in cited],
-        [(d["instrument_uid"], d["recorded_on"], d["role"], who[(d["source_id"], d["party_id"])])
+        [(d["instrument_uid"], d["recorded_on"], d["role"], who[(d["source_id"], d["party_id"])],
+          None if d["parcel_uid"] == parcel else d["parcel_uid"])
          for d in deeds if (d["source_id"], d["party_id"]) in who],
+        sorted({(d["instrument_uid"], d["source_id"]) for d in [*mtgs, *rels, *other]}),
+        [(d["instrument_uid"], d["parcel_uid"],
+          "RELEASE" if d["doc_type"] == "RELEASE" else "MORTGAGE", d["recorded_on"])
+         for d in other],
     )  # fmt: skip
     for d in mtgs:
         got = links.get(d["instrument_uid"])

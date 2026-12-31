@@ -1,0 +1,1364 @@
+{
+ "attributes": [
+  {
+   "CU01Last": "TESTOWNER DADBDC",
+   "CUO1FirstName": "TESTOWNER 606947",
+   "CUO2FirstName": "TESTOWNER BACDC7",
+   "CUO2LastName": "TESTOWNER BFC90F",
+   "CUOCity": "FAIRFAX",
+   "CUOPostal": "22032",
+   "CUOState": "VA",
+   "CUOStreet1": "TESTOWNER 1C09AA",
+   "CUOStreet2": "",
+   "CurrentBuildingValue": 560900,
+   "CurrentLandValue": 292400,
+   "CurrentTotal": 853300,
+   "Description": "TESTOWNER BA49A2",
+   "OBJECTID": 1,
+   "PIN": "57 4 29    022 A",
+   "SitusZip": "22032",
+   "StreetNumber": "TESTOWNER 0F3352",
+   "YearBuilt": 1989
+  },
+  {
+   "CU01Last": "TESTOWNER 07BB97",
+   "CUO1FirstName": "TESTOWNER 7033EE",
+   "CUO2FirstName": "TESTOWNER D9F85D",
+   "CUO2LastName": "TESTOWNER 02B993",
+   "CUOCity": "FAIRFAX",
+   "CUOPostal": "22032",
+   "CUOState": "VA",
+   "CUOStreet1": "TESTOWNER 82C1CF",
+   "CUOStreet2": "",
+   "CurrentBuildingValue": 509800,
+   "CurrentLandValue": 280200,
+   "CurrentTotal": 790000,
+   "Description": "TESTOWNER BA49A2",
+   "OBJECTID": 2,
+   "PIN": "57 4 29    021 A",
+   "SitusZip": "22032",
+   "StreetNumber": "TESTOWNER 295CD4",
+   "YearBuilt": 1989
+  },
+  {
+   "CU01Last": "TESTOWNER 1D0C47",
+   "CUO1FirstName": "TESTOWNER D15170",
+   "CUO2FirstName": "",
+   "CUO2LastName": "",
+   "CUOCity": "FAIRFAX",
+   "CUOPostal": "22032",
+   "CUOState": "VA",
+   "CUOStreet1": "TESTOWNER 4819F8",
+   "CUOStreet2": "",
+   "CurrentBuildingValue": 502300,
+   "CurrentLandValue": 280200,
+   "CurrentTotal": 782500,
+   "Description": "TESTOWNER BA49A2",
+   "OBJECTID": 3,
+   "PIN": "57 4 29    019 A",
+   "SitusZip": "22032",
+   "StreetNumber": "TESTOWNER 0BE1B6",
+   "YearBuilt": 1989
+  },
+  {
+   "CU01Last": "TESTOWNER D4C77A",
+   "CUO1FirstName": "TESTOWNER 087276",
+   "CUO2FirstName": "TESTOWNER 72BF91",
+   "CUO2LastName": "TESTOWNER B9ECD0",
+   "CUOCity": "FAIRFAX",
+   "CUOPostal": "22032",
+   "CUOState": "VA",
+   "CUOStreet1": "TESTOWNER 2EFDCF",
+   "CUOStreet2": "",
+   "CurrentBuildingValue": 555600,
+   "CurrentLandValue": 280200,
+   "CurrentTotal": 835800,
+   "Description": "TESTOWNER BA49A2",
+   "OBJECTID": 4,
+   "PIN": "57 4 29    020 A",
+   "SitusZip": "22032",
+   "StreetNumber": "TESTOWNER FEECEB",
+   "YearBuilt": 1989
+  },
+  {
+   "CU01Last": "TESTOWNER FBCB04",
+   "CUO1FirstName": "TESTOWNER 37097C",
+   "CUO2FirstName": "",
+   "CUO2LastName": "",
+   "CUOCity": "FAIRFAX",
+   "CUOPostal": "22032",
+   "CUOState": "VA",
+   "CUOStreet1": "TESTOWNER 9051D2",
+   "CUOStreet2": "",
+   "CurrentBuildingValue": 514800,
+   "CurrentLandValue": 280200,
+   "CurrentTotal": 795000,
+   "Description": "TESTOWNER BA49A2",
+   "OBJECTID": 5,
+   "PIN": "57 4 29    018 A",
+   "SitusZip": "22032",
+   "StreetNumber": "TESTOWNER F3A1DE",
+   "YearBuilt": 1989
+  },
+  {
+   "CU01Last": "TESTOWNER 1376EB",
+   "CUO1FirstName": "TESTOWNER E6AA64",
+   "CUO2FirstName": "TESTOWNER E20454",
+   "CUO2LastName": "TESTOWNER 3A73FE",
+   "CUOCity": "FAIRFAX",
+   "CUOPostal": "22032",
+   "CUOState": "VA",
+   "CUOStreet1": "TESTOWNER B1E55E",
+   "CUOStreet2": "",
+   "CurrentBuildingValue": 532100,
+   "CurrentLandValue": 280200,
+   "CurrentTotal": 812300,
+   "Description": "TESTOWNER BA49A2",
+   "OBJECTID": 6,
+   "PIN": "57 4 29    017 A",
+   "SitusZip": "22032",
+   "StreetNumber": "TESTOWNER 77279D",
+   "YearBuilt": 1989
+  },
+  {
+   "CU01Last": "TESTOWNER E53CD8",
+   "CUO1FirstName": "TESTOWNER 4D2C78",
+   "CUO2FirstName": "TESTOWNER 093C49",
+   "CUO2LastName": "TESTOWNER D79271",
+   "CUOCity": "FAIRFAX",
+   "CUOPostal": "22032",
+   "CUOState": "VA",
+   "CUOStreet1": "TESTOWNER D806B0",
+   "CUOStreet2": "",
+   "CurrentBuildingValue": 540000,
+   "CurrentLandValue": 280200,
+   "CurrentTotal": 820200,
+   "Description": "TESTOWNER BA49A2",
+   "OBJECTID": 7,
+   "PIN": "57 4 29    016 A",
+   "SitusZip": "22032",
+   "StreetNumber": "TESTOWNER 7B6A2B",
+   "YearBuilt": 1989
+  },
+  {
+   "CU01Last": "TESTOWNER 82D57F",
+   "CUO1FirstName": "TESTOWNER 59DBAF",
+   "CUO2FirstName": "TESTOWNER C4A241",
+   "CUO2LastName": "TESTOWNER BC3513",
+   "CUOCity": "FAIRFAX",
+   "CUOPostal": "22032",
+   "CUOState": "VA",
+   "CUOStreet1": "TESTOWNER E9A279",
+   "CUOStreet2": "",
+   "CurrentBuildingValue": 589700,
+   "CurrentLandValue": 292400,
+   "CurrentTotal": 882100,
+   "Description": "TESTOWNER BA49A2",
+   "OBJECTID": 8,
+   "PIN": "57 4 29    014 A",
+   "SitusZip": "22032",
+   "StreetNumber": "TESTOWNER 691C66",
+   "YearBuilt": 1989
+  },
+  {
+   "CU01Last": "TESTOWNER 6BAEF8",
+   "CUO1FirstName": "TESTOWNER 7293B7",
+   "CUO2FirstName": "",
+   "CUO2LastName": "TESTOWNER C6EEDA",
+   "CUOCity": "FAIRFAX",
+   "CUOPostal": "22032",
+   "CUOState": "VA",
+   "CUOStreet1": "TESTOWNER 222096",
+   "CUOStreet2": "",
+   "CurrentBuildingValue": 508300,
+   "CurrentLandValue": 280200,
+   "CurrentTotal": 788500,
+   "Description": "TESTOWNER BA49A2",
+   "OBJECTID": 9,
+   "PIN": "57 4 29    015 A",
+   "SitusZip": "22032",
+   "StreetNumber": "TESTOWNER 7D1347",
+   "YearBuilt": 1989
+  },
+  {
+   "CU01Last": "TESTOWNER C32E4B",
+   "CUO1FirstName": "TESTOWNER 84F352",
+   "CUO2FirstName": "TESTOWNER ED555C",
+   "CUO2LastName": "TESTOWNER 3287F5",
+   "CUOCity": "FAIRFAX",
+   "CUOPostal": "22032",
+   "CUOState": "VA",
+   "CUOStreet1": "TESTOWNER 0FC45E",
+   "CUOStreet2": "",
+   "CurrentBuildingValue": 601300,
+   "CurrentLandValue": 292400,
+   "CurrentTotal": 893700,
+   "Description": "TESTOWNER BA49A2",
+   "OBJECTID": 10,
+   "PIN": "57 4 29    025",
+   "SitusZip": "22032",
+   "StreetNumber": "TESTOWNER 346CA8",
+   "YearBuilt": 1989
+  },
+  {
+   "CU01Last": "TESTOWNER 8D970F",
+   "CUO1FirstName": "TESTOWNER 7B2FD9",
+   "CUO2FirstName": "",
+   "CUO2LastName": "",
+   "CUOCity": "FAIRFAX",
+   "CUOPostal": "22032",
+   "CUOState": "VA",
+   "CUOStreet1": "TESTOWNER 144695",
+   "CUOStreet2": "",
+   "CurrentBuildingValue": 505800,
+   "CurrentLandValue": 280200,
+   "CurrentTotal": 786000,
+   "Description": "TESTOWNER BA49A2",
+   "OBJECTID": 11,
+   "PIN": "57 4 29    024 A",
+   "SitusZip": "22032",
+   "StreetNumber": "TESTOWNER 94C07F",
+   "YearBuilt": 1989
+  },
+  {
+   "CU01Last": "TESTOWNER FBCB04",
+   "CUO1FirstName": "TESTOWNER 37097C",
+   "CUO2FirstName": "",
+   "CUO2LastName": "",
+   "CUOCity": "FAIRFAX",
+   "CUOPostal": "22032",
+   "CUOState": "VA",
+   "CUOStreet1": "TESTOWNER 9051D2",
+   "CUOStreet2": "",
+   "CurrentBuildingValue": 574300,
+   "CurrentLandValue": 292400,
+   "CurrentTotal": 866700,
+   "Description": "TESTOWNER BA49A2",
+   "OBJECTID": 12,
+   "PIN": "57 4 29    023 A",
+   "SitusZip": "22032",
+   "StreetNumber": "TESTOWNER 75FE34",
+   "YearBuilt": 1989
+  },
+  {
+   "CU01Last": "TESTOWNER B13D0D",
+   "CUO1FirstName": "",
+   "CUO2FirstName": "",
+   "CUO2LastName": "",
+   "CUOCity": "FAIRFAX",
+   "CUOPostal": "22030",
+   "CUOState": "VA",
+   "CUOStreet1": "TESTOWNER 519E6C",
+   "CUOStreet2": "",
+   "CurrentBuildingValue": 1806900,
+   "CurrentLandValue": 8764300,
+   "CurrentTotal": 10571200,
+   "Description": "TESTOWNER DE2DA3",
+   "OBJECTID": 13,
+   "PIN": "57 4 01    008",
+   "SitusZip": "22030",
+   "StreetNumber": "TESTOWNER 1B34C4",
+   "YearBuilt": 1961
+  },
+  {
+   "CU01Last": "TESTOWNER 77F2D2",
+   "CUO1FirstName": "TESTOWNER 34781C",
+   "CUO2FirstName": "",
+   "CUO2LastName": "",
+   "CUOCity": "FAIRFAX",
+   "CUOPostal": "22030",
+   "CUOState": "VA",
+   "CUOStreet1": "TESTOWNER 83FD68",
+   "CUOStreet2": "",
+   "CurrentBuildingValue": 575100,
+   "CurrentLandValue": 267600,
+   "CurrentTotal": 842700,
+   "Description": "TESTOWNER D0BECC",
+   "OBJECTID": 14,
+   "PIN": "57 4 12    036",
+   "SitusZip": "22030",
+   "StreetNumber": "TESTOWNER 06C16F",
+   "YearBuilt": 1956
+  },
+  {
+   "CU01Last": "TESTOWNER 7B35A6 LLC",
+   "CUO1FirstName": "",
+   "CUO2FirstName": "",
+   "CUO2LastName": "",
+   "CUOCity": "FAIRFAX",
+   "CUOPostal": "22032",
+   "CUOState": "VA",
+   "CUOStreet1": "TESTOWNER DC798E",
+   "CUOStreet2": "",
+   "CurrentBuildingValue": 524000,
+   "CurrentLandValue": 292400,
+   "CurrentTotal": 816400,
+   "Description": "TESTOWNER BA49A2",
+   "OBJECTID": 15,
+   "PIN": "57 4 29    013",
+   "SitusZip": "22032",
+   "StreetNumber": "TESTOWNER 1AB322",
+   "YearBuilt": 1989
+  },
+  {
+   "CU01Last": "TESTOWNER 918548",
+   "CUO1FirstName": "TESTOWNER 1FA2F7",
+   "CUO2FirstName": "TESTOWNER C6FDED",
+   "CUO2LastName": "TESTOWNER DDFF04",
+   "CUOCity": "FAIRFAX",
+   "CUOPostal": "22030",
+   "CUOState": "VA",
+   "CUOStreet1": "TESTOWNER BC8D90",
+   "CUOStreet2": "",
+   "CurrentBuildingValue": 386100,
+   "CurrentLandValue": 276600,
+   "CurrentTotal": 662700,
+   "Description": "TESTOWNER D0BECC",
+   "OBJECTID": 16,
+   "PIN": "57 4 12    035",
+   "SitusZip": "22030",
+   "StreetNumber": "TESTOWNER D1C580",
+   "YearBuilt": 1956
+  },
+  {
+   "CU01Last": "TESTOWNER AE6441",
+   "CUO1FirstName": "TESTOWNER 91AC45",
+   "CUO2FirstName": "TESTOWNER 5495A2",
+   "CUO2LastName": "TESTOWNER E1A36E",
+   "CUOCity": "FAIRFAX",
+   "CUOPostal": "22032",
+   "CUOState": "VA",
+   "CUOStreet1": "TESTOWNER 648A02",
+   "CUOStreet2": "",
+   "CurrentBuildingValue": 539800,
+   "CurrentLandValue": 280200,
+   "CurrentTotal": 820000,
+   "Description": "TESTOWNER BA49A2",
+   "OBJECTID": 17,
+   "PIN": "57 4 29    012",
+   "SitusZip": "22032",
+   "StreetNumber": "TESTOWNER F14816",
+   "YearBuilt": 1989
+  },
+  {
+   "CU01Last": "TESTOWNER AB27A7",
+   "CUO1FirstName": "TESTOWNER B6E708",
+   "CUO2FirstName": "",
+   "CUO2LastName": "",
+   "CUOCity": "FAIRFAX",
+   "CUOPostal": "22032",
+   "CUOState": "VA",
+   "CUOStreet1": "TESTOWNER 17319C",
+   "CUOStreet2": "",
+   "CurrentBuildingValue": 498600,
+   "CurrentLandValue": 280200,
+   "CurrentTotal": 778800,
+   "Description": "TESTOWNER BA49A2",
+   "OBJECTID": 18,
+   "PIN": "57 4 29    011",
+   "SitusZip": "22032",
+   "StreetNumber": "TESTOWNER 7A1423",
+   "YearBuilt": 1989
+  },
+  {
+   "CU01Last": "TESTOWNER B13D0D",
+   "CUO1FirstName": "",
+   "CUO2FirstName": "",
+   "CUO2LastName": "",
+   "CUOCity": "FAIRFAX",
+   "CUOPostal": "22030",
+   "CUOState": "VA",
+   "CUOStreet1": "TESTOWNER 519E6C",
+   "CUOStreet2": "",
+   "CurrentBuildingValue": 0,
+   "CurrentLandValue": 23000,
+   "CurrentTotal": 23000,
+   "Description": "TESTOWNER 59556F",
+   "OBJECTID": 19,
+   "PIN": "57 3 02    060 B",
+   "SitusZip": "22030",
+   "StreetNumber": "TESTOWNER 4181D3",
+   "YearBuilt": null
+  },
+  {
+   "CU01Last": "TESTOWNER DFF09B",
+   "CUO1FirstName": "TESTOWNER 682EBC",
+   "CUO2FirstName": "TESTOWNER 81406A",
+   "CUO2LastName": "TESTOWNER C2EF79",
+   "CUOCity": "FAIRFAX",
+   "CUOPostal": "22032",
+   "CUOState": "VA",
+   "CUOStreet1": "TESTOWNER A0F612",
+   "CUOStreet2": "",
+   "CurrentBuildingValue": 430900,
+   "CurrentLandValue": 268900,
+   "CurrentTotal": 699800,
+   "Description": "TESTOWNER D0BECC",
+   "OBJECTID": 20,
+   "PIN": "57 4 12    075",
+   "SitusZip": "22030",
+   "StreetNumber": "TESTOWNER B4165E",
+   "YearBuilt": 1956
+  },
+  {
+   "CU01Last": "TESTOWNER 9E0659",
+   "CUO1FirstName": "TESTOWNER 274F2A",
+   "CUO2FirstName": "",
+   "CUO2LastName": "TESTOWNER 3744C6",
+   "CUOCity": "FAIRFAX",
+   "CUOPostal": "22030",
+   "CUOState": "VA",
+   "CUOStreet1": "TESTOWNER ADD7B6",
+   "CUOStreet2": "",
+   "CurrentBuildingValue": 605600,
+   "CurrentLandValue": 274600,
+   "CurrentTotal": 880200,
+   "Description": "TESTOWNER 764429",
+   "OBJECTID": 21,
+   "PIN": "57 4 12    071",
+   "SitusZip": "22030",
+   "StreetNumber": "TESTOWNER DC88A0",
+   "YearBuilt": 1958
+  },
+  {
+   "CU01Last": "TESTOWNER 43E4F9",
+   "CUO1FirstName": "TESTOWNER 436DBB",
+   "CUO2FirstName": "",
+   "CUO2LastName": "TESTOWNER C65F44",
+   "CUOCity": "FAIRFAX",
+   "CUOPostal": "22032",
+   "CUOState": "VA",
+   "CUOStreet1": "TESTOWNER E6318F",
+   "CUOStreet2": "",
+   "CurrentBuildingValue": 502400,
+   "CurrentLandValue": 280200,
+   "CurrentTotal": 782600,
+   "Description": "TESTOWNER BA49A2",
+   "OBJECTID": 22,
+   "PIN": "57 4 29    010",
+   "SitusZip": "22032",
+   "StreetNumber": "TESTOWNER F99413",
+   "YearBuilt": 1989
+  },
+  {
+   "CU01Last": "TESTOWNER 549974",
+   "CUO1FirstName": "TESTOWNER DCD74E",
+   "CUO2FirstName": "",
+   "CUO2LastName": "",
+   "CUOCity": "SPRINGFIELD",
+   "CUOPostal": "22151",
+   "CUOState": "VA",
+   "CUOStreet1": "TESTOWNER 39E34B",
+   "CUOStreet2": "",
+   "CurrentBuildingValue": 407800,
+   "CurrentLandValue": 268900,
+   "CurrentTotal": 676700,
+   "Description": "TESTOWNER 764429",
+   "OBJECTID": 23,
+   "PIN": "57 4 12    072",
+   "SitusZip": "22030",
+   "StreetNumber": "TESTOWNER 405BD2",
+   "YearBuilt": 1958
+  },
+  {
+   "CU01Last": "TESTOWNER A86B5C",
+   "CUO1FirstName": "TESTOWNER 6A7D30",
+   "CUO2FirstName": "TESTOWNER B02B38",
+   "CUO2LastName": "TESTOWNER ABEF0D",
+   "CUOCity": "FAIRFAX",
+   "CUOPostal": "22030",
+   "CUOState": "VA",
+   "CUOStreet1": "TESTOWNER A3AC5E",
+   "CUOStreet2": "",
+   "CurrentBuildingValue": 412800,
+   "CurrentLandValue": 271100,
+   "CurrentTotal": 683900,
+   "Description": "TESTOWNER 764429",
+   "OBJECTID": 24,
+   "PIN": "57 4 12    070",
+   "SitusZip": "22030",
+   "StreetNumber": "TESTOWNER 27CACD",
+   "YearBuilt": 1957
+  }
+ ],
+ "layer": "https://services2.arcgis.com/DANcyjLcCCpGk8Ri/arcgis/rest/services/Property_Owners/FeatureServer/0",
+ "shapes": [
+  {
+   "rings": [
+    [
+     [
+      -77.2992179,
+      38.8352794
+     ],
+     [
+      -77.2991659,
+      38.8352418
+     ],
+     [
+      -77.2991714,
+      38.8351211
+     ],
+     [
+      -77.2991967,
+      38.8350815
+     ],
+     [
+      -77.299309,
+      38.835084
+     ],
+     [
+      -77.2993022,
+      38.8352817
+     ],
+     [
+      -77.2992179,
+      38.8352794
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -77.2993022,
+      38.8352817
+     ],
+     [
+      -77.299309,
+      38.835084
+     ],
+     [
+      -77.2994002,
+      38.8350863
+     ],
+     [
+      -77.2993934,
+      38.835284
+     ],
+     [
+      -77.2993022,
+      38.8352817
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -77.2994915,
+      38.8350886
+     ],
+     [
+      -77.2995827,
+      38.8350909
+     ],
+     [
+      -77.2995759,
+      38.8352872
+     ],
+     [
+      -77.2994847,
+      38.8352863
+     ],
+     [
+      -77.2994915,
+      38.8350886
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -77.2993934,
+      38.835284
+     ],
+     [
+      -77.2994002,
+      38.8350863
+     ],
+     [
+      -77.2994915,
+      38.8350886
+     ],
+     [
+      -77.2994847,
+      38.8352863
+     ],
+     [
+      -77.2993934,
+      38.835284
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -77.2995759,
+      38.8352872
+     ],
+     [
+      -77.2995827,
+      38.8350909
+     ],
+     [
+      -77.299674,
+      38.8350919
+     ],
+     [
+      -77.2996672,
+      38.8352895
+     ],
+     [
+      -77.2995759,
+      38.8352872
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -77.2996672,
+      38.8352895
+     ],
+     [
+      -77.299674,
+      38.8350919
+     ],
+     [
+      -77.2997652,
+      38.8350942
+     ],
+     [
+      -77.2997584,
+      38.8352918
+     ],
+     [
+      -77.2996672,
+      38.8352895
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -77.2997584,
+      38.8352918
+     ],
+     [
+      -77.2997652,
+      38.8350942
+     ],
+     [
+      -77.2998565,
+      38.8350965
+     ],
+     [
+      -77.2998497,
+      38.8352941
+     ],
+     [
+      -77.2997584,
+      38.8352918
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -77.2999477,
+      38.8350988
+     ],
+     [
+      -77.3000425,
+      38.8351011
+     ],
+     [
+      -77.300037,
+      38.8352164
+     ],
+     [
+      -77.3000181,
+      38.8352972
+     ],
+     [
+      -77.2999409,
+      38.8352964
+     ],
+     [
+      -77.2999477,
+      38.8350988
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -77.2998497,
+      38.8352941
+     ],
+     [
+      -77.2998565,
+      38.8350965
+     ],
+     [
+      -77.2999477,
+      38.8350988
+     ],
+     [
+      -77.2999409,
+      38.8352964
+     ],
+     [
+      -77.2998497,
+      38.8352941
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -77.2972765,
+      38.8352719
+     ],
+     [
+      -77.2972821,
+      38.8351525
+     ],
+     [
+      -77.297333,
+      38.8350473
+     ],
+     [
+      -77.2974242,
+      38.8350496
+     ],
+     [
+      -77.2974134,
+      38.8352747
+     ],
+     [
+      -77.2972765,
+      38.8352719
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -77.2974134,
+      38.8352747
+     ],
+     [
+      -77.2974242,
+      38.8350496
+     ],
+     [
+      -77.2974244,
+      38.8350359
+     ],
+     [
+      -77.2975157,
+      38.8350396
+     ],
+     [
+      -77.2975046,
+      38.8352784
+     ],
+     [
+      -77.2974134,
+      38.8352747
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -77.2975046,
+      38.8352784
+     ],
+     [
+      -77.2975157,
+      38.8350396
+     ],
+     [
+      -77.2976525,
+      38.8350437
+     ],
+     [
+      -77.297642,
+      38.8352551
+     ],
+     [
+      -77.2976064,
+      38.8352808
+     ],
+     [
+      -77.2975046,
+      38.8352784
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -77.3035374,
+      38.8354293
+     ],
+     [
+      -77.3032989,
+      38.8354131
+     ],
+     [
+      -77.3030604,
+      38.8353969
+     ],
+     [
+      -77.3028219,
+      38.8353808
+     ],
+     [
+      -77.30258,
+      38.8353646
+     ],
+     [
+      -77.3022819,
+      38.8353437
+     ],
+     [
+      -77.302302,
+      38.8350984
+     ],
+     [
+      -77.3023019,
+      38.8350554
+     ],
+     [
+      -77.3022946,
+      38.8350129
+     ],
+     [
+      -77.3022801,
+      38.8349715
+     ],
+     [
+      -77.3022587,
+      38.834932
+     ],
+     [
+      -77.3022307,
+      38.834895
+     ],
+     [
+      -77.3021968,
+      38.8348613
+     ],
+     [
+      -77.3021574,
+      38.8348314
+     ],
+     [
+      -77.3021133,
+      38.8348058
+     ],
+     [
+      -77.3020636,
+      38.8347838
+     ],
+     [
+      -77.3020109,
+      38.8347666
+     ],
+     [
+      -77.301956,
+      38.8347543
+     ],
+     [
+      -77.3018996,
+      38.8347472
+     ],
+     [
+      -77.3018426,
+      38.8347453
+     ],
+     [
+      -77.3017857,
+      38.8347487
+     ],
+     [
+      -77.3014134,
+      38.8334504
+     ],
+     [
+      -77.3013238,
+      38.833107
+     ],
+     [
+      -77.3030118,
+      38.8328248
+     ],
+     [
+      -77.3031178,
+      38.8332186
+     ],
+     [
+      -77.3037162,
+      38.8354421
+     ],
+     [
+      -77.3035374,
+      38.8354293
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -77.3005585,
+      38.8354773
+     ],
+     [
+      -77.3004793,
+      38.8352209
+     ],
+     [
+      -77.3011491,
+      38.8352676
+     ],
+     [
+      -77.3007451,
+      38.8355267
+     ],
+     [
+      -77.300725,
+      38.8355095
+     ],
+     [
+      -77.3007015,
+      38.8354952
+     ],
+     [
+      -77.3006753,
+      38.8354841
+     ],
+     [
+      -77.300647,
+      38.8354766
+     ],
+     [
+      -77.3006176,
+      38.835473
+     ],
+     [
+      -77.3005878,
+      38.8354732
+     ],
+     [
+      -77.3005585,
+      38.8354773
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -77.2996882,
+      38.8355012
+     ],
+     [
+      -77.2997033,
+      38.8354382
+     ],
+     [
+      -77.299777,
+      38.8354403
+     ],
+     [
+      -77.2999837,
+      38.8354685
+     ],
+     [
+      -77.299965,
+      38.8355383
+     ],
+     [
+      -77.2996882,
+      38.8355012
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -77.3000562,
+      38.8355379
+     ],
+     [
+      -77.3001286,
+      38.8351981
+     ],
+     [
+      -77.3002163,
+      38.8352031
+     ],
+     [
+      -77.3004793,
+      38.8352209
+     ],
+     [
+      -77.3005585,
+      38.8354773
+     ],
+     [
+      -77.3005313,
+      38.8354849
+     ],
+     [
+      -77.3005061,
+      38.8354958
+     ],
+     [
+      -77.3004835,
+      38.8355098
+     ],
+     [
+      -77.300464,
+      38.8355264
+     ],
+     [
+      -77.3004483,
+      38.8355453
+     ],
+     [
+      -77.3004367,
+      38.8355659
+     ],
+     [
+      -77.3004294,
+      38.8355878
+     ],
+     [
+      -77.3000562,
+      38.8355379
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -77.299673,
+      38.835571
+     ],
+     [
+      -77.2996882,
+      38.8355012
+     ],
+     [
+      -77.299965,
+      38.8355383
+     ],
+     [
+      -77.2999497,
+      38.8356082
+     ],
+     [
+      -77.299673,
+      38.835571
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -77.2996578,
+      38.8356423
+     ],
+     [
+      -77.299673,
+      38.835571
+     ],
+     [
+      -77.2999497,
+      38.8356082
+     ],
+     [
+      -77.2999345,
+      38.8356794
+     ],
+     [
+      -77.2996578,
+      38.8356423
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -77.3173905,
+      38.8358031
+     ],
+     [
+      -77.3174466,
+      38.835673
+     ],
+     [
+      -77.3176961,
+      38.8357388
+     ],
+     [
+      -77.31764,
+      38.8358689
+     ],
+     [
+      -77.3173905,
+      38.8358031
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -77.3008469,
+      38.8356788
+     ],
+     [
+      -77.3007451,
+      38.8355267
+     ],
+     [
+      -77.3011491,
+      38.8352676
+     ],
+     [
+      -77.3012496,
+      38.8355583
+     ],
+     [
+      -77.3008679,
+      38.835711
+     ],
+     [
+      -77.3008469,
+      38.8356788
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -77.3017594,
+      38.8353082
+     ],
+     [
+      -77.30211,
+      38.8353323
+     ],
+     [
+      -77.3020652,
+      38.8357081
+     ],
+     [
+      -77.3020628,
+      38.8357188
+     ],
+     [
+      -77.3020582,
+      38.835729
+     ],
+     [
+      -77.3020515,
+      38.8357385
+     ],
+     [
+      -77.3020427,
+      38.835747
+     ],
+     [
+      -77.3020322,
+      38.8357541
+     ],
+     [
+      -77.3020204,
+      38.8357598
+     ],
+     [
+      -77.3020074,
+      38.8357637
+     ],
+     [
+      -77.3019938,
+      38.8357659
+     ],
+     [
+      -77.3019799,
+      38.8357662
+     ],
+     [
+      -77.3017903,
+      38.8357684
+     ],
+     [
+      -77.3017594,
+      38.8353082
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -77.2996426,
+      38.8357122
+     ],
+     [
+      -77.2996578,
+      38.8356423
+     ],
+     [
+      -77.2999345,
+      38.8356794
+     ],
+     [
+      -77.2999193,
+      38.8357493
+     ],
+     [
+      -77.2996426,
+      38.8357122
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -77.3014613,
+      38.8352886
+     ],
+     [
+      -77.3017594,
+      38.8353082
+     ],
+     [
+      -77.3017903,
+      38.8357684
+     ],
+     [
+      -77.3016775,
+      38.8357754
+     ],
+     [
+      -77.3015653,
+      38.8357867
+     ],
+     [
+      -77.3014613,
+      38.8352886
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -77.3023236,
+      38.8357876
+     ],
+     [
+      -77.3023091,
+      38.8357853
+     ],
+     [
+      -77.3022952,
+      38.8357812
+     ],
+     [
+      -77.3022823,
+      38.8357755
+     ],
+     [
+      -77.3022707,
+      38.8357682
+     ],
+     [
+      -77.3022606,
+      38.8357597
+     ],
+     [
+      -77.3022524,
+      38.83575
+     ],
+     [
+      -77.3022463,
+      38.8357394
+     ],
+     [
+      -77.3022423,
+      38.8357283
+     ],
+     [
+      -77.3022406,
+      38.8357167
+     ],
+     [
+      -77.3022819,
+      38.8353437
+     ],
+     [
+      -77.30258,
+      38.8353646
+     ],
+     [
+      -77.3025305,
+      38.8358021
+     ],
+     [
+      -77.3023236,
+      38.8357876
+     ]
+    ]
+   ]
+  }
+ ],
+ "where": "OBJECTID>=1 AND OBJECTID<25"
+}

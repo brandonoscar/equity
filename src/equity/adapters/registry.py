@@ -70,6 +70,7 @@ from equity.adapters.duprocess import duprocess_adapters
 from equity.adapters.dutchess_clerk import dutchess_clerk_adapters
 from equity.adapters.eagleweb import eagleweb_adapters
 from equity.adapters.eagleweb_filing import eagleweb_filing_adapters
+from equity.adapters.eagleweb_guest import eagleweb_guest_adapters
 from equity.adapters.eagleweb_liber import eagleweb_liber_adapters
 from equity.adapters.eagleweb_list import eagleweb_list_adapters
 from equity.adapters.edoctec_records import edoctec_records_adapters
@@ -416,6 +417,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *cogov_index_adapters(),  # cogov.net county clerk (Canadian OK)
     *clerktrack_adapters(),  # ClerkTrack Web county clerks (NM)
     *edoctec_webforms_adapters(),  # eDocTec WebForms county clerk (Fayette TX)
+    *eagleweb_guest_adapters(),  # Tyler EagleWeb public login (Garfield CO, Washington UT)
     *eagleweb_list_adapters(),  # Tyler EagleWeb result lists (Lubbock and Tom Green TX)
     *computer_arts_adapters(),  # Computer Arts Recorded Documents recorders (ID)
     *bis_namepick_adapters(),  # BIS name-pick register of deeds (Forsyth NC)

@@ -1,0 +1,70 @@
+{
+ "layer": "https://services.co.schuylkill.pa.us/arcgis/rest/services/Hosted/Repository_Status_2025/FeatureServer/1",
+ "rows": [
+  {
+   "muni": "Butler Township",
+   "objectid": 1,
+   "openingbid": 1686,
+   "prop_code": "L1",
+   "status_name": "Repository",
+   "tax_id_number": "04-32-0011.000"
+  },
+  {
+   "muni": "Cass Township",
+   "objectid": 2,
+   "openingbid": 2054,
+   "prop_code": "L1",
+   "status_name": "Repository",
+   "tax_id_number": "05-17-0055.000"
+  },
+  {
+   "muni": "Pine Grove Borough",
+   "objectid": 3,
+   "openingbid": 1212,
+   "prop_code": "CL",
+   "status_name": "Repository",
+   "tax_id_number": "58-05-0214.000"
+  },
+  {
+   "muni": "Shenandoah Borough",
+   "objectid": 4,
+   "openingbid": 2394,
+   "prop_code": "R",
+   "status_name": "Repository",
+   "tax_id_number": "64-04-0255.000"
+  },
+  {
+   "muni": "Blythe Township",
+   "objectid": 5,
+   "openingbid": 2204,
+   "prop_code": "RO",
+   "status_name": "Repository",
+   "tax_id_number": "02-07-0034.000"
+  },
+  {
+   "muni": "Reilly Township",
+   "objectid": 6,
+   "openingbid": 675,
+   "prop_code": "L1",
+   "status_name": "Repository",
+   "tax_id_number": "24-02-0038.000"
+  },
+  {
+   "muni": "Ashland Borough",
+   "objectid": 7,
+   "openingbid": 1212,
+   "prop_code": "L1",
+   "status_name": "Repository",
+   "tax_id_number": "38-02-0072.000"
+  },
+  {
+   "muni": "Girardville Borough",
+   "objectid": 8,
+   "openingbid": 1411,
+   "prop_code": "L1",
+   "status_name": "Repository",
+   "tax_id_number": "45-06-0166.002"
+  }
+ ],
+ "where": "(status_name = 'Repository')"
+}

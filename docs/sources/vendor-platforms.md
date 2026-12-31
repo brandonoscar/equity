@@ -722,3 +722,30 @@ row was checked on 2026-12-22 with the declared user agent.
 | Providence RI 2025 and 2026 tax rolls (data.providenceri.gov 6ub4-iebe, p9dd-mw2m) | Not loaded | ri.providence reads the 2024 roll. The 2026 roll is marked Public Domain; the 2025 roll has no license (2026-12-23) |
 | Richmond VA, State of Vermont, Somerville MA and Framingham MA open data (Socrata) | Checked | Every dataset title read: nothing new on judgments, liens, deeds or parcels. Richmond's delinquent taxes and Vermont's top 100 lists are loaded; Framingham's parcel sets date from 2016 to 2018 (2026-12-23) |
 | Cambridge MA Housing Foreclosures (data.cambridgema.gov y82j-c2bw) | Not loaded | Yearly counts, no properties or names (2026-12-23) |
+
+## Recorder indexes registered from storage (2026-12-30)
+
+Twelve finished indexes were in the lake while their configs sat on unmerged branches. The configs
+are now on main; nothing was loaded again, and `config/refresh.yaml` keeps all twelve off the
+schedule. This replaces the older notes above that call Madison MS out and Marion MS held (both
+answer without a login: `ms-duprocess.md`), and Garfield CO and Washington UT not answering.
+
+| Platform | Counties | Documents |
+|---|---|---:|
+| RecorderWorks | Stanislaus CA | 645,607 |
+| Tyler EagleWeb public login (`eagleweb_guest.py`) | Washington UT; Garfield CO | 537,423; 133,158 |
+| DuProcess | Madison MS; Marion MS | 257,747; 41,720 |
+| Tyler Self-Service | Lyon NV | 194,211 |
+| Courthouse Computer Systems (ASP) | Orange NC | 187,563 |
+| Compiled IDX | Knox OH | 103,931 |
+| NewVision BrowserView | Salem NJ | 83,487 |
+| Tyler EagleWeb | Lassen CA | 47,698 |
+| mtcounty.com | Glacier MT; Golden Valley MT | 11,617; 4,028 |
+
+Party sides, from 40 stored days of each: lenders are companies (75 to 100%) and borrowers people.
+On judgment liens, Stanislaus and Garfield name debtor and creditor; Lassen and Washington UT keep
+both sides neutral (`other`), as do Stanislaus's statutory liens and Knox's federal tax liens.
+Lyon's documents without parties are all declarations of value.
+
+Citrus FL (`fl.citrus.recorder_index`, 711,134 documents) is also stored and stays unregistered:
+`recorder-sources.md` reads its terms as barring automated processes.
