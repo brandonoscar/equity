@@ -144,6 +144,14 @@ def test_the_owners_city_line_is_not_kept_in_the_street() -> None:
     assert (alone["line1"], alone["norm_key"]) == (None, "|ELKINS|WV|26241")
 
 
+def test_the_city_line_is_read_when_the_city_columns_are_blank() -> None:
+    a = address_row(_attrs(OwnerAddress2="12 Oak St", OwnerAddress3="ELKINS WV 26241-0001"))
+    assert a is not None and a["norm_key"] == "12 OAK ST|ELKINS|WV|26241"
+    # One line that holds the street too is not taken apart.
+    b = address_row(_attrs(OwnerAddress3="12 OAK ST ELKINS WV 26241"))
+    assert b is not None and (b["line1"], b["zip5"]) == ("12 OAK ST ELKINS WV 26241", None)
+
+
 def _situs(**kw: Any) -> tuple[Any, ...] | None:
     a = situs_row(_attrs(**kw))
     return None if a is None else (a["line1"], a["city"], a["state"], a["zip5"])
@@ -157,12 +165,34 @@ def test_the_property_keeps_its_own_address() -> None:
     assert _situs(**oak) == ("14 TEST OAK ST", None, "WV", None)
     assert _situs(**oak, PhysicalDirection="N", PhysicalCity="ELKINS", PhysicalZip="26241") == (
         "14 N TEST OAK ST", "ELKINS", "WV", "26241")  # fmt: skip
-    # The 911 address fills the city and ZIP only when it names the same house number.
+    # Two different house numbers are not mixed.
     assert _situs(**oak, **SAMS) == ("14 TEST OAK ST", None, "WV", None)
-    same = {**oak, "PhysicalNumber": 120}
-    assert _situs(**same, **SAMS) == ("120 TEST OAK ST", "ELKINS", "WV", "26241")
-    assert _situs(**same, **SAMS, PhysicalCity="MILL CREEK", PhysicalZip="26280") == (
-        "120 TEST OAK ST", "MILL CREEK", "WV", "26280")  # fmt: skip
+    # The assessor's city column sometimes holds a street, the state or a dot.
+    for wrong in ("TEST DRIVE", "PENNSYLVANIA AVENUE", ".", "WV 26241"):
+        assert _situs(**oak, PhysicalCity=wrong) == ("14 TEST OAK ST", None, "WV", None)
+    assert _situs(**oak, PhysicalCity="NITRO WV") == ("14 TEST OAK ST", "NITRO", "WV", None)
+
+
+def test_the_same_house_number_takes_the_911_spelling() -> None:
+    ave = {"PhysicalNumber": 120, "PhysicalStreet": "TEST", "PhysicalSuffix": "AVE",
+           "PhysicalCity": "TEST DR"}  # fmt: skip
+    sams = {**SAMS, "SAMSAddress": "120 TEST AVE SE"}
+    assert _situs(**ave, **sams) == ("120 TEST AVE SE", "ELKINS", "WV", "26241")
+    # A unit or a half only the 911 address has is one of several: the parcel's line stays.
+    for part in ("120 TEST AVE UNIT 4", "120 1/2 TEST AVE", "120 TEST AVE APT B"):
+        assert _situs(**ave, **{**SAMS, "SAMSAddress": part}) == (
+            "120 TEST AVE", "ELKINS", "WV", "26241")  # fmt: skip
+
+
+def test_what_is_a_house_number() -> None:
+    whole = ("120 TEST RIDGE RD", "ELKINS", "WV", "26241")
+    for road in ("5 MILE RD", "15 MILE FORK RD", "22/2", "25 100 RT", "4 BOX 100 RT", "100 N",
+                 "2ND AVE", "0 TEST LN"):  # fmt: skip
+        assert _situs(PhysicalStreet=road, **SAMS) == whole
+    for house in ("33 TEST LN", "33 2ND AVE", "33 1/2 TEST LN", "33 C ST", "33A TEST LN",
+                  "1200 MILE FORK RD", "33 N TEST ST", "33 W 7TH ST", "33 G & E TEST"):  # fmt: skip
+        assert _situs(PhysicalStreet=house, **SAMS) == (
+            house.replace("/", " "), None, "WV", None)  # fmt: skip
 
 
 def test_the_911_address_is_used_when_the_assessor_has_no_house_number() -> None:
@@ -170,9 +200,6 @@ def test_the_911_address_is_used_when_the_assessor_has_no_house_number() -> None
     whole = ("120 TEST RIDGE RD", "ELKINS", "WV", "26241")
     assert _situs(**SAMS) == _situs(**road, **SAMS) == whole
     assert _situs(**road, **SAMS, PhysicalNumber=0) == whole
-    assert _situs(PhysicalStreet="5 MILE RD", **SAMS) == whole
-    # A house number the assessor typed into the street is one.
-    assert _situs(PhysicalStreet="33 TEST LN", **SAMS) == ("33 TEST LN", None, "WV", None)
     # With no house number anywhere the road is kept, and a 911 road is not put in its place.
     assert _situs(**road) == ("TEST RIDGE RD", None, "WV", None)
     assert _situs(**road, SAMSAddress="OTHER RD", SAMSZip="26241") == _situs(**road)
