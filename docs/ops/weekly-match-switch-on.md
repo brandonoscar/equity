@@ -57,7 +57,7 @@ work together.
 | Run | Finishes? | What's missing | Confirmed: main → branch | Review: main → branch | 50 new matches read by hand | Minutes |
 |---|---|---|---|---|---|---:|
 | PA | | | | | | |
-| NY, Westchester only | | | | | | |
+| NY, Westchester only | yes | NYC, the local rolls and some upstate lists were left out, so this does not show the full NY run finishes | 38,040 → 37,978 debts | 69,479 → 57,584 debts | only 16 were new, all for review; none looked wrong | 20 → 19 |
 | OH | | | | | | |
 | TX-REAL | | | | | | |
 
@@ -88,8 +88,8 @@ the largest part: 9.8 GB, downloaded once on each of eight machines. GitHub's ma
 - **Each run also stops at 150 minutes, download included.** At December's download speed NY (211), IN
   (169) and FL (141, plus 16 to match) would not finish, and nothing would be stored for them.
 - **PA and OH are the worst for download time, because of how many files they have, not their size.** Their
-  court lists are stored one small file per day and table: about 218,000 files for PA and 308,000 for OH,
-  against about 3,000 for a run like Colorado. The rehearsals measure how long that takes. Until those files
+  court lists are stored one small file per day and table: about 218,000 files for PA and 307,000 for OH,
+  against about 3,000 for a run like Colorado. OH's took 51 minutes to download in the rehearsal, on a session's machine. Until those files
   are combined, or the limit is raised, expect both to be cut off.
 - **Last three Monday tries (Dec 7, 14, 21):** 5 of 78 runs finished each time. Of the rest, nearly all
   were cut off at the four-hour limit. On Dec 21 most had finished downloading within 30 minutes and
