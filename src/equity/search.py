@@ -1055,9 +1055,9 @@ def show(con: duckdb.DuckDBPyConnection, ref: str) -> Entity | None:
         d["linked_cases"] = links.get((source_id, d["instrument_uid"]), [])
     case_refs = [f"{source_id}:{c['case_uid']}" for c in e.cases]
     docs, land = case_documents(con, case_refs), court_land_facts(con, case_refs)
-    for c, ref in zip(e.cases, case_refs, strict=True):
-        c["recorded_documents"] = docs.get(ref, [])
-        c["court_land"] = land.get(ref, [])
+    for c, case_ref in zip(e.cases, case_refs, strict=True):  # ref stays the party's
+        c["recorded_documents"] = docs.get(case_ref, [])
+        c["court_land"] = land.get(case_ref, [])
     e.businesses = _rows(con, f"""
         SELECT b.sos_id, b.name, b.org_form, b.status, r.role, r.title, {_role_to(con)}
         FROM business_roles r JOIN businesses b USING (source_id, sos_id)

@@ -796,7 +796,9 @@ kinds, doc types, judgment types, docket text, bankruptcy cases, gate blocks, de
 transfer flags, leads columns, parcel land use, owner names and types, delinquency listings,
 assessment ratios); each row names the rule that put it there and carries its refs
 (`ref` = source_id:party_id, `parcel_uid`, `instrument_uid`, `case_uid`), date, amount and
-what the record says. `--limit` applies per rule. A rule whose owner parameter is null (how
+what the record says. A court judgment shows what that party owes and, in `debt_status` and the
+detail, whether it is open, paid or vacated, as the judgment list has it (several awards in one
+case: the largest). `--limit` applies per rule. A rule whose owner parameter is null (how
 many years make a mortgage dormant; how far above the town ratio counts as over-assessed) is
 not run and is listed under `skipped` as "parameter not set". Creditor roles and government
 names are never tagged, and restricted debt kinds never come back.
