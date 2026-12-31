@@ -192,3 +192,13 @@ def test_a_slow_court_gets_past_weeks_without_a_filing(
         now += timedelta(hours=24)
     assert county.plan()[:41] == [day(n) for n in range(41)]
     assert len(county.documents()) == len(set(county.documents()))
+
+
+def test_a_court_whose_index_is_behind_is_not_due_every_day(tmp_path: Path) -> None:
+    (tmp_path / SRC).mkdir()
+    days = [{"day": day(n)} for n in range(3)]
+    record = {"mode": "extend", "left": days, "tried": days[:1], "early": days[1:]}
+    (tmp_path / SRC / "_refreshed.json").write_text(json.dumps(record))
+    assert not refresh._days_left(tmp_path / SRC)
+    (tmp_path / SRC / "_refreshed.json").write_text(json.dumps({**record, "early": days[1:2]}))
+    assert refresh._days_left(tmp_path / SRC)

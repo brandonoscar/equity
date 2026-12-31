@@ -344,10 +344,10 @@ def due(
 
 def _days_left(src: Path) -> bool:
     """Whether the last run added some new days and did not come to others. A day it asked for in
-    vain is asked for again with the next week's, not every day."""
+    vain, or that the index had not come to, is asked for with the next week's, not every day."""
     rec = json.loads((src / REFRESHED).read_text()) if (src / REFRESHED).exists() else {}
-    tried = rec.get("tried") or []
-    return rec.get("mode") == extend.MODE and any(p not in tried for p in rec.get("left") or [])
+    wait = [*(rec.get("tried") or []), *(rec.get("early") or [])]
+    return rec.get("mode") == extend.MODE and any(p not in wait for p in rec.get("left") or [])
 
 
 def _is_extending(rule: Rule, src: Path) -> bool:
