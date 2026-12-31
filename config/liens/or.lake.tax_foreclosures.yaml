@@ -1,0 +1,57 @@
+source_id: or.lake.tax_foreclosures
+state: OR
+county_fips: "41037"   # Lake County (Lakeview)
+# Lake County OR's '2026 Foreclosure List' (ORS ch. 312), printed 8/18/2026: every parcel three
+# years behind on its property tax. Tax account, owner and mailing address, tax code, map and tax
+# lot ('Property No'), each unpaid year with tax and interest to 9/15/26, and the total due.
+# 113 parcels, $143,125.65 (2026-12-28), the sum of the totals printed; the list prints no grand
+# total. One lot number is printed over two lines and is left blank.
+# amount_due is the total printed, interest included; years_owed lists the unpaid years. The
+# address is the owner's mailing address, not the property. A parcel redeemed since stays on the
+# list. The parcel key is the tax account, as in or.lake.parcels. Debt kind: tax_delinquency.
+api: pdf
+url: https://cms3.revize.com/revize/lakecounty/government/docs/2026%20FORECLOSURE%20PUBLICATION%20LIST.pdf
+header: Property No
+pdf_engine: pdfminer
+pdf_blocks:
+  start: '^\s*[0-9]{1,6}.*2025-26'   # each record's first unpaid year; one lot number wraps
+  drop: 'Foreclosure List Issued By|Property No|Interest To|^\s*Taxes\b|page [0-9]+ of'   # page headings
+  run_sep: "|"
+  line_sep: " // "
+  regions:
+    who: [60, 205]
+    code: [205, 240]
+    lot: [240, 330]
+    years: [340, 380]
+  fields:
+    account: '(?:^|\|)([0-9]{1,6})\|'
+    owner: {region: who, pattern: '^(.+?)(?: // |$)'}
+    mail_street: {region: who, pattern: '^.+? // (?:(?:(?! // ).)+ // )*((?:(?! // ).)+) // (?:(?! // ).)+ [A-Z]{2} [0-9]{5}(?:-[0-9]{4})?$'}
+    mail_city: {region: who, pattern: '(?:^| // )((?:(?! // ).)+) [A-Z]{2} [0-9]{5}(?:-[0-9]{4})?$'}
+    mail_state: {region: who, pattern: ' ([A-Z]{2}) [0-9]{5}(?:-[0-9]{4})?$'}
+    mail_zip: {region: who, pattern: ' [A-Z]{2} ([0-9]{5})(?:-[0-9]{4})?$'}
+    tax_code: {region: code, pattern: '([0-9]+)'}
+    map_lot: {region: lot, pattern: '([0-9]+[NS][0-9]+[A-Z][0-9A-Z]+)'}
+    years_owed: {region: years, pattern: '^(.+)$'}
+    amount_due: 'Total amount due\|([0-9,]+\.[0-9]{2})'
+  require: [account, owner, amount_due]
+listed_on: list_date
+list_date: "2026-08-18"
+date_field: list_date
+uid: account
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Lake County OR 2026 property tax foreclosure list (ORS ch. 312)
+amount: amount_due
+parties:
+  - role: debtor
+    name: owner
+    address: {line1: mail_street, city: mail_city, state: mail_state, zip: mail_zip}
+  - {role: creditor, const: Lake County Tax Collector, person_names: false}
+parcel: {kind: pin, field: account, county_fips: "41037"}   # the primary tax account, as or.lake.parcels
+extra_pii: [owner, mail_street, mail_city]
+terms:
+  url: https://cms3.revize.com/revize/lakecounty/government/docs/2026%20FORECLOSURE%20PUBLICATION%20LIST.pdf
+  summary: "Lake County OR's statutory tax foreclosure list, a free PDF on the county's file host; no login, CAPTCHA or fee; no terms of use or reuse limit stated in the file. The host's robots.txt does not bar the file."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free

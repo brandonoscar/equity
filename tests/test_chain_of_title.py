@@ -41,7 +41,7 @@ def _index(deeds: list[Deed], parcels: tuple[str, ...] = (PARCEL, "99001-2"),
         con.execute("INSERT INTO names (source_id, party_id, raw_name, name_key, name_flag) "
                     "VALUES (?, ?, ?, name_key(?), name_flag(?))", [SRC, pid, n, n, n])  # fmt: skip
     for uid, on, raw, grantors, grantees in deeds:
-        con.execute("INSERT INTO instruments VALUES (?, ?, 'DEED', ?, ?, NULL, 1000)",
+        con.execute("INSERT INTO instruments VALUES (?, ?, 'DEED', ?, ?, NULL, 1000, NULL)",
                     [SRC, uid, raw, on])  # fmt: skip
         con.execute("INSERT INTO instrument_parcels VALUES (?, ?, ?, 'index_parcel_id')",
                     [SRC, uid, lot])  # fmt: skip

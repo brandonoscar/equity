@@ -1,0 +1,37 @@
+{
+ "rows": [
+  {
+   "amount_due": "1,164.70",
+   "assessment_number": "018-200-008-000"
+  },
+  {
+   "amount_due": "1,022.95",
+   "assessment_number": "018-260-014-000"
+  },
+  {
+   "amount_due": "457.83",
+   "assessment_number": "021-060-002-000"
+  },
+  {
+   "amount_due": "363.47",
+   "assessment_number": "021-170-007-000"
+  },
+  {
+   "amount_due": "282.22",
+   "assessment_number": "021-311-016-000"
+  },
+  {
+   "amount_due": "900.05",
+   "assessment_number": "021-420-001-000"
+  },
+  {
+   "amount_due": "896.80",
+   "assessment_number": "022-031-012-000"
+  },
+  {
+   "amount_due": "1,073.88",
+   "assessment_number": "022-031-052-000"
+  }
+ ],
+ "url": "https://www.stpud.us/files/c5ee22644/2026.07.16+District+Board+Agenda.pdf"
+}

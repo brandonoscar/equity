@@ -1,0 +1,45 @@
+{
+ "rows": [
+  {
+   "amount_due": "82.04",
+   "file": "2026-05-13",
+   "parcel_number": "018-110-021-000"
+  },
+  {
+   "amount_due": "74.64",
+   "file": "2026-05-13",
+   "parcel_number": "018-110-028-000"
+  },
+  {
+   "amount_due": "91.12",
+   "file": "2026-05-13",
+   "parcel_number": "018-120-025-000"
+  },
+  {
+   "amount_due": "844.72",
+   "file": "2026-05-13",
+   "parcel_number": "018-120-025-000"
+  },
+  {
+   "amount_due": "844.72",
+   "file": "2026-05-13",
+   "parcel_number": "018-120-035-000"
+  },
+  {
+   "amount_due": "55.08",
+   "file": "2026-05-13",
+   "parcel_number": "018-130-010-000"
+  },
+  {
+   "amount_due": "1,899.24",
+   "file": "2026-05-13",
+   "parcel_number": "020-012-016-000"
+  },
+  {
+   "amount_due": "83.68",
+   "file": "2026-05-13",
+   "parcel_number": "020-013-058-000"
+  }
+ ],
+ "url": "https://www.nidwater.com/files/5bcc6db0d/3E-Final.pdf"
+}

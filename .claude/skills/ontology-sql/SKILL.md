@@ -23,7 +23,7 @@ source record (never merged); identity between parties comes only from evidenced
 | `parcels` | source_id, parcel_uid, parid_raw, situs_address_id, land_use_desc, zoning | parcel_uid |
 | `parcel_values` | latest per parcel: tax_year, appraised_total, assessed_value, homestead | parcel_uid |
 | `addresses` | address_id, line1, city, state, zip5, street_key | (none) |
-| `instruments` | source_id, instrument_uid, doc_type, doc_type_raw, recorded_on, amount | instrument_uid |
+| `instruments` | source_id, instrument_uid, doc_type, doc_type_raw, recorded_on, executed_on (the signing date, where the source prints one), amount | instrument_uid |
 | `instrument_parties` | instrument_uid, party_id, role (debtor, creditor, grantor, ...) | party_id |
 | `instrument_parcels` | instrument_uid, parcel_uid, method | parcel_uid |
 | `cases`, `case_parties`, `judgments` | case_uid, court_id, role, entered_on, principal | case_uid / party_id |

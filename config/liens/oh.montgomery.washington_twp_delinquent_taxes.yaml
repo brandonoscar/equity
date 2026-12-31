@@ -1,0 +1,39 @@
+source_id: oh.montgomery.washington_twp_delinquent_taxes
+state: OH
+county_fips: "39113"   # Montgomery County (Dayton); Washington Township only
+# Washington Township (Montgomery County OH) list of parcels with delinquent property taxes as of
+# August 31, 2026, the table behind the township's public delinquency map: 151 parcels still owing
+# on 2026-12-28 ($926,414.67 in all), each with the owner, mailing address and the amounts due. The
+# table's other 189 parcels owe 0.00 and are left out. The amount is the full-year amount due
+# (FULLYRAMTDUE), past due since July 17, 2026; NETDELQ is the part certified delinquent from
+# earlier bills (126 parcels, $566,251.73) and CERTDLQYR the year first certified. Ohio property
+# tax is a lien on the parcel (ORC 323.11); a senior lien, not a judgment. The rest of the county
+# is not on this list. TAXPINNO is the parcel number of oh.montgomery.parcels, with spaces.
+# Debt kind: tax_delinquency.
+api: arcgis
+layer_url: https://services3.arcgis.com/zfU4OP7x8VRbXrlu/arcgis/rest/services/Twp_Tax_Delinquencies_08_26_WFL1/FeatureServer/2
+where: "FULLYRAMTDUE > 0"
+single_partition: true
+order_by: [OBJECTID]
+select: [OBJECTID, TAXPINNO, OWNERNAME1, OWNERNAME2, PADDR1, PADDR2, PADDR3, PARCELLOCATION,
+         FULLYRAMTDUE, NETDELQ, HLF1AMTDUE, HLF2AMTDUE, CERTDLQYR, DUEDATE]
+listed_on: listed_on
+list_date: 2026-08-31
+date_field: listed_on
+uid: TAXPINNO
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Washington Township (Montgomery County OH) delinquent property tax
+amount: FULLYRAMTDUE
+parties:
+  - role: debtor
+    name: [OWNERNAME1, OWNERNAME2]
+    address: {line1: [PADDR1, PADDR2], csz: PADDR3}
+  - {role: creditor, const: Montgomery County Treasurer, person_names: false}
+parcel: {kind: pin, field: TAXPINNO, county_fips: "39113"}
+extra_pii: [PARCELLOCATION]
+terms:
+  url: https://www.arcgis.com/home/item.html?id=b96c867804754321b0edd65b22cf9a69
+  summary: "Washington Township (Montgomery County OH) GIS, public hosted feature service 'Twp Tax Delinquencies 08_26', no login, token or fee. licenseInfo and accessInformation are empty (read 2026-12-28). services3.arcgis.com/robots.txt answers HTTP 403 for every non-service path (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free

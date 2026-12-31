@@ -1,0 +1,256 @@
+{
+ "layer": "https://services9.arcgis.com/VmD080l0BEMle6aa/arcgis/rest/services/CAMA_Sales_view/FeatureServer/4",
+ "rows": [
+  {
+   "Account": "190000001",
+   "BookPage": "1246-985",
+   "FilingDate": 1591099200000,
+   "InstrumentNumber": "I-2020-006216",
+   "OBJECTID": 1,
+   "SaleDate": 1588593600000,
+   "SalePrice": 0,
+   "SellerName": "TESTOWNER 112396"
+  },
+  {
+   "Account": "190000001",
+   "BookPage": "855-125",
+   "FilingDate": 1372334400000,
+   "InstrumentNumber": "855-125",
+   "OBJECTID": 2,
+   "SaleDate": 1372248000000,
+   "SalePrice": 0,
+   "SellerName": "TESTOWNER 112396"
+  },
+  {
+   "Account": "190000001",
+   "BookPage": "837-913",
+   "FilingDate": 1363780800000,
+   "InstrumentNumber": "837-913",
+   "OBJECTID": 3,
+   "SaleDate": 1363608000000,
+   "SalePrice": 865170,
+   "SellerName": "TESTOWNER D9E2C7"
+  },
+  {
+   "Account": "190000002",
+   "BookPage": "1246-985",
+   "FilingDate": 1591099200000,
+   "InstrumentNumber": "I-2020-006216",
+   "OBJECTID": 4,
+   "SaleDate": 1588593600000,
+   "SalePrice": 0,
+   "SellerName": "TESTOWNER 112396"
+  },
+  {
+   "Account": "190000002",
+   "BookPage": "837-913",
+   "FilingDate": 1363780800000,
+   "InstrumentNumber": "837-913",
+   "OBJECTID": 5,
+   "SaleDate": 1363608000000,
+   "SalePrice": 865170,
+   "SellerName": "TESTOWNER D9E2C7"
+  },
+  {
+   "Account": "190000003",
+   "BookPage": "775-375",
+   "FilingDate": 1330257600000,
+   "InstrumentNumber": "775-375",
+   "OBJECTID": 6,
+   "SaleDate": 1330257600000,
+   "SalePrice": 3500,
+   "SellerName": "TESTOWNER 119FF5 LLC"
+  },
+  {
+   "Account": "190000003",
+   "BookPage": "958-224",
+   "FilingDate": 1421928000000,
+   "InstrumentNumber": "958-224",
+   "OBJECTID": 7,
+   "SaleDate": 1106308800000,
+   "SalePrice": 0,
+   "SellerName": "TESTOWNER F4950C"
+  },
+  {
+   "Account": "190000025",
+   "BookPage": "958-940",
+   "FilingDate": 1422446400000,
+   "InstrumentNumber": "958-940",
+   "OBJECTID": 8,
+   "SaleDate": 1422273600000,
+   "SalePrice": 40000,
+   "SellerName": "TESTOWNER 800322 LLC"
+  },
+  {
+   "Account": "190000025",
+   "BookPage": "652-258",
+   "FilingDate": 1194004800000,
+   "InstrumentNumber": "652-258",
+   "OBJECTID": 9,
+   "SaleDate": 1194004800000,
+   "SalePrice": 100000,
+   "SellerName": "TESTOWNER FAFA5A"
+  },
+  {
+   "Account": "190000026",
+   "BookPage": "565-912",
+   "FilingDate": 1111579200000,
+   "InstrumentNumber": "565-912",
+   "OBJECTID": 10,
+   "SaleDate": 1111579200000,
+   "SalePrice": 32000,
+   "SellerName": "TESTOWNER 8F781A"
+  },
+  {
+   "Account": "190000027",
+   "BookPage": "1578-501",
+   "FilingDate": 1756900800000,
+   "InstrumentNumber": "I-2025-010267",
+   "OBJECTID": 11,
+   "SaleDate": 1756814400000,
+   "SalePrice": 0,
+   "SellerName": "TESTOWNER 8C31DE"
+  },
+  {
+   "Account": "190000027",
+   "BookPage": "1434-93",
+   "FilingDate": 1683806400000,
+   "InstrumentNumber": "I-2023-005230",
+   "OBJECTID": 12,
+   "SaleDate": 1680955200000,
+   "SalePrice": 756000,
+   "SellerName": "TESTOWNER C78FE8"
+  },
+  {
+   "Account": "190000027",
+   "BookPage": "580-1836",
+   "FilingDate": 1159963200000,
+   "InstrumentNumber": "580-1836",
+   "OBJECTID": 13,
+   "SaleDate": 1159963200000,
+   "SalePrice": 55000,
+   "SellerName": "TESTOWNER C07CE2"
+  },
+  {
+   "Account": "190000027",
+   "BookPage": "472-1730",
+   "FilingDate": 1018785600000,
+   "InstrumentNumber": "472-1109",
+   "OBJECTID": 14,
+   "SaleDate": 1018785600000,
+   "SalePrice": 264000,
+   "SellerName": "TESTOWNER 29FCDC"
+  },
+  {
+   "Account": "190000028",
+   "BookPage": "1335-729",
+   "FilingDate": 1633003200000,
+   "InstrumentNumber": "I-2021-013647",
+   "OBJECTID": 15,
+   "SaleDate": 1619006400000,
+   "SalePrice": 0,
+   "SellerName": "TESTOWNER 7CD839"
+  },
+  {
+   "Account": "190000029",
+   "BookPage": "740-1962",
+   "FilingDate": 1297944000000,
+   "InstrumentNumber": "740-1962",
+   "OBJECTID": 16,
+   "SaleDate": 1297944000000,
+   "SalePrice": 0,
+   "SellerName": "TESTOWNER 417D2D"
+  },
+  {
+   "Account": "190000032",
+   "BookPage": "805-820",
+   "FilingDate": 1346155200000,
+   "InstrumentNumber": "805-820",
+   "OBJECTID": 17,
+   "SaleDate": 1346155200000,
+   "SalePrice": 96000,
+   "SellerName": "TESTOWNER A99502"
+  },
+  {
+   "Account": "190000032",
+   "BookPage": "555-858",
+   "FilingDate": 1104494400000,
+   "InstrumentNumber": "555-858/9",
+   "OBJECTID": 18,
+   "SaleDate": 1104494400000,
+   "SalePrice": 7500,
+   "SellerName": "TESTOWNER 41CCE4"
+  },
+  {
+   "Account": "190000032",
+   "BookPage": "505-1760",
+   "FilingDate": 1054900800000,
+   "InstrumentNumber": "505-1760",
+   "OBJECTID": 19,
+   "SaleDate": 1054900800000,
+   "SalePrice": 187500,
+   "SellerName": "TESTOWNER ADA010"
+  },
+  {
+   "Account": "190000034",
+   "BookPage": "1489-315",
+   "FilingDate": 1714132800000,
+   "InstrumentNumber": "I-2024-004786",
+   "OBJECTID": 20,
+   "SaleDate": 1713873600000,
+   "SalePrice": 230000,
+   "SellerName": "TESTOWNER DE0894 LLC"
+  },
+  {
+   "Account": "190000035",
+   "BookPage": "740-1962",
+   "FilingDate": 1297944000000,
+   "InstrumentNumber": "740-1962",
+   "OBJECTID": 21,
+   "SaleDate": 1297944000000,
+   "SalePrice": 0,
+   "SellerName": "TESTOWNER A66F25"
+  },
+  {
+   "Account": "190000040",
+   "BookPage": "1489-339",
+   "FilingDate": 1714132800000,
+   "InstrumentNumber": "I-2024-004790",
+   "OBJECTID": 22,
+   "SaleDate": 1713873600000,
+   "SalePrice": 250000,
+   "SellerName": "TESTOWNER 8FF418"
+  },
+  {
+   "Account": "190000040",
+   "BookPage": "522-1093",
+   "FilingDate": 1070539200000,
+   "InstrumentNumber": "522-1093",
+   "OBJECTID": 23,
+   "SaleDate": 1070539200000,
+   "SalePrice": 24000,
+   "SellerName": "TESTOWNER 3EDB76"
+  },
+  {
+   "Account": "190000041",
+   "BookPage": "1489-357",
+   "FilingDate": 1714132800000,
+   "InstrumentNumber": "I-2024-004792",
+   "OBJECTID": 24,
+   "SaleDate": 1713528000000,
+   "SalePrice": 67000,
+   "SellerName": "TESTOWNER BCD569"
+  },
+  {
+   "Account": "190000041",
+   "BookPage": "505-1760",
+   "FilingDate": 1054900800000,
+   "InstrumentNumber": "505-1760",
+   "OBJECTID": 25,
+   "SaleDate": 1054900800000,
+   "SalePrice": 187500,
+   "SellerName": "TESTOWNER ADA010"
+  }
+ ],
+ "where": "OBJECTID >= 1 AND OBJECTID < 10001"
+}
