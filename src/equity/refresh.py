@@ -201,7 +201,8 @@ def failed_try(src: Path) -> dict[str, Any] | None:
 
 
 def record_failure(
-    src: Path, now: datetime, reason: str, detail: str, tried: list[dict[str, str]] | None = None
+    src: Path, now: datetime, reason: str, detail: str,
+    tried: list[dict[str, str]] | None = None, room: int | None = None,
 ) -> dict[str, Any]:  # fmt: skip
     """Count a refresh that was not accepted. `since` is when this same reason was first seen
     in a row and `same` how often; `tries` counts every failure since the last good build."""
@@ -211,8 +212,11 @@ def record_failure(
     rec = {"at": at, "reason": reason, "detail": detail, "tries": old.get("tries", 0) + 1,
            "since": old["since"] if again else at,
            "same": old["same"] + 1 if again else 1}  # fmt: skip
-    if tried:  # days asked for in vain: equity.extend asks for the others first
+    # For equity.extend: days asked for in vain, and how many days to ask for at most.
+    if tried := old.get("tried") if tried is None else tried:
         rec["tried"] = tried
+    if room:
+        rec["room"] = room
     write_whole(src / FAILED, json.dumps(rec, sort_keys=True))
     return rec
 
@@ -494,11 +498,15 @@ def finish(source_id: str, lake: Path, now: datetime, rule: Rule) -> dict[str, A
     ):
         if settled.refused is not None:
             if settled.began:  # else it had no turn, and has the first one in the next run
-                record_failure(src, now, *settled.refused, tried=settled.tried)
+                record_failure(src, now, *settled.refused, settled.tried, settled.room)
             (src / BEFORE).unlink(missing_ok=True)  # the source is as it was: nothing to compare
             return None
         reread = extend.compare(src, extend.reread_folder(lake, source_id),
                                 now.astimezone(UTC).strftime("%Y-%m-%dT%H%M%SZ"))  # fmt: skip
+    idle = extend.nothing_new(lake, source_id)
+    if (rule.mode == extend.MODE and settled is None and counts_path.exists()
+            and not (src / UNACCEPTED).exists() and not idle.exists()):  # fmt: skip
+        return None  # `finish` run a second time: what it found the first time stands
     if not counts_path.exists():
         if (src / UNACCEPTED).exists():
             done = len(list((src / "_parts").glob("*.json")))
@@ -574,6 +582,7 @@ def finish(source_id: str, lake: Path, now: datetime, rule: Rule) -> dict[str, A
     (src / REFRESHED).write_text(json.dumps(record, indent=1, sort_keys=True))
     for name in (BEFORE, FAILED, UNACCEPTED):
         (src / name).unlink(missing_ok=True)
+    idle.unlink(missing_ok=True)
     return record
 
 
