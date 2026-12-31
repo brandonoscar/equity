@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import contextlib
 import json
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -22,7 +22,7 @@ from .test_lake_sync import make_store
 WEEKLY = refresh.Rule(("*",), (), timedelta(days=7), "rebuild")
 SLOW = ("pa.bradford", "pa.butler", "pa.cumberland", "pa.dauphin", "pa.greene", "pa.lancaster",
         "pa.york", "oh.allen", "oh.auglaize", "oh.crawford", "oh.meigs", "oh.washington",
-        "tx.williamson")  # fmt: skip
+        "tx.williamson", "tx.harris.jp")  # fmt: skip
 
 
 class TimeIsUp(BaseException):
@@ -121,6 +121,19 @@ def test_no_list_of_ten_years_of_days_is_rebuilt_on_a_schedule() -> None:
     for sid in slow:
         assert refresh.rule_for(sid, rules) is None
         assert (r := refresh.rule_for(sid, trial)) is not None and r.mode == extend.MODE
+
+
+def test_half_months_newest_first_gain_the_rest_of_the_open_one() -> None:
+    """tx.harris.jp.civil_judgments: halves of each month, the newest cut short by the day it was
+    read, so its bounds differ from today's plan."""
+    half = [("2025-12-05", "2025-12-08"), ("2025-12-01", "2025-12-04"),
+            ("2025-11-16", "2025-11-30"), ("2025-11-01", "2025-11-15")]  # fmt: skip
+    today = [("2025-12-16", "2025-12-30"), ("2025-12-01", "2025-12-15"), *half[2:]]
+    old, fresh = ([{"from": a, "to": b} for a, b in plan] for plan in (half, today))
+    added = extend.extension(old, fresh, date(2025, 12, 31))
+    assert not added.refused
+    assert added.new == [{"from": "2025-12-09", "to": "2025-12-15"},
+                         {"from": "2025-12-16", "to": "2025-12-30"}]  # fmt: skip
 
 
 def test_sources_that_gain_days_do_not_take_the_places_of_the_lists(

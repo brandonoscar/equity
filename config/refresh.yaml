@@ -1347,6 +1347,8 @@ rules:
               oh.allen.judgment_liens, oh.auglaize.judgment_liens, oh.crawford.judgment_liens,
               oh.meigs.judgment_liens, oh.washington.judgment_liens,
               tx.williamson.jp_civil_judgments,
+              # 242 half months at about a minute each: 4 hours, and a run has 75 minutes.
+              tx.harris.jp.civil_judgments,
               "ca.san_diego.*"]   # San Diego: no refreshes until the owner decides
     every_hours: 168
     mode: rebuild
