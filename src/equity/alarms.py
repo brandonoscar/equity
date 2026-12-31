@@ -63,6 +63,7 @@ QUIET = frozenset({"old_down", "not_checked"})  # listed, but never commented on
 # What an error text means. The first match wins; the text itself is never shown.
 CAUSES = (
     ("site asks for a CAPTCHA", re.compile(r"captcha|bot challenge", re.I)),
+    ("robots.txt could not be read", re.compile(r"robots\.txt could not be read")),
     ("robots.txt does not allow it", re.compile(r"robots", re.I)),
     ("file must be downloaded by hand", re.compile(r"data/manual|FileNotFound|nothing delivered")),
     ("held for the owner's ruling", re.compile(r"^held")),
