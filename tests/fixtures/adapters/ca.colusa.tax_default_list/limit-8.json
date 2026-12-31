@@ -1,0 +1,72 @@
+{
+ "rows": [
+  {
+   "amount": "1,552.31",
+   "apn": "005-400-044-000",
+   "assessee": "TESTOWNER D5CF70",
+   "default_number": "DEF240000563",
+   "item": "1",
+   "listing_url": "https://www.countyofcolusaca.gov/DocumentCenter/View/19496/2025-2-year-Publish"
+  },
+  {
+   "amount": "129.63",
+   "apn": "030-250-030-000",
+   "assessee": "TESTOWNER D234FB",
+   "default_number": "DEF240000421",
+   "item": "2",
+   "listing_url": "https://www.countyofcolusaca.gov/DocumentCenter/View/19496/2025-2-year-Publish"
+  },
+  {
+   "amount": "479.24",
+   "apn": "020-094-001-000",
+   "assessee": "TESTOWNER DD9526",
+   "default_number": "DEF240000315",
+   "item": "3",
+   "listing_url": "https://www.countyofcolusaca.gov/DocumentCenter/View/19496/2025-2-year-Publish"
+  },
+  {
+   "amount": "9,055.69",
+   "apn": "020-093-002-000",
+   "assessee": "TESTOWNER 1401FE",
+   "default_number": "DEF240000314",
+   "item": "4",
+   "listing_url": "https://www.countyofcolusaca.gov/DocumentCenter/View/19496/2025-2-year-Publish"
+  },
+  {
+   "amount": "26,822.73",
+   "apn": "021-240-018-000",
+   "assessee": "TESTOWNER 4CD583",
+   "default_number": "DEF240000572",
+   "item": "5",
+   "listing_url": "https://www.countyofcolusaca.gov/DocumentCenter/View/19496/2025-2-year-Publish"
+  },
+  {
+   "amount": "9,306.04",
+   "apn": "022-100-001-000",
+   "assessee": "TESTOWNER 4CD583",
+   "default_number": "DEF240000569",
+   "item": "6",
+   "listing_url": "https://www.countyofcolusaca.gov/DocumentCenter/View/19496/2025-2-year-Publish"
+  },
+  {
+   "amount": "5,713.14",
+   "apn": "002-230-008-000",
+   "assessee": "TESTOWNER 4B3B01",
+   "default_number": "DEF240000036",
+   "item": "7",
+   "listing_url": "https://www.countyofcolusaca.gov/DocumentCenter/View/19496/2025-2-year-Publish"
+  },
+  {
+   "amount": "1,396.04",
+   "apn": "005-122-004-000",
+   "assessee": "TESTOWNER 63D671",
+   "default_number": "DEF240000057",
+   "item": "8",
+   "listing_url": "https://www.countyofcolusaca.gov/DocumentCenter/View/19496/2025-2-year-Publish"
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://www.countyofcolusaca.gov/DocumentCenter/View/19496/2025-2-year-Publish"
+ ]
+}

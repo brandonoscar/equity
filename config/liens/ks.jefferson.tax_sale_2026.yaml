@@ -1,0 +1,35 @@
+source_id: ks.jefferson.tax_sale_2026
+state: KS
+county_fips: "20087"   # Jefferson County (Oskaloosa)
+# Jefferson County KS 2026 delinquent tax foreclosure sale, as the county GIS office mapped it: 69
+# parcels on 2026-12-28 (a 70th row has no parcel id or owner and is left out), each with the
+# owner, the mailing address, the property address,
+# the years of tax due (through 2024) and the county appraiser's value. NO amounts are published.
+# The row date is 2026-06-01, the day the county published the map; the layer does not say which
+# parcels were redeemed or sold since. Kansas property tax is a first lien on the land (K.S.A.
+# 79-1804) and the sale is a court foreclosure (79-2801). PartyName is the appraiser's owner; the
+# tax roll's name (FIRST_NAME, LAST_NAME) stays in the record and differs on some. Debt kind:
+# tax_delinquency.
+api: arcgis
+layer_url: https://www.jfksgis.us/server/rest/services/PlanningZoning/TaxSale2026/MapServer/0
+single_partition: true
+order_by: [OBJECTID]
+select: [OBJECTID, KSPID, QuickRefID, PropertyAddress, PartyName, PartyAddress, FinalTotal,
+         FIRST_NAME, LAST_NAME, Years_Due]
+listed_on: listed_on
+list_date: 2026-06-01
+date_field: listed_on
+uid: KSPID
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Jefferson County KS 2026 tax foreclosure sale parcel
+parties:
+  - {role: debtor, name: PartyName}
+  - {role: creditor, const: Jefferson County Treasurer, person_names: false}
+parcel: {kind: pin, field: KSPID, county_fips: "20087"}
+extra_pii: [PropertyAddress, PartyAddress, FIRST_NAME, LAST_NAME]
+terms:
+  url: https://www.arcgis.com/home/item.html?id=623910f3834a466bad45fa18511644ef
+  summary: "Jefferson County KS GIS (item owner jfcogis), the county's public ArcGIS server, no login, token or fee. The map's licenseInfo, accessInformation and description are empty (read 2026-12-28). www.jfksgis.us robots.txt read through the project client on 2026-12-28: the service path is allowed."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free
