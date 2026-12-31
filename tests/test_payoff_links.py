@@ -172,6 +172,33 @@ def test_a_doubtful_payoff_never_helps_close_a_loan(con: duckdb.DuckDBPyConnecti
     assert closed(con) == set()
 
 
+def test_a_payoff_too_soon_closes_no_other_loan_even_with_the_purchase_on_record(
+    con: duckdb.DuckDBPyConnection,
+) -> None:
+    """The shared rule trusts an early payoff when the deed is loaded; it must not push here."""
+    deed = {"grantor": "TESTSELLER GAMMA", "grantee": OWNER}
+    # one good payoff, two loans
+    add(con, "d1", "DEED", "2018-01-02", deed, raw="DEED")
+    loan(con, "m1", "2018-01-02")
+    loan(con, "m2", "2018-01-02")
+    payoff(con, "r1", "2018-03-05")
+    payoff(con, "r2", "2023-01-02")
+    # the early payoff would take the second loan and leave the later one the first
+    two = "42999-2"
+    add(con, "d3", "DEED", "2018-01-02", deed, lot=two, raw="DEED")
+    loan(con, "m3", "2018-01-02", lot=two)
+    loan(con, "m4", "2020-01-02", lot=two)
+    con.execute("INSERT INTO names (source_id, party_id, raw_name, name_key) "
+                "VALUES (?, 'm4-second', 'TESTCU ZETA', name_key('TESTCU ZETA'))",
+                [SID])  # fmt: skip
+    con.execute("INSERT INTO instrument_parties VALUES (?, 'm4', 'm4-second', 'lender')", [SID])
+    payoff(con, "r3", "2020-03-12", lender="TESTCU ZETA", lot=two)
+    payoff(con, "r4", "2023-01-02", lot=two)
+    assert {k: v[0] for k, v in links(con).items()} == dict.fromkeys(
+        ("m1", "m2", "m3", "m4"), "one_of_n")  # fmt: skip
+    assert closed(con) == set()
+
+
 def test_a_payoff_is_not_named_when_a_doubtful_one_could_be_it(
     con: duckdb.DuckDBPyConnection,
 ) -> None:
@@ -271,6 +298,36 @@ def test_readers_show_the_reason_and_the_date(con: duckdb.DuckDBPyConnection) ->
     row = con.execute("SELECT mortgages, open_mortgages, open_mortgages_maybe_paid "
                       "FROM v_parcel_equity WHERE parcel_uid = ?", [LOT]).fetchone()  # fmt: skip
     assert row == (2, 1, 1)
+
+
+def test_one_of_several_payoffs_has_its_dates_in_the_readers(
+    con: duckdb.DuckDBPyConnection,
+) -> None:
+    loan(con, "m1", "2018-01-02")
+    payoff(con, "r1", "2020-01-02")
+    payoff(con, "r2", "2021-01-02")
+    links(con)
+
+    def at(on: date) -> tuple[bool, str]:
+        (m1,) = priority_stack(con, LOT, as_of=on)["encumbrances"]
+        return m1["released"], _release(m1, {"as_of": on.isoformat()})
+
+    assert at(date(2019, 6, 1)) == (False, "recorded 2021-01-02, after 2019-06-01")
+    assert at(date(2020, 6, 1)) == (False, "recorded 2021-01-02, after 2020-06-01")
+    assert at(date(2021, 6, 1)) == (True, "recorded by 2021-01-02")
+
+
+def test_unnamed_payoffs_do_not_close_a_correction_recorded_after_them(
+    con: duckdb.DuckDBPyConnection,
+) -> None:
+    loan(con, "m1", "2018-01-02")
+    loan(con, "m2", "2018-01-02")
+    payoff(con, "r1", "2020-01-02")
+    payoff(con, "r2", "2020-01-02")
+    loan(con, "m3", "2021-01-02", raw="CORR MTG")
+    assert set(links(con)) == {"m1", "m2"}
+    docs = {d["instrument_uid"]: d["released"] for d in priority_stack(con, LOT)["encumbrances"]}
+    assert docs == {"m1": True, "m2": True, "m3": False}
 
 
 def test_a_partial_release_does_not_close_a_loan_in_the_stack(

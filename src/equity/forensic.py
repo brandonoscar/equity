@@ -419,6 +419,10 @@ def _stored_payoffs(
         if r is None:
             continue
         status = "released_parties" if r["status"] == "paid" else r["status"]
+        if as_of is not None and r["status"] == "paid":
+            # its row in instrument_refs names no payoff when several fit, which reads undated
+            d["release_without_date"] = False
+            d["release_recorded_on"] = d.get("release_recorded_on") or r["last_on"]
         if as_of is not None and (r["first_on"] is None or r["first_on"] > as_of):
             continue
         if as_of is not None and status == "released_parties" and r["last_on"] > as_of:
@@ -1061,6 +1065,10 @@ def _debts(con: duckdb.DuckDBPyConnection, docs: list[dict[str, Any]], parcel: s
         elif kind == "debt":
             kind = str(d["doc_type"]).lower()  # a tax lien is only ever another tax lien
         on = paid.get(key, [])
+        link = d.get("release_link") or {}
+        if link.get("status") == "released_parties" and link.get("last_on"):
+            # tied by payoff_links: paid by then, even when which of several payoffs is unknown
+            on = [x for x in on if x] + [link["last_on"]]
         return same_debt.Paper(
             uid=":".join(key), kind=kind, on=d["recorded_on"],
             amount=None if d["amount"] is None else float(d["amount"]), raw=d["doc_type_raw"],

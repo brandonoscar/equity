@@ -109,11 +109,17 @@ def solve(con: duckdb.DuckDBPyConnection, spec: Mapping[str, Any]) -> dict[str, 
     for sql in INPUTS_SQL.split(";\n"):
         con.execute(sql, {"payoff": list(spec["payoff"])} if "$payoff" in sql else None)
     release_links.link(con)
-    # what every reading would need if each doubtful pair were a good one: all of them, to name a
+    # the pairing again with every too soon payoff a doubt, whatever the purchase deeds say, so it
+    # neither closes its loan nor pushes another payoff onto a second one (pay_sure); and what
+    # every reading would need if each doubtful pair were a good one: all of them, to name a
     # payoff (pay_named), and all but the too soon ones, for likely_paid (pay_likely)
     soon = "(release_uid, mortgage_uid) IN (SELECT (release_uid, mortgage_uid) FROM rl_soon)"
-    for table, which in (("pay_named", "true"), ("pay_likely", f"tie <= 3 OR NOT {soon}")):
-        pairs = con.execute(f"""SELECT release_uid, mortgage_uid, 1 FROM rl_pair
+    for table, tie, which in (
+        ("pay_sure", f"CASE WHEN {soon} THEN greatest(tie, 4) ELSE tie END", "true"),
+        ("pay_named", "1", "true"),
+        ("pay_likely", "1", f"NOT {soon}"),
+    ):
+        pairs = con.execute(f"""SELECT release_uid, mortgage_uid, {tie} FROM rl_pair
             WHERE {which} ORDER BY ALL""").fetchall()  # noqa: S608
         need = [(r[0], r[2]) for r in release_links.resolve(pairs) if r[1] == "released_parties"]
         con.execute(f"CREATE OR REPLACE TEMP TABLE {table} (uid VARCHAR, release_uid VARCHAR)")
@@ -129,30 +135,24 @@ def solve(con: duckdb.DuckDBPyConnection, spec: Mapping[str, Any]) -> dict[str, 
             LEFT JOIN rl_soon s
               ON s.release_uid = p.release_uid AND s.mortgage_uid = p.mortgage_uid
             GROUP BY 1
-        ), aged AS (  -- the day of the payoff, or the last day it can be
-            SELECT l.mortgage_uid, coalesce(r.recorded_on, pair.last_on) - m.recorded_on < $soon
-                                   AS early
-            FROM rl_link l JOIN pair USING (mortgage_uid) JOIN pl_doc m ON m.uid = l.mortgage_uid
-            LEFT JOIN pl_doc r ON r.uid = l.release_uid
         ), said AS (
             SELECT l.mortgage_uid, l.basis, l.candidates, l.releases, pair.first_on, pair.last_on,
-                   CASE WHEN l.status = 'released_parties' AND NOT aged.early THEN 'paid'
-                        WHEN l.status = 'released_parties' OR pair.soon THEN 'recent_loan'
-                        WHEN y.uid IS NOT NULL THEN 'likely_paid'
+                   CASE WHEN l.status = 'released_parties' AND y.uid IS NOT NULL THEN 'paid'
+                        WHEN pair.soon THEN 'recent_loan'
+                        WHEN k.uid IS NOT NULL THEN 'likely_paid'
                         ELSE 'one_of_n' END AS status,
-                   CASE WHEN l.status = 'released_parties'
-                             THEN CASE WHEN NOT aged.early AND a.release_uid = l.release_uid
-                                  THEN a.release_uid END
-                        WHEN NOT pair.soon THEN y.release_uid END AS release_uid
-            FROM rl_link l JOIN pair USING (mortgage_uid) JOIN aged USING (mortgage_uid)
-            LEFT JOIN pay_likely y ON y.uid = l.mortgage_uid
+                   CASE WHEN l.status = 'released_parties' AND y.uid IS NOT NULL
+                             THEN CASE WHEN a.release_uid = y.release_uid THEN a.release_uid END
+                        WHEN NOT pair.soon THEN k.release_uid END AS release_uid
+            FROM rl_link l JOIN pair USING (mortgage_uid)
+            LEFT JOIN pay_sure y ON y.uid = l.mortgage_uid
+            LEFT JOIN pay_likely k ON k.uid = l.mortgage_uid
             LEFT JOIN pay_named a ON a.uid = l.mortgage_uid
         )
         SELECT s.mortgage_uid, s.status, s.release_uid, s.basis, s.candidates, s.releases,
                coalesce(d.recorded_on, s.first_on) AS first_on,
                coalesce(d.recorded_on, s.last_on) AS last_on
-        FROM said s LEFT JOIN pl_doc d ON d.uid = s.release_uid ORDER BY s.mortgage_uid""",
-        {"soon": release_links.SOON_DAYS},
+        FROM said s LEFT JOIN pl_doc d ON d.uid = s.release_uid ORDER BY s.mortgage_uid"""
     )
     counts = dict(con.execute("SELECT status, count(*) FROM pay_link GROUP BY 1").fetchall())
     return {s: int(counts.get(s, 0)) for s in STATUSES}

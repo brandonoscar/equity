@@ -18,8 +18,8 @@ one loan, and a loan is closed only when every reading needs it paid. On top of 
   part of the land: 63% are recorded within 30 days of a deed by the same borrower somewhere in the
   county, against 23% of satisfactions. `REL` and `TERM` are not mortgage payoffs.
 - An assignment that names no loan counts when its assignor holds a loan on that parcel.
-- A payoff under 90 days after a loan never closes it. `release_links` allows one when the
-  borrower's purchase is on record; in Butler that was right 121 times in 164.
+- A payoff under 90 days after a loan never closes it, nor helps close another. `release_links`
+  allows one when the borrower's purchase is on record; in Butler that was right 121 times in 164.
 - The payoff is named only when no other, even a doubtful one, could be it.
 
 | Status | Meaning | Counted open? |
@@ -36,17 +36,17 @@ A mortgage with no row has no payoff that could be its own in the loaded records
 | | Mortgages |
 |---|---:|
 | All | 97,839 |
-| `paid` | 30,550 |
-| **Still counted open** | **67,289** |
+| `paid` | 30,500 |
+| **Still counted open** | **67,339** |
 | of those: no payoff found | 56,049 |
-| `recent_loan` | 5,395 |
-| `likely_paid` | 2,926 |
-| `one_of_n` | 2,919 |
+| `recent_loan` | 5,383 |
+| `likely_paid` | 3,007 |
+| `one_of_n` | 2,900 |
 
 There are 99,506 papers with a payoff code. The records start on 2016-12-12, so a large share pay
 older loans that are not loaded. **An open mortgage here means "no payoff could be tied to it",
-not "unpaid".** `basis` for the paid ones: lender 16,908, MERS 12,349, assignee 776, purchase 517.
-For 6,970 which payoff paid it is unknown: `first_on` and `last_on` bound the day.
+not "unpaid".** `basis` for the paid ones: lender 16,878, MERS 12,331, assignee 774, purchase 517.
+For 6,950 which payoff paid it is unknown: `first_on` and `last_on` bound the day.
 
 ## How often it is right
 
@@ -56,18 +56,18 @@ satisfaction cites that loan. As in Dauphin, one name per side was kept.
 
 | Status | Loans | Right |
 |---|---:|---:|
-| `paid` | 13,480 | 13,308 (98.7%) |
-| `likely_paid` | 4,140 | 3,922 (94.7%) |
-| `recent_loan` | 2,173 | 635 (29.2%) |
-| `one_of_n` | 2,106 | 1,489 (70.7%) |
+| `paid` | 13,466 | 13,295 (98.7%) |
+| `likely_paid` | 4,160 | 3,941 (94.7%) |
+| `recent_loan` | 2,171 | 633 (29.2%) |
+| `one_of_n` | 2,102 | 1,485 (70.6%) |
 
-The payoff named is the one that cites the loan in 98.5% of 11,677. The 90-day rule was checked on
+The payoff named is the one that cites the loan in 98.5% of 11,672. The 90-day rule was checked on
 this same data, not on a county held back.
 
 Butler never prints MERS, and Dauphin does on most loans, so the 98.7% does not carry over as it
 is. Two stand-ins, again on Butler: with half the lenders reprinted as MERS, `paid` is right 98.4%
 (MERS ties alone 98.0%); with every lender reprinted as MERS, 96.4%. Dauphin's own rate has not
-been measured directly. At 96% to 98.5%, 460 to 1,220 of the 30,550 would be closed in error.
+been measured directly. At 96% to 98.5%, 460 to 1,220 of the 30,500 would be closed in error.
 
 ### Hand check in Dauphin
 
