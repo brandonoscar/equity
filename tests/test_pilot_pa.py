@@ -170,3 +170,48 @@ def test_butler_tax_and_statutory_liens_kept_apart_from_money(
         ).fetchall()
     }
     assert got == {"j1"}  # only the confession is a genuine civil money judgment
+
+
+def test_butler_recorder_parcel_parsed_from_legal_text() -> None:
+    """Butler's deeds print 'Parcel: <number>' in legal text; the roll UID is that value plus
+    -0000, first group padded to three digits (PR #458 line 5)."""
+    c = duckdb.connect()
+    rows = c.execute(
+        r"""
+        WITH d(legal) AS (VALUES
+            ('Municipality: SYNTH TWP Parcel: 10-0X00-00X'),      -- two-digit first group
+            ('Municipality: SYNTH BORO Parcel: 400-S0-X00 Acre: 0.287'))
+        SELECT
+          '42019-' || lpad(split_part(praw,'-',1),3,'0') || '-' ||
+          split_part(praw,'-',2) || '-' || split_part(praw,'-',3) || '-0000'
+        FROM (SELECT regexp_extract(legal,
+                'Parcel:\s*([0-9A-Za-z]+-[0-9A-Za-z]+-[0-9A-Za-z]+)', 1) AS praw FROM d)
+        """
+    ).fetchall()
+    assert [r[0] for r in rows] == ["42019-010-0X00-00X-0000", "42019-400-S0-X00-0000"]
+
+
+def test_butler_later_deed_out_drops_parcel_space_insensitive(
+    con: duckdb.DuckDBPyConnection,
+) -> None:
+    """A lead parcel is dropped when a recorder deed conveys it to a *different* company after the
+    owner-list date; a spacing variant ('S Y N' vs 'SYN') is not a different company."""
+    con.execute(
+        """CREATE TABLE owner_list(parcel_uid VARCHAR, owner VARCHAR);
+           INSERT INTO owner_list VALUES
+             ('P1','SYNCO PROPERTIES'),('P2','SYNTWO LLC'),('P3','SYNTHREE LLC');
+           CREATE TABLE deed_grantee(parcel_uid VARCHAR, org_name_norm VARCHAR, recorded_on DATE);
+           INSERT INTO deed_grantee VALUES
+             ('P1','SYN CO PROPERTIES',DATE '2018-10-11'),   -- same co, spacing variant, pre-list
+             ('P3','SYNOTHER PARTNERS',DATE '2023-11-03')"""  # later deed out, post-list
+    )
+    kept = {
+        r[0]
+        for r in con.execute(
+            """SELECT o.parcel_uid FROM owner_list o
+           WHERE NOT EXISTS (SELECT 1 FROM deed_grantee d WHERE d.parcel_uid=o.parcel_uid
+             AND replace(d.org_name_norm,' ','') <> replace(o.owner,' ','')
+             AND d.recorded_on > DATE '2023-04-10')"""
+        ).fetchall()
+    }
+    assert kept == {"P1", "P2"}  # P3 sold after the list; P1's deed is the same company

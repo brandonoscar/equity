@@ -92,11 +92,15 @@ Butler differs from Dauphin, and the build handles each difference:
 - Butler types **tax, mechanics and municipal liens as `money`** (not `other`). They are separated
   by case type (`Commonwealth/Federal Tax Lien`, `Mechanics/Municipal Lien Claim`) and kept apart
   from the genuine civil money count.
-- The recorder index publishes **no parcel links** (`instrument_ref` is document-to-document only).
-  So owner identity is the county **owner-of-record list** (`owner_snapshot`, as of **2023-04-10**),
-  corroborated by a recorded sale deed on the parcel (`pa.butler.last_sale`). Parcels in
-  **`pa.butler.sheriff_sales`** are dropped; the 15 parcels with a sale recorded after the list date
-  are dropped (a possible later deed out the April-2023 list cannot show). Value is the `assessed_value`
+- The recorder index has no materialized parcel links (`instrument_ref` is document-to-document only),
+  **but each deed prints the roll's parcel number in its legal text** (`Parcel: 010-4F35-20V`), which
+  nothing read before (PR #458, line 5). The build parses it and forms the roll UID as that value plus
+  `-0000`, first group padded to three digits — a **93.1% join** to real parcels (91.7% of deeds),
+  computed at query time (stored rows unchanged). So owner identity is the county **owner-of-record list**
+  (`owner_snapshot`, as of **2023-04-10**), corroborated by a recorded sale deed (`pa.butler.last_sale`)
+  and by the recorder's own deeds. Parcels in **`pa.butler.sheriff_sales`** are dropped; a parcel with a
+  **later recorder deed to a different company after the list date is dropped** (sold since — the name
+  match ignores spacing, so `A B C` and `ABC` count as one company). Value is the `assessed_value`
   column (Butler's `appraised_land`/`bldg` are null) — assessed, not market.
 
 Step counts — **genuine company money judgments ≥ $30,000, excluding tax/liens**, by judgment and case:
@@ -109,15 +113,20 @@ Step counts — **genuine company money judgments ≥ $30,000, excluding tax/lie
 
 Tax/mechanics/municipal liens kept apart (≥ $30k): 191 judgments / 175 cases / 140 companies.
 
-Confirmed company-owned parcels: **8,941** across 3,122 companies. Companies that are both a ≥ $30k
-genuine-money debtor and a confirmed owner: **16 leads** (`data/derived/pilots/butler/leads.jsonl`,
-each fact cited by `judgment_uid`, `case_type`, `parcel_uid`, last-sale date, `source_id`).
+Confirmed company-owned parcels: **8,407** across 2,956 companies (534 dropped as sold after the list,
+caught by a later recorder deed the owner list could not show). Companies that are both a ≥ $30k
+genuine-money debtor and a confirmed owner: **13 leads** (`data/derived/pilots/butler/leads.jsonl`,
+each fact cited by `judgment_uid`, `case_type`, `parcel_uid`, last-sale date, `source_id`). The
+owner-list-only tie gave 16; the recorder papers removed 3 whose single lead parcel had been sold to
+another company in 2023–2026, and trimmed parcels off two more.
 
 ### Second check by hand (Butler)
 
 - **50 parcel ties** (last-sale deed → parcel): **50 of 50 right** — each resolves to a real
-  owner-list parcel (8,953 of 8,953 overall).
-- **Ownership ties**: the 16 leads own **38 parcels** in all; **38 of 38 right** (owner-of-record is
-  the company, a recorded sale deed ties the parcel, not a sheriff sale, not sold after the list).
+  owner-list parcel (8,419 of 8,419 overall).
+- **Recorder-paper tie** on the 13 leads' **30 parcels**: 7 are independently confirmed by a recorder
+  deed naming the company as grantee (6 where it is the latest deed on record); the other 23 have no
+  recorder-deed coverage and rest on the owner list + last_sale, none with a later deed out.
+  Per-parcel status in `recorder_paper_ties.csv`.
 - Lead names were read across the judgment and owner sides: all are the same real company
   (consistent LLC/LP/INC forms, e.g. a limited partnership on both sides), no collisions.
