@@ -23,10 +23,11 @@ columns:
   - {header: Documents pulled, field: documents_pulled}
   - {header: Index and document disagree}
   - {header: Disagreement details}
-  # Case and court
+  # Case and court. Read from the judgment's own stored rows (equity.intake_court); a recorded
+  # lien has them only when a loaded judgment names it.
   - {header: State, field: state}
-  - {header: County}
-  - {header: Court name}
+  - {header: County, field: county}
+  - {header: Court name, field: court_name}
   - header: Court level
     field: court_level
     # judgment_detail.court_level. "county" and "district" courts are general trial courts in
@@ -38,7 +39,7 @@ columns:
       municipal: State limited court (county, district, municipal)
       justice: State limited court (county, district, municipal)
       small_claims: Small claims
-  - {header: Case number}
+  - {header: Case number, field: case_number}
   - {header: Case type, field: case_type}
   - {header: Case filing date, field: case_filed_on}
   - {header: Judgment entry date, field: entry_date}
@@ -102,25 +103,25 @@ columns:
   - {header: Debtor entity type}
   - {header: Debtor entity state and status}
   - {header: Debtor principals and registered agent}
-  - {header: Debtor address on judgment}
+  - {header: Debtor address on judgment, field: debtor_address}
   - {header: Debtor other known addresses}
   - {header: Matching identifier in filing}
   - {header: Debtor attorney}
-  - {header: Other debtors}
-  - {header: Guarantor on judgment}
-  - {header: Joint and several}
+  - {header: Other debtors, field: other_debtors}
+  - {header: Guarantor on judgment, field: guarantor, values: {"true": "Yes"}}
+  - {header: Joint and several, field: joint_several, values: {"true": "Yes"}}
   - {header: Debtor deceased}
   - {header: Death and probate details}
   # Amounts
-  - {header: Principal awarded}
-  - {header: Prejudgment interest}
-  - {header: Costs}
+  - {header: Principal awarded, field: principal}
+  - {header: Prejudgment interest, field: interest}
+  - {header: Costs, field: costs}
   - {header: Attorney fees}
   - {header: Total judgment amount, field: amount}
   - {header: Amount source, field: amount_source}
-  - {header: Post-judgment interest rate (%)}
-  - {header: Interest rate basis}
-  - {header: Payments or credits of record}
+  - {header: Post-judgment interest rate (%), field: rate_pct}
+  - {header: Interest rate basis, field: rate_basis}
+  - {header: Payments or credits of record, field: payments}
   # Status, renewals and clocks
   - {header: Satisfaction status, field: satisfaction, values: {satisfied: Satisfied}}
   - {header: Satisfaction date, field: satisfaction_date}

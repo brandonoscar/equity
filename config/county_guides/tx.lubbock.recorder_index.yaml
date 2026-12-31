@@ -1,0 +1,111 @@
+# How Lubbock County, TX prints the land on a recorded document. Format: docs/county_guides.md. The numbers in the examples are made up.
+#   Subdivision: OAK PARK Lot: 123 Block: 4        a lot, on most deeds and loans and on half of the releases and assignments
+#   SEE INSTRUMENT                                 most other releases and assignments, all judgments and all tax liens
+# No parcel number and no street is printed. The state's owner list has a running number (R12345), an owner, a mailing address and a value, and nothing
+# that says plat, lot or street. So this guide ties no document to a parcel. It reads the county's own cross-reference: the number of the paper that a
+# release, an assignment or a modification acts on, already stored.
+version: 1
+source_id: tx.lubbock.recorder_index
+roll:
+  source_id: tx.statewide.parcels
+  county: "48303"
+ties: []
+citations:
+  - {id: stored, stored: true}
+checks: []
+# Counts below: the tuning half (even files) of the 120 spread files, 11,763 documents.
+not_possible:
+  - what: the parcel of any document
+    why: >-
+      the list has no plat, lot, legal text, street or deed number. An earlier draft placed lots by the order of the parcel numbers inside a plat (parcel
+      number minus lot number). That is an inference and was right only 83 to 86 times in 100, so it is not used
+  - what: releases of loans made before the index begins (12 December 2016)
+    why: 972 of the 2,513 releases with a usable number name a paper of 2016 or earlier; 243 of 2,770 releases have no number stored
+  - what: the loan behind half of the assignments
+    why: >-
+      208 of 417 have no number stored. The names cannot test the others well: an assignment names the old and the new lender, and the old one is
+      often not the lender the loan began with
+  - what: numbers the county's page cut off
+    why: 77 of 3,711 stored references point at '...', the page's own mark for more
+  - what: the loan behind foreclosure postings, appointments of a trustee, transfers and terminations
+    why: no reference is stored for these codes, whether or not the page shows one
+  - what: judgments and tax liens
+    why: they say SEE INSTRUMENT and nothing else
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-30
+  rules: 2620557657
+  half: held
+  files: 65
+  documents: 14639
+  first_day: 2016-12-12
+  last_day: 2026-11-06
+  files_checked: 204
+  owners_as_of: 2026-11-19
+  ties: {}
+  alone: {}
+  several: {}
+  first_rule:
+    DEED: {documents: 3501, tied: 0}
+    RELEASE: {documents: 3262, tied: 0}
+    DEED_OF_TRUST: {documents: 3064, tied: 0}
+    MECHANICS_LIEN: {documents: 687, tied: 0}
+    ASSIGNMENT: {documents: 563, tied: 0}
+    MODIFICATION: {documents: 269, tied: 0}
+    AFFIDAVIT: {documents: 256, tied: 0}
+    ABSTRACT_OF_JUDGMENT: {documents: 151, tied: 0}
+    POWER_OF_ATTORNEY: {documents: 176, tied: 0}
+    NOTICE_OF_SALE: {documents: 162, tied: 0}
+    TAX_LIEN_STATE: {documents: 76, tied: 0}
+    EASEMENT: {documents: 46, tied: 0}
+    EXTENSION: {documents: 72, tied: 0}
+    TAX_LIEN_FEDERAL: {documents: 35, tied: 0}
+    RESTRICTIVE_COVENANT: {documents: 18, tied: 0}
+    COURT_ORDER: {documents: 20, tied: 0}
+    SUBORDINATION: {documents: 18, tied: 0}
+    LEASE: {documents: 9, tied: 0}
+  citations:
+    stored:
+      RELEASE:
+        documents: 3262
+        printed: 2953
+        found: 224
+        several: 0
+        checks:
+          same_name: {right: 441, of: 449, unknown: 252, chance: 0.0037}
+          any_name: {right: 650, of: 660, unknown: 41, chance: 0.0248}
+        verdict: links
+      ASSIGNMENT:
+        documents: 563
+        printed: 288
+        found: 22
+        several: 0
+        checks:
+          any_name: {right: 56, of: 76, unknown: 1, chance: 0.0413}
+        verdict: possible
+      MODIFICATION:
+        documents: 269
+        printed: 245
+        found: 18
+        several: 0
+        checks:
+          same_name: {right: 65, of: 71, unknown: 14, chance: 0.0047}
+          any_name: {right: 73, of: 74, unknown: 11, chance: 0.0787}
+        verdict: possible
+      EXTENSION:
+        documents: 72
+        printed: 71
+        found: 7
+        several: 0
+        checks:
+          any_name: {right: 25, of: 25, unknown: 1, chance: 0.2432}
+        verdict: possible
+      SUBORDINATION:
+        documents: 18
+        printed: 7
+        found: 1
+        several: 0
+        checks:
+          any_name: {right: 4, of: 4, chance: 0.0}
+        verdict: possible
