@@ -94,16 +94,15 @@ def test_an_old_copy_without_markers_never_takes_the_new_date(
     assert data(bucket) == ["w0 as job read it"]
 
 
-@pytest.mark.parametrize("pull_first", [False, True])
-def test_a_later_rebuild_on_a_machine_with_an_old_copy_is_stored(
-    tmp_path: Path, pull_first: bool
-) -> None:
+def test_a_later_rebuild_on_a_machine_with_an_old_copy_needs_mirror(tmp_path: Path) -> None:
+    """Its date says when the source was read, not that no day was stored anew since (a repair
+    leaves the date): PR 462 stored it on a plain push."""
     bucket = FakeBucket()
     push(make_store(bucket), copy(tmp_path, "first", ["d0", "d1"], build="a", at=OLD).parent)
     job = copy(tmp_path, "job", ["d0", "d1"], build="b", at=NEW)  # no _base.json
-    if pull_first:
-        pull_state(make_store(bucket), job.parent)
-    assert push(make_store(bucket), job.parent).behind == {}
+    assert push(make_store(bucket), job.parent).behind
+    assert data(bucket) == ["d0 as first read it", "d1 as first read it"]
+    assert push(make_store(bucket), job.parent, only=ONLY, mirror=True).behind == {}
     assert data(bucket) == ["d0 as job read it", "d1 as job read it"]
 
 
