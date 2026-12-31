@@ -38,9 +38,12 @@ from __future__ import annotations
 import re
 from datetime import date
 from decimal import Decimal
+from functools import cache
+from pathlib import Path
 from typing import Any
 
-from equity.matching.orgs import _ORG_WORDS, classify
+from equity.matching.name_order import PARTICLES, Order, surname
+from equity.matching.orgs import _ORG_WORDS, classify, company_form
 
 TAGS = re.compile(
     r"\b(ET\s*UX|ETUX|ET\s*VIR|ETVIR|ET\s*AL|ETAL|JTWROS|JT\s*TEN|JTRS|TEN\s*COM|TEN\s*ENT|"
@@ -101,16 +104,25 @@ def vesting_form(raw: str | None) -> str:
     tag = tenancy_tag(raw)
     if tag:
         return tag
-    name = _clean(raw or "")
+    name = _clean_stored(raw or "")
     if not name:
         return "unknown"
     if _business(name):
         return "company"
-    if _estate(raw or "") is not None:
+    text = re.sub(r"\bLIFE\s+EST(ATE)?\b|\bREAL\s+ESTATE\b", " ", (raw or "").upper())
+    if _STORED_ESTATE.search(text):  # the raw string: cleaning takes DECEASED and HEIRS out
         return "estate"
-    if _trust(name) is not None:
+    if _STORED_TRUST.search(name):
         return "trust"
     return "unknown"
+
+
+# The marks load time reads, kept as they were when tenancy_form was first stored: words added
+# to ESTATE_MARK and TRUST_MARK for match time (HEIR, a misspelt TRSUT) must not change what a
+# reload stores (the Westchester notices of pendency: 2,145 HEIR names would have moved from
+# 'unknown' to 'estate').
+_STORED_ESTATE = re.compile(r"\b(ESTATE|EST|DECEASED|DECD|DEC'D|HEIRS)\b")
+_STORED_TRUST = re.compile(r"\b(TRUST|TR|TRS|TRUSTEE|TRUSTEES|TTEE|TTEES|TRST)\b")
 
 
 # Words that make a string a trust and are not part of the person's name.
@@ -140,7 +152,9 @@ ALIAS = re.compile(
 )
 
 
-def _clean(raw: str) -> str:
+def _clean_stored(raw: str) -> str:
+    """The cleaning load time does (ingest's vesting_form), kept as it was: a stored
+    tenancy_form must mean the same thing for every load."""
     s = TAGS.sub(" ", raw.upper())
     s = re.sub(r"\bU\s*/\s*[AD](\s*/\s*[AT])?\b", " ", s)  # U/A, U/D, U/D/T (under agreement)
     s = re.sub(r"\b\d{1,2}[/-]\d{1,2}[/-]\d{2,4}\b", " ", s)  # trust dates
@@ -148,75 +162,196 @@ def _clean(raw: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
+def _clean(raw: str) -> str:
+    s = TAGS.sub(" ", raw.upper())
+    s = re.sub(r"\bU\s*/\s*[ADT](\s*/\s*[ADT]){0,2}\b", " ", s)  # U/A, U/D/T, U/T/A, U/A/D
+    s = re.sub(r"\b\d{1,2}[/-]\d{1,2}[/-]\d{2,4}\b", " ", s)  # trust dates
+    s = re.sub(
+        r"\b(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|SEPT|OCT|NOV|DEC)[A-Z]*\.?\s+\d{1,2}"
+        r"(ST|ND|RD|TH)?,?\s+\d{4}\b",
+        " ",
+        s,
+    )  # JAN 23, 2020
+    # a share of the title (stated_share reads it from the raw string): 5/6 INT, UND 1/2
+    s = re.sub(r"\b\d{1,3}\s*/\s*\d{1,3}\s*(INT|INTEREST)\b|\bUND(IV(IDED)?)?\b", " ", s)
+    s = re.sub(r"[^A-Z0-9&/;+ ]+", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+# A surname then a comma before the first given name: 'JAMES, MARY', 'VAN DYKE, JOHN'.
+_COMMA_FIRST = re.compile(r"^\s*(?:(?:" + "|".join(sorted(PARTICLES)) + r")\s+){0,2}[A-Z'-]+\s*,")
+
+
+def _enough(words: list[str]) -> bool:
+    """A person's name needs two different words beside its suffix ('SMITH SMITH' is one)."""
+    return len({w for w in words if w not in SUFFIX}) >= 2
+
+
 def _bare(words: list[str]) -> bool:
-    """A first name alone: 'JANE' or 'JANE B'."""
+    """A first name alone: 'JANE', 'JANE B', or 'B JANE' where JANE is a census first name.
+    An initial and any other word is a full name: 'J ZORVAN' is J. Zorvan, and so is 'S KIM':
+    a word that is as often a surname as a first name (common_surnames) reads as the surname."""
     core = [w for w in words if w not in SUFFIX]
-    return len(core) == 1 or (len(core) == 2 and len(core[1]) == 1)
+    if len(core) == 1:
+        return True
+    if len(core) != 2:
+        return False
+    if len(core[1]) == 1:
+        return True
+    return len(core[0]) == 1 and core[1] in first_names() and core[1] not in common_surnames()
 
 
-def _joint(name: str) -> list[str]:
-    parts = [p.split() for p in SPLIT.split(name) if p.strip()]
+def _words(name: str) -> frozenset[str]:
+    path = Path(__file__).parent / "data" / name
+    return frozenset(w.strip() for w in path.read_text(encoding="utf-8").splitlines()
+                     if w.strip() and not w.startswith("#"))  # fmt: skip
+
+
+@cache
+def first_names() -> frozenset[str]:
+    """The first names in the 1990 Census lists (data/first_names_1990.txt) that are not
+    more often a surname (data/surnames_1990.txt: JACKSON, WILLIAMS, TAYLOR): a word that
+    tells which end of a name is the given name."""
+    return _words("first_names_1990.txt") - _words("surnames_1990.txt")
+
+
+@cache
+def common_surnames() -> frozenset[str]:
+    """Census first names that are also among the 300 most common surnames (JAMES, THOMAS,
+    HENRY; data/first_and_surnames_1990.txt): an opening that shows no order by itself."""
+    return _words("first_and_surnames_1990.txt")
+
+
+def _printed_order(words: list[str]) -> Order | None:
+    """The order one full name shows by itself: a first name at one end and not the other
+    ('JOHN SMITH' first_last, 'SMITH JOHN A' last_first; initials and suffixes aside)."""
+    plain = [w for w in words if w not in SUFFIX]
+    if len(plain) >= 3 and len(plain[-1]) == 1 and len(plain[-2]) > 1:
+        return "last_first"  # SMITH JOHN K: a middle initial closes only a LAST FIRST name
+    if plain and plain[0] in PARTICLES:
+        return "last_first"  # VAN ZORVAN PIETERS: a particle opens a surname, not a given name
+    core = [w for w in plain if len(w) > 1]
+    if len(core) < 2:
+        return None
+    fn = first_names()
+    a, b = core[0] in fn, core[-1] in fn
+    if b and not a:
+        return "last_first"
+    # FIRST LAST only on strong evidence: a first name opens it that is not also a common
+    # surname. JAMES DEVONTELL is as often the surname JAMES and a given name the census
+    # lists lack; JOHN ZORVAN is John Zorvan.
+    return "first_last" if a and not b and core[0] not in common_surnames() else None
+
+
+def _joint(name: str, order: Order | None = None) -> list[str]:
+    """Split a joint owner string into full names. order: the source's word order
+    (name_order.source_order), used only where the string itself leaves it open."""
+    parts = [
+        q for q in ([w for w in p.split() if not w.isdigit()] for p in SPLIT.split(name)) if q
+    ]  # fmt: skip  (a share '5/6' or a house number names nobody)
     if len(parts) < 2:
         return []
     out: list[list[str]] = []
     first, last = parts[0], parts[-1]
+    core_last = [w for w in last if w not in SUFFIX]
+    # 'R & S SMITH': an initial and a surname close a FIRST LAST string ('JANE B' does not)
+    initial_surname = len(core_last) == 2 and len(core_last[0]) == 1 < len(core_last[1])
     if not _bare(first) and all(_bare(p) for p in parts[1:]):
-        # LAST FIRST: 'SMITH JOHN A & JANE B' -> the surname is the first part's first word.
-        out = [first] + [[first[0], *p] for p in parts[1:]]
-    elif (not _bare(last) and any(w not in SUFFIX for w in last)
+        # 'SMITH JOHN A & JANE B': LAST FIRST, the surname opens the first part (VAN DYKE
+        # JOHN & MARY -> VAN DYKE MARY). 'JOHN SMITH & JANE': FIRST LAST -> JANE SMITH, when
+        # the source prints FIRST LAST or, for a source whose order is not measured, when the
+        # part shows it (a first name opens it and none closes it). A measured order wins over
+        # the string: a LAST FIRST roll prints JAMES DEVONTE (surname JAMES, a given name
+        # the census lists lack) as often as a FIRST LAST one prints JAMES SMITH.
+        shown = order or _printed_order(first) or "last_first"
+        sur = surname(first, shown)
+        if all(len(w) == 1 for w in sur):
+            out = [first]  # no surname of one letter ('V I P SMITH & JONES')
+        elif shown == "last_first":
+            out = [first] + [[*sur, *p] for p in parts[1:]]
+        else:
+            out = [first] + [[*p, *sur] for p in parts[1:]]
+    elif ((not _bare(last) or initial_surname) and any(w not in SUFFIX for w in last)
           and all(_bare(p) for p in parts[:-1])):  # fmt: skip
-        # FIRST LAST: 'JOHN A & JANE B SMITH' -> the surname is the last part's last word.
-        sur = [w for w in last if w not in SUFFIX][-1]
-        out = [[*p, sur] for p in parts[:-1]] + [last]
+        # FIRST LAST: 'JOHN A & JANE B SMITH' -> the surname closes the last part
+        # (JOHN & MARY VAN DYKE -> JOHN VAN DYKE).
+        sur = surname(last, "first_last")
+        out = [[*p, *sur] for p in parts[:-1]] + [last]
     elif all(not _bare(p) for p in parts):
         out = parts  # every part a full name already
-    names = [" ".join(p) for p in out if len([w for w in p if w not in SUFFIX]) >= 2]
+    names = [" ".join(p) for p in out if _enough(p)]
     return names
 
 
-def _estate(raw: str) -> list[str] | None:
+def _apart(name: str) -> list[str]:
+    """A cleaned name's words, with & / ; + as words of their own ('SMITH/EST' -> SMITH / EST)."""
+    return re.sub(r"\s*([&/;+])\s*", r" \1 ", name).split()
+
+
+def _people(name: str, order: Order | None) -> list[str]:
+    """The people a trust's or an estate's cleaned name prints. A slash between two full
+    renderings of the same people ('SMITH JOHN & MARY TRUSTEES/JOHN & MARY SMITH REV TRUST')
+    parts them; a slash between two first names ('SMITH JOHN/MARY') is an and."""
+    if ";" in name:  # 'X FAMILY TRUST;;;X PAUL J TRUSTEE': each rendering on its own
+        segs = [x.strip() for x in name.split(";") if x.strip()]
+        return list(dict.fromkeys(n for seg in segs for n in _people(seg, order)))
+    segs = [x.strip() for x in name.split("/") if x.strip()]
+    # a lone word that the other renderings already print is their surname again ('... /
+    # TRUSTEES OF THE SMITH FAMILY TRUST' leaves SMITH): it adds nobody
+    segs = [x for x in segs if not _bare(x.split())
+            or not set(x.split()) <= {w for y in segs if y != x for w in y.split()}]  # fmt: skip
+    if (len(segs) > 1 and all(not _bare(x.split()) for x in segs)) or (
+            len(segs) == 1 and segs[0] != name.strip()):  # fmt: skip
+        found = [n for seg in segs for n in _people(seg, order)]
+        return list(dict.fromkeys(found))
+    joint = _joint(name, order)
+    if joint:
+        return joint
+    parts = [p.split() for p in SPLIT.split(name) if p.strip()]
+    if len(parts) > 1:  # never join several parts into one made-up name
+        return [" ".join(p) for p in parts if _enough(p)]
+    one = parts[0] if parts else []
+    return [" ".join(one)] if _enough(one) else []
+
+
+def _estate(raw: str, order: Order | None = None) -> list[str] | None:
     """The deceased named by an estate's string, or None when it is not an estate."""
     text = re.sub(r"\bLIFE\s+EST(ATE)?\b|\bREAL\s+ESTATE\b", " ", raw.upper())
     if not ESTATE_MARK.search(text):
         return None
-    name = " ".join(w for w in _clean(text).split() if w not in ESTATE_WORDS)
-    joint = _joint(name)
-    if joint:
-        return joint
-    one = SPLIT.sub(" ", name).split()
-    return [" ".join(one)] if len([w for w in one if w not in SUFFIX]) >= 2 else []
+    return _people(" ".join(w for w in _apart(_clean(text)) if w not in ESTATE_WORDS), order)
 
 
-def _trust(name: str) -> list[str] | None:
+def _trust(name: str, order: Order | None = None) -> list[str] | None:
     """The person names inside a trust's name, or None when the string is not a trust."""
     if not TRUST_MARK.search(name):
         return None
-    kept = " ".join(w for w in name.split() if w not in TRUST_WORDS and not w.isdigit())
-    joint = _joint(kept)
-    if joint:
-        return joint
-    one = SPLIT.sub(" ", kept).split()
-    return [" ".join(one)] if len([w for w in one if w not in SUFFIX]) >= 2 else []
+    name = re.sub(r"\bCO\s*(TRS?|TRUSTEES?|TTEES?)\b", r"\1", name)  # CO TR: a co-trustee
+    kept = " ".join(w for w in _apart(name) if w not in TRUST_WORDS and not w.isdigit())
+    return _people(kept, order)
 
 
-def owner_name_variants(raw: str | None) -> list[tuple[str, str]]:
+def owner_name_variants(raw: str | None, order: Order | None = None) -> list[tuple[str, str]]:
     """(name, kind) for each person inside an owner string: kind 'joint' (one of several
     owners printed together), 'trust' (the settlor or trustee of a trust) or 'estate' (the
-    deceased of an estate). Empty when the string is one plain name or names no person."""
+    deceased of an estate). Empty when the string is one plain name or names no person.
+    order: the source's word order (name_order.source_order), where it is measured."""
     if not raw:
         return []
     name = _clean(raw)
-    if not name or _business(name):
+    if not name or is_company(raw):
         return []
+    if _COMMA_FIRST.match(raw.upper()):
+        order = "last_first"  # 'JAMES, DEVONTELL & MARY': the comma closes the surname
     found: list[tuple[str, str]] = []
-    deceased = _estate(raw)
-    settlors = _trust(name)
+    deceased = _estate(raw, order)
+    settlors = _trust(name, order)
     if deceased is not None:  # an estate: the deceased ('ESTATE OF JOHN SMITH')
         found += [(n, "estate") for n in deceased]
     elif settlors is not None:  # a trust: its settlors (both, for 'JOHN & JANE SMITH TRUST')
         found += [(n, "trust") for n in settlors]
     else:
-        found += [(n, "joint") for n in _joint(name)]
+        found += [(n, "joint") for n in _joint(name, order)]
     plain = re.sub(r"\s+", " ", name).strip()
     seen: set[str] = set()
     out = []
@@ -232,12 +367,27 @@ def owner_name_variants(raw: str | None) -> list[tuple[str, str]]:
 
 def _business(name: str) -> bool:
     """An entity-form name (LLC, INC, ...) or one with an organization word, unless that word
-    is a trust's: a trust names its settlor."""
+    is a trust's: a trust names its settlor. As at load time (ingest's vesting_form): keep it
+    as it is, so a stored tenancy_form means the same thing for every load."""
     c = classify(name)
     return c.org_form is not None or bool(set(name.split()) & BUSINESS_WORDS)
 
 
-def debtor_name_variants(raw: str | None) -> list[tuple[str, str]]:
+def is_company(raw: str) -> bool:
+    """_business, also reading the company forms load time misses (orgs.company_form):
+    'SMITH L L C', 'SMITH L.L.C.', 'SMITH LTD LIABILITY CO', 'SMITH LLC A TEXAS LLC'. For
+    reading stored raw names at match time: a company is never split into people."""
+    form = company_form(raw)
+    if form == "NA" and not _BANKISH.search(raw.upper()):
+        form = None  # 'ZORVAN DAVID K AND QUEL NA TRUSTEE': NA a co-trustee's given name
+    return form is not None or _business(_clean(raw))
+
+
+# What a national association's name holds beside its N.A.
+_BANKISH = re.compile(r"BANK|BANCORP|NATIONAL|\bASS(?:OCIATIO)?N\b|SAVINGS|\bFSB\b|\bTRUST\s+CO")
+
+
+def debtor_name_variants(raw: str | None, order: Order | None = None) -> list[tuple[str, str]]:
     """(name, kind) for each name inside a debtor string: kind 'alias' (a DBA, AKA or FKA
     name of the same debtor, a person or a business) or, as for owners, 'joint' and 'trust'.
     Empty when the string is one plain name."""
@@ -248,10 +398,10 @@ def debtor_name_variants(raw: str | None) -> list[tuple[str, str]]:
     text = text.replace(".", " ")
     parts = [p for p in (_clean(x) for x in ALIAS.split(text)) if p]
     if len(parts) < 2:
-        return owner_name_variants(raw)
+        return owner_name_variants(raw, order)
     found: list[tuple[str, str]] = []
     for part in parts:
-        split = owner_name_variants(part)
+        split = owner_name_variants(part, order)
         if split:
             found += split
         elif not SPLIT.search(part):
