@@ -5,6 +5,7 @@ catch the stored data that would make a wrong debtor."""
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
@@ -270,6 +271,13 @@ def test_waiting_lists_are_read_by_no_run_and_name_a_run() -> None:
             # Once registered, `python -m equity.match_wiring promote` moves it; until then a
             # run must not name it (it would read as empty).
             assert source in kinds or source not in read, source
+
+
+def test_a_list_that_names_no_debtor_is_read_by_a_run_that_matches_by_parcel() -> None:
+    """Read by any other run, it could match nothing."""
+    for path in sorted((w.WAITING.parent / "debtors").glob("*.yaml")):
+        silent = re.findall(r"^  ([a-z0-9_.]+):.*# .*named 0\b", path.read_text(), re.MULTILINE)
+        assert not silent or STATES[path.stem].get("parcel_on_lien"), (path.stem, silent)
 
 
 def test_promote_moves_the_registered_lists(tmp_path: Path) -> None:

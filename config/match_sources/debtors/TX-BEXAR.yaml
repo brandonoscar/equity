@@ -1,0 +1,5 @@
+# Debt lists read for their debts (docs/tax_debt_lists.md).
+sources:
+  # City of Tyler, Smith County. It names no owner, only the parcel, so it needs a run that matches by
+  # parcel and reads the statewide roll. TX-REAL reads that roll but does not match by parcel.
+  tx.tyler.delinquent_properties: [TAX_LIEN_STATE]  # 438 debts, named 0

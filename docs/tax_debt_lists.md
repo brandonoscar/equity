@@ -129,8 +129,8 @@ the matcher unions debtor sources and leaves the owners and the other debtors un
 
 ## The lists of #376 (2026-12-30, from #426)
 
-#426 chose a run for 111 tax debt lists that #376 registers. 72 of them have been registered on main
-since. Their runs read 71 now; `ut.utah.delinquent_taxes` stays out, because its site is paused
+#426 chose a run for 111 tax debt lists that #376 registers. All are registered on main now.
+Of the first 72, their runs read 71; `ut.utah.delinquent_taxes` stays out, because its site is paused
 (`config/paused_sources.yaml`):
 
 | Run | Lists |
@@ -146,14 +146,15 @@ since. Their runs read 71 now; `ut.utah.delinquent_taxes` stays out, because its
 | NY | 6 |
 | UT | 2 |
 
-The other 39 are **missing on main**: their code and debt kinds come with #376. They wait in
-`config/match_sources/waiting.yaml`, which no run reads. After #376 merges, one command moves them:
+The other 39 came with #376 and are read since it merged. All 39 are stored with a finished load
+(storage's file list, 2026-12-30). A list chosen before its source is registered waits in
+`config/match_sources/waiting.yaml`, and one command moves it:
 
 ```bash
 uv run python -m equity.match_wiring promote
 ```
 
-| Run | Waiting for #376 |
+| Run | Came with #376 |
 |---|---|
 | CA | `ca.colusa.impending_power_to_sell`, `ca.colusa.tax_default_list` |
 | GA | `ga.camden.tax_sale` |
@@ -165,12 +166,12 @@ uv run python -m equity.match_wiring promote
 | OH-COUNTIES | `oh.montgomery.washington_twp_delinquent_taxes`, `oh.tuscarawas.delinquent_taxes` |
 | OR | `or.lake.tax_foreclosures` |
 | PA | `pa.beaver.judicial_sale`, `pa.beaver.repository_list`, `pa.erie.upset_sale`, `pa.mercer.repository_list`, `pa.mercer.unsold_at_upset_sale` |
-| TX-REAL | `tx.tyler.delinquent_properties` |
+| TX-BEXAR | `tx.tyler.delinquent_properties` |
 | VA-COUNTIES | `va.chesapeake_city.tax_delinquent_parcels` |
 | WI-KENOSHA | `wi.calumet.delinquent_taxes`, `wi.clark.delinquent_taxes`, `wi.iron.delinquent_taxes`, `wi.lafayette.delinquent_taxes`, `wi.lincoln.delinquent_taxes`, `wi.manitowoc.delinquent_taxes`, `wi.marathon.delinquent_taxes`, `wi.marinette.delinquent_taxes`, `wi.milwaukee.delinquent_personal_property`, `wi.oneida.delinquent_taxes`, `wi.ozaukee.delinquent_taxes`, `wi.racine.delinquent_taxes`, `wi.sauk.delinquent_taxes`, `wi.shawano.delinquent_taxes`, `wi.trempealeau.delinquent_taxes`, `wi.vilas.delinquent_taxes`, `wi.walworth.delinquent_taxes`, `wi.wood.delinquent_taxes` |
 
-`tx.tyler.delinquent_properties` waits for TX-REAL, like the other Texas lists that only the statewide
-roll covers (#426 had it in TX-BEXAR).
+`tx.tyler.delinquent_properties` names no owner, only the parcel. TX-BEXAR matches by parcel and reads
+the statewide roll; TX-REAL, which reads the other lists of that roll, does not match by parcel.
 
 Left out by #426, with its reasons: 35 lists with no owner list for their county; four that name only
 a parcel, on a run that does not match by parcel (`nj.berlin_twp.tax_sale`,
