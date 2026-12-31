@@ -49,6 +49,7 @@ Per judgment (one row per matched parcel, or one row with no parcel):
 
 from __future__ import annotations
 
+from functools import cache
 from typing import Any
 
 import duckdb
@@ -172,7 +173,9 @@ SELECT p.source_id, p.case_uid, p.party_id,
        CASE WHEN p.role = 'debtor' OR (p.role = 'defendant' AND NOT p.has_debtor) THEN 'debtor'
             WHEN p.role IN ('creditor', 'plaintiff') THEN 'creditor' END AS side,
        n.raw_name, n.name_key, n.party_kind, n.org_form, n.name_flag, a.street_key, a.zip5,
-       n.address_id, name_suffix(n.raw_name) AS suffix, nullif(street_norm(a.line1), '') AS street,
+       n.address_id, coalesce(name_suffix(n.raw_name), max(name_suffix(n.raw_name))
+           OVER (PARTITION BY n.source_id, n.party_id, n.name_key)) AS suffix,  -- JR on any row
+       nullif(street_norm(a.line1), '') AS street,
        -- a street and a place: a record with none ("UNKNOWN", a city alone) is no address
        CASE WHEN street IS NOT NULL AND coalesce(a.zip5, nullif(trim(a.city), '')) IS NOT NULL
             THEN n.address_id END AS at_id
@@ -219,7 +222,9 @@ WHERE d.side = 'debtor' AND d.name_key IS NOT NULL AND len(string_split(d.name_k
 CREATE OR REPLACE TEMP TABLE _cj_keys AS SELECT DISTINCT name_key FROM _cj_debtors;
 
 CREATE OR REPLACE TEMP TABLE _cj_names AS  -- staged: each join builds on the small side
-SELECT n.source_id, n.party_id, n.name_key, n.address_id, name_suffix(n.raw_name) AS suffix
+SELECT n.source_id, n.party_id, n.name_key, n.address_id,
+       coalesce(name_suffix(n.raw_name), max(name_suffix(n.raw_name))
+           OVER (PARTITION BY n.source_id, n.party_id, n.name_key)) AS suffix
 FROM names n JOIN _cj_keys k USING (name_key);
 
 CREATE OR REPLACE TEMP TABLE _cj_own AS
@@ -392,28 +397,37 @@ ORDER BY r.source_id, r.case_uid, r.party_id, r.parcel_uid
 """
 
 
-def _sources(con: duckdb.DuckDBPyConnection) -> list[tuple[str, str | None]]:
-    """(source_id, county FIPS of a county court or None) for court-judgment sources with rows."""
-    from equity.geo import county_by_name
+@cache
+def _judgment_sources() -> frozenset[str]:
+    """The sources of court judgments (config/debt_kinds.yaml), restricted kinds left out."""
     from equity.matching.resolve import debt_kinds, kind_attributes
 
     attrs, restricted = kind_attributes()
-    kinds = debt_kinds()
-    have = {r[0]: r[1] for r in con.execute("SELECT source_id, state FROM sources").fetchall()}
+    return frozenset(src for src, kind in debt_kinds().items() if kind not in restricted
+                     and attrs.get(kind, {}).get("legal_form") == "court_judgment")  # fmt: skip
+
+
+@cache
+def court_county(source_id: str) -> str | None:
+    """The county FIPS of a county court's judgments, which its source id names
+    (fl.citrus.civil); None for any other source and for a state's or a federal court's."""
+    from equity.geo import county_by_name
+
+    state, *rest = source_id.split(".")
+    if source_id not in _judgment_sources() or state == "us":
+        return None
+    try:
+        return county_by_name(state, rest[0]).fips5
+    except (KeyError, IndexError):
+        return None
+
+
+def _sources(con: duckdb.DuckDBPyConnection) -> list[tuple[str, str | None]]:
+    """(source_id, county FIPS of a county court or None) for court-judgment sources with rows."""
+    have = {r[0] for r in con.execute("SELECT source_id FROM sources").fetchall()}
     with_rows = {r[0] for r in con.execute("SELECT DISTINCT source_id FROM judgments").fetchall()}
-    out = []
-    for src, kind in sorted(kinds.items()):
-        if (attrs.get(kind, {}).get("legal_form") != "court_judgment" or kind in restricted
-                or src not in have or src not in with_rows):  # fmt: skip
-            continue
-        state, county = str(have[src] or ""), None
-        if state and state != "US":
-            try:  # a county court's source id names its county (fl.citrus.civil)
-                county = county_by_name(state, src.split(".")[1]).fips5
-            except (KeyError, IndexError):
-                county = None
-        out.append((src, county))
-    return out
+    return [(src, court_county(src)) for src in sorted(_judgment_sources())
+            if src in have and src in with_rows]  # fmt: skip
 
 
 def store_court_judgments(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None) -> int:

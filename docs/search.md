@@ -890,7 +890,9 @@ debtor is recorded against a parcel the owner record owns), A `matcher_auto`, A 
 the same street line and ZIP as the matcher compares them, so FOURTH ST = 4TH ST and a missing
 city does not matter; the stored tables use the same test. A line that is no street, such as
 UNKNOWN or a city alone, is no address, even when both records print the same one), B
-`matcher_review`, B `name_zip`, C `name_only`, or `reject` (different names, or a flagged name).
+`matcher_review`, B `name_zip` (the owner's mailing ZIP or the property's), B `business_county`
+(a business, on a parcel in the county of the court that entered a judgment it owes), C
+`name_only`, or `reject` (different names, or a flagged name).
 Agents use it instead of grading by eye. A row of `leads` whose debtor and owner records
 carry different generations (a JR's debt, a SR's parcel) is graded `reject`, rule
 `suffix_conflict`; the `leads` tool leaves it out unless `grades` asks for it.
