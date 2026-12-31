@@ -1,0 +1,33 @@
+source_id: ca.colusa.tax_default_list
+state: CA
+county_fips: "06011"   # Colusa County
+# Colusa County Tax Collector 'Property Tax Default (Delinquent) List' (Rev. & Tax. Code 3371; a Word
+# file, published August 15, 22 and 29, 2025): 235 numbered parcels whose fiscal 2023-2024 taxes
+# defaulted on July 1, 2024 and were still unpaid: default number, parcel number, assessee and the
+# amount to redeem through August 31, 2025. $741,710.29 in all (2026-12-28; the list prints no total).
+# No 2026 list was found on the site on 2026-12-28. A redemption since is not marked. Dated by the
+# first publication. Debt kind: tax_delinquency.
+api: listing
+parser: ca_default_docx
+url: https://www.countyofcolusaca.gov/DocumentCenter/View/19496/2025-2-year-Publish
+listed_on: list_on
+list_date: 2025-08-15
+date_field: list_on
+uid: [default_number, apn, list_on]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Colusa County property tax default (delinquent) list
+amount: amount
+parties:
+  - {role: debtor, name: assessee}
+  - {role: creditor, const: Colusa County Treasurer-Tax Collector, person_names: false}
+parcel: {kind: pin, field: apn, county_fips: "06011"}   # = ca.colusa.parcels APN
+tax_sale_events:
+  - {stage: delinquent, date: listed, amount: amount}
+append_polls: true   # one list a year: earlier ones are kept
+min_interval_s: 10
+terms:
+  url: https://www.countyofcolusaca.gov/268/Pay-Taxes
+  summary: "Colusa County CA Tax Collector's published list, a free Word file in the county's document center, no login, CAPTCHA or fee; no reuse limit stated in the file. www.countyofcolusaca.gov/robots.txt does not disallow /DocumentCenter/View and asks for a crawl delay of 10 seconds."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free

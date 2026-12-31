@@ -1,4 +1,5 @@
 source_id: ny.nyc.tax_lien_sale
+adapter_version: "2"   # 2: one debt per lot and sale year, not one per notice
 state: NY
 county_fips: "36061"
 # NYC Department of Finance tax lien sale lists (264,142 rows since 2019, last updated
@@ -10,13 +11,19 @@ order_by: [":id"]
 date_field: month
 partition: year
 first_year: 2019
-uid: [month, cycle, borough, block, lot]
+# One lot's notices in one year's sale are one unpaid tax, so one debt: 264,142 notices are
+# 82,092 debts (2026-12-28), at most five notices each, and every sale's notices fall in one
+# calendar year. The debt is dated by its first notice and labelled by its last (latest_first).
+# The lists do not say why a lot drops off a later one, so nothing here closes a debt.
+date_years: {sale_year: month}
+uid: [sale_year, borough, block, lot]
+latest_first: month
 doc_type: TAX_LIEN_STATE
 doc_type_raw: {field: cycle}
 parties: []
 parcel: {kind: nyc_bbl, borough: borough, block: block, lot: lot}
 # Stages: each lien sale notice cycle (90/60/30-day, final) the parcel was noticed in, dated
-# the notice month as the dataset prints it.
+# the notice month as the dataset prints it: every notice of the debt.
 tax_sale_events:
   - {stage: offered, date: month, status: cycle}
 terms:
