@@ -545,6 +545,8 @@ def finish(source_id: str, lake: Path, now: datetime, rule: Rule) -> dict[str, A
         record["left"] = settled.left  # source_dates: read only up to the day before these
         if settled.tried:
             record["tried"] = settled.tried
+        if settled.early:
+            record["early"] = settled.early
     if (src / BEFORE).exists():
         was = json.loads((src / BEFORE).read_text())
         record["previous"] = {"at": was.get("at"), "counts": was["counts"]}
@@ -612,7 +614,7 @@ def carry(
         if old.get("filled") and old.get("counts") == record["counts"]:
             record["filled"] = old["filled"]
         # What was not read then, and is not now.
-        record |= {k: old[k] for k in ("left", "tried") if old.get(k)}
+        record |= {k: old[k] for k in ("left", "tried", "early") if old.get(k)}
     snaps.mkdir(parents=True, exist_ok=True)
     (snaps / f"{day}.json").write_text(json.dumps(record, indent=1, sort_keys=True))
     (src / REFRESHED).write_text(json.dumps(record, indent=1, sort_keys=True))
