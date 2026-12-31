@@ -1,0 +1,41 @@
+source_id: mi.kalamazoo.forfeited_march_2026
+state: MI
+county_fips: "26077"   # Kalamazoo County
+# Not read: the county's later list (mi.kalamazoo.forfeited_parcels) holds the parcels still
+# forfeited, and 75 of these 288 are no longer on it. This one would show them as still owing.
+enabled: false
+# Kalamazoo County Treasurer 'Forfeited Parcels As Of 3/1/26': 288 parcels (one row
+# repeats) with the owner, mailing address and the delinquent balance ($1,766,153.25 in all). 213
+# of them are also on the county's later 955-parcel 2026 list.
+# mi.kalamazoo.forfeited_parcels, the newer list, prints no amount. What was paid after March 1,
+# 2026 is not shown. TAX is the taxable value, not mapped; Tax_Balance is a second balance the
+# county does not explain and is kept as printed. PELNUMBER is pelnumber in mi.kalamazoo.parcels.
+# Debt kind: tax_delinquency.
+api: arcgis
+layer_url: https://services3.arcgis.com/RGltUbqpl4h9E3Qh/arcgis/rest/services/3_1_26_Forfeited_Parcels/FeatureServer/0
+single_partition: true
+order_by: [OBJECTID]
+select: [OBJECTID, PELNUMBER, Parcel_Number, ONERNAME1, ONERNAME2, OERCAREOF, OTADDRESS, OWNERCITY,
+         ONERSTATE, ORZIPCODE, PCOMBINED, PRESSCITY, Tax_Balance, Delinquent_Balance]
+listed_on: listed_on
+list_date: "2026-03-01"
+date_field: listed_on
+uid: PELNUMBER
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Kalamazoo County forfeited parcel as of March 1, 2026
+amount: Delinquent_Balance
+parties:
+  - role: debtor
+    name: ONERNAME1
+    address: {line1: OTADDRESS, city: OWNERCITY, state: ONERSTATE, zip: ORZIPCODE}
+  - role: debtor
+    name: ONERNAME2
+  - {role: creditor, const: Kalamazoo County Treasurer}
+parcel: {kind: pin, field: PELNUMBER, county_fips: "26077"}
+extra_pii: [OERCAREOF, PCOMBINED]
+terms:
+  url: https://www.arcgis.com/home/item.html?id=0aafb31ae07647719f5c5535a63a071e
+  summary: "Kalamazoo County ArcGIS Online item (public), no login, token or fee. No licenseInfo (read 2026-12-28); no use restriction found. services3.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed)."
+  robots_checked_on: 2026-12-28
+  checked_on: 2026-12-28
+  cost_model: free

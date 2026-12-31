@@ -496,8 +496,13 @@ sources:
   ma.lunenburg.tax_takings: tax_lien
   ma.gloucester.tax_takings: tax_lien
   ma.wareham.tax_takings: tax_lien
+  ma.holyoke.tax_takings_2025: tax_lien
+  ma.salem.tax_takings_2026: tax_lien
+  ma.fitchburg.water_sewer_liens_2026: utility_lien  # unpaid water and sewer charges
   md.cecil.tax_sale_2026: tax_lien
   md.anne_arundel.tax_sale_2026: tax_lien
+  md.prince_georges.tax_sale_2026: tax_lien
+  md.wicomico.tax_sale_2026: tax_lien
   md.anne_arundel.tax_liens_remaining: tax_lien
   md.calvert.tax_sale_2026: tax_lien
   md.dorchester.tax_sale_2026: tax_lien
@@ -568,6 +573,8 @@ sources:
   co.clear_creek.county_held_tax_liens: tax_lien
   co.el_paso.county_held_tax_liens: tax_lien
   co.park.county_held_tax_liens: tax_lien
+  co.adams.unredeemed_tax_liens: tax_lien
+  co.adams.county_held_tax_liens: tax_lien
   fl.sarasota.county_held_certificates: tax_lien
   oh.guernsey.delinquent_taxes: tax_delinquency
   oh.coshocton.delinquent_taxes: tax_delinquency
@@ -951,6 +958,7 @@ sources:
   nc.mcdowell.tax_liens_2025: tax_delinquency
   nc.davie.tax_liens_2025: tax_delinquency
   nc.lincoln.tax_liens_2024: tax_delinquency
+  nc.lincoln.tax_liens_2025: tax_delinquency
   nc.edgecombe.tax_foreclosures: tax_delinquency
   nc.kania.tax_foreclosures: tax_delinquency
   nc.harnett.delinquent_taxes: tax_delinquency
@@ -1094,6 +1102,7 @@ sources:
   ar.garland.delinquent_personal_property: tax_delinquency
   ar.garland.delinquent_real_estate: tax_delinquency
   ms.lamar.tax_sale_2026: tax_delinquency
+  ms.pearl_river.tax_sale_2026: tax_delinquency
   ga.albany.delinquent_taxes: tax_delinquency
   ga.gwinnett.delinquent_taxes: tax_delinquency
   ga.sugar_hill.tax_sale: tax_delinquency
@@ -1185,6 +1194,11 @@ sources:
   co.douglas.tax_lien_sale: tax_lien
   co.saguache.tax_lien_sale: tax_lien
   in.delaware.tax_sale_results: tax_delinquency
+  in.delaware.tax_sale_results_2025: tax_delinquency
+  in.delaware.tax_sale_history: tax_delinquency
+  ms.harrison.state_forfeited: tax_delinquency
+  ne.douglas.tax_lien_auction: tax_delinquency
+  ne.douglas.county_tax_liens: tax_delinquency
   mn.carlton.tax_forfeited_land_sale: tax_delinquency
   mn.dakota.sheriff_sales: foreclosure
   in.hancock.sheriff_sales: foreclosure
@@ -1260,6 +1274,7 @@ sources:
   # free open-data additions (2026-11-25)
   ky.louisville.code_final_orders: code_enforcement_charge   # final order; lien if unpaid
   ky.louisville.metro_foreclosures: foreclosure
+  ky.covington.foreclosure_cases: foreclosure
   ca.los_angeles.registered_foreclosures: foreclosure
   ca.los_angeles.defaulted_tax: tax_delinquency
   az.maricopa.delinquent_tax_parcels: tax_delinquency
@@ -1289,6 +1304,7 @@ sources:
   mo.franklin.tax_sale_2024: tax_delinquency
   mo.macon.tax_sale: tax_delinquency
   mo.pettis.tax_sale: tax_delinquency
+  mo.barry.tax_sale_2026: tax_delinquency
   mo.saline.tax_sale: tax_delinquency
   mo.ste_genevieve.tax_sale: tax_delinquency
   mo.ste_genevieve.tax_sale_2025: tax_delinquency
@@ -1347,6 +1363,8 @@ sources:
   pa.philadelphia.sheriff_sales: foreclosure
   va.norfolk.tax_delinquent: tax_delinquency
   wa.king.tax_foreclosure_parcels: tax_delinquency
+  la.st_bernard.adjudicated_properties: tax_delinquency
+  la.terrebonne.adjudicated_properties: tax_delinquency
   # Cincinnati code cases whose costs were assessed on the tax bill (run filter STATUTORY_LIEN)
   oh.cincinnati.code_enforcement: code_enforcement_charge
   # Pittsburgh code-violation cases taken to magistrate court (casefile with docket)
@@ -1534,6 +1552,9 @@ sources:
   ak.juneau.delinquent_property_tax: tax_delinquency
   id.valley.pending_tax_deeds: tax_delinquency
   ak.kodiak_island.delinquent_property_tax: tax_delinquency
+  ca.orange.delinquent_parcels: tax_delinquency
+  ks.wyandotte.tax_sale_eligible: tax_delinquency
+  pa.schuylkill.repository_parcels: tax_delinquency
   # special assessments and utility liens on the tax roll (only Linn IA's current list
   # is in a match run: the others are past years' rolls that do not show later payment)
   ca.los_angeles.special_assessment_liens: special_assessment

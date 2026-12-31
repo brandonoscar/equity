@@ -1,0 +1,85 @@
+{
+ "rows": [
+  {
+   "amount": "920.63",
+   "case_no": "A 1501748",
+   "created_by": "CPIS",
+   "defendant": "TESTOWNER C2F4D4",
+   "deposit_date": "05/10/2024",
+   "docket": "DEPS",
+   "minus": "-",
+   "plaintiff": "TESTOWNER 191AFD"
+  },
+  {
+   "amount": "10,280.70",
+   "case_no": "A 1505764",
+   "created_by": "MSEG",
+   "defendant": "TESTOWNER 89C0FB",
+   "deposit_date": "02/09/2018",
+   "docket": "DEPS",
+   "minus": "-",
+   "plaintiff": "TESTOWNER 191AFD"
+  },
+  {
+   "amount": "3,604.71",
+   "case_no": "A 1505989",
+   "created_by": "CPIS",
+   "defendant": "TESTOWNER E38A63",
+   "deposit_date": "12/09/2022",
+   "docket": "DEPS",
+   "minus": "-",
+   "plaintiff": "TESTOWNER 7A4C51"
+  },
+  {
+   "amount": "10,650.11",
+   "case_no": "A 1603417",
+   "created_by": "CPIS",
+   "defendant": "TESTOWNER 4C1EB3",
+   "deposit_date": "08/07/2023",
+   "docket": "DEPS",
+   "minus": "-",
+   "plaintiff": "TESTOWNER 7A4C51"
+  },
+  {
+   "amount": "8,030.45",
+   "case_no": "A 1603739",
+   "created_by": "CPIS",
+   "defendant": "TESTOWNER A39C77",
+   "deposit_date": "11/09/2022",
+   "docket": "DEPS",
+   "minus": "-",
+   "plaintiff": "TESTOWNER A86D56"
+  },
+  {
+   "amount": "594.59",
+   "case_no": "A 1604564",
+   "created_by": "CPIS",
+   "defendant": "TESTOWNER 31EEF3",
+   "deposit_date": "02/24/2022",
+   "docket": "DEPS",
+   "minus": "-",
+   "plaintiff": "TESTOWNER 5C462A NA"
+  },
+  {
+   "amount": "230.85",
+   "case_no": "A 1704453",
+   "created_by": "CPIS",
+   "defendant": "TESTOWNER 440BB1",
+   "deposit_date": "02/15/2022",
+   "docket": "DEPS",
+   "minus": "-",
+   "plaintiff": "TESTOWNER 5C462A NA"
+  },
+  {
+   "amount": "5.00",
+   "case_no": "A 1704934",
+   "created_by": "NIAL",
+   "defendant": "TESTOWNER 73D0E4",
+   "deposit_date": "08/03/2022",
+   "docket": "DEPS",
+   "minus": "-",
+   "plaintiff": "TESTOWNER 64A316 INC"
+  }
+ ],
+ "url": "https://www.courtclerk.org/forms/excess_funds_list.pdf"
+}

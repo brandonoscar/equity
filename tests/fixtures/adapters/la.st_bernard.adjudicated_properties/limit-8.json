@@ -1,0 +1,78 @@
+{
+ "layer": "https://lucity.sbpg.net/arcgis/rest/services/ComDev/Adjudicated/MapServer/0",
+ "rows": [
+  {
+   "Assessed_Value": 116.0,
+   "ESRI_OID": 1,
+   "FullAddress": " ",
+   "LTCStatus": "AJ",
+   "Owner_Name": "TESTOWNER 823BB4",
+   "ParcelNumber": "20070040089A",
+   "Subdivision": "CAROLYN PARK SUBDIVISION"
+  },
+  {
+   "Assessed_Value": 1166.0,
+   "ESRI_OID": 2,
+   "FullAddress": "8529 TEST ST",
+   "LTCStatus": "AJ",
+   "Owner_Name": "TESTOWNER 475023",
+   "ParcelNumber": "200703100582",
+   "Subdivision": "CAROLYN PARK SUBDIVISION"
+  },
+  {
+   "Assessed_Value": 2200.0,
+   "ESRI_OID": 3,
+   "FullAddress": "1892 TEST ST",
+   "LTCStatus": "AJ",
+   "Owner_Name": "TESTOWNER 767928 LLC",
+   "ParcelNumber": "20070330735A",
+   "Subdivision": "CAROLYN PARK SUBDIVISION"
+  },
+  {
+   "Assessed_Value": 2200.0,
+   "ESRI_OID": 4,
+   "FullAddress": "5449 TEST ST",
+   "LTCStatus": "AJ",
+   "Owner_Name": "TESTOWNER 767928 LLC",
+   "ParcelNumber": "200704501194",
+   "Subdivision": "CAROLYN PARK SUBDIVISION"
+  },
+  {
+   "Assessed_Value": 2200.0,
+   "ESRI_OID": 5,
+   "FullAddress": "4716 TEST ST",
+   "LTCStatus": "AJ",
+   "Owner_Name": "TESTOWNER 767928 LLC",
+   "ParcelNumber": "200704501197",
+   "Subdivision": "CAROLYN PARK SUBDIVISION"
+  },
+  {
+   "Assessed_Value": 288.0,
+   "ESRI_OID": 6,
+   "FullAddress": " ",
+   "LTCStatus": "AJ",
+   "Owner_Name": "TESTOWNER 21E218",
+   "ParcelNumber": "20090080000F",
+   "Subdivision": "FRISCOVILLE SUBDIVISION"
+  },
+  {
+   "Assessed_Value": 3200.0,
+   "ESRI_OID": 7,
+   "FullAddress": "3002 TEST ST",
+   "LTCStatus": "AJ",
+   "Owner_Name": "TESTOWNER E016A7 LLC",
+   "ParcelNumber": "3005201A672A",
+   "Subdivision": "BUCCANEER VILLA NORTH"
+  },
+  {
+   "Assessed_Value": 514.0,
+   "ESRI_OID": 8,
+   "FullAddress": "2113 TEST ST",
+   "LTCStatus": "AJ",
+   "Owner_Name": "TESTOWNER C719B4",
+   "ParcelNumber": "3019002D0029",
+   "Subdivision": "CHALMETTE VISTA SUBDIVISION"
+  }
+ ],
+ "where": "1=1"
+}

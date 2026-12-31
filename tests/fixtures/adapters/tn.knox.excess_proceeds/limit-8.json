@@ -1,0 +1,109 @@
+{
+ "rows": [
+  {
+   "city_redemption": "",
+   "county_redemption": "90 days",
+   "deed_instrument": "200101090045284",
+   "excess": "$12,784.02",
+   "file_number": "3",
+   "minimum_bid": "$4,215.98",
+   "owner": "TESTOWNER EB87BE",
+   "property_address": "8864 TEST ST",
+   "tax_id": "004-050",
+   "winning_bid": "$17,000.00",
+   "winning_bidder": "TESTOWNER 445326"
+  },
+  {
+   "city_redemption": "",
+   "county_redemption": "90 days",
+   "deed_instrument": "000019540000565",
+   "excess": "$44.23",
+   "file_number": "5",
+   "minimum_bid": "$2,855.77",
+   "owner": "TESTOWNER 328534",
+   "property_address": "912 TEST ST",
+   "tax_id": "005LB-00801",
+   "winning_bid": "$2,900.00",
+   "winning_bidder": "TESTOWNER F49C33"
+  },
+  {
+   "city_redemption": "",
+   "county_redemption": "90 days",
+   "deed_instrument": "200309220035105",
+   "excess": "$639.88",
+   "file_number": "15",
+   "minimum_bid": "$3,460.12",
+   "owner": "TESTOWNER 141737",
+   "property_address": "7208 TEST ST",
+   "tax_id": "011-065",
+   "winning_bid": "$4,100.00",
+   "winning_bidder": "TESTOWNER 319D1D"
+  },
+  {
+   "city_redemption": "",
+   "county_redemption": "90 days",
+   "deed_instrument": "201606280076270",
+   "excess": "$2,123.72",
+   "file_number": "16",
+   "minimum_bid": "$1,976.28",
+   "owner": "TESTOWNER D38AA0",
+   "property_address": "7069 TEST ST",
+   "tax_id": "011-11406",
+   "winning_bid": "$4,100.00",
+   "winning_bidder": "TESTOWNER 530241"
+  },
+  {
+   "city_redemption": "",
+   "county_redemption": "90 days",
+   "deed_instrument": "200411240043547",
+   "excess": "$39.08",
+   "file_number": "22",
+   "minimum_bid": "$3,760.92",
+   "owner": "TESTOWNER 0E410F",
+   "property_address": "7274 TEST ST",
+   "tax_id": "018-139",
+   "winning_bid": "$3,800.00",
+   "winning_bidder": "TESTOWNER B14C9D LLC"
+  },
+  {
+   "city_redemption": "",
+   "county_redemption": "90 days",
+   "deed_instrument": "000017240000710",
+   "excess": "$5,284.07",
+   "file_number": "23",
+   "minimum_bid": "$3,515.93",
+   "owner": "TESTOWNER 71C19D",
+   "property_address": "8625 TEST ST",
+   "tax_id": "018-175",
+   "winning_bid": "$8,800.00",
+   "winning_bidder": "TESTOWNER E54AB9"
+  },
+  {
+   "city_redemption": "",
+   "county_redemption": "90 days",
+   "deed_instrument": "000020110000130",
+   "excess": "$13,475.63",
+   "file_number": "41",
+   "minimum_bid": "$2,524.37",
+   "owner": "TESTOWNER 44EE0F",
+   "property_address": "1217 TEST ST",
+   "tax_id": "027-09401",
+   "winning_bid": "$16,000.00",
+   "winning_bidder": "TESTOWNER 17061E"
+  },
+  {
+   "city_redemption": "",
+   "county_redemption": "90 days",
+   "deed_instrument": "201105120065649",
+   "excess": "$5,344.08",
+   "file_number": "45",
+   "minimum_bid": "$2,655.92",
+   "owner": "TESTOWNER 505BFC",
+   "property_address": "4658 TEST ST",
+   "tax_id": "027-265",
+   "winning_bid": "$8,000.00",
+   "winning_bidder": "TESTOWNER 28BD1B"
+  }
+ ],
+ "url": "https://trustee.knoxcounty.org/assets/pdfs/TaxSale25-FiNAL_RESULTS_PDF.pdf"
+}

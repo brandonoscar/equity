@@ -8,6 +8,7 @@ from __future__ import annotations
 import dataclasses
 import json
 from datetime import date
+from fnmatch import fnmatchcase
 from pathlib import Path
 from typing import Any
 
@@ -443,6 +444,18 @@ def test_scoped_tables_give_the_same_tags(
         assert opportunities._scope(idx, None, ["39001-P1"]) == ""
     monkeypatch.setattr(opportunities, "_scope", lambda *_a: "")
     assert tags() == scoped
+
+
+def test_every_surplus_list_is_in_the_surplus_funds_category() -> None:
+    """A config with a `surplus:` block is money held for former owners: a list named another way
+    (tax_sale_surplus, resale_excess) was left out of the category without an error."""
+    config = Path(__file__).parents[1] / "config"
+    cats = yaml.safe_load((config / "opportunity_categories.yaml").read_text())["categories"]
+    rule = next(c for c in cats if c["id"] == "surplus_funds")["selectors"][0]
+    lists = [p.stem for p in sorted((config / "liens").glob("*.yaml"))
+             if (yaml.safe_load(p.read_text()) or {}).get("surplus")]  # fmt: skip
+    assert len(lists) > 50
+    assert [s for s in lists if not any(fnmatchcase(s, g) for g in rule["sources"])] == []
 
 
 def _whole(
