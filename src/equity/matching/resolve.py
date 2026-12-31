@@ -849,7 +849,7 @@ def _court_debtors(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str
     'named'; a case with several debtors can hold a judgment against each. Only for a judgment
     whose source names none, its case's debtors owe it, judgment_debtor 'cant_tell': the
     source does not say which of them it is against (never read as "not against them").
-    A 'satisfied' judgment event releases it."""
+    A 'satisfied' or 'vacated' judgment event releases it (a vacated judgment is owed by no one)."""
     _view(con, "c_party", lake, sources, "party")
     _view(con, "c_cp", lake, sources, "case_party")
     _view(con, "c_judg", lake, sources, "judgment")
@@ -861,7 +861,9 @@ def _court_debtors(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str
     con.execute("""
         CREATE TEMP TABLE court_debtor AS
         SELECT DISTINCT judgment_uid, party_id, 'named' AS judgment_debtor FROM c_obl
-        WHERE judgment_uid IN (SELECT judgment_uid FROM c_judg);
+        WHERE judgment_uid IN (SELECT judgment_uid FROM c_judg)
+          -- an obligor row whose party is not in the source names no one
+          AND party_id IN (SELECT party_id FROM c_party);
         INSERT INTO court_debtor
         SELECT DISTINCT j.judgment_uid, cp.party_id, 'cant_tell'
         FROM c_judg j
@@ -899,7 +901,7 @@ def _court_debtors(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str
         SELECT DISTINCT p.party_id, p.raw_name, p.party_kind, p.org_name_norm,
                j.judgment_uid, j.source_id, 'COURT_JUDGMENT', j.entered_on, j.principal,
                EXISTS (SELECT 1 FROM c_event e WHERE e.judgment_uid = j.judgment_uid
-                       AND e.event = 'satisfied'),
+                       AND e.event IN ('satisfied', 'vacated')),
                name_key(p.raw_name), suffix_key(p.raw_name), a.addr_key, a.town_key, a.zip5,
                j.jurisdiction, cd.judgment_debtor
         FROM c_judg j
@@ -1934,12 +1936,17 @@ def match(
         -- Last, so no evidence lifts them: debts of a list that never says which were paid.
         UPDATE matches SET decision = 'review', corroborated_by = NULL
         WHERE debtor_party_id IN ({review_only_debtors()});
-        -- The latest year's value; two values for that year: the lower (never overstated).
+        -- The latest year that gives a value; in that year an appraisal before an assessment
+        -- (an assessment can be a fraction of value), a value above 0 before a 0 (a row of
+        -- land value only), then the lower of two (never overstated).
         CREATE TEMP TABLE parcel_value AS
         SELECT parcel_uid, coalesce(appraised_total, assessed_value) AS value
         FROM o_assess
+        WHERE coalesce(appraised_total, assessed_value) IS NOT NULL
         QUALIFY row_number() OVER (PARTITION BY parcel_uid ORDER BY tax_year DESC NULLS LAST,
-                                   coalesce(appraised_total, assessed_value) NULLS LAST) = 1;
+                                   appraised_total IS NULL,
+                                   coalesce(appraised_total, assessed_value) <= 0,
+                                   coalesce(appraised_total, assessed_value)) = 1;
         CREATE TEMP TABLE value_estimates AS
         WITH lots AS (
             SELECT DISTINCT parcel_uid FROM matches
