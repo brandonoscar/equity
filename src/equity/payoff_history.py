@@ -1,22 +1,27 @@
-"""Payment odds: of past judgments like this one, what share the court shows paid, and when.
+"""Satisfaction history: of past judgments in one court, what share it shows satisfied, and when.
 
-    uv run python -m equity.payoff_history table --lake data/lake SOURCE ... [--out DIR]
-    uv run python -m equity.payoff_history like  --lake data/lake SOURCE JUDGMENT_UID
+    uv run python -m equity.payoff_history table   --lake data/lake SOURCE ... [--same-day-in]
+    uv run python -m equity.payoff_history similar --lake data/lake SOURCE JUDGMENT_UID
 
 `table` reads each source's stored judgment rows (judgment, judgment_event, claim_holder, party,
 court_case where present) and writes, per source x judgment kind x creditor class x amount band
-x entry-year cohort, the number of judgments and the share with a `satisfied` ending dated within
-1, 3 and 5 years of entry, and the share with a `vacated` ending within the same horizons. It
-writes data/derived/payment_odds/payment_odds.csv and .json and prints a summary. `like` finds
-one judgment's own source, kind, class and band and prints the rows that describe judgments
-like it, from the narrowest to the source as a whole.
+x entry-year cohort, the number of debts and the share with a `satisfied` ending dated within
+1, 3 and 5 years of entry, and the share with a `vacated` ending within the same horizons, to
+data/derived/satisfaction_history/satisfaction_history.csv and .json, with a printed summary.
+`similar` prints the history of past judgments similar to one judgment (same source, kind,
+class and band, then coarser): it describes those judgments, and is no forecast for this one.
 
 Every rule is exact and stated here; no model, no fitted score, no guess:
 
+  * **Debts, not rows.** A court can enter one judgment row per defendant. Rows of one source
+    with the same case, entry date and principal are one debt (`merge_debts`), satisfied when
+    any of its rows is; every count and share is over debts (`n_debts`; `n_judgment_rows` is
+    also given).
   * **Censoring.** A judgment counts toward the h-year share only when entry + h years is on or
     before the day the source last read it (`retrieved_at` of its judgment row): a judgment
     entered two years before it was read is in the 1-year share and not in the 3- or 5-year
-    shares. A cohort too young for a horizon shows `not old enough`.
+    shares. A cohort too young for a horizon shows `not old enough`. A debt entered after the
+    day it was read (a typo year) is in no row: it is counted under `entered_after_read`.
   * **Dense-ending start.** A source reads cases by day from its config's `first_day`. A
     judgment entered before the first whole year of that window is in the data only because
     something later happened on its case (often the satisfaction itself), so its shares would
@@ -25,10 +30,10 @@ Every rule is exact and stated here; no model, no fitted score, no guess:
     the year after (`dense_start_year`); `--dense-start SOURCE=YEAR` sets it by hand.
   * **Undated endings.** A satisfied or vacated ending with no date cannot be placed in a
     horizon: the judgment is left out of every horizon's denominator and counted as `undated`.
-    An ending dated before the entry date counts as within every horizon (the court's own
-    dates; counted in `ended_before_entry`); a satisfaction dated the entry day itself is
-    counted in `satisfied_on_entry_day` (paid at entry, or a court that dates it so: the data
-    cannot tell which).
+    An ending dated before the entry date is left out the same way (`ended_before_entry`). A
+    satisfaction dated the entry day itself is a source artifact as often as a payment (one
+    court dates a third of its satisfactions so): it is left out the same way and counted in
+    `satisfied_dated_same_day_as_entry`; `--same-day-in` writes a second table with them in.
   * **Cohorts.** Each entry year; `all` pools every dense year (each horizon over the judgments
     old enough for it, so the 5-year share is over older cohorts than the 1-year share and can
     be lower); `all_5y_old` pools only judgments old enough for every horizon, so its 1-, 3-
@@ -38,8 +43,10 @@ Every rule is exact and stated here; no model, no fitted score, no guess:
     judgments, every share of that kind shows `source prints none`, never 0: there the court's
     data cannot tell.
   * **Creditor class** comes from the name of the judgment's original holder (claim_holder,
-    via original, else the case's plaintiff): a whole name in EXACT_NAMES, else the word lists
-    in CREDITOR_WORDS, first class in CLASS_ORDER that matches; a name matching no list is
+    via original, else the case's plaintiff): a whole name in EXACT_NAMES; else government when
+    a government word is in the name (or a GOVERNMENT_START word starts it) and no insurer word
+    is; else the other word lists in CREDITOR_WORDS, first class in CLASS_ORDER that matches;
+    a name matching no list is
     `business` when it carries a business form word (BUSINESS_WORDS) or the party is an org,
     else `individual` (so an org the source did not mark, with no form word, reads as an
     individual); no holder or no name is `unknown`. A judgment with several holders takes the
@@ -50,7 +57,7 @@ Every rule is exact and stated here; no model, no fitted score, no guess:
     **Amount band** is the printed principal, in AMOUNT_BANDS; no principal is
     `unknown`.
 
-These are historical shares of what one court recorded. They are not a prediction for any one
+These are historical shares of what one court recorded. They are not a forecast for any one
 debtor, and must not be used for credit, insurance, employment or housing decisions or as a
 consumer report (FCRA). A judgment with no satisfied ending is not proof it is unpaid: debtors
 pay without a satisfaction being filed.
@@ -79,14 +86,16 @@ __all__ = [
     "CREDITOR_WORDS",
     "HORIZONS",
     "MIN_N",
+    "HistoryRow",
     "Judgment",
-    "OddsRow",
     "amount_band",
     "creditor_class",
     "dense_start_year",
+    "history_table",
     "judgment_kind",
     "load_source",
-    "odds_table",
+    "merge_debts",
+    "similar_rows",
     "within",
 ]
 
@@ -138,8 +147,12 @@ CREDITOR_WORDS: dict[str, tuple[str, ...]] = {
         "TAX CLAIM BUREAU",
         "DEPARTMENT OF",
         "DEPT OF",
-        "UNITED STATES",
         "INTERNAL REVENUE",
+        "TREASURY",
+        "TURNPIKE",
+        "PROBATION",
+        "CLERK OF COURTS",
+        "CLERK OF COURT",
         "AUTHORITY",
         "MUNICIPAL",
         "TREASURER",
@@ -175,7 +188,7 @@ CREDITOR_WORDS: dict[str, tuple[str, ...]] = {
         "HILCO RECEIVABLES",
         "WORLDWIDE ASSET",
         "NORTHSTAR CAPITAL",
-        "AMERICAN EXPRESS CENTURION",
+        "CAVALRY",
         "CALVARY SPV",
         "CREDIT CORP SOLUTIONS",
         "SECOND ROUND SUB",
@@ -192,8 +205,6 @@ CREDITOR_WORDS: dict[str, tuple[str, ...]] = {
     "bank_or_lender": (
         "BANK",
         "BANCORP",
-        "N A",
-        "NA",
         "NATIONAL ASSOCIATION",
         "CREDIT UNION",
         "FCU",
@@ -223,6 +234,9 @@ CREDITOR_WORDS: dict[str, tuple[str, ...]] = {
         "NAVIENT",
         "NELNET",
         "PEOPLESBANK",
+        "MR COOPER",
+        "JPMORGAN",
+        "CHASE",
         "CITIMORTGAGE",
         "NEWREZ",
         "SHELLPOINT",
@@ -264,6 +278,9 @@ CREDITOR_WORDS: dict[str, tuple[str, ...]] = {
         "INDEMNITY",
         "ASSURANCE",
         "UNDERWRITERS",
+        "FIDELITY",
+        "GUARANTY",
+        "SURETY",
     ),
     "landlord_or_housing": (
         "APARTMENTS",
@@ -320,6 +337,8 @@ def judgment_kind(case_type: str | None, judgment_type: str | None = None) -> st
     return next((k for k in KIND_ORDER if _has(norm, KIND_WORDS[k])), "other_case_type")
 
 
+# Government words that count only at the start of a name ("UNITED STATES FIDELITY ..." is not).
+GOVERNMENT_START = ("UNITED STATES", "U S", "USA")
 # Whole names (after the same normalising) that are a class by themselves.
 EXACT_NAMES: dict[str, str] = {
     "USA": "government",
@@ -357,6 +376,21 @@ BUSINESS_WORDS = (
     "CAPITAL",
     "RECOVERY",
     "RECEIVABLES",
+    "LIMITED",
+    "PLLC",
+    "PLC",
+    "HOLDINGS",
+    "PARTNERS",
+    "INVESTMENTS",
+    "MANAGEMENT",
+    "SOLUTIONS",
+    "SYSTEM",
+    "SYSTEMS",
+    "INDUSTRIES",
+    "FOUNDATION",
+    "UNIVERSITY",
+    "COLLEGE",
+    "CENTER",
 )
 
 _NON = re.compile(r"[^A-Z0-9]+")
@@ -377,7 +411,12 @@ def creditor_class(name: str | None, party_kind: str | None = None) -> str:
     norm = _norm(name)
     if norm.strip() in EXACT_NAMES:
         return EXACT_NAMES[norm.strip()]
-    for cls in CLASS_ORDER:
+    government = _has(norm, CREDITOR_WORDS["government"]) or any(
+        norm.startswith(f" {w} ") for w in GOVERNMENT_START
+    )
+    if government and not _has(norm, CREDITOR_WORDS["insurer"]):
+        return "government"
+    for cls in CLASS_ORDER[1:]:
         if cls in CREDITOR_WORDS and _has(norm, CREDITOR_WORDS[cls]):
             return cls
     if party_kind == "org" or _has(norm, BUSINESS_WORDS):
@@ -411,7 +450,7 @@ def dense_start_year(first_day: date) -> int:
 
 @dataclass(frozen=True)
 class Judgment:
-    """One judgment as the payment-odds table needs it (all fields from stored rows)."""
+    """One judgment row, or one debt merged from rows (all fields from stored rows)."""
 
     source: str
     uid: str
@@ -424,22 +463,66 @@ class Judgment:
     satisfied_undated: bool = False
     vacated_on: date | None = None
     vacated_undated: bool = False
+    case_uid: str | None = None  # None: the uid up to its last ':'
+    rows: int = 1  # judgment rows behind this debt
+
+    def case(self) -> str:
+        return self.case_uid or self.uid.rsplit(":", 1)[0]
+
+
+def _earliest(dates: Iterable[date | None]) -> date | None:
+    got = [d for d in dates if d is not None]
+    return min(got) if got else None
+
+
+def merge_debts(judgments: Iterable[Judgment]) -> list[Judgment]:
+    """One Judgment per debt: rows of one source with the same case, entry date and principal
+    (a court that enters one judgment row per defendant). The debt is satisfied (vacated) when
+    any of its rows is, on the earliest such date; undated only when no row has a date. It
+    takes the first creditor class in CLASS_ORDER, the first kind by name, the earliest read
+    day, the smallest uid."""
+    groups: dict[tuple[str, str, date, float | None], list[Judgment]] = defaultdict(list)
+    for j in judgments:
+        groups[(j.source, j.case(), j.entered_on, j.principal)].append(j)
+    out = []
+    for (source, case, entered, principal), js in groups.items():
+        sat, vac = _earliest(j.satisfied_on for j in js), _earliest(j.vacated_on for j in js)
+        out.append(
+            Judgment(
+                source=source,
+                uid=min(j.uid for j in js),
+                entered_on=entered,
+                read_on=min(j.read_on for j in js),
+                kind=min(j.kind for j in js),
+                creditor=first_class(j.creditor for j in js),
+                principal=principal,
+                satisfied_on=sat,
+                satisfied_undated=sat is None and any(j.satisfied_undated for j in js),
+                vacated_on=vac,
+                vacated_undated=vac is None and any(j.vacated_undated for j in js),
+                case_uid=case,
+                rows=sum(j.rows for j in js),
+            )
+        )
+    return sorted(out, key=lambda j: (j.source, j.uid))
 
 
 def within(j: Judgment, years: int) -> tuple[bool, bool, bool] | None:
     """(eligible, satisfied within, vacated within) for one horizon; None when the judgment
-    is too young for it (entry + years after the day it was read)."""
+    is too young for it (entry + years after the day it was read). An ending dated before
+    entry is never within (the table leaves such a judgment out of the shares)."""
     deadline = _plus_years(j.entered_on, years)
     if deadline > j.read_on:
         return None
-    sat = j.satisfied_on is not None and j.satisfied_on <= deadline
-    vac = j.vacated_on is not None and j.vacated_on <= deadline
+    sat = j.satisfied_on is not None and j.entered_on <= j.satisfied_on <= deadline
+    vac = j.vacated_on is not None and j.entered_on <= j.vacated_on <= deadline
     return True, sat, vac
 
 
 @dataclass
 class _Acc:
     n: int = 0
+    rows: int = 0
     satisfied_ever: int = 0
     vacated_ever: int = 0
     undated: int = 0
@@ -449,18 +532,21 @@ class _Acc:
     sat: dict[int, int] = field(default_factory=lambda: dict.fromkeys(HORIZONS, 0))
     vac: dict[int, int] = field(default_factory=lambda: dict.fromkeys(HORIZONS, 0))
 
-    def add(self, j: Judgment) -> None:
+    def add(self, j: Judgment, same_day_in: bool) -> None:
         self.n += 1
+        self.rows += j.rows
         self.satisfied_ever += j.satisfied_on is not None or j.satisfied_undated
         self.vacated_ever += j.vacated_on is not None or j.vacated_undated
-        self.same_day += j.satisfied_on == j.entered_on
-        if (j.satisfied_on and j.satisfied_on < j.entered_on) or (
-            j.vacated_on and j.vacated_on < j.entered_on
-        ):
-            self.before_entry += 1
-        if j.satisfied_undated or j.vacated_undated:
-            self.undated += 1
-            return
+        same_day = j.satisfied_on == j.entered_on
+        self.same_day += same_day
+        before = (j.satisfied_on is not None and j.satisfied_on < j.entered_on) or (
+            j.vacated_on is not None and j.vacated_on < j.entered_on
+        )
+        self.before_entry += before
+        undated = j.satisfied_undated or j.vacated_undated
+        self.undated += undated
+        if undated or before or (same_day and not same_day_in):
+            return  # cannot be placed in a horizon: out of every share's denominator
         for h in HORIZONS:
             w = within(j, h)
             if w is None:
@@ -487,13 +573,14 @@ def _shares(num: Mapping[int, int], a: _Acc, printed: bool, min_n: int) -> dict[
 
 
 @dataclass(frozen=True)
-class OddsRow:
+class HistoryRow:
     source: str
     kind: str
     creditor: str
     band: str
-    cohort: str  # entry year, or "all" (every dense year pooled)
-    n: int
+    cohort: str  # entry year, "all" (every dense year pooled) or FIXED
+    n: int  # debts
+    rows: int  # judgment rows behind them
     satisfied_ever: int
     vacated_ever: int
     undated: int
@@ -510,12 +597,13 @@ class OddsRow:
             "creditor_class": self.creditor,
             "amount_band": self.band,
             "entry_cohort": self.cohort,
-            "n": self.n,
+            "n_debts": self.n,
+            "n_judgment_rows": self.rows,
             "satisfied_ever": self.satisfied_ever,
             "vacated_ever": self.vacated_ever,
             "undated_endings": self.undated,
             "ended_before_entry": self.ended_before_entry,
-            "satisfied_on_entry_day": self.satisfied_on_entry_day,
+            "satisfied_dated_same_day_as_entry": self.satisfied_on_entry_day,
         }
         for h in HORIZONS:
             d[f"n_{h}y"] = self.eligible[h]
@@ -534,24 +622,34 @@ GROUPINGS: tuple[tuple[bool, bool, bool], ...] = (
     (False, True, True),  # x class x band
     (True, True, True),  # x kind x class x band
 )
+AFTER_READ = "entered_after_read"  # not_recorded key: an entry date after the read day
 
 
-def odds_table(
-    judgments: Iterable[Judgment], dense_start: Mapping[str, int], min_n: int = MIN_N
-) -> tuple[list[OddsRow], dict[str, dict[int, int]]]:
-    """(rows, not_recorded): rows for judgments entered in or after their source's dense start
-    year; not_recorded counts the others per source and entry year (never in a share)."""
+def history_table(
+    judgments: Iterable[Judgment],
+    dense_start: Mapping[str, int],
+    min_n: int = MIN_N,
+    *,
+    same_day_in: bool = False,
+) -> tuple[list[HistoryRow], dict[str, dict[str, int]]]:
+    """(rows, not_recorded). Rows count debts (merge_debts) entered in or after their source's
+    dense start year and on or before the day they were read. not_recorded counts the other
+    debts per source: by entry year (before the dense start) and under AFTER_READ; never in a
+    share. same_day_in puts satisfactions dated the entry day back into the shares."""
     accs: dict[tuple[str, str, str, str, str], _Acc] = defaultdict(_Acc)
-    not_recorded: dict[str, dict[int, int]] = defaultdict(lambda: defaultdict(int))
+    not_recorded: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
     prints: dict[str, set[str]] = defaultdict(set)  # ending kinds a source shows at all
-    for j in judgments:
+    for j in merge_debts(judgments):
         if j.satisfied_on is not None or j.satisfied_undated:
             prints[j.source].add("satisfied")
         if j.vacated_on is not None or j.vacated_undated:
             prints[j.source].add("vacated")
         y = j.entered_on.year
+        if j.entered_on > j.read_on:
+            not_recorded[j.source][AFTER_READ] += 1
+            continue
         if y < dense_start.get(j.source, 0):
-            not_recorded[j.source][y] += 1
+            not_recorded[j.source][str(y)] += 1
             continue
         cohorts = (str(y), ALL, FIXED) if within(j, max(HORIZONS)) else (str(y), ALL)
         for by_kind, by_class, by_band in GROUPINGS:
@@ -563,15 +661,15 @@ def odds_table(
                     amount_band(j.principal) if by_band else ALL,
                     cohort,
                 )
-                accs[key].add(j)
+                accs[key].add(j, same_day_in)
     rows = []
     for key in sorted(accs):
         a = accs[key]
-
         rows.append(
-            OddsRow(
+            HistoryRow(
                 *key,
                 n=a.n,
+                rows=a.rows,
                 satisfied_ever=a.satisfied_ever,
                 vacated_ever=a.vacated_ever,
                 undated=a.undated,
@@ -672,8 +770,8 @@ def load_source(lake: Path, source: str) -> list[Judgment]:
                 if uid not in classes:
                     classes[uid] = cl
     out = []
-    rows = con.execute("SELECT judgment_uid, e, r, jt, ct, p FROM j").fetchall()
-    for uid, e, r, jt, ct, p in rows:
+    rows = con.execute("SELECT judgment_uid, case_uid, e, r, jt, ct, p FROM j").fetchall()
+    for uid, case_uid, e, r, jt, ct, p in rows:
         if e is None or r is None:
             continue
         s = ends.get(uid, {})
@@ -691,6 +789,7 @@ def load_source(lake: Path, source: str) -> list[Judgment]:
                 satisfied_undated=sat[1],
                 vacated_on=vac[0],
                 vacated_undated=vac[1],
+                case_uid=case_uid,
             )
         )
     return out
@@ -699,33 +798,33 @@ def load_source(lake: Path, source: str) -> list[Judgment]:
 # --- output -------------------------------------------------------------------------------
 
 LABEL = (
-    "Historical shares of judgments one court recorded as satisfied or vacated; not a "
-    "prediction for any one debtor. Not for credit, insurance, employment or housing "
-    "decisions, and not a consumer report (FCRA)."
+    "Satisfaction history: shares of past judgments one court recorded as satisfied or "
+    "vacated. Not a forecast for any one debtor. Not for credit, insurance, employment or "
+    "housing decisions, and not a consumer report (FCRA)."
 )
 
 
 def write(
-    rows: Sequence[OddsRow],
-    not_recorded: Mapping[str, Mapping[int, int]],
+    rows: Sequence[HistoryRow],
+    not_recorded: Mapping[str, Mapping[str, int]],
     dense_start: Mapping[str, int],
     out: Path,
+    stem: str = "satisfaction_history",
 ) -> tuple[Path, Path]:
     out.mkdir(parents=True, exist_ok=True)
     flat = [r.flat() for r in rows]
-    csv_path, json_path = out / "payment_odds.csv", out / "payment_odds.json"
+    csv_path, json_path = out / f"{stem}.csv", out / f"{stem}.json"
     with csv_path.open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(flat[0]) if flat else ["source"])
         w.writeheader()
         w.writerows(flat)
     doc = {
         "label": LABEL,
+        "counts": "n_debts (rows of one case with the same entry date and principal are one debt)",
         "min_n": MIN_N,
         "horizons_years": list(HORIZONS),
         "dense_start_year": dict(dense_start),
-        "not_recorded": {
-            s: {str(y): n for y, n in sorted(v.items())} for s, v in not_recorded.items()
-        },
+        "not_recorded": {s: dict(sorted(v.items())) for s, v in not_recorded.items()},
         "rows": flat,
     }
     json_path.write_text(json.dumps(doc, indent=1, sort_keys=False) + "\n")
@@ -735,7 +834,7 @@ def write(
 _SHORT = {TOO_FEW: "few", NOT_OLD: "young", NOT_PRINTED: "none"}
 
 
-def _line(r: OddsRow, label: str) -> str:
+def _line(r: HistoryRow, label: str) -> str:
     def cell(v: str) -> str:
         if v[:1].isdigit():
             return f"{float(v):6.1%}"
@@ -743,41 +842,48 @@ def _line(r: OddsRow, label: str) -> str:
 
     s = " ".join(cell(r.satisfied[h]) for h in HORIZONS)
     v = " ".join(cell(r.vacated[h]) for h in HORIZONS)
-    return f"  {label:<24} {r.n:>8,}  sat {s}   vac {v}"
+    return f"  {label:<24} {r.n:>8,} {r.rows:>8,}  sat {s}   vac {v}"
 
 
 def summary(
-    rows: Sequence[OddsRow],
-    not_recorded: Mapping[str, Mapping[int, int]],
+    rows: Sequence[HistoryRow],
+    not_recorded: Mapping[str, Mapping[str, int]],
     dense_start: Mapping[str, int],
 ) -> str:
     hz = "/".join(f"{h}y" for h in HORIZONS)
     lines = [
         LABEL,
-        f"shares within {hz} of entry, cohort {FIXED}: n = judgments entered in dense years and"
-        f" read {max(HORIZONS)}+ years after entry; few = under {MIN_N}, young = not old enough,"
-        " none = the source prints no such ending",
+        f"shares within {hz} of entry, cohort {FIXED}: debts entered in dense years and read"
+        f" {max(HORIZONS)}+ years after entry (columns: debts, judgment rows); few = under"
+        f" {MIN_N}, young = not old enough, none = the source prints no such ending",
         "",
     ]
     for src in sorted({r.source for r in rows} | set(not_recorded)):
-        nr = sum(not_recorded.get(src, {}).values())
+        nr = dict(not_recorded.get(src, {}))
+        after = nr.pop(AFTER_READ, 0)
+        top = next(
+            (r for r in rows if r.source == src and (r.kind, r.creditor, r.band, r.cohort)
+             == (ALL, ALL, ALL, FIXED)),
+            None,
+        )  # fmt: skip
+        same = top.satisfied_on_entry_day if top else 0
+        before = top.ended_before_entry if top else 0
         lines.append(
-            f"{src}  (dense from {dense_start.get(src, '?')}; {nr:,} earlier entries "
-            "not recorded, not in shares)"
+            f"{src}  (dense from {dense_start.get(src, '?')}; {sum(nr.values()):,} earlier debts"
+            f" and {after:,} entered after the read day not recorded; in the cohort, {same:,}"
+            f" satisfactions dated the entry day and {before:,} dated before it are out of the"
+            " shares)"
         )
-        mine = [
-            r
-            for r in rows
-            if r.source == src and r.cohort == FIXED and r.band == ALL and r.kind == ALL
-        ]
-        for r in mine:
-            lines.append(_line(r, "all" if r.creditor == ALL else r.creditor))
+        for r in rows:
+            if r.source == src and r.cohort == FIXED and r.band == ALL and r.kind == ALL:
+                lines.append(_line(r, "all" if r.creditor == ALL else r.creditor))
         lines.append("")
     return "\n".join(lines)
 
 
-def like(rows: Sequence[OddsRow], j: Judgment) -> list[OddsRow]:
-    """Rows describing judgments like j, narrowest first, cohort FIXED."""
+def similar_rows(rows: Sequence[HistoryRow], j: Judgment) -> list[HistoryRow]:
+    """The history of judgments similar to j (same source; same kind, class, band, then
+    coarser), cohort FIXED, narrowest first. A description of past judgments, not of j."""
     band = amount_band(j.principal)
     want = [
         (j.kind, j.creditor, band),
@@ -805,16 +911,28 @@ def _dense(sources: Sequence[str], overrides: Sequence[str]) -> dict[str, int]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="equity.payoff_history", description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(
+        prog="equity.payoff_history",
+        description="Satisfaction history of past court judgments (not a forecast for a debtor).",
+    )
     sub = ap.add_subparsers(dest="cmd", required=True)
-    t = sub.add_parser("table", help="write the payment-odds table")
+    t = sub.add_parser("table", help="write the satisfaction-history table")
     t.add_argument("sources", nargs="+")
-    lk = sub.add_parser("like", help="the rows for judgments like one judgment")
-    lk.add_argument("source")
-    lk.add_argument("judgment_uid")
-    for p in (t, lk):
+    t.add_argument(
+        "--same-day-in",
+        action="store_true",
+        help="also write a second table with entry-day satisfactions kept in the shares",
+    )
+    sm = sub.add_parser(
+        "similar",
+        help="the satisfaction history of past judgments similar to one judgment (not a "
+        "forecast for it)",
+    )
+    sm.add_argument("source")
+    sm.add_argument("judgment_uid")
+    for p in (t, sm):
         p.add_argument("--lake", type=Path, default=Path("data/lake"))
-        p.add_argument("--out", type=Path, default=Path("data/derived/payment_odds"))
+        p.add_argument("--out", type=Path, default=Path("data/derived/satisfaction_history"))
         p.add_argument("--dense-start", action="append", default=[], metavar="SOURCE=YEAR")
     a = ap.parse_args(argv)
     sources = list(a.sources) if a.cmd == "table" else [a.source]
@@ -827,25 +945,37 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 2
     judgments = [j for s in sources for j in load_source(a.lake, s)]
-    rows, nr = odds_table(judgments, dense)
+    rows, nr = history_table(judgments, dense)
     if a.cmd == "table":
         csv_path, json_path = write(rows, nr, dense, a.out)
         print(summary(rows, nr, dense))
         print(f"wrote {csv_path} and {json_path} ({len(rows):,} rows)")
+        if a.same_day_in:
+            rows2, nr2 = history_table(judgments, dense, same_day_in=True)
+            c2, j2 = write(rows2, nr2, dense, a.out, "satisfaction_history_same_day_in")
+            print("\nwith satisfactions dated the entry day kept in the shares:")
+            print(summary(rows2, nr2, dense))
+            print(f"wrote {c2} and {j2} ({len(rows2):,} rows)")
         return 0
-    mine = next((j for j in judgments if j.uid == a.judgment_uid), None)
-    if mine is None:
+    debts = merge_debts(judgments)
+    row = next((j for j in judgments if j.uid == a.judgment_uid), None)
+    if row is None:
         print(f"{a.judgment_uid}: not in {sources[0]}", file=sys.stderr)
         return 1
     print(LABEL)
-    if mine.entered_on.year < dense[mine.source]:
+    print("History of similar past judgments. It describes them, not this judgment.")
+    if row.entered_on.year < dense[row.source]:
         print(
-            f"entered {mine.entered_on.year}, before the source's dense start "
-            f"{dense[mine.source]}: endings not recorded, no share applies"
+            f"entered {row.entered_on.year}, before the source's dense start "
+            f"{dense[row.source]}: endings not recorded there, no history shown"
         )
         return 0
-    print(f"kind={mine.kind} creditor_class={mine.creditor} band={amount_band(mine.principal)}")
-    for r in like(rows, mine):
+    mine = next(d for d in debts if d.source == row.source and d.case() == row.case()
+                and d.entered_on == row.entered_on and d.principal == row.principal)  # fmt: skip
+    print(f"similar = kind {mine.kind}, creditor class {mine.creditor}, "
+          f"amount band {amount_band(mine.principal)}")  # fmt: skip
+    print(f"  {'kind/class/band':<24} {'debts':>8} {'rows':>8}")
+    for r in similar_rows(rows, mine):
         print(_line(r, f"{r.kind}/{r.creditor}/{r.band}"))
     return 0
 

@@ -1,4 +1,4 @@
-"""Payment-odds table (equity.payoff_history) on made-up judgments."""
+"""Satisfaction-history table (equity.payoff_history) on made-up judgments."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import duckdb
 import pytest
 
 from equity import payoff_history as ph
-from equity.payoff_history import Judgment, odds_table
+from equity.payoff_history import Judgment, history_table
 
 READ = date(2026, 12, 17)
 SRC = "pa.testcounty.civil_judgments"
@@ -37,6 +37,7 @@ def _j(
         satisfied_on=sat,
         satisfied_undated=sat_undated,
         vacated_on=vac,
+        case_uid=f"{source}:C{i}",
     )
 
 
@@ -45,7 +46,7 @@ def _j(
 PRINTS = _j(9999, date(2010, 1, 1), sat=date(2017, 1, 1), vac=date(2017, 2, 1))
 
 
-def _row(rows: list[ph.OddsRow], cohort: str = "all", **dims: str) -> ph.OddsRow:
+def _row(rows: list[ph.HistoryRow], cohort: str = "all", **dims: str) -> ph.HistoryRow:
     want = {"kind": "all", "creditor": "all", "band": "all", **dims}
     return next(
         r for r in rows if r.cohort == cohort and all(getattr(r, k) == v for k, v in want.items())
@@ -83,6 +84,17 @@ def _row(rows: list[ph.OddsRow], cohort: str = "all", **dims: str) -> ph.OddsRow
         ("TEST STATE INSURANCE COMPANY", "org", "insurer"),
         ("TEST VIEW NURSING LP", "org", "medical"),
         ("TEST GENERAL HOSPITAL", "org", "medical"),
+        ("U S Treasury Department", "org", "government"),
+        ("Pennsylvania Turnpike Commission", "org", "government"),
+        ("Testcounty County Probation Services", "org", "government"),
+        ("Testcounty County Clerk of Courts", "org", "government"),
+        ("American Express Centurion Bank", "org", "bank_or_lender"),
+        ("Cavalry Investments", "org", "consumer_debt_buyer"),
+        ("Mr Cooper", "unknown", "bank_or_lender"),
+        ("TESTOWNER KIM NA", "person", "individual"),  # a given name, not N.A.
+        ("UNITED STATES FIDELITY AND GUARANTY COMPANY", "org", "insurer"),
+        ("TESTNAME HOLDINGS", "unknown", "business"),  # org word, source left kind unknown
+        ("TEST WIDGET SOLUTIONS", "unknown", "business"),
         ("TEST HEALTH SYSTEM", "org", "medical"),
         ("TEST RIDGE APARTMENTS", "org", "landlord_or_housing"),
         ("TEST PLUMBING INC", "unknown", "business"),
@@ -187,7 +199,7 @@ def test_within_censors_young_judgments() -> None:
 def test_two_year_old_judgment_not_in_three_year_share() -> None:
     old = [_j(i, date(2018, 3, 1), sat=date(2018, 9, 1) if i < 15 else None) for i in range(30)]
     young = [_j(100 + i, date(2024, 12, 1), sat=date(2025, 1, 1)) for i in range(30)]
-    rows, _ = odds_table(old + young, {SRC: 2017})
+    rows, _ = history_table(old + young, {SRC: 2017})
     pooled = _row(rows)
     assert pooled.n == 60
     assert pooled.eligible == {1: 60, 3: 30, 5: 30}
@@ -202,7 +214,7 @@ def test_two_year_old_judgment_not_in_three_year_share() -> None:
 def test_fixed_cohort_uses_the_same_judgments_for_every_horizon() -> None:
     old = [_j(i, date(2018, 3, 1), sat=date(2022, 1, 1) if i < 10 else None) for i in range(30)]
     young = [_j(100 + i, date(2024, 1, 1), sat=date(2024, 2, 1)) for i in range(30)]
-    rows, _ = odds_table(old + young, {SRC: 2017})
+    rows, _ = history_table(old + young, {SRC: 2017})
     pooled = _row(rows)
     assert (pooled.satisfied[1], pooled.satisfied[5]) == ("0.500", "0.333")  # falls: mix
     fixed = _row(rows, cohort=ph.FIXED)
@@ -222,8 +234,8 @@ def test_feb_29_entry() -> None:
 def test_entries_before_dense_start_are_not_recorded() -> None:
     early = [_j(i, date(2012, 5, 1), sat=date(2017, 3, 1)) for i in range(40)]
     late = [_j(100 + i, date(2018, 5, 1)) for i in range(40)]
-    rows, not_recorded = odds_table(early + late, {SRC: 2017})
-    assert not_recorded == {SRC: {2012: 40}}
+    rows, not_recorded = history_table(early + late, {SRC: 2017})
+    assert not_recorded == {SRC: {"2012": 40}}
     assert {r.cohort for r in rows} == {"2018", "all", ph.FIXED}
     pooled = _row(rows)
     assert pooled.n == 40
@@ -234,8 +246,8 @@ def test_dense_start_per_source() -> None:
     other = "pa.othercounty.civil_judgments"
     js = [_j(i, date(2016, 6, 1)) for i in range(30)]
     js += [_j(100 + i, date(2016, 6, 1), source=other) for i in range(30)]
-    rows, nr = odds_table(js, {SRC: 2017, other: 2016})
-    assert nr == {SRC: {2016: 30}}
+    rows, nr = history_table(js, {SRC: 2017, other: 2016})
+    assert nr == {SRC: {"2016": 30}}
     assert {r.source for r in rows} == {other}
 
 
@@ -243,7 +255,7 @@ def test_dense_start_per_source() -> None:
 
 
 def test_too_few() -> None:
-    rows, _ = odds_table([PRINTS, *(_j(i, date(2018, 1, 1)) for i in range(29))], {SRC: 2017})
+    rows, _ = history_table([PRINTS, *(_j(i, date(2018, 1, 1)) for i in range(29))], {SRC: 2017})
     r = _row(rows)
     assert r.n == 29
     assert set(r.satisfied.values()) == {ph.TOO_FEW}
@@ -253,24 +265,24 @@ def test_too_few() -> None:
 def test_too_few_on_a_horizon_only() -> None:
     old = [_j(i, date(2018, 1, 1)) for i in range(10)]
     young = [_j(100 + i, date(2025, 6, 1)) for i in range(30)]
-    r = _row(odds_table([PRINTS, *old, *young], {SRC: 2017})[0])
+    r = _row(history_table([PRINTS, *old, *young], {SRC: 2017})[0])
     assert r.satisfied[1] == "0.000"  # 40 eligible
     assert r.satisfied[3] == ph.TOO_FEW  # 10 eligible
 
 
 def test_source_that_prints_no_ending_is_not_zero() -> None:
     js = [_j(i, date(2018, 1, 1), sat=date(2018, 6, 1) if i < 10 else None) for i in range(40)]
-    r = _row(odds_table(js, {SRC: 2017})[0])
+    r = _row(history_table(js, {SRC: 2017})[0])
     assert r.satisfied[1] == "0.250"
     assert set(r.vacated.values()) == {ph.NOT_PRINTED}  # no vacated ending anywhere: can't tell
-    r = _row(odds_table([*js, PRINTS], {SRC: 2017})[0])
+    r = _row(history_table([*js, PRINTS], {SRC: 2017})[0])
     assert r.vacated[1] == "0.000"
 
 
 def test_undated_ending_out_of_horizons() -> None:
     js = [_j(i, date(2018, 1, 1), sat=date(2018, 2, 1)) for i in range(30)]
     js.append(_j(99, date(2018, 1, 1), sat_undated=True))
-    r = _row(odds_table(js, {SRC: 2017})[0])
+    r = _row(history_table(js, {SRC: 2017})[0])
     assert r.n == 31
     assert r.undated == 1
     assert r.satisfied_ever == 31
@@ -281,25 +293,71 @@ def test_undated_ending_out_of_horizons() -> None:
 def test_vacated_kept_separate() -> None:
     js = [_j(i, date(2018, 1, 1), vac=date(2018, 3, 1)) for i in range(10)]
     js += [_j(100 + i, date(2018, 1, 1), sat=date(2020, 6, 1)) for i in range(20)]
-    r = _row(odds_table(js, {SRC: 2017})[0])
+    r = _row(history_table(js, {SRC: 2017})[0])
     assert r.vacated[1] == "0.333"
     assert r.satisfied[1] == "0.000"
     assert r.satisfied[3] == "0.667"
     assert r.vacated_ever == 10
 
 
-def test_ending_before_entry_counts_within() -> None:
-    js = [_j(i, date(2018, 5, 1), sat=date(2018, 4, 1)) for i in range(30)]
-    r = _row(odds_table(js, {SRC: 2017})[0])
-    assert r.ended_before_entry == 30
-    assert r.satisfied[1] == "1.000"
+def test_ending_before_entry_left_out_like_undated() -> None:
+    js = [_j(i, date(2018, 5, 1), sat=date(2018, 4, 1) if i < 5 else None) for i in range(35)]
+    r = _row(history_table(js, {SRC: 2017})[0])
+    assert r.n == 35
+    assert r.ended_before_entry == 5
+    assert r.eligible[1] == 30
+    assert r.satisfied[1] == "0.000"
 
 
-def test_satisfied_on_entry_day_counted() -> None:
-    js = [_j(i, date(2018, 5, 1), sat=date(2018, 5, 1) if i < 12 else None) for i in range(30)]
-    r = _row(odds_table(js, {SRC: 2017})[0])
+def test_satisfied_16_years_before_entry_is_not_within() -> None:
+    j = Judgment(SRC, "u", date(2018, 1, 1), READ, satisfied_on=date(2002, 1, 1))
+    assert ph.within(j, 1) == (True, False, False)
+
+
+def test_entry_after_read_day_goes_nowhere() -> None:
+    old = [_j(i, date(2018, 1, 1)) for i in range(40)]
+    typo = _j(99, date(5022, 1, 1))
+    rows, nr = history_table([PRINTS, *old, typo], {SRC: 2017})
+    assert not any(r.cohort == "5022" for r in rows)
+    assert _row(rows).n == 40
+    assert nr[SRC][ph.AFTER_READ] == 1
+
+
+def test_one_debt_counted_once_however_many_defendant_rows() -> None:
+    # Three rows of one case, same entry day and principal: one debt, satisfied if any row is.
+    same = [
+        Judgment(SRC, f"{SRC}:C1:J{i}", date(2018, 1, 1), READ, principal=500.0,
+                 satisfied_on=date(2018, 6, 1) if i == 2 else None)
+        for i in range(3)
+    ]  # fmt: skip
+    others = [_j(10 + i, date(2018, 1, 1), principal=500.0) for i in range(30)]
+    rows, _ = history_table([*same, *others], {SRC: 2017})
+    top = _row(rows)
+    assert (top.n, top.rows) == (31, 33)
+    assert top.satisfied_ever == 1
+    assert top.satisfied[1] == "0.032"  # 1 of 31 debts, not 3 of 33 rows
+
+
+def test_merge_debts_keeps_different_amounts_and_dates_apart() -> None:
+    a = Judgment(SRC, f"{SRC}:C1:J1", date(2018, 1, 1), READ, principal=500.0)
+    b = Judgment(SRC, f"{SRC}:C1:J2", date(2018, 1, 1), READ, principal=600.0)
+    c = Judgment(SRC, f"{SRC}:C1:J3", date(2018, 2, 1), READ, principal=500.0)
+    d = Judgment(SRC, f"{SRC}:C1:J4", date(2018, 1, 1), READ, principal=500.0,
+                 creditor="government", satisfied_undated=True)  # fmt: skip
+    debts = ph.merge_debts([a, b, c, d])
+    assert len(debts) == 3
+    first = next(x for x in debts if x.principal == 500.0 and x.entered_on == date(2018, 1, 1))
+    assert (first.rows, first.creditor, first.satisfied_undated) == (2, "government", True)
+
+
+def test_satisfied_dated_entry_day_kept_out_unless_asked() -> None:
+    js = [_j(i, date(2018, 5, 1), sat=date(2018, 5, 1) if i < 12 else None) for i in range(42)]
+    r = _row(history_table(js, {SRC: 2017})[0])
     assert r.satisfied_on_entry_day == 12
-    assert r.satisfied[1] == "0.400"
+    assert r.eligible[1] == 30
+    assert r.satisfied[1] == "0.000"  # the same-day ones are a source artifact, not in shares
+    r = _row(history_table(js, {SRC: 2017}, same_day_in=True)[0])
+    assert r.satisfied[1] == "0.286"  # 12 of 42
 
 
 def test_split_by_class_and_band() -> None:
@@ -316,14 +374,14 @@ def test_split_by_class_and_band() -> None:
         )
         for i in range(30)
     ]
-    rows, _ = odds_table(js, {SRC: 2017})
+    rows, _ = history_table(js, {SRC: 2017})
     assert _row(rows, creditor="consumer_debt_buyer").satisfied[1] == "0.000"
     assert _row(rows, creditor="bank_or_lender").satisfied[1] == "1.000"
     assert _row(rows, band="25k_100k").satisfied[1] == "1.000"
     assert _row(rows, creditor="bank_or_lender", band="25k_100k").n == 30
     assert _row(rows, kind="money", creditor="bank_or_lender", band="25k_100k").n == 30
     assert _row(rows).satisfied[1] == "0.500"
-    hit = ph.like(rows, js[-1])
+    hit = ph.similar_rows(rows, js[-1])
     assert (hit[0].kind, hit[0].creditor, hit[0].band) == ("money", "bank_or_lender", "25k_100k")
     assert (hit[-1].kind, hit[-1].creditor, hit[-1].band) == ("all", "all", "all")
 
@@ -333,8 +391,8 @@ def test_deterministic() -> None:
         _j(i, date(2018 + i % 5, 1 + i % 12, 1), sat=date(2024, 1, 1) if i % 3 else None)
         for i in range(200)
     ]
-    a = odds_table(js, {SRC: 2017})
-    b = odds_table(list(reversed(js)), {SRC: 2017})
+    a = history_table(js, {SRC: 2017})
+    b = history_table(list(reversed(js)), {SRC: 2017})
     assert a == b
 
 
@@ -412,18 +470,24 @@ def test_load_source(tmp_path: Path) -> None:
     assert js[f"{SRC}:C35:J35"].kind == "no_case_type_money"
 
 
-def test_cli_table_and_like(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+def test_cli_table_and_similar(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     lake, out = _lake(tmp_path), tmp_path / "out"
     args = ["--lake", str(lake), "--out", str(out), "--dense-start", f"{SRC}=2017"]
     assert ph.main(["table", SRC, *args]) == 0
     text = capsys.readouterr().out
-    assert "not a prediction" in text and "FCRA" in text
-    assert "5 earlier entries not recorded" in text
-    doc = (out / "payment_odds.json").read_text()
+    assert "Not a forecast" in text and "FCRA" in text
+    assert "5 earlier debts" in text
+    doc = (out / "satisfaction_history.json").read_text()
     assert '"2012": 5' in doc
-    assert (out / "payment_odds.csv").read_text().startswith("source,kind,creditor_class")
-    assert ph.main(["like", SRC, f"{SRC}:C6:J6", *args]) == 0
-    assert "creditor_class=consumer_debt_buyer" in capsys.readouterr().out
-    assert ph.main(["like", SRC, f"{SRC}:C1:J1", *args]) == 0
+    head = (out / "satisfaction_history.csv").read_text()
+    assert head.startswith("source,kind,creditor_class,amount_band,entry_cohort,n_debts")
+    assert ph.main(["table", SRC, "--same-day-in", *args]) == 0
+    assert (out / "satisfaction_history_same_day_in.csv").exists()
+    capsys.readouterr()
+    assert ph.main(["similar", SRC, f"{SRC}:C6:J6", *args]) == 0
+    text = capsys.readouterr().out
+    assert "creditor class consumer_debt_buyer" in text
+    assert "not this judgment" in text
+    assert ph.main(["similar", SRC, f"{SRC}:C1:J1", *args]) == 0
     assert "not recorded" in capsys.readouterr().out
-    assert ph.main(["like", SRC, "nope", *args]) == 1
+    assert ph.main(["similar", SRC, "nope", *args]) == 1
