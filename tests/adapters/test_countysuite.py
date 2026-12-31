@@ -68,9 +68,34 @@ def _v2(jid: int, amount: float, creditors: bool = True, **disp: Any) -> dict[st
             **disp}  # fmt: skip
 
 
+def _placed_contact(cid: int, name: str, street: str, zip_code: str,
+             private: bool = False) -> dict[str, Any]:  # fmt: skip
+    """A case contact as the judgments call prints it, identity fields and all."""
+    return {
+        "ContactId": cid, "IsPrivate": private,
+        "Contact": {
+            "ContactId": cid, "LastNameFirstFullName": name, "FullName": name,
+            "SocialSecurityNumber": "000-00-0000", "DateOfBirth": "1970-01-01T00:00:00",
+            "Mobile": "555-0100", "Email": "x@example.invalid",
+            "ContactAddresses": [
+                {"ContactAddressId": 9, "IsMailing": False, "IsPrimary": False, "IsPrivate": False,
+                 "EndDate": "2020-01-01T00:00:00", "Sequence": 1,
+                 "Address": {"Address1": "OLD PLACE", "City": "GONE", "State": "PA",
+                             "PostalCode": "17000"}},
+                {"ContactAddressId": 10, "IsMailing": True, "IsPrimary": True, "IsPrivate": False,
+                 "EndDate": None, "Sequence": 2,
+                 "Address": {"Address1": street, "Address2": "APT 2", "City": "LANCASTER",
+                             "State": "pa", "PostalCode": zip_code, "Phone": "555-0101",
+                             "Notes": "call first"}},
+            ],
+        },
+    }  # fmt: skip
+
+
 class FakePortal:
-    def __init__(self, items: list[dict[str, Any]], status: int = 200) -> None:
-        self.items, self.status = items, status
+    def __init__(self, items: list[dict[str, Any]], status: int = 200,
+                 batch_status: int = 200) -> None:  # fmt: skip
+        self.items, self.status, self.batch_status = items, status, batch_status
         self.posts: list[dict[str, Any]] = []
         self.gets: list[str] = []
 
@@ -84,12 +109,42 @@ class FakePortal:
                   "Participants": [{"Contact": {"DateOfBirth": "1970-01-01"}}]}  # fmt: skip
         return 200, json.dumps(record).encode(), "application/json"
 
+    def case_judgments(self, case_ids: list[int]) -> bytes:
+        """The search page's own call: each case's judgment records, contacts and all."""
+        out = []
+        for it in self.items:
+            if it["CaseId"] not in case_ids:
+                continue
+            for j in it["Judgments"]:
+                out.append({
+                    "CaseId": it["CaseId"], "CaseJudgmentId": j["CaseJudgmentId"],
+                    "FilingDate": "2026-12-09T10:00:00.0000000", "Amount": 1234.5,
+                    "DispositionCategoryName": "S - Satisfied",
+                    "DispositionDate": "2026-12-12T09:00:00.0000000", "Notes": "",
+                    "DebtorContact": _placed_contact(2, "DOE, JANE", "12 TEST RD", "17601-1234"),
+                    "CreditorContact": _placed_contact(
+                        1, "ACME FUNDING LLC", "1 CREDITOR WAY", "10001"),
+                    "Participants": [
+                        {"Role": "DEBTOR", "CaseContact": _placed_contact(
+                            2, "DOE, JANE", "12 TEST RD", "17601-1234")},
+                        {"Role": "DEBTOR", "CaseContact": _placed_contact(
+                            3, "HIDDEN, PERSON", "9 SECRET LN", "17602", private=True)},
+                        {"Role": "CREDITOR", "CaseContact": _placed_contact(
+                            1, "ACME FUNDING LLC", "1 CREDITOR WAY", "10001")},
+                    ],
+                })  # fmt: skip
+        return json.dumps({"CaseJudgments": out}).encode()
+
     def post(self, url: str, headers: Mapping[str, str], body: bytes,
              timeout: float) -> tuple[int, bytes, str]:  # fmt: skip
         payload = json.loads(body)
         self.posts.append(payload)
         if self.status != 200:
             return self.status, b"<html>error</html>", "text/html"
+        if url.endswith("api/Case/Judgments"):
+            if self.batch_status != 200:
+                return self.batch_status, b"<html>not found</html>", "text/html"
+            return 200, self.case_judgments(payload["CaseIds"]), "application/json"
         start, size = payload["StartRow"], payload["MaxRows"]
         page = self.items[start : start + size]
         answer = {"Total": len(self.items), "TotalAvailable": len(self.items), "Items": page}
@@ -172,15 +227,77 @@ def test_fetch_keeps_judgment_cases_and_reads_dates_it_needs() -> None:
     data = json.loads(f.content)
     assert [c["CaseNumber"] for c in data["cases"]] == ["CI-26-1", "CI-26-2"]
     assert all(p["Name"] != "HIDDEN, PERSON" for c in data["cases"] for p in c["Participants"])
-    # Only the civil case's judgment needs its own record, and only four fields are kept.
-    assert portal.gets == [_adapter(portal).config.base_url + "api/Case/11/Judgment/101"]
+    # One call reads both kept cases' judgments; only the civil case's record is kept, and only
+    # four fields of it.
+    assert portal.gets == [] and portal.posts[-1] == {"CaseIds": [10, 11]}
+    assert list(data["judgment_records"]) == ["101"]
     assert set(data["judgment_records"]["101"]) == {
         "FilingDate",
         "Amount",
         "DispositionCategoryName",
         "DispositionDate",
     }
+    # Each case keeps its debtor's current, public address and nothing else of the contact.
+    assert data["cases"][0]["DebtorAddresses"] == [
+        {"ContactId": 2, "Name": "DOE, JANE", "Address1": "12 TEST RD", "Address2": "APT 2",
+         "City": "LANCASTER", "State": "pa", "PostalCode": "17601-1234"},
+    ]  # fmt: skip
+    for gone in (b"CREDITOR WAY", b"SECRET LN", b"OLD PLACE", b"000-00-0000", b"1970-01-01",
+                 b"555-01", b"example.invalid", b"call first"):  # fmt: skip
+        assert gone not in f.content
     assert f.request.endswith("api/v2/Case/Search?day=2026-12-01")
+
+
+def test_a_site_without_the_judgments_call_is_read_one_judgment_at_a_time() -> None:
+    items = [
+        _item(10, "CI-26-1", "JUDGMENT - MDJ", [_v2(100, 6913.92)]),
+        _item(11, "CI-26-2", "CIVIL: CONTRACT", [_v2(101, 2000.0)]),
+    ]
+    portal = FakePortal(items, batch_status=404)
+    adapter = _adapter(portal)
+    data = json.loads(adapter.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    assert portal.gets == [adapter.config.base_url + "api/Case/11/Judgment/101"]
+    assert data["judgment_records"]["101"]["FilingDate"] == "2026-12-09T10:00:00.0000000"
+    assert all("DebtorAddresses" not in c for c in data["cases"])
+    with pytest.raises(RuntimeError, match="HTTP 500 reading judgments"):
+        _adapter(FakePortal(items, batch_status=500)).fetch(FetchRequest({"day": "2026-12-01"}))
+
+
+def test_a_debtor_party_gets_its_address() -> None:
+    items = [
+        _item(10, "CI-26-1", "JUDGMENT - MDJ", [_v2(100, 6913.92)]),
+        _item(11, "CI-26-2", "CIVIL: CONTRACT", [_v2(101, 2000.0)]),
+    ]
+    adapter = _adapter(FakePortal(items))
+    rows = _rows(adapter, adapter.fetch(FetchRequest({"day": "2026-12-01"})))
+    addresses = {r["address_id"]: r for r in _of(rows, "address")}
+    assert {(a["line1"], a["city"], a["state"], a["zip5"]) for a in addresses.values()} == {
+        ("12 TEST RD APT 2", "LANCASTER", "PA", "17601")
+    }
+    parties = {(r["party_id"], r["raw_name"]): r["address_id"] for r in _of(rows, "party")}
+    roles = {r["party_id"]: r["role"] for r in _of(rows, "case_party")}
+    placed = {roles[pid] for (pid, _), aid in parties.items() if aid is not None}
+    assert placed == {"debtor"}  # the defendant and the creditor get none
+    debtors = [aid for (pid, name), aid in parties.items() if roles[pid] == "debtor"]
+    assert len(debtors) == 2 and all(aid in addresses for aid in debtors)
+    # The judgment's own debtor (judgment_obligor) is the party with the address.
+    obligors = {r["party_id"] for r in _of(rows, "judgment_obligor")}
+    assert obligors == {pid for (pid, _), aid in parties.items() if aid is not None}
+
+
+def test_a_debtor_is_matched_to_its_address_by_contact_id_or_by_name() -> None:
+    adapter = _adapter(FakePortal([]))
+    place = {"ContactId": 7, "Name": "DOE, JANE", "Address1": "1 A ST", "Address2": None,
+             "City": "YORK", "State": "PA", "PostalCode": "17401"}  # fmt: skip
+    v1 = {"CaseJudgmentId": 1, "DebtorName": "JANE DOE", "DebtorContactId": 7}
+    it = {"DebtorAddresses": [place]}
+    assert adapter._debtor_places(it, [(v1, ["JANE DOE"], [], False, False)]) == {"JANE DOE": place}
+    other = {"CaseJudgmentId": 2, "Debtors": [{"Name": "DOE, JANE"}]}
+    assert adapter._debtor_places(it, [(other, ["DOE, JANE"], [], False, False)]) == {
+        "DOE JANE": place
+    }
+    stranger = {"CaseJudgmentId": 3, "Debtors": [{"ContactId": 8, "Name": "ROE, RICHARD"}]}
+    assert adapter._debtor_places(it, [(stranger, ["ROE, RICHARD"], [], False, False)]) == {}
 
 
 def test_fetch_pages_and_errors() -> None:
@@ -188,7 +305,8 @@ def test_fetch_pages_and_errors() -> None:
     portal = FakePortal(items)
     data = json.loads(_adapter(portal).fetch(FetchRequest({"day": "2026-12-01"})).content)
     assert data["pages"] == 3 and len(data["cases"]) == 1201
-    assert [p["StartRow"] for p in portal.posts] == [0, 500, 1000]
+    assert [p["StartRow"] for p in portal.posts if "StartRow" in p] == [0, 500, 1000]
+    assert [len(p["CaseIds"]) for p in portal.posts if "CaseIds" in p] == [50] * 24 + [1]
     with pytest.raises(RuntimeError, match="HTTP 500"):
         _adapter(FakePortal([], status=500)).fetch(FetchRequest({"day": "2026-12-01"}))
 
@@ -200,6 +318,8 @@ class CappedPortal(FakePortal):
     def post(self, url: str, headers: Mapping[str, str], body: bytes,
              timeout: float) -> tuple[int, bytes, str]:  # fmt: skip
         payload = json.loads(body)
+        if url.endswith("api/Case/Judgments"):
+            return 200, self.case_judgments(payload["CaseIds"]), "application/json"
         self.posts.append(payload)
         hits = [i for i in self.items if payload["SearchText"] in i["CaseNumber"]][:2000]
         start, size = payload["StartRow"], payload["MaxRows"]
@@ -454,3 +574,38 @@ def test_portal_skips_probation_plaintiffs_and_reads_a_missing_debtor_from_the_c
               if r["issue_code"] == "judgment_debtor_from_defendant"]  # fmt: skip
     assert issues == [{"judgment_uid": "pa.lebanon:2018-1:J11"}]
     assert len(_of(out, "judgment")) == 2
+
+
+def test_portal_keeps_each_debtors_address() -> None:
+    rows = [_row(1, "2026-1", "Civil: Contract</br>Debt Collection: Credit Card")]
+    placed = _judgment(
+        1, 11, "ACME FUNDING LLC",
+        DebtorContact=_placed_contact(5, "DOE, JANE", "12 TEST RD", "16801"),
+        Participants=[{"Role": "DEBTOR",
+                       "CaseContact": _placed_contact(5, "DOE, JANE", "12 TEST RD", "16801")},
+                      {"Role": "CREDITOR", "CaseContact": _placed_contact(
+                          1, "ACME FUNDING LLC", "1 CREDITOR WAY", "10001")}],
+    )  # fmt: skip
+    adapter = _adapter(OldPortal(rows, [placed]), "pa.centre.civil_judgments")
+    f = adapter.fetch(FetchRequest({"day": "2026-12-01"}))
+    assert json.loads(f.content)["cases"][0]["DebtorAddresses"][0]["Address1"] == "12 TEST RD"
+    assert b"CREDITOR WAY" not in f.content and b"000-00-0000" not in f.content
+    out = _rows(adapter, f)
+    (address,) = _of(out, "address")
+    assert (address["line1"], address["zip5"]) == ("12 TEST RD APT 2", "16801")
+    debtor = [p for p in _of(out, "party") if p["address_id"] is not None]
+    assert [p["raw_name"] for p in debtor] == ["DOE, JANE"]
+    assert {r["party_id"] for r in _of(out, "judgment_obligor")} == {debtor[0]["party_id"]}
+
+
+def test_fixture_scrub_hides_debtor_addresses() -> None:
+    cls = by_source_id("pa.lancaster.civil_judgments")
+    assert issubclass(cls, CountySuite)
+    raw = {"cases": [{"CaseCaption": "X", "Participants": [], "Judgments": [],
+                      "DebtorAddresses": [{"ContactId": 2, "Name": "DOE, JANE",
+                                           "Address1": "12 REAL RD", "Address2": "APT 2",
+                                           "City": "LANCASTER", "State": "PA",
+                                           "PostalCode": "17601"}]}]}  # fmt: skip
+    out = cls.scrub_fixture(json.dumps(raw).encode())
+    assert b"REAL RD" not in out and b"DOE" not in out and b"APT 2" not in out
+    assert b"TEST ST" in out and b"TESTOWNER" in out

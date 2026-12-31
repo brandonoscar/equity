@@ -24,19 +24,28 @@ Lebanon; class CountySuitePortal), whose own page asks
     POST <base>CivilCourt/Redirect/Case/Judgments     {"CaseIds": [...]}: those cases' judgments
 
 The second answer carries each contact's whole record (address, and identity number fields that
-were blank in every record checked, 2026-12-23). Only names, sides, filing date, amount and
-disposition are taken from it, in memory: the rest is never written. Judgments the counties
-brought over from an older system (Centre and Lebanon before about 2022) often name no creditor,
-or no debtor: the case's plaintiff stands for a missing creditor (flagged, as below), and in
-the categories a config marks debtor_from_defendant its defendant stands for the debtor of a
+were blank in every record checked, 2026-12-23). Names, sides, filing date, amount, disposition and
+each debtor's address (below) are taken from it, in memory: the rest is never written. Judgments
+the counties brought over from an older system (Centre and Lebanon before about 2022) often name no
+creditor, or no debtor: the case's plaintiff stands for a missing creditor (flagged, as below), and
+in the categories a config marks debtor_from_defendant its defendant stands for the debtor of a
 money judgment (flagged judgment_debtor_from_defendant); any other missing debtor stays missing.
 
 When the judgment was entered is not in the search answer. A case whose category is itself the
 judgment filing (config opens_with_judgment: an MDJ transcript, a confession, a certified copy of
 a judgment or lien) gets its judgment the moment it opens, so the case's opened date is the
-judgment's. For any other kept case the adapter reads each judgment's own record,
-GET <base>api/Case/<case>/Judgment/<judgment>, and keeps only its FilingDate, Amount and
-disposition; the contact and address records that answer carries are not stored.
+judgment's. The judgments' own records come from the call the search page itself makes,
+POST <base>api/Case/Judgments {"CaseIds": [...]} (PORTAL_BATCH cases a call). For a case not in
+an opens_with_judgment category only each record's FilingDate, Amount and disposition are kept.
+A site that does not answer that call (HTTP 404) is read one judgment at a time,
+GET <base>api/Case/<case>/Judgment/<judgment>, as before, and gives no addresses.
+
+Debtor addresses (all three platforms): the records name each debtor's contact with its
+addresses. Of a debtor whose contact is not private, the first current, public address (a
+mailing address first, then the primary one) is kept as its street, city, state and ZIP, under
+the case's DebtorAddresses, and becomes the debtor party's address. Nothing else of the contact
+is kept: no phone, e-mail, identity number or birth date (those fields were blank in every record
+checked, 2026-12-31), and no creditor's or other participant's address.
 
 Partitions: one per day the cases opened, first_day through index_lag_days ago. A judgment
 entered later on a case opened earlier appears in the earlier day's partition when that
@@ -78,6 +87,7 @@ import yaml
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
 from equity.adapters.http import PoliteClient, Response
 from equity.adapters.rows import RecordContext, canonical_json
+from equity.adapters.state_parcels import normalized_address
 from equity.config import CONFIG_DIR, source_params
 from equity.matching.orgs import classify, clean
 from equity.schema.ids import stable_id
@@ -97,6 +107,9 @@ HEALTH_DAY = date(2026, 12, 1)
 PORTAL_CAP = 1900
 PORTAL_BATCH = 50
 _BREAK = re.compile(r"<[^>]+>")
+# The parts of a debtor's address that are kept; the rest of a contact record never is.
+ADDRESS_FIELDS = ("Address1", "Address2", "City", "State", "PostalCode")
+_ZIP = re.compile(r"^(\d{5})(?:-?\d{4})?$")
 # judgment_detail and judgment_lien_filing values a category may set (V0025/V0026 CHECKs).
 COURT_LEVELS = ("small_claims", "justice", "municipal", "county", "district", "circuit",
                 "superior", "administrative", "other")  # fmt: skip
@@ -220,6 +233,12 @@ def role_of(category: str) -> str:
     return "other"
 
 
+def cut_record(d: Mapping[str, Any]) -> dict[str, Any]:
+    """A judgment's own record cut to the four fields stored for its date and end."""
+    return {k: d.get(k) for k in ("FilingDate", "Amount", "DispositionCategoryName",
+                                  "DispositionDate")}  # fmt: skip
+
+
 def judgment_names(j: Mapping[str, Any]) -> tuple[list[str], list[str], bool]:
     """(debtors, creditors, cut): v2 lists, else v1 single names; cut when a v1 count says more
     names exist than the answer prints."""
@@ -235,14 +254,73 @@ def judgment_names(j: Mapping[str, Any]) -> tuple[list[str], list[str], bool]:
     return debtors, creditors, cut
 
 
+def contact_address(contact: Any) -> dict[str, str | None] | None:
+    """A case contact's first current, public address (mailing, then primary), cut to
+    ADDRESS_FIELDS; None for a private contact or one with no such address."""
+    c = contact.get("Contact") if isinstance(contact, dict) else None
+    if not isinstance(c, dict) or contact.get("IsPrivate"):
+        return None
+    usable = [a for a in c.get("ContactAddresses") or [] if isinstance(a, dict)
+              and not a.get("IsPrivate") and not a.get("EndDate")
+              and isinstance(a.get("Address"), dict)]  # fmt: skip
+    usable.sort(
+        key=lambda a: (
+            not a.get("IsMailing"),
+            not a.get("IsPrimary"),
+            int(a.get("Sequence") or 0),
+            int(a.get("ContactAddressId") or 0),
+        )
+    )
+    for a in usable:
+        got = {k: text(a["Address"].get(k)) or None for k in ADDRESS_FIELDS}
+        if got["Address1"] or got["City"] or got["PostalCode"]:
+            return got
+    return None
+
+
+def debtor_addresses(r: Mapping[str, Any]) -> list[dict[str, Any]]:
+    """One api/Case/Judgments record's debtors that have an address: ContactId, Name and the
+    ADDRESS_FIELDS of each, nothing else."""
+    contacts = [r.get("DebtorContact")] + [x.get("CaseContact") for x in r.get("Participants") or []
+                                          if key(x.get("Role")) == "DEBTOR"]  # fmt: skip
+    out: list[dict[str, Any]] = []
+    for contact in contacts:
+        if not isinstance(contact, dict):
+            continue
+        name, addr = portal_name(contact), contact_address(contact)
+        if name and addr:
+            cid = contact.get("ContactId") or (contact.get("Contact") or {}).get("ContactId")
+            entry = {"ContactId": cid, "Name": name, **addr}
+            if entry not in out:
+                out.append(entry)
+    return out
+
+
+def merge_addresses(into: list[dict[str, Any]], more: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """A case's DebtorAddresses with more added, each entry once, in a fixed order."""
+    seen = {canonical_json(e) for e in into}
+    out = list(into) + [e for e in more if canonical_json(e) not in seen]
+    return sorted(out, key=canonical_json)
+
+
+def address_row(entry: Mapping[str, Any]) -> dict[str, Any] | None:
+    """A DebtorAddresses entry as an address row (Address2 joins the street line)."""
+    street = " ".join(x for x in (text(entry.get("Address1")), text(entry.get("Address2"))) if x)
+    m = _ZIP.match(text(entry.get("PostalCode")))
+    return normalized_address(street or None, text(entry.get("City")) or None,
+                              text(entry.get("State")).upper() or None,
+                              m.group(1) if m else None)  # fmt: skip
+
+
 class CountySuite(Adapter):
     """Base class; adapter_for() makes one subclass per county config."""
 
     source_id: ClassVar[str] = "countysuite.base"
-    adapter_version: ClassVar[str] = "1"
+    # 2: debtor addresses (2026-12-31).
+    adapter_version: ClassVar[str] = "2"
     access_method: ClassVar[str] = "api"
     pii_fields: ClassVar[tuple[str, ...]] = ("Name", "CompanyName", "CaseCaption", "DebtorName",
-                                             "CreditorName")  # fmt: skip
+                                             "CreditorName", "Address1", "Address2")  # fmt: skip
     config: ClassVar[CountySuiteConfig]
 
     def __init__(self, client: PoliteClient | None = None) -> None:
@@ -324,8 +402,27 @@ class CountySuite(Adapter):
             d = json.loads(resp.content)
         except ValueError:
             return {"error": "not JSON"}
-        return {k: d.get(k) for k in ("FilingDate", "Amount", "DispositionCategoryName",
-                                      "DispositionDate")}  # fmt: skip
+        return cut_record(d)
+
+    def case_judgments(self, case_ids: list[int]) -> list[dict[str, Any]] | None:
+        """Every judgment record of these cases, by the search page's own call (PORTAL_BATCH
+        cases a call); None when the site does not answer that call (HTTP 404)."""
+        out: list[dict[str, Any]] = []
+        for i in range(0, len(case_ids), PORTAL_BATCH):
+            resp = self._post(self.config.base_url + "api/Case/Judgments",
+                              {"CaseIds": case_ids[i : i + PORTAL_BATCH]})  # fmt: skip
+            if resp.status == 404 and not out:
+                return None
+            if resp.status != 200:
+                raise RuntimeError(f"{self.source_id}: HTTP {resp.status} reading judgments")
+            try:
+                data = json.loads(resp.content)
+            except ValueError as exc:
+                raise RuntimeError(f"{self.source_id}: judgments answer is not JSON") from exc
+            if not isinstance(data, dict) or not isinstance(data.get("CaseJudgments"), list):
+                raise RuntimeError(f"{self.source_id}: judgments answer has no CaseJudgments")
+            out.extend(r for r in data["CaseJudgments"] if isinstance(r, dict))
+        return out
 
     def excluded(self, category: str) -> bool:
         k = key(category)
@@ -365,15 +462,34 @@ class CountySuite(Adapter):
             kept.append(it)
         if limit is not None:
             kept = kept[:limit]
+        ids = [int(it["CaseId"]) for it in kept
+               if it.get("Judgments") and it.get("CaseId") is not None]  # fmt: skip
+        answer = self.case_judgments(ids) if ids else []
+        by_judgment = {str(r.get("CaseJudgmentId")): r for r in answer or []}
+        by_case: dict[int, list[dict[str, Any]]] = {}
+        for r in answer or []:
+            if r.get("CaseId") is not None:
+                by_case.setdefault(int(r["CaseId"]), []).append(r)
         records: dict[str, dict[str, Any]] = {}
-        for it in kept:
+        for n, it in enumerate(kept):
+            places: list[dict[str, Any]] = []
+            for r in by_case.get(int(it.get("CaseId") or 0), []):
+                places = merge_addresses(places, debtor_addresses(r))
+            if places:
+                kept[n] = it = {**it, "DebtorAddresses": places}
             cat = self.config.categories.get(key(it.get("CategoryName")), Category())
             if cat.opens_with_judgment:
                 continue
             for j in it.get("Judgments") or []:
                 jid = j.get("CaseJudgmentId")
-                if jid is not None:
+                if jid is None:
+                    continue
+                if answer is None:
                     records[str(jid)] = self.judgment_record(it["CaseId"], jid)
+                elif str(jid) in by_judgment:
+                    records[str(jid)] = cut_record(by_judgment[str(jid)])
+                else:
+                    records[str(jid)] = {"error": "not in the judgments answer"}
         url = f"{self.config.base_url}api/v2/Case/Search?day={day.isoformat()}"
         if limit is not None:
             url += f"&limit={limit}"
@@ -405,6 +521,12 @@ class CountySuite(Adapter):
                 for f in ("DebtorName", "CreditorName"):
                     if f in j:
                         j[f] = swap(j.get(f))
+            for e in it.get("DebtorAddresses") or []:
+                e["Name"] = swap(e.get("Name"))
+                if e.get("Address1"):
+                    e["Address1"] = pseudonym("address", e["Address1"])
+                if e.get("Address2"):
+                    e["Address2"] = None
             it["CaseCaption"] = "TESTOWNER V TESTOWNER"
         return canonical_json(data)
 
@@ -487,9 +609,12 @@ class CountySuite(Adapter):
             for n in creditors:
                 parties.setdefault(("creditor", clean(n)), n)
             judgments.append((j, debtors, creditors, cut, from_plaintiff))
+        places = self._debtor_places(it, judgments)
         for (role, ck), name in sorted(parties.items()):
             if ck:
-                yield from self._party(ctx, uid, role, name)
+                yield from self._party(
+                    ctx, uid, role, name, places.get(ck) if role == "debtor" else None
+                )
         for j, debtors, creditors, cut, from_plaintiff in judgments:
             yield from self._judgment(ctx, uid, cat, opened, j, debtors, creditors, cut,
                                       from_plaintiff, records)  # fmt: skip
@@ -563,12 +688,39 @@ class CountySuite(Adapter):
                 yield ctx.fact("judgment_event", judgment_uid=jid, event=event, event_date=when,
                                amount=None)  # fmt: skip
 
-    def _party(self, ctx: RecordContext, uid: str, role: str, name: str) -> Iterator[NormalizedRow]:
+    @staticmethod
+    def _debtor_places(
+        it: Mapping[str, Any],
+        judgments: list[tuple[Mapping[str, Any], list[str], list[str], bool, bool]],
+    ) -> dict[str, Mapping[str, Any]]:
+        """clean(debtor name) -> its DebtorAddresses entry: by the contact id the judgment
+        names it with, else by its name."""
+        known = [e for e in it.get("DebtorAddresses") or [] if isinstance(e, dict)]
+        by_id = {e["ContactId"]: e for e in known if e.get("ContactId") is not None}
+        by_name = {clean(text(e.get("Name"))): e for e in known if clean(text(e.get("Name")))}
+        out: dict[str, Mapping[str, Any]] = {}
+        for j, debtors, _, _, _ in judgments:
+            pairs = [(x.get("ContactId"), text(x.get("Name"))) for x in j.get("Debtors") or []]
+            pairs.append((j.get("DebtorContactId"), text(j.get("DebtorName"))))
+            for cid, name in pairs:
+                if name and clean(name) and cid is not None and cid in by_id:
+                    out.setdefault(clean(name), by_id[cid])
+            for name in debtors:
+                if clean(name) in by_name:
+                    out.setdefault(clean(name), by_name[clean(name)])
+        return out
+
+    def _party(self, ctx: RecordContext, uid: str, role: str, name: str,
+               place: Mapping[str, Any] | None = None) -> Iterator[NormalizedRow]:  # fmt: skip
         nc = classify(name)
         party_id = stable_id(self.source_id, uid, role, clean(name))
+        addr = address_row(place) if place is not None else None
+        if addr is not None:
+            yield NormalizedRow("address", addr)
         yield ctx.fact(
             "party", party_id=party_id, raw_name=name, party_kind=nc.party_kind,
-            org_form=nc.org_form, org_name_norm=nc.org_name_norm, address_id=None,
+            org_form=nc.org_form, org_name_norm=nc.org_name_norm,
+            address_id=None if addr is None else addr["address_id"],
         )  # fmt: skip
         yield ctx.fact("case_party", case_uid=uid, party_id=party_id, role=role)
 
@@ -668,8 +820,12 @@ class CountySuitePortal(CountySuite):
             batch = {"CaseIds": ids[i : i + PORTAL_BATCH]}
             for r in self._ask("CivilCourt/Redirect/Case/Judgments", batch, "CaseJudgments"):
                 short, record = portal_judgment(r)
-                cases[int(r["CaseId"])]["Judgments"].append(short)
+                case = cases[int(r["CaseId"])]
+                case["Judgments"].append(short)
                 records[str(short["CaseJudgmentId"])] = record
+                if found := debtor_addresses(r):
+                    case["DebtorAddresses"] = merge_addresses(case.get("DebtorAddresses") or [],
+                                                              found)  # fmt: skip
         if empty := [cases[i]["CaseNumber"] for i in ids if not cases[i]["Judgments"]]:
             raise RuntimeError(f"{self.source_id}: {day}: no judgment record for {empty}")
         url = f"{self.config.base_url}CaseSearch/Search?day={day.isoformat()}"

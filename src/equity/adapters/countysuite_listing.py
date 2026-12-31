@@ -21,17 +21,20 @@ it, a garnishee bank and a writ's amount included, and no entry date. So:
 
   A case with one amount and one disposition, in a category that is itself the judgment's filing
     (config opens_with_judgment: a district justice transcript, a tax lien, a confession), is read
-    from the listing: one judgment, entered the day the case opened.
+    from the listing: one judgment, entered the day the case opened. With config
+    open_for_addresses it is opened as well, but only for its debtors' addresses (below); its
+    entries are not read as its judgments.
   Any other case (several amounts, or a lawsuit) is opened from its row, as a visitor does, to
     learn its id, and the case page's own call POST api/Case/Judgments {"CaseIds": [...]} gives
     each entry's filing date, amount, note, debtor with the debtor's role, creditor and
-    disposition. Only ids learned from the public listing are asked for; of the answer the
-    contact details and addresses are not stored. Entries against a garnishee, and entries whose
-    note is a step on an earlier judgment (config not_judgment_notes: a writ of execution or
-    scire facias), are kept in the raw record but are not judgments. The rest, grouped by filing
-    day and amount, are the case's judgments. A lien claim and the later default judgment on it
-    are two entries and stay two judgments. A lawsuit whose every amount is $0.00 is not opened
-    (data_issue 'judgment_date_missing').
+    disposition. Only ids learned from the public listing are asked for; of the answer the contact
+    details are not stored, except each debtor's address as countysuite.py keeps it (a case read
+    from the listing alone names no address). Entries against a garnishee, and entries whose note
+    is a step on an earlier judgment (config not_judgment_notes: a writ of execution or scire
+    facias), are kept in the raw record but are not judgments. The rest, grouped by filing day and
+    amount, are the case's judgments. A lien claim and the later default judgment on it are two
+    entries and stay two judgments. A lawsuit whose every amount is $0.00 is not opened (data_issue
+    'judgment_date_missing').
 
 An entry without its own disposition has the case's, which only the listing prints. Judgments are
 known by filing day and amount ("...:J2018-01-26:1589.57"). Categories in `elsewhere` are left to
@@ -68,8 +71,10 @@ from equity.adapters.countysuite import (
     CountySuiteConfig,
     config_paths,
     day_of,
+    debtor_addresses,
     key,
     load_config,
+    merge_addresses,
     money,
     text,
 )
@@ -99,6 +104,8 @@ class ListingConfig(CountySuiteConfig):
     not_judgment_notes: tuple[str, ...]
     request_categories: tuple[int, ...]  # the page's category ids; (0,) is every category
     elsewhere: tuple[str, ...]  # categories another source reads
+    # Open a plain case too, for its debtors' addresses only (its judgment is still the listing's).
+    open_for_addresses: bool = False
 
 
 def load_listing_config(path: Path) -> ListingConfig:
@@ -112,6 +119,7 @@ def load_listing_config(path: Path) -> ListingConfig:
         not_judgment_notes=tuple(key(x) for x in d.get("not_judgment_notes") or ()),
         request_categories=tuple(int(x) for x in d.get("request_categories") or (0,)),
         elsewhere=tuple(key(x) for x in d.get("elsewhere") or ()),
+        open_for_addresses=bool(d.get("open_for_addresses", False)),
     )  # fmt: skip
 
 
@@ -273,7 +281,8 @@ def judgments_from_entries(group: list[dict[str, Any]], entries: list[dict[str, 
 
 
 def entry_of(j: Mapping[str, Any]) -> dict[str, Any]:
-    """One api/Case/Judgments entry cut to what is stored: no contact details or addresses."""
+    """One api/Case/Judgments entry cut to what is stored: no contact details or addresses (the
+    debtors' addresses are kept apart, as the case's DebtorAddresses)."""
     side: dict[str, tuple[str, str]] = {}
     for k in ("DebtorContact", "CreditorContact"):
         c = j.get(k) or {}
@@ -314,7 +323,8 @@ class CountySuiteListing(CountySuite):
     """Base class; adapter_for() makes one subclass per county config."""
 
     source_id: ClassVar[str] = "countysuite_listing.base"
-    adapter_version: ClassVar[str] = "1"
+    # 2: debtor addresses of the cases opened (2026-12-31).
+    adapter_version: ClassVar[str] = "2"
     access_method: ClassVar[str] = "html"
     config: ClassVar[ListingConfig]
 
@@ -378,7 +388,8 @@ class CountySuiteListing(CountySuite):
         return int(where["CaseID"][0])
 
     def _entries(self, root: str, ids: Mapping[int, str]) -> dict[str, list[dict[str, Any]]]:
-        """Case number -> its judgment entries, in the case page's own call."""
+        """Case number -> its judgment entries, in the case page's own call; the debtors'
+        addresses it names go to self._places (case number -> DebtorAddresses)."""
         out: dict[str, list[dict[str, Any]]] = {n: [] for n in ids.values()}
         order = sorted(ids)
         for i in range(0, len(order), IDS_PER_CALL):
@@ -389,7 +400,11 @@ class CountySuiteListing(CountySuite):
                 raise RuntimeError(f"{self.source_id}: HTTP {resp.status} reading judgments")
             for j in json.loads(resp.content)["CaseJudgments"]:
                 if j.get("CaseId") in ids:
-                    out[ids[j["CaseId"]]].append(entry_of(j))
+                    number = ids[j["CaseId"]]
+                    out[number].append(entry_of(j))
+                    if found := debtor_addresses(j):
+                        self._places[number] = merge_addresses(self._places.get(number, []),
+                                                               found)  # fmt: skip
         for entries in out.values():
             entries.sort(key=canonical_json)
         return out
@@ -417,6 +432,11 @@ class CountySuiteListing(CountySuite):
         cat = self.config.categories.get(key(group[0]["category"]))
         if cat is not None and cat.opens_with_judgment:
             return not is_plain(group)
+        return self._owed(group)
+
+    @staticmethod
+    def _owed(group: list[dict[str, Any]]) -> bool:
+        """Some amount on the case is not $0.00."""
         return any(split_amount(r["amount"])[0] not in ("", "0.00") for r in group)
 
     def _kept(self, category: str) -> bool:
@@ -428,6 +448,7 @@ class CountySuiteListing(CountySuite):
         limit = int(p["limit"]) if p.get("limit") else None
         stem = f"{int(p['year'])}-{p['block']}"
         root, form = self._entry()
+        self._places: dict[str, list[dict[str, Any]]] = {}
         cases: dict[str, dict[str, Any]] = {}
         capped: list[str] = []
         unread: list[str] = []
@@ -461,10 +482,18 @@ class CountySuiteListing(CountySuite):
                 if limit is not None:
                     groups = dict(sorted(groups.items())[:limit])
                 targets = {n: g[0]["view"] for n, g in groups.items() if self._to_open(g)}
-                entries = self._entries(root, self._open(root, form, page, targets))
+                # A plain case is opened too, for its debtors' addresses only: its judgment is
+                # still read from the listing.
+                plain = {n: g[0]["view"] for n, g in groups.items()
+                         if self.config.open_for_addresses and n not in targets
+                         and self._owed(g)}  # fmt: skip
+                entries = self._entries(root, self._open(root, form, page, targets | plain))
                 opened += len(entries)
                 for n, g in groups.items():
-                    cases[n] = case_record(g, entries.get(n), self.config.not_judgment_notes)
+                    own = entries.get(n) if n in targets else None
+                    cases[n] = case_record(g, own, self.config.not_judgment_notes)
+                    if n in self._places:
+                        cases[n]["DebtorAddresses"] = self._places[n]
         body = {"day": stem, "searches": searches, "opened": opened, "capped": capped,
                 "unread": unread, "cases": [cases[n] for n in sorted(cases)]}  # fmt: skip
         url = f"{self.config.base_url}Default.aspx?CaseNumber={self.config.case_prefix}-{stem}"

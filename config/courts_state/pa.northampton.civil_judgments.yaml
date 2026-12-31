@@ -47,6 +47,10 @@ categories:
 # of a mechanics' lien is not a debt. Domestic relations by word (repo policy).
 excluded: ["Judgment of Sentencing", "Lien for Fine", "Judgment: Bail Bonds", "Recognizance", "Stipulation/Waiver of Lien", "Release of Lien"]
 excluded_words: ["DIVORCE", "CUSTODY", "SUPPORT", "PROTECTION FROM ABUSE", "PFA", "ADOPTION", "MARRIAGE", "PATERNITY", "ANNULMENT", "SEXUALLY VIOLENT", "INTIMIDATION", "MENTAL HEALTH"]
+# A plain case (read from the listing) is opened too, one visit a case as a visitor opens it, for
+# its debtors' addresses only: the listing prints none (owner's yes to keeping debtor addresses,
+# 2026-12-31). Its judgment is still read from the listing.
+open_for_addresses: true
 # Read by pa.northampton.suit_judgments (every lawsuit has to be opened for its judgment's date).
 elsewhere: ["Civil: Appeals", "Civil: Contract", "Civil: Professional Liability", "Civil: Real Property", "Civil: Tort", "Civil: Miscellaneous"]
 # Judgment dispositions -> judgment_event (satisfied, vacated, partial_satisfaction) or ignore.
