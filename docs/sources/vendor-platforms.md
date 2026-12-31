@@ -322,6 +322,12 @@ page markers, robots.txt and one county per cluster; no adapter came out of it.
 | Modoc County CA tax default list and notice of impending power to sell (PDFs, yearly) | 1 (CA) | **Built** (`api: pdf`): `ca.modoc.tax_default_list`, `ca.modoc.impending_power_to_sell` | Checked 2026-12-24: 476 parcels, $784,854.75 (August 11, 2026) and 337 parcels, $715,260.26 (May 13, 2026). robots.txt lets the page and files be read (Crawl-delay 10). |
 | Enfield CT delinquent tax reports (four PDFs: real estate, personal property, motor vehicle, supplement) | 1 (CT) | **Built** (`api: pdf`): `ct.enfield.delinquent_taxes` | Checked 2026-12-24: 24,873 accounts, $14,719,781.99, each file's own grand totals. No property or address is printed. robots.txt lets the page and files be read (Crawl-delay 10). |
 | Rhode Island city tax sale advertisements (PDFs, yearly) | 2 (RI) | **Built** (`api: pdf`): `ri.east_providence.tax_sale`, `ri.pawtucket.tax_sale` | Checked 2026-12-24: 167 estates (sale of April 15, 2026) and 91 (June 16, 2025). Owner and parcel, no amounts; how the numbers join `ri.statewide.parcels` is not tested. Westerly's notice is a Word file of about 26 estates, not built. |
+| Ashtabula County OH delinquent tax lists (auditor's PDF of October 2, 2025) | 1 (OH) | **Built** (`api: pdf`): `oh.ashtabula.delinquent_taxes`, `oh.ashtabula.delinquent_manufactured_homes` | Checked 2026-12-28: 3,123 parcels, $2,871,702.54 (96 of 100 sampled are on the county map) and 168 homes, $19,745.74. No 2026 edition found on the site. |
+| Kentucky city tax bills: Owensboro, Lawrenceburg, Leitchfield | 3 (KY) | **Built** (`api: pdf`): `ky.owensboro.city_delinquent_taxes`, `ky.owensboro.city_delinquent_personal_property`, `ky.lawrenceburg.city_delinquent_taxes`, `ky.leitchfield.city_delinquent_taxes` | Checked 2026-12-28: 381 bills, $338,065.35; 34, $16,864.27; 146, $31,061.49; 117, $29,587.56. City bills, not the county bills of `ky.dor.delinquent_tax_bills`. |
+| Lake County OR foreclosure publication, Wilkesboro NC tax lien advertisement, Camden County GA tax sale list | 3 (OR, NC, GA) | **Built** (`api: pdf`): `or.lake.tax_foreclosures`, `nc.wilkesboro.tax_liens_2025`, `ga.camden.tax_sale` | Checked 2026-12-28: 113 parcels, $143,125.65; 62, $67,716.43; 31, $105,700.08. |
+| Indianapolis IN weed and trash lien reports (board exhibits, PDFs) | 1 (IN) | **Built** (`api: pdf`): `in.indianapolis.weed_trash_liens` | Checked 2026-12-28: nine reports of 2025 and 2026, 5,066 charges on 3,359 cases, $2,079,294.60; every report adds up to its printed total. The files sit at addresses with no index page found, so other months are missing. |
+| Warren County OH delinquent tax list; Union County OR and West Warwick RI pages | 3 | **Out** | Checked 2026-12-28: robots.txt bars Claude by name; not fetched. |
+| Saline County KS 2026-CV-32, Lebanon County PA 2026 upset sale, Marion County SC 2026 list | 3 | **Out** | Checked 2026-12-28: no amounts; 12 properties; the file's address answers 404. |
 | Providence and West Warwick RI tax sale advertisements | 2 (RI) | **Out** | Checked 2026-12-24: Providence answers 403 to our reader, robots.txt included; West Warwick's robots.txt disallows the group naming Claude. |
 | Pueblo County CO tax lien sale advertisement (PDF, yearly) | 1 (CO) | **Built** (`api: pdf`): `co.pueblo.tax_lien_sale` | Checked 2026-12-24: 3,214 numbered items, none missing, $4,459,485.27, for the sale of November 9 and 10, 2026. Owner, parcel, street address where one is printed. |
 | Meade County SD delinquent tax lists (3 PDFs, yearly) | 1 (SD) | **Built** (`api: pdf`): `sd.meade.delinquent_taxes` | Checked 2026-12-24: 589 charges, $923,357.06 (434 real estate, 143 mobile home, 12 leased site). The notice's address changes each year. |
@@ -716,3 +722,30 @@ row was checked on 2026-12-22 with the declared user agent.
 | Providence RI 2025 and 2026 tax rolls (data.providenceri.gov 6ub4-iebe, p9dd-mw2m) | Not loaded | ri.providence reads the 2024 roll. The 2026 roll is marked Public Domain; the 2025 roll has no license (2026-12-23) |
 | Richmond VA, State of Vermont, Somerville MA and Framingham MA open data (Socrata) | Checked | Every dataset title read: nothing new on judgments, liens, deeds or parcels. Richmond's delinquent taxes and Vermont's top 100 lists are loaded; Framingham's parcel sets date from 2016 to 2018 (2026-12-23) |
 | Cambridge MA Housing Foreclosures (data.cambridgema.gov y82j-c2bw) | Not loaded | Yearly counts, no properties or names (2026-12-23) |
+
+## Recorder indexes registered from storage (2026-12-30)
+
+Twelve finished indexes were in the lake while their configs sat on unmerged branches. The configs
+are now on main; nothing was loaded again, and `config/refresh.yaml` keeps all twelve off the
+schedule. This replaces the older notes above that call Madison MS out and Marion MS held (both
+answer without a login: `ms-duprocess.md`), and Garfield CO and Washington UT not answering.
+
+| Platform | Counties | Documents |
+|---|---|---:|
+| RecorderWorks | Stanislaus CA | 645,607 |
+| Tyler EagleWeb public login (`eagleweb_guest.py`) | Washington UT; Garfield CO | 537,423; 133,158 |
+| DuProcess | Madison MS; Marion MS | 257,747; 41,720 |
+| Tyler Self-Service | Lyon NV | 194,211 |
+| Courthouse Computer Systems (ASP) | Orange NC | 187,563 |
+| Compiled IDX | Knox OH | 103,931 |
+| NewVision BrowserView | Salem NJ | 83,487 |
+| Tyler EagleWeb | Lassen CA | 47,698 |
+| mtcounty.com | Glacier MT; Golden Valley MT | 11,617; 4,028 |
+
+Party sides, from 40 stored days of each: lenders are companies (75 to 100%) and borrowers people.
+On judgment liens, Stanislaus and Garfield name debtor and creditor; Lassen and Washington UT keep
+both sides neutral (`other`), as do Stanislaus's statutory liens and Knox's federal tax liens.
+Lyon's documents without parties are all declarations of value.
+
+Citrus FL (`fl.citrus.recorder_index`, 711,134 documents) is also stored and stays unregistered:
+`recorder-sources.md` reads its terms as barring automated processes.

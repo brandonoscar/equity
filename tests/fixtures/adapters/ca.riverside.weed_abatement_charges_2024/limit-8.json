@@ -1,0 +1,53 @@
+{
+ "rows": [
+  {
+   "abated_on": "2024-08-30",
+   "community": "RIVERSIDE",
+   "parcel_number": "246181012",
+   "total_cost": "1,007.12"
+  },
+  {
+   "abated_on": "2024-10-07",
+   "community": "GLEN VALLEY",
+   "parcel_number": "295060021",
+   "total_cost": "664.00"
+  },
+  {
+   "abated_on": "2024-10-14",
+   "community": "PERRIS",
+   "parcel_number": "305270030",
+   "total_cost": "909.00"
+  },
+  {
+   "abated_on": "2024-10-14",
+   "community": "PERRIS",
+   "parcel_number": "305270031",
+   "total_cost": "759.00"
+  },
+  {
+   "abated_on": "2024-10-14",
+   "community": "PERRIS",
+   "parcel_number": "305270032",
+   "total_cost": "459.00"
+  },
+  {
+   "abated_on": "2024-09-30",
+   "community": "MEAD VALLEY",
+   "parcel_number": "315060012",
+   "total_cost": "869.00"
+  },
+  {
+   "abated_on": "2024-09-30",
+   "community": "MEAD VALLEY",
+   "parcel_number": "315161013",
+   "total_cost": "459.00"
+  },
+  {
+   "abated_on": "2024-09-30",
+   "community": "MEAD VALLEY",
+   "parcel_number": "315191009",
+   "total_cost": "459.00"
+  }
+ ],
+ "url": "https://media.rivcocob.org/proceeds/2025/p2025_07_29_files/21.03001.pdf"
+}

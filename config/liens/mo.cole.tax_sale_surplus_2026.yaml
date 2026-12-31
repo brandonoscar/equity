@@ -1,0 +1,48 @@
+source_id: mo.cole.tax_sale_surplus_2026
+state: MO
+county_fips: "29051"   # Cole County
+# Cole County Collector, '2026 Delinquent Tax Sale Results' (PDF, one page, 17 parcels): the owner,
+# property address, offering, parcel, purchaser, tax, costs, opening and final bids and the surplus
+# over them. Only the parcels that sold for more than they owed are loaded: they add up to the
+# printed 'Total Surplus' of $81,632.68. The county holds a surplus three years for the owner, then
+# it goes to the school fund (RSMo 140.230); a redeemed parcel's surplus is not the owner's, and the
+# list does not say which were redeemed. The sale is held on the fourth Monday in August
+# (RSMo 140.150): August 24, 2026, a date the page does not print.
+api: pdf
+url: https://www.colecounty.org/DocumentCenter/View/14344/2026-DELINQUENT-TAX-SALE-RESULTS
+min_interval_s: 20.0   # robots.txt's longest crawl delay
+header: Parcel ID
+pdf_engine: pdfminer
+pdf_blocks:
+  start: '^\s*[A-Z][^$]*$'
+  drop: "^\\s*(?:Collector|2026|Name|Total Surplus|\\$[0-9,.]+\\s*$)"
+  run_sep: ' | '
+  line_sep: ' // '
+  fields:
+    owner: '^\s*(\S.*?)\s*//'
+    property_address: '//\s*([^|]*?)\s*\|\s*[0-9](?:ST|ND|RD|TH)'
+    parcel_number: '([0-9]{2}-[0-9]{2}-[0-9]{2}-[0-9]{4}-[0-9]{3}-[0-9]{3})'
+    opening_bid: '^[^$]*\$[^$]*\$[^$]*\$([0-9,]+\.[0-9]{2})'
+    final_bid: '^[^$]*\$[^$]*\$[^$]*\$[^$]*\$([0-9,]+\.[0-9]{2})'
+    surplus: '\$([0-9,]+\.[0-9]{2})\s*$'
+  require: [owner, parcel_number, surplus]
+listed_on: sale_date
+list_date: 2026-08-24
+date_field: sale_date
+uid: [parcel_number]
+doc_type: OTHER
+doc_type_raw: Cole County tax sale surplus
+amount: surplus
+positive_amount: true
+surplus: {sale_type: tax_lien_certificate, holder: county, winning_bid: final_bid, held_on: sale_date}
+parties:
+  - {role: other, name: owner}
+  - {role: other, const: Cole County Collector, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "29051", strip: "-"}
+extra_pii: [owner, property_address]
+terms:
+  url: https://www.colecounty.org/site/privacy
+  summary: "Cole County MO tax sale results, a free PDF linked from the Collector's delinquent tax sale page; no login, CAPTCHA or fee. The site's privacy page (read 2026-12-29) has no clause on automated access, commercial use or copying. robots.txt asks for 10 to 20 seconds between requests, kept here; its group naming ClaudeBot bars search, calendar, map, bid and similar pages, not /DocumentCenter."
+  checked_on: 2026-12-29
+  robots_checked_on: 2026-12-29
+  cost_model: free

@@ -9,6 +9,8 @@
 # To add when its adapter is merged: fl.citrus.recorder_index. Not needed: ny.nyc.acris.real,
 # whose every document has its lot.
 #
+# Listed with their deeds on 2026-12-29 and not measured yet: Yancey NC, Westchester NY, Beaver PA.
+#
 # How each rule was tested, and the share of documents tied before and after in each county:
 # docs/mortgage_links.md.
 recorders:
@@ -36,11 +38,14 @@ recorders:
   - nc.mcdowell.recorder_index
   - nc.surry.recorder_index
   - nc.transylvania.recorder_index
+  - nc.yancey.recorder_index
   - ne.cass.recorder_index
   - ny.dutchess.clerk_index
   - ny.erie.clerk_index
+  - ny.westchester.clerk_index
   - oh.hamilton.recorder_index
   - oh.meigs.recorder_index
+  - pa.beaver.recorder_index
   - pa.chester.recorder_index
   - sc.greenwood.recorder_index
   - sc.horry.recorder_index

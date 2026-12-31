@@ -1,0 +1,104 @@
+# How Taylor County, TX (Abilene) prints the land on a recorded document. Format: docs/county_guides.md. The numbers in the examples are made up.
+#   LT12 BK H OAK PRAIRIE 1                   lot, block and plat, on deeds and loans
+#   DOC#2014-00012345  or  DOC#2016-1234      on a release: the number of the loan, year and running number
+#   VOL 1234 PAGE 567                         on a release: an older loan, by volume and page
+# The index numbers its papers year and five digits: 201612345. It has no volume or page.
+# The state's owner list has a running number, an owner, a mailing address and a value, and nothing that says plat, lot or street. So this guide ties
+# no document to a parcel, and reads the number of the loan only.
+version: 1
+source_id: tx.taylor.recorder_index
+roll:
+  source_id: tx.statewide.parcels
+  county: "48441"
+ties: []
+citations:
+  - id: printed_number
+    why: the year and the running number, with or without its leading zeros
+    document:
+      pattern: '\bDOC ?#? ?(?P<year>(?:19|20)\d\d)[- ](?P<number>\d{1,8})\b'
+      steps:
+        number: [strip_zeros, {pad_left: 5}, {prefix: {when: '\d{5}', with: '{year}'}}]
+    doc_types: {RELEASE: releases, PARTIAL_RELEASE: partial_release, ASSIGNMENT: assigns, MODIFICATION: modifies, EXTENSION: extends, SUBSTITUTE_TRUSTEE: substitutes_trustee}
+checks: []
+# Counts below: the tuning half (even files) of the whole index as stored so far, 12 December 2016 to 27 February 2018.
+# A number that two papers share is counted once.
+not_possible:
+  - what: papers that share a number with a hospital lien
+    why: >-
+      the hospital liens have a series of their own with the same kind of number. In the whole index 645 numbers stand for two papers, a hospital lien and
+      another (152 deeds, 152 loans, 140 releases), under one id in our storage, so their names are mixed
+  - what: the parcel of any document
+    why: the index prints lots, and the list has no plat, lot, legal text, street or deed number
+  - what: most releases, today
+    why: >-
+      of 2,549 releases 775 print a year and a number, but only 99 of those loans are of 2016 or later, and the index holds 15 months so far. More are found by
+      themselves as it grows
+  - what: releases by volume and page
+    why: 306 of 2,549 print the volume and page of the loan, and the index stores neither
+  - what: releases that name no loan
+    why: 1,251 of 2,549 print the land alone and 159 say SEE RECORD
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-30
+  rules: 1962578077
+  half: held
+  files: 152
+  documents: 12801
+  first_day: 2016-12-12
+  last_day: 2018-02-27
+  files_checked: 152
+  owners_as_of: 2026-11-19
+  ties: {}
+  alone: {}
+  several: {}
+  first_rule:
+    DEED: {documents: 3301, tied: 0}
+    DEED_OF_TRUST: {documents: 3141, tied: 0}
+    RELEASE: {documents: 2669, tied: 0}
+    AFFIDAVIT: {documents: 789, tied: 0}
+    ABSTRACT_OF_JUDGMENT: {documents: 346, tied: 0}
+    POWER_OF_ATTORNEY: {documents: 318, tied: 0}
+    ASSIGNMENT: {documents: 164, tied: 0}
+    LEASE: {documents: 144, tied: 0}
+    SUBSTITUTE_TRUSTEE: {documents: 141, tied: 0}
+    MECHANICS_LIEN: {documents: 124, tied: 0}
+    TAX_LIEN_FEDERAL: {documents: 104, tied: 0}
+    COURT_ORDER: {documents: 102, tied: 0}
+    STATUTORY_LIEN: {documents: 84, tied: 0}
+    MODIFICATION: {documents: 71, tied: 0}
+    TAX_LIEN_STATE: {documents: 45, tied: 0}
+  citations:
+    printed_number:
+      RELEASE:
+        documents: 2669
+        printed: 839
+        found: 28
+        several: 0
+        checks:
+          same_name: {right: 26, of: 26, unknown: 2, chance: 0.0}
+          any_name: {right: 26, of: 28, chance: 0.0247}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 164
+        printed: 5
+        found: 0
+        several: 0
+        checks: {}
+        verdict: possible
+      SUBSTITUTE_TRUSTEE:
+        documents: 141
+        printed: 29
+        found: 0
+        several: 0
+        checks: {}
+        verdict: possible
+      MODIFICATION:
+        documents: 71
+        printed: 5
+        found: 2
+        several: 0
+        checks:
+          same_name: {right: 0, of: 1, unknown: 1, chance: 0.0}
+          any_name: {right: 2, of: 2, chance: 0.0}
+        verdict: possible

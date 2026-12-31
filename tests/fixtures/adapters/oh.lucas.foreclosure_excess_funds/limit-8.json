@@ -1,0 +1,109 @@
+{
+ "rows": [
+  {
+   "agency_name": "Clerk of Courts",
+   "amount": "12799",
+   "check": "N/A",
+   "city": "Toledo",
+   "nature_of_funds_description": "Various Years (For Excess Funds)",
+   "owner_address": "2370 TEST ST",
+   "owner_name": "TESTOWNER D99997",
+   "pio_number": "759797",
+   "state": "OH",
+   "year": "2025",
+   "zip_code": "43606"
+  },
+  {
+   "agency_name": "Clerk of Courts",
+   "amount": "880.62",
+   "check": "N/A",
+   "city": "Oregon",
+   "nature_of_funds_description": "Unclaimed Funds Civil Mortgage Foreclosure List 10-10-2025",
+   "owner_address": "6667 TEST ST",
+   "owner_name": "TESTOWNER 8E0718",
+   "pio_number": "772209",
+   "state": "OH",
+   "year": "2025",
+   "zip_code": "43616"
+  },
+  {
+   "agency_name": "Clerk of Courts",
+   "amount": "623.47",
+   "check": "N/A",
+   "city": "Toledo",
+   "nature_of_funds_description": "Various Years (For Excess Funds)",
+   "owner_address": "1127 TEST ST",
+   "owner_name": "TESTOWNER DBED8A",
+   "pio_number": "759797",
+   "state": "OH",
+   "year": "2025",
+   "zip_code": "43620"
+  },
+  {
+   "agency_name": "Clerk of Courts",
+   "amount": "1213.27",
+   "check": "N/A",
+   "city": "Sylvania",
+   "nature_of_funds_description": "Various Years (For Excess Funds)",
+   "owner_address": "5503 TEST ST",
+   "owner_name": "TESTOWNER 4BD2A0",
+   "pio_number": "759797",
+   "state": "OH",
+   "year": "2025",
+   "zip_code": "43560"
+  },
+  {
+   "agency_name": "Clerk of Courts",
+   "amount": "12393.48",
+   "check": "N/A",
+   "city": "Toledo",
+   "nature_of_funds_description": "Unclaimed Funds Civil Mortgage Foreclosure List 10-10-2025",
+   "owner_address": "5170 TEST ST",
+   "owner_name": "TESTOWNER 9084A9",
+   "pio_number": "772209",
+   "state": "OH",
+   "year": "2025",
+   "zip_code": "43613"
+  },
+  {
+   "agency_name": "Clerk of Courts",
+   "amount": "2109.4",
+   "check": "N/A",
+   "city": "Toledo",
+   "nature_of_funds_description": "Unclaimed Funds Civil Mortgage Foreclosure List 10-10-2025",
+   "owner_address": "7751 TEST ST",
+   "owner_name": "TESTOWNER DB0880",
+   "pio_number": "772209",
+   "state": "OH",
+   "year": "2025",
+   "zip_code": "43615"
+  },
+  {
+   "agency_name": "Clerk of Courts",
+   "amount": "143.82",
+   "check": "N/A",
+   "city": "Toledo",
+   "nature_of_funds_description": "Unclaimed Funds Civil Mortgage Foreclosure List 10-10-2025",
+   "owner_address": "4697 TEST ST",
+   "owner_name": "TESTOWNER 2B20EE",
+   "pio_number": "772209",
+   "state": "OH",
+   "year": "2025",
+   "zip_code": "43612"
+  },
+  {
+   "agency_name": "Clerk of Courts",
+   "amount": "745.43",
+   "check": "N/A",
+   "city": "Toledo",
+   "nature_of_funds_description": "Various Years (For Excess Funds)",
+   "owner_address": "5465 TEST ST",
+   "owner_name": "TESTOWNER 26838F",
+   "pio_number": "759797",
+   "state": "OH",
+   "year": "2025",
+   "zip_code": "43614"
+  }
+ ],
+ "url": "https://www.lucascountyohioauditor.gov/_files/ugd/c4ab5f_d07f956b0fbe4402b3db8126a4eff368.xlsx?dn=Unclaimed%20Funds%20Report%20-%20Outstanding%20(2021%20to%20present)%20as%20of%209-30-26.xlsx"
+}
