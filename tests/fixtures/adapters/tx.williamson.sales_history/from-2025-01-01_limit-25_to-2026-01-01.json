@@ -1,0 +1,231 @@
+{
+ "dataset": "kdj3-9hpg",
+ "rows": [
+  {
+   "instrumentnumber": "2025040442",
+   "ownershiptransferid": "1383760",
+   "propertyid": "62578",
+   "saledate": "2025-05-22T00:00:00.000",
+   "saletypecode": "ALML",
+   "saletypedescription": "ALML - Arms Length -  Mass Listing",
+   "transfervaliditycode": "VALID"
+  },
+  {
+   "instrumentnumber": "2025024820",
+   "ownershiptransferid": "1379455",
+   "propertyid": "62720",
+   "saledate": "2025-04-02T00:00:00.000",
+   "saletypecode": "ALML",
+   "saletypedescription": "ALML - Arms Length -  Mass Listing",
+   "transfervaliditycode": "VALID"
+  },
+  {
+   "instrumentnumber": "2025043161",
+   "ownershiptransferid": "1384402",
+   "propertyid": "62761",
+   "saledate": "2025-06-03T00:00:00.000",
+   "saletypecode": "ALML",
+   "saletypedescription": "ALML - Arms Length -  Mass Listing",
+   "transfervaliditycode": "VALID"
+  },
+  {
+   "instrumentnumber": "2025026464",
+   "ownershiptransferid": "1379821",
+   "propertyid": "62775",
+   "saledate": "2025-04-09T00:00:00.000",
+   "saletypecode": "ALML",
+   "saletypedescription": "ALML - Arms Length -  Mass Listing",
+   "transfervaliditycode": "VALID"
+  },
+  {
+   "instrumentnumber": "2025079702",
+   "ownershiptransferid": "1395246",
+   "propertyid": "63564",
+   "saledate": "2025-10-07T00:00:00.000",
+   "saletypecode": "ALML",
+   "saletypedescription": "ALML - Arms Length -  Mass Listing",
+   "transfervaliditycode": "VALID"
+  },
+  {
+   "instrumentnumber": "2025011961",
+   "ownershiptransferid": "1375879",
+   "propertyid": "63633",
+   "saledate": "2025-02-14T00:00:00.000",
+   "saletypecode": "ALML",
+   "saletypedescription": "ALML - Arms Length -  Mass Listing",
+   "transfervaliditycode": "VALID"
+  },
+  {
+   "instrumentnumber": "2025012952",
+   "ownershiptransferid": "1376518",
+   "propertyid": "63668",
+   "saledate": "2025-02-21T00:00:00.000",
+   "saletypecode": "ALML",
+   "saletypedescription": "ALML - Arms Length -  Mass Listing",
+   "transfervaliditycode": "VALID"
+  },
+  {
+   "instrumentnumber": "2025052566",
+   "ownershiptransferid": "1386537",
+   "propertyid": "63705",
+   "saledate": "2025-07-03T00:00:00.000",
+   "saletypecode": "ALML",
+   "saletypedescription": "ALML - Arms Length -  Mass Listing",
+   "transfervaliditycode": "VALID"
+  },
+  {
+   "instrumentnumber": "2025040466",
+   "ownershiptransferid": "1383768",
+   "propertyid": "63733",
+   "saledate": "2025-05-27T00:00:00.000",
+   "saletypecode": "ALML",
+   "saletypedescription": "ALML - Arms Length -  Mass Listing",
+   "transfervaliditycode": "VALID"
+  },
+  {
+   "instrumentnumber": "2025010013",
+   "ownershiptransferid": "1375222",
+   "propertyid": "63746",
+   "saledate": "2025-02-07T00:00:00.000",
+   "saletypecode": "ALML",
+   "saletypedescription": "ALML - Arms Length -  Mass Listing",
+   "transfervaliditycode": "VALID"
+  },
+  {
+   "instrumentnumber": "2025007312",
+   "ownershiptransferid": "1374657",
+   "propertyid": "63772",
+   "saledate": "2025-01-31T00:00:00.000",
+   "saletypecode": "ALML",
+   "saletypedescription": "ALML - Arms Length -  Mass Listing",
+   "transfervaliditycode": "VALID"
+  },
+  {
+   "instrumentnumber": "2025094248",
+   "ownershiptransferid": "1398569",
+   "propertyid": "63778",
+   "saledate": "2025-11-26T00:00:00.000",
+   "saletypecode": "ALML",
+   "saletypedescription": "ALML - Arms Length -  Mass Listing",
+   "transfervaliditycode": "VALID"
+  },
+  {
+   "instrumentnumber": "2025069779",
+   "ownershiptransferid": "1392176",
+   "propertyid": "63859",
+   "saledate": "2025-09-02T00:00:00.000",
+   "saletypecode": "ALML",
+   "saletypedescription": "ALML - Arms Length -  Mass Listing",
+   "transfervaliditycode": "VALID"
+  },
+  {
+   "instrumentnumber": "2025022317",
+   "ownershiptransferid": "1379076",
+   "propertyid": "63868",
+   "saledate": "2025-03-26T00:00:00.000",
+   "saletypecode": "ALML",
+   "saletypedescription": "ALML - Arms Length -  Mass Listing",
+   "transfervaliditycode": "VALID"
+  },
+  {
+   "instrumentnumber": "2025007118",
+   "ownershiptransferid": "1374563",
+   "propertyid": "63894",
+   "saledate": "2025-01-30T00:00:00.000",
+   "saletypecode": "ALML",
+   "saletypedescription": "ALML - Arms Length -  Mass Listing",
+   "transfervaliditycode": "VALID"
+  },
+  {
+   "instrumentnumber": "2025101626",
+   "ownershiptransferid": "1401416",
+   "propertyid": "64081",
+   "saledate": "2025-12-19T00:00:00.000",
+   "saletypecode": "ALML",
+   "saletypedescription": "ALML - Arms Length -  Mass Listing",
+   "transfervaliditycode": "VALID"
+  },
+  {
+   "instrumentnumber": "2025019393",
+   "ownershiptransferid": "1378019",
+   "propertyid": "64115",
+   "saledate": "2025-03-14T00:00:00.000",
+   "saletypecode": "ALML",
+   "saletypedescription": "ALML - Arms Length -  Mass Listing",
+   "transfervaliditycode": "VALID"
+  },
+  {
+   "instrumentnumber": "2025012716",
+   "ownershiptransferid": "1376271",
+   "propertyid": "64143",
+   "saledate": "2025-02-14T00:00:00.000",
+   "saletypecode": "ALML",
+   "saletypedescription": "ALML - Arms Length -  Mass Listing",
+   "transfervaliditycode": "VALID"
+  },
+  {
+   "instrumentnumber": "2025066155",
+   "ownershiptransferid": "1391436",
+   "propertyid": "65243",
+   "saledate": "2025-08-21T00:00:00.000",
+   "saletypecode": "ALML",
+   "saletypedescription": "ALML - Arms Length -  Mass Listing",
+   "transfervaliditycode": "VALID"
+  },
+  {
+   "instrumentnumber": "2025034936",
+   "ownershiptransferid": "1382222",
+   "propertyid": "65845",
+   "saledate": "2025-05-07T00:00:00.000",
+   "saletypecode": "ALML",
+   "saletypedescription": "ALML - Arms Length -  Mass Listing",
+   "transfervaliditycode": "VALID"
+  },
+  {
+   "instrumentnumber": "2025076821",
+   "ownershiptransferid": "1396518",
+   "propertyid": "66259",
+   "saledate": "2025-09-26T00:00:00.000",
+   "saletypecode": "ALML",
+   "saletypedescription": "ALML - Arms Length -  Mass Listing",
+   "transfervaliditycode": "VALID"
+  },
+  {
+   "instrumentnumber": "2025089521",
+   "ownershiptransferid": "1397224",
+   "propertyid": "66326",
+   "saledate": "2025-11-10T00:00:00.000",
+   "saletypecode": "ALML",
+   "saletypedescription": "ALML - Arms Length -  Mass Listing",
+   "transfervaliditycode": "VALID"
+  },
+  {
+   "instrumentnumber": "2025097854",
+   "ownershiptransferid": "1399809",
+   "propertyid": "66330",
+   "saledate": "2025-12-05T00:00:00.000",
+   "saletypecode": "ALML",
+   "saletypedescription": "ALML - Arms Length -  Mass Listing",
+   "transfervaliditycode": "VALID"
+  },
+  {
+   "instrumentnumber": "2025038770",
+   "ownershiptransferid": "1393815",
+   "propertyid": "66337",
+   "saledate": "2025-05-19T00:00:00.000",
+   "saletypecode": "ALML",
+   "saletypedescription": "ALML - Arms Length -  Mass Listing",
+   "transfervaliditycode": "VALID"
+  },
+  {
+   "instrumentnumber": "2025083129",
+   "ownershiptransferid": "1395940",
+   "propertyid": "66397",
+   "saledate": "2025-10-16T00:00:00.000",
+   "saletypecode": "ALML",
+   "saletypedescription": "ALML - Arms Length -  Mass Listing",
+   "transfervaliditycode": "VALID"
+  }
+ ],
+ "where": "saledate >= '2025-01-01T00:00:00' AND saledate < '2026-01-01T00:00:00'"
+}

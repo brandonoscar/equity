@@ -1,0 +1,56 @@
+source_id: mn.sibley.delinquent_taxes
+state: MN
+county_fips: "27143"   # Sibley County (Gaylord)
+# Sibley County, the 2026 delinquent tax list: the real property 'on which taxes remain
+# delinquent on the first Monday in January, A.D. 2026' (January 5, 2026; Minn. Stat. 279.05).
+# A fixed-width report: under each city or township, the owner over a mailing address, the parcel
+# number over the legal description, and one line per unpaid tax year with the total and what it is
+# made of (tax, penalty, interest). One record per parcel, its years added together (six at most).
+# 89 parcels, 178 parcel years, $244,961.64 as added from the file (2026-12-28), which prints no
+# total; every year's total equals its own parts.
+# The list is the filing, not the judgment that follows where no objection is filed, so it loads
+# as delinquent tax. A new file each year at a new address. Debt kind: tax_delinquency.
+api: pdf
+pdf_engine: pdfminer
+min_interval_s: 10.0   # robots.txt Crawl-delay: 10
+url: https://sibleycounty.gov/DocumentCenter/View/3534/2026-Delinquent-Tax-List
+header: NAME OF OWNER
+pdf_blocks:
+  keep_spaces: true
+  start: '^.{1,40}?\s[0-9]{2}-[0-9]{4}-[0-9]{3}\s'
+  drop: '^\s*$|^\s{40,}.*(TWP|CITY)\s*$'
+  line_sep: ' // '
+  fields:
+    owner: '^\s*(.+?)\s+[0-9]{2}-[0-9]{4}-[0-9]{3}\s'
+    second_owner: '^[^/]*(?:/(?!/)[^/]*)*// *& *(\S.*?)(?: {2,}| *//|$)'
+    parcel_number: '^.+?\s([0-9]{2}-[0-9]{4}-[0-9]{3})\s'
+    first_year: '^.*?\s(20[0-2][0-9]) +[0-9,]+\.[0-9]{2} +[0-9,]+\.[0-9]{2}'
+    due_1: '^.*?\s20[0-2][0-9] +([0-9,]+\.[0-9]{2}) +[0-9,]+\.[0-9]{2}'
+    due_2: '^(?:.*?\s20[0-2][0-9] +[0-9,]+\.[0-9]{2} +[0-9,]+\.[0-9]{2}){1}.*?\s20[0-2][0-9] +([0-9,]+\.[0-9]{2}) +[0-9,]+\.[0-9]{2}'
+    due_3: '^(?:.*?\s20[0-2][0-9] +[0-9,]+\.[0-9]{2} +[0-9,]+\.[0-9]{2}){2}.*?\s20[0-2][0-9] +([0-9,]+\.[0-9]{2}) +[0-9,]+\.[0-9]{2}'
+    due_4: '^(?:.*?\s20[0-2][0-9] +[0-9,]+\.[0-9]{2} +[0-9,]+\.[0-9]{2}){3}.*?\s20[0-2][0-9] +([0-9,]+\.[0-9]{2}) +[0-9,]+\.[0-9]{2}'
+    due_5: '^(?:.*?\s20[0-2][0-9] +[0-9,]+\.[0-9]{2} +[0-9,]+\.[0-9]{2}){4}.*?\s20[0-2][0-9] +([0-9,]+\.[0-9]{2}) +[0-9,]+\.[0-9]{2}'
+    due_6: '^(?:.*?\s20[0-2][0-9] +[0-9,]+\.[0-9]{2} +[0-9,]+\.[0-9]{2}){5}.*?\s20[0-2][0-9] +([0-9,]+\.[0-9]{2}) +[0-9,]+\.[0-9]{2}'
+  require: [owner, parcel_number, first_year, due_1]
+listed_on: list_date
+list_date: "2026-01-05"
+date_field: list_date
+uid: parcel_number
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Sibley County MN delinquent tax list, 2026
+amount: [due_1, due_2, due_3, due_4, due_5, due_6]
+parties:
+  - {role: debtor, name: [owner, second_owner]}
+  - {role: creditor, const: County of Sibley, person_names: false}
+parcel:   # = mn.sibley.parcels PID, '08.0101.000'
+  kind: pin
+  field: parcel_number
+  county_fips: "27143"
+  rewrite: {pattern: '^([0-9]{2})-([0-9]{4})-([0-9]{3})$', replace: '\1.\2.\3'}
+extra_pii: [owner, second_owner]
+terms:
+  url: https://sibleycounty.gov/DocumentCenter/View/3534/2026-Delinquent-Tax-List
+  summary: "Sibley County MN's delinquent tax list, a statutory public notice (Minn. Stat. 279.05-279.09) posted as a free PDF on the county's site, no login, CAPTCHA or fee; no reuse limit stated in the file. robots.txt does not bar document pages to any general or AI crawler and asks for 10 seconds between requests, which this keeps."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free

@@ -1,0 +1,53 @@
+{
+ "rows": [
+  {
+   "abated_on": "07/28/2025",
+   "community": "HIGHGROVE",
+   "parcel_number": "246181012",
+   "total_cost": "1,007.12"
+  },
+  {
+   "abated_on": "08/15/2025",
+   "community": "GLEN VALLEY",
+   "parcel_number": "295060021",
+   "total_cost": "654.00"
+  },
+  {
+   "abated_on": "08/15/2025",
+   "community": "GLEN VALLEY",
+   "parcel_number": "295220008",
+   "total_cost": "654.00"
+  },
+  {
+   "abated_on": "07/04/2025",
+   "community": "PERRIS",
+   "parcel_number": "305100056",
+   "total_cost": "592.00"
+  },
+  {
+   "abated_on": "07/04/2025",
+   "community": "PERRIS",
+   "parcel_number": "305100057",
+   "total_cost": "592.00"
+  },
+  {
+   "abated_on": "07/04/2025",
+   "community": "PERRIS",
+   "parcel_number": "305100058",
+   "total_cost": "592.00"
+  },
+  {
+   "abated_on": "07/04/2025",
+   "community": "PERRIS",
+   "parcel_number": "305170038",
+   "total_cost": "761.00"
+  },
+  {
+   "abated_on": "07/04/2025",
+   "community": "PERRIS",
+   "parcel_number": "305270030",
+   "total_cost": "1,173.00"
+  }
+ ],
+ "url": "https://media.rivcocob.org/proceeds/2026/p2026_06_23_files/21.02001.pdf"
+}

@@ -1,0 +1,231 @@
+{
+ "layer": "https://map.claycountymn.gov/arcgis/rest/services/ParcelSales/ParcelSales/FeatureServer/0",
+ "rows": [
+  {
+   "BUYER": "TESTOWNER E344A6",
+   "OBJECTID": 36474940,
+   "PIN": "010011401",
+   "SELLER": "TESTOWNER 7447E3 INC",
+   "SaleAmount": 50000.0,
+   "SaleDate": 951868800000,
+   "SaleType": "WD - Warranty Deed"
+  },
+  {
+   "BUYER": "TESTOWNER C09909",
+   "OBJECTID": 36474941,
+   "PIN": "010011401",
+   "SELLER": "TESTOWNER FF6BCB",
+   "SaleAmount": 50000.0,
+   "SaleDate": 1468800000000,
+   "SaleType": "WD - Warranty Deed"
+  },
+  {
+   "BUYER": "TESTOWNER ECC646",
+   "OBJECTID": 36474942,
+   "PIN": "010014701",
+   "SELLER": "TESTOWNER 30E15A",
+   "SaleAmount": 265000.0,
+   "SaleDate": 1309305600000,
+   "SaleType": "WD - Warranty Deed"
+  },
+  {
+   "BUYER": "TESTOWNER 35F2A6",
+   "OBJECTID": 36474943,
+   "PIN": "010014701",
+   "SELLER": "TESTOWNER 8B074F",
+   "SaleAmount": 173000.0,
+   "SaleDate": 1006905600000,
+   "SaleType": "WD - Warranty Deed"
+  },
+  {
+   "BUYER": "TESTOWNER 474867",
+   "OBJECTID": 36474944,
+   "PIN": "010042201",
+   "SELLER": "TESTOWNER AC3694",
+   "SaleAmount": 149275.0,
+   "SaleDate": 1328832000000,
+   "SaleType": "WD - Warranty Deed"
+  },
+  {
+   "BUYER": "TESTOWNER C6DEFA",
+   "OBJECTID": 36474945,
+   "PIN": "010042201",
+   "SELLER": "TESTOWNER 8AD1FF",
+   "SaleAmount": 132500.0,
+   "SaleDate": 938649600000,
+   "SaleType": "WD - Warranty Deed"
+  },
+  {
+   "BUYER": "TESTOWNER F0EFE4",
+   "OBJECTID": 36474946,
+   "PIN": "010052501",
+   "SELLER": "TESTOWNER 6BE8F4",
+   "SaleAmount": 850000.0,
+   "SaleDate": 1750377600000,
+   "SaleType": "WD - Warranty Deed"
+  },
+  {
+   "BUYER": "TESTOWNER F0EFE4",
+   "OBJECTID": 36474947,
+   "PIN": "010052501",
+   "SELLER": "TESTOWNER 6BE8F4",
+   "SaleAmount": 850000.0,
+   "SaleDate": 1750377600000,
+   "SaleType": "WD - Warranty Deed"
+  },
+  {
+   "BUYER": "TESTOWNER 913159",
+   "OBJECTID": 36474948,
+   "PIN": "010053700",
+   "SELLER": "TESTOWNER CDBB31",
+   "SaleAmount": 129600.0,
+   "SaleDate": 1120003200000,
+   "SaleType": "WD - Warranty Deed"
+  },
+  {
+   "BUYER": "TESTOWNER 3B0E92",
+   "OBJECTID": 36474949,
+   "PIN": "010061101",
+   "SELLER": "TESTOWNER 4E8853",
+   "SaleAmount": 380000.0,
+   "SaleDate": 1436313600000,
+   "SaleType": "WD - Warranty Deed"
+  },
+  {
+   "BUYER": "TESTOWNER 541080",
+   "OBJECTID": 36474950,
+   "PIN": "010061101",
+   "SELLER": "TESTOWNER 12AED2",
+   "SaleAmount": 224900.0,
+   "SaleDate": 1102896000000,
+   "SaleType": "WD - Warranty Deed"
+  },
+  {
+   "BUYER": "TESTOWNER 0CF83D",
+   "OBJECTID": 36474951,
+   "PIN": "010063701",
+   "SELLER": "TESTOWNER D6DB0A",
+   "SaleAmount": 200000.0,
+   "SaleDate": 1334707200000,
+   "SaleType": "WD - Warranty Deed"
+  },
+  {
+   "BUYER": "TESTOWNER F875EA",
+   "OBJECTID": 36474952,
+   "PIN": "010063701",
+   "SELLER": "TESTOWNER 3FAB2E",
+   "SaleAmount": 205000.0,
+   "SaleDate": 1164844800000,
+   "SaleType": "WD - Warranty Deed"
+  },
+  {
+   "BUYER": "TESTOWNER EA0306",
+   "OBJECTID": 36474953,
+   "PIN": "010063701",
+   "SELLER": "TESTOWNER 23C758",
+   "SaleAmount": 450000.0,
+   "SaleDate": 1750377600000,
+   "SaleType": "WD - Warranty Deed"
+  },
+  {
+   "BUYER": "TESTOWNER BE6957",
+   "OBJECTID": 36474954,
+   "PIN": "010071101",
+   "SELLER": "TESTOWNER 59A7F3",
+   "SaleAmount": 150000.0,
+   "SaleDate": 1696204800000,
+   "SaleType": "WD - Warranty Deed"
+  },
+  {
+   "BUYER": "TESTOWNER 67D6F6",
+   "OBJECTID": 36474955,
+   "PIN": "010074401",
+   "SELLER": "TESTOWNER 119453",
+   "SaleAmount": 122000.0,
+   "SaleDate": 1363651200000,
+   "SaleType": "WD - Warranty Deed"
+  },
+  {
+   "BUYER": "TESTOWNER 965677",
+   "OBJECTID": 36474956,
+   "PIN": "010074401",
+   "SELLER": "TESTOWNER 4DC8C1",
+   "SaleAmount": 138000.0,
+   "SaleDate": 1192147200000,
+   "SaleType": "WD - Warranty Deed"
+  },
+  {
+   "BUYER": "TESTOWNER 5FD37A",
+   "OBJECTID": 36474957,
+   "PIN": "010074401",
+   "SELLER": "TESTOWNER C56D5D",
+   "SaleAmount": 86000.0,
+   "SaleDate": 958694400000,
+   "SaleType": "WD - Warranty Deed"
+  },
+  {
+   "BUYER": "TESTOWNER EB1D0C",
+   "OBJECTID": 36474958,
+   "PIN": "010082200",
+   "SELLER": "TESTOWNER 6C47E4",
+   "SaleAmount": 50000.0,
+   "SaleDate": 1242086400000,
+   "SaleType": "WD - Warranty Deed"
+  },
+  {
+   "BUYER": "TESTOWNER 3C4888",
+   "OBJECTID": 36474959,
+   "PIN": "010083001",
+   "SELLER": "TESTOWNER AEF324",
+   "SaleAmount": 143900.0,
+   "SaleDate": 962323200000,
+   "SaleType": "WD - Warranty Deed"
+  },
+  {
+   "BUYER": "TESTOWNER 3C4888",
+   "OBJECTID": 36474960,
+   "PIN": "010083001",
+   "SELLER": "TESTOWNER AEF324",
+   "SaleAmount": 143900.0,
+   "SaleDate": 962323200000,
+   "SaleType": "WD - Warranty Deed"
+  },
+  {
+   "BUYER": "TESTOWNER 9869A5",
+   "OBJECTID": 36474961,
+   "PIN": "010084002",
+   "SELLER": "TESTOWNER 179ABD",
+   "SaleAmount": 6686.0,
+   "SaleDate": 1474588800000,
+   "SaleType": "WD - Warranty Deed"
+  },
+  {
+   "BUYER": "TESTOWNER 474867",
+   "OBJECTID": 36474962,
+   "PIN": "010092001",
+   "SELLER": "TESTOWNER 2345F4",
+   "SaleAmount": 91263.0,
+   "SaleDate": 1327968000000,
+   "SaleType": "WD - Warranty Deed"
+  },
+  {
+   "BUYER": "TESTOWNER 416EF5",
+   "OBJECTID": 36474963,
+   "PIN": "010093001",
+   "SELLER": "TESTOWNER 8DDCF4",
+   "SaleAmount": 400000.0,
+   "SaleDate": 938476800000,
+   "SaleType": "WD - Warranty Deed"
+  },
+  {
+   "BUYER": "TESTOWNER 4CAFBA",
+   "OBJECTID": 36474964,
+   "PIN": "010093001",
+   "SELLER": "TESTOWNER 9DB998",
+   "SaleAmount": 625000.0,
+   "SaleDate": 1580083200000,
+   "SaleType": "WD - Warranty Deed"
+  }
+ ],
+ "where": "OBJECTID >= 36474940 AND OBJECTID < 36484940"
+}
