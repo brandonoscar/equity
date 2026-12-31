@@ -378,3 +378,9 @@ def test_an_amount_that_is_not_stated_is_not_a_sum() -> None:
         "value_parts": [{"tax_year": 2026, "appraised_land": 1, "appraised_bldg": 2}],
     }
     assert collect._land_building(late, 2025) == {} and collect._land_building(late, 2026)
+
+
+def test_no_senior_amount_where_no_mortgage_was_looked_at() -> None:
+    assert cp._senior({"senior_known": 0.0, "mortgages_recorded": None}) == "unknown"
+    assert cp._senior({"senior_known": 0.0, "mortgages_recorded": True}) == "$0"
+    assert cp._senior({"senior_known": 5.0, "mortgages_recorded": False}) == "$5"

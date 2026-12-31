@@ -1126,7 +1126,7 @@ def markdown(p: dict[str, Any]) -> str:
         read = (dates.get(m["parcel_uid"]) or {}).get("label", "source not known")
         lines.append(f"| {m['parcel_uid'] or '-'} | {_money(m['parcel_value'])} | "
                      f"{m['value_basis'] or ''} | {m['value_tax_year'] or ''} | "
-                     f"{_money(m['senior_known'])} | {_money(m['equity_behind_lien'])} | "
+                     f"{_senior(m)} | {_money(m['equity_behind_lien'])} | "
                      f"{_money(m['recoverable'])} | {read} |")  # fmt: skip
     for x in _land_notes(q["7_net"]):
         lines += ["", f"- Land records: {x}"]
@@ -1383,6 +1383,11 @@ def _land_notes(net: dict[str, Any]) -> list[str]:
                   for f, d in (net.get("land_records_from") or {}).items()]  # fmt: skip
 
 
+def _senior(m: dict[str, Any]) -> str:
+    """The debts found ahead, added up; $0 only where the county's mortgages were looked at."""
+    return _money(m["senior_known"] if m["mortgages_recorded"] or m["senior_known"] else None)
+
+
 def _maybe_note(p: dict[str, Any], uid: str | None) -> str:
     n = len((p["questions"]["7_net"].get("possible_mortgages") or {}).get(str(uid), []))
     return f"; {n} mortgages that name no parcel could also be ahead" if n else ""
@@ -1426,7 +1431,7 @@ def page(p: dict[str, Any]) -> str:
         rows.append((f"Parcel {m['parcel_uid'] or '-'}",
                      f"value {_money(m['parcel_value'])} {m['value_basis'] or ''} "
                      f"(tax year {m['value_tax_year'] or 'none'}), senior "
-                     f"{_money(m['senior_known'])}, equity behind the lien "
+                     f"{_senior(m)}, equity behind the lien "
                      f"{_money(m['equity_behind_lien'])}"
                      + _maybe_note(p, m["parcel_uid"]), m["parcel_uid"]))  # fmt: skip
     rows += [("Land records", x, jref) for x in _land_notes(q["7_net"])]
