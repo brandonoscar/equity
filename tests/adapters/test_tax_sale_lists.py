@@ -26,8 +26,9 @@ from equity.adapters.liens import (
     pdf_block_rows,
 )
 from equity.adapters.pdf_table import Text, page_texts
+from equity.adapters.registry import by_source_id
 
-from .test_liens import AT, _cfg, _pdf, _rows_of
+from .test_liens import AT, _cfg, _pdf, _rows_of, _trailed
 
 FIX = Path(__file__).parents[1] / "fixtures" / "adapters"
 
@@ -1743,3 +1744,72 @@ def test_split_after_cuts_two_records_on_a_line() -> None:
     out = _split_lines([[Text(5.0, 9.0, line, 1)]], after)
     assert [r[0].text for r in out] == ["    1   21DOE, A1,224.03TW", "  210   23ROE, B314.99S"]
     assert _split_lines([[Text(5.0, 9.0, "TOTAL", 1)]], after)[0][0].text == "TOTAL"
+
+
+def test_mount_vernon_liens_link_to_the_state_roll() -> None:
+    out = _fixture_rows("ny.mount_vernon.delinquent_taxes")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and {str(r["recorded_on"]) for r in inst} == {"2024-12-18"}
+    assert all(r["principal_amount"] > 0 for r in inst)
+    lots = [r["parcel_uid"] for t, r in out if t == "instrument_parcel"]
+    # county FIPS, SWIS 550800, print key: as ny.local_rolls.parcels writes them
+    assert len(lots) == 15
+    assert all(re.fullmatch(r"36119-550800-1\d\d\.\d+-\d+-[\d.]+", p) for p in lots)
+
+
+def test_mount_vernon_cut_names_and_street_equipment_read_from_the_file() -> None:
+    """The first owner column holds 24 letters and may run on into the house number; the name
+    beside it is used only where it is the same name, and the third only where it finishes it.
+    Map 999 (street equipment) is no lot."""
+
+    def row(y: int, serial: str, owner: str, second: str, due: str, key: str,
+            third: str = " ") -> list[Any]:  # fmt: skip
+        return [(52, y, serial), (88, y, "1005.012.000"), (148, y, "165"), (178, y, owner),
+                (355, y, "OAK ST"), (450, y, second), (578, y, third), (730, y, "1.00"),
+                (790, y, "2.00"), (846, y, due), (900, y, key)]  # fmt: skip
+
+    pdf = _pdf([(464, 560, "As of December 18, 2024"), (178, 540, "Owner1"),
+                *row(520, "2024-1", "78 TESTOWNER DEVELOPMENTS LL 137",
+                     "TESTOWNER DEVELOPMENTS LLC", "4359.51", "159.78-1005-12"),
+                *row(500, "2024-2", "31 TESTOWNER, A", "C/O TESTOWNER B", "164,921.02",
+                     "169.26-4048-7"),
+                *row(480, "2024-3", "0 TESTOWNER WIRES", "", "12872.8",
+                     "999.0-5000-96")])  # fmt: skip
+    cls = by_source_id("ny.mount_vernon.delinquent_taxes")
+    out = _rows_of(cls, {cls.config["url"]: _trailed(pdf)})  # type: ignore[attr-defined]
+    names = [r["raw_name"] for t, r in out if t == "party" and "TESTOWNER" in r["raw_name"]]
+    assert names == ["TESTOWNER DEVELOPMENTS LLC", "TESTOWNER, A", "TESTOWNER WIRES"]
+
+    def owner(first: str, second: str, third: str = " ") -> str:
+        """The owner read from one row; some rows draw the last two columns as one string."""
+        one = _pdf(
+            [
+                (464, 560, "As of December 18, 2024"),
+                (178, 540, "Owner1"),
+                *row(520, "2024-1", f"7 {first}", second, "1.00", "159.78-1005-12", third),
+            ]
+        )
+        rows = _rows_of(cls, {cls.config["url"]: _trailed(one)})  # type: ignore[attr-defined]
+        return next(r["raw_name"] for t, r in rows if t == "party" and "TESTO" in r["raw_name"])
+
+    assert owner("TESTOWNER PROPERTY", "TESTOWNER PROPERTY", "GROUP, LLC") == (
+        "TESTOWNER PROPERTY GROUP, LLC")  # fmt: skip
+    assert owner("TESTOWNER AVENUE DEVELOP", f"{'TESTOWNER AVENUE DEVELOPER':27}GROUP LLC") == (
+        "TESTOWNER AVENUE DEVELOPER GROUP LLC")  # fmt: skip
+    assert owner("TESTOWNER, A JR.", "TESTOWNER, A JR.", "IRREVOCABLE TRUST 7/1/03") == (
+        "TESTOWNER, A JR. IRREVOCABLE TRUST 7/1/03")  # fmt: skip
+    assert owner("TESTOWNER, FRANCISCO AB", "TESTOWNER, FRANCISCO ABC TESTOWNER, BO C") == (
+        "TESTOWNER, FRANCISCO ABC")  # fmt: skip
+    # Another owner, an 'attention' line, or a column after an unlike name: not the same name.
+    for first, second, third in [
+        ("TESTOWNER, ANN", "TESTOWNER, ANN", "TESTOWNER, BO"),
+        ("TESTOWNER, ANN", "TESTOWNER, ANN", "OTHER INVESTORS LLC"),
+        ("TESTOWNER I LLC", "TESTOWNER I LLC", "OTHER ENT., INC"),
+        ("TESTOWNER CORP", "TESTOWNER CORP", "ATT: MANAGEMENT"),
+        ("TESTOWNER REALTY", "OTHER SERVICES INC.", "TAX LLC"),
+    ]:
+        assert owner(first, second, third) == first
+    due = [r["principal_amount"] for t, r in out if t == "instrument"]
+    assert due == [Decimal("4359.51"), Decimal("164921.02"), Decimal("12872.8")]
+    assert [r["parcel_uid"] for t, r in out if t == "instrument_parcel"] == [
+        "36119-550800-159.78-1005-12", "36119-550800-169.26-4048-7"]  # fmt: skip

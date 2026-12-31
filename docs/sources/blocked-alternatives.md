@@ -1005,3 +1005,20 @@ Found and loaded: `pa.cambria.parcels`, `pa.scranton.parcels` and, from the Virg
 | Caroline and Howard MD | opendata.maryland.gov's SDAT files, ArcGIS Online | the state's open data leaves owner names out; the SDAT search site, which has them, forbids automated collection |
 | Tillamook OR | ArcGIS Online, query.co.tillamook.or.us/PSO | only Bay City's 1,823 taxlots, in a student's account; the county's property search needs a browser running its JavaScript |
 | Cumberland TN | `CumberlandCoParcels_0423` (65,395 parcels with owners), the state's assessment site | the layer is in an unnamed person's account with no licence or source; assessment.cot.tn.gov answers 403 |
+
+## Pilot counties: unpaid property tax, checked 2026-12-30
+
+Property tax is paid ahead of a judgment, so a parcel's unpaid tax comes off its equity first.
+
+| Place | What it posts | What we do |
+|---|---|---|
+| Westchester NY | No county list: each city and town enforces its own taxes | See the cities and towns below |
+| Mount Vernon NY | Every property two or more years behind, December 18, 2024 (660 rows, owner and amount) | **Built**: `ny.mount_vernon.delinquent_taxes` |
+| Mount Vernon NY | 2026 foreclosure petition; September and December 2025 lien sale lists | Not read: the same liens under the same serial numbers. The petition prints no amount |
+| Yonkers, Greenburgh NY | Not known | The sites answer 403 to every request |
+| Peekskill NY | A 2026 petition is reported in the press; the city sends its list to people who sign up | No file linked from the pages read |
+| Town of Rye NY | January 2025 petition | The page is gone |
+| White Plains, New Rochelle, other towns | Published in a newspaper (White Plains says so) | No list found on their sites; not every page was read |
+| Butler PA | Upset, judicial, repository and surplus lists | Already read: `pa.butler.upset_sale` and three more |
+| Dauphin PA | Upset and judicial sale lists | Taken down after the 2026 sales; look again before the 2027 upset sale |
+| Dauphin PA | Repository list, November 16, 2026 (7 pages) | Not read: no owner, no tax owed and an empty bid column, for lots no one bought, some since 1983 |
