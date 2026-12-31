@@ -428,6 +428,21 @@ def _reached(starts: list[str], step: Callable[[str], Iterable[str]]) -> set[str
     return seen
 
 
+def _group(start: str, adj: dict[str, list[str]], radj: dict[str, list[str]]) -> set[str]:
+    """Every release joined to start through mortgages they share. Each mortgage's releases are
+    read once: when all of a lot's releases fit all its mortgages, reading them again from every
+    release takes releases x mortgages x releases steps."""
+    read: set[str] = set()
+
+    def step(r: str) -> Iterable[str]:
+        for m in adj[r]:
+            if m not in read:
+                read.add(m)
+                yield from radj[m]
+
+    return _reached([start], step)
+
+
 def _rings(rels: list[str], adj: dict[str, list[str]], pays: dict[str, str]) -> dict[str, int]:
     """The strongly connected group of each paired release, where a release leads to the payers
     of its other mortgages: two releases of one group can trade mortgages round a ring."""
@@ -512,7 +527,7 @@ def resolve(
         if start in seen:
             continue
         # one group: releases and mortgages joined by candidate pairs
-        rels = sorted(_reached([start], lambda r: (o for m in adj[r] for o in radj[m])))
+        rels = sorted(_group(start, adj, radj))
         seen.update(rels)
         mtgs = sorted({m for r in rels for m in adj[r]})
         sure = {r: [m for m in adj[r] if tie[(r, m)] <= SURE] for r in rels}
