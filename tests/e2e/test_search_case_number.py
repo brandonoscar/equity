@@ -26,9 +26,10 @@ CASES: list[tuple[str, str, str, list[tuple[str, str]]]] = [
 def con(tmp_path: Path) -> Any:
     db = connect(tmp_path / "i.duckdb")
     for sid, state in ((COUNTY, "NY"), (FEDERAL, "US"), ("ny.testcounty.parcels", "NY")):
-        db.execute("INSERT INTO sources (source_id, state, version, indexed_at) "
-                   "VALUES (?, ?, 'v', now())",
-                   [sid, state])
+        db.execute(
+            "INSERT INTO sources (source_id, state, version, indexed_at) VALUES (?, ?, 'v', now())",
+            [sid, state],
+        )
     people = [(sid, f"{case}-{n}", name) for sid, case, _no, who in CASES
               for n, (_role, name) in enumerate(who)]  # fmt: skip
     people.append(("ny.testcounty.parcels", "p1", "TESTCOMPANY 5091949 LLC"))
