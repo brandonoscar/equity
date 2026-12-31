@@ -141,6 +141,24 @@ def unit_ways(line: str) -> list[str]:
     return [f"{street} {w}".strip() for w in (f"APT {no}", f"UNIT {no}", f"{no}")]
 
 
+# The street types 99% of the index's address lines end in, commonest first.
+TYPES = ("ST", "DR", "RD", "AVE", "LN", "CT", "CIR", "PL", "WAY", "BLVD", "TER", "TRL", "LOOP",
+         "PKWY", "HWY", "CV", "RUN", "PIKE", "PATH", "PT", "PARK", "SQ", "TPKE")  # fmt: skip
+
+
+def with_types(line: str) -> list[str]:
+    """`line` with each common street type, when it is a house number and a street name that says
+    no type of its own ("12 CLINTON": 12 CLINTON ST, 12 CLINTON DR, ...); else []."""
+    toks = words(line)
+    if len(toks) < 2 or not toks[0][:1].isdigit() or _BOX.match(" ".join(toks[1:])):
+        return []
+    if not any(w.isalpha() for w in toks[1:]):
+        return []
+    if len(toks) > 2 and canon(line).split()[-1] in TYPES:  # 12 PARK is a name, not a type
+        return []
+    return [" ".join([*toks, w]) for w in TYPES]
+
+
 def read(text: str) -> list[Reading]:
     """The ways to read a typed address besides as a bare street line; [] when nothing after
     the street can be told apart."""

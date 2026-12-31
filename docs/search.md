@@ -271,7 +271,9 @@ is often not the record's; without one, the city must be the same. Each source's
 was written under the spelling rules of the day it was indexed (BRANCH was once kept, and is now
 BR), so a street is looked up under every spelling it may be stored as and compared in one, which
 needs no rebuilt index. When no record gives the unit asked for (APT 2), the building's records
-answer. `notes` in the answer says so, and names a list that was cut at the limit.
+answer. A street typed without its type ("12 Clinton") finds 12 CLINTON ST, 12 CLINTON AVE and
+the like in the town or ZIP given; without one of those it finds nothing, since it could be
+anywhere. `notes` in the answer says so in both cases, and names a list that was cut at the limit.
 
 Most sources do not say whether a party is a person or a company (`unknown`: about 72% of the
 stored names, against 0.4% marked `person`), so `--kind person` leaves out only parties known to

@@ -1983,8 +1983,9 @@ def address_search(
     """Parcels whose situs is this street address, and parties whose address it is. The street
     may be a whole address on one line ("8 Main Street, Springfield, OH 12345"): the city,
     state and ZIP are read off its end (equity.address_lines). When nothing is recorded at the
-    unit asked for, the building's records answer, and `notes` says so; `notes` also names a
-    list cut at the limit."""
+    unit asked for, the building's records answer, and `notes` says so; the same when a street is
+    typed without its type ("12 Clinton" for 12 CLINTON ST), if its town or ZIP is given. `notes`
+    also names a list cut at the limit."""
     zip5 = (zip5 or "").strip()[:5] or None
     asks = [(al.Reading(street, city, None, zip5), True)]
     for r in al.read(street):
@@ -1997,6 +1998,13 @@ def address_search(
         if ids := _addresses_at(con, whole):
             notes.append({"building": "no record gives this unit: these are the records of the "
                                       "building without a unit"})  # fmt: skip
+    if not ids:  # "12 CLINTON" in a town or ZIP: every street of that name there
+        named = [(replace(r, street=s), t) for r, t in asks if r.zip5 or r.city
+                 for s in al.with_types(al.without_unit(r.street) or r.street)]  # fmt: skip
+        if ids := _addresses_at(con, named):
+            notes.append({"street_type": "no record gives this street with no type (ST, AVE): "
+                                         "these are at every street of that name there, "
+                                         "whatever the unit"})  # fmt: skip
     if not ids:
         return {"parcels": [], "parties": []}
 
