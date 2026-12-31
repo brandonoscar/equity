@@ -88,7 +88,8 @@ kinds in matches.corroborated_by.
                         side prints a unit, the owner is a trust, or the debtor's name is a
                         business or a placeholder (NOT_A_PERSON), the two names must share a
                         word that can be the debtor's surname: not a common first name
-                        (MIRA, JAMES) when the debtor's name has another word.
+                        (MIRA, JAMES) when the debtor's name has another word of 2+
+                        letters (MIRA NG, MIRA SALON: that word is the surname).
 Company names that differ only in AND / & / THE, spaces or punctuation ("SMITH AND SONS",
 "SMITH & SONS", "THE SMITH SONS"; org_loose):
   org_name_loose_address    same address (or its building)                   -> auto
@@ -1670,8 +1671,9 @@ PUBLIC_OWNER = (
 TRUST_OWNER = r"\b(TRUST|TRUSTEES?|TTEES?|TRS?|LIFE ESTATE)\b"
 CO_TRUSTEE = r"\bCO[- ]?(TRUSTEES?|TTEES?|TRS?)\b"
 COMPANY_FORM = r"\b(LLC|L L C|INC|CORP|CO|LTD|LP|LLP|COMPANY|CORPORATION)\b"
-# A mail drop's boxes and desks (STE 3, PMB 12, #12): the whole building is counted.
-MAILBOX_UNIT = r" (STE|SUITE|PMB) "
+# A mail drop's boxes and desks (STE 3, PMB 12, #12): the whole building is counted. The unit
+# ends the street line (a word and one number); STE GENEVIEVE AVE is a street (Sainte).
+MAILBOX_UNIT = r" (STE|SUITE|PMB) [^ |]+[|]"
 _NOT_PEOPLE = ", ".join(f"'{w}'" for w in NOT_A_PERSON)
 ORG_MAILING_SQL = f"""
 CREATE TEMP TABLE org_mail AS
@@ -1706,10 +1708,14 @@ WITH people AS MATERIALIZED (
     SELECT party_id, instrument_uid, addr_key, name_key, name_variant FROM debtors
     WHERE party_kind <> 'org' AND name_words(name_key) >= 2 AND addr_key IS NOT NULL
 ), heads AS (  -- people, not spellings: a joint or alias string counts through its names
-    -- only, and a middle initial makes no one else (QUAX B ZORBLE is QUAX ZORBLE)
+    -- only, and a middle initial makes no one else (QUAX B ZORBLE is QUAX ZORBLE); an
+    -- initial is kept when it is all that tells two people apart (A ZEL, B ZEL)
     SELECT p.addr_key,
-           array_to_string(list_filter(string_split(p.name_key, ' '),
-                                       lambda w: length(w) >= 2), ' ') AS person
+           CASE WHEN len(list_filter(string_split(p.name_key, ' '),
+                                     lambda w: length(w) >= 2)) >= 2
+                THEN array_to_string(list_filter(string_split(p.name_key, ' '),
+                                                 lambda w: length(w) >= 2), ' ')
+                ELSE p.name_key END AS person
     FROM people p
     WHERE p.name_variant IS NOT NULL OR NOT EXISTS (
         SELECT 1 FROM debtors v WHERE v.party_id = p.party_id
@@ -1717,7 +1723,7 @@ WITH people AS MATERIALIZED (
 ), building AS MATERIALIZED (  -- a mail drop's building: its boxes and desks counted as one
     SELECT addr_key,
            CASE WHEN regexp_matches(addr_key, '{MAILBOX_UNIT}')
-                THEN regexp_replace(addr_key, '{MAILBOX_UNIT}[^|]*', '')
+                THEN regexp_replace(addr_key, '{MAILBOX_UNIT}', '|')
                 WHEN addr_key = base_key THEN addr_key
                 -- '#12' prints as a bare number after the street: a box, not an APT
                 WHEN regexp_replace(addr_key, ' [^ |]+[|]', '|') = base_key THEN base_key
@@ -1732,15 +1738,17 @@ WITH people AS MATERIALIZED (
         WHERE b.bkey IS NOT NULL
         GROUP BY b.bkey HAVING count(DISTINCT h.person) > {DEBTORS_SHARED_MAX})
 ), words AS (  -- the words of a name that may be shared: no trade word, and no first name
-    -- (MIRA, JAMES; JACKSON is more often a surname) when another word can be the surname
-    -- (ED KAYE keeps KAYE)
-    SELECT name_key, CASE WHEN bool_and(given) THEN list(w)
-                          ELSE list(w) FILTER (WHERE NOT given) END AS own_words
+    -- (MIRA, JAMES; JACKSON is more often a surname) when another word of 2+ letters can be
+    -- the surname, even one too short or too trade-like to share (ED KAYE keeps KAYE; MIRA NG
+    -- and MIRA SALON keep nothing)
+    SELECT name_key,
+           CASE WHEN bool_and(given) THEN list(w) FILTER (WHERE shareable)
+                ELSE list(w) FILTER (WHERE shareable AND NOT given) END AS own_words
     FROM (SELECT name_key, w, w IN (SELECT name FROM first_names WHERE NOT mostly_surname)
-                 AS given
+                 AS given, length(w) >= 3 AND w NOT IN ({_NOT_PEOPLE}) AS shareable
           FROM (SELECT DISTINCT name_key, unnest(string_split(name_key, ' ')) AS w
                 FROM people)
-          WHERE length(w) >= 3 AND w NOT IN ({_NOT_PEOPLE}))
+          WHERE length(w) >= 2)
     GROUP BY name_key
 ), dp AS MATERIALIZED (  -- addresses first, never every debtor with every owner
     SELECT d.party_id, d.instrument_uid, d.addr_key, aa.k2 AS place,
