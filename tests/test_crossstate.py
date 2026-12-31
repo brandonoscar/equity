@@ -227,3 +227,23 @@ def test_the_first_build_downloads_one_source_at_a_time(
     assert list(scratch.iterdir()) == []
     assert {s: e["rows"] for s, e in done.items()} == {
         "fl.t.parcels": {"TX": 2}, "tx.two.parcels": {"TX": 3}}  # fmt: skip
+
+
+def test_a_lookup_lot_keeps_its_value_when_the_latest_year_gives_none(
+    lake: Path, tmp_path: Path
+) -> None:
+    """The lookup picks a lot's value by the run's own rule (resolve.py parcel_value): the
+    latest year that gives a value, and in it an appraisal before an assessment."""
+    _write(lake / "fl.t.parcels" / "parcel_assessment" / "0.parquet", [
+        {"parcel_uid": "12086-1", "tax_year": 2026, "appraised_total": None,
+         "assessed_value": None},
+        {"parcel_uid": "12086-1", "tax_year": 2025, "appraised_total": None,
+         "assessed_value": 30000.0},
+        {"parcel_uid": "12086-1", "tax_year": 2025, "appraised_total": 90000.0,
+         "assessed_value": None},
+    ])  # fmt: skip
+    out = tmp_path / "out"
+    lookup = _lookup(lake, tmp_path / "lookup")
+    run(lake, out, ["tx.t.debts"], ["tx.one.parcels"], out_of_state=(lookup, "TX"))
+    people = duckdb.sql(f"SELECT parcels, parcel_value FROM '{out.as_posix()}/people.parquet'")
+    assert people.fetchall() == [(4, 360000.0)]

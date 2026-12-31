@@ -136,9 +136,16 @@ def zip_states() -> dict[str, str]:
 
 
 ROWS_SQL = """
-WITH worth AS (
-    SELECT parcel_uid, arg_max(coalesce(appraised_total, assessed_value), tax_year) AS value
-    FROM x_assess WHERE hash(parcel_uid) % $slices = $slice GROUP BY parcel_uid
+WITH worth AS (  -- the run's own rule (resolve.py parcel_value): latest year with a value,
+    -- an appraisal before an assessment, above 0 before 0, then the lower of two
+    SELECT parcel_uid, coalesce(appraised_total, assessed_value) AS value
+    FROM x_assess
+    WHERE hash(parcel_uid) % $slices = $slice
+      AND coalesce(appraised_total, assessed_value) IS NOT NULL
+    QUALIFY row_number() OVER (PARTITION BY parcel_uid ORDER BY tax_year DESC NULLS LAST,
+                               appraised_total IS NULL,
+                               coalesce(appraised_total, assessed_value) <= 0,
+                               coalesce(appraised_total, assessed_value)) = 1
 ), snap AS (
     SELECT DISTINCT parcel_uid, party_id FROM x_snap WHERE hash(parcel_uid) % $slices = $slice
 ), r AS (
