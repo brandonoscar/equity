@@ -16,7 +16,7 @@ CASES: list[tuple[str, str, str, list[tuple[str, str]]]] = [
     (COUNTY, "c1", "50919-49", [("creditor", "TESTBANK NA"), ("debtor", "TESTOWNER ALPHA"),
                                 ("debtor", "TESTOWNER BRAVO")]),
     (COUNTY, "c2", "50919-50", [("debtor", "TESTOWNER CEDAR")]),
-    (COUNTY, "c3", "T003963-18", [("debtor", "TESTOWNER DELTA")]),
+    (COUNTY, "c3", "T003963-49", [("debtor", "TESTOWNER DELTA")]),
     (FEDERAL, "b1", "49-64253-xyw", [("debtor", "TESTOWNER ALPHA")]),
     (FEDERAL, "b2", "5:09-19-49", [("debtor", "TESTOWNER OMEGA")]),
 ]  # fmt: skip
@@ -64,7 +64,7 @@ def test_punctuation_does_not_matter(con: Any, typed: str) -> None:
 
 
 def test_letters_are_part_of_the_number(con: Any) -> None:
-    assert _found(con, "t003963-18") == [("case_number", "c3-0")]
+    assert _found(con, "t003963-49") == [("case_number", "c3-0")]
     assert ("case_number", "c3-0") not in _found(con, "003963-49")
 
 
