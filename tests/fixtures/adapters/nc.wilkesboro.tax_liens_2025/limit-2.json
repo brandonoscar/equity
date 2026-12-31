@@ -1,0 +1,15 @@
+{
+ "rows": [
+  {
+   "amount_due": "2,354.69",
+   "owner": "TESTOWNER 02CC4C LLC",
+   "parcel_number": "2203547"
+  },
+  {
+   "amount_due": "7,567.51",
+   "owner": "TESTOWNER 52C13F LLC",
+   "parcel_number": "2206140"
+  }
+ ],
+ "url": "https://www.wilkesboronc.org/images/documents/Finance/2025_Tax_Advertising.pdf.pdf"
+}

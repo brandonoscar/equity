@@ -1,0 +1,101 @@
+{
+ "rows": [
+  {
+   "due_1": "867.04",
+   "due_2": "1,471.52",
+   "due_3": "360.18",
+   "due_4": "",
+   "due_5": "",
+   "due_6": "",
+   "first_year": "2023",
+   "owner": "TESTOWNER 39C069",
+   "parcel_number": "08-2405-000",
+   "second_owner": ""
+  },
+  {
+   "due_1": "125.09",
+   "due_2": "168.07",
+   "due_3": "230.29",
+   "due_4": "154.08",
+   "due_5": "",
+   "due_6": "",
+   "first_year": "2022",
+   "owner": "TESTOWNER 5D46CF LLC",
+   "parcel_number": "11-0908-010",
+   "second_owner": ""
+  },
+  {
+   "due_1": "3,158.19",
+   "due_2": "",
+   "due_3": "",
+   "due_4": "",
+   "due_5": "",
+   "due_6": "",
+   "first_year": "2025",
+   "owner": "TESTOWNER E7DD75",
+   "parcel_number": "11-3202-000",
+   "second_owner": ""
+  },
+  {
+   "due_1": "3,025.42",
+   "due_2": "",
+   "due_3": "",
+   "due_4": "",
+   "due_5": "",
+   "due_6": "",
+   "first_year": "2025",
+   "owner": "TESTOWNER B7B4E5",
+   "parcel_number": "11-3205-000",
+   "second_owner": ""
+  },
+  {
+   "due_1": "6,803.36",
+   "due_2": "",
+   "due_3": "",
+   "due_4": "",
+   "due_5": "",
+   "due_6": "",
+   "first_year": "2025",
+   "owner": "TESTOWNER 1B8DA4",
+   "parcel_number": "15-3211-000",
+   "second_owner": ""
+  },
+  {
+   "due_1": "1,186.35",
+   "due_2": "",
+   "due_3": "",
+   "due_4": "",
+   "due_5": "",
+   "due_6": "",
+   "first_year": "2025",
+   "owner": "TESTOWNER 869D56",
+   "parcel_number": "16-1911-000",
+   "second_owner": ""
+  },
+  {
+   "due_1": "453.72",
+   "due_2": "",
+   "due_3": "",
+   "due_4": "",
+   "due_5": "",
+   "due_6": "",
+   "first_year": "2025",
+   "owner": "TESTOWNER 7FBAF7",
+   "parcel_number": "17-3005-010",
+   "second_owner": ""
+  },
+  {
+   "due_1": "8,171.93",
+   "due_2": "",
+   "due_3": "",
+   "due_4": "",
+   "due_5": "",
+   "due_6": "",
+   "first_year": "2025",
+   "owner": "TESTOWNER 148378",
+   "parcel_number": "17-3006-000",
+   "second_owner": ""
+  }
+ ],
+ "url": "https://sibleycounty.gov/DocumentCenter/View/3534/2026-Delinquent-Tax-List"
+}

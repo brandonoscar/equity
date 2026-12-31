@@ -1,0 +1,38 @@
+source_id: va.chesapeake_city.tax_delinquent_parcels
+state: VA
+county_fips: "51550"   # City of Chesapeake (an independent city)
+# Tax delinquent parcels in the City of Chesapeake VA, as mapped for the Chesapeake Land Bank
+# Authority: 687 parcels; 543 carry a total balance ($7,879,515.50 in all on 2026-12-28) and the
+# other 144 had none joined, so their amount is blank (each row's own bill stays in the record).
+# HISTORY, not a live balance: the publisher's own note says 'tax delinquent parcels (as of 2023)'.
+# It gives no day, and the newest bills are the fourth 2023 installment, so the row date is
+# December 31, 2023. A bill paid since is still here. Virginia real estate tax is a lien on the
+# land (Va. Code 58.1-3340): a senior lien, not a judgment. The parcel number is
+# va.chesapeake_city.parcels' id. Street/City/ST/Zipcode is the owner's mailing address (the zip
+# is printed as nine digits). Debt kind: tax_delinquency.
+api: arcgis
+layer_url: https://services8.arcgis.com/CA8ARnNe9LIVot5H/arcgis/rest/services/Chesapeake_Land_Bank_Authority_Inventory_Map_v2_WFL1/FeatureServer/0
+single_partition: true
+order_by: [OBJECTID]
+select: [OBJECTID, TaxParcelNumber, Name, Street, City, ST, Zipcode, Propertyaddress, Billyear,
+         Billinstallment, BillType, Balancedue1, Total_Bal_Due]
+listed_on: listed_on
+list_date: 2023-12-31
+date_field: listed_on
+uid: TaxParcelNumber
+doc_type: TAX_LIEN_STATE
+doc_type_raw: City of Chesapeake VA tax delinquent parcel (2023)
+amount: Total_Bal_Due
+parties:
+  - role: debtor
+    name: Name
+    address: {line1: Street, city: City, state: ST, zip: Zipcode}
+  - {role: creditor, const: City of Chesapeake, person_names: false}
+parcel: {kind: pin, field: TaxParcelNumber, county_fips: "51550"}
+extra_pii: [Propertyaddress]
+terms:
+  url: https://www.arcgis.com/home/item.html?id=8503f2c974054632bb47951208c8655a
+  summary: "Published by the Center for Community Progress ('Data courtesy of the Chesapeake Land Bank Authority and the City of Chesapeake'), public hosted feature service, no login, token or fee. Item licenseInfo is empty (read 2026-12-28). services8.arcgis.com/robots.txt answers HTTP 403 for every non-service path (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free
