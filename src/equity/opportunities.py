@@ -739,8 +739,8 @@ Row = tuple[Any, ...]
 
 def _run(con: duckdb.DuckDBPyConnection, sql: str, where: str, params: list[Any],
          limit: int, scope: str = "") -> list[dict[str, Any]]:  # fmt: skip
-    return [_shape(dict(zip(ROW_COLS, r, strict=True)))
-            for r in _rows(con, sql, where, params, limit, scope)]  # fmt: skip
+    return _with_status(con, [_shape(dict(zip(ROW_COLS, r, strict=True)))
+                              for r in _rows(con, sql, where, params, limit, scope)])  # fmt: skip
 
 
 def _rows(con: duckdb.DuckDBPyConnection, sql: str, where: str, params: list[Any],
@@ -1155,8 +1155,38 @@ def _shape(r: dict[str, Any]) -> dict[str, Any]:
         "name": r["raw_name"], "state": r["state"], "source_id": r["source_id"],
         "parcel_uid": r["parcel_uid"], "instrument_uid": r["instrument_uid"],
         "case_uid": r["case_uid"], "date": r["on_date"], "amount": r["amount"],
-        "detail": r["detail"],
+        "debt_status": None, "detail": r["detail"],
     }  # fmt: skip
+
+
+def _with_status(con: duckdb.DuckDBPyConnection, rows: list[dict[str, Any]]
+                 ) -> list[dict[str, Any]]:  # fmt: skip
+    """Rows of a court case that has a judgment, with what the judgment list
+    (equity.court_judgments) says of that party: the amount they owe and whether it is open,
+    paid or vacated. A party it does not list (a one-word name, a plaintiff) keeps the case's
+    total, and the row says that is what it is."""
+    due = [r for r in rows if r["case_uid"] and r["ref"]]
+    if not due:
+        return rows
+    known: dict[tuple[str, str], tuple[Any, ...]] = {}
+    if "debt_status" in _columns(con, "court_judgments"):
+        cases = _lit(f"{r['source_id']}:{r['case_uid']}" for r in due)
+        known = {(str(j), str(d)): tuple(facts) for j, d, *facts in con.execute(f"""
+            SELECT judgment_ref, debtor_ref, any_value(amount), any_value(debt_status),
+                   any_value(satisfied_on), any_value(vacated_on)
+            FROM court_judgments WHERE judgment_ref IN {cases}
+            GROUP BY judgment_ref, debtor_ref""").fetchall()}  # noqa: S608
+    for r in due:
+        facts = known.get((f"{r['source_id']}:{r['case_uid']}", str(r["ref"])))
+        if facts is None:
+            if r["amount"] is not None:
+                r["detail"] += "; the amount is the whole case's, paid or not is not known"
+            continue
+        r["amount"], r["debt_status"], paid, vacated = facts
+        if r["debt_status"] != "open":
+            day = {"paid": paid, "vacated": vacated}.get(str(r["debt_status"]))
+            r["detail"] += f"; {r['debt_status']}" + (f" {day}" if day else "")
+    return rows
 
 
 def _skip_reason(sel: Selector, cfg: Config) -> str | None:
@@ -1216,7 +1246,7 @@ def category_rows(
         rows += [{"rule": sel.rule, **_shape(dict(zip(ROW_COLS, r, strict=True)))}
                  for r in sorted(got, key=_newest_first)[:limit]]  # fmt: skip
     return {"category": cat.id, "label": cat.label, "definition": cat.definition,
-            "status": cfg.status, "note": cat.note, "rows": rows, "cut": cut,
+            "status": cfg.status, "note": cat.note, "rows": _with_status(con, rows), "cut": cut,
             "limit": limit, "skipped": skipped}  # fmt: skip
 
 

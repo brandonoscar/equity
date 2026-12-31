@@ -586,3 +586,44 @@ def test_mortgages_of_one_day_on_parcels_with_and_without_an_owner(tmp_path: Pat
     everything = category_rows(con, "dormant_mortgages", as_of=date(2026, 12, 1), limit=80)["rows"]
     assert len(everything) == 80 and everything[:25] == rows
     assert not any(r["name"] for r in everything[40:])
+
+
+def _judgment_list(con: duckdb.DuckDBPyConnection, **facts: Any) -> None:
+    """The judgment list's row for the case's debtor, one per parcel they own."""
+    v = {"amount": 1000.0, "debt_status": "open", "satisfied_on": None, "vacated_on": None} | facts
+    con.execute(f"""CREATE OR REPLACE TABLE court_judgments AS
+        SELECT '{COURT}:k1' AS judgment_ref, '{COURT}:k1' AS debtor_ref, p AS parcel_uid,
+               ?::DOUBLE AS amount, ?::VARCHAR AS debt_status, ?::DATE AS satisfied_on,
+               ?::DATE AS vacated_on FROM unnest(['39001-P1', '39001-P2']) t(p)""",
+                [v["amount"], v["debt_status"], v["satisfied_on"], v["vacated_on"]])  # fmt: skip
+
+
+@pytest.mark.parametrize(("facts", "says"), [
+    ({}, ""), ({"debt_status": "paid", "satisfied_on": "2025-02-03"}, "; paid 2025-02-03"),
+    ({"debt_status": "vacated", "vacated_on": "2025-02-04"}, "; vacated 2025-02-04"),
+    ({"debt_status": "paid"}, "; paid"), ({"amount": None, "debt_status": "paid"}, "; paid"),
+])  # fmt: skip
+def test_a_court_judgment_shows_its_own_amount_and_whether_it_is_paid(
+    idx: duckdb.DuckDBPyConnection, facts: dict[str, Any], says: str
+) -> None:
+    _judgment_list(idx, **facts)
+    rows = [r for r in category_rows(idx, "money_judgments", state="FL")["rows"]
+            if r["case_uid"] == "k1"]  # fmt: skip
+    assert {(r["rule"], r["amount"], r["debt_status"]) for r in rows} == {
+        (rule, facts.get("amount", 1000.0), facts.get("debt_status", "open"))
+        for rule in ("judgment_source", "judgment_entered")}  # fmt: skip
+    assert all(r["detail"].endswith("judgment deficiency" + says) for r in rows)
+    shown = [r for c in entity_categories(idx, f"{COURT}:k1") for rule in c["rules"]
+             if rule["rule"] == "judgment_entered" for r in rule["records"]]  # fmt: skip
+    assert [(r["amount"], r["debt_status"]) for r in shown] == [
+        (facts.get("amount", 1000.0), facts.get("debt_status", "open"))]  # fmt: skip
+
+
+def test_a_party_the_judgment_list_leaves_out_shows_the_whole_case(
+    idx: duckdb.DuckDBPyConnection,
+) -> None:
+    rows = [r for r in category_rows(idx, "money_judgments", state="FL")["rows"]
+            if r["case_uid"] == "k1"]  # fmt: skip
+    assert {(r["amount"], r["debt_status"]) for r in rows} == {(61000.0, None)}
+    assert all("the amount is the whole case's, paid or not is not known" in r["detail"]
+               for r in rows)  # fmt: skip
