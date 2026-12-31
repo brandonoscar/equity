@@ -1463,6 +1463,8 @@ rules:
               tx.williamson.jp_civil_judgments,
               # 242 half months at about a minute each: 4 hours, and a run has 75 minutes.
               tx.harris.jp.civil_judgments,
+              # The same judgments in 444 half months, in no matching run.
+              tx.harris.jp.judgments,
               "ca.san_diego.*"]   # San Diego: no refreshes until the owner decides
     every_hours: 168
     mode: rebuild

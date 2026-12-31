@@ -136,6 +136,14 @@ def test_half_months_newest_first_gain_the_rest_of_the_open_one() -> None:
                          {"from": "2025-12-16", "to": "2025-12-30"}]  # fmt: skip
 
 
+def test_a_stored_duplicate_takes_no_place_in_a_refresh() -> None:
+    """On 2026-12-31 tx.harris.jp.judgments held one of four places for 50 minutes and got 95 of
+    444 half months, although no matching run reads it."""
+    from .test_court_sources_wired import DUPLICATES
+
+    assert {s: r.mode for s in DUPLICATES if (r := refresh.rule_for(s, refresh.rules()))} == {}
+
+
 def test_sources_that_gain_days_do_not_take_the_places_of_the_lists(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
