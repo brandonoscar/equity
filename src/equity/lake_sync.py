@@ -617,12 +617,30 @@ def _newer_rebuild(src: Path, copy: Copy, stored: Stored) -> bool:
     """Whether this copy is an accepted rebuild that is not stored yet, refreshed later than what
     storage holds. It is stored as a mirror push would, whatever the command says, so that no day
     of the old build is left among the new. A copy that was never level with storage (no base) may
-    be an old one, whatever its date: only --mirror stores that over another build."""
+    be an old one, whatever its date: only --mirror stores that over another build, unless it
+    has all that build has (_covers)."""
     at = _refreshed_at(copy.files)
     if _carried(copy.files) and copy.base.get("state") != stored.tag:
         return False  # what storage holds more may be days added since
-    return (bool(copy.base) and at != copy.base.get("refreshed", "")
+    known = bool(copy.base) or _covers(copy.files, stored)
+    return (known and at != copy.base.get("refreshed", "")
             and at > _refreshed_at(stored.files) and _is_whole(src))  # fmt: skip
+
+
+def _covers(files: dict[str, str], stored: Stored) -> bool:
+    """Whether a dated build has every day of an older dated one in storage, with as many rows
+    in every table: then nothing can be lost by storing it, whatever it was made from."""
+    if not stored.markers or not _refreshed_at(stored.files):
+        return False
+    here = [_json(text) or {} for name, text in files.items() if name.startswith(PARTS)]
+    rows = {json.dumps(m["params"], sort_keys=True): m.get("counts", {})
+            for m in here if m.get("params") is not None}  # fmt: skip
+    for text in stored.markers.values():
+        was = _json(text) or {}
+        now = rows.get(json.dumps(was.get("params"), sort_keys=True))
+        if now is None or any(n > now.get(t, 0) for t, n in was.get("counts", {}).items()):
+            return False
+    return True
 
 
 def _carried(files: dict[str, str]) -> bool:
@@ -728,6 +746,10 @@ def push(
     return report
 
 
+# While it uploads, a push looks this often whether another one has stored its state meanwhile.
+LOOK_AGAIN_S = 5.0
+
+
 @dataclass
 class _SourcePush:
     """One source's push, in an order that is safe to stop anywhere (run)."""
@@ -741,6 +763,7 @@ class _SourcePush:
     # shared by the push: {file storage holds as it is here: when it was written}
     sent: dict[Path, int]
     whole: bool = False  # whether this copy replaces all of the source
+    looked: float = 0.0  # when _not_overtaken last asked storage
 
     def run(self) -> None:
         src, store = self.src, self.store
@@ -768,7 +791,11 @@ class _SourcePush:
         elif left_over := self._left_over(stored, parts, numbers, []):
             self._delete_markers(left_over, parts)
         for p in changed:
+            if time.monotonic() - self.looked >= LOOK_AGAIN_S:
+                self._not_overtaken(state, stored.tag, changed)
             self._upload(p)
+        if whole or changed:
+            self._not_overtaken(state, stored.tag, changed)
         if changed:
             self._settle(changed)
         if whole:  # the data is stored, the state that names it is not yet
@@ -801,6 +828,7 @@ class _SourcePush:
                 size, md5 = top.get(p.name, (-1, ""))
                 self._upload(p, (size, md5) if size >= 0 else None)
         if changed:
+            self._not_overtaken(state, stored.tag, changed)
             self._settle(changed, state)
         if state:
             self._store_state(state, stored.tag, changed)
@@ -835,6 +863,18 @@ class _SourcePush:
                 top[name] = (top[name][0], _digest(text))
         return top
 
+    def _not_overtaken(self, state: dict[str, str], tag: str | None, changed: list[Path]) -> None:
+        """Stop when another push has stored its state since this one looked: whatever this one
+        still wrote or deleted would be the other's. Two first loads (no tag) may each bring days
+        of one plan, and are told apart at the end."""
+        self.looked = time.monotonic()
+        if tag is None:
+            return
+        now = self._top().get(BUNDLE)
+        if now is not None and now[1] != tag:
+            self._give_way(state, changed)
+            raise BehindError([BUNDLE])
+
     def _settle(self, changed: list[Path], state: dict[str, str] | None = None) -> None:
         """Look again once the data is stored, and once more when its markers are (`state`):
         without the locks, another push may have stored its own files of the same parts meanwhile,
@@ -843,9 +883,13 @@ class _SourcePush:
         here (a table or a chunk this fetch has no rows for) stays beside ours, for a file deleted
         while others push may be one that a stored state names. A push that writes after the last
         look is not seen: only the locks (LAKE_LOCKS=1) stop that one."""
+        # With the files of these parts that an earlier try of this push had stored.
+        touched = {part_of(p.name) for p in changed if p.parent.parent == self.src}
+        ours = [p for d in self.remote if d.parent == self.src and d.is_dir()
+                for p in d.iterdir() if part_of(p.name) in touched and p in self.sent]  # fmt: skip
         for _ in range(3):
             # A file that a build here has written since belongs to a later push.
-            mine = [p for p in changed if p.parent.parent == self.src
+            mine = [p for p in ours if p.exists()
                     and p.stat().st_mtime_ns == self.sent[p]]  # fmt: skip
             again = []
             for folder in sorted({p.parent for p in mine}):
@@ -1186,8 +1230,10 @@ def _merge(store: Store, src: Path, stored: Stored) -> int:
             or (refreshed and _read(src / k) != markers[k])]  # fmt: skip
     # Another fetch of those parts, or a build of one that was stopped: moved before the stored
     # marker is written, which would pass them for the stored part's.
-    old = _not_stored(store, src, {part_of(k[len(PARTS) :])
-                                   for k in (markers if refreshed else take)})  # fmt: skip
+    numbers = {part_of(k[len(PARTS) :]) for k in (markers if refreshed else take)}
+    if refreshed and not _local_markers(src):  # one store, or its files only: any may be old
+        numbers |= {part_of(p.name) for p in src.glob("[!_]*/*.parquet")}
+    old = _not_stored(store, src, numbers)
     if old := old + [src / k for k in take if (src / k).exists()]:
         n = len({part_of(p.name) for p in old})
         print(f"{src.name}: storage holds {n} parts that were also made here; the files made "
