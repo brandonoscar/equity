@@ -251,6 +251,42 @@ def test_a_run_stored_before_the_debts_file_is_compared_by_its_claims(
     assert r["lost"] == {**_only("source_missing", N), "debt_closed": 1}
 
 
+def _forget_sources(stored: Path) -> Path:
+    """As a run stored with only its matches and counts: Ohio's of 2026-11-23."""
+    for name in (explain_changes.RUN_DEBTS, explain_changes.RUN_OWNERS, "claims.parquet"):
+        (stored / name).unlink(missing_ok=True)
+    return stored
+
+
+def test_a_stored_run_that_never_said_its_lists_does_not_hold_a_good_one(
+    tmp_path: Path, stored: Path
+) -> None:
+    # 5 of the 24 debts are gone from the lists: an ordinary week.
+    lake = _lake(tmp_path / "lake", people=range(6, N + 1))
+    r = _check(tmp_path, _forget_sources(stored), lake, rules="r2")
+    assert r["reasons"] == []
+    assert r["stored_without_source"] == 5
+    assert r["by_source"] == {DEBTS: [N - 5, N - 5], MORE: [N, N], "unknown": [5, 0]}
+    assert "5 stored matches are on debts no list has this week" in run_gate.text(r)
+
+
+def test_it_is_held_when_a_list_is_now_empty(tmp_path: Path, stored: Path) -> None:
+    lake = _lake(tmp_path / "lake", more=None)
+    (lake / MORE).mkdir()
+    _match(lake, tmp_path / "derived", "r2")
+    (lake / MORE / "_counts.json").write_text('{"instrument": 0}')
+    r = run_gate.check(STATE, lake, tmp_path / "derived", _forget_sources(stored))
+    assert r["held"]
+    assert any(f"{N} stored matches" in x and MORE in x for x in r["reasons"])
+
+
+def test_it_is_held_when_most_of_its_debts_are_gone(tmp_path: Path, stored: Path) -> None:
+    lake = _lake(tmp_path / "lake", people=range(1001, 1001 + N))
+    _debts(lake, MORE, range(2001, 2001 + N))
+    r = _check(tmp_path, _forget_sources(stored), lake, rules="r2")
+    assert f"{2 * N} of {2 * N} stored matches are on debts no list has this week" in r["reasons"]
+
+
 def test_the_command_reads_storage_and_exits_3_when_held(
     tmp_path: Path,
     stored: Path,
