@@ -31,7 +31,7 @@ problem in parts that were not sampled can be missed.
 
 An index is a source whose kind is `recorded_judgment_or_lien` in `config/debt_kinds.yaml`,
 or one whose recorder config (`config/recorders/`) maps a code to one of the four debt types.
-305 of them are read by no hand-written run entry, and each has a verdict.
+317 of them are read by no hand-written run entry, and each has a verdict.
 `tests/test_match_wiring.py` fails when an index that no run reads has no verdict. That file
 is the written list of exceptions.
 
@@ -42,7 +42,7 @@ is the written list of exceptions.
 | Read by a run, for its debt types only | 70 |
 | Not stored | 51 |
 | Load unfinished (no `_counts.json` stored) | 65 |
-| Load finished, not sampled yet | 18 |
+| Load finished, not sampled yet | 30 |
 | Dated by year only (`instrument_year`), which the match does not read | 12 |
 | No debt records in the sample (deeds-only indexes) | 32 |
 | No run reads an owner list for the county or the state | 23 |
@@ -57,6 +57,8 @@ it counted only the parts the state file names:
 - **Finished since:** sixteen more, Erie NY among them. All eighteen are "not sampled yet": the
   sample needs the stored data, so run the line below where it can be read (about 150 MB). It is the
   only step between Erie's clerk index and the NY run.
+- **Registered since:** twelve finished indexes from #472 (Dec 31), from Lassen CA to Washington UT. Not
+  sampled yet either.
 - **Stored after all:** twelve Washington archive indexes that keep only the year of a record.
 
 ```bash

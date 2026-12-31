@@ -44,6 +44,8 @@ sources:
   ca.humboldt.recorder_index: {out: not stored, measured_on: '2026-12-28'}
   ca.inyo.recorder_index: {out: not stored, measured_on: '2026-12-28'}
   ca.lake.recorder_index: {out: load unfinished (246 of 19330 parts stored), measured_on: '2026-12-28'}
+  ca.lassen.recorder_index: {out: 'load finished, not sampled yet (measure it where the stored data can
+      be read)', measured_on: '2026-12-31'}
   ca.mendocino.recorder_index: {out: load unfinished (2088 of 3650 parts stored), measured_on: '2026-12-28'}
   ca.modoc.recorder_index: {out: 'load finished, not sampled yet (measure it where the stored data can
       be read)', measured_on: '2026-12-30'}
@@ -94,6 +96,8 @@ sources:
       company_with_person: 0
       sample_parts: 15
     out: no run reads an owner list for this county or a statewide one
+  ca.stanislaus.recorder_index: {out: 'load finished, not sampled yet (measure it where the stored data
+      can be read)', measured_on: '2026-12-31'}
   ca.trinity.recorder_index: {out: load unfinished (851 of 3645 parts stored), measured_on: '2026-12-28'}
   co.costilla.recorder_index: {out: load unfinished (1276 of 10929 parts stored), measured_on: '2026-12-28'}
   co.eagle.recorder_index:
@@ -110,6 +114,8 @@ sources:
       company_with_person: 0
       sample_parts: 15
     out: 0 of 46 debt records name a debtor
+  co.garfield.recorder_index: {out: 'load finished, not sampled yet (measure it where the stored data
+      can be read)', measured_on: '2026-12-31'}
   co.grand.recorder_index:
     measured_on: '2026-12-28'
     sample:
@@ -410,7 +416,15 @@ sources:
       sample_parts: 15
     run: MS-HARRISON
     types: [TAX_LIEN_FEDERAL]
+  ms.madison.recorder_index: {out: 'load finished, not sampled yet (measure it where the stored data can
+      be read)', measured_on: '2026-12-31'}
+  ms.marion.recorder_index: {out: 'load finished, not sampled yet (measure it where the stored data can
+      be read)', measured_on: '2026-12-31'}
   mt.gallatin.recorder_index: {out: load unfinished (18 of 17200 parts stored), measured_on: '2026-12-28'}
+  mt.glacier.recorder_index: {out: 'load finished, not sampled yet (measure it where the stored data can
+      be read)', measured_on: '2026-12-31'}
+  mt.golden_valley.recorder_index: {out: 'load finished, not sampled yet (measure it where the stored
+      data can be read)', measured_on: '2026-12-31'}
   mt.lake.recorder_index: {out: load unfinished (558 of 13851 parts stored), measured_on: '2026-12-28'}
   mt.lewis_and_clark.recorder_index: {out: load unfinished (2145 of 3650 parts stored), measured_on: '2026-12-28'}
   mt.lincoln.recorder_index: {out: load unfinished (992 of 3650 parts stored), measured_on: '2026-12-28'}
@@ -452,6 +466,8 @@ sources:
       debt_types: {}
       sample_parts: 15
     out: no debt records in the sample
+  nc.orange.recorder_index: {out: 'load finished, not sampled yet (measure it where the stored data can
+      be read)', measured_on: '2026-12-31'}
   nc.robeson.recorder_index:
     measured_on: '2026-12-28'
     sample:
@@ -1048,6 +1064,8 @@ sources:
     run: NJ
     types: [TAX_LIEN_FEDERAL]
   nj.monmouth.recorder_index: {out: load unfinished (26 parts stored), measured_on: '2026-12-30'}
+  nj.salem.recorder_index: {out: 'load finished, not sampled yet (measure it where the stored data can
+      be read)', measured_on: '2026-12-31'}
   nj.union.recorder_index: {out: not stored, measured_on: '2026-12-28'}
   nm.grant.recorder_index:
     measured_on: '2026-12-28'
@@ -1124,6 +1142,8 @@ sources:
     out: no debt records in the sample
   nv.humboldt.recorder_index: {out: 'load finished, not sampled yet (measure it where the stored data
       can be read)', measured_on: '2026-12-30'}
+  nv.lyon.recorder_index: {out: 'load finished, not sampled yet (measure it where the stored data can
+      be read)', measured_on: '2026-12-31'}
   nv.nye.recorder_index: {out: not stored, measured_on: '2026-12-28'}
   ny.dutchess.clerk_index:
     measured_on: '2026-12-28'
@@ -1205,6 +1225,8 @@ sources:
     out: 0 of 3 debt records name a debtor
   oh.hamilton.recorder_index: {hold: 'paused in config/paused_sources.yaml: robots.txt closes the site
       to us'}
+  oh.knox.recorder_index: {out: 'load finished, not sampled yet (measure it where the stored data can
+      be read)', measured_on: '2026-12-31'}
   oh.lucas.recorder_index: {out: load unfinished (3651 of 3652 parts stored), measured_on: '2026-12-28'}
   oh.meigs.recorder_index:
     measured_on: '2026-12-28'
@@ -1513,6 +1535,8 @@ sources:
   ut.sevier.recorder_index: {out: load unfinished (3649 of 3651 parts stored), measured_on: '2026-12-28'}
   ut.summit.recorder_index: {out: load unfinished (577 of 3650 parts stored), measured_on: '2026-12-28'}
   ut.tooele.recorder_index: {out: load unfinished (1324 of 3650 parts stored), measured_on: '2026-12-28'}
+  ut.washington.recorder_index: {out: 'load finished, not sampled yet (measure it where the stored data
+      can be read)', measured_on: '2026-12-31'}
   wa.adams.archive_land_records: {out: 'dated by year only (instrument_year), which the match does not
       read', measured_on: '2026-12-30'}
   wa.benton.archive_land_records: {out: not stored, measured_on: '2026-12-28'}
