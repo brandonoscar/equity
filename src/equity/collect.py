@@ -167,8 +167,11 @@ def _county(fips5: str, state: str) -> str | None:
         return None
 
 
-def _land_building(r: dict[str, Any]) -> dict[str, Any]:
-    """The land and building values of a roll that prints no total (never added up), else {}."""
+def _land_building(r: dict[str, Any], year: int | None = None) -> dict[str, Any]:
+    """The land and building values of a roll that prints no total (never added up), else {};
+    with `year`, none of a later tax year."""
+    if year is not None and (r.get("tax_year") or 0) > year:
+        return {}
     if r.get("appraised_total") is not None or r.get("assessed_value") is not None:
         return {}
     part = next((v for v in r.get("value_parts") or [] if v["tax_year"] == r.get("tax_year")), None)
@@ -176,7 +179,7 @@ def _land_building(r: dict[str, Any]) -> dict[str, Any]:
 
 
 def _property(con: duckdb.DuckDBPyConnection, uid: str, debtor_key: str | None,
-              state: str) -> dict[str, Any]:  # fmt: skip
+              state: str, year: int | None = None) -> dict[str, Any]:  # fmt: skip
     recs = show_parcel(con, uid)
     owners: dict[str, dict[str, Any]] = {}
     types: dict[str, str] = {}
@@ -199,7 +202,7 @@ def _property(con: duckdb.DuckDBPyConnection, uid: str, debtor_key: str | None,
                                                        "situs_zip") if first.get(k)) or None,
         "land_use": first.get("land_use_desc"),
         "values": [{k: r.get(k) for k in ("source_id", "tax_year", "appraised_total",
-                                           "assessed_value", "homestead")} | _land_building(r)
+                                           "assessed_value", "homestead")} | _land_building(r, year)
                    for r in recs],
         "owners": [{"ref": o["ref"], "name": o["raw_name"], "observed_on": o["observed_on"],
                     "owner_type": types.get(o["ref"]),
@@ -368,38 +371,69 @@ def _row_then(con: duckdb.DuckDBPyConnection, r: dict[str, Any], cut: date) -> d
             "a debt open on that date was released since, or the value has changed"}  # fmt: skip
 
 
-JOINED_SHARE = 0.5  # of the county's mortgages that name a parcel, how many must be on its roll
+JOINED_SHARE = 0.5  # of a source's mortgages that name a parcel, how many must be on the roll
+SMALL_SHARE = 0.05  # a source with less of the county's mortgages than this is not judged alone
+MANY = 100  # mortgages below which the earliest dates say nothing about when the records start
+EARLIEST_SKIPPED = 4  # the earliest records passed over: a misdated few must not set the start
+
+NUMBERS_DIFFER = ("the county's land records and its property roll number parcels differently, "
+                  "so most of its deeds and mortgages do not reach a parcel here")  # fmt: skip
+ROLL_NOT_LOADED = "the county's property roll is not loaded, so its parcel numbers can't be checked"
 
 
-def land_joined(con: duckdb.DuckDBPyConnection, fips: str) -> bool:
-    """Whether the county's recorded mortgages name parcels by the numbers its property roll
-    uses. A recorder can write them another way (05-040-061-000-0000 for the roll's 05-040-061):
-    then no document reaches any parcel, and finding none says nothing."""
-    got = con.execute("""
-        WITH lots AS (
-            SELECT DISTINCT x.parcel_uid FROM instrument_parcels x
-            JOIN instruments i USING (source_id, instrument_uid)
-            WHERE left(x.parcel_uid, 5) = ? AND i.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST'))
-        SELECT count(*), count(p.parcel_uid) FROM lots
-        LEFT JOIN (SELECT DISTINCT parcel_uid FROM parcels WHERE left(parcel_uid, 5) = ?) p
-        USING (parcel_uid)""", [fips, fips]).fetchone()  # fmt: skip
-    return bool(got and got[0] and got[1] >= JOINED_SHARE * got[0])
+def land_reach(con: duckdb.DuckDBPyConnection, fips: str) -> dict[str, Any]:
+    """Whether the county's recorded mortgages can be found from a parcel of its roll. `why`: the
+    reason they can't, or None (a recorder can write 05-040-061-000-0000 for the roll's
+    05-040-061: then finding no document on a parcel says nothing). `start`: the day the loaded
+    mortgages start, None with too few to tell. `missed`: the share of the parcel numbers they
+    name that is not on the roll, None with too few."""
+    got = _rows(con, """
+        WITH m AS (
+            SELECT DISTINCT i.source_id, i.instrument_uid, i.recorded_on, x.parcel_uid
+            FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
+            WHERE left(x.parcel_uid, 5) = $1 AND i.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST')
+        ), docs AS (
+            SELECT DISTINCT source_id, instrument_uid, recorded_on FROM m
+            WHERE recorded_on IS NOT NULL
+        ), roll AS (
+            SELECT DISTINCT parcel_uid FROM parcels WHERE left(parcel_uid, 5) = $1)
+        SELECT l.source_id, count(*) AS lots, count(roll.parcel_uid) AS found,
+               (SELECT count(*) FROM roll) AS roll, (SELECT count(*) FROM docs) AS docs,
+               (SELECT recorded_on FROM docs ORDER BY recorded_on, source_id, instrument_uid LIMIT 1
+                OFFSET (SELECT greatest($2, count(*) // 1000) FROM docs)) AS start
+        FROM (SELECT DISTINCT source_id, parcel_uid FROM m) l LEFT JOIN roll USING (parcel_uid)
+        GROUP BY l.source_id ORDER BY l.source_id""", [fips, EARLIEST_SKIPPED])  # fmt: skip
+    if not got:
+        return {"why": None, "start": None, "missed": None}
+    lots, found = sum(r["lots"] for r in got), sum(r["found"] for r in got)
+    apart = [r for r in got if r["found"] < JOINED_SHARE * r["lots"]
+             and r["lots"] >= SMALL_SHARE * lots]  # fmt: skip
+    why = ROLL_NOT_LOADED if not got[0]["roll"] else NUMBERS_DIFFER if apart else None
+    many = got[0]["docs"] >= MANY
+    return {"why": why, "start": got[0]["start"] if many else None,
+            "missed": 1 - found / lots if lots >= MANY else None}  # fmt: skip
 
 
-def _only_if_joined(con: duckdb.DuckDBPyConnection,
-                    rows: list[dict[str, Any]]) -> list[dict[str, Any]]:  # fmt: skip
-    """The rows, with mortgages_recorded false and no equity in a county whose land records do
-    not reach its parcels (land_joined)."""
-    known: dict[str, bool] = {}
+def _only_if_reached(con: duckdb.DuckDBPyConnection,
+                     rows: list[dict[str, Any]]) -> list[dict[str, Any]]:  # fmt: skip
+    """The rows, with nothing said of the debts ahead or the deeds out (land_why gives the
+    reason) where the county's land records do not reach its parcels, or start only after the
+    judgment (land_reach). A debt found all the same stays listed."""
+    known: dict[str, dict[str, Any]] = {}
     out = []
     for r in rows:
         fips = str(r.get("parcel_uid") or "")[:5]
         if fips and r.get("mortgages_recorded"):
             if fips not in known:
-                known[fips] = land_joined(con, fips)
-            if not known[fips]:
-                r = {**r, "mortgages_recorded": False, "equity_behind_lien": None,
-                     "recoverable": None, "numbers_differ": True}  # fmt: skip
+                known[fips] = land_reach(con, fips)
+            why, start, dated = known[fips]["why"], known[fips]["start"], r.get("recorded_on")
+            if why is None and start and dated and start >= dated:
+                why = (f"the county's loaded land records start {start}, after the judgment, so "
+                       "nothing recorded before it would show")  # fmt: skip
+            if why:
+                r = {**r, "mortgages_recorded": False, "senior_known": None,
+                     "senior_unknown": None, "equity_behind_lien": None, "recoverable": None,
+                     "deeds_after_debt": None, "land_why": why}  # fmt: skip
         out.append(r)
     return out
 
@@ -444,7 +478,7 @@ def judgment_sheet(con: duckdb.DuckDBPyConnection, ref: str, as_of: date | None 
     own = None
     if rows[0].get("doc_type") == "COURT_JUDGMENT":
         rows, own = _court_rows(con, rows, ref.split(":", 1)[-1], as_of if past else None)
-    rows = _only_if_joined(con, rows)
+    rows = _only_if_reached(con, rows)
     if past and as_of is not None:  # the rows hold today's debts and values
         rows = [_row_then(con, r, as_of) if r.get("parcel_uid") else r for r in rows]
     j = rows[0]
@@ -486,7 +520,7 @@ def judgment_sheet(con: duckdb.DuckDBPyConnection, ref: str, as_of: date | None 
                                     "senior_known", "senior_unknown", "equity_behind_lien",
                                     "recoverable")} for r in rows]  # fmt: skip
     for m, r in zip(money, rows, strict=True):
-        m.update({k: r[k] for k in ("ahead_unknown", "numbers_differ") if r.get(k)})
+        m.update({k: r[k] for k in ("ahead_unknown", "land_why") if r.get(k)})
     flags = {k: j.get(k) for k in (
         "homestead", "homestead_any", "owner_occupied_any", "deeds_after_debt", "last_deed_on",
         "matcher_bankruptcy", "same_name_bankruptcies", "deceased_flag", "owned_parcels",
@@ -499,7 +533,7 @@ def judgment_sheet(con: duckdb.DuckDBPyConnection, ref: str, as_of: date | None 
         "clock": clock(j["state"], j["recorded_on"], as_of, config_dir),
         "state_law": state_law(j["state"], config_dir),
         "property": [
-            _property(con, r["parcel_uid"], j.get("name_key"), j["state"])
+            _property(con, r["parcel_uid"], j.get("name_key"), j["state"], as_of.year)
             for r in rows
             if r.get("parcel_uid")
         ],
@@ -579,6 +613,7 @@ def unknowns(sheet: dict[str, Any]) -> list[str]:
     for m in sheet["money"]:
         if m["equity_behind_lien"] is None:
             why = ("no parcel" if not m["parcel_uid"]
+                   else m["land_why"] if m.get("land_why")
                    else "the county's mortgages are not loaded" if not m["mortgages_recorded"]
                    else "no value of the parcel" if m["parcel_value"] is None
                    else "an item ahead of it states no amount")  # fmt: skip

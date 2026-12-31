@@ -96,6 +96,8 @@ What was new here, worst first:
 | 4 | The court prints no debtor address, so no judgment is tied to a property on the sheet. A company name match is grade B: a person must check it | 0 of 68,714 rows linked; 1,563 have a match to review | Open |
 | 5 | The roll gives land and building values but no total, so no equity can be worked out | 25 of 25 | Fixed: both are shown, not added up. Using them needs a decision |
 | 6 | The recorder's index starts in December 2016, and the packet did not say an older mortgage would not show | whole county | Fixed: it gives the start date |
+| 7 | The long packet and the printable page still showed "senior $0" where the two-minute page said it can't tell | whole county | Fixed: every version now says it can't tell, and why |
+| 8 | Records that start after the judgment, or a second recorder whose numbers don't join, still gave a net | made-up cases | Fixed: both say can't tell; the share of numbers not on the roll is shown from 5% up |
 
 **What a parcel number rule would show.** On a private copy we dropped the recorder's ending
 `-000-0000`. Then 320,856 of the 323,460 links (99.2%) reach the roll. On 48,833 of 50,764 lots

@@ -914,12 +914,17 @@ def _note_repeats(rows: list[dict[str, Any]]) -> None:
     same: dict[tuple[Any, ...], list[dict[str, Any]]] = {}
     for r in rows:
         if r["case_number"] and r["amount"] is not None and r["debtor_names"]:
-            same.setdefault((r["source_id"], r["county"], r["case_number"], r["debtor_names"],
+            same.setdefault((r["source_id"], r["county"], r["court_name"], r["case_number"],
                              r["amount"]), []).append(r)  # fmt: skip
     for rs in same.values():
-        for r in rs if len(rs) > 1 else []:
-            r["notes"] += (f"; the court file lists this amount against the same debtor {len(rs)} "
-                           "times (one row each): it may be one debt, read the docket")  # fmt: skip
+        names = [set(_split(r["debtor_names"])) for r in rs]
+        times = [sum(bool(a & b) for b in names) for a in names]
+        for r, n in zip(rs, times, strict=True):
+            if n > 1:
+                r["notes"] += (
+                    f"; the court file lists this amount against the same debtor {n} "
+                    "times (one row each): it may be one debt, read the docket"
+                )
 
 
 def apply_screens(rows: list[dict[str, Any]], screens: intake_screen.Screens,

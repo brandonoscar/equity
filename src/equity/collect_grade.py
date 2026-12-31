@@ -78,11 +78,6 @@ def _load(path: Path) -> dict[str, Any]:
     return dict(yaml.safe_load(path.read_text()) or {})
 
 
-# the recorder writes parcel numbers another way than the roll (collect.land_joined)
-NUMBERS_DIFFER = ("the county's land records and its property roll number parcels differently, "
-                  "so none of its deeds and mortgages reach a parcel here")  # fmt: skip
-
-
 def rubric(path: Path | None = None) -> dict[str, Any]:
     return _load(path or CONFIG)
 
@@ -319,8 +314,8 @@ def checks(
     why = "the county's mortgages are not loaded"
     if not r.get("parcel_uid"):
         why = "no parcel"
-    elif r.get("numbers_differ"):
-        why = NUMBERS_DIFFER
+    elif r.get("land_why"):
+        why = str(r["land_why"])
     elif r.get("mortgages_recorded") and r.get("parcel_value") is None:
         why = "the county gives no value for the parcel"
     elif eq is None and r.get("mortgages_recorded") and r.get("senior_unknown"):
@@ -354,8 +349,8 @@ def checks(
     elif deeds == 0 and r.get("mortgages_recorded"):  # the county's deeds are loaded
         out.append(_check("transfers", "pass", "no deed after the debt"))
     else:
-        out.append(_check("transfers", "unknown", NUMBERS_DIFFER if r.get("numbers_differ")
-                          else "the county's deeds are not loaded"))  # fmt: skip
+        out.append(_check("transfers", "unknown",
+                          r.get("land_why") or "the county's deeds are not loaded"))  # fmt: skip
     bk = r.get("same_name_bankruptcies")
     if r.get("matcher_bankruptcy"):
         out.append(_check("bankruptcy", "fail", "bankruptcy linked by the matcher"))

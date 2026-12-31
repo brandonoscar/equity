@@ -74,7 +74,7 @@ def test_one_debt_listed_twice_is_not_doubled() -> None:
     assert own is not None and own["amount"] == 570 and own["repeats"] == 1
     p = {"questions": {"1_owned": {"file": own}}}
     assert "($500.00, $70.00: added up, but one may replace another)" in str(cp._file_line(p))
-    assert "1 of them repeat an amount already counted" in str(cp._file_line(p))
+    assert "1 of those 3 repeat an amount already counted" in str(cp._file_line(p))
     other = collect.own_judgments(con, "s", "c", "s:e")
     assert other is not None and other["repeats"] == 0
 
@@ -144,7 +144,7 @@ def test_a_co_debtor_on_part_says_how_much(shared: Any) -> None:
     assert p["questions"]["1_owned"]["amount"] == 15000 and f["on_part"] == {D5: 5000}
     page = cp.brief(p)
     assert "(guarantor), on some of these judgments only: $5,000.00" in page
-    assert "1 name nobody and could be this debtor" in page  # k6 prints no debtor
+    assert "1 more in the file name nobody and could be this debtor" in page  # k6 prints no debtor
 
 
 def test_a_past_date_holds_nothing_later(shared: Any) -> None:
@@ -274,7 +274,8 @@ def test_land_records_numbered_another_way_say_cant_tell(tmp_path: Path) -> None
                                      if x["instrument_uid"] not in ("m1", "m2")]  # fmt: skip
     write_sources(tmp_path / "lake", w)
     con = _index(tmp_path / "lake", tmp_path / "i.duckdb")
-    assert not collect.land_joined(con, "39001") and not collect.land_joined(con, "39999")
+    assert collect.land_reach(con, "39001")["why"] == collect.NUMBERS_DIFFER
+    assert collect.land_reach(con, "39999") == {"why": None, "start": None, "missed": None}
     on = {"lake": tmp_path / "lake", "cache": tmp_path / "none.json"}
     p = cp.package(con, f"{LIENS}:i1", ON, **on)
     assert p is not None
@@ -286,10 +287,19 @@ def test_land_records_numbered_another_way_say_cant_tell(tmp_path: Path) -> None
         "number parcels differently" in x for x in cp.answers(p)["4_what_defeats"]["missing"]
     )
     assert all(m["equity_behind_lien"] is None for m in p["questions"]["7_net"]["money"])
+    md, pg = cp.markdown(p), cp.page(p)
+    assert "number parcels differently" in md and "number parcels differently" in pg
+    assert "senior $0" not in pg and "deeds after the debt 0" not in pg
+    assert "$200,000 equity known" not in md and "mortgages are not loaded" not in md
+    was = cp.package(con, f"{LIENS}:i1", date(2025, 9, 1), **on)
+    assert was is not None and "equity behind the lien $200,000" not in cp.markdown(was)
+    assert "can't tell what is ahead: the county's land records" in cp.markdown(was)
     # the same three numbered as the roll numbers them do reach a parcel
     con.execute("UPDATE instrument_parcels SET parcel_uid = '39001-0001' WHERE parcel_uid LIKE "
                 "'39001-000_-0000'")  # fmt: skip
-    assert collect.land_joined(con, "39001")
+    assert collect.land_reach(con, "39001")["why"] is None
+    con.execute("DELETE FROM parcels")
+    assert collect.land_reach(con, "39001")["why"] == collect.ROLL_NOT_LOADED
 
 
 def test_a_roll_with_no_total_shows_its_parts() -> None:
@@ -311,9 +321,9 @@ def test_nothing_ahead_says_when_the_land_records_start(
     liens: tuple[Any, Path], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     con, tmp = liens
-    assert cp._land_from(con, "39001") is None  # a handful of mortgages: no start to speak of
-    monkeypatch.setattr(cp, "MANY", 1)
-    assert cp._land_from(con, "39001") == date(2018, 5, 1)
+    monkeypatch.setattr(collect, "MANY", 1)
+    monkeypatch.setattr(collect, "EARLIEST_SKIPPED", 0)
+    assert collect.land_reach(con, "39001")["start"] == date(2018, 5, 1)
     p = cp.package(con, f"{LIENS}:i1", ON, lake=tmp / "lake", cache=tmp / "none.json")
     assert p is not None
     assert any("a mortgage recorded before 2018-05-01" in x
@@ -321,3 +331,50 @@ def test_nothing_ahead_says_when_the_land_records_start(
     m = {"parcel_uid": "39001-0001", "mortgages_recorded": True, "senior_items": []}
     assert "which start 2018-05-01: an older mortgage would not show" in cp._ahead(
         m, [], "2018-05-01")[0][0]  # fmt: skip
+    assert "when they start is not known" in cp._ahead(m, [])[0][0]
+
+
+def _mortgages(source: str, n: int, numbers: str, on: str) -> dict[str, Any]:
+    return {"instrument": [{"instrument_uid": f"{source[-3:]}{i}", "doc_type": "MORTGAGE",
+                            "recorded_on": "1901-01-01" if i == 0 else on,
+                            "principal_amount": 50000} for i in range(n)],
+            "instrument_parcel": [{"instrument_uid": f"{source[-3:]}{i}",
+                                   "parcel_uid": numbers.format(i)} for i in range(n)]}  # fmt: skip
+
+
+def test_two_recorders_and_a_late_start(tmp_path: Path) -> None:
+    """One recorder's numbers join and another's don't: can't tell. Records that start after the
+    judgment could not show a debt ahead of it, and one misdated record does not hide that."""
+    w = copy.deepcopy(WORLD)
+    w[LIENS]["instrument"] = [d for d in w[LIENS]["instrument"] if d["doc_type"] != "MORTGAGE"]
+    w[LIENS]["instrument_parcel"] = [x for x in w[LIENS]["instrument_parcel"]
+                                     if x["instrument_uid"] not in ("m1", "m2")]  # fmt: skip
+    w["oh.testcounty.parcels"]["parcel"] += [
+        {"parcel_uid": f"39001-1{i:03}", "jurisdiction": "39001"} for i in range(150)]  # fmt: skip
+    w["oh.testcounty.old"] = _mortgages("oh.testcounty.old", 120, "39001-1{:03}", "2025-02-01")
+    late = tmp_path / "late"
+    write_sources(late / "lake", w)
+    con = _index(late / "lake", late / "i.duckdb")
+    p = cp.package(con, f"{LIENS}:i1", ON, lake=late / "lake", cache=late / "none.json")
+    assert p is not None
+    for text in (cp.brief(p), cp.page(p), cp.markdown(p)):
+        assert "land records start 2025-02-01, after the judgment" in text
+        assert "senior $0" not in text and "behind the debts found ahead" not in text
+    w["oh.testcounty.new"] = _mortgages("oh.testcounty.new", 80, "39001-1{:03}-0000", "2016-01-01")
+    write_sources(tmp_path / "two" / "lake", w)
+    con = _index(tmp_path / "two" / "lake", tmp_path / "two" / "i.duckdb")
+    got = collect.land_reach(con, "39001")
+    assert got["why"] == collect.NUMBERS_DIFFER and round(got["missed"], 2) == 0.4
+
+
+def test_an_amount_that_is_not_stated_is_not_a_sum() -> None:
+    f = {"amount": None, "amounts": [500.0, 70.0], "repeats": 0}
+    assert "not added up" in cp._amounts(f) and cp._summed(f) == "not stated"
+    assert cp._summed({"amount": 570.0, "repeats": 1}) == "the sum of the different amounts"
+    late = {
+        "appraised_total": None,
+        "assessed_value": None,
+        "tax_year": 2026,
+        "value_parts": [{"tax_year": 2026, "appraised_land": 1, "appraised_bldg": 2}],
+    }
+    assert collect._land_building(late, 2025) == {} and collect._land_building(late, 2026)

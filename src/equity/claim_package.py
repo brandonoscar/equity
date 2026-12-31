@@ -65,8 +65,7 @@ from typing import Any
 import duckdb
 
 from equity import freshness
-from equity.collect import judgment_sheet
-from equity.collect_grade import NUMBERS_DIFFER
+from equity.collect import judgment_sheet, land_reach
 from equity.forensic import AS_OF_RULE, _same_name, priority_stack
 from equity.forensic import value_on as _value_on
 from equity.mortgage_search import EQUITY_LABEL, county_sql
@@ -192,21 +191,6 @@ def _open_mortgages_on(con: duckdb.DuckDBPyConnection, uid: str, on: date,
             "without_amount": sum(r["amount"] is None for r in rows)}  # fmt: skip
 
 
-MANY = 100  # mortgages of a county below which its earliest date says nothing about a start
-
-
-def _land_from(con: duckdb.DuckDBPyConnection, fips: str) -> date | None:
-    """The day the county's loaded mortgages start (the earliest but one in a thousand, so one
-    misdated record does not move it); None with too few to tell. An older one would not show."""
-    got = con.execute(f"""
-        SELECT count(*), quantile_disc(recorded_on, 0.001) FROM (
-            SELECT DISTINCT i.source_id, i.instrument_uid, i.recorded_on
-            FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
-            WHERE left(x.parcel_uid, 5) = ? AND i.doc_type IN {_in(MORTGAGES)}
-              AND i.recorded_on IS NOT NULL)""", [fips]).fetchone()  # noqa: S608  # fmt: skip
-    return got[1] if got and got[0] >= MANY else None
-
-
 def _possible_mortgages(
     con: duckdb.DuckDBPyConnection, uids: set[str]
 ) -> dict[str, list[dict[str, Any]]]:
@@ -293,6 +277,11 @@ def asset_rollup(
             m for m in maybe.get(t["parcel_uid"], []) if m["recorded_on"] <= t["recorded_on"]
         ]
     eq = _equity_rows(con, set(owned))
+    reach: dict[str, str | None] = {}  # no equity where the land records reach no parcel
+    for uid in sorted(eq):
+        if uid[:5] not in reach:
+            reach[uid[:5]] = land_reach(con, uid[:5])["why"]
+    eq = {uid: e for uid, e in eq.items() if reach[uid[:5]] is None}
     today = date(9999, 12, 31)
     for uid, p in owned.items():
         e = eq.get(uid)
@@ -844,9 +833,22 @@ def package(
         questions["5_evidence"] = sorted(refs)
     joined = {str(m["parcel_uid"])[:5] for m in sheet["money"]
               if m.get("parcel_uid") and m.get("mortgages_recorded")}  # fmt: skip
-    starts = {f: d.isoformat() for f in sorted(joined) if (d := _land_from(con, f))}
+    reach = {f: land_reach(con, f) for f in sorted(joined)}
+    starts = {f: x["start"].isoformat() for f, x in reach.items() if x["start"]}
     if starts:
         questions["7_net"]["land_records_from"] = starts
+    missed = {f: round(x["missed"], 3) for f, x in reach.items()
+              if x["missed"] and x["missed"] >= MISSED_SHOWN}  # fmt: skip
+    if missed:
+        questions["7_net"]["land_records_off_roll"] = missed
+    unread = {m["parcel_uid"]: m["land_why"] for m in sheet["money"] if m.get("land_why")}
+    for st in questions["7_net"].get("stack_as_of") or []:
+        if st["parcel_uid"] in unread:  # a rank or equity would only mean "none reached it"
+            st["land_why"] = unread[st["parcel_uid"]]
+            if st.get("position"):
+                st["position"] = {**st["position"], "rank": None, "equity_behind_lien": None,
+                                  "equity_behind": None, "equity_share_behind": None,
+                                  "amount_ahead_known": None}  # fmt: skip
     if r.get("doc_type") == "COURT_JUDGMENT" and not _has(con, "judgment_events"):
         questions["4_what_defeats"]["court_events"] = EVENTS_NOT_LOADED
     if r.get("ending_note"):
@@ -951,13 +953,22 @@ def _same_name_lines(p: dict[str, Any], most: int | None = None) -> list[tuple[s
     return out
 
 
-def _amounts(each: list[float]) -> str:
+def _amounts(f: dict[str, Any]) -> str:
     """The separate amounts behind one sum: one judgment may replace another."""
-    if len(each) < 2:
+    each = f.get("amounts") or []
+    if len(each) < 2 and (f["amount"] is not None or not each):
         return ""
     more = f" and {len(each) - 6} more" if len(each) > 6 else ""
     said = ", ".join(f"${a:,.2f}" for a in each[:6]) + more
+    if f["amount"] is None:
+        return f" ({said}: not added up, since not every one states a single amount)"
     return f" ({said}: added up, but one may replace another)"
+
+
+def _summed(f: dict[str, Any]) -> str:
+    if f["amount"] is None:
+        return "not stated"
+    return "the sum of the different amounts" if f.get("repeats") else "their sum"
 
 
 def _file_line(p: dict[str, Any]) -> str | None:
@@ -971,11 +982,11 @@ def _file_line(p: dict[str, Any]) -> str | None:
             + (f"the {n} that name this debtor are counted" if n > 1 else
                "the one that names this debtor is counted" if n else
                "those that name this debtor would count, and none does")
-            + _amounts(f.get("amounts") or [])
-            + (f"; {f['judgments_naming_nobody']} name nobody and could be this debtor's too"
-               if f.get("judgments_naming_nobody") else "")
-            + (f"; {f['repeats']} of them repeat an amount already counted and are not added: "
-               "one debt may be listed twice" if f.get("repeats") else ""))  # fmt: skip
+            + _amounts(f)
+            + (f"; {f['repeats']} of those {n} repeat an amount already counted and are not "
+               "added: one debt may be listed twice" if f.get("repeats") else "")
+            + (f"; {f['judgments_naming_nobody']} more in the file name nobody and could be this "
+               "debtor's too" if f.get("judgments_naming_nobody") else ""))  # fmt: skip
 
 
 def _part_of(p: dict[str, Any], ref: str | None) -> str:
@@ -1117,6 +1128,8 @@ def markdown(p: dict[str, Any]) -> str:
                      f"{m['value_basis'] or ''} | {m['value_tax_year'] or ''} | "
                      f"{_money(m['senior_known'])} | {_money(m['equity_behind_lien'])} | "
                      f"{_money(m['recoverable'])} | {read} |")  # fmt: skip
+    for x in _land_notes(q["7_net"]):
+        lines += ["", f"- Land records: {x}"]
     for uid, ds in (q["7_net"].get("possible_mortgages") or {}).items():
         lines += [
             "",
@@ -1131,13 +1144,21 @@ def markdown(p: dict[str, Any]) -> str:
     if same := _same_name_lines(p):
         lines += ["", f"County land records under the debtor's exact name ({SAME_NAME_NOTE}):", ""]
         lines += [f"- {t}, `{r}`" for t, r in same]
+    loaded = {m["parcel_uid"] for m in q["7_net"]["money"] if m["mortgages_recorded"]}
     for st in q["7_net"].get("stack_as_of", []):
         pos, m = st.get("position") or {}, st["mortgages_open"]
         rank = f"rank {pos['rank']}" if "rank" in pos else pos.get("error", "no lien position")
+        if st.get("land_why"):
+            lines += ["", f"Stack on {p['as_of']} (`{st['parcel_uid']}`): can't tell what is "
+                      f"ahead: {st['land_why']}."]  # fmt: skip
+            continue
+        found = (f"{len(m['refs'])} mortgages open, {_money(m['principal_known'])} stated"
+                 if m["refs"] or st["parcel_uid"] in loaded else
+                 "the county's mortgages are not loaded")  # fmt: skip
         lines += ["", f"Stack on {p['as_of']} (`{st['parcel_uid']}`, rule below): "
                   f"value {_money(st['value'])} {st.get('value_basis') or ''} (tax year "
                   f"{st['value_tax_year'] or 'none loaded'}); "
-                  f"{len(m['refs'])} mortgages open, {_money(m['principal_known'])} stated; "
+                  f"{found}; "
                   f"{rank}, "
                   f"equity behind the lien {_money(pos.get('equity_behind_lien'))}."]  # fmt: skip
     later = [*who.get("assignments_after_as_of", []), *beat.get("releases_after_as_of", [])]
@@ -1233,7 +1254,7 @@ def answers(p: dict[str, Any]) -> dict[str, dict[str, Any]]:
     held = re.search(r"the case holds (\d+) judgments", net["payoff"]["reason"] or "")
     if held:  # one amount for several: their sum for one debtor's own, else court_judgments'
         lacks.append(f"whether the file's {held[1]} judgments add up or one replaces another: "
-                     "the amount is " + ("their sum" if own.get("file") else
+                     "the amount is " + (_summed(own["file"]) if own.get("file") else
                                          "the largest of them"))  # fmt: skip
     out["1_owned"] = _mark(list(facts.values()), lacks)
 
@@ -1284,7 +1305,7 @@ def answers(p: dict[str, Any]) -> dict[str, dict[str, Any]]:
     why = checks.get("senior_debt", {}).get("fact", "not checked")
     if checks.get("senior_debt", {}).get("status") != "unknown":
         why = "not all known"  # the check speaks of the best parcel, not of these
-    elif net.get("same_name_records") and why != NUMBERS_DIFFER:
+    elif net.get("same_name_records") and not any(m.get("land_why") for m in money):
         why = NAMES_ONLY
     lacks += [
         f"{x}: {why}"
@@ -1297,6 +1318,9 @@ def answers(p: dict[str, Any]) -> dict[str, dict[str, Any]]:
         f"are on {uid}"
         for uid, ds in (net.get("possible_mortgages") or {}).items()
     ]
+    lacks += [f"{100 * n:.0f}% of the parcel numbers on county {f}'s mortgages, which are not on "
+              "its roll: one of those could be on this parcel"
+              for f, n in (net.get("land_records_off_roll") or {}).items()]  # fmt: skip
     lacks += [f"a mortgage recorded before {d}: the land records loaded for county {f} start then"
               for f, d in (net.get("land_records_from") or {}).items()]  # fmt: skip
     if net["payoff"]["amount"] is None:
@@ -1346,6 +1370,19 @@ def _cite(ref: str | None, dates: dict[str, dict[str, Any]] | None) -> str:
     return f' <code>{html.escape(ref)}</code> <span class="d">{html.escape(label)}</span>'
 
 
+MISSED_SHOWN = 0.05  # say so when this share of the mortgages' parcel numbers is off the roll
+
+
+def _land_notes(net: dict[str, Any]) -> list[str]:
+    """What the money table does not show of the land records: why they can't be read for a
+    parcel, how many miss the roll, and when they start."""
+    out = sorted({m["land_why"] for m in net["money"] if m.get("land_why")})
+    out += [f"{100 * n:.0f}% of the parcel numbers on county {f}'s mortgages are not on its roll"
+            for f, n in (net.get("land_records_off_roll") or {}).items()]  # fmt: skip
+    return out + [f"loaded from {d} for county {f}; an older mortgage would not show"
+                  for f, d in (net.get("land_records_from") or {}).items()]  # fmt: skip
+
+
 def _maybe_note(p: dict[str, Any], uid: str | None) -> str:
     n = len((p["questions"]["7_net"].get("possible_mortgages") or {}).get(str(uid), []))
     return f"; {n} mortgages that name no parcel could also be ahead" if n else ""
@@ -1392,6 +1429,7 @@ def page(p: dict[str, Any]) -> str:
                      f"{_money(m['senior_known'])}, equity behind the lien "
                      f"{_money(m['equity_behind_lien'])}"
                      + _maybe_note(p, m["parcel_uid"]), m["parcel_uid"]))  # fmt: skip
+    rows += [("Land records", x, jref) for x in _land_notes(q["7_net"])]
     rows.append(
         (
             "Flags",
@@ -1465,8 +1503,8 @@ def _ahead(m: dict[str, Any], maybe: list[dict[str, Any]],
          f"{i.get('recorded_on') or i.get('observed_on') or 'no date'}, "
          f"{'amount not stated' if i.get('amount') is None else _money(i['amount'])}",
          i.get("ref")) for i in items]  # fmt: skip
-    if m.get("numbers_differ"):
-        out.append((f"can't tell what mortgages are ahead: {NUMBERS_DIFFER}", m["parcel_uid"]))
+    if m.get("land_why"):
+        out.append((f"can't tell what mortgages are ahead: {m['land_why']}", m["parcel_uid"]))
     elif not m.get("mortgages_recorded"):
         out.append(("can't tell what mortgages are ahead: none of the county's are tied to "
                     "parcels in the data", m["parcel_uid"]))  # fmt: skip
@@ -1478,7 +1516,11 @@ def _ahead(m: dict[str, Any], maybe: list[dict[str, Any]],
         out += [(f"possible mortgage, {d['recorded_on'] or 'no date'}", d["ref"])
                 for d in maybe[:BRIEF_RECORDS]]  # fmt: skip
     elif not items:
-        since = f", which start {start}: an older mortgage would not show" if start else ""
+        since = (
+            f", which start {start}: an older mortgage would not show"
+            if start
+            else "; when they start is not known, and an older mortgage would not show"
+        )
         out.append((f"nothing found ahead in the loaded records{since}", m["parcel_uid"]))
     return out
 
@@ -1558,9 +1600,8 @@ def _brief_property(p: dict[str, Any], dref: str) -> list[tuple[str, list[tuple[
             (
                 "can't tell: "
                 + (
-                    NUMBERS_DIFFER
-                    if any(m.get("numbers_differ") for m in top)
-                    else "the county's mortgages are not tied to parcels in the data"
+                    next((m["land_why"] for m in top if m.get("land_why")), None)
+                    or "the county's mortgages are not tied to parcels in the data"
                 ),
                 jref,
             )

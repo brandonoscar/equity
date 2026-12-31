@@ -73,9 +73,23 @@ def test_a_long_list_says_how_many_it_leaves_out() -> None:
 
 
 def test_rows_that_may_be_one_debt_say_so() -> None:
-    base = {"source_id": SID, "county": "Test", "case_number": "1", "debtor_names": "TESTOWNER A",
-            "amount": 500.0}  # fmt: skip
+    base = {
+        "source_id": SID,
+        "county": "Test",
+        "court_name": "T",
+        "case_number": "1",
+        "debtor_names": "TESTOWNER A",
+        "amount": 500.0,
+    }
     rows = [{**base, "notes": "x"}, {**base, "notes": "x"}, {**base, "amount": 7.0, "notes": "x"},
             *({**base, "amount": None, "notes": "x"} for _ in range(2))]  # fmt: skip
     lead_export._note_repeats(rows)
     assert ["2 times" in r["notes"] for r in rows] == [True, True, False, False, False]
+    # the debtor alone, then with another; another court's file of the same number is not the same
+    rows = [
+        {**base, "notes": "x"},
+        {**base, "debtor_names": "TESTOWNER B; TESTOWNER A", "notes": "x"},
+        {**base, "court_name": "U", "notes": "x"},
+    ]
+    lead_export._note_repeats(rows)
+    assert ["2 times" in r["notes"] for r in rows] == [True, True, False]
