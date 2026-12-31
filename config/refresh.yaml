@@ -18,6 +18,7 @@
 #   listing  rebuild, then keep a dated copy of the listing table under _snapshots/<date>/,
 #            so sale lists can be compared day to day (equity.refresh listings)
 #   append   polled feed: each poll is a new part; rows already stored are dropped from it
+#   extend   a finished index: only its new days are read (the `extend` section below)
 #
 # Every refresh writes _snapshots/<date>.json (row counts per table): the source's history.
 #
@@ -386,6 +387,29 @@ held:
    wi.ozaukee.delinquent_taxes, wi.racine.delinquent_taxes, wi.sauk.delinquent_taxes,
    wi.shawano.delinquent_taxes, wi.trempealeau.delinquent_taxes, wi.vilas.delinquent_taxes,
    wi.walworth.delinquent_taxes, wi.wood.delinquent_taxes]
+
+# Finished recorder and court indexes, kept up to date by reading only the days since their last
+# read (equity.extend). SWITCHED OFF: nothing here runs until `on` is true, which is the owner's
+# decision, and .github/workflows/refresh.yml asks for this mode. A rule above wins over this one.
+# To try one source by hand: `python -m equity.refresh --trial pull|start|finish <id>`.
+extend:
+  on: false
+  every_hours: 168
+  # Partitions added in one run at most (days, or weeks where an index is cut by weeks), oldest
+  # first: a county that is months behind catches up over several runs.
+  max_new: 40
+  # How far back the finished days are read a second time, for documents indexed late, corrected or
+  # taken off. What differs is set aside under _reread/; stored parts are never changed.
+  reread_days: 14
+  match: ["*.recorder_index", "*civil_judgments", "*.judgment_liens", "*.clerk_index",
+          "*.circuit_judgments", "*.notices_of_pendency"]
+  exclude:
+    # Federal civil judgments: whole files, not days.
+    - "us.fjc.*"
+    # Its days are cut in more than one way.
+    - nv.humboldt.recorder_index
+    # Loaded only through a fixed last day.
+    - wa.wahkiakum.recorder_index
 
 rules:
   # Court RSS: the feeds hold about a day of entries, so they are due on every run of the
