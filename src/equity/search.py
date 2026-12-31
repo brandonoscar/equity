@@ -86,6 +86,9 @@ DEBT_TYPES = (
 OWING_ROLES = ("debtor", "borrower", "grantor", "defendant")  # who owes, on such a document
 SIMILAR_MIN = 0.90
 CASE_DIGITS = 4  # a search with fewer digits is not read as a court's case number
+# A federal docket number up to its sequence number (office, year, kind, sequence): what follows is
+# the judge, the chapter or a defendant ("26-64253-jwc", "26-34102-dwh7", "1:19-cv-01234-ABC-DEF").
+_DOCKET = r"^\s*(?:[0-9]{1,2}:)?([0-9]{2})-(?:([A-Za-z]{2})-)?([0-9]{3,7})"
 # network(): parties in these roles are shown but not walked through (a creditor such as a
 # county treasurer is on thousands of documents), nor names shared by more records than this.
 HUB_ROLES = frozenset({"creditor", "lender", "plaintiff", "trustee", "assignee"})
@@ -118,6 +121,8 @@ class Hit:
     debt_amount: float | None = None
     documents: int = 0
     cases: int = 0
+    judgments: int = 0  # court judgments against this party, paid or not (_judgments_owed)
+    judgment_amount: float | None = None  # their principal as entered; None: no amount stored
     businesses: int = 0  # business roles this party holds
     officers: int = 0  # for a business hit: officer, agent and member rows
     name_key: str = ""
@@ -795,23 +800,30 @@ def search(
 def _by_case_number(con: duckdb.DuckDBPyConnection, typed: str, state: str | None,
                     kind: str | None, limit: int) -> list[Hit]:  # fmt: skip
     """The parties of the cases whose number is the one typed, punctuation and case aside, who
-    owes first. A federal number may leave out the judge's initials the court adds
-    (26-64253-jwc). Courts share numbers, so each hit names its court and its case's ref."""
+    owes first. A federal number is compared without the judge's initials and the like that
+    follow it. Courts share numbers, so each hit names its court and its case's ref."""
     number = re.sub(r"[^0-9A-Z]", "", typed.upper())
-    if sum(ch.isdigit() for ch in number) < CASE_DIGITS or kind == "business":
+    if (sum(ch.isdigit() for ch in number) < CASE_DIGITS or kind == "business"
+            or not _has(con, "cases")):  # fmt: skip
         return []
-    plain = "upper(regexp_replace({}, '[^0-9A-Za-z]', '', 'g')) = $number"
-    federal = plain.format("regexp_replace(case_number, '-[A-Za-z]{2,4}$', '')")
+    plain = "upper(regexp_replace({}, '[^0-9A-Za-z]', '', 'g'))"
+    core = plain.format(f"regexp_extract(case_number, '{_DOCKET}')")
+    numbers = {"number": number, "docket": number, "fjc": number}
+    if m := re.match(_DOCKET, typed):
+        numbers["docket"] = re.sub(r"[^0-9A-Z]", "", m[0].upper())
+        if (m[2] or "cv").lower() == "cv":  # the FJC's list of civil cases prints 1901234
+            numbers["fjc"] = f"{m[1]}{m[3]:0>5}"
     of_kind = ("AND coalesce(n.party_kind, 'unknown') IN ($kind, 'unknown')" if kind == "person"
                else "AND n.party_kind = $kind" if kind else "")  # fmt: skip
     inside = _rows(con, f"""
         WITH k AS (SELECT source_id, case_uid, case_number, court_id FROM cases
-                   WHERE ({plain.format("case_number")}
-                          OR (starts_with(source_id, 'us.') AND {federal}))
+                   WHERE ({plain.format("case_number")} = $number
+                          OR (starts_with(source_id, 'us.') AND {core} IN ($number, $docket))
+                          OR (starts_with(source_id, 'us.fjc.') AND case_number = $fjc))
                      {not_restricted("source_id")})
         SELECT k.*, cp.party_id, cp.role FROM k JOIN case_parties cp USING (source_id, case_uid)
         ORDER BY coalesce(cp.role, '') NOT IN {_in(OWING_ROLES)}, k.source_id, k.case_uid
-    """, {"number": number})  # noqa: S608  # fmt: skip
+    """, numbers)  # noqa: S608  # fmt: skip
     if not inside:
         return []
     asked = {"state": state.upper()} if state else {}
@@ -954,8 +966,10 @@ def _annotate(
         "SELECT source_id, instrument_uid, doc_type, amount FROM instruments "  # noqa: S608
         f"WHERE instrument_uid IN {_in(str(r[2]) for r in docs)}").fetchall()}  # fmt: skip
     cases = [r for r in con.execute(
-        f"SELECT source_id, party_id FROM case_parties WHERE party_id IN {_in(ids)}"  # noqa: S608
-    ).fetchall() if (r[0], r[1]) in mine]  # fmt: skip
+        f"SELECT source_id, party_id, case_uid, role FROM case_parties "  # noqa: S608
+        f"WHERE party_id IN {_in(ids)}").fetchall() if (r[0], r[1]) in mine]  # fmt: skip
+    owed = _judgments_owed(con, [(str(s), str(p), str(c)) for s, p, c, role in cases
+                                 if role in OWING_ROLES])  # fmt: skip
     roles = [r for r in con.execute(
         f"SELECT source_id, party_id FROM business_roles WHERE party_id IN {_in(ids)}"  # noqa: S608
     ).fetchall() if (r[0], r[1]) in mine]  # fmt: skip
@@ -984,11 +998,42 @@ def _annotate(
         amounts = [float(d[1]) for d in debts if d[1] is not None]
         h.debt_amount = sum(amounts) if amounts else None
         h.cases = sum(1 for r in cases if (r[0], r[1]) == (h.source_id, h.party_id))
+        principals = owed.get((h.source_id, h.party_id), [])
+        h.judgments = len(principals)
+        stated = [p for p in principals if p is not None]
+        h.judgment_amount = sum(stated) if stated else None
         h.businesses = sum(1 for r in roles if (r[0], r[1]) == (h.source_id, h.party_id))
         h.officers = staff.get((h.source_id, h.party_id), 0)
         a = addr.get((h.source_id, h.party_id))
         h.address = lines.get(a) if a else None
     _annotate_matcher(con, hits)
+
+
+def _judgments_owed(con: duckdb.DuckDBPyConnection, owing: list[tuple[str, str, str]]
+                    ) -> dict[tuple[str, str], list[float | None]]:  # fmt: skip
+    """(source, party) -> the principal of each court judgment against the party, from the cases
+    it owes in (source, party, case): the judgments that name it where the court says who owes
+    which, else every judgment of the case."""
+    if not owing or not _has(con, "judgment_ids"):
+        return {}
+    by_case: dict[tuple[str, str], dict[str, float | None]] = defaultdict(dict)
+    for s, c, uid, principal in con.execute(
+        "SELECT source_id, case_uid, judgment_uid, principal FROM judgment_ids "  # noqa: S608
+        f"WHERE case_uid IN {_in(c for _s, _p, c in owing)}").fetchall():  # fmt: skip
+        by_case[(str(s), str(c))][str(uid)] = None if principal is None else float(principal)
+    if not by_case:
+        return {}
+    named: dict[tuple[str, str], set[str]] = defaultdict(set)
+    for s, p, uid in con.execute(
+        "SELECT source_id, party_id, judgment_uid FROM judgment_obligors "  # noqa: S608
+        f"WHERE party_id IN {_in(p for _s, p, _c in owing)}").fetchall():  # fmt: skip
+        named[(str(s), str(p))].add(str(uid))
+    out: dict[tuple[str, str], list[float | None]] = defaultdict(list)
+    for s, p, c in sorted(set(owing)):
+        entered = by_case.get((s, c), {})
+        own = named[(s, p)] & set(entered)
+        out[(s, p)] += [entered[u] for u in sorted(own or entered)]
+    return out
 
 
 RANK = {"auto": 0, "review": 1}
@@ -2671,6 +2716,9 @@ def _print_hits(hits: list[Hit]) -> None:
         bits = [f"{h.parcels} parcels {_money(h.parcel_value)}".strip() if h.parcels else "",
                 f"{h.debts} debts {_money(h.debt_amount)}".strip() if h.debts else "",
                 f"{h.cases} cases" if h.cases else "",
+                f"{h.judgments} court judgments entered {_money(h.judgment_amount)}".strip()
+                if h.judgments
+                else "",
                 f"{h.businesses} business roles" if h.businesses else "",
                 f"{h.officers} officers" if h.officers else ""]  # fmt: skip
         links = "; ".join(b for b in bits if b) or "no links"

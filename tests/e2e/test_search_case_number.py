@@ -73,6 +73,31 @@ def test_a_federal_number_may_leave_out_the_judge(con: Any) -> None:
     assert _found(con, "26-64253-JWC") == [("case_number", "b1-0")]
 
 
+@pytest.mark.parametrize("stored", ["26-34102-dwh7", "26-34102-T", "26-34102-13", "26-34102",
+                                    "26-34102-1-pgr", "26-34102-ABC-DEF"])  # fmt: skip
+@pytest.mark.parametrize("typed", ["26-34102", "26-34102-xyz", "2634102"])
+def test_what_follows_a_federal_number_does_not_matter(con: Any, stored: str, typed: str) -> None:
+    con.execute("UPDATE cases SET case_number = ? WHERE case_uid = 'b1'", [stored])
+    assert _found(con, typed) == [("case_number", "b1-0")]
+
+
+def test_the_fjc_list_runs_year_and_number_together(con: Any) -> None:
+    con.execute("INSERT INTO sources (source_id, state, version, indexed_at) "
+                "VALUES ('us.fjc.test', 'US', 'v', now())")  # fmt: skip
+    con.execute("UPDATE cases SET source_id = 'us.fjc.test', case_number = '1901234' "
+                "WHERE case_uid = 'b1'")  # fmt: skip
+    con.execute("UPDATE case_parties SET source_id = 'us.fjc.test' WHERE case_uid = 'b1'")
+    con.execute("UPDATE names SET source_id = 'us.fjc.test' WHERE party_id = 'b1-0'")
+    assert _found(con, "1:19-cv-01234-ABC") == [("case_number", "b1-0")]
+    assert _found(con, "19-1234") == [("case_number", "b1-0")]
+    assert not _found(con, "1:19-cr-01234")  # a criminal case has the same number
+
+
+def test_an_index_with_no_cases_still_searches_names(con: Any) -> None:
+    con.execute("DROP TABLE cases")
+    assert _found(con, "TESTCOMPANY 5091918 LLC")[0] == ("exact", "p1")
+
+
 def test_two_courts_with_one_number_are_both_shown_and_told_apart(con: Any) -> None:
     said = [h.change or "" for h in search.search(con, "50919-18")]
     assert [s.rsplit(", ", 1)[-1] for s in said] == [
@@ -89,3 +114,33 @@ def test_limit_state_and_kind_hold(con: Any) -> None:
 def test_a_name_with_a_number_in_it_is_still_a_name(con: Any) -> None:
     assert _found(con, "TESTCOMPANY 5091918 LLC")[0] == ("exact", "p1")
     assert not [r for r, _p in _found(con, "18") if r == "case_number"]
+
+
+def _judgments(con: Any, *rows: tuple[str, str, float | None, list[str]]) -> None:
+    """(case, judgment, principal, the parties the court says owe it)"""
+    for case, uid, principal, who in rows:
+        sid = next(s for s, c, _n, _w in CASES if c == case)
+        con.execute("INSERT INTO judgment_ids (source_id, case_uid, judgment_uid, principal) "
+                    "VALUES (?, ?, ?, ?)", [sid, case, uid, principal])  # fmt: skip
+        for pid in who:
+            con.execute("INSERT INTO judgment_obligors (source_id, judgment_uid, party_id) "
+                        "VALUES (?, ?, ?)", [sid, uid, pid])  # fmt: skip
+
+
+def _owes(con: Any, typed: str) -> dict[str, tuple[int, float | None]]:
+    return {h.party_id: (h.judgments, h.judgment_amount) for h in search.search(con, typed, "NY")}
+
+
+def test_each_hit_says_what_courts_entered_against_it(con: Any) -> None:
+    _judgments(con, ("c1", "j1", 900, ["c1-1"]), ("c1", "j2", 50, ["c1-1", "c1-2"]),
+               ("c2", "j3", None, ["c2-0"]))  # fmt: skip
+    assert _owes(con, "50919-18") == {
+        "c1-1": (2, 950), "c1-2": (1, 50),  # each its own, not the case's
+        "c1-0": (0, None)}  # and nothing against the creditor  # fmt: skip
+    assert _owes(con, "TESTOWNER CEDAR")["c2-0"] == (1, None)  # an amount not stored is unknown
+
+
+def test_with_no_obligors_named_the_whole_case_counts(con: Any) -> None:
+    _judgments(con, ("c1", "j1", 900, []), ("c1", "j2", 50, []))
+    owes = _owes(con, "50919-18")
+    assert owes["c1-1"] == owes["c1-2"] == (2, 950) and owes["c1-0"] == (0, None)
