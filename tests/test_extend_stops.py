@@ -212,10 +212,13 @@ def test_a_sunday_is_compared_with_sundays(tmp_path: Path) -> None:
         weekend = date.fromisoformat(day(n)).weekday() >= 5
         counts = {} if weekend else {"instrument": 30, "party": 90, "source_record": 30}
         (tmp_path / "_parts" / f"{n:05d}.json").write_text(json.dumps({"counts": counts}))
-    plan = [{"day": day(n)} for n in range(28)]
-    by_day = {date.fromisoformat(day(n)).weekday(): {"day": day(n)} for n in range(28, 35)}
-    assert extend._expected(tmp_path, plan, [by_day[5], by_day[6]]) == 0
-    assert extend._expected(tmp_path, plan, [by_day[4], by_day[6]]) == 30  # documents, not rows
+    found = extend.windows([{"day": day(n)} for n in range(35)])
+    assert not isinstance(found, str)
+    by_day = {found[n].last.weekday(): n for n in range(28, 35)}
+    assert extend._expected(tmp_path, found, 28, [by_day[5], by_day[6]]) == 0
+    assert (
+        extend._expected(tmp_path, found, 28, [by_day[4], by_day[6]]) == 30
+    )  # documents, not rows
 
 
 def test_days_that_never_answer_take_turns(county: County, monkeypatch: pytest.MonkeyPatch) -> None:

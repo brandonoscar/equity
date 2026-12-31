@@ -67,6 +67,7 @@ A_MONTH = timedelta(days=31)
 # have been this many: the site answered, but not with its index.
 EXPECTED = 20
 BELIEVED = timedelta(days=14)  # the age at which empty days are no index that is behind
+LOOKS = 3  # finished parts with documents to read again, at least
 LOOK_BACK = 60  # finished parts that say how many documents a partition usually has
 
 
@@ -222,19 +223,24 @@ def tail(plan: list[dict[str, str]], reread_days: int) -> list[int]:
 
 
 def to_reread(src: Path, plan: list[dict[str, str]], reread_days: int) -> list[int]:
-    """The finished parts to read a second time: the last days', and where none of those has a
-    document, the newest one that has. One with a usual number of documents comes first: a run
-    that has time for only one learns from it whether the site still answers."""
+    """The finished parts to read a second time: the last days', and older ones until LOOKS of
+    them have documents, for one day may never answer again. One with a usual number of documents
+    comes first: a run that has time for only one learns from it whether the site still answers."""
     parts = tail(plan, reread_days)
-    marked = [i for i in range(len(plan)) if (src / "_parts" / f"{i:05d}.json").exists()]
-    full = sorted((i for i in parts if i in set(marked) and _marker_rows(src, i)),
-                  key=lambda i: _marker_rows(src, i))  # fmt: skip
-    if parts and not full:
-        found = windows(plan)
-        by_end = () if isinstance(found, str) else sorted(marked, key=lambda i: found[i].last)
-        full = [i for i in reversed(by_end) if _marker_rows(src, i)][:1]
-    first = full[len(full) // 2 : len(full) // 2 + 1]
-    return [*first, *(i for i in parts if i not in first)]
+    found = windows(plan)
+    if not parts or isinstance(found, str):
+        return parts
+    newest = sorted((i for i in range(len(plan)) if (src / "_parts" / f"{i:05d}.json").exists()),
+                    key=lambda i: found[i].last, reverse=True)  # fmt: skip
+    full = [i for i in newest if i in set(parts) and _marker_rows(src, i)]
+    for i in newest:
+        if len(full) >= LOOKS:
+            break
+        if i not in full and _marker_rows(src, i):
+            full.append(i)
+    by_size = sorted(full, key=lambda i: _marker_rows(src, i))
+    first = by_size[len(full) // 2 : len(full) // 2 + 1]
+    return [*first, *(i for i in full if i not in first), *(i for i in parts if i not in full)]
 
 
 # The three steps ----------------------------------------------------------------------------------
@@ -293,9 +299,11 @@ def start(source_id: str, lake: Path, fresh: list[dict[str, str]], now: datetime
     tried = _tried(src)
     new = [*(p for p in found.new if p not in tried), *(p for p in tried if p in found.new)]
     new = new[: min(max_new, _room(src) or max_new)]
-    _note(src, len(old), [p for p in found.new if p not in new])
+    wanted = to_reread(src, old, reread_days)
+    look = any(_marker_rows(src, i) for i in wanted)
+    _note(src, len(old), [p for p in found.new if p not in new], look)
     began(lake, source_id).unlink(missing_ok=True)
-    again = [i for i in to_reread(src, old, reread_days) if _is_here(src, i)]
+    again = [i for i in wanted if _is_here(src, i)]
     if again:
         aside.mkdir(parents=True)
         write_whole(aside / "_of.json", json.dumps(again))
@@ -332,8 +340,10 @@ def is_extending(src: Path) -> int | None:
     return int(note["parts"]) if isinstance(note, dict) and note.get("mode") == MODE else None
 
 
-def _note(src: Path, finished: int, left: list[dict[str, str]]) -> None:
-    write_whole(src / UNACCEPTED, json.dumps({"mode": MODE, "parts": finished, "left": left}))
+def _note(src: Path, finished: int, left: list[dict[str, str]], look: bool) -> None:
+    """`look`: finished days with documents are to be read after the new ones (_believed)."""
+    note = {"mode": MODE, "parts": finished, "left": left, "look": look}
+    write_whole(src / UNACCEPTED, json.dumps(note))
 
 
 def began(lake: Path, source_id: str) -> Path:
@@ -396,6 +406,7 @@ class Settled:
     tried: list[dict[str, str]] = field(default_factory=list)  # of `left`: asked for in vain
     began: bool = True  # False: the run was over before this source had its turn
     room: int | None = None  # see _room
+    early: list[dict[str, str]] = field(default_factory=list)  # of `left`: the index is behind them
 
 
 def settle(src: Path, today: date) -> Settled | None:
@@ -415,18 +426,20 @@ def settle(src: Path, today: date) -> Settled | None:
     no: tuple[str, str] | None = None
     room: int | None = None
     keep: list[int] = []
+    early: list[int] = []
     if len(plan) <= old:  # stopped before the new days were planned
         no = ("build not finished", "no new partition was planned")
     elif not read:
         no = ("build not finished", f"0 of {len(plan) - old} new partitions built")
     else:
-        keep, no, unsure = _believed(src, plan, old, read, today)
+        keep, early, no, unsure = _believed(src, plan, old, read, today)
         left += [plan[i] for i in read if i not in keep]
         if no is not None and unsure:
             room = max(1, len(read) - 1)
             asked += [plan[i] for i in read] if len(read) == 1 else []
     tried = [*(p for p in _tried(src) if p in left and p not in asked), *asked]
-    _note(src, old, left)  # once they are out of the plan, only this names them
+    look = json.loads((src / UNACCEPTED).read_text()).get("look", False)
+    _note(src, old, left, look)  # once they are out of the plan, only this names them
     _stage(src, old, keep, [*plan[:old], *(plan[i] for i in keep)])
     if no is not None:  # after the stage is whole: a stop here cannot leave half a source
         files = [p for i in read for t in _tables(src) for p in _files(src, t, i)]
@@ -434,44 +447,61 @@ def settle(src: Path, today: date) -> Settled | None:
             set_aside(src, files)
     resume(src)
     if left and no is None:
-        print(f"{src.name}: {len(left)} new partitions were not read, first {left[0]}; they are "
-              "new again at the next run", flush=True)  # fmt: skip
+        print(f"{src.name}: {len(left)} new partitions do not count as read, first {left[0]}; they "
+              "are new again at the next run", flush=True)  # fmt: skip
     if no is not None:
         (src / UNACCEPTED).unlink()  # what is here is what storage has
-    return Settled(left, no, tried, had_a_turn, room)
+    return Settled(left, no, tried, had_a_turn, room, [plan[i] for i in early])
 
 
-def _believed(src: Path, plan: list[dict[str, str]], old: int, read: list[int],
-              today: date) -> tuple[list[int], tuple[str, str] | None, bool]:  # fmt: skip
-    """Which of the new parts count as read, or why none does; and whether that was only for want
-    of a second reading. A page that broke, or a site that has had enough, often still answers,
-    with no rows: the last days without a document count only where a finished day, read after
-    them, still shows its documents, or where such days never have any."""
+def _believed(
+    src: Path, plan: list[dict[str, str]], old: int, read: list[int], today: date
+) -> tuple[list[int], list[int], tuple[str, str] | None, bool]:
+    """Which of the new parts count as read; which are left because the index has not come to them
+    yet; why, when none counts; and whether that was only for want of a second reading.
+
+    A page that broke, or a site that has had enough, often still answers, with no rows, and an
+    index some days behind has no rows for its newest days. So a part without a document counts
+    only when
+    - the site showed documents after it was asked for that part: a new part's, or a finished
+      one's in the second reading; and
+    - a later day has documents, or it is two weeks old, or such days seldom have any."""
+    found = windows(plan)
+    assert not isinstance(found, str)  # `extension` refuses such a plan
+    at = {i: _read_at(src, i) for i in read}
     full = [i for i in read if _marker_rows(src, i)]
-    blank = [i for i in read if not full or i > full[-1]]
-    if not blank:
-        return read, None, False
-    of, pairs = _asked_again(src)
-    had, again = _rows(src, [i for _, i in pairs]), _rows(
-        reread_folder(src.parent, src.name), [n for n, _ in pairs])  # fmt: skip
-    can_tell = _rows(src, of) > 0  # a finished day with documents was to be read again
-    usual = _expected(src, plan[:old], [plan[i] for i in blank])
+    aside = reread_folder(src.parent, src.name)
+    pairs = _read_again(aside)
+    shown = max([*(at[i] for i in full),
+                 *(_read_at(aside, n) for n, _ in pairs if _marker_rows(aside, n))],
+                default=-1)  # fmt: skip
+    blank = [i for i in read if i not in full]
+    unsure = [i for i in blank if at[i] >= shown]
+    look = json.loads((src / UNACCEPTED).read_text()).get("look", False)
+    if not look and _expected(src, found, old, unsure) < EXPECTED:
+        unsure = []  # no finished day to go by
+    reached = max((found[i].last for i in full), default=date.min)
+    early = [i for i in blank if i not in unsure
+             and found[i].last > max(reached, today - BELIEVED - ONE_DAY)]  # fmt: skip
+    usual = _expected(src, found, old, early or unsure)
+    if early and usual < EXPECTED:
+        early = []
+    keep = [i for i in read if i not in unsure and i not in early]
+    if keep:
+        return keep, early, None, False
     why = f"about {usual:.0f} expected"
-    if had and not again:
+    if unsure and (had := _rows(src, [i for _, i in pairs])):
         why = f"nor have the finished ones read again, which had {had}"
-    elif again:
-        # An index that is some days behind also has empty days: believed at two weeks old.
-        if full or usual < EXPECTED or _is_old(plan, blank, today):
-            return read, None, False
-    elif usual < (1 if can_tell else EXPECTED):
-        return read, None, False
-    if full:
-        return [i for i in read if i not in blank], None, False
-    return (
-        [],
-        ("empty", f"{len(read)} new partitions have no document, {why}"),
-        can_tell and not had,
-    )
+    elif unsure and look:
+        why += ", and no finished one was read after them"
+    return [], [], ("empty", f"{len(read)} new partitions have no document, {why}"), bool(
+        unsure and look and not pairs)  # fmt: skip
+
+
+def _read_at(src: Path, i: int) -> int:
+    """When a part was read. Not the order of the plan: a build that is stopped, or meets three
+    failures in a row, goes on in another."""
+    return (src / "_parts" / f"{i:05d}.json").stat().st_mtime_ns
 
 
 def _stage(src: Path, old: int, read: list[int], plan: list[dict[str, str]]) -> None:
@@ -567,13 +597,12 @@ def _documents(src: Path, i: int) -> int:
         _marker_rows(src, i))  # fmt: skip
 
 
-def _expected(src: Path, finished: list[dict[str, str]], new: list[dict[str, str]]) -> float:
+def _expected(src: Path, found: list[Window], finished: int, wanted: list[int]) -> float:
     """The documents these new partitions usually have, going by the newest finished ones (some
     plans list the newest first); for single days by those of the same weekday."""
-    found, wanted = windows(finished), windows(new)
-    if isinstance(found, str) or isinstance(wanted, str) or not found:
+    newest = sorted(range(finished), key=lambda i: found[i].last)[-LOOK_BACK:]
+    if not newest:
         return 0.0
-    newest = sorted(range(len(found)), key=lambda i: found[i].last)[-LOOK_BACK:]
     by_day: dict[int | None, list[int]] = defaultdict(list)
     for i in newest:
         n = _documents(src, i)
@@ -581,24 +610,10 @@ def _expected(src: Path, finished: list[dict[str, str]], new: list[dict[str, str
         if found[i].first == found[i].last:
             by_day[found[i].last.weekday()].append(n)
     total = 0.0
-    for w in wanted:
+    for w in (found[i] for i in wanted):
         alike = by_day.get(w.last.weekday() if w.first == w.last else None) or by_day[None]
         total += sum(alike) / len(alike)
     return total
-
-
-def _is_old(plan: list[dict[str, str]], parts: list[int], today: date) -> bool:
-    found = windows([plan[i] for i in parts])
-    return not isinstance(found, str) and max(w.last for w in found) < today - BELIEVED
-
-
-def _asked_again(src: Path) -> tuple[list[int], list[tuple[int, int]]]:
-    """The finished parts a second reading was asked for, and those it read (_read_again)."""
-    aside = reread_folder(src.parent, src.name)
-    of: list[int] = []
-    with contextlib.suppress(FileNotFoundError):
-        of = json.loads((aside / "_of.json").read_text())
-    return of, _read_again(aside)
 
 
 def _read_again(aside: Path) -> list[tuple[int, int]]:
