@@ -19,6 +19,7 @@ from .test_extend import county as county
 from .test_lake_sync import make_store
 
 ONLY = frozenset({SRC})
+RULE_WIDE = refresh.Rule(("*",), (), RULE.every, extend.MODE, None, max_new=40, reread_days=3)
 
 
 class Stop(BaseException):
@@ -177,7 +178,7 @@ def test_a_day_that_ends_every_run_is_asked_for_last(
         return fetch(self, request)
 
     monkeypatch.setattr(Site, "fetch", refusing)
-    county.clerk.record(*range(10, 15))
+    county.clerk.record(*range(10, 18))
     assert county.run(date(2026, 1, 16)) is None
     assert county.run(date(2026, 1, 17)) is not None
     assert county.plan() == [day(n) for n in (*range(10), *range(11, 16))]
@@ -215,3 +216,128 @@ def test_a_sunday_is_compared_with_sundays(tmp_path: Path) -> None:
     by_day = {date.fromisoformat(day(n)).weekday(): {"day": day(n)} for n in range(28, 35)}
     assert extend._expected(tmp_path, plan, [by_day[5], by_day[6]]) == 0
     assert extend._expected(tmp_path, plan, [by_day[4], by_day[6]]) == 30  # documents, not rows
+
+
+def test_days_that_never_answer_take_turns(county: County, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Three failures in a row end a build. Of six days that failed two answer again: they must get
+    their turn behind the four that never will."""
+    dead = {day(n) for n in (10, 12, 14, 22)}
+    county.clerk.record(*range(10, 60))
+    county.clerk.broken = {*dead, day(16), day(18)}
+    for n in range(24, 34):
+        county.run(FIRST + timedelta(days=n), RULE_WIDE)
+        if n == 25:
+            county.clerk.broken = dead
+    assert {day(16), day(18)} <= set(county.plan())
+    left = county.state()["_refreshed.json"]["left"]
+    assert {p["day"] for p in left} == dead
+
+
+# 4. A page without rows ---------------------------------------------------------------------------
+
+
+def goes_blank(c: County, monkeypatch: pytest.MonkeyPatch, after: int) -> None:
+    """After so many requests of a run the site answers "no results" to everything."""
+    fetch = Site.fetch
+
+    def blank(self: Site, request: Any) -> Any:
+        docs = c.clerk.docs
+        if len(c.clerk.asked) >= after:
+            c.clerk.docs = {}
+        try:
+            return fetch(self, request)
+        finally:
+            c.clerk.docs = docs
+
+    monkeypatch.setattr(Site, "fetch", blank)
+
+
+@pytest.mark.parametrize("today", [date(2026, 1, 21), date(2026, 3, 1)])
+@pytest.mark.parametrize("after", [0, 1, 4])
+def test_days_after_the_site_went_blank_are_not_read(
+    county: County, monkeypatch: pytest.MonkeyPatch, after: int, today: date
+) -> None:
+    """However old the days are, and however few documents they usually have."""
+    county.clerk.record(*range(10, 60))
+    goes_blank(county, monkeypatch, after)
+    rec = county.run(today)
+    assert (rec is not None) == (after > 0)
+    assert county.plan() == [day(n) for n in range(10 + after)]
+    assert through(stored(county)) == date.fromisoformat(day(9 + after))
+
+
+def test_a_run_that_saw_only_empty_days_asks_for_fewer_and_then_looks_back(
+    county: County, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Time for three days a run, and the next three are holidays: nothing tells them from a page
+    that broke. The next run asks for two and reads a finished day after them."""
+    fetch = Site.fetch
+
+    def slow(self: Site, request: Any) -> Any:
+        if len(county.clerk.asked) == 3:
+            raise RuntimeError("HTTP 403: stands for the end of the run's time")
+        return fetch(self, request)
+
+    monkeypatch.setattr(Site, "fetch", slow)
+    county.clerk.record(*range(13, 60))
+    assert county.run(date(2026, 3, 1)) is None
+    assert county.state()["_refresh_failed.json"]["room"] == 2
+    assert county.run(date(2026, 3, 2)) is not None
+    assert county.plan() == [day(n) for n in range(12)]
+
+
+def test_after_two_empty_weeks_an_older_day_is_read_again(county: County) -> None:
+    """None of the last days has a document: the newest one that has shows whether the site
+    answers."""
+    assert county.run(date(2026, 2, 20), RULE) is not None  # ten empty days
+    county.clerk.asked.clear()
+    assert county.run(date(2026, 2, 27), RULE) is not None
+    assert day(9) in county.clerk.asked
+    assert county.plan() == [day(n) for n in range(30)]
+
+
+# 5. `finish` stopped, or run twice ----------------------------------------------------------------
+
+
+@pytest.mark.parametrize("kth", [1, 5, 9])
+def test_a_stopped_finish_is_not_undone_by_a_second_reading(
+    county: County, monkeypatch: pytest.MonkeyPatch, kth: int
+) -> None:
+    """Both readings are built under the source's name. The unfinished second one took the new
+    parts that were waiting to be put in place for its own, and threw them away."""
+    county.clerk.broken = {day(9)}  # a day of the second reading: so that one is unfinished
+    county.clerk.record(*range(10, 40))
+    folder, store, now = begun(county, 15, broken=11)
+    county.clerk.broken = {day(9), day(11)}
+    shutil.rmtree(folder / "reread" / SRC / "_parts")
+    (folder / "reread" / SRC / "_counts.json").unlink(missing_ok=True)
+    replace, seen = Path.replace, [0]
+
+    def stopped(self: Path, to: Any) -> Any:
+        if self.suffix == ".tmp" and self.is_relative_to(folder / "lake" / SRC):
+            seen[0] += self.parent.name in ("_parts", "instrument", "source_record", "fetch_log")
+            if seen[0] == kth:
+                raise Stop
+        return replace(self, to)
+
+    with monkeypatch.context() as m:
+        m.setattr(Path, "replace", stopped)
+        with pytest.raises(Stop):
+            refresh.finish(SRC, folder / "lake", now, RULE)
+    lake.build_reread(SRC)
+    assert refresh.finish(SRC, folder / "lake", now, RULE) is not None
+    push(store, folder / "lake", mirror=True, only=ONLY)
+    assert county.plan() == [day(n) for n in (*range(11), 12, 13, 14)]
+    markers = [json.loads(v)["params"]["day"] for k, v in sorted(county.data().items())
+               if "/_parts/" in k]  # fmt: skip
+    assert markers == county.plan()
+    assert through(stored(county)) == date.fromisoformat(day(10))
+
+
+def test_finish_run_twice_changes_nothing(county: County) -> None:
+    folder, _, now = begun(county, 15, broken=11)
+    where = folder / "lake"
+    assert refresh.finish(SRC, where, now, RULE) is not None
+    record = (where / SRC / "_refreshed.json").read_bytes()
+    assert refresh.finish(SRC, where, now, RULE) is None
+    assert (where / SRC / "_refreshed.json").read_bytes() == record
