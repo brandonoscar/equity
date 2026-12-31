@@ -93,6 +93,8 @@ Date of every reading: 2026-12-28.
    the cost to purchase the taxlot data is $500-530." It does not bar the free service.
 4. **403 from shared hosts.** Should a 403 to robots.txt count as no file (as read here) or as no
    answer?
+   **Decided 2026-12-31 (owner): a 403 on robots.txt from these three hosts (sites 184, 189 and
+   194) does not pause a source.** Their 202 sources stay on and are read as before.
 
 ## Rechecks needed (not a site's own answer)
 
