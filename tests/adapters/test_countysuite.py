@@ -17,9 +17,12 @@ from equity.adapters.countysuite import (
     PORTAL_CAP,
     CountySuite,
     CountySuitePortal,
+    address_row,
     all_countysuite_adapters,
     config_paths,
+    contact_address,
     day_of,
+    debtor_addresses,
     judgment_names,
     load_config,
     money,
@@ -609,3 +612,100 @@ def test_fixture_scrub_hides_debtor_addresses() -> None:
     out = cls.scrub_fixture(json.dumps(raw).encode())
     assert b"REAL RD" not in out and b"DOE" not in out and b"APT 2" not in out
     assert b"TEST ST" in out and b"TESTOWNER" in out
+
+
+def test_a_garnishee_or_a_contact_private_anywhere_gives_no_address() -> None:
+    debtor = _placed_contact(2, "DOE, JANE", "12 TEST RD", "17601")
+    bank = {**_placed_contact(8, "BIG BANK NA", "77 GARNISHEE AVE", "17601"),
+            "CaseContactCategoryName": "Garnishee"}  # fmt: skip
+    record = {"DebtorContact": bank, "Participants": [
+        {"Role": "DEBTOR", "CaseContact": debtor},
+        {"Role": "DEBTOR", "CaseContactCategoryName": "Garnishee",
+         "CaseContact": _placed_contact(9, "ACME PAYROLL", "5 WORK ST", "17601")},
+        {"Role": "DEBTOR", "IsPrivate": True,
+         "CaseContact": _placed_contact(3, "HIDDEN, A", "1 SECRET LN", "17601")},
+        "not a participant",
+    ]}  # fmt: skip
+    assert [e["Name"] for e in debtor_addresses(record)] == ["DOE, JANE"]
+    inner = _placed_contact(4, "HIDDEN, B", "2 SECRET LN", "17601")
+    inner["Contact"]["IsPrivate"] = True
+    assert contact_address(inner) is None
+    flagged = _placed_contact(5, "HIDDEN, C", "3 SECRET LN", "17601")
+    flagged["Contact"]["ContactAddresses"][1]["Address"]["IsPrivate"] = True
+    assert contact_address(flagged) is None
+    odd = _placed_contact(6, "DOE, JOHN", "4 TEST RD", "17601")
+    odd["Contact"]["ContactAddresses"][1]["Sequence"] = "A"
+    assert contact_address(odd) is not None and contact_address(odd)["Address1"] == "4 TEST RD"
+
+
+def test_address_rows_take_only_a_street_line_one_starts() -> None:
+    def row(**e: Any) -> Any:
+        return address_row({"Address1": None, "Address2": None, "City": "YORK", "State": "PA",
+                            "PostalCode": "17401", **e})  # fmt: skip
+
+    assert row(Address2="APT 2")["line1"] is None
+    assert row(Address1="1 A ST", Address2="APT 2")["line1"] == "1 A ST APT 2"
+    assert row(PostalCode="17401 1234")["zip5"] == "17401"
+    assert row(PostalCode="174011234")["zip5"] == "17401"
+    assert row(PostalCode="1740")["zip5"] is None
+    assert row(State="pa")["state"] == "PA" and row(State="PENNSYLVANIA")["state"] is None
+
+
+def test_a_contact_the_search_marks_private_keeps_no_address() -> None:
+    class Unflagged(FakePortal):
+        def case_judgments(self, case_ids: list[int]) -> bytes:
+            data = json.loads(super().case_judgments(case_ids))
+            for r in data["CaseJudgments"]:
+                for x in r["Participants"]:
+                    x["CaseContact"]["IsPrivate"] = False
+            return json.dumps(data).encode()
+
+    adapter = _adapter(Unflagged([_item(10, "CI-26-1", "JUDGMENT - MDJ", [_v2(100, 1.0)])]))
+    f = adapter.fetch(FetchRequest({"day": "2026-12-01"}))
+    # Contact 3 is private in the search answer (_item), though not in the judgments answer.
+    assert b"SECRET LN" not in f.content
+    assert [e["ContactId"] for e in json.loads(f.content)["cases"][0]["DebtorAddresses"]] == [2]
+
+
+def test_a_judgment_the_batch_left_out_or_a_late_404_is_read_on_its_own() -> None:
+    items = [_item(i, f"CI-26-{i}", "CIVIL: CONTRACT", [_v2(100 + i, 1.0)]) for i in range(60)]
+
+    class Partial(FakePortal):
+        def case_judgments(self, case_ids: list[int]) -> bytes:
+            data = json.loads(super().case_judgments(case_ids))
+            data["CaseJudgments"] = [r for r in data["CaseJudgments"] if r["CaseId"] != 7]
+            return json.dumps(data).encode()
+
+    portal = Partial(items)
+    adapter = _adapter(portal)
+    data = json.loads(adapter.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    assert portal.gets == [adapter.config.base_url + "api/Case/7/Judgment/107"]
+    assert data["judgment_records"]["107"]["FilingDate"] == "2026-12-09T10:00:00.0000000"
+
+    class LateNotFound(FakePortal):
+        calls = 0
+
+        def case_judgments(self, case_ids: list[int]) -> bytes:
+            return super().case_judgments(case_ids)
+
+        def post(self, url: str, headers: Mapping[str, str], body: bytes,
+                 timeout: float) -> tuple[int, bytes, str]:  # fmt: skip
+            if url.endswith("api/Case/Judgments"):
+                LateNotFound.calls += 1
+                if LateNotFound.calls == 2:
+                    return 404, b"", "text/html"
+            return super().post(url, headers, body, timeout)
+
+    portal = LateNotFound(items)
+    data = json.loads(_adapter(portal).fetch(FetchRequest({"day": "2026-12-01"})).content)
+    assert len(portal.gets) == 60 and len(data["judgment_records"]) == 60
+    assert all("DebtorAddresses" not in c for c in data["cases"])
+
+
+def test_a_debtor_named_by_contact_id_is_not_matched_by_name() -> None:
+    adapter = _adapter(FakePortal([]))
+    other = {"ContactId": 9, "Name": "DOE, JOHN", "Address1": "9 OTHER ST", "Address2": None,
+             "City": "YORK", "State": "PA", "PostalCode": "17401"}  # fmt: skip
+    j = {"CaseJudgmentId": 1, "Debtors": [{"ContactId": 7, "Name": "DOE, JOHN"}]}
+    assert adapter._debtor_places({"DebtorAddresses": [other]},
+                                  [(j, ["DOE, JOHN"], [], False, False)]) == {}  # fmt: skip

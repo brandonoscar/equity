@@ -109,7 +109,7 @@ PORTAL_BATCH = 50
 _BREAK = re.compile(r"<[^>]+>")
 # The parts of a debtor's address that are kept; the rest of a contact record never is.
 ADDRESS_FIELDS = ("Address1", "Address2", "City", "State", "PostalCode")
-_ZIP = re.compile(r"^(\d{5})(?:-?\d{4})?$")
+_ZIP = re.compile(r"^(\d{5})(?:[- ]?\d{4})?$")
 # judgment_detail and judgment_lien_filing values a category may set (V0025/V0026 CHECKs).
 COURT_LEVELS = ("small_claims", "justice", "municipal", "county", "district", "circuit",
                 "superior", "administrative", "other")  # fmt: skip
@@ -254,21 +254,33 @@ def judgment_names(j: Mapping[str, Any]) -> tuple[list[str], list[str], bool]:
     return debtors, creditors, cut
 
 
-def contact_address(contact: Any) -> dict[str, str | None] | None:
+def _number(v: Any) -> int:
+    try:
+        return int(v or 0)
+    except (TypeError, ValueError):
+        return 0
+
+
+def _private(*records: Any) -> bool:
+    return any(isinstance(r, dict) and r.get("IsPrivate") for r in records)
+
+
+def contact_address(contact: Any, wrapper: Any = None) -> dict[str, str | None] | None:
     """A case contact's first current, public address (mailing, then primary), cut to
-    ADDRESS_FIELDS; None for a private contact or one with no such address."""
+    ADDRESS_FIELDS; None for a contact marked private at any level (its wrapper, the case
+    contact, the contact) or one with no such address."""
     c = contact.get("Contact") if isinstance(contact, dict) else None
-    if not isinstance(c, dict) or contact.get("IsPrivate"):
+    if not isinstance(c, dict) or _private(wrapper, contact, c):
         return None
     usable = [a for a in c.get("ContactAddresses") or [] if isinstance(a, dict)
-              and not a.get("IsPrivate") and not a.get("EndDate")
-              and isinstance(a.get("Address"), dict)]  # fmt: skip
+              and not a.get("EndDate") and isinstance(a.get("Address"), dict)
+              and not _private(a, a["Address"])]  # fmt: skip
     usable.sort(
         key=lambda a: (
             not a.get("IsMailing"),
             not a.get("IsPrimary"),
-            int(a.get("Sequence") or 0),
-            int(a.get("ContactAddressId") or 0),
+            _number(a.get("Sequence")),
+            _number(a.get("ContactAddressId")),
         )
     )
     for a in usable:
@@ -280,14 +292,20 @@ def contact_address(contact: Any) -> dict[str, str | None] | None:
 
 def debtor_addresses(r: Mapping[str, Any]) -> list[dict[str, Any]]:
     """One api/Case/Judgments record's debtors that have an address: ContactId, Name and the
-    ADDRESS_FIELDS of each, nothing else."""
-    contacts = [r.get("DebtorContact")] + [x.get("CaseContact") for x in r.get("Participants") or []
-                                          if key(x.get("Role")) == "DEBTOR"]  # fmt: skip
+    ADDRESS_FIELDS of each, nothing else. A garnishee (the debtor's bank or employer, which the
+    record files under the debtor's side) is not a debtor."""
+    contacts: list[tuple[Any, Any]] = [(r.get("DebtorContact"), None)]
+    for x in r.get("Participants") or []:
+        if isinstance(x, dict) and key(x.get("Role")) == "DEBTOR":
+            contacts.append((x.get("CaseContact"), x))
     out: list[dict[str, Any]] = []
-    for contact in contacts:
+    for contact, wrapper in contacts:
         if not isinstance(contact, dict):
             continue
-        name, addr = portal_name(contact), contact_address(contact)
+        if any("GARNISHEE" in key(c.get("CaseContactCategoryName"))
+               for c in (contact, wrapper) if isinstance(c, dict)):  # fmt: skip
+            continue
+        name, addr = portal_name(contact), contact_address(contact, wrapper)
         if name and addr:
             cid = contact.get("ContactId") or (contact.get("Contact") or {}).get("ContactId")
             entry = {"ContactId": cid, "Name": name, **addr}
@@ -304,11 +322,14 @@ def merge_addresses(into: list[dict[str, Any]], more: list[dict[str, Any]]) -> l
 
 
 def address_row(entry: Mapping[str, Any]) -> dict[str, Any] | None:
-    """A DebtorAddresses entry as an address row (Address2 joins the street line)."""
-    street = " ".join(x for x in (text(entry.get("Address1")), text(entry.get("Address2"))) if x)
+    """A DebtorAddresses entry as an address row: Address2 joins a street line Address1 starts
+    (alone it names no street); a state that is not a two-letter code is left out."""
+    line1 = text(entry.get("Address1"))
+    street = " ".join(x for x in (line1, text(entry.get("Address2"))) if x) if line1 else ""
     m = _ZIP.match(text(entry.get("PostalCode")))
+    state = text(entry.get("State")).upper()
     return normalized_address(street or None, text(entry.get("City")) or None,
-                              text(entry.get("State")).upper() or None,
+                              state if re.fullmatch(r"[A-Z]{2}", state) else None,
                               m.group(1) if m else None)  # fmt: skip
 
 
@@ -406,13 +427,13 @@ class CountySuite(Adapter):
 
     def case_judgments(self, case_ids: list[int]) -> list[dict[str, Any]] | None:
         """Every judgment record of these cases, by the search page's own call (PORTAL_BATCH
-        cases a call); None when the site does not answer that call (HTTP 404)."""
+        cases a call); None when the site does not answer that call (HTTP 404) for any of them."""
         out: list[dict[str, Any]] = []
         for i in range(0, len(case_ids), PORTAL_BATCH):
             resp = self._post(self.config.base_url + "api/Case/Judgments",
                               {"CaseIds": case_ids[i : i + PORTAL_BATCH]})  # fmt: skip
-            if resp.status == 404 and not out:
-                return None
+            if resp.status == 404:
+                return None  # the whole day is read one judgment at a time
             if resp.status != 200:
                 raise RuntimeError(f"{self.source_id}: HTTP {resp.status} reading judgments")
             try:
@@ -452,11 +473,15 @@ class CountySuite(Adapter):
                         capped.append(prefix)
             items = list(found.values())
         kept: list[dict[str, Any]] = []
+        hidden: dict[int, set[Any]] = {}  # case -> contact ids the search marks private
         for it in sorted(
             items, key=lambda i: (text(i.get("CaseNumber")), int(i.get("CaseId") or 0))
         ):
             if it.get("IsSealed") or self.excluded(text(it.get("CategoryName"))):
                 continue
+            hidden[int(it.get("CaseId") or 0)] = {
+                x.get("ContactId") for x in it.get("Participants") or [] if x.get("IsPrivate")
+            }
             it = {**it, "Participants": [x for x in it.get("Participants") or []
                                          if not x.get("IsPrivate")]}  # fmt: skip
             kept.append(it)
@@ -473,8 +498,14 @@ class CountySuite(Adapter):
         records: dict[str, dict[str, Any]] = {}
         for n, it in enumerate(kept):
             places: list[dict[str, Any]] = []
-            for r in by_case.get(int(it.get("CaseId") or 0), []):
-                places = merge_addresses(places, debtor_addresses(r))
+            case_id = int(it.get("CaseId") or 0)
+            for r in by_case.get(case_id, []):
+                shown = [
+                    e
+                    for e in debtor_addresses(r)
+                    if e["ContactId"] is None or e["ContactId"] not in hidden[case_id]
+                ]
+                places = merge_addresses(places, shown)
             if places:
                 kept[n] = it = {**it, "DebtorAddresses": places}
             cat = self.config.categories.get(key(it.get("CategoryName")), Category())
@@ -484,12 +515,10 @@ class CountySuite(Adapter):
                 jid = j.get("CaseJudgmentId")
                 if jid is None:
                     continue
-                if answer is None:
-                    records[str(jid)] = self.judgment_record(it["CaseId"], jid)
-                elif str(jid) in by_judgment:
+                if answer is not None and str(jid) in by_judgment:
                     records[str(jid)] = cut_record(by_judgment[str(jid)])
-                else:
-                    records[str(jid)] = {"error": "not in the judgments answer"}
+                else:  # no batch call, or a judgment its answer left out
+                    records[str(jid)] = self.judgment_record(it["CaseId"], jid)
         url = f"{self.config.base_url}api/v2/Case/Search?day={day.isoformat()}"
         if limit is not None:
             url += f"&limit={limit}"
@@ -527,6 +556,10 @@ class CountySuite(Adapter):
                     e["Address1"] = pseudonym("address", e["Address1"])
                 if e.get("Address2"):
                     e["Address2"] = None
+                if e.get("City"):
+                    e["City"] = "TESTVILLE"
+                if e.get("PostalCode"):
+                    e["PostalCode"] = "00000"
             it["CaseCaption"] = "TESTOWNER V TESTOWNER"
         return canonical_json(data)
 
@@ -547,7 +580,8 @@ class CountySuite(Adapter):
     def normalize(self, fetched: Fetched) -> Iterator[NormalizedRow]:
         data = json.loads(fetched.content)
         records: Mapping[str, Mapping[str, Any]] = data.get("judgment_records") or {}
-        gaps = {"capped": "search_capped", "unread": "search_unanswered"}
+        gaps = {"capped": "search_capped", "unread": "search_unanswered",
+                "addresses_unread": "debtor_addresses_unread"}  # fmt: skip
         day = {"day": data.get("day")} | {k: data[k] for k in gaps if data.get(k)}
         if len(day) > 1:
             ctx = RecordContext(fetched, self.config.fips, f"day-{data.get('day')}",
@@ -700,13 +734,16 @@ class CountySuite(Adapter):
         by_name = {clean(text(e.get("Name"))): e for e in known if clean(text(e.get("Name")))}
         out: dict[str, Mapping[str, Any]] = {}
         for j, debtors, _, _, _ in judgments:
-            pairs = [(x.get("ContactId"), text(x.get("Name"))) for x in j.get("Debtors") or []]
+            pairs = [(x.get("ContactId"), text(x.get("Name"))) for x in j.get("Debtors") or []
+                     if isinstance(x, dict)]  # fmt: skip
             pairs.append((j.get("DebtorContactId"), text(j.get("DebtorName"))))
+            named = {clean(n) for cid, n in pairs if n and cid is not None}
             for cid, name in pairs:
                 if name and clean(name) and cid is not None and cid in by_id:
                     out.setdefault(clean(name), by_id[cid])
+            # A debtor the judgment names by contact id is matched by that id only.
             for name in debtors:
-                if clean(name) in by_name:
+                if clean(name) not in named and clean(name) in by_name:
                     out.setdefault(clean(name), by_name[clean(name)])
         return out
 

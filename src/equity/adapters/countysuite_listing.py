@@ -452,7 +452,8 @@ class CountySuiteListing(CountySuite):
         cases: dict[str, dict[str, Any]] = {}
         capped: list[str] = []
         unread: list[str] = []
-        searches = opened = 0
+        searches = opened = for_addresses = 0
+        no_address: list[str] = []
         for category in self.config.request_categories:
             todo = [stem]
             while todo:
@@ -487,8 +488,17 @@ class CountySuiteListing(CountySuite):
                 plain = {n: g[0]["view"] for n, g in groups.items()
                          if self.config.open_for_addresses and n not in targets
                          and self._owed(g)}  # fmt: skip
-                entries = self._entries(root, self._open(root, form, page, targets | plain))
+                entries = self._entries(root, self._open(root, form, page, targets))
                 opened += len(entries)
+                if plain:
+                    try:
+                        found = self._entries(root, self._open(root, form, page, plain))
+                        for_addresses += len(found)
+                    except (RuntimeError, OSError) as exc:  # TimeoutError is an OSError
+                        # Only these cases' addresses are lost: their judgments are the listing's.
+                        print(f"{self.source_id}: {prefix}: addresses not read ({exc!r})")
+                        no_address.extend(sorted(plain))
+                        root, form = self._entry()
                 for n, g in groups.items():
                     own = entries.get(n) if n in targets else None
                     cases[n] = case_record(g, own, self.config.not_judgment_notes)
@@ -496,6 +506,8 @@ class CountySuiteListing(CountySuite):
                         cases[n]["DebtorAddresses"] = self._places[n]
         body = {"day": stem, "searches": searches, "opened": opened, "capped": capped,
                 "unread": unread, "cases": [cases[n] for n in sorted(cases)]}  # fmt: skip
+        if self.config.open_for_addresses:
+            body |= {"opened_for_addresses": for_addresses, "addresses_unread": no_address}
         url = f"{self.config.base_url}Default.aspx?CaseNumber={self.config.case_prefix}-{stem}"
         if limit is not None:
             url += f"&limit={limit}"
