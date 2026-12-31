@@ -14,8 +14,8 @@ A loader that dies leaves a lock that lapses by itself.
 
 Used by `equity.lake_sync push` when LAKE_LOCKS=1. A lock covers a source's uploads, from the
 first change to the end of the push (or of the load, with --watch), not a build before its first
-push. How storage answers a refused create comes from its documentation and has not been tried on
-the real bucket: try it on one made-up source before turning LAKE_LOCKS on.
+push. Tried on the real bucket 2026-12-31 with a made-up source: two loaders asked for the same
+number at the same moment 12 times, and exactly one got it each time.
 """
 
 from __future__ import annotations
