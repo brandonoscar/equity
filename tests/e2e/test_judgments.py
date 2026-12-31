@@ -920,8 +920,10 @@ def test_a_junior_printed_once_without_jr_is_still_not_his_father(court: Any) ->
                   "party_id = ?", [os_, op])  # fmt: skip
     assert search.grade_pair(court, debtor, owners[0])["rule"] == "suffix_conflict"
     store_court_judgments(court)
-    assert not court.execute("SELECT 1 FROM court_judgments WHERE debtor_ref = ? "
-                             "AND list_contains(owner_refs, ?)", [debtor, owners[0]]).fetchall()
+    assert not court.execute(
+        "SELECT 1 FROM court_judgments WHERE debtor_ref = ? AND list_contains(owner_refs, ?)",
+        [debtor, owners[0]],
+    ).fetchall()
 
 
 def test_a_companys_second_fund_is_another_company(court: Any) -> None:
@@ -937,8 +939,10 @@ def test_a_companys_second_fund_is_another_company(court: Any) -> None:
                   "party_id = ?", [src, pid])  # fmt: skip
     assert search.grade_pair(court, debtor, owners[0])["rule"] == "suffix_conflict"
     store_court_judgments(court)
-    assert not court.execute("SELECT 1 FROM court_judgments WHERE debtor_ref = ? "
-                             "AND list_contains(owner_refs, ?)", [debtor, owners[0]]).fetchall()
+    assert not court.execute(
+        "SELECT 1 FROM court_judgments WHERE debtor_ref = ? AND list_contains(owner_refs, ?)",
+        [debtor, owners[0]],
+    ).fetchall()
 
 
 def test_a_matcher_link_does_not_outweigh_junior_and_senior(court: Any) -> None:
