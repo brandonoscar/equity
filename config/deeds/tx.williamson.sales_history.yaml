@@ -1,0 +1,32 @@
+source_id: tx.williamson.sales_history
+state: TX
+county_fips: "48491"
+# Williamson Central Appraisal District "Sales History - Certified" (data.wcad.org kdj3-9hpg;
+# 146,432 rows on 2026-12-19, sale dates 2003-01-03 to 2026-03-31): every ownership transfer
+# the CAD recorded on a property, with the county clerk instrument number, sale date, sale type
+# and the CAD's transfer validity code. No names and no price (Texas is a non-disclosure
+# state). Loaded as DEED instruments with no parties on 48491-<propertyid>
+# (= tx.williamson.parcels parcel_id). One instrument per ownership transfer and property;
+# the instrument number stays in the source record. Adds the full transfer history behind
+# tx.williamson.cad_last_transfer (latest deed date only).
+portal: https://data.wcad.org
+dataset: kdj3-9hpg
+order_by: [propertyid, ownershiptransferid]
+select: [propertyid, ownershiptransferid, instrumentnumber, book, page, saledate, saletypecode,
+         saletypedescription, transfervaliditycode]
+date_field: saledate
+partition: year
+first_year: 2003
+uid: [ownershiptransferid, propertyid]
+doc_type: DEED
+doc_type_raw: {field: saletypedescription}
+# what the source says about the sale, as instrument_fact rows (V0048)
+facts: {sale_validity: transfervaliditycode}
+parties: []   # no names in the table
+parcel: {kind: pin, field: propertyid, county_fips: "48491"}   # = tx.williamson.parcels parcel_id
+terms:
+  url: https://data.wcad.org/d/kdj3-9hpg
+  summary: "Williamson Central Appraisal District open data (Socrata) 'Sales History - Certified', free, no login; the view carries no license, attribution or use restriction (read 2026-12-19). data.wcad.org/robots.txt (User-agent *, Crawl-delay 1) disallows only browse/catalog query pages, OData and login, not /resource/ or /api/views/; no rule names ClaudeBot or anthropic-ai."
+  checked_on: 2026-12-19
+  robots_checked_on: 2026-12-19
+  cost_model: free

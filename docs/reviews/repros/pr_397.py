@@ -6,8 +6,8 @@ import datetime as dt
 from pathlib import Path
 
 import duckdb
-from equity.matching.assignment_links import for_lot, link, ny_test
 
+from equity.matching.assignment_links import for_lot, link, ny_test
 from equity.matching.release_links import connect
 
 D = dt.date

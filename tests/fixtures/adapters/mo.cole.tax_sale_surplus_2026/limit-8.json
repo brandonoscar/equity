@@ -1,0 +1,61 @@
+{
+ "rows": [
+  {
+   "final_bid": "600.00",
+   "opening_bid": "93.29",
+   "owner": "TESTOWNER DB869C",
+   "parcel_number": "17-08-33-0000-002-008",
+   "property_address": "7365 TEST ST",
+   "surplus": "506.71"
+  },
+  {
+   "final_bid": "1,100.00",
+   "opening_bid": "466.45",
+   "owner": "TESTOWNER 8BDF17",
+   "parcel_number": "10-06-13-0001-003-016",
+   "property_address": "3436 TEST ST",
+   "surplus": "633.55"
+  },
+  {
+   "final_bid": "1,500.00",
+   "opening_bid": "581.51",
+   "owner": "TESTOWNER E2C72B",
+   "parcel_number": "10-06-13-0004-001-003",
+   "property_address": "1831 TEST ST",
+   "surplus": "918.49"
+  },
+  {
+   "final_bid": "24,000.00",
+   "opening_bid": "6,338.72",
+   "owner": "TESTOWNER 05B219",
+   "parcel_number": "11-04-17-0002-001-038",
+   "property_address": "3953 TEST ST",
+   "surplus": "17,661.28"
+  },
+  {
+   "final_bid": "9,150.00",
+   "opening_bid": "1,380.84",
+   "owner": "TESTOWNER 01A467",
+   "parcel_number": "11-04-17-0002-001-039",
+   "property_address": "4813 TEST ST",
+   "surplus": "7,769.16"
+  },
+  {
+   "final_bid": "55,000.00",
+   "opening_bid": "5,107.83",
+   "owner": "TESTOWNER 55D455",
+   "parcel_number": "11-05-16-0002-003-042",
+   "property_address": "7800 TEST ST",
+   "surplus": "49,892.17"
+  },
+  {
+   "final_bid": "7,000.00",
+   "opening_bid": "2,748.68",
+   "owner": "TESTOWNER 013BA9",
+   "parcel_number": "11-03-08-0003-016-005",
+   "property_address": "2152 TEST ST",
+   "surplus": "4,251.32"
+  }
+ ],
+ "url": "https://www.colecounty.org/DocumentCenter/View/14344/2026-DELINQUENT-TAX-SALE-RESULTS"
+}

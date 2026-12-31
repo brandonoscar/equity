@@ -1,0 +1,40 @@
+{
+ "rows": [
+  {
+   "excess_funds": "66,065.33",
+   "interpleader": "**",
+   "map_parcel": "005E-280",
+   "sale_month": "Jul-24",
+   "taxpayer": "TESTOWNER 0FC11D"
+  },
+  {
+   "excess_funds": "82.38",
+   "interpleader": "",
+   "map_parcel": "063A-021",
+   "sale_month": "Jul-24",
+   "taxpayer": "TESTOWNER 13817E"
+  },
+  {
+   "excess_funds": "44,998.88",
+   "interpleader": "",
+   "map_parcel": "044D-067F",
+   "sale_month": "Jul-26",
+   "taxpayer": "TESTOWNER 56C5AE"
+  },
+  {
+   "excess_funds": "45,083.75",
+   "interpleader": "",
+   "map_parcel": "044D-067G",
+   "sale_month": "Jul-26",
+   "taxpayer": "TESTOWNER 56C5AE"
+  },
+  {
+   "excess_funds": "46,420.94",
+   "interpleader": "",
+   "map_parcel": "018D-019",
+   "sale_month": "Jul-26",
+   "taxpayer": "TESTOWNER 088DD7"
+  }
+ ],
+ "url": "https://www.whitecountyga.gov/DocumentCenter/View/3901/Excess-Fundspdf"
+}

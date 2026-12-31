@@ -1,0 +1,181 @@
+{
+ "layer": "https://gisweb.charlottesville.org/arcgis/rest/services/OpenData_2/MapServer/3",
+ "rows": [
+  {
+   "BookPage": "793:231",
+   "ParcelNumber": "010001000",
+   "RecordID_Int": 1,
+   "SaleAmount": 0,
+   "SaleDate": 972273600000
+  },
+  {
+   "BookPage": "2016:418",
+   "ParcelNumber": "010001000",
+   "RecordID_Int": 2,
+   "SaleAmount": 0,
+   "SaleDate": 1455080400000
+  },
+  {
+   "BookPage": "2016:418",
+   "ParcelNumber": "010001000",
+   "RecordID_Int": 3,
+   "SaleAmount": 0,
+   "SaleDate": 1455080400000
+  },
+  {
+   "BookPage": "2025:0989",
+   "ParcelNumber": "010001000",
+   "RecordID_Int": 4,
+   "SaleAmount": 0,
+   "SaleDate": 1745899200000
+  },
+  {
+   "BookPage": "2008:4756",
+   "ParcelNumber": "010001100",
+   "RecordID_Int": 5,
+   "SaleAmount": 484687,
+   "SaleDate": 1222142400000
+  },
+  {
+   "BookPage": "645:681",
+   "ParcelNumber": "010001100",
+   "RecordID_Int": 6,
+   "SaleAmount": 18381,
+   "SaleDate": 789973200000
+  },
+  {
+   "BookPage": "2022:3988",
+   "ParcelNumber": "010001100",
+   "RecordID_Int": 7,
+   "SaleAmount": 0,
+   "SaleDate": 1669870800000
+  },
+  {
+   "BookPage": "2008:4758",
+   "ParcelNumber": "010001100",
+   "RecordID_Int": 8,
+   "SaleAmount": 113437,
+   "SaleDate": 1222142400000
+  },
+  {
+   "BookPage": "2022:3987",
+   "ParcelNumber": "010001100",
+   "RecordID_Int": 9,
+   "SaleAmount": 0,
+   "SaleDate": 1669870800000
+  },
+  {
+   "BookPage": "0:0",
+   "ParcelNumber": "010001100",
+   "RecordID_Int": 10,
+   "SaleAmount": 700000,
+   "SaleDate": 789973200000
+  },
+  {
+   "BookPage": "2008:4759",
+   "ParcelNumber": "010001100",
+   "RecordID_Int": 11,
+   "SaleAmount": 113437,
+   "SaleDate": 1222142400000
+  },
+  {
+   "BookPage": "2022:3989",
+   "ParcelNumber": "010001100",
+   "RecordID_Int": 12,
+   "SaleAmount": 0,
+   "SaleDate": 1669870800000
+  },
+  {
+   "BookPage": "2008:4757",
+   "ParcelNumber": "010001100",
+   "RecordID_Int": 13,
+   "SaleAmount": 113437,
+   "SaleDate": 1222142400000
+  },
+  {
+   "BookPage": "2008:4755",
+   "ParcelNumber": "010001100",
+   "RecordID_Int": 14,
+   "SaleAmount": 0,
+   "SaleDate": 1222142400000
+  },
+  {
+   "BookPage": "2008:4754",
+   "ParcelNumber": "010001100",
+   "RecordID_Int": 15,
+   "SaleAmount": 0,
+   "SaleDate": 1222142400000
+  },
+  {
+   "BookPage": "2008:4751",
+   "ParcelNumber": "010001100",
+   "RecordID_Int": 16,
+   "SaleAmount": 0,
+   "SaleDate": 1222142400000
+  },
+  {
+   "BookPage": "2008:4753",
+   "ParcelNumber": "010001100",
+   "RecordID_Int": 17,
+   "SaleAmount": 0,
+   "SaleDate": 1222142400000
+  },
+  {
+   "BookPage": "2008:4752",
+   "ParcelNumber": "010001100",
+   "RecordID_Int": 18,
+   "SaleAmount": 0,
+   "SaleDate": 1222142400000
+  },
+  {
+   "BookPage": "2008:4750",
+   "ParcelNumber": "010001100",
+   "RecordID_Int": 19,
+   "SaleAmount": 0,
+   "SaleDate": 1222142400000
+  },
+  {
+   "BookPage": "0:0",
+   "ParcelNumber": "010001200",
+   "RecordID_Int": 20,
+   "SaleAmount": 0,
+   "SaleDate": 599461200000
+  },
+  {
+   "BookPage": "525:627",
+   "ParcelNumber": "010001200",
+   "RecordID_Int": 21,
+   "SaleAmount": 0,
+   "SaleDate": 605937600000
+  },
+  {
+   "BookPage": "525:627",
+   "ParcelNumber": "010001300",
+   "RecordID_Int": 22,
+   "SaleAmount": 0,
+   "SaleDate": 605937600000
+  },
+  {
+   "BookPage": "0:0",
+   "ParcelNumber": "010001300",
+   "RecordID_Int": 23,
+   "SaleAmount": 0,
+   "SaleDate": 599461200000
+  },
+  {
+   "BookPage": "2023:1682",
+   "ParcelNumber": "010001400",
+   "RecordID_Int": 24,
+   "SaleAmount": 0,
+   "SaleDate": 1690171200000
+  },
+  {
+   "BookPage": "692:693",
+   "ParcelNumber": "010001400",
+   "RecordID_Int": 25,
+   "SaleAmount": 8389526,
+   "SaleDate": 862286400000
+  }
+ ],
+ "where": "RecordID_Int >= 1 AND RecordID_Int < 20001"
+}

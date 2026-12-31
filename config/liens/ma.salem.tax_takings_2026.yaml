@@ -1,0 +1,52 @@
+source_id: ma.salem.tax_takings_2026
+state: MA
+county_fips: "25009"   # Essex County (Salem)
+# City of Salem Collector of Taxes, 'Notice of Tax Taking - June 26, 2026' (G.L. c. 60, s. 53), a
+# web page: the parcels the city meant to take on July 15, 2026 for unpaid fiscal 2024 and
+# 2025 taxes. Each entry has the address, parcel, assessed owner, any later owner, the deed's
+# book and page and the principal owed for each year; the amount is the years added up, without
+# interest or costs, and no total is printed. The taking records a lien in the city's favor (G.L.
+# c. 60, s. 53-54); a parcel paid before that day was not taken, and still reads as owed here.
+# Debt kind: tax_lien.
+api: html
+url: https://www.salemma.gov/1316/Notice-of-Tax-Taking---June-26-2026
+min_interval_s: 20.0   # robots.txt's longest crawl delay
+text_blocks:
+  start: 'Property Address:'
+  fields:
+    location: 'Property Address:\s*(.+?),?\s*(?:SALEM\s*)?Parcel ID:'
+    parcel_id: 'Parcel ID:\s*([0-9][0-9-]*[A-Z]?)'
+    owner: 'Assessed Owner:\s*(.+?)\s*(?:Subsequent Owner:|Essex County|FY 20[0-9]{2})'
+    subsequent_owner: 'Subsequent Owner:\s*(.+?)\s*(?:Essex County|FY 20[0-9]{2})'
+    deed_book: 'Registry of Deeds:\s*Book ([0-9]+)'
+    deed_page: 'Registry of Deeds:\s*Book [0-9]+, Page ([0-9]+)'
+    fy2024_due: 'FY 2024 Principal Tax Due:?\s*\$\s*([0-9,]+\.[0-9]{2})'
+    fy2025_due: 'FY 2025 Principal Tax Due:?\s*\$\s*([0-9,]+\.[0-9]{2})'
+  require: [location, parcel_id, owner]
+listed_on: listed_on
+list_date: 2026-06-26
+date_field: listed_on
+uid: [parcel_id]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: City of Salem notice of tax taking (G.L. c. 60 s. 53)
+amount: [fy2024_due, fy2025_due]
+parties:
+  - {role: debtor, name: owner}
+  - {role: other, name: subsequent_owner}
+  - {role: creditor, const: City of Salem Collector of Taxes, person_names: false}
+# '340284' = 258-34-0284-0 and '360027801' (a condominium unit) = 258-36-0027-801, the MassGIS
+# ids in ma.statewide.parcels ('258' is the city).
+parcel:
+  kind: pin
+  field: parcel_id
+  county_fips: "25009"
+  rewrite:
+    - {pattern: '^([0-9]{2})([0-9]{4})$', replace: '258-\1-\2-0'}
+    - {pattern: '^([0-9]{2})([0-9]{4})([0-9]{3})$', replace: '258-\1-\2-\3'}
+extra_pii: [subsequent_owner, location]
+terms:
+  url: https://www.salemma.gov/1316/Notice-of-Tax-Taking---June-26-2026
+  summary: "City of Salem MA notice of tax taking, a public notice printed on the Collector's own web page; no login, CAPTCHA or fee. The page and the site's privacy page state no license or limit on reuse or automated access. robots.txt allows the page and asks for a crawl delay of 10 to 20 seconds, kept here."
+  checked_on: 2026-12-29
+  robots_checked_on: 2026-12-29
+  cost_model: free
