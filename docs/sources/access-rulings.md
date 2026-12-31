@@ -20,7 +20,20 @@ open. Each adapter config repeats the ruling it relies on in its `terms:` block
 | 2026-12-17 | Bot management that serves no challenge is not a bar. **USLandRecords / Neumo i2:** allowed although every host sets Cloudflare Bot Management cookies, so long as no challenge is served; keep cookies the way any client would. If a challenge appears (Turnstile, a "Just a moment" page, a JavaScript check), stop and raise it; never solve one. **Compiled Technologies IDX:** allowed although each page fingerprints the browser and posts a hash to `Default.aspx/setsession`; send one fixed synthetic value derived from the declared user agent (its SHA-256), never a real browser's fingerprint, never rotated or randomized, and keep the project's user agent on every request. The ruling lifts no other gate: each office's terms, robots.txt, logins and CAPTCHAs still apply. | `oh.*` and `wv.*` `recorder_index` on platform `compiled_idx`; i2 not built (below) |
 | 2026-12-22 | Owner ruling ("Allow all 10"): Texas Land Records' clause "You agree not to access the Service by any means other than through the interface that is provided" is not a bar to posting the site's own search forms over plain HTTP; Volusia FL's disclaimer against "reproducing, publishing on-line, selling, reselling or otherwise disseminating data ... except as permitted by law" is not a bar to loading its index into the private lake; Atascosa TX (Harris Recording Solutions / Aumentum) may get its own adapter. Every other gate still applies (robots.txt, CAPTCHA, challenge, login). | Texas Land Records (Angelina, Live Oak, Marion, Robertson, Rusk, San Augustine, San Jacinto, Val Verde TX), `fl.volusia`, `tx.atascosa` |
 | 2026-12-22 | Owner ruling: free **guest sessions** are allowed (a "guest" / "public" sign-in with no password, no account to create, no payment and no CAPTCHA) where no terms ban automated access, scraping or data mining. Keep the session cookies as any client would. Accounts, passwords, shared credentials and paid logins stay out. | Kofile CountyFusion, SearchIQS, Tyler EagleWeb guest search and other guest-only searches checked on or after this date |
+| 2026-12-28 | "any data we hold that is againist terms and services pause the adapter": a loaded source whose site's terms bar the use is **paused**, not deleted. It goes in `config/refresh.yaml` `held` with the term beside it, and stays there when other holds end. | See the table below |
 | 2026-12-31 | Owner holds ("hold 11 and yes to everything else"), until he decides: the 21 court RSS feeds whose CM/ECF front page says the system is for official court business only; the Southern District of Texas feed, whose front page answered with a challenge; and the South Carolina delinquent tax, tax sale and foreclosure sale lists, until a lawyer reads S.C. Code § 30-2-50. Holds, not readings of a bar; Esri's terms (item 11) stay an open question. | `config/paused_sources.yaml` (21 `us.<court>.rss`, `us.txsd.rss`, 34 `sc.*` lists) |
+
+### Paused: stored, not read again
+
+| Source | Site | The term |
+|---|---|---|
+| `in.county_sites.tax_sales`: Carroll, Cass, Crawford, Grant, Harrison, Noble, Randolph | `www.in.gov`, `secure.in.gov` | https://www.in.gov/core/terms_of_use.html: personal use only; no reproduction or storage in a retrieval system without written permission |
+| `in.county_sites.tax_sales`: Kosciusko, Whitley | `www.kosciusko.in.gov`, `www.whitleycounty.in.gov` | "for noncommercial, personal use only" |
+| `in.grant.sheriff_sales`, `in.morgan.sheriff_sales` | `www.in.gov` | the same Indiana terms of use |
+| `ca.san_luis_obispo.defaulted_tax` | `www.slocounty.ca.gov` | Conditions of Use: "noncommercial use of the general public". It has no refresh rule, so nothing reads it |
+
+The other seven counties of `in.county_sites.tax_sales` are on sites without such a term, but share its
+stored parts, so the whole source is held.
 
 Adapters still refuse to plan while `first_day` is null, so a source without an owner date never
 fetches history by default.

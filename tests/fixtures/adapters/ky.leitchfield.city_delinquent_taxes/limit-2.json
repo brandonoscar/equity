@@ -1,0 +1,15 @@
+{
+ "rows": [
+  {
+   "amount_billed": "5.69",
+   "bill": "153",
+   "owner": "TESTOWNER 031628"
+  },
+  {
+   "amount_billed": "124.29",
+   "bill": "188",
+   "owner": "TESTOWNER BD129B"
+  }
+ ],
+ "url": "https://leitchfield.ky.gov/wp-content/uploads/2026/04/2025-Delinquent-Tax-List.pdf"
+}

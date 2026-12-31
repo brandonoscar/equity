@@ -140,6 +140,28 @@ def test_new_kinds_reported_on_a_watched_record_and_parcel(
     assert [r["new"] for r in watch.check(con, entries, state)] == [[], []]
 
 
+def test_each_new_notice_of_one_tax_debt_is_news(
+    con: duckdb.DuckDBPyConnection, tmp_path: Path
+) -> None:
+    """New York City's lien sale notices are one debt: its record holds every notice."""
+    entries, state = [{"parcel": "99001-1"}], tmp_path / "state.json"
+
+    def notice(status: str, day: date) -> None:
+        _insert(con, "tax_sale_events", source_id="zz.city.lien_sale", parcel_uid="99001-1",
+                record_key="2025-1", event="status_reported", event_date=day,
+                status_raw=f"offered: {status}")  # fmt: skip
+
+    notice("90 Day Notice", date(2025, 2, 1))
+    assert watch.check(con, entries, state)[0]["baseline"]
+    for status, day in (("10 Day Notice", date(2025, 5, 1)), ("Final Sale", date(2025, 6, 1))):
+        notice(status, day)
+        assert watch.check(con, entries, state)[0]["new"] == [
+            f"forced-sale list zz.city.lien_sale: tax sale status_reported {day} on 99001-1 "
+            f"('offered: {status}') [zz.city.lien_sale:2025-1]"
+        ]
+    assert watch.check(con, entries, state)[0]["new"] == []
+
+
 def test_a_snapshot_without_a_kind_takes_it_as_a_baseline(
     con: duckdb.DuckDBPyConnection, tmp_path: Path
 ) -> None:

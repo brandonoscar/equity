@@ -1,0 +1,45 @@
+{
+ "rows": [
+  {
+   "balance": "1,104.16",
+   "owner_name": "TESTOWNER 819A73",
+   "parcel_number": "092-320-007-000"
+  },
+  {
+   "balance": "813.16",
+   "owner_name": "TESTOWNER 5B026E",
+   "parcel_number": "066-402-001-000"
+  },
+  {
+   "balance": "821.86",
+   "owner_name": "TESTOWNER 1117F1",
+   "parcel_number": "091-260-018-000"
+  },
+  {
+   "balance": "968.40",
+   "owner_name": "TESTOWNER C58DF0",
+   "parcel_number": "093-160-002-000"
+  },
+  {
+   "balance": "589.32",
+   "owner_name": "TESTOWNER 56A383",
+   "parcel_number": "091-090-056-000"
+  },
+  {
+   "balance": "2,475.02",
+   "owner_name": "TESTOWNER BFFE65",
+   "parcel_number": "090-270-005-000"
+  },
+  {
+   "balance": "149.02",
+   "owner_name": "TESTOWNER D98DA9",
+   "parcel_number": "094-170-010-000"
+  },
+  {
+   "balance": "137.08",
+   "owner_name": "TESTOWNER 33B5D6",
+   "parcel_number": "094-250-043-000"
+  }
+ ],
+ "url": "https://www.gcsd.org/files/b04ccfafe/Item+4A+FY+2025-26+Property+Tax+Rolls.pdf"
+}

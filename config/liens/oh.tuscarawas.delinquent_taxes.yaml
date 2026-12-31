@@ -1,0 +1,43 @@
+source_id: oh.tuscarawas.delinquent_taxes
+state: OH
+county_fips: "39157"   # Tuscarawas County (New Philadelphia)
+# Tuscarawas County Auditor real estate site, Delinquent List (the delinquent land list the
+# auditor compiles under ORC 5721.03), exported as CSV by the site's own button (same platform
+# and export as oh.geauga.delinquent_taxes): one row per property with delinquent tax for the
+# tax year: property number, owner, school district, property address, the amount owed and the
+# link to the property's page. The list also carries manufactured homes (7-digit numbers, link
+# to /ManufacturedHome, 327 of 946 rows on 2026-12-23): not real property, and their numbers
+# are not parcels, so they are dropped. 619 real property parcels for tax year 2025, $2.03M,
+# on 2026-12-23. 147 of 150 sampled property numbers ('41-00009-000') found as LocalParcelID
+# in oh.statewide.parcels for County 'Tuscarawas' with the dashes removed ('4100009000');
+# the 3 others are split-off numbers (suffix -001 to -003) the statewide layer does not show.
+# The tax year in the export link changes each year, so the link is found on the list page.
+# Delinquent taxes are a lien on the parcel (ORC 5721.10); no date per row, so the date is the
+# day the list is read. Debt kind: tax_delinquency.
+api: csv
+url: https://auditor.co.tuscarawas.oh.us/DelinquentList/Polsub
+link_from:
+  page: https://auditor.co.tuscarawas.oh.us/DelinquentList/Polsub
+  pattern: '/DelinquentList/ExportCsv\?TaxYear=[0-9]{4}$'
+single_partition: true
+skip_rows: {view_property: '/ManufacturedHome'}
+listed_on: listed_on
+date_field: listed_on
+uid: property_number
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Tuscarawas County delinquent real property tax (delinquent land list)
+amount: amount
+positive_amount: true
+parties:
+  - role: debtor
+    name: owner_name
+    address: {line1: location_address, state_const: OH}   # the property
+  - {role: creditor, const: Tuscarawas County Treasurer, person_names: false}
+parcel: {kind: pin, field: property_number, county_fips: "39157", strip: "-"}
+extra_pii: [location_address]
+terms:
+  url: https://auditor.co.tuscarawas.oh.us/Disclaimer
+  summary: "Tuscarawas County Auditor real estate site, the published delinquent land list with its own CSV export button, free, no login, no click-through (the disclaimer page is linked, not required). Disclaimer: 'as is', accuracy and liability only, no use, purpose, redistribution or commercial restriction. robots.txt disallows /RealEstate, /ManufacturedHome, /Distribution, /Media and /ISSG_Maintenance, not /DelinquentList."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
