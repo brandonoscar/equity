@@ -942,7 +942,9 @@ def _file_line(p: dict[str, Any]) -> str | None:
                "the one that names this debtor is counted" if n else
                "those that name this debtor would count, and none does")
             + (f"; {f['judgments_naming_nobody']} name nobody and could be this debtor's too"
-               if f.get("judgments_naming_nobody") else ""))  # fmt: skip
+               if f.get("judgments_naming_nobody") else "")
+            + (f"; {f['repeats']} of them repeat an amount already counted and are not added: "
+               "one debt may be listed twice" if f.get("repeats") else ""))  # fmt: skip
 
 
 def _part_of(p: dict[str, Any], ref: str | None) -> str:

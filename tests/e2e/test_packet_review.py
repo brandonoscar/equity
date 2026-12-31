@@ -58,6 +58,26 @@ def test_endings(events: list[tuple[str, str, str | None]], cut: date | None,
     assert {k: v for k, v in got.items() if v is not None} == want
 
 
+def test_one_debt_listed_twice_is_not_doubled() -> None:
+    con = duckdb.connect()
+    con.execute(
+        "CREATE TABLE judgment_ids AS SELECT * FROM (VALUES "
+        "('s', 'c', 'a', DATE '2020-01-01', 500.0), ('s', 'c', 'b', DATE '2020-01-01', "
+        "500.0), ('s', 'c', 'x', DATE '2020-01-01', 70.0), ('s', 'c', 'z', DATE "
+        "'2020-01-01', 9.0)) t(source_id, case_uid, judgment_uid, entered_on, principal)"
+    )
+    con.execute(
+        "CREATE TABLE judgment_obligors AS SELECT 's' AS source_id, * FROM (VALUES "
+        "('a', 'd'), ('b', 'd'), ('x', 'd'), ('z', 'e')) t(judgment_uid, party_id)"
+    )
+    own = collect.own_judgments(con, "s", "c", "s:d")
+    assert own is not None and own["amount"] == 570 and own["repeats"] == 1
+    p = {"questions": {"1_owned": {"file": own}}}
+    assert "1 of them repeat an amount already counted" in str(cp._file_line(p))
+    other = collect.own_judgments(con, "s", "c", "s:e")
+    assert other is not None and other["repeats"] == 0
+
+
 def test_the_sheet_reads_the_last_satisfaction() -> None:
     def read(events: list[tuple[str, date | None]]) -> tuple[dict[str, Any], list[str]]:
         out: dict[str, Any] = {}

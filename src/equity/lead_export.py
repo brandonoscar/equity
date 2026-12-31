@@ -904,7 +904,22 @@ def intake_rows(
             **dict.fromkeys(DOCKET_FIELDS),
             "satisfaction_date": court.get("satisfied_on") if paid_in_court else None,
         })  # fmt: skip
+    _note_repeats(rows)
     return rows
+
+
+def _note_repeats(rows: list[dict[str, Any]]) -> None:
+    """Say so on each row when one court file lists the same amount against the same debtor more
+    than once: a court may list one debt twice, and the rows must not be added up unread."""
+    same: dict[tuple[Any, ...], list[dict[str, Any]]] = {}
+    for r in rows:
+        if r["case_number"] and r["amount"] is not None and r["debtor_names"]:
+            same.setdefault((r["source_id"], r["county"], r["case_number"], r["debtor_names"],
+                             r["amount"]), []).append(r)  # fmt: skip
+    for rs in same.values():
+        for r in rs if len(rs) > 1 else []:
+            r["notes"] += (f"; the court file lists this amount against the same debtor {len(rs)} "
+                           "times (one row each): it may be one debt, read the docket")  # fmt: skip
 
 
 def apply_screens(rows: list[dict[str, Any]], screens: intake_screen.Screens,

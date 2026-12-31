@@ -273,8 +273,9 @@ def own_judgments(con: duckdb.DuckDBPyConnection, src: str, case_uid: str,
         return None
 
     def total(js: list[dict[str, Any]]) -> float | None:
+        """Their sum, an amount that repeats counted once: a court may list one debt twice."""
         known = js and all(j["amounts"] == 1 for j in js)
-        return float(sum(j["principal"] for j in js)) if known else None
+        return float(sum({j["principal"] for j in js})) if known else None
 
     mine = [j for j in got if debtor_ref.removeprefix(f"{src}:") in j["who"]]
     others = sorted({w for j in mine for w in j["who"]})
@@ -286,6 +287,9 @@ def own_judgments(con: duckdb.DuckDBPyConnection, src: str, case_uid: str,
         "judgment_uids": [j["judgment_uid"] for j in mine],
         "debtor_refs": sorted({f"{src}:{w}" for w in others} | {debtor_ref}),
         "amount": total(mine),
+        # judgments left out of the amount because it repeats another's exactly
+        "repeats": len(mine) - len({j["principal"] for j in mine})
+        if all(j["amounts"] == 1 for j in mine) else 0,
         "entered_on": min(days) if days and None not in days else None,
         # a co-debtor on only some of them, with the amount of those (None: not stated)
         "on_part": {f"{src}:{w}": total([j for j in mine if w in j["who"]])
