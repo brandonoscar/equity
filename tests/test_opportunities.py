@@ -627,3 +627,16 @@ def test_a_party_the_judgment_list_leaves_out_shows_the_whole_case(
     assert {(r["amount"], r["debt_status"]) for r in rows} == {(61000.0, None)}
     assert all("the amount is the whole case's, paid or not is not known" in r["detail"]
                for r in rows)  # fmt: skip
+
+
+def test_a_defendant_beside_a_named_debtor_is_not_listed(idx: duckdb.DuckDBPyConnection) -> None:
+    """Some courts print each person as defendant and as debtor, on two records."""
+    _insert(idx, "case_parties", [
+        {"source_id": COURT, "case_uid": "k1", "party_id": "d9", "role": "debtor"}])  # fmt: skip
+    idx.execute("INSERT INTO names SELECT * REPLACE ('d9' AS party_id) FROM names "
+                "WHERE source_id = ? AND party_id = 'k1'", [COURT])  # fmt: skip
+    rows = category_rows(idx, "money_judgments", state="FL")["rows"]
+    assert {r["ref"] for r in rows if r["case_uid"] == "k1"} == {f"{COURT}:d9"}
+    tagged = {(c["category"], r["case_uid"]) for c in entity_categories(idx, f"{COURT}:k1")
+              for rule in c["rules"] for r in rule["records"]}  # fmt: skip
+    assert ("money_judgments", "k1") not in tagged

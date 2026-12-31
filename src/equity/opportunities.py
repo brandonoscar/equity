@@ -301,14 +301,19 @@ class Part:
 def _party_rows(ids: list[str] | None, excl: str, table: str, key: str) -> str:
     """Parties of instruments or cases (table instrument_parties / case_parties, key column)
     outside the creditor roles and not flagged as a government name; ids: only these
-    sources (None: any)."""
+    sources (None: any). Where a court names the debtor, its defendants are not listed: some
+    courts print each person as both, and a defendant who is not a debtor owes nothing."""
     # both sides by source: names is the country's, and the join reads all that is not cut
     only = f"ip.source_id IN {_lit(ids)} AND n.source_id IN {_lit(ids)} AND " if (
         ids is not None) else ""  # fmt: skip
+    more = "" if table != "case_parties" else """
+          AND NOT (ip.role = 'defendant' AND EXISTS (
+              SELECT 1 FROM case_parties d WHERE d.source_id = ip.source_id
+              AND d.case_uid = ip.case_uid AND d.role = 'debtor'))"""
     return f"""
         SELECT ip.source_id, ip.{key}, ip.party_id, n.raw_name, n.name_key, n.address_id
         FROM {table} ip JOIN names n USING (source_id, party_id)
-        WHERE {only}ip.role NOT IN {excl} AND n.name_flag IS DISTINCT FROM 'government'
+        WHERE {only}ip.role NOT IN {excl} AND n.name_flag IS DISTINCT FROM 'government'{more}
     """  # noqa: S608
 
 
