@@ -1396,8 +1396,10 @@ def index_supplements(
     states: Iterable[str] | None = None,
     force: bool = False,
     log: Any = print,
+    only: Iterable[str] | None = None,
 ) -> list[str]:
-    """Load the supplement tables for every source whose version changed (all its tables),
+    """Load the supplement tables for every source (or just `only`) whose version changed (all
+    its tables),
     and for every source a table whose SUPPLEMENT_VERSIONS entry changed (that table only).
     A source's rows are replaced in one transaction. Returns the sources loaded."""
     want = {s.upper() for s in states} if states else None
@@ -1406,7 +1408,7 @@ def index_supplements(
                  "SELECT source_id, version, counts FROM supplement_runs").fetchall()}  # fmt: skip
     lakes = {lake for lake, _c, _f in SUPPLEMENTS.values()}
     done = []
-    for sid in source.sources():
+    for sid in source.sources(only):
         if want is not None and _state_of(sid) not in want:
             continue
         version = source.version(sid)
@@ -1507,13 +1509,17 @@ MATCHER = ("matches", "debtor_summary", "people", "person_of", "bankruptcy_flags
 
 
 def index_matcher(
-    con: duckdb.DuckDBPyConnection, source: Any, force: bool = False, log: Any = print
-) -> list[str]:
-    """Load each state's matcher output into m_* tables (replacing that state's rows) when
-    its files changed. Returns the states loaded."""
+    con: duckdb.DuckDBPyConnection, source: Any, force: bool = False, log: Any = print,
+    states: Iterable[str] | None = None,
+) -> list[str]:  # fmt: skip
+    """Load each state's matcher output (or just that of `states`) into m_* tables (replacing
+    that state's rows) when its files changed. Returns the states loaded."""
+    want = {s.upper() for s in states} if states is not None else None
     known = dict(con.execute("SELECT state, version FROM matcher_runs").fetchall())
     done = []
     for state, files in source.derived().items():
+        if want is not None and state.upper() not in want:
+            continue
         version = source.derived_version(state, files)
         if not force and known.get(state) == version:
             continue
@@ -3520,8 +3526,9 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     b = sub.add_parser("build")
     b.add_argument("--lake", type=Path, default=LAKE)
     b.add_argument("--remote", action="store_true", help="read Parquet from object storage")
-    b.add_argument("--only", nargs="*")
-    b.add_argument("--states", nargs="*")
+    # (one at least: a list that came out empty must not mean everything in storage)
+    b.add_argument("--only", nargs="+")
+    b.add_argument("--states", nargs="+")
     b.add_argument("--force", action="store_true")
     b.add_argument("--workers", type=int, default=8, help="sources fetched at once")
     c = sub.add_parser("compact")
@@ -3562,8 +3569,12 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
         done = build(con, source, args.only, args.states, args.force,
                      workers=args.workers, remote=args.remote)  # fmt: skip
         print(f"{len(done)} sources (re)indexed")
-        print(f"{len(index_matcher(con, source, args.force))} states' matcher output loaded")
-        loaded = index_supplements(con, source, args.states, args.force)
+        # --only and --states hold for every step: without them each source in storage whose
+        # version changed is downloaded for its supplements
+        mine = args.states or ({_state_of(s) for s in args.only} if args.only else None)
+        matched = index_matcher(con, source, args.force, states=mine)
+        print(f"{len(matched)} states' matcher output loaded")
+        loaded = index_supplements(con, source, args.states, args.force, only=args.only)
         print(f"{len(loaded)} sources' supplements loaded")
         from equity import watch  # after every build: what is new on the watchlist
 
