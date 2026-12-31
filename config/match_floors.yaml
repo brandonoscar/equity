@@ -15,7 +15,7 @@
 seconds_per_run: 20
 floors:
   true_match: {rule: person_name_address, runs: 85}
-  parcel_on_lien: {rule: lien_names_parcel, runs: 53}
+  parcel_on_lien: {rule: lien_names_parcel, runs: 55}
   # No run reads both parcel links and parcel_on_lien yet (NY reads links only); the test
   # raises this the day one does. tests/match_runs proves the case on OH with links added.
   old_parcel: {rule: lien_names_parcel, runs: 0}

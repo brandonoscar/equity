@@ -166,12 +166,12 @@ uv run python -m equity.match_wiring promote
 | OH-COUNTIES | `oh.montgomery.washington_twp_delinquent_taxes`, `oh.tuscarawas.delinquent_taxes` |
 | OR | `or.lake.tax_foreclosures` |
 | PA | `pa.beaver.judicial_sale`, `pa.beaver.repository_list`, `pa.erie.upset_sale`, `pa.mercer.repository_list`, `pa.mercer.unsold_at_upset_sale` |
-| TX-BEXAR | `tx.tyler.delinquent_properties` |
+| TX-REAL | `tx.tyler.delinquent_properties` |
 | VA-COUNTIES | `va.chesapeake_city.tax_delinquent_parcels` |
 | WI-KENOSHA | `wi.calumet.delinquent_taxes`, `wi.clark.delinquent_taxes`, `wi.iron.delinquent_taxes`, `wi.lafayette.delinquent_taxes`, `wi.lincoln.delinquent_taxes`, `wi.manitowoc.delinquent_taxes`, `wi.marathon.delinquent_taxes`, `wi.marinette.delinquent_taxes`, `wi.milwaukee.delinquent_personal_property`, `wi.oneida.delinquent_taxes`, `wi.ozaukee.delinquent_taxes`, `wi.racine.delinquent_taxes`, `wi.sauk.delinquent_taxes`, `wi.shawano.delinquent_taxes`, `wi.trempealeau.delinquent_taxes`, `wi.vilas.delinquent_taxes`, `wi.walworth.delinquent_taxes`, `wi.wood.delinquent_taxes` |
 
-`tx.tyler.delinquent_properties` names no owner, only the parcel. TX-BEXAR matches by parcel and reads
-the statewide roll; TX-REAL, which reads the other lists of that roll, does not match by parcel.
+`tx.tyler.delinquent_properties` names no owner, only the parcel. TX-REAL reads it with the other lists of
+the statewide roll, and matches by parcel since #488.
 
 Left out by #426, with its reasons: 35 lists with no owner list for their county; four that name only
 a parcel, on a run that does not match by parcel (`nj.berlin_twp.tax_sale`,

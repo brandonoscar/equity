@@ -23,3 +23,5 @@ sources:
   tx.san_patricio.tax_roll_delinquent: [TAX_LIEN_STATE]  # 7,849 debts, named 7,849, parcel 4,645
   tx.trinity.tax_roll_delinquent: [TAX_LIEN_STATE]  # 6,944 debts, named 6,944, parcel 6,532
   tx.walker.tax_roll_delinquent: [TAX_LIEN_STATE]  # 4,464 debts, named 4,464, parcel 3,389
+  # City of Tyler: names no owner, only the parcel.
+  tx.tyler.delinquent_properties: [TAX_LIEN_STATE]  # 438 debts, named 0
