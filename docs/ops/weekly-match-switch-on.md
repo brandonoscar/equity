@@ -87,6 +87,10 @@ the largest part: 9.8 GB, downloaded once on each of eight machines. GitHub's ma
   nobody has timed that on GitHub.
 - **Each run also stops at 150 minutes, download included.** At December's download speed NY (211), IN
   (169) and FL (141, plus 16 to match) would not finish, and nothing would be stored for them.
+- **PA and OH are the worst for download time, because of how many files they have, not their size.** Their
+  court lists are stored one small file per day and table: about 218,000 files for PA and 308,000 for OH,
+  against about 3,000 for a run like Colorado. The rehearsals measure how long that takes. Until those files
+  are combined, or the limit is raised, expect both to be cut off.
 - **Last three Monday tries (Dec 7, 14, 21):** 5 of 78 runs finished each time. Of the rest, nearly all
   were cut off at the four-hour limit. On Dec 21 most had finished downloading within 30 minutes and
   then spent three hours or more matching.
