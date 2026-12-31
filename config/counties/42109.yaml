@@ -22,7 +22,7 @@ fields:
   mail_city: OwnerCity
   mail_state: OwnerSt
   mail_zip: OwnerZip       # an integer column
-  situs_line1: SitusDesc   # street line ('123 MIDDLE RD')
+  situs_line1: SitusDesc   # street line ('100 TEST RD')
   situs_state: {const: PA}
   land_value: CurLandVal
   bldg_value: CurImprVal

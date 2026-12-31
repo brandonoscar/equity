@@ -1,5 +1,5 @@
 """RecorderWorks recorder index (ca.san_mateo, ca.orange, ca.contra_costa, ca.modoc,
-ca.siskiyou): ASP.NET Ajax search. Offline."""
+ca.siskiyou, ca.stanislaus): ASP.NET Ajax search. Offline."""
 
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ import duckdb
 import pytest
 import yaml
 
+from equity.adapters import recorderworks
 from equity.adapters.base import Fetched, FetchRequest
 from equity.adapters.recorder_platform import ChallengeError
 from equity.adapters.recorderworks import (
@@ -39,6 +40,7 @@ SM = "ca.san_mateo.recorder_index"
 OC = "ca.orange.recorder_index"
 CC = "ca.contra_costa.recorder_index"
 MO = "ca.modoc.recorder_index"
+ST = "ca.stanislaus.recorder_index"
 SK = "ca.siskiyou.recorder_index"
 AT = datetime(2026, 12, 11, 12, tzinfo=UTC)
 FIX = Path(__file__).parents[1] / "fixtures" / "adapters"
@@ -189,10 +191,10 @@ def _of(out: list[tuple[str, dict[str, Any]]], table: str) -> list[dict[str, Any
 
 
 @pytest.mark.parametrize(
-    ("sid", "fips"), [(SM, "06081"), (OC, "06059"), (MO, "06049"), (SK, "06093")]
+    ("sid", "fips"), [(SM, "06081"), (OC, "06059"), (MO, "06049"), (ST, "06099"), (SK, "06093")]
 )
 def test_configs_and_registration(sid: str, fips: str) -> None:
-    assert {c.source_id for c in recorderworks_adapters()} == {SM, OC, MO, SK}
+    assert {c.source_id for c in recorderworks_adapters()} == {SM, OC, MO, SK, ST}
     cls = by_source_id(sid)
     assert issubclass(cls, RecorderWorks)
     cfg = cls.config  # type: ignore[attr-defined]
@@ -492,6 +494,16 @@ def test_the_commonest_codes_are_read_by_walking_the_days_numbers() -> None:
     # A closed day has no document to start from.
     a, _ = _adapter(FakeSite(), search_groups=(("MLL",),), number_codes=frozenset({"ST"}))
     assert json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)["rows"] == []
+
+
+def test_a_day_of_bulk_recording_is_walked_to_its_end(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Orange recorded 22,837 documents on 2019-11-19 (231 blocks); the limit then was 200."""
+    assert recorderworks.MAX_BLOCKS >= 2 * 231
+    monkeypatch.setattr(recorderworks, "MAX_BLOCKS", 2)  # a day that never ends still stops
+    cfg = {"search_groups": (("SX",), ("DT",)), "number_codes": frozenset({"DT"})}
+    a, _ = _adapter(NumberSite(), **cfg)
+    with pytest.raises(RuntimeError, match="does not end in 3 blocks"):
+        a.fetch(FetchRequest({"day": "2026-12-01"}))
 
 
 def test_normalize_roles_and_types() -> None:

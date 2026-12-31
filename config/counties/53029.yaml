@@ -13,7 +13,7 @@ county: {constant: "029"}
 use_restrictions: [no_commercial_name_address_lists]
 fields:
   parcel_id: ParcelNo    # 'R23020-419-1900'
-  owner1: taxpayer       # 'WILDEMAN, MICHAEL & EMILY WILDEMAN' (the layer's only owner field)
+  owner1: taxpayer       # 'TESTOWNER, BOB & ANN TESTOWNER' (the layer's only owner field)
   mail_line1: mailing_addr1
   mail_line2: mailing_addr2   # mailing_addr3 (blank on sampled rows) is not mapped
   mail_city: mailing_addr_city

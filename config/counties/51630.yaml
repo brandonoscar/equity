@@ -1,0 +1,33 @@
+source_id: va.fredericksburg.parcels
+state: VA
+# City of Fredericksburg (VA) 'Tax Parcels' (Tax_Parcels map service layer 0 on the city's own
+# ArcGIS Server; portal item 'CAMA Parcels for IasWorld Rest service integration'),
+# MostRecentSaleDate up to 2026-10-14. 9,315 rows on 2026-12-14, Owner filled on 9,308: owner,
+# owner mailing address, property class and zoning. PARID repeats (9,246 distinct on 9,308
+# rows; 62 PARIDs on 2 rows each): the lowest OBJECTID row wins. 7 polygons without a PARID are
+# skipped. An independent city: its own FIPS 51630, not Spotsylvania (51177) or Stafford
+# (51179).
+layer_url: https://maps.fredericksburgva.gov/arcgis/rest/services/Tax_Parcels/MapServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.5
+county: {constant: "630"}
+fields:
+  # PARID is the iasWorld parcel id (digits, no spaces). GPIN ('7789-12-3456' style, 9,012
+  # distinct) can hold several PARIDs; TaxMap contains spaces.
+  parcel_id: PARID
+  # Owner is the whole owner line. It carries a care-of part inside the name on some rows
+  # (540 contain 'C/O', 57 'ATTN'; none starts with one), kept as published: the layer has no
+  # second-owner field, so nothing is mapped as owner2.
+  owner1: Owner
+  mail_line1: OwnerAddress1            # 8 rows start 'C/O', 'ATTN', 'CARE OF' or '%'
+  mail_city_state_zip: OwnerAddress2   # 'CITY ST ZIP' (blank on 7 rows)
+  land_use_desc: GICLASS   # 'Single Family Urban', 'Commercial/Industrial'
+  zoning: Zoning           # 'R4 - RESIDENTIAL 4' (code and label)
+value_basis: "TotalLandValue / TotalBuildingValue / OutbuildingValue / TotalPropertyValue are present but not mapped: AsmtYear is 2025 on 8,828 rows, 2026 on 243 and 2027 on 235 (2 owner rows blank) on 2026-12-14, so the layer does not carry one real, current assessment year for its values (most are the prior year's, some are next year's) and no assessment facts are emitted. No homestead field. No deed book, page or instrument field; MostRecentSaleDate alone is not mapped. The property address is not mapped: PropertyAddress starts with house number '0' on 532 of 9,308 rows, a placeholder that would put a false house number on the line. LEGAL1-4, NEIGHBORHOOD and the overlay fields are not mapped."
+terms:
+  url: https://maps.fredericksburgva.gov/arcgis/rest/services/Tax_Parcels/MapServer
+  summary: "City of Fredericksburg, Virginia public ArcGIS Server map service Tax_Parcels on the city's own server (also used by the city's ParcelViewer app on the same host), query only, free, no login, token or fee. No license, copyrightText, resale or use-constraint text on the service or layer (read 2026-12-14); the portal item describes it as 'CAMA Parcels for IasWorld Rest service integration'. No llms.txt or AI-access policy on maps.fredericksburgva.gov; not a CivQuest site. maps.fredericksburgva.gov/robots.txt answers 404 (no rules); www.fredericksburgva.gov/robots.txt answers 403 (no rules)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

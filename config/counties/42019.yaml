@@ -16,7 +16,7 @@ fields:
   mail_line1: Paddr1
   mail_line2: Paddr2       # blank on most rows
   mail_city_state_zip: Paddr3   # 'EVANS CITY PA 16033'
-  situs_line1: Legal2      # the property address ('1256 MARS EVANS CITY RD'); Legal1 is the legal text
+  situs_line1: Legal2      # the property address ('100 TEST RD'); Legal1 is the legal text
   situs_state: {const: PA}
   tax_year: {const: "2023"}   # the PASDA release 202304 (April 2023): the 2023 roll values
   assessed_value: AssessedVa

@@ -1,0 +1,61 @@
+{
+ "rows": [
+  {
+   "date_of_sale": "2021-07-06",
+   "excess_funds": "7,821.62",
+   "map_number": "0503B 030 017",
+   "owner": "TESTOWNER 313659 LLC",
+   "property_address": "1436 TEST ST"
+  },
+  {
+   "date_of_sale": "2021-07-06",
+   "excess_funds": "1,923.38",
+   "map_number": "0941 000 251",
+   "owner": "TESTOWNER 2F1AEC",
+   "property_address": "4833 TEST ST"
+  },
+  {
+   "date_of_sale": "2021-08-03",
+   "excess_funds": "5,930.98",
+   "map_number": "0601C-012-008",
+   "owner": "TESTOWNER 028E44",
+   "property_address": "7986 TEST ST"
+  },
+  {
+   "date_of_sale": "2021-09-07",
+   "excess_funds": "85.97",
+   "map_number": "0504C-002-005",
+   "owner": "TESTOWNER 6BDA8D",
+   "property_address": "4227 TEST ST"
+  },
+  {
+   "date_of_sale": "2021-09-07",
+   "excess_funds": "1,979.11",
+   "map_number": "0512A-001-056",
+   "owner": "TESTOWNER F64452",
+   "property_address": "2583 TEST ST"
+  },
+  {
+   "date_of_sale": "2021-09-07",
+   "excess_funds": "4,869.78",
+   "map_number": "0503D-007-032",
+   "owner": "TESTOWNER 379657",
+   "property_address": "2406 TEST ST"
+  },
+  {
+   "date_of_sale": "2021-09-07",
+   "excess_funds": "466.65",
+   "map_number": "0501C-010-012",
+   "owner": "TESTOWNER F7F1F3",
+   "property_address": "6540 TEST ST"
+  },
+  {
+   "date_of_sale": "2021-09-07",
+   "excess_funds": "1,256.68",
+   "map_number": "0601B-032-004",
+   "owner": "TESTOWNER 32B9D7",
+   "property_address": "9067 TEST ST"
+  }
+ ],
+ "url": "https://images-governmentwindow.s3.dualstack.us-east-1.amazonaws.com/resources/sites/troupcountyga/docs/Excess%20Funds%20%26%20Info%2011.30.26.pdf"
+}

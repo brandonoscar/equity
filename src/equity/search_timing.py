@@ -5,12 +5,15 @@
 
 The same records are asked every time (picked by the hash of their id, and kept in the output
 file, so `--against` asks exactly those). Kinds: `name` (as written), `typo` (one letter
-dropped), `address`, `show` (one party), `parcel`, `facts` (a lead's fact sheet) and `leads`
-(a state's best leads). A cold time is the first run on a new connection with the operating
-system's file cache dropped (Linux, as root; `cold_cache` says whether it could be); a warm
-time is the next run on that connection. Each answer's SHA-256 is kept, never the answer:
-`--against` reports the queries whose answer differs. The file names real records: keep it
-under data/derived/ (git-ignored)."""
+dropped), `address`, `show` (one party), `parcel`, `facts` (a lead's fact sheet), `leads`
+(a state's best leads), `judgments` (a state's ranked judgments, and one debt kind's),
+`judgment` (one judgment's sheet), `business` (one registered business) and `category` (every
+opportunity category, in one state and in all). A cold time is the first run on a new
+connection with the operating system's file cache dropped (Linux, as root; `cold_cache` says
+whether it could be); a warm time is the next run on that connection. Each answer's SHA-256 is
+kept, never the answer: `--against` reports the queries whose answer differs. A lookup the
+database refuses (out of memory or disk) is timed and kept as its error, which matches
+nothing. The file names real records: keep it under data/derived/ (git-ignored)."""
 
 from __future__ import annotations
 
@@ -31,7 +34,8 @@ import duckdb
 from equity.search_index import DEFAULT_DB, connect
 
 AS_OF = date(2026, 12, 24)  # fact sheets count ages to it: fixed, so runs compare
-KINDS = ("name", "typo", "address", "show", "parcel", "facts", "leads")
+KINDS = ("name", "typo", "address", "show", "parcel", "facts", "leads", "judgments", "judgment",
+         "business", "category")  # fmt: skip
 DROP_CACHES = Path("/proc/sys/vm/drop_caches")
 
 
@@ -59,6 +63,15 @@ def pick(con: duckdb.DuckDBPyConnection, n: int) -> dict[str, list[Any]]:
         "SELECT debtor_refs[1], parcel_uids[1] FROM leads WHERE lead_id IN "  # noqa: S608
         f"({', '.join(str(x) for x in leads) or 'NULL'}) ORDER BY hash(lead_id)"
     ).fetchall()[:half]
+    # indexes built before the judgments tables, and an empty one, have none to ask for
+    ranked = "court_judgments" if _filled(con, "court_judgments") else "judgments_ranked"
+    states = ids(f"SELECT state FROM {ranked} GROUP BY 1 ORDER BY count(*) DESC, 1 LIMIT {n}") if (  # noqa: S608
+        _filled(con, ranked)) else []  # fmt: skip
+    kinds = ids(f"SELECT debt_kind FROM {ranked} GROUP BY 1 ORDER BY count(*) DESC, 1 LIMIT 2") if (  # noqa: S608
+        states) else []  # fmt: skip
+    from equity.opportunities import list_categories
+
+    cats = [c["id"] for c in list_categories()]
     return {
         "name": [r for r, _k in names],
         "typo": typos,
@@ -76,11 +89,26 @@ def pick(con: duckdb.DuckDBPyConnection, n: int) -> dict[str, list[Any]]:
             ORDER BY hash(parcel_uid) LIMIT {n - half}"""),  # noqa: S608
         "facts": leads,
         "leads": ids(f"SELECT state FROM leads GROUP BY 1 ORDER BY count(*) DESC, 1 LIMIT {n}"),  # noqa: S608
+        "judgments": [[st, None] for st in states] + [[None, k] for k in kinds],
+        "judgment": ids(f"""
+            SELECT judgment_ref FROM {ranked} GROUP BY 1 ORDER BY hash(judgment_ref)
+            LIMIT {n}""")  # noqa: S608
+        if states
+        else [],
+        "business": ids(f"""
+            SELECT source_id || ':business:' || sos_id FROM businesses
+            WHERE hash(sos_id) % 1009 = 7 ORDER BY hash(sos_id || source_id) LIMIT {n}"""),  # noqa: S608
+        "category": [[c, st] for st in ("OH", None) for c in cats],
     }
 
 
+def _filled(con: duckdb.DuckDBPyConnection, table: str) -> bool:
+    has = con.execute("SELECT 1 FROM duckdb_tables() WHERE table_name = ?", [table]).fetchone()
+    return bool(has and con.execute(f"SELECT 1 FROM {table} LIMIT 1").fetchone())  # noqa: S608
+
+
 def ask(con: duckdb.DuckDBPyConnection, kind: str, q: Any) -> Any:
-    from equity import facts, search
+    from equity import collect, facts, opportunities, search
 
     if kind in ("name", "typo"):
         return [h.__dict__ for h in search.search(con, q, limit=10)]
@@ -93,7 +121,24 @@ def ask(con: duckdb.DuckDBPyConnection, kind: str, q: Any) -> Any:
         return search.show_parcel(con, q)
     if kind == "facts":
         return facts.fact_sheet(con, q, as_of=AS_OF)
+    if kind == "judgments":
+        return search.judgments(con, q[0], kinds=[q[1]] if q[1] else None, grades="ABC",
+                                as_of=AS_OF)  # fmt: skip
+    if kind == "judgment":
+        return collect.judgment_sheet(con, q, AS_OF)
+    if kind == "business":
+        return search.show_business(con, q)
+    if kind == "category":
+        return opportunities.category_rows(con, q[0], q[1], as_of=AS_OF)
     return facts.top_leads(con, q, 50)
+
+
+def _try(con: duckdb.DuckDBPyConnection, kind: str, q: Any) -> str:
+    """The answer's fingerprint, or "error: ..." when the database could not finish it."""
+    try:
+        return fingerprint(ask(con, kind, q))
+    except (duckdb.OutOfMemoryException, duckdb.IOException) as e:
+        return f"error: {type(e).__name__}"
 
 
 def _plain(x: Any) -> Any:
@@ -137,19 +182,21 @@ def run(db: Path, queries: dict[str, list[Any]], kinds: tuple[str, ...] = KINDS,
             con = connect(db, read_only=True)
             try:
                 t0 = time.perf_counter()
-                first = ask(con, kind, q)
+                first = _try(con, kind, q)
                 t1 = time.perf_counter()
-                second = ask(con, kind, q)
+                second = _try(con, kind, q)
                 warm.append(time.perf_counter() - t1)
                 cold.append(t1 - t0)
             finally:
                 con.close()
-            same = fingerprint(first) == fingerprint(second)
-            prints.append(fingerprint(first) if same else "unstable")
-        out["kinds"][kind] = {"n": len(cold), "cold": _spread(cold), "warm": _spread(warm)}
+            prints.append(first if first == second else "unstable")
+        out["kinds"][kind] = {"n": len(cold), "cold": _spread(cold), "warm": _spread(warm),
+                              "each": [[round(c, 3), round(w, 3)]
+                                       for c, w in zip(cold, warm, strict=True)]}  # fmt: skip
         out["answers"][kind] = prints
         save(out)  # a long run cut off keeps the kinds it finished
-        log(f"{kind}: {out['kinds'][kind]}")
+        k = out["kinds"][kind]
+        log(f"{kind}: cold {k['cold']} warm {k['warm']}")
     return out
 
 
@@ -159,7 +206,7 @@ def differing(a: dict[str, Any], b: dict[str, Any]) -> list[tuple[str, Any]]:
     for kind in sorted(set(a["answers"]) & set(b["answers"])):
         for q, x, y in zip(a["queries"][kind], a["answers"][kind], b["answers"][kind],
                            strict=True):  # fmt: skip
-            if x != y or x == "unstable":
+            if x != y or x == "unstable" or x.startswith("error"):
                 out.append((kind, q))
     return out
 

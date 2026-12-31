@@ -16,7 +16,7 @@ fields:
   parcel_id: UserAccount       # 'R0059880'
   owner1: Owner1
   owner2: Owner2
-  mail_line1: {undouble: MailingAddress}   # '301 301 N Broadway ST'
+  mail_line1: {undouble: MailingAddress}   # '100 100 N TEST ST'
   mail_city: MailingCity
   mail_state: MailingState
   mail_zip: MailingZipCode

@@ -309,40 +309,50 @@ class _Resources:
 ENGINES = ("builtin", "pdfminer")
 _ENGINE: ContextVar[str] = ContextVar("pdf_engine", default="builtin")
 _PAGES: ContextVar[tuple[int, ...] | None] = ContextVar("pdf_pages", default=None)
+_DROP_STRUCK: ContextVar[bool] = ContextVar("pdf_drop_struck", default=False)
 
 
 @contextmanager
-def pdf_engine(name: str, pages: Sequence[int] | None = None) -> Iterator[None]:
+def pdf_engine(
+    name: str, pages: Sequence[int] | None = None, drop_struck: bool = False
+) -> Iterator[None]:
     """Read PDFs with `name` inside the block: 'builtin' (this module's reader, the default)
     or 'pdfminer' (pdfminer.six, for fonts and encodings the built-in reader cannot decode).
     A source picks one with the `pdf_engine` config key; every function here follows it.
     `pages` (pdfminer only, counted from 1) reads just those pages, for a list inside a meeting
-    packet of hundreds of pages."""
+    packet of hundreds of pages. `drop_struck` (pdfminer only) leaves out text the file draws a
+    line through: a debt list's paid accounts, which a text reader cannot tell from the rest."""
     if name not in ENGINES:
         raise ValueError(f"pdf_engine must be one of {ENGINES}, not {name!r}")
     if pages is not None and (name != "pdfminer" or not pages or min(pages) < 1):
         raise ValueError(f"pages needs pdf_engine pdfminer and numbers from 1, not {pages!r}")
+    if drop_struck and name != "pdfminer":
+        raise ValueError("drop_struck needs pdf_engine pdfminer")
     token = _ENGINE.set(name)
+    struck = _DROP_STRUCK.set(drop_struck)
     chosen = _PAGES.set(None if pages is None else tuple(sorted({n - 1 for n in pages})))
     try:
         yield
     finally:
+        _DROP_STRUCK.reset(struck)
         _PAGES.reset(chosen)
         _ENGINE.reset(token)
 
 
 @lru_cache(maxsize=1)  # a table reader asks for the same file's runs two or three times
 def _pdfminer_texts(
-    pdf: bytes, gap: float = 1.0, only: tuple[int, ...] | None = None, space: float = 0.25
-) -> tuple[Text, ...]:
+    pdf: bytes, gap: float = 1.0, only: tuple[int, ...] | None = None, space: float = 0.25,
+    drop_struck: bool = False,
+) -> tuple[Text, ...]:  # fmt: skip
     """Text runs read with pdfminer.six (no layout analysis): glyphs in drawing order, one
     run while each glyph sits on the same baseline and starts within `gap` x the font size
     of the previous glyph's end; a space is put in a run where the step is over `space` x
     the size and the file drew no space glyph. A run's x and y are its first glyph's origin
     (the text position, as the built-in reader gives) and its end is the last glyph's right
-    edge. only: the pages to read, counted from 0 (all when None)."""
+    edge. only: the pages to read, counted from 0 (all when None). drop_struck: leave out the
+    runs with a line drawn through them (_struck)."""
     from pdfminer.high_level import extract_pages
-    from pdfminer.layout import LTChar, LTContainer, LTItem
+    from pdfminer.layout import LTChar, LTContainer, LTCurve, LTItem
 
     out: list[Text] = []
 
@@ -355,6 +365,7 @@ def _pdfminer_texts(
 
     for n, page in enumerate(extract_pages(io.BytesIO(pdf), page_numbers=only, laparams=None)):
         page_no = n if only is None else only[n]
+        rules = [i.bbox for i in page if isinstance(i, LTCurve)] if drop_struck else []
         run: list[LTChar] = []
         for ch in glyphs(page):
             if run:
@@ -362,12 +373,26 @@ def _pdfminer_texts(
                 same_line = abs(ch.matrix[5] - last.matrix[5]) <= 0.5
                 step = ch.matrix[4] - last.x1
                 if not same_line or step > gap * max(last.size, 1.0) or step < -1.0:
-                    out.append(_glyph_run(run, page_no, space))
+                    if not _struck(run, rules):
+                        out.append(_glyph_run(run, page_no, space))
                     run = []
             run.append(ch)
-        if run:
+        if run and not _struck(run, rules):
             out.append(_glyph_run(run, page_no, space))
     return tuple(out)
+
+
+def _struck(run: list[Any], rules: Sequence[tuple[float, float, float, float]]) -> bool:
+    """Whether one of the page's thin level lines (x0, y0, x1, y1) crosses the middle of this run
+    of glyphs over most of its length. An underline is lower, and a table's rule is higher."""
+    x0, x1 = float(run[0].matrix[4]), float(run[-1].x1)
+    base, size = float(run[0].matrix[5]), float(run[0].size)
+    return any(
+        b[3] - b[1] <= 0.2 * size
+        and 0.1 * size <= (b[1] + b[3]) / 2 - base <= 0.5 * size
+        and min(b[2], x1) - max(b[0], x0) >= 0.6 * (x1 - x0) > 0
+        for b in rules
+    )
 
 
 def _glyph_run(run: list[Any], page: int, space: float) -> Text:
@@ -415,7 +440,7 @@ def page_texts(pdf: bytes, advance: bool = False, gap: float = 1.0) -> list[Text
     they were written against. Under pdf_engine('pdfminer') the runs come from pdfminer.six
     and always carry their end; there a step over `gap` x the font size starts a new run."""
     if _ENGINE.get() == "pdfminer":
-        return list(_pdfminer_texts(pdf, gap, _PAGES.get()))
+        return list(_pdfminer_texts(pdf, gap, _PAGES.get(), drop_struck=_DROP_STRUCK.get()))
     objs = _objects(pdf)
     out: list[Text] = []
     pages = _page_order(objs)

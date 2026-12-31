@@ -70,6 +70,7 @@ from equity.adapters.duprocess import duprocess_adapters
 from equity.adapters.dutchess_clerk import dutchess_clerk_adapters
 from equity.adapters.eagleweb import eagleweb_adapters
 from equity.adapters.eagleweb_filing import eagleweb_filing_adapters
+from equity.adapters.eagleweb_guest import eagleweb_guest_adapters
 from equity.adapters.eagleweb_liber import eagleweb_liber_adapters
 from equity.adapters.eagleweb_list import eagleweb_list_adapters
 from equity.adapters.edoctec_records import edoctec_records_adapters
@@ -83,10 +84,12 @@ from equity.adapters.federal.cms_open_payments import CMSOpenPayments
 from equity.adapters.federal.courtlistener_bankruptcy import CourtListenerBankruptcyDockets
 from equity.adapters.federal.courtlistener_dockets import CourtListenerDockets
 from equity.adapters.federal.courtlistener_registrations import CourtListenerJudgmentRegistrations
+from equity.adapters.federal.dol_form5500 import DOLForm5500
 from equity.adapters.federal.dol_whd import DOLWageHourCases
 from equity.adapters.federal.ecf_rss import NDWVBankruptcyRSS, NDWVDistrictRSS, court_adapters
 from equity.adapters.federal.eia import EIA860
 from equity.adapters.federal.epa_echo import EPAAdministrativeOrders, EPAJudicialCases
+from equity.adapters.federal.epa_frs import EPAFacilityOwners
 from equity.adapters.federal.epa_sites import (
     EchoFacilities,
     EpaCimcBrownfields,
@@ -110,6 +113,7 @@ from equity.adapters.federal.hud_fmr import HudFmr, HudSafmr
 from equity.adapters.federal.hud_reo import HudFhaReo
 from equity.adapters.federal.irs_990 import IRS990Officers
 from equity.adapters.federal.irs_eo import IRSExemptOrgs
+from equity.adapters.federal.irs_ptin import IRSPtinHolders
 from equity.adapters.federal.lsc_evictions import LscEvictions
 from equity.adapters.federal.msha import MSHAAssessedPenalties, MSHAMines
 from equity.adapters.federal.ncua import NCUACreditUnions
@@ -237,6 +241,7 @@ from equity.adapters.tx.harris_district_parties import HarrisDistrictCivilCasePa
 from equity.adapters.tx.harris_jp import HarrisJPCivilJudgments
 from equity.adapters.tx.mineral_interests import TarrantMineralInterests
 from equity.adapters.tx.oca_reports import all_oca_reports_adapters
+from equity.adapters.tx.rrc_p5 import TXRRCOrganizations
 from equity.adapters.tx.stratmap import TexasStratMapParcels
 from equity.adapters.tx.tarrant_constable_writs import TarrantConstable3Writs
 from equity.adapters.tx.tarrant_taxroll import (
@@ -252,6 +257,7 @@ from equity.adapters.tyler_research import tyler_research_adapters
 from equity.adapters.tyler_selfservice import all_tyler_selfservice_adapters
 from equity.adapters.ut.utah_recorder_index import UtahRecorderIndex
 from equity.adapters.ut_judgments import UtWeeklyJudgments
+from equity.adapters.va_property_cards import property_card_adapters
 from equity.adapters.vendor_payments import all_vendor_payment_adapters
 from equity.adapters.voter_files import BoulderCountyVoterFile, NorthCarolinaVoterFile
 from equity.adapters.vt_probate_calendars import VermontProbateCalendars
@@ -284,6 +290,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *all_lien_adapters(),
     *all_well_adapters(),
     *all_deed_adapters(),
+    *property_card_adapters(),  # Virginia commissioners' property cards: owner lists
     LocalZoningAdapter,
     NJMunicipalCodeLinks,
     ColoradoUCC,
@@ -410,6 +417,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *cogov_index_adapters(),  # cogov.net county clerk (Canadian OK)
     *clerktrack_adapters(),  # ClerkTrack Web county clerks (NM)
     *edoctec_webforms_adapters(),  # eDocTec WebForms county clerk (Fayette TX)
+    *eagleweb_guest_adapters(),  # Tyler EagleWeb public login (Garfield CO, Washington UT)
     *eagleweb_list_adapters(),  # Tyler EagleWeb result lists (Lubbock and Tom Green TX)
     *computer_arts_adapters(),  # Computer Arts Recorded Documents recorders (ID)
     *bis_namepick_adapters(),  # BIS name-pick register of deeds (Forsyth NC)
@@ -466,6 +474,10 @@ _ALL: tuple[type[Adapter], ...] = (
     USASpendingRecipients,
     IRSExemptOrgs,
     IRS990Officers,
+    IRSPtinHolders,
+    DOLForm5500,
+    EPAFacilityOwners,
+    TXRRCOrganizations,
     SECFormD,
     SECInsiders,  # USPTO adapters (federal/uspto.py) join once a recorded fixture exists
     SECInvestmentAdvisers,

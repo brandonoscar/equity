@@ -1,0 +1,110 @@
+{
+ "layer": "https://services6.arcgis.com/eVA2BCtRxhBWjuqd/arcgis/rest/services/Primary_2015to2025_TaxSaleList_Parcels_by_Year_StatePIN_v3_CLIP/FeatureServer/4",
+ "rows": [
+  {
+   "Amount_of_Sale": 8000,
+   "Bidder_Name": "TESTOWNER AF8901 LLC",
+   "Date_Sold": "10/25/2016 0:00",
+   "Min_Sales_Price": 2216.89,
+   "OBJECTID_1": 4,
+   "Owner_Name": "TESTOWNER 5D2845",
+   "Property_Address": "1376 TEST ST",
+   "Property_ID": "18-11-03-183-037.000-003",
+   "Sale_ID": "181600171",
+   "Status": "REDEEMED",
+   "YearOfSale": "2016"
+  },
+  {
+   "Amount_of_Sale": 411.8,
+   "Bidder_Name": "TESTOWNER E1267C",
+   "Date_Sold": "10/6/2015 0:00",
+   "Min_Sales_Price": 411.8,
+   "OBJECTID_1": 6,
+   "Owner_Name": "TESTOWNER 49E674",
+   "Property_Address": "4032 TEST ST",
+   "Property_ID": "18-11-23-230-015.000-003",
+   "Sale_ID": "181501367",
+   "Status": "SOLD",
+   "YearOfSale": "2015"
+  },
+  {
+   "Amount_of_Sale": 20500,
+   "Bidder_Name": "TESTOWNER 3457B3 LLC",
+   "Date_Sold": "10/3/2023 0:00",
+   "Min_Sales_Price": 2581.9,
+   "OBJECTID_1": 11,
+   "Owner_Name": "TESTOWNER 4B482E",
+   "Property_Address": null,
+   "Property_ID": "18-11-15-357-002.000-003",
+   "Sale_ID": "18A701",
+   "Status": "REDEEMED",
+   "YearOfSale": "2023"
+  },
+  {
+   "Amount_of_Sale": 1077.48,
+   "Bidder_Name": "TESTOWNER 8E87C2 LLC",
+   "Date_Sold": "10/2/2018 0:00",
+   "Min_Sales_Price": 1077.48,
+   "OBJECTID_1": 12,
+   "Owner_Name": "TESTOWNER 46E3DC",
+   "Property_Address": "216 TEST ST",
+   "Property_ID": "18-11-10-233-010.000-003",
+   "Sale_ID": "181800240",
+   "Status": "REDEEMED",
+   "YearOfSale": "2018"
+  },
+  {
+   "Amount_of_Sale": 15000,
+   "Bidder_Name": "TESTOWNER 85B5F0 LLC",
+   "Date_Sold": "4/25/2023 0:00",
+   "Min_Sales_Price": 1447.37,
+   "OBJECTID_1": 15,
+   "Owner_Name": "TESTOWNER 4061C4",
+   "Property_Address": null,
+   "Property_ID": "18-11-22-387-019.000-003",
+   "Sale_ID": "18A922",
+   "Status": "REDEEMED",
+   "YearOfSale": "2022"
+  },
+  {
+   "Amount_of_Sale": 14000,
+   "Bidder_Name": "TESTOWNER 0AA878 LLC",
+   "Date_Sold": "1/15/2025 0:00",
+   "Min_Sales_Price": 1653.19,
+   "OBJECTID_1": 18,
+   "Owner_Name": "TESTOWNER C18D6D",
+   "Property_Address": null,
+   "Property_ID": "18-11-23-306-007.000-003",
+   "Sale_ID": "18A1090",
+   "Status": "TAX DEED",
+   "YearOfSale": "2023"
+  },
+  {
+   "Amount_of_Sale": 42000,
+   "Bidder_Name": "TESTOWNER 43AF60 LLC",
+   "Date_Sold": "9/29/2017 0:00",
+   "Min_Sales_Price": 3489.14,
+   "OBJECTID_1": 24,
+   "Owner_Name": "TESTOWNER 584CBF",
+   "Property_Address": "8262 TEST ST",
+   "Property_ID": "18-11-09-134-006.000-003",
+   "Sale_ID": "181700188",
+   "Status": "REDEEMED",
+   "YearOfSale": "2017"
+  },
+  {
+   "Amount_of_Sale": 3000,
+   "Bidder_Name": "TESTOWNER BB0402",
+   "Date_Sold": "10/2/2018 0:00",
+   "Min_Sales_Price": 823.75,
+   "OBJECTID_1": 25,
+   "Owner_Name": "TESTOWNER DF7C19",
+   "Property_Address": "7626 TEST ST",
+   "Property_ID": "18-11-15-326-015.000-003",
+   "Sale_ID": "181800708",
+   "Status": "REDEEMED",
+   "YearOfSale": "2018"
+  }
+ ],
+ "where": "(Simple_Status = 'SOLD' AND YearOfSale <> '2025' AND Amount_of_Sale > 0)"
+}

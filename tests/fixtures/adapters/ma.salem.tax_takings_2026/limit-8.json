@@ -1,0 +1,85 @@
+{
+ "rows": [
+  {
+   "deed_book": "41542",
+   "deed_page": "427",
+   "fy2024_due": "9,827.01",
+   "fy2025_due": "10,319.85",
+   "location": "TESTOWNER 07113A",
+   "owner": "TESTOWNER 018F31",
+   "parcel_id": "340284",
+   "subsequent_owner": "TESTOWNER 5417F2 LLC"
+  },
+  {
+   "deed_book": "36838",
+   "deed_page": "75",
+   "fy2024_due": "4,309.64",
+   "fy2025_due": "4,510.93",
+   "location": "TESTOWNER 8AC2A3",
+   "owner": "TESTOWNER 496B82",
+   "parcel_id": "360027801",
+   "subsequent_owner": "TESTOWNER DAE6D2"
+  },
+  {
+   "deed_book": "15100",
+   "deed_page": "68",
+   "fy2024_due": "165.77",
+   "fy2025_due": "17,774.65",
+   "location": "TESTOWNER D16B65",
+   "owner": "TESTOWNER E306E0",
+   "parcel_id": "440055",
+   "subsequent_owner": ""
+  },
+  {
+   "deed_book": "36309",
+   "deed_page": "165",
+   "fy2024_due": "",
+   "fy2025_due": "4,808.11",
+   "location": "TESTOWNER 2EEF87",
+   "owner": "TESTOWNER 8CFC16 LLC",
+   "parcel_id": "350466802",
+   "subsequent_owner": ""
+  },
+  {
+   "deed_book": "16813",
+   "deed_page": "514",
+   "fy2024_due": "",
+   "fy2025_due": "1,841.73",
+   "location": "TESTOWNER E9E953",
+   "owner": "TESTOWNER D0A564",
+   "parcel_id": "250484",
+   "subsequent_owner": ""
+  },
+  {
+   "deed_book": "7095",
+   "deed_page": "462",
+   "fy2024_due": "",
+   "fy2025_due": "1,297.16",
+   "location": "TESTOWNER ECF853",
+   "owner": "TESTOWNER AC10FE",
+   "parcel_id": "340349801",
+   "subsequent_owner": ""
+  },
+  {
+   "deed_book": "15722",
+   "deed_page": "78",
+   "fy2024_due": "",
+   "fy2025_due": "3,385.48",
+   "location": "TESTOWNER DC8099",
+   "owner": "TESTOWNER 916853",
+   "parcel_id": "330191806",
+   "subsequent_owner": ""
+  },
+  {
+   "deed_book": "14162",
+   "deed_page": "304",
+   "fy2024_due": "",
+   "fy2025_due": "8,167.19",
+   "location": "TESTOWNER 1FC6C5",
+   "owner": "TESTOWNER 916853",
+   "parcel_id": "330313",
+   "subsequent_owner": ""
+  }
+ ],
+ "url": "https://www.salemma.gov/1316/Notice-of-Tax-Taking---June-26-2026"
+}

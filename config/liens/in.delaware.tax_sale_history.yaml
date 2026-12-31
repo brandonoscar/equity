@@ -1,0 +1,38 @@
+source_id: in.delaware.tax_sale_history
+state: IN
+county_fips: "18035"
+# Muncie Land Bank's 'Muncie, IN - Tax Sale History' 2015 to 2025: 5,193 parcels offered at the
+# Delaware County IN tax sales. Only those that SOLD to a bidder in 2015 to 2024 are read: the
+# unsold ones print no outcome worth a debt, and 2025 is in.delaware.tax_sale_results_2025, which
+# prints the surplus. amount = minimum bid (taxes and costs), consideration = the winning bid, so
+# the money above the minimum is their difference; no surplus is printed, nor whether one was
+# claimed, and a claim ends three years after the sale (IC 6-1.1-24-7). REDEEMED rows (the owner
+# paid) are marked satisfied, and so are TAX DEED rows: the parcel passed to the buyer. Date_Sold (blank on 25) stays in the source
+# record; the lien is dated January 1 of the sale year.
+api: arcgis
+layer_url: https://services6.arcgis.com/eVA2BCtRxhBWjuqd/arcgis/rest/services/Primary_2015to2025_TaxSaleList_Parcels_by_Year_StatePIN_v3_CLIP/FeatureServer/4
+where: "Simple_Status = 'SOLD' AND Status <> 'NOT SOLD' AND YearOfSale <> '2025' AND Amount_of_Sale > 0"
+single_partition: true
+order_by: [OBJECTID_1]
+select: [OBJECTID_1, Sale_ID, Property_ID, Property_Address, Owner_Name, Bidder_Name, Status,
+         Min_Sales_Price, Date_Sold, Amount_of_Sale, YearOfSale]
+date_field: YearOfSale   # a year: January 1 of it
+uid: [Sale_ID, YearOfSale]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Delaware County IN tax sale, parcel sold
+amount: Min_Sales_Price
+consideration: Amount_of_Sale
+satisfied_flag: Status
+satisfied_values: [REDEEMED, TAX DEED]
+parties:
+  - {role: debtor, name: Owner_Name}
+  - {role: other, name: Bidder_Name}
+  - {role: creditor, const: Delaware County Treasurer}
+parcel: {kind: pin, field: Property_ID, county_fips: "18035"}   # state parcel no., as in.statewide
+extra_pii: [Property_Address]
+terms:
+  url: https://www.arcgis.com/home/item.html?id=abfd545082614bbc8fd825f5fb94231b
+  summary: "Muncie Land Bank, Inc. public ArcGIS Online layer, free, no login; this item has no licenseInfo and no description (read 2026-12-28). The same owner's 2026 results item bars reproducing the compilation without written permission, so this source is paused (config/paused_sources.yaml). services6.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed)."
+  robots_checked_on: 2026-12-28
+  checked_on: 2026-12-28
+  cost_model: free

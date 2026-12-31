@@ -10,7 +10,7 @@ import duckdb
 import pytest
 
 from equity.claim_package import _open_mortgages_on
-from equity.matching import equity
+from equity.matching import equity, release_links
 from equity.mortgage_search import county_sql
 from equity.search_index import connect
 
@@ -100,7 +100,7 @@ def test_claim_package_reads_the_same_rule(index: duckdb.DuckDBPyConnection) -> 
     assert known == {"49049": True, "10005": True, "42101": False, "45051": False, "12031": False}
 
 
-def test_match_claims_equity_only_where_searched() -> None:
+def test_match_claims_equity_only_where_searched(tmp_path: Path) -> None:
     con = duckdb.connect()
     con.execute("CREATE MACRO name_key(s) AS s; CREATE MACRO name_words(s) AS 2")
     con.execute(
@@ -127,7 +127,14 @@ def test_match_claims_equity_only_where_searched() -> None:
         "CREATE TABLE debtor_summary AS SELECT DISTINCT debtor_party_id, 100000.0 AS "
         "parcel_value FROM matches UNION ALL SELECT 'none', 100000.0"
     )
-    con.execute(equity.SQL)
+    con.execute(equity.SQL)  # the steps of equity.compute, on these tables
+    release_links.link(con)
+    con.execute(equity.STATUS_SQL)
+    papers = tmp_path / "recorder" / "instrument"  # one_debt reads the papers from the lake
+    papers.mkdir(parents=True)
+    con.execute(f"COPY m_inst TO '{papers / 'a.parquet'}' (FORMAT parquet)")
+    equity.one_debt(con, tmp_path, ["recorder"])
+    con.execute(equity.DEBTOR_SQL)
     rows = con.execute(
         "SELECT debtor_party_id, mortgage_search, mortgages_checked, equity_est, "
         "equity_partial_est FROM temp.debtor_summary"

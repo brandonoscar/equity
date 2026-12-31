@@ -28,6 +28,7 @@ import yaml
 
 from equity import title_report
 from equity.audit import load, save, words
+from equity.mortgage_search import address_macros
 from equity.schema.ids import stable_id
 from equity.search import grade_pair
 from equity.search_index import DEFAULT_DB, connect
@@ -434,6 +435,8 @@ def compare_mortgage(exp: Mapping[str, Any], sw: Mapping[str, Any], city: str) -
 RECORDERS = {"NYC": ("ny.nyc.acris.real", "ny.nyc.acris.personal"),
              "PHL": ("pa.philadelphia.rtt",)}  # fmt: skip
 LIEN_SALE_NOTICES = "ny.nyc.tax_lien_sale"
+# The dates of that list's notices on a lot (tax_sale_events): its debt has the first one only.
+NOTICE_DAYS = f"{LIEN_SALE_NOTICES}:notices"
 
 
 def compare_lien_order(exp: Mapping[str, Any], sw: Mapping[str, Any], city: str) -> dict[str, Any]:
@@ -445,9 +448,9 @@ def compare_lien_order(exp: Mapping[str, Any], sw: Mapping[str, Any], city: str)
 
     A lien the stack takes from a source other than the recorder is outside the recorded truth
     and is never called a satisfied mortgage, nor is a recorded sold tax lien (TLS) a DTL
-    discharged. More than one open NYC tax lien sale notice on the
-    lot is a miss: they are one unpaid tax, listed once per notice. Otherwise such liens leave
-    the order unknown when they are the only difference."""
+    discharged. More than one open NYC tax lien sale notice of one
+    year on the lot is a miss: they are one unpaid tax, listed once per notice. Otherwise such
+    liens leave the order unknown when they are the only difference."""
     if not sw.get("parcel_found"):
         return verdict([("missing_data", f"{city}: parcel not in index")])
     want = [str(x["document_id"]) for x in exp.get("order") or []]
@@ -461,6 +464,7 @@ def compare_lien_order(exp: Mapping[str, Any], sw: Mapping[str, Any], city: str)
                and e["doc_type"] in lien_types and _doc_id(e["uid"]) not in want]  # fmt: skip
     outside_ids = {_doc_id(e["uid"]) for e in outside}
     notices = [e for e in outside if e["source_id"] == LIEN_SALE_NOTICES]
+    sales = {str(e.get("recorded_on"))[:4] for e in notices}  # a debt a year
     extra = [
         d
         for d in have
@@ -506,7 +510,7 @@ def compare_lien_order(exp: Mapping[str, Any], sw: Mapping[str, Any], city: str)
     if extra_tax:
         misses.append(("wrong_rule", f"{city}: a sold tax lien the records show discharged on "
                        "this lot (a DTL) is still in the stack"))  # fmt: skip
-    if len(notices) > 1:
+    if len(notices) > len(sales):
         misses.append(("wrong_rule", f"{city}: one unpaid tax is listed as an open lien once per "
                        "tax lien sale notice (90/60/30/10-day, final), and nothing closes "
                        "them"))  # fmt: skip
@@ -756,6 +760,15 @@ def software_docs_on_parcel(
                  "WHERE x.parcel_uid = ? AND x.source_id = ?", [puid, source_id])  # fmt: skip
 
 
+def notice_days(con: duckdb.DuckDBPyConnection, puid: str, source_id: str) -> list[dict[str, Any]]:
+    """The dates of a tax-sale list's notices on a parcel (none from an index without them)."""
+    if not _rows(con, "SELECT 1 FROM duckdb_tables() WHERE table_name = 'tax_sale_events'", []):
+        return []
+    return _rows(con, "SELECT record_key, event_date, status_raw FROM tax_sale_events "
+                 "WHERE parcel_uid = ? AND source_id = ? ORDER BY event_date, status_raw",
+                 [puid, source_id])  # fmt: skip
+
+
 def compare_tax_sale(
     case: Mapping[str, Any], sw: Mapping[str, Any], docs: Mapping[str, list[dict[str, Any]]]
 ) -> dict[str, Any]:
@@ -786,8 +799,10 @@ def compare_tax_sale(
     checks: dict[str, Any] = {"lien_sale_rows_on_parcel": len(listing)}
     if case.get("stratum") == "final_sale_list_2025":
         month = str((subj.get("lien_sale") or {}).get("month"))
-        hit = [d for d in listing if str(d["recorded_on"])[:7] == month[:7]]
-        checks["final_sale_listing_found"] = bool(hit)
+        days = [d["recorded_on"] for d in listing]
+        days += [n["event_date"] for n in docs.get(NOTICE_DAYS, [])]
+        hit = bool(listing) and any(str(d)[:7] == month[:7] for d in days)
+        checks["final_sale_listing_found"] = hit
         if not hit:
             return {
                 "outcome": "miss",
@@ -1084,8 +1099,9 @@ def answer(con: duckdb.DuckDBPyConnection, case: dict[str, Any],
         docs = (
             {
                 src: software_docs_on_parcel(con, puid, src)
-                for src in ("ny.nyc.acris.real", "ny.nyc.tax_lien_sale")
+                for src in ("ny.nyc.acris.real", LIEN_SALE_NOTICES)
             }
+            | {NOTICE_DAYS: notice_days(con, puid, LIEN_SALE_NOTICES)}
             if city == "NYC"
             else {}
         )
@@ -1257,6 +1273,23 @@ def case_subjects(case: Mapping[str, Any]) -> dict[str, set[str]]:
 SLICE_WHOLE_ROWS = 1_000_000
 
 
+def _create_views(con: duckdb.DuckDBPyConnection, views: list[str]) -> None:
+    """Create the views, each after the views it reads: the catalog lists them in no such
+    order. A view that fails with nothing else left to create raises its own error."""
+    while views:
+        waiting: list[str] = []
+        error: duckdb.CatalogException | None = None
+        for view in views:
+            try:
+                con.execute(view)
+            except duckdb.CatalogException as e:  # reads a view not created yet
+                waiting.append(view)
+                error = e
+        if error is not None and len(waiting) == len(views):
+            raise error
+        views = waiting
+
+
 def write_slice(con: duckdb.DuckDBPyConnection, cases: list[dict[str, Any]], out: Path,
                 log: Any = print) -> dict[str, int]:  # fmt: skip
     """A private index file holding only the rows the cases' reads touch: their parcels and
@@ -1385,12 +1418,12 @@ def write_slice(con: duckdb.DuckDBPyConnection, cases: list[dict[str, Any]], out
         counts[table] = int(n[0]) if n else 0
     views = con.execute("SELECT sql FROM duckdb_views() WHERE database_name = ? AND "
                         "schema_name = 'main' AND NOT internal", [src]).fetchall()  # fmt: skip
-    for (view,) in views:
-        con.execute("USE sl")
-        try:
-            con.execute(str(view))
-        finally:
-            con.execute(f"USE {src}")
+    con.execute("USE sl")
+    try:
+        con.execute(address_macros())  # stored in the file, as in the index: its views call them
+        _create_views(con, [str(view) for (view,) in views])
+    finally:
+        con.execute(f"USE {src}")
     con.execute("DETACH sl")
     log(f"slice: {sum(counts.values()):,} rows in {sum(1 for v in counts.values() if v)} tables")
     return counts

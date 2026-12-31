@@ -68,7 +68,8 @@ kinds in matches.corroborated_by.
   person_name_change_address  same address, same first (and middle) name, another surname
                         ("JANE SMITH" / "JANE DOE": a marriage or divorce); the two
                         surnames are not both first names (that is a household) and not one
-                        letter apart (that is a typo)                            -> review
+                        letter apart (that is a typo). Not when the shared word is more often a
+                        surname (ZORVAN JACKSON / JACKSON ERIC: relatives)         -> review
   person_at_owner_occupied_property  a lot no source names an owner for (California rolls)
                         whose property address is the debtor's own address, and the roll's
                         latest homeowner exemption says an owner lives there       -> review
@@ -79,7 +80,11 @@ kinds in matches.corroborated_by.
                         the registries often do not say (an LLC need list no members) -> review.
                         Not when that address takes bills for more than MAIL_SHARED_MAX owner
                         names (a manager, lawyer or bank), or is the company's own property
-                        (a tenant there shares the address).
+                        (a tenant there shares the address). Not when more than
+                        DEBTORS_SHARED_MAX person debtors give the address (a mail drop), or the
+                        owner is a city, county or other public body. When only one side prints
+                        a unit, the owner is a trust, or the debtor's name is a business or a
+                        placeholder (NOT_A_PERSON), the two names must share a word.
 Company names that differ only in AND / & / THE, spaces or punctuation ("SMITH AND SONS",
 "SMITH & SONS", "THE SMITH SONS"; org_loose):
   org_name_loose_address    same address (or its building)                   -> auto
@@ -100,12 +105,15 @@ that names a parcel but no debtor gets the stand-in debtor "owner-of:<parcel_uid
 Any debtor whose lien or judgment names a county (and every run uses this rule):
   org_name_county           same org_name, and the debtor's county is the parcel's county
                             -> review (no address to confirm it is the same business)
-With court_sources (court judgments: case_party debtors of a judgment, e.g. the federal IDB,
-whose parties carry a county but no address, and whose people are surnames only), their
-debtor parties join the debtors. A docket-name source among them (DOCKET_NAME_SOURCES:
-CourtListener dockets, with the full case name of a docket the IDB names cut at about 30
-characters) has no judgments of its own: its defendants join the debtors of the judgment
-whose case has the same court_id and case_number_norm in another court source.
+With court_sources (court judgments, e.g. the federal IDB, whose parties carry a county but
+no address, and whose people are surnames only), a judgment's debtors join the debtors: the
+parties it names as owing it (judgment_obligor; judgment_debtor 'named'), and only for a
+judgment whose source names none, the debtor parties of its case (judgment_debtor
+'cant_tell': which of them it is against is not said). A docket-name source among them
+(DOCKET_NAME_SOURCES: CourtListener dockets, with the full case name of a docket the IDB
+names cut at about 30 characters) has no judgments of its own: its defendants join the
+debtors of the judgment whose case has the same court_id and case_number_norm in another
+court source ('cant_tell').
 With writ_sources (e.g. Hillsborough garnishment), defendants of cases whose docket shows an
 enforcement writ join the debtors as judgment debtors (amount unpublished).
 With street_town (CT only, approved by the project owner 2026-11-22), also:
@@ -138,7 +146,8 @@ FKA, T/A): each name is an extra debtor name of the same party and instrument, a
 alias with its org name. Matches record debtor_name_variant ('alias', 'joint' or 'trust').
 
 Output (Parquet under data/derived/<state>/, which is git-ignored: it names people):
-  matches.parquet   debtor party, its instrument, owner party, parcel, rule, decision, keys
+  matches.parquet   debtor party, its instrument, owner party, parcel, rule, decision, keys;
+                    for a court judgment, judgment_debtor ('named' or 'cant_tell', above)
   debtor_summary.parquet   per matched debtor: liens, open amount, parcels, total parcel value,
                     and with recorder sources open mortgages and equity_est (see .equity);
                     the owner's stated share and equity_share_est (see SHARE_SQL)
@@ -150,7 +159,9 @@ Output (Parquet under data/derived/<state>/, which is git-ignored: it names peop
                     signal, date, amount, released, debtor parties and people, and the
                     creditor of record (see CREDITOR_SQL; assignments not read); for court
                     judgments, the court level, case type and nature of suit as printed and
-                    the debtor parties' kinds (raw inputs of the commercial_judgments search)
+                    the debtor parties' kinds (raw inputs of the commercial_judgments search),
+                    and judgment_debtor: 'named' when the judgment names every debtor listed,
+                    'cant_tell' when any is only a party of its case
   mortgage_status.parquet  each mortgage on a matched lot: open, or which release closed it,
                     and a signal (sold_since) that never closes it
   lien_status.parquet      each such mortgage: released, open or unknown (releases not
@@ -202,6 +213,7 @@ import yaml
 
 from equity.config import CONFIG_DIR
 from equity.geo import state_fips
+from equity.matching.names import BUSINESS_WORDS
 
 LAKE = Path("data/lake")
 DERIVED = Path("data/derived")
@@ -427,6 +439,7 @@ COLUMNS: dict[str, dict[str, str]] = {
                         "served_on": "DATE", "defendant_appeared": "BOOLEAN"},
     "claim_holder": {"claim_uid": V, "holder_party_id": V, "attorney_party_id": V},
     "judgment_event": {"judgment_uid": V, "event": V},
+    "judgment_obligor": {"judgment_uid": V, "party_id": V},
     "docket_entry": {"case_uid": V, "entry_date": "DATE", "source_id": V, "jurisdiction": V},
     "parcel_assessment": {"parcel_uid": V, "tax_year": "INTEGER", "appraised_total": "DOUBLE",
                           "assessed_value": "DOUBLE", "homestead": "BOOLEAN", "source_id": V},
@@ -597,6 +610,10 @@ def connect(
         UPDATE debtors SET county = i.jurisdiction FROM d_inst i
         WHERE i.instrument_uid = debtors.instrument_uid
           AND regexp_full_match(coalesce(i.jurisdiction, ''), '[0-9]{{5}}');
+        -- A court judgment's debtor: 'named' (the judgment names the party as owing it) or
+        -- 'cant_tell' (a debtor of its case; the source does not say whom the judgment is
+        -- against). NULL for every other debt. See _court_debtors.
+        ALTER TABLE debtors ADD COLUMN judgment_debtor VARCHAR;
         """)  # noqa: S608 - doc types come from STATES (repo config), quoted
     with step(con, "owners"):
         con.execute("""
@@ -644,7 +661,7 @@ def connect(
                    EXISTS (SELECT 1 FROM d_ref r WHERE r.to_uid = i.instrument_uid
                            AND r.ref_type = 'releases')
                        OR coalesce(i.doc_type_raw, '') LIKE '%(satisfied)',
-                   '', '', NULL, NULL, NULL, NULL
+                   '', '', NULL, NULL, NULL, NULL, NULL
             FROM d_inst i JOIN lots l ON l.instrument_uid = i.instrument_uid
             WHERE i.doc_type <> 'RELEASE' AND NOT EXISTS (
                 SELECT 1 FROM d_ip ip WHERE ip.instrument_uid = i.instrument_uid
@@ -809,11 +826,12 @@ def _owner_name_variants(con: duckdb.DuckDBPyConnection) -> None:
 DEBTOR_VARIANT_INSERT_SQL = """
 INSERT INTO debtors (party_id, raw_name, party_kind, org_name_norm, instrument_uid, source_id,
                      doc_type, recorded_on, principal_amount, released, name_key, suffix_key,
-                     addr_key, town_key, zip5, county, name_variant, variant_name)
+                     addr_key, town_key, zip5, county, judgment_debtor, name_variant,
+                     variant_name)
 SELECT DISTINCT d.party_id, d.raw_name, v.party_kind, v.org_name_norm, d.instrument_uid,
        d.source_id, d.doc_type, d.recorded_on, d.principal_amount, d.released,
        name_key(v.variant), suffix_key(v.variant), d.addr_key, d.town_key, d.zip5, d.county,
-       v.kind, v.variant
+       d.judgment_debtor, v.kind, v.variant
 FROM debtors d JOIN debtor_name_variant v ON v.raw_name = d.raw_name
 WHERE d.name_variant IS NULL
   AND (v.party_kind = 'org' OR name_words(name_key(v.variant)) >= 2);
@@ -833,22 +851,27 @@ def _court_debtors(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str
     """Debtor parties of court judgments in the owners' counties or states (the judgment's
     jurisdiction is a county FIPS when the court record names one, else a state FIPS, as in
     EPA ICIS; state-level debtors can match only by address, never by org_name_county).
-    A 'satisfied' judgment event releases it."""
+    A judgment is owed by the parties it names as owing it (judgment_obligor), judgment_debtor
+    'named'; a case with several debtors can hold a judgment against each. Only for a judgment
+    whose source names none, its case's debtors owe it, judgment_debtor 'cant_tell': the
+    source does not say which of them it is against (never read as "not against them").
+    A 'satisfied' or 'vacated' judgment event releases it (a vacated judgment is owed by no one)."""
     _view(con, "c_party", lake, sources, "party")
     _view(con, "c_cp", lake, sources, "case_party")
     _view(con, "c_judg", lake, sources, "judgment")
+    _view(con, "c_obl", lake, sources, "judgment_obligor")
     _view(con, "c_event", lake, sources, "judgment_event")
     _view(con, "c_jd", lake, sources, "judgment_detail")
     _view(con, "c_holder", lake, sources, "claim_holder")
     _view(con, "c_case_raw", lake, sources, "court_case")
     con.execute("""
-        INSERT INTO debtors
-        SELECT DISTINCT p.party_id, p.raw_name, p.party_kind, p.org_name_norm,
-               j.judgment_uid, j.source_id, 'COURT_JUDGMENT', j.entered_on, j.principal,
-               EXISTS (SELECT 1 FROM c_event e WHERE e.judgment_uid = j.judgment_uid
-                       AND e.event = 'satisfied'),
-               name_key(p.raw_name), suffix_key(p.raw_name), a.addr_key, a.town_key, a.zip5,
-               j.jurisdiction
+        CREATE TEMP TABLE court_debtor AS
+        SELECT DISTINCT judgment_uid, party_id, 'named' AS judgment_debtor FROM c_obl
+        WHERE judgment_uid IN (SELECT judgment_uid FROM c_judg)
+          -- an obligor row whose party is not in the source names no one
+          AND party_id IN (SELECT party_id FROM c_party);
+        INSERT INTO court_debtor
+        SELECT DISTINCT j.judgment_uid, cp.party_id, 'cant_tell'
         FROM c_judg j
         JOIN c_cp cp ON cp.case_uid = j.case_uid
          AND (cp.role = 'debtor'
@@ -858,39 +881,46 @@ def _court_debtors(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str
                   AND j.judgment_type IN ('default', 'money', 'deficiency', 'consent')
                   AND NOT EXISTS (SELECT 1 FROM c_cp x WHERE x.case_uid = j.case_uid
                                   AND x.role IN ('debtor', 'creditor'))))
-        JOIN c_party p ON p.party_id = cp.party_id
-        LEFT JOIN addr a ON a.address_id = p.address_id
-        WHERE j.jurisdiction IN (SELECT DISTINCT left(parcel_uid, 5) FROM o_parcel)
-           OR j.jurisdiction IN (SELECT DISTINCT left(parcel_uid, 2) FROM o_parcel);
+        WHERE j.judgment_uid NOT IN (SELECT judgment_uid FROM court_debtor);
     """)
     names = sorted(set(sources) & set(DOCKET_NAME_SOURCES))
-    if not names:
-        return
-    _view(con, "c_case", lake, sources, "court_case")
-    # The same docket in a docket-name source: its defendants (full names) owe the judgment
-    # too. A district court's civil docket number (office, year, number) names one case, so
-    # court_id + case_number_norm is the join; the judgment's own parties stay as they are.
-    con.execute(f"""
+    if names:
+        _view(con, "c_case", lake, sources, "court_case")
+        # The same docket in a docket-name source: its defendants (full names) owe the
+        # judgment too. A district court's civil docket number (office, year, number) names
+        # one case, so court_id + case_number_norm is the join; the judgment's own parties
+        # stay as they are. The docket does not say which defendant the judgment is against.
+        con.execute(f"""
+            INSERT INTO court_debtor
+            SELECT DISTINCT j.judgment_uid, cp.party_id, 'cant_tell'
+            FROM c_judg j
+            JOIN c_case jc ON jc.case_uid = j.case_uid AND jc.source_id = j.source_id
+            JOIN c_case nc ON nc.court_id = jc.court_id
+             AND nc.case_number_norm = jc.case_number_norm
+             AND nc.source_id IN ({", ".join(_q(s) for s in names)})
+             AND nc.source_id <> j.source_id
+            JOIN c_cp cp ON cp.case_uid = nc.case_uid AND cp.role IN ('defendant', 'debtor')
+            WHERE j.judgment_type IN ('default', 'money', 'deficiency', 'consent');
+        """)  # noqa: S608 - source ids come from DOCKET_NAME_SOURCES, quoted
+    con.execute("""
         INSERT INTO debtors
         SELECT DISTINCT p.party_id, p.raw_name, p.party_kind, p.org_name_norm,
                j.judgment_uid, j.source_id, 'COURT_JUDGMENT', j.entered_on, j.principal,
                EXISTS (SELECT 1 FROM c_event e WHERE e.judgment_uid = j.judgment_uid
-                       AND e.event = 'satisfied'),
+                       AND e.event IN ('satisfied', 'vacated')),
                name_key(p.raw_name), suffix_key(p.raw_name), a.addr_key, a.town_key, a.zip5,
-               j.jurisdiction
+               j.jurisdiction, cd.judgment_debtor
         FROM c_judg j
-        JOIN c_case jc ON jc.case_uid = j.case_uid AND jc.source_id = j.source_id
-        JOIN c_case nc ON nc.court_id = jc.court_id
-         AND nc.case_number_norm = jc.case_number_norm
-         AND nc.source_id IN ({", ".join(_q(s) for s in names)})
-         AND nc.source_id <> j.source_id
-        JOIN c_cp cp ON cp.case_uid = nc.case_uid AND cp.role IN ('defendant', 'debtor')
-        JOIN c_party p ON p.party_id = cp.party_id
+        JOIN (SELECT judgment_uid, party_id,  -- 'named' wins where a party is both
+                     CASE WHEN bool_or(judgment_debtor = 'named') THEN 'named'
+                          ELSE 'cant_tell' END AS judgment_debtor
+              FROM court_debtor GROUP BY ALL) cd ON cd.judgment_uid = j.judgment_uid
+        JOIN c_party p ON p.party_id = cd.party_id
         LEFT JOIN addr a ON a.address_id = p.address_id
-        WHERE j.judgment_type IN ('default', 'money', 'deficiency', 'consent')
-          AND (j.jurisdiction IN (SELECT DISTINCT left(parcel_uid, 5) FROM o_parcel)
-               OR j.jurisdiction IN (SELECT DISTINCT left(parcel_uid, 2) FROM o_parcel));
-    """)  # noqa: S608 - source ids come from DOCKET_NAME_SOURCES, quoted
+        WHERE j.jurisdiction IN (SELECT DISTINCT left(parcel_uid, 5) FROM o_parcel)
+           OR j.jurisdiction IN (SELECT DISTINCT left(parcel_uid, 2) FROM o_parcel);
+        DROP TABLE court_debtor;
+    """)
 
 
 def _writ_debtors(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]) -> None:
@@ -905,9 +935,9 @@ def _writ_debtors(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]
         SELECT DISTINCT p.party_id, p.raw_name, p.party_kind, p.org_name_norm,
                'writ:' || e.case_uid, e.source_id, 'COURT_JUDGMENT', e.first_on, NULL, false,
                name_key(p.raw_name), suffix_key(p.raw_name), a.addr_key, a.town_key, a.zip5,
-               e.jurisdiction
-        FROM (SELECT case_uid, any_value(source_id) AS source_id,
-                     any_value(jurisdiction) AS jurisdiction, min(entry_date) AS first_on
+               e.jurisdiction, NULL
+        FROM (SELECT case_uid, min(source_id) AS source_id,
+                     min(jurisdiction) AS jurisdiction, min(entry_date) AS first_on
               FROM w_entry GROUP BY case_uid) e
         JOIN w_cp cp ON cp.case_uid = e.case_uid AND cp.role IN ('defendant', 'debtor')
         JOIN w_party p ON p.party_id = cp.party_id
@@ -1059,19 +1089,24 @@ SELECT DISTINCT s.party_id, so.person_id
 FROM subject_of so JOIN subjects s USING (subject);
 CREATE TEMP TABLE people AS
 WITH j AS (
-    SELECT so.person_id, d.instrument_uid, any_value(d.source_id) AS source_id,
-           any_value(d.doc_type) AS doc_type, bool_or(d.released) AS released,
-           any_value(d.principal_amount) AS amount,
-           any_value(coalesce(s.name, d.raw_name)) AS raw_name
+    SELECT so.person_id, d.instrument_uid, min(d.source_id) AS source_id,
+           min(d.doc_type) AS doc_type, bool_or(d.released) AS released,
+           min(d.principal_amount) AS amount,
+           min(coalesce(s.name, d.raw_name)) AS raw_name
     FROM debtors d JOIN subjects s ON s.party_id = d.party_id
     JOIN subject_of so ON so.subject = s.subject
     GROUP BY so.person_id, d.instrument_uid
+), named AS (  -- the name on most of the person's debts; a tie: the first in letter order
+    SELECT person_id, arg_min(raw_name, (-n, raw_name)) AS name
+    FROM (SELECT person_id, raw_name, count(*) AS n FROM j WHERE raw_name IS NOT NULL
+          GROUP BY ALL)
+    GROUP BY person_id
 ), lots AS (
     SELECT DISTINCT so.person_id, m.parcel_uid
     FROM match_subject m JOIN subject_of so ON so.subject = m.subject
     WHERE m.decision = 'auto'
 )
-SELECT j.person_id, mode(j.raw_name) AS name,
+SELECT j.person_id, min(nm.name) AS name,
        count(*) FILTER (WHERE j.doc_type <> 'LIS_PENDENS') AS judgments_and_liens,
        count(*) FILTER (WHERE j.doc_type <> 'LIS_PENDENS' AND NOT j.released) AS open_count,
        sum(CASE WHEN NOT j.released AND j.doc_type <> 'LIS_PENDENS' THEN j.amount END)
@@ -1092,7 +1127,8 @@ SELECT j.person_id, mode(j.raw_name) AS name,
        (SELECT count(*) FROM lots l WHERE l.person_id = j.person_id) AS parcels,
        (SELECT sum(v.value) FROM lots l JOIN parcel_value v ON v.parcel_uid = l.parcel_uid
         WHERE l.person_id = j.person_id) AS parcel_value
-FROM j LEFT JOIN debt_kind k ON k.source_id = j.source_id
+FROM j LEFT JOIN named nm ON nm.person_id = j.person_id
+LEFT JOIN debt_kind k ON k.source_id = j.source_id
 LEFT JOIN debt_form f ON f.source_id = j.source_id GROUP BY j.person_id;
 """
 # One row per debt of the run (lis pendens excepted, as in the people totals): what it is, its
@@ -1107,7 +1143,7 @@ SELECT d.instrument_uid AS claim_uid,
        any_value(f.legal_form) AS legal_form,
        coalesce(any_value(f.legal_form), '') NOT IN ({signal_forms}) AS is_claim,
        min(d.recorded_on) AS claim_on, any_value(d.principal_amount) AS amount,
-       bool_or(d.released) AS released,
+       bool_or(d.released) AS released, NULL::VARCHAR AS payoffs,  -- equity.matching.payoffs
        list(DISTINCT d.party_id ORDER BY d.party_id)
            FILTER (WHERE NOT starts_with(d.party_id, 'owner-of:')) AS debtor_party_ids,
        list(DISTINCT po.person_id ORDER BY po.person_id)
@@ -1123,7 +1159,9 @@ SELECT d.instrument_uid AS claim_uid,
        list(DISTINCT coalesce(d.party_kind, 'unknown') ORDER BY coalesce(d.party_kind, 'unknown'))
            FILTER (WHERE NOT starts_with(d.party_id, 'owner-of:')) AS debtor_party_kinds,
        any_value(cc.creditor_has_org) AS creditor_has_org,
-       any_value(ca.attorney_names) AS attorney_names
+       any_value(ca.attorney_names) AS attorney_names,
+       CASE WHEN bool_or(d.judgment_debtor = 'cant_tell') THEN 'cant_tell'
+            WHEN bool_or(d.judgment_debtor = 'named') THEN 'named' END AS judgment_debtor
 FROM debtors d LEFT JOIN debt_kind k ON k.source_id = d.source_id
 LEFT JOIN claim_detail jd ON jd.claim_uid = d.instrument_uid
 LEFT JOIN claim_case cs ON cs.claim_uid = d.instrument_uid
@@ -1395,22 +1433,29 @@ NAME_CHANGE_SQL = _near_name_sql(
                           name_only(o_name, d_name)[1]) > 1
   AND NOT (name_only(d_name, o_name)[1] IN (SELECT name FROM first_names)
            AND name_only(o_name, d_name)[1] IN (SELECT name FROM first_names))
-  -- the shared words hold the first name
+  -- the shared words hold the first name, not only a surname (JACKSON) that is one too
   AND EXISTS (SELECT 1 FROM unnest(string_split(d_name, ' ')) t(w)
               WHERE list_contains(string_split(o_name, ' '), t.w)
-                AND t.w IN (SELECT name FROM first_names))
+                AND t.w IN (SELECT name FROM first_names WHERE NOT mostly_surname))
   AND nick_key(d_name) <> nick_key(o_name)
 """,
 )
 
 
 def first_names(con: duckdb.DuckDBPyConnection) -> None:
-    """first_names(name): every first name in the 1990 Census lists (data/first_names_1990.txt)."""
-    path = Path(__file__).parent / "data" / "first_names_1990.txt"
+    """first_names(name, mostly_surname): every first name in the 1990 Census lists
+    (data/first_names_1990.txt), and whether it is more often a surname, like JACKSON
+    (data/surnames_1990.txt)."""
+    data = Path(__file__).parent / "data"
     con.execute(
-        "CREATE OR REPLACE TEMP TABLE first_names AS SELECT DISTINCT name FROM read_csv(?, "
-        "header=false, comment='#', columns={'name': 'VARCHAR'})",
-        [str(path)],
+        """
+        CREATE OR REPLACE TEMP TABLE first_names AS
+        SELECT DISTINCT name, name IN (
+            SELECT name FROM read_csv(?, header=false, comment='#',
+                                      columns={'name': 'VARCHAR'})) AS mostly_surname
+        FROM read_csv(?, header=false, comment='#', columns={'name': 'VARCHAR'})
+        """,
+        [str(data / "surnames_1990.txt"), str(data / "first_names_1990.txt")],
     )
     # name_only(a, b): the words of name key a that are not in b. name_typo(a, b): the same
     # number of words, exactly one differing word on each side, those two words at least 3
@@ -1643,9 +1688,10 @@ WHERE NOT suffix_conflict(d.suffix_key, o.suffix_key);
 # there, which ranks the lead above a plain address match. No name is compared: there is none.
 NAMELESS_SQL = """
 CREATE TEMP TABLE nameless_lots AS
-WITH occ AS (
-    SELECT parcel_uid, arg_max(homestead, tax_year) AS homestead FROM o_assess
-    WHERE homestead IS NOT NULL GROUP BY parcel_uid
+WITH occ AS (  -- two answers for the latest year: owner-occupied (a flag, never a cut)
+    SELECT parcel_uid, homestead FROM o_assess WHERE homestead IS NOT NULL
+    QUALIFY row_number() OVER (PARTITION BY parcel_uid
+                               ORDER BY tax_year DESC NULLS LAST, homestead DESC) = 1
 )
 SELECT DISTINCT pc.parcel_uid, a.addr_key, coalesce(occ.homestead, false) AS owner_occupied
 FROM o_parcel pc JOIN addr a ON a.address_id = pc.situs_address_id
@@ -1683,6 +1729,33 @@ FROM hits WHERE addr_key IN (SELECT addr_key FROM one);
 # bills for more owner names than this is an office (a property manager, a law firm, a bank's
 # escrow desk), not someone's home. TODO(Brandon): confirm 10.
 MAIL_SHARED_MAX = 10
+# An address that more different person debtors than this give is a mail drop, a registered
+# agent, a virtual office or a shelter: sharing it links nobody. For a suite, the whole
+# building is counted (each box or desk has its own number). TODO(Brandon): confirm 5.
+DEBTORS_SHARED_MAX = 5
+# Words that show a "person" debtor is a business or no one in particular.
+_TRADE_WORDS = (
+    "UNKNOWN TENANT TENANTS OCCUPANT OCCUPANTS HEIRS DBA SHOP STORE MARKET RESTAURANT CAFE "
+    "PIZZA GRILL SALON SPA CLEANERS CLEANING CONSTRUCTION CONTRACTING CONTRACTORS PAINTING "
+    "ROOFING PLUMBING ELECTRIC ELECTRICAL ELECTRONIC LANDSCAPING TRUCKING TRANSPORT LOGISTICS "
+    "MOTORS AUTO AUTOMOTIVE REPAIR DESIGN DESIGNS STUDIO SOLUTIONS SYSTEMS TECHNOLOGIES "
+    "CONSULTING CONSULTANTS ASSOCIATES INDUSTRIES INTERNATIONAL DISTRIBUTION SUPPLY WHOLESALE "
+    "IMPORTS PRODUCTS MANAGEMENT MARKETING MEDIA ENGINEERING INSURANCE CLINIC MEDICAL DENTAL "
+    "CENTER COMMUNICATIONS CATERING FITNESS SCHOOL ACADEMY INC LLC CORP LTD LLP PLLC SHOPS "
+    "SANDWICH DELI GROCERY LIQUOR BAKERY LOUNGE CLUB LODGE MOTEL HOTEL GYM WELLNESS "
+    "SPECIALISTS INSTITUTE AGENCY MECHANICAL HEATING COOLING ENVIRONMENTAL EQUIPMENT "
+    "PACKAGING CREATIONS BRANDS TRAVEL REALTORS HOSPITAL PHARMACY LC PROPERTY "
+)
+NOT_A_PERSON = sorted((BUSINESS_WORDS - {"CHURCH"}) | set(_TRADE_WORDS.split()))
+# Owners whose tax bills reach many people's addresses without being anyone's company.
+PUBLIC_OWNER = (
+    r"\b(CITY|TOWN|VILLAGE|COUNTY|STATE|PARISH|BOROUGH) OF\b|\b(HOUSING|PORT|TRANSIT) AUTHORITY\b"
+    r"|\bSCHOOL DISTRICT\b|\bUNITED STATES\b|\bDEP(ARTMEN)?T OF\b"
+)
+# A trust or life estate that is no company (REAL ESTATE LLC is one).
+TRUST_OWNER = r"\b(TRUST|TRUSTEES?|TTEES?|TRS?|LIFE ESTATE)\b"
+COMPANY_FORM = r"\b(LLC|L L C|INC|CORP|CO|LTD|LP|LLP|COMPANY|CORPORATION)\b"
+_NOT_PEOPLE = ", ".join(f"'{w}'" for w in NOT_A_PERSON)
 ORG_MAILING_SQL = f"""
 CREATE TEMP TABLE org_mail AS
 WITH busy AS (
@@ -1701,21 +1774,46 @@ WITH busy AS (
     SELECT DISTINCT org_name_norm, situs_key FROM owners
     WHERE party_kind = 'org' AND situs_key IS NOT NULL
 )
-SELECT DISTINCT o.party_id, o.parcel_uid, o.mail_key FROM owners o
+SELECT DISTINCT o.party_id, o.parcel_uid, o.mail_key, o.name_key,
+       regexp_matches(upper(o.raw_name), '{TRUST_OWNER}')
+           AND NOT regexp_matches(upper(o.raw_name), '{COMPANY_FORM}') AS is_trust
+FROM owners o
 WHERE o.party_kind = 'org' AND coalesce(o.org_name_norm, '') <> '' AND o.mail_key IS NOT NULL
+  AND NOT regexp_matches(upper(o.raw_name), '{PUBLIC_OWNER}')
   AND o.mail_key NOT IN (SELECT mail_key FROM busy)
   AND NOT EXISTS (SELECT 1 FROM own_lot l
                   WHERE l.org_name_norm = o.org_name_norm AND l.situs_key = o.mail_key);
 INSERT INTO candidates
-WITH dp AS MATERIALIZED (  -- addresses first, never every debtor with every owner
-    SELECT d.party_id, d.instrument_uid, d.addr_key, aa.k2 AS place
-    FROM debtors d JOIN addr_alias aa ON aa.k = d.addr_key
-    WHERE d.party_kind <> 'org' AND name_words(d.name_key) >= 2
+WITH people AS MATERIALIZED (
+    SELECT party_id, instrument_uid, addr_key, name_key FROM debtors
+    WHERE party_kind <> 'org' AND name_words(name_key) >= 2 AND addr_key IS NOT NULL
+), crowded AS (
+    SELECT addr_key FROM people GROUP BY addr_key
+    HAVING count(DISTINCT name_key) > {DEBTORS_SHARED_MAX}
+    UNION
+    SELECT b.addr_key FROM addr_base b
+    WHERE (b.addr_key = b.base_key OR regexp_matches(b.addr_key, ' (STE|SUITE|PMB) '))
+      AND b.base_key IN (
+        SELECT b2.base_key FROM people p JOIN addr_base b2 ON b2.addr_key = p.addr_key
+        WHERE b2.addr_key = b2.base_key OR regexp_matches(b2.addr_key, ' (STE|SUITE|PMB) ')
+        GROUP BY b2.base_key HAVING count(DISTINCT p.name_key) > {DEBTORS_SHARED_MAX})
+), dp AS MATERIALIZED (  -- addresses first, never every debtor with every owner
+    SELECT d.party_id, d.instrument_uid, d.addr_key, aa.k2 AS place,
+           list_has_any(string_split(d.name_key, ' '), [{_NOT_PEOPLE}]) AS is_business,
+           list_filter(string_split(d.name_key, ' '),
+                       lambda w: length(w) >= 3 AND w NOT IN ({_NOT_PEOPLE})) AS own_words
+    FROM people d JOIN addr_alias aa ON aa.k = d.addr_key
+    WHERE d.addr_key NOT IN (SELECT addr_key FROM crowded)
 )
 SELECT DISTINCT d.party_id, d.instrument_uid, m.party_id, m.parcel_uid,
        'person_at_org_owner_mailing', d.addr_key
-FROM dp d JOIN org_mail m ON m.mail_key = d.place;
-"""  # noqa: S608 - the cap is a constant
+FROM dp d JOIN org_mail m ON m.mail_key = d.place
+-- One side's unit unknown (another tenant of the building?), a trust (someone else's in the
+-- household?) or a business as debtor (a tenant?): only when the owner's name holds one of the
+-- debtor's own words ("CLARK'S DELI" and CLARK DELI LLC).
+WHERE (d.place = d.addr_key AND NOT m.is_trust AND NOT d.is_business)
+   OR list_has_any(string_split(m.name_key, ' '), d.own_words);
+"""  # noqa: S608 - the caps, words and patterns are constants
 
 
 # Evidence adds up: review rules fall into independent kinds of evidence. Rules of one kind
@@ -1788,16 +1886,49 @@ def match(
     decisions = " ".join(f"WHEN '{r}' THEN '{d}'" for r, d, _ in RULES)
     evidence = " ".join(f"WHEN '{r}' THEN '{k}'" for k, rules in EVIDENCE_KIND.items()
                         for r in rules)  # fmt: skip
+    variant_rank = "CASE WHEN name_variant IN ('trust', 'estate') THEN 1 ELSE 0 END"
     timed(
         "decide",
         f"""
+        -- One rule can link a pair through two names (the owners' whole name and a trust's
+        -- settlor, a debtor's own name and its alias): a trust's or an estate's name, which
+        -- reaches review only, loses (the owner's side counts first); otherwise the first key
+        -- in name order wins, so the pick never depends on the order rows arrive in.
+        CREATE TEMP TABLE tie_pref AS
+        WITH t AS (
+            SELECT DISTINCT debtor_party_id, instrument_uid, owner_party_id, parcel_uid, key
+            FROM (SELECT *, min(key) OVER w <> max(key) OVER w AS tied FROM candidates
+                  WINDOW w AS (PARTITION BY debtor_party_id, instrument_uid, owner_party_id,
+                               parcel_uid, rule_id))
+            WHERE tied
+        ), o AS (
+            SELECT party_id, parcel_uid, name_key AS key, min({variant_rank}) AS r
+            FROM owners GROUP BY ALL
+        ), d AS (
+            SELECT party_id, instrument_uid, k AS key, min({variant_rank}) AS r
+            FROM (SELECT party_id, instrument_uid, name_key AS k, name_variant FROM debtors
+                  UNION ALL
+                  SELECT party_id, instrument_uid, org_name_norm, name_variant FROM debtors
+                  WHERE org_name_norm IS NOT NULL)
+            GROUP BY ALL
+        )
+        SELECT t.*, 4 * coalesce(o.r, 0) + coalesce(d.r, 0) AS pref
+        FROM t
+        LEFT JOIN o ON o.party_id = t.owner_party_id AND o.parcel_uid = t.parcel_uid
+         AND o.key = t.key
+        LEFT JOIN d ON d.party_id = t.debtor_party_id AND d.instrument_uid = t.instrument_uid
+         AND d.key = t.key;
         CREATE TEMP TABLE matches AS
-        SELECT debtor_party_id, instrument_uid, owner_party_id, parcel_uid, rule_id,
-               CASE rule_id {decisions} END AS decision, key
-        FROM candidates
+        SELECT c.debtor_party_id, c.instrument_uid, c.owner_party_id, c.parcel_uid, c.rule_id,
+               CASE c.rule_id {decisions} END AS decision, c.key
+        FROM candidates c
+        LEFT JOIN tie_pref p ON p.debtor_party_id = c.debtor_party_id
+         AND p.instrument_uid = c.instrument_uid AND p.owner_party_id = c.owner_party_id
+         AND p.parcel_uid = c.parcel_uid AND p.key = c.key
         QUALIFY row_number() OVER (
-            PARTITION BY debtor_party_id, instrument_uid, owner_party_id, parcel_uid
-            ORDER BY CASE rule_id {ranks} END) = 1;
+            PARTITION BY c.debtor_party_id, c.instrument_uid, c.owner_party_id, c.parcel_uid
+            ORDER BY CASE c.rule_id {ranks} END, coalesce(p.pref, 0), c.key NULLS LAST) = 1;
+        DROP TABLE tie_pref;
         ALTER TABLE matches ADD COLUMN owner_basis VARCHAR;
         ALTER TABLE matches ADD COLUMN owner_seen_on DATE;
         UPDATE matches SET owner_basis = o.owner_basis, owner_seen_on = o.owner_seen_on
@@ -1846,6 +1977,13 @@ def match(
           AND v.k = matches.key;
         UPDATE matches SET decision = 'review'
         WHERE decision = 'auto' AND debtor_name_variant IN ('trust', 'estate');
+        -- A court judgment's debtor: 'named' by the judgment, or 'cant_tell' (a debtor of its
+        -- case; the source does not say whom it is against). NULL for other debts.
+        ALTER TABLE matches ADD COLUMN judgment_debtor VARCHAR;
+        UPDATE matches SET judgment_debtor = d.judgment_debtor
+        FROM (SELECT party_id, instrument_uid, min(judgment_debtor) AS judgment_debtor
+              FROM debtors WHERE judgment_debtor IS NOT NULL GROUP BY ALL) d
+        WHERE d.party_id = matches.debtor_party_id AND d.instrument_uid = matches.instrument_uid;
         -- Two or more independent kinds of review evidence for one pair: one stronger link.
         ALTER TABLE matches ADD COLUMN corroborated_by VARCHAR[];
         UPDATE matches SET corroborated_by = c.kinds, decision = 'auto'
@@ -1859,9 +1997,20 @@ def match(
           AND c.parcel_uid = matches.parcel_uid AND matches.decision = 'review'
           AND coalesce(matches.owner_name_variant, '') NOT IN ('trust', 'estate')
           AND coalesce(matches.debtor_name_variant, '') NOT IN ('trust', 'estate');
+        -- Last, so no evidence lifts them: debts of a list that never says which were paid.
+        UPDATE matches SET decision = 'review', corroborated_by = NULL
+        WHERE debtor_party_id IN ({review_only_debtors()});
+        -- The latest year that gives a value; in that year an appraisal before an assessment
+        -- (an assessment can be a fraction of value), a value above 0 before a 0 (a row of
+        -- land value only), then the lower of two (never overstated).
         CREATE TEMP TABLE parcel_value AS
-        SELECT parcel_uid, arg_max(coalesce(appraised_total, assessed_value), tax_year) AS value
-        FROM o_assess GROUP BY parcel_uid;
+        SELECT parcel_uid, coalesce(appraised_total, assessed_value) AS value
+        FROM o_assess
+        WHERE coalesce(appraised_total, assessed_value) IS NOT NULL
+        QUALIFY row_number() OVER (PARTITION BY parcel_uid ORDER BY tax_year DESC NULLS LAST,
+                                   appraised_total IS NULL,
+                                   coalesce(appraised_total, assessed_value) <= 0,
+                                   coalesce(appraised_total, assessed_value)) = 1;
         CREATE TEMP TABLE value_estimates AS
         WITH lots AS (
             SELECT DISTINCT parcel_uid FROM matches
@@ -1889,7 +2038,7 @@ def match(
         WINDOW w AS (PARTITION BY parcel_uid);
         CREATE TEMP TABLE debtor_summary AS
         WITH liens AS (
-            SELECT party_id, any_value(raw_name) AS debtor_name,
+            SELECT party_id, min(raw_name) AS debtor_name,
                    count(*) FILTER (WHERE doc_type <> 'LIS_PENDENS') AS liens,
                    -- A foreclosure filing claims mortgage debt, not a lien to buy, and its
                    -- outcome is not published: counted, never added to open_amount.
@@ -2070,6 +2219,7 @@ def run(
         graph,
         holders,
         lien_status,
+        payoffs,
         review,
         transfers,
     )
@@ -2078,6 +2228,9 @@ def run(
                   writ_sources, debtor_doc_types, record_owner_sources,
                   out_of_state, link_sources)  # fmt: skip
     match(con, street_town, parcel_on_lien, bool(court_sources))
+    with step(con, "payoffs"):
+        payoffs.label(con, lake, sorted({*debtor_sources, *(court_sources or []),
+                                         *(writ_sources or [])}))  # fmt: skip
     out.mkdir(parents=True, exist_ok=True)
     spooled = tempfile.TemporaryDirectory(dir=out, prefix=".spool-")
     folder = Path(spooled.name)
@@ -2167,6 +2320,7 @@ def run(
             con.execute(f"COPY {table} TO '{path.as_posix()}' "
                         "(FORMAT PARQUET, COMPRESSION ZSTD)")  # fmt: skip
     result = summary(con)
+    result["payoffs_not_checked"] = payoffs.summary(con)
     result["review"] = review.summary(con)
     result["decisions"] = decisions.append_log(con, out)
     if registry_sources:
@@ -2335,8 +2489,29 @@ DOCKET_NAME_SOURCES = ["us.courtlistener.dockets"]
 FEDERAL_COURTS = ["us.fjc.idb.civil_judgments", "us.fjc.idb.direct.civil_judgments",
                   "us.epa.echo.judicial_cases", *DOCKET_NAME_SOURCES]  # fmt: skip
 # National debt lists every run reads as debtors (they link only where a debtor matches one
-# of the run's owners): SBA 7(a)/504 and PPP loans charged off.
-FEDERAL_DEBTS = ["us.sba.chargeoffs", "us.sba.ppp_chargeoffs"]
+# of the run's owners): SBA 7(a)/504 and PPP loans charged off, mine safety penalties past due
+# (unpaid by definition, with the mine's county) and EPA penalty and cost recovery orders (the
+# list does not say which were paid).
+FEDERAL_DEBTS = [
+    "us.sba.chargeoffs",
+    "us.sba.ppp_chargeoffs",
+    "us.dol.msha_assessed_penalties",
+    "us.epa.echo.administrative_orders",
+]
+# Debt lists that never say which debts were paid: their matches stay 'review' whatever the
+# evidence, directly or through a company. EPA's penalty orders go back to 1978 (owner's ruling,
+# 2026-12-29: in review until we know which were paid).
+REVIEW_ONLY_DEBTS = ["us.epa.echo.administrative_orders"]
+
+
+def review_only_debtors() -> str:
+    """SQL: the debtor parties of the lists in REVIEW_ONLY_DEBTS."""
+    return (
+        "SELECT party_id FROM debtors WHERE source_id IN "  # noqa: S608 - fixed source ids
+        f"({', '.join(_q(s) for s in REVIEW_ONLY_DEBTS)})"
+    )
+
+
 STATES: dict[str, dict[str, Any]] = {
     "NY": {
         "debtors": ["ny.nyc.acris.personal", "ny.nyc.evictions", "ny.nyc.hpd_hwo_charges",
@@ -3084,8 +3259,10 @@ STATES: dict[str, dict[str, Any]] = {
                       "ky.fayette.parcels", "ky.laurel.parcels", "ky.mccracken.parcels",
                       "ky.nelson.parcels", "ky.shelby.parcels", "ky.simpson.parcels",
                       "ky.warren.parcels"]},
+    # The adjudicated list names each parcel by its assessment number: 4,495 of its 4,496
+    # parcels are on the roll (measured 2026-12-28).
     "LA-EBR": {"debtors": ["la.ebr.adjudicated_parcels"], "courts": FEDERAL_COURTS,
-               "owners": ["la.eastbatonrouge.parcels"],
+               "owners": ["la.eastbatonrouge.parcels"], "parcel_on_lien": True,
                "deeds": ["la.eastbatonrouge.last_transfer"]},
     "LA-LAFAYETTE": {"debtors": [], "courts": FEDERAL_COURTS, "owners": ["la.lafayette.parcels"]},
     "LA-COUNTIES": {"debtors": ["la.shreveport.adjudicated_property",
@@ -3677,8 +3854,10 @@ STATES: dict[str, dict[str, Any]] = {
                    "courts": FEDERAL_COURTS},
     "MS-LAUDERDALE": {"debtors": ["ms.lauderdale.delinquent_garbage_fees"],
                       "owners": ["ms.statewide.parcels"], "courts": FEDERAL_COURTS},
+    # Its recorder indexes (config/match_sources: Lubbock, Tom Green) name the parcel by its
+    # roll id: 5,254 more debts confirmed with parcel_on_lien, none lost (2026-12-28 trial).
     "TX-REAL": {"debtors": ["tx.real.delinquent_taxes"], "owners": ["tx.statewide.parcels"],
-                "courts": FEDERAL_COURTS},
+                "courts": FEDERAL_COURTS, "parcel_on_lien": True},
     "TX-SABINE": {"debtors": ["tx.sabine.delinquent_taxes"],
                   "owners": ["tx.statewide.parcels"], "parcel_on_lien": True,
                   "courts": FEDERAL_COURTS},
@@ -3812,11 +3991,59 @@ STATES["OH-COUNTIES"]["debtors"] += [
 ]
 
 
+MATCH_SOURCES = CONFIG_DIR / "match_sources"
+
+
+def add_match_sources(states: dict[str, dict[str, Any]], folder: Path = MATCH_SOURCES) -> None:
+    """Add the debtor, court and owner sources of config/match_sources/ to `states`, one file per
+    run (the format is in that folder's README). A mistake in a file raises ValueError."""
+    for key in ("debtors", "courts", "owners"):
+        for path in sorted((folder / key).glob("*.y*ml")):
+            where, run_name = f"{key}/{path.name}", path.stem
+            if run_name not in states:
+                raise ValueError(f"{where}: {run_name} is not a run in STATES")
+            spec = states[run_name]
+            data = yaml.safe_load(path.read_text())
+            if not isinstance(data, dict) or set(data) != {"sources"} or not data["sources"]:
+                raise ValueError(f"{where}: wants one key, sources, that is not empty")
+            sources = data["sources"]
+            right_kind = isinstance(sources, dict if key == "debtors" else list)
+            if not right_kind:
+                raise ValueError(f"{where}: sources is not the kind of list the README shows")
+            names = list(sources)
+            twice = sorted({n for n in names if names.count(n) > 1 or n in (spec.get(key) or [])})
+            if twice:
+                raise ValueError(f"{where}: already read by {run_name}: {', '.join(twice)}")
+            spec[key] = [*(spec.get(key) or []), *names]
+            if key != "debtors":
+                continue
+            limits = spec.get("debtor_doc_types") or {}
+            if not isinstance(limits, dict):
+                raise ValueError(f"{where}: {run_name} limits all its sources to one list")
+            limits = dict(limits)
+            for name, types in sources.items():
+                if types == "all":
+                    continue
+                if not isinstance(types, list) or not types:
+                    raise ValueError(f"{where}: {name} wants a list of doc types, or all")
+                limits[name] = types
+            if limits:
+                spec["debtor_doc_types"] = limits
+            # Read for nothing but their debts, so the run gets them cut down to those.
+            spec["debts_only"] = [n for n, types in sources.items() if types != "all"]
+
+
+add_match_sources(STATES)
+
+
 # Every lake table a state's match reads (for pulling just these onto a fresh machine).
 TABLES_READ = ("address", "party", "instrument", "instrument_party", "instrument_ref",
                "instrument_parcel", "owner_snapshot", "parcel", "parcel_assessment",
                "parcel_link", "business", "business_role", "judgment", "judgment_event",
-               "case_party", "court_case", "docket_entry", "party_identifier")  # fmt: skip
+               "case_party", "court_case", "docket_entry", "party_identifier",
+               "judgment_detail", "claim_holder", "judgment_lien_filing", "clock_event",
+               "title_vesting", "record_coverage", "instrument_case",
+               "judgment_obligor")  # fmt: skip
 
 
 # Lists that name the people behind businesses nationwide (carrier officers, NPI authorized
@@ -3827,13 +4054,19 @@ TABLES_READ = ("address", "party", "instrument", "instrument_party", "instrument
 # boards, as extra registries filtered to the run's state; they are optional: a run never
 # fails for want of them (missing_sources leaves them out), and --list-sources names them
 # under "optional_sources" so a loader can pull them.
-NATIONAL_REGISTRIES = ["us.cms.nppes", "us.dol.msha_mines", "us.fcc.uls_amateur",
+#
+# us.irs.ptin_holders is searched but not read here: its trade names are mostly the firm that
+# employs the preparer, so it says where a person works, not what they own.
+NATIONAL_REGISTRIES = ["us.cms.nppes", "us.dol.form5500", "us.dol.msha_mines",
+                       "us.epa.frs.owners_operators", "us.fcc.uls_amateur",
                        "us.fcc.uls_gmrs", "us.fcc.uls_land_mobile_broadcast",
                        "us.fcc.uls_land_mobile_commercial", "us.fcc.uls_land_mobile_private",
                        "us.fmcsa.carrier_census", "us.irs.990_officers", "us.sec.form_d",
                        "us.sec.iapd_advisers", "us.sec.insiders",
                        "us.senate.lda_registrants", "us.uspto.patent_assignments",
                        "us.uspto.trademark_assignments", "us.uspto.trademark_owners"]  # fmt: skip
+# Single-state lists of the people behind businesses that are not license configs.
+STATE_REGISTRIES = {"TX": ["tx.rrc.p5_organizations"]}
 
 
 def run_state(state: str) -> str:
@@ -3847,7 +4080,7 @@ def optional_registries(state: str) -> list[str]:
 
     prefix = run_state(state).lower() + "."
     boards = {a.source_id for a in all_license_adapters() if a.source_id.startswith(prefix)}
-    return sorted(set(NATIONAL_REGISTRIES) | boards)
+    return sorted({*NATIONAL_REGISTRIES, *STATE_REGISTRIES.get(run_state(state), []), *boards})
 
 
 def bankruptcy_sources(state: str) -> list[str]:
@@ -3858,21 +4091,29 @@ def bankruptcy_sources(state: str) -> list[str]:
 
 
 def state_sources(state: str) -> list[str]:
-    """Every source a state's match reads: debtors, owners, mortgages, links, registries."""
+    """Every source a state's match reads: debtors, courts, owners, mortgages, links, registries."""
     spec = STATES[state]
-    keys = ("debtors", "owners", "mortgages", "links", "registries", "deeds", "record_owners")
+    keys = ("debtors", "courts", "writs", "owners", "mortgages", "links", "registries", "deeds",
+            "record_owners")  # fmt: skip
     return sorted({s for k in keys for s in spec.get(k) or []} | set(bankruptcy_sources(state))
                   | set(FEDERAL_DEBTS))  # fmt: skip
+
+
+def debts_only(state: str) -> dict[str, list[str]]:
+    """The run's sources to cut down to their debts first ({source: doc types}): those of
+    config/match_sources/debtors that the run does not also read for deeds or mortgages."""
+    spec = STATES[state]
+    others = {s for k in ("deeds", "mortgages", "record_owners", "owners", "links", "courts")
+              for s in spec.get(k) or []}  # fmt: skip
+    return {s: spec["debtor_doc_types"][s] for s in spec.get("debts_only") or []
+            if s not in others}  # fmt: skip
 
 
 def missing_sources(state: str, lake: Path = LAKE) -> list[str]:
     """The sources a state's run reads that have no Parquet in the lake, or whose build has not
     finished (Parquet but no _counts.json, as a killed build leaves it). A run reads a missing
     source as empty or partial, so its counts drop without an error; the summary names them."""
-    spec = STATES[state]
-    wanted = sorted(set(state_sources(state)) | set(spec.get("courts") or [])
-                    | set(spec.get("writs") or []))  # fmt: skip
-    return [s for s in wanted if not any((lake / s).glob("*/*.parquet"))
+    return [s for s in state_sources(state) if not any((lake / s).glob("*/*.parquet"))
             or not (lake / s / "_counts.json").exists()]  # fmt: skip
 
 
@@ -3911,19 +4152,22 @@ def main(argv: list[str] | None = None) -> int:
         if args.require_all:
             return 2
     spec = STATES[args.state]
-    result = run(args.lake, args.out / args.state.lower(), [*spec["debtors"], *FEDERAL_DEBTS],
-                 spec["owners"],
-                 spec.get("mortgages"), spec.get("links"),
-                 bool(spec.get("street_town")), bool(spec.get("parcel_on_lien")),
-                 spec.get("courts"), spec.get("writs"),
-                 [*(spec.get("registries") or []), *optional_registries(args.state)],
-                 spec.get("debtor_doc_types"), bankruptcy_sources(args.state),
-                 spec.get("deeds"),
-                 [*(spec.get("deeds") or []), *(spec.get("record_owners") or []),
-                  *(spec.get("mortgages") or [])],
-                 state_fips(run_state(args.state)),
-                 (args.out / "_national" / "out_of_state_owners.parquet",
-                  run_state(args.state)))  # fmt: skip
+    from equity.matching.debts_only import trimmed_lake
+
+    with trimmed_lake(args.lake, debts_only(args.state), args.out / args.state.lower()) as lake:
+        result = run(lake, args.out / args.state.lower(), [*spec["debtors"], *FEDERAL_DEBTS],
+                     spec["owners"],
+                     spec.get("mortgages"), spec.get("links"),
+                     bool(spec.get("street_town")), bool(spec.get("parcel_on_lien")),
+                     spec.get("courts"), spec.get("writs"),
+                     [*(spec.get("registries") or []), *optional_registries(args.state)],
+                     spec.get("debtor_doc_types"), bankruptcy_sources(args.state),
+                     spec.get("deeds"),
+                     [*(spec.get("deeds") or []), *(spec.get("record_owners") or []),
+                      *(spec.get("mortgages") or [])],
+                     state_fips(run_state(args.state)),
+                     (args.out / "_national" / "out_of_state_owners.parquet",
+                      run_state(args.state)))  # fmt: skip
     result["missing_sources"] = missing
     summary = args.out / args.state.lower() / "summary.json"
     summary.write_text(json.dumps(result, indent=2, default=str))

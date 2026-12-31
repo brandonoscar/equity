@@ -868,26 +868,26 @@ def test_owner_name_parts_in_separate_fields_are_joined(tmp_path: Path) -> None:
 def test_line_city_zip_situs_form_splits_after_the_street_suffix(tmp_path: Path) -> None:
     from equity.adapters.state_parcels import parse_line_city_zip
 
-    assert parse_line_city_zip("70 ANGELA RD PEEBLES 45660") == ("70 ANGELA RD", "PEEBLES", "45660")
+    assert parse_line_city_zip("100 TEST RD PEEBLES 45660") == ("100 TEST RD", "PEEBLES", "45660")
     assert parse_line_city_zip("123 MAIN ST ST MARYS 45885") == ("123 MAIN ST", "ST MARYS", "45885")
     assert parse_line_city_zip("9 ST CLAIR AVE CLEVELAND 44114")[:2] == ("9 ST CLAIR AVE",
                                                                         "CLEVELAND")  # fmt: skip
     assert parse_line_city_zip("55 OAK ST APT 2 DAYTON 45402")[0] == "55 OAK ST APT 2"
-    assert parse_line_city_zip("1314 MAHOGANY RD") == ("1314 MAHOGANY RD", None, None)
+    assert parse_line_city_zip("102 TEST RD") == ("102 TEST RD", None, None)
     assert parse_line_city_zip("8 PARK CENTER 43000") == ("8 PARK CENTER", None, "43000")
     fields = {"parcel_id": "PID", "situs_full": "SF"}
     with_form = adapter_for(load_config(_cfg(tmp_path, fields=fields, situs_form="line_city_zip",
                                              county={"constant": "001"})))()  # fmt: skip
-    assert with_form._situs({"SF": "70 ANGELA RD PEEBLES 45660"})["zip5"] == "45660"
+    assert with_form._situs({"SF": "100 TEST RD PEEBLES 45660"})["zip5"] == "45660"
     plain = adapter_for(load_config(_cfg(tmp_path, fields=fields, county={"constant": "001"})))()
-    assert plain._situs({"SF": "70 ANGELA RD PEEBLES 45660"})["zip5"] is None  # opt-in only
+    assert plain._situs({"SF": "100 TEST RD PEEBLES 45660"})["zip5"] is None  # opt-in only
 
 
 def test_doubled_house_number_is_read_once_and_scrubbed(tmp_path: Path) -> None:
     fields = {"parcel_id": "PID", "owner1": "OWN", "mail_line1": {"undouble": "MAIL"}}
     cls = adapter_for(load_config(_cfg(tmp_path, fields=fields, county={"constant": "001"})))
     assert "MAIL" in cls.config.source_fields and "MAIL" in cls.pii_fields
-    lines = {"301 301 N BROADWAY ST": "301 N BROADWAY ST", " PO BOX 653": "PO BOX 653",
+    lines = {"100 100 N TEST ST": "100 N TEST ST", " PO BOX 653": "PO BOX 653",
              "12 125 OAK LN": "12 125 OAK LN", "5A 5A ELM ST": "5A ELM ST"}  # fmt: skip
     for given, want in lines.items():
         rows = _rows(cls, [{"OID": 1, "PID": "1", "OWN": "TESTOWNER A", "MAIL": given}])
@@ -925,7 +925,7 @@ def test_a_whole_number_column_keeps_its_digits(tmp_path: Path) -> None:
 
 
 @pytest.mark.parametrize(("text", "expected"), [
-    ("1175 TWP RD 1996 ASHLAND OH 44805", ("1175 TWP RD 1996", "ASHLAND", "OH", "44805")),
+    ("100 TWP RD 12 ASHLAND OH 44805", ("100 TWP RD 12", "ASHLAND", "OH", "44805")),
     ("100 N. US ROUTE 23 S WAVERLY OH 45690", ("100 N. US ROUTE 23 S", "WAVERLY", "OH", "45690")),
     ("20 ST RT 36 APT 2 URBANA OH 43078", ("20 ST RT 36 APT 2", "URBANA", "OH", "43078")),
     ("PO BOX 126 CALEDONIA OH 43314-0126", ("PO BOX 126", "CALEDONIA", "OH", "43314")),
@@ -946,8 +946,8 @@ def test_a_situs_that_ends_in_the_state_without_a_zip_is_split() -> None:
 
     assert parse_line_city_state_zip("7 LAKE RD CELINA OH", "OH") == (
         "7 LAKE RD", "CELINA", "OH", None)  # fmt: skip
-    assert parse_line_city_state_zip("5345 COUNTY RD 39 OH", "OH") == (
-        "5345 COUNTY RD 39", None, "OH", None)  # fmt: skip
+    assert parse_line_city_state_zip("100 COUNTY RD 12 OH", "OH") == (
+        "100 COUNTY RD 12", None, "OH", None)  # fmt: skip
     assert parse_line_city_state_zip("7 LAKE RD OH", "OH") == ("7 LAKE RD", None, "OH", None)
     assert parse_line_city_state_zip("7 LAKE RD OH") == ("7 LAKE RD OH", None, None, None)
 
@@ -1607,17 +1607,17 @@ def test_deed_date_and_type_validation(tmp_path: Path, over: dict[str, Any], mes
 def test_line_city_state_zip_forms_split_an_address_without_commas(tmp_path: Path) -> None:
     from equity.adapters.state_parcels import parse_line_city_state_zip as split
 
-    assert split("748 GEORGE ST BELPRE OH 45714") == ("748 GEORGE ST", "BELPRE", "OH", "45714")
+    assert split("100 TEST ST BELPRE OH 45714") == ("100 TEST ST", "BELPRE", "OH", "45714")
     assert split("12 ELM RD NEW MADISON OH 45346-1234") == ("12 ELM RD", "NEW MADISON", "OH",
                                                             "45346")  # fmt: skip
     # No street suffix: the state and ZIP are certain, the city is not, so it stays on the line.
     assert split("8 PARK CENTER BELPRE OH 45714") == ("8 PARK CENTER BELPRE", None, "OH", "45714")
     # A box number ends the line as surely as a suffix does.
     assert split("PO BOX 7 BELPRE OH 45714") == ("PO BOX 7", "BELPRE", "OH", "45714")
-    assert split("748 GEORGE ST") == ("748 GEORGE ST", None, None, None)
+    assert split("100 TEST ST") == ("100 TEST ST", None, None, None)
     fields = {"parcel_id": "PID", "mail_full": "MF", "situs_full": "SF"}
     form = "line_city_state_zip"
-    a = {"MF": "9 OAK ST ERIE PA 16501", "SF": "748 GEORGE ST BELPRE OH 45714"}
+    a = {"MF": "9 OAK ST ERIE PA 16501", "SF": "100 TEST ST BELPRE OH 45714"}
     county = {"constant": "001"}
     with_form = adapter_for(load_config(_cfg(tmp_path, fields=fields, situs_form=form,
                                              mail_form=form, county=county)))()  # fmt: skip
@@ -1629,12 +1629,99 @@ def test_line_city_state_zip_forms_split_an_address_without_commas(tmp_path: Pat
     assert plain._address(a)["zip5"] is None  # opt-in only
 
 
+def test_padded_parcel_id_equals_the_form_the_tax_sale_list_prints(tmp_path: Path) -> None:
+    padded = {"padded": ["DIST", "PIN", "NUM"], "widths": [2, 4, 7]}
+    cfg = load_config(_cfg(tmp_path, fields={"parcel_id": padded, "owner1": "OWN"}))
+    adapter = adapter_for(cfg)()
+    assert {"DIST", "PIN", "NUM"} <= set(cfg.source_fields)
+    row = {"DIST": "2", "PIN": "5497", "NUM": 1}
+    assert adapter._get(row, "parcel_id") == "02-5497-0000001"
+    assert adapter._get({**row, "NUM": None}, "parcel_id") is None
+
+
 def test_undashed_parcel_id_equals_the_plain_form(tmp_path: Path) -> None:
     cfg = load_config(_cfg(tmp_path, fields={"parcel_id": {"undashed": "PIN"}, "owner1": "OWN"}))
     adapter = adapter_for(cfg)()
     assert "PIN" in cfg.source_fields
     assert adapter._get({"PIN": "05-00184.000"}, "parcel_id") == "0500184000"
     assert adapter._get({"PIN": " - "}, "parcel_id") is None
+
+
+def test_dashed_parcel_id_equals_the_form_the_debt_list_prints(tmp_path: Path) -> None:
+    dashed = {"dashed": "PIN", "groups": [5, 3]}
+    cfg = load_config(_cfg(tmp_path, fields={"parcel_id": dashed, "owner1": "OWN"}))
+    adapter = adapter_for(cfg)()
+    assert "PIN" in cfg.source_fields
+    assert adapter._get({"PIN": "11203020002"}, "parcel_id") == "11203-020-002"
+    assert adapter._get({"PIN": "1120302000203"}, "parcel_id") == "11203-020-00203"
+    assert adapter._get({"PIN": "11203020"}, "parcel_id") == "11203020"  # no rest: as printed
+    assert adapter._get({"PIN": " "}, "parcel_id") is None
+
+
+@pytest.mark.parametrize(
+    ("number", "state", "zip5"),
+    [
+        (7030, "NJ", "07030"),
+        (2134, "MA", "02134"),
+        (703, "PR", "00703"),
+        ("7030", "nj", "07030"),
+        ("7030 ", "NJ", "07030"),  # Cambria County's text column pads the short number
+        ("0    ", "NJ", None),
+        (6390, "NY", "06390"),  # Fishers Island, the New York ZIP that starts with 06
+        (18503, "PA", "18503"),
+        (876, "NJ", None),  # no New Jersey ZIP starts with 00: a digit is missing, not a zero
+        (2351, "VA", None),
+        (2134, "RI", None),  # Boston's ZIP on a Rhode Island address
+        (3901, "NH", None),
+        (5501, "VT", None),
+        (6390, "CT", None),
+        (70301234, "NJ", "07030"),  # ZIP+4 without its dash
+        (185031234, "PA", "18503"),
+        (70301234, "PA", None),
+        (1050, "NY", None),
+        (7030, None, None),
+        (0, "NJ", None),
+        (None, "NJ", None),
+    ],
+)
+def test_a_zip_stored_as_a_number_gets_its_zeros_back(
+    tmp_path: Path, number: object, state: str | None, zip5: str | None
+) -> None:
+    fields = {"parcel_id": "PIN", "owner1": "OWN", "mail_line1": "L1", "mail_city": "C",
+              "mail_state": "ST", "mail_zip": {"zip_number": "ZIP"}}  # fmt: skip
+    cfg = load_config(_cfg(tmp_path, fields=fields))
+    assert "ZIP" in cfg.source_fields
+    row = {"L1": "9 TEST ST", "C": "TESTVILLE", "ST": state, "ZIP": number}
+    address = adapter_for(cfg)()._address(row)
+    assert address is not None and address["zip5"] == zip5
+
+
+def test_joined_owner_lines_are_one_name_and_a_care_of_note_is_cut(tmp_path: Path) -> None:
+    lines = {"join": ["L1", "L2"], "cut": r"(?:^|\s)(?:C/O|ATTN)\b.*"}
+    cfg = load_config(_cfg(tmp_path, fields={"parcel_id": "PIN", "owner1": lines}))
+    adapter = adapter_for(cfg)()
+    assert {"L1", "L2"} <= set(cfg.source_fields) and {"L1", "L2"} <= set(cfg.pii_fields)
+
+    def owner(first: str | None, second: str | None) -> object:
+        return adapter._get({"L1": first, "L2": second}, "owner1")
+
+    assert owner("DOE JANE REVOCABLE   ", "TRUST") == "DOE JANE REVOCABLE TRUST"
+    assert owner("DOE JOHN &", "MARY") == "DOE JOHN & MARY"
+    assert owner("DOE JANE", "C/O ROE BANK") == "DOE JANE"
+    assert owner("DOE JANE", "ESTATE C/O ROE") == "DOE JANE ESTATE"
+    assert owner("DOE JANE", "  ") == "DOE JANE"
+    assert owner("C/O ROE BANK", None) is None
+
+
+def test_a_cut_pattern_that_does_not_compile_is_refused(tmp_path: Path) -> None:
+    owner = {"join": ["L1", "L2"], "cut": "("}
+    with pytest.raises(StateConfigError, match="cut"):
+        load_config(_cfg(tmp_path, fields={"parcel_id": "PIN", "owner1": owner}))
+
+
+def test_zip_number_is_for_the_mailing_zip_only(tmp_path: Path) -> None:
+    with pytest.raises(StateConfigError, match="zip_number"):
+        load_config(_cfg(tmp_path, fields={"parcel_id": {"zip_number": "PIN"}, "owner1": "OWN"}))
 
 
 def test_parse_mon_d_yyyy() -> None:
@@ -1652,3 +1739,16 @@ def test_parse_mon_d_yyyy() -> None:
     assert parse_mon_d_yyyy("2026-09-11") is None
     assert parse_mon_d_yyyy(None) is None
     assert parse_mon_d_yyyy("") is None
+
+
+def test_east_baton_rouge_splits_the_owner_city_state_zip() -> None:
+    """EBR prints the owner's city, state and ZIP as one string ("CITY, ST ZIP"): read as a
+    second street line, every Baton Rouge owner address had no city or ZIP, so no address
+    rule could meet it. A fixture row (la.eastbatonrouge.parcels), its last line invented."""
+    page = FIX / "la.eastbatonrouge.parcels" / "oid_max-100025_oid_min-100000.json"
+    row = json.loads(page.read_text())["attributes"][0]
+    row = {**row, "OWNER_CITY_STATE_ZIP": "BATON ROUGE, LA 70808-1234"}
+    cls = adapter_for(load_config(COUNTIES_DIR / "22033.yaml"))
+    addrs = [r for t, r in _rows(cls, [row]) if t == "address"]
+    mail = next(a for a in addrs if a["line1"] == "3058 TEST ST")
+    assert (mail["city"], mail["state"], mail["zip5"]) == ("BATON ROUGE", "LA", "70808")

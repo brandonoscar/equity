@@ -51,7 +51,7 @@ NOTICE_LABEL = re.compile(
 # junior holder asking to be told), or the notice's cancellation, release, withdrawal or
 # termination. Typed as a notice, those would show a default that is not there.
 NOT_A_NOTICE = re.compile(
-    r"REQ|DEMAND|CANC\w*( OF)? NOTICE|RELEASE|\bRELS?\b|WITHDRAW|TERMINAT|RESCI"
+    r"REQ|DEMAND|CANC\w*( OF)? NOTICE|RELEASE|\bRELS?\b|WITHDRAW|TERMINAT|RESCI|RECIS|DISMIS"
 )
 
 
@@ -75,3 +75,44 @@ def test_a_request_for_notice_or_a_cancelled_notice_is_not_a_notice() -> None:
     assert codes["ne.cass"]["DMDNTC"] == "OTHER"  # DEMAND NOTICE OF DEFAULT/SALE
     assert codes["ne.cass"]["NOTDA"] == "NOTICE_OF_DEFAULT"  # NOTICE OF DEFAULT/AMENDED
     assert codes["ne.cass"]["AMNTS"] == "NOTICE_OF_SALE"  # AMENDED NOTICE TRUSTEES SALE
+
+
+def _labelled_types() -> list[tuple[str, str, str]]:
+    """(source_id, printed label, doc_type) of every code in every recorder config."""
+    out = []
+    for path in sorted((ROOT / "config" / "recorders").rglob("*.yaml")):
+        cfg = yaml.load(path.read_text(encoding="utf-8"), Loader=LOADER)  # noqa: S506
+        for section in ("codes", "doc_types"):
+            entries = cfg.get(section) if isinstance(cfg, dict) else None
+            for code, spec in entries.items() if isinstance(entries, dict) else ():
+                if isinstance(spec, dict) and "doc_type" in spec:
+                    label = " ".join(str(spec.get("desc") or spec.get("name") or code).split())
+                    out.append((str(cfg.get("source_id")), label.upper(), spec["doc_type"]))
+    return out
+
+
+LOADER: Any = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+# The spellings NOTICE_LABEL misses: NTC / NOTC / NOT for notice, DEF for default, TRUSTEES
+# NOTICE OF SALE, and a mortgage's or trust deed's notice of sale.
+SHORT_NOTICE = re.compile(
+    r"\b(NTC|NOTC|NOT) (OF )?(DEFAULT|DEF)\b|NOTICE (AMEND |OF )?DEF(AULT)?\b|NOTICE/DEFAULT"
+    r"|\b(NOTICE|NTC|NOTC) OF TRUSTEE'?S? SALE|TRUSTEE'?S? NOTICE (OF )?SALE"
+    r"|(MORTGAGE|TRUST DEED) - (AMENDED )?NOTICE OF SALE|NOTICE OF SALE U/DEED TRUST"
+)
+ENDS_A_NOTICE = re.compile(r"\bRECIS|RESCI|DISMIS|WITHDR|\bCANCEL(LED)? NOTICE|\bRELEASE\b")
+ABOUT_A_NOTICE = re.compile(r"AFF|INSTRUCTION|PROOF|\bPRF\b|\bCAN\b|CANC|DISC|POSTPON|CONTINU")
+
+
+def test_a_shortened_notice_label_is_typed_like_the_full_one() -> None:
+    left = [(sid, label) for sid, label, doc_type in _labelled_types()
+            if doc_type == "OTHER" and SHORT_NOTICE.search(label)
+            and not NOT_A_NOTICE.search(label) and not ENDS_A_NOTICE.search(label)
+            and not ABOUT_A_NOTICE.search(label)]  # fmt: skip
+    assert left == []
+
+
+def test_a_document_that_ends_a_default_or_sale_is_not_typed_as_one() -> None:
+    wrong = [(sid, label) for sid, label, doc_type in _labelled_types()
+             if doc_type in ("NOTICE_OF_DEFAULT", "NOTICE_OF_SALE")
+             and ENDS_A_NOTICE.search(label)]  # fmt: skip
+    assert wrong == []

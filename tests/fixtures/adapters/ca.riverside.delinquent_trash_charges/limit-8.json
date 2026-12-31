@@ -1,0 +1,45 @@
+{
+ "rows": [
+  {
+   "charge": "1,351.26",
+   "file": "2026-07-14",
+   "parcel_number": "102062008"
+  },
+  {
+   "charge": "1,146.02",
+   "file": "2026-07-14",
+   "parcel_number": "102062012"
+  },
+  {
+   "charge": "258.46",
+   "file": "2026-07-14",
+   "parcel_number": "102062020"
+  },
+  {
+   "charge": "687.96",
+   "file": "2026-07-14",
+   "parcel_number": "102062029"
+  },
+  {
+   "charge": "920.94",
+   "file": "2026-07-14",
+   "parcel_number": "102063071"
+  },
+  {
+   "charge": "303.74",
+   "file": "2026-07-14",
+   "parcel_number": "102063080"
+  },
+  {
+   "charge": "221.62",
+   "file": "2026-07-14",
+   "parcel_number": "102071010"
+  },
+  {
+   "charge": "718.22",
+   "file": "2026-07-14",
+   "parcel_number": "102074012"
+  }
+ ],
+ "url": "https://media.rivcocob.org/proceeds/2026/p2026_07_14_files/21.02001.pdf"
+}

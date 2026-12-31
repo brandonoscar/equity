@@ -1,0 +1,92 @@
+# A UCC financing statement (stored as FIXTURE_FILING) filed on or before an open debt, whose
+# debtors include this debtor's name and someone else who is not named on that debt: business
+# assets the two pledged together. Whether they answer for this debt is for the reader.
+# co_signers_under_name counts the different people who signed with this debtor's name: more than
+# one or two suggests several people share it. A lead to read against the cited records, never
+# proof that anyone owes.
+name: ucc_co_debtor_not_on_debt
+description: Co-debtors on a debtor's UCC filing who are not on the debt
+over: index
+requires: [instruments, instrument_parties, instrument_refs, names, sources,
+           restricted_sources, judgment_ids, judgment_obligors, instrument_parcels]
+params:
+  state: null
+  debt_types: [JUDGMENT_LIEN, ABSTRACT_OF_JUDGMENT, EXECUTION, TAX_LIEN_STATE, TAX_LIEN_FEDERAL,
+               MECHANICS_LIEN, STATUTORY_LIEN]
+  doc_types: [FIXTURE_FILING]
+  roles: [debtor]
+sql: |
+  WITH st AS (
+      SELECT source_id FROM sources
+      WHERE state = $state AND source_id NOT IN (SELECT source_id FROM restricted_sources)
+  ), debt AS (
+      SELECT i.source_id || ':' || i.instrument_uid AS debt_ref, 'recorded' AS debt_basis,
+             i.recorded_on AS debt_on, ip.source_id, ip.party_id
+      FROM instruments i JOIN instrument_parties ip
+        ON ip.source_id = i.source_id AND ip.instrument_uid = i.instrument_uid
+      WHERE i.source_id IN (SELECT source_id FROM st) AND ip.role = 'debtor'
+        AND list_contains($debt_types, i.doc_type)
+        AND coalesce(i.doc_type_raw, '') NOT LIKE '%(satisfied)'
+        AND NOT EXISTS (SELECT 1 FROM instrument_refs r WHERE r.source_id = i.source_id
+                        AND r.to_uid = i.instrument_uid
+                        AND r.ref_type IN ('releases', 'satisfies_judgment'))
+      UNION ALL
+      SELECT j.source_id || ':' || j.judgment_uid, 'court', j.entered_on, o.source_id, o.party_id
+      FROM judgment_ids j JOIN judgment_obligors o
+        ON o.source_id = j.source_id AND o.judgment_uid = j.judgment_uid
+      WHERE j.source_id IN (SELECT source_id FROM st)
+  ), debtor AS (
+      SELECT DISTINCT d.debt_ref, d.debt_basis, d.debt_on,
+             d.source_id || ':' || d.party_id AS debtor_ref, n.raw_name AS debtor_name,
+             n.address_id,
+             CASE WHEN coalesce(n.name_flag, '') IN ('placeholder', 'withheld', 'government') THEN NULL
+                WHEN n.party_kind = 'org' AND org_key(n.raw_name) <> ''
+                THEN 'org:' || org_key(n.raw_name)
+                WHEN n.party_kind IS DISTINCT FROM 'org' AND n.name_flag IS NULL
+                     AND len(string_split(n.name_key, ' ')) >= 2
+                THEN 'person:' || n.name_key END AS mkey
+      FROM debt d JOIN names n ON n.source_id = d.source_id AND n.party_id = d.party_id
+  ), doc AS (
+      SELECT i.source_id, i.instrument_uid, i.recorded_on,
+             ip.source_id || ':' || ip.party_id AS ref, n.raw_name,
+             CASE WHEN coalesce(n.name_flag, '') IN ('placeholder', 'withheld', 'government') THEN NULL
+                  WHEN n.party_kind = 'org' AND org_key(n.raw_name) <> ''
+                  THEN 'org:' || org_key(n.raw_name)
+                  WHEN n.party_kind IS DISTINCT FROM 'org' AND n.name_flag IS NULL
+                       AND len(string_split(n.name_key, ' ')) >= 2
+                  THEN 'person:' || n.name_key END AS mkey
+      FROM instruments i JOIN instrument_parties ip
+        ON ip.source_id = i.source_id AND ip.instrument_uid = i.instrument_uid
+      JOIN names n ON n.source_id = ip.source_id AND n.party_id = ip.party_id
+      WHERE i.source_id IN (SELECT source_id FROM st)
+        AND list_contains($doc_types, i.doc_type) AND list_contains($roles, ip.role)
+  ), pair AS (
+      SELECT DISTINCT d.debt_ref, d.debt_basis, d.debt_on, d.debtor_ref, d.debtor_name,
+             a.source_id || ':' || a.instrument_uid AS document_ref, a.source_id, a.instrument_uid,
+             a.recorded_on AS document_on, a.ref AS debtor_on_document_ref, a.mkey AS debtor_key,
+             o.ref AS other_ref, o.raw_name AS other_name, split_part(o.mkey, ':', 2) AS other_key
+      FROM doc a JOIN debtor d ON d.mkey = a.mkey
+      JOIN doc o ON o.source_id = a.source_id AND o.instrument_uid = a.instrument_uid
+       AND o.mkey <> a.mkey
+      WHERE a.recorded_on IS NULL OR d.debt_on IS NULL OR a.recorded_on <= d.debt_on
+  ), partners AS (
+      -- how many different people signed with this debtor's name: several suggest a common name
+      SELECT a.mkey, count(DISTINCT o.mkey) AS co_signers_under_name
+      FROM doc a JOIN doc o ON o.source_id = a.source_id AND o.instrument_uid = a.instrument_uid
+       AND o.mkey <> a.mkey
+      WHERE a.mkey IN (SELECT mkey FROM debtor) GROUP BY a.mkey
+  )
+  SELECT p.* EXCLUDE (source_id, instrument_uid, debtor_key, other_key), s.co_signers_under_name,
+         EXISTS (SELECT 1 FROM instrument_refs r WHERE r.source_id = p.source_id
+                 AND r.to_uid = p.instrument_uid AND r.ref_type = 'releases') AS document_released,
+         EXISTS (SELECT 1 FROM instrument_parcels x JOIN instrument_parcels y
+                   ON y.parcel_uid = x.parcel_uid
+                 WHERE x.source_id = p.source_id AND x.instrument_uid = p.instrument_uid
+                   AND y.source_id || ':' || y.instrument_uid = p.debt_ref) AS shares_parcel_with_debt,
+         'name_match_lead' AS match_label
+  FROM pair p JOIN partners s ON s.mkey = p.debtor_key
+  -- the other party is not on this debt, under this or a shorter or longer form of the name
+  WHERE NOT EXISTS (SELECT 1 FROM debtor x WHERE x.debt_ref = p.debt_ref AND x.mkey IS NOT NULL
+                    AND (list_has_all(string_split(split_part(x.mkey, ':', 2), ' '), string_split(p.other_key, ' ')) OR list_has_all(string_split(p.other_key, ' '), string_split(split_part(x.mkey, ':', 2), ' '))))
+  ORDER BY shares_parcel_with_debt DESC, s.co_signers_under_name, p.debt_on DESC NULLS LAST, p.debt_ref, p.document_ref,
+           p.debtor_on_document_ref, p.other_ref

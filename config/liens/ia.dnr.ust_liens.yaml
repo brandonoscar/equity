@@ -22,7 +22,7 @@ county_fips: "19"   # statewide; each lien's county is read from its County colu
 # Model: one STATUTORY_LIEN per lien number, dated by the first filing date (the renewal date
 # and the book and page stay in the raw row), amount = the lien amount, the property owner as
 # debtor and the program as creditor; no parcel number is printed, so the site address is the
-# property (property_address: '100 Jacobs St., Chelsea' -> street and city; 'Tenville IA',
+# property (property_address: '100 Test St., Chelsea' -> street and city; 'Tenville IA',
 # with no street, stays line1). Debt kind: statutory_lien.
 api: pdf
 url: https://www.iowadnr.gov/media/8397/download

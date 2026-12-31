@@ -1,0 +1,45 @@
+source_id: ca.el_dorado.south_tahoe_delinquent_water_sewer
+state: CA
+county_fips: "06017"   # El Dorado County (South Lake Tahoe)
+# South Tahoe Public Utility District: water and sewer charges unpaid for the fiscal year 2025-2026,
+# listed by parcel for the El Dorado County 2026-2027 tax roll (Resolution 3343-26). The list is in
+# the packet of the board meeting of July 16, 2026, the date used here: it is what the board was asked
+# to approve, and an account paid before the county's August 10 cut-off, or since, is not marked.
+# The list crosses out accounts in red and leaves them out of its page subtotals; they are not read.
+# What is left equals every page's printed subtotal, $1,388,421.49 in all (2026-12-28).
+# It prints a parcel number and an amount and no name: the parcel ties the debt to its owner.
+# A new packet each July at a new address. Debt kind: utility_lien.
+api: pdf
+url: https://www.stpud.us/files/c5ee22644/2026.07.16+District+Board+Agenda.pdf
+pdf_engine: pdfminer
+pdf_drop_struck: true
+header: Assessment Number
+pdf_blocks:
+  start: '^\s*[0-9]{3}-[0-9]{3}-[0-9]{3}-[0-9]{3}\s*\$\s*[0-9,]+\.[0-9]{2}\s*$'
+  run_sep: " "
+  line_sep: " // "
+  fields:
+    assessment_number: '^\s*([0-9]{3}-[0-9]{3}-[0-9]{3}-[0-9]{3})'
+    amount_due: '^[^$/]*\$\s*([0-9,]+\.[0-9]{2})'
+  require: [assessment_number, amount_due]
+listed_on: list_date
+list_date: "2026-07-16"
+date_field: list_date
+uid: [assessment_number, amount_due]
+doc_type: STATUTORY_LIEN
+doc_type_raw: South Tahoe Public Utility District delinquent account for the 2026-2027 tax roll
+amount: amount_due
+parties:
+  - {role: creditor, const: South Tahoe Public Utility District, person_names: false}
+parcel:   # the county layer writes 018-200-008-000 as 018200008
+  kind: pin
+  field: assessment_number
+  county_fips: "06017"
+  strip: "-"
+  rewrite: {pattern: '^([0-9]{9})[0-9]{3}$', replace: '\1'}
+terms:
+  url: https://www.stpud.us/
+  summary: "South Tahoe Public Utility District board packet, a free PDF on the district's site, no login, CAPTCHA or fee; no reuse limit stated in the file. robots.txt allows every path to all but five named SEO crawlers."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free

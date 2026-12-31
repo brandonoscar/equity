@@ -110,7 +110,7 @@ dataset, joined) and `use_restrictions` for lien configs.
 | CA CSLB full licence file ($235) | CSLB's Public Data Portal offers the License Master, Personnel and Workers' Comp files free ("There is no charge for this service") | built (`ca.cslb.license_master`; `ca.cslb.personnel`: each person's titles, classes and association dates as dated roles on the licence's `CA-CSLB:` business; workers' comp not yet) | 2026-12-15: the CSV link's target (DownLoadFile.ashx) answers a plain GET; from this network both responses stop after 150 s mid-file (personnel: 26.8 MB, 113,612 complete rows, licences 8 to 775228), so the configs refuse a partial file (`complete_rows`) |
 | FL FWC hunting/fishing licence holders | myfwc.com public-record files | built (`fl.fwc.recreational_licenses`, `fl.fwc.commercial_licenses`) | |
 | Surplus-funds PDFs (Gwinnett excess funds, Wise TX, Hillsborough tax deed) | Pages reachable; no machine-readable list linked (Gwinnett and Wise), Hillsborough claim workbook dated 2023 | not built | Per-county extractors still needed |
-| TX district clerk excess proceeds lists, more counties (checked 2026-12-15; Harris, Tarrant, Travis and Bexar checked before) | Tom Green, Young (hosted on newtools.cira.state.tx.us) and Matagorda: free PDFs, robots.txt 404 (no rules) | built (`tx.tom_green.excess_funds`, `tx.young.excess_proceeds`, `tx.matagorda.excess_proceeds`) | Not built: Ector (co.ector.tx.us robots.txt, Cloudflare-managed, disallows ClaudeBot, anthropic-ai and Claude-Web; its lists sit on newtools.cira.state.tx.us page 7861), Wise and Denton (co.wise.tx.us and dentoncounty.gov robots.txt name ClaudeBot and Claude-SearchBot), Hockley (the current 'Excess Proceeds 2026' PDF is a scan with no text layer; the text list is dated 2022) |
+| TX district clerk excess proceeds lists, more counties (checked 2026-12-15; Harris, Tarrant, Travis and Bexar checked before) | Tom Green, Young (hosted on newtools.cira.state.tx.us) and Matagorda: free PDFs, robots.txt 404 (no rules) | built (`tx.tom_green.excess_funds`, `tx.young.excess_proceeds`, `tx.matagorda.excess_proceeds`) | Ector built 2026-12-29 (`tx.ector.excess_proceeds`): the county moved to ectorcountytx.gov, whose robots.txt allows the file; the old site (co.ector.tx.us) barred Claude. Not built: Wise and Denton (co.wise.tx.us and dentoncounty.gov robots.txt name ClaudeBot and Claude-SearchBot), Hockley (the current 'Excess Proceeds 2026' PDF is a scan with no text layer; the text list is dated 2022) |
 | TX tax sale excess proceeds: Harris, Tarrant, Travis, Bexar (checked 2026-12-15, after Dallas and Fort Bend were built) | None published | needs request / not available | Harris (hcdistrictclerk.com Accounting page, `#taxSale`) and Travis (traviscountytx.gov District Clerk Court Registry page) both say a listing of excess proceeds held in the registry is sent on email request, "subject to applicable fees"; no list on Harris's Public Reports or Public Datasets pages. Tarrant's District Clerk pages (Civil/Tax, Online Resources; robots.txt `Crawl-delay: 30`, obeyed) link no list, only the law library's excess funds motion form. Bexar: www.bexar.org answered a Cloudflare managed challenge (429, `cf-mitigated: challenge`) to a plain GET; not retried past it, not used |
 | OK county treasurers' June resale and resale excess lists on oktaxrolls.com (checked 2026-12-23) | Public PDF, Word and text files on each county's page; no login or CAPTCHA | held, owner decides | robots.txt allows the county pages and uploaded files, but its comment says tax-roll records "must not be crawled or collected in bulk"; no terms of use found (the 'Legal information' link is a 404). Configs `ok.county_treasurers.tax_resale` and `ok.county_treasurers.resale_excess` are `enabled: false`; make no request to the site until the owner rules |
 | Caldwell County TX foreclosure notices (caldwellcounty.texas.gov, about 650 notices; checked 2026-12-23) | Public PDFs (the two opened are scans); robots.txt allows | held, owner decides | The site allows personal, non-commercial use and any use the Texas Public Information Act permits, and bars harvesting personal information for solicitation |
@@ -177,7 +177,7 @@ rows of Pitt's table, owner joined from its parcel table) and `sc.beaufort.delin
 | Pittsburgh URA city_tax_delinquent_3yr (12,313) | Same data as `pa.pittsburgh.tax_delinquency` (WPRDC). |
 | LA County TTC "Secured Property Taxes Liens" (2.4M) | The current year's direct assessments on every parcel (water, flood control, lighting), not delinquencies. |
 | Lake County CO 2021-2025 "Tax Liens" | Prior years' tax lien sales; the current 2026 sale is loaded (`co.lake.tax_lien_sale`); redemption is not shown. |
-| Gregg TX delinquent accounts (403), Tyler TX delinquent properties (468) | City copies of county lists (Longview, Tyler), small; Tyler's has no owner. Not in any run's counties. |
+| Gregg TX delinquent accounts (403), Tyler TX delinquent properties (468) | City copies of county lists (Longview, Tyler), small; Tyler's has no owner. Not in any run's counties. Tyler built 2026-12-23 (`tx.tyler.delinquent_properties`, TX-SMITH run). |
 | Harrison MS, Midland, Elgin/Shorb, Tax_Delinquent (MSIDesign, Censeo) and similar | Student, consultant or planning copies; or already loaded (Harrison). |
 | Brooklyn 2024 tax lien maps | Borough President's maps of the 2024 NYC lien sale (water debt by block and lot, no owner). |
 
@@ -589,6 +589,121 @@ Not built:
 | CA | Other counties' secured-roll direct assessments (sewer, trash and weed-abatement charges) | none found as open data beyond LA County by these searches. |
 | LA, NJ, MI, GA, AL, TX, NC, SC | — | no machine-readable list of water, sewer or trash liens found by the searches above. In NJ and MI unpaid municipal utility charges are generally collected through the municipal tax sale or the tax roll [UNVERIFIED], so they may already sit inside tax-sale lists where built (`nj.north_bergen.tax_sale`, `mi.wayne.forfeited_property`) without being broken out. |
 
+## Debt layers posted by map publishers already in use (checked 2026-12-28)
+
+Every public service of the 2,346 ArcGIS Online publishers whose data is already loaded was listed,
+with the 292 debt-type layers the public map catalogs had turned up. 657 layers not held had a
+debt-type name; each was read by its columns, row count, date and place. Six are read:
+`ne.douglas.tax_lien_auction`, `ne.douglas.county_tax_liens`, `in.delaware.tax_sale_results_2025`,
+`in.delaware.tax_sale_history`, `ms.harrison.state_forfeited` and `ky.covington.foreclosure_cases`.
+`mi.kalamazoo.forfeited_march_2026` is registered off: 75 of its 288 parcels have left the county's
+later list. The two `in.delaware` ones are paused: their publisher bars
+reproducing the 2026 edition without written permission. The rest, and why not:
+
+| Layers | Why not loaded |
+|---|---|
+| Delaware County IN `Fall_Tax_Sale_2025` (701), `2024_TaxSalePropertiesWebPublish` (663), `TaxSaleList2023`, `2022_Fall_Tax_Sale` and their sold/unsold copies; St. Joseph IN `Tax_Sale_Properties_2025` (902), `Unsold_Tax_Sale_gdb`, `Certificate_Sale` | Earlier years of a sale list whose 2026 edition is loaded. They do not say what was paid since, so an old amount would read as an open debt. |
+| Yavapai AZ `TaxSale_2024`, 2023; Cochise AZ lien and deed auctions 2022 to 2025; Albany County WY 2022 to 2025; Lake County CO lien layers 2021 to 2025; Forsyth NC `Delinquent_Tax_Parcels` (2024); Cuyahoga OH `DelinquencyUpdateTable` (2025); Kalamazoo MI 2023 | Same: a newer list from the same office is loaded. |
+| Marion OH `DelinquentTax` (34,415, every parcel); Douglas CO `Treasurer_Tax_Liens`, `County_Held` and `Investor_Held` (1,394); Hot Springs AR `Housing_Liens` (763); Wyandotte KS 2026 tax sale (161); Louisville KY foreclosure copies; Stark and Logan OH; Mercer WV | Copies of a list already loaded. |
+| Leon FL `UNPAID_TAXES` (12,890) | From February 2024, no amount owed. |
+| Avalon PA `Delinquent_Properties` (1,931) | Parcel and address only: no owner, amount or year. |
+| Boston MA `TaxTitle` (5,227, 2016), Macon-Bibb GA subsequent tax sale (441, 2019), Fulton GA (171, 2022), Lorain OH forfeited land (126, 2021), Ashtabula OH forfeited (96, 2019), Sarpy NE unsold (84, 2021), Lamar TX trustee parcels (84, 2021) | Four to ten years old: long since paid, sold or moved on. |
+| South suburban Cook IL `SSMMA_Delinquent_Parcels` (36,660), `1_Year` and `3_Year_Delinquent` | A planning group's copies of the Cook County Clerk's delinquent search: sale years, no amount owed; two of the three bar redistribution. |
+| Los Angeles CA `Liens Secured Tax Roll` (2,432,912) | Not debts: the direct assessments billed to every parcel on the tax roll. |
+| Land bank and surplus land inventories (Nashville, Richland and Youngstown OH, Cleveland, Houston, Altoona, Hutchinson, Chesapeake, Covington, Utah DOT) | Land a government holds, not money anyone owes. |
+| Eviction maps (San Diego, Minneapolis, South Bend, Indianapolis, Knoxville) | Tenants' addresses or counts, no judgment amount. |
+| Bexar TX `Eviction_Points` (26,637, July 2026) | Judgment amounts and both parties, but posted from a student's account with no licence and no word on how it was made. Not loaded: ask the county for its own file. |
+| Lake IN `Tax_Delinquent` and `Tax_Foreclosable` (516) | Holds columns licensed from a commercial parcel vendor. |
+| Oswego NY `Tax_Sale_Database` (1,021) | Left out on the project owner's decision. |
+| Carbon PA repository list | The host's robots.txt disallows it. |
+| Small lists: Franklin, McPherson, Coffey and Atchison KS, San Juan, Sevier, Iron and Washington UT, Riverside CA, Whiteside IL, Scott IA, Tioga NY, Williams ND, Marion OR, Medina OH, Tuscaloosa AL; Orange CA sales 219 to 221 (72 to 189) | Too few rows, no owner, or land the county already holds. |
+
+## County-run map servers already in use, searched for debt layers (checked 2026-12-29)
+
+513 map servers named in this project's configs and source notes, read only as service lists:
+368 listed services, 117 listed none or did not answer, 27 bar the path or a Claude agent in
+robots.txt and were not opened, and one was not reached. Of the services with a
+debt word in the name, four are built: `la.terrebonne.adjudicated_properties`,
+`la.st_bernard.adjudicated_properties`, `ca.orange.delinquent_parcels` and
+`pa.schuylkill.repository_parcels`. The rest, and why not:
+
+| Layer | Why not |
+|---|---|
+| Trumbull OH, Baton Rouge LA, St. Mary's MD | the same lists are already held from another address |
+| Iron UT tax sale 2026 (81 rows) | the debts are in `ut.iron.delinquent_taxes` |
+| Mahoning OH land bank delinquents (25,464 rows) | certified delinquency years 1956 to 2021; a current list is held |
+| Calcasieu LA adjudicated (954 rows) | no owner and no date; the number may be an assessment number, not proven |
+| Terrebonne LA partial adjudications (392 rows) | heirs' shares, down to 1/80,000 of a lot |
+| Polk, Renville, Pope and Dakota MN; Racine and Walworth WI | 1 to 32 parcels the county already owns, few or no names |
+| Carbon PA repository 2022, New Castle DE sheriff sales 2018, Butler KS 2018, Newport News VA Hilton | old, or a part of a list already held |
+| Schuylkill PA repository sales 2020 to 2024 | finished sales, no debt left |
+| Wyandotte KS, Shasta CA, DeKalb GA surplus | need a login (left alone) |
+
+### Layer names inside county map services, 2026-12-29
+
+The search above read service names only. This one read the layer names inside 5,917 parcel, tax,
+housing and planning services on 381 of those servers; ten more services failed and one server was
+not finished. Only one debt list was new:
+`ks.wyandotte.tax_sale_eligible`. The other debt-named layers are held already or are out:
+
+| Layer | Finding |
+|---|---|
+| Craven NC, Baton Rouge LA, West Virginia (statewide), Trumbull OH, Pitt NC, Guilford NC, Newport News VA, DC, Stark OH, St. Louis MO, Augusta GA | held, some under another service address |
+| DeKalb GA `DelinquentTax`, Lexington SC `DelinquentTaxParcels_2023`, Troy OH `DelinquentProperties`, St. Mary's MD `Tax_Sale` | the county's own newer list is held |
+| Iron UT `Tax_Sale_2026_Parcels` (81, $76,821), Carbon PA 2019 and 2022 lists, Luzerne PA February 2023 sheriff sale (135) | small or past; the county's current balances or later lists are held |
+| Bemidji MN `Unpaid Connection Charges` (190) | charges due if a lot connects or is annexed, not past-due debts |
+| Greene MO delinquent lists | the lists bar any use the Collector has not authorized |
+| Utah County UT excess-fund lists (2014 to 2024) | not loaded: the site allows copying "for personal or informational use"; the owner chose on 2026-12-29 to skip them |
+| Weld CO county-held lien list (monthly workbook) | the site's notice: using its information "for personal or commercial purposes is prohibited" |
+| Union NC, Baltimore County MD, Scott IA, Chatham NC, Kings and Madera CA, Carver MN tax sale pages | a bot wall answers instead of the page; not retried |
+| Pennsylvania DOR Tax Lien Publication List (every state tax lien, statewide, monthly) | `mypath.pa.gov/robots.txt` disallows every path (read 2026-12-29); a ready letter is in `docs/records_request_kit.md` |
+| Blount TN and Greene GA excess funds | the county gives its list by request only, or a law firm holds it |
+| Levy FL tax deed surplus | robots.txt bars Claude by name |
+| Newton and Walton GA excess funds | a bot wall answers instead of the page; not retried |
+| Bartow GA (2020) and Habersham GA (2019) excess funds | the lists still posted are past the five years after which Georgia moves the money to the State |
+| Montgomery TX delinquent tax roll (`mctotx.org`, Conroe; whole county, refreshed 2026-12-25) | the tax office's own site has no limits, but its files sit on `cms2.revize.com`, whose robots.txt allows PDF and Word files and disallows the rest, spreadsheets included (read 2026-12-29). A person can download "Delinquent Tax Roll - Summary" from the Property Tax Forms & Downloads page |
+| Brazoria TX weekly delinquent roll (`brazoriacountytx.gov`) | the county's terms (updated 2026-09-16, clause 1(g)) bar any robot, scraper or manual process from extracting or copying data |
+| Fort Bend TX "Weekly Delinquent File" | open (no robots or terms limit), but not late debt: all 451,092 rows of the 2026-11-16 file are 2026 bills due by 2027-02-01. Look again in March 2027 |
+| Washoe NV delinquent list 2025-26 (`washoecounty.gov/treas/files/`) | the file answers 404 (2026-12-29); the county posts a new one each spring (NRS 361.565) |
+| Warren OH delinquent tax list, Honolulu HI, Collier and Pinellas FL, Macomb MI | robots.txt bars Claude, by name or with every robot |
+| Contra Costa CA, Manatee FL excess lists | a bot wall answers instead of the page; not retried |
+| Galveston and Nueces TX, Leon FL, Providence RI, Sumner TN | the server answers 403 to us; not retried |
+| Kern CA tax sale list and report of sale | the tax collector's site is open, but the policy it links to is on `kerncounty.com`, which refuses us, so its terms could not be read; the files were not opened |
+| Davis UT 2026 tax sale results | open; minutes of a sale of a few parcels, sale prices only and no surplus stated: not built |
+| Barnstable MA (town) tax title lists (`barnstable.gov`) | robots.txt bars Claude by name |
+| Cape Girardeau MO tax sale list (`capecounty.us`) | the server answers 403 to us, robots.txt included; not retried |
+| Jasper MO 2025 and 2026 tax sale surplus lists | open, but the files are scanned pictures with no text; only the 2024 file has text, and it is a printed ledger. Ask the Collector for the text version |
+| MassGIS parcel layer behind `ma.statewide.parcels` (`Massachusetts_Property_Tax_Parcels`) | answers "Item does not exist or is inaccessible" (2026-12-29): the stored copy stays, but its next refresh fails until a new public address is found |
+| Paulding GA excess funds list | the file still posted was made on 2013-12-31, past the five years after which Georgia moves the money to the State |
+| Rockdale GA excess funds list (2026-12-01) | open, but the file is two scanned pictures with no text |
+| Madison GA excess funds list | on Google Drive only, not on a county site: not read |
+| Buchanan and Taney MO, and the Camden and Miller MO collector sites | robots.txt bars Claude or every robot from the site |
+| Springfield MA lien search, Brockton MA tax taking notice, Daviess MO tax sale notice | the pages or files answer 404 (2026-12-29) |
+| Cambridge MA tax taking notices | one file per house; the folder that lists them closed the connection and was not retried |
+| Fairhaven MA tax title page, Ann Arbor MI (`a2gov.legistar.com`) | a bot wall answers instead of the page; not retried |
+| Carroll MD tax sale notice 2026 | one page of rules, with no list of properties |
+| Cuyahoga OH Clerk of Courts excess funds lists (`cuyahogacounty.gov`) | the county's site answers "Request Rejected", robots.txt included; not retried, and no other host of the county's was used instead. A person can open the clerk's "Excess Funds" page and save the lists |
+| Butler OH clerk (`butlercountyclerk.org`), New Bedford MA, Guernsey OH | a bot wall or 403 answers instead of the page; not retried |
+| Wyoming PA upset sale and repository lists (`wyomingcountypa.gov`) | the site's terms let visitors view and print "for personal use" only |
+| Nebraska county treasurers' 2026 delinquent lists (Buffalo, Clay, Gage, Nemaha, Polk, Richardson, Wayne, Wheeler ...) | not needed: `ne.dor.delinquent_real_property` is the State's 2026 list of the same parcels and holds 91 of 93 counties (none from Keya Paha or McPherson) |
+| Dracut MA tax taking notice | six houses, in a font that does not decode to text: not built |
+| Littleton MA 2026 tax taking | a scanned picture with no text; the town's tax title list is loaded |
+| Iowa: Cerro Gordo, Marshall, Muscatine, Jackson, Iowa County, Marion, Wapello | their tax sale pages post the sale rules only; the lists are printed in newspapers |
+| Adams CO "Endorsement List" (1,146 certificates, xlsx and csv) | not loaded: it prints the current year's unpaid tax once per certificate, so the same bill repeats and overlaps `co.adams.unredeemed_tax_liens`, which has each certificate's balance |
+| Teller CO county-held liens (12/11/2025) | a scan with machine-read text (dates and prices broken up) and no printed total to check it against |
+| Pima AZ treasurer (`to.pima.gov`, no robots.txt, no terms) | the "Expiring Liens" notice of 2026-12-05 lists none; its other files are forms, statistics and tax rates. Read the notice again each month |
+| Pasco FL lands available for taxes (2026-10-28) | two parcels, no owner names: not built |
+| Gila AZ treasurer | robots.txt bars Claude by name |
+| Apache AZ, Santa Cruz AZ treasurers; Knoxville TN; San Benito CA; Calcasieu LA | a bot wall or 403 answers instead of the page; not retried |
+| Bell, Hood, Bee, Jackson TX district clerks' excess proceeds | no list found on an official site (two searches, 2026-12-29) |
+| Los Angeles County CA excess proceeds lists (`ttc.lacounty.gov`, 2018 to 2026) | robots.txt allows the files, but the Terms of Use (6, Limitations on Use) bar spiders, robots and "intelligent agents"; read 2026-12-29, no list downloaded. A person can save the PDFs in a browser |
+| Sumter FL clerk surplus funds list (`sumterclerk.com`) | robots.txt bars Claude by name |
+| Lucas County OH clerk of courts unclaimed and excess funds PDFs (July 2025, May 2026) | scans with no text. The Auditor's spreadsheet of the same money is loaded: `oh.lucas.foreclosure_excess_funds` |
+| Clay MO tax sale sold lists (`claycountymo.tax`, xlsx, 2024 to 2026) | robots.txt allows them, but the Terms of Service page redirects to itself forever and cannot be read; no list downloaded |
+| Hillsborough FL tax deed surplus | no file: the clerk's site points to a search application |
+| Stark OH Treasurer "Unclaimed and Excess Funds" kiosk (`scwebnet.starkcountyohio.gov`) | open to try: a free name search with a "Foreclosure" category, no CAPTCHA, terms only bar overloading the site. It is a form post tied to a session, which no adapter here does yet (one test search answered 404) |
+| Summit OH Fiscal Office unclaimed items (6,970-page PDF, 50,714 items, 2026-12-04) | mostly small refunds; no foreclosure section and only one item marked excess funds from a civil case. Not loaded |
+
 ## Owner parcel layers looked at and not used (ArcGIS Online sweep, 2026-12-23)
 
 | State | Candidate | Reason |
@@ -600,3 +715,310 @@ Not built:
 | MI, PA, OK | Marquette MI (2023), Lackawanna PA (2018), Payne OK (2016), Calhoun MI (August 2024) | stale owners. |
 | SC | Fairfield | the layer has no owner names. |
 | MI, MO, UT, KS, NC, TX | Midland MI delinquent (273) and foreclosures (14), Franklin MO tax sales 2023 and 2024, Sevier UT, McPherson, Harvey and Franklin KS, Burke and Rocky Mount NC, Paris TX | tax-sale layers of a few rows, or years old. |
+
+### Judgments, tax warrants and code liens, free bulk pass (2026-12-22)
+
+(The lists built in this pass and the ones below reached main on 2026-12-28. The match runs named
+with them were not carried over: until `equity.matching.resolve` lists them, no run reads them.)
+
+Built: `ar.hot_springs.housing_liens` (City of Hot Springs demolition and lot clean-up liens,
+by Garland CAMA key looked up to the statewide parcel id; run AR) and `tx.longview.code_liens`
+(City of Longview liens by Gregg / Harrison CAD property id; run TX-GREGG). Neither names the
+debtor: the match run names the parcel's owner of record.
+
+Not built:
+
+| State | Candidate | Reason |
+|---|---|---|
+| IL | IDOR delinquent taxpayer list | `revenue.state.il.us/robots.txt` is `Disallow: /`. |
+| IL | State Tax Lien Registry | a search portal. |
+| WI | DOR delinquent taxpayer list and top 100 | the JSON data host `ww2.revenue.wi.gov/robots.txt` is `Disallow: /`. |
+| KS | DOR Warrants on Web | the page is gone (404); warrants now point to the court case search (a portal). |
+| CT | DRS 90-day delinquent list | by email request only. |
+| CO | DOR delinquent list | not published online. |
+| MN | DOR posting lists | revoked sales-tax permits, liquor and cannabis postings: no amounts, not liens. |
+| IN | DOR delinquent businesses | revoked retail merchant certificates only; DOR says it publishes no other tax-debt list. Warrants are on INcite (subscription). |
+| MS | State tax lien registry | search or subscription. |
+| NJ | Division of Taxation "Top Debtors" PDFs (individual and business: docketed certificates of debt with DJ numbers and amounts) | the PDFs are dated 2019-08 and 2020-01 (stale) and carry no address (grade C at best); the layout breaks DJ numbers and names across text runs. Not built. |
+| MO | Child-support lien list | VIN only (already noted). |
+| TX | TDHCA manufactured-home tax liens | robots.txt `Disallow: /`. |
+| TX | Tyler 'Unpaid Liens' (ArcGIS) | 47 rows, a one-off. |
+| TX | Longview 'Delinquent Accounts (Gregg)' and 'Lien Property WebMap' layers | delinquent property tax accounts and older copies of the lien layer with owner names; tax roll data already covered by the CAD sources, and the built layer is the current lien list. |
+| KY | Hopkinsville 'LienProperty' (509 liens, 2026, owner names and amounts) | publishing org not confirmed as the City from the item, no use terms, and no Christian County parcel layer to tie it to. Worth a second look. |
+| KY, AZ, FL | Covington, Coolidge, Ocala, Bay County lien layers | tiny or not edited since 2024. |
+| NC | Raleigh 'Active Assessments' (865 special-assessment accounts) | last edited 2024-02. |
+| NC | Mecklenburg delinquent tax lists (widen.net) | `Content-Signal: use=reference`; property taxes already covered. |
+| CO | Adams County county-held lien PDF | account ids only. |
+| IL | Chicago 'Employee Indebtedness to the City' | not a property debt; employees' debts. |
+
+### County treasurer delinquent tax lists, open-data pass (2026-12-23)
+
+Socrata catalog, ArcGIS Online and Hub searches (delinquent, tax sale, tax lien, by state for
+AR, IA, IN, KS, KY, MN, MS, NC, OK, SD, TN, TX, WI, WV) turned up nothing new beyond configured
+layers. Built from county sites:
+
+- `wi.wood.delinquent_taxes`: Wood County WI Treasurer's monthly delinquent real estate file
+  (CSV text, 1,418 parcel-year rows on 881 parcels, tax years 2020-2025, $2.41M), parcel-linked
+  to `wi.statewide.parcels` (150/150 sampled), in a new `WI-COUNTIES` run with
+  `wi.wood.transfer_returns` as its deeds. The file's link is an opaque FileID told apart from
+  its PDF twin only by the link text: new lien option `link_from.text`.
+- `wi.milwaukee.delinquent_personal_property`: City of Milwaukee Treasurer's delinquent personal
+  property accounts (CKAN .xlsx, CC-BY, 2,349 accounts, levy years 2020-2024, $0.66M), owed by
+  the business assessed, in the `WI-MILWAUKEE` run by name and mailing address.
+
+Not built:
+
+| State | Candidate | Reason |
+|---|---|---|
+| IA | Scott County tax sale lists (.xlsx) | still a Cloudflare challenge (403) on the page and robots.txt. |
+| IA | Polk, Johnson, Grundy, Ida, Hardin and other Iowa Treasurer tax sale lists | PDF or newspaper proofs only (Polk links terms, no list). |
+| OK | Oklahoma County Treasurer active resale list (HTML) | the 2026 resale is complete; the page lists no accounts. Recheck before the 2027 resale. Other counties' resale lists are PDFs on oktaxrolls.com (a vendor host). |
+| KY | Kenton County Clerk weekly delinquent bills | the clerk charges $0.10 per delinquency record exported (the office sells the data). |
+| KY | Boone County Clerk tax sale information | PDFs only. |
+| NC | Nash County delinquent tax list | a PDF. |
+| NC | Wake County tax foreclosure page | four properties, account links only. |
+| MN | Anoka, Goodhue, Redwood, Dakota, Washington delinquent lists | newspaper notices and PDFs only. |
+| TN | Lawrence, Campbell trustee and clerk lists | PDFs only. |
+| KS | Johnson County Treasurer | says it keeps no public list; auction lists only about 30 days before a sale. |
+| TX | Henderson County delinquent roll | the linked document answers 404. |
+| MS | County tax sale lists | on GovEase or newspaper PDFs; no county file found. |
+| NE | Adams County 2026 tax sale list (.xlsx, 317 parcels) | the same parcels are in `ne.dor.delinquent_real_property` (statewide, February). |
+| IL | St. Clair County Treasurer delinquent real estate | files are under `/Portals/`, which robots.txt disallows. |
+| WI | Oconto, Fond du Lac delinquent files | sold ($35, $100). |
+
+### Wisconsin county delinquent tax lists, Ascent Counter Book pass (2026-12-23)
+
+Thirteen WI counties serve Ascent Land Records' 'Counter Book' (Delinquent Property Tax
+Report: a ReportViewer report, run countywide and exported as Excel, no login; disclaimers are
+accuracy-only, robots.txt 404). New lien option `report_viewer` (postbacks, then the export
+link, one session cookie) and `report_sections` (drops the totals block). Built, parcel
+number = `wi.statewide.parcels` PARCELID, in the `WI-COUNTIES` run: `wi.calumet`, `wi.clark`,
+`wi.lincoln`, `wi.manitowoc`, `wi.marathon`, `wi.ozaukee`, `wi.trempealeau` (dashes removed)
+and `wi.walworth` `.delinquent_taxes`. Manitowoc's disclaimer page has a heading and no text.
+Sauk and Shawano print the parcel number without the municipality code; `section_field`
+keeps each row's municipality heading and the pin's `prefix` map puts the code before the
+number (`wi.sauk` and `wi.shawano` `.delinquent_taxes`; 149 and 150 of 150 sampled join). Each
+map was built only from parcels both sources show in the same municipality (statewide
+PLACENAME): 38 and 36 codes, the WI DOR town/village/city codes.
+
+Not built:
+
+| State | Candidate | Reason |
+|---|---|---|
+| WI | Columbia Counter Book | the heading's 5-digit municipality code, a dash and the printed number is the statewide TAXPARCELID (472 of 475 parcels), but PARCELID, the key the layer is read by, is Columbia's internal 7-digit number, which the report does not print; 0 of 150 sampled join. |
+| WI | Winnebago Counter Book | towns, villages and Omro take a heading prefix (18 codes), but Oshkosh and Neenah print the id without its trailing zeros (right-padded to 11 digits) and Menasha with two digits swapped ('7010073' for '710007300'); prefix and padding join 128 of 150 sampled (88% of all parcels), short of 90%, and the Menasha swap is a rewrite, not a lookup. |
+| WI | Menominee Counter Book | 100 of 150 sampled parcel numbers join after the leading zero is dropped (128 of 187 parcels). The 59 others have no statewide row; the layer lists 2,257 tribal parcels as PARCELID 'TRIBAL' with no id, so none of the 59 can be shown to be tribal or trust land. |
+| WI | Polk County 'Tax Data and Delinquent Reports' | a SharePoint folder that redirects to a Microsoft login. |
+| WI | Burnett 'Delinquent Parcels' (DocumentCenter) | the host resets the connection; the county's DocumentCenter lists are PDFs. |
+| WI | Waushara delinquent parcel listing (municipalone.com) | 403 to plain requests. |
+| WI | Wood County Ascent (landrecords.co.wood.wi.us) | 403; Wood is built from the Treasurer's file. |
+
+### More county delinquent tax lists: Ascent /LandRecords servers and Trumbull OH (2026-12-23)
+
+Ascent Land Records also runs under `/LandRecords/` (not `/AscentLandRecords/`) on hosts named
+`ascent.<county>countywi.gov` / `.gov` / `.org`, which the earlier pass did not probe. Built,
+same Counter Book report and options, `WI-COUNTIES` run, parcel number = `wi.statewide.parcels`
+PARCELID (150-parcel samples): `wi.marinette` (150/150), `wi.oneida` (147), `wi.vilas` (147),
+`wi.lafayette` (all 150 parcels; `/AscentLandRecords/`), `wi.iron` (municipality heading
+prefix, 12 codes) and `wi.racine` (heading prefix, 18 codes; City of Racine ids drop four
+leading zeros; the old 'Town of Raymond' and 'Town of Yorkville' headings carry certificates
+issued before those towns became villages, and their parcels are under the village codes)
+`.delinquent_taxes`. Disclaimers are accuracy-only; robots.txt answers 404 on each host.
+
+`oh.trumbull.delinquent_taxes`: Trumbull County GIS 'Tax Delinquent Parcels' layer (parcels
+owing $1,000 or more, from the Treasurer's file of 2026-11-19), found by ArcGIS Online search;
+150/150 sampled parcel numbers are `oh.statewide.parcels` LocalParcelID. `OH` run.
+
+Not built:
+
+| State | Candidate | Reason |
+|---|---|---|
+| WI | Eau Claire Counter Book (`ascent.eauclairecounty.gov/LandRecords`, 1,019 certificates on 613 parcels, $1.93M) | prints the 19-digit tax parcel number, the statewide TAXPARCELID; PARCELID, the key the layer is read by, is the county's internal 9-digit number, which the report does not print: 0 of 150 sampled join (as Columbia). |
+| WI | Bayfield, Pierce, Polk, Kenosha Ascent hosts | answer, but the Counter Book report page is not served (404 or 403). |
+| WI | Marinette, Oneida, Racine, Vilas at `/AscentLandRecords/` | 404: the app is under `/LandRecords/` (built). |
+| OH | Trumbull 'Tax_Delinq.csv' table in the same service (22,127 rows, every amount) | its columns are shifted (the parcel number sits under district_name, the owner under lender_id); the $1,000-and-over layer is read instead. |
+| OH | Washington Township (Montgomery County) 'Twp Tax Delinquencies 08_26' (340 parcels) | a township fire district's copy of county treasurer data for one township; not the publisher. |
+| PA | Centre County 'TaxDelinquency' / upset sale layers | 8 and 40 rows, last edited 2026-07. |
+| LA | Bossier City 'Adjudicated_Property' (157 parcels) | adjudicated to the city: the debtor no longer holds title; small. |
+| TX | City of Tyler 'Delinquent Properties' (468) | re-checked and built the same day: `tx.tyler.delinquent_properties` (next section). |
+| FL | Hernando County county-held certificates (BIDCERAUTO.TXT) | served only by anonymous FTP; adapters read HTTP. |
+| IN, CO, KS, MS, MO, CA, FL | Delaware IN unsold, Lake CO 2026 lien sale, Wyandotte 2026 tax sale, Harrison MS auctions, St. Louis County post-third, LA County defaulted, Miami-Dade waste judgments layers | already configured (same layers or their successors). |
+
+### Ohio county delinquent lists, Tyler TX and remaining Ascent counties (2026-12-23)
+
+Searched: ArcGIS Online (titles and text 'delinquent', 'delinquency', 'delq', 'dlq',
+'forfeited', 'tax due', 'back taxes'; and every ArcGIS Online org found for 'County Ohio parcels'
+and 'County Ohio auditor', 87 counties, for services named delinquent/delq/dlq/forfeit/tax),
+county ArcGIS Server roots probed under 15 host patterns (12 answered: Adams, Auglaize, Erie,
+Fairfield, Holmes, Lake, Licking, Marion, Ottawa, Tuscarawas, Warren, Wayne; layers and fields
+scanned for delinquent/amount-due columns), and the auditor real estate platform that serves
+Geauga's list (`/DelinquentList/Polsub`, CSV export) under 30 host patterns. Built:
+
+- `oh.marion.delinquent_taxes`: Marion County Auditor's Office ArcGIS Online layer
+  'DelqTaxDownload' (2,523 parcels, $8.56M, years delinquent, foreclosure and prosecutor
+  referral status); 150/150 sampled PINs are `oh.statewide.parcels` LocalParcelID. `OH` run.
+- `oh.tuscarawas.delinquent_taxes`: Tuscarawas County Auditor delinquent land list CSV
+  (619 real property parcels, $2.03M, tax year 2025; manufactured-home rows dropped); 147/150
+  sampled, dashes removed. `OH` run.
+- `tx.tyler.delinquent_properties`: City of Tyler 'Delinquent Properties' (438 accounts on
+  438 parcels, $3.30M, 5 to 40 years delinquent; no owner name: the parcel's owner of record);
+  150/150 sampled Smith CAD ids are `tx.statewide.parcels` PROP_ID. New `TX-SMITH` run.
+
+No Wisconsin county beyond those configured or already tried serves the Ascent Counter Book
+(72 counties, 15 host patterns, `/LandRecords/` and `/AscentLandRecords/`).
+
+Not built:
+
+| State | Candidate | Reason |
+|---|---|---|
+| OH | Logan, Fayette, Holmes, Morgan, Ottawa, Seneca, Greene auditor Delinquent List exports | the export answers with the header row only (no rows) on 2026-12-23. Greene is loaded from its GIS layer. |
+| OH | Belmont and Knox auditor Delinquent List | the list redirects to a disclaimer page that must be accepted first (click-through): not used. |
+| OH | Brown, Clinton, Muskingum, Erie auditor sites (same platform) | no Delinquent List page (redirects to the home page). |
+| OH | Lucas Auditor 'Vacant Delinquent >$100' (705 parcels, tax year 2025) | vacant parcels only, last edited 2025-11-14: a planning subset, not the delinquent list. |
+| OH | Miami County 'Delinquent Properties' (868) and parcels 'Delinquent' column (534 of 54,002) on the City of Troy's server | a city's copy of county data with no date; the county publishes no list. |
+| OH | Logan 'Delinquent Parcels' (services7, 2026-06) | published by a sewer district's account, not the auditor or treasurer; the auditor's own export is empty. |
+| OH | Logan 'Delinquent_Parcels' (services9) | token required. |
+| OH | Williams County 'Delinquent Property Tax' / 'Delinquent Special Tax' layers (26,262 parcels) | last edited 2023-03-22: not current. |
+| OH | Montgomery 'DelinquentParcels' 2021-2022 layers, Muskingum '2020DelinquentPar' | 2020-2022 snapshots: not current. Montgomery's Treasurer offers a search tool only. |
+| OH | Marion 'DelinquentTax' Master List (34,414) and mcogis 'Delinquent_Foreclosure_Dashboard' / 'Delq_Parcels' (34,650) | the whole county parcel file with a land-bank program's working columns (contacts, notes); the Auditor's delinquent-only layer is read instead. |
+| OH | Ashtabula, Union delinquent tax lists | PDF (newspaper proof) or page no longer served. |
+
+
+### Code-enforcement, demolition, nuisance, weed and utility liens, catalog pass (2026-12-23)
+
+Discovery through catalog APIs only: the Socrata discovery API (`lien`, `liens`, `code
+enforcement lien`, `demolition lien`, `nuisance abatement`, `weed lien`, `water lien`,
+`abatement lien`, `mowing lien`, `municipal lien`, `special assessment lien`, `lot clearing`,
+`abatement`, `utility liens` and others), ArcGIS Hub dataset search (the same terms, first 500
+hits for `lien`, `liens`, `demolition`, `mowing`, `abatement`) and the ArcGIS Online search API
+(title and tag searches, items modified 2025-2026). Each candidate was read live (fields, row
+count, latest row, publisher, licence, robots.txt).
+
+Built: `mo.independence.code_assessment_liens` (City of Independence MO code-enforcement,
+vacant-structure and dangerous-building special assessments, which the City states are
+"collected as a lien on the property": 391 parcels, 442 cases, $331,516 current balance on
+2026-12-23, by Jackson County APN = `mo.jackson.parcels` PARID without dashes, 150/150; creditor
+the City as publisher; no date published, so dated as read; MO run, weekly listing snapshot).
+
+Not built:
+
+| Candidate | Reason |
+|---|---|
+| City of Tyler TX "Unpaid Liens" (ArcGIS Online, edited 2026-07) | 47 parcels with a total lien amount by Smith CAD id, but the layer and item do not say what the liens are for (demolition, mowing, paving or other): not classifiable without inference. |
+| City of Denton TX "LienDataAGO_gdb" (mowing liens: admin charge, mowing cost, county recording number) | Last lien filed 2024-09-27, layer last edited 2025-01: no 2025-2026 rows. |
+| Hopkinsville KY "LienProperty" (City GIS account, edited 2026-03; 509 parcels, Year 2026, Amount_Due) | No description: the kind of lien (city tax bill or code charge) is not stated. |
+| City of Thomasville NC "Geocoded_Liens" (lot cleaning and demolition liens) | 66 rows, latest 2024-03; address only. |
+| City of Boynton Beach FL "Active Liens version 2" | Code case ids and addresses only: no date or amount, edited 2024-11. |
+| Coolidge AZ "Property_Liens" | 232 polygons with no parcel id; latest lien 2024-12. |
+| Ocala FL "Lien_Data_Update" | A 2018 planning extract of code-lien parcels. |
+| Paducah / McCracken KY "Liened and Condemned Properties" | The layer holds no rows. |
+| City of Decatur IL "Liens" (code enforcement) | The service on maps.decaturil.gov does not answer; item last modified 2023. |
+| NYC DOF "Property Charges Balance" (`scjx-j6np`) | Outstanding balances by generic charge code (CHG, SAC, SAF ...) whose meaning is only in an attached data dictionary; HPD emergency repair charges are already loaded (`ny.nyc.hpd_omo_charges`, `ny.nyc.hpd_hwo_charges`). |
+| San Jose CA "Weed Abatement Lots", weed-abatement survey and inspection layers (Fresno, Merced, Elk Grove, Hemet, Temecula, San Bernardino County) | City-owned lots or inspection records, not liens. |
+| Lawrence KS, Raleigh NC, Houghton Lake MI special-assessment layers | Improvement-district assessments, not code, demolition, nuisance, weed or utility charges. |
+| Bloomington IN delinquent utility accounts (`bzzd-26re`) | Monthly counts only (as before). |
+
+## Public map catalogs, searched by record type (2026-12-28)
+
+`equity.discovery` now looks for owners, deeds, mortgages, liens, judgments and releases as well as
+sales and tax debts, in ArcGIS Online, Socrata and data.gov, and ranks a find by the gap it fills.
+Loaded from the first runs and from the 174 tax-debt map layers found by hand: `la.caddo.parcels`,
+`pa.allentown.parcels`, `va.fairfax_city.parcels`, `oh.washington_twp_montgomery.delinquent_taxes`,
+`oh.fulton.property_sales`.
+
+| Layer | Why not loaded |
+|---|---|
+| King County WA "Parcel Sales Last 3 Years" (114,242 sales with seller and buyer) | The county gives the same sales as a file only after an acknowledgement under RCW 42.56.070(9) (no commercial use of a list of individuals). The map layer does not ask, but the rule is the same: the owner decides after a legal read |
+| Snohomish County WA "Recent Property Sales" (22,473) | The sale date is printed as a month ('Jan-2025'), with no seller or buyer: a day would be a guess |
+| Guam "25 Tax Roll 26 Parcel Layer" (26,000 parcels with owners; Tax_Due is the year's bill, not a debt) | The configs cover the 50 states and DC, and no debt list held is in Guam |
+| Clark County OH "Mortgage Codes 900 to 904" (2,635) | The company paying the tax bill, by code: not a recorded mortgage |
+| Emporia KS tax parcels (9,283 with owners) | Kansas bars selling to people on a list of names taken from public records (K.S.A. 45-230): the owner decides, with `20079` |
+| Boynton Beach FL "Active Liens version 2" (819) | November 2024 copy: address and case number, no amount, owner or parcel number |
+| North Dakota special assessment maps (Napoleon, Mandan, Hazelton, Turtle Lake), Houghton Lake MI | District maps by engineering firms: a planned charge per lot, not a debt |
+| Hopkinsville KY, Hot Springs AR and Independence MO city liens | Already configured on other branches (`ky.hopkinsville.city_liens`, `ar.hot_springs.housing_liens`, `mo.independence.code_assessment_liens`) |
+| Frederick County VA delinquency map; Lawrence County PA sheriff sale and repository maps | robots.txt disallows the service |
+| Harris County TX "TaxSales_ALL" | Needs a login token |
+| Yavapai AZ tax sale parcels, Crow Wing MN tax forfeit, Jackson MO tax foreclosure sale, Lafayette LA adjudicated (LEDA), Ottawa MI sales | Listed in the catalog; the service no longer answers |
+| Delinquent Property Tax / Special Tax (26,262 rows, ArcGIS user bfritsch) | A March 2023 copy by a private account that does not name its county |
+| City of Spartanburg SC "TaxSale_Properties_2026" (189) | Column names lost (`L0Tax_S_38`): which column is the amount is a guess |
+| Gregg County TX "Delinquent Accounts" (403, City of Longview) | No amount, year or account: only that a parcel is on a list |
+| Clarksville IN 2025 delinquent (35), Cochise AZ over-the-counter tax deeds (18), Northampton PA repository (47), Eaton MI (11), Stearns MN (8), Marquette WI (4), Aitkin MN (15), Racine WI (1) | Too few rows for a loader of their own; most are government-owned after foreclosure |
+| East Baton Rouge LA adjudicated, Caddo Parish adjudicated | The adjudicated parcels are already held (`la.*.adjudicated_property`) or are a filter on the parcel layer |
+| Water-rights "adjudication" maps, research and story maps, NG911 and drawing "repositories" (the other 110 or so) | Not tax or court debts |
+
+ArcGIS Hub's own search is a copy of ArcGIS Online with a 60-second crawl delay, and OpenDataSoft's
+robots.txt disallows its API: neither is searched.
+
+## Counties with no debt list, checked 2026-12-28
+
+Built: `sc.florence.delinquent_tax_sale` (717 parcels and 263 mobile homes),
+`mt.stillwater.delinquent_taxes` (636 accounts, $638,639.05), `mt.sanders.delinquent_taxes`
+(208 accounts, $342,513.96), `mt.gallatin.delinquent_taxes` (1,575 parcels, $5,661,376.24),
+`sd.lawrence.delinquent_taxes` (408 parcels, $1,013,059.93) and `tn.weakley.delinquent_taxes`
+(498 receipts, $192,877.50).
+
+| County | What it posts | Why not |
+|---|---|---|
+| Johnston NC | Delinquent tax file as of December 1, 2026 (`/files/taxoffice/`) | robots.txt disallows `/files/` |
+| Cumberland NC | Delinquent tax page | robots.txt names ClaudeBot and disallows `/` |
+| Solano CA | Power-to-sell parcels (PDF) | robots.txt disallows `*.pdf` |
+| Carbon UT | Tax sale notices, 2023 to 2026 | robots.txt disallows `/wp-content/`, where the files are |
+| Ida IA | 2026 publication list on iowatreasurers.org | robots.txt names ClaudeBot and disallows `/` |
+| Muscogee GA (Columbus) | Tax sale list with owner, taxes and opening bid, as a page table | Empty between sales on 2026-12-28; worth another look before a sale |
+| Oconee SC | Sale list | Taken down after the November 9, 2026 sale |
+| Redwood MN | 2026 delinquent list | The file is gone from the county's new site |
+| Marin CA | Power-to-sell notice of 2024 | Two years old; no sale scheduled |
+| Davis UT | Minutes of the May 2026 sale | Results of parcels sold, not a list of debts |
+| Saline KS | Tax foreclosure petition list (120 items, updated November 10, 2026) | The site answers its pages with a bot check ("Just a moment..."), so its terms cannot be read |
+| Buffalo NE | 2026 delinquent tax list | The site's disclaimer prohibits commercial use without the county's written consent |
+| Greene MO | 2026 tax sale delinquent property list | The list says "for research purposes only" and prohibits any use the Collector has not authorized |
+| Pierce WA | Foreclosure parcel list with owners and tax owed | Taken down after each sale; the 2027 list is due by the end of August 2027 |
+| Mayes, Bryan, Beckham OK | June 2026 resale notices on oktaxrolls.com | The resale is over: parcels were redeemed or sold |
+| Flathead MT | Delinquent real estate and personal property tax lists | robots.txt bars `/smbstorage`, the folder both files are in |
+| Glacier MT, Newton GA | Delinquent tax lists | The sites answer 403 to every request, robots.txt included |
+| Knox TN | Tax Sale 25 results and confirming decree (June 2026) | Results of parcels sold, not a list of debts; the next sale's list is published when the court sets a date |
+| Warren OH | Auditor's 2026 delinquent tax list | robots.txt bars ClaudeBot by name from the whole site |
+| Dodge WI | October 2026 in rem petition (48 parcels) | The page answers with a bot check |
+| Arlington VA | Delinquent real estate, business and vehicle tax lists (December 7, 2026) | The site's terms allow downloads "for non commercial, personal use only" |
+| Gloucester VA | Delinquent tax lists as of June 30, 2026 | The host the files are on answers 403 to every request |
+| Carver MN, Pennington MN | Delinquent tax pages | The sites refuse the request |
+| Gooding ID | Pending tax deeds, 3 parcels | The deadline passed on May 18, 2026 |
+| Hawkins TN | Chancery Court delinquent taxes | Only on CitiSen Portal, skipped by the owner |
+| Roane TN, Bonner ID, Clark ID | Tax sale pages | No list posted on 2026-12-28 |
+| Oglala Lakota SD | Delinquent tax list | robots.txt bars ClaudeBot and anthropic-ai from the whole site |
+| Brown SD | Notice of delinquency (December 1, 2026) | Only in a newspaper; none linked from the treasurer's page |
+
+## Owner lists for the 15 tax debt lists that had none (2026-12-28)
+
+Found and loaded: `pa.cambria.parcels`, `pa.scranton.parcels` and, from the Virginia commissioners'
+"View Property Cards" and treasurers' ticket searches (`equity.adapters.va_property_cards`),
+`va.buchanan.property_cards`, `va.cumberland.property_cards`, `va.sussex.property_cards` and
+`va.surry.parcel_owners`. Not found, or not usable:
+
+| Place | Looked at | Why not |
+|---|---|---|
+| Giles VA | the treasurer's Real Estate Public Inquiry and the property card search | the lookup answers "options are currently unavailable" and the cards HTTP 500 (2026-12-28); a setup like Surry's (accounts to 14,500) would read it once it is back |
+| Lehigh PA | the county's `ATestParcel` layer (135,974 owner points, updated monthly) | the item's licence: "For use in Lehigh County Domains only". A 2024 copy in a county intern's account comes from the same layer and was not used |
+| Wayne PA | the county's `TaxParcels` layer (57,602 parcels with owners) | the GIS Data Terms of Use bar querying its map services from any script, and list only address points and road centerlines as open |
+| Armstrong PA | ArcGIS Online, the county's site | no county layer; `Kiski_Parcels` (2018, a private account) asks for a token. No free assessment search found |
+| Lackawanna PA outside Scranton | `lackawanna_county_pa_parcels` (a vendor's account) | asks for a token. Scranton's own layer covers the city's list |
+| Caroline and Howard MD | opendata.maryland.gov's SDAT files, ArcGIS Online | the state's open data leaves owner names out; the SDAT search site, which has them, forbids automated collection |
+| Tillamook OR | ArcGIS Online, query.co.tillamook.or.us/PSO | only Bay City's 1,823 taxlots, in a student's account; the county's property search needs a browser running its JavaScript |
+| Cumberland TN | `CumberlandCoParcels_0423` (65,395 parcels with owners), the state's assessment site | the layer is in an unnamed person's account with no licence or source; assessment.cot.tn.gov answers 403 |
+
+## Pilot counties: unpaid property tax, checked 2026-12-30
+
+Property tax is paid ahead of a judgment, so a parcel's unpaid tax comes off its equity first.
+
+| Place | What it posts | What we do |
+|---|---|---|
+| Westchester NY | No county list: each city and town enforces its own taxes | See the cities and towns below |
+| Mount Vernon NY | Every property two or more years behind, December 18, 2024 (660 rows, owner and amount) | **Built**: `ny.mount_vernon.delinquent_taxes` |
+| Mount Vernon NY | 2026 foreclosure petition; September and December 2025 lien sale lists | Not read: the same liens under the same serial numbers. The petition prints no amount |
+| Yonkers, Greenburgh NY | Not known | The sites answer 403 to every request |
+| Peekskill NY | A 2026 petition is reported in the press; the city sends its list to people who sign up | No file linked from the pages read |
+| Town of Rye NY | January 2025 petition | The page is gone |
+| White Plains, New Rochelle, other towns | Published in a newspaper (White Plains says so) | No list found on their sites; not every page was read |
+| Butler PA | Upset, judicial, repository and surplus lists | Already read: `pa.butler.upset_sale` and three more |
+| Dauphin PA | Upset and judicial sale lists | Taken down after the 2026 sales; look again before the 2027 upset sale |
+| Dauphin PA | Repository list, November 16, 2026 (7 pages) | Not read: no owner, no tax owed and an empty bid column, for lots no one bought, some since 1983 |

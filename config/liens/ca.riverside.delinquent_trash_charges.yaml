@@ -1,0 +1,51 @@
+source_id: ca.riverside.delinquent_trash_charges
+state: CA
+county_fips: "06065"   # Riverside County, unincorporated areas
+# Riverside County Department of Environmental Health: trash collection charges for 2025 still unpaid,
+# confirmed by the Board of Supervisors as special assessments for the 2026 tax roll on July 14, 2026
+# (Resolution 2026-031, item 21.2), the date used here. Exhibit A, printed May 13, 2026, is 20 pages
+# of parcel number and charge, five to a line: 8,062 lines on 8,020 parcels, $4,796,500.33, the total
+# it prints. An owner could still pay until July 24, 2026, and what was paid by then is not marked.
+# One parcel is listed twice with the same charge; the second is kept once.
+# No name is printed: the parcel ties the debt to its owner.
+# Only the exhibit's pages are read. The rest of the file holds residents' letters to the board.
+# Some numbers are printed with ten digits; the county's map leaves out the last. Read that way they
+# are 8,019 parcels, and 8,012 of them are in ca.riverside.parcels (2026-12-28).
+# A new file each July at a new address. Debt kind: utility_lien.
+api: pdf
+url: https://media.rivcocob.org/proceeds/2026/p2026_07_14_files/21.02001.pdf
+files:
+  "2026-07-14": https://media.rivcocob.org/proceeds/2026/p2026_07_14_files/21.02001.pdf
+pdf_engine: pdfminer
+pdf_pages:
+  "2026-07-14": [12, 31]
+header: APN
+pdf_blocks:
+  columns: [10, 130, 248, 366, 484]
+  start: '^\s*[0-9]{9,10}\s*\$\s*[0-9,]+\.[0-9]{2}\s*$'
+  run_sep: " "
+  line_sep: " // "
+  fields:
+    parcel_number: '^\s*([0-9]{9,10})\s'
+    charge: '^[^$/]*\$\s*([0-9,]+\.[0-9]{2})'
+  require: [parcel_number, charge]
+listed_on: list_date
+list_date: "2026-07-14"
+date_field: list_date
+uid: [parcel_number, charge]
+doc_type: STATUTORY_LIEN
+doc_type_raw: Riverside County special assessment for unpaid trash collection charges
+amount: charge
+parties:
+  - {role: creditor, const: "Riverside County Department of Environmental Health (unpaid trash charges)", person_names: false}
+parcel:
+  kind: pin
+  field: parcel_number
+  county_fips: "06065"
+  rewrite: {pattern: '^([0-9]{9})[0-9]$', replace: '\1'}
+terms:
+  url: https://media.rivcocob.org/proceeds/2026/p2026_07_14_files/21.02001.pdf
+  summary: "Clerk of the Board of Supervisors, County of Riverside: minutes of July 14, 2026, a free public PDF, no login, CAPTCHA or fee; no reuse limit stated in the file. The host has no robots.txt."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free

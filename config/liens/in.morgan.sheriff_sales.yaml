@@ -1,4 +1,8 @@
 source_id: in.morgan.sheriff_sales
+# PAUSED 2026-12-28 on the owner's words ("any data we hold that is againist terms and services
+# pause the adapter"): www.in.gov's terms (https://www.in.gov/core/terms_of_use.html) allow personal
+# use only and bar storage in a retrieval system without written permission. In config/refresh.yaml's
+# `held` list; do not refresh by hand. The stored rows stay as they are.
 state: IN
 county_fips: "18109"   # Morgan County IN (Martinsville)
 # Morgan County IN Sheriff's Office "Upcoming Sheriff's Sales" (in.gov/sheriffs/morgan): each
@@ -9,8 +13,8 @@ county_fips: "18109"   # Morgan County IN (Martinsville)
 # '----CANCELLED' after the name, cut into sale_note (the judgment still stands). No case
 # number, plaintiff or parcel is printed, so a sale is keyed by name and street and dated by
 # the sale date (the judgment date is not published). Names are 'First Last'; two named
-# parties are separated by ', ' ('Casa Ricca Investments, Jeffrey Rose'); 'Thomas & Cassandra
-# Tackett' stays one name (splitting at '&' would leave a bare first name). The page lists
+# parties are separated by ', ' ('Testowner Investments, Bob Testroe'); 'Bob & Ann
+# Testowner' stays one name (splitting at '&' would leave a bare first name). The page lists
 # upcoming sales only, so each poll is kept (append_polls). One EXECUTION per sale; debt kind
 # foreclosure (mostly mortgage foreclosures).
 # Each sale is also a forced_sale row (adapter_version 2): type mortgage_judicial (the page
