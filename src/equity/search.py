@@ -88,7 +88,7 @@ DEBT_TYPES = (
 )  # fmt: skip
 OWING_ROLES = ("debtor", "borrower", "grantor", "defendant")  # who owes, on such a document
 SIMILAR_MIN = 0.90
-CASE_DIGITS = 4  # a search with fewer digits is not read as a court's case number
+CASE_DIGITS = 4  # a search with fewer digits is not read as a court's case number, nor is 2020
 # A federal docket number: office, year, kind and sequence, then the judge, the chapter or a
 # defendant, which say nothing of which case it is ("26-64253-jwc", "26-34102-dwh7",
 # "1-26-40528-ess", "1:19-cv-01234-ABC-DEF"). Nothing else may follow: "94-1234 MAIN LLC" is a name.
@@ -818,10 +818,12 @@ def _by_case_number(con: duckdb.DuckDBPyConnection, typed: str, state: str | Non
     office and kind (_DOCKET); the FJC's list prints 1:19-cv-01234 as 1901234. Courts share
     numbers, so each hit names its court and its case's ref."""
     number = re.sub(r"[^0-9A-Z]", "", typed.upper())
-    if (sum(ch.isdigit() for ch in number) < CASE_DIGITS or kind == "business"
-            or not _has(con, "cases")):  # fmt: skip
+    digits = sum(ch.isdigit() for ch in number)
+    if (digits < CASE_DIGITS or (digits == CASE_DIGITS and typed.strip().isdigit())
+            or kind == "business" or not _has(con, "cases")):  # fmt: skip
         return []
-    m = re.match(_DOCKET, typed)
+    spaced = re.fullmatch(r"[\d:\s-]+(?:[A-Za-z]{2}[\d\s-]+)?", typed)  # 1:19 cv 01234
+    m = re.match(_DOCKET, re.sub(r"\s+", "-", typed.strip()) if spaced else typed)
     inside = _in_cases(con, number, m)
     if not inside and re.fullmatch(r"\d{7}", typed.strip()):  # 2634102 for 26-34102
         inside = _in_cases(con, number, re.match(_DOCKET, f"{number[:2]}-{number[2:]}"))
@@ -1028,8 +1030,10 @@ def _annotate(
     cases = [r for r in con.execute(
         f"SELECT source_id, party_id, case_uid, role FROM case_parties "  # noqa: S608
         f"WHERE party_id IN {_in(ids)}").fetchall() if (r[0], r[1]) in mine]  # fmt: skip
-    owed = _judgments_owed(con, {(str(s), str(p), str(c)): role in OWING_ROLES
-                                 for s, p, c, role in sorted(cases, key=_owes_last)})  # fmt: skip
+    # a party both sides name is one who may owe: its owing role is kept
+    owed = _judgments_owed(con, {
+        (str(s), str(p), str(c)): str(role) for s, p, c, role in sorted(
+            cases, key=lambda r: (r[3] in OWING_ROLES, r[3] == "debtor"))})  # fmt: skip
     roles = [r for r in con.execute(
         f"SELECT source_id, party_id FROM business_roles WHERE party_id IN {_in(ids)}"  # noqa: S608
     ).fetchall() if (r[0], r[1]) in mine]  # fmt: skip
@@ -1069,16 +1073,12 @@ def _annotate(
     _annotate_matcher(con, hits)
 
 
-def _owes_last(row: tuple[Any, ...]) -> bool:
-    """Sort key of case_parties rows: a party both sides name is one who may owe."""
-    return row[3] in OWING_ROLES
-
-
-def _judgments_owed(con: duckdb.DuckDBPyConnection, cases: dict[tuple[str, str, str], bool]
+def _judgments_owed(con: duckdb.DuckDBPyConnection, cases: dict[tuple[str, str, str], str]
                     ) -> dict[tuple[str, str], list[float | None]]:  # fmt: skip
     """(source, party) -> the principal of each court judgment against the party, from its cases
-    ((source, party, case) -> whether its role there is one that owes): the judgments the court
-    says it owes and, of those the court names nobody for, the ones in cases where it owes."""
+    ((source, party, case) -> its role): the judgments the court says it owes and, of those the
+    court names nobody for, the ones in cases it is a debtor of, or a defendant of where the
+    court names no debtor (as court_judgments reads them)."""
     if not cases or not _has(con, "judgment_ids"):
         return {}
     by_case: dict[tuple[str, str], dict[str, float | None]] = defaultdict(dict)
@@ -1093,8 +1093,14 @@ def _judgments_owed(con: duckdb.DuckDBPyConnection, cases: dict[tuple[str, str, 
             "SELECT source_id, party_id, judgment_uid FROM judgment_obligors "  # noqa: S608
             f"WHERE judgment_uid IN {_in(entered)}").fetchall():  # fmt: skip
             named[(str(s), str(uid))].add(str(p))
+    unnamed = {c for (s, c), js in by_case.items() if any((s, uid) not in named for uid in js)}
+    unsure = unnamed & {c for (_s, _p, c), role in cases.items() if role == "defendant"}
+    has_debtor = {(str(s), str(c)) for s, c in con.execute(
+        "SELECT source_id, case_uid FROM case_parties WHERE role = 'debtor' "  # noqa: S608
+        f"AND case_uid IN {_in(unsure)}").fetchall()} if unsure else set()  # fmt: skip
     out: dict[tuple[str, str], list[float | None]] = defaultdict(list)
-    for (s, p, c), owes in sorted(cases.items()):
+    for (s, p, c), role in sorted(cases.items()):
+        owes = role in OWING_ROLES and (role != "defendant" or (s, c) not in has_debtor)
         for uid, principal in sorted(by_case.get((s, c), {}).items()):
             who = named.get((s, uid))
             if p in who if who else owes:

@@ -149,7 +149,7 @@ def test_with_no_obligors_named_the_whole_case_counts(con: Any) -> None:
 
 @pytest.mark.parametrize(("typed", "found"), [
     ("1:19-cv-12", True), ("1:19-cv-00012-ABC", True), ("19-cv-12", True),
-    ("19-cv-00012", True), ("1:19cv00012", True), ("2:19-cv-00012", False),
+    ("19-cv-00012", True), ("1:19cv00012", True), ("1:19 cv 00012", True), ("2:19-cv-00012", False),
     ("1:19-cr-00012", False), ("1:20-cv-00012", False),
 ])  # fmt: skip
 def test_office_kind_year_and_sequence_decide(con: Any, typed: str, found: bool) -> None:
@@ -175,3 +175,19 @@ def test_nobody_is_charged_with_a_judgment_that_names_others(con: Any) -> None:
     assert (owes["c1-1"], owes["c1-2"], owes["c1-0"]) == ((3, 951), (1, 1), (1, 7))
     con.execute("DROP TABLE judgment_obligors")
     assert _owes(con, "50919-18")["c1-2"] == (4, 958)
+
+
+def test_a_defendant_owes_nothing_where_the_court_names_a_debtor(con: Any) -> None:
+    con.execute("UPDATE case_parties SET role = 'defendant' WHERE party_id = 'c1-2'")
+    con.execute("UPDATE case_parties SET role = 'debtor' WHERE party_id = 'c1-1'")
+    _judgments(con, ("c1", "j1", 900, []))
+    owes = _owes(con, "50919-18")
+    assert (owes["c1-1"], owes["c1-2"]) == ((1, 900), (0, None))
+    con.execute("UPDATE case_parties SET role = 'defendant' WHERE party_id = 'c1-1'")
+    owes = _owes(con, "50919-18")
+    assert owes["c1-1"] == owes["c1-2"] == (1, 900)
+
+
+def test_a_bare_year_is_a_name(con: Any) -> None:
+    con.execute("UPDATE cases SET case_number = '2020' WHERE case_uid = 'c1'")
+    assert not _found(con, "2020")
