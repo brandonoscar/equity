@@ -10,6 +10,15 @@
 # text was read again on checked_on, or names this use outright; medium = read earlier, or its
 # reach to this data is a judgement.
 pauses:
+  # Not barred: nothing to read until then. The county posted its new roll before the loader had
+  # read the old one, and every run spent 27 minutes to find that out and failed. Take it out on
+  # 2027-06-16, the first day the new roll's unpaid tax is late.
+  - sources: [co.saguache.delinquent_taxes]
+    says: "nothing to read until 2027-06-16: the new tax roll is posted and none of it is late yet"
+    published: "the county treasurer's account pages, as the loader read them"
+    sure: high
+    checked_on: 2026-12-30
+
   # robots.txt closes the whole site to Claude's crawler by name (owner's rule of 2026-12-17:
   # a bar where it closes the paths used). The configs were written when only `*` was read.
   - sources: [ne.lancaster.parcels, ne.lancaster.recent_sales]
