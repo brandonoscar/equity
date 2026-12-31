@@ -657,8 +657,12 @@ the case ended: the source's own `judgment_event` rows first (satisfied or vacat
 judgment of the case has ended; `satisfaction_text` then reads `judgment_event: satisfied`;
 a partial payment, or a case where only some judgments ended, is a partial satisfaction with
 the amount paid where the source prints it), else the first docket entry mentioning a
-satisfaction or vacatur. The index reads the events from `judgment_events`; until it loads
-that table, only the docket text counts. `debt_status` and `debt_status_reason` give one
+satisfaction or vacatur. The index reads the events from `judgment_events`, loaded from the
+lake's `judgment_event` table; a source with no such events falls back to the docket text.
+An ending does not count when the judgment was renewed or revived after it, when the docket sets
+that satisfaction aside or gives it as one defendant's, or when its date is in the future or
+before the judgment was entered: the case stays open and `partial_satisfaction_text` says why.
+`debt_status` and `debt_status_reason` give one
 status per case (`equity.debt_status`): paid or vacated from a dated ending, else the case's
 printed status word as `config/debt_status.yaml` maps it (open, paid, dismissed, ...); a word
 the config does not list stops the build. A partial satisfaction (the entry

@@ -2368,6 +2368,8 @@ def _print_judgments(rows: list[dict[str, Any]], totals: dict[str, Any] | None =
         if r.get("partial_satisfied_on"):
             print(f"     partly satisfied {r['partial_satisfied_on']}: "
                   f"{r.get('partial_satisfaction_text') or ''}")  # fmt: skip
+        elif r.get("partial_satisfaction_text"):  # an ending that does not count, and why
+            print(f"     still standing: {r['partial_satisfaction_text']}")
         print(
             f"     parcel {r['parcel_uid'] or '-'}: {_money(r['parcel_value']) or '?'} "
             f"{r['value_basis'] or ''} {r['value_tax_year'] or ''}; {seniors} senior "

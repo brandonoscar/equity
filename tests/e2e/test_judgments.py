@@ -496,6 +496,107 @@ def test_court_judgments_read_the_sources_own_endings(tmp_path: Path) -> None:
     assert f"{CIV}:c1" not in open_refs and f"{CIV}:c3" in open_refs
 
 
+def test_the_build_loads_judgment_events_from_the_lake(tmp_path: Path) -> None:
+    """The real index build (not a hand-made table) loads the lake's judgment_event into
+    judgment_events, so court_judgments reads the source's own endings. Without the loader the
+    table stays empty and a satisfied judgment is listed as open."""
+    import copy
+
+    world = copy.deepcopy(COURT)
+    world[CIV]["judgment_event"] = [
+        {"judgment_uid": "j1", "event": "satisfied", "event_date": "2025-03-01"},
+        {"judgment_uid": "j6", "event": "vacated", "event_date": "2025-04-01"},
+        {"judgment_uid": "j3", "event": "partial_satisfaction", "event_date": "2025-05-01",
+         "amount": 1000}]  # fmt: skip
+    write_sources(tmp_path / "lake", world)
+    con = _index(tmp_path / "lake", tmp_path / "c.duckdb")
+    # the build loaded the events; no CREATE/store by hand
+    loaded = con.execute("SELECT count(*) FROM judgment_events").fetchone()
+    assert loaded and loaded[0] == 3
+    got = {r[0]: r[1:] for r in con.execute("""
+        SELECT DISTINCT judgment_ref, CAST(satisfied_on AS VARCHAR), satisfaction_text,
+               CAST(vacated_on AS VARCHAR), CAST(partial_satisfied_on AS VARCHAR)
+        FROM court_judgments""").fetchall()}  # fmt: skip
+    assert got[f"{CIV}:c1"][:3] == ("2025-03-01", "judgment_event: satisfied", None)
+    assert got[f"{CIV}:c6"][:3] == (None, None, "2025-04-01")
+    assert got[f"{CIV}:c3"][3] == "2025-05-01"
+    open_refs = {r["judgment_ref"] for r in search.judgments(
+        con, "FL", grades=("A", "B", "C"), collect_grades="ABCDF")}  # fmt: skip
+    assert f"{CIV}:c1" not in open_refs  # satisfied, no longer an open lead
+    assert f"{CIV}:c3" in open_refs  # only partly satisfied, still open
+
+
+ENDED = "2015-01-10"  # the day every judgment below was entered
+# case: (judgments, events (judgment, event, date[, amount]), docket lines, what is expected:
+# (satisfied_on, vacated_on, partial_satisfied_on, words of partial_satisfaction_text))
+ENDINGS: dict[str, tuple[int, list[tuple[Any, ...]], list[tuple[str, str]], tuple[Any, ...]]] = {
+    "plain": (1, [(0, "satisfied", "2016-01-01")], [], ("2016-01-01", None, None, None)),
+    "both ended": (2, [(0, "satisfied", "2016-01-01"), (1, "vacated", "2020-01-01")], [],
+                   ("2016-01-01", None, None, None)),
+    "one of two paid": (2, [(0, "satisfied", "2016-01-01")], [],
+                        (None, None, "2016-01-01", "1 of 2 judgments satisfied")),
+    # the docket's line of that same satisfaction must not end the whole case
+    "one of two, docket": (2, [(0, "satisfied", "2016-01-01")],
+                           [("2016-01-01", "SATISFACTION OF JUDGMENT")],
+                           (None, None, "2016-01-01", "1 of 2 judgments satisfied")),
+    "one of two vacated": (2, [(0, "vacated", "2016-01-01")], [],
+                           (None, None, None, "1 of 2 judgments vacated")),
+    "revived": (1, [(0, "satisfied", "2016-01-01"), (0, "revived", "2018-01-01")], [],
+                (None, None, None, "then renewed or revived 2018-01-01")),
+    "renewed": (1, [(0, "vacated", "2016-01-01"), (0, "renewed", "2024-01-01")], [],
+                (None, None, None, "then renewed or revived 2024-01-01")),
+    "before entry": (1, [(0, "satisfied", "2010-01-01")], [],
+                     (None, None, None, "before the judgment was entered")),
+    "year 3021": (1, [(0, "satisfied", "3021-03-01")], [],
+                  (None, None, None, "a date still to come")),
+    "printed twice": (1, [(0, "partial_satisfaction", "2016-01-01", 400)] * 2, [],
+                      (None, None, "2016-01-01", "partial_satisfaction, 400.00 paid")),
+    # an adapter that writes the line as "satisfied" does not free the other defendant
+    "as to one": (1, [(0, "satisfied", "2016-01-01")],
+                  [("2016-01-01", "SATISFACTION OF JUDGMENT AS TO TESTOWNER GONE QUILL ONLY")],
+                  (None, None, "2016-01-01", "AS TO TESTOWNER GONE QUILL")),
+    "set aside": (1, [(0, "satisfied", "2016-01-01")],
+                  [("2016-01-01", "SATISFACTION OF JUDGMENT"),
+                   ("2016-06-01", "ORDER VACATING SATISFACTION OF JUDGMENT")],
+                  (None, None, None, None)),
+}  # fmt: skip
+
+
+def test_only_an_ending_that_holds_ends_a_case(tmp_path: Path) -> None:
+    """A judgment another debtor still owes, one revived after its satisfaction, one whose
+    satisfaction the court set aside, and one whose ending has a date that cannot be right, all
+    stay open, and the row says why. A payment stored twice counts once."""
+    civ: dict[str, list[dict[str, Any]]] = {k: [] for k in (
+        "party", "court_case", "case_party", "judgment", "judgment_event",
+        "docket_entry")}  # fmt: skip
+    refs = {name: f"c{i}" for i, name in enumerate(ENDINGS)}
+    for name, (judgments, events, docket, _want) in ENDINGS.items():
+        c = refs[name]
+        civ["court_case"].append({"case_uid": c, "court_id": CIV})
+        civ["party"].append({"party_id": f"{c}d", "raw_name": f"TESTOWNER {c} QUILL"})
+        civ["case_party"].append({"case_uid": c, "party_id": f"{c}d", "role": "defendant"})
+        for i in range(judgments):
+            civ["judgment"].append({"judgment_uid": f"{c}j{i}", "case_uid": c, "principal": 1000,
+                                    "entered_on": ENDED, "judgment_type": "money"})  # fmt: skip
+        for k, (i, event, on, *amount) in enumerate(events):
+            civ["judgment_event"].append({"row_id": f"{c}e{k}", "judgment_uid": f"{c}j{i}",
+                                          "event": event, "event_date": on,
+                                          "amount": amount[0] if amount else None})  # fmt: skip
+        for k, (on, text) in enumerate(docket):
+            civ["docket_entry"].append({"case_uid": c, "entry_no": k, "entry_date": on,
+                                        "text": text})  # fmt: skip
+    write_sources(tmp_path / "lake", {CIV: civ})
+    con = _index(tmp_path / "lake", tmp_path / "c.duckdb")
+    got = {str(r[0]).split(":")[1]: r[1:] for r in con.execute("""
+        SELECT DISTINCT judgment_ref, CAST(satisfied_on AS VARCHAR), CAST(vacated_on AS VARCHAR),
+               CAST(partial_satisfied_on AS VARCHAR), partial_satisfaction_text
+        FROM court_judgments""").fetchall()}  # fmt: skip
+    for name, (*_, want) in ENDINGS.items():
+        row = got[refs[name]]
+        assert row[:3] == want[:3], name
+        assert (row[3] is None) if want[3] is None else want[3] in row[3], name
+
+
 def test_court_judgment_lists_delinquent_tax_ahead(tmp_path: Path) -> None:
     """A court judgment's senior items carry the same delinquent-tax line as judgments_ranked."""
     from equity.court_judgments import store_court_judgments
