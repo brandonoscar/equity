@@ -189,7 +189,7 @@ def test_a_run_takes_over_what_an_ended_run_of_its_workflow_left(store: Store) -
     name = source_lock.github_holder
     source_lock.take(store, SRC, name("lake", "812", "1"))
     for other in (name("refresh", "813", "1"), name("lake", "812", "1"), "a load on x"):
-        with pytest.raises(LockedError, match="being loaded by GitHub lake run 812.1"):
+        with pytest.raises(LockedError, match=r"being loaded by GitHub lake run 812\.1"):
             source_lock.take(store, SRC, other)
     assert source_lock.take(store, SRC, name("lake", "812", "2")).number == 2
     assert source_lock.take(store, SRC, name("lake", "813", "1")).number == 3
@@ -258,11 +258,21 @@ def test_a_lapsed_loader_refused_at_the_last_moment_stays_refused(
     assert "was taken by loader b" in push(store, tmp_path, holder="loader a").locked[0]
 
 
-def test_a_lock_that_never_reached_storage_releases_nothing(store: Store) -> None:
-    theirs = source_lock.take(store, SRC, "loader b")
-    ours = source_lock.Lock(**{**theirs.__dict__, "holder": "loader a", "token": "a"})
-    source_lock.release(store, ours)
-    source_lock.check(store, theirs)
+def test_a_lock_asked_for_and_never_got_does_not_shut_its_loader_out(
+    store: Store, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def killed(*_: object) -> bool:
+        raise KeyboardInterrupt
+
+    build(tmp_path, b"x")
+    monkeypatch.setattr(source_lock, "create", killed)
+    with pytest.raises(KeyboardInterrupt):
+        push(store, tmp_path, holder="loader a")
+    monkeypatch.undo()
+    source_lock.release(store, source_lock.take(store, SRC, "loader b"))
+    assert push(store, tmp_path, holder="loader a").locked == [] and stored(store) == b"x"
+    assert not (tmp_path / SRC / lake_sync.ASKED).exists()
+    assert not any(lake_sync.ASKED in k for k in store.transport.objects)  # type: ignore[attr-defined]
 
 
 def test_the_last_push_waits_for_a_loader_that_is_nearly_done(

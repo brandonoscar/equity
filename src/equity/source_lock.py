@@ -158,21 +158,14 @@ def keep(store: Store, source: str, holder: str, mine: Lock | None,
         last = current(store, source)
         if last and last.token == mine.token and last.live(_now()):
             return renew(store, mine)
-        # A lower number is from before mine, which was noted and never reached storage.
-        if (
-            last and last.token != mine.token and last.number >= mine.number
-        ):  # someone loaded it since: our parts may be stale
+        if last and last.token != mine.token:  # someone loaded it since: our parts may be stale
             raise LockedError(f"{source} was taken by {last.holder} at {last.taken_at}, after "
                               f"this load's lock lapsed")  # fmt: skip
     return take(store, source, holder, remember=remember)
 
 
 def release(store: Store, lock: Lock) -> None:
-    """Give the source up. Writes only this lock's own file, so a later holder is untouched, and
-    nothing where the lock never reached storage: another loader may have its number."""
-    last = current(store, lock.source)
-    if last is None or last.token != lock.token:
-        return
+    """Give the source up. Writes only this lock's own file, so a later holder is untouched."""
     store.upload(lock.key, Lock(**{**lock.__dict__, "released": True}).dump())
 
 
