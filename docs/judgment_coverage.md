@@ -1,6 +1,6 @@
 # Judgment coverage
 
-Rebuilt on 2026-12-28 by `uv run python -m equity.judgment_coverage --counts-only` from each judgment source's row counts in the lake (`_counts.json`):
+Rebuilt on 2026-12-30 by `uv run python -m equity.judgment_coverage --counts-only` from each judgment source's row counts in the lake (`_counts.json`):
 counts only, no party name is read. A *court* source holds judgment rows; a *list or
 index* source holds recorded documents (a lien list, or a recorder index whose
 instruments include deeds and mortgages, so its instrument count is not a count of
@@ -13,45 +13,46 @@ endings are below.
 | State | Court sources | Judgments | Event rows | Filing rows | List or index sources | Their instruments |
 |---|---:|---:|---:|---:|---:|---:|
 | AL | 0 | 0 | 0 | 0 | 1 | 102,396 |
-| CA | 0 | 0 | 0 | 11,279 | 4 | 2,569,668 |
-| CO | 0 | 0 | 0 | 0 | 2 | 1,412,126 |
-| CT | 0 | 0 | 0 | 0 | 1 | 612,864 |
+| CA | 0 | 0 | 0 | 30,532 | 7 | 3,288,160 |
+| CO | 0 | 0 | 0 | 0 | 3 | 1,545,284 |
+| CT | 0 | 0 | 0 | 0 | 1 | 612,863 |
 | DE | 0 | 0 | 0 | 0 | 2 | 1,207,438 |
 | FL | 3 | 25,589 | 26 | 2,201,539 | 15 | 18,525,104 |
-| GA | 3 | 8,269 | 2,442 | 0 | 3 | 753,661 |
+| GA | 6 | 21,799 | 12,004 | 0 | 3 | 753,661 |
+| IA | 1 | 261,933 | 261,933 | 0 | 0 | 0 |
 | ID | 0 | 0 | 0 | 168 | 1 | 35,505 |
 | IL | 0 | 0 | 0 | 0 | 3 | 422,155 |
-| IN | 1 | 51,558 | 0 | 51,951 | 0 | 0 |
+| IN | 1 | 51,640 | 0 | 52,788 | 0 | 0 |
 | KY | 0 | 0 | 0 | 0 | 3 | 621,012 |
 | LA | 0 | 0 | 0 | 0 | 1 | 14,754 |
 | MA | 0 | 0 | 0 | 0 | 1 | 23,100 |
 | MI | 0 | 0 | 0 | 0 | 1 | 587,794 |
-| MS | 0 | 0 | 0 | 0 | 3 | 482,773 |
-| MT | 0 | 0 | 0 | 0 | 1 | 226,586 |
-| NC | 0 | 0 | 0 | 0 | 8 | 1,029,736 |
-| NE | 0 | 0 | 0 | 0 | 38 | 712,474 |
+| MS | 0 | 0 | 0 | 0 | 5 | 782,240 |
+| MT | 0 | 0 | 0 | 0 | 3 | 242,231 |
+| NC | 0 | 0 | 0 | 0 | 9 | 1,217,299 |
+| NE | 0 | 0 | 0 | 0 | 47 | 867,164 |
 | NH | 0 | 0 | 0 | 0 | 1 | 236,081 |
-| NJ | 0 | 0 | 0 | 0 | 6 | 4,087,174 |
+| NJ | 0 | 0 | 0 | 0 | 7 | 4,170,661 |
 | NM | 0 | 0 | 0 | 0 | 2 | 75,933 |
-| NV | 0 | 0 | 0 | 12 | 4 | 335,550 |
-| NY | 1 | 101,244 | 40,894 | 101,244 | 6 | 20,556,305 |
-| OH | 27 | 348,380 | 49,140 | 244,433 | 8 | 7,553,351 |
+| NV | 1 | 44,002 | 4,550 | 12 | 5 | 529,761 |
+| NY | 1 | 101,244 | 40,894 | 223,977 | 7 | 21,907,292 |
+| OH | 28 | 351,237 | 49,156 | 244,433 | 9 | 7,657,282 |
 | OK | 0 | 0 | 0 | 0 | 1 | 413,983 |
-| OR | 0 | 0 | 0 | 17 | 11 | 931,197 |
+| OR | 0 | 0 | 0 | 37 | 12 | 1,051,021 |
 | PA | 16 | 489,066 | 113,424 | 489,066 | 2 | 601,200 |
 | RI | 0 | 0 | 0 | 0 | 1 | 51,095 |
 | SC | 0 | 0 | 0 | 0 | 2 | 5,254,444 |
 | TN | 1 | 1,969 | 2,124 | 0 | 1 | 1,287,213 |
-| TX | 12 | 850,685 | 29,004 | 13,167 | 15 | 2,028,254 |
-| UT | 1 | 2,864 | 0 | 0 | 1 | 17,165 |
+| TX | 13 | 890,078 | 34,250 | 13,167 | 15 | 2,028,254 |
+| UT | 2 | 30,602 | 0 | 0 | 2 | 554,588 |
 | WA | 0 | 0 | 0 | 0 | 6 | 2,349,792 |
-| WV | 0 | 0 | 0 | 0 | 33 | 2,325,520 |
+| WV | 0 | 0 | 0 | 1,870 | 34 | 2,343,194 |
 
-## States with no state or local judgment source loaded (17)
+## States with no state or local judgment source loaded (16)
 
 Federal district courts cover these states only through the federal sources.
 
-AK, AR, AZ, DC, HI, IA, KS, MD, ME, MN, MO, ND, SD, VA, VT, WI, WY
+AK, AR, AZ, DC, HI, KS, MD, ME, MN, MO, ND, SD, VA, VT, WI, WY
 
 ## Every judgment source loaded
 
@@ -59,12 +60,16 @@ AK, AR, AZ, DC, HI, IA, KS, MD, ME, MN, MO, ND, SD, VA, VT, WI, WY
 |---|---|---|---:|---:|---:|---:|---:|
 | al.dekalb.recorder_index | AL | recorded_judgment_or_lien | 0 | 0 | 0 | 102,396 | 0 |
 | ca.calaveras.recorder_index | CA | recorded_judgment_or_lien | 0 | 0 | 0 | 148,357 | 0 |
+| ca.lassen.recorder_index | CA | recorded_judgment_or_lien | 0 | 0 | 1 | 47,698 | 0 |
+| ca.modoc.recorder_index | CA | recorded_judgment_or_lien | 0 | 0 | 289 | 25,187 | 0 |
 | ca.nevada.recorder_index | CA | recorded_judgment_or_lien | 0 | 0 | 0 | 1,464,973 | 0 |
 | ca.san_mateo.recorder_index | CA | recorded_judgment_or_lien | 0 | 0 | 11,279 | 870,969 | 0 |
 | ca.siskiyou.recorder_index | CA | recorded_judgment_or_lien | 0 | 0 | 0 | 85,369 | 0 |
+| ca.stanislaus.recorder_index | CA | recorded_judgment_or_lien | 0 | 0 | 18,963 | 645,607 | 0 |
 | co.eagle.recorder_index | CO | recorded_judgment_or_lien | 0 | 0 | 0 | 1,304,269 | 0 |
+| co.garfield.recorder_index | CO | recorded_judgment_or_lien | 0 | 0 | 0 | 133,158 | 0 |
 | co.grand.recorder_index | CO | recorded_judgment_or_lien | 0 | 0 | 0 | 107,857 | 0 |
-| ct.sots.liens | CT | recorded_judgment_or_lien | 0 | 0 | 0 | 612,864 | 0 |
+| ct.sots.liens | CT | recorded_judgment_or_lien | 0 | 0 | 0 | 612,863 | 0 |
 | de.newcastle.recorder_index | DE | recorded_judgment_or_lien | 0 | 0 | 0 | 665,739 | 0 |
 | de.sussex.recorder_index | DE | recorded_judgment_or_lien | 0 | 0 | 0 | 541,699 | 0 |
 | fl.brevard.recorder_index | FL | recorded_judgment_or_lien | 0 | 0 | 74,705 | 2,161,765 | 0 |
@@ -85,17 +90,21 @@ AK, AR, AZ, DC, HI, IA, KS, MD, ME, MN, MO, ND, SD, VA, VT, WI, WY
 | fl.volusia.recorder_index | FL | recorded_judgment_or_lien | 0 | 0 | 65,901 | 1,083,025 | 0 |
 | fl.wakulla.recorder_index | FL | recorded_judgment_or_lien | 0 | 0 | 4,463 | 101,553 | 0 |
 | fl.walton.recorder_index | FL | recorded_judgment_or_lien | 0 | 0 | 0 | 452,880 | 0 |
+| ga.clayton.court_judgments | GA | court_judgment | 6,237 | 6,064 | 0 | 0 | 6,983 |
 | ga.columbia.court_judgments | GA | court_judgment | 2,739 | 1,535 | 0 | 0 | 2,739 |
+| ga.dougherty.magistrate_judgments | GA | court_judgment | 3,346 | 984 | 0 | 0 | 3,277 |
 | ga.dougherty.recorder_index | GA | recorded_judgment_or_lien | 0 | 0 | 0 | 171,847 | 0 |
 | ga.magistrate.civil_judgments | GA | court_judgment | 5,366 | 785 | 0 | 0 | 7,602 |
 | ga.muscogee.recorder_index | GA | recorded_judgment_or_lien | 0 | 0 | 0 | 334,293 | 0 |
 | ga.newton.recorder_index | GA | recorded_judgment_or_lien | 0 | 0 | 0 | 247,521 | 0 |
 | ga.oconee.magistrate_judgments | GA | court_judgment | 164 | 122 | 0 | 0 | 161 |
+| ga.richmond.civil_judgments | GA | court_judgment | 3,947 | 2,514 | 0 | 0 | 5,021 |
+| ia.polk.sheriff_writs | IA | court_judgment | 261,933 | 261,933 | 0 | 0 | 157,878 |
 | id.washington.recorder_index | ID | recorded_judgment_or_lien | 0 | 0 | 168 | 35,505 | 0 |
 | il.chicago.doah_judgments | IL | administrative_judgment | 0 | 0 | 0 | 408,501 | 0 |
 | il.chicago.doe_judgments | IL | administrative_judgment | 0 | 0 | 0 | 12,716 | 0 |
 | il.chicago.vacant_building_judgments | IL | administrative_judgment | 0 | 0 | 0 | 938 | 0 |
-| in.hamilton.judgment_dockets | IN | court_judgment | 51,558 | 0 | 51,951 | 0 | 49,376 |
+| in.hamilton.judgment_dockets | IN | court_judgment | 51,640 | 0 | 52,788 | 0 | 49,457 |
 | ky.fayette.recorder_daily_notebook | KY | recorded_judgment_or_lien | 0 | 0 | 0 | 612 | 0 |
 | ky.fayette.recorder_index | KY | recorded_judgment_or_lien | 0 | 0 | 0 | 546,522 | 0 |
 | ky.henderson.recorder_index | KY | recorded_judgment_or_lien | 0 | 0 | 0 | 73,878 | 0 |
@@ -105,11 +114,16 @@ AK, AR, AZ, DC, HI, IA, KS, MD, ME, MN, MO, ND, SD, VA, VT, WI, WY
 | ms.copiah.recorder_index | MS | recorded_judgment_or_lien | 0 | 0 | 0 | 38,468 | 0 |
 | ms.desoto.recorder_index | MS | recorded_judgment_or_lien | 0 | 0 | 0 | 347,508 | 0 |
 | ms.lowndes.recorder_index | MS | recorded_judgment_or_lien | 0 | 0 | 0 | 96,797 | 0 |
+| ms.madison.recorder_index | MS | recorded_judgment_or_lien | 0 | 0 | 0 | 257,747 | 0 |
+| ms.marion.recorder_index | MS | recorded_judgment_or_lien | 0 | 0 | 0 | 41,720 | 0 |
+| mt.glacier.recorder_index | MT | recorded_judgment_or_lien | 0 | 0 | 0 | 11,617 | 0 |
+| mt.golden_valley.recorder_index | MT | recorded_judgment_or_lien | 0 | 0 | 0 | 4,028 | 0 |
 | mt.missoula.recorder_index | MT | recorded_judgment_or_lien | 0 | 0 | 0 | 226,586 | 0 |
 | nc.avery.recorder_index | NC | recorded_judgment_or_lien | 0 | 0 | 0 | 62,688 | 0 |
 | nc.columbus.recorder_index | NC | recorded_judgment_or_lien | 0 | 0 | 0 | 63,063 | 0 |
 | nc.forsyth.recorder_index | NC | recorded_judgment_or_lien | 0 | 0 | 0 | 520,471 | 0 |
 | nc.mcdowell.recorder_index | NC | recorded_judgment_or_lien | 0 | 0 | 0 | 66,482 | 0 |
+| nc.orange.recorder_index | NC | recorded_judgment_or_lien | 0 | 0 | 0 | 187,563 | 0 |
 | nc.robeson.recorder_index | NC | recorded_judgment_or_lien | 0 | 0 | 0 | 113,667 | 0 |
 | nc.surry.recorder_index | NC | recorded_judgment_or_lien | 0 | 0 | 0 | 97,663 | 0 |
 | nc.transylvania.recorder_index | NC | recorded_judgment_or_lien | 0 | 0 | 0 | 71,588 | 0 |
@@ -152,21 +166,34 @@ AK, AR, AZ, DC, HI, IA, KS, MD, ME, MN, MO, ND, SD, VA, VT, WI, WY
 | ne.merrick.recorder_index | NE | recorded_judgment_or_lien | 0 | 0 | 0 | 17,610 | 0 |
 | ne.nance.recorder_index | NE | recorded_judgment_or_lien | 0 | 0 | 0 | 7,930 | 0 |
 | ne.nemaha.recorder_index | NE | recorded_judgment_or_lien | 0 | 0 | 0 | 13,202 | 0 |
+| ne.nuckolls.recorder_index | NE | recorded_judgment_or_lien | 0 | 0 | 0 | 8,666 | 0 |
+| ne.pawnee.recorder_index | NE | recorded_judgment_or_lien | 0 | 0 | 0 | 6,426 | 0 |
+| ne.perkins.recorder_index | NE | recorded_judgment_or_lien | 0 | 0 | 0 | 8,567 | 0 |
+| ne.phelps.recorder_index | NE | recorded_judgment_or_lien | 0 | 0 | 0 | 17,377 | 0 |
+| ne.pierce.recorder_index | NE | recorded_judgment_or_lien | 0 | 0 | 0 | 14,884 | 0 |
+| ne.platte.recorder_index | NE | recorded_judgment_or_lien | 0 | 0 | 0 | 55,063 | 0 |
+| ne.red_willow.recorder_index | NE | recorded_judgment_or_lien | 0 | 0 | 0 | 18,661 | 0 |
+| ne.rock.recorder_index | NE | recorded_judgment_or_lien | 0 | 0 | 0 | 3,821 | 0 |
+| ne.saline.recorder_index | NE | recorded_judgment_or_lien | 0 | 0 | 0 | 21,225 | 0 |
 | nh.merrimack.recorder_index | NH | recorded_judgment_or_lien | 0 | 0 | 0 | 236,081 | 0 |
 | nj.burlington.recorder_index | NJ | recorded_judgment_or_lien | 0 | 0 | 0 | 786,274 | 0 |
 | nj.dol.wage_watchlist | NJ | administrative_judgment | 0 | 0 | 0 | 1,299 | 0 |
 | nj.dol.wall | NJ | administrative_judgment | 0 | 0 | 0 | 426 | 0 |
 | nj.hudson.recorder_index | NJ | recorded_judgment_or_lien | 0 | 0 | 0 | 3,298,962 | 0 |
+| nj.salem.recorder_index | NJ | recorded_judgment_or_lien | 0 | 0 | 0 | 83,487 | 0 |
 | nj.taxation.top_debtors_business | NJ | tax_warrant | 0 | 0 | 0 | 136 | 0 |
 | nj.taxation.top_debtors_individual | NJ | tax_warrant | 0 | 0 | 0 | 77 | 0 |
 | nm.hidalgo.recorder_index | NM | recorded_judgment_or_lien | 0 | 0 | 0 | 11,967 | 0 |
 | nm.rio_arriba.recorder_index | NM | recorded_judgment_or_lien | 0 | 0 | 0 | 63,966 | 0 |
 | nv.churchill.recorder_index | NV | recorded_judgment_or_lien | 0 | 0 | 0 | 62,669 | 0 |
+| nv.clark.justice_civil_judgments | NV | court_judgment | 44,002 | 4,550 | 0 | 0 | 42,848 |
 | nv.elko.recorder_index | NV | recorded_judgment_or_lien | 0 | 0 | 0 | 151,305 | 0 |
 | nv.esmeralda.recorder_index | NV | recorded_judgment_or_lien | 0 | 0 | 12 | 54,433 | 0 |
 | nv.humboldt.recorder_index | NV | recorded_judgment_or_lien | 0 | 0 | 0 | 67,143 | 0 |
+| nv.lyon.recorder_index | NV | recorded_judgment_or_lien | 0 | 0 | 0 | 194,211 | 0 |
 | ny.dtf.tax_warrants | NY | tax_warrant | 0 | 0 | 0 | 988,626 | 0 |
 | ny.dutchess.clerk_index | NY | recorded_judgment_or_lien | 0 | 0 | 0 | 475,849 | 0 |
+| ny.erie.clerk_index | NY | recorded_judgment_or_lien | 0 | 0 | 122,733 | 1,350,987 | 0 |
 | ny.nyc.acris.personal | NY | recorded_judgment_or_lien | 0 | 0 | 0 | 573,094 | 0 |
 | ny.nyc.acris.real | NY | recorded_judgment_or_lien | 0 | 0 | 0 | 14,000,242 | 0 |
 | ny.nyc.oath.judgments | NY | administrative_judgment | 0 | 0 | 0 | 3,738,526 | 0 |
@@ -190,6 +217,7 @@ AK, AR, AZ, DC, HI, IA, KS, MD, ME, MN, MO, ND, SD, VA, VT, WI, WY
 | oh.hamilton.recorder_index | OH | recorded_judgment_or_lien | 0 | 0 | 0 | 6,656,620 | 0 |
 | oh.hancock.judgment_liens | OH | court_judgment | 19,960 | 0 | 21,909 | 0 | 19,960 |
 | oh.hillsboro.municipal_civil_judgments | OH | court_judgment | 5,280 | 1,691 | 0 | 0 | 5,280 |
+| oh.knox.recorder_index | OH | recorded_judgment_or_lien | 0 | 0 | 0 | 103,931 | 0 |
 | oh.lebanon.municipal_civil_judgments | OH | court_judgment | 3,756 | 1,248 | 0 | 0 | 3,756 |
 | oh.meigs.judgment_liens | OH | court_judgment | 6,000 | 0 | 6,840 | 0 | 5,967 |
 | oh.meigs.recorder_index | OH | recorded_judgment_or_lien | 0 | 0 | 0 | 29,074 | 0 |
@@ -198,6 +226,7 @@ AK, AR, AZ, DC, HI, IA, KS, MD, ME, MN, MO, ND, SD, VA, VT, WI, WY
 | oh.perrysburg.municipal_civil_judgments | OH | court_judgment | 9,325 | 3,385 | 0 | 0 | 9,325 |
 | oh.portsmouth.municipal_civil_judgments | OH | court_judgment | 10,831 | 2,304 | 0 | 0 | 10,831 |
 | oh.rocky_river.municipal_civil_judgments | OH | court_judgment | 9,313 | 2,526 | 0 | 0 | 9,313 |
+| oh.sandusky.county_civil_judgments | OH | court_judgment | 2,857 | 16 | 0 | 0 | 2,857 |
 | oh.sandusky.judgment_liens | OH | court_judgment | 23,057 | 2,716 | 23,057 | 0 | 23,057 |
 | oh.south_euclid.municipal_civil_judgments | OH | court_judgment | 7,390 | 2,426 | 0 | 0 | 7,390 |
 | oh.trumbull.recorder_index | OH | recorded_judgment_or_lien | 0 | 0 | 0 | 245,208 | 0 |
@@ -209,14 +238,15 @@ AK, AR, AZ, DC, HI, IA, KS, MD, ME, MN, MO, ND, SD, VA, VT, WI, WY
 | oh.wayne.municipal_civil_judgments | OH | court_judgment | 11,087 | 3,871 | 0 | 0 | 11,082 |
 | ok.canadian.recorder_index | OK | recorded_judgment_or_lien | 0 | 0 | 0 | 413,983 | 0 |
 | or.benton.recorder_index | OR | recorded_judgment_or_lien | 0 | 0 | 7 | 114,480 | 0 |
+| or.clatsop.recorder_index | OR | recorded_judgment_or_lien | 0 | 0 | 0 | 85,660 | 0 |
 | or.harney.recorder_index | OR | recorded_judgment_or_lien | 0 | 0 | 0 | 15,098 | 0 |
-| or.klamath.recorder_index | OR | recorded_judgment_or_lien | 0 | 0 | 3 | 123,410 | 0 |
-| or.lincoln.recorder_index | OR | recorded_judgment_or_lien | 0 | 0 | 2 | 106,635 | 0 |
-| or.malheur.recorder_index | OR | recorded_judgment_or_lien | 0 | 0 | 0 | 44,102 | 0 |
+| or.klamath.recorder_index | OR | recorded_judgment_or_lien | 0 | 0 | 3 | 138,329 | 0 |
+| or.lincoln.recorder_index | OR | recorded_judgment_or_lien | 0 | 0 | 3 | 115,718 | 0 |
+| or.malheur.recorder_index | OR | recorded_judgment_or_lien | 0 | 0 | 0 | 46,165 | 0 |
 | or.polk.recorder_index | OR | recorded_judgment_or_lien | 0 | 0 | 3 | 136,872 | 0 |
-| or.tillamook.recorder_index | OR | recorded_judgment_or_lien | 0 | 0 | 0 | 69,922 | 0 |
-| or.umatilla.recorder_index | OR | recorded_judgment_or_lien | 0 | 0 | 2 | 103,904 | 0 |
-| or.wasco.recorder_index | OR | recorded_judgment_or_lien | 0 | 0 | 0 | 42,610 | 0 |
+| or.tillamook.recorder_index | OR | recorded_judgment_or_lien | 0 | 0 | 2 | 72,047 | 0 |
+| or.umatilla.recorder_index | OR | recorded_judgment_or_lien | 0 | 0 | 19 | 109,570 | 0 |
+| or.wasco.recorder_index | OR | recorded_judgment_or_lien | 0 | 0 | 0 | 42,918 | 0 |
 | or.wheeler.recorder_index | OR | recorded_judgment_or_lien | 0 | 0 | 0 | 2,975 | 0 |
 | or.yamhill.recorder_index | OR | recorded_judgment_or_lien | 0 | 0 | 0 | 171,189 | 0 |
 | pa.bradford.civil_judgments | PA | court_judgment | 6,765 | 2,282 | 6,765 | 0 | 6,670 |
@@ -251,7 +281,7 @@ AK, AR, AZ, DC, HI, IA, KS, MD, ME, MN, MO, ND, SD, VA, VT, WI, WY
 | tx.donley.recorder_index | TX | recorded_judgment_or_lien | 0 | 0 | 43 | 52,886 | 0 |
 | tx.falls.recorder_index | TX | recorded_judgment_or_lien | 0 | 0 | 360 | 30,026 | 0 |
 | tx.fayette.recorder_index | TX | recorded_judgment_or_lien | 0 | 0 | 0 | 86,704 | 0 |
-| tx.fort_bend.constable_sales | TX | court_judgment | 9 | 9 | 0 | 0 | 9 |
+| tx.fort_bend.constable_sales | TX | court_judgment | 11 | 11 | 0 | 0 | 11 |
 | tx.hardeman.recorder_index | TX | recorded_judgment_or_lien | 0 | 0 | 46 | 10,182 | 0 |
 | tx.harris.clerk.rp | TX | recorded_judgment_or_lien | 0 | 0 | 0 | 6,460 | 0 |
 | tx.harris.district.civil_judgments | TX | court_judgment | 25,631 | 0 | 0 | 0 | 73,516 |
@@ -268,12 +298,15 @@ AK, AR, AZ, DC, HI, IA, KS, MD, ME, MN, MO, ND, SD, VA, VT, WI, WY
 | tx.tom_green.recorder_index | TX | recorded_judgment_or_lien | 0 | 0 | 2,877 | 188,750 | 0 |
 | tx.travis.jp_civil_judgments | TX | court_judgment | 98,288 | 9,563 | 0 | 0 | 118,117 |
 | tx.washington.recorder_index | TX | recorded_judgment_or_lien | 0 | 0 | 766 | 83,108 | 0 |
+| tx.williamson.jp_civil_judgments | TX | court_judgment | 39,391 | 5,244 | 0 | 0 | 104,424 |
 | tx.wise.civil_judgments | TX | court_judgment | 4,681 | 836 | 0 | 0 | 9,380 |
 | us.epa.echo.judicial_cases | US | court_judgment | 7,602 | 0 | 0 | 0 | 6,895 |
 | us.fjc.idb.civil_judgments | US | court_judgment | 13 | 0 | 0 | 0 | 13 |
 | us.fjc.idb.direct.civil_judgments | US | court_judgment | 430,832 | 0 | 0 | 0 | 430,832 |
+| ut.courts.judgment_documents | UT | court_judgment | 26,473 | 0 | 0 | 0 | 40,537 |
 | ut.courts.tax_liens | UT | tax_warrant | 0 | 0 | 0 | 17,165 | 0 |
-| ut.courts.weekly_judgments | UT | court_judgment | 2,864 | 0 | 0 | 0 | 2,862 |
+| ut.courts.weekly_judgments | UT | court_judgment | 4,129 | 0 | 0 | 0 | 4,127 |
+| ut.washington.recorder_index | UT | recorded_judgment_or_lien | 0 | 0 | 0 | 537,423 | 0 |
 | wa.chelan.recorder_index | WA | recorded_judgment_or_lien | 0 | 0 | 0 | 1,261,201 | 0 |
 | wa.cowlitz.recorder_index | WA | recorded_judgment_or_lien | 0 | 0 | 0 | 226,521 | 0 |
 | wa.douglas.recorder_index | WA | recorded_judgment_or_lien | 0 | 0 | 0 | 421,586 | 0 |
@@ -285,6 +318,7 @@ AK, AR, AZ, DC, HI, IA, KS, MD, ME, MN, MO, ND, SD, VA, VT, WI, WY
 | wv.cabell.recorder_index | WV | recorded_judgment_or_lien | 0 | 0 | 0 | 181,826 | 0 |
 | wv.doddridge.recorder_index | WV | recorded_judgment_or_lien | 0 | 0 | 0 | 65,801 | 0 |
 | wv.fayette.recorder_index | WV | recorded_judgment_or_lien | 0 | 0 | 0 | 94,501 | 0 |
+| wv.gilmer.recorder_index | WV | recorded_judgment_or_lien | 0 | 0 | 1,870 | 17,674 | 0 |
 | wv.grant.recorder_index | WV | recorded_judgment_or_lien | 0 | 0 | 0 | 27,409 | 0 |
 | wv.greenbrier.recorder_index | WV | recorded_judgment_or_lien | 0 | 0 | 0 | 77,165 | 0 |
 | wv.hancock.recorder_index | WV | recorded_judgment_or_lien | 0 | 0 | 0 | 58,336 | 0 |
@@ -314,12 +348,12 @@ AK, AR, AZ, DC, HI, IA, KS, MD, ME, MN, MO, ND, SD, VA, VT, WI, WY
 | wv.wirt.recorder_index | WV | recorded_judgment_or_lien | 0 | 0 | 0 | 15,331 | 0 |
 | wv.wood.recorder_index | WV | recorded_judgment_or_lien | 0 | 0 | 0 | 200,678 | 0 |
 
-## Judgment sources with nothing in the lake (143)
+## Judgment sources with nothing in the lake (123)
 
 Listed in config/debt_kinds.yaml with a judgment kind, but the lake holds no judgment
 or instrument rows for them (not built yet, or built under another name).
 
-al.shelby.recorder_index, az.gila.recorder_index, az.yuma.recorder_index, ca.del_norte.recorder_index, ca.humboldt.recorder_index, ca.inyo.recorder_index, ca.lake.recorder_index, ca.modoc.recorder_index, ca.orange.recorder_index, ca.san_benito.recorder_index, ca.san_luis_obispo.recorder_index, ca.trinity.recorder_index, co.costilla.recorder_index, co.montrose.recorder_index, co.ouray.recorder_index, co.rio_grande.recorder_index, co.san_miguel.recorder_index, fl.duval.sheriff_writ_sales, fl.hillsborough.garnishment, fl.martin.recorder_index, fl.okaloosa.recorder_index, fl.osceola.recorder_index, ga.clayton.court_judgments, ga.dougherty.magistrate_judgments, ga.richmond.civil_judgments, ia.cerro_gordo.recorder_index, ia.hamilton.recorder_index, ia.polk.sheriff_writs, id.ada.recorder_index, id.blaine.recorder_index, id.bonneville.recorder_index, id.payette.recorder_index, id.teton.recorder_index, id.valley.recorder_index, ks.reno.recorder_index, mi.muskegon.recorder_index, mi.wexford.recorder_index, mn.mille_lacs.recorder_index, mt.gallatin.recorder_index, mt.lake.recorder_index, mt.lincoln.recorder_index, ne.chase.recorder_index, ne.furnas.recorder_index, ne.lancaster.recorder_index, ne.nuckolls.recorder_index, ne.pawnee.recorder_index, ne.perkins.recorder_index, ne.phelps.recorder_index, ne.pierce.recorder_index, ne.platte.recorder_index, ne.red_willow.recorder_index, ne.rock.recorder_index, ne.saline.recorder_index, ne.saunders.recorder_index, ne.scotts_bluff.recorder_index, ne.seward.recorder_index, ne.sioux.recorder_index, ne.stanton.recorder_index, ne.thayer.recorder_index, ne.thurston.recorder_index, ne.valley.recorder_index, ne.washington.recorder_index, ne.wayne.recorder_index, ne.webster.recorder_index, ne.york.recorder_index, nj.monmouth.recorder_index, nj.union.recorder_index, nm.otero.recorder_index, nv.clark.justice_civil_judgments, nv.nye.recorder_index, ny.erie.clerk_index, ny.orleans.recorder_index, ny.wayne.recorder_index, oh.adams.recorder_index, oh.lucas.recorder_index, oh.sandusky.county_civil_judgments, ok.cleveland.recorder_index, ok.oklahoma.recorder_index, or.clatsop.recorder_index, pa.beaver.recorder_index, pa.cambria.recorder_index, pa.lackawanna.recorder_index, pa.lancaster.recorder_index, pa.york.civil_judgments, sc.marlboro.recorder_index, sc.pickens.recorder_index, tx.andrews.recorder_index, tx.aransas.recorder_index, tx.burnet.recorder_index, tx.calhoun.recorder_index, tx.carson.recorder_index, tx.colorado.recorder_index, tx.coryell.recorder_index, tx.dallam.recorder_index, tx.delta.recorder_index, tx.denton.county_civil_judgments, tx.ector.recorder_index, tx.kaufman.recorder_index, tx.lamar.recorder_index, tx.lavaca.recorder_index, tx.mclennan.recorder_index, tx.mills.recorder_index, tx.mitchell.recorder_index, tx.navarro.recorder_index, tx.palo_pinto.recorder_index, tx.potter.recorder_index, tx.randall.recorder_index, tx.rockwall.recorder_index, tx.somervell.recorder_index, tx.taylor.recorder_index, tx.wichita.recorder_index, tx.williamson.jp_civil_judgments, tx.williamson.recorder_index, tx.winkler.recorder_index, tx.wood.recorder_index, us.courtlistener.dockets, ut.juab.recorder_index, ut.sanpete.recorder_index, ut.utah.recorder_index, wa.adams.archive_land_records, wa.benton.archive_land_records, wa.clallam.archive_land_records, wa.clark.archive_land_records, wa.courts.superior_judgments, wa.franklin.archive_land_records, wa.garfield.recorder_index, wa.grays_harbor.archive_land_records, wa.island.archive_land_records, wa.jefferson.archive_land_records, wa.klickitat.archive_land_records, wa.lewis.archive_land_records, wa.lincoln.recorder_index, wa.mason.archive_land_records, wa.okanogan.archive_land_records, wa.pacific.archive_land_records, wa.pierce.archive_land_records, wa.snohomish.archive_land_records, wa.spokane.archive_land_records, wa.thurston.archive_land_records, wa.walla_walla.archive_land_records, wa.whatcom.archive_land_records, wa.whitman.archive_land_records, wv.gilmer.recorder_index
+al.shelby.recorder_index, az.gila.recorder_index, az.yuma.recorder_index, ca.del_norte.recorder_index, ca.humboldt.recorder_index, ca.inyo.recorder_index, ca.lake.recorder_index, ca.orange.recorder_index, ca.san_benito.recorder_index, ca.san_luis_obispo.recorder_index, ca.trinity.recorder_index, co.costilla.recorder_index, co.montrose.recorder_index, co.ouray.recorder_index, co.rio_grande.recorder_index, co.san_miguel.recorder_index, fl.duval.sheriff_writ_sales, fl.hillsborough.garnishment, fl.martin.recorder_index, fl.okaloosa.recorder_index, fl.osceola.recorder_index, ia.cerro_gordo.recorder_index, ia.hamilton.recorder_index, id.ada.recorder_index, id.blaine.recorder_index, id.bonneville.recorder_index, id.payette.recorder_index, id.teton.recorder_index, id.valley.recorder_index, ks.reno.recorder_index, mi.muskegon.recorder_index, mi.wexford.recorder_index, mn.mille_lacs.recorder_index, mt.gallatin.recorder_index, mt.lake.recorder_index, mt.lincoln.recorder_index, ne.chase.recorder_index, ne.furnas.recorder_index, ne.lancaster.recorder_index, ne.saunders.recorder_index, ne.scotts_bluff.recorder_index, ne.seward.recorder_index, ne.sioux.recorder_index, ne.stanton.recorder_index, ne.thayer.recorder_index, ne.thurston.recorder_index, ne.valley.recorder_index, ne.washington.recorder_index, ne.wayne.recorder_index, ne.webster.recorder_index, ne.york.recorder_index, nj.monmouth.recorder_index, nj.union.recorder_index, nm.otero.recorder_index, nv.nye.recorder_index, ny.orleans.recorder_index, ny.wayne.recorder_index, oh.adams.recorder_index, oh.lucas.recorder_index, ok.cleveland.recorder_index, ok.oklahoma.recorder_index, pa.beaver.recorder_index, pa.cambria.recorder_index, pa.lackawanna.recorder_index, pa.lancaster.recorder_index, pa.york.civil_judgments, sc.marlboro.recorder_index, sc.pickens.recorder_index, tx.andrews.recorder_index, tx.aransas.recorder_index, tx.burnet.recorder_index, tx.calhoun.recorder_index, tx.carson.recorder_index, tx.colorado.recorder_index, tx.coryell.recorder_index, tx.dallam.recorder_index, tx.delta.recorder_index, tx.denton.county_civil_judgments, tx.ector.recorder_index, tx.kaufman.recorder_index, tx.lamar.recorder_index, tx.lavaca.recorder_index, tx.mclennan.recorder_index, tx.mills.recorder_index, tx.mitchell.recorder_index, tx.navarro.recorder_index, tx.palo_pinto.recorder_index, tx.potter.recorder_index, tx.randall.recorder_index, tx.rockwall.recorder_index, tx.somervell.recorder_index, tx.taylor.recorder_index, tx.wichita.recorder_index, tx.williamson.recorder_index, tx.winkler.recorder_index, tx.wood.recorder_index, us.courtlistener.dockets, ut.juab.recorder_index, ut.sanpete.recorder_index, ut.utah.recorder_index, wa.adams.archive_land_records, wa.benton.archive_land_records, wa.clallam.archive_land_records, wa.clark.archive_land_records, wa.courts.superior_judgments, wa.franklin.archive_land_records, wa.garfield.recorder_index, wa.grays_harbor.archive_land_records, wa.island.archive_land_records, wa.jefferson.archive_land_records, wa.klickitat.archive_land_records, wa.lewis.archive_land_records, wa.lincoln.recorder_index, wa.mason.archive_land_records, wa.okanogan.archive_land_records, wa.pacific.archive_land_records, wa.pierce.archive_land_records, wa.snohomish.archive_land_records, wa.spokane.archive_land_records, wa.thurston.archive_land_records, wa.walla_walla.archive_land_records, wa.whatcom.archive_land_records, wa.whitman.archive_land_records
 
 ## Endings measured (16 court sources, 2026-12-28)
 
@@ -797,4 +831,4 @@ index only JUDGMENT_LIEN and ABSTRACT_OF_JUDGMENT count). Most common doc types:
 
 ## Every judgment source
 
-al.dekalb.recorder_index, al.shelby.recorder_index, az.gila.recorder_index, az.yuma.recorder_index, ca.calaveras.recorder_index, ca.del_norte.recorder_index, ca.humboldt.recorder_index, ca.inyo.recorder_index, ca.lake.recorder_index, ca.modoc.recorder_index, ca.nevada.recorder_index, ca.orange.recorder_index, ca.san_benito.recorder_index, ca.san_luis_obispo.recorder_index, ca.san_mateo.recorder_index, ca.siskiyou.recorder_index, ca.trinity.recorder_index, co.costilla.recorder_index, co.eagle.recorder_index, co.grand.recorder_index, co.montrose.recorder_index, co.ouray.recorder_index, co.rio_grande.recorder_index, co.san_miguel.recorder_index, ct.sots.liens, de.newcastle.recorder_index, de.sussex.recorder_index, fl.brevard.recorder_index, fl.citrus.civil, fl.dor.tax_warrants, fl.duval.recorder_index, fl.duval.sheriff_writ_sales, fl.gadsden.recorder_index, fl.hernando.or, fl.highlands.recorder_index, fl.hillsborough.civil.cases, fl.hillsborough.garnishment, fl.hillsborough.or, fl.indian_river.recorder_index, fl.martin.recorder_index, fl.miami_dade.waste_judgments, fl.okaloosa.recorder_index, fl.okeechobee.recorder_index, fl.osceola.recorder_index, fl.palm_beach.sheriff_writ_sales, fl.putnam.or, fl.santa_rosa.recorder_index, fl.volusia.recorder_index, fl.wakulla.recorder_index, fl.walton.recorder_index, ga.clayton.court_judgments, ga.columbia.court_judgments, ga.dougherty.magistrate_judgments, ga.dougherty.recorder_index, ga.magistrate.civil_judgments, ga.muscogee.recorder_index, ga.newton.recorder_index, ga.oconee.magistrate_judgments, ga.richmond.civil_judgments, ia.cerro_gordo.recorder_index, ia.hamilton.recorder_index, ia.polk.sheriff_writs, id.ada.recorder_index, id.blaine.recorder_index, id.bonneville.recorder_index, id.payette.recorder_index, id.teton.recorder_index, id.valley.recorder_index, id.washington.recorder_index, il.chicago.doah_judgments, il.chicago.doe_judgments, il.chicago.vacant_building_judgments, in.hamilton.judgment_dockets, ks.reno.recorder_index, ky.fayette.recorder_daily_notebook, ky.fayette.recorder_index, ky.henderson.recorder_index, la.nola.code_hearing_judgments, ma.bristol_north.recorder_liens, mi.detroit.blight_judgments, mi.muskegon.recorder_index, mi.wexford.recorder_index, mn.mille_lacs.recorder_index, ms.copiah.recorder_index, ms.desoto.recorder_index, ms.lowndes.recorder_index, mt.gallatin.recorder_index, mt.lake.recorder_index, mt.lincoln.recorder_index, mt.missoula.recorder_index, nc.avery.recorder_index, nc.columbus.recorder_index, nc.forsyth.recorder_index, nc.mcdowell.recorder_index, nc.robeson.recorder_index, nc.surry.recorder_index, nc.transylvania.recorder_index, nc.yancey.recorder_index, ne.adams.recorder_index, ne.antelope.recorder_index, ne.banner.recorder_index, ne.boone.recorder_index, ne.box_butte.recorder_index, ne.boyd.recorder_index, ne.brown.recorder_index, ne.burt.recorder_index, ne.butler.recorder_index, ne.cass.recorder_index, ne.cedar.recorder_index, ne.chase.recorder_index, ne.clay.recorder_index, ne.colfax.recorder_index, ne.cuming.recorder_index, ne.dakota.recorder_index, ne.dawes.recorder_index, ne.dawson.recorder_index, ne.fillmore.recorder_index, ne.frontier.recorder_index, ne.furnas.recorder_index, ne.gage.recorder_index, ne.garden.recorder_index, ne.garfield.recorder_index, ne.gosper.recorder_index, ne.greeley.recorder_index, ne.hall.recorder_index, ne.hamilton.recorder_index, ne.harlan.recorder_index, ne.hitchcock.recorder_index, ne.howard.recorder_index, ne.jefferson.recorder_index, ne.johnson.recorder_index, ne.kearney.recorder_index, ne.keith.recorder_index, ne.knox.recorder_index, ne.lancaster.recorder_index, ne.madison.recorder_index, ne.merrick.recorder_index, ne.nance.recorder_index, ne.nemaha.recorder_index, ne.nuckolls.recorder_index, ne.pawnee.recorder_index, ne.perkins.recorder_index, ne.phelps.recorder_index, ne.pierce.recorder_index, ne.platte.recorder_index, ne.red_willow.recorder_index, ne.rock.recorder_index, ne.saline.recorder_index, ne.saunders.recorder_index, ne.scotts_bluff.recorder_index, ne.seward.recorder_index, ne.sioux.recorder_index, ne.stanton.recorder_index, ne.thayer.recorder_index, ne.thurston.recorder_index, ne.valley.recorder_index, ne.washington.recorder_index, ne.wayne.recorder_index, ne.webster.recorder_index, ne.york.recorder_index, nh.merrimack.recorder_index, nj.burlington.recorder_index, nj.dol.wage_watchlist, nj.dol.wall, nj.hudson.recorder_index, nj.monmouth.recorder_index, nj.taxation.top_debtors_business, nj.taxation.top_debtors_individual, nj.union.recorder_index, nm.hidalgo.recorder_index, nm.otero.recorder_index, nm.rio_arriba.recorder_index, nv.churchill.recorder_index, nv.clark.justice_civil_judgments, nv.elko.recorder_index, nv.esmeralda.recorder_index, nv.humboldt.recorder_index, nv.nye.recorder_index, ny.dtf.tax_warrants, ny.dutchess.clerk_index, ny.erie.clerk_index, ny.nyc.acris.personal, ny.nyc.acris.real, ny.nyc.oath.judgments, ny.orleans.recorder_index, ny.wayne.recorder_index, ny.westchester.civil_judgments, ny.westchester.clerk_index, oh.adams.recorder_index, oh.allen.judgment_liens, oh.auglaize.judgment_liens, oh.auglaize.municipal_civil_judgments, oh.butler_area1.county_civil_judgments, oh.butler_area2.county_civil_judgments, oh.butler_area3.county_civil_judgments, oh.cambridge.municipal_civil_judgments, oh.columbiana.judgment_liens, oh.columbiana.municipal_civil_judgments, oh.coshocton.municipal_civil_judgments, oh.crawford.judgment_liens, oh.crawford.recorder_index, oh.delaware.recorder_index, oh.gallia.recorder_index, oh.gallipolis.municipal_civil_judgments, oh.hamilton.recorder_index, oh.hancock.judgment_liens, oh.hillsboro.municipal_civil_judgments, oh.lebanon.municipal_civil_judgments, oh.lucas.recorder_index, oh.meigs.judgment_liens, oh.meigs.recorder_index, oh.noble.county_civil_judgments, oh.noble.recorder_index, oh.perrysburg.municipal_civil_judgments, oh.portsmouth.municipal_civil_judgments, oh.rocky_river.municipal_civil_judgments, oh.sandusky.county_civil_judgments, oh.sandusky.judgment_liens, oh.south_euclid.municipal_civil_judgments, oh.trumbull.recorder_index, oh.union.recorder_index, oh.warren.county_civil_judgments, oh.warren.judgment_liens, oh.washington.judgment_liens, oh.wayne.judgment_liens, oh.wayne.municipal_civil_judgments, ok.canadian.recorder_index, ok.cleveland.recorder_index, ok.oklahoma.recorder_index, or.benton.recorder_index, or.clatsop.recorder_index, or.harney.recorder_index, or.klamath.recorder_index, or.lincoln.recorder_index, or.malheur.recorder_index, or.polk.recorder_index, or.tillamook.recorder_index, or.umatilla.recorder_index, or.wasco.recorder_index, or.wheeler.recorder_index, or.yamhill.recorder_index, pa.beaver.recorder_index, pa.bradford.civil_judgments, pa.butler.civil_judgments, pa.butler.recorder_index, pa.cambria.recorder_index, pa.centre.civil_judgments, pa.cumberland.civil_judgments, pa.dauphin.civil_judgments, pa.dauphin.recorder_index, pa.greene.civil_judgments, pa.indiana.civil_judgments, pa.lackawanna.civil_judgments, pa.lackawanna.recorder_index, pa.lancaster.civil_judgments, pa.lancaster.recorder_index, pa.lebanon.civil_judgments, pa.lycoming.civil_judgments, pa.montgomery.civil_judgments, pa.northampton.civil_judgments, pa.northampton.suit_judgments, pa.washington.civil_judgments, pa.wayne.civil_judgments, pa.york.civil_judgments, ri.cumberland.recorder_index, sc.greenwood.recorder_index, sc.horry.recorder_index, sc.marlboro.recorder_index, sc.pickens.recorder_index, tn.davidson.circuit_judgments, tn.shelby.recorder_index, tx.andrews.recorder_index, tx.angelina.district_civil_judgments, tx.aransas.recorder_index, tx.burnet.recorder_index, tx.calhoun.district_civil_judgments, tx.calhoun.recorder_index, tx.camp.recorder_index, tx.carson.recorder_index, tx.colorado.recorder_index, tx.comanche.recorder_index, tx.coryell.recorder_index, tx.dallam.recorder_index, tx.dallas.county_civil_judgments, tx.delta.recorder_index, tx.denton.county_civil_judgments, tx.denton.jp_civil_judgments, tx.donley.recorder_index, tx.ector.recorder_index, tx.falls.recorder_index, tx.fayette.recorder_index, tx.fort_bend.constable_sales, tx.hardeman.recorder_index, tx.harris.clerk.rp, tx.harris.district.civil_judgments, tx.harris.jp.civil_judgments, tx.harris.jp.judgments, tx.harris.tax_judgments, tx.kaufman.recorder_index, tx.lamar.recorder_index, tx.lampasas.recorder_index, tx.lavaca.recorder_index, tx.llano.recorder_index, tx.lubbock.recorder_index, tx.mclennan.recorder_index, tx.mills.recorder_index, tx.mitchell.recorder_index, tx.montgomery.district_civil_judgments, tx.navarro.recorder_index, tx.palo_pinto.recorder_index, tx.potter.recorder_index, tx.randall.recorder_index, tx.rockwall.recorder_index, tx.somervell.recorder_index, tx.tarrant.constable3_writ_sales, tx.tarrant.county_civil_judgments, tx.taylor.recorder_index, tx.tceq.civil_judgments, tx.tom_green.recorder_index, tx.travis.jp_civil_judgments, tx.washington.recorder_index, tx.wichita.recorder_index, tx.williamson.jp_civil_judgments, tx.williamson.recorder_index, tx.winkler.recorder_index, tx.wise.civil_judgments, tx.wood.recorder_index, us.courtlistener.dockets, us.epa.echo.judicial_cases, us.fjc.idb.civil_judgments, us.fjc.idb.direct.civil_judgments, ut.courts.judgment_documents, ut.courts.tax_liens, ut.courts.weekly_judgments, ut.juab.recorder_index, ut.sanpete.recorder_index, ut.utah.recorder_index, wa.adams.archive_land_records, wa.benton.archive_land_records, wa.chelan.recorder_index, wa.clallam.archive_land_records, wa.clark.archive_land_records, wa.courts.superior_judgments, wa.cowlitz.recorder_index, wa.douglas.recorder_index, wa.franklin.archive_land_records, wa.garfield.recorder_index, wa.grays_harbor.archive_land_records, wa.island.archive_land_records, wa.jefferson.archive_land_records, wa.klickitat.archive_land_records, wa.lewis.archive_land_records, wa.lincoln.recorder_index, wa.mason.archive_land_records, wa.okanogan.archive_land_records, wa.pacific.archive_land_records, wa.pend_oreille.recorder_index, wa.pierce.archive_land_records, wa.snohomish.archive_land_records, wa.spokane.archive_land_records, wa.thurston.archive_land_records, wa.wahkiakum.recorder_index, wa.walla_walla.archive_land_records, wa.whatcom.archive_land_records, wa.whatcom.recorder_index, wa.whitman.archive_land_records, wv.boone.recorder_index, wv.brooke.recorder_index, wv.cabell.recorder_index, wv.doddridge.recorder_index, wv.fayette.recorder_index, wv.gilmer.recorder_index, wv.grant.recorder_index, wv.greenbrier.recorder_index, wv.hancock.recorder_index, wv.jefferson.recorder_index, wv.lewis.recorder_index, wv.lincoln.recorder_index, wv.logan.recorder_index, wv.marion.recorder_index, wv.marshall.recorder_index, wv.mason.recorder_index, wv.mineral.recorder_index, wv.mingo.recorder_index, wv.nicholas.recorder_index, wv.ohio.recorder_index, wv.pendleton.recorder_index, wv.pleasants.recorder_index, wv.pocahontas.recorder_index, wv.preston.recorder_index, wv.randolph.recorder_index, wv.ritchie.recorder_index, wv.roane.recorder_index, wv.summers.recorder_index, wv.taylor.recorder_index, wv.tucker.recorder_index, wv.tyler.recorder_index, wv.wayne.recorder_index, wv.wirt.recorder_index, wv.wood.recorder_index
+al.dekalb.recorder_index, al.shelby.recorder_index, az.gila.recorder_index, az.yuma.recorder_index, ca.calaveras.recorder_index, ca.del_norte.recorder_index, ca.humboldt.recorder_index, ca.inyo.recorder_index, ca.lake.recorder_index, ca.lassen.recorder_index, ca.modoc.recorder_index, ca.nevada.recorder_index, ca.orange.recorder_index, ca.san_benito.recorder_index, ca.san_luis_obispo.recorder_index, ca.san_mateo.recorder_index, ca.siskiyou.recorder_index, ca.stanislaus.recorder_index, ca.trinity.recorder_index, co.costilla.recorder_index, co.eagle.recorder_index, co.garfield.recorder_index, co.grand.recorder_index, co.montrose.recorder_index, co.ouray.recorder_index, co.rio_grande.recorder_index, co.san_miguel.recorder_index, ct.sots.liens, de.newcastle.recorder_index, de.sussex.recorder_index, fl.brevard.recorder_index, fl.citrus.civil, fl.dor.tax_warrants, fl.duval.recorder_index, fl.duval.sheriff_writ_sales, fl.gadsden.recorder_index, fl.hernando.or, fl.highlands.recorder_index, fl.hillsborough.civil.cases, fl.hillsborough.garnishment, fl.hillsborough.or, fl.indian_river.recorder_index, fl.martin.recorder_index, fl.miami_dade.waste_judgments, fl.okaloosa.recorder_index, fl.okeechobee.recorder_index, fl.osceola.recorder_index, fl.palm_beach.sheriff_writ_sales, fl.putnam.or, fl.santa_rosa.recorder_index, fl.volusia.recorder_index, fl.wakulla.recorder_index, fl.walton.recorder_index, ga.clayton.court_judgments, ga.columbia.court_judgments, ga.dougherty.magistrate_judgments, ga.dougherty.recorder_index, ga.magistrate.civil_judgments, ga.muscogee.recorder_index, ga.newton.recorder_index, ga.oconee.magistrate_judgments, ga.richmond.civil_judgments, ia.cerro_gordo.recorder_index, ia.hamilton.recorder_index, ia.polk.sheriff_writs, id.ada.recorder_index, id.blaine.recorder_index, id.bonneville.recorder_index, id.payette.recorder_index, id.teton.recorder_index, id.valley.recorder_index, id.washington.recorder_index, il.chicago.doah_judgments, il.chicago.doe_judgments, il.chicago.vacant_building_judgments, in.hamilton.judgment_dockets, ks.reno.recorder_index, ky.fayette.recorder_daily_notebook, ky.fayette.recorder_index, ky.henderson.recorder_index, la.nola.code_hearing_judgments, ma.bristol_north.recorder_liens, mi.detroit.blight_judgments, mi.muskegon.recorder_index, mi.wexford.recorder_index, mn.mille_lacs.recorder_index, ms.copiah.recorder_index, ms.desoto.recorder_index, ms.lowndes.recorder_index, ms.madison.recorder_index, ms.marion.recorder_index, mt.gallatin.recorder_index, mt.glacier.recorder_index, mt.golden_valley.recorder_index, mt.lake.recorder_index, mt.lincoln.recorder_index, mt.missoula.recorder_index, nc.avery.recorder_index, nc.columbus.recorder_index, nc.forsyth.recorder_index, nc.mcdowell.recorder_index, nc.orange.recorder_index, nc.robeson.recorder_index, nc.surry.recorder_index, nc.transylvania.recorder_index, nc.yancey.recorder_index, ne.adams.recorder_index, ne.antelope.recorder_index, ne.banner.recorder_index, ne.boone.recorder_index, ne.box_butte.recorder_index, ne.boyd.recorder_index, ne.brown.recorder_index, ne.burt.recorder_index, ne.butler.recorder_index, ne.cass.recorder_index, ne.cedar.recorder_index, ne.chase.recorder_index, ne.clay.recorder_index, ne.colfax.recorder_index, ne.cuming.recorder_index, ne.dakota.recorder_index, ne.dawes.recorder_index, ne.dawson.recorder_index, ne.fillmore.recorder_index, ne.frontier.recorder_index, ne.furnas.recorder_index, ne.gage.recorder_index, ne.garden.recorder_index, ne.garfield.recorder_index, ne.gosper.recorder_index, ne.greeley.recorder_index, ne.hall.recorder_index, ne.hamilton.recorder_index, ne.harlan.recorder_index, ne.hitchcock.recorder_index, ne.howard.recorder_index, ne.jefferson.recorder_index, ne.johnson.recorder_index, ne.kearney.recorder_index, ne.keith.recorder_index, ne.knox.recorder_index, ne.lancaster.recorder_index, ne.madison.recorder_index, ne.merrick.recorder_index, ne.nance.recorder_index, ne.nemaha.recorder_index, ne.nuckolls.recorder_index, ne.pawnee.recorder_index, ne.perkins.recorder_index, ne.phelps.recorder_index, ne.pierce.recorder_index, ne.platte.recorder_index, ne.red_willow.recorder_index, ne.rock.recorder_index, ne.saline.recorder_index, ne.saunders.recorder_index, ne.scotts_bluff.recorder_index, ne.seward.recorder_index, ne.sioux.recorder_index, ne.stanton.recorder_index, ne.thayer.recorder_index, ne.thurston.recorder_index, ne.valley.recorder_index, ne.washington.recorder_index, ne.wayne.recorder_index, ne.webster.recorder_index, ne.york.recorder_index, nh.merrimack.recorder_index, nj.burlington.recorder_index, nj.dol.wage_watchlist, nj.dol.wall, nj.hudson.recorder_index, nj.monmouth.recorder_index, nj.salem.recorder_index, nj.taxation.top_debtors_business, nj.taxation.top_debtors_individual, nj.union.recorder_index, nm.hidalgo.recorder_index, nm.otero.recorder_index, nm.rio_arriba.recorder_index, nv.churchill.recorder_index, nv.clark.justice_civil_judgments, nv.elko.recorder_index, nv.esmeralda.recorder_index, nv.humboldt.recorder_index, nv.lyon.recorder_index, nv.nye.recorder_index, ny.dtf.tax_warrants, ny.dutchess.clerk_index, ny.erie.clerk_index, ny.nyc.acris.personal, ny.nyc.acris.real, ny.nyc.oath.judgments, ny.orleans.recorder_index, ny.wayne.recorder_index, ny.westchester.civil_judgments, ny.westchester.clerk_index, oh.adams.recorder_index, oh.allen.judgment_liens, oh.auglaize.judgment_liens, oh.auglaize.municipal_civil_judgments, oh.butler_area1.county_civil_judgments, oh.butler_area2.county_civil_judgments, oh.butler_area3.county_civil_judgments, oh.cambridge.municipal_civil_judgments, oh.columbiana.judgment_liens, oh.columbiana.municipal_civil_judgments, oh.coshocton.municipal_civil_judgments, oh.crawford.judgment_liens, oh.crawford.recorder_index, oh.delaware.recorder_index, oh.gallia.recorder_index, oh.gallipolis.municipal_civil_judgments, oh.hamilton.recorder_index, oh.hancock.judgment_liens, oh.hillsboro.municipal_civil_judgments, oh.knox.recorder_index, oh.lebanon.municipal_civil_judgments, oh.lucas.recorder_index, oh.meigs.judgment_liens, oh.meigs.recorder_index, oh.noble.county_civil_judgments, oh.noble.recorder_index, oh.perrysburg.municipal_civil_judgments, oh.portsmouth.municipal_civil_judgments, oh.rocky_river.municipal_civil_judgments, oh.sandusky.county_civil_judgments, oh.sandusky.judgment_liens, oh.south_euclid.municipal_civil_judgments, oh.trumbull.recorder_index, oh.union.recorder_index, oh.warren.county_civil_judgments, oh.warren.judgment_liens, oh.washington.judgment_liens, oh.wayne.judgment_liens, oh.wayne.municipal_civil_judgments, ok.canadian.recorder_index, ok.cleveland.recorder_index, ok.oklahoma.recorder_index, or.benton.recorder_index, or.clatsop.recorder_index, or.harney.recorder_index, or.klamath.recorder_index, or.lincoln.recorder_index, or.malheur.recorder_index, or.polk.recorder_index, or.tillamook.recorder_index, or.umatilla.recorder_index, or.wasco.recorder_index, or.wheeler.recorder_index, or.yamhill.recorder_index, pa.beaver.recorder_index, pa.bradford.civil_judgments, pa.butler.civil_judgments, pa.butler.recorder_index, pa.cambria.recorder_index, pa.centre.civil_judgments, pa.cumberland.civil_judgments, pa.dauphin.civil_judgments, pa.dauphin.recorder_index, pa.greene.civil_judgments, pa.indiana.civil_judgments, pa.lackawanna.civil_judgments, pa.lackawanna.recorder_index, pa.lancaster.civil_judgments, pa.lancaster.recorder_index, pa.lebanon.civil_judgments, pa.lycoming.civil_judgments, pa.montgomery.civil_judgments, pa.northampton.civil_judgments, pa.northampton.suit_judgments, pa.washington.civil_judgments, pa.wayne.civil_judgments, pa.york.civil_judgments, ri.cumberland.recorder_index, sc.greenwood.recorder_index, sc.horry.recorder_index, sc.marlboro.recorder_index, sc.pickens.recorder_index, tn.davidson.circuit_judgments, tn.shelby.recorder_index, tx.andrews.recorder_index, tx.angelina.district_civil_judgments, tx.aransas.recorder_index, tx.burnet.recorder_index, tx.calhoun.district_civil_judgments, tx.calhoun.recorder_index, tx.camp.recorder_index, tx.carson.recorder_index, tx.colorado.recorder_index, tx.comanche.recorder_index, tx.coryell.recorder_index, tx.dallam.recorder_index, tx.dallas.county_civil_judgments, tx.delta.recorder_index, tx.denton.county_civil_judgments, tx.denton.jp_civil_judgments, tx.donley.recorder_index, tx.ector.recorder_index, tx.falls.recorder_index, tx.fayette.recorder_index, tx.fort_bend.constable_sales, tx.hardeman.recorder_index, tx.harris.clerk.rp, tx.harris.district.civil_judgments, tx.harris.jp.civil_judgments, tx.harris.jp.judgments, tx.harris.tax_judgments, tx.kaufman.recorder_index, tx.lamar.recorder_index, tx.lampasas.recorder_index, tx.lavaca.recorder_index, tx.llano.recorder_index, tx.lubbock.recorder_index, tx.mclennan.recorder_index, tx.mills.recorder_index, tx.mitchell.recorder_index, tx.montgomery.district_civil_judgments, tx.navarro.recorder_index, tx.palo_pinto.recorder_index, tx.potter.recorder_index, tx.randall.recorder_index, tx.rockwall.recorder_index, tx.somervell.recorder_index, tx.tarrant.constable3_writ_sales, tx.tarrant.county_civil_judgments, tx.taylor.recorder_index, tx.tceq.civil_judgments, tx.tom_green.recorder_index, tx.travis.jp_civil_judgments, tx.washington.recorder_index, tx.wichita.recorder_index, tx.williamson.jp_civil_judgments, tx.williamson.recorder_index, tx.winkler.recorder_index, tx.wise.civil_judgments, tx.wood.recorder_index, us.courtlistener.dockets, us.epa.echo.judicial_cases, us.fjc.idb.civil_judgments, us.fjc.idb.direct.civil_judgments, ut.courts.judgment_documents, ut.courts.tax_liens, ut.courts.weekly_judgments, ut.juab.recorder_index, ut.sanpete.recorder_index, ut.utah.recorder_index, ut.washington.recorder_index, wa.adams.archive_land_records, wa.benton.archive_land_records, wa.chelan.recorder_index, wa.clallam.archive_land_records, wa.clark.archive_land_records, wa.courts.superior_judgments, wa.cowlitz.recorder_index, wa.douglas.recorder_index, wa.franklin.archive_land_records, wa.garfield.recorder_index, wa.grays_harbor.archive_land_records, wa.island.archive_land_records, wa.jefferson.archive_land_records, wa.klickitat.archive_land_records, wa.lewis.archive_land_records, wa.lincoln.recorder_index, wa.mason.archive_land_records, wa.okanogan.archive_land_records, wa.pacific.archive_land_records, wa.pend_oreille.recorder_index, wa.pierce.archive_land_records, wa.snohomish.archive_land_records, wa.spokane.archive_land_records, wa.thurston.archive_land_records, wa.wahkiakum.recorder_index, wa.walla_walla.archive_land_records, wa.whatcom.archive_land_records, wa.whatcom.recorder_index, wa.whitman.archive_land_records, wv.boone.recorder_index, wv.brooke.recorder_index, wv.cabell.recorder_index, wv.doddridge.recorder_index, wv.fayette.recorder_index, wv.gilmer.recorder_index, wv.grant.recorder_index, wv.greenbrier.recorder_index, wv.hancock.recorder_index, wv.jefferson.recorder_index, wv.lewis.recorder_index, wv.lincoln.recorder_index, wv.logan.recorder_index, wv.marion.recorder_index, wv.marshall.recorder_index, wv.mason.recorder_index, wv.mineral.recorder_index, wv.mingo.recorder_index, wv.nicholas.recorder_index, wv.ohio.recorder_index, wv.pendleton.recorder_index, wv.pleasants.recorder_index, wv.pocahontas.recorder_index, wv.preston.recorder_index, wv.randolph.recorder_index, wv.ritchie.recorder_index, wv.roane.recorder_index, wv.summers.recorder_index, wv.taylor.recorder_index, wv.tucker.recorder_index, wv.tyler.recorder_index, wv.wayne.recorder_index, wv.wirt.recorder_index, wv.wood.recorder_index
