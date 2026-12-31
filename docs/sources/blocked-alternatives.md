@@ -918,6 +918,37 @@ Not built:
 | Lawrence KS, Raleigh NC, Houghton Lake MI special-assessment layers | Improvement-district assessments, not code, demolition, nuisance, weed or utility charges. |
 | Bloomington IN delinquent utility accounts (`bzzd-26re`) | Monthly counts only (as before). |
 
+## Public map catalogs, searched by record type (2026-12-28)
+
+`equity.discovery` now looks for owners, deeds, mortgages, liens, judgments and releases as well as
+sales and tax debts, in ArcGIS Online, Socrata and data.gov, and ranks a find by the gap it fills.
+Loaded from the first runs and from the 174 tax-debt map layers found by hand: `la.caddo.parcels`,
+`pa.allentown.parcels`, `va.fairfax_city.parcels`, `oh.washington_twp_montgomery.delinquent_taxes`,
+`oh.fulton.property_sales`.
+
+| Layer | Why not loaded |
+|---|---|
+| King County WA "Parcel Sales Last 3 Years" (114,242 sales with seller and buyer) | The county gives the same sales as a file only after an acknowledgement under RCW 42.56.070(9) (no commercial use of a list of individuals). The map layer does not ask, but the rule is the same: the owner decides after a legal read |
+| Snohomish County WA "Recent Property Sales" (22,473) | The sale date is printed as a month ('Jan-2025'), with no seller or buyer: a day would be a guess |
+| Guam "25 Tax Roll 26 Parcel Layer" (26,000 parcels with owners; Tax_Due is the year's bill, not a debt) | The configs cover the 50 states and DC, and no debt list held is in Guam |
+| Clark County OH "Mortgage Codes 900 to 904" (2,635) | The company paying the tax bill, by code: not a recorded mortgage |
+| Emporia KS tax parcels (9,283 with owners) | Kansas bars selling to people on a list of names taken from public records (K.S.A. 45-230): the owner decides, with `20079` |
+| Boynton Beach FL "Active Liens version 2" (819) | November 2024 copy: address and case number, no amount, owner or parcel number |
+| North Dakota special assessment maps (Napoleon, Mandan, Hazelton, Turtle Lake), Houghton Lake MI | District maps by engineering firms: a planned charge per lot, not a debt |
+| Hopkinsville KY, Hot Springs AR and Independence MO city liens | Already configured on other branches (`ky.hopkinsville.city_liens`, `ar.hot_springs.housing_liens`, `mo.independence.code_assessment_liens`) |
+| Frederick County VA delinquency map; Lawrence County PA sheriff sale and repository maps | robots.txt disallows the service |
+| Harris County TX "TaxSales_ALL" | Needs a login token |
+| Yavapai AZ tax sale parcels, Crow Wing MN tax forfeit, Jackson MO tax foreclosure sale, Lafayette LA adjudicated (LEDA), Ottawa MI sales | Listed in the catalog; the service no longer answers |
+| Delinquent Property Tax / Special Tax (26,262 rows, ArcGIS user bfritsch) | A March 2023 copy by a private account that does not name its county |
+| City of Spartanburg SC "TaxSale_Properties_2026" (189) | Column names lost (`L0Tax_S_38`): which column is the amount is a guess |
+| Gregg County TX "Delinquent Accounts" (403, City of Longview) | No amount, year or account: only that a parcel is on a list |
+| Clarksville IN 2025 delinquent (35), Cochise AZ over-the-counter tax deeds (18), Northampton PA repository (47), Eaton MI (11), Stearns MN (8), Marquette WI (4), Aitkin MN (15), Racine WI (1) | Too few rows for a loader of their own; most are government-owned after foreclosure |
+| East Baton Rouge LA adjudicated, Caddo Parish adjudicated | The adjudicated parcels are already held (`la.*.adjudicated_property`) or are a filter on the parcel layer |
+| Water-rights "adjudication" maps, research and story maps, NG911 and drawing "repositories" (the other 110 or so) | Not tax or court debts |
+
+ArcGIS Hub's own search is a copy of ArcGIS Online with a 60-second crawl delay, and OpenDataSoft's
+robots.txt disallows its API: neither is searched.
+
 ## Counties with no debt list, checked 2026-12-28
 
 Built: `sc.florence.delinquent_tax_sale` (717 parcels and 263 mobile homes),
