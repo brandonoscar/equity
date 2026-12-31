@@ -275,13 +275,81 @@ def test_an_older_index_still_answers(before: duckdb.DuckDBPyConnection) -> None
     assert search.show_parcel(before, PARCEL)
 
 
+def test_unhidden_after_a_pull_comes_back(
+    con: duckdb.DuckDBPyConnection, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The export says what it hid; the matcher rows that went load again too."""
+    con.execute("INSERT INTO matcher_runs (state, version) VALUES ('TX', 'v1'), ('TX-A', 'v1'), "
+                "('OH', 'v1')")  # fmt: skip
+    store, db = MemStore(), tmp_path / "pulled.duckdb"
+    search_index.export(con, store, tmp_path / "work", log=lambda _m: None)
+    monkeypatch.setattr(restricted_docs, "hidden_types", lambda *_a, **_k: [])
+    pull(store, db, tmp_path / "work2", log=lambda _m: None)
+    got = search_index.connect(db)
+    assert got.execute("SELECT state FROM matcher_runs").fetchall() == [("OH",)]
+    lake = search_index.FileSource(tmp_path / "lake")
+    assert search_index.build(got, lake, workers=1, log=lambda _m: None) == [UCC, REC]
+    assert got.execute("SELECT count(*) FROM restricted_parties").fetchone() == (0,)
+    compact(got)
+    assert f"{REC}:d1" in _refs(got, ONLY)
+
+
+def test_a_pull_cut_off_inside_a_stored_view(
+    before: duckdb.DuckDBPyConnection, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Chunks the older code finished are not kept."""
+    before.execute(search_index.SCHEMA)
+    store, db = MemStore(), tmp_path / "pulled.duckdb"
+    search_index.export(before, store, tmp_path / "work", log=lambda _m: None)
+
+    whole = search_index.store_view
+
+    def cut(con: duckdb.DuckDBPyConnection, table: str, *_a: Any, **_k: Any) -> int:
+        whole(con, table)  # every chunk done, the swap not
+        con.execute(f"CREATE TABLE _{table}_new AS SELECT * FROM {table}")
+        con.execute(f"CREATE TABLE _{table}_done AS {search_index.STORED_VIEWS[table][3]}")
+        con.execute(f"ALTER TABLE _{table}_done RENAME COLUMN state TO chunk")
+        raise KeyboardInterrupt
+
+    with monkeypatch.context() as m:
+        m.setattr(restricted_docs, "hidden_types", lambda *_a, **_k: [])
+        m.setattr(search_index, "store_view", cut)
+        with pytest.raises(KeyboardInterrupt):
+            pull(store, db, tmp_path / "work2", log=lambda _m: None)
+    pull(store, db, tmp_path / "work2", log=lambda _m: None)
+    _nowhere(search_index.connect(db))
+
+
+def test_which_papers_go_with_a_lien() -> None:
+    """A paper about a paper about one goes; not one naming another kind of lien, nor a number
+    an ordinary document shares."""
+    c = duckdb.connect()
+    c.execute(search_index.SCHEMA)
+    for uid, printed, kind in (
+        ("h", "Hospital lien", "STATUTORY_LIEN"), ("r", "Release", "RELEASE"),
+        ("r2", "Correction", "MODIFICATION"), ("r3", "Correction", "MODIFICATION"),
+        ("dt", "RELEASE OF DEED OF TRUST", "RELEASE"), ("lien", "Notice", "OTHER"),
+        ("two", "Hospital lien", "STATUTORY_LIEN"), ("two", "DEED", "DEED"),
+    ):  # fmt: skip
+        c.execute("INSERT INTO instruments (source_id, instrument_uid, doc_type_raw, doc_type) "
+                  "VALUES (?, ?, ?, ?)", [UCC, uid, printed, kind])  # fmt: skip
+    for a, b in (("r", "h"), ("r2", "r"), ("r2", "h"), ("r3", "r2"), ("dt", "h"), ("lien", "h")):
+        c.execute("INSERT INTO instrument_refs (source_id, from_uid, to_uid) VALUES (?, ?, ?)",
+                  [UCC, a, b])  # fmt: skip
+    assert restricted_docs.sync(c) == 4
+    got = c.execute("SELECT instrument_uid FROM restricted_documents ORDER BY 1").fetchall()
+    assert [u for (u,) in got] == ["h", "r", "r2", "r3"]
+
+
 def test_matcher_rows_about_them_go(con: duckdb.DuckDBPyConnection) -> None:
     con.execute("INSERT INTO m_matches (state, debtor_party_id, instrument_uid) VALUES "
-                "('TX', 'd1', 'cs1'), ('TX', 'd2', 'j1')")  # fmt: skip
+                "('TX', 'd2', 'j1'), ('TX', 'zz', 'cs1')")  # fmt: skip
     con.execute("INSERT INTO m_debtor_summary (state, debtor_party_id, liens) VALUES "
-                "('TX', 'd1', 1), ('TX', 'd2', 1)")  # fmt: skip
-    con.execute("INSERT INTO m_person_of VALUES ('TX', 'd1', 'x1'), ('TX', 'd2', 'x2')")
-    con.execute("INSERT INTO m_people (state, person_id) VALUES ('TX', 'x1'), ('TX', 'x2')")
+                "('TX', 'd1', 1), ('TX', 'd2', 1), ('TX', 'd9', 1)")  # fmt: skip
+    con.execute("INSERT INTO m_person_of VALUES ('TX', 'd1', 'x1'), ('TX', 'd2', 'x2'), "
+                "('TX', 'd9', 'x9')")  # fmt: skip
+    con.execute("INSERT INTO m_people (state, person_id) VALUES ('TX', 'x1'), ('TX', 'x2'), "
+                "('TX', 'x9')")  # fmt: skip
     con.execute("ALTER TABLE m_transfer_flags ADD COLUMN IF NOT EXISTS debt_uid VARCHAR")
     con.execute("INSERT INTO m_transfer_flags (state, debt_uid) VALUES ('TX', 'cs1'), ('TX', 'j1')")
     con.execute("INSERT INTO m_claim_assignment (state, uid) VALUES ('TX', 'cs1'), ('TX', 'j1')")
@@ -289,9 +357,9 @@ def test_matcher_rows_about_them_go(con: duckdb.DuckDBPyConnection) -> None:
     for table, col in (("m_matches", "instrument_uid"), ("m_transfer_flags", "debt_uid"),
                        ("m_claim_assignment", "uid")):  # fmt: skip
         assert con.execute(f"SELECT {col} FROM {table}").fetchall() == [("j1",)], table
-    # nor the totals they count in
-    assert con.execute("SELECT debtor_party_id FROM m_debtor_summary").fetchall() == [("d2",)]
-    assert con.execute("SELECT person_id FROM m_people").fetchall() == [("x2",)]
+    # nor the totals of anyone on one, matched to an owner or not (d2 is on a judgment too)
+    assert con.execute("SELECT debtor_party_id FROM m_debtor_summary").fetchall() == [("d9",)]
+    assert con.execute("SELECT person_id FROM m_people").fetchall() == [("x9",)]
 
 
 def test_other_printed_types_stay(con: duckdb.DuckDBPyConnection) -> None:

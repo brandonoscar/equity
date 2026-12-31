@@ -265,9 +265,10 @@ CREATE TABLE IF NOT EXISTS deed_subtypes (source_id VARCHAR, doc_type_raw VARCHA
     deed_subtype VARCHAR, label VARCHAR, config VARCHAR);
 -- The types a county's recorder index prints for child-support and hospital / medical liens
 -- (equity.restricted_docs) and those documents, refilled by compact and pull: nobody is found
--- through them.
+-- through them. restricted_parties: the ids taken out with them, for the matcher's totals.
 CREATE TABLE IF NOT EXISTS restricted_types (source_id VARCHAR, doc_type_raw VARCHAR);
 CREATE TABLE IF NOT EXISTS restricted_documents (source_id VARCHAR, instrument_uid VARCHAR);
+CREATE TABLE IF NOT EXISTS restricted_parties (source_id VARCHAR, party_id VARCHAR);
 -- Parcel context (equity.parcel_context): each parcel's current point (parcel_geometry: lon,
 -- lat in WGS84 and how the point was found), the number each listing of a listed source prints
 -- (registration, licence or permit number; config/parcel_context.yaml), and, stored by
@@ -1611,7 +1612,7 @@ def require_files(source: Any, source_id: str) -> None:
 
 # Tables with a source_id that come from config, or are read off the index itself.
 CONFIG_TABLES = ("restricted_sources", "restricted_types", "restricted_documents",
-                 "deed_subtypes")  # fmt: skip
+                 "restricted_parties", "deed_subtypes")  # fmt: skip
 
 
 def source_tables(con: duckdb.DuckDBPyConnection) -> list[str]:
@@ -1739,7 +1740,8 @@ def index_source(con: duckdb.DuckDBPyConnection, source: Any, source_id: str) ->
         counts[table] = int(con.execute(
             f"SELECT count(*) FROM {table} WHERE source_id = ?", [source_id]  # noqa: S608
         ).fetchone()[0])  # type: ignore[index]  # fmt: skip
-    if counts.get("instruments") and restricted_docs.sync(con, source_id):
+    con.execute("DELETE FROM restricted_parties WHERE source_id = ?", [source_id])
+    if _sync_restricted_docs(con, source_id):
         # who is named on a child-support or medical lien is not searched
         for table, gone in restricted_docs.withhold(con, source_id).items():
             if table in counts:
@@ -2994,26 +2996,43 @@ def store_leads(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None,
     con.execute("CHECKPOINT")
 
 
+def _sync_restricted_docs(
+    con: duckdb.DuckDBPyConnection, source_id: str | None = None, log: Any = lambda _m: None
+) -> int:
+    """restricted_docs.sync, and for a source with a type no longer hidden: the next build
+    reads it again (its names are only in the lake; not while source_id, it, is being read)
+    and loads its state's matcher rows again. Returns the documents hidden."""
+    before = restricted_docs.types(con)
+    found = restricted_docs.sync(con, source_id)
+    for sid in sorted({s for s, _t in before - restricted_docs.types(con)}):
+        con.execute("DELETE FROM matcher_runs WHERE split_part(state, '-', 1) = ?",
+                    [_state_of(sid)])  # fmt: skip
+        if con.execute("UPDATE sources SET version = '' WHERE source_id = ?", [sid]
+                       ).fetchall() != [(0,)] and not source_id:  # fmt: skip
+            log(f"{sid}: a type is no longer hidden; the next build reads its names again")
+    return found
+
+
 def _withhold_restricted_docs(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None) -> bool:
     """equity.restricted_docs over the whole index, before the leads and other tables made from
     it are stored: for sources read before the rule or their recorder config changed, and for
     the matcher's rows. All of it or none (a crash part way would leave names no later run
-    looks for). A source with a type no longer hidden is read again by the next build: its
-    names are only in the lake. Whether any search table's rows went; locators go first."""
-    before = restricted_docs.types(con)
+    looks for), with what an interrupted pull stored from them. Whether any search table's
+    rows went; locators go first."""
     con.execute("BEGIN TRANSACTION")
     try:
-        found = restricted_docs.sync(con)
-        back = sorted({s for s, _t in before - restricted_docs.types(con)})
-        for sid in back:
-            con.execute("UPDATE sources SET version = '' WHERE source_id = ?", [sid])
-            log(f"{sid}: a type is no longer hidden; the next build reads its names again")
+        found = _sync_restricted_docs(con, log=log)
         named = found > 0 and restricted_docs.named(con)
-        if found:
-            restricted_docs.withhold_matches(con)
         if named:
             drop_locators(con)
             restricted_docs.withhold(con)
+            for view in STORED_VIEWS:  # the chunks store_view(resume=True) would keep
+                con.execute(f"DROP TABLE IF EXISTS _{view}_new")
+                con.execute(f"DROP TABLE IF EXISTS _{view}_done")
+            if "_pull_state" in _tables(con):
+                con.execute("DELETE FROM _pull_state WHERE starts_with(step, 'step ')")
+        if found:
+            restricted_docs.withhold_matches(con)
         con.execute("COMMIT")
     except BaseException:
         con.execute("ROLLBACK")
@@ -3118,7 +3137,7 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
 SHARE_PREFIX = "_search_index"
 PART_BYTES = 40_000_000  # object storage takes 50 MB per object; stay well under it
 TABLES = ("sources", *PER_SOURCE, "addresses", "word_sounds", "word_edits", "matcher_runs",
-          "supplement_runs", *SUPPLEMENTS,
+          "restricted_types", "restricted_parties", "supplement_runs", *SUPPLEMENTS,
           *(f"m_{t}" for t in MATCHER))  # fmt: skip
 
 
@@ -3163,6 +3182,8 @@ def losses(con: duckdb.DuckDBPyConnection, last: dict[str, Any]) -> list[str]:
     have = _tables(con)
     for t, n in sorted((last.get("rows") or {}).items()):
         got = _count(con, t) if t in have else 0
+        if t in CONFIG_TABLES:  # fewer is a type no longer hidden
+            continue
         if got < n * (1 - MAX_LOST_ROWS):
             out.append(f"table {t} had {n:,} rows and has {got:,}")
     return out
@@ -3415,7 +3436,6 @@ def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None 
     chain_of_title.sync_subtypes(con)
     if _withhold_restricted_docs(con, log):  # an export from before the rule
         # steps an interrupted pull stored from the rows just taken out are stored again
-        con.execute("DELETE FROM _pull_state WHERE starts_with(step, 'step ')")
         done = {s for s in done if not s.startswith("step ")}
     steps: list[tuple[str, Any]] = [
         ("legal_lots", partial(legal_lots.store, con, log)),  # parcel_equity reads it
