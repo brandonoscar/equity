@@ -20,23 +20,30 @@ county_fips: "18"   # several counties; each row's county comes from its site
 # St. Joseph and Hammond (Lake) are their own sources. Debt kind: tax_delinquency.
 api: listing
 parser: in_tax_sale
-url: https://www.in.gov/counties/grant/files/Grant-County-2026-Tax-Sale-Advertisement.pdf
+url: https://co.fulton.in.us/DocumentCenter/View/1434/Fulton-County-2026-Advertisement
 sites:
-  carroll: {county: Carroll, urls: ["https://www.in.gov/counties/carroll/files/Carroll-County-2026-Tax-Sale-Ad.pdf"]}
-  cass: {county: Cass, urls: ["https://secure.in.gov/counties/cass/files/Cass-County-2026-Tax-Sale-Advertisement-07.13.2026.pdf"]}
-  crawford: {county: Crawford, urls: ["https://www.in.gov/counties/crawford/tax-sale-properties"]}
   decatur: {county: Decatur, urls: ["https://decaturcounty.in.gov/wp-content/uploads/2026/08/2nd-Advertisement-08-18-26.pdf"]}
   franklin: {county: Franklin, urls: ["https://www.franklincounty.in.gov/wp-content/uploads/2026/09/Franklin-2026-Ad-3.pdf"]}
   fulton: {county: Fulton, urls: ["https://co.fulton.in.us/DocumentCenter/View/1434/Fulton-County-2026-Advertisement"]}
-  grant: {county: Grant, urls: ["https://www.in.gov/counties/grant/files/Grant-County-2026-Tax-Sale-Advertisement.pdf"]}
   hancock: {county: Hancock, urls: ["https://hancockin.gov/DocumentCenter/View/3305/Revised-Hancock-County-2026-Tax-Sale-Advertisement-1-1"]}
+  owen: {county: Owen, urls: ["https://www.owencounty.in.gov/wp-content/uploads/Owen-County-2026-Tax-Sale-Ad-3.pdf"]}
+  perry: {county: Perry, urls: ["https://perrycounty.in.gov/wp-content/uploads/2026/07/Notice-of-Real-Property-Tax-Sale.pdf"]}
+  scott: {county: Scott, urls: ["https://scottcounty.in.gov/DocumentCenter/View/1222/Tax-Sale-Ad-09092026"]}
+# PAUSED 2026-12-28 on the owner's words ("any data we hold that is againist terms and services
+# pause the adapter"): these nine are never read again. Their 1,821 stored rows stay as they are, so
+# the whole source is also in config/refresh.yaml's `held` list: a rebuild from the seven sites above
+# would replace all sixteen. Terms: www.in.gov and secure.in.gov, https://www.in.gov/core/terms_of_use.html
+# (personal use only; no reproduction or storage in a retrieval system without written permission);
+# Kosciusko's and Whitley's own sites ("for noncommercial, personal use only").
+paused_sites:
+  carroll: {county: Carroll, urls: ["https://www.in.gov/counties/carroll/files/Carroll-County-2026-Tax-Sale-Ad.pdf"]}
+  cass: {county: Cass, urls: ["https://secure.in.gov/counties/cass/files/Cass-County-2026-Tax-Sale-Advertisement-07.13.2026.pdf"]}
+  crawford: {county: Crawford, urls: ["https://www.in.gov/counties/crawford/tax-sale-properties"]}
+  grant: {county: Grant, urls: ["https://www.in.gov/counties/grant/files/Grant-County-2026-Tax-Sale-Advertisement.pdf"]}
   harrison: {county: Harrison, urls: ["https://www.in.gov/counties/harrison/files/Harrison-County-2026-Tax-Sale-Ad.pdf"]}
   kosciusko: {county: Kosciusko, urls: ["https://www.kosciusko.in.gov/egov/documents/1789560173_13263.pdf"]}
   noble: {county: Noble, urls: ["https://secure.in.gov/counties/noble/files/public-notices/Noble-County-2026-Tax-Sale-Ad.pdf"]}
-  owen: {county: Owen, urls: ["https://www.owencounty.in.gov/wp-content/uploads/Owen-County-2026-Tax-Sale-Ad-3.pdf"]}
-  perry: {county: Perry, urls: ["https://perrycounty.in.gov/wp-content/uploads/2026/07/Notice-of-Real-Property-Tax-Sale.pdf"]}
   randolph: {county: Randolph, urls: ["https://www.in.gov/counties/randolph/files/Randolph-County-Advertisement-2026.pdf"]}
-  scott: {county: Scott, urls: ["https://scottcounty.in.gov/DocumentCenter/View/1222/Tax-Sale-Ad-09092026"]}
   whitley: {county: Whitley, urls: ["https://www.whitleycounty.in.gov/egov/documents/1787141035_69368.pdf"]}
 county_name_field: county
 date_field: listed_on

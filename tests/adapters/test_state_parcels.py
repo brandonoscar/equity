@@ -1637,6 +1637,83 @@ def test_undashed_parcel_id_equals_the_plain_form(tmp_path: Path) -> None:
     assert adapter._get({"PIN": " - "}, "parcel_id") is None
 
 
+def test_dashed_parcel_id_equals_the_form_the_debt_list_prints(tmp_path: Path) -> None:
+    dashed = {"dashed": "PIN", "groups": [5, 3]}
+    cfg = load_config(_cfg(tmp_path, fields={"parcel_id": dashed, "owner1": "OWN"}))
+    adapter = adapter_for(cfg)()
+    assert "PIN" in cfg.source_fields
+    assert adapter._get({"PIN": "11203020002"}, "parcel_id") == "11203-020-002"
+    assert adapter._get({"PIN": "1120302000203"}, "parcel_id") == "11203-020-00203"
+    assert adapter._get({"PIN": "11203020"}, "parcel_id") == "11203020"  # no rest: as printed
+    assert adapter._get({"PIN": " "}, "parcel_id") is None
+
+
+@pytest.mark.parametrize(
+    ("number", "state", "zip5"),
+    [
+        (7030, "NJ", "07030"),
+        (2134, "MA", "02134"),
+        (703, "PR", "00703"),
+        ("7030", "nj", "07030"),
+        ("7030 ", "NJ", "07030"),  # Cambria County's text column pads the short number
+        ("0    ", "NJ", None),
+        (6390, "NY", "06390"),  # Fishers Island, the New York ZIP that starts with 06
+        (18503, "PA", "18503"),
+        (876, "NJ", None),  # no New Jersey ZIP starts with 00: a digit is missing, not a zero
+        (2351, "VA", None),
+        (2134, "RI", None),  # Boston's ZIP on a Rhode Island address
+        (3901, "NH", None),
+        (5501, "VT", None),
+        (6390, "CT", None),
+        (70301234, "NJ", "07030"),  # ZIP+4 without its dash
+        (185031234, "PA", "18503"),
+        (70301234, "PA", None),
+        (1050, "NY", None),
+        (7030, None, None),
+        (0, "NJ", None),
+        (None, "NJ", None),
+    ],
+)
+def test_a_zip_stored_as_a_number_gets_its_zeros_back(
+    tmp_path: Path, number: object, state: str | None, zip5: str | None
+) -> None:
+    fields = {"parcel_id": "PIN", "owner1": "OWN", "mail_line1": "L1", "mail_city": "C",
+              "mail_state": "ST", "mail_zip": {"zip_number": "ZIP"}}  # fmt: skip
+    cfg = load_config(_cfg(tmp_path, fields=fields))
+    assert "ZIP" in cfg.source_fields
+    row = {"L1": "9 TEST ST", "C": "TESTVILLE", "ST": state, "ZIP": number}
+    address = adapter_for(cfg)()._address(row)
+    assert address is not None and address["zip5"] == zip5
+
+
+def test_joined_owner_lines_are_one_name_and_a_care_of_note_is_cut(tmp_path: Path) -> None:
+    lines = {"join": ["L1", "L2"], "cut": r"(?:^|\s)(?:C/O|ATTN)\b.*"}
+    cfg = load_config(_cfg(tmp_path, fields={"parcel_id": "PIN", "owner1": lines}))
+    adapter = adapter_for(cfg)()
+    assert {"L1", "L2"} <= set(cfg.source_fields) and {"L1", "L2"} <= set(cfg.pii_fields)
+
+    def owner(first: str | None, second: str | None) -> object:
+        return adapter._get({"L1": first, "L2": second}, "owner1")
+
+    assert owner("DOE JANE REVOCABLE   ", "TRUST") == "DOE JANE REVOCABLE TRUST"
+    assert owner("DOE JOHN &", "MARY") == "DOE JOHN & MARY"
+    assert owner("DOE JANE", "C/O ROE BANK") == "DOE JANE"
+    assert owner("DOE JANE", "ESTATE C/O ROE") == "DOE JANE ESTATE"
+    assert owner("DOE JANE", "  ") == "DOE JANE"
+    assert owner("C/O ROE BANK", None) is None
+
+
+def test_a_cut_pattern_that_does_not_compile_is_refused(tmp_path: Path) -> None:
+    owner = {"join": ["L1", "L2"], "cut": "("}
+    with pytest.raises(StateConfigError, match="cut"):
+        load_config(_cfg(tmp_path, fields={"parcel_id": "PIN", "owner1": owner}))
+
+
+def test_zip_number_is_for_the_mailing_zip_only(tmp_path: Path) -> None:
+    with pytest.raises(StateConfigError, match="zip_number"):
+        load_config(_cfg(tmp_path, fields={"parcel_id": {"zip_number": "PIN"}, "owner1": "OWN"}))
+
+
 def test_parse_mon_d_yyyy() -> None:
     from equity.adapters.state_parcels import parse_mon_d_yyyy
 
@@ -1652,3 +1729,16 @@ def test_parse_mon_d_yyyy() -> None:
     assert parse_mon_d_yyyy("2026-09-11") is None
     assert parse_mon_d_yyyy(None) is None
     assert parse_mon_d_yyyy("") is None
+
+
+def test_east_baton_rouge_splits_the_owner_city_state_zip() -> None:
+    """EBR prints the owner's city, state and ZIP as one string ("CITY, ST ZIP"): read as a
+    second street line, every Baton Rouge owner address had no city or ZIP, so no address
+    rule could meet it. A fixture row (la.eastbatonrouge.parcels), its last line invented."""
+    page = FIX / "la.eastbatonrouge.parcels" / "oid_max-100025_oid_min-100000.json"
+    row = json.loads(page.read_text())["attributes"][0]
+    row = {**row, "OWNER_CITY_STATE_ZIP": "BATON ROUGE, LA 70808-1234"}
+    cls = adapter_for(load_config(COUNTIES_DIR / "22033.yaml"))
+    addrs = [r for t, r in _rows(cls, [row]) if t == "address"]
+    mail = next(a for a in addrs if a["line1"] == "3058 TEST ST")
+    assert (mail["city"], mail["state"], mail["zip5"]) == ("BATON ROUGE", "LA", "70808")

@@ -574,6 +574,8 @@ sources:
   oh.coshocton.delinquent_manufactured_homes: tax_delinquency
   oh.henry.delinquent_taxes: tax_delinquency
   oh.henry.delinquent_manufactured_homes: tax_delinquency
+  oh.ashtabula.delinquent_taxes: tax_delinquency
+  oh.ashtabula.delinquent_manufactured_homes: tax_delinquency
   tn.hamilton.tax_sale_parcels: tax_delinquency
   tn.chattanooga.delinquent_tax_suit_2020: tax_delinquency
   tn.chattanooga.delinquent_tax_suit_2021: tax_delinquency
@@ -771,6 +773,10 @@ sources:
   ar.cosl.unsold_tax_parcels: tax_delinquency        # certified to the State, still redeemable
   al.dor.state_held_tax_land: tax_delinquency       # bid in to the State at tax sale
   ky.county_clerks.delinquent_tax_bills: tax_delinquency
+  ky.covington.delinquent_property_tax: tax_delinquency
+  ks.jefferson.tax_sale_2026: tax_delinquency
+  nc.thomasville.city_liens: code_enforcement_lien
+  va.chesapeake_city.tax_delinquent_parcels: tax_delinquency
   ky.dor.delinquent_tax_bills: tax_delinquency
   ky.jefferson.delinquent_tax_bills: tax_delinquency
   ca.el_dorado.tax_sale: tax_delinquency
@@ -800,6 +806,42 @@ sources:
   nc.pasquotank.delinquent_taxes: tax_delinquency
   nc.surry.tax_liens_2025: tax_delinquency
   nc.stanly.tax_liens_2025: tax_delinquency
+  nc.wilkesboro.tax_liens_2025: tax_delinquency
+  or.lake.tax_foreclosures: tax_delinquency
+  ky.lawrenceburg.city_delinquent_taxes: tax_delinquency
+  ky.radcliff.city_delinquent_taxes: tax_delinquency
+  ky.owensboro.city_delinquent_taxes: tax_delinquency
+  ky.leitchfield.city_delinquent_taxes: tax_delinquency
+  wi.milwaukee.delinquent_personal_property: tax_delinquency  # business personal property
+  wi.wood.delinquent_taxes: tax_delinquency
+  wi.calumet.delinquent_taxes: tax_delinquency  # Ascent Counter Book
+  wi.clark.delinquent_taxes: tax_delinquency  # Ascent Counter Book
+  wi.lincoln.delinquent_taxes: tax_delinquency  # Ascent Counter Book
+  wi.manitowoc.delinquent_taxes: tax_delinquency  # Ascent Counter Book
+  wi.marathon.delinquent_taxes: tax_delinquency  # Ascent Counter Book
+  wi.ozaukee.delinquent_taxes: tax_delinquency  # Ascent Counter Book
+  wi.trempealeau.delinquent_taxes: tax_delinquency  # Ascent Counter Book
+  wi.walworth.delinquent_taxes: tax_delinquency  # Ascent Counter Book
+  wi.sauk.delinquent_taxes: tax_delinquency  # Ascent Counter Book, municipality prefix
+  wi.shawano.delinquent_taxes: tax_delinquency  # Ascent Counter Book, municipality prefix
+  wi.marinette.delinquent_taxes: tax_delinquency  # Ascent Counter Book
+  wi.oneida.delinquent_taxes: tax_delinquency  # Ascent Counter Book
+  wi.vilas.delinquent_taxes: tax_delinquency  # Ascent Counter Book
+  wi.lafayette.delinquent_taxes: tax_delinquency  # Ascent Counter Book
+  wi.racine.delinquent_taxes: tax_delinquency  # Ascent Counter Book, municipality prefix
+  wi.iron.delinquent_taxes: tax_delinquency  # Ascent Counter Book, municipality prefix
+  oh.marion.delinquent_taxes: tax_delinquency  # Marion County Auditor GIS layer
+  oh.tuscarawas.delinquent_taxes: tax_delinquency  # Auditor delinquent land list CSV
+  tx.tyler.delinquent_properties: tax_delinquency  # City of Tyler layer, Smith CAD id, no owner
+  ar.hot_springs.housing_liens: code_enforcement_lien     # city demolition and lot clean-up liens
+  tx.longview.code_liens: code_enforcement_lien           # city liens by CAD property id, no amount
+  mo.independence.code_assessment_liens: code_enforcement_lien   # city code-enforcement special assessments (a lien on the parcel)
+  pa.beaver.judicial_sale: tax_delinquency
+  pa.beaver.repository_list: tax_delinquency
+  pa.erie.upset_sale: tax_delinquency
+  pa.mercer.repository_list: tax_delinquency
+  pa.mercer.unsold_at_upset_sale: tax_delinquency
+  ky.owensboro.city_delinquent_personal_property: tax_delinquency
   nc.edgecombe.tax_liens_2025: tax_delinquency
   nc.elkin.delinquent_taxes: tax_delinquency
   mt.chouteau.delinquent_taxes: tax_delinquency
@@ -930,6 +972,7 @@ sources:
   il.adams.sheriff_sales: foreclosure
   mn.big_lake.unpaid_utility_charges: utility_lien
   mn.big_lake.weed_snow_charges: code_enforcement_charge
+  in.indianapolis.weed_trash_liens: code_enforcement_charge
   mn.hopkins.certified_charges: code_enforcement_charge
   mn.hopkins.unpaid_utility_charges: utility_lien
   mn.mendota_heights.unpaid_utility_charges: utility_lien
@@ -1054,6 +1097,7 @@ sources:
   ga.albany.delinquent_taxes: tax_delinquency
   ga.gwinnett.delinquent_taxes: tax_delinquency
   ga.sugar_hill.tax_sale: tax_delinquency
+  ga.camden.tax_sale: tax_delinquency
   la.st_john_the_baptist.delinquent_taxes: tax_delinquency
   in.delaware.tax_sale: tax_delinquency
   mi.eaton.tax_foreclosure_sale: tax_delinquency
@@ -1097,6 +1141,7 @@ sources:
   oh.huron.delinquent_taxes: tax_delinquency
   oh.knox.delinquent_taxes: tax_delinquency
   oh.logan.delinquent_taxes: tax_delinquency
+  oh.montgomery.washington_twp_delinquent_taxes: tax_delinquency
   oh.morgan.delinquent_taxes: tax_delinquency
   oh.ottawa.delinquent_taxes: tax_delinquency
   oh.shelby.delinquent_taxes: tax_delinquency
@@ -1240,6 +1285,8 @@ sources:
   ks.linn.tax_sale: tax_delinquency
   ks.leavenworth.tax_sale: tax_delinquency
   mo.butler.tax_sale: tax_delinquency
+  mo.franklin.tax_sale_2023: tax_delinquency
+  mo.franklin.tax_sale_2024: tax_delinquency
   mo.macon.tax_sale: tax_delinquency
   mo.pettis.tax_sale: tax_delinquency
   mo.saline.tax_sale: tax_delinquency
@@ -1249,6 +1296,8 @@ sources:
   nd.minot.special_assessments: special_assessment
   la.ebr.adjudicated_parcels: tax_delinquency
   la.shreveport.adjudicated_property: tax_delinquency
+  la.lafayette.adjudicated_property: tax_delinquency
+  pa.westmoreland.tax_claims_2023: tax_delinquency
   nj.atlantic.sheriff_sales: foreclosure
   nj.bergen.sheriff_sales: foreclosure
   nj.burlington.sheriff_sales: foreclosure
@@ -1359,6 +1408,9 @@ sources:
   va.staunton_city.delinquent_taxes: tax_delinquency
   ca.imperial.impending_power_to_sell: tax_delinquency
   ca.imperial.tax_default_list: tax_delinquency
+  ca.colusa.tax_default_list: tax_delinquency
+  ca.stanislaus.tax_defaulted_sale_list: tax_delinquency
+  ca.colusa.impending_power_to_sell: tax_delinquency
   ca.lassen.impending_power_to_sell: tax_delinquency
   ca.san_diego.impending_power_to_sell: tax_delinquency
   ca.san_diego.tax_default_list: tax_delinquency
@@ -1399,6 +1451,20 @@ sources:
   il.crawford.delinquent_taxes: tax_delinquency
   wi.sawyer.in_rem_tax_liens: tax_delinquency
   mn.koochiching.delinquent_taxes: tax_delinquency
+  mn.sibley.delinquent_taxes: tax_delinquency
+  oh.wood.delinquent_water_sewer: utility_lien
+  ca.el_dorado.south_tahoe_delinquent_water_sewer: utility_lien
+  ca.calaveras.water_district_delinquent_charges: utility_lien
+  ca.tuolumne.groveland_delinquent_charges: utility_lien
+  ca.nevada.nid_delinquent_water: utility_lien
+  ca.placer.nid_delinquent_water: utility_lien
+  mn.minnetrista.delinquent_utility_charges: utility_lien
+  mn.lexington.delinquent_utility_charges: utility_lien
+  oh.kent.delinquent_utility_charges: utility_lien
+  ca.riverside.weed_abatement_charges: code_enforcement_charge
+  ca.riverside.weed_abatement_charges_2024: code_enforcement_charge
+  ca.san_bernardino.west_valley_delinquent_water: utility_lien
+  ca.riverside.delinquent_trash_charges: utility_lien
   mn.norman.delinquent_taxes: tax_delinquency
   mn.washington.delinquent_taxes: tax_delinquency
   ks.sedgwick.delinquent_personal_property: tax_delinquency

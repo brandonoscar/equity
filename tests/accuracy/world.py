@@ -180,13 +180,10 @@ def build() -> tuple[World, list[dict[str, Any]]]:
           {"document_id": "2004", "status": "open", "recorded": "2012-05-01"}]  # fmt: skip
     case("nyc-title-sat-by-crfn", "title", {"bbl": lot(2)},
          {"owners": ["TESTOWNER BRAVO"], "last_deed": "2001", "mortgages": m2},
-         "NYC: satisfied mortgage shown open", "miss",
-         "NYC: satisfied mortgage shown open")  # fmt: skip
+         "fixed: NYC satisfied mortgage shown open", "match")  # fmt: skip
     case("nyc-mortgage-sat-by-crfn", "mortgage", {"bbl": lot(2)},
          {"document_id": "2002", "status": "satisfied", "satisfied_by": "2003"},
-         "NYC: satisfied mortgage shown open: satisfaction cites it by CRFN / reel-page", "miss",
-         "NYC: satisfied mortgage shown open: satisfaction cites it by CRFN / reel-page "
-         "(not linked)")  # fmt: skip
+         "fixed: NYC satisfaction cites its mortgage by CRFN / reel-page", "match")  # fmt: skip
     case("nyc-mortgage-assignment-by-crfn", "mortgage", {"bbl": lot(2)},
          {"document_id": "2004", "status": "open", "holder": ["TESTASSIGNEE TRUST"],
           "holder_from": "2005", "holder_from_cites": ["crfn"]},
@@ -195,12 +192,11 @@ def build() -> tuple[World, list[dict[str, Any]]]:
          "reel-page (not linked)")  # fmt: skip
     case("nyc-lienorder-sat-in-stack", "lien_order", {"bbl": lot(2)},
          {"order": [{"document_id": "2004", "kind": "MTGE"}]},
-         "NYC: a mortgage the records show satisfied is still in the stack", "miss",
-         "NYC: a mortgage the records show satisfied is still in the stack (its satisfaction "
-         "or consolidation is not linked)")  # fmt: skip
+         "fixed: NYC mortgage the records show satisfied leaves the stack", "match")  # fmt: skip
     case("nyc-lienorder-cannot-know", "lien_order", {"bbl": lot(2)},
          {"order": [{"document_id": "2004", "kind": "MTGE"}], "cannot_know": ["2002"]},
-         "a mortgage the public record cannot settle", "unverifiable")  # fmt: skip
+         "a mortgage the audit cannot settle, closed by the one payoff that fits it",
+         "match")  # fmt: skip
 
     # lot 3: two mortgages consolidated; the payoff cites the consolidation only
     w.doc(ACRIS, "3001", "DEED", "2005-01-01", [("grantor", "TESTOWNER OLDSELLER"),
@@ -355,7 +351,7 @@ def build() -> tuple[World, list[dict[str, Any]]]:
 
     # Philadelphia: satisfactions name no mortgage, so the source links no release
     phl_zip = w.address(PHL_PARCELS, "1 BROAD TEST ST", "PHILADELPHIA", "PA", "19101")
-    for n in range(1, 4):
+    for n in range(1, 5):
         w.parcel(PHL_PARCELS, phl(n), f"TESTOWNER PHL{n}", "42101", situs=phl_zip)
     w.doc(RTT, "51000001", "DEED", "2005-01-01", [("grantor", "TESTOWNER OLDSELLER"),
           ("grantee", "TESTOWNER KILO")], [phl(1)])  # fmt: skip
@@ -370,23 +366,23 @@ def build() -> tuple[World, list[dict[str, Any]]]:
           {"document_id": "51000004", "status": "open", "recorded": "2010-01-01"}]  # fmt: skip
     case("phl-title-payoff-by-name", "title", {"opa": opa(1)},
          {"owners": ["TESTOWNER KILO"], "last_deed": "51000001", "mortgages": p1},
-         "PHL: satisfied mortgage shown open (the source links no release)",
-         "unknown_had_data")  # fmt: skip
+         "fixed: PHL satisfaction that cites nothing closes the one loan it fits",
+         "match")  # fmt: skip
     case(
         "phl-mortgage-payoff-on-parcel",
         "mortgage",
         {"opa": opa(1)},
         p1[0],
-        "PHL: satisfaction cites no mortgage, and it is on the parcel",
-        "unknown_had_data",
+        "fixed: PHL satisfaction cites no mortgage, and it is on the parcel",
+        "match",
     )
     case(
         "phl-mortgage-payoff-not-loaded",
         "mortgage",
         {"opa": opa(1)},
         {**p1[0], "satisfied_by": "51000099"},
-        "PHL: satisfaction cites no mortgage, and it is not loaded",
-        "unknown",
+        "fixed: PHL satisfaction the audit names is not loaded, and another on the parcel fits",
+        "match",
     )
     case(
         "phl-mortgage-open",
@@ -404,9 +400,17 @@ def build() -> tuple[World, list[dict[str, Any]]]:
          "PHL: mortgage not on parcel", "miss", "PHL: mortgage not on parcel")  # fmt: skip
     case("phl-lienorder-payoff-by-name", "lien_order", {"opa": opa(1)},
          {"order": [{"document_id": "51000004", "kind": "MORTGAGE"}]},
-         "PHL: a mortgage the records show satisfied is still in the stack", "miss",
-         "PHL: a mortgage the records show satisfied is still in the stack (the satisfaction "
-         "names no mortgage)")  # fmt: skip
+         "fixed: PHL mortgage the records show satisfied leaves the stack", "match")  # fmt: skip
+    # the payoff names the lender with two more words: that may be another company, so the loan is
+    # left open as a doubt (no purchase on record to settle it)
+    w.doc(RTT, "51000041", "MORTGAGE", "2006-01-01", [("borrower", "TESTOWNER MIKE"),
+          ("lender", "TESTBANK NA")], [phl(4)])  # fmt: skip
+    w.doc(RTT, "51000042", "RELEASE", "2012-01-01", [("lender", "TESTBANK CARD SERVICES NA"),
+          ("borrower", "TESTOWNER MIKE")], [phl(4)], raw="SATISFACTION OF MORTGAGE")  # fmt: skip
+    case("phl-mortgage-payoff-lender-spelled-apart", "mortgage", {"opa": opa(4)},
+         {"document_id": "51000041", "status": "satisfied_by_name", "satisfied_by": "51000042",
+          "recorded": "2006-01-01"},
+         "PHL: the payoff names the lender another way", "unknown_had_data")  # fmt: skip
     # a land bank deed is mapped to OTHER, so the chain stops at the deed before it
     w.doc(RTT, "51000011", "DEED", "2001-01-01", [("grantor", "TESTOWNER OLDSELLER"),
           ("grantee", "TESTOWNER LIMA")], [phl(2)])  # fmt: skip
@@ -583,8 +587,22 @@ def build() -> tuple[World, list[dict[str, Any]]]:
         "unverifiable",
     )
 
+    # lot 40: the same two notices as the source writes them since its version 2, one debt
+    w.parcel(NYC_PARCELS, nyc(40), "TESTOWNER LOT40", "36061", situs=nyc_zip)
+    w.doc(ACRIS, "LOT40-M", "MORTGAGE", "2015-01-01", [("borrower", "TESTOWNER LOT40"),
+          ("lender", "TESTBANK ONE NA")], [nyc(40)], raw="MTGE")  # fmt: skip
+    w.doc(LIEN_SALE, "2024-40", "TAX_LIEN_STATE", "2024-02-01", [], [nyc(40)], raw="30 Day Notice")
+    case(
+        "nyc-lienorder-lien-sale-one-debt",
+        "lien_order",
+        {"bbl": lot(40)},
+        {"order": [{"document_id": "LOT40-M", "kind": "MTGE"}]},
+        "NYC: one unpaid tax listed once, outside the recorded truth",
+        "unverifiable",
+    )
+
     # lot 32: a sold tax lien as the ACRIS reload loads it (TLS a tax lien, DTL a partial
-    # release of its own lot), discharged by its DTL; the stack still lists it
+    # release of its own lot), discharged by its DTL
     w.parcel(NYC_PARCELS, nyc(32), "TESTOWNER LOT32", "36061", situs=nyc_zip)
     w.doc(ACRIS, "3201", "MORTGAGE", "2015-01-01", [("borrower", "TESTOWNER LOT32"),
           ("lender", "TESTBANK ONE NA")], [nyc(32)], raw="MTGE")  # fmt: skip
@@ -595,9 +613,8 @@ def build() -> tuple[World, list[dict[str, Any]]]:
     w.ref(ACRIS, "3203", "3202", "partial_release")
     case("nyc-lienorder-tls-discharged", "lien_order", {"bbl": lot(32)},
          {"order": [{"document_id": "3201", "kind": "MTGE"}]},
-         "NYC: a sold tax lien its DTL discharged on the lot, still in the stack", "miss",
-         "NYC: a sold tax lien the records show discharged on this lot (a DTL) is still in "
-         "the stack")  # fmt: skip
+         "fixed: NYC sold tax lien its DTL discharged on the lot leaves the stack",
+         "match")  # fmt: skip
 
     # identity of a company: its active entity and the person named for service of process
     firm = "TESTOWNER XRAY HOLDINGS LLC"

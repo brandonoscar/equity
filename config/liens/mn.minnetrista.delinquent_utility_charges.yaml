@@ -1,0 +1,39 @@
+source_id: mn.minnetrista.delinquent_utility_charges
+state: MN
+county_fips: "27053"   # Hennepin County (city of Minnetrista)
+# City of Minnetrista, Minnesota: unpaid utility charges certified to Hennepin County for collection
+# with the 2026 property tax (Resolution 81-25, October 6, 2025, the date used here), so what is still
+# unpaid sits in the property tax. An owner could pay the city until November 15, 2025; that, or a
+# later payment, is not marked. 96 lines, $86,315.58, the total it prints (2026-12-28).
+# No name is printed: the parcel ties the debt to its owner.
+# A new list each October at a new address. Debt kind: utility_lien.
+api: pdf
+url: https://mccmeetingspublic.blob.core.usgovcloudapi.net/mnntrstamn-meet-14a759f7870241aea68a28bfff0c5a3a/ITEM-Attachment-001-76e515fbefb14340bbaddcae560887ef.pdf
+pdf_engine: pdfminer
+header: PID Number
+pdf_blocks:
+  start: '\$[\s|]*[0-9,]+\.[0-9]{2}[\s|]*[0-9]{13}'
+  run_sep: " | "
+  line_sep: " // "
+  fields:
+    service_address: '^\s*([^|$]*?)[\s|]*\$'
+    amount_due: '\$[\s|]*([0-9,]+\.[0-9]{2})'
+    parcel_number: '\s([0-9]{13})'
+  require: [parcel_number, amount_due]
+listed_on: list_date
+list_date: "2025-10-06"
+date_field: list_date
+uid: [parcel_number, service_address, amount_due]
+doc_type: STATUTORY_LIEN
+doc_type_raw: City of Minnetrista delinquent utility charge certified to the county, payable 2026
+amount: amount_due
+parties:
+  - {role: creditor, const: City of Minnetrista, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "27053"}
+extra_pii: [service_address]
+terms:
+  url: https://www.cityofminnetrista.com/
+  summary: "City of Minnetrista council packet item, a free PDF on the city's meeting file store, no login, CAPTCHA or fee; no reuse limit stated in the file. The store has no robots.txt."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free
