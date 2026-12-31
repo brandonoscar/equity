@@ -1,0 +1,501 @@
+# How Trumbull County, OH prints the parcel on a recorded document. Format: docs/county_guides.md. The numbers in the examples are made up.
+# Pieces between '|', each a row of labels:
+#   sd:<PLAT> ALLOTMENT lt: 12 par: 12-345678                                      a lot of a plat, with the auditor's number
+#   par: 12-345678 acr: 1.234 twshp: HARTFORD town: 5 rge: 1 sec: 17 ext: W/EX     a piece of a section
+#   WARREN <PLAT> SUBDIVISION 1 LOT: 8 PARCEL: 12-345678                           until the summer of 2017
+# The owner list writes the number the same way: two digits for the tax district, a dash, six digits.
+version: 1
+source_id: oh.trumbull.recorder_index
+roll:
+  source_id: oh.trumbull.parcels
+  county: "39155"
+  owners_as_of: 2026-11-06
+  owners_as_of_how: the last day of the index. The list was read seven weeks later and has the buyer of nearly every deed up to that day (--show list-day). Land sold again in those weeks counts as wrong
+names:  # titles of papers that the index stores as if they were a party, on 2,039 of 28,496 papers of the tuning half
+  skip:
+    - '\bAFFIDAVIT\b'
+    - '^(?:LOAN )?MODIFICATION(?: AGREEMENT)?$'
+    - "^PRIVATE SELLING OFFICER'?S? DEED$"
+    - '^(?:AGREEMENT|ASSUMPTION AGREEMENT|JOURNAL ENTRY|NOTICE)$'
+ties:
+  - id: printed_number
+    kind: number
+    why: >-
+      the auditor's number, on nearly all deeds and nine mortgages in ten. The stored links hold the same numbers, but only the first of two that
+      stand after one label (159 numbers on 70 papers of the tuning half)
+    document:
+      pattern: '(?<![\d-])(?P<n>\d\d-\d{6})(?![\d-])'
+  - id: same_lot
+    kind: same_lot
+    why: >-
+      plat and lot, or condominium and unit, from the papers that print a number, for those that print none. An acreage beside the lot often means
+      a part of it, so it belongs to the lot. Left out are the plats and condominiums whose lots or units are numbered anew in each block or
+      building (counted on the tuning half: three or more pairs of papers that disagree, and more than one pair in ten)
+    document:
+      split: '\|'
+      pattern: '\bSD: ?(?P<plat>.*?) (?P<kind>UN|LT(?!.*\bUN:)): ?(?P<lot>\d+(?:-?[A-Z])?)(?= [A-Z]+:| ?$)(?=(?:.*?\bBK: ?(?P<block>\w+))?)(?=(?:.*?\bACR: ?(?P<acres>\S+))?)'
+      steps:
+        plat:
+          - {replace: {pattern: ' LT:.*$', with: ''}}
+          - {replace: {pattern: "[.']", with: ''}}
+          - {replace: {pattern: '[^A-Z0-9& ]', with: ' '}}
+          - {replace: {pattern: '\b(?:SUB|SUBD|SUBDIV|SUBDIVISION|PLAT|PLAN|ADD|ADDN|ADDITION|ALLOT|ALLOTMENT|REPLAT|THE|NO|NUMBER|COND[A-Z]*|OF|LOTS)\b', with: ' '}}
+          - {replace: {pattern: '\bFIRST\b', with: '1ST'}}
+          - {replace: {pattern: '\bSECOND\b', with: '2ND'}}
+          - {replace: {pattern: '\bTHIRD\b', with: '3RD'}}
+          - {replace: {pattern: ' ', with: ''}}
+          - {keep: '(?!(?:PERKINSWOOD|PERKINSFOURTH|SPRINGRUN|NORTHWOODS|FAIRVIEWFARMS|ORANGEVILLEVILLAGE|CLARK)$).*[A-Z]{2}.*'}
+        lot: [{replace: {pattern: '-', with: ''}}]
+        acres: [{replace: {pattern: '^0+(?=\.)', with: ''}}, {replace: {pattern: '(\.\d*?)0+$', with: '\1'}}]
+      key: '{plat}|{kind}|{block?}|{lot}|{acres?}'
+  - id: cited_loan
+    kind: cited
+    why: a satisfaction, an assignment or a modification lies on the parcel of the loan the county says it belongs to
+    doc_types: [RELEASE, ASSIGNMENT, MODIFICATION]
+citations:
+  - {id: stored, stored: true}
+checks: []
+# Counts below: the tuning half (even files). Shares of a kind of paper are of the 120 spread files; shares by number of files: both halves.
+not_possible:
+  - what: satisfactions and assignments of loans made before the index begins (12 December 2016)
+    why: >-
+      1,034 of 1,434 releases print no land. The county names the loan on 95 of 100, but 754 of the releases, and 111 of 212 assignments, name one
+      older than the index
+  - what: satisfactions of the other loans, in this sample
+    why: >-
+      the loan is in the index but not among the loaded files. With 165 files 15 of 100 releases are tied, with 658 files 23; the index has 2,476 files,
+      and about 39 of 100 can be expected from all of them (84 of 100 releases whose loan is loaded are tied)
+  - what: land in a section without a number
+    why: >-
+      township, section and an acreage with three decimals give the right parcel 96 times in 100 only: a mineral parcel has the text of the land above it.
+      83 of 1,520 mortgages
+  - what: papers without a number on a lot that no numbered paper prints, or on several lots
+    why: the first need more files; for the second the text does not say which lot is which parcel. 65 of 1,520 mortgages
+  - what: numbers that are not on the owner list
+    why: 819 of 26,114 printed numbers, 131 of them in district 44 (of 470). Numbers with five or seven digits after the dash are typing errors
+  - what: workers' compensation, employment and federal tax liens
+    why: no text at all (391 of 391)
+  - what: a second list as a check or a teacher
+    why: the auditor's transfer list (oh.trumbull.transfers) holds his own transfer number, the parcel and the time, no number, book or page of the recorder
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-30
+  rules: 2335896878
+  half: held
+  files: 56
+  documents: 5142
+  first_day: 2016-12-12
+  last_day: 2026-11-06
+  files_checked: 318
+  owners_as_of: 2026-11-06
+  ties:
+    printed_number:
+      DEED:
+        documents: 1731
+        printed: 1723
+        one_parcel: 1415
+        more_parcels: 289
+        no_single_fit: 0
+        checks:
+          owner: {right: 1270, of: 1280, unknown: 226, chance: 0.0}
+        verdict: links
+      MORTGAGE:
+        documents: 1204
+        printed: 1067
+        one_parcel: 946
+        more_parcels: 120
+        no_single_fit: 0
+        checks:
+          owner: {right: 1125, of: 1133, unknown: 94, chance: 0.0}
+        verdict: links
+      RELEASE:
+        documents: 1125
+        printed: 114
+        one_parcel: 98
+        more_parcels: 14
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: [DEED, MORTGAGE]
+      AFFIDAVIT:
+        documents: 338
+        printed: 316
+        one_parcel: 252
+        more_parcels: 63
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: [DEED, MORTGAGE]
+      ASSIGNMENT:
+        documents: 204
+        printed: 43
+        one_parcel: 35
+        more_parcels: 8
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: [DEED, MORTGAGE]
+      POWER_OF_ATTORNEY:
+        documents: 85
+        printed: 2
+        one_parcel: 2
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: [DEED, MORTGAGE]
+      STATUTORY_LIEN:
+        documents: 69
+        printed: 12
+        one_parcel: 9
+        more_parcels: 3
+        no_single_fit: 0
+        checks:
+          owner: {right: 5, of: 5, unknown: 1, chance: 0.0}
+        verdict: links
+        tested_on: [DEED, MORTGAGE]
+      COURT_ORDER:
+        documents: 69
+        printed: 66
+        one_parcel: 56
+        more_parcels: 8
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: [DEED, MORTGAGE]
+      MODIFICATION:
+        documents: 41
+        printed: 35
+        one_parcel: 34
+        more_parcels: 1
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: [DEED, MORTGAGE]
+      FIXTURE_FILING:
+        documents: 44
+        printed: 32
+        one_parcel: 29
+        more_parcels: 3
+        no_single_fit: 0
+        checks:
+          owner: {right: 38, of: 39, unknown: 10, chance: 0.0}
+        verdict: links
+        tested_on: [DEED, MORTGAGE]
+      ASSIGNMENT_OF_RENTS:
+        documents: 22
+        printed: 20
+        one_parcel: 15
+        more_parcels: 5
+        no_single_fit: 0
+        checks:
+          owner: {right: 3, of: 4, unknown: 18, chance: 0.0}
+        verdict: links
+        tested_on: [DEED, MORTGAGE]
+      LAND_CONTRACT:
+        documents: 24
+        printed: 22
+        one_parcel: 18
+        more_parcels: 4
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: [DEED, MORTGAGE]
+      EASEMENT:
+        documents: 11
+        printed: 10
+        one_parcel: 5
+        more_parcels: 5
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: [DEED, MORTGAGE]
+      SUBORDINATION:
+        documents: 10
+        printed: 7
+        one_parcel: 7
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: [DEED, MORTGAGE]
+      PARTIAL_RELEASE:
+        documents: 10
+        printed: 4
+        one_parcel: 3
+        more_parcels: 1
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: [DEED, MORTGAGE]
+      MECHANICS_LIEN:
+        documents: 7
+        printed: 6
+        one_parcel: 5
+        more_parcels: 1
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: [DEED, MORTGAGE]
+      LEASE:
+        documents: 5
+        printed: 4
+        one_parcel: 3
+        more_parcels: 1
+        no_single_fit: 0
+        checks: {}
+        verdict: links
+        tested_on: [DEED, MORTGAGE]
+      HOA_LIEN:
+        documents: 3
+        printed: 3
+        one_parcel: 3
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 2, of: 2, unknown: 3, chance: 0.0}
+        verdict: links
+        tested_on: [DEED, MORTGAGE]
+    same_lot:
+      DEED:
+        documents: 1731
+        printed: 900
+        one_parcel: 436
+        more_parcels: 2
+        no_single_fit: 6
+        checks:
+          owner: {right: 459, of: 465, unknown: 59, chance: 0.0007}
+          printed_number: {right: 2629, of: 2652, unknown: 79, chance: 0.0}
+        verdict: links
+      MORTGAGE:
+        documents: 1204
+        printed: 650
+        one_parcel: 358
+        more_parcels: 1
+        no_single_fit: 6
+        checks:
+          owner: {right: 471, of: 473, unknown: 42, chance: 0.0}
+          printed_number: {right: 2268, of: 2279, unknown: 186, chance: 0.0}
+        verdict: links
+      RELEASE:
+        documents: 1125
+        printed: 97
+        one_parcel: 30
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 218, of: 218, unknown: 121, chance: 0.0}
+        verdict: links
+      AFFIDAVIT:
+        documents: 338
+        printed: 173
+        one_parcel: 63
+        more_parcels: 1
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 330, of: 334, unknown: 31, chance: 0.0}
+        verdict: links
+      ASSIGNMENT:
+        documents: 204
+        printed: 43
+        one_parcel: 10
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 46, of: 50, unknown: 35, chance: 0.0}
+        verdict: possible
+      POWER_OF_ATTORNEY:
+        documents: 85
+        printed: 1
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 4, of: 4, unknown: 1, chance: 0.0}
+        verdict: possible
+      COURT_ORDER:
+        documents: 69
+        printed: 41
+        one_parcel: 21
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 76, of: 76, unknown: 3, chance: 0.0}
+        verdict: possible
+      MODIFICATION:
+        documents: 41
+        printed: 22
+        one_parcel: 9
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 49, of: 50, unknown: 3, chance: 0.0}
+        verdict: possible
+      FIXTURE_FILING:
+        documents: 44
+        printed: 15
+        one_parcel: 6
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 4, of: 4, unknown: 4, chance: 0.0}
+          printed_number: {right: 22, of: 22, unknown: 3, chance: 0.0}
+        verdict: possible
+      ASSIGNMENT_OF_RENTS:
+        documents: 22
+        printed: 11
+        one_parcel: 8
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          owner: {right: 2, of: 2, unknown: 9, chance: 0.0}
+          printed_number: {right: 38, of: 38, unknown: 3, chance: 0.0}
+        verdict: possible
+      LAND_CONTRACT:
+        documents: 24
+        printed: 12
+        one_parcel: 2
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 25, of: 26, unknown: 7, chance: 0.0}
+        verdict: possible
+      EASEMENT:
+        documents: 11
+        printed: 1
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 1, of: 1, unknown: 1, chance: 0.0}
+        verdict: possible
+      SUBORDINATION:
+        documents: 10
+        printed: 3
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 6, of: 6, unknown: 4, chance: 0.0}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 10
+        printed: 4
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 10, of: 10, unknown: 4, chance: 0.0}
+        verdict: possible
+      MECHANICS_LIEN:
+        documents: 7
+        printed: 1
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 2, of: 2, unknown: 2, chance: 0.0}
+        verdict: possible
+      LEASE:
+        documents: 5
+        printed: 1
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 2, of: 2, unknown: 2, chance: 0.0}
+        verdict: possible
+      HOA_LIEN:
+        documents: 3
+        printed: 2
+        one_parcel: 1
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 7, of: 7, unknown: 1, chance: 0.0}
+        verdict: possible
+    cited_loan:
+      RELEASE:
+        documents: 1125
+        printed: 1081
+        one_parcel: 132
+        more_parcels: 23
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 272, of: 273, unknown: 536, chance: 0.0}
+          same_lot: {right: 132, of: 133, unknown: 676, chance: 0.0}
+        verdict: links
+      ASSIGNMENT:
+        documents: 204
+        printed: 182
+        one_parcel: 8
+        more_parcels: 2
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 23, of: 23, unknown: 56, chance: 0.0}
+          same_lot: {right: 14, of: 14, unknown: 65, chance: 0.0}
+        verdict: possible
+      MODIFICATION:
+        documents: 41
+        printed: 38
+        one_parcel: 5
+        more_parcels: 0
+        no_single_fit: 0
+        checks:
+          printed_number: {right: 32, of: 32, chance: 0.0}
+          same_lot: {right: 16, of: 16, unknown: 16, chance: 0.0}
+        verdict: possible
+  alone:
+    same_lot:
+      owner: {right: 13, of: 13}
+  several:
+    printed_number: {right: 357, of: 381, verdict: possible}
+    same_lot: {right: 0, of: 0, verdict: possible}
+  first_rule:
+    DEED: {documents: 1731, tied: 1706, printed_number: 1704, same_lot: 2}
+    MORTGAGE: {documents: 1204, tied: 1085, printed_number: 1066, same_lot: 19}
+    RELEASE: {documents: 1125, tied: 244, cited_loan: 118, printed_number: 112, same_lot: 14}
+    AFFIDAVIT: {documents: 338, tied: 316, printed_number: 315, same_lot: 1}
+    ASSIGNMENT: {documents: 204, tied: 55, cited_loan: 8, printed_number: 43, same_lot: 4}
+    POWER_OF_ATTORNEY: {documents: 85, tied: 2, printed_number: 2}
+    STATUTORY_LIEN: {documents: 69, tied: 12, printed_number: 12}
+    COURT_ORDER: {documents: 69, tied: 65, printed_number: 64, same_lot: 1}
+    MODIFICATION: {documents: 41, tied: 35, printed_number: 35}
+    FIXTURE_FILING: {documents: 44, tied: 32, printed_number: 32}
+    ASSIGNMENT_OF_RENTS: {documents: 22, tied: 20, printed_number: 20}
+    LAND_CONTRACT: {documents: 24, tied: 22, printed_number: 22}
+    EASEMENT: {documents: 11, tied: 10, printed_number: 10}
+    TAX_LIEN_FEDERAL: {documents: 7, tied: 0}
+    SUBORDINATION: {documents: 10, tied: 7, printed_number: 7}
+    PARTIAL_RELEASE: {documents: 10, tied: 4, printed_number: 4}
+    MECHANICS_LIEN: {documents: 7, tied: 6, printed_number: 6}
+    LEASE: {documents: 5, tied: 5, printed_number: 4, same_lot: 1}
+    HOA_LIEN: {documents: 3, tied: 3, printed_number: 3}
+  citations:
+    stored:
+      RELEASE:
+        documents: 1125
+        printed: 1081
+        found: 191
+        several: 0
+        checks:
+          same_name: {right: 952, of: 962, unknown: 87, chance: 0.0236}
+          any_name: {right: 1035, of: 1042, unknown: 7, chance: 0.0304}
+        verdict: links
+      ASSIGNMENT:
+        documents: 204
+        printed: 182
+        found: 10
+        several: 0
+        checks:
+          any_name: {right: 101, of: 103, unknown: 1, chance: 0.0458}
+        verdict: possible
+      MODIFICATION:
+        documents: 41
+        printed: 38
+        found: 5
+        several: 0
+        checks:
+          any_name: {right: 32, of: 33, chance: 0.0}
+        verdict: possible

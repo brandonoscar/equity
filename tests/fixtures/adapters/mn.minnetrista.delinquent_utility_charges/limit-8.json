@@ -1,0 +1,45 @@
+{
+ "rows": [
+  {
+   "amount_due": "327.26",
+   "parcel_number": "1211724320044",
+   "service_address": "2567 TEST ST"
+  },
+  {
+   "amount_due": "2,189.39",
+   "parcel_number": "1211724330028",
+   "service_address": "3634 TEST ST"
+  },
+  {
+   "amount_due": "2,401.78",
+   "parcel_number": "1211724330014",
+   "service_address": "3309 TEST ST"
+  },
+  {
+   "amount_due": "282.04",
+   "parcel_number": "1211724330023",
+   "service_address": "8893 TEST ST"
+  },
+  {
+   "amount_due": "286.74",
+   "parcel_number": "1111724410004",
+   "service_address": "2327 TEST ST"
+  },
+  {
+   "amount_due": "101.80",
+   "parcel_number": "1211724220007",
+   "service_address": "4842 TEST ST"
+  },
+  {
+   "amount_due": "339.61",
+   "parcel_number": "1211724210007",
+   "service_address": "3437 TEST ST"
+  },
+  {
+   "amount_due": "394.74",
+   "parcel_number": "1211724140029",
+   "service_address": "8714 TEST ST"
+  }
+ ],
+ "url": "https://mccmeetingspublic.blob.core.usgovcloudapi.net/mnntrstamn-meet-14a759f7870241aea68a28bfff0c5a3a/ITEM-Attachment-001-76e515fbefb14340bbaddcae560887ef.pdf"
+}

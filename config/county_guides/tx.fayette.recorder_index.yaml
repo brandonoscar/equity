@@ -1,0 +1,148 @@
+# How Fayette County, TX prints what a recorded paper is about. Format: docs/county_guides.md. The numbers in the examples are made up.
+#   VOL 1999 PG 123 INST #18-01234 SEE INSTRUMENT     4 in 10 releases print the volume and page of the loan they pay off, most with its number too
+#   VOL 1099 PG 123 SEE INSTRUMENT                    the volume and page alone
+#   5.290 AC (NAME OF SURVEY) LG A-13                  the other releases, the deeds and the deeds of trust: acres in a survey, or lots of a plat
+# No parcel number and no street is printed. The state's owner list has a running number, an owner and a value, and nothing that says plat, lot, survey
+# or street. So this guide ties no document to a parcel: it reads which earlier paper a release, an assignment or a modification acts on.
+version: 1
+source_id: tx.fayette.recorder_index
+roll:
+  source_id: tx.statewide.parcels
+  county: "48149"
+sides:                         # the borrower is among the assignors
+  ASSIGNMENT: [assignor]
+ties: []
+citations:
+  - id: volume_page
+    why: volume and page of the earlier paper; no two of the 25,572 papers read share a page. The number printed beside it leads to the same paper on 48 of 49 releases (tuning half)
+    document: &volume_page {pattern: '\bVOL\.? ?(?P<book>\d{1,5}),? ?(?:PGS?|PAGE)\.? ?(?P<page>\d{1,5})(?![-/\d])'}
+    doc_types: {RELEASE: releases, ASSIGNMENT: assigns, MODIFICATION: modifies, PARTIAL_RELEASE: partial_release, SUBORDINATION: subordinates}
+  - id: instrument_number
+    why: the number of the earlier paper; 19 of 316 releases that cite print it without a page
+    document: &instrument_number {pattern: '\bINST?\.? ?(?:NO\.? ?)?# ?(?P<number>\d\d-\d{4,6})\b'}
+    doc_types: {RELEASE: releases, ASSIGNMENT: assigns, MODIFICATION: modifies, PARTIAL_RELEASE: partial_release, SUBORDINATION: subordinates}
+checks: []
+# Counts below: the tuning half (even files) of the 360 spread files, 3,950 papers of 110 files, 2016-12-13 to 2026-11-03.
+not_possible:
+  - what: the parcel of any paper
+    why: >-
+      deeds (674) and deeds of trust (392) print acres in a survey or lots of a plat, and never a parcel number or a street. The state's list has neither
+      lot, plat, survey nor street for this county, and no reference to a deed
+  - what: the loan behind 6 in 10 releases
+    why: 190 of 305 releases, 63 of 78 assignments and 32 of 33 partial releases print the land (5.290 AC and a survey) and no volume, page or number
+  - what: loans from before the index begins (12 December 2016, volume 1796)
+    why: 57 of the 115 releases that cite name one
+  - what: releases filed under other codes
+    why: >-
+      REL LIEN AFFIDAVIT (17 papers) and TERMINATION FIN STMT (7) print the volume and page of the paper they end, but are stored as OTHER, a kind that is
+      not measured
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-30
+  rules: 1119758951
+  half: held
+  files: 250
+  documents: 9523
+  first_day: 2016-12-12
+  last_day: 2026-11-24
+  files_checked: 470
+  owners_as_of: 2026-11-19
+  ties: {}
+  alone: {}
+  several: {}
+  first_rule:
+    DEED: {documents: 1541, tied: 0}
+    DEED_OF_TRUST: {documents: 854, tied: 0}
+    RELEASE: {documents: 825, tied: 0}
+    EASEMENT: {documents: 786, tied: 0}
+    ASSIGNMENT: {documents: 147, tied: 0}
+    HOMESTEAD_DECLARATION: {documents: 108, tied: 0}
+    POWER_OF_ATTORNEY: {documents: 107, tied: 0}
+    MECHANICS_LIEN: {documents: 105, tied: 0}
+    AFFIDAVIT: {documents: 80, tied: 0}
+    PARTIAL_RELEASE: {documents: 58, tied: 0}
+    ABSTRACT_OF_JUDGMENT: {documents: 60, tied: 0}
+    TRANSFER_ON_DEATH_DEED: {documents: 49, tied: 0}
+    MODIFICATION: {documents: 32, tied: 0}
+    TAX_LIEN_STATE: {documents: 30, tied: 0}
+    TAX_LIEN_FEDERAL: {documents: 24, tied: 0}
+    STATUTORY_LIEN: {documents: 24, tied: 0}
+    LIS_PENDENS: {documents: 31, tied: 0}
+    LEASE: {documents: 19, tied: 0}
+    SUBORDINATION: {documents: 10, tied: 0}
+    RESTRICTIVE_COVENANT: {documents: 10, tied: 0}
+  citations:
+    volume_page:
+      RELEASE:
+        documents: 825
+        printed: 320
+        found: 134
+        several: 0
+        checks:
+          same_name: {right: 130, of: 134, unknown: 68, chance: 0.0}
+          any_name: {right: 199, of: 200, unknown: 2, chance: 0.05}
+        verdict: links
+      ASSIGNMENT:
+        documents: 147
+        printed: 31
+        found: 6
+        several: 0
+        checks:
+          same_name: {right: 3, of: 3, unknown: 7, chance: 0.0}
+          any_name: {right: 3, of: 3, unknown: 7, chance: 0.0}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 58
+        printed: 3
+        found: 0
+        several: 0
+        checks: {}
+        verdict: possible
+      MODIFICATION:
+        documents: 32
+        printed: 3
+        found: 0
+        several: 0
+        checks: {}
+        verdict: possible
+      SUBORDINATION:
+        documents: 10
+        printed: 1
+        found: 0
+        several: 0
+        checks: {}
+        verdict: possible
+    instrument_number:
+      RELEASE:
+        documents: 825
+        printed: 291
+        found: 130
+        several: 0
+        checks:
+          same_name: {right: 90, of: 94, unknown: 88, chance: 0.0036}
+          any_name: {right: 170, of: 170, unknown: 12, chance: 0.0889}
+        verdict: links
+      ASSIGNMENT:
+        documents: 147
+        printed: 20
+        found: 3
+        several: 0
+        checks:
+          same_name: {right: 2, of: 2, unknown: 4, chance: 0.0}
+          any_name: {right: 2, of: 2, unknown: 4, chance: 0.0}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 58
+        printed: 2
+        found: 0
+        several: 0
+        checks: {}
+        verdict: possible
+      MODIFICATION:
+        documents: 32
+        printed: 3
+        found: 0
+        several: 0
+        checks: {}
+        verdict: possible

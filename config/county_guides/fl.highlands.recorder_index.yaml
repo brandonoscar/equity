@@ -1,0 +1,439 @@
+# How Highlands County, FL (Sebring, Avon Park, Lake Placid) prints the paper a release is about. Format: docs/county_guides.md. The numbers in the examples are made up.
+#   OR BK 9999 PG 999                 on a satisfaction, a release, an assignment, a change of a loan: book and page of the paper it is about
+#   OR BK 9999 PG 999/OTHERS          the first of several; the others are not printed
+#   INSTRUMENT # 9999999              its number instead, for a paper recorded days before
+#   L9 BLK 99 PLAT NAME SEC 9         the lot on a deed or a loan: not read here (pull request 358 reads this county's lots)
+# The index keeps one name on each side of a paper, so the release may name the wife and the loan the husband.
+version: 1
+source_id: fl.highlands.recorder_index
+roll:
+  source_id: fl.statewide.parcels
+  county: "12055"
+  owners_as_of: 2026-06-08
+  owners_as_of_how: the last day the list has the buyer of the county's own deeds (--show list-day); it was read on 2026-12-26
+sides:                         # who owes or owns on the papers whose roles differ from a deed
+  RELEASE: [borrower, debtor, other]
+  PARTIAL_RELEASE: [borrower, debtor, other]
+  ASSIGNMENT: [borrower]       # none: an assignment names its two lenders
+  MODIFICATION: [other]
+  SUBORDINATION: [other]
+  LIS_PENDENS: [other]
+  MECHANICS_LIEN: [debtor]
+  FIXTURE_FILING: [debtor]
+  NC: [owner]
+ties:
+  - id: list_deed
+    kind: list_deed
+    why: the state's list prints the book and page of a parcel's last sale, for sales since 2025
+checks:                        # what a deed prints of its land, against the parcel number: L19 BLK 13 is ...01300190
+  - id: printed_block
+    document: {pattern: '\bL[\d/,& -]+ BLK (?P<blk>\d{1,3}|[A-Z])\b(?!-)', key: '{blk}'}
+    roll:
+      fields:
+        blk: {from: parid_raw, pattern: '^.{10}(.{3}).{5}$', steps: [strip_zeros]}
+      key: '{blk}'
+  - id: printed_lot            # one whole lot. Two lots may share one parcel, which has the number of one of them
+    document: {pattern: '^(?:CASE # [^/]+/)?L(?P<lot>\d{1,3}) BLK (?P<blk>\d{1,3}|[A-Z])\b(?!-)', key: '{blk}|{lot}'}
+    roll:
+      fields:
+        blk: {from: parid_raw, pattern: '^.{10}(.{3}).{5}$', steps: [strip_zeros]}
+        lot: {from: parid_raw, pattern: '^.{14}(\d{3}).$', steps: [strip_zeros]}
+      key: '{blk}|{lot}'
+citations:
+  - id: loan_page
+    why: OR BK 9999 PG 999 is the book and page of the loan
+    document: &page {pattern: '(?<!PLAT )\b(?:BK|BOOK) (?P<book>\d{1,4}) ?(?:PG|PAGE) ?(?P<page>(?!1\b)\d{1,4})\b'}  # PG 1 is not read: 6 of the 17 such papers that could be tested were about another paper
+    doc_types: &does {RELEASE: releases, PARTIAL_RELEASE: partial_release, ASSIGNMENT: assigns, MODIFICATION: modifies, SUBORDINATION: subordinates}
+    finds: [MORTGAGE, ASSIGNMENT, MODIFICATION, PARTIAL_RELEASE, SUBORDINATION]
+  - id: lien_page
+    why: the same words on the satisfaction of a judgment and the release of a lien, a tax lien, a financing statement
+    document: *page
+    doc_types: *does
+    finds: [JUDGMENT_LIEN, STATUTORY_LIEN, TAX_LIEN_FEDERAL, TAX_LIEN_STATE, FIXTURE_FILING, COURT_ORDER, LIS_PENDENS]
+  - id: builders_lien_page
+    why: by itself, because one paper often names the builder and the other the owner of the land
+    document: *page
+    doc_types: *does
+    finds: [MECHANICS_LIEN]
+  - id: printed_number
+    why: 'INSTRUMENT # 9999999, for a paper recorded only days before'
+    document: {pattern: '\bINSTR(?:UMENT)? ?# ?(?P<number>\d{7})\b'}
+    doc_types: *does
+    finds: [MORTGAGE, ASSIGNMENT, MODIFICATION, PARTIAL_RELEASE, SUBORDINATION, JUDGMENT_LIEN, STATUTORY_LIEN, TAX_LIEN_FEDERAL, TAX_LIEN_STATE, FIXTURE_FILING, COURT_ORDER, LIS_PENDENS, MECHANICS_LIEN]
+# Counts below: the tuning half (even files) of the 120 spread files, 9,917 papers. Book 2557 is the first of the index (12 December 2016).
+not_possible:
+  - what: a loan or lien recorded before the index begins (12 December 2016, book 2557)
+    why: 496 of 1,147 releases, 106 of 217 assignments and 68 of 110 changes of a loan name an older book
+  - what: the second and later papers of a release that says OTHERS
+    why: only the first is printed; 96 of 1,147 releases say OTHER or OTHERS
+  - what: releases that print no book and page and no number
+    why: 53 of 1,147; 21 of them print a court case alone, as 19 of 60 satisfactions of a judgment do
+  - what: releases that name page 1 of a book
+    why: 11 of 1,147; left out, because page 1 was the wrong paper for 6 of the 17 papers of all kinds that could be tested
+  - what: the loan behind an assignment, as a link
+    why: >-
+      159 of 217 print its page, but an assignment names two lenders and not the borrower, so the names on the two papers cannot show whether the page was read
+      right. The found loans are kept as possible
+  - what: deeds before 2025
+    why: the state's list prints the last sale only, and only when it is from 2025 or 2026; 1,785 of 2,220 deeds are older
+  - what: mortgages, liens and lis pendens to a parcel
+    why: they print a lot and no parcel number; the lots of this county are read by pull request 358, not here
+
+# --- written by equity.county_guide_score; do not edit below this line ---
+measured:
+  'on': 2026-12-30
+  rules: 2500251177
+  half: held
+  files: 61
+  documents: 10363
+  first_day: 2016-12-12
+  last_day: 2026-10-09
+  files_checked: 529
+  owners_as_of: 2026-06-08
+  ties:
+    list_deed:
+      DEED:
+        documents: 2280
+        printed: 2280
+        one_parcel: 289
+        more_parcels: 15
+        no_single_fit: 0
+        checks:
+          owner: {right: 1354, of: 1387, unknown: 421, chance: 0.0005}
+          printed_block: {right: 2830, of: 2879, unknown: 1523, chance: 0.0086}
+          printed_lot: {right: 2158, of: 2197, unknown: 2205, chance: 0.0003}
+        verdict: links
+      AFFIDAVIT:
+        documents: 1272
+        printed: 1272
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 4
+        checks: {}
+        verdict: possible
+      RELEASE:
+        documents: 1286
+        printed: 1286
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      MORTGAGE:
+        documents: 812
+        printed: 812
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      COURT_ORDER:
+        documents: 774
+        printed: 774
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 4
+        checks: {}
+        verdict: possible
+      JUDGMENT_LIEN:
+        documents: 490
+        printed: 490
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 200
+        printed: 200
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      RESTRICTIVE_COVENANT:
+        documents: 30
+        printed: 30
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      MODIFICATION:
+        documents: 95
+        printed: 95
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      FIXTURE_FILING:
+        documents: 73
+        printed: 73
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      LIS_PENDENS:
+        documents: 59
+        printed: 59
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      POWER_OF_ATTORNEY:
+        documents: 53
+        printed: 53
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      MECHANICS_LIEN:
+        documents: 36
+        printed: 36
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      STATUTORY_LIEN:
+        documents: 82
+        printed: 82
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 40
+        printed: 40
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      EASEMENT:
+        documents: 41
+        printed: 41
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 1
+        checks: {}
+        verdict: possible
+      LEASE:
+        documents: 21
+        printed: 21
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 3
+        checks: {}
+        verdict: possible
+      TAX_LIEN_FEDERAL:
+        documents: 12
+        printed: 12
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      TAX_LIEN_STATE:
+        documents: 5
+        printed: 5
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+      SUBORDINATION:
+        documents: 12
+        printed: 12
+        one_parcel: 0
+        more_parcels: 0
+        no_single_fit: 0
+        checks: {}
+        verdict: possible
+  alone: {}
+  several: {}
+  first_rule:
+    DEED: {documents: 2280, tied: 304, list_deed: 304}
+    AFFIDAVIT: {documents: 1272, tied: 0}
+    RELEASE: {documents: 1286, tied: 0}
+    MORTGAGE: {documents: 812, tied: 0}
+    COURT_ORDER: {documents: 774, tied: 0}
+    JUDGMENT_LIEN: {documents: 490, tied: 0}
+    ASSIGNMENT: {documents: 200, tied: 0}
+    RESTRICTIVE_COVENANT: {documents: 30, tied: 0}
+    MODIFICATION: {documents: 95, tied: 0}
+    FIXTURE_FILING: {documents: 73, tied: 0}
+    LIS_PENDENS: {documents: 59, tied: 0}
+    POWER_OF_ATTORNEY: {documents: 53, tied: 0}
+    MECHANICS_LIEN: {documents: 36, tied: 0}
+    STATUTORY_LIEN: {documents: 82, tied: 0}
+    PARTIAL_RELEASE: {documents: 40, tied: 0}
+    EASEMENT: {documents: 41, tied: 0}
+    LEASE: {documents: 21, tied: 0}
+    TAX_LIEN_FEDERAL: {documents: 12, tied: 0}
+    TAX_LIEN_STATE: {documents: 5, tied: 0}
+    SUBORDINATION: {documents: 12, tied: 0}
+  citations:
+    loan_page:
+      RELEASE:
+        documents: 1286
+        printed: 1207
+        found: 168
+        several: 0
+        checks:
+          same_name: {right: 1094, of: 1125, unknown: 86, chance: 0.0}
+          any_name: {right: 1146, of: 1155, unknown: 56, chance: 0.0095}
+        verdict: links
+      ASSIGNMENT:
+        documents: 200
+        printed: 157
+        found: 19
+        several: 0
+        checks:
+          any_name: {right: 86, of: 223, unknown: 4, chance: 0.012}
+        verdict: possible
+      MODIFICATION:
+        documents: 95
+        printed: 90
+        found: 19
+        several: 0
+        checks:
+          same_name: {right: 202, of: 205, unknown: 4, chance: 0.0033}
+          any_name: {right: 205, of: 206, unknown: 3, chance: 0.1111}
+        verdict: links
+      PARTIAL_RELEASE:
+        documents: 40
+        printed: 37
+        found: 19
+        several: 0
+        checks:
+          same_name: {right: 125, of: 132, unknown: 2, chance: 0.029}
+          any_name: {right: 131, of: 131, unknown: 3, chance: 0.056}
+        verdict: possible
+      SUBORDINATION:
+        documents: 12
+        printed: 4
+        found: 1
+        several: 0
+        checks:
+          same_name: {right: 3, of: 9, chance: 0.0}
+          any_name: {right: 8, of: 9, chance: 0.04}
+        verdict: possible
+    lien_page:
+      RELEASE:
+        documents: 1286
+        printed: 1207
+        found: 31
+        several: 0
+        checks:
+          same_name: {right: 234, of: 247, unknown: 68, chance: 0.0}
+          any_name: {right: 306, of: 309, unknown: 6, chance: 0.0325}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 200
+        printed: 157
+        found: 1
+        several: 0
+        checks:
+          any_name: {right: 1, of: 1, chance: 0.0}
+        verdict: possible
+      MODIFICATION:
+        documents: 95
+        printed: 90
+        found: 0
+        several: 0
+        checks: {}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 40
+        printed: 37
+        found: 1
+        several: 0
+        checks:
+          same_name: {right: 4, of: 4, unknown: 3, chance: 1.0}
+          any_name: {right: 7, of: 7, chance: 0.0}
+        verdict: possible
+      SUBORDINATION:
+        documents: 12
+        printed: 4
+        found: 0
+        several: 0
+        checks: {}
+        verdict: possible
+    builders_lien_page:
+      RELEASE:
+        documents: 1286
+        printed: 1207
+        found: 14
+        several: 0
+        checks:
+          same_name: {right: 39, of: 59, unknown: 4, chance: 0.0116}
+          any_name: {right: 57, of: 60, unknown: 3, chance: 0.0226}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 200
+        printed: 157
+        found: 0
+        several: 0
+        checks:
+          any_name: {right: 1, of: 1, chance: 0.0}
+        verdict: possible
+      MODIFICATION:
+        documents: 95
+        printed: 90
+        found: 0
+        several: 0
+        checks: {}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 40
+        printed: 37
+        found: 0
+        several: 0
+        checks: {}
+        verdict: possible
+      SUBORDINATION:
+        documents: 12
+        printed: 4
+        found: 0
+        several: 0
+        checks: {}
+        verdict: possible
+    printed_number:
+      RELEASE:
+        documents: 1286
+        printed: 11
+        found: 4
+        several: 0
+        checks:
+          same_name: {right: 19, of: 24, unknown: 1, chance: 0.0}
+          any_name: {right: 23, of: 24, unknown: 1, chance: 0.0857}
+        verdict: possible
+      ASSIGNMENT:
+        documents: 200
+        printed: 0
+        found: 0
+        several: 0
+        checks: {}
+        verdict: possible
+      MODIFICATION:
+        documents: 95
+        printed: 0
+        found: 0
+        several: 0
+        checks: {}
+        verdict: possible
+      PARTIAL_RELEASE:
+        documents: 40
+        printed: 1
+        found: 0
+        several: 0
+        checks:
+          same_name: {right: 2, of: 2, chance: 1.0}
+          any_name: {right: 2, of: 2, chance: 1.0}
+        verdict: possible

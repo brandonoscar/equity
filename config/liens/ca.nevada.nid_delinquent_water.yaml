@@ -1,0 +1,48 @@
+source_id: ca.nevada.nid_delinquent_water
+state: CA
+county_fips: "06057"   # Nevada County
+# Nevada Irrigation District: water and service charges billed in 2025 and still unpaid, listed by
+# parcel to be put on Nevada County's 2026-2027 property tax roll (Resolution 2026-19, board meeting
+# of May 13, 2026, the date used here). A bill paid before the county's deadline came off the roll
+# and is not marked here. 927 lines, $161,336.74 (2026-12-28); with the district's other county the two
+# lists make the 1,149 parcels and $209,914.04 its staff report prints.
+# No name is printed: the parcel ties the debt to its owner. The district writes the county's
+# letter before the parcel number (N...); it is taken off.
+# A new packet each May at a new address. Debt kind: utility_lien.
+api: pdf
+url: https://www.nidwater.com/files/5bcc6db0d/3E-Final.pdf
+files:
+  "2026-05-13": https://www.nidwater.com/files/5bcc6db0d/3E-Final.pdf
+pdf_engine: pdfminer
+pdf_pages:
+  "2026-05-13": [3, 15]
+header: "Tax Transfer Listing"
+pdf_blocks:
+  columns: [70, 310]   # two lists side by side
+  start: 'N[0-9]{3}-[0-9]{3}-[0-9]{3}-[0-9]{2,3}'
+  run_sep: " "
+  line_sep: " // "
+  fields:
+    parcel_number: 'N([0-9]{3}-[0-9]{3}-[0-9]{3}-[0-9]{2,3})'
+    amount_due: '\$[\s|]*([0-9,]+\.[0-9]{2})'
+  require: [parcel_number, amount_due]
+listed_on: list_date
+list_date: "2026-05-13"
+date_field: list_date
+uid: [parcel_number, amount_due]
+doc_type: STATUTORY_LIEN
+doc_type_raw: Nevada Irrigation District delinquent charges for the 2026-2027 tax roll
+amount: amount_due
+parties:
+  - {role: creditor, const: Nevada Irrigation District, person_names: false}
+parcel:   # = ca.nevada.parcels APN, twelve digits
+  kind: pin
+  field: parcel_number
+  county_fips: "06057"
+  rewrite: {pattern: '^([0-9]{3})-([0-9]{3})-([0-9]{3})-([0-9]{3})$', replace: '\1\2\3\4'}
+terms:
+  url: https://www.nidwater.com/
+  summary: "Nevada Irrigation District board packet, a free PDF on the district's site, no login, CAPTCHA or fee; no reuse limit stated in the file. robots.txt allows the path."
+  checked_on: 2026-12-28
+  robots_checked_on: 2026-12-28
+  cost_model: free

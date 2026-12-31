@@ -1,0 +1,126 @@
+# DRAFT county reading guide, written 2026-12-29 as a timed test. Not approved, not wired to any code.
+# Patterns and settings only. Every count was measured on stored files; "held-out" = the 60 day files the
+# rules were not tuned on. Names, addresses and case numbers never belong in this file.
+source_id: tx.lubbock.recorder_index
+roll: tx.statewide.parcels          # jurisdiction 48303, 135,112 parcels, parid_raw like R99999 or R999999
+roll_facts:                         # NOT in the draft format; the rules below need them
+  owners_as_of: about early 2025    # the file says tax_year 2026. Buyer couples of 2024 are on the roll 80% of the time (n=187), of the first half of 2025 49%, of every later half year 23-24%
+  use_owner_checks_before: 2025-01-01
+  not_stored: [legal text, subdivision, lot, block, property address, deed number]
+  owner_name_layout: ["LAST, FIRST M", "LAST FIRST M & SPOUSE M", "LAST FIRST M & LAST FIRST M"]
+index_name_layout: "LAST FIRST M [JR|SR|II|III|IV]"     # no comma; one name per stored party
+sample: {files: 120, documents: 25636, first_day: 2016-12-28, last_day: 2026-11-23, held_out: "every 2nd file (60 files, 13,303 documents)"}
+
+parcel_number: null                 # never printed; see not_possible
+
+lot_key:
+  segment_split: ',\s*(?=SUBDIVISION:|BLOCK:)'
+  segment: "SUBDIVISION: *(?P<sub>.*?) +(?:LOT: *(?P<lot>[0-9]+[A-Z]?(?:-[A-Z0-9]+)*)|TR(?:ACT)?:? +(?P<tr>[A-Z0-9-]+))(?P<part>(?: +[NSEW]{1,2} *[0-9./]+'?)?)(?: +BLOCK: *(?P<blk>[0-9A-Z-]+))?(?P<rest>[^,]*)"
+  key: [sub, blk or '', lot]        # upper case, single spaces, trailing commas dropped
+  whole_lot: "part and rest are both empty"
+  lot_range: '^\d+-\d+$'            # 474 of 18,983 segments: 17-19 means lots 17, 18 and 19. A letter after the dash (1-A) is one lot
+  cut_text: '\.\.\.$'               # the site cuts long texts: never read the last segment of a cut text as whole
+  no_land_text: '^SEE INSTRUMENT,?$'
+  aliases: none needed for a first pass   # 1,712 printed names; folding spaces and filler words merges 82, touching 406 of 18,983 segments
+  measured:                         # held-out, exactly one whole lot printed
+    deed: {n: 3032, one_lot: 68.8%}
+    deed_of_trust: {n: 2752, one_lot: 74.9%}
+    mechanics_lien: {n: 803, one_lot: 75.6%}
+    foreclosure_posting: {n: 100, one_lot: 71.0%}
+    modification: {n: 251, one_lot: 54.6%}
+    release: {n: 2945, one_lot: 37.2%}
+    assignment: {n: 456, one_lot: 36.2%}
+  ties_through:
+    same_day_deed:                  # loan and deed recorded the same day on the same printed lot
+      measured: {loans: 2752, tied: 1256, right: "1,233 of 1,256 (98%): the deed's buyer is the loan's borrower", by_chance: "5 of 2,080 (0.2%), another deed of the same day"}
+    roll_number_order:              # NOT in the draft format. An inferred link, for review until the owner approves the rule
+      why: "parcel numbers run in lot order inside a plat phase, so (parcel number minus lot number) is constant there"
+      anchor: "a deed's buyers or a loan's borrowers, dated before 2025-01-01, match the owner of exactly one parcel (last and first name equal, middle initial and suffix not in conflict; a couple must match on both; a company on its whole name)"
+      offset: "anchor's parcel digits minus its lot number"
+      accept: "2 or more different lots of the same sub and blk give the same offset"
+      place: "a whole, all-digit lot from 5 below the lowest to 5 above the highest of those lots takes parcel 'R' + (lot + offset)"
+      refuse: "two accepted offsets cover the lot, or the number is not on the roll"
+      measured:                     # learned on the 60 tuning days, tested on the 60 others; no anchor on the tested lot is used
+        deed: {n: 1978, placed: 204, right: "60 of 72 (83%)", ceiling: "90% (469 of 521)", by_chance: "2 of 705 (0.3%)"}
+        deed_of_trust: {n: 1947, placed: 218, right: "61 of 71 (86%)", ceiling: "94% (463 of 494)", by_chance: "2 of 735 (0.3%)"}
+        mechanics_lien: {n: 585, placed: 21, right: "6 of 9", by_chance: "0 of 74"}
+        how_checked: "right = the roll owner is the buyer or borrower, people only, documents of 2022-2024. ceiling = share of such buyers found anywhere on the roll. by_chance = the parcels one and two numbers away"
+      grows_with_days: "all 120 days, tested day leaves itself out: 19% of 7,992 one-lot deeds and loans placed, 383 of 441 right (87%), next parcel 4 of 874. By lots anchored in the plat: 5-9 17%, 10-19 28%, 20-39 33%, 40+ 64%. The whole index is 2,484 days: share placed there not measured"
+
+citation:
+  stored_reference:                 # already stored as instrument_ref; nothing to parse
+    target_series: '^(19|20)\d{8}$' # year + 6 digits = instrument_number; other shapes are typing slips or an older series
+    drop: '^\.\.\.$'                # 194 of 8,347 stored references are the site's own cut mark saved as if it were a document
+    measured:                       # held-out
+      release: {n: 2864, printed: 2650, usable: 2635, target_in_index_years: 1573}
+      release_of_state_tax_lien: {n: 44, printed: 37, usable: 37, target_in_index_years: 29}
+      release_of_federal_tax_lien: {n: 37, printed: 34, usable: 33, target_in_index_years: 19}
+      assignment: {n: 456, printed: 251, usable: 249, target_in_index_years: 132}
+      modification: {n: 251, printed: 236, usable: 233, target_in_index_years: 161}
+      extension: {n: 83, printed: 80, usable: 79, target_in_index_years: 66}
+      subordination: {n: 22, printed: 10, usable: 10, target_in_index_years: 7}
+      found: "133 of 133 references that fall in a sampled day"
+      right: "releases: 98 of 100 share the borrower's name with the cited document"
+      by_chance: "2 of 99 for a random document of the same type and day"
+      next_page_control: "15 of 46 for the next document number of the same type: neighbours are often the same closing, so this control overstates chance"
+    target_types: "210 cited documents of releases, both halves: 152 deeds of trust, 24 deeds (vendor's lien kept in the deed), 11 modifications, 7 extensions, 4 transfers, 3 abstracts of judgment, 3 mechanics liens, 6 other"
+    partial_release: "a release that prints fewer lots than the document it cites frees only those lots; it does not close the loan"
+  printed_page: null                # book and page are empty on every document
+
+sides:
+  ABSTRACT OF JUDGMENT: {debtor: grantee, check: "held-out 186 of 186 name one; debtors are people on 177, creditors are companies or public bodies on 149"}
+  STATE ABSTRACT OF JUDGMENT: {debtor: grantee, check: "2 documents only"}
+  FEDERAL TAX LIEN: {debtor: grantee, check: "71 of 71 name one; the other side is always the government"}
+  STATE TAX LIEN: {debtor: grantee, check: "69 of 69 name one; the other side is always the state"}
+  MECHANICS LIEN: {debtor: grantor, check: "77 of 94 debtors are a buyer or borrower on the same printed lot in the sample; creditors 0 of 94"}
+  RELEASE: {debtor: grantee, check: "shares the name of the cited document's borrower, 98 of 100"}
+  ASSIGNMENT: {debtor: none, check: "names only the old and new holder; the assignor is the cited document's lender or holder on 10 of 14"}
+  POSTING:                          # foreclosure notice. Both sides are stored as 'other', so the side must come from the names
+    owner: "each name that does not contain TRUSTEE, has no lender word and is not on 3 or more postings of different lots"
+    lender_words: '\b(BANK|MORTGAGE|LOAN|FINANC\w*|LENDING|CREDIT|SERVIC\w*|TRUST|FUND|CAPITAL)\b'
+    check: "167 of 187 leave a person; 16 read by eye, all laid out as lender, trustee, owner"
+
+claimant_split:                     # NOT in the draft format: one raw code, two kinds of claim
+  MECHANICS LIEN:
+    city: '\bCITY OF\b'             # on the creditor. 889 of 1,053: a city's own lien, filed in batches (262 on one day)
+    else: contractor, supplier or builder lien
+
+codes:                              # raw codes now under OTHER whose meaning the parties make plain (n = both halves)
+  APPOINTMENT: {is: "appointment of a substitute trustee, the step before a foreclosure posting", n: 95, check: "74% name a lender beside people"}
+  HEIRSHIP: {is: "affidavit of heirship: the owner has died", n: 337, check: "334 name an estate or a deceased person; 72% print a lot"}
+  PROBATE: {is: "probate papers", n: 90, check: "89 name an estate or a deceased person"}
+  HOSPITAL DOCUMENT: {is: "hospital lien or its release, the index does not say which; not a claim on land", n: 654, check: "647 name a hospital or emergency provider"}
+  STATEMENT: {is: "statement of ownership of a manufactured home", n: 28, check: "26 name the state housing agency"}
+  TERMINATION: {is: "end of a financing statement", n: 120, check: "109 name a company or lender, most often solar and home-improvement lenders; 71% print a lot"}
+  CONTINUATION: {is: "financing statement continued", n: 49, check: "71% name a lender; 69% print a lot"}
+codes_not_plain: {TRANSFER: "lien transfers; 34 of 167 name a tax or appraisal office (property tax loans)", CHILD SUPPORT: "522, always two people; lien or release not said", DESIGNATION: 190, CERT: 110, CONTRACT: "42, of which 13 name a property tax lender"}
+
+case_number: null
+address: null
+amount: null
+
+debtor_to_owner:                    # NOT in the draft format: what a judgment or tax lien can be tied to here
+  same_index:                       # debtor = a buyer or borrower on the 120 sampled days (4.8% of the index), last and first name equal, no conflict
+    judgment_people: {n: 207, found: 4, by_chance: 1.1%, one_printed_lot: 3}
+    tax_lien_people: {n: 107, found: 7, by_chance: 0.3%, one_printed_lot: 6}
+  roll:                             # debtor = an owner on the whole roll
+    judgment_people: {n: 207, found: "62 (30%)", by_chance: 8.8%, exactly_one_parcel: 45}
+    judgment_people_middle_on_both: {n: 95, found: "10 (11%)", by_chance: 0.6%}
+    tax_lien_people: {n: 107, found: "48 (45%)", by_chance: 5.7%, exactly_one_parcel: 35}
+    tax_lien_people_middle_on_both: {n: 63, found: "13 (21%)", by_chance: 0.7%}
+    two_debtors_both_on_one_parcel: {n: 43, found: 6, by_chance: 0}
+    companies: {n: 99, found: 8}
+  grade: "last and first name only = lead (C). A second fact is needed: the same middle initial, the same spouse, or the same printed lot"
+
+name_pair:                          # people only, candidate loans recorded 60+ days before the release, judged by the stored reference
+  measured: {borrower_and_lender: "34 right, 15 wrong (69%); tuning half 25 and 22", borrower_and_lot: "18 right, 3 wrong (all borrowers, 90+ days); tuning half 32 and 6"}
+  use: "borrower and lot only, and only for the 7.5% of releases with no stored reference (214 of 2,864; 53 of them print one lot)"
+
+not_possible:
+  - {what: parcel number, why: "never printed in the index"}
+  - {what: "case number, court, amount, address or lot on judgments and tax liens", why: "all 326 held-out documents say only SEE INSTRUMENT; a dollar sign, a case word and a street address appear on none of 25,636 documents"}
+  - {what: citation by book and page, why: "both columns are empty; the document number is stored instead"}
+  - {what: "loan behind an assignment with no stored reference (205 of 456)", why: "the borrower is not named; the printed lot alone picks the right loan 11 times in 19 (both halves)"}
+  - {what: "document behind a posting, appointment, transfer, termination or continuation", why: "the reader keeps related numbers only for codes with a ref setting, so any number the site prints there was dropped. Needs a new load"}
+  - {what: "rural land: block, section and acres (about 10% of deeds)", why: "the roll stores no survey text and the numbers have no lot order"}
+  - {what: names on assumed-name filings (716), why: "no party is stored for them"}

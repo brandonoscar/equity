@@ -1,0 +1,206 @@
+{
+ "layer": "https://services.arcgis.com/OiG7dbwhQEWoy77N/arcgis/rest/services/Parcel_Sales2/FeatureServer/0",
+ "rows": [
+  {
+   "BookPage": "2024-19207",
+   "PIN": "011183179",
+   "Qualified": "Yes",
+   "ROWID": 1,
+   "SaleDate": 1727308800000,
+   "SalePrice": 360000
+  },
+  {
+   "BookPage": "1998-10922",
+   "PIN": "010745106",
+   "Qualified": "Yes",
+   "ROWID": 3,
+   "SaleDate": 893808000000,
+   "SalePrice": 141500
+  },
+  {
+   "BookPage": "2009-34682",
+   "PIN": "011581902",
+   "Qualified": "Yes",
+   "ROWID": 4,
+   "SaleDate": 1256515200000,
+   "SalePrice": 144900
+  },
+  {
+   "BookPage": "2020-24602",
+   "PIN": "011604083",
+   "Qualified": "Yes",
+   "ROWID": 5,
+   "SaleDate": 1596758400000,
+   "SalePrice": 390102
+  },
+  {
+   "BookPage": "2024-05849",
+   "PIN": "011597570",
+   "Qualified": "Yes",
+   "ROWID": 7,
+   "SaleDate": 1712188800000,
+   "SalePrice": 450000
+  },
+  {
+   "BookPage": "2020-29029",
+   "PIN": "011597497",
+   "Qualified": "Yes",
+   "ROWID": 8,
+   "SaleDate": 1599177600000,
+   "SalePrice": 390000
+  },
+  {
+   "BookPage": "2012-26119",
+   "PIN": "011349050",
+   "Qualified": "Yes",
+   "ROWID": 9,
+   "SaleDate": 1343347200000,
+   "SalePrice": 185900
+  },
+  {
+   "BookPage": "2010-15947",
+   "PIN": "011576903",
+   "Qualified": "Yes",
+   "ROWID": 10,
+   "SaleDate": 1276819200000,
+   "SalePrice": 197000
+  },
+  {
+   "BookPage": "2020-39030",
+   "PIN": "011603855",
+   "Qualified": "Yes",
+   "ROWID": 13,
+   "SaleDate": 1605225600000,
+   "SalePrice": 308119
+  },
+  {
+   "BookPage": "2009-30002",
+   "PIN": "011588928",
+   "Qualified": "Yes",
+   "ROWID": 14,
+   "SaleDate": 1252540800000,
+   "SalePrice": 342695
+  },
+  {
+   "BookPage": "2018-07986",
+   "PIN": "011584324",
+   "Qualified": "Yes",
+   "ROWID": 19,
+   "SaleDate": 1523491200000,
+   "SalePrice": 190000
+  },
+  {
+   "BookPage": "2019-18712",
+   "PIN": "011602066",
+   "Qualified": "Yes",
+   "ROWID": 20,
+   "SaleDate": 1565740800000,
+   "SalePrice": 518336
+  },
+  {
+   "BookPage": "2022-09010",
+   "PIN": "011572761",
+   "Qualified": "Yes",
+   "ROWID": 22,
+   "SaleDate": 1648684800000,
+   "SalePrice": 450000
+  },
+  {
+   "BookPage": "2022-03461",
+   "PIN": "011603393",
+   "Qualified": "Yes",
+   "ROWID": 23,
+   "SaleDate": 1643932800000,
+   "SalePrice": 500070
+  },
+  {
+   "BookPage": "2015-27316",
+   "PIN": "010768041",
+   "Qualified": "Yes",
+   "ROWID": 25,
+   "SaleDate": 1445817600000,
+   "SalePrice": 137900
+  },
+  {
+   "BookPage": "2018-13485",
+   "PIN": "011585678",
+   "Qualified": "Yes",
+   "ROWID": 26,
+   "SaleDate": 1528934400000,
+   "SalePrice": 314294
+  },
+  {
+   "BookPage": "2000-14900",
+   "PIN": "010452702",
+   "Qualified": "Yes",
+   "ROWID": 27,
+   "SaleDate": 961113600000,
+   "SalePrice": 104900
+  },
+  {
+   "BookPage": "2019-26316",
+   "PIN": "011601388",
+   "Qualified": "Yes",
+   "ROWID": 28,
+   "SaleDate": 1571961600000,
+   "SalePrice": 297955
+  },
+  {
+   "BookPage": "2016-01143",
+   "PIN": "011576955",
+   "Qualified": "Yes",
+   "ROWID": 29,
+   "SaleDate": 1452816000000,
+   "SalePrice": 159900
+  },
+  {
+   "BookPage": "1998-19855",
+   "PIN": "010558489",
+   "Qualified": "Yes",
+   "ROWID": 30,
+   "SaleDate": 900028800000,
+   "SalePrice": 149000
+  },
+  {
+   "BookPage": "1999-9077",
+   "PIN": "011090596",
+   "Qualified": "Yes",
+   "ROWID": 31,
+   "SaleDate": 922233600000,
+   "SalePrice": 106000
+  },
+  {
+   "BookPage": "2021-15289",
+   "PIN": "011583701",
+   "Qualified": "Yes",
+   "ROWID": 32,
+   "SaleDate": 1618444800000,
+   "SalePrice": 306000
+  },
+  {
+   "BookPage": "2018-20180",
+   "PIN": "011564436",
+   "Qualified": "Yes",
+   "ROWID": 33,
+   "SaleDate": 1534896000000,
+   "SalePrice": 239900
+  },
+  {
+   "BookPage": "2015-16691",
+   "PIN": "011577991",
+   "Qualified": "Yes",
+   "ROWID": 34,
+   "SaleDate": 1436486400000,
+   "SalePrice": 305000
+  },
+  {
+   "BookPage": "2020-19422",
+   "PIN": "011575639",
+   "Qualified": "Yes",
+   "ROWID": 37,
+   "SaleDate": 1593734400000,
+   "SalePrice": 335000
+  }
+ ],
+ "where": "(SaleDate > DATE '1900-01-02') AND ROWID >= 1 AND ROWID < 20001"
+}

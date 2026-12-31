@@ -1,0 +1,117 @@
+# County reading guide, draft: Butler County, Pennsylvania. Patterns, settings and counts only.
+# Every "held" number comes from 60 day files the rules were not tuned on. "chance" = the same check on shuffled pairs.
+source_id: pa.butler.recorder_index
+roll: pa.butler.parcels            # own county roll; look numbers up in parcel.parid_raw
+answer_key: pa.butler.last_sale    # the county's parcel layer: latest deed's instrument number per parcel (evidence.row.Instruno)
+roll_as_of: 2023-04-13             # an April 2023 release (its own config says so); newest sale on it. observed_on says 2026-12-23, but:
+                                   # on deeds after this day the SELLER is still the roll's owner (263 of 316 held-out)
+sample: {files: 120, documents: 12221, first_day: 2016-12-12, last_day: 2026-11-06, held_out: "every 2nd file (60 files, 6050 documents)", extra: "80 more days, only to check cited loans"}
+
+# NOT IN THE DRAFT FORMAT: the legal text is labelled fields, one or many properties per document
+fields:
+  segments_split_on: '\|'
+  labels: [Municipality, Ward, Sub/Condo, Lot, Unit, Street, Parcel, Acre]
+  value: '{label}:\s*(.*?)(?=\s*(?:\||$|\b(?:Municipality|Ward|Sub/Condo|Lot|Unit|Street|Acre|Parcel):))'
+  carry_forward: [Municipality, Ward]     # a later segment without a Municipality keeps the one before it
+
+parcel_number:
+  field: Parcel
+  pattern: 'Parcel:\s*(.*?)(?=\s*(?:\||$|\b(?:Municipality|Ward|Sub/Condo|Lot|Unit|Street|Acre|Parcel):))'
+  links: every printed number, not only the first      # 3 to 6% of deeds, mortgages, satisfactions and assignments name several roll parcels; the largest names 324
+  to_roll:                                             # in this order; look up the result in parid_raw, exact match only
+    - {op: upper_trim}
+    - {op: flag_and_remove, flag: part_of_parcel, regex: '\(\s*PT(?: OF)?\s*\)?|\bP/O\b|\bPT OF\b|\bPART OF\b'}
+    - {op: replace, regex: '\s*-\s*', with: '-'}
+    - {op: replace, regex: '\s+', with: '-'}
+    - {op: split_blocks, sep: '-'}
+    - {op: put_code_in_front, when: 'exactly 2 blocks and block 1 fully matches \d?[A-Z]?\d{1,3} but not \d{3}', table: district}
+    - {op: pad_left, block: 1, width: 3, with: '0', when: 'at least 3 blocks and block 1 is 1 or 2 digits'}
+    - {op: drop_block, block: 4, when: '4 blocks and block 4 is only zeros'}
+    - {op: append, text: '-0000', unless: '4 blocks and block 4 is 4 digits'}
+  district:                                            # municipality (or municipality|ward) -> first block on the roll; learned on the tuning half
+    {ADAMS TWP: '010', ALLEGHENY TWP: '020', BRADY TWP: '030', BRUIN BORO: '340', BUFFALO TWP: '040', 'BUTLER CITY|1': '561', 'BUTLER CITY|2': '562', 'BUTLER CITY|3': '563', 'BUTLER CITY|4': '564', 'BUTLER CITY|5': '565', 'BUTLER TWP|1': '051', 'BUTLER TWP|2': '052', 'BUTLER TWP|3': '053', 'BUTLER TWP|4': '054', 'BUTLER TWP|5': '055', 'BUTLER TWP|6': '056', CALLERY BORO: '350', CENTER TWP: '060', CHERRY TWP: '070', CHERRY VALLEY BORO: '360', CHICORA BORO: '460', CLAY TWP: '080', CLEARFIELD TWP: '090', CLINTON TWP: '100', CONCORD TWP: '110', CONNOQUENESSING BORO: '370', CONNOQUENESSING TWP: '120', CRANBERRY TWP: '130', DONEGAL TWP: '140', EAST BUTLER BORO: '380', EAU CLAIRE BORO: '390', EVANS CITY BORO: '400', FAIRVIEW BORO: '410', FAIRVIEW TWP: '150', FORWARD TWP: '160', FRANKLIN TWP: '170', HARMONY BORO: '420', HARRISVILLE BORO: '430', JACKSON TWP: '180', JEFFERSON TWP: '190', KARNS CITY BORO: '440', LANCASTER TWP: '200', MARION TWP: '210', MARS BORO: '450', MERCER TWP: '220', MIDDLESEX TWP: '230', MUDDYCREEK TWP: '240', OAKLAND TWP: '250', PARKER TWP: '260', PENN TWP: '270', PETROLIA BORO: '470', PROSPECT BORO: '490', SAXONBURG BORO: '500', SEVEN FIELDS BORO: '505', SLIPPERY ROCK BORO: '510', SLIPPERY ROCK TWP: '280', SUMMIT TWP: '290', VALENCIA BORO: '520', VENANGO TWP: '300', WASHINGTON TWP: '310', WEST SUNBURY BORO: '540', WINFIELD TWP: '320', WORTH TWP: '330', ZELIENOPLE BORO: '550'}
+  four_zeros_alone: {printed_numbers_on_roll: 6701 of 7409, all_steps: 6905 of 7409}   # the claim to test: true for 90.4%, the other steps add 2.8 points
+  tried_and_rejected:                                  # NOT IN THE DRAFT FORMAT; tuning half, checked by owner
+    - 'split at a slash: the slash is part of the number on the roll (2,162 roll numbers have one)'
+    - 'drop letters at the end when the number is not on the roll: owner agrees on 2 of 40'
+    - 'use the part before the slash when the whole is not on the roll: owner agrees on 1 of 17'
+    - 'refuse a number whose first block is not the municipality code: 9 of 15 such links were right'
+  measured:
+    # n documents; printed at least one number; matched_one / several / none = roll parcels found
+    # right = named side is the roll's owner (surname and first name, or business name), on documents to 2023-04-13
+    # whose parcel has no later sale on the county layer (satisfactions: no sale after the cited loan)
+    deeds:                {n: 1354, printed: 1211, matched_one_parcel: 1051, matched_several: 86, matched_none: 74, right: 523 of 563, by_chance: 0.01%, how_checked: buyer is owner}
+    mortgages:            {n: 1631, printed: 1574, matched_one_parcel: 1426, matched_several: 84, matched_none: 64, right: 877 of 890, by_chance: 0.00%, how_checked: borrower is owner}
+    satisfactions:        {n: 1701, printed: 1097, matched_one_parcel: 982, matched_several: 48, matched_none: 67, right: 404 of 410, by_chance: 0.00%, how_checked: borrower is owner}
+    assignments_of_mortgage: {n: 201, printed: 166, matched_one_parcel: 140, matched_several: 11, matched_none: 15, right: 72 of 75, by_chance: 0.00%, how_checked: borrower (stored as assignor) is owner}
+    assignments_of_rents: {n: 56, printed: 52, matched_one_parcel: 37, matched_several: 13, matched_none: 2, right: 20 of 21, by_chance: 0.00%, how_checked: borrower is owner}
+    fixture_filings:      {n: 24, printed: 19, matched_one_parcel: 16, matched_several: 1, matched_none: 2, right: 7 of 7, by_chance: 0.00%, how_checked: debtor is owner}
+    easements:            {n: 125, printed: 115, matched_one_parcel: 101, matched_several: 7, matched_none: 7, right: 47 of 54, by_chance: 0.19%, how_checked: grantor is owner}
+    oil_and_gas_leases:   {n: 130, printed: 129, matched_one_parcel: 95, matched_several: 29, matched_none: 5, right: 46 of 59, by_chance: 0.00%, how_checked: 'a party is owner; lessors may own only the minerals'}
+    one_lot_freed:        {n: 209, printed: 109, matched_one_parcel: 74, matched_several: 11, matched_none: 24, right: 6 of 40, by_chance: 0.00%, how_checked: 'NOT PROVEN: owner test does not fit, the borrower is a builder selling the lot'}
+    judgments_and_liens:  {n: 0, how_checked: 'none in 12,221 sampled documents'}
+  second_checks:
+    county_deed_key: {what: 'deed instrument number on the county layer names the same parcel', n: 541, right: 536, by_chance: 0.0%}
+    printed_street: {what: 'street printed on the same document against the roll address of that parcel', n: 2891, same_street: 2616, same_house_number_other_spelling: 226, other_house_number: 49, by_chance: 0.0%}
+
+address:                                               # used only when no printed number is on the roll
+  field: Street
+  pattern: 'Street:\s*(.*?)(?=\s*(?:\||$|\b(?:Municipality|Ward|Sub/Condo|Lot|Unit|Street|Acre|Parcel):))'
+  whose: the property
+  key: district code of the municipality (table above) + street after the steps below; tie only when exactly one roll parcel has that key
+  steps_both_sides:
+    - 'upper case; drop . , and apostrophes; other punctuation to a space'
+    - 'must start with a house number; drop leading zeros'
+    - 'drop the words UNIT APT REAR OFF'
+    - {op: words, table: {DRIVE: DR, ROAD: RD, LANE: LN, LA: LN, COURT: CT, STREET: ST, SAINT: ST, AVENUE: AVE, AV: AVE, CIRCLE: CIR, CI: CIR, CR: CIR, PLACE: PL, TERRACE: TER, TERR: TER, BOULEVARD: BLVD, TRAIL: TRL, TR: TRL, HIGHWAY: HWY, ROUTE: RT, RTE: RT, EXTENSION: EXT, NORTH: N, SOUTH: S, EAST: E, WEST: W, POINT: PT, POINTE: PT, SQUARE: SQ, PARKWAY: PKWY, CROSSING: XING, RIDGE: RDG, HOLLOW: HOLW, MOUNT: MT, WY: WAY}}
+  measured:
+    satisfactions: {added: 407, share_of_group: 23.9%, right: 185 of 185, by_chance: 0.0%, how_checked: borrower is owner}
+    mortgages: {added: 49, share_of_group: 3.0%, right: 31 of 31, by_chance: 0.0%, how_checked: borrower is owner}
+    assignments_of_mortgage: {added: 20, share_of_group: 10.0%, right: 11 of 11, by_chance: 0.0%, how_checked: borrower is owner}
+    deeds: {added: 14, share_of_group: 1.0%, right: 6 of 7, by_chance: 0.0%, how_checked: buyer is owner}
+
+tied_by_number_or_address: {deeds: 1151 of 1354, mortgages: 1559 of 1631, satisfactions: 1437 of 1701, assignments_of_mortgage: 171 of 201, one_lot_freed: 86 of 209}
+
+lot_key:
+  patterns: {plan: 'Sub/Condo field', lot: 'Lot field, or Unit field with U in front', lot_must_match: '[A-Z]?-?\d+[A-Z]{0,3}(-\d+)?R?'}
+  aliases: 'upper case; drop the words PLAN PLANS SUBDIVISION SUB RES RESIDENTIAL NO NUMBER CONDO CONDOMINIUM PLANNED PRD DEVELOPMENT THE OF LOT LOTS REV REVISED REVISION AMENDED; PHASE to PH, ESTATES to ESTS, HEIGHTS to HTS'
+  ties_through: another document of this index that prints both the lot and the number (the roll has no lot column)
+  measured: {pairs_on_different_days: 152, same_number: 145, control_other_lots_of_same_plan: 14 of 971, use: 'held-out documents with no number: 965; one lot printed: 162; that lot already known from 200 days: 32'}
+
+citation:                                              # already stored: no pattern to write
+  read_from: instrument_ref.to_uid (method index_xref), not from the text
+  doc_types: [SATISFACTION OF MORTGAGE, ASSIGN OF MTG., TERMINATION - ASSIGN OF LEASES AND RENTS, AMENDMENT TO MTG., M_ODIFICATION AGREEMENT - MTG., FINANCING STATEMENT TERMINATION, FINANCING STATEMENT CONTINUATION]
+  target_series: 'same index, 15-digit instrument number = recording date (8) + serial (7)'
+  first_loaded_day: 2016-12-11                         # NOT IN THE DRAFT FORMAT: a printed target can be older than the load
+  measured:
+    satisfactions: {n: 1701, printed: 1661, target_before_first_loaded_day: 1006, target_in_loaded_period: 655, looked_up: 102, found: 102, is_a_mortgage: 102, same_borrower: 102, same_parcel_number: 69 of 69, next_document_control: {same_borrower: 7 of 100, same_parcel_number: 4 of 58}}
+    assignments_of_mortgage: {n: 201, printed: 193, target_before_first_loaded_day: 128, target_in_loaded_period: 65, looked_up: 10, found: 10, is_a_mortgage: 10, same_borrower: 9, same_parcel_number: 8 of 8, next_document_control: {same_borrower: 0 of 10, same_parcel_number: 2 of 6}}
+
+sides:                                                 # share of one-parcel documents where that side is the roll's owner, all 120 files
+  SATISFACTION OF MORTGAGE: {debtor: borrower, checked: 'borrower 69%, lender 0%, n 2033'}
+  MORTGAGE GENERAL: {debtor: borrower, checked: 'borrower 78%, lender 0%, n 2329'}
+  FHA/VA MORTGAGE: {debtor: borrower, checked: 'borrower 76%, lender 0%, n 325'}
+  MTG. & SECURITY AGREEMENT: {debtor: borrower, checked: 'borrower 77%, lender 0%, n 277'}
+  ASSIGN OF MTG.: {debtor: 'the people on the assignor side (stored as assignor today)', checked: 'assignor side 78%, assignee 0%, n 296; every person there is a borrower of the cited loan on 23 of 25; 409 of 415 have a person there'}
+  ASSIGNMENT OF LEASES AND RENTS: {debtor: borrower, checked: 'borrower 71%, lender 0%, n 95'}
+  FINANCING STATEMENT FILING: {debtor: debtor, checked: 'debtor 78%, creditor 0%, n 41'}
+  M_ODIFICATION AGREEMENT - MTG.: {debtor: 'first name printed (stored as other)', checked: 'first name 71%, last name 0%, n 49'}
+  OIL & GAS LEASE: {lessor: 'first name printed (stored as other)', checked: 'first name 65%, last name 0%, n 159'}
+
+codes: {MTG. RELEASE: 'PARTIAL_RELEASE instead of RELEASE: the config itself says it frees one lot'}   # nothing under OTHER has plain debt wording; OTHER is 646 of 12,221
+
+amount: {pattern: none needed, columns: 'principal_amount filled on 3,351 of 3,360 mortgages; consideration on 2,732 of 2,770 deeds, 757 of them one dollar or less'}
+
+name_pair:
+  measured: {pool: 'mortgages of 200 of 2,477 days', satisfactions: 'n 102: pair picks exactly one 79, right 79; borrower alone picks one 85, right 85', assignments: 'n 10: pair picks one 8, right 8'}
+  use: 'only when no loan number is printed (2 to 4%). Over the whole index a borrower and lender share about 0.7 other loans on average (scaled), so one match will be rarer than here'
+
+late_numbers: {what: 'the clerk adds the parcel number months after recording', printed_share: {2026-01_to_2026-07: '92 to 100%', 2026-08_to_2026-11: '16 to 34%'}, do: read days younger than about 5 months again}
+
+not_possible:
+  - {what: judgment and lien links, why: 'Pennsylvania dockets them with the Prothonotary (pa.butler.civil_judgments); LIS PENDENS is in the type list but not in the sample'}
+  - {what: case_number, why: no label or pattern for a court case in the text}
+  - {what: citation from the text, why: 'the text prints no earlier document; the stored reference covers it'}
+  - {what: book and page, why: both columns are empty on every sampled document}
+  - {what: tie the loan a one-lot release cites, why: 'the loader leaves that reference out on purpose; it is not stored'}
+  - {what: lot straight to the roll, why: the stored roll has no lot or plan column}
