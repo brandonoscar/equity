@@ -11,7 +11,7 @@ fast:
   lien_order: 0.125
   tax_sale: 0.5
   judgment: 0.4
-  identity: 0.5
+  identity: 0.75
   bankruptcy: 0.333
   coverage: 1.0
 #

@@ -540,18 +540,13 @@ def build() -> tuple[World, list[dict[str, Any]]]:
     d, o = pair("TESTOWNER UNIFORM UNIT", unit, None, 4)
     case("identity-unit-form", "identity", {"debtor_ref": d, "owner_ref": o},
          {"verdict": "same_address", "basis": "lot"},
-         "the debtor's address is the parcel's property address, graded C (address ids differ)",
-         "miss",
-         "the debtor's address is the parcel's property address, graded C: name_address "
-         "compares address ids, which differ for the same street (unit, city or house-number "
-         "form)")  # fmt: skip
+         "the debtor's address is the parcel's property address, its unit written another way",
+         "match")  # fmt: skip
     d, o = pair("TESTOWNER VICTOR LOTZIP", lot_zip, None, 5)
     case("identity-parcel-zip", "identity", {"debtor_ref": d, "owner_ref": o},
          {"verdict": "zip_only", "basis": "lot"},
-         "the debtor's ZIP is the parcel's ZIP, graded C (owner records carry no mailing ZIP)",
-         "miss",
-         "the debtor's ZIP is the parcel's ZIP, graded C: name_zip compares the owner's mailing "
-         "ZIP only (NYC owner records carry none)")  # fmt: skip
+         "the debtor's ZIP is the parcel's ZIP, and the owner record carries no mailing ZIP",
+         "match")  # fmt: skip
     d, o = pair("TESTOWNER WHISKEY DEED", zip_only, None, 6)
     case("identity-deed-address", "identity", {"debtor_ref": d, "owner_ref": o},
          {"verdict": "same_address", "basis": "deed"},
