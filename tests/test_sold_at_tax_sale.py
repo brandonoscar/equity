@@ -34,7 +34,8 @@ LOT = "99001-1"
 )
 def test_the_two_results_that_took_the_parcel(label: str, sold: bool) -> None:
     assert bool(re.search(SOLD_AT_TAX_SALE, label)) is sold
-    row = duckdb.execute("SELECT regexp_matches(?, ?)", [label, SOLD_AT_TAX_SALE]).fetchone()
+    with duckdb.connect() as con:  # its own: a half-read query on the shared one fails later tests
+        row = con.execute("SELECT regexp_matches(?, ?)", [label, SOLD_AT_TAX_SALE]).fetchone()
     assert row == (sold,)
 
 
